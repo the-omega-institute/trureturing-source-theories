@@ -1,0 +1,82 @@
+**Proposition 15.1 (Compression and centered gain).** For the
+original mark with guard $q\in\{2,3\}^2$, let $U^q$ be its
+mean-zero guard score. The unperturbed matrix $M^q$ has guarded
+candidate rows
+
+$$
+ [U_i^q+M^q(i,j)]_{i,j}
+ =\begin{pmatrix}0&0&0\\0&0&\delta_{12}\\0&\delta_{21}&0\end{pmatrix},
+ \qquad \delta_{ij}=1+q_i-q_j.
+$$
+
+For input $A$ put $t_i=A_i-U_i^q$. The rewarded column-0 minimum
+is $m=e+\min_i t_i$. All candidates are at least $m$. A minimizing
+row 0 gives three outputs equal to $m$. A minimizing row 1 gives
+$A'_0=A'_1=m$ and $m\le A'_2\le m+\delta_{12}$, and a minimizing
+row 2 gives $A'_0=A'_2=m$ and $m\le A'_1\le m+\delta_{21}$.
+Thus every mark gives $A'_0=\min(A'_1,A'_2)$ and
+$-\delta_{12}\le y'\le\delta_{21}$ for $y'=A'_1-A'_2$. The
+equal guards give $[-1,1]$, while $(2,3)$ gives $[0,2]$ and
+$(3,2)$ gives $[-2,0]$. Hence $X=[-2,2]$ contains every marked
+output in the signed coordinate and is invariant under every
+actual return. With $h=(A_1+A_2)/2$, at every marked boundary
+the free-endpoint minimum satisfies $h-\min A=|y|/2\le1$.
+
+In each row of the rewarded mark, column 0 is the minimum of
+columns 1 and 2. This identity survives min-plus multiplication
+on the left, since taking the minimum over preceding rows
+commutes with taking the minimum over the two columns. Thus it
+holds for every $P_s$. Write $\mathcal E(u,v)=(\min(u,v),u,v)$
+and define the complete two-state matrix by
+$Q_s(i,j)=\min\{P_s(0,j),P_s(i,j)\}$ for $i,j\in\{1,2\}$.
+Substitution of $\mathcal E(u,v)$ in the original update gives
+$\min\{u+Q_s(1,j),v+Q_s(2,j)\}$ in column $j=1,2$. The row
+identity recovers column 0, so
+
+$$
+ F_s^e(\mathcal E(u,v))=\mathcal E((u,v)\otimes Q_s).
+$$
+
+The identity composes in play order. For $w=s_1\cdots s_n$,
+put $Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n}$ and
+$\ell(w)=\sum_{j=1}^n\ell_{s_j}$. Since
+$0=\mathcal E(0,0)$ and $\min\mathcal E(u,v)=\min(u,v)$, the
+physical payoff $\min F_w^e(0)$ equals $\min((0,0)\otimes Q_w)$.
+The same holds for every power of $w$. The minimum-cycle-mean
+limit of Proposition 14.3 therefore identifies
+$\lambda_{\min}(P_w)=\lambda_{\min}(Q_w)$. For entries
+$a_w,b_w,c_w,d_w$ in row order, the two loops and the two-cycle give
+
+$$
+ V(e)=\sup_{w\in\mathcal S^+}
+       \frac{\lambda_{\min}(Q_w)}{\ell(w)},\qquad
+ \lambda_{\min}(Q_w)=\min\{a_w,d_w,(b_w+c_w)/2\}.
+$$
+
+For any complete two-state matrix $Q$ with entries $a,b,c,d$
+in row order, put $\alpha=c-a$, $\beta=d-b$,
+$I(Q)=[\min(\alpha,\beta),\max(\alpha,\beta)]$ and
+$\tau(Q)=\min(a+d,b+c)/2$. At every real $y$ the signed update
+$f_Q(y)$ and centered increment are
+
+$$
+ \begin{aligned}
+ f_Q(y)&=\min(y+a,c)-\min(y+b,d)
+ =\begin{cases}
+ \operatorname{clip}_{I(Q)}(y)+a-d & \alpha\ge\beta,\\
+ c-b-\operatorname{clip}_{I(Q)}(y) & \alpha\le\beta,
+ \end{cases}\\
+ h'-h&=\frac{\min(y+a,c)+\min(y+b,d)-y}{2}
+       =\tau(Q)-\tfrac12\operatorname{dist}(y,I(Q)).
+ \end{aligned}
+$$
+
+Here $\operatorname{clip}$ is projection onto the closed
+interval. The two minima switch at $\alpha$ and $\beta$.
+Between them the increment is $(a+d)/2$ when $\alpha\ge\beta$
+and $(b+c)/2$ when $\alpha\le\beta$, in each case $\tau(Q)$.
+Below and above the interval the slopes are $1/2$ and $-1/2$,
+respectively. The formulas agree when the thresholds coincide.
+Both endpoints, including a singleton interval, have zero
+distance penalty. $\square$
+

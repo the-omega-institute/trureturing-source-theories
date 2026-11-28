@@ -1,0 +1,32 @@
+**Theorem 2.2 (Two-way reduction at the computed assignment bound).** Give each Alice edge the weight
+
+$$
+ g(e)=\frac13\min_{\sigma\in S_3}\sum_{j=0}^2M_e(\sigma(j),j),
+$$
+
+and let $\lambda$ be the maximum Alice cycle mean for these weights. Then $V\le\lambda$. Equality holds exactly when the guarded system described below admits walks of arbitrarily large length from projective inputs in $D$. Its updates are projective coordinate permutations followed by translations, with closed guards given by coordinate differences over $K$. Conversely, any finite system of such updates with bounded closed difference guards over $K$ can be realized with primitive Alice, complete three-vertex Bob and computed assignment bound $\lambda=0$. The realization has $V=0$ exactly when the given guarded system admits walks of arbitrarily large length.
+
+**Proof.** Choose a minimizing permutation $\sigma_e$ for each edge $e$. Its three candidates bound $b(F_e(A))-b(A)$ above by $g(e)$. For $e:v\to u$, there is a vertex potential $H$ such that $g(e)\le\lambda+H(v)-H(u)$. Take $H(v)$ to be the maximum of the weights of walks starting at $v$, including the empty walk, with edge weights $g-\lambda$. Removing nonpositive cycles shows that this is a finite maximum and gives the inequality. Thus
+
+$$
+ L_e(z)=\lambda+H(v)-H(u)-\bigl[b(F_e(z))-b(z)\bigr]\ge 0 .
+$$
+
+The loss vanishes exactly when the edge inequality is an equality and all three designated candidates achieve their column minima. Indeed, the loss is the potential slack plus one third of the sum of their nonnegative deficits. With $d_j=M_e(\sigma_e(j),j)$, the guards and the update on such an edge are
+
+$$
+\begin{aligned}
+ z_{\sigma_e(j)}-z_i &\le M_e(i,j)-d_j
+       &&(i\ne\sigma_e(j)),\\
+ z'_j &= z_{\sigma_e(j)}-z_{\sigma_e(0)}+d_j-d_0 .
+\end{aligned}
+$$
+
+These weak inequalities retain ties and lower-dimensional guards. Any chosen minimum assignment gives the same tight set on a potential-tight edge and the same physical update there.
+
+Telescoping losses gives $V\le\lambda$. For a tight walk of length $n$ from $z\in D$, the virtual terminal mean is $b(z)+n\lambda+H(v)-H(u)$. The bound on terminal spread and the uniform input comparison give $W(w)\ge n\lambda-3B-\operatorname{osc}H$ for the same word from zero. This proves equality if tight lengths are unbounded. If some length $N$ has no tight walk in $D$, the total loss has a positive minimum $\Delta$ over the finitely many legal length-$N$ words and their inputs in $D$, by compactness and continuity. Splitting actual words into $N$-blocks gives $V\le\lambda-\Delta/N$. At a prescribed $N$, $\Delta$ can be computed exactly by linear optimization over $K$ on the finitely many closed affine cells of each composition.
+
+For the converse, write an edge's guard as $z_k-z_i\le c_{ik}$ for $i\ne k$, supplying redundant finite bounds where needed. Any phase domains specified by difference bounds can be imposed at the source and pulled back from the target. If the prescribed update is $z'_j=z_{\sigma(j)}-z_{\sigma(0)}+\eta_j$ with $\eta_0=0$, set $d_j=\eta_j-b(\eta)$. Use the complete matrix with $M(\sigma(j),j)=d_j$ and $M(i,j)=d_j+c_{i,\sigma(j)}$ otherwise. The designated candidates sum to the input sum. The mean increment is therefore nonpositive everywhere, and it is zero exactly on the specified guard, where the update is the prescribed one.
+
+Add a dummy Alice phase with a self-loop whose three matrix rows are all $(-1/3,2/3,-1/3)$. Add distinct edges of constant matrix $-1$ as needed for positive adjacency, for example between all ordered pairs of phases. Each of these connecting edges loses at least one unit of mean because its output is the input minimum minus one in every column. Every assignment weight is nonpositive and the dummy self-loop has assignment weight zero, so the computed maximum cycle mean is exactly zero. The dummy loop is tight exactly at $x=y=0$, where $x=z_1$ and $y=z_2$, since its mean output is the input minimum. Its output differences are $(1,0)$, so a tight walk through the dummy phase has length at most one. The original guarded walks and the tight walks of the realization have unbounded lengths simultaneously. Any guarded walk beginning outside the realization's $D$ enters it after one step, which can be discarded for this equivalence. The forward argument, with $H=0$, now gives the claimed comparison from the physical zero start. $\square$
+

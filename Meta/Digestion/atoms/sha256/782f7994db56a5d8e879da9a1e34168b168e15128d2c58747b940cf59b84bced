@@ -1,0 +1,6 @@
+## 1. Abstract and scope
+
+For the offline graph game of Meyerovitch and Young, we identify an exact threshold problem when Bob has a complete three-vertex graph. Equality at the maximum cycle mean of minimum assignment weights is equivalent to arbitrarily long walks of bounded affine permutations with closed difference guards. Every finite system of these guarded maps can in turn be realized at its computed assignment bound by a primitive graph game. An explicit two-phase example over $\mathbb Q(\sqrt 2)$ has value zero precisely for $h\ge 0$. At $h=-\varepsilon$ we give an explicit lower bound on the loss of order $\varepsilon^2/\log(1/\varepsilon)$ as $\varepsilon\downarrow0$ and an upper bound of $\varepsilon^2/4$. The family excludes a uniform finite piecewise-affine cycle-mean representation of the whole value profile. At $h=1$ its reachable tight graph, sampled at one phase and labelled by the coordinate advanced, is the directed quadrant grid, which excludes a finite-track first-order presentation over a word with decidable monadic second-order theory.
+
+We use the offline maximin value from [1, equation (6)]. At the assignment bound the algorithmic frontier is deciding unbounded survival for the two projective coordinates with closed difference guards. The general exact computation and field-membership questions of [1, Question 6.1] remain open.
+

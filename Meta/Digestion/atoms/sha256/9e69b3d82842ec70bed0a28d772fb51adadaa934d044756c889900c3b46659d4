@@ -1,0 +1,33 @@
+## 16. Exact values above the uncut rate for the original returns
+
+Assume Theorem 14.2 with $e\in K=\mathbb Q(\sqrt2)$ and a certified
+positive one-mark return $u$ of duration $p$ and gain at least $g>0$.
+Keep the original three-state matrices and the capped family
+$\mathcal S$ of Proposition 14.3. Each label $s$ is an actual
+$P$-to-$P$ word ending at its sole mark, of physical duration
+$2\le\ell_s\le D$. For $w=s_1\cdots s_n$, put
+$\ell(w)=\sum_{j=1}^n\ell_{s_j}$ and $Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n}$
+using Proposition 15.1. Alice chooses the whole word before Bob
+minimizes, with both Bob endpoints free. The exact physical payoff is
+
+$$
+ W_e(w)=\min F_w^e(0)=\min((0,0)\otimes Q_w).
+$$
+
+Write the signed state as $y\in X=[-2,2]$ and the center as $h$.
+With $I_s=[l_s,b_s]$ and the coefficients from §15, a step has
+update and centered gain
+
+$$
+ f_s(y)=\varepsilon_s\operatorname{clip}_{I_s}(y)+\kappa_s,
+ \qquad r_s(y)=\tau_s-\tfrac12\operatorname{dist}(y,I_s).
+$$
+
+Let $f_w$ be the composed signed map and $R_w(y)$ the sum of
+these gains from $y$. A marked start of center $h$ and signed
+state $y$ has exact terminal free-endpoint payoff
+$h+R_w(y)-|f_w(y)|/2$. A step is uncut when its incoming state is
+in the closed interval $I_s$, including either endpoint or a
+singleton. It clips strictly when the incoming state is $y<l_s$
+or $y>b_s$.
+

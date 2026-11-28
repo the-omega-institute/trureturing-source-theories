@@ -1,0 +1,21 @@
+**Definition 2.1 (Endpoint scores).** Let $K=\mathbb Q(\sqrt 2)$. Alice uses a finite primitive directed multigraph, where primitivity means that some power of the adjacency matrix is strictly positive. Bob has vertices $0,1,2$ and all nine directed transitions, including loops. For an Alice edge $e$, let $M_e(i,j)\in K$ be the cost of Bob's edge $i\to j$, minimized over parallel Bob edges if present. Alice first chooses an entire legal walk $w=e_1\cdots e_n$. Bob then minimizes the sum of costs over his walks of length $n$ with both endpoints free. Accordingly, for a score vector $A$ and the word $w$, put
+
+$$
+\begin{aligned}
+ F_e(A)_j &= \min_i \bigl(A_i+M_e(i,j)\bigr),&
+ F_w &= F_{e_n}\circ\cdots\circ F_{e_1},\\
+ W(w) &= \min_j F_w(0,0,0)_j,&
+ V &= \lim_{n\to\infty}\frac{1}{n}\max_{|w|=n}W(w).
+\end{aligned}
+$$
+
+The recurrence follows by splitting off the last Bob edge. The initial vector is exactly $(0,0,0)$ because all Bob starts are allowed. For legal concatenations, $W(uv)\ge W(u)+W(v)$ by splitting Bob's walk. Choose $r$ such that Alice can connect every ordered pair of vertices in exactly $r$ steps, and let $C$ bound the absolute costs. Repeating an optimal length-$n$ word with these connectors gives a lower limit at least $(\max_{|w|=n}W(w)-rC)/(n+r)$. A fixed-length initial connector accommodates a prescribed Alice start, and bounded padding for each fixed $n$ accommodates all sufficiently large total lengths. Taking $n$ along an upper-limit subsequence proves existence of the displayed limit and independence from the Alice start.
+
+Write $b(A)$ and $m(A)$ for the mean and minimum of the scores. Projective coordinates are $z_j=A_j-A_0$, with $z_0=0$. Let $B$ be the largest absolute difference between two entries in the same row of any edge matrix. Comparing two column minima using a row minimizing one of them gives $\operatorname{osc}F_e(A)\le B$. The compact set
+
+$$
+ D=\{z_0=0,\ \max_j z_j-\min_j z_j\le B\}
+$$
+
+is therefore invariant for the normalized updates and contains zero. The maps $F_e$ are monotone and commute with addition of a constant vector. Consequently, changing any word's input from $A$ to $A'$ changes its terminal minimum by at most $\|A-A'\|_\infty$.
+

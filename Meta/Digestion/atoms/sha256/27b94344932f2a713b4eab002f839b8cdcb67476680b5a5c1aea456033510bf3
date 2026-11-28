@@ -1,0 +1,15 @@
+## 13. Exact values after global resets
+
+In the unscaled compiler of §8, replace the four marked $C\to P$
+matrices of §10. For the mark with guard $(q_1,q_2)\in\{2,3\}^2$,
+put $q=(0,q_1,q_2)^{\mathsf T}$ and $\bar q=(q_1+q_2)/3$.
+Use the rank-one matrix
+$$
+ R_q=(\bar q\mathbf1-q)\mathbf1^{\mathsf T},
+ \qquad R_q(i,j)=\bar q-q_i,
+$$
+and add the reward $e$ to each entry of each marked matrix. Write
+$\widetilde V(e)$ for the resulting offline value with both Bob
+endpoints free, as in [1, equation (6)].
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+

@@ -1,0 +1,4 @@
+## 11. 来源与形式化范围
+
+The return-reward proof uses the construction and sources in §§8–9. An independent Codex CLI review through SSHX verified Theorem 10.1, including the projective reset at arbitrary virtual scores and the finite certificate for recursive enumerability. The Lean result proves the shift of the physical free-endpoint word payoff and the compact finite-block estimate. The equivalence with CM2 halting in Theorem 10.1 has an ordinary mathematical proof.
+

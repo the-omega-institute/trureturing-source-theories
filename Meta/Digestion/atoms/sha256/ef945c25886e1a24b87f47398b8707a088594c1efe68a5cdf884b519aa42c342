@@ -1,0 +1,117 @@
+**Theorem 14.2 (Effective all-horizon cap).** Fix $e\in K$ with
+$e>0$. Suppose a legal $P$-to-$P$ word $u$ has length $p$, with one
+mark on its last edge and a certified gain
+$\min F_u^e(0)\ge g>0$, where $g\in K$. Choose an unmarked
+preparation loop at $P$ with map $R$ and define
+
+$$
+ B_0=\max_{0\le r<p}\max(0,-\min R^r(0)),\qquad
+ k_\ast=\min\{k\in\mathbb Z_{\ge0}:kg\ge e+2B+B_0\},\qquad
+ D=\max(2p-1,pk_\ast-1).
+$$
+
+Let $H_T^{\rm cap}(e)$ restrict each complete segment between
+consecutive marks to length at most $D$, leaving the prefix
+through the first mark and the suffix after the last mark unrestricted.
+Then $H_T^{\rm cap}(e)=H_T(e)$ for every $T\ge1$. The equality
+also holds with prescribed Alice endpoints whenever the horizon
+is feasible. The cap is effective in $K$.
+
+**Proof.** Each original inter-mark segment $s$ starts and ends
+at $P$. At a physical mark boundary the input $A$ has spread
+at most $B$. Since there is one mark, the terminal mean is
+at most $\mu(A)+e$ and the terminal spread is at most $B$. Thus
+
+$$
+ \max F_s^e(A)\le\min A+e+2B.
+$$
+
+The same bound holds for arbitrary finite $A$ at $P$. The first
+edge out of $P$ is unmarked. Its row means are at most $2/3$,
+since its guarded residual has row sums at most $2$ and the
+column shifts sum to zero, or it is a constant $-1$ connector.
+Comparing all columns with a row realizing $\min A$ bounds
+the first output mean by $\min A+2/3$. Subsequent steps add
+at most $e$ in mean. The full-square identity branch $P\to X$
+has row-0 column difference $3$, so $B\ge3$. The terminal
+spread bound gives the displayed inequality. This row argument
+also applies when just one initial coordinate is finite and the
+others are $+\infty$.
+
+By monotonicity and shift equivariance
+$F_u^e(A)\ge(\min A+g)\mathbf1$ and
+$\min R^r(A)\ge\min A-B_0$ for $0\le r<p$.
+For a segment of length $n=kp+r\ge pk_\ast$, with $0\le r<p$,
+replace it by the legal word $R^r u^k$ of the same length and
+Alice endpoints, where $R^r$ denotes the $r$ loop edges. Its
+terminal score is coordinatewise at least
+
+$$
+ (\min A+kg-B_0)\mathbf1
+ \ \ge\ (\min A+e+2B)\mathbf1 .
+$$
+
+Every subsequent update preserves this domination. Because
+$k_\ast\ge1$, the new pieces have lengths $p+r\le2p-1$ and $p$
+for the remaining copies. Unreplaced pieces have length at most
+$pk_\ast-1$. Replacing all sufficiently long original inter-mark
+pieces in a maximizing word therefore gives a capped word with
+at least the original payoff. Inclusion gives equality. The
+one-finite-coordinate comparison also gives entrywise domination
+of the corresponding Bob product matrices. $\square$
+
+On the halting branch a tight return supplies $g=e$. The
+construction of §12 supplies a positive return whenever Halt is
+graph-reachable, using $e'=\min(e,1)$ and $g=e'/2$, since increasing
+the reward adds $e-e'$ to every coordinate of a one-mark product.
+For graph-unreachable Halt, Proposition 12.2 gives the exact
+value directly, and the two-edge return supplies positive gain
+when $e>5/3$.
+
+**Counterexample to the cap $2p-1$.** Take the machine that
+increments counter 1 once and jumps to Halt. Use $e=7/4$.
+The original unperturbed mark at guard $(2,2)$ has matrix
+
+$$
+ \frac13\begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix}.
+$$
+
+Its column minima are $-2/3$. The constant $-1$ connector
+$P\to C$ followed by this mark gives $p=2$ and $g=1/12$,
+with terminal score $(1/12)\mathbf1$.
+
+The exact replay uses the four prelude edges
+$P\to X\to Y\to S\to I$ with seed $1$, the three transfer
+edges $I\to L\to R\to H$ of row $(1,10,1,10)$ with no internal
+loops, the edge $H\to C$, ten cleanup loops and the $(2,2)$
+mark. The first register takes the successive values
+$0,0,0,1,1,0,10,10,10,9,\ldots,0,0$ and the second is zero.
+With $\theta=\sqrt2-1$, use the half-open lift
+$z=(c_v+\{\theta n\},c_v)$ at phase $v$ and register $n$,
+where $c_P=0$ and $c_v=2$ elsewhere. These lifts satisfy the
+closed guards and have raw mean-zero score
+$(-(z_1+z_2),2z_1-z_2,2z_2-z_1)/3$. The diagonal comparisons
+of §8 make each of the 19 updates tight. Exact min-plus replay
+over $K$ gives terminal raw zero, terminal rewarded score
+$(7/4)\mathbf1$ and, after two copies, $(7/2)\mathbf1$ at
+$T=38$.
+
+A complete segment of length at most $2p-1=3$ must use a
+connector, since a guarded $P\to C$ path needs at least eight
+edges even before the mark. The last connector lands outside
+$P$ and is followed by a guarded edge. It loses at least $1$
+in mean and leaves a constant score. On that score the next
+guarded edge has column-0 deficit $\max(l_1,l_2)\ge2$, so
+the segment loses at least $5/3$ in total before reward.
+Each such segment uses at least two edges. Paying at most $e$
+for the first mark and using the nonincreasing mean on the
+suffix gives, for either start convention,
+
+$$
+ H_{38}^{\rm cap,\ D=3}(7/4)
+ \le 7/4+(38/2)(7/4-5/3)=10/3<7/2\le H_{38}(7/4).
+$$
+
+The corrected cap retains the 19-edge piece, since
+$k_\ast\ge93$ and $D\ge185$ in this example. $\square$
+

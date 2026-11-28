@@ -1,0 +1,27 @@
+**Definition 3.1 (The coupled rotation family).** Let $\theta=\sqrt2-1$ and $h\in K$. Alice has phases $A,B$, four edges $X_\delta,Y_\delta:A\to B$ for $\delta\in\{\theta,\theta-1\}$, one return $R:B\to A$, and a loop at $A$. The adjacency square is positive. Bob has the complete three-vertex graph of Definition 2.1. Write $x=z_1,y=z_2$. For $X_\delta$ let $a_\delta=\max(0,-\delta)$ and $b_\delta=\min(1,1-\delta)$. Define the matrix by
+
+$$
+ M_{X_\delta}(i,j)=c_{ij}+d_j,\qquad
+ (c_{ij})=\begin{pmatrix}
+ 0&b_\delta&1\\
+ -a_\delta&0&1\\
+ 0&h&0
+ \end{pmatrix},\qquad
+ d=\frac13(-\delta,2\delta,-\delta).
+$$
+
+For $Y_\delta$ interchange indices $1$ and $2$ in rows and columns. Set
+
+$$
+ M_R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},
+ \qquad M_{\mathrm{loop}}(i,j)=-1 .
+$$
+
+All entries are affine in $h$ over $K$. The diagonal sums of the four moves and the return are zero, and the loop loses at least one unit of mean. We call an edge tight when its mean increment is zero. The tight guard for $X_\delta$ is
+
+$$
+ 0\le x,y\le 1,\qquad 0\le x+\delta\le1,\qquad x-y\le h .
+$$
+
+Its update is $(x,y)\mapsto(x+\delta,y)$. For $Y_\delta$ exchange the coordinates. The return is tight on $[0,1]^2$ and acts there as the identity. These claims follow by requiring the diagonal candidate to minimize each column. In particular the two $X$ moves have distinct source-$0$ cost differences $M(0,1)-M(0,0)$, equal to $1$ for $\delta=\theta$ and $\theta$ for $\delta=\theta-1$.
+

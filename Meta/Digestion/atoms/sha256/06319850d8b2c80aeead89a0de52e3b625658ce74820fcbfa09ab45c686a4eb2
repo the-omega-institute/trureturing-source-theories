@@ -1,0 +1,7 @@
+**Theorem 8.1 (Exact attainment with two score coordinates).** There is an effective family of finite primitive Alice games with complete three-state primitive Bob and all payoffs in one fixed finite alphabet in $K=\mathbb Q(\sqrt2)$. In every game the value $V$ and the minimum-assignment cycle bound $\lambda$ are both zero. At a phase inside the simulated computation, physical tight prefixes that can complete their current transfer have a score closure containing a square and irrational coefficient pairs contained in no finite union of affine lines. Each of the following predicates is $\Sigma^0_1$-complete under computable many-one reductions on the family.
+
+1. The maximum offline payoff at some positive horizon is exactly zero.
+2. From physical zero there is a tight walk traversing a specified edge with a singleton tight guard.
+3. There is a positive-length tight closed walk from some real virtual score, with both phase and projective score returning.
+4. Some eventually periodic legal Alice word has asymptotic payoff rate $V$ from physical zero.
+

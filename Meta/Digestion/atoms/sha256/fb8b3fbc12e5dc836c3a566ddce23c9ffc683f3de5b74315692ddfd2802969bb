@@ -1,0 +1,45 @@
+**Proposition 15.3 (Exact repeatability of a proposed word).**
+For each label let $g_s(y)=\varepsilon_s y+\kappa_s$ be the
+unclipped isometry in the formula for $f_s$. Either branch
+with its corresponding offset works on a singleton $I_s$.
+For $w=s_1\cdots s_n$, let $G_0=\mathrm{id}$,
+$G_j=g_{s_j}\circ\cdots\circ g_{s_1}$ and
+$G_n(y)=\varepsilon_w y+\kappa_w$. The one-copy zero-penalty
+starting set is the closed interval, possibly empty,
+
+$$
+ J_w=X\cap\bigcap_{j=1}^n G_{j-1}^{-1}(I_{s_j}).
+$$
+
+Indeed, each membership test keeps the actual signed update
+equal to the corresponding unclipped one. Exact repetition
+requires all period-boundary states to lie in $J_w$. If
+$\varepsilon_w=1$, boundedness forces $\kappa_w=0$ and any
+point of nonempty $J_w$ then works. If $\varepsilon_w=-1$,
+a start $y$ works exactly when $y$ and $\kappa_w-y$ both lie
+in $J_w$. Such a pair exists exactly when $\kappa_w/2\in J_w$,
+by convexity and the fixed point at that midpoint. These tests
+use exact arithmetic in $K$.
+
+A successful test gives a fixed point in $J_w$. Its virtual
+gain per copy is
+$\sum_{j=1}^n\tau_{s_j}$. Bounded comparison with physical zero
+and the cycle-mean limit identify this gain with
+$\lambda_{\min}(P_w)=\lambda_{\min}(Q_w)$. Thus critical labels
+and a successful test certify the exact periodic rate
+$\lambda_{\min}(P_w)/\ell(w)=\Lambda$. Conversely, if the
+physical period has rate $\Lambda$, its continuous signed
+return map sends $X$ into itself and has a fixed point by the
+intermediate value theorem. At that point the gain per copy
+equals $\lambda_{\min}(P_w)$ by the same comparison and limit.
+Its total deficit is zero, so all labels are critical and the
+fixed point passes the zero-penalty test. $\square$
+
+GPT Pro supplied the ordinary proof of the compression, normal
+form, support criterion and repeatability test. An independent
+audit verified the argument and established the $1/N$ bound
+using the original physical durations. The argument leaves
+open finite-time recognition of equality, the existence of a
+periodic optimizer in every attaining instance, and exact evaluation
+and field membership when $V(e)<\Lambda$.
+

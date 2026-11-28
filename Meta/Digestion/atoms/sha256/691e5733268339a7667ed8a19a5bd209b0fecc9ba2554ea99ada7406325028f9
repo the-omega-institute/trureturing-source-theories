@@ -1,0 +1,172 @@
+**Theorem 12.1.** Use the unscaled compiler of §8 with reward $e$ on
+all four guarded returns $C\to P$ as in §10. Suppose the run from two
+zero counters never halts, but the instruction graph has a directed
+path from $q_0$ to Halt. This graph includes every instruction outcome
+regardless of the counter test. Choose any such path of $h$ arrows and
+one compiled transfer row per arrow, with left-loop strides $b_i$.
+Set
+$$
+ R_b=\frac{3+3b}{2},\qquad m=2h+1,\qquad
+ S=\sum_{i=1}^h R_{b_i}+(h+1)R_1,\qquad \Lambda=3h+6+2mS.
+$$
+With $D=9$ and $C_*=96$, for every real $0<e\le1$,
+$$
+ \frac{e^2}{2\Lambda}\ \le\ V(e)\
+ \le\ \frac{3D^2C_*}{4}e^2=5832e^2 .
+$$
+Thus $V(e)=\Theta(e^2)$ as $e\downarrow0$. The bounds hold with free
+Alice endpoints and with Alice prescribed to start at $P$. The upper
+bound is uniform over all nonhalting instances of the unscaled compiler,
+including those with Halt unreachable in the instruction graph.
+
+**Proof.** Alice chooses the entire legal walk $w$ first. Bob has all
+nine transitions and both his endpoints are free. The unperturbed
+scores start at $A=0$ and update on an edge $f$ by
+$F_f(A)_j=\min_i(A_i+M_f(i,j))$. By splitting Bob's path at its last
+edge this gives the minimum for each final state. The reward adds
+$e$ to all nine entries of each marked matrix. If $F_w$ is the
+composition in play order and $r(w)$ counts the marked occurrences, then
+$$
+ F_w^e(A)=F_w(A)+e\,r(w)\mathbf1,\qquad
+ W_e(w)=\min_j F_w^e(0)_j .
+$$
+Each map is monotone and commutes with common shifts, which proves the
+reward identity and sup-norm nonexpansiveness. The value is the limit
+of $H_T(e)/T$, where $H_T(e)=\max_{|w|=T}W_e(w)$ over legal Alice
+walks with free endpoints. The largest absolute difference $B$ between
+two entries in one row of any matrix bounds the spread
+of every step output, also with reward. A prefix of length $s$ thus
+has every score at most $H_s(e)+B$. Comparing its suffix to a
+constant start gives $H_{s+t}(e)\le H_s(e)+H_t(e)+B$. Subadditivity
+gives the limit, which is finite by bounded entries. The unmarked
+constant $-1$ connector from $P$ to any phase gives
+$H_{T+1}^P(e)\ge H_T(e)-1$, where $H_T^P$ prescribes the start at
+$P$. Since $H_T^P(e)\le H_T(e)$, both limits agree.
+
+Write $\mu(A)=\sum_j A_j/3$ and $z=(A_1-A_0,A_2-A_0)$. On a guarded
+branch of §8, the columns have shifts $a_j=\eta_j-(\eta_1+\eta_2)/3$,
+with $\eta_0=0$, and residual matrix
+$$
+ M_f(i,j)-a_j=
+ \begin{pmatrix}0&u_1&u_2\\-l_1&0&1\\-l_2&1&0\end{pmatrix}_{ij}.
+$$
+The diagonal deficits $d_j=A_j+a_j-F_f(A)_j$ are nonnegative and the
+mean loss $\ell_f(A)=\mu(A)-\mu(F_f(A))$ is $\sum_jd_j/3$. The diagonal
+comparisons give zero loss exactly on $[l_1,u_1]\times[l_2,u_2]$,
+since the additional constraint $|z_1-z_2|\le1$ holds in the source
+square. On the guard the update is $A\mapsto A+a$. A connector
+sends $A$ to $(\min_j A_j-1)\mathbf1$ and loses at least $1$ in mean.
+Thus the unperturbed losses telescope, and if their sum is $L$,
+then $W_e(w)\le er(w)-L$.
+
+*Upper bound.* A word from phase $P$ and raw zero containing a mark
+has strictly positive total loss. Otherwise every step is tight
+and the prefix to the first mark uses no connectors. The prelude
+starts the simulation at $(1+6k,0)$ in integer register notation,
+with $k\in\mathbb Z_{\ge0}$. In a completed row $(b,a,r,s)$ the first cut after
+$j$ left loops forces input $bj+r$. The second cut forces exactly
+$aj$ right loops, giving output $aj+s$. This follows from
+injectivity of $n\mapsto[(\sqrt2-1)n]$ on the integers. The rows
+implement $n\mapsto5pn$, $5n/p$, or $5n$ with the exact residue
+test. The valuations at $2$ and $3$ therefore simulate the run
+from zero counters for every allowed seed. A tight first mark
+requires reaching Halt, contrary to nonhalting.
+
+For a length-$n$ word from raw zero, every final score is an
+attained sum of $n$ entries in $\tfrac13\mathbb Z[\sqrt2]$, so
+$x=\mu(F_w(0))$ lies in $\tfrac19\mathbb Z[\sqrt2]$. Write $*$ for
+quadratic conjugation. A retained branch of integer displacement
+$v$ and wrap $k$ has $|\theta v_i-k_i|\le1$ for $\theta=\sqrt2-1$,
+and $|v_i|\le15$. The phase offset changes by at most $2$, so
+$|\eta_i^*|\le3+30\sqrt2<48$. Each guard endpoint is in $[0,3]$
+with $\sqrt2$ coefficient $0$ or $-v_i$, so every residual entry
+has conjugate of absolute value at most $48$. The absolute
+coefficients in each $a_j$ sum to at most $1$, which gives
+$|M_f(i,j)^*|\le96=C_*$, also on the connectors. Hence
+$|x^*|\le C_*n$, and for $x\ne0$ the nonzero integer norm of
+$Dx$ gives
+$$
+ |x|\ge c_*/n,\qquad c_*=\frac1{D^2C_*}.
+$$
+
+For any marked edge let $U$ be the mean-zero score at its singleton
+guard, so $F_f(U)=0$. At $U$, rows $0$ and $j$ tie in both columns
+$0$ and $j$ for $j=1,2$. With $u=A-U$ these comparisons at $A$ give
+$d_0\ge u_0-u_j$ and $d_j\ge u_j-u_0$. Thus
+$\max u-u_0\le\max(d_1,d_2)$ and $u_0-\min u\le d_0$, so
+$\max u-\min u\le\sum_j d_j=3\ell_f(A)$. Comparing $A$ with
+$U+\min(u)\mathbf1$ and $U+\max(u)\mathbf1$ confines the output to
+that interval in every coordinate. Centering three coordinates
+costs at most two thirds of their spread, giving
+$$
+ \|F_f(A)-\mu(F_f(A))\mathbf1\|_\infty\le 2\ell_f(A).
+$$
+
+For $r=r(w)\ge2$, take the $r-1$ disjoint blocks after each mark
+through the next one. Let $n_i$ be the block length, $B_i$ its
+actual loss and $\ell_i$ the loss on its preceding mark. Each
+block starts at $P$. From raw zero it loses at least $c_*/n_i$ by
+the norm bound and strictness. Its actual centered input has
+norm at most $2\ell_i$, so nonexpansiveness gives
+$B_i+2\ell_i\ge c_*/n_i$. Both $\sum_i B_i$ and $\sum_i\ell_i$
+are at most $L$. Since $\sum_i n_i\le T$, Cauchy–Schwarz gives
+$L\ge\gamma(r-1)^2/T$ with $\gamma=c_*/3$. The same bound holds
+for $r=1$. For $r\ge1$ and $e\ge0$, completing the square gives
+$$
+ W_e(w)\le er-\gamma(r-1)^2/T\le e+Te^2/(4\gamma).
+$$
+Words without marks have nonpositive payoff. Dividing by $T$ and
+taking the value limit proves the upper bound even with free starts.
+
+*Lower bound.* A rotation of stride $\pm b\theta$ can hit within
+circle distance $\delta>0$ of zero from any start in at most
+$R_b/\delta$ forward steps. To see this, put $\beta=b\theta$ and
+$\kappa_b=(1+3b)^{-1}$. For $q\ge1$ and $p\in\mathbb Z$,
+$|q\beta-p|\ge\kappa_b/q$. If the error is at most $1$, its
+conjugate is bounded by $1+2\sqrt2 bq\le(1+3b)q$, and the
+nonzero integer norm gives the claim. Larger errors already
+satisfy it. Pigeonholing $Q+1$ orbit points gives
+$1\le q\le Q$ and $|q\beta-p|\le1/Q$. In lowest terms $p'/q'$
+the error still satisfies $|q'\beta-p'|\le1/Q$, so
+$q'\ge\kappa_b Q$. For $0\le j<q'$ the orbit points $[j\beta]$
+are within $1/Q$ of the corresponding uniform grid points
+$[jp'/q']$. The covering radius is therefore at most
+$1/(2q')+1/Q\le R_b/Q$, also after translation or reflection.
+Taking $Q=\lceil R_b/\delta\rceil$ gives a hit in at most
+$Q-1\le R_b/\delta$ steps.
+
+Set $\delta=e/(2m)$. Starting at $P$ and raw zero, use the four
+prelude edges to reach $q_0$ at $([\theta],0)$ on the circles.
+In each chosen row, take the tested entry, run the left loop
+until circle 1 is within $\delta$ of zero, and move its lift to
+the nearer endpoint before taking the first exit. Run the right
+loop until circle 2 is within $\delta$ of zero, then make the
+same correction there before the second exit. This restores
+circle 2 to zero for the next row. At Halt take the exit to $C$,
+use the cleanup loop on circle 1, correct its lift once and
+take the mark with literal output $z=0$. Every transition is
+tight on the corrected trajectory. For permitted local lifts
+$t,t'\in[0,1]^2$, the integer wrap $k_i=t_i+\theta v_i-t_i'$
+satisfies $|k_i|\le |v_i|+1$. The compiler keeps both tested
+endpoints and every nonempty closed pullback, so all the
+chosen branches exist.
+
+The corrected trajectory has mean zero and ends at raw zero.
+Its lift corrections change one component of $z$ by at most
+$\delta$ each. The corresponding mean-zero score is
+$(-z_1-z_2,\,2z_1-z_2,\,2z_2-z_1)/3$, so each correction changes
+it by at most $2\delta/3$ in sup norm. The legal physical word
+uses the same matrices from raw zero with no corrections.
+Nonexpansiveness bounds its final error by $m\delta$. Its single
+reward gives every final score at least $e-m\delta=e/2$.
+Monotonicity and shift equivariance give a payoff of at least
+$ke/2$ after $k$ repetitions. The length $N$ of the word satisfies
+$$
+ N\le 3h+6+S/\delta=3h+6+2mS/e\le\Lambda/e .
+$$
+Here the fixed edges are four prelude edges, three per transfer,
+the Halt exit and the return. The loop bounds contribute
+$R_{b_i}+R_1$ per transfer and $R_1$ for cleanup, divided by
+$\delta$. The value limit at multiples of $N$ gives
+$V(e)\ge e/(2N)\ge e^2/(2\Lambda)$. $\square$
+

@@ -1,0 +1,8 @@
+**文献表态。** Meyerovitch and Young [1] supply the graph conventions, the offline payoff in equation (6) and Question 6.1. The reduction in §8 uses the guarded realization of §2. The coefficient-line decision in §6 and the two-coordinate toll reduction in `q61-nondiscrete-two-coordinate-next/proof.txt` are local antecedents. [arXiv record](https://arxiv.org/abs/2603.21449) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+[5] Andrej Dudenhefner, *Certified Decision Procedures for Two-Counter Machines*, FSCD 2022, Definition 2 and Theorem 6. Definition 2 fixes the CM2 instruction semantics. Theorem 6 states undecidability using universality. [Paper](https://doi.org/10.4230/LIPIcs.FSCD.2022.16)
+
+[6] Coq Library of Undecidability Proofs, `MM2_undec.v` and `MM2_HALTING_to_MM2_ZERO_HALTING.v`, for the mechanized many-one reduction chain underlying the hardness input. [MM2 halting](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/MM2_undec.v) · [Zero-counter reduction](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/Reductions/MM2_HALTING_to_MM2_ZERO_HALTING.v)
+
+[7] Pascal Koiran, Michel Cosnard and Max Garzon, *Computability with low-dimensional dynamical systems*, gives background on simulation in bounded dimension. [Paper](https://doi.org/10.1016/0304-3975(94)90229-1)
+

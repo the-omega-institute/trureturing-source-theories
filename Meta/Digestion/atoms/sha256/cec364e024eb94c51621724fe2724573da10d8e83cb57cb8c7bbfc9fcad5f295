@@ -1,0 +1,51 @@
+**Theorem 3.2 (Closed threshold and loss bracket).** The value of Definition 3.1 satisfies $V(h)=0$ for $h\ge0$ and $V(h)<0$ for $h<0$. For $0<\varepsilon\le1$ with $\varepsilon\in K$, put
+
+$$
+ N(\varepsilon)=\left\lceil
+ \frac{120(1+\log(10/\varepsilon))}{\varepsilon}
+ \right\rceil .
+$$
+
+Then
+
+$$
+ \frac{\varepsilon}{12N(\varepsilon)}
+ \ \le\ -V(-\varepsilon)\ \le\ \frac{\varepsilon^2}{4}.
+$$
+
+For each $h>0$, there is a tight trajectory from the physical zero start whose projective omega-limit set contains a nonempty open rectangle. Adding any $\tau\in K$ to every edge-pair cost gives the closed comparison $V_{\rm shifted}(h)\ge\tau$ exactly for $h\ge0$.
+
+**Proof.** Start from zero at phase $A$. At each visit to $A$, advance a smaller coordinate by $\theta$ modulo one, choosing either coordinate on ties and using the representative in $[0,1)$. Take $R$ after each move. For $h\ge0$ this always uses tight edges, and with mean zero the terminal minimum is at least $-2/3$. From phase $B$ one can first take the return at zero. This gives $V(h)=0$ throughout the closed half-line.
+
+On this schedule the maximum of the coordinates is nondecreasing because only a smaller coordinate moves. At least one coordinate advances infinitely often and has a dense irrational rotation orbit, so the maximum tends to 1. For $h>0$ put $a=\min(h,1)/2$ and $J=(1-a,1)$. After the maximum enters $J$, the other coordinate enters in finitely many moves by rotating while the maximum is held fixed, unless both are already in $J$. With a coordinate parked in $J$, the other coordinate can rotate for arbitrarily many steps because throughout $[0,1)$ its excess over the parked coordinate is less than $a<h$. Once both coordinates are in $J$, any pair of larger rotation counts with both target phases in $J$ is reachable by two successive single-coordinate rotations. Irrational rotation visits each subinterval of $J$ at arbitrarily large counts. Repeating the requests for a countable basis of rectangles in $J^2$ therefore gives visits to every basis rectangle at arbitrarily late times along a single trajectory.
+
+For the upper bound on the loss, follow the same Alice word as the $h=0$ schedule but evaluate its physical payoff at $h=-\varepsilon$. At an ideal move input let $s$ be the smaller coordinate and $M$ the larger. Only one off-diagonal entry changes, namely the candidate from the parked coordinate into the moving column. At $h=0$ its gap above the diagonal candidate is $M-s$. Thus the update at $-\varepsilon$ on the ideal input is componentwise at least the next ideal score vector minus $\ell=\max(0,\varepsilon-M+s)$ in every coordinate. On the return the analogous loss is zero. Monotonicity and constant equivariance give the physical terminal bound $-2/3-\sum\ell$. Replacing $M$ by 1 in $\ell$ changes its mean over moves by $o(1)$, since $M\to1$. For each coordinate considered by itself, its successive move inputs are $\{j\theta\}$ for $j=0,1,\ldots$, irrespective of interleaving. These samples equidistribute by the geometric sum for each nonzero Fourier mode and Weyl's criterion. For $0<\varepsilon\le1$ the two streams together give limiting loss per move
+
+$$
+ \int_0^1 \max(0,\varepsilon-1+s)\,ds=\varepsilon^2/2 .
+$$
+
+Any bounded stream contributes vanishing weight. A move and return take two edges, which proves $V(-\varepsilon)\ge-\varepsilon^2/4$.
+
+For the lower bound on the loss, fix $0<\varepsilon\le1$ and a legal block with any finite starting scores. Suppose its total physical mean loss at $h=-\varepsilon$ is at most $\varepsilon/12$. The lossy loop cannot occur. At step $t$, write $U_t$ for the physical scores and let $d$ be the current diagonal vector. Put $v_j=U_{t,j}+d_j-F_e(U_t)_j\ge0$. The sum of the three deficits is three times the mean loss on the step. Form virtual scores $Z_t=U_t+S_t$ by accumulating the diagonal increments only, where $S_t$ is the sum of the earlier deficit vectors and the starts agree. Write $a=\varepsilon/4$. For each off-diagonal entry $d_j+c_{ij}$, the physical minimum gives
+
+$$
+ Z_{t,j}-Z_{t,i}\le c_{ij}+v_j+(S_t)_j-(S_t)_i\le c_{ij}+a .
+$$
+
+The last bound uses the total block budget on column deficits. It applies to tied minima as well.
+
+At every virtual move input, the two differences lie in $[-a,1+a]$, and the coordinate being advanced is smaller than the other by at least $\varepsilon-a$. It moves by $\theta$ or $\theta-1$, and the virtual return acts as the identity. The maximum is nondecreasing between move inputs. When the moving coordinate changes, the one just advanced has become the larger by at least $\varepsilon-a$, so the maximum increases by at least that much. The number $J_0$ of constant-coordinate runs satisfies $J_0\le 1+(1+2a)/(\varepsilon-a)\le 3/\varepsilon$. In run $i$, write $K_i$ for the parked maximum. The moving inputs lie in $[-a,K_i-\varepsilon+a]$ and rotate modulo one. They avoid a complementary open arc of length $g_i=1-K_i+\varepsilon-2a\ge\varepsilon/4$, with $g_i\le1$ for a nonempty run.
+
+The continued fraction of $\theta$ is $[0;2,2,\ldots]$. The first convergent denominator $q>4/g_i$ satisfies $q\le12/g_i$ by the recurrence for denominators. If $p/q$ is that convergent, each of the first $q$ orbit points lies at circular distance less than $1/q$ from its corresponding point on the shifted grid with spacing $1/q$, since $|\theta-p/q|<1/q^2$. These grid points are distinct. The orbit points therefore have covering radius at most $3/(2q)$ and leave no gap as long as $g_i$. The complementary open arc must be hit among those $q$ points from every starting phase, so run $i$ has fewer than $q$ moves.
+
+Counting $k$ runs back from the last, the rise in parked maxima gives $g_i\ge(\varepsilon/4)(1+3k)$. Hence, if there is at least one run, the move count is at most
+
+$$
+ \frac{48}{\varepsilon}\sum_{k=0}^{J_0-1}\frac{1}{1+3k}
+ \ \le\ \frac{48}{\varepsilon}
+          \left(1+\frac{\log(10/\varepsilon)}{3}\right).
+$$
+
+There is at most one more return than moves, including a block with no moves. Thus the edge count is at most $(96+32\log(10/\varepsilon))/\varepsilon+1$, strictly less than $N(\varepsilon)$. Every actual length-$N(\varepsilon)$ block therefore loses more than $\varepsilon/12$ in mean. Splitting a word into such blocks from the physical zero start, the terminal minimum is bounded above by the terminal mean, which is at most $-\lfloor |w|/N(\varepsilon)\rfloor\varepsilon/12$. This proves the other side of the bracket. For $\varepsilon>1$ no move is tight, so there is no tight walk of length two. The compact block-loss argument of Theorem 2.2, here with upper bound zero and $H=0$, gives $V(-\varepsilon)<0$ in that case as well. Finally, a uniform cost shift adds $n\tau$ to every length-$n$ payoff. $\square$
+

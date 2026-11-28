@@ -1,0 +1,12 @@
+**The assignment bound and the actual closure.** Assume Bob is complete. Write $b(A)$ for the mean score. Fix a minimizing permutation $\sigma_e$ on each edge and let $H(u)$ be the maximum weight of a walk from $u$ in the weights $g-\lambda$, allowing the empty walk. Removing nonpositive cycles reduces the computation to finitely many simple paths. Prepending an edge gives $g(e)\le\lambda+H(u)-H(w)$. The nonnegative loss on $e:u\to w$ is
+
+$$
+ L_e(z)=\lambda+H(u)-H(w)-[b(F_e(z))-b(z)].
+$$
+
+It vanishes exactly when the potential inequality for $e$ is an equality and each designated candidate in $\sigma_e$ achieves its column minimum. Indeed, the loss is the potential slack plus one third of the sum of the three nonnegative candidate deficits. Thus the zero-loss guard uses only closed difference inequalities with matrix differences in $\Lambda$, even if the potential and mean weights have denominators. On the guard the update is the designated affine projective permutation, with ties permitted.
+
+Let $R=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|$ and let $`D_*`$ consist of normalized triples of spread at most $R$. Comparing two column minima via a row minimizing one of them shows that every update lands in $`D_*`$. If a length-$N$ word is tight from some $z$ in $`D_*`$, its virtual terminal mean equals $b(z)+N\lambda+H(u)-H(w)$, and its virtual terminal minimum differs from that mean by at most $R$. Monotonicity and common-shift equivariance bound the change in its terminal minimum when starting from physical zero by $\|z\|_\infty\le R$. Therefore $W(w)\ge N\lambda-3R-\operatorname{osc}H$. Together with telescoping nonnegative losses, this proves that unbounded virtual tight lengths give $V=\lambda$.
+
+Let $C$ be the phase-labelled family whose fibre $C_u$ is the closure of the actual normalized scores reachable at $u$ from physical zero. These fibres are compact, forward invariant by continuity, and contained in $`D_*`$ and in $D_u\cap\bigcup_{L\in\mathcal H_u}L$. If no length-$N$ word is tight from $C$, the total loss has a positive minimum over the finitely many legal length-$N$ words and their respective compact starting fibres. Every physical word splits into such $N$-blocks and a remainder with nonnegative loss, giving $V<\lambda$. Consequently equality yields a tight witness in $C$ for each length. The argument needs only existence of these closure witnesses.
+

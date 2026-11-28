@@ -1,0 +1,114 @@
+**Theorem 13.1 (Exact evaluation with global resets).** For every
+compiler instance and every supplied $e\in K=\mathbb Q(\sqrt2)$,
+$\widetilde V(e)$ belongs to $K$ and is computable exactly in finite
+time. The closed threshold $\widetilde V(e)\ge\tau$ is decidable for
+$\tau\in K$. For every real $e$ with $\widetilde V(e)>0$, a legal
+periodic word from $P$ attains the optimum from physical zero.
+Prescribing the Alice start at $P$ gives the same value as free
+endpoints. Differentiability at zero is undecidable on this family.
+
+**Proof.** For any real score $A$, the reset and its mean loss satisfy
+$$
+ F_{R_q}(A)=\bigl(\bar q+\min_i(A_i-q_i)\bigr)\mathbf1,\qquad
+ \mu(A)-\mu(F_{R_q}(A))=\operatorname{mean}_i(A_i-q_i)-\min_i(A_i-q_i)\ge0 .
+$$
+Equality holds exactly when $A_i-q_i$ is constant, equivalently when
+$(A_1-A_0,A_2-A_0)=(q_1,q_2)$. On that guard the output is
+$\mu(A)\mathbf1$, just as for the original singleton matrix. Every
+permutation sum of $R_q$ is zero. The original and reset maps can
+differ off the guard. For $q=(0,2,2)^{\mathsf T}$ and $A=(0,0,2)$ the
+original output is $(-2/3,-2/3,1/3)$ and the reset output is
+$(-2/3,-2/3,-2/3)$. Thus the tight transitions of §8 agree pointwise,
+and every modified mark produces a scalar score on every input.
+Alice may choose any graph edge at its source phase. Guards
+characterize zero unperturbed mean loss.
+
+Let $\mathcal S$ be the legal words from $P$ whose first mark is
+their last edge. Each $s\in\mathcal S$ ends at $P$. Compute its
+physical unperturbed score $F_s(0)$ by composing the actual min-plus
+updates from raw zero. The mean losses telescope by §12 and the
+reset identity above, so $F_s(0)=-\ell_s\mathbf1$ with $\ell_s\ge0$.
+The reward adds $e$ to this scalar, and shift equivariance gives
+the same gain $e-\ell_s$ from every scalar start. For all real $e$,
+$$
+ \widetilde V(e)=\max\left\{0,\ \sup_{s\in\mathcal S}
+                                      \frac{e-\ell_s}{|s|}\right\}.
+$$
+Indeed, repetition of $s$ gives its exact rate, with bounded payoff
+error from the final partial copy at arbitrary horizons. Unmarked
+tight preparation loops have payoff at least $-2/3$ at every horizon.
+For the upper bound, the prefix through the first mark gains at most
+$e$ in mean and ends at $P$ with a scalar score even with a free
+Alice start. Each subsequent complete segment has its exact scalar
+gain and the unmarked suffix cannot increase the mean. The terminal
+minimum is at most the mean, so the length-$T$ payoff is at most
+$\max(e,0)$ plus $T$ times the displayed right-hand side. A word
+with no marks has nonpositive payoff. These bounds give the formula
+and in particular $\widetilde V(e)=0$ for $e\le0$.
+
+Use the finite instruction graph that includes both outcomes of
+each counter test. If Halt is unreachable from the initial
+instruction, every segment uses a connector and its last connector
+lands outside $P$. A guarded path from $P$ to $C$ would trace an
+instruction path to Halt. The connector loses at least $1$ and
+leaves a scalar score. The next ordinary guarded edge in $[2,3]^2$
+has column-$0$ diagonal deficit at least $2$ on scalar input, as
+in Proposition 12.2. If the next edge is the reset, its loss is
+$\max(q_1,q_2)-\bar q\ge2/3$. Hence every segment loses at least
+$5/3$ and has length at least two. The constant $-1$ connector
+$P\to C$ followed by the $(2,2)$ reset attains both bounds. The
+formula reduces to $\widetilde V(e)=\max\{0,(e-5/3)/2\}$.
+
+If Halt is reachable, choose an instruction path of $h$ arrows
+and a compiled transfer row of left-loop stride $b_i$ per arrow.
+Use the quantitative rotation bound and the corrected trajectory
+of Theorem 12.1, with
+$$
+ R_b=(3+3b)/2,\qquad m=2h+1,\qquad
+ S=\sum_{i=1}^h R_{b_i}+(h+1)R_1,\qquad \Lambda=3h+6+2mS.
+$$
+For $e>0$ put $e'=\min(e,1)$ and $\delta=e'/(2m)$. The prelude,
+transfer loops and cleanup use at most $m$ lift corrections, each
+of size at most $\delta$. The closed lifts give exact guards along
+the corrected trajectory, and the reset sends its last mean-zero
+guard score to raw zero. The same edge word from physical zero uses the actual
+matrices. Sup-norm nonexpansiveness bounds its final error by
+$m\delta$, as each one-coordinate lift correction changes the
+mean-zero score by at most $2\delta/3$. Thus the segment has
+$\ell_s\le e'/2$ and $|s|\le3h+6+S/\delta\le\Lambda/e'$. This uses
+the instruction path for either outcome of the actual run and
+gives rate at least $ee'/(2\Lambda)>0$.
+
+Every longer segment with $|s|>\lceil2\Lambda/e'\rceil$ has rate
+at most $e/|s|<ee'/(2\Lambda)$. The exact algorithm returns zero for
+$e\le0$, uses the two-edge formula when Halt is unreachable, and
+otherwise enumerates $\mathcal S$ through this finite cutoff.
+It takes the maximum of zero and the physical segment rates.
+The matrix entries, scores and rates are in $K$, and ordered
+arithmetic on rational pairs computes the comparisons and ceiling
+exactly. A maximizing segment repeats optimally whenever the value
+is positive. For the closed comparison, $\tau\le0$ always qualifies.
+For $\tau>0$ the comparison holds exactly when $e>0$ and a segment
+of length at most $\lfloor e/\tau\rfloor$ satisfies
+$\ell_s+\tau|s|\le e$, including equality.
+
+The left derivative at zero is zero. By the tight simulation of §8,
+a zero-loss segment exists exactly when the machine halts. In that
+case let $p_\ast$ be the shortest such segment length. The finitely
+many shorter segments all have positive loss, so for sufficiently
+small $e>0$ their rates are nonpositive. Every segment of length at
+least $p_\ast$ has rate at most $e/p_\ast$, which a zero-loss segment
+of length $p_\ast$ attains. Thus $\widetilde V(e)=e/p_\ast$ near zero on the right and
+$\widetilde V'_+(0)=1/p_\ast$. If the machine never halts, for any
+$L\ge1$ all segments of length at most $L$ have positive loss.
+For sufficiently small $e>0$ they have nonpositive rate, and
+$0\le\widetilde V(e)\le e/(L+1)$. Hence
+$\widetilde V'_+(0)=0$, so differentiability is equivalent to
+nonhalting. $\square$
+
+The exact algorithm uses the scalar outputs of the four replacement
+matrices. Exact finite-time evaluation and field membership for general
+primitive games remain open in Meyerovitch and Young,
+arXiv:2603.21449v1, Question 6.1.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

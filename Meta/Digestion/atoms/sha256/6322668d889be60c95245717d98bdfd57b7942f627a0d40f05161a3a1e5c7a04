@@ -1,0 +1,42 @@
+**Proposition 12.2 (Positivity).** If Halt is reachable in the
+instruction graph, $V(e)>0$ exactly for $e>0$. If Halt is
+unreachable, then for every real $e\ge0$,
+$$
+ V(e)=\max\{0,(e-5/3)/2\}.
+$$
+For every instance $V(e)=0$ for $e\le0$. These statements also
+hold with the start prescribed at $P$.
+
+**Proof.** Unmarked preparation loops give rate zero, and the
+nonnegative losses give the upper bound zero for $e\le0$.
+When Halt is reachable, the lower-bound construction works for
+$0<e\le1$ regardless of the actual run. Every word has
+nonnegative reward slope, so positivity extends to all $e>0$.
+
+When Halt is unreachable, each block between consecutive marks
+must use a connector to get from $P$ to $C$. Its last connector
+lands outside $P$, since otherwise the guarded suffix would give
+a path from $P$ to $C$ without connectors. The connector costs
+at least $1$ in mean and leaves a constant score. The next edge
+is guarded in $[2,3]^2$. On a constant input its column-$0$
+deficit is $\max(l_1,l_2)\ge2$, giving a further loss of at least
+$2/3$ in mean. The blocks are disjoint, and each has length
+at least two since $P\ne C$. For $r\ge1$ and $e\ge0$ this gives
+$W_e(w)\le e+(r-1)(e-5/3)\le e+(T/2)\max\{0,e-5/3\}$.
+Words without marks have payoff at most zero. For equality
+in the limiting bound, take the constant $-1$ connector $P\to C$
+followed by the mark with guard $z=(2,2)$. The displayed matrix
+for that mark has unscaled column minima $-2/3$. The two-edge
+word sends raw zero to $(e-5/3)\mathbf1$. Its repetitions give
+rate $(e-5/3)/2$, and the preparation loops give rate zero.
+$\square$
+
+The ordinary proofs use q61-quadratic-false-return.txt and the
+compiler and marking in q61-two-coordinate-decision.txt and
+q61-return-reward-response.txt (§§8, 10). Rational $e$ keeps
+the payoffs in $\mathbb Q(\sqrt2)$. Exact finite-time
+computation of the original value and membership in
+$\mathbb Q(\sqrt2)$ remain open for general primitive inputs in
+Meyerovitch–Young Question 6.1.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

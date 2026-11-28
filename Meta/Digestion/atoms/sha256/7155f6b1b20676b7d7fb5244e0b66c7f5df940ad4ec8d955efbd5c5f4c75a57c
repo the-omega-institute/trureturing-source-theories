@@ -1,0 +1,2 @@
+**形式化范围。** The frozen Lean module `MeyerovitchYoungQ61AssignmentGuards` covers the complete-Bob endpoint recurrence and free-endpoint word payoff, assignment equality on closed guards, finite-walk telescoping with a supplied potential, and realization of bounded difference guards. The CM2 simulation, four attainment equivalences and witness-length conclusions in Theorem 8.1 are ordinary mathematical proofs. Lean formalization of Theorem 8.1 is outstanding.
+

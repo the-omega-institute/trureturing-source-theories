@@ -1,0 +1,13 @@
+**Proposition 19.2 (Four physical labels with reflected branches).**
+Take $W=1$, $a=\sqrt2-1$, and let $J(y)=y$ on $(0,1/2)$ and
+$J(y)=3/2-y$ on $(1/2,1)$, restricting these charts to the interiors
+of the four cells below. With one Alice vertex, four unit-duration
+loops and two complete Bob states, the following labels give a
+physical game of value $0$. Put $k=1/4$.
+
+| Label | Closed guard $I_s$ | Uncut signed action | Center gain $\tau_s$ |
+| --- | --- | --- | --- |
+| $1$ | $[0,1/2-a]$ | $y+a$ | $-ka$ |
+| $2$ | $[1/2-a,1/2]$ | $3/2-a-y$ | $k(1/2-a)$ |
+| $3$ | $[1/2,1/2+a]$ | $1/2+a-y$ | $k(1/2-a)$ |
+| $4$ | $[1/2+a,1]$ | $y-a$ | $-ka$ |

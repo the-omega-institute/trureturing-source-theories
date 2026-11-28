@@ -1,0 +1,47 @@
+**Counterexample to the cap $2p-1$.** Take the machine that
+increments counter 1 once and jumps to Halt. Use $e=7/4$.
+The original unperturbed mark at guard $(2,2)$ has matrix
+
+$$
+ \frac13\begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix}.
+$$
+
+Its column minima are $-2/3$. The constant $-1$ connector
+$P\to C$ followed by this mark gives $p=2$ and $g=1/12$,
+with terminal score $(1/12)\mathbf1$.
+
+The exact replay uses the four prelude edges
+$P\to X\to Y\to S\to I$ with seed $1$, the three transfer
+edges $I\to L\to R\to H$ of row $(1,10,1,10)$ with no internal
+loops, the edge $H\to C$, ten cleanup loops and the $(2,2)$
+mark. The first register takes the successive values
+$0,0,0,1,1,0,10,10,10,9,\ldots,0,0$ and the second is zero.
+With $\theta=\sqrt2-1$, use the half-open lift
+$z=(c_v+\{\theta n\},c_v)$ at phase $v$ and register $n$,
+where $c_P=0$ and $c_v=2$ elsewhere. These lifts satisfy the
+closed guards and have raw mean-zero score
+$(-(z_1+z_2),2z_1-z_2,2z_2-z_1)/3$. The diagonal comparisons
+of §8 make each of the 19 updates tight. Exact min-plus replay
+over $K$ gives terminal raw zero, terminal rewarded score
+$(7/4)\mathbf1$ and, after two copies, $(7/2)\mathbf1$ at
+$T=38$.
+
+A complete segment of length at most $2p-1=3$ must use a
+connector, since a guarded $P\to C$ path needs at least eight
+edges even before the mark. The last connector lands outside
+$P$ and is followed by a guarded edge. It loses at least $1$
+in mean and leaves a constant score. On that score the next
+guarded edge has column-0 deficit $\max(l_1,l_2)\ge2$, so
+the segment loses at least $5/3$ in total before reward.
+Each such segment uses at least two edges. Paying at most $e$
+for the first mark and using the nonincreasing mean on the
+suffix gives, for either start convention,
+
+$$
+ H_{38}^{\rm cap,\ D=3}(7/4)
+ \le 7/4+(38/2)(7/4-5/3)=10/3<7/2\le H_{38}(7/4).
+$$
+
+The corrected cap retains the 19-edge piece, since
+$k_\ast\ge93$ and $D\ge185$ in this example. $\square$
+
