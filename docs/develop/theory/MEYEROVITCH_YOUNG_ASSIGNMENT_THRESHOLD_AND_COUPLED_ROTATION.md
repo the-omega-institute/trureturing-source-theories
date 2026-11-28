@@ -307,3 +307,89 @@ The assignment means are $g(e)=2\alpha/3$ and $g(h)=c$. When $g(e)=\lambda$, its
 **结果范围。** The finite-graph case gives exact value recovery and field membership. In the complete-Bob infinite-graph case the test decides the single closed comparison $V\ge\lambda$, equivalently $V=\lambda$. At equality the exact value is the computed $\lambda$. When $V<\lambda$ the test returns a field-valued upper bound. Exact recovery and field membership remain open for general inputs in Question 6.1, including the general certified infinite-graph case with $V<\lambda$. The proofs and independent arithmetic review are in ordinary mathematics. Lean formalization is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 8. 增补二·Undecidable exact attainment at value zero
+
+**本批导航。** Section 8 extends the original game of §2 to a family with two independently varying score coordinates, beyond the coefficient-line hypothesis of §6. Section 9 records the sources and proof status.
+
+**Theorem 8.1 (Exact attainment with two score coordinates).** There is an effective family of finite primitive Alice games with complete three-state primitive Bob and all payoffs in one fixed finite alphabet in $K=\mathbb Q(\sqrt2)$. In every game the value $V$ and the minimum-assignment cycle bound $\lambda$ are both zero. At a phase inside the simulated computation, physical tight prefixes that can complete their current transfer have a score closure containing a square and irrational coefficient pairs contained in no finite union of affine lines. Each of the following predicates is $\Sigma^0_1$-complete under computable many-one reductions on the family.
+
+1. The maximum offline payoff at some positive horizon is exactly zero.
+2. From physical zero there is a tight walk traversing a specified edge with a singleton tight guard.
+3. There is a positive-length tight closed walk from some real virtual score, with both phase and projective score returning.
+4. Some eventually periodic legal Alice word has asymptotic payoff rate $V$ from physical zero.
+
+In a yes-instance the least horizon in (1) equals the least eventual period length in (4). Neither length has a computable upper bound in terms of the game description length.
+
+**Proof.** Alice chooses an entire legal word before Bob minimizes over walks with both endpoints free. Write $A=(A_0,A_1,A_2)$ for the endpoint scores, initialized at $(0,0,0)$, and put $b(A)=\sum_j A_j/3$ and $z=(A_1-A_0,A_2-A_0)$. Each Alice edge has an actual payoff matrix $M_e$, one entry per Bob edge. Splitting off the last Bob edge gives $F_e(A)_j=\min_i(A_i+M_e(i,j))$. For a word $w$, $W(w)=\min_j F_w(0)_j$ and $V=\lim_{n\to\infty}\max_{|w|=n}W(w)/n$, with free Alice starts in the maximum. Monotonicity and equivariance under a common score shift bound the difference between terminal minima from any two finite starts by their initial sup-norm distance, uniformly in the word length.
+
+*Closed lifts and literal payoffs.* Put $\theta=\sqrt2-1$. The phase $P$ uses the closed square $[0,1]^2$ for $z$, and all other phases use $[2,3]^2$. Write $c_v=0$ at $P$ and $c_v=2$ elsewhere, and $t=z-(c_v,c_v)$ for the lift. An operation adds $\theta d$ on the two circles for some $d\in\mathbb Z^2$, with optional tests that specified source circles equal zero. For each tested coordinate allow both $t_i=0$ and $t_i=1$. For each integer wrap $|k_i|\le |d_i|+1$ impose $t'_i=t_i+\theta d_i-k_i$ in the target interval, using $[0,1]$ or a specified literal singleton. Retain every nonempty closed rectangle in the source, including points and segments. The wrap bound follows from $|t_i-t'_i|\le1$ and $0<\theta<1$. This enumerates every permitted transition from every lift, including both representatives at a cut when the target permits them. In projective coordinates each branch is a translation by $\eta_i=c_{v'}-c_v+\theta d_i-k_i$.
+
+For a retained guard $[l_1,u_1]\times[l_2,u_2]$, make a distinct Alice edge with $\eta_0=0$ and matrix
+
+$$
+ M_e(i,j)=\eta_j-\frac{\eta_1+\eta_2}{3}+C_{ij},\qquad
+ C=\begin{pmatrix}0&u_1&u_2\\ -l_1&0&1\\ -l_2&1&0\end{pmatrix}.
+$$
+
+The diagonal candidates sum to the input sum, so $b(F_e(A))\le b(A)$. Equality requires every diagonal candidate to attain its column minimum. Their comparisons give the four guard inequalities and $|z_1-z_2|\le1$, already implied by the source square. Equality therefore holds exactly on the closed guard, ties included, and the actual update there is $z\mapsto z+\eta$. At any guard point, summing the comparisons against any permutation cancels the input scores and proves that the minimum assignment sum is zero. Add an edge of constant matrix $-1$ for every ordered pair of Alice phases. It outputs the input minimum minus one in every column, so the mean falls by at least one. Both adjacency matrices are positive. The assignment weights, given by the minimum assignment sums divided by three, are zero on the guarded branches and $-1$ on the connectors. Their maximum Alice cycle mean $\lambda$ is zero, by the $P$ loops below. Throughout this construction tight means zero loss of mean.
+
+*Transfer with real inputs.* Write $[x]$ for reduction modulo one. The encoding $n\mapsto[\theta n]$ is injective on $\mathbb Z$. With $a,b,r,s$ positive integers and $r\le b$, a transfer has fresh phases $L,R$ and the operations
+
+$$
+\begin{aligned}
+q\to L &\quad \text{test circle 2, add }(-r,0),\\
+L\to L &\quad \text{add }(-b,a),\\
+L\to R &\quad \text{test circle 1, add }(s,0),\\
+R\to R &\quad \text{add }(1,-1),\\
+R\to q'&\quad \text{test circle 2, add }(0,0).
+\end{aligned}
+$$
+
+Here and below, adding an integer pair means adding its $\theta$ multiple on the circles, and a test requires circle zero. If there are $k$ loops at $L$, its exit pins the original first circle to $[\theta(bk+r)]$, even for arbitrary real input. The second circle at $R$ is then $[\theta ak]$, so the final test requires exactly $ak$ loops at $R$. Thus the completed passages are precisely $(bk+r,0)\to(ak+s,0)$ in integer register notation, $k\ge0$. Each such passage exists by the closed-lift construction. A wrong residue or an overrun can extend a prefix but cannot complete the passage.
+
+*Machine and entry.* Use deterministic CM2 halting as in [5]. The universality construction and the mechanized many-one reductions in [6] give hardness, and step-by-step simulation gives recursive enumerability. A CM2 increment advances to the next index. Its decrement instruction falls through to the next index on zero and otherwise decrements and jumps to its specified index. Map every out-of-range index to a terminal phase $H$, for the initial pointer as well as for all jump and fall-through targets. Prefix counter-initializing increments from two zeros, transferring control to the mapped initial pointer of the given instance. An empty initializer enters that pointer directly. If the resulting entry is $H$, insert an increment of the first counter followed by a test that decrements it and jumps to $H$ on the positive branch. The zero branch can also jump to $H$. The decrement succeeds and restores the counter. Name the resulting nonterminal entry $q_0$. This effective normalization preserves halting, including immediate termination.
+
+At instruction boundaries after $t$ machine steps the registers are $(u2^i3^j5^t,0)$, where $i,j$ are the counters and the seed $u$ is positive and coprime to $6$. For the counter with prime $p\in\{2,3\}$, use the following transfer parameters in the order $(b,a,r,s)$, with separate phases for each allowed row and residue.
+
+$$
+\begin{aligned}
+(1,5p,1,5p)&\quad \text{increment, }n\mapsto 5pn,\\
+(p,5,p,5)&\quad \text{positive decrement, }n\mapsto 5n/p,\\
+(p,5p,r,5r)&\quad \text{zero branch for }r=1,\ldots,p-1,\quad n\mapsto 5n.
+\end{aligned}
+$$
+
+For a test, precisely the positive row completes when $p\mid n$, and otherwise precisely the row for the nonzero residue completes. Hence the machine control and the counter tests agree on the encoding. Every completed passage strictly increases the decoded positive integer even outside the prime encoding, since $5>p$.
+
+At $P$ the two preparation loops add $(1,0)$ and $(0,1)$. A zero-displacement move leads to $X$, whose loop adds $(-1,0)$ and whose exit to $Y$ tests circle 1 and adds zero. At $Y$ the loop adds $(0,-1)$, and its exit to $S$ tests both circles and adds $(1,0)$. At $S$ the loop adds $(6,0)$ and the exit to $q_0$ adds zero, both testing circle 2. This starts the machine at $(1+6h,0)$ for $h\ge0$. Every physical preparation can be cleared by this prelude. From $H$, a circle-2 test and zero displacement lead to $C$. At $C$ the loop tests circle 2 and adds $(-1,0)$. The return $C\to P$ tests both circles, adds zero and requires literal output $z=0$. Its four branches have singleton inputs with $t\in\{0,1\}^2$. Designate the one with $t=(0,0)$. Half-open representatives in $[0,1)^2$ are available at every step of a halting simulation and its cleanup, and they reach this designated branch.
+
+The operation templates are finite across all machines. In particular $|d_i|\le15$, the offsets are $0$ and $2$, and the target intervals are $[0,1]$ or $\{0\}$. The finite wrap enumeration, exact intersections and matrix formula give a fixed finite payoff alphabet including $-1$. Scaling by three puts the alphabet in $\mathbb Z[\sqrt2]$ and preserves the four predicates at zero.
+
+*Value, dimension and physical return.* Every physical word has $W(w)\le b(F_w(0))\le0$. At every horizon the preparation loops from physical $P$ keep the mean zero and $z\in[0,1]^2$, so their payoff is $-(z_1+z_2)/3\ge-2/3$. Thus $V=0$. The half-open preparation scores are dense in $[0,1]^2$, with $\sqrt2$ coefficient pair $(n,m)$ on using the two loops $n,m$ times. One tight path can visit every open rectangle infinitely often by successively advancing the two coordinates to the requested intervals at increasing counts. Inside the first valid transfer, $r=1$ and $b\mid6$ for either an increment or a zero branch at residue 1. Starting from seed $1+6h$, after $k$ loops at $L$ the coefficient pair is $(6h-bk,ak)$ for $0\le k\le6h/b$. This prefix can complete by continuing to $6h/b$ loops. Each fixed $k$ gives infinitely many points on a different horizontal line, so no finite union of affine lines covers the pairs. Choosing $k$ by density of $[\theta ak]$, then arbitrarily large $h$ by density of $[\theta(6h-bk)]$, gives density in the transfer square.
+
+If the machine halts, simulate it, clear the first register at $C$ and take the designated return to $P$. The mean stays zero, and the terminal $z=0$ makes the final raw score exactly $(0,0,0)$. Conversely a positive word of payoff zero forces its final raw score to be zero, since its minimum is zero and its mean is nonpositive. Every step is then tight. The source and target squares force the initial and final phases to be $P$. A nonempty preparation-only word has a nonzero nonnegative displacement pair and cannot return to circle zero. Therefore a saturating word uses a return from $C$. From physical zero, any tight path to such a return or to the designated branch must start at $P$, complete the prelude from one of the allowed seeds and simulate the machine through $H$. All seeds represent the same initial counters. This proves (1) and (2) equivalent to halting and also works with Alice prescribed to start at $P$.
+
+*Real cycles and periodic words.* A real tight closed walk using a return can be cyclically started just after that return at literal zero in $P$. Its next return forces halting by the physical argument. Without returns, a nonempty walk confined to one phase has a nonzero integer drift, either repetitions of one fixed nonzero drift or a nonnegative combination of the two $P$ drifts. It cannot close on the circles. A return-free cyclic walk using multiple phases has an instruction boundary. Indeed $P,X,Y,S$ progress toward the instructions, $H$ leads only to $C$, and each $L,R$ pair has its own entry and exit. Cutting at an instruction boundary decomposes the walk into completed transfers. Their strict increase on decoded positive integers precludes a return to the initial register. This proves (3) equivalent to halting for arbitrary real virtual inputs.
+
+For an eventually periodic physical word, let $w$ be one period. Every projective output belongs to a common compact domain $D$ defined by the spread bound $\max A_i-\min A_i\le B$, where $B$ is the maximum difference in absolute value between two entries of one row of any edge matrix. Each column minimum differs from another column minimum by at most $B$, by comparison using the same row. The domain contains zero as well. For each $N$, the mean loss of $w^N$ is a continuous nonnegative function of the initial projective score in $D$. If its zero set is empty, compactness gives a strictly positive lower bound on the loss in every $N$-period block. The limiting upper payoff rate is then strictly negative, since the prefix is finite, the minimum is at most the mean, and the remaining edges have nonnegative loss. At optimal rate zero the nested zero sets thus have a common point. Its infinite tight trajectory repeats the same translation each period. Boundedness forces the total translation to be zero, so one period gives (3). Conversely, repeating a virtual tight closed walk keeps all its prefix payoffs bounded by periodicity of the score differences and constancy of the mean. The uniform comparison of starts transfers rate zero to physical zero. A finite connector can precede the repetitions for a prescribed Alice start. This establishes (4). A saturating physical word repeats with its own length as a period. An optimal period yields a tight closed walk that can be rotated just after a return to give a saturating physical word of the same length. These two implications prove the equality of the least lengths.
+
+Enumerate finite words for (1) and (2) and evaluate the recurrence or guards exactly over $K$. A single zero word certifies the horizon maximum since all words have payoff at most zero. For (3) and (4), enumerate positive-length closed phase words of translation branches. Test zero total translation and intersect all guards pulled back by the prefix translations. This is an exact field computation even for singleton intersections, and it tests a period without searching for a physical preperiod. These procedures give recursive enumerability. The halting reduction gives completeness. A computable length bound on either minimum would decide halting by bounded enumeration. $\square$
+
+## 9. 本批的来源、边界与核验
+
+**文献表态。** Meyerovitch and Young [1] supply the graph conventions, the offline payoff in equation (6) and Question 6.1. The reduction in §8 uses the guarded realization of §2. The coefficient-line decision in §6 and the two-coordinate toll reduction in `q61-nondiscrete-two-coordinate-next/proof.txt` are local antecedents. [arXiv record](https://arxiv.org/abs/2603.21449) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+[5] Andrej Dudenhefner, *Certified Decision Procedures for Two-Counter Machines*, FSCD 2022, Definition 2 and Theorem 6. Definition 2 fixes the CM2 instruction semantics. Theorem 6 states undecidability using universality. [Paper](https://doi.org/10.4230/LIPIcs.FSCD.2022.16)
+
+[6] Coq Library of Undecidability Proofs, `MM2_undec.v` and `MM2_HALTING_to_MM2_ZERO_HALTING.v`, for the mechanized many-one reduction chain underlying the hardness input. [MM2 halting](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/MM2_undec.v) · [Zero-counter reduction](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/Reductions/MM2_HALTING_to_MM2_ZERO_HALTING.v)
+
+[7] Pascal Koiran, Michel Cosnard and Max Garzon, *Computability with low-dimensional dynamical systems*, gives background on simulation in bounded dimension. [Paper](https://doi.org/10.1016/0304-3975(94)90229-1)
+
+**产地与核验。** The ordinary proof is from `q61-two-coordinate-decision.txt`, SHA-256 `92a2e92df669057d7ca90d203daf0a9ea323962c3f4c614e19738f3594481279`, approved by an independent Codex session via SSHX (`6b0aea3de35851761fa9cc11`). The research workspace preserves `consensus-rnd/sshx/6b0aea3de35851761fa9cc11/attempt-1/result.json` and `verification.log`. The Python 3 block between `BEGIN PYTHON` and `END PYTHON` in the proof source replays a 296-edge raw-zero return and its repetition, all four singleton lifts, a short offline enumeration, 25 preparation pairs, 25 transfer pairs, both nonzero residues modulo three and a search of 20 horizons for a nonhalting example. The independent audit also checked a 61-edge return for a normalized immediately terminal input. The general conclusions use the ordinary proof above.
+
+**形式化范围。** The frozen Lean module `MeyerovitchYoungQ61AssignmentGuards` covers the complete-Bob endpoint recurrence and free-endpoint word payoff, assignment equality on closed guards, finite-walk telescoping with a supplied potential, and realization of bounded difference guards. The CM2 simulation, four attainment equivalences and witness-length conclusions in Theorem 8.1 are ordinary mathematical proofs. Lean formalization of Theorem 8.1 is outstanding.
+
+**结果范围。** On this family $V=0\in K$ and for every $\tau\in K$ the closed comparison $V\ge\tau$ holds exactly when $\tau\le0$. Arbitrarily long tight walks already exist at $P$ on every input. The undecidable predicates require an exact finite payoff, a specified tight branch, a real tight cycle, or periodic optimality. Exact finite-time value recovery and field membership for general primitive games in Question 6.1 remain open. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
