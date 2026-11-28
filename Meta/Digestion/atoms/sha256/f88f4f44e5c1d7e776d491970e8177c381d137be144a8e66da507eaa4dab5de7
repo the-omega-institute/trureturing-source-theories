@@ -1,0 +1,28 @@
+## 20. Exact values for deterministic signed interval exchanges
+
+Use the complete two-state min-plus model of §19 over
+$K=\mathbb Q(\sqrt2)$. In the literal game Alice has one vertex,
+chooses the entire loop word before Bob moves, and Bob minimizes over
+paths with both endpoints free. The durations $\ell_s$ are one. We also
+allow finite families of composable two-state return labels at a common
+interface, with their actual positive integer durations and exact
+min-plus products. For a return family, the result computes its physical
+period-rate supremum. This gives the original game's value whenever a
+reduction has established equality of the two suprema.
+
+Write $x$ for the signed Bob score difference and suppose each actual
+phase map $f_s$ preserves $X=[0,W]$, with $W\in K$ and physical start
+$x=0$. In the notation of §19, label $s$ has closed guard $I_s$,
+$p_s(x)=\operatorname{clip}_{I_s}(x)$, and
+
+$$
+ f_s(x)=\varepsilon_s p_s(x)+\kappa_s,\qquad
+ r_s(x)=\tau_s-\tfrac12|x-p_s(x)|.
+$$
+
+For $W>0$, suppose the guard endpoints partition the interior of $X$
+into open intervals with exactly one uncut label on each. The
+corresponding open signed images have disjoint interiors and fill
+$X$ up to finitely many points. Guards meeting $X$ in empty sets or
+singletons are allowed. These hypotheses are finite tests over $K$.
+
