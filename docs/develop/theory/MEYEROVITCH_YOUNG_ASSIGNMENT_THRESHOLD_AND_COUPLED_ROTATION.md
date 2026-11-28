@@ -906,3 +906,378 @@ arXiv:2603.21449v1, Question 6.1.
 [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 14. Linear response and finite inter-mark reduction for the original matrices
+
+Use the unscaled compiler of §8 and reward $e$ on the four original
+singleton returns $C\to P$ of §10. Write $K=\mathbb Q(\sqrt2)$ and
+let $\mathcal R$ denote these marked edges. The constant $-1$ connectors
+are unmarked. Alice chooses an entire legal word $w$ before Bob
+minimizes. Bob has all nine transitions on the states $0,1,2$ and
+both his endpoints are free. Thus the physical initial score is
+$A=0$, and the actual min-plus update is
+
+$$
+ F_f^e(A)_j=\min_i(A_i+M_f(i,j)+e\mathbf1_{\mathcal R}(f)),\qquad
+ W_e(w)=\min_j F_w^e(0)_j .
+$$
+
+Here $F_w^e$ composes the updates in play order, $F_w=F_w^0$,
+and $r(w)$ counts marked occurrences. Put
+$\mu(A)=\sum_j A_j/3$ and $L_w(A)=\mu(A)-\mu(F_w(A))$.
+Monotonicity and common-shift equivariance imply sup-norm
+nonexpansiveness for every word. They also give
+$F_w^e(A)=F_w(A)+er(w)\mathbf1$. The zero-sum diagonal shifts of
+guarded matrices and the connector update
+$A\mapsto(\min A-1)\mathbf1$ give nonnegative unperturbed mean loss
+on every input. The losses telescope along the actual trajectory, so
+$W_e(w)\le er(w)-L_w(0)$.
+
+Set $B=\max_{f,i,j,l}|M_f(i,j)-M_f(i,l)|$. Comparing two column
+minima through a row minimizing one column gives
+$\operatorname{osc}(F_f^e(A))\le B$. For
+$H_T(e)=\max_{|w|=T}W_e(w)$ with free Alice endpoints, the prefix
+score at time $s\ge1$ is coordinatewise at most $(H_s(e)+B)\mathbf1$.
+Hence $H_{s+t}(e)\le H_s(e)+H_t(e)+B$. Subadditivity and bounded
+entries give the finite limit $V(e)=\lim_{T\to\infty}H_T(e)/T$.
+The connectors give $H_{T+1}^P(e)\ge H_T(e)-1$ and
+$H_T^P(e)\le H_T(e)$, where the superscript prescribes Alice's
+start at $P$ with free terminal phase. Both limits agree.
+
+**Theorem 14.1 (Exact linear window).** Suppose the machine halts.
+Let $p_\ast$ be the shortest length of a legal $P$-to-$P$ word
+from raw zero with one mark, on its last edge, and zero unperturbed
+total mean loss. Put
+
+$$
+ c=\frac{1}{9^2\cdot96\max(1,p_\ast-1)}.
+$$
+
+For every real $0\le e\le c/3$,
+
+$$
+ V(e)=\frac{e}{p_\ast},\qquad V'_+(0)=\frac{1}{p_\ast}.
+$$
+
+The interval and a witnessing word are computable on the halting
+branch by exact arithmetic in $K$.
+
+**Proof.** The halting witness of §8 supplies a tight return with
+a single final mark. Every zero-loss word has zero loss at each
+step, so its final mark sends the projective score to zero and
+preserves its zero mean. Its terminal raw score is zero.
+
+For any eligible shorter word of length $n<p_\ast$, minimality
+gives positive loss from zero. By the entry and conjugate bounds
+of §12, each terminal coordinate is an attained sum of $n$ entries
+in $\tfrac13\mathbb Z[\sqrt2]$. Its mean $y$ lies in
+$\tfrac19\mathbb Z[\sqrt2]$ and its quadratic conjugate satisfies
+$|y^\ast|\le96n$. The nonzero integer norm of $9y$ gives
+$|y|\ge1/(9^2\cdot96n)\ge c$. Thus every such word has zero-start
+loss at least $c$.
+
+At a marked edge with guard $q=(q_1,q_2)\in\{2,3\}^2$, let $U$
+be the mean-zero score with differences $q$. Its column shifts are
+$-U_j$. At $U$ the three diagonal candidates, all candidates
+in row 0 and all candidates in column 0 equal zero. The remaining
+two candidates are nonnegative since $|q_1-q_2|\le1$. For arbitrary
+$A$, put $v=A-U$ and $d_j=A_j-U_j-F_f(A)_j$. These deficits are
+nonnegative and sum to $3\ell$, where $\ell$ is the mark's mean loss.
+The row and column ties give $v_0-v_j\le d_0$ and
+$v_j-v_0\le d_j$ for $j=1,2$. Consequently
+$\operatorname{osc}(v)\le d_0+\max(d_1,d_2)\le3\ell$.
+Monotonicity confines all output coordinates to
+$[\min v,\max v]$. A triple differs from its mean by at most two
+thirds of its spread, so
+
+$$
+ \|F_f(A)-\mu(F_f(A))\mathbf1\|_\infty\le2\ell.
+$$
+
+Consider a physical length-$T$ word with $r\ge1$ marks and total
+unperturbed loss $L$. Each complete segment after one mark through
+the next has exactly one final mark. Call it short if its length
+is less than $p_\ast$, and let $m$ count short segments. For a
+short segment let $L_i$ be its actual loss and $\ell_i$ the loss
+on its preceding mark. Centering the preceding mark's output at
+its mean, the displayed estimate and nonexpansiveness give
+$|L_i-L_{w_i}(0)|\le2\ell_i$. Hence $L_i+2\ell_i\ge c$.
+The short segments are disjoint and the preceding marks are
+distinct. Each of the two sums of losses is at most $L$, even
+when a preceding mark is itself in an earlier segment. Thus
+
+$$
+ cm\le3L,\qquad p_\ast(r-1-m)\le T .
+$$
+
+The initial mark contributes at most $e$ and the final unmarked
+suffix cannot increase the mean. Including words without marks,
+for which the payoff is at most zero, we obtain for $0\le e\le c/3$
+
+$$
+ W_e(w)\le e+(e/p_\ast)T+em-L\le e+(e/p_\ast)T .
+$$
+
+A shortest tight word returns raw zero to $e\mathbf1$ under reward.
+Its $k$-fold repetition has payoff exactly $ke$ at time $kp_\ast$.
+The common value limit gives the claimed equality for both Alice
+start conventions. Enumerating one-mark words by length and
+testing their unperturbed mean exactly terminates on the halting
+branch. The positive finite minimum of the shorter losses, when
+such words exist, can replace $c$. $\square$
+
+Together with §12 this yields the small-reward classification for
+the original matrices. For $e\le0$ the value is zero, by the
+tight preparation loops and nonnegative losses. On nonhalting
+instances with Halt reachable in the instruction graph including
+both outcomes of tests, $e^2/(2\Lambda)\le V(e)\le5832e^2$ for
+$0<e\le1$, with $\Lambda$ as in Theorem 12.1. If Halt is graph-unreachable,
+$V(e)=\max\{0,(e-5/3)/2\}$ for $e\ge0$. In both nonhalting cases
+the right derivative at zero is zero.
+
+**Theorem 14.2 (Effective all-horizon cap).** Fix $e\in K$ with
+$e>0$. Suppose a legal $P$-to-$P$ word $u$ has length $p$, with one
+mark on its last edge and a certified gain
+$\min F_u^e(0)\ge g>0$, where $g\in K$. Choose an unmarked
+preparation loop at $P$ with map $R$ and define
+
+$$
+ B_0=\max_{0\le r<p}\max(0,-\min R^r(0)),\qquad
+ k_\ast=\min\{k\in\mathbb Z_{\ge0}:kg\ge e+2B+B_0\},\qquad
+ D=\max(2p-1,pk_\ast-1).
+$$
+
+Let $H_T^{\rm cap}(e)$ restrict each complete segment between
+consecutive marks to length at most $D$, leaving the prefix
+through the first mark and the suffix after the last mark unrestricted.
+Then $H_T^{\rm cap}(e)=H_T(e)$ for every $T\ge1$. The equality
+also holds with prescribed Alice endpoints whenever the horizon
+is feasible. The cap is effective in $K$.
+
+**Proof.** Each original inter-mark segment $s$ starts and ends
+at $P$. At a physical mark boundary the input $A$ has spread
+at most $B$. Since there is one mark, the terminal mean is
+at most $\mu(A)+e$ and the terminal spread is at most $B$. Thus
+
+$$
+ \max F_s^e(A)\le\min A+e+2B.
+$$
+
+The same bound holds for arbitrary finite $A$ at $P$. The first
+edge out of $P$ is unmarked. Its row means are at most $2/3$,
+since its guarded residual has row sums at most $2$ and the
+column shifts sum to zero, or it is a constant $-1$ connector.
+Comparing all columns with a row realizing $\min A$ bounds
+the first output mean by $\min A+2/3$. Subsequent steps add
+at most $e$ in mean. The full-square identity branch $P\to X$
+has row-0 column difference $3$, so $B\ge3$. The terminal
+spread bound gives the displayed inequality. This row argument
+also applies when just one initial coordinate is finite and the
+others are $+\infty$.
+
+By monotonicity and shift equivariance
+$F_u^e(A)\ge(\min A+g)\mathbf1$ and
+$\min R^r(A)\ge\min A-B_0$ for $0\le r<p$.
+For a segment of length $n=kp+r\ge pk_\ast$, with $0\le r<p$,
+replace it by the legal word $R^r u^k$ of the same length and
+Alice endpoints, where $R^r$ denotes the $r$ loop edges. Its
+terminal score is coordinatewise at least
+
+$$
+ (\min A+kg-B_0)\mathbf1
+ \ \ge\ (\min A+e+2B)\mathbf1 .
+$$
+
+Every subsequent update preserves this domination. Because
+$k_\ast\ge1$, the new pieces have lengths $p+r\le2p-1$ and $p$
+for the remaining copies. Unreplaced pieces have length at most
+$pk_\ast-1$. Replacing all sufficiently long original inter-mark
+pieces in a maximizing word therefore gives a capped word with
+at least the original payoff. Inclusion gives equality. The
+one-finite-coordinate comparison also gives entrywise domination
+of the corresponding Bob product matrices. $\square$
+
+On the halting branch a tight return supplies $g=e$. The
+construction of §12 supplies a positive return whenever Halt is
+graph-reachable, using $e'=\min(e,1)$ and $g=e'/2$, since increasing
+the reward adds $e-e'$ to every coordinate of a one-mark product.
+For graph-unreachable Halt, Proposition 12.2 gives the exact
+value directly, and the two-edge return supplies positive gain
+when $e>5/3$.
+
+**Counterexample to the cap $2p-1$.** Take the machine that
+increments counter 1 once and jumps to Halt. Use $e=7/4$.
+The original unperturbed mark at guard $(2,2)$ has matrix
+
+$$
+ \frac13\begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix}.
+$$
+
+Its column minima are $-2/3$. The constant $-1$ connector
+$P\to C$ followed by this mark gives $p=2$ and $g=1/12$,
+with terminal score $(1/12)\mathbf1$.
+
+The exact replay uses the four prelude edges
+$P\to X\to Y\to S\to I$ with seed $1$, the three transfer
+edges $I\to L\to R\to H$ of row $(1,10,1,10)$ with no internal
+loops, the edge $H\to C$, ten cleanup loops and the $(2,2)$
+mark. The first register takes the successive values
+$0,0,0,1,1,0,10,10,10,9,\ldots,0,0$ and the second is zero.
+With $\theta=\sqrt2-1$, use the half-open lift
+$z=(c_v+\{\theta n\},c_v)$ at phase $v$ and register $n$,
+where $c_P=0$ and $c_v=2$ elsewhere. These lifts satisfy the
+closed guards and have raw mean-zero score
+$(-(z_1+z_2),2z_1-z_2,2z_2-z_1)/3$. The diagonal comparisons
+of §8 make each of the 19 updates tight. Exact min-plus replay
+over $K$ gives terminal raw zero, terminal rewarded score
+$(7/4)\mathbf1$ and, after two copies, $(7/2)\mathbf1$ at
+$T=38$.
+
+A complete segment of length at most $2p-1=3$ must use a
+connector, since a guarded $P\to C$ path needs at least eight
+edges even before the mark. The last connector lands outside
+$P$ and is followed by a guarded edge. It loses at least $1$
+in mean and leaves a constant score. On that score the next
+guarded edge has column-0 deficit $\max(l_1,l_2)\ge2$, so
+the segment loses at least $5/3$ in total before reward.
+Each such segment uses at least two edges. Paying at most $e$
+for the first mark and using the nonincreasing mean on the
+suffix gives, for either start convention,
+
+$$
+ H_{38}^{\rm cap,\ D=3}(7/4)
+ \le 7/4+(38/2)(7/4-5/3)=10/3<7/2\le H_{38}(7/4).
+$$
+
+The corrected cap retains the 19-edge piece, since
+$k_\ast\ge93$ and $D\ge185$ in this example. $\square$
+
+**Proposition 14.3 (Exact scalar reduction).** Under Theorem 14.2,
+let $\mathcal S$ be the finite set of legal $P$-to-$P$ words of
+length at most $D$ with exactly one mark, on the last edge.
+For $w\in\mathcal S^+$, let $P_w$ be its rewarded min-plus
+product matrix and $\lambda_{\min}(P_w)$ the minimum cycle mean
+on its complete three-state graph, including self-loops. Then
+
+$$
+ V(e)=\sup_{w\in\mathcal S^+}\frac{\min F_w^e(0)}{|w|}
+     =\sup_{w\in\mathcal S^+}\frac{\lambda_{\min}(P_w)}{|w|}.
+$$
+
+The duration $|w|$ counts original physical edges. The state at
+a mark is described by one of two axes, an excess $x\in[0,B]$
+and a center $h$, with finitely many interval branches per
+segment.
+
+**Proof.** At an original mark with guard $q$ and score $U$ as
+above, the matrix of unperturbed candidates $U_i+M_f(i,j)$ is
+
+$$
+ \begin{pmatrix}
+ 0&0&0\\0&0&1+q_1-q_2\\0&1+q_2-q_1&0
+ \end{pmatrix}.
+$$
+
+Writing $t=\min_i(A_i-U_i)$, column 0 has minimum $t+e$.
+A minimizing row also gives $t+e$ in its own column, and
+all candidates are at least $t+e$. Row 0, when minimizing,
+gives three ties. Every post-mark score thus has the form
+$(m,m+x,m)$ or $(m,m,m+x)$, with $0\le x\le B$.
+The axis labels agree at $x=0$. Put $h=m+x/2$.
+
+For a segment $s\in\mathcal S$ and elevated input coordinate
+$i\in\{1,2\}$, set $a_j=\min_{l\ne i}P_s(l,j)$ and
+$b_j=P_s(i,j)$. Its output coordinates are exactly
+$m+\min(a_j,b_j+x)$. Partition $[0,B]$ at the breakpoints
+$a_j-b_j$ in that interval. On each piece write
+$\min(a_j,b_j+x)=\alpha_j+\sigma_j x$ with
+$\sigma_j\in\{0,1\}$ and $\alpha_j\in K$. Coordinate 0 is
+minimal at the output. Its two gaps are nonnegative affine
+functions with at most one positive gap, so the output axis
+is fixed on each interval interior unless the output is
+scalar. By continuity retain the endpoints with the labels
+identified at zero. If $k$ is the elevated coordinate
+(or $k=1$ for scalar output), then
+
+$$
+ x'=\alpha_k-\alpha_0+(\sigma_k-\sigma_0)x,\qquad
+ h'-h=\alpha_0+x'/2+(\sigma_0-1/2)x .
+$$
+
+For $x'=\pm x+\text{constant}$ the centered increment is
+$(\alpha_0+\alpha_k)/2$. For $x'=r$ constant it is
+$\alpha_0+r/2+(\sigma_0-1/2)x$. The one mark adds $e$
+to every product entry, leaving the projective transition
+and breakpoints independent of reward for that segment.
+The duration of the transition is $|s|$.
+
+Write $\beta=\sup_{w\in\mathcal S^+}\min F_w^e(0)/|w|$.
+It is positive since $u\in\mathcal S$. After the first mark
+the mean is at most $e$ and the spread at most $B$. By
+monotonicity a body $w$ through the last mark has terminal
+minimum at most $\min F_w^e(0)+e+B$. For any unmarked suffix
+from a post-mark score its final minimum is at most the
+incoming mean $m+x/3\le m+B/3$. Consequently the capped
+horizon optimum is at most $\beta T+e+4B/3$, including words
+with at most one mark whose payoff is at most $e$. Theorem 14.2
+gives $V(e)\le\beta$. Conversely each $w$ repeats legally
+at $P$ and monotonicity gives
+$\min F_{w^j}^e(0)\ge j\min F_w^e(0)$. Taking the value limit
+at these horizons proves $V(e)=\beta$.
+
+The normalized minimum of a $j$-edge walk in the product graph
+of $P_w$ converges to its minimum cycle mean. Indeed, subtract
+that mean from every edge weight. Deleting nonnegative cycles
+leaves a walk of length at most two, bounding the shifted
+minimum below uniformly in $j$. Repeating a minimizing cycle
+and taking a partial traversal bounds it above uniformly in
+$j$. This proves
+$\lim_{j\to\infty}\min F_{w^j}^e(0)/j=\lambda_{\min}(P_w)$.
+The repetition lower bound and the fact that each $w^j$
+belongs to $\mathcal S^+$ give the two inequalities needed
+for the second supremum identity.
+
+Equivalently, $V(e)$ is the supremum of
+$\limsup_{k\to\infty}(h_k-h_0)/\sum_{i=1}^k|s_i|$ over
+successive legitimate scalar transitions $s_i\in\mathcal S$
+from physically reachable first-mark scores. Ending at a mark
+gives physical payoff $h_k-x_k/2$, differing from the center
+by at most $B/2$. With a fixed prefix, its length and initial
+center have vanishing effect on the rate, so every such scalar
+rate is at most $V(e)$. Conversely, choose a fixed physical
+prefix reaching a first mark, for example $u$ from $P$. By
+nonexpansiveness, starting any periodic body from its terminal
+score instead of virtual zero changes the final payoff by at
+most the norm of that score, uniformly in the number of
+periods. Repetitions of $w\in\mathcal S^+$ therefore give scalar
+rates at least $\min F_w^e(0)/|w|$. The first supremum identity
+proves the reverse bound. $\square$
+
+For $e\in K$ the segments, their interval endpoints and each
+periodic rate are exactly computable in $K$. The orbit must
+follow its actual branch intervals, with affine reset rewards
+evaluated at the actual incoming excess. Translations and
+reflections can have infinite orbits. The finite interval
+description leaves open exact optimization, attainment of
+the supremum by a period and field membership. A certified
+optimal period gives a value in $K$ by the cycle mean formula.
+Effective real approximation follows also from
+$(H_T(e)-1)/(T+1)\le V(e)\le(H_T(e)+B)/T$, by closing a
+maximizing word with a constant $-1$ connector and using
+subadditivity. The gap is $O(1/T)$.
+
+The ordinary mathematical proofs use
+q61-original-linear-window.txt and
+q61-original-return-one-dimensional.corrected.txt.
+The independent audit
+consensus-rnd/sshx/6b0b0a8ceab740914e08bea6/attempt-1/result.json
+checks the linear window, the corrected cap and scalar formulas,
+including exact quadratic-field replay of the counterexample.
+Exact values at arbitrary reward for the original family
+remain open in general. For arbitrary primitive inputs with
+payoffs in $\mathbb Q(\sqrt2)$, the exact finite-time computation
+of $V(G,H,P)$ and whether it always belongs to that field
+remain open in Meyerovitch–Young Question 6.1.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
