@@ -1,0 +1,264 @@
+**Theorem 20.1 (Exact value for a signed interval exchange).** Under
+these hypotheses the physical value $V$ belongs to $K$ and can be
+computed exactly in finite time. For $W>0$, let $c$ be the largest
+regular component mean, computed as below. Then $V\ge c$. A finite
+linear feasibility test decides $V=c$, allowing different means and
+both periodic and minimal components. If $V>c$, a finite search also
+returns an attaining physical period.
+
+**Proof.** If $W=0$, every label leaves the phase at zero, so the exact
+value is $\max_s r_s(0)/\ell_s$. Assume $W>0$. Let $R_w(x)$ denote the
+center gain of a word from phase $x$ and let $W(w)$ be its actual
+zero-start, free-endpoint payoff. By §19, min-plus nonexpansiveness
+gives $|R_w(x)-W(w)|\le W$, and the supremum of $W(w)/\ell(w)$ agrees
+with the period-rate supremum. In particular, if $V=c$, the potential
+
+$$
+ h(x)=\sup_w\{R_w(x)-c\ell(w)\}
+$$
+
+includes the empty word, takes values in $[0,W]$, and is
+$1/2$-Lipschitz. Indeed each centered gain as a function of the
+initial phase has this Lipschitz constant by comparing the two
+virtual center-zero score vectors in sup norm. Prefixing a label
+gives $r_s(x)-c\ell_s\le h(x)-h(f_s(x))$ for every $s$ and $x$.
+
+Lift the signed exchange to two sheets by sending $(x,\sigma)$ to
+$(f_s(x),\varepsilon_s\sigma)$ on the interior uncut branch. Use
+$z=x$ for $\sigma=+1$ and $z=2W-x$ for $\sigma=-1$. In $z$ every
+branch is a translation. Completing these open intervals by the
+left-closed, right-open convention gives an auxiliary ordinary
+exchange $T$ on $[0,2W)$ of rational rank at most two. The physical
+maps keep every label at the closed guard endpoints.
+
+Boshernitzan's Theorem 2.16 gives finitely many components, with a
+single least period on each periodic component. To find the periodic
+part, repeatedly work on the current invariant remainder. Concatenate
+its finitely many half-open intervals by translations to obtain the
+one-step restriction as another exchange over $K$. At rank one all
+widths, hence all displacements, are integer multiples of a common
+positive step obtained by clearing denominators in their rational
+ratios. The exchange permutes cells of that exact grid, preserving
+the offset in each cell, so the permutation gives all least periods.
+
+At rank two clear denominators in the widths to put the rescaled
+exchange in the integral pattern of Boshernitzan's (5.3) with
+irrational parameter $\sqrt2$. Recompute $k_0$ from (5.5), the
+maximum absolute $\sqrt2$ coefficient among the rescaled formal
+cuts (including the total length) and branch translations.
+For rescaled total length $D$, take an integer
+$j>16k_0^2D(D+1)+4k_0$ and put
+$H=\lfloor(q_{2j}-1)/(2k_0)\rfloor$, where $q_i$ are the continued
+fraction convergent denominators. All comparisons and floors are
+exact. Theorem 7.9 gives a periodic point of period at most $H$ if
+any periodic point exists. For each $1\le m\le H$, split at the
+preimages of the formal cuts at times $0,\ldots,m-1$. On each
+half-open itinerary interval, $T^m$ is a translation, so zero
+displacement gives its entire fixed set there. This includes fixed
+intervals at the left edge and the right-hand choices at formal cuts.
+Remove the union of these fixed sets, invariant under $T$ and
+$T^{-1}$, and record the least period on the refined cells as the
+smallest tested $m$ fixing them. Each nonempty pass removes *all*
+remaining points of at least one original least period. The
+restriction preserves least periods, so Theorem 2.16 ensures that
+only finitely many passes are needed.
+
+On a nonempty rank-two remainder with no detected periodic points,
+Theorem 7.9 bounds the connection lengths by $(H^2+2H)k_0$. Iterate
+each internal formal cut to that bound and collect the connections
+between formal cuts. The partition by their union $C(T)$ and the
+connected components of the interval transition graph give the minimal
+components by Theorem 2.17 and Remark 2.18. Undo the concatenations
+to recover the original chart intervals. Each minimal restriction,
+concatenated in its own interval coordinates, is uniquely ergodic
+with normalized length by Theorem 1.1. On the recorded periodic part,
+refine each least-period set of period $p$ by the branch and chart
+itineraries through times $0,\ldots,p-1$. This finite refinement gives
+cycles of intervals with fixed label sequences because $T^p$ is the
+identity on that set. On the open cells each step translates onto
+the next cell, and the same translation pairs their one-sided
+endpoints. [Boshernitzan, *Rank two interval exchange transformations*](https://doi.org/10.1017/S0143385700004521)
+
+Project the component, periodic itinerary, and chart cuts of both
+sheets to $X$, and include $0,W$ and all physical guard endpoints
+in $X$. Denote this finite set by $E$. A step is regular if it is
+uncut and both ends avoid $E$. A regular block stays in one lifted
+component or periodic itinerary. Every other step is special, with
+output in the finite set
+
+$$
+ Y=E\ \cup\ \{f_s(e):s\in\mathcal S,\ e\in E\}
+       \ \cup\ \bigcup_{s\in\mathcal S} f_s(X\setminus I_s).
+$$
+
+The last union has at most two outputs per label. The sheet exchange
+intertwines the lifted dynamics away from the cut orbits and preserves
+both $\tau_s$ and $\ell_s$. It pairs the minimal length measures and
+the periodic itineraries with equal means on the two orientations.
+For a minimal component its mean is the ratio of the length integrals
+of $\tau_s$ and $\ell_s$, evaluated by splitting at the label cuts.
+For a periodic itinerary its mean is the sum of its cycle gains
+divided by its duration. These are exact field numbers. Let $c$ be
+their maximum and let $C$ be the union of the closures of the
+physical open cells with mean $c$, called critical cells.
+
+On a periodic itinerary the gain and duration differ from those of
+whole periods by bounded remainders. For a minimal component, use its
+concatenated coordinates and take the closure of the two-sided phase
+and cell itineraries of points avoiding all forward and backward cut
+orbits. Include the chart cuts and the extra cuts from $E$ in this
+coding. The product of the closed phase interval and finite cell
+alphabet over integer times is compact, and the shift on the closure
+is a homeomorphism. Over any exceptional phase there are at most
+two itineraries, since a translation and its inverse propagate the
+side of approach through each finite window. A periodic itinerary in
+the closure would have zero total translation over one period.
+Its finite cell block is realized by an actual generic point, which
+would then return to itself, contrary to aperiodicity. Thus an
+invariant probability of the shift gives zero mass to the countable
+collection of exceptional itineraries, since any atom of an
+invariant probability of a homeomorphism is periodic. Off those
+fibres the coding identifies the shift with the exchange, so the
+unique invariant probability is the lift of normalized length.
+Empirical averages of continuous cylinder weights converge uniformly
+to their integrals. Otherwise a sequence of violating empirical
+measures has a weak limit that is invariant by telescoping,
+contradicting uniqueness. Every finite regular physical block has
+an open set of starts with the same itinerary and hence occurs in
+this coding. The duration weight is bounded below by one.
+
+It follows that the largest regular $n$-step rate tends to $c$,
+and the corresponding maximum on any nonempty union of components
+tends to the largest mean there. For the lower bound, choose a
+generic orbit of a maximizing minimal component or an interior
+periodic orbit avoiding the cut orbits. Arbitrarily long regular
+blocks from it also give $V\ge c$ by the free-endpoint comparison.
+At each finite depth, regular feasibility is decided by intersecting
+the open cell conditions pulled back by the successive affine
+branches, with the terminal phase also avoiding $E$.
+
+For later use, suppose every regular $N$-step block in a given
+collection of components has rate at most $\alpha$. Put
+$M=\max(0,\max_s(\tau_s-\alpha\ell_s))$. Chopping a regular prefix
+into $N$-step blocks and a shorter tail bounds its excess over
+$\alpha t$ by $C_0=(N-1)M$ in duration $t$. With one final special
+step the bound is $C_1=NM$, since $r_s\le\tau_s$. An excursion is
+a nonempty word starting at a point of $Y$ whose first special
+step is its last. It ends in $Y$ and includes the case of a single
+special step.
+
+The equality test uses an interpolated potential $h_C$ on $C$ and
+values $H(y)$ for $y\in Y$. Its unknowns are the nodal values of
+$h_C$ and the values on $Y$, all in $[0,W]$. Identify shared
+physical endpoint values and impose $H(y)=h_C(y)$ on $Y\cap C$.
+On critical minimal cells the nodes are their endpoints. On
+critical periodic cells include the endpoints and every point of $E$
+or $Y$ on their closures. Add every isolated uncut special
+source, found at a physical cut or an uncut preimage of $E$.
+Clipped pieces have constant targets and rewards affine between
+guard cuts, which are already included.
+
+Refine these periodic nodes compatibly. Use the common refinement
+of the periodic itinerary cycles and their mirror images under
+sheet reversal, and take the seed nodes on both sheets. Transport
+the seeds on each closed periodic cell through one full cycle, using
+each cell's own affine extension at a shared boundary. In a cycle of
+translated intervals this inserts the same finite list of offsets
+in each interval. The return is the identity also at one-sided
+endpoints. Including both mirror copies before projection gives a
+physical subdivision whose periodic subintervals map onto
+corresponding subintervals, with endpoint order reversed on a
+reflected branch. This interpolation refinement leaves the event
+sets $E,Y$ fixed.
+
+Impose the following two families of linear inequalities.
+
+1. For every physical action from $x\in C$, require
+   $r_s(x)-c\ell_s\le h_C(x)-h_C(f_s(x))$ when its target is in
+   $C$, and use $H(f_s(x))$ for the target otherwise. In the
+   latter case the step is special. Split each source interval at
+   its potential knots, the uncut preimages of target potential
+   knots, the guard cuts, and the exceptional inputs. The
+   inequality on each remaining open piece is affine, so impose
+   both one-sided limits and test all actual labels at the
+   isolated cut points.
+2. For excursions from $y\in Y\setminus C$ to $y'\in Y$ of
+   gain $g$ and duration $t$, require $g-ct\le H(y)-H(y')$.
+   If $Y\setminus C$ is nonempty, choose $\alpha$ strictly
+   between the largest noncritical mean and $c$. The uniform
+   bounds give a finite search for $N$ with all noncritical
+   regular $N$-step rates at most $\alpha$. Any regular prefix of
+   such an excursion stays noncritical. The preceding block
+   estimate gives $g-ct\le C_1-(c-\alpha)t$. For
+   $t\ge(C_1+W)/(c-\alpha)$ this is at most $-W$, so the
+   inequality is automatic. Enumerate shorter excursions from
+   each such $y$ by evaluating actual trajectories over $K$.
+   Positive integer durations make the enumeration finite.
+
+Necessity at $V=c$ follows from the potential $h$ above. On each
+critical minimal component, integrate the nonnegative Bellman slack
+against length. Invariance cancels the potential terms and the
+critical mean makes the integral zero. The slack vanishes on each
+open branch by continuity. Differentiation gives
+$h'(x)=\varepsilon_s h'(f_s(x))$ almost everywhere, so
+$\sigma h'(x)$ is invariant in the lift. Ergodicity makes it
+constant almost everywhere on that component, and absolute
+continuity gives the affine pieces of $h$ on the critical minimal
+cells. On critical periodic interiors summing the slack around a
+cycle gives zero because the cycle excess at $c$ is zero. Assign
+the original values of $h$ at every refined node. The regular
+inequalities on periodic pieces extend from the paired nodal
+inequalities by affinity, including the one-sided limits. For a
+clipped piece the target is constant in $Y$ and the reward is
+affine, so its nodal inequalities extend in the same way. An
+isolated special source is itself a node. This gives family 1,
+with $h_C=h$ on the critical minimal cells and $H=h$ on $Y$.
+Telescoping the original $h$ gives family 2.
+
+For sufficiency, split any trajectory into the prefix through its
+first special step, successive excursions, and its regular suffix.
+For an excursion starting in $C$, family 1 telescopes through its
+regular part and the final special step. Its excess is at most the
+starting $H$ minus the ending $H$, by the identifications on
+$Y\cap C$. For other excursions family 2 gives this bound, including
+the omitted long ones. These differences telescope along the
+excursion walk. An initial or final regular block has bounded excess
+by $h_C$ in the critical region and by the noncritical block bound
+elsewhere. Adding the first special step costs at most a fixed
+additional excess, also when the prefix consists of that step alone.
+The same regular bounds apply if there are no special steps. Hence
+the excess of every word over $c$ times its duration is uniformly
+bounded, giving $V\le c$ by the physical comparison and repetition.
+All coefficients of the finite test are in $K$, so ordered-field
+linear elimination decides feasibility.
+
+If the test fails, $V>c$. Enumerate finite-depth regular upper rates
+and exact period rates until a regular $N$-step upper rate $\alpha$
+is below the rate $L$ of a physical period. The convergence to $c$
+and the period-rate supremum ensure termination. Apply the block
+bound with this $\alpha$ to all regular blocks. The continuous
+phase map of the witness period has a fixed point in $X$, which can
+be found by solving the affine fixed-point equations on its finitely
+many pieces. From this start the repeated period has centered rate
+$L$ by the free-endpoint comparison. The orbit contains a special
+step, since otherwise repetition would obey the regular bound at
+$\alpha<L$. Cutting after each special step gives a closed
+excursion walk. Its simple cycles have a duration-weighted average
+rate of $L$, so one has rate at least $L$.
+
+Every simple excursion cycle with rate at least $L$ has duration at
+most $|Y|C_1/(L-\alpha)$, since it has at most $|Y|$ edges and each
+edge has excess over $\alpha$ at most $C_1$. Enumerate the excursions
+and simple cycles within this duration bound. The best rate
+$\lambda\ge L$ exists by the witness, and any longer simple cycle
+has rate below $L$. In an arbitrary excursion walk delete simple
+cycles, each of weight at most $\lambda$ times its duration. The
+remaining walk has at most $|Y|-1$ edges. These edges, the prefix
+through the first special step, and the regular suffix together
+contribute at most $\alpha$ times their duration plus
+$|Y|C_1+C_0$. Thus $V\le\lambda$ by the physical comparison and
+repetition. The maximizing excursion cycle returns to its initial
+phase, and its repeated word attains rate $\lambda$ with physical
+free endpoints by the same comparison. All gains and durations in
+this finite search are exact, so $V=\lambda\in K$. $\square$
+

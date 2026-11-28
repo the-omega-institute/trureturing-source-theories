@@ -1,0 +1,80 @@
+**Proposition 20.2 (A forced interior value on a reflected cycle).**
+Take $W=5/2$, $a=\sqrt2-1$, one Alice loop per row, and unit
+durations. Use the closed guards, uncut maps, and gains below.
+The complete matrices are obtained from the formulas in the proof
+of Proposition 19.2 by reading off $l_s,b_s,\varepsilon_s,\kappa_s$
+and $\tau_s$ from each row. Use the positive-sign formula for every
+singleton row.
+
+| Label | Closed guard | Uncut map | Center gain |
+| --- | --- | --- | --- |
+| $A$ | $[0,1/2]$ | $3/2-x$ | $-1/8$ |
+| $F$ | $[1/2,1]$ | $x$ | $-1/16$ |
+| $B$ | $[1,3/2]$ | $3/2-x$ | $1/8$ |
+| $R$ | $[3/2,5/2-a]$ | $x+a$ | $-a/8-1/32$ |
+| $S$ | $[5/2-a,5/2]$ | $x+a-1$ | $(1-a)/8-1/32$ |
+| $P$ | $\{0\}$ | $x+1/2$ | $0$ |
+| $Q$ | $\{1/2\}$ | $x-1/2$ | $0$ |
+| $D$ | $\{0\}$ | $x+1/4$ | $1/16$ |
+| $N$ | $\{0\}$ | $x+7/4$ | $-5/32$ |
+| $G$ | $\{2\}$ | $x-15/8$ | $7/32$ |
+
+The game has $V=c=0$. At threshold zero every Bellman potential
+must satisfy $h(0)=h(1/2)$ and $h(0)-h(1/4)\ge1/16$.
+Consequently endpoint interpolation on the critical cell $[0,1/2]$
+fails. The special output $1/4$ supplies an interior node, and its
+reflected partner is $5/4$.
+
+**Proof.** All guard images lie in $X$, so their clipped extensions
+preserve $X$. The interiors for $A,B$ exchange by reflection, $F$
+fixes $(1/2,1)$, and $R,S$ rotate $(3/2,5/2)$ by $a$ modulo one.
+Their means are $0,-1/16,-1/32$, respectively, since the rotation
+pieces have widths $1-a,a$. The singleton guards preserve the
+interior exchange. The zero-gain arrows of $P,Q$ force equality of
+the endpoint values of the $A$ cell. The arrow of $D$ forces the
+drop at $1/4$. The two inequalities along the critical $AB$ cycle
+are tight, giving $h(3/2-x)=h(x)+1/8$ on $[0,1/2]$ and pairing
+the two interior data.
+
+One global certificate is
+
+$$
+ h(x)=
+ \begin{cases}
+ |x-1/4|/4 & 0\le x\le1/2,\\
+ 1/16+(x-1/2)/4 & 1/2\le x\le1,\\
+ 1/8+h(3/2-x) & 1\le x\le3/2,\\
+ 3/16+(x-3/2)/8 & 3/2\le x\le5/2.
+ \end{cases}
+$$
+
+It is continuous and $1/4$-Lipschitz. On their guards $A,B$ are
+tight, $F$ has slack $1/16$, and $R,S$ have slack $1/32$ since the
+slope there is $1/8$. For $P,Q,D,N,G$ the differences
+$h(x)-h(f_s(x))$ at their singleton guards are, respectively,
+$0,0,1/16,-5/32,7/32$. At any clipped input $x$, the output is
+$f_s(p_s(x))$ and the guard inequality bounds
+$r_s(x)+h(f_s(x))$ by $h(p_s(x))-|x-p_s(x)|/2\le h(x)$.
+Thus the certificate
+bounds the physical value above by zero. Starting at phase zero,
+$AB$ visits $3/2$ and then returns to zero with zero net gain.
+The physical free-endpoint payoff of $(AB)^n$ is zero for every
+$n\ge1$, giving the matching lower bound. $\square$
+
+Meyerovitch–Young's equation (6) defines the offline free-endpoint
+maximin. Their Question 6.1 asks for finite-time exact value recovery
+and field membership for arbitrary primitive input graphs with costs
+in $K$. Theorem 20.1 addresses the deterministic signed uncut exchange subclass
+of the two-state reduction, with all physical closed choices.
+The unrestricted question, including overlapping uncut interiors
+and arbitrary primitive graphs, remains open. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The game reduction is an ordinary mathematical proof based on
+q61-uncut-interval-exchange-exact-proof.txt and
+q61-orientation-lift-unequal-mean-proof.txt. The independent audit
+at consensus-rnd/sshx/q61-uncut-iet-periodic-01a1da1d-20261129/attempt-1/result.json
+approved the decomposition and feasibility proof and reproduced
+the physical matrices and certificate of Proposition 20.2 in
+exact arithmetic. Lean formalization of this extension remains
+pending.
+

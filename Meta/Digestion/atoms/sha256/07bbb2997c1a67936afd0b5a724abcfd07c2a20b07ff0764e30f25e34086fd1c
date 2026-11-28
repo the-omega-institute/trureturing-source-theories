@@ -1,0 +1,24 @@
+Impose the following two families of linear inequalities.
+
+1. For every physical action from $x\in C$, require
+   $r_s(x)-c\ell_s\le h_C(x)-h_C(f_s(x))$ when its target is in
+   $C$, and use $H(f_s(x))$ for the target otherwise. In the
+   latter case the step is special. Split each source interval at
+   its potential knots, the uncut preimages of target potential
+   knots, the guard cuts, and the exceptional inputs. The
+   inequality on each remaining open piece is affine, so impose
+   both one-sided limits and test all actual labels at the
+   isolated cut points.
+2. For excursions from $y\in Y\setminus C$ to $y'\in Y$ of
+   gain $g$ and duration $t$, require $g-ct\le H(y)-H(y')$.
+   If $Y\setminus C$ is nonempty, choose $\alpha$ strictly
+   between the largest noncritical mean and $c$. The uniform
+   bounds give a finite search for $N$ with all noncritical
+   regular $N$-step rates at most $\alpha$. Any regular prefix of
+   such an excursion stays noncritical. The preceding block
+   estimate gives $g-ct\le C_1-(c-\alpha)t$. For
+   $t\ge(C_1+W)/(c-\alpha)$ this is at most $-W$, so the
+   inequality is automatic. Enumerate shorter excursions from
+   each such $y$ by evaluating actual trajectories over $K$.
+   Positive integer durations make the enumeration finite.
+

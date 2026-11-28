@@ -1,0 +1,20 @@
+**Proposition 20.2 (A forced interior value on a reflected cycle).**
+Take $W=5/2$, $a=\sqrt2-1$, one Alice loop per row, and unit
+durations. Use the closed guards, uncut maps, and gains below.
+The complete matrices are obtained from the formulas in the proof
+of Proposition 19.2 by reading off $l_s,b_s,\varepsilon_s,\kappa_s$
+and $\tau_s$ from each row. Use the positive-sign formula for every
+singleton row.
+
+| Label | Closed guard | Uncut map | Center gain |
+| --- | --- | --- | --- |
+| $A$ | $[0,1/2]$ | $3/2-x$ | $-1/8$ |
+| $F$ | $[1/2,1]$ | $x$ | $-1/16$ |
+| $B$ | $[1,3/2]$ | $3/2-x$ | $1/8$ |
+| $R$ | $[3/2,5/2-a]$ | $x+a$ | $-a/8-1/32$ |
+| $S$ | $[5/2-a,5/2]$ | $x+a-1$ | $(1-a)/8-1/32$ |
+| $P$ | $\{0\}$ | $x+1/2$ | $0$ |
+| $Q$ | $\{1/2\}$ | $x-1/2$ | $0$ |
+| $D$ | $\{0\}$ | $x+1/4$ | $1/16$ |
+| $N$ | $\{0\}$ | $x+7/4$ | $-5/32$ |
+| $G$ | $\{2\}$ | $x-15/8$ | $7/32$ |
