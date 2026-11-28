@@ -3094,3 +3094,169 @@ and the two rate suprema agree. A negative answer transfers only if
 an original attaining period would yield one in the return family.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Undecidability of exact value with a fixed payoff alphabet
+
+Use the offline value of Meyerovitch and Young [1, arXiv:2603.21449v1,
+equation (6) and Question 6.1]. Alice chooses the whole legal word
+before Bob minimizes over walks with both endpoints free.
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+**Theorem 22.1 (Exact value and zero comparison).** There is a
+computable reduction from deterministic CM2 halting to finite games
+with primitive Alice, complete nine-state Bob including loops, and
+payoffs in a single fixed finite subset of $K=\mathbb Q(\sqrt2)$.
+Every output game has $V\in K$. It has $V>0$ if the machine halts
+and $V=0$ otherwise. Under computable many-one reductions, $V>0$
+is r.e.-complete and $V=0$ is co-r.e.-complete for primitive Alice
+and complete nine-state Bob with payoffs in $K$. The hardness
+reductions land within the promise $V\in K$. Even under that
+promise, no algorithm always terminates and computes $V$ exactly
+in a representation with decidable zero comparison.
+
+**Proof.** Use deterministic CM2 halting from two zero counters
+as in §8. Dudenhefner [5, Definition 2 and Theorem 6] gives the
+instruction semantics and undecidability via universality. The
+many-one reductions cited in [6] and the normalization in §8
+give hardness for the zero-counter start. Direct simulation gives
+recursive enumerability. [Dudenhefner, FSCD 2022](https://doi.org/10.4230/LIPIcs.FSCD.2022.16)
+
+Take the compiler of §8 with the four marked $C\to P$ branches
+replaced by the rank-one matrices $R_q(i,j)=\bar q-q_i$ of §13
+at reward zero. Keep the negative all-pairs connectors unmarked
+and multiply every simulation matrix by three, writing $M_e$
+for the result. In the unscaled coordinates the reset loses
+$\operatorname{mean}_i(A_i-q_i)-\min_i(A_i-q_i)$ in mean,
+so it preserves the original singleton tight guard and sends
+every input to a scalar vector. Every simulation edge has
+nonnegative mean loss. Call a legal word from $P$ whose only
+mark is its last edge a segment. It ends at $P$ and sends raw
+zero to $g_S\mathbf1$ with $g_S\le0$. If $g_S=0$, telescoping
+forces every edge to be tight, and the exact guards in §8 force
+the prelude and CM2 computation to reach $H$ before cleanup.
+Conversely a halting computation lifts via the half-open
+representatives of §8 to a zero-loss segment. The tight preparation
+loops at $P$ give unmarked words of every length with payoff at
+least $-2$.
+
+By the fixed templates of §8 and the four reset matrices, the
+scaled entries lie in a fixed finite subset of $\mathbb Z[\sqrt2]$.
+Fix a positive integer $D$ bounding their absolute quadratic
+conjugates, using $|a|+2|b|$ for each entry $a+b\sqrt2$.
+For a segment of length $n$, $g_S$ is the cost of a minimizing
+Bob walk, so $|\overline{g_S}|\le nD$, where the bar denotes
+quadratic conjugation. For $g_S\ne0$, the norm
+$g_S\overline{g_S}$ is a nonzero integer. Consequently
+
+$$
+g_S<0\quad\Longrightarrow\quad g_S\le -\frac{1}{Dn}.
+$$
+
+For each unmarked edge give Alice two parallel copies, with
+clock displacement $d\in\{\theta,\theta-1\}$ for
+$\theta=\sqrt2-1$. In the clock state order $(+,-,m)$, use
+the matrices
+
+$$
+L_d=\begin{pmatrix}d&3&d\\3&-d&-d\\3&3&0\end{pmatrix},
+\qquad L_{\mathrm{mark}}(u,v)=a_u+s_v,
+\qquad a=(3,3,0),\quad s=(0,1,1).
+$$
+
+From any clock input $A$ the mark outputs $s$ plus the scalar
+$\min_u(A_u+a_u)$. In a length-$n$ segment started at $s$, let
+$T_j$ be the sum of the first $j$ displacements. The two diagonal
+paths give clock scores at most $T_j$ and $1-T_j$. The incoming
+edges to $m$ and its zero-cost loop therefore bound the clock gain
+$k_S$ at the mark by
+
+$$
+k_S\le
+\min\left(1,\min_{1\le j<n}\min(T_j,1-T_j)\right),
+$$
+
+with the bound $1$ when $n=1$. Since $T_j\equiv j\theta\pmod1$,
+$\min(T_j,1-T_j)\le\operatorname{dist}(j\theta,\mathbb Z)$.
+For $n\ge2$ the $n$ points $0,\theta,\ldots,(n-1)\theta$ modulo
+one have a circular gap of length at most $1/n$. Its endpoints
+give some $1\le j<n$ with $\operatorname{dist}(j\theta,\mathbb Z)
+\le1/n$. Thus $k_S\le1/n$ for every decoration. To get positive
+gain, choose the displacements that give $T_j=\{j\theta\}$.
+After each unmarked step the scores are exactly $T_j$, $1-T_j$
+and the running minimum in the displayed bound through step $j$.
+All other candidates in the update are at least $3$ because the
+previous scores are nonnegative. Irrationality gives a positive
+running minimum, which the mark reads from $m$. With no unmarked
+steps the mark reads the initial $m$ score of $1$.
+
+Take Bob's nine states to be the pairs $(i,u)$ of simulation
+and clock states, with every directed transition present. Fix
+$\varepsilon=1/(2D)$ and use the payoff
+
+$$
+M_e(i,j)+\varepsilon L(u,v)
+$$
+
+on $(i,u)\to(j,v)$, where $L$ is the clock matrix of the chosen
+Alice edge. The connectors keep Alice primitive, and the two
+finite matrix alphabets make the payoff alphabet fixed across
+all machines. For a fixed Alice word, the choices of a Bob
+walk in the two factors are independent, so the endpoint
+scores factor additively from physical zero or any separable
+initial scores. In particular, after each mark the combined
+scores are a scalar plus the profile $\varepsilon s$ repeated
+at each simulation state. A complete segment from that profile
+adds exactly $G_S=g_S+\varepsilon k_S$ to the scalar. For
+$g_S<0$ this gives $G_S\le-(1/D-\varepsilon)/|S|<0$.
+A segment with $g_S=0$ admits the positive clock decoration.
+
+Let $\rho=\max\{0,\sup_S G_S/|S|\}$ over the decorated segments.
+For any initial Alice phase, the prefix through the first mark
+has scalar at most zero, by the simulation mean bound and the
+clock's zero-cost loop at $m$ from physical zero. The suffix
+after the last mark adds at most $\varepsilon$ to the terminal
+minimum, since the simulation mean cannot increase and the
+clock score at $m$ starts at $1$ and cannot increase. A word
+without marks has payoff at most zero by the same mean and
+loop bounds. Summing the complete segment gains gives
+$W(w)\le |w|\rho+\varepsilon$.
+
+For the lower bound, repeat any segment from the profile
+$\varepsilon s$. Each full copy adds $G_S$ and the last partial
+copy has bounded cost for that segment. By monotonicity and
+shift equivariance the whole word's payoff changes by at most
+$\varepsilon$ on replacing the profile by physical zero.
+The unmarked preparation words give rate at least zero by
+choosing the half-open clock rotation, which has nonnegative
+scores from $s$ and hence scores at least $-1$ from clock zero.
+Thus $V=\rho$. The connector argument of §2 gives the same
+value from every prescribed Alice start.
+
+In the nonhalting case this formula gives $V=0$. In the halting
+case a positive segment rate $r$ exists. Every length-$n$
+segment has rate at most $\varepsilon/n^2$, so only finitely
+many segments can match or exceed $r$. The supremum is then a
+maximum of rates in $K$, attained by repeating a maximizing
+segment. This establishes the promise and both hardness
+directions. An exact output with a decidable zero test would
+decide CM2 halting.
+
+For the semidecision bounds on the entire stated input class,
+let $A_n=\max_{|w|=n}W(w)$. Choose a common connector length
+$h$ for Alice and let $C_0$ bound the absolute costs. Section 2
+gives $V\ge (A_n-hC_0)/(n+h)$. Let $B$ bound the maximum
+difference between two entries in the same row of any payoff
+matrix. After a nonempty prefix $u$ the endpoint scores are
+between $W(u)$ and $W(u)+B$. Splitting any word at time $n$
+therefore gives $A_{n+m}\le A_n+A_m+B$, and iteration gives
+$V\le(A_n+B)/n$. Both bounds are computable over $K$ and
+converge to $V$. Enumerating the lower bounds semidecides
+$V>0$. Enumerating both bounds semidecides $V\ne0$ by finding
+a positive lower bound or a negative upper bound. $\square$
+
+This ordinary mathematical proof answers the exact-computation
+part of Question 6.1 in the negative. The question of field
+membership for arbitrary primitive inputs remains open here.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）

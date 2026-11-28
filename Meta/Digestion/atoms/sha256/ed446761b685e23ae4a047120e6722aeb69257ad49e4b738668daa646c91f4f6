@@ -1,0 +1,7 @@
+## 22. Undecidability of exact value with a fixed payoff alphabet
+
+Use the offline value of Meyerovitch and Young [1, arXiv:2603.21449v1,
+equation (6) and Question 6.1]. Alice chooses the whole legal word
+before Bob minimizes over walks with both endpoints free.
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
