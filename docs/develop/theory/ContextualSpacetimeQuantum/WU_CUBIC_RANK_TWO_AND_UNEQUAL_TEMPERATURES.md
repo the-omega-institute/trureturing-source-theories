@@ -926,3 +926,135 @@ The previously compiled repaired source for `WuTwoTemperatureCubicPhysicalBridge
 [rank-three-connector]: wu-two-temperature-deficit-result.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 10. Quantitative margin on the singular face with a tracial spectator
+
+For each finite $R\ge1$, let $\mu(R)$ be the largest applicable bound in the table. Each band is closed at its finite endpoints.
+
+| Cold cubic-root ratio $R$ | Bound |
+| --- | ---: |
+| $[1,4]$ | $65224348329/2^{62}$ |
+| $[4,16]$ | $30887054938/2^{62}$ |
+| $[16,64]$ | $117014787476/2^{62}$ |
+| $[64,256]$ | $77533375/2^{62}$ |
+| $[256,\infty)$ | $2/(3R^3)$ |
+
+**Theorem 10.1 (quantitative singular-face margin).** Use the physical deficit of Definition 2.1 at Wu’s exponent $s=3$ and actual cap $\beta=3\log R$. Let $r=1$ and let $M$ have spectrum $h(0,y,x,1)$ with $h>0$ and $0\le y\le x\le1$, in any complex orthonormal eigenframe. Then $\Delta_1(M)/h^3\ge\mu(R)$ and $\Delta_1(M)/T\ge\mu(R)/3$. For every finite $R\ge256$ the analytic estimate gives $\Delta_1(M)/h^3>2/(3R^3)$. At $R=1$ use $\alpha(1)=1/2$ and the continuous entropy with $0\log0=0$. The fermionic swap of §7 allows either placement of the tracial factor. [Wu v1][wu] · [Slab proof][rank-three-slab-proof] · [Independent review][rank-three-slab-review]
+
+**Proof (finite bands).** Work at $h=1$. The Section 8 checker evaluates outward integer lower bounds on closed boxes in $(R^{-1/2},\sqrt{x},\sqrt{y})$. By (7.5), the occupation variables in (7.6) obey the closed unit-square constraints used by the checker. Order clipping and closed midpoint splitting retain both endpoints of each band, zero roots and ties. On an accepted box, $L=\operatorname{lower}(\mathrm{box})>0$ gives $\Delta_1\ge L/2^{62}$ throughout the box. Taking the minimum of these integers in each band therefore gives its uniform bound.
+
+Use the Python block in §8 and apply the following local edits to the extracted code. The existing main loop prints the extra return value and accepts the same band arguments $1$ through $4$.
+
+~~~diff
+     accepted = discarded = seen = deepest = 0
++    minimum = None
+@@
+-        if lower(box) > 0:
++        bound = lower(box)
++        if bound > 0:
++            minimum = bound if minimum is None else min(minimum, bound)
+             accepted += 1
+@@
+-    return accepted, discarded, deepest
++    return accepted, discarded, deepest, minimum
+~~~
+
+The replay calls `certify(SCALE >> j, SCALE >> (j-1))` for band $j$, using `SCALE = 1 << 62` to encode the endpoints $[2^{-j},2^{1-j}]$. Recording the accepted integers uses the existing acceptance predicate, bounds and subdivision. The independent replay reported the following tuples. [Independent exact replay][rank-three-slab-review]
+
+| Band $j$ | Closed interval in $R^{-1/2}$ | Accepted | Discarded | Maximum depth | Minimum $L$ |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | $[1/2,1]$ | 545458 | 0 | 28 | 65224348329 |
+| 2 | $[1/4,1/2]$ | 333237 | 0 | 29 | 30887054938 |
+| 3 | $[1/8,1/4]$ | 1989 | 0 | 24 | 117014787476 |
+| 4 | $[1/16,1/8]$ | 1520 | 0 | 28 | 77533375 |
+
+**Proof (analytic margin).** Use the notation of §7 with $h=1$. In (7.1) the spectator energy satisfies $E_s\ge G\ge G_0=((1-a)^2+b^2)/2$, where $a=x^{3/2}$ and $b=y^{3/2}$. Equation (7.8) and $f_H\le(1-a)^2$ give $f\le2G$. For $R\ge256$, the two Hölder overlap bounds and $q\ge U$ give a combined reward minus occupation field of at most $KT/6$. The constants satisfy $K\le1/112$, $\alpha\le9/64$, $d\le6K/R^2$ and $cR^3>21/10$ as in §7. Suppose $\Delta_1\le2/(3R^3)$. Using $cT>0$ and $T\le3$ in (7.1) gives
+
+$$
+(1-2\alpha)G
+\le KT/6+\frac{2}{3R^3}
+\le \frac1{224}+\frac{2}{3\cdot256^3}
+< \frac1{200}<\frac{23}{32\cdot128}.
+$$
+
+Since $1-2\alpha\ge23/32$, this implies $G<1/128$. Hence $a\ge7/8$, $b\le1/8$, $y\le1/4$ and $g\ge3/4$. In (7.6) these bounds give $\kappa>1/2$, $L_0-B_y\ge K/8$ and $B_0\le3K^2(1-a)^2$, using $B\le(17/16)K(1-a)$. With $F\ge0$ and $0\le v_l\le t$, one has
+
+$$
+Q_0(t,v_l)\ge (K/8)t^2-\bigl(d+3K^2(1-a)^2+Ky^3\bigr)t .
+$$
+
+Completing the square bounds the loss by $216K/R^4+54K^3(1-a)^4+6Ky^6$. The three terms are bounded, respectively, by $1/(100R^3)$, $(1/2-\alpha)(1-a)^2$ and $y^3/100$. Also $cTR^3>(21/10)(113/64)>7/2+1/100$. Inserting (7.8) in (7.6), using $T\ge H_T=1+a^2$ and $-F\ge-Uy^2-Vy$, thus gives (7.9) throughout the region forced by the supposition.
+
+At $y=0$, (7.9) gives $R^3\Delta_1\ge7/2$ by continuity. For $z=Ry\ge6$, the rewards satisfy $Uy^2+Vy\le(7/16)y^3$ and the logarithm in (7.9) is nonnegative. This gives $R^3\Delta_1\ge7/2+(21/400)z^3$. For $0<z\le6$, use $\eta\ge(9/4)(1-2/R)$ and $\log432<63/10$ in the logarithmic coefficient of (7.9) to get
+
+$$
+\frac{49}{100}+\alpha\log\frac{H_T}{2y^3}
+\ge \frac{49}{100}+\frac94(1-2/256)-\frac9{64}\frac{63}{10}
+=\frac{23507}{12800}>\frac95.
+$$
+
+As $R^3(Uy^2+Vy)\le(9/4)(z^2+z)$, the resulting polynomial lower bound expands as
+
+$$
+\begin{aligned}
+R^3\Delta_1\ \ge\ P(z)
+&=\frac72+\frac95z^3-\frac94(z^2+z)\\
+&=\frac{419}{625}+\frac{63}{500}(z-6/5)
++\left(\frac95 z+\frac{207}{100}\right)(z-6/5)^2 .
+\end{aligned}
+$$
+
+The quadratic coefficient in the last line is at least $2$ for $z\ge0$. Completing the square gives $P(z)\ge 419/625-(63/500)^2/8=1336831/2000000>2/3$. All cases contradict the supposition. Restoring $h$ uses cubic homogeneity as in §7, and $T\le3h^3$ yields the trace-normalized estimate. [Analytic margin audit][rank-three-slab-review]
+
+## 11. Full-rank slab with one small root
+
+**Theorem 11.1 (strict original deficit with one small root).** Let $1\le r\le R<\infty$ be the two physical cubic-root ratios. At $s=3$ and actual cap $\beta=3\log R$, let $X$ be positive definite and let $M=D_r^{1/6}XD_r^{1/6}$ have spectrum $h(u,y,x,1)$ with $h>0$ and $0<u\le y\le x\le1$ in any complex orthonormal frame. Suppose
+
+$$
+0<u\le\mu(R)/36,\qquad
+1\le r\le\min\{R,\exp(\mu(R)/104)\}.
+\tag{11.1}
+$$
+
+Then $\Delta_r(M)>h^3\mu(R)/2$ and $\Delta_r(M)/T>\mu(R)/8$. The same conclusion holds under the joint conditions
+
+$$
+u^3\le\frac1{2(1+R^3)},\qquad
+9u+26\log r\le\mu(R)/2,\qquad 1\le r\le R .
+\tag{11.2}
+$$
+
+The other three roots are arbitrary subject to ordering, including repeated roots. For $R>1$ the slab includes $r>1$. At $R=1$ the cap forces $r=1$ and the coefficient is $\alpha(1)=1/2$. The fermionic swap conjugates both physical jumps and exchanges the Gibbs factors. [Slab proof][rank-three-slab-proof] · [Independent review][rank-three-slab-review]
+
+**Proof (raising the designated zero root).** At $h=1$, form $M_0$ by replacing $u$ by zero in the same frame, with the other eigenvalues and eigenvectors fixed. Compare $M$ and $M_0$ first at $r=1$, using the physical weights of Proposition 2.2. In each directed cell, the pure cubics increase. Any changed mixed monomial starts at zero and ends at most $u$ because every root is in $[0,1]$. At ratio $t\in\{1,R\}$ the loss is at most $(9/4)u(t^2+t)/(1+t^3)\le (9/4)u$, since $1+t^3-t^2-t=(t-1)^2(t+1)$. Each jump has total squared weight two, so the two energies lose at most $9u$.
+
+Write $p=u^3$, $T_0=1+x^3+y^3\ge1$, $g(z)=z\log z$ with $g(0)=0$, and $\ell=\langle v_u,(\log D_1)v_u\rangle$ for the designated lifted eigenline. The entropy increment is exactly
+
+$$
+H_{D_1}(M)-H_{D_1}(M_0)
+=p\log p-p\ell-\bigl[g(T_0+p)-g(T_0)\bigr].
+\tag{11.3}
+$$
+
+For $p>0$ this is nonpositive exactly when $\ell\ge \log p-[g(T_0+p)-g(T_0)]/p$, and it is negative exactly when that comparison is strict. At $p=0$ the increment vanishes. The smallest eigenvalue of $D_1$ is $d_*=[2(1+R^3)]^{-1}$, so $\ell\ge\log d_*$. Since $g'(z)=1+\log z\ge1$ on $[T_0,T_0+p]$, the entropy increment is at most $p\log(p/d_*)-p$. Thus the uniform hypothesis $0<p\le d_*$ gives an increment at most $-p$, including at $p=d_*$. Theorem 10.1 now gives $\Delta_1(M)\ge\mu(R)-9u+\alpha(R)u^3$.
+
+**Proof (temperature transfer).** Vary the spectator ratio from $1$ to $r$ at fixed $M$ in the same physical frame. At intermediate ratio $t$ the input is $X_t=D_t^{-1/6}MD_t^{-1/6}$, with $D_t=d_t\otimes d_R$. The cold energy is independent of $t$ by Proposition 2.2. The cap stays $3\log R$ along this path, so $\alpha(R)$ is constant. By the cell derivative estimate in the proof of Theorem 4.1, the spectator energy changes by at most $(135/8)\log r$. The operator norm of the derivative of $\log d_t$ in $\log t$ is at most $3$, so the reference term changes by at most $3T\log r$. Using $T\le4$ at $h=1$ and $\alpha\le3/4$ gives a total loss of at most $(207/8)\log r\le26\log r$. Therefore, in the original units, whenever $u^3\le d_*$,
+
+$$
+\frac{\Delta_r(M)}{h^3}\ge
+\mu(R)-9u-26\log r+\alpha(R)u^3 .
+\tag{11.4}
+$$
+
+In (11.1), if a finite-band margin is selected then $\mu(R)\le1/16$ and $R\le256$. Hence $(\mu(R)/36)^3\le 1/576^3\le [2(1+256^3)]^{-1}\le d_*$. If the analytic margin is selected, $(\mu(R)/36)^3=(54R^3)^{-3}\le d_*$, using $54^3(R^3)^3\ge2(1+R^3)$ for $R\ge1$. The two losses in (11.1) are each at most $\mu(R)/4$. Condition (11.2) directly gives the needed Gibbs bound and total loss. Since $\alpha(R)u^3>0$, (11.4) gives the strict inequalities in both cases. Cubic homogeneity follows from cancellation of the scaling logarithms in the spectral and mass terms, and $T\le4h^3$ yields the trace-normalized conclusion. Faithfulness of $D_r$ identifies the embedded full-rank matrices with positive definite $X$. The directed cells and the entropy are continuous in a fixed frame at a vanishing root, including boundary spectra with ties. [Same-frame perturbation proof][perturb] · [Entropy and temperature audit][rank-three-slab-review]
+
+## 12. Proof provenance and scope of the full-rank slab
+
+Wu v1 supplies the original signed two-mode normalization, deficit and coefficient. Theorems 10.1 and 11.1 are repo-derived results in ordinary mathematics. The approved slab proof has SHA-256 a9ed2dc5bafe98ff9d226cfcef3665340d752e309b87bf529d30aec5c22251cc. The independent Codex review via sshx, attempt 1 on 2026-11-28, returned approve, reproduced the integer minima across all 882204 accepted boxes, and checked the analytic margin and strict entropy gain. [Wu v1][wu] · [Approved proof][rank-three-slab-proof] · [Review result][rank-three-slab-review]
+
+The scope is Wu v1 (3.54)–(3.55) for finite physical two-mode complex CAR at exponent three, on the stated singular face and full-rank slab at the actual cap. The Lean coverage is as recorded in §§5 and 9 for the physical correspondence and conditional perturbation. The quantitative singular margins and slab conclusion have the ordinary proof and independent exact replay recorded here. The full two-temperature positive cone and the general signed-spin conjecture remain open in this treatment.
+
+[rank-three-slab-proof]: wu-tracial-rank-three-full-rank-slab.txt
+[rank-three-slab-review]: consensus-rnd/sshx/wu-rank-three-slab-audit-01a1da1d-20261128/attempt-1/result.json
+
+## 追加锚（本行以下为增补区）
