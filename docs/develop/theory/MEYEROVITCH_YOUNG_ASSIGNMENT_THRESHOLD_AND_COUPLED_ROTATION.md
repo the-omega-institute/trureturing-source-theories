@@ -1496,3 +1496,215 @@ periodic optimizer in every attaining instance, and exact evaluation
 and field membership when $V(e)<\Lambda$.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Exact values above the uncut rate for the original returns
+
+Assume Theorem 14.2 with $e\in K=\mathbb Q(\sqrt2)$ and a certified
+positive one-mark return $u$ of duration $p$ and gain at least $g>0$.
+Keep the original three-state matrices and the capped family
+$\mathcal S$ of Proposition 14.3. Each label $s$ is an actual
+$P$-to-$P$ word ending at its sole mark, of physical duration
+$2\le\ell_s\le D$. For $w=s_1\cdots s_n$, put
+$\ell(w)=\sum_{j=1}^n\ell_{s_j}$ and $Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n}$
+using Proposition 15.1. Alice chooses the whole word before Bob
+minimizes, with both Bob endpoints free. The exact physical payoff is
+
+$$
+ W_e(w)=\min F_w^e(0)=\min((0,0)\otimes Q_w).
+$$
+
+Write the signed state as $y\in X=[-2,2]$ and the center as $h$.
+With $I_s=[l_s,b_s]$ and the coefficients from §15, a step has
+update and centered gain
+
+$$
+ f_s(y)=\varepsilon_s\operatorname{clip}_{I_s}(y)+\kappa_s,
+ \qquad r_s(y)=\tau_s-\tfrac12\operatorname{dist}(y,I_s).
+$$
+
+Let $f_w$ be the composed signed map and $R_w(y)$ the sum of
+these gains from $y$. A marked start of center $h$ and signed
+state $y$ has exact terminal free-endpoint payoff
+$h+R_w(y)-|f_w(y)|/2$. A step is uncut when its incoming state is
+in the closed interval $I_s$, including either endpoint or a
+singleton. It clips strictly when the incoming state is $y<l_s$
+or $y>b_s$.
+
+**Theorem 16.1 (Strict reset domination).** Suppose some $N\ge1$
+and $a\in K$ satisfy $R_w(y)\le a\ell(w)$ for every uncut
+$N$-label trajectory from $y\in X$. Suppose a legal physical
+period has exact rate $L\in K$ with $L>a$. A finite search computes
+$V(e)\in K$ exactly and returns an attaining period of original
+return words. The search uses simple reset cycles of bounded
+total physical duration.
+
+**Proof.** For every $w=s_1\cdots s_N$, compute the closed
+starting interval $J_w$ of Proposition 15.3 by pulling back each
+$I_{s_j}$ under the preceding unclipped isometries and intersecting
+with $X$. The certificate checks $\sum_j\tau_{s_j}\le a\ell(w)$
+for each nonempty $J_w$. Empty intervals impose no constraint.
+All tests use ordered arithmetic in $K$. Set
+
+$$
+ M=\max\bigl(0,\max_{s\in\mathcal S}(\tau_s-a\ell_s)\bigr),
+ \qquad C_0=(N-1)M,\qquad C=NM.
+$$
+
+Split any uncut trajectory into blocks of $N$ labels and a tail
+of fewer than $N$ labels. Each block starts in $X$ and satisfies the
+certificate, so the gain in physical time $t$ is at most $at+C_0$.
+An uncut prefix followed by one strictly clipped step has gain
+strictly less than $at+C$, since the last gain is strictly below
+$\tau_s$.
+
+A witness period with marks can be rotated to a marked boundary
+at $P$. Theorem 14.2 replaces longer inter-mark pieces by legal
+capped words of the same physical duration with coordinatewise
+dominating outputs, also under repetition. A witness without marks
+has rate at most zero, so the positive capped return $u$ supplies
+a rate at least as large. Thus a capped period $w$ has rate at
+least $L$. For $Q_w$ with entries $a_w,b_w,c_w,d_w$ in row order,
+its exact physical rate is
+
+$$
+ \frac{\lambda_{\min}(P_w)}{\ell(w)}
+ =\frac{\lambda_{\min}(Q_w)}{\ell(w)}
+ =\frac{\min\{a_w,d_w,(b_w+c_w)/2\}}{\ell(w)} .
+$$
+
+The alternating Bob cycle uses two traversals, of total physical
+duration $2\ell(w)$. The continuous map $f_w:X\to X$ fixes some
+$y_*$, computable on its affine pieces over $K$. From
+$\mathcal E(y_*/2,-y_*/2)$, each period translates the entire score
+by $R_w(y_*)$. Nonexpansiveness bounds the difference from the
+physical trajectory by the initial score distance over every
+common word. This gives rate $R_w(y_*)/\ell(w)$ from physical zero
+or after a fixed prefix to $P$, and justifies rotation at a marked
+boundary. A partial final copy has bounded duration and payoff
+change, so the rate holds at every horizon. The fixed-point
+trajectory must clip strictly at least once, since otherwise
+its repeated gain would obey the bound $at+C_0$ for arbitrarily
+large $t$ despite its rate being at least $L>a$.
+
+The finite reset set is
+
+$$
+ Y=\{\varepsilon_s l_s+\kappa_s:s\in\mathcal S,\ -2<l_s\}
+   \,\cup\,
+   \{\varepsilon_s b_s+\kappa_s:s\in\mathcal S,\ b_s<2\}
+   \ \subseteq X .
+$$
+
+The inequalities select the sides with strictly clipped inputs in
+$X$, so $|Y|\le 2|\mathcal S|$. For $p_0,q_0\in Y$, a reset edge
+is an actual nonempty word $v$ from $p_0$ whose steps are uncut
+through the penultimate label and whose final input satisfies the
+strict clipping test with output $q_0$. Record the word, its exact
+gain $R_v(p_0)$, and its full
+duration $\ell(v)$. A single label may form an edge, and parallel
+edges retain their individual durations. Check all guards on the
+trajectory from $p_0$.
+
+Cut the fixed-point witness period immediately after a strict clip,
+then at its subsequent strict clips. This gives a closed walk on
+$Y$. Each splice preserves the Alice phase $P$ and the signed
+state, so gains and durations add. Deleting subwalks between
+repeated vertices decomposes a closed walk into simple cycles,
+including loops. Its rate is a duration-weighted average of their
+rates. At least one such cycle has rate at least $L$.
+
+Write $m=|Y|$. A simple cycle has at most $m$ reset edges, so
+its gain in total physical duration $t$ is less than $at+mC$.
+Every simple cycle of rate at least $L$ therefore satisfies
+
+$$
+ t<\frac{mC}{L-a},\qquad
+ t\le T_*=\left\lfloor\frac{mC}{L-a}\right\rfloor .
+$$
+
+The witness ensures $m>0$ and $T_*\ge1$. Compute the floor by
+exact integer comparisons in $K$. Enumerate words from
+each state of $Y$ up to physical duration $T_*$, stopping at the
+first strict clip, and record the resulting reset edges. Take
+$\rho$ to be the maximum exact gain divided by total duration over
+simple cycles of total duration at most $T_*$. Keep a realizing
+word for every edge of the maximizing cycle. The search is finite
+because all label durations are positive integers. It includes
+a cycle of rate at least $L$, and every longer simple cycle has
+rate below $L$. All closed walks thus have rate at most $\rho$.
+
+A finite marked body with a strict clip splits into the prefix
+through its first clip, the reset walk through its last clip, and
+the uncut suffix. Delete cycles from the reset walk, leaving at
+most $m-1$ edges. The deleted cycles contribute at most $\rho$
+times their durations. The remaining edges and first-clip prefix
+each contribute at most $a$ times their duration plus $C$, and
+the suffix contributes at most $a$ times its duration plus $C_0$.
+Since $\rho>a$, the total centered gain is at most
+$\rho t+mC+C_0$. The uncut bound gives the same estimate for a
+body with no clip.
+
+Repetitions of the positive cap return have physical payoff at
+least $kg$ at duration $kp$, so the body bound gives
+$\rho\ge g/p>0$. For an original horizon $T$, Theorem 14.2 gives
+all-horizon equality with capped bodies. The score through the
+first mark is coordinatewise at most $e+B$, with $B$ the spread
+bound of §14. The minimum after an unmarked suffix is at most
+the last marked minimum plus $B/3$, since the marked minimum
+occurs at least twice and the suffix cannot increase the mean.
+With body duration $t$, this bounds the full payoff by
+$\rho t+mC+C_0+e+4B/3\le\rho T+mC+C_0+e+4B/3$.
+A word with at most one mark has payoff at most $e$. Conversely,
+the concatenated maximizing cycle returns exactly to its initial
+signed state, so the same virtual-to-physical comparison gives
+an original periodic word of rate $\rho$. Thus the exact value is
+
+$$
+ V(e)=\rho=\max_{\gamma}
+ \frac{\sum_{(p_0,v,q_0)\in\gamma} R_v(p_0)}
+      {\sum_{(p_0,v,q_0)\in\gamma}\ell(v)}\ \in K ,
+$$
+
+where $\gamma$ ranges over the enumerated simple cycles of total
+physical duration at most $T_*$.
+$\square$
+
+The constant $-1$ connector $P\to C$ followed by the $(2,2)$ mark
+has duration $2$, payoff $e-5/3$ from physical zero (§12), and
+periodic rate $(e-5/3)/2$. Its compressed matrix is constant, with
+guard $\{0\}$ and output $0$. At $e=7/4$, the step is uncut from
+$y=0$ with centered gain $1/12$ and strictly clipped from $y=1$
+with centered gain $-5/12$. The repeated physical trajectory
+from zero is uncut, so this return can certify the cap but cannot
+supply the strict witness.
+
+**Strict branch and open boundary.** Let $U_n^{\rm nc}$ be the
+maximum of $\sum_j\tau_{s_j}/\ell(w)$ over uncut $n$-label
+trajectories from $X$, with value $-\infty$ at infeasible depths,
+and put $v_{\rm nc}=\inf_{n\ge1}U_n^{\rm nc}$. The interval test
+computes each $U_n^{\rm nc}$. Infeasibility persists at later
+depths. Otherwise the uncut block bound with $a=U_N^{\rm nc}$, and
+$\ell(w)\ge 2n$, gives $\limsup_n U_n^{\rm nc}\le U_N^{\rm nc}$
+for each $N$, so $U_n^{\rm nc}\to v_{\rm nc}$. Replaying a virtual
+uncut trajectory from physical zero lowers its payoff relative
+to the virtual centered gain by at most $2$, using the initial
+score distance and the terminal endpoint correction. The scalar
+identity of Proposition 14.3 then gives $v_{\rm nc}\le V(e)$.
+
+A certificate implies $v_{\rm nc}\le a<L\le V(e)$. Conversely,
+if $V(e)>v_{\rm nc}$, some feasible depth gives
+$a=U_N^{\rm nc}<V(e)$, or an infeasible depth supplies $a=0$.
+The periodic supremum of §15 gives a capped witness above $a$.
+Dovetailing the depth tests and capped period enumeration therefore
+terminates exactly on the strict branch. Theorem 15.2 supplies
+the exact value at $V(e)=\Lambda=\max_s\tau_s/\ell_s$. The case
+$V(e)=v_{\rm nc}<\Lambda$ remains open in general for the original
+capped compiler, as does unrestricted Meyerovitch–Young Question 6.1.
+
+The original-return proof is from q61-original-reset-dominated.txt,
+with independent audit 6b0b1382f38dccc3b606385e, attempt 1.
+The clipped-reset cycle deletion and duration cutoff come from the
+repository's earlier common-switching-cost analysis,
+q61-two-mode-reset-cycle-exact.txt, §§2–4.
+
+## 追加锚（本行以下为增补区）
