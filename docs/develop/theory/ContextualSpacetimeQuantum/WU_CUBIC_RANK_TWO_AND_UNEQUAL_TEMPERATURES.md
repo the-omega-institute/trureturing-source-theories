@@ -1058,3 +1058,304 @@ The scope is Wu v1 (3.54)–(3.55) for finite physical two-mode complex CAR at e
 [rank-three-slab-review]: consensus-rnd/sshx/wu-rank-three-slab-audit-01a1da1d-20261128/attempt-1/result.json
 
 ## 追加锚（本行以下为增补区）
+
+## 13. Projective bounds in the faithful interior with a tracial spectator
+
+Use Definition 2.1 and Proposition 2.2 with $r=1$, so $D=D_1=(I/2)\otimes d_R$, $1<R<\infty$ and the actual cap is $\beta=3\log R$. In occupation order $00,01,10,11$ the jumps are $J_c=Z\otimes e$ and $J_s=e\otimes I$. The mode at ratio $t$ has generator $2a_tK_J+2b_tK_{J^\dagger}$, with $K_J(X)=\{J^\dagger J,X\}/2-J^\dagger XJ$. The positive generator satisfies $\mathcal L(I)=0$ and $\operatorname{Tr}(D\mathcal L(X))=0$. Write $G=D^{1/6}$, $B=G^2$, $M=GXG$, $T=\operatorname{Tr}M^3=\|X\|_{3,D}^3$ and $\Delta(X)=\Delta_1(M)$. All traces are ordinary. The original operator deficit is
+
+$$
+\Delta(X)=\frac98\operatorname{Tr}\bigl(M^2G\mathcal L(X)G\bigr)
+-\alpha(R)\bigl[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\bigr].
+\tag{13.1}
+$$
+
+Here $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]=1/[4g(3\log t)]$ for $t>1$, with $\alpha(1)=1/2$, where
+
+$$
+g(v)=\frac{v}{18}\bigl[\coth(v/3)+\coth(v/6)\bigr],\qquad g(0)=1/2 .
+$$
+
+Since $z\coth z$ is strictly increasing for $z>0$, $\alpha$ is strictly decreasing on $[1,\infty)$. Use $0\log0=0$ at singular inputs. For $X\ne0$ write $\rho=M^3/T$ and $\delta(\rho)=\Delta(X)/T$. Every faithful four-dimensional density arises from a positive definite $X$. The normalized entropy is $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}[\rho(\log\rho-\log D)]$. For the roots $x_i$ of $\rho^{1/3}$ in a complex orthonormal eigenframe $(v_i)$, the normalized mode energy is
+
+$$
+E_t(J,\rho)=\sum_{i,k}\gamma_t(tx_i-x_k)^2(tx_i+x_k)
+               |\langle v_i,Jv_k\rangle|^2,\qquad \gamma_t=\frac{9}{4(1+t^3)} .
+\tag{13.2}
+$$
+
+The index $i$ is the target and $k$ the source. The physical sign in $J_c$ is retained. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ exchanges the two jumps and their Gibbs factors, so the results apply to either placement of the tracial spectator. [Wu v1, (3.54)–(3.55)][faithful-interior-wu] · [Approved faithful-interior proof][faithful-interior-proof] · [Independent review][faithful-interior-review]
+
+**Theorem 13.1 (projective lower bound and equality).** Let $\tau=\operatorname{Tr}_s\rho$ be the partial trace over the left spectator and $F=(I/2)\otimes\tau$. Write $d_c(\tau)=E_R(e,\tau)-\alpha(R)D_{\rm rel}(\tau\Vert d_R)$ and $B_c(\rho)=E_R(J_c,\rho)-E_R(e,\tau)$. Define the Hermitian spectator unitaries $U=(e+e^\dagger)\otimes I$ and $V=i(e^\dagger-e)\otimes I$. For $W=U,V$, set
+
+$$
+\begin{aligned}
+p_i&=x_i^3,\qquad r_{ik}=\frac{\max(x_i,x_k)}{\min(x_i,x_k)},\\
+b^W_{ik}&=\frac18|\langle v_i,Wv_k\rangle|^2(p_i-p_k)(\log p_i-\log p_k),\\
+\mathcal P(\rho)&=d_c(\tau)+B_c(\rho)
++\sum_{W=U,V}\sum_{i,k}\bigl[\alpha(r_{ik})-\alpha(R)\bigr]b^W_{ik}.
+\end{aligned}
+\tag{13.3}
+$$
+
+The sum is over ordered pairs. Both cold terms are nonnegative. In every complex frame, $\delta(\rho)\ge\mathcal P(\rho)$, with strict inequality if $\rho\ne F$. On the full sector $\mathcal P(\rho)\ge0$, equality in Wu’s inequality holds exactly at $\rho=D$, equivalently $X=cI$ for $c>0$. This includes the closed cutoff $\kappa(M)=\lambda_{\max}(M)/\lambda_{\min}(M)\le R$ and permits a negative pair sum when the cold terms offset it.
+
+The product logarithms give the exact entropy split
+
+$$
+\delta(\rho)=d_c(\tau)+B_c(\rho)+E_1(J_s,\rho)-\alpha(R)D_{\rm rel}(\rho\Vert F).
+\tag{13.4}
+$$
+
+Expanding (13.2), the pure terms in the cold energy are affine in $\rho$. The mixed terms subtract positive multiples of $\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\dagger)$ for $J=J_c,J_c^\dagger$. Lieb trace concavity with both arguments equal to $\rho$ makes the energy convex. Each left Pauli conjugation changes $J_c$ at most by a sign, so averaging these conjugations gives $E_R(J_c,F)\le E_R(J_c,\rho)$. The mixed traces and affine terms factor at $F$, yielding $E_R(J_c,F)=E_R(e,\tau)$ and hence $B_c\ge0$. The one-mode cubic theorem gives $d_c\ge0$. Its square completion has a radial term strictly decreasing for root ratios in $(1,R)$ and strictly increasing on $(R,\infty)$, with minimum zero at $R$. Continuity and strict decrease give positivity at ratio one for $R>1$. At ratio $R$ the angular square vanishes exactly in the Gibbs orientation. Thus $d_c(\tau)=0$ exactly at $\tau=d_R$. [Cold-marginal and one-mode checks][faithful-interior-review]
+
+For $P_W=(\mathrm{id}+\operatorname{Ad}_W)/2$, the maps $P_U,P_V$ commute and $P_U P_V\rho=F$. They are trace-self-adjoint mixed-unitary conditional expectations. The trace against $\log P_U\rho$ or $\log F$ is unchanged by $P_U$, which gives the first identity. Data processing under $P_U$ gives the inequality.
+
+$$
+D_{\rm rel}(\rho\Vert F)
+=D_{\rm rel}(\rho\Vert P_U\rho)+D_{\rm rel}(P_U\rho\Vert F)
+\le D_{\rm rel}(\rho\Vert P_U\rho)+D_{\rm rel}(\rho\Vert P_V\rho).
+\tag{13.5}
+$$
+
+For each $W$ set $A=P_W\rho$, $K=(\rho-W\rho W)/2$ and $h(t)=\operatorname{Tr}[(A+tK)\log(A+tK)]$ for $-1\le t\le1$. Faithfulness gives a positive definite segment, and conjugation by $W$ makes $h$ even. If $S_W=\operatorname{Tr}[(\rho-W\rho W)(\log\rho-W(\log\rho)W)]$, then $D_{\rm rel}(\rho\Vert P_W\rho)=h(1)-h(0)$ and $S_W=4h'(1)$. The resolvent derivative gives
+
+$$
+h''(t)=\int_0^\infty\operatorname{Tr}[C_z^2(I+tC_z)^{-2}]\,dz,
+\qquad C_z=(A+zI)^{-1/2}K(A+zI)^{-1/2}.
+$$
+
+An eigenvalue $c$ of $C_z$ contributes $c^2/(1+tc)^2$, convex and strictly convex when $c\ne0$. Hence $h''$ is even and nondecreasing on $[0,1]$, strictly increasing for $K\ne0$. Integrating $(h''(t)-h''(u))(u-t)\le0$ over the unit square gives $\int_0^1 (1-t)h''(t)\,dt\le\frac12\int_0^1 h''(t)\,dt$. Thus $h(1)-h(0)\le h'(1)/2=S_W/8$, strictly for $K\ne0$. Spectral expansion gives $S_W/8=\sum_{i,k}b^W_{ik}$. If $\rho\ne F$, at least one of the two $K$ is nonzero.
+
+Expanding the spectator jumps gives the sum $(\mathrm{id}-\operatorname{Ad}_U)/2+(\mathrm{id}-\operatorname{Ad}_V)/2$, which transports unchanged through the Gibbs sandwich. Pairing the two orders in the energy trace using the symmetry of the squared entries of each $W$, and then factoring the difference of cubes and logarithms, gives
+
+$$
+E_1(J_s,\rho)=\frac9{32}\sum_{W,i,k}|\langle v_i,Wv_k\rangle|^2(x_i-x_k)^2(x_i+x_k)
+=\sum_{W,i,k}\alpha(r_{ik})b^W_{ik}.
+\tag{13.6}
+$$
+
+Equations (13.4)–(13.6) prove the bound and its strictness. At a repeated root the within-eigenspace contributions vanish. Between distinct eigenspaces the weights sum to $\operatorname{Tr}(P_iWP_kW)$ for the corresponding spectral projections, so the expression is independent of the eigenbasis at ties. If $\rho=F$, the spectator energy, conditional entropy and $B_c$ vanish, so $\delta=d_c(\tau)$. This proves the equality assertion. When $\kappa(M)\le R$, every $r_{ik}\le R$ and each term in the signed sum is nonnegative.
+
+**Corollary 13.2 (all-frame enlargement).** For each finite $R>1$ there is an $\eta_R>0$ such that $\kappa(M)\le R+\eta_R$ implies $\Delta(X)\ge0$ in every complex frame, with equality exactly at $X=cI$, $c>0$. This is an existence result at each fixed $R$.
+
+The exact quadratic coefficient of $\Delta(I+uH)$ on centered Hermitian directions $\operatorname{Tr}(DH)=0$ decomposes in the signed thermal basis. On a component of total generator degree $d$ and absolute modular contrast $v$ the multiplier is
+
+$$
+\frac94\cosh(v/6)\left[d-\frac{g(v)}{g(3\log R)}\right]
+\quad\text{relative to }\|H\|_D^2=\operatorname{Tr}(D^{1/2}HD^{1/2}H).
+\tag{13.7}
+$$
+
+This is the coefficient of $u^2$, or half the Hessian on the component. In indices $is,jt$ with left indices $i,j$, the signed product of letters $A,C$ has entries $(-1)^{(i+j)s}A_{ij}C_{st}$. Each local family $I,e,e^\dagger,\operatorname{diag}(b,-a)$ has degrees $0,1,1,2$. The products are orthogonal for the displayed norm and diagonalize the generator with eigenvalue the sum of the degrees. The occupation sign in a cold flip cancels against the left parity in its jump. For the entropy coefficient, take $N=GHG$ and an unordered off-diagonal pair at levels $x,y$ of $B$. The divided difference of the derivative of $f(z)=3z^3\log z$, with the mass and Gibbs subtractions, gives $3(x^2+xy+y^2)\log(x/y)/(x-y)$ times $|N_{ij}|^2$. The tie limit is $9x$, with half this coefficient on a single diagonal entry. The quadratic energy is $(9/8)\operatorname{Tr}[(BN+NB)G\mathcal L(H)G]$. Division by the pair weight $2\sqrt{xy}|N_{ij}|^2$, with $v=3|\log(x/y)|$, gives (13.7). At $(R,1)$ only $v=0$ and $v=3\log R$ occur. The centered kernel is the cold degree-one space. Every direction removed by pinching in the left occupation has a spectator off-diagonal letter and a strictly positive multiplier. [Quadratic coefficient][faithful-interior-hessian] · [Gibbs neighborhood proof][faithful-interior-gibbs]
+
+On the pinched algebra, let $M_0,M_1$ be the embedded cold blocks with masses $T_j=\operatorname{Tr}M_j^3$. The entropy splits into the two cold entropies and the spectator mass entropy $\sum_jT_j\log T_j-T\log(T/2)$. Hölder bounds the two spectator mixed traces by products of the mass roots $T_j^{1/3}$. The resulting scalar spectator energy is the diagonal tracial-qubit energy on those roots. Its deficit at $\alpha(R)<1/2$ is strictly positive for unequal masses by the tracial qubit bound at $1/2$ and strict positivity of the mass entropy. Equality requires both cold blocks to be scalar observables and the masses to agree, so the scalars agree. Left $Z$ conjugation preserves the deficit and reverses the removed directions. At every pinched input the first derivative along such a direction vanishes. Hessian continuity and integration along the segment from a pinched input to a nearby observable give strict increase for a nonzero removed direction near $I$. This yields a strict relative neighborhood of the scalar ray, including the Hessian-flat cold directions by the block argument. [Occupation-block bound][faithful-interior-block] · [Independent review][faithful-interior-review]
+
+On $T=1$, the set $\kappa(M)\le R+1$ is compact within the faithful cone because $\lambda_{\min}(M)\ge 4^{-1/3}/(R+1)$. If no enlargement gave strict positivity away from $D$, there would be a sequence $\rho_n\ne D$ with $\kappa(M_n)\le R+1/n$ and $\delta(\rho_n)\le0$. A subsequential limit has $\kappa\le R$ and nonpositive deficit. Theorem 13.1 forces that limit to be $D$. The strict Gibbs neighborhood excludes the sequence there.
+
+**Proposition 13.3 (four distinct roots beyond the cutoff).** At each finite $R>1$ there are open sets of faithful complex observables with four distinct embedded roots, strict inequality, and arbitrarily large $\kappa(M)$. Put $r_0=(1+R)/2$, choose $c>R$ and use $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$ on the cold factor. Set
+
+$$
+\begin{aligned}
+M&=A_0\otimes|+\rangle\langle+|+A_1\otimes|-\rangle\langle-|,\qquad X=G^{-1}MG^{-1},\\
+A_0&=\operatorname{diag}(1,r_0),\qquad
+A_1=\frac{c}{2}\bigl[(1+r_0)I+(r_0-1)i(e^\dagger-e)\bigr].
+\end{aligned}
+$$
+
+The roots are $1,r_0,c,cr_0$, so $\kappa(M)=cr_0$. Both physical occupation projections have nonzero commutators with $X$. Both spectator involutions preserve each cold plane. Their nonzero weights between distinct roots compare at ratio $r_0<R$, and the $A_0$ plane has a positive off-diagonal weight. The pair sum in (13.3) is strictly positive. By continuity at the simple spectrum it stays positive in open neighborhoods, including perturbations with nonzero spectator weights between the two cold planes.
+
+## 14. Quantitative continuation from the singular face along parity-odd rays
+
+**Theorem 14.1 (strict mean-scaled continuation).** Let $1<R<\infty$ and let $A\ne0$ be Hermitian with $\Pi A\Pi=-A$ for $\Pi=Z\otimes Z$. Put $m=\|A\|_{\rm op}$ and $Y=mI+A$. Then $Y$ is nonzero singular positive semidefinite, $\operatorname{Tr}(DA)=0$, and for $t=m+c$, $c\ge0$,
+
+$$
+t\Delta(Y+cI)\ge m\Delta(Y)>0,\qquad
+\Delta(Y+cI)\ge\frac m{m+c}\Delta(Y)
+\ge\frac m{m+c}\mu(R)\lambda_{\max}(GYG)^3 .
+\tag{14.1}
+$$
+
+The first comparison is strict for $c>0$, and $t\Delta(tI+A)$ is strictly increasing on $[m,\infty)$. This holds for arbitrary complex blocks between the two total-parity planes. The proof also applies when a unitary conjugation reverses $A$, fixes $D$ and commutes with $\mathcal L$. [Approved proof][faithful-interior-proof] · [Independent review][faithful-interior-review]
+
+The reversing conjugation makes the spectrum of $A$ symmetric, gives centering against $D$, fixes $B$ and reverses $N=GAG$. Thus $\operatorname{Tr}(tB+N)^3=t^3+qt$ where $q=3\operatorname{Tr}(BN^2)>0$. For $u=1/t<1/m$ and $f(v)=3v^3\log v$, the remainder beyond the degree-three Taylor polynomial of $\operatorname{Tr}f(B+uN)$ at $u=0$ is
+
+$$
+3u^4\int_0^\infty z^3\operatorname{Tr}[P_z C_z^4(I+u C_z)^{-1}]\,dz,
+\quad P_z=(B+zI)^{-1},\quad C_z=P_z^{1/2}NP_z^{1/2}.
+\tag{14.2}
+$$
+
+In the log resolvent formula, polynomial division by $B+uN+zI$ leaves $3z^3\operatorname{Tr}(B+uN+zI)^{-1}$ as the sole nonpolynomial integrand. The finite geometric identity for $(I+uC_z)^{-1}$ gives (14.2). Using the spectral resolution $E_{C_z}$, integrate the positive weights $3z^3\operatorname{Tr}[P_z C_z^4\,dE_{C_z}(w)]\,dz$ to obtain a measure $d\nu(w)$. Its integrand is bounded by a constant times $z^3$ near zero and by a constant times $z^{-2}$ at infinity. The support lies in $[-m,m]$ by the congruence $C_z=(B(B+zI)^{-1})^{1/2}A(B(B+zI)^{-1})^{1/2}$. The symmetry makes the measure even. Pairing $w$ and $-w$ replaces $(1+w/t)^{-1}$ by $t^2/(t^2-w^2)$, which increases to its endpoint value as $t\downarrow m$. Monotone convergence and continuity of $v^3\log v$ at zero extend the remainder identity to the singular endpoint.
+
+The quadratic coefficient $Q$ of $\Delta(I+uA)$ is nonnegative by (13.7). The energy and Gibbs-field terms are polynomials of degree at most three. The constant and linear terms of the full deficit vanish at $I$, and symmetry kills the cubic coefficient. The mass term beyond its quadratic part is $\phi(qu^2)$, where $\phi(y)=(1+y)\log(1+y)-y$. By cubic homogeneity,
+
+$$
+\begin{aligned}
+t\Delta(tI+A)&=t^2Q+\alpha(R)\left[q^2F_0(q/t^2)-\int\frac{t^2}{t^2-w^2}\,d\nu(w)\right],\\
+F_0(y)&=\frac{\phi(y)}{y^2}=\int_0^1\frac{1-v}{1+vy}\,dv .
+\end{aligned}
+\tag{14.3}
+$$
+
+As $t$ increases, $t^2Q$ is nondecreasing, the integral is nonincreasing and $q^2F_0(q/t^2)$ is strictly increasing. Theorem 10.1 supplies the positive endpoint margin in (14.1). Equivalently, $\Delta(I+uA)\ge u^4m\Delta(Y)$ for $0<u\le1/m$, with strict comparison for $u<1/m$.
+
+## 15. Physical translation counterexamples and exact replay
+
+**Proposition 15.1 (raw deficit can decrease from a singular endpoint).** At $R=2$ take $K=e+e^\dagger$, $A=I\otimes K$ and $Y=I+A$. Then $Y$ has rank two and $\Delta(Y+(5/2)I)<\Delta(Y)$ by the shared calculation (15.1) and its first two enclosures.
+
+**Proposition 15.2 (mean-scaled deficit can decrease between faithful translates).** At $R=2$ take $a=1/9$, $b=8/9$, $V_0=\operatorname{diag}(b,-a)$, $\epsilon=1/20$ and $A=I\otimes(K+\epsilon V_0)$ with the same $K$. Set $m=-\lambda_{\min}(A)$ and $Y=mI+A$. At $t_1=419/90$ and $t_2=107/9$, both $X_j=t_jI+A$ are faithful translates of the same $Y$. Their exact Gibbs means are $t_j=\operatorname{Tr}(DX_j)$ and $t_2\Delta(X_2)<t_1\Delta(X_1)$.
+
+For both propositions use $X=tI+I\otimes(K+\epsilon V_0)$, with $\epsilon=0$ for Proposition 15.1. The direction is centered and $\mathcal L(A)=I\otimes(K+2\epsilon V_0)$. The spectator generator vanishes on the active algebra and the two $Z$ factors in each cold gain cancel. The spectator factor of the embedded matrix is $(I/2)^{1/3}$, whose cubic trace is one. Its log cancels from the relative entropy in (13.1), giving the exact one-qubit reduction of the physical two-mode deficit. The minimal shift is $m=(\sqrt{4+\epsilon^2}-\epsilon(b-a))/2$. Factoring out $a^{1/3}$ from the cold embedding gives a matrix with diagonal entries $x=t+\epsilon b$, $y=2(t-\epsilon a)$ and off-diagonal entries $\sqrt2$. Let $\ell,h$ be its eigenvalues in increasing order. At $k=9/28$, the energy $E$, cubic mass $T$ and lower diagonal entry $W_0$ of the factored cube are
+
+$$
+\begin{aligned}
+T&=a(\ell^3+h^3),\qquad W_0=y^3+2(x+2y),\\
+E&=\frac98a\bigl[4(x+y)+2\epsilon(b(x^2+2)-2a(y^2+2))\bigr].
+\end{aligned}
+$$
+
+The exact scalar formula obtained by substituting the cube and the mass into (13.1) is
+
+$$
+\begin{aligned}
+(\log2)\Delta(X)={}&[E-3ak(h^3-W_0)]\log2-3ak\ell^3\log(\ell/t)\\
+&-3ak h^3\log(h/(2t))+kT\log(T/t^3).
+\end{aligned}
+\tag{15.1}
+$$
+
+The $\ell$ term is zero for $\ell=0$. The two $\log a$ terms cancel, and the cubic occupation entry $W_0$ supplies the Gibbs field even when $X$ and $D$ fail to commute. At $\epsilon=0$ the minimum shift is $m=1$. For $\epsilon=1/20$, putting $t=s-2/s+\epsilon(b+2a)$ gives $y-x=s-2/s$, $\ell=x-2/s$ and $h=y+2/s$. Use $s=5,12$, for which $m<2<t$. Every displayed decimal endpoint denotes an exact rational.
+
+| Quantity | $\epsilon$ | $t$ | $\ell$ | $h$ | Replay enclosure | Independent enclosure |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| $\Delta(X)$ | $0$ | $1$ | $0$ | $3$ | $(0.371857,0.371859)$ | $(0.371858034,0.371858035)$ |
+| $\Delta(X)$ | $0$ | $7/2$ | $3$ | $15/2$ | $(0.191055,0.191057)$ | $(0.191056182,0.191056183)$ |
+| $t\Delta(X)$ | $1/20$ | $419/90$ | $43/10$ | $97/10$ | $(0.639826,0.639828)$ | $(0.639826772,0.639826773)$ |
+| $t\Delta(X)$ | $1/20$ | $107/9$ | $353/30$ | $359/15$ | $(0.627845,0.627848)$ | $(0.627846800,0.627846801)$ |
+
+The independent enclosures use a direct physical $4\times4$ calculation, with rational similarity to the factored embedding and a binary-reduced 24-term logarithm bound. The replay below is the approved proof’s direct rational calculation from (15.1). For $\log z$, put $w=(z-1)/(z+1)$ and take the first 20 terms of $2\operatorname{atanh}w$. The tail has absolute value at most $2|w|^{41}/[41(1-w^2)]$. [Approved proof][faithful-interior-proof] · [Independent replay][faithful-interior-review]
+
+The raw decrease mechanism works at every finite $R>1$. Pure cold coherence lies in the kernel of (13.7), and conjugation by $I\otimes Z$ makes $\Delta(I+uA)$ even. Hence $\Delta(tI+A)=O(1/t)$ as $t\to\infty$, whereas $\Delta(Y)>0$ by Theorem 10.1. On the second ray the table also gives a strict raw decrease between the two listed translates. The raw deficit eventually grows as $tQ+O(1)$, with $Q=\epsilon^2(9/2)(1-\alpha(2))ab>0$ by the diagonal degree-two multiplier and its orthogonality to the cold coherence. The general endpoint comparison $t\Delta(tI+A)\ge m\Delta(mI+A)$ remains open on nonsymmetric centered rays.
+
+Run the marked block from the standalone appendix with
+
+~~~sh
+awk '/^# BEGIN REPLAY$/{copy=1; next} /^# END REPLAY$/{exit} copy' wu-tracial-faithful-interior-theory-append.txt | python3 -B -
+~~~
+
+~~~python
+# BEGIN REPLAY
+from fractions import Fraction as F
+
+
+def log_center_radius(value):
+    w = (value - 1) / (value + 1)
+    polynomial = 2 * sum(w ** (2 * j + 1) / (2 * j + 1)
+                         for j in range(20))
+    radius = 2 * abs(w) ** 41 / (41 * (1 - w * w))
+    return polynomial, radius
+
+
+def deficit_bounds(eps, t, low, high):
+    a, b, k = F(1, 9), F(8, 9), F(9, 28)
+    x, y = t + eps * b, 2 * (t - eps * a)
+    assert low >= 0 and high > 0
+    assert low + high == x + y and low * high == x * y - 2
+    mass = a * (low ** 3 + high ** 3)
+    cold_cube = y ** 3 + 2 * (x + 2 * y)
+    energy = F(9, 8) * a * (
+        4 * (x + y) + 2 * eps * (b * (x*x + 2) - 2*a * (y*y + 2)))
+    terms = [
+        (energy - 3*a*k*(high**3 - cold_cube), F(2)),
+        (-3*a*k*high**3, high/(2*t)),
+        (k*mass, mass/t**3),
+    ]
+    if low > 0:
+        terms.append((-3*a*k*low**3, low/t))
+    center = F(0)
+    radius = F(0)
+    for coefficient, argument in terms:
+        p, e = log_center_radius(argument)
+        center += coefficient * p
+        radius += abs(coefficient) * e
+    p, e = log_center_radius(F(2))
+    assert center > radius and p > e
+    return (center-radius)/(p+e), (center+radius)/(p-e)
+
+
+for t, low, high, lower, upper in [
+    (F(1), F(0), F(3), 371857, 371859),
+    (F(7, 2), F(3), F(15, 2), 191055, 191057),
+]:
+    left, right = deficit_bounds(F(0), t, low, high)
+    assert F(lower, 10**6) < left <= right < F(upper, 10**6)
+
+eps = F(1, 20)
+for s, lower, upper in [(F(5), 639826, 639828), (F(12), 627845, 627848)]:
+    t = s - 2/s + eps * F(10, 9)
+    low = t + eps * F(8, 9) - 2/s
+    high = 2 * (t - eps * F(1, 9)) + 2/s
+    assert t > 2 and low > 0
+    assert 4 + eps**2 < (4 + eps * F(7, 9))**2
+    left, right = deficit_bounds(eps, t, low, high)
+    assert F(lower, 10**6) < t*left <= t*right < F(upper, 10**6)
+
+print("Verified all four strict rational enclosures.")
+# END REPLAY
+~~~
+
+## 16. Remaining faithful quantifier and verification scope
+
+Theorem 10.1 gives a strictly positive margin on the entire nonzero singular face. The joint condition (11.2) at $r=1$ also gives strict positivity for $0<1/\kappa(M)\le\mu(R)/18$. The Gibbs cube-floor condition holds there. For a selected finite-band bound, $\mu(R)<1/32$ and $R\le256$ give $(\mu(R)/18)^3<576^{-3}<[2(1+256^3)]^{-1}$. For the analytic bound, $(\mu(R)/18)^3=(27R^3)^{-3}\le[2(1+R^3)]^{-1}$. A negative global minimum or an off-scalar faithful zero would require $\mathcal P(\rho)<0$, $\kappa>R+\eta_R$ and $1/\kappa>\mu(R)/18$. It would also have to lie outside the symmetry sector of Theorem 14.1 and the other proved sectors, including the spectator-occupation block, two-level and repeated-middle results. Both unrestricted nonnegativity over every faithful complex $X$ and global uniqueness of faithful equality at $R>1$ remain open in this analysis.
+
+**Proposition 16.1 (necessary conditions at a negative minimum).** If the unrestricted inequality fails at fixed $R>1$, continuity on the compact density slice and Theorem 10.1 put a global negative minimum in the faithful interior. Freeze any orthonormal spectral frame there. Put $(r_c,r_s)=(R,1)$ and use the weights $w_{ik}^j$ of Proposition 2.2. For $p_i=x_i^3$ define
+
+$$
+\begin{aligned}
+A_{ik}&=\sum_j \gamma_{r_j}r_j^2 w^j_{ik}p_i^{2/3}p_k^{1/3},
+&B_{ik}&=\sum_j \gamma_{r_j}r_j w^j_{ik}p_i^{1/3}p_k^{2/3},\\
+H&=\sum_j \gamma_{r_j}(r_j^3J_jJ_j^\dagger+J_j^\dagger J_j)+\alpha(R)\log D,
+&h_i&=\langle v_i,Hv_i\rangle .
+\end{aligned}
+$$
+
+The value at fixed frame is $\sum_i h_i p_i-\sum_{i,k}(A_{ik}+B_{ik})-\alpha(R)\sum_i p_i\log p_i$. The simplex first derivative, with the multiplier found by averaging the gradient against $p_i$, gives
+
+$$
+h_i-\alpha(R)\log p_i-\frac{\sum_k(2A_{ik}+B_{ik}+A_{ki}+2B_{ki})}{3p_i}=\delta(\rho).
+$$
+
+The second derivative along $p_i+t p_i z_i$ gives, for every real $z_i$ with $\sum_i p_i z_i=0$,
+
+$$
+\frac29\sum_{i,k}(A_{ik}+B_{ik})(z_i-z_k)^2
+\ge\alpha(R)\sum_i p_i z_i^2 .
+\tag{16.1}
+$$
+
+Testing a centered indicator of a proper nonempty set $I$ gives the lower bound $(9/2)\alpha(R)p(I)(1-p(I))$ for the sum of $A_{ik}+B_{ik}$ over both crossing directions. For angle variations, write $k_L=\gamma_{r_j}r_j^2$ for $L=J_j$ and $k_L=\gamma_{r_j}r_j$ for $L=J_j^\dagger$. Differentiating the trace along unitary conjugation gives
+
+$$
+[\rho,H]=\sum_L k_L\bigl([\rho^{2/3},L\rho^{1/3}L^\dagger]
+                +[\rho^{1/3},L^\dagger\rho^{2/3}L]\bigr).
+\tag{16.2}
+$$
+
+The spectral entropy is constant in that variation. These necessary conditions apply in the same physical complex frame, including repeated roots. If global nonnegativity is established, they also apply at any off-scalar faithful zero because it would be a global minimum. [Stationarity calculations][faithful-interior-proof] · [Independent review][faithful-interior-review]
+
+At the separate endpoint $R=1$, Wu’s tracial power-two inequality at $1/2$ and the scalar Cauchy–Schwarz comparison $(u^{3/2}-v^{3/2})^2\le(9/8)(u-v)^2(u+v)$ applied to (13.2) give the cubic inequality on the same power state. This comparison is strict on a pair of distinct roots with nonzero jump weight. If no such pair occurs, the power state commutes with both jumps and their adjoints. These generate $M_4(\mathbb C)$ in the CAR representation, so the state is scalar. This also covers nonzero positive semidefinite inputs with the continuous convention. For every proved sector, a larger admissible cap gives the inequality by decreasing the coefficient of the nonnegative relative entropy. [Wu v1][faithful-interior-wu] · [Tracial endpoint check][faithful-interior-review]
+
+Wu v1 supplies the literature-attested physical formulas and one-mode bound. The faithful-interior results are repository-derived ordinary mathematics. The Codex proof uses the earlier singular-face and slab bounds of §§7–12, the cold-marginal split and signed Gibbs coefficient, and adapts the equal-cap resolvent and finite-translation arguments to $(R,1)$. The approved proof has SHA-256 `2d8e2413b78a5c518de8adc637ad60cb816a7476d32c128375527ffb6df24688`. The independent Codex review via sshx on 2026-11-28, attempt 1, returned approve with no invalid step. It checked the normalization, strictness and remaining quantifiers, reproduced the four enclosures by two methods, and reused the pinned singular-face receipt. [Approved proof][faithful-interior-proof] · [Independent review][faithful-interior-review] · [Earlier translation resolvent][faithful-interior-resolvent] · [Earlier scaled witness][faithful-interior-scaled]
+
+The current Lean Blueprint records the formerly draft connector cited in §§5 and 9 as machine-checked. Under `D5/S3/Quantum/Semigroups`, `WuTwoTemperatureCubicPhysicalBridge.mode_energy_eq_operator` and `energy_eq_operator` cover the directed energy at positive ratios. `WuTwoTemperatureCubicDeficit.entropy_eq_operator` and `deficit_eq_operator` identify the entropy and full physical deficit. `WuTwoTemperatureCubicDeficit.near_rank_two_operator_deficit` still takes `hbase`, the strict tracial rank-two baseline in the same frame. The equal-cap `WuCubicOperatorBridge.operator_trace_modular_identity` is a separate existing identity. `WuOneModeCubic.one_mode_bound` supplies the nonnegative one-mode premise, and `D5/S3/Quantum/Lieb/LiebConcavity.liebTrace_jointlyConcaveOn_pdSet` supplies positive-definite joint trace concavity. The projective bound and strict equality, the enlargement and beyond-threshold family, the parity-odd comparison, the counterexamples, and the stationary tests have the ordinary proofs and arithmetic evidence recorded in this appendix. The singular margin and full-rank slab likewise have the ordinary proofs and replay of §§7–12.
+
+[faithful-interior-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[faithful-interior-proof]: wu-tracial-full-rank-interior.txt
+[faithful-interior-review]: consensus-rnd/sshx/wu-tracial-faithful-interior-audit-01a1da1d-20261128/attempt-1/result.json
+[faithful-interior-hessian]: wu-cubic-unequal-near-diagonal/proof.txt
+[faithful-interior-gibbs]: wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt
+[faithful-interior-block]: wu-classical-spectator-lifting/proof.txt
+[faithful-interior-resolvent]: wu-cubic-positive-translation/proof.txt
+[faithful-interior-scaled]: wu-cubic-scaled-translation-20261127/proof.txt
+
+## 追加锚（本行以下为增补区）
