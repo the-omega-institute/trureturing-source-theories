@@ -1,0 +1,14 @@
+## 21. Legal Alice fibres and periodic attainment
+
+Use the offline game of §20 with one common pair of Bob states, all
+four Bob transitions available at each move, and both Bob endpoints
+free. Let Alice's finite graph be strongly connected and have a
+nonempty closed walk. Each legal edge $e:v\to v'$ has a complete
+cost matrix over $K=\mathbb Q(\sqrt2)$ and duration $\ell_e=1$.
+Give each $v$ a compact interval $X_v$ over $K$ containing zero,
+with $f_e(X_v)\subseteq X_{v'}$ for each edge. On each open guard
+cell of the disjoint union of the fibres assume there is exactly one
+legal uncut label and that the open isometric images partition the
+union up to finitely many points. Use the actual maps and all legal
+labels at closed guards, including overlaps and singleton guards.
+

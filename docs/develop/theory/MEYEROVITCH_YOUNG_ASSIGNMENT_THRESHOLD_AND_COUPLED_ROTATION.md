@@ -2891,3 +2891,206 @@ exact arithmetic. Lean formalization of this extension remains
 pending.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Legal Alice fibres and periodic attainment
+
+Use the offline game of §20 with one common pair of Bob states, all
+four Bob transitions available at each move, and both Bob endpoints
+free. Let Alice's finite graph be strongly connected and have a
+nonempty closed walk. Each legal edge $e:v\to v'$ has a complete
+cost matrix over $K=\mathbb Q(\sqrt2)$ and duration $\ell_e=1$.
+Give each $v$ a compact interval $X_v$ over $K$ containing zero,
+with $f_e(X_v)\subseteq X_{v'}$ for each edge. On each open guard
+cell of the disjoint union of the fibres assume there is exactly one
+legal uncut label and that the open isometric images partition the
+union up to finitely many points. Use the actual maps and all legal
+labels at closed guards, including overlaps and singleton guards.
+
+**Corollary 21.1 (Exact value on legal Alice fibres).** Under these
+hypotheses the value $V$ belongs to $K$ and is computable in finite
+time. If there is a positive-length fibre, the equality LP at the
+largest regular mean $c$ decides $V=c$. In the strict case $V>c$ the
+finite search also gives an attaining legal period.
+
+**Proof.** Write $P(w)$ for the true free-endpoint Bob minimum and
+$G_w(x)$ for the center gain from $(x/2,-x/2)$ at the starting Alice
+vertex of $w$. Put $B_0=\max_v\max_{x\in X_v}|x|$. Monotonicity and
+translation equivariance of the min-plus maps bound the difference
+of terminal centers from virtual and zero starts by $B_0/2$.
+The zero-start terminal center differs from its minimum by at most
+$B_0/2$. Thus $|G_w(x)-P(w)|\le B_0$. A nonempty closed word $q$
+maps its starting fibre continuously into itself. A fixed phase
+$x_*$ can be found over $K$ by solving its piecewise-affine fixed-point
+equations. Since $G_{q^m}(x_*)=mG_q(x_*)$, the physical period rate
+is $R(q)=G_q(x_*)/\ell(q)$.
+
+Let $M$ bound the absolute one-step costs and $D$ be the maximum
+shortest Alice connector length. For a legal word $w:v\to v'$, take
+an actual connector $z:v'\to v$ of length $d\le D$. Every Bob path
+on $wz$ restricts to paths on $w$ and $z$, so
+
+$$
+P(wz)\ge P(w)+P(z)\ge P(w)-Md,\qquad
+R(wz)\ge \frac{P(w)-Md}{\ell(w)+d}.
+$$
+
+The latter bound follows by applying the same restriction inequality
+to repeated copies. With $\rho=\sup_q R(q)$ over nonempty closed
+words this gives $P(w)\le \rho\ell(w)+D(M+|\rho|)$. Conversely, at
+every sufficiently large horizon, take full copies of any $q$ and a
+partial copy, preceded by a legal connector if Alice's start is
+prescribed. The connector and residual copy cost at worst a bounded
+amount by the restriction inequality. This proves $V=\rho$ across
+all physical horizons. At $V=c$ the Bellman potential
+
+$$
+h_v(x)=\sup_{w\text{ from }v}\{G_w(x)-c\ell(w)\},
+\qquad 0\le h_v(x)\le B=B_0+D(M+|c|)
+$$
+
+includes the empty word. Comparison of two virtual starts makes
+$h_v$ $1/2$-Lipschitz on each fibre. Prefixing a legal edge gives
+$r_e(x)-c\ell_e\le h_v(x)-h_{v'}(f_e(x))$.
+
+Concatenate the positive-length charts $(v,\sigma)$ with coordinate
+slope $\sigma\in\{1,-1\}$. An uncut edge with sign $\varepsilon_e$
+sends sheet $\sigma$ to $\varepsilon_e\sigma$, giving the translation
+exchange of §20 over $K$. Use its component decomposition and
+uniform regular-block bounds. Compute each mean as gain divided by
+duration, using period sums or length integrals. Let $c$ be the
+largest mean and $C$ the tagged union of the closed critical cells.
+Arbitrarily long regular blocks at this mean and the comparison with $P$ give
+$V\ge c$. Let $E$ contain the projected cuts, guard endpoints, fibre
+endpoints and all singleton fibres. A step is regular when it is
+uncut and both ends avoid $E$. All other steps are special. Let $Y$
+be $E$ together with all tagged special outputs, a finite set since
+strict clipping has constant outputs.
+
+In the LP, give $h_C$ the compatible interpolation nodes of §20
+with shared endpoint values within each fibre. Take the nodal values
+and $H$ on $Y$ in $[0,B]$, agreeing on $Y\cap C$.
+Impose the Bellman inequality for every legal step from $C$, using
+$h_C$ on $C$ and $H$ for other targets. Split at source knots,
+preimages of target knots, guard cuts and exceptional inputs. Test
+both affine limits and the actual labels at the cut points.
+An excursion starts in $Y$ and ends at its first special step.
+For excursions from $y\in Y\setminus C$ to $y'\in Y$ require
+$g-ct\le H(y)-H(y')$, where $g$ is the gain and $t$ the duration.
+At every $y\in E\setminus C$ include **every** legal outgoing
+step. Each is a one-step excursion, even when every open cell is
+critical. At other starts outside $C$, the regular prefix stays
+subcritical. Choose $a_0<c$ above the largest subcritical mean
+when such cells exist. The uniform block bound, plus the bounded
+final step, gives $g-ct\le C_1-(c-a_0)t$ for a computable $C_1$,
+also for an empty regular prefix. Enumerate through
+$\lfloor(C_1+B)/(c-a_0)\rfloor$. Longer excursions have excess
+strictly below $-B$.
+
+Necessity follows from $h_v$ and the interpolation proof of §20,
+which applies within the tagged charts. On critical minimal cells
+the invariant lifted derivative gives the affine pieces. On
+critical periodic cells transport the nodes around the cycle and
+interpolate the original nodal values. Sufficiency follows by
+telescoping over the excursions, using the critical inequalities
+or the subcritical bound on the outer regular blocks. This bounds
+total excess uniformly, giving $V=c$. Exact linear elimination over
+$K$ decides feasibility.
+If the LP fails, find a regular-block upper rate $\alpha$ strictly
+below a witnessed period rate $L$, as in §20. With $C_1$ now bounding
+excursion excess over $\alpha$ times duration, any simple excursion
+cycle of rate at least $L$ has duration at most
+$|Y|C_1/(L-\alpha)$. The fixed-phase witness must use a special step
+by the regular bound at $\alpha$. Its excursion walk has rate $L$,
+so one of its simple cycles has rate at least $L$. Deleting simple
+cycles from arbitrary excursion walks leaves a bounded number of
+excursions, each with bounded excess over $\alpha$ times duration.
+This proves the upper bound given by the largest enumerated rate.
+All concatenations use the exact tagged states. If every fibre is a
+point, ordinary maximum cycle mean on the legal graph gives $V$ and
+an attaining cycle directly. $\square$
+
+**Singleton example.** Take vertices $a,b$ and one unit edge for
+each ordered pair. Use $X_a=[0,1]$, $X_b=\{0\}$ and row min-plus
+matrices
+
+$$
+Q_{aa}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+Q_{ab}=Q_{ba}=\begin{pmatrix}0&0\\0&0\end{pmatrix},\qquad
+Q_{bb}=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+
+With phase equal to the first score minus the second, $aa$ fixes
+$[0,1]$ with zero gain. The zero matrices reset to phase zero with
+gain $-|x|/2$. Hence the sole open physical cell is critical with
+$c=0$ and $C$ is the $a$ fibre. Dropping the singleton-source
+constraints makes $h_C=H=0$ feasible. The singleton loop $bb$ fixes
+$(b,0)$ and gains one, so its required constraint is
+$1\le H(b,0)-H(b,0)=0$. Repeating $bb$ guarantees one per turn and
+all cost entries are at most one, giving $V=1$.
+
+**Corollary 21.2 (Deciding periodic attainment).** Under the same
+hypotheses one can decide whether a legal periodic Alice word
+attains $V$ and recover such a word when one exists.
+
+**Proof.** The strict and all-point cases already give periods.
+At $V=c$ take a feasible LP solution over $K$. The nonnegative
+regular slacks sum to zero on a critical periodic orbit and
+integrate to zero on a critical minimal component by length
+invariance. In the latter case continuity gives tightness on each
+regular branch. At a fixed phase of an attaining closed word, an
+all-regular orbit closes on the lift after at most two traversals
+and belongs to a critical periodic band. Such a band gives a legal
+maximizer by choosing a phase avoiding the finitely many cut
+preimages in its period. If the orbit uses a special step, rotate
+to its output and cut into excursions. Their slacks sum to zero.
+Conversely, a directed cycle of tight excursions on $Y$ concatenates
+at matching tagged phases. Each excursion has positive duration,
+and the fixed-phase comparison transfers its rate to free Bob
+endpoints.
+
+To decide a tight excursion from $y$ to $y'$, check every outgoing
+step at $y\in E$. At $y\in Y\setminus(C\cup E)$ use the inclusive
+duration cutoff above. At a critical periodic start outside $E$,
+test final steps after $0,\ldots,p-1$ regular steps of its lifted
+period $p$, stopping after checking the first source where the
+unique uncut step would land in $E$.
+
+At a critical minimal start outside $E$, affine tests give the
+possible final-step sources for each $y'$. Require an actual legal
+special edge to the tagged $y'$ with zero slack. These source sets
+are finite unions of intervals with exact endpoint membership and
+isolated $K$ points. The finite mandatory-stop set consists of
+uncut affine preimages of $E$ in the open cells. In the restricted
+minimal chart insert the lifted start and all lifted isolated
+opportunities and stop sources in that chart as internal formal
+cuts, since chart boundaries project into $E$. Retain the old cuts
+and split the images coherently to preserve the auxiliary map.
+The added cuts are used only for this orbit calculation. Recompute
+Boshernitzan's connection bound for the refined exchange. Its widths
+are in $K$ and rank one would give a finite grid permutation,
+contradicting aperiodicity.
+By Definition 2.7 and Theorem 7.9, any positive-time hit from the
+start cut to a query cut is bounded by the computed connection
+bound. Check time zero too. [Boshernitzan, *Rank two interval exchange transformations*](https://doi.org/10.1017/S0143385700004521)
+
+If a stop occurs, the physical prefix agrees with the auxiliary
+orbit up to its first stop source. Test every final-step option
+through that source inclusive, including the uncut edge into $E$.
+If no stop occurs, the physical regular orbit follows the exchange
+indefinitely. Its forward orbit is dense in the minimal component
+by Theorem 2.16 and (2.4), so it visits every opportunity containing
+an open subinterval of that chart. The isolated opportunities were
+decided by the connection bound. Exact simulation recovers witnesses
+for the certified interval visits. This decides every edge of the
+finite tight-excursion graph and hence the cycle criterion. $\square$
+
+For a finite return model, use each label's summed physical duration
+in the rates and cutoffs, with $D$ in physical time and $M$ bounding
+connector costs per unit duration. The algorithm computes the
+model's closed-word rate supremum and decides its attainment there.
+An optimal period expands to an original maximizer
+when its labels are genuine composable returns preserving the payoffs
+and the two rate suprema agree. A negative answer transfers only if
+an original attaining period would yield one in the return family.
+
+## 追加锚（本行以下为增补区）

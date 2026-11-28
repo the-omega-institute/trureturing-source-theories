@@ -1,0 +1,65 @@
+**Corollary 21.2 (Deciding periodic attainment).** Under the same
+hypotheses one can decide whether a legal periodic Alice word
+attains $V$ and recover such a word when one exists.
+
+**Proof.** The strict and all-point cases already give periods.
+At $V=c$ take a feasible LP solution over $K$. The nonnegative
+regular slacks sum to zero on a critical periodic orbit and
+integrate to zero on a critical minimal component by length
+invariance. In the latter case continuity gives tightness on each
+regular branch. At a fixed phase of an attaining closed word, an
+all-regular orbit closes on the lift after at most two traversals
+and belongs to a critical periodic band. Such a band gives a legal
+maximizer by choosing a phase avoiding the finitely many cut
+preimages in its period. If the orbit uses a special step, rotate
+to its output and cut into excursions. Their slacks sum to zero.
+Conversely, a directed cycle of tight excursions on $Y$ concatenates
+at matching tagged phases. Each excursion has positive duration,
+and the fixed-phase comparison transfers its rate to free Bob
+endpoints.
+
+To decide a tight excursion from $y$ to $y'$, check every outgoing
+step at $y\in E$. At $y\in Y\setminus(C\cup E)$ use the inclusive
+duration cutoff above. At a critical periodic start outside $E$,
+test final steps after $0,\ldots,p-1$ regular steps of its lifted
+period $p$, stopping after checking the first source where the
+unique uncut step would land in $E$.
+
+At a critical minimal start outside $E$, affine tests give the
+possible final-step sources for each $y'$. Require an actual legal
+special edge to the tagged $y'$ with zero slack. These source sets
+are finite unions of intervals with exact endpoint membership and
+isolated $K$ points. The finite mandatory-stop set consists of
+uncut affine preimages of $E$ in the open cells. In the restricted
+minimal chart insert the lifted start and all lifted isolated
+opportunities and stop sources in that chart as internal formal
+cuts, since chart boundaries project into $E$. Retain the old cuts
+and split the images coherently to preserve the auxiliary map.
+The added cuts are used only for this orbit calculation. Recompute
+Boshernitzan's connection bound for the refined exchange. Its widths
+are in $K$ and rank one would give a finite grid permutation,
+contradicting aperiodicity.
+By Definition 2.7 and Theorem 7.9, any positive-time hit from the
+start cut to a query cut is bounded by the computed connection
+bound. Check time zero too. [Boshernitzan, *Rank two interval exchange transformations*](https://doi.org/10.1017/S0143385700004521)
+
+If a stop occurs, the physical prefix agrees with the auxiliary
+orbit up to its first stop source. Test every final-step option
+through that source inclusive, including the uncut edge into $E$.
+If no stop occurs, the physical regular orbit follows the exchange
+indefinitely. Its forward orbit is dense in the minimal component
+by Theorem 2.16 and (2.4), so it visits every opportunity containing
+an open subinterval of that chart. The isolated opportunities were
+decided by the connection bound. Exact simulation recovers witnesses
+for the certified interval visits. This decides every edge of the
+finite tight-excursion graph and hence the cycle criterion. $\square$
+
+For a finite return model, use each label's summed physical duration
+in the rates and cutoffs, with $D$ in physical time and $M$ bounding
+connector costs per unit duration. The algorithm computes the
+model's closed-word rate supremum and decides its attainment there.
+An optimal period expands to an original maximizer
+when its labels are genuine composable returns preserving the payoffs
+and the two rate suprema agree. A negative answer transfers only if
+an original attaining period would yield one in the return family.
+

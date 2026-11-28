@@ -1,0 +1,19 @@
+**Singleton example.** Take vertices $a,b$ and one unit edge for
+each ordered pair. Use $X_a=[0,1]$, $X_b=\{0\}$ and row min-plus
+matrices
+
+$$
+Q_{aa}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+Q_{ab}=Q_{ba}=\begin{pmatrix}0&0\\0&0\end{pmatrix},\qquad
+Q_{bb}=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+
+With phase equal to the first score minus the second, $aa$ fixes
+$[0,1]$ with zero gain. The zero matrices reset to phase zero with
+gain $-|x|/2$. Hence the sole open physical cell is critical with
+$c=0$ and $C$ is the $a$ fibre. Dropping the singleton-source
+constraints makes $h_C=H=0$ feasible. The singleton loop $bb$ fixes
+$(b,0)$ and gains one, so its required constraint is
+$1\le H(b,0)-H(b,0)=0$. Repeating $bb$ guarantees one per turn and
+all cost entries are at most one, giving $V=1$.
+
