@@ -1,0 +1,29 @@
+**Proposition 17.3 (uniform finite upper bound).** For $0=t_0<\cdots<t_N=q<1$ let $\ell=\max_j(t_{j+1}-t_j)$ and define
+
+$$
+U_q=\sum_{j=0}^{N-1}\Phi(t_j)
+       [\operatorname{atanh}t_{j+1}-\operatorname{atanh}t_j]
+       +\frac{\Phi(q)}{1-q}\log\frac2{1+q}.
+$$
+
+For every complex trace-one density,
+
+$$
+0\le U_q-H_s\le4\ell\operatorname{atanh}q+2\log\frac2{1+q}.
+\tag{17.6}
+$$
+
+**Proof.** The variational formula $\operatorname{Tr}L_+=\max_{0\le Q\le I}\operatorname{Tr}(QL)$ makes each positive-part trace convex and nonincreasing in $t$ because $A\ge0$. As $\Phi_{A,K}(0)=\|K\|_1$ and $\Phi_{A,K}(1)=0$, the chord gives $0\le\Phi_{A,K}(t)\le(1-t)\|K\|_1$. After division by $1-t^2$ this provides the domination used in (17.4). On $[0,q]$ monotonicity gives the left-endpoint sum. On $[q,1]$ the chord from $(q,\Phi(q))$ to $(1,0)$ gives the logarithmic tail term. Each positive-part trace is $1$-Lipschitz by the same variational formula and $\operatorname{Tr}A=1$, so the error on $[0,q]$ is at most $4\ell\operatorname{atanh}q$. Each $K_j$ is half the difference of two densities and has trace norm at most one. The chord slope $\Phi(q)/(1-q)$ is therefore at most two, which bounds the tail excess by $2\log[2/(1+q)]$. In particular the error tends to zero uniformly as $q\uparrow1$ with $\ell\operatorname{atanh}q\to0$.
+
+For the witness of Proposition 17.1, the grid $(0,1/16,1/8,1/4,1/2)$ gives $460<10^5U_q<461$ and $116<10^5\alpha U_q<117$. Each matrix $\pm K_j-tA_j$ splits into Hermitian blocks on $(00,11)$ and $(01,10)$. The replay encloses the roots of their quadratic characteristic polynomials by rational integer-square-root bounds and uses the logarithm enclosures above for the weights. Since $10^5(E_s+B_c)>161$, the finite test $d_c+B_c+E_s\ge\alpha U_q$ certifies $\delta(\rho)>44/10^5$, with a strict margin that persists in a neighborhood. At each fixed $R$, (17.6) guarantees such a finite certificate at every state with $\delta(\rho)>0$.
+
+For Wu v1 (3.54)–(3.55), (17.3) makes the unrestricted faithful comparison with a tracial spectator equivalent to
+
+$$
+\alpha\int_0^1\frac{\Phi(t)}{1-t^2}\,dt\le d_c(\tau)+B_c(\rho)+E_s .
+$$
+
+This all-state comparison and global uniqueness of faithful equality at $R>1$ remain open in this analysis. The fermionic swap of §13 transfers the results to either placement of the tracial mode. [Wu v1, (3.54)–(3.55)][wu]
+
+The witness and pinching estimates are ordinary mathematical results. The proof and marked exact replay are recorded in the research artifact `wu-faithful-cold-jensen-compensation.txt` (SHA-256 `3e28a08c8a9c1d6d06ec377abb29e2e69e501b9e3ebd61a59a321fbef841ca44`). The independent Codex review via sshx on 2026-11-28 approved the proof with no corrections and reproduced the strict intervals and finite grid certificate from the physical occupation matrices. Its verdict is recorded in `consensus-rnd/sshx/wu-faithful-cold-jensen-audit-01a1da1d-20261128/attempt-1/result.json`.
+

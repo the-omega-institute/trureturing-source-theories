@@ -1,0 +1,10 @@
+## 17. Failure of pair compensation and the sequential entropy bound
+
+Keep the physical two-mode setting of §13 at $s=3$, $(t_c,t_s)=(R,1)$ and actual cap $\beta=3\log R$, with $1<R<\infty$. Write $\alpha=\alpha(R)$, $E_s=E_1(J_s,\rho)$, $H_s=D_{\rm rel}(\rho\Vert F)$ and $S=\sum_{W=U,V}\sum_{i,k}b^W_{ik}$. Equations (13.3)–(13.6) give
+
+$$
+\delta(\rho)=d_c(\tau)+B_c(\rho)+E_s-\alpha H_s,\qquad
+\mathcal P(\rho)=d_c(\tau)+B_c(\rho)+E_s-\alpha S.
+\tag{17.1}
+$$
+

@@ -1,0 +1,50 @@
+**Proposition 16.1 (necessary conditions at a negative minimum).** If the unrestricted inequality fails at fixed $R>1$, continuity on the compact density slice and Theorem 10.1 put a global negative minimum in the faithful interior. Freeze any orthonormal spectral frame there. Put $(r_c,r_s)=(R,1)$ and use the weights $w_{ik}^j$ of Proposition 2.2. For $p_i=x_i^3$ define
+
+$$
+\begin{aligned}
+A_{ik}&=\sum_j \gamma_{r_j}r_j^2 w^j_{ik}p_i^{2/3}p_k^{1/3},
+&B_{ik}&=\sum_j \gamma_{r_j}r_j w^j_{ik}p_i^{1/3}p_k^{2/3},\\
+H&=\sum_j \gamma_{r_j}(r_j^3J_jJ_j^\dagger+J_j^\dagger J_j)+\alpha(R)\log D,
+&h_i&=\langle v_i,Hv_i\rangle .
+\end{aligned}
+$$
+
+The value at fixed frame is $\sum_i h_i p_i-\sum_{i,k}(A_{ik}+B_{ik})-\alpha(R)\sum_i p_i\log p_i$. The simplex first derivative, with the multiplier found by averaging the gradient against $p_i$, gives
+
+$$
+h_i-\alpha(R)\log p_i-\frac{\sum_k(2A_{ik}+B_{ik}+A_{ki}+2B_{ki})}{3p_i}=\delta(\rho).
+$$
+
+The second derivative along $p_i+t p_i z_i$ gives, for every real $z_i$ with $\sum_i p_i z_i=0$,
+
+$$
+\frac29\sum_{i,k}(A_{ik}+B_{ik})(z_i-z_k)^2
+\ge\alpha(R)\sum_i p_i z_i^2 .
+\tag{16.1}
+$$
+
+Testing a centered indicator of a proper nonempty set $I$ gives the lower bound $(9/2)\alpha(R)p(I)(1-p(I))$ for the sum of $A_{ik}+B_{ik}$ over both crossing directions. For angle variations, write $k_L=\gamma_{r_j}r_j^2$ for $L=J_j$ and $k_L=\gamma_{r_j}r_j$ for $L=J_j^\dagger$. Differentiating the trace along unitary conjugation gives
+
+$$
+[\rho,H]=\sum_L k_L\bigl([\rho^{2/3},L\rho^{1/3}L^\dagger]
+                +[\rho^{1/3},L^\dagger\rho^{2/3}L]\bigr).
+\tag{16.2}
+$$
+
+The spectral entropy is constant in that variation. These necessary conditions apply in the same physical complex frame, including repeated roots. If global nonnegativity is established, they also apply at any off-scalar faithful zero because it would be a global minimum. [Stationarity calculations][faithful-interior-proof] · [Independent review][faithful-interior-review]
+
+At the separate endpoint $R=1$, Wu’s tracial power-two inequality at $1/2$ and the scalar Cauchy–Schwarz comparison $(u^{3/2}-v^{3/2})^2\le(9/8)(u-v)^2(u+v)$ applied to (13.2) give the cubic inequality on the same power state. This comparison is strict on a pair of distinct roots with nonzero jump weight. If no such pair occurs, the power state commutes with both jumps and their adjoints. These generate $M_4(\mathbb C)$ in the CAR representation, so the state is scalar. This also covers nonzero positive semidefinite inputs with the continuous convention. For every proved sector, a larger admissible cap gives the inequality by decreasing the coefficient of the nonnegative relative entropy. [Wu v1][faithful-interior-wu] · [Tracial endpoint check][faithful-interior-review]
+
+Wu v1 supplies the literature-attested physical formulas and one-mode bound. The faithful-interior results are repository-derived ordinary mathematics. The Codex proof uses the earlier singular-face and slab bounds of §§7–12, the cold-marginal split and signed Gibbs coefficient, and adapts the equal-cap resolvent and finite-translation arguments to $(R,1)$. The approved proof has SHA-256 `2d8e2413b78a5c518de8adc637ad60cb816a7476d32c128375527ffb6df24688`. The independent Codex review via sshx on 2026-11-28, attempt 1, returned approve with no invalid step. It checked the normalization, strictness and remaining quantifiers, reproduced the four enclosures by two methods, and reused the pinned singular-face receipt. [Approved proof][faithful-interior-proof] · [Independent review][faithful-interior-review] · [Earlier translation resolvent][faithful-interior-resolvent] · [Earlier scaled witness][faithful-interior-scaled]
+
+The current Lean Blueprint records the formerly draft connector cited in §§5 and 9 as machine-checked. Under `D5/S3/Quantum/Semigroups`, `WuTwoTemperatureCubicPhysicalBridge.mode_energy_eq_operator` and `energy_eq_operator` cover the directed energy at positive ratios. `WuTwoTemperatureCubicDeficit.entropy_eq_operator` and `deficit_eq_operator` identify the entropy and full physical deficit. `WuTwoTemperatureCubicDeficit.near_rank_two_operator_deficit` still takes `hbase`, the strict tracial rank-two baseline in the same frame. The equal-cap `WuCubicOperatorBridge.operator_trace_modular_identity` is a separate existing identity. `WuOneModeCubic.one_mode_bound` supplies the nonnegative one-mode premise, and `D5/S3/Quantum/Lieb/LiebConcavity.liebTrace_jointlyConcaveOn_pdSet` supplies positive-definite joint trace concavity. The projective bound and strict equality, the enlargement and beyond-threshold family, the parity-odd comparison, the counterexamples, and the stationary tests have the ordinary proofs and arithmetic evidence recorded in this appendix. The singular margin and full-rank slab likewise have the ordinary proofs and replay of §§7–12.
+
+[faithful-interior-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[faithful-interior-proof]: wu-tracial-full-rank-interior.txt
+[faithful-interior-review]: consensus-rnd/sshx/wu-tracial-faithful-interior-audit-01a1da1d-20261128/attempt-1/result.json
+[faithful-interior-hessian]: wu-cubic-unequal-near-diagonal/proof.txt
+[faithful-interior-gibbs]: wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt
+[faithful-interior-block]: wu-classical-spectator-lifting/proof.txt
+[faithful-interior-resolvent]: wu-cubic-positive-translation/proof.txt
+[faithful-interior-scaled]: wu-cubic-scaled-translation-20261127/proof.txt
+

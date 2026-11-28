@@ -1,0 +1,18 @@
+**Exact replay for Theorem 18.1.** In a finite band the dyadic box starts with $(R^{-1},x,y,Ru)$ in $[2^{-k},2^{1-k}]\times[0,1]^2\times[0,v_{\max}]$, with $v_{\max}=1/4$ for $k=3$ and $1/2$ for $k=4,\ldots,8$. Outward clipping preserves $0\le u\le y\le x\le1$. The checker takes the maximum of the lower enclosures from (18.5)–(18.8), using $G\ge G_0$ in (18.7). Each of the five nonconstant monomials in (18.6) is nonnegative on the square, so one can round their coefficients down independently. Its minimum occurs on an edge or at a positive definite interior critical point, since an interior minimum with singular Hessian extends to an edge. The entropy upper enclosure uses lower root endpoints, since its partial derivative in a variable cube $p$ is $\log(2p/T)\le0$. Logarithms use binary scaling and 22 terms of the atanh series, with normalized tail at most $2(1/3)^{45}/[45(1-1/9)]<2^{-62}$. Tiny masses in $[0,2^{-62}]$ use the enclosure $[-64\cdot2^{-62},0]$ for $p\log p$. The square roots use integer square roots. Closed midpoint subdivision and strict box acceptance verify each entire region.
+
+| Case | Accepted boxes | Discarded boxes | Maximum accepted depth | Minimum accepted lower numerator at scale $2^{62}$ |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 282844 | 0 | 30 | 90078935141359 |
+| 4 | 89275 | 0 | 29 | 11276366246081 |
+| 5 | 29281 | 0 | 30 | 1413319619433 |
+| 6 | 15664 | 0 | 32 | 176608562352 |
+| 7 | 9791 | 0 | 34 | 22026360393 |
+| 8 | 6600 | 0 | 36 | 2816132834 |
+| Compact tail | 105 | 0 | 13 | 48476571008111214 |
+
+The band numerators bound $\Delta$ and the compact-tail numerator bounds (18.9) on the scale of $R^3\Delta$. Replay from the research directory with the marked checker in the retained proof artifact.
+
+```sh
+awk '/^BEGIN EXACT REPLAY$/{copy=1; next} /^END EXACT REPLAY$/{exit} copy' wu-faithful-sequential-next.txt | python3 -Bu -
+```
+

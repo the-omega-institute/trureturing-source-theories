@@ -1,0 +1,21 @@
+## 18. Full-frame lower-tail bounds for a tracial spectator
+
+Section 17 identified a failure of the pair bound and gave an exact representation of the spectator entropy. Sections 18–21 extend the proved regions of §§13–17 using the physical jump weights and the exact spectral entropy. The lower-tail bounds supply strict margins. Physical localization and a uniform Gibbs-neighborhood comparison give the whole-family cold theorem in §21.
+
+Use the negative-sign two-mode CAR representation in occupation order $00,01,10,11$. Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_c=Z\otimes e$, $J_s=e\otimes I$, $P_0=J_cJ_c^\dagger$ and $P_1=J_c^\dagger J_c$. At the ratios $(t_c,t_s)=(R,1)$ with $1<R<\infty$, the density is $D=(I/2)\otimes d_R$, where $d_R=\operatorname{diag}(1,R^3)/(1+R^3)$. The cap is $\beta=3\log R$ and the coefficient is $\alpha=\eta/(3\log R)$, where $\eta=9(R^2-1)/(4(R^2+R+1))$. Write $G_D=D^{1/6}$, $M=G_D XG_D$, $T=\operatorname{Tr}M^3$ and $\mathcal L=\mathcal L_c+\mathcal L_s$, where for the mode at ratio $r$ with jump $J$,
+
+$$
+K_J(X)=\tfrac12\{J^\dagger J,X\}-J^\dagger XJ,\qquad
+\mathcal L_j=\frac{2K_J+2r^3K_{J^\dagger}}{1+r^3}.
+$$
+
+All traces are ordinary. The physical deficit from (13.1) is
+
+$$
+\Delta_R(X)=\tfrac98\operatorname{Tr}(M^2G_D\mathcal L(X)G_D)
+-\alpha\bigl[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\bigr].
+\tag{18.1}
+$$
+
+We use natural logarithms and $0\log 0=0$. The deficit is homogeneous of degree three in $X$. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ transfers the conclusions to either placement of the tracial mode. [Wu v1, (3.54)–(3.55)][wu]
+

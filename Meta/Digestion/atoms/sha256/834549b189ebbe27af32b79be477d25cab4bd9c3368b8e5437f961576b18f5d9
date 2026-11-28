@@ -1,0 +1,48 @@
+**Theorem 4.1 (strict original deficit near rank two).** Fix $1<R<\infty$ and $1\le r\le R$. Let $X$ be positive definite and suppose $M=D_r^{1/6}XD_r^{1/6}$ has eigenvalues $h(u,v,m,1)$ in any complex orthonormal frame, where $h>0$ and $0<u\le v\le m\le1$. If
+
+$$
+v\le\varepsilon,\qquad
+\varepsilon\le\min\!\left\{\frac{\delta(R)}{36},[2(1+R^3)]^{-1/3}\right\},\qquad
+\log r\le\frac{\delta(R)}{104},
+$$
+
+then $\Delta_r(M)>h^3\delta(R)/2$ in Wu’s original (3.54) at $s=3$. In particular the theorem includes $1<r<R$ with both modes nontracial. Repeated eigenvalues are allowed.
+
+**Proof.** Scale to $h=1$ and use the same frame for $M$ and its truncation $M_0$ with roots $(0,0,m,1)$. First compare at $r=1$. In the cell expansion $t^3x^3+y^3-t^2x^2y-txy^2$ the pure terms increase. Each mixed monomial that changes starts from zero and ends at most $\varepsilon$, since at least one coordinate is a lifted root and both are at most one. Because the weights sum to two, the energy loss for a jump is at most
+
+$$
+\frac92\varepsilon\frac{t^2+t}{1+t^3}\le\frac92\varepsilon,\qquad
+1+t^3-t^2-t=(t-1)^2(t+1)\ge0.
+$$
+
+The two losses total at most $9\varepsilon$. With $g(z)=z\log z$ and $g(0)=0$, the entropy in the frame with columns $v_i$ and matrix $U$ is
+
+$$
+H_{D_1}(M)=\sum_i g(\lambda_i^3)-g\!\left(\sum_i\lambda_i^3\right)
+-\sum_i\lambda_i^3(U^\dagger\log D_1\,U)_{ii}.
+$$
+
+Since the original mass is $1+m^3\ge1$, the mass-log term can only decrease. Put $d_*=[2(1+R^3)]^{-1}=\lambda_{\min}(D_1)$. Each lifted root $x\in\{u,v\}$ contributes at most $x^3\log(x^3/d_*)\le0$ to the change in the other terms, since $x^3\le\varepsilon^3\le d_*$. Thus $\Delta_1(M)\ge\Delta_1(M_0)-9\varepsilon>\delta(R)-9\varepsilon$ by Theorem 3.1 and $\operatorname{Tr}M_0^3\ge1$.
+
+Now vary the spectator ratio $t$ from $1$ to $r$ at fixed $M$ and frame. The cold jump and $\alpha$ are constant. With $q=\log t$, $a=a_t$, $b=b_t$, the normalized cell is $9/4$ times
+
+$$
+b x^3+a y^3-a t^2x^2y-a txy^2.
+$$
+
+In $q$ the pure terms differentiate to $3ab(x^3-y^3)$, and the mixed coefficients have derivatives $(a t^2)'=(2-3b)a t^2$ and $(a t)'=(1-3b)a t$. Since $0\le x,y\le1$, $1/2\le b\le1$ and $a t^k\le1$ for $k=1,2$, the absolute derivative before the prefactor is at most $3/4+1+2=15/4$. Summing the weights gives $|E_r^s-E_1^s|\le(135/8)\log r$.
+
+The two diagonal derivatives of $\log d_t$ with respect to $q$ are $-3b$ and $3a$. Thus the reference term changes by at most $3T\log r$, where $T\le4$. The bound $\log R\ge(R-1)/R$ and $R(R+1)/(R^2+R+1)<1$ give $\alpha\le3/4$. Consequently
+
+$$
+|\Delta_r(M)-\Delta_1(M)|\le(135/8+9)\log r=\frac{207}{8}\log r\le26\log r.
+$$
+
+This includes $r=1$, where the temperature change is zero. Therefore
+
+$$
+\Delta_r(M)>\delta(R)-9\varepsilon-26\log r\ge\delta(R)/2 .
+$$
+
+Cubic homogeneity restores $h^3$. In the entropy the additional $3T\log h$ terms in the spectral and mass logarithms cancel after factoring out $h^3$. Faithful Gibbs congruence identifies the embedded positive definite inputs with the corresponding positive definite $X$.
+

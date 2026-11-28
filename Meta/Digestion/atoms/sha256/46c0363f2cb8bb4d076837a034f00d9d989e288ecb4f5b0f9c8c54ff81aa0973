@@ -1,0 +1,4 @@
+## 16. Remaining faithful quantifier and verification scope
+
+Theorem 10.1 gives a strictly positive margin on the entire nonzero singular face. The joint condition (11.2) at $r=1$ also gives strict positivity for $0<1/\kappa(M)\le\mu(R)/18$. The Gibbs cube-floor condition holds there. For a selected finite-band bound, $\mu(R)<1/32$ and $R\le256$ give $(\mu(R)/18)^3<576^{-3}<[2(1+256^3)]^{-1}$. For the analytic bound, $(\mu(R)/18)^3=(27R^3)^{-3}\le[2(1+R^3)]^{-1}$. A negative global minimum or an off-scalar faithful zero would require $\mathcal P(\rho)<0$, $\kappa>R+\eta_R$ and $1/\kappa>\mu(R)/18$. It would also have to lie outside the symmetry sector of Theorem 14.1 and the other proved sectors, including the spectator-occupation block, two-level and repeated-middle results. Both unrestricted nonnegativity over every faithful complex $X$ and global uniqueness of faithful equality at $R>1$ remain open in this analysis.
+

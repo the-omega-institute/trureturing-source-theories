@@ -1,0 +1,21 @@
+## 9. Proof provenance and Lean coverage for the singular face
+
+Wu v1 is the `literature-attested` source for the CAR generator, Gibbs embedding, and original entropy, normalization and cap coefficient in (3.54)–(3.55). Theorem 7.1 is `repo-derived`. The Codex CLI proof derives the common high-projection bounds (7.3), (7.6) and (7.7), the analytic sign for $R\ge256$, and the exact closed-band certificate. Its starting points include the rank-two compression and the preceding repeated-middle and two-level sectors. The approved proof is pinned at SHA-256 `5f3a91902c5a4bda696ee6dfa0150a78815eaa45c8f50a83d76b45c72c17660b`. [Wu v1][rank-three-wu] · [Source evidence][rank-three-source] · [Approved proof][rank-three-proof] · [Rank-two predecessor][rank-three-rank-two] · [Repeated-middle predecessor][rank-three-middle] · [Two-level orbit result][rank-three-two-level]
+
+One separate Codex review via `consensus-rnd:sshx` followed the completed proof. Attempt 1 on 2026-11-28 returned `approve` with no invalid step. The reviewer rederived the physical normalization and swap, checked the same-frame estimates and analytic constants, and extracted and ran the original replay across all four bands. The review’s occupation-label correction is incorporated in (7.5). The audit’s supplementary complex-matrix tests check the trace correspondence on selected frames, while the analytic inequalities and exact closed-box enclosures establish the full range. [Independent review result][rank-three-review]
+
+The previously compiled repaired source for `WuTwoTemperatureCubicPhysicalBridge` covers the product Gibbs density and its sixth root, both jump intertwinings, and the directed trace identities `mode_energy_eq_operator` and `energy_eq_operator` for positive ratios. The existing `WuCubicOperatorBridge` has a compiled equal-cap modular trace identity and weighted spectral energy identity. Its operator inequality concerns the equal-cap repeated-middle sector. The existing compiled `WuNearRankTwoSpectralPerturbation` result is conditional on `hbase`, the strict rank-two input margin, as specified in §5. Lean coverage here is limited to those existing results. Theorem 7.1, including the high-$R$ sign and exact finite-band certificate, has the ordinary proof and independent replay recorded above. The two-temperature full-deficit connector cited in §5 has draft status in the compilation record used here. [Two-temperature physical bridge][rank-three-physical-lean] · [Equal-cap compilation receipt][rank-three-equal-lean] · [Conditional perturbation][rank-three-perturb-lean] · [Compilation context][rank-three-canonical] · [Connector record][rank-three-connector]
+
+[rank-three-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[rank-three-source]: nontracial-ou-primary-source-check-20261117/source-evidence.json
+[rank-three-proof]: wu-tracial-spectator-rank-three.txt
+[rank-three-review]: consensus-rnd/sshx/wu-tracial-rank-three-audit-01a1da1d-20261128/attempt-1/result.json
+[rank-three-rank-two]: wu-cubic-unequal-near-diagonal/tracial-spectator-rank-two-proof.txt
+[rank-three-middle]: wu-cubic-unequal-near-diagonal/tracial-spectator-repeated-middle.txt
+[rank-three-two-level]: wu-unequal-2plus2-closure.txt
+[rank-three-physical-lean]: D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.canonical.lean
+[rank-three-equal-lean]: wu-cubic-operator-bridge/operator-verified-receipt.txt
+[rank-three-perturb-lean]: D5/S3/Quantum/Semigroups/WuNearRankTwoSpectralPerturbation.canonical.lean
+[rank-three-canonical]: wu-two-temperature-canonical.log
+[rank-three-connector]: wu-two-temperature-deficit-result.txt
+

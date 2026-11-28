@@ -1,0 +1,38 @@
+**Definition 2.1 (physical operator deficit).** Use the anticommutation sign $\varepsilon_{12}=-1$. In tensor order spectator then cold, with occupation order $00,01,10,11$, set
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_s=e\otimes I,\quad J_c=Z\otimes e,\quad
+P_0=I\otimes |0\rangle\langle0|,\quad P_1=I-P_0,\\
+1<R<\infty,\quad 1\le r\le R,\quad (t_c,t_s)=(R,r),\quad
+a_t=\frac1{1+t^3},\quad b_t=t^3a_t=1-a_t,\quad
+d_t=\operatorname{diag}(a_t,b_t),\quad D_r=d_r\otimes d_R.
+\end{gathered}
+$$
+
+The Gibbs ratios are $\mu_c^4=R^3$ and $\mu_s^4=r^3$. The actual cap is $\beta=\max(3\log R,3\log r)=3\log R$. Wu’s coefficient at $s=3$ and $s'=3/2$ is
+
+$$
+\alpha=\alpha_3^*(\beta)
+=\frac{3(3/2)\sinh(\beta/6)\sinh(\beta/3)}{\beta\sinh(\beta/2)}
+=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+\eta=\alpha\beta=\frac94\frac{R^2-1}{R^2+R+1}.
+$$
+
+Set $S=D_r^{1/6}$, $M=SXS$ and $T=\operatorname{Tr}M^3$. All traces are ordinary and unnormalized, including the partial trace used below. Faithfulness of $D_r$ makes the sandwich a bijection on positive semidefinite matrices and on positive definite matrices. Use the continuous convention $0\log 0=0$. For $T>0$ the entropy is $T$ times the relative entropy of $M^3/T$ with respect to $D_r$. With $\{A,B\}=AB+BA$ and $\dagger$ denoting adjoint, the positive generator and the original deficit are
+
+$$
+\begin{aligned}
+K_J(X)&=\tfrac12\{J^\dagger J,X\}-J^\dagger XJ,\\
+\mathcal L_j&=2a_{t_j}K_{J_j}+2b_{t_j}K_{J_j^\dagger},\qquad
+\mathcal L=\mathcal L_c+\mathcal L_s,\\
+H_{D_r}(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T
+                   -\operatorname{Tr}(M^3\log D_r),\\
+\Delta_r(M)&=\frac98\operatorname{Tr}\bigl(M^2 S\mathcal L(X)S\bigr)
+                         -\alpha H_{D_r}(M).
+\end{aligned}
+$$
+
+These are the symmetric embedding, generator, entropy and energy conventions of Wu v1. The prefactor is $ss'/4=9/8$. [Wu v1, Theorem 3.1 and equations (2.2), (2.4), (3.5), (3.15)–(3.17), (3.20)–(3.27), (3.54)–(3.55)][wu]
+

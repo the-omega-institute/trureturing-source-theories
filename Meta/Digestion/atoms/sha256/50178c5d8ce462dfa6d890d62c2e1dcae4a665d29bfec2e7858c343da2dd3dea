@@ -1,0 +1,42 @@
+**Proposition 21.2 (an explicit sufficient cutoff).** The inequality in Theorem 21.1 holds for every finite $R$ with $\log R\ge10^{38}$. The quantitative argument below puts every input with nonpositive deficit into a sector with known equality conditions, so the same cutoff also suffices for scalar equality.
+
+**Proof.** Theorem 13.1 handles $u\ge1/R$. Suppose $u\le1/R$ and $\Delta_R(X)\le0$ with $X\ne0$. Work first at $R\ge65536$. One has $c_0\ge0$ by $\gamma R^3\ge9/8$ and $R^3\log(1+R^{-3})\le1$, and $\alpha\le9/64$ by $\log2>2/3$. Since $R\ge45$, $4U/27+V\le K/6$. Also $2/R\le K\le3/R$. From (18.7) and $T\le4$,
+
+$$
+G\le\frac{2K/3}{1-2\alpha}\le\frac{64}{23R}<\frac3R .
+$$
+
+By (18.3), $1-a\le\sqrt{6/R}$ and $b\le\sqrt{6/R}+R^{-3/2}$. At $R\ge65536$ these give $a\ge7/8$ and $y\le1/8$. In particular $b,j\le1/16$, so $g\ge13/16$, $N\ge1$, $2L\le K\le3/R$, and both endpoints defining $\kappa$ are at least $1/2$. Also $L-\max(B_y,B_u)\ge(49/128-1/8)K>K/4$. Use $B\le2K(1-a)$ and $d\le6K/R^2$ in the squares leading to (19.2). They give $c_\tau\le(18+864)/R^3\le900/R^3$ and $2c_\tau^2/K\le810000/R^5$.
+
+With $z=Ry$, $w=Ru\le1$, the logarithmic terms of (19.2) are nonnegative because $y\le1/8$ and $H\ge1$. If $z\ge8$ then $1-(w/z)^{3/2}\ge19/20$, so $(z^{3/2}-w^{3/2})^2/2\ge7z^3/16$. This exceeds $(9/4)(z^2+z+2)+1$ on $[8,\infty)$, as is seen by dividing by $z^2$. The scaled negative reward is bounded by $(9/4)(z^2+z+2)$ and the scaled square loss by $810000/R^2<1$. Thus $z<8$.
+
+The constant term after multiplying (19.2) by $R^3$ has lower bound
+
+$$
+c_0 R^3 T\ge9/2-(9/2)\sqrt{6/R}-9R^{-3}-4\alpha .
+$$
+
+This uses $c_0R^3\ge9/4-(9/4)R^{-3}-\alpha$ and $2-2\sqrt{6/R}\le T\le4$. For $v=z,w$, the scaled logarithm is $\eta v^3-\alpha v^3\log(2v^3/H)$, continuously at zero. The bounds $\eta\ge(9/4)(1-2/R)$, $z^3+w^3\le513$ and $\log(2v^3/H)<10$ for $v>0$ give a combined lower bound $(9/4)(z^3+w^3)-2309/R-5130\alpha$. Since $RU,R^2V\le9/4$, collecting terms in (19.2) yields
+
+$$
+\tfrac94[(z-1)^2(z+1)+(w-1)^2(w+1)]
++(1/2-\alpha)R^3(1-a)^2+(KR/8)(R\tau)^2\le E(R),
+$$
+
+where
+
+$$
+E(R)=\tfrac92\sqrt{6/R}+9R^{-3}+5134\alpha+2309/R+810000/R^2
+\le\frac{10^6}{\log R}.
+$$
+
+For the last inequality, multiply by $\log R$ and use $\alpha\log R\le3/4$ and $\log R\le\sqrt R,R,R^2$. The coefficient sum is bounded by $(9/2)\cdot3+9+5134\cdot(3/4)+2309+810000<10^6$.
+
+It follows that $|z-1|,|w-1|\le\sqrt E$, $R\tau\le2\sqrt E$ and $1-x\le2\sqrt E$. In $A_{\rm phys}=(b_{\rm hi}/h)X$ the high ground block has norm at most $R\tau$ and the rescaled low ground block differs from $P_0$ by at most $\sqrt E+\tau$. The excited block differs from $P_1$ by at most $(1-x)+\tau+y$ by (19.3), and the off-diagonal block has norm at most $\sqrt{R\tau}+\sqrt R\,y$. Summing the two diagonal bounds and twice the off-diagonal bound, with $y\le8/R$, gives
+
+$$
+\|A_{\rm phys}-I\|_{\rm op}\le 9\sqrt E+8/R+3E^{1/4}+16/\sqrt R .
+$$
+
+For $\log R\ge10^{38}$, $E\le10^{-32}$ and $\sqrt R\ge\log R$, so the right side is less than $10^{-7}$. Using the weak neighborhood inequality at this point rules out a negative deficit, which is the conclusion of the original cutoff calculation. The estimates assumed $\Delta_R(X)\le0$, so using the strict equality statement of Theorem 20.1 in the same ball also rules out nonscalar zeros. Theorem 18.1 treats nonzero singular inputs and $X=0$ has zero deficit.
+

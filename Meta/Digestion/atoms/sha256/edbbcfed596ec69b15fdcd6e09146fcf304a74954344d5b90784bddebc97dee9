@@ -1,0 +1,101 @@
+**Proposition 15.2 (mean-scaled deficit can decrease between faithful translates).** At $R=2$ take $a=1/9$, $b=8/9$, $V_0=\operatorname{diag}(b,-a)$, $\epsilon=1/20$ and $A=I\otimes(K+\epsilon V_0)$ with the same $K$. Set $m=-\lambda_{\min}(A)$ and $Y=mI+A$. At $t_1=419/90$ and $t_2=107/9$, both $X_j=t_jI+A$ are faithful translates of the same $Y$. Their exact Gibbs means are $t_j=\operatorname{Tr}(DX_j)$ and $t_2\Delta(X_2)<t_1\Delta(X_1)$.
+
+For both propositions use $X=tI+I\otimes(K+\epsilon V_0)$, with $\epsilon=0$ for Proposition 15.1. The direction is centered and $\mathcal L(A)=I\otimes(K+2\epsilon V_0)$. The spectator generator vanishes on the active algebra and the two $Z$ factors in each cold gain cancel. The spectator factor of the embedded matrix is $(I/2)^{1/3}$, whose cubic trace is one. Its log cancels from the relative entropy in (13.1), giving the exact one-qubit reduction of the physical two-mode deficit. The minimal shift is $m=(\sqrt{4+\epsilon^2}-\epsilon(b-a))/2$. Factoring out $a^{1/3}$ from the cold embedding gives a matrix with diagonal entries $x=t+\epsilon b$, $y=2(t-\epsilon a)$ and off-diagonal entries $\sqrt2$. Let $\ell,h$ be its eigenvalues in increasing order. At $k=9/28$, the energy $E$, cubic mass $T$ and lower diagonal entry $W_0$ of the factored cube are
+
+$$
+\begin{aligned}
+T&=a(\ell^3+h^3),\qquad W_0=y^3+2(x+2y),\\
+E&=\frac98a\bigl[4(x+y)+2\epsilon(b(x^2+2)-2a(y^2+2))\bigr].
+\end{aligned}
+$$
+
+The exact scalar formula obtained by substituting the cube and the mass into (13.1) is
+
+$$
+\begin{aligned}
+(\log2)\Delta(X)={}&[E-3ak(h^3-W_0)]\log2-3ak\ell^3\log(\ell/t)\\
+&-3ak h^3\log(h/(2t))+kT\log(T/t^3).
+\end{aligned}
+\tag{15.1}
+$$
+
+The $\ell$ term is zero for $\ell=0$. The two $\log a$ terms cancel, and the cubic occupation entry $W_0$ supplies the Gibbs field even when $X$ and $D$ fail to commute. At $\epsilon=0$ the minimum shift is $m=1$. For $\epsilon=1/20$, putting $t=s-2/s+\epsilon(b+2a)$ gives $y-x=s-2/s$, $\ell=x-2/s$ and $h=y+2/s$. Use $s=5,12$, for which $m<2<t$. Every displayed decimal endpoint denotes an exact rational.
+
+| Quantity | $\epsilon$ | $t$ | $\ell$ | $h$ | Replay enclosure | Independent enclosure |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| $\Delta(X)$ | $0$ | $1$ | $0$ | $3$ | $(0.371857,0.371859)$ | $(0.371858034,0.371858035)$ |
+| $\Delta(X)$ | $0$ | $7/2$ | $3$ | $15/2$ | $(0.191055,0.191057)$ | $(0.191056182,0.191056183)$ |
+| $t\Delta(X)$ | $1/20$ | $419/90$ | $43/10$ | $97/10$ | $(0.639826,0.639828)$ | $(0.639826772,0.639826773)$ |
+| $t\Delta(X)$ | $1/20$ | $107/9$ | $353/30$ | $359/15$ | $(0.627845,0.627848)$ | $(0.627846800,0.627846801)$ |
+
+The independent enclosures use a direct physical $4\times4$ calculation, with rational similarity to the factored embedding and a binary-reduced 24-term logarithm bound. The replay below is the approved proof’s direct rational calculation from (15.1). For $\log z$, put $w=(z-1)/(z+1)$ and take the first 20 terms of $2\operatorname{atanh}w$. The tail has absolute value at most $2|w|^{41}/[41(1-w^2)]$. [Approved proof][faithful-interior-proof] · [Independent replay][faithful-interior-review]
+
+The raw decrease mechanism works at every finite $R>1$. Pure cold coherence lies in the kernel of (13.7), and conjugation by $I\otimes Z$ makes $\Delta(I+uA)$ even. Hence $\Delta(tI+A)=O(1/t)$ as $t\to\infty$, whereas $\Delta(Y)>0$ by Theorem 10.1. On the second ray the table also gives a strict raw decrease between the two listed translates. The raw deficit eventually grows as $tQ+O(1)$, with $Q=\epsilon^2(9/2)(1-\alpha(2))ab>0$ by the diagonal degree-two multiplier and its orthogonality to the cold coherence. The general endpoint comparison $t\Delta(tI+A)\ge m\Delta(mI+A)$ remains open on nonsymmetric centered rays.
+
+Run the marked block from the standalone appendix with
+
+~~~sh
+awk '/^# BEGIN REPLAY$/{copy=1; next} /^# END REPLAY$/{exit} copy' wu-tracial-faithful-interior-theory-append.txt | python3 -B -
+~~~
+
+~~~python
+# BEGIN REPLAY
+from fractions import Fraction as F
+
+
+def log_center_radius(value):
+    w = (value - 1) / (value + 1)
+    polynomial = 2 * sum(w ** (2 * j + 1) / (2 * j + 1)
+                         for j in range(20))
+    radius = 2 * abs(w) ** 41 / (41 * (1 - w * w))
+    return polynomial, radius
+
+
+def deficit_bounds(eps, t, low, high):
+    a, b, k = F(1, 9), F(8, 9), F(9, 28)
+    x, y = t + eps * b, 2 * (t - eps * a)
+    assert low >= 0 and high > 0
+    assert low + high == x + y and low * high == x * y - 2
+    mass = a * (low ** 3 + high ** 3)
+    cold_cube = y ** 3 + 2 * (x + 2 * y)
+    energy = F(9, 8) * a * (
+        4 * (x + y) + 2 * eps * (b * (x*x + 2) - 2*a * (y*y + 2)))
+    terms = [
+        (energy - 3*a*k*(high**3 - cold_cube), F(2)),
+        (-3*a*k*high**3, high/(2*t)),
+        (k*mass, mass/t**3),
+    ]
+    if low > 0:
+        terms.append((-3*a*k*low**3, low/t))
+    center = F(0)
+    radius = F(0)
+    for coefficient, argument in terms:
+        p, e = log_center_radius(argument)
+        center += coefficient * p
+        radius += abs(coefficient) * e
+    p, e = log_center_radius(F(2))
+    assert center > radius and p > e
+    return (center-radius)/(p+e), (center+radius)/(p-e)
+
+
+for t, low, high, lower, upper in [
+    (F(1), F(0), F(3), 371857, 371859),
+    (F(7, 2), F(3), F(15, 2), 191055, 191057),
+]:
+    left, right = deficit_bounds(F(0), t, low, high)
+    assert F(lower, 10**6) < left <= right < F(upper, 10**6)
+
+eps = F(1, 20)
+for s, lower, upper in [(F(5), 639826, 639828), (F(12), 627845, 627848)]:
+    t = s - 2/s + eps * F(10, 9)
+    low = t + eps * F(8, 9) - 2/s
+    high = 2 * (t - eps * F(1, 9)) + 2/s
+    assert t > 2 and low > 0
+    assert 4 + eps**2 < (4 + eps * F(7, 9))**2
+    left, right = deficit_bounds(eps, t, low, high)
+    assert F(lower, 10**6) < t*left <= t*right < F(upper, 10**6)
+
+print("Verified all four strict rational enclosures.")
+# END REPLAY
+~~~
+

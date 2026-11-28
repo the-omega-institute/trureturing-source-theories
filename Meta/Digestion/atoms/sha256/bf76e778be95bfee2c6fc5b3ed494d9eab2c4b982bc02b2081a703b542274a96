@@ -1,0 +1,33 @@
+**Theorem 14.1 (strict mean-scaled continuation).** Let $1<R<\infty$ and let $A\ne0$ be Hermitian with $\Pi A\Pi=-A$ for $\Pi=Z\otimes Z$. Put $m=\|A\|_{\rm op}$ and $Y=mI+A$. Then $Y$ is nonzero singular positive semidefinite, $\operatorname{Tr}(DA)=0$, and for $t=m+c$, $c\ge0$,
+
+$$
+t\Delta(Y+cI)\ge m\Delta(Y)>0,\qquad
+\Delta(Y+cI)\ge\frac m{m+c}\Delta(Y)
+\ge\frac m{m+c}\mu(R)\lambda_{\max}(GYG)^3 .
+\tag{14.1}
+$$
+
+The first comparison is strict for $c>0$, and $t\Delta(tI+A)$ is strictly increasing on $[m,\infty)$. This holds for arbitrary complex blocks between the two total-parity planes. The proof also applies when a unitary conjugation reverses $A$, fixes $D$ and commutes with $\mathcal L$. [Approved proof][faithful-interior-proof] · [Independent review][faithful-interior-review]
+
+The reversing conjugation makes the spectrum of $A$ symmetric, gives centering against $D$, fixes $B$ and reverses $N=GAG$. Thus $\operatorname{Tr}(tB+N)^3=t^3+qt$ where $q=3\operatorname{Tr}(BN^2)>0$. For $u=1/t<1/m$ and $f(v)=3v^3\log v$, the remainder beyond the degree-three Taylor polynomial of $\operatorname{Tr}f(B+uN)$ at $u=0$ is
+
+$$
+3u^4\int_0^\infty z^3\operatorname{Tr}[P_z C_z^4(I+u C_z)^{-1}]\,dz,
+\quad P_z=(B+zI)^{-1},\quad C_z=P_z^{1/2}NP_z^{1/2}.
+\tag{14.2}
+$$
+
+In the log resolvent formula, polynomial division by $B+uN+zI$ leaves $3z^3\operatorname{Tr}(B+uN+zI)^{-1}$ as the sole nonpolynomial integrand. The finite geometric identity for $(I+uC_z)^{-1}$ gives (14.2). Using the spectral resolution $E_{C_z}$, integrate the positive weights $3z^3\operatorname{Tr}[P_z C_z^4\,dE_{C_z}(w)]\,dz$ to obtain a measure $d\nu(w)$. Its integrand is bounded by a constant times $z^3$ near zero and by a constant times $z^{-2}$ at infinity. The support lies in $[-m,m]$ by the congruence $C_z=(B(B+zI)^{-1})^{1/2}A(B(B+zI)^{-1})^{1/2}$. The symmetry makes the measure even. Pairing $w$ and $-w$ replaces $(1+w/t)^{-1}$ by $t^2/(t^2-w^2)$, which increases to its endpoint value as $t\downarrow m$. Monotone convergence and continuity of $v^3\log v$ at zero extend the remainder identity to the singular endpoint.
+
+The quadratic coefficient $Q$ of $\Delta(I+uA)$ is nonnegative by (13.7). The energy and Gibbs-field terms are polynomials of degree at most three. The constant and linear terms of the full deficit vanish at $I$, and symmetry kills the cubic coefficient. The mass term beyond its quadratic part is $\phi(qu^2)$, where $\phi(y)=(1+y)\log(1+y)-y$. By cubic homogeneity,
+
+$$
+\begin{aligned}
+t\Delta(tI+A)&=t^2Q+\alpha(R)\left[q^2F_0(q/t^2)-\int\frac{t^2}{t^2-w^2}\,d\nu(w)\right],\\
+F_0(y)&=\frac{\phi(y)}{y^2}=\int_0^1\frac{1-v}{1+vy}\,dv .
+\end{aligned}
+\tag{14.3}
+$$
+
+As $t$ increases, $t^2Q$ is nondecreasing, the integral is nonincreasing and $q^2F_0(q/t^2)$ is strictly increasing. Theorem 10.1 supplies the positive endpoint margin in (14.1). Equivalently, $\Delta(I+uA)\ge u^4m\Delta(Y)$ for $0<u\le1/m$, with strict comparison for $u<1/m$.
+

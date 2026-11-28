@@ -1,0 +1,14 @@
+**Theorem 21.1 (whole-family cold bound and equality).** There is a finite $R_*\ge32$ such that for every finite $R\ge R_*$ and every complex positive definite $X$ in the negative-sign two-mode system of §18 with ratios $(R,1)$, at the actual cap $\beta=3\log R$,
+
+$$
+\frac98\operatorname{Tr}\bigl(M^2D^{1/6}\mathcal L(X)D^{1/6}\bigr)
+\ge
+\frac{3(R^2-1)}{4(R^2+R+1)\log R}
+\left[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\right].
+\tag{21.1}
+$$
+
+Equality holds exactly at $X=cI$ for $c>0$. The inequality extends continuously to $X\ge0$, with strictness for nonzero singular $X$. Either placement of the tracial mode is allowed.
+
+**Proof.** On the closed sector $u\ge1/R$ of the faithful cone, Theorem 13.1 gives nonnegativity and equality only for positive scalars. Indeed the root condition number is at most $R$, so each pair coefficient in (13.3) and both cold terms are nonnegative. If nonscalar positive definite inputs with nonpositive deficit occurred at arbitrarily large finite $R$, choose a sequence with $R\to\infty$. It must satisfy $u<1/R$. Apply Proposition 19.1, which used (18.5) before minimization and the excited compression estimate (19.3). Eventually $\|c^{-1}X-I\|_{\rm op}\le10^{-7}$ for $c=h/b_{\rm hi}$. Theorem 20.1 makes the deficit strictly positive there for every nonscalar input, giving a contradiction. Scalars give zero directly in (18.1). Continuity gives the closed-cone inequality, and Theorem 18.1 gives strictness on its nonzero singular face. At any larger admissible external cap the coefficient decreases and the entropy is nonnegative, giving the inequality there too. For a nonscalar nonzero $X$, its actual-cap deficit is already strictly positive.
+

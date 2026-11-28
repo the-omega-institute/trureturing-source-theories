@@ -1,0 +1,6 @@
+## 1. Relation to the reference and control volume
+
+This continuation starts from §32D of the reference and control volume, which treats the repeated-middle spectrum and exhibits a tilted rank-two projection in Remark 32.9. Here the repeated zero level is at the bottom of the spectrum. The rank-two estimate holds for every finite cold ratio, and its strict margin gives an explicit full-rank region with unequal temperatures. [Predecessor volume, §32D][prior]
+
+The manuscript is ordinary mathematical reference material in the theory-volume-template’s `generic-v1` format. Subsequent additions belong after the final append anchor. The two proofs and the exact replay are given below. §5 records proof credit, the independent review and the scope of the existing Lean artifacts.
+

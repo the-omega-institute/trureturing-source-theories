@@ -1,0 +1,9 @@
+## 22. Remaining quantifiers, proof credit and verification
+
+For the original physical cubic problem with one tracial spectator, the tracial endpoint $R=1$ is covered in §16. Theorem 21.1 covers every input at sufficiently large finite $R$, and Proposition 21.2 supplies $\log R\ge10^{38}$ as a sufficient bound. In the remaining range $1<R<\exp(10^{38})$, the following intervals describe what the two full-frame spectral cutoffs alone leave for a possible negative deficit or nonscalar faithful zero.
+
+| Ratio | Necessary range for the smallest normalized embedded root |
+| --- | --- |
+| $1<R<4$ | $0<u<1/R$ |
+| $4\le R<8$ | $1/(4R)<u<1/R$ |
+| $8\le R<\exp(10^{38})$ | $1/(2R)<u<1/R$ |

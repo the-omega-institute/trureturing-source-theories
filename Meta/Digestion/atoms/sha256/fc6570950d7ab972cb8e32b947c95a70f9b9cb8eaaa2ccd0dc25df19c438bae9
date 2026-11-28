@@ -1,0 +1,12 @@
+**Proposition 13.3 (four distinct roots beyond the cutoff).** At each finite $R>1$ there are open sets of faithful complex observables with four distinct embedded roots, strict inequality, and arbitrarily large $\kappa(M)$. Put $r_0=(1+R)/2$, choose $c>R$ and use $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$ on the cold factor. Set
+
+$$
+\begin{aligned}
+M&=A_0\otimes|+\rangle\langle+|+A_1\otimes|-\rangle\langle-|,\qquad X=G^{-1}MG^{-1},\\
+A_0&=\operatorname{diag}(1,r_0),\qquad
+A_1=\frac{c}{2}\bigl[(1+r_0)I+(r_0-1)i(e^\dagger-e)\bigr].
+\end{aligned}
+$$
+
+The roots are $1,r_0,c,cr_0$, so $\kappa(M)=cr_0$. Both physical occupation projections have nonzero commutators with $X$. Both spectator involutions preserve each cold plane. Their nonzero weights between distinct roots compare at ratio $r_0<R$, and the $A_0$ plane has a positive off-diagonal weight. The pair sum in (13.3) is strictly positive. By continuity at the simple spectrum it stays positive in open neighborhoods, including perturbations with nonzero spectator weights between the two cold planes.
+

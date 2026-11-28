@@ -1,0 +1,68 @@
+## 6. Exact rational replay for the warm interval
+
+The review gives the unique minimizing cell at zero-based index $0$, with exact minimum and exact excess over $1/200$,
+
+$$
+\begin{aligned}
+\min_i\mathrm{bound}_i
+ &=\frac{57987902964069600965969169771568878515903244478049035497483967}
+ {7477452382975418800103417105897069283747411204149939798016000000},\\
+\min_i\mathrm{bound}_i-\frac1{200}
+ &=\frac{20600641049192506965452084242083532097166188457299336507403967}
+ {7477452382975418800103417105897069283747411204149939798016000000}.
+\end{aligned}
+$$
+
+Every division in the verbatim block is rational. SHA-256 of the block contents, including the final newline, is `ec1f6e412474c786aff62f44e13b146383ebef8ce85ca10c8e814fdea9f01021`. [Exact review result][review]
+
+~~~python
+from fractions import Fraction as F
+
+def eta(R):
+    return F(9, 4) * (R*R - 1) / (R*R + R + 1)
+
+def cell_lower(i, count):
+    y0, y1 = 1 + F(i, count), 1 + F(i + 1, count)
+    R0, R1 = y0*y0, y1*y1
+    a0, a1 = 1 / (1 + R1**3), 1 / (1 + R0**3)
+    K0, K1 = 4*y1**3*a0, 4*y0**3*a1
+    q0 = 2 - 4*a1 - eta(R1)
+    q1 = 2 - 4*a0 - eta(R0)
+
+    z = (R0 - 1) / (R0 + 1)
+    alpha_hi = min(F(1, 2), 3*(R0 + 1)**2 /
+                   (8*(R0*R0 + R0 + 1)*(1 + z*z/3 + z**4/5)))
+    z = 1 / (1 + 2*R0**3)
+    log_hi = 2*(z + z**3/(3*(1 - z*z)))
+    diff = max(abs(K0 - q1), abs(K1 - q0))
+    cost = 2*a0 - alpha_hi*log_hi - diff**2/(4*K0)
+    det_coeff = 1 - (2*K1 + max(q0*q0, q1*q1)/K0)/4
+
+    base = cost + min(F(0), det_coeff)/2
+    slope = 1 - K1/4 - 2*alpha_hi
+    curvature = 2*alpha_hi/3
+    u = min(F(3, 8), max(F(0), -slope/(2*curvature)))
+    return base + slope*u + curvature*u*u
+
+count = 1024
+bounds = [cell_lower(i, count) for i in range(count)]
+assert all(isinstance(bound, F) for bound in bounds)
+assert min(bounds) > F(1, 200)
+
+assert (F(27, 65)**2)/(9*F(25, 52)) <= F(1, 25)
+assert 1-F(13, 36)*F(15, 28)-F(45, 62)-F(15, 28)**2/(9*F(67, 112)) > 0
+~~~
+
+[prior]: https://github.com/the-omega-institute/trureturing-source-theories/blob/866de651fdf0d4af9dc6c5ed11043cfadf4089d2/docs/develop/theory/ContextualSpacetimeQuantum/017_032_REFERENCE_AND_CONTROL.md#L4786
+[wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[baseline]: wu-cubic-unequal-near-diagonal/tracial-spectator-rank-two-proof.txt
+[perturb]: wu-cubic-unequal-near-diagonal/near-rank-two-unequal-temperature.txt
+[middle]: wu-cubic-unequal-near-diagonal/tracial-spectator-repeated-middle.txt
+[gram]: wu-spectral-jump-comparison-20261124/repeated-extreme-gram/proof.txt
+[square-root]: wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt
+[review]: consensus-rnd/sshx/wu-full-rank-unequal-temperature-review-01a1da1d-20261128/attempt-1/result.json
+[bridge]: D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.canonical.lean
+[lean-perturb]: D5/S3/Quantum/Semigroups/WuNearRankTwoSpectralPerturbation.canonical.lean
+[canonical-record]: wu-two-temperature-canonical.log
+[connector]: wu-two-temperature-deficit-result.txt
+

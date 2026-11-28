@@ -1,0 +1,49 @@
+**Proposition 17.1 (exact faithful witness at $R=16$).** There is a physical faithful state with four distinct embedded roots and $\tau=d_{16}$ for which
+
+$$
+E_s<\alpha H_s<E_s+B_c<\alpha S.
+\tag{17.2}
+$$
+
+Thus the spectator energy alone falls short of the exact conditional entropy comparison. The cold Jensen gap closes that shortfall, while even the full cold contribution fails to offset the signed spectator pair sum in (13.3). In particular $\mathcal P(\rho)<0<\delta(\rho)$, which refutes universal domination of the net spectator pair shortfall by $d_c+B_c$. Domination of the negative pair terms alone would imply that net domination and fails as well.
+
+**Proof.** In occupation order $00,01,10,11$, take the unnormalized embedded roots $x=(u,1,2u,h)$ with $u=2^{-14}$ and $h=1023/1024$. In this calculation set $p_i=x_i^3$ and $T=\sum_i p_i$. With $a=a_R$, $b=1-a$, put
+
+$$
+\begin{gathered}
+m=\frac{aT-p_0-p_2}{p_3-p_0},\qquad c=\sqrt{1-m},\quad d=\sqrt m,\\
+v_0=c|00\rangle+i d|11\rangle,\quad v_1=|01\rangle,\quad
+v_2=|10\rangle,\quad v_3=i d|00\rangle+c|11\rangle,\qquad
+\rho=\sum_i\frac{p_i}{T}|v_i\rangle\langle v_i|.
+\end{gathered}
+$$
+
+Here $0<m<1$, and the off-diagonal entry $\rho_{00,11}=i\sqrt{m(1-m)}(p_3-p_0)/T$ disappears under the spectator trace. The cold zero occupation has mass $(p_0+p_2+m(p_3-p_0))/T=a=1/4097$. Hence $\tau=d_{16}$, $F=D$, and $E_R(e,\tau)=d_c(\tau)=0$. The corresponding positive definite observable is $X=G^{-1}(T\rho)^{1/3}G^{-1}$ and $\kappa(GXG)=16384$. The rotation uses the earlier construction with prescribed cold marginal. [Earlier cold-marginal construction][faithful-interior-gibbs]
+
+With $\mu(16)=117014787476/2^{62}$ from §10, one has $u>\mu(16)/36$ and $9u>\mu(16)/2$, placing the witness outside both conditions of Theorem 11.1. The second-smallest root is $2u>16^{-3}/36$, outside the two-small-root condition of Theorem 4.1.
+
+The squared entries of the physical cold jump $J_c=Z\otimes e$ have weights $1-m,m,m,1-m$ at the respective target–source pairs $(0,1),(3,1),(2,0),(2,3)$. Each of $U,V$ has the undirected weights $w_{ik}=1-m,1-m,m,m$ on the edges $\{0,2\},\{1,3\},\{0,1\},\{2,3\}$, respectively. By (13.2), $B_c=E_R(J_c,\rho)$ is the cold cell sum on these unnormalized roots divided by $T$. Counting both directions of each edge for each involution in (13.3) and (13.6) gives
+
+$$
+\begin{aligned}
+E_s&=\frac9{8T}\sum_{\{i,k\}}w_{ik}(x_i-x_k)^2(x_i+x_k),\\
+S&=\frac1{2T}\sum_{\{i,k\}}w_{ik}(p_i-p_k)\log(p_i/p_k),\\
+H_s&=\sum_i(p_i/T)\log(p_i/T)-a\log(a/2)-b\log(b/2).
+\end{aligned}
+$$
+
+The strict, trace-normalized enclosures below use rational endpoints. For the logarithms, reduce the argument by a power of two and sum the first 24 terms of $2\operatorname{atanh}w$ with $w=(z-1)/(z+1)$ for the reduced argument $z$. The absolute tail is bounded by $2|w|^{49}/[49(1-w^2)]$. The independent replay evaluates the physical matrices directly and reproduces the intervals.
+
+| Quantity | Strict interval in units of $10^{-7}$ |
+| --- | ---: |
+| $E_s$ | $(5510,5511)$ |
+| $B_c$ | $(10607,10608)$ |
+| $\alpha H_s$ | $(5749,5750)$ |
+| $\alpha S$ | $(17343,17344)$ |
+| $\mathcal P(\rho)$ | $(-1226,-1225)$ |
+| $\delta(\rho)$ | $(10368,10369)$ |
+
+The strict signs and simple spectrum persist in an open neighborhood among faithful complex densities and in a relatively open neighborhood on the cold Gibbs slice. Adding a sufficiently small nonzero real multiple of $U$ keeps that marginal and breaks total-parity symmetry.
+
+For any fixed finite $R>1$, the same frame construction with $h=(1+R^{-1})/2$ and $u\downarrow0$ gives $m\to a_R(1+h^3)/h^3\in(0,1)$. The edge $\{0,1\}$ contributes $3m(1-u^3)\log(1/u)/(2T)$ to $S$, so $\mathcal P(\rho)\to-\infty$ while both energies and $H_s$ stay bounded. Theorem 10.1 and continuity give $\delta(\rho)>0$ for sufficiently small $u$ in this family.
+

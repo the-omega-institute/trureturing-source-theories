@@ -1,0 +1,4 @@
+**Compiled conditional perturbation.** The previously compiled repaired source `WuNearRankTwoSpectralPerturbation` proves the same-frame spectral transfer and cubic scaling. Its theorem `near_rank_two_unequal_temperature` requires `hbase`, the strict bound $\delta(R)\operatorname{Tr}M_0^3<\Delta_1(M_0)$ on the input frame. Theorem 3.1 and §6 supply that premise at the level of ordinary mathematics. The separate `WuTwoTemperatureCubicDeficit` connector for the full operator entropy and deficit has draft status in the available record. The unconditional conclusion of Theorem 4.1 has the proof and exact review recorded here. [Conditional perturbation source][lean-perturb] · [Prior compilation context][canonical-record] · [Connector record][connector]
+
+The scope is the exponent-three finite two-mode CAR setting and the stated spectral and temperature ranges. The full two-temperature positive cone and Wu’s general signed-spin conjecture remain open in this treatment.
+

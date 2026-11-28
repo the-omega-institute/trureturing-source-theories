@@ -1,0 +1,29 @@
+**Proposition 15.2 (mean-scaled deficit can decrease between faithful translates).** At $R=2$ take $a=1/9$, $b=8/9$, $V_0=\operatorname{diag}(b,-a)$, $\epsilon=1/20$ and $A=I\otimes(K+\epsilon V_0)$ with the same $K$. Set $m=-\lambda_{\min}(A)$ and $Y=mI+A$. At $t_1=419/90$ and $t_2=107/9$, both $X_j=t_jI+A$ are faithful translates of the same $Y$. Their exact Gibbs means are $t_j=\operatorname{Tr}(DX_j)$ and $t_2\Delta(X_2)<t_1\Delta(X_1)$.
+
+For both propositions use $X=tI+I\otimes(K+\epsilon V_0)$, with $\epsilon=0$ for Proposition 15.1. The direction is centered and $\mathcal L(A)=I\otimes(K+2\epsilon V_0)$. The spectator generator vanishes on the active algebra and the two $Z$ factors in each cold gain cancel. The spectator factor of the embedded matrix is $(I/2)^{1/3}$, whose cubic trace is one. Its log cancels from the relative entropy in (13.1), giving the exact one-qubit reduction of the physical two-mode deficit. The minimal shift is $m=(\sqrt{4+\epsilon^2}-\epsilon(b-a))/2$. Factoring out $a^{1/3}$ from the cold embedding gives a matrix with diagonal entries $x=t+\epsilon b$, $y=2(t-\epsilon a)$ and off-diagonal entries $\sqrt2$. Let $\ell,h$ be its eigenvalues in increasing order. At $k=9/28$, the energy $E$, cubic mass $T$ and lower diagonal entry $W_0$ of the factored cube are
+
+$$
+\begin{aligned}
+T&=a(\ell^3+h^3),\qquad W_0=y^3+2(x+2y),\\
+E&=\frac98a\bigl[4(x+y)+2\epsilon(b(x^2+2)-2a(y^2+2))\bigr].
+\end{aligned}
+$$
+
+The exact scalar formula obtained by substituting the cube and the mass into (13.1) is
+
+$$
+\begin{aligned}
+(\log2)\Delta(X)={}&[E-3ak(h^3-W_0)]\log2-3ak\ell^3\log(\ell/t)\\
+&-3ak h^3\log(h/(2t))+kT\log(T/t^3).
+\end{aligned}
+\tag{15.1}
+$$
+
+The $\ell$ term is zero for $\ell=0$. The two $\log a$ terms cancel, and the cubic occupation entry $W_0$ supplies the Gibbs field even when $X$ and $D$ fail to commute. At $\epsilon=0$ the minimum shift is $m=1$. For $\epsilon=1/20$, putting $t=s-2/s+\epsilon(b+2a)$ gives $y-x=s-2/s$, $\ell=x-2/s$ and $h=y+2/s$. Use $s=5,12$, for which $m<2<t$. Every displayed decimal endpoint denotes an exact rational.
+
+| Quantity | $\epsilon$ | $t$ | $\ell$ | $h$ | Replay enclosure | Independent enclosure |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| $\Delta(X)$ | $0$ | $1$ | $0$ | $3$ | $(0.371857,0.371859)$ | $(0.371858034,0.371858035)$ |
+| $\Delta(X)$ | $0$ | $7/2$ | $3$ | $15/2$ | $(0.191055,0.191057)$ | $(0.191056182,0.191056183)$ |
+| $t\Delta(X)$ | $1/20$ | $419/90$ | $43/10$ | $97/10$ | $(0.639826,0.639828)$ | $(0.639826772,0.639826773)$ |
+| $t\Delta(X)$ | $1/20$ | $107/9$ | $353/30$ | $359/15$ | $(0.627845,0.627848)$ | $(0.627846800,0.627846801)$ |

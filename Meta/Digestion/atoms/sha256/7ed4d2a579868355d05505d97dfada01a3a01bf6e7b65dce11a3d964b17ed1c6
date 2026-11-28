@@ -1,0 +1,4 @@
+## 23. A sharper weighted Hessian bound and an explicit cold cutoff
+
+Use the physical deficit (18.1) for the negative-sign two-mode CAR system at exponent $s=3$, with ratios $(R,1)$ and actual cap $\beta=3\log R$. For finite $R\ge32$ put $t=R^{-1}$ and use the cold block order, spectator pinching $\mathcal P_s$ and weight $\mathcal W_t$ of Theorem 20.1. Write $b_{\rm hi}^3=1/[2(1+t^3)]$. [Wu v1, (3.54)–(3.55)][wu]
+
