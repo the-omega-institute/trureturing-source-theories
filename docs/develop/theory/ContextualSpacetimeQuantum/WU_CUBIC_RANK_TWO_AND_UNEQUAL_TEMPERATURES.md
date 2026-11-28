@@ -1499,3 +1499,428 @@ This all-state comparison and global uniqueness of faithful equality at $R>1$ re
 The witness and pinching estimates are ordinary mathematical results. The proof and marked exact replay are recorded in the research artifact `wu-faithful-cold-jensen-compensation.txt` (SHA-256 `3e28a08c8a9c1d6d06ec377abb29e2e69e501b9e3ebd61a59a321fbef841ca44`). The independent Codex review via sshx on 2026-11-28 approved the proof with no corrections and reproduced the strict intervals and finite grid certificate from the physical occupation matrices. Its verdict is recorded in `consensus-rnd/sshx/wu-faithful-cold-jensen-audit-01a1da1d-20261128/attempt-1/result.json`.
 
 ## 追加锚（本行以下为增补区）
+
+## 18. Full-frame lower-tail bounds for a tracial spectator
+
+Section 17 identified a failure of the pair bound and gave an exact representation of the spectator entropy. Sections 18–21 extend the proved regions of §§13–17 using the physical jump weights and the exact spectral entropy. The lower-tail bounds supply strict margins. Physical localization and a uniform Gibbs-neighborhood comparison give the whole-family cold theorem in §21.
+
+Use the negative-sign two-mode CAR representation in occupation order $00,01,10,11$. Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_c=Z\otimes e$, $J_s=e\otimes I$, $P_0=J_cJ_c^\dagger$ and $P_1=J_c^\dagger J_c$. At the ratios $(t_c,t_s)=(R,1)$ with $1<R<\infty$, the density is $D=(I/2)\otimes d_R$, where $d_R=\operatorname{diag}(1,R^3)/(1+R^3)$. The cap is $\beta=3\log R$ and the coefficient is $\alpha=\eta/(3\log R)$, where $\eta=9(R^2-1)/(4(R^2+R+1))$. Write $G_D=D^{1/6}$, $M=G_D XG_D$, $T=\operatorname{Tr}M^3$ and $\mathcal L=\mathcal L_c+\mathcal L_s$, where for the mode at ratio $r$ with jump $J$,
+
+$$
+K_J(X)=\tfrac12\{J^\dagger J,X\}-J^\dagger XJ,\qquad
+\mathcal L_j=\frac{2K_J+2r^3K_{J^\dagger}}{1+r^3}.
+$$
+
+All traces are ordinary. The physical deficit from (13.1) is
+
+$$
+\Delta_R(X)=\tfrac98\operatorname{Tr}(M^2G_D\mathcal L(X)G_D)
+-\alpha\bigl[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\bigr].
+\tag{18.1}
+$$
+
+We use natural logarithms and $0\log 0=0$. The deficit is homogeneous of degree three in $X$. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ transfers the conclusions to either placement of the tracial mode. [Wu v1, (3.54)–(3.55)][wu]
+
+**Theorem 18.1 (strict lower-tail margins).** Let $X$ be a nonzero complex positive semidefinite observable and let $h(u,y,x,1)$ be the ordered spectrum of $M$, with $h>0$ and $0\le u\le y\le x\le1$. Then $\Delta_R(X)>0$ throughout
+
+$$
+4\le R\le8,\quad u\le\frac1{4R},
+\qquad\text{or}\qquad
+8\le R<\infty,\quad u\le\frac1{2R}.
+$$
+
+The bounds are uniform over all intermediate roots and all complex orthonormal eigenframes, including ties. On the band $2^{k-1}\le R\le2^k$ for $k=3,\ldots,8$ one has $\Delta_R(X)>h^3/(100\cdot2^{3k})$, with the cutoff $1/(4R)$ for $k=3$ and $1/(2R)$ for $k\ge4$. For $R\ge256$ and $u\le1/(2R)$ one has $\Delta_R(X)>h^3/(100R^3)$.
+
+**Proof.** Scale to $h=1$, so $\Delta=\Delta_R(X)/h^3$ denotes the deficit in the normalized calculation. Define
+
+$$
+\begin{gathered}
+\gamma=\frac9{4(1+R^3)},\quad U=\gamma R^2,\quad V=\gamma R,\quad K=U+V,\quad
+c_0=\gamma-\alpha\log(1+R^{-3}),\\
+q=\gamma(R^3-1)-\eta,\qquad d=K-q,\qquad
+f=\operatorname{Tr}(M^3\log M^3)-T\log(T/2).
+\end{gathered}
+$$
+
+Here $M$ and $T$ in the normalized calculation have top root and cubic mass after scaling. If $w_{ik}=|\langle v_i,J_c v_k\rangle|^2$ for normalized roots $\lambda_i$, the mode cell is $\gamma(R\lambda_i-\lambda_k)^2(R\lambda_i+\lambda_k)w_{ik}$. Its row is the target. The pure terms sum to $\gamma[T+(R^3-1)p]$, where $p=\operatorname{Tr}(P_0M^3)$. The Gibbs field gives the other parts of $q$ and $c_0$, hence
+
+$$
+\Delta=E_s+c_0T+qp-\alpha f
+-\sum_{i,k}(U\lambda_i^2\lambda_k+V\lambda_i\lambda_k^2)w_{ik}.
+\tag{18.2}
+$$
+
+Here $E_s$ is the sum of the $r=1$ cells for $J_s$. The identities $K=9R/[4(R^2-R+1)]$ and $d/K=2(2R+1)/[(R+1)(R^2+R+1)]$ give $0\le q\le K$ for $R\ge1$ and $q\ge U$ for $R\ge4$.
+
+Let $A=M^{3/2}$ and $(j,b,a,1)=(u^{3/2},y^{3/2},x^{3/2},1)$. The spectator twirl is $\mathbb E(A)=I\otimes(\operatorname{Tr}_s A)/2$. Cauchy–Schwarz in the integral of $(3/2)\sqrt z$ gives $(r^{3/2}-s^{3/2})^2\le(9/8)(r-s)^2(r+s)$ for $r,s\ge0$. The quadratic form of the spectator generator dominates the squared Hilbert–Schmidt distance to the twirl, since the spectator Pauli degrees are $0,1,1,2$. Thus $E_s\ge G=\|A-\mathbb E(A)\|_2^2$. Let $P$ project onto the two high root lines, choosing either eligible line within a tied eigenspace. Write $(1\pm(1-\epsilon))/2$ for the eigenvalues of $(\operatorname{Tr}_s P)/2$, with $0\le\epsilon\le1$, and $\nu\ge\mu$ for those of $(\operatorname{Tr}_s A)/2$. Define $g=a-b$, $N=1+a-b-j$ and $G_0=((1-a)^2+(b-j)^2)/2$. The largest overlap of $P$ with a rank-two product projection $I\otimes |v\rangle\langle v|$ is $2-\epsilon$. The missing high mass costs at least $a$ per unit and the added low mass brings at most $b$, so $2\nu\le1+a-g\epsilon$. Together with $2(\nu+\mu)=1+a+b+j$, this gives $0\le2(\nu-\mu)\le N-2g\epsilon$. Substituting in $G=T-2(\nu^2+\mu^2)$ gives
+
+$$
+G_0+g\epsilon(N-g\epsilon)\le G\le G_0+N^2/4,\qquad
+4\nu\mu=(1+a)(b+j)+G-G_0 .
+\tag{18.3}
+$$
+
+The binary divergence from the fair coin, at pair masses $r^2,s^2$, is at most $(r-s)^2$ in unnormalized units. With bias $v=|r^2-s^2|/(r^2+s^2)$ this follows by integrating $\operatorname{atanh}v\le v/\sqrt{1-v^2}$. The entropy chain rule for the two spectral pairs gives $f\le2G_0$. With $H=1+a^2$, the exact split gives
+
+$$
+-\alpha f=-\alpha f_H+\alpha\sum_{\lambda\in\{y,u\}}\lambda^3\log\frac{H}{2\lambda^3}
++\alpha T\log(T/H),\qquad
+f_H=a^2\log a^2-H\log(H/2)\le(1-a)^2 .
+\tag{18.4}
+$$
+
+The sum counts both low lines, even when they have the same root.
+
+For the cold occupation budget put $\tau=\operatorname{Tr}(PP_0)$. If $\ell,m$ are the excited occupations of the $y,u$ lines, respectively, then $\tau=\ell+m$ since $\operatorname{Tr}P_1=2$. Set
+
+$$
+\begin{gathered}
+L=Kx^3/2,\quad B=x(1-x)[Ux+V(1+x)],\quad
+B_\lambda=\lambda(U+V\lambda),\quad
+F_\lambda=U\lambda^2+V\lambda-q\lambda^3\ge0,\\
+\kappa=\min\{gN-2L,\ g(1-j)-L\},\qquad
+B_0=
+\begin{cases}
+B,&\kappa\le0,\\
+\min(B,B^2/\kappa),&\kappa>0 .
+\end{cases}
+\end{gathered}
+$$
+
+The $F_\lambda$ sign follows from $q\le K$ and $0\le\lambda\le1$. The high-to-high total weight $W_{HH}=\operatorname{Tr}(PJ_cPJ_c^\dagger)$ is at most $\tau$. Twirling $P$ gives the product contribution $\tau-\tau^2/2$. The mixed twirl terms have zero trace and the two cold diagonal blocks of $P-\mathbb E(P)$ contribute at most $(2\epsilon-\epsilon^2)/2$ by Cauchy–Schwarz. Thus $W_{HH}\le\tau-\tau^2/2+(2\epsilon-\epsilon^2)/2$. The high-to-high coefficients compared with $K$ times the target cube add $B$ in the cell from $1$ to $x$ and subtract $(1-x)[U+V(1+x)]\ge B$ in the reverse cell. Restricting the high rows to high columns leaves out at least $x^3(\tau-W_{HH})$ in the cube-weighted row budget. The resulting high contribution, including its occupation field, is at least $L[\tau^2-(2\epsilon-\epsilon^2)]-d\tau-B|w_{x,1}-w_{1,x}|$.
+
+The directed weight difference is at most $\min(\tau,2\sqrt{\tau\epsilon})$. For the second estimate take the maximizing product projection $\Pi=I\otimes |v\rangle\langle v|$ and choose an overall phase of $J_c$ so $\langle v,ev\rangle$ with that phase is real. Then $\Pi(J_c-J_c^\dagger)\Pi=0$ and $\|J_c-J_c^\dagger\|=1$. Its matrix element between high lines is bounded by the sum of their leakage amplitudes, at most $\sqrt{2\epsilon}$. The corresponding element of $J_c+J_c^\dagger$ is bounded by $\sqrt{2\tau}$. Their conjugate product has real part equal to the directed difference.
+
+A low target at $\lambda$ and excited occupation $m_\lambda$ has ground row budget $1-m_\lambda$. Its total contribution including its occupation field is at least $-F_\lambda(1-m_\lambda)$, since each source root is at most one. This uses every low-target cell once. A low source into high targets has coefficient at most $B_\lambda$ and total weight $\|PJ_c v_\lambda\|^2\le\tau m_\lambda$ from $J_c=P_0J_cP_1$. Using (18.3) to absorb $L(2\epsilon-\epsilon^2)$ gives the bound before minimization
+
+$$
+\begin{aligned}
+\Delta\ge{}&c_0T+G_0-\alpha f-F_y-F_u
++L\tau^2-d\tau+\kappa\epsilon
+-B\min(\tau,2\sqrt{\tau\epsilon})\\
+&+F_y\ell+F_um-\tau(B_y\ell+B_um),\qquad \tau=\ell+m .
+\end{aligned}
+\tag{18.5}
+$$
+
+Indeed the ratio of $g\epsilon(N-g\epsilon)-L(2\epsilon-\epsilon^2)$ to $\epsilon$ is affine with endpoint minimum $\kappa$. The $\epsilon$ terms in (18.5) are bounded below by $\min(0,\kappa)-B_0\tau$, by completing the square when $\kappa>0$. The remaining polynomial in $(\ell,m)$ is
+
+$$
+L(\ell+m)^2-(d+B_0)(\ell+m)+F_y\ell+F_um-(\ell+m)(B_y\ell+B_um).
+\tag{18.6}
+$$
+
+Minimize it over $[0,1]^2$.
+
+Two other scalar bounds are used on the finite bands. Schatten Hölder and Jensen for the compressed cold blocks give the respective mixed-overlap bounds $p^{2/3}(T-p)^{1/3}$ and $p^{1/3}(T-p)^{2/3}$. The exponents in Jensen are $3/2$ for the compression of $M^2$ and $3$ for that of $M$. With $v=(p/T)^{1/3}$ and $q\ge U$, the cold part of (18.2) is at least $c_0T-TUv^2(1-v)-TV$, so
+
+$$
+\Delta\ge G+(c_0-4U/27-V)T-\alpha f .
+\tag{18.7}
+$$
+
+The square-root estimate uses
+
+$$
+\begin{gathered}
+c_2=2/(1+R^3)-\alpha\log(1+R^{-3}),\quad
+q_2=2-4/(1+R^3)-\eta,\quad K_2=4R^{3/2}/(1+R^3),\\
+k_*=c_2-(K_2-q_2)^2/(4K_2),\quad
+k_H=c_2+\tfrac12(q_2-\sqrt{q_2^2+K_2^2}),\quad
+W=(K_2+q_2^2/K_2)/4,\quad s_0=1+k_H-k_* .
+\end{gathered}
+$$
+
+The integral Cauchy–Schwarz bound at $(R\lambda_i,\lambda_k)$ gives the quadratic lower bound $c_2\operatorname{Tr}A^2+q_2\operatorname{Tr}(P_0 A^2)-K_2\operatorname{Tr}(AJ_cAJ_c^\dagger)$ for the cold energy with its Gibbs field. This form splits under the twirl. For the twirl remainder, Cauchy–Schwarz bounds its jump overlap by the product of its two cold column norms. The least eigenvalue of the resulting two-variable form is $k_H$. On the twirled part, let $z$ be the $Z$ expectation of the top eigenline of $(\operatorname{Tr}_s A)/2$. Half the quadratic form there is
+
+$$
+c_2(\nu^2+\mu^2)+\tfrac{q_2}{2}[\nu^2+\mu^2+(\nu^2-\mu^2)z]
+-\tfrac{K_2}{4}[(\nu+\mu)^2-(\nu-\mu)^2z^2].
+$$
+
+Complete the square in $(\nu-\mu)z$ to bound the form below by $k_*\|\mathbb E(A)\|_2^2-4W\nu\mu$. Substitution of (18.3), with $E_s\ge G$, gives
+
+$$
+\Delta\ge k_*T+s_0G_0-W(1+a)(b+j)+\min(0,s_0-W)N^2/4-\alpha f .
+\tag{18.8}
+$$
+
+For the analytic continuation of the tail let $R\ge256$ and suppose $\Delta\le1/(100R^3)$ and $u\le1/(2R)$. The coefficients satisfy $\alpha\le9/64$, $K\le1/112$, $d\le6K/R^2$, $\eta\ge (9/4)(1-2/R)$, $c_0R^3\ge21/10$ and $4U/27+V\le K/6$. Equations (18.3) and (18.7) yield $(1-2\alpha)G\le KT/6+1/(100R^3)$. Using $T\le4$ gives $G<1/112$, hence $1-a,b-j<1/7$. Since $j<1/8192$, this gives $T<3$. Applying the same bound again gives $G<1/128$, $a\ge7/8$, $b<1/7$ and $y\le9/32$. Now $g\ge41/56$, $\kappa\ge1/2$, $L-B_y\ge K/10$ and $B_0\le3K^2(1-a)^2$. Dropping $F_y\ell+F_um$ and completing (18.6) costs at most $180K/R^4+45K^3(1-a)^4$. The first loss is below $1/(100R^3)$ and the second is absorbed by $(1/2-\alpha)(1-a)^2$ from (18.4).
+
+Put $z=Ry$, $w=Ru$ and $C=(21/10)(113/64)-1/100$. Since $H\ge113/64$, the low logarithmic contributions of (18.4) are nonnegative. Keep them, and use $T\ge H$, $RU,R^2V\le9/4$. The resulting lower bound on $R^3\Delta$ is
+
+$$
+C+\tfrac12(z^{3/2}-w^{3/2})^2+
+\alpha[z^3\log(H/(2y^3))+w^3\log(H/(2u^3))]
+-\tfrac94(z^2+z+w^2+w).
+$$
+
+For $z\ge6$ and $w\le1/2$, the variance term is at least $(7/16)z^3\ge(9/4)(z^2+z)$ and $C-27/16>1/100$. On the closed region $0\le w\le\min(z,1/2)$, $0\le z\le6$, the lower bound is at least
+
+$$
+C+\tfrac12(z^{3/2}-w^{3/2})^2+
+[\eta_0-\tfrac9{64}\log\max(1,128z^3/113)]z^3+\eta_0w^3
+-\tfrac94(z^2+z+w^2+w),\qquad
+\eta_0=\tfrac94(1-2/256).
+\tag{18.9}
+$$
+
+Here $\alpha\log(H/(2u^3))=\eta-\alpha\log(2w^3/H)$ when $w>0$, and $\log(2w^3/H)\le0$ there. The weighted terms at zero are continuous. The compact certificate below puts (18.9) strictly above $1/100$, which proves the tail by contradiction.
+
+**Exact replay for Theorem 18.1.** In a finite band the dyadic box starts with $(R^{-1},x,y,Ru)$ in $[2^{-k},2^{1-k}]\times[0,1]^2\times[0,v_{\max}]$, with $v_{\max}=1/4$ for $k=3$ and $1/2$ for $k=4,\ldots,8$. Outward clipping preserves $0\le u\le y\le x\le1$. The checker takes the maximum of the lower enclosures from (18.5)–(18.8), using $G\ge G_0$ in (18.7). Each of the five nonconstant monomials in (18.6) is nonnegative on the square, so one can round their coefficients down independently. Its minimum occurs on an edge or at a positive definite interior critical point, since an interior minimum with singular Hessian extends to an edge. The entropy upper enclosure uses lower root endpoints, since its partial derivative in a variable cube $p$ is $\log(2p/T)\le0$. Logarithms use binary scaling and 22 terms of the atanh series, with normalized tail at most $2(1/3)^{45}/[45(1-1/9)]<2^{-62}$. Tiny masses in $[0,2^{-62}]$ use the enclosure $[-64\cdot2^{-62},0]$ for $p\log p$. The square roots use integer square roots. Closed midpoint subdivision and strict box acceptance verify each entire region.
+
+| Case | Accepted boxes | Discarded boxes | Maximum accepted depth | Minimum accepted lower numerator at scale $2^{62}$ |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 282844 | 0 | 30 | 90078935141359 |
+| 4 | 89275 | 0 | 29 | 11276366246081 |
+| 5 | 29281 | 0 | 30 | 1413319619433 |
+| 6 | 15664 | 0 | 32 | 176608562352 |
+| 7 | 9791 | 0 | 34 | 22026360393 |
+| 8 | 6600 | 0 | 36 | 2816132834 |
+| Compact tail | 105 | 0 | 13 | 48476571008111214 |
+
+The band numerators bound $\Delta$ and the compact-tail numerator bounds (18.9) on the scale of $R^3\Delta$. Replay from the research directory with the marked checker in the retained proof artifact.
+
+```sh
+awk '/^BEGIN EXACT REPLAY$/{copy=1; next} /^END EXACT REPLAY$/{exit} copy' wu-faithful-sequential-next.txt | python3 -Bu -
+```
+
+## 19. Localization in the physical observable
+
+**Proposition 19.1 (sequential localization).** Take any sequence of finite $R\to\infty$ and nonzero complex positive semidefinite observables with $\Delta_R(X)\le0$ and $u\le R^{-1}$ in the normalized roots of Theorem 18.1. In the notation of §18,
+
+$$
+Ry\longrightarrow1,\quad Ru\longrightarrow1,\quad R^{3/2}(1-x)\longrightarrow0,\quad
+R\tau\longrightarrow0,\quad R^3\epsilon\longrightarrow0 .
+\tag{19.1}
+$$
+
+With $b_{\rm hi}^3=1/[2(1+R^{-3})]$ and $h=\|M\|_{\rm op}$ for the original embedded root, one has $\|(b_{\rm hi}/h)X-I\|_{\rm op}\to0$.
+
+**Proof.** Equations (18.3) and (18.7), with $f\le2G$, $T\le4$, $\alpha\to0$, $K=O(R^{-1})$ and $c_0\ge0$ eventually, give $G=O(R^{-1})$. Thus $1-a=O(R^{-1/2})$ and $b=O(R^{-1/2})$ because $j\le R^{-3/2}$. In particular $\kappa$ is bounded below by a positive constant and $L-\max(B_y,B_u)\ge K/4$ eventually. Use the occupation estimate (18.5) **before minimization**. Drop $F_y\ell+F_um$ and complete the two squares with
+
+$$
+\kappa\epsilon-2B\sqrt{\tau\epsilon}\ge\tfrac12\kappa\epsilon-(2B^2/\kappa)\tau,\qquad
+(K/4)\tau^2-c_\tau\tau\ge(K/8)\tau^2-2c_\tau^2/K,\quad c_\tau=d+2B^2/\kappa .
+$$
+
+Since $d=O(R^{-3})$, $B=O(K(1-a))$ and $RK\to9/4$, the loss is $2c_\tau^2/K=O(R^{-5})$. Equation (18.4) and $q\ge0$ then give
+
+$$
+\begin{aligned}
+\Delta\ge{}&c_0T+(1/2-\alpha)(1-a)^2+\tfrac12(b-j)^2
++\tfrac12\kappa\epsilon+(K/8)\tau^2-2c_\tau^2/K\\
+&+\sum_{\lambda\in\{y,u\}}\left[\alpha\lambda^3\log(H/(2\lambda^3))-U\lambda^2-V\lambda\right].
+\end{aligned}
+\tag{19.2}
+$$
+
+With $z=Ry$ and $w=Ru\le1$, multiplying by $R^3$ bounds $z$ because the low logarithmic contributions are eventually nonnegative and the cubic growth of $(z^{3/2}-w^{3/2})^2/2$ dominates the quadratic reward. On bounded $z,w$, the scaled logarithms converge uniformly to $(9/4)(z^3+w^3)$ by continuity of $v^3\log v$ at zero and $\alpha\,3\log R\to9/4$. Also $c_0R^3\to9/4$, $T\to2$ and $RU,R^2V\to9/4$. Consequently the right side of the scaled (19.2) is, up to $o(1)$,
+
+$$
+\tfrac94[(z-1)^2(z+1)+(w-1)^2(w+1)]
++\tfrac12(z^{3/2}-w^{3/2})^2+(1/2-\alpha)R^3(1-a)^2
++\tfrac12\kappa R^3\epsilon+(KR/8)(R\tau)^2 .
+$$
+
+Each summand is nonnegative eventually. The hypothesis forces each to vanish in the limit, giving (19.1).
+
+For the physical normalization put $S=P_1+R^{-1}P_0$. Then $D^{1/3}=b_{\rm hi}S$ and $(b_{\rm hi}/h)X=S^{-1/2}(M/h)S^{-1/2}$. Decompose $M/h=M_H+M_L$ into high and low spectral parts, with $xP\le M_H\le P$ and $u(I-P)\le M_L\le y(I-P)$. The projection compressions $P_0PP_0$ and $P_1(I-P)P_1$ have trace $\tau$, hence norm at most $\tau$. For the actual high part the excited diagonal error satisfies
+
+$$
+0\le P_1-P_1M_HP_1\le P_1(I-P)P_1+(1-x)P_1PP_1,\qquad
+\|P_1-P_1M_HP_1\|_{\rm op}\le(1-x)+\tau .
+\tag{19.3}
+$$
+
+The rescaled high ground and off-diagonal blocks have norms at most $R\tau$ and $\sqrt{R\tau}$. In the low part, the rescaled ground compression is squeezed between $Ru\,P_0(I-P)P_0$ and $Ry\,P_0(I-P)P_0$, and tends to $P_0$. The low excited and rescaled off-diagonal norms are bounded by $y$ and $\sqrt R\,y$. These estimates with (19.1) give the claimed convergence.
+
+## 20. A uniform relative Gibbs neighborhood
+
+**Theorem 20.1 (uniform transverse comparison).** Let $32\le R<\infty$ and let $X>0$ be a complex observable with $\|c^{-1}X-I\|_{\rm op}\le10^{-7}$ for some $c>0$. Put $t=R^{-1}$, use cold occupation order with the spectator inside each block, and let $\mathcal P_s$ be the spectator occupation pinching. For a Hermitian $Y$ define
+
+$$
+\mathcal W_t(Y)=t^3\|Y_{00}\|_2^2+t\|Y_{01}\|_2^2+\|Y_{11}\|_2^2.
+$$
+
+For $Y=X-\mathcal P_s X$ one has
+
+$$
+\Delta_R(X)\ge\Delta_R(\mathcal P_s X)+\tfrac9{10}c b_{\rm hi}^3\mathcal W_t(Y)\ge0 .
+\tag{20.1}
+$$
+
+Equality in the physical inequality on this ball holds exactly when $X$ is a positive scalar.
+
+**Proof.** By homogeneity take $c=1$. In the cold block order, $J_c=\left(\begin{smallmatrix}0&Z\\0&0\end{smallmatrix}\right)$, $J_s=\operatorname{diag}(e,e)$, $S=\operatorname{diag}(tI,I)$ and $D=b_{\rm hi}^3 S^3$. For this proof write $M_S=S^{1/2}XS^{1/2}$, $T_S=\operatorname{Tr}M_S^3$ and $p_S=\operatorname{Tr}(P_0M_S^3)$. The physical embedded root is $b_{\rm hi}M_S$. Expanding (18.2) at this scale, with $E_s^S$ the spectator energy in $M_S$, gives
+
+$$
+F_t(X):=\Delta_R(X)/b_{\rm hi}^3
+=E_s^S+c_0T_S+q p_S-U\operatorname{Tr}(M_S^2J_cM_SJ_c^\dagger)
+-V\operatorname{Tr}(M_S^2J_c^\dagger M_SJ_c)
+-\alpha\operatorname{Tr}(3M_S^3\log M_S)+\alpha T_S\log(T_S/2).
+\tag{20.2}
+$$
+
+In the pinched observable let $M_0,M_1$ be its embedded cold roots on the two spectator fibers, $T_i=\operatorname{Tr}M_i^3$ and $m_i=T_i^{1/3}$. The cold terms split into the two qubit terms, since the cold jump's sign cancels on each fiber. Hölder bounds the spectator mixed traces $\operatorname{Tr}(M_0^2M_1)$ and $\operatorname{Tr}(M_0 M_1^2)$ by $m_0^2m_1$ and $m_0m_1^2$. Their negative signs give a lower bound by the tracial energy on $\operatorname{diag}(m_0,m_1)$. The entropy is exactly the two cold entropies at masses $T_i$ plus the tracial mass entropy
+
+$$
+H_{\rm mass}=T_0\log T_0+T_1\log T_1-(T_0+T_1)\log((T_0+T_1)/2).
+$$
+
+The one-mode bounds give $F_t(\mathcal P_s X)$ at least the sum of the two nonnegative cold deficits plus $(1/2-\alpha)H_{\rm mass}$. The cold equality is the Gibbs orientation with embedded root ratio $R$ as in Theorem 13.1, hence a scalar observable on each fiber. Since $\alpha\le1/4$ for $R\ge32$, equality requires $T_0=T_1$ and therefore the same scalar on both fibers.
+
+For $\mathcal P_sY=0$ put $A_y=Y_{00}$, $B_y=Y_{01}$ and $C_y=Y_{11}$, all with zero spectator diagonal. The coefficient of $s^2$ in $F_t(I+sY)$ is
+
+$$
+\tfrac94\bigl[(1-2\alpha)(t^3\|A_y\|_2^2+\|C_y\|_2^2)
+       +2a_R\|A_y+C_y\|_2^2+(1+t)t\|B_y\|_2^2\bigr],\qquad a_R=(1+R^3)^{-1}.
+\tag{20.3}
+$$
+
+To compute it, write $W=S^{1/2}YS^{1/2}$. The quadratic energy is $\tfrac98\operatorname{Tr}[(SW+WS)S^{1/2}\mathcal L(Y)S^{1/2}]$. The tracial generator acts as the identity on these spectator off-diagonal entries. The cold generator contributes the pair $(2(1-a_R)(A_y+C_y),2a_R(C_y+A_y))$ on the cold diagonal, and acts as the identity across the cold blocks. This gives the energy expression in (20.3) with diagonal factor one and crossing factor $2(1+t)t$. The entropy coefficient per unordered pair of root levels $r,s$ is $3(r^2+rs+s^2)\log(r/s)/(r-s)$ times the squared entry of $W$. It follows from the divided difference of the derivative of $3z^3\log z$, subtracting the mass and Gibbs quadratic terms, whose cubic diagonal coefficients at the two entries are $2r+s$ and $2s+r$. The repeated limit is $9r$, yielding $(9/2)(t^3\|A_y\|_2^2+\|C_y\|_2^2)$ on the cold diagonals. At levels $t,1$ the coefficient multiplied by $\alpha$ is $(9/4)(1+t)$, and the entry of $W$ supplies the factor $t$. Thus (20.3) gives $D^2 F_t(I)[Y,Y]\ge(9/4)\mathcal W_t(Y)$ on the transverse subspace.
+
+For any Hermitian $H_1$ with $\delta=\|H_1\|_{\rm op}\le1/16$ and any Hermitian $Y$, the needed estimate is
+
+$$
+|D^2 F_t(I+H_1)[Y,Y]-D^2F_t(I)[Y,Y]|
+\le3{,}000{,}000\,\delta\,\mathcal W_t(Y).
+\tag{20.4}
+$$
+
+In block products assign exponents $3/2,1/2,1/2,0$ to the blocks $00,01,10,11$. For each marked entry of $Y$, its operator norm times the corresponding power of $t$ is bounded by $\sqrt{\mathcal W_t(Y)}$. A closed trace of $n\ge3$ blocks gets a power of $t$ equal to the number of visits to the low block. This pays for two marked low diagonal blocks, which require at least three low visits, for a low diagonal block and a crossing, which require two, and for two crossings, which require one. A single mark also has its weight covered. The counts include repeated visits.
+
+For $T_S,p_S$ and each of the two spectator jump traces there are at most eight three-block cycles, each with six ordered substitutions of two $Y$ factors. Bounding the trace of a two-dimensional block by twice its operator norm gives $96\delta\mathcal W_t(Y)$ for each cubic. With $X=\left(\begin{smallmatrix}A&B\\L&C\end{smallmatrix}\right)$ and $g_0=9/[4(1+t^3)]$, the weighted cold traces in (20.2) are
+
+$$
+\begin{aligned}
+U\operatorname{Tr}(M_S^2J_cM_SJ_c^\dagger)
+ &=g_0[t^3\operatorname{Tr}(A^2 ZCZ)+t^2\operatorname{Tr}(BLZCZ)],\\
+V\operatorname{Tr}(M_S^2J_c^\dagger M_SJ_c)
+ &=g_0[t^3\operatorname{Tr}(C^2 ZAZ)+t^4\operatorname{Tr}(LBZAZ)] .
+\end{aligned}
+$$
+
+Each explicit power pays for any two marked factors and the four traces cost at most $108\delta\mathcal W_t(Y)$. Since $|c_0|,|q|\le3$, all cubic terms together cost at most $2{,}000\delta\mathcal W_t(Y)$.
+
+For the high spectral logarithm let $f_3(z)=3z^3\log z$ with branch real on the positive axis. Use the circle $|z-1|=1/2$, which separates the two high and two low eigenvalues by $(1-\delta)S\le M_S\le(1+\delta)S$. In the integral of $f_3(z)\operatorname{Tr}(zI-M_S)^{-1}$ expand the resolvent about $S$, with $\|(zI-S)^{-1}\|\le3$. The Neumann series and its first two derivatives converge uniformly on this ball. The second derivative of the term with two insertions cancels in (20.4). For $n\ge3$ insertions, the resolvents are scalar on the cold blocks and there are at most $2^n$ closed cycles with $n(n-1)$ ordered substitutions. An entirely low cycle has its only pole at $t$ outside the circle. Using $|f_3|\le11$ and normalized circle length $1/2$ bounds the difference by
+
+$$
+33\mathcal W_t(Y)\sum_{n\ge3}n(n-1)6^n\delta^{n-2}
+\le 33\cdot216\cdot28\,\delta\,\mathcal W_t(Y).
+$$
+
+Here $6\delta\le1/2$ and $\sum_{j\ge0}(j+3)(j+2)2^{-j}=28$. Multiplication by $\alpha\le1/4$ gives at most $49{,}896\delta\mathcal W_t(Y)$.
+
+For the low spectral logarithm set $z=t\zeta$ with $|\zeta-1|=1/2$. Temporarily allow complex $H_1=X-I$ with $\|H_1\|_{\rm op}\le1/4$, so $B$ and $L$ may vary independently. The Schur determinant factors as
+
+$$
+\det(t\zeta I-M_S)=t^2\det G(\zeta)\det Q(\zeta),\qquad
+G(\zeta)=t\zeta I-C,\quad Q(\zeta)=\zeta I-A-BG(\zeta)^{-1}L .
+$$
+
+On the disk $G^{-1}$ has norm at most two since $\|C-I\|+t|\zeta|\le1/4+3/64$. On the circle $\|A-I+BG^{-1}L\|\le3/8$, hence $\|Q^{-1}\|\le8$ and $\|Q'\|\le2$, using $Q'=I+tBG^{-2}L$. Deforming $H_1$ to zero preserves the two zeros inside the circle, counted with multiplicity. For a holomorphic function $h_0$ on the disk, the integral
+
+$$
+\Phi_{h_0}(H_1)=\frac1{2\pi i}\oint h_0(\zeta)\operatorname{Tr}(Q^{-1}Q')\,d\zeta
+$$
+
+sums $h_0$ over the rescaled low roots and is holomorphic in the entries of $H_1$. The logarithmic derivative of $\det G$ gives zero integral. The trace bound gives $|\Phi_{h_0}|\le16\max|h_0|$ on the circle. The scaled low term is exactly $t^3[-\eta\,\Phi_{\zeta^3}+\alpha\Phi_{f_3}]$ for Hermitian $H_1$ in the real ball, since $3\alpha\log t=-\eta$. The function in brackets has modulus at most $200$ on the complex ball by $|\eta|\le9/4$, $|\zeta^3|\le4$ and $|f_3|\le11$. For a center of norm at most $1/16$, three complex parameters of radius $1/16$ in operator-norm unit directions remain in the complex ball. Cauchy's formula bounds the mixed third derivative by $200\cdot16^3$. Integrating between $0$ and $H_1$ costs at most $819{,}200\,\delta\,t^3\|Y\|_{\rm op}^2\le819{,}200\,\delta\,\mathcal W_t(Y)$. The separated contours allow multiplicities within either cluster.
+
+For the mass logarithm let $g_1(T_S)=T_S\log(T_S/2)$, with $1\le T_S\le4$ on the real ball by eigenvalue monotonicity. Its first three derivatives have absolute bounds $2,1,1$. The same cubic cycle count gives $|DT_S[Y]|\le192\sqrt{\mathcal W_t(Y)}$ and $|D^2T_S[Y,Y]|\le192\mathcal W_t(Y)$, using norm at most two for each unmarked block. With one unweighted direction $V_0$, the respective first and mixed second bounds are $192\|V_0\|_{\rm op}$ and $192\|V_0\|_{\rm op}\sqrt{\mathcal W_t(Y)}$, and the third bound is $96\|V_0\|_{\rm op}\mathcal W_t(Y)$. The chain rule and $\alpha\le1/4$ give $(192^3+3\cdot192^2+2\cdot96)/4=1{,}797{,}168$ as the coefficient after integration along $H_1$. With the cubic and two contour bounds this proves (20.4).
+
+Pinching averages $X$ with conjugation by $\operatorname{diag}(Z,Z)$. This conjugation preserves $D$ and changes only the sign of $J_s$. Thus along $\mathcal P_sX+sY$ the first derivative vanishes at $s=0$. The segment stays in the radius $10^{-7}$ by contraction under pinching and convexity. By (20.3)–(20.4) the second derivative is at least $(9/4-3/10)\mathcal W_t(Y)$, so integration with weight $1-s$ gives $(39/40)\mathcal W_t(Y)$. Scaling back gives (20.1), with strict positivity for $Y\ne0$ and the scalar equality condition on the pinched fibers proved above.
+
+## 21. The full physical inequality at sufficiently large finite ratios
+
+**Theorem 21.1 (whole-family cold bound and equality).** There is a finite $R_*\ge32$ such that for every finite $R\ge R_*$ and every complex positive definite $X$ in the negative-sign two-mode system of §18 with ratios $(R,1)$, at the actual cap $\beta=3\log R$,
+
+$$
+\frac98\operatorname{Tr}\bigl(M^2D^{1/6}\mathcal L(X)D^{1/6}\bigr)
+\ge
+\frac{3(R^2-1)}{4(R^2+R+1)\log R}
+\left[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\right].
+\tag{21.1}
+$$
+
+Equality holds exactly at $X=cI$ for $c>0$. The inequality extends continuously to $X\ge0$, with strictness for nonzero singular $X$. Either placement of the tracial mode is allowed.
+
+**Proof.** On the closed sector $u\ge1/R$ of the faithful cone, Theorem 13.1 gives nonnegativity and equality only for positive scalars. Indeed the root condition number is at most $R$, so each pair coefficient in (13.3) and both cold terms are nonnegative. If nonscalar positive definite inputs with nonpositive deficit occurred at arbitrarily large finite $R$, choose a sequence with $R\to\infty$. It must satisfy $u<1/R$. Apply Proposition 19.1, which used (18.5) before minimization and the excited compression estimate (19.3). Eventually $\|c^{-1}X-I\|_{\rm op}\le10^{-7}$ for $c=h/b_{\rm hi}$. Theorem 20.1 makes the deficit strictly positive there for every nonscalar input, giving a contradiction. Scalars give zero directly in (18.1). Continuity gives the closed-cone inequality, and Theorem 18.1 gives strictness on its nonzero singular face. At any larger admissible external cap the coefficient decreases and the entropy is nonnegative, giving the inequality there too. For a nonscalar nonzero $X$, its actual-cap deficit is already strictly positive.
+
+**Proposition 21.2 (an explicit sufficient cutoff).** The inequality in Theorem 21.1 holds for every finite $R$ with $\log R\ge10^{38}$. The quantitative argument below puts every input with nonpositive deficit into a sector with known equality conditions, so the same cutoff also suffices for scalar equality.
+
+**Proof.** Theorem 13.1 handles $u\ge1/R$. Suppose $u\le1/R$ and $\Delta_R(X)\le0$ with $X\ne0$. Work first at $R\ge65536$. One has $c_0\ge0$ by $\gamma R^3\ge9/8$ and $R^3\log(1+R^{-3})\le1$, and $\alpha\le9/64$ by $\log2>2/3$. Since $R\ge45$, $4U/27+V\le K/6$. Also $2/R\le K\le3/R$. From (18.7) and $T\le4$,
+
+$$
+G\le\frac{2K/3}{1-2\alpha}\le\frac{64}{23R}<\frac3R .
+$$
+
+By (18.3), $1-a\le\sqrt{6/R}$ and $b\le\sqrt{6/R}+R^{-3/2}$. At $R\ge65536$ these give $a\ge7/8$ and $y\le1/8$. In particular $b,j\le1/16$, so $g\ge13/16$, $N\ge1$, $2L\le K\le3/R$, and both endpoints defining $\kappa$ are at least $1/2$. Also $L-\max(B_y,B_u)\ge(49/128-1/8)K>K/4$. Use $B\le2K(1-a)$ and $d\le6K/R^2$ in the squares leading to (19.2). They give $c_\tau\le(18+864)/R^3\le900/R^3$ and $2c_\tau^2/K\le810000/R^5$.
+
+With $z=Ry$, $w=Ru\le1$, the logarithmic terms of (19.2) are nonnegative because $y\le1/8$ and $H\ge1$. If $z\ge8$ then $1-(w/z)^{3/2}\ge19/20$, so $(z^{3/2}-w^{3/2})^2/2\ge7z^3/16$. This exceeds $(9/4)(z^2+z+2)+1$ on $[8,\infty)$, as is seen by dividing by $z^2$. The scaled negative reward is bounded by $(9/4)(z^2+z+2)$ and the scaled square loss by $810000/R^2<1$. Thus $z<8$.
+
+The constant term after multiplying (19.2) by $R^3$ has lower bound
+
+$$
+c_0 R^3 T\ge9/2-(9/2)\sqrt{6/R}-9R^{-3}-4\alpha .
+$$
+
+This uses $c_0R^3\ge9/4-(9/4)R^{-3}-\alpha$ and $2-2\sqrt{6/R}\le T\le4$. For $v=z,w$, the scaled logarithm is $\eta v^3-\alpha v^3\log(2v^3/H)$, continuously at zero. The bounds $\eta\ge(9/4)(1-2/R)$, $z^3+w^3\le513$ and $\log(2v^3/H)<10$ for $v>0$ give a combined lower bound $(9/4)(z^3+w^3)-2309/R-5130\alpha$. Since $RU,R^2V\le9/4$, collecting terms in (19.2) yields
+
+$$
+\tfrac94[(z-1)^2(z+1)+(w-1)^2(w+1)]
++(1/2-\alpha)R^3(1-a)^2+(KR/8)(R\tau)^2\le E(R),
+$$
+
+where
+
+$$
+E(R)=\tfrac92\sqrt{6/R}+9R^{-3}+5134\alpha+2309/R+810000/R^2
+\le\frac{10^6}{\log R}.
+$$
+
+For the last inequality, multiply by $\log R$ and use $\alpha\log R\le3/4$ and $\log R\le\sqrt R,R,R^2$. The coefficient sum is bounded by $(9/2)\cdot3+9+5134\cdot(3/4)+2309+810000<10^6$.
+
+It follows that $|z-1|,|w-1|\le\sqrt E$, $R\tau\le2\sqrt E$ and $1-x\le2\sqrt E$. In $A_{\rm phys}=(b_{\rm hi}/h)X$ the high ground block has norm at most $R\tau$ and the rescaled low ground block differs from $P_0$ by at most $\sqrt E+\tau$. The excited block differs from $P_1$ by at most $(1-x)+\tau+y$ by (19.3), and the off-diagonal block has norm at most $\sqrt{R\tau}+\sqrt R\,y$. Summing the two diagonal bounds and twice the off-diagonal bound, with $y\le8/R$, gives
+
+$$
+\|A_{\rm phys}-I\|_{\rm op}\le 9\sqrt E+8/R+3E^{1/4}+16/\sqrt R .
+$$
+
+For $\log R\ge10^{38}$, $E\le10^{-32}$ and $\sqrt R\ge\log R$, so the right side is less than $10^{-7}$. Using the weak neighborhood inequality at this point rules out a negative deficit, which is the conclusion of the original cutoff calculation. The estimates assumed $\Delta_R(X)\le0$, so using the strict equality statement of Theorem 20.1 in the same ball also rules out nonscalar zeros. Theorem 18.1 treats nonzero singular inputs and $X=0$ has zero deficit.
+
+## 22. Remaining quantifiers, proof credit and verification
+
+For the original physical cubic problem with one tracial spectator, the tracial endpoint $R=1$ is covered in §16. Theorem 21.1 covers every input at sufficiently large finite $R$, and Proposition 21.2 supplies $\log R\ge10^{38}$ as a sufficient bound. In the remaining range $1<R<\exp(10^{38})$, the following intervals describe what the two full-frame spectral cutoffs alone leave for a possible negative deficit or nonscalar faithful zero.
+
+| Ratio | Necessary range for the smallest normalized embedded root |
+| --- | --- |
+| $1<R<4$ | $0<u<1/R$ |
+| $4\le R<8$ | $1/(4R)<u<1/R$ |
+| $8\le R<\exp(10^{38})$ | $1/(2R)<u<1/R$ |
+
+Within those intervals the question is over every positive definite complex $X$ in the original two-mode representation at the actual cap, after excluding the other proved regions. These include the slabs of §§4 and 11, the projective sector $\mathcal P(\rho)\ge0$ and enlargement $\kappa(M)\le R+\eta_R$ from §13, the parity-odd rays of §14, the remaining symmetry sectors in §16, and the radius of Theorem 20.1 where $R\ge32$. Theorem 10.1 already treats the nonzero singular face at each finite $R>1$. The strict cutoff theorem and the whole-family conclusion apply to the physical deficit, so these statements leave the pair-surrogate counterexample of §17 as stated.
+
+Wu v1, Remark 3.15, asks for (3.54) with the coefficient (3.55) at every common finite cap $\beta$, for every finite signed-spin system, every number of modes and choice of commutation signs, every set of thermal parameters $1\le\mu_j^4\le e^\beta$, every real $1<s<\infty$, and every positive invertible observable in the corresponding algebra. In particular the unrestricted faithful inequality and equality analysis for two nontracial modes are outside this cold theorem, as are unrestricted higher-mode or other-sign systems and the sharp profile at general $s$. The original conclusion in Conjecture 3.14 concerns the symmetric $L_p\to L_r$ norm of the $q$-Araki–Woods Ornstein–Uhlenbeck semigroup $\Phi_t$ for $\|A\|<\infty$ and every $1<p\le r<\infty$. With $\beta=\log\|A\|$, $s'=s/(s-1)$ and $B_s(\beta)=\sinh(\beta/(2s'))/\sinh(\beta/(2s))$, $B_s(0)=s-1$, it asks for
+
+$$
+\|\Phi_t\|_{p\to r}\le1\quad\Longleftrightarrow\quad
+e^{-2t}\le B_p(\beta)/B_r(\beta).
+$$
+
+The nontracial same-side ranges $1<p<r<2$ and $2<p<r<\infty$ are the outstanding ranges of the published v1 conjecture. Its tracial and crossing-two results are already given in v1, and $p=r$ is the equal-exponent case. The cubic theorem here supplies only the specified finite-system slice of the finite-sign premise. [Wu v1, Conjecture 3.14 and Remark 3.15][wu]
+
+Wu v1 is the literature-attested source for the physical generator and entropy, the coefficient and the sharp one-mode inequality. The results of §§18–21 are repository-derived ordinary finite-dimensional mathematics and exact integer arithmetic. Existing Lean declarations supply the physical bridge and the one-mode nonnegativity described in §16. The new row budgets, localization, analytic contour estimates and two-mode conclusions have the ordinary proofs recorded here.
+
+The Codex draft follows the repository's `theory-volume-template` and synthesizes the retained Codex proof artifacts. Two completed, independent Codex review attempts via SSHX approved successive proof stages. The full-frame audit, `consensus-rnd/sshx/6b0aed3a7c795dd11bb8623c/attempt-1/result.json`, checked the occupation budget and localization, the outward arithmetic and the strict thresholds. Its logarithm sign clarification at the compact-tail boundary is used in (18.9). Its exact compact-tail replay and the independent full replay for this append agree with the table in §18. The uniform audit, `consensus-rnd/sshx/6b0aef2b2e34168dcac7de6d/attempt-1/result.json`, checked the transverse coefficient, weighted cycles, both contours and the segment estimate. It also recorded a 100-digit direct source evaluation at $R=32,257,10^9$, exact complex-rational Schur and cold overlap checks at $t=1/64$, and enumeration of 458,744 pairs of marked factors for cycle lengths 3–12. The draft applies that review's two corrections in (19.3) and the proof of Theorem 21.1, retaining (18.5) and invoking the faithful equality result of Theorem 13.1. The explicit estimate in Proposition 21.2 was checked separately by symbolic bounds and exact rational checks of the numerical budgets.
+
+The retained research inputs are identified by their SHA-256 digests.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `wu-faithful-sequential-next.txt` | `de859a29708b9c763546e1e6940547862a1f4be132f59160b6056631236b6a4f` |
+| `wu-cold-physical-gibbs-localization.txt` | `ba5cfa08015612b40c3f1123dd84eb44428c30cf375fdf6265dc5ef52ea1e49d` |
+| `wu-uniform-gibbs-neighborhood.txt` | `42f19d6bf5cc60b071e5de472002cd98871a5f9f157d93ff7358f3a85cd18377` |
+| `wu-effective-cold-cutoff.txt` | `c19de28e05006cffd74d358ed4fd783052a7b6b5d4c4b6fd26e13a0dd6e2c1aa` |
+
+## 追加锚（本行以下为增补区）
