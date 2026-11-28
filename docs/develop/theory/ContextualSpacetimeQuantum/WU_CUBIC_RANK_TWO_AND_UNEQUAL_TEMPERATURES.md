@@ -404,3 +404,525 @@ assert 1-F(13, 36)*F(15, 28)-F(45, 62)-F(15, 28)**2/(9*F(67, 112)) > 0
 [connector]: wu-two-temperature-deficit-result.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Wu’s cubic deficit on the entire singular face with a tracial spectator
+
+The rank-two sector of §3 sits in the singular face treated here. We use the two-mode CAR normalization of §2 throughout. The analytic argument covers $R\ge256$, and §8 gives the exact certificate for $1\le R\le256$. [Approved proof][rank-three-proof] · [Independent review][rank-three-review]
+
+**Theorem 7.1 (strict deficit on the singular face).** Let the two physical CAR Gibbs ratios be $R^3$ and $1$, in either order, with $1<R<\infty$. At Wu’s exponent $s=3$ and actual cap $\beta=3\log R$, every nonzero singular positive semidefinite $X\in M_4(\mathbb C)$ has strictly positive deficit in Wu v1 (3.54). Equivalently, the result holds for every Gibbs-sandwiched spectrum $(0,l,m,h)$ with $0\le l\le m\le h$ and $h>0$, in every complex orthonormal eigenframe. This includes ranks one, two and three and every repeated root. The entropy at the boundary uses $0\log 0=0$. [Wu v1, (3.54)–(3.55)][rank-three-wu]
+
+**Proof (physical normalization and fermionic swap).** In occupation order $00,01,10,11$, put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_s=e\otimes I$, $J=Z\otimes e$, $P_0=JJ^\dagger$ and $P_1=J^\dagger J$. The density and sandwich are
+
+$$
+d_R=\frac{\operatorname{diag}(1,R^3)}{1+R^3},\qquad
+D=(I/2)\otimes d_R,\qquad S_D=D^{1/6},\qquad M=S_DXS_D.
+$$
+
+The unitary fermionic swap $\mathcal F|ij\rangle=(-1)^{ij}|ji\rangle$ conjugates $J_s$ to $J$ and $J$ to $J_s$. It sends $D$ to $d_R\otimes(I/2)$. Conjugating the jumps, their reference factors and $M$ together preserves the operator deficit by trace invariance. Faithfulness of $D$ makes the sandwich a rank-preserving bijection on the positive cone. Scaling $M$ by $h$ multiplies the deficit by $h^3$, since the extra logarithms in the spectral and total-mass terms cancel. We therefore work at $h=1$ and write $x=m/h$, $y=l/h$.
+
+In a complex eigenframe $(u_0,u_l,u_m,u_h)$ of $M$ with roots $(0,y,x,1)$, set $w_{ik}=|\langle u_i,J u_k\rangle|^2$, with target $i$ and source $k$. Use $w_{ik}^s$ for the spectator jump. All traces and partial traces are ordinary. The positive generator of a jump $J_j$ at cubic-root ratio $r$ is $2K_{J_j}/(1+r^3)+2r^3 K_{J_j^\dagger}/(1+r^3)$, where $K_B(X)=\{B^\dagger B,X\}/2-B^\dagger XB$. The occupation terms commute with $D$, and $S_DJ_jS_D^{-1}=r^{-1/2}J_j$. The trace against $M^2$ with Wu’s prefactor $ss'/4=9/8$ gives the directed cost from §2,
+
+$$
+C_r(\lambda_i,\lambda_k)
+=\frac9{4(1+r^3)}(r\lambda_i-\lambda_k)^2(r\lambda_i+\lambda_k).
+$$
+
+Thus the exact cubic expression applies at zero roots as well. Let $E_s=\sum_{ik}C_1(\lambda_i,\lambda_k)w_{ik}^s$. Use the actual coefficient in (3.55), and define
+
+$$
+\begin{gathered}
+\eta=\alpha\beta=\frac94\frac{R^2-1}{R^2+R+1},\qquad
+\alpha=\frac{\eta}{3\log R},\qquad \alpha(1)=\frac12,\qquad T=1+x^3+y^3,\\
+f=\operatorname{Tr}(M^3\log M^3)-T\log(T/2),\\
+\gamma=\frac9{4(1+R^3)},\quad U=\gamma R^2,\quad V=\gamma R,\quad K=U+V,\\
+c=\gamma-\alpha\log(1+R^{-3}),\qquad q=\gamma(R^3-1)-\eta,\qquad d=K-q.
+\end{gathered}
+$$
+
+The row and column sums of $w_{ik}$ are the diagonal entries of $P_0$ and $P_1$ in this frame. The reference logarithm is $\log D=-\log2\,I-\log(1+R^{-3})I-\beta P_0$. Consequently the entropy has the cold term $+\beta\operatorname{Tr}(M^3P_0)$, and the original deficit takes the form
+
+$$
+\Delta=E_s+cT+q\operatorname{Tr}(M^3P_0)
+-\sum_{ik}(U\lambda_i^2\lambda_k+V\lambda_i\lambda_k^2)w_{ik}-\alpha f.
+\tag{7.1}
+$$
+
+Algebra gives
+
+$$
+K=\frac94\frac{R}{R^2-R+1},\qquad
+\frac dK=\frac{2(2R+1)}{(R+1)(R^2+R+1)},\qquad 0\le q\le K\quad(R\ge1).
+\tag{7.2}
+$$
+
+For $\beta>0$, the reciprocal of $\alpha$ is $(2\beta/9)[\coth(\beta/3)+\coth(\beta/6)]$. The function $z\coth z$ increases by $\sinh(2z)>2z$ for $z>0$. Hence $\alpha$ decreases with $R$ from its continuous value $1/2$. As the relative entropy against $D$ is nonnegative, the actual-cap result also implies the inequality with a larger finite external cap. [Independent normalization check][rank-three-review]
+
+**Proof (spectator compression and the two highest lines).** Set $A=M^{3/2}$, $a=x^{3/2}$, $b=y^{3/2}$, and $A_0=\mathcal E(A)=I\otimes Q$ with $Q=(\operatorname{Tr}_s A)/2$. The expectation $\mathcal E$ is the Hilbert–Schmidt orthogonal projection onto $I\otimes M_2$. Put
+
+$$
+G=\|A-A_0\|_2^2,\qquad G_0=\frac{(1-a)^2+b^2}{2},\qquad g=a-b.
+$$
+
+Cauchy–Schwarz applied to the integral of $(3/2)\sqrt{z}$ between two nonnegative roots bounds the square of their $3/2$-power difference by $(9/8)(\lambda_i-\lambda_k)^2(\lambda_i+\lambda_k)$. Applying this cellwise to $E_s$ gives the lower bound $\operatorname{Tr}(A L_s^0(A))$, where $L_s^0(B)=B-J_sBJ_s^\dagger-J_s^\dagger BJ_s$. Its eigenvalues are $0,1,1,2$ on the spectator Pauli components $I,\sigma_x,\sigma_y,Z$, respectively. Thus $E_s\ge G$.
+
+Let $P$ project onto $u_m,u_h$, and $L$ onto $u_l$. The eigenvalues of $(\operatorname{Tr}_s P)/2$ are $(1+\rho)/2,(1-\rho)/2$ with $0\le\rho\le1$. Put $\epsilon=1-\rho$ and $e_P=\|P-\mathcal E(P)\|_2^2=1-\rho^2=2\epsilon-\epsilon^2$. Choose $\Pi=I\otimes|v\rangle\langle v|$ along a top eigenvector of $(\operatorname{Tr}_s P)/2$. Every rank-two product projection $\Pi'=I\otimes|v'\rangle\langle v'|$ satisfies $\operatorname{Tr}(P\Pi')\le1+\rho$, with equality at $\Pi$. Relative to the top mass $1+a$, the lost weight on $P$ costs at least $a[2-\operatorname{Tr}(P\Pi')]$, while the remaining lines return at most $b[2-\operatorname{Tr}(P\Pi')]$. It follows that $\operatorname{Tr}(A\Pi')\le1+a-g\epsilon$. If $\nu\ge\mu$ are the eigenvalues of $Q$ and $S=1+a+b$, then $\max_{\Pi'}\operatorname{Tr}(A\Pi')=2\nu$ and $2(\nu+\mu)=S$. Thus $0\le2(\nu-\mu)\le1+g-2g\epsilon$ and
+
+$$
+\begin{aligned}
+G&=T-\frac{S^2+[2(\nu-\mu)]^2}{4},\\
+G_0+g\epsilon(1+g-g\epsilon)&\le G\le G_0+\frac{(1+g)^2}{4}.
+\end{aligned}
+\tag{7.3}
+$$
+
+The weight bounds use the ordering of the eigenvalues and permit any choice of the labelled lines at a tie.
+
+**Proof (square-root comparison).** Applying the same power-difference inequality to $R\lambda_i,\lambda_k$ gives a lower bound on the cold energy together with its reference term. On Hermitian $B$ define
+
+$$
+\begin{gathered}
+k(B)=c_2\operatorname{Tr} B^2+q_2\operatorname{Tr}(B^2P_0)-K_2\operatorname{Tr}(BJBJ^\dagger),\\
+c_2=\frac{2}{1+R^3}-\alpha\log(1+R^{-3}),\qquad
+q_2=2-\frac4{1+R^3}-\eta,\qquad K_2=\frac{4R^{3/2}}{1+R^3}>0.
+\end{gathered}
+$$
+
+The occupation and conjugation maps in the polarization of $k$ preserve $I\otimes M_2$. Thus the mixed terms vanish for $H=A-A_0$, giving $k(A)=k(A_0)+k(H)$. Hilbert–Schmidt Cauchy–Schwarz on the two diagonal cold blocks, with $Z$ acting by conjugation, bounds the absolute overlap of $H$ by $\|HP_0\|_2\|HP_1\|_2$. The smaller eigenvalue of the resulting two-variable quadratic form gives
+
+$$
+k(H)\ge\left[c_2+\frac{q_2-\sqrt{q_2^2+K_2^2}}{2}\right]G
+\ge (k_*-K_2/4)G,\qquad k_*=c_2-\frac{(K_2-q_2)^2}{4K_2}.
+$$
+
+The difference between the two coefficients is $(\sqrt{q_2^2+K_2^2}-K_2)^2/(4K_2)$. For a top eigenvector of $Q$ let $z$ be its expectation of $Z$. Direct multiplication gives
+
+$$
+\begin{aligned}
+k(A_0)/2={}&(c_2+q_2/2-K_2/4)(\nu^2+\mu^2)-(K_2/2)\nu\mu\\
+&+(q_2/2)(\nu^2-\mu^2)z+(K_2/4)(\nu-\mu)^2z^2.
+\end{aligned}
+$$
+
+Completing the square in $(\nu-\mu)z$ yields $k(A_0)\ge k_*\operatorname{Tr}A_0^2-4\nu\mu W$ with $W=(K_2+q_2^2/K_2)/4$, including $\nu=\mu$. From (7.3), $4\nu\mu=b(1+a)+G-G_0$. Substitution into $\Delta\ge E_s+k(A)-\alpha f$, followed by both endpoints of (7.3), gives
+
+$$
+\Delta\ge k_*T+(1-K_2/4)G_0-Wb(1+a)
++\min(0,1-K_2/4-W)\frac{(1+g)^2}{4}-\alpha f.
+\tag{7.4}
+$$
+
+**Proof (cubic comparison with the same high projection).** Put $t=\operatorname{Tr}(PP_0)$ and $v_l=\langle u_l,P_1 u_l\rangle$. The designated remaining line is $u_0$ even when more than one root vanishes. Since $P+L+|u_0\rangle\langle u_0|=I$ and $\operatorname{Tr}P_0=2$, the exact occupation identity is
+
+$$
+t-v_l=1-\langle u_0,P_0 u_0\rangle=\langle u_0,P_1 u_0\rangle.
+\tag{7.5}
+$$
+
+In particular $(v_l,t-v_l)$ lies in the closed unit square. Define
+
+$$
+\begin{gathered}
+B=x(1-x)[Ux+V(1+x)],\qquad B_y=y(U+Vy),\qquad E=Ky^3,\\
+F=Uy^2+Vy-qy^3=y(1-y)[Uy+V(1+y)]+dy^3\ge0,\\
+L_0=Kx^3/2,\qquad \kappa=\min\{g(1+g)-Kx^3,\,g-L_0\},\\
+B_0=\begin{cases}B&\kappa\le0,\\ \min(B,B^2/\kappa)&\kappa>0,\end{cases}\qquad
+Q_0(t,v_l)=L_0t^2-(d+B_0)t+Ev_l^2+(F-E)v_l-B_y t v_l.
+\end{gathered}
+$$
+
+We will use the lower bound
+
+$$
+\Delta\ge cT-F+G_0-\alpha f+\min(0,\kappa)
++\min_{0\le v_l\le1,\;0\le t-v_l\le1}Q_0(t,v_l).
+\tag{7.6}
+$$
+
+Write $W_{HH}=\operatorname{Tr}(PJPJ^\dagger)$. The row marginal gives $W_{HH}\le t$. In its orthogonal decomposition the product compression $\mathcal E(P)$ has cold diagonal entries $t/2$ and $1-t/2$. Its contribution is $t-t^2/2$. The remainder has squared norm $e_P$ and contributes at most $e_P/2$ by the overlap bound used for $H$, so $W_{HH}\le t-t^2/2+e_P/2$.
+
+On the high pair, subtract the row baseline $K\lambda_i^3$ from the coefficient of each directed weight. At target $x$, source $1$, the difference is $B$. At target $1$, source $x$, it is $-(1-x)[U+V(1+x)]\le -B$. The two diagonal differences vanish. The omitted row mass costs at least $Kx^3(t-W_{HH})$ relative to the full high-row baseline $K\operatorname{Tr}(M^3PP_0)$. Adding the field and using (7.2) yields a lower bound on the high contribution of $L_0(t^2-e_P)-dt-B|w_{mh}-w_{hm}|$.
+
+In addition to $|w_{mh}-w_{hm}|\le W_{HH}\le t$, phase $J$ so that the corresponding $\langle v,ev\rangle$ is real. This preserves the weights and makes the compression of $J-J^\dagger$ to $\Pi$ zero. The operator norm of $J-J^\dagger$ is one. The two high vectors have squared leakages $\epsilon_m,\epsilon_h$ out of $\Pi$ with sum $\epsilon$. Subtracting the zero compression bounds the amplitude of $J-J^\dagger$ between them by $\sqrt{\epsilon_m}+\sqrt{\epsilon_h}\le\sqrt{2\epsilon}$. The amplitude of $J+J^\dagger$ is at most $\sqrt{2(w_{mh}+w_{hm})}\le\sqrt{2t}$. The real part of the product of these amplitudes with one conjugated equals the difference of the two directed squared moduli. Therefore
+
+$$
+|w_{mh}-w_{hm}|\le\min(t,2\sqrt{t\epsilon}).
+\tag{7.7}
+$$
+
+From (7.3), the residual $G-G_0-L_0e_P$ is at least $\kappa\epsilon$, since after factoring out $\epsilon$ the two endpoints of the affine coefficient are $g(1+g)-Kx^3$ and $g-L_0$. When $\kappa>0$, the square $(\sqrt{\kappa\epsilon}-B\sqrt{t/\kappa})^2$ pays for the $2\sqrt{t\epsilon}$ bound at cost $B^2t/\kappa$. The bound by $t$ instead costs $Bt$. When $\kappa\le0$, the bound by $t$ and $\kappa\epsilon\ge\kappa$ apply.
+
+The high-to-low reward at target $u_l$ is at most $(Uy^2+Vy)(1-v_l)$ by the row marginal. From $u_l$ into the high pair the sum of weights is at most $t v_l$, since $J=P_0JP_1$ and $\|PP_0\|^2\le\|PP_0\|_2^2=t$. Those rewards are at most $B_y t v_l$. The low diagonal weight is at most $v_l(1-v_l)$ by Cauchy–Schwarz. Including the low field gives the lower bound $-F+(F-E)v_l+Ev_l^2-B_y t v_l$. The mixed rewards with the designated zero line vanish. Together the bounds prove (7.6) at every ordered spectrum, including $y=0$, $x=y$ and $x=1$.
+
+**Proof (analytic sign for $R\ge256$).** Let $H_T=1+a^2$ and $f_H=a^2\log a^2-H_T\log(H_T/2)$. The entropy splits as
+
+$$
+f=f_H-y^3\log\frac{T}{2y^3}-H_T\log(1+y^3/H_T).
+\tag{7.8}
+$$
+
+Both subtracted terms are nonnegative, using the continuous convention at $y=0$. To bound $f_H\le(1-a)^2$, put $w=(1-a^2)/(1+a^2)$. The derivative of the binary divergence to the fair coin in $w$ is $\operatorname{atanh}w$. The derivative of $1-\sqrt{1-w^2}$ is $w/\sqrt{1-w^2}$, which dominates $\operatorname{atanh}w$ by comparing their derivatives $(1-w^2)^{-3/2}$ and $(1-w^2)^{-1}$ and their common value zero at $w=0$. Integrating and multiplying by $H_T$ gives the desired entropy bound, including the endpoints by continuity. In particular $f\le2G_0\le2G$.
+
+Put $p=\operatorname{Tr}(M^3P_0)$. The overlaps multiplying $U,V$ in (7.1) are at most $p^{2/3}(T-p)^{1/3}$ and $p^{1/3}(T-p)^{2/3}$, respectively. Compress the two powers to the cold ground and excited blocks and apply Schatten Hölder with exponents $3/2,3$, transporting the excited block with $Z$. For example, in an eigenbasis of the compression of $M^2$, scalar Jensen bounds $\operatorname{Tr}[(P_0 M^2 P_0)^{3/2}]\le p$. For the compression of $M$, the same argument uses exponent $3$. The complementary block has the corresponding bounds with $T-p$.
+
+By (7.2), $d/K\le6/R^2\le1/(R+1)$, so $q\ge U$. Writing $z_0=(p/T)^{1/3}$ and using $\max_{[0,1]}z_0^2(1-z_0)=4/27$, the field minus the two overlaps is bounded below by $-T(4U/27+V)$. For $R\ge256$ this is at least $-KT/6$, since $4/27+1/R<1/6$ and $V=U/R$. Also
+
+$$
+K\le\frac1{112},\qquad \alpha\le\frac9{64},\qquad
+cR^3\ge\frac94(1-R^{-3})-\frac9{64}>\frac{21}{10}.
+$$
+
+Here $K$ decreases for $R>1$, the bound for $\alpha$ follows from $\log2>2/3$, and $\log(1+R^{-3})\le R^{-3}$. If $\Delta\le0$, then (7.1), $c>0$ and $T\le3$ give
+
+$$
+G\le\frac{KT}{6(1-2\alpha)}\le\frac1{161}<\frac1{128}.
+$$
+
+Since $G\ge G_0$, we have $a\ge7/8$, $b\le1/8$, $y\le1/4$ and $g\ge3/4$. In particular $\kappa\ge1/2$ by its two defining terms. With $\delta_a=1-a$, the constants satisfy
+
+$$
+L_0-B_y\ge K/8,\qquad B\le(17/16)K\delta_a,
+\qquad B_0\le3K^2\delta_a^2,\qquad d\le6K/R^2.
+$$
+
+For the first bound use $B_y\le Ky$ and $a^2/2-y\ge17/128$. For the second use $1-x\le\delta_a$ and $x[Ux+V(1+x)]\le K+V\le(17/16)K$. The third follows from $B_0\le B^2/\kappa$. Since $0\le v_l\le t$ and $F\ge0$, the quadratic in (7.6) is bounded below by
+
+$$
+\frac K8 t^2-(d+3K^2\delta_a^2+Ky^3)t.
+$$
+
+Completing the square and using $(r_1+r_2+r_3)^2\le3(r_1^2+r_2^2+r_3^2)$ bounds the possible loss by
+
+$$
+\frac{216K}{R^4}+54K^3\delta_a^4+6K y^6.
+$$
+
+The first loss multiplied by $R^3$ is $216K/R<1/100$. Also $T\ge113/64$, so the scaled constant after this loss is at least $(21/10)(113/64)-1/100=11833/3200>7/2$. The second loss is at most $(1/2-\alpha)\delta_a^2$ by $K\le1/112$ and $\delta_a\le1/8$. The third loss is at most $y^3/100$ by $y\le1/4$. Inserting (7.8) into (7.6), bounding $f_H$ as above and using $-F\ge-Uy^2-Vy$, gives
+
+$$
+\Delta\ge \frac72 R^{-3}+\frac{49}{100}y^3
++\alpha y^3\log\frac{H_T}{2y^3}-Uy^2-Vy.
+\tag{7.9}
+$$
+
+For $y=0$ the constant is strictly positive. For $z=Ry\ge6$ the rewards are at most $(9/4)(1/6+1/36)y^3=(7/16)y^3$, and the logarithm in (7.9) is nonnegative. For $0<z\le6$, the logarithmic coefficient obeys
+
+$$
+\begin{aligned}
+\frac{49}{100}+\alpha\log\frac{H_T}{2y^3}
+&=\frac{49}{100}+\eta+\alpha\log\frac{H_T}{2z^3}\\
+&\ge\frac{49}{100}+\frac94(1-2/R)-\alpha\log432
+>\frac95.
+\end{aligned}
+$$
+
+The last estimate follows from $R\ge256$, $\alpha\le9/64$ and $\log432<9\log2<63/10$. The resulting rational lower bound on the coefficient is $23507/12800>9/5$. Since $R^3(Uy^2+Vy)\le(9/4)(z^2+z)$, we obtain the polynomial lower bound
+
+$$
+P(z)=\frac72+\frac95 z^3-\frac94(z^2+z)
+=(z-1)^2\left(\frac95z+\frac{27}{20}\right)+\frac{43}{20}-\frac{27}{20}z.
+$$
+
+On $[0,3/2]$ the last two terms have sum at least $1/8$. On $[3/2,\infty)$ the derivative is positive, since $P'(3/2)=63/20$ and $P''(z)>0$ there. Hence (7.9) is positive in every case, contradicting $\Delta\le0$ for $R\ge256$. The certificate in §8 supplies the strict sign for $1<R\le256$ and completes the proof. [Analytic derivation and rational checks][rank-three-review]
+
+## 8. Exact dyadic replay for the singular face
+
+The certificate works in $(s,u,v)=(R^{-1/2},\sqrt{x},\sqrt{y})$, where the replay variable $s$ denotes the inverse square root of the ratio. On each closed box with $1/16\le s\le1$ and $0\le v\le u\le1$, it uses (7.4), (7.6), or the classical comparison
+
+$$
+\Delta\ge (c-4U/27-V)T+G_0-\alpha f.
+\tag{8.1}
+$$
+
+The last comparison uses the Hölder estimates in §7 and is applied only on boxes with $R\ge4$. There $d\le V$ by (7.2) and $R^2-3R-1\ge0$, so $q\ge U$.
+
+All real inequalities are enclosed by outward rounding on the integer grid of scale $2^{62}$. Each partial derivative of $f$ in $a^2$ or $b^2$ is $\log(2p/T)\le0$ on $[0,1]^2$, where $p$ is the corresponding variable. Hence the two lower endpoints give its upper enclosure. The coefficient $\alpha$ increases with the replay variable $s$ by §7, with exact value $1/2$ at $s=1$. For other endpoints use $\beta=-6\log s>0$. Logarithms use binary scaling to $[1,2]$ and the series with parameter $z=(x-1)/(x+1)\in[0,1/3]$. After 22 terms the nonnegative tail is bounded by $2(1/3)^{45}/[45(1-1/9)]<2^{-69}$, so one upper rounding unit at scale $2^{62}$ suffices. At zero the entropy factors use the continuous extension of $p\log p$.
+
+For a tighter evaluation of (7.4), set $\mathrm{Ent}_{\rm tr}=f+T\log2$ and $B_{\rm tr}=T-S^2/4-\mathrm{Ent}_{\rm tr}/2$. The right-hand side of (7.4) equals
+
+$$
+\begin{aligned}
+B_{\rm tr}
+&+\frac{2-K_2}{4}[T+G_0+b(1+a)]-\frac{q_2^2}{4K_2}[T+b(1+a)]\\
+&+\min(0,1-K_2/4-W)\frac{(1+g)^2}{4}
++(1/2-\alpha)\mathrm{Ent}_{\rm tr}-\alpha T\log\frac{1+s^6}{2s^3}.
+\end{aligned}
+$$
+
+This follows from $c_2+q_2/2=1-\eta/2-\alpha\log(1+R^{-3})$ and (7.3). The replay encloses $B_{\rm tr}$ by the centered mean-value bound in $(a,b)$. Its derivative in $a$ is $2a-S/2-2a\log a-a\log(4/T)$, continuous at $a=0$. Interchanging $a,b$ gives the other derivative. The replay uses algebraically equivalent expressions in $s$ for $q_2$, $2-K_2$ and $K-q$ to enclose these differences.
+
+For (7.6), write $w=t-v_l$ using (7.5). After substitution the coefficients of $v_l^2,w^2,v_lw,v_l,w$ are bounded below independently, since their monomials are nonnegative on the closed unit square. When the lower endpoint of $\kappa$ is positive, either upper bound for $B_0$ is valid, and their minimum can be used. Otherwise the bound $B_0\le B$ applies, with the lower endpoint used for $\min(0,\kappa)$. The minimum of the resulting lower polynomial is found on the four edges and at any interior stationary point with positive definite Hessian. A negative Hessian direction precludes an interior minimum. With a singular positive semidefinite Hessian, the value at an interior minimum also occurs at an edge along a null direction. Quotients in the returned lower values of the polynomial minimum are rounded down.
+
+The four closed temperature bands meet at their endpoints. Clipping by $u_0\gets\max(u_0,v_0)$ and $v_1\gets\min(v_1,u_1)$ preserves every point with $v\le u$. The certificate discards only if $v_0>u_1$, and each pair of closed children covers the parent. This includes $v=0$, $u=0$, $v=u$, $u=1$, the band endpoints and every tie. The band at $R=256$ overlaps the analytic proof at that endpoint.
+
+| Replay band in $s$ | Range of $R$ | Accepted boxes | Discarded boxes | Maximum depth |
+| --- | --- | ---: | ---: | ---: |
+| $[1/2,1]$ | $[1,4]$ | 545458 | 0 | 28 |
+| $[1/4,1/2]$ | $[4,16]$ | 333237 | 0 | 29 |
+| $[1/8,1/4]$ | $[16,64]$ | 1989 | 0 | 24 |
+| $[1/16,1/8]$ | $[64,256]$ | 1520 | 0 | 28 |
+
+The independent review replayed all four bands under Python 3 with zero exit status and verified a strictly positive lower bound on all 882204 accepted boxes. SHA-256 of the code inside the fence, including its final newline, is `d5520d795bc18a1e06c31b07a08265890e8fce8a72114aca142236ed5449d839`. Run the complete block under Python 3. Optional arguments `1` through `4` select the bands in table order. [Independent replay][rank-three-review]
+
+~~~python
+from functools import lru_cache
+from sys import argv
+
+SCALE = 1 << 62
+
+def ceildiv(a, b):
+    return -((-a) // b)
+
+class Interval:
+    __slots__ = ('lo', 'hi')
+
+    def __init__(self, lo, hi):
+        self.lo, self.hi = lo, hi
+
+    def __add__(self, other):
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __mul__(self, other):
+        products = (self.lo * other.lo, self.lo * other.hi,
+                    self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(products) // SCALE, ceildiv(max(products), SCALE))
+
+    def __truediv__(self, other):
+        assert other.lo > 0
+        return self * Interval(SCALE * SCALE // other.hi,
+                               ceildiv(SCALE * SCALE, other.lo))
+
+    def sq(self):
+        lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
+        return Interval(lo // SCALE, ceildiv(max(self.lo**2, self.hi**2), SCALE))
+
+    def cube(self):
+        return self.sq() * self
+
+def point(x):
+    return Interval(x, x)
+
+def rational(n, d=1):
+    return Interval(n * SCALE // d, ceildiv(n * SCALE, d))
+
+ZERO, ONE, TWO, THREE, FOUR = (rational(i) for i in range(5))
+HALF, QUARTER, NINE_FOURTHS = rational(1, 2), rational(1, 4), rational(9, 4)
+
+def small_log(x):
+    # 1 <= x <= 2. Sum 22 terms; the omitted tail is < 2^-69.
+    z = (x - ONE) / (x + ONE)
+    zz = z.sq()
+    power = z
+    value = ZERO
+    for i in range(22):
+        value = value + power * rational(1, 2 * i + 1)
+        power = power * zz
+    value = TWO * value
+    return Interval(value.lo, value.hi + 1)
+
+LOG_TWO = small_log(TWO)
+
+@lru_cache(maxsize=32768)
+def log_endpoint(n):
+    assert n > 0
+    exponent = n.bit_length() - SCALE.bit_length()
+    if exponent < 0:
+        reduced = point(n << (-exponent))
+    else:
+        reduced = Interval(n >> exponent, ceildiv(n, 1 << exponent))
+    return small_log(reduced) + rational(exponent) * LOG_TWO
+
+def log_interval(x):
+    return Interval(log_endpoint(x.lo).lo, log_endpoint(x.hi).hi)
+
+def xlogx(x):
+    if x.hi == 0:
+        return ZERO
+    # In this program the interval is the square of one endpoint value.
+    # With outward rounding it can touch zero for a small positive endpoint.
+    if x.lo == 0:
+        assert x.hi <= 1
+        return Interval(-64, 0)
+    return x * log_interval(x)
+
+@lru_cache(maxsize=32768)
+def entropy_range_endpoint(a, b):
+    a2, b2 = point(a).sq(), point(b).sq()
+    mass = ONE + a2 + b2
+    return xlogx(a2) + xlogx(b2) - mass * log_interval(HALF * mass)
+
+@lru_cache(maxsize=32768)
+def alpha_endpoint(s):
+    if s == SCALE:
+        return HALF
+    root = point(s)
+    v = root.sq()
+    eta = NINE_FOURTHS * (ONE - v.sq()) / (ONE + v + v.sq())
+    return eta / (rational(-6) * log_endpoint(s))
+
+def edge_minimum(a, b, c):
+    value = min(c, a + b + c)
+    if a > 0 and -2*a < b < 0:
+        value = min(value, c - ceildiv(b*b, 4*a))
+    return value
+
+def square_minimum(a, d, b, c, e):
+    # a*v^2 + d*w^2 + b*v*w + c*v + e*w on [0,1]^2.
+    result = min(edge_minimum(a, c, 0), edge_minimum(a, b+c, d+e),
+                 edge_minimum(d, e, 0), edge_minimum(d, b+e, a+c))
+    determinant = 4*a*d - b*b
+    if a > 0 and determinant > 0:
+        v = b*e - 2*d*c
+        w = b*c - 2*a*e
+        if 0 <= v <= determinant and 0 <= w <= determinant:
+            result = min(result, (c*v + e*w) // (2*determinant))
+    return result
+
+def xlogx_range(x):
+    if x.lo > 0:
+        return x * log_interval(x)
+    if x.hi <= SCALE // 3:
+        return Interval(xlogx(point(x.hi)).lo, 0)
+    return Interval(-SCALE // 2, 0)
+
+def variance_gap(a, b, mass):
+    # A centered mean-value enclosure for the tracial spectral gap.
+    amid, bmid = point((a.lo+a.hi)//2), point((b.lo+b.hi)//2)
+    midway_mass = ONE + amid.sq() + bmid.sq()
+    sum_roots = ONE + a + b
+    midpoint = (midway_mass - QUARTER * (ONE+amid+bmid).sq()
+                - HALF*(entropy_range_endpoint(amid.lo, bmid.lo)+midway_mass*LOG_TWO))
+    reference = log_interval(FOUR/mass)
+    def derivative(root):
+        return TWO*root - HALF*sum_roots - TWO*xlogx_range(root) - root*reference
+    return midpoint + derivative(a)*(a-amid) + derivative(b)*(b-bmid)
+
+def lower(bounds):
+    s, u, v = (Interval(*pair) for pair in bounds)
+    x, y = u.sq(), v.sq()
+    a, b = u.cube(), v.cube()
+    a2, b2 = a.sq(), b.sq()
+    mass = ONE + a2 + b2
+    g_min = HALF * ((ONE - a).sq() + b2)
+    s2 = s.sq()
+    s4, s6 = s2.sq(), s2.cube()
+    denom = ONE + s6
+    gibbs = s6 / denom
+    alpha = Interval(alpha_endpoint(s.lo).lo, min(HALF.hi,alpha_endpoint(s.hi).hi))
+    field = -(alpha * log_interval(denom))
+    entropy = -(alpha * point(entropy_range_endpoint(a.lo, b.lo).hi))
+
+    # Square-root cold bound.
+    result = -100 * SCALE
+    if s.hi >= SCALE // 3:
+        roots = s.cube()
+        k = FOUR * roots / denom
+        two_minus_k = TWO*(ONE-roots).sq()/denom
+        q = (ONE-s2)*(TWO*(ONE+s2+s4)/denom - NINE_FOURTHS*(ONE+s2)/(ONE+s2+s4))
+        q_penalty = q.sq()/(FOUR*k)
+        slope = HALF*two_minus_k - q_penalty
+        d_min = b*(ONE+a)
+        extra = point(min(0, slope.lo)) * QUARTER * (ONE+a-b).sq()
+        tracial_entropy_low = point(max(0, (entropy_range_endpoint(a.hi,b.hi)
+                                             + mass*LOG_TWO).lo))
+        reference_extra = log_interval(ONE + (ONE-roots).sq()/(TWO*roots))
+        result = (variance_gap(a,b,mass) + QUARTER*two_minus_k*(mass+g_min+d_min)
+                  - q_penalty*(mass+d_min) + extra + (HALF-alpha)*tracial_entropy_low
+                  - alpha*mass*reference_extra).lo
+        if result > 0:
+            return result
+
+    # Cubic cold bound using the same high spectral projection as g_min.
+    U = NINE_FOURTHS * s2 / denom
+    V = NINE_FOURTHS * s4 / denom
+    k = U + V
+    c = NINE_FOURTHS*gibbs+field
+    if s.hi <= SCALE // 2:
+        classical = ((c-rational(4,27)*U-V)*mass + g_min + entropy).lo
+        result = max(result,classical)
+        if result > 0:
+            return result
+    diff = k * TWO * (TWO+s2) * s4 / ((ONE+s2)*(ONE+s2+s4))
+    low_loss = y*(ONE-y)*(U*y + V*(ONE+y)) + diff*b2
+    reverse = y*(U+V*y)
+    extra_linear = x*(ONE-x)*(U*x + V*(ONE+x))
+    gap = Interval(max(0, a.lo-b.hi), max(0, a.hi-b.lo))
+    L = HALF*k*a2
+    kap = min((gap*(ONE+gap) - TWO*L).lo, (gap-L).lo)
+    if kap > 0:
+        extra_linear = point(min(extra_linear.hi, (extra_linear.sq()/point(kap)).hi))
+    linear = diff + extra_linear
+    E = k*b2
+    angular = square_minimum((L+E-reverse).lo, L.lo, (TWO*L-reverse).lo,
+                             (low_loss-E-linear).lo, (-linear).lo)
+    cubic = (c*mass - low_loss + g_min
+             + entropy).lo + min(0, kap) + angular
+    return max(result, cubic)
+
+def certify(lo, hi, maximum_boxes=1500000):
+    stack = [(((lo, hi), (0, SCALE), (0, SCALE)), 0)]
+    accepted = discarded = seen = deepest = 0
+    while stack:
+        box, depth = stack.pop()
+        (s0,s1), (u0,u1), (v0,v1) = box
+        if v0 > u1:
+            discarded += 1
+            continue
+        u0, v1 = max(u0,v0), min(v1,u1)
+        box = ((s0,s1),(u0,u1),(v0,v1))
+        seen += 1
+        if seen > maximum_boxes or depth > 84:
+            raise RuntimeError((box, depth, accepted, discarded))
+        if lower(box) > 0:
+            accepted += 1
+            deepest = max(deepest,depth)
+            continue
+        sm = (s0+s1)//2
+        um = (u0+u1)//2
+        vm = (v0+v1)//2
+        # Scores select the subdivision axis only. They are not used in bounds.
+        scores = ((s1-s0)*SCALE//sm,
+                  (u1-u0)*SCALE//max(SCALE-um, sm**3//SCALE**2),
+                  (v1-v0)*SCALE//max(vm,sm))
+        axis = max(range(3), key=scores.__getitem__)
+        left, right = box[axis]
+        mid = (left+right)//2
+        assert left < mid < right
+        for sub in ((mid,right),(left,mid)):
+            stack.append((box[:axis]+(sub,)+box[axis+1:], depth+1))
+    return accepted, discarded, deepest
+
+if __name__ == '__main__':
+    bands = tuple(int(i) for i in argv[1:]) if len(argv)>1 else (1,2,3,4)
+    for j in bands:
+        assert 1 <= j <= 4
+        print(j, certify(SCALE >> j, SCALE >> (j-1)), flush=True)
+~~~
+
+## 9. Proof provenance and Lean coverage for the singular face
+
+Wu v1 is the `literature-attested` source for the CAR generator, Gibbs embedding, and original entropy, normalization and cap coefficient in (3.54)–(3.55). Theorem 7.1 is `repo-derived`. The Codex CLI proof derives the common high-projection bounds (7.3), (7.6) and (7.7), the analytic sign for $R\ge256$, and the exact closed-band certificate. Its starting points include the rank-two compression and the preceding repeated-middle and two-level sectors. The approved proof is pinned at SHA-256 `5f3a91902c5a4bda696ee6dfa0150a78815eaa45c8f50a83d76b45c72c17660b`. [Wu v1][rank-three-wu] · [Source evidence][rank-three-source] · [Approved proof][rank-three-proof] · [Rank-two predecessor][rank-three-rank-two] · [Repeated-middle predecessor][rank-three-middle] · [Two-level orbit result][rank-three-two-level]
+
+One separate Codex review via `consensus-rnd:sshx` followed the completed proof. Attempt 1 on 2026-11-28 returned `approve` with no invalid step. The reviewer rederived the physical normalization and swap, checked the same-frame estimates and analytic constants, and extracted and ran the original replay across all four bands. The review’s occupation-label correction is incorporated in (7.5). The audit’s supplementary complex-matrix tests check the trace correspondence on selected frames, while the analytic inequalities and exact closed-box enclosures establish the full range. [Independent review result][rank-three-review]
+
+The previously compiled repaired source for `WuTwoTemperatureCubicPhysicalBridge` covers the product Gibbs density and its sixth root, both jump intertwinings, and the directed trace identities `mode_energy_eq_operator` and `energy_eq_operator` for positive ratios. The existing `WuCubicOperatorBridge` has a compiled equal-cap modular trace identity and weighted spectral energy identity. Its operator inequality concerns the equal-cap repeated-middle sector. The existing compiled `WuNearRankTwoSpectralPerturbation` result is conditional on `hbase`, the strict rank-two input margin, as specified in §5. Lean coverage here is limited to those existing results. Theorem 7.1, including the high-$R$ sign and exact finite-band certificate, has the ordinary proof and independent replay recorded above. The two-temperature full-deficit connector cited in §5 has draft status in the compilation record used here. [Two-temperature physical bridge][rank-three-physical-lean] · [Equal-cap compilation receipt][rank-three-equal-lean] · [Conditional perturbation][rank-three-perturb-lean] · [Compilation context][rank-three-canonical] · [Connector record][rank-three-connector]
+
+[rank-three-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[rank-three-source]: nontracial-ou-primary-source-check-20261117/source-evidence.json
+[rank-three-proof]: wu-tracial-spectator-rank-three.txt
+[rank-three-review]: consensus-rnd/sshx/wu-tracial-rank-three-audit-01a1da1d-20261128/attempt-1/result.json
+[rank-three-rank-two]: wu-cubic-unequal-near-diagonal/tracial-spectator-rank-two-proof.txt
+[rank-three-middle]: wu-cubic-unequal-near-diagonal/tracial-spectator-repeated-middle.txt
+[rank-three-two-level]: wu-unequal-2plus2-closure.txt
+[rank-three-physical-lean]: D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.canonical.lean
+[rank-three-equal-lean]: wu-cubic-operator-bridge/operator-verified-receipt.txt
+[rank-three-perturb-lean]: D5/S3/Quantum/Semigroups/WuNearRankTwoSpectralPerturbation.canonical.lean
+[rank-three-canonical]: wu-two-temperature-canonical.log
+[rank-three-connector]: wu-two-temperature-deficit-result.txt
+
+## 追加锚（本行以下为增补区）
