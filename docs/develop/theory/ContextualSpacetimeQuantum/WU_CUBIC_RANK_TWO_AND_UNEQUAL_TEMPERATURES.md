@@ -1924,3 +1924,87 @@ The retained research inputs are identified by their SHA-256 digests.
 | `wu-effective-cold-cutoff.txt` | `c19de28e05006cffd74d358ed4fd783052a7b6b5d4c4b6fd26e13a0dd6e2c1aa` |
 
 ## 追加锚（本行以下为增补区）
+
+## 23. A sharper weighted Hessian bound and an explicit cold cutoff
+
+Use the physical deficit (18.1) for the negative-sign two-mode CAR system at exponent $s=3$, with ratios $(R,1)$ and actual cap $\beta=3\log R$. For finite $R\ge32$ put $t=R^{-1}$ and use the cold block order, spectator pinching $\mathcal P_s$ and weight $\mathcal W_t$ of Theorem 20.1. Write $b_{\rm hi}^3=1/[2(1+t^3)]$. [Wu v1, (3.54)–(3.55)][wu]
+
+**Theorem 23.1 (weighted comparison).** Let $S=\operatorname{diag}(tI_2,I_2)$, $B=S^{1/2}$, $A=B(I+H)B$, $T_S=\operatorname{Tr}A^3$ and $g(v)=v\log(v/2)$. For Hermitian $H$ with $\delta=\|H\|_{\rm op}\le1/16$ and arbitrary complex Hermitian directions $K,Y$, the real mixed derivative satisfies
+
+$$
+\alpha\,|D^3(g\circ T_S)(H)[K,Y,Y]|
+\le27\|K\|_{\rm op}\mathcal W_t(Y).
+\tag{23.1}
+$$
+
+The normalized deficit $F_t$ of (20.2) satisfies
+
+$$
+|D^2F_t(I+H)[Y,Y]-D^2F_t(I)[Y,Y]|
+\le2811\,\delta\,\mathcal W_t(Y).
+\tag{23.2}
+$$
+
+For $c>0$ and a Hermitian observable $X$ with $\|X/c-I\|_{\rm op}\le1/6250$, one has
+
+$$
+\Delta_R(X)\ge\Delta_R(\mathcal P_s X)
+ +\tfrac9{10}c b_{\rm hi}^3\mathcal W_t(X-\mathcal P_s X)\ge0.
+\tag{23.3}
+$$
+
+The physical deficit vanishes on this ball exactly at positive scalar observables.
+
+**Proof.** Matrix order gives $(1-\delta)S\le A\le(1+\delta)S$, so eigenvalue monotonicity gives $1\le T_S\le4$. For a Hermitian direction $V$ put $Z_V=BVB$ and $Q_V=\operatorname{Tr}(AZ_V^2)$. With $\rho=\|K\|_{\rm op}/(1-\delta)$, the interval $-\rho A\le Z_K\le\rho A$ gives $|\operatorname{Tr}(A^2 Z_K)|\le \rho T_S$. It also gives $Q_K\le\rho^2 T_S$. Indeed, in an eigenbasis of $A$ with eigenvalues $a_i$, write $C=A^{-1/2}Z_KA^{-1/2}$. Then $Q_K=\sum_{i,j}a_i^2a_j|C_{ij}|^2$. Use $a_i^2a_j\le(2a_i^3+a_j^3)/3$ and the squared row and column norms of $C$, each at most $\rho^2$.
+
+Hilbert–Schmidt Cauchy–Schwarz gives $|\operatorname{Tr}(A^2 Z_Y)|^2\le T_S Q_Y$ and $|\operatorname{Re}\operatorname{Tr}(A Z_K Z_Y)|\le\sqrt{Q_K Q_Y}$. Testing the upper bound on $A$ against $Z_Y^2$ gives
+
+$$
+Q_Y\le(1+\delta)\operatorname{Tr}(S Z_Y^2)
+\le(1+\delta)(1+t)\mathcal W_t(Y),
+$$
+
+since the exact coefficient of $\|Y_{01}\|_2^2$ in $\operatorname{Tr}(S Z_Y^2)$ is $t(1+t)$ and the diagonal coefficients are $t^3,1$.
+
+Cyclic differentiation yields $DT_S[V]=3\operatorname{Tr}(A^2 Z_V)$, $D^2T_S[Y,Y]=6Q_Y$, $D^2T_S[K,Y]=6\operatorname{Re}\operatorname{Tr}(A Z_K Z_Y)$ and $D^3T_S[K,Y,Y]=6\operatorname{Tr}(Z_KZ_Y^2)$. Testing $-\|K\|_{\rm op}S\le Z_K\le\|K\|_{\rm op}S$ against $Z_Y^2$ bounds the last derivative by $6\|K\|_{\rm op}(1+t)\mathcal W_t(Y)$ in absolute value. The chain rule gives
+
+$$
+D^3(g\circ T_S)[K,Y,Y]
+=g'''DT_S[K](DT_S[Y])^2+g''DT_S[K]D^2T_S[Y,Y]
++2g''DT_S[Y]D^2T_S[K,Y]+g'D^3T_S[K,Y,Y],
+$$
+
+with scalar derivatives evaluated at $T_S$. Using $|g'''|=T_S^{-2}$, $g''=T_S^{-1}$ and $|g'|\le2$, the four absolute bounds are $27\rho Q_Y$, $18\rho Q_Y$, $36\rho Q_Y$ and $12\|K\|_{\rm op}(1+t)\mathcal W_t(Y)$. Since $\alpha\le1/4$, the coefficient is at most
+
+$$
+\tfrac14(81\cdot17/15+12)(33/32)=17127/640<27.
+$$
+
+Integrate (23.1) along $uH$, $0\le u\le1$, with $K=H$. The polynomial terms of (20.2) cost $2000\,\delta\,\mathcal W_t(Y)$ by §20. For the entire spectral logarithm, the weighted real resolvent estimate gives a mixed derivative coefficient of $288\alpha[\log 2+G_\delta\log((1+t)/t)+4+(G_\delta-1)]$, where $G_\delta=(1-2\delta)^{-4}$. The summand $4$ comes from pairing the cubic and resolvent terms with zero $H$ insertions on the large-shift tail. With $G_\delta\le4096/2401$, $\alpha\log R\le3/4$ and $\alpha\log(1+t)\le1/128$, the coefficient is at most $1880352/2401<784$. Integration contributes $784\,\delta\,\mathcal W_t(Y)$, giving $2000+784+27=2811$ in (23.2). See `wu-real-resolvent-hessian-proof.txt`.
+
+Let $Y=X-\mathcal P_s X$. The segment $\mathcal P_s(X/c)+uY/c$ lies in the relative ball by pinching contractivity and convexity. Conjugation by $\operatorname{diag}(Z,Z)$ reverses the transverse direction and preserves the deficit, so the first derivative at the pinched point vanishes. The transverse base bound (20.3) and $2811/6250<9/20$ give a second derivative of at least $(9/5)\mathcal W_t(Y/c)$ for $F_t$ along the segment. Integration with weight $1-u$ and cubic homogeneity give the physical gain $(9/10)c^3b_{\rm hi}^3\mathcal W_t(Y/c)=(9/10)c b_{\rm hi}^3\mathcal W_t(Y)$. The two cold fibers and the tracial mass entropy give the pinched nonnegativity and scalar equality condition proved in §20.
+
+**Corollary 23.2 (sufficient cold cutoff).** Theorem 21.1 holds for every finite $R$ satisfying $\log R\ge10^{21}$, including scalar equality on the faithful cone, strictness on the nonzero singular face, and either placement of the tracial mode.
+
+**Proof.** The sector $u\ge1/R$ uses Theorem 13.1 as in §21. For a faithful input with $u\le1/R$ and $\Delta_R(X)\le0$, use (18.5) before minimization, (19.2) and the compression estimate (19.3) as in Proposition 21.2. With $h=\|M\|_{\rm op}$ and $c=h/b_{\rm hi}$, that proposition gives $\|X/c-I\|_{\rm op}\le9\sqrt E+8/R+3E^{1/4}+16/\sqrt R$, where $E=E(R)$ is its localization error. For $R\ge65536$, $\log R\le\sqrt R$ and $\alpha\log R\le3/4$ give
+
+$$
+E(R)\log R
+\le\tfrac92\sqrt6+9/R^{5/2}+5134\cdot\tfrac34
+   +2309/\sqrt R+810000/R^{3/2}<4000.
+$$
+
+If $\log R\ge10^{21}$, then $E\le4\cdot10^{-18}$, $\sqrt E\le2\cdot10^{-9}$ and $E^{1/4}\le1/22000$ since $4\cdot22000^4<10^{18}$. Thus
+
+$$
+\|X/c-I\|_{\rm op}\le18\cdot10^{-9}+8\cdot10^{-42}
+    +3/22000+16\cdot10^{-21}<1/6250.
+$$
+
+Theorem 23.1 forces every such input to be a scalar. Theorem 18.1 gives the strict sign for nonzero singular inputs, and the fermionic swap of §18 transfers the result to the other placement. This uses the final improvement in `wu-effective-cold-cutoff.txt`.
+
+The independent review approved the ordinary proof of (23.1)–(23.3) for complex Hermitian directions and checked the physical normalization against Wu v1. The proof is `wu-cold-mass-log-weight-27-proof.txt` and the receipt is `consensus-rnd/sshx/wu-cold-mass-weight-27-01a1da1d-20261129/attempt-1/result.json`. Lean verification of the sharpened estimates and the cutoff remains pending in this proof record.
+
+The cutoff improves the one-tracial-spectator cubic range in §22. The full finite-sign premise of Remark 3.15 ranges over every finite signed-spin system, all admissible thermal parameters at a common cap, and all real $1<s<\infty$. The outstanding nontracial same-side ranges of Conjecture 3.14 are as stated in §22. [Wu v1, Conjecture 3.14 and Remark 3.15][wu]
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,94 @@
+**Theorem 20.1 (uniform transverse comparison).** Let $32\le R<\infty$ and let $X>0$ be a complex observable with $\|c^{-1}X-I\|_{\rm op}\le10^{-7}$ for some $c>0$. Put $t=R^{-1}$, use cold occupation order with the spectator inside each block, and let $\mathcal P_s$ be the spectator occupation pinching. For a Hermitian $Y$ define
+
+$$
+\mathcal W_t(Y)=t^3\|Y_{00}\|_2^2+t\|Y_{01}\|_2^2+\|Y_{11}\|_2^2.
+$$
+
+For $Y=X-\mathcal P_s X$ one has
+
+$$
+\Delta_R(X)\ge\Delta_R(\mathcal P_s X)+\tfrac9{10}c b_{\rm hi}^3\mathcal W_t(Y)\ge0 .
+\tag{20.1}
+$$
+
+Equality in the physical inequality on this ball holds exactly when $X$ is a positive scalar.
+
+**Proof.** By homogeneity take $c=1$. In the cold block order, $J_c=\left(\begin{smallmatrix}0&Z\\0&0\end{smallmatrix}\right)$, $J_s=\operatorname{diag}(e,e)$, $S=\operatorname{diag}(tI,I)$ and $D=b_{\rm hi}^3 S^3$. For this proof write $M_S=S^{1/2}XS^{1/2}$, $T_S=\operatorname{Tr}M_S^3$ and $p_S=\operatorname{Tr}(P_0M_S^3)$. The physical embedded root is $b_{\rm hi}M_S$. Expanding (18.2) at this scale, with $E_s^S$ the spectator energy in $M_S$, gives
+
+$$
+F_t(X):=\Delta_R(X)/b_{\rm hi}^3
+=E_s^S+c_0T_S+q p_S-U\operatorname{Tr}(M_S^2J_cM_SJ_c^\dagger)
+-V\operatorname{Tr}(M_S^2J_c^\dagger M_SJ_c)
+-\alpha\operatorname{Tr}(3M_S^3\log M_S)+\alpha T_S\log(T_S/2).
+\tag{20.2}
+$$
+
+In the pinched observable let $M_0,M_1$ be its embedded cold roots on the two spectator fibers, $T_i=\operatorname{Tr}M_i^3$ and $m_i=T_i^{1/3}$. The cold terms split into the two qubit terms, since the cold jump's sign cancels on each fiber. Hölder bounds the spectator mixed traces $\operatorname{Tr}(M_0^2M_1)$ and $\operatorname{Tr}(M_0 M_1^2)$ by $m_0^2m_1$ and $m_0m_1^2$. Their negative signs give a lower bound by the tracial energy on $\operatorname{diag}(m_0,m_1)$. The entropy is exactly the two cold entropies at masses $T_i$ plus the tracial mass entropy
+
+$$
+H_{\rm mass}=T_0\log T_0+T_1\log T_1-(T_0+T_1)\log((T_0+T_1)/2).
+$$
+
+The one-mode bounds give $F_t(\mathcal P_s X)$ at least the sum of the two nonnegative cold deficits plus $(1/2-\alpha)H_{\rm mass}$. The cold equality is the Gibbs orientation with embedded root ratio $R$ as in Theorem 13.1, hence a scalar observable on each fiber. Since $\alpha\le1/4$ for $R\ge32$, equality requires $T_0=T_1$ and therefore the same scalar on both fibers.
+
+For $\mathcal P_sY=0$ put $A_y=Y_{00}$, $B_y=Y_{01}$ and $C_y=Y_{11}$, all with zero spectator diagonal. The coefficient of $s^2$ in $F_t(I+sY)$ is
+
+$$
+\tfrac94\bigl[(1-2\alpha)(t^3\|A_y\|_2^2+\|C_y\|_2^2)
+       +2a_R\|A_y+C_y\|_2^2+(1+t)t\|B_y\|_2^2\bigr],\qquad a_R=(1+R^3)^{-1}.
+\tag{20.3}
+$$
+
+To compute it, write $W=S^{1/2}YS^{1/2}$. The quadratic energy is $\tfrac98\operatorname{Tr}[(SW+WS)S^{1/2}\mathcal L(Y)S^{1/2}]$. The tracial generator acts as the identity on these spectator off-diagonal entries. The cold generator contributes the pair $(2(1-a_R)(A_y+C_y),2a_R(C_y+A_y))$ on the cold diagonal, and acts as the identity across the cold blocks. This gives the energy expression in (20.3) with diagonal factor one and crossing factor $2(1+t)t$. The entropy coefficient per unordered pair of root levels $r,s$ is $3(r^2+rs+s^2)\log(r/s)/(r-s)$ times the squared entry of $W$. It follows from the divided difference of the derivative of $3z^3\log z$, subtracting the mass and Gibbs quadratic terms, whose cubic diagonal coefficients at the two entries are $2r+s$ and $2s+r$. The repeated limit is $9r$, yielding $(9/2)(t^3\|A_y\|_2^2+\|C_y\|_2^2)$ on the cold diagonals. At levels $t,1$ the coefficient multiplied by $\alpha$ is $(9/4)(1+t)$, and the entry of $W$ supplies the factor $t$. Thus (20.3) gives $D^2 F_t(I)[Y,Y]\ge(9/4)\mathcal W_t(Y)$ on the transverse subspace.
+
+For any Hermitian $H_1$ with $\delta=\|H_1\|_{\rm op}\le1/16$ and any Hermitian $Y$, the needed estimate is
+
+$$
+|D^2 F_t(I+H_1)[Y,Y]-D^2F_t(I)[Y,Y]|
+\le3{,}000{,}000\,\delta\,\mathcal W_t(Y).
+\tag{20.4}
+$$
+
+In block products assign exponents $3/2,1/2,1/2,0$ to the blocks $00,01,10,11$. For each marked entry of $Y$, its operator norm times the corresponding power of $t$ is bounded by $\sqrt{\mathcal W_t(Y)}$. A closed trace of $n\ge3$ blocks gets a power of $t$ equal to the number of visits to the low block. This pays for two marked low diagonal blocks, which require at least three low visits, for a low diagonal block and a crossing, which require two, and for two crossings, which require one. A single mark also has its weight covered. The counts include repeated visits.
+
+For $T_S,p_S$ and each of the two spectator jump traces there are at most eight three-block cycles, each with six ordered substitutions of two $Y$ factors. Bounding the trace of a two-dimensional block by twice its operator norm gives $96\delta\mathcal W_t(Y)$ for each cubic. With $X=\left(\begin{smallmatrix}A&B\\L&C\end{smallmatrix}\right)$ and $g_0=9/[4(1+t^3)]$, the weighted cold traces in (20.2) are
+
+$$
+\begin{aligned}
+U\operatorname{Tr}(M_S^2J_cM_SJ_c^\dagger)
+ &=g_0[t^3\operatorname{Tr}(A^2 ZCZ)+t^2\operatorname{Tr}(BLZCZ)],\\
+V\operatorname{Tr}(M_S^2J_c^\dagger M_SJ_c)
+ &=g_0[t^3\operatorname{Tr}(C^2 ZAZ)+t^4\operatorname{Tr}(LBZAZ)] .
+\end{aligned}
+$$
+
+Each explicit power pays for any two marked factors and the four traces cost at most $108\delta\mathcal W_t(Y)$. Since $|c_0|,|q|\le3$, all cubic terms together cost at most $2{,}000\delta\mathcal W_t(Y)$.
+
+For the high spectral logarithm let $f_3(z)=3z^3\log z$ with branch real on the positive axis. Use the circle $|z-1|=1/2$, which separates the two high and two low eigenvalues by $(1-\delta)S\le M_S\le(1+\delta)S$. In the integral of $f_3(z)\operatorname{Tr}(zI-M_S)^{-1}$ expand the resolvent about $S$, with $\|(zI-S)^{-1}\|\le3$. The Neumann series and its first two derivatives converge uniformly on this ball. The second derivative of the term with two insertions cancels in (20.4). For $n\ge3$ insertions, the resolvents are scalar on the cold blocks and there are at most $2^n$ closed cycles with $n(n-1)$ ordered substitutions. An entirely low cycle has its only pole at $t$ outside the circle. Using $|f_3|\le11$ and normalized circle length $1/2$ bounds the difference by
+
+$$
+33\mathcal W_t(Y)\sum_{n\ge3}n(n-1)6^n\delta^{n-2}
+\le 33\cdot216\cdot28\,\delta\,\mathcal W_t(Y).
+$$
+
+Here $6\delta\le1/2$ and $\sum_{j\ge0}(j+3)(j+2)2^{-j}=28$. Multiplication by $\alpha\le1/4$ gives at most $49{,}896\delta\mathcal W_t(Y)$.
+
+For the low spectral logarithm set $z=t\zeta$ with $|\zeta-1|=1/2$. Temporarily allow complex $H_1=X-I$ with $\|H_1\|_{\rm op}\le1/4$, so $B$ and $L$ may vary independently. The Schur determinant factors as
+
+$$
+\det(t\zeta I-M_S)=t^2\det G(\zeta)\det Q(\zeta),\qquad
+G(\zeta)=t\zeta I-C,\quad Q(\zeta)=\zeta I-A-BG(\zeta)^{-1}L .
+$$
+
+On the disk $G^{-1}$ has norm at most two since $\|C-I\|+t|\zeta|\le1/4+3/64$. On the circle $\|A-I+BG^{-1}L\|\le3/8$, hence $\|Q^{-1}\|\le8$ and $\|Q'\|\le2$, using $Q'=I+tBG^{-2}L$. Deforming $H_1$ to zero preserves the two zeros inside the circle, counted with multiplicity. For a holomorphic function $h_0$ on the disk, the integral
+
+$$
+\Phi_{h_0}(H_1)=\frac1{2\pi i}\oint h_0(\zeta)\operatorname{Tr}(Q^{-1}Q')\,d\zeta
+$$
+
+sums $h_0$ over the rescaled low roots and is holomorphic in the entries of $H_1$. The logarithmic derivative of $\det G$ gives zero integral. The trace bound gives $|\Phi_{h_0}|\le16\max|h_0|$ on the circle. The scaled low term is exactly $t^3[-\eta\,\Phi_{\zeta^3}+\alpha\Phi_{f_3}]$ for Hermitian $H_1$ in the real ball, since $3\alpha\log t=-\eta$. The function in brackets has modulus at most $200$ on the complex ball by $|\eta|\le9/4$, $|\zeta^3|\le4$ and $|f_3|\le11$. For a center of norm at most $1/16$, three complex parameters of radius $1/16$ in operator-norm unit directions remain in the complex ball. Cauchy's formula bounds the mixed third derivative by $200\cdot16^3$. Integrating between $0$ and $H_1$ costs at most $819{,}200\,\delta\,t^3\|Y\|_{\rm op}^2\le819{,}200\,\delta\,\mathcal W_t(Y)$. The separated contours allow multiplicities within either cluster.
+
+For the mass logarithm let $g_1(T_S)=T_S\log(T_S/2)$, with $1\le T_S\le4$ on the real ball by eigenvalue monotonicity. Its first three derivatives have absolute bounds $2,1,1$. The same cubic cycle count gives $|DT_S[Y]|\le192\sqrt{\mathcal W_t(Y)}$ and $|D^2T_S[Y,Y]|\le192\mathcal W_t(Y)$, using norm at most two for each unmarked block. With one unweighted direction $V_0$, the respective first and mixed second bounds are $192\|V_0\|_{\rm op}$ and $192\|V_0\|_{\rm op}\sqrt{\mathcal W_t(Y)}$, and the third bound is $96\|V_0\|_{\rm op}\mathcal W_t(Y)$. The chain rule and $\alpha\le1/4$ give $(192^3+3\cdot192^2+2\cdot96)/4=1{,}797{,}168$ as the coefficient after integration along $H_1$. With the cubic and two contour bounds this proves (20.4).
+
+Pinching averages $X$ with conjugation by $\operatorname{diag}(Z,Z)$. This conjugation preserves $D$ and changes only the sign of $J_s$. Thus along $\mathcal P_sX+sY$ the first derivative vanishes at $s=0$. The segment stays in the radius $10^{-7}$ by contraction under pinching and convexity. By (20.3)–(20.4) the second derivative is at least $(9/4-3/10)\mathcal W_t(Y)$, so integration with weight $1-s$ gives $(39/40)\mathcal W_t(Y)$. Scaling back gives (20.1), with strict positivity for $Y\ne0$ and the scalar equality condition on the pinched fibers proved above.
+

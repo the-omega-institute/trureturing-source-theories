@@ -1,0 +1,48 @@
+**Proposition 19.1 (sequential localization).** Take any sequence of finite $R\to\infty$ and nonzero complex positive semidefinite observables with $\Delta_R(X)\le0$ and $u\le R^{-1}$ in the normalized roots of Theorem 18.1. In the notation of §18,
+
+$$
+Ry\longrightarrow1,\quad Ru\longrightarrow1,\quad R^{3/2}(1-x)\longrightarrow0,\quad
+R\tau\longrightarrow0,\quad R^3\epsilon\longrightarrow0 .
+\tag{19.1}
+$$
+
+With $b_{\rm hi}^3=1/[2(1+R^{-3})]$ and $h=\|M\|_{\rm op}$ for the original embedded root, one has $\|(b_{\rm hi}/h)X-I\|_{\rm op}\to0$.
+
+**Proof.** Equations (18.3) and (18.7), with $f\le2G$, $T\le4$, $\alpha\to0$, $K=O(R^{-1})$ and $c_0\ge0$ eventually, give $G=O(R^{-1})$. Thus $1-a=O(R^{-1/2})$ and $b=O(R^{-1/2})$ because $j\le R^{-3/2}$. In particular $\kappa$ is bounded below by a positive constant and $L-\max(B_y,B_u)\ge K/4$ eventually. Use the occupation estimate (18.5) **before minimization**. Drop $F_y\ell+F_um$ and complete the two squares with
+
+$$
+\kappa\epsilon-2B\sqrt{\tau\epsilon}\ge\tfrac12\kappa\epsilon-(2B^2/\kappa)\tau,\qquad
+(K/4)\tau^2-c_\tau\tau\ge(K/8)\tau^2-2c_\tau^2/K,\quad c_\tau=d+2B^2/\kappa .
+$$
+
+Since $d=O(R^{-3})$, $B=O(K(1-a))$ and $RK\to9/4$, the loss is $2c_\tau^2/K=O(R^{-5})$. Equation (18.4) and $q\ge0$ then give
+
+$$
+\begin{aligned}
+\Delta\ge{}&c_0T+(1/2-\alpha)(1-a)^2+\tfrac12(b-j)^2
++\tfrac12\kappa\epsilon+(K/8)\tau^2-2c_\tau^2/K\\
+&+\sum_{\lambda\in\{y,u\}}\left[\alpha\lambda^3\log(H/(2\lambda^3))-U\lambda^2-V\lambda\right].
+\end{aligned}
+\tag{19.2}
+$$
+
+With $z=Ry$ and $w=Ru\le1$, multiplying by $R^3$ bounds $z$ because the low logarithmic contributions are eventually nonnegative and the cubic growth of $(z^{3/2}-w^{3/2})^2/2$ dominates the quadratic reward. On bounded $z,w$, the scaled logarithms converge uniformly to $(9/4)(z^3+w^3)$ by continuity of $v^3\log v$ at zero and $\alpha\,3\log R\to9/4$. Also $c_0R^3\to9/4$, $T\to2$ and $RU,R^2V\to9/4$. Consequently the right side of the scaled (19.2) is, up to $o(1)$,
+
+$$
+\tfrac94[(z-1)^2(z+1)+(w-1)^2(w+1)]
++\tfrac12(z^{3/2}-w^{3/2})^2+(1/2-\alpha)R^3(1-a)^2
++\tfrac12\kappa R^3\epsilon+(KR/8)(R\tau)^2 .
+$$
+
+Each summand is nonnegative eventually. The hypothesis forces each to vanish in the limit, giving (19.1).
+
+For the physical normalization put $S=P_1+R^{-1}P_0$. Then $D^{1/3}=b_{\rm hi}S$ and $(b_{\rm hi}/h)X=S^{-1/2}(M/h)S^{-1/2}$. Decompose $M/h=M_H+M_L$ into high and low spectral parts, with $xP\le M_H\le P$ and $u(I-P)\le M_L\le y(I-P)$. The projection compressions $P_0PP_0$ and $P_1(I-P)P_1$ have trace $\tau$, hence norm at most $\tau$. For the actual high part the excited diagonal error satisfies
+
+$$
+0\le P_1-P_1M_HP_1\le P_1(I-P)P_1+(1-x)P_1PP_1,\qquad
+\|P_1-P_1M_HP_1\|_{\rm op}\le(1-x)+\tau .
+\tag{19.3}
+$$
+
+The rescaled high ground and off-diagonal blocks have norms at most $R\tau$ and $\sqrt{R\tau}$. In the low part, the rescaled ground compression is squeezed between $Ru\,P_0(I-P)P_0$ and $Ry\,P_0(I-P)P_0$, and tends to $P_0$. The low excited and rescaled off-diagonal norms are bounded by $y$ and $\sqrt R\,y$. These estimates with (19.1) give the claimed convergence.
+

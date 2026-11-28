@@ -1,0 +1,11 @@
+## 10. Quantitative margin on the singular face with a tracial spectator
+
+For each finite $R\ge1$, let $\mu(R)$ be the largest applicable bound in the table. Each band is closed at its finite endpoints.
+
+| Cold cubic-root ratio $R$ | Bound |
+| --- | ---: |
+| $[1,4]$ | $65224348329/2^{62}$ |
+| $[4,16]$ | $30887054938/2^{62}$ |
+| $[16,64]$ | $117014787476/2^{62}$ |
+| $[64,256]$ | $77533375/2^{62}$ |
+| $[256,\infty)$ | $2/(3R^3)$ |

@@ -1,0 +1,2 @@
+**Proposition 15.1 (raw deficit can decrease from a singular endpoint).** At $R=2$ take $K=e+e^\dagger$, $A=I\otimes K$ and $Y=I+A$. Then $Y$ has rank two and $\Delta(Y+(5/2)I)<\Delta(Y)$ by the shared calculation (15.1) and its first two enclosures.
+

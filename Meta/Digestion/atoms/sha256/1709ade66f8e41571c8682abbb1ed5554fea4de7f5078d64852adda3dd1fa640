@@ -1,0 +1,51 @@
+**Theorem 13.1 (projective lower bound and equality).** Let $\tau=\operatorname{Tr}_s\rho$ be the partial trace over the left spectator and $F=(I/2)\otimes\tau$. Write $d_c(\tau)=E_R(e,\tau)-\alpha(R)D_{\rm rel}(\tau\Vert d_R)$ and $B_c(\rho)=E_R(J_c,\rho)-E_R(e,\tau)$. Define the Hermitian spectator unitaries $U=(e+e^\dagger)\otimes I$ and $V=i(e^\dagger-e)\otimes I$. For $W=U,V$, set
+
+$$
+\begin{aligned}
+p_i&=x_i^3,\qquad r_{ik}=\frac{\max(x_i,x_k)}{\min(x_i,x_k)},\\
+b^W_{ik}&=\frac18|\langle v_i,Wv_k\rangle|^2(p_i-p_k)(\log p_i-\log p_k),\\
+\mathcal P(\rho)&=d_c(\tau)+B_c(\rho)
++\sum_{W=U,V}\sum_{i,k}\bigl[\alpha(r_{ik})-\alpha(R)\bigr]b^W_{ik}.
+\end{aligned}
+\tag{13.3}
+$$
+
+The sum is over ordered pairs. Both cold terms are nonnegative. In every complex frame, $\delta(\rho)\ge\mathcal P(\rho)$, with strict inequality if $\rho\ne F$. On the full sector $\mathcal P(\rho)\ge0$, equality in Wu’s inequality holds exactly at $\rho=D$, equivalently $X=cI$ for $c>0$. This includes the closed cutoff $\kappa(M)=\lambda_{\max}(M)/\lambda_{\min}(M)\le R$ and permits a negative pair sum when the cold terms offset it.
+
+The product logarithms give the exact entropy split
+
+$$
+\delta(\rho)=d_c(\tau)+B_c(\rho)+E_1(J_s,\rho)-\alpha(R)D_{\rm rel}(\rho\Vert F).
+\tag{13.4}
+$$
+
+Expanding (13.2), the pure terms in the cold energy are affine in $\rho$. The mixed terms subtract positive multiples of $\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\dagger)$ for $J=J_c,J_c^\dagger$. Lieb trace concavity with both arguments equal to $\rho$ makes the energy convex. Each left Pauli conjugation changes $J_c$ at most by a sign, so averaging these conjugations gives $E_R(J_c,F)\le E_R(J_c,\rho)$. The mixed traces and affine terms factor at $F$, yielding $E_R(J_c,F)=E_R(e,\tau)$ and hence $B_c\ge0$. The one-mode cubic theorem gives $d_c\ge0$. Its square completion has a radial term strictly decreasing for root ratios in $(1,R)$ and strictly increasing on $(R,\infty)$, with minimum zero at $R$. Continuity and strict decrease give positivity at ratio one for $R>1$. At ratio $R$ the angular square vanishes exactly in the Gibbs orientation. Thus $d_c(\tau)=0$ exactly at $\tau=d_R$. [Cold-marginal and one-mode checks][faithful-interior-review]
+
+For $P_W=(\mathrm{id}+\operatorname{Ad}_W)/2$, the maps $P_U,P_V$ commute and $P_U P_V\rho=F$. They are trace-self-adjoint mixed-unitary conditional expectations. The trace against $\log P_U\rho$ or $\log F$ is unchanged by $P_U$, which gives the first identity. Data processing under $P_U$ gives the inequality.
+
+$$
+D_{\rm rel}(\rho\Vert F)
+=D_{\rm rel}(\rho\Vert P_U\rho)+D_{\rm rel}(P_U\rho\Vert F)
+\le D_{\rm rel}(\rho\Vert P_U\rho)+D_{\rm rel}(\rho\Vert P_V\rho).
+\tag{13.5}
+$$
+
+For each $W$ set $A=P_W\rho$, $K=(\rho-W\rho W)/2$ and $h(t)=\operatorname{Tr}[(A+tK)\log(A+tK)]$ for $-1\le t\le1$. Faithfulness gives a positive definite segment, and conjugation by $W$ makes $h$ even. If $S_W=\operatorname{Tr}[(\rho-W\rho W)(\log\rho-W(\log\rho)W)]$, then $D_{\rm rel}(\rho\Vert P_W\rho)=h(1)-h(0)$ and $S_W=4h'(1)$. The resolvent derivative gives
+
+$$
+h''(t)=\int_0^\infty\operatorname{Tr}[C_z^2(I+tC_z)^{-2}]\,dz,
+\qquad C_z=(A+zI)^{-1/2}K(A+zI)^{-1/2}.
+$$
+
+An eigenvalue $c$ of $C_z$ contributes $c^2/(1+tc)^2$, convex and strictly convex when $c\ne0$. Hence $h''$ is even and nondecreasing on $[0,1]$, strictly increasing for $K\ne0$. Integrating $(h''(t)-h''(u))(u-t)\le0$ over the unit square gives $\int_0^1 (1-t)h''(t)\,dt\le\frac12\int_0^1 h''(t)\,dt$. Thus $h(1)-h(0)\le h'(1)/2=S_W/8$, strictly for $K\ne0$. Spectral expansion gives $S_W/8=\sum_{i,k}b^W_{ik}$. If $\rho\ne F$, at least one of the two $K$ is nonzero.
+
+Expanding the spectator jumps gives the sum $(\mathrm{id}-\operatorname{Ad}_U)/2+(\mathrm{id}-\operatorname{Ad}_V)/2$, which transports unchanged through the Gibbs sandwich. Pairing the two orders in the energy trace using the symmetry of the squared entries of each $W$, and then factoring the difference of cubes and logarithms, gives
+
+$$
+E_1(J_s,\rho)=\frac9{32}\sum_{W,i,k}|\langle v_i,Wv_k\rangle|^2(x_i-x_k)^2(x_i+x_k)
+=\sum_{W,i,k}\alpha(r_{ik})b^W_{ik}.
+\tag{13.6}
+$$
+
+Equations (13.4)–(13.6) prove the bound and its strictness. At a repeated root the within-eigenspace contributions vanish. Between distinct eigenspaces the weights sum to $\operatorname{Tr}(P_iWP_kW)$ for the corresponding spectral projections, so the expression is independent of the eigenbasis at ties. If $\rho=F$, the spectator energy, conditional entropy and $B_c$ vanish, so $\delta=d_c(\tau)$. This proves the equality assertion. When $\kappa(M)\le R$, every $r_{ik}\le R$ and each term in the signed sum is nonnegative.
+

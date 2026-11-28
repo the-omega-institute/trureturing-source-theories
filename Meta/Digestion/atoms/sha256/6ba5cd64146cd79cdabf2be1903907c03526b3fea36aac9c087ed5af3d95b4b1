@@ -1,0 +1,182 @@
+**Theorem 3.1 (strict rank-two margin).** Let $r=1$, $1<R<\infty$ and $M$ have spectrum $(0,0,m,h)$ with $0\le m\le h$ and $h>0$. For every complex eigenframe,
+
+$$
+\frac{\Delta_1(M)}{T}>
+\begin{cases}
+1/200 & 1<R\le4,\\
+199/80000 & 4<R\le5,\\
+R^{-3} & R>5.
+\end{cases}
+\tag{1}
+$$
+
+Write $\delta(R)$ for the displayed piecewise margin. The proof also gives the middle bound at $R=4$ and the last bound at $R=5$.
+
+**Proof (compression and entropy).** At $r=1$, $D_1=(I/2)\otimes d_R$. Write $E_s=E_1^s$, $E_c=E_R^c$ and put
+
+$$
+f(M)=\operatorname{Tr}(M^3\log M^3)-T\log(T/2),\qquad
+\Delta_1(M)=E_s+E_c+\alpha\operatorname{Tr}[M^3(I\otimes\log d_R)]-\alpha f(M).
+\tag{2}
+$$
+
+Put $A=M^{3/2}$, with two possibly nonzero eigenvalues $a=h^{3/2}$ and $b=m^{3/2}$. Set $Q=(\operatorname{Tr}_s A)/2$, $C=I\otimes Q$ and $H=A-C$, where $\operatorname{Tr}_s$ traces out the spectator. Let $\nu\ge\mu\ge0$ be the eigenvalues of $Q$ and set
+
+$$
+\ell=\frac{(a-b)^2}{2},\qquad d=4\nu\mu,\qquad T=a^2+b^2,\qquad
+\nu+\mu=\frac{a+b}{2}.
+$$
+
+The partial-trace projection is orthogonal in the Hilbert–Schmidt inner product. Also $4\nu\mu\le(\nu+\mu)^2=(T-\ell)/2$. Thus
+
+$$
+\|H\|_2^2=T-2(\nu^2+\mu^2)=\ell+d,\qquad 0\le d\le\frac{T-\ell}{2}.
+\tag{3}
+$$
+
+Integral Cauchy–Schwarz applied to $(3/2)\sqrt z$ gives $(u^{3/2}-v^{3/2})^2\le(9/8)(u-v)^2(u+v)$ for nonnegative $u,v$. Each cubic cell therefore bounds the corresponding square-root cell from below,
+
+$$
+C_t(x,y)\ge\frac{2}{1+t^3}\bigl(t^{3/2}x^{3/2}-y^{3/2}\bigr)^2.
+$$
+
+At $t=1$ the sum of these lower bounds is $\operatorname{Tr}[A L_s^0(A)]$, where $L_s^0(B)=B-J_s BJ_s^\dagger-J_s^\dagger BJ_s$. The spectator Pauli components $I,\sigma_x,\sigma_y,Z$, tensored with any cold matrix, have eigenvalues $0,1,1,2$, respectively. Thus $E_s\ge\ell+d$. The bound on $\operatorname{Tr}[A L_s^0(A)]$ is attained for any $a,b$ by $A=A_s\otimes|q\rangle\langle q|$ with $A_s$ having equatorial eigenlines and eigenvalues $a,b$, and any unit cold vector $q$. For this $A$, $d=0$ and $H$ has spectator degree one.
+
+Let $p=b^2/T$, $w=1-2p$ and $s_0=2\ell/T=1-\sqrt{1-w^2}$. The spectral entropy is $f(M)/T=D_{\rm rel}(p\Vert 1/2)$, the binary relative entropy. For $0\le w\le1$,
+
+$$
+D_{\rm rel}(p\Vert 1/2)\le s_0-s_0^2/6,\qquad
+D_{\rm rel}(p\Vert 1/2)\le(7/10)w^2.
+\tag{4}
+$$
+
+For the first estimate, the two derivatives in $w<1$ are $\operatorname{atanh}w$ and $w[1/3+2/(3\sqrt{1-w^2})]$, respectively. Both series have linear coefficient one. For $n\ge1$ the coefficient comparison is $(2/3)\binom{2n}{n}/4^n\ge1/(2n+1)$, since $(2n+1)\binom{2n}{n}/4^n$ starts at $3/2$ and increases by the factor $(2n+3)/(2n+2)$. Both functions vanish at zero. For the second estimate, integrating the $\operatorname{atanh}$ series gives nonnegative coefficients summing to $\log2$ at $w=1$. Its logarithm series with argument $1/3$ and geometric tail after the first term give $\log2\le25/36<7/10$. Continuity includes $w=1$. In terms of $\ell$,
+
+$$
+f(M)\le 2\ell-\frac{2\ell^2}{3T},\qquad
+\frac{f(M)}T\le\frac{14}{5}\frac{\ell}T\left(1-\frac{\ell}T\right).
+\tag{5}
+$$
+
+**Proof (quadratic comparison on the same frame).** For real $c,q$ and $K>0$, define
+
+$$
+k(B)=c\operatorname{Tr}B^2+q\operatorname{Tr}(B^2P_0)
+       -K\operatorname{Tr}(B J_c B J_c^\dagger),\qquad
+k_*=c-\frac{(K-q)^2}{4K}.
+$$
+
+Then $k(A)=k(C)+k(H)$. The mixed terms vanish by $\operatorname{Tr}_s H=0$ and invariance of $I\otimes M_2$ under multiplication by $P_0$ and conjugation by either $J_c$ or $J_c^\dagger$. Put $U=\|HP_0\|_2$ and $V=\|HP_1\|_2$. The absolute overlap $|\operatorname{Tr}(H J_c H J_c^\dagger)|$ is at most $UV$ by Hilbert–Schmidt Cauchy–Schwarz on the two diagonal cold blocks, with $Z$ acting by conjugation on one spectator block. Taking the smaller eigenvalue of the resulting two-variable quadratic form gives
+
+$$
+k(H)\ge\left[c+\frac{q-\sqrt{q^2+K^2}}{2}\right](U^2+V^2)
+\ge(k_*-K/4)(\ell+d).
+$$
+
+The difference between the two coefficients is $(K/4)(\sqrt{1+(q/K)^2}-1)^2$.
+
+Write $Q=\nu|v\rangle\langle v|+\mu(I-|v\rangle\langle v|)$, $z=2|\langle0,v\rangle|^2-1$. The cold overlap of $C$ is $2Q_{00}Q_{11}$. Then
+
+$$
+\begin{aligned}
+\frac{k(C)}2={}&(c+q/2-K/4)(\nu^2+\mu^2)-\frac K2\nu\mu\\
+ &+\frac q2(\nu^2-\mu^2)z+\frac K4(\nu-\mu)^2z^2 .
+\end{aligned}
+$$
+
+Completing the square in $(\nu-\mu)z$ gives $k(C)\ge k_*\operatorname{Tr}C^2-(K+q^2/K)d/4$. For $\nu>\mu$ the bound is attained at $z=-q(\nu+\mu)/[K(\nu-\mu)]$ when it lies in $[-1,1]$. Otherwise the compression minimum is at the nearest endpoint. For $\nu=\mu$ the expression is independent of $z$. Adding these bounds to the spectator estimate yields
+
+$$
+E_s+k(A)\ge k_*T+(1-K/4)\ell+
+                  \left[1-\frac{2K+q^2/K}{4}\right]d .
+\tag{6}
+$$
+
+**Proof (cubic cold comparison for $R\ge4$).** Use
+
+$$
+\gamma=\frac9{4(1+R^3)},\quad U_c=\gamma R^2,\quad V_c=\gamma R,\quad
+K=U_c+V_c,\quad q=\gamma(R^3-1)-\eta,\quad c=\gamma-\alpha\log(1+R^{-3}).
+$$
+
+For the cold weights the row and column sums are the diagonal entries of $P_0$ and $P_1$ in the frame. The pure cubic terms therefore give $\gamma T+\gamma(R^3-1)\operatorname{Tr}(M^3P_0)$. Also $I\otimes\log d_R=-\log(1+R^{-3})I-\beta P_0$. Thus $cT+q\operatorname{Tr}(M^3P_0)$ is exactly the pure terms plus the cold field. The directed reward is $(U_c\lambda_i^2\lambda_k+V_c\lambda_i\lambda_k^2)w^c_{ik}$, while the reward in $k(A)$ is $K(\lambda_i\lambda_k)^{3/2}w^c_{ik}$. They agree on diagonal cells and whenever either root vanishes.
+
+The same parameters reproduce the tilt for the product projection $M=h I\otimes|v\rangle\langle v|$ at all $R>1$. There $f(M)=E_s=0$, and $\Delta_1/T=c+q p-Kp(1-p)$ with $p=|\langle0,v\rangle|^2$. The minimizing tilt satisfies $2p-1=-q/K$, giving $-11/21$ at $R=2$. [Predecessor volume, Remark 32.9][prior]
+
+By homogeneity take $h=1$ and put $x=m/h$. Write $w_+=w^c_{hm}$ and $w_-=w^c_{mh}$ on the two labelled lines. The exact reward difference is
+
+$$
+\frac K2(x+x^2-2x^{3/2})(w_++w_-)
++\frac{U_c-V_c}{2}(x-x^2)(w_+-w_-).
+\tag{7}
+$$
+
+The sum of the squared amplitudes of $J_c+J_c^\dagger$ and $J_c-J_c^\dagger$ between the two lines is $2(w_++w_-)$. Both operators have norm one, since $J_c+J_c^\dagger$ and $\mathrm i(J_c-J_c^\dagger)$ are Hermitian unitaries. Hence $w_++w_-\le1$. Using $x/(1+\sqrt x+x)^2\le1/9$, the first term of (7) is at most $K\ell/9$.
+
+For the signed term, take $v$ a top unit eigenvector of $Q$ and $\Pi=I\otimes|v\rangle\langle v|$. Set $\epsilon_i=\|(I-\Pi)v_i\|^2$ on the two labelled lines. Then $a\epsilon_h+b\epsilon_m=2\mu$. Multiply $J_c$ by the scalar phase that makes the corresponding entry $\langle v,ev\rangle$ real after phasing. The weights are invariant. The phased $J_c-J_c^\dagger$ has zero diagonal blocks with respect to $\Pi$, since its cold factor is traceless and has zero expectation on $v$. Its norm and that of $J_c+J_c^\dagger$ are still one. The weight difference is the real part of the product of the amplitudes of these operators, with one amplitude conjugated. Expanding the amplitude of $J_c-J_c^\dagger$ using the zero compression and applying Cauchy–Schwarz yields, for $b>0$,
+
+$$
+|w_+-w_-|\le\sqrt{\epsilon_h}+\sqrt{\epsilon_m}
+\le\sqrt{2\mu(1/a+1/b)}\le\sqrt{\frac{2d}{ab}},
+$$
+
+where $\nu\ge(a+b)/4$ gives the last inequality. Also $(1-x^{3/2})/(1-x)\ge(3/2)x^{1/4}$ for $0<x<1$. Integrate $\sqrt t$ over $[x,1]$ and use concavity to bound its mean below by $(1+\sqrt x)/2\ge x^{1/4}$. The signed term of (7) is thus at most $(2/3)(U_c-V_c)\sqrt{\ell d}$. At $x=0,1$ the reward correction vanishes.
+
+For $R\ge4$,
+
+$$
+K=\frac94\frac{R}{R^2-R+1},\qquad
+\frac qK=1-\frac{2(2R+1)}{(R+1)(R^2+R+1)} .
+$$
+
+Thus $K$ decreases and $0\le q<K$. In (6) the coefficient of $d$ is at least $1-3K/4>0$. Inserting (5) and (7) into (2) and completing the square in $\sqrt d$ gives
+
+$$
+\Delta_1\ge k_*T+L\ell+\frac23\alpha\frac{\ell^2}T,\qquad
+L=1-\frac{13}{36}K-2\alpha-\frac{(U_c-V_c)^2}{9(1-3K/4)} .
+\tag{8}
+$$
+
+The square subtracted in $k_*$ satisfies
+
+$$
+\frac{(K-q)^2}{4K\gamma}
+=\frac{R(2R+1)^2}{(R+1)(R^2+R+1)^2}\le\frac{81}{256}.
+$$
+
+Use $2R+1\le9R/4$, $R^2+R+1\ge R^2$ and $R\ge4$. Also $\gamma\ge(144/65)R^{-3}$ and $\log(1+R^{-3})\le R^{-3}$. The reciprocal of $\alpha$ is $(2\beta/9)[\coth(\beta/3)+\coth(\beta/6)]$. Since $y\coth y$ increases strictly by $\sinh(2y)>2y$ for $y>0$, $\alpha$ decreases from its continuous value $1/2$ at $R=1$. Hence $k_*\ge(211/208)R^{-3}>R^{-3}$.
+
+On $4\le R\le5$, $K\le9/13$, $U_c-V_c\le27/65$, $2\alpha\le7/9$ and $\alpha\ge1/3$. For the difference, the numerator of the derivative of $R(R-1)/(1+R^3)$ is $-R^4+2R^3+2R-1<0$. For $\alpha$ use $\log2>56/81$ by the first two terms of the $\operatorname{atanh}$ series and $\log5<5/3$ by the exponential series through degree four. The last quotient in (8) is at most $324/8125<1/25$, so $L\ge-7/100$. Completing the square in $\ell/T$ gives
+
+$$
+\frac{\Delta_1}T>\frac1{125}-\frac{(7/100)^2}{4(2/9)}=\frac{199}{80000}.
+$$
+
+For $R\ge5$, $K\le15/28$, $2\alpha\le45/62$ since $\log5=2\log2+\log(5/4)>130/81>8/5$, and $U_c-V_c\le K$. The slope is positive by the rational bound
+
+$$
+L\ge1-\frac{13}{36}\frac{15}{28}-\frac{45}{62}
+-\frac{(15/28)^2}{9(67/112)}=\frac{19147}{697872}>0.
+$$
+
+Equation (8) now gives $\Delta_1/T>R^{-3}$.
+
+**Proof (square-root cold comparison for $1\le R\le4$).** Apply the square-root cell estimate to the cold jump. Its pure squares give $2a_RT+2(b_R-a_R)\operatorname{Tr}(A^2P_0)$ and its overlap coefficient is $4R^{3/2}a_R$. Adding the field in (2) gives the lower bound $k(A)$ with
+
+$$
+c=2a_R-\alpha\log(1+R^{-3}),\qquad
+q=2-4a_R-\eta,\qquad K=4R^{3/2}a_R .
+$$
+
+By (3) and (6), for $u=\ell/T\in[0,1/2]$,
+
+$$
+\frac{\Delta_1}T\ge k_*+(1-K/4)u+
+\frac12\min\left\{0,1-\frac{2K+q^2/K}{4}\right\}-\alpha\,\frac{f(M)}T .
+\tag{9}
+$$
+
+Partition $y=\sqrt R$ into 1,024 equal closed cells in $[1,2]$. Both $a_R$ and $K$ decrease, and $\eta$ increases. The endpoint formulas in §6 therefore enclose $a_R,K,q$. At a left endpoint $R_0$, write $z=(R_0-1)/(R_0+1)$ and use $\log R_0\ge2(z+z^3/3+z^5/5)$ in the upper bound for $\alpha$, with the continuous value at $R_0=1$. Monotonicity extends this bound to the whole cell. For $\log(1+R^{-3})$, use the upper bound $2[z+z^3/(3(1-z^2))]$ with $z=1/(1+2R_0^3)$, by geometric domination of the tail. The lower bound on $k_*$ encloses $(K-q)^2$ by the squared largest absolute endpoint difference and uses the positive lower endpoint bound for $K$ in the denominator.
+
+For $0\le u\le3/8$ use $f(M)/T\le2u-(2/3)u^2$. The lower quadratic from the enclosed coefficients in (9) is minimized at its vertex clipped to $[0,3/8]$. For $3/8\le u\le1/2$, use $f(M)/T\le(14/5)u(1-u)$. The estimates agree at $3/8$. The latter lower quadratic is increasing on this interval, even for the enclosed coefficients, since $1-K/4\ge1/2$, $\alpha\le1/2$ and the derivative is at least $1/2-(14/5)(1/2)(1/4)=3/20$. The exact replay in §6 proves that every cell’s lower bound exceeds $1/200$. This proves (1), including the equal positive roots and the rank-one endpoint.
+

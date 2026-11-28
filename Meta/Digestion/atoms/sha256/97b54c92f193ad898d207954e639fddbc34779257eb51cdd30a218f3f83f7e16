@@ -1,0 +1,9 @@
+## 12. Proof provenance and scope of the full-rank slab
+
+Wu v1 supplies the original signed two-mode normalization, deficit and coefficient. Theorems 10.1 and 11.1 are repo-derived results in ordinary mathematics. The approved slab proof has SHA-256 a9ed2dc5bafe98ff9d226cfcef3665340d752e309b87bf529d30aec5c22251cc. The independent Codex review via sshx, attempt 1 on 2026-11-28, returned approve, reproduced the integer minima across all 882204 accepted boxes, and checked the analytic margin and strict entropy gain. [Wu v1][wu] · [Approved proof][rank-three-slab-proof] · [Review result][rank-three-slab-review]
+
+The scope is Wu v1 (3.54)–(3.55) for finite physical two-mode complex CAR at exponent three, on the stated singular face and full-rank slab at the actual cap. The Lean coverage is as recorded in §§5 and 9 for the physical correspondence and conditional perturbation. The quantitative singular margins and slab conclusion have the ordinary proof and independent exact replay recorded here. The full two-temperature positive cone and the general signed-spin conjecture remain open in this treatment.
+
+[rank-three-slab-proof]: wu-tracial-rank-three-full-rank-slab.txt
+[rank-three-slab-review]: consensus-rnd/sshx/wu-rank-three-slab-audit-01a1da1d-20261128/attempt-1/result.json
+

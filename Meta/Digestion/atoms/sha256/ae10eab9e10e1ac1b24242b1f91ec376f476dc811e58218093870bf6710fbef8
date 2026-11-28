@@ -1,0 +1,34 @@
+**Proposition 2.2 (directed spectral energy).** In an arbitrary complex orthonormal eigenframe $(v_i)$ of $M$ with eigenvalues $(\lambda_i)$, define
+
+$$
+w_{ik}^j=|\langle v_i,J_j v_k\rangle|^2,\qquad
+C_t(x,y)=\frac{9}{4(1+t^3)}(tx-y)^2(tx+y).
+$$
+
+Here $i$ is the target and $k$ the source. The energy of mode $j$ is $E_{t_j}^j=\sum_{i,k}C_{t_j}(\lambda_i,\lambda_k)w_{ik}^j$, with $\sum_{i,k}w_{ik}^j=\operatorname{Tr}(J_j^\dagger J_j)=2$. At fixed $M$ and frame the cold energy is independent of $r$.
+
+**Proof.** In Wu’s Wick order, cold then spectator, the normalized creators are $I\otimes e^\dagger$ and $e^\dagger\otimes Z$. The last-mode semigroup acts on the spectator with jump $J_s$. For the preceding mode, conjugating the untwisted cold jump by $W=\operatorname{diag}(I,Z)$ gives $J_c$. This realizes Wu’s two local generators in the same matrix algebra.
+
+For the jump $J=J_j$ at ratio $t=t_j$, let $N=J^\dagger J$ and $P=JJ^\dagger$. Both occupancy projections commute with $S$. Since the unchanged mode cancels in the Gibbs eigenvalue ratio,
+
+$$
+D_r J D_r^{-1}=t^{-3}J,\qquad
+SJS^{-1}=t^{-1/2}J,\qquad SJ^\dagger S^{-1}=t^{1/2}J^\dagger .
+$$
+
+Consequently
+
+$$
+S\mathcal L_j(S^{-1}MS^{-1})S
+=a_t\{N,M\}+b_t\{P,M\}-2a_t tJ^\dagger MJ-2b_t t^{-1}JMJ^\dagger.
+$$
+
+Taking $\frac98\operatorname{Tr}$ against $M^2$ gives the coefficient of each directed weight at $x=\lambda_i$ and $y=\lambda_k$,
+
+$$
+\frac94\bigl(b_t x^3+a_t y^3-a_t txy^2-b_t t^{-1}x^2y\bigr)
+=\frac{9}{4(1+t^3)}\bigl(t^3x^3+y^3-t^2x^2y-txy^2\bigr)=C_t(x,y).
+$$
+
+Both gains occur in this coefficient. The unchanged mode also cancels from this transported operator identity. [Independent operator derivation][review]
+

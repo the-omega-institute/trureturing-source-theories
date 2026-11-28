@@ -1,0 +1,280 @@
+## 8. Exact dyadic replay for the singular face
+
+The certificate works in $(s,u,v)=(R^{-1/2},\sqrt{x},\sqrt{y})$, where the replay variable $s$ denotes the inverse square root of the ratio. On each closed box with $1/16\le s\le1$ and $0\le v\le u\le1$, it uses (7.4), (7.6), or the classical comparison
+
+$$
+\Delta\ge (c-4U/27-V)T+G_0-\alpha f.
+\tag{8.1}
+$$
+
+The last comparison uses the Hölder estimates in §7 and is applied only on boxes with $R\ge4$. There $d\le V$ by (7.2) and $R^2-3R-1\ge0$, so $q\ge U$.
+
+All real inequalities are enclosed by outward rounding on the integer grid of scale $2^{62}$. Each partial derivative of $f$ in $a^2$ or $b^2$ is $\log(2p/T)\le0$ on $[0,1]^2$, where $p$ is the corresponding variable. Hence the two lower endpoints give its upper enclosure. The coefficient $\alpha$ increases with the replay variable $s$ by §7, with exact value $1/2$ at $s=1$. For other endpoints use $\beta=-6\log s>0$. Logarithms use binary scaling to $[1,2]$ and the series with parameter $z=(x-1)/(x+1)\in[0,1/3]$. After 22 terms the nonnegative tail is bounded by $2(1/3)^{45}/[45(1-1/9)]<2^{-69}$, so one upper rounding unit at scale $2^{62}$ suffices. At zero the entropy factors use the continuous extension of $p\log p$.
+
+For a tighter evaluation of (7.4), set $\mathrm{Ent}_{\rm tr}=f+T\log2$ and $B_{\rm tr}=T-S^2/4-\mathrm{Ent}_{\rm tr}/2$. The right-hand side of (7.4) equals
+
+$$
+\begin{aligned}
+B_{\rm tr}
+&+\frac{2-K_2}{4}[T+G_0+b(1+a)]-\frac{q_2^2}{4K_2}[T+b(1+a)]\\
+&+\min(0,1-K_2/4-W)\frac{(1+g)^2}{4}
++(1/2-\alpha)\mathrm{Ent}_{\rm tr}-\alpha T\log\frac{1+s^6}{2s^3}.
+\end{aligned}
+$$
+
+This follows from $c_2+q_2/2=1-\eta/2-\alpha\log(1+R^{-3})$ and (7.3). The replay encloses $B_{\rm tr}$ by the centered mean-value bound in $(a,b)$. Its derivative in $a$ is $2a-S/2-2a\log a-a\log(4/T)$, continuous at $a=0$. Interchanging $a,b$ gives the other derivative. The replay uses algebraically equivalent expressions in $s$ for $q_2$, $2-K_2$ and $K-q$ to enclose these differences.
+
+For (7.6), write $w=t-v_l$ using (7.5). After substitution the coefficients of $v_l^2,w^2,v_lw,v_l,w$ are bounded below independently, since their monomials are nonnegative on the closed unit square. When the lower endpoint of $\kappa$ is positive, either upper bound for $B_0$ is valid, and their minimum can be used. Otherwise the bound $B_0\le B$ applies, with the lower endpoint used for $\min(0,\kappa)$. The minimum of the resulting lower polynomial is found on the four edges and at any interior stationary point with positive definite Hessian. A negative Hessian direction precludes an interior minimum. With a singular positive semidefinite Hessian, the value at an interior minimum also occurs at an edge along a null direction. Quotients in the returned lower values of the polynomial minimum are rounded down.
+
+The four closed temperature bands meet at their endpoints. Clipping by $u_0\gets\max(u_0,v_0)$ and $v_1\gets\min(v_1,u_1)$ preserves every point with $v\le u$. The certificate discards only if $v_0>u_1$, and each pair of closed children covers the parent. This includes $v=0$, $u=0$, $v=u$, $u=1$, the band endpoints and every tie. The band at $R=256$ overlaps the analytic proof at that endpoint.
+
+| Replay band in $s$ | Range of $R$ | Accepted boxes | Discarded boxes | Maximum depth |
+| --- | --- | ---: | ---: | ---: |
+| $[1/2,1]$ | $[1,4]$ | 545458 | 0 | 28 |
+| $[1/4,1/2]$ | $[4,16]$ | 333237 | 0 | 29 |
+| $[1/8,1/4]$ | $[16,64]$ | 1989 | 0 | 24 |
+| $[1/16,1/8]$ | $[64,256]$ | 1520 | 0 | 28 |
+
+The independent review replayed all four bands under Python 3 with zero exit status and verified a strictly positive lower bound on all 882204 accepted boxes. SHA-256 of the code inside the fence, including its final newline, is `d5520d795bc18a1e06c31b07a08265890e8fce8a72114aca142236ed5449d839`. Run the complete block under Python 3. Optional arguments `1` through `4` select the bands in table order. [Independent replay][rank-three-review]
+
+~~~python
+from functools import lru_cache
+from sys import argv
+
+SCALE = 1 << 62
+
+def ceildiv(a, b):
+    return -((-a) // b)
+
+class Interval:
+    __slots__ = ('lo', 'hi')
+
+    def __init__(self, lo, hi):
+        self.lo, self.hi = lo, hi
+
+    def __add__(self, other):
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __mul__(self, other):
+        products = (self.lo * other.lo, self.lo * other.hi,
+                    self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(products) // SCALE, ceildiv(max(products), SCALE))
+
+    def __truediv__(self, other):
+        assert other.lo > 0
+        return self * Interval(SCALE * SCALE // other.hi,
+                               ceildiv(SCALE * SCALE, other.lo))
+
+    def sq(self):
+        lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
+        return Interval(lo // SCALE, ceildiv(max(self.lo**2, self.hi**2), SCALE))
+
+    def cube(self):
+        return self.sq() * self
+
+def point(x):
+    return Interval(x, x)
+
+def rational(n, d=1):
+    return Interval(n * SCALE // d, ceildiv(n * SCALE, d))
+
+ZERO, ONE, TWO, THREE, FOUR = (rational(i) for i in range(5))
+HALF, QUARTER, NINE_FOURTHS = rational(1, 2), rational(1, 4), rational(9, 4)
+
+def small_log(x):
+    # 1 <= x <= 2. Sum 22 terms; the omitted tail is < 2^-69.
+    z = (x - ONE) / (x + ONE)
+    zz = z.sq()
+    power = z
+    value = ZERO
+    for i in range(22):
+        value = value + power * rational(1, 2 * i + 1)
+        power = power * zz
+    value = TWO * value
+    return Interval(value.lo, value.hi + 1)
+
+LOG_TWO = small_log(TWO)
+
+@lru_cache(maxsize=32768)
+def log_endpoint(n):
+    assert n > 0
+    exponent = n.bit_length() - SCALE.bit_length()
+    if exponent < 0:
+        reduced = point(n << (-exponent))
+    else:
+        reduced = Interval(n >> exponent, ceildiv(n, 1 << exponent))
+    return small_log(reduced) + rational(exponent) * LOG_TWO
+
+def log_interval(x):
+    return Interval(log_endpoint(x.lo).lo, log_endpoint(x.hi).hi)
+
+def xlogx(x):
+    if x.hi == 0:
+        return ZERO
+    # In this program the interval is the square of one endpoint value.
+    # With outward rounding it can touch zero for a small positive endpoint.
+    if x.lo == 0:
+        assert x.hi <= 1
+        return Interval(-64, 0)
+    return x * log_interval(x)
+
+@lru_cache(maxsize=32768)
+def entropy_range_endpoint(a, b):
+    a2, b2 = point(a).sq(), point(b).sq()
+    mass = ONE + a2 + b2
+    return xlogx(a2) + xlogx(b2) - mass * log_interval(HALF * mass)
+
+@lru_cache(maxsize=32768)
+def alpha_endpoint(s):
+    if s == SCALE:
+        return HALF
+    root = point(s)
+    v = root.sq()
+    eta = NINE_FOURTHS * (ONE - v.sq()) / (ONE + v + v.sq())
+    return eta / (rational(-6) * log_endpoint(s))
+
+def edge_minimum(a, b, c):
+    value = min(c, a + b + c)
+    if a > 0 and -2*a < b < 0:
+        value = min(value, c - ceildiv(b*b, 4*a))
+    return value
+
+def square_minimum(a, d, b, c, e):
+    # a*v^2 + d*w^2 + b*v*w + c*v + e*w on [0,1]^2.
+    result = min(edge_minimum(a, c, 0), edge_minimum(a, b+c, d+e),
+                 edge_minimum(d, e, 0), edge_minimum(d, b+e, a+c))
+    determinant = 4*a*d - b*b
+    if a > 0 and determinant > 0:
+        v = b*e - 2*d*c
+        w = b*c - 2*a*e
+        if 0 <= v <= determinant and 0 <= w <= determinant:
+            result = min(result, (c*v + e*w) // (2*determinant))
+    return result
+
+def xlogx_range(x):
+    if x.lo > 0:
+        return x * log_interval(x)
+    if x.hi <= SCALE // 3:
+        return Interval(xlogx(point(x.hi)).lo, 0)
+    return Interval(-SCALE // 2, 0)
+
+def variance_gap(a, b, mass):
+    # A centered mean-value enclosure for the tracial spectral gap.
+    amid, bmid = point((a.lo+a.hi)//2), point((b.lo+b.hi)//2)
+    midway_mass = ONE + amid.sq() + bmid.sq()
+    sum_roots = ONE + a + b
+    midpoint = (midway_mass - QUARTER * (ONE+amid+bmid).sq()
+                - HALF*(entropy_range_endpoint(amid.lo, bmid.lo)+midway_mass*LOG_TWO))
+    reference = log_interval(FOUR/mass)
+    def derivative(root):
+        return TWO*root - HALF*sum_roots - TWO*xlogx_range(root) - root*reference
+    return midpoint + derivative(a)*(a-amid) + derivative(b)*(b-bmid)
+
+def lower(bounds):
+    s, u, v = (Interval(*pair) for pair in bounds)
+    x, y = u.sq(), v.sq()
+    a, b = u.cube(), v.cube()
+    a2, b2 = a.sq(), b.sq()
+    mass = ONE + a2 + b2
+    g_min = HALF * ((ONE - a).sq() + b2)
+    s2 = s.sq()
+    s4, s6 = s2.sq(), s2.cube()
+    denom = ONE + s6
+    gibbs = s6 / denom
+    alpha = Interval(alpha_endpoint(s.lo).lo, min(HALF.hi,alpha_endpoint(s.hi).hi))
+    field = -(alpha * log_interval(denom))
+    entropy = -(alpha * point(entropy_range_endpoint(a.lo, b.lo).hi))
+
+    # Square-root cold bound.
+    result = -100 * SCALE
+    if s.hi >= SCALE // 3:
+        roots = s.cube()
+        k = FOUR * roots / denom
+        two_minus_k = TWO*(ONE-roots).sq()/denom
+        q = (ONE-s2)*(TWO*(ONE+s2+s4)/denom - NINE_FOURTHS*(ONE+s2)/(ONE+s2+s4))
+        q_penalty = q.sq()/(FOUR*k)
+        slope = HALF*two_minus_k - q_penalty
+        d_min = b*(ONE+a)
+        extra = point(min(0, slope.lo)) * QUARTER * (ONE+a-b).sq()
+        tracial_entropy_low = point(max(0, (entropy_range_endpoint(a.hi,b.hi)
+                                             + mass*LOG_TWO).lo))
+        reference_extra = log_interval(ONE + (ONE-roots).sq()/(TWO*roots))
+        result = (variance_gap(a,b,mass) + QUARTER*two_minus_k*(mass+g_min+d_min)
+                  - q_penalty*(mass+d_min) + extra + (HALF-alpha)*tracial_entropy_low
+                  - alpha*mass*reference_extra).lo
+        if result > 0:
+            return result
+
+    # Cubic cold bound using the same high spectral projection as g_min.
+    U = NINE_FOURTHS * s2 / denom
+    V = NINE_FOURTHS * s4 / denom
+    k = U + V
+    c = NINE_FOURTHS*gibbs+field
+    if s.hi <= SCALE // 2:
+        classical = ((c-rational(4,27)*U-V)*mass + g_min + entropy).lo
+        result = max(result,classical)
+        if result > 0:
+            return result
+    diff = k * TWO * (TWO+s2) * s4 / ((ONE+s2)*(ONE+s2+s4))
+    low_loss = y*(ONE-y)*(U*y + V*(ONE+y)) + diff*b2
+    reverse = y*(U+V*y)
+    extra_linear = x*(ONE-x)*(U*x + V*(ONE+x))
+    gap = Interval(max(0, a.lo-b.hi), max(0, a.hi-b.lo))
+    L = HALF*k*a2
+    kap = min((gap*(ONE+gap) - TWO*L).lo, (gap-L).lo)
+    if kap > 0:
+        extra_linear = point(min(extra_linear.hi, (extra_linear.sq()/point(kap)).hi))
+    linear = diff + extra_linear
+    E = k*b2
+    angular = square_minimum((L+E-reverse).lo, L.lo, (TWO*L-reverse).lo,
+                             (low_loss-E-linear).lo, (-linear).lo)
+    cubic = (c*mass - low_loss + g_min
+             + entropy).lo + min(0, kap) + angular
+    return max(result, cubic)
+
+def certify(lo, hi, maximum_boxes=1500000):
+    stack = [(((lo, hi), (0, SCALE), (0, SCALE)), 0)]
+    accepted = discarded = seen = deepest = 0
+    while stack:
+        box, depth = stack.pop()
+        (s0,s1), (u0,u1), (v0,v1) = box
+        if v0 > u1:
+            discarded += 1
+            continue
+        u0, v1 = max(u0,v0), min(v1,u1)
+        box = ((s0,s1),(u0,u1),(v0,v1))
+        seen += 1
+        if seen > maximum_boxes or depth > 84:
+            raise RuntimeError((box, depth, accepted, discarded))
+        if lower(box) > 0:
+            accepted += 1
+            deepest = max(deepest,depth)
+            continue
+        sm = (s0+s1)//2
+        um = (u0+u1)//2
+        vm = (v0+v1)//2
+        # Scores select the subdivision axis only. They are not used in bounds.
+        scores = ((s1-s0)*SCALE//sm,
+                  (u1-u0)*SCALE//max(SCALE-um, sm**3//SCALE**2),
+                  (v1-v0)*SCALE//max(vm,sm))
+        axis = max(range(3), key=scores.__getitem__)
+        left, right = box[axis]
+        mid = (left+right)//2
+        assert left < mid < right
+        for sub in ((mid,right),(left,mid)):
+            stack.append((box[:axis]+(sub,)+box[axis+1:], depth+1))
+    return accepted, discarded, deepest
+
+if __name__ == '__main__':
+    bands = tuple(int(i) for i in argv[1:]) if len(argv)>1 else (1,2,3,4)
+    for j in bands:
+        assert 1 <= j <= 4
+        print(j, certify(SCALE >> j, SCALE >> (j-1)), flush=True)
+~~~
+

@@ -1,0 +1,40 @@
+**Theorem 11.1 (strict original deficit with one small root).** Let $1\le r\le R<\infty$ be the two physical cubic-root ratios. At $s=3$ and actual cap $\beta=3\log R$, let $X$ be positive definite and let $M=D_r^{1/6}XD_r^{1/6}$ have spectrum $h(u,y,x,1)$ with $h>0$ and $0<u\le y\le x\le1$ in any complex orthonormal frame. Suppose
+
+$$
+0<u\le\mu(R)/36,\qquad
+1\le r\le\min\{R,\exp(\mu(R)/104)\}.
+\tag{11.1}
+$$
+
+Then $\Delta_r(M)>h^3\mu(R)/2$ and $\Delta_r(M)/T>\mu(R)/8$. The same conclusion holds under the joint conditions
+
+$$
+u^3\le\frac1{2(1+R^3)},\qquad
+9u+26\log r\le\mu(R)/2,\qquad 1\le r\le R .
+\tag{11.2}
+$$
+
+The other three roots are arbitrary subject to ordering, including repeated roots. For $R>1$ the slab includes $r>1$. At $R=1$ the cap forces $r=1$ and the coefficient is $\alpha(1)=1/2$. The fermionic swap conjugates both physical jumps and exchanges the Gibbs factors. [Slab proof][rank-three-slab-proof] · [Independent review][rank-three-slab-review]
+
+**Proof (raising the designated zero root).** At $h=1$, form $M_0$ by replacing $u$ by zero in the same frame, with the other eigenvalues and eigenvectors fixed. Compare $M$ and $M_0$ first at $r=1$, using the physical weights of Proposition 2.2. In each directed cell, the pure cubics increase. Any changed mixed monomial starts at zero and ends at most $u$ because every root is in $[0,1]$. At ratio $t\in\{1,R\}$ the loss is at most $(9/4)u(t^2+t)/(1+t^3)\le (9/4)u$, since $1+t^3-t^2-t=(t-1)^2(t+1)$. Each jump has total squared weight two, so the two energies lose at most $9u$.
+
+Write $p=u^3$, $T_0=1+x^3+y^3\ge1$, $g(z)=z\log z$ with $g(0)=0$, and $\ell=\langle v_u,(\log D_1)v_u\rangle$ for the designated lifted eigenline. The entropy increment is exactly
+
+$$
+H_{D_1}(M)-H_{D_1}(M_0)
+=p\log p-p\ell-\bigl[g(T_0+p)-g(T_0)\bigr].
+\tag{11.3}
+$$
+
+For $p>0$ this is nonpositive exactly when $\ell\ge \log p-[g(T_0+p)-g(T_0)]/p$, and it is negative exactly when that comparison is strict. At $p=0$ the increment vanishes. The smallest eigenvalue of $D_1$ is $d_*=[2(1+R^3)]^{-1}$, so $\ell\ge\log d_*$. Since $g'(z)=1+\log z\ge1$ on $[T_0,T_0+p]$, the entropy increment is at most $p\log(p/d_*)-p$. Thus the uniform hypothesis $0<p\le d_*$ gives an increment at most $-p$, including at $p=d_*$. Theorem 10.1 now gives $\Delta_1(M)\ge\mu(R)-9u+\alpha(R)u^3$.
+
+**Proof (temperature transfer).** Vary the spectator ratio from $1$ to $r$ at fixed $M$ in the same physical frame. At intermediate ratio $t$ the input is $X_t=D_t^{-1/6}MD_t^{-1/6}$, with $D_t=d_t\otimes d_R$. The cold energy is independent of $t$ by Proposition 2.2. The cap stays $3\log R$ along this path, so $\alpha(R)$ is constant. By the cell derivative estimate in the proof of Theorem 4.1, the spectator energy changes by at most $(135/8)\log r$. The operator norm of the derivative of $\log d_t$ in $\log t$ is at most $3$, so the reference term changes by at most $3T\log r$. Using $T\le4$ at $h=1$ and $\alpha\le3/4$ gives a total loss of at most $(207/8)\log r\le26\log r$. Therefore, in the original units, whenever $u^3\le d_*$,
+
+$$
+\frac{\Delta_r(M)}{h^3}\ge
+\mu(R)-9u-26\log r+\alpha(R)u^3 .
+\tag{11.4}
+$$
+
+In (11.1), if a finite-band margin is selected then $\mu(R)\le1/16$ and $R\le256$. Hence $(\mu(R)/36)^3\le 1/576^3\le [2(1+256^3)]^{-1}\le d_*$. If the analytic margin is selected, $(\mu(R)/36)^3=(54R^3)^{-3}\le d_*$, using $54^3(R^3)^3\ge2(1+R^3)$ for $R\ge1$. The two losses in (11.1) are each at most $\mu(R)/4$. Condition (11.2) directly gives the needed Gibbs bound and total loss. Since $\alpha(R)u^3>0$, (11.4) gives the strict inequalities in both cases. Cubic homogeneity follows from cancellation of the scaling logarithms in the spectral and mass terms, and $T\le4h^3$ yields the trace-normalized conclusion. Faithfulness of $D_r$ identifies the embedded full-rank matrices with positive definite $X$. The directed cells and the entropy are continuous in a fixed frame at a vanishing root, including boundary spectra with ties. [Same-frame perturbation proof][perturb] · [Entropy and temperature audit][rank-three-slab-review]
+

@@ -1,0 +1,26 @@
+## 13. Projective bounds in the faithful interior with a tracial spectator
+
+Use Definition 2.1 and Proposition 2.2 with $r=1$, so $D=D_1=(I/2)\otimes d_R$, $1<R<\infty$ and the actual cap is $\beta=3\log R$. In occupation order $00,01,10,11$ the jumps are $J_c=Z\otimes e$ and $J_s=e\otimes I$. The mode at ratio $t$ has generator $2a_tK_J+2b_tK_{J^\dagger}$, with $K_J(X)=\{J^\dagger J,X\}/2-J^\dagger XJ$. The positive generator satisfies $\mathcal L(I)=0$ and $\operatorname{Tr}(D\mathcal L(X))=0$. Write $G=D^{1/6}$, $B=G^2$, $M=GXG$, $T=\operatorname{Tr}M^3=\|X\|_{3,D}^3$ and $\Delta(X)=\Delta_1(M)$. All traces are ordinary. The original operator deficit is
+
+$$
+\Delta(X)=\frac98\operatorname{Tr}\bigl(M^2G\mathcal L(X)G\bigr)
+-\alpha(R)\bigl[\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D)\bigr].
+\tag{13.1}
+$$
+
+Here $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]=1/[4g(3\log t)]$ for $t>1$, with $\alpha(1)=1/2$, where
+
+$$
+g(v)=\frac{v}{18}\bigl[\coth(v/3)+\coth(v/6)\bigr],\qquad g(0)=1/2 .
+$$
+
+Since $z\coth z$ is strictly increasing for $z>0$, $\alpha$ is strictly decreasing on $[1,\infty)$. Use $0\log0=0$ at singular inputs. For $X\ne0$ write $\rho=M^3/T$ and $\delta(\rho)=\Delta(X)/T$. Every faithful four-dimensional density arises from a positive definite $X$. The normalized entropy is $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}[\rho(\log\rho-\log D)]$. For the roots $x_i$ of $\rho^{1/3}$ in a complex orthonormal eigenframe $(v_i)$, the normalized mode energy is
+
+$$
+E_t(J,\rho)=\sum_{i,k}\gamma_t(tx_i-x_k)^2(tx_i+x_k)
+               |\langle v_i,Jv_k\rangle|^2,\qquad \gamma_t=\frac{9}{4(1+t^3)} .
+\tag{13.2}
+$$
+
+The index $i$ is the target and $k$ the source. The physical sign in $J_c$ is retained. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ exchanges the two jumps and their Gibbs factors, so the results apply to either placement of the tracial spectator. [Wu v1, (3.54)–(3.55)][faithful-interior-wu] · [Approved faithful-interior proof][faithful-interior-proof] · [Independent review][faithful-interior-review]
+

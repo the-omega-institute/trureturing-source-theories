@@ -1,0 +1,33 @@
+## 22. Remaining quantifiers, proof credit and verification
+
+For the original physical cubic problem with one tracial spectator, the tracial endpoint $R=1$ is covered in §16. Theorem 21.1 covers every input at sufficiently large finite $R$, and Proposition 21.2 supplies $\log R\ge10^{38}$ as a sufficient bound. In the remaining range $1<R<\exp(10^{38})$, the following intervals describe what the two full-frame spectral cutoffs alone leave for a possible negative deficit or nonscalar faithful zero.
+
+| Ratio | Necessary range for the smallest normalized embedded root |
+| --- | --- |
+| $1<R<4$ | $0<u<1/R$ |
+| $4\le R<8$ | $1/(4R)<u<1/R$ |
+| $8\le R<\exp(10^{38})$ | $1/(2R)<u<1/R$ |
+
+Within those intervals the question is over every positive definite complex $X$ in the original two-mode representation at the actual cap, after excluding the other proved regions. These include the slabs of §§4 and 11, the projective sector $\mathcal P(\rho)\ge0$ and enlargement $\kappa(M)\le R+\eta_R$ from §13, the parity-odd rays of §14, the remaining symmetry sectors in §16, and the radius of Theorem 20.1 where $R\ge32$. Theorem 10.1 already treats the nonzero singular face at each finite $R>1$. The strict cutoff theorem and the whole-family conclusion apply to the physical deficit, so these statements leave the pair-surrogate counterexample of §17 as stated.
+
+Wu v1, Remark 3.15, asks for (3.54) with the coefficient (3.55) at every common finite cap $\beta$, for every finite signed-spin system, every number of modes and choice of commutation signs, every set of thermal parameters $1\le\mu_j^4\le e^\beta$, every real $1<s<\infty$, and every positive invertible observable in the corresponding algebra. In particular the unrestricted faithful inequality and equality analysis for two nontracial modes are outside this cold theorem, as are unrestricted higher-mode or other-sign systems and the sharp profile at general $s$. The original conclusion in Conjecture 3.14 concerns the symmetric $L_p\to L_r$ norm of the $q$-Araki–Woods Ornstein–Uhlenbeck semigroup $\Phi_t$ for $\|A\|<\infty$ and every $1<p\le r<\infty$. With $\beta=\log\|A\|$, $s'=s/(s-1)$ and $B_s(\beta)=\sinh(\beta/(2s'))/\sinh(\beta/(2s))$, $B_s(0)=s-1$, it asks for
+
+$$
+\|\Phi_t\|_{p\to r}\le1\quad\Longleftrightarrow\quad
+e^{-2t}\le B_p(\beta)/B_r(\beta).
+$$
+
+The nontracial same-side ranges $1<p<r<2$ and $2<p<r<\infty$ are the outstanding ranges of the published v1 conjecture. Its tracial and crossing-two results are already given in v1, and $p=r$ is the equal-exponent case. The cubic theorem here supplies only the specified finite-system slice of the finite-sign premise. [Wu v1, Conjecture 3.14 and Remark 3.15][wu]
+
+Wu v1 is the literature-attested source for the physical generator and entropy, the coefficient and the sharp one-mode inequality. The results of §§18–21 are repository-derived ordinary finite-dimensional mathematics and exact integer arithmetic. Existing Lean declarations supply the physical bridge and the one-mode nonnegativity described in §16. The new row budgets, localization, analytic contour estimates and two-mode conclusions have the ordinary proofs recorded here.
+
+The Codex draft follows the repository's `theory-volume-template` and synthesizes the retained Codex proof artifacts. Two completed, independent Codex review attempts via SSHX approved successive proof stages. The full-frame audit, `consensus-rnd/sshx/6b0aed3a7c795dd11bb8623c/attempt-1/result.json`, checked the occupation budget and localization, the outward arithmetic and the strict thresholds. Its logarithm sign clarification at the compact-tail boundary is used in (18.9). Its exact compact-tail replay and the independent full replay for this append agree with the table in §18. The uniform audit, `consensus-rnd/sshx/6b0aef2b2e34168dcac7de6d/attempt-1/result.json`, checked the transverse coefficient, weighted cycles, both contours and the segment estimate. It also recorded a 100-digit direct source evaluation at $R=32,257,10^9$, exact complex-rational Schur and cold overlap checks at $t=1/64$, and enumeration of 458,744 pairs of marked factors for cycle lengths 3–12. The draft applies that review's two corrections in (19.3) and the proof of Theorem 21.1, retaining (18.5) and invoking the faithful equality result of Theorem 13.1. The explicit estimate in Proposition 21.2 was checked separately by symbolic bounds and exact rational checks of the numerical budgets.
+
+The retained research inputs are identified by their SHA-256 digests.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `wu-faithful-sequential-next.txt` | `de859a29708b9c763546e1e6940547862a1f4be132f59160b6056631236b6a4f` |
+| `wu-cold-physical-gibbs-localization.txt` | `ba5cfa08015612b40c3f1123dd84eb44428c30cf375fdf6265dc5ef52ea1e49d` |
+| `wu-uniform-gibbs-neighborhood.txt` | `42f19d6bf5cc60b071e5de472002cd98871a5f9f157d93ff7358f3a85cd18377` |
+| `wu-effective-cold-cutoff.txt` | `c19de28e05006cffd74d358ed4fd783052a7b6b5d4c4b6fd26e13a0dd6e2c1aa` |

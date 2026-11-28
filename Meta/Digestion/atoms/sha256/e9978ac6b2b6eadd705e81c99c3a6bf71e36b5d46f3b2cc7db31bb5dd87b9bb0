@@ -1,0 +1,50 @@
+**Proposition 17.2 (sequential pinching identity).** For a single Hermitian unitary $W$ and density $\sigma$ put $A=P_W\sigma$, $K=\sigma-A$ and
+
+$$
+\Phi_{A,K}(t)=\operatorname{Tr}(K-tA)_+ + \operatorname{Tr}(-K-tA)_+,\qquad 0\le t\le1,
+$$
+
+where $L_+$ is the positive part of a Hermitian matrix $L$. Set $(A_1,K_1)=(P_U\rho,\rho-P_U\rho)$, $(A_2,K_2)=(F,P_U\rho-F)$ and $\Phi=\Phi_{A_1,K_1}+\Phi_{A_2,K_2}$. Then
+
+$$
+H_s=\int_0^1\frac{\Phi(t)}{1-t^2}\,dt .
+\tag{17.3}
+$$
+
+The reversed pinching order gives the same entropy.
+
+**Proof.** First let $\sigma$ be faithful. With $h(v)=\operatorname{Tr}[(A+vK)\log(A+vK)]$, one has $D_{\rm rel}(\sigma\Vert A)=h(1)-h(0)$ and $S_W(\sigma)=4h'(1)$ as in §13. In the resolvent formula for $h''(v)$, $C_z=(A+zI)^{-1/2}K(A+zI)^{-1/2}$ is conjugate to $-C_z$ by $W$ and has spectrum in $[-1,1]$ since $A\pm K\ge0$. Expanding $(I+vC_z)^{-2}$ for $0\le v<1$ and integrating twice gives
+
+$$
+h(v)-h(0)=\sum_{n\ge1}\frac{v^{2n}}{2n}J_{2n},
+\qquad J_{2n}=\int_0^\infty\operatorname{Tr}C_z^{2n}\,dz .
+$$
+
+Indeed the odd powers of $C_z$ have zero trace and the even terms of $h''$ have coefficients $(2n-1)v^{2n-2}$. The series and its first derivative extend to $v=1$ by monotone convergence and continuity on the faithful segment. For $0<t<1$, congruence identifies the eigenvalue count of $\pm C_z$ above $t$ with the positive inertia of $\pm K-tA-tzI$. Integrating the two counts over $z\ge0$ yields $\Phi_{A,K}(t)/t$, since a positive eigenvalue $\lambda$ of $\pm K-tA$ contributes for $0\le z<\lambda/t$. The layer-cake formula therefore gives
+
+$$
+J_{2n}=2n\int_0^1t^{2n-2}\Phi_{A,K}(t)\,dt .
+$$
+
+Summing the two nonnegative series for $h(1)-h(0)$ and $h'(1)/2$ gives
+
+$$
+D_{\rm rel}(\sigma\Vert A)=\int_0^1\frac{\Phi_{A,K}(t)}{1-t^2}\,dt,\qquad
+\frac{S_W(\sigma)}8=\int_0^1\frac{\Phi_{A,K}(t)}{(1-t^2)^2}\,dt .
+\tag{17.4}
+$$
+
+The equality in (13.5) applies the first identity to $\rho$ with $U$ and then to $P_U\rho$ with $V$, since $P_VP_U\rho=F$. This proves (17.3) and also works in reverse order. The first identity of (17.4) and (17.3) extend to singular densities by faithful approximation. Since $\sigma\le2A$, the pinching entropy is still the difference of the continuous trace entropies of $\sigma$ and $A$, and the chord bound below supplies integral domination.
+
+For faithful $\rho$, the excess of the pair surrogate over the exact entropy has the decomposition
+
+$$
+S-H_s
+=\sum_{W=U,V}\int_0^1
+\frac{t^2\Phi_{P_W\rho,\,\rho-P_W\rho}(t)}{(1-t^2)^2}\,dt
++D_{\rm rel}(\rho\Vert P_V\rho)-D_{\rm rel}(P_U\rho\Vert F).
+\tag{17.5}
+$$
+
+This follows by summing the one-step differences from (17.4) on the original state and using (13.5). The final difference is nonnegative by data processing under $P_U$.
+
