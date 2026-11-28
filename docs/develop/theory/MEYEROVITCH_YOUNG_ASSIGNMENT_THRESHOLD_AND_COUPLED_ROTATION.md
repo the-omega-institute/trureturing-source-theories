@@ -1281,3 +1281,218 @@ remain open in Meyerovitch–Young Question 6.1.
 [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Exact two-state reduction for the original returns
+
+Assume Theorem 14.2 with $e\in K=\mathbb Q(\sqrt2)$ and a certified
+positive one-mark return. Use its cap $D$ and the family $\mathcal S$
+of Proposition 14.3. Each $s\in\mathcal S$ is a legal $P$-to-$P$
+word ending in its sole mark, with rewarded product $P_s$ and
+physical duration $\ell_s=|s|\le D$. Since the mark is $C\to P$
+with $C\ne P$, at least one edge precedes it, so $\ell_s\ge2$.
+The cap leaves the first-mark prefix and the final unmarked suffix
+unrestricted. We use the physical-rate identities of Proposition
+14.3, with zero initial score vector and both Bob endpoints free.
+
+**Proposition 15.1 (Compression and centered gain).** For the
+original mark with guard $q\in\{2,3\}^2$, let $U^q$ be its
+mean-zero guard score. The unperturbed matrix $M^q$ has guarded
+candidate rows
+
+$$
+ [U_i^q+M^q(i,j)]_{i,j}
+ =\begin{pmatrix}0&0&0\\0&0&\delta_{12}\\0&\delta_{21}&0\end{pmatrix},
+ \qquad \delta_{ij}=1+q_i-q_j.
+$$
+
+For input $A$ put $t_i=A_i-U_i^q$. The rewarded column-0 minimum
+is $m=e+\min_i t_i$. All candidates are at least $m$. A minimizing
+row 0 gives three outputs equal to $m$. A minimizing row 1 gives
+$A'_0=A'_1=m$ and $m\le A'_2\le m+\delta_{12}$, and a minimizing
+row 2 gives $A'_0=A'_2=m$ and $m\le A'_1\le m+\delta_{21}$.
+Thus every mark gives $A'_0=\min(A'_1,A'_2)$ and
+$-\delta_{12}\le y'\le\delta_{21}$ for $y'=A'_1-A'_2$. The
+equal guards give $[-1,1]$, while $(2,3)$ gives $[0,2]$ and
+$(3,2)$ gives $[-2,0]$. Hence $X=[-2,2]$ contains every marked
+output in the signed coordinate and is invariant under every
+actual return. With $h=(A_1+A_2)/2$, at every marked boundary
+the free-endpoint minimum satisfies $h-\min A=|y|/2\le1$.
+
+In each row of the rewarded mark, column 0 is the minimum of
+columns 1 and 2. This identity survives min-plus multiplication
+on the left, since taking the minimum over preceding rows
+commutes with taking the minimum over the two columns. Thus it
+holds for every $P_s$. Write $\mathcal E(u,v)=(\min(u,v),u,v)$
+and define the complete two-state matrix by
+$Q_s(i,j)=\min\{P_s(0,j),P_s(i,j)\}$ for $i,j\in\{1,2\}$.
+Substitution of $\mathcal E(u,v)$ in the original update gives
+$\min\{u+Q_s(1,j),v+Q_s(2,j)\}$ in column $j=1,2$. The row
+identity recovers column 0, so
+
+$$
+ F_s^e(\mathcal E(u,v))=\mathcal E((u,v)\otimes Q_s).
+$$
+
+The identity composes in play order. For $w=s_1\cdots s_n$,
+put $Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n}$ and
+$\ell(w)=\sum_{j=1}^n\ell_{s_j}$. Since
+$0=\mathcal E(0,0)$ and $\min\mathcal E(u,v)=\min(u,v)$, the
+physical payoff $\min F_w^e(0)$ equals $\min((0,0)\otimes Q_w)$.
+The same holds for every power of $w$. The minimum-cycle-mean
+limit of Proposition 14.3 therefore identifies
+$\lambda_{\min}(P_w)=\lambda_{\min}(Q_w)$. For entries
+$a_w,b_w,c_w,d_w$ in row order, the two loops and the two-cycle give
+
+$$
+ V(e)=\sup_{w\in\mathcal S^+}
+       \frac{\lambda_{\min}(Q_w)}{\ell(w)},\qquad
+ \lambda_{\min}(Q_w)=\min\{a_w,d_w,(b_w+c_w)/2\}.
+$$
+
+For any complete two-state matrix $Q$ with entries $a,b,c,d$
+in row order, put $\alpha=c-a$, $\beta=d-b$,
+$I(Q)=[\min(\alpha,\beta),\max(\alpha,\beta)]$ and
+$\tau(Q)=\min(a+d,b+c)/2$. At every real $y$ the signed update
+$f_Q(y)$ and centered increment are
+
+$$
+ \begin{aligned}
+ f_Q(y)&=\min(y+a,c)-\min(y+b,d)
+ =\begin{cases}
+ \operatorname{clip}_{I(Q)}(y)+a-d & \alpha\ge\beta,\\
+ c-b-\operatorname{clip}_{I(Q)}(y) & \alpha\le\beta,
+ \end{cases}\\
+ h'-h&=\frac{\min(y+a,c)+\min(y+b,d)-y}{2}
+       =\tau(Q)-\tfrac12\operatorname{dist}(y,I(Q)).
+ \end{aligned}
+$$
+
+Here $\operatorname{clip}$ is projection onto the closed
+interval. The two minima switch at $\alpha$ and $\beta$.
+Between them the increment is $(a+d)/2$ when $\alpha\ge\beta$
+and $(b+c)/2$ when $\alpha\le\beta$, in each case $\tau(Q)$.
+Below and above the interval the slopes are $1/2$ and $-1/2$,
+respectively. The formulas agree when the thresholds coincide.
+Both endpoints, including a singleton interval, have zero
+distance penalty. $\square$
+
+**Theorem 15.2 (Ceiling, closed support and finite bounds).**
+Write $I_s=I(Q_s)$, $\tau_s=\tau(Q_s)$ and $f_s=f_{Q_s}$.
+Define the upper envelope and critical labels by
+
+$$
+ \Lambda=\max_{s\in\mathcal S}\frac{\tau_s}{\ell_s}\in K,\qquad
+ \mathcal S_*=\{s\in\mathcal S:\tau_s=\Lambda\ell_s\}.
+$$
+
+With $E_0=X$ and
+$E_{n+1}=\bigcup_{s\in\mathcal S_*}(X\cap I_s\cap f_s^{-1}(E_n))$,
+one has $V(e)=\Lambda$ exactly when $E_n\ne\varnothing$ for
+every $n$. For every integer $N\ge1$, set
+
+$$
+ U_N=\max_{w\in\mathcal S^N}
+ \frac{\tau(Q_w)-\tfrac12\operatorname{dist}(X,I(Q_w))}{\ell(w)}.
+$$
+
+Then $U_N$ is computable exactly in $K$ and
+$V(e)\le U_N\le\min\{\Lambda,V(e)+1/N\}$. Also
+$E_N=\varnothing$ exactly when $U_N<\Lambda$.
+
+**Proof.** The deficit in one step from $y$ is
+$\Lambda\ell_s-\tau_s+\operatorname{dist}(y,I_s)/2\ge0$.
+It vanishes exactly for critical $s$ with $y\in I_s$.
+The recursion therefore describes the starts of $n$ consecutive
+zero-deficit steps. The sets are nested by truncation. The
+restriction of $f_s$ to $I_s$ is an affine isometry with
+coefficients in $K$, so the recursion computes finite unions
+of closed $K$-endpoint intervals, including singletons.
+
+For each $w\in\mathcal S^N$ the normal form for the whole
+product gives its maximal centered gain on $X$ as the numerator
+of $U_N$. Interval distance and all the finite products and
+comparisons use ordered arithmetic in $K$. The maximum is
+attained. Summing the step deficits gives $U_N\le\Lambda$, with
+equality exactly when some length-$N$ word has zero total
+deficit from a point of $X$, equivalently $E_N\ne\varnothing$.
+The complete $N$-label blocks of a physical marked body together
+gain at most $U_N$ times their total physical duration. Each block
+starts in $X$, and the fewer than $N$ remaining labels have
+uniformly bounded gain and duration for fixed $N$. The physical
+scalar-rate identity gives $V(e)\le U_N$. In particular equality
+$V(e)=\Lambda$ forces nonempty support at every depth.
+
+Conversely, if every $E_n$ survives, nested compactness gives
+a common start $y_0$. Finite branching of the feasible label
+words at that start gives an infinite sequence with zero
+deficit at every step, by choosing at each stage an extension
+having arbitrarily long continuations. From the virtual score
+$\mathcal E(y_0/2,-y_0/2)$, the center gains exactly $\Lambda$
+times the physical duration. Replay the same legal
+labels after a fixed physical prefix ending at a mark. Every
+word map is sup-norm nonexpansive by monotonicity and common-shift
+equivariance. The difference between the physical and virtual
+centers is therefore bounded uniformly by the initial score
+distance. The free-endpoint payoff differs from the physical
+center by at most $1$, and the fixed prefix has vanishing effect
+on the normalized rate. This gives rate $\Lambda$ and hence
+$V(e)=\Lambda\in K$. If $V(e)<\Lambda$, some depth is empty
+and gives the exact strict-gap certificate $V(e)\le U_N<\Lambda$.
+
+To bound the approximation error, choose a maximizing word $w$
+and signed input $y\in X$ for $U_N$. Start virtually at
+$\mathcal E(y/2,-y/2)$, whose center is zero and sup norm is
+$|y|/2\le1$. The output center is $U_N\ell(w)$, and its
+free-endpoint minimum is at least $U_N\ell(w)-1$. Comparing
+with physical zero by nonexpansiveness yields
+$m=\min F_w^e(0)\ge U_N\ell(w)-2$. By monotonicity and common-shift
+equivariance, $\min F_{w^k}^e(0)\ge km$ for all $k\ge1$.
+The repetitions are legal at $P$, so $V(e)\ge m/\ell(w)$.
+Since $\ell(w)\ge2N$, this gives $U_N-V(e)\le1/N$. $\square$
+
+**Proposition 15.3 (Exact repeatability of a proposed word).**
+For each label let $g_s(y)=\varepsilon_s y+\kappa_s$ be the
+unclipped isometry in the formula for $f_s$. Either branch
+with its corresponding offset works on a singleton $I_s$.
+For $w=s_1\cdots s_n$, let $G_0=\mathrm{id}$,
+$G_j=g_{s_j}\circ\cdots\circ g_{s_1}$ and
+$G_n(y)=\varepsilon_w y+\kappa_w$. The one-copy zero-penalty
+starting set is the closed interval, possibly empty,
+
+$$
+ J_w=X\cap\bigcap_{j=1}^n G_{j-1}^{-1}(I_{s_j}).
+$$
+
+Indeed, each membership test keeps the actual signed update
+equal to the corresponding unclipped one. Exact repetition
+requires all period-boundary states to lie in $J_w$. If
+$\varepsilon_w=1$, boundedness forces $\kappa_w=0$ and any
+point of nonempty $J_w$ then works. If $\varepsilon_w=-1$,
+a start $y$ works exactly when $y$ and $\kappa_w-y$ both lie
+in $J_w$. Such a pair exists exactly when $\kappa_w/2\in J_w$,
+by convexity and the fixed point at that midpoint. These tests
+use exact arithmetic in $K$.
+
+A successful test gives a fixed point in $J_w$. Its virtual
+gain per copy is
+$\sum_{j=1}^n\tau_{s_j}$. Bounded comparison with physical zero
+and the cycle-mean limit identify this gain with
+$\lambda_{\min}(P_w)=\lambda_{\min}(Q_w)$. Thus critical labels
+and a successful test certify the exact periodic rate
+$\lambda_{\min}(P_w)/\ell(w)=\Lambda$. Conversely, if the
+physical period has rate $\Lambda$, its continuous signed
+return map sends $X$ into itself and has a fixed point by the
+intermediate value theorem. At that point the gain per copy
+equals $\lambda_{\min}(P_w)$ by the same comparison and limit.
+Its total deficit is zero, so all labels are critical and the
+fixed point passes the zero-penalty test. $\square$
+
+GPT Pro supplied the ordinary proof of the compression, normal
+form, support criterion and repeatability test. An independent
+audit verified the argument and established the $1/N$ bound
+using the original physical durations. The argument leaves
+open finite-time recognition of equality, the existence of a
+periodic optimizer in every attaining instance, and exact evaluation
+and field membership when $V(e)<\Lambda$.
+
+## 追加锚（本行以下为增补区）
