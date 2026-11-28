@@ -2122,3 +2122,398 @@ Question 6.1 remains open.
 [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Exact values for two-state returns conjugate to an irrational rotation
+
+Use the offline game of §2 with one Alice vertex and two Bob vertices.
+Each label $s$ in the finite family $\mathcal S$ has a complete
+$2\times2$ cost matrix $Q_s$ over $K=\mathbb Q(\sqrt2)$.
+Alice chooses the entire word before Bob minimizes
+over paths with both endpoints free. For a word $w=s_1\cdots s_n$, set
+
+$$
+ Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n},\qquad
+ W(w)=\min_j\bigl((0,0)\otimes Q_w\bigr)_j,\qquad
+ \ell(w)=\sum_{j=1}^n\ell_{s_j}.
+$$
+
+The literal loops have $\ell_s=1$. We also allow a finite family of
+composable physical returns to one Alice vertex, of positive integer
+durations $\ell_s$, for which the two-state product gives the true
+zero-start free-endpoint payoff $W(w)$ of every concatenation. For such
+a family, $V$ is the supremum of its physical period rates. When the
+original game already has the period-rate reduction of §§14–15, this
+supremum is the value of that game.
+
+Write $y=A_0-A_1$ for the signed score and $h=(A_0+A_1)/2$ for the center,
+as in §16. For $Q_s$ with entries $A,B,C,D'$ in row order, the two
+column minima relative to the incoming score $A_1$ are
+$\min(y+A,C)$ and $\min(y+B,D')$. Their switch points $C-A,D'-B$
+are the endpoints $l_s\le b_s$ of the guard $I_s$. On the guard their
+difference has the form $\varepsilon_s y+\kappa_s$, with
+$(\varepsilon_s,\kappa_s)=(1,A-D')$ when $C-A\ge D'-B$ and
+$(-1,C-B)$ when $C-A<D'-B$. Both formulas give the same clipped
+map for a singleton guard. Taking the difference and the mean as in
+Proposition 15.1 gives, with $p_s(y)=\operatorname{clip}_{I_s}(y)$,
+
+$$
+ f_s(y)=\varepsilon_s p_s(y)+\kappa_s,\qquad
+ r_s(y)=\tau_s-\tfrac12|y-p_s(y)|,\qquad
+ \tau_s=\tfrac12\min\{A+D',B+C\},\qquad h'=h+r_s(y).
+$$
+
+The label is uncut for $y\in I_s$, including the endpoints. Suppose every
+$f_s$ preserves $X=[0,W]$, where $W\in K$ is positive. Let $E\subset X$
+be a finite set over $K$ containing $0,W$ and every guard endpoint in
+$X$. On each open component $C_i$ of $X\setminus E$ exactly one label
+$s_i$ is uncut. Write $T=f_{s_i}$ on $C_i$, and let $w_i=|C_i|$.
+
+Suppose we are given a bijection $J$ from $X\setminus E$ to
+$(\mathbb R/W\mathbb Z)\setminus F$ for a finite set $F$, carrying each
+$C_i$ onto an open arc by a lift $J_i(y)=\eta_i y+\gamma_i$, with
+$\eta_i\in\{1,-1\}$ and $\gamma_i\in K$. For $a\in K$ with
+$a/W\notin\mathbb Q$, assume
+
+$$
+ J(Ty)=J(y)+a\bmod W
+ \qquad(y\in X\setminus E,\ Ty\in X\setminus E).
+$$
+
+These hypotheses on the guards, charts and conjugacy can be checked
+with ordered arithmetic in $K$. The arc endpoints come from the
+one-sided chart values at $E$. Test the conjugacy on each open interval
+obtained by cutting $C_i$ at the preimages of $E$ under $f_{s_i}$. In
+the chosen lifts the slopes must agree and the constant difference
+must be an integer multiple of $W$. Irrationality means the
+$\sqrt2$ coefficient of $a/W$ is nonzero.
+
+**Theorem 19.1 (Exact value for a certified rotation conjugacy).**
+Put $D=\sum_i w_i\ell_{s_i}$ and $v=\sum_i w_i\tau_{s_i}/D$. Then
+$V\ge v$ and $V\in K$. Equality holds exactly when a continuous Bellman
+potential of the form $H(y)=kJ_i(y)+\beta_i$ on each $C_i$, with
+$|k|\le 1/2$, satisfies
+
+$$
+ r_s(y)+H(f_s(y))\le v\ell_s+H(y)
+ \qquad(s\in\mathcal S,\ y\in X).
+$$
+
+At equality every $1/2$-Lipschitz potential satisfying these
+inequalities has this form. A finite linear feasibility test decides equality. If
+$V>v$, a finite search computes the exact value and returns an
+attaining physical period.
+
+**Proof.** Let $f_w$ be the composed signed map and $R_w(y)$ the
+total center gain from signed state $y$. Starting at $(y/2,-y/2)$ gives
+terminal minimum $R_w(y)-|f_w(y)|/2$. Min-plus maps preserve coordinatewise
+order and commute with common score shifts. Thus their compositions are
+nonexpansive in the sup norm, and
+
+$$
+ \bigl|R_w(y)-W(w)\bigr|\le |y|/2+|f_w(y)|/2\le W .
+$$
+
+The comparison uses the same preselected Alice word at both starts.
+For $Q_w=(q_{ij})_{0\le i,j\le1}$ the physical period rate is
+
+$$
+ \frac{\lambda_{\min}(Q_w)}{\ell(w)},\qquad
+ \lambda_{\min}(Q_w)=\min\{q_{00},q_{11},(q_{01}+q_{10})/2\}.
+$$
+
+In $Q_w$, deleting cycles from a Bob path of length $k$ leaves at most
+one edge. Each deleted loop or two-cycle costs at least
+$\lambda_{\min}(Q_w)$ per traversal of $w$. Following a minimizing
+cycle gives the opposite bound up to a bounded partial traversal of
+that cycle. Consequently $W(w^k)/k\to\lambda_{\min}(Q_w)$.
+Since $W(w)$ is the minimum entry of $Q_w$, it is at most
+$\lambda_{\min}(Q_w)$. This proves that the supremum of finite word
+rates equals the supremum of period rates. For the literal graph
+pair, the length-$n$ maxima of $W(w)$ are superadditive by
+concatenation, so their asymptotic rate is this supremum. Repetition
+with a bounded final partial copy gives a period's rate at all
+physical horizons.
+
+A regular step is uncut and has input and output outside $E$. On
+$X\setminus E$ the set $T^{-1}(E)$ is finite because $T$ is an isometry
+on each $C_i$. For a regular block of length $n$, the phases of the
+successive input states are the first $n$ iterates under rotation by
+$a$. Regular blocks exist at every depth. Choose an initial phase whose
+first $n+1$ iterates avoid $F\cup J(T^{-1}(E))$. Each step then stays
+outside $E$, so induction applies the conjugacy throughout the block.
+
+For a nonzero integer $m$, the modulus of the average of the character
+$\exp(2\pi i m\theta/W)$ along $n$ iterates is at most
+$2/(n|1-\exp(2\pi i m a/W)|)$, uniformly in the initial phase. By
+trigonometric approximation the averages of continuous functions converge
+uniformly to their normalized length integrals. Continuous upper and
+lower bounds for each arc indicator, supported or tapered near its
+endpoints as needed, give uniform convergence of the arc frequencies to
+$w_i/W$. The center gain and duration per label of a regular block
+therefore tend uniformly to $\sum_i w_i\tau_{s_i}/W$ and $D/W$,
+respectively. Its rate tends uniformly to $v$. The comparison with
+$W(w)$ and $\ell(w)\ge n$ give $V\ge v$.
+
+For any $c\ge V$, the potential
+
+$$
+ H_c(y)=\sup_w\bigl(R_w(y)-c\ell(w)\bigr)
+$$
+
+includes the empty word and lies between $0$ and $W$. Each term is
+$1/2$-Lipschitz by the same sup-norm comparison applied to two
+center-zero starts. Hence $H_c$ is $1/2$-Lipschitz. Prefixing a label
+gives $r_s(y)+H_c(f_s(y))\le c\ell_s+H_c(y)$. Conversely, a bounded
+potential $H$ satisfying these inequalities bounds every centered gain by
+$c\ell(w)+\operatorname{osc}H$. Applying this bound along repetitions
+and using the free-endpoint comparison gives $V\le c$.
+
+At $V=v$, take $H=H_v$. The same slack argument applies to any
+continuous potential feasible at $v$. On $C_i$ the slack is
+$v\ell_{s_i}-\tau_{s_i}+H(y)-H(f_{s_i}(y))\ge0$. The bijective
+piecewise isometry $J$ preserves length, and $T$ agrees through $J$
+with rotation away from finitely many states. Thus the two potential
+integrals over the cells cancel. The total integral of the slack is
+$vD-\sum_i w_i\tau_{s_i}=0$. On each closed cell the slack of its
+chosen physical label is continuous, so it vanishes throughout the
+cell, including both endpoints.
+
+For the Lipschitz potential $H_v$, put $g=H_v\circ J^{-1}$ on the
+circle outside $F$. It is Lipschitz on each arc in its real chart.
+Away from the finitely many cuts and their preimages in the
+conjugacy, $g(\theta)-g(\theta+a)=\tau_{s_i}-v\ell_{s_i}$ locally
+on the arc for $C_i$. Differentiating where both derivatives exist
+gives $g'(\theta)=g'(\theta+a)$ almost everywhere. This bounded
+measurable derivative is constant almost everywhere by ergodicity
+of the irrational rotation. Indeed invariance makes every nonzero
+Fourier coefficient vanish because its rotation multiplier differs
+from $1$, and the characters are complete in $L^2$. Absolute
+continuity on each lifted arc gives $H_v(y)=kJ_i(y)+\beta_i$ with
+the same slope $k$ in every chart and $|k|\le1/2$. Changing the lift
+changes only the intercept. For any other continuous feasible
+potential, subtract $H_v$. The difference is invariant along regular
+steps by the same vanishing slack. A phase whose entire forward orbit
+avoids $F\cup J(T^{-1}(E))$ exists by countability and is dense by the
+arc frequency argument. Its preimage orbit is dense in $X$, so
+continuity makes the difference constant.
+
+For the equality test use $k,\beta_i$ as unknowns and impose the slope
+bound and continuity at the physical cuts. For each label $s$,
+refine $E$ by its guard endpoints in $X$ and the preimages of $E$
+under its nonconstant affine pieces. Constant pieces use the value
+of $H$ at their constant output. On each resulting subinterval the
+Bellman inequality is affine in $y$, so impose it at the two endpoints.
+The continuous values of $H$ at the physical cuts impose the
+inequality for every label there as well. This is a finite system of
+linear constraints with coefficients in $K$. Fourier–Motzkin
+elimination with ordered-field arithmetic decides feasibility and
+gives a solution in $K$ whenever a real solution exists. A solution
+telescopes to $V\le v$, and rigidity supplies a solution if $V=v$.
+
+If the system is infeasible, then $V>v$. For any $N\ge1$ compute the
+maximal regular $N$-label rate $U_N^{\mathrm{reg}}$ by testing all
+words of that length. A feasible start is found by pulling back the
+open cell conditions and exclusion of $E$ at the terminal state under
+the successive uncut affine maps. Equivalently, for each choice of open
+cells along the word, intersect their affine preimages. These are
+finite interval tests over $K$, and the gains and durations are constant
+on each feasible word. Uniform arc frequencies give
+$U_N^{\mathrm{reg}}\to v$. Search over $N$ and physical periods until
+a witness of exact rate $L>U_N^{\mathrm{reg}}$ is found. The search
+terminates by the period supremum and computes rates by the
+two-state cycle-mean formula above.
+
+Set $\alpha=U_N^{\mathrm{reg}}$ and
+
+$$
+ M=\max\bigl(0,\max_{s\in\mathcal S}(\tau_s-\alpha\ell_s)\bigr),
+ \qquad C_0=(N-1)M,\qquad C=NM .
+$$
+
+Splitting a regular block into $N$-label blocks and a shorter tail
+bounds its gain by $\alpha t+C_0$ in physical duration $t$.
+With one subsequent step the bound is $\alpha t+C$, since every step
+has gain at most $\tau_s$ for its label.
+
+Every step which is strictly clipped, starts in $E$, or ends in $E$
+is an event. Its output lies in the finite set
+
+$$
+ Y=E\ \cup\ \{f_s(e):s\in\mathcal S,\ e\in E\}\
+     \cup\ \bigcup_{s\in\mathcal S} f_s(X\setminus I_s)
+ \ \subseteq X\cap K .
+$$
+
+The last image contains at most two points per label, one for each
+nonempty strict-clipping side. This set retains every physical step at
+a closed guard endpoint, even when several uncut labels are available.
+An excursion edge from a state in $Y$ is an actual nonempty word whose
+first event occurs on its last step, ending in $Y$. Record its exact
+gain and physical duration. Its gain is at most $\alpha t+C$.
+
+The continuous signed map of the witness period has a fixed point in
+$X$, obtainable over $K$ by solving its affine fixed-point equations
+on its finitely many pieces. At a fixed point the period translates
+both scores by the same center gain, so its virtual rate equals $L$
+by the comparison with the physical start. This fixed-point
+trajectory contains an event. Otherwise its repetitions would have
+gain at most $\alpha t+C_0$ for arbitrarily large $t$. Cutting
+immediately after an event and then at subsequent events gives a
+closed excursion walk. Decomposition at repeated states yields a
+simple cycle of rate at least $L$, since the walk's rate is the
+duration-weighted average of the cycle rates.
+
+Put $m=|Y|$. A simple cycle has at most $m$ edges. If its rate is at
+least $L$, its duration is at most
+
+$$
+ T_*=\left\lfloor\frac{mC}{L-\alpha}\right\rfloor .
+$$
+
+The floor uses exact integer comparisons in $K$.
+
+Enumerate the excursions from $Y$ up to this duration, checking their
+exact signed trajectories, and maximize the rate over simple cycles
+of total duration at most $T_*$. Positive integer label durations
+make this enumeration finite. The witness ensures the maximum
+$\lambda$ exists and $\lambda\ge L>\alpha$. Longer simple cycles
+have rate below $L$, so all closed excursion walks have rate at most
+$\lambda$. In an arbitrary trajectory, cut at each event and delete
+cycles from the excursion walk. At most $m-1$ excursion edges remain,
+in addition to the prefix through the first event and the regular
+suffix. The gain above rate $\alpha$ is at most $C$ for each
+retained excursion and the prefix, and at most $C_0$ for the
+suffix. The deleted cycles contribute at most $\lambda$ times
+their duration. Thus centered gain is bounded by $\lambda t+mC+C_0$,
+also when there are no events. The physical payoff comparison gives
+$V\le\lambda$. The concatenated maximizing cycle is a legal period
+and returns to its initial signed state. Its repeated centered gain
+gives physical rate $\lambda$, proving $V=\lambda\in K$. In the
+equality branch $v\in K$ directly. $\square$
+
+For partitioned translations with $J(y)=y\bmod W$, continuity forces
+the affine expressions of Theorem 19.1 to join to one affine function
+of $y$. Tightness then requires $\tau_{s_i}-v\ell_{s_i}$ to be constant
+on cells with the same shift, equal to $-ka$ on the shift-$a$ side and
+$-k(a-W)$ on the shift-$(a-W)$ side. The remaining Bellman inequalities
+are checked at the clipped guard thresholds and the endpoints of $X$.
+This recovers the partitioned translation test. The strict branch
+extends the search of Theorem 16.1 by splitting also at endpoint
+events, where physical uncut actions can exceed the regular rate.
+For an exact return reduction with an invariant interval $[y_-,y_+]$
+over $K$ containing the signed state zero, translate the phase by
+$-y_-$ and use $W=y_+-y_-$. The physical start then has phase $-y_-$
+and zero scores. In the proof the initial and terminal score
+corrections are bounded by $\max(|y_-|,|y_+|)/2$ each, using the
+untranslated signed scores. This allows the certificate to be
+tested on the interval of §15 whenever the physical return labels
+satisfy the conjugacy hypotheses.
+
+**Proposition 19.2 (Four physical labels with reflected branches).**
+Take $W=1$, $a=\sqrt2-1$, and let $J(y)=y$ on $(0,1/2)$ and
+$J(y)=3/2-y$ on $(1/2,1)$, restricting these charts to the interiors
+of the four cells below. With one Alice vertex, four unit-duration
+loops and two complete Bob states, the following labels give a
+physical game of value $0$. Put $k=1/4$.
+
+| Label | Closed guard $I_s$ | Uncut signed action | Center gain $\tau_s$ |
+| --- | --- | --- | --- |
+| $1$ | $[0,1/2-a]$ | $y+a$ | $-ka$ |
+| $2$ | $[1/2-a,1/2]$ | $3/2-a-y$ | $k(1/2-a)$ |
+| $3$ | $[1/2,1/2+a]$ | $1/2+a-y$ | $k(1/2-a)$ |
+| $4$ | $[1/2+a,1]$ | $y-a$ | $-ka$ |
+
+**Proof.** For each row of the table take the cost matrix below with
+that row's $l_s,b_s,\tau_s$ and constant term $\kappa_s$ in the uncut
+action. The two formulas specify all four entries for each Alice loop.
+
+$$
+\begin{aligned}
+ Q_s^{(+)}
+ &=\begin{pmatrix}
+ \tau_s+\kappa_s/2 & \tau_s-\kappa_s/2-l_s\\
+ \tau_s+\kappa_s/2+b_s & \tau_s-\kappa_s/2
+ \end{pmatrix}
+ &&(s=1,4),\\
+ Q_s^{(-)}
+ &=\begin{pmatrix}
+ \tau_s+\kappa_s/2-l_s & \tau_s-\kappa_s/2\\
+ \tau_s+\kappa_s/2 & \tau_s-\kappa_s/2+b_s
+ \end{pmatrix}
+ &&(s=2,3).
+\end{aligned}
+$$
+
+In the first matrix the column switches occur at $b_s,l_s$ and the
+interior minimizing rows are $0,1$. In the second they occur at
+$l_s,b_s$ and the interior minimizing rows are $1,0$. Thus the latter
+two labels act on the physical score difference by reflection on a
+guard of positive width. The same column minima give the exact
+clipped extension and the half-distance penalty. Each closed cell
+maps into $[0,1]$, so the clipped extension preserves $[0,1]$
+on all four labels. The primitive Alice and Bob graphs are the loop
+graph and the complete two-vertex graph, respectively.
+
+The cut set is $E=\{0,1/2-a,1/2,1/2+a,1\}$. In circle coordinates the
+arc images in physical cell order are $(0,1/2-a)$, $(1/2-a,1/2)$,
+$(1-a,1)$ and $(1/2,1-a)$. On these four cells, adding $a$ in the
+chart and applying the inverse chart gives the four displayed
+actions, modulo the finitely many hits of $E$. At the middle
+physical cut $y=1/2$, labels 2 and 3 are both uncut and send it to
+$1-a$ and $a$, respectively. Both are allowable physical choices.
+
+The widths are $1/2-a,a,a,1/2-a$, so $v=0$. The continuous function
+$H(y)=k\min(y,1-y)$ has $H(y)-H(f_s(y))=\tau_s$ on each respective
+closed guard. For any $y\in X$ and $p=p_s(y)$, use $f_s(p)=f_s(y)$
+and the Lipschitz bound to get
+
+$$
+ r_s(y)+H(f_s(y))=H(p)-|y-p|/2\le H(y).
+$$
+
+This includes all four labels at all physical states. Theorem 19.1
+therefore gives the free-endpoint value $V=0$. The uncut rate of §16
+is also zero. The regular blocks give the lower bound in the limit,
+and the same potential bounds every uncut block's gain by
+$\operatorname{osc}H$ independently of its duration. Thus this
+example gives $V=v_{\rm nc}<\max_s\tau_s$, an equality below the
+upper envelope of §15.
+The critical potential has slopes $1/4$ and $-1/4$ on the two halves
+of the signed interval, with an arbitrary common additive constant.
+$\square$
+
+**Proposition 19.3 (A strict gap caused by a closed endpoint).**
+Take $a=\sqrt2-1$, $b=1-a$ and the three closed guards
+$[0,b-a]$, $[b-a,b]$ and $[b,1]$. Use the uncut maps $y+a$,
+$2b-y$ and $1-y$, with gains $0,1,0$ and unit durations. With the
+complete matrix realization above, the regular baseline is $a$
+and the physical value is $1$.
+
+**Proof.** On the open pieces the maps are conjugated to rotation
+by $a$ by the charts $J(y)=y$ below $b$ and $J(y)=1+b-y$ above $b$.
+The width of the second guard is $a$, which gives the baseline.
+Repeating the second label takes the physical phase from $0$ to
+$1$ and then to $b$. The first two center gains sum to $2-b/2$.
+The signed phase stays at $b$ thereafter with unit gain, so the
+free terminal payoff at time $n\ge 2$ is $n-b$. Every center gain
+is at most $1$, giving the matching upper bound. The same label is
+uncut at its fixed endpoint with rate $1$. This is an instance
+where the regular block bound gives a strict comparison and the
+block bound over all uncut paths gives equality. $\square$
+
+The source problem is Meyerovitch–Young, arXiv:2603.21449v1, §6,
+equation (6) and Question 6.1. The proofs use the two-state normal
+form and period reduction of Proposition 15.1, the critical-potential
+construction used in the partitioned rotation proof, and the
+excursion argument of Theorem 16.1. The manuscript proof inputs are
+`q61-reflected-rotation-proof.txt` and `q61-partitioned-rotation-proof.txt`.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+This section gives an ordinary proof for the stated subclass. Lean
+formalization of the piecewise-isometric conjugacy and uniform visit
+frequencies, the almost-everywhere derivative rigidity and exact
+feasibility criterion, and the endpoint-inclusive excursion bound
+and physical realizations remains pending. General
+Meyerovitch–Young Question 6.1 remains open.
+
+## 追加锚（本行以下为增补区）

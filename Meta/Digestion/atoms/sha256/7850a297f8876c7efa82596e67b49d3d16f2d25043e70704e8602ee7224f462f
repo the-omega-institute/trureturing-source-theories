@@ -1,0 +1,64 @@
+## 19. Exact values for two-state returns conjugate to an irrational rotation
+
+Use the offline game of §2 with one Alice vertex and two Bob vertices.
+Each label $s$ in the finite family $\mathcal S$ has a complete
+$2\times2$ cost matrix $Q_s$ over $K=\mathbb Q(\sqrt2)$.
+Alice chooses the entire word before Bob minimizes
+over paths with both endpoints free. For a word $w=s_1\cdots s_n$, set
+
+$$
+ Q_w=Q_{s_1}\otimes\cdots\otimes Q_{s_n},\qquad
+ W(w)=\min_j\bigl((0,0)\otimes Q_w\bigr)_j,\qquad
+ \ell(w)=\sum_{j=1}^n\ell_{s_j}.
+$$
+
+The literal loops have $\ell_s=1$. We also allow a finite family of
+composable physical returns to one Alice vertex, of positive integer
+durations $\ell_s$, for which the two-state product gives the true
+zero-start free-endpoint payoff $W(w)$ of every concatenation. For such
+a family, $V$ is the supremum of its physical period rates. When the
+original game already has the period-rate reduction of §§14–15, this
+supremum is the value of that game.
+
+Write $y=A_0-A_1$ for the signed score and $h=(A_0+A_1)/2$ for the center,
+as in §16. For $Q_s$ with entries $A,B,C,D'$ in row order, the two
+column minima relative to the incoming score $A_1$ are
+$\min(y+A,C)$ and $\min(y+B,D')$. Their switch points $C-A,D'-B$
+are the endpoints $l_s\le b_s$ of the guard $I_s$. On the guard their
+difference has the form $\varepsilon_s y+\kappa_s$, with
+$(\varepsilon_s,\kappa_s)=(1,A-D')$ when $C-A\ge D'-B$ and
+$(-1,C-B)$ when $C-A<D'-B$. Both formulas give the same clipped
+map for a singleton guard. Taking the difference and the mean as in
+Proposition 15.1 gives, with $p_s(y)=\operatorname{clip}_{I_s}(y)$,
+
+$$
+ f_s(y)=\varepsilon_s p_s(y)+\kappa_s,\qquad
+ r_s(y)=\tau_s-\tfrac12|y-p_s(y)|,\qquad
+ \tau_s=\tfrac12\min\{A+D',B+C\},\qquad h'=h+r_s(y).
+$$
+
+The label is uncut for $y\in I_s$, including the endpoints. Suppose every
+$f_s$ preserves $X=[0,W]$, where $W\in K$ is positive. Let $E\subset X$
+be a finite set over $K$ containing $0,W$ and every guard endpoint in
+$X$. On each open component $C_i$ of $X\setminus E$ exactly one label
+$s_i$ is uncut. Write $T=f_{s_i}$ on $C_i$, and let $w_i=|C_i|$.
+
+Suppose we are given a bijection $J$ from $X\setminus E$ to
+$(\mathbb R/W\mathbb Z)\setminus F$ for a finite set $F$, carrying each
+$C_i$ onto an open arc by a lift $J_i(y)=\eta_i y+\gamma_i$, with
+$\eta_i\in\{1,-1\}$ and $\gamma_i\in K$. For $a\in K$ with
+$a/W\notin\mathbb Q$, assume
+
+$$
+ J(Ty)=J(y)+a\bmod W
+ \qquad(y\in X\setminus E,\ Ty\in X\setminus E).
+$$
+
+These hypotheses on the guards, charts and conjugacy can be checked
+with ordered arithmetic in $K$. The arc endpoints come from the
+one-sided chart values at $E$. Test the conjugacy on each open interval
+obtained by cutting $C_i$ at the preimages of $E$ under $f_{s_i}$. In
+the chosen lifts the slopes must agree and the constant difference
+must be an integer multiple of $W$. Irrationality means the
+$\sqrt2$ coefficient of $a/W$ is nonzero.
+

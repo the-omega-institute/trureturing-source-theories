@@ -1,0 +1,34 @@
+**Proposition 19.3 (A strict gap caused by a closed endpoint).**
+Take $a=\sqrt2-1$, $b=1-a$ and the three closed guards
+$[0,b-a]$, $[b-a,b]$ and $[b,1]$. Use the uncut maps $y+a$,
+$2b-y$ and $1-y$, with gains $0,1,0$ and unit durations. With the
+complete matrix realization above, the regular baseline is $a$
+and the physical value is $1$.
+
+**Proof.** On the open pieces the maps are conjugated to rotation
+by $a$ by the charts $J(y)=y$ below $b$ and $J(y)=1+b-y$ above $b$.
+The width of the second guard is $a$, which gives the baseline.
+Repeating the second label takes the physical phase from $0$ to
+$1$ and then to $b$. The first two center gains sum to $2-b/2$.
+The signed phase stays at $b$ thereafter with unit gain, so the
+free terminal payoff at time $n\ge 2$ is $n-b$. Every center gain
+is at most $1$, giving the matching upper bound. The same label is
+uncut at its fixed endpoint with rate $1$. This is an instance
+where the regular block bound gives a strict comparison and the
+block bound over all uncut paths gives equality. $\square$
+
+The source problem is Meyerovitch–Young, arXiv:2603.21449v1, §6,
+equation (6) and Question 6.1. The proofs use the two-state normal
+form and period reduction of Proposition 15.1, the critical-potential
+construction used in the partitioned rotation proof, and the
+excursion argument of Theorem 16.1. The manuscript proof inputs are
+`q61-reflected-rotation-proof.txt` and `q61-partitioned-rotation-proof.txt`.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+This section gives an ordinary proof for the stated subclass. Lean
+formalization of the piecewise-isometric conjugacy and uniform visit
+frequencies, the almost-everywhere derivative rigidity and exact
+feasibility criterion, and the endpoint-inclusive excursion bound
+and physical realizations remains pending. General
+Meyerovitch–Young Question 6.1 remains open.
+

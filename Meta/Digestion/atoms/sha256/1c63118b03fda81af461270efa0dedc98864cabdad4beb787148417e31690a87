@@ -1,0 +1,91 @@
+**Theorem 14.1 (Exact linear window).** Suppose the machine halts.
+Let $p_\ast$ be the shortest length of a legal $P$-to-$P$ word
+from raw zero with one mark, on its last edge, and zero unperturbed
+total mean loss. Put
+
+$$
+ c=\frac{1}{9^2\cdot96\max(1,p_\ast-1)}.
+$$
+
+For every real $0\le e\le c/3$,
+
+$$
+ V(e)=\frac{e}{p_\ast},\qquad V'_+(0)=\frac{1}{p_\ast}.
+$$
+
+The interval and a witnessing word are computable on the halting
+branch by exact arithmetic in $K$.
+
+**Proof.** The halting witness of §8 supplies a tight return with
+a single final mark. Every zero-loss word has zero loss at each
+step, so its final mark sends the projective score to zero and
+preserves its zero mean. Its terminal raw score is zero.
+
+For any eligible shorter word of length $n<p_\ast$, minimality
+gives positive loss from zero. By the entry and conjugate bounds
+of §12, each terminal coordinate is an attained sum of $n$ entries
+in $\tfrac13\mathbb Z[\sqrt2]$. Its mean $y$ lies in
+$\tfrac19\mathbb Z[\sqrt2]$ and its quadratic conjugate satisfies
+$|y^\ast|\le96n$. The nonzero integer norm of $9y$ gives
+$|y|\ge1/(9^2\cdot96n)\ge c$. Thus every such word has zero-start
+loss at least $c$.
+
+At a marked edge with guard $q=(q_1,q_2)\in\{2,3\}^2$, let $U$
+be the mean-zero score with differences $q$. Its column shifts are
+$-U_j$. At $U$ the three diagonal candidates, all candidates
+in row 0 and all candidates in column 0 equal zero. The remaining
+two candidates are nonnegative since $|q_1-q_2|\le1$. For arbitrary
+$A$, put $v=A-U$ and $d_j=A_j-U_j-F_f(A)_j$. These deficits are
+nonnegative and sum to $3\ell$, where $\ell$ is the mark's mean loss.
+The row and column ties give $v_0-v_j\le d_0$ and
+$v_j-v_0\le d_j$ for $j=1,2$. Consequently
+$\operatorname{osc}(v)\le d_0+\max(d_1,d_2)\le3\ell$.
+Monotonicity confines all output coordinates to
+$[\min v,\max v]$. A triple differs from its mean by at most two
+thirds of its spread, so
+
+$$
+ \|F_f(A)-\mu(F_f(A))\mathbf1\|_\infty\le2\ell.
+$$
+
+Consider a physical length-$T$ word with $r\ge1$ marks and total
+unperturbed loss $L$. Each complete segment after one mark through
+the next has exactly one final mark. Call it short if its length
+is less than $p_\ast$, and let $m$ count short segments. For a
+short segment let $L_i$ be its actual loss and $\ell_i$ the loss
+on its preceding mark. Centering the preceding mark's output at
+its mean, the displayed estimate and nonexpansiveness give
+$|L_i-L_{w_i}(0)|\le2\ell_i$. Hence $L_i+2\ell_i\ge c$.
+The short segments are disjoint and the preceding marks are
+distinct. Each of the two sums of losses is at most $L$, even
+when a preceding mark is itself in an earlier segment. Thus
+
+$$
+ cm\le3L,\qquad p_\ast(r-1-m)\le T .
+$$
+
+The initial mark contributes at most $e$ and the final unmarked
+suffix cannot increase the mean. Including words without marks,
+for which the payoff is at most zero, we obtain for $0\le e\le c/3$
+
+$$
+ W_e(w)\le e+(e/p_\ast)T+em-L\le e+(e/p_\ast)T .
+$$
+
+A shortest tight word returns raw zero to $e\mathbf1$ under reward.
+Its $k$-fold repetition has payoff exactly $ke$ at time $kp_\ast$.
+The common value limit gives the claimed equality for both Alice
+start conventions. Enumerating one-mark words by length and
+testing their unperturbed mean exactly terminates on the halting
+branch. The positive finite minimum of the shorter losses, when
+such words exist, can replace $c$. $\square$
+
+Together with §12 this yields the small-reward classification for
+the original matrices. For $e\le0$ the value is zero, by the
+tight preparation loops and nonnegative losses. On nonhalting
+instances with Halt reachable in the instruction graph including
+both outcomes of tests, $e^2/(2\Lambda)\le V(e)\le5832e^2$ for
+$0<e\le1$, with $\Lambda$ as in Theorem 12.1. If Halt is graph-unreachable,
+$V(e)=\max\{0,(e-5/3)/2\}$ for $e\ge0$. In both nonhalting cases
+the right derivative at zero is zero.
+

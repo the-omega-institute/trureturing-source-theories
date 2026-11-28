@@ -1,0 +1,10 @@
+## 5. References and proof status
+
+[1] Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1 (2026). Section 2.2 supplies the graph conventions, §4 supplies the offline maximin and equation (6), and §6 poses the quadratic-field questions. https://arxiv.org/html/2603.21449v1
+
+[2] Mike Develin, Francisco Santos and Bernd Sturmfels, *On the rank of a tropical matrix*, in *Combinatorial and Computational Geometry*, MSRI Publications 52 (2005), 213–242. Theorem 4.2 identifies tropical rank with one more than the dimension of the tropical convex hull. https://arxiv.org/abs/math/0312114
+
+[3] Robert Berger, *The undecidability of the domino problem*, Memoirs of the American Mathematical Society 66 (1966). The undecidability input to Theorem 4.1 is the plane domino problem. https://doi.org/10.1090/memo/0066
+
+**Proof status and provenance.** This is an unpublished paper draft. The original claims are the three numbered theorems, proved here in ordinary mathematical prose. Their Lean kernel verification remains outstanding. The source proof is q61-three-state-assignment-threshold.txt. Two separate Codex sessions using the same model as the source proof session reviewed the mathematics through sshx. The first (6b0ab50ce2ad85d8005ef779) checked the reduction, dynamics, dimension and obstructions and returned a comment identifying the need to align the reverse construction with its computed bound. The revised proof incorporates the isolated dummy loop. The second (6b0aba05440b8fd14d51e8b6) approved that correction and the quantitative block-loss argument. The review records include exact finite checks of representative words and products. The unbounded-length and asymptotic claims follow from the proofs above.
+

@@ -1,0 +1,25 @@
+**Theorem 6.1 (Three-state games with coefficient-line certificates).** Let Alice and Bob use finite primitive directed multigraphs, let Bob have three vertices, and take payoffs in $K=\mathbb Q(\sqrt 2)$. Use the free-endpoint payoff and the zero starting scores of Definition 2.1, allowing $M_e(i,j)=+\infty$ for missing Bob transitions. Put $\alpha=\sqrt 2$ and $\Lambda=\mathbb Z+\alpha\mathbb Z$. Work in units given by a common positive integer scale that puts the finite matrix entries in $\Lambda$. A supplied certificate consists, at each Alice vertex $u$, of a bounded closed polytope $D_u$ with integer linear forms and right sides in $\Lambda$, and a finite list of affine coefficient lines $a+\mathbb Z v$ with $a\in\mathbb Z^2$ and $v\in\mathbb Z^2$ nonzero and primitive. The polytope convention allows rational normals and $K$-valued right sides after clearing denominators. Line offsets are specified in the lattice of the scaled coordinates. The certified fibre is
+
+$$
+ S_u=\{z\in D_u:z=p+\alpha q,\ p,q\in\mathbb Z^2,\
+                     q\in a+\mathbb Z v\ \text{for some listed }(a,v)\}.
+$$
+
+The certificate is valid if $0\in S_u$ for every $u$ and $f_e(S_u)\subseteq S_w$ for every edge $e:u\to w$, where $f_e$ is the actual update of the two score differences. Validity is decidable.
+
+For a valid certificate, finiteness of the phase-labelled projective graph reachable from the physical zero starts is decidable. So is exact reachability from those starts of a specified point of $K^2$ at a specified phase or at any phase. If the reachable graph is finite, one can compute the exact value $V\in K$ and construct an eventually periodic optimal Alice walk.
+
+If Bob is complete, equality $V=\lambda$ to the maximum Alice cycle mean of the minimum assignment means $g(e)$ in Theorem 2.2 is decidable, including for an infinite reachable graph. This is equivalent to the existence of arbitrarily long zero-loss walks with arbitrary real initial inputs in the full projective domain $`D_*`$ of Theorem 2.2, denoted $D$ there. A negative answer computes a strict upper bound on $V$ in $K$, below $\lambda$.
+
+**Proof.** The recurrence of Definition 2.1 still applies because every Bob column has a finite candidate. For primitive Alice, repeating an optimal length-$n$ block with connectors of a fixed length gives the same existence proof for $V$. Splitting any legal Bob response along the blocks gives a lower bound by the sum of the free-endpoint block minima, with the connectors and final padding bounded below by their lengths times the least finite cost.
+
+Writing $z_0=0$, each finite predecessor list $(i_0,i_1,i_2)$ determines a closed chamber by requiring its candidate to be minimal in each column. On it,
+
+$$
+ f_e(z)=Tz+d,\qquad
+ (Tz)_j=z_{i_j}-z_{i_0},\qquad
+ d_j=M_e(i_j,j)-M_e(i_0,0)\quad(j=1,2).
+$$
+
+All applicable chambers agree on ties. The chamber inequalities use coordinate differences and constants in $\Lambda$. The possible linear parts form a finite semigroup, including the identity, because the predecessor maps of $\{0,1,2\}$ compose and the common subtracted coordinate cancels.
+

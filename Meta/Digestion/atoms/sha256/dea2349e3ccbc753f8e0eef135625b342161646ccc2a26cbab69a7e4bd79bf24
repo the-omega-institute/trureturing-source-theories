@@ -1,0 +1,5 @@
+Define a finite set $J$ of phase-labelled scores in original units. Keep only points belonging to the auxiliary fibres.
+
+- For each line in $\mathcal H_u$, include its transverse intersections with the hyperplanes of the domain inequalities, outgoing physical chamber inequalities and outgoing tight guards at $u$. Constant inequalities contribute no hyperplanes.
+- For each physical affine branch of $e:u\to w$ and each source chart line, include its image point at $w$ if the line collapses. If the image is a line, include its transverse intersections with the chart lines in $\mathcal H_w$, at phase $w$.
+

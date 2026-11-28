@@ -1,0 +1,63 @@
+**Theorem 17.2 (Value of the original inc-halt game).**
+Allow every legal Alice word of the original three-state marked game,
+with either free Alice endpoints or Alice starting at $P$. Then
+
+$$
+ V(e)=\frac{e-5/3}{2}\qquad(e\ge 15/7).
+$$
+
+**Proof.** Write $\mu(A)=(A_0+A_1+A_2)/3$ for the raw three-state mean.
+On each unperturbed guarded edge the three diagonal candidates sum
+to the incoming score sum, since the diagonal shifts sum to zero.
+Therefore that edge cannot increase the mean. A connector outputs
+$(\min_i A_i-1)\mathbf 1$ and loses at least $1$ in mean.
+
+Set $\lambda=(e-5/3)/2$. A piece from just after one mark through the
+next mark starts at $P$ and earns exactly one reward $e$. If the piece
+has no connector, or its last connector lands at $P$, there is a
+guarded path from $P$ through the final mark. Every such path must
+traverse the nine transitions of $T$ in order. The other guarded
+edges are loops at their phases, so the piece has length $\ell\ge 9$.
+Its mean gain is at most $e\le 9\lambda\le \ell\lambda$.
+
+If the last connector lands outside $P$, the following edge is
+guarded with source square $[2,3]^2$. Its incoming score is scalar.
+In column 0, row $i$ for $i=1,2$ lowers the diagonal candidate by
+$l_i$, so the column-0 deficit is at least $\max(l_1,l_2)\ge2$.
+The other column deficits are nonnegative. Thus the edge loses at
+least $2/3$ in unperturbed mean, even when the edge is the final mark.
+Together with the connector this gives mean gain at most
+$e-5/3=2\lambda\le\ell\lambda$, since the piece uses at least two edges.
+
+The prefix through the first mark gains at most $e$ in mean, and
+any final unmarked suffix gains at most zero. A word with no mark
+also gains at most zero. Starting from zero scores, the free terminal
+minimum is at most the mean, so every length-$N$ payoff is bounded
+above by $e+\lambda N$.
+
+For the reverse bound take the constant $-1$ connector $P\to C$
+followed by the $(2,2)$ mark (branch 0 of return). Its unrewarded
+matrix and column minima are
+
+$$
+ \frac13\begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix},
+ \qquad (-2/3,-2/3,-2/3).
+$$
+
+From any scalar score the two-edge word adds $e-5/3$ to every
+coordinate. Repetition attains rate $\lambda$ from zero, with a
+single connector loop giving bounded padding at odd horizons.
+In particular $V(15/7)=5/21$. At $e=2$ the same shortcut gives the
+full game a lower bound of $1/6$, above the restricted optima of
+all three displayed pairs. $\square$
+
+The branch data and last-connector calculation come from
+q61-literal-rotation-exact-proof.txt, using the slope calibration of
+q61-full-guard-pair-proof.txt. The original compiler and compression
+are in §8 and Proposition 15.1. The literal computations in this
+section have ordinary proofs and exact replay over $K$. Lean
+verification of the separate general rotation criterion passed in a
+scoped research build.
+General Meyerovitch–Young Question 6.1 remains open.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

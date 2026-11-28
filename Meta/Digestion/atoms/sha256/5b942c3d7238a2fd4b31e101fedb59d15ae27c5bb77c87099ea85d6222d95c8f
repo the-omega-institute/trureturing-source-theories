@@ -1,0 +1,15 @@
+## 10. A return reward and undecidable differentiability
+
+Use the unscaled game of Theorem 8.1. Let $R$ consist of the four guarded
+$C\to P$ edges whose literal target is $z=0$. In particular, the
+constant-matrix connector from $C$ to $P$ is unmarked. For a parameter
+$\varepsilon\in\mathbb R$, put
+$$
+ M_e^\varepsilon(i,j)=M_e(i,j)+\varepsilon\mathbf{1}_{e\in R}.
+$$
+The graphs still have positive adjacency. Since $K=\mathbb Q(\sqrt2)$
+contains $\mathbb Q$, every rational $\varepsilon$ gives a game with
+payoffs in $K$. Let $V(\varepsilon)$ be the offline value of this game
+in the convention of §2 and [1, equation (6)].
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+

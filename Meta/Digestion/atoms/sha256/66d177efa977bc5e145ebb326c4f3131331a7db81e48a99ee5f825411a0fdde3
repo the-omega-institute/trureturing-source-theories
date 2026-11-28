@@ -1,0 +1,16 @@
+## 9. 本批的来源、边界与核验
+
+**文献表态。** Meyerovitch and Young [1] supply the graph conventions, the offline payoff in equation (6) and Question 6.1. The reduction in §8 uses the guarded realization of §2. The coefficient-line decision in §6 and the two-coordinate toll reduction in `q61-nondiscrete-two-coordinate-next/proof.txt` are local antecedents. [arXiv record](https://arxiv.org/abs/2603.21449) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+[5] Andrej Dudenhefner, *Certified Decision Procedures for Two-Counter Machines*, FSCD 2022, Definition 2 and Theorem 6. Definition 2 fixes the CM2 instruction semantics. Theorem 6 states undecidability using universality. [Paper](https://doi.org/10.4230/LIPIcs.FSCD.2022.16)
+
+[6] Coq Library of Undecidability Proofs, `MM2_undec.v` and `MM2_HALTING_to_MM2_ZERO_HALTING.v`, for the mechanized many-one reduction chain underlying the hardness input. [MM2 halting](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/MM2_undec.v) · [Zero-counter reduction](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/Reductions/MM2_HALTING_to_MM2_ZERO_HALTING.v)
+
+[7] Pascal Koiran, Michel Cosnard and Max Garzon, *Computability with low-dimensional dynamical systems*, gives background on simulation in bounded dimension. [Paper](https://doi.org/10.1016/0304-3975(94)90229-1)
+
+**产地与核验。** The ordinary proof is from `q61-two-coordinate-decision.txt`, SHA-256 `92a2e92df669057d7ca90d203daf0a9ea323962c3f4c614e19738f3594481279`, approved by an independent Codex session via SSHX (`6b0aea3de35851761fa9cc11`). The research workspace preserves `consensus-rnd/sshx/6b0aea3de35851761fa9cc11/attempt-1/result.json` and `verification.log`. The Python 3 block between `BEGIN PYTHON` and `END PYTHON` in the proof source replays a 296-edge raw-zero return and its repetition, all four singleton lifts, a short offline enumeration, 25 preparation pairs, 25 transfer pairs, both nonzero residues modulo three and a search of 20 horizons for a nonhalting example. The independent audit also checked a 61-edge return for a normalized immediately terminal input. The general conclusions use the ordinary proof above.
+
+**形式化范围。** The frozen Lean module `MeyerovitchYoungQ61AssignmentGuards` covers the complete-Bob endpoint recurrence and free-endpoint word payoff, assignment equality on closed guards, finite-walk telescoping with a supplied potential, and realization of bounded difference guards. The CM2 simulation, four attainment equivalences and witness-length conclusions in Theorem 8.1 are ordinary mathematical proofs. Lean formalization of Theorem 8.1 is outstanding.
+
+**结果范围。** On this family $V=0\in K$ and for every $\tau\in K$ the closed comparison $V\ge\tau$ holds exactly when $\tau\le0$. Arbitrarily long tight walks already exist at $P$ on every input. The undecidable predicates require an exact finite payoff, a specified tight branch, a real tight cycle, or periodic optimality. Exact finite-time value recovery and field membership for general primitive games in Question 6.1 remain open. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

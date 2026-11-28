@@ -1,0 +1,128 @@
+**Proposition 14.3 (Exact scalar reduction).** Under Theorem 14.2,
+let $\mathcal S$ be the finite set of legal $P$-to-$P$ words of
+length at most $D$ with exactly one mark, on the last edge.
+For $w\in\mathcal S^+$, let $P_w$ be its rewarded min-plus
+product matrix and $\lambda_{\min}(P_w)$ the minimum cycle mean
+on its complete three-state graph, including self-loops. Then
+
+$$
+ V(e)=\sup_{w\in\mathcal S^+}\frac{\min F_w^e(0)}{|w|}
+     =\sup_{w\in\mathcal S^+}\frac{\lambda_{\min}(P_w)}{|w|}.
+$$
+
+The duration $|w|$ counts original physical edges. The state at
+a mark is described by one of two axes, an excess $x\in[0,B]$
+and a center $h$, with finitely many interval branches per
+segment.
+
+**Proof.** At an original mark with guard $q$ and score $U$ as
+above, the matrix of unperturbed candidates $U_i+M_f(i,j)$ is
+
+$$
+ \begin{pmatrix}
+ 0&0&0\\0&0&1+q_1-q_2\\0&1+q_2-q_1&0
+ \end{pmatrix}.
+$$
+
+Writing $t=\min_i(A_i-U_i)$, column 0 has minimum $t+e$.
+A minimizing row also gives $t+e$ in its own column, and
+all candidates are at least $t+e$. Row 0, when minimizing,
+gives three ties. Every post-mark score thus has the form
+$(m,m+x,m)$ or $(m,m,m+x)$, with $0\le x\le B$.
+The axis labels agree at $x=0$. Put $h=m+x/2$.
+
+For a segment $s\in\mathcal S$ and elevated input coordinate
+$i\in\{1,2\}$, set $a_j=\min_{l\ne i}P_s(l,j)$ and
+$b_j=P_s(i,j)$. Its output coordinates are exactly
+$m+\min(a_j,b_j+x)$. Partition $[0,B]$ at the breakpoints
+$a_j-b_j$ in that interval. On each piece write
+$\min(a_j,b_j+x)=\alpha_j+\sigma_j x$ with
+$\sigma_j\in\{0,1\}$ and $\alpha_j\in K$. Coordinate 0 is
+minimal at the output. Its two gaps are nonnegative affine
+functions with at most one positive gap, so the output axis
+is fixed on each interval interior unless the output is
+scalar. By continuity retain the endpoints with the labels
+identified at zero. If $k$ is the elevated coordinate
+(or $k=1$ for scalar output), then
+
+$$
+ x'=\alpha_k-\alpha_0+(\sigma_k-\sigma_0)x,\qquad
+ h'-h=\alpha_0+x'/2+(\sigma_0-1/2)x .
+$$
+
+For $x'=\pm x+\text{constant}$ the centered increment is
+$(\alpha_0+\alpha_k)/2$. For $x'=r$ constant it is
+$\alpha_0+r/2+(\sigma_0-1/2)x$. The one mark adds $e$
+to every product entry, leaving the projective transition
+and breakpoints independent of reward for that segment.
+The duration of the transition is $|s|$.
+
+Write $\beta=\sup_{w\in\mathcal S^+}\min F_w^e(0)/|w|$.
+It is positive since $u\in\mathcal S$. After the first mark
+the mean is at most $e$ and the spread at most $B$. By
+monotonicity a body $w$ through the last mark has terminal
+minimum at most $\min F_w^e(0)+e+B$. For any unmarked suffix
+from a post-mark score its final minimum is at most the
+incoming mean $m+x/3\le m+B/3$. Consequently the capped
+horizon optimum is at most $\beta T+e+4B/3$, including words
+with at most one mark whose payoff is at most $e$. Theorem 14.2
+gives $V(e)\le\beta$. Conversely each $w$ repeats legally
+at $P$ and monotonicity gives
+$\min F_{w^j}^e(0)\ge j\min F_w^e(0)$. Taking the value limit
+at these horizons proves $V(e)=\beta$.
+
+The normalized minimum of a $j$-edge walk in the product graph
+of $P_w$ converges to its minimum cycle mean. Indeed, subtract
+that mean from every edge weight. Deleting nonnegative cycles
+leaves a walk of length at most two, bounding the shifted
+minimum below uniformly in $j$. Repeating a minimizing cycle
+and taking a partial traversal bounds it above uniformly in
+$j$. This proves
+$\lim_{j\to\infty}\min F_{w^j}^e(0)/j=\lambda_{\min}(P_w)$.
+The repetition lower bound and the fact that each $w^j$
+belongs to $\mathcal S^+$ give the two inequalities needed
+for the second supremum identity.
+
+Equivalently, $V(e)$ is the supremum of
+$\limsup_{k\to\infty}(h_k-h_0)/\sum_{i=1}^k|s_i|$ over
+successive legitimate scalar transitions $s_i\in\mathcal S$
+from physically reachable first-mark scores. Ending at a mark
+gives physical payoff $h_k-x_k/2$, differing from the center
+by at most $B/2$. With a fixed prefix, its length and initial
+center have vanishing effect on the rate, so every such scalar
+rate is at most $V(e)$. Conversely, choose a fixed physical
+prefix reaching a first mark, for example $u$ from $P$. By
+nonexpansiveness, starting any periodic body from its terminal
+score instead of virtual zero changes the final payoff by at
+most the norm of that score, uniformly in the number of
+periods. Repetitions of $w\in\mathcal S^+$ therefore give scalar
+rates at least $\min F_w^e(0)/|w|$. The first supremum identity
+proves the reverse bound. $\square$
+
+For $e\in K$ the segments, their interval endpoints and each
+periodic rate are exactly computable in $K$. The orbit must
+follow its actual branch intervals, with affine reset rewards
+evaluated at the actual incoming excess. Translations and
+reflections can have infinite orbits. The finite interval
+description leaves open exact optimization, attainment of
+the supremum by a period and field membership. A certified
+optimal period gives a value in $K$ by the cycle mean formula.
+Effective real approximation follows also from
+$(H_T(e)-1)/(T+1)\le V(e)\le(H_T(e)+B)/T$, by closing a
+maximizing word with a constant $-1$ connector and using
+subadditivity. The gap is $O(1/T)$.
+
+The ordinary mathematical proofs use
+q61-original-linear-window.txt and
+q61-original-return-one-dimensional.corrected.txt.
+The independent audit
+consensus-rnd/sshx/6b0b0a8ceab740914e08bea6/attempt-1/result.json
+checks the linear window, the corrected cap and scalar formulas,
+including exact quadratic-field replay of the counterexample.
+Exact values at arbitrary reward for the original family
+remain open in general. For arbitrary primitive inputs with
+payoffs in $\mathbb Q(\sqrt2)$, the exact finite-time computation
+of $V(G,H,P)$ and whether it always belongs to that field
+remain open in Meyerovitch–Young Question 6.1.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

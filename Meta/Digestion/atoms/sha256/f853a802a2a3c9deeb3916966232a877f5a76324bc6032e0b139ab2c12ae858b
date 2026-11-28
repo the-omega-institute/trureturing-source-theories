@@ -1,0 +1,29 @@
+**Strict branch and open boundary.** Let $U_n^{\rm nc}$ be the
+maximum of $\sum_j\tau_{s_j}/\ell(w)$ over uncut $n$-label
+trajectories from $X$, with value $-\infty$ at infeasible depths,
+and put $v_{\rm nc}=\inf_{n\ge1}U_n^{\rm nc}$. The interval test
+computes each $U_n^{\rm nc}$. Infeasibility persists at later
+depths. Otherwise the uncut block bound with $a=U_N^{\rm nc}$, and
+$\ell(w)\ge 2n$, gives $\limsup_n U_n^{\rm nc}\le U_N^{\rm nc}$
+for each $N$, so $U_n^{\rm nc}\to v_{\rm nc}$. Replaying a virtual
+uncut trajectory from physical zero lowers its payoff relative
+to the virtual centered gain by at most $2$, using the initial
+score distance and the terminal endpoint correction. The scalar
+identity of Proposition 14.3 then gives $v_{\rm nc}\le V(e)$.
+
+A certificate implies $v_{\rm nc}\le a<L\le V(e)$. Conversely,
+if $V(e)>v_{\rm nc}$, some feasible depth gives
+$a=U_N^{\rm nc}<V(e)$, or an infeasible depth supplies $a=0$.
+The periodic supremum of §15 gives a capped witness above $a$.
+Dovetailing the depth tests and capped period enumeration therefore
+terminates exactly on the strict branch. Theorem 15.2 supplies
+the exact value at $V(e)=\Lambda=\max_s\tau_s/\ell_s$. The case
+$V(e)=v_{\rm nc}<\Lambda$ remains open in general for the original
+capped compiler, as does unrestricted Meyerovitch–Young Question 6.1.
+
+The original-return proof is from q61-original-reset-dominated.txt,
+with independent audit 6b0b1382f38dccc3b606385e, attempt 1.
+The clipped-reset cycle deletion and duration cutoff come from the
+repository's earlier common-switching-cost analysis,
+q61-two-mode-reset-cycle-exact.txt, §§2–4.
+

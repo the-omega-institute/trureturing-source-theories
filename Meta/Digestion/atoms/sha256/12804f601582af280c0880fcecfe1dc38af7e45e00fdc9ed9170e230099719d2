@@ -1,0 +1,10 @@
+## 17. Literal complementary returns and the exact inc-halt value
+
+Use the unscaled compiler of §8 for the program whose only instruction $q_0$
+increments counter 1 and jumps to Halt $H$. Its transfer parameters are
+$(b,a,r,s)=(1,10,1,10)$. Reward each of the four original $C\to P$ marks
+by adding $e$ to every entry. The constant $-1$ connectors remain unmarked,
+as in §14. Write $\rho=\sqrt2$ and let $K=\mathbb Q(\rho)$.
+The payoff and physical duration are those of §2 and of Meyerovitch–Young,
+equation (6). [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+

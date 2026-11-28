@@ -1,0 +1,37 @@
+## 14. Linear response and finite inter-mark reduction for the original matrices
+
+Use the unscaled compiler of §8 and reward $e$ on the four original
+singleton returns $C\to P$ of §10. Write $K=\mathbb Q(\sqrt2)$ and
+let $\mathcal R$ denote these marked edges. The constant $-1$ connectors
+are unmarked. Alice chooses an entire legal word $w$ before Bob
+minimizes. Bob has all nine transitions on the states $0,1,2$ and
+both his endpoints are free. Thus the physical initial score is
+$A=0$, and the actual min-plus update is
+
+$$
+ F_f^e(A)_j=\min_i(A_i+M_f(i,j)+e\mathbf1_{\mathcal R}(f)),\qquad
+ W_e(w)=\min_j F_w^e(0)_j .
+$$
+
+Here $F_w^e$ composes the updates in play order, $F_w=F_w^0$,
+and $r(w)$ counts marked occurrences. Put
+$\mu(A)=\sum_j A_j/3$ and $L_w(A)=\mu(A)-\mu(F_w(A))$.
+Monotonicity and common-shift equivariance imply sup-norm
+nonexpansiveness for every word. They also give
+$F_w^e(A)=F_w(A)+er(w)\mathbf1$. The zero-sum diagonal shifts of
+guarded matrices and the connector update
+$A\mapsto(\min A-1)\mathbf1$ give nonnegative unperturbed mean loss
+on every input. The losses telescope along the actual trajectory, so
+$W_e(w)\le er(w)-L_w(0)$.
+
+Set $B=\max_{f,i,j,l}|M_f(i,j)-M_f(i,l)|$. Comparing two column
+minima through a row minimizing one column gives
+$\operatorname{osc}(F_f^e(A))\le B$. For
+$H_T(e)=\max_{|w|=T}W_e(w)$ with free Alice endpoints, the prefix
+score at time $s\ge1$ is coordinatewise at most $(H_s(e)+B)\mathbf1$.
+Hence $H_{s+t}(e)\le H_s(e)+H_t(e)+B$. Subadditivity and bounded
+entries give the finite limit $V(e)=\lim_{T\to\infty}H_T(e)/T$.
+The connectors give $H_{T+1}^P(e)\ge H_T(e)-1$ and
+$H_T^P(e)\le H_T(e)$, where the superscript prescribes Alice's
+start at $P$ with free terminal phase. Both limits agree.
+

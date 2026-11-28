@@ -1,0 +1,73 @@
+**Proposition 19.2 (Four physical labels with reflected branches).**
+Take $W=1$, $a=\sqrt2-1$, and let $J(y)=y$ on $(0,1/2)$ and
+$J(y)=3/2-y$ on $(1/2,1)$, restricting these charts to the interiors
+of the four cells below. With one Alice vertex, four unit-duration
+loops and two complete Bob states, the following labels give a
+physical game of value $0$. Put $k=1/4$.
+
+| Label | Closed guard $I_s$ | Uncut signed action | Center gain $\tau_s$ |
+| --- | --- | --- | --- |
+| $1$ | $[0,1/2-a]$ | $y+a$ | $-ka$ |
+| $2$ | $[1/2-a,1/2]$ | $3/2-a-y$ | $k(1/2-a)$ |
+| $3$ | $[1/2,1/2+a]$ | $1/2+a-y$ | $k(1/2-a)$ |
+| $4$ | $[1/2+a,1]$ | $y-a$ | $-ka$ |
+
+**Proof.** For each row of the table take the cost matrix below with
+that row's $l_s,b_s,\tau_s$ and constant term $\kappa_s$ in the uncut
+action. The two formulas specify all four entries for each Alice loop.
+
+$$
+\begin{aligned}
+ Q_s^{(+)}
+ &=\begin{pmatrix}
+ \tau_s+\kappa_s/2 & \tau_s-\kappa_s/2-l_s\\
+ \tau_s+\kappa_s/2+b_s & \tau_s-\kappa_s/2
+ \end{pmatrix}
+ &&(s=1,4),\\
+ Q_s^{(-)}
+ &=\begin{pmatrix}
+ \tau_s+\kappa_s/2-l_s & \tau_s-\kappa_s/2\\
+ \tau_s+\kappa_s/2 & \tau_s-\kappa_s/2+b_s
+ \end{pmatrix}
+ &&(s=2,3).
+\end{aligned}
+$$
+
+In the first matrix the column switches occur at $b_s,l_s$ and the
+interior minimizing rows are $0,1$. In the second they occur at
+$l_s,b_s$ and the interior minimizing rows are $1,0$. Thus the latter
+two labels act on the physical score difference by reflection on a
+guard of positive width. The same column minima give the exact
+clipped extension and the half-distance penalty. Each closed cell
+maps into $[0,1]$, so the clipped extension preserves $[0,1]$
+on all four labels. The primitive Alice and Bob graphs are the loop
+graph and the complete two-vertex graph, respectively.
+
+The cut set is $E=\{0,1/2-a,1/2,1/2+a,1\}$. In circle coordinates the
+arc images in physical cell order are $(0,1/2-a)$, $(1/2-a,1/2)$,
+$(1-a,1)$ and $(1/2,1-a)$. On these four cells, adding $a$ in the
+chart and applying the inverse chart gives the four displayed
+actions, modulo the finitely many hits of $E$. At the middle
+physical cut $y=1/2$, labels 2 and 3 are both uncut and send it to
+$1-a$ and $a$, respectively. Both are allowable physical choices.
+
+The widths are $1/2-a,a,a,1/2-a$, so $v=0$. The continuous function
+$H(y)=k\min(y,1-y)$ has $H(y)-H(f_s(y))=\tau_s$ on each respective
+closed guard. For any $y\in X$ and $p=p_s(y)$, use $f_s(p)=f_s(y)$
+and the Lipschitz bound to get
+
+$$
+ r_s(y)+H(f_s(y))=H(p)-|y-p|/2\le H(y).
+$$
+
+This includes all four labels at all physical states. Theorem 19.1
+therefore gives the free-endpoint value $V=0$. The uncut rate of §16
+is also zero. The regular blocks give the lower bound in the limit,
+and the same potential bounds every uncut block's gain by
+$\operatorname{osc}H$ independently of its duration. Thus this
+example gives $V=v_{\rm nc}<\max_s\tau_s$, an equality below the
+upper envelope of §15.
+The critical potential has slopes $1/4$ and $-1/4$ on the two halves
+of the signed interval, with an arbitrary common additive constant.
+$\square$
+

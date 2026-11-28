@@ -1,0 +1,12 @@
+## 15. Exact two-state reduction for the original returns
+
+Assume Theorem 14.2 with $e\in K=\mathbb Q(\sqrt2)$ and a certified
+positive one-mark return. Use its cap $D$ and the family $\mathcal S$
+of Proposition 14.3. Each $s\in\mathcal S$ is a legal $P$-to-$P$
+word ending in its sole mark, with rewarded product $P_s$ and
+physical duration $\ell_s=|s|\le D$. Since the mark is $C\to P$
+with $C\ne P$, at least one edge precedes it, so $\ell_s\ge2$.
+The cap leaves the first-mark prefix and the final unmarked suffix
+unrestricted. We use the physical-rate identities of Proposition
+14.3, with zero initial score vector and both Bob endpoints free.
+

@@ -1,0 +1,134 @@
+**Theorem 18.1 (Full value of the literal inc-halt game).** Use the original
+unscaled primitive graph pair of §17, with $q_0$ incrementing counter 1 and
+jumping to $H$, all constant $-1$ connectors, and reward $e$ added to every
+entry on each of the four literal marks. With $\rho=\sqrt2$ and
+$d=(10\rho-14)/3$, the offline value is
+
+$$
+ V(e)=
+ \begin{cases}
+  0 & e\le0,\\
+  \max\{e/19,\ (e-d)/9,\ (e-5/3)/2\} & e\ge0.
+ \end{cases}
+$$
+
+This holds with free Alice endpoints and also with any prescribed Alice
+start phase. As the reward increases, physical periods of lengths $19$,
+$9$, and $2$ attain the three successive lines. The adjacent periods tie
+at $e_0=19d/10$ and $e_1=(15-2d)/7=(73-20\rho)/21$, respectively.
+Since $e_1<15/7$, this strengthens Theorem 17.2 and gives the same value
+throughout its range.
+
+**Proof.** The unrewarded guarded updates cannot increase the raw mean
+$b(A)=\sum_j A_j/3$ because the three diagonal shifts sum to zero. A
+connector loses at least $1$ in mean and outputs a scalar triple.
+For a literal mark with singleton guard $(p,q)\in\{2,3\}^2$, put
+$(a_0,a_1,a_2)=(p+q,q-2p,p-2q)$. Its three rows in units of $1/3$ are
+
+$$
+ (a_0,a_0,a_0),\qquad (a_1,a_1,a_2+3),\qquad (a_2,a_1+3,a_2).
+$$
+
+In each row column 0 is the minimum of columns 1 and 2, whose difference
+has absolute value at most $6$ in these units. Taking column minima and
+adding the common reward therefore leaves the score at $P$ of the form
+$\mathcal E(u,v)=(\min(u,v),u,v)$ with $|u-v|\le2$.
+
+A connector-free inter-mark piece goes from $P$ through the nine
+transitions of $T$ in §17, with any compiler loops inserted. Minimize its
+unrewarded mean loss over the words of length $n$ and all such
+$\mathcal E(u,v)$. The exact minima are
+
+| Physical length $n$ | Minimum loss $\ell_n$ | Maximum scaled gain $-9\ell_n$ |
+| --- | --- | --- |
+| $9,10,11$ | $d$ | $42-30\rho$ |
+| $12,13$ | $d\rho/2$ | $-30+21\rho$ |
+| $14,15,16,17$ | $d/2$ | $21-15\rho$ |
+| $18$ | $(46\rho-65)/3$ | $195-138\rho$ |
+
+To reproduce the table, use the branch enumeration and matrices
+$\widehat M=3M$ of §§8 and 17, including all guarded loops. Every branch is
+a legal Alice edge at its source phase. Its guard specifies tightness of
+the Bob update. Propagate the two inputs $(-6,-6,0)$ and $(0,6,0)$ by
+$X'_j=\min_i(X_i+\widehat M_{ij})$. These are the endpoints of
+$(\min(Y,0),Y,0)$ for $Y=3(u-v)\in[-6,6]$, after removing the common
+translation. If $L_j,U_j$ are the propagated endpoint scores, the output
+at every intermediate $Y$ is
+
+$$
+ f_j(Y)=\min(Y+L_j+6,U_j).
+$$
+
+Indeed the scaled min-plus product of any nonempty prefix makes
+$f_j(Y)=\min(Y+\alpha_j,\beta_j)$, with $\alpha_j$ the minimum of
+product entries in rows 0 and 1 of column $j$ and $\beta_j$ the minimum in
+rows 0 and 2. Substituting $Y=\pm6$ recovers the displayed formula since
+$Y+\beta_j+6\ge\beta_j$ and $\alpha_j+6\ge Y+\alpha_j$. The empty
+prefix also satisfies the formula. Evaluate
+$G(Y)=\sum_j f_j(Y)-Y-\min(Y,0)$ at $-6,0,6$ and the three points
+$U_j-L_j-6$ to maximize nine times the unscaled mean gain. These are
+the breakpoints and endpoints since $0\le U_j-L_j\le12$.
+
+Start with the initial pair at $P$ and extend along every outgoing
+guarded branch. Keep pairs by elapsed length and Alice phase, placing
+final marks in terminal buckets. Deduplicate and retain the entrywise Pareto
+maxima of the six endpoint scores in each nonterminal bucket.
+Reconstruction preserves their pointwise order in $Y$, and min-plus
+monotonicity preserves it through every legal suffix, so this pruning
+preserves terminal maxima. For a prefix whose earliest completion is
+at length $m$ (elapsed length plus the remaining transitions of $T$),
+discard it if $m>18$ or if $\max G<-9\ell_m$. The table targets
+$-9\ell_n$ are nondecreasing with $n$. Raw-mean nonincrease along every
+unrewarded edge gives $G_{\rm final}(Y)\le G_{\rm prefix}(Y)$ at the same
+input. Hence every eligible completion of a prefix discarded by the
+gain cutoff falls strictly below its length-$n$ target. The replay
+compares differences $a+b\rho$ by sign, comparing $a^2$ with $2b^2$
+when the terms have opposite signs. It finds the largest retained
+$G$ at each terminal length equal to its target and checks a legal
+word and input attaining it. It also checks $\ell_n>0$ and
+$\ell_n\ge(19-n)d/10$, with equality in the latter at $n=9,14$.
+
+For physical witnesses, use the zero-based branch indices of §17. The
+word on $T$ with indices $(4,4,1,5,5,1,5,5,0)$ maps zero to
+$-d\mathbf 1$ before reward. Insert the cleanup loops with indices
+$(1,5,1,5,5,1,5,1,5,5)$ before its mark to obtain the 19-edge word
+mapping zero to zero. Inserting only the first five gives a 14-edge word
+mapping zero to $-(d/2)\mathbf 1$, whose line also ties at $e_0$.
+The table and the connector loss give $19$ as the shortest zero-loss
+marked return from physical zero at $P$ with a single final mark.
+The connector $P\to C$ followed by return branch 0 gives the two-edge
+word with unrewarded output $-(5/3)\mathbf 1$ as in Theorem 17.2.
+All of these words act by translation on scalar input scores. Repetition
+with a bounded final partial copy attains the respective rates, and a
+single connector to $P$ accommodates any other prescribed start.
+
+For $e\ge0$, let $\lambda$ be the displayed maximum. A guarded piece of
+length $n\ge19$ gains at most $e\le n\lambda$. For $9\le n\le18$ the rate
+is at most $(e-\ell_n)/n$. At $e_0$ the loss inequality puts it below or
+on the common 9- and 19-edge lines. Its slope $1/n$ is between $1/19$
+and $1/9$, so those two lines bound it on either side of $e_0$.
+If a piece's last connector lands at $P$, it takes at least nine more
+edges and gains at most $e-1\le e-d\le 9\lambda$. If the last connector
+lands elsewhere, the next guarded edge loses at least $2/3$ in mean on
+its scalar input by the column-0 deficit in Theorem 17.2. The piece then
+uses at least two edges and gains at most $e-5/3\le2\lambda$.
+The two-edge line is negative at $e_0<5/3$ and crosses the 9-edge line
+at $e_1$, after which its larger slope makes it optimal.
+
+The prefix through the first mark gains at most $e$ and the unmarked
+suffix cannot increase mean. Thus the terminal minimum is at most
+$e+N\lambda$ over $N$ edges, including for a word without marks.
+For $e\le0$ the mean cannot increase anywhere. The tight advance-x
+loops at $P$ from zero keep mean zero and their terminal minimum at
+least $-2/3$ at every horizon. The same bounded-payoff argument applies
+after a starting connector to $P$. Dividing by the horizon proves the
+claimed value. $\square$
+
+This is an ordinary proof with exact arithmetic replay over $K$.
+The replay in `q61-inc-halt-small-reward-proof.txt` uses the compiler in
+`q61-two-coordinate-decision.txt` and evaluates 168,498 extensions in
+the table calculation. The Lean verification reported in §17 concerns
+the separate general rotation criterion. General Meyerovitch–Young
+Question 6.1 remains open.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

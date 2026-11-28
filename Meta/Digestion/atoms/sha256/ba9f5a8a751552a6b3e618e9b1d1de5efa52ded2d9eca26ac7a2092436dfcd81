@@ -1,0 +1,19 @@
+**Nonhalting example.** Let $q_0$ test counter 1, loop back to itself
+on zero, and decrement and jump to Halt on a positive input.
+The zero-counter run stays at $q_0$, while its positive row
+$(2,5,2,5)$ gives a one-arrow path. Here $h=1$, $m=3$, $S=21/2$,
+and $\Lambda=72$, giving $e^2/144\le V(e)\le5832e^2$ for
+$0<e\le1$. At $e=1/10$, use 14 left loops, no right loops and five
+cleanup loops. With half-open target lifts, the tested lifts
+just before the two corrections are $13-29\theta$ and
+$70\theta-28$, both within $1/60$ of $1$. Cleanup reaches zero
+exactly and selects the mark with $z=(2,2)$. In the actual
+min-plus recurrence the score after the 27-edge prefix,
+multiplied by $3$, is $(177,183,183)-128\sqrt2\,\mathbf1$.
+The last matrix, multiplied by $3$ before reward, is
+$$
+ \begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix}.
+$$
+Thus the 28-edge word returns to $P$ with every rewarded score
+equal to $(1813/10-128\sqrt2)/3>1/20$.
+

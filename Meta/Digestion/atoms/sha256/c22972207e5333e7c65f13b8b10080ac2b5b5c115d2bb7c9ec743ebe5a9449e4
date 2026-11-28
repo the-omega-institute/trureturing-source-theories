@@ -1,0 +1,66 @@
+**Theorem 17.1 (Nonperiodic optima for two literal return families).**
+The equal-duration pair $E_+,E_-$ specified below has restricted value
+
+$$
+ V_E(e)=\frac{e+(-18+10\rho)/3}{9}.
+$$
+
+For the unequal-duration pair $U_+,U_-$, the restricted value is
+
+$$
+ V_U(e)=\frac{(3-2\rho)e-19+40\rho/3}{13-8\rho}
+ \qquad
+ \left(\frac{-5+7\rho}{3}\le e\le\frac{34-17\rho}{3}\right).
+$$
+
+The value in each case is optimized over arbitrary concatenations of its two
+words, from zero Bob scores. An uncut irrational rotation attains the value.
+Every eventually periodic concatenation has strictly smaller rate for the
+equal-duration pair at every $e$, and for the unequal-duration pair in the
+interior of its displayed interval.
+
+**Proof.** The tag lists $T$ and $T'$ specify the following guarded operations.
+In $T$ take the rows in order, omitting the transfer loop. In $T'$ take all
+the rows. The tests require the indicated source circle coordinates to be
+zero modulo one. The return has literal target $(0,0)$ at $P$.
+
+| Tag | Phases | Integer displacement | Tested coordinates |
+| --- | --- | --- | --- |
+| prelude | $P\to X$ | $(0,0)$ | none |
+| after-x | $X\to Y$ | $(0,0)$ | $1$ |
+| seed | $Y\to S$ | $(1,0)$ | $1,2$ |
+| start-machine | $S\to q_0$ | $(0,0)$ | $2$ |
+| inc-entry | $q_0\to L$ | $(-1,0)$ | $2$ |
+| inc-first-exit | $L\to R$ | $(10,0)$ | $1$ |
+| inc-transfer | $R\to R$ | $(1,-1)$ | none |
+| inc-second-exit | $R\to H$ | $(0,0)$ | $2$ |
+| halt | $H\to C$ | $(0,0)$ | $2$ |
+| return | $C\to P$ | $(0,0)$ | $1,2$ |
+
+Here the inc tags denote the corresponding operations of the $q_0$ transfer.
+The following branch indices are zero based. For a displacement $d$ on an
+edge $v\to v'$ set $c_P=0$ and $c_v=2$ for every other phase. For each axis
+$i=1,2$, take source intervals $[0,0],[1,1]$ in that order if tested,
+and $[0,1]$ otherwise. For each such interval $[p,q]$, visit wraps
+$k=-|d_i|-1,\ldots,|d_i|+1$ in increasing order. With
+$\sigma=(\rho-1)d_i-k$, keep each interval
+
+$$
+ [\max(p,-\sigma),\,\min(q,t_{\max}-\sigma)]
+$$
+
+whose lower endpoint is at most its upper endpoint. Here $t_{\max}=0$
+for the return and $1$ otherwise. Add $c_v$ to its endpoints to obtain
+$l_i,u_i$, and put $\eta_i=c_{v'}-c_v+\sigma$. Number the Cartesian
+product of the two retained lists with axis 2 varying fastest.
+Each index specifies a legal Alice edge. Its guard describes when the
+diagonal candidates attain the Bob minima.
+
+| Word | List | Branch indices |
+| --- | --- | --- |
+| $B_+$ | $T$ | $(4,5,5,11,7,5,5,5,2)$ |
+| $B_-$ | $T$ | $(4,5,5,11,7,4,11,11,2)$ |
+| $E_+$ | $T$ | $(1,11,5,11,7,5,5,5,2)$ |
+| $E_-$ | $T$ | $(4,5,5,11,0,5,11,5,2)$ |
+| $U_+$ | $T$ | $(4,1,6,11,7,5,5,5,2)$ |
+| $U_-$ | $T'$ | $(4,5,5,11,0,5,1,5,5,2)$ |

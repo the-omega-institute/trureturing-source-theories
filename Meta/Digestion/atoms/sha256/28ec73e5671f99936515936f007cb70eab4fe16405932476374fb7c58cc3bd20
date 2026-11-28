@@ -1,0 +1,10 @@
+**Certificate validation.** On coefficient line $q=a+nv$, set $k=p+\lfloor n\alpha\rfloor v$. With $\{r\}=r-\lfloor r\rfloor$, the score is
+
+$$
+ z=\alpha a+k+v\{n\alpha\}.
+$$
+
+Boundedness of $D_u$ gives a computable finite integer range for each component of $k$. For instance, coordinate bounds on $D_u-\alpha a$ can be enlarged by $|v_j|$ in coordinate $j$. Call the corresponding finitely many choices $(u,a,v,k)$ charts. Replacing $\{n\alpha\}$ by $0\le t\le 1$ gives a compact segment in each chart. The closure of $S_u$ is contained in their union intersected with $D_u$, including limits with $t=1$. Let $\mathcal H_u$ be the finite collection of their full affine lines, with the chart data retained. In particular the physical reachable closure has empty interior in the projective plane.
+
+For fixed source chart and chamber, write $d=d^{(0)}+\alpha b$ with $d^{(0)},b\in\mathbb Z^2$. The output irrational coefficient is $Ta+b+nTv$. If $Tv=0$, membership of this fixed vector in the target coefficient lines is an integer linear test. Otherwise a coincident target coefficient line contains every output coefficient, because its direction is primitive. A parallel distinct line contributes nothing, and a transverse line contributes at most one integer $n$, obtained by solving the intersection equations. The source polytope, the chamber and the target polytope tests are comparisons of $\{n\alpha\}$ with cuts in $K$ after constant inequalities have been evaluated. Failure of inclusion is thus a Boolean combination of these comparisons and a finite list of exact integer tests. Check all exceptional indices directly. For the remaining indices, split $[0,1)$ at the cuts. Every nonempty open cell occurs along each integer tail by irrational rotation, and each singleton $\beta\in[0,1)$ is hit precisely if $\beta=r+\alpha s$ has $s=n\in\mathbb Z$ and $r\in\mathbb Z$, with $n$ among the remaining indices. This also handles isolated failures and endpoints. Checking every chamber and chart, together with the direct zero tests, proves decidability of validity.
+

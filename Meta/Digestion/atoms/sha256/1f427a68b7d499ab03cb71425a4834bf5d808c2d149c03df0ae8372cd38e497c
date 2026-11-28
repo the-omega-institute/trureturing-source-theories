@@ -1,0 +1,74 @@
+**Theorem 15.2 (Ceiling, closed support and finite bounds).**
+Write $I_s=I(Q_s)$, $\tau_s=\tau(Q_s)$ and $f_s=f_{Q_s}$.
+Define the upper envelope and critical labels by
+
+$$
+ \Lambda=\max_{s\in\mathcal S}\frac{\tau_s}{\ell_s}\in K,\qquad
+ \mathcal S_*=\{s\in\mathcal S:\tau_s=\Lambda\ell_s\}.
+$$
+
+With $E_0=X$ and
+$E_{n+1}=\bigcup_{s\in\mathcal S_*}(X\cap I_s\cap f_s^{-1}(E_n))$,
+one has $V(e)=\Lambda$ exactly when $E_n\ne\varnothing$ for
+every $n$. For every integer $N\ge1$, set
+
+$$
+ U_N=\max_{w\in\mathcal S^N}
+ \frac{\tau(Q_w)-\tfrac12\operatorname{dist}(X,I(Q_w))}{\ell(w)}.
+$$
+
+Then $U_N$ is computable exactly in $K$ and
+$V(e)\le U_N\le\min\{\Lambda,V(e)+1/N\}$. Also
+$E_N=\varnothing$ exactly when $U_N<\Lambda$.
+
+**Proof.** The deficit in one step from $y$ is
+$\Lambda\ell_s-\tau_s+\operatorname{dist}(y,I_s)/2\ge0$.
+It vanishes exactly for critical $s$ with $y\in I_s$.
+The recursion therefore describes the starts of $n$ consecutive
+zero-deficit steps. The sets are nested by truncation. The
+restriction of $f_s$ to $I_s$ is an affine isometry with
+coefficients in $K$, so the recursion computes finite unions
+of closed $K$-endpoint intervals, including singletons.
+
+For each $w\in\mathcal S^N$ the normal form for the whole
+product gives its maximal centered gain on $X$ as the numerator
+of $U_N$. Interval distance and all the finite products and
+comparisons use ordered arithmetic in $K$. The maximum is
+attained. Summing the step deficits gives $U_N\le\Lambda$, with
+equality exactly when some length-$N$ word has zero total
+deficit from a point of $X$, equivalently $E_N\ne\varnothing$.
+The complete $N$-label blocks of a physical marked body together
+gain at most $U_N$ times their total physical duration. Each block
+starts in $X$, and the fewer than $N$ remaining labels have
+uniformly bounded gain and duration for fixed $N$. The physical
+scalar-rate identity gives $V(e)\le U_N$. In particular equality
+$V(e)=\Lambda$ forces nonempty support at every depth.
+
+Conversely, if every $E_n$ survives, nested compactness gives
+a common start $y_0$. Finite branching of the feasible label
+words at that start gives an infinite sequence with zero
+deficit at every step, by choosing at each stage an extension
+having arbitrarily long continuations. From the virtual score
+$\mathcal E(y_0/2,-y_0/2)$, the center gains exactly $\Lambda$
+times the physical duration. Replay the same legal
+labels after a fixed physical prefix ending at a mark. Every
+word map is sup-norm nonexpansive by monotonicity and common-shift
+equivariance. The difference between the physical and virtual
+centers is therefore bounded uniformly by the initial score
+distance. The free-endpoint payoff differs from the physical
+center by at most $1$, and the fixed prefix has vanishing effect
+on the normalized rate. This gives rate $\Lambda$ and hence
+$V(e)=\Lambda\in K$. If $V(e)<\Lambda$, some depth is empty
+and gives the exact strict-gap certificate $V(e)\le U_N<\Lambda$.
+
+To bound the approximation error, choose a maximizing word $w$
+and signed input $y\in X$ for $U_N$. Start virtually at
+$\mathcal E(y/2,-y/2)$, whose center is zero and sup norm is
+$|y|/2\le1$. The output center is $U_N\ell(w)$, and its
+free-endpoint minimum is at least $U_N\ell(w)-1$. Comparing
+with physical zero by nonexpansiveness yields
+$m=\min F_w^e(0)\ge U_N\ell(w)-2$. By monotonicity and common-shift
+equivariance, $\min F_{w^k}^e(0)\ge km$ for all $k\ge1$.
+The repetitions are legal at $P$, so $V(e)\ge m/\ell(w)$.
+Since $\ell(w)\ge2N$, this gives $U_N-V(e)\le1/N$. $\square$
+

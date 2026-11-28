@@ -1,0 +1,29 @@
+**Interpretation over one rotation word.** The construction also works on fibres without an invariance hypothesis and can impose extra closed affine guards over $K$. Represent a score by every chart to which it belongs. Retain a labelled edge between two representations only when both endpoints lie in the specified fibres, the chamber and guard hold, and the output equals the actual score represented at the target.
+
+For aligned coefficient lines with $Tv\ne0$, the target index satisfies
+
+$$
+ Ta+b=a'+cv',\qquad Tv=hv',\qquad n'=hn+c,
+ \qquad c,h\in\mathbb Z,\quad h\ne0 .
+$$
+
+Primes refer to the target chart and integrality follows from primitivity of $v'$. The output equality is affine in $t=\{n\alpha\}$ on the finitely many pieces defined by $\lfloor ht+c\alpha\rfloor$, since $\{n'\alpha\}=\{ht+c\alpha\}$. These tests retain the chart offset $k'$ through the actual score equality. If $Tv=0$, the affine image of a fixed source chart is one score, so the target chart index is fixed, with the source still subject to the tests. In a transverse coefficient intersection both indices are fixed. Parallel distinct lines give no edges. Call the fixed-target cases exceptional edges.
+
+Define the width of $v$ to be $\max(0,v_1,v_2)-\min(0,v_1,v_2)$. Three distinct predecessors give an integral projective permutation with integral inverse. It preserves width and primitivity, so the aligned multiplier is $h=\pm1$. A repeated predecessor gives at most two levels among the components of the normalized output triple. If $Tv\ne0$, the primitive output direction has width one and $1\le |h|\le\operatorname{width}(v)$. Thus a rank-one branch can carry the index and can multiply it when the source width exceeds one.
+
+For a width-one chart use index $m=n$. For a chart of width $W>1$ make $W$ copies indexed by $\ell=1,\ldots,W$, with $m=\ell n$. Keep permutations within the same copy number. For an aligned drop from width $W>1$ to one, use the source copy $\ell=|h|$. Every aligned transition now has the form $m'=\pm m+c_0$ with a fixed integer $c_0$. Let exceptional edges connect all compatible copies. Every represented edge is exact. Conversely, choose charts and branches along an arbitrary finite physical path. Between successive exceptional edges, the width can drop from greater than one to one at most once. On the wider prefix use the copy number given by that drop, or any common copy number if there is no drop. This yields a lift with all Alice labels and the full length, including on the initial and final portions. A start or query uses all its representations. Each physical vertex has uniformly finitely many representations, so finiteness of the lifted reachable set is equivalent to physical finiteness.
+
+Fold $m$ to the nonnegative position $M=|m|$ with the sign in finite control and one sign convention at zero. Take $P$ divisible by all copy numbers. Label position $M$ by its residue modulo $P$ and by comparisons of $\{M\alpha/P\}$ with finitely many cuts in $K$, including $0$ to account for the wrap of the fractional part. The residue tests $\ell\mid m$, and on a valid copy
+
+$$
+ \{n\alpha\}=\bigl\{ (P/\ell)\operatorname{sgn}(m)\{M\alpha/P\}\bigr\}.
+$$
+
+The floor changes, affine guards and endpoint tests produce only finitely many cuts. On each sign track the relation $m'=\pm m+c_0$ gives a fixed displacement and target sign for $M>|c_0|$. The remaining positions form a finite table. Fixed displacements use finitely many successor steps. Exact index tests, including the fixed endpoints of exceptional edges, are first-order definable in the linear order. This gives a finite-track first-order interpretation of the graph in the labelled one-sided word.
+
+The word is computable and has an effective generalized almost-periodicity regulator. Each cut is hit at a computable position or never, by comparing the two field coefficients in $M\alpha/P-\beta\in\mathbb Z$. Beyond a computable prefix there are no cut hits or additional fixed-position marks. For factors of length $r$, fix the starting residue modulo $P$ and pull the cuts back by the first $r$ rotation shifts. Their open cells determine all factors on the tail. Along the chosen residue the step is rotation by $\alpha$. For each nonempty open cell, search for a finite collection of its backward translates by consecutive steps whose union covers the circle. Exact interval comparison decides each cover test, and minimality and compactness ensure termination. This gives computable gap bounds in ordinary word positions for all factors occurring on the tail. Every other factor can start only in the finite prefix. The effective generalized almost-periodicity criterion of Muchnik, Pritykin and Semenov gives a decision procedure for the monadic second-order theory of the word [4].
+
+Use a monadic set per track to express reachability. A vertex is reachable if it lies in every tuple of sets containing the starts and closed under edges. The finite-path reachable set itself is one such closed tuple. Finiteness says that some word position bounds all reachable representatives. A query in $K^2$ first tests membership in the scaled lattice, then computes its chart indices and tests reachability of any of its representations at the requested phases. These sentences give the physical decisions by path lifting.
+
+If the physical graph is finite, enumerate it from the zero starts using exact arithmetic in $K$, with weight $m(F_e(z))-m(z)$ on each edge, where $m(A)=\min_j A_j$. These weights telescope to $W(w)$. The maximum reachable cycle mean bounds every long path from above up to an additive constant, by deleting cycles and bounding the remaining simple path. A path to a maximizing cycle followed by repetitions achieves that mean in the limit. Finite cycle computation and division by the common scale give $V$ in the original units.
+
