@@ -393,3 +393,148 @@ Enumerate finite words for (1) and (2) and evaluate the recurrence or guards exa
 **结果范围。** On this family $V=0\in K$ and for every $\tau\in K$ the closed comparison $V\ge\tau$ holds exactly when $\tau\le0$. Arbitrarily long tight walks already exist at $P$ on every input. The undecidable predicates require an exact finite payoff, a specified tight branch, a real tight cycle, or periodic optimality. Exact finite-time value recovery and field membership for general primitive games in Question 6.1 remain open. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 10. A return reward and undecidable differentiability
+
+Use the unscaled game of Theorem 8.1. Let $R$ consist of the four guarded
+$C\to P$ edges whose literal target is $z=0$. In particular, the
+constant-matrix connector from $C$ to $P$ is unmarked. For a parameter
+$\varepsilon\in\mathbb R$, put
+$$
+ M_e^\varepsilon(i,j)=M_e(i,j)+\varepsilon\mathbf{1}_{e\in R}.
+$$
+The graphs still have positive adjacency. Since $K=\mathbb Q(\sqrt2)$
+contains $\mathbb Q$, every rational $\varepsilon$ gives a game with
+payoffs in $K$. Let $V(\varepsilon)$ be the offline value of this game
+in the convention of §2 and [1, equation (6)].
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+
+**Theorem 10.1.** For every compiled CM2 instance, $V(\varepsilon)=0$
+for $\varepsilon\le 0$, and $V'_+(0)$ exists in $[0,1]$. It is
+positive exactly when the instance halts. On this effective family,
+differentiability at zero is undecidable and nondifferentiability at
+zero is recursively enumerable complete under computable many-one
+reductions. The same classification holds for difference quotients
+along rational parameters.
+
+**Proof.** Write $F_w^\varepsilon$ for the composition of the
+perturbed endpoint maps along a legal Alice walk $w$, and $r(w)$
+for the number of its marked edge occurrences. Write $F_w=F_w^0$
+and let $\mathbf{1}$ denote the all-ones score vector. A common
+input shift commutes with each endpoint update by the minimum
+formula of Definition 2.1. The matrix perturbation adds precisely
+$\varepsilon\mathbf{1}_{e\in R}$ to every output coordinate of
+edge $e$. Induction gives, for every real input score $A$,
+$$
+ F_w^\varepsilon(A)=F_w(A)+\varepsilon r(w)\mathbf{1},\qquad
+ W_\varepsilon(w)=W_0(w)+\varepsilon r(w),
+$$
+where $W_\varepsilon(w)=\min_j F_w^\varepsilon(0)_j$ uses both
+Bob endpoints free. The normalized trajectory and the unperturbed
+tightness tests along it are therefore independent of $\varepsilon$.
+
+For a positive horizon $n$, let $v_n(\varepsilon)$ be $1/n$
+times the maximum of $W_\varepsilon(w)$ over all legal length-$n$
+Alice walks with free endpoints. The maximum is over a finite
+nonempty set. It is a maximum of affine functions with slopes
+$r(w)/n\in[0,1]$ after normalization, so $v_n$ is convex,
+nondecreasing and $1$-Lipschitz. For each fixed real $\varepsilon$
+the costs are bounded and the exact-length connectors of §2 still
+exist. Its value-limit argument thus applies to give
+$V(\varepsilon)=\lim_{n\to\infty}v_n(\varepsilon)$. Pointwise
+convergence preserves convexity, monotonicity and the Lipschitz
+bound.
+
+At every horizon §8 supplies a tight physical word of unmarked
+preparation loops at $P$ with payoff at least $-2/3$. This
+gives $V(\varepsilon)\ge0$ at every parameter. Every unperturbed
+word has nonpositive payoff by the mean bound of §8. Hence the
+exact shift gives $V(\varepsilon)=0$ for $\varepsilon\le0$.
+Convexity makes $V(\varepsilon)/\varepsilon$ nondecreasing on
+$\varepsilon>0$, and the Lipschitz bound places it in $[0,1]$.
+Thus its limit as $\varepsilon\downarrow0$ exists and is the right
+derivative. The left derivative is zero.
+
+If the instance halts, §8 gives a positive-length tight word $u$
+from $P$ back to $P$ that traverses the designated return and
+satisfies $F_u(0)=0$. If $p=|u|$, then $F_{u^k}(0)=0$ and
+$W_\varepsilon(u^k)=k\varepsilon r(u)$. Maximizing at horizons
+$kp$ and using the value limit gives
+$V(\varepsilon)\ge\varepsilon r(u)/p$ for $\varepsilon\ge0$.
+In particular $V'_+(0)\ge 1/p>0$.
+
+Suppose the instance does not halt. In a tight unperturbed walk
+from any real virtual input, the first marked edge ends at $P$
+with projective score zero. Its raw score is a constant vector,
+so shift equivariance gives the same tightness and normalized
+trajectory on the suffix as starting from physical zero at $P$.
+The prelude and completed-passage analysis of §8 then forces
+halting if the suffix takes another marked edge. Thus every such
+tight walk has at most one mark.
+
+Let $B=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|$, and take the compact
+set of normalized triples
+$$
+ D=\{A\in\mathbb R^3:A_0=0,\ \max_j A_j-\min_j A_j\le B\}.
+$$
+It contains zero. Comparing two output column minima using a row
+that minimizes one of them gives output spread at most $B$ from
+any input. The same bound holds for the perturbed matrices because
+the row differences are identical. Consequently every block of a
+physical walk starts at a score whose normalization belongs to $D$.
+
+Fix $N\ge1$. For each legal length-$N$ walk $w$ with
+$r(w)\ge2$, the unperturbed mean loss
+$L_w(A)=b(A)-b(F_w(A))$ is continuous on $D$. It is a sum of
+nonnegative step losses by §8, and zero would make the whole walk
+tight. Hence $L_w>0$ on $D$, including its boundary and inputs
+that need not be physically reachable. If there are walks of this
+kind, their finite collection has a common attained positive
+minimum $\ell_N=\min_{w,\,A\in D} L_w(A)$. For
+$0\le\varepsilon\le\ell_N/N$ each such block has perturbed mean
+increment $\varepsilon r(w)-L_w(A)\le0$. The loss can be evaluated
+at the normalized block input because it is invariant under common
+score shifts. A block with at most one mark has mean increment at
+most $\varepsilon$. If the collection is empty, that latter bound
+holds for every full block at every $\varepsilon\ge0$.
+
+Starting at raw zero, split any length-$n$ Alice walk into
+$\lfloor n/N\rfloor$ full blocks and a remainder of $n\bmod N$
+edges. Each remainder edge contributes at most $\varepsilon$ to the mean.
+The terminal minimum is bounded by the terminal mean, so uniformly
+over all legal walks the payoff is at most
+$\varepsilon(\lfloor n/N\rfloor+n\bmod N)$. Maximizing, dividing
+by $n$, and taking the limit gives
+$0\le V(\varepsilon)\le\varepsilon/N$ on a positive right-hand
+interval for each $N$. Consequently $V'_+(0)=0$.
+Both one-sided limits also hold on restriction to rational
+parameters.
+
+The compiler in §8 followed by the marking of $R$ is computable.
+It reduces CM2 halting to nondifferentiability and CM2 nonhalting
+to differentiability. In the other direction, detect marks from the
+matrix slopes and identify $P$ as their common target. Enumerate
+positive-length walks from $P$ back to $P$ with a mark and check
+$F_w(0)=0$ over $K$.
+Each check is exact by field arithmetic and order comparison.
+The halting case supplies such a word. Any such word has zero total
+unperturbed mean loss and is tight, so its marked return forces
+halting by §8. This search semidecides nondifferentiability and
+reduces it to the halting of the search program. The CM2 hardness
+input and its many-one reductions are those cited in §9, [5, Definition
+2 and Theorem 6] and [6].
+[CM2](https://doi.org/10.4230/LIPIcs.FSCD.2022.16) ·
+[MM2 halting](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/MM2_undec.v) ·
+[Zero-counter reduction](https://github.com/uds-psl/coq-library-undecidability/blob/master/theories/MinskyMachines/Reductions/MM2_HALTING_to_MM2_ZERO_HALTING.v)
+
+The ordinary proof above concerns response at the known value
+$V(0)=0$. For general primitive games, the questions of exact
+value computation at a single input and membership of that value
+in $K$ remain open [1, Question 6.1].
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 11. 来源与形式化范围
+
+The return-reward proof uses the construction and sources in §§8–9. An independent Codex CLI review through SSHX verified Theorem 10.1, including the projective reset at arbitrary virtual scores and the finite certificate for recursive enumerability. The Lean result proves the shift of the physical free-endpoint word payoff and the compact finite-block estimate. The equivalence with CM2 halting in Theorem 10.1 has an ordinary mathematical proof.
+
+## 追加锚（本行以下为增补区）
