@@ -1708,3 +1708,280 @@ repository's earlier common-switching-cost analysis,
 q61-two-mode-reset-cycle-exact.txt, §§2–4.
 
 ## 追加锚（本行以下为增补区）
+
+## 17. Literal complementary returns and the exact inc-halt value
+
+Use the unscaled compiler of §8 for the program whose only instruction $q_0$
+increments counter 1 and jumps to Halt $H$. Its transfer parameters are
+$(b,a,r,s)=(1,10,1,10)$. Reward each of the four original $C\to P$ marks
+by adding $e$ to every entry. The constant $-1$ connectors remain unmarked,
+as in §14. Write $\rho=\sqrt2$ and let $K=\mathbb Q(\rho)$.
+The payoff and physical duration are those of §2 and of Meyerovitch–Young,
+equation (6). [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+
+**Theorem 17.1 (Nonperiodic optima for two literal return families).**
+The equal-duration pair $E_+,E_-$ specified below has restricted value
+
+$$
+ V_E(e)=\frac{e+(-18+10\rho)/3}{9}.
+$$
+
+For the unequal-duration pair $U_+,U_-$, the restricted value is
+
+$$
+ V_U(e)=\frac{(3-2\rho)e-19+40\rho/3}{13-8\rho}
+ \qquad
+ \left(\frac{-5+7\rho}{3}\le e\le\frac{34-17\rho}{3}\right).
+$$
+
+The value in each case is optimized over arbitrary concatenations of its two
+words, from zero Bob scores. An uncut irrational rotation attains the value.
+Every eventually periodic concatenation has strictly smaller rate for the
+equal-duration pair at every $e$, and for the unequal-duration pair in the
+interior of its displayed interval.
+
+**Proof.** The tag lists $T$ and $T'$ specify the following guarded operations.
+In $T$ take the rows in order, omitting the transfer loop. In $T'$ take all
+the rows. The tests require the indicated source circle coordinates to be
+zero modulo one. The return has literal target $(0,0)$ at $P$.
+
+| Tag | Phases | Integer displacement | Tested coordinates |
+| --- | --- | --- | --- |
+| prelude | $P\to X$ | $(0,0)$ | none |
+| after-x | $X\to Y$ | $(0,0)$ | $1$ |
+| seed | $Y\to S$ | $(1,0)$ | $1,2$ |
+| start-machine | $S\to q_0$ | $(0,0)$ | $2$ |
+| inc-entry | $q_0\to L$ | $(-1,0)$ | $2$ |
+| inc-first-exit | $L\to R$ | $(10,0)$ | $1$ |
+| inc-transfer | $R\to R$ | $(1,-1)$ | none |
+| inc-second-exit | $R\to H$ | $(0,0)$ | $2$ |
+| halt | $H\to C$ | $(0,0)$ | $2$ |
+| return | $C\to P$ | $(0,0)$ | $1,2$ |
+
+Here the inc tags denote the corresponding operations of the $q_0$ transfer.
+The following branch indices are zero based. For a displacement $d$ on an
+edge $v\to v'$ set $c_P=0$ and $c_v=2$ for every other phase. For each axis
+$i=1,2$, take source intervals $[0,0],[1,1]$ in that order if tested,
+and $[0,1]$ otherwise. For each such interval $[p,q]$, visit wraps
+$k=-|d_i|-1,\ldots,|d_i|+1$ in increasing order. With
+$\sigma=(\rho-1)d_i-k$, keep each interval
+
+$$
+ [\max(p,-\sigma),\,\min(q,t_{\max}-\sigma)]
+$$
+
+whose lower endpoint is at most its upper endpoint. Here $t_{\max}=0$
+for the return and $1$ otherwise. Add $c_v$ to its endpoints to obtain
+$l_i,u_i$, and put $\eta_i=c_{v'}-c_v+\sigma$. Number the Cartesian
+product of the two retained lists with axis 2 varying fastest.
+Each index specifies a legal Alice edge. Its guard describes when the
+diagonal candidates attain the Bob minima.
+
+| Word | List | Branch indices |
+| --- | --- | --- |
+| $B_+$ | $T$ | $(4,5,5,11,7,5,5,5,2)$ |
+| $B_-$ | $T$ | $(4,5,5,11,7,4,11,11,2)$ |
+| $E_+$ | $T$ | $(1,11,5,11,7,5,5,5,2)$ |
+| $E_-$ | $T$ | $(4,5,5,11,0,5,11,5,2)$ |
+| $U_+$ | $T$ | $(4,1,6,11,7,5,5,5,2)$ |
+| $U_-$ | $T'$ | $(4,5,5,11,0,5,1,5,5,2)$ |
+
+The unrewarded matrix of a branch in units of $1/3$ is the array
+$\widehat M=3M$ of §8. Its entries are given by
+
+$$
+ \widehat M_{ij}=3\eta_j-\eta_1-\eta_2+3C_{ij},
+ \qquad
+ \eta_0=0,\qquad
+ C=\begin{pmatrix}
+ 0&u_1&u_2\\
+ -l_1&0&1\\
+ -l_2&1&0
+ \end{pmatrix}.
+$$
+
+To reproduce the products, initialize $P_w$ to the first $\widehat M$ of
+the word and update its entries for each subsequent $\widehat M$ by
+$(P_w)_{ij}\leftarrow\min_{0\le k\le 2}((P_w)_{ik}+\widehat M_{kj})$,
+using the old array throughout each update. Include the last mark before
+taking the minima for compression. In each row of a mark, column 0
+equals the minimum of columns 1 and 2, and the product preserves this
+identity. Consequently $\mathcal E(u,v)=(\min(u,v),u,v)$ is the exact
+score representation at the return boundaries, with terminal payoff
+$\min(u,v)$. Substitution of $\mathcal E(u,v)$ in the three-state update
+gives the rewarded two-state matrix $Q_w$ by
+
+$$
+ 3(Q_w(i,j)-e)=\min\bigl((P_w)_{0j},(P_w)_{ij}\bigr),
+ \qquad i,j\in\{1,2\}.
+$$
+
+The recurrence gives the following arrays $3(Q_w-eJ)$, where $J$ is the
+two-by-two all-ones matrix. All the branch bounds, additions and minima
+in this replay are exact in $K$.
+
+$$
+\begin{aligned}
+ B_+,E_+&:\quad
+ \begin{pmatrix}-32+20\rho&13-10\rho\\10-10\rho&10-10\rho\end{pmatrix},
+ & B_-&:\quad
+ \begin{pmatrix}-35+20\rho&-32+20\rho\\-35+20\rho&10-10\rho\end{pmatrix},\\
+ E_-&:\quad
+ \begin{pmatrix}-33+20\rho&-30+20\rho\\-33+20\rho&12-10\rho\end{pmatrix},
+ & U_+&:\quad
+ \begin{pmatrix}-31+20\rho&14-10\rho\\-28+17\rho&11-10\rho\end{pmatrix},\\
+ U_-&:\quad
+ \begin{pmatrix}-35+23\rho&13-10\rho\\-35+23\rho&16-13\rho\end{pmatrix}.
+\end{aligned}
+$$
+
+For entries $A,B,C,D$ of the rewarded $Q_w$ in row order, put
+$y=u-v$, $m=(u+v)/2$, $l=D-B$, $g=C-A$, $d=A-D$ and $\tau=(A+D)/2$.
+In every displayed matrix $l<g$. The column minima are
+$u+A-\max(0,y-g)$ and $v+D-\max(0,l-y)$, so
+
+$$
+ y'=\operatorname{clip}_{[l,g]}(y)+d,\qquad
+ m'-m=\tau-\tfrac12\operatorname{dist}(y,[l,g]).
+$$
+
+For the pairs here the plus upper guard endpoint and minus lower guard
+endpoint coincide at $c$. On a strip $I=[L,U]$ the guards intersect $I$
+in $[L,c]$ and $[c,U]$, respectively. The translations are $a=U-c>0$
+and $-b=L-c<0$. In $x=y-L$ with width $W=a+b$, each signed map on the
+whole strip is $x'=\operatorname{clip}_{[0,W]}(x+d)$. The overshoot is
+$s=x+d-x'$ and the centered gain is $r=\tau-|s|/2$. For physical
+durations $\ell_+,\ell_-$, the full-guard slope calibration gives
+
+$$
+ D_*=b\ell_++a\ell_-,\qquad
+ v_*=\frac{b\tau_++a\tau_-}{D_*},\qquad
+ h=\frac{\ell_-\tau_+-\ell_+\tau_-}{D_*}.
+$$
+
+Both labels satisfy $\tau-v_*\ell=hd$. Thus on every step, including
+the clipped portions of the strip,
+
+$$
+ r-v_*\ell-h(x'-x)=hs-\tfrac12|s|.
+$$
+
+When $|h|\le 1/2$, summing bounds the centered gain by $v_*$ times
+the total physical duration plus a bounded endpoint term. Starting
+at $x_0=0$, choose plus when $x<b$ and minus otherwise. The orbit
+$x_n=na-W\lfloor na/W\rfloor$ stays in the strip and has zero
+overshoot at every step, so the same identity gives limiting rate $v_*$.
+
+Min-plus monotonicity and equivariance under a common score shift
+bound the distance between physical zero and any fixed virtual
+start propagated through the same word by their initial sup-norm
+distance. The virtual terminal minimum is $m'-|y'|/2$, with bounded
+$|y'|$ on $I$. Thus the upper bound and rotation rate transfer to
+physical scores. Partial returns change duration and payoff by
+bounded amounts because these words and their edge costs are finite.
+The same value is the supremum of finite zero-start payoff rates.
+If a finite concatenation had higher rate, repeating it would give
+at least that rate by monotonicity and common translations.
+
+When $|h|<1/2$, any strict overshoot makes the one-step inequality
+strict. The signed map of a period is continuous from $I$ into $I$
+and has a fixed point there. At that point an uncut period would
+require $an_+=bn_-$ for nonnegative integer counts with
+$n_++n_->0$. This is impossible for irrational $a/W$. Hence
+the gain on a fixed-point period is strictly below $v_*$ times its
+duration. Its repeats have that same smaller rate from physical
+scores by the uniform comparison, also after any fixed prefix.
+
+For the $E$ pair, put $\delta=10\rho-14$. The two guards are
+$[-1,-\delta]$ and $[-\delta,0]$, with $I=[-1,0]$,
+$c=-\delta$, $a=\delta$ and $b=1-\delta$. Both durations are $9$,
+and $a/W=\delta$ is irrational. The gains are
+$\tau_+=e+(-22+10\rho)/6$ and $\tau_-=e+(-21+10\rho)/6$,
+so $h=-1/6$ and the calibration gives $V_E(e)$.
+
+For the $U$ pair the guards are $[-1,1-\rho]$ and $[1-\rho,0]$.
+Take $c=1-\rho$, $a=10\rho-14$, $b=17-12\rho$ and
+
+$$
+ I=[-16+11\rho,-13+9\rho]=[c-b,c+a],\qquad
+ W=3-2\rho,\qquad a/W=2\rho-2.
+$$
+
+The endpoints satisfy $-1<L<c<U<0$. The durations are $9$ and $10$,
+and the gains are $e+(-20+10\rho)/6$ and $e+(-19+10\rho)/6$.
+Thus $D_*=13-8\rho$ and $h=(e+(-29+10\rho)/6)/(13-8\rho)$.
+Solving $|h|\le 1/2$ gives the stated closed interval, with strict
+inequality in its interior. In particular
+$h(2)=-(61+6\rho)/246$ and $V_U(2)=(52\rho-59)/123$.
+
+The $B$ pair has the same guards, translations and durations as the
+$E$ pair, with $\tau_-=e+(-25+10\rho)/6$. This yields $h=1/2$ and
+$v_*=(e+(10-10\rho)/3)/9$. Here repetition of $B_+$ from $y=0$
+clips by $\delta$ every time and gains $\tau_+-\delta/2=9v_*$
+per return. The pure period ties the rotation at this boundary
+slope. $\square$
+
+**Theorem 17.2 (Value of the original inc-halt game).**
+Allow every legal Alice word of the original three-state marked game,
+with either free Alice endpoints or Alice starting at $P$. Then
+
+$$
+ V(e)=\frac{e-5/3}{2}\qquad(e\ge 15/7).
+$$
+
+**Proof.** Write $\mu(A)=(A_0+A_1+A_2)/3$ for the raw three-state mean.
+On each unperturbed guarded edge the three diagonal candidates sum
+to the incoming score sum, since the diagonal shifts sum to zero.
+Therefore that edge cannot increase the mean. A connector outputs
+$(\min_i A_i-1)\mathbf 1$ and loses at least $1$ in mean.
+
+Set $\lambda=(e-5/3)/2$. A piece from just after one mark through the
+next mark starts at $P$ and earns exactly one reward $e$. If the piece
+has no connector, or its last connector lands at $P$, there is a
+guarded path from $P$ through the final mark. Every such path must
+traverse the nine transitions of $T$ in order. The other guarded
+edges are loops at their phases, so the piece has length $\ell\ge 9$.
+Its mean gain is at most $e\le 9\lambda\le \ell\lambda$.
+
+If the last connector lands outside $P$, the following edge is
+guarded with source square $[2,3]^2$. Its incoming score is scalar.
+In column 0, row $i$ for $i=1,2$ lowers the diagonal candidate by
+$l_i$, so the column-0 deficit is at least $\max(l_1,l_2)\ge2$.
+The other column deficits are nonnegative. Thus the edge loses at
+least $2/3$ in unperturbed mean, even when the edge is the final mark.
+Together with the connector this gives mean gain at most
+$e-5/3=2\lambda\le\ell\lambda$, since the piece uses at least two edges.
+
+The prefix through the first mark gains at most $e$ in mean, and
+any final unmarked suffix gains at most zero. A word with no mark
+also gains at most zero. Starting from zero scores, the free terminal
+minimum is at most the mean, so every length-$N$ payoff is bounded
+above by $e+\lambda N$.
+
+For the reverse bound take the constant $-1$ connector $P\to C$
+followed by the $(2,2)$ mark (branch 0 of return). Its unrewarded
+matrix and column minima are
+
+$$
+ \frac13\begin{pmatrix}4&4&4\\-2&-2&1\\-2&1&-2\end{pmatrix},
+ \qquad (-2/3,-2/3,-2/3).
+$$
+
+From any scalar score the two-edge word adds $e-5/3$ to every
+coordinate. Repetition attains rate $\lambda$ from zero, with a
+single connector loop giving bounded padding at odd horizons.
+In particular $V(15/7)=5/21$. At $e=2$ the same shortcut gives the
+full game a lower bound of $1/6$, above the restricted optima of
+all three displayed pairs. $\square$
+
+The branch data and last-connector calculation come from
+q61-literal-rotation-exact-proof.txt, using the slope calibration of
+q61-full-guard-pair-proof.txt. The original compiler and compression
+are in §8 and Proposition 15.1. The literal computations in this
+section have ordinary proofs and exact replay over $K$. Lean
+verification of the separate general rotation criterion passed in a
+scoped research build.
+General Meyerovitch–Young Question 6.1 remains open.
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
