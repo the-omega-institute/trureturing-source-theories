@@ -1359,3 +1359,143 @@ The current Lean Blueprint records the formerly draft connector cited in §§5 a
 [faithful-interior-scaled]: wu-cubic-scaled-translation-20261127/proof.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 17. Failure of pair compensation and the sequential entropy bound
+
+Keep the physical two-mode setting of §13 at $s=3$, $(t_c,t_s)=(R,1)$ and actual cap $\beta=3\log R$, with $1<R<\infty$. Write $\alpha=\alpha(R)$, $E_s=E_1(J_s,\rho)$, $H_s=D_{\rm rel}(\rho\Vert F)$ and $S=\sum_{W=U,V}\sum_{i,k}b^W_{ik}$. Equations (13.3)–(13.6) give
+
+$$
+\delta(\rho)=d_c(\tau)+B_c(\rho)+E_s-\alpha H_s,\qquad
+\mathcal P(\rho)=d_c(\tau)+B_c(\rho)+E_s-\alpha S.
+\tag{17.1}
+$$
+
+**Proposition 17.1 (exact faithful witness at $R=16$).** There is a physical faithful state with four distinct embedded roots and $\tau=d_{16}$ for which
+
+$$
+E_s<\alpha H_s<E_s+B_c<\alpha S.
+\tag{17.2}
+$$
+
+Thus the spectator energy alone falls short of the exact conditional entropy comparison. The cold Jensen gap closes that shortfall, while even the full cold contribution fails to offset the signed spectator pair sum in (13.3). In particular $\mathcal P(\rho)<0<\delta(\rho)$, which refutes universal domination of the net spectator pair shortfall by $d_c+B_c$. Domination of the negative pair terms alone would imply that net domination and fails as well.
+
+**Proof.** In occupation order $00,01,10,11$, take the unnormalized embedded roots $x=(u,1,2u,h)$ with $u=2^{-14}$ and $h=1023/1024$. In this calculation set $p_i=x_i^3$ and $T=\sum_i p_i$. With $a=a_R$, $b=1-a$, put
+
+$$
+\begin{gathered}
+m=\frac{aT-p_0-p_2}{p_3-p_0},\qquad c=\sqrt{1-m},\quad d=\sqrt m,\\
+v_0=c|00\rangle+i d|11\rangle,\quad v_1=|01\rangle,\quad
+v_2=|10\rangle,\quad v_3=i d|00\rangle+c|11\rangle,\qquad
+\rho=\sum_i\frac{p_i}{T}|v_i\rangle\langle v_i|.
+\end{gathered}
+$$
+
+Here $0<m<1$, and the off-diagonal entry $\rho_{00,11}=i\sqrt{m(1-m)}(p_3-p_0)/T$ disappears under the spectator trace. The cold zero occupation has mass $(p_0+p_2+m(p_3-p_0))/T=a=1/4097$. Hence $\tau=d_{16}$, $F=D$, and $E_R(e,\tau)=d_c(\tau)=0$. The corresponding positive definite observable is $X=G^{-1}(T\rho)^{1/3}G^{-1}$ and $\kappa(GXG)=16384$. The rotation uses the earlier construction with prescribed cold marginal. [Earlier cold-marginal construction][faithful-interior-gibbs]
+
+With $\mu(16)=117014787476/2^{62}$ from §10, one has $u>\mu(16)/36$ and $9u>\mu(16)/2$, placing the witness outside both conditions of Theorem 11.1. The second-smallest root is $2u>16^{-3}/36$, outside the two-small-root condition of Theorem 4.1.
+
+The squared entries of the physical cold jump $J_c=Z\otimes e$ have weights $1-m,m,m,1-m$ at the respective target–source pairs $(0,1),(3,1),(2,0),(2,3)$. Each of $U,V$ has the undirected weights $w_{ik}=1-m,1-m,m,m$ on the edges $\{0,2\},\{1,3\},\{0,1\},\{2,3\}$, respectively. By (13.2), $B_c=E_R(J_c,\rho)$ is the cold cell sum on these unnormalized roots divided by $T$. Counting both directions of each edge for each involution in (13.3) and (13.6) gives
+
+$$
+\begin{aligned}
+E_s&=\frac9{8T}\sum_{\{i,k\}}w_{ik}(x_i-x_k)^2(x_i+x_k),\\
+S&=\frac1{2T}\sum_{\{i,k\}}w_{ik}(p_i-p_k)\log(p_i/p_k),\\
+H_s&=\sum_i(p_i/T)\log(p_i/T)-a\log(a/2)-b\log(b/2).
+\end{aligned}
+$$
+
+The strict, trace-normalized enclosures below use rational endpoints. For the logarithms, reduce the argument by a power of two and sum the first 24 terms of $2\operatorname{atanh}w$ with $w=(z-1)/(z+1)$ for the reduced argument $z$. The absolute tail is bounded by $2|w|^{49}/[49(1-w^2)]$. The independent replay evaluates the physical matrices directly and reproduces the intervals.
+
+| Quantity | Strict interval in units of $10^{-7}$ |
+| --- | ---: |
+| $E_s$ | $(5510,5511)$ |
+| $B_c$ | $(10607,10608)$ |
+| $\alpha H_s$ | $(5749,5750)$ |
+| $\alpha S$ | $(17343,17344)$ |
+| $\mathcal P(\rho)$ | $(-1226,-1225)$ |
+| $\delta(\rho)$ | $(10368,10369)$ |
+
+The strict signs and simple spectrum persist in an open neighborhood among faithful complex densities and in a relatively open neighborhood on the cold Gibbs slice. Adding a sufficiently small nonzero real multiple of $U$ keeps that marginal and breaks total-parity symmetry.
+
+For any fixed finite $R>1$, the same frame construction with $h=(1+R^{-1})/2$ and $u\downarrow0$ gives $m\to a_R(1+h^3)/h^3\in(0,1)$. The edge $\{0,1\}$ contributes $3m(1-u^3)\log(1/u)/(2T)$ to $S$, so $\mathcal P(\rho)\to-\infty$ while both energies and $H_s$ stay bounded. Theorem 10.1 and continuity give $\delta(\rho)>0$ for sufficiently small $u$ in this family.
+
+**Proposition 17.2 (sequential pinching identity).** For a single Hermitian unitary $W$ and density $\sigma$ put $A=P_W\sigma$, $K=\sigma-A$ and
+
+$$
+\Phi_{A,K}(t)=\operatorname{Tr}(K-tA)_+ + \operatorname{Tr}(-K-tA)_+,\qquad 0\le t\le1,
+$$
+
+where $L_+$ is the positive part of a Hermitian matrix $L$. Set $(A_1,K_1)=(P_U\rho,\rho-P_U\rho)$, $(A_2,K_2)=(F,P_U\rho-F)$ and $\Phi=\Phi_{A_1,K_1}+\Phi_{A_2,K_2}$. Then
+
+$$
+H_s=\int_0^1\frac{\Phi(t)}{1-t^2}\,dt .
+\tag{17.3}
+$$
+
+The reversed pinching order gives the same entropy.
+
+**Proof.** First let $\sigma$ be faithful. With $h(v)=\operatorname{Tr}[(A+vK)\log(A+vK)]$, one has $D_{\rm rel}(\sigma\Vert A)=h(1)-h(0)$ and $S_W(\sigma)=4h'(1)$ as in §13. In the resolvent formula for $h''(v)$, $C_z=(A+zI)^{-1/2}K(A+zI)^{-1/2}$ is conjugate to $-C_z$ by $W$ and has spectrum in $[-1,1]$ since $A\pm K\ge0$. Expanding $(I+vC_z)^{-2}$ for $0\le v<1$ and integrating twice gives
+
+$$
+h(v)-h(0)=\sum_{n\ge1}\frac{v^{2n}}{2n}J_{2n},
+\qquad J_{2n}=\int_0^\infty\operatorname{Tr}C_z^{2n}\,dz .
+$$
+
+Indeed the odd powers of $C_z$ have zero trace and the even terms of $h''$ have coefficients $(2n-1)v^{2n-2}$. The series and its first derivative extend to $v=1$ by monotone convergence and continuity on the faithful segment. For $0<t<1$, congruence identifies the eigenvalue count of $\pm C_z$ above $t$ with the positive inertia of $\pm K-tA-tzI$. Integrating the two counts over $z\ge0$ yields $\Phi_{A,K}(t)/t$, since a positive eigenvalue $\lambda$ of $\pm K-tA$ contributes for $0\le z<\lambda/t$. The layer-cake formula therefore gives
+
+$$
+J_{2n}=2n\int_0^1t^{2n-2}\Phi_{A,K}(t)\,dt .
+$$
+
+Summing the two nonnegative series for $h(1)-h(0)$ and $h'(1)/2$ gives
+
+$$
+D_{\rm rel}(\sigma\Vert A)=\int_0^1\frac{\Phi_{A,K}(t)}{1-t^2}\,dt,\qquad
+\frac{S_W(\sigma)}8=\int_0^1\frac{\Phi_{A,K}(t)}{(1-t^2)^2}\,dt .
+\tag{17.4}
+$$
+
+The equality in (13.5) applies the first identity to $\rho$ with $U$ and then to $P_U\rho$ with $V$, since $P_VP_U\rho=F$. This proves (17.3) and also works in reverse order. The first identity of (17.4) and (17.3) extend to singular densities by faithful approximation. Since $\sigma\le2A$, the pinching entropy is still the difference of the continuous trace entropies of $\sigma$ and $A$, and the chord bound below supplies integral domination.
+
+For faithful $\rho$, the excess of the pair surrogate over the exact entropy has the decomposition
+
+$$
+S-H_s
+=\sum_{W=U,V}\int_0^1
+\frac{t^2\Phi_{P_W\rho,\,\rho-P_W\rho}(t)}{(1-t^2)^2}\,dt
++D_{\rm rel}(\rho\Vert P_V\rho)-D_{\rm rel}(P_U\rho\Vert F).
+\tag{17.5}
+$$
+
+This follows by summing the one-step differences from (17.4) on the original state and using (13.5). The final difference is nonnegative by data processing under $P_U$.
+
+**Proposition 17.3 (uniform finite upper bound).** For $0=t_0<\cdots<t_N=q<1$ let $\ell=\max_j(t_{j+1}-t_j)$ and define
+
+$$
+U_q=\sum_{j=0}^{N-1}\Phi(t_j)
+       [\operatorname{atanh}t_{j+1}-\operatorname{atanh}t_j]
+       +\frac{\Phi(q)}{1-q}\log\frac2{1+q}.
+$$
+
+For every complex trace-one density,
+
+$$
+0\le U_q-H_s\le4\ell\operatorname{atanh}q+2\log\frac2{1+q}.
+\tag{17.6}
+$$
+
+**Proof.** The variational formula $\operatorname{Tr}L_+=\max_{0\le Q\le I}\operatorname{Tr}(QL)$ makes each positive-part trace convex and nonincreasing in $t$ because $A\ge0$. As $\Phi_{A,K}(0)=\|K\|_1$ and $\Phi_{A,K}(1)=0$, the chord gives $0\le\Phi_{A,K}(t)\le(1-t)\|K\|_1$. After division by $1-t^2$ this provides the domination used in (17.4). On $[0,q]$ monotonicity gives the left-endpoint sum. On $[q,1]$ the chord from $(q,\Phi(q))$ to $(1,0)$ gives the logarithmic tail term. Each positive-part trace is $1$-Lipschitz by the same variational formula and $\operatorname{Tr}A=1$, so the error on $[0,q]$ is at most $4\ell\operatorname{atanh}q$. Each $K_j$ is half the difference of two densities and has trace norm at most one. The chord slope $\Phi(q)/(1-q)$ is therefore at most two, which bounds the tail excess by $2\log[2/(1+q)]$. In particular the error tends to zero uniformly as $q\uparrow1$ with $\ell\operatorname{atanh}q\to0$.
+
+For the witness of Proposition 17.1, the grid $(0,1/16,1/8,1/4,1/2)$ gives $460<10^5U_q<461$ and $116<10^5\alpha U_q<117$. Each matrix $\pm K_j-tA_j$ splits into Hermitian blocks on $(00,11)$ and $(01,10)$. The replay encloses the roots of their quadratic characteristic polynomials by rational integer-square-root bounds and uses the logarithm enclosures above for the weights. Since $10^5(E_s+B_c)>161$, the finite test $d_c+B_c+E_s\ge\alpha U_q$ certifies $\delta(\rho)>44/10^5$, with a strict margin that persists in a neighborhood. At each fixed $R$, (17.6) guarantees such a finite certificate at every state with $\delta(\rho)>0$.
+
+For Wu v1 (3.54)–(3.55), (17.3) makes the unrestricted faithful comparison with a tracial spectator equivalent to
+
+$$
+\alpha\int_0^1\frac{\Phi(t)}{1-t^2}\,dt\le d_c(\tau)+B_c(\rho)+E_s .
+$$
+
+This all-state comparison and global uniqueness of faithful equality at $R>1$ remain open in this analysis. The fermionic swap of §13 transfers the results to either placement of the tracial mode. [Wu v1, (3.54)–(3.55)][wu]
+
+The witness and pinching estimates are ordinary mathematical results. The proof and marked exact replay are recorded in the research artifact `wu-faithful-cold-jensen-compensation.txt` (SHA-256 `3e28a08c8a9c1d6d06ec377abb29e2e69e501b9e3ebd61a59a321fbef841ca44`). The independent Codex review via sshx on 2026-11-28 approved the proof with no corrections and reproduced the strict intervals and finite grid certificate from the physical occupation matrices. Its verdict is recorded in `consensus-rnd/sshx/wu-faithful-cold-jensen-audit-01a1da1d-20261128/attempt-1/result.json`.
+
+## 追加锚（本行以下为增补区）
