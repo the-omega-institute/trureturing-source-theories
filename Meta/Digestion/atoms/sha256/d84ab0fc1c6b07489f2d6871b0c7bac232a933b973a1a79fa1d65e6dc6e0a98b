@@ -1,0 +1,71 @@
+**Proposition 21.2 (Strict separation from the cubic test).** A retained qubit with a five-dimensional environment admits a faithful reference and a noncommuting singular endpoint with $P=Q=\operatorname{diag}(15/16,1/16)$ such that
+
+$$
+6J L_0\le\frac{725386489}{899712000}
+<\mathcal E=\frac{43109801641}{40000000000}
+<\frac{206384013}{128000000}\le6J L_1 .
+\tag{21.6}
+$$
+
+The same reference and the faithful endpoint $\rho_t=\sigma+t(\rho-\sigma)$ at $t=99/100$ satisfy
+
+$$
+\frac{6J_t L_0(t)}{t^2}\le\frac{725386489}{891432960}
+<\frac{\mathcal E_t}{t^2}=\frac{43109801641}{40000000000}
+<\frac{51809792641893}{32000000000000}\le\frac{6J_t L_1(t)}{t^2}.
+\tag{21.7}
+$$
+
+Here $J_t,L_d(t),\mathcal E_t$ are computed for the pair $(\sigma,\rho_t)$.
+
+Proof. On $E_0\otimes B$ with $E_0=\mathbb C^3$, start with $\sigma_0=\operatorname{diag}(s)\otimes P$ and $\rho_0=\operatorname{diag}(r)\otimes P$, where
+
+$$
+s=(1/1000,131/250,19/40),\qquad r=(1/20,0,19/20).
+$$
+
+Both are densities with marginal $P$, so recovery of the marginal gives $\sigma_0$. The squared residual is $\mathcal E_0=(131/125)^2=17161/15625$, and the defect is $\Delta_0=(\log 50)/20+(19/20)\log 2>0$. Their likelihoods $\lambda_i=r_i/s_i$ are $50,0,2$.
+
+More generally, for this product construction with $s_i>0$ write $d_i=\lambda_i-1$. At a diagonal joint entry with retained eigenvalue $p$, the resolvent eigenvalues of $A_v,C_v$ are $p(1+v s_i)$ and $v p s_i d_i$. The corresponding squared entry of $z_v$ is $p s_i^2 d_i^2/(1+v s_i)^3$. The substitution $w=v s_i/(1+v s_i)$ gives measure $p s_i d_i^2(1-w)\,dw$ at $u=1+d_i w$. The other entries of $z_v$ vanish. Summing over the retained indices uses $\sum p=1$, so the unnormalized moments $M_j=Jm_j$ in this product construction are
+
+$$
+M_j=\sum_i s_i d_i^2\int_0^1(1-w)(1+d_iw)^j\,dw
+=\sum_i s_i d_i^2\sum_{l=0}^j\binom jl\frac{d_i^l}{(l+1)(l+2)} .
+\tag{21.8}
+$$
+
+For $(\sigma_0,\rho_0)$ this gives $(M_0,M_1,M_2,M_3)=(17/10,213/10,31283/60,1562571/100)$. Write $J_0=M_0$ and $L_{d,0}$ for the corresponding values. With $\beta=50$, (21.1) and (21.2) give
+
+$$
+6 J_0 L_{0,0}=\frac{289}{355}
+<\frac{17161}{15625}
+<\frac{53061}{48250}=6 J_0 L_{{\rm H},0}
+<6 J_0 L_{1,0}=\frac{9214191666}{5488833845}.
+\tag{21.9}
+$$
+
+On a second block $E_1\otimes B$ with $E_1=\mathbb C^2$, put $\sigma_1=(I_2/2)\otimes P$ and $H_1=(|00\rangle\langle11|+|11\rangle\langle00|)/32$ in the environment-first product basis. Then $NH_1=0$ and $\rho_1=\sigma_1+H_1$ is faithful. The affected block has diagonal $15/32,1/32$ and determinant $14/1024>0$. The two different diagonal entries give $[\sigma_1,\rho_1]\ne0$. Since $\|H_1\|_\infty=1/32=\lambda_{\min}(\sigma_1)$, the order bound $-\sigma_1\le H_1\le\sigma_1$ gives $0\le U_v\le2I$ in this block.
+
+Take $\eta=1/100$. On $(E_0\oplus E_1)\otimes B$, set $\sigma=(1-\eta)\sigma_0\oplus\eta\sigma_1$ and $\rho=(1-\eta)\rho_0\oplus\eta\rho_1$. Both marginals are $P$. The reference is faithful and the endpoint is singular, with coherence between different retained and environmental indices in the second block. The exact Petz residual is $\rho-\sigma$. Additivity of the block trace norms gives $\mathcal E=((1-\eta)131/125+\eta/16)^2$. The defect is $(1-\eta)\Delta_0+\eta D(\rho_1\Vert\sigma_1)>0$ by the entropy identity for equally weighted direct sums.
+
+The unnormalized measures $J\mu$ add with the block weights. Indeed, the diagonal block subspaces of Hilbert–Schmidt matrices reduce $A_v,C_v$ and contain the corresponding components of $z_v$. On a block of weight $\gamma$, the operators on that subspace are those of the unweighted pair at $\gamma v$ because the common marginal is $P$ and the marginal direction is zero. The vector component is $\gamma$ times the unweighted vector at $\gamma v$. Changing variables in the spectral integral then leaves one factor of $\gamma$. This gives linearity of all unnormalized moments and of $J V_\mu(f)$ at each fixed $f$.
+
+Let $J_1$ be the resolvent mass of the unweighted coherent block. Its conditional Hessian is the joint Hessian since $NH_1=0$. In the eigenbasis of $\sigma_1$ the logarithmic divided differences are bounded by $32$ by the mean value theorem. Therefore $2J_1\le32\|H_1\|_{\rm HS}^2=1/16$. Its first unnormalized moment is nonnegative. Using (21.8) for the first block yields
+
+$$
+6J L_0\le \frac{6[(1-\eta)M_0+\eta/32]^2}{(1-\eta)M_1}
+=\frac{725386489}{899712000}.
+$$
+
+For $f(u)=1/4-u/160$, the first block gives
+
+$$
+J_0V_{\mu_0}(f)
+=2(M_0/4-M_1/160)-(M_1/16-M_2/320+M_3/25600)
+=\frac{2084687}{7680000}.
+$$
+
+On $[0,2]$ the polynomial is positive and $uf(u)\le1/2$, so the coherent block contributes a nonnegative value. Thus $6J L_1\ge6(1-\eta)2084687/7680000=206384013/128000000$. The strict comparisons in (21.6) follow by cross multiplication.
+
+Replacing $H$ by $tH$ multiplies $z_v$ by $t$ and replaces $U_v$ by $1-t+tU_v$, so that $J_t=t^2J$ and $\mathcal E_t=t^2\mathcal E$. In the first block the moments before the common $t^2$ factor become $M_j(t)=\sum_{l=0}^j\binom jl(1-t)^{j-l}t^l M_l$. In the second block $1-t+tU_v$ still has spectrum in $[0,2]$. Substituting $M_j(t)$ for $M_j$ in the last two bounds gives the rational bounds in (21.7) at $t=99/100$, with strictness again by cross multiplication. This endpoint is faithful since $\rho_t\ge(1-t)\sigma>0$, and $[\sigma,\rho_t]=t[\sigma,\rho]\ne0$.
+
