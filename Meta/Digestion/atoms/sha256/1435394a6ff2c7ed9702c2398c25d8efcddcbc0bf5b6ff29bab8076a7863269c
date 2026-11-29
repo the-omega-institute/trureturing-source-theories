@@ -1,0 +1,49 @@
+**Proposition 24.4 (A recurrent six-loop example).** A one-phase
+system with six closed rectangular loops can have cycle rank four
+while its length-one refinement has a single strongly connected
+component with cycle group $L=c\mathbb Z^2+\alpha\mathbb Z(1,1)$
+of rank three. A single infinite
+legal trajectory uses every original loop infinitely often, and
+the original rectangular game realizes $V=0$.
+
+**Proof.** Keep the four loops on $Q$ in one phase, and put
+$u=(1/2+\alpha,0)$. Add an outward loop with guard $Q$ and shift
+$u$ and a return loop with guard $Q+u$ and shift $-u$. The two
+squares are disjoint and contained in $[0,1]^2$. All six edges
+are loops in the original phase graph. The irrational coefficient
+vector of $u$ is proportional to $(1,0)$, independent of the
+diagonal irrational coefficient vector of $L$. Thus the original
+cycle group has rank four.
+
+At length one, the phase storing the outward loop has endpoint
+domain $Q+u$ and forces the return loop as the next edge.
+Appending the return loop is possible only from the outward
+phase. Every closed walk therefore appends the outward and
+return loops equally often. Their displacements cancel, leaving
+an element of $L$ on every refined closed walk.
+
+The coordinate images of $I_0$ and $I_1$ under their respective
+wrap shifts are $J_0=[\alpha,c]$ and $J_1=[0,\alpha]$. Each
+$J_i$ meets $I_1$, and $J_1$ meets both $I_i$, since
+$0<t<\alpha<c$. The phase storing $b_{11}$ therefore has a
+self-loop and connects in both directions with every wrap phase.
+Each wrap phase can append the outward loop, and the return
+phase can append any wrap loop. All six phases are in one
+strongly connected component. The $b_{11}$ self-loop gives
+its wrap displacement. Subtracting that displacement from the
+two-step closed walk through each other wrap phase gives the
+other wrap displacements. This proves equality of the refined
+cycle group with $L$.
+
+For recurrence take a point with coordinates $x$ and $x+d$
+modulo $c$, where $d=t/2$. During the diagonal rotation the
+four wrap choices occur on the open intervals separated by
+$0,t-d,t,c-d,c$ in the first coordinate. These intervals have
+positive length and the rotation by $\alpha$ on the circle of
+length $c$ is irrational, so the orbit visits all four
+infinitely often. After every base step insert the outward and
+return pair, which restores the base point exactly. The resulting
+trajectory uses all six loops infinitely often. The refined rank
+test applies, and Corollary 24.3 gives $V=0$ for free and
+prescribed Alice starts. $\square$
+

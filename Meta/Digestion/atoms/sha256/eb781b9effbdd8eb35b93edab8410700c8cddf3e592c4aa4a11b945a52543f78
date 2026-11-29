@@ -1,0 +1,67 @@
+**Theorem 24.1 (Discrete projection of cycle displacements).** Let
+$K=\mathbb Q(\sqrt 2)$ and consider a compact guarded translation
+system as in Definition 23.1, with an arbitrary real virtual start
+in any phase. For each cyclic strongly connected component $C$ of
+the phase graph, let $\Lambda_C$ be the subgroup of $K^2$ generated
+over $\mathbb Z$ by the total displacements of all closed directed
+walks in $C$. Suppose for each such $C$ there is a nonzero
+$K$-linear form $\ell_C:K^2\to K$ for which $\ell_C(\Lambda_C)$
+is discrete in $\mathbb R$. Then existence of an infinite legal
+trajectory is decidable. The hypothesis is effectively testable
+and holds exactly when every $\Lambda_C$ has $\mathbb Q$-rank at
+most three.
+
+**Proof.** An infinite walk in a finite phase graph eventually
+stays in a single cyclic strongly connected component, since the
+condensation graph is a finite directed acyclic graph. Dropping the
+finite prefix gives an allowed virtual start. Conversely, any
+infinite legal trajectory in a component is legal in the original
+system. It therefore suffices to test the restrictions to the
+cyclic components.
+
+In one such component $C$, choose a root and a directed path from
+the root to each phase $v$. Let $h_v$ be its displacement and take
+the empty path at the root. In phase $v$, write $y=x-h_v$. An edge
+$e:v\to w$ then has guard $G_e-h_v$ and displacement
+
+$$
+d'_e=d_e+h_v-h_w.
+$$
+
+The translated guards and images lie in the finitely many translates
+$S-h_v$. Choose a common effectively bounded compact $K$-polyhedral
+box containing them. Every step in the translated box enforces its
+source guard and lands in the translated domain of its target
+phase. Thus phasewise translation gives precisely the same legal
+trajectories.
+
+For each $w$, choose a directed return path to the root with
+displacement $k_w$. The two displacements $h_v+d_e+k_w$ and
+$h_w+k_w$ come from closed directed walks at the root, allowing
+the empty walk of displacement zero. Their difference is $d'_e$,
+so every $d'_e$ belongs to $\Lambda_C$. For any closed directed
+walk the potential terms telescope, so its original displacement
+is a sum of the new edge displacements, with edge multiplicities.
+Consequently,
+
+$$
+\sum_{e\text{ internal to }C}\mathbb Z d'_e=\Lambda_C .
+$$
+
+Theorem 23.6 now applies to the translated component. The finite
+list of $d'_e$ gives a rank computation over $\mathbb Q$ in the four
+coordinates of $K^2$. In detail, if the $K$-span has dimension at
+most one, take a nonzero form vanishing on it. Otherwise choose
+two $K$-independent generators as a $K$-basis. At $\mathbb Q$-rank
+at most three, these two vectors extend to a $\mathbb Q$-basis of
+the span with at most one extra vector. In these coordinates the
+vectors of $\sqrt 2$ coefficients therefore lie on at most one
+rational line. A nonzero rational linear form annihilating that
+line sends the finitely many generators to rationals with a common
+denominator, giving a discrete image. At rank four the rational
+span is all of $K^2$. Every nonzero $K$-linear form then has image
+with rational span $K$, whereas a discrete subgroup of
+$\mathbb R$ has rational rank at most one. $\square$
+
+### 24.2. Finite history filters infeasible blocks
+

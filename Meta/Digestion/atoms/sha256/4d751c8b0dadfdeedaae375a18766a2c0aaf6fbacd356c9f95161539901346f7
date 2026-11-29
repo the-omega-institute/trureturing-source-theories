@@ -1,0 +1,25 @@
+**Corollary 24.3 (Closed comparison in the original offline
+game).** Let the input have the closed rectangular guards and
+shifted images in $[0,1]^2$ of Corollary 23.8. If the original
+phase graph or some finite-history refinement passes the cycle
+displacement test, the comparison $V\ge0$ is decidable for
+the original rectangular realization of §23, for free Alice
+start and separately from every prescribed Alice start with
+free endpoint.
+
+**Proof.** Build the game from the original rectangular system as
+in Corollary 23.8, with primitive Alice, complete three-state Bob
+including loops, and assignment cap zero. Its tight guarded
+edges give the original rectangular translations. The
+always-lossy connectors and the auxiliary phases are exactly as
+in that construction. Phase translation and history refinement
+are used to decide the existence of a tight infinite virtual
+trajectory. Proposition 23.7 gives the exact equivalence of that
+existence with $V=0$, or equivalently $V\ge0$ under the zero cap.
+For a prescribed Alice start, a fixed legal connector reaches
+the virtual trajectory's phase and min-plus nonexpansiveness
+bounds the difference between virtual and physical prefix scores
+uniformly in length. Alice's endpoint is free. Bob minimizes
+over entire legal walks after seeing Alice's walk, with both
+Bob endpoints free as in Definition 2.1. $\square$
+

@@ -3811,3 +3811,244 @@ pending. The rank-four translation problem and general field
 membership in Question 6.1 remain open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 24. Cycle displacement and finite history for the closed threshold
+
+For the guarded translations of Definition 23.1, the discrete
+projection test of Theorem 23.6 can be applied component by component
+to the displacements of closed walks. Finite histories can further
+reduce the displacement group that the test needs to consider.
+
+**Theorem 24.1 (Discrete projection of cycle displacements).** Let
+$K=\mathbb Q(\sqrt 2)$ and consider a compact guarded translation
+system as in Definition 23.1, with an arbitrary real virtual start
+in any phase. For each cyclic strongly connected component $C$ of
+the phase graph, let $\Lambda_C$ be the subgroup of $K^2$ generated
+over $\mathbb Z$ by the total displacements of all closed directed
+walks in $C$. Suppose for each such $C$ there is a nonzero
+$K$-linear form $\ell_C:K^2\to K$ for which $\ell_C(\Lambda_C)$
+is discrete in $\mathbb R$. Then existence of an infinite legal
+trajectory is decidable. The hypothesis is effectively testable
+and holds exactly when every $\Lambda_C$ has $\mathbb Q$-rank at
+most three.
+
+**Proof.** An infinite walk in a finite phase graph eventually
+stays in a single cyclic strongly connected component, since the
+condensation graph is a finite directed acyclic graph. Dropping the
+finite prefix gives an allowed virtual start. Conversely, any
+infinite legal trajectory in a component is legal in the original
+system. It therefore suffices to test the restrictions to the
+cyclic components.
+
+In one such component $C$, choose a root and a directed path from
+the root to each phase $v$. Let $h_v$ be its displacement and take
+the empty path at the root. In phase $v$, write $y=x-h_v$. An edge
+$e:v\to w$ then has guard $G_e-h_v$ and displacement
+
+$$
+d'_e=d_e+h_v-h_w.
+$$
+
+The translated guards and images lie in the finitely many translates
+$S-h_v$. Choose a common effectively bounded compact $K$-polyhedral
+box containing them. Every step in the translated box enforces its
+source guard and lands in the translated domain of its target
+phase. Thus phasewise translation gives precisely the same legal
+trajectories.
+
+For each $w$, choose a directed return path to the root with
+displacement $k_w$. The two displacements $h_v+d_e+k_w$ and
+$h_w+k_w$ come from closed directed walks at the root, allowing
+the empty walk of displacement zero. Their difference is $d'_e$,
+so every $d'_e$ belongs to $\Lambda_C$. For any closed directed
+walk the potential terms telescope, so its original displacement
+is a sum of the new edge displacements, with edge multiplicities.
+Consequently,
+
+$$
+\sum_{e\text{ internal to }C}\mathbb Z d'_e=\Lambda_C .
+$$
+
+Theorem 23.6 now applies to the translated component. The finite
+list of $d'_e$ gives a rank computation over $\mathbb Q$ in the four
+coordinates of $K^2$. In detail, if the $K$-span has dimension at
+most one, take a nonzero form vanishing on it. Otherwise choose
+two $K$-independent generators as a $K$-basis. At $\mathbb Q$-rank
+at most three, these two vectors extend to a $\mathbb Q$-basis of
+the span with at most one extra vector. In these coordinates the
+vectors of $\sqrt 2$ coefficients therefore lie on at most one
+rational line. A nonzero rational linear form annihilating that
+line sends the finitely many generators to rationals with a common
+denominator, giving a discrete image. At rank four the rational
+span is all of $K^2$. Every nonzero $K$-linear form then has image
+with rational span $K$, whereas a discrete subgroup of
+$\mathbb R$ has rational rank at most one. $\square$
+
+### 24.2. Finite history filters infeasible blocks
+
+**Proposition 24.2 (Finite-history refinement).** For each integer
+$m\ge1$, there is an effective refinement of Definition 23.1
+with phases given by realizable length-$m$ edge histories. It
+preserves existence of an infinite legal trajectory from some
+real virtual start. The guards remain closed and polyhedral, and
+for rectangular input they are closed rectangles or empty. If
+every cyclic component at any one finite refinement satisfies
+Theorem 24.1, existence in the original system is decidable on
+this class, even when a sufficient $m$ is unspecified.
+
+**Proof.** For each phase-compatible word $w=e_1\cdots e_m$, let
+$S_w$ consist of the endpoints of its legal executions. A point
+at the endpoint determines the point before each edge by
+subtracting the remaining displacement. Hence
+
+$$
+S_w=\bigcap_{i=1}^m
+\left(G_{e_i}+\sum_{j=i}^m d_{e_j}\right).
+$$
+
+Keep the words for which $S_w$ is nonempty, as decided by exact
+real linear feasibility over $K$. Each $S_w$ is closed, compact,
+and contained in $S$. From a word ending in phase $v$, an original
+edge $e:v\to v'$ gives a refined edge to the length-$m$ suffix
+of $we$, with guard $S_w\cap G_e$ and shift $d_e$. Discard an
+empty guard. Every point in a nonempty guard extends an execution
+of $w$, so its image lies in the suffix domain. All constraints are
+weak, including at boundaries of degenerate rectangles.
+
+An original infinite trajectory gives a refined one after its
+first $m$ steps. Conversely, forgetting the history of a refined
+trajectory gives an original legal trajectory. One can also
+prepend a legal execution of the initial stored history ending
+at the exact initial point, by the definition of $S_w$.
+
+A closed walk in the refined phase graph can combine edges whose
+continuous witnesses are incompatible at intermediate states.
+The cycle group in Theorem 24.1 includes the displacements of
+all graph closed walks, and its rank gives a sufficient test
+for applying that theorem to the guarded dynamics. At each depth
+the rank test terminates. With no specified depth, enumerate $m$
+until every cyclic component passes and then run Theorem 24.1
+on that refinement. $\square$
+
+**Corollary 24.3 (Closed comparison in the original offline
+game).** Let the input have the closed rectangular guards and
+shifted images in $[0,1]^2$ of Corollary 23.8. If the original
+phase graph or some finite-history refinement passes the cycle
+displacement test, the comparison $V\ge0$ is decidable for
+the original rectangular realization of §23, for free Alice
+start and separately from every prescribed Alice start with
+free endpoint.
+
+**Proof.** Build the game from the original rectangular system as
+in Corollary 23.8, with primitive Alice, complete three-state Bob
+including loops, and assignment cap zero. Its tight guarded
+edges give the original rectangular translations. The
+always-lossy connectors and the auxiliary phases are exactly as
+in that construction. Phase translation and history refinement
+are used to decide the existence of a tight infinite virtual
+trajectory. Proposition 23.7 gives the exact equivalence of that
+existence with $V=0$, or equivalently $V\ge0$ under the zero cap.
+For a prescribed Alice start, a fixed legal connector reaches
+the virtual trajectory's phase and min-plus nonexpansiveness
+bounds the difference between virtual and physical prefix scores
+uniformly in length. Alice's endpoint is free. Bob minimizes
+over entire legal walks after seeing Alice's walk, with both
+Bob endpoints free as in Definition 2.1. $\square$
+
+### 24.4. Rectangular examples with rank-four input
+
+Set $c=1/4$, $\alpha=\sqrt2/8$, $Q=[0,c]^2$ and $t=c-\alpha$.
+In phase $0$ use four loops $b_{ij}$ for $i,j\in\{0,1\}$ with
+shifts $(\alpha-ic,\alpha-jc)$ and guards $I_i\times I_j$,
+where $I_0=[0,t]$ and $I_1=[t,c]$. These implement addition of
+$\alpha$ modulo $c$ in each coordinate, with both choices at
+the closed wrap boundary. Their displacement group is
+
+$$
+L=c\mathbb Z^2+\alpha\mathbb Z(1,1).
+$$
+
+Indeed, $b_{00}$ gives the common irrational displacement and
+its differences with $b_{10}$ and $b_{01}$ give the two rational
+wrap generators. Thus $L$ has rational rank three and
+$(x,y)\mapsto x-y$ sends it to $c\mathbb Z$.
+
+First add an edge $0\to1$ with guard $Q$ and shift $(\alpha,0)$,
+and an edge $1\to0$ with guard $Q+(\alpha,0)$ and the opposite
+shift. Guards and images stay in $[0,1]^2$. The extra direction
+makes the raw edge rank four. With $h_0=0$ and $h_1=(\alpha,0)$,
+both cross-edge displacements become zero, and the cycle group
+is $L$. Any point of $Q$ can continue by wraps, and either cross
+edge can occur on an infinite legal trajectory. Corollary 24.3
+decides the threshold and this example has $V=0$.
+
+**Proposition 24.4 (A recurrent six-loop example).** A one-phase
+system with six closed rectangular loops can have cycle rank four
+while its length-one refinement has a single strongly connected
+component with cycle group $L=c\mathbb Z^2+\alpha\mathbb Z(1,1)$
+of rank three. A single infinite
+legal trajectory uses every original loop infinitely often, and
+the original rectangular game realizes $V=0$.
+
+**Proof.** Keep the four loops on $Q$ in one phase, and put
+$u=(1/2+\alpha,0)$. Add an outward loop with guard $Q$ and shift
+$u$ and a return loop with guard $Q+u$ and shift $-u$. The two
+squares are disjoint and contained in $[0,1]^2$. All six edges
+are loops in the original phase graph. The irrational coefficient
+vector of $u$ is proportional to $(1,0)$, independent of the
+diagonal irrational coefficient vector of $L$. Thus the original
+cycle group has rank four.
+
+At length one, the phase storing the outward loop has endpoint
+domain $Q+u$ and forces the return loop as the next edge.
+Appending the return loop is possible only from the outward
+phase. Every closed walk therefore appends the outward and
+return loops equally often. Their displacements cancel, leaving
+an element of $L$ on every refined closed walk.
+
+The coordinate images of $I_0$ and $I_1$ under their respective
+wrap shifts are $J_0=[\alpha,c]$ and $J_1=[0,\alpha]$. Each
+$J_i$ meets $I_1$, and $J_1$ meets both $I_i$, since
+$0<t<\alpha<c$. The phase storing $b_{11}$ therefore has a
+self-loop and connects in both directions with every wrap phase.
+Each wrap phase can append the outward loop, and the return
+phase can append any wrap loop. All six phases are in one
+strongly connected component. The $b_{11}$ self-loop gives
+its wrap displacement. Subtracting that displacement from the
+two-step closed walk through each other wrap phase gives the
+other wrap displacements. This proves equality of the refined
+cycle group with $L$.
+
+For recurrence take a point with coordinates $x$ and $x+d$
+modulo $c$, where $d=t/2$. During the diagonal rotation the
+four wrap choices occur on the open intervals separated by
+$0,t-d,t,c-d,c$ in the first coordinate. These intervals have
+positive length and the rotation by $\alpha$ on the circle of
+length $c$ is irrational, so the orbit visits all four
+infinitely often. After every base step insert the outward and
+return pair, which restores the base point exactly. The resulting
+trajectory uses all six loops infinitely often. The refined rank
+test applies, and Corollary 24.3 gives $V=0$ for free and
+prescribed Alice starts. $\square$
+
+### 24.5. Sources and open cases
+
+Tom Meyerovitch and Aidan Young, _Rationality and computability
+of the covering radius for sofic shifts_, arXiv:2603.21449v1,
+define the offline value in equation (6) and ask for finite-time
+exact computation and field membership in Question 6.1.
+The cycle displacement and finite-history arguments here build
+on the decision theorem and rectangular realization in §23.
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The ordinary proof is from q61-cycle-displacement-projection.txt.
+Independent Codex review in q61-cycle-displacement-projection-review.log
+checked the integer group equality, the history construction,
+the examples, and the transfer to the offline threshold. The
+closed threshold for systems with a rank-four cycle group in
+some cyclic component at every finite refinement remains open
+for this approach. General field membership in Question 6.1
+also remains open here.
+
+## 追加锚（本行以下为增补区）

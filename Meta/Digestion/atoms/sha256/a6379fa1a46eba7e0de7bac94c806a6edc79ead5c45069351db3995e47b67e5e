@@ -1,0 +1,44 @@
+**Proposition 24.2 (Finite-history refinement).** For each integer
+$m\ge1$, there is an effective refinement of Definition 23.1
+with phases given by realizable length-$m$ edge histories. It
+preserves existence of an infinite legal trajectory from some
+real virtual start. The guards remain closed and polyhedral, and
+for rectangular input they are closed rectangles or empty. If
+every cyclic component at any one finite refinement satisfies
+Theorem 24.1, existence in the original system is decidable on
+this class, even when a sufficient $m$ is unspecified.
+
+**Proof.** For each phase-compatible word $w=e_1\cdots e_m$, let
+$S_w$ consist of the endpoints of its legal executions. A point
+at the endpoint determines the point before each edge by
+subtracting the remaining displacement. Hence
+
+$$
+S_w=\bigcap_{i=1}^m
+\left(G_{e_i}+\sum_{j=i}^m d_{e_j}\right).
+$$
+
+Keep the words for which $S_w$ is nonempty, as decided by exact
+real linear feasibility over $K$. Each $S_w$ is closed, compact,
+and contained in $S$. From a word ending in phase $v$, an original
+edge $e:v\to v'$ gives a refined edge to the length-$m$ suffix
+of $we$, with guard $S_w\cap G_e$ and shift $d_e$. Discard an
+empty guard. Every point in a nonempty guard extends an execution
+of $w$, so its image lies in the suffix domain. All constraints are
+weak, including at boundaries of degenerate rectangles.
+
+An original infinite trajectory gives a refined one after its
+first $m$ steps. Conversely, forgetting the history of a refined
+trajectory gives an original legal trajectory. One can also
+prepend a legal execution of the initial stored history ending
+at the exact initial point, by the definition of $S_w$.
+
+A closed walk in the refined phase graph can combine edges whose
+continuous witnesses are incompatible at intermediate states.
+The cycle group in Theorem 24.1 includes the displacements of
+all graph closed walks, and its rank gives a sufficient test
+for applying that theorem to the guarded dynamics. At each depth
+the rank test terminates. With no specified depth, enumerate $m$
+until every cyclic component passes and then run Theorem 24.1
+on that refinement. $\square$
+
