@@ -1,0 +1,34 @@
+**Theorem 26.1 (Bounded physical pairs with noisy trajectory agreement).** For every integer $n\ge1$ there are faithful diagonal sources $\rho_\pm$ and a common faithful diagonal reference $\sigma$ on $\mathbb C^{n+3}\otimes\mathbb C^2$ with the same $T$, both marginals $P,Q$ common, common $J>0$, and exactly equal positive endpoint loss $\Delta_+(1)=\Delta_-(1)$. Both $\mu_\pm$ are supported in $[11/16,21/16]$ with equal moments of orders $0,\ldots,n-1$, and
+
+$$
+\|F_{\mu_+}-F_{\mu_-}\|_{\infty,[0,1]}\le \frac{32}{11}\left(\frac5{16}\right)^n,
+\qquad
+\min\{W_1(\mu_+,\mu_-),W_1(\eta_+,\eta_-)\}\ge\frac1{4(n+1)}.
+$$
+
+For either law the worst expected $W_1$ error at noise $\varepsilon$ is $\Omega(1/\log(1/\varepsilon))$ even with $\sigma,T,P,Q,J,\Delta$ and the matched moments disclosed. The worst expected total variation error is at least $1/2$ under the convention with maximum distance one.
+
+Proof. Put $d=1/[2(n+1)]$, $h=d/4$, $m_j=3/4+jd$ for $0\le j\le n+1$, and $k(s)=(h-|s|)_+/2$. Define
+
+$$
+L(m)=\int_{-h}^h\frac{k(s)}{m+s}\,ds,\quad
+A=\sum_{j=0}^{n}(-1)^j\binom njL(m_j),\quad
+B=\sum_{j=0}^{n}(-1)^j\binom njL(m_{j+1}).
+$$
+
+The $n$th forward difference equals the integral of the $n$th derivative over $[0,d]^n$ with the derivative evaluated at the starting point plus the sum of the coordinates. Here $(-1)^nL^{(n)}(m)=n!\int_{-h}^h k(s)/(m+s)^{n+1}\,ds>0$, with denominators at least $11/16$. Thus $A,B>0$. Set $\lambda=A/B$ and $c_j=(-1)^j[\binom nj+\lambda\binom n{j-1}]$, taking out-of-range coefficients to be zero. In the shifted sum write $j=i+1$. The factor $(-1)^{i+1}$ gives
+
+$$
+\sum_{j=0}^{n+1}c_j L(m_j)=A-\lambda B=0.
+$$
+
+The same two signed differences annihilate polynomials in $m_j$ of degree below $n$. All $c_j$ have sign $(-1)^j$, so for $w_j=|c_j|/\sum_i|c_i|$ each parity has total weight $1/2$.
+
+Give row $j$ reference mass $P_j=w_j/2$ and an extra row reference mass $1/2$. Split each row equally between the two environment cells to form $\sigma$. In the plus source use likelihoods $m_j+h,m_j-h$ on even rows and $m_j,m_j$ on odd rows. In the minus source activate the odd rows instead. The extra row has both likelihoods $2-\sum_j w_jm_j\in[3/4,5/4]$. Multiply the likelihoods by their reference cell masses to get $\rho_\pm$. The common row means give the same retained source $Q$ and trace one, and every reference and source cell is strictly positive.
+
+For a row of reference mass $p$ with cell likelihoods $c\pm h$, its positive-part gap is $p[(c+h-u)_++(c-h-u)_+-2(c-u)_+]/2=p(h-|u-c|)_+/2$. Constant rows give zero. Thus $J=h^2/8$ by the parity weights and $\int k=h^2/2$. Integrating a translated bump against $u^\ell$ gives a polynomial in its center of degree $\ell$, while integrating against $1/u$ gives $L(m_j)$. This proves the moment matching and the exact endpoint cancellation with positive $\Delta$.
+
+Opposite parities have support distance at least $d-2h=d/2$, preserved by reweighting with $1/u$. For the unshifted binomial signed law on the centers, normalized to positive and negative mass one, the cumulative masses are $2^{1-n}(-1)^j\binom{n-1}j$ for $0\le j<n$. Their absolute values sum to one, so integrating the absolute cumulative function gives $W_1=d$. The shifted law has the same norm. The signed difference $\mu_+-\mu_-$ is a convex combination of the first signed law and the negative of its shift, convolved with the common normalized bump. Duality and the coupling that adds the same bump displacement give $W_1(\mu_+,\mu_-)\le d$. On both supports $|u-1|\le5/16$. The expansion of $[1+t(u-1)]^{-1}$ through degree $n-1$ cancels in the difference of the two probability integrals. The remaining integrand has absolute value at most $(5/16)^n/(1-5/16)$ for every $t\in[0,1]$, which proves the uniform bound.
+
+Report the midpoint trajectory with the common side data. It lies within $(16/11)(5/16)^n$ of either trajectory and has the exact common endpoint. A single estimate at this observation has sum of its two errors at least the separation, also after expectation over any source-independent randomization. Use the smallest $n\ge1$ with $(16/11)(5/16)^n\le\varepsilon$ to get the lower bound $1/[8(n+1)]$. Disjoint supports give the total variation assertion. The retained dimension is $n+3$ and the environment dimension is two, so sharpness here is uniform over finite dimensions with growing retained dimension.
+
