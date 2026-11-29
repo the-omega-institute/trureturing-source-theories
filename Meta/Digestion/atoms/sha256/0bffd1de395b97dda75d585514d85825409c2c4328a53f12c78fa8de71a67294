@@ -1,0 +1,50 @@
+**Theorem 20.1 (Finite-label one-pass reconstruction).** Under (17.1), fix $\Lambda=\{a_1,\ldots,a_r\}\subseteq[-1,1]$ with $r\ge1$ distinct labels. In the storage model of §§18–19, the encoder may use an arbitrary classical record and reads the $N$ physical copies once in order. The decoder acts after the stream. There are channels independent of the unknown $a\in\Lambda$ whose total retained quantum register between incoming copies has dimension at most $2r$ and whose physical reconstruction error satisfies
+
+$$
+\max_{a\in\Lambda}d_{\rm tr}\!\left(
+\mathcal D_N\mathcal E_N(Y_{N,a}^{\otimes N}),Y_{N,a}^{\otimes N}
+\right)=O(N^{-1/3}).
+\tag{20.1}
+$$
+
+The dimension counts all quantum state carried between copies. The current input and ancillas discarded within its processing step are local to that step. By §19, the minimum fixed one-pass dimension for vanishing error is at least $r$. Its exact value remains open for $r\ge2$. For $r=1$, the decoder can prepare the known state exactly with dimension one.
+
+Proof. Apply the flag reduction $\mathcal C$ from §17 to each copy, leaving $W_{N,a}$. Write $q_N=(1-\kappa_N)/2=O(N^{-1})$. For sufficiently large $N$, partition the stream into $B$ consecutive blocks of sizes $\ell\le n_b\le2\ell$, where $\ell=\lfloor N^{1/3}\rfloor$ and $B=O(N/\ell)$. In each block the full spin channel of §17 records $J_b$ and retains the spin factor. The reverse appends the maximally mixed multiplicity state and undoes the spin transform, so it exactly reconstructs $W_{N,a}^{\otimes n_b}$ from the full block output. Write $\sigma_a$ for the product of these full outputs and $\mathcal R$ for the product reverse, extended to prepare a fixed reduced state on a classical failure outcome.
+
+Run the coupling recursion of §17.5 with cutoff $K=1$ in each block. It retains a spin register of dimension at most two, stores the current deficit $L_t=t/2-J$ classically and routes overflow to failure. At a block end it outputs $J_b$ and its spin register, supported on $0\le k_b\le\min(1,2J_b)$, where $k_b=J_b-m_b$. Regard that register as embedded in the full spin space and use a single failure outcome for the stream if any block overflows. Let $\tau_a$ be the resulting truncated block output, before compression. The shared output space contains all full spin-label and spin sectors and one orthogonal failure flag. The full output has zero weight on failure.
+
+Let $D_b$ count down spins in the product $Z$ basis of block $b$ and let $\Pi=\bigotimes_b 1_{\{D_b\le1\}}$. On the range of $\Pi$, every prefix of every block has down count at most one. The Clebsch–Gordan recursion intertwines the prefix down count with $L_t+k$, with both summands nonnegative. Every cutoff therefore succeeds with certainty and preserves the occupied spin coherences. Recording the successive summands and forgetting their path traces out the multiplicity factor as in §17.5. Hence the full and truncated block channels agree on the joint subspace. The $Z$ diagonal gives $D_b\sim\operatorname{Bin}(n_b,q_N)$ for every $a$. The union bound and the second binomial factorial moment give
+
+$$
+\eta_a=\operatorname{Tr}\!\left[(I-\Pi)W_{N,a}^{\otimes N}\right]
+ \le \sum_{b=1}^B\binom{n_b}{2}q_N^2=O(\ell/N).
+$$
+
+Projecting and normalizing a purification gives overlap $\sqrt{1-\eta_a}$, so the normalized projected input is within $d_{\rm tr}$ distance $\sqrt{\eta_a}$ of the input. Contractivity for both channels and agreement on that projected state give $d_{\rm tr}(\tau_a,\sigma_a)\le2\sqrt{\eta_a}$.
+
+By Lemma 17.1, given $J_b$ the conditional spin state's weights before rotation are proportional to $p_{N,a}^{\,k_b}$, with $p_{N,a}=(1-r_{N,a})/(1+r_{N,a})=O(N^{-1})$ uniformly in $a$. Replacing the conditional state by the rotated highest-weight projector costs at most $p_{N,a}$ per block in $d_{\rm tr}$. Telescoping the conditional products and averaging over their original spin labels gives total error $O(B/N)$. Call a history valid if all final deficits $L_b=n_b/2-J_b$ are at most one. Since $D_b=L_b+k_b$ on the joint spin basis, the full spin law assigns probability at most $\eta_a$ to invalid histories. Keep the full spin probabilities on valid histories and replace the invalid mass by the common failure outcome.
+
+For each valid history, project each rotated highest-weight vector onto $k_b\le1$ and normalize it to $\psi_{b,a,J_b}$. Its $k_b=0$ coefficient before projection is positive for large $N$. By (17.4) the squared coefficients before projection have binomial law with parameters $2J_b\le n_b$ and $\sin^2(\theta_{N,a}/2)=O(N^{-1})$. The probability of any $k_b\ge2$ in the conditional pure product is at most $\sum_b\binom{2J_b}{2}\sin^4(\theta_{N,a}/2)=O(\ell/N)$ uniformly in the history and $a$. The normalized joint projection is the product of the normalized block projections, so the distance between the two conditional pure densities is $O(\sqrt{\ell/N})$. Thus the ideal output $\omega_a$, consisting of these pure products on valid histories and failure otherwise, satisfies
+
+$$
+\max\{d_{\rm tr}(\omega_a,\sigma_a),\,d_{\rm tr}(\tau_a,\omega_a)\}
+ = O(1/\ell+\sqrt{\ell/N}).
+\tag{20.2}
+$$
+
+Retain the spin labels classically. Start the compression in a fixed unit vector in $\mathbb C^r$. For each valid prefix $(J_1,\ldots,J_b)$, let $c_{b-1,a}$ denote the previous code vector for $a$ and the preceding history. Choose an isometry into $\mathbb C^r$ on the span of the $r$ candidates $c_{b-1,a}\otimes\psi_{b,a,J_b}$, $a\in\Lambda$. Their images define the next code vectors. The span has dimension at most $r$, and the isometry depends only on the known family and the observed history. Complete it to a channel by projecting onto the span and sending the complementary trace to a fixed state. Complete the inverse on its image in the same way, with output in the preceding code and the spin subspace for $J_b$. Starting with the final code and iterating these inverses backwards along the stored history recovers each ideal pure product exactly. The encoder and decoder pass the classical failure outcome through and can complete any unused branches by fixed outputs.
+
+On the actual input, run this same compression as each truncated block finishes. During the next block only the $r$-dimensional code and the at most two-dimensional current spin are kept coherently. At the block boundary the current spin is absorbed into the code before another input is read. The combined retained dimension is therefore at most $2r$.
+
+Let $\mathcal A$ be the compression followed by its expansion on the truncated outputs, so $\mathcal A(\omega_a)=\omega_a$. Then
+
+$$
+d_{\rm tr}\big(\mathcal R\mathcal A(\tau_a),W_{N,a}^{\otimes N}\big)
+\le d_{\rm tr}(\tau_a,\omega_a)+d_{\rm tr}(\omega_a,\sigma_a)
+=O(N^{-1/3}),
+$$
+
+using contractivity, exact block reversal on $\sigma_a$, and (20.2). Applying $\mathcal J^{\otimes N}$ from §17 to restore the independent flags and undo the controlled conjugation yields (20.1).
+
+The finite-family span isometries reuse the sequential pure-state compression in Blume-Kohout, Croke and Zwolak. The block spin truncation above supplies the conditional pure products and error bound for the actual Petz states. [Quantum data gathering](https://doi.org/10.1038/srep01800)
+
