@@ -1,0 +1,11 @@
+**Proposition 24.3 (Exact lower-endpoint support slope).** Write $\Pi_X$ for the support projection of a positive matrix $X$. For every fixed pair of Theorem 24.1,
+
+$$
+\lim_{u\downarrow0}\frac{H(u)}{u}
+=\lim_{\delta\downarrow0}\frac{\lambda((0,\delta])}{\delta}
+=\operatorname{Tr}(P\Pi_Q)-\operatorname{Tr}(\sigma\Pi_\rho).
+\tag{24.6}
+$$
+
+Proof. For densities $X,Y$ and $u>0$ the effect formula writes $\operatorname{Tr}(Y-X/u)_+$ as the maximum of $\operatorname{Tr}(FY)-\operatorname{Tr}(FX)/u$. The kernel projection $I-\Pi_X$ gives a lower bound of $\operatorname{Tr}(Y(I-\Pi_X))$. For the upper limit, choose a sequence $u\downarrow0$ along which the limsup is attained and a maximizing effect at each $u$. The optimum is nonnegative, so the maximizing effects satisfy $\operatorname{Tr}(FX)\le u\operatorname{Tr}(FY)\le u$. By compactness a subsequence converges to an effect $F_0$ with $\operatorname{Tr}(F_0X)=0$. Positivity gives $F_0^{1/2}X^{1/2}=0$, so $F_0\le I-\Pi_X$. Dropping the nonnegative penalty from the maximum along the subsequence bounds the limsup by $\operatorname{Tr}(F_0Y)\le\operatorname{Tr}(Y(I-\Pi_X))$. Subtract the limits for $(X,Y)=(\rho,\sigma)$ and $(Q,P)$ using the negative-part expression for $H$. The bounded density $H(u)/u$ has the same limit as its average on $(0,\delta]$. The difference in (24.6) is the retained minus joint reference acceptance of the source-support tests. Both tests have source acceptance one. This also gives the tail slope of Theorem 22.2 directly from binary tests.
+

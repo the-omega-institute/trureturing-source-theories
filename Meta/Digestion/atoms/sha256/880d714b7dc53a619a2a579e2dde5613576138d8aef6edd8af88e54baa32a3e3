@@ -1,0 +1,69 @@
+**Theorem 24.2 (Absolute and retained-dominated relative tails).** For every $\delta>0$ the supremum of $\lambda((0,\delta])$ over the supported finite pairs and channels of Theorem 24.1 equals
+
+$$
+\begin{cases}
+\delta,&0<\delta\le1,\\
+1+\log\delta,&\delta\ge1 .
+\end{cases}
+\tag{24.4}
+$$
+
+For a specified $0<m\le1$, the supremum of $\lambda((0,\delta])/\Delta$ over such pairs with $Q\ge mP$ and $\Delta>0$ equals $\min(1,\delta/m)$ at each $\delta>0$. This includes coherent joint pairs with equal retained marginals at $m=1$. Over unrestricted pairs the relative supremum is $1$ for every $\delta>0$, even with retained reference $P=I_2/2$. Even for faithful diagonal pairs with fixed joint reference $I_4/4$, all the entropy mass can lie in an interval shrinking to zero while the squared ordinary Petz score tends to zero.
+
+Proof. Equal traces give the second expression
+
+$$
+H(u)=\operatorname{Tr}(u\sigma-\rho)_+-\operatorname{Tr}(uP-Q)_+ .
+$$
+
+The two expressions for $H$ and the effect formula give $0\le H(u)\le\min(1,u)$, since $\operatorname{Tr}(F\rho)\le1$ and $u\operatorname{Tr}(F\sigma)\le u$ for every effect. Integration of $\min(1,u)/u$ gives (24.4). For the sharp supremum use a two-level classical environment with scalar retained output and $\sigma=\operatorname{diag}(1-e,e)$, $\rho=\operatorname{diag}(0,1)$ for $0<e<1$. The exact gap is $(1-eu)_+-(1-u)_+$, with scalar positive parts. The tail equals $(1-e)\delta$ for $\delta\le1$. For $\delta\ge1$ and $e<1/\delta$, the density on $[1,\delta]$ is $1/u-e$, so the tail equals $1+\log\delta-e\delta$. In both ranges $e\downarrow0$ approaches the stated bound.
+
+If $Q\ge mP$, taking traces gives $m\le1$. For $0<u\le m$ the retained negative-part term is zero and the density is $\operatorname{Tr}(\sigma-\rho/u)_+$. It is nondecreasing in $u$, since for each effect the pairing with $\sigma-\rho/u$ is nondecreasing. Its average on $(0,\delta]$ is at most its average on $(0,m]$ for $0<\delta\le m$. Hence
+
+$$
+\lambda((0,\delta])\le\frac{\delta}{m}\lambda((0,m])
+\le\frac{\delta}{m}\Delta .
+\tag{24.5}
+$$
+
+For $\delta\ge m$ use the total mass $\Delta$. To prove sharpness, take two classical retained flags with reference weights $(1/2,1/2)$ and source weights $(m/2,1-m/2)$. Given the first flag take the conditional environment laws $p=(\varepsilon,1-\varepsilon)$ in the reference and $q=(0,1)$ in the source, where $0<\varepsilon<1$. Given the second flag use $(1/2,1/2)$ in both. Forget the environment. The retained ratio on the two flags is $m$ and $2-m$, which gives $Q\ge mP$. The second flag contributes zero to $H(u)$ and to $\Delta$. The first flag contributes
+
+$$
+H(u)=\tfrac12\bigl[(m-(1-\varepsilon)u)_+-(m-u)_+\bigr],\qquad
+\Delta=\frac m2\log\frac1{1-\varepsilon}.
+$$
+
+The defect follows by subtracting the relative entropy of the flag weights from the joint classical relative entropy. On $0<u\le m$ the density is $\varepsilon/2$. For $0<\delta\le m$ the ratio is $\delta\varepsilon/[m\log(1/(1-\varepsilon))]$, which tends to $\delta/m$ as $\varepsilon\downarrow0$. For $\delta\ge m$ the ratio is at least the ratio at $m$, whose limit is $1$.
+
+Take $\varepsilon=1/2$ and let $m\downarrow0$ in the same physical family. The two positive parts vanish for $u\ge2m$, so $\lambda((0,2m])=\Delta=(m/2)\log 2$. For each fixed $\delta>0$ this gives relative mass $1$ as soon as $2m\le\delta$. The diagonal ordinary Petz map reconstructs the reference environment law conditioned on each flag with the actual source flag weights. The first flag has reconstructed weights $(m/4,m/4)$ and actual weights $(0,m/2)$. The second flag agrees exactly, so the full residual norm is $m/2$ and the squared score is $m/(2\log 2)$. This is a physical escape of normalized entropy mass as the retained lower domination constant tends to zero. The behavior of the tail under a positive lower bound on the squared Petz score remains a separate question.
+
+The escape also occurs with a faithful source and fixed faithful joint reference. For $0<m\le1$ take the diagonal weights
+
+$$
+\sigma=I_4/4,\qquad
+\rho=\operatorname{diag}\!\left(\frac m8,\frac{3m}8,\frac{2-m}4,\frac{2-m}4\right),
+$$
+
+and merge atoms $1,2$ and atoms $3,4$ into the two respective retained flags. This is a partial trace over two environment levels in the flag basis. Here $P=I_2/2$ and $Q=\operatorname{diag}(m/2,1-m/2)$. The second flag's conditional environment law is uniform in both states and its positive parts cancel. The first flag gives
+
+$$
+\begin{aligned}
+H(u)
+ &= (m/8-u/4)_++(3m/8-u/4)_+-(m/2-u/2)_+\\
+ &=\begin{cases}
+ (u-m/2)/4,&m/2\le u\le m,\\
+ (3m/2-u)/4,&m\le u\le 3m/2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+$$
+
+Thus the closed support of $H$ is $[m/2,3m/2]$. The conditional law on the first flag is $(1/4,3/4)$ in the source and $(1/2,1/2)$ in the reference, giving
+
+$$
+\Delta=\frac m2\left(\frac14\log\frac12+\frac34\log\frac32\right)
+      =\frac m8\log\frac{27}{16}.
+$$
+
+The recovered weights on the first flag are $(m/4,m/4)$, so the two discrepancies have absolute value $m/8$ each and the full residual norm is $m/4$. Hence the squared score is $m/(2\log(27/16))$, which tends to zero as $m\downarrow0$. The interval contains all the entropy mass, so the relative supremum is $1$ for every fixed $\delta>0$ even within this faithful family.
+

@@ -3067,3 +3067,340 @@ The explicit tangent limit was proposed in the Chrono ChatGPT Pro broker observa
 The new results are ordinary proofs. The reference and source shapes, including the environment dimension, are held fixed as $\varepsilon\downarrow0$. The threshold and errors can depend on the fixed data, including their spectral floors and the positive coefficients used in the quotient. Open Problem 8.1 for unrestricted finite-loss pairs remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 24. Physical Helstrom density and sharp Bayes risk loss
+
+This section identifies the conditional resolvent measure of §§21–22 by the optimal binary tests of the actual pair. It uses natural logarithms and the full trace norm. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\mathcal N$ be a finite CPTP map. Write $Q=\mathcal N(\rho)$, $P=\mathcal N(\sigma)$ and $\Delta=D(\rho\Vert\sigma)-D(Q\Vert P)$. There is a finite $\beta\ge1$ with $\rho\le\beta\sigma$, since $\sigma$ is positive definite on its support. Then $Q\le\beta P$, so both relative entropies are finite. For Hermitian $X$ write $X_+$ for its positive part and $X_-=(-X)_+$ for its negative part.
+
+### 24.1 Identification of the physical measure
+
+**Theorem 24.1 (Helstrom density of the conditional resolvent measure).** For $u\ge0$ define
+
+$$
+H(u)=\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(Q-uP)_+
+    =\tfrac12\bigl(\|\rho-u\sigma\|_1-\|Q-uP\|_1\bigr).
+$$
+
+For a partial trace $\mathcal N=\operatorname{Tr}_E$ let $\nu$ be the unnormalized physical spectral measure of §21, with $\lambda(du)=u^{-1}\nu(du)$ on $u>0$ and $\lambda(\{0\})=0$ as in §22. For general $\mathcal N$ take these measures from a Stinespring isometry followed by the partial trace. In either case $H$ is continuous, nonnegative and zero on $[\beta,\infty)$. The measures and their total entropy mass satisfy
+
+$$
+d\nu(u)=H(u)\,du,\qquad
+d\lambda(u)=\frac{H(u)}{u}\,du\quad(u>0),\qquad
+\nu(\{0\})=0,\qquad
+\Delta=\int_0^\infty \frac{H(u)}{u}\,du .
+\tag{24.1}
+$$
+
+In particular, the physical measures are independent of the dilation. This includes rank loss and singular reference states under the stated support condition. The normalization $\mu=\nu/J$ of §21 uses $J=\nu([0,\beta])$ and is defined when $J>0$.
+
+Proof. Both Hermitian operands have trace $1-u$. Since $2\operatorname{Tr}X_+=\|X\|_1+\operatorname{Tr}X$, the norm formula follows. The effect variational formula $\operatorname{Tr}X_+=\max_{0\le F\le I}\operatorname{Tr}(FX)$ follows by choosing the positive spectral projection of $X$. The adjoint of $\mathcal N$ is positive and unital and hence takes each output effect to an input effect. This proves $H\ge0$. The norm formula gives continuity. The order bounds by $\beta$ give vanishing on $[\beta,\infty)$. Extend $H$ to $u\le0$ by the same positive-part difference. Both operands are then positive with the same trace, so $H(u)=0$ there.
+
+For a density pair $(X,Y)$ with $\operatorname{supp}X\subseteq\operatorname{supp}Y$, compress to $\operatorname{supp}Y$. This preserves the positive-part traces and relative entropy and makes $Y$ positive definite. The finite-dimensional affine-pencil formula of Péter E. Frenkel (arXiv:2208.12194v4, Theorem 6) expresses $D(X\Vert Y)$ as the integral of $\operatorname{Tr}((1-s)X+sY)_-$ against $ds/(|s|(s-1)^2)$. The affine trace correction is zero for densities. The pencil is positive on $[0,1]$. On the two outer intervals, put $s=u/(u-1)$. Then $(1-s)X+sY=(1-s)(X-uY)$, with $1-s>0$ for $0<u<1$ and $1-s<0$ for $u>1$. The weight, Jacobian and scalar from the negative part satisfy $|ds/du|\,|1-s|/(|s|(s-1)^2)=1/u$. Writing $f_{X,Y}(u)=\operatorname{Tr}(X-uY)_+$ gives Frenkel's formula in the forward-profile form
+
+$$
+D(X\Vert Y)
+=\int_0^1\frac{f_{X,Y}(u)-(1-u)}{u}\,du
+ +\int_1^\infty\frac{f_{X,Y}(u)}{u}\,du .
+\tag{24.2}
+$$
+
+The first numerator is $\operatorname{Tr}(X-uY)_-$ since the trace is $1-u$. It is at most $u$ by the effect variational formula applied to $uY-X$. The second integral has bounded support by $X\le\beta_{X,Y}Y$ for some finite $\beta_{X,Y}$. Thus subtracting the two finite formulas for $(\rho,\sigma)$ and $(Q,P)$ cancels the trace terms and yields the entropy identity of (24.1).
+
+Put $\rho_t=(1-t)\sigma+t\rho$, $Q_t=(1-t)P+tQ$ and $\Delta(t)=D(\rho_t\Vert\sigma)-D(Q_t\Vert P)$ for $0<t<1$. The Helstrom profile difference for this experiment is $H_t(y)=tH((y-1+t)/t)$ by homogeneity of the positive part. Apply (24.2) to this experiment and change variables $y=1-t+tu$. The portion with $u\le0$ vanishes, and
+
+$$
+\frac{\Delta(t)}{t^2}=\int_0^\infty\frac{H(u)}{1-t+tu}\,du .
+\tag{24.3}
+$$
+
+For the physical partial trace on $E\otimes B$, let $\Pi_P$ be the retained reference support projection. The projection $W=I_E\otimes(I_B-\Pi_P)$ has $\operatorname{Tr}(W\sigma)=\operatorname{Tr}((I_B-\Pi_P)P)=0$. This trace equals $\|W\sqrt{\sigma}\|_{\rm HS}^2$, so $S=\operatorname{supp}\sigma$ lies in $E\otimes\operatorname{supp}P$. The same corner contains $\operatorname{supp}\rho\subseteq S$. Restrict the retained space to $\operatorname{supp}P$, where $P>0$, and take the joint space to be the entire corner $E\otimes\operatorname{supp}P$. The channel there is still the literal partial trace over $E$. In fact, if $j$ is the inclusion of $\operatorname{supp}P$ into $B$, then
+
+$$
+\operatorname{Tr}_E\!\big((I_E\otimes j)X(I_E\otimes j^\dagger)\big)
+=j\,(\operatorname{Tr}_E X)\,j^\dagger
+$$
+for every operator $X$ on the corner.
+
+Write $K=\rho-\sigma$ and work on the right-supported Hilbert–Schmidt space $\mathcal X_S=\{M:M=M\Pi_S\}$ of operators on this corner, where $\Pi_S$ projects onto $S$. Use $L_A(M)=AM$ and $\mathsf R_A(M)=MA$ for left and right multiplication. Left multiplications preserve $\mathcal X_S$, and so do right multiplications by the supported joint matrices. For $v\ge0$ put
+
+$$
+\begin{aligned}
+A_v&=L_{I_E\otimes P}+v\mathsf R_\sigma,
+& C_v&=L_{I_E\otimes(Q-P)}+v\mathsf R_K,\\
+y_v&=A_v^{-1}\sigma,
+& b_v&=K-C_v y_v,\\
+U_v&=I+A_v^{-1/2}C_v A_v^{-1/2},
+& z_v&=A_v^{-1/2}b_v.
+\end{aligned}
+$$
+
+The joint bound $-\sigma\le K\le(\beta-1)\sigma$ and its partial trace imply $-A_v\le C_v\le(\beta-1)A_v$. Thus $A_v>0$, $0\le U_v\le\beta I$, and $A_v+tC_v\ge(1-t)A_v$ for $0\le t<1$.
+
+For a density $X$ supported and positive definite on $S$, define $\mathcal F(X)=\operatorname{Tr}(X\log X)-\operatorname{Tr}((\mathcal N X)\log(\mathcal N X))$ and $Y=I_E\otimes(\mathcal N X)$. Here $Y$ is positive definite on the joint corner, since $X\ge c_X\sigma$ for some $c_X>0$ and $\mathcal N X\ge c_X P$. Choose orthonormal eigenvectors $|x_j\rangle$ of $X$ on $S$ and $|y_i\rangle$ of $Y$ on the corner, with respective positive eigenvalues $x_j,y_i$. The matrix units $|y_i\rangle\langle x_j|$ form an orthonormal basis of $\mathcal X_S$ and jointly diagonalize $L_Y$ and $\mathsf R_X$ with eigenvalues $y_i$ and $x_j$. The component of $X$ in this basis is $x_j\langle y_i|x_j\rangle$. Inserting $\sum_i|\langle y_i|x_j\rangle|^2=1$ into the trace term gives the integral
+
+$$
+\begin{aligned}
+&\int_0^\infty
+\left(\langle X,(L_Y+v\mathsf R_X)^{-1}X\rangle_{\rm HS}
+       -\frac{\operatorname{Tr}X}{1+v}\right)\,dv\\
+&\qquad=\sum_{i,j}|\langle y_i|x_j\rangle|^2
+       \int_0^\infty\left(\frac{x_j^2}{y_i+v x_j}
+                                -\frac{x_j}{1+v}\right)\,dv\\
+&\qquad=\sum_{i,j}|\langle y_i|x_j\rangle|^2 x_j(\log x_j-\log y_i)
+       =\mathcal F(X).
+\end{aligned}
+$$
+
+Each scalar integrand is bounded at zero and $O(v^{-2})$ at infinity. Its primitive is $x_j[\log(v+y_i/x_j)-\log(1+v)]$, which tends to zero at infinity. The last equality uses $\log Y=I_E\otimes\log(\mathcal N X)$ and the defining trace pairing of the partial trace.
+
+Apply this integral with $X=\rho_t=\sigma+tK$ for $0\le t<1$, so that $L_Y+v\mathsf R_X=A_v+tC_v$. Denote its integrand by $G_v(t)$. The decomposition $\rho_t=(A_v+tC_v)y_v+t b_v$ gives, by expanding the quadratic form,
+
+$$
+\begin{aligned}
+G_v(t)&=G_v(0)+t\,\alpha_v
+ +t^2\langle z_v,[(1-t)I+tU_v]^{-1}z_v\rangle_{\rm HS},\\
+\alpha_v&=\langle y_v,C_v y_v\rangle_{\rm HS}
+  +2\operatorname{Re}\langle y_v,b_v\rangle_{\rm HS}
+  -\frac{\operatorname{Tr}K}{1+v}.
+\end{aligned}
+$$
+
+The quadratic term follows by factoring $A_v+tC_v=A_v^{1/2}[(1-t)I+tU_v]A_v^{1/2}$. Near zero $y_v,b_v,z_v$ are bounded because $A_v\ge L_{I_E\otimes P}>0$. At infinity $\mathsf R_\sigma$ is positive definite on $\mathcal X_S$ and $\mathsf R_\sigma^{-1}\sigma=\Pi_S$. Expanding $(\mathsf R_\sigma+v^{-1}L_{I_E\otimes P})^{-1}$ for large $v$ gives $y_v=\Pi_S/v+O(v^{-2})$. Consequently $C_v y_v=K+O(v^{-1})$ since $\Pi_S K=K$, so $b_v=O(v^{-1})$. The order $A_v\ge v\mathsf R_\sigma$ gives $\|A_v^{-1/2}\|=O(v^{-1/2})$ and $z_v=O(v^{-3/2})$.
+
+In particular $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv<\infty$. The inverse in the remainder is bounded in norm by $(1-t)^{-1}$, so the remainder is integrable at every interior $t$ and its integral is $O(t^2)$ near zero. At any single fixed $t_*\in(0,1)$, both $G_v(t_*)$ and $G_v(0)$ are integrable by the scalar calculation. Subtracting these terms and the integrable remainder in the expansion at $t_*$ gives integrability of $\alpha_v$. Integrating the expansion and differentiating at zero now identifies $\int_0^\infty\alpha_v\,dv$ with $D\mathcal F(\sigma)[K]$. Differentiating the trace entropy on the fixed positive supports gives
+
+$$
+D\mathcal F(\sigma)[K]
+=\operatorname{Tr}(K\log\sigma)-\operatorname{Tr}((\mathcal N K)\log P),
+$$
+
+where the identity contributions cancel by trace preservation. Substitution into the Bregman difference $\mathcal F(\rho_t)-\mathcal F(\sigma)-tD\mathcal F(\sigma)[K]$ gives $D(\rho_t\Vert\sigma)-D(Q_t\Vert P)=\Delta(t)$ by expanding the two relative entropies. This proves the physical transform (21.3) directly on $\mathcal X_S$ for every $0<t<1$.
+
+The maps $v\mapsto U_v,z_v$ are norm continuous, so $v\mapsto\langle z_v,\varphi(U_v)z_v\rangle_{\rm HS}$ is continuous for continuous $\varphi$ on $[0,\beta]$ by continuous spectral calculus. The bounded real Borel functions for which this pairing is measurable form a vector space closed under bounded monotone pointwise limits by the spectral theorem. The functional monotone class theorem extends measurability from the algebra of continuous functions to all bounded Borel functions. In particular, integrating $\langle z_v,\mathbf1_M(U_v)z_v\rangle_{\rm HS}$ defines $\nu(M)$ for each Borel $M\subseteq[0,\beta]$. Monotone convergence gives countable additivity, and the total mass is $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv$. Thus $\nu$ is the finite positive integrated spectral measure, with
+
+$$
+\int\varphi(u)\,d\nu(u)=
+\int_0^\infty\langle z_v,\varphi(U_v)z_v\rangle_{\rm HS}\,dv
+$$
+
+for bounded Borel $\varphi$ by simple function approximation. The resolvent remainder just derived is therefore $\Delta(t)/t^2=\int(1-t+tu)^{-1}\,d\nu(u)$, including when $J=0$.
+
+The finite measures $\nu$ and $H(u)\,du$ therefore have equal transforms for $0<t<1$. For $|t|<1/\max(1,\beta)$ the geometric series of $(1-t+tu)^{-1}$ in $t(1-u)$ converges uniformly on $[0,\beta]$. Uniqueness of the power series coefficients gives equality of the integrals of every $(1-u)^k$. These polynomials span the polynomials in $u$. Uniform polynomial approximation on $[0,\beta]$ yields equality of the integrals of every continuous function, which identifies the two Borel measures. This proves the density, excludes an atom at zero, and gives the formula for $\lambda$. If $J=0$, continuity and nonnegativity give $H\equiv0$ and $\Delta=0$. Conversely the entropy identity and continuity give $H\equiv0$ when $\Delta=0$.
+
+For a Stinespring isometry $V$ write $\mathcal N(X)=\operatorname{Tr}_E(VXV^\dagger)$. Isometric conjugation preserves the nonzero spectrum of each Hermitian operand and the relative entropy on the fixed reference support. The joint pair $(V\rho V^\dagger,V\sigma V^\dagger)$ and its retained pair satisfy the hypotheses just proved. Their Helstrom difference is exactly $H$, so (24.1) identifies the same measures for every such isometry.
+
+### 24.2 Sharp lower tails and the support slope
+
+**Theorem 24.2 (Absolute and retained-dominated relative tails).** For every $\delta>0$ the supremum of $\lambda((0,\delta])$ over the supported finite pairs and channels of Theorem 24.1 equals
+
+$$
+\begin{cases}
+\delta,&0<\delta\le1,\\
+1+\log\delta,&\delta\ge1 .
+\end{cases}
+\tag{24.4}
+$$
+
+For a specified $0<m\le1$, the supremum of $\lambda((0,\delta])/\Delta$ over such pairs with $Q\ge mP$ and $\Delta>0$ equals $\min(1,\delta/m)$ at each $\delta>0$. This includes coherent joint pairs with equal retained marginals at $m=1$. Over unrestricted pairs the relative supremum is $1$ for every $\delta>0$, even with retained reference $P=I_2/2$. Even for faithful diagonal pairs with fixed joint reference $I_4/4$, all the entropy mass can lie in an interval shrinking to zero while the squared ordinary Petz score tends to zero.
+
+Proof. Equal traces give the second expression
+
+$$
+H(u)=\operatorname{Tr}(u\sigma-\rho)_+-\operatorname{Tr}(uP-Q)_+ .
+$$
+
+The two expressions for $H$ and the effect formula give $0\le H(u)\le\min(1,u)$, since $\operatorname{Tr}(F\rho)\le1$ and $u\operatorname{Tr}(F\sigma)\le u$ for every effect. Integration of $\min(1,u)/u$ gives (24.4). For the sharp supremum use a two-level classical environment with scalar retained output and $\sigma=\operatorname{diag}(1-e,e)$, $\rho=\operatorname{diag}(0,1)$ for $0<e<1$. The exact gap is $(1-eu)_+-(1-u)_+$, with scalar positive parts. The tail equals $(1-e)\delta$ for $\delta\le1$. For $\delta\ge1$ and $e<1/\delta$, the density on $[1,\delta]$ is $1/u-e$, so the tail equals $1+\log\delta-e\delta$. In both ranges $e\downarrow0$ approaches the stated bound.
+
+If $Q\ge mP$, taking traces gives $m\le1$. For $0<u\le m$ the retained negative-part term is zero and the density is $\operatorname{Tr}(\sigma-\rho/u)_+$. It is nondecreasing in $u$, since for each effect the pairing with $\sigma-\rho/u$ is nondecreasing. Its average on $(0,\delta]$ is at most its average on $(0,m]$ for $0<\delta\le m$. Hence
+
+$$
+\lambda((0,\delta])\le\frac{\delta}{m}\lambda((0,m])
+\le\frac{\delta}{m}\Delta .
+\tag{24.5}
+$$
+
+For $\delta\ge m$ use the total mass $\Delta$. To prove sharpness, take two classical retained flags with reference weights $(1/2,1/2)$ and source weights $(m/2,1-m/2)$. Given the first flag take the conditional environment laws $p=(\varepsilon,1-\varepsilon)$ in the reference and $q=(0,1)$ in the source, where $0<\varepsilon<1$. Given the second flag use $(1/2,1/2)$ in both. Forget the environment. The retained ratio on the two flags is $m$ and $2-m$, which gives $Q\ge mP$. The second flag contributes zero to $H(u)$ and to $\Delta$. The first flag contributes
+
+$$
+H(u)=\tfrac12\bigl[(m-(1-\varepsilon)u)_+-(m-u)_+\bigr],\qquad
+\Delta=\frac m2\log\frac1{1-\varepsilon}.
+$$
+
+The defect follows by subtracting the relative entropy of the flag weights from the joint classical relative entropy. On $0<u\le m$ the density is $\varepsilon/2$. For $0<\delta\le m$ the ratio is $\delta\varepsilon/[m\log(1/(1-\varepsilon))]$, which tends to $\delta/m$ as $\varepsilon\downarrow0$. For $\delta\ge m$ the ratio is at least the ratio at $m$, whose limit is $1$.
+
+Take $\varepsilon=1/2$ and let $m\downarrow0$ in the same physical family. The two positive parts vanish for $u\ge2m$, so $\lambda((0,2m])=\Delta=(m/2)\log 2$. For each fixed $\delta>0$ this gives relative mass $1$ as soon as $2m\le\delta$. The diagonal ordinary Petz map reconstructs the reference environment law conditioned on each flag with the actual source flag weights. The first flag has reconstructed weights $(m/4,m/4)$ and actual weights $(0,m/2)$. The second flag agrees exactly, so the full residual norm is $m/2$ and the squared score is $m/(2\log 2)$. This is a physical escape of normalized entropy mass as the retained lower domination constant tends to zero. The behavior of the tail under a positive lower bound on the squared Petz score remains a separate question.
+
+The escape also occurs with a faithful source and fixed faithful joint reference. For $0<m\le1$ take the diagonal weights
+
+$$
+\sigma=I_4/4,\qquad
+\rho=\operatorname{diag}\!\left(\frac m8,\frac{3m}8,\frac{2-m}4,\frac{2-m}4\right),
+$$
+
+and merge atoms $1,2$ and atoms $3,4$ into the two respective retained flags. This is a partial trace over two environment levels in the flag basis. Here $P=I_2/2$ and $Q=\operatorname{diag}(m/2,1-m/2)$. The second flag's conditional environment law is uniform in both states and its positive parts cancel. The first flag gives
+
+$$
+\begin{aligned}
+H(u)
+ &= (m/8-u/4)_++(3m/8-u/4)_+-(m/2-u/2)_+\\
+ &=\begin{cases}
+ (u-m/2)/4,&m/2\le u\le m,\\
+ (3m/2-u)/4,&m\le u\le 3m/2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+$$
+
+Thus the closed support of $H$ is $[m/2,3m/2]$. The conditional law on the first flag is $(1/4,3/4)$ in the source and $(1/2,1/2)$ in the reference, giving
+
+$$
+\Delta=\frac m2\left(\frac14\log\frac12+\frac34\log\frac32\right)
+      =\frac m8\log\frac{27}{16}.
+$$
+
+The recovered weights on the first flag are $(m/4,m/4)$, so the two discrepancies have absolute value $m/8$ each and the full residual norm is $m/4$. Hence the squared score is $m/(2\log(27/16))$, which tends to zero as $m\downarrow0$. The interval contains all the entropy mass, so the relative supremum is $1$ for every fixed $\delta>0$ even within this faithful family.
+
+**Proposition 24.3 (Exact lower-endpoint support slope).** Write $\Pi_X$ for the support projection of a positive matrix $X$. For every fixed pair of Theorem 24.1,
+
+$$
+\lim_{u\downarrow0}\frac{H(u)}{u}
+=\lim_{\delta\downarrow0}\frac{\lambda((0,\delta])}{\delta}
+=\operatorname{Tr}(P\Pi_Q)-\operatorname{Tr}(\sigma\Pi_\rho).
+\tag{24.6}
+$$
+
+Proof. For densities $X,Y$ and $u>0$ the effect formula writes $\operatorname{Tr}(Y-X/u)_+$ as the maximum of $\operatorname{Tr}(FY)-\operatorname{Tr}(FX)/u$. The kernel projection $I-\Pi_X$ gives a lower bound of $\operatorname{Tr}(Y(I-\Pi_X))$. For the upper limit, choose a sequence $u\downarrow0$ along which the limsup is attained and a maximizing effect at each $u$. The optimum is nonnegative, so the maximizing effects satisfy $\operatorname{Tr}(FX)\le u\operatorname{Tr}(FY)\le u$. By compactness a subsequence converges to an effect $F_0$ with $\operatorname{Tr}(F_0X)=0$. Positivity gives $F_0^{1/2}X^{1/2}=0$, so $F_0\le I-\Pi_X$. Dropping the nonnegative penalty from the maximum along the subsequence bounds the limsup by $\operatorname{Tr}(F_0Y)\le\operatorname{Tr}(Y(I-\Pi_X))$. Subtract the limits for $(X,Y)=(\rho,\sigma)$ and $(Q,P)$ using the negative-part expression for $H$. The bounded density $H(u)/u$ has the same limit as its average on $(0,\delta]$. The difference in (24.6) is the retained minus joint reference acceptance of the source-support tests. Both tests have source acceptance one. This also gives the tail slope of Theorem 22.2 directly from binary tests.
+
+### 24.3 Asymmetric tents and sharp fixed-prior Bayes risk
+
+**Theorem 24.4 (Sharp fixed-prior Bayes risk loss).** Assign prior $\pi$ to $\rho$ and $1-\pi$ to $\sigma$. Let $\operatorname{BayesLoss}_\pi$ be the optimal error after $\mathcal N$ minus the optimal error before $\mathcal N$, with all binary effects allowed on each space. For $0<\pi<1$ set $u_0=(1-\pi)/\pi$ and $h=H(u_0)$. Then
+
+$$
+h^2\le\frac{\Delta}{2}\min(u_0,1),\qquad
+\operatorname{BayesLoss}_\pi=\pi h
+\le \sqrt{\frac{\pi\min(\pi,1-\pi)}{2}}\,\sqrt{\Delta}.
+\tag{24.7}
+$$
+
+At $\pi=0,1$ the loss is zero. For every strictly intermediate prior the coefficient is the supremum of $\operatorname{BayesLoss}_\pi/\sqrt{\Delta}$ for $\Delta>0$, already over faithful classical pairs. The coefficient uniform in the prior is $1/\sqrt{8}$.
+
+Proof. Write $f(u)=\operatorname{Tr}(\rho-u\sigma)_+$ and $g(u)=\operatorname{Tr}(Q-uP)_+$. Both are convex, nonincreasing and $1$-Lipschitz, as each is a maximum of affine functions with slopes in $[-1,0]$ by the effect formula. Suppose first that $h>0$. Take any subgradient $c$ of $f$ at $u_0$. Put $b=-c$ and $a=1-b$, so $a,b\ge0$ and $a+b=1$. The tangent to $f$ gives $f(u)\ge f(u_0)+c(u-u_0)$. On the left, $g(u)\le g(u_0)+(u_0-u)$ by the Lipschitz bound. On the right, $g(u)\le g(u_0)$ by monotonicity. Together with $H\ge0$ this gives the asymmetric tent
+
+$$
+H(u)\ \ge\
+\begin{cases}
+\max(0,h-a(u_0-u)),&0\le u\le u_0,\\
+\max(0,h-b(u-u_0)),&u\ge u_0 .
+\end{cases}
+\tag{24.8}
+$$
+
+At zero $H(0)=0$, so $h\le a u_0$ and $a>0$. The compact support of $H$ forces $b>0$. Define $x=h/u_0$, $\ell=u_0-h/a\ge0$ and $r=u_0+h/b$. Integrating the two branches against $du/u$ gives
+
+$$
+\begin{aligned}
+\int_{\ell}^{u_0}\frac{a(u-\ell)}u\,du
+  &= h-a\ell\log(u_0/\ell),\\
+\int_{u_0}^r\frac{b(r-u)}u\,du
+  &= br\log(r/u_0)-h .
+\end{aligned}
+$$
+
+At $\ell=0$ the product with $\ell$ is interpreted by continuity. Since $a\ell=u_0(a-x)$ and $br=u_0(b+x)$, their sum and (24.1) give
+
+$$
+\Delta\ge u_0 D\bigl((b+x,a-x)\Vert(b,a)\bigr)\ge 2h^2/u_0 .
+\tag{24.9}
+$$
+
+The second inequality is binary Pinsker in natural logarithms. For reference probability $q\in(0,1)$ the binary relative entropy as a function of the first source probability $p$ vanishes with its first derivative at $p=q$ and has second derivative $1/(p(1-p))\ge4$. Integration gives $D((p,1-p)\Vert(q,1-q))\ge2(p-q)^2$, with the finite endpoint cases by continuity. In (24.9) one may take $b=\operatorname{Tr}(F\sigma)$ for any optimal input Helstrom effect $F$ at $u_0$, since the slope of its active affine function is a subgradient of $f$.
+
+For the swapped hypotheses set
+
+$$
+H_{\rm rev}(s)=\operatorname{Tr}(\sigma-s\rho)_+-\operatorname{Tr}(P-sQ)_+
+             =s H(1/s),\qquad s>0 .
+$$
+
+The second equality uses the negative-part expression for $H$. Substitution in (24.1) gives $\Delta=\int_0^\infty H_{\rm rev}(s)\,ds/s^2$. This identity uses the forward entropy defect and remains finite when a reverse relative entropy is infinite. At $s_0=1/u_0$ the height is $s_0 h$. Apply the subgradient argument of (24.8) to the two swapped profiles at $s_0$. Now let $c$ be the chosen subgradient of $s\mapsto\operatorname{Tr}(\sigma-s\rho)_+$, $b=-c$, and $a=1-b$. At zero the swapped gap vanishes, so $h\le a$ and $a>0$. If $h=a$, the left branch is $as$ on $[0,s_0]$ and would have infinite integral against $ds/s^2$. Hence $h<a$. The left endpoint is $L=s_0(1-h/a)>0$. When $b>0$ the right endpoint is $R=s_0(1+h/b)$. The weighted integrals of the two branches are
+
+$$
+\begin{aligned}
+\int_L^{s_0}\frac{a(s-L)}{s^2}\,ds
+  &=-a\log(1-h/a)-h,\\
+\int_{s_0}^R\frac{b(R-s)}{s^2}\,ds
+  &=h-b\log(1+h/b)\qquad (b>0).
+\end{aligned}
+$$
+
+For $b=0$ the right branch is constant at $s_0h$ on $[s_0,\infty)$ and its integral is $h$. Thus in either case
+
+$$
+\Delta\ge -a\log(1-h/a)-b\log(1+h/b)
+        = D\bigl((b,a)\Vert(b+h,a-h)\bigr)\ge2h^2 ,
+\tag{24.10}
+$$
+
+where the term with prefactor $b$ is zero when $b=0$. The binary reference in (24.10) has positive entries for $h>0$, so the same Pinsker argument applies. The quadratic inequalities also hold when $h=0$. Combining them gives the first inequality in (24.7).
+
+A test that chooses $\rho$ on effect $F$ has success probability $(1-\pi)+\operatorname{Tr}(F(\pi\rho-(1-\pi)\sigma))$. Maximization gives $(1-\pi)+\pi f(u_0)$ before the channel and $(1-\pi)+\pi g(u_0)$ after. Hence the error increase is $\pi h$. Substituting $u_0=(1-\pi)/\pi$ gives (24.7). At the extreme priors a constant decision has zero error.
+
+To prove sharpness fix $0<\pi<1$, take $0<w<\min(1,1/u_0)$ and $0<\varepsilon<1/2$, and use the faithful classical laws
+
+$$
+\sigma=(w/2,w/2,1-w),\qquad
+\rho=\bigl(u_0w(1/2+\varepsilon),u_0w(1/2-\varepsilon),1-u_0w\bigr).
+$$
+
+Merge the first two atoms, so $P=(w,1-w)$ and $Q=(u_0w,1-u_0w)$. At $u_0$ the input operand has entries $(u_0w\varepsilon,-u_0w\varepsilon,1-u_0)$ and the output operand has entries $(0,1-u_0)$. Thus $h=u_0w\varepsilon$. In the joint relative entropy the first two atoms contribute $u_0w\log u_0$ plus the relative entropy within the merged atom weighted by $u_0w$. The output relative entropy includes the same $u_0w\log u_0$ and the same term from the unmerged atom. Their difference is
+
+$$
+\begin{aligned}
+\Delta
+&=u_0w\bigl[(1/2+\varepsilon)\log(1+2\varepsilon)
+           +(1/2-\varepsilon)\log(1-2\varepsilon)\bigr]\\
+&=u_0w\bigl[2\varepsilon^2+O(\varepsilon^4)\bigr].
+\end{aligned}
+$$
+
+The expansion follows from the logarithm Taylor series, with the odd terms canceling. At fixed $w$ the quotient $\pi h/\sqrt{\Delta}$ tends to $\pi\sqrt{u_0w/2}$ as $\varepsilon\downarrow0$. Taking $w\uparrow\min(1,1/u_0)$ gives the coefficient in (24.7). For a physical partial trace on two environment levels and two retained flags, split the unmerged atom into two equal parts in each state. This gives four positive joint weights in each state. Forgetting the environment merges the two atoms within each flag. The split leaves relative entropy and each positive-part trace unchanged by homogeneity, so the same sharp limit holds for faithful joint states on the whole tensor product. The maximum of $\pi\min(\pi,1-\pi)$ on $[0,1]$ is $1/4$ at $\pi=1/2$. At that prior the two-atom faithful example $\sigma=(1/2,1/2)$ and $\rho=(1/2+\varepsilon,1/2-\varepsilon)$ with scalar output already gives $\operatorname{BayesLoss}_{1/2}=\varepsilon/2$ and $\Delta=2\varepsilon^2+O(\varepsilon^4)$.
+
+### 24.4 Environment compression and finite-copy testing
+
+**Corollary 24.5 (Entropy mass removed by a marginal-preserving encoder).** Let a finite CPTP joint encoder $\Gamma$ satisfy $\mathcal N'\Gamma=\mathcal N$ for a retained channel $\mathcal N'$ on the encoded space. This includes an environment-local encoder followed by tracing out the encoded environment. Use primed states $\rho'=\Gamma(\rho)$ and $\sigma'=\Gamma(\sigma)$ and write $\Delta'$ and $\lambda'$ for their defect and entropy measure with retained channel $\mathcal N'$. Then $0\le H'(u)\le H(u)$ for all $u\ge0$ and $\lambda-\lambda'$ is the physical entropy measure for $\Gamma$ on $(\rho,\sigma)$. Its mass is
+
+$$
+d=\Delta-\Delta'
+ =D(\rho\Vert\sigma)-D(\rho'\Vert\sigma').
+$$
+
+For the product encoder $\Gamma^{\otimes N}$ and any finite integer $N\ge1$, the corresponding entropy mass removed is exactly $Nd$. With a single binary label for the whole block and one prior $\pi$, the optimal collective Bayes errors satisfy
+
+$$
+\operatorname{BayesLoss}^{(N)}_\pi
+\le\sqrt{\frac{\pi\min(\pi,1-\pi)}2\,Nd}.
+\tag{24.11}
+$$
+
+For an arbitrary CPTP encoder of the block the same estimate uses its actual block entropy loss in place of $Nd$. For either type of encoder, if $\eta_N$ denotes the collective reverse deficiency in full trace norm, then $\operatorname{BayesLoss}^{(N)}_\pi\le \eta_N/2$.
+
+Proof. The retained pair $(Q,P)$ is common. The difference $H-H'$ therefore equals $\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(\rho'-u\sigma')_+$, the nonnegative testing gap for $\Gamma$. Both input pairs are supported since $\rho'\le\beta\sigma'$. By (24.1), subtracting the densities gives the encoder's entropy measure and subtracting the defects cancels the retained relative entropy. The same argument applies to the product channels on the tensor-power states. Relative entropy is additive on tensor powers, by the tensor-product logarithm on the supports and trace normalization, so the mass difference is $Nd$. Applying (24.7) to the block encoder gives (24.11) with optimal collective tests. For the direct product channel $\mathcal N^{\otimes N}$ on the original pair, the same bound uses $N\Delta$ as its block entropy loss. Applying (24.7) directly to any collective encoder and the two block states gives the claim with that encoder's actual entropy loss. If the collective encoder preserves the retained channel via a factorization, the same density subtraction identifies the mass difference in that case as well.
+
+For the deficiency, let $\rho_N=\rho^{\otimes N}$ and $\sigma_N=\sigma^{\otimes N}$, and write $\Gamma_N$ for the encoder. Define
+
+$$
+\eta_N=\inf_{\mathcal A\ {\rm CPTP}}\max\!\left\{
+\|\rho_N-\mathcal A\Gamma_N(\rho_N)\|_1,\,
+\|\sigma_N-\mathcal A\Gamma_N(\sigma_N)\|_1
+\right\}.
+$$
+
+Pull back an optimal input effect and its complement through the adjoint of a single decoder $\mathcal A$. This gives a valid encoded test. The two state differences in the definition of $\eta_N$ are traceless Hermitian, so each effect pairing has absolute value at most half the corresponding full trace norm. The weighted sum of the two decision error changes is at most half the maximum reconstruction error. The optimal encoded error is at most the error of the pulled-back test. Taking the infimum over decoders proves the claimed direction, equivalently $\eta_N\ge 2\operatorname{BayesLoss}^{(N)}_\pi$. An upper estimate for $\eta_N$ requires a recovery bound. Equations (24.7) and (24.11) compare the physical hypotheses $\rho,\sigma$ and their encoded images. Control of testing against a recomputed ordinary Petz output requires estimates for its own reference and recovery map.
+
+### 24.5 Sources and scope
+
+The literature input is Péter E. Frenkel's finite-dimensional positive-part integral for relative entropy, Theorem 6 of *Integral formula for quantum relative entropy implies data processing inequality* (arXiv:2208.12194v4). Equation (24.2) is its forward form. The main repository contains this entropy identity in `D5/S3/Quantum/Divergence/ForwardHockeyStickIntegral.lean`, `integral_forwardProfile_eq_umegaki`, and its affine-pencil counterpart in `UmegakiPencilIntegral.lean`. [Frenkel, arXiv:2208.12194v4](https://arxiv.org/abs/2208.12194v4) · [Quantum 7, 1102 (2023)](https://doi.org/10.22331/q-2023-09-07-1102)
+
+The identification of the actual conditional pencil measure and its dilation invariance, the sharp tail bounds and escape, the Helstrom proof of the support slope, and the sharp Bayes loss and encoder comparisons are ordinary derivations from the supplied research note *The ordinary Petz entropy-loss measure and the actual binary testing gap*, `helstrom-density-and-sharp-risk-loss.txt` (29 November 2026). The supported-pencil derivation follows §1 of *Fixed-degree obstruction and interior approximation for the physical Petz pencil*, `physical-pencil-tail.txt` (29 November 2026), and gives (21.3). The earlier support slope is (22.6). The kernel bridge connecting the physical conditional resolvent construction to the forward Helstrom density remains outstanding. Unrestricted ordinary Petz recovery, including the sharp assertion $C(2)=6$ in Open Problem 8.1, remains outstanding.
+
+## 追加锚（本行以下为增补区）

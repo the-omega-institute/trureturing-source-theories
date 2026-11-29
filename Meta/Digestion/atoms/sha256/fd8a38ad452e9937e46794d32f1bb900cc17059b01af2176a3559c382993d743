@@ -1,0 +1,92 @@
+**Theorem 24.4 (Sharp fixed-prior Bayes risk loss).** Assign prior $\pi$ to $\rho$ and $1-\pi$ to $\sigma$. Let $\operatorname{BayesLoss}_\pi$ be the optimal error after $\mathcal N$ minus the optimal error before $\mathcal N$, with all binary effects allowed on each space. For $0<\pi<1$ set $u_0=(1-\pi)/\pi$ and $h=H(u_0)$. Then
+
+$$
+h^2\le\frac{\Delta}{2}\min(u_0,1),\qquad
+\operatorname{BayesLoss}_\pi=\pi h
+\le \sqrt{\frac{\pi\min(\pi,1-\pi)}{2}}\,\sqrt{\Delta}.
+\tag{24.7}
+$$
+
+At $\pi=0,1$ the loss is zero. For every strictly intermediate prior the coefficient is the supremum of $\operatorname{BayesLoss}_\pi/\sqrt{\Delta}$ for $\Delta>0$, already over faithful classical pairs. The coefficient uniform in the prior is $1/\sqrt{8}$.
+
+Proof. Write $f(u)=\operatorname{Tr}(\rho-u\sigma)_+$ and $g(u)=\operatorname{Tr}(Q-uP)_+$. Both are convex, nonincreasing and $1$-Lipschitz, as each is a maximum of affine functions with slopes in $[-1,0]$ by the effect formula. Suppose first that $h>0$. Take any subgradient $c$ of $f$ at $u_0$. Put $b=-c$ and $a=1-b$, so $a,b\ge0$ and $a+b=1$. The tangent to $f$ gives $f(u)\ge f(u_0)+c(u-u_0)$. On the left, $g(u)\le g(u_0)+(u_0-u)$ by the Lipschitz bound. On the right, $g(u)\le g(u_0)$ by monotonicity. Together with $H\ge0$ this gives the asymmetric tent
+
+$$
+H(u)\ \ge\
+\begin{cases}
+\max(0,h-a(u_0-u)),&0\le u\le u_0,\\
+\max(0,h-b(u-u_0)),&u\ge u_0 .
+\end{cases}
+\tag{24.8}
+$$
+
+At zero $H(0)=0$, so $h\le a u_0$ and $a>0$. The compact support of $H$ forces $b>0$. Define $x=h/u_0$, $\ell=u_0-h/a\ge0$ and $r=u_0+h/b$. Integrating the two branches against $du/u$ gives
+
+$$
+\begin{aligned}
+\int_{\ell}^{u_0}\frac{a(u-\ell)}u\,du
+  &= h-a\ell\log(u_0/\ell),\\
+\int_{u_0}^r\frac{b(r-u)}u\,du
+  &= br\log(r/u_0)-h .
+\end{aligned}
+$$
+
+At $\ell=0$ the product with $\ell$ is interpreted by continuity. Since $a\ell=u_0(a-x)$ and $br=u_0(b+x)$, their sum and (24.1) give
+
+$$
+\Delta\ge u_0 D\bigl((b+x,a-x)\Vert(b,a)\bigr)\ge 2h^2/u_0 .
+\tag{24.9}
+$$
+
+The second inequality is binary Pinsker in natural logarithms. For reference probability $q\in(0,1)$ the binary relative entropy as a function of the first source probability $p$ vanishes with its first derivative at $p=q$ and has second derivative $1/(p(1-p))\ge4$. Integration gives $D((p,1-p)\Vert(q,1-q))\ge2(p-q)^2$, with the finite endpoint cases by continuity. In (24.9) one may take $b=\operatorname{Tr}(F\sigma)$ for any optimal input Helstrom effect $F$ at $u_0$, since the slope of its active affine function is a subgradient of $f$.
+
+For the swapped hypotheses set
+
+$$
+H_{\rm rev}(s)=\operatorname{Tr}(\sigma-s\rho)_+-\operatorname{Tr}(P-sQ)_+
+             =s H(1/s),\qquad s>0 .
+$$
+
+The second equality uses the negative-part expression for $H$. Substitution in (24.1) gives $\Delta=\int_0^\infty H_{\rm rev}(s)\,ds/s^2$. This identity uses the forward entropy defect and remains finite when a reverse relative entropy is infinite. At $s_0=1/u_0$ the height is $s_0 h$. Apply the subgradient argument of (24.8) to the two swapped profiles at $s_0$. Now let $c$ be the chosen subgradient of $s\mapsto\operatorname{Tr}(\sigma-s\rho)_+$, $b=-c$, and $a=1-b$. At zero the swapped gap vanishes, so $h\le a$ and $a>0$. If $h=a$, the left branch is $as$ on $[0,s_0]$ and would have infinite integral against $ds/s^2$. Hence $h<a$. The left endpoint is $L=s_0(1-h/a)>0$. When $b>0$ the right endpoint is $R=s_0(1+h/b)$. The weighted integrals of the two branches are
+
+$$
+\begin{aligned}
+\int_L^{s_0}\frac{a(s-L)}{s^2}\,ds
+  &=-a\log(1-h/a)-h,\\
+\int_{s_0}^R\frac{b(R-s)}{s^2}\,ds
+  &=h-b\log(1+h/b)\qquad (b>0).
+\end{aligned}
+$$
+
+For $b=0$ the right branch is constant at $s_0h$ on $[s_0,\infty)$ and its integral is $h$. Thus in either case
+
+$$
+\Delta\ge -a\log(1-h/a)-b\log(1+h/b)
+        = D\bigl((b,a)\Vert(b+h,a-h)\bigr)\ge2h^2 ,
+\tag{24.10}
+$$
+
+where the term with prefactor $b$ is zero when $b=0$. The binary reference in (24.10) has positive entries for $h>0$, so the same Pinsker argument applies. The quadratic inequalities also hold when $h=0$. Combining them gives the first inequality in (24.7).
+
+A test that chooses $\rho$ on effect $F$ has success probability $(1-\pi)+\operatorname{Tr}(F(\pi\rho-(1-\pi)\sigma))$. Maximization gives $(1-\pi)+\pi f(u_0)$ before the channel and $(1-\pi)+\pi g(u_0)$ after. Hence the error increase is $\pi h$. Substituting $u_0=(1-\pi)/\pi$ gives (24.7). At the extreme priors a constant decision has zero error.
+
+To prove sharpness fix $0<\pi<1$, take $0<w<\min(1,1/u_0)$ and $0<\varepsilon<1/2$, and use the faithful classical laws
+
+$$
+\sigma=(w/2,w/2,1-w),\qquad
+\rho=\bigl(u_0w(1/2+\varepsilon),u_0w(1/2-\varepsilon),1-u_0w\bigr).
+$$
+
+Merge the first two atoms, so $P=(w,1-w)$ and $Q=(u_0w,1-u_0w)$. At $u_0$ the input operand has entries $(u_0w\varepsilon,-u_0w\varepsilon,1-u_0)$ and the output operand has entries $(0,1-u_0)$. Thus $h=u_0w\varepsilon$. In the joint relative entropy the first two atoms contribute $u_0w\log u_0$ plus the relative entropy within the merged atom weighted by $u_0w$. The output relative entropy includes the same $u_0w\log u_0$ and the same term from the unmerged atom. Their difference is
+
+$$
+\begin{aligned}
+\Delta
+&=u_0w\bigl[(1/2+\varepsilon)\log(1+2\varepsilon)
+           +(1/2-\varepsilon)\log(1-2\varepsilon)\bigr]\\
+&=u_0w\bigl[2\varepsilon^2+O(\varepsilon^4)\bigr].
+\end{aligned}
+$$
+
+The expansion follows from the logarithm Taylor series, with the odd terms canceling. At fixed $w$ the quotient $\pi h/\sqrt{\Delta}$ tends to $\pi\sqrt{u_0w/2}$ as $\varepsilon\downarrow0$. Taking $w\uparrow\min(1,1/u_0)$ gives the coefficient in (24.7). For a physical partial trace on two environment levels and two retained flags, split the unmerged atom into two equal parts in each state. This gives four positive joint weights in each state. Forgetting the environment merges the two atoms within each flag. The split leaves relative entropy and each positive-part trace unchanged by homogeneity, so the same sharp limit holds for faithful joint states on the whole tensor product. The maximum of $\pi\min(\pi,1-\pi)$ on $[0,1]$ is $1/4$ at $\pi=1/2$. At that prior the two-atom faithful example $\sigma=(1/2,1/2)$ and $\rho=(1/2+\varepsilon,1/2-\varepsilon)$ with scalar output already gives $\operatorname{BayesLoss}_{1/2}=\varepsilon/2$ and $\Delta=2\varepsilon^2+O(\varepsilon^4)$.
+

@@ -1,0 +1,115 @@
+**Theorem 24.1 (Helstrom density of the conditional resolvent measure).** For $u\ge0$ define
+
+$$
+H(u)=\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(Q-uP)_+
+    =\tfrac12\bigl(\|\rho-u\sigma\|_1-\|Q-uP\|_1\bigr).
+$$
+
+For a partial trace $\mathcal N=\operatorname{Tr}_E$ let $\nu$ be the unnormalized physical spectral measure of §21, with $\lambda(du)=u^{-1}\nu(du)$ on $u>0$ and $\lambda(\{0\})=0$ as in §22. For general $\mathcal N$ take these measures from a Stinespring isometry followed by the partial trace. In either case $H$ is continuous, nonnegative and zero on $[\beta,\infty)$. The measures and their total entropy mass satisfy
+
+$$
+d\nu(u)=H(u)\,du,\qquad
+d\lambda(u)=\frac{H(u)}{u}\,du\quad(u>0),\qquad
+\nu(\{0\})=0,\qquad
+\Delta=\int_0^\infty \frac{H(u)}{u}\,du .
+\tag{24.1}
+$$
+
+In particular, the physical measures are independent of the dilation. This includes rank loss and singular reference states under the stated support condition. The normalization $\mu=\nu/J$ of §21 uses $J=\nu([0,\beta])$ and is defined when $J>0$.
+
+Proof. Both Hermitian operands have trace $1-u$. Since $2\operatorname{Tr}X_+=\|X\|_1+\operatorname{Tr}X$, the norm formula follows. The effect variational formula $\operatorname{Tr}X_+=\max_{0\le F\le I}\operatorname{Tr}(FX)$ follows by choosing the positive spectral projection of $X$. The adjoint of $\mathcal N$ is positive and unital and hence takes each output effect to an input effect. This proves $H\ge0$. The norm formula gives continuity. The order bounds by $\beta$ give vanishing on $[\beta,\infty)$. Extend $H$ to $u\le0$ by the same positive-part difference. Both operands are then positive with the same trace, so $H(u)=0$ there.
+
+For a density pair $(X,Y)$ with $\operatorname{supp}X\subseteq\operatorname{supp}Y$, compress to $\operatorname{supp}Y$. This preserves the positive-part traces and relative entropy and makes $Y$ positive definite. The finite-dimensional affine-pencil formula of Péter E. Frenkel (arXiv:2208.12194v4, Theorem 6) expresses $D(X\Vert Y)$ as the integral of $\operatorname{Tr}((1-s)X+sY)_-$ against $ds/(|s|(s-1)^2)$. The affine trace correction is zero for densities. The pencil is positive on $[0,1]$. On the two outer intervals, put $s=u/(u-1)$. Then $(1-s)X+sY=(1-s)(X-uY)$, with $1-s>0$ for $0<u<1$ and $1-s<0$ for $u>1$. The weight, Jacobian and scalar from the negative part satisfy $|ds/du|\,|1-s|/(|s|(s-1)^2)=1/u$. Writing $f_{X,Y}(u)=\operatorname{Tr}(X-uY)_+$ gives Frenkel's formula in the forward-profile form
+
+$$
+D(X\Vert Y)
+=\int_0^1\frac{f_{X,Y}(u)-(1-u)}{u}\,du
+ +\int_1^\infty\frac{f_{X,Y}(u)}{u}\,du .
+\tag{24.2}
+$$
+
+The first numerator is $\operatorname{Tr}(X-uY)_-$ since the trace is $1-u$. It is at most $u$ by the effect variational formula applied to $uY-X$. The second integral has bounded support by $X\le\beta_{X,Y}Y$ for some finite $\beta_{X,Y}$. Thus subtracting the two finite formulas for $(\rho,\sigma)$ and $(Q,P)$ cancels the trace terms and yields the entropy identity of (24.1).
+
+Put $\rho_t=(1-t)\sigma+t\rho$, $Q_t=(1-t)P+tQ$ and $\Delta(t)=D(\rho_t\Vert\sigma)-D(Q_t\Vert P)$ for $0<t<1$. The Helstrom profile difference for this experiment is $H_t(y)=tH((y-1+t)/t)$ by homogeneity of the positive part. Apply (24.2) to this experiment and change variables $y=1-t+tu$. The portion with $u\le0$ vanishes, and
+
+$$
+\frac{\Delta(t)}{t^2}=\int_0^\infty\frac{H(u)}{1-t+tu}\,du .
+\tag{24.3}
+$$
+
+For the physical partial trace on $E\otimes B$, let $\Pi_P$ be the retained reference support projection. The projection $W=I_E\otimes(I_B-\Pi_P)$ has $\operatorname{Tr}(W\sigma)=\operatorname{Tr}((I_B-\Pi_P)P)=0$. This trace equals $\|W\sqrt{\sigma}\|_{\rm HS}^2$, so $S=\operatorname{supp}\sigma$ lies in $E\otimes\operatorname{supp}P$. The same corner contains $\operatorname{supp}\rho\subseteq S$. Restrict the retained space to $\operatorname{supp}P$, where $P>0$, and take the joint space to be the entire corner $E\otimes\operatorname{supp}P$. The channel there is still the literal partial trace over $E$. In fact, if $j$ is the inclusion of $\operatorname{supp}P$ into $B$, then
+
+$$
+\operatorname{Tr}_E\!\big((I_E\otimes j)X(I_E\otimes j^\dagger)\big)
+=j\,(\operatorname{Tr}_E X)\,j^\dagger
+$$
+for every operator $X$ on the corner.
+
+Write $K=\rho-\sigma$ and work on the right-supported Hilbert–Schmidt space $\mathcal X_S=\{M:M=M\Pi_S\}$ of operators on this corner, where $\Pi_S$ projects onto $S$. Use $L_A(M)=AM$ and $\mathsf R_A(M)=MA$ for left and right multiplication. Left multiplications preserve $\mathcal X_S$, and so do right multiplications by the supported joint matrices. For $v\ge0$ put
+
+$$
+\begin{aligned}
+A_v&=L_{I_E\otimes P}+v\mathsf R_\sigma,
+& C_v&=L_{I_E\otimes(Q-P)}+v\mathsf R_K,\\
+y_v&=A_v^{-1}\sigma,
+& b_v&=K-C_v y_v,\\
+U_v&=I+A_v^{-1/2}C_v A_v^{-1/2},
+& z_v&=A_v^{-1/2}b_v.
+\end{aligned}
+$$
+
+The joint bound $-\sigma\le K\le(\beta-1)\sigma$ and its partial trace imply $-A_v\le C_v\le(\beta-1)A_v$. Thus $A_v>0$, $0\le U_v\le\beta I$, and $A_v+tC_v\ge(1-t)A_v$ for $0\le t<1$.
+
+For a density $X$ supported and positive definite on $S$, define $\mathcal F(X)=\operatorname{Tr}(X\log X)-\operatorname{Tr}((\mathcal N X)\log(\mathcal N X))$ and $Y=I_E\otimes(\mathcal N X)$. Here $Y$ is positive definite on the joint corner, since $X\ge c_X\sigma$ for some $c_X>0$ and $\mathcal N X\ge c_X P$. Choose orthonormal eigenvectors $|x_j\rangle$ of $X$ on $S$ and $|y_i\rangle$ of $Y$ on the corner, with respective positive eigenvalues $x_j,y_i$. The matrix units $|y_i\rangle\langle x_j|$ form an orthonormal basis of $\mathcal X_S$ and jointly diagonalize $L_Y$ and $\mathsf R_X$ with eigenvalues $y_i$ and $x_j$. The component of $X$ in this basis is $x_j\langle y_i|x_j\rangle$. Inserting $\sum_i|\langle y_i|x_j\rangle|^2=1$ into the trace term gives the integral
+
+$$
+\begin{aligned}
+&\int_0^\infty
+\left(\langle X,(L_Y+v\mathsf R_X)^{-1}X\rangle_{\rm HS}
+       -\frac{\operatorname{Tr}X}{1+v}\right)\,dv\\
+&\qquad=\sum_{i,j}|\langle y_i|x_j\rangle|^2
+       \int_0^\infty\left(\frac{x_j^2}{y_i+v x_j}
+                                -\frac{x_j}{1+v}\right)\,dv\\
+&\qquad=\sum_{i,j}|\langle y_i|x_j\rangle|^2 x_j(\log x_j-\log y_i)
+       =\mathcal F(X).
+\end{aligned}
+$$
+
+Each scalar integrand is bounded at zero and $O(v^{-2})$ at infinity. Its primitive is $x_j[\log(v+y_i/x_j)-\log(1+v)]$, which tends to zero at infinity. The last equality uses $\log Y=I_E\otimes\log(\mathcal N X)$ and the defining trace pairing of the partial trace.
+
+Apply this integral with $X=\rho_t=\sigma+tK$ for $0\le t<1$, so that $L_Y+v\mathsf R_X=A_v+tC_v$. Denote its integrand by $G_v(t)$. The decomposition $\rho_t=(A_v+tC_v)y_v+t b_v$ gives, by expanding the quadratic form,
+
+$$
+\begin{aligned}
+G_v(t)&=G_v(0)+t\,\alpha_v
+ +t^2\langle z_v,[(1-t)I+tU_v]^{-1}z_v\rangle_{\rm HS},\\
+\alpha_v&=\langle y_v,C_v y_v\rangle_{\rm HS}
+  +2\operatorname{Re}\langle y_v,b_v\rangle_{\rm HS}
+  -\frac{\operatorname{Tr}K}{1+v}.
+\end{aligned}
+$$
+
+The quadratic term follows by factoring $A_v+tC_v=A_v^{1/2}[(1-t)I+tU_v]A_v^{1/2}$. Near zero $y_v,b_v,z_v$ are bounded because $A_v\ge L_{I_E\otimes P}>0$. At infinity $\mathsf R_\sigma$ is positive definite on $\mathcal X_S$ and $\mathsf R_\sigma^{-1}\sigma=\Pi_S$. Expanding $(\mathsf R_\sigma+v^{-1}L_{I_E\otimes P})^{-1}$ for large $v$ gives $y_v=\Pi_S/v+O(v^{-2})$. Consequently $C_v y_v=K+O(v^{-1})$ since $\Pi_S K=K$, so $b_v=O(v^{-1})$. The order $A_v\ge v\mathsf R_\sigma$ gives $\|A_v^{-1/2}\|=O(v^{-1/2})$ and $z_v=O(v^{-3/2})$.
+
+In particular $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv<\infty$. The inverse in the remainder is bounded in norm by $(1-t)^{-1}$, so the remainder is integrable at every interior $t$ and its integral is $O(t^2)$ near zero. At any single fixed $t_*\in(0,1)$, both $G_v(t_*)$ and $G_v(0)$ are integrable by the scalar calculation. Subtracting these terms and the integrable remainder in the expansion at $t_*$ gives integrability of $\alpha_v$. Integrating the expansion and differentiating at zero now identifies $\int_0^\infty\alpha_v\,dv$ with $D\mathcal F(\sigma)[K]$. Differentiating the trace entropy on the fixed positive supports gives
+
+$$
+D\mathcal F(\sigma)[K]
+=\operatorname{Tr}(K\log\sigma)-\operatorname{Tr}((\mathcal N K)\log P),
+$$
+
+where the identity contributions cancel by trace preservation. Substitution into the Bregman difference $\mathcal F(\rho_t)-\mathcal F(\sigma)-tD\mathcal F(\sigma)[K]$ gives $D(\rho_t\Vert\sigma)-D(Q_t\Vert P)=\Delta(t)$ by expanding the two relative entropies. This proves the physical transform (21.3) directly on $\mathcal X_S$ for every $0<t<1$.
+
+The maps $v\mapsto U_v,z_v$ are norm continuous, so $v\mapsto\langle z_v,\varphi(U_v)z_v\rangle_{\rm HS}$ is continuous for continuous $\varphi$ on $[0,\beta]$ by continuous spectral calculus. The bounded real Borel functions for which this pairing is measurable form a vector space closed under bounded monotone pointwise limits by the spectral theorem. The functional monotone class theorem extends measurability from the algebra of continuous functions to all bounded Borel functions. In particular, integrating $\langle z_v,\mathbf1_M(U_v)z_v\rangle_{\rm HS}$ defines $\nu(M)$ for each Borel $M\subseteq[0,\beta]$. Monotone convergence gives countable additivity, and the total mass is $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv$. Thus $\nu$ is the finite positive integrated spectral measure, with
+
+$$
+\int\varphi(u)\,d\nu(u)=
+\int_0^\infty\langle z_v,\varphi(U_v)z_v\rangle_{\rm HS}\,dv
+$$
+
+for bounded Borel $\varphi$ by simple function approximation. The resolvent remainder just derived is therefore $\Delta(t)/t^2=\int(1-t+tu)^{-1}\,d\nu(u)$, including when $J=0$.
+
+The finite measures $\nu$ and $H(u)\,du$ therefore have equal transforms for $0<t<1$. For $|t|<1/\max(1,\beta)$ the geometric series of $(1-t+tu)^{-1}$ in $t(1-u)$ converges uniformly on $[0,\beta]$. Uniqueness of the power series coefficients gives equality of the integrals of every $(1-u)^k$. These polynomials span the polynomials in $u$. Uniform polynomial approximation on $[0,\beta]$ yields equality of the integrals of every continuous function, which identifies the two Borel measures. This proves the density, excludes an atom at zero, and gives the formula for $\lambda$. If $J=0$, continuity and nonnegativity give $H\equiv0$ and $\Delta=0$. Conversely the entropy identity and continuity give $H\equiv0$ when $\Delta=0$.
+
+For a Stinespring isometry $V$ write $\mathcal N(X)=\operatorname{Tr}_E(VXV^\dagger)$. Isometric conjugation preserves the nonzero spectrum of each Hermitian operand and the relative entropy on the fixed reference support. The joint pair $(V\rho V^\dagger,V\sigma V^\dagger)$ and its retained pair satisfy the hypotheses just proved. Their Helstrom difference is exactly $H$, so (24.1) identifies the same measures for every such isometry.
+
