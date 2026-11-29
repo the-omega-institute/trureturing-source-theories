@@ -1,0 +1,7 @@
+## 24. Cycle displacement and finite history for the closed threshold
+
+For the guarded translations of Definition 23.1, the discrete
+projection test of Theorem 23.6 can be applied component by component
+to the displacements of closed walks. Finite histories can further
+reduce the displacement group that the test needs to consider.
+

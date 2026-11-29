@@ -1,0 +1,27 @@
+### 24.4. Rectangular examples with rank-four input
+
+Set $c=1/4$, $\alpha=\sqrt2/8$, $Q=[0,c]^2$ and $t=c-\alpha$.
+In phase $0$ use four loops $b_{ij}$ for $i,j\in\{0,1\}$ with
+shifts $(\alpha-ic,\alpha-jc)$ and guards $I_i\times I_j$,
+where $I_0=[0,t]$ and $I_1=[t,c]$. These implement addition of
+$\alpha$ modulo $c$ in each coordinate, with both choices at
+the closed wrap boundary. Their displacement group is
+
+$$
+L=c\mathbb Z^2+\alpha\mathbb Z(1,1).
+$$
+
+Indeed, $b_{00}$ gives the common irrational displacement and
+its differences with $b_{10}$ and $b_{01}$ give the two rational
+wrap generators. Thus $L$ has rational rank three and
+$(x,y)\mapsto x-y$ sends it to $c\mathbb Z$.
+
+First add an edge $0\to1$ with guard $Q$ and shift $(\alpha,0)$,
+and an edge $1\to0$ with guard $Q+(\alpha,0)$ and the opposite
+shift. Guards and images stay in $[0,1]^2$. The extra direction
+makes the raw edge rank four. With $h_0=0$ and $h_1=(\alpha,0)$,
+both cross-edge displacements become zero, and the cycle group
+is $L$. Any point of $Q$ can continue by wraps, and either cross
+edge can occur on an infinite legal trajectory. Corollary 24.3
+decides the threshold and this example has $V=0$.
+

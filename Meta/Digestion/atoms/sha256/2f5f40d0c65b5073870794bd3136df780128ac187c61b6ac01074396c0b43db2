@@ -1,0 +1,20 @@
+### 24.5. Sources and open cases
+
+Tom Meyerovitch and Aidan Young, _Rationality and computability
+of the covering radius for sofic shifts_, arXiv:2603.21449v1,
+define the offline value in equation (6) and ask for finite-time
+exact computation and field membership in Question 6.1.
+The cycle displacement and finite-history arguments here build
+on the decision theorem and rectangular realization in §23.
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The ordinary proof is from q61-cycle-displacement-projection.txt.
+Independent Codex review in q61-cycle-displacement-projection-review.log
+checked the integer group equality, the history construction,
+the examples, and the transfer to the offline threshold. The
+closed threshold for systems with a rank-four cycle group in
+some cyclic component at every finite refinement remains open
+for this approach. General field membership in Question 6.1
+also remains open here.
+
