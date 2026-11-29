@@ -1,0 +1,62 @@
+**Proposition 23.4 (Finite automata for crossings).** Fix an integer
+$J\ge1$ bounding the absolute index jumps in Lemma 23.3. A block of
+length at least $2J$ is right-crossable if its induced graph has a
+directed path from a valid vertex in its first $J$ columns to a
+valid vertex in its last $J$ columns. Left crossing reverses the
+roles of the two strips. Include all blocks of length less than
+$2J$ in both languages. The two languages are factorial and
+effectively regular. At any fixed real residue, the actual graph
+has an infinite path if and only if it has a directed cycle or
+all factors of its bulk word belong to one of the two crossing
+languages.
+
+**Proof.** For a long subblock $[a,b]$ of a right-crossable block,
+take a witnessing path in the full block. Its starting index is
+at most $a+J-1$ and its ending index is at least $b-J+1$.
+Stop at the first hit at or above $b-J+1$. The jump bound puts the
+hit at most $b$, since the start is below the right strip. Keep
+the portion after the last preceding index below $a$, or start
+at the original first vertex if there is no such index. In the
+first case the entry is at most $a+J-1$ by the jump bound. In the
+second case the original start already belongs to that strip.
+The retained path stays in $[a,b]$. Reflection of the indices
+gives the left-crossing argument. This proves factoriality, that
+every factor of an accepted block is accepted.
+
+A deterministic finite automaton scans a block from left to right.
+It stores the length capped at $2J$, the letters of the first $J$
+and current last $J$ columns, and the directed reachability relation
+in the processed graph between valid vertices in these retained
+columns. A column in both ranges is stored once. On appending a
+column, add its valid vertices and the edges within it and in
+both directions between it and the previous last $J$ columns.
+The jump bound accounts for every new edge to the processed
+prefix. Take the transitive closure with the stored relation and
+restrict it to the new retained columns. The old relation already
+accounts for paths through forgotten vertices. All stored data
+range over finite sets. Accept short blocks by definition and test
+the indicated reachability between the strips for longer blocks.
+
+An infinite actual path that repeats a vertex yields a directed
+cycle. A path without repetitions eventually leaves every finite
+band of indices, since each band has finitely many vertices. Its
+jumps are bounded, so it tends to one of the two infinities.
+If it tends to $+\infty$, choose an occurrence of any bulk factor
+of length at least $2J$ entirely to the right of both the initial
+index and every exceptional site. Recurrence ensures such an
+occurrence. Stop at the first index at or above its right strip
+and discard the path through the last preceding index below the
+occurrence. The same bounded-jump argument gives a right crossing
+inside the occurrence. Short factors belong by definition. For
+escape to $-\infty$ use left crossings.
+
+Conversely, a directed cycle can be repeated. If every bulk factor
+is right-crossable, fix a starting column beyond the exceptional
+sites. Take blocks beginning there of arbitrarily large length
+$m$. They give actual finite paths from a fixed finite set, and
+erasing loops still leaves paths with length at least
+$\lceil(m-2J+1)/J\rceil$ for $m\ge2J$. Finite branching and
+König's lemma give an infinite actual path. For left crossings
+fix the ending column in the clean left tail and use the last
+$J$ columns there as the fixed finite starting set. $\square$
+

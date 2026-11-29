@@ -1,0 +1,71 @@
+**Lemma 23.3 (Rotation coding and finite boundary exceptions).**
+For each affine starting function $a$ of Lemma 23.2, there is an
+effective finite alphabet for a graph on integer indices with
+finitely many vertex types per index and uniformly bounded index
+jumps. At each real residue $r$, the graph contains every trajectory
+starting with $t=a(r)$ and every path in it is a legal trajectory
+from its own start. The word coding this graph differs at finitely
+many indices from a half-open coding of the two-sided rotation by
+$\beta=\sqrt 2-1$. Every factor of the half-open word occurs with
+bounded gaps in both directions. At $r_0\notin K$, the factor language
+through any fixed finite length is locally constant in $r$. Each
+specified factor at $r_0$ has a common open witnessing arc and a
+common gap bound on a neighbourhood of $r_0$.
+
+**Proof.** Choose an integer $D>0$ clearing the coefficients of
+the $t$-shifts in the basis $(1,\beta)$. Use the entire translated
+module $a(r)+D^{-1}(\mathbb Z+\beta\mathbb Z)$ inside the domain.
+Its coordinates have the unique form
+
+$$
+t=a(r)+\frac{k+\{n\beta\}}{D},\qquad n,k\in\mathbb Z ,
+$$
+
+where $\{\cdot\}$ denotes fractional part. Irrationality gives
+uniqueness, and the bounds on $t$ and on $a(r)$ give a finite range
+of $k$ uniformly in $r$. The vertex types consist of the phase,
+sheet and $k$. A shift $(A+B\beta)/D$ sends
+
+$$
+(n,k)\longmapsto
+\bigl(n+B,\ k+A+\lfloor B\beta+\{n\beta\}\rfloor\bigr).
+$$
+
+The source letter records valid vertex types and outgoing edges
+with their target types and index jumps. An edge is present if the
+source letter permits it and both endpoints are valid. The letter
+depends on comparisons of $\{n\beta\}$ with finitely many affine
+functions of $r$ over $K$, on the floor cuts in this update, and on
+affine tests in $r$ alone. All original guard tests are weak
+inequalities evaluated at their actual values.
+
+At fixed $r$, use the cuts in $[0,1]$, including $0$ and $1$, and
+define a half-open coding by the limit from increasing rotation
+phase at each cut on the circle. Call the resulting two-sided
+word the bulk word. A phase-dependent cut can be hit by at most
+one index because $n\mapsto\{n\beta\}$ is injective. The actual
+word may differ from the bulk word at these finitely many indices.
+Tests independent of the rotation phase are evaluated at their
+actual parameter values in both words.
+
+A window of length $b$ in the bulk coding is constant on the
+half-open partition obtained by shifting all cuts by $-i\beta$
+for $0\le i<b$ modulo one. Every nonempty cell has positive
+length, so each occurring factor has an open witnessing arc.
+Finitely many inverse iterates of any such arc cover the circle
+by density of the forward orbit and compactness. This gives a
+bound on the wait from any starting index for an occurrence,
+hence bounded gaps in both directions.
+
+For finitely many window lengths, the circular order of the shifted
+cuts, including their positions relative to the cut at zero, can
+change only at coincidences of affine expressions modulo an
+integer. A coincidence is either an identity or has its parameter
+in $K$. Near $r_0\notin K$ the nonidentical cuts keep their order,
+identical cuts may be kept as one, and the tests in $r$ alone keep
+their truth values. The cells therefore give the same factors.
+For a specified factor, an open arc with closure in the interior
+of a witnessing cell at $r_0$ remains in its corresponding cell
+nearby. The finite inverse-iterate cover for that arc gives the
+same gap bound throughout the neighbourhood. $\square$
+

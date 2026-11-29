@@ -1,0 +1,23 @@
+**Sources and proof status.** Tom Meyerovitch and Aidan Young,
+_Rationality and computability of the covering radius for sofic
+shifts_, arXiv:2603.21449v1, supply the offline value in
+equation (6) and pose Question 6.1. The guarded translation
+decision and its use for this closed comparison are derived
+in this volume. The diagonal realization uses §2 and §8. The
+specific rectangular construction and auxiliary cap cycle
+come from the project's prior `q61-exact-threshold-oracle.answer.txt`,
+§§5–6 through formula (22). [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The ordinary proof is from `q61-discrete-linear-projection-closed-threshold.txt`
+and was independently reviewed. The research record
+`q61-discrete-linear-projection-codex-reviews.json` records the
+architecture review of the effective-guard hypothesis and the
+independent check of the crossing and minimum-image arguments.
+The project antecedent `q61-closed-guard-immortality-pro-answer.txt`
+gives a fixed-residue alternative via the decidable monadic
+second-order theory of a two-sided mechanical word. The
+algorithm above uses the finite certificates directly.
+Lean kernel formalization of the finite-automaton step is
+pending. The rank-four translation problem and general field
+membership in Question 6.1 remain open here.
+

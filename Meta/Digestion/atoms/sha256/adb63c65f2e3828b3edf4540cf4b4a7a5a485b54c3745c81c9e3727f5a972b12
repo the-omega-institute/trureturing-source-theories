@@ -1,0 +1,56 @@
+**Lemma 23.2 (Finite sheets and endpoint starts).** Suppose that a
+nonzero $K$-linear form $\ell:K^2\to K$ has discrete image
+$\ell(\Gamma)$ in $\mathbb R$. One can effectively choose invertible
+$K$-linear coordinates $(t,y)$ and $\gamma\in K_{>0}$ so that every
+trajectory is represented on a finite set of sheets by
+$y=r+j\gamma$, where $0\le r\le\gamma$ is invariant and $j$ is an
+integer in a fixed finite range. For each fixed real $r$, survival on
+the sheets is equivalent to survival from a $t$-coordinate in a
+computable finite list of affine functions $a(r)$ over $K$.
+
+**Proof.** If a form is only known to exist, enumerate the nonzero
+$K$-linear forms. Its image is discrete exactly when all projected
+shifts vanish or their ratios to one nonzero projected shift are
+rational. Rational ratios give a common positive step after clearing
+denominators. An irrational ratio generates a dense subgroup with
+the chosen nonzero shift. Use a qualifying form as the $y$-coordinate
+and complete it to an invertible coordinate change. Clearing the
+rational denominators gives $\gamma>0$ in $K$ with all $y$-shifts in
+$\gamma\mathbb Z$. If the image is zero, use $\gamma=1$.
+
+Find a rational box containing the transformed $S$ by enlarging
+boxes and testing feasibility of a violation of each bound. The box
+bounds $j$ uniformly over $0\le r\le\gamma$. The two included residue
+endpoints duplicate the representations of points with $y$ in
+$\gamma\mathbb Z$. Each edge changes $j$ by a fixed integer, so include
+$j$ in the phase. Substitution of $y=r+j\gamma$ into the guard gives
+affine lower and upper bounds on $t$ over $K$, together with affine
+tests on $r$ alone. The same holds for the validity of a point on a
+sheet of $S$. Add the common rational box bounds on $t$ to the lists.
+At fixed $r$ each effective edge guard is empty or a closed interval
+$[l_e,u_e]$, including the possibility $l_e=u_e$.
+
+For a phase $p$ on a sheet, let $X_p$ be the set of immortal
+$t$-coordinates at this $r$. The set of starts admitting a legal
+prefix of length $N$ is a finite union of closed subsets of the
+compact slice. Finite branching gives an infinite legal path from
+each start belonging to these sets for all $N$. Thus $X_p$ is compact.
+For an edge $e:p\to q$ with nonempty guard and $t$-shift $s_e$, the
+compact set of starts allowing an infinite path with first edge $e$ is
+
+$$
+Y_e=[l_e,u_e]\cap(X_q-s_e).
+$$
+
+If each nonempty $Y_e$ misses $l_e$, the minimum of $t-l_e$ over
+each such set is positive. Their finite collection has a common
+positive lower margin. Start an infinite path at the least $t$ in
+the union of the $X_p$. Every source along this path belongs to the
+corresponding $Y_e$. Decreasing every $t$ on the path by the same
+positive amount smaller than the margin preserves every lower and
+upper guard bound and every translation. This contradicts the
+choice of least $t$. Hence some $Y_e$ contains $l_e$. That endpoint
+is one of the affine lower bounds evaluated at $r$. The list of
+all such affine lower bounds supplies the asserted starting
+coordinates, including singleton guards. $\square$
+

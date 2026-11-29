@@ -1,0 +1,30 @@
+Enumerate $r\in K\cap[0,\gamma]$ by enumerating pairs of rational
+coefficients in the basis $(1,\sqrt2)$ and testing the closed
+interval bounds. For each such $r$ and each affine starting
+function, interleave the following searches.
+
+1. Search for actual cycles in growing finite bands $[-N,N]$.
+   Build each induced graph using exact comparisons in $K$,
+   including all weak guard comparisons at cut hits, and check
+   for directed cycles, including self-loops. Every finite
+   cycle is contained in some band.
+2. Use the right and left crossing automata. If either language
+   is universal, accept. Otherwise enumerate the nonempty
+   bulk factors $u$ by length $h$. To enumerate the factors of
+   a length $b$, sort the shifted cuts from Lemma 23.3 modulo
+   one in $K$, and read the window at an interior sample point
+   in $K$ of each cell. The increasing-phase convention at
+   a cut gives the same factor as the following cell. Every
+   cell's factor occurs by density.
+
+   For each $u$, choose an open witnessing arc $I$ with endpoints
+   in $K$ and closure inside a cell giving $u$. Find a finite
+   cover of the circle by $I-j\beta$ for $0\le j\le H$, modulo
+   one, by increasing $H$. Test coverage exactly at all endpoints
+   and at an interior point of each intervening cell. The search
+   terminates by density of the forward orbit and compactness.
+   The cover gives the gap bound $H$. Enumerate all bulk factors
+   through $L=2h+H$ by the same arrangements. For each proper
+   crossing language apply the finite tests of Lemma 23.5 with
+   $C=Qu$. Accept if the tests succeed in either direction.
+

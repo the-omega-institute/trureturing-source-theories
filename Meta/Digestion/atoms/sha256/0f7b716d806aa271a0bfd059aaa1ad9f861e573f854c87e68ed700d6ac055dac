@@ -1,0 +1,60 @@
+**Lemma 23.5 (Minimum-image crossing certificate).** Let $R$ be
+one of the crossing languages of Proposition 23.4. If its complete
+reachable deterministic finite automaton has only accepting states,
+every bulk factor belongs to $R$. Otherwise merge its rejecting
+states to a sink and write $Q$ for the resulting state set. For
+a nonempty occurring bulk factor $u$ of length $h$, suppose
+every $H+1$ consecutive indices contain the start of an occurrence
+of $u$. Write $Qw$ for the image of the full state set under a word
+$w$, and put $C=Qu$ and $L=2h+H$. A finite certificate that every
+bulk factor belongs to $R$ is
+
+$$
+|C|\ge2,\qquad Cv=C
+\quad\text{for each occurring factor }uv
+\text{ with }|uv|\le L\text{ and }v\text{ ending in }u .
+$$
+
+If every bulk factor belongs to a proper $R$, a nonempty $u$ of
+minimum $|Qu|$ gives this certificate with any valid gap bound $H$.
+At any immortal residue $r_0\notin K$ for an anchored graph, that
+graph is immortal throughout a relative neighbourhood in
+$[0,\gamma]$.
+
+**Proof.** Factoriality rules out every accepted extension of a
+rejected word, so merging the rejecting states preserves the
+language. For $w\notin R$, factoriality also gives $xw\notin R$
+for every prefix $x$. All states are reachable, so $Qw$ is then
+the singleton sink. The converse follows by applying $w$ to the
+initial state.
+
+From one occurrence of $u$, choose successive earliest disjoint
+occurrences to its right and latest disjoint occurrences to its
+left. Adjacent start indices are at distance at most $h+H$.
+The span from the start of one occurrence through the end of the
+next is $uv$ of length at most $L$ with $v$ ending in $u$.
+Reading any finite sequence of these spans from a first $u$,
+appending only the consecutive segments $v$, leaves the image
+$C$. Every finite factor is contained in such a sequence. A
+forbidden factor would send every state to the absorbing sink,
+contradicting $|C|\ge2$ for the full span.
+
+If all bulk factors belong to $R$, a nonempty factor minimizing
+$|Qu|$ has $|C|\ge2$ because its image contains the sink and an
+accepting state. For each occurring $uv$ as in the certificate,
+the suffix $u$ gives $Cv=Quv\subseteq Qu$. Minimality gives
+$|Cv|\ge|Qu|$, so $Cv=C$.
+
+A directed cycle at $r_0\notin K$ uses finitely many actual tests
+at fixed indices. Each tested affine expression in $r$ over $K$
+is identically zero or has no zero at $r_0$. Thus every test,
+including a comparison at equality, persists near $r_0$. In the
+crossing case, a universal language needs no witness. For a proper
+language use a minimum-image $u$ and its common witnessing arc from
+Lemma 23.3 to get one gap bound $H$ near $r_0$. Shrink the
+neighbourhood so all factors through $L=2h+H$ are unchanged.
+The same image and return tests certify crossing there.
+Proposition 23.4 gives an infinite actual path throughout that
+neighbourhood, including at residues for which some orbit indices
+hit cuts. $\square$
+
