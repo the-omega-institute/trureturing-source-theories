@@ -1,0 +1,4 @@
+### 15.7 Sources and scope
+
+The pooling identities specialize the benchmark comparison of §11 to a block-diagonal reference and deterministic grouping. The ordinary recovery and relative-entropy equality steps use Petz's channel theorem. Independent mathematical reviews checked the pooling and Bayes-risk formulas, the attained one-copy errors, the support criterion, and the collective affinity bound. Lean verification is pending. The strict score-preservation and coherent-environment cases of Open Problem 8.1 remain open. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97)
+

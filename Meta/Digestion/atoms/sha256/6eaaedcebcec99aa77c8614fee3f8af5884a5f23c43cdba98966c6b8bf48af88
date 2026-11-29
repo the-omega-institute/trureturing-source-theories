@@ -1,0 +1,19 @@
+**Proposition 15.3 (Reverse channel and recomputation).** One reverse channel sends the pooled reference and the encoded ordinary Petz state to their respective original states exactly if and only if every nonzero group satisfies
+
+$$
+\mathcal A(I-\mathcal A)x=0.
+\tag{15.7}
+$$
+
+The same condition characterizes common reverse recovery for the normalized positive semidefinite affine likelihood family including $I$ and $M$. Equality of the recomputed and encoded ordinary Petz states holds exactly when $(I-\mathcal A)x=0$ in every group. The two conditions coincide if each nonzero group contains an $S_j$ faithful on $\operatorname{supp}S$. In general, (15.7) allows the component of $x$ in $\ker\mathcal A$ in addition to its component in the $1$-eigenspace.
+
+Proof. For the supported pair $(Y,\sigma)$, any reverse channel gives equality in relative-entropy data processing by applying data processing in both directions. By Petz's equality theorem this implies exact recovery by the reference Petz channel of the pooling map. On the output support of one group the channel is
+
+$$
+B\longmapsto \bigoplus_j\mathcal K_j\mathcal S^{-1}(B).
+$$
+
+Its trace on a group equals $\operatorname{Tr}B$ since $\sum_jS_j=S$. A projection onto the output reference support followed by this channel, and state preparation on the complementary outcome, gives a CPTP completion. It preserves the reference and recovers $Y$ exactly when it sends the encoded group block $\mathcal K M$ to $(\mathcal K_j M)_j$. This is equivalent to $\mathcal K_j(M-\mathcal S^{-1}\mathcal K M)=0$ for every $j$. Summing gives $\mathcal K(M-\mathcal S^{-1}\mathcal K M)=0$. Conversely the vanishing quadratic form of this sum forces the quadratic form of each positive $\mathcal K_j$ to vanish on $M-\mathcal S^{-1}\mathcal K M$, so each $\mathcal K_j$ kills that operator. Changing variables by $\mathcal S^{1/2}$ gives (15.7). Linearity then gives a common reverse channel for the affine family. For recomputation, $\mathcal K M=\mathcal S M$ is exactly $(I-\mathcal A)x=0$. If any $S_j$ is faithful on the group support, $\mathcal K_j$ is positive definite there and $\ker\mathcal A=\{0\}$. The eigenspace assertions follow from $0\preceq\mathcal A\preceq I$.
+
+For a physical singular example, take $S_{e,\pm}=\Pi_{e,\pm}/4$ for $e=x,z$, where $\Pi_{e,\pm}$ are the eigenprojections of $X$ or $Z$ for eigenvalues $\pm1$. Pool the two $z$ flags and carry through the two $x$ flags. Use source blocks $\rho_{e,+}=(3/8)\Pi_{e,+}$ and $\rho_{e,-}=(1/8)\Pi_{e,-}$. They are supported on the corresponding reference blocks, giving finite loss. Summation gives $Q=I/2$ and $P=(I+(X+Z)/4)/2$, hence $M=I+(X+Z)/4$. In the pooled $z$ group, the encoded block is $(I+Z/4)/4$ and the recomputed block is $M/4$. The encoded group block for any affine likelihood is the sum of its two $Z$-diagonal label blocks. Measuring $Z$ and restoring the corresponding flag recovers them exactly. Acting identically on the two $x$ flags completes the common reverse channel.
+

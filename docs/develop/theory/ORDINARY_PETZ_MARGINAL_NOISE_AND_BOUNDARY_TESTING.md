@@ -1305,3 +1305,311 @@ The lower bound uses $2u-u^2\ge u$ and $(1+M)^2\le4$. At $q\ge1$, (14.4) gives $
 The endpoint estimate and the secant bounds are repo-derived ordinary proofs from `petz-environment-entropy-endpoint-law.txt`. Independent mathematical review `6b0b61646a90d6670b6e0162`, attempt 1, approved the endpoint estimate and (14.4) in the source prefix with SHA-256 `5e029c6f462d17d54456b531b886f4b372a22d6b4a598584bc168dd4ea183485`. Equation (14.5) follows from the separate scalar calculation above. The ordinary assertion $C(2)=6$ in Open Problem 8.1 remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Exact qubit flag pooling and reverse deficiency
+
+Use the factor order $E\otimes B$ of Definition 2.1, with $B$ a qubit and an orthonormal basis of flags $j$ on $E$. Let $\sigma=\bigoplus_j S_j$ be the joint reference density, $Q=\sum_j S_j$ its retained marginal, and $P=\operatorname{Tr}_E\rho$ the retained marginal of a joint source $\rho$. For $P$ supported on $Q$, put $M=Q^{-1/2}PQ^{-1/2}$, with the inverse on $\operatorname{supp}Q$. The ordinary Petz state is $Y=\bigoplus_j\sqrt{S_j}M\sqrt{S_j}$. A deterministic grouping $j\mapsto g(j)$ defines a CPTP map $\Phi$ with Kraus operators $|g(j)\rangle\langle j|\otimes I_B$. It preserves the retained marginal and has output reference $\sigma'=\bigoplus_g S_g$, where $S_g=\sum_{j\in g}S_j$. In the notation of §11 the two output benchmarks are
+
+$$
+Y_0=\Phi(Y)=\bigoplus_g\sum_{j\in g}\sqrt{S_j}M\sqrt{S_j},
+\qquad
+Y_1=R_{\sigma'}(P)=\bigoplus_g\sqrt{S_g}M\sqrt{S_g}.
+$$
+
+The actual encoded source is $\rho'=\Phi(\rho)$. All logarithms are natural. The trace norm $\|\cdot\|_1$ is unhalved, and $d_{\rm tr}(A,B)=\tfrac12\|A-B\|_1$ for states.
+
+### 15.1 Exact pooling identity and equality cases
+
+**Theorem 15.1 (Groupwise Pauli formula).** The following formulas hold for any Hermitian $M=m_0 I+\mathbf m\cdot\boldsymbol{\sigma}$, where $\boldsymbol{\sigma}=(X,Y_{\rm P},Z)$ denotes the unscaled Pauli matrices. Work in one group and omit zero blocks. Write $S_j=(w_jI+\mathbf v_j\cdot\boldsymbol{\sigma})/2$, with $w_j=\operatorname{Tr}S_j$ and $|\mathbf v_j|\le w_j$. Put
+
+$$
+w=\sum_j w_j,\qquad \mathbf v=\sum_j\mathbf v_j,\qquad
+d_j=w_j+\sqrt{w_j^2-|\mathbf v_j|^2},\qquad
+D=\sum_j d_j,\qquad d=w+\sqrt{w^2-|\mathbf v|^2}.
+$$
+
+If $w=0$, both benchmark blocks vanish. For $w>0$ define
+
+$$
+C=\sum_j\frac{\mathbf v_j\mathbf v_j^{\mathsf T}}{d_j}
+   -\frac{\mathbf v\mathbf v^{\mathsf T}}d,\qquad
+H=(\operatorname{Tr}C)I_3-C.
+$$
+
+Then $C,H\succeq0$, $\operatorname{Tr}C=d-D$, and the group defect $B_g=(Y_1-Y_0)_g$ satisfies
+
+$$
+B_g=\tfrac12(H\mathbf m)\cdot\boldsymbol{\sigma},\qquad
+\|B_g\|_1=|H\mathbf m|,\qquad
+\operatorname{Tr}(M B_g)=\mathbf m^{\mathsf T}H\mathbf m.
+\tag{15.1}
+$$
+
+For $\mathbf m\ne0$, set $\mathbf u=\mathbf m/|\mathbf m|$ and $c_\perp=\operatorname{Tr}[(I_3-\mathbf u\mathbf u^{\mathsf T})C]$. Then
+
+$$
+|\mathbf m|c_\perp\le \|B_g\|_1
+\le |\mathbf m|\sqrt{(d-D)c_\perp}.
+\tag{15.2}
+$$
+
+For a nonscalar $M$, a nonzero group has $B_g=0$ exactly when the nonzero $S_j$ are all proportional or every $S_j$ commutes with $M$. For scalar $M$ every group has zero defect.
+
+Proof. The Pauli anticommutator identity and the eigenvalues of $\mathbf v_j\cdot\boldsymbol{\sigma}$ give
+
+$$
+\sqrt{S_j}=\tfrac12\left(\sqrt{d_j}\,I+
+\frac{\mathbf v_j\cdot\boldsymbol{\sigma}}{\sqrt{d_j}}\right).
+$$
+
+Indeed the right side squares to $S_j$ and has eigenvalues $(d_j\pm|\mathbf v_j|)/(2\sqrt{d_j})\ge0$. For $\sqrt{S_j}(\mathbf m\cdot\boldsymbol{\sigma})\sqrt{S_j}$ the scalar coefficient is $\mathbf v_j\cdot\mathbf m/2$ and the Pauli coefficient is
+
+$$
+\sqrt{\det S_j}\,\mathbf m+\frac{(\mathbf v_j\cdot\mathbf m)\mathbf v_j}{2d_j}.
+$$
+
+The scalar coefficients sum to the scalar coefficient for $S_g$. The contribution $m_0 S_j$ also sums to its counterpart for $S_g$. The identity $|\mathbf v_j|^2/d_j=2w_j-d_j$, and its version for $S_g$, give $\operatorname{Tr}C=d-D$. Since $\sqrt{\det S_j}=(d_j-w_j)/2$, subtracting the Pauli coefficients proves the first formula in (15.1). Its eigenvalues are $\pm|H\mathbf m|/2$, and $\operatorname{Tr}(\sigma_i\sigma_k)=2\delta_{ik}$ for the three Pauli matrices.
+
+Let $\mathbf r_j=\mathbf v_j/w_j$, $\mathbf r=\mathbf v/w$, and $f(\mathbf r)=\sqrt{1-|\mathbf r|^2}$. In the open unit ball the Hessian of $f$ is
+
+$$
+-\frac{I_3}{\sqrt{1-|\mathbf r|^2}}
+-\frac{\mathbf r\mathbf r^{\mathsf T}}{(1-|\mathbf r|^2)^{3/2}}
+\preceq -I_3.
+$$
+
+Thus $f+|\cdot|^2/2$ is concave there and on the closed ball by continuity. Applying Jensen's inequality with weights $w_j/w$ gives
+
+$$
+d-D\ge \tfrac12\sum_j w_j|\mathbf r_j-\mathbf r|^2.
+\tag{15.3}
+$$
+
+In particular $d=D$ holds exactly when the $\mathbf r_j$ coincide. Expanding the weighted covariance gives
+
+$$
+C=\sum_j d_j
+\left(\frac{\mathbf v_j}{d_j}-\frac{\mathbf v}{D}\right)
+\left(\frac{\mathbf v_j}{d_j}-\frac{\mathbf v}{D}\right)^{\mathsf T}
++\frac{d-D}{Dd}\mathbf v\mathbf v^{\mathsf T}.
+$$
+
+This proves $C\succeq0$, so $0\preceq H\preceq(d-D)I_3$. Since $\mathbf u^{\mathsf T}H\mathbf u=c_\perp$, Cauchy–Schwarz gives the lower bound in (15.2), and $H^2\preceq(d-D)H$ gives the upper bound. If $d=D$ all $\mathbf r_j$ coincide and $H=0$. If $d>D$, the transverse trace of the covariance expression vanishes exactly when $\mathbf v$ and every $\mathbf v_j/d_j-\mathbf v/D$ belong to $\mathbb R\mathbf m$. This is equivalent to $\mathbf v_j\in\mathbb R\mathbf m$ for every $j$, which is equivalent to $[S_j,M]=0$ by the Pauli commutator identity. Equation (15.2) makes vanishing transverse trace equivalent to zero defect. The case $\mathbf m=0$ follows directly from (15.1). Every $d_j$ used in the proof is positive, including for a rank-one block.
+
+For a physical likelihood, the scalar $\Gamma$ of (11.1) is $\sum_g\mathbf m^{\mathsf T}H_g\mathbf m$, since tracing out the remaining flag sums the group defects. Equation (15.1) gives the individual benchmark differences for the deterministic grouping in §11.
+
+### 15.2 Physical score and a common reverse channel
+
+Let the actual source be block diagonal, $\rho=\bigoplus_j\rho_j$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and finite positive $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Put $R_j=\rho_j-Y_j$ and $n=\sum_j\|R_j\|_1$. Suppose each group admits a Hermitian contraction $A_g$ such that
+
+$$
+\operatorname{Tr}(A_g R_j)\ge (1-\varepsilon)\|R_j\|_1
+\qquad(j\in g),\qquad 0\le\varepsilon<1.
+$$
+
+Then
+
+$$
+\|\rho'-Y_1\|_1\ge L,\qquad
+L=(1-\varepsilon)n-\sum_g|\mathbf m|\sqrt{(d_g-D_g)c_{\perp,g}},
+\tag{15.4}
+$$
+
+where the summand is zero for $w_g=0$ or $\mathbf m=0$. If $L>0$, the actual compressed score satisfies
+
+$$
+\frac{\|\rho'-Y_1\|_1^2}{\Delta_\Phi}\ge \frac{L^2}{\Delta},
+\qquad
+\Delta_\Phi=D(\rho'\Vert\sigma')-D(P\Vert Q)>0.
+$$
+
+Indeed trace-norm duality, followed by summation over the groups, gives $\|\rho'-Y_0\|_1\ge(1-\varepsilon)n$. Apply the triangle inequality and (15.2) to $Y_1-Y_0$ to get (15.4). Data processing for $\Phi$ gives $\Delta_\Phi\le\Delta$ and data processing for the output partial trace gives $\Delta_\Phi\ge0$. If $\Delta_\Phi=0$, equality in the relative-entropy data-processing inequality for that partial trace would give $\rho'=Y_1$ by Petz recovery. This contradicts $L>0$. To obtain the group-test condition for $0<\varepsilon<1$, choose a sign contraction of each $R_j$ and a member of a finite operator-norm $\varepsilon$-net of Hermitian contractions within distance $\varepsilon$ of it. Refine the partition by the selected net member. The trace bound follows from trace-norm duality. Singleton groups meet the condition at $\varepsilon=0$. If the original groups obey the proportionality or commutation conditions of Theorem 15.1, every subgroup still obeys the same condition. The number of groups needed for such an exact partition can grow with the flag count. For example, a collection of pairwise distinct normalized blocks all failing to commute with $M$ can only be grouped as singletons.
+
+Suppose every group has zero defect at $M$. There is a single reverse CPTP map from the pooled to the original recovered experiment for the whole family of positive semidefinite affine likelihoods $\alpha I+\beta M$ with real $\alpha,\beta$ and $\operatorname{Tr}[Q(\alpha I+\beta M)]=1$. The family includes the reference at likelihood $I$. In a proportional group $S_j=(w_j/w)S_g$, keep the retained state and restore label $j$ with probability $w_j/w$. In a commuting group for nonscalar $M$, measure its eigenbasis, keep the resulting eigenstate, and restore label $j$ with probability equal to its diagonal reference weight divided by the total reference weight on that eigenline. A zero total weight can use any label because the family has zero mass there. Each likelihood acts by the same scalar on the given eigenline in every block, so this operation gives each original recovered block. Read the pooled flag to select the group channel and complete zero groups by state preparation. For scalar $M$ the normalized family consists of the reference alone and a preparation channel suffices. The encoder and the common reverse channel tensorize for every positive integer number of copies.
+
+### 15.3 A faithful binary separation with an unequal prior
+
+Take $S_\pm=(I\pm(3/5)Z)/4$, $\rho_\pm=(I+(1/2)X)/4$, and let $\Phi$ erase the entire flag. Then $Q=I/2$, $P=(I+(1/2)X)/2$, and $M=I+(1/2)X$. The joint densities are faithful. Since $\rho_\pm=P/2$, $\operatorname{Tr}\rho\log\rho=\operatorname{Tr}P\log P-\log 2$. The diagonal entries of each $\rho_\pm$ in the $Z$ basis equal $1/4$, and the scalar part of $\log S_\pm$ is $\tfrac12\log[(1-(3/5)^2)/16]$. Thus
+
+$$
+\Delta=-\tfrac12\log(1-(3/5)^2)=\log(5/4),\qquad
+Y_\pm=\frac{I\pm(3/5)Z+(2/5)X}{4}.
+$$
+
+The formula for $Y_\pm$ follows because $\sqrt{S_\pm}X\sqrt{S_\pm}=(1/5)X$. The source-minus-recovery blocks are $[(1/10)X\mp(3/5)Z]/4$. Each has trace norm $\sqrt{37}/20$, so
+
+$$
+\|\rho-Y\|_1=\frac{\sqrt{37}}{10},\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}=\frac{37}{100\log(5/4)}<6.
+$$
+
+The last bound follows from $\log(5/4)\ge1/5$.
+
+Consider the reference and recovered state $(\sigma,Y)$ and their actual images $(\Phi(\sigma),Y_0)$. With prior $\pi$ on $Y$, the minimum binary error is $(1-\|\pi Y-(1-\pi)\sigma\|_1)/2$. In fact the error for an effect $T$ declaring $Y$ is $\pi-\operatorname{Tr}T[\pi Y-(1-\pi)\sigma]$, and the positive spectral projection maximizes the trace. At $\pi=1/2$, the trace norm $\|Y-\sigma\|_1=\|Y_0-\Phi(\sigma)\|_1=2/5$ gives error $2/5$ in both experiments. At $\pi=5/8$, write $t=(1-\pi)/\pi=3/5$. In each flag the block of $Y-t\sigma$ is
+
+$$
+\frac{(2/5)I\ \pm(6/25)Z+(2/5)X}{4}.
+$$
+
+Its Pauli numerator has length $2\sqrt{34}/25>2/5$, so the two eigenvalues have opposite signs. The two blocks have total trace norm $2\sqrt{34}/25$. The pooled signed difference is $[(2/5)I+(2/5)X]/2$, positive semidefinite with trace norm $2/5$. The minimum error after pooling therefore exceeds the original minimum by
+
+$$
+\frac{\sqrt{34}-5}{40}.
+\tag{15.5}
+$$
+
+In the original experiment the optimal positive-outcome effect projects onto the positive eigenline separately in each flag. If a reverse channel has maximum per-hypothesis trace-distance error $e$, applying this decision to its outputs changes the original Bayes error by at most $e$, because an effect changes probability by at most the trace distance. Pulling the decision back through the channel gives a decision on the encoded states, so $e$ is at least (15.5).
+
+For this source, $\rho'=P$ and $Y_1=P$, whereas $Y_0=(I+(2/5)X)/2$. Hence $\|Y_1-Y_0\|_1=1/10$. The actual compressed loss and residual both vanish, so the positive-loss score is undefined after erasure.
+
+### 15.4 Attained one-copy deficiency for three hypotheses
+
+Fix $0<\kappa<1$, $0<b<1$, and $s=b\sqrt{1-\kappa^2}$. Let $j\in\{-1,1\}$, $a\in\{-1,0,1\}$, and use
+
+$$
+S_j=\frac{I+j\kappa Z}{4},\qquad
+P_a=\frac{I+abX}{2},\qquad
+\rho_{a,j}=P_a/2.
+$$
+
+The ordinary Petz state $Y_a$ has blocks $Y_{a,j}=(I+j\kappa Z+asX)/4$. Its actual encoded image under the flag trace is $V_a=(I+asX)/2$. Write $\mathsf F=(Y_a)_a$ and $\mathsf E=(V_a)_a$. For experiments $\mathsf G=(G_a)_a$ and $\mathsf H=(H_a)_a$, define
+
+$$
+\delta(\mathsf G,\mathsf H)=
+\inf_{\mathcal R\ {\rm CPTP}}\max_a d_{\rm tr}(\mathcal R(G_a),H_a).
+$$
+
+**Theorem 15.2 (Attained three-hypothesis deficiency).** All pairwise one-copy equal-prior errors agree in $\mathsf E$ and $\mathsf F$. The directional deficiencies are
+
+$$
+\delta(\mathsf F,\mathsf E)=0,\qquad
+\delta(\mathsf E,\mathsf F)=\tfrac12\sqrt{s^2(1-u)^2+(\kappa-z)^2}>0,
+\tag{15.6}
+$$
+
+where
+
+$$
+u=\frac{s^2}{s^2+\lambda},\qquad z=\frac{\kappa}{1+\lambda},\qquad
+u^2+z^2=1,\qquad \lambda>0.
+$$
+
+The multiplier is unique and the deficiency is attained by a common decoder.
+
+Proof. The forward encoder is the flag trace. Conjugate the negative flag by $X$ and leave the positive flag fixed. The resulting joint state is the product of the uniform flag with $W_a=(I+\kappa Z+asX)/2$. Discarding that independent flag and adjoining it with inverse conjugation give exact channels in both directions between $(W_a)_a$ and $\mathsf F$. Composing any decoder with these channels and using trace-distance contractivity shows that the two target experiments have the same deficiency from $\mathsf E$. The trace norm of $W_a-W_{a'}$ is $|a-a'|s$, which equals $\|V_a-V_{a'}\|_1$. This proves the pairwise claim.
+
+Since $V_a$ is diagonal in the $X$ basis, a channel on these inputs is determined by its outputs on the two eigenprojections of $X$. Every pair of qubit densities is realizable by measuring that basis and preparing the corresponding state. Conjugation by $Z$ reverses $a$ for both $V_a$ and $W_a$. Average a decoder with the decoder obtained by conjugating its input and output by $Z$. Convexity of trace distance and invariance under conjugation show that its maximum error cannot increase. The averaged preparation states have Bloch vectors $(u,y,z)$ and $(-u,-y,z)$, with $u^2+y^2+z^2\le1$. Their mixture for hypothesis $a$ has Bloch vector $(as u,as y,z)$. The central error is $|\kappa-z|/2$ and each endpoint error is
+
+$$
+\tfrac12\sqrt{s^2(1-u)^2+s^2y^2+(\kappa-z)^2}.
+$$
+
+The endpoint error dominates the central one. Taking $y=0$ preserves feasibility and weakly decreases the objective. Hence four times the squared deficiency is the minimum of $\psi(u,z)=s^2(1-u)^2+(\kappa-z)^2$ on the closed unit disk.
+
+The function $s^4/(s^2+\lambda)^2+\kappa^2/(1+\lambda)^2$ decreases continuously from $1+\kappa^2$ to $0$ for $\lambda\ge0$. The unique value $1$ determines the claimed $\lambda$. For $p=(u,z)$ on the unit circle, $\nabla\psi(p)=-2\lambda p$. For any feasible $q$,
+
+$$
+\psi(q)-\psi(p)=(q-p)^{\mathsf T}
+\begin{pmatrix}s^2&0\\0&1\end{pmatrix}(q-p)
++2\lambda(1-p^{\mathsf T}q)\ge0.
+$$
+
+The minimum is positive because $(1,\kappa)$ is outside the disk. Measuring $X$, preparing the pure states with Bloch vectors $(\pm u,0,z)$, adjoining the uniform flag, and undoing the flag-controlled conjugation attains (15.6) simultaneously. For $\kappa=3/5$ and $b=1/2$ the value is approximately $0.0383980$.
+
+Requiring the decoder to restore the reference exactly imposes $z=\kappa$. The same disk optimization then gives $u=\sqrt{1-\kappa^2}$ and the attained reverse error $s(1-\sqrt{1-\kappa^2})/2$. For $\kappa=3/5$ and $b=1/2$ this error equals $1/25$. The unrestricted optimizer has $z=\kappa/(1+\lambda)<\kappa$ and gives strictly smaller error.
+
+For the two endpoint sources $\rho_{a,j}=P_a/2$, the joint entropy calculation in §15.3 gives $\Delta=-\tfrac12\log(1-\kappa^2)>0$, independently of $b$. Equation (15.6) compares ordinary Petz states with their encoded images. The recomputed ordinary Petz states for full flag erasure are the retained states $P_a$.
+
+### 15.5 Exact reverse recovery on singular supports
+
+The following criterion holds in arbitrary finite retained dimension. Use the same deterministic pooling with block-diagonal reference, and let $M$ be a physical likelihood. For each nonzero group write $S=\sum_j S_j$. On the Hilbert–Schmidt space of operators on $\operatorname{supp}S$, compress $M$ to this support and define
+
+$$
+\mathcal S(B)=\sqrt S\,B\sqrt S,\qquad
+\mathcal K_j(B)=\sqrt{S_j}\,B\sqrt{S_j},\qquad
+\mathcal K=\sum_j\mathcal K_j,\qquad
+\mathcal A=\mathcal S^{-1/2}\mathcal K\mathcal S^{-1/2},\qquad
+x=\mathcal S^{1/2}M.
+$$
+
+Here the powers of $\mathcal S$ are powers of a positive definite Hilbert–Schmidt operator. Each $\mathcal K_j$ is positive semidefinite on this space. The half-density operator comparison in the proof of Theorem 11.1 gives $0\preceq\mathcal K\preceq\mathcal S$. In that comparison apply the block-sum map to $\bigoplus_jS_j$ on this group and evaluate on its output support. Its adjoint repeats the output operator in every block. The comparison holds also for unnormalized blocks and singular references because its proof uses the Schur complement and continuity. Thus $0\preceq\mathcal A\preceq I$.
+
+**Proposition 15.3 (Reverse channel and recomputation).** One reverse channel sends the pooled reference and the encoded ordinary Petz state to their respective original states exactly if and only if every nonzero group satisfies
+
+$$
+\mathcal A(I-\mathcal A)x=0.
+\tag{15.7}
+$$
+
+The same condition characterizes common reverse recovery for the normalized positive semidefinite affine likelihood family including $I$ and $M$. Equality of the recomputed and encoded ordinary Petz states holds exactly when $(I-\mathcal A)x=0$ in every group. The two conditions coincide if each nonzero group contains an $S_j$ faithful on $\operatorname{supp}S$. In general, (15.7) allows the component of $x$ in $\ker\mathcal A$ in addition to its component in the $1$-eigenspace.
+
+Proof. For the supported pair $(Y,\sigma)$, any reverse channel gives equality in relative-entropy data processing by applying data processing in both directions. By Petz's equality theorem this implies exact recovery by the reference Petz channel of the pooling map. On the output support of one group the channel is
+
+$$
+B\longmapsto \bigoplus_j\mathcal K_j\mathcal S^{-1}(B).
+$$
+
+Its trace on a group equals $\operatorname{Tr}B$ since $\sum_jS_j=S$. A projection onto the output reference support followed by this channel, and state preparation on the complementary outcome, gives a CPTP completion. It preserves the reference and recovers $Y$ exactly when it sends the encoded group block $\mathcal K M$ to $(\mathcal K_j M)_j$. This is equivalent to $\mathcal K_j(M-\mathcal S^{-1}\mathcal K M)=0$ for every $j$. Summing gives $\mathcal K(M-\mathcal S^{-1}\mathcal K M)=0$. Conversely the vanishing quadratic form of this sum forces the quadratic form of each positive $\mathcal K_j$ to vanish on $M-\mathcal S^{-1}\mathcal K M$, so each $\mathcal K_j$ kills that operator. Changing variables by $\mathcal S^{1/2}$ gives (15.7). Linearity then gives a common reverse channel for the affine family. For recomputation, $\mathcal K M=\mathcal S M$ is exactly $(I-\mathcal A)x=0$. If any $S_j$ is faithful on the group support, $\mathcal K_j$ is positive definite there and $\ker\mathcal A=\{0\}$. The eigenspace assertions follow from $0\preceq\mathcal A\preceq I$.
+
+For a physical singular example, take $S_{e,\pm}=\Pi_{e,\pm}/4$ for $e=x,z$, where $\Pi_{e,\pm}$ are the eigenprojections of $X$ or $Z$ for eigenvalues $\pm1$. Pool the two $z$ flags and carry through the two $x$ flags. Use source blocks $\rho_{e,+}=(3/8)\Pi_{e,+}$ and $\rho_{e,-}=(1/8)\Pi_{e,-}$. They are supported on the corresponding reference blocks, giving finite loss. Summation gives $Q=I/2$ and $P=(I+(X+Z)/4)/2$, hence $M=I+(X+Z)/4$. In the pooled $z$ group, the encoded block is $(I+Z/4)/4$ and the recomputed block is $M/4$. The encoded group block for any affine likelihood is the sum of its two $Z$-diagonal label blocks. Measuring $Z$ and restoring the corresponding flag recovers them exactly. Acting identically on the two $x$ flags completes the common reverse channel.
+
+### 15.6 An affinity gap on the $N\Delta$ scale
+
+Keep the reference and recovered states of §15.4. Fix $0<\kappa<1$ and take $b\downarrow0$ with $b^2+\kappa^2<1$. For the endpoint hypotheses $a=\pm1$ now use joint sources with blocks $\rho_{a,j}=(I+j\kappa Z+abX)/4$. They are faithful, converge to the reference, and have retained states $P_a=(I+abX)/2$, so $Y_a$, $V_a$ and $W_a$ are as above for this $b$. The central retained state may be realized by the reference itself. Let
+
+$$
+h(r)=-\tfrac{1+r}{2}\log\tfrac{1+r}{2}
+      -\tfrac{1-r}{2}\log\tfrac{1-r}{2}.
+$$
+
+Both endpoint sources have the same entropy loss
+
+$$
+\Delta(b)=h(\kappa)-h\!\left(\sqrt{\kappa^2+b^2}\right)-\log 2+h(b),
+\qquad
+\lim_{b\downarrow0}\frac{\Delta(b)}{b^2}
+=c_\kappa=\tfrac12\left(\frac{\operatorname{atanh}\kappa}{\kappa}-1\right)>0.
+\tag{15.8}
+$$
+
+Indeed their $Z$ diagonals agree with those of the reference, so $D(\rho_a\Vert\sigma)$ equals the joint reference entropy minus the joint source entropy. Each joint entropy is $\log 2$ plus $h$ at the corresponding Bloch radius, while $D(P_a\Vert Q)=\log 2-h(b)$. Expanding at fixed $\kappa>0$ using $h'(\kappa)=-\operatorname{atanh}\kappa$ and $h''(0)=-1$ gives (15.8). The positivity follows from $\operatorname{atanh}\kappa>\kappa$. The endpoint source residual norm is $b(1-\sqrt{1-\kappa^2})$, obtained by subtracting the recovered $X$ coefficient in each block. At $\kappa=3/5$ the score $\|\rho_a-Y_a\|_1^2/\Delta(b)$ tends to $(1/25)/c_\kappa<1$, since $\operatorname{atanh}\kappa\ge\kappa+\kappa^3/3$ gives $c_\kappa\ge\kappa^2/6>1/25$ at this value. Thus this physical realization lies below every strict $6+\eta$ threshold with $\eta>0$ for sufficiently small $b$.
+
+For states $A,B$ let $f(A,B)=\|\sqrt A\sqrt B\|_1$ denote root fidelity and $\mathcal B(A,B)=\operatorname{Tr}(\sqrt A\sqrt B)$ their affinity. Appending the uniform flag and undoing the flag-controlled conjugation preserve both quantities. In dimension two the squared trace norm of $\sqrt A\sqrt B$ is the sum of its two squared singular values plus twice their product, so $f(A,B)^2=\operatorname{Tr}(AB)+2\sqrt{\det A\det B}$. For the two pairs this gives
+
+$$
+f(W_+,W_-)=f(V_+,V_-)=\sqrt{1-s^2},
+\qquad s=b\sqrt{1-\kappa^2}.
+$$
+
+For $W_\pm$ the quantities in the formula are $(1+\kappa^2-s^2)/2$ and $(1-\kappa^2-s^2)/4$ for the trace product and each determinant, respectively. The $V_\pm$ values are obtained by setting the common $Z$ coefficient to zero. The fidelity equality persists on all tensor powers by multiplicativity.
+
+For a pair of qubit states of Bloch vectors $\mathbf r_\pm$ with equal radius $r$, the square-root formula of §15.1 yields affinity $\tfrac12(d+\mathbf r_+\cdot\mathbf r_-/d)$ for $d=1+\sqrt{1-r^2}$. Using $d+r^2/d=2$ gives
+
+$$
+\mathcal B(W_+,W_-)=1-\frac{s^2}{1+\sqrt{1-\kappa^2-s^2}},\qquad
+\mathcal B(V_+,V_-)=\sqrt{1-s^2}=1-\frac{s^2}{1+\sqrt{1-s^2}}.
+$$
+
+In particular $D_N=\mathcal B(V_+,V_-)^N-\mathcal B(W_+,W_-)^N>0$ for every $N\ge1$, and tensor products multiply the affinities.
+
+For completeness, affinity is nondecreasing under CPTP maps by the half-density argument of Theorem 11.1 applied with two states. On Hilbert–Schmidt space use left multiplication by $A$ and right multiplication by $B$ as the diagonal operators, and $\mathcal L_{\sqrt A}\mathcal R_{\sqrt B}$ as the off-diagonal operator. The block matrix is positive by factoring with the column of the two commuting positive square roots. Conjugating the block matrix by $\operatorname{diag}(\Psi,\Psi)$ for a CPTP map $\Psi$, unital Schwarz for $\Psi^\dagger$ bounds the diagonals by $\mathcal L_{\Psi(A)}$ and $\mathcal R_{\Psi(B)}$. Adding $tI$ to both diagonals, the Schur complement and square-root monotonicity give the upper bound on the transported off-diagonal operator by the product of the square roots of the enlarged diagonals. Let $t\downarrow0$ and pair this operator inequality against the identity. Since $\Psi^\dagger(I)=I$, it yields $\mathcal B(\Psi(A),\Psi(B))\ge\mathcal B(A,B)$.
+
+If two states $A,B$ have trace distance at most $e$, then $\|\sqrt A-\sqrt B\|_2\le\sqrt{2e}$, where $\|\cdot\|_2$ is the Hilbert–Schmidt norm. To see the square-root inequality, write $T=\sqrt A-\sqrt B$ and use $\operatorname{sgn}T$ as a trace-norm test for $A-B=\sqrt A\,T+T\sqrt B$. Cyclicity gives $\operatorname{Tr}|T|(\sqrt A+\sqrt B)$, which is at least $\operatorname{Tr}T^2$ because in an eigenbasis of $T$ the diagonal of $\sqrt A+\sqrt B$ bounds the absolute diagonal of $T$. Expanding the difference of two affinities under the trace and using Cauchy–Schwarz with $\|\sqrt A\|_2=1$ for each state therefore bounds the affinity change by $2\sqrt{2e}$ when both arguments change by at most $e$ in trace distance.
+
+Apply these two inequalities to any decoder from $(V_a^{\otimes N})_a$ to $(Y_a^{\otimes N})_a$, composing with the exact channel to $(W_a^{\otimes N})_a$. Its maximum trace-distance error $e$ bounds the error on each endpoint after the composition. The decoder's output affinity is at least the input affinity and differs from the target affinity by at most $2\sqrt{2e}$. Therefore $e\ge D_N^2/8$ for collective decoders as well. Write $\mathsf E^N$ and $\mathsf F^N$ for the two experiments of tensor powers with the same hypothesis on all copies. If $N\Delta(b)\to\ell\in(0,\infty)$ along positive integers $N$ as $b\downarrow0$, set $\gamma=(1-\kappa^2)\ell/c_\kappa$. Then $Ns^2\to\gamma$, $Ns^4\to0$, and taking logarithms of the exact affinity expressions gives
+
+$$
+\liminf_{b\downarrow0}\delta(\mathsf E^{N},\mathsf F^{N})
+\ge\frac18\left[
+ e^{-\gamma/2}-e^{-\gamma/(1+\sqrt{1-\kappa^2})}
+\right]^2>0.
+\tag{15.9}
+$$
+
+The strict sign follows from $0<\kappa<1$ and $\gamma>0$. The scale uses the entropy loss of the actual endpoint sources, and the deficiency concerns the recovered hypotheses and their encoded images.
+
+### 15.7 Sources and scope
+
+The pooling identities specialize the benchmark comparison of §11 to a block-diagonal reference and deterministic grouping. The ordinary recovery and relative-entropy equality steps use Petz's channel theorem. Independent mathematical reviews checked the pooling and Bayes-risk formulas, the attained one-copy errors, the support criterion, and the collective affinity bound. Lean verification is pending. The strict score-preservation and coherent-environment cases of Open Problem 8.1 remain open. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97)
+
+## 追加锚（本行以下为增补区）

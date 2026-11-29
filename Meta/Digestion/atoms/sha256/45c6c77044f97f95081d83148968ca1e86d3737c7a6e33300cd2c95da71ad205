@@ -1,0 +1,41 @@
+**Theorem 15.2 (Attained three-hypothesis deficiency).** All pairwise one-copy equal-prior errors agree in $\mathsf E$ and $\mathsf F$. The directional deficiencies are
+
+$$
+\delta(\mathsf F,\mathsf E)=0,\qquad
+\delta(\mathsf E,\mathsf F)=\tfrac12\sqrt{s^2(1-u)^2+(\kappa-z)^2}>0,
+\tag{15.6}
+$$
+
+where
+
+$$
+u=\frac{s^2}{s^2+\lambda},\qquad z=\frac{\kappa}{1+\lambda},\qquad
+u^2+z^2=1,\qquad \lambda>0.
+$$
+
+The multiplier is unique and the deficiency is attained by a common decoder.
+
+Proof. The forward encoder is the flag trace. Conjugate the negative flag by $X$ and leave the positive flag fixed. The resulting joint state is the product of the uniform flag with $W_a=(I+\kappa Z+asX)/2$. Discarding that independent flag and adjoining it with inverse conjugation give exact channels in both directions between $(W_a)_a$ and $\mathsf F$. Composing any decoder with these channels and using trace-distance contractivity shows that the two target experiments have the same deficiency from $\mathsf E$. The trace norm of $W_a-W_{a'}$ is $|a-a'|s$, which equals $\|V_a-V_{a'}\|_1$. This proves the pairwise claim.
+
+Since $V_a$ is diagonal in the $X$ basis, a channel on these inputs is determined by its outputs on the two eigenprojections of $X$. Every pair of qubit densities is realizable by measuring that basis and preparing the corresponding state. Conjugation by $Z$ reverses $a$ for both $V_a$ and $W_a$. Average a decoder with the decoder obtained by conjugating its input and output by $Z$. Convexity of trace distance and invariance under conjugation show that its maximum error cannot increase. The averaged preparation states have Bloch vectors $(u,y,z)$ and $(-u,-y,z)$, with $u^2+y^2+z^2\le1$. Their mixture for hypothesis $a$ has Bloch vector $(as u,as y,z)$. The central error is $|\kappa-z|/2$ and each endpoint error is
+
+$$
+\tfrac12\sqrt{s^2(1-u)^2+s^2y^2+(\kappa-z)^2}.
+$$
+
+The endpoint error dominates the central one. Taking $y=0$ preserves feasibility and weakly decreases the objective. Hence four times the squared deficiency is the minimum of $\psi(u,z)=s^2(1-u)^2+(\kappa-z)^2$ on the closed unit disk.
+
+The function $s^4/(s^2+\lambda)^2+\kappa^2/(1+\lambda)^2$ decreases continuously from $1+\kappa^2$ to $0$ for $\lambda\ge0$. The unique value $1$ determines the claimed $\lambda$. For $p=(u,z)$ on the unit circle, $\nabla\psi(p)=-2\lambda p$. For any feasible $q$,
+
+$$
+\psi(q)-\psi(p)=(q-p)^{\mathsf T}
+\begin{pmatrix}s^2&0\\0&1\end{pmatrix}(q-p)
++2\lambda(1-p^{\mathsf T}q)\ge0.
+$$
+
+The minimum is positive because $(1,\kappa)$ is outside the disk. Measuring $X$, preparing the pure states with Bloch vectors $(\pm u,0,z)$, adjoining the uniform flag, and undoing the flag-controlled conjugation attains (15.6) simultaneously. For $\kappa=3/5$ and $b=1/2$ the value is approximately $0.0383980$.
+
+Requiring the decoder to restore the reference exactly imposes $z=\kappa$. The same disk optimization then gives $u=\sqrt{1-\kappa^2}$ and the attained reverse error $s(1-\sqrt{1-\kappa^2})/2$. For $\kappa=3/5$ and $b=1/2$ this error equals $1/25$. The unrestricted optimizer has $z=\kappa/(1+\lambda)<\kappa$ and gives strictly smaller error.
+
+For the two endpoint sources $\rho_{a,j}=P_a/2$, the joint entropy calculation in §15.3 gives $\Delta=-\tfrac12\log(1-\kappa^2)>0$, independently of $b$. Equation (15.6) compares ordinary Petz states with their encoded images. The recomputed ordinary Petz states for full flag erasure are the retained states $P_a$.
+

@@ -1,0 +1,29 @@
+### 15.2 Physical score and a common reverse channel
+
+Let the actual source be block diagonal, $\rho=\bigoplus_j\rho_j$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and finite positive $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$. Put $R_j=\rho_j-Y_j$ and $n=\sum_j\|R_j\|_1$. Suppose each group admits a Hermitian contraction $A_g$ such that
+
+$$
+\operatorname{Tr}(A_g R_j)\ge (1-\varepsilon)\|R_j\|_1
+\qquad(j\in g),\qquad 0\le\varepsilon<1.
+$$
+
+Then
+
+$$
+\|\rho'-Y_1\|_1\ge L,\qquad
+L=(1-\varepsilon)n-\sum_g|\mathbf m|\sqrt{(d_g-D_g)c_{\perp,g}},
+\tag{15.4}
+$$
+
+where the summand is zero for $w_g=0$ or $\mathbf m=0$. If $L>0$, the actual compressed score satisfies
+
+$$
+\frac{\|\rho'-Y_1\|_1^2}{\Delta_\Phi}\ge \frac{L^2}{\Delta},
+\qquad
+\Delta_\Phi=D(\rho'\Vert\sigma')-D(P\Vert Q)>0.
+$$
+
+Indeed trace-norm duality, followed by summation over the groups, gives $\|\rho'-Y_0\|_1\ge(1-\varepsilon)n$. Apply the triangle inequality and (15.2) to $Y_1-Y_0$ to get (15.4). Data processing for $\Phi$ gives $\Delta_\Phi\le\Delta$ and data processing for the output partial trace gives $\Delta_\Phi\ge0$. If $\Delta_\Phi=0$, equality in the relative-entropy data-processing inequality for that partial trace would give $\rho'=Y_1$ by Petz recovery. This contradicts $L>0$. To obtain the group-test condition for $0<\varepsilon<1$, choose a sign contraction of each $R_j$ and a member of a finite operator-norm $\varepsilon$-net of Hermitian contractions within distance $\varepsilon$ of it. Refine the partition by the selected net member. The trace bound follows from trace-norm duality. Singleton groups meet the condition at $\varepsilon=0$. If the original groups obey the proportionality or commutation conditions of Theorem 15.1, every subgroup still obeys the same condition. The number of groups needed for such an exact partition can grow with the flag count. For example, a collection of pairwise distinct normalized blocks all failing to commute with $M$ can only be grouped as singletons.
+
+Suppose every group has zero defect at $M$. There is a single reverse CPTP map from the pooled to the original recovered experiment for the whole family of positive semidefinite affine likelihoods $\alpha I+\beta M$ with real $\alpha,\beta$ and $\operatorname{Tr}[Q(\alpha I+\beta M)]=1$. The family includes the reference at likelihood $I$. In a proportional group $S_j=(w_j/w)S_g$, keep the retained state and restore label $j$ with probability $w_j/w$. In a commuting group for nonscalar $M$, measure its eigenbasis, keep the resulting eigenstate, and restore label $j$ with probability equal to its diagonal reference weight divided by the total reference weight on that eigenline. A zero total weight can use any label because the family has zero mass there. Each likelihood acts by the same scalar on the given eigenline in every block, so this operation gives each original recovered block. Read the pooled flag to select the group channel and complete zero groups by state preparation. For scalar $M$ the normalized family consists of the reference alone and a preparation channel suffices. The encoder and the common reverse channel tensorize for every positive integer number of copies.
+

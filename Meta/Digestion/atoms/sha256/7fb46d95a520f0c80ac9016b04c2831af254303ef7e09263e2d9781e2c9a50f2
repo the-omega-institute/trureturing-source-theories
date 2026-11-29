@@ -1,0 +1,55 @@
+### 15.6 An affinity gap on the $N\Delta$ scale
+
+Keep the reference and recovered states of §15.4. Fix $0<\kappa<1$ and take $b\downarrow0$ with $b^2+\kappa^2<1$. For the endpoint hypotheses $a=\pm1$ now use joint sources with blocks $\rho_{a,j}=(I+j\kappa Z+abX)/4$. They are faithful, converge to the reference, and have retained states $P_a=(I+abX)/2$, so $Y_a$, $V_a$ and $W_a$ are as above for this $b$. The central retained state may be realized by the reference itself. Let
+
+$$
+h(r)=-\tfrac{1+r}{2}\log\tfrac{1+r}{2}
+      -\tfrac{1-r}{2}\log\tfrac{1-r}{2}.
+$$
+
+Both endpoint sources have the same entropy loss
+
+$$
+\Delta(b)=h(\kappa)-h\!\left(\sqrt{\kappa^2+b^2}\right)-\log 2+h(b),
+\qquad
+\lim_{b\downarrow0}\frac{\Delta(b)}{b^2}
+=c_\kappa=\tfrac12\left(\frac{\operatorname{atanh}\kappa}{\kappa}-1\right)>0.
+\tag{15.8}
+$$
+
+Indeed their $Z$ diagonals agree with those of the reference, so $D(\rho_a\Vert\sigma)$ equals the joint reference entropy minus the joint source entropy. Each joint entropy is $\log 2$ plus $h$ at the corresponding Bloch radius, while $D(P_a\Vert Q)=\log 2-h(b)$. Expanding at fixed $\kappa>0$ using $h'(\kappa)=-\operatorname{atanh}\kappa$ and $h''(0)=-1$ gives (15.8). The positivity follows from $\operatorname{atanh}\kappa>\kappa$. The endpoint source residual norm is $b(1-\sqrt{1-\kappa^2})$, obtained by subtracting the recovered $X$ coefficient in each block. At $\kappa=3/5$ the score $\|\rho_a-Y_a\|_1^2/\Delta(b)$ tends to $(1/25)/c_\kappa<1$, since $\operatorname{atanh}\kappa\ge\kappa+\kappa^3/3$ gives $c_\kappa\ge\kappa^2/6>1/25$ at this value. Thus this physical realization lies below every strict $6+\eta$ threshold with $\eta>0$ for sufficiently small $b$.
+
+For states $A,B$ let $f(A,B)=\|\sqrt A\sqrt B\|_1$ denote root fidelity and $\mathcal B(A,B)=\operatorname{Tr}(\sqrt A\sqrt B)$ their affinity. Appending the uniform flag and undoing the flag-controlled conjugation preserve both quantities. In dimension two the squared trace norm of $\sqrt A\sqrt B$ is the sum of its two squared singular values plus twice their product, so $f(A,B)^2=\operatorname{Tr}(AB)+2\sqrt{\det A\det B}$. For the two pairs this gives
+
+$$
+f(W_+,W_-)=f(V_+,V_-)=\sqrt{1-s^2},
+\qquad s=b\sqrt{1-\kappa^2}.
+$$
+
+For $W_\pm$ the quantities in the formula are $(1+\kappa^2-s^2)/2$ and $(1-\kappa^2-s^2)/4$ for the trace product and each determinant, respectively. The $V_\pm$ values are obtained by setting the common $Z$ coefficient to zero. The fidelity equality persists on all tensor powers by multiplicativity.
+
+For a pair of qubit states of Bloch vectors $\mathbf r_\pm$ with equal radius $r$, the square-root formula of §15.1 yields affinity $\tfrac12(d+\mathbf r_+\cdot\mathbf r_-/d)$ for $d=1+\sqrt{1-r^2}$. Using $d+r^2/d=2$ gives
+
+$$
+\mathcal B(W_+,W_-)=1-\frac{s^2}{1+\sqrt{1-\kappa^2-s^2}},\qquad
+\mathcal B(V_+,V_-)=\sqrt{1-s^2}=1-\frac{s^2}{1+\sqrt{1-s^2}}.
+$$
+
+In particular $D_N=\mathcal B(V_+,V_-)^N-\mathcal B(W_+,W_-)^N>0$ for every $N\ge1$, and tensor products multiply the affinities.
+
+For completeness, affinity is nondecreasing under CPTP maps by the half-density argument of Theorem 11.1 applied with two states. On Hilbert–Schmidt space use left multiplication by $A$ and right multiplication by $B$ as the diagonal operators, and $\mathcal L_{\sqrt A}\mathcal R_{\sqrt B}$ as the off-diagonal operator. The block matrix is positive by factoring with the column of the two commuting positive square roots. Conjugating the block matrix by $\operatorname{diag}(\Psi,\Psi)$ for a CPTP map $\Psi$, unital Schwarz for $\Psi^\dagger$ bounds the diagonals by $\mathcal L_{\Psi(A)}$ and $\mathcal R_{\Psi(B)}$. Adding $tI$ to both diagonals, the Schur complement and square-root monotonicity give the upper bound on the transported off-diagonal operator by the product of the square roots of the enlarged diagonals. Let $t\downarrow0$ and pair this operator inequality against the identity. Since $\Psi^\dagger(I)=I$, it yields $\mathcal B(\Psi(A),\Psi(B))\ge\mathcal B(A,B)$.
+
+If two states $A,B$ have trace distance at most $e$, then $\|\sqrt A-\sqrt B\|_2\le\sqrt{2e}$, where $\|\cdot\|_2$ is the Hilbert–Schmidt norm. To see the square-root inequality, write $T=\sqrt A-\sqrt B$ and use $\operatorname{sgn}T$ as a trace-norm test for $A-B=\sqrt A\,T+T\sqrt B$. Cyclicity gives $\operatorname{Tr}|T|(\sqrt A+\sqrt B)$, which is at least $\operatorname{Tr}T^2$ because in an eigenbasis of $T$ the diagonal of $\sqrt A+\sqrt B$ bounds the absolute diagonal of $T$. Expanding the difference of two affinities under the trace and using Cauchy–Schwarz with $\|\sqrt A\|_2=1$ for each state therefore bounds the affinity change by $2\sqrt{2e}$ when both arguments change by at most $e$ in trace distance.
+
+Apply these two inequalities to any decoder from $(V_a^{\otimes N})_a$ to $(Y_a^{\otimes N})_a$, composing with the exact channel to $(W_a^{\otimes N})_a$. Its maximum trace-distance error $e$ bounds the error on each endpoint after the composition. The decoder's output affinity is at least the input affinity and differs from the target affinity by at most $2\sqrt{2e}$. Therefore $e\ge D_N^2/8$ for collective decoders as well. Write $\mathsf E^N$ and $\mathsf F^N$ for the two experiments of tensor powers with the same hypothesis on all copies. If $N\Delta(b)\to\ell\in(0,\infty)$ along positive integers $N$ as $b\downarrow0$, set $\gamma=(1-\kappa^2)\ell/c_\kappa$. Then $Ns^2\to\gamma$, $Ns^4\to0$, and taking logarithms of the exact affinity expressions gives
+
+$$
+\liminf_{b\downarrow0}\delta(\mathsf E^{N},\mathsf F^{N})
+\ge\frac18\left[
+ e^{-\gamma/2}-e^{-\gamma/(1+\sqrt{1-\kappa^2})}
+\right]^2>0.
+\tag{15.9}
+$$
+
+The strict sign follows from $0<\kappa<1$ and $\gamma>0$. The scale uses the entropy loss of the actual endpoint sources, and the deficiency concerns the recovered hypotheses and their encoded images.
+
