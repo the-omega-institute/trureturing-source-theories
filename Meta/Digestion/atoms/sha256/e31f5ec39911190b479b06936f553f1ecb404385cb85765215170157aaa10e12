@@ -1,0 +1,4 @@
+## 16. Local Helstrom risks for ordinary Petz flag pooling
+
+Erasing the flag in §15.6 strictly increases the limiting binary Bayes error on the scale $N\Delta\to\ell\in(0,\infty)$ at every fixed interior prior. The unpooled experiment has a displaced thermal oscillator limit. Its optimal risk is attained asymptotically by a finite-copy collective POVM. With classical feedback and one copy measured at a time, the attainable limiting risk equals that of the pooled experiment.
+

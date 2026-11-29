@@ -1,0 +1,14 @@
+### 16.2 Exact limiting risks at fixed polarization
+
+Let $\Phi_{\rm G}$ be the standard normal distribution function. On $L^2(\mathbb R)$ let $\mathsf Q,\mathsf P$ be position and momentum with $[\mathsf Q,\mathsf P]=iI$. Let $D(z)=\exp(zA^\dagger-\bar z A)$, with $A$ the oscillator annihilation operator and $\mathsf Q=(A+A^\dagger)/\sqrt2$. Define
+
+$$
+p=\frac{1-\kappa}{1+\kappa},
+\qquad
+\tau_0=(1-p)\sum_{n=0}^\infty p^n|n\rangle\langle n|,
+\qquad
+d=\frac{\xi}{\sqrt{2\kappa}},
+\qquad
+\tau_\pm=D(\pm d/\sqrt2)\tau_0D(\pm d/\sqrt2)^\dagger.
+$$
+

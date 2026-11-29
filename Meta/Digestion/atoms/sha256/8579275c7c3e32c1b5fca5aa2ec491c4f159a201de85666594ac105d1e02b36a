@@ -1,0 +1,43 @@
+### 16.3 Strict mixed-state gap and finite-copy POVMs
+
+By Mehler's identity the thermal density has a continuous position kernel
+
+$$
+K(x,y)=\sqrt{\kappa/\pi_{\rm c}}\,
+        \exp[-A_0(x^2+y^2)+B_0xy],
+\qquad
+A_0=\frac{1+p^2}{2(1-p^2)},\qquad B_0=\frac{2p}{1-p^2},
+$$
+
+Here $\pi_{\rm c}$ denotes the circle constant, and $2A_0-B_0=\kappa$. Indeed the thermal density is the sum of the real Hermite projectors weighted by $(1-p)p^n$. The series converges in Hilbert–Schmidt norm and Mehler's formula sums the pointwise kernel. The translated kernels are $K_\pm(x,y)=K(x,y)\exp[\pm\kappa d(x+y)-\kappa d^2]$. The $\mathsf Q$ measurement has densities $\sqrt{\kappa/\pi_{\rm c}}\exp[-\kappa(x\mp d)^2]$. After the outcome rescaling $x\mapsto\sqrt{2\kappa}\,x$, these are $\mathcal N(\pm\xi,1)$.
+
+Fix $0<\pi<1$ and put $L_\pi=\pi\tau_+-(1-\pi)\tau_-$ and $t=\log((1-\pi)/\pi)/(4\kappa d)$. The optimal effect based on $\mathsf Q$ alone is the multiplication projection $P_t=1_{(t,\infty)}$ for declaring plus. Take $f_+,f_-$ to be the normalized indicators of $[t+2,t+3]$ and $[t-1,t-1/2]$, respectively. Their span reduces $P_t$, whose compression is $\operatorname{diag}(1,0)$ in this basis. The kernel of $L_\pi$ is strictly positive whenever $x+y>2t$, so $B_\pi=\langle f_+,L_\pi f_-\rangle>0$. Write $A_\pi=\langle f_+,L_\pi f_+\rangle$ and $C_\pi=\langle f_-,L_\pi f_-\rangle$. Define $F_\pi$ to agree with $P_t$ on the orthogonal complement of the span and to project onto the largest eigenline of the compression of $L_\pi$ on the span. This increases the success term $\operatorname{Tr}(P_t L_\pi)$ by the largest eigenvalue of the compression minus $A_\pi$, namely
+
+$$
+G_\pi=\frac{\sqrt{(A_\pi-C_\pi)^2+4B_\pi^2}-(A_\pi-C_\pi)}{2}>0.
+\tag{16.5}
+$$
+
+Consequently $R_{\rm cl}(\pi)-R_{\rm q}(\pi)\ge G_\pi$. Continuity of the two risks gives the positive minimum gap on each closed interior prior interval.
+
+For the actual recovered input $Y_a^{\otimes N}$, the effect for plus is $(\mathcal C^{\otimes N})^\dagger (T_N^{\rm GK})^\dagger(F_\pi)$, with its complement for minus. This can be written entirely as a finite-dimensional effect. On the $N$ retained qubits use the total-spin decomposition of Guţă and Kahn's Eq. (4.5), $\bigoplus_J\mathcal H_J\otimes\mathcal M_{N,J}$ with multiplicity spaces $\mathcal M_{N,J}$. For the spin isometry $I_J:|J,m\rangle\mapsto|J-m\rangle$ of their Eq. (5.1), their channel traces out the multiplicities after these isometries. Thus the two effects on the original flagged copies are $E_{N,\pi}$ and $I-E_{N,\pi}$ with
+
+$$
+E_{N,\pi}=(\mathcal C^{\otimes N})^\dagger
+\left(\bigoplus_J(I_J^\dagger F_\pi I_J)\otimes I_{\mathcal M_{N,J}}\right).
+\tag{16.6}
+$$
+
+Each spin-block matrix has entries $\langle J-m|F_\pi|J-m'\rangle$. The compressions lie between zero and identity, and the adjoint of $\mathcal C^{\otimes N}$ is unital and positive. This proves validity for each $N$. By (16.4) the error tends to $R_{\rm cl}(\pi)-G_\pi$ and is strictly below the optimal pooled error for all sufficiently large $N$. Replacing $F_\pi$ by $1_{(0,\infty)}(L_\pi)$ in (16.6) attains the exact limit $R_{\rm q}(\pi)$. [Guţă and Kahn, arXiv:quant-ph/0512075v3, §§4.1 and 5](https://arxiv.org/html/quant-ph/0512075v3#S5)
+
+If a decoder from the pooled experiment has maximum per-hypothesis trace-distance error $e$, pulling back an optimal unpooled decision through it gives $R_N^V(\pi)\le R_N^Y(\pi)+e$. Write $\mathsf E^N=(V_a^{\otimes N})_a$ and $\mathsf F^N=(Y_a^{\otimes N})_a$ as in §15.6. With the deficiency convention of §15.4 this gives
+
+$$
+\liminf_{N\to\infty}\delta(\mathsf E^N,\mathsf F^N)
+\ge R_{\rm cl}(\pi)-R_{\rm q}(\pi)>0
+\qquad(0<\pi<1).
+\tag{16.7}
+$$
+
+This holds for the binary pair and for the experiment enlarged by the central reference.
+

@@ -1,0 +1,4 @@
+### 16.4 Simulation of classical-feedback single-copy measurements
+
+A policy $\mathcal P$ measures each copy once with a POVM on a standard Borel outcome space, chosen measurably from prior classical records and hypothesis-independent randomization. The policy retains classical records only. Let $\mathsf H_{N,a}^{\mathcal P}$ be the law of its transcript. Randomization can be included in the transcript and then dropped by marginalization. By the exact channels of §16.1, the policies on the original flagged recovered copies and on the $W$ copies give the same class of transcript laws. In particular a flagged POVM pulls back to a qubit POVM via $\mathcal J^\dagger$ at each history.
+

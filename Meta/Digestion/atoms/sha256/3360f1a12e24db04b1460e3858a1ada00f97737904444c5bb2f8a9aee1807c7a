@@ -1,0 +1,14 @@
+### 16.6 Exact prior window at finite copy count
+
+For the encoded pair $V_\pm=(I\pm sX)/2$ and unpooled pair $W_\pm=(I+\kappa Z\pm sX)/2$, write $s=b\sqrt{1-\kappa^2}$ with $0<b<1$. At $N\ge2$ the unpooled binary risk is strictly smaller exactly for priors $\pi\in(0,1)$ satisfying
+
+$
+\left|\log\frac{1-\pi}{\pi}\right|<N\log\frac{1+b}{1-b}.
+$
+
+At $N=1$ the same criterion applies except at $\pi=1/2$, where both risks are $(1-s)/2$.
+
+To prove the criterion, use the real $X$ basis of each qubit. All entries of the two matrices are positive and their off-diagonals agree. For basis strings $x,y$ with signed sums $S_x,S_y$, the ratio of product entries is $v^{(S_x+S_y)/2}$ with $v=(1+s)/(1-s)$. The diagonal test reports plus at $S_x>h$, where $h=\log((1-\pi)/\pi)/\log v$. If $-N<h<N$ and $h\ne0$, the strings with sums $N,-N$ give a nonzero cross entry of the signed Helstrom operator. If $h=0$ and $N\ge2$, use sums $N,-N+2$ and assign ties to minus. The two-dimensional projection replacement used for the oscillator strictly improves each such test.
+
+Outside the open diagonal window a constant decision attains the pooled risk. The unpooled test strictly improves it exactly when the signed operator is indefinite. The determinant of $W_+-\lambda W_-$ vanishes at $(1-\kappa^2)(1-\lambda)^2=s^2(1+\lambda)^2$, giving extreme generalized eigenvalues $(1+b)/(1-b)$ and its reciprocal. Tensor products raise these extrema to their $N$-th powers, which determines the stated window including equality at the boundaries. For $N=1,\pi=1/2$, the unweighted difference is $sX$, and its sign is diagonal in the pooled test basis.
+

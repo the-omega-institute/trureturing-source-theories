@@ -1,0 +1,61 @@
+**Theorem 16.2 (Uniform simulation).** Consider
+
+$$
+W_{N,a}=\frac{I+\kappa_N Z+as_N X}{2},
+\qquad V_{N,a}=\frac{I+as_NX}{2},
+\qquad |a|\le1.
+$$
+
+Assume $0<\kappa_N<1$, $0<s_N\le\sqrt{1-\kappa_N^2}$, $\sqrt N\,s_N\to\xi\in(0,\infty)$, and $N(1-\kappa_N^2)\to\infty$. Let $\mathsf B_{N,a}$ be the law of measuring $X$ on each pooled copy $V_{N,a}$. Then
+
+$$
+\sup_{\mathcal P}\inf_{\mathcal K}\sup_{|a|\le1}
+\big\|\mathcal K\mathsf B_{N,a}-\mathsf H_{N,a}^{\mathcal P}\big\|_{\rm TV}
+\longrightarrow0.
+\tag{16.8}
+$$
+
+Here $\|\cdot\|_{\rm TV}$ is half the variation norm on probability differences and $\mathcal K$ is a Markov kernel independent of $a$. It may depend on $N$ and the policy. The assumptions include fixed $0<\kappa<1$ with (16.2) and cover varying polarization in the stated range. For a physical realization at varying polarization one can use $S_{N,j}=(I+j\kappa_N Z)/4$ and the source blocks $(I+ab_NX)/4$ of §15.4, with $b_N=s_N/\sqrt{1-\kappa_N^2}<1$ for all sufficiently large $N$. The source and reference are then faithful.
+
+Proof. Use the label $0$ as reference. At any history, the outcome law of the next qubit POVM has density $1+as_N y$ with respect to its reference law. To see this, dominate the operator measure by its scalar trace measure. Its positive matrix density $F$ gives
+
+$$
+p_0=\operatorname{Tr}(FW_{N,0}),\qquad y=\frac{\operatorname{Tr}(FX)}{2p_0}.
+$$
+
+On the support of the trace measure, $p_0>0$. Measurable score versions on the joint reference law of the history and next outcome follow by taking the Radon–Nikodym derivative of the joint signed measure with conditional kernel $\operatorname{Tr}(E(\cdot)X/2)$. The conditional density formula holds outside a reference-null set by uniqueness on a countable determining class for the outcome space. The common linear form in $a$ gives the same versions for all labels, with other laws absolutely continuous relative to the reference. A draw of the policy's independent randomization alone has score zero.
+
+The score has reference conditional mean zero and satisfies
+
+$$
+|y|\le (1-\kappa_N^2)^{-1/2},
+\qquad
+v=\mathbb E_0[y^2\mid\text{past}]\le1.
+\tag{16.9}
+$$
+
+The first bound is the operator norm of $W_{N,0}^{-1/2}(X/2)W_{N,0}^{-1/2}$. For the second, $(XW_{N,0}+W_{N,0}X)/2=X/2$. Hilbert–Schmidt Cauchy–Schwarz with $F^{1/2}W_{N,0}^{1/2}$ and $F^{1/2}XW_{N,0}^{1/2}$ bounds $(\operatorname{Tr}(FX)/2)^2$ by $p_0\operatorname{Tr}(FXW_{N,0}X)$. Integrating gives (16.9) because the POVM integrates to $I$.
+
+Extend the reference transcript by a fair sign $U_i$ at each copy, independent of the outcome at that step and the past. Define the new conditional likelihood as $1+as_N G_i$, with $G_i=y_i+\sqrt{1-v_i}\,U_i$. The controller uses its original record to choose measurements. Conditional on the augmented past, $G_i$ has reference mean zero and second moment one, with $|G_i|\le C_N=1+(1-\kappa_N^2)^{-1/2}$. If the POVM choice is randomized at a step, it can first be drawn using its original conditional kernel and included in the conditioning for (16.9). Mean zero and second moment one then also hold conditional on the augmented past before that draw. The assumptions imply $C_N/\sqrt N\to0$ and $s_NC_N\to0$, so these likelihoods define probability kernels for large $N$. Summing over the auxiliary signs recovers the policy's original law at every $a$.
+
+Under the augmented reference, $Z_N=N^{-1/2}\sum_i G_i$ converges in law to a standard normal and $J_N=N^{-1}\sum_iG_i^2\to1$ in $L^2$. For the first assertion the conditional characteristic function at $t/\sqrt N$ equals $1-t^2/(2N)$ with remainder bounded by $|t|^3 C_N/(6N^{3/2})$, using $\mathbb E_0[|G_i|^3\mid\text{past}]\le C_N$. Iteration gives a total error $O(C_N/\sqrt N)$ for fixed $t$. For the second assertion the $G_i^2-1$ are orthogonal martingale differences with conditional second moments at most $C_N^2$, so $\mathbb E_0[(J_N-1)^2]\le C_N^2/N$.
+
+The likelihood of the augmented transcript satisfies
+
+$$
+L_{N,a}=\prod_{i=1}^N(1+as_N G_i),\qquad
+\log L_{N,a}=a\sqrt N\,s_N Z_N-\frac{a^2Ns_N^2}{2}J_N+\mathcal R_{N,a},
+\qquad
+\mathbb E_0\sup_{|a|\le1}|\mathcal R_{N,a}|=O(Ns_N^3 C_N)=o(1).
+$$
+
+The remainder bound follows by summing the cubic Taylor bound and using the conditional third absolute moment estimate. Iterating conditional second moments gives $\mathbb E_0L_{N,a}^2=(1+a^2s_N^2)^N$. Therefore on any fixed finite parameter grid the likelihood vector converges in distribution under the reference to $(\exp(a\xi Z-a^2\xi^2/2))_a$ for $Z\sim\mathcal N(0,1)$, and its coordinates are uniformly integrable. These are the likelihoods of $\Gamma_a=\mathcal N(a\xi,1)$ relative to $\Gamma_0$.
+
+For such a grid, couple the reference likelihood vectors with expected $\ell^1$ distance tending to zero by the Skorokhod representation theorem and uniform integrability. Lift this coupling to the transcripts and the Gaussian observation via their reference regular conditional laws given their likelihood vectors. The conditional kernels of the lifted coupling preserve the two reference marginals. At label $a$ the two tilts of the coupling by the respective likelihoods have total variation distance $\frac12\mathbb E|L_{N,a}-\exp(a\xi Z-a^2\xi^2/2)|$. Taking the appropriate marginal bounds the error of each simulator by the same quantity. Both kernels are constructed from the reference laws and work for every label on the grid.
+
+To extend to the interval, at each augmented step the relative entropy from label $a$ to label $a'$ is bounded by its chi-squared divergence and hence by $(a-a')^2s_N^2/(1-s_N C_N)$. This follows by integrating the squared likelihood difference $(a-a')^2s_N^2G_i^2$ divided by $1+a's_NG_i$ under the conditional reference kernel. The relative-entropy chain rule and Pinsker give a total variation bound $|a-a'|\sqrt{Ns_N^2/[2(1-s_NC_N)]}$ for the augmented laws. For $\Gamma_a,\Gamma_{a'}$ the corresponding bound is $|a-a'|\xi/2$. Applying contractivity of total variation under each kernel therefore controls the error between grid points by a constant times the mesh. The convergence on each fixed grid is uniform over policies. Otherwise a sequence of violating policies would contradict the characteristic function, remainder and moment bounds and the resulting coupling along that sequence. Choosing the mesh small and then taking $N$ large proves uniform simulation between the augmented laws and $\Gamma_a$ in both directions.
+
+For $\mathsf B_{N,a}$ the same argument uses the independent $X$ outcomes as $G_i$, with $C_N=1$ and likelihood factors $1+as_NG_i$. Thus $\mathsf B_{N,a}$ and $\Gamma_a$ also simulate one another with uniformly vanishing error. Compose the pooled-to-Gaussian kernel, the Gaussian-to-augmented-transcript kernel and deletion of the auxiliary signs. This proves (16.8). It also transfers all bounded-loss decisions on each policy's transcript, with the maximum change in conditional risk bounded by the simulation error for loss in $[0,1]$.
+
+For the fixed-$\kappa$ physical binary family of §16.1, let $R_N^{\rm ad}(\pi)$ be the infimum over these policies and final decisions. Measuring $X$ separately on $W_{N,a}$ gives exactly $\mathsf B_{N,a}$, while (16.8) gives $R_N^{\rm ad}(\pi)\ge R_N^V(\pi)-o(1)$ uniformly in $\pi$. Hence $R_N^{\rm ad}(\pi)\to R_{\rm cl}(\pi)$ uniformly, and the collective limit is strictly smaller at each interior prior.
+
