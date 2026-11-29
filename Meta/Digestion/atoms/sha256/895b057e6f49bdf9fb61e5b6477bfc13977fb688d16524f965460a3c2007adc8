@@ -1,0 +1,99 @@
+**Theorem 23.2 (Uniform tangent limit along a fixed reference shape).** For the reference (23.1), let $\Omega_J(Y)=\int_0^1J^sYJ^{1-s}\,ds$ for $J>0$. On Hermitian matrices use the real trace pairing and define the conditional BKM Hessian and its recovery dual by
+
+$$
+\mathcal H_\sigma=\Omega_\sigma^{-1}-N^\dagger\Omega_{P_\varepsilon}^{-1}N,\qquad
+\Xi_{\sigma_\varepsilon}(W)=\sup_{X=X^\dagger}\left\{2\langle W,X-R_\sigma(NX)\rangle-\langle X,\mathcal H_\sigma X\rangle\right\}.
+$$
+
+Here $N^\dagger$ lifts the retained matrix by tensoring with $I_E$. For $W=\begin{pmatrix}U&V\\V^\dagger&T\end{pmatrix}$ use the same $\delta_W$ as in §23.2 and set $v_D(T)=\operatorname{Tr}[T\Omega_D(T)]-(\operatorname{Tr}DT)^2$. For a fixed nonproduct reference shape,
+
+$$
+\Xi_{\sigma_\varepsilon}(W)=v_D(T)+\frac{2|\delta_W|^2}{\gamma}
+     +O\!\left(\frac{\|W\|_\infty^2}{L}\right).
+\tag{23.8}
+$$
+
+The estimate holds for all Hermitian $W$ below a reference-shape-dependent $\varepsilon_0>0$, with one implicit constant for all $W$. In particular, for $\xi(\sigma_\varepsilon)=\sup_{W=W^\dagger,\,\|W\|_\infty\le1}\Xi_{\sigma_\varepsilon}(W)$,
+
+$$
+\lim_{\varepsilon\downarrow0}\xi(\sigma_\varepsilon)
+=\max_{W=W^\dagger,\,\|W\|_\infty\le1}
+   \left(v_D(T)+2|\delta_W|^2/\gamma\right)
+\le 1+\frac{2h}{\gamma}<3.
+\tag{23.9}
+$$
+
+At the product shape, $\Xi_{\sigma_\varepsilon}(W)\le\|W\|_\infty^2$ and the limit is $v_D(T)$ with the same order of error.
+
+Proof. Write $M=\Omega_{P_\varepsilon}$, $C_t=M-N\Omega_\sigma N^\dagger$, $r=R_\sigma^\dagger W$, $b=N\Omega_\sigma W$ and $d=b-Mr$. The Hessian is positive semidefinite by the expansion of data processing at $\sigma_\varepsilon$. The pairing may use all Hermitian directions since $\mathcal H_\sigma\sigma=0$ and $R_\sigma(N\sigma)=\sigma$, so subtracting $(\operatorname{Tr}X)\sigma$ has no effect. Also $C_t I=0$ and $\operatorname{Tr}d=0$. When $C_t v=d$, substitution gives $\mathcal H_\sigma\Omega_\sigma(W+N^\dagger v)=W-N^\dagger r$. Completing the square and using $b-(M-C_t)r=d+C_t r$ yields
+
+$$
+\Xi_{\sigma_\varepsilon}(W)=\langle W,\Omega_\sigma W\rangle-\langle r,Mr\rangle+\langle d,v\rangle .
+\tag{23.10}
+$$
+
+Use the analytic reference diagonalizer from §23.2 and write $N_0=B_ED^{-1}$. Conjugation by $\operatorname{diag}(-I,I)$ exchanges $H_t$ and $H_{-t}$, so the graph is odd and the diagonal spectral blocks of $H_t$ are $t^2F_t,D_t$ with $F_t=F+O(t^2)$ and $D_t=D+O(t^2)$. The diagonalizer has diagonal blocks $I+O(t^2)$ and off-diagonal blocks $tN_0+O(t^3),-tN_0^\dagger+O(t^3)$. The diagonal sectors of $\Omega_{H_t}$ act by $t^2\Omega_{F_t}$ and $\Omega_{D_t}$. If $\mathscr L_A,\mathscr R_A$ denote left and right multiplication by $A$, the upper mixed sector acts by
+
+$$
+\begin{aligned}
+\Lambda_t(Y)
+&=(LI+\mathscr R_{\log D_t}-\mathscr L_{\log F_t})^{-1}
+       (\mathscr R_{D_t}-t^2\mathscr L_{F_t})(Y)\\
+&=\frac{YD}{L}+\frac{(\log F)YD-YD\log D}{L^2}
+  +O(\|Y\|_2/L^3).
+\end{aligned}
+\tag{23.11}
+$$
+
+The first line follows from the scalar logarithmic mean in eigenbases of the two blocks. The logs are uniformly bounded and have $O(t^2)$ errors by analytic matrix functional calculus on the fixed positive spectral intervals. Expanding the inverse in $1/L$ gives the second line, absorbing $O(t^2\|Y\|_2/L)$.
+
+Write $e=E_{00}$ and $X_z=\begin{pmatrix}0&z\\\bar z&0\end{pmatrix}$ on $B$. After lifting and rotating, their $(00,01,11)$ blocks are
+
+$$
+\begin{aligned}
+e &: (I+O(t^2),\ tN_0+O(t^3),\ t^2N_0^\dagger N_0+O(t^4)),\\
+X_z &: (-tJ_z+O(t^3|z|),\ zI+O(t^2|z|),\ tJ_z+O(t^3|z|)),
+\qquad J_z=zN_0^\dagger+\bar z N_0 .
+\end{aligned}
+$$
+
+Remove the common normalization of the logarithmic means by multiplying all pairings by $1+t^2$. The retained $e,e$ contribution is $t^2$, the joint small-block contribution $t^2\operatorname{Tr}F+O(t^4)$, and the joint mixed contribution $2t^2 k/L+O(t^2/L^2)$ since $\operatorname{Tr}(N_0^\dagger N_0 D)=k$. The joint large-block contribution is $O(t^4)$. For the $e,X_z$ entry the potential term of order $t/L$ is $-2t\operatorname{Re}(z\operatorname{Tr}B_E^\dagger)/L=0$, and both rotated diagonal sectors are $O(t^3|z|)$. For $X_z,X_w$ the retained multiplier is $(1-t^2)/L$, while the mixed-sector trace of $\Lambda_t(I)$ is $1/L-\gamma/L^2+O(L^{-3})$. The two rotated diagonal sectors together are $O(t^2|zw|)$. Thus
+
+$$
+\begin{aligned}
+(1+t^2)\langle e,C_t e\rangle
+   &=t^2[k-2k/L+O(L^{-2}+t^2)],\\
+(1+t^2)\langle e,C_t X_z\rangle
+   &=O((t/L^2+t^3)|z|),\\
+(1+t^2)\langle X_z,C_t X_w\rangle
+   &=2\gamma L^{-2}\operatorname{Re}(\bar z w)
+       +O((L^{-3}+t^2)|zw|).
+\end{aligned}
+\tag{23.12}
+$$
+
+By (23.7), $r=N(G_t^\dagger W G_t)$ has $r_{11}=\operatorname{Tr}DT+O(t\|W\|_\infty)$ and
+$r_{01}=\operatorname{Tr}(\sqrt D\sqrt F\,V)+\operatorname{Tr}(\sqrt D B_E D^{-1/2}T)+O(t\|W\|_\infty)$, with $\|r\|_\infty=O(\|W\|_\infty)$. For $b=N\Omega_\sigma W$, rotation changes the blocks of $W$ by $O(t\|W\|_\infty)$. In the two pairings with $e,X_z$ the leading mixed contributions after removing normalization are $2t\operatorname{Re}\operatorname{Tr}(B_E^\dagger V)/L$ and $2\operatorname{Re}(\bar z\operatorname{Tr}(DV))/L$ by (23.11). The rotated diagonal contributions are $O(t^2\|W\|_\infty)$ and $O(t|z|\|W\|_\infty)$ respectively. Subtracting the retained mean of $r$ gives
+
+$$
+(1+t^2)\langle e,d\rangle=O((t/L+t^2)\|W\|_\infty),\qquad
+(1+t^2)\langle X_z,d\rangle
+=\frac{2}{L}\operatorname{Re}(\bar z\,\delta_W)
+  +O((L^{-2}+t)|z|\|W\|_\infty).
+\tag{23.13}
+$$
+
+The first two terms of (23.10) equal $v_D(T)+O(\|W\|_\infty^2/L)$. Indeed the joint large sector gives $\operatorname{Tr}[T\Omega_D(T)]$ up to $O(t\|W\|_\infty^2)$, with other sectors bounded by $O((L^{-1}+t^2)\|W\|_\infty^2)$. The retained large entry gives $(\operatorname{Tr}DT)^2$ up to the same total order by (23.7) and the retained multipliers.
+
+Modulo the identity use the basis $e,X_{1/\sqrt 2},X_{i/\sqrt 2}$ and let $\widehat C,\widehat d$ be the matrix and covector of the pairings. With $S=\operatorname{diag}(t,L^{-1},L^{-1})$, (23.12)–(23.13) give
+
+$$
+S^{-1}\widehat C S^{-1}=\operatorname{diag}(k,\gamma,\gamma)+O(L^{-1}),\qquad
+S^{-1}\widehat d=(0,\sqrt 2\operatorname{Re}\delta_W,\sqrt 2\operatorname{Im}\delta_W)^{\mathsf T}
++O(\|W\|_\infty/L).
+$$
+
+For $k>0$ the scaled matrix has an inverse with $O(L^{-1})$ error from the inverse of the displayed limit, by the inverse identity and its fixed spectral floor. For $k=0$ the reference is exactly block diagonal, $C_t e=0$, and $\langle e,d\rangle=0$ since $b_{00}=(P_\varepsilon)_{00}\operatorname{Tr}(AU)$ and $r_{00}=\operatorname{Tr}(AU)$. Delete this null coordinate and invert the two coherence coordinates. Thus $C_t v=d$ is solvable in both nonproduct cases, and $\langle d,v\rangle=2|\delta_W|^2/\gamma+O(\|W\|_\infty^2/L)$. The contraction bounds $v_D(T)\le1$, $|\delta_W|^2\le h$ proved in §23.2, together with uniformity and compactness, give (23.9). For a product reference the tensor factors give $C_t=d=0$ exactly. Equation (23.10) then gives the same variance limit from its first two terms, and $\langle W,\Omega_\sigma W\rangle\le\operatorname{Tr}(\sigma W^2)$ gives the pointwise product bound.
+
+The dual $\Xi$ uses the Hessian quadratic form. The squared score $S_\varepsilon$ in Theorem 23.1 uses the full forward entropy defect. At a fixed reference the infinitesimal comparison with the physical squared score uses the factor $2$ from the entropy expansion in Theorem 4.1. The finite-pair bound (23.6) follows from the actual block trace and residual expansions.
+

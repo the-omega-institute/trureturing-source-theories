@@ -2796,3 +2796,274 @@ For each fixed $\varepsilon$ the support gap in (22.6) is $1-3/4=1/4$. The obstr
 The proofs are repo-derived from §§4–5 of “Fixed-degree obstruction and interior approximation for the physical Petz pencil” (29 November 2026), in physical-pencil-tail.txt, and the last paragraph of its companion physical-checks.txt. The spectral representation is (21.3). The compact moment argument above gives a direct proof of the slope.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Fixed coherent near-pure qubit shapes and finite-loss recovery
+
+On the base of §22 (source commit `81a95fb0ae42a3d4e3ff887450839b404780f770`), this section extends the boundary analysis to fixed coherent block shapes in arbitrary finite environment dimension. The finite-loss result uses the actual normalized states and their partial traces. The tangent limit refines the bound of Note 2.2 along the same reference path.
+
+### 23.1 Reference and source shapes
+
+Use block order $B\otimes E$, with retained qubit $B$, finite nonzero environment $E$, and $N=\operatorname{Tr}_E$. The matrices $B_E,B_E'$ act on $E$. Fix density matrices $A,D>0$ on $E$ and a complex matrix $B_E$ with $\operatorname{Tr}B_E=0$ and $F=A-B_ED^{-1}B_E^\dagger>0$. For $0<\varepsilon<1$ put $t=\sqrt{\varepsilon}$ and $L=\log(1/\varepsilon)$. The norm $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The joint reference and its marginal are
+
+$$
+H_t=\begin{pmatrix}t^2 A&tB_E\\tB_E^\dagger&D\end{pmatrix},
+\qquad
+\sigma_\varepsilon=\frac{H_t}{1+t^2},\qquad
+P_\varepsilon=N\sigma_\varepsilon=\frac{\operatorname{diag}(t^2,1)}{1+t^2}.
+\tag{23.1}
+$$
+
+Set $k=\operatorname{Tr}(B_ED^{-1}B_E^\dagger)$, $\gamma=\operatorname{Tr}[D(\log D-\log F)]$ and $h=2(1-\operatorname{Tr}\sqrt D\sqrt F)$. The product shape is $B_E=0,\ A=D$.
+
+### 23.2 Finite-loss extension
+
+**Theorem 23.1 (Finite loss at fixed near-pure shapes).** Fix $A'=A'^\dagger$, $B_E'$ and $Z=Z^\dagger$ on $E$ with $\operatorname{Tr}Z=0$ and $F'=A'-B_E'D^{-1}B_E'^\dagger>0$. Put $a=\operatorname{Tr}A'$, $c=\operatorname{Tr}(B_E'-B_E)$ and $f'=a-|c|^2>0$. For all sufficiently small $\varepsilon>0$, the source and its actual marginal are faithful and given by
+
+$$
+\rho_\varepsilon=\frac{1}{1+a t^2}
+ \begin{pmatrix}t^2 A'&tB_E'\\tB_E'^\dagger&D+t Z\end{pmatrix},
+\qquad
+Q_\varepsilon=N\rho_\varepsilon=\frac{1}{1+a t^2}
+ \begin{pmatrix}a t^2&t c\\ t\bar c&1\end{pmatrix}.
+\tag{23.2}
+$$
+
+Write $R_\sigma$ for the ordinary Petz map of $N$ at $\sigma=\sigma_\varepsilon$, $\Delta_\varepsilon=D(\rho_\varepsilon\Vert\sigma_\varepsilon)-D(Q_\varepsilon\Vert P_\varepsilon)$, and $S_\varepsilon=\|\rho_\varepsilon-R_\sigma(Q_\varepsilon)\|_1^2/\Delta_\varepsilon$ when $\Delta_\varepsilon>0$. Then
+
+$$
+\Delta_\varepsilon=\varepsilon L\,\eta+O(\varepsilon),\qquad
+\eta=\|(B_E'-B_E)D^{-1/2}\|_2^2-|c|^2
+    =\|(B_E'-B_E)D^{-1/2}-c\sqrt D\|_2^2 .
+\tag{23.3}
+$$
+
+The logarithmic term cancels exactly when $B_E'-B_E=cD$. In that case $\Delta_\varepsilon=\varepsilon g+o(\varepsilon)$ with
+
+$$
+g=\tfrac12\operatorname{Tr}[Z\,\mathcal L_D(Z)]
+  +D_{\rm gen}(F'\Vert F)-D_{\rm gen}(f'\Vert 1)+|c|^2\gamma,
+\qquad
+D_{\rm gen}(X\Vert Y)=\operatorname{Tr}[X(\log X-\log Y)-X+Y],
+\tag{23.4}
+$$
+
+where $\mathcal L_D=D\log_D$ with the scalar divergence evaluated as a $1\times1$ case. With or without cancellation the actual Petz residual satisfies
+
+$$
+\begin{aligned}
+\rho_\varepsilon-R_\sigma(Q_\varepsilon)&=t\,\mathcal R_1+O(t^2),\\
+\mathcal R_1&=\begin{pmatrix}0&J\\ J^\dagger&Z-cD^{-1/2}B_E^\dagger\sqrt D-\bar c\sqrt D B_ED^{-1/2}\end{pmatrix},
+\qquad J=B_E'-B_E-c\sqrt F\sqrt D .
+\end{aligned}
+\tag{23.5}
+$$
+
+On the cancellation locus $J=c(D-\sqrt F\sqrt D)$. If $\eta>0$ then $S_\varepsilon=O(L^{-1})\to0$. For a nonproduct reference, $\gamma>h>0$. If $\eta=0$ and $g>0$ then
+
+$$
+\lim_{\varepsilon\downarrow0}S_\varepsilon=\frac{\|\mathcal R_1\|_1^2}{g}
+\le 2+\frac{4h}{\gamma}<6.
+\tag{23.6}
+$$
+
+If $\eta=g=0$ at a nonproduct reference, then $Z=0,\ c=0,\ B_E'=B_E$. For $k>0$ one has $A'=A$. For $k=0$ one has $B_E=B_E'=0$ and $A'=aA$ for arbitrary $a>0$. Both cases give exactly zero defect and zero residual. Thus for each fixed nonproduct pair of shapes there is a shape-dependent $\varepsilon_0>0$ such that $S_\varepsilon<6$ whenever $0<\varepsilon<\varepsilon_0$ and $\Delta_\varepsilon>0$. At the product reference the bound is $S_\varepsilon\le2$ whenever the score is defined.
+
+Proof. The reference Schur complement is $t^2F$. The source has positive large block $D+tZ$ for small $t$, and its Schur complement divided by $t^2$ tends to $F'$. Also $|c|^2\le\|B_E'D^{-1/2}\|_2^2<a$ by Hilbert–Schmidt Cauchy–Schwarz and $\operatorname{Tr}D=1$. The normalizers and the entries of the marginals follow by taking the respective traces. In the estimates below all matrix data are fixed. In finite dimension the stated matrix remainders hold in any fixed norm.
+
+For the analytic block reduction consider an unnormalized matrix with blocks $t^2 H,tC,tC^\dagger,D+tJ_0$ as in (23.1) or (23.2). At $t=0$ the zero cluster and the positive $D$ cluster have a fixed gap. The spectral projection $\Pi(t)$ onto the latter is real analytic by integrating $(zI-H(t))^{-1}$ on a fixed contour enclosing that cluster, where $H(t)$ denotes the full block matrix. Its range is the graph of $X_t=\Pi(t)_{01}\Pi(t)_{11}^{-1}$ since the projected lower-coordinate columns span that range. Invariance gives $t^2 H X_t+tC=X_t(D+tJ_0+tC^\dagger X_t)$, so $X_t=tCD^{-1}+O(t^2)$. The two column blocks of a unitary diagonalizer are
+
+$$
+\binom{I}{-X_t^\dagger}(I+X_tX_t^\dagger)^{-1/2},
+\qquad
+\binom{X_t}{I}(I+X_t^\dagger X_t)^{-1/2}.
+$$
+
+Its diagonal blocks are $I+O(t^2)$. The small block after rotation is $t^2H-tCX_t^\dagger-tX_tC^\dagger+X_tDX_t^\dagger+O(t^3)=t^2(H-CD^{-1}C^\dagger)+O(t^3)$. The large block is $D+tJ_0+O(t^2)$ because every graph correction contains at least two powers of $t$. After normalization the diagonal forms of $\sigma_\varepsilon,\rho_\varepsilon$ are $\operatorname{diag}(t^2F_s,D_s),\operatorname{diag}(t^2F_r,D_r)$, respectively, with $F_s=F+O(t)$, $F_r=F'+O(t)$, $D_s=D+O(t^2)$ and $D_r=D+tZ+O(t^2)$.
+
+If $U_s,U_r$ denote the two diagonalizers and $V_t=U_s^\dagger U_r$, then $(V_t)_{01}=tK+O(t^2)$ for $K=(B_E'-B_E)D^{-1}$, and $(V_t)_{11}=I+t^2 M_2+O(t^3)$. The $11$ block of $V_t^\dagger V_t=I$ gives $M_2+M_2^\dagger=-K^\dagger K$. In the reference basis the source diagonal blocks are
+
+$$
+F^{(s)}=t^2(F_r+KDK^\dagger)+O(t^3),\qquad
+D^{(s)}=D_r+t^2(M_2D+DM_2^\dagger)+O(t^3).
+$$
+
+The rotation of the large block feeds $t^2KDK^\dagger$ into the small block, while the rotated small block contributes only $O(t^4)$ in the large block. Using $D$ in the order-$t^2$ rotation terms costs $O(t^3)$. In this basis the reference logarithm is $\operatorname{diag}(-LI+\log F_s,\log D_s)$. The unbounded term therefore contributes $t^2L\operatorname{Tr}(KDK^\dagger)$ to the relative entropy with error $O(t^3L)=o(t^2)$. The bounded small-block rotation contributes $-t^2\operatorname{Tr}(KDK^\dagger\log F)+o(t^2)$. The large-block rotation contributes
+
+$$
+\operatorname{Tr}[(D_r-D^{(s)})\log D_s]
+=t^2\operatorname{Tr}(D\log D\, K^\dagger K)+o(t^2)
+$$
+
+by cyclicity and the relation for $M_2+M_2^\dagger$. These are the rotation terms, since the source's own entropy uses its own diagonal blocks.
+
+The unrotated large-block term is $D_{\rm gen}(D_r\Vert D_s)+\operatorname{Tr}(D_r-D_s)$. Trace one of both normalized forms gives the exact identity $\operatorname{Tr}(D_r-D_s)=t^2\operatorname{Tr}(F_s-F_r)$, which combines with the unrotated small-block term to give $t^2 D_{\rm gen}(F_r\Vert F_s)$. The divergence $D_{\rm gen}(X\Vert Y)$ is the Taylor remainder of $\operatorname{Tr}X\log X$ after the linear term at $Y$. Its Hessian at $D$ in direction $Z$ is $\operatorname{Tr}[Z\,\mathcal L_D(Z)]$, with
+
+$$
+\mathcal L_D(Z)=\int_0^\infty(D+sI)^{-1}Z(D+sI)^{-1}\,ds.
+$$
+
+The fixed positive spectral floor near $D$ justifies differentiation by the integrable resolvent bound and makes the Hessian continuous. Hence $D_{\rm gen}(D_r\Vert D_s)=t^2\operatorname{Tr}[Z\,\mathcal L_D(Z)]/2+o(t^2)$. Altogether the joint expansion is
+
+$$
+\begin{aligned}
+D(\rho_\varepsilon\Vert\sigma_\varepsilon)
+={}&t^2L\operatorname{Tr}(KDK^\dagger)
++t^2\big\{\tfrac12\operatorname{Tr}[Z\,\mathcal L_D(Z)]
+ +D_{\rm gen}(F'\Vert F)\\
+&\hspace{5.2em}+\operatorname{Tr}(D\log D\,K^\dagger K)
+ -\operatorname{Tr}(KDK^\dagger\log F)\big\}+o(t^2).
+\end{aligned}
+$$
+
+Applying the same calculation to the true normalized marginals gives the scalar blocks $D=1$, $F=1$, $F'=f'$, zero drift and $K=c$. Both bounded rotation terms vanish. Thus $D(Q_\varepsilon\Vert P_\varepsilon)=t^2|c|^2L+t^2D_{\rm gen}(f'\Vert 1)+o(t^2)$. Expanding the square in (23.3) uses $\operatorname{Tr}(B_E'-B_E)=c$ and $\operatorname{Tr}D=1$. At cancellation $K=cI$, so the two bounded joint rotation terms combine to $|c|^2\gamma$ in (23.4).
+
+For the square root let $G_t=\sqrt{\sigma_\varepsilon}(P_\varepsilon^{-1/2}\otimes I_E)=\sqrt{H_t}\operatorname{diag}(t^{-1}I_E,I_E)$, where normalization cancels exactly. In the reference spectral basis the root has small block $t\sqrt F+O(t^2)$ and large block $\sqrt D+O(t^2)$ before restoring the original coordinates. Rotating back gives
+
+$$
+G_t=\begin{pmatrix}
+\sqrt F+O(t)&t B_ED^{-1/2}+O(t^2)\\
+D^{-1/2} B_E^\dagger+O(t)&\sqrt D+O(t^2)
+\end{pmatrix}.
+\tag{23.7}
+$$
+
+In particular the upper-right block before column scaling has leading term $t B_ED^{-1}\sqrt D$. Multiplying $G_t(Q_\varepsilon\otimes I_E)G_t^\dagger$ by blocks, the order-$t$ upper-right terms are $tB_E+tc\sqrt F\sqrt D$. The order-$t$ lower-right terms are $tcD^{-1/2}B_E^\dagger\sqrt D+t\bar c\sqrt D B_ED^{-1/2}$. The upper-left block is $O(t^2)$ and the lower-right constant is $D$. Subtraction gives (23.5), including at $\eta>0$.
+
+On cancellation put $x=f'$. The trace-zero condition on $B_E$ gives $\operatorname{Tr}F'=x-k$ and $\operatorname{Tr}F=1-k$, so $x>k$. The middle difference in (23.4) splits as
+
+$$
+\begin{aligned}
+D_{\rm gen}(F'\Vert F)-D_{\rm gen}(x\Vert 1)
+={}&(x-k)D\big(F'/(x-k)\,\Vert\,F/(1-k)\big)\\
+ &+(x-k)\log((x-k)/(1-k))-x\log x .
+\end{aligned}
+$$
+
+The normalized divergence is nonnegative and is zero exactly at equal normalized blocks by strict convexity of the trace entropy, whose Hessian above is positive definite. For $k=0$ the scalar difference is identically zero. For $k>0$ its derivative $\log((x-k)/((1-k)x))$ has the sign of $x-1$, so its unique minimum is zero at $x=1$.
+
+For positivity of the shape gap, use eigenvalues $d_i,f_j$ of $D,F$ and their eigenbases $u_i,v_j$. The weights $d_i|\langle u_i,v_j\rangle|^2$ sum to one, and the weighted means of $\sqrt{f_j/d_i}$ and $-\log(f_j/d_i)$ are $\alpha=\operatorname{Tr}\sqrt D\sqrt F$ and $\gamma$. Jensen gives $\gamma\ge-2\log\alpha$. Cauchy–Schwarz gives $\alpha\le\sqrt{1-k}\le1$, with equality at $1$ exactly at the product shape. Thus $\gamma>h>0$ on the nonproduct branch. Now $g=0$ there forces $Z=0$ by the positive Hessian and $c=0$ by $\gamma>0$. Equality in the middle difference gives $F'=F$ at $k>0$, or $F'=aF$ at $k=0$. In the latter case each retained block has the same conditional environment density in source and reference. The source changes the retained weights to $(at^2,1)/(1+at^2)$. The ordinary Petz map reweights the reference blocks by those weights, and joint and retained relative entropies both equal the divergence of the two weight distributions.
+
+To bound the positive-loss score, write a Hermitian contraction as $W=\begin{pmatrix}U&V\\V^\dagger&T\end{pmatrix}$ and put
+
+$$
+\delta_W=\operatorname{Tr}[(D-\sqrt D\sqrt F)V]-\operatorname{Tr}[\sqrt D B_ED^{-1/2}T].
+$$
+
+By cyclicity this is the trace of the product of the row $(\sqrt D-\sqrt F,-B_ED^{-1/2})$ with the column $\binom{V}{T}\sqrt D$. Their squared Hilbert–Schmidt norms are respectively $h$, using $\operatorname{Tr}F=1-k$, and $\operatorname{Tr}D(V^\dagger V+T^2)\le1$, by $W^2\le I$. Hence $|\delta_W|^2\le h$. On cancellation (23.5) gives $\operatorname{Tr}(W\mathcal R_1)=\operatorname{Tr}(TZ)+2\operatorname{Re}(\bar c\,\delta_W)$. The bound $|\operatorname{Tr}(TZ)|^2\le\operatorname{Tr}[Z\,\mathcal L_D(Z)]$ follows from the BKM Cauchy–Schwarz inequality applied to $T-\operatorname{Tr}(DT)I$ and $Z$. In detail, the inverse of $\mathcal L_D$ is the logarithmic mean map $\Omega_D(Y)=\int_0^1D^sYD^{1-s}\,ds$ by their eigenbasis multipliers. The squared norm of the centered $T$ in $\Omega_D$ is at most $\operatorname{Tr}(DT^2)-(\operatorname{Tr}DT)^2\le1$ by the arithmetic-mean bound on the logarithmic mean. Centering leaves the pairing with $Z$ unchanged. With $g_Z=\operatorname{Tr}[Z\,\mathcal L_D(Z)]/2$ and $g_c=|c|^2\gamma$, trace norm duality and scalar Cauchy–Schwarz now give
+
+$$
+\|\mathcal R_1\|_1\le \sqrt{2g_Z}+\sqrt{(4h/\gamma)g_c}
+\le\sqrt{(2+4h/\gamma)\,g}.
+$$
+
+For $\eta>0$, (23.3) and (23.5) give the vanishing score. For $\eta=0$ and $g>0$, (23.4) and (23.5) give the limit (23.6). In both cases positivity and the finite-$\varepsilon$ strict bound follow for sufficiently small $\varepsilon$. At the product shape $\sigma_\varepsilon=P_\varepsilon\otimes D$, the Petz output is $Q_\varepsilon\otimes D$ and the defect is exactly $D(\rho_\varepsilon\Vert Q_\varepsilon\otimes D)$ by the tensor-product logarithm. Measuring the positive spectral part of the difference reduces this relative entropy by data processing to binary relative entropy. Its second derivative in the first probability $p$ is $1/[p(1-p)]\ge4$, while the difference of the measured probabilities is half the full trace norm. This gives the bound $2$. On cancellation at the product shape, (23.4) gives $g=0$ exactly when $Z=0$ and $F'=f'D$, in which case $\rho_\varepsilon=Q_\varepsilon\otimes D$ and recovery is exact.
+
+
+### 23.3 Tangent dual limit
+
+**Theorem 23.2 (Uniform tangent limit along a fixed reference shape).** For the reference (23.1), let $\Omega_J(Y)=\int_0^1J^sYJ^{1-s}\,ds$ for $J>0$. On Hermitian matrices use the real trace pairing and define the conditional BKM Hessian and its recovery dual by
+
+$$
+\mathcal H_\sigma=\Omega_\sigma^{-1}-N^\dagger\Omega_{P_\varepsilon}^{-1}N,\qquad
+\Xi_{\sigma_\varepsilon}(W)=\sup_{X=X^\dagger}\left\{2\langle W,X-R_\sigma(NX)\rangle-\langle X,\mathcal H_\sigma X\rangle\right\}.
+$$
+
+Here $N^\dagger$ lifts the retained matrix by tensoring with $I_E$. For $W=\begin{pmatrix}U&V\\V^\dagger&T\end{pmatrix}$ use the same $\delta_W$ as in §23.2 and set $v_D(T)=\operatorname{Tr}[T\Omega_D(T)]-(\operatorname{Tr}DT)^2$. For a fixed nonproduct reference shape,
+
+$$
+\Xi_{\sigma_\varepsilon}(W)=v_D(T)+\frac{2|\delta_W|^2}{\gamma}
+     +O\!\left(\frac{\|W\|_\infty^2}{L}\right).
+\tag{23.8}
+$$
+
+The estimate holds for all Hermitian $W$ below a reference-shape-dependent $\varepsilon_0>0$, with one implicit constant for all $W$. In particular, for $\xi(\sigma_\varepsilon)=\sup_{W=W^\dagger,\,\|W\|_\infty\le1}\Xi_{\sigma_\varepsilon}(W)$,
+
+$$
+\lim_{\varepsilon\downarrow0}\xi(\sigma_\varepsilon)
+=\max_{W=W^\dagger,\,\|W\|_\infty\le1}
+   \left(v_D(T)+2|\delta_W|^2/\gamma\right)
+\le 1+\frac{2h}{\gamma}<3.
+\tag{23.9}
+$$
+
+At the product shape, $\Xi_{\sigma_\varepsilon}(W)\le\|W\|_\infty^2$ and the limit is $v_D(T)$ with the same order of error.
+
+Proof. Write $M=\Omega_{P_\varepsilon}$, $C_t=M-N\Omega_\sigma N^\dagger$, $r=R_\sigma^\dagger W$, $b=N\Omega_\sigma W$ and $d=b-Mr$. The Hessian is positive semidefinite by the expansion of data processing at $\sigma_\varepsilon$. The pairing may use all Hermitian directions since $\mathcal H_\sigma\sigma=0$ and $R_\sigma(N\sigma)=\sigma$, so subtracting $(\operatorname{Tr}X)\sigma$ has no effect. Also $C_t I=0$ and $\operatorname{Tr}d=0$. When $C_t v=d$, substitution gives $\mathcal H_\sigma\Omega_\sigma(W+N^\dagger v)=W-N^\dagger r$. Completing the square and using $b-(M-C_t)r=d+C_t r$ yields
+
+$$
+\Xi_{\sigma_\varepsilon}(W)=\langle W,\Omega_\sigma W\rangle-\langle r,Mr\rangle+\langle d,v\rangle .
+\tag{23.10}
+$$
+
+Use the analytic reference diagonalizer from §23.2 and write $N_0=B_ED^{-1}$. Conjugation by $\operatorname{diag}(-I,I)$ exchanges $H_t$ and $H_{-t}$, so the graph is odd and the diagonal spectral blocks of $H_t$ are $t^2F_t,D_t$ with $F_t=F+O(t^2)$ and $D_t=D+O(t^2)$. The diagonalizer has diagonal blocks $I+O(t^2)$ and off-diagonal blocks $tN_0+O(t^3),-tN_0^\dagger+O(t^3)$. The diagonal sectors of $\Omega_{H_t}$ act by $t^2\Omega_{F_t}$ and $\Omega_{D_t}$. If $\mathscr L_A,\mathscr R_A$ denote left and right multiplication by $A$, the upper mixed sector acts by
+
+$$
+\begin{aligned}
+\Lambda_t(Y)
+&=(LI+\mathscr R_{\log D_t}-\mathscr L_{\log F_t})^{-1}
+       (\mathscr R_{D_t}-t^2\mathscr L_{F_t})(Y)\\
+&=\frac{YD}{L}+\frac{(\log F)YD-YD\log D}{L^2}
+  +O(\|Y\|_2/L^3).
+\end{aligned}
+\tag{23.11}
+$$
+
+The first line follows from the scalar logarithmic mean in eigenbases of the two blocks. The logs are uniformly bounded and have $O(t^2)$ errors by analytic matrix functional calculus on the fixed positive spectral intervals. Expanding the inverse in $1/L$ gives the second line, absorbing $O(t^2\|Y\|_2/L)$.
+
+Write $e=E_{00}$ and $X_z=\begin{pmatrix}0&z\\\bar z&0\end{pmatrix}$ on $B$. After lifting and rotating, their $(00,01,11)$ blocks are
+
+$$
+\begin{aligned}
+e &: (I+O(t^2),\ tN_0+O(t^3),\ t^2N_0^\dagger N_0+O(t^4)),\\
+X_z &: (-tJ_z+O(t^3|z|),\ zI+O(t^2|z|),\ tJ_z+O(t^3|z|)),
+\qquad J_z=zN_0^\dagger+\bar z N_0 .
+\end{aligned}
+$$
+
+Remove the common normalization of the logarithmic means by multiplying all pairings by $1+t^2$. The retained $e,e$ contribution is $t^2$, the joint small-block contribution $t^2\operatorname{Tr}F+O(t^4)$, and the joint mixed contribution $2t^2 k/L+O(t^2/L^2)$ since $\operatorname{Tr}(N_0^\dagger N_0 D)=k$. The joint large-block contribution is $O(t^4)$. For the $e,X_z$ entry the potential term of order $t/L$ is $-2t\operatorname{Re}(z\operatorname{Tr}B_E^\dagger)/L=0$, and both rotated diagonal sectors are $O(t^3|z|)$. For $X_z,X_w$ the retained multiplier is $(1-t^2)/L$, while the mixed-sector trace of $\Lambda_t(I)$ is $1/L-\gamma/L^2+O(L^{-3})$. The two rotated diagonal sectors together are $O(t^2|zw|)$. Thus
+
+$$
+\begin{aligned}
+(1+t^2)\langle e,C_t e\rangle
+   &=t^2[k-2k/L+O(L^{-2}+t^2)],\\
+(1+t^2)\langle e,C_t X_z\rangle
+   &=O((t/L^2+t^3)|z|),\\
+(1+t^2)\langle X_z,C_t X_w\rangle
+   &=2\gamma L^{-2}\operatorname{Re}(\bar z w)
+       +O((L^{-3}+t^2)|zw|).
+\end{aligned}
+\tag{23.12}
+$$
+
+By (23.7), $r=N(G_t^\dagger W G_t)$ has $r_{11}=\operatorname{Tr}DT+O(t\|W\|_\infty)$ and
+$r_{01}=\operatorname{Tr}(\sqrt D\sqrt F\,V)+\operatorname{Tr}(\sqrt D B_E D^{-1/2}T)+O(t\|W\|_\infty)$, with $\|r\|_\infty=O(\|W\|_\infty)$. For $b=N\Omega_\sigma W$, rotation changes the blocks of $W$ by $O(t\|W\|_\infty)$. In the two pairings with $e,X_z$ the leading mixed contributions after removing normalization are $2t\operatorname{Re}\operatorname{Tr}(B_E^\dagger V)/L$ and $2\operatorname{Re}(\bar z\operatorname{Tr}(DV))/L$ by (23.11). The rotated diagonal contributions are $O(t^2\|W\|_\infty)$ and $O(t|z|\|W\|_\infty)$ respectively. Subtracting the retained mean of $r$ gives
+
+$$
+(1+t^2)\langle e,d\rangle=O((t/L+t^2)\|W\|_\infty),\qquad
+(1+t^2)\langle X_z,d\rangle
+=\frac{2}{L}\operatorname{Re}(\bar z\,\delta_W)
+  +O((L^{-2}+t)|z|\|W\|_\infty).
+\tag{23.13}
+$$
+
+The first two terms of (23.10) equal $v_D(T)+O(\|W\|_\infty^2/L)$. Indeed the joint large sector gives $\operatorname{Tr}[T\Omega_D(T)]$ up to $O(t\|W\|_\infty^2)$, with other sectors bounded by $O((L^{-1}+t^2)\|W\|_\infty^2)$. The retained large entry gives $(\operatorname{Tr}DT)^2$ up to the same total order by (23.7) and the retained multipliers.
+
+Modulo the identity use the basis $e,X_{1/\sqrt 2},X_{i/\sqrt 2}$ and let $\widehat C,\widehat d$ be the matrix and covector of the pairings. With $S=\operatorname{diag}(t,L^{-1},L^{-1})$, (23.12)–(23.13) give
+
+$$
+S^{-1}\widehat C S^{-1}=\operatorname{diag}(k,\gamma,\gamma)+O(L^{-1}),\qquad
+S^{-1}\widehat d=(0,\sqrt 2\operatorname{Re}\delta_W,\sqrt 2\operatorname{Im}\delta_W)^{\mathsf T}
++O(\|W\|_\infty/L).
+$$
+
+For $k>0$ the scaled matrix has an inverse with $O(L^{-1})$ error from the inverse of the displayed limit, by the inverse identity and its fixed spectral floor. For $k=0$ the reference is exactly block diagonal, $C_t e=0$, and $\langle e,d\rangle=0$ since $b_{00}=(P_\varepsilon)_{00}\operatorname{Tr}(AU)$ and $r_{00}=\operatorname{Tr}(AU)$. Delete this null coordinate and invert the two coherence coordinates. Thus $C_t v=d$ is solvable in both nonproduct cases, and $\langle d,v\rangle=2|\delta_W|^2/\gamma+O(\|W\|_\infty^2/L)$. The contraction bounds $v_D(T)\le1$, $|\delta_W|^2\le h$ proved in §23.2, together with uniformity and compactness, give (23.9). For a product reference the tensor factors give $C_t=d=0$ exactly. Equation (23.10) then gives the same variance limit from its first two terms, and $\langle W,\Omega_\sigma W\rangle\le\operatorname{Tr}(\sigma W^2)$ gives the pointwise product bound.
+
+The dual $\Xi$ uses the Hessian quadratic form. The squared score $S_\varepsilon$ in Theorem 23.1 uses the full forward entropy defect. At a fixed reference the infinitesimal comparison with the physical squared score uses the factor $2$ from the entropy expansion in Theorem 4.1. The finite-pair bound (23.6) follows from the actual block trace and residual expansions.
+
+### 23.4 Sources and range
+
+The explicit tangent limit was proposed in the Chrono ChatGPT Pro broker observation `worth.result.json` (29 November 2026). An independent Codex audit checked the trace-zero cancellation, the order of the Petz square-root factors and the uniform tangent remainder in `boundary-shape-audit.txt`, §§1–5. The revised finite-loss continuation is from `finite-boundary-shape.txt`, §§1–5, including the normalized block trace calculation and both zero-coefficient cases. These three records are in `research/crossdomain-open-anchor-01a1da1d/petz-qubit-tangent-four-by-four-20261129/`. The pre-existing faithful tangent comparison is Note 2.2. The ordinary Petz formula is as in Definition 2.1. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97) · [Lindblad, *Completely positive maps and entropy inequalities*, CMP 40 (1975), 147–151](https://doi.org/10.1007/BF01609396)
+
+The new results are ordinary proofs. The reference and source shapes, including the environment dimension, are held fixed as $\varepsilon\downarrow0$. The threshold and errors can depend on the fixed data, including their spectral floors and the positive coefficients used in the quotient. Open Problem 8.1 for unrestricted finite-loss pairs remains outstanding.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,14 @@
+### 23.1 Reference and source shapes
+
+Use block order $B\otimes E$, with retained qubit $B$, finite nonzero environment $E$, and $N=\operatorname{Tr}_E$. The matrices $B_E,B_E'$ act on $E$. Fix density matrices $A,D>0$ on $E$ and a complex matrix $B_E$ with $\operatorname{Tr}B_E=0$ and $F=A-B_ED^{-1}B_E^\dagger>0$. For $0<\varepsilon<1$ put $t=\sqrt{\varepsilon}$ and $L=\log(1/\varepsilon)$. The norm $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The joint reference and its marginal are
+
+$$
+H_t=\begin{pmatrix}t^2 A&tB_E\\tB_E^\dagger&D\end{pmatrix},
+\qquad
+\sigma_\varepsilon=\frac{H_t}{1+t^2},\qquad
+P_\varepsilon=N\sigma_\varepsilon=\frac{\operatorname{diag}(t^2,1)}{1+t^2}.
+\tag{23.1}
+$$
+
+Set $k=\operatorname{Tr}(B_ED^{-1}B_E^\dagger)$, $\gamma=\operatorname{Tr}[D(\log D-\log F)]$ and $h=2(1-\operatorname{Tr}\sqrt D\sqrt F)$. The product shape is $B_E=0,\ A=D$.
+
