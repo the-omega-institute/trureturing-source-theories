@@ -1,0 +1,12 @@
+## 21. Finite entropy-defect certificates from conditional resolvent moments
+
+This section extends the physical resolvent law of §14.1 to supported finite displacements and applies it to the squared ordinary Petz residual in Open Problem 8.1. Use the factor order $E\otimes B$ and the partial trace $N=\operatorname{Tr}_E$ of Definition 2.1. Let $\sigma,\rho$ be joint densities with $\operatorname{supp}\rho\subseteq S=\operatorname{supp}\sigma$. Put $P=N\sigma$, $Q=N\rho$ and $H=\rho-\sigma$. The expectation of $I_E\otimes(I-\Pi_P)$ in $\sigma$ is zero, where $\Pi_P$ projects onto $\operatorname{supp}P$. Positivity gives $(I_E\otimes(I-\Pi_P))\sqrt{\sigma}=0$, so $S\subseteq E\otimes\operatorname{supp}P$. Restricting the retained space to $\operatorname{supp}P$ gives $P>0$ and preserves the partial trace and the quantities below. Write
+
+$$
+\begin{aligned}
+\Delta&=D(\rho\Vert\sigma)-D(Q\Vert P),\\
+R_\sigma(Y)&=\sqrt{\sigma}(I_E\otimes P^{-1/2}YP^{-1/2})\sqrt{\sigma},\\
+\mathcal E&=\|\rho-R_\sigma(Q)\|_1^2 .
+\end{aligned}
+$$
+

@@ -2369,3 +2369,223 @@ using contractivity, exact block reversal on $\sigma_a$, and (20.2). Applying $\
 The finite-family span isometries reuse the sequential pure-state compression in Blume-Kohout, Croke and Zwolak. The block spin truncation above supplies the conditional pure products and error bound for the actual Petz states. [Quantum data gathering](https://doi.org/10.1038/srep01800)
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Finite entropy-defect certificates from conditional resolvent moments
+
+This section extends the physical resolvent law of §14.1 to supported finite displacements and applies it to the squared ordinary Petz residual in Open Problem 8.1. Use the factor order $E\otimes B$ and the partial trace $N=\operatorname{Tr}_E$ of Definition 2.1. Let $\sigma,\rho$ be joint densities with $\operatorname{supp}\rho\subseteq S=\operatorname{supp}\sigma$. Put $P=N\sigma$, $Q=N\rho$ and $H=\rho-\sigma$. The expectation of $I_E\otimes(I-\Pi_P)$ in $\sigma$ is zero, where $\Pi_P$ projects onto $\operatorname{supp}P$. Positivity gives $(I_E\otimes(I-\Pi_P))\sqrt{\sigma}=0$, so $S\subseteq E\otimes\operatorname{supp}P$. Restricting the retained space to $\operatorname{supp}P$ gives $P>0$ and preserves the partial trace and the quantities below. Write
+
+$$
+\begin{aligned}
+\Delta&=D(\rho\Vert\sigma)-D(Q\Vert P),\\
+R_\sigma(Y)&=\sqrt{\sigma}(I_E\otimes P^{-1/2}YP^{-1/2})\sqrt{\sigma},\\
+\mathcal E&=\|\rho-R_\sigma(Q)\|_1^2 .
+\end{aligned}
+$$
+
+### 21.1 The physical measure and moment bounds
+
+**Theorem 21.1 (Exact endpoint measure and polynomial moment hierarchy).** Assume $0<\Delta<\infty$ and choose $a\ge0$ with $-\sigma\le H\le a\sigma$. On the Hilbert–Schmidt space $\mathcal X_S=\{X:X=X\Pi_S\}$, with $\Pi_S$ the projection onto $S$, write $L_A(X)=AX$ and $\mathsf R_A(X)=XA$ for left and right multiplication. For $v\ge0$ put
+
+$$
+\begin{aligned}
+A_v &= L_{I_E\otimes P}+v\mathsf R_\sigma,
+& C_v &= L_{I_E\otimes NH}+v\mathsf R_H,\\
+D_v &= A_v^{-1/2}C_v A_v^{-1/2},
+& z_v &= A_v^{-1/2}(H-C_v A_v^{-1}\sigma),\\
+U_v &= I+D_v,
+& \beta &= 1+a .
+\end{aligned}
+$$
+
+Then $0\le U_v\le\beta I$ and $J=\int_0^\infty\|z_v\|_{\rm HS}^2\,dv$ is finite and positive. There is a probability measure $\mu$ on $[0,\beta]$ given by
+
+$$
+\int f(u)\,d\mu(u)=\frac1J\int_0^\infty\langle z_v,f(U_v)z_v\rangle_{\rm HS}\,dv
+\quad\text{for bounded Borel }f.
+$$
+
+It satisfies $\mu(\{0\})=0$ and $\Delta=J\int u^{-1}\,d\mu(u)$, including when zero belongs to the closed support. If $m_j=\int u^j\,d\mu(u)$, then $m_0=1$. For every integer $d\ge0$ define
+
+$$
+(G_d)_{ij}=m_{i+j+1},\qquad
+(b_d)_i=m_i\quad(0\le i,j\le d),\qquad
+L_d=b_d^{\mathsf T}G_d^\dagger b_d ,
+$$
+
+where $G_d^\dagger$ is the Moore–Penrose inverse. The lower bounds $J L_d$ increase to $\Delta$. A step $L_{d+1}=L_d$ occurs only at exactness, and $J L_d=\Delta$ holds exactly when $\operatorname{supp}\mu$ has at most $d+1$ distinct positive points. Among probability measures on $[0,\beta]$ with the moments through $m_{2d+1}$ and a finite inverse moment, $L_d$ is the sharp lower bound for the inverse moment. In particular $L_0=1/m_1$, and for a nonconstant law
+
+$$
+L_1=\frac1{m_1}+\frac{(m_2-m_1^2)^2}{m_1(m_1m_3-m_2^2)} .
+\tag{21.1}
+$$
+
+A sharp lower bound using $m_1,m_2,\beta$ alone is $L_{\rm H}=1/\beta$ if $m_1=\beta$. If $m_1<\beta$, define
+
+$$
+c=\frac{\beta m_1-m_2}{\beta-m_1},\qquad
+L_{\rm H}=\frac{c+\beta-m_1}{c\beta}
+=\frac1{m_1}+\frac{m_2-m_1^2}{m_1\beta c}.
+\tag{21.2}
+$$
+
+Here $c>0$, and $J L_{\rm H}=\Delta$ exactly for support contained in $\{c,\beta\}$. For a nonconstant law, $L_1\ge L_{\rm H}>L_0$, with equality in the first comparison exactly for support contained in $\{c,\beta\}$. All three values agree for a constant law.
+
+Proof. The space $\mathcal X_S$ is invariant under the displayed operators. The supported reference is invertible on $S$ and $P>0$, so $A_v$ is positive definite. Such an $a$ exists by invertibility on $S$. The joint order bound, its partial trace and positivity of left and right multiplication give $-A_v\le C_v\le aA_v$. This gives the bounds on $U_v$.
+
+Let $\rho_t=\sigma+tH$, $P_t=N\rho_t$ and $\Delta(t)=D(\rho_t\Vert\sigma)-D(P_t\Vert P)$. For $0\le t<1$, both $\rho_t$ on $S$ and $P_t$ on the retained space are positive definite. Put $\mathcal F(X)=\operatorname{Tr}(X\log X)-\operatorname{Tr}((NX)\log(NX))$. On $\mathcal X_S$, the positive relative modular operator $L_{I_E\otimes P_t}\mathsf R_{\rho_t}^{-1}$ has commuting left and right factors. Its negative logarithm paired with $\sqrt{\rho_t}$ in the Hilbert–Schmidt inner product equals $\mathcal F(\rho_t)$. Indeed the left logarithm contributes $-\operatorname{Tr}(P_t\log P_t)$ and the right logarithm contributes $\operatorname{Tr}(\rho_t\log\rho_t)$. The scalar integral for the negative logarithm and the factorization of its resolvent give
+
+$$
+\mathcal F(\rho_t)=\int_0^\infty
+\left(\langle \rho_t,(A_v+tC_v)^{-1}\rho_t\rangle_{\rm HS}
+-\frac{\operatorname{Tr}\rho_t}{1+v}\right)\,dv .
+$$
+
+In this formula the modular resolvent is $\mathsf R_{\rho_t}^{1/2}(A_v+tC_v)^{-1}\mathsf R_{\rho_t}^{1/2}$, and $\mathsf R_{\rho_t}^{1/2}\sqrt{\rho_t}=\rho_t$. Put $w_v=A_v^{-1}\sigma$. Then $\rho_t=(A_v+tC_v)w_v+tA_v^{1/2}z_v$, so the integrand is affine in $t$ plus $t^2\langle z_v,(I+tD_v)^{-1}z_v\rangle_{\rm HS}$. Near $v=0$, $z_v$ is bounded. At infinity, inversion on $\mathcal X_S$ gives $w_v=v^{-1}\Pi_S+O(v^{-2})$, whence $C_vw_v=H+O(v^{-1})$ and $z_v=O(v^{-3/2})$. Thus $J<\infty$. The quadratic term is integrable since $I+tD_v\ge(1-t)I$. Subtracting the integrable constant and quadratic terms at any fixed $t\in(0,1)$ shows the affine coefficient is integrable. The integrated quadratic term is $O(t^2)$ near zero, so the integrated linear coefficient is $\left.\frac{d}{dt}\mathcal F(\rho_t)\right|_{t=0}$. Differentiation of the trace entropy on the supports gives this coefficient as $\operatorname{Tr}(H\log\sigma)-\operatorname{Tr}((NH)\log P)$. Subtracting the affine part therefore yields
+
+$$
+\frac{\Delta(t)}{t^2}=\int_0^\infty\langle z_v,(I+tD_v)^{-1}z_v\rangle_{\rm HS}\,dv .
+\tag{21.3}
+$$
+
+If $J=0$, (21.3) gives $\Delta(t)=0$ for $0<t<1$. Supported relative entropy is continuous through $t=1$, by continuity of $x\log x$ at zero and the fixed reference logarithms on their supports. This would contradict $\Delta>0$. Thus the normalized integral of the spectral measures of $U_v$ against $z_v$ defines the stated probability measure. By (21.3), $\Delta(t)/t^2=J\int(1-t+tu)^{-1}\,d\mu(u)$. As $t\uparrow1$, the integrand increases to $1/u$ on $[0,1]$ with value $+\infty$ at zero, and it is bounded by one on $(1,\beta]$. Monotone and dominated convergence on the respective sets give the endpoint formula and exclude an atom at zero.
+
+For a real polynomial $f$, let $V_\mu(f)=\int(2f(u)-uf(u)^2)\,d\mu(u)$. The endpoint formula yields the exact gap
+
+$$
+\Delta-J V_\mu(f)=J\int\frac{(1-uf(u))^2}{u}\,d\mu(u)\ge0.
+\tag{21.4}
+$$
+
+For degree at most $d$ the objective is $2 b_d^{\mathsf T}x-x^{\mathsf T}G_dx$ in the coefficient vector $x$. The matrix $G_d$ is the Gram matrix of $1,u,\ldots,u^d$ for $u\,d\mu(u)$. As $u>0$ almost surely, a polynomial in its kernel vanishes $\mu$-almost surely, so $b_d$ is orthogonal to the kernel. Thus the maximum is attained at $G_dx=b_d$ and equals $L_d$. For $d=0$ this gives $1/m_1$. If $\mu$ is nonconstant then $G_1$ is positive definite, and the orthogonal basis $1,u-m_2/m_1$ for $u\,d\mu(u)$ gives (21.1). For a constant law the degree-zero value is exact.
+
+If $f_d$ maximizes the degree-$d$ objective, then $r_d(u)=1-uf_d(u)$ satisfies $\int u^i r_d(u)\,d\mu(u)=0$ for $0\le i\le d$. Exactness in (21.4) forces $r_d$ to vanish on the closed support by continuity. Its constant coefficient is one and its degree is at most $d+1$, so the support must have at most $d+1$ points, all positive. Interpolating $1/u$ on such a support proves the converse. If $L_{d+1}=L_d$, the same $f_d$ maximizes at degree $d+1$, and testing the normal equations with $r_d$ gives $\int r_d^2\,d\mu=0$. Hence equality of successive values forces exactness. The degree-$d$ trial $\beta^{-1}\sum_{j=0}^d(1-u/\beta)^j$ has residual $(1-u/\beta)^{d+1}$. Consequently
+
+$$
+0\le\frac{\Delta}{J}-L_d
+\le\int\frac{(1-u/\beta)^{2d+2}}{u}\,d\mu(u)\longrightarrow0
+\tag{21.5}
+$$
+
+by domination by the finite inverse moment.
+
+The same objective gives the lower bound for every measure with the specified moments. If the actual support has at most $d+1$ points, it attains the lower bound. Otherwise $r_d$ has degree $d+1$, since a lower degree would allow testing its orthogonality against itself and force exactness. It has $d+1$ simple roots in the interior of the convex hull of $\operatorname{supp}\mu$. In fact, if there were at most $d$ sign-changing roots there, multiplying $r_d$ by the product of the linear factors for those roots would give a polynomial of fixed sign on the support. The integral would be nonzero because the support has more than $d+1$ points and this product has the same distinct zeros as $r_d$. This contradicts orthogonality. The roots $x_i$ are positive. For the Lagrange cardinal polynomials $\ell_i$ of degree $d$ at these roots, the weights $\int\ell_i\,d\mu=\int\ell_i^2\,d\mu$ are positive and sum to one. The equality follows by dividing $\ell_i^2-\ell_i$ by $r_d$ and using orthogonality, with a zero difference when $d=0$. Dividing any polynomial of degree at most $2d+1$ by $r_d$ likewise leaves only the integral of its degree-$d$ interpolating remainder. The probability measure at the $x_i$ with these weights therefore matches all the prescribed moments. Since $x_i f_d(x_i)=1$, it attains $L_d$ in (21.4).
+
+For the two-moment bound, if $m_1=\beta$ the law is concentrated at $\beta$. Otherwise $\beta m_1-m_2=\int u(\beta-u)\,d\mu>0$ since $u>0$ almost surely and $\mu([0,\beta))>0$. Thus $0<c\le m_1<\beta$. The quadratic polynomial $q(u)=[1-(1-u/c)^2(1-u/\beta)]/u$ has
+
+$$
+\frac1u-q(u)=\frac{(u-c)^2(\beta-u)}{c^2\beta u}\quad(0<u\le\beta).
+$$
+
+The probability weights $(\beta-m_1)/(\beta-c)$ at $c$ and $(m_1-c)/(\beta-c)$ at $\beta$ match the first two moments. On this measure the reciprocal agrees with $q$, giving (21.2) and proving sharpness. The displayed gap gives the equality condition. Also $\int (u-c)^2(\beta-u)\,d\mu\ge0$ bounds $m_3$ above by the third moment of this two-point measure, with equality exactly for support in $\{c,\beta\}$. For that measure the Gram determinant $m_1m_3-m_2^2$ equals $(m_2-m_1^2)c\beta$, as follows by expanding the determinant using the two weights. Substitution into (21.1) gives the comparison with (21.2).
+
+For the connection to the tangent bound, let $h$ and $g$ be the second and third derivatives of $\mathcal F(\sigma+tH)$ at $t=0$. The uniform bound on $D_v$ in (21.3) gives $\Delta(t)=Jt^2-J(m_1-1)t^3+O(t^4)$, so $h=2J$ and $g=-6J(m_1-1)$. The degree-zero condition $\mathcal E\le6J/m_1$ is therefore the cubic test $\mathcal E(3h-g)\le9h^2$. At degree $d$, the sufficient test is $\mathcal E\le 6J L_d$. Every pair with $\mathcal E<6\Delta$ passes at a finite degree by (21.5). At $\mathcal E=6\Delta$, a finite-degree test passes exactly when the physical measure has finite support.
+
+### 21.2 Exact comparisons for an actual coherent pair
+
+**Proposition 21.2 (Strict separation from the cubic test).** A retained qubit with a five-dimensional environment admits a faithful reference and a noncommuting singular endpoint with $P=Q=\operatorname{diag}(15/16,1/16)$ such that
+
+$$
+6J L_0\le\frac{725386489}{899712000}
+<\mathcal E=\frac{43109801641}{40000000000}
+<\frac{206384013}{128000000}\le6J L_1 .
+\tag{21.6}
+$$
+
+The same reference and the faithful endpoint $\rho_t=\sigma+t(\rho-\sigma)$ at $t=99/100$ satisfy
+
+$$
+\frac{6J_t L_0(t)}{t^2}\le\frac{725386489}{891432960}
+<\frac{\mathcal E_t}{t^2}=\frac{43109801641}{40000000000}
+<\frac{51809792641893}{32000000000000}\le\frac{6J_t L_1(t)}{t^2}.
+\tag{21.7}
+$$
+
+Here $J_t,L_d(t),\mathcal E_t$ are computed for the pair $(\sigma,\rho_t)$.
+
+Proof. On $E_0\otimes B$ with $E_0=\mathbb C^3$, start with $\sigma_0=\operatorname{diag}(s)\otimes P$ and $\rho_0=\operatorname{diag}(r)\otimes P$, where
+
+$$
+s=(1/1000,131/250,19/40),\qquad r=(1/20,0,19/20).
+$$
+
+Both are densities with marginal $P$, so recovery of the marginal gives $\sigma_0$. The squared residual is $\mathcal E_0=(131/125)^2=17161/15625$, and the defect is $\Delta_0=(\log 50)/20+(19/20)\log 2>0$. Their likelihoods $\lambda_i=r_i/s_i$ are $50,0,2$.
+
+More generally, for this product construction with $s_i>0$ write $d_i=\lambda_i-1$. At a diagonal joint entry with retained eigenvalue $p$, the resolvent eigenvalues of $A_v,C_v$ are $p(1+v s_i)$ and $v p s_i d_i$. The corresponding squared entry of $z_v$ is $p s_i^2 d_i^2/(1+v s_i)^3$. The substitution $w=v s_i/(1+v s_i)$ gives measure $p s_i d_i^2(1-w)\,dw$ at $u=1+d_i w$. The other entries of $z_v$ vanish. Summing over the retained indices uses $\sum p=1$, so the unnormalized moments $M_j=Jm_j$ in this product construction are
+
+$$
+M_j=\sum_i s_i d_i^2\int_0^1(1-w)(1+d_iw)^j\,dw
+=\sum_i s_i d_i^2\sum_{l=0}^j\binom jl\frac{d_i^l}{(l+1)(l+2)} .
+\tag{21.8}
+$$
+
+For $(\sigma_0,\rho_0)$ this gives $(M_0,M_1,M_2,M_3)=(17/10,213/10,31283/60,1562571/100)$. Write $J_0=M_0$ and $L_{d,0}$ for the corresponding values. With $\beta=50$, (21.1) and (21.2) give
+
+$$
+6 J_0 L_{0,0}=\frac{289}{355}
+<\frac{17161}{15625}
+<\frac{53061}{48250}=6 J_0 L_{{\rm H},0}
+<6 J_0 L_{1,0}=\frac{9214191666}{5488833845}.
+\tag{21.9}
+$$
+
+On a second block $E_1\otimes B$ with $E_1=\mathbb C^2$, put $\sigma_1=(I_2/2)\otimes P$ and $H_1=(|00\rangle\langle11|+|11\rangle\langle00|)/32$ in the environment-first product basis. Then $NH_1=0$ and $\rho_1=\sigma_1+H_1$ is faithful. The affected block has diagonal $15/32,1/32$ and determinant $14/1024>0$. The two different diagonal entries give $[\sigma_1,\rho_1]\ne0$. Since $\|H_1\|_\infty=1/32=\lambda_{\min}(\sigma_1)$, the order bound $-\sigma_1\le H_1\le\sigma_1$ gives $0\le U_v\le2I$ in this block.
+
+Take $\eta=1/100$. On $(E_0\oplus E_1)\otimes B$, set $\sigma=(1-\eta)\sigma_0\oplus\eta\sigma_1$ and $\rho=(1-\eta)\rho_0\oplus\eta\rho_1$. Both marginals are $P$. The reference is faithful and the endpoint is singular, with coherence between different retained and environmental indices in the second block. The exact Petz residual is $\rho-\sigma$. Additivity of the block trace norms gives $\mathcal E=((1-\eta)131/125+\eta/16)^2$. The defect is $(1-\eta)\Delta_0+\eta D(\rho_1\Vert\sigma_1)>0$ by the entropy identity for equally weighted direct sums.
+
+The unnormalized measures $J\mu$ add with the block weights. Indeed, the diagonal block subspaces of Hilbert–Schmidt matrices reduce $A_v,C_v$ and contain the corresponding components of $z_v$. On a block of weight $\gamma$, the operators on that subspace are those of the unweighted pair at $\gamma v$ because the common marginal is $P$ and the marginal direction is zero. The vector component is $\gamma$ times the unweighted vector at $\gamma v$. Changing variables in the spectral integral then leaves one factor of $\gamma$. This gives linearity of all unnormalized moments and of $J V_\mu(f)$ at each fixed $f$.
+
+Let $J_1$ be the resolvent mass of the unweighted coherent block. Its conditional Hessian is the joint Hessian since $NH_1=0$. In the eigenbasis of $\sigma_1$ the logarithmic divided differences are bounded by $32$ by the mean value theorem. Therefore $2J_1\le32\|H_1\|_{\rm HS}^2=1/16$. Its first unnormalized moment is nonnegative. Using (21.8) for the first block yields
+
+$$
+6J L_0\le \frac{6[(1-\eta)M_0+\eta/32]^2}{(1-\eta)M_1}
+=\frac{725386489}{899712000}.
+$$
+
+For $f(u)=1/4-u/160$, the first block gives
+
+$$
+J_0V_{\mu_0}(f)
+=2(M_0/4-M_1/160)-(M_1/16-M_2/320+M_3/25600)
+=\frac{2084687}{7680000}.
+$$
+
+On $[0,2]$ the polynomial is positive and $uf(u)\le1/2$, so the coherent block contributes a nonnegative value. Thus $6J L_1\ge6(1-\eta)2084687/7680000=206384013/128000000$. The strict comparisons in (21.6) follow by cross multiplication.
+
+Replacing $H$ by $tH$ multiplies $z_v$ by $t$ and replaces $U_v$ by $1-t+tU_v$, so that $J_t=t^2J$ and $\mathcal E_t=t^2\mathcal E$. In the first block the moments before the common $t^2$ factor become $M_j(t)=\sum_{l=0}^j\binom jl(1-t)^{j-l}t^l M_l$. In the second block $1-t+tU_v$ still has spectrum in $[0,2]$. Substituting $M_j(t)$ for $M_j$ in the last two bounds gives the rational bounds in (21.7) at $t=99/100$, with strictness again by cross multiplication. This endpoint is faithful since $\rho_t\ge(1-t)\sigma>0$, and $[\sigma,\rho_t]=t[\sigma,\rho]\ne0$.
+
+### 21.3 Failure of a uniform degree with three environment levels
+
+**Proposition 21.3 (Fixed-dimensional obstruction).** For every fixed degree $d\ge0$ there are physical pairs with a retained qubit, a three-dimensional environment and equal marginals for which $6J L_d<\mathcal E<6\Delta$. The pairs can be chosen with both densities faithful.
+
+Proof. Keep $P=\operatorname{diag}(15/16,1/16)$ and take the product construction of (21.8) with, for integer $k\ge2$,
+
+$$
+s(k)=\left(k^{-3},\frac{1+k^{-1}-2k^{-3}}{2},\frac{1-k^{-1}}{2}\right),
+\qquad r(k)=(k^{-1},0,1-k^{-1}).
+$$
+
+These are probability vectors with $s(k)>0$ and likelihoods $k^2,0,2$. The equal marginals give the exact quantities
+
+$$
+\mathcal E(k)=(1+k^{-1}-2k^{-3})^2\longrightarrow1,\qquad
+\Delta(k)=k^{-1}\log(k^2)+(1-k^{-1})\log2\longrightarrow\log2.
+$$
+
+Every pair has positive finite defect, and $\mathcal E(k)<6\Delta(k)$ for sufficiently large $k$ since $\log2\ge1/2$. By (21.8), the $k^2$ likelihood contributes mass $(k^2-1)^2/(2k^3)\sim k/2$ to $J(k)$. The other two likelihoods have total mass $O(1)$, so $J(k)\sim k/2$.
+
+Under $\mu_k$, the scaled variable $X=U/k^2$ lies in $[0,1]$, where $U$ denotes the coordinate of the unscaled law. The normalized component from the $k^2$ likelihood is the image of the probability density $2(1-w)$ on $[0,1]$ under $w\mapsto k^{-2}+(1-k^{-2})w$. Its weight tends to one, so every fixed moment of $X$ tends to the corresponding moment of the beta law with parameters $1,2$. For fixed $d$ the Gram matrix of $1,X,\ldots,X^d$ for the weight $X$ times this limiting law is positive definite, because the density is positive on $(0,1)$ and a nonzero polynomial has finitely many roots. Entrywise moment convergence implies convergence of the inverses for sufficiently large $k$. In particular $L_d(\operatorname{law}(X))$ approaches a finite limit. The substitution $f(u)=k^{-2}q(u/k^2)$ is a bijection of the degree-$d$ trial spaces and scales the variational value by $k^{-2}$. Hence
+
+$$
+J(k)L_d(\mu_k)=\frac{J(k)}{k^2} L_d(\operatorname{law}(X))\longrightarrow0 .
+\tag{21.10}
+$$
+
+For sufficiently large $k$ both strict comparisons follow. At each such fixed $k$, moving the endpoint slightly toward its reference makes it faithful. Its moments depend continuously on the segment parameter by the transformation used in (21.7). The Gram matrix at the initial pair is positive definite because the physical measure has interval support, so the finite-degree bound is continuous there. The residual and supported entropy defect are continuous as well, preserving both strict inequalities. The sharpness assertion of Theorem 21.1 also applies to lower bounds for the inverse moment that use only a fixed initial list of moments and the support ceiling. A list ending at an even index is contained in the list through the next odd index. Equation (21.10) therefore persists for such abstract moment lower bounds used in the same residual test.
+
+### 21.4 Sources and the outstanding global bound
+
+The prior physical tangent estimates are those of Note 2.2. In the faithful retained-qubit setting, the tangent BKM difference is $h$, and the actual residual is $H-R_\sigma(NH)$ by linearity and $R_\sigma(P)=\sigma$. Thus the accepted tangent estimate gives $\mathcal E\le\kappa h$ with the coefficient $\kappa$ of that note. Combined with Theorem 21.1 it certifies coefficient six whenever $2\kappa\le6L_d$. [Physical entry bound, `physical_entry_arcsine_and_bound`](https://github.com/the-omega-institute/trureturing/blob/ec070acbd5dd7e8c5a729ebe8f8be01d063486e4/D5/S3/Quantum/Recovery/NoncommutingQubit/PetzTangentPhysical.lean#L720) and [faithful trace-norm tangent theorem, `faithful_traceNorm_tangent`](https://github.com/the-omega-institute/trureturing/blob/ec070acbd5dd7e8c5a729ebe8f8be01d063486e4/D5/S3/Quantum/Recovery/NoncommutingQubit/PetzTangentTraceNorm.lean#L86)
+
+Theorem 21.1 and Propositions 21.2–21.3 are ordinary mathematical proofs from the research note “Finite entropy-defect certificates for ordinary Petz recovery from resolvent moments” and await Lean formalization. The global sharp assertion $C(2)=6$ in Open Problem 8.1 remains open. Its upper bound requires $\mathcal E\le6J\sup_d L_d$ for every supported retained-qubit pair with positive defect, including degenerating joint and marginal spectra. A strict violation would have $\mathcal E>6J\sup_d L_d$, with a positive margin at the limit.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,27 @@
+**Proposition 21.3 (Fixed-dimensional obstruction).** For every fixed degree $d\ge0$ there are physical pairs with a retained qubit, a three-dimensional environment and equal marginals for which $6J L_d<\mathcal E<6\Delta$. The pairs can be chosen with both densities faithful.
+
+Proof. Keep $P=\operatorname{diag}(15/16,1/16)$ and take the product construction of (21.8) with, for integer $k\ge2$,
+
+$$
+s(k)=\left(k^{-3},\frac{1+k^{-1}-2k^{-3}}{2},\frac{1-k^{-1}}{2}\right),
+\qquad r(k)=(k^{-1},0,1-k^{-1}).
+$$
+
+These are probability vectors with $s(k)>0$ and likelihoods $k^2,0,2$. The equal marginals give the exact quantities
+
+$$
+\mathcal E(k)=(1+k^{-1}-2k^{-3})^2\longrightarrow1,\qquad
+\Delta(k)=k^{-1}\log(k^2)+(1-k^{-1})\log2\longrightarrow\log2.
+$$
+
+Every pair has positive finite defect, and $\mathcal E(k)<6\Delta(k)$ for sufficiently large $k$ since $\log2\ge1/2$. By (21.8), the $k^2$ likelihood contributes mass $(k^2-1)^2/(2k^3)\sim k/2$ to $J(k)$. The other two likelihoods have total mass $O(1)$, so $J(k)\sim k/2$.
+
+Under $\mu_k$, the scaled variable $X=U/k^2$ lies in $[0,1]$, where $U$ denotes the coordinate of the unscaled law. The normalized component from the $k^2$ likelihood is the image of the probability density $2(1-w)$ on $[0,1]$ under $w\mapsto k^{-2}+(1-k^{-2})w$. Its weight tends to one, so every fixed moment of $X$ tends to the corresponding moment of the beta law with parameters $1,2$. For fixed $d$ the Gram matrix of $1,X,\ldots,X^d$ for the weight $X$ times this limiting law is positive definite, because the density is positive on $(0,1)$ and a nonzero polynomial has finitely many roots. Entrywise moment convergence implies convergence of the inverses for sufficiently large $k$. In particular $L_d(\operatorname{law}(X))$ approaches a finite limit. The substitution $f(u)=k^{-2}q(u/k^2)$ is a bijection of the degree-$d$ trial spaces and scales the variational value by $k^{-2}$. Hence
+
+$$
+J(k)L_d(\mu_k)=\frac{J(k)}{k^2} L_d(\operatorname{law}(X))\longrightarrow0 .
+\tag{21.10}
+$$
+
+For sufficiently large $k$ both strict comparisons follow. At each such fixed $k$, moving the endpoint slightly toward its reference makes it faithful. Its moments depend continuously on the segment parameter by the transformation used in (21.7). The Gram matrix at the initial pair is positive definite because the physical measure has interval support, so the finite-degree bound is continuous there. The residual and supported entropy defect are continuous as well, preserving both strict inequalities. The sharpness assertion of Theorem 21.1 also applies to lower bounds for the inverse moment that use only a fixed initial list of moments and the support ceiling. A list ending at an even index is contained in the list through the next odd index. Equation (21.10) therefore persists for such abstract moment lower bounds used in the same residual test.
+
