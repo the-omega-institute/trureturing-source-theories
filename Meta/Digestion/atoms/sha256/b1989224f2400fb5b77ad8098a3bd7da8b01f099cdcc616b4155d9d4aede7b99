@@ -1,0 +1,4 @@
+### 27.4 Sources and scope
+
+This section records the independently checked ordinary proof *The sharp cubic logarithmic rate with a lower bound on physical gap mass*. The entropy identity is (24.2), the finite-difference input is Theorem 26.1, and (27.2) uses the moment extraction of Theorem 26.2, also used for compactification in §26.4. The earlier bounded-support moment methods of Weihao Kong and Gregory Valiant are cited in §26.5. Here the curvature representation integrates the Lipschitz test twice, and the order-three Jackson construction applies to that integral. Formal coverage belongs to the separate main-repository ledger. $C(2)$, $C(3)$ and threshold compression remain open. [Kong–Valiant, arXiv:1602.00061v5, §4](https://arxiv.org/abs/1602.00061v5)
+

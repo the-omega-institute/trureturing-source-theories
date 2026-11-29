@@ -1,0 +1,17 @@
+## 27. Sharp cubic logarithmic recovery with a physical gap-mass floor
+
+Fix $r=5/16$, $L=1-r=11/16$, $U=1+r=21/16$ and $\ell=U-L=5/8$. Let $\rho,\sigma$ be finite-dimensional positive semidefinite trace-one matrices with $L\sigma\le\rho\le U\sigma$, and let $T$ be a positive trace-preserving linear map on matrices with finite-dimensional output. Write $P=T\sigma$ and $Q=T\rho$. Positivity gives $LP\le Q\le UP$. In the notation of §§24 and 26 put
+
+$$
+\begin{aligned}
+H(u)&=\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(Q-uP)_+,
+& J&=\int_L^U H(u)\,du,
+& \Delta&=\int_L^U \frac{H(u)}u\,du,\\
+d\mu(u)&=\frac{H(u)}J\,du,
+& d\lambda(u)&=\frac{H(u)}{u\Delta}\,du,
+& F_\mu(t)&=\int_L^U \frac{d\mu(u)}{1-t+tu}.
+\end{aligned}
+$$
+
+Here $\lambda$ is the normalized entropy law denoted by $\eta$ in §26. The laws are defined for $J>0$. The trajectory has $F_\mu(0)=1$ and $F_\mu(1)=\Delta/J$. For $\rho_t=(1-t)\sigma+t\rho$ and $0<t\le1$, it equals the entropy loss $D(\rho_t\Vert\sigma)-D(T\rho_t\Vert P)$ divided by $t^2J$. Both laws use the cost $|u-v|$ for $W_1$, and all logarithms are natural.
+

@@ -1,0 +1,11 @@
+**Theorem 27.3 (Uniqueness at maximal gap mass).** In the specified window $J\le J_{\max}=25/512$. At equality $H(u)=(r-|u-1|)_+/2$ and both normalized laws are unique. A floor larger than $J_{\max}$ gives an empty class.
+
+Proof. Integrate the two curvature representations on $[L,U]$. The hinge integral is $(v-L)^2/2$, and both curvature laws have mass one and mean one. Consequently
+
+$$
+2J=\operatorname{Var}(\kappa_{\rho,\sigma})-\operatorname{Var}(\kappa_{Q,P})
+\le r^2.
+$$
+
+Equality requires input variance $r^2$, which forces the input law onto $\{L,U\}$ with equal weights by the mean. It also requires zero output variance, so the output law is $\delta_1$. Their hinge difference gives the stated tent. Equal reference weights with likelihoods $L,U$ and erasure, tensored with $I_2/2$ as above, attain equality with faithful states. Normalizing the tent and its $u^{-1}$ reweighting then determines both laws.
+

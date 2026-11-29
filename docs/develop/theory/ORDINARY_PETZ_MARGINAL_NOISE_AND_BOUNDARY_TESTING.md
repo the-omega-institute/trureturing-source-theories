@@ -3625,3 +3625,145 @@ The physical density and trajectory identity are (24.1) and (24.3). Weihao Kong 
 This section records the independently reviewed ordinary Petz arguments in *A logarithmic inverse bound for the physical Helstrom measure* and *Spectral escape for noisy entropy-trajectory inversion*. Formalization is separate. $C(2)$, $C(3)$ and threshold compression remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 27. Sharp cubic logarithmic recovery with a physical gap-mass floor
+
+Fix $r=5/16$, $L=1-r=11/16$, $U=1+r=21/16$ and $\ell=U-L=5/8$. Let $\rho,\sigma$ be finite-dimensional positive semidefinite trace-one matrices with $L\sigma\le\rho\le U\sigma$, and let $T$ be a positive trace-preserving linear map on matrices with finite-dimensional output. Write $P=T\sigma$ and $Q=T\rho$. Positivity gives $LP\le Q\le UP$. In the notation of §§24 and 26 put
+
+$$
+\begin{aligned}
+H(u)&=\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(Q-uP)_+,
+& J&=\int_L^U H(u)\,du,
+& \Delta&=\int_L^U \frac{H(u)}u\,du,\\
+d\mu(u)&=\frac{H(u)}J\,du,
+& d\lambda(u)&=\frac{H(u)}{u\Delta}\,du,
+& F_\mu(t)&=\int_L^U \frac{d\mu(u)}{1-t+tu}.
+\end{aligned}
+$$
+
+Here $\lambda$ is the normalized entropy law denoted by $\eta$ in §26. The laws are defined for $J>0$. The trajectory has $F_\mu(0)=1$ and $F_\mu(1)=\Delta/J$. For $\rho_t=(1-t)\sigma+t\rho$ and $0<t\le1$, it equals the entropy loss $D(\rho_t\Vert\sigma)-D(T\rho_t\Vert P)$ divided by $t^2J$. Both laws use the cost $|u-v|$ for $W_1$, and all logarithms are natural.
+
+### 27.1 Upper bound from curvature moments
+
+**Theorem 27.1 (Cubic logarithmic stability with positive gap mass).** Fix $J_{\min}>0$. For any two experiments in the specified Loewner window with $J,J'\ge J_{\min}$ and $\|F_\mu-F_{\mu'}\|_{\infty,[0,1]}\le\varepsilon$, one has for sufficiently small $\varepsilon>0$
+
+$$
+W_1(\mu,\mu')+W_1(\lambda,\lambda')
+\le \frac{C(J_{\min})}{\log^3(1/\varepsilon)}.
+$$
+
+The same constant works in all finite dimensions, for all positive trace-preserving maps and for noncommuting pairs. The exact trajectory determines both laws.
+
+Proof. For any trace-one pair $A,B$ with $LB\le A\le UB$, the profile $f_{A,B}(u)=\operatorname{Tr}(A-uB)_+$ is convex by the effect variational formula
+$f_{A,B}(u)=\max_{0\le E\le I}\operatorname{Tr} E(A-uB)$.
+It equals $1-u$ on $u\le L$ and zero on $u\ge U$. Its distributional second derivative $\kappa_{A,B}$ is the probability on $[L,U]$ with cumulative function $1+(f_{A,B})'_+(u)$, including possible endpoint atoms. Integrating the right derivative back from the zero right tail gives
+
+$$
+f_{A,B}(u)=\int (v-u)_+\,d\kappa_{A,B}(v).
+$$
+
+The affine left tail shows that $\kappa_{A,B}$ has mean one. Applying the effect variational formula to the output and using that the adjoint of $T$ is positive and unital gives $H\ge0$. The common tails give $H=0$ off $[L,U]$. If either reference is singular, compress the corresponding pair to its reference support. The Loewner inequalities ensure equal supports within the pair, and the compression preserves the profile and relative entropy. Applying (24.2) separately to the input and output cancels the trace term and yields the stated formula for $\Delta$. For the tilted pair, $y=1-t+tu$ gives the tilted gap $tH(u)$ by positive-part homogeneity and $dy=t\,du$. This gives the trajectory formula, including $t=1$, with continuous extension to zero.
+
+Set $x=(u-L)/\ell$ and let $\bar\mu$ denote the image of $\mu$ on $[0,1]$. Write $\xi$ for the image of $(\kappa_{\rho,\sigma}-\kappa_{Q,P})/J$ under the same map. It is a signed measure with zero mass and first moment. The hinge and the integration element each contribute one factor of $\ell$, so $\bar\mu$ has density $\ell^2\int(s-x)_+\,d\xi(s)$. For the two experiments put $\tau=\xi-\xi'$ and $\zeta=\bar\mu-\bar\mu'$. Then $\|\tau\|_{\rm TV}\le4/J_{\min}$, where the norm is the total variation mass, and $\int d\tau=\int s\,d\tau=0$. Integrating the hinge against $x^k$ gives the exact triangular relation
+
+$$
+\int s^{k+2}\,d\tau(s)
+=\frac{(k+1)(k+2)}{\ell^2}\int x^k\,d\zeta(x),
+\qquad k\ge0,\qquad \ell^2=\frac{25}{64}.
+\tag{27.1}
+$$
+
+Indeed $\int_0^s x^k(s-x)\,dx=s^{k+2}/[(k+1)(k+2)]$.
+
+For $0\le z\le1/64$ take $t=z/(\ell+z(1-L))$, which lies in $[0,16/645]$. Then
+
+$$
+(1+t(L-1))F_\mu(t)=\int_0^1\frac{d\bar\mu(x)}{1+zx},
+\qquad 128/129\le 1+t(L-1)\le1 .
+$$
+
+The resulting transform difference has sup norm at most $\varepsilon$. With $y=64z$, put $b_k=\int x^k\,d\zeta(x)$. The polynomial $\sum_{k=0}^N(-y/64)^k b_k$ has sup norm at most $\varepsilon+3\cdot64^{-N}$ on $[0,1]$, because $|b_k|\le2$ and the omitted geometric tail is at most $(2/63)64^{-N}$. As in (26.1), a polynomial of degree $N$ and sup norm $M$ on $[0,1]$ has monomial coefficient sum at most $3M7^N$. The shifted Chebyshev coefficients are bounded by $2M$ by cosine orthogonality. The recurrence gives coefficient sums at most $7^k$ for $T_k(2y-1)$, starting with $1,3$ and using $6\cdot7^k+7^{k-1}\le7^{k+1}$. It follows that
+
+$$
+|b_k|\le 3\cdot7^N64^k(\varepsilon+3\cdot64^{-N}),\qquad 0\le k\le N .
+\tag{27.2}
+$$
+
+For a real 1-Lipschitz test $f$ on $[0,1]$, subtract $f(0)$ and put $G_f(s)=\int_0^s(s-x)f(x)\,dx$. Then $\int f\,d\zeta=\ell^2\int G_f\,d\tau$, and $G_f''=f$. The sup norms of $G_f,G_f',G_f''$ and the Lipschitz constant of $G_f''$ are at most one. In particular the even periodic function $g(\theta)=G_f((1+\cos\theta)/2)$ is $C^2$ and $g''$ is Lipschitz with an absolute constant by the chain rule.
+
+For the polynomial approximation let $A_y g(\theta)=(g(\theta+y)+g(\theta-y))/2$. Taylor's formula gives a remainder bounded by $\operatorname{Lip}(g'')|y|^3/6$ after the linear and quadratic terms. The symmetric differences cancel the linear terms, and the combination $(4A_y-A_{2y})g/3$ cancels the quadratic term. Thus
+
+$$
+\left\|\frac{4 A_y g-A_{2y}g}{3}-g\right\|_\infty
+\le \tfrac23\operatorname{Lip}(g'')|y|^3.
+$$
+
+For an integer $m\ge1$ set $j=\lfloor m/3\rfloor+1$. Average this combination over $-\pi\le y\le\pi$ against the kernel $K_j(y)=(\sin(jy/2)/\sin(y/2))^6$ normalized by its integral, using its continuous value at zero. The unnormalized kernel is even and nonnegative. It equals $\left|\sum_{a=0}^{j-1} e^{iay}\right|^6$ and has degree $3(j-1)$. On $|y|\le1/j$ it is at least $(2j/\pi)^6$, so its integral is at least $2(2/\pi)^6j^5$. The bound $K_j(y)\le\min(j^6,\pi^6|y|^{-6})$ and a split at $1/j$ give $\int_{-\pi}^{\pi}|y|^3 K_j(y)\,dy\le(\pi^6+1/2)j^2$. The normalized average therefore approximates $g$ uniformly to $O(j^{-3})$ and has sup norm at most $(5/3)\|g\|_\infty$.
+
+For frequency $k$, the two averages use the kernel multipliers at $k$ and $2k$, respectively. Both vanish for $|k|>3(j-1)$. The average is even and real, hence is a polynomial in $\cos\theta$, which gives a real polynomial $p$ of degree at most $m$ on $[0,1]$ with $\|G_f-p\|_\infty=O(m^{-3})$ and $\|p\|_\infty\le5/3$.
+
+Use $N=4m$ in (27.2). By (27.1) and the vanishing mass and first moment, all moments of $\tau$ of orders from zero through $m$ have absolute value at most $C m^2 7^{4m}64^m(\varepsilon+3\cdot64^{-4m})$ with an absolute $C$. The coefficient sum of $p$ is at most $5\cdot 7^m$. Estimating the integral of $G_f-p$ against $\tau$ and pairing the polynomial with these moments gives
+
+$$
+\left|\int f\,d\zeta\right|\le
+\frac{C}{J_{\min}m^3}
++C m^2\left[(7^5\cdot64)^m\varepsilon+(7^5/64^3)^m\right].
+$$
+
+The second exponential base is less than one. For $m=\lfloor\log(1/\varepsilon)/(2\log(7^5\cdot64))\rfloor$, the noise term decays exponentially in $m$ as well. Kantorovich duality and rescaling the cost by $\ell$ give the asserted bound for $\mu$. At exact agreement let $m$ tend to infinity with $\varepsilon=0$.
+
+For a positive Lipschitz weight $w$ on $[L,U]$ bounded below by $c>0$, the reweighting map $\omega\mapsto w\omega/\int w\,d\omega$ is Lipschitz in $W_1$. To see this, anchor each 1-Lipschitz test at $L$. Both the product with $w$ and its Lipschitz constant are uniformly bounded. For $a=\int w\,d\omega$ and $a'=\int w\,d\omega'$, one has $a,a'\ge c$ and $|a-a'|\le\operatorname{Lip}(w)W_1(\omega,\omega')$. In the difference of the two normalized integrals, bound the signed product integral by duality and the normalization error by $|a-a'|/(aa')$ times the uniform product bound. Taking $w(u)=1/u$ proves the claim for $\lambda$. For noisy inference one may choose any compatible experiment in the stated class with the disclosed side data. The true experiment is feasible and the compatible trajectories differ by at most twice the observation error.
+
+### 27.2 Attainment by faithful diagonal partial trace
+
+**Theorem 27.2 (Sharpness at every interior mass floor with a retained qubit).** Set $J_{\max}=25/512$. For every $0<J_{\min}<J_{\max}$ there is a fixed $J_*\in[J_{\min},J_{\max})$ and a sequence of pairs of faithful diagonal experiments in the window. Each pair has a common faithful reference, the same partial trace onto $\mathbb C^2$, $P=Q=I_2/2$ in both alternatives, common exact mass $J_*$ and a common exact positive endpoint loss $\Delta$. The reference and endpoint loss may depend on the pair index. For either law the worst expected $W_1$ error at uniform trajectory noise $\varepsilon$ is $\Omega(\log^{-3}(1/\varepsilon))$ even when $\sigma,T,P,Q,J_*,\Delta$ are disclosed.
+
+Proof. Use the faithful diagonal pairs of Theorem 26.1, indexed by $n\ge1$, with their original retained row and two environment cells per row. The cell likelihoods lie in $[L,U]$, including the common extra row, so the original full sources obey the same Loewner inequalities. The old gaps $H_\pm^{\rm old}$ have common mass $J_{\rm old}=1/[512(n+1)^2]$. Their difference has vanishing $u^{-1}$ integral, transport separation for each old normalized law at least $1/[4(n+1)]$, and normalized trajectory discrepancy at most $(32/11)r^n$.
+
+First forget both the original row and environment labels by mapping each joint state to its trace. Write $H^e_\pm$ for the resulting scalar-output gaps. The old retained profiles agree within each pair, so $H^e_+-H^e_-=H_+^{\rm old}-H_-^{\rm old}$. The erased gaps share the exact endpoint integral. They also have a common mass $J_e$ since the old gap masses agree. For a diagonal source and reference the input curvature law is the distribution of its cell likelihood $X$ under the reference weights. The scalar output profile is $(1-u)_+$, with curvature $\delta_1$. Integrating the hinge on $[L,U]$ yields $(v-L)^2/2$, so the common erased mass is $J_e=(\mathbb E X^2-1)/2$. Since $\mathbb E X=1$ and $|X-1|\le r$, it satisfies $0\le J_e\le r^2/2=J_{\max}$.
+
+For a fixed target $J_*\in[J_{\min},J_{\max})$ choose a fixed $\theta>0$ with $\theta J_{\max}<\min(J_*,J_{\max}-J_*)$. On the environment $\mathbb C^{2(n+3)}\oplus\mathbb C^2$ give the first summand reference weight $\theta$ with the old full diagonal reference and cell likelihoods. Give the second summand weight $1-\theta$ with reference masses $(1-\theta)/2$ on each of two cells and the same likelihoods $1\pm s_n$ in both alternatives. Choose
+
+$$
+s_n^2=\frac{2(J_*-\theta J_e)}{1-\theta},
+\qquad 0<s_n<r.
+\tag{27.3}
+$$
+
+Both summands have mean likelihood one, so each combined source has trace one. The bounds in (27.3) follow from $0\le J_e\le J_{\max}$ and the strict inequalities on $\theta$. Erasing the binary summand alone has mass $s_n^2/2$. The combined erasure gap is the weighted sum of the two gaps because the full profile is additive on weighted diagonal blocks and both component scalar output profiles equal $(1-u)_+$. Thus each combined gap has exactly mass $J_*$ and their difference is $\theta(H_+^{\rm old}-H_-^{\rm old})$. Their exact entropy endpoint losses agree and satisfy $J_*/U\le\Delta\le J_*/L$.
+
+Tensor both environment sources and the common environment reference with $I_2/2$ on the retained qubit. Every reference and source entry is positive on the full tensor product. The Loewner window is preserved, and tensoring with the same trace-one positive qubit leaves the full positive-part traces unchanged. Partial trace over the whole environment yields $P=Q=I_2/2$ with positive definite marginals. This realizes the scalar-output profiles with a faithful fixed-dimensional retained system.
+
+Write $\Delta_{\rm old}$ for the common old entropy loss. The two new signed differences of normalized laws are exactly $\theta J_{\rm old}/J_*$ times the old $\mu$ difference and $\theta\Delta_{\rm old}/\Delta$ times the old $\lambda$ difference, respectively. By homogeneity of the Lipschitz dual norm and the old separations,
+
+$$
+\begin{aligned}
+W_1(\mu_+,\mu_-)&\ge\frac{\theta J_{\rm old}}{4J_*(n+1)},\\
+W_1(\lambda_+,\lambda_-)&\ge \frac{L}{U}\frac{\theta J_{\rm old}}{4J_*(n+1)},\\
+\|F_{\mu_+}-F_{\mu_-}\|_\infty
+&\le\frac{\theta J_{\rm old}}{J_*}\frac{32}{11}r^n .
+\end{aligned}
+$$
+
+The second inequality uses $\Delta_{\rm old}\ge J_{\rm old}/U$ and $\Delta\le J_*/L$. For example, when $J_{\min}\le1/64$ take $J_*=1/64$ and $\theta=1/4$, which satisfy the strict conditions. Then $s_n^2=1/24-2J_e/3\in[7/768,1/24]$, the common endpoint loss lies in $[1/84,1/44]$, and the separations for $\mu$ and $\lambda$ are at least $1/[128(n+1)^3]$ and $11/[2688(n+1)^3]$, respectively. The midpoint trajectory is within $r^n/[22(n+1)^2]$ of either trajectory in this example.
+
+In general the midpoint has the exact shared endpoint and uniform error at most a constant times $r^n/(n+1)^2$ for each alternative. For each sufficiently small $\varepsilon>0$ one can choose $n=O(\log(1/\varepsilon))$ to make that error at most $\varepsilon$. Any estimate at the midpoint with the shared side data has the sum of its two errors at least the corresponding separation by the triangle inequality. This also holds after expectation for a randomized estimate. The lower order follows for both laws, with constants allowed to depend on the chosen floor. The input dimension grows with $n$.
+
+### 27.3 The maximal gap mass
+
+**Theorem 27.3 (Uniqueness at maximal gap mass).** In the specified window $J\le J_{\max}=25/512$. At equality $H(u)=(r-|u-1|)_+/2$ and both normalized laws are unique. A floor larger than $J_{\max}$ gives an empty class.
+
+Proof. Integrate the two curvature representations on $[L,U]$. The hinge integral is $(v-L)^2/2$, and both curvature laws have mass one and mean one. Consequently
+
+$$
+2J=\operatorname{Var}(\kappa_{\rho,\sigma})-\operatorname{Var}(\kappa_{Q,P})
+\le r^2.
+$$
+
+Equality requires input variance $r^2$, which forces the input law onto $\{L,U\}$ with equal weights by the mean. It also requires zero output variance, so the output law is $\delta_1$. Their hinge difference gives the stated tent. Equal reference weights with likelihoods $L,U$ and erasure, tensored with $I_2/2$ as above, attain equality with faithful states. Normalizing the tent and its $u^{-1}$ reweighting then determines both laws.
+
+### 27.4 Sources and scope
+
+This section records the independently checked ordinary proof *The sharp cubic logarithmic rate with a lower bound on physical gap mass*. The entropy identity is (24.2), the finite-difference input is Theorem 26.1, and (27.2) uses the moment extraction of Theorem 26.2, also used for compactification in §26.4. The earlier bounded-support moment methods of Weihao Kong and Gregory Valiant are cited in §26.5. Here the curvature representation integrates the Lipschitz test twice, and the order-three Jackson construction applies to that integral. Formal coverage belongs to the separate main-repository ledger. $C(2)$, $C(3)$ and threshold compression remain open. [Kong–Valiant, arXiv:1602.00061v5, §4](https://arxiv.org/abs/1602.00061v5)
+
+## 追加锚（本行以下为增补区）
