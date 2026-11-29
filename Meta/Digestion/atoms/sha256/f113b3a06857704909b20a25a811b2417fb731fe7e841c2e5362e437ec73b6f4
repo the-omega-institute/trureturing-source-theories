@@ -1,0 +1,23 @@
+**Theorem 17.5 (Sequential approximation).** Fix $M>0$ with $N(1-\kappa_N)/2\le M$ for all sufficiently large $N$. For an integer $K\ge0$ with $K+1\ge M$, there is a sequential channel on the flagged copies that uses a quantum memory of dimension at most $K+1$ between copies and stores a classical label in $\{0,\ldots,K\}$ or a failure value. Its output $\widetilde T_{N,K}(Y_{N,a}^{\otimes N})$ satisfies, for all sufficiently large $N$,
+
+$$
+\sup_{|a|\le1}d_{\rm tr}\big(
+  \widetilde T_{N,K}(Y_{N,a}^{\otimes N}),\Omega_a\big)
+\le 2\left(\frac{e M}{K+1}\right)^{(K+1)/2}+e_N.
+\tag{17.10}
+$$
+
+Thus any fixed positive error tolerance is achievable for all sufficiently large $N$ with a quantum register independent of $N$.
+
+Proof. Apply $\mathcal C$ to each incoming flag and qubit. On the reduced system set $D_t=\sum_{i=1}^t (I-Z_i)/2$ for the prefix down count. The law of $D_N$ on $W_{N,a}^{\otimes N}$ is binomial with mean $N(1-\kappa_N)/2$ for all $a$, since the $Z$ diagonal is independent of $a$. Let $\Pi_{N,K}=1_{\{D_N\le K\}}$. The tail $\eta=\operatorname{Tr}[(I-\Pi_{N,K})W_{N,a}^{\otimes N}]$ is at most $(e M/(K+1))^{K+1}$. Indeed, for $m=K+1$ the binomial factorial-moment bound is $\Pr(D_N\ge m)\le\mathbb E\binom{D_N}{m}\le M^m/m!\le(eM/m)^m$.
+
+Construct the spin transform by successively coupling the current spin $J$ to a spin one-half using the Clebsch–Gordan isometry. Start at $t=0$ in spin zero. After $t$ inputs, record $L_t=t/2-J$ and store $k=J-m$ coherently, where $m$ is the current magnetic index. For a basis component of the incoming qubit with down index $d\in\{0,1\}$, the next magnetic index is $m'=m+1/2-d$. For the summand $J'=J+1/2$, the new pair is $(L_t,k+d)$. For an allowed summand $J'=J-1/2$, it is $(L_t+1,k+d-1)$. The two summands therefore preserve the identity $D_t=L_t+k$ on the spin basis of the prefix and update the count by $d$. Here $d$ denotes a basis index in the isometry, and the operation retains the superposition of magnetic indices within each summand.
+
+The successive summand choices label an orthonormal path basis of the multiplicity space. Later couplings use the current spin and act on its spin factor, so measuring the successive summand labels and forgetting the earlier labels has the same final action as tracing out that path basis in $T_N$. The final count is $L_N$ and the final spin factor is mapped to number by $I_J$, using this choice of spin decomposition in $T_N$.
+
+At each step retain the summands with $0\le L_t\le K$ and project their spin factors onto the span of $0\le k\le\min(K,2J)$. Route the complementary outcomes to a fixed failure output and discard further inputs on that branch. The orthogonal summand and overflow projections complete a trace-preserving instrument. On the subspace $D_N\le K$, every prefix has down count at most $K$ since all of the single-site down projections commute. The prefix coupling intertwines the prefix down count with $L_t+k$. Both terms are nonnegative, so overflow has zero probability on that subspace throughout the instrument. The truncated and full channels thus agree there. Between copies the instrument holds the current classical label and a coherent register of dimension at most $K+1$. The time $t$ is a predetermined index and the final isometry uses at most the first $K+1$ number states.
+
+Projecting a purification of the input with $\Pi_{N,K}$ and normalizing gives squared overlap $1-\eta$ with the original purification. Taking the partial trace gives distance at most $\sqrt\eta$ from the normalized projected input. Contractivity for both channels and agreement on the projected input give distance at most $2\sqrt\eta$ between their outputs. The same bound is automatic if $\eta=1$. Combining this estimate with (17.3) proves (17.10). For fixed $\nu$ one may choose $K=O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$ as $\varepsilon\downarrow0$ to make the tail term at most $\varepsilon/2$, since its logarithm decreases as $-\tfrac12(K+1)\log(K+1)+O(K)$. The optimal memory requirement for critical reception is open.
+
+Independent mathematical reviews checked the uniform limit, the composite risk and the sequential memory construction.
+
