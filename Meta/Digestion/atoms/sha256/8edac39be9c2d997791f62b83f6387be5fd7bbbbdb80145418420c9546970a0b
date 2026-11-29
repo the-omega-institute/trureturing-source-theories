@@ -1,0 +1,68 @@
+**Lemma 18.2 (Reconstruction of overlapping pure states).** Let $m\ge1$, $d=m+1$, and let $\psi_0,\ldots,\psi_m$ be unit vectors spanning a $d$-dimensional space $\mathcal H$. Let $G=(\langle\psi_i,\psi_j\rangle)_{i,j=0}^m$, $g=\lambda_{\min}(G)>0$ and $\mu=\min_{i,j}|\langle\psi_i,\psi_j\rangle|>0$. For a channel $\mathcal R$ on $\mathcal H$ that factors through a quantum register of dimension at most $m$ and an arbitrary classical record, define
+
+$$
+f=\max_{0\le i\le m}\big(1-\langle\psi_i,
+  \mathcal R(|\psi_i\rangle\langle\psi_i|)\psi_i\rangle\big).
+$$
+
+Then
+
+$$
+f\ge \left(\frac{g}{2[d+6(d-1)/\mu]}\right)^2 .
+\tag{18.3}
+$$
+
+Proof. First suppose the record is finite. The encoder is an instrument with completely positive maps $\mathcal E_\ell$ into $M_m$ whose sum is trace preserving, and the conditional decoders $\mathcal D_\ell$ are channels from $M_m$ into $M_d$. Padding a smaller memory register is allowed. The channel $\mathcal R=\sum_\ell\mathcal D_\ell\mathcal E_\ell$ has a Kraus representation with matrices $B_x$ on $\mathcal H$ of rank at most $m$, since each composite Kraus matrix is the product of a matrix from $\mathcal H$ to $\mathbb C^m$ and a matrix back to $\mathcal H$. Trace preservation gives $\sum_x B_x^\dagger B_x=I_{\mathcal H}$.
+
+For every $i$ write $B_x\psi_i=c_{x,i}\psi_i+r_{x,i}$ with $\langle\psi_i,r_{x,i}\rangle=0$. In the Kraus space with orthonormal basis $|x\rangle$ set $c_i=\sum_x c_{x,i}|x\rangle$ and $R_i=\sum_x r_{x,i}\otimes|x\rangle$. The Stinespring isometry sends $\psi_i$ to $\psi_i\otimes c_i+R_i$. Consequently
+
+$$
+1-f\le\|c_i\|^2
+=\langle\psi_i,\mathcal R(|\psi_i\rangle\langle\psi_i|)\psi_i\rangle
+\le1,\qquad
+\|R_i\|^2=1-\|c_i\|^2\le f.
+$$
+
+Its preservation of the inner product of $\psi_i$ and $\psi_0$ gives
+
+$$
+\begin{aligned}
+\langle\psi_i,\psi_0\rangle(1-\langle c_i,c_0\rangle)
+={}&\langle\psi_i\otimes c_i,R_0\rangle
++\langle R_i,\psi_0\otimes c_0\rangle+\langle R_i,R_0\rangle .
+\end{aligned}
+$$
+
+Each of the first two terms has absolute value at most $\sqrt f$ and the last at most $f$. Using $\|c_i\|,\|c_0\|\le1$ therefore yields
+
+$$
+|1-\langle c_i,c_0\rangle|\le\frac{2\sqrt f+f}{\mu},
+\qquad
+\|c_i-c_0\|^2\le\frac{4\sqrt f+2f}{\mu}.
+\tag{18.4}
+$$
+
+The frame operator $\sum_i|\psi_i\rangle\langle\psi_i|$ has the same eigenvalues as $G$ because the $d$ vectors form a basis, so it is at least $gI_{\mathcal H}$. Since $\operatorname{rank}B_x\le m<d$, for each $x$ there is a unit vector $h_x\in\ker B_x$. Thus $\|B_x-c_{x,0}I_{\mathcal H}\|_{\rm HS}^2\ge\|(B_x-c_{x,0}I_{\mathcal H})h_x\|^2=|c_{x,0}|^2$, where $\|\cdot\|_{\rm HS}$ is the Hilbert–Schmidt norm. Applying the frame bound to each of these matrices and summing gives
+
+$$
+\begin{aligned}
+g(1-f)
+&\le g\sum_x |c_{x,0}|^2
+\le g\sum_x\|B_x-c_{x,0}I_{\mathcal H}\|_{\rm HS}^2\\
+&\le\sum_{i,x}\|(B_x-c_{x,0}I_{\mathcal H})\psi_i\|^2\\
+&=\sum_i\big(\|c_i-c_0\|^2+\|R_i\|^2\big)
+\le df+(d-1)\frac{4\sqrt f+2f}{\mu}.
+\end{aligned}
+\tag{18.5}
+$$
+
+The equality uses $r_{x,i}\perp\psi_i$, and the $i=0$ coefficient difference vanishes. If $f\le1/2$, then $1-f\ge1/2$ and $f\le\sqrt f$, giving $g/2\le[d+6(d-1)/\mu]\sqrt f$. This proves (18.3) in that case. If $f>1/2$, (18.3) holds since $g\le1$ by $\operatorname{Tr}G=d$ and $d\ge2$.
+
+For a general classical record, let $\mathcal E$ be the instrument on its outcome space and $\ell\mapsto\mathcal D_\ell$ the measurable family of channels from $M_m$ into $M_d$. This includes finite, countable and standard Borel records. The set of these channels is compact in the induced trace norm $\|\cdot\|_{1\to1}$, by finite dimensionality and the closed bounded set of channel Choi matrices. For any $\delta>0$ partition this channel space into finitely many measurable sets of diameter at most $\delta$, and choose one channel representative in each nonempty set. Pull the partition back along $\ell\mapsto\mathcal D_\ell$ and aggregate the instrument over each resulting record set. The new decoder chooses the representative channel for that set. It defines a finite-record encoder-decoder pair with the same quantum dimension. For every input density $\rho$, the encoder's positive matrix-valued output measure $\mathcal E(d\ell)(\rho)$ has total trace one. The decoder replacement changes the output by at most
+
+$$
+\int \delta\,\operatorname{Tr}\big(\mathcal E(d\ell)(\rho)\big)=\delta
+$$
+
+in trace norm. In finite matrix dimension this integral estimate follows by using the positive matrix density of the output measure with respect to its scalar trace measure. Thus the changed maximum infidelity differs from $f$ by at most $\delta$. Apply (18.3) to the finite approximation and let $\delta\downarrow0$. This proves the bound for arbitrary such records.
+

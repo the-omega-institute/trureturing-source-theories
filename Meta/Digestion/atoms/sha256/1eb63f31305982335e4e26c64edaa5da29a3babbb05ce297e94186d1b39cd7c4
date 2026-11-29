@@ -1,0 +1,33 @@
+### 18.3 Transfer to physical copies and the attaining sequential order
+
+Proof of Theorem 18.1. For any physical finite-copy reconstruction channel $\mathcal R_N$ with maximum error $u_N$ and quantum register dimension at most $m$, form the channel $T_N\mathcal R_N S_N$ on the limit experiment, using the two parameter-independent channels of Theorem 17.2. Its encoder first applies $S_N$, and its decoder finishes with $T_N$, so the intermediate quantum dimension and classical record are the same as for $\mathcal R_N$. By (17.3), contractivity and the triangle inequality,
+
+$$
+\sup_{|a|\le1}d_{\rm tr}\big(T_N\mathcal R_N S_N(\Omega_a),\Omega_a\big)
+\le u_N+2e_N.
+\tag{18.10}
+$$
+
+Consequently $u_N\ge b_m-2e_N$ by (18.9). For each fixed $m$, this proves that the liminf of the optimal physical error is at least $b_m$. A sequence satisfying (18.1) therefore has $\varepsilon\ge b_m$, which implies
+
+$$
+m\log(m+1)\ge C_{\nu,\xi}^{-1}\log(1/\varepsilon).
+$$
+
+Inverting this inequality for small $\varepsilon$ gives the lower order in (18.2).
+
+For the upper order choose a constant $M>\nu/4$, so that $N(1-\kappa_N)/2\le M$ for all sufficiently large $N$. Take the truncated sequential spin recursion $\widetilde T_{N,K}$ of Theorem 17.5 with $m=K+1\ge M$. It keeps the current deficit $L_t=t/2-J$ as a bounded classical label, stores $k=J-m_{\rm mag}$ coherently, where $m_{\rm mag}$ is the magnetic index, and couples to the next copy by the two Clebsch–Gordan summand transitions of §17.5. The failure branch completes the instrument. The retained register has dimension at most $K+1$ and the classical label is in $\{0,\ldots,K\}$ or a failure value. The final number-space embedding is an isometry on the stored register, with its output count determined by the record (a fixed output is used on failure). Apply $S_N$ of Theorem 17.2 after this embedding and readout. Thus the physical decoder reconstructs the recovered flagged copies, including restoration of the maximally mixed multiplicity and flag factors as in (17.5) and its subsequent channel construction. The resulting physical reconstruction error satisfies
+
+$$
+\begin{aligned}
+\sup_{|a|\le1}d_{\rm tr}\big(S_N\widetilde T_{N,K}
+(Y_{N,a}^{\otimes N}),Y_{N,a}^{\otimes N}\big)
+&\le 2\left(\frac{eM}{K+1}\right)^{(K+1)/2}+2e_N ,
+\end{aligned}
+\tag{18.11}
+$$
+
+by (17.10), (17.3) and contractivity of $S_N$. For sufficiently small $\varepsilon$, one can choose $m=K+1=O_\nu(\log(1/\varepsilon)/\log\log(1/\varepsilon))$ to make the first term at most $\varepsilon/2$. Indeed its logarithm is $-\tfrac12 m\log m+\tfrac12 m\log(eM)+\log 2$. For this fixed $K$ the remaining term tends to zero as $N\to\infty$. This proves (18.1) with the claimed upper order and completes the proof.
+
+The dimension order in (18.2) concerns uniform reconstruction on the entire interval of labels. The optimal constants and the memory required for reconstruction of a fixed finite set of hypotheses remain open.
+

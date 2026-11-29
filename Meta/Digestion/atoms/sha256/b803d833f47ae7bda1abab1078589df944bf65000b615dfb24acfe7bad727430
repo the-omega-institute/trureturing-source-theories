@@ -1,0 +1,14 @@
+**Theorem 18.1 (Quantum memory for uniform reconstruction).** In the critical experiment (17.1), the quantum dimension satisfies
+
+$$
+m_*(\varepsilon)=\Theta_{\nu,\xi}\left(
+\frac{\log(1/\varepsilon)}{\log\log(1/\varepsilon)}
+\right)
+\qquad(\varepsilon\downarrow0).
+\tag{18.2}
+$$
+
+The upper order is attained by the one-pass spin recursion of Theorem 17.5, with a bounded classical label and the decoder of Theorem 17.2. The lower order holds for arbitrary joint encoders and arbitrary classical records. In particular, it includes the boundary $\xi^2=\nu$.
+
+### 18.1 A finite-vector quantum memory bound
+

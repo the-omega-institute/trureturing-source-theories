@@ -1,0 +1,85 @@
+### 18.2 The common zero count and coherent Gram bound
+
+Consider a channel $\mathcal R$ on the limit experiment $\Omega_a$ of (17.3) using quantum memory dimension at most $m$ and an arbitrary classical record, and set
+
+$$
+u=\sup_{|a|\le1}d_{\rm tr}(\mathcal R(\Omega_a),\Omega_a).
+$$
+
+Discard the decoded count. Contractivity and the rank-one test $|\alpha_a\rangle\langle\alpha_a|$ imply that the decoded oscillator has infidelity at most $u$ against that pure state. Writing $\mathcal Q_\ell$ for the oscillator-to-oscillator channel obtained by supplying a fixed input count $\ell$ and discarding the output count, this infidelity is
+
+$$
+\sum_{\ell\ge0}p_{\lambda_a}(\ell)
+\big(1-\langle\alpha_a,\mathcal Q_\ell(|\alpha_a\rangle
+\langle\alpha_a|)\alpha_a\rangle\big)\le u.
+$$
+
+Every summand is nonnegative, and the input count zero has probability $p_{\lambda_a}(0)=e^{-\lambda_a}\ge e^{-\nu/4}$ at every label. Therefore
+
+$$
+1-\langle\alpha_a,\mathcal Q_0(|\alpha_a\rangle\langle\alpha_a|)\alpha_a\rangle
+\le e^{\nu/4}u
+\qquad (|a|\le1).
+\tag{18.6}
+$$
+
+Supplying count zero before encoding is a parameter-independent channel and preserves the same storage constraint. The conditional pure-state reconstruction channel $\mathcal Q_0$ is thus common to all the oscillator hypotheses. The argument also applies when $\lambda_{\pm1}=0$, since it uses only the uniformly positive zero-count probabilities.
+
+For $m\ge1$ let $d=m+1$ and choose $d$ equally spaced amplitudes $\beta_i=-A+2Ai/m$ for $0\le i\le m$, corresponding to labels $a_i=\beta_i/A$. Their vectors $\psi_i=|\beta_i\rangle$ have nonzero pairwise overlaps. Restrict the input of $\mathcal Q_0$ to their span $\mathcal H$. With $P_{\mathcal H}$ its orthogonal projection, complete the compression of the decoded oscillator to a channel by
+
+$$
+B\longmapsto P_{\mathcal H}BP_{\mathcal H}
+                  +\operatorname{Tr}[(I-P_{\mathcal H})B]\,\omega ,
+$$
+
+where $\omega$ is a fixed density on $\mathcal H$ and the output is identified with an operator on $\mathcal H$. This cannot increase any of the chosen pure-state infidelities, because each $\psi_i\in\mathcal H$ and the added term has nonnegative expectation.
+
+The vectors are linearly independent, as follows from their first $d$ number coefficients, forming the square matrix
+
+$$
+F_{ki}=e^{-\beta_i^2/2}\frac{\beta_i^k}{\sqrt{k!}},
+\qquad 0\le k,i\le m .
+$$
+
+Indeed $F$ factors as the diagonal factorial weights, the Vandermonde matrix $V_{ki}=\beta_i^k$ and the diagonal coherent weights. All factors are invertible. Their Gram matrix $G$ dominates $F^\dagger F$ since the remaining number coefficients add a positive semidefinite matrix. The smallest pairwise modulus is $\mu=e^{-2A^2}$ by $|\langle\beta_i,\beta_j\rangle|=e^{-(\beta_i-\beta_j)^2/2}$. Applying Lemma 18.2 on $\mathcal H$ to the completed channel and using (18.6) gives
+
+$$
+u\ge e^{-\nu/4}
+\left(\frac{g}{2[d+6(d-1)/\mu]}\right)^2,
+\qquad g=\lambda_{\min}(G).
+\tag{18.7}
+$$
+
+For an explicit bound on $g$, the columns of $V^{-{\mathsf T}}$ are the coefficient vectors of the Lagrange polynomials
+
+$$
+L_i(z)=\prod_{j\ne i}\frac{z-\beta_j}{\beta_i-\beta_j}.
+$$
+
+The sum of absolute coefficients of each numerator is at most $\prod_{j\ne i}(1+|\beta_j|)\le(1+A)^m$. The absolute denominator is $(2A/m)^m i!(m-i)!\ge(2A/m)^m$. Hence every coefficient is bounded in modulus by $[(1+A)m/(2A)]^m$. Bounding the operator norm by the Hilbert–Schmidt norm of the $d\times d$ matrix gives $\|V^{-1}\|\le d[(1+A)m/(2A)]^m$. Restoring the factorial and coherent diagonal weights and using $\sqrt{m!}\le m^{m/2}$ yields
+
+$$
+\begin{aligned}
+\|F^{-1}\|&\le e^{A^2/2}\sqrt{m!}\,d
+                     \left(\frac{(1+A)m}{2A}\right)^m,\\
+g&\ge\|F^{-1}\|^{-2}
+\ge e^{-A^2}d^{-2}\left(\frac{2A}{1+A}\right)^{2m}m^{-3m}.
+\end{aligned}
+\tag{18.8}
+$$
+
+Combining (18.7) and (18.8), every $m$-dimensional memory scheme on the limit experiment satisfies
+
+$$
+u\ge b_m:=
+e^{-\nu/4}
+\left(
+\frac{e^{-A^2}(m+1)^{-2}(2A/(1+A))^{2m}m^{-3m}}
+ {2[(m+1)+6m e^{2A^2}]}
+\right)^2
+\ge \exp\big(-C_{\nu,\xi}m\log(m+1)\big)
+\tag{18.9}
+$$
+
+for some finite positive constant $C_{\nu,\xi}$ independent of $m$. The final inequality follows by taking logarithms, since the $m$-dependent terms have order at most $m\log(m+1)$ and $A>0$ is fixed.
+
