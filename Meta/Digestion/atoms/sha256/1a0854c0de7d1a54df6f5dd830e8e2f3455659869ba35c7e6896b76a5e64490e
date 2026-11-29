@@ -1,0 +1,84 @@
+**Theorem 14.1 (Environment-entropy endpoint bound).** In the setting of §14.1, let $S=S(\sigma_E)=-\operatorname{Tr}[\sigma_E\log\sigma_E]$ for the actual environment marginal $\sigma_E=\operatorname{Tr}_B\sigma$. For $0<\varepsilon\le M$ set $a=(\sqrt{2M\varepsilon}+\varepsilon)^2$. Then
+
+$$
+\pi\{|\lambda|\ge M-\varepsilon\}\le T_\varepsilon,\qquad
+T_\varepsilon=\min\left\{1,\frac{4a}{H_0}
+\left[2+S+\log\left(1+\frac{4bM^2}{a}\right)\right]\right\}.
+\tag{14.2}
+$$
+
+The bound allows arbitrary finite $\dim E$ and is uniform in the smallest joint and retained eigenvalues at fixed displayed parameters.
+
+Proof. Let $P_j=|j\rangle\langle j|\otimes I_B$ for an eigenbasis of $\sigma_E$ and $\tau_j=\operatorname{Tr}(P_j\sigma)>0$. The $\tau_j$ are its eigenvalues and sum to one. The orthogonal Hilbert–Schmidt projections $L_{P_j}$ commute with $A_v$ and $C_v$, since $P_j$ commutes with $Q,x$ and left and right actions commute. They therefore commute with $A_v^{-1/2}$, $B_v$ and every spectral projection $F$ of $B_v$. Thus $\|Fz_v\|_{\rm HS}^2=\sum_j\|FL_{P_j}z_v\|_{\rm HS}^2$.
+
+For small $v$, $A_v\ge L_Q$ and $\|B_v\|\le M$ give the bound $\|FL_{P_j}z_v\|_{\rm HS}^2\le K_j$ for every $F$, where
+
+$$
+K_j=2\|L_Q^{-1/2}(P_jX)\|_{\rm HS}^2+
+2M^2\|L_Q^{-1/2}(P_j\sigma)\|_{\rm HS}^2.
+$$
+
+Pinching $\sigma$ in a retained eigenbasis of $N\sigma$ gives $\sigma\le b$ times its pinching by Cauchy–Schwarz on the $b$ summands of a vector. Each diagonal environment block is bounded by its trace times $I_E$, so $\sigma\le bQ$ and $Q^{-1}\le b\sigma^{-1}$. Writing $W=\sigma^{-1/2}X\sigma^{-1/2}$ gives $\operatorname{Tr}X\sigma^{-1}X=\operatorname{Tr}\sigma W^2\le M^2$. Orthogonality and commutation with $L_Q$ now give
+
+$$
+\sum_jK_j=2\operatorname{Tr}XQ^{-1}X+2M^2\operatorname{Tr}\sigma Q^{-1}\sigma
+\le 4bM^2.
+$$
+
+For the other two estimates take $F=\mathbf 1_{[M-\varepsilon,M]}(B_v)$, $P=P_j$, $\tau=\tau_j$, $D=M\sigma-X\ge0$, and $D_B=MQ-x\ge0$. Since $MA_v-C_v=L_{D_B}+vR_D$ and $F(MI-B_v)F\le\varepsilon F$, compression of the positive summands gives
+
+$$
+F A_v^{-1/2} R_D A_v^{-1/2} F\le (\varepsilon/v) F,\qquad
+F A_v^{-1/2} L_{D_B} A_v^{-1/2} F\le \varepsilon F.
+\tag{14.3}
+$$
+
+At intermediate $v$ use
+
+$$
+FL_P z_v=(MI-B_v)F A_v^{-1/2}R_\sigma(P)
+-F A_v^{-1/2}R_D(P).
+$$
+
+By (14.3), $\|FA_v^{-1/2}R_D^{1/2}\|_{\rm op}^2\le\varepsilon/v$. Also $\|R_D^{1/2}(P)\|_{\rm HS}^2=\operatorname{Tr}PDP\le2M\tau$. The inequality $A_v\ge vR_\sigma$ gives $\|A_v^{-1/2}R_\sigma(P)\|_{\rm HS}^2\le\operatorname{Tr}P\sigma P/v=\tau/v$. Since $\|(MI-B_v)F\|\le\varepsilon$, the triangle inequality gives
+
+$$
+\|FL_P z_v\|_{\rm HS}^2\le a\tau/v.
+$$
+
+For large $v$ apply $B_vA_v^{-1/2}A_v=A_v^{-1/2}C_v$ to $P$. Using $A_v(P)=QP+vP\sigma$ and $C_v(P)=xP+vPX$ yields
+
+$$
+vFL_P z_v=(B_v-MI)F A_v^{-1/2}L_Q(P)
++F A_v^{-1/2}L_{D_B}(P).
+$$
+
+The rank-one environment projection gives $\operatorname{Tr}PQP=\operatorname{Tr}\sigma=1$ and $\operatorname{Tr}PxP=\operatorname{Tr}X=0$, hence $\operatorname{Tr}PD_BP=M$. The inequality $A_v\ge L_Q$ gives $\|A_v^{-1/2}L_Q(P)\|_{\rm HS}^2\le1$. Factoring the second term through $L_{D_B}^{1/2}$ in (14.3) bounds its norm by $\sqrt{M\varepsilon}$. Thus
+
+$$
+\|FL_P z_v\|_{\rm HS}^2\le(\sqrt{M\varepsilon}+\varepsilon)^2/v^2\le a/v^2.
+$$
+
+Replacing $X$ by $-X$ negates $B_v,z_v$ and exchanges the two endpoints while preserving $\tau_j,K_j$. The three estimates therefore hold at either endpoint.
+
+For either tail put $K'_j=K_j+a\tau_j^2$ and split its $j$th integral at $v_0=a\tau_j/K'_j\le v_1=1/\tau_j$. Integrating $K'_j$, $a\tau_j/v$, and $a/v^2$ on the three successive intervals gives
+
+$$
+\int_0^\infty\|FL_{P_j}z_v\|_{\rm HS}^2\,dv
+\le a\tau_j\left[2+\log\left(\frac{K'_j}{a\tau_j^2}\right)\right].
+$$
+
+Extract one power of $\tau_j$ from the logarithm and apply Jensen with weights $\tau_j$ to the remaining sum.
+
+$$
+\begin{aligned}
+\sum_j\tau_j\log\left(\frac{K'_j}{a\tau_j^2}\right)
+&=\sum_j\tau_j\log\left(\frac{K'_j}{a\tau_j}\right)
+-\sum_j\tau_j\log\tau_j\\
+&\le \log\left(\sum_j K'_j/a\right)+S\\
+&\le \log(1+4bM^2/a)+S.
+\end{aligned}
+$$
+
+The last step uses $\sum_j\tau_j^2\le1$. Add the two tail estimates and normalize by $H_0/2$ to obtain (14.2).
+

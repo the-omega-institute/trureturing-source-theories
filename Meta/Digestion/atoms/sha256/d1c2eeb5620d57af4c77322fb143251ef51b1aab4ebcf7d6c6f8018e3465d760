@@ -1,0 +1,6 @@
+### 11.7 Sources and verification
+
+The ordinary recovery convention is the partial-trace instance of Petz's channel recovery formula. [Petz, *Sufficiency of channels over von Neumann algebras*](https://doi.org/10.1093/qmath/39.1.97)
+
+Review `fac4dd900e4154acf8534d22`, attempt 1, verified the flagged determinant argument and derived the coherent complete-erasure extension and improved coefficient. Review `663d80464792b8a942002dae`, attempt 1, independently checked the half-density and POVM comparisons, the improved erasure bound, the sector normalizations and power bound, and the physical witness through the exact tensor trace-distance limit underlying (11.8). The attaining label-and-qubit measurement, entropy expansion with $\Delta_T=\Delta$, and faithful variant are additional derivations on that witness. Review `36f213dd15a16d9e26e2cf9f`, attempt 1, independently checked the general square-root bound, the coherent three-label witness, its exact entropy equality and risk, and its faithful approximation. The two-label version follows by grouping two labels while the retained occupations still distinguish the transported mass. Each power is optimal within its stated class. The displayed prefactors are upper bounds. The risk limit compares the two encoded benchmarks.
+

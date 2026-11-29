@@ -1,0 +1,54 @@
+**Corollary 14.2 (Physical secant constraint).** Assume $0<M<1$ and let $\rho=\sigma+X$. Write $d=D(\rho\Vert\sigma)-D(N\rho\Vert N\sigma)$ and $h=D(\sigma\Vert\rho)-D(N\sigma\Vert N\rho)$. Put $q=h/d$ and $\alpha=H_0/(d+h)-1$. For $0<\varepsilon\le M$ define
+
+$$
+G_\varepsilon=\frac{(1-T_\varepsilon)(2M\varepsilon-\varepsilon^2)}{(1-M^2)(1+M)^2}.
+$$
+
+Then $d>0$ and
+
+$$
+1+\alpha\le\frac{2[2-q(1-M^2)]}{(1+q)[1+(1-M^2)G_\varepsilon]}.
+\tag{14.4}
+$$
+
+If $q\ge1$, write $r=H_0/M^2$ and $L=2+S+\log(1+128b/r)$. Then
+
+$$
+M^2-\alpha\ge \frac{H_0}{768L}.
+\tag{14.5}
+$$
+
+Proof. Differentiating the joint and retained trace entropies shows that the two Bregman remainders of $\mathcal F$ are the forward and reverse losses of the physical pair. Apply (14.1) at $t=1$ to get $d=(H_0/2)\mathbb E y$ for $y=(1+\lambda)^{-1}$. For $h$, subtract the remainder's value from its derivative at $t=1$. The difference for $t^2/(1+t\lambda)$ is $(1+\lambda)^{-2}$, so $h=(H_0/2)\mathbb E y^2$. In particular $c=\mathbb E y=2d/H_0>0$ and $\mathbb E y^2=qc$.
+
+Write $e=y-1$, $e_-=-M/(1+M)$ and $e_+=M/(1-M)$. The secant defect satisfies
+
+$$
+g=(e-e_-)(e_+-e)=\frac{M^2-\lambda^2}{(1-M^2)(1+\lambda)^2}\ge0.
+$$
+
+On $|\lambda|<M-\varepsilon$, its numerator is at least $2M\varepsilon-\varepsilon^2$ and its denominator is at most $(1-M^2)(1+M)^2$. Hence $\mathbb E g\ge G_\varepsilon$ by (14.2). Expanding the product in $y$ gives
+
+$$
+\left[\frac{2}{1-M^2}-q\right]c=\frac{1}{1-M^2}+\mathbb E g .
+$$
+
+The coefficient of $c$ is positive. Substituting this identity into $1+\alpha=2/[(1+q)c]$ proves (14.4). For $q\ge1$ its numerator divided by $1+q$ is at most $1+M^2$, as it decreases in $q$. Also $T_\varepsilon\to0$ as $\varepsilon\downarrow0$ for each fixed admissible pair. Thus the law gives zero mass to the endpoints and the secant correction is strictly positive for sufficiently small $\varepsilon$.
+
+To get (14.5), first note $0<r\le1$. The scalar divided difference of $\log$ at positive $p,s$ is $\int_0^1[(1-t)p+ts]^{-1}dt\le(1/p+1/s)/2$ by convexity of the reciprocal. Diagonalizing $\sigma$ therefore bounds the joint BKM quadratic form by $\operatorname{Tr}X\sigma^{-1}X\le M^2$. The retained BKM quadratic form is nonnegative and is subtracted in $H_0$.
+
+Set $u=r/(96L)$ and $\varepsilon=Mu$, so $0<u\le1$. Then $a=M^2u(\sqrt2+\sqrt u)^2\le6M^2u$. For $s>0$ the function $s[2+S+\log(1+4bM^2/s)]$ increases, since its derivative is $2+S+\log(1+4bM^2/s)-4bM^2/(s+4bM^2)>0$. Consequently
+
+$$
+T_\varepsilon
+\le\frac{24u}{r}\big[2+S+\log(1+64bL/r)\big]
+\le\frac{24u}{r}(L+\log L)\le\frac12.
+$$
+
+Here $1+64bL/r\le L(1+128b/r)$ and $\log L\le L$ because $L\ge1$. With $k=(1-M^2)G_\varepsilon$ we have
+
+$$
+\frac{M^2u}{8}\le k=\frac{(1-T_\varepsilon)M^2(2u-u^2)}{(1+M)^2}\le M^2.
+$$
+
+The lower bound uses $2u-u^2\ge u$ and $(1+M)^2\le4$. At $q\ge1$, (14.4) gives $M^2-\alpha\ge(1+M^2)k/(1+k)\ge k$. Now $M^2u/8=H_0/(768L)$ as claimed. In particular, at fixed $b$, an entropy bound and a positive lower bound on $H_0/M^2$ give a uniform relative separation of $\alpha/M^2$ from one when $q\ge1$.
+

@@ -1,0 +1,32 @@
+**Theorem 11.3 (Complete erasure of a coherent environment).** For $F=\mathbb C$ and $T=\operatorname{Tr}_E$, set $K=1+\sqrt2$. Then for every joint reference in the stated setting,
+$$
+d_{\rm B}^2(Y_0,P)\le (K+1/4)\Gamma,\qquad
+\|Y_0^{\otimes N}-P^{\otimes N}\|_1\le\min\{2,2\sqrt{(K+1/4)N\Gamma}\}.
+\tag{11.5}
+$$
+This includes singular $P$ and arbitrary reference coherences. In the bounded $N\Delta$ window, $\Gamma=o(\Delta)$ suffices for vanishing benchmark replacement error.
+
+Proof. First let $L=|e\rangle\langle e|/q$ for unit $e$ and $q=\langle e,Qe\rangle$. Use a retained basis starting with $e$ and write the roots in retained-index blocks,
+$$
+\sqrt\sigma=\begin{pmatrix}A&B_0^\dagger\\ B_0&C_0\end{pmatrix},\qquad
+\sqrt Q=\begin{pmatrix}a&\bar b\\ b&c\end{pmatrix}.
+$$
+Here $A,B_0,C_0$ are environmental Hilbert–Schmidt vectors, with $A,C_0$ Hermitian. Squaring the roots and taking the environmental trace gives
+$$
+\delta=a^2-\|A\|_2^2=c^2-\|C_0\|_2^2=\|B_0\|_2^2-|b|^2,\qquad
+(a+c)b=\operatorname{Tr}((A+C_0)B_0).
+$$
+The first diagonal entry of the benchmark difference gives $\Gamma=\delta/q^2$. Set $h=(A+C_0)/(a+c)$, so $\|h\|_2\le1$ by $\delta\ge0$ and $\langle h,B_0\rangle=b$. With $t=(1-\|h\|_2^2)|b|^2$, expanding the squared norms gives $\|B_0-bh\|_2^2=\delta-t$ and $\|A-ah\|_2^2=ac(1-\|h\|_2^2)-\delta$. Thus $0\le t\le\delta$ and
+$$
+\|a B_0-bA\|_2\le a\sqrt{\delta-t}+\sqrt{ac\,t}
+\le\sqrt{(a^2+ac)\delta}.
+$$
+The recomputed state is the projector onto $v=(a,b)^{\mathsf T}/\sqrt q$, where $q=a^2+|b|^2$. The transported state is the partial trace of the first block column times its adjoint, divided by $q$. Its mass on $(-\bar b,a)^{\mathsf T}/\sqrt q$ is therefore $\|aB_0-bA\|_2^2/q^2$. Since $f(Y_0,P)^2=\langle v,Y_0v\rangle$, this proves the rank-one estimate
+$$
+d_{\rm B}^2(Y_0,P)\le 2(a^2+ac)\Gamma\le K\Gamma.
+\tag{11.6}
+$$
+The last inequality uses $a^2+c^2\le\operatorname{Tr}Q=1$ and the largest eigenvalue $K/2$ of $\left(\begin{smallmatrix}1&1/2\\1/2&0\end{smallmatrix}\right)$.
+
+For general $L$ let $m=\lambda_{\min}(L)\in[0,1]$. At $m=1$, $L=I$ and the benchmarks coincide. Otherwise $L=mI+(1-m)L_*$ with $L_*$ rank one and $\operatorname{Tr}(QL_*)=1$. For any encoder the two benchmarks then mix those for $L_*$ with the shared component $m\sigma'$. Because $\mathcal D(I)=0$, $\Gamma=(1-m)^2\Gamma_*$. Joint concavity of root fidelity bounds the Bures square by $(1-m)d_{\rm B,*}^2$. In complete erasure this gives coefficient $K/(1-m)$. For $0<m<1$, (11.3) also gives $1/(4m)$. Their minimum is bounded by their common value $K+1/4$ at $m=1/(1+4K)$. The endpoint $m=0$ follows from (11.6), and (11.4) gives the tensor bound.
+

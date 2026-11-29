@@ -1,0 +1,23 @@
+**Theorem 11.1 (The Pauli Gram defect).** For every such pair and channel,
+$$
+\Gamma=\operatorname{Tr}_B L\bigl(\operatorname{Tr}_F Y_1-\operatorname{Tr}_E Y\bigr)\ge0,
+\qquad \|Y_1-Y_0\|_1^2\le\Gamma.
+\tag{11.1}
+$$
+In particular, equality of the retained benchmark marginals at the actual $P$ is equivalent to $Y_0=Y_1$.
+
+Proof. On complex Hilbert–Schmidt spaces let $\mathcal L_\omega,\mathcal R_\omega$ denote left and right multiplication by $\omega$, and let $\mathcal K_\omega(X)=\sqrt\omega X\sqrt\omega$. The block operator with diagonal $\mathcal L_\sigma,\mathcal R_\sigma$ and off-diagonal $\mathcal K_\sigma$ is positive by factoring it with the column $(\mathcal L_\sigma^{1/2},\mathcal R_\sigma^{1/2})^{\mathsf T}$. Conjugate by $\operatorname{diag}(\Phi,\Phi)$. Unital Schwarz for $\Phi^\dagger$ bounds the resulting diagonals above by $\mathcal L_{\sigma'},\mathcal R_{\sigma'}$. For the left diagonal the quadratic form is bounded by $\operatorname{Tr}\sigma\,\Phi^\dagger(XX^\dagger)=\operatorname{Tr}\sigma'XX^\dagger$, and the right diagonal uses $X^\dagger X$ instead.
+
+Write $U=\Phi\mathcal K_\sigma\Phi^\dagger\succeq0$ for the off-diagonal operator. Add $tI$ to the enlarged diagonals to obtain commuting positive definite operators $A_t,B_t$. The Schur complement gives $(A_t^{-1/2}UA_t^{-1/2})^2\preceq A_t^{-1/2}B_t A_t^{-1/2}$. Monotonicity of the positive square root gives $U\preceq A_t^{1/2}B_t^{1/2}$. Let $t\downarrow0$. Thus, including for singular references,
+$$
+0\preceq\mathcal D:=\mathcal K_{\sigma'}-\Phi\mathcal K_\sigma\Phi^\dagger
+\preceq\mathcal K_{\sigma'},\qquad \mathcal D(I)=0.
+$$
+The identity follows from $\Phi^\dagger(I)=I$ and $\Phi(\sigma)=\sigma'$. For $\widehat L=I_F\otimes L$, the adjoint sends $\widehat L$ to $I_E\otimes L$. Hence $\mathcal D\widehat L=Y_1-Y_0$ and $\Gamma=\langle\widehat L,\mathcal D\widehat L\rangle$. For every Hermitian $H$,
+$$
+|\operatorname{Tr}H(Y_1-Y_0)|^2\le\Gamma\langle H,\mathcal D H\rangle
+\le\Gamma\operatorname{Tr}(\sigma'H^2).
+\tag{11.2}
+$$
+The last step uses $\sqrt{s_i s_j}\le(s_i+s_j)/2$ in a $\sigma'$ eigenbasis. Taking the supremum over Hermitian contractions gives (11.1). The three standard Pauli matrices $X_i$ are unscaled, with $\operatorname{Tr}X_iX_j=2\delta_{ij}$. Their lifts $\widehat X_i=I_F\otimes X_i$ give the real positive semidefinite matrix $G_{ij}=\langle\widehat X_i,\mathcal D\widehat X_j\rangle$. If $L=\ell_0 I+\sum_i\ell_iX_i$, then $\Gamma=\ell^{\mathsf T}G\ell$ by $\mathcal D(I)=0$.
+

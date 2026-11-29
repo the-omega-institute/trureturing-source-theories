@@ -1,0 +1,48 @@
+### 14.1 The physical resolvent law
+
+Use the factor order $E\otimes B$ of Definition 2.1. The channel is the finite CPTP partial trace $N=\operatorname{Tr}_E$, with $N^\dagger(Y)=I_E\otimes Y$. Let $\sigma>0$ be a joint density, $X=X^\dagger$ with $\operatorname{Tr}X=0$, and $b=\dim B$. Put
+
+$$
+\begin{gathered}
+U_t=\sigma+tX,\qquad Q=I_E\otimes N\sigma,\qquad x=I_E\otimes NX,\qquad Q_t=Q+tx,\\
+M=\|\sigma^{-1/2}X\sigma^{-1/2}\|>0,\qquad
+\mathcal F(U)=\operatorname{Tr}[U\log U]-\operatorname{Tr}[(NU)\log(NU)],\qquad
+H_0=\left.\frac{d^2}{dt^2}\mathcal F(U_t)\right|_{t=0}>0.
+\end{gathered}
+$$
+
+On the complex Hilbert–Schmidt space let $L_A(Y)=AY$ and $R_A(Y)=YA$. For $v>0$ define
+
+$$
+A_v=L_Q+vR_\sigma,\qquad C_v=L_x+vR_X,\qquad
+B_v=A_v^{-1/2}C_vA_v^{-1/2},\qquad
+z_v=A_v^{-1/2}(X-C_vA_v^{-1}\sigma).
+$$
+
+Left and right multiplication by Hermitian matrices are self-adjoint on this space and are positive semidefinite as operators when their multipliers are positive semidefinite. Since $-M\sigma\le X\le M\sigma$ and $N$ is positive, $-MA_v\le C_v\le MA_v$ and $\operatorname{spec}(B_v)\subseteq[-M,M]$.
+
+For $U_t>0$ the relative modular operator is $L_{Q_t}R_{U_t}^{-1}$. Its negative logarithm paired against $U_t^{1/2}$ yields $\mathcal F(U_t)$, since $\operatorname{Tr}[U_t\log Q_t]=\operatorname{Tr}[(NU_t)\log(NU_t)]$. The negative-log integral gives
+
+$$
+\mathcal F(U_t)=\int_0^\infty
+\left(\langle U_t,(A_v+tC_v)^{-1}U_t\rangle_{\rm HS}
+-\frac{\operatorname{Tr}U_t}{1+v}\right)\,dv.
+$$
+
+Indeed the modular resolvent factors as $R_{U_t}^{1/2}(A_v+tC_v)^{-1}R_{U_t}^{1/2}$ and $R_{U_t}^{1/2}(U_t^{1/2})=U_t$. With $w_v=A_v^{-1}\sigma$, one has $U_t=(A_v+tC_v)w_v+tA_v^{1/2}z_v$. Expanding gives affine terms in $t$ and the remainder
+
+$$
+\mathcal F(U_t)-\mathcal F(\sigma)-t\left.\frac{d}{ds}\mathcal F(U_s)\right|_{s=0}
+=t^2\int_0^\infty\langle z_v,(I+tB_v)^{-1}z_v\rangle_{\rm HS}\,dv.
+\tag{14.1}
+$$
+
+For each fixed faithful pair, $z_v$ is bounded near zero and $w_v=v^{-1}I+O(v^{-2})$ as $v\to\infty$. Then $X-C_vw_v=O(v^{-1})$ and $z_v=O(v^{-3/2})$. For any $U_t>0$, the inequality $U_t\ge c_t\sigma$ for some $c_t>0$ gives $I+tB_v\ge c_t I$ by positivity of $N$. These bounds justify integration of the remainder and extraction of its $t^2$ coefficient at zero. In particular $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv=H_0/2$. The probability law in (14.1) is
+
+$$
+\pi(J)=\frac{2}{H_0}\int_0^\infty
+\|\mathbf 1_J(B_v)z_v\|_{\rm HS}^2\,dv
+$$
+
+for Borel $J\subseteq[-M,M]$.
+
