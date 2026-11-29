@@ -2061,3 +2061,220 @@ Projecting a purification of the input with $\Pi_{N,K}$ and normalizing gives sq
 Independent mathematical reviews checked the uniform limit, the composite risk and the sequential memory construction.
 
 ## 追加锚（本行以下为增补区）
+
+## 18. Sharp quantum memory order for critical reconstruction
+
+Continue under (17.1), with $0<\xi^2\le\nu<\infty$, and write $A=\xi/2$, $\alpha_a=aA$ and $\lambda_a=(\nu-a^2\xi^2)/4$ for $|a|\le1$. We consider simultaneous reconstruction of the actual recovered experiment $a\mapsto Y_{N,a}^{\otimes N}$ in half trace distance $d_{\rm tr}$. An encoder stores a quantum register of dimension at most $m$ together with a classical record. The decoder acts on the stored quantum register conditional on that record. Both maps are independent of $a$. The classical record may have arbitrarily many outcomes, including a measurable record with a measurable family of conditional decoder channels. Its size is unrestricted in the lower bound.
+
+For each tolerance $\varepsilon>0$ let $m_*(\varepsilon)$ be the least positive integer $m$ for which there is a sequence of such encoder-decoder channels $\mathcal R_N$ satisfying
+
+$$
+\limsup_{N\to\infty}\sup_{|a|\le1}
+d_{\rm tr}\big(\mathcal R_N(Y_{N,a}^{\otimes N}),Y_{N,a}^{\otimes N}\big)
+\le\varepsilon .
+\tag{18.1}
+$$
+
+An $m$ is chosen independently of $N$ for each $\varepsilon$.
+
+**Theorem 18.1 (Quantum memory for uniform reconstruction).** In the critical experiment (17.1), the quantum dimension satisfies
+
+$$
+m_*(\varepsilon)=\Theta_{\nu,\xi}\left(
+\frac{\log(1/\varepsilon)}{\log\log(1/\varepsilon)}
+\right)
+\qquad(\varepsilon\downarrow0).
+\tag{18.2}
+$$
+
+The upper order is attained by the one-pass spin recursion of Theorem 17.5, with a bounded classical label and the decoder of Theorem 17.2. The lower order holds for arbitrary joint encoders and arbitrary classical records. In particular, it includes the boundary $\xi^2=\nu$.
+
+### 18.1 A finite-vector quantum memory bound
+
+**Lemma 18.2 (Reconstruction of overlapping pure states).** Let $m\ge1$, $d=m+1$, and let $\psi_0,\ldots,\psi_m$ be unit vectors spanning a $d$-dimensional space $\mathcal H$. Let $G=(\langle\psi_i,\psi_j\rangle)_{i,j=0}^m$, $g=\lambda_{\min}(G)>0$ and $\mu=\min_{i,j}|\langle\psi_i,\psi_j\rangle|>0$. For a channel $\mathcal R$ on $\mathcal H$ that factors through a quantum register of dimension at most $m$ and an arbitrary classical record, define
+
+$$
+f=\max_{0\le i\le m}\big(1-\langle\psi_i,
+  \mathcal R(|\psi_i\rangle\langle\psi_i|)\psi_i\rangle\big).
+$$
+
+Then
+
+$$
+f\ge \left(\frac{g}{2[d+6(d-1)/\mu]}\right)^2 .
+\tag{18.3}
+$$
+
+Proof. First suppose the record is finite. The encoder is an instrument with completely positive maps $\mathcal E_\ell$ into $M_m$ whose sum is trace preserving, and the conditional decoders $\mathcal D_\ell$ are channels from $M_m$ into $M_d$. Padding a smaller memory register is allowed. The channel $\mathcal R=\sum_\ell\mathcal D_\ell\mathcal E_\ell$ has a Kraus representation with matrices $B_x$ on $\mathcal H$ of rank at most $m$, since each composite Kraus matrix is the product of a matrix from $\mathcal H$ to $\mathbb C^m$ and a matrix back to $\mathcal H$. Trace preservation gives $\sum_x B_x^\dagger B_x=I_{\mathcal H}$.
+
+For every $i$ write $B_x\psi_i=c_{x,i}\psi_i+r_{x,i}$ with $\langle\psi_i,r_{x,i}\rangle=0$. In the Kraus space with orthonormal basis $|x\rangle$ set $c_i=\sum_x c_{x,i}|x\rangle$ and $R_i=\sum_x r_{x,i}\otimes|x\rangle$. The Stinespring isometry sends $\psi_i$ to $\psi_i\otimes c_i+R_i$. Consequently
+
+$$
+1-f\le\|c_i\|^2
+=\langle\psi_i,\mathcal R(|\psi_i\rangle\langle\psi_i|)\psi_i\rangle
+\le1,\qquad
+\|R_i\|^2=1-\|c_i\|^2\le f.
+$$
+
+Its preservation of the inner product of $\psi_i$ and $\psi_0$ gives
+
+$$
+\begin{aligned}
+\langle\psi_i,\psi_0\rangle(1-\langle c_i,c_0\rangle)
+={}&\langle\psi_i\otimes c_i,R_0\rangle
++\langle R_i,\psi_0\otimes c_0\rangle+\langle R_i,R_0\rangle .
+\end{aligned}
+$$
+
+Each of the first two terms has absolute value at most $\sqrt f$ and the last at most $f$. Using $\|c_i\|,\|c_0\|\le1$ therefore yields
+
+$$
+|1-\langle c_i,c_0\rangle|\le\frac{2\sqrt f+f}{\mu},
+\qquad
+\|c_i-c_0\|^2\le\frac{4\sqrt f+2f}{\mu}.
+\tag{18.4}
+$$
+
+The frame operator $\sum_i|\psi_i\rangle\langle\psi_i|$ has the same eigenvalues as $G$ because the $d$ vectors form a basis, so it is at least $gI_{\mathcal H}$. Since $\operatorname{rank}B_x\le m<d$, for each $x$ there is a unit vector $h_x\in\ker B_x$. Thus $\|B_x-c_{x,0}I_{\mathcal H}\|_{\rm HS}^2\ge\|(B_x-c_{x,0}I_{\mathcal H})h_x\|^2=|c_{x,0}|^2$, where $\|\cdot\|_{\rm HS}$ is the Hilbert–Schmidt norm. Applying the frame bound to each of these matrices and summing gives
+
+$$
+\begin{aligned}
+g(1-f)
+&\le g\sum_x |c_{x,0}|^2
+\le g\sum_x\|B_x-c_{x,0}I_{\mathcal H}\|_{\rm HS}^2\\
+&\le\sum_{i,x}\|(B_x-c_{x,0}I_{\mathcal H})\psi_i\|^2\\
+&=\sum_i\big(\|c_i-c_0\|^2+\|R_i\|^2\big)
+\le df+(d-1)\frac{4\sqrt f+2f}{\mu}.
+\end{aligned}
+\tag{18.5}
+$$
+
+The equality uses $r_{x,i}\perp\psi_i$, and the $i=0$ coefficient difference vanishes. If $f\le1/2$, then $1-f\ge1/2$ and $f\le\sqrt f$, giving $g/2\le[d+6(d-1)/\mu]\sqrt f$. This proves (18.3) in that case. If $f>1/2$, (18.3) holds since $g\le1$ by $\operatorname{Tr}G=d$ and $d\ge2$.
+
+For a general classical record, let $\mathcal E$ be the instrument on its outcome space and $\ell\mapsto\mathcal D_\ell$ the measurable family of channels from $M_m$ into $M_d$. This includes finite, countable and standard Borel records. The set of these channels is compact in the induced trace norm $\|\cdot\|_{1\to1}$, by finite dimensionality and the closed bounded set of channel Choi matrices. For any $\delta>0$ partition this channel space into finitely many measurable sets of diameter at most $\delta$, and choose one channel representative in each nonempty set. Pull the partition back along $\ell\mapsto\mathcal D_\ell$ and aggregate the instrument over each resulting record set. The new decoder chooses the representative channel for that set. It defines a finite-record encoder-decoder pair with the same quantum dimension. For every input density $\rho$, the encoder's positive matrix-valued output measure $\mathcal E(d\ell)(\rho)$ has total trace one. The decoder replacement changes the output by at most
+
+$$
+\int \delta\,\operatorname{Tr}\big(\mathcal E(d\ell)(\rho)\big)=\delta
+$$
+
+in trace norm. In finite matrix dimension this integral estimate follows by using the positive matrix density of the output measure with respect to its scalar trace measure. Thus the changed maximum infidelity differs from $f$ by at most $\delta$. Apply (18.3) to the finite approximation and let $\delta\downarrow0$. This proves the bound for arbitrary such records.
+
+### 18.2 The common zero count and coherent Gram bound
+
+Consider a channel $\mathcal R$ on the limit experiment $\Omega_a$ of (17.3) using quantum memory dimension at most $m$ and an arbitrary classical record, and set
+
+$$
+u=\sup_{|a|\le1}d_{\rm tr}(\mathcal R(\Omega_a),\Omega_a).
+$$
+
+Discard the decoded count. Contractivity and the rank-one test $|\alpha_a\rangle\langle\alpha_a|$ imply that the decoded oscillator has infidelity at most $u$ against that pure state. Writing $\mathcal Q_\ell$ for the oscillator-to-oscillator channel obtained by supplying a fixed input count $\ell$ and discarding the output count, this infidelity is
+
+$$
+\sum_{\ell\ge0}p_{\lambda_a}(\ell)
+\big(1-\langle\alpha_a,\mathcal Q_\ell(|\alpha_a\rangle
+\langle\alpha_a|)\alpha_a\rangle\big)\le u.
+$$
+
+Every summand is nonnegative, and the input count zero has probability $p_{\lambda_a}(0)=e^{-\lambda_a}\ge e^{-\nu/4}$ at every label. Therefore
+
+$$
+1-\langle\alpha_a,\mathcal Q_0(|\alpha_a\rangle\langle\alpha_a|)\alpha_a\rangle
+\le e^{\nu/4}u
+\qquad (|a|\le1).
+\tag{18.6}
+$$
+
+Supplying count zero before encoding is a parameter-independent channel and preserves the same storage constraint. The conditional pure-state reconstruction channel $\mathcal Q_0$ is thus common to all the oscillator hypotheses. The argument also applies when $\lambda_{\pm1}=0$, since it uses only the uniformly positive zero-count probabilities.
+
+For $m\ge1$ let $d=m+1$ and choose $d$ equally spaced amplitudes $\beta_i=-A+2Ai/m$ for $0\le i\le m$, corresponding to labels $a_i=\beta_i/A$. Their vectors $\psi_i=|\beta_i\rangle$ have nonzero pairwise overlaps. Restrict the input of $\mathcal Q_0$ to their span $\mathcal H$. With $P_{\mathcal H}$ its orthogonal projection, complete the compression of the decoded oscillator to a channel by
+
+$$
+B\longmapsto P_{\mathcal H}BP_{\mathcal H}
+                  +\operatorname{Tr}[(I-P_{\mathcal H})B]\,\omega ,
+$$
+
+where $\omega$ is a fixed density on $\mathcal H$ and the output is identified with an operator on $\mathcal H$. This cannot increase any of the chosen pure-state infidelities, because each $\psi_i\in\mathcal H$ and the added term has nonnegative expectation.
+
+The vectors are linearly independent, as follows from their first $d$ number coefficients, forming the square matrix
+
+$$
+F_{ki}=e^{-\beta_i^2/2}\frac{\beta_i^k}{\sqrt{k!}},
+\qquad 0\le k,i\le m .
+$$
+
+Indeed $F$ factors as the diagonal factorial weights, the Vandermonde matrix $V_{ki}=\beta_i^k$ and the diagonal coherent weights. All factors are invertible. Their Gram matrix $G$ dominates $F^\dagger F$ since the remaining number coefficients add a positive semidefinite matrix. The smallest pairwise modulus is $\mu=e^{-2A^2}$ by $|\langle\beta_i,\beta_j\rangle|=e^{-(\beta_i-\beta_j)^2/2}$. Applying Lemma 18.2 on $\mathcal H$ to the completed channel and using (18.6) gives
+
+$$
+u\ge e^{-\nu/4}
+\left(\frac{g}{2[d+6(d-1)/\mu]}\right)^2,
+\qquad g=\lambda_{\min}(G).
+\tag{18.7}
+$$
+
+For an explicit bound on $g$, the columns of $V^{-{\mathsf T}}$ are the coefficient vectors of the Lagrange polynomials
+
+$$
+L_i(z)=\prod_{j\ne i}\frac{z-\beta_j}{\beta_i-\beta_j}.
+$$
+
+The sum of absolute coefficients of each numerator is at most $\prod_{j\ne i}(1+|\beta_j|)\le(1+A)^m$. The absolute denominator is $(2A/m)^m i!(m-i)!\ge(2A/m)^m$. Hence every coefficient is bounded in modulus by $[(1+A)m/(2A)]^m$. Bounding the operator norm by the Hilbert–Schmidt norm of the $d\times d$ matrix gives $\|V^{-1}\|\le d[(1+A)m/(2A)]^m$. Restoring the factorial and coherent diagonal weights and using $\sqrt{m!}\le m^{m/2}$ yields
+
+$$
+\begin{aligned}
+\|F^{-1}\|&\le e^{A^2/2}\sqrt{m!}\,d
+                     \left(\frac{(1+A)m}{2A}\right)^m,\\
+g&\ge\|F^{-1}\|^{-2}
+\ge e^{-A^2}d^{-2}\left(\frac{2A}{1+A}\right)^{2m}m^{-3m}.
+\end{aligned}
+\tag{18.8}
+$$
+
+Combining (18.7) and (18.8), every $m$-dimensional memory scheme on the limit experiment satisfies
+
+$$
+u\ge b_m:=
+e^{-\nu/4}
+\left(
+\frac{e^{-A^2}(m+1)^{-2}(2A/(1+A))^{2m}m^{-3m}}
+ {2[(m+1)+6m e^{2A^2}]}
+\right)^2
+\ge \exp\big(-C_{\nu,\xi}m\log(m+1)\big)
+\tag{18.9}
+$$
+
+for some finite positive constant $C_{\nu,\xi}$ independent of $m$. The final inequality follows by taking logarithms, since the $m$-dependent terms have order at most $m\log(m+1)$ and $A>0$ is fixed.
+
+### 18.3 Transfer to physical copies and the attaining sequential order
+
+Proof of Theorem 18.1. For any physical finite-copy reconstruction channel $\mathcal R_N$ with maximum error $u_N$ and quantum register dimension at most $m$, form the channel $T_N\mathcal R_N S_N$ on the limit experiment, using the two parameter-independent channels of Theorem 17.2. Its encoder first applies $S_N$, and its decoder finishes with $T_N$, so the intermediate quantum dimension and classical record are the same as for $\mathcal R_N$. By (17.3), contractivity and the triangle inequality,
+
+$$
+\sup_{|a|\le1}d_{\rm tr}\big(T_N\mathcal R_N S_N(\Omega_a),\Omega_a\big)
+\le u_N+2e_N.
+\tag{18.10}
+$$
+
+Consequently $u_N\ge b_m-2e_N$ by (18.9). For each fixed $m$, this proves that the liminf of the optimal physical error is at least $b_m$. A sequence satisfying (18.1) therefore has $\varepsilon\ge b_m$, which implies
+
+$$
+m\log(m+1)\ge C_{\nu,\xi}^{-1}\log(1/\varepsilon).
+$$
+
+Inverting this inequality for small $\varepsilon$ gives the lower order in (18.2).
+
+For the upper order choose a constant $M>\nu/4$, so that $N(1-\kappa_N)/2\le M$ for all sufficiently large $N$. Take the truncated sequential spin recursion $\widetilde T_{N,K}$ of Theorem 17.5 with $m=K+1\ge M$. It keeps the current deficit $L_t=t/2-J$ as a bounded classical label, stores $k=J-m_{\rm mag}$ coherently, where $m_{\rm mag}$ is the magnetic index, and couples to the next copy by the two Clebsch–Gordan summand transitions of §17.5. The failure branch completes the instrument. The retained register has dimension at most $K+1$ and the classical label is in $\{0,\ldots,K\}$ or a failure value. The final number-space embedding is an isometry on the stored register, with its output count determined by the record (a fixed output is used on failure). Apply $S_N$ of Theorem 17.2 after this embedding and readout. Thus the physical decoder reconstructs the recovered flagged copies, including restoration of the maximally mixed multiplicity and flag factors as in (17.5) and its subsequent channel construction. The resulting physical reconstruction error satisfies
+
+$$
+\begin{aligned}
+\sup_{|a|\le1}d_{\rm tr}\big(S_N\widetilde T_{N,K}
+(Y_{N,a}^{\otimes N}),Y_{N,a}^{\otimes N}\big)
+&\le 2\left(\frac{eM}{K+1}\right)^{(K+1)/2}+2e_N ,
+\end{aligned}
+\tag{18.11}
+$$
+
+by (17.10), (17.3) and contractivity of $S_N$. For sufficiently small $\varepsilon$, one can choose $m=K+1=O_\nu(\log(1/\varepsilon)/\log\log(1/\varepsilon))$ to make the first term at most $\varepsilon/2$. Indeed its logarithm is $-\tfrac12 m\log m+\tfrac12 m\log(eM)+\log 2$. For this fixed $K$ the remaining term tends to zero as $N\to\infty$. This proves (18.1) with the claimed upper order and completes the proof.
+
+The dimension order in (18.2) concerns uniform reconstruction on the entire interval of labels. The optimal constants and the memory required for reconstruction of a fixed finite set of hypotheses remain open.
+
+## 追加锚（本行以下为增补区）

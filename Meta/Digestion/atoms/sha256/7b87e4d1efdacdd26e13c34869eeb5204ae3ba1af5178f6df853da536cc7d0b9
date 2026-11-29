@@ -1,0 +1,15 @@
+## 18. Sharp quantum memory order for critical reconstruction
+
+Continue under (17.1), with $0<\xi^2\le\nu<\infty$, and write $A=\xi/2$, $\alpha_a=aA$ and $\lambda_a=(\nu-a^2\xi^2)/4$ for $|a|\le1$. We consider simultaneous reconstruction of the actual recovered experiment $a\mapsto Y_{N,a}^{\otimes N}$ in half trace distance $d_{\rm tr}$. An encoder stores a quantum register of dimension at most $m$ together with a classical record. The decoder acts on the stored quantum register conditional on that record. Both maps are independent of $a$. The classical record may have arbitrarily many outcomes, including a measurable record with a measurable family of conditional decoder channels. Its size is unrestricted in the lower bound.
+
+For each tolerance $\varepsilon>0$ let $m_*(\varepsilon)$ be the least positive integer $m$ for which there is a sequence of such encoder-decoder channels $\mathcal R_N$ satisfying
+
+$$
+\limsup_{N\to\infty}\sup_{|a|\le1}
+d_{\rm tr}\big(\mathcal R_N(Y_{N,a}^{\otimes N}),Y_{N,a}^{\otimes N}\big)
+\le\varepsilon .
+\tag{18.1}
+$$
+
+An $m$ is chosen independently of $N$ for each $\varepsilon$.
+
