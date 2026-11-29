@@ -1,0 +1,4 @@
+## 23. Fixed coherent near-pure qubit shapes and finite-loss recovery
+
+On the base of §22 (source commit `81a95fb0ae42a3d4e3ff887450839b404780f770`), this section extends the boundary analysis to fixed coherent block shapes in arbitrary finite environment dimension. The finite-loss result uses the actual normalized states and their partial traces. The tangent limit refines the bound of Note 2.2 along the same reference path.
+

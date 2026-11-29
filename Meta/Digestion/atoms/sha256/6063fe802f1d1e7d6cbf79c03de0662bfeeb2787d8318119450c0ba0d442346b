@@ -1,0 +1,6 @@
+### 23.4 Sources and range
+
+The explicit tangent limit was proposed in the Chrono ChatGPT Pro broker observation `worth.result.json` (29 November 2026). An independent Codex audit checked the trace-zero cancellation, the order of the Petz square-root factors and the uniform tangent remainder in `boundary-shape-audit.txt`, §§1–5. The revised finite-loss continuation is from `finite-boundary-shape.txt`, §§1–5, including the normalized block trace calculation and both zero-coefficient cases. These three records are in `research/crossdomain-open-anchor-01a1da1d/petz-qubit-tangent-four-by-four-20261129/`. The pre-existing faithful tangent comparison is Note 2.2. The ordinary Petz formula is as in Definition 2.1. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97) · [Lindblad, *Completely positive maps and entropy inequalities*, CMP 40 (1975), 147–151](https://doi.org/10.1007/BF01609396)
+
+The new results are ordinary proofs. The reference and source shapes, including the environment dimension, are held fixed as $\varepsilon\downarrow0$. The threshold and errors can depend on the fixed data, including their spectral floors and the positive coefficients used in the quotient. Open Problem 8.1 for unrestricted finite-loss pairs remains outstanding.
+
