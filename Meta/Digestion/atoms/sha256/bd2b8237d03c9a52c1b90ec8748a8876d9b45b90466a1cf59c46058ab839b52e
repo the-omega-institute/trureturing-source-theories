@@ -1,0 +1,30 @@
+**Corollary 24.5 (Entropy mass removed by a marginal-preserving encoder).** Let a finite CPTP joint encoder $\Gamma$ satisfy $\mathcal N'\Gamma=\mathcal N$ for a retained channel $\mathcal N'$ on the encoded space. This includes an environment-local encoder followed by tracing out the encoded environment. Use primed states $\rho'=\Gamma(\rho)$ and $\sigma'=\Gamma(\sigma)$ and write $\Delta'$ and $\lambda'$ for their defect and entropy measure with retained channel $\mathcal N'$. Then $0\le H'(u)\le H(u)$ for all $u\ge0$ and $\lambda-\lambda'$ is the physical entropy measure for $\Gamma$ on $(\rho,\sigma)$. Its mass is
+
+$$
+d=\Delta-\Delta'
+ =D(\rho\Vert\sigma)-D(\rho'\Vert\sigma').
+$$
+
+For the product encoder $\Gamma^{\otimes N}$ and any finite integer $N\ge1$, the corresponding entropy mass removed is exactly $Nd$. With a single binary label for the whole block and one prior $\pi$, the optimal collective Bayes errors satisfy
+
+$$
+\operatorname{BayesLoss}^{(N)}_\pi
+\le\sqrt{\frac{\pi\min(\pi,1-\pi)}2\,Nd}.
+\tag{24.11}
+$$
+
+For an arbitrary CPTP encoder of the block the same estimate uses its actual block entropy loss in place of $Nd$. For either type of encoder, if $\eta_N$ denotes the collective reverse deficiency in full trace norm, then $\operatorname{BayesLoss}^{(N)}_\pi\le \eta_N/2$.
+
+Proof. The retained pair $(Q,P)$ is common. The difference $H-H'$ therefore equals $\operatorname{Tr}(\rho-u\sigma)_+-\operatorname{Tr}(\rho'-u\sigma')_+$, the nonnegative testing gap for $\Gamma$. Both input pairs are supported since $\rho'\le\beta\sigma'$. By (24.1), subtracting the densities gives the encoder's entropy measure and subtracting the defects cancels the retained relative entropy. The same argument applies to the product channels on the tensor-power states. Relative entropy is additive on tensor powers, by the tensor-product logarithm on the supports and trace normalization, so the mass difference is $Nd$. Applying (24.7) to the block encoder gives (24.11) with optimal collective tests. For the direct product channel $\mathcal N^{\otimes N}$ on the original pair, the same bound uses $N\Delta$ as its block entropy loss. Applying (24.7) directly to any collective encoder and the two block states gives the claim with that encoder's actual entropy loss. If the collective encoder preserves the retained channel via a factorization, the same density subtraction identifies the mass difference in that case as well.
+
+For the deficiency, let $\rho_N=\rho^{\otimes N}$ and $\sigma_N=\sigma^{\otimes N}$, and write $\Gamma_N$ for the encoder. Define
+
+$$
+\eta_N=\inf_{\mathcal A\ {\rm CPTP}}\max\!\left\{
+\|\rho_N-\mathcal A\Gamma_N(\rho_N)\|_1,\,
+\|\sigma_N-\mathcal A\Gamma_N(\sigma_N)\|_1
+\right\}.
+$$
+
+Pull back an optimal input effect and its complement through the adjoint of a single decoder $\mathcal A$. This gives a valid encoded test. The two state differences in the definition of $\eta_N$ are traceless Hermitian, so each effect pairing has absolute value at most half the corresponding full trace norm. The weighted sum of the two decision error changes is at most half the maximum reconstruction error. The optimal encoded error is at most the error of the pulled-back test. Taking the infimum over decoders proves the claimed direction, equivalently $\eta_N\ge 2\operatorname{BayesLoss}^{(N)}_\pi$. An upper estimate for $\eta_N$ requires a recovery bound. Equations (24.7) and (24.11) compare the physical hypotheses $\rho,\sigma$ and their encoded images. Control of testing against a recomputed ordinary Petz output requires estimates for its own reference and recovery map.
+

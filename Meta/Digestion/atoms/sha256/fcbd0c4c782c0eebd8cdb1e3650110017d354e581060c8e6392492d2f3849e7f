@@ -1,0 +1,4 @@
+## 24. Physical Helstrom density and sharp Bayes risk loss
+
+This section identifies the conditional resolvent measure of §§21–22 by the optimal binary tests of the actual pair. It uses natural logarithms and the full trace norm. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\mathcal N$ be a finite CPTP map. Write $Q=\mathcal N(\rho)$, $P=\mathcal N(\sigma)$ and $\Delta=D(\rho\Vert\sigma)-D(Q\Vert P)$. There is a finite $\beta\ge1$ with $\rho\le\beta\sigma$, since $\sigma$ is positive definite on its support. Then $Q\le\beta P$, so both relative entropies are finite. For Hermitian $X$ write $X_+$ for its positive part and $X_-=(-X)_+$ for its negative part.
+
