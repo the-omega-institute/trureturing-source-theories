@@ -1,0 +1,4 @@
+### 14.4 Sources and scope
+
+The endpoint estimate and the secant bounds are repo-derived ordinary proofs from `petz-environment-entropy-endpoint-law.txt`. Independent mathematical review `6b0b61646a90d6670b6e0162`, attempt 1, approved the endpoint estimate and (14.4) in the source prefix with SHA-256 `5e029c6f462d17d54456b531b886f4b372a22d6b4a598584bc168dd4ea183485`. Equation (14.5) follows from the separate scalar calculation above. The ordinary assertion $C(2)=6$ in Open Problem 8.1 remains open.
+

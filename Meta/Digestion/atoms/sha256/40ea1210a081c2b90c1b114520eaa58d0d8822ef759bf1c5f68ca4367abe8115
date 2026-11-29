@@ -1,0 +1,59 @@
+**Corollary 13.2 (Transfer through either physical output pinching).** Keep the supported input pair, reference output rank two and definitions of Theorem 13.1, allowing arbitrary $P,Q$ on $K$. Let $P_0$ be the pinching of $P$ in an eigenbasis of $Q$, and $Q_0$ the pinching of $Q$ in an eigenbasis of $P$. Define
+
+$$
+j_P=D(P\Vert P_0),\qquad
+j_Q=D(P\Vert Q)-D(P\Vert Q_0)=\operatorname{Tr}P(\log Q_0-\log Q).
+$$
+
+Then the return of the original channel satisfies
+
+$$
+\|\rho-R\|_1\le
+\min\!\left\{
+\sqrt{C(\Delta+j_P)}+\sqrt{2j_P},
+\ \sqrt{C(\Delta+j_Q)}+2\sqrt{1-e^{-j_Q}}
+\right\}.
+\tag{13.11}
+$$
+
+In particular, if either $j=j_P$ or $j=j_Q$ satisfies
+
+$$
+j\le \left(\frac{\sqrt6-\sqrt C}{\sqrt C+2}\right)^2\Delta,
+\tag{13.12}
+$$
+
+then $\|\rho-R\|_1^2\le6\Delta$. The constants are independent of the smallest positive eigenvalue of $Q$.
+
+Proof. Compose the restricted channel with pinching in a $Q$ eigenbasis. The actual output pair becomes $P_0,Q$. The relative entropy removed from the output is $D(P\Vert Q)-D(P_0\Vert Q)=D(P\Vert P_0)$ because the trace against both diagonal logarithms depends only on $P_0$. A zero diagonal of $P_0$ gives a zero row and column of $P$ by positivity, so the identity applies on the corresponding support. The pinched channel has loss $\Delta+j_P$. The pinching is self-adjoint for the trace pairing and fixes $Q^{-1/2}P_0Q^{-1/2}$. The ordinary Petz return for this channel is therefore $\mathcal R_{\sigma,\Phi}(P_0)$. Contractivity of the supported Petz channel and natural-log Pinsker give
+
+$$
+\|R-\mathcal R_{\sigma,\Phi}(P_0)\|_1\le \|P-P_0\|_1\le\sqrt{2j_P}.
+$$
+
+Theorem 13.1 and the triangle inequality give the first estimate in (13.11).
+
+For pinching in a $P$ eigenbasis, the output pair becomes $P,Q_0$. Here $Q_0$ is positive on $K$, and data processing under the pinching gives $j_Q\ge0$. The new loss is $\Delta+j_Q$. Use the same Stinespring isometry as in the theorem and write the original and pinched Petz returns on its range as $UU^\dagger$ and $U_0U_0^\dagger$, where
+
+$$
+U=\sqrt B\,\widehat{Q^{-1/2}P^{1/2}},\qquad
+U_0=\sqrt B\,\widehat{Q_0^{-1/2}P^{1/2}}.
+$$
+
+The second formula uses the adjoint of the output pinching, which fixes the diagonal $Q_0^{-1/2}P Q_0^{-1/2}$. Both amplitudes have Hilbert–Schmidt norm one. For $U_0$ the squared norm is $\operatorname{Tr}(Q Q_0^{-1/2}P Q_0^{-1/2})=\operatorname{Tr}P$ by diagonality in the $P$ basis. If $p_i$ are the eigenvalues of $P$ in that basis and $q_i=\langle i|Q|i\rangle$, then
+
+$$
+\langle U,U_0\rangle=\operatorname{Tr}(P Q^{1/2}Q_0^{-1/2})
+=\sum_i p_i\frac{\langle i|\sqrt Q|i\rangle}{\sqrt{q_i}}.
+$$
+
+Spectral Jensen gives $\langle i|\sqrt Q|i\rangle/\sqrt{q_i}\ge e^{-\ell_i/2}$ for $\ell_i=\log q_i-\langle i|\log Q|i\rangle$. Jensen under the probabilities $p_i$ gives $\langle U,U_0\rangle\ge e^{-j_Q/2}$ since $\sum_i p_i\ell_i=j_Q$. The vectorizations are unit purifications of the two returns, so trace-norm contractivity under partial trace and the pure-state trace formula bound the unhalved distance of the returns by $2\sqrt{1-e^{-j_Q}}$. The argument permits zero eigenvalues of $P$. Applying Theorem 13.1 to the pinched channel and taking the triangle inequality proves the second estimate in (13.11).
+
+Each estimate is at most $\sqrt{C(\Delta+j)}+2\sqrt j\le\sqrt{C\Delta}+(\sqrt C+2)\sqrt j$ for the respective loss. Under (13.12) the upper bound is $\sqrt{6\Delta}$.
+
+### 13.3 Sources and verification
+
+The ordinary channel recovery formula is Petz's. Yang's faithful Poisson-strip identity represents the same entropy loss in strip form. Equations (13.2)–(13.4) derive the spectral Gram representation used here directly for commuting retained marginals. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97) · [Yang, *Quantum data processing equality*, arXiv:2609.33815v2, Theorem II.1 and Eq. (II.5)](https://arxiv.org/html/2609.33815v2#S2.E5)
+
+The two contradiction margins were checked by exact rational arithmetic.
+

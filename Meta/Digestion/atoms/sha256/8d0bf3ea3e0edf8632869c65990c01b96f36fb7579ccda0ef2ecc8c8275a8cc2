@@ -1,0 +1,9 @@
+## 11. Ordinary Petz benchmark drift under environment erasure
+
+Use the setting of Section 9 with retained qubit $B$, finite environment $E$, and joint densities $\rho,\sigma$ satisfying $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma>0$, and $L=Q^{-1/2}PQ^{-1/2}$. For any CPTP map $T:E\to F$, set $\Phi=T\otimes\mathrm{id}_B$, $\sigma'=\Phi(\sigma)$ and $\rho'=\Phi(\rho)$. The marginals of $\rho',\sigma'$ are still $P,Q$. Put
+$$
+Y=\sqrt{\sigma}(I_E\otimes L)\sqrt{\sigma},\qquad
+Y_0=\Phi(Y),\qquad Y_1=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'}.
+$$
+Both benchmarks have trace $\operatorname{Tr}(QL)=1$ and are supported on $\sigma'$. Use ordinary traces, natural logarithms, unhalved trace norms, root fidelity $f(U,V)=\|\sqrt U\sqrt V\|_1$, and $d_{\rm B}^2(U,V)=2(1-f(U,V))$. Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $\Delta_T=D(\rho'\Vert\sigma')-D(P\Vert Q)$.
+

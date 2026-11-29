@@ -1,0 +1,21 @@
+**Theorem 11.2 (Comparison at positive likelihood floor).** If $P\succeq mQ$ for any $m>0$, then
+$$
+d_{\rm B}^2(Y_0,Y_1)\le\frac{\Gamma}{4m},\qquad
+\|Y_0^{\otimes N}-Y_1^{\otimes N}\|_1\le\min\{2,\sqrt{N\Gamma/m}\}
+\quad(N\ge1).
+\tag{11.3}
+$$
+There is no lower eigenvalue requirement on $Q$ beyond positivity or on the nonzero spectrum of $\sigma'$.
+
+Proof. Both benchmarks dominate $m\sigma'$. For a POVM $(E_j)$ put $s_j=\operatorname{Tr}\sigma'E_j$, $u_j=\operatorname{Tr}Y_0 E_j$, $v_j=\operatorname{Tr}Y_1 E_j$, omitting $s_j=0$ since $u_j=v_j=0$ there. Apply (11.2) to $H=\sum_j h_j E_j$. Unital Schwarz gives $H^2\preceq\sum_j h_j^2E_j$ for real $h_j$. Taking $h_j=(v_j-u_j)/s_j$ yields $\sum_j(v_j-u_j)^2/s_j\le\Gamma$. Since $u_j,v_j\ge ms_j$, the squared Hellinger distance $\sum_j(\sqrt{u_j}-\sqrt{v_j})^2$ is at most $\Gamma/(4m)$.
+
+On $\operatorname{supp}\sigma'$ measure the spectral projections of $C=Y_0^{-1/2}\sqrt{Y_0^{1/2}Y_1Y_0^{1/2}}\,Y_0^{-1/2}$. Since $Y_1=CY_0 C$, an eigenvalue $c_j$ gives $v_j=c_j^2u_j$. The resulting affinity is $\sum_j\sqrt{u_jv_j}=\operatorname{Tr}(CY_0)=f(Y_0,Y_1)$, giving the Bures bound. In general, fidelity multiplicativity and the trace-distance–fidelity inequality give
+$$
+\|Y_0^{\otimes N}-Y_1^{\otimes N}\|_1
+\le 2\sqrt{1-f(Y_0,Y_1)^{2N}}
+\le 2\sqrt{N d_{\rm B}^2(Y_0,Y_1)}.
+\tag{11.4}
+$$
+
+With prior $w$ on the benchmark, replacing $Y_0^{\otimes N}$ by $Y_1^{\otimes N}$ in the encoded experiment with source $(\rho')^{\otimes N}$ changes every decision risk with losses in $[0,1]$, and hence the optimal risk, by at most $w\|Y_0^{\otimes N}-Y_1^{\otimes N}\|_1/2$. A decision's conditional loss is the expectation of an effect between zero and the identity, and the benchmark difference is traceless. This gives the same comparison in both directions using the identity channel. At equal priors the multiplier is $1/4$. In particular $\Gamma=o(m\Delta)$ suffices along positive-deficit sequences with $N\Delta=O(1)$.
+

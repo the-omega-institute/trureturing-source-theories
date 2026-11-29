@@ -1107,3 +1107,201 @@ The ordinary channel recovery formula is Petz's. Yang's faithful Poisson-strip i
 The two contradiction margins were checked by exact rational arithmetic.
 
 ## 追加锚（本行以下为增补区）
+
+## 14. Environment entropy and the endpoint mass of the conditional BKM law
+
+### 14.1 The physical resolvent law
+
+Use the factor order $E\otimes B$ of Definition 2.1. The channel is the finite CPTP partial trace $N=\operatorname{Tr}_E$, with $N^\dagger(Y)=I_E\otimes Y$. Let $\sigma>0$ be a joint density, $X=X^\dagger$ with $\operatorname{Tr}X=0$, and $b=\dim B$. Put
+
+$$
+\begin{gathered}
+U_t=\sigma+tX,\qquad Q=I_E\otimes N\sigma,\qquad x=I_E\otimes NX,\qquad Q_t=Q+tx,\\
+M=\|\sigma^{-1/2}X\sigma^{-1/2}\|>0,\qquad
+\mathcal F(U)=\operatorname{Tr}[U\log U]-\operatorname{Tr}[(NU)\log(NU)],\qquad
+H_0=\left.\frac{d^2}{dt^2}\mathcal F(U_t)\right|_{t=0}>0.
+\end{gathered}
+$$
+
+On the complex Hilbert–Schmidt space let $L_A(Y)=AY$ and $R_A(Y)=YA$. For $v>0$ define
+
+$$
+A_v=L_Q+vR_\sigma,\qquad C_v=L_x+vR_X,\qquad
+B_v=A_v^{-1/2}C_vA_v^{-1/2},\qquad
+z_v=A_v^{-1/2}(X-C_vA_v^{-1}\sigma).
+$$
+
+Left and right multiplication by Hermitian matrices are self-adjoint on this space and are positive semidefinite as operators when their multipliers are positive semidefinite. Since $-M\sigma\le X\le M\sigma$ and $N$ is positive, $-MA_v\le C_v\le MA_v$ and $\operatorname{spec}(B_v)\subseteq[-M,M]$.
+
+For $U_t>0$ the relative modular operator is $L_{Q_t}R_{U_t}^{-1}$. Its negative logarithm paired against $U_t^{1/2}$ yields $\mathcal F(U_t)$, since $\operatorname{Tr}[U_t\log Q_t]=\operatorname{Tr}[(NU_t)\log(NU_t)]$. The negative-log integral gives
+
+$$
+\mathcal F(U_t)=\int_0^\infty
+\left(\langle U_t,(A_v+tC_v)^{-1}U_t\rangle_{\rm HS}
+-\frac{\operatorname{Tr}U_t}{1+v}\right)\,dv.
+$$
+
+Indeed the modular resolvent factors as $R_{U_t}^{1/2}(A_v+tC_v)^{-1}R_{U_t}^{1/2}$ and $R_{U_t}^{1/2}(U_t^{1/2})=U_t$. With $w_v=A_v^{-1}\sigma$, one has $U_t=(A_v+tC_v)w_v+tA_v^{1/2}z_v$. Expanding gives affine terms in $t$ and the remainder
+
+$$
+\mathcal F(U_t)-\mathcal F(\sigma)-t\left.\frac{d}{ds}\mathcal F(U_s)\right|_{s=0}
+=t^2\int_0^\infty\langle z_v,(I+tB_v)^{-1}z_v\rangle_{\rm HS}\,dv.
+\tag{14.1}
+$$
+
+For each fixed faithful pair, $z_v$ is bounded near zero and $w_v=v^{-1}I+O(v^{-2})$ as $v\to\infty$. Then $X-C_vw_v=O(v^{-1})$ and $z_v=O(v^{-3/2})$. For any $U_t>0$, the inequality $U_t\ge c_t\sigma$ for some $c_t>0$ gives $I+tB_v\ge c_t I$ by positivity of $N$. These bounds justify integration of the remainder and extraction of its $t^2$ coefficient at zero. In particular $\int_0^\infty\|z_v\|_{\rm HS}^2\,dv=H_0/2$. The probability law in (14.1) is
+
+$$
+\pi(J)=\frac{2}{H_0}\int_0^\infty
+\|\mathbf 1_J(B_v)z_v\|_{\rm HS}^2\,dv
+$$
+
+for Borel $J\subseteq[-M,M]$.
+
+### 14.2 Endpoint estimate
+
+**Theorem 14.1 (Environment-entropy endpoint bound).** In the setting of §14.1, let $S=S(\sigma_E)=-\operatorname{Tr}[\sigma_E\log\sigma_E]$ for the actual environment marginal $\sigma_E=\operatorname{Tr}_B\sigma$. For $0<\varepsilon\le M$ set $a=(\sqrt{2M\varepsilon}+\varepsilon)^2$. Then
+
+$$
+\pi\{|\lambda|\ge M-\varepsilon\}\le T_\varepsilon,\qquad
+T_\varepsilon=\min\left\{1,\frac{4a}{H_0}
+\left[2+S+\log\left(1+\frac{4bM^2}{a}\right)\right]\right\}.
+\tag{14.2}
+$$
+
+The bound allows arbitrary finite $\dim E$ and is uniform in the smallest joint and retained eigenvalues at fixed displayed parameters.
+
+Proof. Let $P_j=|j\rangle\langle j|\otimes I_B$ for an eigenbasis of $\sigma_E$ and $\tau_j=\operatorname{Tr}(P_j\sigma)>0$. The $\tau_j$ are its eigenvalues and sum to one. The orthogonal Hilbert–Schmidt projections $L_{P_j}$ commute with $A_v$ and $C_v$, since $P_j$ commutes with $Q,x$ and left and right actions commute. They therefore commute with $A_v^{-1/2}$, $B_v$ and every spectral projection $F$ of $B_v$. Thus $\|Fz_v\|_{\rm HS}^2=\sum_j\|FL_{P_j}z_v\|_{\rm HS}^2$.
+
+For small $v$, $A_v\ge L_Q$ and $\|B_v\|\le M$ give the bound $\|FL_{P_j}z_v\|_{\rm HS}^2\le K_j$ for every $F$, where
+
+$$
+K_j=2\|L_Q^{-1/2}(P_jX)\|_{\rm HS}^2+
+2M^2\|L_Q^{-1/2}(P_j\sigma)\|_{\rm HS}^2.
+$$
+
+Pinching $\sigma$ in a retained eigenbasis of $N\sigma$ gives $\sigma\le b$ times its pinching by Cauchy–Schwarz on the $b$ summands of a vector. Each diagonal environment block is bounded by its trace times $I_E$, so $\sigma\le bQ$ and $Q^{-1}\le b\sigma^{-1}$. Writing $W=\sigma^{-1/2}X\sigma^{-1/2}$ gives $\operatorname{Tr}X\sigma^{-1}X=\operatorname{Tr}\sigma W^2\le M^2$. Orthogonality and commutation with $L_Q$ now give
+
+$$
+\sum_jK_j=2\operatorname{Tr}XQ^{-1}X+2M^2\operatorname{Tr}\sigma Q^{-1}\sigma
+\le 4bM^2.
+$$
+
+For the other two estimates take $F=\mathbf 1_{[M-\varepsilon,M]}(B_v)$, $P=P_j$, $\tau=\tau_j$, $D=M\sigma-X\ge0$, and $D_B=MQ-x\ge0$. Since $MA_v-C_v=L_{D_B}+vR_D$ and $F(MI-B_v)F\le\varepsilon F$, compression of the positive summands gives
+
+$$
+F A_v^{-1/2} R_D A_v^{-1/2} F\le (\varepsilon/v) F,\qquad
+F A_v^{-1/2} L_{D_B} A_v^{-1/2} F\le \varepsilon F.
+\tag{14.3}
+$$
+
+At intermediate $v$ use
+
+$$
+FL_P z_v=(MI-B_v)F A_v^{-1/2}R_\sigma(P)
+-F A_v^{-1/2}R_D(P).
+$$
+
+By (14.3), $\|FA_v^{-1/2}R_D^{1/2}\|_{\rm op}^2\le\varepsilon/v$. Also $\|R_D^{1/2}(P)\|_{\rm HS}^2=\operatorname{Tr}PDP\le2M\tau$. The inequality $A_v\ge vR_\sigma$ gives $\|A_v^{-1/2}R_\sigma(P)\|_{\rm HS}^2\le\operatorname{Tr}P\sigma P/v=\tau/v$. Since $\|(MI-B_v)F\|\le\varepsilon$, the triangle inequality gives
+
+$$
+\|FL_P z_v\|_{\rm HS}^2\le a\tau/v.
+$$
+
+For large $v$ apply $B_vA_v^{-1/2}A_v=A_v^{-1/2}C_v$ to $P$. Using $A_v(P)=QP+vP\sigma$ and $C_v(P)=xP+vPX$ yields
+
+$$
+vFL_P z_v=(B_v-MI)F A_v^{-1/2}L_Q(P)
++F A_v^{-1/2}L_{D_B}(P).
+$$
+
+The rank-one environment projection gives $\operatorname{Tr}PQP=\operatorname{Tr}\sigma=1$ and $\operatorname{Tr}PxP=\operatorname{Tr}X=0$, hence $\operatorname{Tr}PD_BP=M$. The inequality $A_v\ge L_Q$ gives $\|A_v^{-1/2}L_Q(P)\|_{\rm HS}^2\le1$. Factoring the second term through $L_{D_B}^{1/2}$ in (14.3) bounds its norm by $\sqrt{M\varepsilon}$. Thus
+
+$$
+\|FL_P z_v\|_{\rm HS}^2\le(\sqrt{M\varepsilon}+\varepsilon)^2/v^2\le a/v^2.
+$$
+
+Replacing $X$ by $-X$ negates $B_v,z_v$ and exchanges the two endpoints while preserving $\tau_j,K_j$. The three estimates therefore hold at either endpoint.
+
+For either tail put $K'_j=K_j+a\tau_j^2$ and split its $j$th integral at $v_0=a\tau_j/K'_j\le v_1=1/\tau_j$. Integrating $K'_j$, $a\tau_j/v$, and $a/v^2$ on the three successive intervals gives
+
+$$
+\int_0^\infty\|FL_{P_j}z_v\|_{\rm HS}^2\,dv
+\le a\tau_j\left[2+\log\left(\frac{K'_j}{a\tau_j^2}\right)\right].
+$$
+
+Extract one power of $\tau_j$ from the logarithm and apply Jensen with weights $\tau_j$ to the remaining sum.
+
+$$
+\begin{aligned}
+\sum_j\tau_j\log\left(\frac{K'_j}{a\tau_j^2}\right)
+&=\sum_j\tau_j\log\left(\frac{K'_j}{a\tau_j}\right)
+-\sum_j\tau_j\log\tau_j\\
+&\le \log\left(\sum_j K'_j/a\right)+S\\
+&\le \log(1+4bM^2/a)+S.
+\end{aligned}
+$$
+
+The last step uses $\sum_j\tau_j^2\le1$. Add the two tail estimates and normalize by $H_0/2$ to obtain (14.2).
+
+### 14.3 The secant gap
+
+**Corollary 14.2 (Physical secant constraint).** Assume $0<M<1$ and let $\rho=\sigma+X$. Write $d=D(\rho\Vert\sigma)-D(N\rho\Vert N\sigma)$ and $h=D(\sigma\Vert\rho)-D(N\sigma\Vert N\rho)$. Put $q=h/d$ and $\alpha=H_0/(d+h)-1$. For $0<\varepsilon\le M$ define
+
+$$
+G_\varepsilon=\frac{(1-T_\varepsilon)(2M\varepsilon-\varepsilon^2)}{(1-M^2)(1+M)^2}.
+$$
+
+Then $d>0$ and
+
+$$
+1+\alpha\le\frac{2[2-q(1-M^2)]}{(1+q)[1+(1-M^2)G_\varepsilon]}.
+\tag{14.4}
+$$
+
+If $q\ge1$, write $r=H_0/M^2$ and $L=2+S+\log(1+128b/r)$. Then
+
+$$
+M^2-\alpha\ge \frac{H_0}{768L}.
+\tag{14.5}
+$$
+
+Proof. Differentiating the joint and retained trace entropies shows that the two Bregman remainders of $\mathcal F$ are the forward and reverse losses of the physical pair. Apply (14.1) at $t=1$ to get $d=(H_0/2)\mathbb E y$ for $y=(1+\lambda)^{-1}$. For $h$, subtract the remainder's value from its derivative at $t=1$. The difference for $t^2/(1+t\lambda)$ is $(1+\lambda)^{-2}$, so $h=(H_0/2)\mathbb E y^2$. In particular $c=\mathbb E y=2d/H_0>0$ and $\mathbb E y^2=qc$.
+
+Write $e=y-1$, $e_-=-M/(1+M)$ and $e_+=M/(1-M)$. The secant defect satisfies
+
+$$
+g=(e-e_-)(e_+-e)=\frac{M^2-\lambda^2}{(1-M^2)(1+\lambda)^2}\ge0.
+$$
+
+On $|\lambda|<M-\varepsilon$, its numerator is at least $2M\varepsilon-\varepsilon^2$ and its denominator is at most $(1-M^2)(1+M)^2$. Hence $\mathbb E g\ge G_\varepsilon$ by (14.2). Expanding the product in $y$ gives
+
+$$
+\left[\frac{2}{1-M^2}-q\right]c=\frac{1}{1-M^2}+\mathbb E g .
+$$
+
+The coefficient of $c$ is positive. Substituting this identity into $1+\alpha=2/[(1+q)c]$ proves (14.4). For $q\ge1$ its numerator divided by $1+q$ is at most $1+M^2$, as it decreases in $q$. Also $T_\varepsilon\to0$ as $\varepsilon\downarrow0$ for each fixed admissible pair. Thus the law gives zero mass to the endpoints and the secant correction is strictly positive for sufficiently small $\varepsilon$.
+
+To get (14.5), first note $0<r\le1$. The scalar divided difference of $\log$ at positive $p,s$ is $\int_0^1[(1-t)p+ts]^{-1}dt\le(1/p+1/s)/2$ by convexity of the reciprocal. Diagonalizing $\sigma$ therefore bounds the joint BKM quadratic form by $\operatorname{Tr}X\sigma^{-1}X\le M^2$. The retained BKM quadratic form is nonnegative and is subtracted in $H_0$.
+
+Set $u=r/(96L)$ and $\varepsilon=Mu$, so $0<u\le1$. Then $a=M^2u(\sqrt2+\sqrt u)^2\le6M^2u$. For $s>0$ the function $s[2+S+\log(1+4bM^2/s)]$ increases, since its derivative is $2+S+\log(1+4bM^2/s)-4bM^2/(s+4bM^2)>0$. Consequently
+
+$$
+T_\varepsilon
+\le\frac{24u}{r}\big[2+S+\log(1+64bL/r)\big]
+\le\frac{24u}{r}(L+\log L)\le\frac12.
+$$
+
+Here $1+64bL/r\le L(1+128b/r)$ and $\log L\le L$ because $L\ge1$. With $k=(1-M^2)G_\varepsilon$ we have
+
+$$
+\frac{M^2u}{8}\le k=\frac{(1-T_\varepsilon)M^2(2u-u^2)}{(1+M)^2}\le M^2.
+$$
+
+The lower bound uses $2u-u^2\ge u$ and $(1+M)^2\le4$. At $q\ge1$, (14.4) gives $M^2-\alpha\ge(1+M^2)k/(1+k)\ge k$. Now $M^2u/8=H_0/(768L)$ as claimed. In particular, at fixed $b$, an entropy bound and a positive lower bound on $H_0/M^2$ give a uniform relative separation of $\alpha/M^2$ from one when $q\ge1$.
+
+### 14.4 Sources and scope
+
+The endpoint estimate and the secant bounds are repo-derived ordinary proofs from `petz-environment-entropy-endpoint-law.txt`. Independent mathematical review `6b0b61646a90d6670b6e0162`, attempt 1, approved the endpoint estimate and (14.4) in the source prefix with SHA-256 `5e029c6f462d17d54456b531b886f4b372a22d6b4a598584bc168dd4ea183485`. Equation (14.5) follows from the separate scalar calculation above. The ordinary assertion $C(2)=6$ in Open Problem 8.1 remains open.
+
+## 追加锚（本行以下为增补区）
