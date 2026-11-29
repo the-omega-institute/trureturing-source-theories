@@ -1,0 +1,12 @@
+## 15. Exact qubit flag pooling and reverse deficiency
+
+Use the factor order $E\otimes B$ of Definition 2.1, with $B$ a qubit and an orthonormal basis of flags $j$ on $E$. Let $\sigma=\bigoplus_j S_j$ be the joint reference density, $Q=\sum_j S_j$ its retained marginal, and $P=\operatorname{Tr}_E\rho$ the retained marginal of a joint source $\rho$. For $P$ supported on $Q$, put $M=Q^{-1/2}PQ^{-1/2}$, with the inverse on $\operatorname{supp}Q$. The ordinary Petz state is $Y=\bigoplus_j\sqrt{S_j}M\sqrt{S_j}$. A deterministic grouping $j\mapsto g(j)$ defines a CPTP map $\Phi$ with Kraus operators $|g(j)\rangle\langle j|\otimes I_B$. It preserves the retained marginal and has output reference $\sigma'=\bigoplus_g S_g$, where $S_g=\sum_{j\in g}S_j$. In the notation of §11 the two output benchmarks are
+
+$$
+Y_0=\Phi(Y)=\bigoplus_g\sum_{j\in g}\sqrt{S_j}M\sqrt{S_j},
+\qquad
+Y_1=R_{\sigma'}(P)=\bigoplus_g\sqrt{S_g}M\sqrt{S_g}.
+$$
+
+The actual encoded source is $\rho'=\Phi(\rho)$. All logarithms are natural. The trace norm $\|\cdot\|_1$ is unhalved, and $d_{\rm tr}(A,B)=\tfrac12\|A-B\|_1$ for states.
+

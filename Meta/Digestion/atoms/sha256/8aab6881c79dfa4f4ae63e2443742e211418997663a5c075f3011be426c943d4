@@ -1,0 +1,17 @@
+### 15.4 Attained one-copy deficiency for three hypotheses
+
+Fix $0<\kappa<1$, $0<b<1$, and $s=b\sqrt{1-\kappa^2}$. Let $j\in\{-1,1\}$, $a\in\{-1,0,1\}$, and use
+
+$$
+S_j=\frac{I+j\kappa Z}{4},\qquad
+P_a=\frac{I+abX}{2},\qquad
+\rho_{a,j}=P_a/2.
+$$
+
+The ordinary Petz state $Y_a$ has blocks $Y_{a,j}=(I+j\kappa Z+asX)/4$. Its actual encoded image under the flag trace is $V_a=(I+asX)/2$. Write $\mathsf F=(Y_a)_a$ and $\mathsf E=(V_a)_a$. For experiments $\mathsf G=(G_a)_a$ and $\mathsf H=(H_a)_a$, define
+
+$$
+\delta(\mathsf G,\mathsf H)=
+\inf_{\mathcal R\ {\rm CPTP}}\max_a d_{\rm tr}(\mathcal R(G_a),H_a).
+$$
+

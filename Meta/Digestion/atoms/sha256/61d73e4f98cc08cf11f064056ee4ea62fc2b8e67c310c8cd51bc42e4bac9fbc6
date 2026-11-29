@@ -1,0 +1,14 @@
+### 15.5 Exact reverse recovery on singular supports
+
+The following criterion holds in arbitrary finite retained dimension. Use the same deterministic pooling with block-diagonal reference, and let $M$ be a physical likelihood. For each nonzero group write $S=\sum_j S_j$. On the Hilbert–Schmidt space of operators on $\operatorname{supp}S$, compress $M$ to this support and define
+
+$$
+\mathcal S(B)=\sqrt S\,B\sqrt S,\qquad
+\mathcal K_j(B)=\sqrt{S_j}\,B\sqrt{S_j},\qquad
+\mathcal K=\sum_j\mathcal K_j,\qquad
+\mathcal A=\mathcal S^{-1/2}\mathcal K\mathcal S^{-1/2},\qquad
+x=\mathcal S^{1/2}M.
+$$
+
+Here the powers of $\mathcal S$ are powers of a positive definite Hilbert–Schmidt operator. Each $\mathcal K_j$ is positive semidefinite on this space. The half-density operator comparison in the proof of Theorem 11.1 gives $0\preceq\mathcal K\preceq\mathcal S$. In that comparison apply the block-sum map to $\bigoplus_jS_j$ on this group and evaluate on its output support. Its adjoint repeats the output operator in every block. The comparison holds also for unnormalized blocks and singular references because its proof uses the Schur complement and continuity. Thus $0\preceq\mathcal A\preceq I$.
+

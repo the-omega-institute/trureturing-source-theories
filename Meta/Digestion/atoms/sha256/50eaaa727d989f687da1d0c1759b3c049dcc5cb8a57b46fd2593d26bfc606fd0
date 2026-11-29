@@ -1,0 +1,78 @@
+**Theorem 15.1 (Groupwise Pauli formula).** The following formulas hold for any Hermitian $M=m_0 I+\mathbf m\cdot\boldsymbol{\sigma}$, where $\boldsymbol{\sigma}=(X,Y_{\rm P},Z)$ denotes the unscaled Pauli matrices. Work in one group and omit zero blocks. Write $S_j=(w_jI+\mathbf v_j\cdot\boldsymbol{\sigma})/2$, with $w_j=\operatorname{Tr}S_j$ and $|\mathbf v_j|\le w_j$. Put
+
+$$
+w=\sum_j w_j,\qquad \mathbf v=\sum_j\mathbf v_j,\qquad
+d_j=w_j+\sqrt{w_j^2-|\mathbf v_j|^2},\qquad
+D=\sum_j d_j,\qquad d=w+\sqrt{w^2-|\mathbf v|^2}.
+$$
+
+If $w=0$, both benchmark blocks vanish. For $w>0$ define
+
+$$
+C=\sum_j\frac{\mathbf v_j\mathbf v_j^{\mathsf T}}{d_j}
+   -\frac{\mathbf v\mathbf v^{\mathsf T}}d,\qquad
+H=(\operatorname{Tr}C)I_3-C.
+$$
+
+Then $C,H\succeq0$, $\operatorname{Tr}C=d-D$, and the group defect $B_g=(Y_1-Y_0)_g$ satisfies
+
+$$
+B_g=\tfrac12(H\mathbf m)\cdot\boldsymbol{\sigma},\qquad
+\|B_g\|_1=|H\mathbf m|,\qquad
+\operatorname{Tr}(M B_g)=\mathbf m^{\mathsf T}H\mathbf m.
+\tag{15.1}
+$$
+
+For $\mathbf m\ne0$, set $\mathbf u=\mathbf m/|\mathbf m|$ and $c_\perp=\operatorname{Tr}[(I_3-\mathbf u\mathbf u^{\mathsf T})C]$. Then
+
+$$
+|\mathbf m|c_\perp\le \|B_g\|_1
+\le |\mathbf m|\sqrt{(d-D)c_\perp}.
+\tag{15.2}
+$$
+
+For a nonscalar $M$, a nonzero group has $B_g=0$ exactly when the nonzero $S_j$ are all proportional or every $S_j$ commutes with $M$. For scalar $M$ every group has zero defect.
+
+Proof. The Pauli anticommutator identity and the eigenvalues of $\mathbf v_j\cdot\boldsymbol{\sigma}$ give
+
+$$
+\sqrt{S_j}=\tfrac12\left(\sqrt{d_j}\,I+
+\frac{\mathbf v_j\cdot\boldsymbol{\sigma}}{\sqrt{d_j}}\right).
+$$
+
+Indeed the right side squares to $S_j$ and has eigenvalues $(d_j\pm|\mathbf v_j|)/(2\sqrt{d_j})\ge0$. For $\sqrt{S_j}(\mathbf m\cdot\boldsymbol{\sigma})\sqrt{S_j}$ the scalar coefficient is $\mathbf v_j\cdot\mathbf m/2$ and the Pauli coefficient is
+
+$$
+\sqrt{\det S_j}\,\mathbf m+\frac{(\mathbf v_j\cdot\mathbf m)\mathbf v_j}{2d_j}.
+$$
+
+The scalar coefficients sum to the scalar coefficient for $S_g$. The contribution $m_0 S_j$ also sums to its counterpart for $S_g$. The identity $|\mathbf v_j|^2/d_j=2w_j-d_j$, and its version for $S_g$, give $\operatorname{Tr}C=d-D$. Since $\sqrt{\det S_j}=(d_j-w_j)/2$, subtracting the Pauli coefficients proves the first formula in (15.1). Its eigenvalues are $\pm|H\mathbf m|/2$, and $\operatorname{Tr}(\sigma_i\sigma_k)=2\delta_{ik}$ for the three Pauli matrices.
+
+Let $\mathbf r_j=\mathbf v_j/w_j$, $\mathbf r=\mathbf v/w$, and $f(\mathbf r)=\sqrt{1-|\mathbf r|^2}$. In the open unit ball the Hessian of $f$ is
+
+$$
+-\frac{I_3}{\sqrt{1-|\mathbf r|^2}}
+-\frac{\mathbf r\mathbf r^{\mathsf T}}{(1-|\mathbf r|^2)^{3/2}}
+\preceq -I_3.
+$$
+
+Thus $f+|\cdot|^2/2$ is concave there and on the closed ball by continuity. Applying Jensen's inequality with weights $w_j/w$ gives
+
+$$
+d-D\ge \tfrac12\sum_j w_j|\mathbf r_j-\mathbf r|^2.
+\tag{15.3}
+$$
+
+In particular $d=D$ holds exactly when the $\mathbf r_j$ coincide. Expanding the weighted covariance gives
+
+$$
+C=\sum_j d_j
+\left(\frac{\mathbf v_j}{d_j}-\frac{\mathbf v}{D}\right)
+\left(\frac{\mathbf v_j}{d_j}-\frac{\mathbf v}{D}\right)^{\mathsf T}
++\frac{d-D}{Dd}\mathbf v\mathbf v^{\mathsf T}.
+$$
+
+This proves $C\succeq0$, so $0\preceq H\preceq(d-D)I_3$. Since $\mathbf u^{\mathsf T}H\mathbf u=c_\perp$, Cauchy–Schwarz gives the lower bound in (15.2), and $H^2\preceq(d-D)H$ gives the upper bound. If $d=D$ all $\mathbf r_j$ coincide and $H=0$. If $d>D$, the transverse trace of the covariance expression vanishes exactly when $\mathbf v$ and every $\mathbf v_j/d_j-\mathbf v/D$ belong to $\mathbb R\mathbf m$. This is equivalent to $\mathbf v_j\in\mathbb R\mathbf m$ for every $j$, which is equivalent to $[S_j,M]=0$ by the Pauli commutator identity. Equation (15.2) makes vanishing transverse trace equivalent to zero defect. The case $\mathbf m=0$ follows directly from (15.1). Every $d_j$ used in the proof is positive, including for a rank-one block.
+
+For a physical likelihood, the scalar $\Gamma$ of (11.1) is $\sum_g\mathbf m^{\mathsf T}H_g\mathbf m$, since tracing out the remaining flag sums the group defects. Equation (15.1) gives the individual benchmark differences for the deterministic grouping in §11.
+
