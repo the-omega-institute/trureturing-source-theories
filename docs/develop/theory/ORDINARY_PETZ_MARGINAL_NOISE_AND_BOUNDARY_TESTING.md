@@ -1879,3 +1879,185 @@ To prove the criterion, use the real $X$ basis of each qubit. All entries of the
 Outside the open diagonal window a constant decision attains the pooled risk. The unpooled test strictly improves it exactly when the signed operator is indefinite. The determinant of $W_+-\lambda W_-$ vanishes at $(1-\kappa^2)(1-\lambda)^2=s^2(1+\lambda)^2$, giving extreme generalized eigenvalues $(1+b)/(1-b)$ and its reciprocal. Tensor products raise these extrema to their $N$-th powers, which determines the stated window including equality at the boundaries. For $N=1,\pi=1/2$, the unweighted difference is $sX$, and its sign is diagonal in the pooled test basis.
 
 ## 追加锚（本行以下为增补区）
+
+## 17. The critical Poisson and coherent limit for ordinary Petz flag pooling
+
+Use the physical source of §16.5 with flag index $j=pm1$ and a common label $ain[-1,1]$ on all $N$ copies. Take reference blocks $S_{N,j}=(I+jkappa_N Z)/4$ and source blocks $\rho_{N,a,j}=(I+ab_NX)/4$, where $0<\kappa_N<1$ and $0<b_N\le1$. The retained reference is $Q=I/2$ and the retained source is $P_{N,a}=(I+ab_NX)/2$. With $s_N=b_N\sqrt{1-\kappa_N^2}$, (16.1) gives the recovered flag blocks $Y_{N,a,j}=(I+j\kappa_N Z+as_NX)/4$. Before discarding the flag, the controlled conjugation of §16.1 makes the joint state a product of a uniform flag and
+
+$$
+W_{N,a}=\frac{I+\kappa_N Z+as_NX}{2}.
+$$
+
+Thus the channels $\mathcal C$ and $\mathcal J$ of §16.1 identify the recovered flagged experiment with the $W$ experiment exactly. The original flag trace gives $V_{N,a}=(I+as_NX)/2$. As in §16.5, the source blocks are $P_{N,a}/2$ and have uniform $Z$ diagonals. Evaluating the reference logarithm on these diagonals gives the entropy loss $\Delta_N=-\tfrac12\log(1-\kappa_N^2)$ at every $a$. The reference is faithful for each $N$, so this calculation also applies when $|ab_N|=1$, with $0\log 0=0$ in the source entropy.
+
+Assume
+
+$$
+N(1-\kappa_N^2)\longrightarrow\nu\in(0,\infty),
+\qquad
+\sqrt N\,s_N\longrightarrow\xi>0.
+\tag{17.1}
+$$
+
+The source constraint implies $\xi^2\le\nu$. Put $\lambda_a=(\nu-a^2\xi^2)/4$ and $\alpha_a=a\xi/2$. Write $\operatorname{Pois}(\lambda)$ also for the corresponding diagonal state on a count register. The convention $\operatorname{Pois}(0)=\delta_0$ includes the boundary $\xi^2=\nu$ at both endpoints.
+
+### 17.1 Spin labels at a vanishing eigenvalue
+
+**Lemma 17.1 (Spin deficit and highest weight).** Set $r_{N,a}=\sqrt{\kappa_N^2+a^2s_N^2}$, $\theta_{N,a}=\arctan(as_N/\kappa_N)$ and $p_{N,a}=(1-r_{N,a})/(1+r_{N,a})$. In the total-spin decomposition of $W_{N,a}^{\otimes N}$, the spin deficit $L=N/2-J$ has law $w_{N,a}$ supported on $0,\ldots,\lfloor N/2\rfloor$. Under (17.1),
+
+$$
+\sup_{|a|\le1}
+\big\|w_{N,a}-\operatorname{Pois}(\lambda_a)\big\|_{\rm TV}\longrightarrow0.
+\tag{17.2}
+$$
+
+Replacing the spin state in each block by the highest-weight projector rotated through $\theta_{N,a}$ about the $Y_{\rm P}$ axis changes the full state by at most $p_{N,a}=O(N^{-1})$ in $d_{\rm tr}$. The multiplicity state in each block is maximally mixed.
+
+Proof. The one-qubit state is the conjugate of $(I+r_{N,a}Z)/2$ by $\exp(-i\theta_{N,a}Y_{\rm P}/2)$. For the diagonal product, write $r=r_{N,a}$, $q=(1-r)/2$ and $p=q/(1-q)$. On the spin-$J$ summand $\mathcal H_J\otimes\mathcal M_{N,J}$, the product is diagonal in the magnetic index $m=-J,\ldots,J$ and scalar on the multiplicity space. At $m=J-k$ its eigenvalue is $(1-q)^{N-L}q^L p^k$. This follows because the eigenvalue of $\tfrac12\sum_i Z_i$ is $m$, with $N/2-m=L+k$. The block probability is $\dim\mathcal M_{N,J}$ times the sum of these eigenvalues over $k=0,\ldots,2J$. Conditional on a block of positive probability, the spin weights are $p^k/\sum_{h=0}^{2J}p^h$. These are the block decomposition and probabilities of Eqs. (4.6)–(4.7) of Guţă and Kahn with $\mu=1-q$. At $q=0$ the diagonal product lies wholly in the $J=N/2$ highest-weight line. A common rotation preserves the block probabilities and acts as the spin-$J$ rotation on each spin factor. [Guţă and Kahn, *Local asymptotic normality for qubit states*, Phys. Rev. A **73**, 052108 (2006), arXiv:quant-ph/0512075v3, Eq. (4.6)](https://arxiv.org/html/quant-ph/0512075v3#S4.E6) · [Eq. (4.7)](https://arxiv.org/html/quant-ph/0512075v3#S4.E7)
+
+The conditional highest-weight probability is at least $1-p$. Replacing the diagonal spin state by that projector costs at most $p$ in half trace norm. The same bound holds after rotation and averaging over blocks. Uniformly over $a$, $p_{N,a}\le (1-\kappa_N)/(1+\kappa_N)=O(N^{-1})$.
+
+On the diagonal product, the joint measurement of $J$ and $m$ couples $L$ to $N/2-m\sim\operatorname{Bin}(N,q)$, with disagreement probability at most $p$. Moreover,
+
+$$
+Nq=\frac{N(1-\kappa_N^2)-a^2Ns_N^2}{2(1+r_{N,a})}
+\longrightarrow\lambda_a
+$$
+
+uniformly in $a$, since $\kappa_N\le r_{N,a}\le1$. The binomial probability at each fixed count converges uniformly to the corresponding Poisson probability. Indeed, the finite falling-factorial term in the binomial formula tends to its Poisson counterpart after scaling by $N$, and $(1-q)^N-\exp(-Nq)$ tends to zero uniformly as $q=O(N^{-1})$. Both tails beyond a fixed count cutoff are uniformly bounded by their bounded means divided by the cutoff. This gives uniform total variation convergence, including at mean zero, and proves (17.2).
+
+### 17.2 Uniform channels to and from the limit
+
+**Theorem 17.2 (Two-way critical experiment).** There are channels $T_N$ and $S_N$ independent of $a$ such that, for the coherent state $|\alpha\rangle=D(\alpha)|0\rangle$ in the oscillator convention of §16.2,
+
+$$
+\begin{gathered}
+\Omega_a=\operatorname{Pois}(\lambda_a)\otimes
+                   |\alpha_a\rangle\langle\alpha_a|,\
+e_N=\sup_{|a|\le1}d_{\rm tr}\big(T_N(Y_{N,a}^{\otimes N}),\Omega_a\big)
+\longrightarrow0,\
+\sup_{|a|\le1}d_{\rm tr}\big(S_N(\Omega_a),Y_{N,a}^{\otimes N}\big)
+\le e_N .
+\end{gathered}
+\tag{17.3}
+$$
+
+The count and oscillator are independent conditional on $a$. The pooled experiment $a\mapsto V_{N,a}^{\otimes N}$ converges in both randomization directions to $a\mapsto\mathcal N(a\xi,1)$, with errors uniform over the same interval.
+
+Proof. Use the isometry $I_J:|J,J-k\rangle\mapsto|k\rangle$, as in §16.3 and Guţă and Kahn's Eq. (5.1). The spin-$J$ rotation of the highest-weight vector is the symmetric tensor of $2J$ rotated up states. Its image under $I_J$ has coefficient at $0\le k\le2J$ equal to
+
+$$
+\sqrt{\binom{2J}{k}}\,
+\cos(\theta_{N,a}/2)^{2J-k}\sin(\theta_{N,a}/2)^k.
+\tag{17.4}
+$$
+
+This is their Eq. (4.12) with $m=J-k$ and real signed amplitude $\zeta=\sin(\theta_{N,a}/2)$. The sign gives the negative real displacement when $a<0$. [Guţă and Kahn, arXiv:quant-ph/0512075v3, Eq. (4.12)](https://arxiv.org/html/quant-ph/0512075v3#S4.E12) · [Eq. (5.1)](https://arxiv.org/html/quant-ph/0512075v3#S5.E1)
+
+For bounded $L$ and fixed $k$, (17.4) converges uniformly in $a$ to $e^{-\alpha_a^2/2}\alpha_a^k/\sqrt{k!}$. In fact $2J=N-2L$ and $\sqrt N\sin(\theta_{N,a}/2)\to\alpha_a$ uniformly by (17.1). The factor $\sqrt{\binom{2J}{k}/N^k}$ tends uniformly to $1/\sqrt{k!}$, and the cosine factor tends uniformly to $e^{-\alpha_a^2/2}$ by expanding its logarithm. The squared coefficients of the spin vector have binomial mean $2J\sin^2(\theta_{N,a}/2)$, which is uniformly bounded. The coherent squared coefficients have Poisson mean $\alpha_a^2$, also bounded. Markov's inequality on the squared-coefficient tails and convergence on each finite set of indices give uniform vector-norm convergence for bounded $L$. Half trace distance between the resulting projectors is at most the vector-norm difference.
+
+The forward channel first applies $\mathcal C^{\otimes N}$. It measures the total-spin summand, discards the multiplicity factor, applies $I_J$ and records $L=N/2-J$. Lemma 17.1 bounds the error of replacing the conditional spin state by its rotated highest weight. For any fixed cutoff in $L$, the preceding vector estimate then bounds the distance of the low-count blocks from the common coherent state with amplitude $\alpha_a$. The remaining block weights are uniformly small as the cutoff grows, by (17.2) and the uniformly bounded Poisson means. Replacing the count law $w_{N,a}$ with $\operatorname{Pois}(\lambda_a)$ costs at most the distance in (17.2). These estimates give the forward convergence in (17.3).
+
+For the reverse channel, read $L$ and, when $0\le L\le\lfloor N/2\rfloor$, set $J=N/2-L$ and $P_J=I_J I_J^\dagger$. For oscillator input $B$ use the trace-preserving decoder
+
+$$
+B\longmapsto I_J^\dagger P_J B P_J I_J+
+                    \operatorname{Tr}[(I-P_J)B]\,\omega_J ,
+\tag{17.5}
+$$
+
+where $\omega_J$ is a fixed spin density. Append the maximally mixed multiplicity state and undo the spin transform. For other counts prepare a fixed $N$-qubit density. Finally apply $\mathcal J^{\otimes N}$ to restore the flags. On the actual recovered experiment the composition $S_N T_N$ is exact, since the spin blocks are diagonal in their label, their multiplicity states are already maximally mixed and their oscillator images lie in $P_J$. Contractivity applied to the forward error gives the reverse bound.
+
+For the pooled family, measuring each copy in the $X$ basis and preparing the recorded eigenstates are exact channels in the two directions. Under $a=0$ the $X$ outcomes are independent fair signs, with likelihood factors $1+as_N X_i$. The reference-likelihood argument for $\mathsf B_{N,a}$ in §16.4 therefore gives the two uniform Gaussian simulations. For that argument the score bound is $1$ and the estimates require only $\sqrt N\,s_N\to\xi$.
+
+### 17.3 Endpoint risk and the product count
+
+**Proposition 17.3 (Endpoint risk and matching count).** With prior $\pi$ on $a=+1$ and $1-\pi$ on $a=-1$, the optimal collective error for $Y_{N,a}^{\otimes N}$ converges uniformly on $[0,1]$ to
+
+$$
+R_{\rm end}(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-\xi^2}}}{2}.
+\tag{17.6}
+$$
+
+At $\pi=1/2$ this also gives the limiting minimax error. For any fixed real $z$, displacing the oscillator by $z$, measuring number and adding the radial count in (17.3) gives the law
+
+$$
+\operatorname{Pois}\big(\nu/4+z^2+a\xi z\big).
+\tag{17.7}
+$$
+
+This same count experiment is the uniform total variation limit of a product measurement on the actual recovered copies.
+
+Proof. The endpoint count laws coincide. The coherent states have amplitudes $\pm\xi/2$ and squared overlap $e^{-\xi^2}$. For unit vectors $u,v$ and nonnegative weights $U,B$, the signed difference $U|u\rangle\langle u|-B|v\rangle\langle v|$ has trace $U-B$ and determinant $-UB(1-|\langle u,v\rangle|^2)$ on their span when the span is two-dimensional. Its trace norm is $\sqrt{(U+B)^2-4UB|\langle u,v\rangle|^2}$, also valid for a one-dimensional span or a zero weight. The Helstrom formula gives (17.6). The count factor leaves this norm unchanged. A channel with maximum per-label trace-distance error $e$ changes the conditional error of any test by at most $e$. Applying both channels in (17.3) bounds the optimal Bayes risk difference by $e_N$ at every prior.
+
+A finite-copy attaining sequence measures the spin label after $\mathcal C^{\otimes N}$ and uses the Helstrom effect for the two rotated highest-weight vectors in that block. The common endpoint block probabilities leave the prior unchanged. The replacement bound in Lemma 17.1 shows that the resulting risk differs from the finite-copy optimum by at most $2\sup_a p_{N,a}$. Conjugating by $Z^{\otimes N}$ on the reduced qubits interchanges the endpoints, as does oscillator parity in the limit. Symmetrizing the equal-prior test with its conjugate and interchanging its decisions equalizes the two conditional errors, giving the minimax assertion. The formula holds at $\xi^2=\nu$, where the endpoint radial count is zero almost surely. In particular the proof allows finite-copy pure $W_{N,\pm1}$ when $b_N=1$. The centre $a=0$ has vacuum oscillator state and radial mean $\nu/4$.
+
+For the count, the displaced coherent state has mean number $(z+\alpha_a)^2$ and a Poisson number distribution. The independent counts add to a Poisson variable of mean $\lambda_a+(z+\alpha_a)^2=\nu/4+z^2+a\xi z$. On each actual recovered copy apply $\mathcal C$ and project onto $f_{N,z}=(z/\sqrt N)|0\rangle+\sqrt{1-z^2/N}\,|1\rangle$ for $N\ge z^2$, in the qubit $Z$ basis with $Z|0\rangle=|0\rangle$. The success probability satisfies
+
+$$
+N\langle f_{N,z},W_{N,a}f_{N,z}\rangle
+=\frac{1+\kappa_N}{2}z^2+
+ \frac{N(1-\kappa_N)}2\left(1-\frac{z^2}{N}\right)+
+ a\sqrt N\,s_N z\sqrt{1-\frac{z^2}{N}}.
+\tag{17.8}
+$$
+
+It converges uniformly to the mean in (17.7), since $N(1-\kappa_N)/2\to\nu/4$. The binomial count converges uniformly in total variation by the point-probability and tail argument in Lemma 17.1. At $(\nu,\xi,z)=(4,1,1)$ the endpoint laws are $\operatorname{Pois}(3)$ and $\operatorname{Pois}(1)$, recovering the readout in §16.5.
+
+### 17.4 The centre against a composite endpoint alternative
+
+**Proposition 17.4 (Parity and the value of the radial record).** Give the centre prior $\pi\in(0,1)$ and the endpoint pair total prior $1-\pi$. In (17.3) the optimal error for the equally weighted endpoint mixture equals the minimum of $\pi$ times the central error plus $1-\pi$ times the worse endpoint error. Set
+
+$$
+\alpha=\xi/2,\qquad c=e^{-2\alpha^2},\qquad g_\pm=(1\pm c)/2,
+\qquad h=\frac{1}{\cosh(\alpha^2)}.
+$$
+
+Write $p_\lambda(k)$ for the Poisson probability at $k$, $U_k=\pi p_{\lambda_0}(k)$ and $B_k=(1-\pi)p_{\lambda_1}(k)$. The common optimal risk is
+
+$$
+\frac12\left(1-\sum_{k\ge0}
+ \left[B_k g_-+\sqrt{(U_k+B_k g_+)^2-4U_k B_k g_+h}\right]\right).
+\tag{17.9}
+$$
+
+For every interior prior this risk is strictly smaller than the optimum using the oscillator alone. The same value is the limit of the optimal collective risk on the three physical labels for either criterion.
+
+Proof. Oscillator parity fixes the vacuum and exchanges the two endpoints, whose radial laws agree. Averaging any effect with its parity conjugate preserves the central error and the average endpoint error and makes the two endpoint errors equal. The average is a lower bound on the worse endpoint error for every effect, so the two optima coincide.
+
+The endpoint oscillator mixture has weights $g_+$ and $g_-$ on the normalized even and odd combinations of $|\alpha\rangle$ and $|-\alpha\rangle$. The vacuum is orthogonal to the odd line, and its squared overlap with the even line is $2e^{-\alpha^2}/(1+c)=h$. At radial count $k$ the signed Helstrom operator has odd contribution of trace norm $B_k g_-$ and an even difference of two weighted rank-one projectors. The norm formula in the proof of Proposition 17.3 gives the radical in (17.9). Reading the count and applying the corresponding Helstrom effect attains (17.9). Pulling this effect back through $T_N$ attains the limit on the physical family. Applying $S_N$ to transfer finite-copy decisions in the other direction gives the matching lower bound for both criteria, since averages and maxima of conditional errors change by at most the maximum per-label error.
+
+When the count is discarded, the sum of radicals is replaced by the radical at $(U,B)=(\pi,1-\pi)$. The odd contributions still sum to $(1-\pi)g_-$. Each radical is the Euclidean norm of
+
+$$
+\big(\sqrt h\,(U_k-B_k g_+),\ \sqrt{1-h}\,(U_k+B_k g_+)\big).
+$$
+
+Since $0<h<1$ and $g_+>0$, this is an injective linear image of $(U_k,B_k)$. For $\lambda_1>0$ the pairs at $k=0,1$ have different ratios $U_k/B_k$ because $\lambda_0>\lambda_1$. For $\lambda_1=0$ the pair at $k=0$ has both entries positive and the pair at $k=1$ has only its first entry positive. In either case the two images are noncollinear, so applying the strict triangle inequality to those terms and the triangle inequality to the rest makes the sum strictly greater than the norm of its sum. This increases the signed trace norm and lowers the error in (17.9).
+
+### 17.5 Sequential readout with bounded quantum memory
+
+**Theorem 17.5 (Sequential approximation).** Fix $M>0$ with $N(1-\kappa_N)/2\le M$ for all sufficiently large $N$. For an integer $K\ge0$ with $K+1\ge M$, there is a sequential channel on the flagged copies that uses a quantum memory of dimension at most $K+1$ between copies and stores a classical label in $\{0,\ldots,K\}$ or a failure value. Its output $\widetilde T_{N,K}(Y_{N,a}^{\otimes N})$ satisfies, for all sufficiently large $N$,
+
+$$
+\sup_{|a|\le1}d_{\rm tr}\big(
+  \widetilde T_{N,K}(Y_{N,a}^{\otimes N}),\Omega_a\big)
+\le 2\left(\frac{e M}{K+1}\right)^{(K+1)/2}+e_N.
+\tag{17.10}
+$$
+
+Thus any fixed positive error tolerance is achievable for all sufficiently large $N$ with a quantum register independent of $N$.
+
+Proof. Apply $\mathcal C$ to each incoming flag and qubit. On the reduced system set $D_t=\sum_{i=1}^t (I-Z_i)/2$ for the prefix down count. The law of $D_N$ on $W_{N,a}^{\otimes N}$ is binomial with mean $N(1-\kappa_N)/2$ for all $a$, since the $Z$ diagonal is independent of $a$. Let $\Pi_{N,K}=1_{\{D_N\le K\}}$. The tail $\eta=\operatorname{Tr}[(I-\Pi_{N,K})W_{N,a}^{\otimes N}]$ is at most $(e M/(K+1))^{K+1}$. Indeed, for $m=K+1$ the binomial factorial-moment bound is $\Pr(D_N\ge m)\le\mathbb E\binom{D_N}{m}\le M^m/m!\le(eM/m)^m$.
+
+Construct the spin transform by successively coupling the current spin $J$ to a spin one-half using the Clebsch–Gordan isometry. Start at $t=0$ in spin zero. After $t$ inputs, record $L_t=t/2-J$ and store $k=J-m$ coherently, where $m$ is the current magnetic index. For a basis component of the incoming qubit with down index $d\in\{0,1\}$, the next magnetic index is $m'=m+1/2-d$. For the summand $J'=J+1/2$, the new pair is $(L_t,k+d)$. For an allowed summand $J'=J-1/2$, it is $(L_t+1,k+d-1)$. The two summands therefore preserve the identity $D_t=L_t+k$ on the spin basis of the prefix and update the count by $d$. Here $d$ denotes a basis index in the isometry, and the operation retains the superposition of magnetic indices within each summand.
+
+The successive summand choices label an orthonormal path basis of the multiplicity space. Later couplings use the current spin and act on its spin factor, so measuring the successive summand labels and forgetting the earlier labels has the same final action as tracing out that path basis in $T_N$. The final count is $L_N$ and the final spin factor is mapped to number by $I_J$, using this choice of spin decomposition in $T_N$.
+
+At each step retain the summands with $0\le L_t\le K$ and project their spin factors onto the span of $0\le k\le\min(K,2J)$. Route the complementary outcomes to a fixed failure output and discard further inputs on that branch. The orthogonal summand and overflow projections complete a trace-preserving instrument. On the subspace $D_N\le K$, every prefix has down count at most $K$ since all of the single-site down projections commute. The prefix coupling intertwines the prefix down count with $L_t+k$. Both terms are nonnegative, so overflow has zero probability on that subspace throughout the instrument. The truncated and full channels thus agree there. Between copies the instrument holds the current classical label and a coherent register of dimension at most $K+1$. The time $t$ is a predetermined index and the final isometry uses at most the first $K+1$ number states.
+
+Projecting a purification of the input with $\Pi_{N,K}$ and normalizing gives squared overlap $1-\eta$ with the original purification. Taking the partial trace gives distance at most $\sqrt\eta$ from the normalized projected input. Contractivity for both channels and agreement on the projected input give distance at most $2\sqrt\eta$ between their outputs. The same bound is automatic if $\eta=1$. Combining this estimate with (17.3) proves (17.10). For fixed $\nu$ one may choose $K=O(\log(1/\varepsilon)/\log\log(1/\varepsilon))$ as $\varepsilon\downarrow0$ to make the tail term at most $\varepsilon/2$, since its logarithm decreases as $-\tfrac12(K+1)\log(K+1)+O(K)$. The optimal memory requirement for critical reception is open.
+
+Independent mathematical reviews checked the uniform limit, the composite risk and the sequential memory construction.
+
+## 追加锚（本行以下为增补区）

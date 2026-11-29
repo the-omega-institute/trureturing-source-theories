@@ -1,0 +1,21 @@
+## 17. The critical Poisson and coherent limit for ordinary Petz flag pooling
+
+Use the physical source of §16.5 with flag index $j=pm1$ and a common label $ain[-1,1]$ on all $N$ copies. Take reference blocks $S_{N,j}=(I+jkappa_N Z)/4$ and source blocks $\rho_{N,a,j}=(I+ab_NX)/4$, where $0<\kappa_N<1$ and $0<b_N\le1$. The retained reference is $Q=I/2$ and the retained source is $P_{N,a}=(I+ab_NX)/2$. With $s_N=b_N\sqrt{1-\kappa_N^2}$, (16.1) gives the recovered flag blocks $Y_{N,a,j}=(I+j\kappa_N Z+as_NX)/4$. Before discarding the flag, the controlled conjugation of §16.1 makes the joint state a product of a uniform flag and
+
+$$
+W_{N,a}=\frac{I+\kappa_N Z+as_NX}{2}.
+$$
+
+Thus the channels $\mathcal C$ and $\mathcal J$ of §16.1 identify the recovered flagged experiment with the $W$ experiment exactly. The original flag trace gives $V_{N,a}=(I+as_NX)/2$. As in §16.5, the source blocks are $P_{N,a}/2$ and have uniform $Z$ diagonals. Evaluating the reference logarithm on these diagonals gives the entropy loss $\Delta_N=-\tfrac12\log(1-\kappa_N^2)$ at every $a$. The reference is faithful for each $N$, so this calculation also applies when $|ab_N|=1$, with $0\log 0=0$ in the source entropy.
+
+Assume
+
+$$
+N(1-\kappa_N^2)\longrightarrow\nu\in(0,\infty),
+\qquad
+\sqrt N\,s_N\longrightarrow\xi>0.
+\tag{17.1}
+$$
+
+The source constraint implies $\xi^2\le\nu$. Put $\lambda_a=(\nu-a^2\xi^2)/4$ and $\alpha_a=a\xi/2$. Write $\operatorname{Pois}(\lambda)$ also for the corresponding diagonal state on a count register. The convention $\operatorname{Pois}(0)=\delta_0$ includes the boundary $\xi^2=\nu$ at both endpoints.
+

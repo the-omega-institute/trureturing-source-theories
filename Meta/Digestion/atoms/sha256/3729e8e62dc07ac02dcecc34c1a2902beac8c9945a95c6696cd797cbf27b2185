@@ -1,0 +1,42 @@
+**Theorem 17.2 (Two-way critical experiment).** There are channels $T_N$ and $S_N$ independent of $a$ such that, for the coherent state $|\alpha\rangle=D(\alpha)|0\rangle$ in the oscillator convention of §16.2,
+
+$$
+\begin{gathered}
+\Omega_a=\operatorname{Pois}(\lambda_a)\otimes
+                   |\alpha_a\rangle\langle\alpha_a|,\
+e_N=\sup_{|a|\le1}d_{\rm tr}\big(T_N(Y_{N,a}^{\otimes N}),\Omega_a\big)
+\longrightarrow0,\
+\sup_{|a|\le1}d_{\rm tr}\big(S_N(\Omega_a),Y_{N,a}^{\otimes N}\big)
+\le e_N .
+\end{gathered}
+\tag{17.3}
+$$
+
+The count and oscillator are independent conditional on $a$. The pooled experiment $a\mapsto V_{N,a}^{\otimes N}$ converges in both randomization directions to $a\mapsto\mathcal N(a\xi,1)$, with errors uniform over the same interval.
+
+Proof. Use the isometry $I_J:|J,J-k\rangle\mapsto|k\rangle$, as in §16.3 and Guţă and Kahn's Eq. (5.1). The spin-$J$ rotation of the highest-weight vector is the symmetric tensor of $2J$ rotated up states. Its image under $I_J$ has coefficient at $0\le k\le2J$ equal to
+
+$$
+\sqrt{\binom{2J}{k}}\,
+\cos(\theta_{N,a}/2)^{2J-k}\sin(\theta_{N,a}/2)^k.
+\tag{17.4}
+$$
+
+This is their Eq. (4.12) with $m=J-k$ and real signed amplitude $\zeta=\sin(\theta_{N,a}/2)$. The sign gives the negative real displacement when $a<0$. [Guţă and Kahn, arXiv:quant-ph/0512075v3, Eq. (4.12)](https://arxiv.org/html/quant-ph/0512075v3#S4.E12) · [Eq. (5.1)](https://arxiv.org/html/quant-ph/0512075v3#S5.E1)
+
+For bounded $L$ and fixed $k$, (17.4) converges uniformly in $a$ to $e^{-\alpha_a^2/2}\alpha_a^k/\sqrt{k!}$. In fact $2J=N-2L$ and $\sqrt N\sin(\theta_{N,a}/2)\to\alpha_a$ uniformly by (17.1). The factor $\sqrt{\binom{2J}{k}/N^k}$ tends uniformly to $1/\sqrt{k!}$, and the cosine factor tends uniformly to $e^{-\alpha_a^2/2}$ by expanding its logarithm. The squared coefficients of the spin vector have binomial mean $2J\sin^2(\theta_{N,a}/2)$, which is uniformly bounded. The coherent squared coefficients have Poisson mean $\alpha_a^2$, also bounded. Markov's inequality on the squared-coefficient tails and convergence on each finite set of indices give uniform vector-norm convergence for bounded $L$. Half trace distance between the resulting projectors is at most the vector-norm difference.
+
+The forward channel first applies $\mathcal C^{\otimes N}$. It measures the total-spin summand, discards the multiplicity factor, applies $I_J$ and records $L=N/2-J$. Lemma 17.1 bounds the error of replacing the conditional spin state by its rotated highest weight. For any fixed cutoff in $L$, the preceding vector estimate then bounds the distance of the low-count blocks from the common coherent state with amplitude $\alpha_a$. The remaining block weights are uniformly small as the cutoff grows, by (17.2) and the uniformly bounded Poisson means. Replacing the count law $w_{N,a}$ with $\operatorname{Pois}(\lambda_a)$ costs at most the distance in (17.2). These estimates give the forward convergence in (17.3).
+
+For the reverse channel, read $L$ and, when $0\le L\le\lfloor N/2\rfloor$, set $J=N/2-L$ and $P_J=I_J I_J^\dagger$. For oscillator input $B$ use the trace-preserving decoder
+
+$$
+B\longmapsto I_J^\dagger P_J B P_J I_J+
+                    \operatorname{Tr}[(I-P_J)B]\,\omega_J ,
+\tag{17.5}
+$$
+
+where $\omega_J$ is a fixed spin density. Append the maximally mixed multiplicity state and undo the spin transform. For other counts prepare a fixed $N$-qubit density. Finally apply $\mathcal J^{\otimes N}$ to restore the flags. On the actual recovered experiment the composition $S_N T_N$ is exact, since the spin blocks are diagonal in their label, their multiplicity states are already maximally mixed and their oscillator images lie in $P_J$. Contractivity applied to the forward error gives the reverse bound.
+
+For the pooled family, measuring each copy in the $X$ basis and preparing the recorded eigenstates are exact channels in the two directions. Under $a=0$ the $X$ outcomes are independent fair signs, with likelihood factors $1+as_N X_i$. The reference-likelihood argument for $\mathsf B_{N,a}$ in §16.4 therefore gives the two uniform Gaussian simulations. For that argument the score bound is $1$ and the estimates require only $\sqrt N\,s_N\to\xi$.
+

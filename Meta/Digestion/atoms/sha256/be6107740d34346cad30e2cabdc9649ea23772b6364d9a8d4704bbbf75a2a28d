@@ -1,0 +1,23 @@
+**Lemma 17.1 (Spin deficit and highest weight).** Set $r_{N,a}=\sqrt{\kappa_N^2+a^2s_N^2}$, $\theta_{N,a}=\arctan(as_N/\kappa_N)$ and $p_{N,a}=(1-r_{N,a})/(1+r_{N,a})$. In the total-spin decomposition of $W_{N,a}^{\otimes N}$, the spin deficit $L=N/2-J$ has law $w_{N,a}$ supported on $0,\ldots,\lfloor N/2\rfloor$. Under (17.1),
+
+$$
+\sup_{|a|\le1}
+\big\|w_{N,a}-\operatorname{Pois}(\lambda_a)\big\|_{\rm TV}\longrightarrow0.
+\tag{17.2}
+$$
+
+Replacing the spin state in each block by the highest-weight projector rotated through $\theta_{N,a}$ about the $Y_{\rm P}$ axis changes the full state by at most $p_{N,a}=O(N^{-1})$ in $d_{\rm tr}$. The multiplicity state in each block is maximally mixed.
+
+Proof. The one-qubit state is the conjugate of $(I+r_{N,a}Z)/2$ by $\exp(-i\theta_{N,a}Y_{\rm P}/2)$. For the diagonal product, write $r=r_{N,a}$, $q=(1-r)/2$ and $p=q/(1-q)$. On the spin-$J$ summand $\mathcal H_J\otimes\mathcal M_{N,J}$, the product is diagonal in the magnetic index $m=-J,\ldots,J$ and scalar on the multiplicity space. At $m=J-k$ its eigenvalue is $(1-q)^{N-L}q^L p^k$. This follows because the eigenvalue of $\tfrac12\sum_i Z_i$ is $m$, with $N/2-m=L+k$. The block probability is $\dim\mathcal M_{N,J}$ times the sum of these eigenvalues over $k=0,\ldots,2J$. Conditional on a block of positive probability, the spin weights are $p^k/\sum_{h=0}^{2J}p^h$. These are the block decomposition and probabilities of Eqs. (4.6)–(4.7) of Guţă and Kahn with $\mu=1-q$. At $q=0$ the diagonal product lies wholly in the $J=N/2$ highest-weight line. A common rotation preserves the block probabilities and acts as the spin-$J$ rotation on each spin factor. [Guţă and Kahn, *Local asymptotic normality for qubit states*, Phys. Rev. A **73**, 052108 (2006), arXiv:quant-ph/0512075v3, Eq. (4.6)](https://arxiv.org/html/quant-ph/0512075v3#S4.E6) · [Eq. (4.7)](https://arxiv.org/html/quant-ph/0512075v3#S4.E7)
+
+The conditional highest-weight probability is at least $1-p$. Replacing the diagonal spin state by that projector costs at most $p$ in half trace norm. The same bound holds after rotation and averaging over blocks. Uniformly over $a$, $p_{N,a}\le (1-\kappa_N)/(1+\kappa_N)=O(N^{-1})$.
+
+On the diagonal product, the joint measurement of $J$ and $m$ couples $L$ to $N/2-m\sim\operatorname{Bin}(N,q)$, with disagreement probability at most $p$. Moreover,
+
+$$
+Nq=\frac{N(1-\kappa_N^2)-a^2Ns_N^2}{2(1+r_{N,a})}
+\longrightarrow\lambda_a
+$$
+
+uniformly in $a$, since $\kappa_N\le r_{N,a}\le1$. The binomial probability at each fixed count converges uniformly to the corresponding Poisson probability. Indeed, the finite falling-factorial term in the binomial formula tends to its Poisson counterpart after scaling by $N$, and $(1-q)^N-\exp(-Nq)$ tends to zero uniformly as $q=O(N^{-1})$. Both tails beyond a fixed count cutoff are uniformly bounded by their bounded means divided by the cutoff. This gives uniform total variation convergence, including at mean zero, and proves (17.2).
+

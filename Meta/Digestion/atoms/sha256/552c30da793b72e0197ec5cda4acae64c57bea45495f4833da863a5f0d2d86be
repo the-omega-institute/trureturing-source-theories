@@ -1,0 +1,29 @@
+**Proposition 17.4 (Parity and the value of the radial record).** Give the centre prior $\pi\in(0,1)$ and the endpoint pair total prior $1-\pi$. In (17.3) the optimal error for the equally weighted endpoint mixture equals the minimum of $\pi$ times the central error plus $1-\pi$ times the worse endpoint error. Set
+
+$$
+\alpha=\xi/2,\qquad c=e^{-2\alpha^2},\qquad g_\pm=(1\pm c)/2,
+\qquad h=\frac{1}{\cosh(\alpha^2)}.
+$$
+
+Write $p_\lambda(k)$ for the Poisson probability at $k$, $U_k=\pi p_{\lambda_0}(k)$ and $B_k=(1-\pi)p_{\lambda_1}(k)$. The common optimal risk is
+
+$$
+\frac12\left(1-\sum_{k\ge0}
+ \left[B_k g_-+\sqrt{(U_k+B_k g_+)^2-4U_k B_k g_+h}\right]\right).
+\tag{17.9}
+$$
+
+For every interior prior this risk is strictly smaller than the optimum using the oscillator alone. The same value is the limit of the optimal collective risk on the three physical labels for either criterion.
+
+Proof. Oscillator parity fixes the vacuum and exchanges the two endpoints, whose radial laws agree. Averaging any effect with its parity conjugate preserves the central error and the average endpoint error and makes the two endpoint errors equal. The average is a lower bound on the worse endpoint error for every effect, so the two optima coincide.
+
+The endpoint oscillator mixture has weights $g_+$ and $g_-$ on the normalized even and odd combinations of $|\alpha\rangle$ and $|-\alpha\rangle$. The vacuum is orthogonal to the odd line, and its squared overlap with the even line is $2e^{-\alpha^2}/(1+c)=h$. At radial count $k$ the signed Helstrom operator has odd contribution of trace norm $B_k g_-$ and an even difference of two weighted rank-one projectors. The norm formula in the proof of Proposition 17.3 gives the radical in (17.9). Reading the count and applying the corresponding Helstrom effect attains (17.9). Pulling this effect back through $T_N$ attains the limit on the physical family. Applying $S_N$ to transfer finite-copy decisions in the other direction gives the matching lower bound for both criteria, since averages and maxima of conditional errors change by at most the maximum per-label error.
+
+When the count is discarded, the sum of radicals is replaced by the radical at $(U,B)=(\pi,1-\pi)$. The odd contributions still sum to $(1-\pi)g_-$. Each radical is the Euclidean norm of
+
+$$
+\big(\sqrt h\,(U_k-B_k g_+),\ \sqrt{1-h}\,(U_k+B_k g_+)\big).
+$$
+
+Since $0<h<1$ and $g_+>0$, this is an injective linear image of $(U_k,B_k)$. For $\lambda_1>0$ the pairs at $k=0,1$ have different ratios $U_k/B_k$ because $\lambda_0>\lambda_1$. For $\lambda_1=0$ the pair at $k=0$ has both entries positive and the pair at $k=1$ has only its first entry positive. In either case the two images are noncollinear, so applying the strict triangle inequality to those terms and the triangle inequality to the rest makes the sum strictly greater than the norm of its sum. This increases the signed trace norm and lowers the error in (17.9).
+
