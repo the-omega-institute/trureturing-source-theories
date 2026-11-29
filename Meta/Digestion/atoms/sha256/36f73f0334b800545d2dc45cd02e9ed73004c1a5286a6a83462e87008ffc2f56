@@ -1,0 +1,35 @@
+**Theorem 25.2 (Conditional strict-threshold separation).** Fix $K>2$. If a finite-dimensional partial-trace pair has positive finite entropy loss and ordinary Petz score $S>K$, there exist two pairs with the witness's retained dimension and a common physical partial trace, joint reference and retained matrices $P,Q$, with scores strictly on opposite sides of $K$. The joint pairs are unitarily equivalent, so the complete testing curves and all finite-copy optimal binary risks agree for the two alternatives, both jointly and after the partial trace. A finite-dimensional CPTP witness with finite relative entropy and positive loss also suffices.
+
+Proof. For a partial-trace witness let $H_0=\operatorname{supp}P$. If $\Pi$ projects onto $H_0^\perp$, then $\operatorname{Tr}((\Pi\otimes I_E)\sigma)=0$. Positivity implies $\sigma^{1/2}(\Pi\otimes I_E)=0$. Thus $\sigma$ and, by support inclusion, $\rho$ are supported in $H_0\otimes H_E$. Work on $H_0$ and extend by zero to restore the original retained dimension.
+
+Replace the witness source by $\rho_s=(1-s)\rho+s\sigma$ for sufficiently small $s>0$. Both relative entropies are continuous on the fixed reference supports. Since the Petz map is linear and recovers $\sigma$ from $P$, the new residual is $(1-s)R$. The score therefore stays strictly above $K$ and the new marginal $Q_s\ge sP$ is positive definite on $H_0$. Use the perturbed pair from here on. If $B$ were scalar on $H_0$, normalization would give $B=I_{H_0}$ and $Q=P$. Then $Y=\sigma$ and quantum Pinsker gives $R^2\le2D(\rho\Vert\sigma)=2\Delta$, contradicting $S>K$.
+
+Take orthonormal eigenvectors of $B$ with distinct positive eigenvalues $a<b$ and rank-one projections $E_a,E_b$. Choose $0<d<\min(a,b-a)$ and $0<\kappa<\min(\lambda_{\min}(P),\lambda_{\min}(Q)/b)$, with eigenvalue minima on $H_0$. Then
+
+$$
+P_0=P-\kappa(E_a+E_b),\qquad
+Q_0=Q-\kappa(aE_a+bE_b)
+$$
+
+are positive definite on $H_0$. Construct two auxiliary pairs on $H_0\otimes(\mathbb C^3\oplus\mathbb C)$. The three-coordinate block has common reference $(\kappa/3)(E_a+E_b)\otimes I_3$. The source is diagonal on its support and the ratios to the reference have the arrays
+
+$$
+L_+=\begin{pmatrix}a-d&a+d&a\\a&a&3b-2a\end{pmatrix},
+\qquad
+L_-=\begin{pmatrix}a&a&a\\a-d&a+d&3b-2a\end{pmatrix}.
+$$
+
+The row means are $a,b$. Put reference $P_0$ and source $Q_0$ on the singleton flag. The partial traces of the resulting auxiliary states are exactly $P,Q$, which also gives trace one for each state. The source support is contained in the reference support. Swapping the first two corresponding cells between rows fixes the reference and conjugates the sources, with the identity on the filler flag and unused dimensions. The auxiliary pairs thus have a common finite entropy loss $\Delta_g$.
+
+On the three-coordinate block the benchmark repeats $a,b$ with weight $\kappa/3$ per cell. On the singleton flag the benchmark is $P_0^{1/2}BP_0^{1/2}$ for both alternatives. The two exchanged entries in the $b$ row stay below $b$ and have the same sum, so the sums of deviations in that row agree. The $a$ row contributes an excess of $2d$ in the $+$ array before weighting. The auxiliary residuals consequently satisfy $R_{g,+}-R_{g,-}=2\kappa d/3>0$.
+
+Take the direct sum of the perturbed witness pair with weight $1-w$ and the auxiliary pair with weight $w$, for $0<w<1$. These blocks use orthogonal environment flags in a single tensor product with the retained space. The partial trace still gives $P,Q$, and the benchmark acts blockwise with the same $B$. The residuals are $(1-w)R+wR_{g,\pm}$. Relative entropy is weighted additive for block sums with matching weights. Since each component has marginals $P,Q$, the common loss is $(1-w)\Delta+w\Delta_g$. For sufficiently small $w>0$ the mixed scores satisfy $S_+>S_->K$.
+
+Give each mixed pair weight $\lambda$ and put reference $P$ and source $Q$ on a new singleton environment flag of weight $1-\lambda$. This flag has zero entropy loss and benchmark $P^{1/2}BP^{1/2}=Q$. The residuals and the common loss each scale by $\lambda$, so the scores become $\lambda S_\pm$. Any $\lambda$ with $K/S_+<\lambda<K/S_-<1$ gives $\lambda S_-<K<\lambda S_+$. The common reference and retained matrices persist throughout the construction. The cell permutation extended by the identity on the other flags proves unitary equivalence and hence the asserted testing agreement.
+
+For a finite-dimensional CPTP witness $\mathcal N$, take a Stinespring isometry $V$ with $\mathcal N(X)=\operatorname{Tr}_E(VXV^\dagger)$. The output matrices are unchanged, and $\mathcal N^\dagger(B)=V^\dagger(B\otimes I_E)V$. The ordinary Petz benchmark for the dilated pair is $V[\sigma^{1/2}\mathcal N^\dagger(B)\sigma^{1/2}]V^\dagger$, since $(V\sigma V^\dagger)^{1/2}=V\sigma^{1/2}V^\dagger$. Isometric invariance of trace norm and relative entropy preserves the residual and loss. The partial-trace construction therefore applies to this supported witness.
+
+The common reference in Theorem 25.2 is constructed from the witness, and the environment may grow. For $K=6+\eta$ with $\eta>0$, an existing score above $K$ implies that the testing curves, retained matrices, constructed common reference and fixed partial trace cannot decide strict membership at $K$. The existence of a score above $6$ and the full-channel compressor dimension remain open here.
+
+Theorems 25.1 and 25.2 follow the research note *Identical Helstrom curves can give different ordinary Petz residuals*, `helstrom-profile-petz-residual-separation.txt` (29 November 2026).
+
