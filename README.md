@@ -15,6 +15,8 @@ This repository owns theory manuscripts and the working record of their digestio
 
 ## Riemann hypothesis
 
+Trureturing includes the compact form of Levent Alpöge’s proof in D5. Use `import D5.S3.Zeros.GRH` for Mathlib’s `RiemannHypothesis` and the theorems on nonvanishing and critical-strip zeros of Dirichlet L-functions. The Golden Observer survey records a separate research route with its own claims. [D5 entry](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean) · [Frozen declarations](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
 The Golden Observer survey describes the literature through its August 30, 2026 cutoff. The Lean and Mathlib communities subsequently verified Levent Alpöge’s proof of Mathlib’s classical Riemann hypothesis. The current primary Lean repository is leanprover-community/riemann-hypothesis, whose main branch contains the community-maintained cleanup and five-theorem entry point. The historical replay archive is the-omega-institute/riemann-hypothesis. [Golden Observer survey](docs/develop/theory/GOLDEN_OBSERVER_RH_ROUTE.md) · [Lean and Mathlib statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Current primary repository](https://github.com/leanprover-community/riemann-hypothesis)
 
 ## Working with a source
