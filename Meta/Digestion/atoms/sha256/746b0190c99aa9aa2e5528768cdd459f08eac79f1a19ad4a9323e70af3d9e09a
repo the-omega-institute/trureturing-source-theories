@@ -1,0 +1,31 @@
+**Theorem 26.3 (Physical failure of uniform Euclidean recovery).** For every $N\ge1$ there are faithful diagonal pairs on $\mathbb C^{3N+2}\otimes\mathbb C^2$ with common $\sigma,T,P,Q$ and fixed positive $J$ and $\Delta$ across all $N$. The two entropy laws have the same first moment $J/\Delta$, and
+
+$$
+\|F_{\mu_+}-F_{\mu_-}\|_{\infty,[0,1]}\le \frac4{7N},
+\qquad W_1(\eta_+,\eta_-)\ge\frac7{64}.
+$$
+
+Thus over the physical class with unrestricted upper support and finite dimensions, even disclosing these exact data leaves worst expected Euclidean $W_1$ error for $\eta$ at least $7/128$ at every positive noise level.
+
+Proof. For $c\ge1$ let $\tau_c$ be the normalized triangular bump $(h_c-|u-c|)_+$ with $h_c=c/8$. It is the dilation of $\tau_1$ by $c$, so its inverse moment is $k/c$ for $k=\int u^{-1}d\tau_1$. At $m_j=16^j$, $1\le j\le N$, use block laws
+
+$$
+\mu_{j,+}=\tfrac13\tau_{m_j}+\tfrac23\tau_{4m_j},\qquad
+\mu_{j,-}=\tau_{2m_j}.
+$$
+
+Both inverse moments are $k/(2m_j)$ since $1/3+(2/3)/4=1/2$. The block supports lie in disjoint intervals $[7m_j/8,9m_j/2]$. Put
+
+$$
+\mu_\pm=\tfrac12\tau_{c_N}+\frac1{2N}\sum_{j=1}^N\mu_{j,\pm},
+\qquad c_N^{-1}=1-\frac1{2N}\sum_{j=1}^N m_j^{-1}.
+$$
+
+Here $1\le c_N\le32/31$ and the base bump lies strictly to the left of all blocks. Both inverse moments are exactly $a=k/2$. The signed difference of the two laws has zero mass on each block, hence its cumulative function is bounded by $1/(2N)$ in absolute value. The kernel $(1-t+tu)^{-1}$ is decreasing in $u$ and has total variation at most $8/7$ on the union's convex hull since $u\ge7/8$. Integration by parts gives the curve bound.
+
+Let $f(u)=\operatorname{dist}(u,\operatorname{supp}\mu_-)$, a 1-Lipschitz function vanishing on the minus law and the base bump. In a block centered at $m=m_j$ the minus interval is $[7m/4,9m/4]$. Its distance from the lower and upper plus bumps is at least $5m/8$ and $5m/4$ respectively, each at least $u/4$ on the corresponding plus bump. All earlier minus bumps and the base lie below $9m/64$ and all later minus bumps lie above or at $28m$, so these exterior intervals also have distance at least $u/4$. The blocks carry half of $\mu_+$, giving $\int f\,d\eta_+\ge1/(8a)\ge7/64$ since $a\le8/7$. At every fixed cutoff $b$, the number of blocks with support meeting $[0,2b]$ is bounded independently of $N$. There $(u-b)_+\ge u/2$, so each sequence has $\liminf_{N\to\infty}\int(u-b)_+\,d\eta_\pm\ge1/(4a)$ despite its fixed first moment $1/a$.
+
+For a physical realization, use one retained row per distinct bump, including the common base. Write $q_c$ for that bump's mass in the candidate in which it occurs, with $q_{c_N}=1/2$, and set $J=1/1024$. Give row $c$ reference mass $P_c=2Jq_c/h_c^2$. Since $c\ge1$ and $\sum_c q_c=3/2$, both $\sum_c P_c$ and $\sum_c cP_c$ are at most $192J<1/2$. Add an inert row with $P_*=1-\sum_cP_c$ and likelihood $c_*=(1-\sum_c cP_c)/P_*>0$. Split every reference row equally between two environment cells. Active rows have likelihoods $c\pm h_c$, absent rows both $c$, and the inert row both $c_*$. This gives faithful trace-one sources and reference, with retained reference $(P_c,P_*)$ and retained source $(cP_c,c_*P_*)$ common to both alternatives. By the row formula in Theorem 26.1 an active bump has mass $P_c h_c^2/2=Jq_c$. The exact endpoint is $\Delta=Jk/2$ and the exact mean is $2/k$, independent of $N$.
+
+For $2/(7N)\le\varepsilon$ the midpoint is an admissible observation under both alternatives with the exact shared side data. The triangle inequality, also after expectation for randomized estimates, gives the stated worst expected error.
+

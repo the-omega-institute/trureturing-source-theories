@@ -1,0 +1,18 @@
+**Theorem 26.4 (Compactified recovery and a tail criterion).** For $s=u/(1+u)$ let $\eta_s$ be the image probability on $[0,1]$. For finite inverse moments $a,a'\ge a_{\min}>0$ and uniform trajectory discrepancy at most $\varepsilon$, $W_1(\eta_s,\eta_s')\le C/\log(a_{\min}/\varepsilon)$ for sufficiently small $\varepsilon/a_{\min}>0$. Exact trajectories identify the law without a common upper support bound. For $B>0$ set $T_B(\eta)=\int(u-B)_+\,d\eta$. Then
+
+$$
+W_1(\eta,\eta')\le T_B(\eta)+T_B(\eta')+(1+B)^2W_1(\eta_s,\eta_s').
+$$
+
+In particular, uniformly integrable upper first-moment tails suffice for uniform Euclidean recovery.
+
+Proof. At $t=(1+z)/(2+z)$ one has $1-t+tu=(1-t)(1+zs)/(1-s)$ and $u\,d\eta=d\mu/a$. Thus
+
+$$
+\frac{(1-t)F_\mu(t)}a=\int\frac{s}{1+zs}\,d\eta_s(s)\qquad(z\ge0).
+$$
+
+The right side lies in $[0,1]$. In comparing the normalized readouts use $0\le(1-t)F_{\mu'}(t)\le a'$ and $|a-a'|\le\varepsilon$ from the endpoint to get discrepancy at most $2\varepsilon/a_{\min}$. The same estimate holds with separately observed endpoints at this accuracy. Take $z=y/64$ for $y\in[0,1]$. The geometric coefficients give the moments of orders $1,2,\ldots$ and the masses agree. Apply the coefficient extraction (26.1) with the one-order shift and the same polynomial approximation with $N=4m$. This yields the logarithmic bound in the cost $|u/(1+u)-v/(1+v)|$. At exact agreement all moments match, and polynomial density on $[0,1]$ gives equality of the image laws and hence of the original laws.
+
+The map $s\mapsto\min(B,s/(1-s))$, extended by $B$ at $s=1$, is $(1+B)^2$-Lipschitz. Couple each original law to its clipping, with cost $T_B$, then use this Lipschitz bound for the clipped laws. Uniformly integrable tails give a uniform bound on $\int u\,d\eta=1/a$, hence a uniform positive lower bound on $a$. First take $B$ large and then take the noise small in the clipping inequality.
+

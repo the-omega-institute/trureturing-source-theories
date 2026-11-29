@@ -1,0 +1,14 @@
+## 26. Sharp noise bounds and spectral escape for the physical Helstrom measure
+
+Let $T=\operatorname{Tr}_E$ for finite-dimensional densities $\rho,\sigma$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=T\sigma$, $Q=T\rho$ and use the physical density $H(u)=(\|\rho-u\sigma\|_1-\|Q-uP\|_1)/2$ of §24. Put $d\nu=H(u)\,du$, $d\Lambda=H(u)\,du/u$, $J=\int d\nu>0$ and $\Delta=\int d\Lambda$. The probability laws are $\mu=\nu/J$ and $\eta=\Lambda/\Delta$. With $a=\Delta/J$ one has $u\,d\eta=d\mu/a$ and $\int u\,d\eta=1/a$.
+
+For $\rho_t=(1-t)\sigma+t\rho$, let $\Delta(t)=D(\rho_t\Vert\sigma)-D(T\rho_t\Vert P)$. By (24.1) and (24.3) the normalized trajectory is
+
+$$
+F_\mu(t)=\frac{\Delta(t)}{t^2J}
+        =\int_0^\infty\frac{d\mu(u)}{1-t+tu}\qquad(0<t\le1),
+\qquad F_\mu(0)=1,\quad F_\mu(1)=a.
+$$
+
+Indeed the change $y=1-t+tu$ multiplies the tilted Helstrom gap and the integration element each by $t$, and the gap vanishes for $y<1-t$. At $t=1$ the formula is the exact entropy endpoint (24.1). We observe an additive uniform error $\|\widetilde F-F_\mu\|_{\infty,[0,1]}\le\varepsilon$ for an unknown source. With $J$ known, this corresponds to error $t^2J\varepsilon$ on the raw loss for $t>0$. Wasserstein distance $W_1$ uses the cost $|u-v|$ unless a different cost is specified.
+

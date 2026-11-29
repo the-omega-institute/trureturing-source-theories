@@ -1,0 +1,6 @@
+### 26.5 Sources and scope
+
+The physical density and trajectory identity are (24.1) and (24.3). Weihao Kong and Gregory Valiant, *Spectrum Estimation from Samples*, Propositions 1–2, give a bounded-support $W_1$ upper bound in terms of moment errors and a separated pair of atomic laws with exactly matched low moments, respectively. The entropy-trajectory readout, faithful partial-trace witnesses, exact entropy-endpoint constraint and physical spectral escape are established above. [Kong–Valiant, arXiv:1602.00061v5, §4](https://arxiv.org/abs/1602.00061v5)
+
+This section records the independently reviewed ordinary Petz arguments in *A logarithmic inverse bound for the physical Helstrom measure* and *Spectral escape for noisy entropy-trajectory inversion*. Formalization is separate. $C(2)$, $C(3)$ and threshold compression remain open.
+

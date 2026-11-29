@@ -1,0 +1,28 @@
+**Theorem 26.2 (Recovery with a common upper cutoff).** Suppose $\mu,\mu'$ are probabilities supported on $[0,B]$ for a known $B\ge1$, with finite inverse moments $a,a'$ and corresponding entropy laws $\eta,\eta'$. If $\|F_\mu-F_{\mu'}\|_\infty\le\varepsilon$, then for sufficiently small $B\varepsilon>0$,
+
+$$
+W_1(\mu,\mu')+W_1(\eta,\eta')\le\frac{CB}{\log(1/(B\varepsilon))}
+$$
+
+with an absolute $C$. The same bound holds for discrepancy at most $\varepsilon$ on $[0,1/(64B+1)]$ and separately at the endpoint. On $[11/16,21/16]$ the minimax order is $\Theta(1/\log(1/\varepsilon))$ for each law, including the physical class with the exact side data of Theorem 26.1.
+
+Proof. Set $x=u/B$ and $m_k=\int x^k\,d\mu(u)$, with primes for the second law. For $0\le y\le1$ set $t=y/(64B+y)$. The readout $(1-t)F_\mu(t)$ is the integral of $(1+yx/64)^{-1}$. If the two readouts differ uniformly by at most $\delta$, the Taylor polynomial of their difference through degree $N$ has sup norm at most $\delta+3\cdot64^{-N}$ on $[0,1]$, by summing the omitted geometric series with moment differences bounded by two. Each shifted Chebyshev coefficient of a polynomial of sup norm $M$ is at most $2M$ by cosine orthogonality. The sum of absolute monomial coefficients of $T_\ell(2y-1)$ is at most $7^\ell$, by the recurrence with bounds $1,3$ for the first two polynomials and $6\cdot7^\ell+7^{\ell-1}\le7^{\ell+1}$. Summing over the Chebyshev expansion gives
+
+$$
+|m_k-m_k'|\le 3\cdot7^N64^k(\delta+3\cdot64^{-N}),\qquad 0\le k\le N .
+\tag{26.1}
+$$
+
+Here $\delta=\varepsilon$. The zeroth moments of $\eta,\eta'$ equal one. For $k\ge1$ the $k$th moment in the $x$ coordinate is $m_{k-1}/(Ba)$ by $u\,d\eta=d\mu/a$. Since $a,a'\ge1/B$ and $|a-a'|\le\varepsilon$, the difference of these moments is bounded by $|m_{k-1}-m'_{k-1}|+B\varepsilon$.
+
+For the Kantorovich dual estimate, anchor a 1-Lipschitz test $f$ at zero on $[0,1]$. The even periodic function $f((1+\cos\theta)/2)$ is 1-Lipschitz and bounded by one. Convolve with the positive kernel $(\sin(j\theta/2)/\sin(\theta/2))^4$ normalized to integral one, with $j=\lfloor m/2\rfloor+1$. Before normalization the integral is $\gtrsim j^3$ on $|\theta|\le1/j$, and the first absolute moment is $O(j^2)$ by the bound $\min(j^4,C|\theta|^{-4})$ on $[-\pi,\pi]$. The resulting even trigonometric polynomial has degree at most $m$ and gives a polynomial $p$ on $[0,1]$ with sup norm at most one and $\|f-p\|_\infty=O(1/m)$. Its monomial coefficient sum is at most $3\cdot7^m$ by the same shifted Chebyshev estimate.
+
+Take $N=4m$ in (26.1). Pairing $p$ with each signed probability difference in the $x$ coordinate yields, including the uniform approximation error,
+
+$$
+O(1/m)+O\!\left((7^5\cdot64)^m B\varepsilon\right)
+      +O\!\left((7^5/64^3)^m\right).
+$$
+
+The last base is less than one. Choose $m=\lfloor\log(1/(B\varepsilon))/(2\log(7^5\cdot64))\rfloor$ and rescale the cost by $B$. At exact agreement the same estimates tend to zero as $m\to\infty$. For noisy inference choose any compatible law from the known support class, imposing exact side data whenever supplied. The true law is feasible and the two compatible trajectories differ by at most $2\varepsilon$. Taking $B=21/16$ and using Theorem 26.1 gives the asserted two-sided order on the fixed window.
+

@@ -3484,3 +3484,144 @@ The common reference in Theorem 25.2 is constructed from the witness, and the en
 Theorems 25.1 and 25.2 follow the research note *Identical Helstrom curves can give different ordinary Petz residuals*, `helstrom-profile-petz-residual-separation.txt` (29 November 2026).
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Sharp noise bounds and spectral escape for the physical Helstrom measure
+
+Let $T=\operatorname{Tr}_E$ for finite-dimensional densities $\rho,\sigma$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=T\sigma$, $Q=T\rho$ and use the physical density $H(u)=(\|\rho-u\sigma\|_1-\|Q-uP\|_1)/2$ of §24. Put $d\nu=H(u)\,du$, $d\Lambda=H(u)\,du/u$, $J=\int d\nu>0$ and $\Delta=\int d\Lambda$. The probability laws are $\mu=\nu/J$ and $\eta=\Lambda/\Delta$. With $a=\Delta/J$ one has $u\,d\eta=d\mu/a$ and $\int u\,d\eta=1/a$.
+
+For $\rho_t=(1-t)\sigma+t\rho$, let $\Delta(t)=D(\rho_t\Vert\sigma)-D(T\rho_t\Vert P)$. By (24.1) and (24.3) the normalized trajectory is
+
+$$
+F_\mu(t)=\frac{\Delta(t)}{t^2J}
+        =\int_0^\infty\frac{d\mu(u)}{1-t+tu}\qquad(0<t\le1),
+\qquad F_\mu(0)=1,\quad F_\mu(1)=a.
+$$
+
+Indeed the change $y=1-t+tu$ multiplies the tilted Helstrom gap and the integration element each by $t$, and the gap vanishes for $y<1-t$. At $t=1$ the formula is the exact entropy endpoint (24.1). We observe an additive uniform error $\|\widetilde F-F_\mu\|_{\infty,[0,1]}\le\varepsilon$ for an unknown source. With $J$ known, this corresponds to error $t^2J\varepsilon$ on the raw loss for $t>0$. Wasserstein distance $W_1$ uses the cost $|u-v|$ unless a different cost is specified.
+
+### 26.1 Faithful lower bound with the exact endpoint disclosed
+
+**Theorem 26.1 (Bounded physical pairs with noisy trajectory agreement).** For every integer $n\ge1$ there are faithful diagonal sources $\rho_\pm$ and a common faithful diagonal reference $\sigma$ on $\mathbb C^{n+3}\otimes\mathbb C^2$ with the same $T$, both marginals $P,Q$ common, common $J>0$, and exactly equal positive endpoint loss $\Delta_+(1)=\Delta_-(1)$. Both $\mu_\pm$ are supported in $[11/16,21/16]$ with equal moments of orders $0,\ldots,n-1$, and
+
+$$
+\|F_{\mu_+}-F_{\mu_-}\|_{\infty,[0,1]}\le \frac{32}{11}\left(\frac5{16}\right)^n,
+\qquad
+\min\{W_1(\mu_+,\mu_-),W_1(\eta_+,\eta_-)\}\ge\frac1{4(n+1)}.
+$$
+
+For either law the worst expected $W_1$ error at noise $\varepsilon$ is $\Omega(1/\log(1/\varepsilon))$ even with $\sigma,T,P,Q,J,\Delta$ and the matched moments disclosed. The worst expected total variation error is at least $1/2$ under the convention with maximum distance one.
+
+Proof. Put $d=1/[2(n+1)]$, $h=d/4$, $m_j=3/4+jd$ for $0\le j\le n+1$, and $k(s)=(h-|s|)_+/2$. Define
+
+$$
+L(m)=\int_{-h}^h\frac{k(s)}{m+s}\,ds,\quad
+A=\sum_{j=0}^{n}(-1)^j\binom njL(m_j),\quad
+B=\sum_{j=0}^{n}(-1)^j\binom njL(m_{j+1}).
+$$
+
+The $n$th forward difference equals the integral of the $n$th derivative over $[0,d]^n$ with the derivative evaluated at the starting point plus the sum of the coordinates. Here $(-1)^nL^{(n)}(m)=n!\int_{-h}^h k(s)/(m+s)^{n+1}\,ds>0$, with denominators at least $11/16$. Thus $A,B>0$. Set $\lambda=A/B$ and $c_j=(-1)^j[\binom nj+\lambda\binom n{j-1}]$, taking out-of-range coefficients to be zero. In the shifted sum write $j=i+1$. The factor $(-1)^{i+1}$ gives
+
+$$
+\sum_{j=0}^{n+1}c_j L(m_j)=A-\lambda B=0.
+$$
+
+The same two signed differences annihilate polynomials in $m_j$ of degree below $n$. All $c_j$ have sign $(-1)^j$, so for $w_j=|c_j|/\sum_i|c_i|$ each parity has total weight $1/2$.
+
+Give row $j$ reference mass $P_j=w_j/2$ and an extra row reference mass $1/2$. Split each row equally between the two environment cells to form $\sigma$. In the plus source use likelihoods $m_j+h,m_j-h$ on even rows and $m_j,m_j$ on odd rows. In the minus source activate the odd rows instead. The extra row has both likelihoods $2-\sum_j w_jm_j\in[3/4,5/4]$. Multiply the likelihoods by their reference cell masses to get $\rho_\pm$. The common row means give the same retained source $Q$ and trace one, and every reference and source cell is strictly positive.
+
+For a row of reference mass $p$ with cell likelihoods $c\pm h$, its positive-part gap is $p[(c+h-u)_++(c-h-u)_+-2(c-u)_+]/2=p(h-|u-c|)_+/2$. Constant rows give zero. Thus $J=h^2/8$ by the parity weights and $\int k=h^2/2$. Integrating a translated bump against $u^\ell$ gives a polynomial in its center of degree $\ell$, while integrating against $1/u$ gives $L(m_j)$. This proves the moment matching and the exact endpoint cancellation with positive $\Delta$.
+
+Opposite parities have support distance at least $d-2h=d/2$, preserved by reweighting with $1/u$. For the unshifted binomial signed law on the centers, normalized to positive and negative mass one, the cumulative masses are $2^{1-n}(-1)^j\binom{n-1}j$ for $0\le j<n$. Their absolute values sum to one, so integrating the absolute cumulative function gives $W_1=d$. The shifted law has the same norm. The signed difference $\mu_+-\mu_-$ is a convex combination of the first signed law and the negative of its shift, convolved with the common normalized bump. Duality and the coupling that adds the same bump displacement give $W_1(\mu_+,\mu_-)\le d$. On both supports $|u-1|\le5/16$. The expansion of $[1+t(u-1)]^{-1}$ through degree $n-1$ cancels in the difference of the two probability integrals. The remaining integrand has absolute value at most $(5/16)^n/(1-5/16)$ for every $t\in[0,1]$, which proves the uniform bound.
+
+Report the midpoint trajectory with the common side data. It lies within $(16/11)(5/16)^n$ of either trajectory and has the exact common endpoint. A single estimate at this observation has sum of its two errors at least the separation, also after expectation over any source-independent randomization. Use the smallest $n\ge1$ with $(16/11)(5/16)^n\le\varepsilon$ to get the lower bound $1/[8(n+1)]$. Disjoint supports give the total variation assertion. The retained dimension is $n+3$ and the environment dimension is two, so sharpness here is uniform over finite dimensions with growing retained dimension.
+
+### 26.2 Logarithmic upper bound down to zero
+
+**Theorem 26.2 (Recovery with a common upper cutoff).** Suppose $\mu,\mu'$ are probabilities supported on $[0,B]$ for a known $B\ge1$, with finite inverse moments $a,a'$ and corresponding entropy laws $\eta,\eta'$. If $\|F_\mu-F_{\mu'}\|_\infty\le\varepsilon$, then for sufficiently small $B\varepsilon>0$,
+
+$$
+W_1(\mu,\mu')+W_1(\eta,\eta')\le\frac{CB}{\log(1/(B\varepsilon))}
+$$
+
+with an absolute $C$. The same bound holds for discrepancy at most $\varepsilon$ on $[0,1/(64B+1)]$ and separately at the endpoint. On $[11/16,21/16]$ the minimax order is $\Theta(1/\log(1/\varepsilon))$ for each law, including the physical class with the exact side data of Theorem 26.1.
+
+Proof. Set $x=u/B$ and $m_k=\int x^k\,d\mu(u)$, with primes for the second law. For $0\le y\le1$ set $t=y/(64B+y)$. The readout $(1-t)F_\mu(t)$ is the integral of $(1+yx/64)^{-1}$. If the two readouts differ uniformly by at most $\delta$, the Taylor polynomial of their difference through degree $N$ has sup norm at most $\delta+3\cdot64^{-N}$ on $[0,1]$, by summing the omitted geometric series with moment differences bounded by two. Each shifted Chebyshev coefficient of a polynomial of sup norm $M$ is at most $2M$ by cosine orthogonality. The sum of absolute monomial coefficients of $T_\ell(2y-1)$ is at most $7^\ell$, by the recurrence with bounds $1,3$ for the first two polynomials and $6\cdot7^\ell+7^{\ell-1}\le7^{\ell+1}$. Summing over the Chebyshev expansion gives
+
+$$
+|m_k-m_k'|\le 3\cdot7^N64^k(\delta+3\cdot64^{-N}),\qquad 0\le k\le N .
+\tag{26.1}
+$$
+
+Here $\delta=\varepsilon$. The zeroth moments of $\eta,\eta'$ equal one. For $k\ge1$ the $k$th moment in the $x$ coordinate is $m_{k-1}/(Ba)$ by $u\,d\eta=d\mu/a$. Since $a,a'\ge1/B$ and $|a-a'|\le\varepsilon$, the difference of these moments is bounded by $|m_{k-1}-m'_{k-1}|+B\varepsilon$.
+
+For the Kantorovich dual estimate, anchor a 1-Lipschitz test $f$ at zero on $[0,1]$. The even periodic function $f((1+\cos\theta)/2)$ is 1-Lipschitz and bounded by one. Convolve with the positive kernel $(\sin(j\theta/2)/\sin(\theta/2))^4$ normalized to integral one, with $j=\lfloor m/2\rfloor+1$. Before normalization the integral is $\gtrsim j^3$ on $|\theta|\le1/j$, and the first absolute moment is $O(j^2)$ by the bound $\min(j^4,C|\theta|^{-4})$ on $[-\pi,\pi]$. The resulting even trigonometric polynomial has degree at most $m$ and gives a polynomial $p$ on $[0,1]$ with sup norm at most one and $\|f-p\|_\infty=O(1/m)$. Its monomial coefficient sum is at most $3\cdot7^m$ by the same shifted Chebyshev estimate.
+
+Take $N=4m$ in (26.1). Pairing $p$ with each signed probability difference in the $x$ coordinate yields, including the uniform approximation error,
+
+$$
+O(1/m)+O\!\left((7^5\cdot64)^m B\varepsilon\right)
+      +O\!\left((7^5/64^3)^m\right).
+$$
+
+The last base is less than one. Choose $m=\lfloor\log(1/(B\varepsilon))/(2\log(7^5\cdot64))\rfloor$ and rescale the cost by $B$. At exact agreement the same estimates tend to zero as $m\to\infty$. For noisy inference choose any compatible law from the known support class, imposing exact side data whenever supplied. The true law is feasible and the two compatible trajectories differ by at most $2\varepsilon$. Taking $B=21/16$ and using Theorem 26.1 gives the asserted two-sided order on the fixed window.
+
+### 26.3 Spectral escape with a common exact mean
+
+**Theorem 26.3 (Physical failure of uniform Euclidean recovery).** For every $N\ge1$ there are faithful diagonal pairs on $\mathbb C^{3N+2}\otimes\mathbb C^2$ with common $\sigma,T,P,Q$ and fixed positive $J$ and $\Delta$ across all $N$. The two entropy laws have the same first moment $J/\Delta$, and
+
+$$
+\|F_{\mu_+}-F_{\mu_-}\|_{\infty,[0,1]}\le \frac4{7N},
+\qquad W_1(\eta_+,\eta_-)\ge\frac7{64}.
+$$
+
+Thus over the physical class with unrestricted upper support and finite dimensions, even disclosing these exact data leaves worst expected Euclidean $W_1$ error for $\eta$ at least $7/128$ at every positive noise level.
+
+Proof. For $c\ge1$ let $\tau_c$ be the normalized triangular bump $(h_c-|u-c|)_+$ with $h_c=c/8$. It is the dilation of $\tau_1$ by $c$, so its inverse moment is $k/c$ for $k=\int u^{-1}d\tau_1$. At $m_j=16^j$, $1\le j\le N$, use block laws
+
+$$
+\mu_{j,+}=\tfrac13\tau_{m_j}+\tfrac23\tau_{4m_j},\qquad
+\mu_{j,-}=\tau_{2m_j}.
+$$
+
+Both inverse moments are $k/(2m_j)$ since $1/3+(2/3)/4=1/2$. The block supports lie in disjoint intervals $[7m_j/8,9m_j/2]$. Put
+
+$$
+\mu_\pm=\tfrac12\tau_{c_N}+\frac1{2N}\sum_{j=1}^N\mu_{j,\pm},
+\qquad c_N^{-1}=1-\frac1{2N}\sum_{j=1}^N m_j^{-1}.
+$$
+
+Here $1\le c_N\le32/31$ and the base bump lies strictly to the left of all blocks. Both inverse moments are exactly $a=k/2$. The signed difference of the two laws has zero mass on each block, hence its cumulative function is bounded by $1/(2N)$ in absolute value. The kernel $(1-t+tu)^{-1}$ is decreasing in $u$ and has total variation at most $8/7$ on the union's convex hull since $u\ge7/8$. Integration by parts gives the curve bound.
+
+Let $f(u)=\operatorname{dist}(u,\operatorname{supp}\mu_-)$, a 1-Lipschitz function vanishing on the minus law and the base bump. In a block centered at $m=m_j$ the minus interval is $[7m/4,9m/4]$. Its distance from the lower and upper plus bumps is at least $5m/8$ and $5m/4$ respectively, each at least $u/4$ on the corresponding plus bump. All earlier minus bumps and the base lie below $9m/64$ and all later minus bumps lie above or at $28m$, so these exterior intervals also have distance at least $u/4$. The blocks carry half of $\mu_+$, giving $\int f\,d\eta_+\ge1/(8a)\ge7/64$ since $a\le8/7$. At every fixed cutoff $b$, the number of blocks with support meeting $[0,2b]$ is bounded independently of $N$. There $(u-b)_+\ge u/2$, so each sequence has $\liminf_{N\to\infty}\int(u-b)_+\,d\eta_\pm\ge1/(4a)$ despite its fixed first moment $1/a$.
+
+For a physical realization, use one retained row per distinct bump, including the common base. Write $q_c$ for that bump's mass in the candidate in which it occurs, with $q_{c_N}=1/2$, and set $J=1/1024$. Give row $c$ reference mass $P_c=2Jq_c/h_c^2$. Since $c\ge1$ and $\sum_c q_c=3/2$, both $\sum_c P_c$ and $\sum_c cP_c$ are at most $192J<1/2$. Add an inert row with $P_*=1-\sum_cP_c$ and likelihood $c_*=(1-\sum_c cP_c)/P_*>0$. Split every reference row equally between two environment cells. Active rows have likelihoods $c\pm h_c$, absent rows both $c$, and the inert row both $c_*$. This gives faithful trace-one sources and reference, with retained reference $(P_c,P_*)$ and retained source $(cP_c,c_*P_*)$ common to both alternatives. By the row formula in Theorem 26.1 an active bump has mass $P_c h_c^2/2=Jq_c$. The exact endpoint is $\Delta=Jk/2$ and the exact mean is $2/k$, independent of $N$.
+
+For $2/(7N)\le\varepsilon$ the midpoint is an admissible observation under both alternatives with the exact shared side data. The triangle inequality, also after expectation for randomized estimates, gives the stated worst expected error.
+
+### 26.4 Compactification and clipping
+
+**Theorem 26.4 (Compactified recovery and a tail criterion).** For $s=u/(1+u)$ let $\eta_s$ be the image probability on $[0,1]$. For finite inverse moments $a,a'\ge a_{\min}>0$ and uniform trajectory discrepancy at most $\varepsilon$, $W_1(\eta_s,\eta_s')\le C/\log(a_{\min}/\varepsilon)$ for sufficiently small $\varepsilon/a_{\min}>0$. Exact trajectories identify the law without a common upper support bound. For $B>0$ set $T_B(\eta)=\int(u-B)_+\,d\eta$. Then
+
+$$
+W_1(\eta,\eta')\le T_B(\eta)+T_B(\eta')+(1+B)^2W_1(\eta_s,\eta_s').
+$$
+
+In particular, uniformly integrable upper first-moment tails suffice for uniform Euclidean recovery.
+
+Proof. At $t=(1+z)/(2+z)$ one has $1-t+tu=(1-t)(1+zs)/(1-s)$ and $u\,d\eta=d\mu/a$. Thus
+
+$$
+\frac{(1-t)F_\mu(t)}a=\int\frac{s}{1+zs}\,d\eta_s(s)\qquad(z\ge0).
+$$
+
+The right side lies in $[0,1]$. In comparing the normalized readouts use $0\le(1-t)F_{\mu'}(t)\le a'$ and $|a-a'|\le\varepsilon$ from the endpoint to get discrepancy at most $2\varepsilon/a_{\min}$. The same estimate holds with separately observed endpoints at this accuracy. Take $z=y/64$ for $y\in[0,1]$. The geometric coefficients give the moments of orders $1,2,\ldots$ and the masses agree. Apply the coefficient extraction (26.1) with the one-order shift and the same polynomial approximation with $N=4m$. This yields the logarithmic bound in the cost $|u/(1+u)-v/(1+v)|$. At exact agreement all moments match, and polynomial density on $[0,1]$ gives equality of the image laws and hence of the original laws.
+
+The map $s\mapsto\min(B,s/(1-s))$, extended by $B$ at $s=1$, is $(1+B)^2$-Lipschitz. Couple each original law to its clipping, with cost $T_B$, then use this Lipschitz bound for the clipped laws. Uniformly integrable tails give a uniform bound on $\int u\,d\eta=1/a$, hence a uniform positive lower bound on $a$. First take $B$ large and then take the noise small in the clipping inequality.
+
+### 26.5 Sources and scope
+
+The physical density and trajectory identity are (24.1) and (24.3). Weihao Kong and Gregory Valiant, *Spectrum Estimation from Samples*, Propositions 1–2, give a bounded-support $W_1$ upper bound in terms of moment errors and a separated pair of atomic laws with exactly matched low moments, respectively. The entropy-trajectory readout, faithful partial-trace witnesses, exact entropy-endpoint constraint and physical spectral escape are established above. [Kong–Valiant, arXiv:1602.00061v5, §4](https://arxiv.org/abs/1602.00061v5)
+
+This section records the independently reviewed ordinary Petz arguments in *A logarithmic inverse bound for the physical Helstrom measure* and *Spectral escape for noisy entropy-trajectory inversion*. Formalization is separate. $C(2)$, $C(3)$ and threshold compression remain open.
+
+## 追加锚（本行以下为增补区）
