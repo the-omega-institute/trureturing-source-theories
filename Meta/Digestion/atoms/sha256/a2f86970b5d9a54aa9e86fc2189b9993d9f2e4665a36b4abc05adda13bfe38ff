@@ -1,0 +1,13 @@
+**Proposition 23.7 (Physical value at a mean cap of zero).**
+Consider the offline game of Definition 2.1 with primitive Alice
+and finite complete Bob, allowing any finite number of Bob states.
+Let $b(A)$ be the mean score and suppose
+$b(F_e(A))\le b(A)$ for every edge and real input. Call a step
+tight if equality holds. Then $V\le0$, and the following are
+equivalent.
+
+1. From some Alice phase and some real virtual score there is
+   an infinite tight path.
+2. The offline value from physical zero is zero for free Alice
+   start and for every prescribed Alice start.
+

@@ -3260,3 +3260,554 @@ membership for arbitrary primitive inputs remains open here.
 [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Deciding the closed threshold with a discrete linear projection
+
+The decision problem in this section is survival from some real state
+in some phase. The game application decides the closed comparison at
+the assignment cap for the rectangular translation construction of §2
+and §8, using the prior zero-cap construction specified below.
+
+**Definition 23.1 (Closed guarded translations).** Put
+$K=\mathbb Q(\sqrt 2)$. Let $S\subset\mathbb R^2$ be a compact
+$K$-polyhedron and let the phase graph be finite. Each edge $e:p\to q$
+has an effective source guard $G_e\subseteq S$, given by finitely many
+weak affine inequalities over $K$, and a shift $d_e\in K^2$ with
+$G_e+d_e\subseteq S$. At any $x\in G_e$ the edge sends $(p,x)$ to
+$(q,x+d_e)$. The guards may be empty or lower-dimensional. A finite
+union of such guards is represented by parallel edges with the same
+shift, one per piece. Any real point of $S$ in any phase is an allowed
+start. A state is immortal if an infinite legal trajectory starts
+there. Write $\Gamma=\sum_e\mathbb Z d_e$ and
+$\rho=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\Gamma$.
+
+**Lemma 23.2 (Finite sheets and endpoint starts).** Suppose that a
+nonzero $K$-linear form $\ell:K^2\to K$ has discrete image
+$\ell(\Gamma)$ in $\mathbb R$. One can effectively choose invertible
+$K$-linear coordinates $(t,y)$ and $\gamma\in K_{>0}$ so that every
+trajectory is represented on a finite set of sheets by
+$y=r+j\gamma$, where $0\le r\le\gamma$ is invariant and $j$ is an
+integer in a fixed finite range. For each fixed real $r$, survival on
+the sheets is equivalent to survival from a $t$-coordinate in a
+computable finite list of affine functions $a(r)$ over $K$.
+
+**Proof.** If a form is only known to exist, enumerate the nonzero
+$K$-linear forms. Its image is discrete exactly when all projected
+shifts vanish or their ratios to one nonzero projected shift are
+rational. Rational ratios give a common positive step after clearing
+denominators. An irrational ratio generates a dense subgroup with
+the chosen nonzero shift. Use a qualifying form as the $y$-coordinate
+and complete it to an invertible coordinate change. Clearing the
+rational denominators gives $\gamma>0$ in $K$ with all $y$-shifts in
+$\gamma\mathbb Z$. If the image is zero, use $\gamma=1$.
+
+Find a rational box containing the transformed $S$ by enlarging
+boxes and testing feasibility of a violation of each bound. The box
+bounds $j$ uniformly over $0\le r\le\gamma$. The two included residue
+endpoints duplicate the representations of points with $y$ in
+$\gamma\mathbb Z$. Each edge changes $j$ by a fixed integer, so include
+$j$ in the phase. Substitution of $y=r+j\gamma$ into the guard gives
+affine lower and upper bounds on $t$ over $K$, together with affine
+tests on $r$ alone. The same holds for the validity of a point on a
+sheet of $S$. Add the common rational box bounds on $t$ to the lists.
+At fixed $r$ each effective edge guard is empty or a closed interval
+$[l_e,u_e]$, including the possibility $l_e=u_e$.
+
+For a phase $p$ on a sheet, let $X_p$ be the set of immortal
+$t$-coordinates at this $r$. The set of starts admitting a legal
+prefix of length $N$ is a finite union of closed subsets of the
+compact slice. Finite branching gives an infinite legal path from
+each start belonging to these sets for all $N$. Thus $X_p$ is compact.
+For an edge $e:p\to q$ with nonempty guard and $t$-shift $s_e$, the
+compact set of starts allowing an infinite path with first edge $e$ is
+
+$$
+Y_e=[l_e,u_e]\cap(X_q-s_e).
+$$
+
+If each nonempty $Y_e$ misses $l_e$, the minimum of $t-l_e$ over
+each such set is positive. Their finite collection has a common
+positive lower margin. Start an infinite path at the least $t$ in
+the union of the $X_p$. Every source along this path belongs to the
+corresponding $Y_e$. Decreasing every $t$ on the path by the same
+positive amount smaller than the margin preserves every lower and
+upper guard bound and every translation. This contradicts the
+choice of least $t$. Hence some $Y_e$ contains $l_e$. That endpoint
+is one of the affine lower bounds evaluated at $r$. The list of
+all such affine lower bounds supplies the asserted starting
+coordinates, including singleton guards. $\square$
+
+**Lemma 23.3 (Rotation coding and finite boundary exceptions).**
+For each affine starting function $a$ of Lemma 23.2, there is an
+effective finite alphabet for a graph on integer indices with
+finitely many vertex types per index and uniformly bounded index
+jumps. At each real residue $r$, the graph contains every trajectory
+starting with $t=a(r)$ and every path in it is a legal trajectory
+from its own start. The word coding this graph differs at finitely
+many indices from a half-open coding of the two-sided rotation by
+$\beta=\sqrt 2-1$. Every factor of the half-open word occurs with
+bounded gaps in both directions. At $r_0\notin K$, the factor language
+through any fixed finite length is locally constant in $r$. Each
+specified factor at $r_0$ has a common open witnessing arc and a
+common gap bound on a neighbourhood of $r_0$.
+
+**Proof.** Choose an integer $D>0$ clearing the coefficients of
+the $t$-shifts in the basis $(1,\beta)$. Use the entire translated
+module $a(r)+D^{-1}(\mathbb Z+\beta\mathbb Z)$ inside the domain.
+Its coordinates have the unique form
+
+$$
+t=a(r)+\frac{k+\{n\beta\}}{D},\qquad n,k\in\mathbb Z ,
+$$
+
+where $\{\cdot\}$ denotes fractional part. Irrationality gives
+uniqueness, and the bounds on $t$ and on $a(r)$ give a finite range
+of $k$ uniformly in $r$. The vertex types consist of the phase,
+sheet and $k$. A shift $(A+B\beta)/D$ sends
+
+$$
+(n,k)\longmapsto
+\bigl(n+B,\ k+A+\lfloor B\beta+\{n\beta\}\rfloor\bigr).
+$$
+
+The source letter records valid vertex types and outgoing edges
+with their target types and index jumps. An edge is present if the
+source letter permits it and both endpoints are valid. The letter
+depends on comparisons of $\{n\beta\}$ with finitely many affine
+functions of $r$ over $K$, on the floor cuts in this update, and on
+affine tests in $r$ alone. All original guard tests are weak
+inequalities evaluated at their actual values.
+
+At fixed $r$, use the cuts in $[0,1]$, including $0$ and $1$, and
+define a half-open coding by the limit from increasing rotation
+phase at each cut on the circle. Call the resulting two-sided
+word the bulk word. A phase-dependent cut can be hit by at most
+one index because $n\mapsto\{n\beta\}$ is injective. The actual
+word may differ from the bulk word at these finitely many indices.
+Tests independent of the rotation phase are evaluated at their
+actual parameter values in both words.
+
+A window of length $b$ in the bulk coding is constant on the
+half-open partition obtained by shifting all cuts by $-i\beta$
+for $0\le i<b$ modulo one. Every nonempty cell has positive
+length, so each occurring factor has an open witnessing arc.
+Finitely many inverse iterates of any such arc cover the circle
+by density of the forward orbit and compactness. This gives a
+bound on the wait from any starting index for an occurrence,
+hence bounded gaps in both directions.
+
+For finitely many window lengths, the circular order of the shifted
+cuts, including their positions relative to the cut at zero, can
+change only at coincidences of affine expressions modulo an
+integer. A coincidence is either an identity or has its parameter
+in $K$. Near $r_0\notin K$ the nonidentical cuts keep their order,
+identical cuts may be kept as one, and the tests in $r$ alone keep
+their truth values. The cells therefore give the same factors.
+For a specified factor, an open arc with closure in the interior
+of a witnessing cell at $r_0$ remains in its corresponding cell
+nearby. The finite inverse-iterate cover for that arc gives the
+same gap bound throughout the neighbourhood. $\square$
+
+**Proposition 23.4 (Finite automata for crossings).** Fix an integer
+$J\ge1$ bounding the absolute index jumps in Lemma 23.3. A block of
+length at least $2J$ is right-crossable if its induced graph has a
+directed path from a valid vertex in its first $J$ columns to a
+valid vertex in its last $J$ columns. Left crossing reverses the
+roles of the two strips. Include all blocks of length less than
+$2J$ in both languages. The two languages are factorial and
+effectively regular. At any fixed real residue, the actual graph
+has an infinite path if and only if it has a directed cycle or
+all factors of its bulk word belong to one of the two crossing
+languages.
+
+**Proof.** For a long subblock $[a,b]$ of a right-crossable block,
+take a witnessing path in the full block. Its starting index is
+at most $a+J-1$ and its ending index is at least $b-J+1$.
+Stop at the first hit at or above $b-J+1$. The jump bound puts the
+hit at most $b$, since the start is below the right strip. Keep
+the portion after the last preceding index below $a$, or start
+at the original first vertex if there is no such index. In the
+first case the entry is at most $a+J-1$ by the jump bound. In the
+second case the original start already belongs to that strip.
+The retained path stays in $[a,b]$. Reflection of the indices
+gives the left-crossing argument. This proves factoriality, that
+every factor of an accepted block is accepted.
+
+A deterministic finite automaton scans a block from left to right.
+It stores the length capped at $2J$, the letters of the first $J$
+and current last $J$ columns, and the directed reachability relation
+in the processed graph between valid vertices in these retained
+columns. A column in both ranges is stored once. On appending a
+column, add its valid vertices and the edges within it and in
+both directions between it and the previous last $J$ columns.
+The jump bound accounts for every new edge to the processed
+prefix. Take the transitive closure with the stored relation and
+restrict it to the new retained columns. The old relation already
+accounts for paths through forgotten vertices. All stored data
+range over finite sets. Accept short blocks by definition and test
+the indicated reachability between the strips for longer blocks.
+
+An infinite actual path that repeats a vertex yields a directed
+cycle. A path without repetitions eventually leaves every finite
+band of indices, since each band has finitely many vertices. Its
+jumps are bounded, so it tends to one of the two infinities.
+If it tends to $+\infty$, choose an occurrence of any bulk factor
+of length at least $2J$ entirely to the right of both the initial
+index and every exceptional site. Recurrence ensures such an
+occurrence. Stop at the first index at or above its right strip
+and discard the path through the last preceding index below the
+occurrence. The same bounded-jump argument gives a right crossing
+inside the occurrence. Short factors belong by definition. For
+escape to $-\infty$ use left crossings.
+
+Conversely, a directed cycle can be repeated. If every bulk factor
+is right-crossable, fix a starting column beyond the exceptional
+sites. Take blocks beginning there of arbitrarily large length
+$m$. They give actual finite paths from a fixed finite set, and
+erasing loops still leaves paths with length at least
+$\lceil(m-2J+1)/J\rceil$ for $m\ge2J$. Finite branching and
+König's lemma give an infinite actual path. For left crossings
+fix the ending column in the clean left tail and use the last
+$J$ columns there as the fixed finite starting set. $\square$
+
+**Lemma 23.5 (Minimum-image crossing certificate).** Let $R$ be
+one of the crossing languages of Proposition 23.4. If its complete
+reachable deterministic finite automaton has only accepting states,
+every bulk factor belongs to $R$. Otherwise merge its rejecting
+states to a sink and write $Q$ for the resulting state set. For
+a nonempty occurring bulk factor $u$ of length $h$, suppose
+every $H+1$ consecutive indices contain the start of an occurrence
+of $u$. Write $Qw$ for the image of the full state set under a word
+$w$, and put $C=Qu$ and $L=2h+H$. A finite certificate that every
+bulk factor belongs to $R$ is
+
+$$
+|C|\ge2,\qquad Cv=C
+\quad\text{for each occurring factor }uv
+\text{ with }|uv|\le L\text{ and }v\text{ ending in }u .
+$$
+
+If every bulk factor belongs to a proper $R$, a nonempty $u$ of
+minimum $|Qu|$ gives this certificate with any valid gap bound $H$.
+At any immortal residue $r_0\notin K$ for an anchored graph, that
+graph is immortal throughout a relative neighbourhood in
+$[0,\gamma]$.
+
+**Proof.** Factoriality rules out every accepted extension of a
+rejected word, so merging the rejecting states preserves the
+language. For $w\notin R$, factoriality also gives $xw\notin R$
+for every prefix $x$. All states are reachable, so $Qw$ is then
+the singleton sink. The converse follows by applying $w$ to the
+initial state.
+
+From one occurrence of $u$, choose successive earliest disjoint
+occurrences to its right and latest disjoint occurrences to its
+left. Adjacent start indices are at distance at most $h+H$.
+The span from the start of one occurrence through the end of the
+next is $uv$ of length at most $L$ with $v$ ending in $u$.
+Reading any finite sequence of these spans from a first $u$,
+appending only the consecutive segments $v$, leaves the image
+$C$. Every finite factor is contained in such a sequence. A
+forbidden factor would send every state to the absorbing sink,
+contradicting $|C|\ge2$ for the full span.
+
+If all bulk factors belong to $R$, a nonempty factor minimizing
+$|Qu|$ has $|C|\ge2$ because its image contains the sink and an
+accepting state. For each occurring $uv$ as in the certificate,
+the suffix $u$ gives $Cv=Quv\subseteq Qu$. Minimality gives
+$|Cv|\ge|Qu|$, so $Cv=C$.
+
+A directed cycle at $r_0\notin K$ uses finitely many actual tests
+at fixed indices. Each tested affine expression in $r$ over $K$
+is identically zero or has no zero at $r_0$. Thus every test,
+including a comparison at equality, persists near $r_0$. In the
+crossing case, a universal language needs no witness. For a proper
+language use a minimum-image $u$ and its common witnessing arc from
+Lemma 23.3 to get one gap bound $H$ near $r_0$. Shrink the
+neighbourhood so all factors through $L=2h+H$ are unchanged.
+The same image and return tests certify crossing there.
+Proposition 23.4 gives an infinite actual path throughout that
+neighbourhood, including at residues for which some orbit indices
+hit cuts. $\square$
+
+**Theorem 23.6 (Deciding immortality at rational rank at most three).**
+For the systems of Definition 23.1, if a nonzero $K$-linear form
+has discrete image on $\Gamma$, existence of an infinite legal
+trajectory from an arbitrary real start is decidable. Every yes
+instance has an immortal start in $K^2$. The projection hypothesis
+holds exactly when $\rho\le3$, and it permits rank-three inputs
+with both original coordinate projections dense.
+
+**Proof.** An immortal real residue has an immortal graph for
+some affine starting function by Lemmas 23.2 and 23.3. If the
+residue is outside $K$, Lemma 23.5 gives a relative neighbourhood
+of immortal residues for this graph, which contains a rational
+residue. At an immortal residue in $K$, Lemma 23.2 gives a start
+$(a(r),r+j\gamma)$ in $K^2$. Its inverse coordinate image also
+belongs to $K^2$.
+
+Enumerate $r\in K\cap[0,\gamma]$ by enumerating pairs of rational
+coefficients in the basis $(1,\sqrt2)$ and testing the closed
+interval bounds. For each such $r$ and each affine starting
+function, interleave the following searches.
+
+1. Search for actual cycles in growing finite bands $[-N,N]$.
+   Build each induced graph using exact comparisons in $K$,
+   including all weak guard comparisons at cut hits, and check
+   for directed cycles, including self-loops. Every finite
+   cycle is contained in some band.
+2. Use the right and left crossing automata. If either language
+   is universal, accept. Otherwise enumerate the nonempty
+   bulk factors $u$ by length $h$. To enumerate the factors of
+   a length $b$, sort the shifted cuts from Lemma 23.3 modulo
+   one in $K$, and read the window at an interior sample point
+   in $K$ of each cell. The increasing-phase convention at
+   a cut gives the same factor as the following cell. Every
+   cell's factor occurs by density.
+
+   For each $u$, choose an open witnessing arc $I$ with endpoints
+   in $K$ and closure inside a cell giving $u$. Find a finite
+   cover of the circle by $I-j\beta$ for $0\le j\le H$, modulo
+   one, by increasing $H$. Test coverage exactly at all endpoints
+   and at an interior point of each intervening cell. The search
+   terminates by density of the forward orbit and compactness.
+   The cover gives the gap bound $H$. Enumerate all bulk factors
+   through $L=2h+H$ by the same arrangements. For each proper
+   crossing language apply the finite tests of Lemma 23.5 with
+   $C=Qu$. Accept if the tests succeed in either direction.
+
+A cycle or a crossing certificate proves survival by Proposition
+23.4. If the actual graph is immortal, it has a cycle or its
+bulk word has all factors in one crossing language. In the
+latter case the universal test or a minimum-image factor ensures
+acceptance. Thus the interleaved search accepts every yes instance.
+
+In parallel, enumerate lengths $N$ and check all phase-compatible
+words of length $N$ for feasibility from a real start in $S$.
+For such a word, pull each effective guard back by the sum of
+the preceding shifts. The intersection with $S$ is decided by
+exact linear feasibility over the reals with coefficients in
+$K$. Reject if every word at some length is infeasible. If
+feasible words have arbitrarily large lengths, their prefix tree
+is finitely branching and has an infinite branch. The feasible
+starting sets for its successive prefixes are nested, nonempty
+and closed in $S$. A point in their intersection realizes the
+whole branch. Hence the negative search terminates exactly in
+the mortal case, and one of the two searches always terminates.
+
+For the rank criterion, if the $K$-span of the shifts has
+dimension at most one, take a nonzero form annihilating that
+span. Otherwise choose two shifts forming a $K$-basis and
+pass to their coordinates. If $\rho=2$, every shift has rational
+coordinates, and either coordinate projection has discrete
+image by clearing denominators. For $\rho=3$, extend the two
+shifts to a $\mathbb Q$-basis of the shift span by adding a
+third shift with coordinates $a+\sqrt2\,b$, where
+$a,b\in\mathbb Q^2$ and $b\ne0$. All irrational coefficient
+vectors are rational multiples of $b$. A nonzero rational
+linear form vanishing on $b$ sends the shifts into $\mathbb Q$,
+with a common denominator. Composing with the basis change
+gives the required $K$-linear form.
+
+The shifts $(1,0)$, $(0,1)$ and $(\sqrt2,\sqrt2)$ have rank
+three, both coordinate images contain $\mathbb Z+\sqrt2\,\mathbb Z$,
+and the form $(x,y)\mapsto x-y$ has image $\mathbb Z$ on their
+generated group. Scaling all three by $1/2$ preserves rank
+and density and permits nonempty rectangular guards in the
+unit square. For rank four the $\mathbb Q$-span is all of $K^2$.
+A nonzero $K$-linear form is onto $K$, so the projected span
+has $\mathbb Q$-dimension two. A discrete subgroup of $\mathbb R$
+has $\mathbb Q$-span of dimension at most one. $\square$
+
+**Proposition 23.7 (Physical value at a mean cap of zero).**
+Consider the offline game of Definition 2.1 with primitive Alice
+and finite complete Bob, allowing any finite number of Bob states.
+Let $b(A)$ be the mean score and suppose
+$b(F_e(A))\le b(A)$ for every edge and real input. Call a step
+tight if equality holds. Then $V\le0$, and the following are
+equivalent.
+
+1. From some Alice phase and some real virtual score there is
+   an infinite tight path.
+2. The offline value from physical zero is zero for free Alice
+   start and for every prescribed Alice start.
+
+In the mortal case there are $N\ge1$ and $\delta>0$ such that
+$V\le-\delta/N$ at every start. For matrices over $K$, the
+loss bound $\delta$ is computable from $N$.
+
+**Proof.** Use the endpoint recurrence of Definition 2.1, with
+physical start $A=0$ and payoff $W(w)=\min_jF_w(0)_j$.
+Set $B=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|$. For output columns
+$j,k$, comparison with a row minimizing column $k$ bounds
+$F_e(A)_j-F_e(A)_k$ by $B$. Swapping the columns bounds its
+absolute value. Each update is continuous, monotone and
+equivariant under adding a common scalar. Thus the centered
+dynamics preserve the compact set
+
+$$
+\mathcal D=\{A:b(A)=0,\ \max_i A_i-\min_i A_i\le B\},
+$$
+
+which contains zero and every centered output. Writing $\mathbf1$
+for the all-ones vector and $d=\|A-A'\|_\infty$, apply $F_w$
+to $A'-d\mathbf1\le A\le A'+d\mathbf1$ to obtain
+$\|F_w(A)-F_w(A')\|_\infty\le d$.
+
+Let $H_n$ be the maximum of $W(w)$ for length $n$ and free
+Alice endpoints, and $H_n(p)$ the maximum with Alice prescribed
+to start at $p$. The endpoint spread bound gives
+$H_{n+m}\le H_n+H_m+B$ for $n,m\ge1$, since the score after
+a prefix of length $n$ is coordinatewise at most
+$(H_n+B)\mathbf1$. Subadditivity of $H_n+B$ and bounded
+entries give a finite limit for $H_n/n$. By primitivity there
+is a common connector length $q$ from $p$ to any phase.
+If $C_0$ bounds the absolute costs, the score after that
+connector is at least $-qC_0\mathbf1$, so
+$H_{n+q}(p)\ge H_n-qC_0$. Together with $H_n(p)\le H_n$
+this gives the same limit at each start. The terminal minimum
+is at most the terminal mean, which is at most zero, giving
+$V\le0$.
+
+For an infinite virtual tight path, center its starting score
+to $A^\ast$. All subsequent means are zero and all nonempty
+prefixes have terminal minimum at least $-B$. From any prescribed
+Alice start, follow a fixed connector to the starting phase
+of this path, using the empty connector when already there.
+Let $A^{\mathrm{phys}}$ be the physical score after the connector.
+For every nonempty prefix $w$ of the virtual path, nonexpansiveness
+gives
+
+$$
+\min_j F_w(A^{\mathrm{phys}})_j
+\ge -B-\|A^{\mathrm{phys}}-A^\ast\|_\infty .
+$$
+
+These physical Alice words have a length-independent lower
+bound on their offline payoff, giving $V=0$.
+
+If no infinite tight path exists, there is a length $N$ at
+which no legal word is tight from any score in $\mathcal D$
+in any phase. Otherwise finite branching gives a word with
+every prefix realizable tightly. Its tight initial sets for
+successive prefixes are nested nonempty closed subsets of
+$\mathcal D$, hence have a common point. At the resulting
+finite obstruction length $N$, the loss
+$L_w(A)=b(A)-b(F_w(A))$ of each legal length-$N$ word is
+strictly positive on $\mathcal D$. The loss is continuous,
+invariant under adding a common constant, and a sum of
+nonnegative step losses. Its minimum over the finitely many
+words and the compact score domain is a common $\delta>0$.
+For matrices over $K$, compute it by fixing minimizing column
+candidates in each step on finitely many closed polyhedral
+pieces and minimizing the resulting affine losses over $K$.
+Every length-$N$ block of a physical word starts with a
+centered score in $\mathcal D$, including the block at zero.
+The remaining steps have nonnegative loss. Thus
+
+$$
+W(w)\le b(F_w(0))\le-\lfloor |w|/N\rfloor\delta ,
+\qquad V\le-\delta/N<0 .
+$$
+
+This proves the equivalence at every Alice start. $\square$
+
+**Corollary 23.8 (Closed Q6.1 comparison with complete three-state
+Bob).** Let the guards of Definition 23.1 be nonempty closed
+rectangles in $[0,1]^2$ with shifted images still in the square.
+Degenerate rectangles are allowed. There is an effective
+realization with primitive Alice, complete three-state Bob
+including loops, entries in $K$, and assignment bound
+$\lambda=0$. If the input shifts have a discrete $K$-linear
+projection, equivalently $\rho\le3$, there is an algorithm for
+the physical comparison $V\ge0$. At every prescribed starting
+Alice vertex and for free Alice start one has
+
+$$
+V\ge0\quad\Longleftrightarrow\quad V=0
+\quad\Longleftrightarrow\quad
+\text{the input system has an infinite trajectory from some real start}.
+$$
+
+**Proof.** Use the prior rectangular instance of the guarded
+realization in §2 and §8. Give Alice one vertex per phase
+and one edge per guarded shift, adding the auxiliary phases
+and connectors below. For a guard
+$R_e=[l_1,u_1]\times[l_2,u_2]$ and shift
+$\eta_e=(\eta_1,\eta_2)$, put $\eta_0=0$ and
+$a_j=\eta_j-(\eta_1+\eta_2)/3$. In the row-source,
+column-target convention the payoff matrix is
+
+$$
+C_e=\begin{pmatrix}0&u_1&u_2\\ -l_1&0&1\\ -l_2&1&0\end{pmatrix},
+\qquad M_e(i,j)=C_e(i,j)+a_j .
+$$
+
+The diagonal candidates give $F_e(A)_j\le A_j+a_j$ and
+$\sum_j a_j=0$. Equality of means holds precisely when every
+diagonal candidate minimizes its column. In the projective
+coordinates $z_j=A_j-A_0$, comparison in columns $1,2$
+with row $0$ gives $z_j\le u_j$, and comparison in column
+$0$ with rows $1,2$ gives $z_j\ge l_j$. The remaining
+comparisons give $|z_1-z_2|\le1$, already implied by the
+rectangle. Thus the tight guard is exactly $R_e$ with
+all ties included, and on it the projective update is
+$z\mapsto z+\eta_e$.
+
+In the prior zero-cap construction, two auxiliary Alice phases
+have opposite edges, one with singleton guard $\{(0,0)\}$,
+the other with singleton guard $\{(1,1)\}$, both with zero
+shift. Add a connector with every matrix entry equal to $-1$
+for each ordered pair of Alice vertices, including loops.
+Alice is primitive. Each connector sends the input to its
+minimum minus one in every column and loses at least one
+unit of mean. An infinite tight path therefore uses only
+guarded edges, and the auxiliary guards cannot be used
+consecutively. The infinite tight paths are precisely the
+input trajectories in projective coordinates.
+
+For a guarded edge, choose a real score with projective
+coordinates in its nonempty guard. Every permuted column
+candidate is at least the diagonal candidate. Summing
+cancels the input scores and shows every assignment sum
+is nonnegative. The diagonal has sum zero, giving
+$g(e)=0$ for the weights of Theorem 2.2. The connectors
+have $g(e)=-1$, and the auxiliary two-cycle has mean zero,
+so $\lambda=0$. The auxiliary shifts leave the group of
+translations unchanged. Proposition 23.7 gives the
+physical equivalence and the strict negative gap in the
+mortal case. Theorem 23.6 decides which case holds. $\square$
+
+For another mean-capped game with primitive Alice and complete
+Bob, Proposition 23.7 and Theorem 23.6 give the same closed
+comparison at zero whenever its entire projective tight-edge
+relation on the invariant score domain is presented by a
+guarded translation system satisfying Definition 23.1 and the
+projection hypothesis. One may restrict to the invariant
+domain since every virtual path enters it projectively after
+one step.
+
+**Sources and proof status.** Tom Meyerovitch and Aidan Young,
+_Rationality and computability of the covering radius for sofic
+shifts_, arXiv:2603.21449v1, supply the offline value in
+equation (6) and pose Question 6.1. The guarded translation
+decision and its use for this closed comparison are derived
+in this volume. The diagonal realization uses §2 and §8. The
+specific rectangular construction and auxiliary cap cycle
+come from the project's prior `q61-exact-threshold-oracle.answer.txt`,
+§§5–6 through formula (22). [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The ordinary proof is from `q61-discrete-linear-projection-closed-threshold.txt`
+and was independently reviewed. The research record
+`q61-discrete-linear-projection-codex-reviews.json` records the
+architecture review of the effective-guard hypothesis and the
+independent check of the crossing and minimum-image arguments.
+The project antecedent `q61-closed-guard-immortality-pro-answer.txt`
+gives a fixed-residue alternative via the decidable monadic
+second-order theory of a two-sided mechanical word. The
+algorithm above uses the finite certificates directly.
+Lean kernel formalization of the finite-automaton step is
+pending. The rank-four translation problem and general field
+membership in Question 6.1 remain open here.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,93 @@
+**Proposition 23.7 (Physical value at a mean cap of zero).**
+Consider the offline game of Definition 2.1 with primitive Alice
+and finite complete Bob, allowing any finite number of Bob states.
+Let $b(A)$ be the mean score and suppose
+$b(F_e(A))\le b(A)$ for every edge and real input. Call a step
+tight if equality holds. Then $V\le0$, and the following are
+equivalent.
+
+1. From some Alice phase and some real virtual score there is
+   an infinite tight path.
+2. The offline value from physical zero is zero for free Alice
+   start and for every prescribed Alice start.
+
+In the mortal case there are $N\ge1$ and $\delta>0$ such that
+$V\le-\delta/N$ at every start. For matrices over $K$, the
+loss bound $\delta$ is computable from $N$.
+
+**Proof.** Use the endpoint recurrence of Definition 2.1, with
+physical start $A=0$ and payoff $W(w)=\min_jF_w(0)_j$.
+Set $B=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|$. For output columns
+$j,k$, comparison with a row minimizing column $k$ bounds
+$F_e(A)_j-F_e(A)_k$ by $B$. Swapping the columns bounds its
+absolute value. Each update is continuous, monotone and
+equivariant under adding a common scalar. Thus the centered
+dynamics preserve the compact set
+
+$$
+\mathcal D=\{A:b(A)=0,\ \max_i A_i-\min_i A_i\le B\},
+$$
+
+which contains zero and every centered output. Writing $\mathbf1$
+for the all-ones vector and $d=\|A-A'\|_\infty$, apply $F_w$
+to $A'-d\mathbf1\le A\le A'+d\mathbf1$ to obtain
+$\|F_w(A)-F_w(A')\|_\infty\le d$.
+
+Let $H_n$ be the maximum of $W(w)$ for length $n$ and free
+Alice endpoints, and $H_n(p)$ the maximum with Alice prescribed
+to start at $p$. The endpoint spread bound gives
+$H_{n+m}\le H_n+H_m+B$ for $n,m\ge1$, since the score after
+a prefix of length $n$ is coordinatewise at most
+$(H_n+B)\mathbf1$. Subadditivity of $H_n+B$ and bounded
+entries give a finite limit for $H_n/n$. By primitivity there
+is a common connector length $q$ from $p$ to any phase.
+If $C_0$ bounds the absolute costs, the score after that
+connector is at least $-qC_0\mathbf1$, so
+$H_{n+q}(p)\ge H_n-qC_0$. Together with $H_n(p)\le H_n$
+this gives the same limit at each start. The terminal minimum
+is at most the terminal mean, which is at most zero, giving
+$V\le0$.
+
+For an infinite virtual tight path, center its starting score
+to $A^\ast$. All subsequent means are zero and all nonempty
+prefixes have terminal minimum at least $-B$. From any prescribed
+Alice start, follow a fixed connector to the starting phase
+of this path, using the empty connector when already there.
+Let $A^{\mathrm{phys}}$ be the physical score after the connector.
+For every nonempty prefix $w$ of the virtual path, nonexpansiveness
+gives
+
+$$
+\min_j F_w(A^{\mathrm{phys}})_j
+\ge -B-\|A^{\mathrm{phys}}-A^\ast\|_\infty .
+$$
+
+These physical Alice words have a length-independent lower
+bound on their offline payoff, giving $V=0$.
+
+If no infinite tight path exists, there is a length $N$ at
+which no legal word is tight from any score in $\mathcal D$
+in any phase. Otherwise finite branching gives a word with
+every prefix realizable tightly. Its tight initial sets for
+successive prefixes are nested nonempty closed subsets of
+$\mathcal D$, hence have a common point. At the resulting
+finite obstruction length $N$, the loss
+$L_w(A)=b(A)-b(F_w(A))$ of each legal length-$N$ word is
+strictly positive on $\mathcal D$. The loss is continuous,
+invariant under adding a common constant, and a sum of
+nonnegative step losses. Its minimum over the finitely many
+words and the compact score domain is a common $\delta>0$.
+For matrices over $K$, compute it by fixing minimizing column
+candidates in each step on finitely many closed polyhedral
+pieces and minimizing the resulting affine losses over $K$.
+Every length-$N$ block of a physical word starts with a
+centered score in $\mathcal D$, including the block at zero.
+The remaining steps have nonnegative loss. Thus
+
+$$
+W(w)\le b(F_w(0))\le-\lfloor |w|/N\rfloor\delta ,
+\qquad V\le-\delta/N<0 .
+$$
+
+This proves the equivalence at every Alice start. $\square$
+

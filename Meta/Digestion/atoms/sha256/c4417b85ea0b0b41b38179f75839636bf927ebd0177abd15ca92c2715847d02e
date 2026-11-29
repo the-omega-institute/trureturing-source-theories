@@ -1,0 +1,13 @@
+**Definition 23.1 (Closed guarded translations).** Put
+$K=\mathbb Q(\sqrt 2)$. Let $S\subset\mathbb R^2$ be a compact
+$K$-polyhedron and let the phase graph be finite. Each edge $e:p\to q$
+has an effective source guard $G_e\subseteq S$, given by finitely many
+weak affine inequalities over $K$, and a shift $d_e\in K^2$ with
+$G_e+d_e\subseteq S$. At any $x\in G_e$ the edge sends $(p,x)$ to
+$(q,x+d_e)$. The guards may be empty or lower-dimensional. A finite
+union of such guards is represented by parallel edges with the same
+shift, one per piece. Any real point of $S$ in any phase is an allowed
+start. A state is immortal if an infinite legal trajectory starts
+there. Write $\Gamma=\sum_e\mathbb Z d_e$ and
+$\rho=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\Gamma$.
+

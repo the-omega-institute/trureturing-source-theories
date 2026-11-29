@@ -1,0 +1,89 @@
+**Theorem 23.6 (Deciding immortality at rational rank at most three).**
+For the systems of Definition 23.1, if a nonzero $K$-linear form
+has discrete image on $\Gamma$, existence of an infinite legal
+trajectory from an arbitrary real start is decidable. Every yes
+instance has an immortal start in $K^2$. The projection hypothesis
+holds exactly when $\rho\le3$, and it permits rank-three inputs
+with both original coordinate projections dense.
+
+**Proof.** An immortal real residue has an immortal graph for
+some affine starting function by Lemmas 23.2 and 23.3. If the
+residue is outside $K$, Lemma 23.5 gives a relative neighbourhood
+of immortal residues for this graph, which contains a rational
+residue. At an immortal residue in $K$, Lemma 23.2 gives a start
+$(a(r),r+j\gamma)$ in $K^2$. Its inverse coordinate image also
+belongs to $K^2$.
+
+Enumerate $r\in K\cap[0,\gamma]$ by enumerating pairs of rational
+coefficients in the basis $(1,\sqrt2)$ and testing the closed
+interval bounds. For each such $r$ and each affine starting
+function, interleave the following searches.
+
+1. Search for actual cycles in growing finite bands $[-N,N]$.
+   Build each induced graph using exact comparisons in $K$,
+   including all weak guard comparisons at cut hits, and check
+   for directed cycles, including self-loops. Every finite
+   cycle is contained in some band.
+2. Use the right and left crossing automata. If either language
+   is universal, accept. Otherwise enumerate the nonempty
+   bulk factors $u$ by length $h$. To enumerate the factors of
+   a length $b$, sort the shifted cuts from Lemma 23.3 modulo
+   one in $K$, and read the window at an interior sample point
+   in $K$ of each cell. The increasing-phase convention at
+   a cut gives the same factor as the following cell. Every
+   cell's factor occurs by density.
+
+   For each $u$, choose an open witnessing arc $I$ with endpoints
+   in $K$ and closure inside a cell giving $u$. Find a finite
+   cover of the circle by $I-j\beta$ for $0\le j\le H$, modulo
+   one, by increasing $H$. Test coverage exactly at all endpoints
+   and at an interior point of each intervening cell. The search
+   terminates by density of the forward orbit and compactness.
+   The cover gives the gap bound $H$. Enumerate all bulk factors
+   through $L=2h+H$ by the same arrangements. For each proper
+   crossing language apply the finite tests of Lemma 23.5 with
+   $C=Qu$. Accept if the tests succeed in either direction.
+
+A cycle or a crossing certificate proves survival by Proposition
+23.4. If the actual graph is immortal, it has a cycle or its
+bulk word has all factors in one crossing language. In the
+latter case the universal test or a minimum-image factor ensures
+acceptance. Thus the interleaved search accepts every yes instance.
+
+In parallel, enumerate lengths $N$ and check all phase-compatible
+words of length $N$ for feasibility from a real start in $S$.
+For such a word, pull each effective guard back by the sum of
+the preceding shifts. The intersection with $S$ is decided by
+exact linear feasibility over the reals with coefficients in
+$K$. Reject if every word at some length is infeasible. If
+feasible words have arbitrarily large lengths, their prefix tree
+is finitely branching and has an infinite branch. The feasible
+starting sets for its successive prefixes are nested, nonempty
+and closed in $S$. A point in their intersection realizes the
+whole branch. Hence the negative search terminates exactly in
+the mortal case, and one of the two searches always terminates.
+
+For the rank criterion, if the $K$-span of the shifts has
+dimension at most one, take a nonzero form annihilating that
+span. Otherwise choose two shifts forming a $K$-basis and
+pass to their coordinates. If $\rho=2$, every shift has rational
+coordinates, and either coordinate projection has discrete
+image by clearing denominators. For $\rho=3$, extend the two
+shifts to a $\mathbb Q$-basis of the shift span by adding a
+third shift with coordinates $a+\sqrt2\,b$, where
+$a,b\in\mathbb Q^2$ and $b\ne0$. All irrational coefficient
+vectors are rational multiples of $b$. A nonzero rational
+linear form vanishing on $b$ sends the shifts into $\mathbb Q$,
+with a common denominator. Composing with the basis change
+gives the required $K$-linear form.
+
+The shifts $(1,0)$, $(0,1)$ and $(\sqrt2,\sqrt2)$ have rank
+three, both coordinate images contain $\mathbb Z+\sqrt2\,\mathbb Z$,
+and the form $(x,y)\mapsto x-y$ has image $\mathbb Z$ on their
+generated group. Scaling all three by $1/2$ preserves rank
+and density and permits nonempty rectangular guards in the
+unit square. For rank four the $\mathbb Q$-span is all of $K^2$.
+A nonzero $K$-linear form is onto $K$, so the projected span
+has $\mathbb Q$-dimension two. A discrete subgroup of $\mathbb R$
+has $\mathbb Q$-span of dimension at most one. $\square$
+
