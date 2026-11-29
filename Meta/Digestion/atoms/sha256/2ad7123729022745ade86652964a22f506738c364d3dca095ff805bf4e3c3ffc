@@ -1,0 +1,51 @@
+**Proposition 16.3 (Poisson and Gaussian risk comparisons).** For $N>4$ take
+
+$$
+\kappa_N=\sqrt{1-4/N},\qquad b=\tfrac12,\qquad
+s_N=b\sqrt{1-\kappa_N^2}=N^{-1/2}.
+$$
+
+Use reference blocks $S_{N,j}=(I+j\kappa_N Z)/4$ and actual source blocks $\rho_{N,a,j}=(I+abX)/4$ for $|a|\le1$. Both are faithful at every finite $N$. In each flag the smaller reference eigenvalue is $(1-\kappa_N)/4\to0$. The Petz and pooled states and the exact flag transformations have the form (16.1) with $\kappa_N,s_N$. The source blocks have uniform $Z$ diagonals and are $P_a/2$. As in §15.4 this gives
+
+$$
+\Delta_N=-\tfrac12\log(1-\kappa_N^2)=\tfrac12\log(N/4).
+$$
+
+The entropy loss grows along this sequence. The measurement scale is $\sqrt N\,s_N=1$ and $N(1-\kappa_N^2)=4$.
+
+On each qubit after $\mathcal C$ measure the projection onto the unit vector
+
+$$
+f_N=N^{-1/2}|0\rangle+\sqrt{1-1/N}\,|1\rangle,\qquad Z|0\rangle=|0\rangle.
+$$
+
+Its success probability under label $a$ is
+
+$$
+p_{N,a}=\frac{1+\kappa_N}{2N}
+       +\frac{1-\kappa_N}{2}\left(1-\frac1N\right)
+       +a s_N\frac{\sqrt{1-1/N}}{\sqrt N},
+\qquad Np_{N,a}\longrightarrow2+a.
+$$
+
+The count is sufficient for this product measurement. Its binomial law converges in total variation to $\operatorname{Pois}(2+a)$, since the binomial formula gives pointwise convergence and the bounded means control the tails. At the endpoints the limiting risk for the count is therefore
+
+$$
+R_{\rm P}(\pi)=\sum_{k=0}^{\infty}
+   \min\!\left\{\pi e^{-3}\frac{3^k}{k!},(1-\pi)e^{-1}\frac{1}{k!}\right\}.
+\tag{16.10}
+$$
+
+The optimal pooled-copy error converges to $R_{\rm cl}(\pi)$ in (16.3) with $\xi=1$ by the commuting calculation, which uses $s_N$ alone.
+
+For the first prior let $T=e^{-2}3^{50}/2$ and $\pi_1=(1+T)^{-1}$. The Poisson likelihood ratio at count 50 is $2T$. The improvement over always declaring minus contributed by this count is
+
+$$
+\pi_1 e^{-3}\frac{3^{50}}{50!}-(1-\pi_1)e^{-1}\frac{1}{50!}
+=(1-\pi_1)e^{-1}/50!>e^{-202},
+$$
+
+using $T>1$ and $\log 50<4$. The Gaussian likelihood ratio for an observation $x$ is $e^{2x}$. Its improvement over always declaring minus is bounded by $\pi_1\Pr_{+}\{x\ge(\log T)/2\}$. The threshold exceeds the plus mean $1$ by more than $(50-5)/2$, since $\log 3>1$ and $\log 2<1$. The standard normal Chernoff bound makes this improvement at most $e^{-2025/8}<e^{-202}$. Hence $R_{\rm P}(\pi_1)<R_{\rm cl}(\pi_1)$, with a positive limiting risk gap for an actual single-copy measurement sequence. In particular a pooled-to-transcript simulation with vanishing total variation error at both endpoints is impossible for this measurement sequence, since it would transfer its decisions to the pooled experiment.
+
+For the second prior let $T'=e^{-2}/2$ and $\pi_2=(1+T')^{-1}$. The Poisson likelihood ratio $e^{-2}3^k$ exceeds $T'$ at every count, so $R_{\rm P}(\pi_2)=1-\pi_2$ by always declaring plus. The Gaussian likelihood ratio is below $T'$ on a half-line of positive probability under both hypotheses, giving $R_{\rm cl}(\pi_2)<R_{\rm P}(\pi_2)$. These priors give strict comparisons in both directions for the two limiting classical experiments on the same physical sequence.
+

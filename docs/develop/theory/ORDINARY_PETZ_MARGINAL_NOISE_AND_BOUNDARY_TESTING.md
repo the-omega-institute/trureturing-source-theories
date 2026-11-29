@@ -1613,3 +1613,269 @@ The strict sign follows from $0<\kappa<1$ and $\gamma>0$. The scale uses the ent
 The pooling identities specialize the benchmark comparison of §11 to a block-diagonal reference and deterministic grouping. The ordinary recovery and relative-entropy equality steps use Petz's channel theorem. Independent mathematical reviews checked the pooling and Bayes-risk formulas, the attained one-copy errors, the support criterion, and the collective affinity bound. Lean verification is pending. The strict score-preservation and coherent-environment cases of Open Problem 8.1 remain open. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97)
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Local Helstrom risks for ordinary Petz flag pooling
+
+Erasing the flag in §15.6 strictly increases the limiting binary Bayes error on the scale $N\Delta\to\ell\in(0,\infty)$ at every fixed interior prior. The unpooled experiment has a displaced thermal oscillator limit. Its optimal risk is attained asymptotically by a finite-copy collective POVM. With classical feedback and one copy measured at a time, the attainable limiting risk equals that of the pooled experiment.
+
+### 16.1 Supported sources and the local testing problem
+
+Use the factor order and flag trace $\Phi=\operatorname{Tr}_E$ of §15. Fix $0<\kappa<1$. For $j=\pm1$, $a\in[-1,1]$ and $0<b<\sqrt{1-\kappa^2}$, take the reference and actual joint source blocks
+
+$$
+S_j=\frac{I+j\kappa Z}{4},
+\qquad
+\rho_{a,j}=\frac{I+j\kappa Z+abX}{4}.
+$$
+
+Every source block and reference block is positive definite, since $\kappa^2+a^2b^2<1$. The central source is the reference. The retained states are $Q=I/2$ and $P_a=(I+abX)/2$. The ordinary Petz state $Y_a$ for this reference and partial trace and its actual pooled image $V_a$ are
+
+$$
+Y_{a,j}=\sqrt{S_j}(I+abX)\sqrt{S_j}
+       =\frac{I+j\kappa Z+asX}{4},
+\qquad
+V_a=\Phi(Y_a)=\frac{I+asX}{2},
+\qquad s=b\sqrt{1-\kappa^2}.
+\tag{16.1}
+$$
+
+Here $\sqrt{S_j}X\sqrt{S_j}=\sqrt{1-\kappa^2}\,X/4$. The ordinary Petz state recomputed after erasure is $P_a$. The two experiments in this section use $Y_a$ and $V_a$.
+
+Let $\mathcal C$ conjugate by $X$ on the negative flag, act by the identity on the positive flag and then trace out the flag. The state after the controlled conjugation is the product of a uniform flag and $W_a=(I+\kappa Z+asX)/2$. Adjoining a uniform flag and undoing the conjugation defines a channel $\mathcal J$ with $\mathcal J(W_a)=Y_a$, while $\mathcal C(Y_a)=W_a$. Both channels are independent of $a$ and tensorize.
+
+The binary hypotheses are $a=+1$ and $a=-1$, with prior $\pi$ on plus and $1-\pi$ on minus. The entropy loss $\Delta(b)=D(\rho_a\Vert\sigma)-D(P_a\Vert Q)$ of either endpoint source is given by (15.8). In the joint limit $N\to\infty$, $b=b_N\to0$, $N\Delta(b_N)\to\ell\in(0,\infty)$, set
+
+$$
+\xi=\sqrt{\frac{(1-\kappa^2)\ell}{c_\kappa}},
+\qquad
+c_\kappa=\frac12\left(\frac{\operatorname{atanh}\kappa}{\kappa}-1\right).
+\tag{16.2}
+$$
+
+Then $\sqrt N\,s_N\to\xi>0$ and $Ns_N^4\to0$. Write $R_N^Y(\pi)$ and $R_N^V(\pi)$ for the optimal binary errors on $Y_a^{\otimes N}$ and $V_a^{\otimes N}$, respectively, with the same $a$ on all copies.
+
+### 16.2 Exact limiting risks at fixed polarization
+
+Let $\Phi_{\rm G}$ be the standard normal distribution function. On $L^2(\mathbb R)$ let $\mathsf Q,\mathsf P$ be position and momentum with $[\mathsf Q,\mathsf P]=iI$. Let $D(z)=\exp(zA^\dagger-\bar z A)$, with $A$ the oscillator annihilation operator and $\mathsf Q=(A+A^\dagger)/\sqrt2$. Define
+
+$$
+p=\frac{1-\kappa}{1+\kappa},
+\qquad
+\tau_0=(1-p)\sum_{n=0}^\infty p^n|n\rangle\langle n|,
+\qquad
+d=\frac{\xi}{\sqrt{2\kappa}},
+\qquad
+\tau_\pm=D(\pm d/\sqrt2)\tau_0D(\pm d/\sqrt2)^\dagger.
+$$
+
+**Theorem 16.1 (Local Bayes risks).** In the joint limit of §16.1, the limits for $0<\pi<1$ are
+
+$$
+\begin{aligned}
+R_{\rm cl}(\pi)
+ &=\lim_{N\to\infty}R_N^V(\pi)
+ =\pi\Phi_{\rm G}(q_\pi-\xi)+(1-\pi)\Phi_{\rm G}(-q_\pi-\xi),
+ \qquad q_\pi=\frac{\log((1-\pi)/\pi)}{2\xi},\\
+R_{\rm q}(\pi)
+ &=\lim_{N\to\infty}R_N^Y(\pi)
+ =\frac{1-\|\pi\tau_+-(1-\pi)\tau_-\|_1}{2}
+ <R_{\rm cl}(\pi).
+\end{aligned}
+\tag{16.3}
+$$
+
+Both convergences are uniform on $[0,1]$, with limiting error zero at both endpoints. The gap has a positive minimum on every closed subinterval of $(0,1)$. At $\pi=1/2$ the classical limit is $\Phi_{\rm G}(-\xi)$, and the two limits at this prior are the respective limiting minimax risks.
+
+Proof. The states $V_a$ commute in the $X$ basis. Measuring all $X$ eigenvalues $\epsilon_i=\pm1$ gives the full statistical experiment, since the measured eigenstates can be prepared again. Under endpoint $a$, $T_N=N^{-1/2}\sum_i\epsilon_i$ converges in distribution to $\mathcal N(a\xi,1)$ by the bounded triangular-array central limit theorem, with means $\mathbb E_a\epsilon_i=as_N$ and variances $1-s_N^2$ at the endpoints. The log likelihood ratio of plus to minus is $\sqrt N\log[(1+s_N)/(1-s_N)]\,T_N$. Its coefficient tends to $2\xi$, so the Bayes threshold for $T_N$ tends to $q_\pi$. The limiting distributions give zero probability to the threshold. This yields the first line of (16.3).
+
+For the quantum limit, let $\theta_s=\arctan(s/\kappa)$ and $r_s=\sqrt{\kappa^2+s^2}$. For $a=\pm1$ the qubit $W_a$ and the rotation $\widetilde W_a=e^{-ia\theta_sY_{\rm P}/2}W_0e^{ia\theta_sY_{\rm P}/2}$ have the same eigenbasis. Their Bloch radii are $r_s$ and $\kappa$, respectively. Their relative entropy is the Bernoulli relative entropy at parameters $(1+r_s)/2$ and $(1+\kappa)/2$. At fixed $0<\kappa<1$, Taylor expansion in the first parameter bounds it by $O((r_s-\kappa)^2)=O(s^4)$. Relative-entropy additivity and Pinsker's inequality give $\|W_a^{\otimes N}-\widetilde W_a^{\otimes N}\|_1=o(1)$ simultaneously for both labels.
+
+In Guţă and Kahn's Eq. (1.1), take $\mu=(1+\kappa)/2$ and $\mathbf u=(0,-a\sqrt N\,\theta_{s_N}/2)$, so their $U(\mathbf u/\sqrt N)=\exp(i(u_xX+u_yY_{\rm P})/\sqrt N)$ gives $\widetilde W_a$. The parameters lie in a fixed bounded interval in each coordinate. In their Eq. (1.2), $\alpha_{\mathbf u}=-u_y+iu_x$ and the oscillator displacement is $\sqrt{2\mu-1}\,\alpha_{\mathbf u}\to a\xi/(2\sqrt\kappa)=ad/\sqrt2$. Its thermal parameter is $(1-\mu)/\mu=p$. Strong continuity of the displacement unitaries gives trace-norm continuity of their conjugation of $\tau_0$ by finite-rank approximation. The two channels $T_N^{\rm GK}$ and $S_N^{\rm GK}$ of Theorem 1.1 and Eqs. (1.3)–(1.4), together with the radial comparison, therefore satisfy
+
+$$
+\max_{a=\pm1}\|T_N^{\rm GK}(W_a^{\otimes N})-\tau_a\|_1\to0,
+\qquad
+\max_{a=\pm1}\|S_N^{\rm GK}(\tau_a)-W_a^{\otimes N}\|_1\to0.
+\tag{16.4}
+$$
+
+Guţă and Kahn's §7.3, Theorem 7.9, gives the two-state reduction for their fixed-Bloch-radius family and the pure-case minimax risk $(1-\sqrt{1-e^{-4|\mathbf u|^2}})/2$. The radial comparison applies the reduction to the actual full-rank recovered states in (16.1). [Guţă and Kahn, *Local asymptotic normality for qubit states*, Phys. Rev. A 73, 052108 (2006), arXiv:quant-ph/0512075v3](https://arxiv.org/html/quant-ph/0512075v3)
+
+Each channel in (16.4) transfers binary decisions with a change in error bounded by its maximum per-hypothesis trace distance. Together with the exact flag channels this proves convergence to the Helstrom expression in (16.3). Each finite or limiting optimal risk is $1$-Lipschitz in the prior, since every test has error affine in $\pi$ with slope in $[-1,1]$. Pointwise convergence on the compact prior interval, including the endpoints, thus yields uniform convergence. At the symmetric prior, conjugation by $Z^{\otimes N}$ interchanges the endpoints for $W$ and $V$, and position parity interchanges them for the oscillator. Averaging a Bayes-optimal test with its conjugate with outcomes interchanged gives equal conditional errors and preserves its Bayes risk. This gives the minimax claims.
+
+### 16.3 Strict mixed-state gap and finite-copy POVMs
+
+By Mehler's identity the thermal density has a continuous position kernel
+
+$$
+K(x,y)=\sqrt{\kappa/\pi_{\rm c}}\,
+        \exp[-A_0(x^2+y^2)+B_0xy],
+\qquad
+A_0=\frac{1+p^2}{2(1-p^2)},\qquad B_0=\frac{2p}{1-p^2},
+$$
+
+Here $\pi_{\rm c}$ denotes the circle constant, and $2A_0-B_0=\kappa$. Indeed the thermal density is the sum of the real Hermite projectors weighted by $(1-p)p^n$. The series converges in Hilbert–Schmidt norm and Mehler's formula sums the pointwise kernel. The translated kernels are $K_\pm(x,y)=K(x,y)\exp[\pm\kappa d(x+y)-\kappa d^2]$. The $\mathsf Q$ measurement has densities $\sqrt{\kappa/\pi_{\rm c}}\exp[-\kappa(x\mp d)^2]$. After the outcome rescaling $x\mapsto\sqrt{2\kappa}\,x$, these are $\mathcal N(\pm\xi,1)$.
+
+Fix $0<\pi<1$ and put $L_\pi=\pi\tau_+-(1-\pi)\tau_-$ and $t=\log((1-\pi)/\pi)/(4\kappa d)$. The optimal effect based on $\mathsf Q$ alone is the multiplication projection $P_t=1_{(t,\infty)}$ for declaring plus. Take $f_+,f_-$ to be the normalized indicators of $[t+2,t+3]$ and $[t-1,t-1/2]$, respectively. Their span reduces $P_t$, whose compression is $\operatorname{diag}(1,0)$ in this basis. The kernel of $L_\pi$ is strictly positive whenever $x+y>2t$, so $B_\pi=\langle f_+,L_\pi f_-\rangle>0$. Write $A_\pi=\langle f_+,L_\pi f_+\rangle$ and $C_\pi=\langle f_-,L_\pi f_-\rangle$. Define $F_\pi$ to agree with $P_t$ on the orthogonal complement of the span and to project onto the largest eigenline of the compression of $L_\pi$ on the span. This increases the success term $\operatorname{Tr}(P_t L_\pi)$ by the largest eigenvalue of the compression minus $A_\pi$, namely
+
+$$
+G_\pi=\frac{\sqrt{(A_\pi-C_\pi)^2+4B_\pi^2}-(A_\pi-C_\pi)}{2}>0.
+\tag{16.5}
+$$
+
+Consequently $R_{\rm cl}(\pi)-R_{\rm q}(\pi)\ge G_\pi$. Continuity of the two risks gives the positive minimum gap on each closed interior prior interval.
+
+For the actual recovered input $Y_a^{\otimes N}$, the effect for plus is $(\mathcal C^{\otimes N})^\dagger (T_N^{\rm GK})^\dagger(F_\pi)$, with its complement for minus. This can be written entirely as a finite-dimensional effect. On the $N$ retained qubits use the total-spin decomposition of Guţă and Kahn's Eq. (4.5), $\bigoplus_J\mathcal H_J\otimes\mathcal M_{N,J}$ with multiplicity spaces $\mathcal M_{N,J}$. For the spin isometry $I_J:|J,m\rangle\mapsto|J-m\rangle$ of their Eq. (5.1), their channel traces out the multiplicities after these isometries. Thus the two effects on the original flagged copies are $E_{N,\pi}$ and $I-E_{N,\pi}$ with
+
+$$
+E_{N,\pi}=(\mathcal C^{\otimes N})^\dagger
+\left(\bigoplus_J(I_J^\dagger F_\pi I_J)\otimes I_{\mathcal M_{N,J}}\right).
+\tag{16.6}
+$$
+
+Each spin-block matrix has entries $\langle J-m|F_\pi|J-m'\rangle$. The compressions lie between zero and identity, and the adjoint of $\mathcal C^{\otimes N}$ is unital and positive. This proves validity for each $N$. By (16.4) the error tends to $R_{\rm cl}(\pi)-G_\pi$ and is strictly below the optimal pooled error for all sufficiently large $N$. Replacing $F_\pi$ by $1_{(0,\infty)}(L_\pi)$ in (16.6) attains the exact limit $R_{\rm q}(\pi)$. [Guţă and Kahn, arXiv:quant-ph/0512075v3, §§4.1 and 5](https://arxiv.org/html/quant-ph/0512075v3#S5)
+
+If a decoder from the pooled experiment has maximum per-hypothesis trace-distance error $e$, pulling back an optimal unpooled decision through it gives $R_N^V(\pi)\le R_N^Y(\pi)+e$. Write $\mathsf E^N=(V_a^{\otimes N})_a$ and $\mathsf F^N=(Y_a^{\otimes N})_a$ as in §15.6. With the deficiency convention of §15.4 this gives
+
+$$
+\liminf_{N\to\infty}\delta(\mathsf E^N,\mathsf F^N)
+\ge R_{\rm cl}(\pi)-R_{\rm q}(\pi)>0
+\qquad(0<\pi<1).
+\tag{16.7}
+$$
+
+This holds for the binary pair and for the experiment enlarged by the central reference.
+
+### 16.4 Simulation of classical-feedback single-copy measurements
+
+A policy $\mathcal P$ measures each copy once with a POVM on a standard Borel outcome space, chosen measurably from prior classical records and hypothesis-independent randomization. The policy retains classical records only. Let $\mathsf H_{N,a}^{\mathcal P}$ be the law of its transcript. Randomization can be included in the transcript and then dropped by marginalization. By the exact channels of §16.1, the policies on the original flagged recovered copies and on the $W$ copies give the same class of transcript laws. In particular a flagged POVM pulls back to a qubit POVM via $\mathcal J^\dagger$ at each history.
+
+**Theorem 16.2 (Uniform simulation).** Consider
+
+$$
+W_{N,a}=\frac{I+\kappa_N Z+as_N X}{2},
+\qquad V_{N,a}=\frac{I+as_NX}{2},
+\qquad |a|\le1.
+$$
+
+Assume $0<\kappa_N<1$, $0<s_N\le\sqrt{1-\kappa_N^2}$, $\sqrt N\,s_N\to\xi\in(0,\infty)$, and $N(1-\kappa_N^2)\to\infty$. Let $\mathsf B_{N,a}$ be the law of measuring $X$ on each pooled copy $V_{N,a}$. Then
+
+$$
+\sup_{\mathcal P}\inf_{\mathcal K}\sup_{|a|\le1}
+\big\|\mathcal K\mathsf B_{N,a}-\mathsf H_{N,a}^{\mathcal P}\big\|_{\rm TV}
+\longrightarrow0.
+\tag{16.8}
+$$
+
+Here $\|\cdot\|_{\rm TV}$ is half the variation norm on probability differences and $\mathcal K$ is a Markov kernel independent of $a$. It may depend on $N$ and the policy. The assumptions include fixed $0<\kappa<1$ with (16.2) and cover varying polarization in the stated range. For a physical realization at varying polarization one can use $S_{N,j}=(I+j\kappa_N Z)/4$ and the source blocks $(I+ab_NX)/4$ of §15.4, with $b_N=s_N/\sqrt{1-\kappa_N^2}<1$ for all sufficiently large $N$. The source and reference are then faithful.
+
+Proof. Use the label $0$ as reference. At any history, the outcome law of the next qubit POVM has density $1+as_N y$ with respect to its reference law. To see this, dominate the operator measure by its scalar trace measure. Its positive matrix density $F$ gives
+
+$$
+p_0=\operatorname{Tr}(FW_{N,0}),\qquad y=\frac{\operatorname{Tr}(FX)}{2p_0}.
+$$
+
+On the support of the trace measure, $p_0>0$. Measurable score versions on the joint reference law of the history and next outcome follow by taking the Radon–Nikodym derivative of the joint signed measure with conditional kernel $\operatorname{Tr}(E(\cdot)X/2)$. The conditional density formula holds outside a reference-null set by uniqueness on a countable determining class for the outcome space. The common linear form in $a$ gives the same versions for all labels, with other laws absolutely continuous relative to the reference. A draw of the policy's independent randomization alone has score zero.
+
+The score has reference conditional mean zero and satisfies
+
+$$
+|y|\le (1-\kappa_N^2)^{-1/2},
+\qquad
+v=\mathbb E_0[y^2\mid\text{past}]\le1.
+\tag{16.9}
+$$
+
+The first bound is the operator norm of $W_{N,0}^{-1/2}(X/2)W_{N,0}^{-1/2}$. For the second, $(XW_{N,0}+W_{N,0}X)/2=X/2$. Hilbert–Schmidt Cauchy–Schwarz with $F^{1/2}W_{N,0}^{1/2}$ and $F^{1/2}XW_{N,0}^{1/2}$ bounds $(\operatorname{Tr}(FX)/2)^2$ by $p_0\operatorname{Tr}(FXW_{N,0}X)$. Integrating gives (16.9) because the POVM integrates to $I$.
+
+Extend the reference transcript by a fair sign $U_i$ at each copy, independent of the outcome at that step and the past. Define the new conditional likelihood as $1+as_N G_i$, with $G_i=y_i+\sqrt{1-v_i}\,U_i$. The controller uses its original record to choose measurements. Conditional on the augmented past, $G_i$ has reference mean zero and second moment one, with $|G_i|\le C_N=1+(1-\kappa_N^2)^{-1/2}$. If the POVM choice is randomized at a step, it can first be drawn using its original conditional kernel and included in the conditioning for (16.9). Mean zero and second moment one then also hold conditional on the augmented past before that draw. The assumptions imply $C_N/\sqrt N\to0$ and $s_NC_N\to0$, so these likelihoods define probability kernels for large $N$. Summing over the auxiliary signs recovers the policy's original law at every $a$.
+
+Under the augmented reference, $Z_N=N^{-1/2}\sum_i G_i$ converges in law to a standard normal and $J_N=N^{-1}\sum_iG_i^2\to1$ in $L^2$. For the first assertion the conditional characteristic function at $t/\sqrt N$ equals $1-t^2/(2N)$ with remainder bounded by $|t|^3 C_N/(6N^{3/2})$, using $\mathbb E_0[|G_i|^3\mid\text{past}]\le C_N$. Iteration gives a total error $O(C_N/\sqrt N)$ for fixed $t$. For the second assertion the $G_i^2-1$ are orthogonal martingale differences with conditional second moments at most $C_N^2$, so $\mathbb E_0[(J_N-1)^2]\le C_N^2/N$.
+
+The likelihood of the augmented transcript satisfies
+
+$$
+L_{N,a}=\prod_{i=1}^N(1+as_N G_i),\qquad
+\log L_{N,a}=a\sqrt N\,s_N Z_N-\frac{a^2Ns_N^2}{2}J_N+\mathcal R_{N,a},
+\qquad
+\mathbb E_0\sup_{|a|\le1}|\mathcal R_{N,a}|=O(Ns_N^3 C_N)=o(1).
+$$
+
+The remainder bound follows by summing the cubic Taylor bound and using the conditional third absolute moment estimate. Iterating conditional second moments gives $\mathbb E_0L_{N,a}^2=(1+a^2s_N^2)^N$. Therefore on any fixed finite parameter grid the likelihood vector converges in distribution under the reference to $(\exp(a\xi Z-a^2\xi^2/2))_a$ for $Z\sim\mathcal N(0,1)$, and its coordinates are uniformly integrable. These are the likelihoods of $\Gamma_a=\mathcal N(a\xi,1)$ relative to $\Gamma_0$.
+
+For such a grid, couple the reference likelihood vectors with expected $\ell^1$ distance tending to zero by the Skorokhod representation theorem and uniform integrability. Lift this coupling to the transcripts and the Gaussian observation via their reference regular conditional laws given their likelihood vectors. The conditional kernels of the lifted coupling preserve the two reference marginals. At label $a$ the two tilts of the coupling by the respective likelihoods have total variation distance $\frac12\mathbb E|L_{N,a}-\exp(a\xi Z-a^2\xi^2/2)|$. Taking the appropriate marginal bounds the error of each simulator by the same quantity. Both kernels are constructed from the reference laws and work for every label on the grid.
+
+To extend to the interval, at each augmented step the relative entropy from label $a$ to label $a'$ is bounded by its chi-squared divergence and hence by $(a-a')^2s_N^2/(1-s_N C_N)$. This follows by integrating the squared likelihood difference $(a-a')^2s_N^2G_i^2$ divided by $1+a's_NG_i$ under the conditional reference kernel. The relative-entropy chain rule and Pinsker give a total variation bound $|a-a'|\sqrt{Ns_N^2/[2(1-s_NC_N)]}$ for the augmented laws. For $\Gamma_a,\Gamma_{a'}$ the corresponding bound is $|a-a'|\xi/2$. Applying contractivity of total variation under each kernel therefore controls the error between grid points by a constant times the mesh. The convergence on each fixed grid is uniform over policies. Otherwise a sequence of violating policies would contradict the characteristic function, remainder and moment bounds and the resulting coupling along that sequence. Choosing the mesh small and then taking $N$ large proves uniform simulation between the augmented laws and $\Gamma_a$ in both directions.
+
+For $\mathsf B_{N,a}$ the same argument uses the independent $X$ outcomes as $G_i$, with $C_N=1$ and likelihood factors $1+as_NG_i$. Thus $\mathsf B_{N,a}$ and $\Gamma_a$ also simulate one another with uniformly vanishing error. Compose the pooled-to-Gaussian kernel, the Gaussian-to-augmented-transcript kernel and deletion of the auxiliary signs. This proves (16.8). It also transfers all bounded-loss decisions on each policy's transcript, with the maximum change in conditional risk bounded by the simulation error for loss in $[0,1]$.
+
+For the fixed-$\kappa$ physical binary family of §16.1, let $R_N^{\rm ad}(\pi)$ be the infimum over these policies and final decisions. Measuring $X$ separately on $W_{N,a}$ gives exactly $\mathsf B_{N,a}$, while (16.8) gives $R_N^{\rm ad}(\pi)\ge R_N^V(\pi)-o(1)$ uniformly in $\pi$. Hence $R_N^{\rm ad}(\pi)\to R_{\rm cl}(\pi)$ uniformly, and the collective limit is strictly smaller at each interior prior.
+
+### 16.5 Rare outcomes at a vanishing reference eigenvalue
+
+**Proposition 16.3 (Poisson and Gaussian risk comparisons).** For $N>4$ take
+
+$$
+\kappa_N=\sqrt{1-4/N},\qquad b=\tfrac12,\qquad
+s_N=b\sqrt{1-\kappa_N^2}=N^{-1/2}.
+$$
+
+Use reference blocks $S_{N,j}=(I+j\kappa_N Z)/4$ and actual source blocks $\rho_{N,a,j}=(I+abX)/4$ for $|a|\le1$. Both are faithful at every finite $N$. In each flag the smaller reference eigenvalue is $(1-\kappa_N)/4\to0$. The Petz and pooled states and the exact flag transformations have the form (16.1) with $\kappa_N,s_N$. The source blocks have uniform $Z$ diagonals and are $P_a/2$. As in §15.4 this gives
+
+$$
+\Delta_N=-\tfrac12\log(1-\kappa_N^2)=\tfrac12\log(N/4).
+$$
+
+The entropy loss grows along this sequence. The measurement scale is $\sqrt N\,s_N=1$ and $N(1-\kappa_N^2)=4$.
+
+On each qubit after $\mathcal C$ measure the projection onto the unit vector
+
+$$
+f_N=N^{-1/2}|0\rangle+\sqrt{1-1/N}\,|1\rangle,\qquad Z|0\rangle=|0\rangle.
+$$
+
+Its success probability under label $a$ is
+
+$$
+p_{N,a}=\frac{1+\kappa_N}{2N}
+       +\frac{1-\kappa_N}{2}\left(1-\frac1N\right)
+       +a s_N\frac{\sqrt{1-1/N}}{\sqrt N},
+\qquad Np_{N,a}\longrightarrow2+a.
+$$
+
+The count is sufficient for this product measurement. Its binomial law converges in total variation to $\operatorname{Pois}(2+a)$, since the binomial formula gives pointwise convergence and the bounded means control the tails. At the endpoints the limiting risk for the count is therefore
+
+$$
+R_{\rm P}(\pi)=\sum_{k=0}^{\infty}
+   \min\!\left\{\pi e^{-3}\frac{3^k}{k!},(1-\pi)e^{-1}\frac{1}{k!}\right\}.
+\tag{16.10}
+$$
+
+The optimal pooled-copy error converges to $R_{\rm cl}(\pi)$ in (16.3) with $\xi=1$ by the commuting calculation, which uses $s_N$ alone.
+
+For the first prior let $T=e^{-2}3^{50}/2$ and $\pi_1=(1+T)^{-1}$. The Poisson likelihood ratio at count 50 is $2T$. The improvement over always declaring minus contributed by this count is
+
+$$
+\pi_1 e^{-3}\frac{3^{50}}{50!}-(1-\pi_1)e^{-1}\frac{1}{50!}
+=(1-\pi_1)e^{-1}/50!>e^{-202},
+$$
+
+using $T>1$ and $\log 50<4$. The Gaussian likelihood ratio for an observation $x$ is $e^{2x}$. Its improvement over always declaring minus is bounded by $\pi_1\Pr_{+}\{x\ge(\log T)/2\}$. The threshold exceeds the plus mean $1$ by more than $(50-5)/2$, since $\log 3>1$ and $\log 2<1$. The standard normal Chernoff bound makes this improvement at most $e^{-2025/8}<e^{-202}$. Hence $R_{\rm P}(\pi_1)<R_{\rm cl}(\pi_1)$, with a positive limiting risk gap for an actual single-copy measurement sequence. In particular a pooled-to-transcript simulation with vanishing total variation error at both endpoints is impossible for this measurement sequence, since it would transfer its decisions to the pooled experiment.
+
+For the second prior let $T'=e^{-2}/2$ and $\pi_2=(1+T')^{-1}$. The Poisson likelihood ratio $e^{-2}3^k$ exceeds $T'$ at every count, so $R_{\rm P}(\pi_2)=1-\pi_2$ by always declaring plus. The Gaussian likelihood ratio is below $T'$ on a half-line of positive probability under both hypotheses, giving $R_{\rm cl}(\pi_2)<R_{\rm P}(\pi_2)$. These priors give strict comparisons in both directions for the two limiting classical experiments on the same physical sequence.
+
+### 16.6 Exact prior window at finite copy count
+
+For the encoded pair $V_\pm=(I\pm sX)/2$ and unpooled pair $W_\pm=(I+\kappa Z\pm sX)/2$, write $s=b\sqrt{1-\kappa^2}$ with $0<b<1$. At $N\ge2$ the unpooled binary risk is strictly smaller exactly for priors $\pi\in(0,1)$ satisfying
+
+$
+\left|\log\frac{1-\pi}{\pi}\right|<N\log\frac{1+b}{1-b}.
+$
+
+At $N=1$ the same criterion applies except at $\pi=1/2$, where both risks are $(1-s)/2$.
+
+To prove the criterion, use the real $X$ basis of each qubit. All entries of the two matrices are positive and their off-diagonals agree. For basis strings $x,y$ with signed sums $S_x,S_y$, the ratio of product entries is $v^{(S_x+S_y)/2}$ with $v=(1+s)/(1-s)$. The diagonal test reports plus at $S_x>h$, where $h=\log((1-\pi)/\pi)/\log v$. If $-N<h<N$ and $h\ne0$, the strings with sums $N,-N$ give a nonzero cross entry of the signed Helstrom operator. If $h=0$ and $N\ge2$, use sums $N,-N+2$ and assign ties to minus. The two-dimensional projection replacement used for the oscillator strictly improves each such test.
+
+Outside the open diagonal window a constant decision attains the pooled risk. The unpooled test strictly improves it exactly when the signed operator is indefinite. The determinant of $W_+-\lambda W_-$ vanishes at $(1-\kappa^2)(1-\lambda)^2=s^2(1+\lambda)^2$, giving extreme generalized eigenvalues $(1+b)/(1-b)$ and its reciprocal. Tensor products raise these extrema to their $N$-th powers, which determines the stated window including equality at the boundaries. For $N=1,\pi=1/2$, the unweighted difference is $sX$, and its sign is diagonal in the pooled test basis.
+
+## 追加锚（本行以下为增补区）

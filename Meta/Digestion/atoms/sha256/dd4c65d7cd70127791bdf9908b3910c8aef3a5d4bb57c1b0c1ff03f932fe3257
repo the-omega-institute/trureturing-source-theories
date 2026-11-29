@@ -1,0 +1,36 @@
+### 16.1 Supported sources and the local testing problem
+
+Use the factor order and flag trace $\Phi=\operatorname{Tr}_E$ of §15. Fix $0<\kappa<1$. For $j=\pm1$, $a\in[-1,1]$ and $0<b<\sqrt{1-\kappa^2}$, take the reference and actual joint source blocks
+
+$$
+S_j=\frac{I+j\kappa Z}{4},
+\qquad
+\rho_{a,j}=\frac{I+j\kappa Z+abX}{4}.
+$$
+
+Every source block and reference block is positive definite, since $\kappa^2+a^2b^2<1$. The central source is the reference. The retained states are $Q=I/2$ and $P_a=(I+abX)/2$. The ordinary Petz state $Y_a$ for this reference and partial trace and its actual pooled image $V_a$ are
+
+$$
+Y_{a,j}=\sqrt{S_j}(I+abX)\sqrt{S_j}
+       =\frac{I+j\kappa Z+asX}{4},
+\qquad
+V_a=\Phi(Y_a)=\frac{I+asX}{2},
+\qquad s=b\sqrt{1-\kappa^2}.
+\tag{16.1}
+$$
+
+Here $\sqrt{S_j}X\sqrt{S_j}=\sqrt{1-\kappa^2}\,X/4$. The ordinary Petz state recomputed after erasure is $P_a$. The two experiments in this section use $Y_a$ and $V_a$.
+
+Let $\mathcal C$ conjugate by $X$ on the negative flag, act by the identity on the positive flag and then trace out the flag. The state after the controlled conjugation is the product of a uniform flag and $W_a=(I+\kappa Z+asX)/2$. Adjoining a uniform flag and undoing the conjugation defines a channel $\mathcal J$ with $\mathcal J(W_a)=Y_a$, while $\mathcal C(Y_a)=W_a$. Both channels are independent of $a$ and tensorize.
+
+The binary hypotheses are $a=+1$ and $a=-1$, with prior $\pi$ on plus and $1-\pi$ on minus. The entropy loss $\Delta(b)=D(\rho_a\Vert\sigma)-D(P_a\Vert Q)$ of either endpoint source is given by (15.8). In the joint limit $N\to\infty$, $b=b_N\to0$, $N\Delta(b_N)\to\ell\in(0,\infty)$, set
+
+$$
+\xi=\sqrt{\frac{(1-\kappa^2)\ell}{c_\kappa}},
+\qquad
+c_\kappa=\frac12\left(\frac{\operatorname{atanh}\kappa}{\kappa}-1\right).
+\tag{16.2}
+$$
+
+Then $\sqrt N\,s_N\to\xi>0$ and $Ns_N^4\to0$. Write $R_N^Y(\pi)$ and $R_N^V(\pi)$ for the optimal binary errors on $Y_a^{\otimes N}$ and $V_a^{\otimes N}$, respectively, with the same $a$ on all copies.
+

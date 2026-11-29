@@ -1,0 +1,35 @@
+**Theorem 16.1 (Local Bayes risks).** In the joint limit of §16.1, the limits for $0<\pi<1$ are
+
+$$
+\begin{aligned}
+R_{\rm cl}(\pi)
+ &=\lim_{N\to\infty}R_N^V(\pi)
+ =\pi\Phi_{\rm G}(q_\pi-\xi)+(1-\pi)\Phi_{\rm G}(-q_\pi-\xi),
+ \qquad q_\pi=\frac{\log((1-\pi)/\pi)}{2\xi},\\
+R_{\rm q}(\pi)
+ &=\lim_{N\to\infty}R_N^Y(\pi)
+ =\frac{1-\|\pi\tau_+-(1-\pi)\tau_-\|_1}{2}
+ <R_{\rm cl}(\pi).
+\end{aligned}
+\tag{16.3}
+$$
+
+Both convergences are uniform on $[0,1]$, with limiting error zero at both endpoints. The gap has a positive minimum on every closed subinterval of $(0,1)$. At $\pi=1/2$ the classical limit is $\Phi_{\rm G}(-\xi)$, and the two limits at this prior are the respective limiting minimax risks.
+
+Proof. The states $V_a$ commute in the $X$ basis. Measuring all $X$ eigenvalues $\epsilon_i=\pm1$ gives the full statistical experiment, since the measured eigenstates can be prepared again. Under endpoint $a$, $T_N=N^{-1/2}\sum_i\epsilon_i$ converges in distribution to $\mathcal N(a\xi,1)$ by the bounded triangular-array central limit theorem, with means $\mathbb E_a\epsilon_i=as_N$ and variances $1-s_N^2$ at the endpoints. The log likelihood ratio of plus to minus is $\sqrt N\log[(1+s_N)/(1-s_N)]\,T_N$. Its coefficient tends to $2\xi$, so the Bayes threshold for $T_N$ tends to $q_\pi$. The limiting distributions give zero probability to the threshold. This yields the first line of (16.3).
+
+For the quantum limit, let $\theta_s=\arctan(s/\kappa)$ and $r_s=\sqrt{\kappa^2+s^2}$. For $a=\pm1$ the qubit $W_a$ and the rotation $\widetilde W_a=e^{-ia\theta_sY_{\rm P}/2}W_0e^{ia\theta_sY_{\rm P}/2}$ have the same eigenbasis. Their Bloch radii are $r_s$ and $\kappa$, respectively. Their relative entropy is the Bernoulli relative entropy at parameters $(1+r_s)/2$ and $(1+\kappa)/2$. At fixed $0<\kappa<1$, Taylor expansion in the first parameter bounds it by $O((r_s-\kappa)^2)=O(s^4)$. Relative-entropy additivity and Pinsker's inequality give $\|W_a^{\otimes N}-\widetilde W_a^{\otimes N}\|_1=o(1)$ simultaneously for both labels.
+
+In Guţă and Kahn's Eq. (1.1), take $\mu=(1+\kappa)/2$ and $\mathbf u=(0,-a\sqrt N\,\theta_{s_N}/2)$, so their $U(\mathbf u/\sqrt N)=\exp(i(u_xX+u_yY_{\rm P})/\sqrt N)$ gives $\widetilde W_a$. The parameters lie in a fixed bounded interval in each coordinate. In their Eq. (1.2), $\alpha_{\mathbf u}=-u_y+iu_x$ and the oscillator displacement is $\sqrt{2\mu-1}\,\alpha_{\mathbf u}\to a\xi/(2\sqrt\kappa)=ad/\sqrt2$. Its thermal parameter is $(1-\mu)/\mu=p$. Strong continuity of the displacement unitaries gives trace-norm continuity of their conjugation of $\tau_0$ by finite-rank approximation. The two channels $T_N^{\rm GK}$ and $S_N^{\rm GK}$ of Theorem 1.1 and Eqs. (1.3)–(1.4), together with the radial comparison, therefore satisfy
+
+$$
+\max_{a=\pm1}\|T_N^{\rm GK}(W_a^{\otimes N})-\tau_a\|_1\to0,
+\qquad
+\max_{a=\pm1}\|S_N^{\rm GK}(\tau_a)-W_a^{\otimes N}\|_1\to0.
+\tag{16.4}
+$$
+
+Guţă and Kahn's §7.3, Theorem 7.9, gives the two-state reduction for their fixed-Bloch-radius family and the pure-case minimax risk $(1-\sqrt{1-e^{-4|\mathbf u|^2}})/2$. The radial comparison applies the reduction to the actual full-rank recovered states in (16.1). [Guţă and Kahn, *Local asymptotic normality for qubit states*, Phys. Rev. A 73, 052108 (2006), arXiv:quant-ph/0512075v3](https://arxiv.org/html/quant-ph/0512075v3)
+
+Each channel in (16.4) transfers binary decisions with a change in error bounded by its maximum per-hypothesis trace distance. Together with the exact flag channels this proves convergence to the Helstrom expression in (16.3). Each finite or limiting optimal risk is $1$-Lipschitz in the prior, since every test has error affine in $\pi$ with slope in $[-1,1]$. Pointwise convergence on the compact prior interval, including the endpoints, thus yields uniform convergence. At the symmetric prior, conjugation by $Z^{\otimes N}$ interchanges the endpoints for $W$ and $V$, and position parity interchanges them for the oscillator. Averaging a Bayes-optimal test with its conjugate with outcomes interchanged gives equal conditional errors and preserves its Bayes risk. This gives the minimax claims.
+
