@@ -3404,3 +3404,83 @@ The literature input is Péter E. Frenkel's finite-dimensional positive-part int
 The identification of the actual conditional pencil measure and its dilation invariance, the sharp tail bounds and escape, the Helstrom proof of the support slope, and the sharp Bayes loss and encoder comparisons are ordinary derivations from the supplied research note *The ordinary Petz entropy-loss measure and the actual binary testing gap*, `helstrom-density-and-sharp-risk-loss.txt` (29 November 2026). The supported-pencil derivation follows §1 of *Fixed-degree obstruction and interior approximation for the physical Petz pencil*, `physical-pencil-tail.txt` (29 November 2026), and gives (21.3). The earlier support slope is (22.6). The kernel bridge connecting the physical conditional resolvent construction to the forward Helstrom density remains outstanding. Unrestricted ordinary Petz recovery, including the sharp assertion $C(2)=6$ in Open Problem 8.1, remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 25. Identical binary testing curves and different ordinary Petz residuals
+
+Let $T=\operatorname{Tr}_E$ be a finite-dimensional partial trace and let $\rho,\sigma$ be density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, so $D(\rho\Vert\sigma)<\infty$. Write $P=T\sigma$, $Q=T\rho$ and $B=P^{-1/2}QP^{-1/2}$, with the inverse on $\operatorname{supp}P$ and zero on its orthogonal complement. Define the ordinary Petz benchmark $Y$, residual $R$, entropy loss $\Delta$ and score $S$ by
+
+$$
+Y=\sigma^{1/2}(B\otimes I_E)\sigma^{1/2},\qquad
+R=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(Q\Vert P),\qquad
+S=\frac{R^2}{\Delta}\quad(\Delta>0).
+$$
+
+We use natural logarithms and the full trace norm. The complete joint and retained binary testing curves are $u\mapsto\|\rho-u\sigma\|_1$ and $u\mapsto\|Q-uP\|_1$ for $u\ge0$. By (24.1) their difference divided by $2u$ is the entropy-loss density for $u>0$. Thus the curves determine $\Delta$.
+
+### 25.1 A faithful six-atom example
+
+**Theorem 25.1 (Exact testing agreement and small-loss separation).** There are faithful diagonal pairs on $\mathbb C^2\otimes\mathbb C^3$ with common $\sigma,P,Q$ and fixed $T$ that have identical joint and retained binary testing curves and identical optimal binary testing risks on every finite number of copies, but ordinary Petz residuals $3/4$ and $2/3$. There is a faithful family with the same agreement at each $0<t\le1$, common positive loss $\Delta_t=(49/96)t^2+O(t^3)$ and residuals $3t/4$ and $2t/3$. Any estimate using the common data has worst expected absolute error at least $t/24$ across the two alternatives, including when the estimate is randomized. Dividing this error by $\sqrt{\Delta_t}$ gives a limit inferior of at least $\sqrt{6}/42$ as $t\downarrow0$.
+
+Proof. Take $\sigma=I_6/6$ and the diagonal entries of $6\rho_\pm$ from the arrays
+
+$$
+X_+=\begin{pmatrix}1/4&3/4&1/2\\1/2&1/2&7/2\end{pmatrix},
+\qquad
+X_-=\begin{pmatrix}1/2&1/2&1/2\\1/4&3/4&7/2\end{pmatrix},
+$$
+
+with rows indexed by the retained coordinate. The arrays have the same multiset and row means $1/2,3/2$. They give $P=I_2/2$ and $Q=\operatorname{diag}(1/4,3/4)$. Swapping the first two corresponding cells between the rows conjugates the source and fixes $\sigma$. Taking tensor powers of this unitary transports all binary tests with their two hypothesis probabilities. The retained pairs are identical.
+
+The entries of $6Y$ are the row means repeated within each row. The first and second row sums of absolute deviations are $1/2,4$ for $X_+$ and $0,4$ for $X_-$. Dividing by six gives $R_+=3/4$ and $R_-=2/3$.
+
+Under the uniform reference law on the cells, let $X$ be the cell ratio in either array and $M$ its conditional mean given the row. For $0<t\le1$ replace each ratio $x$ by $1+t(x-1)$. The entries stay positive and the permutation still relates the arrays. The row means become $1+t(M-1)$ and the deviations scale by $t$. For $f(z)=z\log z$ the common loss is
+
+$$
+\Delta_t=\mathbb E f(1+t(X-1))-\mathbb E f(1+t(M-1)).
+$$
+
+Strict Jensen's inequality in the second row gives $\Delta_t>0$. At $t=1$, evaluation gives $\Delta_1=(7/12)\log 7-(5/8)\log 3-(1/6)\log 2$. In the Taylor expansion $f(1+y)=y+y^2/2+O(y^3)$, the linear terms cancel since $\mathbb E X=\mathbb E M=1$. The second moments are $\mathbb E X^2=109/48$ and $\mathbb E M^2=5/4$, giving the quadratic coefficient $49/96$. The two scores tend to $54/49$ and $128/147$ as $t\downarrow0$, a difference of $34/147$.
+
+Any estimator from the common data has the same output law in the two alternatives. For every possible real output, the sum of its two absolute errors is at least $|3t/4-2t/3|=t/12$. Taking expectations and then the larger error gives $t/24$. The ratio of this bound to $\sqrt{\Delta_t}$ tends to $\sqrt{6}/42$.
+
+For these diagonal pairs the curves give the stop-loss transforms $\mathbb E(X-u)_+$ and $\mathbb E(M-u)_+$. Their right derivatives at $u$ are $-\Pr(X>u)$ and $-\Pr(M>u)$, which determine the two laws. The residual is $\mathbb E|X-M|$, which depends on the coupling even with both laws fixed. Here $\mathbb E[X\mid M]=M$, and the two arrays realize different martingale couplings under the same reference and partial trace. This is the classical forward-starting straddle cost of Hobson and Klimmek, *Robust price bounds for the forward starting straddle*, §2, (2.1). [Hobson–Klimmek, arXiv:1304.2141](https://arxiv.org/abs/1304.2141)
+
+### 25.2 Separation across an attainable strict score threshold
+
+**Theorem 25.2 (Conditional strict-threshold separation).** Fix $K>2$. If a finite-dimensional partial-trace pair has positive finite entropy loss and ordinary Petz score $S>K$, there exist two pairs with the witness's retained dimension and a common physical partial trace, joint reference and retained matrices $P,Q$, with scores strictly on opposite sides of $K$. The joint pairs are unitarily equivalent, so the complete testing curves and all finite-copy optimal binary risks agree for the two alternatives, both jointly and after the partial trace. A finite-dimensional CPTP witness with finite relative entropy and positive loss also suffices.
+
+Proof. For a partial-trace witness let $H_0=\operatorname{supp}P$. If $\Pi$ projects onto $H_0^\perp$, then $\operatorname{Tr}((\Pi\otimes I_E)\sigma)=0$. Positivity implies $\sigma^{1/2}(\Pi\otimes I_E)=0$. Thus $\sigma$ and, by support inclusion, $\rho$ are supported in $H_0\otimes H_E$. Work on $H_0$ and extend by zero to restore the original retained dimension.
+
+Replace the witness source by $\rho_s=(1-s)\rho+s\sigma$ for sufficiently small $s>0$. Both relative entropies are continuous on the fixed reference supports. Since the Petz map is linear and recovers $\sigma$ from $P$, the new residual is $(1-s)R$. The score therefore stays strictly above $K$ and the new marginal $Q_s\ge sP$ is positive definite on $H_0$. Use the perturbed pair from here on. If $B$ were scalar on $H_0$, normalization would give $B=I_{H_0}$ and $Q=P$. Then $Y=\sigma$ and quantum Pinsker gives $R^2\le2D(\rho\Vert\sigma)=2\Delta$, contradicting $S>K$.
+
+Take orthonormal eigenvectors of $B$ with distinct positive eigenvalues $a<b$ and rank-one projections $E_a,E_b$. Choose $0<d<\min(a,b-a)$ and $0<\kappa<\min(\lambda_{\min}(P),\lambda_{\min}(Q)/b)$, with eigenvalue minima on $H_0$. Then
+
+$$
+P_0=P-\kappa(E_a+E_b),\qquad
+Q_0=Q-\kappa(aE_a+bE_b)
+$$
+
+are positive definite on $H_0$. Construct two auxiliary pairs on $H_0\otimes(\mathbb C^3\oplus\mathbb C)$. The three-coordinate block has common reference $(\kappa/3)(E_a+E_b)\otimes I_3$. The source is diagonal on its support and the ratios to the reference have the arrays
+
+$$
+L_+=\begin{pmatrix}a-d&a+d&a\\a&a&3b-2a\end{pmatrix},
+\qquad
+L_-=\begin{pmatrix}a&a&a\\a-d&a+d&3b-2a\end{pmatrix}.
+$$
+
+The row means are $a,b$. Put reference $P_0$ and source $Q_0$ on the singleton flag. The partial traces of the resulting auxiliary states are exactly $P,Q$, which also gives trace one for each state. The source support is contained in the reference support. Swapping the first two corresponding cells between rows fixes the reference and conjugates the sources, with the identity on the filler flag and unused dimensions. The auxiliary pairs thus have a common finite entropy loss $\Delta_g$.
+
+On the three-coordinate block the benchmark repeats $a,b$ with weight $\kappa/3$ per cell. On the singleton flag the benchmark is $P_0^{1/2}BP_0^{1/2}$ for both alternatives. The two exchanged entries in the $b$ row stay below $b$ and have the same sum, so the sums of deviations in that row agree. The $a$ row contributes an excess of $2d$ in the $+$ array before weighting. The auxiliary residuals consequently satisfy $R_{g,+}-R_{g,-}=2\kappa d/3>0$.
+
+Take the direct sum of the perturbed witness pair with weight $1-w$ and the auxiliary pair with weight $w$, for $0<w<1$. These blocks use orthogonal environment flags in a single tensor product with the retained space. The partial trace still gives $P,Q$, and the benchmark acts blockwise with the same $B$. The residuals are $(1-w)R+wR_{g,\pm}$. Relative entropy is weighted additive for block sums with matching weights. Since each component has marginals $P,Q$, the common loss is $(1-w)\Delta+w\Delta_g$. For sufficiently small $w>0$ the mixed scores satisfy $S_+>S_->K$.
+
+Give each mixed pair weight $\lambda$ and put reference $P$ and source $Q$ on a new singleton environment flag of weight $1-\lambda$. This flag has zero entropy loss and benchmark $P^{1/2}BP^{1/2}=Q$. The residuals and the common loss each scale by $\lambda$, so the scores become $\lambda S_\pm$. Any $\lambda$ with $K/S_+<\lambda<K/S_-<1$ gives $\lambda S_-<K<\lambda S_+$. The common reference and retained matrices persist throughout the construction. The cell permutation extended by the identity on the other flags proves unitary equivalence and hence the asserted testing agreement.
+
+For a finite-dimensional CPTP witness $\mathcal N$, take a Stinespring isometry $V$ with $\mathcal N(X)=\operatorname{Tr}_E(VXV^\dagger)$. The output matrices are unchanged, and $\mathcal N^\dagger(B)=V^\dagger(B\otimes I_E)V$. The ordinary Petz benchmark for the dilated pair is $V[\sigma^{1/2}\mathcal N^\dagger(B)\sigma^{1/2}]V^\dagger$, since $(V\sigma V^\dagger)^{1/2}=V\sigma^{1/2}V^\dagger$. Isometric invariance of trace norm and relative entropy preserves the residual and loss. The partial-trace construction therefore applies to this supported witness.
+
+The common reference in Theorem 25.2 is constructed from the witness, and the environment may grow. For $K=6+\eta$ with $\eta>0$, an existing score above $K$ implies that the testing curves, retained matrices, constructed common reference and fixed partial trace cannot decide strict membership at $K$. The existence of a score above $6$ and the full-channel compressor dimension remain open here.
+
+Theorems 25.1 and 25.2 follow the research note *Identical Helstrom curves can give different ordinary Petz residuals*, `helstrom-profile-petz-residual-separation.txt` (29 November 2026).
+
+## 追加锚（本行以下为增补区）

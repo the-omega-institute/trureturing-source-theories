@@ -1,0 +1,26 @@
+**Theorem 25.1 (Exact testing agreement and small-loss separation).** There are faithful diagonal pairs on $\mathbb C^2\otimes\mathbb C^3$ with common $\sigma,P,Q$ and fixed $T$ that have identical joint and retained binary testing curves and identical optimal binary testing risks on every finite number of copies, but ordinary Petz residuals $3/4$ and $2/3$. There is a faithful family with the same agreement at each $0<t\le1$, common positive loss $\Delta_t=(49/96)t^2+O(t^3)$ and residuals $3t/4$ and $2t/3$. Any estimate using the common data has worst expected absolute error at least $t/24$ across the two alternatives, including when the estimate is randomized. Dividing this error by $\sqrt{\Delta_t}$ gives a limit inferior of at least $\sqrt{6}/42$ as $t\downarrow0$.
+
+Proof. Take $\sigma=I_6/6$ and the diagonal entries of $6\rho_\pm$ from the arrays
+
+$$
+X_+=\begin{pmatrix}1/4&3/4&1/2\\1/2&1/2&7/2\end{pmatrix},
+\qquad
+X_-=\begin{pmatrix}1/2&1/2&1/2\\1/4&3/4&7/2\end{pmatrix},
+$$
+
+with rows indexed by the retained coordinate. The arrays have the same multiset and row means $1/2,3/2$. They give $P=I_2/2$ and $Q=\operatorname{diag}(1/4,3/4)$. Swapping the first two corresponding cells between the rows conjugates the source and fixes $\sigma$. Taking tensor powers of this unitary transports all binary tests with their two hypothesis probabilities. The retained pairs are identical.
+
+The entries of $6Y$ are the row means repeated within each row. The first and second row sums of absolute deviations are $1/2,4$ for $X_+$ and $0,4$ for $X_-$. Dividing by six gives $R_+=3/4$ and $R_-=2/3$.
+
+Under the uniform reference law on the cells, let $X$ be the cell ratio in either array and $M$ its conditional mean given the row. For $0<t\le1$ replace each ratio $x$ by $1+t(x-1)$. The entries stay positive and the permutation still relates the arrays. The row means become $1+t(M-1)$ and the deviations scale by $t$. For $f(z)=z\log z$ the common loss is
+
+$$
+\Delta_t=\mathbb E f(1+t(X-1))-\mathbb E f(1+t(M-1)).
+$$
+
+Strict Jensen's inequality in the second row gives $\Delta_t>0$. At $t=1$, evaluation gives $\Delta_1=(7/12)\log 7-(5/8)\log 3-(1/6)\log 2$. In the Taylor expansion $f(1+y)=y+y^2/2+O(y^3)$, the linear terms cancel since $\mathbb E X=\mathbb E M=1$. The second moments are $\mathbb E X^2=109/48$ and $\mathbb E M^2=5/4$, giving the quadratic coefficient $49/96$. The two scores tend to $54/49$ and $128/147$ as $t\downarrow0$, a difference of $34/147$.
+
+Any estimator from the common data has the same output law in the two alternatives. For every possible real output, the sum of its two absolute errors is at least $|3t/4-2t/3|=t/12$. Taking expectations and then the larger error gives $t/24$. The ratio of this bound to $\sqrt{\Delta_t}$ tends to $\sqrt{6}/42$.
+
+For these diagonal pairs the curves give the stop-loss transforms $\mathbb E(X-u)_+$ and $\mathbb E(M-u)_+$. Their right derivatives at $u$ are $-\Pr(X>u)$ and $-\Pr(M>u)$, which determine the two laws. The residual is $\mathbb E|X-M|$, which depends on the coupling even with both laws fixed. Here $\mathbb E[X\mid M]=M$, and the two arrays realize different martingale couplings under the same reference and partial trace. This is the classical forward-starting straddle cost of Hobson and Klimmek, *Robust price bounds for the forward starting straddle*, §2, (2.1). [Hobson–Klimmek, arXiv:1304.2141](https://arxiv.org/abs/1304.2141)
+

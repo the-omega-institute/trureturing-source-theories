@@ -1,0 +1,13 @@
+## 25. Identical binary testing curves and different ordinary Petz residuals
+
+Let $T=\operatorname{Tr}_E$ be a finite-dimensional partial trace and let $\rho,\sigma$ be density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, so $D(\rho\Vert\sigma)<\infty$. Write $P=T\sigma$, $Q=T\rho$ and $B=P^{-1/2}QP^{-1/2}$, with the inverse on $\operatorname{supp}P$ and zero on its orthogonal complement. Define the ordinary Petz benchmark $Y$, residual $R$, entropy loss $\Delta$ and score $S$ by
+
+$$
+Y=\sigma^{1/2}(B\otimes I_E)\sigma^{1/2},\qquad
+R=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(Q\Vert P),\qquad
+S=\frac{R^2}{\Delta}\quad(\Delta>0).
+$$
+
+We use natural logarithms and the full trace norm. The complete joint and retained binary testing curves are $u\mapsto\|\rho-u\sigma\|_1$ and $u\mapsto\|Q-uP\|_1$ for $u\ge0$. By (24.1) their difference divided by $2u$ is the entropy-loss density for $u>0$. Thus the curves determine $\Delta$.
+
