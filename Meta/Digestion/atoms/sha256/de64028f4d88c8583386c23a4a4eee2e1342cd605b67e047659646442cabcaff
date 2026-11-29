@@ -1,0 +1,93 @@
+**Theorem 22.1 (Shifted defect and lower-endpoint tail).** For every $a>0$ put $t=(1+a)^{-1}$ and $h_2(t)=-t\log t-(1-t)\log(1-t)$. Then $\rho_t\ge a\sigma/(1+a)$ and the defect satisfies
+
+$$
+\begin{aligned}
+\frac{\Delta(t)}{t}&=\int\frac{d\nu(u)}{u+a},\\
+g(a):=\Delta-\frac{\Delta(t)}{t}
+ &=\int\frac{a}{u+a}\,d\lambda(u)
+ \ \le\ \frac{h_2(t)}{t}=(1+a)\log(1+a)-a\log a .
+\end{aligned}
+\tag{22.1}
+$$
+
+The error $g(a)$ is nonnegative, and its upper bound is the supremum over supported pairs at each fixed shift $a$. For every $\delta>0$,
+
+$$
+\lambda((0,\delta])\le
+\inf_{a>0}(1+\delta/a)^2\log(1+a)
+\le 4\log(1+\delta)\le4\delta .
+\tag{22.2}
+$$
+
+The order in $\delta$ is attained by diagonal pairs with two environmental levels and equal retained marginals.
+
+Proof. Multiplying (21.3) by $t$ and using $1-t+tu=t(u+a)$ gives the first equality in (22.1). Subtracting it from the inverse moment gives the second. For the upper bound prepare
+
+$$
+\omega_{LEB}=(1-t)|0\rangle\langle0|\otimes\sigma+
+t|1\rangle\langle1|\otimes\rho .
+$$
+
+For either system $X=EB$ or $B$, write $S_X,T_X$ for its two conditional densities and $A_X=(1-t)S_X+tT_X$. Expanding the logarithms gives
+
+$$
+t D(T_X\Vert S_X)-D(A_X\Vert S_X)
+=(1-t)D(S_X\Vert A_X)+tD(T_X\Vert A_X)=I(L:X)_\omega .
+$$
+
+The last equality follows from the entropy of a block-diagonal classical–quantum state. In general $A\ge pX$ for densities implies $D(X\Vert A)\le-\log p$ for $0<p\le1$. Indeed $\log(A+\epsilon I)\ge\log(X+\epsilon I)+(\log p) I$ by operator monotonicity, and tracing with $X$ and sending $\epsilon\downarrow0$ gives the inequality on the support. Applying it to each weighted branch yields $I(L:EB)\le h_2(t)$. Subtracting the two ensemble identities gives
+
+$$
+t\Delta-\Delta(t)=I(L:E\mid B)_\omega
+=I(L:EB)_\omega-I(L:B)_\omega\in[0,h_2(t)] .
+\tag{22.3}
+$$
+
+The lower bound follows from data processing under the partial trace and the upper bound from $I(L:B)\ge0$. This proves (22.1), and the integral there increases to $\Delta$ as $a\downarrow0$.
+
+Define the two branch defects
+
+$$
+d_\rho(a)=D(\rho\Vert\rho_t)-D(Q\Vert Q_t),\qquad
+d_\sigma(a)=D(\sigma\Vert\rho_t)-D(P\Vert Q_t).
+$$
+
+Equation (22.3) gives $g=d_\rho+a d_\sigma$. For $a>0$ the mixture denominators are positive definite on $S=\operatorname{supp}\sigma$ and $\operatorname{supp}P$, respectively. On these fixed supports the Fréchet derivative is
+
+$$
+D\log_A[K]=\int_0^\infty(A+sI)^{-1}K(A+sI)^{-1}\,ds,\qquad
+\operatorname{Tr}(A D\log_A[K])=\operatorname{Tr}K .
+$$
+
+The formula $\log A=\int_0^\infty[(1+s)^{-1}I-(A+sI)^{-1}]\,ds$ follows from the scalar integral by spectral calculus. Differentiating it is valid by the bound $\|K\|/(m+s)^2$ on any neighborhood with eigenvalue floor $m>0$. The trace identity uses cyclicity and $\int_0^\infty A(A+sI)^{-2}\,ds=I$. Primes denote $a$-derivatives. In $d_\rho'+a d_\sigma'$ the two numerators combine to $\rho+a\sigma=(1+a)\rho_t$ and $Q+aP=(1+a)Q_t$. Thus
+
+$$
+d_\rho'+a d_\sigma'=(1+a)(-\operatorname{Tr}\rho_t'+\operatorname{Tr}Q_t')=0 .
+$$
+
+Differentiation in (22.1) is justified locally near $a_0>0$ by the bound $4/a_0^2$ on $(u+a)^{-2}$ in the finite measure $\nu$. Consequently
+
+$$
+\begin{aligned}
+d_\sigma(a)&=g'(a)=\int\frac{d\nu(u)}{(u+a)^2}\le\log((1+a)/a),\\
+d_\rho(a)&=g(a)-a g'(a)=\int\frac{a^2}{(u+a)^2}\,d\lambda(u)\le\log(1+a).
+\end{aligned}
+\tag{22.4}
+$$
+
+Both defects are nonnegative by data processing. For the upper bounds, drop the retained relative entropy in each defect and apply the domination inequality to $\rho_t\ge a\sigma/(1+a)$ and $\rho_t\ge\rho/(1+a)$, respectively. On $0<u\le\delta$ the kernel in the second identity is at least $(1+\delta/a)^{-2}$. Taking $a=\delta$ after bounding the mass gives (22.2).
+
+For diagonal pairs, denote the entries by $p_b s_i^b$ and $q_b r_i^b$ in the basis $\lvert i\rangle_E\otimes\lvert b\rangle_B$, with positive $p_b,q_b,s_i^b$ and $r_i^b\ge0$. The diagonal subspace reduces the pencil and contains $z_v$. On an entry with $s=s_i^b$ and $r=r_i^b$, the eigenvalues of $A_v$ and $A_v+C_v$ are $p_b(1+vs)$ and $q_b(1+vr)$. The corresponding component of $H-C_v A_v^{-1}\sigma$ is $q_b(r-s)/(1+vs)$. Therefore that entry contributes to $\nu$ the image measure
+
+$$
+\frac{q_b^2}{p_b}s_i^b d_i^2(1-w)\,dw
+\quad\text{at}\quad
+u=\frac{q_b}{p_b}(1+d_i w),\qquad
+d_i=\frac{r_i^b}{s_i^b}-1,\quad w=\frac{v s_i^b}{1+v s_i^b},\quad 0<w<1 .
+\tag{22.5}
+$$
+
+Indeed $|z_v(i,b)|^2=q_b^2(r-s)^2/[p_b(1+vs)^3]$ and $dv=dw/[s(1-w)^2]$.
+
+Take equal retained marginals and independent environmental laws $s=(1-e,e)$ and $r=(0,1)$ with $0<e<1$. In (22.5) the first level gives $d\nu(u)=(1-e)u\,du$ on $(0,1)$ after summing $b$. The second level lies above $1$. Hence the whole inverse-moment tail is $(1-e)\delta$ for $0<\delta\le1$. In this example $I(L:B)=0$ and the joint information in (22.3) reduces to the environmental Holevo information, which is $h_2(t+(1-t)e)-(1-t)h_2(e)$. Sending $e\downarrow0$ gives $h_2(t)$ and proves sharpness at every fixed $a$.
+
