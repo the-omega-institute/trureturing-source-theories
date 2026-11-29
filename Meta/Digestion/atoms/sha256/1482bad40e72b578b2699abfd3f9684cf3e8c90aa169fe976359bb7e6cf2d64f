@@ -1,0 +1,44 @@
+**Proposition 22.3 (Block reuse at bounded defect).** For $M\ge1$, regroup $(E\otimes B)^{\otimes M}$ as $E^{\otimes M}\otimes B^{\otimes M}$ and put $N_M=N^{\otimes M}$, $\rho_M=\rho^{\otimes M}$, $\sigma_M=\sigma^{\otimes M}$ and $\rho_{M,t}=(1-t)\sigma_M+t\rho_M$. Define $\Delta_M(t)$ as the entropy defect of $\rho_{M,t}$ relative to $\sigma_M$ under $N_M$. Theorem 22.1 and both branch identities (22.4) apply to the physical block pencil of $(\sigma_M,\rho_M)$, with the same absolute bounds for every $M$. The support slope for each fixed block is
+
+$$
+c_M=\big(\operatorname{Tr}(P\Pi_Q)\big)^M-\big(\operatorname{Tr}(\sigma\Pi_\rho)\big)^M .
+\tag{22.8}
+$$
+
+If $M\Delta\le C$, then $0\le M\Delta-\Delta_M(t)\le(1-t)C+h_2(t)$. These statements also apply to a finite channel and its product through a Stinespring isometry. For the ordinary Petz map $R_M$ of the product channel at $\sigma_M$, set $r_M=\|\rho_M-R_M(N_M\rho_M)\|_1$ in the partial-trace setting, or use the corresponding product-channel output in place of $N_M\rho_M$. The minimum equal-prior error for testing $\rho_{M,t}$ against its ordinary Petz reconstruction is exactly $1/2-t r_M/4$.
+
+Proof. Relative entropy is additive on products since on their supports the logarithm of a tensor product is the sum of the logarithms acting on each factor. Thus $\Delta_M(1)=M\Delta$. One Bernoulli label $L$ prepares either $\sigma_M$ or $\rho_M$ for the entire block. The ensemble identity gives
+
+$$
+tM\Delta-\Delta_M(t)=I(L:E^{\otimes M}\mid B^{\otimes M})\in[0,h_2(t)].
+\tag{22.9}
+$$
+
+Applying (22.1) and (22.4) to this block gives the shifted integral $\Delta_M(t)/t$, the two branch integrals, and the bound $4\log(1+\delta)$ for its inverse-moment tail. In particular $M\Delta-\Delta_M(t)/t\le h_2(t)/t$ uniformly over blocks. Equation (22.9) gives the claimed bound at bounded $M\Delta$. For pairs varying with $M$, if $M\Delta\to d<\infty$ and $t_M\to1$ from below, both $\Delta_M(t_M)$ and $\Delta_M(t_M)/t_M$ tend to $d$. At fixed $t$, (22.9) and nonnegativity of the defect place every limit point of $\Delta_M(t)$ in $[\max(0,td-h_2(t)),td]$. The support projections and their reference traces tensorize, giving (22.8) and its interpretation as the increase in reference rejection at zero source rejection. For the equal-marginal example in §22.1, the block environment has reference mass $1-e^M$ on configurations of zero source likelihood. Each contributes its reference mass times $\delta$ by (22.5), so the block tail is $(1-e^M)\delta=(1-\exp(-M\Delta))\delta$ for $0<\delta\le1$, where $\Delta=-\log e$.
+
+For a finite channel $\Phi$, use an isometry $V$ into $E\otimes B$ with $\Phi(X)=\operatorname{Tr}_E(VXV^\dagger)$, and use $V^{\otimes M}$ for its product. Relative entropy and the joint testing trace norms are preserved by the isometry. On the retained support the ordinary Petz map is
+
+$$
+R_{\sigma,\Phi}(Y)=\sqrt{\sigma}\,\Phi^\dagger(P^{-1/2}YP^{-1/2})\,\sqrt{\sigma},
+\qquad P=\Phi(\sigma).
+$$
+
+The relation $\Phi^\dagger(Z)=V^\dagger(I_E\otimes Z)V$ shows that the partial-trace recovery after dilation is the isometric image of this recovery. The adjoint, the square roots and the support inverses tensorize, giving $R_M=R_{\sigma,\Phi}^{\otimes M}$. The partial-trace formula has the same property. These maps preserve trace on the retained support and recover the reference, as follows by the adjoint trace pairing and $R_\sigma(P)=\sigma$ on the dilation.
+
+For the source-versus-reference label test with priors $t$ and $1-t$, let $T_X,S_X$ be the two endpoint block states on $X=B^{\otimes M}$ or $E^{\otimes M}\otimes B^{\otimes M}$. Its optimal error is
+
+$$
+p_e(X)=\frac{1-\|tT_X-(1-t)S_X\|_1}{2}.
+$$
+
+Indeed, the success probability of a source-acceptance effect $F$ is $(1-t)+\operatorname{Tr}[F(tT_X-(1-t)S_X)]$. The maximum selects the positive spectral part, whose trace is half the sum of the trace norm and the trace of the signed difference. Every retained test pulls back to the joint space, so $p_e(E^{\otimes M}\otimes B^{\otimes M})\le p_e(B^{\otimes M})\le\min(t,1-t)$, with the upper bound from a constant decision. Moreover $I(L:E^{\otimes M}\mid B^{\otimes M})\le H(L\mid B^{\otimes M})\le h_2(p_e(B^{\otimes M}))$. The first inequality follows from $I(L:E^{\otimes M}B^{\otimes M})\le h_2(t)$. For the second, measuring the optimal retained effect and using data processing bounds the conditional entropy by the entropy of $L$ given its estimate. Given the estimate, the binary error indicator determines $L$, so its unconditional entropy bounds that last conditional entropy.
+
+In the equal-prior recovery test the hypotheses are the mixture and the recovery of its own output. In the partial-trace notation, linearity and $R_M(N_M\sigma_M)=\sigma_M$ give
+
+$$
+\rho_{M,t}-R_M(N_M\rho_{M,t})=t[\rho_M-R_M(N_M\rho_M)] .
+\tag{22.10}
+$$
+
+Applying the same effect optimization at equal priors to these two densities gives $1/2-t r_M/4$. The squared residual is $t^2r_M^2$. If $M\Delta>0$ then the shifted integral is positive and $\Delta_M(t)\le tM\Delta$ by (22.9), so the squared score is at least $t\,r_M^2/(M\Delta)$. In particular a squared score above $6+\eta$ persists above $6+\eta/2$ at $t=(6+\eta/2)/(6+\eta)$, with the mixture bounded below by $(1-t)\sigma_M$. This includes the one-copy pair.
+

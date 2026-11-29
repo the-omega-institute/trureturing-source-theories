@@ -1,0 +1,4 @@
+## 22. Shifted resolvents and lower-endpoint support tests
+
+Use the $E\otimes B$ order, the natural logarithms of Definition 2.1, and the supported pair $(\sigma,\rho)$ of §21. Write $P=N\sigma$, $Q=N\rho$ and $\rho_t=(1-t)\sigma+t\rho$, with $Q_t=N\rho_t$ and $\Delta(t)=D(\rho_t\Vert\sigma)-D(Q_t\Vert P)$. Let $\nu$ be the unnormalized spectral measure of $(U_v,z_v)$ integrated over $v$ as in Theorem 21.1, so $\nu=J\mu$ when $J>0$. The construction and (21.3) apply before normalization, including at $\Delta=0$. Taking $t\uparrow1$ in (21.3), by monotone convergence on $[0,1]$ and bounded convergence on $(1,\infty)$, gives $\nu(\{0\})=0$ and $\Delta=\int u^{-1}\,d\nu(u)$. Here $\Delta=\Delta(1)$ is finite by the support assumption and $\Delta(t)\to\Delta$ by continuity of the trace entropy on the fixed supports. Write $\lambda(du)=u^{-1}\nu(du)$ on $u>0$ and set $\lambda(\{0\})=0$.
+

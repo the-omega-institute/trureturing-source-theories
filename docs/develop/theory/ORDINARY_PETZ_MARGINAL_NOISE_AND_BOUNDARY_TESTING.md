@@ -2589,3 +2589,210 @@ The prior physical tangent estimates are those of Note 2.2. In the faithful reta
 Theorem 21.1 and Propositions 21.2–21.3 are ordinary mathematical proofs from the research note “Finite entropy-defect certificates for ordinary Petz recovery from resolvent moments” and await Lean formalization. The global sharp assertion $C(2)=6$ in Open Problem 8.1 remains open. Its upper bound requires $\mathcal E\le6J\sup_d L_d$ for every supported retained-qubit pair with positive defect, including degenerating joint and marginal spectra. A strict violation would have $\mathcal E>6J\sup_d L_d$, with a positive margin at the limit.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Shifted resolvents and lower-endpoint support tests
+
+Use the $E\otimes B$ order, the natural logarithms of Definition 2.1, and the supported pair $(\sigma,\rho)$ of §21. Write $P=N\sigma$, $Q=N\rho$ and $\rho_t=(1-t)\sigma+t\rho$, with $Q_t=N\rho_t$ and $\Delta(t)=D(\rho_t\Vert\sigma)-D(Q_t\Vert P)$. Let $\nu$ be the unnormalized spectral measure of $(U_v,z_v)$ integrated over $v$ as in Theorem 21.1, so $\nu=J\mu$ when $J>0$. The construction and (21.3) apply before normalization, including at $\Delta=0$. Taking $t\uparrow1$ in (21.3), by monotone convergence on $[0,1]$ and bounded convergence on $(1,\infty)$, gives $\nu(\{0\})=0$ and $\Delta=\int u^{-1}\,d\nu(u)$. Here $\Delta=\Delta(1)$ is finite by the support assumption and $\Delta(t)\to\Delta$ by continuity of the trace entropy on the fixed supports. Write $\lambda(du)=u^{-1}\nu(du)$ on $u>0$ and set $\lambda(\{0\})=0$.
+
+### 22.1 Exact shift and uniform absolute bounds
+
+**Theorem 22.1 (Shifted defect and lower-endpoint tail).** For every $a>0$ put $t=(1+a)^{-1}$ and $h_2(t)=-t\log t-(1-t)\log(1-t)$. Then $\rho_t\ge a\sigma/(1+a)$ and the defect satisfies
+
+$$
+\begin{aligned}
+\frac{\Delta(t)}{t}&=\int\frac{d\nu(u)}{u+a},\\
+g(a):=\Delta-\frac{\Delta(t)}{t}
+ &=\int\frac{a}{u+a}\,d\lambda(u)
+ \ \le\ \frac{h_2(t)}{t}=(1+a)\log(1+a)-a\log a .
+\end{aligned}
+\tag{22.1}
+$$
+
+The error $g(a)$ is nonnegative, and its upper bound is the supremum over supported pairs at each fixed shift $a$. For every $\delta>0$,
+
+$$
+\lambda((0,\delta])\le
+\inf_{a>0}(1+\delta/a)^2\log(1+a)
+\le 4\log(1+\delta)\le4\delta .
+\tag{22.2}
+$$
+
+The order in $\delta$ is attained by diagonal pairs with two environmental levels and equal retained marginals.
+
+Proof. Multiplying (21.3) by $t$ and using $1-t+tu=t(u+a)$ gives the first equality in (22.1). Subtracting it from the inverse moment gives the second. For the upper bound prepare
+
+$$
+\omega_{LEB}=(1-t)|0\rangle\langle0|\otimes\sigma+
+t|1\rangle\langle1|\otimes\rho .
+$$
+
+For either system $X=EB$ or $B$, write $S_X,T_X$ for its two conditional densities and $A_X=(1-t)S_X+tT_X$. Expanding the logarithms gives
+
+$$
+t D(T_X\Vert S_X)-D(A_X\Vert S_X)
+=(1-t)D(S_X\Vert A_X)+tD(T_X\Vert A_X)=I(L:X)_\omega .
+$$
+
+The last equality follows from the entropy of a block-diagonal classical–quantum state. In general $A\ge pX$ for densities implies $D(X\Vert A)\le-\log p$ for $0<p\le1$. Indeed $\log(A+\epsilon I)\ge\log(X+\epsilon I)+(\log p) I$ by operator monotonicity, and tracing with $X$ and sending $\epsilon\downarrow0$ gives the inequality on the support. Applying it to each weighted branch yields $I(L:EB)\le h_2(t)$. Subtracting the two ensemble identities gives
+
+$$
+t\Delta-\Delta(t)=I(L:E\mid B)_\omega
+=I(L:EB)_\omega-I(L:B)_\omega\in[0,h_2(t)] .
+\tag{22.3}
+$$
+
+The lower bound follows from data processing under the partial trace and the upper bound from $I(L:B)\ge0$. This proves (22.1), and the integral there increases to $\Delta$ as $a\downarrow0$.
+
+Define the two branch defects
+
+$$
+d_\rho(a)=D(\rho\Vert\rho_t)-D(Q\Vert Q_t),\qquad
+d_\sigma(a)=D(\sigma\Vert\rho_t)-D(P\Vert Q_t).
+$$
+
+Equation (22.3) gives $g=d_\rho+a d_\sigma$. For $a>0$ the mixture denominators are positive definite on $S=\operatorname{supp}\sigma$ and $\operatorname{supp}P$, respectively. On these fixed supports the Fréchet derivative is
+
+$$
+D\log_A[K]=\int_0^\infty(A+sI)^{-1}K(A+sI)^{-1}\,ds,\qquad
+\operatorname{Tr}(A D\log_A[K])=\operatorname{Tr}K .
+$$
+
+The formula $\log A=\int_0^\infty[(1+s)^{-1}I-(A+sI)^{-1}]\,ds$ follows from the scalar integral by spectral calculus. Differentiating it is valid by the bound $\|K\|/(m+s)^2$ on any neighborhood with eigenvalue floor $m>0$. The trace identity uses cyclicity and $\int_0^\infty A(A+sI)^{-2}\,ds=I$. Primes denote $a$-derivatives. In $d_\rho'+a d_\sigma'$ the two numerators combine to $\rho+a\sigma=(1+a)\rho_t$ and $Q+aP=(1+a)Q_t$. Thus
+
+$$
+d_\rho'+a d_\sigma'=(1+a)(-\operatorname{Tr}\rho_t'+\operatorname{Tr}Q_t')=0 .
+$$
+
+Differentiation in (22.1) is justified locally near $a_0>0$ by the bound $4/a_0^2$ on $(u+a)^{-2}$ in the finite measure $\nu$. Consequently
+
+$$
+\begin{aligned}
+d_\sigma(a)&=g'(a)=\int\frac{d\nu(u)}{(u+a)^2}\le\log((1+a)/a),\\
+d_\rho(a)&=g(a)-a g'(a)=\int\frac{a^2}{(u+a)^2}\,d\lambda(u)\le\log(1+a).
+\end{aligned}
+\tag{22.4}
+$$
+
+Both defects are nonnegative by data processing. For the upper bounds, drop the retained relative entropy in each defect and apply the domination inequality to $\rho_t\ge a\sigma/(1+a)$ and $\rho_t\ge\rho/(1+a)$, respectively. On $0<u\le\delta$ the kernel in the second identity is at least $(1+\delta/a)^{-2}$. Taking $a=\delta$ after bounding the mass gives (22.2).
+
+For diagonal pairs, denote the entries by $p_b s_i^b$ and $q_b r_i^b$ in the basis $\lvert i\rangle_E\otimes\lvert b\rangle_B$, with positive $p_b,q_b,s_i^b$ and $r_i^b\ge0$. The diagonal subspace reduces the pencil and contains $z_v$. On an entry with $s=s_i^b$ and $r=r_i^b$, the eigenvalues of $A_v$ and $A_v+C_v$ are $p_b(1+vs)$ and $q_b(1+vr)$. The corresponding component of $H-C_v A_v^{-1}\sigma$ is $q_b(r-s)/(1+vs)$. Therefore that entry contributes to $\nu$ the image measure
+
+$$
+\frac{q_b^2}{p_b}s_i^b d_i^2(1-w)\,dw
+\quad\text{at}\quad
+u=\frac{q_b}{p_b}(1+d_i w),\qquad
+d_i=\frac{r_i^b}{s_i^b}-1,\quad w=\frac{v s_i^b}{1+v s_i^b},\quad 0<w<1 .
+\tag{22.5}
+$$
+
+Indeed $|z_v(i,b)|^2=q_b^2(r-s)^2/[p_b(1+vs)^3]$ and $dv=dw/[s(1-w)^2]$.
+
+Take equal retained marginals and independent environmental laws $s=(1-e,e)$ and $r=(0,1)$ with $0<e<1$. In (22.5) the first level gives $d\nu(u)=(1-e)u\,du$ on $(0,1)$ after summing $b$. The second level lies above $1$. Hence the whole inverse-moment tail is $(1-e)\delta$ for $0<\delta\le1$. In this example $I(L:B)=0$ and the joint information in (22.3) reduces to the environmental Holevo information, which is $h_2(t+(1-t)e)-(1-t)h_2(e)$. Sending $e\downarrow0$ gives $h_2(t)$ and proves sharpness at every fixed $a$.
+
+### 22.2 Exact slope and support tests
+
+**Theorem 22.2 (Support gap as the lower-endpoint slope).** Let $\Pi_X$ be the support projection of $X$. For each fixed supported pair, set $c=\operatorname{Tr}(P\Pi_Q)-\operatorname{Tr}(\sigma\Pi_\rho)$. Then
+
+$$
+\lim_{a\downarrow0}\frac{d_\rho(a)}{a}
+=\lim_{\delta\downarrow0}\frac{\lambda((0,\delta])}{\delta}=c .
+\tag{22.6}
+$$
+
+The coefficient $c$ is the difference in reference acceptance probabilities between the retained and joint source-support tests. Both tests accept the source with certainty.
+
+Proof. For densities $X,Y$ with $\operatorname{supp}X\subseteq\operatorname{supp}Y$, work on $\operatorname{supp}Y$. Put $K_s=X+sI$ and $W_s=K_s^{-1/2}Y K_s^{-1/2}$ for $s>0$. The resolvent difference quotient
+
+$$
+\frac{K_s^{-1}-(K_s+aY)^{-1}}{a}
+=K_s^{-1/2}W_s(I+aW_s)^{-1}K_s^{-1/2}
+$$
+
+is positive and bounded above by $K_s^{-1}Y K_s^{-1}$, to which it converges. The logarithm resolvent formula integrated against $X$ gives the difference quotient of $\operatorname{Tr}(X\log(X+aY))$ at zero. At $a=0$ the trace pairing uses the positive eigenvalues of $X$. In an eigenbasis of $X$ the dominating integral is
+
+$$
+\int_0^\infty\operatorname{Tr}(X K_s^{-1}Y K_s^{-1})\,ds
+=\sum_{x_j>0}\langle j|Y|j\rangle\int_0^\infty\frac{x_j}{(x_j+s)^2}\,ds
+=\operatorname{Tr}(\Pi_XY).
+$$
+
+By dominated convergence and $\log(1+a)/a\to1$, the limit of $D(X\Vert(X+aY)/(1+a))/a$ is $1-\operatorname{Tr}(\Pi_XY)$. Subtracting the limits for $(\rho,\sigma)$ and $(Q,P)$ proves the first equality. Positivity and the vanishing trace of $\rho$ against $I_E\otimes(I-\Pi_Q)$ imply $\Pi_\rho\le I_E\otimes\Pi_Q$. Thus $c=\operatorname{Tr}[\sigma(I_E\otimes\Pi_Q-\Pi_\rho)]\ge0$. Each support test minimizes reference acceptance among effects that accept its source with certainty. In fact if $0\le F\le I$ and $\operatorname{Tr}(FX)=1$, then $(I-F)\sqrt X=0$, so $F\ge\Pi_X$.
+
+For the second limit define $\lambda_a(A)=\lambda(aA)/a$ on $[0,\infty)$ and let $\gamma_a$ be the pushforward of $(1+x)^{-2}\lambda_a(dx)$ under $y=(1+x)^{-1}$ to $[0,1]$. Its mass is $d_\rho(a)/a\le1$ by (22.4). For every $b>0$ the same identity gives
+
+$$
+\int_{[0,1]}\frac{d\gamma_a(y)}{(1+(b-1)y)^2}
+=\int_{[0,\infty)}\frac{d\lambda_a(x)}{(x+b)^2}
+=\frac{d_\rho(ab)}{a b^2}\longrightarrow\frac{c}{b}.
+\tag{22.7}
+$$
+
+Along any sequence $a\downarrow0$, diagonal subsequence extraction gives convergence of every moment of $\gamma_a$. The mass bound and uniform polynomial approximation extend this convergence to every continuous function on $[0,1]$. The limiting positive functional is integration against a finite measure $\gamma$ by the Riesz representation theorem. The left side of (22.7) therefore converges along this subsequence to the integral against $\gamma$ for every $b>0$. Differentiate its identity with $c/b$ at $b=1$. At each order the kernel derivatives are uniformly bounded on $[0,1]$ for $b$ near $1$. The $n$th derivative gives $(-1)^n(n+1)!\int y^n\,d\gamma(y)=(-1)^n n!c$. Hence the moments of $\gamma$ coincide with those of $c\,dy$ on $[0,1]$. Polynomial approximation identifies the measures.
+
+The rescaled mass is $\lambda((0,a])/a=\int_{[1/2,1]} y^{-2}\,d\gamma_a(y)$ since $\lambda_a(\{0\})=0$. Along every extracted subsequence this integral tends to $c\int_{1/2}^1 y^{-2}\,dy=c$, by continuous upper and lower cutoffs at $1/2$, where the limit measure has no atom. Any sequence of masses staying away from $c$ would itself have such a subsequence. This proves (22.6), including $c=0$.
+
+### 22.3 Physical product channel with one binary label
+
+**Proposition 22.3 (Block reuse at bounded defect).** For $M\ge1$, regroup $(E\otimes B)^{\otimes M}$ as $E^{\otimes M}\otimes B^{\otimes M}$ and put $N_M=N^{\otimes M}$, $\rho_M=\rho^{\otimes M}$, $\sigma_M=\sigma^{\otimes M}$ and $\rho_{M,t}=(1-t)\sigma_M+t\rho_M$. Define $\Delta_M(t)$ as the entropy defect of $\rho_{M,t}$ relative to $\sigma_M$ under $N_M$. Theorem 22.1 and both branch identities (22.4) apply to the physical block pencil of $(\sigma_M,\rho_M)$, with the same absolute bounds for every $M$. The support slope for each fixed block is
+
+$$
+c_M=\big(\operatorname{Tr}(P\Pi_Q)\big)^M-\big(\operatorname{Tr}(\sigma\Pi_\rho)\big)^M .
+\tag{22.8}
+$$
+
+If $M\Delta\le C$, then $0\le M\Delta-\Delta_M(t)\le(1-t)C+h_2(t)$. These statements also apply to a finite channel and its product through a Stinespring isometry. For the ordinary Petz map $R_M$ of the product channel at $\sigma_M$, set $r_M=\|\rho_M-R_M(N_M\rho_M)\|_1$ in the partial-trace setting, or use the corresponding product-channel output in place of $N_M\rho_M$. The minimum equal-prior error for testing $\rho_{M,t}$ against its ordinary Petz reconstruction is exactly $1/2-t r_M/4$.
+
+Proof. Relative entropy is additive on products since on their supports the logarithm of a tensor product is the sum of the logarithms acting on each factor. Thus $\Delta_M(1)=M\Delta$. One Bernoulli label $L$ prepares either $\sigma_M$ or $\rho_M$ for the entire block. The ensemble identity gives
+
+$$
+tM\Delta-\Delta_M(t)=I(L:E^{\otimes M}\mid B^{\otimes M})\in[0,h_2(t)].
+\tag{22.9}
+$$
+
+Applying (22.1) and (22.4) to this block gives the shifted integral $\Delta_M(t)/t$, the two branch integrals, and the bound $4\log(1+\delta)$ for its inverse-moment tail. In particular $M\Delta-\Delta_M(t)/t\le h_2(t)/t$ uniformly over blocks. Equation (22.9) gives the claimed bound at bounded $M\Delta$. For pairs varying with $M$, if $M\Delta\to d<\infty$ and $t_M\to1$ from below, both $\Delta_M(t_M)$ and $\Delta_M(t_M)/t_M$ tend to $d$. At fixed $t$, (22.9) and nonnegativity of the defect place every limit point of $\Delta_M(t)$ in $[\max(0,td-h_2(t)),td]$. The support projections and their reference traces tensorize, giving (22.8) and its interpretation as the increase in reference rejection at zero source rejection. For the equal-marginal example in §22.1, the block environment has reference mass $1-e^M$ on configurations of zero source likelihood. Each contributes its reference mass times $\delta$ by (22.5), so the block tail is $(1-e^M)\delta=(1-\exp(-M\Delta))\delta$ for $0<\delta\le1$, where $\Delta=-\log e$.
+
+For a finite channel $\Phi$, use an isometry $V$ into $E\otimes B$ with $\Phi(X)=\operatorname{Tr}_E(VXV^\dagger)$, and use $V^{\otimes M}$ for its product. Relative entropy and the joint testing trace norms are preserved by the isometry. On the retained support the ordinary Petz map is
+
+$$
+R_{\sigma,\Phi}(Y)=\sqrt{\sigma}\,\Phi^\dagger(P^{-1/2}YP^{-1/2})\,\sqrt{\sigma},
+\qquad P=\Phi(\sigma).
+$$
+
+The relation $\Phi^\dagger(Z)=V^\dagger(I_E\otimes Z)V$ shows that the partial-trace recovery after dilation is the isometric image of this recovery. The adjoint, the square roots and the support inverses tensorize, giving $R_M=R_{\sigma,\Phi}^{\otimes M}$. The partial-trace formula has the same property. These maps preserve trace on the retained support and recover the reference, as follows by the adjoint trace pairing and $R_\sigma(P)=\sigma$ on the dilation.
+
+For the source-versus-reference label test with priors $t$ and $1-t$, let $T_X,S_X$ be the two endpoint block states on $X=B^{\otimes M}$ or $E^{\otimes M}\otimes B^{\otimes M}$. Its optimal error is
+
+$$
+p_e(X)=\frac{1-\|tT_X-(1-t)S_X\|_1}{2}.
+$$
+
+Indeed, the success probability of a source-acceptance effect $F$ is $(1-t)+\operatorname{Tr}[F(tT_X-(1-t)S_X)]$. The maximum selects the positive spectral part, whose trace is half the sum of the trace norm and the trace of the signed difference. Every retained test pulls back to the joint space, so $p_e(E^{\otimes M}\otimes B^{\otimes M})\le p_e(B^{\otimes M})\le\min(t,1-t)$, with the upper bound from a constant decision. Moreover $I(L:E^{\otimes M}\mid B^{\otimes M})\le H(L\mid B^{\otimes M})\le h_2(p_e(B^{\otimes M}))$. The first inequality follows from $I(L:E^{\otimes M}B^{\otimes M})\le h_2(t)$. For the second, measuring the optimal retained effect and using data processing bounds the conditional entropy by the entropy of $L$ given its estimate. Given the estimate, the binary error indicator determines $L$, so its unconditional entropy bounds that last conditional entropy.
+
+In the equal-prior recovery test the hypotheses are the mixture and the recovery of its own output. In the partial-trace notation, linearity and $R_M(N_M\sigma_M)=\sigma_M$ give
+
+$$
+\rho_{M,t}-R_M(N_M\rho_{M,t})=t[\rho_M-R_M(N_M\rho_M)] .
+\tag{22.10}
+$$
+
+Applying the same effect optimization at equal priors to these two densities gives $1/2-t r_M/4$. The squared residual is $t^2r_M^2$. If $M\Delta>0$ then the shifted integral is positive and $\Delta_M(t)\le tM\Delta$ by (22.9), so the squared score is at least $t\,r_M^2/(M\Delta)$. In particular a squared score above $6+\eta$ persists above $6+\eta/2$ at $t=(6+\eta/2)/(6+\eta)$, with the mixture bounded below by $(1-t)\sigma_M$. This includes the one-copy pair.
+
+### 22.4 Failure of uniform relative control at fixed shift
+
+**Proposition 22.4 (Diagonal obstruction).** For a retained qubit with fixed $P=I_2/2$ and a two-level environment there are supported diagonal pairs with $\Delta\downarrow0$ for which $\int(u+a)^{-1}\,d\nu(u)/\Delta\to0$ at every fixed $a>0$. Their squared Petz score tends to zero.
+
+Proof. In (22.5) take $0<\varepsilon<1$, $p=(1/2,1/2)$, $q=(\varepsilon,1-\varepsilon)$, $s^0=s^1=(1/2,1/2)$, $r^0=(1,0)$ and $r^1=s^1$. The reference is faithful. Expanding the classical relative entropies gives $\Delta=\sum_b q_b D(r^b\Vert s^b)=\varepsilon\log 2$. The diagonal Petz reconstruction has entries $q_b s_i^b$, so the two changed entries have differences $\varepsilon/2$ and $-\varepsilon/2$. Thus $\mathcal E=\varepsilon^2$ and the squared score is $\varepsilon/\log 2$. Only $b=0$ contributes to $\nu$, with $d_i=1,-1$ and $u=2\varepsilon(1\pm w)$ in (22.5). All its inverse-moment mass lies in $(0,4\varepsilon]$, and
+
+$$
+0\le \frac{\int (u+a)^{-1}\,d\nu(u)}{\Delta}
+=\frac{1}{\Delta}\int\frac{u}{u+a}\,d\lambda(u)
+\le\frac{4\varepsilon}{4\varepsilon+a}\longrightarrow0 .
+$$
+
+For each fixed $\varepsilon$ the support gap in (22.6) is $1-3/4=1/4$. The obstruction concerns relative approximation over unrestricted pairs. The sharp assertion $C(2)=6$ in Open Problem 8.1 remains open.
+
+### 22.5 Sources
+
+The proofs are repo-derived from §§4–5 of “Fixed-degree obstruction and interior approximation for the physical Petz pencil” (29 November 2026), in physical-pencil-tail.txt, and the last paragraph of its companion physical-checks.txt. The spectral representation is (21.3). The compact moment argument above gives a direct proof of the slope.
+
+## 追加锚（本行以下为增补区）

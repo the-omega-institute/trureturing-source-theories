@@ -1,0 +1,40 @@
+**Theorem 22.2 (Support gap as the lower-endpoint slope).** Let $\Pi_X$ be the support projection of $X$. For each fixed supported pair, set $c=\operatorname{Tr}(P\Pi_Q)-\operatorname{Tr}(\sigma\Pi_\rho)$. Then
+
+$$
+\lim_{a\downarrow0}\frac{d_\rho(a)}{a}
+=\lim_{\delta\downarrow0}\frac{\lambda((0,\delta])}{\delta}=c .
+\tag{22.6}
+$$
+
+The coefficient $c$ is the difference in reference acceptance probabilities between the retained and joint source-support tests. Both tests accept the source with certainty.
+
+Proof. For densities $X,Y$ with $\operatorname{supp}X\subseteq\operatorname{supp}Y$, work on $\operatorname{supp}Y$. Put $K_s=X+sI$ and $W_s=K_s^{-1/2}Y K_s^{-1/2}$ for $s>0$. The resolvent difference quotient
+
+$$
+\frac{K_s^{-1}-(K_s+aY)^{-1}}{a}
+=K_s^{-1/2}W_s(I+aW_s)^{-1}K_s^{-1/2}
+$$
+
+is positive and bounded above by $K_s^{-1}Y K_s^{-1}$, to which it converges. The logarithm resolvent formula integrated against $X$ gives the difference quotient of $\operatorname{Tr}(X\log(X+aY))$ at zero. At $a=0$ the trace pairing uses the positive eigenvalues of $X$. In an eigenbasis of $X$ the dominating integral is
+
+$$
+\int_0^\infty\operatorname{Tr}(X K_s^{-1}Y K_s^{-1})\,ds
+=\sum_{x_j>0}\langle j|Y|j\rangle\int_0^\infty\frac{x_j}{(x_j+s)^2}\,ds
+=\operatorname{Tr}(\Pi_XY).
+$$
+
+By dominated convergence and $\log(1+a)/a\to1$, the limit of $D(X\Vert(X+aY)/(1+a))/a$ is $1-\operatorname{Tr}(\Pi_XY)$. Subtracting the limits for $(\rho,\sigma)$ and $(Q,P)$ proves the first equality. Positivity and the vanishing trace of $\rho$ against $I_E\otimes(I-\Pi_Q)$ imply $\Pi_\rho\le I_E\otimes\Pi_Q$. Thus $c=\operatorname{Tr}[\sigma(I_E\otimes\Pi_Q-\Pi_\rho)]\ge0$. Each support test minimizes reference acceptance among effects that accept its source with certainty. In fact if $0\le F\le I$ and $\operatorname{Tr}(FX)=1$, then $(I-F)\sqrt X=0$, so $F\ge\Pi_X$.
+
+For the second limit define $\lambda_a(A)=\lambda(aA)/a$ on $[0,\infty)$ and let $\gamma_a$ be the pushforward of $(1+x)^{-2}\lambda_a(dx)$ under $y=(1+x)^{-1}$ to $[0,1]$. Its mass is $d_\rho(a)/a\le1$ by (22.4). For every $b>0$ the same identity gives
+
+$$
+\int_{[0,1]}\frac{d\gamma_a(y)}{(1+(b-1)y)^2}
+=\int_{[0,\infty)}\frac{d\lambda_a(x)}{(x+b)^2}
+=\frac{d_\rho(ab)}{a b^2}\longrightarrow\frac{c}{b}.
+\tag{22.7}
+$$
+
+Along any sequence $a\downarrow0$, diagonal subsequence extraction gives convergence of every moment of $\gamma_a$. The mass bound and uniform polynomial approximation extend this convergence to every continuous function on $[0,1]$. The limiting positive functional is integration against a finite measure $\gamma$ by the Riesz representation theorem. The left side of (22.7) therefore converges along this subsequence to the integral against $\gamma$ for every $b>0$. Differentiate its identity with $c/b$ at $b=1$. At each order the kernel derivatives are uniformly bounded on $[0,1]$ for $b$ near $1$. The $n$th derivative gives $(-1)^n(n+1)!\int y^n\,d\gamma(y)=(-1)^n n!c$. Hence the moments of $\gamma$ coincide with those of $c\,dy$ on $[0,1]$. Polynomial approximation identifies the measures.
+
+The rescaled mass is $\lambda((0,a])/a=\int_{[1/2,1]} y^{-2}\,d\gamma_a(y)$ since $\lambda_a(\{0\})=0$. Along every extracted subsequence this integral tends to $c\int_{1/2}^1 y^{-2}\,dy=c$, by continuous upper and lower cutoffs at $1/2$, where the limit measure has no atom. Any sequence of masses staying away from $c$ would itself have such a subsequence. This proves (22.6), including $c=0$.
+
