@@ -4385,3 +4385,148 @@ The ordinary proofs are from the authored research note q61-dominated-reset-pres
 The pressure and Poisson approximation proofs passed an independent analytic review. A separate independent review for this appendix verified the exact two-ended expansion, the fixed positive label against zero and the reverse lower bound for both actual observations. Exact finite checks comprised 216 full partition comparisons, 78 sharp tiling identities, 6,468 Poisson count coefficient deficits, 144 boundary weights and 609 first boundary expansions. The endpoint review also compared 880 exact partition polynomials with a direct graph recursion. Theorems 30.1–30.3 are ordinary proofs. Canonical Lean coverage and the general Q6.1 exact-value and field membership questions remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 31. Endpoint-augmented Poisson approximation and exact two-label deficiencies
+
+Use the pressure-attaining physical game of Theorem 30.1. Alice has one old loop at the base and a directed private return of length $L$ with $L-1$ private internal vertices. Bob has one loop. Write $a,b$ for the old and private edge payoffs, respectively, so $a>b$ and the deficit in §30 is $d=L(a-b)$. Alice's and Bob's endpoints are free. For an Alice word $w$ of length $N$ with $P(w)$ private edges, the literal offline payoff is $F(w)=aN-(a-b)P(w)$.
+
+Throughout this appendix fix $L\ge1$ and $0\le U<\infty$. Take integer $N\ge\max\{L,2(L-1)\}$ with $N>U$. At intensity $0<\tau\le U$ use $\beta=(\log N-\log\tau)/d$ at activity one as in Theorem 30.2. Write $t=\tau/N$, $u=t^{1/L}$ and $h=\sum_{j=0}^{L-1}u^j$. After removal of the all-old factor $e^{\beta aN}$ the weight of $w$ is $u^{P(w)}$. At $\tau=0$ use $u=0$ and $0^0=1$, giving the point mass on the all-old word $w_0$. Denote the word and payoff experiments by $\mathcal W_N$ and $\mathcal F_N$.
+
+### 31.1. The endpoint and count statistics
+
+**Proposition 31.1 (Free-endpoint partition and payoff reconstruction).** Every word has a unique triple $(r,s,k)$ consisting of the initial and terminal private fragment lengths and the number of complete private returns. Its private length is $P(w)=r+s+Lk$. For $r,s\in\{0,\ldots,L-1\}$, $k\ge0$ integer and $m=r+s$, the unnormalized triple weight is
+
+$$
+A(r,s,k)=u^m\binom{N-m-(L-1)k}{k}(\tau/N)^k \quad\text{if }m+Lk\le N,
+$$
+
+and is zero otherwise. With $T_n(t)$ the base-to-base tiling partition of §30, the word partition is
+
+$$
+Z=\sum_{r,s,k}A(r,s,k)=\sum_{r,s}u^{r+s}T_{N-r-s}(\tau/N).
+$$
+
+The word conditional on any triple of positive probability is uniform on its fibre. A common kernel exactly reconstructs the word law from the observed payoff by sampling uniformly from its fibre. For $L\ge2$ the payoff at private length $L$ is shared by distinct feasible triples, so the triple of the original word is not determined by the payoff.
+
+Proof. Every word hits the base since a private vertex leads to it within at most $L-1$ edges. The first base visit fixes the initial fragment, the unique $r$-edge suffix of the private return. The last visit fixes the terminal fragment, the unique $s$-edge prefix. Between those visits each outgoing old edge is a unit tile and each outgoing private edge forces a full length-$L$ tile. This gives a bijection with the tilings between the two specified fragments, including an empty middle. At $L=1$ the old and private loops are distinct edges and both fragment lengths are zero. Each edge word determines its endpoints, including in this parallel-loop case.
+
+Shrinking each complete private tile to one marked tile leaves $N-m-(L-1)k$ tiles, so the binomial coefficient counts exactly the feasible middle arrangements. Each of those words has weight $u^m t^k$. Summing proves the partition formula and the conditional uniformity. The payoff determines $P(w)$, and each attained payoff fibre consists of words of equal weight at every label. The uniform kernel is common to all labels, including labels where some attained fibres have zero probability. The length-zero fibre is $\{w_0\}$. The deterministic word-to-payoff map and this kernel give exact equivalence of the word and payoff experiments. For $L\ge2$ the triples $(L-1,1,0)$ and $(0,0,1)$ are both feasible and give private length $L$. Sampling the word from its payoff fibre and then parsing recovers the triple law, including its joint law with the payoff. $\square$
+
+### 31.2. Common kernels to the augmented experiment
+
+**Theorem 31.2 (Uniform endpoint-augmented Poisson comparison).** Define the reference experiment $\mathcal A_N$ by the observation $(R,S,K)$, where $K\sim\operatorname{Pois}(\tau)$ and $R,S$ are independent of one another and of $K$. Each of $R,S$ has mass $u^j/h$ at $j=0,\ldots,L-1$. Set $M=R+S$ and
+
+$$
+C_L(\tau)=(L-1)(\tau^2+\tau)+\tau^2/2.
+$$
+
+For each of $\mathcal W_N,\mathcal F_N$ there are common Markov kernels in both directions to and from $\mathcal A_N$. Each kernel has total variation error at label $\tau$ at most
+
+$$
+\frac{\tau\,\mathbb E M+C_L(\tau)}{N}
+\le \frac{2(L-1)U+C_L(U)}{N}.
+$$
+
+All four kernels are exact at $\tau=0$. Total variation is the supremum over events, or half the $\ell^1$ distance for these countable observations.
+
+Proof. The unnormalized reference triple weight is $B(r,s,k)=u^m\tau^k/k!$ with normalizer $Z_\ast=e^\tau h^2$. Define the coefficient ratio $D_N(m,k)=k!\binom{N-m-(L-1)k}{k}/N^k$ when $m+Lk\le N$ and zero otherwise. Then $A=BD_N$ even at zero intensity. Define
+
+$$
+a_m(k)=\sum_{j=0}^{k-1}(m+(L-1)k+j)=mk+(L-1)k^2+k(k-1)/2.
+$$
+
+For feasible $k$, $D_N(m,k)$ is the product of the factors $1-(m+(L-1)k+j)/N$ for $0\le j<k$, all in $[0,1]$. Its deficit is at most the sum of the factor deficits. For infeasible $k$ we have $k\ge1$ since $N\ge m$. The final summand divided by $N$ is $(m+Lk-1)/N\ge1$ by integrality. Thus for all $k$,
+
+$$
+0\le1-D_N(m,k)\le a_m(k)/N.
+$$
+
+In particular $A\le B$. Taking expectations under the reference law and using the Poisson first and second moments gives
+
+$$
+0\le 1-Z/Z_\ast=\mathbb E[1-D_N(M,K)]
+\le \mathbb E[a_M(K)]/N=(\tau\,\mathbb E M+C_L(\tau))/N.
+$$
+
+The law $B/Z_\ast$ is a mixture of $A/Z$ with weight $Z/Z_\ast$ and the normalized surplus $B-A$ with weight $1-Z/Z_\ast$. If the latter weight is zero the laws coincide. Their total variation distance is therefore at most $1-Z/Z_\ast$.
+
+From the word to the reference use the deterministic parse in Proposition 31.1. From the reference to the word sample uniformly over the feasible triple fibre and send every infeasible triple to $w_0$. Applied to $A/Z$ the reverse kernel gives the exact word law, so total variation contraction gives the same bound in reverse. For the payoff, use the uniform payoff-fibre reconstruction followed by the parse in the forward direction and the reference-to-word kernel followed by $F$ in the reverse direction. These kernels depend on the fixed graph and horizon and are common to all intensities. At zero the actual and reference triple are both $(0,0,0)$, with word $w_0$ and payoff $aN$. Finally $\mathbb E M\le2(L-1)$ and $C_L$ increases on $[0,\infty)$, giving the uniform bound. $\square$
+
+### 31.3. Two-label directional deficiency
+
+**Lemma 31.3 (Exact deficiency for point-mass nulls).** Consider two experiments on labels $\{0,\tau\}$ with null laws $\delta_{x_0},\delta_{y_0}$, respectively, where the singletons are measurable. Let $p$ be the source alternative mass of $x_0$ and $q$ the target alternative mass of $y_0$. Directional deficiency, the infimum over common Markov kernels of the maximum of the two total variation errors, equals
+
+$$
+\delta(\mathrm{source},\mathrm{target})=\frac{(p-q)_+}{1+p}.
+$$
+
+Proof. For a kernel with maximum error $\varepsilon$, let $\alpha$ be the probability of an output off $y_0$ starting from $x_0$. The null label gives $\alpha\le\varepsilon$. The alternative output has mass at least $p(1-\alpha)$ at $y_0$, so $q+\varepsilon\ge p(1-\alpha)\ge p(1-\varepsilon)$. This proves the lower bound.
+
+For $q=1$ the constant output $y_0$ is exact. Otherwise let $H$ be the conditional alternative target law off $y_0$. For $p\le q<1$, send $x_0$ to $y_0$ and send any other input to $y_0$ with probability $(q-p)/(1-p)$ and to $H$ with the remaining probability. The alternative output is exactly $q\delta_{y_0}+(1-q)H$. For $p>q$, put $\alpha=(p-q)/(1+p)$. From $x_0$ sample $H$ with probability $\alpha$ and output $y_0$ otherwise. From any other input sample $H$. The alternative output mass at $y_0$ is $p(1-\alpha)=q+\alpha$, with the same conditional law $H$ off $y_0$ as the target. The two errors both equal $\alpha$. These cases include $p=0$ and $p=1$, and swapping the experiments gives $(q-p)_+/(1+q)$ in reverse. The kernels are common to the two labels and can use the selected pair of laws. $\square$
+
+### 31.4. First-order expansion of the partition
+
+**Lemma 31.4 (Uniform partition deficit with infeasible counts).** For every integer $0\le m\le2(L-1)$ and $0\le\tau\le U$,
+
+$$
+\begin{aligned}
+T_{N-m}(\tau/N)/e^\tau
+&=1-\frac{m\tau+C_L(\tau)}{N}+E_N(m,\tau),\\
+0\le E_N(m,\tau)
+&\le\frac{(L+m)^2}{2N^2}(\tau^4+6\tau^3+7\tau^2+\tau).
+\end{aligned}
+$$
+
+Consequently
+
+$$
+Z/Z_\ast=1-\frac{\tau\,\mathbb E M+C_L(\tau)}{N}+O_{L,U}(N^{-2}),
+\qquad
+\mathbb E M=\frac{2}{h}\sum_{j=0}^{L-1}j u^j\le L(L-1)u.
+$$
+
+Proof. For feasible $k$ put $x_j=(m+(L-1)k+j)/N$ for $0\le j<k$. The deficit $1-D_N(m,k)$ is the union probability for independent events of probabilities $x_j$. The union and first Bonferroni bounds give
+
+$$
+0\le \sum_j x_j-[1-D_N(m,k)]\le\sum_{i<j}x_i x_j\le\frac12\left(\sum_j x_j\right)^2.
+$$
+
+For infeasible $k$, $D_N(m,k)=0$ and $a_m(k)/N\ge1$ by the last summand bound in Theorem 31.2. For any real $x\ge1$, $0\le x-1\le x^2/2$. Hence in both cases
+
+$$
+0\le a_m(k)/N-[1-D_N(m,k)]\le a_m(k)^2/(2N^2).
+$$
+
+For $K\sim\operatorname{Pois}(\tau)$ the expectation of $D_N(m,K)$ is $T_{N-m}(\tau/N)/e^\tau$. The bound $a_m(k)\le(L+m)k^2$ holds for all $k\ge0$ integer, and the fourth Poisson moment is $\tau^4+6\tau^3+7\tau^2+\tau$. Taking expectations proves the expansion with its remainder on the entire count space. Averaging over $M$ in the reference law gives the formula for $Z/Z_\ast$. Since $0\le u\le1$ and $h\ge1$, the sum for $\mathbb E M$ is at most $2u\sum_{j=0}^{L-1}j=L(L-1)u$. The endpoint-length contribution to the first deficit coefficient tends uniformly to zero on $[0,U]$ and vanishes identically for $L=1$. $\square$
+
+### 31.5. Sharp leading constants and their directions
+
+**Theorem 31.5 (Sharp ordinary and augmented Poisson deficiencies).** Fix $\tau>0$ and restrict to labels $\{0,\tau\}$. Write $\mathcal E_N$ for either $\mathcal W_N$ or $\mathcal F_N$, and let $\mathcal P$ be ordinary Poisson observation. For $\mathcal E_N,\mathcal A_N,\mathcal P$ the positive-label masses of their respective null atoms are $q_N=1/Z$, $p_N=1/Z_\ast$, $p_0=e^{-\tau}$. The two directional deficiencies between any pair are as in Lemma 31.3 with the corresponding masses. For $L\ge2$, $\delta(\mathcal E_N,\mathcal P)=0$ for all sufficiently large $N$ and
+
+$$
+\lim_{N\to\infty}N^{1/L}\delta(\mathcal P,\mathcal E_N)
+=\frac{2e^{-\tau}\tau^{1/L}}{1+e^{-\tau}}.
+$$
+
+For every $L\ge1$, $\delta(\mathcal A_N,\mathcal E_N)=0$ for every admissible $N$ on these two labels, and
+
+$$
+\lim_{N\to\infty} N\delta(\mathcal E_N,\mathcal A_N)
+=\frac{e^{-\tau}[(L-1)(\tau^2+\tau)+\tau^2/2]}{1+e^{-\tau}}.
+$$
+
+For $L=1$, $\mathcal A_N$ and $\mathcal P$ are exactly equivalent and the latter limit applies to $\delta(\mathcal E_N,\mathcal P)$. On $[0,U]$ for fixed $U>0$, the actual-to-augmented direction and the maximum of the two augmented directional deficiencies have order $\Theta_{L,U}(1/N)$.
+
+Proof. The all-old word is the unique word of payoff $aN$ and has weight one, so the two actual null-atom masses coincide. The reference origin has weight one and the ordinary Poisson count zero has mass $e^{-\tau}$. For $L\ge2$, $h^2=1+2u+O_L(u^2)$ and $N^{-1}=o(u)$ at fixed positive $\tau$. Lemma 31.4 gives $Z=e^\tau(1+2u+o(u))$. Therefore $p_0>q_N$ eventually and $p_0-q_N=2e^{-\tau}u+o(u)$. Lemma 31.3 gives $(p_0-q_N)/(1+p_0)$ in the Poisson-to-actual direction and zero in reverse. This gives the stated constant, refining the lower bound in Theorem 30.3.
+
+The inequality $A\le B$ gives $p_N\le q_N$ at every admissible horizon. Lemma 31.3 gives $(q_N-p_N)/(1+q_N)$ from actual to augmented and zero in reverse. With $D=1-Z/Z_\ast$, we have $q_N-p_N=p_N D/(1-D)$. Lemma 31.4 gives $ND\to C_L(\tau)$ and both masses tend to $e^{-\tau}$, which proves the augmented limit. For $L=1$, both endpoint counts are zero, $Z=(1+\tau/N)^N$, and the constant in the actual-to-Poisson direction is $e^{-\tau}\tau^2/[2(1+e^{-\tau})]$. On the singleton label $\{0\}$, including when $U=0$, all experiments have zero deficiency in either direction.
+
+On $[0,U]$ restriction to any fixed pair $\{0,\tau\}$ with $0<\tau\le U$ can only decrease deficiency. The augmented two-label limit is strictly positive. Theorem 31.2 supplies the matching order of the upper bound in both directions on $[0,U]$. $\square$
+
+### 31.6. Sources and verification scope
+
+The ordinary proofs use the reviewed research note q61-endpoint-augmented-poisson-proof.txt and the same physical game, point-mass zero label and literal payoff as §30. Meyerovitch and Young supply the offline objective and the general exact-value and field-membership questions. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The reviewed note records exact comparisons of the complete endpoint and private-length coefficient arrays in 48 graph cases, 60-digit transfer recurrences with all fragment totals along 15 parameter and horizon choices, and exact rational optimization of the two-label kernel on an 81-pair grid including degenerate masses. The dispatcher independently checked 209 graph enumerations, 58,768 coefficient bounds and 841 rational atom-kernel cases. The limits in Theorem 31.5 give the sharp constants on the selected two labels. The full-interval minimax constant and the general Q6.1 exact-value and field-membership questions remain open.
+
+## 追加锚（本行以下为增补区）

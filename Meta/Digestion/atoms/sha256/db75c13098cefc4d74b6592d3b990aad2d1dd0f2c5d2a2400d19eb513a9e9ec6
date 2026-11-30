@@ -1,0 +1,10 @@
+**Lemma 31.3 (Exact deficiency for point-mass nulls).** Consider two experiments on labels $\{0,\tau\}$ with null laws $\delta_{x_0},\delta_{y_0}$, respectively, where the singletons are measurable. Let $p$ be the source alternative mass of $x_0$ and $q$ the target alternative mass of $y_0$. Directional deficiency, the infimum over common Markov kernels of the maximum of the two total variation errors, equals
+
+$$
+\delta(\mathrm{source},\mathrm{target})=\frac{(p-q)_+}{1+p}.
+$$
+
+Proof. For a kernel with maximum error $\varepsilon$, let $\alpha$ be the probability of an output off $y_0$ starting from $x_0$. The null label gives $\alpha\le\varepsilon$. The alternative output has mass at least $p(1-\alpha)$ at $y_0$, so $q+\varepsilon\ge p(1-\alpha)\ge p(1-\varepsilon)$. This proves the lower bound.
+
+For $q=1$ the constant output $y_0$ is exact. Otherwise let $H$ be the conditional alternative target law off $y_0$. For $p\le q<1$, send $x_0$ to $y_0$ and send any other input to $y_0$ with probability $(q-p)/(1-p)$ and to $H$ with the remaining probability. The alternative output is exactly $q\delta_{y_0}+(1-q)H$. For $p>q$, put $\alpha=(p-q)/(1+p)$. From $x_0$ sample $H$ with probability $\alpha$ and output $y_0$ otherwise. From any other input sample $H$. The alternative output mass at $y_0$ is $p(1-\alpha)=q+\alpha$, with the same conditional law $H$ off $y_0$ as the target. The two errors both equal $\alpha$. These cases include $p=0$ and $p=1$, and swapping the experiments gives $(q-p)_+/(1+q)$ in reverse. The kernels are common to the two labels and can use the selected pair of laws. $\square$
+

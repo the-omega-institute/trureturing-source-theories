@@ -1,0 +1,18 @@
+**Proposition 31.1 (Free-endpoint partition and payoff reconstruction).** Every word has a unique triple $(r,s,k)$ consisting of the initial and terminal private fragment lengths and the number of complete private returns. Its private length is $P(w)=r+s+Lk$. For $r,s\in\{0,\ldots,L-1\}$, $k\ge0$ integer and $m=r+s$, the unnormalized triple weight is
+
+$$
+A(r,s,k)=u^m\binom{N-m-(L-1)k}{k}(\tau/N)^k \quad\text{if }m+Lk\le N,
+$$
+
+and is zero otherwise. With $T_n(t)$ the base-to-base tiling partition of §30, the word partition is
+
+$$
+Z=\sum_{r,s,k}A(r,s,k)=\sum_{r,s}u^{r+s}T_{N-r-s}(\tau/N).
+$$
+
+The word conditional on any triple of positive probability is uniform on its fibre. A common kernel exactly reconstructs the word law from the observed payoff by sampling uniformly from its fibre. For $L\ge2$ the payoff at private length $L$ is shared by distinct feasible triples, so the triple of the original word is not determined by the payoff.
+
+Proof. Every word hits the base since a private vertex leads to it within at most $L-1$ edges. The first base visit fixes the initial fragment, the unique $r$-edge suffix of the private return. The last visit fixes the terminal fragment, the unique $s$-edge prefix. Between those visits each outgoing old edge is a unit tile and each outgoing private edge forces a full length-$L$ tile. This gives a bijection with the tilings between the two specified fragments, including an empty middle. At $L=1$ the old and private loops are distinct edges and both fragment lengths are zero. Each edge word determines its endpoints, including in this parallel-loop case.
+
+Shrinking each complete private tile to one marked tile leaves $N-m-(L-1)k$ tiles, so the binomial coefficient counts exactly the feasible middle arrangements. Each of those words has weight $u^m t^k$. Summing proves the partition formula and the conditional uniformity. The payoff determines $P(w)$, and each attained payoff fibre consists of words of equal weight at every label. The uniform kernel is common to all labels, including labels where some attained fibres have zero probability. The length-zero fibre is $\{w_0\}$. The deterministic word-to-payoff map and this kernel give exact equivalence of the word and payoff experiments. For $L\ge2$ the triples $(L-1,1,0)$ and $(0,0,1)$ are both feasible and give private length $L$. Sampling the word from its payoff fibre and then parsing recovers the triple law, including its joint law with the payoff. $\square$
+

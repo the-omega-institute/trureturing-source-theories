@@ -1,0 +1,33 @@
+**Lemma 31.4 (Uniform partition deficit with infeasible counts).** For every integer $0\le m\le2(L-1)$ and $0\le\tau\le U$,
+
+$$
+\begin{aligned}
+T_{N-m}(\tau/N)/e^\tau
+&=1-\frac{m\tau+C_L(\tau)}{N}+E_N(m,\tau),\\
+0\le E_N(m,\tau)
+&\le\frac{(L+m)^2}{2N^2}(\tau^4+6\tau^3+7\tau^2+\tau).
+\end{aligned}
+$$
+
+Consequently
+
+$$
+Z/Z_\ast=1-\frac{\tau\,\mathbb E M+C_L(\tau)}{N}+O_{L,U}(N^{-2}),
+\qquad
+\mathbb E M=\frac{2}{h}\sum_{j=0}^{L-1}j u^j\le L(L-1)u.
+$$
+
+Proof. For feasible $k$ put $x_j=(m+(L-1)k+j)/N$ for $0\le j<k$. The deficit $1-D_N(m,k)$ is the union probability for independent events of probabilities $x_j$. The union and first Bonferroni bounds give
+
+$$
+0\le \sum_j x_j-[1-D_N(m,k)]\le\sum_{i<j}x_i x_j\le\frac12\left(\sum_j x_j\right)^2.
+$$
+
+For infeasible $k$, $D_N(m,k)=0$ and $a_m(k)/N\ge1$ by the last summand bound in Theorem 31.2. For any real $x\ge1$, $0\le x-1\le x^2/2$. Hence in both cases
+
+$$
+0\le a_m(k)/N-[1-D_N(m,k)]\le a_m(k)^2/(2N^2).
+$$
+
+For $K\sim\operatorname{Pois}(\tau)$ the expectation of $D_N(m,K)$ is $T_{N-m}(\tau/N)/e^\tau$. The bound $a_m(k)\le(L+m)k^2$ holds for all $k\ge0$ integer, and the fourth Poisson moment is $\tau^4+6\tau^3+7\tau^2+\tau$. Taking expectations proves the expansion with its remainder on the entire count space. Averaging over $M$ in the reference law gives the formula for $Z/Z_\ast$. Since $0\le u\le1$ and $h\ge1$, the sum for $\mathbb E M$ is at most $2u\sum_{j=0}^{L-1}j=L(L-1)u$. The endpoint-length contribution to the first deficit coefficient tends uniformly to zero on $[0,U]$ and vanishes identically for $L=1$. $\square$
+
