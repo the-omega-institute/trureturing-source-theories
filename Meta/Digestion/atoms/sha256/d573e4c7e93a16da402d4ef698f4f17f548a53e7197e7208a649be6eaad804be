@@ -1,0 +1,19 @@
+**Theorem 33.3 (Exact common recovery in the weak window).** For every sufficiently small $x>0$, $D_3(x)=E(x)$, with the centre error strictly below the two endpoint errors under one common preparation.
+
+Proof. Copy the count, prepare the vacuum at positive count and use the attaining decoder (32.3) at zero count. Each endpoint then has error $E(x)$. At the centre, conditional on zero count, $Y\sim\mathcal N(0,1)$. Put $u=\cos\phi_x$ and $v=\sin\phi_x$ for a maximizing angle in (32.2). The last Bloch coordinate of (32.3) is odd in $Y$, so the mean vector is $(U_0,0,0)$ with
+
+$$
+U_0=\mathbb E\!\left[\left(1+\frac{v^2}{u^2}\tanh^2(xY)\right)^{-1/2}\right],
+\qquad
+0\le 1-U_0\le \frac{x^2}{2u^2}=O(x^{4/3}).
+$$
+
+The bound uses $1-(1+t)^{-1/2}\le t/2$, $|\tanh(xY)|\le x|Y|$, $\mathbb E Y^2=1$ and $u\sim(x/2)^{1/3}$ from (32.4). The pure state with Bloch vector $(1,0,0)$ is the normalized even endpoint sum, since it is the top eigenvector of the sum of the endpoint projectors. Its squared vacuum overlap is $2q/(1+c)=1/\cosh(x^2/4)$. Its half trace distance to vacuum is $\sqrt{1-1/\cosh(x^2/4)}=O(x^2)$. Positive-count blocks match exactly, so the centre error is at most
+
+$$
+q\left(\frac{1-U_0}{2}+\sqrt{1-\frac{1}{\cosh(x^2/4)}}\right)
+=O(x^{4/3})=o(x).
+$$
+
+Since $E(x)\sim x/2$ by (32.4), the common decoder has worst error $E(x)$ for all sufficiently small $x>0$. Restricting any preparation to the endpoint subexperiment gives the lower bound $D_3(x)\ge E(x)$.
+

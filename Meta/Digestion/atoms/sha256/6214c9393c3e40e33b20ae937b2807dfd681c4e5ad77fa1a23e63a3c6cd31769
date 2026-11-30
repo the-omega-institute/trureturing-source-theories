@@ -1,0 +1,24 @@
+**Theorem 33.2 (Sharp large-window comparison).** As $x\to\infty$,
+
+$$
+D_3(x)\sim \frac{8}{6^{1/4}\sqrt{2\pi}\,x}\,e^{-9x^2/32},
+\qquad
+\frac{D_3(x)}{\max_{i<j} D_{i,j}(x)}\longrightarrow 2^{3/4},
+\tag{33.4}
+$$
+
+where $D_{i,j}$ is the optimum on the pair $\{i,j\}\subset\{-1,0,+1\}$. Either centre–endpoint pair gives the maximum for sufficiently large $x$.
+
+Proof. For $h=x/4+u/x$, Mills' ratio gives, uniformly for bounded $u$,
+
+$$
+\frac{\Phi(h-x)}{B_x}\sim \frac43 e^{3u/4},
+\qquad
+\frac{2q\Phi(-h)}{B_x}\sim 8e^{-u/4},
+\qquad B_x=\frac{e^{-9x^2/32}}{\sqrt{2\pi}\,x}.
+$$
+
+The ratio of the two leading terms is $e^u/6$. Monotonicity brackets the crossing at $u=\log 6+o(1)$ by testing $\log 6\pm\varepsilon$ for each $\varepsilon>0$. Substitution yields $R_3(x)\sim (8/6^{1/4})B_x$. The quantum test error in (33.2) is $O(e^{-x^2/2})=o(B_x)$, so the threshold preparation attains the leading coefficient. Equation (33.3) gives $\pi_0/\pi_+\to6$, hence the least favorable prior tends to $(1/8,3/4,1/8)$ in label order.
+
+For a centre–endpoint pair, the signed one-sided threshold $h_2$ equalizes $\Phi(h_2-x)$ and $q\Phi(-h_2)$. The same likelihood ratio with $h_2$ gives a Bayes equalizer and the exact classical minimax risk $R_2(x)$. Copying the count and preparing the selected state gives $D_{0,\pm1}\le R_2(x)$. At zero count the quantum projection onto the endpoint vector recognizes it exactly and has conditional centre error $q$. With positive counts classified as centre, the total error is at most $q^2$, so postcomposition gives $D_{0,\pm1}\ge R_2(x)-q^2$. The coefficient $8$ in the tail estimate is now $4$, giving $h_2=x/4+(\log 3+o(1))/x$ and $D_{0,\pm1}(x)\sim (4/3^{1/4})B_x$. The prior ratio $e^{xh_2-x^2/4}$ tends to $3$, giving weights $3/4$ at the centre and $1/4$ at the endpoint. By (32.5) the endpoint pair has $D_{-1,+1}(x)=E(x)\sim\Phi(-x)=o(B_x)$. Dividing the leading coefficients proves (33.4).
+

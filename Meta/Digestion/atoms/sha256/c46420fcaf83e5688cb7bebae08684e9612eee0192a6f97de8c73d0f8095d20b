@@ -1,0 +1,4 @@
+## 33. Common recovery for three labels of the symmetry readout
+
+This appendix extends the joint readout and exact endpoint decoder of §32 to the labels $\theta=-1,0,+1$. [§32, PR #92, merge da9ff79a71583d7083746aa305c8aca2af1c5dfc](https://github.com/the-omega-institute/trureturing-source-theories/commit/da9ff79a71583d7083746aa305c8aca2af1c5dfc)
+
