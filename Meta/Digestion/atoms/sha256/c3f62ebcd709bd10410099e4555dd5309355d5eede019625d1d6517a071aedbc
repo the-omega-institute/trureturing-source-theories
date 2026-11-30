@@ -1,0 +1,35 @@
+**Proposition 70.1 (Finite gap at the marginal-matched minimum).** There is a faithful two-flag reference with a faithful noncommuting qubit marginal pair, at flag parameter $t=1/10000$, whose exact constrained loss satisfies $0.00005332<b<0.00005333$ and whose actual ordinary Petz return satisfies $e^{-b/2}-F(\Omega,R)>10^{-5}$.
+
+**Proof.** Take $q=t=1/10000$, $\epsilon=1/1000000$ and set
+$$
+Q=\operatorname{diag}(q,1-q),\qquad
+M=\begin{pmatrix}1/2&1/2-\epsilon\\1/2-\epsilon&1/2\end{pmatrix},
+\qquad S=\sqrt Q M\sqrt Q,\qquad H=\log M-\log Q .
+$$
+The eigenvalues of $M$ are $\epsilon$ and $1-\epsilon$, so $0<S\le Q$. Define
+$$
+\begin{aligned}
+B_0&=t\exp(\log S+H), & B_1&=\exp(\log(Q-tS)+H),\\
+Z&=\operatorname{Tr}(B_0+B_1), & P&=(B_0+B_1)/Z,\\
+\Omega&=(B_0\oplus B_1)/Z, & \sigma&=tS\oplus(Q-tS).
+\end{aligned}
+$$
+Both joint states and both marginals are faithful. The retained marginal of $\Omega$ is exactly $P$. Its log difference from $\sigma$ is the flag lift of $H-(\log Z)I$. The identity in Lemma 68.1 applies with this multiplier and gives $b=\operatorname{Tr}P(H-(\log Z)I-\log P+\log Q)$. The optimizer's rare probability is $w=\operatorname{Tr}B_0/Z$ and the Petz rare probability is $u=t\operatorname{Tr}PM$. By monotonicity of root fidelity under the flag readout, $F(\Omega,R)\le\sqrt{wu}+\sqrt{(1-w)(1-u)}$.
+
+The following rational enclosures use the displayed formulas, with $G=e^{-b/2}-\sqrt{wu}-\sqrt{(1-w)(1-u)}$.
+$$
+\begin{aligned}
+0.9999&<Z<1.0001,& 0.499998&<P_{12}<0.5,\\
+0.00005332&<b<0.00005333,&0.0000012740&<w<0.0000012741,\\
+0.0000999997&<u<0.0000999999,&0.00001268&<G<0.00001270.
+\end{aligned}
+$$
+For a reproducible interval calculation use rational endpoint arithmetic and round outwards to multiples of $10^{-40}$ after each scalar operation. For square roots of endpoints $x\ge0$, use the lower endpoint $\lfloor\sqrt{\lfloor10^{80}x\rfloor}\rfloor/10^{40}$ and the upper endpoint one grid unit higher. For logarithms reduce each positive endpoint by powers of two to $y\in[1,2)$, and use the same series at $y=2$ to bound $\log 2$. With $v=(y-1)/(y+1)$ use the exact rational sum $2\sum_{j=0}^{47}v^{2j+1}/(2j+1)$ and add a remainder in $[0,\,2(1/3)^{97}/(97(1-1/9))]$. For exponentials divide each endpoint by $2^k$ until the resulting $|x|\le1$, use the exact sum $\sum_{j=0}^{36}x^j/j!$ with error at most $3/37!$, and square the interval $k$ times. The logarithm remainder follows from the positive power series and the geometric tail. The exponential remainder follows from Taylor's theorem and $e<3$. In both scalar functions use monotonicity to take the lower bound from the lower input endpoint and the upper bound from the upper endpoint.
+
+For each symmetric matrix $A$ with entries $A_{11}=a_1$, $A_{12}=c$, $A_{22}=a_2$, use $m=(a_1+a_2)/2$, $v=\sqrt{((a_1-a_2)/2)^2+c^2}$ and $\lambda_\pm=m\pm v$. In the logarithm use $\lambda_-=(a_1a_2-c^2)/\lambda_+$ for interval evaluation. For each operation $f=\log,\exp$ the exact matrix formula is
+$$
+f(A)=\frac{f(\lambda_+)+f(\lambda_-)}2 I+
+\frac{f(\lambda_+)-f(\lambda_-)}{2v}(A-m I).
+$$
+Applying these rules in the order $S,H,B_0,B_1,Z,P,b,w,u,G$ gives the stated enclosures using the sum of the diagonal entries for the trace and $a_1b_1+2cd+a_2b_2$ for the trace product of symmetric matrices with entries $(a_1,c,a_2)$ and $(b_1,d,b_2)$. The positive $P_{12}$ implies $[P,Q]\ne0$, and the lower endpoint for $G$ proves the gap.
+

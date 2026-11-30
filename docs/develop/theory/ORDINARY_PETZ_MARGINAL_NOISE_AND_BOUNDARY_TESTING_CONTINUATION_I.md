@@ -1503,3 +1503,154 @@ Independent Codex CLI audit *petz-true-return-source-coherence-01a1da1d-20261130
 The fidelity results give necessary conditions for strict excess of the true finite-matrix score. The entropy bound for the fixed likelihood uses binary commuting outputs. General C(2)/C(3), strict-excess compression, unrestricted noncommuting type III ordinary recovery and formal coverage remain open.
 
 ## 追加锚（本行以下为增补区）
+## 68. Marginal-matched Gibbs fidelity for the ordinary Petz return
+
+Let $P,Q$ be faithful densities on $\mathbb C^d$ and let $S>0$. Use two orthogonal flags and the channel $\Phi=\operatorname{Tr}_{\rm flags}$. For $t>0$ with $Q-tS>0$, set $K=Q^{-1/2}PQ^{-1/2}$ and write the reference and actual ordinary Petz return of $P$ as
+$$
+\sigma(t)=tS\oplus(Q-tS),\qquad
+R(t)=tY\oplus R_1(t),\qquad
+Y=\sqrt S K\sqrt S,\quad R_1(t)=\sqrt{Q-tS}\,K\sqrt{Q-tS}.
+$$
+Their traces are one and $\Phi(\sigma(t))=Q$. Write $D$ for Umegaki relative entropy, use natural logarithms, and set $F(X,Y)=\|\sqrt X\sqrt Y\|_1$ also for unnormalized positive operators. Trace errors use the full trace norm.
+
+**Lemma 68.1 (Exact marginal minimum and first variations).** Let $b(t)$ be the minimum of $D(\rho\Vert\sigma(t))-D(P\Vert Q)$ over states with $\Phi(\rho)=P$. The minimizer $\Omega(t)=\Omega_0(t)\oplus\Omega_1(t)$ is unique and faithful. With $H_0=\log P-\log Q$, define
+$$
+W=\exp(\log S+H_0),\qquad g=\operatorname{Tr}W,\qquad
+r=\operatorname{Tr}Y,\qquad a=\operatorname{Tr}P\,\mathrm D\log_Q[S],
+$$
+where $\mathrm D\log_Q$ is the Fréchet derivative of $\log$ at $Q$. At fixed $P,Q,S$, as $t\downarrow0$,
+$$
+\begin{aligned}
+b(t)&=t(a-g)+O(t^2),\qquad \Omega_0(t)=tW+O(t^2),\\
+-2\log F(\Omega(t),R(t))&=t[g+r-2F(W,Y)]+O(t^2).
+\end{aligned}
+$$
+
+**Proof.** The feasible set is compact, and for faithful $\sigma(t)$ the objective is continuous with $0\log 0=0$. Dephasing the flag preserves the marginal and decreases the objective by $D(\rho\Vert\operatorname{dephase}(\rho))$, by expanding the entropy traces against block diagonal logarithms. A minimizer is faithful. Indeed, mixing a singular minimizer with $(P/2)\oplus(P/2)$ gives an admissible line on which the zero eigenvalues become positive and of order the mixing weight. This follows from the lower bound by the mixing weight times the least eigenvalue of the faithful competitor, and the upper bound by Weyl's eigenvalue inequality. The corresponding terms of $\operatorname{Tr}\rho\log\rho$ have right derivative $-\infty$ at zero mixing weight. The positive eigenvalues contribute $O(\text{mixing weight})$ by Weyl's inequality and smoothness away from zero, and the reference term is affine. A faithful block diagonal minimizer satisfies the first variation in all block directions $V\oplus(-V)$, so its block log differences from $\sigma(t)$ equal one Hermitian multiplier $H(t)$. For every competing state of marginal $P$ this gives
+$$
+D(\rho\Vert\sigma(t))-D(P\Vert Q)
+=D(\rho\Vert\Omega(t))+\operatorname{Tr}P(H(t)-H_0).
+$$
+Here the log difference on the full space is the lift of $H(t)$, so the identity also applies to off-diagonal and singular competitors. Relative entropy vanishes only for identical states, yielding uniqueness and $b(t)=\operatorname{Tr}P(H(t)-H_0)$.
+
+At $t=0$, the sum of $t\exp(\log S+H)$ and $\exp(\log(Q-tS)+H)$ equals $P$ at $H=H_0$. Its derivative in $H$ there is $\mathrm D\exp_{\log P}$, whose entrywise coefficients in a $P$-eigenbasis are the positive logarithmic means of the eigenvalues of $P$. The real analytic implicit function theorem gives an analytic $H(t)$ solving this sum equation near zero. For positive $t$ the resulting blocks are faithful, and the log-difference identity identifies their direct sum with the exact minimizer. Differentiating the trace of the matching equation gives $0=g+\operatorname{Tr}P(H'(0)-\mathrm D\log_Q[S])$. This yields the expansion of $b(t)$ and the rare block has the stated expansion by analyticity.
+
+The common blocks at $t=0$ both equal $P$. Their trace slopes are $-g$ and $-r$ since their rare masses are $tg+O(t^2)$ and $tr$. At $(P,P)$, the differential of $F$ in directions $(V,U)$ is $(\operatorname{Tr}V+\operatorname{Tr}U)/2$. Indeed, $F$ is smooth on positive definite pairs by the positive square-root formula, it is symmetric, and $F(P+sV,P+sV)=\operatorname{Tr}(P+sV)$. Additivity across the flags and joint homogeneity give
+$$
+F(\Omega(t),R(t))=1-\tfrac t2[g+r-2F(W,Y)]+O(t^2).
+$$
+Expanding the logarithm proves the last claim.
+
+**Theorem 68.2 (Faithful fidelity ratios approaching the retained dimension).** For every fixed $d\ge2$ there is a sequence of faithful references and noncommuting faithful retained pairs $(P,Q)$ as in Lemma 68.1, with $b(t)>0$, such that
+$$
+\frac{-2\log F(\Omega(t),R(t))}{b(t)}\longrightarrow d.
+$$
+In particular $F(\Omega(t),R(t))\ge e^{-b(t)/2}$ fails at the exact marginal-matched entropy minimum even for retained qubits.
+
+**Proof.** Take $Q$ diagonal and let $u$ be the uniform unit vector in its eigenbasis. For $0<\delta,\eta<1$ set
+$$
+D_\delta=(1-\delta)|u\rangle\langle u|+(\delta/d)I,\qquad
+S=\sqrt Q D_\delta\sqrt Q,\qquad P=(1-\eta)|u\rangle\langle u|+(\eta/d)I .
+$$
+Then $0<S\le Q$ and $r=\operatorname{Tr}PD_\delta$. At fixed $Q,\eta$, as $\delta\downarrow0$, $S$ converges to $|s\rangle\langle s|/d$ with $s=\sqrt d\sqrt Q u$. In the decomposition of $S$ into its top eigenline and complement, the top diagonal block of $\log S+H_0$ converges to $h_*=-\log d+\langle s,H_0 s\rangle$. Its complementary largest eigenvalue tends to $-\infty$ and the off-diagonal block is bounded in norm by $\|H_0\|_\infty$. If $m$ is that complementary largest eigenvalue and $\ell$ is the largest eigenvalue of $\log S+H_0$, the variational lower bound $\ell\ge h_\delta$ holds for the top diagonal entry $h_\delta$. The complementary eigenvector equation bounds the complementary component by $\|H_0\|_\infty/(\ell-m)$ times the top component. The top equation gives $0\le\ell-h_\delta\le\|H_0\|_\infty^2/(\ell-m)$. All other eigenvalues are bounded above by $m$ by the min-max principle. Consequently
+$$
+W\longrightarrow e^{h_*}|s\rangle\langle s|.
+$$
+Next take $\eta\downarrow0$ with $Q$ nonscalar. Since $|\langle s,u\rangle|^2<1$, the term $(1-|\langle s,u\rangle|^2)\log(\eta/d)$ forces $\langle s,\log P\,s\rangle\to-\infty$. Thus the successive limits give $g\to0$, $r\to1$ and $F(W,Y)\to0$ by $F(W,Y)\le\sqrt{gr}$.
+
+In the $Q$-eigenbasis the integral of $(Q+xI)^{-1}S(Q+xI)^{-1}$ over $0\le x<\infty$ gives $\mathrm D\log_Q[S]$. Substitution of the limits of $S$ and $P$ yields
+$$
+a\longrightarrow \frac1{d^2}\sum_{i,j}c(q_i,q_j),\qquad
+c(x,y)=\sqrt{xy}\frac{\log x-\log y}{x-y},\qquad c(x,x)=1 .
+$$
+Finally let $z\downarrow0$ with $q_i=z^i/\sum_{j=0}^{d-1}z^j$ for $0\le i<d$. For $i\ne j$ the coefficient is $v/\sinh v$ with $v=|\log(q_i/q_j)|/2\to\infty$. Thus $a\to1/d$. The ordered limits of the coefficient ratio $[g+r-2F(W,Y)]/(a-g)$ are $d$. Choose $z,\eta,\delta$ in that order to approximate these limits to any prescribed tolerance, with $a-g>0$. Then choose $t>0$ small enough to approximate the coefficient ratio by the actual ratio using Lemma 68.1, with $b(t)>0$. This gives the claimed faithful sequence. Every selected $Q$ has unequal diagonal entries and every selected $P$ has nonzero off-diagonal entries in that basis.
+
+**Proposition 68.3 (Uniform one-copy trace estimate).** Under Lemma 68.1 with $0<S\le Q$, for $0<t<1$,
+$$
+\|\Omega(t)-R(t)\|_1\le 3t+2\sqrt d\,\log\frac{1}{1-t}.
+$$
+If $a>g$, then $b(t)\ge t(a-g)$ and for $0<t\le1/2$ the squared trace score satisfies
+$$
+\frac{\|\Omega(t)-R(t)\|_1^2}{b(t)}
+\le (3+4\sqrt d)^2\frac{t}{a-g}.
+$$
+
+**Proof.** Since $Q-tS\ge(1-t)S$, operator monotonicity of $\log$ gives $\log S+H(t)\le\log(Q-tS)+H(t)-\log(1-t)I$. Eigenvalue monotonicity and scalar exponentiation give $\operatorname{Tr}\Omega_0(t)\le t\operatorname{Tr}\Omega_1(t)/(1-t)$, so the rare mass is at most $t$. Also $r=\operatorname{Tr}P Q^{-1/2}SQ^{-1/2}\le1$.
+
+Let $Q_s=Q-sS$, $A_s=\sqrt{Q_s}Q^{-1/2}$ and $L_s=\mathrm D(\sqrt{\cdot})_{Q_s}[S]$. From $A_s^\dagger A_s\le I$ we have $\|A_s\|_\infty\le1$. The Sylvester equation $\sqrt{Q_s}L_s+L_s\sqrt{Q_s}=S$ gives
+$$
+(L_s Q_s^{-1/2})_{ij}
+=\frac{\sqrt{q_i(s)}}{\sqrt{q_i(s)}+\sqrt{q_j(s)}}(C_s)_{ij},
+\qquad C_s=Q_s^{-1/2}S Q_s^{-1/2}\le I/(1-s)
+$$
+in the $Q_s$-eigenbasis. Each coefficient is in $[0,1]$, so the Hilbert–Schmidt norm of $L_s Q_s^{-1/2}$ is at most $\sqrt d/(1-s)$. Since $A'_s=-L_s Q_s^{-1/2}A_s$, integration bounds $\|A_t-I\|_\infty$ by $\sqrt d\log(1/(1-t))$. The common return $A_t P A_t^\dagger$ differs from $P$ by at most $2\|A_t-I\|_\infty$ in trace norm, by subtracting the two factors successively and using $\|P\|_1=1$. The common optimizer is $P-\Omega_0(t)$. Adding the rare-block error and the change of the optimizer's common block costs at most $2\operatorname{Tr}\Omega_0(t)+tr\le3t$.
+
+The value $b$ is convex on $[0,1)$. Use a convex combination of two minimizing states as a competitor for the combined reference and apply joint convexity of relative entropy. At $t=0$, only the common flag can carry mass for finite relative entropy, and $0\oplus P$ attains $b(0)=0$. The right derivative in Lemma 68.1 gives the supporting line $b(t)\ge t(a-g)$. The score estimate follows from $\log(1/(1-t))\le2t$ for $t\le1/2$. The construction of Theorem 68.2 can therefore preserve a vanishing one-copy score along its faithful sequence.
+
+## 69. Marked Poisson testing for the same ordinary Petz pair
+
+**Theorem 69.1 (Two-way testing limit and exact product minimum).** Fix the faithful parameters of Lemma 68.1 with $a>g$. For $t\downarrow0$ and $Nt\to\lambda\in(0,\infty)$, the binary experiment $\Omega(t)^{\otimes N}$ versus $R(t)^{\otimes N}$ converges in both directions by label-independent quantum channels to the marked Poisson experiment with means $\lambda g,\lambda r$ and mark states $W/g,Y/r$, respectively. The maximum full trace-norm error over the two labels tends to zero in each direction. In the subsequent faithful parameter limits $\delta\downarrow0$, $\eta\downarrow0$, $z\downarrow0$ of Theorem 68.2, the experiments converge in the same sense to zero count versus a Poisson count of mean $\lambda$. The ordered limits of the equal-prior Helstrom error, root fidelity and true minimum loss are respectively $e^{-\lambda}/2$, $e^{-\lambda/2}$ and $\lambda/d$. The retained dimension of the physical product experiment is $d^N$.
+
+**Proof.** A state of the marked experiment is the direct sum over counts $n$ of the count weight times the $n$-fold mark state, with the $n=0$ sector scalar. The common forward channel reads the flag string, discards the rare positions and retains the count and ordered quantum marks. The common reverse channel samples a uniform position subset of the specified size, places the marked factors in order and fills the other positions with $P$. On counts above $N$ it outputs a fixed state. In each original product experiment the position subset conditional on count is uniform.
+
+For the optimizer, the one-site rare probability is $p=tg+O(t^2)$ and the normalized mark is $W/g+O(t)$ in trace norm. For the return they are $p=tr$ and $Y/r$. The one-site total variation between $\operatorname{Bernoulli}(p)$ and $\operatorname{Pois}(p)$ is $p(1-e^{-p})$ since the Bernoulli law exceeds the Poisson law only at count one. Independent maximal couplings and summation bound the count total variation by $Np^2$. Coupling Poisson laws of means $Np$ and $\nu\in\{\lambda g,\lambda r\}$ by adding an independent Poisson variable of the difference bounds their total variation by $|Np-\nu|$. If $\mu(t)$ is the physical normalized mark and $\mu$ its limit, telescoping on $n$ factors costs at most $n\|\mu(t)-\mu\|_1$. Thus the forward error is bounded by
+$$
+2Np^2+2|Np-\nu|+Np\|\mu(t)-\mu\|_1.
+$$
+All terms vanish. By trace-norm contractivity the same comparison controls the effect of count and mark substitutions after the reverse channel, including the branch above $N$.
+
+For the remaining reverse error, each physical normalized common block is an analytic density near zero and equals $P$ at zero. Its root fidelity with $P$ is $1-O(t^2)$ by the differential in Lemma 68.1 and the zero trace of its derivative. Multiplicativity and Fuchs–van de Graaf bound the full trace cost of replacing at most $N$ common factors by $P$ by $O(\sqrt N\,t)$. This proves the two-way approximation at fixed faithful parameters.
+
+For the outer limits, discard marks while retaining the count. To restore them, attach the second label's normalized mark at every positive count, by a single channel for the two labels at each parameter tuple. Replacing the first count law by the zero-count law has full trace error at most $2(1-e^{-\lambda g})$ in either direction. The error for the second is at most $2\lambda|r-1|$. Both vanish in the stated limits. Contractivity in both directions and the triangle inequality give convergence of the full trace distance to $2(1-e^{-\lambda})$. The limiting count test decides for the first label exactly at zero, yielding $e^{-\lambda}/2$. On the marked experiment, block additivity, tensor multiplicativity and the exponential series give root fidelity $\exp[-\lambda(g+r-2F(W,Y))/2]$. The physical root fidelity converges to the same value directly by the expansion of Lemma 68.1 and multiplicativity. It therefore tends to $e^{-\lambda/2}$ in the outer limits.
+
+For the product reference and partial trace the ordinary return is exactly $R(t)^{\otimes N}$ by the tensor product formula for the positive square root. The lifted log difference of $\Omega(t)^{\otimes N}$ and $\sigma(t)^{\otimes N}$ is the sum of copies of $H(t)$. Hence for every joint state $\rho$ with retained marginal $P^{\otimes N}$,
+$$
+D(\rho\Vert\sigma(t)^{\otimes N})-D(P^{\otimes N}\Vert Q^{\otimes N})
+=D(\rho\Vert\Omega(t)^{\otimes N})+Nb(t).
+$$
+The exact minimum $Nb(t)$ tends first to $\lambda(a-g)$ and then to $\lambda/d$. The resulting squared full trace score in these ordered limits is $4d(1-e^{-\lambda})^2/\lambda$ on the growing retained spaces.
+
+## 70. A finite faithful qubit gap at rational parameters
+
+**Proposition 70.1 (Finite gap at the marginal-matched minimum).** There is a faithful two-flag reference with a faithful noncommuting qubit marginal pair, at flag parameter $t=1/10000$, whose exact constrained loss satisfies $0.00005332<b<0.00005333$ and whose actual ordinary Petz return satisfies $e^{-b/2}-F(\Omega,R)>10^{-5}$.
+
+**Proof.** Take $q=t=1/10000$, $\epsilon=1/1000000$ and set
+$$
+Q=\operatorname{diag}(q,1-q),\qquad
+M=\begin{pmatrix}1/2&1/2-\epsilon\\1/2-\epsilon&1/2\end{pmatrix},
+\qquad S=\sqrt Q M\sqrt Q,\qquad H=\log M-\log Q .
+$$
+The eigenvalues of $M$ are $\epsilon$ and $1-\epsilon$, so $0<S\le Q$. Define
+$$
+\begin{aligned}
+B_0&=t\exp(\log S+H), & B_1&=\exp(\log(Q-tS)+H),\\
+Z&=\operatorname{Tr}(B_0+B_1), & P&=(B_0+B_1)/Z,\\
+\Omega&=(B_0\oplus B_1)/Z, & \sigma&=tS\oplus(Q-tS).
+\end{aligned}
+$$
+Both joint states and both marginals are faithful. The retained marginal of $\Omega$ is exactly $P$. Its log difference from $\sigma$ is the flag lift of $H-(\log Z)I$. The identity in Lemma 68.1 applies with this multiplier and gives $b=\operatorname{Tr}P(H-(\log Z)I-\log P+\log Q)$. The optimizer's rare probability is $w=\operatorname{Tr}B_0/Z$ and the Petz rare probability is $u=t\operatorname{Tr}PM$. By monotonicity of root fidelity under the flag readout, $F(\Omega,R)\le\sqrt{wu}+\sqrt{(1-w)(1-u)}$.
+
+The following rational enclosures use the displayed formulas, with $G=e^{-b/2}-\sqrt{wu}-\sqrt{(1-w)(1-u)}$.
+$$
+\begin{aligned}
+0.9999&<Z<1.0001,& 0.499998&<P_{12}<0.5,\\
+0.00005332&<b<0.00005333,&0.0000012740&<w<0.0000012741,\\
+0.0000999997&<u<0.0000999999,&0.00001268&<G<0.00001270.
+\end{aligned}
+$$
+For a reproducible interval calculation use rational endpoint arithmetic and round outwards to multiples of $10^{-40}$ after each scalar operation. For square roots of endpoints $x\ge0$, use the lower endpoint $\lfloor\sqrt{\lfloor10^{80}x\rfloor}\rfloor/10^{40}$ and the upper endpoint one grid unit higher. For logarithms reduce each positive endpoint by powers of two to $y\in[1,2)$, and use the same series at $y=2$ to bound $\log 2$. With $v=(y-1)/(y+1)$ use the exact rational sum $2\sum_{j=0}^{47}v^{2j+1}/(2j+1)$ and add a remainder in $[0,\,2(1/3)^{97}/(97(1-1/9))]$. For exponentials divide each endpoint by $2^k$ until the resulting $|x|\le1$, use the exact sum $\sum_{j=0}^{36}x^j/j!$ with error at most $3/37!$, and square the interval $k$ times. The logarithm remainder follows from the positive power series and the geometric tail. The exponential remainder follows from Taylor's theorem and $e<3$. In both scalar functions use monotonicity to take the lower bound from the lower input endpoint and the upper bound from the upper endpoint.
+
+For each symmetric matrix $A$ with entries $A_{11}=a_1$, $A_{12}=c$, $A_{22}=a_2$, use $m=(a_1+a_2)/2$, $v=\sqrt{((a_1-a_2)/2)^2+c^2}$ and $\lambda_\pm=m\pm v$. In the logarithm use $\lambda_-=(a_1a_2-c^2)/\lambda_+$ for interval evaluation. For each operation $f=\log,\exp$ the exact matrix formula is
+$$
+f(A)=\frac{f(\lambda_+)+f(\lambda_-)}2 I+
+\frac{f(\lambda_+)-f(\lambda_-)}{2v}(A-m I).
+$$
+Applying these rules in the order $S,H,B_0,B_1,Z,P,b,w,u,G$ gives the stated enclosures using the sum of the diagonal entries for the trace and $a_1b_1+2cd+a_2b_2$ for the trace product of symmetric matrices with entries $(a_1,c,a_2)$ and $(b_1,d,b_2)$. The positive $P_{12}$ implies $[P,Q]\ne0$, and the lower endpoint for $G$ proves the gap.
+
+## Sources and scope for §§68–70
+
+The corrected manuscript input is *petz-marginal-matched-gibbs-rare-flag-proof.txt*, SHA-256 `a7b106f56bfdec43bf3edea86c6880b3c9d09b87b610993cfc6448d311c91d4d`. Independent CLI audit *petz-marginal-matched-gibbs-rare-flag-review-01a1da1d-20261130*, attempt 1, checked the exact-marginal optimizer, ordered fidelity limits and marked testing result on the precursor with SHA-256 `3a67d9434e00aaaf100d82c9a9bdb1d7216065a9069db99cc3505b265de23422`. The count comparison uses the corrected $Np^2$ total-variation bound. The product identity and retained dimension are explicit above. The uniform one-copy estimate and finite witness were checked on the corrected input, including the original *petz-marginal-matched-gibbs-finite-qubit.py* interval replay and a separate rational enclosure computation.
+
+The fixed-marginal variational problem draws on the prior *petz-constrained-pressure/proof.txt*. The earlier *petz-conditional-gibbs-retained-qubit-arbitrarily-small.txt* treats the multiplier fixed at $\log P-\log Q$. General C(2), C(3), strict-excess compression and upper sharpness of the rare-flag fidelity ratio remain outstanding. Formal coverage is outstanding.
+
+## 追加锚（本行以下为增补区）

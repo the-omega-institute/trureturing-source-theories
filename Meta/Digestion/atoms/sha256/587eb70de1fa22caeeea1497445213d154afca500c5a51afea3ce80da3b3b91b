@@ -1,0 +1,10 @@
+## 68. Marginal-matched Gibbs fidelity for the ordinary Petz return
+
+Let $P,Q$ be faithful densities on $\mathbb C^d$ and let $S>0$. Use two orthogonal flags and the channel $\Phi=\operatorname{Tr}_{\rm flags}$. For $t>0$ with $Q-tS>0$, set $K=Q^{-1/2}PQ^{-1/2}$ and write the reference and actual ordinary Petz return of $P$ as
+$$
+\sigma(t)=tS\oplus(Q-tS),\qquad
+R(t)=tY\oplus R_1(t),\qquad
+Y=\sqrt S K\sqrt S,\quad R_1(t)=\sqrt{Q-tS}\,K\sqrt{Q-tS}.
+$$
+Their traces are one and $\Phi(\sigma(t))=Q$. Write $D$ for Umegaki relative entropy, use natural logarithms, and set $F(X,Y)=\|\sqrt X\sqrt Y\|_1$ also for unnormalized positive operators. Trace errors use the full trace norm.
+

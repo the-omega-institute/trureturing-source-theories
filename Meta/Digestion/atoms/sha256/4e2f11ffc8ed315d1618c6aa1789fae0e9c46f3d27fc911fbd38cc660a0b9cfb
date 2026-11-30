@@ -1,0 +1,6 @@
+## Sources and scope for §§68–70
+
+The corrected manuscript input is *petz-marginal-matched-gibbs-rare-flag-proof.txt*, SHA-256 `a7b106f56bfdec43bf3edea86c6880b3c9d09b87b610993cfc6448d311c91d4d`. Independent CLI audit *petz-marginal-matched-gibbs-rare-flag-review-01a1da1d-20261130*, attempt 1, checked the exact-marginal optimizer, ordered fidelity limits and marked testing result on the precursor with SHA-256 `3a67d9434e00aaaf100d82c9a9bdb1d7216065a9069db99cc3505b265de23422`. The count comparison uses the corrected $Np^2$ total-variation bound. The product identity and retained dimension are explicit above. The uniform one-copy estimate and finite witness were checked on the corrected input, including the original *petz-marginal-matched-gibbs-finite-qubit.py* interval replay and a separate rational enclosure computation.
+
+The fixed-marginal variational problem draws on the prior *petz-constrained-pressure/proof.txt*. The earlier *petz-conditional-gibbs-retained-qubit-arbitrarily-small.txt* treats the multiplier fixed at $\log P-\log Q$. General C(2), C(3), strict-excess compression and upper sharpness of the rare-flag fidelity ratio remain outstanding. Formal coverage is outstanding.
+

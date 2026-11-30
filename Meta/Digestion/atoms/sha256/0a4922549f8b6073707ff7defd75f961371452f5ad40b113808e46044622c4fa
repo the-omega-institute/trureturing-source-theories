@@ -1,0 +1,24 @@
+**Theorem 68.2 (Faithful fidelity ratios approaching the retained dimension).** For every fixed $d\ge2$ there is a sequence of faithful references and noncommuting faithful retained pairs $(P,Q)$ as in Lemma 68.1, with $b(t)>0$, such that
+$$
+\frac{-2\log F(\Omega(t),R(t))}{b(t)}\longrightarrow d.
+$$
+In particular $F(\Omega(t),R(t))\ge e^{-b(t)/2}$ fails at the exact marginal-matched entropy minimum even for retained qubits.
+
+**Proof.** Take $Q$ diagonal and let $u$ be the uniform unit vector in its eigenbasis. For $0<\delta,\eta<1$ set
+$$
+D_\delta=(1-\delta)|u\rangle\langle u|+(\delta/d)I,\qquad
+S=\sqrt Q D_\delta\sqrt Q,\qquad P=(1-\eta)|u\rangle\langle u|+(\eta/d)I .
+$$
+Then $0<S\le Q$ and $r=\operatorname{Tr}PD_\delta$. At fixed $Q,\eta$, as $\delta\downarrow0$, $S$ converges to $|s\rangle\langle s|/d$ with $s=\sqrt d\sqrt Q u$. In the decomposition of $S$ into its top eigenline and complement, the top diagonal block of $\log S+H_0$ converges to $h_*=-\log d+\langle s,H_0 s\rangle$. Its complementary largest eigenvalue tends to $-\infty$ and the off-diagonal block is bounded in norm by $\|H_0\|_\infty$. If $m$ is that complementary largest eigenvalue and $\ell$ is the largest eigenvalue of $\log S+H_0$, the variational lower bound $\ell\ge h_\delta$ holds for the top diagonal entry $h_\delta$. The complementary eigenvector equation bounds the complementary component by $\|H_0\|_\infty/(\ell-m)$ times the top component. The top equation gives $0\le\ell-h_\delta\le\|H_0\|_\infty^2/(\ell-m)$. All other eigenvalues are bounded above by $m$ by the min-max principle. Consequently
+$$
+W\longrightarrow e^{h_*}|s\rangle\langle s|.
+$$
+Next take $\eta\downarrow0$ with $Q$ nonscalar. Since $|\langle s,u\rangle|^2<1$, the term $(1-|\langle s,u\rangle|^2)\log(\eta/d)$ forces $\langle s,\log P\,s\rangle\to-\infty$. Thus the successive limits give $g\to0$, $r\to1$ and $F(W,Y)\to0$ by $F(W,Y)\le\sqrt{gr}$.
+
+In the $Q$-eigenbasis the integral of $(Q+xI)^{-1}S(Q+xI)^{-1}$ over $0\le x<\infty$ gives $\mathrm D\log_Q[S]$. Substitution of the limits of $S$ and $P$ yields
+$$
+a\longrightarrow \frac1{d^2}\sum_{i,j}c(q_i,q_j),\qquad
+c(x,y)=\sqrt{xy}\frac{\log x-\log y}{x-y},\qquad c(x,x)=1 .
+$$
+Finally let $z\downarrow0$ with $q_i=z^i/\sum_{j=0}^{d-1}z^j$ for $0\le i<d$. For $i\ne j$ the coefficient is $v/\sinh v$ with $v=|\log(q_i/q_j)|/2\to\infty$. Thus $a\to1/d$. The ordered limits of the coefficient ratio $[g+r-2F(W,Y)]/(a-g)$ are $d$. Choose $z,\eta,\delta$ in that order to approximate these limits to any prescribed tolerance, with $a-g>0$. Then choose $t>0$ small enough to approximate the coefficient ratio by the actual ratio using Lemma 68.1, with $b(t)>0$. This gives the claimed faithful sequence. Every selected $Q$ has unequal diagonal entries and every selected $P$ has nonzero off-diagonal entries in that basis.
+
