@@ -1,0 +1,33 @@
+**Theorem 21.3 (Laguerre displaced-parity transfer).** For $m\ge1$ and $j\in\{1,3\}$, restrict to levels $m,m+1,m+3$ and define
+
+$$
+\rho_{j,\pm}=I_3/3\pm\eta(|m\rangle\langle m+j|+|m+j\rangle\langle m|),\qquad 0<\eta<1/3.
+$$
+
+At real displacement $\alpha=\sqrt{x}/2$, the displaced-parity contrast is
+
+$$
+C_j(x)=\frac{8\eta(-1)^m}{\pi}\sqrt{\frac{m!}{(m+j)!}}e^{-x/2}x^{j/2}L_m^{(j)}(x).
+$$
+
+The plus-outcome probability difference is $(\pi/4)C_j(x)$. At a positive simple root $x_i$ of $L_m^{(1)}$,
+
+$$
+ x_iL_m^{(3)}(x_i)=-(x_i+2)(L_m^{(1)})'(x_i),
+$$
+
+and hence
+
+$$
+ C_3(x_i)=-\frac{x_i+2}{\sqrt{(m+2)(m+3)}}C_1'(x_i).
+$$
+
+The third-neighbor pair is therefore distinguished at every adjacent-coherence root, with the sign fixed by the adjacent radial slope. In the physical heat construction with $m=2q-2$, a repeated shifted center and offsets $c+\varepsilon v_j$ of fixed arithmetic mean give, with $V=\sum_jv_j^2$ and $B=b+c$,
+
+$$
+ C_1(Bt_i(\varepsilon))
+ =-\frac{\varepsilon^2Vx_i}{2B^2\sqrt{(m+2)(m+3)}}C_3(x_i)+O(\varepsilon^3).
+$$
+
+Thus the exact Laguerre coefficient and the strict age-spreading correction are transported to an actual parity probability on a fixed finite Fock support. The density pairs are positive states, and the physical graph spacings remain in the positive-conductance regime for sufficiently small $\varepsilon$.
+

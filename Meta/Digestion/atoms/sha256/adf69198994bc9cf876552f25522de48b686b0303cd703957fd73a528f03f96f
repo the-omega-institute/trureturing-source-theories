@@ -1,0 +1,35 @@
+**Theorem 21.1 (Boundary admittance preserves the prescribed orders).** Use the fixed-mass positive-conductance graphs of Theorem 20.1 and write their full boundary compliance and Dirichlet-to-Neumann maps as $R_\pm(z)$ and $S_\pm(z)$. For $z>0$,
+
+$$
+R_\pm(z)=\frac{\mathbf 1_B\mathbf 1_B^\top}{M_{\rm tot}z}+R_{c,\pm}(z),\qquad S_\pm(z)=R_\pm(z)^{-1},
+$$
+
+and the rank-one difference has the form
+
+$$
+R_+(z)-R_-(z)=g r(z)vv^\top,
+$$
+
+where $g>0$ and $r$ is the scalar response in the prescribed-zero construction. The Schur complement of the positive interior block makes $S_\pm$ analytic through every $z\ge0$, including the centered value at $z=0$. The inverse-difference identity gives
+
+$$
+S_+(z)-S_-(z)=-g r(z)(S_+(z)v)(S_-(z)v)^\top.
+$$
+
+For $p\ge2$, choose the dipole realization of Theorem 20.1 and use the corresponding fixed nonconstant voltage profile $v$. Then
+
+$$
+ v^\top(S_+(z)-S_-(z))v
+ =-g r(z)(v^\top S_+(z)v)(v^\top S_-(z)v).
+$$
+
+Both scalar factors are positive for $z>0$ and at $z=0$ on the nonconstant voltage line. Thus the fixed-voltage admittance has exactly the prescribed nonnegative zeros with their multiplicities, and no other nonnegative zero. Its order agrees with the matrix order. The sharp $1/k$ age-to-zero stability exponent of Theorem 20.2 therefore transfers to this physical boundary measurement.
+
+For one port, write $R_\pm(z)=A/z+h_\pm(z)$ with $A=1/M_{\rm tot}$ and $h_\pm$ analytic at zero. Then
+
+$$
+S_\pm(z)=\frac{z}{A+zh_\pm(z)}.
+$$
+
+If $r$ has order $k$ at zero, the scalar one-port admittance difference has order exactly $k+2$ and leading coefficient $-g v^2M_{\rm tot}^2$ times the leading coefficient of $r$. A fixed voltage quadratic measurement contributes the additional factor $v^2$, hence the leading factor is $-g v^4M_{\rm tot}^2$. The centered multiport response and the one-port admittance consequently have distinct DC orders.
+
