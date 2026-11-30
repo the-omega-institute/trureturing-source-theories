@@ -1,0 +1,25 @@
+**Theorem 55.1 (Sharp rank-two input bound with noncommuting outputs).** Let $\Phi(X)=\sum_i \operatorname{Tr}(X E_i) A_i$ be a finite measure-and-prepare channel for a POVM $(E_i)$ and density matrices $A_i$. For density matrices $\tau,\sigma$ with $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$ and $\dim S\le2$, compress the effects to $S$. Set $p_i=\operatorname{Tr}\tau E_i$, $q_i=\operatorname{Tr}\sigma E_i$, $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, and use $K,m_i,\widetilde p$ from Theorem 54.1. Put $M=\sum_i m_i E_i$ on $S$ and let $R=\sqrt{\sigma}M\sqrt{\sigma}$ be the actual ordinary Petz return. Define
+$$
+\begin{aligned}
+\Delta &=D(\tau\Vert\sigma)-D(P\Vert Q),\\
+J_M&=\operatorname{Tr}\tau\log M-\sum_{i:p_i>0}p_i\log m_i,\\
+J_{\mathrm{CQ}}&=D(p\Vert q)-D(P\Vert Q)-D(p\Vert\widetilde p).
+\end{aligned}
+$$
+Use the logarithm on the positive support in the expectation against $\tau$. Both defects are nonnegative and
+$$
+\|\tau-R\|_1^2\le L_\star(\Delta-J_M-J_{\mathrm{CQ}})\le L_\star\Delta,
+\qquad L_\star=5.057691476174876\ldots
+$$
+with $L_\star$ defined in §48. The constant is sharp for both budgets even when $P,Q$ have rank two and $[P,Q]\ne0$.
+
+Proof. Since $\sigma$ is faithful on $S$, $q_i=0$ implies the compressed effect vanishes, and the remaining effects sum to $I_S$. The multiplier is $M=\Phi^*(K)$ on $S$. The return has trace $\sum_i q_i m_i=1$. Equivalently, the recovery of outcome $i$ through the measurement Petz map prepares $\sqrt{\sigma}E_i\sqrt{\sigma}/q_i$ with weight $\widetilde p_i$. When $P$ is faithful on $\operatorname{supp}Q$, all the retained $m_i$ are positive. Operator Jensen for $\log$ under the unital map from diagonal outcome functions to effects gives $\operatorname{Tr}\tau\log M\ge\sum_i p_i\log m_i$. Theorem 54.1 gives $J_{\mathrm{CQ}}\ge0$. In particular,
+$$
+\Delta-J_M-J_{\mathrm{CQ}}=D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M.
+$$
+Apply the homogeneous qubit estimate of Theorem 48.1, published in PR #116, with $U=\log(\sigma|_S)$, $V=\log M$ and $T=\tau$. Both masses are one, and its $\Omega$ is the actual return $R$.
+
+For singular $P$, use $\tau_\epsilon=(1-\epsilon)\tau+\epsilon\sigma$. The regularized $K_\epsilon$, $m_{i,\epsilon}$ and $M_\epsilon$ are $(1-\epsilon)$ times their original values plus $\epsilon$ times the corresponding identity or scalar one. If $F$ projects onto $\ker M$, positivity gives $FE_i=E_iF=0$ for $m_i>0$. For $p_i=0$, positivity gives $E_i\sqrt{\tau}=0$. Since $m_i>0$ for $p_i>0$, it follows from $\sum_i E_i=I_S$ that $F\sqrt{\tau}=0$. The kernel term in $\operatorname{Tr}\tau_\epsilon\log M_\epsilon$ is $\epsilon\operatorname{Tr}\sigma F\log\epsilon$. The scalar terms with $m_i=0$ are $\epsilon q_i\log\epsilon$. They vanish in the limit, and on the positive spectra the logarithm terms converge by continuity. The entropies on the fixed reference supports and the returned states converge as well, giving the two inequalities with the stated conventions.
+
+For sharpness use the faithful binary qubit family and its coordinate measurement in §§49–50, first preparing orthogonal qubit basis states. Both defects are zero there and the positive-loss quotient approaches $L_\star$. At each fixed member of this sequence tilt the second prepared vector by a sufficiently small nonzero angle. Linear independence of the two vectors and positive binary weights ensure rank two of both mixtures. Their commutator is $(p_0-q_0)[A_0,A_1]$, which is nonzero for a small nonzero tilt since $p_0\ne q_0$ in the family. For that member all powers, logarithms and the actual return vary continuously at zero tilt. Both denominators are positive there. Choose the angle so that each ratio changes by an error tending to zero along the sequence. Every tilted channel is a physical measure-and-prepare channel.
+

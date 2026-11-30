@@ -722,3 +722,78 @@ Sections 52–53 follow *petz-sharp-pair-collective-helstrom-proof.txt*, SHA-256
 Independent sshx review `petz-sharp-pair-transfers-01a1da1d-20261130`, attempt 1, approved both mathematical transfers and checked the exact rational fixture and Guţă–Kahn normalization. Its result has SHA-256 `ea67784e76e87b8373a6e6b73ae43da45f88db4931fe32020336c9be87375ae2`. These proofs enter the Theory ledger as outstanding for formal coverage. The novelty comparison is relative to the reviewed workspace results.
 
 ## 追加锚（本行以下为增补区）
+
+## 54. The ordinary Petz KL remainder for finite CQ preparations
+
+The preparation channel sends a classical label to a density matrix. Its ordinary Petz reverse map is a measurement, so the recovered likelihoods define a classical relative entropy.
+
+**Theorem 54.1 (Finite CQ ordinary Petz remainder).** Let $p,q$ be probability laws on a finite index set with $\operatorname{supp}p\subseteq\operatorname{supp}q$, and let $A_i$ be finite-dimensional density matrices. Omit outcomes with $q_i=0$. Set $P=\sum_i p_i A_i$, $Q=\sum_i q_i A_i$, and work on $\operatorname{supp}Q$. Put $K=Q^{-1/2} P Q^{-1/2}$ and $m_i=\operatorname{Tr} A_i K$. The ordinary Petz return of the preparation channel on $P$ is the law $\widetilde p_i=q_i m_i$. With natural logarithms,
+$$
+D(p\Vert q)-D(P\Vert Q)\ge D(p\Vert\widetilde p).
+$$
+More generally the sandwiched Rényi divergence satisfies
+$$
+D_\alpha^*(P\Vert Q)\le
+\frac{\log\!\left(\sum_{i:p_i>0}p_i m_i^{\alpha-1}\right)}{\alpha-1}
+\qquad (1<\alpha\le2),
+$$
+with equality at $\alpha=2$. The $A_i$ and the mixtures $P,Q$ may be noncommuting, and $P$ may be singular.
+
+Proof. The Petz reverse measurement on $\operatorname{supp}Q$ has effects $q_i Q^{-1/2}A_i Q^{-1/2}$. They sum to the identity there and give the stated return law on $P$. If $p_i>0$, then $P\ge p_i A_i$ implies $m_i\ge p_i\operatorname{Tr}[(Q^{-1/4}A_iQ^{-1/4})^2]>0$.
+
+Use only indices with $p_i>0$ in the interpolation. Write $B_i=p_i A_i$, $S_i=Q^{-1/4}B_iQ^{-1/4}$ and $g_{ij}=\operatorname{Tr}S_i S_j$. This is a symmetric entrywise nonnegative Gram matrix, since $S_i\ge0$. Its row sums are $\sum_j g_{ij}=p_i m_i$ by cyclicity of trace. Taking real parts in the Hilbert–Schmidt expansion, for complex coefficients $a_i$ we have
+$$
+\Big\|\sum_i a_iS_i\Big\|_2^2
+=\sum_{ij}g_{ij}\operatorname{Re}(\overline a_i a_j)
+\le\sum_i p_i m_i|a_i|^2,
+$$
+by $\operatorname{Re}(\overline a_i a_j)\le(|a_i|^2+|a_j|^2)/2$.
+
+On the strip $0\le\operatorname{Re}z\le1$ use the analytic family
+$$
+T_z(f)=Q^{-z/4}\Big(\sum_i m_i^{-z/2} f_iB_i\Big)Q^{-z/4}.
+$$
+The imaginary powers on the sides are unitary. On $\operatorname{Re}z=0$, the scalar powers have modulus one and the trace-norm triangle bound is $\|T_z(f)\|_1\le\sum_i p_i|f_i|$. On $\operatorname{Re}z=1$, after removing the unitary factors, apply the Gram estimate with $a_i=m_i^{-z/2} f_i$ to get $\|T_z(f)\|_2^2\le\sum_i p_i|f_i|^2$.
+
+For $0<\theta<1$ set $1/\alpha=1-\theta/2$ and let $\alpha'$ be the dual exponent. Normalize $f$ by $\sum_i p_i|f_i|^\alpha=1$. Use $f_i(z)=\operatorname{phase}(f_i)|f_i|^{\alpha(1-z/2)}$ with each zero entry identically zero. For any dual matrix $B=U\operatorname{diag}(s_j)V^\dagger$ of Schatten $\alpha'$ norm one, let $B(z)=V\operatorname{diag}(s_j^{\alpha' z/2})U^\dagger$ with zero singular entries kept zero. On the first boundary, $f(z)$ has $\ell^1(p)$ norm one and $B(z)$ has operator norm at most one. On the second, their $\ell^2(p)$ and Hilbert–Schmidt norms are one. Thus $\operatorname{Tr} B(z)T_z(f(z))$ has modulus at most one on both boundary lines. It is analytic and bounded on the strip because the real powers vary over bounded intervals and the nonzero bases are fixed. At $\theta$ the exponents are one and the pairing is with $B^\dagger$. The scalar three-lines lemma and Schatten duality give
+$$
+\|T_\theta(f)\|_\alpha\le \Big(\sum_i p_i|f_i|^\alpha\Big)^{1/\alpha}.
+$$
+The boundary estimates give the endpoints. With $\theta=2(1-1/\alpha)$ take $f_i=m_i^{\theta/2}$. The scalar powers cancel and the resulting matrix is $Q^{(1-\alpha)/(2\alpha)} P Q^{(1-\alpha)/(2\alpha)}$. Raising to the $\alpha$ power and taking logarithms gives the claimed Rényi estimate. At $\alpha=2$ the trace of the squared matrix is $\operatorname{Tr} P K=\sum_i p_i m_i$. As $\alpha\downarrow1$, the supported sandwiched Rényi divergence tends to $D(P\Vert Q)$ and the scalar limit is $\sum_i p_i\log m_i$. The latter is $D(p\Vert q)-D(p\Vert\widetilde p)$, proving the KL inequality.
+
+## 55. Sharp measure-and-prepare recovery for a rank-two input reference
+
+**Theorem 55.1 (Sharp rank-two input bound with noncommuting outputs).** Let $\Phi(X)=\sum_i \operatorname{Tr}(X E_i) A_i$ be a finite measure-and-prepare channel for a POVM $(E_i)$ and density matrices $A_i$. For density matrices $\tau,\sigma$ with $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$ and $\dim S\le2$, compress the effects to $S$. Set $p_i=\operatorname{Tr}\tau E_i$, $q_i=\operatorname{Tr}\sigma E_i$, $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, and use $K,m_i,\widetilde p$ from Theorem 54.1. Put $M=\sum_i m_i E_i$ on $S$ and let $R=\sqrt{\sigma}M\sqrt{\sigma}$ be the actual ordinary Petz return. Define
+$$
+\begin{aligned}
+\Delta &=D(\tau\Vert\sigma)-D(P\Vert Q),\\
+J_M&=\operatorname{Tr}\tau\log M-\sum_{i:p_i>0}p_i\log m_i,\\
+J_{\mathrm{CQ}}&=D(p\Vert q)-D(P\Vert Q)-D(p\Vert\widetilde p).
+\end{aligned}
+$$
+Use the logarithm on the positive support in the expectation against $\tau$. Both defects are nonnegative and
+$$
+\|\tau-R\|_1^2\le L_\star(\Delta-J_M-J_{\mathrm{CQ}})\le L_\star\Delta,
+\qquad L_\star=5.057691476174876\ldots
+$$
+with $L_\star$ defined in §48. The constant is sharp for both budgets even when $P,Q$ have rank two and $[P,Q]\ne0$.
+
+Proof. Since $\sigma$ is faithful on $S$, $q_i=0$ implies the compressed effect vanishes, and the remaining effects sum to $I_S$. The multiplier is $M=\Phi^*(K)$ on $S$. The return has trace $\sum_i q_i m_i=1$. Equivalently, the recovery of outcome $i$ through the measurement Petz map prepares $\sqrt{\sigma}E_i\sqrt{\sigma}/q_i$ with weight $\widetilde p_i$. When $P$ is faithful on $\operatorname{supp}Q$, all the retained $m_i$ are positive. Operator Jensen for $\log$ under the unital map from diagonal outcome functions to effects gives $\operatorname{Tr}\tau\log M\ge\sum_i p_i\log m_i$. Theorem 54.1 gives $J_{\mathrm{CQ}}\ge0$. In particular,
+$$
+\Delta-J_M-J_{\mathrm{CQ}}=D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M.
+$$
+Apply the homogeneous qubit estimate of Theorem 48.1, published in PR #116, with $U=\log(\sigma|_S)$, $V=\log M$ and $T=\tau$. Both masses are one, and its $\Omega$ is the actual return $R$.
+
+For singular $P$, use $\tau_\epsilon=(1-\epsilon)\tau+\epsilon\sigma$. The regularized $K_\epsilon$, $m_{i,\epsilon}$ and $M_\epsilon$ are $(1-\epsilon)$ times their original values plus $\epsilon$ times the corresponding identity or scalar one. If $F$ projects onto $\ker M$, positivity gives $FE_i=E_iF=0$ for $m_i>0$. For $p_i=0$, positivity gives $E_i\sqrt{\tau}=0$. Since $m_i>0$ for $p_i>0$, it follows from $\sum_i E_i=I_S$ that $F\sqrt{\tau}=0$. The kernel term in $\operatorname{Tr}\tau_\epsilon\log M_\epsilon$ is $\epsilon\operatorname{Tr}\sigma F\log\epsilon$. The scalar terms with $m_i=0$ are $\epsilon q_i\log\epsilon$. They vanish in the limit, and on the positive spectra the logarithm terms converge by continuity. The entropies on the fixed reference supports and the returned states converge as well, giving the two inequalities with the stated conventions.
+
+For sharpness use the faithful binary qubit family and its coordinate measurement in §§49–50, first preparing orthogonal qubit basis states. Both defects are zero there and the positive-loss quotient approaches $L_\star$. At each fixed member of this sequence tilt the second prepared vector by a sufficiently small nonzero angle. Linear independence of the two vectors and positive binary weights ensure rank two of both mixtures. Their commutator is $(p_0-q_0)[A_0,A_1]$, which is nonzero for a small nonzero tilt since $p_0\ne q_0$ in the family. For that member all powers, logarithms and the actual return vary continuously at zero tilt. Both denominators are positive there. Choose the angle so that each ratio changes by an error tending to zero along the sequence. Every tilted channel is a physical measure-and-prepare channel.
+
+## Sources and scope for §§54–55
+
+The analytic proof and rank-two transfer follow *petz-cq-log-remainder-interpolation-proof.txt*, SHA-256 `5f9d01f6328e73e5cc76d473c35803ec13bfb86899b6a47fa4a8919c61612cbf`. The independent sshx audit `petz-cq-log-remainder-interpolation-01a1da1d-20261130`, attempt 1, approved those exact source bytes. The homogeneous input inequality and the sharp binary family are credited to §§48–50 and PR #116. The Pro report `c6eb0e11-4fab-47d9-b193-830c56f592f8` treated commuting mixtures and left the noncommuting finite CQ inequality unsettled. The strip proof here was developed independently of that report. [Theory PR #116](https://github.com/the-omega-institute/trureturing-source-theories/pull/116)
+
+Li–Winter Eq. (17) is the classical KL remainder for the Bayes transpose. With commuting $P,Q$, diagonals of the $A_i$ in their common eigenbasis preserve $D(P\Vert Q)$ and the return weights $q_i m_i$, so that equation gives the commuting specialization. Berta–Lemm–Wilde Theorem 1 supplies a general recovery bound using the ordinary transpose map with the difference of operator logarithms and the resulting fidelity estimate. Müller-Lennert et al., Theorem 5, gives the supported order-one limit used above. [Li–Winter](https://arxiv.org/abs/1410.4184) · [Berta–Lemm–Wilde](https://arxiv.org/abs/1412.4067v3) · [Müller-Lennert et al.](https://arxiv.org/abs/1306.3142v4)
+
+The general ordinary-Petz fidelity counterexample of Bhattacharya uses a quantum source and a pinching channel. The sharp extension in §55 has a measure-and-prepare hypothesis and concerns input reference rank. The unrestricted output-rank coefficients $C(2)$ and $C(3)$ and bibliographic priority for the noncommuting CQ result remain open here. Formal coverage is outstanding. [Bhattacharya](https://arxiv.org/abs/2309.02074v4)
+
+## 追加锚（本行以下为增补区）
