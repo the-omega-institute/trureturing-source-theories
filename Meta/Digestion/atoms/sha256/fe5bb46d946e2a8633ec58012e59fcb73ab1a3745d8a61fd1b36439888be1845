@@ -1,0 +1,51 @@
+**Theorem 73.1 (Hierarchical bound for every fixed faithful qubit pair).** Fix a faithful qubit density $P$ and a faithful effect $0<D\le I$ with
+
+$$
+D=\begin{pmatrix}u&h\\\bar h&v\end{pmatrix},\qquad
+Q_q=\operatorname{diag}(q,1-q),\qquad S_q=\sqrt{Q_q}D\sqrt{Q_q}.
+$$
+
+Allow complex entries in both $P$ and $D$. At each $q$ take the rare-flag first variations from Lemma 68.1. Both coefficients converge as $q\downarrow0$ at fixed $P,D$. Write $B_*=\lim_{q\downarrow0}B_q$ and $\Delta_*=\lim_{q\downarrow0}\Delta_q$. Then $B_*\le2\Delta_*$, with strict inequality at every such pair with $\Delta_*>0$. The supremum over those fixed faithful pairs of $B_*/\Delta_*$ is $2$. At intensity scale $\lambda$, the limiting marked-Poisson root affinity is $\exp(-\lambda B_*/2)\ge\exp(-\lambda\Delta_*)$, with the same sharp coefficient on the scale of minus twice the log of root affinity per unit total minimum entropy loss.
+
+Let $k=\det D=uv-|h|^2>0$ and set
+
+$$
+C=\operatorname{diag}(\sqrt{k/v},\sqrt v),\qquad
+L=\begin{pmatrix}\sqrt{k/v}&0\\\bar h/\sqrt v&\sqrt v\end{pmatrix}.
+$$
+
+The positive square root of $S_q$ is $(S_q+\sqrt{\det S_q}\,I)/\sqrt{\operatorname{Tr}S_q+2\sqrt{\det S_q}}$ by Cayley–Hamilton. After right multiplication by $Q_q^{-1/2}$ the entries in row order in its numerator are
+
+$$
+\sqrt q\,u+\sqrt{(1-q)k},\quad \sqrt q\,h,\quad
+\sqrt{1-q}\,\bar h,\quad \sqrt{1-q}\,v+\sqrt{qk}.
+$$
+
+The denominator tends to $\sqrt v$, so $T_q\to L$, $L^\dagger L=D$, and $Y_q\to Y_*=LPL^\dagger$. The two eigenvalues of $S_q$ are $v+O(q)$ and $qk/v+O(q^2)$, by its trace and determinant and the two-dimensional eigenvalue formula. The explicit larger spectral projector differs from the projection on the second axis by $O(\sqrt q)$ off-diagonal and $O(q)$ on the diagonal. In $\log S_q$ the projector error is multiplied by the log eigenvalue difference, so it is $O(\sqrt q\,|\log q|)$. Subtracting $\log Q_q$ leaves the limit $\log C^2$. Thus $W_q\to W_*=\exp(\log C^2+\log P)$. The log derivative has diagonal entries $u,v$ on $S_q$ and the off-diagonal entries of $D$ multiplied by $\sqrt{q(1-q)}\log((1-q)/q)/(1-2q)\to0$. Therefore $a_q\to a_*=\operatorname{Tr}P\operatorname{diag}(u,v)$. Also $r_q=\operatorname{Tr}PD$. Continuity of root fidelity gives $B_*=d_B(W_*,Y_*)^2$ and $\Delta_*=a_*-g_*$, where $g_*=\operatorname{Tr}W_*$.
+
+For Hermitian $A,H$ with $H$ having at most two eigenvalues, the exponential overlap satisfies
+
+$$
+\operatorname{Re}\operatorname{Tr}\bigl(e^{(A+H)/2}e^{A/2}e^{H/2}\bigr)
+\ \ge\ \operatorname{Tr}e^{A+H}.
+$$
+
+To prove it, remove a scalar from $H$, which scales both sides equally, and write $H=bE$ for a projection $E$. The scalar case $b=0$ gives equality. For $b\ne0$ put $J=A+H$ and $f(s)=\operatorname{Tr}(e^{sJ}e^{(1-s)A})$. In eigenbases $(x_i)$ and $(y_j)$ of $J$ and $A$, respectively, let $\rho_{ij}$ be their eigenvalue differences and let $a_j$ be the eigenvalues of $A$. Then
+
+$$
+f''(s)-bf'(s)=\sum_{i,j} k_{ij}e^{s\rho_{ij}},\qquad
+k_{ij}=|\langle x_i,y_j\rangle|^2 e^{a_j}\rho_{ij}(\rho_{ij}-b).
+$$
+
+The identity $\langle x_i,H y_j\rangle=\rho_{ij}\langle x_i,y_j\rangle$ gives $f'(s)=\operatorname{Tr}(e^{sJ}H e^{(1-s)A})$ and $f''(s)=\operatorname{Tr}(e^{sJ}H e^{(1-s)A}H)$. At each endpoint, $H^2=bH$ and cyclicity give $f''-bf'=0$. Thus the signed sum of any affine function of $e^{\rho_{ij}}$ with coefficients $k_{ij}$ vanishes. Subtract from $y^s$ the secant joining its values at $1,e^b$. For $0<s<1$ the difference is nonnegative inside the interval and nonpositive outside, while $k_{ij}$ has the opposite signs on those sets. Hence $f''-bf'\le0$. The inequality is strict for $[A,H]\ne0$ because $\langle x_i,[A,J]y_j\rangle=\rho_{ij}(\rho_{ij}-b)\langle x_i,y_j\rangle$. Integrating the monotonicity of $e^{-bs}f'(s)$ from $1/2$ to $1$ gives $f(1)\le f(1/2)+(e^{b/2}-1)f'(1/2)/b$. Substitution of the exponential of $bE$ proves the overlap bound.
+
+Apply the overlap to $A=\log C^2$, $H=\log P$. With $Y_0=CPC$ and $a_0=\operatorname{Tr}Y_0$, it gives $F(W_*,Y_0)=\|\sqrt{W_*} C\sqrt P\|_1\ge g_*$. The upper bound $\sqrt{g_*a_0}$ on this fidelity gives $a_0\ge g_*$, and $d_B(W_*,Y_0)^2\le a_0-g_*$. Using amplitudes $C\sqrt P,L\sqrt P$ gives
+
+$$
+d_B(Y_0,Y_*)^2\le\|(L-C)\sqrt P\|_2^2=|h|^2 P_{11}/v=a_*-a_0 ,
+$$
+
+where $P_{11}$ is the first diagonal entry. The Bures triangle inequality and $(\sqrt{x}+\sqrt{y})^2\le2(x+y)$ give $B_*\le2(a_*-g_*)$. If $h\ne0$, the amplitude cross product $\sqrt P C L\sqrt P$ is invertible and non-Hermitian, since $CL$ is triangular with a nonzero lower off-diagonal entry. For an invertible matrix $M$, equality in $\operatorname{Re}\operatorname{Tr}M\le\|M\|_1$ forces its unitary polar factor to be the identity, by expanding the trace in an eigenbasis of $|M|$. Hence the chosen amplitudes give a strictly larger cost than the Bures minimum, yielding strictness in the bound for $B_*$. If $h=0$, then $L=C$ and $B_*\le\Delta_*$, which gives strictness against $2\Delta_*$ whenever $\Delta_*>0$.
+
+For sharpness let $D_\epsilon$ have diagonal $1/2$ and off-diagonal $1/2-\epsilon$, and let $P_\eta$ have eigenvalues $1-\eta,\eta$ on the symmetric and antisymmetric unit vectors, respectively, with $0<\epsilon,\eta<1/2$. First take $q\downarrow0$ at each fixed pair. Then at fixed $\eta$ take $\epsilon\downarrow0$. The limit of $C^2$ is $\operatorname{diag}(0,1/2)$, with its first entry before the limit equal to $2\epsilon(1-\epsilon)$, and $L$ tends to the matrix with zero first row and second row $(1,1)/\sqrt2$. Thus $Y_*\to(1-\eta)E_{22}$. The first diagonal of $\log P_\eta+\log C^2$ tends to $-\infty$, the second stays at $\log(1/2)+(\log(1-\eta)+\log\eta)/2$, and the coupling is fixed. The eigenvalue and projector argument of Theorem 71.2 gives $W_*\to\tfrac12\sqrt{\eta(1-\eta)}\,E_{22}$. Since $a_*=1/2$, subsequently taking $\eta\downarrow0$ gives $B_*\to1$ and $\Delta_*\to1/2$. This approaches $2$ by fixed faithful pairs evaluated after the $q$ limit. The affinity identity of §69 gives the stated normalization at scale $\lambda$, where the total loss tends to $\lambda\Delta_*$.
+

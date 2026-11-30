@@ -1,0 +1,29 @@
+**Proposition 72.1 (Mixed-state off-diagonal field criterion).** For faithful $P,Q,S$, write $H=\log S-\log Q$. In an eigenbasis of $P$ diagonalize the compression of $H$ within each repeated eigenspace of $P$. Let $H_{\mathrm{diag}}$ be the diagonal in this basis, set $W_0=\exp(\log P+H_{\mathrm{diag}})$ and $e=g-\operatorname{Tr}W_0$. With $c=c(Q)$,
+
+$$
+\begin{aligned}
+0\le e&\le \tfrac12 e^M\|H-H_{\mathrm{diag}}\|_2^2,\qquad
+M=\max\{\lambda_{\max}(\log P+H_{\mathrm{diag}}),\lambda_{\max}(\log P+H)\},\\
+\sqrt B&\le \sqrt e+\sqrt{c(\Delta+e)} .
+\end{aligned}
+$$
+
+Consequently $[P,H]=0$ suffices for $B\le c\Delta$. For $\Delta>0$ and $\xi>0$, excess $B/\Delta>c+\xi$ requires
+
+$$
+\frac e\Delta >
+\left(\frac{\xi}{\sqrt{c+\xi}+\sqrt{c(1+\xi)}}\right)^2 .
+$$
+
+For faithful $X,Z$ use the unnormalized relative entropy
+
+$$
+D_+(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)-\operatorname{Tr}X+\operatorname{Tr}Z .
+$$
+
+The trace of $W_0(H-H_{\mathrm{diag}})$ is zero, so $D_+(W_0\Vert W)=e$. To see that $d_B(X,Z)^2\le D_+(X\Vert Z)$, put $x=\operatorname{Tr}X$, $y=\operatorname{Tr}Z$, $f=F(X/x,Z/y)$ and $u=\sqrt{y/x}\,f$. Applying $D(X/x\Vert Z/y)\ge-2\log f$ and subtracting $d_B(X,Z)^2$ leaves a lower bound $2x(u-1-\log u)\ge0$.
+
+Write $P=\sum_i p_i v_i v_i^\dagger$ in the chosen basis. The pair $W_0,Y$ is the mixture with weights $p_i$ of the pure endpoint pairs of Theorem 71.2 for the vectors $v_i$. The quantities $a$ and $\operatorname{Tr}W_0$ are the corresponding averages of $a_i$ and $g_i$. Joint concavity and homogeneity of root fidelity give joint convexity of $d_B^2$, so $d_B(W_0,Y)^2\le c(a-\operatorname{Tr}W_0)$. In dimension one the endpoint pairs agree and this bound holds directly. For amplitude factors $X=AA^\dagger$, $Z=DD^\dagger$, singular value decomposition gives $d_B(X,Z)=\min_U\|A-DU\|_2$ over complex unitaries $U$. Indeed the cross-term maximum is $\|A^\dagger D\|_1=F(X,Z)$ by unitary polar factorizations, including rank-deficient factors by unitary extension. Composing the minimizing unitaries gives the triangle inequality, yielding the bound on $\sqrt B$. When $[P,H]=0$ the chosen basis gives $e=0$. For $\Delta>0$, divide the bound by $\sqrt\Delta$. The increasing function $x+\sqrt{c(1+x^2)}$ on $x\ge0$ takes the value $\sqrt{c+\xi}$ at $x=\xi/(\sqrt{c+\xi}+\sqrt{c(1+\xi)})$. This yields the excess criterion.
+
+For the upper bound on $e$, let $V=H-H_{\mathrm{diag}}$ and $A(s)=\log P+H_{\mathrm{diag}}+sV$. The first derivative of $\operatorname{Tr}\exp A(s)$ at zero is $\operatorname{Tr}W_0V=0$. At $s\in[0,1]$ its second derivative is $\operatorname{Tr}V\,\mathrm D\exp_{A(s)}[V]$. In an eigenbasis of $A(s)$, each squared entry of $V$ carries an exponential divided difference bounded above by $e^M$, since the largest eigenvalue on the segment is at most $M$. Integrating that bound with weight $1-s$ gives the estimate.
+

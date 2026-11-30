@@ -1,0 +1,36 @@
+**Theorem 71.2 (Sharp actual pure-endpoint coefficient).** Fix $Q>0$ on $\mathbb C^d$ with $d\ge2$, and take the rare-flag coefficient limit of Lemma 68.1 at each faithful tuple before taking $P_\eta=(1-\eta)vv^\dagger+\eta I/d$ to the pure state $vv^\dagger$, for a unit vector $v$ and fixed $S>0$. At this endpoint
+
+$$
+g=\exp\langle v,(\log S-\log Q)v\rangle,\quad
+W=g\,vv^\dagger,\quad Y=Tvv^\dagger T^\dagger,\quad
+a=\langle v,\mathrm D\log_Q[S]v\rangle .
+$$
+
+The endpoint coefficients satisfy $B\le c(Q)\Delta$. The supremum of $B/\Delta$ over positive-loss pure endpoints at this fixed $Q$ is $c(Q)$, also with $0<S\le Q$. Faithful tuples at the same fixed $Q$ approach this ratio with $g/a\to0$.
+
+For convergence of $W$, use the decomposition into $\mathbb C v$ and its orthogonal complement in $\log P_\eta+\log S-\log Q$. The first diagonal entry tends to $\langle v,(\log S-\log Q)v\rangle$. The complementary block tends uniformly to $-\infty$ and the coupling stays bounded. By the variational lower bound for the top eigenvalue, the inverse gap to the complementary block tends to zero. The complementary eigenvector equation bounds the complementary component by the coupling norm times this inverse gap times the first component. The first eigenvector equation then gives convergence of the top eigenvalue to the finite diagonal limit. The min-max principle bounds all other eigenvalues above by the complementary maximum. Exponentiating gives $W\to gvv^\dagger$. The other limits follow from linearity in $P_\eta$ and continuity of root fidelity.
+
+Put $u=\sqrt g$ and $\beta=\langle v,\mathrm D\log_{\sqrt Q}[\sqrt S]v\rangle$. The supporting tangent inequality for the operator-concave logarithm at $\sqrt Q$, evaluated on $\lambda\sqrt S$, gives $\log\lambda+\log u\le\lambda\beta-1$. At $\lambda=1/u$ this gives $\beta\ge u$. In a $Q$-eigenbasis, including when eigenvalues coincide, the log divided differences give
+
+$$
+\mathrm D\log_Q[\sqrt S\sqrt Q+\sqrt Q\sqrt S]
+=2\,\mathrm D\log_{\sqrt Q}[\sqrt S].
+$$
+
+Also $\mathrm D\log_Q[Q]=I$. With $E=\sqrt S-u\sqrt Q$, it follows that
+
+$$
+\langle v,\mathrm D\log_Q[E^2]v\rangle=a+g-2u\beta\le a-g.
+$$
+
+Theorem 71.1 applied to $E^2$ bounds $\|(T-uI)v\|^2$ by $c(Q)\Delta$. The rank-one formula $F(W,Y)=u|\langle v,Tv\rangle|$ yields $B\le\|(T-uI)v\|^2$.
+
+For sharpness when $m\ge2$, take $z=G^{-1}\mathbf 1$. On one chosen coordinate per spectral block take $v$ unit with all these coordinates nonzero, put $w_i=z_i/\overline{v_i}$ on those lines, and let $s=\sqrt Q w$. Choose $v$ with $s$ and $v$ nonparallel. In fact $z$ has at least two nonzero coordinates, since a single nonzero coordinate would make the corresponding column of $G$ constant while each off-diagonal is strictly below one. Varying the ratio of the magnitudes of two such $v_i$ ensures nonparallelism. For $S_\epsilon=ss^\dagger+\epsilon I$, after taking the pure endpoint at each fixed $\epsilon>0$, the log derivative and the Petz trace give
+
+$$
+a\longrightarrow z^\dagger Gz=c(Q),\qquad
+r\longrightarrow|\mathbf 1^\dagger z|^2=c(Q)^2 .
+$$
+
+The component of $v$ orthogonal to $s$ gives a strictly positive weight on $\log\epsilon$ in $\langle v,\log S_\epsilon\,v\rangle$, so $g\to0$. The bound $F(W,Y)\le\sqrt{gr}$ yields the claimed ratio. If $m=1$, choose nonparallel $v,s$ with nonzero overlap, possible for $d\ge2$. Then $a=r$ with a positive limit and the same vanishing $g$ gives the ratio $1$. Positive scalar rescaling of $S$ multiplies $W,Y,a$ by the same scalar, so it permits $S\le Q$. At each fixed $S_\epsilon$ the endpoint is approached by faithful $P_\eta$. Taking these parameters successively gives faithful coefficients with positive loss and the stated small-$g/a$ behavior.
+

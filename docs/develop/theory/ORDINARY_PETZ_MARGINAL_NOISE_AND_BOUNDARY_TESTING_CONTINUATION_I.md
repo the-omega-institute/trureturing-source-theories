@@ -1654,3 +1654,229 @@ The corrected manuscript input is *petz-marginal-matched-gibbs-rare-flag-proof.t
 The fixed-marginal variational problem draws on the prior *petz-constrained-pressure/proof.txt*. The earlier *petz-conditional-gibbs-retained-qubit-arbitrarily-small.txt* treats the multiplier fixed at $\log P-\log Q$. General C(2), C(3), strict-excess compression and upper sharpness of the rare-flag fidelity ratio remain outstanding. Formal coverage is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 71. Sharp retained log-kernel bound and the pure endpoint
+
+Use $P,Q,S,W,Y,g,r,a$ from Lemma 68.1. Put $T=\sqrt S\,Q^{-1/2}$, $\Delta=a-g$ and $B=g+r-2F(W,Y)$. Thus $\Delta$ and $B$ are the respective coefficients of the true minimum entropy loss and of $-2\log F(\Omega(t),R(t))$, with the coefficient limit taken at fixed faithful parameters. For positive matrices let $d_B(X,Z)^2=\operatorname{Tr}X+\operatorname{Tr}Z-2F(X,Z)$. The norm $\|\cdot\|_2$ below is Hilbert–Schmidt.
+
+**Theorem 71.1 (Sharp fixed-spectrum positive-map constant).** Let $q_1,\ldots,q_m$ be the distinct eigenvalues of $Q$, and let $J=\mathbf 1\mathbf 1^\dagger$ for the vector of $m$ ones. Define
+
+$$
+\begin{aligned}
+G_{ij}&=\sqrt{q_iq_j}\,\frac{\log q_i-\log q_j}{q_i-q_j}\quad(i\ne j),
+& G_{ii}&=1,\\
+c(Q)&=\mathbf 1^\dagger G^{-1}\mathbf 1 .
+\end{aligned}
+$$
+
+Then $G>0$ and $1\le c(Q)\le m$. The smallest constant $c$ for which
+
+$$
+Q^{-1/2}ZQ^{-1/2}\ \preceq\ c\,\mathrm D\log_Q[Z]\qquad(Z\succeq0)
+$$
+
+is $c(Q)$, also when tested only on $Z>0$. In particular, $r\le c(Q)a$. When $g/a\to0$ the limsup of $B/\Delta$ is at most $c(Q)$ for fixed $Q$, and at most $m$ even when $Q$ varies with $m$ held fixed. For two distinct eigenvalues $c(Q)=2/(1+G_{12})$. If every distinct log-spectral separation diverges in absolute value at fixed $m$, then $c(Q)\to m$.
+
+The resolvent formula of Theorem 68.2 expresses $G$ as the Gram matrix of $x\mapsto\sqrt{q_i}/(q_i+x)$ on $(0,\infty)$. Any linear dependence gives an identity of rational functions. Clearing denominators and evaluating at their distinct poles shows that all coefficients vanish. For the bound $G\succeq J/m$, specialize the frozen logistic Fourier Gram `PetzLogisticEvaluation.exact_gram_factorization` to frequencies $\log q_i$. Its entry at frequency difference $2s$ is $s/\sinh s$ with value one at zero, the displayed $G_{ij}$. The frozen `PetzLogisticEvaluation.weighted_evaluation` inequality bounds the squared modulus of the sum of any complex coefficients by $m$ times their $G$ quadratic form. Equivalently, the Gram factorization represents $G$ as the entrywise squared modulus of a unit-vector Gram. The weighted quadratic form is the squared Hilbert–Schmidt norm of a sum of rank-one projections with those coefficients. Its trace is their sum, so Hilbert–Schmidt Cauchy–Schwarz in dimension at most $m$ gives the same bound. [Frozen Gram and evaluation declarations](https://github.com/the-omega-institute/trureturing/blob/dev/Golden/Frozen/state/D5/S3/Analytic/PetzLogisticEvaluation.lean.json)
+
+Congruence by $G^{-1/2}$ makes $cG\succeq J$ equivalent to dominance by $cI$ of the rank-one matrix with vector $G^{-1/2}\mathbf 1$. Its eigenvalue is $c(Q)$. The diagonal entries imply $c(Q)\ge1$. In spectral blocks, the two sides of the map inequality differ by the Schur multiplier $cG-J$ applied to $Q^{-1/2}ZQ^{-1/2}$. Factoring $cG-J$ as a sum of outer products writes the multiplier as a sum of congruences by operators scalar on each spectral block. Conversely, test on a rank-one $Z$ whose vector has a nonzero coordinate on one chosen line of each spectral block. Compression to these lines and inverse diagonal congruence recover $cG-J\succeq0$. Testing with $Z+\epsilon I$ and taking $\epsilon\downarrow0$ proves the faithful-input assertion.
+
+Taking the trace against $P$ at $Z=S$ gives $r\le c(Q)a$. If $s=g/a<1$, then $B/\Delta\le(c(Q)+s)/(1-s)$ by positivity of $F$. The two limits follow. With two eigenvalues, $\mathbf 1$ is an eigenvector of $G$ of eigenvalue $1+G_{12}$. With diverging separations the off-diagonal $s/\sinh s$ tends to zero, so $G^{-1}\to I$.
+
+**Theorem 71.2 (Sharp actual pure-endpoint coefficient).** Fix $Q>0$ on $\mathbb C^d$ with $d\ge2$, and take the rare-flag coefficient limit of Lemma 68.1 at each faithful tuple before taking $P_\eta=(1-\eta)vv^\dagger+\eta I/d$ to the pure state $vv^\dagger$, for a unit vector $v$ and fixed $S>0$. At this endpoint
+
+$$
+g=\exp\langle v,(\log S-\log Q)v\rangle,\quad
+W=g\,vv^\dagger,\quad Y=Tvv^\dagger T^\dagger,\quad
+a=\langle v,\mathrm D\log_Q[S]v\rangle .
+$$
+
+The endpoint coefficients satisfy $B\le c(Q)\Delta$. The supremum of $B/\Delta$ over positive-loss pure endpoints at this fixed $Q$ is $c(Q)$, also with $0<S\le Q$. Faithful tuples at the same fixed $Q$ approach this ratio with $g/a\to0$.
+
+For convergence of $W$, use the decomposition into $\mathbb C v$ and its orthogonal complement in $\log P_\eta+\log S-\log Q$. The first diagonal entry tends to $\langle v,(\log S-\log Q)v\rangle$. The complementary block tends uniformly to $-\infty$ and the coupling stays bounded. By the variational lower bound for the top eigenvalue, the inverse gap to the complementary block tends to zero. The complementary eigenvector equation bounds the complementary component by the coupling norm times this inverse gap times the first component. The first eigenvector equation then gives convergence of the top eigenvalue to the finite diagonal limit. The min-max principle bounds all other eigenvalues above by the complementary maximum. Exponentiating gives $W\to gvv^\dagger$. The other limits follow from linearity in $P_\eta$ and continuity of root fidelity.
+
+Put $u=\sqrt g$ and $\beta=\langle v,\mathrm D\log_{\sqrt Q}[\sqrt S]v\rangle$. The supporting tangent inequality for the operator-concave logarithm at $\sqrt Q$, evaluated on $\lambda\sqrt S$, gives $\log\lambda+\log u\le\lambda\beta-1$. At $\lambda=1/u$ this gives $\beta\ge u$. In a $Q$-eigenbasis, including when eigenvalues coincide, the log divided differences give
+
+$$
+\mathrm D\log_Q[\sqrt S\sqrt Q+\sqrt Q\sqrt S]
+=2\,\mathrm D\log_{\sqrt Q}[\sqrt S].
+$$
+
+Also $\mathrm D\log_Q[Q]=I$. With $E=\sqrt S-u\sqrt Q$, it follows that
+
+$$
+\langle v,\mathrm D\log_Q[E^2]v\rangle=a+g-2u\beta\le a-g.
+$$
+
+Theorem 71.1 applied to $E^2$ bounds $\|(T-uI)v\|^2$ by $c(Q)\Delta$. The rank-one formula $F(W,Y)=u|\langle v,Tv\rangle|$ yields $B\le\|(T-uI)v\|^2$.
+
+For sharpness when $m\ge2$, take $z=G^{-1}\mathbf 1$. On one chosen coordinate per spectral block take $v$ unit with all these coordinates nonzero, put $w_i=z_i/\overline{v_i}$ on those lines, and let $s=\sqrt Q w$. Choose $v$ with $s$ and $v$ nonparallel. In fact $z$ has at least two nonzero coordinates, since a single nonzero coordinate would make the corresponding column of $G$ constant while each off-diagonal is strictly below one. Varying the ratio of the magnitudes of two such $v_i$ ensures nonparallelism. For $S_\epsilon=ss^\dagger+\epsilon I$, after taking the pure endpoint at each fixed $\epsilon>0$, the log derivative and the Petz trace give
+
+$$
+a\longrightarrow z^\dagger Gz=c(Q),\qquad
+r\longrightarrow|\mathbf 1^\dagger z|^2=c(Q)^2 .
+$$
+
+The component of $v$ orthogonal to $s$ gives a strictly positive weight on $\log\epsilon$ in $\langle v,\log S_\epsilon\,v\rangle$, so $g\to0$. The bound $F(W,Y)\le\sqrt{gr}$ yields the claimed ratio. If $m=1$, choose nonparallel $v,s$ with nonzero overlap, possible for $d\ge2$. Then $a=r$ with a positive limit and the same vanishing $g$ gives the ratio $1$. Positive scalar rescaling of $S$ multiplies $W,Y,a$ by the same scalar, so it permits $S\le Q$. At each fixed $S_\epsilon$ the endpoint is approached by faithful $P_\eta$. Taking these parameters successively gives faithful coefficients with positive loss and the stated small-$g/a$ behavior.
+
+## 72. Mixed-state off-diagonal field and the weighted-amplitude obstruction
+
+**Proposition 72.1 (Mixed-state off-diagonal field criterion).** For faithful $P,Q,S$, write $H=\log S-\log Q$. In an eigenbasis of $P$ diagonalize the compression of $H$ within each repeated eigenspace of $P$. Let $H_{\mathrm{diag}}$ be the diagonal in this basis, set $W_0=\exp(\log P+H_{\mathrm{diag}})$ and $e=g-\operatorname{Tr}W_0$. With $c=c(Q)$,
+
+$$
+\begin{aligned}
+0\le e&\le \tfrac12 e^M\|H-H_{\mathrm{diag}}\|_2^2,\qquad
+M=\max\{\lambda_{\max}(\log P+H_{\mathrm{diag}}),\lambda_{\max}(\log P+H)\},\\
+\sqrt B&\le \sqrt e+\sqrt{c(\Delta+e)} .
+\end{aligned}
+$$
+
+Consequently $[P,H]=0$ suffices for $B\le c\Delta$. For $\Delta>0$ and $\xi>0$, excess $B/\Delta>c+\xi$ requires
+
+$$
+\frac e\Delta >
+\left(\frac{\xi}{\sqrt{c+\xi}+\sqrt{c(1+\xi)}}\right)^2 .
+$$
+
+For faithful $X,Z$ use the unnormalized relative entropy
+
+$$
+D_+(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)-\operatorname{Tr}X+\operatorname{Tr}Z .
+$$
+
+The trace of $W_0(H-H_{\mathrm{diag}})$ is zero, so $D_+(W_0\Vert W)=e$. To see that $d_B(X,Z)^2\le D_+(X\Vert Z)$, put $x=\operatorname{Tr}X$, $y=\operatorname{Tr}Z$, $f=F(X/x,Z/y)$ and $u=\sqrt{y/x}\,f$. Applying $D(X/x\Vert Z/y)\ge-2\log f$ and subtracting $d_B(X,Z)^2$ leaves a lower bound $2x(u-1-\log u)\ge0$.
+
+Write $P=\sum_i p_i v_i v_i^\dagger$ in the chosen basis. The pair $W_0,Y$ is the mixture with weights $p_i$ of the pure endpoint pairs of Theorem 71.2 for the vectors $v_i$. The quantities $a$ and $\operatorname{Tr}W_0$ are the corresponding averages of $a_i$ and $g_i$. Joint concavity and homogeneity of root fidelity give joint convexity of $d_B^2$, so $d_B(W_0,Y)^2\le c(a-\operatorname{Tr}W_0)$. In dimension one the endpoint pairs agree and this bound holds directly. For amplitude factors $X=AA^\dagger$, $Z=DD^\dagger$, singular value decomposition gives $d_B(X,Z)=\min_U\|A-DU\|_2$ over complex unitaries $U$. Indeed the cross-term maximum is $\|A^\dagger D\|_1=F(X,Z)$ by unitary polar factorizations, including rank-deficient factors by unitary extension. Composing the minimizing unitaries gives the triangle inequality, yielding the bound on $\sqrt B$. When $[P,H]=0$ the chosen basis gives $e=0$. For $\Delta>0$, divide the bound by $\sqrt\Delta$. The increasing function $x+\sqrt{c(1+x^2)}$ on $x\ge0$ takes the value $\sqrt{c+\xi}$ at $x=\xi/(\sqrt{c+\xi}+\sqrt{c(1+\xi)})$. This yields the excess criterion.
+
+For the upper bound on $e$, let $V=H-H_{\mathrm{diag}}$ and $A(s)=\log P+H_{\mathrm{diag}}+sV$. The first derivative of $\operatorname{Tr}\exp A(s)$ at zero is $\operatorname{Tr}W_0V=0$. At $s\in[0,1]$ its second derivative is $\operatorname{Tr}V\,\mathrm D\exp_{A(s)}[V]$. In an eigenbasis of $A(s)$, each squared entry of $V$ carries an exponential divided difference bounded above by $e^M$, since the largest eigenvalue on the segment is at most $M$. Integrating that bound with weight $1-s$ gives the estimate.
+
+**Proposition 72.2 (Faithful counterexample to the weighted-amplitude inequality).** Let $M_P=\sqrt Q\,\mathrm D\log_Q[P]\sqrt Q$. The proposed inequality
+
+$$
+\min_{XPX^\dagger=W}\operatorname{Tr}((T-X)M_P(T-X)^\dagger)\le\Delta
+$$
+
+fails at faithful real qubit matrices with $0<S\le Q$ and $31/1000<\Delta<32/1000$. At the tuple below the left side exceeds $\Delta+1/100$ even with $X$ complex. The motivation for this sufficient condition is $P\preceq c(Q)M_P$ by Theorem 71.1 and the Bures minimum over the same $X$ weighted by $P$.
+
+Take
+
+$$
+\begin{aligned}
+q&=1/500000,& Q&=\operatorname{diag}(q,1-q),
+& u&=(37,-5)^{\mathsf T}/\sqrt{1394},& v&=(2,-17)^{\mathsf T}/\sqrt{293},\\
+P&=(1-2/5000000)uu^\dagger+I/5000000,&
+D&=(1-2/15625)vv^\dagger+I/15625,& S&=\sqrt Q\,D\sqrt Q .
+\end{aligned}
+$$
+
+Both $P$ and $Q$ have trace one, and $0<D<I$, so $Q-tS>0$ for $0<t<1$. In this eigenbasis of $Q$, the entries of $M_P$ are $G_{ij}P_{ij}$ from Theorem 71.1. Self-adjointness of the log derivative in the trace pairing follows from its resolvent integral. Thus $\operatorname{Tr}(TM_PT^\dagger)=\operatorname{Tr}(M_PD)=a$. Faithfulness gives exactly the admissible matrices $X=\sqrt W\,U P^{-1/2}$ with $U$ unitary. Put $C=P^{-1/2}M_PP^{-1/2}$ and $L=\sqrt W\,T M_PP^{-1/2}$. Expanding the objective and subtracting $\Delta$ gives
+
+$$
+\operatorname{Tr}(W U C U^\dagger)+g-2\operatorname{Re}\operatorname{Tr}(LU^\dagger)
+\ \ge\
+\lambda_{\max}(W)\lambda_{\min}(C)+\lambda_{\min}(W)\lambda_{\max}(C)+g-2\|L\|_1 .
+$$
+
+The squared moduli of $U$ between the two eigenbases make a doubly stochastic matrix, so the least possible trace pairing uses opposite eigenvalue order. Trace-norm duality bounds the cross term for every complex unitary.
+
+The interval replay uses `mpmath` 1.3.0 with `iv.dps = 75` and constructs the displayed rational projectors directly as $ww^{\mathsf T}/(w^{\mathsf T}w)$ for the integer vectors. For a real symmetric $2\times2$ matrix $A$, compute the midpoint $m=\operatorname{Tr}A/2$, radius $v=\sqrt{((A_{11}-A_{22})/2)^2+A_{12}^2}$ and $\lambda_+=m+v$. Use $\lambda_-=\det A/\lambda_+$ for positive matrices and $m-v$ for the Gibbs exponent. Apply the interpolation formula of §70 for $\log$, $\exp$, $x\mapsto\sqrt x$, $x\mapsto1/\sqrt x$ and $x\mapsto e^{x/2}$. Evaluate $S$, $\log P$, $\log S$, $\log Q$, then the exponent $\log P+\log S-\log Q$ and its exponentials at scales $1$ and $1/2$ to obtain $W$ and $\sqrt W$. Obtain $M_P$ directly by the log-kernel entries. Compute $T,C,L$ with the positive square roots and the inverse square root of $P$. Evaluate $\|L\|_1$ as $\sqrt{\sum_{i,j}|L_{ij}|^2+2|\det L|}$ by the two singular values. Use the same eigenvalue formulas on $W$ and $C$ in the displayed lower bound and compute $\Delta=\operatorname{Tr}(M_PD)-g$. All operations use outward interval arithmetic. Rounding the resulting enclosures outwards gives the lower-bound expression in $(0.01000684858927,0.01000684858928)$ and $\Delta$ in $(0.03162802454220,0.03162802454222)$. The archived script replays these inequalities with `PYTHONDONTWRITEBYTECODE=1 python3 counterexample.py`.
+
+## 73. Sharp constant two in the hierarchical qubit reference
+
+**Theorem 73.1 (Hierarchical bound for every fixed faithful qubit pair).** Fix a faithful qubit density $P$ and a faithful effect $0<D\le I$ with
+
+$$
+D=\begin{pmatrix}u&h\\\bar h&v\end{pmatrix},\qquad
+Q_q=\operatorname{diag}(q,1-q),\qquad S_q=\sqrt{Q_q}D\sqrt{Q_q}.
+$$
+
+Allow complex entries in both $P$ and $D$. At each $q$ take the rare-flag first variations from Lemma 68.1. Both coefficients converge as $q\downarrow0$ at fixed $P,D$. Write $B_*=\lim_{q\downarrow0}B_q$ and $\Delta_*=\lim_{q\downarrow0}\Delta_q$. Then $B_*\le2\Delta_*$, with strict inequality at every such pair with $\Delta_*>0$. The supremum over those fixed faithful pairs of $B_*/\Delta_*$ is $2$. At intensity scale $\lambda$, the limiting marked-Poisson root affinity is $\exp(-\lambda B_*/2)\ge\exp(-\lambda\Delta_*)$, with the same sharp coefficient on the scale of minus twice the log of root affinity per unit total minimum entropy loss.
+
+Let $k=\det D=uv-|h|^2>0$ and set
+
+$$
+C=\operatorname{diag}(\sqrt{k/v},\sqrt v),\qquad
+L=\begin{pmatrix}\sqrt{k/v}&0\\\bar h/\sqrt v&\sqrt v\end{pmatrix}.
+$$
+
+The positive square root of $S_q$ is $(S_q+\sqrt{\det S_q}\,I)/\sqrt{\operatorname{Tr}S_q+2\sqrt{\det S_q}}$ by Cayley–Hamilton. After right multiplication by $Q_q^{-1/2}$ the entries in row order in its numerator are
+
+$$
+\sqrt q\,u+\sqrt{(1-q)k},\quad \sqrt q\,h,\quad
+\sqrt{1-q}\,\bar h,\quad \sqrt{1-q}\,v+\sqrt{qk}.
+$$
+
+The denominator tends to $\sqrt v$, so $T_q\to L$, $L^\dagger L=D$, and $Y_q\to Y_*=LPL^\dagger$. The two eigenvalues of $S_q$ are $v+O(q)$ and $qk/v+O(q^2)$, by its trace and determinant and the two-dimensional eigenvalue formula. The explicit larger spectral projector differs from the projection on the second axis by $O(\sqrt q)$ off-diagonal and $O(q)$ on the diagonal. In $\log S_q$ the projector error is multiplied by the log eigenvalue difference, so it is $O(\sqrt q\,|\log q|)$. Subtracting $\log Q_q$ leaves the limit $\log C^2$. Thus $W_q\to W_*=\exp(\log C^2+\log P)$. The log derivative has diagonal entries $u,v$ on $S_q$ and the off-diagonal entries of $D$ multiplied by $\sqrt{q(1-q)}\log((1-q)/q)/(1-2q)\to0$. Therefore $a_q\to a_*=\operatorname{Tr}P\operatorname{diag}(u,v)$. Also $r_q=\operatorname{Tr}PD$. Continuity of root fidelity gives $B_*=d_B(W_*,Y_*)^2$ and $\Delta_*=a_*-g_*$, where $g_*=\operatorname{Tr}W_*$.
+
+For Hermitian $A,H$ with $H$ having at most two eigenvalues, the exponential overlap satisfies
+
+$$
+\operatorname{Re}\operatorname{Tr}\bigl(e^{(A+H)/2}e^{A/2}e^{H/2}\bigr)
+\ \ge\ \operatorname{Tr}e^{A+H}.
+$$
+
+To prove it, remove a scalar from $H$, which scales both sides equally, and write $H=bE$ for a projection $E$. The scalar case $b=0$ gives equality. For $b\ne0$ put $J=A+H$ and $f(s)=\operatorname{Tr}(e^{sJ}e^{(1-s)A})$. In eigenbases $(x_i)$ and $(y_j)$ of $J$ and $A$, respectively, let $\rho_{ij}$ be their eigenvalue differences and let $a_j$ be the eigenvalues of $A$. Then
+
+$$
+f''(s)-bf'(s)=\sum_{i,j} k_{ij}e^{s\rho_{ij}},\qquad
+k_{ij}=|\langle x_i,y_j\rangle|^2 e^{a_j}\rho_{ij}(\rho_{ij}-b).
+$$
+
+The identity $\langle x_i,H y_j\rangle=\rho_{ij}\langle x_i,y_j\rangle$ gives $f'(s)=\operatorname{Tr}(e^{sJ}H e^{(1-s)A})$ and $f''(s)=\operatorname{Tr}(e^{sJ}H e^{(1-s)A}H)$. At each endpoint, $H^2=bH$ and cyclicity give $f''-bf'=0$. Thus the signed sum of any affine function of $e^{\rho_{ij}}$ with coefficients $k_{ij}$ vanishes. Subtract from $y^s$ the secant joining its values at $1,e^b$. For $0<s<1$ the difference is nonnegative inside the interval and nonpositive outside, while $k_{ij}$ has the opposite signs on those sets. Hence $f''-bf'\le0$. The inequality is strict for $[A,H]\ne0$ because $\langle x_i,[A,J]y_j\rangle=\rho_{ij}(\rho_{ij}-b)\langle x_i,y_j\rangle$. Integrating the monotonicity of $e^{-bs}f'(s)$ from $1/2$ to $1$ gives $f(1)\le f(1/2)+(e^{b/2}-1)f'(1/2)/b$. Substitution of the exponential of $bE$ proves the overlap bound.
+
+Apply the overlap to $A=\log C^2$, $H=\log P$. With $Y_0=CPC$ and $a_0=\operatorname{Tr}Y_0$, it gives $F(W_*,Y_0)=\|\sqrt{W_*} C\sqrt P\|_1\ge g_*$. The upper bound $\sqrt{g_*a_0}$ on this fidelity gives $a_0\ge g_*$, and $d_B(W_*,Y_0)^2\le a_0-g_*$. Using amplitudes $C\sqrt P,L\sqrt P$ gives
+
+$$
+d_B(Y_0,Y_*)^2\le\|(L-C)\sqrt P\|_2^2=|h|^2 P_{11}/v=a_*-a_0 ,
+$$
+
+where $P_{11}$ is the first diagonal entry. The Bures triangle inequality and $(\sqrt{x}+\sqrt{y})^2\le2(x+y)$ give $B_*\le2(a_*-g_*)$. If $h\ne0$, the amplitude cross product $\sqrt P C L\sqrt P$ is invertible and non-Hermitian, since $CL$ is triangular with a nonzero lower off-diagonal entry. For an invertible matrix $M$, equality in $\operatorname{Re}\operatorname{Tr}M\le\|M\|_1$ forces its unitary polar factor to be the identity, by expanding the trace in an eigenbasis of $|M|$. Hence the chosen amplitudes give a strictly larger cost than the Bures minimum, yielding strictness in the bound for $B_*$. If $h=0$, then $L=C$ and $B_*\le\Delta_*$, which gives strictness against $2\Delta_*$ whenever $\Delta_*>0$.
+
+For sharpness let $D_\epsilon$ have diagonal $1/2$ and off-diagonal $1/2-\epsilon$, and let $P_\eta$ have eigenvalues $1-\eta,\eta$ on the symmetric and antisymmetric unit vectors, respectively, with $0<\epsilon,\eta<1/2$. First take $q\downarrow0$ at each fixed pair. Then at fixed $\eta$ take $\epsilon\downarrow0$. The limit of $C^2$ is $\operatorname{diag}(0,1/2)$, with its first entry before the limit equal to $2\epsilon(1-\epsilon)$, and $L$ tends to the matrix with zero first row and second row $(1,1)/\sqrt2$. Thus $Y_*\to(1-\eta)E_{22}$. The first diagonal of $\log P_\eta+\log C^2$ tends to $-\infty$, the second stays at $\log(1/2)+(\log(1-\eta)+\log\eta)/2$, and the coupling is fixed. The eigenvalue and projector argument of Theorem 71.2 gives $W_*\to\tfrac12\sqrt{\eta(1-\eta)}\,E_{22}$. Since $a_*=1/2$, subsequently taking $\eta\downarrow0$ gives $B_*\to1$ and $\Delta_*\to1/2$. This approaches $2$ by fixed faithful pairs evaluated after the $q$ limit. The affinity identity of §69 gives the stated normalization at scale $\lambda$, where the total loss tends to $\lambda\Delta_*$.
+
+## 74. Physical environment thinning and reverse deficiency
+
+**Theorem 74.1 (Ordered-limit deficiency of physical thinning before recovery).** For the faithful two-flag setup of Lemma 68.1, let $\mathcal T_\alpha$, $0\le\alpha\le1$, dephase the flags and retain a rare flag with probability $\alpha$, sending its other outcomes to the common flag. It acts by the identity on the retained space. Apply it to the joint optimizer and joint reference, and compute ordinary Petz with the new reference $\sigma(\alpha t)$. Let $\mathcal E_\alpha(t,N)$ be the binary experiment with labels $(\mathcal T_\alpha\Omega(t))^{\otimes N}$ and $R(\alpha t)^{\otimes N}$. For experiments $\mathcal E,\mathcal F$, write $\delta(\mathcal E\to\mathcal F)$ for the infimum, over label-independent channels, of the maximum label error measured by half the trace norm.
+
+Along the family of Theorem 68.2, first take $t\downarrow0$ with $Nt\to\lambda\in(0,\infty)$ at each fixed faithful tuple. Then take $\delta_{\rm family}\downarrow0$, $\eta\downarrow0$, $z\downarrow0$ in that order, where $\delta_{\rm family}$ denotes the parameter $\delta$ of that theorem. In these ordered limits
+
+$$
+\begin{aligned}
+\delta(\mathcal E_\alpha(t,N)\to\mathcal E_1(t,N))
+&\longrightarrow \frac{e^{-\alpha\lambda}-e^{-\lambda}}{1+e^{-\alpha\lambda}},\\
+\delta(\mathcal E_1(t,N)\to\mathcal E_\alpha(t,N))&\longrightarrow 0 .
+\end{aligned}
+$$
+
+The original and thinned input-reference pairs have limiting total entropy losses $\lambda/d$ and $\alpha\lambda/d$, respectively, with retained dimension $d^N$ at the product stage.
+
+Write the rare block of $\Omega(t)$ as $tW_t$, where $W_t$ is analytic at zero and $W_{t=0}=W$ by Lemma 68.1. Then
+
+$$
+\mathcal T_\alpha\Omega(t)=\alpha t W_t\oplus(P-\alpha t W_t),\qquad
+\mathcal T_\alpha\sigma(t)=\sigma(\alpha t).
+$$
+
+The retained marginals are $P,Q$. Recomputing ordinary Petz gives rare block $\alpha tY$ and the common block from the reference $Q-\alpha tS$, with supported value $0\oplus P$ when $\alpha=0$. Let $\Delta_\alpha(t)=D(\mathcal T_\alpha\Omega(t)\Vert\sigma(\alpha t))-D(P\Vert Q)$. The variational identity from Lemma 68.1 gives
+
+$$
+\Delta_\alpha(t)=b(\alpha t)+D(\mathcal T_\alpha\Omega(t)\Vert\Omega(\alpha t)).
+$$
+
+At zero thinning parameter the discrepancy is zero. Otherwise the last entropy splits as the sum of blockwise $D_+$ terms. Its rare term is $\alpha t\,D_+(W_t\Vert W_{\alpha t})$. In a fixed positive neighborhood of $W$, smoothness and vanishing first derivative at coincident arguments bound $D_+$ by a constant times the squared Hilbert–Schmidt difference. Analyticity gives $W_t-W_{\alpha t}=O((1-\alpha)t)$ there. The common difference is $O(\alpha(1-\alpha)t^2)$ in a fixed positive neighborhood of $P$. Thus the discrepancy is $O(\alpha(1-\alpha)^2t^3)$ uniformly in $\alpha$ at fixed faithful parameters. This proves $\Delta_\alpha(t)=\alpha t(a-g)+O(\alpha t^2)$, and data processing gives $\Delta_\alpha(t)\le b(t)$. Relative entropy additivity gives total loss $N\Delta_\alpha(t)$ for the thinned product pair.
+
+At fixed faithful parameters the common two-way channels of Theorem 69.1 apply at each $\alpha$ to the marked Poisson experiment with means $\alpha\lambda g,\alpha\lambda r$ and marks $W/g,Y/r$. Extract the count and ordered marks, or in reverse place those marks in a uniform subset and fill the other positions with $P$. The physical rare probabilities are $\alpha t\operatorname{Tr}W_t$ and $\alpha tr$, so binomial-to-Poisson replacement and the expected error of substituting rare marks each cost $O(Nt^2)$ in full trace norm. Replacing the limiting means contributes $O(|Nt-\lambda|)$ in addition to this error. The normalized common blocks equal $P+O(t)$ uniformly in $\alpha$ and have root fidelity $1-O(t^2)$ with $P$, by smoothness and the zero trace of the variation. Their tensor replacement costs $O(\sqrt N\,t)$. The same argument for $(\mathcal T_\alpha R(t))^{\otimes N}$ and $R(\alpha t)^{\otimes N}$ yields full trace error $O(\sqrt N\,t)$, since the rare blocks and flag probabilities agree and both common blocks have the stated fidelity estimate. All these bounds are uniform in $\alpha$ at fixed faithful matrices. In the marked limit, independently retaining each mark with probability $\alpha$ and keeping the retained order is a common channel giving precisely the thinned laws.
+
+In the outer limits, the original count reduces to zero under the first label and $\operatorname{Pois}(\lambda)$ under the second. The thinned count has the same first label and $\operatorname{Pois}(\alpha\lambda)$ under the second. At the first outer step the weights and normalized marks converge at fixed $\eta,z$ by the rank-one compression of $W$ in Theorem 68.2 and continuity of $Y$. Poisson coupling and telescoping of the marks give trace-norm convergence of these marked laws. For the subsequent limit $g\to0$, $r\to1$, discard marks and restore by preparing the second label's mark at positive counts. The full trace error in both directions is bounded by $2\max\{1-e^{-\lambda g},\,\lambda|r-1|\}$ uniformly in $\alpha$. By contractivity and composition of the common channels, the change in one-way deficiency is bounded by the sum of each experiment's two-way simulation error measured in half trace norm. The limits of the losses follow from $\lim(a-g)=1/d$ in the stated order.
+
+Each vacuum-versus-Poisson experiment is equivalent to its readout of positive count. A common reverse channel prepares zero from the zero report and draws from the second label's conditional positive count law at the other report. If the intensity is zero, that preparation may be arbitrary. Put $p=e^{-\alpha\lambda}$ and $q=e^{-\lambda}$. Apply the frozen `BinaryPointMassDeficiency.finite_deficiency_binary_point_mass` theorem on two observations with common zero atom. Its source experiment has rows $(1,0),(p,1-p)$, its target rows $(1,0),(q,1-q)$, and the Lean deficiency takes the target first. The exact value is $\max\{0,(p-q)/(1+p)\}$. For the scalar calculation, a kernel sends zero to positive with probability $u$ and positive to positive with probability $v$. The first label has error $u$, and the second error is at least $p-q-pu$ since $v\le1$. The maximum is minimized at $u=(p-q)/(1+p)$, $v=1$, attaining equality. The forward deficiency vanishes by Poisson thinning. Total variation on these diagonal laws is half the full trace norm. Dephasing any quantum output makes it classical with no increase in error, so the classical formula gives the quantum infimum as well. [Frozen binary point-mass declaration](https://github.com/the-omega-institute/trureturing/blob/dev/Golden/Frozen/state/D5/S3/Estimation/SequentialDecisionRisk/BinaryPointMassDeficiency.lean.json)
+
+## Sources and scope for §§71–74
+
+The supplement uses the follow-up research proofs `petz-fixed-spectrum-rare-flag/proof.txt` (SHA-256 `f5007eef4f53d9c8888e5a06c17b92d31b6f96f0abacaa83f686c3ce91c45c6d`), `petz-marginal-matched-gibbs-hierarchical-sharp-two.txt` (`27efe0cfc7518b33b911cab42a94b56b4ae7982a0a544ec180f8db29d7b1f758`), and `petz-physical-rare-flag-thinning-transfer.txt` (`57d77c95eb722637c35552d8c94effd8394d9145188c5b9701cd8dbfc8e59f4c`). The first proof draws on Oracle task `2c7fc80f-504e-4653-ba52-029b4f83a4d4` for the log-kernel bound and pure endpoint, and the hierarchical proof uses the two-level overlap from §1 of `petz-binary-commuting-output-ordinary-six-proof.txt`. The log-kernel argument uses Vybíral's correlation Schur-square bound and the logarithmic derivative discussed by Sutter, Berta and Tomamichel. [Correlation Schur square](https://arxiv.org/abs/1909.11726) · [Logarithmic derivative](https://arxiv.org/abs/1604.03023)
+
+Independent reviews `petz-fixed-spectrum-rare-flag-review-01a1da1d-20261130` and `petz-marginal-matched-gibbs-hierarchical-review-01a1da1d-20261130` approved the stated scopes in their respective attempt 1 envelopes (SHA-256 `2ebb722ba8583627bf42d18975703e95a5b50a3b680a3b6801fea487a74bbdf3` and `4245039c533833c00c8ef54b73585d546db38da330282ae713ddd6f1e552d645`). The former independently replayed `counterexample.py` (SHA-256 `2e51bc64d1369ee6c141e4e273b6fc64e6dec44727f4137c8831b6a02116473b`) and checked the physical thinning and exact finite point-mass instantiation. The latter supplies the strict inequality at each fixed positive-loss faithful qubit pair in the hierarchy.
+
+For arbitrary faithful mixed $P$ the fixed-spectrum inequality $B\le c(Q)\Delta$ remains open, as does the universal finite-$q$ mixed-state coefficient bound. The unrestricted output-rank constants $C(2)$ and $C(3)$ for the squared full trace-norm score remain open. The thinning identity for deficiency is an ordered-limit statement, with small-$t$ bounds at fixed faithful matrices. Formal coverage of the new claims is outstanding.
+
+## 追加锚（本行以下为增补区）
