@@ -1,0 +1,30 @@
+**Proposition 35.5 (Coherent sources in the balanced and parity windows).** The balanced windows contain sources with noncommuting faithful retained matrices and arbitrarily small joint spectral floors, even when the joint relative-order ratio and the negative cubic-to-quadratic derivative ratio diverge. The parity window also contains a coherent two-qubit family with a genuine even defect at $\delta=69/269$.
+
+Proof. Let $P=\operatorname{diag}(p,1-p)$ for $p=9/10$ or $p=24/25$. Take a two-dimensional environment block and a one-dimensional flag. On the first block write $X=|0\rangle\langle1|+|1\rangle\langle0|$, $D_0=P\otimes I_2/2+(|00\rangle\langle11|+|11\rangle\langle00|)/100$, $L=\operatorname{diag}(1,-1,0,0)/10$, $M=X\otimes|0\rangle\langle0|$ and $\varepsilon=10^{-6}$. For sufficiently small $z>0$ set
+
+$$
+\sigma_z=(1-z^5)D_0\oplus z^5 P,\qquad
+\rho_z=[(1-z^5-z^3)D_0+L+\varepsilon M]\oplus(z^5+z^3)P .
+$$
+
+Both are densities since at $z=0$ the diagonal of $D_0+L$ is bounded below by $1/50$ and the off-diagonal perturbations have norm at most $1/100+\varepsilon$. Their marginals are $P$ and $Q=P+\varepsilon X$, so $[P,Q]\ne0$. The log resolvent identity gives $\|\log Q-\log P\|_\infty\le\varepsilon/(1-p-\varepsilon)\le1/39999$. The reference Petz map on the two blocks is $(1-z^5)R_{D_0}\oplus z^5\operatorname{id}$, where $R_{D_0}$ uses the first-block partial trace. Thus $r$ tends to $\|L+\varepsilon M-\varepsilon R_{D_0}(X)\|_1\ge1/5-4\varepsilon$ by contractivity. Hence $r\ge1/6$ for small $z$. For $p=9/10$ one has $\delta=3/5$ and $d<r^2/600$. For $p=24/25$ one has $1/3<\delta<9/16$ and $d<r/54$. In both cases these are physical instances of Theorem 35.2, with an actual joint coherence across the two retained eigenlines.
+
+On the flag the relative-order ratio is $1+z^{-2}$. Along the line $\sigma_z+s(\rho_z-\sigma_z)$, the second and third derivatives $h_2,g_3$ at zero of joint minus marginal $\operatorname{Tr}D\log D$ have flag contributions $z$ and $-1/z$, from $(z^5+sz^3)\log(z^5+sz^3)$. The first block and the retained term have bounded derivatives since their reference spectra stay bounded below. The input second derivative is at least $\|\rho_z-\sigma_z\|_2^2\ge\|L\|_2^2=1/50$, using the logarithm's divided differences on $(0,1]$ and orthogonality of $L$ to $D_0,M$. The retained second derivative is at most $2\varepsilon^2/(1-p)$. Thus $h_2$ stays positive and bounded, $-g_3/(3h_2)$ diverges, and $r^2(3h_2-g_3)>9h_2^2$ eventually. Fixed joint order cutoffs and these earlier derivative tests therefore miss the family. Its direct Pinsker certificate follows from Proposition 35.4.
+
+For the parity family let $p=529/538$, $q=9/538$, $P=\operatorname{diag}(p,q)$, let $Z$ be Pauli $Z$, and set $\sigma=P\otimes I_2/2+(q/4)(|00\rangle\langle11|+|11\rangle\langle00|)$. It obeys $\sigma\ge(q/4)I$, $T\sigma=P$, and is invariant under $S_0=Z\otimes Z$. Here $\delta=69/269$ and $v_\delta=800/269$. For $0<\varepsilon\le q^2/100000$, $|\kappa|\le1/2000$ and $a_0=q/32$, put
+
+$$
+Q=P+\varepsilon X,\quad
+B_0=(Q-TR(Q))\otimes I_2/2,\quad
+\rho=R(Q)+B_0+a_0 I_2\otimes(X+\kappa Z).
+$$
+
+The correction gives $T\rho=Q$ exactly. By covariance $B_0$ is odd, and contractivity and the traceless retained qubit spectrum give $\|B_0\|_\infty\le\varepsilon$. Since $Q\ge P/2$ we have $R(Q)\ge(q/8)I$. The Hermitian correction has trace zero and norm $\le\varepsilon+2a_0<q/8$, so $\rho$ is a faithful density. Its residual terms commute and $\|B_0\|_\infty<a_0$, giving $W=I_2\otimes(X+\kappa Z)/\sqrt{1+\kappa^2}$ and $r=4a_0\sqrt{1+\kappa^2}$. Thus $\|W_+\|_\infty=|\kappa|/\sqrt{1+\kappa^2}$. The diagonal expectations of $T^\dagger R^\dagger(I_2\otimes Z)$ on $|00\rangle,|01\rangle$ agree, which gives $\|I_2\otimes Z-T^\dagger R^\dagger(I_2\otimes Z)\|_\infty\ge1$. Hence the even defect of $K$ is genuine for $\kappa\ne0$. The resolvent bound gives $h_Q\le\varepsilon/(q-\varepsilon)\le q/50000$. The physical parity test holds since
+
+$$
+2\|W_+\|_\infty+3h_Q/r
+\le1/1000+24/50000<1/200<7/1076<\sqrt3-\sqrt{800/269}.
+$$
+
+Here $[Q,P]\ne0$. To see noncommutation of the score, let $v_0=(\sqrt\sigma)_{00,11}>0$ and $\beta_0=v_0(\sqrt{p/2}+\sqrt{q/2})/\sqrt{pq}$. The odd part of $b$ is $\beta_0 X/\sqrt{1+\kappa^2}$ by partial tracing $\sqrt\sigma(I_2\otimes X)\sqrt\sigma$, and the even part is diagonal by covariance. Thus $[P,b]\ne0$ and $[\sigma,K]_{01,11}=-[q/4+(p-q)\beta_0/2]/\sqrt{1+\kappa^2}\ne0$. Appending an unused environment dimension realizes either family with ambient-singular $\sigma$ on the same active support.
+

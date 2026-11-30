@@ -1,0 +1,6 @@
+### 35.6 Sources and scope
+
+The repo-derived proofs use *petz-gibbs-balanced-marginal-variance-proof.txt* (SHA-256 8417ee6a6f6e1e7394fbba6a4de178a19ded4a981eeb1721bbf705e154076af5), including the mixed derivative from the independent *petz-gibbs-balanced-marginal-window-audit-codex.log*, and *petz-gibbs-parity-robust-window-proof.txt* (SHA-256 5d3ff6c377fb3ddde38267ed80fdba190944611e05968eb7d7164de30b83cb72). The parity verification checked the even moment coefficients, strict quartic gap, fixed-support covariance and the exact residual sign. The trace-exponential input is Golden–Thompson. [Forrester and Thompson, *The Golden–Thompson inequality*, arXiv:1408.2008](https://arxiv.org/abs/1408.2008)
+
+The unrestricted estimate for arbitrary auxiliary $\eta$ and joint witnesses remains open, as does general $C(2)=6$ in Open Problem 8.1. The results in this section are ordinary mathematical proofs with formal coverage outstanding.
+

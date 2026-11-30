@@ -1,0 +1,4 @@
+### 35.1 The supported score and its variance
+
+Let $\sigma$ be a density on a finite-dimensional $B\otimes E$, let $S=\operatorname{supp}\sigma$, and denote its faithful restriction to $S$ by the same symbol. If $V$ includes $S$ into $B\otimes E$, write $T(X)=\operatorname{Tr}_E(VXV^\dagger)$ and $T^\dagger(b)=V^\dagger(b\otimes I_E)V$. Work on the retained space where $P=T\sigma>0$. For a positive definite matrix $D$ put $J_D(X)=D^{1/2}XD^{1/2}$. Ordinary Petz recovery on these spaces is $R=J_\sigma T^\dagger J_P^{-1}$. It is completely positive, $\operatorname{Tr}R(b)=\operatorname{Tr}(P J_P^{-1}(b))=\operatorname{Tr}b$, and $R(P)=\sigma$. Isometric inclusion reproduces the ambient recovery with the supported inverse. The joint logarithms, exponential and trace below act on the fixed space $S$.
+

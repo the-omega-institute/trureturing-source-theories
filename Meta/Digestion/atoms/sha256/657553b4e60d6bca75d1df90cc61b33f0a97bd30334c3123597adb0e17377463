@@ -1,0 +1,25 @@
+**Theorem 35.1 (Arithmetic and geometric variance of the ordinary Petz score).** For any Hermitian contraction $W$ on $S$, put $b=R^\dagger W$, $Y=T^\dagger b$, $K=W-Y$, $a=\operatorname{Tr}Pb^2$ and $u=\operatorname{Tr}bJ_P(b)$. If $p_i$ are the eigenvalues of $P$, define $\delta=\min_{i,j}2\sqrt{p_i p_j}/(p_i+p_j)$. Then $\operatorname{Tr}\sigma K=0$, $\|K\|_\infty\le2$, and
+
+$$
+v=\operatorname{Tr}\sigma K^2
+\le(1+\sqrt a)^2-4u\le v_\delta,\qquad
+v_\delta=
+\begin{cases}
+4(1-\delta)&0<\delta\le1/2,\\
+1+(4\delta-1)^{-1}&1/2\le\delta\le1.
+\end{cases}
+$$
+
+For a retained qubit with eigenvalues $p,q$, $\delta=2\sqrt{pq}$.
+
+Proof. Both adjoints are unital and positive, giving the contraction bounds for $b,Y$ and $\operatorname{Tr}\sigma Y=\operatorname{Tr}Pb=\operatorname{Tr}\sigma W$. Use the real pairing $\langle C,D\rangle=\operatorname{Tr}CD$ on Hermitian matrices. The arithmetic operator $M_\sigma(C)=(\sigma C+C\sigma)/2$ exceeds $J_\sigma$ in quadratic form, since the difference $L=M_\sigma-J_\sigma$ has coefficients $(\sqrt{\sigma_i}-\sqrt{\sigma_j})^2/2$ in an eigenbasis. Write $f=\operatorname{Tr}\sigma W^2\le1$, $m=\langle W,J_\sigma W\rangle$, $x=\langle Y,J_\sigma Y\rangle$ and $a_S=\operatorname{Tr}\sigma Y^2$. Then $0\le m\le f$ and $0\le x\le a_S\le a\le1$. The bound $a_S\le a$ follows from $Y^2\le T^\dagger(b^2)$ by inserting $I-VV^\dagger\ge0$ in the compression. The identity $TJ_\sigma W=J_P b$ gives $\langle W,J_\sigma Y\rangle=u$ and $mx\ge u^2$ by Cauchy–Schwarz.
+
+Expanding the arithmetic square and applying Cauchy–Schwarz for $L$ gives
+
+$$
+v\le f+a_S-2u+2\sqrt{(f-m)(a_S-x)}
+ \le1+a-2u+2\sqrt{(1-m)(a-x)}.
+$$
+
+If $x=0$ then $u=0$, $b=0$ by faithfulness of $P$, and $v=f$. For $x>0$, the product in the last square root is at most $(1-u^2/x)(a-x)=a+u^2-x-au^2/x\le(\sqrt a-u)^2$. In the $P$ eigenbasis the coefficients defining $u$ and $a$ are $\sqrt{p_i p_j}$ and $(p_i+p_j)/2$ against $|b_{ij}|^2$, so $\delta a\le u\le a\le\sqrt a$. This yields the first bound. The maximum of $1+2s+(1-4\delta)s^2$ on $0\le s\le1$ is at $s=1$ for $\delta\le1/2$ and at $s=(4\delta-1)^{-1}$ for $\delta\ge1/2$. This proves the second bound.
+

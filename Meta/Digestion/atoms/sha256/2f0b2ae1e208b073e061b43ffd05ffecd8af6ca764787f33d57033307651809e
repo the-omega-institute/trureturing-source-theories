@@ -1,0 +1,23 @@
+**Proposition 35.4 (Physical sign test and comparison).** For any density $\rho$ supported on $S$ put $Q=T\rho$, $C_\rho=\rho-R(Q)$, $r=\|C_\rho\|_1$ and $\Delta=D(\rho\Vert\sigma)-D(Q\Vert P)$. With faithful $Q$ and $r>0$, use $W=\operatorname{sgn}(C_\rho)$ with value zero on its kernel, $\eta=Q$ and $t=r/3$. Any bound $\Phi\le3t^2/2$ at those data gives $r^2\le6\Delta$. Conversely a strict partition violation for any faithful $\eta$, real $t$ and Hermitian contraction $W$ yields a physical violation by taking the supported Gibbs state. The physical windows from Theorems 35.2 and 35.3 lie inside the direct Pinsker criterion $h_Q\le r/3$ with $h_Q$ the half-width of $\log Q-\log P$. At $Q=P$ one has $r^2\le2\Delta$.
+
+Proof. Put $\Gamma=\exp(\log\sigma+A+tK)/\exp\Phi$. Taking its logarithm gives
+
+$$
+\Phi=t\operatorname{Tr}\rho K-\Delta-D(Q\Vert\eta)+D(\rho\Vert\Gamma),
+\qquad
+\operatorname{Tr}\rho K=\operatorname{Tr}WC_\rho .
+$$
+
+For the physical sign test this gives $\Phi\ge r^2/3-\Delta$ with $t\in(0,2/3]$ since both states in the residual are densities. If $r=0$, data processing suffices even for a singular marginal. For $\rho=\Gamma$ write $w=\operatorname{Tr}\Gamma K$ and $n=\|\Gamma-R(T\Gamma)\|_1$. Then $|w|\le n$ and
+
+$$
+n^2-6\Delta=(n^2-w^2)+(w-3t)^2
++6(\Phi-3t^2/2)+6D(T\Gamma\Vert\eta).
+$$
+
+This argument uses the true retained Gibbs marginal $T\Gamma$, with the auxiliary density $\eta$ freely chosen.
+
+Set $s=\|Q-P\|_1$. Pairing $Q-P$ with the centered log difference gives $D(Q\Vert P)+D(P\Vert Q)\le h_Qs$. Pinsker gives $s\le h_Q$ and $D(Q\Vert P)\le h_Qs-s^2/2$. Contractivity of $R$ and $R(P)=\sigma$ give $r\le\|\rho-\sigma\|_1+s$. For $s\le r$, joint Pinsker gives the direct relative-entropy test $\Delta\ge(r-s)^2/2-D(Q\Vert P)$. If $h_Q\le r/3$, this lower bound is at least $r^2/2-rh_Q\ge r^2/6$, using $(h_Q-s)(r-s)\ge0$. At $Q=P$, apply joint Pinsker with $\Delta=D(\rho\Vert\sigma)$. For the first bound in Theorem 35.2, and for the parity estimate, use $D(P\Vert Q)\le h_Q^2/2$ in their entropy-assisted threshold tests. Writing $\gamma_0=\beta$ or $\gamma_0=\sqrt{v_\delta}+e$, the test implies $\gamma_0^2+2\gamma_0 h_Q/t\le3$. Since $\gamma_0\ge2/\sqrt3$, this gives $h_Q/r\le5/(12\sqrt3)<1/3$. For the second bound of Theorem 35.2 use $B_\delta(t)\ge0$ by Jensen to obtain $h_Q\le3t/4$. The explicit quadratic window also lies inside $h_Q\le r/3$.
+
+If a product unitary $U_B\otimes U_E$ fixes $\sigma$ and restricts to $S_0$ on $S$, partial trace intertwines conjugation by $S_0$ with conjugation by $U_B$. In particular $U_B P U_B^\dagger=P$. The square roots and the supported inverse in $R$ then give $S_0R(D)S_0=R(U_B D U_B^\dagger)$, and the adjoints give equivariance of $T^\dagger R^\dagger$ under $S_0$. With $W_+=(W+S_0WS_0)/2$, it follows that $K_+=W_+-T^\dagger R^\dagger W_+$ and $e\le2\|W_+\|_\infty$. If $S_0C_\rho S_0=-C_\rho$, the sign with zero on the invariant kernel is odd by spectral calculus. Under the stated covariance this residual condition is equivalent to equality of the even part of $\rho$ and $R$ of the even part of $Q$. More generally the physical sign test allows $2\|W_+\|_\infty+3h_Q/r\le\sqrt3-\sqrt{v_\delta}$ for $\delta>1/4$.
+

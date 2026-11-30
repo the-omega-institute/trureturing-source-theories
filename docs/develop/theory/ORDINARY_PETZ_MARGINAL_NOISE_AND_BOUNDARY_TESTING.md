@@ -4511,3 +4511,151 @@ The repo-derived ordinary proofs are from *petz-feedback-qubit-affinity-proof.tx
 The rigidity premise is local one-copy near-optimality at the specified sign. The exact adaptive optimum for the two signs in Theorem 30.2 remains open. Canonical validation of the Lean drafts and formal coverage remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 35. Centered Gibbs windows for ordinary Petz recovery
+
+### 35.1 The supported score and its variance
+
+Let $\sigma$ be a density on a finite-dimensional $B\otimes E$, let $S=\operatorname{supp}\sigma$, and denote its faithful restriction to $S$ by the same symbol. If $V$ includes $S$ into $B\otimes E$, write $T(X)=\operatorname{Tr}_E(VXV^\dagger)$ and $T^\dagger(b)=V^\dagger(b\otimes I_E)V$. Work on the retained space where $P=T\sigma>0$. For a positive definite matrix $D$ put $J_D(X)=D^{1/2}XD^{1/2}$. Ordinary Petz recovery on these spaces is $R=J_\sigma T^\dagger J_P^{-1}$. It is completely positive, $\operatorname{Tr}R(b)=\operatorname{Tr}(P J_P^{-1}(b))=\operatorname{Tr}b$, and $R(P)=\sigma$. Isometric inclusion reproduces the ambient recovery with the supported inverse. The joint logarithms, exponential and trace below act on the fixed space $S$.
+
+**Theorem 35.1 (Arithmetic and geometric variance of the ordinary Petz score).** For any Hermitian contraction $W$ on $S$, put $b=R^\dagger W$, $Y=T^\dagger b$, $K=W-Y$, $a=\operatorname{Tr}Pb^2$ and $u=\operatorname{Tr}bJ_P(b)$. If $p_i$ are the eigenvalues of $P$, define $\delta=\min_{i,j}2\sqrt{p_i p_j}/(p_i+p_j)$. Then $\operatorname{Tr}\sigma K=0$, $\|K\|_\infty\le2$, and
+
+$$
+v=\operatorname{Tr}\sigma K^2
+\le(1+\sqrt a)^2-4u\le v_\delta,\qquad
+v_\delta=
+\begin{cases}
+4(1-\delta)&0<\delta\le1/2,\\
+1+(4\delta-1)^{-1}&1/2\le\delta\le1.
+\end{cases}
+$$
+
+For a retained qubit with eigenvalues $p,q$, $\delta=2\sqrt{pq}$.
+
+Proof. Both adjoints are unital and positive, giving the contraction bounds for $b,Y$ and $\operatorname{Tr}\sigma Y=\operatorname{Tr}Pb=\operatorname{Tr}\sigma W$. Use the real pairing $\langle C,D\rangle=\operatorname{Tr}CD$ on Hermitian matrices. The arithmetic operator $M_\sigma(C)=(\sigma C+C\sigma)/2$ exceeds $J_\sigma$ in quadratic form, since the difference $L=M_\sigma-J_\sigma$ has coefficients $(\sqrt{\sigma_i}-\sqrt{\sigma_j})^2/2$ in an eigenbasis. Write $f=\operatorname{Tr}\sigma W^2\le1$, $m=\langle W,J_\sigma W\rangle$, $x=\langle Y,J_\sigma Y\rangle$ and $a_S=\operatorname{Tr}\sigma Y^2$. Then $0\le m\le f$ and $0\le x\le a_S\le a\le1$. The bound $a_S\le a$ follows from $Y^2\le T^\dagger(b^2)$ by inserting $I-VV^\dagger\ge0$ in the compression. The identity $TJ_\sigma W=J_P b$ gives $\langle W,J_\sigma Y\rangle=u$ and $mx\ge u^2$ by Cauchy–Schwarz.
+
+Expanding the arithmetic square and applying Cauchy–Schwarz for $L$ gives
+
+$$
+v\le f+a_S-2u+2\sqrt{(f-m)(a_S-x)}
+ \le1+a-2u+2\sqrt{(1-m)(a-x)}.
+$$
+
+If $x=0$ then $u=0$, $b=0$ by faithfulness of $P$, and $v=f$. For $x>0$, the product in the last square root is at most $(1-u^2/x)(a-x)=a+u^2-x-au^2/x\le(\sqrt a-u)^2$. In the $P$ eigenbasis the coefficients defining $u$ and $a$ are $\sqrt{p_i p_j}$ and $(p_i+p_j)/2$ against $|b_{ij}|^2$, so $\delta a\le u\le a\le\sqrt a$. This yields the first bound. The maximum of $1+2s+(1-4\delta)s^2$ on $0\le s\le1$ is at $s=1$ for $\delta\le1/2$ and at $s=(4\delta-1)^{-1}$ for $\delta\ge1/2$. This proves the second bound.
+
+### 35.2 Explicit auxiliary windows
+
+For a faithful retained density $\eta$ let $H=\log\eta-\log P$, $A=T^\dagger H$ and $h=(\lambda_{\max}(H)-\lambda_{\min}(H))/2$. Put $d=\|H\|_\infty$, so $h\le d$. Use natural logarithms and Umegaki entropy $D(\cdot\Vert\cdot)$. Set $F(C)=\log\operatorname{Tr}_S\exp(\log\sigma+C)$ and $\Phi(\eta,t;W)=F(A+tK)$.
+
+**Theorem 35.2 (Balanced Gibbs partition windows).** Under the hypotheses of Theorem 35.1 put $\beta=1+v_\delta/4$ and
+
+$$
+B_\delta(t)=\log\frac{v_\delta e^{2t}+4e^{-v_\delta t/2}}{4+v_\delta}.
+$$
+
+For $t\ge0$ the auxiliary partition satisfies
+
+$$
+\Phi(\eta,t;W)\le
+\min\left\{\frac{(\beta t+h)^2}{2}-D(P\Vert\eta),\ B_\delta(t)+2th\right\}.
+$$
+
+In particular, for $t>0$, $\delta\ge9/16$ and $h\le t/4$ give $\Phi\le(289/200)t^2$, and $\delta\ge1/3$ and $h\le t/18$ give $\Phi\le(961/648)t^2$. Both are strictly below $3t^2/2$. On $0<t\le1/30$ the same threshold holds for the larger respective windows $h\le51t/176$ and $h\le3t/44$. Also, on $0<t\le2/3$, if $\delta\ge9/16$ and $d\le(3/200)t^2$, then $\Phi<3t^2/2$.
+
+Proof. By Golden–Thompson, $F(tK)$ is at most the log moment of the spectral law of $K$ under $\sigma$, assigning an eigenprojection $E_z$ mass $\operatorname{Tr}\sigma E_z$. This law has mean zero, variance at most $v_\delta$ and support in $[-2,2]$. With $\ell=-v_\delta/2$, majorize $e^{tz}$ for $z\le2$ by its linear Taylor polynomial at $\ell$ plus $C(z-\ell)^2$. The integral remainder gives the valid coefficient $C=t^2\int_0^1(1-s)e^{t(\ell+s(2-\ell))}\,ds\ge0$. The expectation of this quadratic increases with the variance. Its value at variance $v_\delta$ is the exact exponential moment of the centered law on $\{\ell,2\}$ with mass $v_\delta/(4+v_\delta)$ at $2$, since the majorant is equal there and at $\ell$. Thus $F(tK)\le B_\delta(t)$.
+
+For a scalar law on an interval of width $2d_0$, the second derivative of its log moment is the variance under exponential tilting. It is at most $d_0^2$ by measuring squared distance to the midpoint. Integrating twice gives a bound by the linear mean term plus $s^2d_0^2/2$ at parameter $s$. The two-point law above has half-width $\beta$, giving $B_\delta(t)\le\beta^2t^2/2$. Unital positivity places the spectrum of $A$ in the spectral interval of $H$, and $\operatorname{Tr}\sigma A=-D(P\Vert\eta)$. Golden–Thompson and the same scalar argument give $F(sA)\le-sD(P\Vert\eta)+s^2h^2/2$. Convexity of $F$ by Gibbs variationality, with weights proportional to $\beta t$ and $h$ on the respective rescaled fields, yields the first bound. Zero weights are interpreted by limits. The explicit constants follow from $\beta\le29/20$ and $\beta\le5/3$ at the two balance cutoffs.
+
+For the second bound use the function $(s,z)\mapsto F(sA+zK)$ and its normalized Gibbs state $\gamma$. Its mixed derivative is
+
+$$
+\int_0^1\operatorname{Tr}\!\left(\gamma^v A_c\gamma^{1-v}K_c\right)\,dv,\qquad
+X_c=X-\operatorname{Tr}(\gamma X)I_S .
+$$
+
+This follows by differentiating the Gibbs expectation of $A$. In the $\gamma$ eigenbasis the associated quadratic form has logarithmic-mean coefficients. Integrating weighted arithmetic–geometric mean bounds each by the arithmetic mean. Its quadratic form on $X_c$ is thus at most $\operatorname{Tr}\gamma X_c^2$, which is at most the squared spectral half-width of $X$. Cauchy–Schwarz now bounds the mixed derivative by $2h$ in absolute value. At $z=0,s=1$, Gibbs variationality gives $F(A)=\sup_\theta\{D(T\theta\Vert P)-D(\theta\Vert\sigma)-D(T\theta\Vert\eta)\}\le0$ by data processing. Since $F(0)=0$, integration over $[0,1]\times[0,t]$ gives $\Phi(\eta,t;W)\le F(tK)+2th$.
+
+Taylor's integral remainder at zero also gives $F(tK)\le v_\delta(e^{2t}-1-2t)/4$, since for a spectral value $z\le2$ the quadratic remainder coefficient is bounded by its value at $z=2$. For $0<x=2t\le1/15$, $(e^x-1-x)/x^2\le1/[2(1-x/3)]\le45/88$ by the term ratios. Thus $F(tK)/t^2\le81/88$ and $\le15/11$ at the respective cutoffs. Subtract these bounds from $3/2$ and divide by two to obtain the short-$t$ radii. For $x\le4/3$, the ratio is increasing by its positive series. At $x=4/3$ it is strictly below $33/40$, since $\sum_{j=0}^6x^j/j!+(x^7/7!)/(1-x/8)=4355803/1148175<19/5$. This gives $F(tK)<(297/200)t^2$ at $\delta\ge9/16$. Gibbs variationality gives $\Phi\le F(tK)+d$, proving the quadratic window.
+
+### 35.3 Parity and a norm-controlled defect
+
+**Theorem 35.3 (Robust parity for the ordinary Petz partition).** Use the same supported data and let $S_0$ be a self-adjoint unitary on $S$ commuting with $\sigma$. Put $K_\pm=(K\pm S_0KS_0)/2$ and $e=\|K_+\|_\infty$. For every real $t$,
+
+$$
+\Phi(\eta,t;W)\le \frac{\big[(\sqrt{v_\delta}+e)|t|+h\big]^2}{2}-D(P\Vert\eta).
+$$
+
+If $\delta>1/4$ and $t\ne0$, $e+h/|t|\le\sqrt3-\sqrt{v_\delta}$ suffices for $\Phi\le3t^2/2$. The displayed bound also gives the sufficient test $(\sqrt{v_\delta}+e)|t|+h\le\sqrt{3t^2+2D(P\Vert\eta)}$. At $\eta=P$ and $e=0$, the threshold holds for $\delta\ge1/4$ with strict inequality for $t\ne0$, including $\delta=1/4$.
+
+Proof. Conjugation fixes $\sigma$ and changes the sign of $K_-$. Both pieces are centered since $K$ is centered. The mixed traces $\operatorname{Tr}\sigma K_-K_+$ and $\operatorname{Tr}\sigma K_+K_-$ vanish by conjugation, so $\operatorname{Tr}\sigma K_-^2\le v_\delta$. The spectral law of $K_-$ under $\sigma$ is symmetric, including a possible mass at zero, as the conjugation exchanges opposite eigenprojections. Also $\|K_-\|_\infty\le2$. Thus its $2n$-th moment is at most $v_\delta4^{n-1}$ for $n\ge1$. The coefficients satisfy
+
+$$
+\frac{v_\delta4^{n-1}}{(2n)!}\le\frac{(v_\delta/2)^n}{n!}.
+$$
+
+Indeed equality holds at $n=1$, and the successive ratios for $4^{n-1}n!/(2n)!$ are $2/(2n+1)\le2/3\le v_\delta/2$. Consequently the spectral moment of $e^{tK_-}$ is bounded by $1+(v_\delta/4)(\cosh(2t)-1)\le e^{v_\delta t^2/2}$. At $v_\delta=3$ the quartic coefficient gap in the last inequality is $5/8$, giving strictness when $t\ne0$. Golden–Thompson gives $F(tK_-)\le v_\delta t^2/2$. The centered even part has spectrum in $[-e,e]$, giving $F(sK_+)\le e^2s^2/2$ by the scalar interval bound. Apply convexity of $F$ to the three fields $tK_-,tK_+,A$ divided by positive weights summing to one. With weights proportional to $|t|\sqrt{v_\delta}, |t|e,h$ the quadratic terms sum to half the square of the sum of these three lengths. Take limits for vanishing lengths. The mean term of $A$ is $-D(P\Vert\eta)$. This proves the estimate and the matched endpoint claim.
+
+### 35.4 The actual source and direct criteria
+
+**Proposition 35.4 (Physical sign test and comparison).** For any density $\rho$ supported on $S$ put $Q=T\rho$, $C_\rho=\rho-R(Q)$, $r=\|C_\rho\|_1$ and $\Delta=D(\rho\Vert\sigma)-D(Q\Vert P)$. With faithful $Q$ and $r>0$, use $W=\operatorname{sgn}(C_\rho)$ with value zero on its kernel, $\eta=Q$ and $t=r/3$. Any bound $\Phi\le3t^2/2$ at those data gives $r^2\le6\Delta$. Conversely a strict partition violation for any faithful $\eta$, real $t$ and Hermitian contraction $W$ yields a physical violation by taking the supported Gibbs state. The physical windows from Theorems 35.2 and 35.3 lie inside the direct Pinsker criterion $h_Q\le r/3$ with $h_Q$ the half-width of $\log Q-\log P$. At $Q=P$ one has $r^2\le2\Delta$.
+
+Proof. Put $\Gamma=\exp(\log\sigma+A+tK)/\exp\Phi$. Taking its logarithm gives
+
+$$
+\Phi=t\operatorname{Tr}\rho K-\Delta-D(Q\Vert\eta)+D(\rho\Vert\Gamma),
+\qquad
+\operatorname{Tr}\rho K=\operatorname{Tr}WC_\rho .
+$$
+
+For the physical sign test this gives $\Phi\ge r^2/3-\Delta$ with $t\in(0,2/3]$ since both states in the residual are densities. If $r=0$, data processing suffices even for a singular marginal. For $\rho=\Gamma$ write $w=\operatorname{Tr}\Gamma K$ and $n=\|\Gamma-R(T\Gamma)\|_1$. Then $|w|\le n$ and
+
+$$
+n^2-6\Delta=(n^2-w^2)+(w-3t)^2
++6(\Phi-3t^2/2)+6D(T\Gamma\Vert\eta).
+$$
+
+This argument uses the true retained Gibbs marginal $T\Gamma$, with the auxiliary density $\eta$ freely chosen.
+
+Set $s=\|Q-P\|_1$. Pairing $Q-P$ with the centered log difference gives $D(Q\Vert P)+D(P\Vert Q)\le h_Qs$. Pinsker gives $s\le h_Q$ and $D(Q\Vert P)\le h_Qs-s^2/2$. Contractivity of $R$ and $R(P)=\sigma$ give $r\le\|\rho-\sigma\|_1+s$. For $s\le r$, joint Pinsker gives the direct relative-entropy test $\Delta\ge(r-s)^2/2-D(Q\Vert P)$. If $h_Q\le r/3$, this lower bound is at least $r^2/2-rh_Q\ge r^2/6$, using $(h_Q-s)(r-s)\ge0$. At $Q=P$, apply joint Pinsker with $\Delta=D(\rho\Vert\sigma)$. For the first bound in Theorem 35.2, and for the parity estimate, use $D(P\Vert Q)\le h_Q^2/2$ in their entropy-assisted threshold tests. Writing $\gamma_0=\beta$ or $\gamma_0=\sqrt{v_\delta}+e$, the test implies $\gamma_0^2+2\gamma_0 h_Q/t\le3$. Since $\gamma_0\ge2/\sqrt3$, this gives $h_Q/r\le5/(12\sqrt3)<1/3$. For the second bound of Theorem 35.2 use $B_\delta(t)\ge0$ by Jensen to obtain $h_Q\le3t/4$. The explicit quadratic window also lies inside $h_Q\le r/3$.
+
+If a product unitary $U_B\otimes U_E$ fixes $\sigma$ and restricts to $S_0$ on $S$, partial trace intertwines conjugation by $S_0$ with conjugation by $U_B$. In particular $U_B P U_B^\dagger=P$. The square roots and the supported inverse in $R$ then give $S_0R(D)S_0=R(U_B D U_B^\dagger)$, and the adjoints give equivariance of $T^\dagger R^\dagger$ under $S_0$. With $W_+=(W+S_0WS_0)/2$, it follows that $K_+=W_+-T^\dagger R^\dagger W_+$ and $e\le2\|W_+\|_\infty$. If $S_0C_\rho S_0=-C_\rho$, the sign with zero on the invariant kernel is odd by spectral calculus. Under the stated covariance this residual condition is equivalent to equality of the even part of $\rho$ and $R$ of the even part of $Q$. More generally the physical sign test allows $2\|W_+\|_\infty+3h_Q/r\le\sqrt3-\sqrt{v_\delta}$ for $\delta>1/4$.
+
+### 35.5 Coherent witnesses
+
+**Proposition 35.5 (Coherent sources in the balanced and parity windows).** The balanced windows contain sources with noncommuting faithful retained matrices and arbitrarily small joint spectral floors, even when the joint relative-order ratio and the negative cubic-to-quadratic derivative ratio diverge. The parity window also contains a coherent two-qubit family with a genuine even defect at $\delta=69/269$.
+
+Proof. Let $P=\operatorname{diag}(p,1-p)$ for $p=9/10$ or $p=24/25$. Take a two-dimensional environment block and a one-dimensional flag. On the first block write $X=|0\rangle\langle1|+|1\rangle\langle0|$, $D_0=P\otimes I_2/2+(|00\rangle\langle11|+|11\rangle\langle00|)/100$, $L=\operatorname{diag}(1,-1,0,0)/10$, $M=X\otimes|0\rangle\langle0|$ and $\varepsilon=10^{-6}$. For sufficiently small $z>0$ set
+
+$$
+\sigma_z=(1-z^5)D_0\oplus z^5 P,\qquad
+\rho_z=[(1-z^5-z^3)D_0+L+\varepsilon M]\oplus(z^5+z^3)P .
+$$
+
+Both are densities since at $z=0$ the diagonal of $D_0+L$ is bounded below by $1/50$ and the off-diagonal perturbations have norm at most $1/100+\varepsilon$. Their marginals are $P$ and $Q=P+\varepsilon X$, so $[P,Q]\ne0$. The log resolvent identity gives $\|\log Q-\log P\|_\infty\le\varepsilon/(1-p-\varepsilon)\le1/39999$. The reference Petz map on the two blocks is $(1-z^5)R_{D_0}\oplus z^5\operatorname{id}$, where $R_{D_0}$ uses the first-block partial trace. Thus $r$ tends to $\|L+\varepsilon M-\varepsilon R_{D_0}(X)\|_1\ge1/5-4\varepsilon$ by contractivity. Hence $r\ge1/6$ for small $z$. For $p=9/10$ one has $\delta=3/5$ and $d<r^2/600$. For $p=24/25$ one has $1/3<\delta<9/16$ and $d<r/54$. In both cases these are physical instances of Theorem 35.2, with an actual joint coherence across the two retained eigenlines.
+
+On the flag the relative-order ratio is $1+z^{-2}$. Along the line $\sigma_z+s(\rho_z-\sigma_z)$, the second and third derivatives $h_2,g_3$ at zero of joint minus marginal $\operatorname{Tr}D\log D$ have flag contributions $z$ and $-1/z$, from $(z^5+sz^3)\log(z^5+sz^3)$. The first block and the retained term have bounded derivatives since their reference spectra stay bounded below. The input second derivative is at least $\|\rho_z-\sigma_z\|_2^2\ge\|L\|_2^2=1/50$, using the logarithm's divided differences on $(0,1]$ and orthogonality of $L$ to $D_0,M$. The retained second derivative is at most $2\varepsilon^2/(1-p)$. Thus $h_2$ stays positive and bounded, $-g_3/(3h_2)$ diverges, and $r^2(3h_2-g_3)>9h_2^2$ eventually. Fixed joint order cutoffs and these earlier derivative tests therefore miss the family. Its direct Pinsker certificate follows from Proposition 35.4.
+
+For the parity family let $p=529/538$, $q=9/538$, $P=\operatorname{diag}(p,q)$, let $Z$ be Pauli $Z$, and set $\sigma=P\otimes I_2/2+(q/4)(|00\rangle\langle11|+|11\rangle\langle00|)$. It obeys $\sigma\ge(q/4)I$, $T\sigma=P$, and is invariant under $S_0=Z\otimes Z$. Here $\delta=69/269$ and $v_\delta=800/269$. For $0<\varepsilon\le q^2/100000$, $|\kappa|\le1/2000$ and $a_0=q/32$, put
+
+$$
+Q=P+\varepsilon X,\quad
+B_0=(Q-TR(Q))\otimes I_2/2,\quad
+\rho=R(Q)+B_0+a_0 I_2\otimes(X+\kappa Z).
+$$
+
+The correction gives $T\rho=Q$ exactly. By covariance $B_0$ is odd, and contractivity and the traceless retained qubit spectrum give $\|B_0\|_\infty\le\varepsilon$. Since $Q\ge P/2$ we have $R(Q)\ge(q/8)I$. The Hermitian correction has trace zero and norm $\le\varepsilon+2a_0<q/8$, so $\rho$ is a faithful density. Its residual terms commute and $\|B_0\|_\infty<a_0$, giving $W=I_2\otimes(X+\kappa Z)/\sqrt{1+\kappa^2}$ and $r=4a_0\sqrt{1+\kappa^2}$. Thus $\|W_+\|_\infty=|\kappa|/\sqrt{1+\kappa^2}$. The diagonal expectations of $T^\dagger R^\dagger(I_2\otimes Z)$ on $|00\rangle,|01\rangle$ agree, which gives $\|I_2\otimes Z-T^\dagger R^\dagger(I_2\otimes Z)\|_\infty\ge1$. Hence the even defect of $K$ is genuine for $\kappa\ne0$. The resolvent bound gives $h_Q\le\varepsilon/(q-\varepsilon)\le q/50000$. The physical parity test holds since
+
+$$
+2\|W_+\|_\infty+3h_Q/r
+\le1/1000+24/50000<1/200<7/1076<\sqrt3-\sqrt{800/269}.
+$$
+
+Here $[Q,P]\ne0$. To see noncommutation of the score, let $v_0=(\sqrt\sigma)_{00,11}>0$ and $\beta_0=v_0(\sqrt{p/2}+\sqrt{q/2})/\sqrt{pq}$. The odd part of $b$ is $\beta_0 X/\sqrt{1+\kappa^2}$ by partial tracing $\sqrt\sigma(I_2\otimes X)\sqrt\sigma$, and the even part is diagonal by covariance. Thus $[P,b]\ne0$ and $[\sigma,K]_{01,11}=-[q/4+(p-q)\beta_0/2]/\sqrt{1+\kappa^2}\ne0$. Appending an unused environment dimension realizes either family with ambient-singular $\sigma$ on the same active support.
+
+### 35.6 Sources and scope
+
+The repo-derived proofs use *petz-gibbs-balanced-marginal-variance-proof.txt* (SHA-256 8417ee6a6f6e1e7394fbba6a4de178a19ded4a981eeb1721bbf705e154076af5), including the mixed derivative from the independent *petz-gibbs-balanced-marginal-window-audit-codex.log*, and *petz-gibbs-parity-robust-window-proof.txt* (SHA-256 5d3ff6c377fb3ddde38267ed80fdba190944611e05968eb7d7164de30b83cb72). The parity verification checked the even moment coefficients, strict quartic gap, fixed-support covariance and the exact residual sign. The trace-exponential input is Golden–Thompson. [Forrester and Thompson, *The Golden–Thompson inequality*, arXiv:1408.2008](https://arxiv.org/abs/1408.2008)
+
+The unrestricted estimate for arbitrary auxiliary $\eta$ and joint witnesses remains open, as does general $C(2)=6$ in Open Problem 8.1. The results in this section are ordinary mathematical proofs with formal coverage outstanding.
+
+## 追加锚（本行以下为增补区）
