@@ -1,0 +1,8 @@
+### 27.1. Proof sources and scope
+
+Section 24 supplies the physical rate-paired energy, the relative entropy curvature bound and the weighted Bohr gap. The optimized one-mode quartic and its tracial limit come from `wu-first-chaos-one-mode-quartic-proof.txt` and §25. The exact Gibbs partial derivative and the active signed quartic use `wu-first-chaos-signed-quartic-proof.txt` and `wu-parity-orbit/signed-spin-local-quartic-factorization.txt`, including the saturated slice with lower-odds spectators.
+
+The mixed CAR proof is from `wu-car-uniform-mixed-gibbs-proof.txt` at SHA-256 `c04e28a61906a8897f9aaca17ce966260751144539301c1cfc80962807a2f55e`. The independent architecture and tests reviews recorded in `wu-car-uniform-audit-result.txt` approved the analytic argument and replayed finite complex matrix cases. The fixed quotient proof is from `wu-car-quotient-uniform-gibbs-proof.txt` at SHA-256 `30250854819730f954c44399574931d07f66c3624ebbd36b19a8d31e3e2ac59c`, with separate independent approval in `wu-car-quotient-audit-20261130/review-result.txt` for the physical range $0\le b_\ell\le\beta$. The uniformity follows from the analytic estimates for arbitrary finite multiplicities. At the tracial endpoint, earlier literature has stronger results. [Carlen–Lieb](https://arxiv.org/abs/hep-th/9209053)
+
+These ordinary proofs concern relative Gibbs neighborhoods for the original Wu v1 (3.54)–(3.55) at $1<s<2$. The radius in (27.1) depends on the fixed quotient. Uniform estimates for arbitrary increasing quotient count, the unrestricted inequality, and formal coverage of these proofs remain outstanding. [Wu v1, Remark 3.15][wu]
+
