@@ -430,3 +430,98 @@ The related prior research *petz-qubit-commuting-retained-pairs.txt* establishes
 Section 44 follows *petz-jacobi-exterior-gibbs-bound-proof.txt*, independently approved in sshx review `6b0d5eeee1bb6de60f556043`, attempt 1 (reviewed SHA-256 `b2484703c64292f3525db0b1b16ad93cc2fc51c5792a1cefbed69816cf41e57f`). It incorporates the review's clarification on the singular limit and the precise three-matrix trace citation. The compound-matrix sign rule is the one in Binyamin Schwarz, *Totally positive differential systems*, Pacific J. Math. 32 (1970), 203–229, Theorem 1, Eq. (2.1), and Theorem 2. The rotated trace comparison is David Sutter, Mario Berta and Marco Tomamichel, *Multivariate trace inequalities*, arXiv:1604.03023v3, Eq. (39) after Corollary 3.3. The normalization and tensor steps use Fuchs and van de Graaf, *Cryptographic distinguishability measures for quantum-mechanical states*, arXiv:quant-ph/9712042v2, Theorem 1, Eq. (46), and Watrous, *The Theory of Quantum Information*, Theorems 3.4 and 5.38 for testing and Pinsker, with the latter converted to natural logarithms. [Schwarz](https://msp.org/pjm/1970/32-1/pjm-v32-n1-p20-s.pdf) · [Sutter–Berta–Tomamichel](https://arxiv.org/html/1604.03023v3#S3.E39) · [Fuchs–van de Graaf](https://arxiv.org/pdf/quant-ph/9712042v2) · [Watrous](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf)
 
 ## 追加锚（本行以下为增补区）
+
+## 45. Quantization by the reference support
+
+Use the supported commuting-output setting of Theorem 42.1, with $P$ faithful on $\operatorname{supp}Q$, and the Stinespring notation of Proposition 42.2. Write $r=\dim S$, $h=\max\operatorname{spec}K$, $p_M(x)=\det(xI-M)$ and $p_\lambda=\operatorname{Tr}(P E_\lambda)$ for the actual source mass of the full spectral projector of $K$ at $\lambda$.
+
+**Theorem 45.1 (All-rank characteristic-polynomial bound).** The logarithmic Jensen defect satisfies
+$$
+\sum_{\lambda\in\operatorname{spec}K}p_\lambda p_M(\lambda)^2
+\le c_r h^{2r}J,\qquad c_r=2r\binom{2r-1}{r-1}^{\!2}.
+$$
+The constant $c_r$ is exact for the polynomial evaluation inequality used below. In particular $c_2=36$. Any $r+1$ likelihood values of mutual spacing at least $d$ and source mass at least $a$ give $c_rh^{2r}J\ge a(d/2)^{2r}$. At $J=0$ there are at most $r$ likelihood values.
+
+**Proof.** Divide $K$ by $h$ temporarily. Unitality cancels the logarithmic shift in $J$. Put $U(t)=C\,\operatorname{adj}(M+tI)\sqrt\tau$. In the Schur complement identity of Proposition 42.2, the complementary inverse is the complementary compression of $(L+tI)^{-1}$ and is bounded below by $(1+t)^{-1}I$. Since $\det(M+tI)\le(1+t)^r$, integration gives
+$$
+J\ge\int_0^\infty\|U(t)\|_{\mathrm{HS}}^2(1+t)^{-2r-1}\,dt .
+$$
+The polynomial $U$ has degree at most $r-1$. For the full spectral projector $F_\lambda$ of $L$ one has $F_\lambda C=F_\lambda W(\lambda I-M)$. The adjugate identity gives $F_\lambda U(-\lambda)=(-1)^{r+1}p_M(\lambda)F_\lambda W\sqrt\tau$, including at a characteristic root. The squared Hilbert–Schmidt norm of $F_\lambda W\sqrt\tau$ is $\operatorname{Tr}(P E_\lambda)$.
+
+For a Hilbert-space-valued polynomial of degree at most $n=r-1$, the squared evaluation norm in the weighted integral above is the sum of the squares of the scalar orthonormal polynomials. This follows by expanding in that orthonormal basis and applying Cauchy–Schwarz, with equality along any fixed unit vector. Each scalar orthogonal polynomial has all its roots in $(0,\infty)$. Otherwise the product by the polynomial formed from its sign-changing roots in that interval would have constant sign and nonzero integral, contradicting orthogonality to lower degrees. Thus the evaluation norm on $[-1,0]$ is largest at $-1$.
+
+Set $x=t/(1+t)$ and $V(x)=(1-x)^nU(x/(1-x))$. The integral becomes $\int_0^1(1-x)\|V(x)\|^2\,dx$, and $U(-1)$ equals $(-1)^n$ times the top coefficient of $V$. The shifted Jacobi polynomial
+$$
+T_n(x)=\frac{(-1)^n}{n!(1-x)}\frac{d^n}{dx^n}\bigl[x^n(1-x)^{n+1}\bigr]
+$$
+has leading coefficient $A_n=\binom{2n+1}{n}$. Integrating by parts $n$ times shows orthogonality to lower degrees and gives squared norm $A_n\int_0^1x^n(1-x)^{n+1}\,dx=1/(2n+2)$. The squared norm of the leading-coefficient functional is therefore $(2n+2)A_n^2$, attained by $T_n$ times a fixed vector. Apply the evaluation bound to $F_\lambda U$ at $-\lambda$ and sum, using orthogonality of the $F_\lambda$ inside the integral. Restoring the scale multiplies characteristic values by $h^r$. Finally, the $r$ open radius-$d/2$ neighborhoods of the roots cover at most $r$ of the selected likelihoods, so the remaining likelihood contributes at least $a(d/2)^{2r}$. Faithfulness makes every spectral mass positive.
+
+**Theorem 45.2 (Physical sharpness of the spacing exponent).** For every fixed $r\ge2$ there is an actual finite CPTP channel with a rank-$r$ reference and $r+1$ output likelihood values having spacing of order $\epsilon$ and fixed positive source masses. The channel can be implemented by an isometric embedding followed by partial trace. In this family $J$ has a strictly positive leading term of order $\epsilon^{2r}$.
+
+**Proof.** On $\mathbb C^{r+1}$ choose distinct $h_i\in[-1,1]$, put $H=\operatorname{diag}(h_i)$ and take a unit vector $v$ with every coordinate nonzero. Let $S=\operatorname{span}\{v,Hv,\ldots,H^{r-1}v\}$, let $W$ be its inclusion and take source $\tau=|v\rangle\langle v|$ on $S$. The coordinate measurement on $S$ gives probabilities $p_i=|v_i|^2$, and after inclusion the map $|i\rangle\mapsto |i\rangle\otimes|i\rangle$ followed by partial trace realizes that measurement. Vandermonde independence gives $\dim S=r$.
+
+To prescribe the actual reference probabilities choose $a_\epsilon$ so that $1+a_\epsilon z^{r-2}\prod_i(z-\epsilon h_i)$ vanishes at $z=-1$. Dividing by $1+z$ gives a polynomial $g_\epsilon$ of degree $2r-2$ with $g_\epsilon(\epsilon h_i)=1/(1+\epsilon h_i)$. Its coefficients converge to those of $g_0(z)=1-z+z^2-\cdots+z^{2r-2}$. This polynomial is strictly positive on the real axis, by the quotient $(1+z^{2r-1})/(1+z)$ and its continuous value at $-1$. Its ratio to $\sum_{k=0}^{r-1}z^{2k}$ has a positive infimum. Subtract a sufficiently small positive multiple of that sum. The remaining nonnegative polynomial is a sum of two real squares of degrees at most $r-1$, by pairing conjugate roots and halving real-root multiplicities. Restoring the subtracted diagonal gives a positive definite Gram matrix $\Lambda_0$ for $g_0$ in the monomial basis. The map from real symmetric Gram matrices to coefficients is surjective, since every degree through $2r-2$ is the sum of two degrees at most $r-1$. Lift the coefficient perturbation by a fixed linear right inverse to get $\Lambda_\epsilon\to\Lambda_0$, positive definite for small $\epsilon$.
+
+The reference on $S$ is the normalized version of
+$$
+S_\epsilon=\sum_{k,l=0}^{r-1}(\Lambda_\epsilon)_{kl}\epsilon^{k+l}|H^k v\rangle\langle H^l v| .
+$$
+It is faithful on $S$. Its unnormalized measurement probabilities are $p_i g_\epsilon(\epsilon h_i)$, so the actual likelihood is $\alpha_\epsilon(I+\epsilon H)$ with $\alpha_\epsilon=\operatorname{Tr}S_\epsilon\to1$. Its scalar factor cancels from $J$.
+
+Write $H_S=W^\dagger H W$, $C_H=HW-WH_S$ and $v_S=W^\dagger v$. Then $C_H H_S^k v_S=0$ for $k<r-1$ and $C_H H_S^{r-1}v_S=(I-WW^\dagger)H^r v\ne0$ by Vandermonde independence. For the likelihood rescaled by $\alpha_\epsilon$, expand the shifted inverse at $M=I+\epsilon H_S$ and $C=\epsilon C_H$. Its first surviving term in $C(M+tI)^{-1}v_S$ is $(-1)^{r-1}\epsilon^r(1+t)^{-r}C_H H_S^{r-1}v_S$, with remainder $O(\epsilon^{r+1}(1+t)^{-r-1})$ uniformly for $t\ge0$. The complementary inverse is $(1+t)^{-1}I+O(\epsilon(1+t)^{-2})$. Hence the exact Schur resolvent integral gives
+$$
+J=\frac{\epsilon^{2r}}{2r}\|(I-WW^\dagger)H^r v\|^2+O(\epsilon^{2r+1}).
+$$
+For the symmetric rank-two instance $h_i=-1,0,1$, take $v=(1,1,1)/\sqrt3$, $s=\sqrt{2/3}$ and the basis $(v,Hv/s)$. One may take the reference $\alpha^{-1}\begin{pmatrix}1&b\\b&c\end{pmatrix}$ with $b=-\epsilon s/[2(1-\epsilon^2)]$, $c=\epsilon^2s^2/(1-\epsilon^2)$ and $\alpha=1+c$. Its determinant is positive for $0<\epsilon<1/2$ since $c-b^2=\epsilon^2s^2(3/4-\epsilon^2)/(1-\epsilon^2)^2$. The reciprocal interpolation at the three nodes gives the stated physical likelihood. Diagonalizing $H_S$ at its two eigenvalues $\pm s$ gives $J=\tfrac12\log(1-2\epsilon^2/3)-\tfrac13\log(1-\epsilon^2)=\epsilon^4/18+O(\epsilon^6)$. At rank one both supported states coincide.
+
+## 46. Entropy loss and reconstruction after likelihood grouping
+
+**Theorem 46.1 (Grouping into at most the reference rank).** In Theorem 45.1 suppose $mI\le K\le hI$ with $m>0$. In a simultaneous output eigenbasis let $k_j=P_j/Q_j$. Assign $j$ to a nearest eigenvalue of $M$ and write $P_g,Q_g$ for the grouped laws. The entropy loss satisfies
+$$
+D_{\rm cl}=D(P\Vert Q)-D(P_g\Vert Q_g)\le \frac{h^2}{2m^2}(c_rJ)^{1/r}.
+$$
+One common decoder sends each group to the $Q$-conditional law in that group. It reconstructs $Q$ exactly and reconstructs $P$ as $\widetilde P$ with $D(P\Vert\widetilde P)=D_{\rm cl}$. For $N$ copies the reverse reconstruction error of the binary experiment and the half trace norm change between the actual ordinary Petz returns on $N$ copies are each at most $\sqrt{1-\exp(-ND_{\rm cl})}$. For every fixed $r\ge2$ the exponent $1/r$ is sharp even allowing stochastic grouping.
+
+**Proof.** If $\overline k_g=P_g/Q_g$ on nonempty cells, the loss is the sum of $Q_j[f(k_j)-f(\overline k_{g(j)})]$ with $f(x)=x\log x$. Taylor's estimate uses $f''\le 1/m$ and the linear term sums to zero in each cell. Its weighted mean minimizes the squared error, so for the nearest eigenvalue $\mu_{g(j)}$ the loss is bounded by $(2m)^{-1}\sum_j Q_j|k_j-\mu_{g(j)}|^2$. Use $Q_j\le P_j/m$, the probability moment inequality and $|k_j-\mu_{g(j)}|^r\le |p_M(k_j)|$ to apply Theorem 45.1.
+
+The decoder gives $\widetilde P_j=Q_j\overline k_{g(j)}$ and the entropy identity follows by summation. The classical root fidelity is at least $\exp(-D_{\rm cl}/2)$ by scalar Jensen. Multiplicativity and the fidelity bound for half trace distance give the $N$-copy estimate. The common classical-to-quantum channel with outputs $X_j=\sqrt\sigma\,\Psi(|j\rangle\langle j|)\sqrt\sigma/Q_j$ sends $P$ and $\widetilde P$ to the actual ordinary Petz returns for the original and grouped channels, respectively. In the second case summing the effects in each cell gives exactly the grouped Petz formula. Contractivity under the tensor power of this common channel gives the same bound on recovered states.
+
+For the family of Theorem 45.2, any deterministic grouping to $r$ symbols merges two likelihoods at distance of order $\epsilon$ with both $Q$ masses bounded below. Since $f''\ge1/h$, the weighted squared errors at their common center give a loss bounded below by a positive multiple of $\epsilon^2$. Every stochastic grouping is a convex mixture of deterministic ones, and joint convexity bounds its retained entropy by the largest retained entropy of the deterministic components. Here the likelihood interval stays bounded away from zero and $J$ has order $\epsilon^{2r}$.
+
+**Theorem 46.2 (Uniform grouping without a lower likelihood floor).** For fixed support rank bound $r$ and fixed upper likelihood bound $h$, the optimal entropy loss of grouping to at most $r$ symbols tends uniformly to zero as $J\to0$ over the instances of Theorem 45.1. The minimum positive likelihood may approach zero. The common decoder and finite-copy estimates of Theorem 46.1 apply to the resulting grouping.
+
+**Proof.** In the normalized resolvent estimate in Theorem 45.1 the positive definite polynomial Gram matrix controls every Hilbert–Schmidt coefficient of $U$ by a constant depending only on the rank times $\sqrt J$. The coefficient of $t^{s-1-k}$ in $\operatorname{adj}(M+tI)$ at dimension $s$ is $(-1)^kM^k$ plus lower powers with bounded coefficients for $0\le M\le I$. This follows by multiplying by $M+tI$ and comparing coefficients of the determinant. Triangular substitution bounds each $\|CM^k\sqrt\tau\|_{\mathrm{HS}}$ for $k<s$ by a constant times $\sqrt J$. Restoring scale allows the constant to depend on $h$.
+
+Suppose a sequence with $J\to0$ keeps every such grouping loss bounded away from zero. Pass to fixed support dimension $s\le r$ and identify the input supports with $\mathbb C^s$. The positive matrix measures $\mathcal E_n$ on $[0,h]$ assign compressed effects $\Psi_n(E_\lambda)$ to the likelihoods. Their masses are $I$. A subsequence has a weak limit $\mathcal E$, by compactness for bounded scalar measures applied to the matrix entries, and the density matrices have limits $\tau,\sigma$. The limiting laws satisfy $P(dx)=\operatorname{Tr}(\tau\mathcal E(dx))=xQ(dx)$ and $Q(dx)=\operatorname{Tr}(\sigma\mathcal E(dx))$, by testing the physical identity against continuous functions.
+
+Realize the limiting measure in its dilation with $L$ multiplication by $x$ and $W$ the constant functions. The Hilbert space is the completion of vector-valued step functions in the inner product from $\mathcal E$, after quotienting null vectors. There $M=\int x\,\mathcal E(dx)$ and $C^\dagger C=\int x^2\,\mathcal E(dx)-M^2$. The bounds on $CM^k\sqrt\tau$ pass to the limit because their squares depend continuously on these moments and the source. They vanish for $k<s$. The cyclic space generated by the ranges of $M^k\sqrt\tau$ therefore maps to a reducing subspace of $L$ as in Proposition 42.2. If its dimension is $d<s$, the $P$ law is supported on at most $d$ points, and $P=xQ$ lets $Q$ add at most the point zero. If $d=s$, the entire range of $W$ reduces $L$ and supplies at most $s$ support points for $Q$.
+
+Group each approximating likelihood to a nearest limiting support point of $Q$. The squared distance to this finite support is continuous and has expectation tending to zero under $Q_n$. Replacing centers by the cell means can only reduce the expected squared deviation. Uniform continuity of $x\log x$ on $[0,h]$, extended at zero, then makes the entropy loss tend to zero. This contradicts the assumed positive lower bound.
+
+## 47. Gaussian quadrature and the likelihood heat readout
+
+**Theorem 47.1 (One moment gap controls the logarithm and heat).** In Theorem 45.2 write $\mu$ for the spectral law of the actual likelihood at $v$ and $\nu$ for its compression at $v_S$. With both laws on $[m,h]$ for $m>0$, the latter is the $r$-node Gaussian quadrature of the former. Put $A=\int p_M(x)^2\,\mu(dx)>0$, the moment gap of degree $2r$. Then for $t\ge0$
+$$
+\int\frac{(\mu-\nu)(dx)}{t+x}
+=\frac{\int p_M(x)^2(t+x)^{-1}\,\mu(dx)}{p_M(-t)^2},
+\qquad
+\frac{A}{2r h^{2r}}\le J\le\frac{A}{2r m^{2r}} .
+$$
+For $Z_\eta(t)=\int e^{-tx}\,\eta(dx)$ the actual likelihood and its compression satisfy
+$$
+e^{-th}\frac{A t^{2r}}{(2r)!}\le Z_\mu(t)-Z_\nu(t)\le
+e^{-tm}\frac{A t^{2r}}{(2r)!}.
+$$
+Their derivatives at zero agree through order $2r-1$, with gap $A$ at order $2r$.
+
+**Proof.** The range of $W$ is the first $r$ Krylov powers of $L$ at $v$. Thus $L^k v=WM^k v_S$ for $k<r$ and $W^\dagger L^r v=M^r v_S$. Splitting a scalar moment into two powers proves equality through degree $2r-1$, using degrees $r-1$ and $r$ at the endpoint. The vector $v_S$ is cyclic, so $M$ has $r$ distinct eigenvalues. The matching moments and the vanishing of $p_M$ on the compressed spectrum give its orthogonality to lower degrees under $\mu$ and identify the Gaussian quadrature law. Its squared monic polynomial has degree $2r$ and vanishes under $\nu$, giving the stated moment gap.
+
+The expression $[1-p_M(x)^2/p_M(-t)^2]/(t+x)$ is a polynomial of degree at most $2r-1$, so it integrates equally under both laws. Subtracting proves the Stieltjes identity. Integrating it over $t\ge0$ gives $J$. Bounding the numerator kernel and the $2r$ denominator factors by the endpoints gives the asserted logarithmic estimates. In this family $A/(\alpha_\epsilon\epsilon)^{2r}=\|(I-WW^\dagger)H^r v\|^2$ by monic orthogonal projection on the Krylov space. For heat, Hermite interpolation of $e^{-tx}$ matches values and first derivatives at the $r$ nodes. Its polynomial of degree at most $2r-1$ cancels under the difference of the laws. Its remainder under $\mu$ is bounded by the extreme values of the positive $2r$-th derivative on the interval times $p_M(x)^2/(2r)!$. Integration gives the two bounds and the derivatives follow from moment matching.
+
+## Sources and scope for §§45–47
+
+These sections follow all seven parts of *petz-jensen-likelihood-quantization-proof.txt*, SHA-256 `25976a077bd088ec6c2f926fa821ab7061cd615d24fbc9363beb3bf17d40a5b6`, approved in the independent Codex sshx review `petz-jensen-likelihood-quantization-01a1da1d-20261130`, attempt 1. That review checked the final snapshot including grouping, compactness and the heat comparison. It replayed the rank-two coefficient $1/18$ and a rank-three example with coefficient $3/320$ in exact arithmetic. The supported Jensen and resolvent setting comes from §§42–43. The literature supplies operator Jensen, the Jacobi formulas, Gauss–Christoffel exactness and the fidelity estimate. [Hansen–Pedersen](https://arxiv.org/abs/math/0204049) · [DLMF Jacobi orthogonality](https://dlmf.nist.gov/18.3) · [DLMF Rodrigues formulas](https://dlmf.nist.gov/18.5) · [DLMF quadrature](https://dlmf.nist.gov/3.5) · [Fuchs–van de Graaf](https://arxiv.org/pdf/quant-ph/9712042v2)
+
+The bounded literature search found no matching statement pairing the grouped physical inequality and the positive-reference construction. Publication priority, the optimal grouped quantum prefactor and the global ordinary Petz coefficient remain undetermined here. The statements enter the Theory ledger as outstanding for formal coverage.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,6 @@
+## Sources and scope for §§45–47
+
+These sections follow all seven parts of *petz-jensen-likelihood-quantization-proof.txt*, SHA-256 `25976a077bd088ec6c2f926fa821ab7061cd615d24fbc9363beb3bf17d40a5b6`, approved in the independent Codex sshx review `petz-jensen-likelihood-quantization-01a1da1d-20261130`, attempt 1. That review checked the final snapshot including grouping, compactness and the heat comparison. It replayed the rank-two coefficient $1/18$ and a rank-three example with coefficient $3/320$ in exact arithmetic. The supported Jensen and resolvent setting comes from §§42–43. The literature supplies operator Jensen, the Jacobi formulas, Gauss–Christoffel exactness and the fidelity estimate. [Hansen–Pedersen](https://arxiv.org/abs/math/0204049) · [DLMF Jacobi orthogonality](https://dlmf.nist.gov/18.3) · [DLMF Rodrigues formulas](https://dlmf.nist.gov/18.5) · [DLMF quadrature](https://dlmf.nist.gov/3.5) · [Fuchs–van de Graaf](https://arxiv.org/pdf/quant-ph/9712042v2)
+
+The bounded literature search found no matching statement pairing the grouped physical inequality and the positive-reference construction. Publication priority, the optimal grouped quantum prefactor and the global ordinary Petz coefficient remain undetermined here. The statements enter the Theory ledger as outstanding for formal coverage.
+

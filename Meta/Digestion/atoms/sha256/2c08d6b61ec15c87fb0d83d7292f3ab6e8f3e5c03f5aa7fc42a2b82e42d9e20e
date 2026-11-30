@@ -1,0 +1,21 @@
+**Theorem 45.1 (All-rank characteristic-polynomial bound).** The logarithmic Jensen defect satisfies
+$$
+\sum_{\lambda\in\operatorname{spec}K}p_\lambda p_M(\lambda)^2
+\le c_r h^{2r}J,\qquad c_r=2r\binom{2r-1}{r-1}^{\!2}.
+$$
+The constant $c_r$ is exact for the polynomial evaluation inequality used below. In particular $c_2=36$. Any $r+1$ likelihood values of mutual spacing at least $d$ and source mass at least $a$ give $c_rh^{2r}J\ge a(d/2)^{2r}$. At $J=0$ there are at most $r$ likelihood values.
+
+**Proof.** Divide $K$ by $h$ temporarily. Unitality cancels the logarithmic shift in $J$. Put $U(t)=C\,\operatorname{adj}(M+tI)\sqrt\tau$. In the Schur complement identity of Proposition 42.2, the complementary inverse is the complementary compression of $(L+tI)^{-1}$ and is bounded below by $(1+t)^{-1}I$. Since $\det(M+tI)\le(1+t)^r$, integration gives
+$$
+J\ge\int_0^\infty\|U(t)\|_{\mathrm{HS}}^2(1+t)^{-2r-1}\,dt .
+$$
+The polynomial $U$ has degree at most $r-1$. For the full spectral projector $F_\lambda$ of $L$ one has $F_\lambda C=F_\lambda W(\lambda I-M)$. The adjugate identity gives $F_\lambda U(-\lambda)=(-1)^{r+1}p_M(\lambda)F_\lambda W\sqrt\tau$, including at a characteristic root. The squared Hilbert–Schmidt norm of $F_\lambda W\sqrt\tau$ is $\operatorname{Tr}(P E_\lambda)$.
+
+For a Hilbert-space-valued polynomial of degree at most $n=r-1$, the squared evaluation norm in the weighted integral above is the sum of the squares of the scalar orthonormal polynomials. This follows by expanding in that orthonormal basis and applying Cauchy–Schwarz, with equality along any fixed unit vector. Each scalar orthogonal polynomial has all its roots in $(0,\infty)$. Otherwise the product by the polynomial formed from its sign-changing roots in that interval would have constant sign and nonzero integral, contradicting orthogonality to lower degrees. Thus the evaluation norm on $[-1,0]$ is largest at $-1$.
+
+Set $x=t/(1+t)$ and $V(x)=(1-x)^nU(x/(1-x))$. The integral becomes $\int_0^1(1-x)\|V(x)\|^2\,dx$, and $U(-1)$ equals $(-1)^n$ times the top coefficient of $V$. The shifted Jacobi polynomial
+$$
+T_n(x)=\frac{(-1)^n}{n!(1-x)}\frac{d^n}{dx^n}\bigl[x^n(1-x)^{n+1}\bigr]
+$$
+has leading coefficient $A_n=\binom{2n+1}{n}$. Integrating by parts $n$ times shows orthogonality to lower degrees and gives squared norm $A_n\int_0^1x^n(1-x)^{n+1}\,dx=1/(2n+2)$. The squared norm of the leading-coefficient functional is therefore $(2n+2)A_n^2$, attained by $T_n$ times a fixed vector. Apply the evaluation bound to $F_\lambda U$ at $-\lambda$ and sum, using orthogonality of the $F_\lambda$ inside the integral. Restoring the scale multiplies characteristic values by $h^r$. Finally, the $r$ open radius-$d/2$ neighborhoods of the roots cover at most $r$ of the selected likelihoods, so the remaining likelihood contributes at least $a(d/2)^{2r}$. Faithfulness makes every spectral mass positive.
+

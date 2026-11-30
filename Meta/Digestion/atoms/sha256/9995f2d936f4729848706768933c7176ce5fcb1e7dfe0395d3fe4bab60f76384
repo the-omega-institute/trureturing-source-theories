@@ -1,0 +1,4 @@
+## 45. Quantization by the reference support
+
+Use the supported commuting-output setting of Theorem 42.1, with $P$ faithful on $\operatorname{supp}Q$, and the Stinespring notation of Proposition 42.2. Write $r=\dim S$, $h=\max\operatorname{spec}K$, $p_M(x)=\det(xI-M)$ and $p_\lambda=\operatorname{Tr}(P E_\lambda)$ for the actual source mass of the full spectral projector of $K$ at $\lambda$.
+
