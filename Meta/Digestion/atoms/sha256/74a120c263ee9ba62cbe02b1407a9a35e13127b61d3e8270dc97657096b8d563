@@ -1,0 +1,18 @@
+## 32. Common kernels and sharp whole-interval Poisson deficiency
+
+Use the physical game of §30 and the exact observations of Proposition 31.1. Alice has an old base loop and a directed private return of length $L\ge1$, and Bob has one loop. The old and private per-edge payoffs are $a>b$. For $N\ge\max\{L,2(L-1)\}$ and $N>U$, the word of private length $P$ has payoff $aN-(a-b)P$ and weight $u^P$ after removing the all-old factor, where $u=(\tau/N)^{1/L}$ at intensity $\tau\in[0,U]$. Use $0^0=1$ so the zero label is the all-old atom. Write $x=(r,s,k)$ for the two endpoint fragment lengths and the complete return count, $m(x)=r+s$, and $X=\{0,\dots,L-1\}^2\times\mathbb Z_{\ge0}$. Then $P=m+Lk$. With $p_\tau(k)=e^{-\tau}\tau^k/k!$ and $h=\sum_{j=0}^{L-1}u^j$, the reference and physical laws on $X$ are
+
+$$
+\pi_{N,\tau}(x)=u^m p_\tau(k)/h^2,\qquad
+\mu_{N,\tau}(x)=\pi_{N,\tau}(x)D_N(m,k)/\mathbb E_\pi D_N,
+$$
+
+where $D_N=k!\binom{N-m-(L-1)k}{k}/N^k$ if $m+Lk\le N$, and zero otherwise. The reference is the product of two endpoint laws $j\mapsto u^j/h$ and the Poisson count. Parsing and uniform triple-fibre sampling give exact equivalence of the triple and word laws. Uniform sampling from the attained payoff fibre recovers the word law, since the payoff identifies the private length and every word of that length has the same weight. These common kernels include the zero label and $L=1$, when the two loops are distinct edges.
+
+For a label set $J$, write $\delta_N(J)$ for the directional deficiency from the physical experiment to the augmented reference. It is the infimum, over stochastic kernels common to all labels in $J$, of the supremum of the total variation error. By exact equivalence it has the same value for the triple, word and payoff observations. Use row measures and total variation equal to half the $\ell^1$ distance. Write $\|f\|_{\rm unif}=\sup_{0\le\tau\le U}\sum_{x\in X}|f_\tau(x)|$ for signed fields. Put
+
+$$
+A=L-\tfrac12,\qquad B=L-1,\qquad
+a_m(k)=A k(k-1)+(B+m)k,\qquad c_L(\tau)=A\tau^2+B\tau.
+$$
+

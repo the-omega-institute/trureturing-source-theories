@@ -1,0 +1,36 @@
+**Theorem 32.3 (Explicit common kernels for small caps).** For $0<U\le1/256$, let $\alpha=c_L(U)/(1+e^U)$. A common kernel from the physical experiment to the augmented reference attains the first-order coefficient $\alpha$. The interval deficiency is $\alpha/N+O_U(N^{-2})$ for $L=1$ and $\alpha/N+O_{L,U}(N^{-1-1/L})$ for $L\ge2$. At $U=0$ it is zero.
+
+Proof. Lemma 31.3 on $\{0,U\}$ gives $(q_N-p_N)/(1+q_N)$, where $q_N=1/Z$ and $p_N=(e^U h^2)^{-1}$ are the physical and reference masses of the null atom under $U$. Write $d_N=1-Z/(e^U h^2)$. Then the pair deficiency is $p_Nd_N/(1+p_N-d_N)$. By Lemma 31.4 and $h=1+O_{L,U}(N^{-1/L})$, it is $\alpha/N+O_{L,U}(N^{-1-1/L})$, with $O_U(N^{-2})$ for $L=1$ since $h=1$ and $M=0$. This is the interval lower bound.
+
+For the upper bounds put $d=c_L(U)$, $\gamma=1/(1+e^U)$ and $x=\tau/U$. Use a count kernel $I+G/N$ leaving the endpoint fragments fixed, where $G$ has bounded exit rates specified below and its diagonal is minus the exit rate. For large $N$ the rows are stochastic. Formula (32.1) with the bound $2\tau\mathbb E_\pi M$ shows that the signed first-order field after this kernel is the endpoint product law times $p_\tau(c_L(\tau)-a_0)+p_\tau G$. The $\ell^1$ remainder in the output law is $O_{L,U}(N^{-1-1/L})$ and improves to $O_U(N^{-2})$ for $L=1$. Indeed removing the endpoint term costs $2\tau\mathbb E_\pi M/N$ and the correction $(\mu_N-\pi_N)G/N$ is $O_{L,U}(N^{-2})$ by the uniform absolute row-sum bound on $G$. Below, $g_k(x)$ are the coordinates of the count field divided by $d e^{-Ux}$. They sum to zero, so with $f(x)=\sum_k(g_k(x))_+$ the coefficient at label $\tau$ is $d e^{-Ux} f(x)$. We have $1/2-U/4\le\gamma\le1/2$ by the derivative bound $|\frac{d}{dt}(1+e^t)^{-1}|\le1/4$.
+
+For $L\ge2$ use only the row $0\to k$ of rates $\alpha w_k$ for $k\ge1$, where $w_k=U^k(a_0(k)-d)/(k!d)$. With $\rho=A/B\le3/2$, $d/B=U(1+\rho U)\le2U<1$, so the weights are positive. They sum to one because $\sum_k U^k a_0(k)/k!=e^U d$ and $a_0(0)=0$. With $\phi=(x+\rho U x^2)/(1+\rho U)$,
+
+$$
+g_0=\phi-\gamma,\qquad
+g_k=\gamma w_k-v_k,\qquad
+v_k=U^k x^k(a_0(k)/d-\phi)/k!\quad(k\ge1).
+$$
+
+Here $v_k\ge0$, $0\le\phi\le x$, $|\phi-x|\le3U/2$ and $1-3U/2\le\phi'\le2$. On $[0,1/4]$, $v_k/w_k\le x/(1-2U)\le32/127<\gamma$. Thus $g_0<0$, the other coordinates are nonnegative, and $e^{-Ux}f=e^{-Ux}(\gamma-\phi)\le\gamma$. On $[1/4,3/4]$, compare the first two coordinates to $x-1/2,1/2-x$. Since $w_1=(1+\rho U)^{-1}-U$ and $v_1=x/(1+\rho U)-Ux\phi$, the coordinate differences are at most $7U/4$ and $4U$. The positive tail from $k\ge2$ is at most $\gamma(1-w_1)\le5U/4$. By the Lipschitz bound of one for the positive part, $f\le 1/4+7U<\gamma$.
+
+On $[3/4,1]$ those bounds give $g_0>0$ and $g_1<0$, so $f=g_0+\sum_{k\ge2}(g_k)_+\le2$. For $k\ge2$, $\sup|v_k'|\le(U^k/k!)(k a_0(k)/d+2)$. Summing this bound gives at most $17U$. In detail, using $d\ge BU$ and $e^U\le2$, the contributions from $A k^2(k-1)/d$, $Bk^2/d$ and $2$ are bounded by $\rho(U^2+2U)e^U\le9U$, $Ue^U+e^U-1\le4U$ and $2(e^U-1)\le4U$, respectively. The positive tail converges uniformly by domination by $\gamma w_k$ and is $17U$-Lipschitz by the summed derivative bounds. Hence $(e^{-Ux}f)'$ is at least $e^{-Ux}(1-(41/2)U)>0$ almost everywhere on this last interval. Absolute continuity gives increase to $e^{-U}f(1)=e^{-U}(1-\gamma)=\gamma$, since $v_k(1)=w_k$ and $\phi(1)=1$.
+
+For $L=1$ use two rows. Send $0\to1$ at rate $\alpha$, and $1\to k$ for $k\ge2$ at rates $(d+\alpha/U)w_k$, where now $d=U^2/2$ and $w_k=U^k(a_0(k)-d)/(k!(1+U)d)$. These weights are positive. They sum to one because the contributions of the two zero-$a_0$ atoms to $\sum_k U^k(a_0(k)-d)/k!=0$ are $-(1+U)d$. The coordinates are
+
+$$
+\begin{aligned}
+g_0&=x^2-\gamma,\qquad g_1=(1-x)[\gamma-Ux(1+x)],\\
+g_k&=x(\gamma+U)w_k-v_k,\qquad
+v_k=U^{k-2}x^k[k(k-1)-U^2 x^2]/k!\quad(k\ge2).
+\end{aligned}
+$$
+
+Thus $g_1\ge0$ and $v_k\ge0$ throughout, and $v_k(1)=(1+U)w_k$. On $[0,1/4]$ we have $g_0<0$. The bound $v_k(x)/v_k(1)\le x^2/(1-U^2/2)\le x(\gamma+U)/(1+U)$ follows from $(1/4)/(1-U^2/2)<(1/2-U/4)/(1+U)$. Thus $g_k\ge0$ for $k\ge2$ and $e^{-Ux}f=e^{-Ux}(\gamma-x^2)\le\gamma$.
+
+On $[1/4,3/4]$ compare the first three coordinates to $x^2-1/2,(1-x)/2,x/2-x^2$. Their positive sum is at most $7/16$, by splitting at $1/2$ and $1/\sqrt2$. Since $w_2=(1-U^2/2)/(1+U)$, $1-w_2\le3U/2$. The first three coordinate differences are bounded by $U/4,5U/4,9U/4$. For the third, use $v_2=x^2-(U^2/2)x^4$ and $|\gamma+U-1/2|\le U$. The positive tail from $k\ge3$ is bounded by $(\gamma+U)(1-w_2)\le9U/4$. Thus $f\le7/16+6U<\gamma$.
+
+On $[3/4,1]$, $g_0>0$ and $g_2/x\le 1/2+U-(3/4)(1-U^2/2)<0$. We have $(g_0+g_1)'=2x-\gamma+U(3x^2-1)\ge1$. Setting $j=k-2\ge1$ in $v_k$ gives $\sup|v_k'|\le (U^j/j!)[j+2+U^2(j+4)]$. Their sum is bounded by $(3+5U^2)Ue^U\le12U$. The sum of the derivatives of the birth terms on $k\ge3$ is at most $9U/4$. By domination by $(\gamma+U)w_k$ the positive tail converges uniformly, and the sum of derivative bounds makes it $15U$-Lipschitz. Hence $f=g_0+g_1+\sum_{k\ge3}(g_k)_+\le2$ and $(e^{-Ux}f)'\ge e^{-Ux}(1-17U)>0$ almost everywhere. At $x=1$, $g_1=0$, the tail from $k\ge2$ is $(\gamma-1)w_k$ coordinatewise, and $e^{-U}f(1)=\gamma$.
+
+In both constructions the scaled first-order error is bounded by $d\gamma=\alpha$ with equality at both endpoints. At zero the finite-$N$ error is exactly $\alpha/N$ by the birth row. Parsing the word, or reconstructing it first from its payoff fibre, implements these same kernels for the two physical experiments. The uniform remainders and the pair lower bound prove the expansions. $\square$
+

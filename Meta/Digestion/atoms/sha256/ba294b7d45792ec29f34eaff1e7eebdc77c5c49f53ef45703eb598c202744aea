@@ -1,0 +1,20 @@
+**Theorem 32.1 (Second-order simulation by deletion and trimming).** For fixed $L\ge1$ and finite $U\ge0$, there is one intensity-independent kernel from the augmented reference to the physical triple, and hence to the word or payoff, with error $O_{L,U}(N^{-2})$ uniformly on $[0,U]$. Its error at zero is zero.
+
+Proof. In this proof write $\pi=\pi_{N,\tau}$, $\mu=\mu_{N,\tau}$ and $\lambda_N=\mathbb E_\pi a_M(K)$ for $M=R+S$. Lemma 31.4 gives $D_N=1-a_m(k)/N+\rho_N$ with $0\le\rho_N\le a_m(k)^2/(2N^2)$ on all of $X$, including infeasible counts. By endpoint independence and the Poisson moments, $\lambda_N=c_L(\tau)+\tau\mathbb E_\pi M$ and $\mathbb E_\pi a_M(K)^2$ is uniformly bounded, since $a_m(k)\le(3L-2)k^2$. Dividing by $\mathbb E_\pi D_N=1-\lambda_N/N+\mathbb E_\pi\rho_N$ gives
+
+$$
+\mu=\pi+\pi(\lambda_N-a_m(k))/N+O_{\ell^1,L,U}(N^{-2}). \tag{32.1}
+$$
+
+Indeed the residual numerator is $\rho_N-\mathbb E_\pi\rho_N+(1-\mathbb E_\pi D_N)(\lambda_N-a_m(k))/N$. Its $\pi$-weighted norm is $O_{L,U}(N^{-2})$ since $0\le1-\mathbb E_\pi D_N\le\lambda_N/N$ and $\mathbb E_\pi|\lambda_N-a_M(K)|\le2\lambda_N$. The normalizer tends uniformly to one.
+
+Define $q(x,y)$ as the off-diagonal flux rates. From $(r,s,k)$ delete two complete returns at rate $A k(k-1)$, or delete one at rate $Bk$, keeping the endpoint fragments. For each $r'<r$, jump to $(r',s,k-1)$ at rate $k$. For each $s'<s$, jump to $(r,s',k-1)$ at rate $k$. Omit negative target counts and use zero for all other entries, including $q(x,x)$. The exit rate is $a_m(k)$ and the signed generator is $Q=q-\operatorname{diag}(a_m(k))$. Use the stochastic row $I(x,\cdot)+Q(x,\cdot)/\max\{N,a_m(k)\}$. Its distance in $\ell^1$ from the Euler row $I(x,\cdot)+Q(x,\cdot)/N$ is $2(a_m(k)/N-1)_+\le2a_m(k)^2/N^2$, so averaging the clipping costs $O_{L,U}(N^{-2})$.
+
+For $\tau>0$ the off-diagonal inflow divided by $\pi(x)$ is $c_L(\tau)+\tau[g_r(u)+g_s(u)]$, where $g_i(u)=\sum_{j=1}^{L-1-i}u^j$. The complete returns give the Poisson factors $\tau^2$ and $\tau$. The incoming trimmed sources have one extra complete return and an extra fragment length $j$, giving $\tau u^j$ each. For $e_u=\mathbb E_\pi R=\mathbb E_\pi S=u/(1-u)-Lu^L/(1-u^L)$,
+
+$$
+|g_i(u)-e_u|\le u^{L-i}/(1-u)+Lu^L/(1-u^L).
+$$
+
+Averaging over $i$ of mass $u^i/h$ gives at most $4Lu^L$ for $u\le1/2$, which holds uniformly for all sufficiently large $N$. Thus $\|\pi q-\pi\lambda_N\|_1\le8L\tau u^L=8L\tau^2/N$. The signed flow is $\pi Q=\pi q-\pi a_m(k)$ and has total mass zero. For $L=1$ both trimming terms and their residual vanish. At $\tau=0$ there is no jump and all laws equal the origin mass. The inflow estimate, clipping bound and (32.1) give the claimed error. Sample a uniform word on each feasible output fibre, with the all-old fallback on infeasible triples, and apply the literal payoff if desired. Total variation contracts under these kernels. $\square$
+

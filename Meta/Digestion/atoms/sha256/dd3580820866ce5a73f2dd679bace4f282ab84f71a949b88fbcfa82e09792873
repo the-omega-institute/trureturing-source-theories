@@ -1,0 +1,4 @@
+### 32.5. Sources and proof status
+
+The ordinary proofs use the same word and payoff as §§30–31. The authored proof notes are q61-augmented-poisson-second-order-garbling-proof.txt, q61-poisson-sharp-interval-variational-proof.txt, q61-poisson-small-cap-exact-deficiency-proof.txt, q61-poisson-small-cap-endpoints-proof.txt, and q61-poisson-large-cap-two-label-obstruction-proof.txt. The limiting variational formula holds at every finite cap. Its closed-form evaluation beyond the small-cap range, sharpness of the order in Theorem 32.1, formalization of these claims, and the general Q6.1 exact-value and field-membership questions remain open. [Meyerovitch and Young, arXiv:2603.21449v1, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
