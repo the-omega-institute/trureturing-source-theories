@@ -1,0 +1,20 @@
+## 30. Predetermined, adaptive and collective Fisher information for two Petz biases
+
+Use the two ordinary Petz recoveries $Y,\widetilde Y$ of §§28–29, obtained from the same source with the two flag-swapped references. With $0<a,b<1$, set $c=\sqrt{1-a^2}$, $s=cb$ and $Y_\theta=((1+\theta)Y+(1-\theta)\widetilde Y)/2$ for $-1\le\theta\le1$. Conjugating by $X$ on the minus flag gives the qubit $\omega_\theta=(I+sX+a\theta Z)/2$ tensored with an independent fair flag. Averaging each conjugated effect over the flag gives an equivalent qubit effect. Conversely, tensor each qubit effect with the flag identity and undo the conjugation to implement it physically, including on blocks and at each adaptive step. The retained state is $(I+sX)/2$ for every $\theta$, so its Fisher information is zero at every copy count. [Theory PR #88](https://github.com/the-omega-institute/trureturing-source-theories/pull/88)
+
+Fix $0<\theta_0<1$. The nominal magnitude $\theta_0$ is known and the sign is unknown when the protocol is chosen. Information is for the local parameter $\theta$ at $+\theta_0$ and $-\theta_0$, with every design choice held fixed as a function of the observed history. Write $I_N^{\rm prod}, I_N^{\rm ad}, I_N^{\rm coll}$ for the suprema of the smaller of the two classical Fisher informations over predetermined products, adaptive single-copy measurements and unrestricted collective measurements, respectively. The adaptive class allows arbitrary measurable classical feedback and parameter-independent randomization, measuring each fresh copy and discarding it with no quantum storage.
+
+Put $k=a^2\theta_0^2$. The pointwise single-copy symmetric logarithmic derivative (SLD) information at either sign is
+
+$$
+Q=\frac{a^2(1-s^2)}{1-s^2-k}.
+$$
+
+For Bloch vector $\boldsymbol r=(s,0,a\theta)$ the faithful qubit SLD information is $|\dot{\boldsymbol r}|^2+(\boldsymbol r\cdot\dot{\boldsymbol r})^2/(1-|\boldsymbol r|^2)$. The SLD spectral measurement attains it at a specified sign. The sum of the centered one-copy SLDs is an SLD on the tensor power and has information $NQ$, an upper bound for every $N$-copy POVM. For the limiting claims use the faithful finite-information window
+
+$$
+a\to0,\qquad N(-\log c)\to\lambda\in(0,\infty),\qquad N(1-b)\to0.
+$$
+
+Thus $Na^2\to2\lambda$, $(1-s)/a^2\to1/2$ and $Q/a^2\to q=1/(1-\theta_0^2)$.
+

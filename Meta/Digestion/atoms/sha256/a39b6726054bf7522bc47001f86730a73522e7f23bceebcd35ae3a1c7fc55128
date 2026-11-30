@@ -1,0 +1,19 @@
+**Theorem 30.1 (Exact common product design).** For every $N$, $I_N^{\rm prod}=NC$, where $C$ also bounds the sign-averaged information of any one-copy POVM and
+
+$$
+C=\begin{cases}
+a^2/(1-k),& k\le(1-s)/(1+s),\\
+a^2(1-s)/(2(\sqrt{k(1-s^2)}-k)),& k>(1-s)/(1+s).
+\end{cases}
+$$
+
+In the faithful window, $I_N^{\rm prod}\to2\lambda c_0$, with $c_0=1$ for $\theta_0\le1/2$ and $c_0=1/[4\theta_0(1-\theta_0)]$ for $\theta_0>1/2$.
+
+Proof. Write a qubit effect as $w(I+xX+yY_{\rm P}+zZ)$, with $Y_{\rm P}$ the Pauli matrix, the Bloch vector of length at most one, the weights summing to one and their weighted Bloch vector vanishing. The outcome contributes $wa^2z^2/(1+sx+a\theta z)$ to information. Its sign average increases with $z^2$ at fixed $x$. Splitting each weight equally between $(x,0,\pm\sqrt{1-x^2})$ preserves completeness and gives equal information at the two signs. The maximum sign average divided by $a^2$ is therefore the maximum mean of $f(x)=(1-x^2)(1+sx)/D(x)$ over mean-zero laws on $[-1,1]$, where $D(x)=(1+sx)^2-k(1-x^2)>0$. For general POVMs the same calculation uses effect densities with respect to the half-trace measure.
+
+In the first branch the tangent $f(0)+f'(0)x$ majorizes $f$. Multiplication of the difference by $D(x)(1-k)^2$ gives $-x^2B(x)$, where $B$ is affine with endpoint values $B(\pm1)=(1\pm s)^2[k(1\pm s)-(1\mp s)]\le0$. The mean is bounded by $f(0)=1/(1-k)$ and the Pauli $Z$ projections attain it.
+
+In the second branch set $r=(1+x)/(1+sx)$. The ratio $f(x)/(1-x)$, extended at $x=1$, becomes $r/[1-kr(2-(1+s)r)/(1-s)]$. Its derivative has the sign of $1-k(1+s)r^2/(1-s)$, so its maximum occurs at $r_\star=\sqrt{(1-s)/(k(1+s))}<1$. The maximizing value is $C/a^2$ and $x_\star=(r_\star-1)/(1-sr_\star)<0$. The bound $f(x)\le(C/a^2)(1-x)$ has mean $C/a^2$. It is attained by two effects with directions $(x_\star,0,\pm\sqrt{1-x_\star^2})$, each of weight $1/[2(1-x_\star)]$, and the effect with direction $(1,0,0)$ of weight $-x_\star/(1-x_\star)$. The weights sum to one and the weighted Bloch vector is zero.
+
+Repeating the attaining common POVM gives $NC$ at both signs. For any predetermined sequence, the sign average of the sum of the copy informations is at most $NC$. Conditioning on the independent seed extends the bound to randomized predetermined designs. In the window, $(1-s)/(a^2(1+s))\to1/4$. At $\theta_0=1/2$ the first branch applies at every finite point because this ratio exceeds $1/(1+c)^2>1/4$. Substitution in the respective formulas gives $C/a^2\to c_0$.
+

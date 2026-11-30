@@ -1,0 +1,11 @@
+**Theorem 30.3 (Attainment with sublinear blocks).** In the same faithful window $I_N^{\rm coll}\to2\lambda q$. For any integers $\ell_N\to\infty$ with $\ell_N/N\to0$, a common three-outcome POVM on each block of $\ell_N$ copies attains this limit at both signs.
+
+Proof. In the $X$ basis write the one-copy diagonal as $(1-w,w)$ and the off-diagonal entry as $z$, where $w=(1-s)/2$ and $z=a\theta/2$. For a block of $\ell\ge2$ let $e_j$ be the tensor vector with its sole minus at position $j$, $E$ the projection onto their span and $S$ the projection onto $\ell^{-1/2}\sum_j e_j$. Measure $(S,E-S,I-E)$. In the one-excitation subspace the diagonal entries are $(1-w)^{\ell-1}w$ and the off-diagonal entries are $(1-w)^{\ell-2}z^2$. With $U=(1-w)w$ and $V=z^2$, the first two outcomes have probabilities
+
+$$
+p_S=(1-w)^{\ell-2}[U+(\ell-1)V],\qquad
+p_\perp=(1-w)^{\ell-2}(\ell-1)(U-V).
+$$
+
+Their derivatives are opposite with absolute value $(1-w)^{\ell-2}(\ell-1)a^2|\theta|/2$. The third outcome has zero derivative. As $\ell=\ell_N$ grows, $w/a^2\to1/4$ and $(1-w)^{\ell-2}\to1$. At either sign the two probabilities divided by $\ell a^2$ tend to $\theta_0^2/4$ and $(1-\theta_0^2)/4$, and the derivative magnitudes divided by $\ell a^2$ tend to $\theta_0/2$. The first two outcomes therefore contribute $1$ and $\theta_0^2/(1-\theta_0^2)$ in units of $\ell a^2$ to the Fisher information. Independent blocks add their informations and use $\ell_N\lfloor N/\ell_N\rfloor$ copies, a fraction tending to one. The physical lift above implements these projections with no dependence on $\theta_0$ or its sign. The additive SLD bound $NQ$ gives the matching collective upper limit.
+

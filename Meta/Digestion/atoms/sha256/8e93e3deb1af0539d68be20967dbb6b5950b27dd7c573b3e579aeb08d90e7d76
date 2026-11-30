@@ -1,0 +1,56 @@
+**Theorem 30.2 (Adaptive separation).** At any finite $N$,
+
+$$
+I_N^{\rm ad}\le NQ-(Q-C)\sum_{i=0}^{N-1}
+\left(1-\sqrt{1-(1-k)^i}\right).
+$$
+
+In the faithful window set $\kappa=2\lambda\theta_0^2$ and $u=\sqrt{1-e^{-\kappa}}$. A common two-stage policy gives the strict lower separation in
+
+$$
+2\lambda c_0<\liminf I_N^{\rm ad}\le\limsup I_N^{\rm ad}
+\le2\lambda\bigl[q-(q-c_0)J(\kappa)\bigr]<2\lambda q,
+\qquad
+J(\kappa)=\int_0^1\left(1-\sqrt{1-e^{-\kappa v}}\right)\,dv
+=\frac{2(u-\log(1+u))}{\kappa}.
+$$
+
+Proof. Let $P_\pm^i$ be the history laws after $i$ copies, including the independent classical random seed. At each history $h$ the same POVM $M_h$ serves both signs. Its conditional outcome density relative to the half-trace measure is uniformly bounded below near either sign at fixed faithful $a,b$, by twice the least eigenvalue of the qubit state. The derivative of the density is bounded by the affine state formula. The joint score is the sum of the conditional scores, which have conditional mean zero, so total information is the sum of their expected conditional informations. Including the seed gives an upper bound also when the reported transcript omits it.
+
+The conditional deficits $D_\pm(h)=Q-I_{\pm\theta_0}(M_h)$ are nonnegative, and $D_+(h)+D_-(h)\ge2(Q-C)$ by Theorem 30.1. At step $i+1$ the sign-averaged deficit is therefore at least $(Q-C)\int\min(dP_+^i,dP_-^i)$. The prefix implements a POVM on the first $i$ copies, so data processing bounds its total variation by trace distance, defined as half the trace norm of the state difference. For $\omega_\pm=\omega_{\pm\theta_0}$ the squared Uhlmann fidelity is
+
+$$
+F(\omega_+,\omega_-)=\operatorname{Tr}(\omega_+\omega_-)
++2\sqrt{\det(\omega_+)\det(\omega_-)}=1-k.
+$$
+
+Fidelity multiplies on tensor products. With the upper Fuchs–van de Graaf bound this gives
+
+$$
+\begin{aligned}
+\operatorname{TV}(P_+^i,P_-^i)
+&\le \tfrac12\|\omega_+^{\otimes i}-\omega_-^{\otimes i}\|_1
+\le \sqrt{1-(1-k)^i},\\
+\int\min(dP_+^i,dP_-^i)
+&=1-\operatorname{TV}(P_+^i,P_-^i)\ge1-\sqrt{1-(1-k)^i}.
+\end{aligned}
+$$
+
+The overlap is one at $i=0$. Summation bounds the sign average and hence the smaller information. The average of the overlap lower bounds converges to $J(\kappa)$ by Riemann sums. Substituting $\sqrt{1-e^{-\kappa v}}$ gives the closed form. Here $q>c_0$ on both branches and $J(\kappa)>0$, giving a gap of at least $2\lambda(q-c_0)J(\kappa)$ to the collective limit in Theorem 30.3.
+
+For the lower bound fix $0<t<1$ and $\max\{1/2,c_0/q\}<p_{\rm cut}<1$. Use the attaining common POVM for the first $m=\lfloor tN\rfloor$ copies and compute the exact posterior of the two nominal signs under an equal design prior. When its larger value is at least $p_{\rm cut}$, use the selected sign's SLD spectral measurement for each remaining copy. Otherwise continue with the common POVM. Conjugation by $X$ and outcome relabeling exchange the two signs and preserve the policy, so its two informations coincide. Given a confident history, the posterior-weighted second-stage information per copy is at least $p_{\rm cut}Q$. On other histories it is $C$. Thus the policy improves on $NC$ by at least
+
+$$
+(N-m)\Pr_{\rm mix}(\mathrm{confident})\,(p_{\rm cut}Q-C).
+$$
+
+Write $L=\log(p_{\rm cut}/(1-p_{\rm cut}))$. Confidence is the event that the absolute log likelihood ratio is at least $L$, and by symmetry its probability under the equal mixture equals that under the plus sign. For $\theta_0\le1/2$, the $Z$-measurement log likelihood ratio at the plus sign is $(2K-m)\log((1+a\theta_0)/(1-a\theta_0))$, with $K\sim\operatorname{Bin}(m,(1+a\theta_0)/2)$. The binomial central limit theorem gives a normal limit $G$ with mean $4\lambda t\theta_0^2$ and variance $8\lambda t\theta_0^2$. The confidence probability has limit inferior at least $\Pr(G>L)>0$.
+
+For $\theta_0>1/2$, the formula for $x_\star$ gives $(1+x_\star)/a^2\to u_0=1/[2(2\theta_0-1)]$. The probabilities of the two effects at $x_\star$ at the plus sign, divided by $a^2$, tend to
+
+$$
+d_\pm=\frac{1/2+u_0\pm\theta_0\sqrt{2u_0}}{4},\qquad d_+>d_->0.
+$$
+
+Positivity follows from $(1/2+u_0)^2-2\theta_0^2u_0=(u_0-1/2)^2+2(1-\theta_0^2)u_0>0$. The probabilities swap at the minus sign and the third probability is sign-independent. At the plus sign the two rare counts converge jointly to independent Poisson variables of means $\mu_\pm=2\lambda t d_\pm$, by the multinomial law of rare events. The log likelihood ratio is the finite-sample count difference times the log ratio of the two rare probabilities. For any integer $j$ with $j\log(d_+/d_-)>L$, the count pair $(j,0)$ is eventually confident and gives a limiting lower bound $e^{-(\mu_++\mu_-)}\mu_+^j/j!>0$. In either branch the prefactor $(N-m)(p_{\rm cut}Q-C)$ tends to $2\lambda(1-t)(p_{\rm cut}q-c_0)>0$. This proves the strict improvement.
+
