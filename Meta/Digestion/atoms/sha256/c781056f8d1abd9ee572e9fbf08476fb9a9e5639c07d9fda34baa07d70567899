@@ -1,0 +1,69 @@
+**Theorem 37.1 (Fidelity, sharp trace bound, and exact recovery).** Let $R,E$ be finite-dimensional Hilbert spaces with fixed orthonormal bases. Let $Q=\operatorname{diag}(q_i)$ on $R$ and $\kappa=\operatorname{diag}(x_e)$ on $E$ be faithful densities, and let $P$ be any density on $R$. Put $\tau=P\otimes\kappa$ and $\Sigma=Q\otimes\kappa$. Let $\sigma$ be a density with the product diagonal of $\Sigma$, block diagonal for a partition of the product basis such that each block contains at most one vector for each environment label $e$. Assume $\operatorname{Tr}_R\sigma=\kappa$. This assumption holds in particular if each block also contains at most one vector for each retained label $i$. Blocks may have arbitrary sizes and complex entries subject to positivity. The actual partial trace $\operatorname{Tr}_E$ gives the retained marginals $P,Q$ of $\tau,\sigma$. Both environment marginals equal $\kappa$.
+
+Assume $\Delta=D(\tau\|\sigma)-D(P\|Q)<\infty$, with natural logarithms. Define the ordinary Petz channel and its returned source by
+
+$$
+\mathcal R_\sigma(X)=\sqrt\sigma\,(Q^{-1/2}XQ^{-1/2}\otimes I_E)\,\sqrt\sigma,
+\qquad \rho_P=\mathcal R_\sigma(P).
+$$
+
+For root fidelity $F(A,B)=\|\sqrt A\sqrt B\|_1$ and the full trace norm,
+
+$$
+F(\tau,\rho_P)\ge e^{-\Delta/2},\qquad
+\|\tau-\rho_P\|_1^2\le 4(1-e^{-\Delta})\le 4\Delta.
+$$
+
+The uniform linear coefficient $4$ is sharp. Moreover, $\rho_P=\tau$ if and only if $\Delta=0$, equivalently $\sigma|i,e\rangle=q_i x_e|i,e\rangle$ for every $i$ with $P_{ii}>0$ and every $e$. The conclusions include singular $\sigma$ of finite loss and arbitrary rank of $P$, with no lower spectral floor on the faithful marginals. The block hypothesis can be replaced by diagonality of the compression of every spectral projection of $\sigma$ to each fixed environment label, in the displayed retained basis.
+
+For every integer $N\ge1$, forward partial trace sends $\tau^{\otimes N}$ and $\sigma^{\otimes N}$ to $P^{\otimes N},Q^{\otimes N}$ exactly. In the reverse binary experiment $\mathcal R_\sigma^{\otimes N}$ sends $Q^{\otimes N}$ to $\sigma^{\otimes N}$ exactly and $P^{\otimes N}$ to $\rho_P^{\otimes N}$ with error
+
+$$
+\tfrac12\|\tau^{\otimes N}-\rho_P^{\otimes N}\|_1\le\sqrt{1-e^{-N\Delta}}.
+$$
+
+**Proof.** Write $v=|i,e\rangle$, $a_v=q_i x_e$ and $w_v=P_{ii}x_e$. Every spectral function of $\sigma$ has diagonal compression to a fixed $e$. Thus its trace against $\tau$ uses only the diagonal weights $w_v$, which sum to one. In particular the compression of $\sigma$ summed over $e$ gives $Q$. The map $\mathcal R_\sigma$ is completely positive and trace preserving by this marginal identity, and $\mathcal R_\sigma(Q)=\sigma$.
+
+Let $\nu_v$ be the spectral law of $\sigma$ at $v$. Its mean is $a_v$. Choose $v$ with probability $w_v$, then $\lambda$ with law $\nu_v$. The mass at zero is $\operatorname{Tr}\tau\,\Pi_{\ker\sigma}=0$ by finite loss. The product relative entropy identity gives $D(\tau\|\Sigma)=D(P\|Q)$. Therefore $\Delta=\operatorname{Tr}\tau(\log\Sigma-\log\sigma)$, with the latter logarithm evaluated on the support of $\sigma$. For $Y=\sqrt{\lambda/a_v}$ under the mixture,
+
+$$
+\Delta=-2\mathbb E\log Y,\qquad \mathbb E(Y^2\mid v)=1,\qquad
+e^{-\Delta/2}\le\gamma:=\mathbb E Y\le1.
+$$
+
+The last inequalities use Jensen's inequality for the logarithm and Cauchy–Schwarz. For the physical overlap put $A=\sqrt\Sigma$, $B=\sqrt\sigma$ and $K=Q^{-1/2}P Q^{-1/2}\otimes I_E$. The row-first Hilbert–Schmidt vectorizations of $A\sqrt K$ and $B\sqrt K$ are unit purifications with row states $AKA=\tau$ and $BKB=\rho_P$. Since $K$ connects only coordinates in the same environment label and $B$ compresses diagonally there, their inner product is
+
+$$
+\operatorname{Tr} KAB=\sum_v(P_{ii}/q_i)\sqrt{a_v}\,B_{vv}
+=\sum_v w_v\,B_{vv}/\sqrt{a_v}=\gamma.
+$$
+
+The purification characterization gives $F\ge\gamma$. The pure-state distance is $2\sqrt{1-\gamma^2}$, which bounds the row-state distance by contractivity under partial trace. Use $1-e^{-\Delta}\le\Delta$ for the linear bound. The tensor powers of these same purifications have overlap $\gamma^N$, so the same partial trace argument proves the reverse experimental bound.
+
+If $\Delta=0$, equality in the scalar bounds gives $Y=1$ almost surely. This means exactly that $\nu_v$ is concentrated at $a_v$ whenever $w_v>0$, or $\sigma v=a_vv$ on those basis vectors. The spectral condition conversely gives $\Delta=0$. The trace estimate then gives $\rho_P=\tau$. If $\rho_P=\tau$, the same Petz channel reverses both inputs because it sends $Q$ to $\sigma$. Data processing under the forward and reverse channels gives equality of the two relative entropies.
+
+For sharpness take $R=E=\mathbb C^2$ and let $h\downarrow0$. Use
+
+$$
+x=(1+h^2)^{-1},\quad y=h^2 x,\quad (q_1,q_2)=(h^4,1)/(1+h^4),\quad
+\kappa=\operatorname{diag}(x,y),\quad
+P=\begin{pmatrix}y&r\sqrt{xy}\\r\sqrt{xy}&x\end{pmatrix},\quad r=1-h^2.
+$$
+
+Add to $\Sigma$ the real off-diagonal coupling $\epsilon=h^8$ between $(1,1)$ and $(2,2)$ and its adjoint. Both partial traces are unchanged. The active block $M$ has diagonal $a=xq_1, b=yq_2$ and determinant $ab-\epsilon^2>0$ for small $h$ since $\epsilon/\sqrt{ab}\sim h^5$. Also $\det P=xy(1-r^2)>0$. The two active diagonal weights in $\tau$ are both $xy$, so the trace of the block logarithm gives exactly
+
+$$
+\Delta=-xy\log(1-\epsilon^2/(ab))\sim h^{12}.
+$$
+
+The square root of the active block is $(M+\sqrt{ab-\epsilon^2}I)/d$, with $d=\sqrt{a+b+2\sqrt{ab-\epsilon^2}}\sim\sqrt b\sim h$. This formula follows by squaring and using the characteristic equation of $M$. Multiplying the actual Petz factors gives
+
+$$
+(\rho_P)_{(2,1),(2,2)}
+=\sqrt{xq_2}\,\frac{r\sqrt{xy}}{\sqrt{q_1 q_2}}\,\frac{\epsilon}{d}
+=\frac{\epsilon r x\sqrt y}{\sqrt{q_1}d}\sim h^6,
+\qquad \tau_{(2,1),(2,2)}=0.
+$$
+
+A Hermitian test of operator norm one on this conjugate pair gives a full trace norm at least twice the absolute entry. The upper bound then gives $\|\tau-\rho_P\|_1\sim 2h^6$, so the quotient tends to $4$ as both retained spectra and the environment spectrum approach the boundary.
+

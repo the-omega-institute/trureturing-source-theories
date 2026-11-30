@@ -1,0 +1,4 @@
+### 37.1 Source and scope
+
+The ordinary proof is from *petz-ordinary-fidelity-distinct-environment-blocks-proof.txt* (SHA-256 `c48dc99df0acadfddfc4c87bbc058a51c1b81cff1c033672d44fbb1732f472e8`). The sharpness family comes from *joint-spectral-escape.proof.txt* §§3–4. The independent review `6b0d51048131bd5847267ca2`, attempt 1, approved the theorem and gave the direct block calculation used above. The exact block cases in *petz-product-source-fidelity-replay.py* check a three-coordinate coherence block with a rank-one source and a singular reference with finite positive loss. The theorem concerns product sources and the stated spectral-compression condition. Even a path of couplings between distinct environment labels can produce a spectral projection joining two retained labels in the same environment, so the hypothesis concerns spectral projections as well as matrix entries of the reference.
+
