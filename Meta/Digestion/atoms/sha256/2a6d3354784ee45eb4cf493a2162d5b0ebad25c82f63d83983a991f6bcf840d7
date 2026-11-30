@@ -1,0 +1,6 @@
+## 24. Scalar barycentric identities for nonuniform pole offsets
+
+The scalar identities provide the reciprocal algebra used in §§19–20. They concern finite weights, polynomial moments, and affine reciprocal sums. The general physical heat construction, crossing count, and inverse-design theorem have further formal obligations. [Frozen Lean source](https://github.com/the-omega-institute/trureturing/blob/0236d99cee28ad16c59ed8f93888d75ffb751cca/D5/S3/Analytic/Interpolation/PortSpacingReciprocal.lean) · [Blueprint](https://github.com/the-omega-institute/trureturing/blob/0236d99cee28ad16c59ed8f93888d75ffb751cca/Blueprint/D5/S3/Analytic/Interpolation/PortSpacingReciprocal.md)
+
+For a finite index set $S$ and real offsets $u_i$ distinct on $S$, use $w_j=\prod_{i\in S\setminus\{j\}}(u_j-u_i)^{-1}$.
+

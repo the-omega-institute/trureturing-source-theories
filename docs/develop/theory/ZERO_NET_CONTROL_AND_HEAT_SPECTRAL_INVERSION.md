@@ -1648,3 +1648,15 @@ Use one labelled port and two hidden vertices with all three masses equal to one
 The normalized scalar coefficient is $-15/(4b^6)$ and the squared port projection onto the centered plane multiplies it by $2/3$. At DC the centered coefficient is $-5/(2a^6)$. This verifies the fixed unit-mass triangle instance of the exceptional order in §19. The companion Lean results prove the factorial Laplace numerator and its Laguerre factorization. [Frozen Lean source](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.lean) · [Blueprint](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/Blueprint/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.md)
 
 **Theorem 23.1 (Centered port coefficient for the Laguerre triangle).** Let $C_+(a,b,z,\varepsilon)$ and $C_-(a,b,z,\varepsilon)$ be the centered inverses of the two constructed stiffnesses shifted by $z$, with the stationary mode assigned zero. When $b=a+z>0$, as $\varepsilon$ decreases to zero through positive values, the difference of their $00$ entries divided by $\varepsilon^5$ tends to $-5/(2b^6)$.
+
+## 24. Scalar barycentric identities for nonuniform pole offsets
+
+The scalar identities provide the reciprocal algebra used in §§19–20. They concern finite weights, polynomial moments, and affine reciprocal sums. The general physical heat construction, crossing count, and inverse-design theorem have further formal obligations. [Frozen Lean source](https://github.com/the-omega-institute/trureturing/blob/0236d99cee28ad16c59ed8f93888d75ffb751cca/D5/S3/Analytic/Interpolation/PortSpacingReciprocal.lean) · [Blueprint](https://github.com/the-omega-institute/trureturing/blob/0236d99cee28ad16c59ed8f93888d75ffb751cca/Blueprint/D5/S3/Analytic/Interpolation/PortSpacingReciprocal.md)
+
+For a finite index set $S$ and real offsets $u_i$ distinct on $S$, use $w_j=\prod_{i\in S\setminus\{j\}}(u_j-u_i)^{-1}$.
+
+**Theorem 24.1 (Affine reciprocal partial fraction).** Suppose $S$ is nonempty and $b+\varepsilon u_j\ne0$ for every $j\in S$. With $d=|S|-1$, the sum $\sum_{j\in S}w_j/(b+\varepsilon u_j)$ equals $(-\varepsilon)^d/\prod_{j\in S}(b+\varepsilon u_j)$. The identity includes $\varepsilon=0$.
+
+**Theorem 24.2 (Top-degree barycentric moments).** For every natural number $k<|S|$, the sum $\sum_{j\in S}w_j u_j^k$ equals $1$ if $k=|S|-1$ and $0$ otherwise.
+
+**Theorem 24.3 (Affine reciprocal with polynomial numerator).** Suppose $S$ is nonempty, $Q$ is a real polynomial of degree at most $d=|S|-1$, and $b+\varepsilon u_j\ne0$ for every $j\in S$. Then $\sum_{j\in S}w_j Q(-\varepsilon u_j)/(b+\varepsilon u_j)$ equals $(-\varepsilon)^d Q(b)/\prod_{j\in S}(b+\varepsilon u_j)$.
