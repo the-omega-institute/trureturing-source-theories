@@ -1,0 +1,33 @@
+**Theorem 29.1 (Sharp two-sided finite-horizon certificate).** Let $a$ and $b$ be any common connecting lengths for Alice and Bob, respectively, and suppose the paired real payoffs satisfy $|P|\le C$. The limit $V=\lim_{N\to\infty}H_N/N$ exists. For every $n\ge1$,
+
+$$
+\frac{H_n-Ca}{n+a}\le V\le\frac{H_n+Cb}{n+b},
+\qquad
+nV-(C-V)b\le H_n\le nV+(C+V)a.
+$$
+
+With $d=\max(a,b)$, the interval in the first display has width at most $2Cd/(n+d)$. For each $n,a,b$ and $C>0$ that width bound is attained by a game with least connecting lengths $a,b$. Each of the two error inequalities is also attained, possibly by different games. If either or both starts are prescribed, the limiting value remains $V$. More precisely, write $F_n(s,t)$ for the horizon maximum with Alice's start $s$ and Bob's start $t$, and use $\ast$ for a free start. For $N\ge\max(a,b)$ and every choice of free or prescribed starts,
+
+$$
+NV-D\le F_N(s,t)\le NV+D,\qquad D=(C+V)a+(C-V)b.
+$$
+
+Proof. Every vertex has an outgoing edge by the connecting-length assumption. All the finite extrema exist, since every starting vertex allows a walk of each length. Fix $n\ge1$. For large $N$ write $N=kn+(k-1)a+r$ with $k\ge1$ and $0\le r<n+a$. Play $k$ copies of an Alice walk attaining $H_n$, join them with length-$a$ walks, and extend by $r$ moves. Every full Bob response restricts to a legal free-start response on every copy. The other moves pay at least $-C$ each, giving $H_N\ge kH_n-C((k-1)a+r)$. Thus $\liminf_N H_N/N\ge (H_n-Ca)/(n+a)$.
+
+For the upper bound write $N=kn+(k-1)b+r$ with $0\le r<n+b$. Split any Alice walk into $k$ length-$n$ blocks separated by length-$b$ gaps, and a tail of length $r$. Bob selects a minimizing free-start reply to each actual block. Join the terminal vertex of each reply to the initial vertex of the next by a length-$b$ walk and extend the final reply through the tail. This legal response pays at most $kH_n+C((k-1)b+r)$, so $\limsup_N H_N/N\le (H_n+Cb)/(n+b)$.
+
+Writing $h_n=H_n/n$, the enclosing interval has width
+
+$$
+\frac{a}{n+a}(C+h_n)+\frac{b}{n+b}(C-h_n)
+\le \frac{2Cd}{n+d}.
+$$
+
+The two weights are nonnegative and sum to $2C$. The bound tends to zero, proving convergence. Multiplying the endpoints by their positive denominators gives the error inequalities.
+
+For prescribed Alice start $s$, prefix a maximizing length-$n$ walk with an $a$-step connector from $s$. Restricting any Bob response to the suffix gives $F_{n+a}(s,\ast)\ge H_n-Ca$. Freeing Alice's start can only increase the maximum, and prescribing Bob's start can only increase the minimum. Conversely, for prescribed Bob start $t$, a minimizing reply to the actual length-$n$ suffix can be preceded by a $b$-step connector from $t$. Thus $F_{n+b}(s,t)\le H_n+Cb$ for either choice of Alice start. These bounds also hold at $n=0$ with zero empty-walk payoffs. Together they give $H_{N-a}-Ca\le F_N(s,t)\le H_{N-b}+Cb$ for all the stated start choices. Substitution of the error inequalities, which hold at $n=0$ since $|V|\le C$, gives the result.
+
+For sharpness take a forward Alice chain $0\to1\to\cdots\to n$ whose edges pay $C$, with all other Alice edges paying $-C$, independently of Bob. For $a=1$ use the complete directed graph on the chain vertices with loops. For $a>1$ add a directed chain of $a-1$ new vertices, an edge from each original vertex to the first new vertex, an edge from the last new vertex to every original vertex, and a loop at every vertex. In the latter case original vertices can reach each other through the new chain in $a$ steps. From original to new or new to original the direct route takes at most $a-1$ steps. Between new vertices one can follow the chain forward, or wrap through one original vertex in at most $a$ steps. Loops pad every route to length $a$, and from $n$ back to $0$ exactly $a$ steps are needed. Give Bob a bidirected path of length $b$ with a loop at each vertex. Its end-to-end distance is $b$ and loops give common connecting length $b$.
+
+For $a>1$, a completed excursion from one original vertex through new vertices to an original vertex uses at least $a$ negative edges. With $E$ such excursions a finite walk has at most $n(E+1)$ positive edges, since between excursions it can only advance along the forward chain or wait. Partial excursions at the endpoints contribute no positive edges. For $a=1$, count all negative edges as $E$, since every run of positive edges has length at most $n$. In either case, if a length-$N$ walk has $u$ positive edges, then $u\le n(E+1)$ and $N-u\ge aE$. Its limiting upper positive density is at most $n/(n+a)$, attained by repeating the entire forward chain with the length-$a$ return. Consequently $H_n=nC$ and $V=C(n-a)/(n+a)$, giving equality in the upper error inequality. Apply this construction with connector lengths $b,a$, then exchange the roles and negate the payoff. Because the original payoff depends on Alice alone, the new optimum at each horizon is exactly the negative of the original one. This gives $H_n=-nC$ and equality in the lower error inequality for the desired lengths $a,b$. The first example attains the width bound when $a\ge b$ and the second when $b\ge a$. Taking $n$ arbitrarily large with connector lengths fixed gives the sharp constant $2$ in $|H_n-nV|\le 2Cd$. $\square$
+
