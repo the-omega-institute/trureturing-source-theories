@@ -1,0 +1,27 @@
+**Theorem 57.1 (Measured remainder for the source likelihood state).** Let $\Phi$ be a finite CPTP map and let the input densities satisfy $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$. Set $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}P Q^{-1/2}$ on $\operatorname{supp}Q$, and $M=\Phi^*(K)$ on $S$ using the channel restricted to the reference supports. Put
+$$
+m=\operatorname{Tr}\tau M,\qquad
+\chi=\sqrt{\tau}M\sqrt{\tau}/m.
+$$
+Then $m>0$, $\chi$ is a state faithful on $\operatorname{supp}\tau$, and
+$$
+\begin{aligned}
+D(P\Vert Q)+D^{\mathrm{meas}}(\tau\Vert\chi)&\le D_2^*(P\Vert Q),\\
+D_\alpha^*(P\Vert Q)+D_{2-\alpha}^{\mathrm{meas}}(\tau\Vert\chi)&\le D_2^*(P\Vert Q)
+\qquad(1<\alpha<2).
+\end{aligned}
+$$
+The measured divergences are suprema over the classical laws of finite POVMs. If $V$ is a Stinespring isometry for the restricted channel and $L=K\otimes I$, equality in the first line holds exactly when $[P,Q]=0$, $[\tau,M]=0$, and $(LV-VM)\sqrt{\tau}=0$.
+
+Proof. Restricting to the reference supports preserves trace because every positive input supported in $S$ is dominated by a multiple of $\sigma$. Every ensemble $\tau=\sum_i p_i\tau_i$ pushes forward to an ensemble of $P$, so the proof of §54 with independent reference $Q$ applies with $m_i=\operatorname{Tr}\tau_i M>0$ for $p_i>0$. Also $m=\operatorname{Tr}P K$ and $\log m=D_2^*(P\Vert Q)$. Any unit vector in $\operatorname{supp}\tau$ can occur as a pure state with positive weight in an ensemble of $\tau$. Its positive likelihood implies that the compression of $M$ to $\operatorname{supp}\tau$ is positive definite, giving the assertion about $\chi$.
+
+For a POVM $(E_i)$ on $\operatorname{supp}\tau$, use the ensemble obtained by normalizing $\sqrt{\tau}E_i\sqrt{\tau}$ with weights $p_i=\operatorname{Tr}\tau E_i$. If $r_i=\operatorname{Tr}\chi E_i$, cyclicity gives $m_i=m r_i/p_i$ at positive weights. Consequently the logarithmic ensemble inequality becomes $D(P\Vert Q)+D(p\Vert r)\le\log m$, and the Rényi estimate uses
+$$
+\sum_i p_i m_i^{\alpha-1}=m^{\alpha-1}\sum_i p_i^{2-\alpha}r_i^{\alpha-1}.
+$$
+The classical Rényi denominator at order $2-\alpha$ is $1-\alpha$, so taking the supremum over POVMs in each case proves the two assertions.
+
+For the order-one equality use the fact that the measured supremum is attained. The classical variational formula and log Jensen bound each measurement's divergence by the supremum of $\operatorname{Tr}\tau\log H-\log\operatorname{Tr}\chi H$ over positive definite $H$ on $\operatorname{supp}\tau$. The spectral measurement of $H$ gives the reverse comparison. With $\operatorname{Tr}\chi H=1$ the positive semidefinite closure is compact, since $\chi$ is faithful there. As any eigenvalue tends to zero, $\operatorname{Tr}\tau\log H$ tends to minus infinity since $\tau$ is faithful there and the other eigenvalues stay bounded. A positive maximizer exists and its spectral measurement attains the supremum.
+
+For a maximizing POVM, equality in the logarithmic inequality is equivalent by Theorem 56.1 to $[P,Q]=0$ and every pushed state $\Phi(\tau_i)$ lying in a single likelihood eigenspace of value $m_i$. Testing the complementary eigenspace projection against $V\tau_i V^\dagger$ gives $LVv=m_i Vv$ for every $v\in\operatorname{supp}\tau_i$. Then $M v=m_i v$ on each such support. Summing the input blocks yields $[\tau,M]=0$ and the stated intertwining on $\operatorname{supp}\tau$. Conversely the three conditions let us take a common eigenbasis of $\tau,M$ whose positive-weight source vectors map by $V$ into the corresponding eigenspaces of $L$. The resulting spectral measurement has an ensemble attaining the equality of Theorem 56.1, so the measured bound is an equality.
+

@@ -1,0 +1,33 @@
+**Theorem 56.1 (Physical Gram slack and its equality conditions).** Let $P=\sum_i p_i A_i$ be any finite ensemble of density matrices with $p_i>0$, and let the reference state $Q$ satisfy $\operatorname{supp}P\subseteq\operatorname{supp}Q$. Use $m_i,S_i,g_{ij}$ from Theorem 54.1 with this reference. Put
+$$
+\mathcal L=\sum_i p_i\log m_i-D(P\Vert Q),\qquad
+s=\sum_{ij}\frac{g_{ij}}{\sqrt{m_i m_j}}.
+$$
+Then $0<s\le1$ and
+$$
+\mathcal L\ge -\log s,\qquad
+1-s=\tfrac12\sum_{ij}g_{ij}(m_i^{-1/2}-m_j^{-1/2})^2.
+$$
+For a CQ channel with the common preparations of Theorem 54.1, $\mathcal L$ is the slack in the ordinary Petz KL remainder, with zero source weights omitted from the Gram sum. Equality in the bound is equivalent to $\mathcal L=0$. It holds exactly when $P,Q$ commute and each positive-weight preparation is supported in a single eigenspace of $K=P Q^{-1}$ on $\operatorname{supp}Q$. When $p,q$ are both faithful in the common-preparation setting, equality is also equivalent to $m_i$ being constant on each connected component of the graph with edges $g_{ij}>0$ between distinct labels.
+
+More generally, for $1<\alpha<2$ set $Z_\alpha=\sum_i p_i m_i^{\alpha-1}$ and $s_\alpha=Z_\alpha^{-1}\sum_{ij} g_{ij}(m_i m_j)^{(\alpha-2)/2}$. Then $0<s_\alpha\le1$ and
+$$
+\operatorname{Tr}\bigl(Q^{(1-\alpha)/(2\alpha)} P Q^{(1-\alpha)/(2\alpha)}\bigr)^\alpha
+\le Z_\alpha s_\alpha^{\alpha-1}.
+$$
+
+Proof. The proof of the row-mass and positivity identities of §54 uses only the decomposition of $P$ and the positive reference on its support. The identity for $1-s$ follows by expanding the square, and $s>0$ follows from a positive diagonal term. For the Rényi bound choose the interpolation input $f_i=m_i^{\theta/2}/Z_\alpha^{1/\alpha}$ of unit $\ell^\alpha(p)$ norm as in §54. On the right boundary the continued coefficient of $S_i$ has modulus $m_i^{(\alpha-2)/2}/\sqrt{Z_\alpha}$. Taking the absolute values in the full Gram sum bounds the squared Hilbert–Schmidt norm by $s_\alpha$. The row-mass square identity applied to weights $m_i^{(\alpha-2)/2}$ shows $s_\alpha\le1$. The left boundary of the dual pairing still has bound one. Three lines gives $s_\alpha^{\theta/2}$ at $\theta$, and raising to $\alpha$ proves the inequality since $\alpha\theta/2=\alpha-1$.
+
+For the entropy bound and equality use the single scalar function
+$$
+f(z)=\operatorname{Tr}\!\left[P^{z/2}Q^{-z/4}
+  \Big(\sum_i p_i m_i^{-z/2}A_i\Big)Q^{-z/4}\right].
+$$
+All powers of $P$ are on $H=\operatorname{supp}P$ and extended by zero, including $P^0$. The function is entire and bounded on the closed strip. It has $f(0)=1$. On the left boundary $P^{z/2}$ has operator norm one, and the trace-norm triangle bound after removing the outside unitary factors is one. On the right boundary $\|P^{(1+iy)/2}\|_2=1$, and the full Gram bound on the other factor is $\sqrt{s}$. Thus $|f(z)|\le s^{\operatorname{Re}z/2}$. At zero the two $Q$ derivatives add to $-\operatorname{Tr}P\log Q/2$ by cyclicity. Every $A_i$ is supported on $H$, so the scalar derivatives give $-\sum_i p_i\log m_i/2$. The $P$ derivative supplies $\operatorname{Tr}P\log P/2$. Hence $f'(0)=-\mathcal L/2$, and the real one-sided modulus derivative gives $\mathcal L\ge-\log s$.
+
+If $\mathcal L=-\log s$, the analytic function $h(z)=s^{-z/2}f(z)$ has $h(0)=1$, $h'(0)=0$, and modulus at most one on the strip. A first nonconstant Taylor term $a z^k$ for $k\ge2$ would have positive real part on some ray in the open right half-plane, violating the modulus bound close to zero. Thus $h$ is identically one. At $z=1$ equality in Hilbert–Schmidt Cauchy–Schwarz yields $\sum_i S_i/\sqrt{m_i}=\sqrt{s}\sqrt P$. The support of that positive sum is also $\operatorname{supp}(\sum_i S_i)=Q^{-1/4}H$, so $H$ reduces $Q$. On $H$ the operator $U_y=Q^{-iy/4} P^{iy/2}Q^{-iy/4}|_H$ is unitary. The identity $f(iy)=s^{iy/2}$ expresses that scalar as a convex combination of $m_i^{-iy/2}\operatorname{Tr}(A_i U_y)$ of modulus at most one. Every summand therefore equals $s^{iy/2}$. Equality in the unitary trace bound forces $U_y$ to act by $(s m_i)^{iy/2}$ on $\operatorname{supp}A_i$. Indeed the diagonal expectations on all positive-weight eigenvectors of $A_i$ must attain that same unit modulus, so the vectors are eigenvectors of $U_y$.
+
+Differentiation at $y=0$ now shows that $\log(P|_H)-\log(Q|_H)$ acts by $\log(s m_i)$ on $\operatorname{supp}A_i$. This difference commutes with each $A_i$ and hence with $P|_H$. It follows that $P,Q$ commute. On each preparation support the commuting likelihood is then $s m_i$, whose expectation is $m_i$, forcing $s=1$. Conversely if $P,Q$ commute and each $A_i$ is supported in one likelihood eigenspace, then $\operatorname{Tr}A_i\log K=\log m_i$ on that positive eigenspace. Summing gives $\mathcal L=0$ and hence $s=1$.
+
+For the faithful common-preparation graph criterion, $s=1$ is equivalent to componentwise constant $m_i$ by the square identity. Supports of distinct components of the $S_i$ are orthogonal because zero trace product for positive operators implies orthogonal ranges. These spaces span $\operatorname{supp}Q$ and reduce $Q$, since $Q^{1/2}=\sum_i(q_i/p_i)S_i$. They also reduce $P$ and each $A_i$. In a component $C$ of constant value $m_C$, cyclicity gives $\operatorname{Tr}Q_C K_C=q_Cm_C=p_C$ and $\operatorname{Tr}P_C K_C=p_Cm_C$, where $p_C,q_C$ are the component masses. The normalized block states have order-two sandwiched divergence zero. For normalized $X,Y$, the Hilbert–Schmidt pairing of $Y^{-1/4}XY^{-1/4}$ with $\sqrt Y$ is one, and equality of both norms at one forces $X=Y$. Thus $P_C=(p_C/q_C)Q_C$, giving the eigenspace condition already proved. In the independent-reference setting noncommuting $P,Q$ still imply $\mathcal L>0$, even if $s=1$.
+

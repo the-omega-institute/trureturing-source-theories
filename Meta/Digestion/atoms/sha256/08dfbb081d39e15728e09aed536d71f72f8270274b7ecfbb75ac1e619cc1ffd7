@@ -1,0 +1,27 @@
+**Theorem 58.1 (Sharp ordinary Petz fidelity under source–likelihood commutation).** In the setting of Theorem 57.1 suppose $[\tau,M]=0$. Write $R=\sqrt{\sigma}M\sqrt{\sigma}$ for the actual ordinary Petz return and $\Delta=D(\tau\Vert\sigma)-D(P\Vert Q)$. For the root fidelity and full trace norm,
+$$
+F(\tau,R)\ge e^{-\Delta/2},\qquad
+\|\tau-R\|_1^2\le4(1-e^{-\Delta}).
+$$
+This applies in particular when the source support lies in one eigenspace of $M$, including a deterministic measurement outcome of a measure-and-prepare channel. The coefficient four is optimal even in that case with rank-two output reference and $[P,Q]\ne0$. For $N$ copies the equal-prior Helstrom advantage is at most $\tfrac12\sqrt{1-e^{-N\Delta}}$. For each finite $\lambda\ge0$ the same deterministic physical class attains the limiting bound along sequences with $N\Delta\to\lambda$.
+
+Proof. Let $u_i$ be common eigenvectors with positive source eigenvalues $p_i$ and likelihoods $m_i>0$. Applying the ensemble estimate from §57 to this eigenbasis gives $D(P\Vert Q)\le\sum_i p_i\log m_i=\operatorname{Tr}\tau\log M$. In this case measuring the common eigenbasis of $\tau,\chi$ also gives $D^{\mathrm{meas}}(\tau\Vert\chi)=\log m-\operatorname{Tr}\tau\log M$ by classical data processing for any other POVM.
+
+The factorization of $R$ by $\sqrt{\sigma}\sqrt M$ gives $F(\tau,R)=\|\sqrt{\tau}\sqrt{\sigma}\sqrt M\|_1$. The trace norm is at least the real trace. Let $(v_j,b_j)$ be the reference eigenvectors and positive eigenvalues on $S$. Cycling $\sqrt M$ next to $\sqrt{\tau}$ gives real trace $\sum_{ij}w_{ij}\sqrt{m_i b_j/p_i}$ for the probability weights $w_{ij}=p_i|\langle u_i,v_j\rangle|^2$. Scalar exponential Jensen bounds this below by
+$$
+\exp\!\left(\tfrac12[\operatorname{Tr}\tau\log M-D(\tau\Vert\sigma)]\right)\ge e^{-\Delta/2}.
+$$
+Fuchs–van de Graaf and multiplicativity of fidelity give the trace and many-copy bounds. For a deterministic source outcome, positivity of the effects makes the outcome effect the identity on the source support and the other effects zero there. Therefore $M$ is constant there.
+
+To verify sharpness take the source $\tau=|1\rangle\langle1|$ of a binary projective qubit measurement. For $x\downarrow0$ let $\sigma$ have eigenvalues $1-x^4,x^4$ and dominant eigenvector $(\sqrt{1-x^6},x^3)$ in the ordered basis $(|0\rangle,|1\rangle)$. Orthogonal output preparations give $q=\langle1,\sigma 1\rangle=x^4(1+x^2-2x^6)$, $M=|1\rangle\langle1|/q$ and a pure return proportional to $\sqrt{\sigma}|1\rangle$. The two spectral values give
+$$
+\begin{aligned}
+\Delta&=\log(1+x^2-2x^6)+x^6\log\!\left(\frac{x^4}{1-x^4}\right)\sim x^2,\\
+F(\tau,R)^2&=\frac{(\sqrt{1-x^4}\,x^6+x^2(1-x^6))^2}{q}
+ =1-x^2+O(x^4).
+\end{aligned}
+$$
+The exact pure-state trace distance then gives the limiting coefficient four and, when $N\Delta\to\lambda$, the exact pure-state tensor advantage tends to $\tfrac12\sqrt{1-e^{-\lambda}}$.
+
+For noncommuting outputs keep the deterministic source preparation fixed and rotate the other pure preparation by a small nonzero angle in the output qubit. The reference mixture remains faithful and has a nonzero off-diagonal in the source eigenbasis. The input multiplier remains diagonal in the same measurement basis, so the deterministic source still lies in a likelihood eigenspace. At each fixed $x$ the loss and return are continuous at zero angle. Choose the angle so that the loss change and the one-copy trace-norm change are both at most $x^3$. The squared trace-norm quotient retains the same limit since the unperturbed trace norm is asymptotic to $2x$. The tensor difference is bounded in trace norm by $Nx^3$ by telescoping, which tends to zero for bounded $N\Delta$.
+

@@ -1,0 +1,6 @@
+## Sources and scope for §§56–58
+
+The two proof sources are *petz-cq-gram-strict-remainder-proof.txt*, SHA-256 `9b3c5b590d8cd217057f4e35a9c8794a30d353a4415483d84524c61533e111d3`, and *petz-likelihood-commutation-measured-remainder-proof.txt*, SHA-256 `536a6fcbfb2117c2db081a008afc224a1d32519891b120cf2092af47c2c12598`. The independent sshx audit `petz-cq-strict-and-measured-01a1da1d-20261130`, attempt 1, approved the exact current files including the measured Rényi and equality additions. The proof of full Gram-bound saturation and the explicit deterministic sharpness calculation are also in that audit. The deterministic family uses the pure qubit endpoint in §49. The fidelity conversion uses Fuchs–van de Graaf. [Fuchs–van de Graaf](https://arxiv.org/abs/quant-ph/9712042v2)
+
+The measured remainder compares the ordinary output Rényi budget with the source likelihood state $\chi$. The fidelity estimate concerns the actual ordinary return $R$ and uses source–likelihood commutation. The general recovery bounds and counterexample scope are as described in §§54–55. Formal coverage is outstanding. [Berta–Lemm–Wilde](https://arxiv.org/abs/1412.4067v3) · [Bhattacharya](https://arxiv.org/abs/2309.02074v4)
+

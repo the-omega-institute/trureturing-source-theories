@@ -797,3 +797,114 @@ Li–Winter Eq. (17) is the classical KL remainder for the Bayes transpose. With
 The general ordinary-Petz fidelity counterexample of Bhattacharya uses a quantum source and a pinching channel. The sharp extension in §55 has a measure-and-prepare hypothesis and concerns input reference rank. The unrestricted output-rank coefficients $C(2)$ and $C(3)$ and bibliographic priority for the noncommuting CQ result remain open here. Formal coverage is outstanding. [Bhattacharya](https://arxiv.org/abs/2309.02074v4)
 
 ## 追加锚（本行以下为增补区）
+
+## 56. Gram slack and equality in the ordinary Petz remainder
+
+The Gram matrix in §54 measures overlaps between the preparations after conjugation by the physical reference. Its entrywise nonnegativity permits a stronger estimate on the interpolation boundary.
+
+**Theorem 56.1 (Physical Gram slack and its equality conditions).** Let $P=\sum_i p_i A_i$ be any finite ensemble of density matrices with $p_i>0$, and let the reference state $Q$ satisfy $\operatorname{supp}P\subseteq\operatorname{supp}Q$. Use $m_i,S_i,g_{ij}$ from Theorem 54.1 with this reference. Put
+$$
+\mathcal L=\sum_i p_i\log m_i-D(P\Vert Q),\qquad
+s=\sum_{ij}\frac{g_{ij}}{\sqrt{m_i m_j}}.
+$$
+Then $0<s\le1$ and
+$$
+\mathcal L\ge -\log s,\qquad
+1-s=\tfrac12\sum_{ij}g_{ij}(m_i^{-1/2}-m_j^{-1/2})^2.
+$$
+For a CQ channel with the common preparations of Theorem 54.1, $\mathcal L$ is the slack in the ordinary Petz KL remainder, with zero source weights omitted from the Gram sum. Equality in the bound is equivalent to $\mathcal L=0$. It holds exactly when $P,Q$ commute and each positive-weight preparation is supported in a single eigenspace of $K=P Q^{-1}$ on $\operatorname{supp}Q$. When $p,q$ are both faithful in the common-preparation setting, equality is also equivalent to $m_i$ being constant on each connected component of the graph with edges $g_{ij}>0$ between distinct labels.
+
+More generally, for $1<\alpha<2$ set $Z_\alpha=\sum_i p_i m_i^{\alpha-1}$ and $s_\alpha=Z_\alpha^{-1}\sum_{ij} g_{ij}(m_i m_j)^{(\alpha-2)/2}$. Then $0<s_\alpha\le1$ and
+$$
+\operatorname{Tr}\bigl(Q^{(1-\alpha)/(2\alpha)} P Q^{(1-\alpha)/(2\alpha)}\bigr)^\alpha
+\le Z_\alpha s_\alpha^{\alpha-1}.
+$$
+
+Proof. The proof of the row-mass and positivity identities of §54 uses only the decomposition of $P$ and the positive reference on its support. The identity for $1-s$ follows by expanding the square, and $s>0$ follows from a positive diagonal term. For the Rényi bound choose the interpolation input $f_i=m_i^{\theta/2}/Z_\alpha^{1/\alpha}$ of unit $\ell^\alpha(p)$ norm as in §54. On the right boundary the continued coefficient of $S_i$ has modulus $m_i^{(\alpha-2)/2}/\sqrt{Z_\alpha}$. Taking the absolute values in the full Gram sum bounds the squared Hilbert–Schmidt norm by $s_\alpha$. The row-mass square identity applied to weights $m_i^{(\alpha-2)/2}$ shows $s_\alpha\le1$. The left boundary of the dual pairing still has bound one. Three lines gives $s_\alpha^{\theta/2}$ at $\theta$, and raising to $\alpha$ proves the inequality since $\alpha\theta/2=\alpha-1$.
+
+For the entropy bound and equality use the single scalar function
+$$
+f(z)=\operatorname{Tr}\!\left[P^{z/2}Q^{-z/4}
+  \Big(\sum_i p_i m_i^{-z/2}A_i\Big)Q^{-z/4}\right].
+$$
+All powers of $P$ are on $H=\operatorname{supp}P$ and extended by zero, including $P^0$. The function is entire and bounded on the closed strip. It has $f(0)=1$. On the left boundary $P^{z/2}$ has operator norm one, and the trace-norm triangle bound after removing the outside unitary factors is one. On the right boundary $\|P^{(1+iy)/2}\|_2=1$, and the full Gram bound on the other factor is $\sqrt{s}$. Thus $|f(z)|\le s^{\operatorname{Re}z/2}$. At zero the two $Q$ derivatives add to $-\operatorname{Tr}P\log Q/2$ by cyclicity. Every $A_i$ is supported on $H$, so the scalar derivatives give $-\sum_i p_i\log m_i/2$. The $P$ derivative supplies $\operatorname{Tr}P\log P/2$. Hence $f'(0)=-\mathcal L/2$, and the real one-sided modulus derivative gives $\mathcal L\ge-\log s$.
+
+If $\mathcal L=-\log s$, the analytic function $h(z)=s^{-z/2}f(z)$ has $h(0)=1$, $h'(0)=0$, and modulus at most one on the strip. A first nonconstant Taylor term $a z^k$ for $k\ge2$ would have positive real part on some ray in the open right half-plane, violating the modulus bound close to zero. Thus $h$ is identically one. At $z=1$ equality in Hilbert–Schmidt Cauchy–Schwarz yields $\sum_i S_i/\sqrt{m_i}=\sqrt{s}\sqrt P$. The support of that positive sum is also $\operatorname{supp}(\sum_i S_i)=Q^{-1/4}H$, so $H$ reduces $Q$. On $H$ the operator $U_y=Q^{-iy/4} P^{iy/2}Q^{-iy/4}|_H$ is unitary. The identity $f(iy)=s^{iy/2}$ expresses that scalar as a convex combination of $m_i^{-iy/2}\operatorname{Tr}(A_i U_y)$ of modulus at most one. Every summand therefore equals $s^{iy/2}$. Equality in the unitary trace bound forces $U_y$ to act by $(s m_i)^{iy/2}$ on $\operatorname{supp}A_i$. Indeed the diagonal expectations on all positive-weight eigenvectors of $A_i$ must attain that same unit modulus, so the vectors are eigenvectors of $U_y$.
+
+Differentiation at $y=0$ now shows that $\log(P|_H)-\log(Q|_H)$ acts by $\log(s m_i)$ on $\operatorname{supp}A_i$. This difference commutes with each $A_i$ and hence with $P|_H$. It follows that $P,Q$ commute. On each preparation support the commuting likelihood is then $s m_i$, whose expectation is $m_i$, forcing $s=1$. Conversely if $P,Q$ commute and each $A_i$ is supported in one likelihood eigenspace, then $\operatorname{Tr}A_i\log K=\log m_i$ on that positive eigenspace. Summing gives $\mathcal L=0$ and hence $s=1$.
+
+For the faithful common-preparation graph criterion, $s=1$ is equivalent to componentwise constant $m_i$ by the square identity. Supports of distinct components of the $S_i$ are orthogonal because zero trace product for positive operators implies orthogonal ranges. These spaces span $\operatorname{supp}Q$ and reduce $Q$, since $Q^{1/2}=\sum_i(q_i/p_i)S_i$. They also reduce $P$ and each $A_i$. In a component $C$ of constant value $m_C$, cyclicity gives $\operatorname{Tr}Q_C K_C=q_Cm_C=p_C$ and $\operatorname{Tr}P_C K_C=p_Cm_C$, where $p_C,q_C$ are the component masses. The normalized block states have order-two sandwiched divergence zero. For normalized $X,Y$, the Hilbert–Schmidt pairing of $Y^{-1/4}XY^{-1/4}$ with $\sqrt Y$ is one, and equality of both norms at one forces $X=Y$. Thus $P_C=(p_C/q_C)Q_C$, giving the eigenspace condition already proved. In the independent-reference setting noncommuting $P,Q$ still imply $\mathcal L>0$, even if $s=1$.
+
+## 57. A measured Rényi remainder for arbitrary finite channels
+
+**Theorem 57.1 (Measured remainder for the source likelihood state).** Let $\Phi$ be a finite CPTP map and let the input densities satisfy $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$. Set $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}P Q^{-1/2}$ on $\operatorname{supp}Q$, and $M=\Phi^*(K)$ on $S$ using the channel restricted to the reference supports. Put
+$$
+m=\operatorname{Tr}\tau M,\qquad
+\chi=\sqrt{\tau}M\sqrt{\tau}/m.
+$$
+Then $m>0$, $\chi$ is a state faithful on $\operatorname{supp}\tau$, and
+$$
+\begin{aligned}
+D(P\Vert Q)+D^{\mathrm{meas}}(\tau\Vert\chi)&\le D_2^*(P\Vert Q),\\
+D_\alpha^*(P\Vert Q)+D_{2-\alpha}^{\mathrm{meas}}(\tau\Vert\chi)&\le D_2^*(P\Vert Q)
+\qquad(1<\alpha<2).
+\end{aligned}
+$$
+The measured divergences are suprema over the classical laws of finite POVMs. If $V$ is a Stinespring isometry for the restricted channel and $L=K\otimes I$, equality in the first line holds exactly when $[P,Q]=0$, $[\tau,M]=0$, and $(LV-VM)\sqrt{\tau}=0$.
+
+Proof. Restricting to the reference supports preserves trace because every positive input supported in $S$ is dominated by a multiple of $\sigma$. Every ensemble $\tau=\sum_i p_i\tau_i$ pushes forward to an ensemble of $P$, so the proof of §54 with independent reference $Q$ applies with $m_i=\operatorname{Tr}\tau_i M>0$ for $p_i>0$. Also $m=\operatorname{Tr}P K$ and $\log m=D_2^*(P\Vert Q)$. Any unit vector in $\operatorname{supp}\tau$ can occur as a pure state with positive weight in an ensemble of $\tau$. Its positive likelihood implies that the compression of $M$ to $\operatorname{supp}\tau$ is positive definite, giving the assertion about $\chi$.
+
+For a POVM $(E_i)$ on $\operatorname{supp}\tau$, use the ensemble obtained by normalizing $\sqrt{\tau}E_i\sqrt{\tau}$ with weights $p_i=\operatorname{Tr}\tau E_i$. If $r_i=\operatorname{Tr}\chi E_i$, cyclicity gives $m_i=m r_i/p_i$ at positive weights. Consequently the logarithmic ensemble inequality becomes $D(P\Vert Q)+D(p\Vert r)\le\log m$, and the Rényi estimate uses
+$$
+\sum_i p_i m_i^{\alpha-1}=m^{\alpha-1}\sum_i p_i^{2-\alpha}r_i^{\alpha-1}.
+$$
+The classical Rényi denominator at order $2-\alpha$ is $1-\alpha$, so taking the supremum over POVMs in each case proves the two assertions.
+
+For the order-one equality use the fact that the measured supremum is attained. The classical variational formula and log Jensen bound each measurement's divergence by the supremum of $\operatorname{Tr}\tau\log H-\log\operatorname{Tr}\chi H$ over positive definite $H$ on $\operatorname{supp}\tau$. The spectral measurement of $H$ gives the reverse comparison. With $\operatorname{Tr}\chi H=1$ the positive semidefinite closure is compact, since $\chi$ is faithful there. As any eigenvalue tends to zero, $\operatorname{Tr}\tau\log H$ tends to minus infinity since $\tau$ is faithful there and the other eigenvalues stay bounded. A positive maximizer exists and its spectral measurement attains the supremum.
+
+For a maximizing POVM, equality in the logarithmic inequality is equivalent by Theorem 56.1 to $[P,Q]=0$ and every pushed state $\Phi(\tau_i)$ lying in a single likelihood eigenspace of value $m_i$. Testing the complementary eigenspace projection against $V\tau_i V^\dagger$ gives $LVv=m_i Vv$ for every $v\in\operatorname{supp}\tau_i$. Then $M v=m_i v$ on each such support. Summing the input blocks yields $[\tau,M]=0$ and the stated intertwining on $\operatorname{supp}\tau$. Conversely the three conditions let us take a common eigenbasis of $\tau,M$ whose positive-weight source vectors map by $V$ into the corresponding eigenspaces of $L$. The resulting spectral measurement has an ensemble attaining the equality of Theorem 56.1, so the measured bound is an equality.
+
+## 58. Fidelity for source–likelihood commutation
+
+**Theorem 58.1 (Sharp ordinary Petz fidelity under source–likelihood commutation).** In the setting of Theorem 57.1 suppose $[\tau,M]=0$. Write $R=\sqrt{\sigma}M\sqrt{\sigma}$ for the actual ordinary Petz return and $\Delta=D(\tau\Vert\sigma)-D(P\Vert Q)$. For the root fidelity and full trace norm,
+$$
+F(\tau,R)\ge e^{-\Delta/2},\qquad
+\|\tau-R\|_1^2\le4(1-e^{-\Delta}).
+$$
+This applies in particular when the source support lies in one eigenspace of $M$, including a deterministic measurement outcome of a measure-and-prepare channel. The coefficient four is optimal even in that case with rank-two output reference and $[P,Q]\ne0$. For $N$ copies the equal-prior Helstrom advantage is at most $\tfrac12\sqrt{1-e^{-N\Delta}}$. For each finite $\lambda\ge0$ the same deterministic physical class attains the limiting bound along sequences with $N\Delta\to\lambda$.
+
+Proof. Let $u_i$ be common eigenvectors with positive source eigenvalues $p_i$ and likelihoods $m_i>0$. Applying the ensemble estimate from §57 to this eigenbasis gives $D(P\Vert Q)\le\sum_i p_i\log m_i=\operatorname{Tr}\tau\log M$. In this case measuring the common eigenbasis of $\tau,\chi$ also gives $D^{\mathrm{meas}}(\tau\Vert\chi)=\log m-\operatorname{Tr}\tau\log M$ by classical data processing for any other POVM.
+
+The factorization of $R$ by $\sqrt{\sigma}\sqrt M$ gives $F(\tau,R)=\|\sqrt{\tau}\sqrt{\sigma}\sqrt M\|_1$. The trace norm is at least the real trace. Let $(v_j,b_j)$ be the reference eigenvectors and positive eigenvalues on $S$. Cycling $\sqrt M$ next to $\sqrt{\tau}$ gives real trace $\sum_{ij}w_{ij}\sqrt{m_i b_j/p_i}$ for the probability weights $w_{ij}=p_i|\langle u_i,v_j\rangle|^2$. Scalar exponential Jensen bounds this below by
+$$
+\exp\!\left(\tfrac12[\operatorname{Tr}\tau\log M-D(\tau\Vert\sigma)]\right)\ge e^{-\Delta/2}.
+$$
+Fuchs–van de Graaf and multiplicativity of fidelity give the trace and many-copy bounds. For a deterministic source outcome, positivity of the effects makes the outcome effect the identity on the source support and the other effects zero there. Therefore $M$ is constant there.
+
+To verify sharpness take the source $\tau=|1\rangle\langle1|$ of a binary projective qubit measurement. For $x\downarrow0$ let $\sigma$ have eigenvalues $1-x^4,x^4$ and dominant eigenvector $(\sqrt{1-x^6},x^3)$ in the ordered basis $(|0\rangle,|1\rangle)$. Orthogonal output preparations give $q=\langle1,\sigma 1\rangle=x^4(1+x^2-2x^6)$, $M=|1\rangle\langle1|/q$ and a pure return proportional to $\sqrt{\sigma}|1\rangle$. The two spectral values give
+$$
+\begin{aligned}
+\Delta&=\log(1+x^2-2x^6)+x^6\log\!\left(\frac{x^4}{1-x^4}\right)\sim x^2,\\
+F(\tau,R)^2&=\frac{(\sqrt{1-x^4}\,x^6+x^2(1-x^6))^2}{q}
+ =1-x^2+O(x^4).
+\end{aligned}
+$$
+The exact pure-state trace distance then gives the limiting coefficient four and, when $N\Delta\to\lambda$, the exact pure-state tensor advantage tends to $\tfrac12\sqrt{1-e^{-\lambda}}$.
+
+For noncommuting outputs keep the deterministic source preparation fixed and rotate the other pure preparation by a small nonzero angle in the output qubit. The reference mixture remains faithful and has a nonzero off-diagonal in the source eigenbasis. The input multiplier remains diagonal in the same measurement basis, so the deterministic source still lies in a likelihood eigenspace. At each fixed $x$ the loss and return are continuous at zero angle. Choose the angle so that the loss change and the one-copy trace-norm change are both at most $x^3$. The squared trace-norm quotient retains the same limit since the unperturbed trace norm is asymptotic to $2x$. The tensor difference is bounded in trace norm by $Nx^3$ by telescoping, which tends to zero for bounded $N\Delta$.
+
+**Corollary 58.2 (Faithful-input matrix-log correction).** If $\tau$ is faithful on $S$ and $\dim S\le2$, then $M$ is positive definite and
+$$
+\|\tau-R\|_1^2\le L_\star
+\big[\Delta+D_{\mathrm{BS}}(\tau\Vert\chi)-D^{\mathrm{meas}}(\tau\Vert\chi)\big].
+$$
+
+Proof. Faithfulness gives $\tau\ge c\sigma$ for some $c>0$ and thus $M\ge cI_S$. The Belavkin–Staszewski divergence satisfies $D_{\mathrm{BS}}(\tau\Vert\chi)=\log m-\operatorname{Tr}\tau\log M$ because $\sqrt{\tau}\chi^{-1}\sqrt{\tau}=m M^{-1}$. By the measured order-one bound, $D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M$ is at most the bracket. The normalized homogeneous inequality of Theorem 48.1 applied to $\log\sigma,\log M$ gives the result.
+
+## Sources and scope for §§56–58
+
+The two proof sources are *petz-cq-gram-strict-remainder-proof.txt*, SHA-256 `9b3c5b590d8cd217057f4e35a9c8794a30d353a4415483d84524c61533e111d3`, and *petz-likelihood-commutation-measured-remainder-proof.txt*, SHA-256 `536a6fcbfb2117c2db081a008afc224a1d32519891b120cf2092af47c2c12598`. The independent sshx audit `petz-cq-strict-and-measured-01a1da1d-20261130`, attempt 1, approved the exact current files including the measured Rényi and equality additions. The proof of full Gram-bound saturation and the explicit deterministic sharpness calculation are also in that audit. The deterministic family uses the pure qubit endpoint in §49. The fidelity conversion uses Fuchs–van de Graaf. [Fuchs–van de Graaf](https://arxiv.org/abs/quant-ph/9712042v2)
+
+The measured remainder compares the ordinary output Rényi budget with the source likelihood state $\chi$. The fidelity estimate concerns the actual ordinary return $R$ and uses source–likelihood commutation. The general recovery bounds and counterexample scope are as described in §§54–55. Formal coverage is outstanding. [Berta–Lemm–Wilde](https://arxiv.org/abs/1412.4067v3) · [Bhattacharya](https://arxiv.org/abs/2309.02074v4)
+
+## 追加锚（本行以下为增补区）

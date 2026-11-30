@@ -1,0 +1,8 @@
+**Corollary 58.2 (Faithful-input matrix-log correction).** If $\tau$ is faithful on $S$ and $\dim S\le2$, then $M$ is positive definite and
+$$
+\|\tau-R\|_1^2\le L_\star
+\big[\Delta+D_{\mathrm{BS}}(\tau\Vert\chi)-D^{\mathrm{meas}}(\tau\Vert\chi)\big].
+$$
+
+Proof. Faithfulness gives $\tau\ge c\sigma$ for some $c>0$ and thus $M\ge cI_S$. The Belavkin–Staszewski divergence satisfies $D_{\mathrm{BS}}(\tau\Vert\chi)=\log m-\operatorname{Tr}\tau\log M$ because $\sqrt{\tau}\chi^{-1}\sqrt{\tau}=m M^{-1}$. By the measured order-one bound, $D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M$ is at most the bracket. The normalized homogeneous inequality of Theorem 48.1 applied to $\log\sigma,\log M$ gives the result.
+
