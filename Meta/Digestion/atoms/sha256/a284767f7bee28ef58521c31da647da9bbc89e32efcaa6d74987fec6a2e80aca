@@ -1,0 +1,4 @@
+## 42. The Jensen defect in ordinary Petz recovery
+
+All logarithms are natural. Write $F(X,Y)=\|\sqrt X\sqrt Y\|_1$ for root fidelity, also for unnormalized positive matrices. Sections 42–44 use the Gibbs fidelity estimate to compare the source with its ordinary Petz return and to bound their collective testing advantage.
+

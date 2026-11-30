@@ -1,0 +1,16 @@
+**Corollary 43.1 (Collective Helstrom advantage).** In the faithful-output setting of Theorem 42.1 with its two-eigenvalue hypothesis, let $a=D(\tau\Vert\omega)$, $b=-\log Z$ and $u=\Delta-J=a+b$. For equal-prior discrimination of $\tau^{\otimes N}$ from $R^{\otimes N}$, the optimal success probability exceeds $1/2$ by at most
+
+$$
+\begin{gathered}
+\frac12\sqrt{1-f^{2N}},\\
+f=\max\!\left(0,e^{-(a+b)/2}-\sqrt{(1-e^{-a})(1-e^{-b})}\right)
+\ \ge\ \max(0,2e^{-u/2}-1).
+\end{gathered}
+$$
+
+For singular $P$ the bound with $f=\max(0,2e^{-\Delta/2}-1)$ holds by continuity. For a sequence of faithful-output experiments with $u_N\to0$ and $Nu_N\to\lambda<\infty$, the limsup of the advantage is at most $\sqrt{1-e^{-2\lambda}}/2$.
+
+Proof. The entropy bound $F(\tau,\omega)\ge e^{-a/2}$ follows by Jensen in the two eigenbases. The weights $r_i|\langle r_i,s_j\rangle|^2$ for positive source eigenvalues $r_i$ have mean log ratio $\sum_{i,j}r_i|\langle r_i,s_j\rangle|^2\log(r_i/s_j)=a$, where $s_j$ are the eigenvalues of $\omega$. Thus $\operatorname{Tr}\sqrt\tau\sqrt\omega\ge e^{-a/2}$. Together with $F(\omega,R)\ge e^{-b/2}$, the triangle inequality for the Bures angle gives $F(\tau,R)\ge f$. The angle inequality follows by choosing purifications of the endpoints that maximize their overlaps with a fixed purification of $\omega$, then using the spherical angle triangle inequality. AM–GM on $e^{-a},e^{-b}$ gives the simpler lower bound for $f$. Product root fidelity multiplies, and the Holevo–Helstrom formula gives the advantage exactly as $\|\tau^{\otimes N}-R^{\otimes N}\|_1/4$. Fuchs–van de Graaf now gives the claimed bound on that norm. For fixed $N$, the singular case follows from the same affine mixture and continuity as in Theorem 42.1. At small $u$, $\log(2e^{-u/2}-1)=-u+O(u^2)$, which gives the limsup. The optimal profile for the full class remains open.
+
+The terminal trine replay evaluates the actual collective advantage for $N=1,2,3$ at approximately $0.11136$, $0.13524$, $0.16335$, respectively. The corresponding bounds from the two Gibbs terms $a,b$ are $0.17494$, $0.23972$, $0.28467$.
+
