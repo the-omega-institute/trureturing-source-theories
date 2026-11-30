@@ -525,3 +525,101 @@ These sections follow all seven parts of *petz-jensen-likelihood-quantization-pr
 The bounded literature search found no matching statement pairing the grouped physical inequality and the positive-reference construction. Publication priority, the optimal grouped quantum prefactor and the global ordinary Petz coefficient remain undetermined here. The statements enter the Theory ledger as outstanding for formal coverage.
 
 ## 追加锚（本行以下为增补区）
+
+## 48. The sharp homogeneous qubit bound
+
+For $0<u<1$ put $c(u)=\log(u/(1-u))/(2u-1)$ with $c(1/2)=2$ and $1/c(0)=1/c(1)=0$. Set $\kappa=\max_{1/2\le u\le1}(u+1/c(u))$ and $L_\star=4\kappa=5.057691476174876\ldots$. Here $\kappa>1$. All logarithms are natural and the trace norm is the full norm.
+
+**Theorem 48.1 (Homogeneous two-dimensional estimate).** For Hermitian $U,V$ on a space of dimension at most two set $H=U+V$ and $\Omega=e^{U/2}e^Ve^{U/2}$. For $T\ge0$ put $r=\operatorname{Tr}T$, $t=\operatorname{Tr}\Omega$, and $G_H(T)=\operatorname{Tr}T(\log T-H)-r+t$, with the usual zero convention in the entropy. Then
+$$
+\|T-\Omega\|_1^2\le L_\star\,\frac{r+t}{2}\,G_H(T).
+$$
+
+Proof. In dimension one use $d_+(a\Vert b)=a\log(a/b)-a+b\ge(a-b)^2/[2\max(a,b)]$ for $b>0$, by integrating the second derivative of $a\log a$, and by continuity at $a=0$. In dimension two it suffices to use the Schur potentials $S=\operatorname{diag}(\log x,\log(\det\Omega/x))$ in arbitrary orthonormal bases, where $x$ is the first diagonal entry of $\Omega$ in that basis. Indeed, write $H=h_0I+hN$ with $h\ge0$ and a traceless Hermitian involution $N$. Let $f$ be the unit vector for its positive eigenvalue and $\Pi=|f\rangle\langle f|$. In the expectation at $f$ of $e^{U/2}\exp(-U+2h\Pi)e^{U/2}$, a term of order $n\ge1$ in the Dyson expansion has $n$ rank-one insertions. For interval lengths $s_0,\ldots,s_n\ge0$ summing to one its integrand is a product of $g(v)=\langle f,e^{vU}f\rangle$, with arguments $1/2-s_0, -s_1,\ldots,-s_{n-1},1/2-s_n$. They sum to zero, so Jensen in the spectral measure of $U$ at $f$ gives product at least one. The simplex volume is $1/n!$, the coefficients are $(2h)^n$ and the zeroth term is one. Restoring the scalar $h_0-h$ yields $\langle f,\Omega f\rangle\ge e^{h_0+h}$.
+
+Since $\det\Omega=e^{2h_0}$, the Schur potential using the $N$ basis is $h_0I+\beta N$ with $\beta\ge h$. Also $h_0I$ is a Schur potential by choosing the first vector with Rayleigh quotient $\sqrt{\det\Omega}$, which lies between the two eigenvalues. Thus $H$ is a convex combination of these potentials, and $G_H$ is affine in the potential.
+
+Divide both matrices by $t$ and shift the potential by $-\log t\,I$. In the resulting normalization $\operatorname{Tr}\Omega=1$ write
+$$
+\Omega=\begin{pmatrix}x&z\\\overline z&1-x\end{pmatrix},\qquad
+|z|^2=x(1-x)k,\quad 0\le k<1,\qquad
+T=\begin{pmatrix}a&v\\\overline v&b\end{pmatrix}.
+$$
+For positive $a,b$ put $u=a/r$, $w=|v|$, $\ell=r/c(u)$, $C=\kappa(r+1)/2$ and $h=C-\ell>0$. Write $E=d_+(a\Vert x)+d_+(b\Vert 1-x)$. The normalized negative qubit entropy has derivative, with respect to the squared normalized coherence, equal to $c$ at its larger eigenvalue. The identity $c(u)=2\int_0^1[1-(2u-1)^2s^2]^{-1}\,ds$ gives its symmetry and monotonicity on $[1/2,1)$. Thus $G_S(T)\ge w^2/\ell+E-b\log(1-k)$.
+
+For the exact trace norm squared take the maximum of $(r-1)^2$ and $(a-b+1-2x)^2+4|v-z|^2$. The scalar lower bound and weighted Cauchy–Schwarz give
+$$
+E\ge \frac{(|a-x|+|b-(1-x)|)^2}{2(r+1)},
+$$
+which handles the first branch with coefficient $4C$. In the second branch use $(w+|z|)^2\le(C/\ell)w^2+(C/h)|z|^2$. It remains to show
+$$
+E\ge \frac{(a-b+1-2x)^2}{4C}+ f_+(x(1-x)/h,b),
+\quad
+f_+(A,b)=\sup_{0\le k<1}\bigl(Ak+b\log(1-k)\bigr).
+$$
+Here $f_+=0$ for $A\le b$ and $f_+=A-b-b\log(A/b)$ for $A>b$. The scalar bound for $E$ handles the zero branch. Since $f_+$ decreases in $b$, the stronger ordering after simultaneous exchange of $a,b$ and $x,1-x$ is $a\ge b$.
+
+For the positive branch put $d=a-b$ and $y=(1+d)/2$. The difference between the two sides is the algebraic expression
+$$
+F(x)=a\log a-d\log x-b\log h-a+1-\frac{x(1-x)}{h}-\frac{(d+1-2x)^2}{4C}.
+$$
+If $h\ge y$, lower $h$ to $y$ and $C$ to $C_0=(r+1)/2$, which strengthens the inequality. On the active branch the resulting expression satisfies $F_0'(y)=0$, $F_0''(x)=d/x^2+2/y-4/(r+1)\ge0$ and $F_0(y)=d_+(a\Vert y)\ge0$. The algebraic expression is defined for every $x>0$, so this comparison applies even if $y>1$.
+
+If $h<y$, put $\delta=y-h$. Then $F(h)=d_+(a\Vert h)-\delta^2/C$, $F'(h)=-2\delta\ell/(hC)$ and $F''(x)\ge2\ell/(hC)$ on $x>0$. Minimizing the quadratic lower support gives $F(x)\ge d_+(a\Vert h)-\delta^2/h$. By $\kappa\ge u+1/c(u)$, one has $\delta\le(\kappa-1)(r-1)/2$, forcing $r>1$. Then $a-h=(r-1)/2+\delta>0$ and $\delta/(a-h)\le(\kappa-1)/\kappa$. Also $h\ge(\kappa-1)r/2$ since $1/c(u)\le1/2$. Using $a\le r$ and $\kappa^2\ge4(\kappa-1)$ gives
+$$
+d_+(a\Vert h)\ge\frac{(a-h)^2}{2a}
+\ge\frac{(\kappa-1)(a-h)^2}{4h}\ge\frac{\delta^2}{h}.
+$$
+This proves the active inequality for all masses. Both trace-norm branches are bounded by $4C G_S(T)$. Adding a positive multiple of $I$ to $T$ and letting it tend to zero covers vanishing diagonals or source mass. Undoing the normalization and using the convex combination of potentials proves the theorem.
+
+## 49. Physical recovery with a rank-two reference
+
+**Proposition 49.1 (The Jensen budget on positive supports).** In the commuting-output setting of Theorem 42.1 allow $K$ to have a kernel on $\operatorname{supp}Q$. In expectations use the logarithm on the positive support and value zero on the kernel. Then $\operatorname{supp}\tau\subseteq\operatorname{supp}M$ and $J=\operatorname{Tr}\tau\log M-\operatorname{Tr}P\log K\ge0$. Under the two-eigenvalue hypotheses of Theorem 42.1, $\|\tau-R\|_1^2\le6(\Delta-J)$ and the fidelity and finite-copy bounds of §§42–43 extend by continuity. The resolvent zero-defect criterion of Proposition 42.2 holds with this supported definition.
+
+Proof. In the Stinespring representation $L=K\otimes I$, the source weight of $\ker L$ is $\operatorname{Tr}P\,1_{\ker K}=0$, so $\operatorname{ran}(W\sqrt\tau)$ is orthogonal to $\ker L$. For $x\in\ker M$, $\|\sqrt L Wx\|^2=\langle x,Mx\rangle=0$. Then $Wx\in\ker L$ and $\tau$ has zero weight on $\ker M$ as asserted. Put $\tau_\epsilon=(1-\epsilon)\tau+\epsilon\sigma$. Its likelihoods are $K_\epsilon=(1-\epsilon)K+\epsilon I$ and $M_\epsilon=(1-\epsilon)M+\epsilon I$. The respective kernel contributions to $J_\epsilon$ are of order $\epsilon\log\epsilon$, and the positive-spectrum terms converge. Thus $J_\epsilon\to J$, and the entropies and actual return converge on the fixed reference supports. For the separate Gibbs terms in §§42–43, restrict $A+B_\epsilon$ in the limit to $\operatorname{supp}M$. In its decomposition into $\operatorname{supp}M$ and $\ker M$, the first diagonal block converges to the compression of $A$ plus $\log M$ on the positive support, the off-diagonal block is bounded, and the second diagonal block tends uniformly to $-\infty$. The Schur complement of its shifted inverse gives convergence of the bounded spectral part to that of the first block. Consequently $G_\epsilon$ converges to the exponential of the supported sum extended by zero. Its trace has a positive limit and the two budget terms converge by the entropy identity. The supported expectation integrates the same nonnegative resolvent difference for $t>0$ because both spectral laws ignore their zeros. Expanding the resolvent at infinity proves $J=0$ exactly when $CM^k\sqrt\tau=0$ for $0\le k<\dim S$, and $W\mathcal H$ then reduces $L$.
+
+**Theorem 49.2 (Sharp ordinary recovery for rank-two input reference).** Under the hypotheses of Proposition 49.1 with $\dim S\le2$, including arbitrary output rank and singular $P$, the actual ordinary Petz return satisfies
+$$
+\|\tau-R\|_1^2\le L_\star(\Delta-J)\le L_\star\Delta.
+$$
+For reference rank two this is the least universal coefficient for either budget, also at each fixed $\operatorname{rank}Q\ge2$. At output reference rank one the sharp coefficient for this input class is two.
+
+Proof. For faithful $P$ take $U=\log(\sigma|_S)$, $V=\log M$ and $T=\tau$ in Theorem 48.1. Both masses are one, $\Omega=R$ and $G_H(\tau)=D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M=\Delta-J$. Proposition 49.1 gives the singular limit. The faithful sequence for the binary projective channel in Proposition 42.2 has $J=0$ and approaches $L_\star$. The projective channel is realized by the embedding $|i\rangle\mapsto|i\rangle\otimes|i\rangle$ followed by partial trace. Splitting its outcomes into any desired number of positive proportional copies preserves the likelihood, budget and actual Petz state. At output rank one the channel carries no distinction on the supported input and $R=\sigma$, so Pinsker gives two with sharpness from a small diagonal binary perturbation about the maximally mixed input.
+
+**Proposition 49.3 (Sharp singular zero-defect boundary).** Suppose $\dim S=2$ and $P$ is singular on $\operatorname{supp}Q$. Then $J=0$ holds exactly when $K$ has a single distinct positive eigenvalue. In this class
+$$
+\|\tau-R\|_1^2\le4\Delta
+$$
+with optimal coefficient four.
+
+Proof. A faithful $\tau$ on $S$ would dominate a positive multiple of $\sigma$, so here $\tau=|v\rangle\langle v|$. If $J=0$ and two positive likelihoods occur, the reducing subspace in Proposition 49.1 meets their two eigenspaces and exhausts the range of $W$. This would put all $Q$ mass on those positive groups, contradicting the singularity of $P$. Conversely, if there is one positive likelihood $\lambda$, the vector $Wv$ is in its eigenspace and generates a one-dimensional reducing space.
+
+Write $E$ for the compressed effect of the positive likelihood group. Because $Ev=v$ and $0\le E\le I$, there is $c_0\in[0,1]$ with $E=|v\rangle\langle v|+c_0(I-|v\rangle\langle v|)$. Let $q=\langle v,\sigma v\rangle$, $\beta=1-q$, $q'=q+c_0\beta$ and $u=c_0/q'$. Then $\lambda=1/q'$, $R=(1-u)R_0+u\sigma$ with $R_0=\sqrt\sigma|v\rangle\langle v|\sqrt\sigma/q$, and $\Delta=A-\log(1-\beta u)$ with $A=D(\tau\Vert\sigma)+\log q$. Grouping into the two likelihood groups retains the output entropy. Scalar log Jensen in the spectral law of $\sigma$ gives $F(\tau,R_0)^2=\langle v,\sqrt\sigma v\rangle^2/q\ge e^{-A}$. The pure-state trace and fidelity inequalities give $\|\tau-R_0\|_1^2\le4A$ and $\|\tau-\sigma\|_1^2\le4\beta$. Convexity of the squared trace norm yields the bound from $(1-u)A+u\beta\le A-\log(1-\beta u)$.
+
+For a binary projective lower sequence take the pure source $v$ in the first coordinate and a reference with diagonal $(q,1-q)$ and real off-diagonal $\epsilon\sqrt{q(1-q)}$, where $q=\epsilon^8$. The reference is faithful and has smaller eigenvalue $q(1-\epsilon^2)(1+O(q))$, with weight $1-O(\epsilon^2q)$ at the first coordinate. Hence $\Delta=\epsilon^2+o(\epsilon^2)$. The recovered pure state has off-diagonal $\epsilon+o(\epsilon)$ and diagonal discrepancy $O(\epsilon^2)$ by the two-by-two square-root formula, so the quotient tends to four.
+
+## 50. Common physical blocks with unequal masses
+
+**Theorem 50.1 (Sharp partial-trace bound for common blocks).** In the setting of Proposition 49.1, suppose $\tau,\sigma,M$ have a common reducing direct sum on $S$ with block dimensions at most two. Then $\|\tau-R\|_1^2\le L_\star(\Delta-J)$. In particular, take the actual partial trace of an input with common blocks supported on disjoint pairs of product-basis vectors differing in both retained and environment labels, allowing singleton blocks. The same estimate holds without a diagonal-ratio constraint or equality of source and recovered block masses. The coefficient is sharp for this physical class even with fixed common environment marginal $I/2$, strictly unequal block masses and unmatched diagonal ratios.
+
+Proof. The positive blocks of $\sigma$ after support compression are faithful there. With faithful output likelihood the local defects $G_B$ of Theorem 48.1, evaluated on the actual source blocks $\tau_B$ and actual returns $R_B=\sqrt{\sigma_B}M_B\sqrt{\sigma_B}$, sum to $\Delta-J$. The weights $(\operatorname{Tr}\tau_B+\operatorname{Tr}R_B)/2$ sum to one. The trace norm adds across blocks, and weighted Cauchy–Schwarz gives the estimate. Mixing $\tau$ with $\sigma$ preserves the blocks and gives the supported limit. A block of zero limiting return mass has $M_B=0$ on its reference support, so the source has zero mass there by Proposition 49.1. For the product-basis pairs, both marginals are diagonal and the diagonal likelihood lift preserves the physical blocks. On a singular reference use its compression, which still preserves the supported blocks.
+
+To see sharpness choose an interior maximizer $p$ in the definition of $\kappa$, take $q=\epsilon^8$, and use the faithful binary source and reference
+$$
+T=\begin{pmatrix}p&-\epsilon/c(p)\\-\epsilon/c(p)&1-p\end{pmatrix},
+\qquad
+S_0=\begin{pmatrix}q&\epsilon\sqrt{q(1-q)}\\\epsilon\sqrt{q(1-q)}&1-q\end{pmatrix}.
+$$
+For their coordinate measurement, the actual likelihood is $\operatorname{diag}(p/q,(1-p)/(1-q))$. The smaller eigenvalue of $S_0$ is $q(1-\epsilon^2)(1+O(q))$ and its eigenprojection has off-diagonal $O(\epsilon\sqrt q)$. The entropy increment of the source over its diagonal is $\epsilon^2/c(p)+o(\epsilon^2)$ using the derivative in Theorem 48.1. The rare reference logarithmic diagonal adds $p\epsilon^2+o(\epsilon^2)$ to the loss and its off-diagonal contributes $O(\epsilon^2\sqrt q\,|\log q|)=o(\epsilon^2)$. The other diagonal contributes $o(\epsilon^2)$. Thus $\Delta=(p+1/c(p))\epsilon^2+o(\epsilon^2)$. The formula $\sqrt{S_0}=(S_0+\sqrt{\det S_0}\,I)/\sqrt{1+2\sqrt{\det S_0}}$ gives the return off-diagonal $p\epsilon+o(\epsilon)$ and diagonal error $O(\epsilon^2)$. Its difference from $T$ therefore has squared trace norm $4(p+1/c(p))^2\epsilon^2+o(\epsilon^2)$.
+
+On two qubits take the opposite pairs $(|00\rangle,|11\rangle)$ and $(|01\rangle,|10\rangle)$ in retained-label order. Put $T/2$ in each source block and $S_0/2$ in each reference block. Their retained marginals give exactly the binary probabilities, and each environment marginal is exactly $I/2$. Entropy loss and full trace error are the binary quantities, and $J=0$ since the reference is faithful and the multiplier is the likelihood lift. Now perturb the first source block by $+\epsilon^3 I$ and the second by $-\epsilon^3 I$. Both marginals stay fixed, as do the reference and the actual return. The source masses are $1/2\pm2\epsilon^3$ while the recovery masses are both $1/2$. The perturbations make the source-to-reference diagonal ratios at a given retained label differ between the two blocks. The reference log contributions of the perturbations cancel exactly. The source entropy changes by $O(\epsilon^6)$ since the first variations cancel and the unperturbed blocks are uniformly faithful. The trace error changes by at most $4\epsilon^3$. The same sharp limit follows for the perturbed physical states.
+
+## Sources and scope for §§48–50
+
+GPT Pro Oracle response `a973ede0-9168-4cdf-aa65-d95ba5cccdb8` supplied the homogeneous inequality and paired partial-trace application. The extension to arbitrary CPTP maps with commuting outputs uses the likelihood compression of §42 and follows *petz-homogeneous-qubit-sharp-commuting-output-proof.txt*, SHA-256 `e4428c545c2c0d8ddeaf0e09a20b5439a99c216dfe97b699ca8fdad6d5d99fab`. The singular-output argument follows *petz-rank-two-jensen-singular-output-proof.txt*, SHA-256 `b06136ae9a5752e441f586c2bcc2f45338c075ab102f10eb89ce80e1d40c83eb`. Independent sshx audit `petz-homogeneous-qubit-sharp-01a1da1d-20261130`, attempt 1, approved the matrix and scalar arguments, the actual channel and singular-support transfers, and the fixed-$I/2$ construction. Its terminal result, SHA-256 `44e55205abf97e0bb098252521c74a87197ba67498270cec3a485387b85a2f8d`, also supplies the unequal-mass perturbation. Its direct replays included a singular three-outcome noncommuting POVM with $J>0$, a split projective example with singular $M$, and the explicit four-dimensional partial trace. The earlier binary projective and commuting-POVM coefficients and the zero-defect boundary cover smaller classes. The audit's literature comparison for the full positive-defect result is local.
+
+The ordinary channel formula comes from Petz. Operator Jensen gives the sign of $J$. The zero-defect and output-rank-one comparisons use the standard fidelity and Pinsker inequalities. [Petz, *Sufficiency of channels over von Neumann algebras*](https://doi.org/10.1093/qmath/39.1.97) · [Hansen–Pedersen, *Jensen's operator inequality*](https://arxiv.org/abs/math/0204049) · [Fuchs–van de Graaf, *Cryptographic distinguishability measures for quantum-mechanical states*](https://arxiv.org/pdf/quant-ph/9712042v2) · [Watrous, *The Theory of Quantum Information*, Theorem 5.38](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf)
+
+The fixed-$I/2$ witness has joint reference rank four. The rank-two sharpness witness uses the binary isometric embedding and has environment marginals given by its respective outcome laws. For a prescribed common pure environment state both inputs factor with that state, giving zero loss and zero recovery error. The unrestricted coefficients $C(2)$ and $C(3)$ concern the output reference rank and arbitrary supported channel inputs, and remain open. The new statements enter the Theory ledger as outstanding for formal coverage.
+
+## 追加锚（本行以下为增补区）

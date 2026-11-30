@@ -1,0 +1,42 @@
+**Theorem 48.1 (Homogeneous two-dimensional estimate).** For Hermitian $U,V$ on a space of dimension at most two set $H=U+V$ and $\Omega=e^{U/2}e^Ve^{U/2}$. For $T\ge0$ put $r=\operatorname{Tr}T$, $t=\operatorname{Tr}\Omega$, and $G_H(T)=\operatorname{Tr}T(\log T-H)-r+t$, with the usual zero convention in the entropy. Then
+$$
+\|T-\Omega\|_1^2\le L_\star\,\frac{r+t}{2}\,G_H(T).
+$$
+
+Proof. In dimension one use $d_+(a\Vert b)=a\log(a/b)-a+b\ge(a-b)^2/[2\max(a,b)]$ for $b>0$, by integrating the second derivative of $a\log a$, and by continuity at $a=0$. In dimension two it suffices to use the Schur potentials $S=\operatorname{diag}(\log x,\log(\det\Omega/x))$ in arbitrary orthonormal bases, where $x$ is the first diagonal entry of $\Omega$ in that basis. Indeed, write $H=h_0I+hN$ with $h\ge0$ and a traceless Hermitian involution $N$. Let $f$ be the unit vector for its positive eigenvalue and $\Pi=|f\rangle\langle f|$. In the expectation at $f$ of $e^{U/2}\exp(-U+2h\Pi)e^{U/2}$, a term of order $n\ge1$ in the Dyson expansion has $n$ rank-one insertions. For interval lengths $s_0,\ldots,s_n\ge0$ summing to one its integrand is a product of $g(v)=\langle f,e^{vU}f\rangle$, with arguments $1/2-s_0, -s_1,\ldots,-s_{n-1},1/2-s_n$. They sum to zero, so Jensen in the spectral measure of $U$ at $f$ gives product at least one. The simplex volume is $1/n!$, the coefficients are $(2h)^n$ and the zeroth term is one. Restoring the scalar $h_0-h$ yields $\langle f,\Omega f\rangle\ge e^{h_0+h}$.
+
+Since $\det\Omega=e^{2h_0}$, the Schur potential using the $N$ basis is $h_0I+\beta N$ with $\beta\ge h$. Also $h_0I$ is a Schur potential by choosing the first vector with Rayleigh quotient $\sqrt{\det\Omega}$, which lies between the two eigenvalues. Thus $H$ is a convex combination of these potentials, and $G_H$ is affine in the potential.
+
+Divide both matrices by $t$ and shift the potential by $-\log t\,I$. In the resulting normalization $\operatorname{Tr}\Omega=1$ write
+$$
+\Omega=\begin{pmatrix}x&z\\\overline z&1-x\end{pmatrix},\qquad
+|z|^2=x(1-x)k,\quad 0\le k<1,\qquad
+T=\begin{pmatrix}a&v\\\overline v&b\end{pmatrix}.
+$$
+For positive $a,b$ put $u=a/r$, $w=|v|$, $\ell=r/c(u)$, $C=\kappa(r+1)/2$ and $h=C-\ell>0$. Write $E=d_+(a\Vert x)+d_+(b\Vert 1-x)$. The normalized negative qubit entropy has derivative, with respect to the squared normalized coherence, equal to $c$ at its larger eigenvalue. The identity $c(u)=2\int_0^1[1-(2u-1)^2s^2]^{-1}\,ds$ gives its symmetry and monotonicity on $[1/2,1)$. Thus $G_S(T)\ge w^2/\ell+E-b\log(1-k)$.
+
+For the exact trace norm squared take the maximum of $(r-1)^2$ and $(a-b+1-2x)^2+4|v-z|^2$. The scalar lower bound and weighted Cauchy–Schwarz give
+$$
+E\ge \frac{(|a-x|+|b-(1-x)|)^2}{2(r+1)},
+$$
+which handles the first branch with coefficient $4C$. In the second branch use $(w+|z|)^2\le(C/\ell)w^2+(C/h)|z|^2$. It remains to show
+$$
+E\ge \frac{(a-b+1-2x)^2}{4C}+ f_+(x(1-x)/h,b),
+\quad
+f_+(A,b)=\sup_{0\le k<1}\bigl(Ak+b\log(1-k)\bigr).
+$$
+Here $f_+=0$ for $A\le b$ and $f_+=A-b-b\log(A/b)$ for $A>b$. The scalar bound for $E$ handles the zero branch. Since $f_+$ decreases in $b$, the stronger ordering after simultaneous exchange of $a,b$ and $x,1-x$ is $a\ge b$.
+
+For the positive branch put $d=a-b$ and $y=(1+d)/2$. The difference between the two sides is the algebraic expression
+$$
+F(x)=a\log a-d\log x-b\log h-a+1-\frac{x(1-x)}{h}-\frac{(d+1-2x)^2}{4C}.
+$$
+If $h\ge y$, lower $h$ to $y$ and $C$ to $C_0=(r+1)/2$, which strengthens the inequality. On the active branch the resulting expression satisfies $F_0'(y)=0$, $F_0''(x)=d/x^2+2/y-4/(r+1)\ge0$ and $F_0(y)=d_+(a\Vert y)\ge0$. The algebraic expression is defined for every $x>0$, so this comparison applies even if $y>1$.
+
+If $h<y$, put $\delta=y-h$. Then $F(h)=d_+(a\Vert h)-\delta^2/C$, $F'(h)=-2\delta\ell/(hC)$ and $F''(x)\ge2\ell/(hC)$ on $x>0$. Minimizing the quadratic lower support gives $F(x)\ge d_+(a\Vert h)-\delta^2/h$. By $\kappa\ge u+1/c(u)$, one has $\delta\le(\kappa-1)(r-1)/2$, forcing $r>1$. Then $a-h=(r-1)/2+\delta>0$ and $\delta/(a-h)\le(\kappa-1)/\kappa$. Also $h\ge(\kappa-1)r/2$ since $1/c(u)\le1/2$. Using $a\le r$ and $\kappa^2\ge4(\kappa-1)$ gives
+$$
+d_+(a\Vert h)\ge\frac{(a-h)^2}{2a}
+\ge\frac{(\kappa-1)(a-h)^2}{4h}\ge\frac{\delta^2}{h}.
+$$
+This proves the active inequality for all masses. Both trace-norm branches are bounded by $4C G_S(T)$. Adding a positive multiple of $I$ to $T$ and letting it tend to zero covers vanishing diagonals or source mass. Undoing the normalization and using the convex combination of potentials proves the theorem.
+

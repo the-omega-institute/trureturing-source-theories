@@ -1,0 +1,12 @@
+**Proposition 49.3 (Sharp singular zero-defect boundary).** Suppose $\dim S=2$ and $P$ is singular on $\operatorname{supp}Q$. Then $J=0$ holds exactly when $K$ has a single distinct positive eigenvalue. In this class
+$$
+\|\tau-R\|_1^2\le4\Delta
+$$
+with optimal coefficient four.
+
+Proof. A faithful $\tau$ on $S$ would dominate a positive multiple of $\sigma$, so here $\tau=|v\rangle\langle v|$. If $J=0$ and two positive likelihoods occur, the reducing subspace in Proposition 49.1 meets their two eigenspaces and exhausts the range of $W$. This would put all $Q$ mass on those positive groups, contradicting the singularity of $P$. Conversely, if there is one positive likelihood $\lambda$, the vector $Wv$ is in its eigenspace and generates a one-dimensional reducing space.
+
+Write $E$ for the compressed effect of the positive likelihood group. Because $Ev=v$ and $0\le E\le I$, there is $c_0\in[0,1]$ with $E=|v\rangle\langle v|+c_0(I-|v\rangle\langle v|)$. Let $q=\langle v,\sigma v\rangle$, $\beta=1-q$, $q'=q+c_0\beta$ and $u=c_0/q'$. Then $\lambda=1/q'$, $R=(1-u)R_0+u\sigma$ with $R_0=\sqrt\sigma|v\rangle\langle v|\sqrt\sigma/q$, and $\Delta=A-\log(1-\beta u)$ with $A=D(\tau\Vert\sigma)+\log q$. Grouping into the two likelihood groups retains the output entropy. Scalar log Jensen in the spectral law of $\sigma$ gives $F(\tau,R_0)^2=\langle v,\sqrt\sigma v\rangle^2/q\ge e^{-A}$. The pure-state trace and fidelity inequalities give $\|\tau-R_0\|_1^2\le4A$ and $\|\tau-\sigma\|_1^2\le4\beta$. Convexity of the squared trace norm yields the bound from $(1-u)A+u\beta\le A-\log(1-\beta u)$.
+
+For a binary projective lower sequence take the pure source $v$ in the first coordinate and a reference with diagonal $(q,1-q)$ and real off-diagonal $\epsilon\sqrt{q(1-q)}$, where $q=\epsilon^8$. The reference is faithful and has smaller eigenvalue $q(1-\epsilon^2)(1+O(q))$, with weight $1-O(\epsilon^2q)$ at the first coordinate. Hence $\Delta=\epsilon^2+o(\epsilon^2)$. The recovered pure state has off-diagonal $\epsilon+o(\epsilon)$ and diagonal discrepancy $O(\epsilon^2)$ by the two-by-two square-root formula, so the quotient tends to four.
+

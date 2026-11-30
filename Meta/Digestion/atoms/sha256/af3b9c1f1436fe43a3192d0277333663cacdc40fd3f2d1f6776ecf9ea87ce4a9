@@ -1,0 +1,8 @@
+**Theorem 49.2 (Sharp ordinary recovery for rank-two input reference).** Under the hypotheses of Proposition 49.1 with $\dim S\le2$, including arbitrary output rank and singular $P$, the actual ordinary Petz return satisfies
+$$
+\|\tau-R\|_1^2\le L_\star(\Delta-J)\le L_\star\Delta.
+$$
+For reference rank two this is the least universal coefficient for either budget, also at each fixed $\operatorname{rank}Q\ge2$. At output reference rank one the sharp coefficient for this input class is two.
+
+Proof. For faithful $P$ take $U=\log(\sigma|_S)$, $V=\log M$ and $T=\tau$ in Theorem 48.1. Both masses are one, $\Omega=R$ and $G_H(\tau)=D(\tau\Vert\sigma)-\operatorname{Tr}\tau\log M=\Delta-J$. Proposition 49.1 gives the singular limit. The faithful sequence for the binary projective channel in Proposition 42.2 has $J=0$ and approaches $L_\star$. The projective channel is realized by the embedding $|i\rangle\mapsto|i\rangle\otimes|i\rangle$ followed by partial trace. Splitting its outcomes into any desired number of positive proportional copies preserves the likelihood, budget and actual Petz state. At output rank one the channel carries no distinction on the supported input and $R=\sigma$, so Pinsker gives two with sharpness from a small diagonal binary perturbation about the maximally mixed input.
+
