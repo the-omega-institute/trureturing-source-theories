@@ -3980,3 +3980,125 @@ Proof. For a full-rank source $A$, $\operatorname{Tr}(I-S)A=0$ forces $S=I$. At 
 This chapter records the mathematical proofs from the repo-derived research note *petz-three-state-large-window.txt* (SHA-256 1d5261f52ca48646de2699d3febdbbd0af142c57e4f65722b20793a6feaae88a). Independent analytic review 6b0ce56c2e49d3d705ab52cb, attempt 1, checked the bounds and formulas and identified the two-dimensional one-copy case and the zero-cost effect branch in the faithful comparison. Both corrections are included here. Lean formalization and frozen coverage of the four claims remain outstanding. The exact three-label deficiency above the pair floor and its next asymptotic coefficient remain open here, as does the general faithful testing limit below the overlap scale.
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Predetermined, adaptive and collective Fisher information for two Petz biases
+
+Use the two ordinary Petz recoveries $Y,\widetilde Y$ of §§28–29, obtained from the same source with the two flag-swapped references. With $0<a,b<1$, set $c=\sqrt{1-a^2}$, $s=cb$ and $Y_\theta=((1+\theta)Y+(1-\theta)\widetilde Y)/2$ for $-1\le\theta\le1$. Conjugating by $X$ on the minus flag gives the qubit $\omega_\theta=(I+sX+a\theta Z)/2$ tensored with an independent fair flag. Averaging each conjugated effect over the flag gives an equivalent qubit effect. Conversely, tensor each qubit effect with the flag identity and undo the conjugation to implement it physically, including on blocks and at each adaptive step. The retained state is $(I+sX)/2$ for every $\theta$, so its Fisher information is zero at every copy count. [Theory PR #88](https://github.com/the-omega-institute/trureturing-source-theories/pull/88)
+
+Fix $0<\theta_0<1$. The nominal magnitude $\theta_0$ is known and the sign is unknown when the protocol is chosen. Information is for the local parameter $\theta$ at $+\theta_0$ and $-\theta_0$, with every design choice held fixed as a function of the observed history. Write $I_N^{\rm prod}, I_N^{\rm ad}, I_N^{\rm coll}$ for the suprema of the smaller of the two classical Fisher informations over predetermined products, adaptive single-copy measurements and unrestricted collective measurements, respectively. The adaptive class allows arbitrary measurable classical feedback and parameter-independent randomization, measuring each fresh copy and discarding it with no quantum storage.
+
+Put $k=a^2\theta_0^2$. The pointwise single-copy symmetric logarithmic derivative (SLD) information at either sign is
+
+$$
+Q=\frac{a^2(1-s^2)}{1-s^2-k}.
+$$
+
+For Bloch vector $\boldsymbol r=(s,0,a\theta)$ the faithful qubit SLD information is $|\dot{\boldsymbol r}|^2+(\boldsymbol r\cdot\dot{\boldsymbol r})^2/(1-|\boldsymbol r|^2)$. The SLD spectral measurement attains it at a specified sign. The sum of the centered one-copy SLDs is an SLD on the tensor power and has information $NQ$, an upper bound for every $N$-copy POVM. For the limiting claims use the faithful finite-information window
+
+$$
+a\to0,\qquad N(-\log c)\to\lambda\in(0,\infty),\qquad N(1-b)\to0.
+$$
+
+Thus $Na^2\to2\lambda$, $(1-s)/a^2\to1/2$ and $Q/a^2\to q=1/(1-\theta_0^2)$.
+
+### 30.1 Predetermined product information
+
+**Theorem 30.1 (Exact common product design).** For every $N$, $I_N^{\rm prod}=NC$, where $C$ also bounds the sign-averaged information of any one-copy POVM and
+
+$$
+C=\begin{cases}
+a^2/(1-k),& k\le(1-s)/(1+s),\\
+a^2(1-s)/(2(\sqrt{k(1-s^2)}-k)),& k>(1-s)/(1+s).
+\end{cases}
+$$
+
+In the faithful window, $I_N^{\rm prod}\to2\lambda c_0$, with $c_0=1$ for $\theta_0\le1/2$ and $c_0=1/[4\theta_0(1-\theta_0)]$ for $\theta_0>1/2$.
+
+Proof. Write a qubit effect as $w(I+xX+yY_{\rm P}+zZ)$, with $Y_{\rm P}$ the Pauli matrix, the Bloch vector of length at most one, the weights summing to one and their weighted Bloch vector vanishing. The outcome contributes $wa^2z^2/(1+sx+a\theta z)$ to information. Its sign average increases with $z^2$ at fixed $x$. Splitting each weight equally between $(x,0,\pm\sqrt{1-x^2})$ preserves completeness and gives equal information at the two signs. The maximum sign average divided by $a^2$ is therefore the maximum mean of $f(x)=(1-x^2)(1+sx)/D(x)$ over mean-zero laws on $[-1,1]$, where $D(x)=(1+sx)^2-k(1-x^2)>0$. For general POVMs the same calculation uses effect densities with respect to the half-trace measure.
+
+In the first branch the tangent $f(0)+f'(0)x$ majorizes $f$. Multiplication of the difference by $D(x)(1-k)^2$ gives $-x^2B(x)$, where $B$ is affine with endpoint values $B(\pm1)=(1\pm s)^2[k(1\pm s)-(1\mp s)]\le0$. The mean is bounded by $f(0)=1/(1-k)$ and the Pauli $Z$ projections attain it.
+
+In the second branch set $r=(1+x)/(1+sx)$. The ratio $f(x)/(1-x)$, extended at $x=1$, becomes $r/[1-kr(2-(1+s)r)/(1-s)]$. Its derivative has the sign of $1-k(1+s)r^2/(1-s)$, so its maximum occurs at $r_\star=\sqrt{(1-s)/(k(1+s))}<1$. The maximizing value is $C/a^2$ and $x_\star=(r_\star-1)/(1-sr_\star)<0$. The bound $f(x)\le(C/a^2)(1-x)$ has mean $C/a^2$. It is attained by two effects with directions $(x_\star,0,\pm\sqrt{1-x_\star^2})$, each of weight $1/[2(1-x_\star)]$, and the effect with direction $(1,0,0)$ of weight $-x_\star/(1-x_\star)$. The weights sum to one and the weighted Bloch vector is zero.
+
+Repeating the attaining common POVM gives $NC$ at both signs. For any predetermined sequence, the sign average of the sum of the copy informations is at most $NC$. Conditioning on the independent seed extends the bound to randomized predetermined designs. In the window, $(1-s)/(a^2(1+s))\to1/4$. At $\theta_0=1/2$ the first branch applies at every finite point because this ratio exceeds $1/(1+c)^2>1/4$. Substitution in the respective formulas gives $C/a^2\to c_0$.
+
+### 30.2 Classical feedback and its collective gap
+
+**Theorem 30.2 (Adaptive separation).** At any finite $N$,
+
+$$
+I_N^{\rm ad}\le NQ-(Q-C)\sum_{i=0}^{N-1}
+\left(1-\sqrt{1-(1-k)^i}\right).
+$$
+
+In the faithful window set $\kappa=2\lambda\theta_0^2$ and $u=\sqrt{1-e^{-\kappa}}$. A common two-stage policy gives the strict lower separation in
+
+$$
+2\lambda c_0<\liminf I_N^{\rm ad}\le\limsup I_N^{\rm ad}
+\le2\lambda\bigl[q-(q-c_0)J(\kappa)\bigr]<2\lambda q,
+\qquad
+J(\kappa)=\int_0^1\left(1-\sqrt{1-e^{-\kappa v}}\right)\,dv
+=\frac{2(u-\log(1+u))}{\kappa}.
+$$
+
+Proof. Let $P_\pm^i$ be the history laws after $i$ copies, including the independent classical random seed. At each history $h$ the same POVM $M_h$ serves both signs. Its conditional outcome density relative to the half-trace measure is uniformly bounded below near either sign at fixed faithful $a,b$, by twice the least eigenvalue of the qubit state. The derivative of the density is bounded by the affine state formula. The joint score is the sum of the conditional scores, which have conditional mean zero, so total information is the sum of their expected conditional informations. Including the seed gives an upper bound also when the reported transcript omits it.
+
+The conditional deficits $D_\pm(h)=Q-I_{\pm\theta_0}(M_h)$ are nonnegative, and $D_+(h)+D_-(h)\ge2(Q-C)$ by Theorem 30.1. At step $i+1$ the sign-averaged deficit is therefore at least $(Q-C)\int\min(dP_+^i,dP_-^i)$. The prefix implements a POVM on the first $i$ copies, so data processing bounds its total variation by trace distance, defined as half the trace norm of the state difference. For $\omega_\pm=\omega_{\pm\theta_0}$ the squared Uhlmann fidelity is
+
+$$
+F(\omega_+,\omega_-)=\operatorname{Tr}(\omega_+\omega_-)
++2\sqrt{\det(\omega_+)\det(\omega_-)}=1-k.
+$$
+
+Fidelity multiplies on tensor products. With the upper Fuchs–van de Graaf bound this gives
+
+$$
+\begin{aligned}
+\operatorname{TV}(P_+^i,P_-^i)
+&\le \tfrac12\|\omega_+^{\otimes i}-\omega_-^{\otimes i}\|_1
+\le \sqrt{1-(1-k)^i},\\
+\int\min(dP_+^i,dP_-^i)
+&=1-\operatorname{TV}(P_+^i,P_-^i)\ge1-\sqrt{1-(1-k)^i}.
+\end{aligned}
+$$
+
+The overlap is one at $i=0$. Summation bounds the sign average and hence the smaller information. The average of the overlap lower bounds converges to $J(\kappa)$ by Riemann sums. Substituting $\sqrt{1-e^{-\kappa v}}$ gives the closed form. Here $q>c_0$ on both branches and $J(\kappa)>0$, giving a gap of at least $2\lambda(q-c_0)J(\kappa)$ to the collective limit in Theorem 30.3.
+
+For the lower bound fix $0<t<1$ and $\max\{1/2,c_0/q\}<p_{\rm cut}<1$. Use the attaining common POVM for the first $m=\lfloor tN\rfloor$ copies and compute the exact posterior of the two nominal signs under an equal design prior. When its larger value is at least $p_{\rm cut}$, use the selected sign's SLD spectral measurement for each remaining copy. Otherwise continue with the common POVM. Conjugation by $X$ and outcome relabeling exchange the two signs and preserve the policy, so its two informations coincide. Given a confident history, the posterior-weighted second-stage information per copy is at least $p_{\rm cut}Q$. On other histories it is $C$. Thus the policy improves on $NC$ by at least
+
+$$
+(N-m)\Pr_{\rm mix}(\mathrm{confident})\,(p_{\rm cut}Q-C).
+$$
+
+Write $L=\log(p_{\rm cut}/(1-p_{\rm cut}))$. Confidence is the event that the absolute log likelihood ratio is at least $L$, and by symmetry its probability under the equal mixture equals that under the plus sign. For $\theta_0\le1/2$, the $Z$-measurement log likelihood ratio at the plus sign is $(2K-m)\log((1+a\theta_0)/(1-a\theta_0))$, with $K\sim\operatorname{Bin}(m,(1+a\theta_0)/2)$. The binomial central limit theorem gives a normal limit $G$ with mean $4\lambda t\theta_0^2$ and variance $8\lambda t\theta_0^2$. The confidence probability has limit inferior at least $\Pr(G>L)>0$.
+
+For $\theta_0>1/2$, the formula for $x_\star$ gives $(1+x_\star)/a^2\to u_0=1/[2(2\theta_0-1)]$. The probabilities of the two effects at $x_\star$ at the plus sign, divided by $a^2$, tend to
+
+$$
+d_\pm=\frac{1/2+u_0\pm\theta_0\sqrt{2u_0}}{4},\qquad d_+>d_->0.
+$$
+
+Positivity follows from $(1/2+u_0)^2-2\theta_0^2u_0=(u_0-1/2)^2+2(1-\theta_0^2)u_0>0$. The probabilities swap at the minus sign and the third probability is sign-independent. At the plus sign the two rare counts converge jointly to independent Poisson variables of means $\mu_\pm=2\lambda t d_\pm$, by the multinomial law of rare events. The log likelihood ratio is the finite-sample count difference times the log ratio of the two rare probabilities. For any integer $j$ with $j\log(d_+/d_-)>L$, the count pair $(j,0)$ is eventually confident and gives a limiting lower bound $e^{-(\mu_++\mu_-)}\mu_+^j/j!>0$. In either branch the prefactor $(N-m)(p_{\rm cut}Q-C)$ tends to $2\lambda(1-t)(p_{\rm cut}q-c_0)>0$. This proves the strict improvement.
+
+### 30.3 Common collective block optimum
+
+**Theorem 30.3 (Attainment with sublinear blocks).** In the same faithful window $I_N^{\rm coll}\to2\lambda q$. For any integers $\ell_N\to\infty$ with $\ell_N/N\to0$, a common three-outcome POVM on each block of $\ell_N$ copies attains this limit at both signs.
+
+Proof. In the $X$ basis write the one-copy diagonal as $(1-w,w)$ and the off-diagonal entry as $z$, where $w=(1-s)/2$ and $z=a\theta/2$. For a block of $\ell\ge2$ let $e_j$ be the tensor vector with its sole minus at position $j$, $E$ the projection onto their span and $S$ the projection onto $\ell^{-1/2}\sum_j e_j$. Measure $(S,E-S,I-E)$. In the one-excitation subspace the diagonal entries are $(1-w)^{\ell-1}w$ and the off-diagonal entries are $(1-w)^{\ell-2}z^2$. With $U=(1-w)w$ and $V=z^2$, the first two outcomes have probabilities
+
+$$
+p_S=(1-w)^{\ell-2}[U+(\ell-1)V],\qquad
+p_\perp=(1-w)^{\ell-2}(\ell-1)(U-V).
+$$
+
+Their derivatives are opposite with absolute value $(1-w)^{\ell-2}(\ell-1)a^2|\theta|/2$. The third outcome has zero derivative. As $\ell=\ell_N$ grows, $w/a^2\to1/4$ and $(1-w)^{\ell-2}\to1$. At either sign the two probabilities divided by $\ell a^2$ tend to $\theta_0^2/4$ and $(1-\theta_0^2)/4$, and the derivative magnitudes divided by $\ell a^2$ tend to $\theta_0/2$. The first two outcomes therefore contribute $1$ and $\theta_0^2/(1-\theta_0^2)$ in units of $\ell a^2$ to the Fisher information. Independent blocks add their informations and use $\ell_N\lfloor N/\ell_N\rfloor$ copies, a fraction tending to one. The physical lift above implements these projections with no dependence on $\theta_0$ or its sign. The additive SLD bound $NQ$ gives the matching collective upper limit.
+
+### 30.4 Sources and scope
+
+The physical recoveries and the loss $-\log c$ are those of §28, with the flag-swapped recovery of Theorem 28.4. The Fisher designs and separation are repo-derived ordinary proofs from *petz-two-flag-common-fisher-design.txt* (SHA-256 00bc348a92dda2c5de2888caec68d2129eb2dc9343448aa11fc0848fbd9b8135), *petz-adaptive-single-copy-fisher-separation.txt* (273f9ec192b4010c95acf4cd8e77db7bed13595b9f1f53beb169250c01c8d720) and *petz-collective-fisher-one-excitation.txt* (183b11fe1802a17507a65efe8f68f2441553f6a88a56361d8eef37f31da1cf91). Independent analytic review 6b0d00bed126886a7e0b7ac6, attempt 1, approved the strict separations and checked the common designs and the normalized trace-distance convention.
+
+The literature inputs are the pointwise SLD measurement bound and attainment, the qubit SLD formula (Zhong et al., Eq. 11) and the trace-distance upper bound with squared fidelity. [Braunstein and Caves, *Statistical distance and the geometry of quantum states*, Phys. Rev. Lett. 72 (1994), 3439–3443](https://doi.org/10.1103/PhysRevLett.72.3439) · [Zhong, Sun, Ma, Wang and Nori, *Fisher information under decoherence in Bloch representation*, Phys. Rev. A 87 (2013), 022337](https://doi.org/10.1103/PhysRevA.87.022337) · [Fuchs and van de Graaf, *Cryptographic distinguishability measures for quantum-mechanical states*, IEEE Trans. Inf. Theory 45 (1999), 1216–1227](https://doi.org/10.1109/18.761271)
+
+The Lean draft *PetzTwoFlagCommonFisherDesign.draft.lean* concerns the finite qubit POVM envelope, and the separate *PetzAdaptiveFisherChain.lean* source concerns the finite classical score and overlap argument. Formal coverage of the three physical theorems remains outstanding. The exact adaptive optimum within the bounds of Theorem 30.2 also remains open here.
+
+## 追加锚（本行以下为增补区）
