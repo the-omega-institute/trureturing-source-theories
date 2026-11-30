@@ -1,0 +1,32 @@
+**Theorem 60.4 (Faithful qubit obstruction).** There are actual finite channels with faithful noncommuting qubit outputs, fixed $h$ and fixed positive smallest likelihood eigenvalue, for which $\delta\to0$ while both summands of $E$ have strictly positive limits. The true ordinary Petz entropy loss $\Delta=D(\tau\Vert\sigma)-D(P\Vert Q)$ is positive at each member. Hence no positive universal coefficient on $E/h^2$ bounds $\delta$ below without output commutation. Also $\Gamma/\delta$ is unbounded on this family.
+
+**Proof.** Fix $0<c,t<1$, take $0<q<1/2$, and put $v=\sqrt{q(1-q)}$. Let $X$ be the Pauli flip and $Z=\operatorname{diag}(1,-1)$. Use
+
+$$
+\sigma=\operatorname{diag}(1-q,q),\qquad
+\tau=\sigma+t v X,\qquad
+\Phi(Y)=\tfrac{1+c}{2}Y+\tfrac{1-c}{2} ZYZ .
+$$
+
+The map is self-adjoint and CPTP, and $Q=\sigma$, $P=\sigma+ct v X$. The determinants of $\sigma,\tau,P$ are $v^2$, $(1-t^2)v^2$ and $(1-c^2t^2)v^2$, respectively. The distinct diagonal entries of $Q$ and nonzero off-diagonal entry of $P$ imply $[P,Q]\ne0$. Direct substitution gives $K=I+ct X$, $M=I+c^2t X$, $h=1+ct$ and $m=1+2c^2t^2 v$. Theorem 59.2 and nonnegativity of both Umegaki entropies in $\delta$ give $0<\delta\le\log m\to0$.
+
+The Stinespring term is $(c^2-c^4)t^2$ because $\Phi^*(K^2)-M^2=(c^2-c^4)t^2 I$. The Pauli direction of $2\tau-I=2tv X+(1-2q)Z$ has length $d=\sqrt{(1-2q)^2+4t^2 v^2}$. Removing the component of $X$ parallel to that unit direction gives $|M_{+-}|^2=c^4t^2[1-(2tv/d)^2]$ in the $\tau$ eigenbasis. Since its eigenvalues sum to one, the two off-diagonal weights sum to $d^2$. Thus the spectral term is $c^4t^2(1-2q)^2$, and $E=c^2t^2-4c^4t^2v^2$. The output likelihood measurement has probabilities $1/2\pm ct v$ and scores $(1\pm ct)/m-1$. The corresponding input preparations have optimum risk $E/m^2\to c^2t^2$ and sum risk $NE/m^2$ by Theorem 60.1.
+
+Write $\mu_r=(1-\sqrt{1-4(1-r^2)q(1-q)})/2$ for the smaller eigenvalue of $\sigma+r v X$ and $H_{\rm bin}$ for binary entropy. Since the diagonal entries of both states agree with those of $\sigma$, the ordinary loss is
+
+$$
+\Delta=H_{\rm bin}(\mu_{ct})-H_{\rm bin}(\mu_t)
+=t^2(1-c^2)q\log(1/q)+O(q)>0.
+$$
+
+Here $\mu_{ct}>\mu_t$ in $(0,1/2)$ gives strict positivity and $\mu_r=(1-r^2)q+O(q^2)$ gives the expansion. The ordinary return is $R=\sqrt\sigma M\sqrt\sigma=\sigma+c^2t v X$ and $\|\tau-R\|_1^2=4t^2(1-c^2)^2v^2$ using the unhalved trace norm. Its ratio to $\Delta$ is asymptotic to $4(1-c^2)/\log(1/q)$. In fact the ratio is strictly below $2(1-c^2)$ because the negative derivative of $S(\sigma+r v X)$ with respect to $r$ is $4rv^2\operatorname{atanh}(d_r)/d_r>4rv^2$ for $r>0$, with $d_r=1-2\mu_r$. Integration from $ct$ to $t$ gives $\Delta>2t^2(1-c^2)v^2$.
+
+Finally $D(P\Vert Q)=S(Q)-S(P)\to0$, whereas
+
+$$
+\operatorname{Tr}P\log K
+=\tfrac12\log(1-c^2t^2)+ct v\log\frac{1+ct}{1-ct}.
+$$
+
+Therefore $\Gamma\to-\tfrac12\log(1-c^2t^2)>0$ on this family.
+

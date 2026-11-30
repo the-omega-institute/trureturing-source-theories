@@ -1,0 +1,31 @@
+**Theorem 60.1 (Likelihood estimation and exact collective risk).** Let $\Phi$ be any finite-dimensional CPTP channel and $\tau,\sigma$ be states with $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$. Restrict the input to $S$ and the output to $\operatorname{supp}Q$, where $P=\Phi(\tau)$ and $Q=\Phi(\sigma)$. Let $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$, $m=\operatorname{Tr}PK=\operatorname{Tr}\tau M$, $\chi=\sqrt\tau M\sqrt\tau/m$, and $h=\|K\|_\infty$. Take a Stinespring isometry $V$ of the restricted channel and put $L=K\otimes I$. In an orthonormal eigenbasis of $\tau$ on all of $S$, with eigenvalues $\lambda_i$, set
+
+$$
+E=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2+
+\sum_{\lambda_i+\lambda_j>0}\frac{(\lambda_i-\lambda_j)^2}{2(\lambda_i+\lambda_j)}|M_{ij}|^2.
+$$
+
+For each spectral projection $F_i$ of $K$ with eigenvalue $k_i$, set $p_i=\operatorname{Tr}PF_i$. Keep the labels with $p_i>0$ and put $A_i=\sqrt\tau\,\Phi^*(F_i)\sqrt\tau/p_i$ and $x_i=k_i/m-1$. On $N\ge1$ independent uses of this ensemble, the minimum mean squared error for estimating the sum of the $N$ scores with any joint POVM is $NE/m^2$. Measuring the same one-copy observable on each preparation and summing its numerical outcomes attains the joint minimum.
+
+**Proof.** Every Kraus image of $S$ is contained in $\operatorname{supp}Q$ because $\sigma$ is faithful on $S$ and each positive Kraus summand of $Q$ has support in $\operatorname{supp}Q$. Thus the restriction is CPTP. The numerator defining $A_i$ has trace $p_i$, and it vanishes when $p_i=0$ by positivity. Consequently $\sum_i p_i A_i=\tau$, $\sum_i p_i(k_i/m) A_i=\chi$ and $\sum_i p_i x_i=0$. The state $\chi$ is faithful on $\operatorname{supp}\tau$ by Theorem 59.1. Zero likelihood labels with positive prior still define valid preparations for this risk.
+
+For a general ensemble $\{u_i,A_i\}$ with real scores $y_i$, define $\rho=\sum_i u_i A_i$, $B=\sum_i u_i y_i A_i$ and $C=\sum_i u_i y_i^2$. Restrict to $\operatorname{supp}\rho$. A POVM $G$ with prediction $a$ has operator moments $H=\int a\,dG$ and $H_2=\int a^2\,dG$. Clipping predictions to the score interval can only decrease the error, so bounded moments suffice even for general outcome spaces. The positive block matrix obtained by integrating $\binom{1}{a}(1,a)\otimes dG$ gives $H_2\ge H^2$ by Schur complement. The risk is $C-2\operatorname{Tr}BH+\operatorname{Tr}\rho H_2$. Its minimum is attained by measuring the self-adjoint solution $H_\rho$ of $(\rho H_\rho+H_\rho\rho)/2=B$. Indeed,
+
+$$
+C-2\operatorname{Tr}BH+\operatorname{Tr}\rho H^2
+=C-\operatorname{Tr}BH_\rho+\operatorname{Tr}\rho(H-H_\rho)^2,
+$$
+
+and the spectral measurement of $H_\rho$ has $H_2=H_\rho^2$. The symmetric logarithmic derivative (SLD) quadratic form $\mathcal I_{\rm SLD,\rho}(B)=\operatorname{Tr}BH_\rho$ has entry weights $2/(a+b)$ for eigenvalues $a,b>0$ of $\rho$.
+
+At the given prior write $B=\chi-\tau=\sqrt\tau(M/m-I)\sqrt\tau$ and $C=\operatorname{Tr}PK^2/m^2-1$. For $U=M/m-I$, the difference between $\operatorname{Tr}\tau U^2$ and the SLD form has weight
+
+$$
+\frac{\lambda_i+\lambda_j}{2}-\frac{2\lambda_i\lambda_j}{\lambda_i+\lambda_j}
+=\frac{(\lambda_i-\lambda_j)^2}{2(\lambda_i+\lambda_j)}
+$$
+
+on $|U_{ij}|^2$ for each pair with positive denominator. Here $\operatorname{Tr}\tau U^2=\operatorname{Tr}\tau M^2/m^2-1$. When one eigenvalue is zero, only the SLD term vanishes. For $\lambda_i>0$ and $\lambda_j=0$ the two ordered entries contribute $\lambda_i|M_{ij}|^2$ to $E$. The other trace difference is $\operatorname{Tr}PK^2-\operatorname{Tr}\tau M^2=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2$ by $V^\dagger LV=M$ and $V^\dagger V=I$. This proves the one-copy minimum $E/m^2$.
+
+For the product ensemble and the sum of scores, the second moment is $NC$ by centering. Its first moment is $B_N=\sum_{j=1}^N\tau^{\otimes(j-1)}\otimes B\otimes\tau^{\otimes(N-j)}$. Substitution in the Sylvester equation on $(\operatorname{supp}\tau)^{\otimes N}$ gives $H_N=\sum_{j=1}^N I^{\otimes(j-1)}\otimes H_\tau\otimes I^{\otimes(N-j)}$. Since $\operatorname{Tr}B=\operatorname{Tr}\tau H_\tau=0$, all cross terms in $\operatorname{Tr}B_N H_N$ vanish. The joint minimum is $N(C-\operatorname{Tr}BH_\tau)$. The local spectral measurements with summed predictions measure $H_N$ with its required second moment.
+

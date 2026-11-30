@@ -1,0 +1,24 @@
+**Theorem 60.3 (Output Gibbs correction).** For arbitrary outputs as in Theorem 60.1, define the nonnegative correction
+
+$$
+\Gamma=D(P\Vert Q)-\operatorname{Tr}P\log K
+$$
+
+with $\Gamma=+\infty$ when $\operatorname{Tr}P\Pi_{\ker K}>0$. When $\Gamma$ is finite, the spectral preparation satisfies
+
+$$
+\delta+\Gamma=D(p\Vert w)-D(\tau\Vert\chi)
+\ge\frac{E}{3h_p^2},\qquad
+w_i=p_i k_i/m,\qquad h_p=\max_{p_i>0} k_i\le h.
+$$
+
+If $P$ is faithful on $\operatorname{supp}Q$, set $Z_0=\operatorname{Tr}\exp(\log Q+\log K)$ and $G=\exp(\log Q+\log K)/Z_0$. Then $\Gamma=D(P\Vert G)-\log Z_0$, and $\Gamma$ is strictly positive for noncommuting $P,Q$. For commuting outputs $\Gamma=0$.
+
+**Proof.** Measure $P$ and $Q$ with the spectral projections $F_i$ of $K$. With the full lists of outcomes, put $q_i=\operatorname{Tr}QF_i$ and $r_i=k_i q_i$. The normalization $\sum_i r_i=\operatorname{Tr}QK=1$ follows from the actual likelihood. For finite $\Gamma$, data processing gives
+
+$$
+\Gamma\ge D(p\Vert q)-\sum_{p_i>0}p_i\log k_i=D(p\Vert r)\ge0.
+$$
+
+When $P$ assigns positive weight to zero likelihood, $D(p\Vert w)=+\infty$ and $\delta$ stays finite by the support identities of Theorem 59.1. In the finite case, the classical log identity gives the equality, and the curvature and tilt argument of Theorem 60.2 works with the largest retained likelihood $h_p$. For faithful $P$ the Gibbs identity follows by expanding $\log G$. Golden–Thompson gives $Z_0\le\operatorname{Tr}QK=1$, strictly if $\log Q,\log K$ fail to commute. This is equivalent to $[P,Q]\ne0$ since $P=\sqrt Q K\sqrt Q$. For commuting outputs the scalar likelihood identity gives $\Gamma=0$ including the case of singular $P$.
+

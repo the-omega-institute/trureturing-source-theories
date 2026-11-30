@@ -1021,3 +1021,157 @@ GPT Pro task `2ad26d58-e691-413c-a2e6-818f1f89a7c8` located the weighted trace c
 The unrestricted output-rank coefficients $C(2)$ and $C(3)$ remain open. Formal coverage and bibliographic priority remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 60. Sharp complementary entropy stability and likelihood estimation
+
+Theorem 59.2 identifies when the order-one complementary remainder vanishes. The same actual likelihood gives a decision problem. An observer receives the conditional input preparation associated with a spectral outcome of the output likelihood and estimates its centered numerical score. The minimum squared error measures both the Stinespring defect and the spectral defect of the input likelihood.
+
+**Theorem 60.1 (Likelihood estimation and exact collective risk).** Let $\Phi$ be any finite-dimensional CPTP channel and $\tau,\sigma$ be states with $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$. Restrict the input to $S$ and the output to $\operatorname{supp}Q$, where $P=\Phi(\tau)$ and $Q=\Phi(\sigma)$. Let $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$, $m=\operatorname{Tr}PK=\operatorname{Tr}\tau M$, $\chi=\sqrt\tau M\sqrt\tau/m$, and $h=\|K\|_\infty$. Take a Stinespring isometry $V$ of the restricted channel and put $L=K\otimes I$. In an orthonormal eigenbasis of $\tau$ on all of $S$, with eigenvalues $\lambda_i$, set
+
+$$
+E=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2+
+\sum_{\lambda_i+\lambda_j>0}\frac{(\lambda_i-\lambda_j)^2}{2(\lambda_i+\lambda_j)}|M_{ij}|^2.
+$$
+
+For each spectral projection $F_i$ of $K$ with eigenvalue $k_i$, set $p_i=\operatorname{Tr}PF_i$. Keep the labels with $p_i>0$ and put $A_i=\sqrt\tau\,\Phi^*(F_i)\sqrt\tau/p_i$ and $x_i=k_i/m-1$. On $N\ge1$ independent uses of this ensemble, the minimum mean squared error for estimating the sum of the $N$ scores with any joint POVM is $NE/m^2$. Measuring the same one-copy observable on each preparation and summing its numerical outcomes attains the joint minimum.
+
+**Proof.** Every Kraus image of $S$ is contained in $\operatorname{supp}Q$ because $\sigma$ is faithful on $S$ and each positive Kraus summand of $Q$ has support in $\operatorname{supp}Q$. Thus the restriction is CPTP. The numerator defining $A_i$ has trace $p_i$, and it vanishes when $p_i=0$ by positivity. Consequently $\sum_i p_i A_i=\tau$, $\sum_i p_i(k_i/m) A_i=\chi$ and $\sum_i p_i x_i=0$. The state $\chi$ is faithful on $\operatorname{supp}\tau$ by Theorem 59.1. Zero likelihood labels with positive prior still define valid preparations for this risk.
+
+For a general ensemble $\{u_i,A_i\}$ with real scores $y_i$, define $\rho=\sum_i u_i A_i$, $B=\sum_i u_i y_i A_i$ and $C=\sum_i u_i y_i^2$. Restrict to $\operatorname{supp}\rho$. A POVM $G$ with prediction $a$ has operator moments $H=\int a\,dG$ and $H_2=\int a^2\,dG$. Clipping predictions to the score interval can only decrease the error, so bounded moments suffice even for general outcome spaces. The positive block matrix obtained by integrating $\binom{1}{a}(1,a)\otimes dG$ gives $H_2\ge H^2$ by Schur complement. The risk is $C-2\operatorname{Tr}BH+\operatorname{Tr}\rho H_2$. Its minimum is attained by measuring the self-adjoint solution $H_\rho$ of $(\rho H_\rho+H_\rho\rho)/2=B$. Indeed,
+
+$$
+C-2\operatorname{Tr}BH+\operatorname{Tr}\rho H^2
+=C-\operatorname{Tr}BH_\rho+\operatorname{Tr}\rho(H-H_\rho)^2,
+$$
+
+and the spectral measurement of $H_\rho$ has $H_2=H_\rho^2$. The symmetric logarithmic derivative (SLD) quadratic form $\mathcal I_{\rm SLD,\rho}(B)=\operatorname{Tr}BH_\rho$ has entry weights $2/(a+b)$ for eigenvalues $a,b>0$ of $\rho$.
+
+At the given prior write $B=\chi-\tau=\sqrt\tau(M/m-I)\sqrt\tau$ and $C=\operatorname{Tr}PK^2/m^2-1$. For $U=M/m-I$, the difference between $\operatorname{Tr}\tau U^2$ and the SLD form has weight
+
+$$
+\frac{\lambda_i+\lambda_j}{2}-\frac{2\lambda_i\lambda_j}{\lambda_i+\lambda_j}
+=\frac{(\lambda_i-\lambda_j)^2}{2(\lambda_i+\lambda_j)}
+$$
+
+on $|U_{ij}|^2$ for each pair with positive denominator. Here $\operatorname{Tr}\tau U^2=\operatorname{Tr}\tau M^2/m^2-1$. When one eigenvalue is zero, only the SLD term vanishes. For $\lambda_i>0$ and $\lambda_j=0$ the two ordered entries contribute $\lambda_i|M_{ij}|^2$ to $E$. The other trace difference is $\operatorname{Tr}PK^2-\operatorname{Tr}\tau M^2=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2$ by $V^\dagger LV=M$ and $V^\dagger V=I$. This proves the one-copy minimum $E/m^2$.
+
+For the product ensemble and the sum of scores, the second moment is $NC$ by centering. Its first moment is $B_N=\sum_{j=1}^N\tau^{\otimes(j-1)}\otimes B\otimes\tau^{\otimes(N-j)}$. Substitution in the Sylvester equation on $(\operatorname{supp}\tau)^{\otimes N}$ gives $H_N=\sum_{j=1}^N I^{\otimes(j-1)}\otimes H_\tau\otimes I^{\otimes(N-j)}$. Since $\operatorname{Tr}B=\operatorname{Tr}\tau H_\tau=0$, all cross terms in $\operatorname{Tr}B_N H_N$ vanish. The joint minimum is $N(C-\operatorname{Tr}BH_\tau)$. The local spectral measurements with summed predictions measure $H_N$ with its required second moment.
+
+**Theorem 60.2 (Sharp complementary entropy stability for commuting outputs).** With the hypotheses and definitions of Theorem 60.1, assume $[P,Q]=0$. For the Umegaki complementary remainder $\delta=\log m-D(P\Vert Q)-D(\tau\Vert\chi)$,
+
+$$
+\delta\ \ge\ \frac{E}{3h^2}\ \ge\
+\frac{\|(LV-VM)\sqrt\tau\|_{\rm HS}^2+\tfrac12\|[\sqrt\tau,M]\|_{\rm HS}^2}{3h^2}.
+$$
+
+This holds for singular $\tau$ and singular $P$ on their reference supports. The coefficient $1/3$ on $E/h^2$ is optimal for actual channels.
+
+**Proof.** Under commutation, $k_i$ is the scalar likelihood ratio on the corresponding output eigenspace. In particular $p_i>0$ implies $k_i>0$ and the largest likelihood $h$ has positive prior weight. Set $w_i=p_i k_i/m$ on the retained labels. Then $D(p\Vert w)=\log m-D(P\Vert Q)$, and $\delta=D(p\Vert w)-D(\tau\Vert\chi)$ is the loss of relative entropy under the common preparation $i\mapsto A_i$.
+
+Put $B=\chi-\tau$ and, for $0\le s\le1$, set $p_i(s)=p_i(1+s x_i)$, $\tau_s=\tau+sB=\sum_i p_i(s)A_i$ and $y_i(s)=x_i/(1+s x_i)$. All probabilities and states are faithful on their fixed supports. For $g(s)=\sum_i p_i(s)\log p_i(s)-\operatorname{Tr}\tau_s\log\tau_s$, the endpoint Bregman identity gives $D(p\Vert w)-D(\tau\Vert\chi)=g(0)-g(1)+g'(1)=\int_0^1 s g''(s)\,ds$. Differentiating the logarithm by the resolvent integral gives $g''(s)=C_s-\mathcal I_{\rm BKM,\tau_s}(B)$, where $C_s=\sum_i p_i(s)y_i(s)^2$ and $\mathcal I_{\rm BKM}$ is the Bogoliubov–Kubo–Mori quadratic form.
+
+For positive eigenvalues $a,b$ of $\tau_s$, the BKM, SLD and symmetrized right logarithmic derivative (RLD) entry weights are $(\log a-\log b)/(a-b)$, $2/(a+b)$ and $(a+b)/(2ab)$, with continuous diagonal values. Multiplying by $(a+b)/2$ and putting $u=(a-b)/(a+b)$ gives $\operatorname{atanh}(u)/u$, $1$ and $(1-u^2)^{-1}$. The scalar identity $\operatorname{atanh}(u)/u=\int_0^1(1-u^2v^2)^{-1}\,dv$ holds also at zero by continuity. Convexity of $z\mapsto(1-u^2z)^{-1}$ on $[0,1]$ bounds it by the secant between its endpoints. Evaluating that secant at $z=v^2$ and integrating gives
+
+$$
+\mathcal I_{\rm BKM,\tau_s}(B)
+\le\tfrac23\mathcal I_{\rm SLD,\tau_s}(B)+\tfrac13\mathcal I_{\rm RLD,\tau_s}(B).
+$$
+
+Also $\sum_i p_i(s)\binom{1}{y_i(s)}(1,y_i(s))\otimes A_i\ge0$. Its upper-left block is $\tau_s$ and its off-diagonal block is $B$. The Schur complement and trace give $C_s\ge\operatorname{Tr}B\tau_s^{-1}B=\mathcal I_{\rm RLD,\tau_s}(B)$. Therefore $g''(s)\ge(2/3)R(s)$, where $R(s)=C_s-\mathcal I_{\rm SLD,\tau_s}(B)$ is the minimum squared error for the prior and scores at $s$ by Theorem 60.1's estimation argument.
+
+Clip any prediction to the range of the scores at $s$. Inverting the increasing tilt map writes the prediction as $y/(1+s y)$ with $x_{\min}\le y\le x_{\max}$. Its reweighted squared error satisfies
+
+$$
+(1+s x_i)\left(\frac{y}{1+s y}-\frac{x_i}{1+s x_i}\right)^2
+=\frac{(y-x_i)^2}{(1+s y)^2(1+s x_i)}
+\ge\frac{(y-x_i)^2}{(1+s x_{\max})^3}.
+$$
+
+The same measurement and predictions $y$ are admissible at zero tilt, so $R(s)\ge R(0)/(1+s x_{\max})^3$. Now $\int_0^1 s/(1+s x_{\max})^3\,ds=1/[2(1+x_{\max})^2]$ and $1+x_{\max}=h/m$. Using $m^2R(0)=E$ proves the bound. The commutator estimate follows entrywise from $(\lambda_i-\lambda_j)^2/(\lambda_i+\lambda_j)\ge(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2$. On independent copies $K$ and $\chi$ tensorize, and $\log m$ and the two entropies add. In particular the one-copy bound controls the per-copy minimum risk in the collective decision of Theorem 60.1.
+
+For sharpness use the computational projective measurement on a qubit with
+
+$$
+\tau=\tfrac12\begin{pmatrix}1&b\\ b&1\end{pmatrix},\qquad
+\sigma=\tfrac12\operatorname{diag}(1-\varepsilon,1+\varepsilon),\qquad 0<b,\varepsilon<1.
+$$
+
+Here $p=(1/2,1/2)$, $K=\operatorname{diag}((1-\varepsilon)^{-1},(1+\varepsilon)^{-1})$, $m=(1-\varepsilon^2)^{-1}$, $h=(1-\varepsilon)^{-1}$ and the scores are $\pm\varepsilon$. The adjoint preserves products of diagonal output matrices, so the Stinespring defect is zero. In the eigenbasis of $\tau$, $B$ has zero diagonal and off-diagonal entries $\varepsilon\sqrt{1-b^2}/2$ up to a basis sign. The SLD formula gives $R(0)=\varepsilon^2 b^2$ and $E/h^2=\varepsilon^2 b^2/(1+\varepsilon)^2$. At fixed $b$, the spectral floor of $\tau_s$ is positive uniformly in $s$ for sufficiently small $\varepsilon$. Thus $g''(s)/\varepsilon^2$ converges uniformly to $1-(1-b^2)\operatorname{atanh}(b)/b$ by the classical and BKM coefficients above. Integrating gives the limit of $\delta/\varepsilon^2$ as one half of that expression. Dividing by $b^2$ and taking $b\downarrow0$ gives $1/3$ by $\operatorname{atanh}(b)/b=1+b^2/3+O(b^4)$.
+
+**Theorem 60.3 (Output Gibbs correction).** For arbitrary outputs as in Theorem 60.1, define the nonnegative correction
+
+$$
+\Gamma=D(P\Vert Q)-\operatorname{Tr}P\log K
+$$
+
+with $\Gamma=+\infty$ when $\operatorname{Tr}P\Pi_{\ker K}>0$. When $\Gamma$ is finite, the spectral preparation satisfies
+
+$$
+\delta+\Gamma=D(p\Vert w)-D(\tau\Vert\chi)
+\ge\frac{E}{3h_p^2},\qquad
+w_i=p_i k_i/m,\qquad h_p=\max_{p_i>0} k_i\le h.
+$$
+
+If $P$ is faithful on $\operatorname{supp}Q$, set $Z_0=\operatorname{Tr}\exp(\log Q+\log K)$ and $G=\exp(\log Q+\log K)/Z_0$. Then $\Gamma=D(P\Vert G)-\log Z_0$, and $\Gamma$ is strictly positive for noncommuting $P,Q$. For commuting outputs $\Gamma=0$.
+
+**Proof.** Measure $P$ and $Q$ with the spectral projections $F_i$ of $K$. With the full lists of outcomes, put $q_i=\operatorname{Tr}QF_i$ and $r_i=k_i q_i$. The normalization $\sum_i r_i=\operatorname{Tr}QK=1$ follows from the actual likelihood. For finite $\Gamma$, data processing gives
+
+$$
+\Gamma\ge D(p\Vert q)-\sum_{p_i>0}p_i\log k_i=D(p\Vert r)\ge0.
+$$
+
+When $P$ assigns positive weight to zero likelihood, $D(p\Vert w)=+\infty$ and $\delta$ stays finite by the support identities of Theorem 59.1. In the finite case, the classical log identity gives the equality, and the curvature and tilt argument of Theorem 60.2 works with the largest retained likelihood $h_p$. For faithful $P$ the Gibbs identity follows by expanding $\log G$. Golden–Thompson gives $Z_0\le\operatorname{Tr}QK=1$, strictly if $\log Q,\log K$ fail to commute. This is equivalent to $[P,Q]\ne0$ since $P=\sqrt Q K\sqrt Q$. For commuting outputs the scalar likelihood identity gives $\Gamma=0$ including the case of singular $P$.
+
+**Theorem 60.4 (Faithful qubit obstruction).** There are actual finite channels with faithful noncommuting qubit outputs, fixed $h$ and fixed positive smallest likelihood eigenvalue, for which $\delta\to0$ while both summands of $E$ have strictly positive limits. The true ordinary Petz entropy loss $\Delta=D(\tau\Vert\sigma)-D(P\Vert Q)$ is positive at each member. Hence no positive universal coefficient on $E/h^2$ bounds $\delta$ below without output commutation. Also $\Gamma/\delta$ is unbounded on this family.
+
+**Proof.** Fix $0<c,t<1$, take $0<q<1/2$, and put $v=\sqrt{q(1-q)}$. Let $X$ be the Pauli flip and $Z=\operatorname{diag}(1,-1)$. Use
+
+$$
+\sigma=\operatorname{diag}(1-q,q),\qquad
+\tau=\sigma+t v X,\qquad
+\Phi(Y)=\tfrac{1+c}{2}Y+\tfrac{1-c}{2} ZYZ .
+$$
+
+The map is self-adjoint and CPTP, and $Q=\sigma$, $P=\sigma+ct v X$. The determinants of $\sigma,\tau,P$ are $v^2$, $(1-t^2)v^2$ and $(1-c^2t^2)v^2$, respectively. The distinct diagonal entries of $Q$ and nonzero off-diagonal entry of $P$ imply $[P,Q]\ne0$. Direct substitution gives $K=I+ct X$, $M=I+c^2t X$, $h=1+ct$ and $m=1+2c^2t^2 v$. Theorem 59.2 and nonnegativity of both Umegaki entropies in $\delta$ give $0<\delta\le\log m\to0$.
+
+The Stinespring term is $(c^2-c^4)t^2$ because $\Phi^*(K^2)-M^2=(c^2-c^4)t^2 I$. The Pauli direction of $2\tau-I=2tv X+(1-2q)Z$ has length $d=\sqrt{(1-2q)^2+4t^2 v^2}$. Removing the component of $X$ parallel to that unit direction gives $|M_{+-}|^2=c^4t^2[1-(2tv/d)^2]$ in the $\tau$ eigenbasis. Since its eigenvalues sum to one, the two off-diagonal weights sum to $d^2$. Thus the spectral term is $c^4t^2(1-2q)^2$, and $E=c^2t^2-4c^4t^2v^2$. The output likelihood measurement has probabilities $1/2\pm ct v$ and scores $(1\pm ct)/m-1$. The corresponding input preparations have optimum risk $E/m^2\to c^2t^2$ and sum risk $NE/m^2$ by Theorem 60.1.
+
+Write $\mu_r=(1-\sqrt{1-4(1-r^2)q(1-q)})/2$ for the smaller eigenvalue of $\sigma+r v X$ and $H_{\rm bin}$ for binary entropy. Since the diagonal entries of both states agree with those of $\sigma$, the ordinary loss is
+
+$$
+\Delta=H_{\rm bin}(\mu_{ct})-H_{\rm bin}(\mu_t)
+=t^2(1-c^2)q\log(1/q)+O(q)>0.
+$$
+
+Here $\mu_{ct}>\mu_t$ in $(0,1/2)$ gives strict positivity and $\mu_r=(1-r^2)q+O(q^2)$ gives the expansion. The ordinary return is $R=\sqrt\sigma M\sqrt\sigma=\sigma+c^2t v X$ and $\|\tau-R\|_1^2=4t^2(1-c^2)^2v^2$ using the unhalved trace norm. Its ratio to $\Delta$ is asymptotic to $4(1-c^2)/\log(1/q)$. In fact the ratio is strictly below $2(1-c^2)$ because the negative derivative of $S(\sigma+r v X)$ with respect to $r$ is $4rv^2\operatorname{atanh}(d_r)/d_r>4rv^2$ for $r>0$, with $d_r=1-2\mu_r$. Integration from $ct$ to $t$ gives $\Delta>2t^2(1-c^2)v^2$.
+
+Finally $D(P\Vert Q)=S(Q)-S(P)\to0$, whereas
+
+$$
+\operatorname{Tr}P\log K
+=\tfrac12\log(1-c^2t^2)+ct v\log\frac{1+ct}{1-ct}.
+$$
+
+Therefore $\Gamma\to-\tfrac12\log(1-c^2t^2)>0$ on this family.
+
+**Corollary 60.5 (Obstruction at prescribed positive loss).** For every $\Delta_0>0$, the obstruction in Theorem 60.4 occurs with ordinary entropy loss identically $\Delta_0$, faithful inputs and qubit outputs of retained reference rank two. Along this family the actual squared trace-norm return score divided by $\Delta_0$ tends to $(1-e^{-2\Delta_0})/\Delta_0<2$.
+
+**Proof.** For sufficiently small $q$, the loss $\Delta_q$ of the dephasing family is less than $\Delta_0$. Tensor the input with a classical qubit and use the product channel $\Phi\otimes\operatorname{Tr}$. On the ancillary input take source $\tau_0=I/2$ and reference $\sigma_0(q)=\operatorname{diag}(z_q,1-z_q)$ with
+
+$$
+z_q=\frac{1+\sqrt{1-\exp[-2(\Delta_0-\Delta_q)]}}2.
+$$
+
+Both are faithful and $D(\tau_0\Vert\sigma_0(q))=-\tfrac12\log[4z_q(1-z_q)]=\Delta_0-\Delta_q$. By additivity the full ordinary loss is $\Delta_0$. The retained output states are $P,Q$ from Theorem 60.4. The adjoint likelihood becomes $M\otimes I$, and $\chi$ becomes $\chi\otimes\tau_0$. Hence $h$, $m$ and $\delta$ retain their original values. The preparations are $A_i\otimes\tau_0$. Every POVM on them has the same outcome law as a POVM on $A_i$ obtained by conjugating the effects by $I\otimes\sqrt{\tau_0}$ and tracing out the ancilla. Conversely, a POVM on $A_i$ extends by the ancillary identity. The risk and thus $E$ are unchanged by Theorem 60.1.
+
+The ordinary return is $R_q\otimes\sigma_0(q)$ by the reference-anchored Petz formula. Both $\tau_q$ and $R_q$ converge to $|0\rangle\langle0|$. The limiting trace norm is therefore $\|\tau_0-\sigma_0(0)\|_1=\sqrt{1-e^{-2\Delta_0}}$, where $\sigma_0(0)$ denotes the limit of the ancillary references. Squaring and dividing by $\Delta_0$ gives the claimed limit by continuity.
+
+## Sources and scope for §60
+
+The independent Codex CLI audit `petz-complementary-entropy-sld-risk-01a1da1d-20261130`, attempt 1, approved *petz-complementary-entropy-sld-risk-proof.txt*, SHA-256 `4358498409833992b8e7c0defeb8e3033674329d6bd5bc0cec95124f1b853f3f`. It also supplied the integral secant argument and the spectral-measurement proof of the correction sign. The decision step uses the Bayesian squared-error estimator of Personick. The metric coefficients belong to the BKM and quantum Fisher metric framework. The targeted predecessor search located these ingredients and the unquantified bound in §59. Bibliographic priority remains open. [Personick](https://doi.org/10.1109/TIT.1971.1054643) · [Lesniewski–Ruskai](https://arxiv.org/abs/math-ph/9808016) · [Petz–Sudár](https://arxiv.org/abs/quant-ph/0102132)
+
+Independent audit `petz-complementary-qubit-obstruction-01a1da1d-20261130`, attempt 1, approved *petz-complementary-entropy-noncommuting-qubit-obstruction.txt*, SHA-256 `ac7f6b5e715e6d559b777bfb917068fcfd8ac817940004d16c9c8937af09bd42`. The Gibbs representation and prescribed-loss construction use *petz-complementary-entropy-output-gibbs-correction.txt*, SHA-256 `92a59b0a603ea990d1461db4e94239756e82b1da5046f92f57717ff1a5f22709`.
+
+The qubit obstruction concerns the auxiliary complementary remainder. The score of the true ordinary return stays below the strict-excess regime throughout the dephasing family and along the small-$q$ tail of the fixed-loss extension. The unrestricted coefficients $C(2)$ and $C(3)$ and strict-excess environment compression remain open.
+
+## 追加锚（本行以下为增补区）
