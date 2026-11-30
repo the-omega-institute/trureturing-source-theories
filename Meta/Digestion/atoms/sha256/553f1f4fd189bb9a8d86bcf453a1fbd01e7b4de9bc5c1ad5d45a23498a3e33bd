@@ -1,0 +1,1 @@
+**Theorem 24.3 (Affine reciprocal with polynomial numerator).** Suppose $S$ is nonempty, $Q$ is a real polynomial of degree at most $d=|S|-1$, and $b+\varepsilon u_j\ne0$ for every $j\in S$. Then $\sum_{j\in S}w_j Q(-\varepsilon u_j)/(b+\varepsilon u_j)$ equals $(-\varepsilon)^d Q(b)/\prod_{j\in S}(b+\varepsilon u_j)$.

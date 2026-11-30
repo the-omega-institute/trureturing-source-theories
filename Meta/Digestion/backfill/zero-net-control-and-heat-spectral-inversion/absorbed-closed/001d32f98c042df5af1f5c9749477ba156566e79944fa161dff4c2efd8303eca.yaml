@@ -1,0 +1,15 @@
+fingerprints:
+  raw_sha256: sha256:001d32f98c042df5af1f5c9749477ba156566e79944fa161dff4c2efd8303eca
+  normalized_sha256: sha256:001d32f98c042df5af1f5c9749477ba156566e79944fa161dff4c2efd8303eca
+cas_ref: sha256:001d32f98c042df5af1f5c9749477ba156566e79944fa161dff4c2efd8303eca
+coverage_gids:
+  - gid: D5/S3/Analytic/Interpolation/PortSpacingReciprocal.sum_nodalWeight_div_affine
+    target_statement_id: null
+    frozen_branch:
+      name: dev
+      commit: 111d315a9776d0be0e7a7251d250202b6b961e35
+      module_statement_id: sha256:271a3baee9125e022ee810d132630d69c92d379e57c777ba45f7d9617329b8ab
+      state_sha256: sha256:06bc2622454a81007ddf9b453afe37f797a7a19690044c8e479a25e73858d5bd
+      declaration_name_key: ns(ns(n0,21:PortSpacingReciprocal),26:sum_nodalWeight_div_affine)
+receipts:
+  unresolved_subitems: []

@@ -1,0 +1,2 @@
+**Theorem 24.1 (Affine reciprocal partial fraction).** Suppose $S$ is nonempty and $b+\varepsilon u_j\ne0$ for every $j\in S$. With $d=|S|-1$, the sum $\sum_{j\in S}w_j/(b+\varepsilon u_j)$ equals $(-\varepsilon)^d/\prod_{j\in S}(b+\varepsilon u_j)$. The identity includes $\varepsilon=0$.
+

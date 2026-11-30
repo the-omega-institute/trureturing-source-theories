@@ -1,0 +1,2 @@
+**Theorem 24.2 (Top-degree barycentric moments).** For every natural number $k<|S|$, the sum $\sum_{j\in S}w_j u_j^k$ equals $1$ if $k=|S|-1$ and $0$ otherwise.
+
