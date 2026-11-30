@@ -1,0 +1,19 @@
+**Corollary 25.2 (physical observable amplitudes at a fixed external cap).** Fix $1<s<2$ and an external cap $b>0$. Let the actual log odds be $b_i=b-\epsilon^2 h_i$ with fixed finite $h_i\ge0$. In the actual centered observable chart fix the degree-one component of $X-I$ to be $\epsilon V$ with $V$ given by
+
+$$
+V=\sum_i(z_iU_i+\overline{z_i}U_i^\ast),\qquad \sum_i|z_i|^2=1.
+$$
+
+The local minimum of $\Delta_{s,b}(X)$ over Hermitian corrections in degrees at least two is attained. Divided by $\epsilon^4$, it converges uniformly in the amplitudes to
+
+$$
+\sum_i\lambda_i w_i+a(s,b)P_G(w),\quad w_i=|z_i|^2,\quad
+\lambda_i=h_i\,e_s^{\rm coh}(b)\frac{g_s'(b)}{g_s(b)},\quad
+e_s^{\rm coh}(b)=\frac{ss'}2\frac{c(c^{s-1}-1)}{(1+c^s)(c-1)},\quad c=e^{b/s}.
+\tag{25.4}
+$$
+
+Here $G$ uses all modes and the cap stays at $b$ even when all actual odds are smaller. The minimum over amplitudes converges to the minimum of (25.4), and every minimizing mass vector gives an asymptotically minimizing physical curve.
+
+Proof. By (24.2) and the one-mode KMS norm, the energy coefficient per squared coherence at actual odds $v$ is $e_s^{\rm coh}(v)$. Equation (24.1) gives the exact deficit coefficient $e_s^{\rm coh}(v)[1-g_s(v)/g_s(b)]$, whose first term at $v=b_i$ is $\epsilon^2\lambda_i$. The mixed first-to-transverse quadratic form vanishes throughout. In actual centered Wick coordinates the transverse gradient is analytic in $\epsilon^2$, first coordinates and transverse coordinates. Its positive transverse Hessian at Gibbs gives a unique local minimizing graph by the implicit function theorem. A fixed small transverse ball suffices by strict convexity near Gibbs. The graph starts at order $\epsilon^2$, with leading term the equal-odds quadratic response. Compactness of the unit amplitude sphere gives uniform remainders. Completing the equal-odds square as above gives (25.4). $\square$
+
