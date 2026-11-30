@@ -1,0 +1,54 @@
+**Theorem 61.1 (Bounded normal likelihood and sharp Araki risk).** Let $R$ be the infimum of $\mathbb E[(u-x)^2]$ over all source POVMs and predictions in the experiment above. Then
+$$
+\delta_A:=\log m-D_A(P\Vert Q)-D_A(\tau\Vert\chi)\ \ge\ \frac{R}{3H^2}.
+$$
+
+The entropies are finite. The source algebra is arbitrary, and $P$ may be singular on the retained reference support. The coefficient $1/3$ is optimal even with faithful source and retained states on type III factors.
+
+**Proof.** The commutant factor in $\mu_B$ is positive, so $\mu_B$ is normal and positive. For disjoint events the norm of any positive tail sum is its scalar mass. Normality therefore gives countable additivity in predual norm. The deficit $D=1-\Psi(e)$ is positive with $\tau(D)=\sigma(D)=0$, so $JD J\xi_\tau=0$ by $J\xi_\tau=\xi_\tau$. Hence $\mu_{\mathbb R}=\tau$. The normal UCP unitization $\Psi_e(A)=\Psi(A)+Q(A)D$ on $eNe$ gives the same retained states and the same vector actions on all these effects. We have $p(K=0)=0$, $\int a\,dp=1$ and $\chi$ is a normal state.
+
+Let $S=W^*(K)\subset eNe$ have unit $e$. The modular group of $Q$ fixes $S$ pointwise. Takesaki supplies a $Q$-preserving normal conditional expectation $E:eNe\to S$. Bimodularity gives $P\circ E=P$. Araki data processing for $E$ and the inclusion gives $D_A(P\Vert Q)=D(P|_S\Vert Q|_S)$. Restriction to the full reference-support corner preserves the original entropy as well. To see this, compression and the map $U\mapsto U+\omega(U)(1-e)$, with any normal state $\omega$ on the corner, are normal UCP maps inducing both the original and the restricted pair from each other. On $S$ the density is $K$. Thus
+$$
+D(p\Vert ap)=\int-\log a\,dp=\log m-\int K\log K\,dQ=\log m-D_A(P\Vert Q).
+$$
+
+Finiteness follows from boundedness of $K$ and continuity of $k\log k$ at zero. The normal preparation map $M\to L^\infty(p)$ sends $A$ to the scalar Radon–Nikodym derivative of $\mu_{(\cdot)}(A)$ with respect to $p$. Positivity follows for $A\ge0$, normality follows by testing against $L^1(p)$, and its abelian range gives complete positivity. It sends the two priors to $\tau$ and $\chi$ in the predual, so data processing also bounds $D_A(\tau\Vert\chi)$ by $D(p\Vert ap)$.
+
+We prove the risk estimate for any positive predual-valued measure of total state $\tau$ and mass $p$, with $0<a\le H$ almost everywhere, $\int a\,dp=1$ and $D(p\Vert ap)<\infty$. For a bounded target $x$, clip predictions to the interval containing its values. The first two operator moments of a POVM satisfy $T_2\ge T^2$ by positivity of the integrated $2\times 2$ moment matrix with upper-left entry $1$. The spectral measure of $T$ attains $T_2=T^2$. Writing $B_x=\int x\,d\mu$ and $C_x=\int x^2\,dp$ gives the exact variational formula
+$$
+R=\inf_{-1\le T\le H-1}\{C_x+\tau(T^2)-2B_x(T)\},\qquad x=a-1.
+$$
+
+Scalar endpoints in operator inequalities denote multiples of the unit. On increasing unital subalgebras generating $M$, the restricted risks decrease to $R$. Indeed Kaplansky density approximates any clipped observable strongly by observables in the same interval in the generating union, after affine rescaling to self-adjoint contractions. Their squares also converge strongly on the bounded interval, and both functionals are normal. Each approximant belongs to one subalgebra and all subsequent ones. When the interval is a singleton, the formula and convergence hold directly. In particular for local matrix algebras in a normal spin or CAR representation generating $M$, the restricted risks decrease to $R$ and the restricted entropies increase to the full Araki entropy by Hiai's Theorem 4.1(v).
+
+First use finitely many labels with $p_i>0$, $a_i>0$, preparations $\rho_i=\mu_i/p_i$ and $x_i=a_i-1$. Suppose the algebra has a finite faithful normal trace $\operatorname{tr}$ and the densities of $\tau,\chi$ are bounded and bounded below. The densities $A_i$ of $\rho_i$ are bounded by domination by $\tau/p_i$. Put
+$$
+p_i(t)=p_i(1+t x_i),\quad A(t)=\sum_i p_i(t) A_i,\quad
+B=A'(t),\quad y_i(t)=\frac{x_i}{1+t x_i},\quad C(t)=\sum_i p_i(t)y_i(t)^2 .
+$$
+
+The relative modular operator of two invertible bounded trace densities $D_0,D_1$ on the tracial standard Hilbert space is $L_{D_1}R_{D_0^{-1}}$. The two commuting multipliers give $D_A(D_0\Vert D_1)=\operatorname{tr}D_0(\log D_0-\log D_1)$. The affine path has a uniform positive floor. In the defining entropy derivative for $g(t)=\sum_i p_i(t)\log p_i(t)-\operatorname{tr}A(t)\log A(t)$, the norm derivative of $\log A(t)$ is $\int_0^\infty(A(t)+s)^{-1}B(A(t)+s)^{-1}\,ds$ by the resolvent identity and the floor. Traciality and $\int_0^\infty A(A+s)^{-2}\,ds=1$ yield $(\operatorname{tr}A\log A)'=\operatorname{tr}B(\log A+1)$. Consequently
+$$
+g''(t)=C(t)-\mathcal I_{\mathrm{BKM},A(t)}(B),\qquad
+D(p\Vert ap)-D_A(\tau\Vert\chi)=\int_0^1 t\,g''(t)\,dt .
+$$
+
+Joint functional calculus for $L_A,R_A$ on $L^2(M,\operatorname{tr})$ gives the BKM kernel $(\log\lambda-\log\nu)/(\lambda-\nu)$, with its continuous diagonal value. The secant inequality in Theorem 60.2 bounds it by one third of $(1/\lambda+1/\nu)/2$ plus two thirds of $2/(\lambda+\nu)$. The first form is $\operatorname{tr}B A^{-1}B$, bounded by $C(t)$ by the Schur complement of the positive block moment matrix of the $p_i(t) A_i$ with scores $y_i(t)$. For the second form let $T=2\int_0^\infty e^{-sA}B e^{-sA}\,ds$, which is norm convergent and solves $(AT+TA)/2=B$. This form is $\operatorname{tr}BT$. Completing the square gives excess observable risk $\operatorname{tr}A(U-T)^2$ over $C(t)-\operatorname{tr}BT$, which the spectral POVM of $T$ attains. The operator-moment inequality handles all POVMs. Thus $g''(t)\ge 2R(t)/3$ for the tilted risk with scores $y_i(t)$ and weights $p_i(t)$.
+
+To compare risks, clip a prediction at time $t$ to the tilted score interval and write it as $y/(1+t y)$ using the increasing inverse change of variable. Then
+$$
+(1+t x_i)\left(\frac{y}{1+t y}-\frac{x_i}{1+t x_i}\right)^2
+=\frac{(y-x_i)^2}{(1+t y)^2(1+t x_i)}
+\ \ge\ \frac{(y-x_i)^2}{(1+t(H-1))^3}.
+$$
+
+Prediction $y$ with the same POVM is an admissible zero-time strategy. Hence $R(t)\ge R/(1+t(H-1))^3$. Integration uses $\int_0^1 t(1+t(H-1))^{-3}\,dt=1/(2H^2)$.
+
+For the general source, first compress the experiment to $s=\operatorname{supp}\tau$. All its positive functionals are supported there by domination by $\tau$, and $\chi$ has this support because $a>0$ almost everywhere. The two normal UCP corner maps described above preserve the entropy. Compression of POVMs and extension by one fixed decision on $1-s$ preserve the risk. If the faithful corner is finite it admits a faithful normal finite trace, by composing the center-valued trace with a faithful normal state on the center. With $e_n=1_{[1/n,n]}(D_\tau)$ for the density in that trace, the common-unit algebras $e_n M e_n\oplus\mathbb C(s-e_n)$ increase and generate the corner. The restricted $\tau$ has density $e_nD_\tau e_n$ on the first summand and the strictly positive scalar $\tau(s-e_n)/\operatorname{tr}(s-e_n)$ on a nonzero second summand. Finite label comparison $\min_i a_i\,\tau\le\chi\le\max_i a_i\,\tau$ gives both density bounds for the restricted $\chi$. Apply the tracial estimate there. Hiai's Theorem 4.1(v) gives convergence of the entropies of the fixed pair, and the observable formula gives convergence of the risks.
+
+For an arbitrary faithful source corner, form the Haagerup–Junge–Xu crossed product by the discrete dyadic subgroup $\bigcup_n 2^{-n}\mathbb Z$ acting by the modular group of $\tau$. Its inclusion $i$ and zero-Fourier-coefficient normal conditional expectation $E_0$ satisfy $E_0\circ i=\mathrm{id}$. Lift each preparation by composition with this same $E_0$. In particular the lifted pair is $\tau\circ E_0,\chi\circ E_0$. Normal data processing in both directions gives exact entropy equality, and $E_0$ sends crossed-product POVMs to source POVMs with the same joint laws. Inclusion sends source POVMs back with the same laws. The reduction gives finite common-unit subalgebras increasing to a generating union, with the lifted $\tau$ faithful. Apply the finite-algebra result to restrictions and use the same entropy and risk limits. This proves the estimate with finite labels on arbitrary source algebras.
+
+For general labels push $\mu$ forward by $a$. On finite partitions of $[0,H]$ of mesh $\eta_n\to0$ replace $a$ by the positive conditional mean $a_n$ on positive-mass cells. The tilted states $\chi_n=\int a_n\,d\mu$ converge in predual norm since $\|\chi_n-\chi\|\le\int|a_n-a|\,dp\le\eta_n$. Jensen and Fatou applied after adding $\log H$ give $D(p\Vert a_n p)\to D(p\Vert ap)$. The clipped risk changes by at most $2H\eta_n$, uniformly over POVMs. Weak predual lower semicontinuity of $D_A$ from Hiai's Theorem 4.1(i) gives $D_A(\tau\Vert\chi)\le\liminf_n D_A(\tau\Vert\chi_n)$, which passes the upper bound on the quantum entropy and proves the estimate.
+
+For sharpness take the faithful qubit family of Theorem 60.2 and computational dephasing, with both source and retained algebras $M_2\overline\otimes F$ for a type III factor $F$ carrying a faithful normal state $\nu$. Use dephasing tensored with the identity, an actual normal expectation. Tensor both input states with $\nu$. The output $Q$ is faithful, the same qubit $K$ tensored with $1$ is in its centralizer, and product standard form gives the qubit preparations and $\chi$ tensored with $\nu$. Inclusion of the matrix factor and the normal slice by $\nu$ preserve the paired entropies by data processing and the POVM laws in both directions. The risk is $\varepsilon^2 b^2$, $H=1+\varepsilon$, and the limiting ratio of $\delta_A$ to $R/H^2$ is $1/3$ by Theorem 60.2. All source and retained states in this family have full support.
+

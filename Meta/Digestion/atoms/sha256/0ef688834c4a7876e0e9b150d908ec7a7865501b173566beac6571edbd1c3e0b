@@ -1,0 +1,9 @@
+**Theorem 61.2 (Exact collective risk for normal bounded targets).** For any such normal source experiment and bounded real target $x$, the optimal squared risk for the sum of $n$ independent targets in the spatial product experiment is $nR$ over all collective POVMs. A local spectral measurement on each copy followed by addition attains this value.
+
+**Proof.** The same operator-moment formula holds with the interval of $x$. The interval of observables is ultraweakly compact, and
+$$
+\tau(T^2)=\sup_{Y=Y^*\in M}\{\tau(TY+YT)-\tau(Y^2)\}
+$$
+
+is ultraweakly lower semicontinuous. Its linear term is normal, so a minimizer exists. Spectral clipping proves it minimizes over all bounded self-adjoint observables. Center $x$ by its prior mean and shift each prediction accordingly. Writing $B_x$ and $C_x$ for the centered first functional and second scalar moment, the Euler equation is $\tau(TU+UT)/2=B_x(U)$ for all self-adjoint $U$. In particular $\tau(T)=B_x(1)=0$. Independence gives second moment $nC_x$ and first functional $\sum_j\tau^{\otimes(j-1)}\otimes B_x\otimes\tau^{\otimes(n-j)}$. The sum of the $n$ commuting local copies of $T$ satisfies the Euler equation on elementary tensors and hence everywhere by normality. Its excess quadratic cost for a competing observable is the expectation of the squared difference. The centered cross terms vanish, so the attained minimum is $nR$. The joint spectral measure of the local copies and addition realize the sum observable, and the normal POVM moment argument supplies the same lower bound for every collective measurement.
+

@@ -1,0 +1,19 @@
+## 61. Actual normal likelihood and Araki squared risk
+
+Let $M$ be the source von Neumann algebra, $N$ the retained algebra, and $\Psi:N\to M$ the Heisenberg map of the actual channel. Assume $\Psi$ is normal unital completely positive and $\tau,\sigma$ are normal source states. Put $P=\tau\circ\Psi$, $Q=\sigma\circ\Psi$ and $e=\operatorname{supp}Q$. Assume $\operatorname{supp}P\le e$ and, on all of $eNe$, assume
+$$
+P(A)=Q(K^{1/2} A K^{1/2}),\qquad 0\le K\le h e,\qquad K\in(eNe)_Q .
+$$
+
+Here $(eNe)_Q$ is the fixed-point algebra of the modular group of the faithful restriction of $Q$. In the abelian case $K$ is the actual Radon–Nikodym likelihood. The states on the retained corner are denoted by the same letters. Write $E_K$ for the spectral measure on that corner, $m=P(K)=Q(K^2)>0$ and $H=h/m$. In standard form for $M$ let $\xi_\tau$ denote the natural cone vector and $J$ the modular conjugation. Define the source experiment and its tilt by
+$$
+\begin{aligned}
+\mu_B(A)&=\langle\xi_\tau,A\,J\Psi(E_K(B))J\xi_\tau\rangle,
+& p(B)&=\mu_B(1)=P(E_K(B)),\\
+a(k)&=k/m,\quad x(k)=a(k)-1,
+&\chi&=\int a\,d\mu .
+\end{aligned}
+$$
+
+For a source POVM $G$ with a real prediction, the joint law of label $k$ and prediction $u$ has rectangle masses $\mu_B(G(C))$. Arbitrary POVM outcomes followed by measurable predictions give such laws by pushforward. All risks below use this joint law and the actual source effects.
+

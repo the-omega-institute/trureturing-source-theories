@@ -1,0 +1,29 @@
+**Proposition 63.2 (Co-infinite entropy and auxiliary tilt limits).** There is an actual normal projective experiment with faithful reference and full and retained Araki entropies both infinite, for which the finite-coordinate physical entropy losses converge to the same finite positive limit along every increasing finite-coordinate exhaustion. On the prefix exhaustion, the normalized auxiliary likelihood tilts on the same physical restrictions have two orthogonal normal subsequence limits. The ordinary reference-anchored Petz returns converge in predual norm along every such exhaustion.
+
+**Proof.** Use the same coordinate readout with $p_j=C_p j^{-2}$ and $q_j=C_q e^{-j^2}$, normalized to probabilities. For the two parity classes $c$, define
+$$
+\pi_c=\sum_{j:\,c(j)=c}p_j,\qquad
+v_c=\sum_{j:\,c(j)=c}\sqrt{p_j/\pi_c}\,e_j,\qquad
+\tau=\sum_c \pi_c |v_c\rangle\langle v_c|,\qquad \sigma=\operatorname{diag}(q).
+$$
+
+The retained states are $P=p$, $Q=q$. The conditional source state at $j$ is $|v_{c(j)}\rangle\langle v_{c(j)}|$ by the same square-root sandwich. In the type I Araki spectral formula the input log-reference contribution is $\sum_j p_j(-\log q_j)=+\infty$ with finite source spectral entropy $H(\pi)$. The same divergent term occurs in the retained pair, with finite Shannon entropy $H(p)$. Thus both entropies are infinite and their unregulated difference is undefined. [Hiai, arXiv:1805.02050v1, Example 2.6](https://arxiv.org/pdf/1805.02050v1)
+
+For a finite coordinate set $F$, physically compress both states to the coordinate projection $\Pi_F$ and normalize by their respective masses. Their retained laws are $p^F_j=p_j/P(F)$ and $q^F_j=q_j/Q(F)$ for $j\in F$. Write $\pi^F$ for the parity law of $p^F$ and $v_{c,F}$ for the normalized restricted parity vector on nonzero classes. The common finite log-reference contribution cancels from the difference of the two finite relative entropies, so $\Delta_F=H(p^F)-H(\pi^F)$. Along every increasing finite-coordinate exhaustion,
+$$
+\Delta_F\longrightarrow H(p)-H(\pi)=D_A(\tau\Vert\operatorname{diag}(p))>0.
+$$
+
+Indeed the truncated Shannon sums converge by integrability and normalization, the parity law converges, and the conditional entropy of the label given parity is positive.
+
+At the same finite stage the likelihood is the original $K_j=p_j/q_j$ times $Q(F)/P(F)$. The common factors in the likelihood and prior cancel in the normalized auxiliary tilt, giving
+$$
+\chi_F=
+\frac{\sum_{j\in F}p_j K_j |v_{c(j),F}\rangle\langle v_{c(j),F}|}
+{\sum_{j\in F}p_j K_j}.
+$$
+
+The weights $p_jK_j$ are proportional to $e^{j^2}/j^4$ and their full sum is infinite. With $L=\max F$, the ratio of the weight of coordinates below $L$ to the weight of $L$ is at most $L^5 e^{-2L+1}$. The parity of the largest coordinate therefore determines the asymptotic choice of parity projector. Under exhaustion the normalized restricted vectors converge in Hilbert norm to their original parity vectors. Even and odd prefixes yield limits $|v_{\rm even}\rangle\langle v_{\rm even}|$ and $|v_{\rm odd}\rangle\langle v_{\rm odd}|$ at trace-norm distance two. The auxiliary tilt from truncating the likelihood against the fixed original source has the same prefix limits, with the uncompressed vectors in its mixture.
+
+The ordinary Petz map uses the reference conditional states $|e_j\rangle\langle e_j|$. At the finite stage its actual return is $\operatorname{diag}(p^F)$, by the reference square-root sandwich with the diagonal adjoint. Embedded back in the original algebra this has trace-norm distance $2(1-P(F))$ from $\operatorname{diag}(p)$. The same countable normal preparation gives the full ordinary return $\operatorname{diag}(p)$.
+
