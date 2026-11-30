@@ -1,0 +1,6 @@
+## 23. Centered fifth-order readout on the Laguerre triangle
+
+Use one labelled port and two hidden vertices with all three masses equal to one. Fix the reference edge conductance at $a/3$ for $a>0$. At shift $z\ge0$, let $b=a+z$ and take the two positive sampling ages $(3-\sqrt{3})/b$ and $(3+\sqrt{3})/b$. The two complete graphs use rates $(a+\varepsilon,a+3\varepsilon)$ and $(a,a+2\varepsilon)$ on the centered subspace. Their actual conductances stay positive for $0<\varepsilon<a/18$. The port impulse measurements agree at the two ages and at time zero.
+
+The normalized scalar coefficient is $-15/(4b^6)$ and the squared port projection onto the centered plane multiplies it by $2/3$. At DC the centered coefficient is $-5/(2a^6)$. This verifies the fixed unit-mass triangle instance of the exceptional order in §19. The companion Lean results prove the factorial Laplace numerator and its Laguerre factorization. [Frozen Lean source](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.lean) · [Blueprint](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/Blueprint/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.md)
+

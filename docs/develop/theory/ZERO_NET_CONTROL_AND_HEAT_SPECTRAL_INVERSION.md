@@ -1640,3 +1640,11 @@ The grounded-cut expansion uses the distance order and shortest-path weights of 
 Formal coverage for Theorems 22.1–22.7 remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Centered fifth-order readout on the Laguerre triangle
+
+Use one labelled port and two hidden vertices with all three masses equal to one. Fix the reference edge conductance at $a/3$ for $a>0$. At shift $z\ge0$, let $b=a+z$ and take the two positive sampling ages $(3-\sqrt{3})/b$ and $(3+\sqrt{3})/b$. The two complete graphs use rates $(a+\varepsilon,a+3\varepsilon)$ and $(a,a+2\varepsilon)$ on the centered subspace. Their actual conductances stay positive for $0<\varepsilon<a/18$. The port impulse measurements agree at the two ages and at time zero.
+
+The normalized scalar coefficient is $-15/(4b^6)$ and the squared port projection onto the centered plane multiplies it by $2/3$. At DC the centered coefficient is $-5/(2a^6)$. This verifies the fixed unit-mass triangle instance of the exceptional order in §19. The companion Lean results prove the factorial Laplace numerator and its Laguerre factorization. [Frozen Lean source](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.lean) · [Blueprint](https://github.com/the-omega-institute/trureturing/blob/b2066a62ede12559787e5413822f71a844e241bc/Blueprint/D5/S3/Analytic/Interpolation/PortExceptionalCenterOrder.md)
+
+**Theorem 23.1 (Centered port coefficient for the Laguerre triangle).** Let $C_+(a,b,z,\varepsilon)$ and $C_-(a,b,z,\varepsilon)$ be the centered inverses of the two constructed stiffnesses shifted by $z$, with the stationary mode assigned zero. When $b=a+z>0$, as $\varepsilon$ decreases to zero through positive values, the difference of their $00$ entries divided by $\varepsilon^5$ tends to $-5/(2b^6)$.
