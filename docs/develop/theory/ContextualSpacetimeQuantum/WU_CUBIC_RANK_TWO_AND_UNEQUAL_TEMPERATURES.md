@@ -2191,3 +2191,137 @@ The section gives ordinary proofs based on §3.3 and Remark 3.15 of Wu v1. The d
 The frozen `WuModularEdgeSpectral.generatorTrace_eq_cosh` gives the paired trace expansion for modular jumps and mode-dependent rates at real $s>1$. The frozen `PowerPullback.omega_cube` gives the three-term identity for the BKM integral at a positive definite cube. The relative estimates and neighborhood here are recorded as ordinary proofs, with formal coverage outstanding. [Paired trace expansion](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Semigroups/WuModularEdgeSpectral.lean#L385) · [Cubic BKM integral](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Recovery/BKM/PowerPullback.lean#L69)
 
 ## 追加锚（本行以下为增补区）
+
+## 25. Exact first-chaos radius with coalescing exponents and varying odds
+
+Use the finite signed Wick system and occupation convention of §24, with at least one mode. Fix $1<p<2$. For $u\downarrow0$ let the actual log odds $\beta_i(u)\ge0$ converge to finite limits $\beta_i^*$, and set $\beta(u)=\max_i\beta_i(u)$ and $\beta_*=\max_i\beta_i^*$. Let $D_u$ be the actual Gibbs density and $\|H\|_{D_u}$ the KMS norm of §24.1. For $q=q(u)\ge p$ with $q\to p$, put
+
+$$
+\rho^2=\frac{B_p(\beta)}{B_q(\beta)},\qquad
+\|X\|_{r,D}=\|D^{1/(2r)}X D^{1/(2r)}\|_r ,
+$$
+
+where the norm on the right is the Schatten $r$-norm and $\Phi_u$ acts by $\rho^\ell$ in Wick degree $\ell$. At $q>p$ this is the equality time in Wu's (3.53). On the centered slice $\operatorname{Tr}(D_uH)=0$, define
+
+$$
+\widetilde F_u(H)=
+\frac{\log\|I+H\|_{p,D_u}-\log\|I+\Phi_u(H)\|_{q,D_u}}{q-p}.
+$$
+
+At $q=p$ use the derivative of the numerator in $q$ at fixed Gibbs data and cap. Write $\overline R(v)=(\log B_q(v)-\log B_p(v))/(q-p)$ with diagonal value $2g_p(v)/(p-1)$. The first-mode quadratic penalty is
+
+$$
+d_i=\overline R(\beta)-\overline R(\beta_i),\qquad
+Q_i(u)=\tfrac12 B_p(\beta_i)d_i\int_0^1 e^{-t(q-p)d_i}\,dt .
+$$
+
+[Wu v1, Conjecture 3.14 and (3.53)](https://arxiv.org/html/2610.33686v1#S3.E53)
+
+For a graph $G$ of negative exchange signs write $P_G(w)=\sum_i w_i^2+2\sum_{ij\in E(G)}w_iw_j$, counting each edge once. Let $a(s,b)$ denote the optimized physical one-mode quartic per fourth power of the observable coherence, at actual odds and cap $b$ and exponent $1<s<2$. At $b=0$, $a(s,0)=s^2((s-1)^2+1)/24$. For $b>0$, put $r=s-1$, $c=e^{b/s}$, $h=(c-1)(c^r-1)$ and $K=ss'/[2(1+c^s)]$. Then
+
+$$
+\begin{aligned}
+D_2&=Kc^{s-2}\left(r-\frac{sh}{2\log(c)(c^s-1)}\right),&
+D_1&=-\frac{2Ksc^{s-1}h}{c^s-1},&
+C_2&=Kh(c+c^r),\\
+a(s,b)&=\frac{C_2-D_1^2/(4D_2)}{1+c^s}
+             \left(\frac{c}{(c-1)^2}\right)^2>0 .
+\end{aligned}
+$$
+
+To obtain these coefficients, scale the small embedded eigenvalue to $1$, write the large eigenvalue as $y=c+\xi$, and let $m$ be the squared low-occupation component of its unit eigenvector. The paired jump formula of §24.2 gives the energy
+
+$$
+K\left[m(1-m)(1+y^s)h+(1-m)^2(y^r-c^r)(y-c)+m^2((cy)^r-1)(cy-1)\right].
+$$
+
+The entropy is $(1+y^s)D_{\rm Bern}(y^s/(1+y^s)\,\|\,c^s/(1+c^s))+bm(y^s-1)$, where $D_{\rm Bern}$ denotes the relative entropy of the corresponding Bernoulli laws. The cap coefficient is $K(1+c^s)h/[b(c^s-1)]$. Expanding the difference gives $D_2\xi^2+D_1\xi m+C_2m^2$ through degree two. The centered population varies the leading eigenvalue shift freely. The mixing probability at leading order is $c/(c-1)^2$ times the squared observable coherence, and restoring the Gibbs scale multiplies the deficit by $(1+c^s)^{-1}$. For positivity put $z=\log(c)/2$, $U=\sinh z$, $V=\sinh(rz)$ and $S=\sinh(sz)$. The Schur complement is positive since $sUV/(2zS)<r/2$ by $\coth t>1/t$, and $s^2 UV/(2S^2\cosh((1-r)z))<r/2$ by the increase of $\sinh(t)/t$. At $b=0$, conjugation by the real coherence flip negates the population response. For $I+x\sigma_x$ put $T_x=((1+x)^s+(1-x)^s)/2$. The entropy is $s\partial_s T_x-T_x\log T_x$ and the energy is $(ss'/8)x[(1+x)^{s-1}-(1-x)^{s-1}]$. Expanding with $\alpha_s(0)=1/2$ gives the stated quartic. See the spectral and tracial calculations in the archived `wu-first-chaos-one-mode-quartic-proof.txt`.
+
+**Theorem 25.1 (joint limit at the exact centered KMS radius).** Let $M_*=\{i:\beta_i^*=\beta_*\}$ and suppose that $Q_i(u)/u^2\to\eta_i\in[0,\infty]$ for every $i\in M_*$. Set $J=\{i\in M_*:\eta_i<\infty\}$ and let $G$ be the graph of negative signs induced on $J$. A mode attaining the maximum along a sequence $u\downarrow0$ has $\eta_i=0$. Put $a_*=(1+e^{\beta_*})^{-1}$ and
+
+$$
+k=\frac{a(p,\beta_*)}{4a_*(1-a_*)\alpha_p(\beta_*)p^2}.
+$$
+
+In particular $k=((p-1)^2+1)/12$ at $\beta_*=0$. With $\mathcal S(J)$ the probability simplex on $J$,
+
+$$
+\lim_{u\downarrow0}
+\min_{\operatorname{Tr}(D_uH)=0,\ \|H\|_{D_u}=u}
+\frac{\widetilde F_u(H)}{u^4}
+=\min_{w\in\mathcal S(J)}
+\left(\sum_{i\in J}\eta_iw_i+kP_G(w)\right).
+\tag{25.1}
+$$
+
+The minimum on the left is over complex matrices. For small $u$ every minimizer has $I+H$ positive definite. Each minimizing $w$ is realized by an asymptotically minimizing positive input with the prescribed radius. Infinite penalties force the corresponding normalized first-mode masses to vanish on bounded scaled-deficit sequences. The first-mode penalties for $i\in M_*$ obey
+
+$$
+Q_i(u)=
+\begin{cases}
+\bigl(B_p(\beta_*)g_p'(\beta_*)/(p-1)+o(1)\bigr)(\beta-\beta_i),&\beta_*>0,\\
+\bigl((p-1)/(24p^2)+o(1)\bigr)(\beta^2-\beta_i^2),&\beta_*=0.
+\end{cases}
+\tag{25.2}
+$$
+
+At $q=p$ the same exact-radius limit for $\Delta_{p,\beta(u)}(I+H)/u^4$ on Hermitian inputs equals the right side of (25.1) times $\alpha_p(\beta_*)p^2$.
+
+Proof. Treat the cap as an independent parameter before evaluating it at the actual maximum. The two squared singular-value matrices stay uniformly positive near $H=0$ in this fixed finite system. The endpoint difference is jointly real analytic there and vanishes identically in $H$ at $q=p$. The integral of its output-exponent derivative along the segment from $p$ to $q$ gives the analytic divided difference, including a uniform Taylor remainder through order four in $H$. This works at any relative rate of exponent coalescence. For $X=I+H>0$, put $A_p=D_u^{1/(2p)}$, $M=A_p X A_p$ and $T=\operatorname{Tr}M^p$. Differentiating the outside reciprocal exponent and the two Gibbs powers gives $\operatorname{Ent}_p(X)/(p^2 T)$ for the endpoint norm derivative at fixed $X$. The time derivative of the output contributes $-t'_q\operatorname{Tr}(M^{p-1}A_p L(X)A_p)/T$, where $t'_q=g_p(\beta)/(p-1)=1/[4(p-1)\alpha_p(\beta)]$. Thus
+
+$$
+\left.\widetilde F_u(H)\right|_{q=p}
+=\frac{\Delta_{p,\beta}(X)}{\alpha_p(\beta)p^2 T}.
+\tag{25.3}
+$$
+
+[Wu v1, (3.54)–(3.55)][wu]
+
+The Hermitian and anti-Hermitian quadratic weights of the log norm at exponent $r$ are $B_r(v)/2$ and $C_r(v)/2$ per squared KMS norm, respectively, with $C_r(v)=\cosh(v/(2r'))/\cosh(v/(2r))$. For a Gibbs eigenvalue pair with embedded eigenvalues $x,y$, the Hermitian coefficient per independent off-diagonal entry is $(x^{r-1}-y^{r-1})/(x-y)$. For the anti-Hermitian variation $iZ$ with $Z$ Hermitian, the second-order terms of the squared singular-value matrix are obtained from $A^2+i[A,Z]+Z^2$ with $A=D_u^{1/r}$. The trace-power expansion combines the $Z^2$ term and the divided difference from the commutator to give $(x^{r-1}+y^{r-1})/(x+y)$ per entry. Both formulas extend to equal eigenvalues and give the centered diagonal weights $(r-1)/2$ and $1/2$. Adjoint symmetry removes cross terms. The KMS orthogonality in §24.1 and the degree multiplier give the Hermitian coefficient $[B_p(v)-\rho^{2\ell}B_q(v)]/[2(q-p)]$, and the same expression with $C$ for anti-Hermitian directions. At $q=p$ the Hermitian coefficient is $B_p(v)[\ell g_p(\beta)-g_p(v)]/(p-1)$. The anti-Hermitian bracket has positive gap wherever the Hermitian bracket is nonnegative, since $\partial_p\log C_p(v)<\partial_p\log B_p(v)$ by $\tanh x<\coth x$ for $x>0$ and the diagonal values at zero.
+
+Use continuous real KMS-orthonormal coordinates on the centered slice. Decompose $H=K_1+V_1$ with $K_1$ in the Hermitian first-mode planes of $M_*$ and $V_1$ transverse. For all sufficiently small $u$, the transverse quadratic form $Q_\perp$ has a fixed positive lower bound per squared norm by Theorem 24.1, strict increase of $g_p$ at positive frequency, and the anti-Hermitian gap. The first-mode quadratic terms are exactly $Q_i(u)\|(K_1)_i\|_{D_u}^2$. Positivity of these weights and (25.2) follow by taking the exponent divided difference first and then the mean value in $v$ at positive cap or in $v^2$ at zero. The latter uses $g_p(v)=1/2+v^2/(24pp')+O(v^4)$. This gives a relative error in each actual gap and the exact zero at a tie.
+
+The simultaneous sign flip of the modes kills the pure first-chaos cubic. Complete the square in $V_1$ using $Q_\perp$ and the cubic term quadratic in $K_1$ and linear in $V_1$. The optimal response $V_*(K_1)$ is quadratic and Hermitian by adjoint symmetry. The expansion on the radius $u$ has the form
+
+$$
+\widetilde F_u(H)=\sum_{i\in M_*}Q_i(u)\|(K_1)_i\|_{D_u}^2
+ +Q_\perp(V_1-V_*(K_1))+\mathcal R_u(K_1)
+ +O\!\left(u\|V_1-V_*(K_1)\|_{D_u}^2+u^5\right)
+$$
+
+with $\mathcal R_u$ the reduced quartic. The remaining cubic terms are bounded by a constant times $u\|V_1\|_{D_u}^2$ and quartic terms containing $V_1$ by a constant times $u^3\|V_1\|_{D_u}$. Use $2u^3\|V_1\|_{D_u}\le u\|V_1\|_{D_u}^2+u^5$ and $V_*=O(u^2)$ to obtain the remainder displayed above.
+
+At the limit, (25.3) and $T=1+O(\|H\|_{D_u}^2)$ on the centered slice transfer the physical reduced quartic to $\mathcal R_u$, since the limiting quadratic form vanishes on $K_1$. The earlier signed quartic factorization applies to the saturated modes in the limiting system. Independent occupation phases permit only the singleton and pair mass terms. In the embedded chart, with spectator Gibbs power $S$ and active matrix $B$, its conditional gradient identity is $\nabla\Delta(S\otimes B)=S^{p-1}\otimes\nabla\Delta_{\rm active}(B)$ after signed occupation reordering. This identity makes the quadratic forcing orthogonal to corrections of zero weighted spectator trace. The commuting two-mode tensor-product response adds the singleton quartics, and the equal-odds CAR rotation gives the square of the sum of the two masses. These identities apply with lower-odds spectators and extend to zero cap by continuity of the transverse completion. The squared KMS norm of the first letter with observable coherence $x$ is $2\sqrt{a_*(1-a_*)}|x|^2$. Dividing the physical quartic by $\alpha_p(\beta_*)p^2$ and converting the squared masses yields $kP_G$ on $J$.
+
+For the upper bound, choose a unit Hermitian $K_0$ with the desired squared masses supported in $J$. Take $H=tK_0+t^2V_*(K_0)$ with $t>0$ determined by $t^2+t^4\|V_*(K_0)\|_{D_u}^2=u^2$. Then $t/u\to1$. Conversely, for any sequence with bounded scaled deficit, the transverse excess and the nonnegative penalty sum in the expansion are $O(u^4)$ since the reduced quartic is uniformly $O(u^4)$. In particular $\|V_1\|_{D_u}=O(u^2)$ and a coordinate with $\eta_i=\infty$ loses its normalized mass. Passing to a subsequence of masses gives total mass one on $J$. Dropping the nonnegative transverse excess and retaining the finite penalties gives the lower bound, and the trial inputs give attainment in the limit.
+
+For an exact complex minimizer, the expansion gives a value $O(u^4)$. If $Q$ is the full quadratic term, then $\widetilde F_u=Q+O(u^3)$ and $\mathrm d\widetilde F_u(H)[H]=2Q+O(u^3)$. Hence the sphere multiplier is $O(u)$. Write $H=X_0+Z_0$ with $X_0$ Hermitian and $Z_0$ anti-Hermitian in the centered slice. Adjoint symmetry gives zero derivative in $Z_0$ at $X_0$, and integration along $X_0+tZ_0$ gives $\mathrm d\widetilde F_u(H)[Z_0]\ge c_0\|Z_0\|_{D_u}^2$ for some fixed $c_0>0$ by the uniform anti-Hermitian Hessian gap. Stationarity and orthogonality bound the same derivative by $O(u)\|Z_0\|_{D_u}^2$, forcing $Z_0=0$. Uniform norm equivalence gives $I+H>0$. The positive limit in (25.1) and $T=1+O(u^2)$ uniformly on the Hermitian sphere now give the physical minimum from (25.3). $\square$
+
+**Corollary 25.2 (physical observable amplitudes at a fixed external cap).** Fix $1<s<2$ and an external cap $b>0$. Let the actual log odds be $b_i=b-\epsilon^2 h_i$ with fixed finite $h_i\ge0$. In the actual centered observable chart fix the degree-one component of $X-I$ to be $\epsilon V$ with $V$ given by
+
+$$
+V=\sum_i(z_iU_i+\overline{z_i}U_i^\ast),\qquad \sum_i|z_i|^2=1.
+$$
+
+The local minimum of $\Delta_{s,b}(X)$ over Hermitian corrections in degrees at least two is attained. Divided by $\epsilon^4$, it converges uniformly in the amplitudes to
+
+$$
+\sum_i\lambda_i w_i+a(s,b)P_G(w),\quad w_i=|z_i|^2,\quad
+\lambda_i=h_i\,e_s^{\rm coh}(b)\frac{g_s'(b)}{g_s(b)},\quad
+e_s^{\rm coh}(b)=\frac{ss'}2\frac{c(c^{s-1}-1)}{(1+c^s)(c-1)},\quad c=e^{b/s}.
+\tag{25.4}
+$$
+
+Here $G$ uses all modes and the cap stays at $b$ even when all actual odds are smaller. The minimum over amplitudes converges to the minimum of (25.4), and every minimizing mass vector gives an asymptotically minimizing physical curve.
+
+Proof. By (24.2) and the one-mode KMS norm, the energy coefficient per squared coherence at actual odds $v$ is $e_s^{\rm coh}(v)$. Equation (24.1) gives the exact deficit coefficient $e_s^{\rm coh}(v)[1-g_s(v)/g_s(b)]$, whose first term at $v=b_i$ is $\epsilon^2\lambda_i$. The mixed first-to-transverse quadratic form vanishes throughout. In actual centered Wick coordinates the transverse gradient is analytic in $\epsilon^2$, first coordinates and transverse coordinates. Its positive transverse Hessian at Gibbs gives a unique local minimizing graph by the implicit function theorem. A fixed small transverse ball suffices by strict convexity near Gibbs. The graph starts at order $\epsilon^2$, with leading term the equal-odds quadratic response. Compactness of the unit amplitude sphere gives uniform remainders. Completing the equal-odds square as above gives (25.4). $\square$
+
+### 25.1. Graph optimization and scope
+
+Both formulas use the existing weighted graph objective and its independent-support minimum. An independent set consists of pairwise commuting modes. On a fixed nonempty independent set $S$, for penalties $\lambda_i$ and quartic scale $a>0$, the unique restricted optimum is $w_i=(\nu-\lambda_i)_+/(2a)$ with $\sum_{i\in S}(\nu-\lambda_i)_+=2a$. This follows from the constrained first-order conditions. Taking the least value over independent sets gives the full minimum. [WuQuarticGraph.objective and independent_support_minimum](https://github.com/the-omega-institute/trureturing/blob/484700878a6edd7bbe040a44bc837821fd0be47d/D5/S3/Quantum/Semigroups/WuQuarticGraph.lean#L204)
+
+For two modes write $a=a(s,b)$ and $\delta=\lambda_2-\lambda_1\ge0$. In the strict intermediate gap $0<\delta<2a$, the commuting pair has $w_2=1/2-\delta/(4a)$ and value $a/2+(\lambda_1+\lambda_2)/2-\delta^2/(8a)$, strictly below the CAR value $a+\lambda_1$ at $w_2=0$. For $\delta\ge2a$ both limiting optima concentrate on the lower-penalty mode. At zero gap the commuting optimum splits equally and every CAR mass vector minimizes. The threshold $2a$ concerns the limiting profile.
+
+The exact-radius argument for fixed distinct exponents, including heterogeneous limiting odds, infinite penalties and the complex minimization, is credited to `wu-ranktwo-full-euler-20261123/near-degenerate-temperature/proof.txt`. The equal-odds signed factorization and endpoint derivative are from `wu-parity-orbit/signed-spin-local-quartic-factorization.txt`. Theorem 25.1 combines them through the regular exponent divided difference, with the penalties expressed in the actual odds. The fixed external cap calculation uses `wu-first-chaos-detuning-proof.txt` and its independent `wu-first-chaos-detuning-20261130/audit.txt`. The independent `wu-first-chaos-coalescing-20261130/review-result.txt` checked the joint limit and physical coefficient against Wu v1. These are ordinary proofs on shrinking centered neighborhoods for fixed finite systems. Formal coverage of the new limits and the unrestricted same-side inequalities of Conjecture 3.14 and Remark 3.15 remain outstanding. [Wu v1, Conjecture 3.14 and Remark 3.15][wu]
+
+## 追加锚（本行以下为增补区）

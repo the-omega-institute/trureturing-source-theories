@@ -1,0 +1,45 @@
+## 25. Exact first-chaos radius with coalescing exponents and varying odds
+
+Use the finite signed Wick system and occupation convention of §24, with at least one mode. Fix $1<p<2$. For $u\downarrow0$ let the actual log odds $\beta_i(u)\ge0$ converge to finite limits $\beta_i^*$, and set $\beta(u)=\max_i\beta_i(u)$ and $\beta_*=\max_i\beta_i^*$. Let $D_u$ be the actual Gibbs density and $\|H\|_{D_u}$ the KMS norm of §24.1. For $q=q(u)\ge p$ with $q\to p$, put
+
+$$
+\rho^2=\frac{B_p(\beta)}{B_q(\beta)},\qquad
+\|X\|_{r,D}=\|D^{1/(2r)}X D^{1/(2r)}\|_r ,
+$$
+
+where the norm on the right is the Schatten $r$-norm and $\Phi_u$ acts by $\rho^\ell$ in Wick degree $\ell$. At $q>p$ this is the equality time in Wu's (3.53). On the centered slice $\operatorname{Tr}(D_uH)=0$, define
+
+$$
+\widetilde F_u(H)=
+\frac{\log\|I+H\|_{p,D_u}-\log\|I+\Phi_u(H)\|_{q,D_u}}{q-p}.
+$$
+
+At $q=p$ use the derivative of the numerator in $q$ at fixed Gibbs data and cap. Write $\overline R(v)=(\log B_q(v)-\log B_p(v))/(q-p)$ with diagonal value $2g_p(v)/(p-1)$. The first-mode quadratic penalty is
+
+$$
+d_i=\overline R(\beta)-\overline R(\beta_i),\qquad
+Q_i(u)=\tfrac12 B_p(\beta_i)d_i\int_0^1 e^{-t(q-p)d_i}\,dt .
+$$
+
+[Wu v1, Conjecture 3.14 and (3.53)](https://arxiv.org/html/2610.33686v1#S3.E53)
+
+For a graph $G$ of negative exchange signs write $P_G(w)=\sum_i w_i^2+2\sum_{ij\in E(G)}w_iw_j$, counting each edge once. Let $a(s,b)$ denote the optimized physical one-mode quartic per fourth power of the observable coherence, at actual odds and cap $b$ and exponent $1<s<2$. At $b=0$, $a(s,0)=s^2((s-1)^2+1)/24$. For $b>0$, put $r=s-1$, $c=e^{b/s}$, $h=(c-1)(c^r-1)$ and $K=ss'/[2(1+c^s)]$. Then
+
+$$
+\begin{aligned}
+D_2&=Kc^{s-2}\left(r-\frac{sh}{2\log(c)(c^s-1)}\right),&
+D_1&=-\frac{2Ksc^{s-1}h}{c^s-1},&
+C_2&=Kh(c+c^r),\\
+a(s,b)&=\frac{C_2-D_1^2/(4D_2)}{1+c^s}
+             \left(\frac{c}{(c-1)^2}\right)^2>0 .
+\end{aligned}
+$$
+
+To obtain these coefficients, scale the small embedded eigenvalue to $1$, write the large eigenvalue as $y=c+\xi$, and let $m$ be the squared low-occupation component of its unit eigenvector. The paired jump formula of §24.2 gives the energy
+
+$$
+K\left[m(1-m)(1+y^s)h+(1-m)^2(y^r-c^r)(y-c)+m^2((cy)^r-1)(cy-1)\right].
+$$
+
+The entropy is $(1+y^s)D_{\rm Bern}(y^s/(1+y^s)\,\|\,c^s/(1+c^s))+bm(y^s-1)$, where $D_{\rm Bern}$ denotes the relative entropy of the corresponding Bernoulli laws. The cap coefficient is $K(1+c^s)h/[b(c^s-1)]$. Expanding the difference gives $D_2\xi^2+D_1\xi m+C_2m^2$ through degree two. The centered population varies the leading eigenvalue shift freely. The mixing probability at leading order is $c/(c-1)^2$ times the squared observable coherence, and restoring the Gibbs scale multiplies the deficit by $(1+c^s)^{-1}$. For positivity put $z=\log(c)/2$, $U=\sinh z$, $V=\sinh(rz)$ and $S=\sinh(sz)$. The Schur complement is positive since $sUV/(2zS)<r/2$ by $\coth t>1/t$, and $s^2 UV/(2S^2\cosh((1-r)z))<r/2$ by the increase of $\sinh(t)/t$. At $b=0$, conjugation by the real coherence flip negates the population response. For $I+x\sigma_x$ put $T_x=((1+x)^s+(1-x)^s)/2$. The entropy is $s\partial_s T_x-T_x\log T_x$ and the energy is $(ss'/8)x[(1+x)^{s-1}-(1-x)^{s-1}]$. Expanding with $\alpha_s(0)=1/2$ gives the stated quartic. See the spectral and tracial calculations in the archived `wu-first-chaos-one-mode-quartic-proof.txt`.
+
