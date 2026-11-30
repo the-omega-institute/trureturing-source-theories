@@ -1,0 +1,6 @@
+These are repo-derived ordinary proofs. The independent analytic reviews below all recorded terminal approvals at attempt 1.
+
+- Theorem 32.1 uses *petz-symmetry-readout-gaussian-poisson.txt* (SHA-256 345a0a869f7413715845aa73f4ce78bd7b5ec8410b002b9569fb66d502fe0939), review 6b0d049a9cd236beb5653687. The literature input is the bound for independent Bernoulli sums. [Le Cam, *An approximation theorem for the Poisson binomial distribution*, Pacific J. Math. 10 (1960), 1181–1197](https://doi.org/10.2140/pjm.1960.10.1181)
+- Theorem 32.2 uses *petz-symmetry-readout-exact-binary-reverse-deficiency.txt* (SHA-256 86f13c8747fda4acf96bbd4a813baa10eb088de8e469586acb5098568aa20a03), review 6b0d055861c28bf69d3be68f, and the existing quantum channels of Theorem 17.2.
+- Theorem 32.3 uses *petz-gaussian-reverse-deficiency-small-signal.txt* (SHA-256 6a80a1bc8ef53fc2b66a578bc63fb65e876d88394efd18fc9f28797e8b8e45fa), review 6b0d061a99e796b268943fd8.
+

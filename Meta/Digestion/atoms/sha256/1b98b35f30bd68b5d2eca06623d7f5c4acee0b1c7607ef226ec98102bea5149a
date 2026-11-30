@@ -1,0 +1,30 @@
+**Theorem 32.1 (Uniform Gaussian–Poisson limit).** Use the faithful two-flag family $Y_{N,\theta}$ of §31 with $0<a_N,b_N<1$, $c_N=\sqrt{1-a_N^2}$ and $s_N=b_Nc_N$. Assume $a_N\to0$, $N(-\log c_N)\to\lambda\in(0,\infty)$ and $N(1-b_N)\to0$. For integers $m=m_N\to\infty$ with $m/N\to0$, record the total $Z$ count and the symmetry outcome on each of $B=\lfloor N/m\rfloor$ blocks using Theorem 31.1, and the lifted single-copy $Z$ outcomes on the remainder. Let $P_{N,\theta}$ be the law of this record. There are Markov kernels in both directions between this record and the experiment
+
+$$
+X\sim\mathcal N(\sqrt{2\lambda}\,\theta,1),\qquad
+F\sim\operatorname{Pois}\big(\lambda(1-\theta^2)/2\big),\qquad X\perp F ,
+\tag{32.1}
+$$
+
+with errors in total variation tending to zero uniformly on $[-1,1]$. Both kernels are independent of $\theta$. At $\theta=\pm1$ the limiting count is zero almost surely.
+
+Proof. The fixed flag-dependent unitary of §31 gives the qubit $\omega_{N,\theta}=(I+s_N X_{\rm P}+a_N\theta Z_{\rm P})/2$ with an independent fair flag, where $X_{\rm P}$ and $Z_{\rm P}$ are Pauli matrices. Write $p=(1+a_N\theta)/2$, $\tau=s_N^2/(1-a_N^2\theta^2)$ and $h=1-\tau$. A block count $K$ is $\operatorname{Bin}(m,p)$. Conditional on $K=k$, a symmetry failure has probability $e_k=1-f_k(\tau)$ for the Dicke polynomial of §31.1, with $A_k=f_k'(1)=k(m-k)/m$. Set
+
+$$
+e_* = h\,\mathbb E A_K
+    = \frac{m-1}{4}(1-s_N^2-a_N^2\theta^2).
+$$
+
+For $0\le j\le m$, the difference $jh-[1-(1-h)^j]$ lies in $[0,j(j-1)h^2/2]$ by summing $1-(1-h)^i\le ih$ over $0\le i<j$. The nonnegative Dicke coefficients therefore give
+
+$$
+\mathbb E|e_K-e_*|
+\le h\,\mathbb E|A_K-\mathbb E A_K|+\tfrac m2 h^2\mathbb E A_K .
+$$
+
+Since $A_K=m/4-(K-m/2)^2/m$, its mean absolute deviation is at most $2[p(1-p)+m(p-1/2)^2]$. Uniformly in $\theta$, $h=O(N^{-1})$, $Na_N^2\to2\lambda$ and $N(1-s_N^2)\to2\lambda$. Coupling the flags conditional on the unchanged $Z$ data now replaces them by independent $\operatorname{Bern}(e_*)$ flags, independent of all $Z$ data, with whole-record error at most $B\mathbb E|e_K-e_*|=O(1/m+m/N)$.
+
+In this comparison experiment the total $Z$ count $S_N$ and total failure count are independent with laws $\operatorname{Bin}(N,p)$ and $\operatorname{Bin}(B,e_*)$. Given the two totals, independent uniform subsets of the $N$ copy positions and $B$ block positions reconstruct the counts, remainder outcomes and flags. This is an exact parameter-independent reverse kernel for the comparison experiment. The failure count has Poisson approximation error at most $B e_*^2=O(m/N)$. Its mean $B e_*$ tends uniformly to $\lambda(1-\theta^2)/2$ because $B(m-1)/N\to1$. Two Poisson means can be compared by adding an independent count of mean equal to their difference. Embed the finite failure count into the nonnegative integers and clip to $B$ on return.
+
+For $S_N$, jitter $(2S_N-N)/\sqrt N$ uniformly within its cell of width $2/\sqrt N$. Stirling's expansion on cell centers $|z|\le M$ gives cell density $(2\pi)^{-1/2}\exp[-(z-a_N\sqrt N\,\theta)^2/2]+o(1)$ uniformly for fixed $M$, since $p=1/2+O(N^{-1/2})$. The means converge uniformly to $\sqrt{2\lambda}\,\theta$. Integrating on bounded cells and using uniform binomial Chebyshev bounds and Gaussian tails gives convergence in total variation. Rounding to the nearest count cell, clipped at the two ends, exactly inverts the jitter on finite count laws. Total variation contracts under rounding. Combining these kernels with the two-total reduction and the whole-record bound gives (32.1) in both directions.
+
