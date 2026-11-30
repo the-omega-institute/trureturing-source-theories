@@ -4198,3 +4198,122 @@ For the $X$-basis one-excitation measurement of §30.3, let $w=(1-s)/2$ and $\et
 Theorems 31.1–31.2 are repo-derived ordinary proofs from *petz-symmetry-assisted-fisher-all-biases.txt* (SHA-256 3c9533af34b857b831d75507687738e91721484ab3d1019444dbdde9dac697f7), approved by independent analytic review 6b0d034eb3fa6d5a7bfae619, attempt 1. The comparison uses *petz-one-excitation-shrinking-bias-block-scale.txt* (SHA-256 278b120be5d1c09985af228f75bc4e7d24879d89aa67333676b1cc5f26ae31d5), independently approved in review 6b0d02899ce971c9cf55c3ec, attempt 1. The literature input is the SLD formula and measurement bound cited in §30.4. Formal coverage of the new results remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 32. Gaussian–Poisson symmetry readout and reverse deficiency
+
+This appendix extends the common physical readout of §31 from Fisher information to the whole record. It uses Theorem 17.2 for the full quantum targets on each sign pair. [§31, PR #91](https://github.com/the-omega-institute/trureturing-source-theories/pull/91)
+
+### 32.1 Two-way limit of the physical record
+
+**Theorem 32.1 (Uniform Gaussian–Poisson limit).** Use the faithful two-flag family $Y_{N,\theta}$ of §31 with $0<a_N,b_N<1$, $c_N=\sqrt{1-a_N^2}$ and $s_N=b_Nc_N$. Assume $a_N\to0$, $N(-\log c_N)\to\lambda\in(0,\infty)$ and $N(1-b_N)\to0$. For integers $m=m_N\to\infty$ with $m/N\to0$, record the total $Z$ count and the symmetry outcome on each of $B=\lfloor N/m\rfloor$ blocks using Theorem 31.1, and the lifted single-copy $Z$ outcomes on the remainder. Let $P_{N,\theta}$ be the law of this record. There are Markov kernels in both directions between this record and the experiment
+
+$$
+X\sim\mathcal N(\sqrt{2\lambda}\,\theta,1),\qquad
+F\sim\operatorname{Pois}\big(\lambda(1-\theta^2)/2\big),\qquad X\perp F ,
+\tag{32.1}
+$$
+
+with errors in total variation tending to zero uniformly on $[-1,1]$. Both kernels are independent of $\theta$. At $\theta=\pm1$ the limiting count is zero almost surely.
+
+Proof. The fixed flag-dependent unitary of §31 gives the qubit $\omega_{N,\theta}=(I+s_N X_{\rm P}+a_N\theta Z_{\rm P})/2$ with an independent fair flag, where $X_{\rm P}$ and $Z_{\rm P}$ are Pauli matrices. Write $p=(1+a_N\theta)/2$, $\tau=s_N^2/(1-a_N^2\theta^2)$ and $h=1-\tau$. A block count $K$ is $\operatorname{Bin}(m,p)$. Conditional on $K=k$, a symmetry failure has probability $e_k=1-f_k(\tau)$ for the Dicke polynomial of §31.1, with $A_k=f_k'(1)=k(m-k)/m$. Set
+
+$$
+e_* = h\,\mathbb E A_K
+    = \frac{m-1}{4}(1-s_N^2-a_N^2\theta^2).
+$$
+
+For $0\le j\le m$, the difference $jh-[1-(1-h)^j]$ lies in $[0,j(j-1)h^2/2]$ by summing $1-(1-h)^i\le ih$ over $0\le i<j$. The nonnegative Dicke coefficients therefore give
+
+$$
+\mathbb E|e_K-e_*|
+\le h\,\mathbb E|A_K-\mathbb E A_K|+\tfrac m2 h^2\mathbb E A_K .
+$$
+
+Since $A_K=m/4-(K-m/2)^2/m$, its mean absolute deviation is at most $2[p(1-p)+m(p-1/2)^2]$. Uniformly in $\theta$, $h=O(N^{-1})$, $Na_N^2\to2\lambda$ and $N(1-s_N^2)\to2\lambda$. Coupling the flags conditional on the unchanged $Z$ data now replaces them by independent $\operatorname{Bern}(e_*)$ flags, independent of all $Z$ data, with whole-record error at most $B\mathbb E|e_K-e_*|=O(1/m+m/N)$.
+
+In this comparison experiment the total $Z$ count $S_N$ and total failure count are independent with laws $\operatorname{Bin}(N,p)$ and $\operatorname{Bin}(B,e_*)$. Given the two totals, independent uniform subsets of the $N$ copy positions and $B$ block positions reconstruct the counts, remainder outcomes and flags. This is an exact parameter-independent reverse kernel for the comparison experiment. The failure count has Poisson approximation error at most $B e_*^2=O(m/N)$. Its mean $B e_*$ tends uniformly to $\lambda(1-\theta^2)/2$ because $B(m-1)/N\to1$. Two Poisson means can be compared by adding an independent count of mean equal to their difference. Embed the finite failure count into the nonnegative integers and clip to $B$ on return.
+
+For $S_N$, jitter $(2S_N-N)/\sqrt N$ uniformly within its cell of width $2/\sqrt N$. Stirling's expansion on cell centers $|z|\le M$ gives cell density $(2\pi)^{-1/2}\exp[-(z-a_N\sqrt N\,\theta)^2/2]+o(1)$ uniformly for fixed $M$, since $p=1/2+O(N^{-1/2})$. The means converge uniformly to $\sqrt{2\lambda}\,\theta$. Integrating on bounded cells and using uniform binomial Chebyshev bounds and Gaussian tails gives convergence in total variation. Rounding to the nearest count cell, clipped at the two ends, exactly inverts the jitter on finite count laws. Total variation contracts under rounding. Combining these kernels with the two-total reduction and the whole-record bound gives (32.1) in both directions.
+
+### 32.2 Exact reverse deficiency on a fixed sign pair
+
+**Theorem 32.2 (Optimal common preparation).** Under Theorem 32.1, fix a known magnitude $0<\theta_0\le1$ and write
+
+$$
+\Delta_N(\theta_0)=\inf_{\mathcal R}\max_{\eta=\pm1}
+ d_{\rm tr}\big(\mathcal R(P_{N,\eta\theta_0}),Y_{N,\eta\theta_0}^{\otimes N}\big),
+ \qquad d_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1 ,
+$$
+
+where a single classical-to-quantum preparation $\mathcal R$ serves both signs. Put $x=\sqrt{2\lambda}\,\theta_0$, $c=e^{-x^2/2}$, $d=\sqrt{1-c^2}$, $\mu=(\mathcal N(x,1)+\mathcal N(-x,1))/2$ and $M(y)=\tanh(xy)$. For $A_\phi(y)=\sqrt{\cos^2\phi+M(y)^2\sin^2\phi}$,
+
+$$
+\lim_{N\to\infty}\Delta_N(\theta_0)=E(x)
+=\tfrac12\max_{0\le\phi\le\pi/2}
+\left[c\cos\phi+d\sin\phi-\mathbb E_\mu A_\phi(Y)\right]>0 .
+\tag{32.2}
+$$
+
+At any maximizing angle $\phi$, the single limiting preparation sends observation $y$ to the logical qubit with Bloch vector
+
+$$
+\big(\cos\phi,\ 0,\ M(y)\sin\phi\big)/A_\phi(y).
+\tag{32.3}
+$$
+
+Every maximizing angle is interior. At $\theta_0=0$ the common target can be prepared exactly.
+
+Proof. Apply a common Hadamard after the exact fair-flag reduction. The qubit is then $(I+s_N Z_{\rm P}+a_N\theta X_{\rm P})/2$. In the notation of Theorem 17.2 the label is $\theta$, the longitudinal coefficient is $\kappa_N=s_N$ and its transverse scale is $a_N$. The source constraint holds because $a_N\le\sqrt{1-s_N^2}$. Equation (17.1) thus has $\nu=2\lambda$ and $\xi=\sqrt{2\lambda}$. Transport the theorem's two channels through flag reduction and restoration. The full limiting targets on the pair are coherent states $|\pm x/2\rangle$ with an independent Poisson count of mean $\lambda(1-\theta_0^2)/2$. The Poisson factor of (32.1) is also common to the two signs. Averaging over the input count and tracing out the output count can only decrease the error. Independently appending the common output count preserves it. These reductions include the deterministic count at $\theta_0=1$.
+
+The coherent-state overlap has modulus $c$. Compressing to the span of the targets and replacing any orthogonal mass by a fixed state in the span is trace preserving and fixes the targets. In a real basis of the span the target Bloch vectors are $(c,0,\pm d)$. Reflect the observation and swap the targets, and average the resulting preparation with the original. Convexity makes the two errors equal and bounds them by the original worst error. Averaging the prepared matrices with their complex conjugates then gives planar Bloch vectors $(u(y),0,v(y))$ with $u$ even, $v$ odd and $u^2+v^2\le1$. The two Gaussian laws have densities $1\pm M$ relative to $\mu$. Thus the reconstructed Bloch vectors are $(U,0,\pm V)$ for $U=\mathbb E_\mu u(Y)$, $V=\mathbb E_\mu M(Y)v(Y)$, and the common error is half the Euclidean distance from $(U,V)$ to $(c,d)$.
+
+In direction $n=(\cos\phi,\sin\phi)$ the support of the attainable $(U,V)$ is $\mathbb E_\mu A_\phi(Y)$ by pointwise maximization over the unit disk. Rule (32.3) realizes it at interior angles. Let $g(\phi)$ be the bracket in (32.2). The support gap $g(\phi)$ lower-bounds twice the reconstruction error. At $\phi=0$ it equals $c-1<0$. At $\phi=\pi/2$ it equals $d-[2\Phi(x)-1]>0$, where $\Phi$ is the standard normal distribution function and $2\Phi(x)-1=\mathbb E_\mu|M(Y)|$ is the Gaussian testing distance in total variation. The square $[-x,x]^2$ lies strictly inside its circumscribing disk up to the four corners, so its Gaussian mass $[2\Phi(x)-1]^2$ is strictly below the disk mass $1-e^{-x^2}=d^2$. The derivative of $A_\phi(Y)$ is bounded in absolute value by $1$ and tends to zero almost surely as $\phi\uparrow\pi/2$, since $M(Y)\ne0$ almost surely. Hence the left derivative of $g$ there is $-c<0$. A maximum lies in the interior, where differentiation of the support gives $g'(\phi)=n'(\phi)\cdot[(c,d)-(U,V)]$ for rule (32.3). Stationarity makes the error vector parallel to $n$, with positive component $g(\phi)$. Its length equals the support gap, proving attainment.
+
+To transfer the optimum to finite $N$, compose the classical forward kernel, the limiting preparation with the common output count, and the quantum reverse channel. Contraction and the triangle inequality give $\Delta_N\le E(x)$ plus the errors of those two simulations. Conversely, compose the classical reverse kernel, any finite-$N$ preparation and the quantum forward channel to get $E(x)\le\Delta_N$ plus the errors in that direction. Both error sums tend to zero. The first composition gives a physical sequence attaining the limit. The full limiting trace distance $d$ strictly exceeds the readout distance even though §31 recovers the asymptotic SLD information increment.
+
+### 32.3 Weak and large displacement
+
+**Theorem 32.3 (Sharp asymptotics).** First take $N\to\infty$ at fixed $\lambda$ and fixed $\theta_0>0$ as in Theorem 32.2. Then vary $x=\sqrt{2\lambda}\,\theta_0$ in the resulting family of limiting experiments. For every maximizing angle $\phi_x$ in (32.2), as $x\downarrow0$,
+
+$$
+E(x)=\frac{x}{2}-\frac{3}{2^{8/3}}x^{5/3}+o(x^{5/3}),
+\qquad \cos\phi_x\sim(x/2)^{1/3}.
+\tag{32.4}
+$$
+
+As $x\to\infty$ in the limiting family, allowing $\lambda$ to grow,
+
+$$
+E(x)\sim\Phi(-x)\sim\frac{e^{-x^2/2}}{\sqrt{2\pi}\,x}.
+\tag{32.5}
+$$
+
+Proof. Write $u=\cos\phi$, $v=\sqrt{1-u^2}$ and subtract the objective in (32.2) from $d$. This gives $2E(x)=d-\min_{0\le u\le1} L_x(u)$ with
+
+$$
+L_x(u)=d(1-v)+(1-c)u+\mathbb E_\mu[\sqrt{u^2+v^2M^2}-u] .
+$$
+
+All terms are nonnegative. Coupling $Y=Z+xS$ with a standard normal $Z$ and an independent fair sign $S$ yields $\mathbb E_\mu M^2\sim x^2$ and $\mathbb E_\mu M^4=O(x^4)$ by domination using $|\tanh(xY)|/x\le |Z|+1$ for $x\le1$. At the trial point $u=(x/2)^{1/3}$, the bound $\sqrt{u^2+t}-u\le t/(2u)$ gives $L_x=O(x^{5/3})$. Since $d(1-v)\ge du^2/2$ and $d\sim x$, every minimizing $u$ is $O(x^{1/3})$. On the event $1\le|Y|\le2$, whose probability is bounded below, $x/2\le|M(Y)|\le2x$ for small $x$. At a minimizer $v\ge1/2$ and the square-root increment equals $v^2M^2/(\sqrt{u^2+v^2M^2}+u)$. Its expectation is bounded below by a positive constant times $x^2/(u+x)$. Thus every minimizer also has $u$ bounded below by a positive constant times $x^{1/3}$.
+
+For $u=r x^{1/3}$ with $r$ in compact subintervals of $(0,\infty)$, the Taylor error after $t/(2u)$ in the square-root increment is at most $t^2/(8u^3)$ in absolute value. With $t=v^2M^2$ this costs $O(x^4/u^3)=O(x^3)$ in expectation. Since $(1-c)u=O(x^{7/3})$ and $d(1-v)=du^2/(1+v)$, uniformly on those intervals
+
+$$
+L_x(r x^{1/3})/x^{5/3}=r^2/2+1/(2r)+o(1).
+$$
+
+The limiting function has unique minimum $3/2^{5/3}$ at $r=2^{-1/3}$. The localization and uniform expansion give the minimizing-angle asymptotic and (32.4), using $d=x+O(x^3)$.
+
+For large $x$, put $q=\Phi(-x)$. Preparing the target selected by the sign of $Y$ incurs error $d q$ at either sign. The triangle inequality and contraction under any common preparation give $d\le 1-2q+2E(x)$. Therefore $q-(1-d)/2\le E(x)\le dq\le q$, with $1-d=e^{-x^2}/(1+d)=o(q)$ by the Gaussian tail asymptotic. This proves (32.5).
+
+### 32.4 Sources and scope
+
+These are repo-derived ordinary proofs. The independent analytic reviews below all recorded terminal approvals at attempt 1.
+
+- Theorem 32.1 uses *petz-symmetry-readout-gaussian-poisson.txt* (SHA-256 345a0a869f7413715845aa73f4ce78bd7b5ec8410b002b9569fb66d502fe0939), review 6b0d049a9cd236beb5653687. The literature input is the bound for independent Bernoulli sums. [Le Cam, *An approximation theorem for the Poisson binomial distribution*, Pacific J. Math. 10 (1960), 1181–1197](https://doi.org/10.2140/pjm.1960.10.1181)
+- Theorem 32.2 uses *petz-symmetry-readout-exact-binary-reverse-deficiency.txt* (SHA-256 86f13c8747fda4acf96bbd4a813baa10eb088de8e469586acb5098568aa20a03), review 6b0d055861c28bf69d3be68f, and the existing quantum channels of Theorem 17.2.
+- Theorem 32.3 uses *petz-gaussian-reverse-deficiency-small-signal.txt* (SHA-256 6a80a1bc8ef53fc2b66a578bc63fb65e876d88394efd18fc9f28797e8b8e45fa), review 6b0d061a99e796b268943fd8.
+
+Lean formalization of the new results remains outstanding.
+
+## 追加锚（本行以下为增补区）

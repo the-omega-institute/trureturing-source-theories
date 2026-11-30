@@ -1,0 +1,34 @@
+**Theorem 32.2 (Optimal common preparation).** Under Theorem 32.1, fix a known magnitude $0<\theta_0\le1$ and write
+
+$$
+\Delta_N(\theta_0)=\inf_{\mathcal R}\max_{\eta=\pm1}
+ d_{\rm tr}\big(\mathcal R(P_{N,\eta\theta_0}),Y_{N,\eta\theta_0}^{\otimes N}\big),
+ \qquad d_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1 ,
+$$
+
+where a single classical-to-quantum preparation $\mathcal R$ serves both signs. Put $x=\sqrt{2\lambda}\,\theta_0$, $c=e^{-x^2/2}$, $d=\sqrt{1-c^2}$, $\mu=(\mathcal N(x,1)+\mathcal N(-x,1))/2$ and $M(y)=\tanh(xy)$. For $A_\phi(y)=\sqrt{\cos^2\phi+M(y)^2\sin^2\phi}$,
+
+$$
+\lim_{N\to\infty}\Delta_N(\theta_0)=E(x)
+=\tfrac12\max_{0\le\phi\le\pi/2}
+\left[c\cos\phi+d\sin\phi-\mathbb E_\mu A_\phi(Y)\right]>0 .
+\tag{32.2}
+$$
+
+At any maximizing angle $\phi$, the single limiting preparation sends observation $y$ to the logical qubit with Bloch vector
+
+$$
+\big(\cos\phi,\ 0,\ M(y)\sin\phi\big)/A_\phi(y).
+\tag{32.3}
+$$
+
+Every maximizing angle is interior. At $\theta_0=0$ the common target can be prepared exactly.
+
+Proof. Apply a common Hadamard after the exact fair-flag reduction. The qubit is then $(I+s_N Z_{\rm P}+a_N\theta X_{\rm P})/2$. In the notation of Theorem 17.2 the label is $\theta$, the longitudinal coefficient is $\kappa_N=s_N$ and its transverse scale is $a_N$. The source constraint holds because $a_N\le\sqrt{1-s_N^2}$. Equation (17.1) thus has $\nu=2\lambda$ and $\xi=\sqrt{2\lambda}$. Transport the theorem's two channels through flag reduction and restoration. The full limiting targets on the pair are coherent states $|\pm x/2\rangle$ with an independent Poisson count of mean $\lambda(1-\theta_0^2)/2$. The Poisson factor of (32.1) is also common to the two signs. Averaging over the input count and tracing out the output count can only decrease the error. Independently appending the common output count preserves it. These reductions include the deterministic count at $\theta_0=1$.
+
+The coherent-state overlap has modulus $c$. Compressing to the span of the targets and replacing any orthogonal mass by a fixed state in the span is trace preserving and fixes the targets. In a real basis of the span the target Bloch vectors are $(c,0,\pm d)$. Reflect the observation and swap the targets, and average the resulting preparation with the original. Convexity makes the two errors equal and bounds them by the original worst error. Averaging the prepared matrices with their complex conjugates then gives planar Bloch vectors $(u(y),0,v(y))$ with $u$ even, $v$ odd and $u^2+v^2\le1$. The two Gaussian laws have densities $1\pm M$ relative to $\mu$. Thus the reconstructed Bloch vectors are $(U,0,\pm V)$ for $U=\mathbb E_\mu u(Y)$, $V=\mathbb E_\mu M(Y)v(Y)$, and the common error is half the Euclidean distance from $(U,V)$ to $(c,d)$.
+
+In direction $n=(\cos\phi,\sin\phi)$ the support of the attainable $(U,V)$ is $\mathbb E_\mu A_\phi(Y)$ by pointwise maximization over the unit disk. Rule (32.3) realizes it at interior angles. Let $g(\phi)$ be the bracket in (32.2). The support gap $g(\phi)$ lower-bounds twice the reconstruction error. At $\phi=0$ it equals $c-1<0$. At $\phi=\pi/2$ it equals $d-[2\Phi(x)-1]>0$, where $\Phi$ is the standard normal distribution function and $2\Phi(x)-1=\mathbb E_\mu|M(Y)|$ is the Gaussian testing distance in total variation. The square $[-x,x]^2$ lies strictly inside its circumscribing disk up to the four corners, so its Gaussian mass $[2\Phi(x)-1]^2$ is strictly below the disk mass $1-e^{-x^2}=d^2$. The derivative of $A_\phi(Y)$ is bounded in absolute value by $1$ and tends to zero almost surely as $\phi\uparrow\pi/2$, since $M(Y)\ne0$ almost surely. Hence the left derivative of $g$ there is $-c<0$. A maximum lies in the interior, where differentiation of the support gives $g'(\phi)=n'(\phi)\cdot[(c,d)-(U,V)]$ for rule (32.3). Stationarity makes the error vector parallel to $n$, with positive component $g(\phi)$. Its length equals the support gap, proving attainment.
+
+To transfer the optimum to finite $N$, compose the classical forward kernel, the limiting preparation with the common output count, and the quantum reverse channel. Contraction and the triangle inequality give $\Delta_N\le E(x)$ plus the errors of those two simulations. Conversely, compose the classical reverse kernel, any finite-$N$ preparation and the quantum forward channel to get $E(x)\le\Delta_N$ plus the errors in that direction. Both error sums tend to zero. The first composition gives a physical sequence attaining the limit. The full limiting trace distance $d$ strictly exceeds the readout distance even though §31 recovers the asymptotic SLD information increment.
+
