@@ -1,0 +1,6 @@
+### 31.3 One-excitation comparison and provenance
+
+For the $X$-basis one-excitation measurement of §30.3, let $w=(1-s)/2$ and $\eta=a^2\theta^2/(1-s^2)$. Its exact block efficiency relative to $mQ$ is $(1-w)^{m-2}(m-1)\eta/[1+(m-1)\eta]$ for $m\ge2$. The external outcome has zero score since the total one-excitation probability is $m(1-w)^{m-1}w$. Even optimized partitions of that measurement lose to the $Z$ product when $N\theta_N^6\to0$ along nonzero shrinking biases. The projective refinement in §31.1 keeps the $Z$ count and obtains the positive increment from the conditional symmetry readout, including in that regime.
+
+Theorems 31.1–31.2 are repo-derived ordinary proofs from *petz-symmetry-assisted-fisher-all-biases.txt* (SHA-256 3c9533af34b857b831d75507687738e91721484ab3d1019444dbdde9dac697f7), approved by independent analytic review 6b0d034eb3fa6d5a7bfae619, attempt 1. The comparison uses *petz-one-excitation-shrinking-bias-block-scale.txt* (SHA-256 278b120be5d1c09985af228f75bc4e7d24879d89aa67333676b1cc5f26ae31d5), independently approved in review 6b0d02899ce971c9cf55c3ec, attempt 1. The literature input is the SLD formula and measurement bound cited in §30.4. Formal coverage of the new results remains outstanding.
+

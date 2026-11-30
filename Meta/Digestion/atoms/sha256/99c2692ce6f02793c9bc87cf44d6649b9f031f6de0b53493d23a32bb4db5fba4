@@ -1,0 +1,37 @@
+**Theorem 31.1 (Common projective refinement).** For every integer $m\ge1$, let $\Pi_k$ project onto the words with $k$ plus signs in the $Z$ basis and let $P_{\rm sym}$ project onto the fully permutation-symmetric subspace. The joint projectors $P_{\rm sym}\Pi_k$ and $(I-P_{\rm sym})\Pi_k$ lift to a physical projective measurement on $m$ copies of $Y_\theta$. The measurement is independent of $\theta$ and has exactly equal information $I_m$ at the two signs of every magnitude. Its count marginal has information $mI_Z$, and
+
+$$
+(m-1)\tau^{2m-1}(Q-I_Z)\le I_m-mI_Z\le m(Q-I_Z).
+\tag{31.1}
+$$
+
+At $\theta=0$ it gives $I_m=mI_Z=mQ$.
+
+Proof. Every tensor permutation preserves the weight, and its group average is $P_{\rm sym}$, so $P_{\rm sym}$ commutes with each $\Pi_k$. The joint projectors are orthogonal and sum to the identity. Each projector $E$ lifts as $(U^{\otimes m})^\dagger(E\otimes I_{F^{\otimes m}})U^{\otimes m}$, with the qubit and flag factors grouped for the tensor product. On the qubits, $X^{\otimes m}$ exchanges $\omega_\theta^{\otimes m}$ and $\omega_{-\theta}^{\otimes m}$ and relabels $k$ as $m-k$ while preserving $P_{\rm sym}$. Thus the two laws agree after relabeling, and the local probability derivatives agree up to the sign from reversing the parameter.
+
+The count $K$ is binomial with parameters $m,p$, so its information is $m(p')^2/[p(1-p)]=mI_Z$. In weight $k$ the invariant space is spanned by the normalized Dicke sum of the $\binom{m}{k}$ words. For a fixed row word there are $\binom{k}{j}\binom{m-k}{j}$ column words at $j$ exchanges of a plus and a minus. Each corresponding tensor matrix entry is $p^{k-j}(1-p)^{m-k-j}(s/2)^{2j}=p^k(1-p)^{m-k}\tau^j$. Taking the Dicke expectation and dividing by the count probability gives the conditional symmetric-outcome probability
+
+$$
+f_k(\tau)=\frac{\sum_{j=0}^{\min(k,m-k)}\binom{k}{j}\binom{m-k}{j}\tau^j}{\binom{m}{k}},
+\qquad f_k(1)=1,\qquad A_k:=f_k'(1)=\frac{k(m-k)}m.
+$$
+
+Indeed $A_k$ is the expected number of elements of a uniform $k$-subset outside the fixed row's plus set, with inclusion probability $k/m$ at each of the $m-k$ sites. For $0<k<m$ both the constant and a positive-degree coefficient are positive, giving $0<f_k(\tau)<1$. At $k=0,m$ the conditional outcome is deterministic and adds zero information.
+
+The conditional binary score has mean zero at each count. The Fisher chain rule therefore gives the exact increment
+
+$$
+I_m-mI_Z=(\tau')^2\sum_{k=1}^{m-1}\Pr(K=k)
+\frac{f_k'(\tau)^2}{f_k(\tau)(1-f_k(\tau))},
+\qquad \tau'=\frac{2a^2\theta s^2}{D^2}.
+\tag{31.2}
+$$
+
+Nonnegative coefficients and degree at most $m$ give $f'_k(\tau)\ge\tau^{m-1}A_k$. The inequality $1-\tau^j\le j(1-\tau)$ gives $1-f_k(\tau)\le(1-\tau)A_k$. Since $f_k(\tau)\le1$, each quotient in (31.2) is at least $\tau^{2m-2}A_k/(1-\tau)$. Counting ordered plus-minus site pairs gives $\mathbb E[A_K]=(m-1)p(1-p)$. Using $p(1-p)=D/4$ and $1-\tau=R/D$ yields
+
+$$
+\frac{(\tau')^2p(1-p)}{1-\tau}=\tau(Q-I_Z),
+$$
+
+which gives the lower bound in (31.1). The qubit SLD formula in §30 gives $Q$. The sum of the one-copy SLDs is an SLD on the product and has squared expectation $mQ$ since each SLD has mean zero. The pointwise SLD bound on classical information gives the upper bound, including for physical POVMs because adjoining the independent fair flags leaves the SLD information unchanged. At zero bias $\tau'=0$ and $Q=I_Z$.
+

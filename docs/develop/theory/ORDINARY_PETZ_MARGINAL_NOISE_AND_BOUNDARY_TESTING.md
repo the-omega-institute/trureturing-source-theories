@@ -4102,3 +4102,99 @@ The literature inputs are the pointwise SLD measurement bound and attainment, th
 The Lean draft *PetzTwoFlagCommonFisherDesign.draft.lean* concerns the finite qubit POVM envelope, and the separate *PetzAdaptiveFisherChain.lean* source concerns the finite classical score and overlap argument. Formal coverage of the three physical theorems remains outstanding. The exact adaptive optimum within the bounds of Theorem 30.2 also remains open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 31. Common projective recovery of the SLD Fisher increment at every bias scale
+
+This section extends §30.3 to the Fisher increment over Pauli $Z$ uniformly in the bias, using a joint readout of the $Z$ count and permutation symmetry.
+
+### 31.1 Physical measurement and exact finite-block bounds
+
+Use the faithful two-flag ordinary Petz family $Y_\theta$ of §§28 and 30, with $0<a,b<1$, $c=\sqrt{1-a^2}$, $s=bc$ and $|\theta|\le1$. The flag blocks are $(I+sX\pm a\theta Z)/4$. The fixed unitary $U$ that applies $X$ on the minus flag gives $\omega_\theta\otimes I_F/2$, where $\omega_\theta=(I+sX+a\theta Z)/2$ and $I_F$ is the flag identity. The unprocessed retained qubit is $(I+sX)/2$ at every $\theta$. Its readout alone has zero Fisher information at any copy count, as does the flag alone. Use Fisher information for the local parameter $\theta$, with the design held fixed and inward derivatives at the endpoints.
+
+Put $p=(1+a\theta)/2$, $D=1-a^2\theta^2$, $R=D-s^2$ and $\tau=s^2/D$. Here $R=a^2(1-\theta^2)+c^2(1-b^2)>0$ even at $|\theta|=1$, so $0<\tau<1$. The one-copy $Z$ and symmetric logarithmic derivative (SLD) informations are respectively
+
+$$
+I_Z=\frac{a^2}{D},\qquad Q=\frac{a^2(1-s^2)}{R},\qquad
+Q-I_Z=\frac{s^2a^4\theta^2}{DR}.
+$$
+
+**Theorem 31.1 (Common projective refinement).** For every integer $m\ge1$, let $\Pi_k$ project onto the words with $k$ plus signs in the $Z$ basis and let $P_{\rm sym}$ project onto the fully permutation-symmetric subspace. The joint projectors $P_{\rm sym}\Pi_k$ and $(I-P_{\rm sym})\Pi_k$ lift to a physical projective measurement on $m$ copies of $Y_\theta$. The measurement is independent of $\theta$ and has exactly equal information $I_m$ at the two signs of every magnitude. Its count marginal has information $mI_Z$, and
+
+$$
+(m-1)\tau^{2m-1}(Q-I_Z)\le I_m-mI_Z\le m(Q-I_Z).
+\tag{31.1}
+$$
+
+At $\theta=0$ it gives $I_m=mI_Z=mQ$.
+
+Proof. Every tensor permutation preserves the weight, and its group average is $P_{\rm sym}$, so $P_{\rm sym}$ commutes with each $\Pi_k$. The joint projectors are orthogonal and sum to the identity. Each projector $E$ lifts as $(U^{\otimes m})^\dagger(E\otimes I_{F^{\otimes m}})U^{\otimes m}$, with the qubit and flag factors grouped for the tensor product. On the qubits, $X^{\otimes m}$ exchanges $\omega_\theta^{\otimes m}$ and $\omega_{-\theta}^{\otimes m}$ and relabels $k$ as $m-k$ while preserving $P_{\rm sym}$. Thus the two laws agree after relabeling, and the local probability derivatives agree up to the sign from reversing the parameter.
+
+The count $K$ is binomial with parameters $m,p$, so its information is $m(p')^2/[p(1-p)]=mI_Z$. In weight $k$ the invariant space is spanned by the normalized Dicke sum of the $\binom{m}{k}$ words. For a fixed row word there are $\binom{k}{j}\binom{m-k}{j}$ column words at $j$ exchanges of a plus and a minus. Each corresponding tensor matrix entry is $p^{k-j}(1-p)^{m-k-j}(s/2)^{2j}=p^k(1-p)^{m-k}\tau^j$. Taking the Dicke expectation and dividing by the count probability gives the conditional symmetric-outcome probability
+
+$$
+f_k(\tau)=\frac{\sum_{j=0}^{\min(k,m-k)}\binom{k}{j}\binom{m-k}{j}\tau^j}{\binom{m}{k}},
+\qquad f_k(1)=1,\qquad A_k:=f_k'(1)=\frac{k(m-k)}m.
+$$
+
+Indeed $A_k$ is the expected number of elements of a uniform $k$-subset outside the fixed row's plus set, with inclusion probability $k/m$ at each of the $m-k$ sites. For $0<k<m$ both the constant and a positive-degree coefficient are positive, giving $0<f_k(\tau)<1$. At $k=0,m$ the conditional outcome is deterministic and adds zero information.
+
+The conditional binary score has mean zero at each count. The Fisher chain rule therefore gives the exact increment
+
+$$
+I_m-mI_Z=(\tau')^2\sum_{k=1}^{m-1}\Pr(K=k)
+\frac{f_k'(\tau)^2}{f_k(\tau)(1-f_k(\tau))},
+\qquad \tau'=\frac{2a^2\theta s^2}{D^2}.
+\tag{31.2}
+$$
+
+Nonnegative coefficients and degree at most $m$ give $f'_k(\tau)\ge\tau^{m-1}A_k$. The inequality $1-\tau^j\le j(1-\tau)$ gives $1-f_k(\tau)\le(1-\tau)A_k$. Since $f_k(\tau)\le1$, each quotient in (31.2) is at least $\tau^{2m-2}A_k/(1-\tau)$. Counting ordered plus-minus site pairs gives $\mathbb E[A_K]=(m-1)p(1-p)$. Using $p(1-p)=D/4$ and $1-\tau=R/D$ yields
+
+$$
+\frac{(\tau')^2p(1-p)}{1-\tau}=\tau(Q-I_Z),
+$$
+
+which gives the lower bound in (31.1). The qubit SLD formula in §30 gives $Q$. The sum of the one-copy SLDs is an SLD on the product and has squared expectation $mQ$ since each SLD has mean zero. The pointwise SLD bound on classical information gives the upper bound, including for physical POVMs because adjoining the independent fair flags leaves the SLD information unchanged. At zero bias $\tau'=0$ and $Q=I_Z$.
+
+### 31.2 Uniform recovery and the sharp shrinking-bias coefficient
+
+**Theorem 31.2 (All-bias SLD increment).** In the faithful window $a\to0$, $N(-\log c)\to\lambda\in(0,\infty)$ and $N(1-b)\to0$, take any integer block sizes $m=m_N\to\infty$ with $m/N\to0$. Apply Theorem 31.1 to $\lfloor N/m\rfloor$ disjoint blocks and the same physically lifted single-copy $Z$ readout to every remaining copy. Let $I_N^{\rm part}$ be the information of this partition. Then, uniformly for $0<|\theta|\le1$,
+
+$$
+\frac{I_N^{\rm part}-NI_Z}{N(Q-I_Z)}\longrightarrow1,
+\qquad
+\frac{I_N^{\rm coll}-NI_Z}{N(Q-I_Z)}\longrightarrow1,
+$$
+
+where $I_N^{\rm coll}$ is the common collective optimum of §30 at the nominal pair $\pm|\theta|$. At zero bias both informations equal $NQ$ exactly. For every nonzero shrinking magnitude $|\theta_N|\to0$, the common product optimum is eventually $I_N^{\rm prod}=NI_Z$ and
+
+$$
+\frac{I_N^{\rm part}-I_N^{\rm prod}}{\theta_N^2}\longrightarrow2\lambda,
+\qquad
+\frac{I_N^{\rm coll}-I_N^{\rm prod}}{\theta_N^2}\longrightarrow2\lambda.
+\tag{31.3}
+$$
+
+Proof. The partition and the $r_N=N-m\lfloor N/m\rfloor$ remainder positions are fixed independently of the magnitude, the sign and all outcomes. The remainder uses identical projectors on each physical copy, reporting the product of the flag sign and the original qubit's $Z$ sign. Its information is $r_N I_Z$. Independent score variances add, so $I_N^{\rm part}-NI_Z=\lfloor N/m\rfloor(I_m-mI_Z)$, and the partition is exactly common. By (31.1) the first ratio is at least $(1-r_N/N)(1-1/m)\tau^{2m-1}$. The collective ratio is at least the partition ratio and at most one by the pointwise bound $NQ$.
+
+In this window $Na^2\to2\lambda$ and $1-s^2=a^2+c^2(1-b^2)=O(1/N)$. Uniformly on $|\theta|\le1$, $1-\tau\le(1-s^2)/(1-a^2)$. Thus each ratio's deficit from one is bounded by
+
+$$
+\frac{r_N}{N}+\frac1m+(2m-1)\frac{1-s^2}{1-a^2}
+=O\!\left(\frac1m+\frac mN\right).
+$$
+
+This bound applies even to arbitrarily small nonzero biases. At zero, the finite-block equality and the remainder give $NQ$, which also bounds the optimum. For shrinking bias, Theorem 30.1 applies in its $Z$ branch eventually because $(1-s)/(a^2(1+s))=(1-s^2)/[a^2(1+s)^2]\ge1/4$. In the same limit $D\to1$, $s^2\to1$ and $R/a^2=1-\theta_N^2+c^2(1-b^2)/a^2\to1$. Consequently
+
+$$
+\frac{N(Q-I_Z)}{\theta_N^2}=\frac{(Na^2)s^2}{D(R/a^2)}\longrightarrow2\lambda .
+$$
+
+The uniform squeeze gives (31.3), with sharpness from the collective SLD upper bound.
+
+### 31.3 One-excitation comparison and provenance
+
+For the $X$-basis one-excitation measurement of §30.3, let $w=(1-s)/2$ and $\eta=a^2\theta^2/(1-s^2)$. Its exact block efficiency relative to $mQ$ is $(1-w)^{m-2}(m-1)\eta/[1+(m-1)\eta]$ for $m\ge2$. The external outcome has zero score since the total one-excitation probability is $m(1-w)^{m-1}w$. Even optimized partitions of that measurement lose to the $Z$ product when $N\theta_N^6\to0$ along nonzero shrinking biases. The projective refinement in §31.1 keeps the $Z$ count and obtains the positive increment from the conditional symmetry readout, including in that regime.
+
+Theorems 31.1–31.2 are repo-derived ordinary proofs from *petz-symmetry-assisted-fisher-all-biases.txt* (SHA-256 3c9533af34b857b831d75507687738e91721484ab3d1019444dbdde9dac697f7), approved by independent analytic review 6b0d034eb3fa6d5a7bfae619, attempt 1. The comparison uses *petz-one-excitation-shrinking-bias-block-scale.txt* (SHA-256 278b120be5d1c09985af228f75bc4e7d24879d89aa67333676b1cc5f26ae31d5), independently approved in review 6b0d02899ce971c9cf55c3ec, attempt 1. The literature input is the SLD formula and measurement bound cited in §30.4. Formal coverage of the new results remains outstanding.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,34 @@
+**Theorem 31.2 (All-bias SLD increment).** In the faithful window $a\to0$, $N(-\log c)\to\lambda\in(0,\infty)$ and $N(1-b)\to0$, take any integer block sizes $m=m_N\to\infty$ with $m/N\to0$. Apply Theorem 31.1 to $\lfloor N/m\rfloor$ disjoint blocks and the same physically lifted single-copy $Z$ readout to every remaining copy. Let $I_N^{\rm part}$ be the information of this partition. Then, uniformly for $0<|\theta|\le1$,
+
+$$
+\frac{I_N^{\rm part}-NI_Z}{N(Q-I_Z)}\longrightarrow1,
+\qquad
+\frac{I_N^{\rm coll}-NI_Z}{N(Q-I_Z)}\longrightarrow1,
+$$
+
+where $I_N^{\rm coll}$ is the common collective optimum of §30 at the nominal pair $\pm|\theta|$. At zero bias both informations equal $NQ$ exactly. For every nonzero shrinking magnitude $|\theta_N|\to0$, the common product optimum is eventually $I_N^{\rm prod}=NI_Z$ and
+
+$$
+\frac{I_N^{\rm part}-I_N^{\rm prod}}{\theta_N^2}\longrightarrow2\lambda,
+\qquad
+\frac{I_N^{\rm coll}-I_N^{\rm prod}}{\theta_N^2}\longrightarrow2\lambda.
+\tag{31.3}
+$$
+
+Proof. The partition and the $r_N=N-m\lfloor N/m\rfloor$ remainder positions are fixed independently of the magnitude, the sign and all outcomes. The remainder uses identical projectors on each physical copy, reporting the product of the flag sign and the original qubit's $Z$ sign. Its information is $r_N I_Z$. Independent score variances add, so $I_N^{\rm part}-NI_Z=\lfloor N/m\rfloor(I_m-mI_Z)$, and the partition is exactly common. By (31.1) the first ratio is at least $(1-r_N/N)(1-1/m)\tau^{2m-1}$. The collective ratio is at least the partition ratio and at most one by the pointwise bound $NQ$.
+
+In this window $Na^2\to2\lambda$ and $1-s^2=a^2+c^2(1-b^2)=O(1/N)$. Uniformly on $|\theta|\le1$, $1-\tau\le(1-s^2)/(1-a^2)$. Thus each ratio's deficit from one is bounded by
+
+$$
+\frac{r_N}{N}+\frac1m+(2m-1)\frac{1-s^2}{1-a^2}
+=O\!\left(\frac1m+\frac mN\right).
+$$
+
+This bound applies even to arbitrarily small nonzero biases. At zero, the finite-block equality and the remainder give $NQ$, which also bounds the optimum. For shrinking bias, Theorem 30.1 applies in its $Z$ branch eventually because $(1-s)/(a^2(1+s))=(1-s^2)/[a^2(1+s)^2]\ge1/4$. In the same limit $D\to1$, $s^2\to1$ and $R/a^2=1-\theta_N^2+c^2(1-b^2)/a^2\to1$. Consequently
+
+$$
+\frac{N(Q-I_Z)}{\theta_N^2}=\frac{(Na^2)s^2}{D(R/a^2)}\longrightarrow2\lambda .
+$$
+
+The uniform squeeze gives (31.3), with sharpness from the collective SLD upper bound.
+
