@@ -1,0 +1,52 @@
+**Theorem 19.1 (Exact heat matches and resolvent order).** Fix $p\ge1$ labelled ports, $q\ge1$ hidden vertices, and an arbitrary positive mass at each of the $p+q$ labelled vertices. Let $d=2q-1$, fix ages $0=t_0<t_1<\cdots<t_{d-1}$, and fix a center $a>0$ and offsets $0\le u_0<\cdots<u_d$. For every sufficiently small $\varepsilon>0$ there are two complete networks on these vertices with those masses and strictly positive conductances. Their full port heat matrices agree at every $t_i$. The varying rates are $a+\varepsilon u_j$ with $j$ odd in the plus network and $j$ even in the minus network. The other positive rates can be held fixed and common, and all positive rates are above $a/2$.
+
+Write $M=\operatorname{diag}(m_i)$, $L_\pm=M^{-1/2}K_\pm M^{-1/2}$ for the mass-normalized stiffnesses, and $B=M^{-1/2}J$ for the physical port insertion, where $J$ inserts coordinates at the labelled ports. With $e_0=M^{1/2}\mathbf 1/\sqrt{\sum_i m_i}$ and $P_0=I-e_0e_0^\top$, the centered resolvent is $R_{c,\pm}(z)=B^\top P_0(L_\pm|_{e_0^\perp}+zI)^{-1}P_0B$ for $z\ge0$. Its difference has the form $R_{c,+}(z)-R_{c,-}(z)=\mathcal V D_\varepsilon(a+z)$ for a fixed nonzero positive semidefinite rank-one matrix $\mathcal V$. For $p\ge2$ the direction can be chosen so that a prescribed nonzero zero-sum port current $f$ has $f^\top\mathcal V f>0$.
+
+There are signed weights $w_j(\varepsilon)$, positive at odd $j$ and negative at even $j$, whose positive and negative parts each have total mass one, with
+$$
+D_\varepsilon(b)=\sum_{j=0}^{d}\frac{w_j(\varepsilon)}{b+\varepsilon u_j}.
+$$
+
+Define
+$$
+\begin{aligned}
+P(t)&=\prod_{i=0}^{d-1}(t-t_i), & I(b)&=\int_0^\infty e^{-bt}P(t)\,dt\quad(\Re b>0),\\
+S&=\sum_{j\ {\rm odd}}\frac{1}{\prod_{i\ne j}(u_j-u_i)}, & C&=\frac{(-1)^d}{d!\,S}.
+\end{aligned}
+$$
+
+Let $W$ be uniform on the $d$-dimensional simplex $\{w_j\ge0,\ \sum_{j=0}^d w_j=1\}$ and $Z=\sum_j W_j u_j$. For any $b_0>0$ let $k$ be the vanishing order of $I$ at $b_0$, with $k=0$ if $I(b_0)\ne0$. Then
+$$
+\lim_{\varepsilon\downarrow0}\frac{D_\varepsilon(b_0+\varepsilon\xi)}{\varepsilon^{d+k}}
+=\frac{C I^{(k)}(b_0)}{k!}\,\mathbb E[(\xi+Z)^k]
+$$
+uniformly on compact complex $\xi$ sets. At $b=b_0$ the order is exactly $d+k$. The largest possible order is $2d-1=4q-3$ for every allowed offset layout. For any $b_0\ge a$ it is attained by taking the positive ages to be the zeros in $t$ of $L_{d-1}^{(1)}(b_0t)$. At $b_0=a$ this is an assertion about the centered zero-frequency response $B^\top L_\pm^\dagger B$.
+
+**Proof.** Form the $d$ by $d+1$ matrix $A_{ij}=e^{-\varepsilon t_i u_j}$. Each maximal minor in increasing column order is nonzero. Otherwise a nonzero combination of $d$ exponential functions with distinct real exponents would vanish at the $d$ distinct ages. Dividing by the first exponential, differentiating and applying Rolle induction gives at most $d-1$ real zeros, including multiplicities. The leading term of a maximal minor as $\varepsilon\to0$ has sign $\sigma=(-1)^{d(d-1)/2}$, as computed below. Thus this is the common sign for $\varepsilon>0$. For $A_{\widehat j}$ with column $j$ omitted, set
+$$
+w_j(\varepsilon)=\frac{\sigma(-1)^{d+j}\det A_{\widehat j}}{\mathcal N(\varepsilon)},
+\qquad
+\mathcal N(\varepsilon)=\sum_{j\ {\rm odd}}\sigma\det A_{\widehat j}.
+$$
+The cofactor vector is in the nullspace of $A$. Since $d$ is odd, odd weights are positive. The $t_0=0$ row implies $\sum_j w_j=0$, so each sign gives a probability law on $q$ rates. The other rows give exact heat matches after multiplication by $e^{-at_i}$.
+
+Use the archived fixed-mass physical realization from §§3–4 of the source named in §19.3. In its construction $G=J^\top P_0J\succ0$ because there is positive hidden mass, and $V=P_0JG^{-1/2}$ is an isometry. Choose a unit eigenvector $h$ of $G$ with eigenvalue $g>0$. For a prescribed zero-sum $f$, take $h=M_B^{-1/2}f/\|M_B^{-1/2}f\|$, where $M_B$ is the diagonal port mass matrix. The zero-sum equation gives $Gh=h$. Set $e=Vh$ and $Y=e_0^\perp\cap(\operatorname{ran}V)^\perp$, of dimension $q-1$. On the block $\operatorname{span}\{e\}\oplus Y$ choose, for each law, an orthonormal basis whose coordinates along $e$ are the square roots of that law's weights. Such a basis exists since this vector of square roots has unit norm. Assign the corresponding rates to its eigenvectors. On the remaining $p-1$ directions in $\operatorname{ran}V$ orthogonal to $e$, use a common orthonormal basis and fixed distinct spectator rates sufficiently close to and strictly above $a$. These are disjoint from the varying rates for sufficiently small $\varepsilon$. Give $e_0$ eigenvalue zero.
+
+The norm of $L_\pm-aP_0$ is the largest positive-rate deviation from $a$. Choose the deviations smaller than both $a/2$ and $a\min_{i<j}(e_0)_i(e_0)_j$. The off-diagonal entries of $aP_0$ are $-a(e_0)_i(e_0)_j$, so all off-diagonal entries of $L_\pm$ are strictly negative. The matrices $K_\pm=M^{1/2}L_\pm M^{1/2}$ have zero row sums and therefore are stiffnesses with strictly positive conductances. Since $J^\top Y=0$ and $J^\top e=\sqrt g\,h$, compression with $B$ turns the varying scalar response into the corresponding matrix response with $\mathcal V=g(M_B^{-1/2}h)(M_B^{-1/2}h)^\top$. This also gives $f^\top\mathcal V f=g\|M_B^{-1/2}f\|^2$ for the dipole choice. The common spectator terms and the common stationary term cancel. At $z>0$ the stationary term of the uncentered resolvent is $\mathbf 1_B\mathbf 1_B^\top/(z\sum_i m_i)$.
+
+Append a last row at age $t$ to $A$ and call the square determinant $H_\varepsilon(t)$. Then $F_\varepsilon(t)=\sum_j w_j(\varepsilon)e^{-\varepsilon t u_j}=\sigma H_\varepsilon(t)/\mathcal N(\varepsilon)$. In the Cauchy–Binet expansion the term indexed by $0\le m_0<\cdots<m_d$ is
+$$
+\frac{(-\varepsilon)^{\sum_j m_j}}{\prod_j m_j!}
+\det[x_i^{m_j}]_{i,j=0}^{d}\det[u_i^{m_j}]_{i,j=0}^{d},
+\qquad (x_0,\ldots,x_d)=(t_0,\ldots,t_{d-1},t).
+$$
+For a fixed Taylor coefficient this is ordinary Cauchy–Binet on truncated exponential series. The same calculation for a maximal minor uses $d$ indices, with leading list $0,\ldots,d-1$. Write $\Delta$ for the increasing-order Vandermonde product. The smallest exponent in $H_\varepsilon$ is $d(d+1)/2$, with coefficient
+$(-1)^{d(d+1)/2}\Delta(t_0,\ldots,t_{d-1})P(t)\Delta(u_0,\ldots,u_d)/\prod_{j=0}^{d}j!$.
+For $\mathcal N$ the smallest exponent is $d(d-1)/2$ with coefficient $\Delta(t_0,\ldots,t_{d-1})\sum_{j\ {\rm odd}}\Delta(u_{\widehat j})/\prod_{j=0}^{d-1}j!$. For odd $j$ the omitted-node ratio is $\Delta(u_{\widehat j})/\Delta(u)=1/\prod_{i\ne j}(u_j-u_i)>0$. Thus $S>0$, and the leading term of $F_\varepsilon$ is $C\varepsilon^d P(t)$.
+
+At order $d(d+1)/2+\ell$ the time determinant is divisible by $P(t)$ and has degree at most $d+\ell$ in $t$ because $m_d\le d+\ell$. After division by the scalar normalizer, the coefficient of order $\varepsilon^\ell$ in $F_\varepsilon/(C\varepsilon^d)$ is $P(t)$ times a polynomial of degree at most $\ell$. The coefficient of $t^\ell$ in that polynomial comes only from $(0,\ldots,d-1,d+\ell)$. Expansion in the last column gives the node determinant divided by $\Delta(u)$ as $\sum_j u_j^{d+\ell}/\prod_{i\ne j}(u_j-u_i)=h_\ell(u)$, the complete homogeneous polynomial. Indeed the generating function is $\prod_j(1-u_j y)^{-1}$ by partial fractions, with zero offsets allowed by continuity. The factorial and sign ratio is $(-1)^\ell d!/(d+\ell)!$. The simplex beta integral gives $\mathbb E\prod_j W_j^{\alpha_j}=d!\prod_j\alpha_j!/(d+\ell)!$ for $\sum_j\alpha_j=\ell$. Multinomial expansion now gives the coefficient of $t^\ell$ as $(-1)^\ell\mathbb E Z^\ell/\ell!$.
+
+Integrate $F_\varepsilon(t)$ against $e^{-(b_0+\varepsilon\xi)t}$. For fixed compact complex $\xi$ sets and $\varepsilon$ in a sufficiently small disk, the exponential stays integrable, even after taking any fixed finite number of derivatives in $\varepsilon$. In detail, the finite sums defining $H_\varepsilon$ and its derivatives grow at most as a polynomial times $e^{c|\varepsilon|t}$ for fixed $c$, since all ages except the last are fixed. Taylor's integral remainder after removing its vanishing power of $\varepsilon$ keeps that bound, and the analytic normalizer with its vanishing power removed is nonzero near zero. This justifies expansion under the integral, uniformly on those compact sets. Multiplication by $e^{-\varepsilon\xi t}$ changes the highest coefficient in order $\ell$ to $(-1)^\ell\mathbb E[(\xi+Z)^\ell]/\ell!$. Integration of $t^jP(t)$ gives $(-1)^j I^{(j)}(b_0)$. All orders below $k$ vanish, and in order $k$ only degree $k$ survives. In particular the scaled difference extends analytically to $\varepsilon=0$ locally in $(\varepsilon,\xi)$. At $\xi=0$ the limit is nonzero because $Z>0$ almost surely and $I^{(k)}(b_0)\ne0$.
+
+Writing $P(t)=\sum_{m=1}^d p_m t^m$ shows $b^{d+1}I(b)=\sum_{m=1}^d m!p_m b^{d-m}$, which has degree $d-1$ and constant $d!$. Thus $k\le d-1$. For the Laguerre schedule, $P(t)$ is proportional to $t L_{d-1}^{(1)}(b_0t)$, whose positive ages are distinct. Orthogonality of the Laguerre polynomial against degrees less than $d-1$ under $te^{-b_0t}\,dt$ gives $I^{(j)}(b_0)=0$ for $j<d-1$. The test $t^{d-1}$ has a nonzero leading component along $L_{d-1}^{(1)}(b_0t)$, so its integral against that polynomial and the weight is nonzero. This includes $d=1$ with the empty positive-age schedule. [DLMF §18.3, Laguerre weights and orthogonality](https://dlmf.nist.gov/18.3) · [DLMF §18.2(vi), simple interior zeros](https://dlmf.nist.gov/18.2#vi)
+
