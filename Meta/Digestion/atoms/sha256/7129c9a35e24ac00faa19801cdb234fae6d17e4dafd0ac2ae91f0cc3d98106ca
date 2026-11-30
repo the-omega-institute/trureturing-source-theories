@@ -1,0 +1,74 @@
+**Theorem 39.1 (A fixed-dimensional obstruction to a uniform bound by the loss).** In dimensions $\dim R=2$, $\dim E=3$, there are references $\sigma$ and $\Sigma$ with identical retained and environment marginals for which $\sigma,\Sigma\to I/6$, all environment-diagonal blocks of $\sigma$ equal those of $\Sigma$, and $\|\Sigma^{-1/2}(\sigma-\Sigma)\Sigma^{-1/2}\|=O(h^4)$ as $h\downarrow0$. The product source has the same environment marginal as the reference. The family can use either a rank-one or a full-rank retained source. Its loss and weighted deficit satisfy
+
+$$
+\Delta\sim18h^8,\qquad N_c\sim h^7/8,\qquad
+\frac{N_c}{\Delta}\sim\frac1{144h}.
+$$
+
+Thus no uniform finite constant bounds $N_c$ by a multiple of $\Delta$ on this class. The actual normalized ordinary Petz score of the same family tends to $\|L\|_1^2/18\approx1.73460302874$, with $L$ specified below.
+
+**Proof.** Put $\epsilon=h^3$ and take
+
+$$
+Q=\operatorname{diag}\!\left(\frac{1-\epsilon}{2},\frac{1+\epsilon}{2}\right),
+\qquad
+\kappa=\operatorname{diag}\!\left(\frac13-\frac{2\epsilon}{9},\frac13-\frac{2\epsilon}{9},\frac13+\frac{4\epsilon}{9}\right).
+$$
+
+Use $P_- = |-\rangle\langle-|$ with $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$, and take $P=(1-r)P_-+r I_R/2$ with $r=0$ or $r=h$. In product coordinates let $J$ be the symmetric adjacency matrix of the path
+
+$$
+v_0=(0,0)\ \longleftrightarrow\ v_1=(1,1)\ \longleftrightarrow\
+v_2=(0,2)\ \longleftrightarrow\ v_3=(1,0),
+$$
+
+extended by zero on unused coordinates. Take $\sigma=\Sigma+\epsilon hJ$. Each edge changes both labels, so both partial traces of $J$ vanish and the environment-diagonal blocks of $\sigma$ are $\kappa_{ee}Q$. Both references tend to $CI$ for $C=1/6$, which gives their uniform faithfulness and the relative norm estimate. The choice $r=h$ makes $\tau$ and its Petz output faithful for every sufficiently small positive $h$.
+
+On the path, the scaled matrix $(\sigma-CI)/\epsilon$ has diagonal $(-5/18,1/18,1/18,1/18)+O(\epsilon)$ and adjacent entries $h$. The unused coordinates have leading diagonal shifts $-5/18$ and $7/18$. Continuity of Hermitian eigenvalues gives three path eigenvalues $\mu=1/18+O(h)$ and one separated low path eigenvalue. For a real unit eigenvector $u$ of any of the three, the first row gives
+
+$$
+u_0=\frac{h\,u_1}{1/3+O(h)}.
+$$
+
+Substitution in the last three rows gives a diagonal correction $O(h^2)$ to their path restriction. After subtracting $1/18$ and dividing by $h$, the last-three equation approaches the three-vertex adjacency eigenproblem, since $\epsilon/h\to0$. The three truncated eigenvectors are asymptotically orthonormal because $u_0=O(h)$. Thus they approach, up to sign, the three distinct unit modes $(1/2,1/\sqrt2,1/2)$, $(1/\sqrt2,0,-1/\sqrt2)$ and $(1/2,-1/\sqrt2,1/2)$, with scaled eigenvalue shifts $\sqrt2,0,-\sqrt2$. For small $h$ the associated eigenvalues $\lambda=C+\epsilon\mu$ of $\sigma$ are simple and separated from the two unused coordinate values.
+
+The low reference eigenvalue $a=\Sigma_{v_0v_0}$ also occurs at the unused coordinate $(0,1)$. The path eigenvectors vanish there. On the path the only off-diagonal source entries join $v_0$ and $v_3$, and therefore the low-reference weight of each resonant mode is
+
+$$
+w(\lambda,a)=\tfrac{\kappa_{00}}2\big(u_0^2-(1-r)u_0u_3\big).
+$$
+
+Since $u_0/h-3u_1\to0$, the upper and lower resonant modes each give $-h/8+o(h)$ and the middle mode gives $h/4+o(h)$.
+
+To compute the loss expand $\log$ at $CI$. In $\operatorname{Tr}\tau(\log\Sigma-\log\sigma)$ the linear difference and the two mixed quadratic terms have zero trace, since each contains one $J$ and changes environment label. The remaining quadratic term is $\epsilon^2h^2\operatorname{Tr}(\tau J^2)/(2C^2)$. The path diagonal of $J^2$ is $(1,2,2,1)$ and the off-diagonal distance-two pairs have distinct environment labels, so $\operatorname{Tr}(\tau J^2)\to1$. The remainder is $O(\epsilon^3)=o(\epsilon^2h^2)$. This proves $\Delta\sim18h^8$ and positivity for small $h$.
+
+At a resonant mode paired with the low reference eigenvalue, the first-order diagonal shifts differ by $1/3=2C$. Thus $y/c=1+\epsilon+o(\epsilon)$, using $c=1+O(h^8)$. Taylor expansion gives $g(y/c)\sim\epsilon^2/2$. Pairing the resonant modes with resonant reference values instead gives $g(y/c)=O(\epsilon^2 h^2)$, since their shifts differ by $O(h)$. The separated low path eigenvector can be chosen with $u_0\to1$ and $(u_1,u_2,u_3)=(O(h),O(h^2),O(h^3))$. Indeed the last-three rows solve for these entries by applying the inverse of the separated last-three matrix minus its eigenvalue to the forcing vector $(-hu_0,0,0)$. Expanding that inverse about its diagonal takes at least one, two and three factors of $h$, respectively, including the forcing factor. Its low-reference weight is positive. Its other weights have magnitude $O(h^2)$ because the only possible mixed product with $u_0$ uses $u_3$. Their deficits are $O(\epsilon^2)$. Each unused coordinate mode gives only a nonnegative weight and has $y=1$. The two negative low-reference weights of the upper and lower resonant modes therefore give the total leading term $2(h/8)(\epsilon^2/2)=h^7/8$.
+
+For the physical score, the matrix square-root series at $CI$ gives
+
+$$
+B-A=\frac{\epsilon h}{2\sqrt C}J+O(\epsilon^2h).
+$$
+
+In fact the difference of the $n$th powers of $\sigma-CI$ and $\Sigma-CI$ telescopes into $n$ products containing one $\epsilon hJ$ and $n-1$ factors of norm $O(\epsilon)$. This bounds the sum from $n=2$ onward by $O(\epsilon^2h)$. Using $A\to\sqrt C I$ and $K\to2P_-\otimes I_E$ in the expansion of $BKB-AKA$ yields
+
+$$
+\frac{\rho_P-\tau}{h^4}\longrightarrow L=J(P_-\otimes I_E)+(P_-\otimes I_E)J.
+$$
+
+In retained-major order the entries give
+
+$$
+2L=\begin{pmatrix}
+0&-1&-1&0&2&0\\
+-1&0&-1&0&0&0\\
+-1&-1&0&2&2&0\\
+0&0&2&0&-1&-1\\
+2&0&2&-1&0&-1\\
+0&0&0&-1&-1&0
+\end{pmatrix},\qquad
+\det(sI-L)=\frac{s(2s-3)(2s+1)(4s^3+4s^2-11s+2)}{16}.
+$$
+
+The trace norm is the sum of the absolute values of these roots. By norm continuity and the loss asymptotic, the actual score tends to its square divided by $18$. The divergent quantity is the ratio of the weighted negative part to the loss.
+

@@ -1,0 +1,4 @@
+# Ordinary Petz recovery under marginal-preserving noise and boundary testing, continued
+
+Sections 38–39 continue the ordinary Petz analysis after §37. They use the real spectral Kirkwood–Dirac weights of the physical product source to express the ordinary Petz overlap and to quantify the negative contribution required for a trace score above six. [Previous volume, §37](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#37-ordinary-petz-fidelity-for-blocks-with-distinct-environment-labels)
+

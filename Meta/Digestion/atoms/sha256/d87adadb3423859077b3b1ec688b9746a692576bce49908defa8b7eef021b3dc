@@ -1,0 +1,9 @@
+**Corollary 38.2 (Strict necessary weighted deficit).** In Theorem 38.1 set $c=e^{-\Delta/2}$, $g(z)=z-1-\log z$ and $N_c=\sum_{w<0}|w|g(y/c)$. Then $F(\tau,\rho_P)\ge\max(0,c(1-N_c))$. For $\eta\ge0$, if $\Delta>0$ and the actual normalized trace score $\|\tau-\rho_P\|_1^2/\Delta$ is strictly above $6+\eta$, then
+
+$$
+N_c>1-e^{\Delta/2}\sqrt{1-(6+\eta)\Delta/4}
+\ \ge\ 1-e^{-(2+\eta)\Delta/8}.
+$$
+
+**Proof.** The signed average of $g(y/c)$ is $\gamma/c-1$, since $\sum w\log(y/c)=0$. The nonnegative terms of that average give $\gamma/c-1\ge-N_c$. Put $u=(6+\eta)\Delta/4$. The full trace distance is at most two, so strict excess gives $0<u<1$. The fidelity–trace distance inequality gives $F^2\le1-\|\tau-\rho_P\|_1^2/4<1-u$. Therefore $c(1-N_c)\le F<\sqrt{1-u}$. Use $\log(1-u)\le-u$ for the final bound.
+
