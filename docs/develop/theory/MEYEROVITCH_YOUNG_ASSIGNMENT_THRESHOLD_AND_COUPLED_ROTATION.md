@@ -4072,3 +4072,136 @@ remains open for this approach. Exact value computation and field
 membership in general Q6.1 remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 26. The Pell law for the diminishing clock
+
+**本批导航。** Section 26 refines Theorem 22.1 with exact gain and period recovery in its clock construction. Section 27 uses the full-guard geometry of §17 and the first-clipping reduction of §16 to characterize stationary frequencies and physical equality for all rewards.
+
+**Theorem 26.1 (Exact gain and recovery of the shortest accepting period).** Use the complete product-Bob construction of §22 on a finite primitive Alice graph with distinguished vertex $P$. Every mark ends at $P$ and has identical simulation matrix columns. Assume every simulation update weakly decreases the score mean and all simulation entries lie in $\mathbb Z[\sqrt2]$ with absolute conjugates bounded by an integer $D\ge1$. Assume there is a constant $C$ such that for every length there is an unmarked word from $P$ with simulation payoff at least $-C$ from zero. Use the two unmarked clock decorations and the clock mark of §22, with rational scale $0<\varepsilon<1/D$. A segment is a word from $P$ with exactly one mark, at the end. It is accepting if its simulation payoff from zero is zero. Write $n$ for the least accepting length if one exists.
+
+Put $\theta=\sqrt2-1$ and define the Pell denominators by $Q_0=1$, $Q_1=2$, and $Q_{k+2}=2Q_{k+1}+Q_k$. For any segment of physical length $m\ge1$, including its mark, the maximum unscaled clock gain from the restored profile $(0,1,1)$ is
+
+$$
+q(m)=\min\bigl(\{1\}\cup\{\operatorname{dist}(j\theta,\mathbb Z):j\in\mathbb Z,\ 1\le j<m\}\bigr)
+=\begin{cases}
+1 & m=1,\\
+\theta^{k+1} & Q_k<m\le Q_{k+1}.
+\end{cases}
+$$
+
+The normalized finite-horizon offline maxima from physical zero converge, for free Alice starts and for each prescribed Alice vertex. Their limit is zero in the absence of an accepting segment and is $v_n=\varepsilon q(n)/n$ otherwise. A clock decoration of a shortest accepting segment gives an optimal period, and no shorter legal period attains a positive value $v_n$. For an accepting length $n$, the exact value gives
+
+$$
+\left|\operatorname{Norm}_{\mathbb Q(\sqrt2)/\mathbb Q}(V)\right|
+=\frac{\varepsilon^2}{n^2},
+\qquad
+n=\frac{\varepsilon}{\sqrt{|\operatorname{Norm}(V)|}}.
+$$
+
+If $\varepsilon=a/b$ in lowest terms, the least common denominator of the rational coefficients of $V$ in the basis $(1,\sqrt2)$ is $bn/\gcd(a,n)$. In particular it is $bn$ at scale $1/b$.
+
+With the promise that an accepting length, if present, is at most $N\ge1$, absolute error strictly below $\varepsilon/(4\sqrt2\,N^2(N+1))$ permits unique recovery by nearest value among $0,v_1,\ldots,v_N$. Uniform bounded-length recovery has sharp cubic precision scale $\varepsilon/N^3$. Adjacent values within a Pell plateau have gaps of order $\varepsilon/m^3$, while at the jumps $m=Q_{k+1}$ the quantity $m^2(v_m-v_{m+1})/\varepsilon$ tends to $1/2$. For each fixed rational $0<\varepsilon<1$, every length is realized by primitive Alice and complete three-state Bob games over one fixed finite quadratic payoff alphabet. In these realizations the accumulation set of $n^2 V/\varepsilon$ as $n\to\infty$ is
+
+$$
+\left[\frac1{2\sqrt2},\,\frac{1+\sqrt2}{2\sqrt2}\right].
+$$
+
+**Proof.** The clock calculation of §22 gives the distance minimum and attains it by choosing the half-open representatives $\{j\theta\}$ before the final mark. The length-one gain is measured from the restored profile. From physical zero a single preparing clock mark has payoff zero.
+
+Let $P_0=0$, $P_1=1$ and give the $P_k$ the same recurrence as the $Q_k$. The initial conditions and $\theta^2+2\theta=1$ give
+
+$$
+Q_k\theta-P_k=(-1)^k\theta^{k+1},
+\qquad
+Q_kP_{k+1}-Q_{k+1}P_k=(-1)^k .
+$$
+
+For integers $0<j<Q_{k+1}$ and $h$, the determinant gives unique integers $u,v$ with $(j,h)=u(Q_k,P_k)+v(Q_{k+1},P_{k+1})$. The error is $\theta^{k+1}|u-\theta v|$. If $v>0$ then $u\le-1$, and if $v<0$ then $u\ge1$. Either gives $|u-\theta v|>1$. For $v=0$ the minimum is attained only at $u=1$. Thus the unique minimizing record on the plateau is $(Q_k,P_k)$, with the next record first available at $m=Q_{k+1}+1$.
+
+After every mark the product scores return to the profile of §22 up to a scalar. A length-$m$ segment with negative simulation payoff has gain at most $-1/(Dm)+\varepsilon/m<0$ by the integral norm bound of §22. An accepting segment has best rate $\varepsilon q(m)/m$, strictly decreasing with $m$ because $q$ is positive and nonincreasing. The bounded first-mark and suffix estimates of §22 give the upper bound at every horizon. The preparation words give rate at least zero, and repeating a shortest accepting segment gives $v_n$ with bounded error from physical zero, including partial last copies. A fixed Alice connector transfers these lower bounds to each prescribed start. Any repeated period of positive optimal rate can be cut cyclically at its marks. Its rate is the length-weighted mean of its segment rates, so each segment must itself have length $n$ and attain $v_n$.
+
+Every $q(n)$ is a unit of $\mathbb Z[\sqrt2]$, since $\operatorname{Norm}(\theta)=-1$. Its two integral coefficients are coprime. Scaling this unit by $a/(bn)$ gives the stated norm and denominator. In the compiler of §22 the scale $1/b$ is available uniformly with an integer $b>D$.
+
+The formula $Q_k=((1+\sqrt2)^{k+1}-(-\theta)^{k+1})/(2\sqrt2)$ follows from the recurrence. The first and last values of $m q(m)$ on a plateau are $(Q_k+1)\theta^{k+1}$ and $Q_{k+1}\theta^{k+1}$, and the mesh is $\theta^{k+1}$. This proves the accumulation interval and gives $m q(m)>1/(2\sqrt2)$ for all $m$, including $m=1$. The adjacent gap is
+
+$$
+v_m-v_{m+1}
+=\frac{\varepsilon q(m)}{m(m+1)}
++\frac{\varepsilon(q(m)-q(m+1))}{m+1}.
+$$
+
+The first term exceeds $\varepsilon/(2\sqrt2\,m^2(m+1))$ and is at most $\varepsilon/(m^2(m+1))$ by §22. At $m=Q_{k+1}$ the second term is $\varepsilon(1-\theta)\theta^{k+1}/(m+1)$, giving the quadratic jump limit. The gap to zero is $v_N>\varepsilon/(2\sqrt2\,N^2)$, so every candidate pair is separated by more than twice the stated tolerance. For large $N$, at least one adjacent pair starting at $N-2$ or $N-1$ lies within a plateau. Its midpoint is ambiguous at half its exact gap, of cubic order.
+
+To realize these lengths, use an Alice $n$-cycle based at $P$ with only its last edge marked, a zero unmarked loop at $P$, and unmarked connectors of simulation cost $-1$ for all ordered vertex pairs. The cycle has simulation cost zero and the one-state simulation loses exactly the number of connectors. Thus the shortest accepting length is $n$, including the marked loop when $n=1$. The complete three-state clock and Alice connectors give common connecting length one. All weights come from the fixed scaled clock entries with shifts $0$ and $-1$. This realizes the ambiguous pairs over a common alphabet. For the literal inc–halt instance, the rank-one reset and scaling of §22 preserve the tight guard, successor and shortest length $19$. Since $Q_3=12$, $P_3=5$ and $Q_4=29$, its clocked physical value is $\varepsilon(17-12\sqrt2)/19$. $\square$
+
+## 27. Full-guard occupation measures and the diagonal bound
+
+**Theorem 27.1 (Exact displacement balance and physical equality for all rewards).** Let $W>0$ and let $S$ be a nonempty finite label set with real shifts $z_s\in[-W,W]$. Alice has one vertex with one unit-duration loop per label, and Bob has two states and all four edges with zero initial scores. For any real reward vector $t$, take the closed guards $[a_s,b_s]$ with $a_s=\max(0,-z_s)$ and $b_s=\min(W,W-z_s)$. The row-source payoff matrix is
+
+$$
+M_s=
+\begin{pmatrix}
+t_s+z_s/2 & t_s-z_s/2-a_s\\
+t_s+z_s/2+b_s & t_s-z_s/2
+\end{pmatrix}.
+$$
+
+Writing $y$ for first minus second score and $m$ for their mean, the update is $F_s(y)=\operatorname{clip}_{[0,W]}(y+z_s)$ with mean increment $t_s-|y+z_s-F_s(y)|/2$. The free-endpoint payoff is the final $m-y/2$. Denote the limiting normalized physical maximum by $V(t)$. An uncut stationary occupation is a probability measure on the closed state-label edges $(y,s)$ with $y\in[a_s,b_s]$, whose source $y$ and target $y+z_s$ marginals agree. Let $p_s$ be its label masses. The following are equivalent.
+
+1. For every opposite-sign pair $z_i=A>0$, $z_j=-B<0$, one has $W\ge A+B$ if $A/B$ is irrational and $W\ge A+B-g$ otherwise, where $g$ is the positive generator of $A\mathbb Z+B\mathbb Z$ in the rational case.
+2. The set of projected vectors $p$ is exactly $\{p\ge0:\sum_s p_s=1,\ \sum_s z_s p_s=0\}$.
+3. For every reward vector $t$, the full physical value equals the static diagonal minimax bound
+
+   $$
+   U(t)=\min_{-1/2\le k\le1/2}\max_{s\in S}(t_s+kz_s).
+   $$
+
+**Proof.** The full-guard recurrence and pair width test are those of q61-full-guard-pair-proof.txt, §§1–3, with the calibration used in §17. The pair moves both add $A$ modulo $A+B$. An irrational orbit is dense, and a rational orbit has spacing $g$, which gives the respective necessary widths for a closed strip. The modular orbit from zero realizes both inclusive thresholds. In the physical game all Alice words concatenate, and the min-plus update is monotone and commutes with common translations. Thus the horizon maxima are superadditive, since after a prefix every score is at least its free-endpoint minimum. Bounded edge weights give the finite normalized limit.
+
+Integrating the change of $y$ under stationarity gives the balance equation. An extreme vector of the balance polytope has at most two positive coordinates by perturbing in the common kernel of the normalization and moment rows on larger supports. The vertices are precisely the zero-shift unit masses and the normalized opposite-sign mixtures $(B,A)/(A+B)$. A zero label gives an identity orbit. Each compatible pair gives a stationary measure as a subsequential weak limit of the empirical state-label measures of its modular orbit from zero. The edge space is compact and the source and target integrals agree in the limit by telescoping. The label masses are forced by balance, and convex mixing realizes the polytope. Conversely, a measure projecting to a pair vertex uses only that pair. The source and target images of its compact support are both the common marginal support. From each point of that support one can therefore choose an outgoing edge in the support and continue indefinitely. The pair width test then applies. The empty polytope has no stationary occupation, and in the absence of opposite signs the only possible masses are on zero shifts.
+
+The bound $V(t)\le U(t)$ follows by mixing Bob's two constant paths with probabilities $1/2+k$ and $1/2-k$. The finite slope calculation of the prior full-guard proof gives $U(t)$ as the largest of the pure rates $t_s-|z_s|/2$ and the opposite-pair averages $(Bt_i+At_j)/(A+B)$. The inequalities $t_s+kz_s\le U$ give upper and lower bounds on $k$. Pairwise consistency gives the pair averages, while consistency with $[-1/2,1/2]$ gives the pure rates. Each pure rate is achieved asymptotically by repetition from zero. Every compatible pair achieves its pair average by tight play from zero, since the displacement stays bounded and fixes the limiting proportions. The terminal correction is bounded by $W/2$.
+
+If a pair fails the test, assign its two rewards zero and all others $-1$. Then $U=0$ by the two opposite slopes and $k=0$. By compactness and finite branching, some depth $L$ has no uncut word over the pair from any start in the strip, as in §4 of the prior full-guard proof. For each length-$L$ word over the entire alphabet, the negative total mean increment is continuous and nonnegative on the strip. It could vanish only for a wholly uncut word over the pair, so its minimum is positive. The minimum $\gamma$ over the finitely many words is positive as well. Consecutive blocks and a nonpositive remainder yield $V\le-\gamma/L<0$. $\square$
+
+**Four signed rotation labels.** Take $0<h<W$ with $\alpha=h/W$ irrational, write $j=W-h$ and $\beta=j/W$, and use shifts $(h,-j,-h,j)$ for labels $(a,b,c,d)$. The pairs $(a,b)$ and $(c,d)$ are the forward and inverse rotations, and $(a,c)$ and $(b,d)$ have tight two-cycles. All pass the width test. The full physical formula specializes to the maximum of the four pure rates and the four pair rates
+
+$$
+\beta t_a+\alpha t_b,\qquad
+\beta t_c+\alpha t_d,\qquad
+(t_a+t_c)/2,\qquad
+(t_b+t_d)/2 .
+$$
+
+At zero rewards $V=0$ and the tight edges are exactly the full closed guards. A positive mixture of the forward and inverse Lebesgue occupations has this entire optimal edge support and phase support $[0,W]$. A finite component-transition quotient would partition this phase support into cells on which enabled labels and their destination cells are constant. Choose a forward orbit avoiding $0,j,W$. Its unique forward label at every visited cell and the next cell would then be determined by that cell. The forward label sequence would be eventually periodic, contradicting its irrational wrap frequency $\alpha$. The full stationary label projection is given by the simplex and the single moment $hp_a-jp_b-hp_c+jp_d=0$.
+
+**Exact strict gap at $W=3/4$.** Take only the labels $+$ and $-$, with shifts $\theta$ and $\theta-1$ and rewards zero. The irrational pair needs width $1$, and $U=0$. Apply the first-strict-clip reduction of §16 and q61-full-guard-pair-proof.txt, §4. The endpoint graph has the following edges, with costs given by overshoot before division by two.
+
+$$
+\begin{array}{c|c|c|c}
+\text{start}&\text{end}&\text{word}&\text{overshoot}\\ \hline
+0&0&-&1-\theta\\
+0&W&++&2\theta-W\\
+0&0&+-&1-2\theta\\
+W&W&+&\theta\\
+W&0&--&2-2\theta-W\\
+W&W&-++&3\theta-1\\
+W&0&-+-&2-3\theta-W
+\end{array}
+$$
+
+Each listed word clips strictly for the first time at its last move. Finite uncut depth bounds the incomplete ends, and cycle decomposition gives the minimum mean overshoot over the four loops and two simple two-edge cycles. The cycle using $++$ and $--$ has mean overshoot $1/8$. Each loop has mean overshoot greater than $1/15$, using $2/5<\theta<5/12$. The remaining cycle has mean overshoot $(1/2-\theta)/5<1/50$. Its actual five-letter period $++-+-$ starts and returns at physical phase zero. Repeating it attains
+
+$$
+V=\frac{\theta-1/2}{10}=\frac{\sqrt2}{10}-\frac3{20}<U=0.
+$$
+
+## 28. Sources and verification scope
+
+**文献表态。** Theorem 26.1 and the occupation and reward equivalences in Theorem 27.1 are repo-derived. Section 26 uses the product construction already published in §22 and q61-clock-pell-rate-proof.txt. Section 27 uses q61-full-guard-occupation-frequencies.txt and the full-support example in q61-bidirectional-rotation-exact-full-value.txt. The pair geometry, rate calculation and renewal reduction come from q61-full-guard-pair-proof.txt, with the prior full-guard calibration in §17 and renewal reduction in §16. Meyerovitch–Young supply the offline objective and Question 6.1. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [§17 publication](https://github.com/the-omega-institute/trureturing-source-theories/pull/62) · [§22 publication](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+
+**产地。** Codex prepared this append from the cited research proofs using the theory-volume-template and APPEND guidance. Independent SSHX reviews approved the Pell law, its realizations and approximate recovery in §26, and the full-guard equivalences and exact five-letter strict-gap example in §27. A follow-up SSHX audit confirmed the full-support obstruction to a finite component-transition quotient and the norm and least-denominator formulas under the clock scale hypothesis. Its comment identified a missing scale restriction in the companion research note. Theorem 26.1 includes $0<\varepsilon<1/D$, and the delivery check independently verified both arguments.
+
+**核验边界。** A local guarded Lean kernel check passed for the complete three-state clock, including the physical preparing mark and the exact attained running-minimum optimum. The separate clock formalization PR #36262 merged into the main trureturing repository on 30 November 2026. The general halting reduction, the Pell closed form and recovery formulas, and the full-guard equivalences here are established by ordinary mathematical proofs. The nine-state value and shortest-segment Lean sources remain research drafts. The full-guard Lean draft addresses empirical displacement balance and the obstruction from bounded pair-only runs. General field membership in Question 6.1 remains open. [Canonical clock PR](https://github.com/the-omega-institute/trureturing/pull/36262)
+
+## 追加锚（本行以下为增补区）
