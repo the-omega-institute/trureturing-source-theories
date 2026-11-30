@@ -1,0 +1,12 @@
+**Theorem 22.6 (Sharp single-time stability).** Compare two calibrated networks from Theorem 22.1 using the same $k-1$ hidden coordinates. Suppose both restrictions to $W$ have spectrum at most $h>\lambda$ and let $\delta$ be the operator norm of their difference in the actual measured heat block at time $t>0$. Then
+
+$$
+\|L_G-L_{G'}\|\le \frac{m^2 k e^{th}}{t}\,\delta.
+$$
+
+The constant is sharp for every fixed $t>0$ and is minimized at $t=1/h$.
+
+**Proof.** Write $U$ for the matrix of projected hidden coordinate vectors, with $U^\top U=I-\mathbf1\mathbf1^\top/k$ and least eigenvalue $1/k$. The port and cross differences vanish. The hidden measured difference is $(1/m)U^\top(e^{-tT_W}-e^{-tT'_W})U$, so the norm of the difference on $W$ is bounded by $mk\delta$. Both heat spectra are bounded below by $e^{-th}$. The resolvent identity in the integral formula for the matrix logarithm bounds its difference by $e^{th}$ times the heat difference, since $\int_0^\infty(e^{-th}+s)^{-2}\,ds=e^{th}$. Divide by $t$ and multiply by $m$ to recover the claimed bound.
+
+Choose a positive uniform complete hidden graph with $T_W=hI_W$ and a unit vector $w$ satisfying $\|U^\top w\|^2=1/k$. Replace the restriction by $hI_W-\varepsilon ww^\top$. Small positive $\varepsilon$ preserves every positive hidden conductance and the spectral cap. The measured difference has norm $e^{-th}(e^{t\varepsilon}-1)/(mk)$ and the Laplacian difference has norm $m\varepsilon$. Their ratio tends to the stated constant. Differentiating $e^{th}/t$ gives the optimal sampling time.
+

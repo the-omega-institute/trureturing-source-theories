@@ -1,0 +1,17 @@
+**Theorem 22.4 (First heat coefficient of a grounded cut).** Let $T$ be positive definite normalized physical stiffness, with nonpositive off-diagonal entries, and retain a set $S$ using the principal submatrix $T_S$. The retained capacities stay fixed and links to removed vertices become grounds of the same conductance. If $v\in S$ has graph distance $d<\infty$ to $S^c$, define
+
+$$
+C_v=\sum_{\substack{u\in S^c\\ \operatorname{dist}(v,u)=d}}
+\left(\sum_{\gamma:v\to u\ \mathrm{shortest}}\ \prod_{ij\in\gamma}(-T_{ij})\right)^2.
+$$
+
+The full minus cut normalized diagonal heat has first nonzero derivative $C_v>0$ at order $2d$. The physical current-to-temperature difference has first unequal derivative $C_v/m_v$ and coefficient $C_v/(m_v(2d)!)$ multiplying $t^{2d}$. Every positive-time diagonal heat reading at $v$ distinguishes the two systems.
+
+**Proof.** Choose $c_0$ so $A=c_0I-T$ is entrywise nonnegative. The normalized diagonal difference is
+
+$$
+e^{-c_0t}\sum_{n\ge0}\frac{t^n}{n!}\bigl((A^n)_{vv}-(A_S^n)_{vv}\bigr).
+$$
+
+The bracket sums weights of closed walks that leave $S$. All terms below $2d$ vanish. At $2d$ the walk reaches a nearest removed vertex and returns along a shortest path. Both legs have positive normalized bond weights and no intervening removed vertex. Summing independently over the legs yields $C_v$. All later brackets are nonnegative, and the physical mass factors at $v$ multiply the difference by $1/m_v$. For a path with one terminal vertex removed, the formula reduces to the squared normalized bond product.
+
