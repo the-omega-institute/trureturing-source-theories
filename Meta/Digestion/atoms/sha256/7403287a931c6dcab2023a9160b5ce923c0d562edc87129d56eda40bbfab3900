@@ -1,0 +1,20 @@
+**Theorem 28.2 (Attained binary reverse deficiency).** For a labeled experiment $(A_i)_i$ with retained states $(B_i)_i$, let its reverse deficiency be $\inf_{\mathcal R\ {\rm CPTP}}\max_i\|\mathcal R(B_i)-A_i\|_1$, where the same completely positive trace-preserving decoder serves every label. In the faithful limit of Theorem 28.1 this deficiency is
+
+$$
+\delta(q)=\frac{\sqrt{(1-q)(1+3q)}-(1-q)}{1+q}.
+$$
+
+For the reduced experiment with pure targets of squared overlap $q\in(0,1)$ and laws $(1,0),(q,1-q)$ the value is attained. At the auxiliary $N$-copy endpoint it is attained with $q_N$ in place of $q$.
+
+Proof. A channel compressing to the span of the two target vectors and filling the orthogonal complement with a fixed state in that span fixes the targets and contracts their distances. In the span let $p,v$ be their unit Bloch vectors, so $p\cdot v=2q-1$. Set $m=1-q$, $s=|qp-v|=\sqrt{m(1+3q)}$ and $e=(qp-v)/s$. Prepare the states with Bloch vectors $p-\delta(q)e$ and $-e$ on outcomes $0,1$. The first is valid since $p\cdot e=m/s$ and $\delta(q)s\le s^2/(1+q)\le2m$. The second is pure. The two reconstructed Bloch vectors are $p-\delta(q)e$ and
+
+$$
+q(p-\delta(q)e)-me=v+\delta(q)e
+$$
+
+by $s=(1+q)\delta(q)+m$. Full trace norm between qubit states is Euclidean distance of their Bloch vectors, giving error $\delta(q)$ for both labels.
+
+For the converse take $\pi=q/(1+q)$. The retained error is $\pi$ and the joint error is $(1-s/(1+q))/2$. A decoder of maximum full trace-norm error $D_{\max}$ allows the joint optimal effect to be pulled back to the retained system, increasing the error by at most $D_{\max}/2$. The retained-minus-joint gap at this prior equals $\delta(q)/2$, which gives the matching lower bound. The event measurement, the common fair flags and inverse controlled conjugation lift the preparation to the original auxiliary experiment. The exact reduction channels in both directions and contractivity preserve the optimum.
+
+At finite $b$, for each decoder on the common input and output spaces, the change in its maximum error is bounded by the maximum target change plus the maximum retained change, by the triangle inequality and contractivity. This is at most $2N(1-b)$ and the bound passes to the infima. Continuity in $q$ proves the faithful limit.
+

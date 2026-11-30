@@ -1,0 +1,18 @@
+## 28. Exact collective reverse deficiency for a two-flag ordinary Petz experiment
+
+Let $T$ trace out a two-valued flag from a joint system of dimension four, retaining a qubit with Pauli matrices $X,Z$. For $0<a,b<1$ put $c=\sqrt{1-a^2}$ and take the faithful reference $\sigma$ and source $\rho$ with blocks $\sigma_\pm=(I\pm aZ)/4$ and $\rho_\pm=(I+bX)/4$. Write $Y=\mathcal R_{\sigma,T}(T\rho)$ for the ordinary Petz state. Since $T\sigma=I/2$, each recovered block is $2\sqrt{\sigma_\pm}\,(T\rho)\sqrt{\sigma_\pm}$. In the $Z$ basis this leaves the diagonal of $\sigma_\pm$ and multiplies the source off-diagonal by $c$. Thus
+
+$$
+Y_\pm=\frac{I+cbX\pm aZ}{4},\qquad
+T\rho=\frac{I+bX}{2},\qquad TY=\frac{I+cbX}{2}.
+$$
+
+These states are faithful since the recovered normalized blocks have squared Bloch length $a^2+c^2b^2<1$. Use natural logarithms and $D(A\|B)=\operatorname{Tr}A(\log A-\log B)$. The source is its retained state tensored with a fair flag. Its entropy contribution to the loss is $-\log 2$. The average expectation of the two reference block logarithms in $T\rho$ is $-\log 4+\log c$, since its two $Z$-basis probabilities are $1/2$. Subtracting the retained reference contribution gives the single-copy loss and squared residual
+
+$$
+\Delta=D(\rho\|\sigma)-D(T\rho\|T\sigma)=-\log c,\qquad
+\|\rho-Y\|_1^2=a^2+(1-c)^2 b^2\le 2(1-c)<2\Delta.
+$$
+
+Here $\|H\|_1=\operatorname{Tr}|H|$ is the full trace norm. The residual follows by diagonalizing the difference of the two qubit blocks. The retained hypotheses are distinct already at one copy, with $\|T\rho-TY\|_1=(1-c)b>0$.
+
