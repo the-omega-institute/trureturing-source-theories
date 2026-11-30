@@ -1,0 +1,8 @@
+## Sources and scope for §59
+
+The independent Codex CLI review of the measured remainder, `petz-cq-strict-and-measured-01a1da1d-20261130`, attempt 1, derived the unmeasured order-one bound and the supported auxiliary map that initiated this extension. The separate review `petz-complementary-quantum-renyi-01a1da1d-20261130`, attempt 1, approved §§1–4 of the ordinary proof `petz-complementary-quantum-renyi-proof.txt` with the prefix digest `752bbbc6cf0e13cdb3008db83f52e0180760d25b9c5e8116a9e2c6761cb92875`. Review `petz-complementary-renyi-sharp-range-01a1da1d-20261130`, attempt 1, approved §§5–6 against the full digest `99f8f8d0db342bff91efba6e3d2c5d2d70fa401edabd0c1b0e8ed959f55b73c5`.
+
+GPT Pro task `2ad26d58-e691-413c-a2e6-818f1f89a7c8` located the weighted trace comparison for §§5–6 of the proof. Po-Chieh Liu and Hao-Chung Cheng give the comparison in *On Araki-Type Trace Inequalities*, v2, Eq. (4) and Theorem 4. The log-majorization in Eq. (4) is due to N. Bebiano, R. Lemos, and J. da Providência, *Inequalities for quantum relative entropy*, Linear Algebra and its Applications 401 (2005), 159–172. [Liu–Cheng v2](https://arxiv.org/pdf/2507.05242v2)
+
+The unrestricted output-rank coefficients $C(2)$ and $C(3)$ remain open. Formal coverage and bibliographic priority remain outstanding.
+

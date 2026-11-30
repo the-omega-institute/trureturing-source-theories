@@ -1,0 +1,45 @@
+**Theorem 59.2 (Exact order-one residual and equality).** In Theorem 59.1 the residual is
+
+$$
+\begin{aligned}
+\log m-D(P\Vert Q)-D(\tau\Vert\chi)
+={}&2\big[D_{\rm BS}(P\Vert\sqrt Q)-D(P\Vert\sqrt Q)\big]\\
+ &+D(P\Vert\omega)-D(\tau\Vert\chi).
+\end{aligned}
+$$
+
+Both contributions are nonnegative. Let $V$ be a Stinespring isometry for $\Phi$ and $L=K\otimes I$. At order one equality holds exactly when
+
+$$
+[P,Q]=0,\qquad [\tau,M]=0,\qquad (LV-VM)\sqrt\tau=0.
+$$
+
+These conditions also characterize equality in the sandwiched-output bound for $1<\alpha<2$ and at $\alpha=\tfrac12$.
+
+**Proof.** On $H$, $\log\omega=2\log T-\log m$. In the Belavkin–Staszewski convention $D_{\rm BS}(P\Vert\sqrt Q)=\operatorname{Tr}_H P\log T$ and $D(P\Vert\sqrt Q)=\operatorname{Tr}P\log P-\tfrac12\operatorname{Tr}P\log Q$. Expanding yields the identity. The first contribution is nonnegative and is zero exactly when $P$ and $Q$ commute, by the strict comparison for a supported positive pair. This applies to singular $P$ and the positive reference $\sqrt Q$ on its support. The second contribution is the loss under $\Psi$. [Hiai–Mosonyi v4, Theorem 4.3 and Example 4.4](https://arxiv.org/pdf/1604.03089v4)
+
+Equality in that loss gives a channel recovering $P$ and $\omega$ from $\tau$ and $\chi$. Applying data processing in both directions for the swapped pair gives equality with reference $P$. The ordinary Petz map of $\Psi$ at $P$ is the original restricted forward channel, as follows from the adjoint formula for $\Psi$ and $\Psi(P)=\tau$. Hence equality implies $\Phi(\chi)=\omega$. This identity suffices by data processing in both directions.
+
+Under $[P,Q]=0$ we have $m\operatorname{Tr}K\omega=\operatorname{Tr}PK^2$. If $\Phi(\chi)=\omega$, then
+
+$$
+\begin{aligned}
+0&=\operatorname{Tr}PK^2-\operatorname{Tr}M\sqrt\tau M\sqrt\tau\\
+ &=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2
+       +\tfrac12\|[\sqrt\tau,M]\|_{\rm HS}^2 .
+\end{aligned}
+$$
+
+The first squared norm is $\operatorname{Tr}\tau(\Phi^*(K^2)-M^2)$ and the second term accounts for the remaining trace difference. The zero commutators with $\tau$ and its square root are equivalent. Conversely take a common eigenbasis $u_i$ of $\tau,M$, with positive source weights $p_i$ and likelihood eigenvalues $m_i$. The Stinespring condition places each $A_i=\Phi(|u_i\rangle\langle u_i|)$ in the $m_i$ eigenspace of $K$. Thus $\Phi(\chi)=\sum_i p_i m_i A_i/m=KP/m=\omega$.
+
+For $1<\alpha<2$, the sandwiched output comparison is strict if $P,Q$ do not commute. When $H$ fails to reduce $Q^{-1/2}$, a strict direction in the concave-power compression follows from the resolvent integral and Schur complement. Congruence by $\sqrt P$ on $H$ and the positive trace power then give strictness. When $H$ reduces $Q^{-1/2}$, noncommutation forces $[P,T]\ne0$ there, and Golden–Thompson for the two logarithms is strict. At $\alpha=\tfrac12$, inverse compression and trace-norm duality give
+
+$$
+\operatorname{Tr}_H P^{3/2}T^{-1}
+=\operatorname{Tr}_H\sqrt P\,B^{-1}
+\le\operatorname{Tr}\sqrt P\sqrt Q
+\le F(P,Q),\qquad F(P,Q)=\|\sqrt P\sqrt Q\|_1.
+$$
+
+The final equality requires the product of the square roots to be positive semidefinite, by the equality case of trace-norm duality with the identity. This implies commutation. Commutation makes the output trace steps exact at these orders. Equality in the complementary Petz data processing is equivalent to reversibility for the pair, by the equality theorem for the powers with $0<\beta<1$ or $\beta=3/2$. Swapping the recovered pair and using the ordinary Petz equality theorem with reference $P$ again gives $\Phi(\chi)=\omega$. The three conditions are therefore necessary and sufficient in the stated Rényi regimes. [Hiai–Mosonyi v4, Theorem 3.18](https://arxiv.org/pdf/1604.03089v4)
+

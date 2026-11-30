@@ -908,3 +908,116 @@ The two proof sources are *petz-cq-gram-strict-remainder-proof.txt*, SHA-256 `9b
 The measured remainder compares the ordinary output Rényi budget with the source likelihood state $\chi$. The fidelity estimate concerns the actual ordinary return $R$ and uses source–likelihood commutation. The general recovery bounds and counterexample scope are as described in §§54–55. Formal coverage is outstanding. [Berta–Lemm–Wilde](https://arxiv.org/abs/1412.4067v3) · [Bhattacharya](https://arxiv.org/abs/2309.02074v4)
 
 ## 追加锚（本行以下为增补区）
+
+## 59. Complementary quantum Rényi bounds for the ordinary Petz likelihood
+
+**Theorem 59.1 (Quantum Rényi bound at complementary orders).** Retain the finite CPTP map and supported input states of Theorem 57.1. Write $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$, and $m=\operatorname{Tr}\tau M=\operatorname{Tr}PK$. Let $H=\operatorname{supp}P$, $J:H\hookrightarrow\operatorname{supp}Q$ be the inclusion, and $B=J^\dagger Q^{-1/2}J$ where $J^\dagger$ denotes the Hilbert-space adjoint. Define
+
+$$
+T=\sqrt P\,B\sqrt P\ \text{on }H,\qquad
+\omega=T^2/m,\qquad
+\chi=\sqrt\tau M\sqrt\tau/m.
+$$
+
+The states $\omega$ and $\chi$ have the supports of $P$ and $\tau$, respectively. Put $\beta=2-\alpha$. The bounds are
+
+$$
+D_\alpha^*(P\Vert Q)+D_\beta^{\mathrm{Petz}}(\tau\Vert\chi)
+ \le D_2^*(P\Vert Q)=\log m,\qquad \tfrac12\le\alpha\le 2,
+$$
+
+$$
+D_\alpha^{\mathrm{Petz}}(P\Vert Q)+D_\beta^{\mathrm{Petz}}(\tau\Vert\chi)
+ \le\log m,\qquad \tfrac12\le\alpha\le\tfrac32.
+$$
+
+Here $D^*$ is the sandwiched divergence and $D^{\mathrm{Petz}}$ is the ordinary Petz divergence, whose trace is $\operatorname{Tr}X^\beta Y^{1-\beta}$ at order $\beta$. Both use Umegaki relative entropy at order one. At $\alpha=2$ the first bound is equality, with $D_0^{\mathrm{Petz}}$ given by the support formula. In expressions on $H$, $P$ denotes its positive restriction $P_H$. All $Q$ powers are taken on $\operatorname{supp}Q$ before any compression to $H$. The ordinary return for the trace and fidelity applications is still $R=\sqrt\sigma M\sqrt\sigma$.
+
+**Proof.** The supported original channel maps operators on $\operatorname{supp}\tau$ into operators on $H$. Each Kraus image of $\operatorname{supp}\tau$ lies in $H$ because the corresponding positive summand of $P$ has support in $H$. Use its ordinary Petz map anchored at the source $\tau$,
+
+$$
+\Psi(X)=\sqrt\tau\,\Phi^*(P_H^{-1/2}XP_H^{-1/2})\sqrt\tau.
+$$
+
+Here $P_H$ is the restriction of $P$ to $H$ and the argument of $\Phi^*$ is extended by zero off $H$. The trace is $\operatorname{Tr}P_H P_H^{-1/2}XP_H^{-1/2}=\operatorname{Tr}X$, so $\Psi$ is CPTP between the stated supports. Direct substitution gives $\Psi(P)=\tau$ and $\Psi(\omega)=\chi$, using $P_H^{-1/2}T^2P_H^{-1/2}=J^\dagger KJ$ and the restricted channel. Also $\operatorname{Tr}_H T^2=m>0$, and $T$ is positive definite on $H$. Thus $\omega\ge cP$ on $H$ for some $c>0$, and $\chi\ge c\tau$ on $\operatorname{supp}\tau$. Petz data processing at every complementary order $0<\beta\le 3/2$ bounds the source divergence by $D_\beta^{\mathrm{Petz}}(P\Vert\omega)$. Conversely, the channel inequality implies the output-only version by taking $\Phi=\mathrm{id}$, for which $\chi=\omega$.
+
+For $\alpha\ne1$ put $C_\alpha=\operatorname{Tr}_H P^\beta T^{2(\alpha-1)}$ and write $Z_\alpha$ for the chosen output Rényi trace. The output-only deficit is
+
+$$
+\log m-D_\alpha^{\mathrm{out}}(P\Vert Q)-D_\beta^{\mathrm{Petz}}(P\Vert\omega)
+=\frac{\log C_\alpha-\log Z_\alpha}{\alpha-1}.
+$$
+
+For $1<\alpha<2$, set $d=\alpha-1$ and $\theta=2d/\alpha\in(0,1)$. Passing from $XX^\dagger$ to $X^\dagger X$ in the sandwiched trace gives $Z_\alpha=\operatorname{Tr}_H(\sqrt P\,J^\dagger(Q^{-1/2})^\theta J\sqrt P)^\alpha$. Concave-power compression bounds the matrix inside the power above by $\sqrt P B^\theta\sqrt P=P\#_\theta T$, the weighted geometric mean on $H$. Ordered eigenvalue monotonicity gives the corresponding trace bound. The two-variable Ando–Hiai log-majorization and its log-Euclidean limit bound $\operatorname{Tr}_H(P\#_\theta T)^\alpha$ by $\operatorname{Tr}_H\exp(\beta\log P+2d\log T)$, since $\alpha(1-\theta)=\beta$ and $\alpha\theta=2d$. Golden–Thompson bounds the latter by $C_\alpha$. The result at order one follows by continuity on the fixed supports. [Hiai v3, Eqs. (5.2) and (5.8)](https://arxiv.org/pdf/2402.16067v3)
+
+For the Petz output on the symmetric interval, use the Bebiano–Lemos–da Providência weighted comparison for positive matrices $A,E$, with $s>0$ and $0<r\le1$,
+
+$$
+\operatorname{Tr}A^{s+r}E^r
+\le \operatorname{Tr}A^s(\sqrt A E\sqrt A)^r.
+$$
+
+For $\tfrac12\le\alpha<1$, take $d=1-\alpha$, $r=2d$, $A=P|_H$, $E=T^{-1}$, and $s=\alpha$. Since $\sqrt P T^{-1}\sqrt P=B^{-1}$ on $H$, the comparison gives $C_\alpha\le\operatorname{Tr}_H P^\alpha B^{-r}$. The operator-convex power $x^{-r}$ gives $B^{-r}\le J^\dagger Q^dJ$, so $C_\alpha\le Z_\alpha$. This includes $r=1$ by inverse compression.
+
+For $1<\alpha\le\tfrac32$, take $d=\alpha-1$, $r=2d$, $A=P|_H$, $E=B$, and $s=\beta$. Concave-power compression gives $J^\dagger Q^{-d}J\le B^r$, and the weighted comparison gives $\operatorname{Tr}_H P^\alpha B^r\le C_\alpha$. Thus $Z_\alpha\le C_\alpha$. These trace orders have the required signs in the displayed deficit. The Araki–Lieb–Thirring comparison $D_\alpha^*\le D_\alpha^{\mathrm{Petz}}$ extends the sandwiched bound over the lower half, including $\alpha=\tfrac12$. Its order-two endpoint follows from $\operatorname{Tr}(Q^{-1/4}PQ^{-1/4})^2=m$ and $D_0^{\mathrm{Petz}}(\tau\Vert\chi)=-\log\operatorname{Tr}\Pi_\tau\chi=0$. [Liu–Cheng v2, Eq. (4) and Theorem 4](https://arxiv.org/pdf/2507.05242v2) · [Hiai–Mosonyi v4, Proposition 3.12](https://arxiv.org/pdf/1604.03089v4)
+
+**Theorem 59.2 (Exact order-one residual and equality).** In Theorem 59.1 the residual is
+
+$$
+\begin{aligned}
+\log m-D(P\Vert Q)-D(\tau\Vert\chi)
+={}&2\big[D_{\rm BS}(P\Vert\sqrt Q)-D(P\Vert\sqrt Q)\big]\\
+ &+D(P\Vert\omega)-D(\tau\Vert\chi).
+\end{aligned}
+$$
+
+Both contributions are nonnegative. Let $V$ be a Stinespring isometry for $\Phi$ and $L=K\otimes I$. At order one equality holds exactly when
+
+$$
+[P,Q]=0,\qquad [\tau,M]=0,\qquad (LV-VM)\sqrt\tau=0.
+$$
+
+These conditions also characterize equality in the sandwiched-output bound for $1<\alpha<2$ and at $\alpha=\tfrac12$.
+
+**Proof.** On $H$, $\log\omega=2\log T-\log m$. In the Belavkin–Staszewski convention $D_{\rm BS}(P\Vert\sqrt Q)=\operatorname{Tr}_H P\log T$ and $D(P\Vert\sqrt Q)=\operatorname{Tr}P\log P-\tfrac12\operatorname{Tr}P\log Q$. Expanding yields the identity. The first contribution is nonnegative and is zero exactly when $P$ and $Q$ commute, by the strict comparison for a supported positive pair. This applies to singular $P$ and the positive reference $\sqrt Q$ on its support. The second contribution is the loss under $\Psi$. [Hiai–Mosonyi v4, Theorem 4.3 and Example 4.4](https://arxiv.org/pdf/1604.03089v4)
+
+Equality in that loss gives a channel recovering $P$ and $\omega$ from $\tau$ and $\chi$. Applying data processing in both directions for the swapped pair gives equality with reference $P$. The ordinary Petz map of $\Psi$ at $P$ is the original restricted forward channel, as follows from the adjoint formula for $\Psi$ and $\Psi(P)=\tau$. Hence equality implies $\Phi(\chi)=\omega$. This identity suffices by data processing in both directions.
+
+Under $[P,Q]=0$ we have $m\operatorname{Tr}K\omega=\operatorname{Tr}PK^2$. If $\Phi(\chi)=\omega$, then
+
+$$
+\begin{aligned}
+0&=\operatorname{Tr}PK^2-\operatorname{Tr}M\sqrt\tau M\sqrt\tau\\
+ &=\|(LV-VM)\sqrt\tau\|_{\rm HS}^2
+       +\tfrac12\|[\sqrt\tau,M]\|_{\rm HS}^2 .
+\end{aligned}
+$$
+
+The first squared norm is $\operatorname{Tr}\tau(\Phi^*(K^2)-M^2)$ and the second term accounts for the remaining trace difference. The zero commutators with $\tau$ and its square root are equivalent. Conversely take a common eigenbasis $u_i$ of $\tau,M$, with positive source weights $p_i$ and likelihood eigenvalues $m_i$. The Stinespring condition places each $A_i=\Phi(|u_i\rangle\langle u_i|)$ in the $m_i$ eigenspace of $K$. Thus $\Phi(\chi)=\sum_i p_i m_i A_i/m=KP/m=\omega$.
+
+For $1<\alpha<2$, the sandwiched output comparison is strict if $P,Q$ do not commute. When $H$ fails to reduce $Q^{-1/2}$, a strict direction in the concave-power compression follows from the resolvent integral and Schur complement. Congruence by $\sqrt P$ on $H$ and the positive trace power then give strictness. When $H$ reduces $Q^{-1/2}$, noncommutation forces $[P,T]\ne0$ there, and Golden–Thompson for the two logarithms is strict. At $\alpha=\tfrac12$, inverse compression and trace-norm duality give
+
+$$
+\operatorname{Tr}_H P^{3/2}T^{-1}
+=\operatorname{Tr}_H\sqrt P\,B^{-1}
+\le\operatorname{Tr}\sqrt P\sqrt Q
+\le F(P,Q),\qquad F(P,Q)=\|\sqrt P\sqrt Q\|_1.
+$$
+
+The final equality requires the product of the square roots to be positive semidefinite, by the equality case of trace-norm duality with the identity. This implies commutation. Commutation makes the output trace steps exact at these orders. Equality in the complementary Petz data processing is equivalent to reversibility for the pair, by the equality theorem for the powers with $0<\beta<1$ or $\beta=3/2$. Swapping the recovered pair and using the ordinary Petz equality theorem with reference $P$ again gives $\Phi(\chi)=\omega$. The three conditions are therefore necessary and sufficient in the stated Rényi regimes. [Hiai–Mosonyi v4, Theorem 3.18](https://arxiv.org/pdf/1604.03089v4)
+
+**Theorem 59.3 (Sharp comparison intervals).** The sandwiched-output bound fails at every fixed $0<\alpha<\tfrac12$ and the Petz-output bound also fails there. The Petz-output bound fails at every fixed $\tfrac32<\alpha<2$. Each failure occurs on a qubit identity channel with faithful states.
+
+**Proof.** Below one half fix faithful $Q$ with off-diagonal entry $b\ne0$ in $B=Q^{-1/2}$ in the chosen basis and take $P_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon)$. For $T_\varepsilon=\sqrt{P_\varepsilon}B\sqrt{P_\varepsilon}$ its smaller eigenvalue satisfies $\lambda_\varepsilon\le\varepsilon B_{22}$ by the Rayleigh quotient. The corresponding unit eigenvector $v_\varepsilon$ has $|v_{\varepsilon,2}|\to1$. The first eigenvector equation gives $|v_{\varepsilon,1}|^2/\varepsilon\to|b|^2/B_{11}^2$ since $(1-\varepsilon)B_{11}-\lambda_\varepsilon\to B_{11}>0$. Put $r=2(1-\alpha)>1$. The contribution of this eigenvector to $C_\alpha=\operatorname{Tr}P_\varepsilon^{2-\alpha}T_\varepsilon^{-r}$ is at least a positive constant times $\varepsilon^{1-r}$. It diverges while the sandwiched trace stays bounded by $\operatorname{Tr}Q^{1-\alpha}$, using $P_\varepsilon\le I$. The deficit formula therefore gives the failure and the larger Petz output divergence inherits it.
+
+Above three halves put $r=2(\alpha-1)>1$. For the pure state $P=|v\rangle\langle v|$ with $v$ outside the eigenspaces of faithful $Q$, the Petz output comparison would require $\langle v,B^rv\rangle\le\langle v,Bv\rangle^r$. The spectral measure of $B$ in $v$ has at least two points, so strict scalar Jensen gives the reverse inequality. The violation persists for faithful $P$ close to this pure state by continuity of the positive powers at fixed $Q$. In both constructions the identity channel has $\chi=\omega$, so the violations are for the stated channel bounds.
+
+## Sources and scope for §59
+
+The independent Codex CLI review of the measured remainder, `petz-cq-strict-and-measured-01a1da1d-20261130`, attempt 1, derived the unmeasured order-one bound and the supported auxiliary map that initiated this extension. The separate review `petz-complementary-quantum-renyi-01a1da1d-20261130`, attempt 1, approved §§1–4 of the ordinary proof `petz-complementary-quantum-renyi-proof.txt` with the prefix digest `752bbbc6cf0e13cdb3008db83f52e0180760d25b9c5e8116a9e2c6761cb92875`. Review `petz-complementary-renyi-sharp-range-01a1da1d-20261130`, attempt 1, approved §§5–6 against the full digest `99f8f8d0db342bff91efba6e3d2c5d2d70fa401edabd0c1b0e8ed959f55b73c5`.
+
+GPT Pro task `2ad26d58-e691-413c-a2e6-818f1f89a7c8` located the weighted trace comparison for §§5–6 of the proof. Po-Chieh Liu and Hao-Chung Cheng give the comparison in *On Araki-Type Trace Inequalities*, v2, Eq. (4) and Theorem 4. The log-majorization in Eq. (4) is due to N. Bebiano, R. Lemos, and J. da Providência, *Inequalities for quantum relative entropy*, Linear Algebra and its Applications 401 (2005), 159–172. [Liu–Cheng v2](https://arxiv.org/pdf/2507.05242v2)
+
+The unrestricted output-rank coefficients $C(2)$ and $C(3)$ remain open. Formal coverage and bibliographic priority remain outstanding.
+
+## 追加锚（本行以下为增补区）

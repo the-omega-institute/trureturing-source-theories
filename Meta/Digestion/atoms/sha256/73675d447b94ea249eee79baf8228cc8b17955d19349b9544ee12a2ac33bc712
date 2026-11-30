@@ -1,0 +1,50 @@
+**Theorem 59.1 (Quantum Rényi bound at complementary orders).** Retain the finite CPTP map and supported input states of Theorem 57.1. Write $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$, and $m=\operatorname{Tr}\tau M=\operatorname{Tr}PK$. Let $H=\operatorname{supp}P$, $J:H\hookrightarrow\operatorname{supp}Q$ be the inclusion, and $B=J^\dagger Q^{-1/2}J$ where $J^\dagger$ denotes the Hilbert-space adjoint. Define
+
+$$
+T=\sqrt P\,B\sqrt P\ \text{on }H,\qquad
+\omega=T^2/m,\qquad
+\chi=\sqrt\tau M\sqrt\tau/m.
+$$
+
+The states $\omega$ and $\chi$ have the supports of $P$ and $\tau$, respectively. Put $\beta=2-\alpha$. The bounds are
+
+$$
+D_\alpha^*(P\Vert Q)+D_\beta^{\mathrm{Petz}}(\tau\Vert\chi)
+ \le D_2^*(P\Vert Q)=\log m,\qquad \tfrac12\le\alpha\le 2,
+$$
+
+$$
+D_\alpha^{\mathrm{Petz}}(P\Vert Q)+D_\beta^{\mathrm{Petz}}(\tau\Vert\chi)
+ \le\log m,\qquad \tfrac12\le\alpha\le\tfrac32.
+$$
+
+Here $D^*$ is the sandwiched divergence and $D^{\mathrm{Petz}}$ is the ordinary Petz divergence, whose trace is $\operatorname{Tr}X^\beta Y^{1-\beta}$ at order $\beta$. Both use Umegaki relative entropy at order one. At $\alpha=2$ the first bound is equality, with $D_0^{\mathrm{Petz}}$ given by the support formula. In expressions on $H$, $P$ denotes its positive restriction $P_H$. All $Q$ powers are taken on $\operatorname{supp}Q$ before any compression to $H$. The ordinary return for the trace and fidelity applications is still $R=\sqrt\sigma M\sqrt\sigma$.
+
+**Proof.** The supported original channel maps operators on $\operatorname{supp}\tau$ into operators on $H$. Each Kraus image of $\operatorname{supp}\tau$ lies in $H$ because the corresponding positive summand of $P$ has support in $H$. Use its ordinary Petz map anchored at the source $\tau$,
+
+$$
+\Psi(X)=\sqrt\tau\,\Phi^*(P_H^{-1/2}XP_H^{-1/2})\sqrt\tau.
+$$
+
+Here $P_H$ is the restriction of $P$ to $H$ and the argument of $\Phi^*$ is extended by zero off $H$. The trace is $\operatorname{Tr}P_H P_H^{-1/2}XP_H^{-1/2}=\operatorname{Tr}X$, so $\Psi$ is CPTP between the stated supports. Direct substitution gives $\Psi(P)=\tau$ and $\Psi(\omega)=\chi$, using $P_H^{-1/2}T^2P_H^{-1/2}=J^\dagger KJ$ and the restricted channel. Also $\operatorname{Tr}_H T^2=m>0$, and $T$ is positive definite on $H$. Thus $\omega\ge cP$ on $H$ for some $c>0$, and $\chi\ge c\tau$ on $\operatorname{supp}\tau$. Petz data processing at every complementary order $0<\beta\le 3/2$ bounds the source divergence by $D_\beta^{\mathrm{Petz}}(P\Vert\omega)$. Conversely, the channel inequality implies the output-only version by taking $\Phi=\mathrm{id}$, for which $\chi=\omega$.
+
+For $\alpha\ne1$ put $C_\alpha=\operatorname{Tr}_H P^\beta T^{2(\alpha-1)}$ and write $Z_\alpha$ for the chosen output Rényi trace. The output-only deficit is
+
+$$
+\log m-D_\alpha^{\mathrm{out}}(P\Vert Q)-D_\beta^{\mathrm{Petz}}(P\Vert\omega)
+=\frac{\log C_\alpha-\log Z_\alpha}{\alpha-1}.
+$$
+
+For $1<\alpha<2$, set $d=\alpha-1$ and $\theta=2d/\alpha\in(0,1)$. Passing from $XX^\dagger$ to $X^\dagger X$ in the sandwiched trace gives $Z_\alpha=\operatorname{Tr}_H(\sqrt P\,J^\dagger(Q^{-1/2})^\theta J\sqrt P)^\alpha$. Concave-power compression bounds the matrix inside the power above by $\sqrt P B^\theta\sqrt P=P\#_\theta T$, the weighted geometric mean on $H$. Ordered eigenvalue monotonicity gives the corresponding trace bound. The two-variable Ando–Hiai log-majorization and its log-Euclidean limit bound $\operatorname{Tr}_H(P\#_\theta T)^\alpha$ by $\operatorname{Tr}_H\exp(\beta\log P+2d\log T)$, since $\alpha(1-\theta)=\beta$ and $\alpha\theta=2d$. Golden–Thompson bounds the latter by $C_\alpha$. The result at order one follows by continuity on the fixed supports. [Hiai v3, Eqs. (5.2) and (5.8)](https://arxiv.org/pdf/2402.16067v3)
+
+For the Petz output on the symmetric interval, use the Bebiano–Lemos–da Providência weighted comparison for positive matrices $A,E$, with $s>0$ and $0<r\le1$,
+
+$$
+\operatorname{Tr}A^{s+r}E^r
+\le \operatorname{Tr}A^s(\sqrt A E\sqrt A)^r.
+$$
+
+For $\tfrac12\le\alpha<1$, take $d=1-\alpha$, $r=2d$, $A=P|_H$, $E=T^{-1}$, and $s=\alpha$. Since $\sqrt P T^{-1}\sqrt P=B^{-1}$ on $H$, the comparison gives $C_\alpha\le\operatorname{Tr}_H P^\alpha B^{-r}$. The operator-convex power $x^{-r}$ gives $B^{-r}\le J^\dagger Q^dJ$, so $C_\alpha\le Z_\alpha$. This includes $r=1$ by inverse compression.
+
+For $1<\alpha\le\tfrac32$, take $d=\alpha-1$, $r=2d$, $A=P|_H$, $E=B$, and $s=\beta$. Concave-power compression gives $J^\dagger Q^{-d}J\le B^r$, and the weighted comparison gives $\operatorname{Tr}_H P^\alpha B^r\le C_\alpha$. Thus $Z_\alpha\le C_\alpha$. These trace orders have the required signs in the displayed deficit. The Araki–Lieb–Thirring comparison $D_\alpha^*\le D_\alpha^{\mathrm{Petz}}$ extends the sandwiched bound over the lower half, including $\alpha=\tfrac12$. Its order-two endpoint follows from $\operatorname{Tr}(Q^{-1/4}PQ^{-1/4})^2=m$ and $D_0^{\mathrm{Petz}}(\tau\Vert\chi)=-\log\operatorname{Tr}\Pi_\tau\chi=0$. [Liu–Cheng v2, Eq. (4) and Theorem 4](https://arxiv.org/pdf/2507.05242v2) · [Hiai–Mosonyi v4, Proposition 3.12](https://arxiv.org/pdf/1604.03089v4)
+
