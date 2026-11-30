@@ -1,0 +1,6 @@
+### 34.4 Sources and scope
+
+The repo-derived ordinary proofs are from *petz-feedback-qubit-affinity-proof.txt* (SHA-256 26b927f52e4a9009e0089a1eea676a35af673c7c3467e5afa928234cb3718887). The independent analytic review in *petz-affinity-rigidity-independent-codex.log* approved the full proof, including zero Born masses in the finite recursion and varying finite outcome sets in the rigidity limit. The literature inputs for the SLD benchmark in §30 are the measurement bound and attainment of Braunstein and Caves and the faithful-qubit Bloch formula of Zhong et al., Eq. (11). [Braunstein and Caves, Phys. Rev. Lett. 72 (1994), 3439–3443](https://doi.org/10.1103/PhysRevLett.72.3439) · [Zhong et al., Phys. Rev. A 87 (2013), 022337](https://doi.org/10.1103/PhysRevA.87.022337)
+
+The rigidity premise is local one-copy near-optimality at the specified sign. The exact adaptive optimum for the two signs in Theorem 30.2 remains open. Canonical validation of the Lean drafts and formal coverage remain outstanding.
+
