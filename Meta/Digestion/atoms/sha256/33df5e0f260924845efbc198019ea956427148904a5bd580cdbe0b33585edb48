@@ -1,0 +1,9 @@
+**Proposition 51.2 (Exact two-to-three path fixture).** Take $H=\operatorname{diag}(-1,0,1)$, $v=(1/2,1/\sqrt{2},1/2)$ and source $|v\rangle\langle v|$. In the orthonormal support basis $(v,\sqrt{2}Hv)$ use reference $\sigma=\begin{pmatrix}2/3&-1/3\\-1/3&1/3\end{pmatrix}$. The full capacities are $(1,4/9,1/9)$, its edge conductances are $(1/2,1/6)$, and its port ground is $1$. The cut retains the first two capacities, the edge $1/2$ and port ground $1$, and has ground $1/6$ at vertex $1$. The DC compliances are $1$ and $8/9$. The moment gaps through degree four are $(0,0,0,0,81/256)$ and the integrated transfer gap is $J=\tfrac14\log(9/8)$.
+
+Proof. The reference has trace one and determinant $1/9$. At a node $x\in\{-1,0,1\}$ the physical reference probability is $(2/3)P_x(1-\sqrt{2}x+x^2)$, and $(1-\sqrt{2}x+x^2)(1+x/\sqrt{2})=1$ at all three nodes. The true likelihood is therefore $(3/2)(I+H/\sqrt{2})$. In the sign-adjusted basis $(v,-\sqrt{2}Hv,(2H^2-I)v)$ it has matrix
+$$
+T=\frac34\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix},
+\qquad T^{-1}e_0=(1,2/3,1/3)^{\mathsf T}.
+$$
+The path formulas give the stated parameters and DC values, with series resistance $2+6=8$. The fourth moment gap is $(3/4)^4$. The full log integral is $\log(3/2)+\tfrac14\log(1/2)$ by the weights $(1/4,1/2,1/4)$. The compressed $H$ has eigenvalues $\pm1/\sqrt2$ with equal weights, so the compressed log integral is $\log(3/2)+\tfrac12\log(3/4)$. Subtracting gives the stated value.
+

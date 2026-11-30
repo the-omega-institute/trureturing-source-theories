@@ -1,0 +1,38 @@
+**Theorem 52.1 (Actual sharp-pair Helstrom advantage).** As $\epsilon\downarrow0$ with $N\Delta_\epsilon\to\lambda\in(0,\infty)$, the optimal equal-prior advantage over $1/2$ for the physical pair $\tau_\epsilon^{\otimes N},R_\epsilon^{\otimes N}$ tends to
+$$
+\mathcal A(\lambda)=\tfrac14\|\theta_s-D(d)\theta_sD(d)^\dagger\|_1,\qquad
+s=\frac{1-p}{p},\quad d=\sqrt{a\lambda/b},\quad
+\theta_s=(1-s)\sum_{j\ge0}s^j|j\rangle\langle j|.
+$$
+Here $D(d)$ is the oscillator Weyl displacement with real amplitude $d$. A finite-copy collective POVM attains this limit. It strictly improves, eventually along every such sequence, on independent logical $X$ measurement followed by the optimal binomial decision, whose limiting advantage is $1/2-\Phi(-\sqrt{a\lambda})$ for the standard normal cdf $\Phi$. The collective limit is at most $\tfrac12\sqrt{1-e^{-a\lambda}}$. For $N\Delta_\epsilon\to0$ the advantage tends to zero, and for $N\Delta_\epsilon\to\infty$ it tends to $1/2$.
+
+Proof. Let $q_0,q_1$ be the reference diagonal in the reference-dominant order and write $\sqrt{\sigma_\epsilon}=\begin{pmatrix}\alpha&\beta\\\beta&\chi\end{pmatrix}$. The retained channel is dephasing on the embedded qubit and its Petz multiplier is $\operatorname{diag}((1-p)/q_0,p/q_1)\otimes I$, which commutes with $U$. The physical return is $U(r_\epsilon\otimes I/2)U^\dagger$ for
+$$
+r_\epsilon=\sqrt{\sigma_\epsilon}\operatorname{diag}((1-p)/q_0,p/q_1)\sqrt{\sigma_\epsilon}.
+$$
+Tensoring the common flag and conjugating preserve the pair trace distance. Relative entropy of the physical source and reference equals that of the corresponding qubits, and their retained laws are their qubit diagonals.
+
+The spectral data give $q_1=\epsilon^4(1+\epsilon^2-2\epsilon^6)$, $q_0=1-q_1$, $\alpha=1+O(\epsilon^4)$, $\beta=\epsilon^3(1+O(\epsilon^2))$ and $\chi=\epsilon^2+O(\epsilon^6)$. Hence
+$$
+(r_\epsilon)_{01}=\beta\left[(1-p)\alpha/q_0+p\chi/q_1\right]
+=p\epsilon+O(\epsilon^3),\qquad
+(r_\epsilon)_{11}-p=\beta^2\left[(1-p)/q_0-p/q_1\right]
+=-p\epsilon^2+O(\epsilon^4).
+$$
+For the actual loss, the source entropy increment upon dephasing is $\epsilon^2/c(p)+O(\epsilon^4)$ by the entropy derivative in §48. The two reference log-diagonal gaps $\log q_i-(\log\sigma_\epsilon)_{ii}$ are $O(\epsilon^6|\log\epsilon|)$ and $\epsilon^2+O(\epsilon^4)$, respectively, and the reference log coherence is $O(\epsilon^3|\log\epsilon|)$. These follow by resolving the two eigenprojections and expanding $\log q_i$. The diagonal weights and the source coherence then give $\Delta_\epsilon=a\epsilon^2+O(\epsilon^4|\log\epsilon|)$.
+
+Swap coordinates to use $D_0=\operatorname{diag}(p,1-p)$. The two qubit hypotheses are $D_0+\epsilon h_jX+O(\epsilon^2)$ with $h_1=-1/c(p)$ and $h_2=p$. Their orbit comparators are $V_jD_0V_j^\dagger$ with $V_j=\exp(-i\epsilon h_jY/b)$ and Pauli matrices $X,Y$. Both the actual states and comparators have a uniform positive eigenvalue floor for small $\epsilon$. For Bloch vectors $u,v$, root fidelity satisfies
+$$
+1-F(u,v)^2=\tfrac14\left(\|u-v\|^2+
+  [\sqrt{1-\|u\|^2}-\sqrt{1-\|v\|^2}]^2\right).
+$$
+Thus the one-copy comparison has infidelity $O(\epsilon^4)$, and multiplicativity and the fidelity bound on trace distance give $N$-copy trace norm error $O(\sqrt N\epsilon^2)=o(1)$ in the finite window.
+
+Guţă and Kahn use $U(v)=\exp(i(v_xX+v_yY))$ at $v=u/\sqrt N$, and oscillator amplitude $\sqrt{2p-1}(-u_y+iu_x)$ with geometric ratio $s$. In their Theorem 1.1 take $u=(0,-\sqrt N\epsilon h_j/b)$. Both parameters stay in a bounded box and their two real displacement amplitudes $\sqrt N\epsilon h_j/\sqrt b$ have difference tending to $d$. The forward channel bounds the limiting qubit trace norm below by the oscillator norm, and the reverse channel bounds it above by the same norm. This uses trace contraction and trace-norm continuity of displacement on trace-class operators, which follows from strong continuity and finite-rank approximation. Translating both oscillator states by a common displacement gives the norm in the theorem. Decoding $U$ on the physical copies, discarding the flags and pulling back the limiting oscillator Helstrom effect through the forward channel gives a two-outcome POVM with the stated limiting advantage. [Guţă–Kahn v3, Eqs. (1.1)–(1.2) and Theorem 1.1](https://arxiv.org/html/quant-ph/0512075v3)
+
+Independent logical $X$ is the physical measurement of $U(X\otimes I)U^\dagger=X\otimes X$. Its Bernoulli probabilities are $1/2+\epsilon h_j+O(\epsilon^2)$. The per-copy log likelihood at the midpoint of the two probabilities is $O(\epsilon^3)$ by Taylor expansion, and its slope as a function of observed frequency is of order $\epsilon$. The optimal frequency threshold differs from the midpoint by $O(\epsilon^2)$, with rounding error at most $1/N$. The triangular-array Bernoulli central limit theorem gives both errors tending to $\Phi(-\sqrt{a\lambda})$.
+
+Oscillator position in $\theta_s$ has variance $1/(2b)$, and under real displacement its mean shifts by $q=\sqrt2 d$ with the same variance. The position midpoint test therefore has the same limiting error as independent $X$. For the Hermitian difference $A_0=\theta_s-D(d)\theta_sD(d)^\dagger$, equality in $\operatorname{Tr}(EA_0)\le\operatorname{Tr}((A_0)_+)$ for a projection $E$ implies $\operatorname{Tr}((I-E)(A_0)_+)=\operatorname{Tr}(E(A_0)_-)=0$. The projection then reduces $A_0$. The positive thermal Mehler kernel is $C_s\exp[-A_s(x^2+y^2)+B_sxy]$, where $A_s=(1+s^2)/(2(1-s^2))$ and $B_s=2s/(1-s^2)$. Its displaced version is the kernel at $(x-q,y-q)$, with ratio $\exp[bq(x+y-q)]$ to the original since $2A_s-B_s=b$. The difference has a nonzero block between the opposite midpoint half-lines, so the position projection fails the equality criterion. This proves strict improvement at every fixed finite $\lambda>0$.
+
+For the actual qubit pair the first-order Bloch difference is $2a\epsilon$ along $X$, and the changes of both Bloch norms are $O(\epsilon^2)$. The fidelity identity gives $F(t_\epsilon,r_\epsilon)^2=1-a^2\epsilon^2+o(\epsilon^2)$. Multiplicativity gives the bound $\tfrac12\sqrt{1-e^{-a\lambda}}$ in the finite window and the zero limit at $\lambda=0$. At $\lambda=\infty$ the Bernoulli midpoint test has diverging standardized mean gap, so its error tends to zero by Chebyshev's inequality.
+
