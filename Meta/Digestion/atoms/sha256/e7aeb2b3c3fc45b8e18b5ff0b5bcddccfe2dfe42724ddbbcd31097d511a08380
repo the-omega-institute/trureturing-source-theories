@@ -1,0 +1,28 @@
+**Proposition 36.4 (Real coherent examples and the physical region).** For the coherent references of Theorem 36.3 and any density $\rho$ on $S$, put $Q=T\rho$, $n=\|\rho-R_A(Q)\|_1$, $\Delta=D(\rho\|A)-D(Q\|P)$. For faithful $Q$ and $n>0$, the physical condition $h_Q=\operatorname{halfOsc}(\log Q-\log P)\le\gamma n/3$ gives $n^2<6\Delta$. There are real references with relative norm exactly $1/16$ and physical sources with $[Q,P]\ne0$ satisfying it, for every $0<q<1/2$.
+
+**Proof.** With $\Gamma$ the normalized Gibbs density defining $Z_A(\eta,t)$, expansion of its logarithm gives the exact identity on $S$,
+
+$$
+\log Z_A(\eta,t)
+=t\operatorname{Tr} W(\rho-R_A(Q))-\Delta-D(Q\|\eta)+D(\rho\|\Gamma).
+$$
+
+This holds for singular $\rho$ on $S$ as well. At the residual sign $W=\operatorname{sgn}(\rho-R_A(Q))$, $\eta=Q$ and $t=n/3$ the lower bound is $n^2/3-\Delta$. The strict partition threshold gives the claimed result. For $n=0$ the non-strict inequality follows from data processing. For a free auxiliary, the identity permits a Gibbs optimizer with marginal different from $\eta$.
+
+For the example take $E=\mathbb C^2$, $\alpha=\operatorname{diag}(3/4,1/4)$, $\beta=\operatorname{diag}(1/4,3/4)$, and $C=[0,1;1,0]$. Use the joint reference
+
+$$
+A=B^{1/2}\left(I+\tfrac1{16}\begin{bmatrix}0&C\\ C^*&0\end{bmatrix}\right)B^{1/2},
+\qquad B=\operatorname{diag}(p\alpha,q\beta).
+$$
+
+The off-diagonal block is nonzero and traceless, so the retained marginal is $P$ and the dephasing is $B$. The relative difference has norm exactly $1/16$. The commutator with $P\otimes I_E$ is nonzero for $p>q$. The actual joint return satisfies $R_A(P)=A$. Adding an unused environmental direction gives the same formulas on an ambient-singular reference. Write $X_R$ for the retained copy of $C$. Put $\epsilon=q/8192$, $\tau=\operatorname{diag}(1,0)$ and $\rho=A+\operatorname{diag}(1,-1,0,0)/32+\epsilon X_R\otimes\tau$. From $A\ge 15B/16$ the lower bounds on the two diagonal blocks of $15B/16+\operatorname{diag}(1,-1,0,0)/32$ are $15p/64-1/32$ and $15q/64$, both at least $q/8$. Thus $\rho$ is a density faithful on the active support. It has $Q=P+\epsilon X_R$, so $[P,Q]\ne0$. Contractivity gives $n\ge1/16-4\epsilon>1/32$. Along the segment from $P$ to $Q$ the logarithm resolvent gives $h_Q\le\epsilon/(q-\epsilon)=1/8191<\gamma n/3$, using $\gamma>1/24$.
+
+The direct physical Pinsker bound already works on the wider region $h_Q\le n/3$ for general joint references with faithful $Q,P$. With $d=\|Q-P\|_1$, midpoint trace duality and two retained Pinsker inequalities give $d^2\le D(Q\|P)+D(P\|Q)\le h_Qd$, and $D(Q\|P)\le h_Qd-d^2/2$. Contractivity gives $\|\rho-A\|_1\ge n-d$. Thus in this region
+
+$$
+\Delta\ge n^2/2-nh_Q+(n-d)(h_Q-d)\ge n^2/6.
+$$
+
+For $n>0$ the joint Pinsker step is strict, by measurement in the Helstrom projection and strict binary Pinsker for distinct probabilities. At block-diagonal $B$, changing base to $B_0$ from $\log Q$ preserves $\Delta$ as well as the return map, and the wider physical criterion uses $h_Q=|(\log Q)_{01}|$. For diagonal physical $Q$ the identity $\Delta=D(\rho\|R_B(Q))$ holds blockwise, including one occupied block, and gives $n^2\le2\Delta$.
+

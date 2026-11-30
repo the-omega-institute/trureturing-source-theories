@@ -1,0 +1,21 @@
+### 36.1 Ordinary Petz on the reference support
+
+Let $A$ be a density on $\mathbb C^2\otimes E$ with $E$ finite and faithful retained marginal $P=\operatorname{Tr}_E A=\operatorname{diag}(p,q)$ in a chosen eigenbasis, $p\ge q>0$. Let $B=\operatorname{diag}(p\alpha,q\beta)$ be the retained dephasing of $A$, with environmental densities $\alpha,\beta$. First take $A=B$. The coherent case below has the same support $S=\operatorname{supp} B$ by its relative order hypothesis. Write $\iota:S\hookrightarrow\mathbb C^2\otimes E$ and $\Pi=\iota\iota^*$. Use $J$ for either joint reference on $S$ or its zero extension, as required by the formula. Put
+
+$$
+\begin{aligned}
+T(X)&=\operatorname{Tr}_E(\iota X\iota^*),&
+T^*(N)&=\iota^*(N\otimes I_E)\iota,\\
+L_P&=P^{-1/2}\otimes I_E,& C_J&=\iota^*\sqrt J L_P,\\
+R_J(N)&=C_J(N\otimes I_E)C_J^*,&
+b_J&=R_J^*(W)=\operatorname{Tr}_E(C_J^*WC_J).
+\end{aligned}
+$$
+
+The ordinary Petz map $R_J$ is completely positive and trace preserving since $\operatorname{Tr}_E J=P$. It sends $P$ to $J$. For any Hermitian contraction $W$ on $S$, set $K_J=W-T^*b_J$. Both $b_J$ and $T^*b_J$ are contractions by unital positivity. Hence $\|K_J\|_\infty\le2$ and $\operatorname{Tr}_S JK_J=0$. For a faithful auxiliary density $\eta$ on the retained qubit and $t\in\mathbb R$ define, with natural logarithms,
+
+$$
+Z_J(\eta,t)=\operatorname{Tr}_S\exp\bigl(\log J+T^*(\log\eta-\log P)+tK_J\bigr),
+\qquad \operatorname{halfOsc}(H)=\frac{\lambda_{\max}(H)-\lambda_{\min}(H)}2.
+$$
+

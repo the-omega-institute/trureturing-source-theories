@@ -4659,3 +4659,185 @@ The repo-derived proofs use *petz-gibbs-balanced-marginal-variance-proof.txt* (S
 The unrestricted estimate for arbitrary auxiliary $\eta$ and joint witnesses remains open, as does general $C(2)=6$ in Open Problem 8.1. The results in this section are ordinary mathematical proofs with formal coverage outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 36. Appendix · Sharp conditional variance and a relative-coherence Gibbs window
+
+### 36.1 Ordinary Petz on the reference support
+
+Let $A$ be a density on $\mathbb C^2\otimes E$ with $E$ finite and faithful retained marginal $P=\operatorname{Tr}_E A=\operatorname{diag}(p,q)$ in a chosen eigenbasis, $p\ge q>0$. Let $B=\operatorname{diag}(p\alpha,q\beta)$ be the retained dephasing of $A$, with environmental densities $\alpha,\beta$. First take $A=B$. The coherent case below has the same support $S=\operatorname{supp} B$ by its relative order hypothesis. Write $\iota:S\hookrightarrow\mathbb C^2\otimes E$ and $\Pi=\iota\iota^*$. Use $J$ for either joint reference on $S$ or its zero extension, as required by the formula. Put
+
+$$
+\begin{aligned}
+T(X)&=\operatorname{Tr}_E(\iota X\iota^*),&
+T^*(N)&=\iota^*(N\otimes I_E)\iota,\\
+L_P&=P^{-1/2}\otimes I_E,& C_J&=\iota^*\sqrt J L_P,\\
+R_J(N)&=C_J(N\otimes I_E)C_J^*,&
+b_J&=R_J^*(W)=\operatorname{Tr}_E(C_J^*WC_J).
+\end{aligned}
+$$
+
+The ordinary Petz map $R_J$ is completely positive and trace preserving since $\operatorname{Tr}_E J=P$. It sends $P$ to $J$. For any Hermitian contraction $W$ on $S$, set $K_J=W-T^*b_J$. Both $b_J$ and $T^*b_J$ are contractions by unital positivity. Hence $\|K_J\|_\infty\le2$ and $\operatorname{Tr}_S JK_J=0$. For a faithful auxiliary density $\eta$ on the retained qubit and $t\in\mathbb R$ define, with natural logarithms,
+
+$$
+Z_J(\eta,t)=\operatorname{Tr}_S\exp\bigl(\log J+T^*(\log\eta-\log P)+tK_J\bigr),
+\qquad \operatorname{halfOsc}(H)=\frac{\lambda_{\max}(H)-\lambda_{\min}(H)}2.
+$$
+
+### 36.2 Exact arithmetic variance at fixed marginal and overlap
+
+**Theorem 36.1 (Sharp residual variance for arbitrary conditional matrices).** For $J=B$, write the zero extension of $W$ in retained blocks $[D_0,U;U^*,D_1]$. Set $\zeta=\operatorname{Tr}(\sqrt\alpha U\sqrt\beta)$, $z=|\zeta|$, $d_0=\operatorname{Tr}\alpha D_0$, $d_1=\operatorname{Tr}\beta D_1$, $s=\sqrt{q/p}$ and $\delta=2\sqrt{pq}$. Then $z\in[0,1]$ and
+
+$$
+\operatorname{Var}_B(K_B)\le F_P(z)-p d_0^2-q d_1^2,\qquad
+F_P(z)=
+\begin{cases}
+1+2z+(1-4\delta)z^2,&0\le z\le s,\\
+1+(2-4q)z+z^2-4pz^3,&s\le z\le1.
+\end{cases}
+$$
+
+This holds for arbitrary, possibly noncommuting and singular, $\alpha,\beta$. Over finite environments and conditional pairs at fixed $P,z$, the supremum is $F_P(z)$ even for faithful references and retained-odd unitary tests. The fixed-$P$ supremum is $\max_{0\le z\le1}F_P(z)$. Over faithful $P$ the uniform supremum is $7/4$.
+
+**Proof.** The upper off-diagonal block of $\sqrt B\,\iota W\iota^*\sqrt B$ is $\sqrt{pq}\sqrt\alpha U\sqrt\beta$. The inverse retained factors cancel $\sqrt{pq}$, so $b_B$ has upper entry $\zeta$ and diagonal entries $d_0,d_1$. Schatten Hölder gives $z\le1$. The zero-extended contraction satisfies $U=\Pi_\alpha U\Pi_\beta$, where $\Pi_\alpha,\Pi_\beta$ are the conditional supports. For $L=\iota W\iota^*-b_B\otimes I_E$ we have
+
+$$
+\iota^* L^2\iota-K_B^2=\iota^*L(I-\Pi)L\iota\ge0.
+$$
+
+In the ambient expansion let $c=\operatorname{Tr}((p\alpha+q\beta)U)$. The trace of the square of the lifted $b_B$ against $B$ is $pd_0^2+qd_1^2+z^2$. The real mixed trace is $pd_0^2+qd_1^2+\operatorname{Re}(\bar\zeta c)$. Since the trace of the squared test is at most one, compression bounds the variance by $1-pd_0^2-qd_1^2+z^2-2\operatorname{Re}(\bar\zeta c)$.
+
+Rotate $U,\zeta,c$ by a common phase to make $\zeta=z$. The bound is phase invariant. Write $a=\sqrt\alpha$, $b=\sqrt\beta$, $M=(I_E+U)/2$, $D=(I_E+\operatorname{Re}U)/2$, where $\operatorname{Re}X=(X+X^*)/2$. For any complex contraction $U$, expansion gives
+
+$$
+\begin{aligned}
+M^*aM-\operatorname{Re}(aU)&=(I_E-M)^*a(I_E-M)\ge0,\\
+D-MM^*&=(I_E-UU^*)/4\ge0,\qquad
+D-M^*M=(I_E-U^*U)/4\ge0,\qquad 0\le D\le I_E.
+\end{aligned}
+$$
+
+Trace against $b\ge0$, then apply Hilbert–Schmidt Cauchy–Schwarz to the cyclic product $\operatorname{Tr}[(aM)(bM^*)]$. This yields
+
+$$
+z=\operatorname{Tr}b\operatorname{Re}(aU)\le \operatorname{Tr}bM^*aM
+\le\|aM\|_2\|bM^*\|_2\le\sqrt{uv},
+\quad u=\operatorname{Tr}\alpha D,\quad v=\operatorname{Tr}\beta D .
+$$
+
+Here $u,v\in[0,1]$ and $\operatorname{Re}c=2(pu+qv)-1$. The minimum of $pu+qv$ subject to $uv\ge z^2$ is $\delta z$ for $z\le s$, reached at $(u,v)=(sz,z/s)$, and $q+pz^2$ for $z\ge s$, reached at $(z^2,1)$. For $z>0$, minimize $pz^2/v+qv$ on $[z^2,1]$, whose unconstrained minimizer is $z/s$. At $z=0$ the minimum is zero. The minima agree at $s$. Substituting into $1+2z+z^2-4z(pu+qv)$ gives the envelope. Both minima are at least $z^2$, since $\delta=2ps\ge s$ and $q+pz^2=z^2+q(1-z^2)$. The resulting cubic equals $7/4-(z-1/2)^2(4z+3)$.
+
+For sharpness, at target overlap $x\in[0,1]$ use the minimizing pair $(u_x,v_x)$ and the three joint flag columns
+
+$$
+(pu_x,qv_x),\quad(p(1-u_x),0),\quad(0,q(1-v_x)),
+\qquad U=\operatorname{diag}(1,-1,-1).
+$$
+
+Replace each column $c_i$ by $(1-\epsilon)c_i+\epsilon(p,q)/3$. This preserves $P$, produces a faithful reference for $0<\epsilon<1$, and gives $W^2=I$. The signed recovered entry $g_\epsilon(x)$ is the signed sum of the geometric means of the three columns divided by $\sqrt{pq}$. It is jointly continuous in $(\epsilon,x)$, with $g_0(x)=x$, so the convergence is uniform at fixed $P$. At any interior target $z$, continuity therefore yields $x_\epsilon\to z$ with $g_\epsilon(x_\epsilon)=z$. The positive flag mass tends to the minimum at $z$. For the mixed conditionals the variance is $1+2z+z^2-4z(pu+qv)$, where $pu+qv$ is the positive flag mass. At $z=0$ two equal columns with opposite signs give variance one. At $z=1$ a single positive column gives zero. For $q<1/5$, $F_P(1/2)=7/4-3q/2$. Take the faithful flag approximation at each $q>0$ before letting $q\downarrow0$.
+
+### 36.3 Parity and diagonal auxiliary scaling
+
+**Theorem 36.2 (Explicit Gibbs bounds at a block-diagonal reference).** For any faithful $\eta$, let $\eta_0=\exp(\operatorname{diag}\log\eta)/\operatorname{Tr}\exp(\operatorname{diag}\log\eta)$ in the retained basis, and put $h_0=|(\log\eta)_{01}|$. Then
+
+$$
+\log Z_B(\eta,t)\le \tfrac12(\mathcal B|t|+h_0)^2-D(\eta_0\|\eta),
+\qquad
+\mathcal B=
+\begin{cases}
+\sqrt7/2,& W\text{ retained-odd},\\
+23/16,& W\text{ arbitrary}.
+\end{cases}
+$$
+
+In particular, faithful diagonal auxiliaries are admissible at every diagonal scale and give coefficients $7/8$ and $529/512$ of $t^2$, respectively. The same diagonal bounds hold for singular diagonal auxiliaries by regularization. For faithful $\eta$ with $h_0\le(\sqrt3-\mathcal B)|t|$, the bound is at most $3t^2/2$, strictly below at nonzero $t$ including the outer edge. For any fixed $0\le\kappa<\sqrt3-\mathcal B$, $h_0\le\kappa |t|$ gives quadratic slack at least $[3-(\mathcal B+\kappa)^2]t^2/2$.
+
+**Proof.** For an odd test, the retained sign $\operatorname{diag}(1,-1)\otimes I_E$ preserves $S$ and $B$, and conjugates $K_B$ to its negative. Its $B$-weighted spectral variable $X$ is symmetric, supported in $[-2,2]$, and has $\mathbb E X^{2m}\le V4^{m-1}$ for $V=7/4$ and $m\ge1$. With $a_m=m!4^{m-1}/(2m)!$, $a_1=1/2$ and $a_{m+1}/a_m=2/(2m+1)\le2/3\le V/2$. The even series therefore gives $\mathbb E e^{tX}\le e^{Vt^2/2}$. Golden–Thompson on $S$ bounds $Z_B(P,t)$ by this spectral moment.
+
+For arbitrary $W$ use the following scalar estimate also used below. For centered $X\in[-2,2]$ with $\mathbb E X^2\le V$, $0<V\le4$, Taylor expansion of $e^{tx}$ at $a=-V/2$ for $t\ge0$ has remainder divided by $(x-a)^2$ equal to $t^2\int_0^1(1-y)e^{t(a+y(x-a))}\,dy$. It increases in $x$. Replacing $x$ by $2$ in that coefficient gives a quadratic majorant whose expected value increases with the second moment. It agrees at $a,2$ with the centered two-point law of variance $V$, with mass $V/(4+V)$ at $2$. Thus for either sign of $t$,
+
+$$
+\log\mathbb E e^{tX}\le
+\log\frac{V e^{2|t|}+4 e^{-V|t|/2}}{4+V}
+\le \tfrac12(1+V/4)^2t^2 .
+$$
+
+The last step integrates the tilted variance twice from zero. Every law on an interval has variance at most the squared half-width by measuring squared distance to its midpoint, and tilting preserves the interval. For $X$ the $B$-weighted spectral variable of $K_B$, Golden–Thompson with $V=7/4$ gives the matched bound with $\mathcal B=23/16$.
+
+For diagonal faithful $\eta_0$ use $B_0=\operatorname{diag}((\eta_0)_{00}\alpha,(\eta_0)_{11}\beta)$. It has support $S$ and $\log B+T^*(\log\eta_0-\log P)=\log B_0$ there. For a retained input $N$, the ambient $(i,j)$ return block under either reference is $N_{ij}\sqrt{\alpha_i}\sqrt{\alpha_j}$, where $\alpha_0=\alpha$ and $\alpha_1=\beta$. Cancellation of the retained weights works on both conditional supports, including the off-diagonal blocks, so $R_{B_0}=R_B$ and the score is the same. Apply the matched bounds at $B_0$.
+
+For general faithful $\eta$, $G=\log\eta-\log\eta_0$ is a scalar plus the off-diagonal part of $\log\eta$. The lift $T^*G$ has half oscillation at most $h_0$ and mean $-D(\eta_0\|\eta)$ at $B_0$. More generally, at a reference $J$ a lift with mean $m$ and half oscillation at most $h$ satisfies $F(uT^*G)\le um+u^2h^2/2$ for $F(C)=\log\operatorname{Tr}_S e^{\log J+C}$ by the same tilted-variance bound and Golden–Thompson. Convexity of $F$ gives, when $F(tK_J)\le\mathcal B^2t^2/2$,
+
+$$
+F(tK_J+T^*G)\le m+\frac{\mathcal B^2t^2}{2\lambda}+\frac{h^2}{2(1-\lambda)}
+\qquad(0<\lambda<1).
+$$
+
+Allocate the weights in proportion to $\mathcal B|t|,h$, with zero lengths by limits. This gives the displayed bound with $J=B_0$. The same allocation at $J=B$ with $G=\log\eta-\log P$ gives the alternative radius $\operatorname{halfOsc}(\log\eta-\log P)$ and entropy offset $-D(P\|\eta)$. On the stated outer edge with nonzero $t$, $h_0>0$ implies $D(\eta_0\|\eta)>0$.
+
+For a pure auxiliary define $Z$ by replacing $\eta$ by $(1-\epsilon)\eta+\epsilon I_2/2$ and taking $\epsilon\downarrow0$. The resulting trace exponential compresses the finite generator $\log J-T^*\log P+tK_J$ to $S\cap(\operatorname{ran}\eta\otimes E)$, and the trace is zero if the intersection is zero. In the Gibbs variational principle the divergent negative eigenvalue penalizes the expectation of $T^*(I-\eta)$. Compactness forces maximizing density limits with finite objective onto its kernel, the stated intersection. Testing densities there gives the reverse bound on the limit. If the intersection is zero, the penalty has strictly positive minimum on unit vectors in $S$, so the partition tends to zero. For diagonal $\eta$ the uniform matched bound passes to this limit.
+
+### 36.4 Relative retained coherence and the true joint score
+
+**Theorem 36.3 (Relative Sylvester variance transfer and Gibbs threshold).** Suppose $A$ and its retained dephasing $B$ satisfy $(1-r)B\le A\le(1+r)B$ with $0\le r\le1/16$. They have common support $S$, and for every Hermitian contraction on it,
+
+$$
+\begin{aligned}
+\|C_A-C_B\|_2^2&\le 2r^2/(1-r),\\
+|\operatorname{Var}_A(K_A)-\operatorname{Var}_B(K_B)|&\le4r+8\sqrt2\,r/\sqrt{1-r}\le16r,\\
+\log Z_A(P,t)&\le 729t^2/512,\\
+\log Z_A(\eta,t)&\le\tfrac12\bigl((27/16)|t|+h\bigr)^2-D(P\|\eta),
+\qquad h=\operatorname{halfOsc}(\log\eta-\log P)
+\end{aligned}
+$$
+
+for faithful $\eta$. In particular $h\le\gamma|t|$, $\gamma=\sqrt3-27/16>0$, gives the $3t^2/2$ threshold, strict for $t\ne0$. These constants hold for arbitrarily small positive $q$ and arbitrary conditional ranks.
+
+**Proof.** On $S$ put $X=\sqrt A-\sqrt B$ and $G=B^{-1/2}(A-B)B^{-1/2}$, so $\|G\|_\infty\le r$. The order hypothesis gives $A^{-1/2}BA^{-1/2}\le I_S/(1-r)$. In a common eigenbasis of $B$ and $L_P|_S$, with $Bv_j=b_jv_j$, the Sylvester identity $\sqrt A X+X\sqrt B=A-B$ gives
+
+$$
+Xv_j=(\sqrt A+\sqrt{b_j}I_S)^{-1}\sqrt B\,G\sqrt{b_j}v_j,
+\qquad \|Xv_j\|\le r\sqrt{b_j}/\sqrt{1-r}.
+$$
+
+Insert $\sqrt A A^{-1/2}$ before $\sqrt B$ and use contractivity of $(\sqrt A+\sqrt{b_j}I_S)^{-1}\sqrt A$ for this bound. Squaring and summing with the **right** weights of $L_P^2$ gives the first estimate since $\operatorname{Tr}BL_P^2=\operatorname{Tr}PP^{-1}=2$. For retained unit $v$, the isometry $V_v:e\mapsto v\otimes e$ satisfies $\|C_J V_v\|_2=1$ by trace preservation. The difference between the two quadratic forms of $W$ on these amplitudes is bounded by $2\|(C_A-C_B)V_v\|_2$. Taking the supremum over $v$ gives $\|b_A-b_B\|_\infty\le2\sqrt2\,r/\sqrt{1-r}$.
+
+Both residuals are centered. Since $\|A-B\|_1\le\|\sqrt B\|_2^2\|G\|_\infty\le r$, $\|K_J\|_\infty\le2$ and $\|K_A-K_B\|_\infty\le\|b_A-b_B\|_\infty$, expanding the difference of squared scores bounds the variance change by $4r+4\|b_A-b_B\|_\infty$. At $r\le1/16$, $2/(1-r)\le32/15<9/4$, proving the rounded transfer. Theorem 36.1 now gives $\operatorname{Var}_A(K_A)\le11/4$. Apply the two-point bound of Theorem 36.2 with $V=11/4$, whose mass at $2$ is $11/27$ and whose other point is $-11/8$. Golden–Thompson and the allocation with $G=\log\eta-\log P$ yield the two partition bounds. At the outer edge for $t\ne0$, $D(P\|\eta)>0$. At fixed faithful $P$, the full half oscillation diverges when a pure auxiliary is approached by the regularization above.
+
+### 36.5 Coherent family and actual marginal comparison
+
+**Proposition 36.4 (Real coherent examples and the physical region).** For the coherent references of Theorem 36.3 and any density $\rho$ on $S$, put $Q=T\rho$, $n=\|\rho-R_A(Q)\|_1$, $\Delta=D(\rho\|A)-D(Q\|P)$. For faithful $Q$ and $n>0$, the physical condition $h_Q=\operatorname{halfOsc}(\log Q-\log P)\le\gamma n/3$ gives $n^2<6\Delta$. There are real references with relative norm exactly $1/16$ and physical sources with $[Q,P]\ne0$ satisfying it, for every $0<q<1/2$.
+
+**Proof.** With $\Gamma$ the normalized Gibbs density defining $Z_A(\eta,t)$, expansion of its logarithm gives the exact identity on $S$,
+
+$$
+\log Z_A(\eta,t)
+=t\operatorname{Tr} W(\rho-R_A(Q))-\Delta-D(Q\|\eta)+D(\rho\|\Gamma).
+$$
+
+This holds for singular $\rho$ on $S$ as well. At the residual sign $W=\operatorname{sgn}(\rho-R_A(Q))$, $\eta=Q$ and $t=n/3$ the lower bound is $n^2/3-\Delta$. The strict partition threshold gives the claimed result. For $n=0$ the non-strict inequality follows from data processing. For a free auxiliary, the identity permits a Gibbs optimizer with marginal different from $\eta$.
+
+For the example take $E=\mathbb C^2$, $\alpha=\operatorname{diag}(3/4,1/4)$, $\beta=\operatorname{diag}(1/4,3/4)$, and $C=[0,1;1,0]$. Use the joint reference
+
+$$
+A=B^{1/2}\left(I+\tfrac1{16}\begin{bmatrix}0&C\\ C^*&0\end{bmatrix}\right)B^{1/2},
+\qquad B=\operatorname{diag}(p\alpha,q\beta).
+$$
+
+The off-diagonal block is nonzero and traceless, so the retained marginal is $P$ and the dephasing is $B$. The relative difference has norm exactly $1/16$. The commutator with $P\otimes I_E$ is nonzero for $p>q$. The actual joint return satisfies $R_A(P)=A$. Adding an unused environmental direction gives the same formulas on an ambient-singular reference. Write $X_R$ for the retained copy of $C$. Put $\epsilon=q/8192$, $\tau=\operatorname{diag}(1,0)$ and $\rho=A+\operatorname{diag}(1,-1,0,0)/32+\epsilon X_R\otimes\tau$. From $A\ge 15B/16$ the lower bounds on the two diagonal blocks of $15B/16+\operatorname{diag}(1,-1,0,0)/32$ are $15p/64-1/32$ and $15q/64$, both at least $q/8$. Thus $\rho$ is a density faithful on the active support. It has $Q=P+\epsilon X_R$, so $[P,Q]\ne0$. Contractivity gives $n\ge1/16-4\epsilon>1/32$. Along the segment from $P$ to $Q$ the logarithm resolvent gives $h_Q\le\epsilon/(q-\epsilon)=1/8191<\gamma n/3$, using $\gamma>1/24$.
+
+The direct physical Pinsker bound already works on the wider region $h_Q\le n/3$ for general joint references with faithful $Q,P$. With $d=\|Q-P\|_1$, midpoint trace duality and two retained Pinsker inequalities give $d^2\le D(Q\|P)+D(P\|Q)\le h_Qd$, and $D(Q\|P)\le h_Qd-d^2/2$. Contractivity gives $\|\rho-A\|_1\ge n-d$. Thus in this region
+
+$$
+\Delta\ge n^2/2-nh_Q+(n-d)(h_Q-d)\ge n^2/6.
+$$
+
+For $n>0$ the joint Pinsker step is strict, by measurement in the Helstrom projection and strict binary Pinsker for distinct probabilities. At block-diagonal $B$, changing base to $B_0$ from $\log Q$ preserves $\Delta$ as well as the return map, and the wider physical criterion uses $h_Q=|(\log Q)_{01}|$. For diagonal physical $Q$ the identity $\Delta=D(\rho\|R_B(Q))$ holds blockwise, including one occupied block, and gives $n^2\le2\Delta$.
+
+### 36.6 Sources and scope
+
+The signed flags and the two scalar branches come from *petz-gibbs-variance-sharp-flags-proof.txt* §§5–6 (SHA-256 `bda00799a0a8c0b00553e90d5559922292b73ee12fd38b941e6383b4cc5f3b44`). The midpoint transfer and diagonal change of base use *petz-odd-conditional-coherent-variance-proof.txt* (SHA-256 `eb51e2a022995bec72c1fc38a59f4ea95d12668fbe0f6a2e3b9434d44074bc7b`). The weighted estimate and its free-auxiliary application use *petz-relative-retained-coherence-sylvester-proof.txt* (SHA-256 `ff460091e22d965da4eb6cdcdbb25cc0ff2c271b5fd75b8ead9b01e462550a09`), whose right-weighted Sylvester step comes from *petz-bounded-rank-degenerate-reference-floor/proof.txt* §4. The independent analytical audit *petz-coherent-gibbs-independent-audit-codex.log* checked the supported matrix identities, both sharpness branches, the two-point majorant, and the small-eigenvalue transfer. Its separate numerical checks included ambient-singular supports and genuinely coherent references down to $q=10^{-40}$.
+
+The $7/4$ sharpness concerns arithmetic variance. The optimal matrix log-partition coefficient is a separate question. The earlier lifted-marginal proof in *coherent-qubit-flag-gibbs.txt* already gives the unrestricted $3t^2/2$ threshold for retained-block-diagonal references via the physical finite-loss estimate and square completion. The explicit window of Theorem 36.3 is for free auxiliaries at genuinely retained-coherent references. Its physical application falls inside the wider Pinsker region above.
+
+## 追加锚（本行以下为增补区）

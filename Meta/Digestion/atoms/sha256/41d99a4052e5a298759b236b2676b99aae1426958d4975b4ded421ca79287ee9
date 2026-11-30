@@ -1,0 +1,25 @@
+**Theorem 36.3 (Relative Sylvester variance transfer and Gibbs threshold).** Suppose $A$ and its retained dephasing $B$ satisfy $(1-r)B\le A\le(1+r)B$ with $0\le r\le1/16$. They have common support $S$, and for every Hermitian contraction on it,
+
+$$
+\begin{aligned}
+\|C_A-C_B\|_2^2&\le 2r^2/(1-r),\\
+|\operatorname{Var}_A(K_A)-\operatorname{Var}_B(K_B)|&\le4r+8\sqrt2\,r/\sqrt{1-r}\le16r,\\
+\log Z_A(P,t)&\le 729t^2/512,\\
+\log Z_A(\eta,t)&\le\tfrac12\bigl((27/16)|t|+h\bigr)^2-D(P\|\eta),
+\qquad h=\operatorname{halfOsc}(\log\eta-\log P)
+\end{aligned}
+$$
+
+for faithful $\eta$. In particular $h\le\gamma|t|$, $\gamma=\sqrt3-27/16>0$, gives the $3t^2/2$ threshold, strict for $t\ne0$. These constants hold for arbitrarily small positive $q$ and arbitrary conditional ranks.
+
+**Proof.** On $S$ put $X=\sqrt A-\sqrt B$ and $G=B^{-1/2}(A-B)B^{-1/2}$, so $\|G\|_\infty\le r$. The order hypothesis gives $A^{-1/2}BA^{-1/2}\le I_S/(1-r)$. In a common eigenbasis of $B$ and $L_P|_S$, with $Bv_j=b_jv_j$, the Sylvester identity $\sqrt A X+X\sqrt B=A-B$ gives
+
+$$
+Xv_j=(\sqrt A+\sqrt{b_j}I_S)^{-1}\sqrt B\,G\sqrt{b_j}v_j,
+\qquad \|Xv_j\|\le r\sqrt{b_j}/\sqrt{1-r}.
+$$
+
+Insert $\sqrt A A^{-1/2}$ before $\sqrt B$ and use contractivity of $(\sqrt A+\sqrt{b_j}I_S)^{-1}\sqrt A$ for this bound. Squaring and summing with the **right** weights of $L_P^2$ gives the first estimate since $\operatorname{Tr}BL_P^2=\operatorname{Tr}PP^{-1}=2$. For retained unit $v$, the isometry $V_v:e\mapsto v\otimes e$ satisfies $\|C_J V_v\|_2=1$ by trace preservation. The difference between the two quadratic forms of $W$ on these amplitudes is bounded by $2\|(C_A-C_B)V_v\|_2$. Taking the supremum over $v$ gives $\|b_A-b_B\|_\infty\le2\sqrt2\,r/\sqrt{1-r}$.
+
+Both residuals are centered. Since $\|A-B\|_1\le\|\sqrt B\|_2^2\|G\|_\infty\le r$, $\|K_J\|_\infty\le2$ and $\|K_A-K_B\|_\infty\le\|b_A-b_B\|_\infty$, expanding the difference of squared scores bounds the variance change by $4r+4\|b_A-b_B\|_\infty$. At $r\le1/16$, $2/(1-r)\le32/15<9/4$, proving the rounded transfer. Theorem 36.1 now gives $\operatorname{Var}_A(K_A)\le11/4$. Apply the two-point bound of Theorem 36.2 with $V=11/4$, whose mass at $2$ is $11/27$ and whose other point is $-11/8$. Golden–Thompson and the allocation with $G=\log\eta-\log P$ yield the two partition bounds. At the outer edge for $t\ne0$, $D(P\|\eta)>0$. At fixed faithful $P$, the full half oscillation diverges when a pure auxiliary is approached by the regularization above.
+
