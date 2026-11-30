@@ -1,0 +1,33 @@
+**Theorem 66.1 (Coherence and low-likelihood tail conditions).** If $M\ge \ell I$ for $\ell>0$, then
+$$
+F(\tau,R)\ge \max\{0,e^{-\Delta/2-S/(2\ell^2)}-\sqrt{2S D_{\rm in}}/(4\sqrt\ell)\}.
+$$
+For arbitrary $M\ge0$ and $r>0$ put $T_r=\operatorname{Tr}\tau(\sqrt{M+rI}-\sqrt M)^2$. Then
+$$
+F(\tau,R)\ge \max\{0,e^{-\Delta/2-S/(2r^2)}-\sqrt{2S D_{\rm in}}/(4\sqrt r)-\sqrt{T_r}\}.
+$$
+If the true score exceeds $6+\eta$ for $\eta\ge0$, necessarily
+$$
+\frac{S}{2r^2}+\frac{\sqrt{2S D_{\rm in}}}{4\sqrt r}+\sqrt{T_r}>\frac{(2+\eta)\Delta}{8}
+\quad(r>0).
+$$
+With the positive floor the condition holds with $\ell$ in place of $r$ and the tail term omitted. Also $S>0$, and $(3/2)S^{1/5}+(\sqrt{2 D_{\rm in}}/4)S^{3/10}>(2+\eta)\Delta/8$.
+
+**Proof.** Let $E_j$ be the spectral projections of $M$ with eigenvalues $m_j$, and define $p_j=\operatorname{Tr}\tau E_j$ and $w_{ij}=\|E_i\sqrt\tau E_j\|_{\rm HS}^2$. The weights are symmetric with both marginals $p$. The normalized preparation $\sqrt\tau E_j\sqrt\tau/p_j$ on positive weights has mean likelihood $b_j=\sum_i w_{ij}m_i/p_j$. The pushed preparations sum with weights $p_j$ to $P$. For the output component $Y_j$, $P\ge p_jY_j$ gives $b_j\ge p_j\operatorname{Tr}(Y_jQ^{-1/2}Y_jQ^{-1/2})>0$. The ensemble log inequality of Theorem 54.1 gives $D(P\Vert Q)\le\sum_j p_j\log b_j$.
+
+Use $M_b=M+bI$ with $b=0$ under the floor $\ell$ and $b=r>0$ otherwise. Write $c=\ell$ or $c=r$, respectively. Taylor's formula for $\log$ on $[c,\infty)$ bounds $\log(b_j+b)-\mathbb E[\log(m_i+b)\mid j]$ by the conditional variance divided by $2c^2$. That variance is at most $\mathbb E[(m_i-m_j)^2\mid j]$. The summed second moment is $\|[\sqrt\tau,M]\|_{\rm HS}^2\le2S$ by the scalar inequality $(\sqrt{\lambda_i}+\sqrt{\lambda_j})^2\le2(\lambda_i+\lambda_j)$. Since $\log b_j\le\log(b_j+b)$, we get $D(P\Vert Q)-\operatorname{Tr}\tau\log M_b\le S/c^2$.
+
+Set $A=\tau^{1/4}$, $B=\sqrt{M_b}$, $U=A\sqrt\sigma A$. For faithful $\tau$ apply Liu–Cheng v2 Eq. (4) with $X=\sqrt\tau$, $Y=\sqrt\sigma$, and fixed exponent $2$. The trace comparison is $\operatorname{Tr}X^{2+u}Y^u\le\operatorname{Tr}X^2(X^{1/2}YX^{1/2})^u$ for $u>0$. Equality at $u=0$ and the right derivative give $\operatorname{Tr}\tau\log U\ge\frac12\operatorname{Tr}\tau(\log\tau+\log\sigma)$. Golden–Thompson and the Gibbs variational formula then give
+$$
+\operatorname{Tr}\sqrt\sigma ABA\ge \exp\bigl((\operatorname{Tr}\tau\log M_b-D_{\rm in})/2\bigr).
+$$
+Approximation by faithful $\tau$ with $\sigma,M_b$ fixed passes this sandwich to singular $\tau$ by continuity. [Liu–Cheng v2, Eq. (4)](https://arxiv.org/pdf/2507.05242v2)
+
+The real trace $\operatorname{Re}\operatorname{Tr}\sqrt\tau\sqrt\sigma B$ equals the sandwich trace plus $\frac12\operatorname{Tr}(\sqrt\sigma-\sqrt\tau)[A,[A,B]]$. In the $\tau$-basis, $(u-v)^2\le |u^2-v^2|$ for $u,v\ge0$ bounds the Hilbert–Schmidt norm of the double commutator by $\|[\sqrt\tau,B]\|_{\rm HS}$. In the $M$-basis the square-root divided difference bounds the latter by $\|[\sqrt\tau,M]\|_{\rm HS}/(2\sqrt c)$. Scalar Jensen on the joint eigenbasis weights $\lambda_i|\langle i,j\rangle|^2$ gives $\operatorname{Tr}\sqrt\tau\sqrt\sigma\ge e^{-D_{\rm in}/2}$ and hence $\|\sqrt\sigma-\sqrt\tau\|_{\rm HS}^2\le D_{\rm in}$. These estimates give the mixed penalty $\sqrt{2S D_{\rm in}}/(4\sqrt c)$.
+
+The actual fidelity is $\|\sqrt\tau\sqrt\sigma\sqrt M\|_1$. The shift from $\sqrt M$ to $B$ changes the real trace by at most $\sqrt{T_r}$ by Hilbert–Schmidt Cauchy–Schwarz against $\sqrt\sigma$. If $\mu_M$ is the spectral law of $M$ under $\tau$, then
+$$
+T_r\le r\mu_M([0,r])+\frac{r^2}{4}\int_{(r,\infty)}x^{-1}d\mu_M(x)\le r,
+$$
+using $(\sqrt{x+r}-\sqrt x)^2=r^2/(\sqrt{x+r}+\sqrt x)^2$. This proves the two fidelity bounds. Strict excess gives $F<\sqrt{1-(6+\eta)\Delta/4}$ by Fuchs–van de Graaf. Subtract this upper bound from $e^{-\Delta/2}$ and use the tangent bounds for the exponential and square root to get a lower difference of $(2+\eta)\Delta/8$. The fidelity lower bounds give upper differences bounded by their respective penalties, using $1-e^{-x}\le x$. When $S=0$, taking $r\downarrow0$ yields $F\ge e^{-\Delta/2}$, excluding strict excess. For $S>0$ use $r=S^{2/5}$ and $T_r\le r$ to get the explicit condition.
+

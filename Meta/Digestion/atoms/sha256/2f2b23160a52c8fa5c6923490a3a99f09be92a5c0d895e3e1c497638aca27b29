@@ -1,0 +1,6 @@
+## Sources and scope for §§66–67
+
+Independent Codex CLI audit *petz-true-return-source-coherence-01a1da1d-20261130*, attempt 1, reviewed the source-coherence fidelity proof and supplied the direct derivation from Liu–Cheng v2 Eq. (4) and the mixed exponent $3/10$. The corrected *petz-ordinary-return-source-coherence-fidelity.txt* has SHA-256 `e93f80dadf720048a210408a28c0423c641539b254a0164207ae6a0b2a5ce681`. Independent audit *petz-binary-true-loss-stinespring-01a1da1d-20261130*, attempt 1, checked that corrected dependency and approved *petz-source-coherence-relative-spectral-certificate.txt* (SHA-256 `5c7d1a2108664ff3c822c9a504dabd80ddfb6cb37ce82daa6ccffac8d58153ec`) and *petz-binary-true-loss-stinespring-bkm-risk.txt* (SHA-256 `ac4a9ffbb1705c121e7eee1f8e2d7c741684f6104200831a4e2aac1a9f937528`).
+
+The fidelity results give necessary conditions for strict excess of the true finite-matrix score. The entropy bound for the fixed likelihood uses binary commuting outputs. General C(2)/C(3), strict-excess compression, unrestricted noncommuting type III ordinary recovery and formal coverage remain open.
+
