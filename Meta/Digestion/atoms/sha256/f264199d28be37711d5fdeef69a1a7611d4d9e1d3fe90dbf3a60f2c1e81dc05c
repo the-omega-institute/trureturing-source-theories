@@ -1,0 +1,31 @@
+**Theorem 28.2 (uniform Gibbs neighborhood for bounded Bohr band).** Use the equal-odds CAR family of Theorem 26.1 or the fixed signed quotient of Theorem 27.1. Fix $s>2$. There is a positive $c_*$ depending only on $s$ and the respective fixed temperature and quotient data such that the following holds for every finite multiplicity and every $B\ge0$. Suppose $X=I+H$ with $H$ Hermitian, $\operatorname{Tr}(DH)=0$, and $H_{ik}=0$ in a $D$-eigenbasis whenever $|\log d_i-\log d_k|>B$. Then $\Delta_{s,\beta}(X)\ge0$, strictly for $H\ne0$, if
+
+$$
+\|H\|_{\mathrm{op}}\le c_*e^{-B\theta_s},
+\qquad
+\theta_s=
+\begin{cases}
+(s-2)/(2s),&s\text{ integral},\\
+\lfloor s-1\rfloor/(2s),&s\text{ nonintegral}.
+\end{cases}
+\tag{28.1}
+$$
+
+In particular, at $s=3$ the radius is $c_*e^{-B/6}$. Under the same hypotheses, a perturbation supported in Wick degrees at most $d_0$ can take $B=d_0\beta$.
+
+Proof. Write $\delta=\|H\|_{\mathrm{op}}$. For unit vectors $u,v$ the scalar coefficient of $D^{iz}HD^{-iz}$ is an entire finite sum of exponentials with real frequencies in $[-B,B]$. Its real-axis modulus is at most $\delta$ by unitarity. Multiply it by $e^{iBz}$ in the upper half-plane and by $e^{-iBz}$ in the lower half-plane. Each resulting sum is bounded analytic in its half-plane, with boundary modulus at most $\delta$, so the half-plane maximum principle gives that bound inside. Evaluate at $z=-it$ and take the supremum to get $\|D^tHD^{-t}\|_{\mathrm{op}}\le e^{B|t|}\delta$ for real $t$.
+
+For a positive integer $m$, multiplication in increasing $j$ gives
+
+$$
+A^{-m/2}M^m A^{-m/2}
+ =\prod_{j=1}^m A^{j-(m+1)/2} X A^{-j+(m+1)/2}.
+\tag{28.2}
+$$
+
+Each factor differs from $I$ in operator norm by at most $\delta e^{B(m-1)/(2s)}$. Expansion of the ordered product bounds its distance from $I$ by $(1+\delta e^{B(m-1)/(2s)})^m-1$. If $r=s-1$ is integral then $X^\vee$ is the left side for $m=r$. At $s=3$ the bound is $2d+d^2$ with $d=\delta e^{B/6}$.
+
+If $r$ is nonintegral, let $k=\lfloor r\rfloor$ and $e=(1+\delta e^{Bk/(2s)})^{k+1}-1$. Take $c_*<1$ small enough that $e<1$ and $X>0$. For $F(z)=M^z A^{-z}$, the Gram matrix at $z=m/2$ is the left side of (28.2). Thus at $m=k,k+1$ the Gram matrices lie between $(1-e)I$ and $(1+e)I$. On the boundary lines $\operatorname{Re}z=m/2$ the norms of $F$ and $F^{-1}$ are at most $\sqrt{1+e}$ and $(1-e)^{-1/2}$, respectively, since the imaginary powers act by left and right unitaries. This factorization also bounds both functions on the closed strip for each finite system. Apply the three-lines theorem to matrix coefficients of the analytic functions $F$ and $F^{-1}=A^z M^{-z}$. The same two norm bounds at $z=r/2$ give $(1-e)I\le X^\vee=F(r/2)^\ast F(r/2)\le(1+e)I$.
+
+In either case, if $\|X^\vee-I\|_{\mathrm{op}}\le e<1$ then $\nu=\operatorname{Tr}(DX^\vee)$ belongs to $[1-e,1+e]$ and $\|X^\vee/\nu-I\|_{\mathrm{op}}\le 2e/(1-e)$. Reduce $c_*$ so that this last bound falls within the corresponding radius in Theorem 26.1 or 27.1 at $s'\in(1,2)$. By Theorem 28.1 and homogeneity the original deficit is nonnegative. A scalar $X^\vee$ would give $M^r$ proportional to $A^r$, which forces $X$ scalar and then $X=I$ by centering. Hence the transferred inequality is strict away from $I$. The Wick-band claim follows from the charge bound in §24.1. $\square$
+

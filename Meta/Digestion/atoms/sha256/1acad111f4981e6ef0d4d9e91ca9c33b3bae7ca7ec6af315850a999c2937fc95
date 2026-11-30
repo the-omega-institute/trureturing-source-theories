@@ -1,0 +1,35 @@
+**Proposition 28.4 (physical cubic entropy Hessian in the extreme-occupation family).** In the family of Proposition 28.3 at $s=3$, let $P_{\rm hi},P_{\rm lo}$ be the fully occupied and vacuum projections, $d_{\rm hi}=\operatorname{Tr}(DP_{\rm hi})$, $a=e^{-n\beta/3}$ and $X_0=I+\delta H$. The direction $Z=P_{\rm lo}-a^3P_{\rm hi}$ is Gibbs centered and belongs to Wick degrees at least two. Write $p_{\rm hi}=1/(1+e^{-\beta})$ and $p_{\rm lo}=1-p_{\rm hi}$. For $n\ge2$,
+
+$$
+\begin{aligned}
+\mathrm d^2\operatorname{Ent}_3(I)[Z,Z]&=9d_{\rm hi}(a^3+a^6),\\
+\mathrm d^2\operatorname{Ent}_3(X_0)[Z,Z]
+ &=18d_{\rm hi}\delta^2a^3\log(1/a)+O(d_{\rm hi}a^3),\\
+E_3^{(2)}(Z)&=\frac92 n d_{\rm hi}(p_{\rm hi}a^3+p_{\rm lo}a^6).
+\end{aligned}
+\tag{28.4}
+$$
+
+The error is uniform for $0\le\delta\le\delta_0<1$ with fixed $\beta$. The Hessian ratio against Gibbs diverges at fixed $\delta>0$ and also at $\delta=n^{-1/4}$, where $X_0$ converges to $I$ in relative operator norm. In the same range of $\delta$ the ratio of the Hessian at $X_0$ to the Gibbs quadratic energy is $4\beta\delta^2/(3p_{\rm hi})+O(1/n)$.
+
+Proof. The low Gibbs mass is $d_{\rm hi}a^3$, which gives centering. A diagonal direction expands in products of occupation letters, each centered local occupation having degree two, and centering removes degree zero. The off-diagonal part of $X_0$ has absolute Bohr charge $n\beta$, while the diagonal test direction $Z$ has charge zero. Differentiating the commuting entropy at $I$ gives $9\operatorname{Tr}(DZ^2)$ because $\operatorname{Tr}(DZ)=0$.
+
+In the extreme block the sandwich of $X_0+tZ$, divided by $d_{\rm hi}^{1/3}$, is $C(t)=\left(\begin{smallmatrix}x&\delta\sqrt a\\\delta\sqrt a&ay\end{smallmatrix}\right)$ with $x=1-a^3t$ and $y=1+t$. All other blocks agree with the corresponding Gibbs levels. A small fixed interval of $t$ about zero keeps the block positive for $\delta\le\delta_0$. After cancelling the common $\log d_{\rm hi}$ terms the entropy before the global mass correction is
+
+$$
+3d_{\rm hi}\left[\sum_{\pm}\lambda_\pm^3\log\lambda_\pm-(C(t)^3)_{\rm lo,lo}\log a\right],
+$$
+
+where $\lambda_\pm$ are eigenvalues of $C(t)$. The low diagonal of $C(t)^3$ is $\delta^2a(x+2ay)+a^3y^3$, with second derivative $6a^3$ at $t=0$. The separated larger root is analytic near $a=0$, uniformly on a small fixed $t$ interval. Expanding its quadratic equation gives
+
+$$
+\lambda_+=x+\frac{\delta^2a}{x}+\delta^2a^2
+ \left(\frac y{x^2}-\frac{\delta^2}{x^3}\right)+O(a^3)
+$$
+
+in $C^2$ in $t$. Since $x'= -a^3$ and $y$ is affine, $\lambda_+=1+O(a)$, $\lambda_+'=O(a^2)$ and $\lambda_+''=O(a^3)$. Thus the second derivative of its cubic logarithm is $O(a^3)$. The determinant identity yields $\lambda_-/a=(xy-\delta^2)/\lambda_+=1+t-\delta^2+O(a)$ in $C^2$, bounded away from zero there. Differentiating $\lambda_-^3\log\lambda_-$ twice at zero gives $a^3[6(1-\delta^2)\log a+O(1)]$ since $a|\log a|$ is bounded. Combining the two roots with the cubic diagonal gives the stated positive leading logarithm.
+
+The mass $T(t)=\operatorname{Tr}M(t)^3$ equals $1+d_{\rm hi}[\operatorname{Tr}C(t)^3-1-a^3]$. The cubic trace gives $T(0)=1+O(d_{\rm hi}a)$, $T'(0)=O(d_{\rm hi}a^2)$ and $T''(0)=O(d_{\rm hi}a^3)$. Therefore the second derivative of $T\log T$ at zero is $(1+\log T)T''+(T')^2/T=O(d_{\rm hi}a^3)$ there. This retains the full mass-normalized Hessian in (28.4).
+
+On the diagonal algebra, the generator is $2\sum_i(I-\mathbb E_i)$ where $\mathbb E_i$ averages the $i$th bit in its one-mode Gibbs law. For either extreme indicator its diagonal Dirichlet form is twice its mass times $n$ times the opposite occupation probability. The mixed Dirichlet term vanishes for $n\ge2$ since the extreme configurations differ in every bit and each summand changes only one. At zero charge, $B_3(0)=2$, so (24.2) gives $E_3^{(2)}(Z)=(9/4)\operatorname{Tr}(DZ LZ)$. This yields (28.4). Dividing by the Gibbs Hessian gives $2\delta^2\log(1/a)+O(1)$ and dividing by the Gibbs quadratic energy gives the claimed ratio since $\log(1/a)=n\beta/3$. $\square$
+

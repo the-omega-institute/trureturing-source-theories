@@ -2468,3 +2468,145 @@ The mixed CAR proof is from `wu-car-uniform-mixed-gibbs-proof.txt` at SHA-256 `c
 These ordinary proofs concern relative Gibbs neighborhoods for the original Wu v1 (3.54)–(3.55) at $1<s<2$. The radius in (27.1) depends on the fixed quotient. Uniform estimates for arbitrary increasing quotient count, the unrestricted inequality, and formal coverage of these proofs remain outstanding. [Wu v1, Remark 3.15][wu]
 
 ## 追加锚（本行以下为增补区）
+
+## 28. Conjugate-exponent Gibbs neighborhoods and cubic high-charge obstructions
+
+Use the faithful Gibbs density $D$, the corrected jumps, the degree generator and the deficit of the finite signed-spin system in §24 at a common external cap $\beta$. Set $s'=s/(s-1)$, $r=s-1$, $A=D^{1/s}$ and $M=A^{1/2}XA^{1/2}$. The Gibbs-mean-one chart uses $\operatorname{Tr}(DX)=1$. [Wu v1, (3.54)–(3.55)][wu]
+
+**Theorem 28.1 (exact conjugate-exponent transfer).** For every $s>1$ and every positive semidefinite $X$ define the positive semidefinite observable
+
+$$
+X^\vee=D^{-1/(2s')}M^{s-1}D^{-1/(2s')}.
+$$
+
+Then $E_s(X)=E_{s'}(X^\vee)$, $\operatorname{Ent}_s(X)=\operatorname{Ent}_{s'}(X^\vee)$ and $\Delta_{s,\beta}(X)=\Delta_{s',\beta}(X^\vee)$.
+
+Proof. The actual sandwich at $s'$ is $M^r$, and $(M^r)^{s'}=M^s$. Hence the entropy trace and its mass correction are identical, with positive powers and $x\log x$ extended continuously to zero. The hyperbolic formula in §24 gives $g_s(\beta)=g_{s'}(\beta)$, including its tracial limit. For a corrected lowering jump $J_j$ with actual odds $b_j$, put $c=e^{b_j/s}$ and $q_j=(1+e^{b_j})^{-1}$. The entrywise paired energy formula in the proof of Lemma 24.3 holds for $s>1$ by expansion of the two dissipators. In an eigenbasis of $M$ the contribution of the pair is
+
+$$
+\frac{ss'}4\,2q_j\sum_{i,k}|(J_j)_{ik}|^2
+  \bigl(\lambda_k^r-c^r\lambda_i^r\bigr)(\lambda_k-c\lambda_i).
+$$
+
+At $s'$ the physical rates $2q_j$ and $2q_je^{b_j}$ are unchanged and the frequency multiplier is $e^{b_j/s'}=c^r$. The same basis diagonalizes $M^r$ and the two factors are interchanged because $r(s'-1)=1$. This argument allows repeated eigenvalues, arbitrary complex frames and every physical sign pattern. $\square$
+
+**Theorem 28.2 (uniform Gibbs neighborhood for bounded Bohr band).** Use the equal-odds CAR family of Theorem 26.1 or the fixed signed quotient of Theorem 27.1. Fix $s>2$. There is a positive $c_*$ depending only on $s$ and the respective fixed temperature and quotient data such that the following holds for every finite multiplicity and every $B\ge0$. Suppose $X=I+H$ with $H$ Hermitian, $\operatorname{Tr}(DH)=0$, and $H_{ik}=0$ in a $D$-eigenbasis whenever $|\log d_i-\log d_k|>B$. Then $\Delta_{s,\beta}(X)\ge0$, strictly for $H\ne0$, if
+
+$$
+\|H\|_{\mathrm{op}}\le c_*e^{-B\theta_s},
+\qquad
+\theta_s=
+\begin{cases}
+(s-2)/(2s),&s\text{ integral},\\
+\lfloor s-1\rfloor/(2s),&s\text{ nonintegral}.
+\end{cases}
+\tag{28.1}
+$$
+
+In particular, at $s=3$ the radius is $c_*e^{-B/6}$. Under the same hypotheses, a perturbation supported in Wick degrees at most $d_0$ can take $B=d_0\beta$.
+
+Proof. Write $\delta=\|H\|_{\mathrm{op}}$. For unit vectors $u,v$ the scalar coefficient of $D^{iz}HD^{-iz}$ is an entire finite sum of exponentials with real frequencies in $[-B,B]$. Its real-axis modulus is at most $\delta$ by unitarity. Multiply it by $e^{iBz}$ in the upper half-plane and by $e^{-iBz}$ in the lower half-plane. Each resulting sum is bounded analytic in its half-plane, with boundary modulus at most $\delta$, so the half-plane maximum principle gives that bound inside. Evaluate at $z=-it$ and take the supremum to get $\|D^tHD^{-t}\|_{\mathrm{op}}\le e^{B|t|}\delta$ for real $t$.
+
+For a positive integer $m$, multiplication in increasing $j$ gives
+
+$$
+A^{-m/2}M^m A^{-m/2}
+ =\prod_{j=1}^m A^{j-(m+1)/2} X A^{-j+(m+1)/2}.
+\tag{28.2}
+$$
+
+Each factor differs from $I$ in operator norm by at most $\delta e^{B(m-1)/(2s)}$. Expansion of the ordered product bounds its distance from $I$ by $(1+\delta e^{B(m-1)/(2s)})^m-1$. If $r=s-1$ is integral then $X^\vee$ is the left side for $m=r$. At $s=3$ the bound is $2d+d^2$ with $d=\delta e^{B/6}$.
+
+If $r$ is nonintegral, let $k=\lfloor r\rfloor$ and $e=(1+\delta e^{Bk/(2s)})^{k+1}-1$. Take $c_*<1$ small enough that $e<1$ and $X>0$. For $F(z)=M^z A^{-z}$, the Gram matrix at $z=m/2$ is the left side of (28.2). Thus at $m=k,k+1$ the Gram matrices lie between $(1-e)I$ and $(1+e)I$. On the boundary lines $\operatorname{Re}z=m/2$ the norms of $F$ and $F^{-1}$ are at most $\sqrt{1+e}$ and $(1-e)^{-1/2}$, respectively, since the imaginary powers act by left and right unitaries. This factorization also bounds both functions on the closed strip for each finite system. Apply the three-lines theorem to matrix coefficients of the analytic functions $F$ and $F^{-1}=A^z M^{-z}$. The same two norm bounds at $z=r/2$ give $(1-e)I\le X^\vee=F(r/2)^\ast F(r/2)\le(1+e)I$.
+
+In either case, if $\|X^\vee-I\|_{\mathrm{op}}\le e<1$ then $\nu=\operatorname{Tr}(DX^\vee)$ belongs to $[1-e,1+e]$ and $\|X^\vee/\nu-I\|_{\mathrm{op}}\le 2e/(1-e)$. Reduce $c_*$ so that this last bound falls within the corresponding radius in Theorem 26.1 or 27.1 at $s'\in(1,2)$. By Theorem 28.1 and homogeneity the original deficit is nonnegative. A scalar $X^\vee$ would give $M^r$ proportional to $A^r$, which forces $X$ scalar and then $X=I$ by centering. Hence the transferred inequality is strict away from $I$. The Wick-band claim follows from the charge bound in §24.1. $\square$
+
+**Proposition 28.3 (sharp band dependence of the dual radius at integer exponents).** Fix $\beta>0$ and $s>2$. On $n$ equal-odds CAR modes take $H$ to be the Hermitian transition between the fully occupied and vacuum vectors, with a choice of phase giving matrix entry $1$. Then $X=I+\delta H$ is faithful and Gibbs-mean one for $0<\delta<1$, and $\|H\|_{\mathrm{op}}=1$. Let $B=n\beta$ and $a=e^{-B/s}$. For every fixed relative radius $R<\infty$, keeping $\|X^\vee/\operatorname{Tr}(DX^\vee)-I\|_{\mathrm{op}}\le R$ in this family requires $\delta=O_{s,R}(e^{-B(s-2)/(2s)})$. At $\delta=\kappa a^{(s-2)/2}$ with fixed $\kappa>0$, the normalized dual block converges, in the stated occupation order, to
+
+$$
+\begin{pmatrix}1&\kappa\\\kappa&1+\kappa^2\end{pmatrix}.
+\tag{28.3}
+$$
+
+In particular (28.1) has the matching exponential scale for the dual map at integer $s\ge3$.
+
+Proof. The product of the raising letters gives this transition up to sign by Proposition 24.2. Divide the embedded block by the larger Gibbs level of $A$. The result is $C=\left(\begin{smallmatrix}1&\delta\sqrt a\\\delta\sqrt a&a\end{smallmatrix}\right)$, whose gap is $g=\sqrt{(1-a)^2+4\delta^2a}$. The larger eigenvalue $\lambda_+$ is at least $1$. Its eigenprojection has low-coordinate weight $2\delta^2a/[g(g+1-a)]\ge\delta^2a/(1+a)$ since $g\le1+a$. Therefore $(X^\vee)_{\rm lo,lo}\ge \delta^2a^{1-r}/(1+a)$. The Gibbs mean satisfies
+
+$$
+\nu=\operatorname{Tr}(A M^r)\le(\operatorname{Tr}A^s)^{1/s}(\operatorname{Tr}M^s)^{1/s'}
+ \le(1+\delta)^r.
+$$
+
+Here the first bound is Schatten Hölder. The second uses the eigenvalue comparison from $M\le(1+\delta)A$. Combining gives the necessary radius and divergence at any fixed $\delta>0$ as $B\to\infty$.
+
+At the critical scaling the eigenvalues satisfy $\lambda_+\to1$ and $\lambda_-/a\to1$, the latter by $\det C=a(1-\delta^2)$. The low-coordinate weight is asymptotic to $\delta^2a=\kappa^2a^r$. Its contribution after the dual sandwich to the low diagonal tends to $\kappa^2$, and the small eigenvalue contributes $1$. The high diagonal tends to $1$. The off-diagonal of $C^r$ equals $\delta\sqrt a\,(\lambda_+^r-\lambda_-^r)/g$, so after the sandwich it tends to $\kappa$. Also $\operatorname{Tr}M^s\le(1+\delta)\nu$ by positivity of $M^r$ and $M\le(1+\delta)A$, and $\operatorname{Tr}M^s\ge(1-\delta)^s$ by eigenvalue comparison. The two bounds on $\nu$ tend to $1$. This proves (28.3). $\square$
+
+**Proposition 28.4 (physical cubic entropy Hessian in the extreme-occupation family).** In the family of Proposition 28.3 at $s=3$, let $P_{\rm hi},P_{\rm lo}$ be the fully occupied and vacuum projections, $d_{\rm hi}=\operatorname{Tr}(DP_{\rm hi})$, $a=e^{-n\beta/3}$ and $X_0=I+\delta H$. The direction $Z=P_{\rm lo}-a^3P_{\rm hi}$ is Gibbs centered and belongs to Wick degrees at least two. Write $p_{\rm hi}=1/(1+e^{-\beta})$ and $p_{\rm lo}=1-p_{\rm hi}$. For $n\ge2$,
+
+$$
+\begin{aligned}
+\mathrm d^2\operatorname{Ent}_3(I)[Z,Z]&=9d_{\rm hi}(a^3+a^6),\\
+\mathrm d^2\operatorname{Ent}_3(X_0)[Z,Z]
+ &=18d_{\rm hi}\delta^2a^3\log(1/a)+O(d_{\rm hi}a^3),\\
+E_3^{(2)}(Z)&=\frac92 n d_{\rm hi}(p_{\rm hi}a^3+p_{\rm lo}a^6).
+\end{aligned}
+\tag{28.4}
+$$
+
+The error is uniform for $0\le\delta\le\delta_0<1$ with fixed $\beta$. The Hessian ratio against Gibbs diverges at fixed $\delta>0$ and also at $\delta=n^{-1/4}$, where $X_0$ converges to $I$ in relative operator norm. In the same range of $\delta$ the ratio of the Hessian at $X_0$ to the Gibbs quadratic energy is $4\beta\delta^2/(3p_{\rm hi})+O(1/n)$.
+
+Proof. The low Gibbs mass is $d_{\rm hi}a^3$, which gives centering. A diagonal direction expands in products of occupation letters, each centered local occupation having degree two, and centering removes degree zero. The off-diagonal part of $X_0$ has absolute Bohr charge $n\beta$, while the diagonal test direction $Z$ has charge zero. Differentiating the commuting entropy at $I$ gives $9\operatorname{Tr}(DZ^2)$ because $\operatorname{Tr}(DZ)=0$.
+
+In the extreme block the sandwich of $X_0+tZ$, divided by $d_{\rm hi}^{1/3}$, is $C(t)=\left(\begin{smallmatrix}x&\delta\sqrt a\\\delta\sqrt a&ay\end{smallmatrix}\right)$ with $x=1-a^3t$ and $y=1+t$. All other blocks agree with the corresponding Gibbs levels. A small fixed interval of $t$ about zero keeps the block positive for $\delta\le\delta_0$. After cancelling the common $\log d_{\rm hi}$ terms the entropy before the global mass correction is
+
+$$
+3d_{\rm hi}\left[\sum_{\pm}\lambda_\pm^3\log\lambda_\pm-(C(t)^3)_{\rm lo,lo}\log a\right],
+$$
+
+where $\lambda_\pm$ are eigenvalues of $C(t)$. The low diagonal of $C(t)^3$ is $\delta^2a(x+2ay)+a^3y^3$, with second derivative $6a^3$ at $t=0$. The separated larger root is analytic near $a=0$, uniformly on a small fixed $t$ interval. Expanding its quadratic equation gives
+
+$$
+\lambda_+=x+\frac{\delta^2a}{x}+\delta^2a^2
+ \left(\frac y{x^2}-\frac{\delta^2}{x^3}\right)+O(a^3)
+$$
+
+in $C^2$ in $t$. Since $x'= -a^3$ and $y$ is affine, $\lambda_+=1+O(a)$, $\lambda_+'=O(a^2)$ and $\lambda_+''=O(a^3)$. Thus the second derivative of its cubic logarithm is $O(a^3)$. The determinant identity yields $\lambda_-/a=(xy-\delta^2)/\lambda_+=1+t-\delta^2+O(a)$ in $C^2$, bounded away from zero there. Differentiating $\lambda_-^3\log\lambda_-$ twice at zero gives $a^3[6(1-\delta^2)\log a+O(1)]$ since $a|\log a|$ is bounded. Combining the two roots with the cubic diagonal gives the stated positive leading logarithm.
+
+The mass $T(t)=\operatorname{Tr}M(t)^3$ equals $1+d_{\rm hi}[\operatorname{Tr}C(t)^3-1-a^3]$. The cubic trace gives $T(0)=1+O(d_{\rm hi}a)$, $T'(0)=O(d_{\rm hi}a^2)$ and $T''(0)=O(d_{\rm hi}a^3)$. Therefore the second derivative of $T\log T$ at zero is $(1+\log T)T''+(T')^2/T=O(d_{\rm hi}a^3)$ there. This retains the full mass-normalized Hessian in (28.4).
+
+On the diagonal algebra, the generator is $2\sum_i(I-\mathbb E_i)$ where $\mathbb E_i$ averages the $i$th bit in its one-mode Gibbs law. For either extreme indicator its diagonal Dirichlet form is twice its mass times $n$ times the opposite occupation probability. The mixed Dirichlet term vanishes for $n\ge2$ since the extreme configurations differ in every bit and each summand changes only one. At zero charge, $B_3(0)=2$, so (24.2) gives $E_3^{(2)}(Z)=(9/4)\operatorname{Tr}(DZ LZ)$. This yields (28.4). Dividing by the Gibbs Hessian gives $2\delta^2\log(1/a)+O(1)$ and dividing by the Gibbs quadratic energy gives the claimed ratio since $\log(1/a)=n\beta/3$. $\square$
+
+**Proposition 28.5 (cubic energy Bregman bound).** In any finite physical signed system at $s=3$, take $X_0=I+H_0$, $X=X_0+Z$ with $\max(\|H_0\|_{\mathrm{op}},\|X-I\|_{\mathrm{op}})\le\tau<1$ and Hermitian $Z$ supported in degrees at least two. Put $d_j=\|[J_j,H_0]\|_{\mathrm{op}}$ for the corrected lowering jumps. Then
+
+$$
+E_3(X)-E_3(X_0)-\mathrm dE_3(X_0)[Z]
+\ge \left(1-\tau-\sqrt{2\sum_j d_j^2}\right)E_3^{(2)}(Z).
+\tag{28.5}
+$$
+
+If $H_0$ is supported on one active mode, the factor is bounded below by $1-(1+2\sqrt2)\tau$ at all actual temperatures and charges.
+
+Proof. Write $A=D^{1/3}$, $G=A^{1/2}$, $M_0=GX_0G$, $Y=GZG$ and $M=M_0+Y$. For mode $j$, put $c=e^{b_j/3}$, $q_j=(1+e^{b_j})^{-1}$ and $K_j=(9/8)2q_j$. Set $V_0=J_jM_0-cM_0J_j$ and $V_1=J_jY-cYJ_j$. The paired factorization at $s=3$ gives the contribution
+
+$$
+K_j\operatorname{Tr}\bigl((V_0+V_1)^\ast[cM(V_0+V_1)+(V_0+V_1)M]\bigr).
+$$
+
+The pure $V_0$ term is affine in $M$. Subtracting constant and linear terms leaves the pure $V_1$ term at $M$ and the two mixed trace terms $2K_j\operatorname{Re}\operatorname{Tr}(V_0^\ast(cYV_1+V_1Y))$. The pure $V_1$ term is at least $(1-\tau)K_j Q_j$ by $M\ge(1-\tau)A$, where $Q_j=c\|A^{1/2}V_1\|_2^2+\|V_1A^{1/2}\|_2^2$ and $\|\cdot\|_2$ is Hilbert–Schmidt. At Gibbs $J_jA-cAJ_j=0$, so $E_3^{(2)}(Z)=\sum_j K_j Q_j$.
+
+Use $V_0=\sqrt{c}\,A^{1/2}[J_j,H_0]A^{1/2}$ and cyclicity in the two mixed traces. Hilbert–Schmidt Cauchy–Schwarz bounds their absolute values before the common factor $2K_j$ by $c^{3/2}d_j\|A^{1/2}Y\|_2\|V_1A^{1/2}\|_2$ and $\sqrt{c}d_j\|YA^{1/2}\|_2\|A^{1/2}V_1\|_2$, respectively. The two $Y$ norms agree by Hermiticity. Cauchy–Schwarz on the two terms gives $d_j\sqrt{1+c^3}\|A^{1/2}Y\|_2\sqrt{Q_j}$. Since $K_j(1+c^3)=9/4$, summation and a second Cauchy–Schwarz bound the loss by
+
+$$
+2\sqrt{E_3^{(2)}(Z)}
+\sqrt{(9/4)\|A^{1/2}Y\|_2^2\sum_j d_j^2}.
+$$
+
+The power derivative gives $Q_A^2(Y)=2\|A^{1/2}Y\|_2^2$. The degree bound from (24.2) gives $Q_A^2(Y)\le (4/9)E_3^{(2)}(Z)$, yielding (28.5). At a one-mode base the corrected spectator jumps commute with the active algebra, and the only remaining commutator has norm at most $2\tau$ since $\|J_j\|_{\mathrm{op}}=1$. $\square$
+
+### 28.1. Proof sources and scope
+
+The conjugate transfer, Bohr-band bounds and critical scaling are from `wu-conjugate-exponent-radius-obstruction-proof.txt` at SHA-256 `46cc2ed9d2b1a5d5769c6e3e837d4faae3e8b01f8b0e1b130627c9b542feee88`. The centered cubic Hessian calculation, quadratic energy and cubic energy remainder are from `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` at SHA-256 `f04ad7e061f9cc89abc5922d4f201d2173adcf2d78002e988eea130dd305b726`. The core review is recorded in `wu-cubic-charge-transfer-audit-20261130/review-result.txt`. The separate review in `wu-cubic-transfer-supplement-audit-20261130/review-result.txt` verified the real-exponent interpolation, the Hessian-to-energy ratio and the cubic energy remainder. The construction uses the physical extreme-occupation block of Proposition 24.4 and the Gibbs neighborhoods of §§26–27.
+
+The matching band exponent measures the radius under the change of observable. The Hessian obstruction concerns the ambient cubic entropy relative to its Gibbs Hessian. The unrestricted cubic Gibbs neighborhood and formal coverage of these results remain outstanding. [Wu v1, Remark 3.15][wu]
+
+## 追加锚（本行以下为增补区）

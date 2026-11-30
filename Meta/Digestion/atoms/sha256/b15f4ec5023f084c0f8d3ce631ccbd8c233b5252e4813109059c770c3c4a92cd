@@ -1,0 +1,4 @@
+## 28. Conjugate-exponent Gibbs neighborhoods and cubic high-charge obstructions
+
+Use the faithful Gibbs density $D$, the corrected jumps, the degree generator and the deficit of the finite signed-spin system in §24 at a common external cap $\beta$. Set $s'=s/(s-1)$, $r=s-1$, $A=D^{1/s}$ and $M=A^{1/2}XA^{1/2}$. The Gibbs-mean-one chart uses $\operatorname{Tr}(DX)=1$. [Wu v1, (3.54)–(3.55)][wu]
+
