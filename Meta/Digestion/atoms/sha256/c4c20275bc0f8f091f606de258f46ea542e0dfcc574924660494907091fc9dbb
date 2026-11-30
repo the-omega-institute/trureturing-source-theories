@@ -1,0 +1,4 @@
+## Sources and scope for §§40–41
+
+The proof follows *petz-off-environment-uniform-block-bound-proof.txt* (SHA-256 `6fb09612bbed9d8dad4d541828134734c87d4c4fb681778d9549598091450e0e`). GPT Pro supplied the block-square-root argument and the simple attainment family through Oracle task `20ff2cbd-c32b-451f-a8d7-ccaaaeca0dd8`. The entropy step uses the product-source resolvent comparison in *petz-off-environment-relative-coherence-bound-proof.txt*. Independent terminal audit `6b0d599dc740e4b4ce351b1c`, attempt 1, approved the finite-loss coefficient, the nonlinear fidelity and tensor estimates, the exact witness, and the two-subspace extension with proportional diagonal source blocks. Its replay included a complex rank-three retained reference with a singular retained source.
+

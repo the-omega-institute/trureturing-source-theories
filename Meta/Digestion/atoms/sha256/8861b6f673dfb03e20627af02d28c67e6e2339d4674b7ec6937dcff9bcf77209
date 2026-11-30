@@ -1,0 +1,43 @@
+**Proposition 41.1 (Exact trace distance and sharp small-perturbation coefficient).** For $0<\epsilon<1$ take $R,E$ of dimension two and set
+
+$$
+P=|0\rangle\langle0|,\qquad
+Q=\frac{\operatorname{diag}(\epsilon^4,1)}{1+\epsilon^4},\qquad
+\kappa=\frac{\operatorname{diag}(1,\epsilon^2)}{1+\epsilon^2}.
+$$
+
+Write $a=\Sigma_{(0,0),(0,0)}$, $b=\Sigma_{(1,1),(1,1)}$ and choose the two entries of $H$ linking $(0,0)$ and $(1,1)$ to equal $a$, with all other entries zero. The relative norm is $\eta=\epsilon$. The squared full trace distance is
+
+$$
+\|\tau-\rho_P\|_1^2
+ =\frac{4\epsilon^2}{(1+\epsilon^2)^2
+   (1+\epsilon^2+2\epsilon\sqrt{1-\epsilon^2})}.
+$$
+
+The loss is positive and $\|\tau-\rho_P\|_1^2/\Delta\to4$ as $\epsilon\downarrow0$.
+
+**Proof.** Both marginals are exact because the active pair differs in both labels. Since $r=a/b=\epsilon^2$, the relative norm is $a/\sqrt{ab}=\epsilon$. The faithful active block is $M=\begin{pmatrix}a&a\\a&b\end{pmatrix}$. Write $x_0=(1+\epsilon^2)^{-1}$ and let $e_0=(1,0)^{\mathsf T}$ in the active pair. On the pair the source and recovered states have mass $x_0$ and are proportional to the pure projectors onto $e_0$ and $u=\sqrt M\,e_0/\sqrt a$, respectively. The remaining source component is unchanged. The squared distance is $4x_0^2|(\sqrt M)_{10}|^2/a$. By Cayley–Hamilton,
+
+$$
+\sqrt M=\frac{M+\sqrt{\det M}\,I}{\sqrt{a+b+2\sqrt{\det M}}},
+$$
+
+which gives the displayed expression.
+
+The loss is exactly $x_0[\log a-(\log M)_{00}]$. On the active first diagonal entry the resolvent term $C_{00}(t)$ of the proof above equals
+
+$$
+\frac{f(t)}{1-a^2/((a+t)(b+t))},\qquad
+f(t)=\frac{a^2}{(a+t)^2(b+t)}.
+$$
+
+The denominator lies between $1-\epsilon^2$ and one. Substituting $t=au$ and integrating by partial fractions gives
+
+$$
+\int_0^\infty f(t)\,dt
+ =r\int_0^\infty\frac{du}{(1+u)^2(1+ru)}
+ =r\,m(r),\qquad m(r)=\frac{1}{1-r}-\frac{r\log(1/r)}{(1-r)^2}.
+$$
+
+Consequently $0<x_0\epsilon^2m(\epsilon^2)\le\Delta\le x_0\epsilon^2m(\epsilon^2)/(1-\epsilon^2)$. Since $m(r)\to1$ at zero, $\Delta/\epsilon^2\to1$. The exact distance divided by $\epsilon^2$ tends to four.
+
