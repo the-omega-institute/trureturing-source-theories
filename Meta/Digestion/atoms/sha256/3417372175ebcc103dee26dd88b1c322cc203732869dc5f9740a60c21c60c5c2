@@ -1,0 +1,18 @@
+**Theorem 47.1 (One moment gap controls the logarithm and heat).** In Theorem 45.2 write $\mu$ for the spectral law of the actual likelihood at $v$ and $\nu$ for its compression at $v_S$. With both laws on $[m,h]$ for $m>0$, the latter is the $r$-node Gaussian quadrature of the former. Put $A=\int p_M(x)^2\,\mu(dx)>0$, the moment gap of degree $2r$. Then for $t\ge0$
+$$
+\int\frac{(\mu-\nu)(dx)}{t+x}
+=\frac{\int p_M(x)^2(t+x)^{-1}\,\mu(dx)}{p_M(-t)^2},
+\qquad
+\frac{A}{2r h^{2r}}\le J\le\frac{A}{2r m^{2r}} .
+$$
+For $Z_\eta(t)=\int e^{-tx}\,\eta(dx)$ the actual likelihood and its compression satisfy
+$$
+e^{-th}\frac{A t^{2r}}{(2r)!}\le Z_\mu(t)-Z_\nu(t)\le
+e^{-tm}\frac{A t^{2r}}{(2r)!}.
+$$
+Their derivatives at zero agree through order $2r-1$, with gap $A$ at order $2r$.
+
+**Proof.** The range of $W$ is the first $r$ Krylov powers of $L$ at $v$. Thus $L^k v=WM^k v_S$ for $k<r$ and $W^\dagger L^r v=M^r v_S$. Splitting a scalar moment into two powers proves equality through degree $2r-1$, using degrees $r-1$ and $r$ at the endpoint. The vector $v_S$ is cyclic, so $M$ has $r$ distinct eigenvalues. The matching moments and the vanishing of $p_M$ on the compressed spectrum give its orthogonality to lower degrees under $\mu$ and identify the Gaussian quadrature law. Its squared monic polynomial has degree $2r$ and vanishes under $\nu$, giving the stated moment gap.
+
+The expression $[1-p_M(x)^2/p_M(-t)^2]/(t+x)$ is a polynomial of degree at most $2r-1$, so it integrates equally under both laws. Subtracting proves the Stieltjes identity. Integrating it over $t\ge0$ gives $J$. Bounding the numerator kernel and the $2r$ denominator factors by the endpoints gives the asserted logarithmic estimates. In this family $A/(\alpha_\epsilon\epsilon)^{2r}=\|(I-WW^\dagger)H^r v\|^2$ by monic orthogonal projection on the Krylov space. For heat, Hermite interpolation of $e^{-tx}$ matches values and first derivatives at the $r$ nodes. Its polynomial of degree at most $2r-1$ cancels under the difference of the laws. Its remainder under $\mu$ is bounded by the extreme values of the positive $2r$-th derivative on the interval times $p_M(x)^2/(2r)!$. Integration gives the two bounds and the derivatives follow from moment matching.
+
