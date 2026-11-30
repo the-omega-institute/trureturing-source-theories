@@ -1,0 +1,4 @@
+## 26. A mode-count-independent mixed Gibbs neighborhood for CAR
+
+Use the physical conventions of §24, with the actual degree generator $L$ and the Gibbs density $D$ at the actual log odds. Write $\Delta=\Delta_{s,\beta}=E_s-\alpha_s(\beta)\operatorname{Ent}_s$ for the deficit in Wu's (3.54) with the original cap coefficient (3.55). Put $\eta=2/(1+e^{\beta/2})$. We work in the Gibbs-mean-one section $X=I+H$, $\operatorname{Tr}(DH)=0$. Both terms of $\Delta$ are homogeneous of degree $s$ in $X$ under positive scaling, so this chart describes a relative neighborhood of the Gibbs ray. [Wu v1, (3.54)–(3.55)][wu]
+

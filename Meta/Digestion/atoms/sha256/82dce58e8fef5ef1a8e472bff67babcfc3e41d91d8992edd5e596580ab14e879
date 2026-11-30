@@ -1,0 +1,39 @@
+**Theorem 27.1 (uniformity over arbitrary CAR class multiplicities).** Fix $1<s<2$, a finite cap $0\le\beta<\infty$, and $k\ge1$ classes with fixed log odds $b_\ell\in[0,\beta]$ and arbitrary fixed symmetric exchange signs $\varepsilon_{\ell m}\in\{-1,1\}$ across distinct classes. Within class $\ell$ all exchange signs are negative and every mode has actual log odds $b_\ell$. Each class is nonempty and its finite multiplicity may be arbitrary. The class temperatures may be distinct. There exists a $\delta>0$, depending only on $s,\beta$ and the fixed quotient data, such that every complex Hermitian $X=I+H$ with $\operatorname{Tr}(DH)=0$ and $\|H\|_{\mathrm{op}}\le\delta$ satisfies Wu's (3.54) with coefficient (3.55), strictly for $H\ne0$. After compression to one actual representative per class, its deficit satisfies
+
+$$
+\Delta(X)\ge\Delta_I\bigl(I+V+W_*(V)\bigr)
+               +\frac{\eta}{4}E_s^{(2)}(X-X_0),
+\qquad X_0=(I+V+W_*(V))\otimes I .
+\tag{27.1}
+$$
+
+Here $V$ is the compressed first part on the fixed $k$-mode active system and $`W_*(V)`$ is the local stationary correction in degrees at least two. The active deficit is positive for small nonzero $V$. [Wu v1, (3.54)–(3.55)][wu]
+
+Proof. In class order let $Q_\ell=\sum_{j\in\ell}N_j$, $P_\ell=(-1)^{Q_\ell}$, and $d_{\ell j}$ be the normalized CAR lowering operator on the exterior space of class $\ell$ alone. In the triangular realization one has, for $j$ in class $\ell$,
+
+$$
+U_j=d_{\ell j}\prod_{m<\ell:\,\varepsilon_{m\ell}=-1}P_m,\qquad
+J_j=-d_{\ell j}P_\ell\prod_{m>\ell:\,\varepsilon_{m\ell}=-1}P_m .
+$$
+
+The correction on the active class is $P_\ell(I-2N_j)$, and $d_{\ell j}(I-2N_j)=-d_{\ell j}$. The earlier outside parities cancel and each negatively signed later class contributes its whole parity. A passive exterior rotation in class $\ell$ preserves $Q_\ell,P_\ell$ and the Gibbs density with weight $e^{b_\ell Q_\ell}$. It mixes the actual $U_j$ and $J_j$ of that class by the same unitary, rotates their adjoints conjugately and fixes the other classes' operators. The two rate sums are invariant because both rates are constant within the class. Thus these rotations preserve the original Gibbs state and deficit and commute with $L$. Independent rotations within the classes compress the Hermitian first part to one representative per class. As in §26, each representative component is the odd part of its Gibbs partial expectation and has norm at most $\|H\|_{\mathrm{op}}$. Hence $\|V\|_{\mathrm{op}}\le k\|H\|_{\mathrm{op}}$.
+
+On the active system write $X_I=I+V+W$ with centered $W$ in degrees at least two. Analyticity on positive matrices, the positive transverse Hessian and the vanishing cross Hessian from (24.1) yield the analytic branch $`W_*(V)`$ solving the exact transverse stationary equation, with $`W_*(0)=0`$ and $`\mathrm dW_*(0)=0`$. The transverse Hessian stays positive nearby, so the branch is the strict local minimizer for each $V$. Independent occupation phases and uniqueness of the branch make the reduced value analytic in $u_j=|v_j|^2$, where $v_j$ is the active coherence. Its linear cost in $u_j$ is positive when $b_j<\beta$ by strict increase of $g_s$, and vanishes at $b_j=\beta$. On the slice of saturated coordinates the first nonzero term is the finite signed quartic of §25, with the tracial value at $\beta=0$,
+
+$$
+a(s,\beta)\left(\sum_{j:\,b_j=\beta}u_j^2+
+      2\sum_{i<j:\,b_i=b_j=\beta,\,\varepsilon_{ij}=-1}u_i u_j\right).
+$$
+
+The saturated calculation permits lower-odds spectators by (26.4), as in the signed factorization recalled in §25. On the saturated slice the remaining terms are $O((\sum_{\mathrm{sat}}u_j)^3)$ and the displayed quartic bounds the squared sum of the saturated masses from below by a positive fixed multiple. Off the slice, the error beyond the unsaturated linear cost is $O((\sum_{\mathrm{unsat}}u_j)(\sum_j u_j))$ by analyticity. This is absorbed by the unsaturated cost for small $V$. The same reasoning with only the linear cost applies when there are no saturated modes. Therefore the active optimized value is strictly positive for small $V\ne0$.
+
+Order the $k$ representatives first and lift the optimizer. Equation (26.4) gives exact stationarity against $Z=X-X_0$, since it has zero first part and Gibbs mean, and $\mathbb E_I Z$ is an active transverse direction. In (26.3) only the $m=k$ active jumps enter $\sum_j d_j^2$. Shrink a fixed $\rho>0$ so that $`\|V+W_*(V)\|_{\mathrm{op}}\le2\|V\|_{\mathrm{op}}`$ for $\|V\|_{\mathrm{op}}\le\rho$, with the active strictness there. Taking $0<\delta<\min(\rho/k,\eta/(256 k^{3/2}))$ ensures $\sqrt{k}\,\tau\le\eta/128$ and proves (27.1). If $V=0$ then $X_0=I$ and (24.2) gives strictness for $X\ne I$. Positive scaling transfers the result to the Gibbs ray. $\square$
+
+### 27.1. Proof sources and scope
+
+Section 24 supplies the physical rate-paired energy, the relative entropy curvature bound and the weighted Bohr gap. The optimized one-mode quartic and its tracial limit come from `wu-first-chaos-one-mode-quartic-proof.txt` and §25. The exact Gibbs partial derivative and the active signed quartic use `wu-first-chaos-signed-quartic-proof.txt` and `wu-parity-orbit/signed-spin-local-quartic-factorization.txt`, including the saturated slice with lower-odds spectators.
+
+The mixed CAR proof is from `wu-car-uniform-mixed-gibbs-proof.txt` at SHA-256 `c04e28a61906a8897f9aaca17ce966260751144539301c1cfc80962807a2f55e`. The independent architecture and tests reviews recorded in `wu-car-uniform-audit-result.txt` approved the analytic argument and replayed finite complex matrix cases. The fixed quotient proof is from `wu-car-quotient-uniform-gibbs-proof.txt` at SHA-256 `30250854819730f954c44399574931d07f66c3624ebbd36b19a8d31e3e2ac59c`, with separate independent approval in `wu-car-quotient-audit-20261130/review-result.txt` for the physical range $0\le b_\ell\le\beta$. The uniformity follows from the analytic estimates for arbitrary finite multiplicities. At the tracial endpoint, earlier literature has stronger results. [Carlen–Lieb](https://arxiv.org/abs/hep-th/9209053)
+
+These ordinary proofs concern relative Gibbs neighborhoods for the original Wu v1 (3.54)–(3.55) at $1<s<2$. The radius in (27.1) depends on the fixed quotient. Uniform estimates for arbitrary increasing quotient count, the unrestricted inequality, and formal coverage of these proofs remain outstanding. [Wu v1, Remark 3.15][wu]
+
