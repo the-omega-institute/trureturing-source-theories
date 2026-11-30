@@ -1463,3 +1463,114 @@ The independent review in `port-prescribed-zero-design-audit-20261130/review-res
 Research priority for the inverse design remains unverified. Formal verification remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Boundary admittance and Erlang return transfers
+
+**Theorem 21.1 (Boundary admittance preserves the prescribed orders).** Use the fixed-mass positive-conductance graphs of Theorem 20.1 and write their full boundary compliance and Dirichlet-to-Neumann maps as $R_\pm(z)$ and $S_\pm(z)$. For $z>0$,
+
+$$
+R_\pm(z)=\frac{\mathbf 1_B\mathbf 1_B^\top}{M_{\rm tot}z}+R_{c,\pm}(z),\qquad S_\pm(z)=R_\pm(z)^{-1},
+$$
+
+and the rank-one difference has the form
+
+$$
+R_+(z)-R_-(z)=g r(z)vv^\top,
+$$
+
+where $g>0$ and $r$ is the scalar response in the prescribed-zero construction. The Schur complement of the positive interior block makes $S_\pm$ analytic through every $z\ge0$, including the centered value at $z=0$. The inverse-difference identity gives
+
+$$
+S_+(z)-S_-(z)=-g r(z)(S_+(z)v)(S_-(z)v)^\top.
+$$
+
+For $p\ge2$, choose the dipole realization of Theorem 20.1 and use the corresponding fixed nonconstant voltage profile $v$. Then
+
+$$
+ v^\top(S_+(z)-S_-(z))v
+ =-g r(z)(v^\top S_+(z)v)(v^\top S_-(z)v).
+$$
+
+Both scalar factors are positive for $z>0$ and at $z=0$ on the nonconstant voltage line. Thus the fixed-voltage admittance has exactly the prescribed nonnegative zeros with their multiplicities, and no other nonnegative zero. Its order agrees with the matrix order. The sharp $1/k$ age-to-zero stability exponent of Theorem 20.2 therefore transfers to this physical boundary measurement.
+
+For one port, write $R_\pm(z)=A/z+h_\pm(z)$ with $A=1/M_{\rm tot}$ and $h_\pm$ analytic at zero. Then
+
+$$
+S_\pm(z)=\frac{z}{A+zh_\pm(z)}.
+$$
+
+If $r$ has order $k$ at zero, the scalar one-port admittance difference has order exactly $k+2$ and leading coefficient $-g v^2M_{\rm tot}^2$ times the leading coefficient of $r$. A fixed voltage quadratic measurement contributes the additional factor $v^2$, hence the leading factor is $-g v^4M_{\rm tot}^2$. The centered multiport response and the one-port admittance consequently have distinct DC orders.
+
+**Theorem 21.2 (Erlang return experiments on the same graphs).** Let $i$ be a labelled port and start the reversible continuous-time chain with generator $-M^{-1}K_\pm$ at $i$. Its stationary law is $\pi_j=m_j/M_{\rm tot}$, and the return probability is
+
+$$
+ p_\pm(t)=\bigl(e^{-tM^{-1}K_\pm}\bigr)_{ii}=m_iH_\pm(t)_{ii}.
+$$
+
+The difference $p_+(t)-p_-(t)$ is a nonzero constant multiple of the scalar heat difference and has Laplace transform $C r(z)$, with $C=m_i g v_i^2>0$. Let the independent clock have Erlang shape $h\ge1$ and rate $z>0$. If only the return indicator is recorded, its two Bernoulli means differ by
+
+$$
+\delta_h(z)=C\frac{(-1)^{h-1}z^h r^{(h-1)}(z)}{(h-1)!}.
+$$
+
+At a positive prescribed zero of order $k$, shapes $1,\ldots,k$ give identical hidden-clock experiments and shape $k+1$ is the first separator. For $1\le h\le k+1$, the mean difference has order $k-h+1$ in the displacement from that zero. At a DC zero of order $k$, put $s=\max(h,k+1)$. As $z\downarrow0$, the hidden Bernoulli difference has exact order $s$, and its squared one-copy Hellinger distance is $\Theta(z^{2s})$.
+
+For equal priors and $Nz^{2s}\to\tau\in[0,\infty)$, the optimal $N$-trial error converges to
+
+$$
+\Phi\!\left(-\frac{|\kappa|\sqrt{\tau}}{2\sqrt{\pi_i(1-\pi_i)}}\right),
+$$
+
+where $\delta_h(z)=\kappa z^s+O(z^{s+1})$ and $\Phi$ is the standard normal distribution function. The finite positive-$\tau$ case follows from the triangular-array likelihood-ratio central limit theorem. The endpoints follow from product affinity and the Hellinger comparisons.
+
+If the clock duration is recorded with the return indicator, the squared one-copy Hellinger distance satisfies
+
+$$
+ z^{-h}H^2\longrightarrow \frac1{(h-1)!}\int_0^\infty t^{h-1}D(t)\,dt,
+$$
+
+where $D(t)$ is the squared Hellinger distance between the two conditional return Bernoulli laws. The integral is finite and positive. If $Nz^h\to\tau\in(0,\infty)$, the full experiment converges in total variation to the marked Poisson point-process experiment with intensities
+
+$$
+\nu_\pm^\tau(dt,\{1\})=\frac{\tau t^{h-1}p_\pm(t)}{(h-1)!}\,dt,qquad
+\nu_\pm^\tau(dt,\{0\})=\frac{\tau t^{h-1}(1-p_\pm(t))}{(h-1)!}\,dt.
+$$
+
+Its limiting optimal error is $[1-\operatorname{TV}(\mathcal M_+^\tau,\mathcal M_-^\tau)]/2$, strictly between zero and one half. The finite-window binomial-to-Poisson limit, the exponentially small high-age truncation, and the common age marginal identify the full likelihood. Consequently the sharp slow-rate sample orders are $z^{-2\max(h,k+1)}$ for hidden return indicators and $z^{-h}$ when the clock is observed. These are experiments on the same two fixed positive graphs, with only the independent clock observation changed.
+
+**Theorem 21.3 (Laguerre displaced-parity transfer).** For $m\ge1$ and $j\in\{1,3\}$, restrict to levels $m,m+1,m+3$ and define
+
+$$
+\rho_{j,\pm}=I_3/3\pm\eta(|m\rangle\langle m+j|+|m+j\rangle\langle m|),\qquad 0<\eta<1/3.
+$$
+
+At real displacement $\alpha=\sqrt{x}/2$, the displaced-parity contrast is
+
+$$
+C_j(x)=\frac{8\eta(-1)^m}{\pi}\sqrt{\frac{m!}{(m+j)!}}e^{-x/2}x^{j/2}L_m^{(j)}(x).
+$$
+
+The plus-outcome probability difference is $(\pi/4)C_j(x)$. At a positive simple root $x_i$ of $L_m^{(1)}$,
+
+$$
+ x_iL_m^{(3)}(x_i)=-(x_i+2)(L_m^{(1)})'(x_i),
+$$
+
+and hence
+
+$$
+ C_3(x_i)=-\frac{x_i+2}{\sqrt{(m+2)(m+3)}}C_1'(x_i).
+$$
+
+The third-neighbor pair is therefore distinguished at every adjacent-coherence root, with the sign fixed by the adjacent radial slope. In the physical heat construction with $m=2q-2$, a repeated shifted center and offsets $c+\varepsilon v_j$ of fixed arithmetic mean give, with $V=\sum_jv_j^2$ and $B=b+c$,
+
+$$
+ C_1(Bt_i(\varepsilon))
+ =-\frac{\varepsilon^2Vx_i}{2B^2\sqrt{(m+2)(m+3)}}C_3(x_i)+O(\varepsilon^3).
+$$
+
+Thus the exact Laguerre coefficient and the strict age-spreading correction are transported to an actual parity probability on a fixed finite Fock support. The density pairs are positive states, and the physical graph spacings remain in the positive-conductance regime for sufficiently small $\varepsilon$.
+
+### 21.4 Provenance and scope
+
+This section develops the ordinary proofs `port-prescribed-zero-boundary-admittance-proof.txt` (SHA-256 `6809d8ac42f4b3ee627ca475d8b138a92db062eb09923089b25535bad04740ad`), `port-prescribed-zero-erlang-statistical-transfer-proof.txt` (SHA-256 `d30ff119a288075ce8db46f4f2d51fb89e9cafcd3cdbcc801e5caf0327410703`), `port-erlang-statistical-limit-experiments-proof.txt` (SHA-256 `28db4a94ea604c4080fec377fb7a1b05137fdcd9c9f8aface18dcce9ec7e0fea`), and `port-laguerre-displaced-parity-transfer-proof.txt` (SHA-256 `95ccb3c357e6c10e09849fd1641172dc644be058493c25dfb7a754325ba5d0ab`). The age monotonicity and Laguerre coefficient ingredients are from `port-prescribed-zero-age-monotonicity-proof.txt` (SHA-256 `157140daa972defc7b84190dab3da0e72ce26ea82d785983da303f507efead86`). The boundary repair and both transfers were independently reviewed under terminal flight `6b0d4f08c12eedf010d2b3c9` with verdict `approve`, which checked the one-port $v^4$ and matrix-entry $v^2$ factors, the hidden Gaussian limit, the full marked Poisson limit, and the parity coefficient replay. Formal kernel verification, Blueprint coverage, and authoritative proof receipts remain open. General matrix-fibre stability remains outside this scalar rank-one transfer.

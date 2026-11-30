@@ -1,0 +1,37 @@
+**Theorem 21.2 (Erlang return experiments on the same graphs).** Let $i$ be a labelled port and start the reversible continuous-time chain with generator $-M^{-1}K_\pm$ at $i$. Its stationary law is $\pi_j=m_j/M_{\rm tot}$, and the return probability is
+
+$$
+ p_\pm(t)=\bigl(e^{-tM^{-1}K_\pm}\bigr)_{ii}=m_iH_\pm(t)_{ii}.
+$$
+
+The difference $p_+(t)-p_-(t)$ is a nonzero constant multiple of the scalar heat difference and has Laplace transform $C r(z)$, with $C=m_i g v_i^2>0$. Let the independent clock have Erlang shape $h\ge1$ and rate $z>0$. If only the return indicator is recorded, its two Bernoulli means differ by
+
+$$
+\delta_h(z)=C\frac{(-1)^{h-1}z^h r^{(h-1)}(z)}{(h-1)!}.
+$$
+
+At a positive prescribed zero of order $k$, shapes $1,\ldots,k$ give identical hidden-clock experiments and shape $k+1$ is the first separator. For $1\le h\le k+1$, the mean difference has order $k-h+1$ in the displacement from that zero. At a DC zero of order $k$, put $s=\max(h,k+1)$. As $z\downarrow0$, the hidden Bernoulli difference has exact order $s$, and its squared one-copy Hellinger distance is $\Theta(z^{2s})$.
+
+For equal priors and $Nz^{2s}\to\tau\in[0,\infty)$, the optimal $N$-trial error converges to
+
+$$
+\Phi\!\left(-\frac{|\kappa|\sqrt{\tau}}{2\sqrt{\pi_i(1-\pi_i)}}\right),
+$$
+
+where $\delta_h(z)=\kappa z^s+O(z^{s+1})$ and $\Phi$ is the standard normal distribution function. The finite positive-$\tau$ case follows from the triangular-array likelihood-ratio central limit theorem. The endpoints follow from product affinity and the Hellinger comparisons.
+
+If the clock duration is recorded with the return indicator, the squared one-copy Hellinger distance satisfies
+
+$$
+ z^{-h}H^2\longrightarrow \frac1{(h-1)!}\int_0^\infty t^{h-1}D(t)\,dt,
+$$
+
+where $D(t)$ is the squared Hellinger distance between the two conditional return Bernoulli laws. The integral is finite and positive. If $Nz^h\to\tau\in(0,\infty)$, the full experiment converges in total variation to the marked Poisson point-process experiment with intensities
+
+$$
+\nu_\pm^\tau(dt,\{1\})=\frac{\tau t^{h-1}p_\pm(t)}{(h-1)!}\,dt,qquad
+\nu_\pm^\tau(dt,\{0\})=\frac{\tau t^{h-1}(1-p_\pm(t))}{(h-1)!}\,dt.
+$$
+
+Its limiting optimal error is $[1-\operatorname{TV}(\mathcal M_+^\tau,\mathcal M_-^\tau)]/2$, strictly between zero and one half. The finite-window binomial-to-Poisson limit, the exponentially small high-age truncation, and the common age marginal identify the full likelihood. Consequently the sharp slow-rate sample orders are $z^{-2\max(h,k+1)}$ for hidden return indicators and $z^{-h}$ when the clock is observed. These are experiments on the same two fixed positive graphs, with only the independent clock observation changed.
+
