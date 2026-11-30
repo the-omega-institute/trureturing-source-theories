@@ -1,0 +1,8 @@
+### 30.1. Proof sources and outstanding scope
+
+The ordinary proof is from `wu-cubic-fixed-car-quotient-proof.txt` at SHA-256 `9d1cf9bd26ceead359e38bbc054c9e4598f2906362287f6bf46a37f83a22c0d9`. The class rotation is from `wu-car-quotient-uniform-gibbs-proof.txt` as in §27. The signed quartic and the exact localization use `wu-parity-orbit/signed-spin-local-quartic-factorization.txt` and the signed order change in `wu-parity-orbit/signed-wick-conjugation.txt`. The three full-system estimates are the tensor-local entropy remainder of `wu-cubic-radial-resolvent-uniform-neighborhood-proof.txt` in Proposition 29.2, the cubic energy remainder of `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` in Proposition 28.5, and the physical Bohr gap of `wu-bohr-uniform-weighted-gap-proof.txt` in Theorem 24.1. [Wu v1, Conjecture 3.14 and (3.54)–(3.55)][wu]
+
+The independent approval is recorded in `consensus-rnd/sshx/wu-cubic-bounded-bohr-and-car-quotient-01a1da1d-20261201/attempt-1/result.json` at SHA-256 `ba251ae66e949e63258a4ecd55f803769c5fc86ca26c0a28417b76cbdd4fc218`. The review verified the complex Hermitian argument, including exact mass and derivative localization, and replayed a five-mode case with mixed cross-signs at both unequal and tracial odds.
+
+A radius uniform as the quotient size grows and the cubic inequality for general signed systems remain outstanding. The inequality beyond the established neighborhood and formal coverage of Theorem 30.1 also remain outstanding.
+

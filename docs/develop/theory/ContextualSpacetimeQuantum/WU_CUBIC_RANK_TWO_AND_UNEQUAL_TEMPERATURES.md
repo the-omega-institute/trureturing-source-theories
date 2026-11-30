@@ -2747,3 +2747,78 @@ The radial proof and tensor-local remainder come from `wu-cubic-radial-resolvent
 Large perturbations at $s=3$ remain outstanding even in equal-odds CAR. The signed-spin case with arbitrary multimode first chaos still needs a suitable stationary base with a uniform energy commutator budget and a positive optimized deficit. The bounded-Bohr estimate supplies entropy control under its stated base hypothesis. The unrestricted quantifiers in Conjecture 3.14 and formal coverage of §29 remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Uniform cubic Gibbs neighborhoods for fixed signed quotients
+
+**Theorem 30.1 (fixed signed quotient at exponent three).** Fix a finite cap $0\le\beta<\infty$ and $k\ge1$ nonempty CAR classes. In class $\ell$ all internal exchange signs are negative and every mode has the same fixed log odds $b_\ell\in[0,\beta]$. Between distinct classes $\ell,m$ all exchange signs equal the prescribed symmetric sign $\varepsilon_{\ell m}\in\{-1,1\}$. The class log odds may differ and each class may have any positive finite size. There is a radius $\rho>0$ depending only on the cap, the quotient signs and the fixed class log odds, such that a positive complex Hermitian observable $X$ with
+
+$$
+\left\|X/\operatorname{Tr}(DX)-I\right\|\le\rho
+$$
+
+satisfies Wu's physical inequality (3.54) at $s=3$ with coefficient (3.55), that is, $\Delta_{3,\beta}(X)\ge0$ in the chart of §24. Equality holds exactly for $X=\lambda I$ with $\lambda>0$, whose powered density is $\lambda^3 D$. [Wu v1, (3.54)–(3.55)][wu]
+
+Proof. Normalize by $\operatorname{Tr}(DX)$ and use $X$ for the resulting Gibbs-mean-one observable. Homogeneity restores the original scale at the end. We use the class-order representation of §27. For a mode $j$ in class $\ell$, let $d_{\ell j}$ be its intrinsic CAR lowering operator and $P_\ell=(-1)^{\sum_{j\in\ell} N_j}$ the class parity. The raw Wick lowering is $d_{\ell j}$ times the parities of the earlier negatively signed neighbor classes, and the corrected lowering is
+
+$$
+J_j=-d_{\ell j}P_\ell\prod_{m>\ell:\,\varepsilon_{m\ell}=-1}P_m .
+$$
+
+Here $d_{\ell j}(I-2N_j)=-d_{\ell j}$. The exterior lift of a one-particle unitary within a class preserves class occupation, parity and $D$, mixes that class's corrected lowering jumps unitarily, and fixes the other classes' jumps. The adjoints mix conjugately. Both physical rates are constant within each class, so the Gibbs chart, degree generator and deficit are invariant under these rotations. Rotate the complex first-chaos amplitude vector of each class to one actual representative. Let $\mathcal I$ be the set of representatives and $V$ the resulting Hermitian first chaos. For each representative, Gibbs expectation onto its actual one-mode Wick algebra followed by the parity-odd projection extracts its first-chaos term. The expectation is Gibbs partial trace after signed reordering that makes this mode tensor-local, first in the earlier-string convention of §24 and last in the reversed convention. Both maps have norm at most one on Hermitian inputs. Summing gives $\|V\|\le k\|X-I\|$.
+
+Put the representatives together at the tensor-local end of the signed order. The occupation permutation carries the sign $(-1)^{\sum n_i n_j}$, summed over inverted negative pairs with occupations $n_i,n_j$. With the active modes first as in (26.4), the corrected spectator jumps and their adjoints act on the spectator factor, while each active jump is its intrinsic signed active jump tensored with a diagonal spectator parity. In particular every corrected spectator jump commutes with the entire active algebra. The active density $D_{\mathcal I}$ has the specified product odds and $\operatorname{cond}(D_{\mathcal I}^{1/3})=\exp((\sum_\ell b_\ell)/3)$.
+
+On the fixed active system take $X_{*,\mathcal I}=I+V+W_*(V)$ with $W_*(V)$ in centered Wick degrees at least two. The positive transverse Hessian and the zero mixed block with first chaos in (24.1) give an analytic implicit solution to the exact transverse stationarity equation with $W_*(0)=0$, $\mathrm dW_*(0)=0$ and $\|W_*(V)\|=O(\|V\|^2)$. For $\beta>0$ the finite signed-spin quartic used in §27 applies at $s=3$. In first-chaos coordinates $v_j$ on the cap-saturating modes, its optimized quartic is a positive constant times
+
+$$
+\sum_{j:\,b_j=\beta}|v_j|^4+
+  2\sum_{i<j:\,b_i=b_j=\beta,\,\varepsilon_{ij}=-1}
+       |v_i|^2|v_j|^2 ,
+$$
+
+where $b_j$ denotes the log odds of representative $j$. The lower-odds modes have strictly positive quadratic cost by (24.1). Independent occupation phases make the reduced value analytic in the $|v_j|^2$, so the higher terms involving a lower-odds mode are bounded by a constant times $(\sum_{b_j<\beta}|v_j|^2)(\sum_j|v_j|^2)$ and are absorbed by that quadratic cost. On the saturated slice the quartic bounds the square of the summed masses from below by a positive fixed multiple, and the remaining terms there are of cubic or higher order in the masses. For $\beta=0$, Theorem 28.1 identifies the tracial $s=3$ deficit with that at $s'=3/2$ under $X_{*,\mathcal I}\mapsto X_{*,\mathcal I}^2$. The powered densities and sharp coefficients agree. Dividing the squared observable by its Gibbs mean is continuous at $I$, preserves the scalar ray in both directions and preserves the sign by homogeneity. The tracial case of Theorem 27.1 therefore supplies strict positivity. Thus $\Delta_{3,\beta,\mathcal I}(X_{*,\mathcal I})>0$ for all small nonzero $V$ at the fixed data.
+
+Lift $X_{*,\mathcal I}$ to $X_*$ in the full system and put $Z=X-X_*$. It is centered and has no first chaos. In the embedded coordinates of §24 with spectator factor written first, set $S=D_{\mathrm S}^{1/3}$, $G=D^{1/6}$, and write $M_*=GX_*G=S\otimes B$ with $B=D_{\mathcal I}^{1/6}X_{*,\mathcal I}D_{\mathcal I}^{1/6}$. For the embedded generator $\mathcal T(M)=G L(G^{-1} M G^{-1})G$, spectator terms kill $S$ and their trace adjoints kill $S^2$ by Gibbs stationarity. Active parities fix both powers. Thus $\mathcal T(M_*)=S\otimes \mathcal T_{\mathcal I}(B)$ and $\mathcal T^\ast(M_*^2)=S^2\otimes\mathcal T_{\mathcal I}^\ast(B^2)$. The cubic energy gradient in $M$ has the factor $S^2$ by differentiating $(9/8)\operatorname{Tr}(M^2\mathcal T(M))$. The mass-corrected entropy multiplier is $I\otimes(3\log B-\log D_{\mathcal I}-(\log\operatorname{Tr}B^3)I)$, since $\operatorname{Tr}S^3=1$. Applying the trace-self-adjoint derivative of the cube to this multiplier also gives a gradient with factor $S^2$. Pairing both gradients with $GZG$ supplies the spectator weight $S^3=D_{\mathrm S}$. The values also reduce to their active values. This gives the cubic form of (26.4).
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X_*)&=\Delta_{3,\beta,\mathcal I}(X_{*,\mathcal I}),\\
+\mathrm d\Delta_{3,\beta}(X_*)[Z]
+ &=\mathrm d\Delta_{3,\beta,\mathcal I}(X_{*,\mathcal I})[\mathbb E_{\mathcal I} Z]=0 .
+\end{aligned}
+$$
+
+Here $\mathbb E_{\mathcal I}$ is Gibbs partial trace. It kills off-diagonal spectator letters by off-diagonality and all remaining nonidentity spectator words by Gibbs centering of the occupation letters. Hence $\mathbb E_{\mathcal I}Z$ has centered active degrees at least two and the stationary equation applies.
+
+Set $\tau=\max(\|X_*-I\|,\|X-I\|)$ and $A=D^{1/3}$. In the tensor-local case of Proposition 29.2 take
+
+$$
+\kappa=\exp\left(\frac{\sum_\ell b_\ell}{3}\right),\qquad
+C=2(3+\kappa)\kappa^2,\qquad K_H=146+3C+8\sqrt{3\kappa}.
+$$
+
+The entropy remainder is at most $(1+K_H\tau)\operatorname{Ent}_3^{(2)}(Z)$ for $\tau\le1/8$ and $\tau\le1/(2C)$. Indeed $Q_A(GZG)=\operatorname{Ent}_3^{(2)}(Z)$ by centering. The energy remainder in (28.5) is at least $(1-a\tau)E_3^{(2)}(Z)$ with $a=1+2\sqrt{2k}$. Only the $k$ corrected lowering jumps of the representatives enter the commutator sum, each of norm one and with $\|[J_j,X_*-I]\|\le2\tau$. The adjoint and both actual rates are already included in each paired term in Proposition 28.5.
+
+With $\eta=2/(1+e^{\beta/2})$, Theorem 24.1 bounds the deficit quadratic coefficient on each degree $d\ge2$ and absolute Bohr charge $v\le d\beta$ from below by $\eta(d-1)/d$ times its physical energy coefficient. Summing yields $\alpha_3(\beta)\operatorname{Ent}_3^{(2)}(Z)\le(1-\eta/2)E_3^{(2)}(Z)$. The stationary derivative and the two remainder estimates give
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X)
+&\ge \Delta_{3,\beta,\mathcal I}(X_{*,\mathcal I})
+  + \bigl[\eta/2-(a+K_H)\tau\bigr] E_3^{(2)}(Z),\\
+\tau_*&=\min\left\{\tfrac18,\tfrac1{2C},\frac{\eta}{4(a+K_H)}\right\}.
+\end{aligned}
+\tag{30.1}
+$$
+
+Choose a positive fixed $r$ such that for $\|V\|\le r$ the active branch is faithful, has the strict inequality for $V\ne0$, and $\|W_*(V)\|\le\|V\|$. The normalized radius $\rho=\min\{r/k,\tau_* /(2k)\}$ ensures $\tau\le\tau_*$ by the compression norm bound. In (30.1) the transverse coefficient is then at least $\eta/4$. The physical quadratic energy (24.2) is positive for every nonzero $Z$ of degree at least two. Hence equality forces $V=0$ and $Z=0$, which gives $X=I$ after normalization and the stated ray before normalization. $\square$
+
+### 30.1. Proof sources and outstanding scope
+
+The ordinary proof is from `wu-cubic-fixed-car-quotient-proof.txt` at SHA-256 `9d1cf9bd26ceead359e38bbc054c9e4598f2906362287f6bf46a37f83a22c0d9`. The class rotation is from `wu-car-quotient-uniform-gibbs-proof.txt` as in §27. The signed quartic and the exact localization use `wu-parity-orbit/signed-spin-local-quartic-factorization.txt` and the signed order change in `wu-parity-orbit/signed-wick-conjugation.txt`. The three full-system estimates are the tensor-local entropy remainder of `wu-cubic-radial-resolvent-uniform-neighborhood-proof.txt` in Proposition 29.2, the cubic energy remainder of `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` in Proposition 28.5, and the physical Bohr gap of `wu-bohr-uniform-weighted-gap-proof.txt` in Theorem 24.1. [Wu v1, Conjecture 3.14 and (3.54)–(3.55)][wu]
+
+The independent approval is recorded in `consensus-rnd/sshx/wu-cubic-bounded-bohr-and-car-quotient-01a1da1d-20261201/attempt-1/result.json` at SHA-256 `ba251ae66e949e63258a4ecd55f803769c5fc86ca26c0a28417b76cbdd4fc218`. The review verified the complex Hermitian argument, including exact mass and derivative localization, and replayed a five-mode case with mixed cross-signs at both unequal and tracial odds.
+
+A radius uniform as the quotient size grows and the cubic inequality for general signed systems remain outstanding. The inequality beyond the established neighborhood and formal coverage of Theorem 30.1 also remain outstanding.
+
+## 追加锚（本行以下为增补区）
