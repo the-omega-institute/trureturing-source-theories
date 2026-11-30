@@ -623,3 +623,102 @@ The ordinary channel formula comes from Petz. Operator Jensen gives the sign of 
 The fixed-$I/2$ witness has joint reference rank four. The rank-two sharpness witness uses the binary isometric embedding and has environment marginals given by its respective outcome laws. For a prescribed common pure environment state both inputs factor with that state, giving zero loss and zero recovery error. The unrestricted coefficients $C(2)$ and $C(3)$ concern the output reference rank and arbitrary supported channel inputs, and remain open. The new statements enter the Theory ledger as outstanding for formal coverage.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 51. Grounded thermal paths for the physical likelihood
+
+Use the actual experiment of Theorem 45.2. Its coordinate measurement on the rank-$r$ support $S$ gives $P_i=|v_i|^2$ and $Q_i=P_i/[\alpha_\epsilon(1+\epsilon h_i)]$. Thus $L=\operatorname{diag}(P_i/Q_i)=\alpha_\epsilon(I+\epsilon H)$, and the channel adjoint compresses $L$ to $S$. Let $\mu,\nu$ be the full and compressed likelihood laws at the source vector as in Theorem 47.1. The term $J=\int\log x\,(\nu-\mu)(dx)$ is the Jensen defect in the actual ordinary Petz entropy budget of §42.
+
+**Theorem 51.1 (Physical heat and DC alias across a grounded cut).** The laws $\mu,\nu$ give the endpoint responses of grounded thermal paths on vertices $0,\ldots,r$ and $0,\ldots,r-1$ respectively. Let $T$ be the Jacobi matrix of $L$ in its Krylov basis at $v$, with adjacent entries $-a_i<0$, and let $T_r$ be its leading $r\times r$ submatrix. Set $z=T^{-1}e_0$ and $w=z/z_0$. The full path has capacities $w_i^2$, conductances $c_i=a_iw_iw_{i+1}$ and ground $g=1/z_0$ at vertex $0$. The short path keeps the common capacities, edges and port ground, and replaces the cut edge by ground $c_{r-1}$ at vertex $r-1$.
+
+A unit heat-current impulse at vertex $0$ gives actual temperature readouts $Z_\mu(t)$ and $Z_\nu(t)$ there, with $Z$ as in §47. Their derivatives at zero agree through order $2r-1$, and the full temperature is strictly larger at each $t>0$. The first Taylor coefficient of the gap is $A/(2r)!$ at degree $2r$, with $A=\prod_{i=0}^{r-1}a_i^2$. The Laplace transfer gap at parameter $\beta\ge0$ is
+$$
+\mathcal R_{\rm full}(\beta)-\mathcal R_{\rm short}(\beta)
+=\frac{\int p_r(x)^2(\beta+x)^{-1}\,\mu(dx)}{p_r(-\beta)^2}>0,
+\qquad p_r(x)=\det(xI-T_r).
+$$
+Its integral in $\beta$ is exactly $J$. The DC compliances for unit steady current are
+$$
+\mathcal R_{\rm full}(0)=\frac1g,\qquad
+\mathcal R_{\rm short}(0)=
+\left[g+\left(\sum_{i=0}^{r-1}c_i^{-1}\right)^{-1}\right]^{-1}.
+$$
+
+Proof. Positive weight at the $r+1$ distinct likelihood nodes makes $v,Lv,\ldots,L^rv$ independent by polynomial interpolation. The orthonormal polynomial basis with alternating signs starts at $v$ and represents $L$ by $T$. Multiplication by $x$ raises degree by one, which gives tridiagonality and nonzero adjacent entries. The first $r$ basis vectors span $S$. Both $T$ and $T_r$ are positive definite, and their spectral laws at $e_0$ are $\mu$ and $\nu$.
+
+For $\gamma>\|T\|$, the matrix $B=\gamma I-T$ is entrywise nonnegative with spectral radius below $\gamma$. The length-$i$ walk from $0$ to $i$ contributes a positive entry to $B^ie_0$, so the inverse series $z=\sum_{k\ge0}B^ke_0/\gamma^{k+1}$ gives $z_i>0$ at every vertex. With $W_0=\operatorname{diag}(w)$, the capacity matrix is $M_0=W_0^2$ and the physical stiffness is $K_0=W_0TW_0$. The off-diagonal entries are $-c_i$ and the row sums are $K_0\mathbf1=g e_0$. Restricting $M_0$ and taking the leading block of $K_0$ adds $c_{r-1}$ to the last retained row sum. This realizes the stated ground at the cut with the reservoir held at zero temperature.
+
+For physical temperatures $y$ and input current $u$, the heat law is $M_0\dot y+K_0y=e_0u$. The unit impulse gives $y(0^+)=M_0^{-1}e_0$ from rest. The change of variables $M_0^{1/2}y$, together with $w_0=1$, gives the measured temperature $e_0^{\mathsf T}y(t)=e_0^{\mathsf T}e^{-tT}e_0$. The same argument gives $e_0^{\mathsf T}e^{-tT_r}e_0$ after the cut. Hence their Laplace transfers are the endpoint resolvents in Theorem 47.1. The numerator integrand is nonnegative and its integral is strictly positive since $p_r$ has degree $r$ and $\mu$ has $r+1$ atoms. The log-resolvent identity of §47 gives the exact integral $J$. At DC the full path can carry current out only through $g$. The short path has a parallel branch through the retained edges and the cut ground, with total series resistance $\sum_i c_i^{-1}$.
+
+The heat comparison and logarithmic bounds of Theorem 47.1 now apply to the physical readouts. In the shifted matrix exponential series $e^{-\gamma t}\sum_{k\ge0}t^kB^k/k!$, the endpoint difference counts walks that visit vertex $r$, with nonnegative weights. The first such walk goes straight out and back in $2r$ steps and has weight $\prod_i a_i^2$. In the narrowing family this weight is $(\alpha_\epsilon\epsilon)^{2r}$ times the fixed positive squared bond product for $H$.
+
+**Proposition 51.2 (Exact two-to-three path fixture).** Take $H=\operatorname{diag}(-1,0,1)$, $v=(1/2,1/\sqrt{2},1/2)$ and source $|v\rangle\langle v|$. In the orthonormal support basis $(v,\sqrt{2}Hv)$ use reference $\sigma=\begin{pmatrix}2/3&-1/3\\-1/3&1/3\end{pmatrix}$. The full capacities are $(1,4/9,1/9)$, its edge conductances are $(1/2,1/6)$, and its port ground is $1$. The cut retains the first two capacities, the edge $1/2$ and port ground $1$, and has ground $1/6$ at vertex $1$. The DC compliances are $1$ and $8/9$. The moment gaps through degree four are $(0,0,0,0,81/256)$ and the integrated transfer gap is $J=\tfrac14\log(9/8)$.
+
+Proof. The reference has trace one and determinant $1/9$. At a node $x\in\{-1,0,1\}$ the physical reference probability is $(2/3)P_x(1-\sqrt{2}x+x^2)$, and $(1-\sqrt{2}x+x^2)(1+x/\sqrt{2})=1$ at all three nodes. The true likelihood is therefore $(3/2)(I+H/\sqrt{2})$. In the sign-adjusted basis $(v,-\sqrt{2}Hv,(2H^2-I)v)$ it has matrix
+$$
+T=\frac34\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix},
+\qquad T^{-1}e_0=(1,2/3,1/3)^{\mathsf T}.
+$$
+The path formulas give the stated parameters and DC values, with series resistance $2+6=8$. The fourth moment gap is $(3/4)^4$. The full log integral is $\log(3/2)+\tfrac14\log(1/2)$ by the weights $(1/4,1/2,1/4)$. The compressed $H$ has eigenvalues $\pm1/\sqrt2$ with equal weights, so the compressed log integral is $\log(3/2)+\tfrac12\log(3/4)$. Subtracting gives the stated value.
+
+## 52. Collective Helstrom limit for the sharp source and its ordinary return
+
+Fix an interior maximizer $p$ of §48 and set $b=2p-1$ and $a=p+1/c(p)=L_\star/4$. Use the sharp faithful binary witness cited in §44, with the opposite-pair embedding of §50. In reference-dominant coordinate order the source qubit $t_\epsilon$ has diagonal $(1-p,p)$ and real off-diagonal $-\epsilon/c(p)$. The reference $\sigma_\epsilon$ has eigenvalues $1-\epsilon^4,\epsilon^4$ with dominant unit vector $(\cos\vartheta,\sin\vartheta)$, $\sin\vartheta=\epsilon^3$. For $U|i,f\rangle=|i,i\oplus f\rangle$, take the physical source $\tau_\epsilon=U(t_\epsilon\otimes I/2)U^\dagger$ and reference $U(\sigma_\epsilon\otimes I/2)U^\dagger$. Let $\Delta_\epsilon$ be their relative-entropy loss under $\operatorname{Tr}_E$, and $R_\epsilon$ the actual ordinary Petz return of $\operatorname{Tr}_E\tau_\epsilon$ for this reference and channel.
+
+**Theorem 52.1 (Actual sharp-pair Helstrom advantage).** As $\epsilon\downarrow0$ with $N\Delta_\epsilon\to\lambda\in(0,\infty)$, the optimal equal-prior advantage over $1/2$ for the physical pair $\tau_\epsilon^{\otimes N},R_\epsilon^{\otimes N}$ tends to
+$$
+\mathcal A(\lambda)=\tfrac14\|\theta_s-D(d)\theta_sD(d)^\dagger\|_1,\qquad
+s=\frac{1-p}{p},\quad d=\sqrt{a\lambda/b},\quad
+\theta_s=(1-s)\sum_{j\ge0}s^j|j\rangle\langle j|.
+$$
+Here $D(d)$ is the oscillator Weyl displacement with real amplitude $d$. A finite-copy collective POVM attains this limit. It strictly improves, eventually along every such sequence, on independent logical $X$ measurement followed by the optimal binomial decision, whose limiting advantage is $1/2-\Phi(-\sqrt{a\lambda})$ for the standard normal cdf $\Phi$. The collective limit is at most $\tfrac12\sqrt{1-e^{-a\lambda}}$. For $N\Delta_\epsilon\to0$ the advantage tends to zero, and for $N\Delta_\epsilon\to\infty$ it tends to $1/2$.
+
+Proof. Let $q_0,q_1$ be the reference diagonal in the reference-dominant order and write $\sqrt{\sigma_\epsilon}=\begin{pmatrix}\alpha&\beta\\\beta&\chi\end{pmatrix}$. The retained channel is dephasing on the embedded qubit and its Petz multiplier is $\operatorname{diag}((1-p)/q_0,p/q_1)\otimes I$, which commutes with $U$. The physical return is $U(r_\epsilon\otimes I/2)U^\dagger$ for
+$$
+r_\epsilon=\sqrt{\sigma_\epsilon}\operatorname{diag}((1-p)/q_0,p/q_1)\sqrt{\sigma_\epsilon}.
+$$
+Tensoring the common flag and conjugating preserve the pair trace distance. Relative entropy of the physical source and reference equals that of the corresponding qubits, and their retained laws are their qubit diagonals.
+
+The spectral data give $q_1=\epsilon^4(1+\epsilon^2-2\epsilon^6)$, $q_0=1-q_1$, $\alpha=1+O(\epsilon^4)$, $\beta=\epsilon^3(1+O(\epsilon^2))$ and $\chi=\epsilon^2+O(\epsilon^6)$. Hence
+$$
+(r_\epsilon)_{01}=\beta\left[(1-p)\alpha/q_0+p\chi/q_1\right]
+=p\epsilon+O(\epsilon^3),\qquad
+(r_\epsilon)_{11}-p=\beta^2\left[(1-p)/q_0-p/q_1\right]
+=-p\epsilon^2+O(\epsilon^4).
+$$
+For the actual loss, the source entropy increment upon dephasing is $\epsilon^2/c(p)+O(\epsilon^4)$ by the entropy derivative in §48. The two reference log-diagonal gaps $\log q_i-(\log\sigma_\epsilon)_{ii}$ are $O(\epsilon^6|\log\epsilon|)$ and $\epsilon^2+O(\epsilon^4)$, respectively, and the reference log coherence is $O(\epsilon^3|\log\epsilon|)$. These follow by resolving the two eigenprojections and expanding $\log q_i$. The diagonal weights and the source coherence then give $\Delta_\epsilon=a\epsilon^2+O(\epsilon^4|\log\epsilon|)$.
+
+Swap coordinates to use $D_0=\operatorname{diag}(p,1-p)$. The two qubit hypotheses are $D_0+\epsilon h_jX+O(\epsilon^2)$ with $h_1=-1/c(p)$ and $h_2=p$. Their orbit comparators are $V_jD_0V_j^\dagger$ with $V_j=\exp(-i\epsilon h_jY/b)$ and Pauli matrices $X,Y$. Both the actual states and comparators have a uniform positive eigenvalue floor for small $\epsilon$. For Bloch vectors $u,v$, root fidelity satisfies
+$$
+1-F(u,v)^2=\tfrac14\left(\|u-v\|^2+
+  [\sqrt{1-\|u\|^2}-\sqrt{1-\|v\|^2}]^2\right).
+$$
+Thus the one-copy comparison has infidelity $O(\epsilon^4)$, and multiplicativity and the fidelity bound on trace distance give $N$-copy trace norm error $O(\sqrt N\epsilon^2)=o(1)$ in the finite window.
+
+Guţă and Kahn use $U(v)=\exp(i(v_xX+v_yY))$ at $v=u/\sqrt N$, and oscillator amplitude $\sqrt{2p-1}(-u_y+iu_x)$ with geometric ratio $s$. In their Theorem 1.1 take $u=(0,-\sqrt N\epsilon h_j/b)$. Both parameters stay in a bounded box and their two real displacement amplitudes $\sqrt N\epsilon h_j/\sqrt b$ have difference tending to $d$. The forward channel bounds the limiting qubit trace norm below by the oscillator norm, and the reverse channel bounds it above by the same norm. This uses trace contraction and trace-norm continuity of displacement on trace-class operators, which follows from strong continuity and finite-rank approximation. Translating both oscillator states by a common displacement gives the norm in the theorem. Decoding $U$ on the physical copies, discarding the flags and pulling back the limiting oscillator Helstrom effect through the forward channel gives a two-outcome POVM with the stated limiting advantage. [Guţă–Kahn v3, Eqs. (1.1)–(1.2) and Theorem 1.1](https://arxiv.org/html/quant-ph/0512075v3)
+
+Independent logical $X$ is the physical measurement of $U(X\otimes I)U^\dagger=X\otimes X$. Its Bernoulli probabilities are $1/2+\epsilon h_j+O(\epsilon^2)$. The per-copy log likelihood at the midpoint of the two probabilities is $O(\epsilon^3)$ by Taylor expansion, and its slope as a function of observed frequency is of order $\epsilon$. The optimal frequency threshold differs from the midpoint by $O(\epsilon^2)$, with rounding error at most $1/N$. The triangular-array Bernoulli central limit theorem gives both errors tending to $\Phi(-\sqrt{a\lambda})$.
+
+Oscillator position in $\theta_s$ has variance $1/(2b)$, and under real displacement its mean shifts by $q=\sqrt2 d$ with the same variance. The position midpoint test therefore has the same limiting error as independent $X$. For the Hermitian difference $A_0=\theta_s-D(d)\theta_sD(d)^\dagger$, equality in $\operatorname{Tr}(EA_0)\le\operatorname{Tr}((A_0)_+)$ for a projection $E$ implies $\operatorname{Tr}((I-E)(A_0)_+)=\operatorname{Tr}(E(A_0)_-)=0$. The projection then reduces $A_0$. The positive thermal Mehler kernel is $C_s\exp[-A_s(x^2+y^2)+B_sxy]$, where $A_s=(1+s^2)/(2(1-s^2))$ and $B_s=2s/(1-s^2)$. Its displaced version is the kernel at $(x-q,y-q)$, with ratio $\exp[bq(x+y-q)]$ to the original since $2A_s-B_s=b$. The difference has a nonzero block between the opposite midpoint half-lines, so the position projection fails the equality criterion. This proves strict improvement at every fixed finite $\lambda>0$.
+
+For the actual qubit pair the first-order Bloch difference is $2a\epsilon$ along $X$, and the changes of both Bloch norms are $O(\epsilon^2)$. The fidelity identity gives $F(t_\epsilon,r_\epsilon)^2=1-a^2\epsilon^2+o(\epsilon^2)$. Multiplicativity gives the bound $\tfrac12\sqrt{1-e^{-a\lambda}}$ in the finite window and the zero limit at $\lambda=0$. At $\lambda=\infty$ the Bernoulli midpoint test has diverging standardized mean gap, so its error tends to zero by Chebyshev's inequality.
+
+## 53. Common reverse deficiency of the same physical pair
+
+**Theorem 53.1 (Exact finite-window common reverse deficiency).** For the physical pair of Theorem 52.1 observed through its original retained partial trace on each copy, let $E_N$ be the infimum over one common reverse CPTP channel of the maximum of its two per-hypothesis reconstruction errors in half trace distance. For $N\Delta_\epsilon\to\lambda\in(0,\infty)$, $E_N\to\mathcal A(\lambda)$. This equals the limiting collective Helstrom advantage and is half the limiting joint half trace distance. For observation of the environment alone, the reverse deficiency is exactly half the joint half trace distance at each $N$.
+
+Proof. The retained laws are diagonal with probabilities tending to $(p,1-p)$. Their one-copy difference in either coordinate has absolute value $p\epsilon^2+O(\epsilon^4)$ by the actual return calculation, so their squared fidelity is $1-O(\epsilon^4)$. The retained product half trace distance $D_{\rm ret}$ is $O(\sqrt N\epsilon^2)=o(1)$. Write $D_{\rm joint}$ for the product half trace distance of the actual joint pair. The triangle inequality through the two outputs of any common reverse channel and trace contraction give the lower bound
+$$
+\frac{D_{\rm joint}-D_{\rm ret}}{2}\ \le\ E_N\ \le\ \frac{D_{\rm joint}}2 .
+$$
+The upper bound uses constant preparation of the midpoint of the two joint product states. Apply Theorem 52.1 to the joint distance. Both environment marginals are exactly $I/2$ by the opposite-pair embedding, so with that observation the same two bounds coincide at each $N$.
+
+## Sources and scope for §§51–53
+
+Section 51 follows *petz-likelihood-to-grounded-path-heat-proof.txt*, SHA-256 `0a7264ad54e076d431ec5a82344266f6e9c55583ee1856ce7992799e1b4861a4`. The physical likelihood, quadrature, entropy and spectral heat estimates are from §§42, 45 and 47. The main repository's `JacobiEndpointResolvent.firstColumn_eq`, `EndpointMomentTruncation.first_omitted_moment` and `UnequalMassPortHeatResistance.physicalHeatWith` supply the related endpoint Green function, omitted moment and physical mass normalization.
+
+Sections 52–53 follow *petz-sharp-pair-collective-helstrom-proof.txt*, SHA-256 `45c3845365fd712090decc79477d57ef6bf814e9de3f86893a86d5e7c932d663`. They use the binary attaining family cited in §44, the opposite-pair construction of §50, and the actual partial-trace formula represented by `BKMFlagRefinementPetz.partialTracePetz_joint` in the main repository. The same oscillator decision argument was used for a recovered flag experiment in the parent volume's §16. That volume's §28 gives an exact reverse deficiency for a different source/return family with a pure-pair limit. Here the displacement and deficiency come from the same faithful sharp source and its actual return. [Parent §16](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#16-local-helstrom-risks-for-ordinary-petz-flag-pooling) · [Parent §28](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#28-exact-collective-reverse-deficiency-for-a-two-flag-ordinary-petz-experiment) · [Guţă–Kahn, *Local asymptotic normality for qubit states*, arXiv:quant-ph/0512075v3](https://arxiv.org/html/quant-ph/0512075v3#S7.SS3)
+
+Independent sshx review `petz-sharp-pair-transfers-01a1da1d-20261130`, attempt 1, approved both mathematical transfers and checked the exact rational fixture and Guţă–Kahn normalization. Its result has SHA-256 `ea67784e76e87b8373a6e6b73ae43da45f88db4931fe32020336c9be87375ae2`. These proofs enter the Theory ledger as outstanding for formal coverage. The novelty comparison is relative to the reviewed workspace results.
+
+## 追加锚（本行以下为增补区）

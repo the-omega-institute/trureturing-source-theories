@@ -1,0 +1,23 @@
+**Theorem 51.1 (Physical heat and DC alias across a grounded cut).** The laws $\mu,\nu$ give the endpoint responses of grounded thermal paths on vertices $0,\ldots,r$ and $0,\ldots,r-1$ respectively. Let $T$ be the Jacobi matrix of $L$ in its Krylov basis at $v$, with adjacent entries $-a_i<0$, and let $T_r$ be its leading $r\times r$ submatrix. Set $z=T^{-1}e_0$ and $w=z/z_0$. The full path has capacities $w_i^2$, conductances $c_i=a_iw_iw_{i+1}$ and ground $g=1/z_0$ at vertex $0$. The short path keeps the common capacities, edges and port ground, and replaces the cut edge by ground $c_{r-1}$ at vertex $r-1$.
+
+A unit heat-current impulse at vertex $0$ gives actual temperature readouts $Z_\mu(t)$ and $Z_\nu(t)$ there, with $Z$ as in §47. Their derivatives at zero agree through order $2r-1$, and the full temperature is strictly larger at each $t>0$. The first Taylor coefficient of the gap is $A/(2r)!$ at degree $2r$, with $A=\prod_{i=0}^{r-1}a_i^2$. The Laplace transfer gap at parameter $\beta\ge0$ is
+$$
+\mathcal R_{\rm full}(\beta)-\mathcal R_{\rm short}(\beta)
+=\frac{\int p_r(x)^2(\beta+x)^{-1}\,\mu(dx)}{p_r(-\beta)^2}>0,
+\qquad p_r(x)=\det(xI-T_r).
+$$
+Its integral in $\beta$ is exactly $J$. The DC compliances for unit steady current are
+$$
+\mathcal R_{\rm full}(0)=\frac1g,\qquad
+\mathcal R_{\rm short}(0)=
+\left[g+\left(\sum_{i=0}^{r-1}c_i^{-1}\right)^{-1}\right]^{-1}.
+$$
+
+Proof. Positive weight at the $r+1$ distinct likelihood nodes makes $v,Lv,\ldots,L^rv$ independent by polynomial interpolation. The orthonormal polynomial basis with alternating signs starts at $v$ and represents $L$ by $T$. Multiplication by $x$ raises degree by one, which gives tridiagonality and nonzero adjacent entries. The first $r$ basis vectors span $S$. Both $T$ and $T_r$ are positive definite, and their spectral laws at $e_0$ are $\mu$ and $\nu$.
+
+For $\gamma>\|T\|$, the matrix $B=\gamma I-T$ is entrywise nonnegative with spectral radius below $\gamma$. The length-$i$ walk from $0$ to $i$ contributes a positive entry to $B^ie_0$, so the inverse series $z=\sum_{k\ge0}B^ke_0/\gamma^{k+1}$ gives $z_i>0$ at every vertex. With $W_0=\operatorname{diag}(w)$, the capacity matrix is $M_0=W_0^2$ and the physical stiffness is $K_0=W_0TW_0$. The off-diagonal entries are $-c_i$ and the row sums are $K_0\mathbf1=g e_0$. Restricting $M_0$ and taking the leading block of $K_0$ adds $c_{r-1}$ to the last retained row sum. This realizes the stated ground at the cut with the reservoir held at zero temperature.
+
+For physical temperatures $y$ and input current $u$, the heat law is $M_0\dot y+K_0y=e_0u$. The unit impulse gives $y(0^+)=M_0^{-1}e_0$ from rest. The change of variables $M_0^{1/2}y$, together with $w_0=1$, gives the measured temperature $e_0^{\mathsf T}y(t)=e_0^{\mathsf T}e^{-tT}e_0$. The same argument gives $e_0^{\mathsf T}e^{-tT_r}e_0$ after the cut. Hence their Laplace transfers are the endpoint resolvents in Theorem 47.1. The numerator integrand is nonnegative and its integral is strictly positive since $p_r$ has degree $r$ and $\mu$ has $r+1$ atoms. The log-resolvent identity of §47 gives the exact integral $J$. At DC the full path can carry current out only through $g$. The short path has a parallel branch through the retained edges and the cut ground, with total series resistance $\sum_i c_i^{-1}$.
+
+The heat comparison and logarithmic bounds of Theorem 47.1 now apply to the physical readouts. In the shifted matrix exponential series $e^{-\gamma t}\sum_{k\ge0}t^kB^k/k!$, the endpoint difference counts walks that visit vertex $r$, with nonnegative weights. The first such walk goes straight out and back in $2r$ steps and has weight $\prod_i a_i^2$. In the narrowing family this weight is $(\alpha_\epsilon\epsilon)^{2r}$ times the fixed positive squared bond product for $H$.
+

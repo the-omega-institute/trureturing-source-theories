@@ -1,0 +1,4 @@
+## 51. Grounded thermal paths for the physical likelihood
+
+Use the actual experiment of Theorem 45.2. Its coordinate measurement on the rank-$r$ support $S$ gives $P_i=|v_i|^2$ and $Q_i=P_i/[\alpha_\epsilon(1+\epsilon h_i)]$. Thus $L=\operatorname{diag}(P_i/Q_i)=\alpha_\epsilon(I+\epsilon H)$, and the channel adjoint compresses $L$ to $S$. Let $\mu,\nu$ be the full and compressed likelihood laws at the source vector as in Theorem 47.1. The term $J=\int\log x\,(\nu-\mu)(dx)$ is the Jensen defect in the actual ordinary Petz entropy budget of §42.
+

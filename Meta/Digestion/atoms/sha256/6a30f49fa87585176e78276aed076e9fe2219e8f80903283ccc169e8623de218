@@ -1,0 +1,8 @@
+**Theorem 53.1 (Exact finite-window common reverse deficiency).** For the physical pair of Theorem 52.1 observed through its original retained partial trace on each copy, let $E_N$ be the infimum over one common reverse CPTP channel of the maximum of its two per-hypothesis reconstruction errors in half trace distance. For $N\Delta_\epsilon\to\lambda\in(0,\infty)$, $E_N\to\mathcal A(\lambda)$. This equals the limiting collective Helstrom advantage and is half the limiting joint half trace distance. For observation of the environment alone, the reverse deficiency is exactly half the joint half trace distance at each $N$.
+
+Proof. The retained laws are diagonal with probabilities tending to $(p,1-p)$. Their one-copy difference in either coordinate has absolute value $p\epsilon^2+O(\epsilon^4)$ by the actual return calculation, so their squared fidelity is $1-O(\epsilon^4)$. The retained product half trace distance $D_{\rm ret}$ is $O(\sqrt N\epsilon^2)=o(1)$. Write $D_{\rm joint}$ for the product half trace distance of the actual joint pair. The triangle inequality through the two outputs of any common reverse channel and trace contraction give the lower bound
+$$
+\frac{D_{\rm joint}-D_{\rm ret}}{2}\ \le\ E_N\ \le\ \frac{D_{\rm joint}}2 .
+$$
+The upper bound uses constant preparation of the midpoint of the two joint product states. Apply Theorem 52.1 to the joint distance. Both environment marginals are exactly $I/2$ by the opposite-pair embedding, so with that observation the same two bounds coincide at each $N$.
+

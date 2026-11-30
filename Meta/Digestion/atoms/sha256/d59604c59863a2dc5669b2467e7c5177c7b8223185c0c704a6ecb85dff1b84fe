@@ -1,0 +1,4 @@
+## 52. Collective Helstrom limit for the sharp source and its ordinary return
+
+Fix an interior maximizer $p$ of §48 and set $b=2p-1$ and $a=p+1/c(p)=L_\star/4$. Use the sharp faithful binary witness cited in §44, with the opposite-pair embedding of §50. In reference-dominant coordinate order the source qubit $t_\epsilon$ has diagonal $(1-p,p)$ and real off-diagonal $-\epsilon/c(p)$. The reference $\sigma_\epsilon$ has eigenvalues $1-\epsilon^4,\epsilon^4$ with dominant unit vector $(\cos\vartheta,\sin\vartheta)$, $\sin\vartheta=\epsilon^3$. For $U|i,f\rangle=|i,i\oplus f\rangle$, take the physical source $\tau_\epsilon=U(t_\epsilon\otimes I/2)U^\dagger$ and reference $U(\sigma_\epsilon\otimes I/2)U^\dagger$. Let $\Delta_\epsilon$ be their relative-entropy loss under $\operatorname{Tr}_E$, and $R_\epsilon$ the actual ordinary Petz return of $\operatorname{Tr}_E\tau_\epsilon$ for this reference and channel.
+
