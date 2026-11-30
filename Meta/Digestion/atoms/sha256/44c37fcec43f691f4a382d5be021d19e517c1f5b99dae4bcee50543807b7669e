@@ -1,0 +1,39 @@
+**Theorem 36.2 (Explicit Gibbs bounds at a block-diagonal reference).** For any faithful $\eta$, let $\eta_0=\exp(\operatorname{diag}\log\eta)/\operatorname{Tr}\exp(\operatorname{diag}\log\eta)$ in the retained basis, and put $h_0=|(\log\eta)_{01}|$. Then
+
+$$
+\log Z_B(\eta,t)\le \tfrac12(\mathcal B|t|+h_0)^2-D(\eta_0\|\eta),
+\qquad
+\mathcal B=
+\begin{cases}
+\sqrt7/2,& W\text{ retained-odd},\\
+23/16,& W\text{ arbitrary}.
+\end{cases}
+$$
+
+In particular, faithful diagonal auxiliaries are admissible at every diagonal scale and give coefficients $7/8$ and $529/512$ of $t^2$, respectively. The same diagonal bounds hold for singular diagonal auxiliaries by regularization. For faithful $\eta$ with $h_0\le(\sqrt3-\mathcal B)|t|$, the bound is at most $3t^2/2$, strictly below at nonzero $t$ including the outer edge. For any fixed $0\le\kappa<\sqrt3-\mathcal B$, $h_0\le\kappa |t|$ gives quadratic slack at least $[3-(\mathcal B+\kappa)^2]t^2/2$.
+
+**Proof.** For an odd test, the retained sign $\operatorname{diag}(1,-1)\otimes I_E$ preserves $S$ and $B$, and conjugates $K_B$ to its negative. Its $B$-weighted spectral variable $X$ is symmetric, supported in $[-2,2]$, and has $\mathbb E X^{2m}\le V4^{m-1}$ for $V=7/4$ and $m\ge1$. With $a_m=m!4^{m-1}/(2m)!$, $a_1=1/2$ and $a_{m+1}/a_m=2/(2m+1)\le2/3\le V/2$. The even series therefore gives $\mathbb E e^{tX}\le e^{Vt^2/2}$. Golden–Thompson on $S$ bounds $Z_B(P,t)$ by this spectral moment.
+
+For arbitrary $W$ use the following scalar estimate also used below. For centered $X\in[-2,2]$ with $\mathbb E X^2\le V$, $0<V\le4$, Taylor expansion of $e^{tx}$ at $a=-V/2$ for $t\ge0$ has remainder divided by $(x-a)^2$ equal to $t^2\int_0^1(1-y)e^{t(a+y(x-a))}\,dy$. It increases in $x$. Replacing $x$ by $2$ in that coefficient gives a quadratic majorant whose expected value increases with the second moment. It agrees at $a,2$ with the centered two-point law of variance $V$, with mass $V/(4+V)$ at $2$. Thus for either sign of $t$,
+
+$$
+\log\mathbb E e^{tX}\le
+\log\frac{V e^{2|t|}+4 e^{-V|t|/2}}{4+V}
+\le \tfrac12(1+V/4)^2t^2 .
+$$
+
+The last step integrates the tilted variance twice from zero. Every law on an interval has variance at most the squared half-width by measuring squared distance to its midpoint, and tilting preserves the interval. For $X$ the $B$-weighted spectral variable of $K_B$, Golden–Thompson with $V=7/4$ gives the matched bound with $\mathcal B=23/16$.
+
+For diagonal faithful $\eta_0$ use $B_0=\operatorname{diag}((\eta_0)_{00}\alpha,(\eta_0)_{11}\beta)$. It has support $S$ and $\log B+T^*(\log\eta_0-\log P)=\log B_0$ there. For a retained input $N$, the ambient $(i,j)$ return block under either reference is $N_{ij}\sqrt{\alpha_i}\sqrt{\alpha_j}$, where $\alpha_0=\alpha$ and $\alpha_1=\beta$. Cancellation of the retained weights works on both conditional supports, including the off-diagonal blocks, so $R_{B_0}=R_B$ and the score is the same. Apply the matched bounds at $B_0$.
+
+For general faithful $\eta$, $G=\log\eta-\log\eta_0$ is a scalar plus the off-diagonal part of $\log\eta$. The lift $T^*G$ has half oscillation at most $h_0$ and mean $-D(\eta_0\|\eta)$ at $B_0$. More generally, at a reference $J$ a lift with mean $m$ and half oscillation at most $h$ satisfies $F(uT^*G)\le um+u^2h^2/2$ for $F(C)=\log\operatorname{Tr}_S e^{\log J+C}$ by the same tilted-variance bound and Golden–Thompson. Convexity of $F$ gives, when $F(tK_J)\le\mathcal B^2t^2/2$,
+
+$$
+F(tK_J+T^*G)\le m+\frac{\mathcal B^2t^2}{2\lambda}+\frac{h^2}{2(1-\lambda)}
+\qquad(0<\lambda<1).
+$$
+
+Allocate the weights in proportion to $\mathcal B|t|,h$, with zero lengths by limits. This gives the displayed bound with $J=B_0$. The same allocation at $J=B$ with $G=\log\eta-\log P$ gives the alternative radius $\operatorname{halfOsc}(\log\eta-\log P)$ and entropy offset $-D(P\|\eta)$. On the stated outer edge with nonzero $t$, $h_0>0$ implies $D(\eta_0\|\eta)>0$.
+
+For a pure auxiliary define $Z$ by replacing $\eta$ by $(1-\epsilon)\eta+\epsilon I_2/2$ and taking $\epsilon\downarrow0$. The resulting trace exponential compresses the finite generator $\log J-T^*\log P+tK_J$ to $S\cap(\operatorname{ran}\eta\otimes E)$, and the trace is zero if the intersection is zero. In the Gibbs variational principle the divergent negative eigenvalue penalizes the expectation of $T^*(I-\eta)$. Compactness forces maximizing density limits with finite objective onto its kernel, the stated intersection. Testing densities there gives the reverse bound on the limit. If the intersection is zero, the penalty has strictly positive minimum on unit vectors in $S$, so the partition tends to zero. For diagonal $\eta$ the uniform matched bound passes to this limit.
+

@@ -1,0 +1,50 @@
+**Theorem 36.1 (Sharp residual variance for arbitrary conditional matrices).** For $J=B$, write the zero extension of $W$ in retained blocks $[D_0,U;U^*,D_1]$. Set $\zeta=\operatorname{Tr}(\sqrt\alpha U\sqrt\beta)$, $z=|\zeta|$, $d_0=\operatorname{Tr}\alpha D_0$, $d_1=\operatorname{Tr}\beta D_1$, $s=\sqrt{q/p}$ and $\delta=2\sqrt{pq}$. Then $z\in[0,1]$ and
+
+$$
+\operatorname{Var}_B(K_B)\le F_P(z)-p d_0^2-q d_1^2,\qquad
+F_P(z)=
+\begin{cases}
+1+2z+(1-4\delta)z^2,&0\le z\le s,\\
+1+(2-4q)z+z^2-4pz^3,&s\le z\le1.
+\end{cases}
+$$
+
+This holds for arbitrary, possibly noncommuting and singular, $\alpha,\beta$. Over finite environments and conditional pairs at fixed $P,z$, the supremum is $F_P(z)$ even for faithful references and retained-odd unitary tests. The fixed-$P$ supremum is $\max_{0\le z\le1}F_P(z)$. Over faithful $P$ the uniform supremum is $7/4$.
+
+**Proof.** The upper off-diagonal block of $\sqrt B\,\iota W\iota^*\sqrt B$ is $\sqrt{pq}\sqrt\alpha U\sqrt\beta$. The inverse retained factors cancel $\sqrt{pq}$, so $b_B$ has upper entry $\zeta$ and diagonal entries $d_0,d_1$. Schatten Hölder gives $z\le1$. The zero-extended contraction satisfies $U=\Pi_\alpha U\Pi_\beta$, where $\Pi_\alpha,\Pi_\beta$ are the conditional supports. For $L=\iota W\iota^*-b_B\otimes I_E$ we have
+
+$$
+\iota^* L^2\iota-K_B^2=\iota^*L(I-\Pi)L\iota\ge0.
+$$
+
+In the ambient expansion let $c=\operatorname{Tr}((p\alpha+q\beta)U)$. The trace of the square of the lifted $b_B$ against $B$ is $pd_0^2+qd_1^2+z^2$. The real mixed trace is $pd_0^2+qd_1^2+\operatorname{Re}(\bar\zeta c)$. Since the trace of the squared test is at most one, compression bounds the variance by $1-pd_0^2-qd_1^2+z^2-2\operatorname{Re}(\bar\zeta c)$.
+
+Rotate $U,\zeta,c$ by a common phase to make $\zeta=z$. The bound is phase invariant. Write $a=\sqrt\alpha$, $b=\sqrt\beta$, $M=(I_E+U)/2$, $D=(I_E+\operatorname{Re}U)/2$, where $\operatorname{Re}X=(X+X^*)/2$. For any complex contraction $U$, expansion gives
+
+$$
+\begin{aligned}
+M^*aM-\operatorname{Re}(aU)&=(I_E-M)^*a(I_E-M)\ge0,\\
+D-MM^*&=(I_E-UU^*)/4\ge0,\qquad
+D-M^*M=(I_E-U^*U)/4\ge0,\qquad 0\le D\le I_E.
+\end{aligned}
+$$
+
+Trace against $b\ge0$, then apply Hilbert–Schmidt Cauchy–Schwarz to the cyclic product $\operatorname{Tr}[(aM)(bM^*)]$. This yields
+
+$$
+z=\operatorname{Tr}b\operatorname{Re}(aU)\le \operatorname{Tr}bM^*aM
+\le\|aM\|_2\|bM^*\|_2\le\sqrt{uv},
+\quad u=\operatorname{Tr}\alpha D,\quad v=\operatorname{Tr}\beta D .
+$$
+
+Here $u,v\in[0,1]$ and $\operatorname{Re}c=2(pu+qv)-1$. The minimum of $pu+qv$ subject to $uv\ge z^2$ is $\delta z$ for $z\le s$, reached at $(u,v)=(sz,z/s)$, and $q+pz^2$ for $z\ge s$, reached at $(z^2,1)$. For $z>0$, minimize $pz^2/v+qv$ on $[z^2,1]$, whose unconstrained minimizer is $z/s$. At $z=0$ the minimum is zero. The minima agree at $s$. Substituting into $1+2z+z^2-4z(pu+qv)$ gives the envelope. Both minima are at least $z^2$, since $\delta=2ps\ge s$ and $q+pz^2=z^2+q(1-z^2)$. The resulting cubic equals $7/4-(z-1/2)^2(4z+3)$.
+
+For sharpness, at target overlap $x\in[0,1]$ use the minimizing pair $(u_x,v_x)$ and the three joint flag columns
+
+$$
+(pu_x,qv_x),\quad(p(1-u_x),0),\quad(0,q(1-v_x)),
+\qquad U=\operatorname{diag}(1,-1,-1).
+$$
+
+Replace each column $c_i$ by $(1-\epsilon)c_i+\epsilon(p,q)/3$. This preserves $P$, produces a faithful reference for $0<\epsilon<1$, and gives $W^2=I$. The signed recovered entry $g_\epsilon(x)$ is the signed sum of the geometric means of the three columns divided by $\sqrt{pq}$. It is jointly continuous in $(\epsilon,x)$, with $g_0(x)=x$, so the convergence is uniform at fixed $P$. At any interior target $z$, continuity therefore yields $x_\epsilon\to z$ with $g_\epsilon(x_\epsilon)=z$. The positive flag mass tends to the minimum at $z$. For the mixed conditionals the variance is $1+2z+z^2-4z(pu+qv)$, where $pu+qv$ is the positive flag mass. At $z=0$ two equal columns with opposite signs give variance one. At $z=1$ a single positive column gives zero. For $q<1/5$, $F_P(1/2)=7/4-3q/2$. Take the faithful flag approximation at each $q>0$ before letting $q\downarrow0$.
+
