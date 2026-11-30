@@ -35,7 +35,7 @@ $$
 \le\sqrt{1-\max(0,\gamma)^{2N}}.
 $$
 
-**Proof.** The two changes of label force both partial traces of $H$ to vanish. Thus $\sigma$ has marginals $Q,\kappa$ and trace one, and $\sigma\ge(1-\eta)\Sigma>0$. Put $A=\sqrt{\Sigma}$, $B=\sqrt{\sigma}$ and $K=(Q^{-1/2}PQ^{-1/2})\otimes I_E$. In the environment basis the map has Kraus operators $L_e=B(Q^{-1/2}\otimes|e\rangle)$, with $`\sum_e L_e^*L_e=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I_R`$. The formula gives $\mathcal R_\sigma(Q)=\sigma$, $\rho_P=BKB$, and $AKA=\tau$.
+**Proof.** The two changes of label force both partial traces of $H$ to vanish. Thus $\sigma$ has marginals $Q,\kappa$ and trace one, and $\sigma\ge(1-\eta)\Sigma>0$. Put $A=\sqrt{\Sigma}$, $B=\sqrt{\sigma}$ and $K=(Q^{-1/2}PQ^{-1/2})\otimes I_E$. In the environment basis the map has Kraus operators $L_e=B(Q^{-1/2}\otimes|e\rangle)$, with $\sum_e L_e^{\ast}L_e=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I_R$. The formula gives $\mathcal R_\sigma(Q)=\sigma$, $\rho_P=BKB$, and $AKA=\tau$.
 
 Write the positive roots and the reference in retained block order as
 
@@ -46,7 +46,7 @@ A=\operatorname{diag}(A_0,A_1),\qquad
 B=\begin{pmatrix}B_0&S\\ S^*&B_1\end{pmatrix}.
 $$
 
-Here $A_i=\sqrt{Q_i}\otimes\sqrt{\kappa}$, and the square of the relative perturbation has diagonal blocks $`VV^*`$ and $`V^*V`$, so $\|V\|_{\mathrm{op}}=\eta$. Put $c=\sqrt{1-\eta^2}$ and $\delta=1-c$. The block matrix with diagonal blocks $\eta^2 I_0,I_1$ and off-diagonal blocks $`V,V^*`$ is positive by its Schur complement $`\eta^2 I_0-VV^*\ge0`$. Here $I_i$ acts on $R_i\otimes E$. Congruence by $A$ gives $\sigma\ge c^2\operatorname{diag}(A_0^2,0)$. Square-root monotonicity and compression give $B_0\ge cA_0$. Exchanging the blocks gives $B_1\ge cA_1$. From $B^2=\sigma$,
+Here $A_i=\sqrt{Q_i}\otimes\sqrt{\kappa}$, and the square of the relative perturbation has diagonal blocks $VV^{\ast}$ and $V^{\ast}V$, so $\|V\|_{\mathrm{op}}=\eta$. Put $c=\sqrt{1-\eta^2}$ and $\delta=1-c$. The block matrix with diagonal blocks $\eta^2 I_0,I_1$ and off-diagonal blocks $V,V^{\ast}$ is positive by its Schur complement $\eta^2 I_0-VV^{\ast}\ge0$. Here $I_i$ acts on $R_i\otimes E$. Congruence by $A$ gives $\sigma\ge c^2\operatorname{diag}(A_0^2,0)$. Square-root monotonicity and compression give $B_0\ge cA_0$. Exchanging the blocks gives $B_1\ge cA_1$. From $B^2=\sigma$,
 
 $$
 B_0^2+SS^*=A_0^2,\qquad B_1^2+S^*S=A_1^2.
@@ -85,7 +85,7 @@ $$
 X=G_0^{1/2}HG_0^{1/2},\qquad U=G_0^{1/2}HG_0,\qquad Z=(I-X^2)^{-1}.
 $$
 
-The operator $G_0^{1/2}\Sigma^{1/2}$ is a contraction and $\|X\|_{\mathrm{op}}\le\eta$. The factorization of $G_1$ and $(I+X)^{-1}=Z-XZ$ give $C=C_{\mathrm{even}}+C_{\mathrm{odd}}$ with $`C_{\mathrm{even}}=U^*ZU`$ and $`C_{\mathrm{odd}}=-U^*XZU`$. Since $X$ commutes with $Z$, congruence gives $-\eta C_{\mathrm{even}}\le C_{\mathrm{odd}}\le\eta C_{\mathrm{even}}$. The even term preserves each retained block, and the odd term exchanges them. In the product basis using a common eigenbasis of $P_{ii}$ and $Q_i$ in each block, the within-block compressions of $\tau$ are diagonal. Thus $\operatorname{Tr}(\tau C_{\mathrm{even}})=\sum_v\tau_{vv} C_{vv}$. Tracing the order comparison against positive $\tau$ and integrating gives
+The operator $G_0^{1/2}\Sigma^{1/2}$ is a contraction and $\|X\|_{\mathrm{op}}\le\eta$. The factorization of $G_1$ and $(I+X)^{-1}=Z-XZ$ give $C=C_{\mathrm{even}}+C_{\mathrm{odd}}$ with $C_{\mathrm{even}}=U^{\ast}ZU$ and $C_{\mathrm{odd}}=-U^{\ast}XZU$. Since $X$ commutes with $Z$, congruence gives $-\eta C_{\mathrm{even}}\le C_{\mathrm{odd}}\le\eta C_{\mathrm{even}}$. The even term preserves each retained block, and the odd term exchanges them. In the product basis using a common eigenbasis of $P_{ii}$ and $Q_i$ in each block, the within-block compressions of $\tau$ are diagonal. Thus $\operatorname{Tr}(\tau C_{\mathrm{even}})=\sum_v\tau_{vv} C_{vv}$. Tracing the order comparison against positive $\tau$ and integrating gives
 
 $$
 \Delta\ge(1-\eta)\Delta_{\mathrm{diag}},\qquad
@@ -108,7 +108,7 @@ h\le \frac{1+\eta}{1-\eta}\Delta,\qquad
 h\le2(1+\eta)\left(1-\exp\!\left(-\frac{\Delta}{2(1-\eta)}\right)\right).
 $$
 
-Let $M_0=A\sqrt K$ and $M_1=B\sqrt K$. Their reduced states $`M_jM_j^*`$ are $\tau,\rho_P$ and have unit trace. Therefore $\|M_1-M_0\|_2^2=h$, and the Gram difference factors as $`(M_1-M_0)M_1^*+M_0(M_1-M_0)^*`$. Schatten Hölder gives $\|\rho_P-\tau\|_1\le2\sqrt h$. This proves the linear bound, exact recovery at zero loss, and the cutoff since $4(1+\eta)/(1-\eta)\le6$ for $\eta\le1/5$.
+Let $M_0=A\sqrt K$ and $M_1=B\sqrt K$. Their reduced states $M_jM_j^{\ast}$ are $\tau,\rho_P$ and have unit trace. Therefore $\|M_1-M_0\|_2^2=h$, and the Gram difference factors as $(M_1-M_0)M_1^{\ast}+M_0(M_1-M_0)^{\ast}$. Schatten Hölder gives $\|\rho_P-\tau\|_1\le2\sqrt h$. This proves the linear bound, exact recovery at zero loss, and the cutoff since $4(1+\eta)/(1-\eta)\le6$ for $\eta\le1/5$.
 
 The row-first vectorizations of $M_0,M_1$ are unit purifications with real overlap $1-h/2\ge\gamma$. The modulus of the overlap bounds root fidelity from below by Uhlmann's theorem, giving the stated nonlinear bound. The formula for the Petz map factors on tensor powers after grouping the retained and environment factors. Thus the map sends $P^{\otimes N}$ to $\rho_P^{\otimes N}$ and $Q^{\otimes N}$ to $\sigma^{\otimes N}$. The tensor purifications have overlap of modulus at least $\max(0,\gamma)^N$. The half trace distance of two unit pure states is the square root of one minus the squared overlap, and partial trace contracts it. This proves the $N$-copy inequality. The amplitude argument uses positive square roots of $K$ and covers singular $P$.
 
