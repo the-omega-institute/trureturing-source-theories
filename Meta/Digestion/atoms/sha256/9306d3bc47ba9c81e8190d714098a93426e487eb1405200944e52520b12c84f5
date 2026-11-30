@@ -1,0 +1,8 @@
+## Sources and scope for §60
+
+The independent Codex CLI audit `petz-complementary-entropy-sld-risk-01a1da1d-20261130`, attempt 1, approved *petz-complementary-entropy-sld-risk-proof.txt*, SHA-256 `4358498409833992b8e7c0defeb8e3033674329d6bd5bc0cec95124f1b853f3f`. It also supplied the integral secant argument and the spectral-measurement proof of the correction sign. The decision step uses the Bayesian squared-error estimator of Personick. The metric coefficients belong to the BKM and quantum Fisher metric framework. The targeted predecessor search located these ingredients and the unquantified bound in §59. Bibliographic priority remains open. [Personick](https://doi.org/10.1109/TIT.1971.1054643) · [Lesniewski–Ruskai](https://arxiv.org/abs/math-ph/9808016) · [Petz–Sudár](https://arxiv.org/abs/quant-ph/0102132)
+
+Independent audit `petz-complementary-qubit-obstruction-01a1da1d-20261130`, attempt 1, approved *petz-complementary-entropy-noncommuting-qubit-obstruction.txt*, SHA-256 `ac7f6b5e715e6d559b777bfb917068fcfd8ac817940004d16c9c8937af09bd42`. The Gibbs representation and prescribed-loss construction use *petz-complementary-entropy-output-gibbs-correction.txt*, SHA-256 `92a59b0a603ea990d1461db4e94239756e82b1da5046f92f57717ff1a5f22709`.
+
+The qubit obstruction concerns the auxiliary complementary remainder. The score of the true ordinary return stays below the strict-excess regime throughout the dephasing family and along the small-$q$ tail of the fixed-loss extension. The unrestricted coefficients $C(2)$ and $C(3)$ and strict-excess environment compression remain open.
+

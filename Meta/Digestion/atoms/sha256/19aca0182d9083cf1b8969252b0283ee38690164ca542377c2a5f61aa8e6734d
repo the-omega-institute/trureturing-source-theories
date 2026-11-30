@@ -1,0 +1,12 @@
+**Corollary 60.5 (Obstruction at prescribed positive loss).** For every $\Delta_0>0$, the obstruction in Theorem 60.4 occurs with ordinary entropy loss identically $\Delta_0$, faithful inputs and qubit outputs of retained reference rank two. Along this family the actual squared trace-norm return score divided by $\Delta_0$ tends to $(1-e^{-2\Delta_0})/\Delta_0<2$.
+
+**Proof.** For sufficiently small $q$, the loss $\Delta_q$ of the dephasing family is less than $\Delta_0$. Tensor the input with a classical qubit and use the product channel $\Phi\otimes\operatorname{Tr}$. On the ancillary input take source $\tau_0=I/2$ and reference $\sigma_0(q)=\operatorname{diag}(z_q,1-z_q)$ with
+
+$$
+z_q=\frac{1+\sqrt{1-\exp[-2(\Delta_0-\Delta_q)]}}2.
+$$
+
+Both are faithful and $D(\tau_0\Vert\sigma_0(q))=-\tfrac12\log[4z_q(1-z_q)]=\Delta_0-\Delta_q$. By additivity the full ordinary loss is $\Delta_0$. The retained output states are $P,Q$ from Theorem 60.4. The adjoint likelihood becomes $M\otimes I$, and $\chi$ becomes $\chi\otimes\tau_0$. Hence $h$, $m$ and $\delta$ retain their original values. The preparations are $A_i\otimes\tau_0$. Every POVM on them has the same outcome law as a POVM on $A_i$ obtained by conjugating the effects by $I\otimes\sqrt{\tau_0}$ and tracing out the ancilla. Conversely, a POVM on $A_i$ extends by the ancillary identity. The risk and thus $E$ are unchanged by Theorem 60.1.
+
+The ordinary return is $R_q\otimes\sigma_0(q)$ by the reference-anchored Petz formula. Both $\tau_q$ and $R_q$ converge to $|0\rangle\langle0|$. The limiting trace norm is therefore $\|\tau_0-\sigma_0(0)\|_1=\sqrt{1-e^{-2\Delta_0}}$, where $\sigma_0(0)$ denotes the limit of the ancillary references. Squaring and dividing by $\Delta_0$ gives the claimed limit by continuity.
+
