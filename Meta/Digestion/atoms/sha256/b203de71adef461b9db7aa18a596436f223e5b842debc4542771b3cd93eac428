@@ -1,0 +1,18 @@
+**Theorem 34.1 (Physical Born affinity and equality).** Let $s^2+b^2\le1$ and $M=(E_i)_i$ be any finite qubit POVM. Write $E_i=w_i(I+x_iX+y_iY_{\rm P}+z_iZ)$ with $w_i=\operatorname{Tr}(E_i)/2$, setting the coordinates to zero for a zero effect. For the Born laws $p_\pm$, put $B(M)=\sum_i\sqrt{p_+(i)p_-(i)}$ and $r=\sqrt{1-b^2}$. Then $B(M)\ge r$, with equality for the Pauli $Z$ measurement. For $b^2<1$ the quantitative bound is
+
+$$
+B(M)-r\ge\frac{b^2}{4}G(M),\qquad
+G(M)=\sum_i w_i\left[(1-x_i^2-z_i^2)+
+\left(1-\frac{s^2}{r^2}\right)x_i^2\right].
+$$
+
+For $b\ne0$ and $s^2+b^2<1$, equality in $B(M)\ge r$ holds exactly when every nonzero effect is a positive multiple of a $Z$ eigenprojection.
+
+Proof. Positivity gives $x_i^2+y_i^2+z_i^2\le1$ and completeness gives $\sum_i w_i=1$ and $\sum_i w_i x_i=0$. The Born masses are $w_i(1+sx_i\pm bz_i)$, including zeros. Suppress the index and let $A=1+sx$, $H=\sqrt{A^2-b^2z^2}$ and, for $b^2<1$, $L=r+sx/r$. Direct expansion gives
+
+$$
+H^2-L^2=b^2\left[(1-x^2-z^2)+\left(1-\frac{s^2}{r^2}\right)x^2\right]\ge0.
+$$
+
+Hence $H\ge |L|$. Since $H\le A\le2$ and $L\le r+|s|/r\le2$, we have $4(H-L)\ge H^2-L^2$. Sum with weights $w_i$ and use $\sum_i w_i L_i=r$. In the faithful case with $b\ne0$, equality requires $x_i=0$ and $z_i^2=1$ at positive weight. Positivity then gives $y_i=0$. These directions attain equality, including for the two $Z$ projections themselves. At $b^2=1$ the bound follows from nonnegativity and $Z$ gives disjoint laws. At $b=0$ the two laws coincide.
+

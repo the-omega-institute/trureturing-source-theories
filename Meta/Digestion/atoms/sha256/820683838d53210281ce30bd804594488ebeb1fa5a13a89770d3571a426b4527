@@ -1,0 +1,32 @@
+**Theorem 34.3 (Near-optimal local Fisher information forces a smaller affinity deficit).** Fix $0<\theta_0<1$. Take $a\to0$ with $a>0$, $s=1-a^2/2+o(a^2)$ and $b=a\theta_0$. This includes the window of §30 with $s=\sqrt{1-a^2}\,b_{\rm flag}$, $Na^2\to2\lambda$ and $N(1-b_{\rm flag})\to0$. Let $M_a$ be any sequence of finite POVMs, with outcome sets allowed to vary with $a$. Write $I_-(M_a)$ for the Fisher information in the local parameter $\theta$ at $-\theta_0$ in the family $\omega_\theta$, holding the effects fixed when differentiating. If $I_-(M_a)/a^2\to1/(1-\theta_0^2)$, the leading coefficient of the one-sign SLD information from §30, then
+
+$$
+\lim_{a\to0}\frac{1-B(M_a)}{a^2}
+=\frac{\theta_0^2}{1+\theta_0^2+\sqrt{(1-\theta_0^2)(1+3\theta_0^2)}}
+<\frac{\theta_0^2}{2}.
+$$
+
+The coefficient on the right of the strict inequality is attainable by $Z$ and is optimal over all finite POVMs by Theorem 34.1.
+
+Proof. For sufficiently small $a$, the two states are faithful since $1-s^2-b^2=a^2(1-\theta_0^2)+o(a^2)$. The Born derivative is $a w_i z_i$. Put probability weights $\omega_i=w_i(1-x_i)$ on the outcomes, using completeness and centering. For $-1<x<1$ define
+
+$$
+\ell^2=\frac{1-x}{1+x},\quad v=\frac{z}{1+x},\quad
+\delta=1-s,\quad d_a=\frac{1-s^2-b^2}{2\delta},\qquad
+S=\frac{\delta}{2}\left[(v-b/\delta)^2+\ell^2-v^2\right].
+$$
+
+Here $v^2\le\ell^2$, $S\ge0$, and $d_a\to1-\theta_0^2>0$. Completing the square gives $(1+sx-bz)/(1+x)=d_a+S$. Dividing the Born Fisher sum by $a^2$ gives the $\omega$-mean of $f=(v^2/\ell^2)/(d_a+S)$. At $x=\pm1$ set $f=0$ because $z=0$. In particular $x=1$ has zero $\omega$-mass.
+
+The mean of $1/d_a-f$ tends to zero, so the $\omega$-mass at $x=-1$ tends to zero. On $-1<x<1$ the deficit is at least $(1-v^2/\ell^2)/d_a$, and on $S\ge\varepsilon>0$ it is at least $1/d_a-1/(d_a+\varepsilon)$. Thus $v^2/\ell^2\to1$ and $S\to0$ in $\omega$-probability on these outcomes. Since $\delta/a^2\to1/2$, the first square in $S$ yields $av\to2\theta_0$. Taking $\ell>0$ gives $a\ell\to2\theta_0$. The definitions now give $(1+x)/a^2\to1/(2\theta_0^2)$ and $z/a\to1/\theta_0$ in $\omega$-probability.
+
+With $A$ and $H$ from Theorem 34.1, the identity $\sum_iw_i A_i=1$ and $A-H=b^2z^2/(A+H)$ express $(1-B(M_a))/a^2$ as the $\omega$-mean of
+
+$$
+g=\frac{\theta_0^2 z^2}{(1-x)(A+H)}.
+$$
+
+Assign $g=0$ at $x=\pm1$, where the original deficit contribution vanishes. Elsewhere $z^2/(1-x)\le1+x$ and $A/(1+x)\ge(1+s)/2$, so $0\le g\le2\theta_0^2/(1+s)$ uniformly over the outcome sets. The forced limits give $A/a^2\to(1+\theta_0^2)/(2\theta_0^2)$ and $H/a^2\to\sqrt{(1-\theta_0^2)(1+3\theta_0^2)}/(2\theta_0^2)$. Hence $g$ converges in $\omega$-probability to the displayed coefficient. Uniform boundedness gives convergence of its mean. The square root in the denominator strictly exceeds $1-\theta_0^2$, proving the strict inequality.
+
+For an explicit attaining sequence fix $t\ge0$ and use the two projective directions $\pm(-\sqrt{1-a^2t^2},0,at)$. The rare outcome has mass $p_\pm=a^2u_\pm+o(a^2)$ with $u_\pm=(1+t^2\pm 2\theta_0t)/4>0$ and derivative $a^2t/2$ in $\theta$. The complementary probabilities and derivatives give $I_\pm/a^2\to t^2/(1+t^2\pm2\theta_0 t)$ and $(1-B)/a^2\to(\sqrt{u_+}-\sqrt{u_-})^2/2$. For $t>0$ the inequality $\sqrt{(1+t^2)^2-4\theta_0^2t^2}>|1-t^2|$ gives $\sqrt{u_+}+\sqrt{u_-}>t$. Since $u_+-u_-=\theta_0t$, the affinity deficit coefficient is strictly less than $\theta_0^2/2$ at finite $t$, also at $t=0$ where it is zero. The difference of the square roots tends to $\theta_0$ as $t\to\infty$. The minus-sign Fisher limit reaches $1/(1-\theta_0^2)$ at $t=1/\theta_0$ alone, as the gap has numerator $(1-\theta_0t)^2$. At this value the affinity coefficient is $2\theta_0^2/(\sqrt{1+3\theta_0^2}+\sqrt{1-\theta_0^2})^2$, equal to the limit above.
+

@@ -1,0 +1,4 @@
+## 34. Affinity and Fisher rigidity for the two affine qubit biases
+
+Use the qubit $\omega_\theta=(I+sX+a\theta Z)/2$ of §30. The recovered blocks of §28 and the flag swap of Theorem 28.4 give the two joint states. The controlled-$X$ conjugation and fair-flag reduction in §30 preserve each Born probability and lift each qubit POVM back to the physical system, also at each feedback history. In this appendix $b$ denotes the signed coefficient in the pair $\omega_\pm=(I+sX\pm bZ)/2$, with $b=a\theta_0$ at the two nominal biases of §30. Write $b_{\rm flag}$ for the attenuation called $b$ in §30. [Physical reduction and lift, §30](https://github.com/the-omega-institute/trureturing-source-theories/blob/d2419d8ca271c4db685d6c00e67cef78561f1173/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#30-predetermined-adaptive-and-collective-fisher-information-for-two-petz-biases)
+

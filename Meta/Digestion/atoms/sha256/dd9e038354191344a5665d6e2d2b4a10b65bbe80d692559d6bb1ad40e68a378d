@@ -1,0 +1,19 @@
+**Theorem 34.2 (Exact prefix recursion and accumulated affinity excess).** On fresh copies of $\omega_\pm$, consider a finite tree of single-copy feedback actions $M_h$, using the same finite POVM at a given history $h$ under either sign. The outcomes are the reported labels of that POVM and may vary with $h$. Let $p_h,q_h$ be the two masses of a history and $B_k=\sum_{|h|=k}\sqrt{p_hq_h}$ with $B_0=1$. For every depth $k$ before the horizon,
+
+$$
+B_{k+1}=\sum_{|h|=k}\sqrt{p_hq_h}\,B(M_h).
+$$
+
+Consequently $B_N\ge r^N$. For $b^2<1$,
+
+$$
+B_N-r^N\ge\frac{b^2}{4}\sum_{k=0}^{N-1}r^{N-1-k}
+\sum_{|h|=k}\sqrt{p_hq_h}\,G(M_h).
+$$
+
+For $b\ne0$ and $s^2+b^2<1$, equality in $B_N\ge r^N$ holds exactly when every action before $N$ at a common positive-mass history refines the $Z$ measurement as in Theorem 34.1.
+
+Proof. Index a child by $(h,i)$ with $i$ in the outcome set of $M_h$. For its two masses use the product formulas $p_{h,i}=p_h p_+(i\mid M_h)$ and $q_{h,i}=q_h p_-(i\mid M_h)$. These formulas use the Born probabilities of the specified action even when a prefix has zero probability under one sign. Taking square roots and summing gives the recursion. Subtract $rB_k$ from both sides and iterate to obtain the exact sum with each $b^2G(M_h)/4$ on the right replaced by $B(M_h)-r$. Each term is nonnegative. In the faithful case $r>0$, so the vanishing terms at common positive-mass histories give the stated equality condition by Theorem 34.1.
+
+For the prefix laws $P_\pm^k$, Cauchy–Schwarz on the product of the difference and the sum of their square roots gives $\operatorname{TV}(P_+^k,P_-^k)\le\sqrt{1-B_k^2}$. Thus their overlap is at least $1-\sqrt{1-B_k^2}\ge1-\sqrt{1-(1-b^2)^k}$. These are the history laws immediately before the next action in the Fisher deficit argument of Theorem 30.2. There $b^2=a^2\theta_0^2$, and the accumulated excess in the theorem quantifies the improvement in the affinity lower bound for the policy's own prefixes.
+

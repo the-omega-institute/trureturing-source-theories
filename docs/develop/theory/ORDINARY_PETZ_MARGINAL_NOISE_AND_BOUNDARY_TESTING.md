@@ -4424,3 +4424,90 @@ These repo-derived ordinary proofs synthesize *petz-symmetry-readout-three-label
 The results concern the stipulated faithful two-flag family and the ordered limits above. Lean coverage of the results in §33 remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Affinity and Fisher rigidity for the two affine qubit biases
+
+Use the qubit $\omega_\theta=(I+sX+a\theta Z)/2$ of §30. The recovered blocks of §28 and the flag swap of Theorem 28.4 give the two joint states. The controlled-$X$ conjugation and fair-flag reduction in §30 preserve each Born probability and lift each qubit POVM back to the physical system, also at each feedback history. In this appendix $b$ denotes the signed coefficient in the pair $\omega_\pm=(I+sX\pm bZ)/2$, with $b=a\theta_0$ at the two nominal biases of §30. Write $b_{\rm flag}$ for the attenuation called $b$ in §30. [Physical reduction and lift, §30](https://github.com/the-omega-institute/trureturing-source-theories/blob/d2419d8ca271c4db685d6c00e67cef78561f1173/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#30-predetermined-adaptive-and-collective-fisher-information-for-two-petz-biases)
+
+### 34.1 Sharp affinity of finite measurements
+
+**Theorem 34.1 (Physical Born affinity and equality).** Let $s^2+b^2\le1$ and $M=(E_i)_i$ be any finite qubit POVM. Write $E_i=w_i(I+x_iX+y_iY_{\rm P}+z_iZ)$ with $w_i=\operatorname{Tr}(E_i)/2$, setting the coordinates to zero for a zero effect. For the Born laws $p_\pm$, put $B(M)=\sum_i\sqrt{p_+(i)p_-(i)}$ and $r=\sqrt{1-b^2}$. Then $B(M)\ge r$, with equality for the Pauli $Z$ measurement. For $b^2<1$ the quantitative bound is
+
+$$
+B(M)-r\ge\frac{b^2}{4}G(M),\qquad
+G(M)=\sum_i w_i\left[(1-x_i^2-z_i^2)+
+\left(1-\frac{s^2}{r^2}\right)x_i^2\right].
+$$
+
+For $b\ne0$ and $s^2+b^2<1$, equality in $B(M)\ge r$ holds exactly when every nonzero effect is a positive multiple of a $Z$ eigenprojection.
+
+Proof. Positivity gives $x_i^2+y_i^2+z_i^2\le1$ and completeness gives $\sum_i w_i=1$ and $\sum_i w_i x_i=0$. The Born masses are $w_i(1+sx_i\pm bz_i)$, including zeros. Suppress the index and let $A=1+sx$, $H=\sqrt{A^2-b^2z^2}$ and, for $b^2<1$, $L=r+sx/r$. Direct expansion gives
+
+$$
+H^2-L^2=b^2\left[(1-x^2-z^2)+\left(1-\frac{s^2}{r^2}\right)x^2\right]\ge0.
+$$
+
+Hence $H\ge |L|$. Since $H\le A\le2$ and $L\le r+|s|/r\le2$, we have $4(H-L)\ge H^2-L^2$. Sum with weights $w_i$ and use $\sum_i w_i L_i=r$. In the faithful case with $b\ne0$, equality requires $x_i=0$ and $z_i^2=1$ at positive weight. Positivity then gives $y_i=0$. These directions attain equality, including for the two $Z$ projections themselves. At $b^2=1$ the bound follows from nonnegativity and $Z$ gives disjoint laws. At $b=0$ the two laws coincide.
+
+### 34.2 Affinity along the feedback path
+
+**Theorem 34.2 (Exact prefix recursion and accumulated affinity excess).** On fresh copies of $\omega_\pm$, consider a finite tree of single-copy feedback actions $M_h$, using the same finite POVM at a given history $h$ under either sign. The outcomes are the reported labels of that POVM and may vary with $h$. Let $p_h,q_h$ be the two masses of a history and $B_k=\sum_{|h|=k}\sqrt{p_hq_h}$ with $B_0=1$. For every depth $k$ before the horizon,
+
+$$
+B_{k+1}=\sum_{|h|=k}\sqrt{p_hq_h}\,B(M_h).
+$$
+
+Consequently $B_N\ge r^N$. For $b^2<1$,
+
+$$
+B_N-r^N\ge\frac{b^2}{4}\sum_{k=0}^{N-1}r^{N-1-k}
+\sum_{|h|=k}\sqrt{p_hq_h}\,G(M_h).
+$$
+
+For $b\ne0$ and $s^2+b^2<1$, equality in $B_N\ge r^N$ holds exactly when every action before $N$ at a common positive-mass history refines the $Z$ measurement as in Theorem 34.1.
+
+Proof. Index a child by $(h,i)$ with $i$ in the outcome set of $M_h$. For its two masses use the product formulas $p_{h,i}=p_h p_+(i\mid M_h)$ and $q_{h,i}=q_h p_-(i\mid M_h)$. These formulas use the Born probabilities of the specified action even when a prefix has zero probability under one sign. Taking square roots and summing gives the recursion. Subtract $rB_k$ from both sides and iterate to obtain the exact sum with each $b^2G(M_h)/4$ on the right replaced by $B(M_h)-r$. Each term is nonnegative. In the faithful case $r>0$, so the vanishing terms at common positive-mass histories give the stated equality condition by Theorem 34.1.
+
+For the prefix laws $P_\pm^k$, Cauchy–Schwarz on the product of the difference and the sum of their square roots gives $\operatorname{TV}(P_+^k,P_-^k)\le\sqrt{1-B_k^2}$. Thus their overlap is at least $1-\sqrt{1-B_k^2}\ge1-\sqrt{1-(1-b^2)^k}$. These are the history laws immediately before the next action in the Fisher deficit argument of Theorem 30.2. There $b^2=a^2\theta_0^2$, and the accumulated excess in the theorem quantifies the improvement in the affinity lower bound for the policy's own prefixes.
+
+### 34.3 Rigidity at the one-sign SLD coefficient
+
+**Theorem 34.3 (Near-optimal local Fisher information forces a smaller affinity deficit).** Fix $0<\theta_0<1$. Take $a\to0$ with $a>0$, $s=1-a^2/2+o(a^2)$ and $b=a\theta_0$. This includes the window of §30 with $s=\sqrt{1-a^2}\,b_{\rm flag}$, $Na^2\to2\lambda$ and $N(1-b_{\rm flag})\to0$. Let $M_a$ be any sequence of finite POVMs, with outcome sets allowed to vary with $a$. Write $I_-(M_a)$ for the Fisher information in the local parameter $\theta$ at $-\theta_0$ in the family $\omega_\theta$, holding the effects fixed when differentiating. If $I_-(M_a)/a^2\to1/(1-\theta_0^2)$, the leading coefficient of the one-sign SLD information from §30, then
+
+$$
+\lim_{a\to0}\frac{1-B(M_a)}{a^2}
+=\frac{\theta_0^2}{1+\theta_0^2+\sqrt{(1-\theta_0^2)(1+3\theta_0^2)}}
+<\frac{\theta_0^2}{2}.
+$$
+
+The coefficient on the right of the strict inequality is attainable by $Z$ and is optimal over all finite POVMs by Theorem 34.1.
+
+Proof. For sufficiently small $a$, the two states are faithful since $1-s^2-b^2=a^2(1-\theta_0^2)+o(a^2)$. The Born derivative is $a w_i z_i$. Put probability weights $\omega_i=w_i(1-x_i)$ on the outcomes, using completeness and centering. For $-1<x<1$ define
+
+$$
+\ell^2=\frac{1-x}{1+x},\quad v=\frac{z}{1+x},\quad
+\delta=1-s,\quad d_a=\frac{1-s^2-b^2}{2\delta},\qquad
+S=\frac{\delta}{2}\left[(v-b/\delta)^2+\ell^2-v^2\right].
+$$
+
+Here $v^2\le\ell^2$, $S\ge0$, and $d_a\to1-\theta_0^2>0$. Completing the square gives $(1+sx-bz)/(1+x)=d_a+S$. Dividing the Born Fisher sum by $a^2$ gives the $\omega$-mean of $f=(v^2/\ell^2)/(d_a+S)$. At $x=\pm1$ set $f=0$ because $z=0$. In particular $x=1$ has zero $\omega$-mass.
+
+The mean of $1/d_a-f$ tends to zero, so the $\omega$-mass at $x=-1$ tends to zero. On $-1<x<1$ the deficit is at least $(1-v^2/\ell^2)/d_a$, and on $S\ge\varepsilon>0$ it is at least $1/d_a-1/(d_a+\varepsilon)$. Thus $v^2/\ell^2\to1$ and $S\to0$ in $\omega$-probability on these outcomes. Since $\delta/a^2\to1/2$, the first square in $S$ yields $av\to2\theta_0$. Taking $\ell>0$ gives $a\ell\to2\theta_0$. The definitions now give $(1+x)/a^2\to1/(2\theta_0^2)$ and $z/a\to1/\theta_0$ in $\omega$-probability.
+
+With $A$ and $H$ from Theorem 34.1, the identity $\sum_iw_i A_i=1$ and $A-H=b^2z^2/(A+H)$ express $(1-B(M_a))/a^2$ as the $\omega$-mean of
+
+$$
+g=\frac{\theta_0^2 z^2}{(1-x)(A+H)}.
+$$
+
+Assign $g=0$ at $x=\pm1$, where the original deficit contribution vanishes. Elsewhere $z^2/(1-x)\le1+x$ and $A/(1+x)\ge(1+s)/2$, so $0\le g\le2\theta_0^2/(1+s)$ uniformly over the outcome sets. The forced limits give $A/a^2\to(1+\theta_0^2)/(2\theta_0^2)$ and $H/a^2\to\sqrt{(1-\theta_0^2)(1+3\theta_0^2)}/(2\theta_0^2)$. Hence $g$ converges in $\omega$-probability to the displayed coefficient. Uniform boundedness gives convergence of its mean. The square root in the denominator strictly exceeds $1-\theta_0^2$, proving the strict inequality.
+
+For an explicit attaining sequence fix $t\ge0$ and use the two projective directions $\pm(-\sqrt{1-a^2t^2},0,at)$. The rare outcome has mass $p_\pm=a^2u_\pm+o(a^2)$ with $u_\pm=(1+t^2\pm 2\theta_0t)/4>0$ and derivative $a^2t/2$ in $\theta$. The complementary probabilities and derivatives give $I_\pm/a^2\to t^2/(1+t^2\pm2\theta_0 t)$ and $(1-B)/a^2\to(\sqrt{u_+}-\sqrt{u_-})^2/2$. For $t>0$ the inequality $\sqrt{(1+t^2)^2-4\theta_0^2t^2}>|1-t^2|$ gives $\sqrt{u_+}+\sqrt{u_-}>t$. Since $u_+-u_-=\theta_0t$, the affinity deficit coefficient is strictly less than $\theta_0^2/2$ at finite $t$, also at $t=0$ where it is zero. The difference of the square roots tends to $\theta_0$ as $t\to\infty$. The minus-sign Fisher limit reaches $1/(1-\theta_0^2)$ at $t=1/\theta_0$ alone, as the gap has numerator $(1-\theta_0t)^2$. At this value the affinity coefficient is $2\theta_0^2/(\sqrt{1+3\theta_0^2}+\sqrt{1-\theta_0^2})^2$, equal to the limit above.
+
+### 34.4 Sources and scope
+
+The repo-derived ordinary proofs are from *petz-feedback-qubit-affinity-proof.txt* (SHA-256 26b927f52e4a9009e0089a1eea676a35af673c7c3467e5afa928234cb3718887). The independent analytic review in *petz-affinity-rigidity-independent-codex.log* approved the full proof, including zero Born masses in the finite recursion and varying finite outcome sets in the rigidity limit. The literature inputs for the SLD benchmark in §30 are the measurement bound and attainment of Braunstein and Caves and the faithful-qubit Bloch formula of Zhong et al., Eq. (11). [Braunstein and Caves, Phys. Rev. Lett. 72 (1994), 3439–3443](https://doi.org/10.1103/PhysRevLett.72.3439) · [Zhong et al., Phys. Rev. A 87 (2013), 022337](https://doi.org/10.1103/PhysRevA.87.022337)
+
+The rigidity premise is local one-copy near-optimality at the specified sign. The exact adaptive optimum for the two signs in Theorem 30.2 remains open. Canonical validation of the Lean drafts and formal coverage remain outstanding.
+
+## 追加锚（本行以下为增补区）
