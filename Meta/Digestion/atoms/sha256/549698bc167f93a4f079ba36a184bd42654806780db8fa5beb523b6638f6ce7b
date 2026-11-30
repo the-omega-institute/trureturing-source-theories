@@ -1,0 +1,31 @@
+**Proposition 72.2 (Faithful counterexample to the weighted-amplitude inequality).** Let $M_P=\sqrt Q\,\mathrm D\log_Q[P]\sqrt Q$. The proposed inequality
+
+$$
+\min_{XPX^\dagger=W}\operatorname{Tr}((T-X)M_P(T-X)^\dagger)\le\Delta
+$$
+
+fails at faithful real qubit matrices with $0<S\le Q$ and $31/1000<\Delta<32/1000$. At the tuple below the left side exceeds $\Delta+1/100$ even with $X$ complex. The motivation for this sufficient condition is $P\preceq c(Q)M_P$ by Theorem 71.1 and the Bures minimum over the same $X$ weighted by $P$.
+
+Take
+
+$$
+\begin{aligned}
+q&=1/500000,& Q&=\operatorname{diag}(q,1-q),
+& u&=(37,-5)^{\mathsf T}/\sqrt{1394},& v&=(2,-17)^{\mathsf T}/\sqrt{293},\\
+P&=(1-2/5000000)uu^\dagger+I/5000000,&
+D&=(1-2/15625)vv^\dagger+I/15625,& S&=\sqrt Q\,D\sqrt Q .
+\end{aligned}
+$$
+
+Both $P$ and $Q$ have trace one, and $0<D<I$, so $Q-tS>0$ for $0<t<1$. In this eigenbasis of $Q$, the entries of $M_P$ are $G_{ij}P_{ij}$ from Theorem 71.1. Self-adjointness of the log derivative in the trace pairing follows from its resolvent integral. Thus $\operatorname{Tr}(TM_PT^\dagger)=\operatorname{Tr}(M_PD)=a$. Faithfulness gives exactly the admissible matrices $X=\sqrt W\,U P^{-1/2}$ with $U$ unitary. Put $C=P^{-1/2}M_PP^{-1/2}$ and $L=\sqrt W\,T M_PP^{-1/2}$. Expanding the objective and subtracting $\Delta$ gives
+
+$$
+\operatorname{Tr}(W U C U^\dagger)+g-2\operatorname{Re}\operatorname{Tr}(LU^\dagger)
+\ \ge\
+\lambda_{\max}(W)\lambda_{\min}(C)+\lambda_{\min}(W)\lambda_{\max}(C)+g-2\|L\|_1 .
+$$
+
+The squared moduli of $U$ between the two eigenbases make a doubly stochastic matrix, so the least possible trace pairing uses opposite eigenvalue order. Trace-norm duality bounds the cross term for every complex unitary.
+
+The interval replay uses `mpmath` 1.3.0 with `iv.dps = 75` and constructs the displayed rational projectors directly as $ww^{\mathsf T}/(w^{\mathsf T}w)$ for the integer vectors. For a real symmetric $2\times2$ matrix $A$, compute the midpoint $m=\operatorname{Tr}A/2$, radius $v=\sqrt{((A_{11}-A_{22})/2)^2+A_{12}^2}$ and $\lambda_+=m+v$. Use $\lambda_-=\det A/\lambda_+$ for positive matrices and $m-v$ for the Gibbs exponent. Apply the interpolation formula of §70 for $\log$, $\exp$, $x\mapsto\sqrt x$, $x\mapsto1/\sqrt x$ and $x\mapsto e^{x/2}$. Evaluate $S$, $\log P$, $\log S$, $\log Q$, then the exponent $\log P+\log S-\log Q$ and its exponentials at scales $1$ and $1/2$ to obtain $W$ and $\sqrt W$. Obtain $M_P$ directly by the log-kernel entries. Compute $T,C,L$ with the positive square roots and the inverse square root of $P$. Evaluate $\|L\|_1$ as $\sqrt{\sum_{i,j}|L_{ij}|^2+2|\det L|}$ by the two singular values. Use the same eigenvalue formulas on $W$ and $C$ in the displayed lower bound and compute $\Delta=\operatorname{Tr}(M_PD)-g$. All operations use outward interval arithmetic. Rounding the resulting enclosures outwards gives the lower-bound expression in $(0.01000684858927,0.01000684858928)$ and $\Delta$ in $(0.03162802454220,0.03162802454222)$. The archived script replays these inequalities with `PYTHONDONTWRITEBYTECODE=1 python3 counterexample.py`.
+

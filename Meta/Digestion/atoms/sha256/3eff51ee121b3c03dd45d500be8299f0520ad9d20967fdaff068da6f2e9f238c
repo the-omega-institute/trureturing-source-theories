@@ -1,0 +1,4 @@
+## 71. Sharp retained log-kernel bound and the pure endpoint
+
+Use $P,Q,S,W,Y,g,r,a$ from Lemma 68.1. Put $T=\sqrt S\,Q^{-1/2}$, $\Delta=a-g$ and $B=g+r-2F(W,Y)$. Thus $\Delta$ and $B$ are the respective coefficients of the true minimum entropy loss and of $-2\log F(\Omega(t),R(t))$, with the coefficient limit taken at fixed faithful parameters. For positive matrices let $d_B(X,Z)^2=\operatorname{Tr}X+\operatorname{Tr}Z-2F(X,Z)$. The norm $\|\cdot\|_2$ below is Hilbert–Schmidt.
+

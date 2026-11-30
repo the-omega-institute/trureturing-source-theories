@@ -1,0 +1,35 @@
+**Theorem 74.1 (Ordered-limit deficiency of physical thinning before recovery).** For the faithful two-flag setup of Lemma 68.1, let $\mathcal T_\alpha$, $0\le\alpha\le1$, dephase the flags and retain a rare flag with probability $\alpha$, sending its other outcomes to the common flag. It acts by the identity on the retained space. Apply it to the joint optimizer and joint reference, and compute ordinary Petz with the new reference $\sigma(\alpha t)$. Let $\mathcal E_\alpha(t,N)$ be the binary experiment with labels $(\mathcal T_\alpha\Omega(t))^{\otimes N}$ and $R(\alpha t)^{\otimes N}$. For experiments $\mathcal E,\mathcal F$, write $\delta(\mathcal E\to\mathcal F)$ for the infimum, over label-independent channels, of the maximum label error measured by half the trace norm.
+
+Along the family of Theorem 68.2, first take $t\downarrow0$ with $Nt\to\lambda\in(0,\infty)$ at each fixed faithful tuple. Then take $\delta_{\rm family}\downarrow0$, $\eta\downarrow0$, $z\downarrow0$ in that order, where $\delta_{\rm family}$ denotes the parameter $\delta$ of that theorem. In these ordered limits
+
+$$
+\begin{aligned}
+\delta(\mathcal E_\alpha(t,N)\to\mathcal E_1(t,N))
+&\longrightarrow \frac{e^{-\alpha\lambda}-e^{-\lambda}}{1+e^{-\alpha\lambda}},\\
+\delta(\mathcal E_1(t,N)\to\mathcal E_\alpha(t,N))&\longrightarrow 0 .
+\end{aligned}
+$$
+
+The original and thinned input-reference pairs have limiting total entropy losses $\lambda/d$ and $\alpha\lambda/d$, respectively, with retained dimension $d^N$ at the product stage.
+
+Write the rare block of $\Omega(t)$ as $tW_t$, where $W_t$ is analytic at zero and $W_{t=0}=W$ by Lemma 68.1. Then
+
+$$
+\mathcal T_\alpha\Omega(t)=\alpha t W_t\oplus(P-\alpha t W_t),\qquad
+\mathcal T_\alpha\sigma(t)=\sigma(\alpha t).
+$$
+
+The retained marginals are $P,Q$. Recomputing ordinary Petz gives rare block $\alpha tY$ and the common block from the reference $Q-\alpha tS$, with supported value $0\oplus P$ when $\alpha=0$. Let $\Delta_\alpha(t)=D(\mathcal T_\alpha\Omega(t)\Vert\sigma(\alpha t))-D(P\Vert Q)$. The variational identity from Lemma 68.1 gives
+
+$$
+\Delta_\alpha(t)=b(\alpha t)+D(\mathcal T_\alpha\Omega(t)\Vert\Omega(\alpha t)).
+$$
+
+At zero thinning parameter the discrepancy is zero. Otherwise the last entropy splits as the sum of blockwise $D_+$ terms. Its rare term is $\alpha t\,D_+(W_t\Vert W_{\alpha t})$. In a fixed positive neighborhood of $W$, smoothness and vanishing first derivative at coincident arguments bound $D_+$ by a constant times the squared Hilbert–Schmidt difference. Analyticity gives $W_t-W_{\alpha t}=O((1-\alpha)t)$ there. The common difference is $O(\alpha(1-\alpha)t^2)$ in a fixed positive neighborhood of $P$. Thus the discrepancy is $O(\alpha(1-\alpha)^2t^3)$ uniformly in $\alpha$ at fixed faithful parameters. This proves $\Delta_\alpha(t)=\alpha t(a-g)+O(\alpha t^2)$, and data processing gives $\Delta_\alpha(t)\le b(t)$. Relative entropy additivity gives total loss $N\Delta_\alpha(t)$ for the thinned product pair.
+
+At fixed faithful parameters the common two-way channels of Theorem 69.1 apply at each $\alpha$ to the marked Poisson experiment with means $\alpha\lambda g,\alpha\lambda r$ and marks $W/g,Y/r$. Extract the count and ordered marks, or in reverse place those marks in a uniform subset and fill the other positions with $P$. The physical rare probabilities are $\alpha t\operatorname{Tr}W_t$ and $\alpha tr$, so binomial-to-Poisson replacement and the expected error of substituting rare marks each cost $O(Nt^2)$ in full trace norm. Replacing the limiting means contributes $O(|Nt-\lambda|)$ in addition to this error. The normalized common blocks equal $P+O(t)$ uniformly in $\alpha$ and have root fidelity $1-O(t^2)$ with $P$, by smoothness and the zero trace of the variation. Their tensor replacement costs $O(\sqrt N\,t)$. The same argument for $(\mathcal T_\alpha R(t))^{\otimes N}$ and $R(\alpha t)^{\otimes N}$ yields full trace error $O(\sqrt N\,t)$, since the rare blocks and flag probabilities agree and both common blocks have the stated fidelity estimate. All these bounds are uniform in $\alpha$ at fixed faithful matrices. In the marked limit, independently retaining each mark with probability $\alpha$ and keeping the retained order is a common channel giving precisely the thinned laws.
+
+In the outer limits, the original count reduces to zero under the first label and $\operatorname{Pois}(\lambda)$ under the second. The thinned count has the same first label and $\operatorname{Pois}(\alpha\lambda)$ under the second. At the first outer step the weights and normalized marks converge at fixed $\eta,z$ by the rank-one compression of $W$ in Theorem 68.2 and continuity of $Y$. Poisson coupling and telescoping of the marks give trace-norm convergence of these marked laws. For the subsequent limit $g\to0$, $r\to1$, discard marks and restore by preparing the second label's mark at positive counts. The full trace error in both directions is bounded by $2\max\{1-e^{-\lambda g},\,\lambda|r-1|\}$ uniformly in $\alpha$. By contractivity and composition of the common channels, the change in one-way deficiency is bounded by the sum of each experiment's two-way simulation error measured in half trace norm. The limits of the losses follow from $\lim(a-g)=1/d$ in the stated order.
+
+Each vacuum-versus-Poisson experiment is equivalent to its readout of positive count. A common reverse channel prepares zero from the zero report and draws from the second label's conditional positive count law at the other report. If the intensity is zero, that preparation may be arbitrary. Put $p=e^{-\alpha\lambda}$ and $q=e^{-\lambda}$. Apply the frozen `BinaryPointMassDeficiency.finite_deficiency_binary_point_mass` theorem on two observations with common zero atom. Its source experiment has rows $(1,0),(p,1-p)$, its target rows $(1,0),(q,1-q)$, and the Lean deficiency takes the target first. The exact value is $\max\{0,(p-q)/(1+p)\}$. For the scalar calculation, a kernel sends zero to positive with probability $u$ and positive to positive with probability $v$. The first label has error $u$, and the second error is at least $p-q-pu$ since $v\le1$. The maximum is minimized at $u=(p-q)/(1+p)$, $v=1$, attaining equality. The forward deficiency vanishes by Poisson thinning. Total variation on these diagonal laws is half the full trace norm. Dephasing any quantum output makes it classical with no increase in error, so the classical formula gives the quantum infimum as well. [Frozen binary point-mass declaration](https://github.com/the-omega-institute/trureturing/blob/dev/Golden/Frozen/state/D5/S3/Estimation/SequentialDecisionRisk/BinaryPointMassDeficiency.lean.json)
+

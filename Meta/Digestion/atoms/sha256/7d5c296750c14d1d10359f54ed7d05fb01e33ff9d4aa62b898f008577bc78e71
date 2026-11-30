@@ -1,0 +1,24 @@
+**Theorem 71.1 (Sharp fixed-spectrum positive-map constant).** Let $q_1,\ldots,q_m$ be the distinct eigenvalues of $Q$, and let $J=\mathbf 1\mathbf 1^\dagger$ for the vector of $m$ ones. Define
+
+$$
+\begin{aligned}
+G_{ij}&=\sqrt{q_iq_j}\,\frac{\log q_i-\log q_j}{q_i-q_j}\quad(i\ne j),
+& G_{ii}&=1,\\
+c(Q)&=\mathbf 1^\dagger G^{-1}\mathbf 1 .
+\end{aligned}
+$$
+
+Then $G>0$ and $1\le c(Q)\le m$. The smallest constant $c$ for which
+
+$$
+Q^{-1/2}ZQ^{-1/2}\ \preceq\ c\,\mathrm D\log_Q[Z]\qquad(Z\succeq0)
+$$
+
+is $c(Q)$, also when tested only on $Z>0$. In particular, $r\le c(Q)a$. When $g/a\to0$ the limsup of $B/\Delta$ is at most $c(Q)$ for fixed $Q$, and at most $m$ even when $Q$ varies with $m$ held fixed. For two distinct eigenvalues $c(Q)=2/(1+G_{12})$. If every distinct log-spectral separation diverges in absolute value at fixed $m$, then $c(Q)\to m$.
+
+The resolvent formula of Theorem 68.2 expresses $G$ as the Gram matrix of $x\mapsto\sqrt{q_i}/(q_i+x)$ on $(0,\infty)$. Any linear dependence gives an identity of rational functions. Clearing denominators and evaluating at their distinct poles shows that all coefficients vanish. For the bound $G\succeq J/m$, specialize the frozen logistic Fourier Gram `PetzLogisticEvaluation.exact_gram_factorization` to frequencies $\log q_i$. Its entry at frequency difference $2s$ is $s/\sinh s$ with value one at zero, the displayed $G_{ij}$. The frozen `PetzLogisticEvaluation.weighted_evaluation` inequality bounds the squared modulus of the sum of any complex coefficients by $m$ times their $G$ quadratic form. Equivalently, the Gram factorization represents $G$ as the entrywise squared modulus of a unit-vector Gram. The weighted quadratic form is the squared Hilbert–Schmidt norm of a sum of rank-one projections with those coefficients. Its trace is their sum, so Hilbert–Schmidt Cauchy–Schwarz in dimension at most $m$ gives the same bound. [Frozen Gram and evaluation declarations](https://github.com/the-omega-institute/trureturing/blob/dev/Golden/Frozen/state/D5/S3/Analytic/PetzLogisticEvaluation.lean.json)
+
+Congruence by $G^{-1/2}$ makes $cG\succeq J$ equivalent to dominance by $cI$ of the rank-one matrix with vector $G^{-1/2}\mathbf 1$. Its eigenvalue is $c(Q)$. The diagonal entries imply $c(Q)\ge1$. In spectral blocks, the two sides of the map inequality differ by the Schur multiplier $cG-J$ applied to $Q^{-1/2}ZQ^{-1/2}$. Factoring $cG-J$ as a sum of outer products writes the multiplier as a sum of congruences by operators scalar on each spectral block. Conversely, test on a rank-one $Z$ whose vector has a nonzero coordinate on one chosen line of each spectral block. Compression to these lines and inverse diagonal congruence recover $cG-J\succeq0$. Testing with $Z+\epsilon I$ and taking $\epsilon\downarrow0$ proves the faithful-input assertion.
+
+Taking the trace against $P$ at $Z=S$ gives $r\le c(Q)a$. If $s=g/a<1$, then $B/\Delta\le(c(Q)+s)/(1-s)$ by positivity of $F$. The two limits follow. With two eigenvalues, $\mathbf 1$ is an eigenvector of $G$ of eigenvalue $1+G_{12}$. With diverging separations the off-diagonal $s/\sinh s$ tends to zero, so $G^{-1}\to I$.
+
