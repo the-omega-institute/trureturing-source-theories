@@ -1,0 +1,6 @@
+### 28.1. Proof sources and scope
+
+The conjugate transfer, Bohr-band bounds and critical scaling are from `wu-conjugate-exponent-radius-obstruction-proof.txt` at SHA-256 `46cc2ed9d2b1a5d5769c6e3e837d4faae3e8b01f8b0e1b130627c9b542feee88`. The centered cubic Hessian calculation, quadratic energy and cubic energy remainder are from `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` at SHA-256 `f04ad7e061f9cc89abc5922d4f201d2173adcf2d78002e988eea130dd305b726`. The core review is recorded in `wu-cubic-charge-transfer-audit-20261130/review-result.txt`. The separate review in `wu-cubic-transfer-supplement-audit-20261130/review-result.txt` verified the real-exponent interpolation, the Hessian-to-energy ratio and the cubic energy remainder. The construction uses the physical extreme-occupation block of Proposition 24.4 and the Gibbs neighborhoods of §§26–27.
+
+The matching band exponent measures the radius under the change of observable. The Hessian obstruction concerns the ambient cubic entropy relative to its Gibbs Hessian. The unrestricted cubic Gibbs neighborhood and formal coverage of these results remain outstanding. [Wu v1, Remark 3.15][wu]
+

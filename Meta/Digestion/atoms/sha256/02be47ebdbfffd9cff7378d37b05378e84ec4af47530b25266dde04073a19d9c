@@ -1,0 +1,20 @@
+**Proposition 28.3 (sharp band dependence of the dual radius at integer exponents).** Fix $\beta>0$ and $s>2$. On $n$ equal-odds CAR modes take $H$ to be the Hermitian transition between the fully occupied and vacuum vectors, with a choice of phase giving matrix entry $1$. Then $X=I+\delta H$ is faithful and Gibbs-mean one for $0<\delta<1$, and $\|H\|_{\mathrm{op}}=1$. Let $B=n\beta$ and $a=e^{-B/s}$. For every fixed relative radius $R<\infty$, keeping $\|X^\vee/\operatorname{Tr}(DX^\vee)-I\|_{\mathrm{op}}\le R$ in this family requires $\delta=O_{s,R}(e^{-B(s-2)/(2s)})$. At $\delta=\kappa a^{(s-2)/2}$ with fixed $\kappa>0$, the normalized dual block converges, in the stated occupation order, to
+
+$$
+\begin{pmatrix}1&\kappa\\\kappa&1+\kappa^2\end{pmatrix}.
+\tag{28.3}
+$$
+
+In particular (28.1) has the matching exponential scale for the dual map at integer $s\ge3$.
+
+Proof. The product of the raising letters gives this transition up to sign by Proposition 24.2. Divide the embedded block by the larger Gibbs level of $A$. The result is $C=\left(\begin{smallmatrix}1&\delta\sqrt a\\\delta\sqrt a&a\end{smallmatrix}\right)$, whose gap is $g=\sqrt{(1-a)^2+4\delta^2a}$. The larger eigenvalue $\lambda_+$ is at least $1$. Its eigenprojection has low-coordinate weight $2\delta^2a/[g(g+1-a)]\ge\delta^2a/(1+a)$ since $g\le1+a$. Therefore $(X^\vee)_{\rm lo,lo}\ge \delta^2a^{1-r}/(1+a)$. The Gibbs mean satisfies
+
+$$
+\nu=\operatorname{Tr}(A M^r)\le(\operatorname{Tr}A^s)^{1/s}(\operatorname{Tr}M^s)^{1/s'}
+ \le(1+\delta)^r.
+$$
+
+Here the first bound is Schatten Hölder. The second uses the eigenvalue comparison from $M\le(1+\delta)A$. Combining gives the necessary radius and divergence at any fixed $\delta>0$ as $B\to\infty$.
+
+At the critical scaling the eigenvalues satisfy $\lambda_+\to1$ and $\lambda_-/a\to1$, the latter by $\det C=a(1-\delta^2)$. The low-coordinate weight is asymptotic to $\delta^2a=\kappa^2a^r$. Its contribution after the dual sandwich to the low diagonal tends to $\kappa^2$, and the small eigenvalue contributes $1$. The high diagonal tends to $1$. The off-diagonal of $C^r$ equals $\delta\sqrt a\,(\lambda_+^r-\lambda_-^r)/g$, so after the sandwich it tends to $\kappa$. Also $\operatorname{Tr}M^s\le(1+\delta)\nu$ by positivity of $M^r$ and $M\le(1+\delta)A$, and $\operatorname{Tr}M^s\ge(1-\delta)^s$ by eigenvalue comparison. The two bounds on $\nu$ tend to $1$. This proves (28.3). $\square$
+

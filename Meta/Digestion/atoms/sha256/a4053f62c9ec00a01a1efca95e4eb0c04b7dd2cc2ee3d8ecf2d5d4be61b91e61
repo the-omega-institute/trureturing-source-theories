@@ -1,0 +1,17 @@
+**Theorem 28.1 (exact conjugate-exponent transfer).** For every $s>1$ and every positive semidefinite $X$ define the positive semidefinite observable
+
+$$
+X^\vee=D^{-1/(2s')}M^{s-1}D^{-1/(2s')}.
+$$
+
+Then $E_s(X)=E_{s'}(X^\vee)$, $\operatorname{Ent}_s(X)=\operatorname{Ent}_{s'}(X^\vee)$ and $\Delta_{s,\beta}(X)=\Delta_{s',\beta}(X^\vee)$.
+
+Proof. The actual sandwich at $s'$ is $M^r$, and $(M^r)^{s'}=M^s$. Hence the entropy trace and its mass correction are identical, with positive powers and $x\log x$ extended continuously to zero. The hyperbolic formula in §24 gives $g_s(\beta)=g_{s'}(\beta)$, including its tracial limit. For a corrected lowering jump $J_j$ with actual odds $b_j$, put $c=e^{b_j/s}$ and $q_j=(1+e^{b_j})^{-1}$. The entrywise paired energy formula in the proof of Lemma 24.3 holds for $s>1$ by expansion of the two dissipators. In an eigenbasis of $M$ the contribution of the pair is
+
+$$
+\frac{ss'}4\,2q_j\sum_{i,k}|(J_j)_{ik}|^2
+  \bigl(\lambda_k^r-c^r\lambda_i^r\bigr)(\lambda_k-c\lambda_i).
+$$
+
+At $s'$ the physical rates $2q_j$ and $2q_je^{b_j}$ are unchanged and the frequency multiplier is $e^{b_j/s'}=c^r$. The same basis diagonalizes $M^r$ and the two factors are interchanged because $r(s'-1)=1$. This argument allows repeated eigenvalues, arbitrary complex frames and every physical sign pattern. $\square$
+
