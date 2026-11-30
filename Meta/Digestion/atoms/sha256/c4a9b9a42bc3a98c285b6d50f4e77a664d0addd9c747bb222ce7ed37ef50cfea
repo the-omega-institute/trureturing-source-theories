@@ -1,0 +1,79 @@
+**Theorem 34.1 (Exact large-interval slope).** Fix an integer $L\ge1$ in the one-loop witness of §§30–33. Let $\delta_N([0,U])$ be the deficiency from the physical word, or equivalently the literal payoff $aN-(a-b)P$, to the endpoint-augmented Poisson observation, using one common kernel and half-$\ell^1$ total variation. For $V(L,U)=\lim_{N\to\infty}N\delta_N([0,U])$ and the standard normal density $\phi$,
+
+$$
+\lim_{U\to\infty}\frac{V(L,U)}{U}=6(L-\tfrac12)\phi(1).
+$$
+
+The limit in $N$ is taken first, at each fixed finite $U$.
+
+Proof. Put $A=L-\tfrac12$, $B=L-1$ and $p_t(k)=\Pr(\operatorname{Pois}(t)=k)$. For a row $x=(r,s,k)$ let $m=r+s$. Theorem 32.2 gives
+
+$$
+\begin{aligned}
+w_t(x)&=t^{m/L}p_t(k),\\
+b_t(x)&=\mathbf 1_{m=0}p_t(k)[At^2+Bt-A(k)_2-Bk],\\
+C_H(t)&=\sum_{x\ne y}H(x,y)w_t(x)(\delta_y-\delta_x),\\
+V(L,U)&=\inf_H\sup_{0\le t\le U}\tfrac12\|b_t+C_H(t)\|_1.
+\end{aligned}
+$$
+
+Here $\delta_x$ is a unit mass and $H$ ranges over the finite generators with the row restrictions of Theorem 32.2. Theorem 33.2 gives $\limsup_{U\to\infty}V(L,U)/U\le6A\phi(1)$ using the generator $J$ with rate $2A(k)_2+Bk$ from $(0,0,k)$ to $(0,0,k+1)$ on every unmarked count. Its finite truncations are admissible and their fields converge uniformly in $\ell^1$ on each fixed $[0,U]$. The residual $F_t=b_t+C_J(t)$ has zero mass, is supported on the unmarked rows, and satisfies $\sup_{0\le t\le U}\|F_t\|_1=O_L(1+U)$. On those rows at $t>0$ the same theorem gives
+
+$$
+F_t(0,0,k)=p_t(k)\big[(3A+B/t)C_2(k;t)+(2A/t)C_3(k;t)\big],
+$$
+
+with $C_2=(k)_2-2tk+t^2$ and $C_3=(k)_3-3t(k)_2+3t^2k-t^3$ as in §33.2.
+
+For large $U$, take $b=\lfloor U\rfloor$, $w=\lfloor U^{3/4}\rfloor$, $a=b-w$, and $h=\lfloor\sqrt U\rfloor$. Use the uniform prior on the positive integers $t\in[a,b]$. Let $j_0=a+h$, $j_1=b-h$, and use integer actions $i\in[j_0,j_1+1]$. For $j_0\le j\le j_1$ define
+
+$$
+\alpha_j=\frac{p_{j-h}(j)}{p_{j+h}(j)}
+=e^{2h}\left(\frac{j-h}{j+h}\right)^j,\qquad
+D_j(t)=\alpha_j\mathbf 1_{t=j+h}-\mathbf 1_{t=j-h}.
+$$
+
+The logarithm series gives $\log\alpha_j=2h-j\log((j+h)/(j-h))\le0$ and $|\log\alpha_j|=O(h^3/j^2)=O(U^{-1/2})$ uniformly. Hence $0<\alpha_j\le1$ and $\alpha_j=1+O(U^{-1/2})$. Define $G_t(i)=\sum_{j<i}D_j(t)$ over the permitted steps, and $g_t(i)=G_t(i)-\min_iG_t(i)$. At fixed $t$ there is at most one positive step and one negative step. With both present, the positive step occurs at $j=t-h$ before the negative step at $j=t+h$. The partial sums then take values in $[\alpha_{t-h}-1,\alpha_{t-h}]$. With one step their range also has diameter at most one. Thus $0\le g_t(i)\le1$.
+
+For every row, including marked endpoints, the target exponent is $e(x)=k+m/L$, since $w_t(x)=e^{-t}t^{e(x)}/k!$. The unnormalized row-weighted reward increment from $j$ to $j+1$ is
+
+$$
+\sum_{t=a}^b w_t(x)[g_t(j+1)-g_t(j)]
+=w_{j-h}(x)\left[\left(\frac{j+h}{j-h}\right)^{e(x)-j}-1\right].
+$$
+
+This uses the defining tie at exponent $j$. The increment has the sign of $e(x)-j$, so $i(x)=\min(j_1+1,\max(j_0,\lceil e(x)\rceil))$ maximizes posterior expected reward. For each unmarked source count $k\in[j_0,j_1]$, the actions of $k$ and $k+1$ tie exactly at the step $j=k$. For every other unmarked count they clamp to the same action.
+
+For a signed field $S$ define
+
+$$
+\mathcal P(S)=\frac1{w+1}\sum_{t=a}^b\sum_x S_t(x)g_t(i(x)).
+$$
+
+For zero-mass $S_t$, the negative part has mass $\|S_t\|_1/2$, so $-\mathcal P(S)\le\sup_{0\le t\le U}\|S_t\|_1/2$. Each move $x\to y$ contributes a nonnegative rate times the posterior reward difference at row $x$, which is nonpositive by the choice of $i(x)$. Thus $\mathcal P(C_H)\le0$. Each upward move of $J$ contributes zero by the adjacent ties, giving $\mathcal P(C_J)=0$ by finite truncation and uniform convergence. As $b_t+C_H(t)$ has zero mass, taking the infimum in §32 gives $V(L,U)\ge-\mathcal P(F)$.
+
+For $a+2h\le t\le b-2h$, both steps are present and $i(0,0,k)>j$ holds exactly when $k>j$ for every permitted step. The zero mass of $F_t$ allows $G_t$ in place of $g_t$ in the pairing. On the interior,
+
+$$
+G_t(i(0,0,k))=\alpha_{t-h}\mathbf 1_{k>t-h}-\mathbf 1_{k>t+h}
+=\mathbf 1_{t-h<k\le t+h}+O(U^{-1/2}).
+$$
+
+The error contributes $O_L(\sqrt U)$ to the average pairing. The at most $4h$ boundary labels contribute $O_L((1+U)h/(w+1))$ by the residual norm bound and $0\le g_t\le1$. Both contributions are $o(U)$.
+
+For $K\sim\operatorname{Pois}(t)$ put $Z_t=(K-t)/\sqrt t$. Uniformly over the interior labels,
+
+$$
+\frac1U\sum_{t-h<k\le t+h}F_t(0,0,k)
+=\frac{3At}{U}\mathbb E\!\left[(Z_t^2-1)
+  \mathbf 1_{-h/\sqrt t<Z_t\le h/\sqrt t}\right]+o(1).
+$$
+
+Indeed $C_2(K;t)/t=Z_t^2-1-Z_t/\sqrt t$ and $\mathbb E Z_t^2=1$. The second moments $\mathbb E C_2^2=2t^2$ and $\mathbb E C_3^2=6t^3$ from §33.2 bound the normalized $B/t$ and $2A/t$ terms by $O_L(U^{-1})$ and $O_L(U^{-1/2})$. Along any sequence $U\to\infty$ with an interior label at each $U$, we have $t/U\to1$, $h/\sqrt t\to1$, and $Z_t$ converges in distribution to a standard normal. The integrands are bounded on these windows, and the normal law has zero mass at the two limiting endpoints, so the expectation converges to the integral over $[-1,1]$. Applying this to every such sequence proves uniform convergence. The limiting normalized sum is
+
+$$
+3A\int_{-1}^1(z^2-1)\phi(z)\,dz=-6A\phi(1),
+$$
+
+using $(z\phi(z))'=(1-z^2)\phi(z)$. The interior prior mass tends to one, so $-\mathcal P(F)/U\to6A\phi(1)$. The lower bound from the pairing and the upper bound of Theorem 33.2 give the equality. $\square$
+

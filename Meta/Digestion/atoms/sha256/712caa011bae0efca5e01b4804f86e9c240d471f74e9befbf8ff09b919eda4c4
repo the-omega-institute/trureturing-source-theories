@@ -1,0 +1,4 @@
+### 34.2. Source and proof status
+
+Theorem 34.1 supplies the exact large-cap slope left open in §33.3 for the physical word and literal payoff of the same one-loop witness. The authored note is q61-poisson-exact-large-interval-slope-proof.txt. The ordinary proof is given above. Lean formalization of this theorem remains outstanding. [Meyerovitch and Young, arXiv:2603.21449v1, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
