@@ -1,0 +1,35 @@
+**Theorem 38.1 (Real spectral reduction of the ordinary Petz overlap).** Let $R,E$ be finite-dimensional, let $Q,\kappa$ be faithful densities on $R,E$, and let $P$ be a density on $R$. Set $\tau=P\otimes\kappa$ and $\Sigma=Q\otimes\kappa$. Let $\sigma$ be a density with $\operatorname{Tr}_E\sigma=Q$ and $\operatorname{Tr}_R\sigma=\kappa$. Assume finite loss $\Delta=D(\tau\|\sigma)-D(P\|Q)$, with natural logarithms. Put $A=\sqrt\Sigma$, $B=\sqrt\sigma$ and $K=(Q^{-1/2}P Q^{-1/2})\otimes I_E$, so the ordinary Petz output on $P$ is $\rho_P=BKB$.
+
+Write $\Pi_\lambda$ and $E_a$ for the full spectral projections of $\sigma$ and $\Sigma$ at $\lambda$ and $a$, respectively. Set $w(\lambda,a)=\operatorname{Re}\operatorname{Tr}(\tau\Pi_\lambda E_a)$ and $y(\lambda,a)=\sqrt{\lambda/a}$ for $\lambda>0$. The two marginals of $w$ are the Born probabilities of the two spectral measurements in $\tau$. The weights at $\lambda=0$ vanish, and on the positive spectrum
+
+$$
+\sum w=1,\qquad
+\sum w\log y=-\Delta/2,\qquad
+\sum wy^2=1,\qquad
+\gamma:=\sum wy=\operatorname{Re}\operatorname{Tr}KAB.
+$$
+
+The root fidelity $F(\tau,\rho_P)=\|\sqrt\tau\sqrt{\rho_P}\|_1$ is at least $\max(0,\gamma)$. If all $w\ge0$, then
+
+$$
+F(\tau,\rho_P)\ge e^{-\Delta/2},\qquad
+\|\tau-\rho_P\|_1^2\le4(1-e^{-\Delta}),\qquad
+\tfrac12\|\tau^{\otimes n}-\rho_P^{\otimes n}\|_1\le\sqrt{1-e^{-n\Delta}}
+\quad(n\ge1).
+$$
+
+Either $[P,Q]=0$ or the within-environment spectral-compression hypothesis of §37 suffices for nonnegative $w$.
+
+**Proof.** Summing over one spectral resolution gives the Born marginal for the other. Finite loss gives $\tau\Pi_0=0$. The product relative entropy identity $D(\tau\|\Sigma)=D(P\|Q)$ gives $\Delta=\operatorname{Tr}\tau(\log\Sigma-\log\sigma)$, with the $\sigma$ logarithm taken on its support. Taking the two logarithmic moments gives the second identity. Cyclicity and the retained marginal give
+
+$$
+\sum wy^2=\operatorname{Re}\operatorname{Tr}(\tau\sigma\Sigma^{-1})
+=\operatorname{Re}\operatorname{Tr}\big((Q^{-1}P\otimes I_E)\sigma\big)=1.
+$$
+
+For a $\Sigma$ eigenvector $t$ and a $\sigma$ eigenvector $s$, the complex trace summand is $\langle s|t\rangle\langle t|\tau|s\rangle$. This is the left Kirkwood–Dirac coefficient with the $\Sigma$ basis first and the $\sigma$ basis second. Summing over their eigenspaces and taking the real part gives $w$.
+
+The row-first Hilbert–Schmidt vectorizations of $A\sqrt K$ and $B\sqrt K$ are unit purifications of $AKA=\tau$ and $BKB=\rho_P$. Their norms follow from the traces of those states, with $\operatorname{Tr}K\sigma=1$ by the retained marginal. Their overlap is $\operatorname{Tr}KAB=\operatorname{Tr}(\tau B\Sigma^{-1/2})$, since $K=A^{-1}\tau A^{-1}$. Its real part gives the $y$ moment and its modulus is a lower bound on root fidelity.
+
+If $[P,Q]=0$, then $\tau$ commutes with $E_a$ and $E_a\tau$ is positive, so its trace against $\Pi_\lambda$ is nonnegative. Under the compression hypothesis, $E_a$ is diagonal in the product basis used there and $\tau$ preserves each environment label. The trace uses only the nonnegative diagonal terms of $\tau$ and $\Pi_\lambda$ in that basis. For nonnegative $w$, Jensen's inequality gives $\gamma\ge\exp(\sum w\log y)=e^{-\Delta/2}$. The same unit purifications on $n$ copies have overlap of modulus at least $\gamma^n$. Their pure-state trace distance bounds the row-state distance by contractivity under partial trace, which gives the displayed estimates.
+

@@ -1,0 +1,6 @@
+## Sources and scope for §§38–39
+
+The ordinary proof uses *petz-product-source-quasiprobability-bound-proof.txt* (SHA-256 `3ee110e52a456733e3b86a8bbe3816f50f3483e0b2b14124497ee63982659df8`) and *petz-quasiprobability-degenerate-spectrum-obstruction-proof.txt* (SHA-256 `f77da6dd37799aebd02b7fc986a55f8199a1f2d17df83f07c867271f00d8aae5`). Independent terminal review `6b0d535d8c5f31a5205b6c86`, attempt 1, verified the signed criterion, specified the left-coefficient basis order and independently obtained the exact leading obstruction and score. The full-rank variant follows from the displayed $r=h$ choice. The companion *petz-product-source-fidelity-replay.py* checks the physical loss, negativity and score on the rank-one family at rational parameter values.
+
+The left-coefficient convention follows §5.1 of Spriet, Langrenez, Brummelhuis and De Bièvre and agrees with the main repository's `qLeft`. The moment identities, deficit criterion and divergent family here use the product-source partial-trace setting. A global score bound of six for arbitrary product sources remains open in this analysis. [Kirkwood–Dirac conventions](https://arxiv.org/abs/2511.01996v2) · [qLeft](https://github.com/the-omega-institute/trureturing/blob/3f9b27de207cc7cdeab1a61e70384a82ccdc65b5/D5/S3/Quantum/Information/KirkwoodDiracSLDRefutation.lean#L45)
+
