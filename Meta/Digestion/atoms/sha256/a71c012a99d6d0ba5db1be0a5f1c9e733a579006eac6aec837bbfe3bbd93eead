@@ -1,0 +1,11 @@
+### 31.1 Physical measurement and exact finite-block bounds
+
+Use the faithful two-flag ordinary Petz family $Y_\theta$ of §§28 and 30, with $0<a,b<1$, $c=\sqrt{1-a^2}$, $s=bc$ and $|\theta|\le1$. The flag blocks are $(I+sX\pm a\theta Z)/4$. The fixed unitary $U$ that applies $X$ on the minus flag gives $\omega_\theta\otimes I_F/2$, where $\omega_\theta=(I+sX+a\theta Z)/2$ and $I_F$ is the flag identity. The unprocessed retained qubit is $(I+sX)/2$ at every $\theta$. Its readout alone has zero Fisher information at any copy count, as does the flag alone. Use Fisher information for the local parameter $\theta$, with the design held fixed and inward derivatives at the endpoints.
+
+Put $p=(1+a\theta)/2$, $D=1-a^2\theta^2$, $R=D-s^2$ and $\tau=s^2/D$. Here $R=a^2(1-\theta^2)+c^2(1-b^2)>0$ even at $|\theta|=1$, so $0<\tau<1$. The one-copy $Z$ and symmetric logarithmic derivative (SLD) informations are respectively
+
+$$
+I_Z=\frac{a^2}{D},\qquad Q=\frac{a^2(1-s^2)}{R},\qquad
+Q-I_Z=\frac{s^2a^4\theta^2}{DR}.
+$$
+
