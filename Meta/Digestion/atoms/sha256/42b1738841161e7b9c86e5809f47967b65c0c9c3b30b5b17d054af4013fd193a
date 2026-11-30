@@ -1,0 +1,50 @@
+**Theorem 33.2 (Linear large-cap growth of the first-order coefficient).** Fix an integer $L\ge1$, and let $V(L,U)=\lim_{N\to\infty}N\delta_N([0,U])$ be the physical-to-augmented coefficient from Theorem 32.2, with the same value for the actual word and literal payoff. Let $\phi(z)=e^{-z^2/2}/\sqrt{2\pi}$. Then
+
+$$
+3A\phi(1)\le\liminf_{U\to\infty}\frac{V(L,U)}{U}
+\le\limsup_{U\to\infty}\frac{V(L,U)}{U}\le6A\phi(1).
+$$
+
+For all finite $U\ge0$, $V(L,U)\le\sqrt{(3AU+B)^2/2+6A^2U}$. The large-cap bounds take $N\to\infty$ at each fixed finite $U$ first.
+
+Proof. Use the variational formula of Theorem 32.2. In the unmarked row $(0,0,k)$ let $\rho_k=2A(k)_2+Bk$ be the rate to $(0,0,k+1)$, and set rates in the marked rows to zero. Truncating to $k\le J$ gives an admissible finite-support matrix, since $m=0<L$ for each active source. The residual field $F_t$ obtained by adding the full signed flow to $b_t$ is the uniform $\ell^1$ limit of these truncated fields on each fixed $[0,U]$. Indeed the norm of the omitted flow is bounded by $2\sum_{k>J}\rho_k U^k/k!$. Thus $V(L,U)\le\sup_{0\le t\le U} f(t)$ with $f(t)=\|F_t\|_1/2$.
+
+Only the unmarked coordinates remain. At $t>0$, incoming flow divided by $p_t(k)$ is $k\rho_{k-1}/t$ for $k\ge1$ and zero for $k=0$. Subtracting the outgoing rate and adding $c_L(t)-a_0(k)$ gives
+
+$$
+F_t(0,0,k)=p_t(k)\left[A\{t^2-3(k)_2+2(k)_3/t\}
++B\{t-2k+(k)_2/t\}\right]
+=p_t(k)\left[(3A+B/t)C_2(k;t)+(2A/t)C_3(k;t)\right],
+$$
+
+where $C_j(k;t)$ are the Poisson–Charlier polynomials defined by $e^{-tw}(1+w)^k=\sum_{j\ge0} C_j(k;t)w^j/j!$. In particular $C_2=(k)_2-2tk+t^2$ and $C_3=(k)_3-3t(k)_2+3t^2k-t^3$. At $t=0$, both $b_0$ and the flow vanish because the Poisson law is supported at zero and $\rho_0=0$.
+
+For $K\sim\operatorname{Pois}(t)$, the expectation of the product of the generating functions at $w$ and $z$ is $e^{twz}$. Coefficients can be compared by locally uniform absolute convergence, using the finite Poisson exponential moments. Consequently $\mathbb E C_2^2=2t^2$, $\mathbb E C_3^2=6t^3$ and $\mathbb E C_2 C_3=0$. Cauchy–Schwarz gives $f(t)\le\sqrt{(3At+B)^2/2+6A^2t}$, which is nondecreasing for $t\ge0$ and proves the finite-cap bound.
+
+Let $Z_t=(K-t)/\sqrt t$. Its characteristic function $\exp(t(e^{iw/\sqrt t}-1-iw/\sqrt t))$ tends to $e^{-w^2/2}$. The centered Poisson moments give $\mathbb E Z_t^2=1$ and $\mathbb E Z_t^4=3+1/t$, so $|Z_t^2-1|$ is uniformly integrable for $t\ge1$. Since $C_2(K;t)/t=Z_t^2-1-Z_t/\sqrt t$, its absolute mean tends to $\mathbb E|Z^2-1|=4\phi(1)$ for a standard normal $Z$. The last equality follows by integrating $(z^2-1)\phi(z)=-(z\phi(z))'$ on $[1,\infty)$, using symmetry and $\mathbb E(Z^2-1)=0$. After dividing $f(t)$ by $t$, the terms from $B/t$ and $(2A/t)C_3$ contribute at most $B/(\sqrt2 t)$ and $\sqrt6 A/\sqrt t$, respectively, by the second moments. Hence $f(t)/t\to6A\phi(1)$. On each fixed compact range $f$ is bounded by the finite-cap estimate. For any $\epsilon>0$, take $T$ so that $f(t)\le(6A\phi(1)+\epsilon)t$ for $t\ge T$. Taking the supremum on $[0,U]$ and then $U\to\infty$ proves the upper limit bound.
+
+For the lower bound take a fixed pair $0<x<y\le U$ with noninteger crossover $\zeta=(y-x)/\log(y/x)>1$ and put $d=\lfloor\zeta\rfloor+1$. The unmarked likelihood ratios in §32.4 converge to $(y/x)^{k-\zeta}$ at each fixed $k$. Both increase in $k$ on their common support, and the strict inequalities at $d-1,d$ yield the same cut $k\ge d$ for large $N$. Infeasible physical counts have zero mass at both labels. By (32.2) the first-order signed correction on marked rows and its total mass on unmarked rows both vanish. The factorial-moment shifts over $k\ge d$ used in §32.4 give $-R_t(d)$ for the correction on the cut, where
+
+$$
+R_t(d)=At^2[p_t(d-2)+p_t(d-1)]+Bt p_t(d-1).
+$$
+
+The reference-minus-physical pairwise TV gap is $(R_y(d)-R_x(d))/N+O_{L,U}(N^{-1-1/L})$. Contraction and the triangle inequality bound this gap by twice the maximum error of any common kernel at the pair. Taking $N\to\infty$ at the fixed labels after taking the deficiency infimum yields $V(L,U)\ge(R_y(d)-R_x(d))/2$.
+
+For large integers $n$, set $M=n+\tfrac13+n^{-1/2}$ and take $x=M-\sqrt n$, $y=M+\sqrt n$. Writing $\theta=\sqrt n/M$, the expansion $\log(y/x)=2(\theta+\theta^3/3+O(\theta^5))$ gives
+
+$$
+\zeta=M-\frac{n}{3M}+O(n^2/M^3)
+     =n+n^{-1/2}+O(n^{-1}).
+$$
+
+Thus $x>0$ and $n<\zeta<n+1$ for all sufficiently large $n$, and the strict crossover lies at cut $d=n+1$. For $j=n+i$ with $i\in\{-1,0\}$, Stirling's formula gives $\sqrt n\,p_x(j)\to\phi(1)$. Indeed with $v=(x-j)/j=-n^{-1/2}+O(n^{-1})$, one has $\log(\sqrt{2\pi j}\,p_x(j))=j(\log(1+v)-v)+O(j^{-1})\to-1/2$. Since $\sqrt n\log(y/x)\to2$ and $2+j-\zeta\to2+i$, the likelihood ratio identity gives
+
+$$
+\frac{y^2p_y(j)-x^2p_x(j)}{n}
+=\left(\frac{x}{n}\right)^2\sqrt n\,p_x(j)\,
+   \sqrt n\left[(y/x)^{2+j-\zeta}-1\right]\ \longrightarrow\ 2(2+i)\phi(1).
+$$
+
+The same identity with exponent $1+n-\zeta$ shows $yp_y(n)-xp_x(n)=O(1)$. Summing the two quadratic contributions yields $(R_y(n+1)-R_x(n+1))/(2n)\to3A\phi(1)$. For every sufficiently large real cap $U$, choose $n=\lfloor U-2\sqrt U\rfloor$. Then $n/U\to1$ and $y=n+\sqrt n+\tfrac13+n^{-1/2}\le U$. Applying the fixed-pair bound for each such cap and sending $U\to\infty$ gives the lower limit bound. This also covers $L=1$, where $B=0$. $\square$
+

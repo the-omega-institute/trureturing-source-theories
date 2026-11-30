@@ -4681,3 +4681,126 @@ The exact null-pair formula used in Theorem 32.3 applies uniformly in $t\in[0,U]
 The ordinary proofs use the same word and payoff as §§30–31. The authored proof notes are q61-augmented-poisson-second-order-garbling-proof.txt, q61-poisson-sharp-interval-variational-proof.txt, q61-poisson-small-cap-exact-deficiency-proof.txt, q61-poisson-small-cap-endpoints-proof.txt, and q61-poisson-large-cap-two-label-obstruction-proof.txt. The limiting variational formula holds at every finite cap. Its closed-form evaluation beyond the small-cap range, sharpness of the order in Theorem 32.1, formalization of these claims, and the general Q6.1 exact-value and field-membership questions remain open. [Meyerovitch and Young, arXiv:2603.21449v1, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
 
 ## 追加锚（本行以下为增补区）
+
+## 33. Sharp second-order simulation and linear growth of the first-order coefficient
+
+### 33.1. A fixed-label obstruction to augmented-to-physical simulation
+
+**Theorem 33.1 (Sharp second-order augmented-to-physical deficiency).** In the one-loop experiment of §§30–32, fix an integer $L\ge1$ and $0<U<\infty$. Let $\widetilde\delta_N(J)$ denote the deficiency from the endpoint-augmented Poisson observation to the actual word on labels $J$, with a common kernel across $J$ and TV equal to half the $\ell^1$ distance. Then $\widetilde\delta_N([0,U])=\Theta_{L,U}(N^{-2})$. The same lower order holds on a fixed set of $2L+2$ labels in $[0,U]$, independent of $N$. Both statements apply to the literal payoff $aN-(a-b)P$ of this instance, where $P$ is the private edge count.
+
+Proof. Use $A=L-\tfrac12$, $B=L-1$ and $c_L(t)=At^2+Bt$ as in §32, with $t=\tau$. Write $v=t^{1/L}$, $u=vN^{-1/L}$, $h_N(v)=\sum_{j=0}^{L-1}u^j$, and $Z_\ast(v)=e^t h_N(v)^2$. The parsed physical weight for $(r,s,k)$ has private length $P=r+s+Lk$. The all-old word is unique and has weight one, so its probability is $1/Z$, where $Z$ is the physical normalizer. The observed payoff identifies $P$ because $a>b$. The payoff map and uniform sampling within each attained payoff fibre give exact common kernels in both directions, including at $t=0$. Contraction and composition give equality of the two deficiencies. The all-old word and the top payoff $aN$ have the same singleton mass. Theorem 32.1 gives the upper bound on the full interval.
+
+Let $m=r+s$, and for $0\le j<k$ put $d_j=m+Bk+j$. For feasible triples the coefficient ratio $D_N(m,k)$ is $\prod_{j<k}(1-d_j/N)$ and it is zero otherwise. Put $a_m(k)=\sum_{j<k}d_j$ and $b_m(k)=\sum_{i<j<k}d_i d_j$. Uniformly in $m,k$ for $N\ge2B$,
+
+$$
+D_N=1-a_m(k)/N+b_m(k)/N^2+E_N,\qquad
+|E_N|\le a_m(k)^3/(2N^3).
+$$
+
+In a feasible row this follows by the Bonferroni inequalities for the probability of no occurrence in independent Bernoulli trials of probabilities $d_j/N$. The error is bounded by the third elementary symmetric sum, at most $(a_m/N)^3/6$. In an infeasible row $k\ge1$ and $d_{k-1}=m+Lk-1\ge N$. For $x=a_m/N\ge1$, both $x-1$ and $b_m/N^2$ are in $[0,x^2/2]$, which gives the bound there as well.
+
+Under the reference law $\pi=\pi_{N,t}$, $M=R+S$ is independent of $K\sim\operatorname{Pois}(t)$. With $\alpha_N=\mathbb E_\pi a_M(K)$ and $\gamma_N=\mathbb E_\pi b_M(K)$ one has $Z/Z_\ast=\mathbb E_\pi D_N$. Since $a_m(k)=A(k)_2+(B+m)k\le(3L-2)k^2$, the second, fourth and sixth Poisson moments are bounded uniformly on $[0,U]$. Here $(k)_j$ denotes the falling factorial and $\mathbb E(K)_j=t^j$ by a shift of the Poisson sum. In particular $Z/Z_\ast\to1$ uniformly. Taking expectations in the coefficient expansion and then reciprocals gives
+
+$$
+F_N(v):=Z_\ast/Z
+=1+\alpha_N/N+(\alpha_N^2-\gamma_N)/N^2+O_{L,U}(N^{-3}).
+$$
+
+Independence gives $\alpha_N=c_L(t)+2t e(u)$ with $e(u)=\mathbb E_\pi R$. The finite geometric sum gives $e(u)=u/(1-u)-Lu^L/(1-u^L)=\sum_{j=1}^{L-1}u^j-Bu^L+O_L(u^{L+1})$ for $0\le u\le1/2$. For $L=1$ the mean is zero. In the second-order bracket we may replace $\alpha_N$ by $c_L(t)$ and $\gamma_N$ by $\mathbb E b_0(K)$ at a cost $O_{L,U}(u)$, because $\Pr(M>0)=O_L(u)$ and $b_m(k)\le a_m(k)^2/2$ uniformly in $m$.
+
+For $m=0$, summing squares of $Bk+j$ gives $\sum_{j<k}d_j^2=(B^2+B+\tfrac13)k^3-Ak^2+k/6$. Also $(k)_2^2=(k)_4+4(k)_3+2(k)_2$ and $k(k)_2=(k)_3+2(k)_2$. In $2b_0=a_0^2-\sum d_j^2$, the degree-four and degree-three coefficients after expectation are therefore $A^2$ and $4A^2+2AB-(B^2+B+\tfrac13)$. Subtracting $\mathbb E b_0(K)$ from $c_L(t)^2$ leaves quartic coefficient $A^2/2$ and cubic coefficient $-C_3$, where $C_3=B^2/2+B+1/3>0$. Combining the expansions yields
+
+$$
+F_N(v)=1+\frac{c_L(t)+2t\sum_{j=1}^{L-1}u^j}{N}
++\frac{d_{\le2}(t)-C_3t^3+(A^2/2)t^4}{N^2}
++O_{L,U}(N^{-2-1/L}),
+$$
+
+where $d_{\le2}$ is a polynomial of degree at most two and includes the term $-2Bt^2$ from the endpoint mean. The error bound follows from $N^{-3}+u/N^2+t u^{L+1}/N=O_{L,U}(N^{-2-1/L})$. At $t=0$, $F_N=1$. For $L=1$ the exact expression is $e^t/(1+t/N)^N$, with second-order polynomial $-t^3/3+t^4/8$.
+
+For any common kernel $Q$, write $\mathrm{old}$ for the all-old word or top payoff singleton as appropriate. Its scaled response is
+
+$$
+F_Q(v):=Z_\ast(v)(\pi_{N,v^L}Q)(\{\mathrm{old}\})
+=\sum_{r,s,k} Q((r,s,k),\{\mathrm{old}\})\,N^{-(r+s)/L}
+  \frac{v^{r+s+Lk}}{k!}.
+$$
+
+This series has nonnegative coefficients and converges at each finite $v\ge0$ by comparison with $Z_\ast(v)$. For step $\eta>0$ the finite forward difference is
+$\Delta_\eta^q f(0)=\sum_{j=0}^q(-1)^{q-j}\binom qj f(j\eta)$.
+On $v^d$ it equals $q!S(d,q)\eta^d$, where $S(d,q)$ counts partitions of $d$ elements into $q$ nonempty blocks. Indeed inclusion-exclusion counts the maps onto $q$ labelled elements. The formula includes $d=0$ with the constant monomial equal to one, and vanishes for $d<q$. Termwise differencing is valid on the finite set by absolute convergence, so $\Delta_\eta^q F_Q(0)\ge0$ for every $Q$.
+
+Take $q=2L+1$, with $\eta>0$ fixed and $q\eta\le U^{1/L}$. Use exactly the labels $t_j=(j\eta)^L$, $0\le j\le q$. If the maximum TV error there is $\varepsilon$, the singleton estimates and the difference sign imply
+
+$$
+\varepsilon\ge\frac{(-\Delta_\eta^q F_N(0))_+}{W_N},\qquad
+W_N=\sum_{j=0}^q\binom qj e^{(j\eta)^L}h_N(j\eta)^2
+\le 2^q e^U L^2
+$$
+
+for $N\ge U$. The difference kills all terms of degree at most $2L$ in $v$, including the entire order-$1/N$ bracket even with its fractional powers of $t$. With $L,U,\eta$ fixed, the expansion gives
+
+$$
+\lim_{N\to\infty} -N^2\Delta_\eta^q F_N(0)
+=q!\left[C_3 S(3L,q)\eta^{3L}-(A^2/2)S(4L,q)\eta^{4L}\right]=:D_\eta.
+$$
+
+The Stirling numbers are positive since $4L\ge3L\ge q$. Choosing $\eta^L\le C_3S(3L,q)/(A^2S(4L,q))$ makes $D_\eta\ge q!C_3S(3L,q)\eta^{3L}/2>0$, which is possible for every $U>0$. Taking the infimum over kernels gives the finite-label $\liminf N^2\widetilde\delta_N\ge D_\eta/(2^q e^U L^2)>0$. Restriction gives the same lower bound on $[0,U]$. This estimate allows arbitrary $N$-dependence of the common kernel. At $L=1$ the difference limit with its original sign is $-2\eta^3+9\eta^4/2$ and $W_N=(1+e^\eta)^3$ exactly. This gives the lower bound $(2\eta^3-9\eta^4/2)/(1+e^\eta)^3$ for $0<\eta<4/9$ with $3\eta\le U$. $\square$
+
+### 33.2. Large caps in the physical-to-augmented direction
+
+**Theorem 33.2 (Linear large-cap growth of the first-order coefficient).** Fix an integer $L\ge1$, and let $V(L,U)=\lim_{N\to\infty}N\delta_N([0,U])$ be the physical-to-augmented coefficient from Theorem 32.2, with the same value for the actual word and literal payoff. Let $\phi(z)=e^{-z^2/2}/\sqrt{2\pi}$. Then
+
+$$
+3A\phi(1)\le\liminf_{U\to\infty}\frac{V(L,U)}{U}
+\le\limsup_{U\to\infty}\frac{V(L,U)}{U}\le6A\phi(1).
+$$
+
+For all finite $U\ge0$, $V(L,U)\le\sqrt{(3AU+B)^2/2+6A^2U}$. The large-cap bounds take $N\to\infty$ at each fixed finite $U$ first.
+
+Proof. Use the variational formula of Theorem 32.2. In the unmarked row $(0,0,k)$ let $\rho_k=2A(k)_2+Bk$ be the rate to $(0,0,k+1)$, and set rates in the marked rows to zero. Truncating to $k\le J$ gives an admissible finite-support matrix, since $m=0<L$ for each active source. The residual field $F_t$ obtained by adding the full signed flow to $b_t$ is the uniform $\ell^1$ limit of these truncated fields on each fixed $[0,U]$. Indeed the norm of the omitted flow is bounded by $2\sum_{k>J}\rho_k U^k/k!$. Thus $V(L,U)\le\sup_{0\le t\le U} f(t)$ with $f(t)=\|F_t\|_1/2$.
+
+Only the unmarked coordinates remain. At $t>0$, incoming flow divided by $p_t(k)$ is $k\rho_{k-1}/t$ for $k\ge1$ and zero for $k=0$. Subtracting the outgoing rate and adding $c_L(t)-a_0(k)$ gives
+
+$$
+F_t(0,0,k)=p_t(k)\left[A\{t^2-3(k)_2+2(k)_3/t\}
++B\{t-2k+(k)_2/t\}\right]
+=p_t(k)\left[(3A+B/t)C_2(k;t)+(2A/t)C_3(k;t)\right],
+$$
+
+where $C_j(k;t)$ are the Poisson–Charlier polynomials defined by $e^{-tw}(1+w)^k=\sum_{j\ge0} C_j(k;t)w^j/j!$. In particular $C_2=(k)_2-2tk+t^2$ and $C_3=(k)_3-3t(k)_2+3t^2k-t^3$. At $t=0$, both $b_0$ and the flow vanish because the Poisson law is supported at zero and $\rho_0=0$.
+
+For $K\sim\operatorname{Pois}(t)$, the expectation of the product of the generating functions at $w$ and $z$ is $e^{twz}$. Coefficients can be compared by locally uniform absolute convergence, using the finite Poisson exponential moments. Consequently $\mathbb E C_2^2=2t^2$, $\mathbb E C_3^2=6t^3$ and $\mathbb E C_2 C_3=0$. Cauchy–Schwarz gives $f(t)\le\sqrt{(3At+B)^2/2+6A^2t}$, which is nondecreasing for $t\ge0$ and proves the finite-cap bound.
+
+Let $Z_t=(K-t)/\sqrt t$. Its characteristic function $\exp(t(e^{iw/\sqrt t}-1-iw/\sqrt t))$ tends to $e^{-w^2/2}$. The centered Poisson moments give $\mathbb E Z_t^2=1$ and $\mathbb E Z_t^4=3+1/t$, so $|Z_t^2-1|$ is uniformly integrable for $t\ge1$. Since $C_2(K;t)/t=Z_t^2-1-Z_t/\sqrt t$, its absolute mean tends to $\mathbb E|Z^2-1|=4\phi(1)$ for a standard normal $Z$. The last equality follows by integrating $(z^2-1)\phi(z)=-(z\phi(z))'$ on $[1,\infty)$, using symmetry and $\mathbb E(Z^2-1)=0$. After dividing $f(t)$ by $t$, the terms from $B/t$ and $(2A/t)C_3$ contribute at most $B/(\sqrt2 t)$ and $\sqrt6 A/\sqrt t$, respectively, by the second moments. Hence $f(t)/t\to6A\phi(1)$. On each fixed compact range $f$ is bounded by the finite-cap estimate. For any $\epsilon>0$, take $T$ so that $f(t)\le(6A\phi(1)+\epsilon)t$ for $t\ge T$. Taking the supremum on $[0,U]$ and then $U\to\infty$ proves the upper limit bound.
+
+For the lower bound take a fixed pair $0<x<y\le U$ with noninteger crossover $\zeta=(y-x)/\log(y/x)>1$ and put $d=\lfloor\zeta\rfloor+1$. The unmarked likelihood ratios in §32.4 converge to $(y/x)^{k-\zeta}$ at each fixed $k$. Both increase in $k$ on their common support, and the strict inequalities at $d-1,d$ yield the same cut $k\ge d$ for large $N$. Infeasible physical counts have zero mass at both labels. By (32.2) the first-order signed correction on marked rows and its total mass on unmarked rows both vanish. The factorial-moment shifts over $k\ge d$ used in §32.4 give $-R_t(d)$ for the correction on the cut, where
+
+$$
+R_t(d)=At^2[p_t(d-2)+p_t(d-1)]+Bt p_t(d-1).
+$$
+
+The reference-minus-physical pairwise TV gap is $(R_y(d)-R_x(d))/N+O_{L,U}(N^{-1-1/L})$. Contraction and the triangle inequality bound this gap by twice the maximum error of any common kernel at the pair. Taking $N\to\infty$ at the fixed labels after taking the deficiency infimum yields $V(L,U)\ge(R_y(d)-R_x(d))/2$.
+
+For large integers $n$, set $M=n+\tfrac13+n^{-1/2}$ and take $x=M-\sqrt n$, $y=M+\sqrt n$. Writing $\theta=\sqrt n/M$, the expansion $\log(y/x)=2(\theta+\theta^3/3+O(\theta^5))$ gives
+
+$$
+\zeta=M-\frac{n}{3M}+O(n^2/M^3)
+     =n+n^{-1/2}+O(n^{-1}).
+$$
+
+Thus $x>0$ and $n<\zeta<n+1$ for all sufficiently large $n$, and the strict crossover lies at cut $d=n+1$. For $j=n+i$ with $i\in\{-1,0\}$, Stirling's formula gives $\sqrt n\,p_x(j)\to\phi(1)$. Indeed with $v=(x-j)/j=-n^{-1/2}+O(n^{-1})$, one has $\log(\sqrt{2\pi j}\,p_x(j))=j(\log(1+v)-v)+O(j^{-1})\to-1/2$. Since $\sqrt n\log(y/x)\to2$ and $2+j-\zeta\to2+i$, the likelihood ratio identity gives
+
+$$
+\frac{y^2p_y(j)-x^2p_x(j)}{n}
+=\left(\frac{x}{n}\right)^2\sqrt n\,p_x(j)\,
+   \sqrt n\left[(y/x)^{2+j-\zeta}-1\right]\ \longrightarrow\ 2(2+i)\phi(1).
+$$
+
+The same identity with exponent $1+n-\zeta$ shows $yp_y(n)-xp_x(n)=O(1)$. Summing the two quadratic contributions yields $(R_y(n+1)-R_x(n+1))/(2n)\to3A\phi(1)$. For every sufficiently large real cap $U$, choose $n=\lfloor U-2\sqrt U\rfloor$. Then $n/U\to1$ and $y=n+\sqrt n+\tfrac13+n^{-1/2}\le U$. Applying the fixed-pair bound for each such cap and sending $U\to\infty$ gives the lower limit bound. This also covers $L=1$, where $B=0$. $\square$
+
+### 33.3. Sources and proof status
+
+These ordinary proofs use the one-loop witness and literal payoff of §§30–32. The authored notes are q61-poisson-second-order-sharp-obstruction-proof.txt and q61-poisson-large-interval-growth-proof.txt. Theorem 33.1 supplies the sharpness left open in §32.5. Determining the exact second-order deficiency coefficient and an exact large-cap slope are further questions. [Meyerovitch and Young, arXiv:2603.21449v1, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）
