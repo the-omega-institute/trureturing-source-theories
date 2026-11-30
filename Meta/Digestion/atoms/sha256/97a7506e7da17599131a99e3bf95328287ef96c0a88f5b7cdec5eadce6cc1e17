@@ -1,0 +1,11 @@
+**Four signed rotation labels.** Take $0<h<W$ with $\alpha=h/W$ irrational, write $j=W-h$ and $\beta=j/W$, and use shifts $(h,-j,-h,j)$ for labels $(a,b,c,d)$. The pairs $(a,b)$ and $(c,d)$ are the forward and inverse rotations, and $(a,c)$ and $(b,d)$ have tight two-cycles. All pass the width test. The full physical formula specializes to the maximum of the four pure rates and the four pair rates
+
+$$
+\beta t_a+\alpha t_b,\qquad
+\beta t_c+\alpha t_d,\qquad
+(t_a+t_c)/2,\qquad
+(t_b+t_d)/2 .
+$$
+
+At zero rewards $V=0$ and the tight edges are exactly the full closed guards. A positive mixture of the forward and inverse Lebesgue occupations has this entire optimal edge support and phase support $[0,W]$. A finite component-transition quotient would partition this phase support into cells on which enabled labels and their destination cells are constant. Choose a forward orbit avoiding $0,j,W$. Its unique forward label at every visited cell and the next cell would then be determined by that cell. The forward label sequence would be eventually periodic, contradicting its irrational wrap frequency $\alpha$. The full stationary label projection is given by the simplex and the single moment $hp_a-jp_b-hp_c+jp_d=0$.
+

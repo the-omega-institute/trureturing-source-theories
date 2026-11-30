@@ -1,0 +1,10 @@
+Writing $y$ for first minus second score and $m$ for their mean, the update is $F_s(y)=\operatorname{clip}_{[0,W]}(y+z_s)$ with mean increment $t_s-|y+z_s-F_s(y)|/2$. The free-endpoint payoff is the final $m-y/2$. Denote the limiting normalized physical maximum by $V(t)$. An uncut stationary occupation is a probability measure on the closed state-label edges $(y,s)$ with $y\in[a_s,b_s]$, whose source $y$ and target $y+z_s$ marginals agree. Let $p_s$ be its label masses. The following are equivalent.
+
+1. For every opposite-sign pair $z_i=A>0$, $z_j=-B<0$, one has $W\ge A+B$ if $A/B$ is irrational and $W\ge A+B-g$ otherwise, where $g$ is the positive generator of $A\mathbb Z+B\mathbb Z$ in the rational case.
+2. The set of projected vectors $p$ is exactly $\{p\ge0:\sum_s p_s=1,\ \sum_s z_s p_s=0\}$.
+3. For every reward vector $t$, the full physical value equals the static diagonal minimax bound
+
+   $$
+   U(t)=\min_{-1/2\le k\le1/2}\max_{s\in S}(t_s+kz_s).
+   $$
+

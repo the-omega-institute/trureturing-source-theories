@@ -1,0 +1,57 @@
+**Theorem 26.1 (Exact gain and recovery of the shortest accepting period).** Use the complete product-Bob construction of §22 on a finite primitive Alice graph with distinguished vertex $P$. Every mark ends at $P$ and has identical simulation matrix columns. Assume every simulation update weakly decreases the score mean and all simulation entries lie in $\mathbb Z[\sqrt2]$ with absolute conjugates bounded by an integer $D\ge1$. Assume there is a constant $C$ such that for every length there is an unmarked word from $P$ with simulation payoff at least $-C$ from zero. Use the two unmarked clock decorations and the clock mark of §22, with rational scale $0<\varepsilon<1/D$. A segment is a word from $P$ with exactly one mark, at the end. It is accepting if its simulation payoff from zero is zero. Write $n$ for the least accepting length if one exists.
+
+Put $\theta=\sqrt2-1$ and define the Pell denominators by $Q_0=1$, $Q_1=2$, and $Q_{k+2}=2Q_{k+1}+Q_k$. For any segment of physical length $m\ge1$, including its mark, the maximum unscaled clock gain from the restored profile $(0,1,1)$ is
+
+$$
+q(m)=\min\bigl(\{1\}\cup\{\operatorname{dist}(j\theta,\mathbb Z):j\in\mathbb Z,\ 1\le j<m\}\bigr)
+=\begin{cases}
+1 & m=1,\\
+\theta^{k+1} & Q_k<m\le Q_{k+1}.
+\end{cases}
+$$
+
+The normalized finite-horizon offline maxima from physical zero converge, for free Alice starts and for each prescribed Alice vertex. Their limit is zero in the absence of an accepting segment and is $v_n=\varepsilon q(n)/n$ otherwise. A clock decoration of a shortest accepting segment gives an optimal period, and no shorter legal period attains a positive value $v_n$. For an accepting length $n$, the exact value gives
+
+$$
+\left|\operatorname{Norm}_{\mathbb Q(\sqrt2)/\mathbb Q}(V)\right|
+=\frac{\varepsilon^2}{n^2},
+\qquad
+n=\frac{\varepsilon}{\sqrt{|\operatorname{Norm}(V)|}}.
+$$
+
+If $\varepsilon=a/b$ in lowest terms, the least common denominator of the rational coefficients of $V$ in the basis $(1,\sqrt2)$ is $bn/\gcd(a,n)$. In particular it is $bn$ at scale $1/b$.
+
+With the promise that an accepting length, if present, is at most $N\ge1$, absolute error strictly below $\varepsilon/(4\sqrt2\,N^2(N+1))$ permits unique recovery by nearest value among $0,v_1,\ldots,v_N$. Uniform bounded-length recovery has sharp cubic precision scale $\varepsilon/N^3$. Adjacent values within a Pell plateau have gaps of order $\varepsilon/m^3$, while at the jumps $m=Q_{k+1}$ the quantity $m^2(v_m-v_{m+1})/\varepsilon$ tends to $1/2$. For each fixed rational $0<\varepsilon<1$, every length is realized by primitive Alice and complete three-state Bob games over one fixed finite quadratic payoff alphabet. In these realizations the accumulation set of $n^2 V/\varepsilon$ as $n\to\infty$ is
+
+$$
+\left[\frac1{2\sqrt2},\,\frac{1+\sqrt2}{2\sqrt2}\right].
+$$
+
+**Proof.** The clock calculation of §22 gives the distance minimum and attains it by choosing the half-open representatives $\{j\theta\}$ before the final mark. The length-one gain is measured from the restored profile. From physical zero a single preparing clock mark has payoff zero.
+
+Let $P_0=0$, $P_1=1$ and give the $P_k$ the same recurrence as the $Q_k$. The initial conditions and $\theta^2+2\theta=1$ give
+
+$$
+Q_k\theta-P_k=(-1)^k\theta^{k+1},
+\qquad
+Q_kP_{k+1}-Q_{k+1}P_k=(-1)^k .
+$$
+
+For integers $0<j<Q_{k+1}$ and $h$, the determinant gives unique integers $u,v$ with $(j,h)=u(Q_k,P_k)+v(Q_{k+1},P_{k+1})$. The error is $\theta^{k+1}|u-\theta v|$. If $v>0$ then $u\le-1$, and if $v<0$ then $u\ge1$. Either gives $|u-\theta v|>1$. For $v=0$ the minimum is attained only at $u=1$. Thus the unique minimizing record on the plateau is $(Q_k,P_k)$, with the next record first available at $m=Q_{k+1}+1$.
+
+After every mark the product scores return to the profile of §22 up to a scalar. A length-$m$ segment with negative simulation payoff has gain at most $-1/(Dm)+\varepsilon/m<0$ by the integral norm bound of §22. An accepting segment has best rate $\varepsilon q(m)/m$, strictly decreasing with $m$ because $q$ is positive and nonincreasing. The bounded first-mark and suffix estimates of §22 give the upper bound at every horizon. The preparation words give rate at least zero, and repeating a shortest accepting segment gives $v_n$ with bounded error from physical zero, including partial last copies. A fixed Alice connector transfers these lower bounds to each prescribed start. Any repeated period of positive optimal rate can be cut cyclically at its marks. Its rate is the length-weighted mean of its segment rates, so each segment must itself have length $n$ and attain $v_n$.
+
+Every $q(n)$ is a unit of $\mathbb Z[\sqrt2]$, since $\operatorname{Norm}(\theta)=-1$. Its two integral coefficients are coprime. Scaling this unit by $a/(bn)$ gives the stated norm and denominator. In the compiler of §22 the scale $1/b$ is available uniformly with an integer $b>D$.
+
+The formula $Q_k=((1+\sqrt2)^{k+1}-(-\theta)^{k+1})/(2\sqrt2)$ follows from the recurrence. The first and last values of $m q(m)$ on a plateau are $(Q_k+1)\theta^{k+1}$ and $Q_{k+1}\theta^{k+1}$, and the mesh is $\theta^{k+1}$. This proves the accumulation interval and gives $m q(m)>1/(2\sqrt2)$ for all $m$, including $m=1$. The adjacent gap is
+
+$$
+v_m-v_{m+1}
+=\frac{\varepsilon q(m)}{m(m+1)}
++\frac{\varepsilon(q(m)-q(m+1))}{m+1}.
+$$
+
+The first term exceeds $\varepsilon/(2\sqrt2\,m^2(m+1))$ and is at most $\varepsilon/(m^2(m+1))$ by §22. At $m=Q_{k+1}$ the second term is $\varepsilon(1-\theta)\theta^{k+1}/(m+1)$, giving the quadratic jump limit. The gap to zero is $v_N>\varepsilon/(2\sqrt2\,N^2)$, so every candidate pair is separated by more than twice the stated tolerance. For large $N$, at least one adjacent pair starting at $N-2$ or $N-1$ lies within a plateau. Its midpoint is ambiguous at half its exact gap, of cubic order.
+
+To realize these lengths, use an Alice $n$-cycle based at $P$ with only its last edge marked, a zero unmarked loop at $P$, and unmarked connectors of simulation cost $-1$ for all ordered vertex pairs. The cycle has simulation cost zero and the one-state simulation loses exactly the number of connectors. Thus the shortest accepting length is $n$, including the marked loop when $n=1$. The complete three-state clock and Alice connectors give common connecting length one. All weights come from the fixed scaled clock entries with shifts $0$ and $-1$. This realizes the ambiguous pairs over a common alphabet. For the literal inc–halt instance, the rank-one reset and scaling of §22 preserve the tight guard, successor and shortest length $19$. Since $Q_3=12$, $P_3=5$ and $Q_4=29$, its clocked physical value is $\varepsilon(17-12\sqrt2)/19$. $\square$
+

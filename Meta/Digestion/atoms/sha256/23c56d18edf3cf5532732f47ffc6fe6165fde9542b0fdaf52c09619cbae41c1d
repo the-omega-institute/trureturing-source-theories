@@ -1,0 +1,21 @@
+**Exact strict gap at $W=3/4$.** Take only the labels $+$ and $-$, with shifts $\theta$ and $\theta-1$ and rewards zero. The irrational pair needs width $1$, and $U=0$. Apply the first-strict-clip reduction of §16 and q61-full-guard-pair-proof.txt, §4. The endpoint graph has the following edges, with costs given by overshoot before division by two.
+
+$$
+\begin{array}{c|c|c|c}
+\text{start}&\text{end}&\text{word}&\text{overshoot}\\ \hline
+0&0&-&1-\theta\\
+0&W&++&2\theta-W\\
+0&0&+-&1-2\theta\\
+W&W&+&\theta\\
+W&0&--&2-2\theta-W\\
+W&W&-++&3\theta-1\\
+W&0&-+-&2-3\theta-W
+\end{array}
+$$
+
+Each listed word clips strictly for the first time at its last move. Finite uncut depth bounds the incomplete ends, and cycle decomposition gives the minimum mean overshoot over the four loops and two simple two-edge cycles. The cycle using $++$ and $--$ has mean overshoot $1/8$. Each loop has mean overshoot greater than $1/15$, using $2/5<\theta<5/12$. The remaining cycle has mean overshoot $(1/2-\theta)/5<1/50$. Its actual five-letter period $++-+-$ starts and returns at physical phase zero. Repeating it attains
+
+$$
+V=\frac{\theta-1/2}{10}=\frac{\sqrt2}{10}-\frac3{20}<U=0.
+$$
+
