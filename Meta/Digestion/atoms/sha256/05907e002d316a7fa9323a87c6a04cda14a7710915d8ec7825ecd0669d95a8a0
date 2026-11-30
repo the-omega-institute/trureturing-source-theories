@@ -1,0 +1,22 @@
+**Proposition 68.3 (Uniform one-copy trace estimate).** Under Lemma 68.1 with $0<S\le Q$, for $0<t<1$,
+$$
+\|\Omega(t)-R(t)\|_1\le 3t+2\sqrt d\,\log\frac{1}{1-t}.
+$$
+If $a>g$, then $b(t)\ge t(a-g)$ and for $0<t\le1/2$ the squared trace score satisfies
+$$
+\frac{\|\Omega(t)-R(t)\|_1^2}{b(t)}
+\le (3+4\sqrt d)^2\frac{t}{a-g}.
+$$
+
+**Proof.** Since $Q-tS\ge(1-t)S$, operator monotonicity of $\log$ gives $\log S+H(t)\le\log(Q-tS)+H(t)-\log(1-t)I$. Eigenvalue monotonicity and scalar exponentiation give $\operatorname{Tr}\Omega_0(t)\le t\operatorname{Tr}\Omega_1(t)/(1-t)$, so the rare mass is at most $t$. Also $r=\operatorname{Tr}P Q^{-1/2}SQ^{-1/2}\le1$.
+
+Let $Q_s=Q-sS$, $A_s=\sqrt{Q_s}Q^{-1/2}$ and $L_s=\mathrm D(\sqrt{\cdot})_{Q_s}[S]$. From $A_s^\dagger A_s\le I$ we have $\|A_s\|_\infty\le1$. The Sylvester equation $\sqrt{Q_s}L_s+L_s\sqrt{Q_s}=S$ gives
+$$
+(L_s Q_s^{-1/2})_{ij}
+=\frac{\sqrt{q_i(s)}}{\sqrt{q_i(s)}+\sqrt{q_j(s)}}(C_s)_{ij},
+\qquad C_s=Q_s^{-1/2}S Q_s^{-1/2}\le I/(1-s)
+$$
+in the $Q_s$-eigenbasis. Each coefficient is in $[0,1]$, so the Hilbert–Schmidt norm of $L_s Q_s^{-1/2}$ is at most $\sqrt d/(1-s)$. Since $A'_s=-L_s Q_s^{-1/2}A_s$, integration bounds $\|A_t-I\|_\infty$ by $\sqrt d\log(1/(1-t))$. The common return $A_t P A_t^\dagger$ differs from $P$ by at most $2\|A_t-I\|_\infty$ in trace norm, by subtracting the two factors successively and using $\|P\|_1=1$. The common optimizer is $P-\Omega_0(t)$. Adding the rare-block error and the change of the optimizer's common block costs at most $2\operatorname{Tr}\Omega_0(t)+tr\le3t$.
+
+The value $b$ is convex on $[0,1)$. Use a convex combination of two minimizing states as a competitor for the combined reference and apply joint convexity of relative entropy. At $t=0$, only the common flag can carry mass for finite relative entropy, and $0\oplus P$ attains $b(0)=0$. The right derivative in Lemma 68.1 gives the supporting line $b(t)\ge t(a-g)$. The score estimate follows from $\log(1/(1-t))\le2t$ for $t\le1/2$. The construction of Theorem 68.2 can therefore preserve a vanishing one-copy score along its faithful sequence.
+

@@ -1,0 +1,28 @@
+**Lemma 68.1 (Exact marginal minimum and first variations).** Let $b(t)$ be the minimum of $D(\rho\Vert\sigma(t))-D(P\Vert Q)$ over states with $\Phi(\rho)=P$. The minimizer $\Omega(t)=\Omega_0(t)\oplus\Omega_1(t)$ is unique and faithful. With $H_0=\log P-\log Q$, define
+$$
+W=\exp(\log S+H_0),\qquad g=\operatorname{Tr}W,\qquad
+r=\operatorname{Tr}Y,\qquad a=\operatorname{Tr}P\,\mathrm D\log_Q[S],
+$$
+where $\mathrm D\log_Q$ is the Fréchet derivative of $\log$ at $Q$. At fixed $P,Q,S$, as $t\downarrow0$,
+$$
+\begin{aligned}
+b(t)&=t(a-g)+O(t^2),\qquad \Omega_0(t)=tW+O(t^2),\\
+-2\log F(\Omega(t),R(t))&=t[g+r-2F(W,Y)]+O(t^2).
+\end{aligned}
+$$
+
+**Proof.** The feasible set is compact, and for faithful $\sigma(t)$ the objective is continuous with $0\log 0=0$. Dephasing the flag preserves the marginal and decreases the objective by $D(\rho\Vert\operatorname{dephase}(\rho))$, by expanding the entropy traces against block diagonal logarithms. A minimizer is faithful. Indeed, mixing a singular minimizer with $(P/2)\oplus(P/2)$ gives an admissible line on which the zero eigenvalues become positive and of order the mixing weight. This follows from the lower bound by the mixing weight times the least eigenvalue of the faithful competitor, and the upper bound by Weyl's eigenvalue inequality. The corresponding terms of $\operatorname{Tr}\rho\log\rho$ have right derivative $-\infty$ at zero mixing weight. The positive eigenvalues contribute $O(\text{mixing weight})$ by Weyl's inequality and smoothness away from zero, and the reference term is affine. A faithful block diagonal minimizer satisfies the first variation in all block directions $V\oplus(-V)$, so its block log differences from $\sigma(t)$ equal one Hermitian multiplier $H(t)$. For every competing state of marginal $P$ this gives
+$$
+D(\rho\Vert\sigma(t))-D(P\Vert Q)
+=D(\rho\Vert\Omega(t))+\operatorname{Tr}P(H(t)-H_0).
+$$
+Here the log difference on the full space is the lift of $H(t)$, so the identity also applies to off-diagonal and singular competitors. Relative entropy vanishes only for identical states, yielding uniqueness and $b(t)=\operatorname{Tr}P(H(t)-H_0)$.
+
+At $t=0$, the sum of $t\exp(\log S+H)$ and $\exp(\log(Q-tS)+H)$ equals $P$ at $H=H_0$. Its derivative in $H$ there is $\mathrm D\exp_{\log P}$, whose entrywise coefficients in a $P$-eigenbasis are the positive logarithmic means of the eigenvalues of $P$. The real analytic implicit function theorem gives an analytic $H(t)$ solving this sum equation near zero. For positive $t$ the resulting blocks are faithful, and the log-difference identity identifies their direct sum with the exact minimizer. Differentiating the trace of the matching equation gives $0=g+\operatorname{Tr}P(H'(0)-\mathrm D\log_Q[S])$. This yields the expansion of $b(t)$ and the rare block has the stated expansion by analyticity.
+
+The common blocks at $t=0$ both equal $P$. Their trace slopes are $-g$ and $-r$ since their rare masses are $tg+O(t^2)$ and $tr$. At $(P,P)$, the differential of $F$ in directions $(V,U)$ is $(\operatorname{Tr}V+\operatorname{Tr}U)/2$. Indeed, $F$ is smooth on positive definite pairs by the positive square-root formula, it is symmetric, and $F(P+sV,P+sV)=\operatorname{Tr}(P+sV)$. Additivity across the flags and joint homogeneity give
+$$
+F(\Omega(t),R(t))=1-\tfrac t2[g+r-2F(W,Y)]+O(t^2).
+$$
+Expanding the logarithm proves the last claim.
+
