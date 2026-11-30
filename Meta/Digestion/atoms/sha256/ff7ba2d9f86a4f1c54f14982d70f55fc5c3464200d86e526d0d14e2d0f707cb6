@@ -1,0 +1,27 @@
+**Theorem 29.3 (Faithful composite testing at the overlap scale).** Write $\beta_{b,N}$ for either the joint or retained optimum of the faithful experiment, and $\beta_{1,N}$ for its corresponding endpoint optimum. For $d_N=N(1-b)/2$ and $d_N\le\varepsilon\le1$,
+
+$$
+\beta_{1,N}\bigl(\min\{1,\varepsilon+d_N\}\bigr)-d_N
+\le\beta_{b,N}(\varepsilon)\le\beta_{1,N}(\varepsilon-d_N)+d_N.
+$$
+
+If $q_N\to0$, $d_N=o(q_N)$ and $\varepsilon_N/q_N\to s\in(0,\infty)$, then
+
+$$
+\frac{\beta_{\mathrm{joint},b,N}(\varepsilon_N)}{q_N}
+\longrightarrow\frac{(\sqrt 2-\sqrt s)_+^2}{2},\qquad
+\frac{\beta_{\mathrm{ret},b,N}(\varepsilon_N)}{q_N}
+\longrightarrow1.
+$$
+
+Proof. The trace-norm bounds of Theorem 29.1 give probability changes of at most $d_N$ for each effect and each label on the same physical spaces. A faithful-feasible effect is endpoint-feasible at the enlarged allowance, giving the lower bound. For the upper bound use the common endpoint-optimal effect at $\varepsilon'=\varepsilon-d_N$, lifted to the physical space. For $h<1$ this uses the tilted projection when $\varepsilon'<h$ and the effect $(1-\varepsilon')F/(1-h)$ when $\varepsilon'\ge h$. At $h=1$ use $(1-\varepsilon')E$. The retained test randomizes on the all-plus event at the same stricter allowance.
+
+For $r=\varepsilon/q_N$ the scaled endpoint joint expression is exactly
+
+$$
+\frac{\beta_{\mathrm{joint},1,N}(r q_N)}{q_N}
+=\left(\sqrt{1-rq_N}-\sqrt{r(u_N-q_N)}\right)_+^2.
+$$
+
+Since $t_N\le q_N^2$, one has $u_N-q_N=1/2+O(q_N)$. The scaled joint expression differs from $(1-\sqrt{r/2})_+^2$ by $O_R(q_N)$ uniformly for $0\le r\le R$ with fixed $R<\infty$, using the square roots on the displayed arguments and the Lipschitz bound for the squared positive part on bounded intervals. The scaled retained expression is $1-rq_N$. The comparison shifts $r$ by at most $d_N/q_N$ and allows an additive error of $d_N/q_N$ in scaled cost. For the stated sequences both shifted arguments tend to $s$ and continuity gives the limits, including at $s=2$. For $s>2$ the stricter allowance eventually exceeds $h_N$ since $h_N/q_N\to2$, so the faithful joint cost is at most $d_N$.
+

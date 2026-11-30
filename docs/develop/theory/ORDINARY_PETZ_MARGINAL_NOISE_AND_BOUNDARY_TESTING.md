@@ -3871,3 +3871,112 @@ The ordinary partial-trace recovery formula is the finite-dimensional specializa
 This chapter records the repo-derived mathematical proof *Exact collective reverse deficiency for a two-flag ordinary Petz experiment*, research file `petz-recovered-reference-collective-deficiency.txt` (SHA-256 `758cc1a8b5b8c4625d958b7e813af0d960cddb725173683cfb1ebc3ad11934cb`), approved in independent read-only Codex CLI review `6b0ce052a46b2e23a86e4fed`, attempt 1. The single-copy identities have uncompiled Lean drafts, including `PetzRecoveredReferenceLoss.draft.lean`, and binary kernel development is separate. The validation here is mathematical review. The general $C(2)=6$ question remains open.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 29. Large-window reverse deficiency and composite testing for three Petz labels
+
+Use the source $\rho$, the ordinary Petz recovery $Y$, and the recovery $\widetilde Y$ with the reference flags swapped, as in §28 and Theorem 28.4. A single label specifies all $N$ copies. The retained system is the output of $T^{\otimes N}$. The reverse deficiency is the infimum over one CPTP decoder of its maximum error over the labels, measured in the full trace norm $\|H\|_1=\operatorname{Tr}|H|$. [Theory PR #87](https://github.com/the-omega-institute/trureturing-source-theories/pull/87)
+
+At the auxiliary pure endpoint $b=1$ of §28, controlled $X$ on the minus flag leaves the source fixed and gives a common fair flag independent of the qubit. On discarding that flag the source vector is $|+\rangle^{\otimes N}$ and the alternatives tensor the vectors $\sqrt{(1+c)/2}|+\rangle\pm\sqrt{(1-c)/2}|-\rangle$. Their squared overlaps with the source and their mutual inner product are, respectively,
+
+$$
+q_N=\left(\frac{1+c}{2}\right)^N,\qquad t_N=c^N,\qquad c=\sqrt{1-a^2}.
+$$
+
+In the retained $X$-basis laws, the event that all copies are plus gives $(1,0)$ for the source and $(q_N,1-q_N)$ for both recoveries. Given that event or its complement, the corresponding conditional recovered law reconstructs the original diagonal states for all labels. On the joint side the fair flags can be reinserted and the controlled conjugation inverted. These exact channels in both directions preserve testing by effect pullback and reverse deficiency by composition and trace-norm contractivity. We may restrict to the span of the joint target vectors. For decoding, compress to the span and send the complement to a fixed density in it. For testing, compress effects and lift them by zero extension.
+
+Write $(q,t)=(q_N,t_N)$ at finite $N$ and use $(q,t)=(e^{-\lambda/2},e^{-\lambda})$ in the limiting experiment of Theorem 28.4. Put $u=(1+t)/2$, $v=(1-t)/2$ and $h=q/u$, with subscripts $N$ for the physical endpoint. The normalized sum and difference of the alternative vectors give orthonormal vectors $|E\rangle,|O\rangle$, with alternatives $\sqrt u\,|E\rangle\pm\sqrt v\,|O\rangle$. The source has vector $|p\rangle=\sqrt h\,|E\rangle+\sqrt{1-h}\,|F\rangle$ since its overlaps with the alternatives are equal and positive. Here $|F\rangle$ is the normalized orthogonal source component when $h<1$. Write $P,Q_\pm$ for the three densities and $E,O,F$ for the direction projectors. AM–GM gives $t_N\le q_N^2$. Strict convexity of $x\mapsto x^N$ on $[c,1]$ for $N>1$ gives $q_N<u_N=(1+t_N)/2$. For $N=1$ one has $q_1=u_1$ and the target span is two-dimensional, with $P=E$.
+
+**Theorem 29.1 (Uniform large-window reverse deficiency).** For the reduced endpoint experiment let $\delta_3(q,t)$ be the three-label reverse deficiency. For $0<q<1$, $0\le t\le q^2$ and $q\le u$, it satisfies
+
+$$
+\begin{aligned}
+L(q,t)&=\frac{1-t+(1+t)q(1-h)}{1+uq}\le\delta_3(q,t),\\
+\delta_3(q,t)&\le\max\left\{1,\frac q2+\sqrt{1-t^2+q^2(v-t/2)^2}\right\},\\
+1+\frac q2-\frac72q^2&\le\delta_3(q,t)\le1+\frac q2+\frac18q^2.
+\end{aligned}
+$$
+
+The largest two-label deficiency is $\sqrt{1-t^2}$. At $N=1$ the three-label deficiency equals this value. In the iterated critical window, first take the limit of Theorem 28.4 at fixed $\lambda$ and then send $\lambda$ to infinity. The limiting three-label value is $1+\tfrac12 e^{-\lambda/2}+O(e^{-\lambda})$. For the faithful physical experiment, write $\delta_{3,b,N}$ for the three-label value and $\delta_{2,b,N}^{\max}$ for the largest pair value. As $q_N\to0$ with $N(1-b)=o(q_N)$,
+
+$$
+\delta_{3,b,N}=1+\tfrac12 q_N+o(q_N),\qquad
+\frac{\delta_{3,b,N}-\delta_{2,b,N}^{\max}}{q_N}
+=\frac12+O\left(q_N+\frac{N(1-b)}{q_N}\right).
+$$
+
+Proof. When $h=1$, one may adjoin a direction $F$ for the bounds because compression with a fixed replacement density and inclusion in the larger space give equal optima. For preparations $A,B$ on outcomes $0,1$ let $W=qA+(1-q)B$ and let $e$ be their worst error. The effect estimate $|\operatorname{Tr}SH|\le\|H\|_1/2$ for $0\le S\le I$ and traceless Hermitian $H$ gives $\operatorname{Tr}FA\ge1-h-e/2$. Applying it with $Q_+,Q_-$ to their respective contrasts with $W$ and averaging gives
+
+$$
+e\ge2\bigl(1-\operatorname{Tr}W(uE+vO)\bigr)
+\ge 1-t+(1+t)\operatorname{Tr}FW
+\ge 1-t+(1+t)q(1-h-e/2).
+$$
+
+The middle bound uses $u\ge v$ and $\operatorname{Tr}W(E+O)\le1-\operatorname{Tr}WF$. This yields $L(q,t)$. For the upper bound choose $A=(E+F)/2$ and $B=uE+vO$. The source error is $1$ since $A-P$ has eigenvalues $\pm1/2$ in the even span. The $F$ component of $W-Q_\pm$ contributes $q/2$. The $E,O$ block has diagonal $(-qt/2,-qv)$, off-diagonal $\mp\sqrt{uv}$, and negative determinant $v(q^2t/2-u)$. Its eigenvalues have opposite signs, so their difference is the square root in the upper bound. The identity
+
+$$
+L(q,t)-(1+q/2)=
+\frac{-t(1-q/2)-(2+u/2)q^2}{1+uq}
+$$
+
+and $0\le t\le q^2$, $u\le1$ give the uniform lower estimate. Since $|v-t/2|=|1/2-t|\le1/2$, the upper estimate follows from $\sqrt{1+q^2/4}\le1+q^2/8$.
+
+The recovered pair has identical retained laws and joint distance $2\sqrt{1-t^2}$, so the triangle inequality and the midpoint preparation give its exact deficiency. Each source–recovery pair has the value of Theorem 28.2. It is below $\sqrt{1-q^2}\le\sqrt{1-t^2}$ because $(1+q)^2(1-q^2)-(1-q)(1+3q)=(1-q)q^2(3+q)>0$. At $N=1$ the preparations $E,O$ give source error zero and the recovered midpoint $uE+vO$ in the physical two-dimensional span, attaining the pair floor. Since $1-\sqrt{1-t^2}=O(q^4)$ uniformly, the endpoint excess over the largest pair is $q/2+O(q^2)$. Substituting $q=e^{-\lambda/2}$ gives the iterated limit.
+
+For the faithful comparison, the one-copy changes in full trace norm when replacing $b$ by $1$ are $1-b$ for the source and $c(1-b)$ for either recovery by the block formulas of §28. Tensor telescoping bounds each target change by $N(1-b)$ and partial trace gives the same marginal bound. For each decoder the two maximum errors differ by at most $2N(1-b)$ by contractivity and the triangle inequality. Infima preserve this bound for the three labels and for each pair, and taking the largest pair value preserves it again. Applying the uniform endpoint estimates yields the faithful assertions in the actual overlap scale $q_N$.
+
+**Theorem 29.2 (Exact endpoint composite type-II errors).** Use one effect $S$ to accept the source against both recoveries. For $0\le\varepsilon\le1$, the type-I error is $1-\operatorname{Tr}SP$ and the type-II error is $\max_{\pm}\operatorname{Tr}SQ_\pm$ on the joint system, with the analogous definitions on the retained system. Minimize type-II subject to type-I at most $\varepsilon$. The endpoint optima for every $N\ge1$ are
+
+$$
+\beta_{\mathrm{joint},1,N}(\varepsilon)
+=u\left(\sqrt{(1-\varepsilon)h}-\sqrt{\varepsilon(1-h)}\right)_+^2,\qquad
+\beta_{\mathrm{ret},1,N}(\varepsilon)=q(1-\varepsilon),
+$$
+
+where $z_+=\max(z,0)$ and $(q,t)=(q_N,t_N)$.
+
+Proof. Averaging $S$ with its conjugate under the sign flip of $|O\rangle$ preserves source acceptance and makes both alternative acceptances equal to their previous average. Thus the minimax cost is the simple cost against $uE+vO$. Compression to the even span preserves source acceptance and only decreases the cost, which becomes $ux$ with $x=\langle E|S|E\rangle$. Let $\gamma=1-\varepsilon$ and $y=\langle p|S|p\rangle\ge\gamma$. Splitting the overlap using $S$ and $I-S$ and applying Cauchy–Schwarz to their positive square roots gives
+
+$$
+\sqrt h\le\sqrt{xy}+\sqrt{(1-x)(1-y)}.
+$$
+
+When $0<h<1$ and $\varepsilon<h$, the right side is the cosine of the difference of $\arccos\sqrt x$ and $\arccos\sqrt y$. Hence $\arccos\sqrt x\le\arccos\sqrt h+\arccos\sqrt\gamma<\pi/2$. The resulting lower bound on $x$ is attained by projection onto $\sqrt\gamma\,|p\rangle+\sqrt{1-\gamma}\,|p_\perp\rangle$, where $|p_\perp\rangle=-\sqrt{1-h}\,|E\rangle+\sqrt h\,|F\rangle$. This effect has source acceptance $\gamma$ and $E$ acceptance $(\sqrt{\gamma h}-\sqrt{(1-\gamma)(1-h)})^2$. For $h<1$ and $\varepsilon\ge h$, the effect $\gamma F/(1-h)$ is feasible and gives zero cost. At $h=1$ the source density is $E$ and the effect $\gamma E$ gives cost $u\gamma$ in the two-dimensional experiment. The retained law forces acceptance at outcome $0$ to be at least $\gamma$. Accepting with probability $\gamma$ there and rejecting outcome $1$ attains $q\gamma$.
+
+**Theorem 29.3 (Faithful composite testing at the overlap scale).** Write $\beta_{b,N}$ for either the joint or retained optimum of the faithful experiment, and $\beta_{1,N}$ for its corresponding endpoint optimum. For $d_N=N(1-b)/2$ and $d_N\le\varepsilon\le1$,
+
+$$
+\beta_{1,N}\bigl(\min\{1,\varepsilon+d_N\}\bigr)-d_N
+\le\beta_{b,N}(\varepsilon)\le\beta_{1,N}(\varepsilon-d_N)+d_N.
+$$
+
+If $q_N\to0$, $d_N=o(q_N)$ and $\varepsilon_N/q_N\to s\in(0,\infty)$, then
+
+$$
+\frac{\beta_{\mathrm{joint},b,N}(\varepsilon_N)}{q_N}
+\longrightarrow\frac{(\sqrt 2-\sqrt s)_+^2}{2},\qquad
+\frac{\beta_{\mathrm{ret},b,N}(\varepsilon_N)}{q_N}
+\longrightarrow1.
+$$
+
+Proof. The trace-norm bounds of Theorem 29.1 give probability changes of at most $d_N$ for each effect and each label on the same physical spaces. A faithful-feasible effect is endpoint-feasible at the enlarged allowance, giving the lower bound. For the upper bound use the common endpoint-optimal effect at $\varepsilon'=\varepsilon-d_N$, lifted to the physical space. For $h<1$ this uses the tilted projection when $\varepsilon'<h$ and the effect $(1-\varepsilon')F/(1-h)$ when $\varepsilon'\ge h$. At $h=1$ use $(1-\varepsilon')E$. The retained test randomizes on the all-plus event at the same stricter allowance.
+
+For $r=\varepsilon/q_N$ the scaled endpoint joint expression is exactly
+
+$$
+\frac{\beta_{\mathrm{joint},1,N}(r q_N)}{q_N}
+=\left(\sqrt{1-rq_N}-\sqrt{r(u_N-q_N)}\right)_+^2.
+$$
+
+Since $t_N\le q_N^2$, one has $u_N-q_N=1/2+O(q_N)$. The scaled joint expression differs from $(1-\sqrt{r/2})_+^2$ by $O_R(q_N)$ uniformly for $0\le r\le R$ with fixed $R<\infty$, using the square roots on the displayed arguments and the Lipschitz bound for the squared positive part on bounded intervals. The scaled retained expression is $1-rq_N$. The comparison shifts $r$ by at most $d_N/q_N$ and allows an additive error of $d_N/q_N$ in scaled cost. For the stated sequences both shifted arguments tend to $s$ and continuity gives the limits, including at $s=2$. For $s>2$ the stricter allowance eventually exceeds $h_N$ since $h_N/q_N\to2$, so the faithful joint cost is at most $d_N$.
+
+**Proposition 29.4 (Positive very small type-I allowance).** At zero allowance both faithful optima equal $1$, while both pure endpoint optima equal $q_N$. There are strictly positive allowances $\varepsilon_N=o(q_N)$ for which both faithful optima tend to $1$ even along paths with $q_N\to0$ and $d_N=o(q_N)$.
+
+Proof. For a full-rank source $A$, $\operatorname{Tr}(I-S)A=0$ forces $S=I$. At the endpoint set $\varepsilon=0$ in Theorem 29.2. For $0<b<1$, let $m_N=((1-b)/4)^N$ be the least eigenvalue of the faithful joint source and set $\varepsilon_N=q_Nm_N>0$. On the retained space the least source eigenvalue is $((1-b)/2)^N\ge m_N$. Thus on either space every feasible $S$ has $\operatorname{Tr}(I-S)\le\varepsilon_N/m_N=q_N$. Every alternative density $B$ obeys $B\le I$, so $\operatorname{Tr}SB\ge1-q_N$. The identity effect gives the upper bound $1$. The fact that $q_N\to0$ forces $N\to\infty$ since $q_N>2^{-N}$. Thus $m_N\le4^{-N}\to0$, proving $\varepsilon_N/q_N\to0$ even under the additional condition $d_N=o(q_N)$.
+
+### 29.5 Sources and scope
+
+This chapter records the mathematical proofs from the repo-derived research note *petz-three-state-large-window.txt* (SHA-256 1d5261f52ca48646de2699d3febdbbd0af142c57e4f65722b20793a6feaae88a). Independent analytic review 6b0ce56c2e49d3d705ab52cb, attempt 1, checked the bounds and formulas and identified the two-dimensional one-copy case and the zero-cost effect branch in the faithful comparison. Both corrections are included here. Lean formalization and frozen coverage of the four claims remain outstanding. The exact three-label deficiency above the pair floor and its next asymptotic coefficient remain open here, as does the general faithful testing limit below the overlap scale.
+
+## 追加锚（本行以下为增补区）

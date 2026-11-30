@@ -1,0 +1,14 @@
+## 29. Large-window reverse deficiency and composite testing for three Petz labels
+
+Use the source $\rho$, the ordinary Petz recovery $Y$, and the recovery $\widetilde Y$ with the reference flags swapped, as in §28 and Theorem 28.4. A single label specifies all $N$ copies. The retained system is the output of $T^{\otimes N}$. The reverse deficiency is the infimum over one CPTP decoder of its maximum error over the labels, measured in the full trace norm $\|H\|_1=\operatorname{Tr}|H|$. [Theory PR #87](https://github.com/the-omega-institute/trureturing-source-theories/pull/87)
+
+At the auxiliary pure endpoint $b=1$ of §28, controlled $X$ on the minus flag leaves the source fixed and gives a common fair flag independent of the qubit. On discarding that flag the source vector is $|+\rangle^{\otimes N}$ and the alternatives tensor the vectors $\sqrt{(1+c)/2}|+\rangle\pm\sqrt{(1-c)/2}|-\rangle$. Their squared overlaps with the source and their mutual inner product are, respectively,
+
+$$
+q_N=\left(\frac{1+c}{2}\right)^N,\qquad t_N=c^N,\qquad c=\sqrt{1-a^2}.
+$$
+
+In the retained $X$-basis laws, the event that all copies are plus gives $(1,0)$ for the source and $(q_N,1-q_N)$ for both recoveries. Given that event or its complement, the corresponding conditional recovered law reconstructs the original diagonal states for all labels. On the joint side the fair flags can be reinserted and the controlled conjugation inverted. These exact channels in both directions preserve testing by effect pullback and reverse deficiency by composition and trace-norm contractivity. We may restrict to the span of the joint target vectors. For decoding, compress to the span and send the complement to a fixed density in it. For testing, compress effects and lift them by zero extension.
+
+Write $(q,t)=(q_N,t_N)$ at finite $N$ and use $(q,t)=(e^{-\lambda/2},e^{-\lambda})$ in the limiting experiment of Theorem 28.4. Put $u=(1+t)/2$, $v=(1-t)/2$ and $h=q/u$, with subscripts $N$ for the physical endpoint. The normalized sum and difference of the alternative vectors give orthonormal vectors $|E\rangle,|O\rangle$, with alternatives $\sqrt u\,|E\rangle\pm\sqrt v\,|O\rangle$. The source has vector $|p\rangle=\sqrt h\,|E\rangle+\sqrt{1-h}\,|F\rangle$ since its overlaps with the alternatives are equal and positive. Here $|F\rangle$ is the normalized orthogonal source component when $h<1$. Write $P,Q_\pm$ for the three densities and $E,O,F$ for the direction projectors. AM–GM gives $t_N\le q_N^2$. Strict convexity of $x\mapsto x^N$ on $[c,1]$ for $N>1$ gives $q_N<u_N=(1+t_N)/2$. For $N=1$ one has $q_1=u_1$ and the target span is two-dimensional, with $P=E$.
+
