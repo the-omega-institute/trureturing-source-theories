@@ -1,0 +1,18 @@
+**Theorem 29.2 (Exact endpoint composite type-II errors).** Use one effect $S$ to accept the source against both recoveries. For $0\le\varepsilon\le1$, the type-I error is $1-\operatorname{Tr}SP$ and the type-II error is $\max_{\pm}\operatorname{Tr}SQ_\pm$ on the joint system, with the analogous definitions on the retained system. Minimize type-II subject to type-I at most $\varepsilon$. The endpoint optima for every $N\ge1$ are
+
+$$
+\beta_{\mathrm{joint},1,N}(\varepsilon)
+=u\left(\sqrt{(1-\varepsilon)h}-\sqrt{\varepsilon(1-h)}\right)_+^2,\qquad
+\beta_{\mathrm{ret},1,N}(\varepsilon)=q(1-\varepsilon),
+$$
+
+where $z_+=\max(z,0)$ and $(q,t)=(q_N,t_N)$.
+
+Proof. Averaging $S$ with its conjugate under the sign flip of $|O\rangle$ preserves source acceptance and makes both alternative acceptances equal to their previous average. Thus the minimax cost is the simple cost against $uE+vO$. Compression to the even span preserves source acceptance and only decreases the cost, which becomes $ux$ with $x=\langle E|S|E\rangle$. Let $\gamma=1-\varepsilon$ and $y=\langle p|S|p\rangle\ge\gamma$. Splitting the overlap using $S$ and $I-S$ and applying Cauchy–Schwarz to their positive square roots gives
+
+$$
+\sqrt h\le\sqrt{xy}+\sqrt{(1-x)(1-y)}.
+$$
+
+When $0<h<1$ and $\varepsilon<h$, the right side is the cosine of the difference of $\arccos\sqrt x$ and $\arccos\sqrt y$. Hence $\arccos\sqrt x\le\arccos\sqrt h+\arccos\sqrt\gamma<\pi/2$. The resulting lower bound on $x$ is attained by projection onto $\sqrt\gamma\,|p\rangle+\sqrt{1-\gamma}\,|p_\perp\rangle$, where $|p_\perp\rangle=-\sqrt{1-h}\,|E\rangle+\sqrt h\,|F\rangle$. This effect has source acceptance $\gamma$ and $E$ acceptance $(\sqrt{\gamma h}-\sqrt{(1-\gamma)(1-h)})^2$. For $h<1$ and $\varepsilon\ge h$, the effect $\gamma F/(1-h)$ is feasible and gives zero cost. At $h=1$ the source density is $E$ and the effect $\gamma E$ gives cost $u\gamma$ in the two-dimensional experiment. The retained law forces acceptance at outcome $0$ to be at least $\gamma$. Accepting with probability $\gamma$ there and rejecting outcome $1$ attains $q\gamma$.
+

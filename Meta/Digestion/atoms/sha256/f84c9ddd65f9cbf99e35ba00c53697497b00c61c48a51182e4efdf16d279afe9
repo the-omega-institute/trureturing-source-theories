@@ -1,0 +1,4 @@
+### 29.5 Sources and scope
+
+This chapter records the mathematical proofs from the repo-derived research note *petz-three-state-large-window.txt* (SHA-256 1d5261f52ca48646de2699d3febdbbd0af142c57e4f65722b20793a6feaae88a). Independent analytic review 6b0ce56c2e49d3d705ab52cb, attempt 1, checked the bounds and formulas and identified the two-dimensional one-copy case and the zero-cost effect branch in the faithful comparison. Both corrections are included here. Lean formalization and frozen coverage of the four claims remain outstanding. The exact three-label deficiency above the pair floor and its next asymptotic coefficient remain open here, as does the general faithful testing limit below the overlap scale.
+

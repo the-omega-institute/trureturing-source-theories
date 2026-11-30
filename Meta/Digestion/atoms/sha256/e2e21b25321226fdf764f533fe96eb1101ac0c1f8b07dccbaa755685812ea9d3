@@ -1,0 +1,39 @@
+**Theorem 29.1 (Uniform large-window reverse deficiency).** For the reduced endpoint experiment let $\delta_3(q,t)$ be the three-label reverse deficiency. For $0<q<1$, $0\le t\le q^2$ and $q\le u$, it satisfies
+
+$$
+\begin{aligned}
+L(q,t)&=\frac{1-t+(1+t)q(1-h)}{1+uq}\le\delta_3(q,t),\\
+\delta_3(q,t)&\le\max\left\{1,\frac q2+\sqrt{1-t^2+q^2(v-t/2)^2}\right\},\\
+1+\frac q2-\frac72q^2&\le\delta_3(q,t)\le1+\frac q2+\frac18q^2.
+\end{aligned}
+$$
+
+The largest two-label deficiency is $\sqrt{1-t^2}$. At $N=1$ the three-label deficiency equals this value. In the iterated critical window, first take the limit of Theorem 28.4 at fixed $\lambda$ and then send $\lambda$ to infinity. The limiting three-label value is $1+\tfrac12 e^{-\lambda/2}+O(e^{-\lambda})$. For the faithful physical experiment, write $\delta_{3,b,N}$ for the three-label value and $\delta_{2,b,N}^{\max}$ for the largest pair value. As $q_N\to0$ with $N(1-b)=o(q_N)$,
+
+$$
+\delta_{3,b,N}=1+\tfrac12 q_N+o(q_N),\qquad
+\frac{\delta_{3,b,N}-\delta_{2,b,N}^{\max}}{q_N}
+=\frac12+O\left(q_N+\frac{N(1-b)}{q_N}\right).
+$$
+
+Proof. When $h=1$, one may adjoin a direction $F$ for the bounds because compression with a fixed replacement density and inclusion in the larger space give equal optima. For preparations $A,B$ on outcomes $0,1$ let $W=qA+(1-q)B$ and let $e$ be their worst error. The effect estimate $|\operatorname{Tr}SH|\le\|H\|_1/2$ for $0\le S\le I$ and traceless Hermitian $H$ gives $\operatorname{Tr}FA\ge1-h-e/2$. Applying it with $Q_+,Q_-$ to their respective contrasts with $W$ and averaging gives
+
+$$
+e\ge2\bigl(1-\operatorname{Tr}W(uE+vO)\bigr)
+\ge 1-t+(1+t)\operatorname{Tr}FW
+\ge 1-t+(1+t)q(1-h-e/2).
+$$
+
+The middle bound uses $u\ge v$ and $\operatorname{Tr}W(E+O)\le1-\operatorname{Tr}WF$. This yields $L(q,t)$. For the upper bound choose $A=(E+F)/2$ and $B=uE+vO$. The source error is $1$ since $A-P$ has eigenvalues $\pm1/2$ in the even span. The $F$ component of $W-Q_\pm$ contributes $q/2$. The $E,O$ block has diagonal $(-qt/2,-qv)$, off-diagonal $\mp\sqrt{uv}$, and negative determinant $v(q^2t/2-u)$. Its eigenvalues have opposite signs, so their difference is the square root in the upper bound. The identity
+
+$$
+L(q,t)-(1+q/2)=
+\frac{-t(1-q/2)-(2+u/2)q^2}{1+uq}
+$$
+
+and $0\le t\le q^2$, $u\le1$ give the uniform lower estimate. Since $|v-t/2|=|1/2-t|\le1/2$, the upper estimate follows from $\sqrt{1+q^2/4}\le1+q^2/8$.
+
+The recovered pair has identical retained laws and joint distance $2\sqrt{1-t^2}$, so the triangle inequality and the midpoint preparation give its exact deficiency. Each source–recovery pair has the value of Theorem 28.2. It is below $\sqrt{1-q^2}\le\sqrt{1-t^2}$ because $(1+q)^2(1-q^2)-(1-q)(1+3q)=(1-q)q^2(3+q)>0$. At $N=1$ the preparations $E,O$ give source error zero and the recovered midpoint $uE+vO$ in the physical two-dimensional span, attaining the pair floor. Since $1-\sqrt{1-t^2}=O(q^4)$ uniformly, the endpoint excess over the largest pair is $q/2+O(q^2)$. Substituting $q=e^{-\lambda/2}$ gives the iterated limit.
+
+For the faithful comparison, the one-copy changes in full trace norm when replacing $b$ by $1$ are $1-b$ for the source and $c(1-b)$ for either recovery by the block formulas of §28. Tensor telescoping bounds each target change by $N(1-b)$ and partial trace gives the same marginal bound. For each decoder the two maximum errors differ by at most $2N(1-b)$ by contractivity and the triangle inequality. Infima preserve this bound for the three labels and for each pair, and taking the largest pair value preserves it again. Applying the uniform endpoint estimates yields the faithful assertions in the actual overlap scale $q_N$.
+
