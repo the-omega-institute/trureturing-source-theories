@@ -1,0 +1,30 @@
+**Theorem 35.2 (Balanced Gibbs partition windows).** Under the hypotheses of Theorem 35.1 put $\beta=1+v_\delta/4$ and
+
+$$
+B_\delta(t)=\log\frac{v_\delta e^{2t}+4e^{-v_\delta t/2}}{4+v_\delta}.
+$$
+
+For $t\ge0$ the auxiliary partition satisfies
+
+$$
+\Phi(\eta,t;W)\le
+\min\left\{\frac{(\beta t+h)^2}{2}-D(P\Vert\eta),\ B_\delta(t)+2th\right\}.
+$$
+
+In particular, for $t>0$, $\delta\ge9/16$ and $h\le t/4$ give $\Phi\le(289/200)t^2$, and $\delta\ge1/3$ and $h\le t/18$ give $\Phi\le(961/648)t^2$. Both are strictly below $3t^2/2$. On $0<t\le1/30$ the same threshold holds for the larger respective windows $h\le51t/176$ and $h\le3t/44$. Also, on $0<t\le2/3$, if $\delta\ge9/16$ and $d\le(3/200)t^2$, then $\Phi<3t^2/2$.
+
+Proof. By Golden–Thompson, $F(tK)$ is at most the log moment of the spectral law of $K$ under $\sigma$, assigning an eigenprojection $E_z$ mass $\operatorname{Tr}\sigma E_z$. This law has mean zero, variance at most $v_\delta$ and support in $[-2,2]$. With $\ell=-v_\delta/2$, majorize $e^{tz}$ for $z\le2$ by its linear Taylor polynomial at $\ell$ plus $C(z-\ell)^2$. The integral remainder gives the valid coefficient $C=t^2\int_0^1(1-s)e^{t(\ell+s(2-\ell))}\,ds\ge0$. The expectation of this quadratic increases with the variance. Its value at variance $v_\delta$ is the exact exponential moment of the centered law on $\{\ell,2\}$ with mass $v_\delta/(4+v_\delta)$ at $2$, since the majorant is equal there and at $\ell$. Thus $F(tK)\le B_\delta(t)$.
+
+For a scalar law on an interval of width $2d_0$, the second derivative of its log moment is the variance under exponential tilting. It is at most $d_0^2$ by measuring squared distance to the midpoint. Integrating twice gives a bound by the linear mean term plus $s^2d_0^2/2$ at parameter $s$. The two-point law above has half-width $\beta$, giving $B_\delta(t)\le\beta^2t^2/2$. Unital positivity places the spectrum of $A$ in the spectral interval of $H$, and $\operatorname{Tr}\sigma A=-D(P\Vert\eta)$. Golden–Thompson and the same scalar argument give $F(sA)\le-sD(P\Vert\eta)+s^2h^2/2$. Convexity of $F$ by Gibbs variationality, with weights proportional to $\beta t$ and $h$ on the respective rescaled fields, yields the first bound. Zero weights are interpreted by limits. The explicit constants follow from $\beta\le29/20$ and $\beta\le5/3$ at the two balance cutoffs.
+
+For the second bound use the function $(s,z)\mapsto F(sA+zK)$ and its normalized Gibbs state $\gamma$. Its mixed derivative is
+
+$$
+\int_0^1\operatorname{Tr}\!\left(\gamma^v A_c\gamma^{1-v}K_c\right)\,dv,\qquad
+X_c=X-\operatorname{Tr}(\gamma X)I_S .
+$$
+
+This follows by differentiating the Gibbs expectation of $A$. In the $\gamma$ eigenbasis the associated quadratic form has logarithmic-mean coefficients. Integrating weighted arithmetic–geometric mean bounds each by the arithmetic mean. Its quadratic form on $X_c$ is thus at most $\operatorname{Tr}\gamma X_c^2$, which is at most the squared spectral half-width of $X$. Cauchy–Schwarz now bounds the mixed derivative by $2h$ in absolute value. At $z=0,s=1$, Gibbs variationality gives $F(A)=\sup_\theta\{D(T\theta\Vert P)-D(\theta\Vert\sigma)-D(T\theta\Vert\eta)\}\le0$ by data processing. Since $F(0)=0$, integration over $[0,1]\times[0,t]$ gives $\Phi(\eta,t;W)\le F(tK)+2th$.
+
+Taylor's integral remainder at zero also gives $F(tK)\le v_\delta(e^{2t}-1-2t)/4$, since for a spectral value $z\le2$ the quadratic remainder coefficient is bounded by its value at $z=2$. For $0<x=2t\le1/15$, $(e^x-1-x)/x^2\le1/[2(1-x/3)]\le45/88$ by the term ratios. Thus $F(tK)/t^2\le81/88$ and $\le15/11$ at the respective cutoffs. Subtract these bounds from $3/2$ and divide by two to obtain the short-$t$ radii. For $x\le4/3$, the ratio is increasing by its positive series. At $x=4/3$ it is strictly below $33/40$, since $\sum_{j=0}^6x^j/j!+(x^7/7!)/(1-x/8)=4355803/1148175<19/5$. This gives $F(tK)<(297/200)t^2$ at $\delta\ge9/16$. Gibbs variationality gives $\Phi\le F(tK)+d$, proving the quadratic window.
+

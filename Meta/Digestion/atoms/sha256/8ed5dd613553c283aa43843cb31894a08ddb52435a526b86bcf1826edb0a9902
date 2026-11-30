@@ -1,0 +1,16 @@
+**Theorem 35.3 (Robust parity for the ordinary Petz partition).** Use the same supported data and let $S_0$ be a self-adjoint unitary on $S$ commuting with $\sigma$. Put $K_\pm=(K\pm S_0KS_0)/2$ and $e=\|K_+\|_\infty$. For every real $t$,
+
+$$
+\Phi(\eta,t;W)\le \frac{\big[(\sqrt{v_\delta}+e)|t|+h\big]^2}{2}-D(P\Vert\eta).
+$$
+
+If $\delta>1/4$ and $t\ne0$, $e+h/|t|\le\sqrt3-\sqrt{v_\delta}$ suffices for $\Phi\le3t^2/2$. The displayed bound also gives the sufficient test $(\sqrt{v_\delta}+e)|t|+h\le\sqrt{3t^2+2D(P\Vert\eta)}$. At $\eta=P$ and $e=0$, the threshold holds for $\delta\ge1/4$ with strict inequality for $t\ne0$, including $\delta=1/4$.
+
+Proof. Conjugation fixes $\sigma$ and changes the sign of $K_-$. Both pieces are centered since $K$ is centered. The mixed traces $\operatorname{Tr}\sigma K_-K_+$ and $\operatorname{Tr}\sigma K_+K_-$ vanish by conjugation, so $\operatorname{Tr}\sigma K_-^2\le v_\delta$. The spectral law of $K_-$ under $\sigma$ is symmetric, including a possible mass at zero, as the conjugation exchanges opposite eigenprojections. Also $\|K_-\|_\infty\le2$. Thus its $2n$-th moment is at most $v_\delta4^{n-1}$ for $n\ge1$. The coefficients satisfy
+
+$$
+\frac{v_\delta4^{n-1}}{(2n)!}\le\frac{(v_\delta/2)^n}{n!}.
+$$
+
+Indeed equality holds at $n=1$, and the successive ratios for $4^{n-1}n!/(2n)!$ are $2/(2n+1)\le2/3\le v_\delta/2$. Consequently the spectral moment of $e^{tK_-}$ is bounded by $1+(v_\delta/4)(\cosh(2t)-1)\le e^{v_\delta t^2/2}$. At $v_\delta=3$ the quartic coefficient gap in the last inequality is $5/8$, giving strictness when $t\ne0$. Golden–Thompson gives $F(tK_-)\le v_\delta t^2/2$. The centered even part has spectrum in $[-e,e]$, giving $F(sK_+)\le e^2s^2/2$ by the scalar interval bound. Apply convexity of $F$ to the three fields $tK_-,tK_+,A$ divided by positive weights summing to one. With weights proportional to $|t|\sqrt{v_\delta}, |t|e,h$ the quadratic terms sum to half the square of the sum of these three lengths. Take limits for vanishing lengths. The mean term of $A$ is $-D(P\Vert\eta)$. This proves the estimate and the matched endpoint claim.
+

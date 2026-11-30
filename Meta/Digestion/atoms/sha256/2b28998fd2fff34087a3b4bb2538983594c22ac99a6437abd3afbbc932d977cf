@@ -1,0 +1,4 @@
+### 35.2 Explicit auxiliary windows
+
+For a faithful retained density $\eta$ let $H=\log\eta-\log P$, $A=T^\dagger H$ and $h=(\lambda_{\max}(H)-\lambda_{\min}(H))/2$. Put $d=\|H\|_\infty$, so $h\le d$. Use natural logarithms and Umegaki entropy $D(\cdot\Vert\cdot)$. Set $F(C)=\log\operatorname{Tr}_S\exp(\log\sigma+C)$ and $\Phi(\eta,t;W)=F(A+tK)$.
+
