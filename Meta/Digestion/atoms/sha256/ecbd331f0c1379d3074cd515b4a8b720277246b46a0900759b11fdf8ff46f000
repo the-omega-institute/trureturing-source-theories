@@ -1,0 +1,4 @@
+## 30. Sharp pressure and critical Poisson approximation for the dominated reset
+
+Use the physical game, base vertex and length-$L$ private return of Theorem 29.2. Write $q=\rho$ for the payoff on each private edge and $R$ for the fixed old return used by the projection $\pi$. For any legal Alice word $w$, write $F(w)=W(w)$ for the actual offline minimum over all legal Bob walks of the same length, with free endpoints. At positive horizon the edge word determines its endpoints, including when parallel edges occur. Let $J(w)$ be the number of occurrences of the final private edge. It is additive and counts complete traversals plus one if a nonempty initial fragment finishes the return.
+

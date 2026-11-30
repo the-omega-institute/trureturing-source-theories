@@ -4266,3 +4266,122 @@ Over $\mathbb Q(\sqrt2)$, all finite payoffs and the endpoints in Theorem 29.1 a
 The finite-horizon bounds and reset reduction are ordinary proofs developed in q61-primitive-value-error-proof.txt and q61-dominated-reset-reduction-proof.txt. The graph conventions, offline objective and exact-value questions are from Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1. [Published source](https://arxiv.org/abs/2603.21449v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Sharp pressure and critical Poisson approximation for the dominated reset
+
+Use the physical game, base vertex and length-$L$ private return of Theorem 29.2. Write $q=\rho$ for the payoff on each private edge and $R$ for the fixed old return used by the projection $\pi$. For any legal Alice word $w$, write $F(w)=W(w)$ for the actual offline minimum over all legal Bob walks of the same length, with free endpoints. At positive horizon the edge word determines its endpoints, including when parallel edges occur. Let $J(w)$ be the number of occurrences of the final private edge. It is additive and counts complete traversals plus one if a nonempty initial fragment finishes the return.
+
+### 30.1. Pressure comparison and attainment
+
+**Theorem 30.1 (Sharp pressure comparison).** Define $d=F(R)-Lq\ge L(-C-q)>0$. For every real $\beta\ge0$ and $z>0$ set
+
+$$
+Z_{\rm old}(N,\beta)=\sum_{w\ {\rm old}} e^{\beta F(w)},\qquad
+Z_{\rm new}(N,\beta,z)=\sum_{w\ {\rm augmented}} e^{\beta F(w)}z^{J(w)},
+$$
+
+where the sums include all length-$N$ legal Alice words. Both limits $P_{\rm old}$ and $P_{\rm new}$ of $N^{-1}\log Z_{\rm old}$ and $N^{-1}\log Z_{\rm new}$ exist. Write $t=z e^{-\beta d}$ and let $\lambda_L(t)>1$ be the unique solution of $\lambda^{L-1}(\lambda-1)=t$. Then
+
+$$
+0\le P_{\rm new}(\beta,z)-P_{\rm old}(\beta)\le \log\lambda_L(t).
+$$
+
+For every $L\ge1$ the upper bound is attained simultaneously for the stated $\beta,z$ by an old Alice graph with one loop and a Bob graph with one loop, with old payoff $m$ satisfying $|m|\le C$ and private payoff $q<-C$. In that instance $d=L(m-q)$ and the pressure difference is asymptotic to $ze^{-\beta d}$ as $\beta\to\infty$ for fixed $z>0$.
+
+Proof. In either Alice graph take a common connecting length $a'$ and choose a connector for each ordered vertex pair. In the old graph use activity one. Appending the connector and a second word to a first word gives an injection at fixed input lengths $n,m\ge1$, since the two prescribed blocks recover the inputs. Every legal Bob reply restricts to legal replies on both blocks. Hence the output minimum is at least the sum of the input minima minus $C'a'$, with $C'=\max(C,|q|)$. The connector contributes activity at least $\min(1,z)^{a'}$. With $D=a'(\beta C'-\log\min(1,z))$ this gives $\log Z_{n+m+a'}\ge\log Z_n+\log Z_m-D$.
+
+For fixed $n$, write any sufficiently large $N$ as $kn+(k-1)a'+r$ with $k\ge1$ and $0\le r<n+a'$. Iterate the bound and append a chosen legal $r$-edge continuation to each resulting word. Padding is injective and costs at most $r(\beta C'-\log\min(1,z))$ in the log weight. This gives $\liminf_N N^{-1}\log Z_N\ge(\log Z_n-D)/(n+a')$. The finite edge alphabet and bounded per-edge payoffs and activity bound $N^{-1}\log Z_N$ above and below. Take $n$ to infinity along a subsequence attaining the upper limit to obtain existence.
+
+For $N\ge L$ write $j$ for the number of complete private traversals and $h$ for the number of remaining private edges, which lie in initial or terminal fragments. Bob has the same legal responses to $w$ and $\pi w$. For each such response $v$, write $S(w,v)$ for its paired sum. Restricting $v$ to each complete traversal and evaluating against $R$ gives
+
+$$
+S(\pi w,v)-S(w,v)\ge jd+h(-C-q).
+$$
+
+Indeed each block over $R$ pays at least its true free Bob minimum $F(R)$, each partial edge gains at least $-C-q$, and unchanged edges cancel. Taking the minima yields $F(w)\le F(\pi w)-jd-h(-C-q)$. Since $J(w)-j$ is zero or one and $\beta\ge0$, the ratio of the augmented weight to the weight of its projection is at most $\max(1,z)t^j$.
+
+Given a projected length-$N$ word, choose the initial and terminal fragment lengths in $\{0,\ldots,L-1\}$ and the disjoint positions of the $j$ complete traversals. These choices determine the lift, because the private path is fixed in order and all remaining edges are unchanged. Overcount the placements by tilings of $N$ positions with unit old tiles and marked length-$L$ tiles, with weight $t$ per mark. The old and marked tiles are distinct even when $L=1$. The total weight $T_N(t)$ obeys $T_i(t)=1$ for $0\le i<L$ and $T_N(t)=T_{N-1}(t)+tT_{N-L}(t)$ for $N\ge L$. The function $\lambda^{L-1}(\lambda-1)$ increases strictly from zero to infinity for $\lambda\ge1$. The initial values satisfy $\lambda^{N-L+1}\le T_N(t)\le\lambda^N$, and the recurrence and the defining equation propagate both bounds. Inclusion of the old paths and summation over the lifts now give
+
+$$
+Z_{\rm old}(N,\beta)\le Z_{\rm new}(N,\beta,z)
+\le L^2\max(1,z)T_N(t)Z_{\rm old}(N,\beta).
+$$
+
+Divide the logarithms by $N$ and pass to the limit. For the one-loop witness, $R$ is $L$ repetitions of the old loop, and both graphs admit any positive common connecting length. Give the old edge payoff $m$ against Bob's sole loop. Each tiling is now a legal walk from the base back to itself with weight $e^{\beta mN}t^j$. These walks supply $e^{\beta mN}T_N(t)$ as a lower bound for the augmented partition sum, while $Z_{\rm old}(N,\beta)=e^{\beta mN}$. Thus the pressure difference equals $\log\lambda_L(t)$. As $t\downarrow0$, $\lambda_L(t)\to1$ and $\lambda_L(t)-1=t/\lambda_L(t)^{L-1}\sim t$, so its logarithm is asymptotic to $t$. $\square$
+
+In the augmented law proportional to $e^{\beta F(w)}$, for every $v>0$ and $\eta\ge0$,
+
+$$
+\limsup_{N\to\infty}\frac1N\log\Pr(J\ge\eta N)
+\le -v\eta+\log\lambda_L(e^{v-\beta d}).
+$$
+
+Indeed the exponential moment of $J$ is $Z_{\rm new}(N,\beta,e^v)/Z_{\rm new}(N,\beta,1)$. Markov's inequality and $P_{\rm new}(\beta,1)\ge P_{\rm old}(\beta)$ give the bound.
+
+### 30.2. The critical experiment on actual words and payoffs
+
+**Theorem 30.2 (Uniform Poisson equivalence).** Keep the one-loop witness of Theorem 30.1 and fix $0\le U<\infty$. For integers $N\ge L$ with $N>U$, let $Q_{\tau,N}$ be the actual free-endpoint word law proportional to $e^{\beta_N(\tau)F(w)}$ for $0<\tau\le U$, with $\beta_N(\tau)=(\log N-\log\tau)/d$. At $\tau=0$ take the point mass on the all-old word. For both the whole-word and the payoff experiment there are Markov kernels in both directions to and from the observation $\operatorname{Pois}(\tau)$, independent of $\tau$. Each kernel has total variation error, uniformly over $0\le\tau\le U$, at most
+
+$$
+\frac{L(U^2+U)}{N}+B_{N,L,U},
+\qquad
+B_{N,L,U}=
+\begin{cases}
+0 & L=1,\\
+L^2 e^U(U/N)^{1/L} & L\ge2 .
+\end{cases}
+$$
+
+Both errors vanish at $\tau=0$. For each fixed $\tau$, the locations of complete traversals, scaled by $N$, converge in law to the Poisson point process of intensity $\tau$ on $[0,1]$.
+
+Proof. A word from the base back to the base is a tiling. After removing the all-old factor $e^{\beta_N(\tau)mN}$, each length-$L$ tile has weight $\tau/N$. At zero intensity use weight one for the all-old word and zero for every other word. The number of tilings with $k$ marked tiles is $\binom{N-(L-1)k}{k}$ when $Lk\le N$, since shrinking each marked tile to length one leaves $N-(L-1)k$ tiles in all. The unnormalized count weights are $b_{N,k}=\binom{N-(L-1)k}{k}(\tau/N)^k$ on that range and zero outside it, with $b_{N,0}=1$. For all $k\ge0$,
+
+$$
+0\le \frac{\tau^k}{k!}-b_{N,k}\le \frac{Lk^2}{N}\frac{\tau^k}{k!}.
+$$
+
+For feasible $k$ the ratio of the two coefficients is the product of $1-((L-1)k+j)/N$ for $0\le j<k$, and the deficit of a product of factors in $[0,1]$ is bounded by the sum of their deficits. For infeasible $k$, $Lk^2/N\ge1$. This argument also applies at $\tau=0$ by multiplying the coefficient inequality by $\tau^k$, with the zeroth power set to one. The sum of the deficits is at most $e^\tau L(\tau^2+\tau)/N$. The Poisson law is a mixture of the normalized weights $b_{N,k}$ and the normalized nonnegative surplus, with surplus mass at most $L(\tau^2+\tau)/N$. In particular the count law conditional on both endpoints being the base is within this distance of $\operatorname{Pois}(\tau)$.
+
+A word with at least one endpoint off the base has a nonempty initial or terminal fragment because $N\ge L$. Its weight relative to the all-old word is $(\tau/N)^k(\tau/N)^{h/L}$, where $k$ counts complete tiles and $h\ge1$ counts partial private edges. The at most $L^2$ choices of fragment lengths leave an intervening tiling whose total weight is at most $T_N(\tau/N)\le e^\tau$. The inequality in length follows by padding with old unit tiles. Since the all-old word supplies weight one, the probability of an off-base endpoint is at most $B_{N,L,U}$. When $L=1$ there are no private vertices.
+
+The forward word kernel counts complete traversals. The reverse kernel sends a feasible count $k$ to the uniform distribution on base-to-base tilings with $k$ marked tiles, and sends an infeasible $k$ to the all-old word. On base-to-base words the actual conditional law given $k$ is exactly that uniform distribution. Apply contraction of total variation under these kernels and then the bound on the off-base probability. This proves the two errors for actual words. For payoffs, the reverse kernel follows the reverse word kernel by $w\mapsto F(w)$. The forward payoff kernel sends an observed value $mN-dk$ to $k$ for integers $0\le k\le\lfloor N/L\rfloor$, and any other value to zero. It agrees with the forward word kernel on the base-to-base part. The same bounds follow, and at zero intensity each of the four kernels gives the stated point mass. The payoff is also exactly sufficient for the word law: given an attained payoff, sample uniformly from its fibre, which is independent of the intensity. At $\tau=0$ the top fibre consists of the single all-old word because $q<m$.
+
+Given $k$ base-to-base tiles, their starts are uniform over ordered separated placements in $\{1,\ldots,N-L+1\}$. Drawing $k$ independent uniform sites in $\{1,\ldots,N\}$, sorting, and conditioning on no excluded end site and all spacings at least $L$ gives this placement law. For each fixed $k$ the discarded probability is $O(Lk^2/N)$ by the union bound over sites and pairs. The scaled independent sites converge to independent uniform points on $[0,1]$. Combining fixed-$k$ convergence with the count approximation, the Poisson tail bound and the vanishing off-base probability proves the point process limit. $\square$
+
+### 30.3. Sharp reverse deficiency from the two endpoints
+
+**Theorem 30.3 (Sharp two-label reverse deficiency exponent).** Fix $L\ge2$ in the one-loop witness and any fixed $\tau>0$. Consider the labels $0,\tau$. For either the actual word experiment or its payoff experiment, let $\delta_N$ be the infimum over common reverse kernels from the Poisson count of the maximum, over these two labels, of the total variation error. Then
+
+$$
+\liminf_{N\to\infty} N^{1/L}\delta_N\ \ge\ e^{-\tau}\tau^{1/L}.
+$$
+
+The uniform reverse estimate in Theorem 30.2 gives $\delta_N=O(N^{-1/L})$ on the same labels.
+
+Proof. For $N\ge 2(L-1)$ and $N>\tau$, write $u=(\tau/N)^{1/L}$. Let $A_N$ be the full word partition sum after removing the all-old payoff factor at activity one. Every word hits the base, and its first and last visits determine its fragment lengths $r,s\in\{0,\ldots,L-1\}$. The initial fragment is the unique $r$-edge suffix of the private return, and the terminal fragment the unique $s$-edge prefix. Given $r,s$, every tiling of the remaining $N-r-s$ positions occurs exactly once, including an empty middle when $N=r+s$. Thus
+
+$$
+\begin{aligned}
+A_N
+&=\sum_{r=0}^{L-1}\sum_{s=0}^{L-1}u^{r+s}T_{N-r-s}(\tau/N)\\
+&=T_N(\tau/N)+2u T_{N-1}(\tau/N)+O_{L,U}(u^2)
+\end{aligned}
+$$
+
+for $\tau\le U$ fixed or varying in a bounded interval. The remainder is nonnegative and bounded by $L^2e^Uu^2$ for $N>U$, since $T_{N-r-s}\le T_N\le e^\tau$. The two linear terms come from $(r,s)=(1,0)$ and $(0,1)$. The coefficient estimate gives $T_N(\tau/N)=e^\tau+O_{L,U}(1/N)$. At length $N-1$ use effective intensity $\tau(N-1)/N$ to obtain $T_{N-1}(\tau/N)=e^\tau+O_{L,U}(1/N)$. At fixed $\tau>0$, $N^{-1}=o(u)$ for $L\ge2$, giving $A_N=e^\tau(1+2u+o(u))$.
+
+The zero-label law is a point mass on the all-old word. Its distance from the positive-label law is $1-A_N^{-1}$. This also holds for the payoff law, since the sole word of payoff $mN$ is the all-old word. For the Poisson laws the corresponding distance is $1-e^{-\tau}$. Subtracting the latter distance from the former gives
+
+$$
+2e^{-\tau}\tau^{1/L}N^{-1/L}+o(N^{-1/L}).
+$$
+
+A common reverse kernel contracts the Poisson pairwise distance, and the triangle inequality bounds the actual pairwise distance by this Poisson distance plus twice the maximum error. Taking the infimum over the kernels and the lower limit proves the estimate. $\square$
+
+### 30.4. Sources and verification scope
+
+The ordinary proofs are from the authored research note q61-dominated-reset-pressure-proof.txt and use the physical graph projection of Theorem 29.2. Meyerovitch and Young supply the original offline objective. The earlier Q6.1 note q61-synchronizing-renewal-fluctuations.txt supplies pressure under synchronization, a length-one reset perturbation bound and a fixed-temperature Gaussian law in its own setting. The canonical CategoricalProductPoisson result supplies a Poisson approximation for independent categorical trials, including the independent Bernoulli count case relevant to $L=1$. The free endpoints, length-$L$ tilings and the critical experiment studied here use the proofs above. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [CategoricalProductPoisson](https://github.com/the-omega-institute/trureturing/blob/aa5eb5a4883f168d4b004f05133dd494d55ef369/Blueprint/D5/S3/Estimation/TimeArrow/CategoricalProductPoisson.md)
+
+The pressure and Poisson approximation proofs passed an independent analytic review. A separate independent review for this appendix verified the exact two-ended expansion, the fixed positive label against zero and the reverse lower bound for both actual observations. Exact finite checks comprised 216 full partition comparisons, 78 sharp tiling identities, 6,468 Poisson count coefficient deficits, 144 boundary weights and 609 first boundary expansions. The endpoint review also compared 880 exact partition polynomials with a direct graph recursion. Theorems 30.1–30.3 are ordinary proofs. Canonical Lean coverage and the general Q6.1 exact-value and field membership questions remain open.
+
+## 追加锚（本行以下为增补区）
