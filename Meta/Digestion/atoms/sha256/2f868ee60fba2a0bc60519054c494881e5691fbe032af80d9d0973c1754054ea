@@ -1,0 +1,60 @@
+**Lemma 24.3 (relative energy and curvature bounds).** For all such $H$ and every complex Hermitian matrix direction $Z$ in the embedded chart,
+$$
+\begin{aligned}
+c_+^{s-2} E_s^{(2)}(H)&\le E_s(I+H)\le c_-^{s-2} E_s^{(2)}(H),\\
+\frac{c_-^r}{c_+}\mathcal K_A(Z)&\le \mathcal K_M(Z)\le \frac{c_+^r}{c_-}\mathcal K_A(Z),\\
+\left|\mathrm d^2\operatorname{Ent}_s[Z,Z]
+      +\frac{(\operatorname{Tr}W_M)^2}{T}-\mathcal K_M(Z)\right|
+ &\le s^2\log(c_+/c_-)\,c_-^{s-2}Q_A^r(Z).
+\end{aligned}
+\tag{24.3}
+$$
+
+Here the entropy derivative varies $M$ at fixed $D$, and (24.2) describes $E_s^{(2)}$ also for noncentered $H$ if its degree-zero term is included.
+
+Proof. The lowering jump representing degree at mode $j$ is
+$$
+J_j=U_j\prod_{k\ne j:\,\varepsilon_{jk}=-1}(I-2N_k).
+$$
+
+Wu's local sign factor in (3.22) is $`I-2U_kU_k^\ast=-(I-2N_k)`$. The two parity conventions change this jump by a constant sign and give the same dissipators. Each factor $I-2N_k$ flips the off-diagonal letters at its own mode and commutes with $D$ and all other modes. The sign cancels the exchange sign of $U_j$ with that mode, so $`J_j,J_j^\ast`$ commute with all other Wick letters. Put $`K_V(X)=(V^\ast V X+X V^\ast V)/2-V^\ast X V`$. On the $j$th letters, the corrected dissipators act as the one-mode pair $`2a_jK_{U_j}+2b_jK_{U_j^\ast}`$. Each $K$ acts by $1/2$ on $`U_j,U_j^\ast`$, and on $N_j$ the two $K$ actions are $N_j$ and $-(I-N_j)$, respectively. The pair thus gives $0,1,1,2$ on $`I,U_j,U_j^\ast,N_j-b_jI`$. By the Wick basis this proves $`L=\sum_j(2a_jK_{J_j}+2b_jK_{J_j^\ast})`$.
+
+Fix a mode, abbreviate its jump and rates by $J,a,b$, and put $c=e^{\beta_j/s}$, so $JA=cAJ$ and $b=ac^s$. Congruence with $G$ sends the sandwich $`J^\ast XJ`$ to $`cJ^\ast MJ`$ and $`JXJ^\ast`$ to $`c^{-1}JMJ^\ast`$. The anticommutator factors commute with $G$. In an eigenbasis of $M$ with eigenvalues $\lambda_i$, the paired contribution to $4E_s/(ss')$ is exactly
+$$
+2a\sum_{i,k}|J_{ik}|^2
+  \bigl(\lambda_k^r-(c\lambda_i)^r\bigr)(\lambda_k-c\lambda_i).
+$$
+
+Expanding the product gives the diagonal terms $\lambda_k^s+c^s\lambda_i^s$ and the sandwich terms $-c\lambda_i\lambda_k^r-c^r\lambda_i^r\lambda_k$, with the required rates. With $V=JM-cMJ=J(M-A)-c(M-A)J$, the same expression is
+$$
+2a\,\frac{\sin(\pi r)}{\pi}\int_0^\infty u^r
+  \operatorname{Tr}\bigl(V^\ast(cM+uI)^{-1}V(M+uI)^{-1}\bigr)\,du .
+\tag{24.4}
+$$
+
+The scalar identity is the resolvent divided difference of $x^r$, continuous at equal arguments. For positive left and right factors, $`\operatorname{Tr}(V^\ast P V Q)`$ increases with each factor in Loewner order, by positivity of $`VQV^\ast`$ and $`V^\ast PV`$. Inversion reverses order, and scaling both references by $k>0$ scales the integral by $k^{r-1}$ via $u\mapsto ku$. Compare $(cM,M)$ with $(cc_\pm A,c_\pm A)$. Holding the linear vector $V$ fixed and taking the references at $A$ gives exactly the coefficient of $t^2$ on $I+tH$. Summing (24.4) yields the first line of (24.3). The same resolvent argument with identical references gives $Q_M^r(Z)\le c_-^{r-1}Q_A^r(Z)$.
+
+In a $C$-eigenbasis the multiplier of $\mathcal K_C$ at eigenvalues $x,y$ is
+$$
+s\,\frac{(x^s-y^s)(\log x-\log y)}{(x-y)^2},
+$$
+
+with continuous value $s^2 x^{s-2}$ for $x=y$. Write $L_C,R_C$ for left and right multiplication on Hilbert–Schmidt space and $S_t(C)=tL_C+(1-t)R_C$. Integrating the scalar derivatives of the power and the logarithm along the segment from $x$ to $y$ gives
+$$
+\mathcal K_C(Z)=s^2\int_0^1\int_0^1
+    \langle Z,S_t(C)^r S_u(C)^{-1}Z\rangle\,dt\,du .
+$$
+
+For fixed $t,u$ the inverse integrand operator is $uL_C S_t(C)^{-r}+(1-u)R_C S_t(C)^{-r}$. Allow distinct left and right references $L,R$, which still commute. The first summand without its scalar weight is increasing in $L$ at fixed $R$. Indeed, in the Stieltjes integral for $(tL+(1-t)R)^{-r}$, on a right eigenspace the factor is $L(tL+dI)^{-1}$ with $d>0$. At $t>0$ this equals $t^{-1}(I-d(tL+dI)^{-1})$ and increases with $L$. At $t=0$ it is linear in $L$. At fixed $L$, the summand decreases in $R$ by the inverse order under that same integral and multiplication by the commuting positive $L$. For the second summand the roles exchange. Compare the first summand from below at $(c_-L_A,c_+R_A)$ and from above at $(c_+L_A,c_-R_A)$. For these commuting references the respective multipliers relative to the original summand at $A$ are bounded below by $c_-c_+^{-r}$ and above by $c_+c_-^{-r}$. The second summand has the same bounds by exchanging left and right. Add, invert and integrate to obtain the second line of (24.3).
+
+The entropy Hessian in the $M$ chart satisfies the exact identity
+$$
+\mathrm d^2\operatorname{Ent}_s[Z,Z]
+ =\mathcal K_M(Z)-\frac{(\operatorname{Tr}W_M)^2}{T}
+  +\operatorname{Tr}\left(\mathrm d^2(x^s)_M[Z,Z]\,
+      [s(\log M-\log A)-(\log T)I]\right).
+\tag{24.5}
+$$
+
+This follows by differentiating $\operatorname{Tr}(P(\log P-\log D))-(\operatorname{Tr}P)\log(\operatorname{Tr}P)$ with $P=M^s$. The two first-derivative identity terms cancel, and the derivative of $\log T$ gives the displayed mass term. The second differential of $M^s$ is positive semidefinite on a Hermitian direction. In the integral for $x^s$ with positive density proportional to $u^{s-2}\,du$, differentiate $M^2(M+uI)^{-1}=M-uI+u^2(M+uI)^{-1}$ twice. This gives $2u^2 R Z R Z R$ with $R=(M+uI)^{-1}$, which is positive semidefinite by congruence with $R^{1/2}$. Its integrated trace is $sQ_M^r(Z)$ by differentiation of $\operatorname{Tr}M^s$. These derivative integrals converge by faithfulness at zero and the resolvent decay at infinity. Operator monotonicity of $\log$ bounds $s(\log M-\log A)$ between $s\log c_\pm I$. Sorted eigenvalue comparison and $\operatorname{Tr}A^s=1$ put $\log T$ in the same scalar interval. The absolute trace error in (24.5) is at most $s^2\log(c_+/c_-)Q_M^r(Z)$. The fractional metric bound proves the last line of (24.3). The resolvent and segment formulas use continuous divided differences at repeated eigenvalues throughout. $\square$
+

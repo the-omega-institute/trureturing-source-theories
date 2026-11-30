@@ -1,0 +1,10 @@
+**Proposition 24.4 (exponential powered-density ratio).** Fix $\beta>0$, $1<s<2$ and $0<\delta<1$. On the same equal-bias vacuum and fully occupied pair as in Proposition 24.2, choose $H$ to be $\delta$ times the off-diagonal swap, extended by zero. Even the normalized powered density $M^s/T$ fails to have a dimension-independent Loewner upper bound by a multiple of $D$. On this family the comparison of $\mathcal K_M$ with $\mathcal K_A$ in (24.3) holds with constants independent of $n$.
+
+Proof. Order the pair with the larger eigenvalue $x$ of $A$ first (the fully occupied vector) and the smaller $y$ second. Then $x/y=e^{n\beta/s}$ and the block of $M$ has diagonals $x,y$ and off-diagonal $\delta\sqrt{xy}$. Let $R=\sqrt{(x-y)^2+4\delta^2xy}$. The larger eigenvalue is at least $x$, and its spectral projection has second diagonal entry
+$$
+\frac{1-(x-y)/R}{2}=\frac{2\delta^2xy}{R(R+x-y)}
+ \ge \frac{\delta^2 y}{2x},
+$$
+
+since $R\le x+y$ and $R+x-y\le2x$. The second diagonal entry of $M^s$ is at least $\delta^2 x^{s-1}y/2$. Dividing by the corresponding Gibbs entry $y^s$ gives a ratio at least $(\delta^2/2)e^{n\beta(s-1)/s}$. Normalizing by $T\le(1+\delta)^s$ still leaves an exponentially diverging lower bound. The operator-neighborhood hypothesis of Lemma 24.3 holds for every $n$, so its combined curvature estimates apply on the entire family. $\square$
+

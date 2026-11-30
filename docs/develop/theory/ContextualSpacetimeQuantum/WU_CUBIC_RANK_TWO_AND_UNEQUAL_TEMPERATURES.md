@@ -2008,3 +2008,186 @@ The independent review approved the ordinary proof of (23.1)–(23.3) for comple
 The cutoff improves the one-tracial-spectator cubic range in §22. The full finite-sign premise of Remark 3.15 ranges over every finite signed-spin system, all admissible thermal parameters at a common cap, and all real $1<s<\infty$. The outstanding nontracial same-side ranges of Conjecture 3.14 are as stated in §22. [Wu v1, Conjecture 3.14 and Remark 3.15][wu]
 
 ## 追加锚（本行以下为增补区）
+
+## 24. Uniform transverse stability below two in the finite signed-spin system
+
+Let $n$ be finite, let $\varepsilon_{jk}=\varepsilon_{kj}\in\{-1,1\}$ for distinct modes, and let $0\le\beta_j=\log\mu_j^4\le\beta<\infty$. Use the ordinary matrix trace and Wu's product density $D=\bigotimes_j\operatorname{diag}(a_j,b_j)$, where $a_j=(1+e^{\beta_j})^{-1}$ and $b_j=1-a_j$. Write $L$ for the positive Wick degree generator, so the semigroup is $e^{-tL}$. For a real $s>1$ set $s'=s/(s-1)$, $A=D^{1/s}$, $G=A^{1/2}$, $M=GXG$ and $T=\operatorname{Tr}M^s$. The physical deficit of (3.54) is
+$$
+\begin{aligned}
+E_s(X)&=\frac{ss'}4\operatorname{Tr}\bigl(M^{s-1}G L(X) G\bigr),\\
+\operatorname{Ent}_s(X)&=\operatorname{Tr}\bigl(M^s(\log M^s-\log D)\bigr)-T\log T,\\
+\Delta_{s,\beta}(X)&=E_s(X)-\alpha_s(\beta)\operatorname{Ent}_s(X),
+\qquad \alpha_s(\beta)=\frac1{4g_s(\beta)},\\
+g_s(v)&=\frac{v}{4ss'}\left(\coth\frac{v}{2s}+\coth\frac{v}{2s'}\right),\qquad
+B_s(v)=\frac{\sinh(v/(2s'))}{\sinh(v/(2s))}.
+\end{aligned}
+$$
+
+The addition formula for $\sinh$ gives the expression for $\alpha_s$ in (3.55). At zero use $g_s(0)=1/2$ and $B_s(0)=s-1$. Write $E_s^{(2)}(H)$ and $\operatorname{Ent}_s^{(2)}(H)$ for the coefficients of $t^2$ on $X=I+tH$, each equal to half the respective directional Hessian at $I$. [Wu v1, (3.54)–(3.55)][wu]
+
+### 24.1. Occupation convention and the weighted Bohr gap
+
+In Wu's occupation realization, (3.21) puts $a_j$ at the empty entry and $b_j$ at the occupied entry. The representation following (3.22) identifies $\gamma_j$ with the scaled $e_{21}$ and a diagonal sign string on earlier factors. Put $\kappa_j=\mu_j^2+\mu_j^{-2}$, $`U_j=\gamma_j^\ast/\sqrt{\kappa_j}`$ and $`N_j=U_j^\ast U_j`$. On one mode $U=e_{12}$, $N=e_{22}$ and $`UU^\ast=e_{11}`$. Thus Wu's centered letter $`\gamma_j^\ast\gamma_j-\mu_j^{-2}I`$ is $\kappa_j(I-N_j-a_j I)=-\kappa_j(N_j-b_j I)$. His one-mode formula (3.26) sends $N-bI$ to $e^{-2t}(N-bI)$ and sends $`U,U^\ast`$ to $`e^{-t}U,e^{-t}U^\ast`$. The local letters used below are $`I,U_j,U_j^\ast,N_j-b_j I`$ with degrees $0,1,1,2$. [Wu v1, (3.20)–(3.26)](https://arxiv.org/html/2610.33686v1#S3.E20)
+
+Ordered products of these letters give a basis orthogonal for the Gibbs KMS form with squared norm $`\|H\|_D^2=\operatorname{Tr}(D^{1/2}H^\ast D^{1/2}H)`$. Indeed, in the triangular realization the two off-diagonal letters at site $j$ use the same diagonal sign string. Two words with different local off-diagonal choices have disjoint matrix-entry supports. For words with the same choices, their strings cancel in the entrywise inner product, leaving the product of the local inner products. The diagonal pair $I,N_j-b_jI$ is orthogonal by centering. Each word has signed charge for $[\,\cdot\,,\log D]$ given by the sum of its local charges $0,\beta_j,-\beta_j,0$. Group charges of opposite sign for Hermitian $H$, and denote the joint degree and absolute charge components by $H_{\ell,v}$. This grouping includes zero charges and coincidences of charges. In particular $v\le\ell\beta$ and a perturbation supported in degrees $\ell\ge2$ is centered, meaning $\operatorname{Tr}(DH)=0$.
+
+**Theorem 24.1 (uniform weighted Bohr gap).** For all real $s>1$, set $\eta=2/(1+e^{\beta/2})$. For any centered complex Hermitian direction $H$ the coefficient of $t^2$ in $\Delta_{s,\beta}(I+tH)$ is
+$$
+\frac{ss'}4\sum_{\ell,v} B_s(v)
+  \left(\ell-\frac{g_s(v)}{g_s(\beta)}\right)\|H_{\ell,v}\|_D^2.
+\tag{24.1}
+$$
+
+The degree-one multiplier in parentheses is nonnegative, and for every $\ell\ge2$ and $0\le v\le\ell\beta$ the multiplier is at least $\eta(\ell-1)$. The constant $\eta$ is sharp as a bound uniform in $s>1$ and $\ell$. For $s\ge2$ the transverse coefficient is also bounded below by $s^2\eta/4$ times $\sum_{\ell\ge2,v}(\ell-1)\|H_{\ell,v}\|_D^2$.
+
+Proof. Put $Y=GHG$. For a component of degree $\ell$, use $L(H)=\ell H$ and differentiate the energy. In an $A$-eigenbasis the coefficient of $|Y_{ik}|^2$ in $E_s^{(2)}$ is $(ss'/4)\ell f[x,y]$, where $x,y$ are the corresponding eigenvalues, $f(x)=x^{s-1}$ and $f[x,y]$ is the divided difference with derivative on the diagonal. The KMS multiplier in $Y$ coordinates is $(xy)^{(s-2)/2}$, so $f[x,y]$ divided by this weight equals $B_s(s|\log(x/y)|)$. The entropy has zero derivative in the powered-density chart at $D$. Its second variation along $I+tH$ has mass derivative $s\operatorname{Tr}(DH)=0$. The coefficient per $|Y_{ik}|^2$ is therefore
+$$
+\frac{s}{2}\frac{(x^s-y^s)(\log x-\log y)}{(x-y)^2}.
+$$
+
+Dividing this by $f[x,y]$ gives $ss' g_s(v)$ with $v=s|\log(x/y)|$, by the hyperbolic addition formula. The derivative limits give the same expressions at $x=y$. Both forms diagonalize in the orthogonal joint decomposition since the entry multipliers after dividing by the KMS weight depend only on $v$, and $L$ acts by $\ell$. This proves (24.1) and gives
+$$
+E_s^{(2)}(H)=\frac{ss'}4\sum_{\ell,v}\ell B_s(v)\|H_{\ell,v}\|_D^2
+\tag{24.2}
+$$
+
+for centered $H$.
+
+Each function $v\coth(v/(2a))$ for $a>0$ increases on $v>0$, since $\sinh z\cosh z-z>0$ there for $z=v/(2a)$. This proves the degree-one bound. At $\beta=0$ the higher-degree bound is equality. For $\beta>0$ write $g_s(v)=v/(2ss')+e_s(v)$, where
+$$
+e_s(v)=\frac{v}{2ss'}\left(\frac1{e^{v/s}-1}+\frac1{e^{v/s'}-1}\right).
+$$
+
+The function $v/(e^{v/a}-1)$ decreases because the numerator of its derivative is $e^{v/a}(1-v/a)-1<0$. Monotonicity of $g_s$ and this decrease give $\ell g_s(\beta)-g_s(v)\ge(\ell-1)e_s(\beta)$. Convexity of $z\mapsto(e^z-1)^{-1}$ gives
+$$
+F=(e^{\beta/s}-1)^{-1}+(e^{\beta/s'}-1)^{-1}
+ \ge 2/(e^{\beta/2}-1).
+$$
+
+Hence $e_s(\beta)/g_s(\beta)=F/(1+F)\ge\eta$. At $s=2$ and $v=\ell\beta$, dividing the multiplier by $\ell-1$ gives a limit of $\eta$ as $\ell\to\infty$. If $s\ge2$, convexity of $\sinh$ on $[0,\infty)$ gives $B_s(v)\ge s-1$, including its continuous value at zero. This proves the last assertion. $\square$
+
+**Proposition 24.2 (physical obstruction to an unweighted KMS gap).** At each fixed $\beta>0$ and real $1<s<2$, there are physical complex Hermitian transverse directions of KMS norm one for which the coefficient of $t^2$ in $\Delta_{s,\beta}(I+tH)$ tends to zero as the mode count increases. Thus the raw KMS norm admits neither a dimension-independent positive transverse gap nor one proportional to degree.
+
+Proof. Take $n\ge2$ equal modes of bias $\beta$. The product of all raising letters maps the vacuum to the fully occupied vector up to a sign, and its adjoint reverses this transition. Their sum is a Hermitian Wick direction of degree $n$ and absolute charge $n\beta$. Normalize it in the KMS norm. For each $n$, $I+tH$ is strictly positive for sufficiently small $|t|$. By (24.1), its coefficient is between zero and $(ss'/4)n B_s(n\beta)$. Here
+$$
+B_s(n\beta)=e^{-(2-s)n\beta/(2s)}
+ \frac{1-e^{-(s-1)n\beta/s}}{1-e^{-n\beta/s}},
+$$
+
+so the upper bound tends to zero. $\square$
+
+### 24.2. Relative comparison of the physical energy and entropy curvature
+
+Assume $1<s<2$, put $r=s-1$, and take $X=I+H$ with $\|H\|_{\mathrm{op}}\le\delta<1$. Write $c_\pm=1\pm\delta$, so $c_-A\le M\le c_+A$. Let $\mathrm d f_C$ denote the Fréchet derivative of $C\mapsto f(C)$ at $C>0$. Write
+$$
+Q_C^r(Z)=\operatorname{Tr}\bigl(Z^\ast\,\mathrm d(x^r)_C[Z]\bigr),\qquad
+\mathcal K_C(Z)=\operatorname{Tr}\bigl(W_C^\ast\,\mathrm d\log_{C^s}[W_C]\bigr),
+\qquad W_C=\mathrm d(x^s)_C[Z].
+$$
+
+**Lemma 24.3 (relative energy and curvature bounds).** For all such $H$ and every complex Hermitian matrix direction $Z$ in the embedded chart,
+$$
+\begin{aligned}
+c_+^{s-2} E_s^{(2)}(H)&\le E_s(I+H)\le c_-^{s-2} E_s^{(2)}(H),\\
+\frac{c_-^r}{c_+}\mathcal K_A(Z)&\le \mathcal K_M(Z)\le \frac{c_+^r}{c_-}\mathcal K_A(Z),\\
+\left|\mathrm d^2\operatorname{Ent}_s[Z,Z]
+      +\frac{(\operatorname{Tr}W_M)^2}{T}-\mathcal K_M(Z)\right|
+ &\le s^2\log(c_+/c_-)\,c_-^{s-2}Q_A^r(Z).
+\end{aligned}
+\tag{24.3}
+$$
+
+Here the entropy derivative varies $M$ at fixed $D$, and (24.2) describes $E_s^{(2)}$ also for noncentered $H$ if its degree-zero term is included.
+
+Proof. The lowering jump representing degree at mode $j$ is
+$$
+J_j=U_j\prod_{k\ne j:\,\varepsilon_{jk}=-1}(I-2N_k).
+$$
+
+Wu's local sign factor in (3.22) is $`I-2U_kU_k^\ast=-(I-2N_k)`$. The two parity conventions change this jump by a constant sign and give the same dissipators. Each factor $I-2N_k$ flips the off-diagonal letters at its own mode and commutes with $D$ and all other modes. The sign cancels the exchange sign of $U_j$ with that mode, so $`J_j,J_j^\ast`$ commute with all other Wick letters. Put $`K_V(X)=(V^\ast V X+X V^\ast V)/2-V^\ast X V`$. On the $j$th letters, the corrected dissipators act as the one-mode pair $`2a_jK_{U_j}+2b_jK_{U_j^\ast}`$. Each $K$ acts by $1/2$ on $`U_j,U_j^\ast`$, and on $N_j$ the two $K$ actions are $N_j$ and $-(I-N_j)$, respectively. The pair thus gives $0,1,1,2$ on $`I,U_j,U_j^\ast,N_j-b_jI`$. By the Wick basis this proves $`L=\sum_j(2a_jK_{J_j}+2b_jK_{J_j^\ast})`$.
+
+Fix a mode, abbreviate its jump and rates by $J,a,b$, and put $c=e^{\beta_j/s}$, so $JA=cAJ$ and $b=ac^s$. Congruence with $G$ sends the sandwich $`J^\ast XJ`$ to $`cJ^\ast MJ`$ and $`JXJ^\ast`$ to $`c^{-1}JMJ^\ast`$. The anticommutator factors commute with $G$. In an eigenbasis of $M$ with eigenvalues $\lambda_i$, the paired contribution to $4E_s/(ss')$ is exactly
+$$
+2a\sum_{i,k}|J_{ik}|^2
+  \bigl(\lambda_k^r-(c\lambda_i)^r\bigr)(\lambda_k-c\lambda_i).
+$$
+
+Expanding the product gives the diagonal terms $\lambda_k^s+c^s\lambda_i^s$ and the sandwich terms $-c\lambda_i\lambda_k^r-c^r\lambda_i^r\lambda_k$, with the required rates. With $V=JM-cMJ=J(M-A)-c(M-A)J$, the same expression is
+$$
+2a\,\frac{\sin(\pi r)}{\pi}\int_0^\infty u^r
+  \operatorname{Tr}\bigl(V^\ast(cM+uI)^{-1}V(M+uI)^{-1}\bigr)\,du .
+\tag{24.4}
+$$
+
+The scalar identity is the resolvent divided difference of $x^r$, continuous at equal arguments. For positive left and right factors, $`\operatorname{Tr}(V^\ast P V Q)`$ increases with each factor in Loewner order, by positivity of $`VQV^\ast`$ and $`V^\ast PV`$. Inversion reverses order, and scaling both references by $k>0$ scales the integral by $k^{r-1}$ via $u\mapsto ku$. Compare $(cM,M)$ with $(cc_\pm A,c_\pm A)$. Holding the linear vector $V$ fixed and taking the references at $A$ gives exactly the coefficient of $t^2$ on $I+tH$. Summing (24.4) yields the first line of (24.3). The same resolvent argument with identical references gives $Q_M^r(Z)\le c_-^{r-1}Q_A^r(Z)$.
+
+In a $C$-eigenbasis the multiplier of $\mathcal K_C$ at eigenvalues $x,y$ is
+$$
+s\,\frac{(x^s-y^s)(\log x-\log y)}{(x-y)^2},
+$$
+
+with continuous value $s^2 x^{s-2}$ for $x=y$. Write $L_C,R_C$ for left and right multiplication on Hilbert–Schmidt space and $S_t(C)=tL_C+(1-t)R_C$. Integrating the scalar derivatives of the power and the logarithm along the segment from $x$ to $y$ gives
+$$
+\mathcal K_C(Z)=s^2\int_0^1\int_0^1
+    \langle Z,S_t(C)^r S_u(C)^{-1}Z\rangle\,dt\,du .
+$$
+
+For fixed $t,u$ the inverse integrand operator is $uL_C S_t(C)^{-r}+(1-u)R_C S_t(C)^{-r}$. Allow distinct left and right references $L,R$, which still commute. The first summand without its scalar weight is increasing in $L$ at fixed $R$. Indeed, in the Stieltjes integral for $(tL+(1-t)R)^{-r}$, on a right eigenspace the factor is $L(tL+dI)^{-1}$ with $d>0$. At $t>0$ this equals $t^{-1}(I-d(tL+dI)^{-1})$ and increases with $L$. At $t=0$ it is linear in $L$. At fixed $L$, the summand decreases in $R$ by the inverse order under that same integral and multiplication by the commuting positive $L$. For the second summand the roles exchange. Compare the first summand from below at $(c_-L_A,c_+R_A)$ and from above at $(c_+L_A,c_-R_A)$. For these commuting references the respective multipliers relative to the original summand at $A$ are bounded below by $c_-c_+^{-r}$ and above by $c_+c_-^{-r}$. The second summand has the same bounds by exchanging left and right. Add, invert and integrate to obtain the second line of (24.3).
+
+The entropy Hessian in the $M$ chart satisfies the exact identity
+$$
+\mathrm d^2\operatorname{Ent}_s[Z,Z]
+ =\mathcal K_M(Z)-\frac{(\operatorname{Tr}W_M)^2}{T}
+  +\operatorname{Tr}\left(\mathrm d^2(x^s)_M[Z,Z]\,
+      [s(\log M-\log A)-(\log T)I]\right).
+\tag{24.5}
+$$
+
+This follows by differentiating $\operatorname{Tr}(P(\log P-\log D))-(\operatorname{Tr}P)\log(\operatorname{Tr}P)$ with $P=M^s$. The two first-derivative identity terms cancel, and the derivative of $\log T$ gives the displayed mass term. The second differential of $M^s$ is positive semidefinite on a Hermitian direction. In the integral for $x^s$ with positive density proportional to $u^{s-2}\,du$, differentiate $M^2(M+uI)^{-1}=M-uI+u^2(M+uI)^{-1}$ twice. This gives $2u^2 R Z R Z R$ with $R=(M+uI)^{-1}$, which is positive semidefinite by congruence with $R^{1/2}$. Its integrated trace is $sQ_M^r(Z)$ by differentiation of $\operatorname{Tr}M^s$. These derivative integrals converge by faithfulness at zero and the resolvent decay at infinity. Operator monotonicity of $\log$ bounds $s(\log M-\log A)$ between $s\log c_\pm I$. Sorted eigenvalue comparison and $\operatorname{Tr}A^s=1$ put $\log T$ in the same scalar interval. The absolute trace error in (24.5) is at most $s^2\log(c_+/c_-)Q_M^r(Z)$. The fractional metric bound proves the last line of (24.3). The resolvent and segment formulas use continuous divided differences at repeated eigenvalues throughout. $\square$
+
+**Proposition 24.4 (exponential powered-density ratio).** Fix $\beta>0$, $1<s<2$ and $0<\delta<1$. On the same equal-bias vacuum and fully occupied pair as in Proposition 24.2, choose $H$ to be $\delta$ times the off-diagonal swap, extended by zero. Even the normalized powered density $M^s/T$ fails to have a dimension-independent Loewner upper bound by a multiple of $D$. On this family the comparison of $\mathcal K_M$ with $\mathcal K_A$ in (24.3) holds with constants independent of $n$.
+
+Proof. Order the pair with the larger eigenvalue $x$ of $A$ first (the fully occupied vector) and the smaller $y$ second. Then $x/y=e^{n\beta/s}$ and the block of $M$ has diagonals $x,y$ and off-diagonal $\delta\sqrt{xy}$. Let $R=\sqrt{(x-y)^2+4\delta^2xy}$. The larger eigenvalue is at least $x$, and its spectral projection has second diagonal entry
+$$
+\frac{1-(x-y)/R}{2}=\frac{2\delta^2xy}{R(R+x-y)}
+ \ge \frac{\delta^2 y}{2x},
+$$
+
+since $R\le x+y$ and $R+x-y\le2x$. The second diagonal entry of $M^s$ is at least $\delta^2 x^{s-1}y/2$. Dividing by the corresponding Gibbs entry $y^s$ gives a ratio at least $(\delta^2/2)e^{n\beta(s-1)/s}$. Normalizing by $T\le(1+\delta)^s$ still leaves an exponentially diverging lower bound. The operator-neighborhood hypothesis of Lemma 24.3 holds for every $n$, so its combined curvature estimates apply on the entire family. $\square$
+
+### 24.3. The uniform nonlinear neighborhood
+
+**Theorem 24.5 (uniform nonlinear transverse lower bound).** For every real $1<s<2$, every finite system and cap specified above, and every complex Hermitian $H$ with Wick support in degrees at least two, put $\delta=\|H\|_{\mathrm{op}}$. If $\delta\le\eta/32$, then
+$$
+\Delta_{s,\beta}(I+H)\ge\frac{\eta}{4}E_s^{(2)}(H).
+\tag{24.6}
+$$
+
+In particular the physical deficit is strictly positive for $H\ne0$ in this neighborhood.
+
+Proof. Put $Y=GHG$ and $Q=Q_A^r(Y)$. At Gibbs the entropy and its first derivative vanish. The mass derivative is zero by centering, so $\operatorname{Ent}_s^{(2)}(H)=\mathcal K_A(Y)/2$. Apply (24.3) along $A+tY$ for $0\le t\le1$, use the same relative bounds $c_\pm$, and integrate the Hessian with weight $1-t$. The term $-(\operatorname{Tr}W)^2/T$ in (24.5) is nonpositive and gives
+$$
+\operatorname{Ent}_s(I+H)
+ \le \frac{c_+^r}{c_-}\operatorname{Ent}_s^{(2)}(H)
+  +\frac{s^2}{2}\log(c_+/c_-)\,c_-^{s-2}Q.
+$$
+
+Since $(\ell-1)\ge\ell/2$ on the support, (24.1) gives $\alpha_s(\beta)\operatorname{Ent}_s^{(2)}\le(1-\eta/2)E_s^{(2)}$. Also $Q\le 2E_s^{(2)}/(ss')$ by (24.2) and the divided difference for $Q$. Monotonicity of $g_s$ gives $\alpha_s(\beta)\le1/2$. Combining the energy lower bound with the entropy upper bound gives a multiple of $E_s^{(2)}$ with multiplier at least
+$$
+c_+^{s-2} - \frac{c_+^r}{c_-}(1-\eta/2)
+ -\frac{s-1}{2}\log(c_+/c_-)\,c_-^{s-2}.
+$$
+
+For $\delta\le1/4$, use $c_+^{s-2}\ge1-\delta$, $c_+^r/c_-\le1+8\delta/3$, $\log(c_+/c_-)\le7\delta/3$ and $c_-^{s-2}\le4/3$. The logarithm bound follows by integrating $2/(1-t^2)\le32/15$ from zero to $\delta$. The multiplier is at least $\eta/2-(47/9)\delta\ge\eta/4$ at the stated radius. Positivity of $B_s$ and (24.2) give strictness. $\square$
+
+**Corollary 24.6 (mixed first-chaos criterion).** In the same range $1<s<2$, let $H\ne0$ be centered and complex Hermitian. Write $E_\perp$ for the part of (24.2) from degrees at least two and set $\theta=E_\perp/E_s^{(2)}(H)$. If $\|H\|_{\mathrm{op}}\le\eta\theta/32$, then $\Delta_{s,\beta}(I+H)\ge(\eta/4)E_\perp$.
+
+Proof. The degree-one coefficient in (24.1) is nonnegative, so the bound on the quadratic entropy in the preceding proof uses $1-\eta\theta/2$. For centered $H$ we have $Q\le4E_s^{(2)}/(ss')$, since every degree on its support is at least one. This doubles the last error and gives a multiplier of at least $\eta\theta/2-(61/9)\delta\ge\eta\theta/4$. In particular a negative deficit in the relative ball $\delta\le\eta/32$ would require $E_\perp<32\delta E_s^{(2)}(H)/\eta$. $\square$
+
+### 24.4. Sources and scope
+
+The section gives ordinary proofs based on §3.3 and Remark 3.15 of Wu v1. The derivation was checked independently in the final answer of `wu-relative-transverse-independent-codex.log`, against `wu-bohr-uniform-weighted-gap-proof.txt` and `wu-petz-relative-modular-metric-proof.txt`. The parity convention above follows (3.21)–(3.26). Uniform control of first-chaos directions and their coupling to higher Wick degrees remains open for the unrestricted inequality (3.54) with (3.55). [Wu v1, Remark 3.15][wu]
+
+The frozen `WuModularEdgeSpectral.generatorTrace_eq_cosh` gives the paired trace expansion for modular jumps and mode-dependent rates at real $s>1$. The frozen `PowerPullback.omega_cube` gives the three-term identity for the BKM integral at a positive definite cube. The relative estimates and neighborhood here are recorded as ordinary proofs, with formal coverage outstanding. [Paired trace expansion](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Semigroups/WuModularEdgeSpectral.lean#L385) · [Cubic BKM integral](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Recovery/BKM/PowerPullback.lean#L69)
+
+## 追加锚（本行以下为增补区）

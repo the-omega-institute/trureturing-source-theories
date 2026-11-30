@@ -1,0 +1,16 @@
+## 24. Uniform transverse stability below two in the finite signed-spin system
+
+Let $n$ be finite, let $\varepsilon_{jk}=\varepsilon_{kj}\in\{-1,1\}$ for distinct modes, and let $0\le\beta_j=\log\mu_j^4\le\beta<\infty$. Use the ordinary matrix trace and Wu's product density $D=\bigotimes_j\operatorname{diag}(a_j,b_j)$, where $a_j=(1+e^{\beta_j})^{-1}$ and $b_j=1-a_j$. Write $L$ for the positive Wick degree generator, so the semigroup is $e^{-tL}$. For a real $s>1$ set $s'=s/(s-1)$, $A=D^{1/s}$, $G=A^{1/2}$, $M=GXG$ and $T=\operatorname{Tr}M^s$. The physical deficit of (3.54) is
+$$
+\begin{aligned}
+E_s(X)&=\frac{ss'}4\operatorname{Tr}\bigl(M^{s-1}G L(X) G\bigr),\\
+\operatorname{Ent}_s(X)&=\operatorname{Tr}\bigl(M^s(\log M^s-\log D)\bigr)-T\log T,\\
+\Delta_{s,\beta}(X)&=E_s(X)-\alpha_s(\beta)\operatorname{Ent}_s(X),
+\qquad \alpha_s(\beta)=\frac1{4g_s(\beta)},\\
+g_s(v)&=\frac{v}{4ss'}\left(\coth\frac{v}{2s}+\coth\frac{v}{2s'}\right),\qquad
+B_s(v)=\frac{\sinh(v/(2s'))}{\sinh(v/(2s))}.
+\end{aligned}
+$$
+
+The addition formula for $\sinh$ gives the expression for $\alpha_s$ in (3.55). At zero use $g_s(0)=1/2$ and $B_s(0)=s-1$. Write $E_s^{(2)}(H)$ and $\operatorname{Ent}_s^{(2)}(H)$ for the coefficients of $t^2$ on $X=I+tH$, each equal to half the respective directional Hessian at $I$. [Wu v1, (3.54)–(3.55)][wu]
+
