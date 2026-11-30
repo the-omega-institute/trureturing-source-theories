@@ -1,0 +1,28 @@
+**Theorem 30.3 (Sharp two-label reverse deficiency exponent).** Fix $L\ge2$ in the one-loop witness and any fixed $\tau>0$. Consider the labels $0,\tau$. For either the actual word experiment or its payoff experiment, let $\delta_N$ be the infimum over common reverse kernels from the Poisson count of the maximum, over these two labels, of the total variation error. Then
+
+$$
+\liminf_{N\to\infty} N^{1/L}\delta_N\ \ge\ e^{-\tau}\tau^{1/L}.
+$$
+
+The uniform reverse estimate in Theorem 30.2 gives $\delta_N=O(N^{-1/L})$ on the same labels.
+
+Proof. For $N\ge 2(L-1)$ and $N>\tau$, write $u=(\tau/N)^{1/L}$. Let $A_N$ be the full word partition sum after removing the all-old payoff factor at activity one. Every word hits the base, and its first and last visits determine its fragment lengths $r,s\in\{0,\ldots,L-1\}$. The initial fragment is the unique $r$-edge suffix of the private return, and the terminal fragment the unique $s$-edge prefix. Given $r,s$, every tiling of the remaining $N-r-s$ positions occurs exactly once, including an empty middle when $N=r+s$. Thus
+
+$$
+\begin{aligned}
+A_N
+&=\sum_{r=0}^{L-1}\sum_{s=0}^{L-1}u^{r+s}T_{N-r-s}(\tau/N)\\
+&=T_N(\tau/N)+2u T_{N-1}(\tau/N)+O_{L,U}(u^2)
+\end{aligned}
+$$
+
+for $\tau\le U$ fixed or varying in a bounded interval. The remainder is nonnegative and bounded by $L^2e^Uu^2$ for $N>U$, since $T_{N-r-s}\le T_N\le e^\tau$. The two linear terms come from $(r,s)=(1,0)$ and $(0,1)$. The coefficient estimate gives $T_N(\tau/N)=e^\tau+O_{L,U}(1/N)$. At length $N-1$ use effective intensity $\tau(N-1)/N$ to obtain $T_{N-1}(\tau/N)=e^\tau+O_{L,U}(1/N)$. At fixed $\tau>0$, $N^{-1}=o(u)$ for $L\ge2$, giving $A_N=e^\tau(1+2u+o(u))$.
+
+The zero-label law is a point mass on the all-old word. Its distance from the positive-label law is $1-A_N^{-1}$. This also holds for the payoff law, since the sole word of payoff $mN$ is the all-old word. For the Poisson laws the corresponding distance is $1-e^{-\tau}$. Subtracting the latter distance from the former gives
+
+$$
+2e^{-\tau}\tau^{1/L}N^{-1/L}+o(N^{-1/L}).
+$$
+
+A common reverse kernel contracts the Poisson pairwise distance, and the triangle inequality bounds the actual pairwise distance by this Poisson distance plus twice the maximum error. Taking the infimum over the kernels and the lower limit proves the estimate. $\square$
+

@@ -1,0 +1,45 @@
+**Theorem 30.1 (Sharp pressure comparison).** Define $d=F(R)-Lq\ge L(-C-q)>0$. For every real $\beta\ge0$ and $z>0$ set
+
+$$
+Z_{\rm old}(N,\beta)=\sum_{w\ {\rm old}} e^{\beta F(w)},\qquad
+Z_{\rm new}(N,\beta,z)=\sum_{w\ {\rm augmented}} e^{\beta F(w)}z^{J(w)},
+$$
+
+where the sums include all length-$N$ legal Alice words. Both limits $P_{\rm old}$ and $P_{\rm new}$ of $N^{-1}\log Z_{\rm old}$ and $N^{-1}\log Z_{\rm new}$ exist. Write $t=z e^{-\beta d}$ and let $\lambda_L(t)>1$ be the unique solution of $\lambda^{L-1}(\lambda-1)=t$. Then
+
+$$
+0\le P_{\rm new}(\beta,z)-P_{\rm old}(\beta)\le \log\lambda_L(t).
+$$
+
+For every $L\ge1$ the upper bound is attained simultaneously for the stated $\beta,z$ by an old Alice graph with one loop and a Bob graph with one loop, with old payoff $m$ satisfying $|m|\le C$ and private payoff $q<-C$. In that instance $d=L(m-q)$ and the pressure difference is asymptotic to $ze^{-\beta d}$ as $\beta\to\infty$ for fixed $z>0$.
+
+Proof. In either Alice graph take a common connecting length $a'$ and choose a connector for each ordered vertex pair. In the old graph use activity one. Appending the connector and a second word to a first word gives an injection at fixed input lengths $n,m\ge1$, since the two prescribed blocks recover the inputs. Every legal Bob reply restricts to legal replies on both blocks. Hence the output minimum is at least the sum of the input minima minus $C'a'$, with $C'=\max(C,|q|)$. The connector contributes activity at least $\min(1,z)^{a'}$. With $D=a'(\beta C'-\log\min(1,z))$ this gives $\log Z_{n+m+a'}\ge\log Z_n+\log Z_m-D$.
+
+For fixed $n$, write any sufficiently large $N$ as $kn+(k-1)a'+r$ with $k\ge1$ and $0\le r<n+a'$. Iterate the bound and append a chosen legal $r$-edge continuation to each resulting word. Padding is injective and costs at most $r(\beta C'-\log\min(1,z))$ in the log weight. This gives $\liminf_N N^{-1}\log Z_N\ge(\log Z_n-D)/(n+a')$. The finite edge alphabet and bounded per-edge payoffs and activity bound $N^{-1}\log Z_N$ above and below. Take $n$ to infinity along a subsequence attaining the upper limit to obtain existence.
+
+For $N\ge L$ write $j$ for the number of complete private traversals and $h$ for the number of remaining private edges, which lie in initial or terminal fragments. Bob has the same legal responses to $w$ and $\pi w$. For each such response $v$, write $S(w,v)$ for its paired sum. Restricting $v$ to each complete traversal and evaluating against $R$ gives
+
+$$
+S(\pi w,v)-S(w,v)\ge jd+h(-C-q).
+$$
+
+Indeed each block over $R$ pays at least its true free Bob minimum $F(R)$, each partial edge gains at least $-C-q$, and unchanged edges cancel. Taking the minima yields $F(w)\le F(\pi w)-jd-h(-C-q)$. Since $J(w)-j$ is zero or one and $\beta\ge0$, the ratio of the augmented weight to the weight of its projection is at most $\max(1,z)t^j$.
+
+Given a projected length-$N$ word, choose the initial and terminal fragment lengths in $\{0,\ldots,L-1\}$ and the disjoint positions of the $j$ complete traversals. These choices determine the lift, because the private path is fixed in order and all remaining edges are unchanged. Overcount the placements by tilings of $N$ positions with unit old tiles and marked length-$L$ tiles, with weight $t$ per mark. The old and marked tiles are distinct even when $L=1$. The total weight $T_N(t)$ obeys $T_i(t)=1$ for $0\le i<L$ and $T_N(t)=T_{N-1}(t)+tT_{N-L}(t)$ for $N\ge L$. The function $\lambda^{L-1}(\lambda-1)$ increases strictly from zero to infinity for $\lambda\ge1$. The initial values satisfy $\lambda^{N-L+1}\le T_N(t)\le\lambda^N$, and the recurrence and the defining equation propagate both bounds. Inclusion of the old paths and summation over the lifts now give
+
+$$
+Z_{\rm old}(N,\beta)\le Z_{\rm new}(N,\beta,z)
+\le L^2\max(1,z)T_N(t)Z_{\rm old}(N,\beta).
+$$
+
+Divide the logarithms by $N$ and pass to the limit. For the one-loop witness, $R$ is $L$ repetitions of the old loop, and both graphs admit any positive common connecting length. Give the old edge payoff $m$ against Bob's sole loop. Each tiling is now a legal walk from the base back to itself with weight $e^{\beta mN}t^j$. These walks supply $e^{\beta mN}T_N(t)$ as a lower bound for the augmented partition sum, while $Z_{\rm old}(N,\beta)=e^{\beta mN}$. Thus the pressure difference equals $\log\lambda_L(t)$. As $t\downarrow0$, $\lambda_L(t)\to1$ and $\lambda_L(t)-1=t/\lambda_L(t)^{L-1}\sim t$, so its logarithm is asymptotic to $t$. $\square$
+
+In the augmented law proportional to $e^{\beta F(w)}$, for every $v>0$ and $\eta\ge0$,
+
+$$
+\limsup_{N\to\infty}\frac1N\log\Pr(J\ge\eta N)
+\le -v\eta+\log\lambda_L(e^{v-\beta d}).
+$$
+
+Indeed the exponential moment of $J$ is $Z_{\rm new}(N,\beta,e^v)/Z_{\rm new}(N,\beta,1)$. Markov's inequality and $P_{\rm new}(\beta,1)\ge P_{\rm old}(\beta)$ give the bound.
+

@@ -1,0 +1,28 @@
+**Theorem 30.2 (Uniform Poisson equivalence).** Keep the one-loop witness of Theorem 30.1 and fix $0\le U<\infty$. For integers $N\ge L$ with $N>U$, let $Q_{\tau,N}$ be the actual free-endpoint word law proportional to $e^{\beta_N(\tau)F(w)}$ for $0<\tau\le U$, with $\beta_N(\tau)=(\log N-\log\tau)/d$. At $\tau=0$ take the point mass on the all-old word. For both the whole-word and the payoff experiment there are Markov kernels in both directions to and from the observation $\operatorname{Pois}(\tau)$, independent of $\tau$. Each kernel has total variation error, uniformly over $0\le\tau\le U$, at most
+
+$$
+\frac{L(U^2+U)}{N}+B_{N,L,U},
+\qquad
+B_{N,L,U}=
+\begin{cases}
+0 & L=1,\\
+L^2 e^U(U/N)^{1/L} & L\ge2 .
+\end{cases}
+$$
+
+Both errors vanish at $\tau=0$. For each fixed $\tau$, the locations of complete traversals, scaled by $N$, converge in law to the Poisson point process of intensity $\tau$ on $[0,1]$.
+
+Proof. A word from the base back to the base is a tiling. After removing the all-old factor $e^{\beta_N(\tau)mN}$, each length-$L$ tile has weight $\tau/N$. At zero intensity use weight one for the all-old word and zero for every other word. The number of tilings with $k$ marked tiles is $\binom{N-(L-1)k}{k}$ when $Lk\le N$, since shrinking each marked tile to length one leaves $N-(L-1)k$ tiles in all. The unnormalized count weights are $b_{N,k}=\binom{N-(L-1)k}{k}(\tau/N)^k$ on that range and zero outside it, with $b_{N,0}=1$. For all $k\ge0$,
+
+$$
+0\le \frac{\tau^k}{k!}-b_{N,k}\le \frac{Lk^2}{N}\frac{\tau^k}{k!}.
+$$
+
+For feasible $k$ the ratio of the two coefficients is the product of $1-((L-1)k+j)/N$ for $0\le j<k$, and the deficit of a product of factors in $[0,1]$ is bounded by the sum of their deficits. For infeasible $k$, $Lk^2/N\ge1$. This argument also applies at $\tau=0$ by multiplying the coefficient inequality by $\tau^k$, with the zeroth power set to one. The sum of the deficits is at most $e^\tau L(\tau^2+\tau)/N$. The Poisson law is a mixture of the normalized weights $b_{N,k}$ and the normalized nonnegative surplus, with surplus mass at most $L(\tau^2+\tau)/N$. In particular the count law conditional on both endpoints being the base is within this distance of $\operatorname{Pois}(\tau)$.
+
+A word with at least one endpoint off the base has a nonempty initial or terminal fragment because $N\ge L$. Its weight relative to the all-old word is $(\tau/N)^k(\tau/N)^{h/L}$, where $k$ counts complete tiles and $h\ge1$ counts partial private edges. The at most $L^2$ choices of fragment lengths leave an intervening tiling whose total weight is at most $T_N(\tau/N)\le e^\tau$. The inequality in length follows by padding with old unit tiles. Since the all-old word supplies weight one, the probability of an off-base endpoint is at most $B_{N,L,U}$. When $L=1$ there are no private vertices.
+
+The forward word kernel counts complete traversals. The reverse kernel sends a feasible count $k$ to the uniform distribution on base-to-base tilings with $k$ marked tiles, and sends an infeasible $k$ to the all-old word. On base-to-base words the actual conditional law given $k$ is exactly that uniform distribution. Apply contraction of total variation under these kernels and then the bound on the off-base probability. This proves the two errors for actual words. For payoffs, the reverse kernel follows the reverse word kernel by $w\mapsto F(w)$. The forward payoff kernel sends an observed value $mN-dk$ to $k$ for integers $0\le k\le\lfloor N/L\rfloor$, and any other value to zero. It agrees with the forward word kernel on the base-to-base part. The same bounds follow, and at zero intensity each of the four kernels gives the stated point mass. The payoff is also exactly sufficient for the word law: given an attained payoff, sample uniformly from its fibre, which is independent of the intensity. At $\tau=0$ the top fibre consists of the single all-old word because $q<m$.
+
+Given $k$ base-to-base tiles, their starts are uniform over ordered separated placements in $\{1,\ldots,N-L+1\}$. Drawing $k$ independent uniform sites in $\{1,\ldots,N\}$, sorting, and conditioning on no excluded end site and all spacings at least $L$ gives this placement law. For each fixed $k$ the discarded probability is $O(Lk^2/N)$ by the union bound over sites and pairs. The scaled independent sites converge to independent uniform points on $[0,1]$. Combining fixed-$k$ convergence with the count approximation, the Poisson tail bound and the vanishing off-base probability proves the point process limit. $\square$
+
