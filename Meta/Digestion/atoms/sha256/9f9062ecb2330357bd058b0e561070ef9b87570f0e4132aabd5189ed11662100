@@ -1,0 +1,6 @@
+### 31.6. Sources and verification scope
+
+The ordinary proofs use the reviewed research note q61-endpoint-augmented-poisson-proof.txt and the same physical game, point-mass zero label and literal payoff as §30. Meyerovitch and Young supply the offline objective and the general exact-value and field-membership questions. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+The reviewed note records exact comparisons of the complete endpoint and private-length coefficient arrays in 48 graph cases, 60-digit transfer recurrences with all fragment totals along 15 parameter and horizon choices, and exact rational optimization of the two-label kernel on an 81-pair grid including degenerate masses. The dispatcher independently checked 209 graph enumerations, 58,768 coefficient bounds and 841 rational atom-kernel cases. The limits in Theorem 31.5 give the sharp constants on the selected two labels. The full-interval minimax constant and the general Q6.1 exact-value and field-membership questions remain open.
+

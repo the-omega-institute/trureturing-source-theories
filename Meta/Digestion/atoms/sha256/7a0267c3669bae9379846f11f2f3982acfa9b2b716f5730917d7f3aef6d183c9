@@ -1,0 +1,22 @@
+**Theorem 31.5 (Sharp ordinary and augmented Poisson deficiencies).** Fix $\tau>0$ and restrict to labels $\{0,\tau\}$. Write $\mathcal E_N$ for either $\mathcal W_N$ or $\mathcal F_N$, and let $\mathcal P$ be ordinary Poisson observation. For $\mathcal E_N,\mathcal A_N,\mathcal P$ the positive-label masses of their respective null atoms are $q_N=1/Z$, $p_N=1/Z_\ast$, $p_0=e^{-\tau}$. The two directional deficiencies between any pair are as in Lemma 31.3 with the corresponding masses. For $L\ge2$, $\delta(\mathcal E_N,\mathcal P)=0$ for all sufficiently large $N$ and
+
+$$
+\lim_{N\to\infty}N^{1/L}\delta(\mathcal P,\mathcal E_N)
+=\frac{2e^{-\tau}\tau^{1/L}}{1+e^{-\tau}}.
+$$
+
+For every $L\ge1$, $\delta(\mathcal A_N,\mathcal E_N)=0$ for every admissible $N$ on these two labels, and
+
+$$
+\lim_{N\to\infty} N\delta(\mathcal E_N,\mathcal A_N)
+=\frac{e^{-\tau}[(L-1)(\tau^2+\tau)+\tau^2/2]}{1+e^{-\tau}}.
+$$
+
+For $L=1$, $\mathcal A_N$ and $\mathcal P$ are exactly equivalent and the latter limit applies to $\delta(\mathcal E_N,\mathcal P)$. On $[0,U]$ for fixed $U>0$, the actual-to-augmented direction and the maximum of the two augmented directional deficiencies have order $\Theta_{L,U}(1/N)$.
+
+Proof. The all-old word is the unique word of payoff $aN$ and has weight one, so the two actual null-atom masses coincide. The reference origin has weight one and the ordinary Poisson count zero has mass $e^{-\tau}$. For $L\ge2$, $h^2=1+2u+O_L(u^2)$ and $N^{-1}=o(u)$ at fixed positive $\tau$. Lemma 31.4 gives $Z=e^\tau(1+2u+o(u))$. Therefore $p_0>q_N$ eventually and $p_0-q_N=2e^{-\tau}u+o(u)$. Lemma 31.3 gives $(p_0-q_N)/(1+p_0)$ in the Poisson-to-actual direction and zero in reverse. This gives the stated constant, refining the lower bound in Theorem 30.3.
+
+The inequality $A\le B$ gives $p_N\le q_N$ at every admissible horizon. Lemma 31.3 gives $(q_N-p_N)/(1+q_N)$ from actual to augmented and zero in reverse. With $D=1-Z/Z_\ast$, we have $q_N-p_N=p_N D/(1-D)$. Lemma 31.4 gives $ND\to C_L(\tau)$ and both masses tend to $e^{-\tau}$, which proves the augmented limit. For $L=1$, both endpoint counts are zero, $Z=(1+\tau/N)^N$, and the constant in the actual-to-Poisson direction is $e^{-\tau}\tau^2/[2(1+e^{-\tau})]$. On the singleton label $\{0\}$, including when $U=0$, all experiments have zero deficiency in either direction.
+
+On $[0,U]$ restriction to any fixed pair $\{0,\tau\}$ with $0<\tau\le U$ can only decrease deficiency. The augmented two-label limit is strictly positive. Theorem 31.2 supplies the matching order of the upper bound in both directions on $[0,U]$. $\square$
+

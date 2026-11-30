@@ -1,0 +1,38 @@
+**Theorem 31.2 (Uniform endpoint-augmented Poisson comparison).** Define the reference experiment $\mathcal A_N$ by the observation $(R,S,K)$, where $K\sim\operatorname{Pois}(\tau)$ and $R,S$ are independent of one another and of $K$. Each of $R,S$ has mass $u^j/h$ at $j=0,\ldots,L-1$. Set $M=R+S$ and
+
+$$
+C_L(\tau)=(L-1)(\tau^2+\tau)+\tau^2/2.
+$$
+
+For each of $\mathcal W_N,\mathcal F_N$ there are common Markov kernels in both directions to and from $\mathcal A_N$. Each kernel has total variation error at label $\tau$ at most
+
+$$
+\frac{\tau\,\mathbb E M+C_L(\tau)}{N}
+\le \frac{2(L-1)U+C_L(U)}{N}.
+$$
+
+All four kernels are exact at $\tau=0$. Total variation is the supremum over events, or half the $\ell^1$ distance for these countable observations.
+
+Proof. The unnormalized reference triple weight is $B(r,s,k)=u^m\tau^k/k!$ with normalizer $Z_\ast=e^\tau h^2$. Define the coefficient ratio $D_N(m,k)=k!\binom{N-m-(L-1)k}{k}/N^k$ when $m+Lk\le N$ and zero otherwise. Then $A=BD_N$ even at zero intensity. Define
+
+$$
+a_m(k)=\sum_{j=0}^{k-1}(m+(L-1)k+j)=mk+(L-1)k^2+k(k-1)/2.
+$$
+
+For feasible $k$, $D_N(m,k)$ is the product of the factors $1-(m+(L-1)k+j)/N$ for $0\le j<k$, all in $[0,1]$. Its deficit is at most the sum of the factor deficits. For infeasible $k$ we have $k\ge1$ since $N\ge m$. The final summand divided by $N$ is $(m+Lk-1)/N\ge1$ by integrality. Thus for all $k$,
+
+$$
+0\le1-D_N(m,k)\le a_m(k)/N.
+$$
+
+In particular $A\le B$. Taking expectations under the reference law and using the Poisson first and second moments gives
+
+$$
+0\le 1-Z/Z_\ast=\mathbb E[1-D_N(M,K)]
+\le \mathbb E[a_M(K)]/N=(\tau\,\mathbb E M+C_L(\tau))/N.
+$$
+
+The law $B/Z_\ast$ is a mixture of $A/Z$ with weight $Z/Z_\ast$ and the normalized surplus $B-A$ with weight $1-Z/Z_\ast$. If the latter weight is zero the laws coincide. Their total variation distance is therefore at most $1-Z/Z_\ast$.
+
+From the word to the reference use the deterministic parse in Proposition 31.1. From the reference to the word sample uniformly over the feasible triple fibre and send every infeasible triple to $w_0$. Applied to $A/Z$ the reverse kernel gives the exact word law, so total variation contraction gives the same bound in reverse. For the payoff, use the uniform payoff-fibre reconstruction followed by the parse in the forward direction and the reference-to-word kernel followed by $F$ in the reverse direction. These kernels depend on the fixed graph and horizon and are common to all intensities. At zero the actual and reference triple are both $(0,0,0)$, with word $w_0$ and payoff $aN$. Finally $\mathbb E M\le2(L-1)$ and $C_L$ increases on $[0,\infty)$, giving the uniform bound. $\square$
+

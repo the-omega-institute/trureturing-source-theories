@@ -1,0 +1,6 @@
+## 31. Endpoint-augmented Poisson approximation and exact two-label deficiencies
+
+Use the pressure-attaining physical game of Theorem 30.1. Alice has one old loop at the base and a directed private return of length $L$ with $L-1$ private internal vertices. Bob has one loop. Write $a,b$ for the old and private edge payoffs, respectively, so $a>b$ and the deficit in §30 is $d=L(a-b)$. Alice's and Bob's endpoints are free. For an Alice word $w$ of length $N$ with $P(w)$ private edges, the literal offline payoff is $F(w)=aN-(a-b)P(w)$.
+
+Throughout this appendix fix $L\ge1$ and $0\le U<\infty$. Take integer $N\ge\max\{L,2(L-1)\}$ with $N>U$. At intensity $0<\tau\le U$ use $\beta=(\log N-\log\tau)/d$ at activity one as in Theorem 30.2. Write $t=\tau/N$, $u=t^{1/L}$ and $h=\sum_{j=0}^{L-1}u^j$. After removal of the all-old factor $e^{\beta aN}$ the weight of $w$ is $u^{P(w)}$. At $\tau=0$ use $u=0$ and $0^0=1$, giving the point mass on the all-old word $w_0$. Denote the word and payoff experiments by $\mathcal W_N$ and $\mathcal F_N$.
+
