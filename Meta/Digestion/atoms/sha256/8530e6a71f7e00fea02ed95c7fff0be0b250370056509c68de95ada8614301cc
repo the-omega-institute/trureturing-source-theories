@@ -1,0 +1,19 @@
+### 33.1 The limiting experiments and the classical threshold
+
+Use the faithful two-flag family, scaling and physical record $P_{N,\theta}$ of Theorem 32.1. First take $N\to\infty$ at fixed $\lambda>0$ and put $x=\sqrt{2\lambda}$, $q=e^{-x^2/4}$ and $c=q^2$. Theorem 32.1 gives the readout law $\mathsf P_\theta$ of independent $Y\sim\mathcal N(x\theta,1)$ and $F\sim\operatorname{Pois}(x^2(1-\theta^2)/4)$. For the full quantum experiment, the fair-flag reduction and common Hadamard give the qubit $(I+s_N Z_{\rm P}+a_N\theta X_{\rm P})/2$. Apply the two-way channels of Theorem 17.2 with longitudinal coefficient $s_N$, transverse scale $a_N$ and $(\nu,\xi)=(2\lambda,x)$, as in §32.2. The condition $a_N^2\le 1-s_N^2$ holds, and the theorem applies to all three labels. The full limit is
+
+$$
+\Omega_\theta=\operatorname{Pois}\!\big(x^2(1-\theta^2)/4\big)\otimes
+|\theta x/2\rangle\langle\theta x/2|.
+$$
+
+Thus both endpoint counts are zero almost surely and the centre count is zero with probability $q$. Define
+
+$$
+D_3(x)=\inf_{\mathcal R}\max_{\theta\in\{-1,0,+1\}}
+d_{\rm tr}\big(\mathcal R(\mathsf P_\theta),\Omega_\theta\big),
+\qquad d_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1,
+$$
+
+where a single preparation channel $\mathcal R$ serves all three labels. The corresponding finite-$N$ deficiency from $P_{N,\theta}$ to $Y_{N,\theta}^{\otimes N}$ converges to $D_3(x)$. In each direction, composing the classical simulation, a preparation and the quantum simulation adds at most the sum of the two simulation errors by contraction and the triangle inequality. The same argument holds on each pair. The large and weak limits below are taken in this limiting family, with $x\to\infty$ or $x\downarrow0$ after the fixed-$\lambda$ limit.
+

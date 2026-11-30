@@ -1,0 +1,25 @@
+**Theorem 33.1 (Exact classical risk and quantum comparison).** For every $x>0$ the unique $h>0$ solving
+
+$$
+\Phi(h-x)=2q\Phi(-h)=R_3(x)
+\tag{33.1}
+$$
+
+gives the classical minimax classification risk, where $\Phi$ is the standard normal distribution function. The reverse deficiency satisfies
+
+$$
+R_3(x)-\frac{2q^2}{1+c}\ \le\ D_3(x)\ \le\ \sqrt{1-c^2}\,R_3(x).
+\tag{33.2}
+$$
+
+Proof. At positive count choose the centre. At zero count choose the centre for $|Y|\le h$ and the endpoint of the observed sign otherwise. The endpoint error $\Phi(h-x)$ increases strictly, while the centre error $2q\Phi(-h)$ decreases strictly. At $h=0$ the former is at most $e^{-x^2/2}/2<q$, by translating the Gaussian tail integral, and their ordering reverses as $h\to\infty$. At $F=0$ the unweighted endpoint-to-centre likelihood ratio on the matching half-line is $e^{x|Y|-x^2/2}/q$. Equating the weighted likelihoods at $|Y|=h$ gives the positive symmetric prior $\pi_-=\pi_+$ with
+
+$$
+\frac{\pi_0}{\pi_+}=\frac{e^{xh-x^2/2}}{q}=e^{xh-x^2/4}.
+\tag{33.3}
+$$
+
+The matching endpoint has the greater endpoint density on each half-line. Its weighted likelihood relative to the centre is $e^{x(|Y|-h)}$, so the threshold is Bayes. Only the centre gives positive counts. At the crossing the three errors agree, so this Bayes risk equals the minimax risk and the prior is least favorable.
+
+For the upper bound, copy the count and prepare the coherent state of the selected label. By convexity, each label’s reconstruction error is at most its classification error times the largest distance between the three coherent projectors, $\sqrt{1-c^2}$. For the lower bound, classify the full quantum targets. At positive count choose the centre. At zero count project onto the endpoint span, choosing the centre on its orthogonal complement and applying the symmetric Helstrom test on the span. Each endpoint incurs error $(1-\sqrt{1-c^2})/2\le c^2/2$. The vacuum has equal overlaps $\sqrt q$ with the endpoint vectors, whose mutual overlap is $c$. Its projection is along their normalized even sum, with squared norm $2q/(1+c)$. The total centre error is therefore $2q^2/(1+c)$, which bounds the worst quantum classification error. Composing this test with any preparation gives a classical classifier. Each success probability changes by at most the half trace distance of the reconstructed state from its target. The minimax bound (33.1) then gives the lower bound in (33.2).
+

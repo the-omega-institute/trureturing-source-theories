@@ -4317,3 +4317,110 @@ These are repo-derived ordinary proofs. The independent analytic reviews below a
 Lean formalization of the new results remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 33. Common recovery for three labels of the symmetry readout
+
+This appendix extends the joint readout and exact endpoint decoder of §32 to the labels $\theta=-1,0,+1$. [§32, PR #92, merge da9ff79a71583d7083746aa305c8aca2af1c5dfc](https://github.com/the-omega-institute/trureturing-source-theories/commit/da9ff79a71583d7083746aa305c8aca2af1c5dfc)
+
+### 33.1 The limiting experiments and the classical threshold
+
+Use the faithful two-flag family, scaling and physical record $P_{N,\theta}$ of Theorem 32.1. First take $N\to\infty$ at fixed $\lambda>0$ and put $x=\sqrt{2\lambda}$, $q=e^{-x^2/4}$ and $c=q^2$. Theorem 32.1 gives the readout law $\mathsf P_\theta$ of independent $Y\sim\mathcal N(x\theta,1)$ and $F\sim\operatorname{Pois}(x^2(1-\theta^2)/4)$. For the full quantum experiment, the fair-flag reduction and common Hadamard give the qubit $(I+s_N Z_{\rm P}+a_N\theta X_{\rm P})/2$. Apply the two-way channels of Theorem 17.2 with longitudinal coefficient $s_N$, transverse scale $a_N$ and $(\nu,\xi)=(2\lambda,x)$, as in §32.2. The condition $a_N^2\le 1-s_N^2$ holds, and the theorem applies to all three labels. The full limit is
+
+$$
+\Omega_\theta=\operatorname{Pois}\!\big(x^2(1-\theta^2)/4\big)\otimes
+|\theta x/2\rangle\langle\theta x/2|.
+$$
+
+Thus both endpoint counts are zero almost surely and the centre count is zero with probability $q$. Define
+
+$$
+D_3(x)=\inf_{\mathcal R}\max_{\theta\in\{-1,0,+1\}}
+d_{\rm tr}\big(\mathcal R(\mathsf P_\theta),\Omega_\theta\big),
+\qquad d_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1,
+$$
+
+where a single preparation channel $\mathcal R$ serves all three labels. The corresponding finite-$N$ deficiency from $P_{N,\theta}$ to $Y_{N,\theta}^{\otimes N}$ converges to $D_3(x)$. In each direction, composing the classical simulation, a preparation and the quantum simulation adds at most the sum of the two simulation errors by contraction and the triangle inequality. The same argument holds on each pair. The large and weak limits below are taken in this limiting family, with $x\to\infty$ or $x\downarrow0$ after the fixed-$\lambda$ limit.
+
+**Theorem 33.1 (Exact classical risk and quantum comparison).** For every $x>0$ the unique $h>0$ solving
+
+$$
+\Phi(h-x)=2q\Phi(-h)=R_3(x)
+\tag{33.1}
+$$
+
+gives the classical minimax classification risk, where $\Phi$ is the standard normal distribution function. The reverse deficiency satisfies
+
+$$
+R_3(x)-\frac{2q^2}{1+c}\ \le\ D_3(x)\ \le\ \sqrt{1-c^2}\,R_3(x).
+\tag{33.2}
+$$
+
+Proof. At positive count choose the centre. At zero count choose the centre for $|Y|\le h$ and the endpoint of the observed sign otherwise. The endpoint error $\Phi(h-x)$ increases strictly, while the centre error $2q\Phi(-h)$ decreases strictly. At $h=0$ the former is at most $e^{-x^2/2}/2<q$, by translating the Gaussian tail integral, and their ordering reverses as $h\to\infty$. At $F=0$ the unweighted endpoint-to-centre likelihood ratio on the matching half-line is $e^{x|Y|-x^2/2}/q$. Equating the weighted likelihoods at $|Y|=h$ gives the positive symmetric prior $\pi_-=\pi_+$ with
+
+$$
+\frac{\pi_0}{\pi_+}=\frac{e^{xh-x^2/2}}{q}=e^{xh-x^2/4}.
+\tag{33.3}
+$$
+
+The matching endpoint has the greater endpoint density on each half-line. Its weighted likelihood relative to the centre is $e^{x(|Y|-h)}$, so the threshold is Bayes. Only the centre gives positive counts. At the crossing the three errors agree, so this Bayes risk equals the minimax risk and the prior is least favorable.
+
+For the upper bound, copy the count and prepare the coherent state of the selected label. By convexity, each label’s reconstruction error is at most its classification error times the largest distance between the three coherent projectors, $\sqrt{1-c^2}$. For the lower bound, classify the full quantum targets. At positive count choose the centre. At zero count project onto the endpoint span, choosing the centre on its orthogonal complement and applying the symmetric Helstrom test on the span. Each endpoint incurs error $(1-\sqrt{1-c^2})/2\le c^2/2$. The vacuum has equal overlaps $\sqrt q$ with the endpoint vectors, whose mutual overlap is $c$. Its projection is along their normalized even sum, with squared norm $2q/(1+c)$. The total centre error is therefore $2q^2/(1+c)$, which bounds the worst quantum classification error. Composing this test with any preparation gives a classical classifier. Each success probability changes by at most the half trace distance of the reconstructed state from its target. The minimax bound (33.1) then gives the lower bound in (33.2).
+
+### 33.2 Large displacement and all three pairs
+
+**Theorem 33.2 (Sharp large-window comparison).** As $x\to\infty$,
+
+$$
+D_3(x)\sim \frac{8}{6^{1/4}\sqrt{2\pi}\,x}\,e^{-9x^2/32},
+\qquad
+\frac{D_3(x)}{\max_{i<j} D_{i,j}(x)}\longrightarrow 2^{3/4},
+\tag{33.4}
+$$
+
+where $D_{i,j}$ is the optimum on the pair $\{i,j\}\subset\{-1,0,+1\}$. Either centre–endpoint pair gives the maximum for sufficiently large $x$.
+
+Proof. For $h=x/4+u/x$, Mills' ratio gives, uniformly for bounded $u$,
+
+$$
+\frac{\Phi(h-x)}{B_x}\sim \frac43 e^{3u/4},
+\qquad
+\frac{2q\Phi(-h)}{B_x}\sim 8e^{-u/4},
+\qquad B_x=\frac{e^{-9x^2/32}}{\sqrt{2\pi}\,x}.
+$$
+
+The ratio of the two leading terms is $e^u/6$. Monotonicity brackets the crossing at $u=\log 6+o(1)$ by testing $\log 6\pm\varepsilon$ for each $\varepsilon>0$. Substitution yields $R_3(x)\sim (8/6^{1/4})B_x$. The quantum test error in (33.2) is $O(e^{-x^2/2})=o(B_x)$, so the threshold preparation attains the leading coefficient. Equation (33.3) gives $\pi_0/\pi_+\to6$, hence the least favorable prior tends to $(1/8,3/4,1/8)$ in label order.
+
+For a centre–endpoint pair, the signed one-sided threshold $h_2$ equalizes $\Phi(h_2-x)$ and $q\Phi(-h_2)$. The same likelihood ratio with $h_2$ gives a Bayes equalizer and the exact classical minimax risk $R_2(x)$. Copying the count and preparing the selected state gives $D_{0,\pm1}\le R_2(x)$. At zero count the quantum projection onto the endpoint vector recognizes it exactly and has conditional centre error $q$. With positive counts classified as centre, the total error is at most $q^2$, so postcomposition gives $D_{0,\pm1}\ge R_2(x)-q^2$. The coefficient $8$ in the tail estimate is now $4$, giving $h_2=x/4+(\log 3+o(1))/x$ and $D_{0,\pm1}(x)\sim (4/3^{1/4})B_x$. The prior ratio $e^{xh_2-x^2/4}$ tends to $3$, giving weights $3/4$ at the centre and $1/4$ at the endpoint. By (32.5) the endpoint pair has $D_{-1,+1}(x)=E(x)\sim\Phi(-x)=o(B_x)$. Dividing the leading coefficients proves (33.4).
+
+### 33.3 Weak displacement and the optimal endpoint decoder
+
+**Theorem 33.3 (Exact common recovery in the weak window).** For every sufficiently small $x>0$, $D_3(x)=E(x)$, with the centre error strictly below the two endpoint errors under one common preparation.
+
+Proof. Copy the count, prepare the vacuum at positive count and use the attaining decoder (32.3) at zero count. Each endpoint then has error $E(x)$. At the centre, conditional on zero count, $Y\sim\mathcal N(0,1)$. Put $u=\cos\phi_x$ and $v=\sin\phi_x$ for a maximizing angle in (32.2). The last Bloch coordinate of (32.3) is odd in $Y$, so the mean vector is $(U_0,0,0)$ with
+
+$$
+U_0=\mathbb E\!\left[\left(1+\frac{v^2}{u^2}\tanh^2(xY)\right)^{-1/2}\right],
+\qquad
+0\le 1-U_0\le \frac{x^2}{2u^2}=O(x^{4/3}).
+$$
+
+The bound uses $1-(1+t)^{-1/2}\le t/2$, $|\tanh(xY)|\le x|Y|$, $\mathbb E Y^2=1$ and $u\sim(x/2)^{1/3}$ from (32.4). The pure state with Bloch vector $(1,0,0)$ is the normalized even endpoint sum, since it is the top eigenvector of the sum of the endpoint projectors. Its squared vacuum overlap is $2q/(1+c)=1/\cosh(x^2/4)$. Its half trace distance to vacuum is $\sqrt{1-1/\cosh(x^2/4)}=O(x^2)$. Positive-count blocks match exactly, so the centre error is at most
+
+$$
+q\left(\frac{1-U_0}{2}+\sqrt{1-\frac{1}{\cosh(x^2/4)}}\right)
+=O(x^{4/3})=o(x).
+$$
+
+Since $E(x)\sim x/2$ by (32.4), the common decoder has worst error $E(x)$ for all sufficiently small $x>0$. Restricting any preparation to the endpoint subexperiment gives the lower bound $D_3(x)\ge E(x)$.
+
+### 33.4 Sources and scope
+
+These repo-derived ordinary proofs synthesize *petz-symmetry-readout-three-label-recovery.txt* (SHA-256 f55b29934c421bf2c8f314ba99bdc6795713179f581a499a7a7aebaec820c563) with the two-way quantum theorem of §17.2 and the physical readout and binary decoder of §32. The appendix follows the canonical theory-volume-template. Independent analytic reviews via sshx recorded terminal approvals at attempt 1.
+
+- 6b0d074b942e31b5aba6f4ad covers source §§1–3, including the full quantum comparison and sharp coefficient.
+- 6b0d084098d8cf85b5faf431 covers source §4, including all three pair comparisons and the prior limits.
+- 6b0d094c32ca3e8f15aa2e4c covers source §5, including the centre estimate and exact weak-window equality.
+
+The results concern the stipulated faithful two-flag family and the ordered limits above. Lean coverage of the results in §33 remains outstanding.
+
+## 追加锚（本行以下为增补区）
