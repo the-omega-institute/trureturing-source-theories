@@ -1,0 +1,23 @@
+**Theorem 24.5 (uniform nonlinear transverse lower bound).** For every real $1<s<2$, every finite system and cap specified above, and every complex Hermitian $H$ with Wick support in degrees at least two, put $\delta=\|H\|_{\mathrm{op}}$. If $\delta\le\eta/32$, then
+$$
+\Delta_{s,\beta}(I+H)\ge\frac{\eta}{4}E_s^{(2)}(H).
+\tag{24.6}
+$$
+
+In particular the physical deficit is strictly positive for $H\ne0$ in this neighborhood.
+
+Proof. Put $Y=GHG$ and $Q=Q_A^r(Y)$. At Gibbs the entropy and its first derivative vanish. The mass derivative is zero by centering, so $\operatorname{Ent}_s^{(2)}(H)=\mathcal K_A(Y)/2$. Apply (24.3) along $A+tY$ for $0\le t\le1$, use the same relative bounds $c_\pm$, and integrate the Hessian with weight $1-t$. The term $-(\operatorname{Tr}W)^2/T$ in (24.5) is nonpositive and gives
+$$
+\operatorname{Ent}_s(I+H)
+ \le \frac{c_+^r}{c_-}\operatorname{Ent}_s^{(2)}(H)
+  +\frac{s^2}{2}\log(c_+/c_-)\,c_-^{s-2}Q.
+$$
+
+Since $(\ell-1)\ge\ell/2$ on the support, (24.1) gives $\alpha_s(\beta)\operatorname{Ent}_s^{(2)}\le(1-\eta/2)E_s^{(2)}$. Also $Q\le 2E_s^{(2)}/(ss')$ by (24.2) and the divided difference for $Q$. Monotonicity of $g_s$ gives $\alpha_s(\beta)\le1/2$. Combining the energy lower bound with the entropy upper bound gives a multiple of $E_s^{(2)}$ with multiplier at least
+$$
+c_+^{s-2} - \frac{c_+^r}{c_-}(1-\eta/2)
+ -\frac{s-1}{2}\log(c_+/c_-)\,c_-^{s-2}.
+$$
+
+For $\delta\le1/4$, use $c_+^{s-2}\ge1-\delta$, $c_+^r/c_-\le1+8\delta/3$, $\log(c_+/c_-)\le7\delta/3$ and $c_-^{s-2}\le4/3$. The logarithm bound follows by integrating $2/(1-t^2)\le32/15$ from zero to $\delta$. The multiplier is at least $\eta/2-(47/9)\delta\ge\eta/4$ at the stated radius. Positivity of $B_s$ and (24.2) give strictness. $\square$
+

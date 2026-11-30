@@ -1,0 +1,6 @@
+### 24.4. Sources and scope
+
+The section gives ordinary proofs based on §3.3 and Remark 3.15 of Wu v1. The derivation was checked independently in the final answer of `wu-relative-transverse-independent-codex.log`, against `wu-bohr-uniform-weighted-gap-proof.txt` and `wu-petz-relative-modular-metric-proof.txt`. The parity convention above follows (3.21)–(3.26). Uniform control of first-chaos directions and their coupling to higher Wick degrees remains open for the unrestricted inequality (3.54) with (3.55). [Wu v1, Remark 3.15][wu]
+
+The frozen `WuModularEdgeSpectral.generatorTrace_eq_cosh` gives the paired trace expansion for modular jumps and mode-dependent rates at real $s>1$. The frozen `PowerPullback.omega_cube` gives the three-term identity for the BKM integral at a positive definite cube. The relative estimates and neighborhood here are recorded as ordinary proofs, with formal coverage outstanding. [Paired trace expansion](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Semigroups/WuModularEdgeSpectral.lean#L385) · [Cubic BKM integral](https://github.com/the-omega-institute/trureturing/blob/898166c578ee89b1973d805be294efd727d8279d/D5/S3/Quantum/Recovery/BKM/PowerPullback.lean#L69)
+

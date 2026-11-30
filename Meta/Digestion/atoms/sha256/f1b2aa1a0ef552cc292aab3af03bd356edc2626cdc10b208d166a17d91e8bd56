@@ -1,0 +1,10 @@
+**Proposition 24.2 (physical obstruction to an unweighted KMS gap).** At each fixed $\beta>0$ and real $1<s<2$, there are physical complex Hermitian transverse directions of KMS norm one for which the coefficient of $t^2$ in $\Delta_{s,\beta}(I+tH)$ tends to zero as the mode count increases. Thus the raw KMS norm admits neither a dimension-independent positive transverse gap nor one proportional to degree.
+
+Proof. Take $n\ge2$ equal modes of bias $\beta$. The product of all raising letters maps the vacuum to the fully occupied vector up to a sign, and its adjoint reverses this transition. Their sum is a Hermitian Wick direction of degree $n$ and absolute charge $n\beta$. Normalize it in the KMS norm. For each $n$, $I+tH$ is strictly positive for sufficiently small $|t|$. By (24.1), its coefficient is between zero and $(ss'/4)n B_s(n\beta)$. Here
+$$
+B_s(n\beta)=e^{-(2-s)n\beta/(2s)}
+ \frac{1-e^{-(s-1)n\beta/s}}{1-e^{-n\beta/s}},
+$$
+
+so the upper bound tends to zero. $\square$
+

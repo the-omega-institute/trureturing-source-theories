@@ -1,0 +1,9 @@
+### 24.2. Relative comparison of the physical energy and entropy curvature
+
+Assume $1<s<2$, put $r=s-1$, and take $X=I+H$ with $\|H\|_{\mathrm{op}}\le\delta<1$. Write $c_\pm=1\pm\delta$, so $c_-A\le M\le c_+A$. Let $\mathrm d f_C$ denote the Fréchet derivative of $C\mapsto f(C)$ at $C>0$. Write
+$$
+Q_C^r(Z)=\operatorname{Tr}\bigl(Z^\ast\,\mathrm d(x^r)_C[Z]\bigr),\qquad
+\mathcal K_C(Z)=\operatorname{Tr}\bigl(W_C^\ast\,\mathrm d\log_{C^s}[W_C]\bigr),
+\qquad W_C=\mathrm d(x^s)_C[Z].
+$$
+

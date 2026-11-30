@@ -1,0 +1,4 @@
+**Corollary 24.6 (mixed first-chaos criterion).** In the same range $1<s<2$, let $H\ne0$ be centered and complex Hermitian. Write $E_\perp$ for the part of (24.2) from degrees at least two and set $\theta=E_\perp/E_s^{(2)}(H)$. If $\|H\|_{\mathrm{op}}\le\eta\theta/32$, then $\Delta_{s,\beta}(I+H)\ge(\eta/4)E_\perp$.
+
+Proof. The degree-one coefficient in (24.1) is nonnegative, so the bound on the quadratic entropy in the preceding proof uses $1-\eta\theta/2$. For centered $H$ we have $Q\le4E_s^{(2)}/(ss')$, since every degree on its support is at least one. This doubles the last error and gives a multiplier of at least $\eta\theta/2-(61/9)\delta\ge\eta\theta/4$. In particular a negative deficit in the relative ball $\delta\le\eta/32$ would require $E_\perp<32\delta E_s^{(2)}(H)/\eta$. $\square$
+

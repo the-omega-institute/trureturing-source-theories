@@ -1,0 +1,35 @@
+**Theorem 24.1 (uniform weighted Bohr gap).** For all real $s>1$, set $\eta=2/(1+e^{\beta/2})$. For any centered complex Hermitian direction $H$ the coefficient of $t^2$ in $\Delta_{s,\beta}(I+tH)$ is
+$$
+\frac{ss'}4\sum_{\ell,v} B_s(v)
+  \left(\ell-\frac{g_s(v)}{g_s(\beta)}\right)\|H_{\ell,v}\|_D^2.
+\tag{24.1}
+$$
+
+The degree-one multiplier in parentheses is nonnegative, and for every $\ell\ge2$ and $0\le v\le\ell\beta$ the multiplier is at least $\eta(\ell-1)$. The constant $\eta$ is sharp as a bound uniform in $s>1$ and $\ell$. For $s\ge2$ the transverse coefficient is also bounded below by $s^2\eta/4$ times $\sum_{\ell\ge2,v}(\ell-1)\|H_{\ell,v}\|_D^2$.
+
+Proof. Put $Y=GHG$. For a component of degree $\ell$, use $L(H)=\ell H$ and differentiate the energy. In an $A$-eigenbasis the coefficient of $|Y_{ik}|^2$ in $E_s^{(2)}$ is $(ss'/4)\ell f[x,y]$, where $x,y$ are the corresponding eigenvalues, $f(x)=x^{s-1}$ and $f[x,y]$ is the divided difference with derivative on the diagonal. The KMS multiplier in $Y$ coordinates is $(xy)^{(s-2)/2}$, so $f[x,y]$ divided by this weight equals $B_s(s|\log(x/y)|)$. The entropy has zero derivative in the powered-density chart at $D$. Its second variation along $I+tH$ has mass derivative $s\operatorname{Tr}(DH)=0$. The coefficient per $|Y_{ik}|^2$ is therefore
+$$
+\frac{s}{2}\frac{(x^s-y^s)(\log x-\log y)}{(x-y)^2}.
+$$
+
+Dividing this by $f[x,y]$ gives $ss' g_s(v)$ with $v=s|\log(x/y)|$, by the hyperbolic addition formula. The derivative limits give the same expressions at $x=y$. Both forms diagonalize in the orthogonal joint decomposition since the entry multipliers after dividing by the KMS weight depend only on $v$, and $L$ acts by $\ell$. This proves (24.1) and gives
+$$
+E_s^{(2)}(H)=\frac{ss'}4\sum_{\ell,v}\ell B_s(v)\|H_{\ell,v}\|_D^2
+\tag{24.2}
+$$
+
+for centered $H$.
+
+Each function $v\coth(v/(2a))$ for $a>0$ increases on $v>0$, since $\sinh z\cosh z-z>0$ there for $z=v/(2a)$. This proves the degree-one bound. At $\beta=0$ the higher-degree bound is equality. For $\beta>0$ write $g_s(v)=v/(2ss')+e_s(v)$, where
+$$
+e_s(v)=\frac{v}{2ss'}\left(\frac1{e^{v/s}-1}+\frac1{e^{v/s'}-1}\right).
+$$
+
+The function $v/(e^{v/a}-1)$ decreases because the numerator of its derivative is $e^{v/a}(1-v/a)-1<0$. Monotonicity of $g_s$ and this decrease give $\ell g_s(\beta)-g_s(v)\ge(\ell-1)e_s(\beta)$. Convexity of $z\mapsto(e^z-1)^{-1}$ gives
+$$
+F=(e^{\beta/s}-1)^{-1}+(e^{\beta/s'}-1)^{-1}
+ \ge 2/(e^{\beta/2}-1).
+$$
+
+Hence $e_s(\beta)/g_s(\beta)=F/(1+F)\ge\eta$. At $s=2$ and $v=\ell\beta$, dividing the multiplier by $\ell-1$ gives a limit of $\eta$ as $\ell\to\infty$. If $s\ge2$, convexity of $\sinh$ on $[0,\infty)$ gives $B_s(v)\ge s-1$, including its continuous value at zero. This proves the last assertion. $\square$
+
