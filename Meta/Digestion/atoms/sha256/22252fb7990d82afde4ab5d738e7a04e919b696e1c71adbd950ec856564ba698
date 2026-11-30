@@ -1,0 +1,4 @@
+## 29. Sharp horizon bounds and a dominated physical reset
+
+The finite game here is the one in equation (6) of Meyerovitch and Young. Alice walks in the finite primitive directed multigraph $H$ and Bob walks in $G$. Each move is an actual edge, with parallel edges and loops allowed. For Alice's entire length-$n$ walk $p$, let $W(p)$ be the minimum of $\sum_{i=1}^n P(q_i,p_i)$ over every legal length-$n$ Bob walk $q$. Both starts are free unless prescribed, and terminal vertices are always free. Let $H_n$ be the free-start maximum of $W(p)$ and put $H_0=0$. A common connecting length of a graph is a positive integer at which every ordered vertex pair admits a walk of exactly that length. [Graph conventions](https://arxiv.org/html/2603.21449v1#S2.SS2) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6)
+
