@@ -1,0 +1,37 @@
+**Theorem 32.2 (Sharp variational coefficient on the whole interval).** For every fixed integer $L\ge1$ and every finite $U\ge0$, define
+
+$$
+\begin{aligned}
+b_\tau(x)&=\mathbf 1_{m(x)=0}p_\tau(k)[c_L(\tau)-a_0(k)],\\
+w_\tau(x)&=\tau^{m(x)/L}p_\tau(k),\qquad
+C_H(\tau,y)=\sum_{x\in X}w_\tau(x)H(x,y),\\
+V(L,U)&=\inf_H \tfrac12\|b+C_H\|_{\rm unif}.
+\end{aligned}
+$$
+
+The admissible matrices have finitely many nonzero off-diagonal rates, each nonnegative, and diagonal equal to the negative row exit rate. The source row exit rate may be any finite value at $m<L$, is at most one at $m=L$, and is zero at $m>L$. Destinations are unrestricted in $X$. Then
+
+$$
+\lim_{N\to\infty}N\delta_N([0,U])=V(L,U).
+$$
+
+Proof. Let $\nu_\tau$ be the law on the unmarked rows $(0,0,k)$ with count probabilities $p_\tau(k)$. The endpoint mean satisfies $\mathbb E_\pi M\le L(L-1)u$ for $u\le1$, and the marked probability is $1-h^{-2}\le\mathbb E_\pi M$. From (32.1), removing the term $\pi(\tau\mathbb E_\pi M-Mk)$ costs at most $2\tau\mathbb E_\pi M$ in the first-order field. Replacing $\pi(c_L-a_0)$ by $\nu_\tau(c_L-a_0)$ costs $2(1-h^{-2})\mathbb E_{p_\tau}|c_L-a_0|$. Hence
+
+$$
+N(\mu_N-\pi_N)=b+O_{\rm unif,L,U}(N^{-1}+N^{-1/L}). \tag{32.2}
+$$
+
+For $L=1$ the endpoint means and marked terms vanish exactly. The tails of $b$ in $k$ vanish uniformly by bounding $p_\tau(k)\le U^k/k!$ against a quadratic. The identity kernel gives error $O_{L,U}(1/N)$. If $U=0$ the identity is exact and $H=0$ gives $V=0$, so assume $U>0$.
+
+Take unrestricted stochastic kernels $K_N$ within $N^{-2}$ of the infimum. Contraction and (32.2) give $\|\pi_NK_N-\pi_N\|_{\rm unif}=O_{L,U}(1/N)$. Since $\pi_N\to\nu$ uniformly in $\ell^1$, this implies $\nu K_N\to\nu$. For a fixed unmarked atom $y=(0,0,j)$, from any subsequence one can extract a further subsequence with $K_N((0,0,k),y)\to t_k$ for every $k$. The uniform Poisson tail bound gives $\sum_k t_k\tau^k/k!=\tau^j/j!$ on $[0,U]$. These power series converge absolutely on bounded disks and equality on that interval forces equality of coefficients. Thus $t_j=1$, and $K_N(y,y)\to1$ for every fixed unmarked $y$. The uniform tails of $b$ and the bound $\|K_N(y,\cdot)-I(y,\cdot)\|_1=2(1-K_N(y,y))$ now give $bK_N\to b$ uniformly.
+
+Set $R_N=N(\pi_N K_N-\pi_N)$, which is uniformly bounded. Applying (32.2) and the last convergence gives $N(\mu_NK_N-\pi_N)=b+R_N+o_{\rm unif}(1)$. Write $H_N(x,y)=N^{1-m(x)/L}(K_N-I)(x,y)$. Then exactly
+
+$$
+h^2 R_N(\tau,y)=\sum_{x\in X}w_\tau(x)H_N(x,y). \tag{32.3}
+$$
+
+The row rate is bounded by $N^{1-m/L}$. Erasing $m>L$ rows costs $O_{L,U}(N^{-1/L})$ in (32.3), since each such rate is at most $N^{-1/L}$ and $\sum_x w_\tau(x)$ is uniformly bounded. For each fixed $N$ the remaining rows have rate at most $N$, so deleting source counts above $J$ costs at most $2NL^2\max(1,U)^2\sum_{k>J}U^k/k!$. With finitely many source rows retained, discard off-diagonal destination counts above $D\ge J$ and recompute each diagonal. The error is at most twice $\max(1,U)^2$ times the sum of the discarded rates, tending to zero as $D\to\infty$ for these finitely many finite-rate rows. The resulting matrix is admissible. Choose $J,D$ separately for each $N$ to make the two truncation errors at most $1/N$. As $h^2\to1$ uniformly and $R_N$ is bounded, the resulting $C_H$ differs from $R_N$ by $o_{\rm unif}(1)$. This proves $V(L,U)\le\liminf_N N\delta_N([0,U])$ and includes kernels with unbounded output counts.
+
+Conversely fix any admissible $H$ and use row $I(x,\cdot)+N^{m(x)/L-1}H(x,\cdot)$. For $m<L$ the factors tend to zero on the finitely many active rows, the $m=L$ cap already gives a stochastic row, and every $m>L$ row is the identity. For large $N$ this is one common stochastic kernel $K_N$. Formula (32.3) gives $R_N=C_H/h^2\to C_H$, and $bK_N\to b$ since the unmarked exit probabilities are $O(1/N)$. By (32.2) the scaled uniform error tends to $\|b+C_H\|_{\rm unif}/2$. Taking the infimum proves the reverse inequality. Equivalently one can take decreasing infima with sources and destinations both restricted to counts at most $J$ and send $J\to\infty$, since every admissible matrix eventually lies in those cutoffs. $\square$
+

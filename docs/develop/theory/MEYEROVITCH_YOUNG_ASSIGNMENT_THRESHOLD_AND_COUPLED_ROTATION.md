@@ -4530,3 +4530,154 @@ The ordinary proofs use the reviewed research note q61-endpoint-augmented-poisso
 The reviewed note records exact comparisons of the complete endpoint and private-length coefficient arrays in 48 graph cases, 60-digit transfer recurrences with all fragment totals along 15 parameter and horizon choices, and exact rational optimization of the two-label kernel on an 81-pair grid including degenerate masses. The dispatcher independently checked 209 graph enumerations, 58,768 coefficient bounds and 841 rational atom-kernel cases. The limits in Theorem 31.5 give the sharp constants on the selected two labels. The full-interval minimax constant and the general Q6.1 exact-value and field-membership questions remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 32. Common kernels and sharp whole-interval Poisson deficiency
+
+Use the physical game of §30 and the exact observations of Proposition 31.1. Alice has an old base loop and a directed private return of length $L\ge1$, and Bob has one loop. The old and private per-edge payoffs are $a>b$. For $N\ge\max\{L,2(L-1)\}$ and $N>U$, the word of private length $P$ has payoff $aN-(a-b)P$ and weight $u^P$ after removing the all-old factor, where $u=(\tau/N)^{1/L}$ at intensity $\tau\in[0,U]$. Use $0^0=1$ so the zero label is the all-old atom. Write $x=(r,s,k)$ for the two endpoint fragment lengths and the complete return count, $m(x)=r+s$, and $X=\{0,\dots,L-1\}^2\times\mathbb Z_{\ge0}$. Then $P=m+Lk$. With $p_\tau(k)=e^{-\tau}\tau^k/k!$ and $h=\sum_{j=0}^{L-1}u^j$, the reference and physical laws on $X$ are
+
+$$
+\pi_{N,\tau}(x)=u^m p_\tau(k)/h^2,\qquad
+\mu_{N,\tau}(x)=\pi_{N,\tau}(x)D_N(m,k)/\mathbb E_\pi D_N,
+$$
+
+where $D_N=k!\binom{N-m-(L-1)k}{k}/N^k$ if $m+Lk\le N$, and zero otherwise. The reference is the product of two endpoint laws $j\mapsto u^j/h$ and the Poisson count. Parsing and uniform triple-fibre sampling give exact equivalence of the triple and word laws. Uniform sampling from the attained payoff fibre recovers the word law, since the payoff identifies the private length and every word of that length has the same weight. These common kernels include the zero label and $L=1$, when the two loops are distinct edges.
+
+For a label set $J$, write $\delta_N(J)$ for the directional deficiency from the physical experiment to the augmented reference. It is the infimum, over stochastic kernels common to all labels in $J$, of the supremum of the total variation error. By exact equivalence it has the same value for the triple, word and payoff observations. Use row measures and total variation equal to half the $\ell^1$ distance. Write $\|f\|_{\rm unif}=\sup_{0\le\tau\le U}\sum_{x\in X}|f_\tau(x)|$ for signed fields. Put
+
+$$
+A=L-\tfrac12,\qquad B=L-1,\qquad
+a_m(k)=A k(k-1)+(B+m)k,\qquad c_L(\tau)=A\tau^2+B\tau.
+$$
+
+### 32.1. Second-order simulation of the physical law
+
+**Theorem 32.1 (Second-order simulation by deletion and trimming).** For fixed $L\ge1$ and finite $U\ge0$, there is one intensity-independent kernel from the augmented reference to the physical triple, and hence to the word or payoff, with error $O_{L,U}(N^{-2})$ uniformly on $[0,U]$. Its error at zero is zero.
+
+Proof. In this proof write $\pi=\pi_{N,\tau}$, $\mu=\mu_{N,\tau}$ and $\lambda_N=\mathbb E_\pi a_M(K)$ for $M=R+S$. Lemma 31.4 gives $D_N=1-a_m(k)/N+\rho_N$ with $0\le\rho_N\le a_m(k)^2/(2N^2)$ on all of $X$, including infeasible counts. By endpoint independence and the Poisson moments, $\lambda_N=c_L(\tau)+\tau\mathbb E_\pi M$ and $\mathbb E_\pi a_M(K)^2$ is uniformly bounded, since $a_m(k)\le(3L-2)k^2$. Dividing by $\mathbb E_\pi D_N=1-\lambda_N/N+\mathbb E_\pi\rho_N$ gives
+
+$$
+\mu=\pi+\pi(\lambda_N-a_m(k))/N+O_{\ell^1,L,U}(N^{-2}). \tag{32.1}
+$$
+
+Indeed the residual numerator is $\rho_N-\mathbb E_\pi\rho_N+(1-\mathbb E_\pi D_N)(\lambda_N-a_m(k))/N$. Its $\pi$-weighted norm is $O_{L,U}(N^{-2})$ since $0\le1-\mathbb E_\pi D_N\le\lambda_N/N$ and $\mathbb E_\pi|\lambda_N-a_M(K)|\le2\lambda_N$. The normalizer tends uniformly to one.
+
+Define $q(x,y)$ as the off-diagonal flux rates. From $(r,s,k)$ delete two complete returns at rate $A k(k-1)$, or delete one at rate $Bk$, keeping the endpoint fragments. For each $r'<r$, jump to $(r',s,k-1)$ at rate $k$. For each $s'<s$, jump to $(r,s',k-1)$ at rate $k$. Omit negative target counts and use zero for all other entries, including $q(x,x)$. The exit rate is $a_m(k)$ and the signed generator is $Q=q-\operatorname{diag}(a_m(k))$. Use the stochastic row $I(x,\cdot)+Q(x,\cdot)/\max\{N,a_m(k)\}$. Its distance in $\ell^1$ from the Euler row $I(x,\cdot)+Q(x,\cdot)/N$ is $2(a_m(k)/N-1)_+\le2a_m(k)^2/N^2$, so averaging the clipping costs $O_{L,U}(N^{-2})$.
+
+For $\tau>0$ the off-diagonal inflow divided by $\pi(x)$ is $c_L(\tau)+\tau[g_r(u)+g_s(u)]$, where $g_i(u)=\sum_{j=1}^{L-1-i}u^j$. The complete returns give the Poisson factors $\tau^2$ and $\tau$. The incoming trimmed sources have one extra complete return and an extra fragment length $j$, giving $\tau u^j$ each. For $e_u=\mathbb E_\pi R=\mathbb E_\pi S=u/(1-u)-Lu^L/(1-u^L)$,
+
+$$
+|g_i(u)-e_u|\le u^{L-i}/(1-u)+Lu^L/(1-u^L).
+$$
+
+Averaging over $i$ of mass $u^i/h$ gives at most $4Lu^L$ for $u\le1/2$, which holds uniformly for all sufficiently large $N$. Thus $\|\pi q-\pi\lambda_N\|_1\le8L\tau u^L=8L\tau^2/N$. The signed flow is $\pi Q=\pi q-\pi a_m(k)$ and has total mass zero. For $L=1$ both trimming terms and their residual vanish. At $\tau=0$ there is no jump and all laws equal the origin mass. The inflow estimate, clipping bound and (32.1) give the claimed error. Sample a uniform word on each feasible output fibre, with the all-old fallback on infeasible triples, and apply the literal payoff if desired. Total variation contracts under these kernels. $\square$
+
+### 32.2. The exact first-order variational limit
+
+**Theorem 32.2 (Sharp variational coefficient on the whole interval).** For every fixed integer $L\ge1$ and every finite $U\ge0$, define
+
+$$
+\begin{aligned}
+b_\tau(x)&=\mathbf 1_{m(x)=0}p_\tau(k)[c_L(\tau)-a_0(k)],\\
+w_\tau(x)&=\tau^{m(x)/L}p_\tau(k),\qquad
+C_H(\tau,y)=\sum_{x\in X}w_\tau(x)H(x,y),\\
+V(L,U)&=\inf_H \tfrac12\|b+C_H\|_{\rm unif}.
+\end{aligned}
+$$
+
+The admissible matrices have finitely many nonzero off-diagonal rates, each nonnegative, and diagonal equal to the negative row exit rate. The source row exit rate may be any finite value at $m<L$, is at most one at $m=L$, and is zero at $m>L$. Destinations are unrestricted in $X$. Then
+
+$$
+\lim_{N\to\infty}N\delta_N([0,U])=V(L,U).
+$$
+
+Proof. Let $\nu_\tau$ be the law on the unmarked rows $(0,0,k)$ with count probabilities $p_\tau(k)$. The endpoint mean satisfies $\mathbb E_\pi M\le L(L-1)u$ for $u\le1$, and the marked probability is $1-h^{-2}\le\mathbb E_\pi M$. From (32.1), removing the term $\pi(\tau\mathbb E_\pi M-Mk)$ costs at most $2\tau\mathbb E_\pi M$ in the first-order field. Replacing $\pi(c_L-a_0)$ by $\nu_\tau(c_L-a_0)$ costs $2(1-h^{-2})\mathbb E_{p_\tau}|c_L-a_0|$. Hence
+
+$$
+N(\mu_N-\pi_N)=b+O_{\rm unif,L,U}(N^{-1}+N^{-1/L}). \tag{32.2}
+$$
+
+For $L=1$ the endpoint means and marked terms vanish exactly. The tails of $b$ in $k$ vanish uniformly by bounding $p_\tau(k)\le U^k/k!$ against a quadratic. The identity kernel gives error $O_{L,U}(1/N)$. If $U=0$ the identity is exact and $H=0$ gives $V=0$, so assume $U>0$.
+
+Take unrestricted stochastic kernels $K_N$ within $N^{-2}$ of the infimum. Contraction and (32.2) give $\|\pi_NK_N-\pi_N\|_{\rm unif}=O_{L,U}(1/N)$. Since $\pi_N\to\nu$ uniformly in $\ell^1$, this implies $\nu K_N\to\nu$. For a fixed unmarked atom $y=(0,0,j)$, from any subsequence one can extract a further subsequence with $K_N((0,0,k),y)\to t_k$ for every $k$. The uniform Poisson tail bound gives $\sum_k t_k\tau^k/k!=\tau^j/j!$ on $[0,U]$. These power series converge absolutely on bounded disks and equality on that interval forces equality of coefficients. Thus $t_j=1$, and $K_N(y,y)\to1$ for every fixed unmarked $y$. The uniform tails of $b$ and the bound $\|K_N(y,\cdot)-I(y,\cdot)\|_1=2(1-K_N(y,y))$ now give $bK_N\to b$ uniformly.
+
+Set $R_N=N(\pi_N K_N-\pi_N)$, which is uniformly bounded. Applying (32.2) and the last convergence gives $N(\mu_NK_N-\pi_N)=b+R_N+o_{\rm unif}(1)$. Write $H_N(x,y)=N^{1-m(x)/L}(K_N-I)(x,y)$. Then exactly
+
+$$
+h^2 R_N(\tau,y)=\sum_{x\in X}w_\tau(x)H_N(x,y). \tag{32.3}
+$$
+
+The row rate is bounded by $N^{1-m/L}$. Erasing $m>L$ rows costs $O_{L,U}(N^{-1/L})$ in (32.3), since each such rate is at most $N^{-1/L}$ and $\sum_x w_\tau(x)$ is uniformly bounded. For each fixed $N$ the remaining rows have rate at most $N$, so deleting source counts above $J$ costs at most $2NL^2\max(1,U)^2\sum_{k>J}U^k/k!$. With finitely many source rows retained, discard off-diagonal destination counts above $D\ge J$ and recompute each diagonal. The error is at most twice $\max(1,U)^2$ times the sum of the discarded rates, tending to zero as $D\to\infty$ for these finitely many finite-rate rows. The resulting matrix is admissible. Choose $J,D$ separately for each $N$ to make the two truncation errors at most $1/N$. As $h^2\to1$ uniformly and $R_N$ is bounded, the resulting $C_H$ differs from $R_N$ by $o_{\rm unif}(1)$. This proves $V(L,U)\le\liminf_N N\delta_N([0,U])$ and includes kernels with unbounded output counts.
+
+Conversely fix any admissible $H$ and use row $I(x,\cdot)+N^{m(x)/L-1}H(x,\cdot)$. For $m<L$ the factors tend to zero on the finitely many active rows, the $m=L$ cap already gives a stochastic row, and every $m>L$ row is the identity. For large $N$ this is one common stochastic kernel $K_N$. Formula (32.3) gives $R_N=C_H/h^2\to C_H$, and $bK_N\to b$ since the unmarked exit probabilities are $O(1/N)$. By (32.2) the scaled uniform error tends to $\|b+C_H\|_{\rm unif}/2$. Taking the infimum proves the reverse inequality. Equivalently one can take decreasing infima with sources and destinations both restricted to counts at most $J$ and send $J\to\infty$, since every admissible matrix eventually lies in those cutoffs. $\square$
+
+### 32.3. Attainment for small caps
+
+**Theorem 32.3 (Explicit common kernels for small caps).** For $0<U\le1/256$, let $\alpha=c_L(U)/(1+e^U)$. A common kernel from the physical experiment to the augmented reference attains the first-order coefficient $\alpha$. The interval deficiency is $\alpha/N+O_U(N^{-2})$ for $L=1$ and $\alpha/N+O_{L,U}(N^{-1-1/L})$ for $L\ge2$. At $U=0$ it is zero.
+
+Proof. Lemma 31.3 on $\{0,U\}$ gives $(q_N-p_N)/(1+q_N)$, where $q_N=1/Z$ and $p_N=(e^U h^2)^{-1}$ are the physical and reference masses of the null atom under $U$. Write $d_N=1-Z/(e^U h^2)$. Then the pair deficiency is $p_Nd_N/(1+p_N-d_N)$. By Lemma 31.4 and $h=1+O_{L,U}(N^{-1/L})$, it is $\alpha/N+O_{L,U}(N^{-1-1/L})$, with $O_U(N^{-2})$ for $L=1$ since $h=1$ and $M=0$. This is the interval lower bound.
+
+For the upper bounds put $d=c_L(U)$, $\gamma=1/(1+e^U)$ and $x=\tau/U$. Use a count kernel $I+G/N$ leaving the endpoint fragments fixed, where $G$ has bounded exit rates specified below and its diagonal is minus the exit rate. For large $N$ the rows are stochastic. Formula (32.1) with the bound $2\tau\mathbb E_\pi M$ shows that the signed first-order field after this kernel is the endpoint product law times $p_\tau(c_L(\tau)-a_0)+p_\tau G$. The $\ell^1$ remainder in the output law is $O_{L,U}(N^{-1-1/L})$ and improves to $O_U(N^{-2})$ for $L=1$. Indeed removing the endpoint term costs $2\tau\mathbb E_\pi M/N$ and the correction $(\mu_N-\pi_N)G/N$ is $O_{L,U}(N^{-2})$ by the uniform absolute row-sum bound on $G$. Below, $g_k(x)$ are the coordinates of the count field divided by $d e^{-Ux}$. They sum to zero, so with $f(x)=\sum_k(g_k(x))_+$ the coefficient at label $\tau$ is $d e^{-Ux} f(x)$. We have $1/2-U/4\le\gamma\le1/2$ by the derivative bound $|\frac{d}{dt}(1+e^t)^{-1}|\le1/4$.
+
+For $L\ge2$ use only the row $0\to k$ of rates $\alpha w_k$ for $k\ge1$, where $w_k=U^k(a_0(k)-d)/(k!d)$. With $\rho=A/B\le3/2$, $d/B=U(1+\rho U)\le2U<1$, so the weights are positive. They sum to one because $\sum_k U^k a_0(k)/k!=e^U d$ and $a_0(0)=0$. With $\phi=(x+\rho U x^2)/(1+\rho U)$,
+
+$$
+g_0=\phi-\gamma,\qquad
+g_k=\gamma w_k-v_k,\qquad
+v_k=U^k x^k(a_0(k)/d-\phi)/k!\quad(k\ge1).
+$$
+
+Here $v_k\ge0$, $0\le\phi\le x$, $|\phi-x|\le3U/2$ and $1-3U/2\le\phi'\le2$. On $[0,1/4]$, $v_k/w_k\le x/(1-2U)\le32/127<\gamma$. Thus $g_0<0$, the other coordinates are nonnegative, and $e^{-Ux}f=e^{-Ux}(\gamma-\phi)\le\gamma$. On $[1/4,3/4]$, compare the first two coordinates to $x-1/2,1/2-x$. Since $w_1=(1+\rho U)^{-1}-U$ and $v_1=x/(1+\rho U)-Ux\phi$, the coordinate differences are at most $7U/4$ and $4U$. The positive tail from $k\ge2$ is at most $\gamma(1-w_1)\le5U/4$. By the Lipschitz bound of one for the positive part, $f\le 1/4+7U<\gamma$.
+
+On $[3/4,1]$ those bounds give $g_0>0$ and $g_1<0$, so $f=g_0+\sum_{k\ge2}(g_k)_+\le2$. For $k\ge2$, $\sup|v_k'|\le(U^k/k!)(k a_0(k)/d+2)$. Summing this bound gives at most $17U$. In detail, using $d\ge BU$ and $e^U\le2$, the contributions from $A k^2(k-1)/d$, $Bk^2/d$ and $2$ are bounded by $\rho(U^2+2U)e^U\le9U$, $Ue^U+e^U-1\le4U$ and $2(e^U-1)\le4U$, respectively. The positive tail converges uniformly by domination by $\gamma w_k$ and is $17U$-Lipschitz by the summed derivative bounds. Hence $(e^{-Ux}f)'$ is at least $e^{-Ux}(1-(41/2)U)>0$ almost everywhere on this last interval. Absolute continuity gives increase to $e^{-U}f(1)=e^{-U}(1-\gamma)=\gamma$, since $v_k(1)=w_k$ and $\phi(1)=1$.
+
+For $L=1$ use two rows. Send $0\to1$ at rate $\alpha$, and $1\to k$ for $k\ge2$ at rates $(d+\alpha/U)w_k$, where now $d=U^2/2$ and $w_k=U^k(a_0(k)-d)/(k!(1+U)d)$. These weights are positive. They sum to one because the contributions of the two zero-$a_0$ atoms to $\sum_k U^k(a_0(k)-d)/k!=0$ are $-(1+U)d$. The coordinates are
+
+$$
+\begin{aligned}
+g_0&=x^2-\gamma,\qquad g_1=(1-x)[\gamma-Ux(1+x)],\\
+g_k&=x(\gamma+U)w_k-v_k,\qquad
+v_k=U^{k-2}x^k[k(k-1)-U^2 x^2]/k!\quad(k\ge2).
+\end{aligned}
+$$
+
+Thus $g_1\ge0$ and $v_k\ge0$ throughout, and $v_k(1)=(1+U)w_k$. On $[0,1/4]$ we have $g_0<0$. The bound $v_k(x)/v_k(1)\le x^2/(1-U^2/2)\le x(\gamma+U)/(1+U)$ follows from $(1/4)/(1-U^2/2)<(1/2-U/4)/(1+U)$. Thus $g_k\ge0$ for $k\ge2$ and $e^{-Ux}f=e^{-Ux}(\gamma-x^2)\le\gamma$.
+
+On $[1/4,3/4]$ compare the first three coordinates to $x^2-1/2,(1-x)/2,x/2-x^2$. Their positive sum is at most $7/16$, by splitting at $1/2$ and $1/\sqrt2$. Since $w_2=(1-U^2/2)/(1+U)$, $1-w_2\le3U/2$. The first three coordinate differences are bounded by $U/4,5U/4,9U/4$. For the third, use $v_2=x^2-(U^2/2)x^4$ and $|\gamma+U-1/2|\le U$. The positive tail from $k\ge3$ is bounded by $(\gamma+U)(1-w_2)\le9U/4$. Thus $f\le7/16+6U<\gamma$.
+
+On $[3/4,1]$, $g_0>0$ and $g_2/x\le 1/2+U-(3/4)(1-U^2/2)<0$. We have $(g_0+g_1)'=2x-\gamma+U(3x^2-1)\ge1$. Setting $j=k-2\ge1$ in $v_k$ gives $\sup|v_k'|\le (U^j/j!)[j+2+U^2(j+4)]$. Their sum is bounded by $(3+5U^2)Ue^U\le12U$. The sum of the derivatives of the birth terms on $k\ge3$ is at most $9U/4$. By domination by $(\gamma+U)w_k$ the positive tail converges uniformly, and the sum of derivative bounds makes it $15U$-Lipschitz. Hence $f=g_0+g_1+\sum_{k\ge3}(g_k)_+\le2$ and $(e^{-Ux}f)'\ge e^{-Ux}(1-17U)>0$ almost everywhere. At $x=1$, $g_1=0$, the tail from $k\ge2$ is $(\gamma-1)w_k$ coordinatewise, and $e^{-U}f(1)=\gamma$.
+
+In both constructions the scaled first-order error is bounded by $d\gamma=\alpha$ with equality at both endpoints. At zero the finite-$N$ error is exactly $\alpha/N$ by the birth row. Parsing the word, or reconstructing it first from its payoff fibre, implements these same kernels for the two physical experiments. The uniform remainders and the pair lower bound prove the expansions. $\square$
+
+### 32.4. Positive-label obstruction at larger caps
+
+**Theorem 32.4 (A strict gap above every null-pair bound).** For $U\ge6$ and all $L\ge1$, the label pair $\{3,6\}$ gives a lower coefficient for $V(L,U)$ strictly above $\sup_{0\le t\le U}c_L(t)/(1+e^t)$. The same conclusion holds for $L=1$ and $U\ge4$ using $\{2,4\}$. In both regimes
+
+$$
+\liminf_{N\to\infty}N\big[\delta_N([0,U])-\sup_{0\le t\le U}\delta_N(\{0,t\})\big]>0.
+$$
+
+Proof. Put $\Delta_t=\mu_{N,t}-\pi_{N,t}$ and $S_0=\{r=s=0\}$. From (32.2), $\Delta_t=b_t/N+O_{\ell^1,L,U}(N^{-1-1/L})$, where $b_t$ is supported on $S_0$ and has sum zero there. In particular the marked restriction and $\Delta_t(S_0)$ are of the remainder order. For a pair $x<y$ of strictly positive labels the likelihood ratios on $S_0$ are $(y/x)^k e^{x-y}(h_x/h_y)^2$ for the reference and $(y/x)^k Z_x/Z_y$ for the physical law at feasible counts. Both increasing ratios tend at each fixed $k$ to $(y/x)^k e^{x-y}$. Since $16<e^3<32$ and $4<e^2<8$, their common cut is eventually $k\ge j$, with $j=5$ for $\{3,6\}$ and $j=3$ for $\{2,4\}$. Both physical masses vanish at infeasible counts, which respect the weak sign of the cut.
+
+The half-$\ell^1$ contribution on $S_0$ for either law is its signed $y$-minus-$x$ mass on the cut minus half its signed mass on $S_0$. The change of the marked contribution is bounded by $(\|\Delta_x|_{X\setminus S_0}\|_1+\|\Delta_y|_{X\setminus S_0}\|_1)/2$. Thus the reference-minus-physical TV gap has coefficient $R_y(j)-R_x(j)$ at order $1/N$, with remainder $O_{L,U}(N^{-1-1/L})$, where
+
+$$
+R_t(j)=A t^2[p_t(j-2)+p_t(j-1)]+Bt p_t(j-1).
+$$
+
+Indeed, the mass of $b_t$ on the cut is $-R_t(j)$ by shifting the two Poisson factorial moments over $k\ge j$ and subtracting the normalizing $c_L(t)$ times the Poisson tail. Triangle inequality and contraction imply that every common kernel has maximal pair error at least half the TV gap. The first-order coefficient is therefore bounded below by $(R_y(j)-R_x(j))/2$.
+
+For $j=5$, put $E=e^3$. Substitution gives the coefficient
+
+$$
+D_L=A(1620/E^2-567/(16E))+B(162/E^2-81/(16E)).
+$$
+
+The exponential series gives $8/3<e\le87/32<11/4$ by bounding the tail from $1/4!$ by $(1/24)/(1-1/5)$. This proves both cut brackets and $E<21$. The coefficients of $A,B$ are respectively greater than $(1620-567\cdot21/16)/21^2>3/2$ and $(162-81\cdot21/16)/21^2>0$. Thus $D_L>3A/2$. For $L=1$ and $j=3$, $e^t R_t(3)=(t^2/2)(t+t^2/2)$ takes values $8,96$ at $2,4$. The lower coefficient is $48e^{-4}-4e^{-2}>2e^{-2}$, with gap $6e^{-4}(8-e^2)>0$.
+
+The exact null-pair formula used in Theorem 32.3 applies uniformly in $t\in[0,U]$ by Lemma 31.4. It gives $N\delta_N(\{0,t\})=c_L(t)/(1+e^t)+O_{L,U}(N^{-1/L})$, including zero, with $O_U(N^{-1})$ for $L=1$. The global bounds on $t^2e^{-t}$ and $te^{-t}$ give $\sup_{t\ge0} c_L(t)/(1+e^t)\le4A/e^2+B/e<3A/2$, since $e>2$ and $B\le A$. At $L=1$ the bound is $2e^{-2}$. These bounds and the two positive-label estimates prove the strict gaps. $\square$
+
+### 32.5. Sources and proof status
+
+The ordinary proofs use the same word and payoff as §§30–31. The authored proof notes are q61-augmented-poisson-second-order-garbling-proof.txt, q61-poisson-sharp-interval-variational-proof.txt, q61-poisson-small-cap-exact-deficiency-proof.txt, q61-poisson-small-cap-endpoints-proof.txt, and q61-poisson-large-cap-two-label-obstruction-proof.txt. The limiting variational formula holds at every finite cap. Its closed-form evaluation beyond the small-cap range, sharpness of the order in Theorem 32.1, formalization of these claims, and the general Q6.1 exact-value and field-membership questions remain open. [Meyerovitch and Young, arXiv:2603.21449v1, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+## 追加锚（本行以下为增补区）

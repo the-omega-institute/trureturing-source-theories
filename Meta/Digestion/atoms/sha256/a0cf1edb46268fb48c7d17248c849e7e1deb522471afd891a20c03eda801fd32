@@ -1,0 +1,26 @@
+**Theorem 32.4 (A strict gap above every null-pair bound).** For $U\ge6$ and all $L\ge1$, the label pair $\{3,6\}$ gives a lower coefficient for $V(L,U)$ strictly above $\sup_{0\le t\le U}c_L(t)/(1+e^t)$. The same conclusion holds for $L=1$ and $U\ge4$ using $\{2,4\}$. In both regimes
+
+$$
+\liminf_{N\to\infty}N\big[\delta_N([0,U])-\sup_{0\le t\le U}\delta_N(\{0,t\})\big]>0.
+$$
+
+Proof. Put $\Delta_t=\mu_{N,t}-\pi_{N,t}$ and $S_0=\{r=s=0\}$. From (32.2), $\Delta_t=b_t/N+O_{\ell^1,L,U}(N^{-1-1/L})$, where $b_t$ is supported on $S_0$ and has sum zero there. In particular the marked restriction and $\Delta_t(S_0)$ are of the remainder order. For a pair $x<y$ of strictly positive labels the likelihood ratios on $S_0$ are $(y/x)^k e^{x-y}(h_x/h_y)^2$ for the reference and $(y/x)^k Z_x/Z_y$ for the physical law at feasible counts. Both increasing ratios tend at each fixed $k$ to $(y/x)^k e^{x-y}$. Since $16<e^3<32$ and $4<e^2<8$, their common cut is eventually $k\ge j$, with $j=5$ for $\{3,6\}$ and $j=3$ for $\{2,4\}$. Both physical masses vanish at infeasible counts, which respect the weak sign of the cut.
+
+The half-$\ell^1$ contribution on $S_0$ for either law is its signed $y$-minus-$x$ mass on the cut minus half its signed mass on $S_0$. The change of the marked contribution is bounded by $(\|\Delta_x|_{X\setminus S_0}\|_1+\|\Delta_y|_{X\setminus S_0}\|_1)/2$. Thus the reference-minus-physical TV gap has coefficient $R_y(j)-R_x(j)$ at order $1/N$, with remainder $O_{L,U}(N^{-1-1/L})$, where
+
+$$
+R_t(j)=A t^2[p_t(j-2)+p_t(j-1)]+Bt p_t(j-1).
+$$
+
+Indeed, the mass of $b_t$ on the cut is $-R_t(j)$ by shifting the two Poisson factorial moments over $k\ge j$ and subtracting the normalizing $c_L(t)$ times the Poisson tail. Triangle inequality and contraction imply that every common kernel has maximal pair error at least half the TV gap. The first-order coefficient is therefore bounded below by $(R_y(j)-R_x(j))/2$.
+
+For $j=5$, put $E=e^3$. Substitution gives the coefficient
+
+$$
+D_L=A(1620/E^2-567/(16E))+B(162/E^2-81/(16E)).
+$$
+
+The exponential series gives $8/3<e\le87/32<11/4$ by bounding the tail from $1/4!$ by $(1/24)/(1-1/5)$. This proves both cut brackets and $E<21$. The coefficients of $A,B$ are respectively greater than $(1620-567\cdot21/16)/21^2>3/2$ and $(162-81\cdot21/16)/21^2>0$. Thus $D_L>3A/2$. For $L=1$ and $j=3$, $e^t R_t(3)=(t^2/2)(t+t^2/2)$ takes values $8,96$ at $2,4$. The lower coefficient is $48e^{-4}-4e^{-2}>2e^{-2}$, with gap $6e^{-4}(8-e^2)>0$.
+
+The exact null-pair formula used in Theorem 32.3 applies uniformly in $t\in[0,U]$ by Lemma 31.4. It gives $N\delta_N(\{0,t\})=c_L(t)/(1+e^t)+O_{L,U}(N^{-1/L})$, including zero, with $O_U(N^{-1})$ for $L=1$. The global bounds on $t^2e^{-t}$ and $te^{-t}$ give $\sup_{t\ge0} c_L(t)/(1+e^t)\le4A/e^2+B/e<3A/2$, since $e>2$ and $B\le A$. At $L=1$ the bound is $2e^{-2}$. These bounds and the two positive-label estimates prove the strict gaps. $\square$
+
