@@ -1,0 +1,13 @@
+**Theorem 28.1 (Uniform collective Bayes risk limits).** Use one common label across $N$ copies, with targets $\rho^{\otimes N},Y^{\otimes N}$ and encoder $T^{\otimes N}$. Along any faithful sequence with $a\to0$, $N\Delta\to\lambda\in(0,\infty)$ and $N(1-b)\to0$, put $q=e^{-\lambda/2}$. The joint and retained minimum errors converge uniformly for prior $\pi\in[0,1]$ on $\rho$ to
+
+$$
+e_{\rm joint}(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)q}}{2},\qquad
+e_{\rm ret}(\pi)=\min\{\pi,(1-\pi)q\}.
+$$
+
+Proof. Use $b=1$ as an auxiliary endpoint at each fixed $a$. The one-copy changes in full trace norm for $\rho,Y$ are $1-b,c(1-b)$, respectively. Tensor telescoping gives $N$ times these bounds, and applying the encoder contracts them. For a traceless Hermitian change $H$ and any effect $M$, $|\operatorname{Tr}MH|\le\|H\|_1/2$. Each prior-weighted error therefore changes by at most $N(1-b)/2$, uniformly in the effect and prior, and so do the two optima.
+
+At the auxiliary endpoint, both source blocks are copies of the normalized pure state $P=(I+X)/2$ with weights $1/2$. The recovered normalized blocks are the pure states $Q_\pm=(I+cX\pm aZ)/2$. The unitary acting by $I$ in the plus flag and $X$ in the minus flag fixes $P$ and turns $Q_-$ into $Q_+$. After this conjugation the common fair flag can be discarded and reinserted by exact channels. The pure joint pair on $N$ qubits has squared overlap $q_N=((1+c)/2)^N$. The retained pair is diagonal in the $X$ basis. Only the all-plus string occurs under the source, and it has probability $q_N$ under recovery. The two laws reduce to $(1,0)$ and $(q_N,1-q_N)$ by recording this event. A common preparation channel draws the recovered string law conditioned on the recorded event or its complement, reconstructing both diagonal states.
+
+The binary Holevo–Helstrom formula for states $A,B$ is $(1-\|\pi A-(1-\pi)B\|_1)/2$. For the pure pair the determinant of the contrast on its span is $-\pi(1-\pi)(1-q_N)$ and its trace is $2\pi-1$, giving the square root above with $q_N$. The two classical laws give the minimum above with $q_N$. Since $\log((1+c)/2)/(-\log c)\to-1/2$, one has $q_N\to q$. Joint continuity of the two formulas on the compact prior and overlap domain, and the uniform finite-$b$ estimate, give the result. For $0<\pi<1$ the joint error is strictly smaller than either term of the retained minimum. Indeed $e_{\rm joint}<\min(\pi,1-\pi)$ because $q<1$, and $e_{\rm joint}(1-e_{\rm joint})=\pi(1-\pi)q$ then gives $e_{\rm joint}<(1-\pi)q$.
+

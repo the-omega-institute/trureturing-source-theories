@@ -3767,3 +3767,107 @@ Equality requires input variance $r^2$, which forces the input law onto $\{L,U\}
 This section records the independently checked ordinary proof *The sharp cubic logarithmic rate with a lower bound on physical gap mass*. The entropy identity is (24.2), the finite-difference input is Theorem 26.1, and (27.2) uses the moment extraction of Theorem 26.2, also used for compactification in §26.4. The earlier bounded-support moment methods of Weihao Kong and Gregory Valiant are cited in §26.5. Here the curvature representation integrates the Lipschitz test twice, and the order-three Jackson construction applies to that integral. Formal coverage belongs to the separate main-repository ledger. $C(2)$, $C(3)$ and threshold compression remain open. [Kong–Valiant, arXiv:1602.00061v5, §4](https://arxiv.org/abs/1602.00061v5)
 
 ## 追加锚（本行以下为增补区）
+
+
+## 28. Exact collective reverse deficiency for a two-flag ordinary Petz experiment
+
+Let $T$ trace out a two-valued flag from a joint system of dimension four, retaining a qubit with Pauli matrices $X,Z$. For $0<a,b<1$ put $c=\sqrt{1-a^2}$ and take the faithful reference $\sigma$ and source $\rho$ with blocks $\sigma_\pm=(I\pm aZ)/4$ and $\rho_\pm=(I+bX)/4$. Write $Y=\mathcal R_{\sigma,T}(T\rho)$ for the ordinary Petz state. Since $T\sigma=I/2$, each recovered block is $2\sqrt{\sigma_\pm}\,(T\rho)\sqrt{\sigma_\pm}$. In the $Z$ basis this leaves the diagonal of $\sigma_\pm$ and multiplies the source off-diagonal by $c$. Thus
+
+$$
+Y_\pm=\frac{I+cbX\pm aZ}{4},\qquad
+T\rho=\frac{I+bX}{2},\qquad TY=\frac{I+cbX}{2}.
+$$
+
+These states are faithful since the recovered normalized blocks have squared Bloch length $a^2+c^2b^2<1$. Use natural logarithms and $D(A\|B)=\operatorname{Tr}A(\log A-\log B)$. The source is its retained state tensored with a fair flag. Its entropy contribution to the loss is $-\log 2$. The average expectation of the two reference block logarithms in $T\rho$ is $-\log 4+\log c$, since its two $Z$-basis probabilities are $1/2$. Subtracting the retained reference contribution gives the single-copy loss and squared residual
+
+$$
+\Delta=D(\rho\|\sigma)-D(T\rho\|T\sigma)=-\log c,\qquad
+\|\rho-Y\|_1^2=a^2+(1-c)^2 b^2\le 2(1-c)<2\Delta.
+$$
+
+Here $\|H\|_1=\operatorname{Tr}|H|$ is the full trace norm. The residual follows by diagonalizing the difference of the two qubit blocks. The retained hypotheses are distinct already at one copy, with $\|T\rho-TY\|_1=(1-c)b>0$.
+
+**Theorem 28.1 (Uniform collective Bayes risk limits).** Use one common label across $N$ copies, with targets $\rho^{\otimes N},Y^{\otimes N}$ and encoder $T^{\otimes N}$. Along any faithful sequence with $a\to0$, $N\Delta\to\lambda\in(0,\infty)$ and $N(1-b)\to0$, put $q=e^{-\lambda/2}$. The joint and retained minimum errors converge uniformly for prior $\pi\in[0,1]$ on $\rho$ to
+
+$$
+e_{\rm joint}(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)q}}{2},\qquad
+e_{\rm ret}(\pi)=\min\{\pi,(1-\pi)q\}.
+$$
+
+Proof. Use $b=1$ as an auxiliary endpoint at each fixed $a$. The one-copy changes in full trace norm for $\rho,Y$ are $1-b,c(1-b)$, respectively. Tensor telescoping gives $N$ times these bounds, and applying the encoder contracts them. For a traceless Hermitian change $H$ and any effect $M$, $|\operatorname{Tr}MH|\le\|H\|_1/2$. Each prior-weighted error therefore changes by at most $N(1-b)/2$, uniformly in the effect and prior, and so do the two optima.
+
+At the auxiliary endpoint, both source blocks are copies of the normalized pure state $P=(I+X)/2$ with weights $1/2$. The recovered normalized blocks are the pure states $Q_\pm=(I+cX\pm aZ)/2$. The unitary acting by $I$ in the plus flag and $X$ in the minus flag fixes $P$ and turns $Q_-$ into $Q_+$. After this conjugation the common fair flag can be discarded and reinserted by exact channels. The pure joint pair on $N$ qubits has squared overlap $q_N=((1+c)/2)^N$. The retained pair is diagonal in the $X$ basis. Only the all-plus string occurs under the source, and it has probability $q_N$ under recovery. The two laws reduce to $(1,0)$ and $(q_N,1-q_N)$ by recording this event. A common preparation channel draws the recovered string law conditioned on the recorded event or its complement, reconstructing both diagonal states.
+
+The binary Holevo–Helstrom formula for states $A,B$ is $(1-\|\pi A-(1-\pi)B\|_1)/2$. For the pure pair the determinant of the contrast on its span is $-\pi(1-\pi)(1-q_N)$ and its trace is $2\pi-1$, giving the square root above with $q_N$. The two classical laws give the minimum above with $q_N$. Since $\log((1+c)/2)/(-\log c)\to-1/2$, one has $q_N\to q$. Joint continuity of the two formulas on the compact prior and overlap domain, and the uniform finite-$b$ estimate, give the result. For $0<\pi<1$ the joint error is strictly smaller than either term of the retained minimum. Indeed $e_{\rm joint}<\min(\pi,1-\pi)$ because $q<1$, and $e_{\rm joint}(1-e_{\rm joint})=\pi(1-\pi)q$ then gives $e_{\rm joint}<(1-\pi)q$.
+
+**Theorem 28.2 (Attained binary reverse deficiency).** For a labeled experiment $(A_i)_i$ with retained states $(B_i)_i$, let its reverse deficiency be $\inf_{\mathcal R\ {\rm CPTP}}\max_i\|\mathcal R(B_i)-A_i\|_1$, where the same completely positive trace-preserving decoder serves every label. In the faithful limit of Theorem 28.1 this deficiency is
+
+$$
+\delta(q)=\frac{\sqrt{(1-q)(1+3q)}-(1-q)}{1+q}.
+$$
+
+For the reduced experiment with pure targets of squared overlap $q\in(0,1)$ and laws $(1,0),(q,1-q)$ the value is attained. At the auxiliary $N$-copy endpoint it is attained with $q_N$ in place of $q$.
+
+Proof. A channel compressing to the span of the two target vectors and filling the orthogonal complement with a fixed state in that span fixes the targets and contracts their distances. In the span let $p,v$ be their unit Bloch vectors, so $p\cdot v=2q-1$. Set $m=1-q$, $s=|qp-v|=\sqrt{m(1+3q)}$ and $e=(qp-v)/s$. Prepare the states with Bloch vectors $p-\delta(q)e$ and $-e$ on outcomes $0,1$. The first is valid since $p\cdot e=m/s$ and $\delta(q)s\le s^2/(1+q)\le2m$. The second is pure. The two reconstructed Bloch vectors are $p-\delta(q)e$ and
+
+$$
+q(p-\delta(q)e)-me=v+\delta(q)e
+$$
+
+by $s=(1+q)\delta(q)+m$. Full trace norm between qubit states is Euclidean distance of their Bloch vectors, giving error $\delta(q)$ for both labels.
+
+For the converse take $\pi=q/(1+q)$. The retained error is $\pi$ and the joint error is $(1-s/(1+q))/2$. A decoder of maximum full trace-norm error $D_{\max}$ allows the joint optimal effect to be pulled back to the retained system, increasing the error by at most $D_{\max}/2$. The retained-minus-joint gap at this prior equals $\delta(q)/2$, which gives the matching lower bound. The event measurement, the common fair flags and inverse controlled conjugation lift the preparation to the original auxiliary experiment. The exact reduction channels in both directions and contractivity preserve the optimum.
+
+At finite $b$, for each decoder on the common input and output spaces, the change in its maximum error is bounded by the maximum target change plus the maximum retained change, by the triangle inequality and contractivity. This is at most $2N(1-b)$ and the bound passes to the infima. Continuity in $q$ proves the faithful limit.
+
+**Proposition 28.3 (Independent recovered-reference entropy loss).** For the same physical states write $\Delta'=D(\rho\|Y)-D(T\rho\|TY)$, $r=\sqrt{1-c^2(1-b^2)}$ and $k=cb^2/r$. Then
+
+$$
+\Delta'=
+\frac{(1+b)\log(1+cb)+(1-b)\log(1-cb)}{2}
+-\frac{(1+k)\log(1+r)+(1-k)\log(1-r)}{2}.
+$$
+
+For every $\lambda,L>0$ there are faithful paths satisfying Theorem 28.1 with $\Delta'\to L$, $\Delta'/\Delta\to\infty$ and $\|\rho-Y\|_1^2/\Delta\to2$. The limiting risks and binary deficiency along these paths depend only on $\lambda$.
+
+Proof. The source expectation of the spectral projections of $TY$ has weights $(1\pm b)/2$. The normalized recovered blocks have eigenvalues $(1\pm r)/2$ and Bloch axes $(cb,0,\pm a)/r$, giving source weights $(1\pm k)/2$. The source entropy difference and the fair-flag log normalization cancel, leaving the displayed retained-minus-joint cross-log formula.
+
+As $a\to0$ and $b\to1$ jointly, set $\ell=\log(1/(1-b))$. Factor $1-r=(1-b)c^2(1+b)/(1+r)$ to isolate the term $(1-k)\ell/2$. The positive-eigenvalue log terms both tend to $\log 2$. The regular factor $c^2(1+b)/(1+r)$ tends to one, and $|(1-b)\log(1-cb)|\le(1-b)\ell\to0$. Since $b\le r\le1$, one has $0\le1-b^2/r\le1-b^2$, hence $|(1-k)-(1-c)|\ell\le (1-b^2)\ell\to0$. It follows that $\Delta'=(1-c)\ell/2+o(1)$.
+
+Take $c=1-\varepsilon$, $a=\sqrt{1-c^2}$, $b=1-\exp(-2L/\varepsilon)$ and $N=\lfloor\lambda/\varepsilon\rfloor$ for sufficiently small $\varepsilon>0$. Then $N(1-b)\to0$, $N\Delta\to\lambda$ and $\Delta'\to L$ while $\Delta\to0$. Since $a^2=(1-c)(1+c)$ bounds the squared residual from below and $2(1-c)$ bounds it from above, the score tends to $2$.
+
+**Theorem 28.4 (Three-label floor-attainment threshold).** Add the ordinary Petz state $\widetilde Y$ of the same source and encoder using the faithful reference with its two flag blocks exchanged. The two recovered states are distinct and $T\widetilde Y=TY$. In the faithful collective window of Theorem 28.1, the three-label reverse deficiency converges. Put $d=\sqrt{1-q^4}$ and let $q_\ast\in(0,1)$ be the unique solution of
+
+$$
+4(1-q_\ast)=(1+q_\ast)(1+q_\ast^2)^2.
+$$
+
+The limit equals $d$ for $\lambda\le-2\log q_\ast$, with a common decoder attaining $d$ in the limiting experiment. For $\lambda>-2\log q_\ast$ the limit is strictly larger than $d$ and than the deficiency of every two-label restriction. The actual ternary value in this strict regime remains open.
+
+Proof. Swapping the reference flags swaps $Y$ and preserves the original loss $\Delta$. At $b=1$ the controlled conjugation of Theorem 28.1 gives the source $P$ and pure recovered states $Q_+,Q_-$, with a common fair flag. Their one-copy recovered vectors in the $X$ basis are $\sqrt{(1+c)/2}|+\rangle\pm\sqrt{(1-c)/2}|-\rangle$. At $N$ copies both overlaps with the source vector are $\sqrt{q_N}$ and the mutual inner product is $t_N=c^N$. The two recovered laws are both $(q_N,1-q_N)$ after the exact reduction, and the source law is $(1,0)$. The same finite-$b$ comparison of decoder objectives applies simultaneously to all three labels, since flag swap preserves the trace-norm bound for the recovered state.
+
+Use parameters $q,t$ for the source's squared overlap with either recovered vector and their mutual inner product, taking $(q,t)=(q_N,t_N)$ at finite endpoint or $(e^{-\lambda/2},e^{-\lambda})$ in the limit. Define $u=(1+t)/2$, $v=(1-t)/2$ and express the recovered vectors as $\sqrt u\,|E\rangle\pm\sqrt v\,|O\rangle$ in their orthonormal even and odd directions. The source vector is orthogonal to $|O\rangle$ and its squared overlap with $|E\rangle$ is $h=q/u\le1$. Write $E,O,P_0$ for the rank-one densities of these directions and the source. The common reconstructed recovered state $W$ obeys a worst-error floor $d_t=\sqrt{1-t^2}$ by the triangle inequality, since the two recovered densities differ by $2d_t$ in full trace norm.
+
+Suppose both recovered errors are at most $d_t$. For the Hermitian contraction $K=|E\rangle\langle O|+|O\rangle\langle E|$, the recovered expectations are $+d_t$ and $-d_t$. Applying $K$ to the positive-sign recovered density minus $W$ and to $W$ minus the negative-sign recovered density forces $\operatorname{Tr}KW=0$ and saturation in each norm test. For a saturated Hermitian contrast $H=H_+-H_-$, the nonnegative traces $\operatorname{Tr}((I-K)H_+)$ and $\operatorname{Tr}((I+K)H_-)$ sum to zero. This supports $H_\pm$ on the $\pm1$ eigenspaces of $K$, respectively. It follows that $W$ is supported on the span of $|E\rangle,|O\rangle$. The two radius-$d_t$ Bloch balls are tangent there, so $W=uE+vO$ is their unique common point.
+
+If $A$ is the density prepared at outcome $0$, then $qA\le W$ because $W=qA+(1-q)B$ for the other preparation $B$. Thus $A$ is supported on the same span. Averaging by the sign change of $|O\rangle$ fixes $P_0$ and $W$, preserves feasibility and weakly decreases the source error. The averaged $A=xE+(1-x)O$ has
+
+$$
+\|A-P_0\|_1=1-x+\sqrt{(1+x)^2-4xh}.
+$$
+
+Indeed the odd eigenvalue of $A-P_0$ is $1-x$, and the even block in the span of the source and $|E\rangle$ has trace $x-1$ and determinant $-x(1-h)$. The expression is nonincreasing on $[0,1]$. For $0<h<1$, the radicand exceeds $(1+x-2h)^2$ by $4h(1-h)$, which bounds the derivative above by zero. For $h=1$ the expression is $2(1-x)$. At $x=1$ the error is $2\sqrt{1-h}$ and $A=E$ is feasible since $q\le u$. Choosing $B=(uE+vO-qE)/(1-q)$ gives a density and attains the floor exactly when $2\sqrt{1-h}\le d_t$. The infimum is a minimum because one may project onto the span of the three target vectors, fill the orthogonal complement with a fixed state and minimize over the compact set of pairs of preparations. Failure of the inequality therefore implies strict excess.
+
+For convergence, realize the endpoint vectors in a fixed three-dimensional space with source $\sqrt h\,|E\rangle+\sqrt{1-h}\,|F\rangle$ for a third orthonormal direction $|F\rangle$. Compression to the target span and re-embedding preserve the deficiency, including when the span has dimension two. Since $q_N\to q$ and $t_N=e^{-N\Delta}\to q^2$, these densities and the observed laws converge. Uniformly over the two preparations, the objective changes by at most the maximum target trace-norm change plus the maximum $\ell^1$ change of the laws. This proves convergence of the minima, and the faithful replacement bound carries it to the physical experiments.
+
+For $t=q^2$, the condition $4(1-h)\le d_t^2$ simplifies to $4(1-q)\le(1+q)(1+q^2)^2$. On $[0,1]$ the left side decreases from $4$ to $0$ and the right side increases from $1$ to $8$, proving the unique threshold with the stated orientation in $\lambda$. Always preparing the midpoint attains deficiency $d$ for the two recovered labels alone. Each source–recovery pair has value $\delta(q)$ by Theorem 28.2. With $s=\sqrt{(1-q)(1+3q)}$, one has $(1+q)^2(1-q^2)-s^2=(1-q)q^2(3+q)>0$ and $\delta(q)<s/(1+q)<d$. This gives the strict separation.
+
+### 28.5 Sources and scope
+
+Section 15.4 studies a one-copy family of three Petz outputs from different sources at a fixed reference, with distinct retained states, equal-prior testing agreement and deficiency in the half-trace-norm convention. The collective family here uses one source as a label and two ordinary recoveries from different references as the other labels. Its two recovered retained laws coincide and its deficiency uses full trace norm.
+
+The ordinary partial-trace recovery formula is the finite-dimensional specialization of Petz's channel formula, implemented locally at `partialTracePetz_joint` in `D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`. The testing formula is the Holevo–Helstrom binary minimum-error formula. Frenkel's relative-entropy integral and Jenčová's recoverability via hypothesis testing give related interfaces. [Petz, *Sufficiency of channels over von Neumann algebras*, QJM 39 (1988), 97–108](https://doi.org/10.1093/qmath/39.1.97) · [Helstrom, *Detection theory and quantum mechanics*, Information and Control 10 (1967), 254–291](https://doi.org/10.1016/S0019-9958(67)90302-6) · [Frenkel, *Integral formula for quantum relative entropy implies data processing inequality*, arXiv:2208.12194v4, Theorem 6](https://arxiv.org/abs/2208.12194v4) · [Jenčová, *Recoverability of quantum channels via hypothesis testing*](https://doi.org/10.1007/s11005-024-01775-2)
+
+This chapter records the repo-derived mathematical proof *Exact collective reverse deficiency for a two-flag ordinary Petz experiment*, research file `petz-recovered-reference-collective-deficiency.txt` (SHA-256 `758cc1a8b5b8c4625d958b7e813af0d960cddb725173683cfb1ebc3ad11934cb`), approved in independent read-only Codex CLI review `6b0ce052a46b2e23a86e4fed`, attempt 1. The single-copy identities have uncompiled Lean drafts, including `PetzRecoveredReferenceLoss.draft.lean`, and binary kernel development is separate. The validation here is mathematical review. The general $C(2)=6$ question remains open.
+
+## 追加锚（本行以下为增补区）

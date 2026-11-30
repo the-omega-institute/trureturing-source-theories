@@ -1,0 +1,26 @@
+**Theorem 28.4 (Three-label floor-attainment threshold).** Add the ordinary Petz state $\widetilde Y$ of the same source and encoder using the faithful reference with its two flag blocks exchanged. The two recovered states are distinct and $T\widetilde Y=TY$. In the faithful collective window of Theorem 28.1, the three-label reverse deficiency converges. Put $d=\sqrt{1-q^4}$ and let $q_\ast\in(0,1)$ be the unique solution of
+
+$$
+4(1-q_\ast)=(1+q_\ast)(1+q_\ast^2)^2.
+$$
+
+The limit equals $d$ for $\lambda\le-2\log q_\ast$, with a common decoder attaining $d$ in the limiting experiment. For $\lambda>-2\log q_\ast$ the limit is strictly larger than $d$ and than the deficiency of every two-label restriction. The actual ternary value in this strict regime remains open.
+
+Proof. Swapping the reference flags swaps $Y$ and preserves the original loss $\Delta$. At $b=1$ the controlled conjugation of Theorem 28.1 gives the source $P$ and pure recovered states $Q_+,Q_-$, with a common fair flag. Their one-copy recovered vectors in the $X$ basis are $\sqrt{(1+c)/2}|+\rangle\pm\sqrt{(1-c)/2}|-\rangle$. At $N$ copies both overlaps with the source vector are $\sqrt{q_N}$ and the mutual inner product is $t_N=c^N$. The two recovered laws are both $(q_N,1-q_N)$ after the exact reduction, and the source law is $(1,0)$. The same finite-$b$ comparison of decoder objectives applies simultaneously to all three labels, since flag swap preserves the trace-norm bound for the recovered state.
+
+Use parameters $q,t$ for the source's squared overlap with either recovered vector and their mutual inner product, taking $(q,t)=(q_N,t_N)$ at finite endpoint or $(e^{-\lambda/2},e^{-\lambda})$ in the limit. Define $u=(1+t)/2$, $v=(1-t)/2$ and express the recovered vectors as $\sqrt u\,|E\rangle\pm\sqrt v\,|O\rangle$ in their orthonormal even and odd directions. The source vector is orthogonal to $|O\rangle$ and its squared overlap with $|E\rangle$ is $h=q/u\le1$. Write $E,O,P_0$ for the rank-one densities of these directions and the source. The common reconstructed recovered state $W$ obeys a worst-error floor $d_t=\sqrt{1-t^2}$ by the triangle inequality, since the two recovered densities differ by $2d_t$ in full trace norm.
+
+Suppose both recovered errors are at most $d_t$. For the Hermitian contraction $K=|E\rangle\langle O|+|O\rangle\langle E|$, the recovered expectations are $+d_t$ and $-d_t$. Applying $K$ to the positive-sign recovered density minus $W$ and to $W$ minus the negative-sign recovered density forces $\operatorname{Tr}KW=0$ and saturation in each norm test. For a saturated Hermitian contrast $H=H_+-H_-$, the nonnegative traces $\operatorname{Tr}((I-K)H_+)$ and $\operatorname{Tr}((I+K)H_-)$ sum to zero. This supports $H_\pm$ on the $\pm1$ eigenspaces of $K$, respectively. It follows that $W$ is supported on the span of $|E\rangle,|O\rangle$. The two radius-$d_t$ Bloch balls are tangent there, so $W=uE+vO$ is their unique common point.
+
+If $A$ is the density prepared at outcome $0$, then $qA\le W$ because $W=qA+(1-q)B$ for the other preparation $B$. Thus $A$ is supported on the same span. Averaging by the sign change of $|O\rangle$ fixes $P_0$ and $W$, preserves feasibility and weakly decreases the source error. The averaged $A=xE+(1-x)O$ has
+
+$$
+\|A-P_0\|_1=1-x+\sqrt{(1+x)^2-4xh}.
+$$
+
+Indeed the odd eigenvalue of $A-P_0$ is $1-x$, and the even block in the span of the source and $|E\rangle$ has trace $x-1$ and determinant $-x(1-h)$. The expression is nonincreasing on $[0,1]$. For $0<h<1$, the radicand exceeds $(1+x-2h)^2$ by $4h(1-h)$, which bounds the derivative above by zero. For $h=1$ the expression is $2(1-x)$. At $x=1$ the error is $2\sqrt{1-h}$ and $A=E$ is feasible since $q\le u$. Choosing $B=(uE+vO-qE)/(1-q)$ gives a density and attains the floor exactly when $2\sqrt{1-h}\le d_t$. The infimum is a minimum because one may project onto the span of the three target vectors, fill the orthogonal complement with a fixed state and minimize over the compact set of pairs of preparations. Failure of the inequality therefore implies strict excess.
+
+For convergence, realize the endpoint vectors in a fixed three-dimensional space with source $\sqrt h\,|E\rangle+\sqrt{1-h}\,|F\rangle$ for a third orthonormal direction $|F\rangle$. Compression to the target span and re-embedding preserve the deficiency, including when the span has dimension two. Since $q_N\to q$ and $t_N=e^{-N\Delta}\to q^2$, these densities and the observed laws converge. Uniformly over the two preparations, the objective changes by at most the maximum target trace-norm change plus the maximum $\ell^1$ change of the laws. This proves convergence of the minima, and the faithful replacement bound carries it to the physical experiments.
+
+For $t=q^2$, the condition $4(1-h)\le d_t^2$ simplifies to $4(1-q)\le(1+q)(1+q^2)^2$. On $[0,1]$ the left side decreases from $4$ to $0$ and the right side increases from $1$ to $8$, proving the unique threshold with the stated orientation in $\lambda$. Always preparing the midpoint attains deficiency $d$ for the two recovered labels alone. Each source–recovery pair has value $\delta(q)$ by Theorem 28.2. With $s=\sqrt{(1-q)(1+3q)}$, one has $(1+q)^2(1-q^2)-s^2=(1-q)q^2(3+q)>0$ and $\delta(q)<s/(1+q)<d$. This gives the strict separation.
+

@@ -1,0 +1,16 @@
+**Proposition 28.3 (Independent recovered-reference entropy loss).** For the same physical states write $\Delta'=D(\rho\|Y)-D(T\rho\|TY)$, $r=\sqrt{1-c^2(1-b^2)}$ and $k=cb^2/r$. Then
+
+$$
+\Delta'=
+\frac{(1+b)\log(1+cb)+(1-b)\log(1-cb)}{2}
+-\frac{(1+k)\log(1+r)+(1-k)\log(1-r)}{2}.
+$$
+
+For every $\lambda,L>0$ there are faithful paths satisfying Theorem 28.1 with $\Delta'\to L$, $\Delta'/\Delta\to\infty$ and $\|\rho-Y\|_1^2/\Delta\to2$. The limiting risks and binary deficiency along these paths depend only on $\lambda$.
+
+Proof. The source expectation of the spectral projections of $TY$ has weights $(1\pm b)/2$. The normalized recovered blocks have eigenvalues $(1\pm r)/2$ and Bloch axes $(cb,0,\pm a)/r$, giving source weights $(1\pm k)/2$. The source entropy difference and the fair-flag log normalization cancel, leaving the displayed retained-minus-joint cross-log formula.
+
+As $a\to0$ and $b\to1$ jointly, set $\ell=\log(1/(1-b))$. Factor $1-r=(1-b)c^2(1+b)/(1+r)$ to isolate the term $(1-k)\ell/2$. The positive-eigenvalue log terms both tend to $\log 2$. The regular factor $c^2(1+b)/(1+r)$ tends to one, and $|(1-b)\log(1-cb)|\le(1-b)\ell\to0$. Since $b\le r\le1$, one has $0\le1-b^2/r\le1-b^2$, hence $|(1-k)-(1-c)|\ell\le (1-b^2)\ell\to0$. It follows that $\Delta'=(1-c)\ell/2+o(1)$.
+
+Take $c=1-\varepsilon$, $a=\sqrt{1-c^2}$, $b=1-\exp(-2L/\varepsilon)$ and $N=\lfloor\lambda/\varepsilon\rfloor$ for sufficiently small $\varepsilon>0$. Then $N(1-b)\to0$, $N\Delta\to\lambda$ and $\Delta'\to L$ while $\Delta\to0$. Since $a^2=(1-c)(1+c)$ bounds the squared residual from below and $2(1-c)$ bounds it from above, the score tends to $2$.
+
