@@ -1,0 +1,4 @@
+## 35. Joint finite-horizon Poisson deficiency below the square-root cap
+
+This appendix continues §§31–34 of *Assignment bounds and coupled rotation in a primitive graph game*. Those sections establish the explicit finite placement and parsing formulas for the one-loop witness, and §34 computes the exact slope of the iterated first-order limit. Here we prove a joint limit at growing cap and finite physical horizon. The offline graph game of Meyerovitch and Young anchors the actual downstream Poisson experiment constructed in the theory volume through the Gibbs law of its literal payoff. [Predecessor volume](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#34-exact-large-interval-slope-of-the-first-order-poisson-deficiency)
+
