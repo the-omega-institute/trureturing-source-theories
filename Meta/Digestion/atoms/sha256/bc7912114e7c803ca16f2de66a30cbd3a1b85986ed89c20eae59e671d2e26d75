@@ -1,0 +1,4 @@
+## 40. A spectrum-independent ordinary Petz bound for two retained blocks
+
+Section 39 shows that the signed spectral deficit can be large relative to the loss even for faithful references. The estimate below controls the actual recovery error through the blocks of the positive square root. [Preceding publication, PR #112](https://github.com/the-omega-institute/trureturing-source-theories/pull/112)
+

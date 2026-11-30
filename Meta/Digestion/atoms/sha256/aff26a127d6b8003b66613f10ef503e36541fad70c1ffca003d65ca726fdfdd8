@@ -1,0 +1,114 @@
+**Theorem 40.1 (Finite-loss bound and tensorized ordinary recovery).** Let $R=R_0\oplus R_1$ and $E$ be finite-dimensional, with both retained subspaces nonzero. Let $Q=Q_0\oplus Q_1$ and $\kappa$ be faithful densities on $R$ and $E$, respectively. Let $P$ be a density on $R$ whose diagonal retained blocks are $P_{ii}=k_iQ_i$ for scalars $k_i\ge0$. This includes every retained density for two one-dimensional blocks, and allows a one-plus-two decomposition at retained rank three. Choose an eigenbasis of $\kappa$. Let $H$ be Hermitian with entries only between different retained subspaces and different environment labels. Set
+
+$$
+\tau=P\otimes\kappa,\qquad
+\Sigma=Q\otimes\kappa,\qquad
+\sigma=\Sigma+H,\qquad
+\eta=\|\Sigma^{-1/2}H\Sigma^{-1/2}\|_{\mathrm{op}}<1.
+$$
+
+Use natural logarithms and set $\Delta=D(\tau\|\sigma)-D(P\|Q)$. The ordinary Petz map for the partial trace $\operatorname{Tr}_E$ and reference $\sigma$ is
+
+$$
+\mathcal R_\sigma(X)=\sqrt{\sigma}
+  \bigl((Q^{-1/2}XQ^{-1/2})\otimes I_E\bigr)\sqrt{\sigma}.
+$$
+
+It is completely positive and trace preserving, and $\mathcal R_\sigma(Q)=\sigma$. With $\rho_P=\mathcal R_\sigma(P)$,
+
+$$
+\|\tau-\rho_P\|_1^2\le \frac{4(1+\eta)}{1-\eta}\,\Delta.
+$$
+
+The coefficient is independent of the dimensions and of lower spectral bounds on $Q$ and $\kappa$. At $\Delta=0$ the recovery is exact. For $\Delta>0$ and $\eta\le1/5$ the normalized score $\|\tau-\rho_P\|_1^2/\Delta$ is at most six. The root fidelity satisfies
+
+$$
+F(\tau,\rho_P)=\|\sqrt{\tau}\sqrt{\rho_P}\|_1\ge\max(0,\gamma),
+\qquad
+\gamma=(1+\eta)\exp\!\left(-\frac{\Delta}{2(1-\eta)}\right)-\eta .
+$$
+
+For every integer $N\ge1$, the ordinary Petz map for the tensor partial trace and reference $\sigma^{\otimes N}$ is $\mathcal R_\sigma^{\otimes N}$. It recovers $Q^{\otimes N}$ to $\sigma^{\otimes N}$, and on the source it satisfies
+
+$$
+\frac12\|\tau^{\otimes N}-\mathcal R_\sigma^{\otimes N}(P^{\otimes N})\|_1
+\le\sqrt{1-\max(0,\gamma)^{2N}}.
+$$
+
+**Proof.** The two changes of label force both partial traces of $H$ to vanish. Thus $\sigma$ has marginals $Q,\kappa$ and trace one, and $\sigma\ge(1-\eta)\Sigma>0$. Put $A=\sqrt{\Sigma}$, $B=\sqrt{\sigma}$ and $K=(Q^{-1/2}PQ^{-1/2})\otimes I_E$. In the environment basis the map has Kraus operators $L_e=B(Q^{-1/2}\otimes|e\rangle)$, with $\sum_e L_e^{\ast}L_e=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I_R$. The formula gives $\mathcal R_\sigma(Q)=\sigma$, $\rho_P=BKB$, and $AKA=\tau$.
+
+Write the positive roots and the reference in retained block order as
+
+$$
+A=\operatorname{diag}(A_0,A_1),\qquad
+\sigma=\begin{pmatrix}A_0^2&A_0 V A_1\\ A_1 V^* A_0&A_1^2\end{pmatrix},
+\qquad
+B=\begin{pmatrix}B_0&S\\ S^*&B_1\end{pmatrix}.
+$$
+
+Here $A_i=\sqrt{Q_i}\otimes\sqrt{\kappa}$, and the square of the relative perturbation has diagonal blocks $VV^{\ast}$ and $V^{\ast}V$, so $\|V\|_{\mathrm{op}}=\eta$. Put $c=\sqrt{1-\eta^2}$ and $\delta=1-c$. The block matrix with diagonal blocks $\eta^2 I_0,I_1$ and off-diagonal blocks $V,V^{\ast}$ is positive by its Schur complement $\eta^2 I_0-VV^{\ast}\ge0$. Here $I_i$ acts on $R_i\otimes E$. Congruence by $A$ gives $\sigma\ge c^2\operatorname{diag}(A_0^2,0)$. Square-root monotonicity and compression give $B_0\ge cA_0$. Exchanging the blocks gives $B_1\ge cA_1$. From $B^2=\sigma$,
+
+$$
+B_0^2+SS^*=A_0^2,\qquad B_1^2+S^*S=A_1^2.
+$$
+
+The compressions $B_i$ are positive, so monotonicity applied to these squares gives $B_i\le A_i$. Define $E_i=A_i-B_i$, $s=\|S\|_2^2$, $e_i=\|E_i\|_2^2$ and $d_i=e_i+s$, using the Hilbert–Schmidt norm $\|\cdot\|_2$. Taking traces of the squared identities yields $d_i=2\operatorname{Tr}(A_iE_i)$. Since $0\le E_i\le\delta A_i$, the trace of $E_i^{1/2}(\delta A_i-E_i)E_i^{1/2}$ is nonnegative and $e_i\le(\delta/2)d_i$.
+
+For $T=(B-A)^2$ we have $\operatorname{Tr}T_{ii}=d_i$ and $T_{01}=-E_0S-SE_1$. Schatten Hölder gives $\|T_{01}\|_1\le\sqrt{s}(\sqrt{e_0}+\sqrt{e_1})$. If either $d_i$ vanishes, then $S=0$ and the mixed block vanishes. Otherwise put $e_i/d_i=\sin^2\theta_i$, where $0\le\theta_i\le\arcsin\sqrt{\delta/2}$. After division by $\sqrt{d_0d_1}$ the Hölder bound equals $\sin(\theta_0+\theta_1)$. The angles sum to at most $2\arcsin\sqrt{\delta/2}\le\pi/2$, so
+
+$$
+\|T_{01}\|_1\le\eta\sqrt{d_0d_1},\qquad
+\eta=\sqrt{\delta(2-\delta)}.
+$$
+
+The diagonal blocks of $K$ are $k_iI_i$. Positivity of its quadratic form on any pair of unit vectors in opposite blocks gives $\|K_{01}\|_{\mathrm{op}}\le\sqrt{k_0k_1}$, including when either scalar is zero. With $D_T=k_0d_0+k_1d_1$, rectangular trace duality yields
+
+$$
+\begin{aligned}
+|\operatorname{Tr}(KT)-D_T|
+ &=2|\operatorname{Re}\operatorname{Tr}(K_{01}^*T_{01})|\\
+ &\le 2\|K_{01}\|_{\mathrm{op}}\|T_{01}\|_1
+ \le 2\eta\sqrt{k_0d_0\,k_1d_1}
+ \le \eta D_T .
+\end{aligned}
+$$
+
+To compare this square-root defect with the loss, the product logarithm on the support of $P$, with $0\log 0=0$, gives $D(\tau\|\Sigma)=D(P\|Q)$ and hence $\Delta=\operatorname{Tr}\tau(\log\Sigma-\log\sigma)$. For $t\ge0$ use the resolvents $G_0(t)=(\Sigma+tI)^{-1}$ and $G_1(t)=(\sigma+tI)^{-1}$. The resolvent identity gives
+
+$$
+G_1-G_0=-G_0HG_0+C(t),\qquad C(t)=G_0HG_1HG_0.
+$$
+
+The logarithm difference is the integral of $G_1-G_0$ over $[0,\infty)$. The linear term has trace zero against $\tau$, since it changes the environment label whereas $\tau$ is block diagonal in that label. Set
+
+$$
+X=G_0^{1/2}HG_0^{1/2},\qquad U=G_0^{1/2}HG_0,\qquad Z=(I-X^2)^{-1}.
+$$
+
+The operator $G_0^{1/2}\Sigma^{1/2}$ is a contraction and $\|X\|_{\mathrm{op}}\le\eta$. The factorization of $G_1$ and $(I+X)^{-1}=Z-XZ$ give $C=C_{\mathrm{even}}+C_{\mathrm{odd}}$ with $C_{\mathrm{even}}=U^{\ast}ZU$ and $C_{\mathrm{odd}}=-U^{\ast}XZU$. Since $X$ commutes with $Z$, congruence gives $-\eta C_{\mathrm{even}}\le C_{\mathrm{odd}}\le\eta C_{\mathrm{even}}$. The even term preserves each retained block, and the odd term exchanges them. In the product basis using a common eigenbasis of $P_{ii}$ and $Q_i$ in each block, the within-block compressions of $\tau$ are diagonal. Thus $\operatorname{Tr}(\tau C_{\mathrm{even}})=\sum_v\tau_{vv} C_{vv}$. Tracing the order comparison against positive $\tau$ and integrating gives
+
+$$
+\Delta\ge(1-\eta)\Delta_{\mathrm{diag}},\qquad
+\Delta_{\mathrm{diag}}
+ =\sum_v \tau_{vv}\int_0^\infty C_{vv}(t)\,dt.
+$$
+
+The resolvents are bounded at zero by faithfulness. At infinity $C(t)=O(t^{-3})$ and the linear term is $O(t^{-2})$.
+
+At a product basis vector $v$, put $a_v=\Sigma_{vv}=\sigma_{vv}$. Take the spectral law of $\sigma$ at $v$ and rescale its eigenvalues by $a_v$ to obtain the positive variable $y=\lambda/a_v$, of mean one. Its square-root expectation is $B_{vv}/\sqrt{a_v}$. Expanding $T$ gives $T_{vv}/a_v=2(1-B_{vv}/\sqrt{a_v})$. The diagonal of the linear resolvent term vanishes, so $\int_0^\infty C_{vv}(t)\,dt=\log a_v-(\log\sigma)_{vv}$. Mix these laws with probability weights $\tau_{vv}$, and use $K_{vv}=\tau_{vv}/a_v$. For this mixture,
+
+$$
+D_T=2(1-\mathbb E\sqrt y),\qquad \Delta_{\mathrm{diag}}=\mathbb E[-\log y].
+$$
+
+The inequality $-\log y\ge2(1-\sqrt y)$ gives $D_T\le\Delta_{\mathrm{diag}}$. Jensen's inequality gives $\mathbb E\sqrt y\ge\exp(\mathbb E[\log y]/2)$. With $h=\operatorname{Tr}(KT)$ the two bounds give
+
+$$
+h\le \frac{1+\eta}{1-\eta}\Delta,\qquad
+h\le2(1+\eta)\left(1-\exp\!\left(-\frac{\Delta}{2(1-\eta)}\right)\right).
+$$
+
+Let $M_0=A\sqrt K$ and $M_1=B\sqrt K$. Their reduced states $M_jM_j^{\ast}$ are $\tau,\rho_P$ and have unit trace. Therefore $\|M_1-M_0\|_2^2=h$, and the Gram difference factors as $(M_1-M_0)M_1^{\ast}+M_0(M_1-M_0)^{\ast}$. Schatten Hölder gives $\|\rho_P-\tau\|_1\le2\sqrt h$. This proves the linear bound, exact recovery at zero loss, and the cutoff since $4(1+\eta)/(1-\eta)\le6$ for $\eta\le1/5$.
+
+The row-first vectorizations of $M_0,M_1$ are unit purifications with real overlap $1-h/2\ge\gamma$. The modulus of the overlap bounds root fidelity from below by Uhlmann's theorem, giving the stated nonlinear bound. The formula for the Petz map factors on tensor powers after grouping the retained and environment factors. Thus the map sends $P^{\otimes N}$ to $\rho_P^{\otimes N}$ and $Q^{\otimes N}$ to $\sigma^{\otimes N}$. The tensor purifications have overlap of modulus at least $\max(0,\gamma)^N$. The half trace distance of two unit pure states is the square root of one minus the squared overlap, and partial trace contracts it. This proves the $N$-copy inequality. The amplitude argument uses positive square roots of $K$ and covers singular $P$.
+
