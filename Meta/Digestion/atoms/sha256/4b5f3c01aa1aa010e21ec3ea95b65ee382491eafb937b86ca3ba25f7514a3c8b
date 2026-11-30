@@ -1,0 +1,45 @@
+**Proposition 29.2 (cubic entropy remainders at two classes of bases).** Assume $\operatorname{Tr}A^3=1$. For Hermitian $H_0,H$, set $M=A^{1/2}(I+H_0)A^{1/2}$, $N=A^{1/2}(I+H)A^{1/2}$, $Y=N-M$, and $\tau=\max(\|H_0\|,\|H\|)$. Assume $\operatorname{Tr}A^2Y=0$. Then
+
+$$
+R_{F_A}(M;Y)\le (1+K\tau)Q_A(Y)
+\tag{29.2}
+$$
+
+under either of the following hypotheses.
+
+- $A=A_1\otimes B$, $M=M_1\otimes B$, with $A_1,B>0$. Set $\kappa=\|A_1\|/\lambda_{\min}(A_1)$, $C=2(3+\kappa)\kappa^2$, and assume $\tau\le\min(1/8,1/(2C))$. Here $K=146+3C+8\sqrt{3\kappa}$.
+- The entries of $H_0$ vanish for $|\log a_i-\log a_j|>B_0$ in the $A$-eigenbasis. Set $k=e^{B_0/2}$ and assume $\tau\le\min(1/8,1/(4k))$. Here $K=174+18k$. A band $B_D$ for $\log D$ with $D=A^3$ gives $B_0=B_D/3$.
+
+In both cases the centered direction may have arbitrary Bohr support. In the physical chart this includes all Wick degrees at least two.
+
+Proof. The relative size of $Y$ at $M$ is at most $\delta=2\tau/(1-\tau)\le4\tau\le1/2$. Put $T_0=\operatorname{Tr}M^3$ and $K_0=3(\log M-\log A)-\log T_0\,I$. Entropy with reference $M^3/T_0$ equals $D_+(N^3\|M^3)$ minus $T\log(T/T_0)-T+T_0$. It vanishes at $M$ with zero derivative and is bounded above by $(1+14\delta)Q_M(Y)$ by (29.1). Changing to the reference $A^3$ adds $\operatorname{Tr}N^3K_0$, whose remainder is
+
+$$
+\operatorname{Tr}((MY^2+YMY+Y^2M+Y^3)K_0).
+\tag{29.3}
+$$
+
+The outer quadratic products in this trace are bounded using $\|M^{\pm1/2}K_0M^{\mp1/2}\|$ against the positive $M^{1/2}Y^2M^{1/2}$. The middle product uses $\|K_0\|$ against $YMY$. In a $Y$-eigenbasis, $-\delta M\le Y\le\delta M$ gives $\operatorname{Tr}|Y|^3\le\delta\operatorname{Tr}MY^2$. Use also $\operatorname{Tr}MY^2\le(1+\tau)\operatorname{Tr}AY^2$.
+
+For the kernel, write $f_{p,t}(x)=x^p/(x+t)$ for $p=0,1,2$. The divided logarithm represents $P_A$ as the integral of the sum of $f_{p,t}$ on the left multiplication leg times $f_{2-p,t}$ on the right multiplication leg. Each is a product of positive operators on separate Hilbert–Schmidt tensor legs, so upper comparisons on the legs multiply.
+
+For a tensor-local base, apply this representation on each ordered pair of spectator eigenspaces, using separate eigenvector indices also at repeated eigenvalues. Each leg is scaled by its own spectator eigenvalue. Inversion gives $f_{0,t}(M_1)\le(1+C\tau)f_{0,t}(A_1)$. For $p=1,2$, put $a=\lambda_{\min}(A_1)$ and $b=\|A_1\|$. Telescoping the powers and using the resolvent identity bounds $\|f_{p,t}(M_1)-f_{p,t}(A_1)\|$ by
+
+$$
+\frac{3\tau b^p+\tau b^{p+1}/(a+t)}{(1-\tau)a+t}
+ \le C\tau\frac{a^p}{a+t}.
+$$
+
+The factor $a^p/(a+t)$ is the minimum eigenvalue of $f_{p,t}(A_1)$, and scaling a leg preserves the relative bound by $f_{p,t}(\lambda X)=\lambda^{p-1}f_{p,t/\lambda}(X)$. Hence $P_M\le(1+C\tau)^2P_A\le(1+3C\tau)P_A$. Log monotonicity and $(1-\tau)^3\le T_0\le(1+\tau)^3$ give $\|K_0\|\le6\ell_0$, where $\ell_0=-\log(1-\tau)\le2\tau$. The spectator factors cancel in the weighted conjugations of $K_0$, and $\operatorname{cond}(M_1)\le3\kappa$ gives the corresponding bound $6\sqrt{3\kappa}\ell_0$. Thus (29.3) is bounded in absolute value by $(12\sqrt{3\kappa}+6+6\delta)\ell_0\operatorname{Tr}MY^2\le (8\sqrt{3\kappa}+6)\tau Q_A(Y)$. The radial and kernel factors give $(1+14\delta)(1+3C\tau)\le1+(140+3C)\tau$.
+
+For the bounded-Bohr base, set $U=(M-A)A^{-1}$. The finite-band similarity estimate in Theorem 28.2, applied with $\log A$, gives $\|U\|\le k\tau$ and $\|A^{-1/2}UA^{1/2}\|=\|H_0\|\le\tau$. Adding $UAU^\ast\le(k\tau)^2 A$ and $tUU^\ast\le t(k\tau)^2 I$ gives $\|(A+tI)^{-1/2}U(A+tI)^{1/2}\|\le k\tau$. On the two kernel legs the relative upper factors for $p=0,1,2$ are $(1-\tau)^{-1}$, $1+\tau$, and $(1+k\tau)^2/(1-\tau)$, respectively. The first follows by inversion, the second from $f_{1,t}(M)=(I+tM^{-1})^{-1}$, and the third by comparing $\|(M+tI)^{-1/2}Mx\|_2^2$ with $\|(A+tI)^{-1/2}Ax\|_2^2$ using $M=(I+U)A$. Their products are at most $1+8k\tau$ since $k\tau\le1/4$, giving $P_M\le(1+8k\tau)P_A$.
+
+For the weighted log bounds with $R=(A+tI)^{-1}$ and $W_t=R^{1/2}(M-A)R^{1/2}$, expand
+
+$$
+\log M-\log A=\sum_{j\ge1}(-1)^{j-1}L_j,\qquad
+L_j=\int_0^\infty R^{1/2}W_t^j R^{1/2}\,dt .
+$$
+
+Writing $W_t=T_tH_0T_t$ for the positive contraction $T_t=A^{1/2}R^{1/2}$ bounds the integrand above and below by $\pm\tau^j RAR$, since the Hermitian middle factor in $W_t^j$ has norm at most $\tau^j$. As $\int_0^\infty RAR\,dt=I$, this justifies termwise integration and bounds $\|L_j\|\le\tau^j$. Each $L_j$ has band $jB_0$, so the two $A^{\pm1/2}$ conjugations have norm at most $(k\tau)^j$. Summing and comparing $A$ with $M$ bounds the two $M^{\pm1/2}$ conjugations of $\log M-\log A$ by $\sqrt{(1+\tau)/(1-\tau)}\,k\tau/(1-k\tau)\le3k\tau$. Log monotonicity and the mass bounds give $\|K_0\|\le12\tau$ and the weighted bounds are at most $15k\tau$. Hence (29.3) costs at most $(30k+18)\tau\operatorname{Tr}MY^2\le(10k+6)\tau Q_A(Y)$. The radial and kernel factors are bounded by $(1+56\tau)(1+8k\tau)\le1+(168+8k)\tau$. This proves (29.2) in both cases. $\square$
+

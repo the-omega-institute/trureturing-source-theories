@@ -1,0 +1,5 @@
+under either of the following hypotheses.
+
+- $A=A_1\otimes B$, $M=M_1\otimes B$, with $A_1,B>0$. Set $\kappa=\|A_1\|/\lambda_{\min}(A_1)$, $C=2(3+\kappa)\kappa^2$, and assume $\tau\le\min(1/8,1/(2C))$. Here $K=146+3C+8\sqrt{3\kappa}$.
+- The entries of $H_0$ vanish for $|\log a_i-\log a_j|>B_0$ in the $A$-eigenbasis. Set $k=e^{B_0/2}$ and assume $\tau\le\min(1/8,1/(4k))$. Here $K=174+18k$. A band $B_D$ for $\log D$ with $D=A^3$ gives $B_0=B_D/3$.
+
