@@ -300,3 +300,133 @@ Consequently $0<x_0\epsilon^2m(\epsilon^2)\le\Delta\le x_0\epsilon^2m(\epsilon^2
 The proof follows *petz-off-environment-uniform-block-bound-proof.txt* (SHA-256 `6fb09612bbed9d8dad4d541828134734c87d4c4fb681778d9549598091450e0e`). GPT Pro supplied the block-square-root argument and the simple attainment family through Oracle task `20ff2cbd-c32b-451f-a8d7-ccaaaeca0dd8`. The entropy step uses the product-source resolvent comparison in *petz-off-environment-relative-coherence-bound-proof.txt*. Independent terminal audit `6b0d599dc740e4b4ce351b1c`, attempt 1, approved the finite-loss coefficient, the nonlinear fidelity and tensor estimates, the exact witness, and the two-subspace extension with proportional diagonal source blocks. Its replay included a complex rank-three retained reference with a singular retained source.
 
 ## 追加锚（本行以下为增补区）
+
+## 42. The Jensen defect in ordinary Petz recovery
+
+All logarithms are natural. Write $F(X,Y)=\|\sqrt X\sqrt Y\|_1$ for root fidelity, also for unnormalized positive matrices. Sections 42–44 use the Gibbs fidelity estimate to compare the source with its ordinary Petz return and to bound their collective testing advantage.
+
+**Theorem 42.1 (Commuting outputs and a two-eigenvalue Gibbs estimate).** Let $\Phi$ be a finite-dimensional CPTP map and let $\tau,\sigma$ be states with $\operatorname{supp}\tau\subseteq S=\operatorname{supp}\sigma$. Assume $P=\Phi(\tau)$ and $Q=\Phi(\sigma)$ commute. Work on the support of $Q$ at the output and write $\Psi$ for the adjoint of the restricted channel from $S$. Set $K=PQ^{-1}$, $M=\Psi(K)$ and $R=\sqrt\sigma M\sqrt\sigma$, the ordinary Petz return. Let $\Delta=D(\tau\Vert\sigma)-D(P\Vert Q)$.
+
+If $\sigma|_S$ or $M$ has at most two distinct eigenvalues, then $\|\tau-R\|_1^2\le 6\Delta$. In particular this holds if $\operatorname{rank}\sigma\le2$, with arbitrary output rank. If $P$ is faithful on the support of $Q$, set $A=\log(\sigma|_S)$, $B=\log M$, $G=e^{A+B}$, $Z=\operatorname{Tr}G$ and $\omega=G/Z$. Then the identity and bound are
+
+$$
+\begin{aligned}
+J&=\operatorname{Tr}\tau\,[\log M-\Psi(\log K)]\ge0,\\
+\Delta&=D(\tau\Vert\omega)-\log Z+J,\\
+F(\omega,R)&\ge\sqrt Z,\qquad
+\|\tau-R\|_1^2\le6(\Delta-J).
+\end{aligned}
+$$
+
+Proof. Every positive input on $S$ is dominated by a multiple of $\sigma$, so its image is supported on $\operatorname{supp}Q$. The restricted channel preserves trace and $\Psi$ is unital and completely positive. The usual Petz multiplier $Q^{-1/2}P Q^{-1/2}$ is $K$ by commutation and $\operatorname{Tr}R=\operatorname{Tr}QK=1$. For faithful $P$, the log is operator concave, giving $J\ge0$, with a direct resolvent proof in Proposition 42.2. Simultaneous diagonalization and adjointness give $D(P\Vert Q)=\operatorname{Tr}P\log K=\operatorname{Tr}\tau\Psi(\log K)$. Expanding $\log\omega=A+B-\log Z$ gives the stated entropy identity. More generally, for every density $\theta$ on $S$,
+
+$$
+D(\theta\Vert\sigma)-\operatorname{Tr}\theta\log M
+=-\log Z+D(\theta\Vert\omega).
+$$
+
+Thus $-\log Z$ is the exact minimum of the compressed variational functional, attained at $\omega$. Its value at the actual source is $\Delta-J$, and its excess above the minimum is $D(\tau\Vert\omega)$.
+
+For the Gibbs estimate, the prior two-eigenvalue trace comparison takes Hermitian $H$ and an orthogonal projection $\Pi$, sets $T=H+j\Pi$ for $j>0$, and gives $\operatorname{Tr}e^{(1-s)T}e^{sH}e^{sj\Pi}\ge\operatorname{Tr}e^T$ for $0\le s\le1$. Here is the comparison. In eigenbases of $T,H$ put $u_{ik}=t_i-h_k$ for eigenvalues $t_i,h_k$ and $w_{ik}=|\langle h_k|t_i\rangle|^2$ for the corresponding eigenvectors. The eigenvalue equations give $u_{ik}\langle h_k|t_i\rangle=j\langle h_k|\Pi|t_i\rangle$. Taking first and second moments and using $\Pi^2=\Pi$ shows that $w_{ik}u_{ik}(j-u_{ik})$ sums to zero at fixed $i$ and at fixed $k$. The trace difference is the sum of $e^{t_i}w_{ik}u_{ik}(j-u_{ik})g(e^{-u_{ik}})$, where the second divided difference of the exponential gives
+
+$$
+g(x)=s^2\int_{\substack{v,w\ge0\\v+w\le1}}e^{svj}x^{s(1-w)}\,dv\,dw.
+$$
+
+Indeed $e^{-su}(1+u(e^{sj}-1)/j)-1=u(j-u)g(e^{-u})$ by affine interpolation at $0,j$ with its integral remainder. The function $g$ is concave, so subtracting its secant on $[e^{-j},1]$ leaves a difference with the sign of $u(j-u)$ at $x=e^{-u}$. The constant term of the secant cancels in the sum at fixed $i$. Its linear term cancels at fixed $k$ since $e^{t_i}e^{-u_{ik}}=e^{h_k}$. Every remaining summand is nonnegative.
+
+If $B=b_0 I+j\Pi$, take $H=A+b_0 I$ and $s=1/2$. Then $\operatorname{Tr}\sqrt G\,e^{A/2}e^{B/2}\ge Z$. The trace norm of the product is $F(G,R)$ since $e^{A/2}e^{B/2}$ times its adjoint is $R$. When $A$ has two eigenvalues, exchange $A,B$ in the trace comparison and take the complex conjugate, using cyclicity to recover the original order. A scalar summand gives equality. Hence $F(\omega,R)\ge\sqrt Z$ and $0<Z\le1$. With $a=D(\tau\Vert\omega)$ and $b=-\log Z$, Pinsker and Fuchs–van de Graaf give
+
+$$
+\|\tau-\omega\|_1\le\sqrt{2a},\qquad
+\|\omega-R\|_1\le 2\sqrt{1-Z}\le2\sqrt b,\qquad
+(\sqrt{2a}+2\sqrt b)^2\le6(a+b).
+$$
+
+If $P$ is singular, mix $\tau$ with $\sigma$ at weight $\epsilon>0$. Then $P_\epsilon=(1-\epsilon)P+\epsilon Q$ commutes with $Q$ and is faithful on the fixed support of $Q$. Also $M_\epsilon=(1-\epsilon)M+\epsilon I$, so the two-eigenvalue conditions persist. The two entropies are continuous on the fixed reference supports and the Petz return is affine in $\tau$. Apply the faithful bound with $J_\epsilon\ge0$ and let $\epsilon\downarrow0$.
+
+**Proposition 42.2 (Resolvent equality criterion and the sharp zero-defect boundary).** Under the support and commutation hypotheses of Theorem 42.1 with faithful $P$ on $\operatorname{supp}Q$, let $W$ be a Stinespring isometry for $\Psi$, let $L=K\otimes I$ on its dilation space, and write $C=(I-WW^\dagger)LW$. Then $J=0$ exactly when $W\mathcal H$ is invariant under $L$, where $\mathcal H$ is the span of the ranges of $M^k\sqrt\tau$ for $0\le k<\dim S$.
+
+If $\dim S\le2$ and $K$ is nonscalar, $J=0$ holds exactly when $\operatorname{ran}W$ is invariant under $L$. In that case $K$ has two likelihood values and grouping the output by them induces a rank-one binary projective measurement on $S$, preserving the physical entropy loss and ordinary Petz state. On the faithful-output class with $\dim S\le2$ and $J=0$, the optimal coefficient in $\|\tau-R\|_1^2\le L_{\star}\Delta$ is the binary projective coefficient
+
+$$
+L_{\star}=4\max_{1/2\le p\le1}\left(p+\frac{1}{c(p)}\right),\qquad
+c(p)=\frac{\log(p/(1-p))}{2p-1}.
+$$
+
+Use $c(1/2)=2$ and $1/c(1)=0$. The value is approximately $5.0576914762$.
+
+Proof. Identify $\operatorname{ran}W$ with $S$ and denote the complementary diagonal block of $L$ by $D_0$. For $t\ge0$, the Schur complement is $H_t=D_0+tI-C(M+tI)^{-1}C^\dagger$. The positive resolvent difference is
+
+$$
+W^\dagger(L+tI)^{-1}W-(M+tI)^{-1}
+=(M+tI)^{-1}C^\dagger H_t^{-1}C(M+tI)^{-1}.
+$$
+
+For $m=\min\operatorname{spec}K$ and $h=\max\operatorname{spec}K$, $H_t\le(h+t)I$ and $H_t^{-1}$ is the complementary compression of $(L+tI)^{-1}$, so $(h+t)^{-1}I\le H_t^{-1}\le(m+t)^{-1}I$. Integrating the log resolvent formula and taking the expectation in $\tau$ yields, with $\|\cdot\|_{\mathrm{HS}}$ the Hilbert–Schmidt norm,
+
+$$
+\int_0^\infty\frac{\|C(M+tI)^{-1}\sqrt\tau\|_{\mathrm{HS}}^2}{h+t}\,dt
+\le J\le
+\int_0^\infty\frac{\|C(M+tI)^{-1}\sqrt\tau\|_{\mathrm{HS}}^2}{m+t}\,dt .
+$$
+
+For an empty complement the difference and both integrals are zero. By continuity $J=0$ is equivalent to the resolvent numerator vanishing for every $t>0$. Expansion at infinity and Cayley–Hamilton give the equivalent conditions $CM^k\sqrt\tau=0$ for $0\le k<\dim S$. These mean $C\mathcal H=0$, and $\mathcal H$ is $M$-invariant, proving the criterion.
+
+For each spectral projection $E_\lambda$ of $K$, the mass $\operatorname{Tr}\tau\Psi(E_\lambda)=\operatorname{Tr}P E_\lambda$ is positive by faithfulness. At $J=0$, $W\mathcal H$ reduces $L$ and contains the support of $W\tau W^\dagger$. It must meet each likelihood eigenspace of $L$, so $\dim\mathcal H$ is at least the number of distinct likelihoods. Nonscalar $K$ in dimension at most two forces $\mathcal H=S$ and exactly two such values. Compression then sends the two spectral projections to orthogonal rank-one projections. Grouping preserves the entropy since each group has a constant likelihood ratio, and preserves $M$ since $M=\sum_\lambda\lambda\Psi(E_\lambda)$. The prior sharp binary projective theorem therefore supplies $L_{\star}$. Its faithful attaining sequence consists of binary projective channels with $J=0$, proving sharpness on the stated class. A scalar $K$ is $I$ by normalization. Then $P=Q$, $R=\sigma$, $J=0$, and Pinsker gives coefficient two.
+
+A qubit trine realizes strictly positive defect with faithful inputs and outputs. With Pauli vector $\boldsymbol{\sigma}_{\rm P}$, take the POVM $E_j=(I+\mathbf n_j\cdot\boldsymbol{\sigma}_{\rm P})/3$, where $\mathbf n_j=(\cos(2\pi j/3),\sin(2\pi j/3),0)$ for $j=0,1,2$. The channel outputs diagonal probabilities $\operatorname{Tr}X E_j$. The reference Bloch vector $(0,0,1/3)$ gives $Q_j=1/3$, and the source vector $(1/2,1/4,0)$ gives the three likelihoods $3/2,\,3/4+\sqrt3/8,\,3/4-\sqrt3/8$. All are positive and distinct, forcing $J>0$. Stinespring dilation realizes the very same channel as a partial trace on isometric images of the physical states.
+
+## 43. Finite-copy testing of the source and its ordinary return
+
+**Corollary 43.1 (Collective Helstrom advantage).** In the faithful-output setting of Theorem 42.1 with its two-eigenvalue hypothesis, let $a=D(\tau\Vert\omega)$, $b=-\log Z$ and $u=\Delta-J=a+b$. For equal-prior discrimination of $\tau^{\otimes N}$ from $R^{\otimes N}$, the optimal success probability exceeds $1/2$ by at most
+
+$$
+\begin{gathered}
+\frac12\sqrt{1-f^{2N}},\\
+f=\max\!\left(0,e^{-(a+b)/2}-\sqrt{(1-e^{-a})(1-e^{-b})}\right)
+\ \ge\ \max(0,2e^{-u/2}-1).
+\end{gathered}
+$$
+
+For singular $P$ the bound with $f=\max(0,2e^{-\Delta/2}-1)$ holds by continuity. For a sequence of faithful-output experiments with $u_N\to0$ and $Nu_N\to\lambda<\infty$, the limsup of the advantage is at most $\sqrt{1-e^{-2\lambda}}/2$.
+
+Proof. The entropy bound $F(\tau,\omega)\ge e^{-a/2}$ follows by Jensen in the two eigenbases. The weights $r_i|\langle r_i,s_j\rangle|^2$ for positive source eigenvalues $r_i$ have mean log ratio $\sum_{i,j}r_i|\langle r_i,s_j\rangle|^2\log(r_i/s_j)=a$, where $s_j$ are the eigenvalues of $\omega$. Thus $\operatorname{Tr}\sqrt\tau\sqrt\omega\ge e^{-a/2}$. Together with $F(\omega,R)\ge e^{-b/2}$, the triangle inequality for the Bures angle gives $F(\tau,R)\ge f$. The angle inequality follows by choosing purifications of the endpoints that maximize their overlaps with a fixed purification of $\omega$, then using the spherical angle triangle inequality. AM–GM on $e^{-a},e^{-b}$ gives the simpler lower bound for $f$. Product root fidelity multiplies, and the Holevo–Helstrom formula gives the advantage exactly as $\|\tau^{\otimes N}-R^{\otimes N}\|_1/4$. Fuchs–van de Graaf now gives the claimed bound on that norm. For fixed $N$, the singular case follows from the same affine mixture and continuity as in Theorem 42.1. At small $u$, $\log(2e^{-u/2}-1)=-u+O(u^2)$, which gives the limsup. The optimal profile for the full class remains open.
+
+The terminal trine replay evaluates the actual collective advantage for $N=1,2,3$ at approximately $0.11136$, $0.13524$, $0.16335$, respectively. The corresponding bounds from the two Gibbs terms $a,b$ are $0.17494$, $0.23972$, $0.28467$.
+
+## 44. Tridiagonal logarithmic recovery matrices
+
+**Theorem 44.1 (Exterior-power Gibbs bound for a partial trace).** Let $\sigma$ be a faithful density on a finite retained–environment system and $\tau$ any density there. Assume $P=\operatorname{Tr}_E\tau$ is faithful and commutes with $Q=\operatorname{Tr}_E\sigma$. Put $L=(PQ^{-1})\otimes I_E$. Suppose there is an orthogonal common reducing decomposition for $A=\log\sigma$ and $B=\log L$ with an ordered eigenbasis of $A$ in each block in which $B$ is Hermitian tridiagonal. For the actual ordinary Petz state $R=e^{A/2}e^B e^{A/2}$ and $G=e^{A+B}$ one has $F(G,R)\ge\operatorname{Tr}G$ and
+
+$$
+\|\tau-R\|_1^2\le 6\,[D(\tau\Vert\sigma)-D(P\Vert Q)] .
+$$
+
+The source can have coherence between blocks. For singular $P$ with the same faithful $\sigma$ and commutation, the trace estimate extends along any sequence $\epsilon\downarrow0$ for which $\log[(1-\epsilon)L+\epsilon I]$ satisfies the same tridiagonal hypothesis. Each positive $\epsilon$ may have its own qualifying decomposition and ordered eigenbasis.
+
+Proof. On a block, a diagonal unitary makes the nearest-neighbor entries of $B$ real and nonnegative by successive phase choices along each connected interval. It leaves $A$ diagonal. Write $X^{[k]}$ for the additive exterior action of $X$ on the $k$-th wedge. In the increasing wedge basis, $A^{[k]}$ is diagonal. Each off-diagonal entry of $B^{[k]}$ replaces a selected index by an adjacent unoccupied index, keeping its slot and giving a positive wedge sign. Thus $B^{[k]}$ and $(A+B)^{[k]}$ have nonnegative off-diagonal entries. Their exponentials are entrywise nonnegative, by shifting the generator by a scalar to make its entries nonnegative and using the power series.
+
+Put $G_k=e^{A^{[k]}+B^{[k]}}$ and $R_k(t)=e^{(1+it)A^{[k]}/2}e^{B^{[k]}}e^{(1-it)A^{[k]}/2}$. In $\operatorname{Tr}G_k R_k(t)$, conjugate terms combine into cosines with nonnegative coefficients, so the trace is bounded above by its value at $t=0$. The three-matrix Golden–Thompson inequality, Eq. (39) of Sutter–Berta–Tomamichel, applied in the order $(A^{[k]}+B^{[k]}, A^{[k]},B^{[k]})$ bounds $\operatorname{Tr}G_k^2$ by the probability average of these rotated traces. Hence $\operatorname{Tr}G_k^2\le\operatorname{Tr}G_k R_k(0)$.
+
+Exterior powers preserve products and $\bigwedge^k e^X=e^{X^{[k]}}$, by differentiating the exponential group. The trace comparison therefore orders the $k$-th elementary symmetric coefficients of $G^2$ and $G^{1/2}RG^{1/2}$, using similarity of $GR$ to the latter. Including the constant coefficient gives
+
+$$
+\det(I+tG^{1/2}RG^{1/2})\ge\det(I+tG^2)\qquad(t\ge0).
+$$
+
+Take logarithms and integrate against $t^{-3/2}dt/(2\pi)$. The scalar integral of $\log(1+tx)$ is $\sqrt x$ with this weight, by integration by parts followed by the substitution $v=\sqrt{tx}$. This proves $F(G,R)\ge\operatorname{Tr}G$ on the block and then on the direct sum by additivity.
+
+The retained marginal gives $\operatorname{Tr}R=\operatorname{Tr}Q(PQ^{-1})=1$ and $\operatorname{Tr}\tau\log L=D(P\Vert Q)$. Thus for $\omega=G/Z$ and $Z=\operatorname{Tr}G$ we have $F(\omega,R)\ge\sqrt Z$ and exactly $\Delta=D(\tau\Vert\omega)-\log Z$. This is the zero-defect Gibbs budget of Theorem 42.1 because the partial-trace adjoint $X\mapsto X\otimes I_E$ preserves the logarithm. Its Pinsker and fidelity estimates give coefficient six and its finite-copy argument applies with $u=\Delta$. In the singular limit mix $\tau$ with $\sigma$ along the stated sequence. With both reference matrices fixed and faithful, the entropies are continuous, and the ordinary return converges by affinity. The limiting argument requires the tridiagonal condition on the regularized logarithms.
+
+A physical three-dimensional block example uses the path matrix $C_0$ on three vertices with zero diagonal and edge entries $\log(2)/\sqrt2$. Write $C_0=U^\dagger\operatorname{diag}(\log2,0,-\log2)U$ with $U$ real orthogonal. Put the block $\sigma_b/3$, with $\sigma_b=U\operatorname{diag}(1/2,1/3,1/6)U^\dagger$, on each of the three coordinate sets $\{(i,i+j\bmod3):0\le i<3\}$, in retained order. Block off-diagonals vanish in both partial traces, giving $Q=\operatorname{diag}(\sigma_b)$ and environment marginal $I_E/3$. Choose $P$ proportional to $(2Q_0,Q_1,Q_2/2)$ and $\tau=P\otimes I_E/3$. In each reference eigenbasis the logarithmic multiplier is $C_0$ plus a scalar. A longer jump that crosses one occupied index introduces a negative wedge sign. On a positive triangle, the second exterior action has a negative cycle sign product, invariant under diagonal phase changes. This is the restriction on extending the phase argument beyond paths.
+
+## Sources and scope for §§42–44
+
+Sections 42–43 follow *petz-rank-two-reference-jensen-gibbs-proof.txt* (SHA-256 `48b631d39fba1ff73c1e11e3492769bb8bcd4b5957fd0aaa18932e4c2be810d2`), approved by the independent sshx review `petz-rank-two-reference-jensen-01a1da1d-20261130`, attempt 1, which also replayed the trine and its Helstrom norms. The Gibbs step uses the earlier *petz-two-coordinate-reference-gibbs-bound-proof.txt* and the two-eigenvalue comparison in *commuting-multiplier-gt-fidelity.proof.txt*, §1, SHA-256 `ade187c3938c5590f3095e9c7e169a53631fec12b086dc29d5500435fc1a2d15`. The binary coefficient and its faithful attaining sequence come from *petz-binary-projective-exact-constant.txt*, §§1–3, SHA-256 `03641f7f21a1e7f8f0cfcefb355e4ecbf7ddaa291d0aef55a9f4a7dbc8b30911`, including the independent radial bridge in the sshx review `petz-binary-radial-review-01a1da1d-20261122`, attempt 1. The binary proof uses the integrated recovery inequality of Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, arXiv:1509.07127v3, Theorem 2.1. [Integrated recovery inequality](https://arxiv.org/pdf/1509.07127v3)
+
+The related prior research *petz-qubit-commuting-retained-pairs.txt* establishes the sharp binary coefficient for the overlap with qubit inputs and output reference rank at most two. *petz-commuting-output-finite-gap/proof.txt* gives a stronger profile for two output likelihood values at arbitrary input rank. *petz-approximate-compression-bures/proof.txt* uses the fidelity angle for a different entropy budget.
+
+Section 44 follows *petz-jacobi-exterior-gibbs-bound-proof.txt*, independently approved in sshx review `6b0d5eeee1bb6de60f556043`, attempt 1 (reviewed SHA-256 `b2484703c64292f3525db0b1b16ad93cc2fc51c5792a1cefbed69816cf41e57f`). It incorporates the review's clarification on the singular limit and the precise three-matrix trace citation. The compound-matrix sign rule is the one in Binyamin Schwarz, *Totally positive differential systems*, Pacific J. Math. 32 (1970), 203–229, Theorem 1, Eq. (2.1), and Theorem 2. The rotated trace comparison is David Sutter, Mario Berta and Marco Tomamichel, *Multivariate trace inequalities*, arXiv:1604.03023v3, Eq. (39) after Corollary 3.3. The normalization and tensor steps use Fuchs and van de Graaf, *Cryptographic distinguishability measures for quantum-mechanical states*, arXiv:quant-ph/9712042v2, Theorem 1, Eq. (46), and Watrous, *The Theory of Quantum Information*, Theorems 3.4 and 5.38 for testing and Pinsker, with the latter converted to natural logarithms. [Schwarz](https://msp.org/pjm/1970/32-1/pjm-v32-n1-p20-s.pdf) · [Sutter–Berta–Tomamichel](https://arxiv.org/html/1604.03023v3#S3.E39) · [Fuchs–van de Graaf](https://arxiv.org/pdf/quant-ph/9712042v2) · [Watrous](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf)
+
+## 追加锚（本行以下为增补区）
