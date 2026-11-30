@@ -1297,3 +1297,83 @@ The fixed-time null-vector construction and the deterministic adaptive exact-ans
 This append batch was composed by Codex from the ordinary proofs and independent mathematical reviews of the exact-query heat lower bound and its same-port resolvent extension. The research records are `heat-noiseless-quantitative-lower/proof.txt` (SHA-256 `b93fdf551ac1482e5532f6dce38951d8ffc15b30faef432264e570691f237c7e`) and `heat-noiseless-quantitative-lower/shared-resolvent-lower.proof.txt` (SHA-256 `3bac92483cfa70aec576f4c3751c345da866e1c969e0d360f3c0391b0def2c66`), approved in independent reviews `6b0695f893fb33df318e75a7` and `6b069720f667077bca69b7a3`, respectively. The upper comparison uses `heat-analytic-sampling/proof.txt` (SHA-256 `0b8bf2a9f91ffb838439d128991aa3efe1dd12f34caa2fbd56d22a98826791d9`). Research priority remains unverified. The Fourier separation, sign-regular minor estimates, adaptive coarea and physical continuation, sharp query exponent and joint resolvent bound have ordinary mathematical proof status. Formal kernel verification and coverage of these new conclusions remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Coalescing heat aliases at arbitrary pole spacings
+
+**Theorem 19.1 (Exact heat matches and resolvent order).** Fix $p\ge1$ labelled ports, $q\ge1$ hidden vertices, and an arbitrary positive mass at each of the $p+q$ labelled vertices. Let $d=2q-1$, fix ages $0=t_0<t_1<\cdots<t_{d-1}$, and fix a center $a>0$ and offsets $0\le u_0<\cdots<u_d$. For every sufficiently small $\varepsilon>0$ there are two complete networks on these vertices with those masses and strictly positive conductances. Their full port heat matrices agree at every $t_i$. The varying rates are $a+\varepsilon u_j$ with $j$ odd in the plus network and $j$ even in the minus network. The other positive rates can be held fixed and common, and all positive rates are above $a/2$.
+
+Write $M=\operatorname{diag}(m_i)$, $L_\pm=M^{-1/2}K_\pm M^{-1/2}$ for the mass-normalized stiffnesses, and $B=M^{-1/2}J$ for the physical port insertion, where $J$ inserts coordinates at the labelled ports. With $e_0=M^{1/2}\mathbf 1/\sqrt{\sum_i m_i}$ and $P_0=I-e_0e_0^\top$, the centered resolvent is $R_{c,\pm}(z)=B^\top P_0(L_\pm|_{e_0^\perp}+zI)^{-1}P_0B$ for $z\ge0$. Its difference has the form $R_{c,+}(z)-R_{c,-}(z)=\mathcal V D_\varepsilon(a+z)$ for a fixed nonzero positive semidefinite rank-one matrix $\mathcal V$. For $p\ge2$ the direction can be chosen so that a prescribed nonzero zero-sum port current $f$ has $f^\top\mathcal V f>0$.
+
+There are signed weights $w_j(\varepsilon)$, positive at odd $j$ and negative at even $j$, whose positive and negative parts each have total mass one, with
+$$
+D_\varepsilon(b)=\sum_{j=0}^{d}\frac{w_j(\varepsilon)}{b+\varepsilon u_j}.
+$$
+
+Define
+$$
+\begin{aligned}
+P(t)&=\prod_{i=0}^{d-1}(t-t_i), & I(b)&=\int_0^\infty e^{-bt}P(t)\,dt\quad(\Re b>0),\\
+S&=\sum_{j\ {\rm odd}}\frac{1}{\prod_{i\ne j}(u_j-u_i)}, & C&=\frac{(-1)^d}{d!\,S}.
+\end{aligned}
+$$
+
+Let $W$ be uniform on the $d$-dimensional simplex $\{w_j\ge0,\ \sum_{j=0}^d w_j=1\}$ and $Z=\sum_j W_j u_j$. For any $b_0>0$ let $k$ be the vanishing order of $I$ at $b_0$, with $k=0$ if $I(b_0)\ne0$. Then
+$$
+\lim_{\varepsilon\downarrow0}\frac{D_\varepsilon(b_0+\varepsilon\xi)}{\varepsilon^{d+k}}
+=\frac{C I^{(k)}(b_0)}{k!}\,\mathbb E[(\xi+Z)^k]
+$$
+uniformly on compact complex $\xi$ sets. At $b=b_0$ the order is exactly $d+k$. The largest possible order is $2d-1=4q-3$ for every allowed offset layout. For any $b_0\ge a$ it is attained by taking the positive ages to be the zeros in $t$ of $L_{d-1}^{(1)}(b_0t)$. At $b_0=a$ this is an assertion about the centered zero-frequency response $B^\top L_\pm^\dagger B$.
+
+**Proof.** Form the $d$ by $d+1$ matrix $A_{ij}=e^{-\varepsilon t_i u_j}$. Each maximal minor in increasing column order is nonzero. Otherwise a nonzero combination of $d$ exponential functions with distinct real exponents would vanish at the $d$ distinct ages. Dividing by the first exponential, differentiating and applying Rolle induction gives at most $d-1$ real zeros, including multiplicities. The leading term of a maximal minor as $\varepsilon\to0$ has sign $\sigma=(-1)^{d(d-1)/2}$, as computed below. Thus this is the common sign for $\varepsilon>0$. For $A_{\widehat j}$ with column $j$ omitted, set
+$$
+w_j(\varepsilon)=\frac{\sigma(-1)^{d+j}\det A_{\widehat j}}{\mathcal N(\varepsilon)},
+\qquad
+\mathcal N(\varepsilon)=\sum_{j\ {\rm odd}}\sigma\det A_{\widehat j}.
+$$
+The cofactor vector is in the nullspace of $A$. Since $d$ is odd, odd weights are positive. The $t_0=0$ row implies $\sum_j w_j=0$, so each sign gives a probability law on $q$ rates. The other rows give exact heat matches after multiplication by $e^{-at_i}$.
+
+Use the archived fixed-mass physical realization from §§3–4 of the source named in §19.3. In its construction $G=J^\top P_0J\succ0$ because there is positive hidden mass, and $V=P_0JG^{-1/2}$ is an isometry. Choose a unit eigenvector $h$ of $G$ with eigenvalue $g>0$. For a prescribed zero-sum $f$, take $h=M_B^{-1/2}f/\|M_B^{-1/2}f\|$, where $M_B$ is the diagonal port mass matrix. The zero-sum equation gives $Gh=h$. Set $e=Vh$ and $Y=e_0^\perp\cap(\operatorname{ran}V)^\perp$, of dimension $q-1$. On the block $\operatorname{span}\{e\}\oplus Y$ choose, for each law, an orthonormal basis whose coordinates along $e$ are the square roots of that law's weights. Such a basis exists since this vector of square roots has unit norm. Assign the corresponding rates to its eigenvectors. On the remaining $p-1$ directions in $\operatorname{ran}V$ orthogonal to $e$, use a common orthonormal basis and fixed distinct spectator rates sufficiently close to and strictly above $a$. These are disjoint from the varying rates for sufficiently small $\varepsilon$. Give $e_0$ eigenvalue zero.
+
+The norm of $L_\pm-aP_0$ is the largest positive-rate deviation from $a$. Choose the deviations smaller than both $a/2$ and $a\min_{i<j}(e_0)_i(e_0)_j$. The off-diagonal entries of $aP_0$ are $-a(e_0)_i(e_0)_j$, so all off-diagonal entries of $L_\pm$ are strictly negative. The matrices $K_\pm=M^{1/2}L_\pm M^{1/2}$ have zero row sums and therefore are stiffnesses with strictly positive conductances. Since $J^\top Y=0$ and $J^\top e=\sqrt g\,h$, compression with $B$ turns the varying scalar response into the corresponding matrix response with $\mathcal V=g(M_B^{-1/2}h)(M_B^{-1/2}h)^\top$. This also gives $f^\top\mathcal V f=g\|M_B^{-1/2}f\|^2$ for the dipole choice. The common spectator terms and the common stationary term cancel. At $z>0$ the stationary term of the uncentered resolvent is $\mathbf 1_B\mathbf 1_B^\top/(z\sum_i m_i)$.
+
+Append a last row at age $t$ to $A$ and call the square determinant $H_\varepsilon(t)$. Then $F_\varepsilon(t)=\sum_j w_j(\varepsilon)e^{-\varepsilon t u_j}=\sigma H_\varepsilon(t)/\mathcal N(\varepsilon)$. In the Cauchy–Binet expansion the term indexed by $0\le m_0<\cdots<m_d$ is
+$$
+\frac{(-\varepsilon)^{\sum_j m_j}}{\prod_j m_j!}
+\det[x_i^{m_j}]_{i,j=0}^{d}\det[u_i^{m_j}]_{i,j=0}^{d},
+\qquad (x_0,\ldots,x_d)=(t_0,\ldots,t_{d-1},t).
+$$
+For a fixed Taylor coefficient this is ordinary Cauchy–Binet on truncated exponential series. The same calculation for a maximal minor uses $d$ indices, with leading list $0,\ldots,d-1$. Write $\Delta$ for the increasing-order Vandermonde product. The smallest exponent in $H_\varepsilon$ is $d(d+1)/2$, with coefficient
+$(-1)^{d(d+1)/2}\Delta(t_0,\ldots,t_{d-1})P(t)\Delta(u_0,\ldots,u_d)/\prod_{j=0}^{d}j!$.
+For $\mathcal N$ the smallest exponent is $d(d-1)/2$ with coefficient $\Delta(t_0,\ldots,t_{d-1})\sum_{j\ {\rm odd}}\Delta(u_{\widehat j})/\prod_{j=0}^{d-1}j!$. For odd $j$ the omitted-node ratio is $\Delta(u_{\widehat j})/\Delta(u)=1/\prod_{i\ne j}(u_j-u_i)>0$. Thus $S>0$, and the leading term of $F_\varepsilon$ is $C\varepsilon^d P(t)$.
+
+At order $d(d+1)/2+\ell$ the time determinant is divisible by $P(t)$ and has degree at most $d+\ell$ in $t$ because $m_d\le d+\ell$. After division by the scalar normalizer, the coefficient of order $\varepsilon^\ell$ in $F_\varepsilon/(C\varepsilon^d)$ is $P(t)$ times a polynomial of degree at most $\ell$. The coefficient of $t^\ell$ in that polynomial comes only from $(0,\ldots,d-1,d+\ell)$. Expansion in the last column gives the node determinant divided by $\Delta(u)$ as $\sum_j u_j^{d+\ell}/\prod_{i\ne j}(u_j-u_i)=h_\ell(u)$, the complete homogeneous polynomial. Indeed the generating function is $\prod_j(1-u_j y)^{-1}$ by partial fractions, with zero offsets allowed by continuity. The factorial and sign ratio is $(-1)^\ell d!/(d+\ell)!$. The simplex beta integral gives $\mathbb E\prod_j W_j^{\alpha_j}=d!\prod_j\alpha_j!/(d+\ell)!$ for $\sum_j\alpha_j=\ell$. Multinomial expansion now gives the coefficient of $t^\ell$ as $(-1)^\ell\mathbb E Z^\ell/\ell!$.
+
+Integrate $F_\varepsilon(t)$ against $e^{-(b_0+\varepsilon\xi)t}$. For fixed compact complex $\xi$ sets and $\varepsilon$ in a sufficiently small disk, the exponential stays integrable, even after taking any fixed finite number of derivatives in $\varepsilon$. In detail, the finite sums defining $H_\varepsilon$ and its derivatives grow at most as a polynomial times $e^{c|\varepsilon|t}$ for fixed $c$, since all ages except the last are fixed. Taylor's integral remainder after removing its vanishing power of $\varepsilon$ keeps that bound, and the analytic normalizer with its vanishing power removed is nonzero near zero. This justifies expansion under the integral, uniformly on those compact sets. Multiplication by $e^{-\varepsilon\xi t}$ changes the highest coefficient in order $\ell$ to $(-1)^\ell\mathbb E[(\xi+Z)^\ell]/\ell!$. Integration of $t^jP(t)$ gives $(-1)^j I^{(j)}(b_0)$. All orders below $k$ vanish, and in order $k$ only degree $k$ survives. In particular the scaled difference extends analytically to $\varepsilon=0$ locally in $(\varepsilon,\xi)$. At $\xi=0$ the limit is nonzero because $Z>0$ almost surely and $I^{(k)}(b_0)\ne0$.
+
+Writing $P(t)=\sum_{m=1}^d p_m t^m$ shows $b^{d+1}I(b)=\sum_{m=1}^d m!p_m b^{d-m}$, which has degree $d-1$ and constant $d!$. Thus $k\le d-1$. For the Laguerre schedule, $P(t)$ is proportional to $t L_{d-1}^{(1)}(b_0t)$, whose positive ages are distinct. Orthogonality of the Laguerre polynomial against degrees less than $d-1$ under $te^{-b_0t}\,dt$ gives $I^{(j)}(b_0)=0$ for $j<d-1$. The test $t^{d-1}$ has a nonzero leading component along $L_{d-1}^{(1)}(b_0t)$, so its integral against that polynomial and the weight is nonzero. This includes $d=1$ with the empty positive-age schedule. [DLMF §18.3, Laguerre weights and orthogonality](https://dlmf.nist.gov/18.3) · [DLMF §18.2(vi), simple interior zeros](https://dlmf.nist.gov/18.2#vi)
+
+**Theorem 19.2 (Complex root splitting and the physical crossing count).** For each positive root $b_0$ of $I$ of multiplicity $k$, exactly $k$ zeros of $D_\varepsilon$ counted with multiplicity converge to $b_0$. After rescaling by $\xi=(b-b_0)/\varepsilon$, they converge as a multiset to the zeros of $\mathbb E[(\xi+Z)^k]$. For all sufficiently small $\varepsilon>0$ there are exactly as many real crossings at physical shifts $z\ge0$ as there are distinct roots $b_0>a$ of odd multiplicity. Each is simple and lies at
+$$
+z=b_0-a+\varepsilon\xi_*+O(\varepsilon^2),
+$$
+where $\xi_*<0$ is the unique real root of the corresponding moment polynomial. An even-multiplicity root contributes no real zero nearby. When $b_0=a$ and the multiplicity is odd, the crossing moves to $z<0$. The case $d=1$ has zero crossings.
+
+**Proof.** Clear the denominators at the distinct poles $b=-\varepsilon u_j$ to get $Q_\varepsilon(b)=D_\varepsilon(b)\prod_j(b+\varepsilon u_j)$. The coefficient of $b^d$ vanishes because $\sum_jw_j=0$, so $\deg Q_\varepsilon\le d-1$. Evaluating at $d$ fixed distinct positive points and inverting the fixed Vandermonde matrix shows coefficient convergence of $\varepsilon^{-d}Q_\varepsilon$ to $Cb^{d+1}I(b)$. This polynomial has exact degree $d-1$ with nonzero constant, as proved above. For $d=1$, $Q_\varepsilon$ is a nonzero constant for small $\varepsilon$. Otherwise, Rouché's theorem on disjoint circles around the limiting roots accounts for all $d-1$ zeros of $Q_\varepsilon$, including multiplicity. Every real zero at $b\ge a$ must then belong to a cluster at a real limiting root $b_0\ge a$.
+
+At any positive $b_0$ of multiplicity $k$, apply Rouché to the scaled limit in Theorem 19.1 on a fixed large $\xi$ circle containing all zeros of the degree-$k$ moment polynomial and on small disjoint circles about those zeros. There are no poles in the corresponding $b$ disks for sufficiently small $\varepsilon$. The large circle captures the entire cluster, and the small circles prove the multiset limit. This argument allows repeated limiting complex roots.
+
+The affine simplex variable $Z$ is nonconstant. For positive even $k$, $\mathbb E[(\xi+Z)^k]>0$ on the real axis. For odd $k$ the derivative $k\mathbb E[(\xi+Z)^{k-1}]$ is strictly positive for every real $\xi$, and the odd-degree monic polynomial has opposite limiting signs at the two infinities. Its sole real zero $\xi_*$ is simple and is strictly negative since the polynomial is positive at zero. The analytic implicit function theorem gives the real branch $\xi=\xi_*+O(\varepsilon)$. The scaled root count excludes any other real branches. A branch at an interior $b_0>a$ stays physical, and at $b_0=a$ the negative displacement excludes it. The rank-one matrix difference has exactly the same zeros as its scalar factor. [DLMF §1.10, Rouché's theorem](https://dlmf.nist.gov/1.10)
+
+### 19.3 Provenance and scope
+
+This section develops the ordinary proof `port-arbitrary-spacing-resolvent-crossings-proof.txt` (SHA-256 `2e422922e6a946c209d496fba3ce5b6660bb248ee7227578390e30dde001c0bc`). The fixed-mass rank-one realization and the centered boundary convention are from `port-coalescent-heat-resolvent-separation/proof.txt`, §§3–4 (SHA-256 `8cecd5416e42b8af1159fff800b2400cadea6b25b037f291e634d164d0548893`). The exact exceptional order, Laguerre schedule and local transition for arithmetic offsets are from `port-exceptional-center-resolvent-order.txt` (SHA-256 `bb3f1e1bc17e122e2588c75491813491a7b0a9cc3c815696e9e5c5795a6d9090`). For $u_j=j$ the normalizer gives $S=2^{d-1}/d!$. One can identify $W$ with the spacings of $d$ independent uniform points on $[0,1]$. Summing $jW_j$ then gives $d$ minus the sum of the ordered points, which has the law of a sum of $d$ independent uniforms. This recovers the archived coefficient and the odd real root $-d/2$.
+
+The divided-difference calculation uses classical polynomial identities, and the simplex moments follow from the multidimensional beta integral. The arbitrary fixed offsets, scaled complex zeros and exhaustive physical count are derived here. Literature priority remains unverified. The external references support the ingredients cited. [Carl de Boor, *Divided Differences*](https://arxiv.org/abs/math/0502036) · [DLMF §5.14, multidimensional beta integrals](https://dlmf.nist.gov/5.14)
+
+The independent mathematical and computational reviews approved the source under flights `port-arbitrary-spacing-crossings-math-01a1da1d` and `port-arbitrary-spacing-crossings-tests-01a1da1d`. The Pro review, broker task `695e6647-8b47-484f-9065-bc81e967279e`, independently checked the coefficient, root localization and boundary displacement.
+
+Adding a common $c$ to the offsets multiplies each row of $A$ by the same factor across its columns, so the normalized weights are unchanged and $D_{\varepsilon,u+c}(b)=D_{\varepsilon,u}(b+\varepsilon c)$. To describe the same rates using offsets $u_j+c$, replace $a$ by $a-\varepsilon c$. If $a$ is held fixed, the physical rates change and the displacement in the original scaled comparison coordinate becomes $\xi_*-c$. The boundary and exact fixed-center statements above concern nonnegative offsets at a fixed $a$.
+
+The order and crossing count concern one scalar factor within an explicitly realized rank-one family. General matrix heat-sample fibers can have several independent residue directions, and their resolvent zeros and orders remain outside the scope of these theorems. The $z=0$ observable is the centered finite part, with dipole quadratic measurements available when $p\ge2$. For a single port the static temperature-to-current map at $z=0$ is zero. Formal verification of the results in this section remains open.
+
+## 追加锚（本行以下为增补区）
