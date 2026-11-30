@@ -1,0 +1,7 @@
+**Theorem 64.1 (Source centralizer and exact physical readout).** Use the actual normal experiment of §§61–62. On the full retained reference corner $eNe$, let $K$ be a positive likelihood affiliated with the $Q$-centralizer, with $Q(K)=1$, $P$ the normal tilt of $Q$, and $m=P(K)=Q(K^2)<\infty$. The likelihood may be unbounded and $P$ may be singular. Write $L=W^*(K)$ in $eNe$, $s=\operatorname{supp}\tau$, and $\Psi_s(X)=s\Psi(X)s$ for the original normal UCP channel $\Psi:N\to M$. Keep $a=K/m$, $p(B)=P(E_K(B))$, and the original right-action tilt $\chi=\int a\,d\mu$. The following are equivalent.
+
+1. The complementary gap $\delta_A=\log m-D_A(P\Vert Q)-D_A(\tau\Vert\chi)$ vanishes.
+2. One source POVM retrieves $K$ almost surely under the joint laws with priors $p$ and $ap$.
+3. On $L$, $\Psi_s$ is a normal unital $\ast$-homomorphism with range in the centralizer of $\tau|_{sMs}$.
+4. Each $\Psi_s(E_K(B))$ is a projection in that centralizer.
+

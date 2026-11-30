@@ -1,0 +1,24 @@
+**Theorem 64.1 (Source centralizer and exact physical readout).** Use the actual normal experiment of §§61–62. On the full retained reference corner $eNe$, let $K$ be a positive likelihood affiliated with the $Q$-centralizer, with $Q(K)=1$, $P$ the normal tilt of $Q$, and $m=P(K)=Q(K^2)<\infty$. The likelihood may be unbounded and $P$ may be singular. Write $L=W^*(K)$ in $eNe$, $s=\operatorname{supp}\tau$, and $\Psi_s(X)=s\Psi(X)s$ for the original normal UCP channel $\Psi:N\to M$. Keep $a=K/m$, $p(B)=P(E_K(B))$, and the original right-action tilt $\chi=\int a\,d\mu$. The following are equivalent.
+
+1. The complementary gap $\delta_A=\log m-D_A(P\Vert Q)-D_A(\tau\Vert\chi)$ vanishes.
+2. One source POVM retrieves $K$ almost surely under the joint laws with priors $p$ and $ap$.
+3. On $L$, $\Psi_s$ is a normal unital $\ast$-homomorphism with range in the centralizer of $\tau|_{sMs}$.
+4. Each $\Psi_s(E_K(B))$ is a projection in that centralizer.
+
+Every perfect POVM pushed forward to the likelihood values has the same compressed spectral readout $B\mapsto\Psi_s(E_K(B))$. For any Stinespring representation $\Psi(X)=V^\dagger\pi(X)V$ of the original physical channel on a faithful representation of $M$, let $V_s=V|_{s\mathcal H}$. For every $A\in L$ one has
+$$
+\pi(A)V_s=V_s\Psi_s(A).
+$$
+In particular $\pi(e)V_s=V_s$, and every original effect $\Psi(E_K(B))$ preserves $s\mathcal H$.
+
+**Proof.** The finite moment implies finiteness of the scalar and retained entropies by the centralizer expectation argument in Theorem 62.1. That theorem also gives the equivalence of 1 and 2. The joint experiment restricts to the full source support. In standard form its corner Hilbert space is $sJsJ\mathcal H_{\mathrm{std}}$, with $J$ restricted to this space and $\xi_\tau$ cyclic and separating there. For $b=E_K(B)$ the effect $J\Psi(b)J$ compresses there to $J\Psi_s(b)J$. The compressed effects sum to the corner unit since $\tau(\Psi(e))=1$. Each $\mu_B\le\tau$, and a corner POVM extends to the whole algebra by placing $1-s$ at a fixed outcome. Thus compression and extension preserve the joint laws.
+
+Work in the faithful corner with unit $s$ and vector $\xi=\xi_\tau$. For a perfect readout let $F$ be the source effect for $B$ and $C=J\Psi_s(b)J$. The two zero errors give $(s-F)C\xi=F(s-C)\xi=0$, because these commuting products are positive and have zero vector expectation. Hence $F\xi=C\xi=FC\xi$. Commutation yields $F^2\xi=F\xi$ and $C^2\xi=C\xi$, so separation makes both effects projections. For any source test $X$, commuting $C$ past $X$ gives $\tau(FX)=\tau(XF)$. Thus $F$ lies in the source centralizer. The modular operator fixes $F\xi$ and the Tomita identity gives $JFJ\xi=F\xi$. Separation in the commutant identifies $C=JFJ$, hence $F=\Psi_s(b)$. This gives 4 and the eventwise uniqueness for any perfect POVM.
+
+The compressed map on $N$ is UCP and $\Psi_s(e)=s$. Projection images of the bounded spectral projections satisfy both Schwarz equalities. Their multiplicative domain therefore contains $L$ by uniform approximation by bounded spectral simple functions. The centralizer is closed and contains their images, proving 3. The original Stinespring representation has $V_s^\dagger\pi(X)V_s=\Psi_s(X)$, so
+$$
+\|(\pi(A)V_s-V_s\Psi_s(A))v\|^2
+=\langle v,(\Psi_s(A^*A)-\Psi_s(A)^*\Psi_s(A))v\rangle=0 .
+$$
+For an original positive contraction whose compression is a projection, the contraction acts as the identity on the range of the compressed projection and as zero on its complement inside $s\mathcal H$. This follows by applying positivity to the contraction and its complement, so the original effects preserve the corner. Under 3 the source projection-valued measure has coincident right and left actions on $\xi$. Its rectangle masses are $\mu_B(\Psi_s(E_K(C)))=P(E_K(B\cap C))$, giving 2. All operator identities use bounded spectral functions, including when $K$ is unbounded.
+

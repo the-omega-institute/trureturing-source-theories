@@ -1,0 +1,15 @@
+**Proposition 65.2 (Two-sided multiplicative discretization).** In the same normal experiment, partition $(0,\infty)$ into countably many bins of log width at most $\varepsilon$. Use the $p$-mean $a_\varepsilon$ of $a$ in each positive-mass bin, $\chi_\varepsilon=\int a_\varepsilon\,d\mu$, and the risk $R_A^\varepsilon$ for $\min(a_\varepsilon,A)$. Then
+$$
+\begin{aligned}
+e^{-\varepsilon}a&\le a_\varepsilon\le e^\varepsilon a,\qquad
+e^{-\varepsilon}\chi\le\chi_\varepsilon\le e^\varepsilon\chi,
+\qquad \|\chi_\varepsilon-\chi\|\le e^\varepsilon-1,\\
+|D(p\Vert a_\varepsilon p)-D(p\Vert ap)|&\le\varepsilon,\qquad
+|D_A(\tau\Vert\chi_\varepsilon)-D_A(\tau\Vert\chi)|\le\varepsilon,\\
+|R_A^\varepsilon-R_A|&\le 2A^2(e^\varepsilon-1).
+\end{aligned}
+$$
+Thus any such family with maximum log width tending to zero gives the original tilt, the complementary gap and the clipped risks.
+
+**Proof.** The mean lies within the bounds of its bin. Integrate the pointwise inequalities against the positive normal measure and use $\int a\,dp=1$ for the predual norm estimate. The scalar entropy bound follows from the pointwise log ratio. Monotonicity of Araki relative entropy in its second positive functional and $D_A(\tau\Vert c\chi)=D_A(\tau\Vert\chi)-\log c$ yield the two-sided Araki estimate. The target values differ by at most $A(e^\varepsilon-1)$ after clipping. For a decision in $[0,A]$, the difference of squared errors is at most $2A$ times the difference of targets. This bound is uniform over POVMs and passes to the infima. [Hiai, arXiv:1805.02050v1, Theorem 4.1(iii)](https://arxiv.org/pdf/1805.02050v1)
+

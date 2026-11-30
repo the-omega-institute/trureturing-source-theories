@@ -1351,3 +1351,155 @@ The ordinary Petz map uses the reference conditional states $|e_j\rangle\langle 
 Independent Codex CLI audit *petz-araki-coinfinite-tilt-01a1da1d-20261130*, attempt 1, approved *petz-araki-infinite-variance-physical-example.txt* (SHA-256 `fac18783a4731401d7ad0f7f0a5c69007fef0876b5cc5130ce7f1f24d0d38afe`) and *petz-araki-coinfinite-likelihood-regulator-obstruction.txt* (SHA-256 `f5288f1ffe959c7b2c0747d557ac10ac2bcf2211df67bea3161029ada8046699`). The type III factor realization uses the endochannel with the recorded range specified above. The loss limit concerns increasing finite-coordinate exhaustions, and the two auxiliary limit points occur on the single prefix sequence. Unrestricted noncommuting type III ordinary recovery and formal coverage remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 64. Exact likelihood readout on the source support
+
+**Theorem 64.1 (Source centralizer and exact physical readout).** Use the actual normal experiment of §§61–62. On the full retained reference corner $eNe$, let $K$ be a positive likelihood affiliated with the $Q$-centralizer, with $Q(K)=1$, $P$ the normal tilt of $Q$, and $m=P(K)=Q(K^2)<\infty$. The likelihood may be unbounded and $P$ may be singular. Write $L=W^*(K)$ in $eNe$, $s=\operatorname{supp}\tau$, and $\Psi_s(X)=s\Psi(X)s$ for the original normal UCP channel $\Psi:N\to M$. Keep $a=K/m$, $p(B)=P(E_K(B))$, and the original right-action tilt $\chi=\int a\,d\mu$. The following are equivalent.
+
+1. The complementary gap $\delta_A=\log m-D_A(P\Vert Q)-D_A(\tau\Vert\chi)$ vanishes.
+2. One source POVM retrieves $K$ almost surely under the joint laws with priors $p$ and $ap$.
+3. On $L$, $\Psi_s$ is a normal unital $\ast$-homomorphism with range in the centralizer of $\tau|_{sMs}$.
+4. Each $\Psi_s(E_K(B))$ is a projection in that centralizer.
+
+Every perfect POVM pushed forward to the likelihood values has the same compressed spectral readout $B\mapsto\Psi_s(E_K(B))$. For any Stinespring representation $\Psi(X)=V^\dagger\pi(X)V$ of the original physical channel on a faithful representation of $M$, let $V_s=V|_{s\mathcal H}$. For every $A\in L$ one has
+$$
+\pi(A)V_s=V_s\Psi_s(A).
+$$
+In particular $\pi(e)V_s=V_s$, and every original effect $\Psi(E_K(B))$ preserves $s\mathcal H$.
+
+**Proof.** The finite moment implies finiteness of the scalar and retained entropies by the centralizer expectation argument in Theorem 62.1. That theorem also gives the equivalence of 1 and 2. The joint experiment restricts to the full source support. In standard form its corner Hilbert space is $sJsJ\mathcal H_{\mathrm{std}}$, with $J$ restricted to this space and $\xi_\tau$ cyclic and separating there. For $b=E_K(B)$ the effect $J\Psi(b)J$ compresses there to $J\Psi_s(b)J$. The compressed effects sum to the corner unit since $\tau(\Psi(e))=1$. Each $\mu_B\le\tau$, and a corner POVM extends to the whole algebra by placing $1-s$ at a fixed outcome. Thus compression and extension preserve the joint laws.
+
+Work in the faithful corner with unit $s$ and vector $\xi=\xi_\tau$. For a perfect readout let $F$ be the source effect for $B$ and $C=J\Psi_s(b)J$. The two zero errors give $(s-F)C\xi=F(s-C)\xi=0$, because these commuting products are positive and have zero vector expectation. Hence $F\xi=C\xi=FC\xi$. Commutation yields $F^2\xi=F\xi$ and $C^2\xi=C\xi$, so separation makes both effects projections. For any source test $X$, commuting $C$ past $X$ gives $\tau(FX)=\tau(XF)$. Thus $F$ lies in the source centralizer. The modular operator fixes $F\xi$ and the Tomita identity gives $JFJ\xi=F\xi$. Separation in the commutant identifies $C=JFJ$, hence $F=\Psi_s(b)$. This gives 4 and the eventwise uniqueness for any perfect POVM.
+
+The compressed map on $N$ is UCP and $\Psi_s(e)=s$. Projection images of the bounded spectral projections satisfy both Schwarz equalities. Their multiplicative domain therefore contains $L$ by uniform approximation by bounded spectral simple functions. The centralizer is closed and contains their images, proving 3. The original Stinespring representation has $V_s^\dagger\pi(X)V_s=\Psi_s(X)$, so
+$$
+\|(\pi(A)V_s-V_s\Psi_s(A))v\|^2
+=\langle v,(\Psi_s(A^*A)-\Psi_s(A)^*\Psi_s(A))v\rangle=0 .
+$$
+For an original positive contraction whose compression is a projection, the contraction acts as the identity on the range of the compressed projection and as zero on its complement inside $s\mathcal H$. This follows by applying positivity to the contraction and its complement, so the original effects preserve the corner. Under 3 the source projection-valued measure has coincident right and left actions on $\xi$. Its rectangle masses are $\mu_B(\Psi_s(E_K(C)))=P(E_K(B\cap C))$, giving 2. All operator identities use bounded spectral functions, including when $K$ is unbounded.
+
+## 65. Logarithmic clipped-risk remainder
+
+**Theorem 65.1 (Logarithmic remainder).** In the normal experiment of Theorem 62.1, for every $A>0$ let $r_A=\sqrt{R_A}/A$, where $R_A$ is the minimum risk for the target $\min(a,A)$ in the original source experiment. Then $0\le r_A\le1/2$ and
+$$
+D(p\Vert ap)-D_A(\tau\Vert\chi)\ \ge\ \frac23[-\log(1-r_A)-r_A].
+$$
+The leading term is $r_A^2/3$ with optimal coefficient, and the next term is $2r_A^3/9$. Equality in the bound with just $r_A^2/3$ at any cap holds exactly for perfect retrieval. A cap below all realized likelihoods can give zero risk with positive gap.
+
+**Proof.** The midpoint decision gives $r_A\le1/2$. Use the finite-label tracial curvature step of Theorems 61.1 and 62.1. Write $d=A-1$, $D_t=1+td$, $x=a-1$, and $z=\min(x,d)$. Clip the prediction in the coordinates $F_t(x)=x/(1+tx)$ and invert to obtain $y$ as in Theorem 62.1. Put $b=|z-y|$. The weighted loss is at least $b^2/[(1+ty)^2(1+tz)]$, including the branch $b=0$ in which the original prediction and target are both above the cap. Since $\min(y,z)\le d-b$, one factor of the denominator is at most $D_t-tb$ and the other two are at most $D_t$. The resulting lower bound is $D_t^{-3}b^2/(1-tb/D_t)$. For finitely many positive likelihood values the clipping interval ensures $b<A$, so the geometric series expresses $b^2/(1-tb/D_t)$ as a sum of nonnegative convex powers of $b^2$. Jensen under the original prior and outcome law, followed by $\mathbb E[b^2]\ge R_A$, gives
+$$
+R(t)\ \ge\ D_t^{-3}\frac{R_A}{1-(t/D_t)\sqrt{R_A}} .
+$$
+The entropy gap integrates $g''(t)\ge 2R(t)/3$ against $t\,dt$. Substitution $u=t/D_t$ gives $(2/3)R_A\int_0^{1/A} u/(1-u\sqrt{R_A})\,du$, which equals the claimed expression, with value zero at $R_A=0$. It is continuous for $R_A\in[0,A^2/4]$, so the density-corner, Haagerup–Junge–Xu and coarse-label passages in Theorems 61.1 and 62.1 apply. Their qubit sharpness family and its unbounded extension give the optimal leading coefficient. The expansion shows strictness over the leading term when $R_A>0$. At zero risk, equality in the leading bound means zero gap, and Theorem 62.1 gives perfect retrieval of the full likelihood.
+
+**Proposition 65.2 (Two-sided multiplicative discretization).** In the same normal experiment, partition $(0,\infty)$ into countably many bins of log width at most $\varepsilon$. Use the $p$-mean $a_\varepsilon$ of $a$ in each positive-mass bin, $\chi_\varepsilon=\int a_\varepsilon\,d\mu$, and the risk $R_A^\varepsilon$ for $\min(a_\varepsilon,A)$. Then
+$$
+\begin{aligned}
+e^{-\varepsilon}a&\le a_\varepsilon\le e^\varepsilon a,\qquad
+e^{-\varepsilon}\chi\le\chi_\varepsilon\le e^\varepsilon\chi,
+\qquad \|\chi_\varepsilon-\chi\|\le e^\varepsilon-1,\\
+|D(p\Vert a_\varepsilon p)-D(p\Vert ap)|&\le\varepsilon,\qquad
+|D_A(\tau\Vert\chi_\varepsilon)-D_A(\tau\Vert\chi)|\le\varepsilon,\\
+|R_A^\varepsilon-R_A|&\le 2A^2(e^\varepsilon-1).
+\end{aligned}
+$$
+Thus any such family with maximum log width tending to zero gives the original tilt, the complementary gap and the clipped risks.
+
+**Proof.** The mean lies within the bounds of its bin. Integrate the pointwise inequalities against the positive normal measure and use $\int a\,dp=1$ for the predual norm estimate. The scalar entropy bound follows from the pointwise log ratio. Monotonicity of Araki relative entropy in its second positive functional and $D_A(\tau\Vert c\chi)=D_A(\tau\Vert\chi)-\log c$ yield the two-sided Araki estimate. The target values differ by at most $A(e^\varepsilon-1)$ after clipping. For a decision in $[0,A]$, the difference of squared errors is at most $2A$ times the difference of targets. This bound is uniform over POVMs and passes to the infima. [Hiai, arXiv:1805.02050v1, Theorem 4.1(iii)](https://arxiv.org/pdf/1805.02050v1)
+
+## Sources and scope for §§64–65
+
+Independent Codex CLI audit *petz-araki-exact-source-centralizer-01a1da1d-20261130*, attempt 1, approved *petz-araki-likelihood-centralizer-exact-retrieval.txt* (SHA-256 `d2c80d8deb2f9bec99291d97bcd2e0a03abc613573f74dcea319bf0a6368c096`) and *petz-araki-clipped-risk-log-remainder.txt* (SHA-256 `285ffe037744e9009122f007543d29a2fea894d2890aed76edc3684c1ae1fa3a`). These results concern the complementary gap with the source-anchored auxiliary tilt $\chi$. General C(2)/C(3), strict-excess compression, unrestricted noncommuting type III ordinary recovery and formal coverage remain open.
+
+## 追加锚（本行以下为增补区）
+
+## 66. Source coherence and the actual ordinary Petz fidelity
+
+For a finite CPTP channel $\Phi$ and input states $\tau,\sigma$ with $\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$, compress input and output to the reference supports. Write $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$ and $R=\sqrt\sigma M\sqrt\sigma$. Here $R$ is the actual ordinary Petz return. Let $D_{\rm in}=D(\tau\Vert\sigma)$ and $\Delta=D_{\rm in}-D(P\Vert Q)$ be the true Umegaki entropy loss. Use root fidelity $F$ and the full trace norm in the score $\|\tau-R\|_1^2/\Delta$ for $\Delta>0$. The source SLD coherence, including pairs across the support of $\tau$, is
+$$
+S=\sum_{\lambda_i+\lambda_j>0}\frac{(\lambda_i-\lambda_j)^2|M_{ij}|^2}{2(\lambda_i+\lambda_j)}
+$$
+in a $\tau$-eigenbasis on the input reference support.
+
+**Theorem 66.1 (Coherence and low-likelihood tail conditions).** If $M\ge \ell I$ for $\ell>0$, then
+$$
+F(\tau,R)\ge \max\{0,e^{-\Delta/2-S/(2\ell^2)}-\sqrt{2S D_{\rm in}}/(4\sqrt\ell)\}.
+$$
+For arbitrary $M\ge0$ and $r>0$ put $T_r=\operatorname{Tr}\tau(\sqrt{M+rI}-\sqrt M)^2$. Then
+$$
+F(\tau,R)\ge \max\{0,e^{-\Delta/2-S/(2r^2)}-\sqrt{2S D_{\rm in}}/(4\sqrt r)-\sqrt{T_r}\}.
+$$
+If the true score exceeds $6+\eta$ for $\eta\ge0$, necessarily
+$$
+\frac{S}{2r^2}+\frac{\sqrt{2S D_{\rm in}}}{4\sqrt r}+\sqrt{T_r}>\frac{(2+\eta)\Delta}{8}
+\quad(r>0).
+$$
+With the positive floor the condition holds with $\ell$ in place of $r$ and the tail term omitted. Also $S>0$, and $(3/2)S^{1/5}+(\sqrt{2 D_{\rm in}}/4)S^{3/10}>(2+\eta)\Delta/8$.
+
+**Proof.** Let $E_j$ be the spectral projections of $M$ with eigenvalues $m_j$, and define $p_j=\operatorname{Tr}\tau E_j$ and $w_{ij}=\|E_i\sqrt\tau E_j\|_{\rm HS}^2$. The weights are symmetric with both marginals $p$. The normalized preparation $\sqrt\tau E_j\sqrt\tau/p_j$ on positive weights has mean likelihood $b_j=\sum_i w_{ij}m_i/p_j$. The pushed preparations sum with weights $p_j$ to $P$. For the output component $Y_j$, $P\ge p_jY_j$ gives $b_j\ge p_j\operatorname{Tr}(Y_jQ^{-1/2}Y_jQ^{-1/2})>0$. The ensemble log inequality of Theorem 54.1 gives $D(P\Vert Q)\le\sum_j p_j\log b_j$.
+
+Use $M_b=M+bI$ with $b=0$ under the floor $\ell$ and $b=r>0$ otherwise. Write $c=\ell$ or $c=r$, respectively. Taylor's formula for $\log$ on $[c,\infty)$ bounds $\log(b_j+b)-\mathbb E[\log(m_i+b)\mid j]$ by the conditional variance divided by $2c^2$. That variance is at most $\mathbb E[(m_i-m_j)^2\mid j]$. The summed second moment is $\|[\sqrt\tau,M]\|_{\rm HS}^2\le2S$ by the scalar inequality $(\sqrt{\lambda_i}+\sqrt{\lambda_j})^2\le2(\lambda_i+\lambda_j)$. Since $\log b_j\le\log(b_j+b)$, we get $D(P\Vert Q)-\operatorname{Tr}\tau\log M_b\le S/c^2$.
+
+Set $A=\tau^{1/4}$, $B=\sqrt{M_b}$, $U=A\sqrt\sigma A$. For faithful $\tau$ apply Liu–Cheng v2 Eq. (4) with $X=\sqrt\tau$, $Y=\sqrt\sigma$, and fixed exponent $2$. The trace comparison is $\operatorname{Tr}X^{2+u}Y^u\le\operatorname{Tr}X^2(X^{1/2}YX^{1/2})^u$ for $u>0$. Equality at $u=0$ and the right derivative give $\operatorname{Tr}\tau\log U\ge\frac12\operatorname{Tr}\tau(\log\tau+\log\sigma)$. Golden–Thompson and the Gibbs variational formula then give
+$$
+\operatorname{Tr}\sqrt\sigma ABA\ge \exp\bigl((\operatorname{Tr}\tau\log M_b-D_{\rm in})/2\bigr).
+$$
+Approximation by faithful $\tau$ with $\sigma,M_b$ fixed passes this sandwich to singular $\tau$ by continuity. [Liu–Cheng v2, Eq. (4)](https://arxiv.org/pdf/2507.05242v2)
+
+The real trace $\operatorname{Re}\operatorname{Tr}\sqrt\tau\sqrt\sigma B$ equals the sandwich trace plus $\frac12\operatorname{Tr}(\sqrt\sigma-\sqrt\tau)[A,[A,B]]$. In the $\tau$-basis, $(u-v)^2\le |u^2-v^2|$ for $u,v\ge0$ bounds the Hilbert–Schmidt norm of the double commutator by $\|[\sqrt\tau,B]\|_{\rm HS}$. In the $M$-basis the square-root divided difference bounds the latter by $\|[\sqrt\tau,M]\|_{\rm HS}/(2\sqrt c)$. Scalar Jensen on the joint eigenbasis weights $\lambda_i|\langle i,j\rangle|^2$ gives $\operatorname{Tr}\sqrt\tau\sqrt\sigma\ge e^{-D_{\rm in}/2}$ and hence $\|\sqrt\sigma-\sqrt\tau\|_{\rm HS}^2\le D_{\rm in}$. These estimates give the mixed penalty $\sqrt{2S D_{\rm in}}/(4\sqrt c)$.
+
+The actual fidelity is $\|\sqrt\tau\sqrt\sigma\sqrt M\|_1$. The shift from $\sqrt M$ to $B$ changes the real trace by at most $\sqrt{T_r}$ by Hilbert–Schmidt Cauchy–Schwarz against $\sqrt\sigma$. If $\mu_M$ is the spectral law of $M$ under $\tau$, then
+$$
+T_r\le r\mu_M([0,r])+\frac{r^2}{4}\int_{(r,\infty)}x^{-1}d\mu_M(x)\le r,
+$$
+using $(\sqrt{x+r}-\sqrt x)^2=r^2/(\sqrt{x+r}+\sqrt x)^2$. This proves the two fidelity bounds. Strict excess gives $F<\sqrt{1-(6+\eta)\Delta/4}$ by Fuchs–van de Graaf. Subtract this upper bound from $e^{-\Delta/2}$ and use the tangent bounds for the exponential and square root to get a lower difference of $(2+\eta)\Delta/8$. The fidelity lower bounds give upper differences bounded by their respective penalties, using $1-e^{-x}\le x$. When $S=0$, taking $r\downarrow0$ yields $F\ge e^{-\Delta/2}$, excluding strict excess. For $S>0$ use $r=S^{2/5}$ and $T_r\le r$ to get the explicit condition.
+
+**Corollary 66.2 (Relative spectral certificate for strict excess).** Use the joint spectral weights $w_{ij}$ from the proof of Theorem 66.1. Write $d=\|\sqrt\sigma-\sqrt\tau\|_{\rm HS}$ and for $r>0 set
+$$
+A_r=\frac12\sum_{ij}w_{ij}\frac{(m_i-m_j)^2}{(m_i+r)(m_j+r)},\qquad
+B_r=\sum_{ij}w_{ij}(\sqrt{m_i+r}-\sqrt{m_j+r})^2.
+$$
+Then $F(\tau,R)\ge\max\{0,e^{-(\Delta+A_r)/2}-(d/2)\sqrt{B_r}-\sqrt{T_r}\}$. If the source spectral law gives zero mass to $\ker M$, the same bound holds at $r=0$ with zero-weight terms omitted. A true score strictly above $6+\eta$ implies for all $r>0$
+$$
+A_r/2+(d/2)\sqrt{B_r}+\sqrt{T_r}>(2+\eta)\Delta/8,\qquad
+S>\bigl[(2+\eta)\Delta/16\bigr]^5 .
+$$
+
+**Proof.** The tangent inequality for $\log$ gives $\log(b_j+r)-\log(m_j+r)\le(b_j-m_j)/(m_j+r)$. Summing with weights $p_j$ and pairing $i,j$ by symmetry yields $A_r$. Thus the output ensemble bound gives $D(P\Vert Q)-\operatorname{Tr}\tau\log(M+rI)\le A_r$. The exact squared commutator $\|[\sqrt\tau,\sqrt{M+rI}]\|_{\rm HS}^2$ is $B_r$. Use these two estimates and the unchanged tail in the sandwich proof. At zero kernel mass the corresponding row and column of $w$ vanish, giving the $r\downarrow0$ limit. The first necessary inequality follows by the same comparison with Fuchs–van de Graaf. Since $d\le\sqrt2$, $A_r\le S/r^2$, $B_r\le S/(2r)$ and $T_r\le r$, taking $r=S^{2/5}$ bounds the penalty by $(3/2)S^{1/5}+(1/2)S^{3/10}$. For $0<S\le1$ this is at most $2S^{1/5}$. For $S>1$ the final inequality follows from $(6+\eta)\Delta<4$. Theorem 66.1 excludes strict excess at $S=0$.
+
+## 67. True entropy loss for a binary retained likelihood
+
+**Theorem 67.1 (Binary Stinespring leakage and mixed-reference coherence).** Use the finite supported pair and channel of §66. Suppose $P,Q$ commute and $K$ has at most two eigenvalues on $\operatorname{supp}Q$. Let $h=\|K\|_\infty$, let $V$ be a Stinespring isometry for $\Phi$, and put
+$$
+\begin{aligned}
+L_\tau&=\operatorname{Tr}PK^2-\operatorname{Tr}\tau M^2
+=\|(K\otimes I)V\sqrt\tau-VM\sqrt\tau\|_{\rm HS}^2,\\
+S_{\rm mix}&=\tfrac14\operatorname{SLD}_{\tau+\sigma}(i[\tau,M]),\qquad
+\operatorname{SLD}_A(B)=\langle B,((L_A+R_A)/2)^{-1}B\rangle_{\rm HS},
+\end{aligned}
+$$
+where $L_A,R_A$ denote left and right multiplication. Then
+$$
+\Delta\ \ge\ h^{-4}(L_\tau/6+S_{\rm mix}/54).
+$$
+This includes singular $\tau$ and $P$. If $\sigma\le c\tau$ on the input reference support then $S_{\rm mix}\ge S/(1+c)$.
+
+**Proof.** On the input reference support let $A_t=(1-t)\sigma+t\tau$ for $0\le t<1$ and $B=\tau-\sigma$. In the joint output eigenbasis let $q_i(t)=(1-t)q_i+tp_i$, $X_t=\operatorname{diag}((p_i-q_i)/q_i(t))$ and $G_t=\Phi^*(X_t)$. For $g(t)=\operatorname{Tr}A_t\log A_t-\sum_i q_i(t)\log q_i(t)$, write $H_{A_t}$ for the derivative of $\log$ at $A_t$ and $\|D\|_{H}^2=\langle D,HD\rangle_{\rm HS}$. The retained curvature equals both $\operatorname{Tr}BG_t$ and $\operatorname{Tr}A_t\Phi^*(X_t^2)$. Completing the square gives
+$$
+g''(t)=\|B-H_{A_t}^{-1}G_t\|_{H_{A_t}}^2+
+\operatorname{Tr}A_t(\Phi^*(X_t^2)-G_t^2)+
+\operatorname{Tr}A_t G_t^2-\langle G_t,H_{A_t}^{-1}G_t\rangle_{\rm HS}.
+$$
+The last difference uses the arithmetic mean minus the logarithmic mean of eigenvalues $a,b$ of $A_t$. With $z=(a-b)/(a+b)$, the inequality $\operatorname{atanh}(z)/z\ge(1-z^2/3)^{-1}$ follows termwise from $3^n\ge2n+1$. Thus the mean difference is at least $(a-b)^2/[6(a+b)]$, with sharp leading factor near $a=b$. The last term is consequently at least $\tfrac1{12}\operatorname{SLD}_{A_t}(i[A_t,G_t])$. The middle term is the squared Hilbert–Schmidt Stinespring residual with $X_t$ and $\sqrt{A_t}$, obtained by expanding the squared norm.
+
+If $K$ is scalar it equals $I$ and both defects vanish. Otherwise for its two eigenvalues $k_0,k_1$ one has $X_t=\alpha_t I+\beta_t K$ with $\beta_t=[(1+t(k_0-1))(1+t(k_1-1))]^{-1}\ge h^{-2}$ by the divided difference of the affine-path score. Both defects scale by $\beta_t^2$. The leakage for $K$ at $A_t$ dominates $tL_\tau$ by positivity and linearity in $A_t$. For the mixed term let $U=i[\sigma,M]$, $Z=i[\tau,M]$, $W=\tau+\sigma$. Inverse order for the left-right means and $A_t\le W$ give $\operatorname{SLD}_{A_t}(i[A_t,M])\ge\operatorname{SLD}_{W}((1-t)U+tZ)$. Integrating with weight $1-t$, the moments of $(1-t)^2,(1-t)t,t^2$ are $1/4,1/12,1/12$. Completing the square gives $\tfrac14\operatorname{SLD}_{W}(U+Z/3)+\tfrac1{18}\operatorname{SLD}_{W}(Z)$. Together with $\int_0^1(1-t)t\,dt=1/6$, these give the constants.
+
+For $s<1$, the integral $\int_0^s(s-t)g''(t)\,dt$ equals $D(A_s\Vert\sigma)-D(\Phi(A_s)\Vert Q)$ by the affine Bregman remainder identity at zero. The left side converges by monotone convergence since $g''\ge0$. The right side converges to $\Delta$ by continuity on the fixed reference supports, also when $k_i=0$. Expanding the Stinespring norm for $K$ gives the displayed identity for $L_\tau$. If $\sigma\le c\tau$, then $W\le(1+c)\tau$ and inverse order gives the claimed comparison with $S=\operatorname{SLD}_\tau(Z)/4$.
+
+## Sources and scope for §§66–67
+
+Independent Codex CLI audit *petz-true-return-source-coherence-01a1da1d-20261130*, attempt 1, reviewed the source-coherence fidelity proof and supplied the direct derivation from Liu–Cheng v2 Eq. (4) and the mixed exponent $3/10$. The corrected *petz-ordinary-return-source-coherence-fidelity.txt* has SHA-256 `e93f80dadf720048a210408a28c0423c641539b254a0164207ae6a0b2a5ce681`. Independent audit *petz-binary-true-loss-stinespring-01a1da1d-20261130*, attempt 1, checked that corrected dependency and approved *petz-source-coherence-relative-spectral-certificate.txt* (SHA-256 `5c7d1a2108664ff3c822c9a504dabd80ddfb6cb37ce82daa6ccffac8d58153ec`) and *petz-binary-true-loss-stinespring-bkm-risk.txt* (SHA-256 `ac4a9ffbb1705c121e7eee1f8e2d7c741684f6104200831a4e2aac1a9f937528`).
+
+The fidelity results give necessary conditions for strict excess of the true finite-matrix score. The entropy bound for the fixed likelihood uses binary commuting outputs. General C(2)/C(3), strict-excess compression, unrestricted noncommuting type III ordinary recovery and formal coverage remain open.
+
+## 追加锚（本行以下为增补区）

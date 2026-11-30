@@ -1,0 +1,13 @@
+**Corollary 66.2 (Relative spectral certificate for strict excess).** Use the joint spectral weights $w_{ij}$ from the proof of Theorem 66.1. Write $d=\|\sqrt\sigma-\sqrt\tau\|_{\rm HS}$ and for $r>0 set
+$$
+A_r=\frac12\sum_{ij}w_{ij}\frac{(m_i-m_j)^2}{(m_i+r)(m_j+r)},\qquad
+B_r=\sum_{ij}w_{ij}(\sqrt{m_i+r}-\sqrt{m_j+r})^2.
+$$
+Then $F(\tau,R)\ge\max\{0,e^{-(\Delta+A_r)/2}-(d/2)\sqrt{B_r}-\sqrt{T_r}\}$. If the source spectral law gives zero mass to $\ker M$, the same bound holds at $r=0$ with zero-weight terms omitted. A true score strictly above $6+\eta$ implies for all $r>0$
+$$
+A_r/2+(d/2)\sqrt{B_r}+\sqrt{T_r}>(2+\eta)\Delta/8,\qquad
+S>\bigl[(2+\eta)\Delta/16\bigr]^5 .
+$$
+
+**Proof.** The tangent inequality for $\log$ gives $\log(b_j+r)-\log(m_j+r)\le(b_j-m_j)/(m_j+r)$. Summing with weights $p_j$ and pairing $i,j$ by symmetry yields $A_r$. Thus the output ensemble bound gives $D(P\Vert Q)-\operatorname{Tr}\tau\log(M+rI)\le A_r$. The exact squared commutator $\|[\sqrt\tau,\sqrt{M+rI}]\|_{\rm HS}^2$ is $B_r$. Use these two estimates and the unchanged tail in the sandwich proof. At zero kernel mass the corresponding row and column of $w$ vanish, giving the $r\downarrow0$ limit. The first necessary inequality follows by the same comparison with Fuchs–van de Graaf. Since $d\le\sqrt2$, $A_r\le S/r^2$, $B_r\le S/(2r)$ and $T_r\le r$, taking $r=S^{2/5}$ bounds the penalty by $(3/2)S^{1/5}+(1/2)S^{3/10}$. For $0<S\le1$ this is at most $2S^{1/5}$. For $S>1$ the final inequality follows from $(6+\eta)\Delta<4$. Theorem 66.1 excludes strict excess at $S=0$.
+

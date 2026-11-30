@@ -1,0 +1,27 @@
+**Theorem 67.1 (Binary Stinespring leakage and mixed-reference coherence).** Use the finite supported pair and channel of §66. Suppose $P,Q$ commute and $K$ has at most two eigenvalues on $\operatorname{supp}Q$. Let $h=\|K\|_\infty$, let $V$ be a Stinespring isometry for $\Phi$, and put
+$$
+\begin{aligned}
+L_\tau&=\operatorname{Tr}PK^2-\operatorname{Tr}\tau M^2
+=\|(K\otimes I)V\sqrt\tau-VM\sqrt\tau\|_{\rm HS}^2,\\
+S_{\rm mix}&=\tfrac14\operatorname{SLD}_{\tau+\sigma}(i[\tau,M]),\qquad
+\operatorname{SLD}_A(B)=\langle B,((L_A+R_A)/2)^{-1}B\rangle_{\rm HS},
+\end{aligned}
+$$
+where $L_A,R_A$ denote left and right multiplication. Then
+$$
+\Delta\ \ge\ h^{-4}(L_\tau/6+S_{\rm mix}/54).
+$$
+This includes singular $\tau$ and $P$. If $\sigma\le c\tau$ on the input reference support then $S_{\rm mix}\ge S/(1+c)$.
+
+**Proof.** On the input reference support let $A_t=(1-t)\sigma+t\tau$ for $0\le t<1$ and $B=\tau-\sigma$. In the joint output eigenbasis let $q_i(t)=(1-t)q_i+tp_i$, $X_t=\operatorname{diag}((p_i-q_i)/q_i(t))$ and $G_t=\Phi^*(X_t)$. For $g(t)=\operatorname{Tr}A_t\log A_t-\sum_i q_i(t)\log q_i(t)$, write $H_{A_t}$ for the derivative of $\log$ at $A_t$ and $\|D\|_{H}^2=\langle D,HD\rangle_{\rm HS}$. The retained curvature equals both $\operatorname{Tr}BG_t$ and $\operatorname{Tr}A_t\Phi^*(X_t^2)$. Completing the square gives
+$$
+g''(t)=\|B-H_{A_t}^{-1}G_t\|_{H_{A_t}}^2+
+\operatorname{Tr}A_t(\Phi^*(X_t^2)-G_t^2)+
+\operatorname{Tr}A_t G_t^2-\langle G_t,H_{A_t}^{-1}G_t\rangle_{\rm HS}.
+$$
+The last difference uses the arithmetic mean minus the logarithmic mean of eigenvalues $a,b$ of $A_t$. With $z=(a-b)/(a+b)$, the inequality $\operatorname{atanh}(z)/z\ge(1-z^2/3)^{-1}$ follows termwise from $3^n\ge2n+1$. Thus the mean difference is at least $(a-b)^2/[6(a+b)]$, with sharp leading factor near $a=b$. The last term is consequently at least $\tfrac1{12}\operatorname{SLD}_{A_t}(i[A_t,G_t])$. The middle term is the squared Hilbert–Schmidt Stinespring residual with $X_t$ and $\sqrt{A_t}$, obtained by expanding the squared norm.
+
+If $K$ is scalar it equals $I$ and both defects vanish. Otherwise for its two eigenvalues $k_0,k_1$ one has $X_t=\alpha_t I+\beta_t K$ with $\beta_t=[(1+t(k_0-1))(1+t(k_1-1))]^{-1}\ge h^{-2}$ by the divided difference of the affine-path score. Both defects scale by $\beta_t^2$. The leakage for $K$ at $A_t$ dominates $tL_\tau$ by positivity and linearity in $A_t$. For the mixed term let $U=i[\sigma,M]$, $Z=i[\tau,M]$, $W=\tau+\sigma$. Inverse order for the left-right means and $A_t\le W$ give $\operatorname{SLD}_{A_t}(i[A_t,M])\ge\operatorname{SLD}_{W}((1-t)U+tZ)$. Integrating with weight $1-t$, the moments of $(1-t)^2,(1-t)t,t^2$ are $1/4,1/12,1/12$. Completing the square gives $\tfrac14\operatorname{SLD}_{W}(U+Z/3)+\tfrac1{18}\operatorname{SLD}_{W}(Z)$. Together with $\int_0^1(1-t)t\,dt=1/6$, these give the constants.
+
+For $s<1$, the integral $\int_0^s(s-t)g''(t)\,dt$ equals $D(A_s\Vert\sigma)-D(\Phi(A_s)\Vert Q)$ by the affine Bregman remainder identity at zero. The left side converges by monotone convergence since $g''\ge0$. The right side converges to $\Delta$ by continuity on the fixed reference supports, also when $k_i=0$. Expanding the Stinespring norm for $K$ gives the displayed identity for $L_\tau$. If $\sigma\le c\tau$, then $W\le(1+c)\tau$ and inverse order gives the claimed comparison with $S=\operatorname{SLD}_\tau(Z)/4$.
+

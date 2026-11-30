@@ -1,0 +1,8 @@
+## 66. Source coherence and the actual ordinary Petz fidelity
+
+For a finite CPTP channel $\Phi$ and input states $\tau,\sigma$ with $\operatorname{supp}\tau\subseteq\operatorname{supp}\sigma$, compress input and output to the reference supports. Write $P=\Phi(\tau)$, $Q=\Phi(\sigma)$, $K=Q^{-1/2}PQ^{-1/2}$, $M=\Phi^*(K)$ and $R=\sqrt\sigma M\sqrt\sigma$. Here $R$ is the actual ordinary Petz return. Let $D_{\rm in}=D(\tau\Vert\sigma)$ and $\Delta=D_{\rm in}-D(P\Vert Q)$ be the true Umegaki entropy loss. Use root fidelity $F$ and the full trace norm in the score $\|\tau-R\|_1^2/\Delta$ for $\Delta>0$. The source SLD coherence, including pairs across the support of $\tau$, is
+$$
+S=\sum_{\lambda_i+\lambda_j>0}\frac{(\lambda_i-\lambda_j)^2|M_{ij}|^2}{2(\lambda_i+\lambda_j)}
+$$
+in a $\tau$-eigenbasis on the input reference support.
+

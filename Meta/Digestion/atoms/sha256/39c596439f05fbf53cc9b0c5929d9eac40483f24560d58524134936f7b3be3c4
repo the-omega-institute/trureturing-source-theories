@@ -1,0 +1,12 @@
+**Theorem 65.1 (Logarithmic remainder).** In the normal experiment of Theorem 62.1, for every $A>0$ let $r_A=\sqrt{R_A}/A$, where $R_A$ is the minimum risk for the target $\min(a,A)$ in the original source experiment. Then $0\le r_A\le1/2$ and
+$$
+D(p\Vert ap)-D_A(\tau\Vert\chi)\ \ge\ \frac23[-\log(1-r_A)-r_A].
+$$
+The leading term is $r_A^2/3$ with optimal coefficient, and the next term is $2r_A^3/9$. Equality in the bound with just $r_A^2/3$ at any cap holds exactly for perfect retrieval. A cap below all realized likelihoods can give zero risk with positive gap.
+
+**Proof.** The midpoint decision gives $r_A\le1/2$. Use the finite-label tracial curvature step of Theorems 61.1 and 62.1. Write $d=A-1$, $D_t=1+td$, $x=a-1$, and $z=\min(x,d)$. Clip the prediction in the coordinates $F_t(x)=x/(1+tx)$ and invert to obtain $y$ as in Theorem 62.1. Put $b=|z-y|$. The weighted loss is at least $b^2/[(1+ty)^2(1+tz)]$, including the branch $b=0$ in which the original prediction and target are both above the cap. Since $\min(y,z)\le d-b$, one factor of the denominator is at most $D_t-tb$ and the other two are at most $D_t$. The resulting lower bound is $D_t^{-3}b^2/(1-tb/D_t)$. For finitely many positive likelihood values the clipping interval ensures $b<A$, so the geometric series expresses $b^2/(1-tb/D_t)$ as a sum of nonnegative convex powers of $b^2$. Jensen under the original prior and outcome law, followed by $\mathbb E[b^2]\ge R_A$, gives
+$$
+R(t)\ \ge\ D_t^{-3}\frac{R_A}{1-(t/D_t)\sqrt{R_A}} .
+$$
+The entropy gap integrates $g''(t)\ge 2R(t)/3$ against $t\,dt$. Substitution $u=t/D_t$ gives $(2/3)R_A\int_0^{1/A} u/(1-u\sqrt{R_A})\,du$, which equals the claimed expression, with value zero at $R_A=0$. It is continuous for $R_A\in[0,A^2/4]$, so the density-corner, Haagerup–Junge–Xu and coarse-label passages in Theorems 61.1 and 62.1 apply. Their qubit sharpness family and its unbounded extension give the optimal leading coefficient. The expansion shows strictness over the leading term when $R_A>0$. At zero risk, equality in the leading bound means zero gap, and Theorem 62.1 gives perfect retrieval of the full likelihood.
+
