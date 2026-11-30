@@ -1,0 +1,8 @@
+### 20.3 Provenance and scope
+
+This section develops the ordinary proof recorded in `port-prescribed-resolvent-zero-design-proof.txt` (SHA-256 `abfbd2916d34ff80bd493b77453dde6900fc79ba4ff39ed82eeebc10921a7283`). The fixed-mass realization and the zero-frequency boundary convention are from the ordinary construction in `port-coalescent-heat-resolvent-separation/proof.txt` (SHA-256 `8cecd5416e42b8af1159fff800b2400cadea6b25b037f291e634d164d0548893`), §§3–4, also used in §19. Theorem 19.1 calibrates residues to fixed heat ages. Here the numerator is prescribed first, and the heat ages are chosen as the positive zeros of the resulting exponential sum. The exact finite-spacing multiplicity includes the DC boundary through the centered response.
+
+The independent review in `port-prescribed-zero-design-audit-20261130/review-result.txt` (SHA-256 `6274a2c010b3c3e4c63a3732dbe8f8fb20310c3be37ea3d8bfba08536f746fc4`) approved the ordinary proof and the coefficient stability result. Its exact replay checked the prescribed multiplicities, counted simple positive heat zeros by Sturm variations for integer-offset fixtures, and verified a double DC zero in an actual two-port pair on masses $(1,4,9,16)$ with strictly positive conductances.
+
+Research priority for the inverse design remains unverified. Formal verification remains open.
+

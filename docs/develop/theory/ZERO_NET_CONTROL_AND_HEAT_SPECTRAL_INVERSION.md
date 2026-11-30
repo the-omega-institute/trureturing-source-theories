@@ -1377,3 +1377,89 @@ Adding a common $c$ to the offsets multiplies each row of $A$ by the same factor
 The order and crossing count concern one scalar factor within an explicitly realized rank-one family. General matrix heat-sample fibers can have several independent residue directions, and their resolvent zeros and orders remain outside the scope of these theorems. The $z=0$ observable is the centered finite part, with dipole quadratic measurements available when $p\ge2$. For a single port the static temperature-to-current map at $z=0$ is zero. Formal verification of the results in this section remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 20. Heat aliases with prescribed resolvent zeros
+
+**Theorem 20.1 (Prescribed resolvent zeros and exact matching ages).** Fix $p\ge1$ labelled ports, $q\ge1$ labelled hidden vertices, and an arbitrary positive mass at every vertex. Fix $d=2q-1$, a rate center $a>0$, and offsets $0\le u_0<\cdots<u_d$. Let $b_\ell>0$ be distinct shifted centers with positive integer multiplicities $k_\ell$ summing to $d-1$. For every sufficiently small $\varepsilon>0$ there are two complete networks on the given vertices with the given masses and strictly positive conductances. The varying rates are $a+\varepsilon u_j$, with odd indices in the plus network and even indices in the minus network. The remaining positive rates can be fixed and common, and the gap above the stationary mode is at least $a/2$.
+
+Use the physical port insertion $B$ and centered resolvents of Theorem 19.1, and write $H_\pm(t)=B^\top e^{-tL_\pm}B$. There is a fixed nonzero positive semidefinite rank-one matrix $\mathcal V$ such that
+$$
+H_+(t)-H_-(t)=\mathcal V e^{-at} F_\varepsilon(t),
+\qquad
+R_{c,+}(z)-R_{c,-}(z)=\mathcal V D_\varepsilon(a+z).
+$$
+
+The full heat matrices agree at exactly $d-1$ distinct positive ages, all simple zeros of $F_\varepsilon$. The scalar rational function $D_\varepsilon$ has precisely the finite zeros $b_\ell$ with their prescribed multiplicities, in its complex domain away from its poles. Thus $b_\ell\ge a$ gives a physical zero at $z=b_\ell-a$. When $b_\ell=a$, the multiplicity holds in the analytic continuation through $z=0$ of the centered response. For $p\ge2$ any prescribed nonzero zero-sum port current $f$ can be used as the witness, with $f^\top\mathcal V f>0$. For $d=1$ both lists of zeros are empty.
+
+As $\varepsilon\downarrow0$, the ordered positive matching ages converge to the ordered positive simple zeros of $P(t)/t$, where $P$ is the unique monic polynomial of degree $d$ with $P(0)=0$ and
+$$
+\int_0^\infty t^r e^{-b_\ell t} P(t)\,dt=0
+\qquad (0\le r<k_\ell).
+$$
+
+For a single center $b_1$ of multiplicity $d-1>0$, $P(t)/t$ is the monic normalization of $L_{d-1}^{(1)}(b_1t)$. The finite-spacing resolvent zero at $b_1$ has multiplicity $d-1$ for every spacing in the construction.
+
+**Proof.** Set
+$$
+Q(b)=\prod_\ell(b-b_\ell)^{k_\ell}=\sum_{j=0}^{d-1}q_j b^j,
+\qquad
+T_\varepsilon(b)=\prod_{j=0}^{d}(b+\varepsilon u_j),
+\qquad
+p_j=\prod_{i\ne j}(u_j-u_i).
+$$
+
+Since $d-1$ is even and the centers are positive, $Q(-\varepsilon u_j)>0$. Since $d$ is odd, $p_j$ has positive sign at the odd indices. Normalize the signed residues by
+$$
+S_\varepsilon=\sum_{j\ {\rm odd}}\frac{Q(-\varepsilon u_j)}{p_j}>0,
+\qquad
+w_j=\frac{Q(-\varepsilon u_j)}{p_jS_\varepsilon}.
+$$
+
+At the pole $-\varepsilon u_j$ the denominator has derivative $(-\varepsilon)^d p_j$. Partial fractions give
+$$
+D_\varepsilon(b)=\sum_{j=0}^{d}\frac{w_j}{b+\varepsilon u_j}
+=\frac{(-\varepsilon)^d Q(b)}{S_\varepsilon T_\varepsilon(b)}.
+$$
+
+The rational function tends to zero at infinity and all its residues are nonzero. The numerator and denominator degrees differ by two, giving order two at infinity. Hence $\sum_j w_j=0$. Odd weights and absolute even weights each sum to one. These are two probability laws supported on the odd and even offset rates.
+
+Set $F_\varepsilon(t)=\sum_j w_j e^{-\varepsilon u_jt}$. It vanishes at zero and has Laplace transform $D_\varepsilon(b)$ for $\Re b>0$. Differentiation at each $b_\ell$ is justified by integrability of $t^r e^{-b_\ell t}F_\varepsilon(t)$. The prescribed multiplicities imply the confluent orthogonality
+$$
+\int_0^\infty t^r e^{-b_\ell t}F_\varepsilon(t)\,dt=0
+\qquad (0\le r<k_\ell).
+$$
+
+Order the test functions by blocks of equal exponent and by increasing powers within each block. Every prefix is an extended Chebyshev system on the real line. Indeed, a sum of polynomial-exponentials with distinct real exponents and polynomial degrees below the corresponding block sizes has at most $n-1$ real zeros counted with multiplicity, where $n$ is the sum of the block sizes. For the induction, divide by the exponential of one block of size $m$ and differentiate $m$ times. This annihilates that block. On each other polynomial factor the derivative acts through $(\partial_t+c)^m$, with $c$ the nonzero difference of exponents. This linear map is triangular with diagonal $c^m$ on polynomials in that block. If any other block is present, the induction bound for dimension $n-m$ applies and Rolle's theorem gives the bound for $n$. A lone block uses the polynomial zero bound. The same induction gives linear independence.
+
+If $F_\varepsilon$ has $s<d-1$ sign changes on $(0,\infty)$, take the first $s+1$ test functions and impose a zero at each of the $s$ sign changes. The $s$ homogeneous conditions have a nonzero solution. By the zero bound its prescribed zeros are simple and exhaust its zeros on the interval. With the appropriate overall sign its product with $F_\varepsilon$ is nonnegative throughout the interval and positive on an open subinterval. The integral is finite and strictly positive, contradicting orthogonality. The $d+1$ distinct exponentials in $F_\varepsilon$ themselves give an upper bound of $d$ zeros counted with multiplicity, including the zero at $t=0$. Thus the $d-1$ positive zeros exhaust the bound and all zeros at nonnegative ages are simple. For $d=1$ the upper bound and the zero at the origin suffice.
+
+Apply the fixed-mass physical construction of Theorem 19.1, from the archived §§3–4 cited in §19.3, to the two probability laws at rates $a+\varepsilon u_j$. The varying blocks are on the same $q$-dimensional subspace. Their eigenbases have coordinates along the visible unit vector equal to the square roots of the probability weights. Keep the stationary mode and the $p-1$ spectator modes common. The norm of $L_\pm-aP_0$ is bounded by the largest positive-rate deviation from $a$. For fixed spectator rates sufficiently close to $a$ and all sufficiently small $\varepsilon$, this bound is smaller than both $a/2$ and $a\min_{i<j}(e_0)_i(e_0)_j$. Hence the off-diagonal entries stay strictly negative, and $K_\pm=M^{1/2}L_\pm M^{1/2}$ are complete-graph stiffnesses with zero row sums and positive conductances. Compression by the physical $B$ gives the two displayed differences with the common factor $\mathcal V=g(M_B^{-1/2}h)(M_B^{-1/2}h)^\top$, using the fixed $g,h$ of Theorem 19.1. Its dipole choice gives the asserted positive quadratic factor for the prescribed current.
+
+At $z>0$ the uncentered resolvent adds the common stationary pole, so its difference has the same factor. At $z=0$ the physical centered response is $B^\top L_\pm^\dagger B$. For $p\ge2$ the static temperature-to-current map restricted to zero-mean temperatures has inverse given by the compression of this response to $\mathbf 1_B^\perp$. For the dipole choice the quadratic measurement is nonzero wherever the scalar is nonzero and has the same vanishing order at each prescribed zero. A center at $a$ gives equality at DC of the centered responses and the static boundary maps. If no center equals $a$, the chosen current gives a strict quadratic difference at DC. For $p=1$ the DC observable here is the centered finite part, and the static temperature-to-current map is identically zero.
+
+To pass to the limit, let $S=\sum_{j\ {\rm odd}}1/p_j$, so $S_0=Q(0)S>0$. The weights extend analytically through $\varepsilon=0$. The Taylor coefficient of $F_\varepsilon$ of order $m$ is a polynomial in $t$ of degree at most $m$. For fixed $\Re b>0$, differentiation under the Laplace integral near $\varepsilon=0$ is justified by the finite exponential sum and domination by a polynomial times a decaying exponential. By the rational formula the coefficients of orders below $d$ have zero Laplace transform. The Laplace transform is injective on polynomials since the powers $b^{-s-1}$ are independent and $\int_0^\infty e^{-bt}t^s\,dt=s!/b^{s+1}$. The coefficient of order $d$ has transform $(-1)^d Q(b)/(Q(0)S b^{d+1})$. It is $(-1)^d P(t)/(d!S)$ for
+$$
+P(t)=\frac{d!}{Q(0)}\sum_{j=0}^{d-1}\frac{q_j t^{d-j}}{(d-j)!}.
+$$
+
+This polynomial is monic, vanishes at zero, and its transform gives the required orthogonality. The sign-change argument applies to $P$ since polynomials are integrable against the exponentially decaying tests. With the degree bound it gives $d-1$ distinct positive simple roots. The difference of any two candidate monic polynomials is divisible by $t$ and has degree at most $d-1$. If nonzero it has at most $d-2$ positive sign changes and cannot satisfy the same orthogonality. For $d=1$ monicity and $P(0)=0$ already give uniqueness. The scaled heat $F_\varepsilon/\varepsilon^d$ converges locally uniformly to $(-1)^d P/(d!S)$. Each simple positive limiting root has a sign change in every sufficiently small bracket about it. At small $\varepsilon>0$ each bracket therefore contains a matching age, and the exact count exhausts the list. For a single center the orthogonality is that of $P/t$ against powers of $t$ of degree below $d-1$ with weight $te^{-b_1t}$. Under $x=b_1t$ this becomes the Laguerre weight $xe^{-x}$. [DLMF §18.3, Laguerre orthogonality](https://dlmf.nist.gov/18.3)
+
+**Theorem 20.2 (Regular coefficient coordinates and sharp root stability).** Fix $\varepsilon>0$ and the offsets in Theorem 20.1. Let $\mathcal T$ be the chamber of $d-1$ strictly ordered positive ages. For monic real polynomials $Q$ of degree $d-1$, use the signed heat $F_\varepsilon$ defined by the residue formula above on the region where $Q(-\varepsilon u_j)>0$ for all $j$. Where this heat has $d-1$ positive simple zeros, its ordered ages give real analytic coordinates for the coefficients of $Q$. The inverse is the normalized cofactor calibration of Theorem 19.1 followed by monic normalization of the resolvent numerator. This inverse is defined on all of $\mathcal T$.
+
+On a compact family of monic polynomials with all roots real and positive and bounded away from zero, the coefficient-to-age map and its inverse have uniformly bounded derivatives at the designs for all sufficiently small positive $\varepsilon$. This includes designs with repeated roots. At an interior physical center $b_0>a$ of multiplicity $k$, any sufficiently small perturbation $\Delta\mathbf t$ of the ages changes the $k$ complex roots in that cluster by at most $O(\|\Delta\mathbf t\|^{1/k})$. The bound is uniform near the fixed design for small $\varepsilon$ with the other clusters separated. The exponent is sharp for exact perturbed heat matches. At even $k$ there are perturbations with two real zeros in the cluster and perturbations with zero real zeros there. At odd $k$ the constant-polynomial perturbations used below give one real zero there.
+
+**Proof.** For fixed spacing, the ordered simple roots of the signed heat depend analytically on the coefficients by the implicit function theorem. At any schedule in $\mathcal T$, the cofactor weights are analytic by their normalized minor formula. Their signed heat has $d$ zeros including the origin and the prescribed positive ages. The exponential zero bound makes every one simple. At large positive $t$ the sign is that of the lowest-rate residue, which is negative. The even number $d-1$ of positive sign changes gives negative sign immediately to the right of zero, so $F_\varepsilon'(0)<0$. By the expansion of the rational response at infinity this is its coefficient of $b^{-2}$. Its numerator over $T_\varepsilon$ therefore has exact degree $d-1$ and negative leading coefficient. At each pole the numerator is the residue times $T_\varepsilon'(-\varepsilon u_j)$. After division by the negative leading coefficient it is positive at every pole. Monic normalization is analytic because the leading coefficient is nonzero. For the reverse composition, the evaluation matrix of the ages together with zero has one-dimensional kernel by the exponential zero bound, so the uniquely normalized cofactor weights agree with the residue weights. This proves the inverse identities.
+
+Near a member of the compact family the first $d$ Taylor cancellations of $F_\varepsilon$ in $\varepsilon$ hold jointly in the nearby coefficients. They use the same partial fractions identity with $S_0=Q(0)S\ne0$. Hence the scaled heat extends analytically through $\varepsilon=0$. There its positive roots are those of $P(t)/t$ from Theorem 20.1. The map from $Q$ to the monic $P/t$ has an analytic inverse near each design. The constant coefficient of $P/t$ is $d!/Q(0)$, which recovers $Q(0)$, and the other coefficients follow by reversing the factorial formula. The passage from coefficients to ordered simple roots has invertible derivative by the Vandermonde determinant. The implicit function theorem at each limiting design now gives joint analytic dependence of the ages, with invertible coefficient derivative at $\varepsilon=0$. Continuity and compactness give the uniform derivative bounds for the map and its inverse. For $d=1$ the coefficient and age spaces each consist of one point and the statements about root clusters are vacuous.
+
+For the stability bound, a small age perturbation gives a coefficient change of order $\|\Delta\mathbf t\|$. On a neighborhood of a fixed cluster write $Q(b)=(b-b_0)^k A(b)$, where $A$ is bounded away from zero. On the circle of radius $C\|\Delta\mathbf t\|^{1/k}$, for sufficiently large fixed $C$, the polynomial perturbation is strictly smaller than $|Q|$. Rouché's theorem counts exactly $k$ roots there. The coefficient bounds and separation from other clusters give uniform constants for small spacing. To attain the exponent, replace $Q$ by $Q+\delta$ with small real nonzero $\delta$. Pole positivity and the simple positive ages persist. The coefficient coordinate maps give an age displacement comparable to $|\delta|$, and each cluster root satisfies $|b-b_0|^k |A(b)|=|\delta|$. On a sufficiently small real interval the derivative of $(b-b_0)^k A(b)$ has the sign of $(b-b_0)^{k-1}A(b_0)$ on each punctured side. Thus for even $k$ the two choices of sign of $\delta$ give two or zero real roots nearby. For odd $k$ there is one. The cluster lies inside the physical region on the real axis since $b_0>a$. The perturbed positive ages are exact heat matches of the physically realized laws. [DLMF §1.10, Rouché's theorem](https://dlmf.nist.gov/1.10)
+
+### 20.3 Provenance and scope
+
+This section develops the ordinary proof recorded in `port-prescribed-resolvent-zero-design-proof.txt` (SHA-256 `abfbd2916d34ff80bd493b77453dde6900fc79ba4ff39ed82eeebc10921a7283`). The fixed-mass realization and the zero-frequency boundary convention are from the ordinary construction in `port-coalescent-heat-resolvent-separation/proof.txt` (SHA-256 `8cecd5416e42b8af1159fff800b2400cadea6b25b037f291e634d164d0548893`), §§3–4, also used in §19. Theorem 19.1 calibrates residues to fixed heat ages. Here the numerator is prescribed first, and the heat ages are chosen as the positive zeros of the resulting exponential sum. The exact finite-spacing multiplicity includes the DC boundary through the centered response.
+
+The independent review in `port-prescribed-zero-design-audit-20261130/review-result.txt` (SHA-256 `6274a2c010b3c3e4c63a3732dbe8f8fb20310c3be37ea3d8bfba08536f746fc4`) approved the ordinary proof and the coefficient stability result. Its exact replay checked the prescribed multiplicities, counted simple positive heat zeros by Sturm variations for integer-offset fixtures, and verified a double DC zero in an actual two-port pair on masses $(1,4,9,16)$ with strictly positive conductances.
+
+Research priority for the inverse design remains unverified. Formal verification remains open.
+
+## 追加锚（本行以下为增补区）
