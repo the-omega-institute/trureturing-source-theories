@@ -2610,3 +2610,140 @@ The conjugate transfer, Bohr-band bounds and critical scaling are from `wu-conju
 The matching band exponent measures the radius under the change of observable. The Hessian obstruction concerns the ambient cubic entropy relative to its Gibbs Hessian. The unrestricted cubic Gibbs neighborhood and formal coverage of these results remain outstanding. [Wu v1, Remark 3.15][wu]
 
 ## 追加锚（本行以下为增补区）
+
+## 29. Radial cubic entropy and a uniform equal-odds CAR neighborhood
+
+Use finite complex matrices, the ordinary trace, the operator norm $\|\cdot\|$, and the Hilbert–Schmidt norm $\|\cdot\|_2$. For $A>0$ with $\operatorname{Tr} A^3=1$ and $N>0$, the embedded entropy at exponent three is
+
+$$
+F_A(N)=3\operatorname{Tr}\bigl(N^3(\log N-\log A)\bigr)-T\log T,
+\qquad T=\operatorname{Tr}N^3.
+$$
+
+This is the actual mass-normalized entropy in the chart $N=A^{1/2}XA^{1/2}$ of §24. Write $R_F(M;Y)=F(M+Y)-F(M)-\mathrm dF_M[Y]$. In an $A$-eigenbasis with eigenvalues $a_i$, set
+
+$$
+P_A(Y)=\sum_{i,j}(a_i^2+a_i a_j+a_j^2)\log[a_i,a_j]|Y_{ij}|^2,
+\qquad \log[a,a]=1/a,
+$$
+
+where $\log[x,y]=(\log x-\log y)/(x-y)$ for $x\ne y$. Put $Q_A(Y)=3P_A(Y)/2$. For Hermitian $Y$ with $\operatorname{Tr}A^2Y=0$, this is the coefficient of $u^2$ in $F_A(A+uY)$ by §24.1. The mass derivative vanishes by centering. Also $\log[x,y]\ge 2/(x+y)$ by Jensen's inequality on the segment from $x$ to $y$, so $P_A(Y)\ge 3\operatorname{Tr}AY^2$.
+
+**Lemma 29.1 (relative radial estimate).** For any $A>0$, Hermitian $Y$ and $0\le\epsilon\le1/2$ with $-\epsilon A\le Y\le\epsilon A$, put $D_+(U\|V)=\operatorname{Tr}(U(\log U-\log V))-\operatorname{Tr}U+\operatorname{Tr}V$. Then
+
+$$
+(1-14\epsilon)Q_A(Y)
+ \le D_+((A+Y)^3\|A^3)
+ \le (1+14\epsilon)Q_A(Y).
+\tag{29.1}
+$$
+
+If $\operatorname{Tr}A^3=1$, the same upper bound holds for $F_A(A+Y)$.
+
+Proof. Let $N=A+uY$, $0\le u\le1$. The derivative of $D_+(N^3\|A^3)$ is $3\operatorname{Tr}((N^2Y+NYN+YN^2)(\log N-\log A))$ by trace differentiation of $x^3\log x$. For the logarithm integral with parameter $t\ge0$, put $P=A+tI$, $R=P^{-1}$, $W=R^{1/2}YR^{1/2}$ and $S=W(I+uW)^{-1}$. Then $\log N-\log A=u\int_0^\infty R^{1/2}SR^{1/2}\,dt$. The two similarities of $N$ are $R^{1/2}NR^{-1/2}=A+uWP$ and $R^{-1/2}NR^{1/2}=A+uPW$. Expanding the sandwiched derivative gives $3u\int_0^\infty J(u)\,dt$, where
+
+$$
+\begin{aligned}
+J(u)&=\operatorname{Tr}((G_0+uG_1+u^2G_2)S),\\
+G_0&=A^2W+AWA+WA^2,\quad
+G_1=2(AWPW+WPWA+WPAW),\quad G_2=3WPWPW.
+\end{aligned}
+$$
+
+With $b=\operatorname{Tr}A^2W^2$, one has $J(0)=2b+\|A^{1/2}WA^{1/2}\|_2^2$. The order hypothesis gives $\|W\|\le\epsilon$ and $-\epsilon A\le tW\le\epsilon A$, using $tR\le I$ and commutation of $R$ with $A$. In a $W$-eigenbasis $t|w_i|\le\epsilon A_{ii}$ and $A_{ii}^2\le(A^2)_{ii}$. Consequently $t\|W^2\|_2\le\epsilon\sqrt b$, both $\|PW^2\|_2$ and $\|WPW\|_2$ are at most $2\epsilon\sqrt b$, and
+
+$$
+t\left|\operatorname{Tr}\bigl(AW^3(I+uW)^{-1}\bigr)\right|
+ \le \frac{\epsilon b}{1-u\epsilon}.
+$$
+
+For the $G_0$ term use $S-W=-uW^2(I+uW)^{-1}$. The two $A^2$ terms each cost at most $u\epsilon b/(1-u\epsilon)$ by functional calculus in $W$. The $AWA$ term has the same bound by Hilbert–Schmidt Cauchy–Schwarz and $\|A^{1/2}JA^{1/2}\|_2\le\|AJ\|_2$ for Hermitian $J$. For $G_1$, the two terms containing $WPW$ at an end of the product with $A$ cost at most $8\epsilon b/(1-u\epsilon)$ in total, using $\|SA\|_2\le\sqrt b/(1-u\epsilon)$. Cycling the remaining trace gives $2\operatorname{Tr}((A^2+tA)W^3(I+uW)^{-1})$, at cost at most $4\epsilon b/(1-u\epsilon)$. For $G_2$, split the trace into $WPW$ and $PWS$, whose norms are at most $2\epsilon\sqrt b$ and $2\epsilon\sqrt b/(1-u\epsilon)$. Thus
+
+$$
+|J(u)-J(0)|\le\frac{15u\epsilon+12u^2\epsilon^2}{1-u\epsilon}\,b
+ \le 21u\epsilon J(0).
+$$
+
+In the $A$-eigenbasis the integral of $J(0)$ is exactly $P_A(Y)$, since $\int_0^\infty ((a_i+t)(a_j+t))^{-1}\,dt=\log[a_i,a_j]$. This also supplies an integrable majorant. Integrating $3u(1\pm21u\epsilon)$ gives (29.1). For normalized $A^3$, $F_A(N)$ is $D_+(N^3\|A^3)$ minus the nonnegative scalar divergence $T\log T-T+1$. $\square$
+
+**Proposition 29.2 (cubic entropy remainders at two classes of bases).** Assume $\operatorname{Tr}A^3=1$. For Hermitian $H_0,H$, set $M=A^{1/2}(I+H_0)A^{1/2}$, $N=A^{1/2}(I+H)A^{1/2}$, $Y=N-M$, and $\tau=\max(\|H_0\|,\|H\|)$. Assume $\operatorname{Tr}A^2Y=0$. Then
+
+$$
+R_{F_A}(M;Y)\le (1+K\tau)Q_A(Y)
+\tag{29.2}
+$$
+
+under either of the following hypotheses.
+
+- $A=A_1\otimes B$, $M=M_1\otimes B$, with $A_1,B>0$. Set $\kappa=\|A_1\|/\lambda_{\min}(A_1)$, $C=2(3+\kappa)\kappa^2$, and assume $\tau\le\min(1/8,1/(2C))$. Here $K=146+3C+8\sqrt{3\kappa}$.
+- The entries of $H_0$ vanish for $|\log a_i-\log a_j|>B_0$ in the $A$-eigenbasis. Set $k=e^{B_0/2}$ and assume $\tau\le\min(1/8,1/(4k))$. Here $K=174+18k$. A band $B_D$ for $\log D$ with $D=A^3$ gives $B_0=B_D/3$.
+
+In both cases the centered direction may have arbitrary Bohr support. In the physical chart this includes all Wick degrees at least two.
+
+Proof. The relative size of $Y$ at $M$ is at most $\delta=2\tau/(1-\tau)\le4\tau\le1/2$. Put $T_0=\operatorname{Tr}M^3$ and $K_0=3(\log M-\log A)-\log T_0\,I$. Entropy with reference $M^3/T_0$ equals $D_+(N^3\|M^3)$ minus $T\log(T/T_0)-T+T_0$. It vanishes at $M$ with zero derivative and is bounded above by $(1+14\delta)Q_M(Y)$ by (29.1). Changing to the reference $A^3$ adds $\operatorname{Tr}N^3K_0$, whose remainder is
+
+$$
+\operatorname{Tr}((MY^2+YMY+Y^2M+Y^3)K_0).
+\tag{29.3}
+$$
+
+The outer quadratic products in this trace are bounded using $\|M^{\pm1/2}K_0M^{\mp1/2}\|$ against the positive $M^{1/2}Y^2M^{1/2}$. The middle product uses $\|K_0\|$ against $YMY$. In a $Y$-eigenbasis, $-\delta M\le Y\le\delta M$ gives $\operatorname{Tr}|Y|^3\le\delta\operatorname{Tr}MY^2$. Use also $\operatorname{Tr}MY^2\le(1+\tau)\operatorname{Tr}AY^2$.
+
+For the kernel, write $f_{p,t}(x)=x^p/(x+t)$ for $p=0,1,2$. The divided logarithm represents $P_A$ as the integral of the sum of $f_{p,t}$ on the left multiplication leg times $f_{2-p,t}$ on the right multiplication leg. Each is a product of positive operators on separate Hilbert–Schmidt tensor legs, so upper comparisons on the legs multiply.
+
+For a tensor-local base, apply this representation on each ordered pair of spectator eigenspaces, using separate eigenvector indices also at repeated eigenvalues. Each leg is scaled by its own spectator eigenvalue. Inversion gives $f_{0,t}(M_1)\le(1+C\tau)f_{0,t}(A_1)$. For $p=1,2$, put $a=\lambda_{\min}(A_1)$ and $b=\|A_1\|$. Telescoping the powers and using the resolvent identity bounds $\|f_{p,t}(M_1)-f_{p,t}(A_1)\|$ by
+
+$$
+\frac{3\tau b^p+\tau b^{p+1}/(a+t)}{(1-\tau)a+t}
+ \le C\tau\frac{a^p}{a+t}.
+$$
+
+The factor $a^p/(a+t)$ is the minimum eigenvalue of $f_{p,t}(A_1)$, and scaling a leg preserves the relative bound by $f_{p,t}(\lambda X)=\lambda^{p-1}f_{p,t/\lambda}(X)$. Hence $P_M\le(1+C\tau)^2P_A\le(1+3C\tau)P_A$. Log monotonicity and $(1-\tau)^3\le T_0\le(1+\tau)^3$ give $\|K_0\|\le6\ell_0$, where $\ell_0=-\log(1-\tau)\le2\tau$. The spectator factors cancel in the weighted conjugations of $K_0$, and $\operatorname{cond}(M_1)\le3\kappa$ gives the corresponding bound $6\sqrt{3\kappa}\ell_0$. Thus (29.3) is bounded in absolute value by $(12\sqrt{3\kappa}+6+6\delta)\ell_0\operatorname{Tr}MY^2\le (8\sqrt{3\kappa}+6)\tau Q_A(Y)$. The radial and kernel factors give $(1+14\delta)(1+3C\tau)\le1+(140+3C)\tau$.
+
+For the bounded-Bohr base, set $U=(M-A)A^{-1}$. The finite-band similarity estimate in Theorem 28.2, applied with $\log A$, gives $\|U\|\le k\tau$ and $\|A^{-1/2}UA^{1/2}\|=\|H_0\|\le\tau$. Adding $UAU^\ast\le(k\tau)^2 A$ and $tUU^\ast\le t(k\tau)^2 I$ gives $\|(A+tI)^{-1/2}U(A+tI)^{1/2}\|\le k\tau$. On the two kernel legs the relative upper factors for $p=0,1,2$ are $(1-\tau)^{-1}$, $1+\tau$, and $(1+k\tau)^2/(1-\tau)$, respectively. The first follows by inversion, the second from $f_{1,t}(M)=(I+tM^{-1})^{-1}$, and the third by comparing $\|(M+tI)^{-1/2}Mx\|_2^2$ with $\|(A+tI)^{-1/2}Ax\|_2^2$ using $M=(I+U)A$. Their products are at most $1+8k\tau$ since $k\tau\le1/4$, giving $P_M\le(1+8k\tau)P_A$.
+
+For the weighted log bounds with $R=(A+tI)^{-1}$ and $W_t=R^{1/2}(M-A)R^{1/2}$, expand
+
+$$
+\log M-\log A=\sum_{j\ge1}(-1)^{j-1}L_j,\qquad
+L_j=\int_0^\infty R^{1/2}W_t^j R^{1/2}\,dt .
+$$
+
+Writing $W_t=T_tH_0T_t$ for the positive contraction $T_t=A^{1/2}R^{1/2}$ bounds the integrand above and below by $\pm\tau^j RAR$, since the Hermitian middle factor in $W_t^j$ has norm at most $\tau^j$. As $\int_0^\infty RAR\,dt=I$, this justifies termwise integration and bounds $\|L_j\|\le\tau^j$. Each $L_j$ has band $jB_0$, so the two $A^{\pm1/2}$ conjugations have norm at most $(k\tau)^j$. Summing and comparing $A$ with $M$ bounds the two $M^{\pm1/2}$ conjugations of $\log M-\log A$ by $\sqrt{(1+\tau)/(1-\tau)}\,k\tau/(1-k\tau)\le3k\tau$. Log monotonicity and the mass bounds give $\|K_0\|\le12\tau$ and the weighted bounds are at most $15k\tau$. Hence (29.3) costs at most $(30k+18)\tau\operatorname{Tr}MY^2\le(10k+6)\tau Q_A(Y)$. The radial and kernel factors are bounded by $(1+56\tau)(1+8k\tau)\le1+(168+8k)\tau$. This proves (29.2) in both cases. $\square$
+
+**Theorem 29.3 (uniform physical cubic neighborhood).** In the finite equal-odds CAR system at any fixed $0\le\beta<\infty$, there is a $\rho_3(\beta)>0$ such that Wu's physical deficit $\Delta_{3,\beta}(I+H)$ is positive for every nonzero complex Hermitian $H$ with $\operatorname{Tr}DH=0$ and $\|H\|\le\rho_3(\beta)$. It vanishes at $H=0$ and the radius is independent of the number of modes. The same radius works in the finite signed-spin system with actual log odds in $[0,\beta]$ when the full first chaos lies on a single cap-saturating mode. By homogeneity this gives strict positivity off the scalar ray in the corresponding relative neighborhood of that ray.
+
+Proof. Use $A=D^{1/3}$ and $G=A^{1/2}$, and take a one-mode base $X_0=I+H_0$ at the cap. Let $X=I+H$, $Z=X-X_0$ have Wick degrees at least two, and $Y=GZG$. In the active factor $\kappa=e^{\beta/3}$ and $C=2(3+\kappa)\kappa^2$. With $\eta=2/(1+e^{\beta/2})$, Theorem 24.1 gives
+
+$$
+\alpha_3(\beta)Q_A(Y)\le(1-\eta/2)E_3^{(2)}(Z).
+$$
+
+Indeed, the true KMS multipliers for $E_3^{(2)}$ and $\alpha_3 Q_A$ are $(9/8)B_3(v)$ times $\ell$ and $g_3(v)/g_3(\beta)$, respectively, with $B_3(v)=2\cosh(v/6)$. The Bohr estimate for $v\le\ell\beta$ gives a gap $\eta(\ell-1)$ and $\ell-1\ge\ell/2$. Here $g_3(v)=v(\coth(v/6)+\coth(v/3))/18$ with $g_3(0)=1/2$, and $\alpha_3(\beta)=1/(4g_3(\beta))$.
+
+Proposition 28.5 uses the actual pair of rates $2a_j,2b_j$ for the corrected lowering jump and its adjoint, with $a_j=(1+e^{\beta_j})^{-1}$ and $b_j=e^{\beta_j}a_j$. Its cubic energy remainder is at least $(1-\tau-\sqrt{2\sum_j\|[J_j,H_0]\|^2})E_3^{(2)}(Z)$ for $\tau=\max(\|H_0\|,\|H\|)$. Only the active jump can contribute, at cost $\|[J_j,H_0]\|\le2\tau$. Combining with (29.2) yields
+
+$$
+\begin{aligned}
+R_{\Delta_{3,\beta}}(X_0;Z)&\ge(\eta/2-K_5\tau)E_3^{(2)}(Z),\\
+K_5&=147+2\sqrt2+3C+8\sqrt{3\kappa},\qquad
+\tau_*=\min\bigl(1/8,1/(2C),\eta/(4K_5)\bigr).
+\end{aligned}
+\tag{29.4}
+$$
+
+Thus the transverse coefficient is at least $\eta/4$ when $\tau\le\tau_*$.
+
+For a prescribed Hermitian first letter $V$ of norm $|v|$ on the active mode, solve for the centered occupation $W_*(V)$ so that $X_*=I+V+W_*(V)$ is stationary in the occupation direction. Its stationarity equation is real analytic and has strictly positive occupation derivative at Gibbs by the degree-two gap. The phase flip eliminates the mixed coherence and occupation Hessian. The analytic implicit function theorem therefore gives $W_*(V)=O(|v|^2)$. By Theorem 28.1, on the active mode $X^\vee=A_1^{-1/2}X_* A_1 X_* A_1^{-1/2}$ has the same deficit at $s'=3/2$. Its Gibbs mean tends to one and after division by that mean its first letter is $2\cosh(\beta/6)V+O(|v|^2)$, by expanding the product. The centered occupation is $O(|v|^2)$ there. The optimized one-mode quartic $a(3/2,\beta)>0$ in §25 bounds the fourth-order coefficient for every such occupation correction. Using homogeneity gives $\Delta_{3,\beta}(X_*)\ge k_\beta|v|^4$ at small $|v|$, with $k_\beta=\tfrac12 a(3/2,\beta)(2\cosh(\beta/6))^4$. The formula includes the tracial quartic of §25 at $\beta=0$.
+
+Place the active mode first. The degree-preserving Gibbs partial expectation of $Z$ is a centered occupation, and (26.4) reduces the full derivative at $X_*$ to the one-mode derivative against that expectation. This identity holds at $s=3$ by its block calculation with spectator weights $B^3$ and the same mass normalization. Thus the derivative term in (29.4) vanishes. In equal-odds CAR the exterior lift of a passive $U(n)$ rotation preserves $D$ and parity and mixes the corrected jumps unitarily. Both rate sums and the degree eigenspaces are therefore preserved, and any complex first chaos rotates into one mode as in §26. Its norm is at most $\|H\|$ by Gibbs partial expectation followed by the contractive odd projection. This bound also holds for an initially single-mode first chaos in the signed system.
+
+Choose $r_\beta>0$ for the one-mode construction and quartic estimate small enough that $\|X_*-I\|\le2|v|$ there, and take $\rho_3(\beta)=\min(r_\beta,\tau_*/2)$. The endpoint bounds then hold with $X_0=X_*$ and $Z=X-X_*$ transverse. We obtain $\Delta_{3,\beta}(X)\ge k_\beta|v|^4+(\eta/4)E_3^{(2)}(Z)$, positive unless $v=0$ and $Z=0$. Positive rescaling gives the relative neighborhood at the scalar ray. $\square$
+
+### 29.1. Sources and outstanding scope
+
+The radial proof and tensor-local remainder come from `wu-cubic-radial-resolvent-uniform-neighborhood-proof.txt` and use the positive-kernel comparison in `wu-cubic-local-factor-uniform-hessian-proof.txt`. The bounded-Bohr comparison is from `wu-cubic-bounded-bohr-base-unrestricted-direction-proof.txt`. The physical gap and energy use `wu-bohr-uniform-weighted-gap-proof.txt` and `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` as in §§24 and 28. The independent review `wu-cubic-radial-resolvent-review-01a1da1d-20261130/attempt-1/result.json` approved the radial estimate, tensor-local remainder, and physical neighborhood, including the stationary dual quartic and CAR covariance. It replayed a complex eight-mode example. This section records ordinary proofs. [Wu v1](https://arxiv.org/abs/2610.33686v1) · [Conjecture 3.14, (3.54) at S3.E54 and (3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Large perturbations at $s=3$ remain outstanding even in equal-odds CAR. The signed-spin case with arbitrary multimode first chaos still needs a suitable stationary base with a uniform energy commutator budget and a positive optimized deficit. The bounded-Bohr estimate supplies entropy control under its stated base hypothesis. The unrestricted quantifiers in Conjecture 3.14 and formal coverage of §29 remain outstanding.
+
+## 追加锚（本行以下为增补区）

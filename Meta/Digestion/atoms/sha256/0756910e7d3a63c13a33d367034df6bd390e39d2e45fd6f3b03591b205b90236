@@ -1,0 +1,37 @@
+**Lemma 29.1 (relative radial estimate).** For any $A>0$, Hermitian $Y$ and $0\le\epsilon\le1/2$ with $-\epsilon A\le Y\le\epsilon A$, put $D_+(U\|V)=\operatorname{Tr}(U(\log U-\log V))-\operatorname{Tr}U+\operatorname{Tr}V$. Then
+
+$$
+(1-14\epsilon)Q_A(Y)
+ \le D_+((A+Y)^3\|A^3)
+ \le (1+14\epsilon)Q_A(Y).
+\tag{29.1}
+$$
+
+If $\operatorname{Tr}A^3=1$, the same upper bound holds for $F_A(A+Y)$.
+
+Proof. Let $N=A+uY$, $0\le u\le1$. The derivative of $D_+(N^3\|A^3)$ is $3\operatorname{Tr}((N^2Y+NYN+YN^2)(\log N-\log A))$ by trace differentiation of $x^3\log x$. For the logarithm integral with parameter $t\ge0$, put $P=A+tI$, $R=P^{-1}$, $W=R^{1/2}YR^{1/2}$ and $S=W(I+uW)^{-1}$. Then $\log N-\log A=u\int_0^\infty R^{1/2}SR^{1/2}\,dt$. The two similarities of $N$ are $R^{1/2}NR^{-1/2}=A+uWP$ and $R^{-1/2}NR^{1/2}=A+uPW$. Expanding the sandwiched derivative gives $3u\int_0^\infty J(u)\,dt$, where
+
+$$
+\begin{aligned}
+J(u)&=\operatorname{Tr}((G_0+uG_1+u^2G_2)S),\\
+G_0&=A^2W+AWA+WA^2,\quad
+G_1=2(AWPW+WPWA+WPAW),\quad G_2=3WPWPW.
+\end{aligned}
+$$
+
+With $b=\operatorname{Tr}A^2W^2$, one has $J(0)=2b+\|A^{1/2}WA^{1/2}\|_2^2$. The order hypothesis gives $\|W\|\le\epsilon$ and $-\epsilon A\le tW\le\epsilon A$, using $tR\le I$ and commutation of $R$ with $A$. In a $W$-eigenbasis $t|w_i|\le\epsilon A_{ii}$ and $A_{ii}^2\le(A^2)_{ii}$. Consequently $t\|W^2\|_2\le\epsilon\sqrt b$, both $\|PW^2\|_2$ and $\|WPW\|_2$ are at most $2\epsilon\sqrt b$, and
+
+$$
+t\left|\operatorname{Tr}\bigl(AW^3(I+uW)^{-1}\bigr)\right|
+ \le \frac{\epsilon b}{1-u\epsilon}.
+$$
+
+For the $G_0$ term use $S-W=-uW^2(I+uW)^{-1}$. The two $A^2$ terms each cost at most $u\epsilon b/(1-u\epsilon)$ by functional calculus in $W$. The $AWA$ term has the same bound by Hilbert–Schmidt Cauchy–Schwarz and $\|A^{1/2}JA^{1/2}\|_2\le\|AJ\|_2$ for Hermitian $J$. For $G_1$, the two terms containing $WPW$ at an end of the product with $A$ cost at most $8\epsilon b/(1-u\epsilon)$ in total, using $\|SA\|_2\le\sqrt b/(1-u\epsilon)$. Cycling the remaining trace gives $2\operatorname{Tr}((A^2+tA)W^3(I+uW)^{-1})$, at cost at most $4\epsilon b/(1-u\epsilon)$. For $G_2$, split the trace into $WPW$ and $PWS$, whose norms are at most $2\epsilon\sqrt b$ and $2\epsilon\sqrt b/(1-u\epsilon)$. Thus
+
+$$
+|J(u)-J(0)|\le\frac{15u\epsilon+12u^2\epsilon^2}{1-u\epsilon}\,b
+ \le 21u\epsilon J(0).
+$$
+
+In the $A$-eigenbasis the integral of $J(0)$ is exactly $P_A(Y)$, since $\int_0^\infty ((a_i+t)(a_j+t))^{-1}\,dt=\log[a_i,a_j]$. This also supplies an integrable majorant. Integrating $3u(1\pm21u\epsilon)$ gives (29.1). For normalized $A^3$, $F_A(N)$ is $D_+(N^3\|A^3)$ minus the nonnegative scalar divergence $T\log T-T+1$. $\square$
+

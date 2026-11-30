@@ -1,0 +1,18 @@
+## 29. Radial cubic entropy and a uniform equal-odds CAR neighborhood
+
+Use finite complex matrices, the ordinary trace, the operator norm $\|\cdot\|$, and the Hilbert–Schmidt norm $\|\cdot\|_2$. For $A>0$ with $\operatorname{Tr} A^3=1$ and $N>0$, the embedded entropy at exponent three is
+
+$$
+F_A(N)=3\operatorname{Tr}\bigl(N^3(\log N-\log A)\bigr)-T\log T,
+\qquad T=\operatorname{Tr}N^3.
+$$
+
+This is the actual mass-normalized entropy in the chart $N=A^{1/2}XA^{1/2}$ of §24. Write $R_F(M;Y)=F(M+Y)-F(M)-\mathrm dF_M[Y]$. In an $A$-eigenbasis with eigenvalues $a_i$, set
+
+$$
+P_A(Y)=\sum_{i,j}(a_i^2+a_i a_j+a_j^2)\log[a_i,a_j]|Y_{ij}|^2,
+\qquad \log[a,a]=1/a,
+$$
+
+where $\log[x,y]=(\log x-\log y)/(x-y)$ for $x\ne y$. Put $Q_A(Y)=3P_A(Y)/2$. For Hermitian $Y$ with $\operatorname{Tr}A^2Y=0$, this is the coefficient of $u^2$ in $F_A(A+uY)$ by §24.1. The mass derivative vanishes by centering. Also $\log[x,y]\ge 2/(x+y)$ by Jensen's inequality on the segment from $x$ to $y$, so $P_A(Y)\ge 3\operatorname{Tr}AY^2$.
+
