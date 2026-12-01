@@ -1,0 +1,47 @@
+### A.4. Rational bounds on the closed interval
+
+The check below uses exact rational endpoints. The characteristic polynomial of $M$ brackets its larger root between the two displayed rational values $x_0,x_1$, both above $M_{22}$. Since $\Lambda\succeq0$ and $\varepsilon\ge0$, the correction subtracted in $d_\varepsilon$ lies between zero and $\varepsilon |z_0|^2(1+r^2)$. The remaining bounds use the stated formulas for $P$ and $A_Q$ with positive denominators. The pivot inverse entry is $P_{22}/\det P$. Run the block with Python 3 and assertions enabled.
+
+~~~python
+from fractions import Fraction as F
+
+assert __debug__
+epsilon_max, weight = F(1, 10**8), F(9, 8)
+m11, m12, m22 = (F(n, 77438) for n in (388563, 31180, 1554252))
+x0, x1 = F("20.08168355"), F("20.08168356")
+
+def characteristic(x):
+    return (x - m11) * (x - m22) - m12**2
+
+assert m22 < x0 < x1
+assert characteristic(x0) < 0 < characteristic(x1)
+q_lo, q_hi = 1 / x1, 1 / x0
+r_lo, r_hi = m12 / (x1 - m11), m12 / (x0 - m11)
+alpha_lo = 1 / (2*x1 - m11 - m22)
+alpha_hi = 1 / (2*x0 - m11 - m22)
+assert 0 < r_lo <= r_hi and 0 < alpha_lo <= alpha_hi
+d_lo = 1 + r_lo**2/4 + alpha_lo*(1 + r_lo**2) - epsilon_max*weight*(1 + r_hi**2)
+d_hi = 1 + r_hi**2/4 + alpha_hi*(1 + r_hi**2)
+assert d_lo > 1
+tau_lo, tau_hi = 1 / d_hi, 1 / d_lo
+
+p11_lo = 1 - q_hi - tau_hi
+p12_lo, p12_hi = tau_lo*r_lo/4, tau_hi*r_hi/4
+p22_lo = F(1, 4) - q_hi - tau_hi*r_hi**2/16
+p22_hi = F(1, 4) - q_lo + epsilon_max*weight - tau_lo*r_lo**2/16
+det_lo = p11_lo*p22_lo - p12_hi**2
+assert p11_lo > F(1, 100) and p12_lo > 0 and p22_lo > 0
+assert det_lo > F(1, 500)
+p_hi = p22_hi / det_lo
+
+m = [F(311125, 77438) + sign*F(7795, 38719) for sign in (1, -1)]
+ell = [F(1373, 1000) + sign*F(349, 10000) for sign in (1, -1)]
+gram_dets = [u*v - weight for u, v in zip(m, ell)]
+assert all(det > 0 for det in gram_dets)
+a_lo = sum(v/det for v, det in zip(ell, gram_dets))/2 - q_hi - q_hi**2*p_hi
+b_lo = sum(u/det for u, det in zip(m, gram_dets))/2 - epsilon_max**2*weight*p_hi
+c_hi = sum(1/det for det in gram_dets)/2 + q_hi*epsilon_max*p_hi
+assert a_lo > F(3, 50) and b_lo > 0
+assert a_lo*b_lo - weight*c_hi**2 > F(1, 10000)
+print("The t=0 pivot and first input block of Q are positive on [0, 1e-8].")
+~~~

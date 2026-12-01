@@ -1,0 +1,68 @@
+### A.1. Equal inverse quadratics and the output pivot
+
+Use the notation of Section 1 and first eliminate the $A=0$ input pivot. In output grouping the scaled core is
+
+$$
+ K_\varepsilon=\bigoplus_t F(t)-q\mathcal E\mathcal E^\dagger+\varepsilon Z Z^\dagger,\qquad
+ (\mathcal E a)_t=a,\qquad (Za)_t=z_t a .
+$$
+
+On the input-transposed side replace $F(t)$ by $\overline{F(t)}$ and keep both updates. Write $G(t)=F(t)^{-1}$, $g=(r,1)^{\mathsf T}$, and $v=(1,-r/4)^{\mathsf T}$. The kernels on the two sides are spanned by $k_t=G(t)g$ and its conjugate, as in Section 1.1. In scaled coordinates $w=v\otimes f_0$ belongs to both supports because $k_0=(r,4)^{\mathsf T}$. The moments of $z_t/\Delta(t)$ in Section 1.1 give
+
+$$
+ \sum_t z_t G(t)=\sum_t\overline{z_t}G(t)=0
+$$
+
+and the two identities also hold for $\overline{G(t)}$. In particular $\operatorname{ran} Z$ lies in both supports.
+
+Let $\mu=\lambda_{\min}(M)$, $\alpha=(1/q-\mu)^{-1}$, and $h_*=G(0)v=(1,-r)^{\mathsf T}$. Since $h_*$ is perpendicular to $g$, $Mh_*=\mu h_*$. Then
+
+$$
+ y_t=G(t)(\mathbf 1_{t=0}v+\alpha h_*),\qquad Y_t=z_t G(t)
+$$
+
+solve $K_0 y=w$ and $K_0Y=Z$. Indeed $\sum_t y_t=\alpha h_*/q$ and $\sum_tY_t=0$. Replacing $G$ by $\overline G$ gives solutions for $K_0^\Gamma$. Subtracting kernel components to obtain the pseudoinverse solutions preserves contractions against $w$ and $Z$. On either side these contractions are
+
+$$
+ \begin{aligned}
+ w^\dagger K_0^+w &=1+r^2/4+\alpha(1+r^2),\\
+ Z^\dagger K_0^+w &=\overline{z_0}h_*,\\
+ Z^\dagger K_0^+ Z &=\Lambda
+ =\begin{pmatrix}1249/500&349/5000\\349/5000&1249/125\end{pmatrix}.
+ \end{aligned}
+$$
+
+Here $\Lambda=\sum_t|z_t|^2G(t)$ is real by $G(-t)=\overline{G(t)}$ and $|z_{-t}|=|z_t|$. Inversion on the supports with the update $\varepsilon ZZ^\dagger$ gives
+
+$$
+ d_\varepsilon=w^\dagger K_\varepsilon^+w
+ = w^\dagger(K_\varepsilon^\Gamma)^+w
+ =1+r^2/4+\alpha(1+r^2)
+  -\varepsilon |z_0|^2 h_*^{\mathsf T}(I_2+\varepsilon\Lambda)^{-1}h_*.
+$$
+
+On each support, congruence by the inverse positive square root sends the subtraction of $\tau w w^\dagger$ to subtraction of a positive rank-one matrix with sole nonzero eigenvalue $\tau d_\varepsilon$ from the identity. Thus $\tau=1/d_\varepsilon$ is the maximal coefficient on each side, with both ranks dropping from nine to eight. The product $ww^\dagger$ is fixed by input transpose.
+
+The $t=0$ block after subtraction and the blocks coupling from $0$ to $t\in E=(-2,-1,1,2)$ are
+
+$$
+ P=F(0)+(-q+\varepsilon|z_0|^2)I_2-\tau vv^{\mathsf T},\qquad
+ s_t I_2=(-q+\varepsilon z_t\overline{z_0})I_2 .
+$$
+
+Section A.4 gives $P_{11}>1/100$, $\det P>1/500$, and $P_{12}>0$, using indices $1,2$ in the scaled core. Hence $P$ is real positive definite with distinct eigenvalues. For an orthonormal real eigensystem $Pu_j=p_j u_j$ the two graph columns are
+
+$$
+ u_j\otimes\left(\sqrt{p_j} f_0+\sum_{t\in E}\frac{s_t}{\sqrt{p_j}}f_t\right),
+ \qquad j=1,2.
+$$
+
+They realize the pivot $P$, the stated couplings, and the Schur correction $s_t\overline{s_u}P^{-1}$ for $t,u\in E$. Their real input factors make the correction compatible with input transpose. The tail
+
+$$
+ R_{tu}=\mathbf 1_{t=u}F(t)+(-q+\varepsilon z_t\overline{z_u})I_2
+                -s_t\overline{s_u}P^{-1},\qquad t,u\in E,
+$$
+
+and $R^\Gamma$ are positive semidefinite of rank six by the two Schur congruences.
+
