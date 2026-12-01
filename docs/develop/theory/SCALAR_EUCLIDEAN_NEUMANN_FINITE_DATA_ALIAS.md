@@ -277,3 +277,134 @@ The graph calculation starts from the unit-loop lift and its heat multiplier in 
 The independent numerical check took $p=3$, $\tau=1$, $D_0=30$, $\lambda_\ast=1$, one age $0.60$ and one shift $0.37$ through order one. The nodes $0.996,0.998,1.002,1.004$ gave determinant approximately $3.95293609870509\times10^{-23}$ and smallest singular value approximately $4.11971700130497\times10^{-12}$ for the scalar derivative matrix in heat, first resolvent power, second resolvent power and reciprocal order. The example checks the scalar block used in the $24$-parameter graph. The exact existence of full rank follows from §3, and positive-radius equality follows from §§4–7.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 10. Exact mixed observation aliases on a prescribed spherical annulus
+
+**Theorem 10.1 (Full regular DC variation on a fixed spherical annulus).** For every $0<A<B$, fix $\Omega=\{X\in\mathbb R^3:A<|X|<B\}$. The two windows are the entire inner and outer spheres. On each, use the constant profile of surface integral one for both the conormal load and the temperature average. Fix any $\tau>0$ and any common total heat capacity $C_\ast>0$. Write $R(s)$ for the two-port response to $(-\nabla\cdot(k\nabla)+s\rho)u=0$ and $H(t)$ for the two-port heat impulse response at positive time with zero initial temperature. Put $e=(1,1)^\top$ and $B_{\rm reg}=\lim_{s\to0^+}(R(s)-ee^\top/(sC_\ast))$.
+
+There exist a smooth positive radial base conductivity $k_0$ and two fixed interior radial intervals, independent of the observation schedule. For every finite list of distinct positive real shifts $s_l$ with integers $m_l\ge1$, and every finite list of distinct heat ages $t_b>0$, set $d=3(\sum_l m_l+\#\{t_b\})$. Either list may be empty, including when both are empty. There is a $(d+3)$-dimensional affine chart of smooth positive radial conductivities through $k_0$, with $\rho=\tau k$, total capacity exactly $C_\ast$, and perturbations compactly supported in the two intervals. In particular, $k$ and $\rho$ agree throughout fixed collars of both spheres. The chart maps by
+$$
+k\longmapsto \big((R^{(h)}(s_l))_{l,\ 0\le h<m_l},\ (H(t_b))_b,\ B_{\rm reg}\big)
+$$
+as a local real-analytic diffeomorphism at $k_0$. Hence every sufficiently small real symmetric $2\times2$ increment of $B_{\rm reg}$ is attained with every observed matrix equal to its base value, entry by entry. The matching extends to the indicated jets of $R^{-1}$.
+
+For any prescribed $j=(J,-J)^\top$ with $J\ne0$, there is also a $(d+1)$-dimensional chart with the same properties and $D_j=j^\top B_{\rm reg}j$ in place of $B_{\rm reg}$. Any sufficiently small signed gap $\delta$ in ordinary DC dissipation is attainable. The corresponding gap in unit-mass equilibrium dissipation is $C_\ast\delta$. The neighborhoods of attainable increments can depend on the schedule.
+
+**Proof.** Write $r=|X|$, $a=r^2k$ and $Cu=(u(A),u(B))^\top$. Rotations fix the windows and loads. Uniqueness for $s>0$ implies the loaded solution is radial. The radial subspace reduces the homogeneous heat operator, and the load annihilates its orthogonal complement. These claims also follow by replacing each test function against a radial solution by its spherical average. The radial forms and the integrated outward conormal conditions for $I=(I_1,I_2)^\top$ are
+$$
+\begin{aligned}
+E(u,v)&=4\pi\int_A^B a u'\overline{v'}\,dr,
+& M(u,v)&=4\pi\tau\int_A^B a u\bar v\,dr,\\
+(au_I')'&=\tau s a u_I,
+& -4\pi a(A)u_I'(A)&=I_1,\qquad 4\pi a(B)u_I'(B)=I_2.
+\end{aligned}
+$$
+The weak load is $I^\top\overline{Cv}$ on $H^1(A,B)$. Compact embedding in the mass space gives a real mass-orthonormal eigenbasis $u_n$ with eigenvalues $\nu_n\ge0$. Put $v_n=Cu_n$. Boundedness of endpoint evaluation in the form norm, applied to the form-orthonormal basis $u_n/\sqrt{1+\nu_n}$, gives $\sum_n |v_n|^2/(1+\nu_n)<\infty$. Testing the loaded equation and the heat impulse against $u_n$ yields
+$$
+R(s)=\sum_n\frac{v_n v_n^\top}{s+\nu_n},\qquad H(t)=\sum_n e^{-\nu_n t}v_n v_n^\top.
+$$
+The heat series for the solution converges in the form norm before taking its trace at $t>0$. The constant mode is $1/\sqrt{C(a)}$, where $C(a)=4\pi\tau\int_A^B a\,dr$. In the calculation allowing capacity to vary, subtract $ee^\top/(sC(a))$ to define $B_{\rm reg}(a)$. The steady balanced equation gives $au_j'=-J/(4\pi)$ and
+$$
+D_j=E(u_j,u_j)=j^\top B_{\rm reg}j=\frac{J^2}{4\pi}\int_A^B\frac{dr}{a(r)} .
+$$
+The projected spectral expansion gives the middle equality, since $j^\top e=0$. With unit-mass equilibrium mobility $k/C_\ast$, the inverse-mobility energy at the same integrated current is multiplied by $C_\ast$.
+
+*Base conductivity and response derivatives.* Let $L=B-A$, $p_1=1/L$ and $p_2=2/L$. Choose a smooth nondecreasing $p$ equal to $p_1$ on the left third and $p_2$ on the right third, strictly increasing in the middle third. For instance take $p=p_1+(p_2-p_1)\chi(3(r-A)/L-1)$ with $\chi(z)=\eta(z)/(\eta(z)+\eta(1-z))$, where $\eta(z)=e^{-1/z}$ for $z>0$ and zero otherwise. Set $b=c\exp(\int_A^r p)$ and $a_0=b^2$ with $c>0$ chosen by $C(a_0)=C_\ast$. Then $k_0=b^2/r^2$. Choose nonempty intervals $U_i$ with closures strictly inside the respective outer thirds. Use relative perturbations $a=a_0(1+\epsilon f)$ for real $f\in C_c^\infty(U_1\cup U_2)$.
+
+Set $q=b''/b=p'+p^2$ and $y_I=bu_I$ at the base. Then $y_I''=(q+\tau s)y_I$. Differentiating the loaded form and using reciprocity gives $\dot R(s)=\int_A^B f F(s,r)\,dr$, where the bilinear kernel extends meromorphically in $s$ and satisfies
+$$
+ I^\top F(s,r)K=-4\pi\big[(y_I'-py_I)(y_K'-py_K)+\tau s\,y_Iy_K\big].
+$$
+On $U_i$ write $x=r-r_i$ with $r_i\in U_i$, and $\mu_i=\sqrt{p_i^2+\tau s}$. Write $y_I=\sum_{\sigma=\pm1}\alpha_{i,\sigma}^\top I\,e^{\sigma\mu_i x}$. The mixed multiplier is $(\mu_i-p_i)(-\mu_i-p_i)+\tau s=0$, so
+$$
+ F(s,x)=\sum_{\sigma=\pm1} F_{i,\sigma}(s)e^{\sigma 2\mu_i x},\qquad
+ F_{i,\sigma}(s)=-4\pi\,2\mu_i(\mu_i-\sigma p_i)\alpha_{i,\sigma}\alpha_{i,\sigma}^\top. \tag{12}
+$$
+
+*Positive shifts and confluent jets.* At each $s>0$ the two loads identify the solution space by coercivity and its dimension two. Thus the matrices $T_i$ with rows $\alpha_{i,\pm}^\top$ are invertible and analytic near $s$. The first column of $X=T_2T_1^{-1}$ has two nonzero entries. To see this, propagate the positive exponential mode from $U_1$. Its $u=y/b$ and $u'$ start positive and stay positive by $(a_0u')'=\tau s a_0u$. With $v=u'/u$, $g(p)=\sqrt{p^2+\tau s}-p$ and $w=v-g(p)$, one has
+$$
+w'=-(2p+v+g(p))w-g'(p)p'.
+$$
+It starts at zero. Since $g'<0$ and $p'>0$ in the transition, the integrating factor gives $w>0$ beyond it. Hence $y'/y>\mu_2$ on $U_2$ and both right amplitudes are nonzero.
+
+In a linear relation of kernels, pair the jet at $(l,h)$ with a real symmetric matrix under the trace pairing. The rates $\pm2\mu_i(s_l)$ are distinct on each interval and have magnitudes greater than $2p_i$. Differentiating (12) $h$ times gives polynomials of degree at most $h$ at these rates, with top coefficient $F_{i,\sigma}(s_l)(\sigma2\mu_i'(s_l))^h$. Here $\mu_i'=\tau/(2\mu_i)$ and the multipliers in (12) are nonzero. Assuming the other rates are $\pm2p_i$, independence of real exponential polynomials separates the rates. Indeed a relation extends to the real line, where division by the largest remaining exponential and the limit at $+\infty$ force its polynomial to vanish. For the greatest remaining order at a shift, the dual matrix $P$ satisfies $\operatorname{diag}(T_iPT_i^\top)=0$ for both $i$. If $T_1PT_1^\top$ has off-diagonal entry $c_0$, the right diagonal entries are $2c_0X_{k1}X_{k2}$ for $k=1,2$. The first column is nonzero entry by entry, and invertibility gives a nonzero entry in the second column. Hence $c_0=0$. Descend in $h$ at each shift to eliminate the entire positive-shift contribution.
+
+*Analytic dependence and heat residues.* Fix $\pi/2<\vartheta<\pi$ and $r_0>0$. Let $\Gamma$ run inward at angle $-\vartheta$, along the arc of radius $r_0$ through the positive real axis, then outward at angle $+\vartheta$. Rotating the base form $E+sM$ by $e^{-i\arg(s)/2}$ gives real-part control of $E+|s|M$ by $\cos(\vartheta/2)$. Small complex relative coefficient variations in any finite-dimensional affine chart preserve this control and the bounded inverse by the inverse series in the perturbation. Endpoint traces are uniformly bounded in this norm on $\Gamma$ and on compact positive-shift neighborhoods in the sector, since $|s|$ is bounded away from zero. This proves joint holomorphy near the shifts and gives an analytic heat map via
+$$
+ H(t)=\frac{1}{2\pi i}\int_\Gamma e^{st}R(s)\,ds,\qquad
+ G_t(r)=\frac{1}{2\pi i}\int_\Gamma e^{st}F(s,r)\,ds,\qquad
+ \dot H(t)=\int_A^B f(r)G_t(r)\,dr.
+$$
+For the first integral apply $|s+\nu|\ge\cos(\vartheta/2)(|s|+\nu)$ and the weighted trace sum to invert the scalar fractions by residues. The uniform form bounds and the exponential decay justify differentiation and the spatial interchange by Cauchy–Schwarz. The shooting estimates below give pointwise convergence on the test intervals.
+
+For $s=-\kappa^2/\tau$, let $Y_L,Y_R$ solve $Y''=(q-\kappa^2)Y$ with endpoint value one and Robin derivative $Y'=pY$ at $A,B$, respectively. Set $D(\kappa)=Y_L'(B)-p(B)Y_L(B)$. The Wronskian gives $Y_R'(A)-p(A)Y_R(A)=-D(\kappa)$. The Liouville solutions for the two unit loads are $Y_R/(4\pi b(A)D)$ and $Y_L/(4\pi b(B)D)$. The eigenvalues $\kappa_n^2=\tau\nu_n$ of the separated Robin problem are simple by endpoint uniqueness and selfadjointness. The loaded solutions have simple poles in $s$, with residue $bu_n(v_n^\top I)$ for $y_I$, obtained by projecting the loaded equation onto $u_n$.
+
+For the left solution the Volterra formula is
+$$
+Y_L(r)=\cos(\kappa(r-A))+\frac{p(A)}{\kappa}\sin(\kappa(r-A))
+ +\frac{1}{\kappa}\int_A^r\sin(\kappa(r-z))q(z)Y_L(z)\,dz .
+$$
+With $v=|\operatorname{Im}\kappa|$, Gronwall applied after multiplying by $e^{-v(r-A)}$ gives $Y_L=O(e^{v(r-A)})$. Substitution in the integral and differentiation give $Y_L=\cos(\kappa(r-A))+O(e^{v(r-A)}/|\kappa|)$ and $Y_L'=-\kappa\sin(\kappa(r-A))+O(e^{v(r-A)})$. The backward estimates for $Y_R$ follow from the reversed interval. In particular
+$$
+D(\kappa)=-\kappa\sin(\kappa L)+O(e^{vL}).
+$$
+On $|\kappa|=(m+\tfrac12)\pi/L$ for large $m$, $|\sin(\kappa L)|\ge c e^{vL}$ for a fixed $c>0$. For $vL\ge1$ use the hyperbolic sine bound. Otherwise $|\operatorname{Re}\kappa|L$ differs from $(m+\tfrac12)\pi$ by $O(1/m)$. The same lower bound holds on the large-$|s|$ rays of $\Gamma$, where $v$ grows proportionally to $|\kappa|$. On small fixed-radius circles about $m\pi/L$, the sine is bounded away from zero and $v$ is bounded. Rouché's theorem gives one root per circle for large positive integers $m$. The bound at real roots shows all large positive roots are included, and $\kappa_n L=m\pi+O(1/\kappa_n)$.
+
+On $U_1$, the initial-value formula using $\cosh(\mu_1 x)$ and $\sinh(\mu_1 x)/\mu_1$ continues $F(s,x)$ to entire $x$, including at $\mu_1=0$. The shooting bounds on the rays and the large circles give polynomial bounds for local initial values and their spatial derivatives. Consequently $F(s,x)$ there is bounded on compact complex $x$ sets $K$ by $C_K(1+|s|)^C e^{C_K\sqrt{|s|}}$. This gives entire continuation in $x$ for $G_t$. Close the contour by left arcs at radii $((m+\tfrac12)\pi/L)^2/\tau$. The exponential $e^{st}$ makes their integrals vanish locally uniformly in $x$ at every $t>0$, giving a residue sum that includes the pole at zero.
+
+At a sufficiently high pole put $\beta_n=\sqrt{\kappa_n^2-p_1^2}>0$ and take the local branch $\mu_1(-\nu_n)=i\beta_n$. For the double and simple Laurent coefficients $D_{n,\sigma},C_{n,\sigma}$ of $F_{1,\sigma}$, the residue of $e^{st}F$ is
+$$
+ e^{-\nu_n t}\sum_{\sigma=\pm1}e^{\sigma2i\beta_n x}
+ \big[C_{n,\sigma}+(t+\sigma2\mu_1'(-\nu_n)x)D_{n,\sigma}\big]. \tag{13}
+$$
+Both double coefficients are nonzero scalar multiples of $v_n v_n^\top$. Indeed each is $-4\pi\,2i\beta_n(i\beta_n-\sigma p_1)c_{n,\sigma}^2v_n v_n^\top$, where $c_{n,\sigma}$ is the corresponding amplitude of $bu_n$. The two amplitudes are conjugate and nonzero for a real nonzero solution with $\beta_n>0$. On the fixed small $\kappa$ circles the shooting formulas give $y_I=O(1/\kappa_n)$ and $y_I'=O(1)$. Thus (12) gives $F_{1,\sigma}=O(1)$ there. The images in the $s$ plane have length and distance to the enclosed pole comparable to $\kappa_n$. Laurent coefficient integrals bound $C_{n,\sigma}=O(\kappa_n)$ and $D_{n,\sigma}=O(\kappa_n^2)$. The high residues therefore sum absolutely locally uniformly in complex $x$ and are $O(1+|x|)$ for real $x$. The finitely many low residues are exponential polynomials with real, imaginary or zero rates. At $\mu_1=0$ the entire initial-value formula and its first $s$ derivative for the double pole give a polynomial.
+
+In a pointwise kernel relation on $U_1$ containing a finite sum of real exponential polynomials and heat kernels paired with symmetric $N_b$, analytic continuation gives the identity on the whole real line. Divide successively by the fastest real exponentials as $x$ tends to the appropriate infinity to eliminate the nonzero real rates, using the polynomial growth of the oscillatory terms. Take the Fourier transform of the remaining tempered identity. At $+2\beta_n$ the point-mass derivative comes solely from the $x$ coefficient of (13). Indeed $\mathcal F[x e^{i\omega x}]=2\pi i\,\delta'(\xi-\omega)$ with kernel $e^{-i\xi x}$, and a smooth test supported near the isolated frequency, zero there with derivative nonzero, isolates that coefficient. The absolute polynomially weighted convergence permits taking the transform term by term. Distinct high frequencies are disjoint from the finitely many low frequencies. Since $\mu_1'(-\nu_n)$ and the scalar in $D_{n,+}$ are nonzero, we get
+$$
+ \sum_b e^{-\nu_n t_b} v_n^\top N_b v_n=0 \qquad\text{for all sufficiently large }n. \tag{14}
+$$
+
+Put $R_n=Y_L(B,\kappa_n)$ so that $v_n=Z_n(1/b(A),R_n/b(B))^\top$ for a nonzero normalization $Z_n$. The real Volterra estimate gives $R_n=(-1)^m+O(1/\kappa_n)$ with both parities recurring. For $Y=Y_L(\cdot,\kappa_n)$,
+$$
+ [Y'^2+(\kappa_n^2-q)Y^2]'=-q'Y^2.
+$$
+Insert the uniform cosine approximation and integrate the oscillatory part of $q'\cos^2(\kappa_n(r-A))$ by parts. This gives $\int_A^B q'Y^2\,dr=(q(B)-q(A))/2+O(1/\kappa_n)$. The Robin conditions and $q=p_i^2$ at the endpoints give
+$$
+ R_n^2=1-\frac{p_2^2-p_1^2}{2\kappa_n^2}+O(\kappa_n^{-3}).
+$$
+In (14) divide by $Z_n^2$ times the exponential at the earliest remaining age. The corresponding quadratic $\alpha+2\beta R_n+\gamma R_n^2$ is exponentially small in $\nu_n$ because the later-age quadratic factors stay bounded. When only one age remains it is zero. The two parity limits give $\beta=0$ and $\alpha+\gamma=0$. Multiplication by $\kappa_n^2$ and the nonzero second-order correction give $\gamma=0$ and therefore $\alpha=0$. The three coefficients are $N_{11}/b(A)^2$, $N_{12}/(b(A)b(B))$ and $N_{22}/b(B)^2$, respectively. Induction by age eliminates all heat dual matrices.
+
+*The full regular DC derivative.* For varying coefficients let $L_a(u)=M(u,1)$. The form obtained by adding $L_a(u)L_a(\bar v)/C(a)$ to $E$ is coercive at the real base by the weighted Poincaré inequality. Its sum with $sM$ has a holomorphic inverse for small complex chart changes and small $s$. For the right-hand side $I^\top\overline{Cv}-(e^\top I)L_a(\bar v)/C(a)$, testing with $1$ shows the solution has zero mass mean. Adding $(e^\top I)/(sC(a))$ gives the original loaded solution for $s\ne0$. Hence $B_{\rm reg}$ is analytic in the chart and its derivative is the finite Laurent coefficient of $\dot R(s)$ at zero. Extracting that coefficient by a small circle about zero commutes with integrating the smooth kernel on the test intervals.
+
+On $U_i$ put $b_i=b(r_i)$ and $e_1=(1,0)^\top$. The pole of $y_I$ is $b(r)(e^\top I)/(sC_\ast)$, so $\alpha_{i,+}=b_ie/(sC_\ast)+O(1)$ and $\alpha_{i,-}=w_i+O(s)$. Integrate the radial equation from $A$ to $r_i$ and take its finite term to obtain
+$$
+ b_i u_I'(r_i)=
+ \frac{-I_1/(4\pi)+(\tau/C_\ast)(e^\top I)\int_A^{r_i}a_0}{b_i}+O(s).
+$$
+Equate this with $(\mu_i-p_i)\alpha_{i,+}^\top I+(-\mu_i-p_i)\alpha_{i,-}^\top I$ and use $\mu_i-p_i=\tau s/(2p_i)+O(s^2)$. Then
+$$
+ w_i=\frac{e_1+\theta_i e}{8\pi p_i b_i},\qquad
+ \theta_i=\frac{4\pi\tau}{C_\ast}\left(\frac{b_i^2}{2p_i}-\int_A^{r_i}a_0\right).
+$$
+Between $r_1$ and $r_2$, the derivative of $b^2/(2p)-\int_A^r a_0$ equals $-b^2p'/(2p^2)$. Thus $\theta_1>\theta_2$.
+
+Equation (12) has $2\mu_i(\mu_i-p_i)=\tau s+O(s^2)$. The residue of $F_{i,+}$ is $A_i=-4\pi\tau b_i^2 ee^\top/C_\ast^2$. The finite coefficient of (12) on $U_i$ is
+$$
+ e^{2p_i x}\big[Q_i+(\tau/p_i)x A_i\big]-16\pi p_i^2 e^{-2p_i x}w_iw_i^\top, \tag{15}
+$$
+where $Q_i$ is a constant symmetric matrix. The term linear in $x$ is the product of the simple pole and the first $s$ derivative of the spatial exponential. The negative mode is regular at zero. The capacity derivative has kernel $4\pi\tau b^2=4\pi\tau b_i^2 e^{2p_ix}$.
+
+Take any real dual relation among all the observation derivatives, $\dot B_{\rm reg}$ and $\dot C$. Smooth bumps give pointwise identities on both $U_i$. The heat argument eliminates its age terms using (15) and (12) as the real exponential polynomials on $U_1$. The confluent-jet argument then eliminates the shift terms. Pair (15) with the remaining symmetric DC matrix $N$. The coefficient of $x e^{2p_i x}$ forces $e^\top Ne=0$. The two negative-rate coefficients give $(e_1+\theta_i e)^\top N(e_1+\theta_i e)=0$. Subtracting and using $\theta_1\ne\theta_2$ gives $e_1^\top Ne=0$ and then $e_1^\top Ne_1=0$. As $e,e_1$ span $\mathbb R^2$, $N=0$. The remaining capacity coefficient vanishes since its kernel is positive.
+
+*Exact matching.* The augmented derivative is onto by finite-dimensional duality. Choose preimages $f_z$ of a basis of the $d+3$ data coordinates with capacity coordinate zero. In $a=a_0(1+\sum_z x_z f_z)$, capacity is exactly $C_\ast$ since it is affine and each $f_z$ has zero capacity derivative. Small parameters give smooth positive coefficients. The perturbation support stays compactly inside $U_1\cup U_2$. The real-analytic inverse function theorem gives local exact matching at every sufficiently small symmetric target increment of $B_{\rm reg}$. Projecting the augmented derivative onto observations, capacity and $j^\top B_{\rm reg}j$ likewise gives preimages for the smaller chart, since $N\mapsto j^\top Nj$ is surjective. For instance, in the full chart the increment $\delta jj^\top/\|j\|^4$ gives the signed dissipation gap $\delta$. Positivity of $R(s)$ for $s>0$ follows from the positive loaded form and independence of the two endpoint evaluations. The identity $R_1^{-1}-R_0^{-1}=R_1^{-1}(R_0-R_1)R_0^{-1}$ preserves the order of vanishing of the measured jets.
+
+The construction also allows constant conductivity within each collar. Interpolate $\log b$ to $\log(c_A r)$ near $A$ and $\log(c_B r)$ near $B$ for positive $c_A,c_B$, outside the test intervals and the transition, then rescale $b$ to fix capacity. The transfer and the difference of the two $\theta_i$ use only the region between the test intervals. At the endpoints $p(A)=1/A$, $p(B)=1/B$ and $q(A)=q(B)=0$. The energy identity for $Y$ then gives $R_n^2=1+(A^{-2}-B^{-2})/\kappa_n^2+O(\kappa_n^{-3})$, again with a nonzero second-order term. The heat-rank proof and the inverse argument apply to this fixture as well.
+
+## 11. Observation scope and provenance of the annulus result
+
+Theorem 10.1 supplies the fixed-domain and fixed-window instance posed in §8 for every spherical annulus with the specified profiles. Those profiles act on degree zero alone. A full-boundary Calderón map permits arbitrary spatial input patterns. The generic-current question cited in §8 concerns one generic current and its entire boundary voltage. Even the full spatial voltage for either constant input in Theorem 10.1 is constant on each sphere. The annulus result concerns finite positive heat ages and positive-shift jets. A balanced DC voltage difference directly gives $D_j$, and an exact balanced heat waveform on an open positive-time interval gives $D_j$ by analyticity and the integral in §8. [Alberti–Poletti–Sanna–Santacesaria, arXiv:2608.14324v2, §1.5](https://arxiv.org/pdf/2608.14324v2)
+
+The 1 December 2026 annulus proof established exact matching with a prescribed balanced dissipation gap. An independent audit verified the high radial residue analysis and derived the full regular DC rank in (15). The original SymPy replay checked the Liouville kernels, transfer congruence, confluent leading coefficients, heat residues and endpoint-energy identity. A separate exact calculation checked the zero-shift multiplier, the finite flux determining $w_i$ and the determinant $2(\theta_2-\theta_1)$ of the three DC pairings. The contour bounds, spectral asymptotics and functional independence are proved in §10.
+
+## 追加锚（本行以下为增补区）
