@@ -1,0 +1,25 @@
+### 1.2. Product charts and the linear constraints on the tail
+
+In the remainder, $k$ means the restricted kernel with input components $k_h=k_h^{\rm R}+i k_h^{\rm I}$. The paired kernel equations for $a\otimes b$ are $k^\dagger(a\otimes b)=0$ and $(\overline k)^\dagger(\overline a\otimes b)=0$. Their rows on $b$ are $x-iy$ and $x+iy$, where
+
+$$
+x=\sum_h\bigl(\operatorname{Re}(a_h)k_h^{\rm R}+\operatorname{Im}(a_h)k_h^{\rm I}\bigr),
+\qquad
+y=\sum_h\bigl(\operatorname{Re}(a_h)k_h^{\rm I}-\operatorname{Im}(a_h)k_h^{\rm R}\bigr).
+$$
+
+Thus both equations amount to $xb=yb=0$. Each of the seven charts in Section 3 uses zero-based positions in the respective input and output lists. It anchors one input component to $1$ and uses the first two parameters for the real and imaginary parts of the other component. Write $b=v+i\varepsilon w$ with $v,w$ real. For the ordered free pair, use the next two parameters for $v$, and $(0,\text{fifth parameter})$ for $w$. Complete both vectors by solving the two homogeneous row equations at the pivot pair. Specifically, for a pivot pair $(j,k)$ and free values $d_\ell$, put $X=-\sum_{\ell}x_\ell d_\ell$, $Y=-\sum_{\ell}y_\ell d_\ell$ over the free pair and $D_{jk}=x_jy_k-x_ky_j$. The remaining entries are $(Xy_k-Yx_k)/D_{jk}$ and $(x_jY-y_jX)/D_{jk}$. The certificate bounds all seven minors away from zero and proves positivity of the first free $v$ coordinate of every atom throughout the box. Hence each atom is nonzero.
+
+Use the ordered real input Hermitian basis $E_{11},E_{22},E_{12}+E_{21},i(E_{12}-E_{21})$ with matrix units numbered $1,2$. For each input basis member, use ten coordinates of a real symmetric output matrix (four diagonals then six lexicographic strict upper entries) and six coordinates of an imaginary skew output matrix (the same strict upper order, as real coefficients of $i$). Stack all 40 symmetric coordinates before all 24 skew coordinates, preserving input basis order within each part. These two parts correspond to the even and odd parts under output transpose. Divide the odd coordinates by $\varepsilon$ at positive $\varepsilon$. For a charted atom the input coefficients are the two squared moduli followed by the real and imaginary parts of the upper off-diagonal entry of $aa^\dagger$. Its even output factor and its scaled odd real skew factor are
+
+$$
+ vv^{\mathsf T}+\varepsilon^2ww^{\mathsf T},\qquad
+ wv^{\mathsf T}-vw^{\mathsf T}.
+$$
+
+For the target the even part uses the real entries of the diagonal input blocks $R_{hh}$ and the two real coordinate components of the upper off-diagonal input block. Its scaled odd part consists of the strict upper imaginary entries of $U_h$ and zeros in the other input components. These formulae define the scaled maps continuously at $\varepsilon=0$.
+
+Let $S$ be Hermitian with $Sk=0$ and $S^\Gamma\overline k=0$. Conjugating the second equation gives $S^{\mathsf T_{\rm out}}k=0$, so each parity annihilates $k$. For the odd part there is a second linear constraint. Let $\mathcal W$ be the three-dimensional real span of $(t^j/\Delta(t))_{t\in E}$ for $j=0,1,2$. Both rows $x,y$ lie in $\mathcal W$ and are independent in every chart on the box. Thus the projections of $v$ and $w$ onto $\mathcal W$ lie on a common real line and the compression of $wv^{\mathsf T}-vw^{\mathsf T}$ to $\mathcal W$ vanishes. For the target only the diagonal input blocks can contribute to the odd part, as the upper off-diagonal block is output-diagonal. In each of the two diagonal blocks the real skew matrix annihilates both $k_h^{\rm R}$ and $k_h^{\rm I}$ by the odd kernel equation. These nonzero even and odd vectors in $\mathcal W$ are independent. Its compression to $\mathcal W$ is therefore a real skew form of order three with a kernel of dimension at least two, which forces the form to vanish.
+
+The two real constraint matrices use the real and imaginary entries of $Sk$. For the odd part they also use the evaluations of the four output skew forms on the three pairs of spanning moment vectors of $\mathcal W$, in increasing degree order within each pair. The interval elimination in Section 3 certifies ranks at least $15$ and $16$ for the even and odd constraint matrices, respectively. The common real linear space $\mathcal S$ for the even and scaled odd coordinates thus has dimension at most $(40-15)+(24-16)=33$. The constraints hold for the target and the charted atoms at positive $\varepsilon$ and extend to zero by continuity. They also hold on an open neighborhood of the parameter center where all seven minors are nonzero.
+

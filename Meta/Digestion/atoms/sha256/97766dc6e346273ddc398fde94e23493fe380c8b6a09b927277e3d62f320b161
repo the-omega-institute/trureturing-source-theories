@@ -1,0 +1,14 @@
+**Theorem 1.1 (Pure-product length and preparation outcomes).** For every real $0\le\varepsilon\le10^{-8}$, both $H_\varepsilon$ and $H_\varepsilon^\Gamma$ are positive semidefinite of rank $14$, and $H_\varepsilon$ has complex operator Schmidt rank $3$ and pure-product length $14$. The marginal $N$ is positive definite, and the least number of outcomes for $J_\varepsilon$ with rank-one effects is $14$. In the displayed physical bases the triangle products satisfy
+
+$$
+ B_{01}B_{12}B_{20}=\frac{i}{2500},\qquad
+ \operatorname{Im}\bigl((C_\varepsilon)_{-2,0}(C_\varepsilon)_{0,2}(C_\varepsilon)_{2,-2}\bigr)
+ =\frac{31\varepsilon q(156500q-23343\varepsilon)}{15625000}.
+$$
+
+For every real $0\le\varepsilon\le10^{-8}$, the least number $m$ of outcomes allowing effects of arbitrary rank with pure preparations satisfies $10\le m\le14$. The output triangle has strictly positive imaginary part for $0<\varepsilon\le10^{-8}$ and is real at $\varepsilon=0$.
+
+**Proof.** Fix $\varepsilon$ in the closed interval. The Rayleigh quotient at the second coordinate and the maximum absolute row sum of $M$ give $20<\lambda_{\max}(M)<25$, so $1/25<q<1/20$. Since $M_{22}-M_{11}>M_{12}>0$ with indices $1,2$, the formula for $r$ gives $0<r<1$. The squared moduli of the five coefficients of $z_t/\Delta(t)$ sum to $40$, and $0<\Delta(t)\le1/4$ with strict inequality for $t\ne0$. Hence $\|z\|^2<5/2$. Since $\varepsilon\|z\|^2\le1/40000000<q$, every off-diagonal entry of $C_\varepsilon$ is nonzero. The triples $(I_3,A,B)$ and $(I_5,T,C_\varepsilon)$ are independent over $\mathbb C$, so the complex operator Schmidt rank, or realignment rank, is three. Multiplication gives the input triangle. Expanding the three factors $-q+\varepsilon z_t\overline z_u$ along the output triangle gives the displayed imaginary part. The cubic coefficient is real. The bounds on $q$ and $\varepsilon$ give the strict sign for positive $\varepsilon$.
+
+The simple spectra of $A$ and $T$ turn the triangle products into obstructions to realifying the corresponding triples. If a unitary took a triple to real matrices, one could diagonalize the image of $A$ or $T$ by a real orthogonal change of basis. Eigenbasis rephasings leave each triangle product unchanged, and a permutation only relabels the triangle. A triple of real matrices has real triangle products. An invertible congruence taking the triple to real matrices would take the identity to a real positive definite matrix. Whitening that image by its real inverse square root would give a unitary realification. These arguments apply to the input throughout the interval and to the output for strictly positive $\varepsilon$.
+

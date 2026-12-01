@@ -1,0 +1,18 @@
+### 1.4. Choi normalization
+
+Since $\operatorname{Tr}T=0$ and $\operatorname{Tr}C_\varepsilon=1/10-5q+\varepsilon\|z\|^2>-3/20$,
+
+$$
+N=5I_3+\operatorname{Tr}(C_\varepsilon)A
+ =\operatorname{diag}\bigl(5,5+\operatorname{Tr}C_\varepsilon,5+4\operatorname{Tr}C_\varepsilon\bigr)\succ0.
+$$
+
+Thus $\operatorname{Tr}_{\rm out}J_\varepsilon=I_3/3$. The invertible input congruence preserves operator Schmidt rank and both PPT ranks, using its conjugate on the input-transposed operator. A physical term $X\otimes bb^\dagger$, with $X\succeq0$ and $b\ne0$, corresponds to
+
+$$
+E_b=\|b\|^2(N^{-1/2}XN^{-1/2})^{\mathsf T},\qquad
+\sigma_b=bb^\dagger/\|b\|^2.
+$$
+
+The marginal condition gives $\sum_j E_{b_j}=I_3$. The correspondence is invertible term by term, with the rank of the effect unchanged. This gives the exact rank-one outcome count, and the upper bound $m\le14$ for arbitrary effects.
+

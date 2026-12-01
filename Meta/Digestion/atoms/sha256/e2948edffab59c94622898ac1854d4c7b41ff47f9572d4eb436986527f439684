@@ -1,0 +1,19 @@
+### 1.3. Uniform interval inversion and reconstruction
+
+Let $P$ be the coordinate projection in Section 3. Use the rational center $c$ there, fixing positions $14,23$ of the flattened 35-parameter vector to their center values. For the resulting 33 unknowns $u$ write $F_\varepsilon(u)$ for the seven-atom sum in the 64 coordinates above, $\tau_\varepsilon$ for the target, and $g_\varepsilon(u)=P(F_\varepsilon(u)-\tau_\varepsilon)$. With $\rho=10^{-7}$ take the closed supremum-norm ball of radius $\rho$ about the free part of $c$. Form the outward interval Jacobian of $g$ at $c$ and $\varepsilon=10^{-8}$, take its matrix of exact rational midpoints, and invert that matrix over the rationals to obtain $L$.
+
+For every $\varepsilon\in[0,10^{-8}]$, the interval replay proves
+
+$$
+\frac{\|L g_\varepsilon(c)\|_\infty}{\rho}\le\frac{67341151}{10^8},
+\qquad
+\sup_{\|u-c\|_\infty\le\rho}\|I-LDg_\varepsilon(u)\|_\infty
+ \le\frac{20415161}{10^8}.
+$$
+
+The matrix norm is maximum absolute row sum. The sum of the two bounds is $87756312/10^8<1$. For each fixed $\varepsilon$, the map $u\mapsto u-Lg_\varepsilon(u)$ maps the closed ball into itself by the mean-value inequality. It contracts there with factor at most $20415161/10^8$. Its unique fixed point in the ball solves $g_\varepsilon=0$ because $L$ is invertible. This constructs parameters for each real $\varepsilon$ in the interval, with all bounds taken on the whole interval at once.
+
+Since $DF_\varepsilon(c)$ has image in $\mathcal S$ and $P DF_\varepsilon(c)=Dg_\varepsilon(c)$ is invertible by the same derivative bound, the restriction of $P$ to $\mathcal S$ is onto $\mathbb R^{33}$. The dimension bound makes it injective. The full residual lies in $\mathcal S$ and has zero projection, so it is zero. Multiplying the odd coordinates by $\varepsilon$ gives the equality of physical operators even at $\varepsilon=0$. At the fixed point the tail is therefore the exact sum of seven pure-product terms.
+
+Apply $D^{-1}$ to the two-dimensional input factors in the tail and in the two second-pivot products, and embed them in the last two physical input lines. The five first-pivot products are already in the physical frame. These fourteen nonzero pure-product terms sum to $H_\varepsilon$. Rank subadditivity gives at least fourteen summands in every pure-product decomposition.
+
