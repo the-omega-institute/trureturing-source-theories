@@ -1,0 +1,4 @@
+### 12.4. From moving endpoints to uniform convergence
+
+Recover a minimizing triple for the upper limit. For the lower limit take admissible curves with currents within $o(1)$ of the infimum of $E_\varepsilon$. The upper construction bounds their actions. On a subsequence realizing a finite lower limit, §12.1 gives an admissible limit with the projected endpoints and cost at least $D(x_0,x_1)^2$. This proves moving-endpoint convergence of squared rescaled distances and hence of distances. If (10.3) failed, some sequence of endpoint pairs would have error bounded away from zero. A subsequence of their projections converges in the compact $\Delta_q\times\Delta_q$, contradicting moving-endpoint convergence and joint continuity of $D$. Fixed leaf–leaf edges are allowed because their currents vanish in the lower bound and recovery uses only slow and fast hub edges.
+

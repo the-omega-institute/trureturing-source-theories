@@ -1,0 +1,6 @@
+## 15. Sources for the direct hub extension
+
+The physical convention and the feasible star cycloid are from Theorems 2.1 and 3.1 of Theory #185. [Pinned manuscript at #185](https://github.com/the-omega-institute/trureturing-source-theories/blob/b6db07e53c975eea803dfeef0da46af03c76defc/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md)
+
+The closed-simplex slow mobility comparison, incidence formulation and boundary connector without hub–hub edges are from Theorem 6.1 of Theory #186. When every fast component is a singleton, (11.1) recovers its slow action. [Pinned multi-hub proof at #186](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3dcb187fd3379677d238b432da7ebfec4f6314f/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md#6-logarithmic-mean-transport-with-several-vanishing-hubs)
+

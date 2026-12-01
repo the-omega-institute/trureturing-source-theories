@@ -418,3 +418,303 @@ The finite-star proof in §§2–4 supplies the mobility estimates, endpoint rec
 An independent audit derived the finite-chain normalization, current minimum with active-component constraints, weak lower bound and strong recovery, and the exact cycloid coefficients and harmonic endpoint matching. The proof applies to fixed connected bipartite graphs with common vanishing scale $\varepsilon$ and arbitrary fixed positive $r_h$. The explicit two-hub distance formula uses cycloid feasibility.
 
 ## 追加锚（本行以下为增补区）
+
+## 10. Logarithmic-mean transport with direct hub edges
+
+Let $G$ be a fixed finite undirected graph with nonempty vertex classes $B$ and $H$. A leaf means a vertex $i\in B$ with fixed physical mass $m_i>0$. A hub $h\in H$ has physical mass $\varepsilon r_h$, with $r_h>0$ fixed. Each edge has a fixed positive conductance $c_e$. Write $E_s,E_f,E_b$ for the leaf–hub, hub–hub and leaf–leaf edges, respectively. Let $C$ range over the connected components of $(H,E_f)$, including singleton hubs. The **slow quotient graph** has vertices $B$ and the components $C$, and edges induced by $E_s$, retaining multiplicities.
+
+Use probability coordinates $P=(p,z)$ in the closed simplex $\Delta$. Define $x=\pi P=(p,Z)$, with $Z_C=\sum_{h\in C}z_h$. The quotient $\Delta_q=\pi\Delta$ is the full probability simplex on $B$ and the components $C$. Use signed incidence with $+$ at the leaf of every leaf–hub edge, $-$ at its hub, and arbitrary fixed signs on the other edges. Write $B_s,B_f,B_b$ for the incidence matrices. The continuity equation for the respective currents $j,k,l$ is
+
+$$
+\dot P=B_sj+B_fk+B_bl.
+$$
+
+Set $A=\pi B_s$ and $A_b=\pi B_b$, extending $\pi$ linearly to vertex vectors. The leaf entries of $Aj$ are $\sum_h j_{ih}$, and its component entries are $-\sum_{h\in C}\sum_i j_{ih}$, with sums over incident edges. Also $\pi B_f=0$.
+
+Use the physical mass convention of §1. The logarithmic mean $\Lambda(a,b)$ is $(b-a)/(\log b-\log a)$ on positive unequal inputs, $a$ on the diagonal and zero when either input is zero. The integral formula $\int_0^1a^{1-s}b^s\,ds$ gives monotonicity and homogeneity. The squared physical distance $d_\varepsilon^2$ is the infimum of
+
+$$
+\int_0^1 \sum_{e=uv}\frac{J_e^2}{c_e\Lambda(P_u/m_u^\varepsilon,P_v/m_v^\varepsilon)}\,dt
+$$
+
+over absolutely continuous states $P$ with prescribed endpoints and measurable currents $J=(j,k,l)$ satisfying the continuity equation almost everywhere. Here $m_i^\varepsilon=m_i$ and $m_h^\varepsilon=\varepsilon r_h$. Count each edge once and use $0^2/0=0$, with cost $+\infty$ for nonzero current at zero mobility.
+
+**Theorem 10.1 (Uniform quotient limit for a connected slow graph).** Assume the slow quotient graph is connected. For $x=(p,Z)$ and velocity $v$, set $\kappa_{ih}=c_{ih}/r_h$ and
+
+$$
+\begin{aligned}
+\alpha_h(j_h)&=\left(\sum_{i:ih\in E_s}\frac{j_{ih}^2}{\kappa_{ih}}\right)^{1/2},\\
+g(Z,v)&=\min_{Aj=v}\sum_C\frac{\bigl(\sum_{h\in C}\alpha_h(j_h)\bigr)^2}{Z_C}.
+\end{aligned}
+\tag{10.1}
+$$
+
+Here $j_h$ comprises the slow currents incident to $h$, with norm zero for the empty tuple. The sum defining $\alpha_h$ is over the edges incident to that hub. Use the same zero-denominator convention and take an infeasible minimum to be $+\infty$. Then
+
+$$
+D(x_0,x_1)^2=\min_{x\in\operatorname{AC}([0,1];\Delta_q)}\int_0^1g(Z(t),\dot x(t))\,dt,
+\qquad x(0)=x_0,\quad x(1)=x_1,
+\tag{10.2}
+$$
+
+defines a finite continuous metric with attained minima. For $L=\log(1/\varepsilon)$,
+
+$$
+\sup_{X,Y\in\Delta}
+\left|\frac{d_\varepsilon(X,Y)}{\sqrt{\varepsilon L}}-D(\pi X,\pi Y)\right|
+\longrightarrow 0.
+\tag{10.3}
+$$
+
+In particular the rescaled distance converges to $D(x_0,x_1)$ at arbitrary moving physical endpoints whose projections converge to $x_0,x_1$. Individual endpoint hub probabilities can vary arbitrarily within those constraints. Distinct limiting projections have a strictly positive distance coefficient. Equality of all leaf probabilities and all hub component totals characterizes the fibers collapsed at this scale. The action is derived in §11 and the limit is proved in §12.
+
+## 11. Group-norm action and allocation
+
+**Proposition 11.1 (Group norm, dual action and measurable minimizers).** Formula (10.2) is equivalent to minimizing
+
+$$
+E_0(x,z,j)=\int_0^1\sum_{ih\in E_s}\frac{j_{ih}^2}{\kappa_{ih}z_h}\,dt
+\tag{11.1}
+$$
+
+over the same paths $x$, with measurable $z,j$ satisfying $z_h\ge0$, $\sum_{h\in C}z_h=Z_C$ and $Aj=\dot x$ almost everywhere. For prescribed $Z_C,j$, write $N_C=\sum_{h\in C}\alpha_h(j_h)$. If $Z_C,N_C>0$, the unique minimizing split is
+
+$$
+ z_h=Z_C\,\frac{\alpha_h(j_h)}{N_C}.
+\tag{11.2}
+$$
+
+If $N_C=0$, every feasible split is optimal. For $Z_C=0$, only zero currents in that component have finite cost. The dual formula is
+
+$$
+g(Z,v)=\sup_\phi\left[2\phi\cdot v-
+\sum_C Z_C\max_{h\in C}\sum_{i:ih\in E_s}\kappa_{ih}(\phi_i-\phi_C)^2\right],
+\tag{11.3}
+$$
+
+where the innermost sum again runs over the edges incident to $h$. The effective velocity domain is the image of $A$ restricted to edges with $Z_C>0$ at their component endpoint. Equivalently $v$ sums to zero on each connected component of that active graph, including isolated vertices. These formulas apply to disconnected slow quotient graphs as well.
+
+*Proof.* Only $x$ has a time derivative in the admissibility condition of (11.1). At finite cost the norms vanish at zero allocation. Cauchy–Schwarz over the positive $z_h$ gives
+
+$$
+\sum_{h\in C}\frac{\alpha_h(j_h)^2}{z_h}\ \ge\ \frac{N_C^2}{Z_C}.
+$$
+
+For $Z_C,N_C>0$, equality requires proportionality on the positive support and therefore excludes zero-current hubs from that support. This gives (11.2) and the stated zero cases. Alternatively, at fixed $z$, minimize the quadratic costs of parallel edges between $i$ and $C$ at fixed total current. Cauchy–Schwarz gives the aggregate mobility $\sum_{ih:\,h\in C}\kappa_{ih}z_h$, counting each edge. At zero aggregate mobility the aggregate current must vanish.
+
+Let $F(Z,j)=\sum_C N_C^2/Z_C$. It is closed and convex jointly in $(Z,j)$, by the closed perspectives of squared norms. With $K=\max(\{1\}\cup\{\kappa_{ih}:ih\in E_s\})$, we have $F(Z,j)\ge |j|^2/K$ on the simplex, since $Z_C\le1$ and squaring the sum of norms dominates the sum of their squares. Bounded-cost currents along any convergent sequence of states and velocities thus have a convergent subsequence. This gives attainment whenever the constrained minimum is finite and closedness of $g$. Convexity follows from the linear incidence constraint. The active velocity domain follows by tree routing on each active component. In particular, zero $Z_C$ forces $v_C=0$. Zero leaf mass adds no pointwise constraint to $g$. Along a simplex-valued absolutely continuous path a leaf derivative already vanishes almost everywhere on its zero set.
+
+With pairing $2\phi\cdot v$, taking the conjugate of $g$ gives the supremum of $2(A^{\mathsf T}\phi)\cdot j-F(Z,j)$ over $j$. The dual norm to $N_C$ is the maximum of the dual norms of the individual hub tuples. Cauchy–Schwarz gives the upper bound and using one maximizing hub gives equality. Maximizing the magnitude of $j$ gives $Z_C$ times the square of that dual norm, also for $Z_C=0$ when the only finite-cost current is zero. Biconjugacy proves (11.3). A component devoid of slow edges has zero cost and zero velocity in its coordinate.
+
+For a measurable selector, fix the set of positive $Z_C$, restrict to active edges, and minimize $F(Z,j)+|j|^2/n$ with $Aj=v$. The unique regularized minimizer is continuous on this stratum and its fixed incidence image. Indeed, translate a comparison current by a fixed linear right inverse applied to the change in $v$. Its cost converges, coercivity bounds the optimizing currents, and every limit minimizes the limiting strictly convex objective. As $n\to\infty$, the regularized currents converge to the minimum-Euclidean-norm minimizer of $F$. Comparison with that minimizer bounds their norms by its norm and their $F$-costs converge to the minimum. Strict convexity of the squared Euclidean norm on the convex set of minimizers gives uniqueness of the limit. These finitely many strata and their velocity ranges are Borel. Formula (11.2), using a fixed proportional split when the current norm vanishes, gives a Borel allocation. Finite integral action implies $j\in L^2$. Integrating the selected minimum proves the equivalence of (10.2) and (11.1).
+
+## 12. Proof of uniform quotient convergence
+
+### 12.1. Mobility estimates and lower bound
+
+Define $E_\varepsilon$ by dividing the physical action by $\varepsilon L$. Its infimum is $d_\varepsilon^2/(\varepsilon L)$. Equivalently the mobilities in its denominators are the physical mobilities multiplied by $\varepsilon L$, namely
+
+$$
+\begin{aligned}
+ b_{ih}^\varepsilon&=\varepsilon L c_{ih}\Lambda(p_i/m_i,z_h/(\varepsilon r_h)) &&(ih\in E_s),\\
+ b_{hk}^\varepsilon&=L c_{hk}\Lambda(z_h/r_h,z_k/r_k) &&(hk\in E_f),\\
+ b_{ij}^\varepsilon&=\varepsilon L c_{ij}\Lambda(p_i/m_i,p_j/m_j) &&(ij\in E_b).
+\end{aligned}
+$$
+
+The last mobilities are $O(\varepsilon L)$ uniformly over $\Delta$. On an edge $ih$ put $a=p_i/m_i$, $\lambda=z_h/r_h$ and $M=\max(1,\max_i m_i^{-1})$. For large $L$, take $\sigma=e^{-\sqrt L}$ and $\beta=(1-L^{-1/2}-(\log M)/L)^{-1}$. If $\lambda\ge\sigma$, then $\lambda/\varepsilon>M$. Monotonicity in $a$ and the mean formula give
+
+$$
+ b_{ih}^\varepsilon/c_{ih}\le \frac{L(\lambda-\varepsilon M)}{L+\log\lambda-\log M}\le\beta\lambda .
+$$
+
+For $\lambda<\sigma$, monotonicity gives the bound at $\sigma$. Thus on the whole simplex,
+
+$$
+ b_{ih}^\varepsilon(P)\le\beta c_{ih}(z_h/r_h+\sigma),\qquad \beta\longrightarrow1,\quad \sigma\longrightarrow0.
+\tag{12.1}
+$$
+
+For positive inputs the exact formula, filled in continuously at equal densities, is
+
+$$
+ b_{ih}^\varepsilon/c_{ih}=\frac{\lambda-\varepsilon a}{1+(\log\lambda-\log a)/L}.
+\tag{12.2}
+$$
+
+Fix an interior $Q\in\Delta$. On $P\ge Q/L$ coordinatewise, both $a,\lambda$ are bounded above and bounded below by positive multiples of $1/L$, and $\varepsilon a/\lambda=O(\varepsilon L)$. Thus $b_{ih}^\varepsilon/(\kappa_{ih}z_h)=1+O(\log L/L)$ uniformly there. At $Q$ the slow mobilities are at least a positive constant and the fast mobilities at least a positive constant times $L$ for large $L$. Homogeneity and monotonicity multiply these lower bounds by $s$ on $P\ge sQ$ for $0\le s\le1$.
+
+For a sequence with bounded $E_\varepsilon$ and $\varepsilon\to0$, (12.1) bounds the slow currents $j_\varepsilon$ in $L^2$. The leaf–leaf currents obey $\|l_\varepsilon\|_2^2\le O(\varepsilon L)E_\varepsilon$ and tend to zero in $L^2$. Consequently $\dot x_\varepsilon=Aj_\varepsilon+A_bl_\varepsilon$, with $x_\varepsilon=\pi P_\varepsilon$, is bounded in $L^2$. Cauchy–Schwarz gives a common $1/2$-Hölder bound. Pass to a subsequence with uniform $x_\varepsilon\to x$, weak $L^2$ convergence $j_\varepsilon\rightharpoonup j$ and weak-* $L^\infty$ convergence of $z_\varepsilon$ to $z$, using separability of $L^1$. Distributional testing gives $\dot x=Aj$. Nonnegativity and the identities $\sum_{h\in C}z_h=Z_C$ pass by $L^1$ testing. The projected endpoint traces pass by uniform convergence.
+
+For $j\in L^2$ and nonnegative $b\in L^\infty$, the extended perspective is
+
+$$
+\int j^2/b=\sup_{\psi\in L^\infty}\int(2\psi j-\psi^2b).
+\tag{12.3}
+$$
+
+The quadratic inequality gives one bound. For equality clip $j/b$ at magnitude $n$ on $b>0$ and take $n\operatorname{sgn}(j)$ on $b=0$. These integrands increase to the extended cost, so monotone convergence gives equality. Dropping the fast and leaf–leaf costs, the test bound with (12.1) gives
+
+$$
+ E_\varepsilon\ge
+ \sum_{ih\in E_s}\int_0^1\left[2\psi_{ih}j_{\varepsilon,ih}
+ -\psi_{ih}^2\beta c_{ih}(z_{\varepsilon,h}/r_h+\sigma)\right]dt .
+$$
+
+The current terms pass by weak $L^2$ convergence and the allocation terms by weak-* $L^\infty$ convergence. Taking the supremum gives $\liminf E_\varepsilon\ge E_0(x,z,j)$, including oscillating allocations and zero limiting masses. The same test with $\beta=1,\sigma=0$ gives lower semicontinuity of $E_0$. The limit constraints require a trace only of $x$.
+
+### 12.2. Attainment and topology
+
+Connectedness gives a fixed linear right inverse $T$ of $A$ on balanced quotient vectors, for instance by routing on a spanning tree. Let $q=\pi Q$. Along a quotient path $x\ge s q$, allocate each $Z_C$ in proportions $Q_h/q_C$. Each $z_h\ge sQ_h$, so a balanced velocity $v$ lifted to $Tv$ has instantaneous cost at most $C_0|v|^2/s$. Here and below $C_0$ denotes a finite graph-dependent constant independent of $\varepsilon$ and may change between bounds.
+
+The curve $x+t^2\delta(q-x)$, for $0\le t\le1$, joins $x$ to $x^\delta=(1-\delta)x+\delta q$ with floor $t^2\delta q$ and squared velocity $4t^2\delta^2|q-x|^2$. Its action is $O(\delta)$. Connecting through $q$ gives finiteness. For $d=|x-y|>0$ small, join the mixtures $x^\delta,y^\delta$ by a straight segment with floor $\delta q$, costing $O(d^2/\delta)$ on unit time. Concatenating on thirds multiplies each part's action by three. Taking $\delta=d$ gives $D(x,y)\le C_0\sqrt d$. Conversely $E_0\ge\|j\|_2^2/K$ and $\dot x=Aj$ give $D(x,y)\ge |x-y|/(\|A\|\sqrt K)$.
+
+The constant path has zero cost and time reversal gives symmetry. Concatenating curves of actions $E_1,E_2$ on intervals of lengths $s,1-s$ costs $E_1/s+E_2/(1-s)$, with infimum $(\sqrt{E_1}+\sqrt{E_2})^2$. The zero-action cases follow by limits of the durations. Taking infima gives the triangle inequality. With the local upper bound it implies joint continuity. Minimizing triples are compact in the senses of §12.1 by $\dot x=Aj$ and the current bound. Limit admissibility and lower semicontinuity give an attained minimum of (11.1) and hence of (10.2).
+
+### 12.3. Recovery with the actual endpoint lifts
+
+Take any finite-action triple $(x,z,j)$ in (11.1), with endpoints $x_0,x_1$. Take physical endpoints $X_\varepsilon,Y_\varepsilon$ whose projections tend to these values. Let $P=(p,z)$ be the measurable full state. Extend $x$ constantly on the two half-lines outside $[0,1]$, extend $j$ by zero and extend $z$ by constant allocations of the corresponding endpoint component totals. The extensions have zero added action and satisfy $\dot x=Aj$ distributionally because $x$ is continuous at the endpoints. Convolve with a nonnegative smooth kernel of integral one supported on $[-\eta,\eta]$, obtained by dilating a fixed kernel. The convolutions $P^\eta,x^\eta,j^\eta$ preserve the simplex, $x^\eta=\pi P^\eta$ and $\dot x^\eta=Aj^\eta$. They obey
+
+$$
+ \|x^\eta-x\|_\infty\le C_0\sqrt{\eta}\|\dot x\|_2,\qquad
+ \|j^\eta\|_2\le\|j\|_2,\qquad
+ \|\dot z^\eta\|_{L^2(0,1)}\le C_0/\eta .
+$$
+
+The bounds use the Hölder estimate on the extended path, convolution of the zero-extended current, and the differentiated kernel's $L^1$ norm with $0\le z_h\le1$, respectively. Convexity of the perspectives and Jensen's inequality bound the mollified action on $[0,1]$ by the original action, since the extended action vanishes outside that interval.
+
+Mix $P_m=(1-\delta)P^\eta+\delta Q$ and set $j_m=(1-\delta)j^\eta$, with $\delta>0$. The projected continuity equation is preserved. Let $T_f$ be the combined incidence right inverse on the zero-sum vectors of each fast component, built by tree routing and acting on the zero space for singletons. The residual $R=\dot P_m-B_sj_m$ has zero leaf entries and zero sum on each fast component since $\pi R=0$. With $k_m=T_fR$ and $l=0$, full continuity is exact. The residual uses only $\dot z_m$ and the hub part of $B_sj_m$. Since $P_m\ge\delta Q$,
+
+$$
+ \|k_m\|_2^2\le C_0(\eta^{-2}+\|j\|_2^2),\qquad
+ E_\varepsilon^f(P_m,k_m)\le \frac{C_0(\eta^{-2}+\|j\|_2^2)}{L\delta}.
+\tag{12.4}
+$$
+
+The slow action after mixing in (11.1) is at most $1-\delta$ times the mollified cost because the currents scale by $1-\delta$ and each allocation dominates $(1-\delta)z_h^\eta$. For $\delta\ge1/L$, (12.2) bounds the middle slow cost in $E_\varepsilon$ by $(1+O(\log L/L))(1-\delta)E_0(x,z,j)$.
+
+The endpoint lifts can differ by order one within a fiber. At the entry write $U=P_m(0)-X_\varepsilon$ and $s=(t/\tau)^2$ on $[0,\tau]$. Use
+
+$$
+\begin{aligned}
+P_{\rm entry}&=X_\varepsilon+sU,\\
+j_{\rm entry}&=\dot s\,T(\pi U),\\
+k_{\rm entry}&=\dot s\,T_f(U-B_sT(\pi U)),\qquad l_{\rm entry}=0 .
+\end{aligned}
+$$
+
+The residual lies in $\ker\pi$, giving exact full continuity. The exit is the reversed construction from $Y_\varepsilon$. The floor on each connector is $s\delta Q$. From $\int_0^\tau\dot s^2/s\,dt=4/\tau$, the slow and fast costs are bounded respectively by
+
+$$
+ \frac{C_0|\pi U|^2}{\delta\tau},\qquad \frac{C_0}{L\delta\tau},
+\tag{12.5}
+$$
+
+using bounded $|U|$. Each $|\pi U|$ is bounded by a constant times $\delta+\sqrt\eta$ plus the relevant projected endpoint error.
+
+For every rate of endpoint convergence use
+
+$$
+ \eta=L^{-1/4},\qquad
+ \delta=\max\{L^{-1/8},|\pi X_\varepsilon-x_0|,|\pi Y_\varepsilon-x_1|\},
+ \qquad \tau=\sqrt\delta .
+$$
+
+Then $\delta\ge1/L$ for large $L$, $\sqrt\eta\le\delta$, and $|\pi U|=O(\delta)$. The connector costs are $O(\sqrt\delta)$ and $O(L^{-13/16})$. The middle fast cost tends to zero with its $\eta^{-2}$ term $O(L^{-3/8})$. Traverse the middle on $[\tau,1-\tau]$ by a linear time change multiplying currents and action by $(1-2\tau)^{-1}$ and tending to the identity. The path is absolutely continuous, meets the exact physical endpoints and is strictly positive on $(0,1)$. Its action has upper limit at most $E_0(x,z,j)$.
+
+The projected paths converge uniformly by the mollification bound, continuity of $x$ and the mismatch estimate. Slow currents converge strongly in $L^2$ by convolution of the zero extension, vanishing mixing and continuity of shrinking-interval rescaling extended by zero. The rescaling convergence follows first for continuous functions and then by density and the uniform operator bound, including the current's time factor. The squared $L^2$ norm of the connector currents is $O(\delta^2/\tau)$. Allocations converge strongly in each finite $L^p$ by the approximate identity, the same rescaling argument and bounded allocations on the shrinking connectors. They also converge weak-* in $L^\infty$. The lower bound gives convergence of actions to $E_0(x,z,j)$.
+
+### 12.4. From moving endpoints to uniform convergence
+
+Recover a minimizing triple for the upper limit. For the lower limit take admissible curves with currents within $o(1)$ of the infimum of $E_\varepsilon$. The upper construction bounds their actions. On a subsequence realizing a finite lower limit, §12.1 gives an admissible limit with the projected endpoints and cost at least $D(x_0,x_1)^2$. This proves moving-endpoint convergence of squared rescaled distances and hence of distances. If (10.3) failed, some sequence of endpoint pairs would have error bounded away from zero. A subsequence of their projections converges in the compact $\Delta_q\times\Delta_q$, contradicting moving-endpoint convergence and joint continuity of $D$. Fixed leaf–leaf edges are allowed because their currents vanish in the lower bound and recovery uses only slow and fast hub edges.
+
+## 13. Fibers and disconnected slow quotient graphs
+
+**Proposition 13.1 (Physical scale on a collapsed fiber).** If $\pi X=\pi Y$, then $d_\varepsilon(X,Y)\le C_0\sqrt\varepsilon$ uniformly on fibers, even for a disconnected slow quotient graph. For fixed distinct lifts in the same fiber the order is exactly $\sqrt\varepsilon$.
+
+*Proof.* Keep the leaves and component totals fixed. In each fast component of mass $Z_C>0$, interpolate from the initial allocation to $Z_C\theta$, with fixed positive proportions $\theta$, using $s=t^2$. The coordinate floor $sZ_C\theta_h$ gives a fast scaled mobility at least $c_0 LsZ_C$ on each internal edge. Tree routing gives a current bounded by $C_0\dot s Z_C$. The contribution to $E_\varepsilon$ is $O(Z_C/L)$. Components with zero mass, a single hub, or coincident endpoint allocations may be kept constant. Reverse the construction from the other endpoint, joining the two paths on half intervals. This bounds the physical action by $C_0\varepsilon$. Conversely the physical mobilities are at most $C_0/\varepsilon$ for $0<\varepsilon<1$, since $\Lambda\le\max$. Integrated continuity and Cauchy–Schwarz give $d_\varepsilon(X,Y)\ge c_0\sqrt\varepsilon\,|X-Y|$.
+
+**Proposition 13.2 (Component masses and the endpoint qualification).** For each connected component $K$ of the slow quotient graph, including isolated vertices, let $M_K(x)=\sum_{w\in K}x_w$. The quotient action conserves every $M_K$. If the limiting endpoint projections have different component masses, the scaled distances diverge to $+\infty$. If the physical endpoints have exactly matching slow-component masses at each $\varepsilon$, the rescaled distances converge to the block distance, uniformly on the equal-mass relation for physical endpoint pairs. Matching masses only in the limit is insufficient for moving endpoints.
+
+*Proof.* In the projected continuity equation only the leaf–leaf currents crossing $K$ can change $M_K$. Thus for every finite-action curve with physical endpoints $X,Y$,
+
+$$
+ |M(\pi Y)-M(\pi X)|\le C_0\|l\|_2\le C_0\sqrt{\varepsilon L E_\varepsilon}.
+\tag{13.1}
+$$
+
+A nonzero limiting difference implies divergence. If the full graph has separate components, a physical transfer across them is impossible. More generally finiteness of the physical distance is equivalent to equality of endpoint masses on each full-graph component. Necessity follows by continuity and sufficiency follows by interpolating quadratically to a positive reference allocation on each positive-mass component and routing on its tree. Monotonicity of the physical mobilities as $\varepsilon$ decreases bounds the distance above by its value at $\varepsilon=1$. In particular a fixed nonzero slow-component mass transfer compatible with the full graph has physical distance of order one by (13.1).
+
+On a slice with equal component masses $M_K$, the squared quotient distance is
+
+$$
+ \sum_{K:M_K>0} M_K\,D_K(x|_K/M_K,y|_K/M_K)^2 ,
+\tag{13.2}
+$$
+
+where $D_K$ is the connected mass-one quotient metric, with value zero on singleton quotient blocks. The action separates into blocks and is homogeneous of degree one when masses and currents are scaled together. Independent unit-time minimizers attain (13.2). Across slices the quotient action is infinite. The lower bound of §12.1 applies on the full graph. For the upper bound suppress all crossing leaf–leaf currents. If endpoint masses agree block by block at each $\varepsilon$, normalize the positive-mass blocks and apply Theorem 10.1 on each nonsingleton block. If a block has positive limiting mass the normalized projections converge, so this supplies the moving-endpoint upper bound there. A block whose mass tends to zero has uniformly bounded mass-one scaled cost multiplied by its vanishing mass. An isolated leaf has no cost and an isolated fast component uses Proposition 13.1. This proves moving-endpoint convergence on the pairwise matching-mass relation. Formula (13.2) is continuous on that compact relation because the mass-one distances are bounded. The subsequence argument of §12.4 gives uniform convergence there.
+
+For the claimed obstruction with matching limiting masses, join leaves $a,b$ by a unit leaf–leaf edge and attach one hub $h$ only to $a$, with unit parameters. In $(a,b,h)$ coordinates take $X=(1,0,0)$ and $Y_\varepsilon=(1-q,q,0)$, where $q\to0$. The projections converge to the same point. The $ab$ current alone carries $\dot p_b$, and $p_a\le1-p_b$. Monotonicity gives a lower bound on the physical action by the one-edge action with mobility $\Lambda(1-p_b,p_b)$. Integrating its speed gives a distance lower bound $\int_0^q\Lambda(1-s,s)^{-1/2}\,ds$, also for nonmonotone paths by the chain rule for bounded truncations of the integrand. Keeping $h$ at zero and using constant-speed parametrization attains it. The integral is asymptotic to $q\sqrt{\log(1/q)}$, by the explicit mean and differentiation of that asymptotic at zero. Taking $q=k\sqrt\varepsilon$ with $k>0$ gives scaled distance tending to $k/\sqrt2$. Taking $q=\sqrt\varepsilon\,L^{1/4}$ gives divergence even though $q=o(\sqrt{\varepsilon L})$. The general moving-endpoint asymptotics for nonzero component-mass mismatches tending to zero remain open here.
+
+## 14. Exact coefficients on the unit chain
+
+**Theorem 14.1 (Free allocation and its forced switch).** On the chain $a$–$h_1$–$h_2$–$b$, with both leaf masses, both $r_h$ and all three conductances equal to one, take quotient endpoints $(u,1-u,0)$ and $(u+\Delta_*,1-u-\Delta_*,0)$, with $0\le u<1$ and $0<\Delta_*\le1-u$. The squared quotient distance is $16\Delta_*$. Every minimizing unit-time triple in (11.1) has left and right essential allocation limits $(0,\Delta_*)$ and $(\Delta_*,0)$ at time $1/2$.
+
+*Proof.* There is one fast component and the slow currents are fixed by leaf velocities $v_a,v_b$. Write $\xi=p_a-p_b$ and $Z=1-p_a-p_b$. By $|v_a|+|v_b|=\max(|v_a-v_b|,|v_a+v_b|)$, the optimized density is
+
+$$
+ g(Z,v)=\frac{(|v_a|+|v_b|)^2}{Z}=\frac{\max(|\dot\xi|,|\dot Z|)^2}{Z}.
+\tag{14.1}
+$$
+
+The horizontal displacement is $d=2\Delta_*$. For a finite-action competitor the peak $H=\max Z$ is positive because all velocities vanish almost everywhere on $Z=0$. At $Z>0$,
+
+$$
+ \frac{\max(|\dot\xi|,|\dot Z|)}{\sqrt Z}\ \ge\
+ \frac{\dot\xi}{\sqrt H}+\left(\frac1{\sqrt Z}-\frac1{\sqrt H}\right)|\dot Z|.
+\tag{14.2}
+$$
+
+The coefficients are nonnegative and sum to $1/\sqrt Z$. The horizontal term integrates to $d/\sqrt H$. Split at a peak time. On each side the weighted vertical variation is at least $\int_0^H(1/\sqrt z-1/\sqrt H)\,dz=\sqrt H$, by the chain rule with bounded truncations of the weight and monotone convergence. Length is at least $d/\sqrt H+2\sqrt H\ge4\sqrt{\Delta_*}$. Unit-time action is at least length squared by Cauchy–Schwarz.
+
+The attaining curve is
+
+$$
+\begin{array}{c|ccc}
+ & Z & p_a & p_b\\ \hline
+0\le t\le 1/2 & 4\Delta_*t^2 & u & 1-u-Z\\
+1/2\le t\le 1 & 4\Delta_*(1-t)^2 & u+\Delta_*-Z & 1-u-\Delta_*
+\end{array}
+$$
+
+and its leaves remain nonnegative. Allocate $(z_1,z_2)=(0,Z)$ on the ascent and $(Z,0)$ on the descent. Only $b$ moves on the ascent and only $a$ moves on the descent, so the splits attain (11.2). Its speed is $4\sqrt{\Delta_*}$ almost everywhere and its action is $16\Delta_*$.
+
+For any minimizer the height bound forces $H=\Delta_*$. The positive weight on $0<Z<H$ forces monotone ascent and descent by equality in vertical variation, using the vanishing derivative almost everywhere on each level set. On $0<Z<H$ equality in (14.2) gives $\dot\xi=|\dot Z|$. This accounts for the whole horizontal increment $2H$. At height $H$ equality forces $\dot\xi\ge0$, so $\dot\xi=0$ there almost everywhere. Equality in Cauchy–Schwarz forces constant positive speed, excluding waiting at zero and at the peak. On the ascent and descent $|\dot Z|/\sqrt Z=4\sqrt{\Delta_*}$, so integrating the derivative of $\sqrt Z$ on the positive portions and using continuity gives the displayed profile and time $1/2$. It follows that the only moving leaf on either side has nonzero velocity almost everywhere there. Formula (11.2) now forces the specified one-sided essential limits. The displayed representative has ordinary one-sided limits. Values of measurable allocations on null sets are arbitrary.
+
+**Theorem 14.2 (Equal allocation on the same chain).** Prescribe $z_1=z_2=Z/2$ in the action (11.1) on the unit chain of Theorem 14.1. If $\min(u,1-u-\Delta_*)\ge\Delta_*/\pi$, the equal-allocation squared distance is $8\pi\Delta_*$. In particular at $u=\Delta_*=1/3$ the same chain and endpoint pair have squared distances $16/3$ with optimized allocation and $8\pi/3$ with prescribed equal allocation.
+
+*Proof.* The squared speed becomes $2(v_a^2+v_b^2)/Z=(\dot\xi^2+\dot Z^2)/Z$, the limiting action of the star in Theory #185 with conductances $1/2,1/2$ and unit hub coefficient. The cycloid bound can also be seen directly. At $Z>0$, the vector $(1/\sqrt H,\sqrt{1/Z-1/H})$ has norm $1/\sqrt Z$. Applying Cauchy–Schwarz to $(\dot\xi,|\dot Z|)$, integrating and splitting the vertical traversal as in (14.2) gives the length bound
+
+$$
+ \frac{d}{\sqrt H}+2\int_0^H\sqrt{1/z-1/H}\,dz
+ =\frac{d}{\sqrt H}+\pi\sqrt H\ \ge\ 2\sqrt{\pi d}.
+$$
+
+The integral uses $z=H\sin^2\theta$ and equality in the height bound occurs at $H=d/\pi$. With $\rho=d/(2\pi)=\Delta_*/\pi$, the cycloid
+
+$$
+ \xi-\xi(0)=\rho(\theta-\sin\theta),\qquad
+ Z=\rho(1-\cos\theta),\qquad \theta=2\pi t
+$$
+
+has this height and constant speed $2\sqrt{\pi d}$. It stays feasible because $0\le\xi-\xi(0)\le d$, $Z\le2\rho$, and the stated endpoint mass condition gives both $p_a,p_b\ge0$. It attains action $4\pi d=8\pi\Delta_*$.
+
+The exact-endpoint recovery in §12.3 applies to the discontinuous minimizing allocation of Theorem 14.1. For comparison, if each leaf is instead joined to both linked hubs by conductance $1/2$, with the same hub mass coefficients, the aggregate mobility per leaf is $Z/2$ for every split. On that different attachment pattern the equal-allocation formula is the optimized value. The graphs have the same unweighted quotient adjacency and total conductance from each leaf to the component. The distribution of the attachments among the hubs changes the quotient action.
+
+## 15. Sources for the direct hub extension
+
+The physical convention and the feasible star cycloid are from Theorems 2.1 and 3.1 of Theory #185. [Pinned manuscript at #185](https://github.com/the-omega-institute/trureturing-source-theories/blob/b6db07e53c975eea803dfeef0da46af03c76defc/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md)
+
+The closed-simplex slow mobility comparison, incidence formulation and boundary connector without hub–hub edges are from Theorem 6.1 of Theory #186. When every fast component is a singleton, (11.1) recovers its slow action. [Pinned multi-hub proof at #186](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3dcb187fd3379677d238b432da7ebfec4f6314f/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md#6-logarithmic-mean-transport-with-several-vanishing-hubs)
+
+## 追加锚（本行以下为增补区）

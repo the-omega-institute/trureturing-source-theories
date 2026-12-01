@@ -1,0 +1,22 @@
+**Proposition 13.2 (Component masses and the endpoint qualification).** For each connected component $K$ of the slow quotient graph, including isolated vertices, let $M_K(x)=\sum_{w\in K}x_w$. The quotient action conserves every $M_K$. If the limiting endpoint projections have different component masses, the scaled distances diverge to $+\infty$. If the physical endpoints have exactly matching slow-component masses at each $\varepsilon$, the rescaled distances converge to the block distance, uniformly on the equal-mass relation for physical endpoint pairs. Matching masses only in the limit is insufficient for moving endpoints.
+
+*Proof.* In the projected continuity equation only the leaf–leaf currents crossing $K$ can change $M_K$. Thus for every finite-action curve with physical endpoints $X,Y$,
+
+$$
+ |M(\pi Y)-M(\pi X)|\le C_0\|l\|_2\le C_0\sqrt{\varepsilon L E_\varepsilon}.
+\tag{13.1}
+$$
+
+A nonzero limiting difference implies divergence. If the full graph has separate components, a physical transfer across them is impossible. More generally finiteness of the physical distance is equivalent to equality of endpoint masses on each full-graph component. Necessity follows by continuity and sufficiency follows by interpolating quadratically to a positive reference allocation on each positive-mass component and routing on its tree. Monotonicity of the physical mobilities as $\varepsilon$ decreases bounds the distance above by its value at $\varepsilon=1$. In particular a fixed nonzero slow-component mass transfer compatible with the full graph has physical distance of order one by (13.1).
+
+On a slice with equal component masses $M_K$, the squared quotient distance is
+
+$$
+ \sum_{K:M_K>0} M_K\,D_K(x|_K/M_K,y|_K/M_K)^2 ,
+\tag{13.2}
+$$
+
+where $D_K$ is the connected mass-one quotient metric, with value zero on singleton quotient blocks. The action separates into blocks and is homogeneous of degree one when masses and currents are scaled together. Independent unit-time minimizers attain (13.2). Across slices the quotient action is infinite. The lower bound of §12.1 applies on the full graph. For the upper bound suppress all crossing leaf–leaf currents. If endpoint masses agree block by block at each $\varepsilon$, normalize the positive-mass blocks and apply Theorem 10.1 on each nonsingleton block. If a block has positive limiting mass the normalized projections converge, so this supplies the moving-endpoint upper bound there. A block whose mass tends to zero has uniformly bounded mass-one scaled cost multiplied by its vanishing mass. An isolated leaf has no cost and an isolated fast component uses Proposition 13.1. This proves moving-endpoint convergence on the pairwise matching-mass relation. Formula (13.2) is continuous on that compact relation because the mass-one distances are bounded. The subsequence argument of §12.4 gives uniform convergence there.
+
+For the claimed obstruction with matching limiting masses, join leaves $a,b$ by a unit leaf–leaf edge and attach one hub $h$ only to $a$, with unit parameters. In $(a,b,h)$ coordinates take $X=(1,0,0)$ and $Y_\varepsilon=(1-q,q,0)$, where $q\to0$. The projections converge to the same point. The $ab$ current alone carries $\dot p_b$, and $p_a\le1-p_b$. Monotonicity gives a lower bound on the physical action by the one-edge action with mobility $\Lambda(1-p_b,p_b)$. Integrating its speed gives a distance lower bound $\int_0^q\Lambda(1-s,s)^{-1/2}\,ds$, also for nonmonotone paths by the chain rule for bounded truncations of the integrand. Keeping $h$ at zero and using constant-speed parametrization attains it. The integral is asymptotic to $q\sqrt{\log(1/q)}$, by the explicit mean and differentiation of that asymptotic at zero. Taking $q=k\sqrt\varepsilon$ with $k>0$ gives scaled distance tending to $k/\sqrt2$. Taking $q=\sqrt\varepsilon\,L^{1/4}$ gives divergence even though $q=o(\sqrt{\varepsilon L})$. The general moving-endpoint asymptotics for nonzero component-mass mismatches tending to zero remain open here.
+
