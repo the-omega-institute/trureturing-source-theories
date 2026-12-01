@@ -1,0 +1,40 @@
+**Proposition 36.2 (obstruction to exact Gibbs-field-preserving spectral pairing).** At $(r,R)=(1,2)$ take roots $(1/16,1/8,7/8,1)$ on the ordered lines
+
+$$
+(v_0,v_1,v_2,v_3)=
+\left(\frac{|00\rangle+i|11\rangle}{\sqrt2},\,|01\rangle,\,|10\rangle,\,
+\frac{i|00\rangle+|11\rangle}{\sqrt2}\right).
+$$
+
+No comparator on two orthogonal reducing planes of the cold jump with the same four roots preserves $\operatorname{Tr}(Y^3\log(I\otimes d_R))$ and has cold energy at most $E_R(Y)$. The physical input $X=G^{-1}YG^{-1}$ is faithful and $\Delta(Y)>46629/229376$.
+
+Proof. The nonzero cold cells are $(0,1),(3,1),(2,0),(2,3)$, each of weight $1/2$. The cold occupied cubed mass is $M=4113/8192$ and (35.3) gives $E_R(Y)=58077/32768$ and $E_r(Y)=27837/32768$ with the signed jumps of (36.1). Preserving the cold field is equivalent to matching $M$ since the spectrum fixes $T$ and $\log R>0$. Each reducing plane has a one-dimensional occupied and a one-dimensional empty subspace, paired isometrically by the jump. A pair $(a,b)$ of indices with $a<b$ contributes occupied mass $z_a^3+(z_b^3-z_a^3)p$ for upper occupation $0\le p\le1$. The pairing $(0,1),(2,3)$ requires mass at least $2745/4096>M$.
+
+For any other pairing $(a,b),(c,j)$ the second upper occupation must be $q=[M-z_a^3-z_c^3-(z_b^3-z_a^3)p]/(z_j^3-z_c^3)$. Put $C_{ik}=(2z_i-z_k)^2(2z_i+z_k)$. Four times the cold energy of the first pair is
+$C_{ab}p^2+C_{ba}(1-p)^2+(C_{aa}+C_{bb})p(1-p)$, independently of phase. Add the same polynomial for $(c,j)$ with $q$ and minimize over real $p$ to obtain a lower bound on the physical interval. Substitution gives quadratics with positive leading coefficients. Subtracting the square of the linear coefficient divided by four times the leading coefficient from the constant gives
+
+$$
+\begin{array}{c|cc}
+\text{pairing}&\text{minimum of four times energy}&\text{excess over }58077/8192\\ \hline
+(0,2),(1,3)&20414997/2773784&768325257/2840354816\\
+(0,3),(1,2)&10778841/1458176&441135/1458176
+\end{array}
+$$
+
+Both excesses exceed $1/4$, so every field-matching comparator increases the cold energy by more than $1/16$. For the physical deficit, $D$ has minimum eigenvalue $1/18$, so $H_D(Y)\le T\log18$ with $T=6849/4096$. By $18^2<2^9$ and $\alpha(2)=9/(28\log2)$,
+$\Delta(Y)>42957/16384-(81/56)(6849/4096)=46629/229376$. $\square$
+
+### 36.3. Scope and provenance
+
+The cone of Theorem 36.1 is a spectral certificate. The separate pinched-Gibbs benchmark at $(2,16)$ covers all positivity-allowed amplitudes over sufficiently near-Gibbs warm, cold or parity pinches on the cold-Gibbs marginal slice. At the Gibbs density itself the normalized roots are $(1/32,1/16,1/2,1)$ on $(|00\rangle,|10\rangle,|01\rangle,|11\rangle)$. The physical deficit there is zero. The comparison (36.4) drops a strictly positive cold reward difference $\gamma_R[R^2(x^2-y^2)+R(x-y)]$ from the cell $|11\rangle\to|10\rangle$. The resulting lower bound stays negative for sufficiently small faithful coherences between $|01\rangle$ and $|11\rangle$ added to $D$. Along that warm-pinched line the cold marginal stays Gibbs and the warm qubit inequality applied in each cold block gives $\Delta\ge(\alpha(2)-\alpha(16))H_D>0$, since the cold energy is nonnegative and the changed block is non-Gibbs. This exhibits a part of the benchmark outside the certificate.
+
+The unrestricted four-root inequality at general separated finite odds remains open. The obstruction in Proposition 36.2 concerns preserving the cold field with an exact spectral pairing of nonincreasing mode energy. Theorem 36.1 establishes a region of the two-mode CAR case of Eq. (3.54) at exponent $3$ and retains the coefficient of (3.55). Wu's Conjecture 3.14 with its original quantifiers remains open. [Wu v1, (3.54)–(3.55) and Remark 3.15][wu35-deficit]
+
+The transfer and witness are repo-derived from §35 and the author proof dated 1 December 2026. [Theory #180][wu36-pr] The independent Codex audit re-derived the physical identities and scalar margin, and checked the witness with exact two-by-two computations. Its closed-cone endpoint correction is incorporated above. The author SymPy replay checked the scalar derivative, split comparisons, cone constants and pairing energies in exact arithmetic.
+
+- Author proof, $`proof.txt`$, SHA-256 $`dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41`$.
+- Independent audit, $`audit.txt`$, SHA-256 $`a09bc9fd03af8caa0c0200f00fb1f088f6870d96292b6ce8d7c601f4747879ab`$.
+- Exact replay, $`replay.py`$, SHA-256 $`79ab0a59dbe4249808b47b906fd5ab466cbeaf238d2c5b6b585b19d27361a88a`$.
+
+[wu36-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/180
+
