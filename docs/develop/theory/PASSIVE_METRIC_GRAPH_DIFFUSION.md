@@ -174,3 +174,118 @@ The finite Schur complement is the Kron reduction of Dörfler and Bullo, arXiv:1
 Avdonin, Mikhaylov and Nurtazina, arXiv:2505.07466v1, §1 pp. 1–2, credit Avdonin and Kurasov with uniqueness of a quantum tree from the reduced Titchmarsh–Weyl matrix function on all but one leaf or the reduced wave response operator over an interval of exact controllability. Section 2, equations (2.1)–(2.12), specifies the Schrödinger boundary derivative matrix and the wave Dirichlet-to-Neumann operator acting on time-dependent inputs. Sections 3–4 give the leaf-peeling step. The examples here have cycles even with every leaf measured, and the data consist of finite diffusion samples. Avdonin and Bell's publisher abstract concerns recovery of distributed membrane conductance in a cable equation on a tree, whereas the coefficients varied here are longitudinal conductivity and heat capacity. [Leaf-peeling primary paper](https://arxiv.org/pdf/2505.07466v1) · [Avdonin–Kurasov](https://doi.org/10.3934/ipi.2008.2.1) · [Avdonin–Bell](https://doi.org/10.3934/ipi.2015.9.645)
 
 ## 追加锚（本行以下为增补区）
+
+## 6. Mixed heat and resolvent data at every lead tip
+
+**Theorem 6.1 (Exact mixed data at all degree-one tips).** Fix $p,q,M,\Lambda,\tau$ and a nonzero balanced port current $j$ as in §§1–2. Fix $D_0>4\Lambda$ and $\kappa>0$. Prescribe distinct positive heat ages $t_i$ and distinct positive Laplace shifts $s_l$ with integer multiplicities $k_l\ge1$. Suppose the number of ages plus $\sum_l k_l$ is at most $2q-2$.
+
+There is a pair of zero-lead aliases of Theorem 2.1 with lift parameter $D_0$ and, for every sufficiently small common length $\ell>0$, a pair of its continuations. Each continuation is a lift of a positive complete network with normalized core spectral cap $\Lambda$, with one length-$\ell$ lead from each old port $i\in B$ of conductivity $\kappa m_i$ and heat capacity density $\tau\kappa m_i$. The lead tips are precisely all the degree-one vertices. At those tips the two graphs have equal full impulse heat matrices at each $t_i$ and equal full jets, through order $k_l-1$ at each $s_l$, of both the Neumann-to-Dirichlet response and the Dirichlet-to-Neumann admittance.
+
+The graphs at each length have the same topology and edge lengths. All conductivities and heat capacity densities for both graphs lie in a fixed compact subset of $(0,\infty)$. The common diffusivity is $1/\tau$ and the total heat capacity is $C_\ast=\tau D_0\sum_v m_v/2$ for both graphs and all lengths. Their DC admittances differ. The signed difference of their ordinary DC dissipations at the prescribed physical current $j$ is the same nonzero number as for the zero-lead pair. The signed equilibrium-normalized difference is $C_\ast$ times that number.
+
+*Proof.* Let $Q=M^{-1/2}J$, $w=M^{1/2}\mathbf 1/\|M^{1/2}\mathbf 1\|$ and $v=Qj/\|Qj\|$. The space $W=\operatorname{span}(v)\oplus F$ of §2 has dimension $q$ and lies in $w^\perp$. Here $F$ consists of the vectors supported on the hidden vertices and orthogonal to $w$. For a probability law $\mu=\sum_{a=1}^q\alpha_a\delta_{\lambda_a}$ with positive weights, realize $\mu$ as the spectral law at $v$ of the restriction of $S$ to $W$. In a fixed orthonormal basis starting at $v$, put $b=(\sqrt{\alpha_a})_a$. The orthogonal reflection with normal $b-e_1$ sends $b$ to $e_1$. Its columns give eigenvectors with eigenvalues $\lambda_a$ and first coordinates $\sqrt{\alpha_a}$. The reflection is smooth in the weights since $b\ne e_1$. On $W^\perp$ take the common operator $\lambda_0(I-ww^\top)$, where $\lambda_0\in(0,\Lambda)$ is chosen below. The resulting $S$ kills $w$. Since its difference from $\lambda_0(I-ww^\top)$ has norm $\max_a|\lambda_a-\lambda_0|$, placing the atoms strictly within $\lambda_0\min_{u\ne v} w_u w_v$ of $\lambda_0$ makes all off-diagonals negative. The mass congruence gives the positive complete-graph Laplacian $L=M^{1/2}SM^{1/2}$.
+
+Use the conductivity $-L_{uv}$ on each unit core edge and $(D_\ell m_v-L_{vv})/2$ on the unit loop at vertex $v$, with heat capacity density $\tau$ times conductivity and with
+
+$$
+D_\ell=D_0-2\kappa\ell\,\frac{\sum_{i\in B}m_i}{\sum_v m_v}.
+$$
+
+For small $\ell$ this exceeds $4\Lambda$. By Theorem 1.1 the core capacity is $\tau D_\ell\sum_v m_v/2$. The lead capacities add $\tau\kappa\ell\sum_{i\in B}m_i$, giving exactly $C_\ast$. Each old vertex has degree at least $p+q-1\ge3$. Representing each loop by three length-$1/3$ intervals adds only degree-two vertices and preserves the form. The augmented form has continuous edgewise $H^1$ domain and uses the energy and heat capacity of Theorem 1.1 on all intervals.
+
+*Response at the tips.* Normalize temperatures by $M_B^{1/2}$ and currents by $M_B^{-1/2}$, so any physical response matrix $R$ becomes $\widehat R=M_B^{1/2}RM_B^{1/2}$. With the principal $z=\sqrt{\tau s}$, $f(s)=z/\sinh z$ and $h_\ell(s)=D_\ell(\cosh z-1)$, the core response at the old ports is
+
+$$
+N=f(s)^{-1}J^\top(S+h_\ell(s)I)^{-1}J.
+$$
+
+These formulas from Theorem 1.1 hold off the nonpositive real axis by analytic continuation. With $e=J^\top v$, the projection of $Jx$ onto $W$ is $(e^\top x)v$. Thus $e$ is a unit vector, the block of $N$ on $e^\perp$ is common to all $\mu$, and the scalar block on $e$ is
+
+$$
+n=f(s)^{-1}\sum_{a=1}^q\frac{\alpha_a}{\lambda_a+h_\ell(s)}.
+$$
+
+The normalized lead conormal matrix has diagonal $\kappa z\coth(\ell z)$ and off-diagonal $-\kappa z\,\operatorname{csch}(\ell z)$. Set
+
+$$
+a_\ell=\operatorname{sech}(\ell z),\qquad
+b_\ell=\frac{\tanh(\ell z)}{\kappa z},\qquad d_\ell=\kappa z\tanh(\ell z).
+$$
+
+For old temperatures $X$, tip temperatures $Y$ and applied tip current $I_{\rm tip}$, the tip equation gives $Y=b_\ell I_{\rm tip}+a_\ell X$, and the lead delivers $a_\ell I_{\rm tip}-d_\ell X$ to the core. The tip response is
+
+$$
+\widehat R_{\rm tip}=b_\ell I_p+a_\ell^2 T,\qquad T=N(I_p+d_\ell N)^{-1}. \tag{6.1}
+$$
+
+A kernel vector of $I_p+d_\ell N$ would give a homogeneous solution on the augmented graph with that old-port trace and zero tip load. Sectorial coercivity of the form gives uniqueness off the nonpositive real axis, so this inverse exists. With loads at old ports and zero tip loads, $T$ is the response at the old ports on the augmented graph. At $\ell=0$ take $a_0=1$, $b_0=d_0=0$ and $\widehat R_{\rm tip}=N$. Equation (6.1) preserves the reducing blocks. For any two laws the normalized response difference is a scalar multiple of $ee^\top$, with scalar given by the difference of
+
+$$
+r_\ell(s,\mu)=b_\ell+a_\ell^2\frac{n}{1+d_\ell n}. \tag{6.2}
+$$
+
+*Contour and length estimates.* Use normalized coordinates $x=(\alpha_1,\ldots,\alpha_{q-1},\lambda_1,\ldots,\lambda_q)$ with $\alpha_q=1-\sum_{a<q}\alpha_a$. Work on a compact neighborhood of each base law with positive weights, distinct positions and strict spectral and conductance margins, and restrict $0\le\ell\le\ell_0$ so the coefficients are uniformly positive. In the sector $|s|\ge1$, $|\arg s|\le\theta$ with $\pi/2<\theta<\pi$, write $\|u\|_s^2=\mathfrak a(u,u)+|s|\|u\|^2$ with the heat capacity norm. Rotating the weak form by $e^{-i\arg(s)/2}$ bounds its real part below by $\cos(\theta/2)\|u\|_s^2$. A fixed core interval incident to each port bounds its old trace by $C\|u\|_s$. Along a lead, Cauchy–Schwarz gives
+
+$$
+|u(\mathrm{tip}_i)-u(\mathrm{old}_i)|\le \sqrt{\ell/(\kappa m_i)}\,\mathfrak a(u,u)^{1/2}.
+$$
+
+The old and tip trace bounds are uniform through $\ell=0$. Coercivity therefore gives $N,T,\widehat R_{\rm tip}=O(1)$ in this sector. At fixed length, differentiated energy and mass forms in each $x$ coordinate are bounded relative to $\|\cdot\|_s^2$ by uniform bounds on the coefficient derivatives and positive lower bounds on the coefficients. Differentiating the inverse of the coercive form operator gives $N_x,T_x=O(1)$. The core form acts on fixed intervals as $\ell$ varies, so the same argument gives $N_\ell,N_{\ell x}=O(1)$, using also the bounded mixed coefficient derivatives. In the mixed weak equation the sources are the differentiated forms applied to the solution and its first derivatives.
+
+To handle the changing lead intervals, use (6.1). The functions $\tanh(\ell z)$ and $\operatorname{sech}(\ell z)$ are uniformly bounded on $|\arg(\ell z)|\le\theta/2$, including zero. The part of the sector with bounded real part is compact and pole free, and the exponential formulas bound the functions on the rest. Consequently $d_\ell$ and $\partial_\ell(a_\ell^2)$ are $O(|s|^{1/2})$, $\partial_\ell d_\ell=O(|s|)$ and $\partial_\ell b_\ell=O(1)$. Write $P=(I_p+d_\ell N)^{-1}=I_p-d_\ell T$. Then $P$ and $P_x=-d_\ell T_x$ are $O(1+|s|^{1/2})$, and
+
+$$
+\partial_\ell T=P(\partial_\ell N)P-(\partial_\ell d_\ell)T^2 .
+$$
+
+This identity and its $x$ derivative have at most two factors of size $O(1+|s|^{1/2})$ in the first term and one factor of size $O(|s|)$ in the second. Together with (6.1) this gives
+
+$$
+\|\partial_\ell\widehat R_{\rm tip}\|+\|\partial_x\partial_\ell\widehat R_{\rm tip}\|\le C(1+|s|). \tag{6.3}
+$$
+
+At fixed $s$ the endpoint formulas make these derivatives continuous jointly down to $\ell=0$ from the right. Around each $s_l>0$, use a small closed complex disk in the resolvent domain. At zero length the denominator matrix in (6.1) is the identity. For sufficiently small lengths it stays invertible uniformly on the disk and the compact atom neighborhood. The formulas and Cauchy's derivative formula give joint parameter regularity to the boundary for every required $s$-jet.
+
+Let $\mathcal C$ come in from infinity on $\arg s=-\theta$, follow $|s|=1$ through the positive axis, and go out on $\arg s=\theta$. The nonnegative form operator $A$ and normalized tip trace $C$ give $U=C(A+1)^{-1/2}$ bounded and $\widehat R_{\rm tip}=U(A+1)(A+s)^{-1}U^\ast$. For each spectral value $\lambda\ge0$, rotation gives $|s+\lambda|\ge\cos(\theta/2)(|s|+\lambda)$ on $\mathcal C$. This bounds $(1+\lambda)/|s+\lambda|$ uniformly. The finite spectral measures of $U^\ast$ and the exponential decay on the rays justify Fubini. For fixed $\lambda$ close to the left by the counterclockwise outer arc of radius $R>\max(1,2\lambda)$. Its real part is at most $R\cos\theta<0$. The enclosed pole at $-\lambda$, including the stationary pole at $0$, gives residue $e^{-t\lambda}$. The contour integral consequently gives the trace heat matrix $U(A+1)e^{-tA}U^\ast$ as
+
+$$
+\widehat H_{\rm tip}(t)=\frac{1}{2\pi i}\int_{\mathcal C} e^{st}\widehat R_{\rm tip}(s)\,ds. \tag{6.4}
+$$
+
+At zero length this is the core heat matrix. Taking a difference in (6.4) preserves the fixed span of $ee^\top$. For $t\in[a,b]\subset(0,\infty)$, multiplication of the integrand by $s^k$ gives the time derivative of any fixed order $k\ge0$. The integrands for the length derivative and its atom derivatives have integrable ray majorant $C\rho^k(1+\rho)e^{a\rho\cos\theta}$ at radius $\rho\ge1$ by (6.3), and a uniform bound on the finite arc. Dominated convergence gives continuity of the right length and mixed derivatives. Integrating them from $0$ to $\ell$ gives uniform $O(\ell)$ differences from zero length for the heat, its first atom derivatives, and their fixed time derivatives on each such compact interval.
+
+*Confluent moment Jacobian.* Pad with distinct additional positive heat ages to obtain $2q-2$ measurements. Include the constant row and at zero length use the heat functions $\Phi_t(\lambda)$ of Theorem 1.1 with $D=D_0$ and the frequency rows $(\lambda+h_0(s_l))^{-r}$ for $1\le r\le k_l$. Denote these $d=2q-1$ rows by $F_0,\ldots,F_{d-1}$ with $F_0=1$, and augment by $G(\lambda)=1/\lambda$. In the order-$n$ derivative of the scalar resolvent at $s_l$, the coefficient of the highest power $r=n+1$ is $f(s_l)^{-1}(-1)^n n!\,h_0'(s_l)^n$. It is nonzero by $f(s_l)>0$ and $h_0'(s_l)>0$. Thus the actual jets at each shift give an invertible triangular change of the frequency rows.
+
+The rows are independent and analytic on $(0,\Lambda)$. Indeed, the heat rows are entire by the locally uniform Gaussian-damped Chebyshev series. The principal parts at the distinct $-h_0(s_l)$ and at zero eliminate all rational coefficients in a relation. Substituting $\lambda=D_0(1-\cos\vartheta)$ leaves nonconstant Fourier coefficients given by a linear combination of $e^{-b^2\tau/(4t)}$ with nonzero row prefactors. Dividing by the slowest decay, from the largest remaining age, and sending $b$ to infinity successively eliminates each heat coefficient and then the constant. For an independent analytic family Taylor elimination gives a basis with distinct finite leading orders at an interior point. In the Wronskian the first coefficient is the product of the leading coefficients times a Vandermonde in the orders, because the derivative factors are falling factorials. Thus both the unaugmented and augmented Wronskians are nonzero analytic functions. Choose a common point $\lambda_0$ where they are both nonzero.
+
+Use the $2q$ nodes $\lambda_0+i\delta$ for $0\le i\le2q-1$ and small $\delta>0$. Every ordered maximal minor of the unaugmented value matrix has leading term given by its Wronskian at $\lambda_0$, times the positive Vandermonde on the retained offsets and $\delta^{d(d-1)/2}/\prod_{k=0}^{d-1}k!$. The augmented determinant is nonzero by the corresponding expansion. The signed column cofactors therefore alternate, annihilate the unaugmented rows and pair nontrivially with $G$. The constant row makes the positive and negative masses equal. Dividing by the common mass yields two positive $q$-atom laws $\mu_+^0,\mu_-^0$ with equal prescribed moments and unequal reciprocal moments. Take $\delta$ small enough that the strict margins of the core realization also hold.
+
+Let $V(\lambda)$ be the column of all $2q$ augmented row values. At the nodes of $\mu_+^0$, the moment derivative in independent weights and positions has columns $V(\lambda_a)$ and $\alpha_a V'(\lambda_a)$. Rescale the latter by $\delta/\alpha_a$ and write $\lambda_a=\lambda_0+\delta i_a$. In each rescaled column the coefficient of $\delta^k$ is $V^{(k)}(\lambda_0)/k!$ times the value or derivative of the monomial $y^k$ at $i_a$, respectively. Repeated Taylor orders contribute zero to the determinant. Its first possible power is $\delta^{0+1+\cdots+(2q-1)}$, whose coefficient is
+
+$$
+\frac{\operatorname{Wr}(F_0,\ldots,F_{d-1},G)(\lambda_0)}
+     {\prod_{k=0}^{2q-1}k!}
+\det\bigl[(i_a^k)_{k,a}\mid ((y^k)'(i_a))_{k,a}\bigr] .
+$$
+
+The monomial matrix is invertible, since a polynomial of degree at most $2q-1$ with double zeros at $q$ distinct offsets vanishes. This proves nonsingularity for sufficiently small $\delta$. The constant row differentiates to $\sum_a d\alpha_a$. Restriction to its kernel gives an invertible square Jacobian of the other $d$ rows in the normalized coordinates, including after the triangular change to the actual jets.
+
+*Continuation and the steady gap.* Hold $\mu_-^0$ fixed and use $d$ equations for the plus law. Require the $2q-2$ scalar observations from (6.2) and the $e$ pairing of (6.4) to match the minus law, and require $\sum_a\alpha_a/\lambda_a=\int\lambda^{-1}\,d\mu_+^0$. At $\ell=0$ these equations hold at $\mu_+^0$ by Theorem 1.1 and the moment construction. Their $x$-Jacobian there is precisely the invertible normalized Jacobian above. The contour estimates and the shift disks make the equation map $\mathcal F(\ell,x)$ jointly $C^1$ up to zero length. The extension $\mathcal F(-u,x)=2\mathcal F(0,x)-\mathcal F(u,x)$ for $u>0$ is $C^1$ across zero by the matching limits of the derivatives. The implicit function theorem gives a $C^1$ branch $x(\ell)$ on a short interval. By continuity, a smaller closed interval keeps the branch in the compact neighborhood with strict margins, and the $x$-Jacobian inverse is bounded there. The core edges thus have a uniform positive lower bound, the loop conductivities are at least $(D_\ell-\Lambda)m_v/2$, and the lead coefficients are fixed. All coefficients have finite upper bounds on this interval.
+
+Matching the scalars gives the full heat equalities and resolvent jets by their fixed difference direction. At $s_l>0$ the response is positive definite since any nonzero tip load acts as a nonzero functional on the form domain, where tip traces can be prescribed independently. The inverse is analytic locally and the inverse-difference identity preserves vanishing to order $k_l$. Applying the fixed mass congruences gives the physical equalities for both sets of jets.
+
+At DC, lead $i$ carries the whole imposed $j_i$ and adds $\ell j_i^2/(\kappa m_i)$ to the ordinary dissipation. Loops have zero steady flux. Theorem 1.1 gives the difference of the two core dissipations at this current as
+
+$$
+\|Qj\|^2\int \lambda^{-1}\,d(\mu_+(\ell)-\mu_-^0)(\lambda).
+$$
+
+The lead terms cancel. The last implicit equation fixes this signed difference to its nonzero zero-lead value. By the common capacity the probability-normalized equilibrium dissipation difference is $C_\ast$ times the ordinary difference. Connectedness gives constants as the DC admittance kernel, so equality of the two admittances would give equality of their ordinary dissipations on the balanced currents.
+## 7. Lead-tip example and provenance
+
+Take $p=3$, $q=2$, all design masses $(1,2,3,4,5)$ with the first three at the ports, $j=(1,-2,1)$, $\Lambda=2$, $D_0=10$, $\tau=1$ and $\kappa=0.75$. Use the four base nodes $0.8+0.015i$ for $0\le i\le3$ and the cofactor laws for the heat at $t=0.37$ and resolvent at $s=0.44$. Continue the law at $0.815$ and $0.845$. The audit found absolute determinant $1.10632219\times10^{-10}$ for the normalized three-row Jacobian at zero length, including the reciprocal row. At $\ell=0.02$ its contour-based solve and independent physical endpoint assembly gave minimum ordinary core edge conductivity $0.12020147$ and capacity $75$. The maximum entrywise discrepancies were about $9.4\times10^{-16}$ for the physical resolvent and at most $4.6\times10^{-17}$ for the heat at the tested quadrature orders.
+
+The absolute ordinary DC dissipation gap was $2.66405806\times10^{-5}$, with the grounded solve agreeing with the base reciprocal-moment calculation within $9\times10^{-16}$ in absolute error. The absolute probability-normalized equilibrium gap was $75$ times the ordinary gap, or $1.99804355\times10^{-3}$. Exact equality of the sampled data and exact preservation of the gap follow from Theorem 6.1.
+
+The continuation was composed by Codex from the archived ordinary proof `metric-diffusion-boundary-leads-20261201/proof.txt` (SHA-256 `1886e44e19b7a4d0257c4453cd5da6f8181d0e971060b9e4e9d72c500ebe3744`) and independent review `metric-diffusion-boundary-leads-audit-20261201/audit.txt` (SHA-256 `908874a889cd3a3a52d008be0bd82bbd03105398458be59664ac472f6cb6a954`). The audit checked the contour and mixed derivatives, the confluent determinant, the DC and capacity identities, and independently replayed the example. Theorem 6.1 supplies the mixed lead-tip case left open in §2 of the companion. The Gaussian and deterministic window rates in Theorem 3.1 concern the original design ports. [Original publication in PR #137](https://github.com/the-omega-institute/trureturing-source-theories/pull/137)
+## 追加锚（本行以下为增补区）
