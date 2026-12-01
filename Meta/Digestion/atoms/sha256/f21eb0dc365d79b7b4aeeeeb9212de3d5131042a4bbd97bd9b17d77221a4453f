@@ -1,0 +1,4 @@
+## Appendix A. Thirteen pure preparations
+
+**Proposition A.1 (A rank-two effect and twelve rank-one effects).** For every real $0\le\varepsilon\le10^{-8}$, $J_\varepsilon$ from Theorem 1.1 has a POVM realization with thirteen distinct pure preparations, one rank-two effect, and twelve rank-one effects. Its least number $m$ of outcomes with arbitrary-rank effects satisfies $10\le m\le13$ on this closed interval. Its pure-product length and its rank-one outcome minimum are both exactly fourteen.
+

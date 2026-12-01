@@ -1,0 +1,64 @@
+### A.2. Positive splitting and six product columns
+
+Undo the input scaling with $L=D^{-1}=\operatorname{diag}(1,2)$. Write $\widehat R$ for the physical tail and $\widehat F=\bigoplus_{t\in E} LF(t)L$. Set $U=[e_E,z_E]$ and define $\mathcal U(a,b)_t=a+z_t b$ for $a,b\in\mathbb C^2$. This map is injective because the entries of $z_E$ are distinct. In output coefficient order $(e_E,z_E)$ followed by input order, put
+
+$$
+ d=(-q,\varepsilon\overline{z_0})^{\mathsf T},\qquad
+ S=\operatorname{diag}(-q,\varepsilon)\otimes L^2
+       -dd^\dagger\otimes LP^{-1}L,\qquad
+ G_U=\mathcal U^\dagger\widehat F^{-1}\mathcal U .
+$$
+
+The identities $Ud=(s_t)_{t\in E}$ and $\widehat R=\widehat F+\mathcal U S\mathcal U^\dagger$ give the splitting
+
+$$
+ W=\widehat F-\mathcal U G_U^{-1}\mathcal U^\dagger,\qquad
+ Q=G_U^{-1}+S,\qquad
+ \widehat R=W+\mathcal U Q\mathcal U^\dagger.
+$$
+
+Under congruence by $\widehat F^{-1/2}$, $W$ becomes the orthogonal projection onto the complement of the range of $V=\widehat F^{-1/2}\mathcal U$. The other term becomes $VQV^\dagger$, supported on $\operatorname{ran}V$. The rank-six positive tail therefore gives $W\succeq0$ of rank four and $Q\succeq0$ of rank two.
+
+Let $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The input blocks of $G_U$ in output coefficient order are
+
+$$
+ G_U=\begin{pmatrix}M_E&-z_0 I_2\\-\overline{z_0}I_2&\Lambda_E\end{pmatrix},
+ \quad
+ M_E=\frac{311125}{77438}I_2+\frac{7795}{38719}X,\qquad
+ \Lambda_E=\frac{1373}{1000}I_2+\frac{349}{10000}X .
+$$
+
+The diagonal blocks follow by summing $(LF(t)L)^{-1}$ and its $|z_t|^2$ multiples on $E$. The mixed block follows by the moment identity and $LF(0)L=I_2$. Diagonalizing $X$ shows that each input block of $G_U^{-1}$ belongs to $\operatorname{span}_{\mathbb C}\{I_2,X\}$. Thus $Q^\Gamma=Q$ because the input blocks of $S$ are symmetric as well. The Gram matrix built from $\widehat F^\Gamma$ is $G_U^\Gamma=G_U$, since $\mathcal U$ acts on output coefficients alone. The same projection argument therefore makes $W^\Gamma$ positive of rank four, and the lifted second piece is fixed by $\Gamma$.
+
+In input order write $W=\begin{pmatrix}A_W&B_W\\B_W^\dagger&A_W\end{pmatrix}$. Its equal diagonal blocks follow from the equal diagonals of $LF(t)L$ and the input blocks of $G_U^{-1}$. The projection formula gives $\ker W=\widehat F^{-1}\operatorname{ran}\mathcal U$. If $A_W x=0$, positivity gives $(x,0)\in\ker W$, with the two entries understood as output vectors. Consequently $x$ and $D_-x$ lie in $\operatorname{ran}U$, where $D_-=\operatorname{diag}_{t\in E}((-t^2-it)/50)$. Direct expansion of the four-column determinant in row order $E$ gives
+
+$$
+ \det[e_E,z_E,D_-e_E,D_-z_E]=-\frac{3417397}{781250000}i .
+$$
+
+The two spans $\operatorname{ran}U$ and $\operatorname{ran}(D_-U)$ have trivial intersection. Hence $D_-x=0$ and $x=0$ because every entry of $D_-$ is nonzero. Thus $A_W\succ0$. The rank-four Schur identity gives $B_W^\dagger A_W^{-1}B_W=A_W$, so $A_W^{-1/2}B_W A_W^{-1/2}$ is unitary. For orthonormal eigenvectors $x_j$ with eigenvalues $\eta_j$, four columns whose projectors sum to $W$ are
+
+$$
+ (1,\overline{\eta_j})^{\mathsf T}\otimes A_W^{1/2}x_j,\qquad 1\le j\le4 .
+$$
+
+
+In input order write $Q=\begin{pmatrix}A_Q&B_Q\\B_Q^\dagger&D_Q\end{pmatrix}$. The invariance under $\Gamma$ gives $B_Q=B_Q^\dagger$. For $m_\pm,\ell_\pm$ the eigenvalues of $M_E,\Lambda_E$ on the two eigenspaces of $X$, put $\delta_\pm=m_\pm\ell_\pm-|z_0|^2$ and $p=(P^{-1})_{11}$. Inverting the two Gram blocks on those eigenspaces and compressing to the first input line gives
+
+$$
+ A_Q=\begin{pmatrix}a&z_0 c\\\overline{z_0}c&b\end{pmatrix},\qquad
+ \begin{aligned}
+ a&=\tfrac12\sum_{\pm}\ell_\pm/\delta_\pm-q-q^2 p,\\
+ b&=\tfrac12\sum_{\pm}m_\pm/\delta_\pm+\varepsilon-\varepsilon^2|z_0|^2p,\\
+ c&=\tfrac12\sum_{\pm}1/\delta_\pm+q\varepsilon p.
+ \end{aligned}
+$$
+
+Section A.4 gives $a>3/50$ and $\det A_Q>1/10000$. Then $D_Q=B_Q A_Q^{-1}B_Q$ by the rank-two Schur identity. For orthonormal eigenvectors $y_j$ of the Hermitian matrix $A_Q^{-1/2}B_Q A_Q^{-1/2}$ with real eigenvalues $\lambda_j$, the two lifted columns are
+
+$$
+ (1,\lambda_j)^{\mathsf T}\otimes U A_Q^{1/2}y_j,\qquad 1\le j\le2 .
+$$
+
+Their projectors sum to $\mathcal U Q\mathcal U^\dagger$. These six products give the exact pure-product length of the rank-six physical tail.
+

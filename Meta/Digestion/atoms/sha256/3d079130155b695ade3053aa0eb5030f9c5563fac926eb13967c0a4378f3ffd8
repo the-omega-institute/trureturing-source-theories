@@ -1,0 +1,14 @@
+### A.3. Physical preparations and effects
+
+Embed the six physical tail inputs in the last two input lines and extend their outputs by zero at $t=0$. Apply $L$ to each graph input and to $\sqrt{\tau}v$ from the removed product and embed them there as well. The five first-pivot products from Section 1.1 complete the resulting fourteen rank-one terms. The first-pivot term at $t=0$ has input $e_0$ and the removed product has input $\sqrt{\tau}(0,Lv)^{\mathsf T}$. Their independent inputs and shared output $f_0$ give the single product
+
+$$
+ \bigl(e_0e_0^\dagger+\tau\,\iota(Lv)\iota(Lv)^\dagger\bigr)\otimes f_0 f_0^\dagger ,
+ \qquad \iota(a)=(0,a_1,a_2)^{\mathsf T}.
+$$
+
+
+The four $W$ output vectors are independent by $A_W\succ0$, and the two lifted $Q$ vectors are independent by $A_Q\succ0$ and injectivity of $U$. Every nonzero product in $\operatorname{ran}W$ has output outside $\operatorname{ran}U$. Otherwise that product vector $\xi$ would lie in $\operatorname{ran}\mathcal U$ and be orthogonal to $\widehat F^{-1}\operatorname{ran}\mathcal U$, contradicting $\xi^\dagger\widehat F^{-1}\xi>0$. A product $a\otimes f_t$ for $t\in E$ in $\operatorname{ran}W$ would be orthogonal to $\widehat F^{-1}\mathcal U(b,0)$ for every $b\in\mathbb C^2$, forcing $a^\dagger(LF(t)L)^{-1}=0$. The lifted $Q$ output vectors belong to $\operatorname{ran}U$, which has no coordinate line because a linear combination of $e_E,z_E$ vanishing at three coordinates is zero. Both graph outputs have nonzero entries on $E$ and at $0$ since $\varepsilon\|z\|^2<q$. At any fixed position $t\in E$ the ratio of the $t$ entry to the $0$ entry is $s_t/p_j$, which distinguishes the two graph outputs. It follows that the shared $f_0$ line is the only coincidence among the fourteen products.
+
+For each of the thirteen physical terms $Y_b\otimes bb^\dagger$ use $\sigma_b=bb^\dagger/\|b\|^2$ and $E_b=\|b\|^2(N^{-1/2}Y_bN^{-1/2})^{\mathsf T}$ as in Section 1.4. The effects sum to $I_3$ and have the same ranks as their physical input factors. Theorem 1.1 supplies $m\ge10$ on the closed interval. The fourteen products before combining and rank $14$ give exact pure-product length and rank-one outcome minimum $14$. $\square$
+

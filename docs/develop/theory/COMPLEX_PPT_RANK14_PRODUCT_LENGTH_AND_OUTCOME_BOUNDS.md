@@ -620,3 +620,201 @@ if __name__ == "__main__":
 ~~~
 
 ## 追加锚（本行以下为增补区）
+
+## Appendix A. Thirteen pure preparations
+
+**Proposition A.1 (A rank-two effect and twelve rank-one effects).** For every real $0\le\varepsilon\le10^{-8}$, $J_\varepsilon$ from Theorem 1.1 has a POVM realization with thirteen distinct pure preparations, one rank-two effect, and twelve rank-one effects. Its least number $m$ of outcomes with arbitrary-rank effects satisfies $10\le m\le13$ on this closed interval. Its pure-product length and its rank-one outcome minimum are both exactly fourteen.
+
+### A.1. Equal inverse quadratics and the output pivot
+
+Use the notation of Section 1 and first eliminate the $A=0$ input pivot. In output grouping the scaled core is
+
+$$
+ K_\varepsilon=\bigoplus_t F(t)-q\mathcal E\mathcal E^\dagger+\varepsilon Z Z^\dagger,\qquad
+ (\mathcal E a)_t=a,\qquad (Za)_t=z_t a .
+$$
+
+On the input-transposed side replace $F(t)$ by $\overline{F(t)}$ and keep both updates. Write $G(t)=F(t)^{-1}$, $g=(r,1)^{\mathsf T}$, and $v=(1,-r/4)^{\mathsf T}$. The kernels on the two sides are spanned by $k_t=G(t)g$ and its conjugate, as in Section 1.1. In scaled coordinates $w=v\otimes f_0$ belongs to both supports because $k_0=(r,4)^{\mathsf T}$. The moments of $z_t/\Delta(t)$ in Section 1.1 give
+
+$$
+ \sum_t z_t G(t)=\sum_t\overline{z_t}G(t)=0
+$$
+
+and the two identities also hold for $\overline{G(t)}$. In particular $\operatorname{ran} Z$ lies in both supports.
+
+Let $\mu=\lambda_{\min}(M)$, $\alpha=(1/q-\mu)^{-1}$, and $h_*=G(0)v=(1,-r)^{\mathsf T}$. Since $h_*$ is perpendicular to $g$, $Mh_*=\mu h_*$. Then
+
+$$
+ y_t=G(t)(\mathbf 1_{t=0}v+\alpha h_*),\qquad Y_t=z_t G(t)
+$$
+
+solve $K_0 y=w$ and $K_0Y=Z$. Indeed $\sum_t y_t=\alpha h_*/q$ and $\sum_tY_t=0$. Replacing $G$ by $\overline G$ gives solutions for $K_0^\Gamma$. Subtracting kernel components to obtain the pseudoinverse solutions preserves contractions against $w$ and $Z$. On either side these contractions are
+
+$$
+ \begin{aligned}
+ w^\dagger K_0^+w &=1+r^2/4+\alpha(1+r^2),\\
+ Z^\dagger K_0^+w &=\overline{z_0}h_*,\\
+ Z^\dagger K_0^+ Z &=\Lambda
+ =\begin{pmatrix}1249/500&349/5000\\349/5000&1249/125\end{pmatrix}.
+ \end{aligned}
+$$
+
+Here $\Lambda=\sum_t|z_t|^2G(t)$ is real by $G(-t)=\overline{G(t)}$ and $|z_{-t}|=|z_t|$. Inversion on the supports with the update $\varepsilon ZZ^\dagger$ gives
+
+$$
+ d_\varepsilon=w^\dagger K_\varepsilon^+w
+ = w^\dagger(K_\varepsilon^\Gamma)^+w
+ =1+r^2/4+\alpha(1+r^2)
+  -\varepsilon |z_0|^2 h_*^{\mathsf T}(I_2+\varepsilon\Lambda)^{-1}h_*.
+$$
+
+On each support, congruence by the inverse positive square root sends the subtraction of $\tau w w^\dagger$ to subtraction of a positive rank-one matrix with sole nonzero eigenvalue $\tau d_\varepsilon$ from the identity. Thus $\tau=1/d_\varepsilon$ is the maximal coefficient on each side, with both ranks dropping from nine to eight. The product $ww^\dagger$ is fixed by input transpose.
+
+The $t=0$ block after subtraction and the blocks coupling from $0$ to $t\in E=(-2,-1,1,2)$ are
+
+$$
+ P=F(0)+(-q+\varepsilon|z_0|^2)I_2-\tau vv^{\mathsf T},\qquad
+ s_t I_2=(-q+\varepsilon z_t\overline{z_0})I_2 .
+$$
+
+Section A.4 gives $P_{11}>1/100$, $\det P>1/500$, and $P_{12}>0$, using indices $1,2$ in the scaled core. Hence $P$ is real positive definite with distinct eigenvalues. For an orthonormal real eigensystem $Pu_j=p_j u_j$ the two graph columns are
+
+$$
+ u_j\otimes\left(\sqrt{p_j} f_0+\sum_{t\in E}\frac{s_t}{\sqrt{p_j}}f_t\right),
+ \qquad j=1,2.
+$$
+
+They realize the pivot $P$, the stated couplings, and the Schur correction $s_t\overline{s_u}P^{-1}$ for $t,u\in E$. Their real input factors make the correction compatible with input transpose. The tail
+
+$$
+ R_{tu}=\mathbf 1_{t=u}F(t)+(-q+\varepsilon z_t\overline{z_u})I_2
+                -s_t\overline{s_u}P^{-1},\qquad t,u\in E,
+$$
+
+and $R^\Gamma$ are positive semidefinite of rank six by the two Schur congruences.
+
+### A.2. Positive splitting and six product columns
+
+Undo the input scaling with $L=D^{-1}=\operatorname{diag}(1,2)$. Write $\widehat R$ for the physical tail and $\widehat F=\bigoplus_{t\in E} LF(t)L$. Set $U=[e_E,z_E]$ and define $\mathcal U(a,b)_t=a+z_t b$ for $a,b\in\mathbb C^2$. This map is injective because the entries of $z_E$ are distinct. In output coefficient order $(e_E,z_E)$ followed by input order, put
+
+$$
+ d=(-q,\varepsilon\overline{z_0})^{\mathsf T},\qquad
+ S=\operatorname{diag}(-q,\varepsilon)\otimes L^2
+       -dd^\dagger\otimes LP^{-1}L,\qquad
+ G_U=\mathcal U^\dagger\widehat F^{-1}\mathcal U .
+$$
+
+The identities $Ud=(s_t)_{t\in E}$ and $\widehat R=\widehat F+\mathcal U S\mathcal U^\dagger$ give the splitting
+
+$$
+ W=\widehat F-\mathcal U G_U^{-1}\mathcal U^\dagger,\qquad
+ Q=G_U^{-1}+S,\qquad
+ \widehat R=W+\mathcal U Q\mathcal U^\dagger.
+$$
+
+Under congruence by $\widehat F^{-1/2}$, $W$ becomes the orthogonal projection onto the complement of the range of $V=\widehat F^{-1/2}\mathcal U$. The other term becomes $VQV^\dagger$, supported on $\operatorname{ran}V$. The rank-six positive tail therefore gives $W\succeq0$ of rank four and $Q\succeq0$ of rank two.
+
+Let $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The input blocks of $G_U$ in output coefficient order are
+
+$$
+ G_U=\begin{pmatrix}M_E&-z_0 I_2\\-\overline{z_0}I_2&\Lambda_E\end{pmatrix},
+ \quad
+ M_E=\frac{311125}{77438}I_2+\frac{7795}{38719}X,\qquad
+ \Lambda_E=\frac{1373}{1000}I_2+\frac{349}{10000}X .
+$$
+
+The diagonal blocks follow by summing $(LF(t)L)^{-1}$ and its $|z_t|^2$ multiples on $E$. The mixed block follows by the moment identity and $LF(0)L=I_2$. Diagonalizing $X$ shows that each input block of $G_U^{-1}$ belongs to $\operatorname{span}_{\mathbb C}\{I_2,X\}$. Thus $Q^\Gamma=Q$ because the input blocks of $S$ are symmetric as well. The Gram matrix built from $\widehat F^\Gamma$ is $G_U^\Gamma=G_U$, since $\mathcal U$ acts on output coefficients alone. The same projection argument therefore makes $W^\Gamma$ positive of rank four, and the lifted second piece is fixed by $\Gamma$.
+
+In input order write $W=\begin{pmatrix}A_W&B_W\\B_W^\dagger&A_W\end{pmatrix}$. Its equal diagonal blocks follow from the equal diagonals of $LF(t)L$ and the input blocks of $G_U^{-1}$. The projection formula gives $\ker W=\widehat F^{-1}\operatorname{ran}\mathcal U$. If $A_W x=0$, positivity gives $(x,0)\in\ker W$, with the two entries understood as output vectors. Consequently $x$ and $D_-x$ lie in $\operatorname{ran}U$, where $D_-=\operatorname{diag}_{t\in E}((-t^2-it)/50)$. Direct expansion of the four-column determinant in row order $E$ gives
+
+$$
+ \det[e_E,z_E,D_-e_E,D_-z_E]=-\frac{3417397}{781250000}i .
+$$
+
+The two spans $\operatorname{ran}U$ and $\operatorname{ran}(D_-U)$ have trivial intersection. Hence $D_-x=0$ and $x=0$ because every entry of $D_-$ is nonzero. Thus $A_W\succ0$. The rank-four Schur identity gives $B_W^\dagger A_W^{-1}B_W=A_W$, so $A_W^{-1/2}B_W A_W^{-1/2}$ is unitary. For orthonormal eigenvectors $x_j$ with eigenvalues $\eta_j$, four columns whose projectors sum to $W$ are
+
+$$
+ (1,\overline{\eta_j})^{\mathsf T}\otimes A_W^{1/2}x_j,\qquad 1\le j\le4 .
+$$
+
+
+In input order write $Q=\begin{pmatrix}A_Q&B_Q\\B_Q^\dagger&D_Q\end{pmatrix}$. The invariance under $\Gamma$ gives $B_Q=B_Q^\dagger$. For $m_\pm,\ell_\pm$ the eigenvalues of $M_E,\Lambda_E$ on the two eigenspaces of $X$, put $\delta_\pm=m_\pm\ell_\pm-|z_0|^2$ and $p=(P^{-1})_{11}$. Inverting the two Gram blocks on those eigenspaces and compressing to the first input line gives
+
+$$
+ A_Q=\begin{pmatrix}a&z_0 c\\\overline{z_0}c&b\end{pmatrix},\qquad
+ \begin{aligned}
+ a&=\tfrac12\sum_{\pm}\ell_\pm/\delta_\pm-q-q^2 p,\\
+ b&=\tfrac12\sum_{\pm}m_\pm/\delta_\pm+\varepsilon-\varepsilon^2|z_0|^2p,\\
+ c&=\tfrac12\sum_{\pm}1/\delta_\pm+q\varepsilon p.
+ \end{aligned}
+$$
+
+Section A.4 gives $a>3/50$ and $\det A_Q>1/10000$. Then $D_Q=B_Q A_Q^{-1}B_Q$ by the rank-two Schur identity. For orthonormal eigenvectors $y_j$ of the Hermitian matrix $A_Q^{-1/2}B_Q A_Q^{-1/2}$ with real eigenvalues $\lambda_j$, the two lifted columns are
+
+$$
+ (1,\lambda_j)^{\mathsf T}\otimes U A_Q^{1/2}y_j,\qquad 1\le j\le2 .
+$$
+
+Their projectors sum to $\mathcal U Q\mathcal U^\dagger$. These six products give the exact pure-product length of the rank-six physical tail.
+
+### A.3. Physical preparations and effects
+
+Embed the six physical tail inputs in the last two input lines and extend their outputs by zero at $t=0$. Apply $L$ to each graph input and to $\sqrt{\tau}v$ from the removed product and embed them there as well. The five first-pivot products from Section 1.1 complete the resulting fourteen rank-one terms. The first-pivot term at $t=0$ has input $e_0$ and the removed product has input $\sqrt{\tau}(0,Lv)^{\mathsf T}$. Their independent inputs and shared output $f_0$ give the single product
+
+$$
+ \bigl(e_0e_0^\dagger+\tau\,\iota(Lv)\iota(Lv)^\dagger\bigr)\otimes f_0 f_0^\dagger ,
+ \qquad \iota(a)=(0,a_1,a_2)^{\mathsf T}.
+$$
+
+
+The four $W$ output vectors are independent by $A_W\succ0$, and the two lifted $Q$ vectors are independent by $A_Q\succ0$ and injectivity of $U$. Every nonzero product in $\operatorname{ran}W$ has output outside $\operatorname{ran}U$. Otherwise that product vector $\xi$ would lie in $\operatorname{ran}\mathcal U$ and be orthogonal to $\widehat F^{-1}\operatorname{ran}\mathcal U$, contradicting $\xi^\dagger\widehat F^{-1}\xi>0$. A product $a\otimes f_t$ for $t\in E$ in $\operatorname{ran}W$ would be orthogonal to $\widehat F^{-1}\mathcal U(b,0)$ for every $b\in\mathbb C^2$, forcing $a^\dagger(LF(t)L)^{-1}=0$. The lifted $Q$ output vectors belong to $\operatorname{ran}U$, which has no coordinate line because a linear combination of $e_E,z_E$ vanishing at three coordinates is zero. Both graph outputs have nonzero entries on $E$ and at $0$ since $\varepsilon\|z\|^2<q$. At any fixed position $t\in E$ the ratio of the $t$ entry to the $0$ entry is $s_t/p_j$, which distinguishes the two graph outputs. It follows that the shared $f_0$ line is the only coincidence among the fourteen products.
+
+For each of the thirteen physical terms $Y_b\otimes bb^\dagger$ use $\sigma_b=bb^\dagger/\|b\|^2$ and $E_b=\|b\|^2(N^{-1/2}Y_bN^{-1/2})^{\mathsf T}$ as in Section 1.4. The effects sum to $I_3$ and have the same ranks as their physical input factors. Theorem 1.1 supplies $m\ge10$ on the closed interval. The fourteen products before combining and rank $14$ give exact pure-product length and rank-one outcome minimum $14$. $\square$
+
+### A.4. Rational bounds on the closed interval
+
+The check below uses exact rational endpoints. The characteristic polynomial of $M$ brackets its larger root between the two displayed rational values $x_0,x_1$, both above $M_{22}$. Since $\Lambda\succeq0$ and $\varepsilon\ge0$, the correction subtracted in $d_\varepsilon$ lies between zero and $\varepsilon |z_0|^2(1+r^2)$. The remaining bounds use the stated formulas for $P$ and $A_Q$ with positive denominators. The pivot inverse entry is $P_{22}/\det P$. Run the block with Python 3 and assertions enabled.
+
+~~~python
+from fractions import Fraction as F
+
+assert __debug__
+epsilon_max, weight = F(1, 10**8), F(9, 8)
+m11, m12, m22 = (F(n, 77438) for n in (388563, 31180, 1554252))
+x0, x1 = F("20.08168355"), F("20.08168356")
+
+def characteristic(x):
+    return (x - m11) * (x - m22) - m12**2
+
+assert m22 < x0 < x1
+assert characteristic(x0) < 0 < characteristic(x1)
+q_lo, q_hi = 1 / x1, 1 / x0
+r_lo, r_hi = m12 / (x1 - m11), m12 / (x0 - m11)
+alpha_lo = 1 / (2*x1 - m11 - m22)
+alpha_hi = 1 / (2*x0 - m11 - m22)
+assert 0 < r_lo <= r_hi and 0 < alpha_lo <= alpha_hi
+d_lo = 1 + r_lo**2/4 + alpha_lo*(1 + r_lo**2) - epsilon_max*weight*(1 + r_hi**2)
+d_hi = 1 + r_hi**2/4 + alpha_hi*(1 + r_hi**2)
+assert d_lo > 1
+tau_lo, tau_hi = 1 / d_hi, 1 / d_lo
+
+p11_lo = 1 - q_hi - tau_hi
+p12_lo, p12_hi = tau_lo*r_lo/4, tau_hi*r_hi/4
+p22_lo = F(1, 4) - q_hi - tau_hi*r_hi**2/16
+p22_hi = F(1, 4) - q_lo + epsilon_max*weight - tau_lo*r_lo**2/16
+det_lo = p11_lo*p22_lo - p12_hi**2
+assert p11_lo > F(1, 100) and p12_lo > 0 and p22_lo > 0
+assert det_lo > F(1, 500)
+p_hi = p22_hi / det_lo
+
+m = [F(311125, 77438) + sign*F(7795, 38719) for sign in (1, -1)]
+ell = [F(1373, 1000) + sign*F(349, 10000) for sign in (1, -1)]
+gram_dets = [u*v - weight for u, v in zip(m, ell)]
+assert all(det > 0 for det in gram_dets)
+a_lo = sum(v/det for v, det in zip(ell, gram_dets))/2 - q_hi - q_hi**2*p_hi
+b_lo = sum(u/det for u, det in zip(m, gram_dets))/2 - epsilon_max**2*weight*p_hi
+c_hi = sum(1/det for det in gram_dets)/2 + q_hi*epsilon_max*p_hi
+assert a_lo > F(3, 50) and b_lo > 0
+assert a_lo*b_lo - weight*c_hi**2 > F(1, 10000)
+print("The t=0 pivot and first input block of Q are positive on [0, 1e-8].")
+~~~
