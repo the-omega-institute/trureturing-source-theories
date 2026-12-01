@@ -1,0 +1,24 @@
+**Example 78.1 (Strict excess over four at a rational reference).** On a retained qubit and two classical flags $j=\pm1$, set $q=2^{-16}$ and $X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Write the reference blocks as $M_j/2$, where
+
+$$
+M_j=\begin{pmatrix}
+q(1-j/4)&j/1024\\
+j/1024&1-q(1-j/4)
+\end{pmatrix},
+\qquad Q=\operatorname{diag}(q,1-q).
+$$
+
+The determinants are positive and $Q=(M_++M_-)/2$ is the physical marginal. Set $A_j=\exp(\log M_j+16X_0)$ and $a=\operatorname{Tr}(A_++A_-)$. The faithful joint state with blocks $\Omega_j=A_j/a$ has faithful marginal $P=\Omega_++\Omega_-$ and exact matching field $16X_0-\log(a/2)I$. By Theorem 75.1 it is the optimizer for $P$. The return blocks are $R_j=M_j^{1/2}Q^{-1/2}P Q^{-1/2}M_j^{1/2}/2$, using the original reference $\sigma$.
+
+To verify the strict quotient, for each real symmetric $2\times2$ matrix $B$ in these formulas compute $\lambda_\pm=(B_{11}+B_{22})/2\pm\sqrt{((B_{11}-B_{22})/2)^2+B_{12}^2}$. Evaluate the logarithms, exponentials and square roots by $f(B)=f(\lambda_-)I+(f(\lambda_+)-f(\lambda_-))(B-\lambda_-I)/(\lambda_+-\lambda_-)$. The two eigenvalues of each $\Omega_j-R_j$ straddle zero, so their difference is its full trace norm. Directed interval evaluation at 65 decimal digits gives
+
+$$
+\begin{aligned}
+0.029696 &< \ell(P) <0.029697,\\
+4.474 &< \frac{\|\Omega-\mathcal R_\sigma(P)\|_1^2}{\ell(P)} <4.475,
+\qquad \|\Omega-\mathcal R_\sigma(P)\|_1^2-4\ell(P)>0.014 .
+\end{aligned}
+$$
+
+The replay evaluates $\ell(P)$ both by the matching field and by direct joint minus retained relative entropy. The example concerns the same exact finite fibre optimizer and original-reference score as Theorem 77.1.
+
