@@ -1,0 +1,29 @@
+**Theorem 10.1 (Uniform quotient limit for a connected slow graph).** Assume the slow quotient graph is connected. For $x=(p,Z)$ and velocity $v$, set $\kappa_{ih}=c_{ih}/r_h$ and
+
+$$
+\begin{aligned}
+\alpha_h(j_h)&=\left(\sum_{i:ih\in E_s}\frac{j_{ih}^2}{\kappa_{ih}}\right)^{1/2},\\
+g(Z,v)&=\min_{Aj=v}\sum_C\frac{\bigl(\sum_{h\in C}\alpha_h(j_h)\bigr)^2}{Z_C}.
+\end{aligned}
+\tag{10.1}
+$$
+
+Here $j_h$ comprises the slow currents incident to $h$, with norm zero for the empty tuple. The sum defining $\alpha_h$ is over the edges incident to that hub. Use the same zero-denominator convention and take an infeasible minimum to be $+\infty$. Then
+
+$$
+D(x_0,x_1)^2=\min_{x\in\operatorname{AC}([0,1];\Delta_q)}\int_0^1g(Z(t),\dot x(t))\,dt,
+\qquad x(0)=x_0,\quad x(1)=x_1,
+\tag{10.2}
+$$
+
+defines a finite continuous metric with attained minima. For $L=\log(1/\varepsilon)$,
+
+$$
+\sup_{X,Y\in\Delta}
+\left|\frac{d_\varepsilon(X,Y)}{\sqrt{\varepsilon L}}-D(\pi X,\pi Y)\right|
+\longrightarrow 0.
+\tag{10.3}
+$$
+
+In particular the rescaled distance converges to $D(x_0,x_1)$ at arbitrary moving physical endpoints whose projections converge to $x_0,x_1$. Individual endpoint hub probabilities can vary arbitrarily within those constraints. Distinct limiting projections have a strictly positive distance coefficient. Equality of all leaf probabilities and all hub component totals characterizes the fibers collapsed at this scale. The action is derived in §11 and the limit is proved in §12.
+

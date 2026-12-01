@@ -1,0 +1,33 @@
+**Theorem 14.1 (Free allocation and its forced switch).** On the chain $a$–$h_1$–$h_2$–$b$, with both leaf masses, both $r_h$ and all three conductances equal to one, take quotient endpoints $(u,1-u,0)$ and $(u+\Delta_*,1-u-\Delta_*,0)$, with $0\le u<1$ and $0<\Delta_*\le1-u$. The squared quotient distance is $16\Delta_*$. Every minimizing unit-time triple in (11.1) has left and right essential allocation limits $(0,\Delta_*)$ and $(\Delta_*,0)$ at time $1/2$.
+
+*Proof.* There is one fast component and the slow currents are fixed by leaf velocities $v_a,v_b$. Write $\xi=p_a-p_b$ and $Z=1-p_a-p_b$. By $|v_a|+|v_b|=\max(|v_a-v_b|,|v_a+v_b|)$, the optimized density is
+
+$$
+ g(Z,v)=\frac{(|v_a|+|v_b|)^2}{Z}=\frac{\max(|\dot\xi|,|\dot Z|)^2}{Z}.
+\tag{14.1}
+$$
+
+The horizontal displacement is $d=2\Delta_*$. For a finite-action competitor the peak $H=\max Z$ is positive because all velocities vanish almost everywhere on $Z=0$. At $Z>0$,
+
+$$
+ \frac{\max(|\dot\xi|,|\dot Z|)}{\sqrt Z}\ \ge\
+ \frac{\dot\xi}{\sqrt H}+\left(\frac1{\sqrt Z}-\frac1{\sqrt H}\right)|\dot Z|.
+\tag{14.2}
+$$
+
+The coefficients are nonnegative and sum to $1/\sqrt Z$. The horizontal term integrates to $d/\sqrt H$. Split at a peak time. On each side the weighted vertical variation is at least $\int_0^H(1/\sqrt z-1/\sqrt H)\,dz=\sqrt H$, by the chain rule with bounded truncations of the weight and monotone convergence. Length is at least $d/\sqrt H+2\sqrt H\ge4\sqrt{\Delta_*}$. Unit-time action is at least length squared by Cauchy–Schwarz.
+
+The attaining curve is
+
+$$
+\begin{array}{c|ccc}
+ & Z & p_a & p_b\\ \hline
+0\le t\le 1/2 & 4\Delta_*t^2 & u & 1-u-Z\\
+1/2\le t\le 1 & 4\Delta_*(1-t)^2 & u+\Delta_*-Z & 1-u-\Delta_*
+\end{array}
+$$
+
+and its leaves remain nonnegative. Allocate $(z_1,z_2)=(0,Z)$ on the ascent and $(Z,0)$ on the descent. Only $b$ moves on the ascent and only $a$ moves on the descent, so the splits attain (11.2). Its speed is $4\sqrt{\Delta_*}$ almost everywhere and its action is $16\Delta_*$.
+
+For any minimizer the height bound forces $H=\Delta_*$. The positive weight on $0<Z<H$ forces monotone ascent and descent by equality in vertical variation, using the vanishing derivative almost everywhere on each level set. On $0<Z<H$ equality in (14.2) gives $\dot\xi=|\dot Z|$. This accounts for the whole horizontal increment $2H$. At height $H$ equality forces $\dot\xi\ge0$, so $\dot\xi=0$ there almost everywhere. Equality in Cauchy–Schwarz forces constant positive speed, excluding waiting at zero and at the peak. On the ascent and descent $|\dot Z|/\sqrt Z=4\sqrt{\Delta_*}$, so integrating the derivative of $\sqrt Z$ on the positive portions and using continuity gives the displayed profile and time $1/2$. It follows that the only moving leaf on either side has nonzero velocity almost everywhere there. Formula (11.2) now forces the specified one-sided essential limits. The displayed representative has ordinary one-sided limits. Values of measurable allocations on null sets are arbitrary.
+

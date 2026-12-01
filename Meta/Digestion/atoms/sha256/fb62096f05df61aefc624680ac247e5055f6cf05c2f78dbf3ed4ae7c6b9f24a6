@@ -1,0 +1,38 @@
+**Proposition 11.1 (Group norm, dual action and measurable minimizers).** Formula (10.2) is equivalent to minimizing
+
+$$
+E_0(x,z,j)=\int_0^1\sum_{ih\in E_s}\frac{j_{ih}^2}{\kappa_{ih}z_h}\,dt
+\tag{11.1}
+$$
+
+over the same paths $x$, with measurable $z,j$ satisfying $z_h\ge0$, $\sum_{h\in C}z_h=Z_C$ and $Aj=\dot x$ almost everywhere. For prescribed $Z_C,j$, write $N_C=\sum_{h\in C}\alpha_h(j_h)$. If $Z_C,N_C>0$, the unique minimizing split is
+
+$$
+ z_h=Z_C\,\frac{\alpha_h(j_h)}{N_C}.
+\tag{11.2}
+$$
+
+If $N_C=0$, every feasible split is optimal. For $Z_C=0$, only zero currents in that component have finite cost. The dual formula is
+
+$$
+g(Z,v)=\sup_\phi\left[2\phi\cdot v-
+\sum_C Z_C\max_{h\in C}\sum_{i:ih\in E_s}\kappa_{ih}(\phi_i-\phi_C)^2\right],
+\tag{11.3}
+$$
+
+where the innermost sum again runs over the edges incident to $h$. The effective velocity domain is the image of $A$ restricted to edges with $Z_C>0$ at their component endpoint. Equivalently $v$ sums to zero on each connected component of that active graph, including isolated vertices. These formulas apply to disconnected slow quotient graphs as well.
+
+*Proof.* Only $x$ has a time derivative in the admissibility condition of (11.1). At finite cost the norms vanish at zero allocation. Cauchy–Schwarz over the positive $z_h$ gives
+
+$$
+\sum_{h\in C}\frac{\alpha_h(j_h)^2}{z_h}\ \ge\ \frac{N_C^2}{Z_C}.
+$$
+
+For $Z_C,N_C>0$, equality requires proportionality on the positive support and therefore excludes zero-current hubs from that support. This gives (11.2) and the stated zero cases. Alternatively, at fixed $z$, minimize the quadratic costs of parallel edges between $i$ and $C$ at fixed total current. Cauchy–Schwarz gives the aggregate mobility $\sum_{ih:\,h\in C}\kappa_{ih}z_h$, counting each edge. At zero aggregate mobility the aggregate current must vanish.
+
+Let $F(Z,j)=\sum_C N_C^2/Z_C$. It is closed and convex jointly in $(Z,j)$, by the closed perspectives of squared norms. With $K=\max(\{1\}\cup\{\kappa_{ih}:ih\in E_s\})$, we have $F(Z,j)\ge |j|^2/K$ on the simplex, since $Z_C\le1$ and squaring the sum of norms dominates the sum of their squares. Bounded-cost currents along any convergent sequence of states and velocities thus have a convergent subsequence. This gives attainment whenever the constrained minimum is finite and closedness of $g$. Convexity follows from the linear incidence constraint. The active velocity domain follows by tree routing on each active component. In particular, zero $Z_C$ forces $v_C=0$. Zero leaf mass adds no pointwise constraint to $g$. Along a simplex-valued absolutely continuous path a leaf derivative already vanishes almost everywhere on its zero set.
+
+With pairing $2\phi\cdot v$, taking the conjugate of $g$ gives the supremum of $2(A^{\mathsf T}\phi)\cdot j-F(Z,j)$ over $j$. The dual norm to $N_C$ is the maximum of the dual norms of the individual hub tuples. Cauchy–Schwarz gives the upper bound and using one maximizing hub gives equality. Maximizing the magnitude of $j$ gives $Z_C$ times the square of that dual norm, also for $Z_C=0$ when the only finite-cost current is zero. Biconjugacy proves (11.3). A component devoid of slow edges has zero cost and zero velocity in its coordinate.
+
+For a measurable selector, fix the set of positive $Z_C$, restrict to active edges, and minimize $F(Z,j)+|j|^2/n$ with $Aj=v$. The unique regularized minimizer is continuous on this stratum and its fixed incidence image. Indeed, translate a comparison current by a fixed linear right inverse applied to the change in $v$. Its cost converges, coercivity bounds the optimizing currents, and every limit minimizes the limiting strictly convex objective. As $n\to\infty$, the regularized currents converge to the minimum-Euclidean-norm minimizer of $F$. Comparison with that minimizer bounds their norms by its norm and their $F$-costs converge to the minimum. Strict convexity of the squared Euclidean norm on the convex set of minimizers gives uniqueness of the limit. These finitely many strata and their velocity ranges are Borel. Formula (11.2), using a fixed proportional split when the current norm vanishes, gives a Borel allocation. Finite integral action implies $j\in L^2$. Integrating the selected minimum proves the equivalence of (10.2) and (11.1).
+

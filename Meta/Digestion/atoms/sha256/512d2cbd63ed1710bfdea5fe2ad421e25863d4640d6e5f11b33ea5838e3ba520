@@ -1,0 +1,8 @@
+### 12.2. Attainment and topology
+
+Connectedness gives a fixed linear right inverse $T$ of $A$ on balanced quotient vectors, for instance by routing on a spanning tree. Let $q=\pi Q$. Along a quotient path $x\ge s q$, allocate each $Z_C$ in proportions $Q_h/q_C$. Each $z_h\ge sQ_h$, so a balanced velocity $v$ lifted to $Tv$ has instantaneous cost at most $C_0|v|^2/s$. Here and below $C_0$ denotes a finite graph-dependent constant independent of $\varepsilon$ and may change between bounds.
+
+The curve $x+t^2\delta(q-x)$, for $0\le t\le1$, joins $x$ to $x^\delta=(1-\delta)x+\delta q$ with floor $t^2\delta q$ and squared velocity $4t^2\delta^2|q-x|^2$. Its action is $O(\delta)$. Connecting through $q$ gives finiteness. For $d=|x-y|>0$ small, join the mixtures $x^\delta,y^\delta$ by a straight segment with floor $\delta q$, costing $O(d^2/\delta)$ on unit time. Concatenating on thirds multiplies each part's action by three. Taking $\delta=d$ gives $D(x,y)\le C_0\sqrt d$. Conversely $E_0\ge\|j\|_2^2/K$ and $\dot x=Aj$ give $D(x,y)\ge |x-y|/(\|A\|\sqrt K)$.
+
+The constant path has zero cost and time reversal gives symmetry. Concatenating curves of actions $E_1,E_2$ on intervals of lengths $s,1-s$ costs $E_1/s+E_2/(1-s)$, with infimum $(\sqrt{E_1}+\sqrt{E_2})^2$. The zero-action cases follow by limits of the durations. Taking infima gives the triangle inequality. With the local upper bound it implies joint continuity. Minimizing triples are compact in the senses of §12.1 by $\dot x=Aj$ and the current bound. Limit admissibility and lower semicontinuity give an attained minimum of (11.1) and hence of (10.2).
+

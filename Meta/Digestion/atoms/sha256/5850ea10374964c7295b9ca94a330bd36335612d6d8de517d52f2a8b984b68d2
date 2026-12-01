@@ -1,0 +1,53 @@
+### 12.1. Mobility estimates and lower bound
+
+Define $E_\varepsilon$ by dividing the physical action by $\varepsilon L$. Its infimum is $d_\varepsilon^2/(\varepsilon L)$. Equivalently the mobilities in its denominators are the physical mobilities multiplied by $\varepsilon L$, namely
+
+$$
+\begin{aligned}
+ b_{ih}^\varepsilon&=\varepsilon L c_{ih}\Lambda(p_i/m_i,z_h/(\varepsilon r_h)) &&(ih\in E_s),\\
+ b_{hk}^\varepsilon&=L c_{hk}\Lambda(z_h/r_h,z_k/r_k) &&(hk\in E_f),\\
+ b_{ij}^\varepsilon&=\varepsilon L c_{ij}\Lambda(p_i/m_i,p_j/m_j) &&(ij\in E_b).
+\end{aligned}
+$$
+
+The last mobilities are $O(\varepsilon L)$ uniformly over $\Delta$. On an edge $ih$ put $a=p_i/m_i$, $\lambda=z_h/r_h$ and $M=\max(1,\max_i m_i^{-1})$. For large $L$, take $\sigma=e^{-\sqrt L}$ and $\beta=(1-L^{-1/2}-(\log M)/L)^{-1}$. If $\lambda\ge\sigma$, then $\lambda/\varepsilon>M$. Monotonicity in $a$ and the mean formula give
+
+$$
+ b_{ih}^\varepsilon/c_{ih}\le \frac{L(\lambda-\varepsilon M)}{L+\log\lambda-\log M}\le\beta\lambda .
+$$
+
+For $\lambda<\sigma$, monotonicity gives the bound at $\sigma$. Thus on the whole simplex,
+
+$$
+ b_{ih}^\varepsilon(P)\le\beta c_{ih}(z_h/r_h+\sigma),\qquad \beta\longrightarrow1,\quad \sigma\longrightarrow0.
+\tag{12.1}
+$$
+
+For positive inputs the exact formula, filled in continuously at equal densities, is
+
+$$
+ b_{ih}^\varepsilon/c_{ih}=\frac{\lambda-\varepsilon a}{1+(\log\lambda-\log a)/L}.
+\tag{12.2}
+$$
+
+Fix an interior $Q\in\Delta$. On $P\ge Q/L$ coordinatewise, both $a,\lambda$ are bounded above and bounded below by positive multiples of $1/L$, and $\varepsilon a/\lambda=O(\varepsilon L)$. Thus $b_{ih}^\varepsilon/(\kappa_{ih}z_h)=1+O(\log L/L)$ uniformly there. At $Q$ the slow mobilities are at least a positive constant and the fast mobilities at least a positive constant times $L$ for large $L$. Homogeneity and monotonicity multiply these lower bounds by $s$ on $P\ge sQ$ for $0\le s\le1$.
+
+For a sequence with bounded $E_\varepsilon$ and $\varepsilon\to0$, (12.1) bounds the slow currents $j_\varepsilon$ in $L^2$. The leaf–leaf currents obey $\|l_\varepsilon\|_2^2\le O(\varepsilon L)E_\varepsilon$ and tend to zero in $L^2$. Consequently $\dot x_\varepsilon=Aj_\varepsilon+A_bl_\varepsilon$, with $x_\varepsilon=\pi P_\varepsilon$, is bounded in $L^2$. Cauchy–Schwarz gives a common $1/2$-Hölder bound. Pass to a subsequence with uniform $x_\varepsilon\to x$, weak $L^2$ convergence $j_\varepsilon\rightharpoonup j$ and weak-* $L^\infty$ convergence of $z_\varepsilon$ to $z$, using separability of $L^1$. Distributional testing gives $\dot x=Aj$. Nonnegativity and the identities $\sum_{h\in C}z_h=Z_C$ pass by $L^1$ testing. The projected endpoint traces pass by uniform convergence.
+
+For $j\in L^2$ and nonnegative $b\in L^\infty$, the extended perspective is
+
+$$
+\int j^2/b=\sup_{\psi\in L^\infty}\int(2\psi j-\psi^2b).
+\tag{12.3}
+$$
+
+The quadratic inequality gives one bound. For equality clip $j/b$ at magnitude $n$ on $b>0$ and take $n\operatorname{sgn}(j)$ on $b=0$. These integrands increase to the extended cost, so monotone convergence gives equality. Dropping the fast and leaf–leaf costs, the test bound with (12.1) gives
+
+$$
+ E_\varepsilon\ge
+ \sum_{ih\in E_s}\int_0^1\left[2\psi_{ih}j_{\varepsilon,ih}
+ -\psi_{ih}^2\beta c_{ih}(z_{\varepsilon,h}/r_h+\sigma)\right]dt .
+$$
+
+The current terms pass by weak $L^2$ convergence and the allocation terms by weak-* $L^\infty$ convergence. Taking the supremum gives $\liminf E_\varepsilon\ge E_0(x,z,j)$, including oscillating allocations and zero limiting masses. The same test with $\beta=1,\sigma=0$ gives lower semicontinuity of $E_0$. The limit constraints require a trace only of $x$.
+

@@ -1,0 +1,53 @@
+### 12.3. Recovery with the actual endpoint lifts
+
+Take any finite-action triple $(x,z,j)$ in (11.1), with endpoints $x_0,x_1$. Take physical endpoints $X_\varepsilon,Y_\varepsilon$ whose projections tend to these values. Let $P=(p,z)$ be the measurable full state. Extend $x$ constantly on the two half-lines outside $[0,1]$, extend $j$ by zero and extend $z$ by constant allocations of the corresponding endpoint component totals. The extensions have zero added action and satisfy $\dot x=Aj$ distributionally because $x$ is continuous at the endpoints. Convolve with a nonnegative smooth kernel of integral one supported on $[-\eta,\eta]$, obtained by dilating a fixed kernel. The convolutions $P^\eta,x^\eta,j^\eta$ preserve the simplex, $x^\eta=\pi P^\eta$ and $\dot x^\eta=Aj^\eta$. They obey
+
+$$
+ \|x^\eta-x\|_\infty\le C_0\sqrt{\eta}\|\dot x\|_2,\qquad
+ \|j^\eta\|_2\le\|j\|_2,\qquad
+ \|\dot z^\eta\|_{L^2(0,1)}\le C_0/\eta .
+$$
+
+The bounds use the Hölder estimate on the extended path, convolution of the zero-extended current, and the differentiated kernel's $L^1$ norm with $0\le z_h\le1$, respectively. Convexity of the perspectives and Jensen's inequality bound the mollified action on $[0,1]$ by the original action, since the extended action vanishes outside that interval.
+
+Mix $P_m=(1-\delta)P^\eta+\delta Q$ and set $j_m=(1-\delta)j^\eta$, with $\delta>0$. The projected continuity equation is preserved. Let $T_f$ be the combined incidence right inverse on the zero-sum vectors of each fast component, built by tree routing and acting on the zero space for singletons. The residual $R=\dot P_m-B_sj_m$ has zero leaf entries and zero sum on each fast component since $\pi R=0$. With $k_m=T_fR$ and $l=0$, full continuity is exact. The residual uses only $\dot z_m$ and the hub part of $B_sj_m$. Since $P_m\ge\delta Q$,
+
+$$
+ \|k_m\|_2^2\le C_0(\eta^{-2}+\|j\|_2^2),\qquad
+ E_\varepsilon^f(P_m,k_m)\le \frac{C_0(\eta^{-2}+\|j\|_2^2)}{L\delta}.
+\tag{12.4}
+$$
+
+The slow action after mixing in (11.1) is at most $1-\delta$ times the mollified cost because the currents scale by $1-\delta$ and each allocation dominates $(1-\delta)z_h^\eta$. For $\delta\ge1/L$, (12.2) bounds the middle slow cost in $E_\varepsilon$ by $(1+O(\log L/L))(1-\delta)E_0(x,z,j)$.
+
+The endpoint lifts can differ by order one within a fiber. At the entry write $U=P_m(0)-X_\varepsilon$ and $s=(t/\tau)^2$ on $[0,\tau]$. Use
+
+$$
+\begin{aligned}
+P_{\rm entry}&=X_\varepsilon+sU,\\
+j_{\rm entry}&=\dot s\,T(\pi U),\\
+k_{\rm entry}&=\dot s\,T_f(U-B_sT(\pi U)),\qquad l_{\rm entry}=0 .
+\end{aligned}
+$$
+
+The residual lies in $\ker\pi$, giving exact full continuity. The exit is the reversed construction from $Y_\varepsilon$. The floor on each connector is $s\delta Q$. From $\int_0^\tau\dot s^2/s\,dt=4/\tau$, the slow and fast costs are bounded respectively by
+
+$$
+ \frac{C_0|\pi U|^2}{\delta\tau},\qquad \frac{C_0}{L\delta\tau},
+\tag{12.5}
+$$
+
+using bounded $|U|$. Each $|\pi U|$ is bounded by a constant times $\delta+\sqrt\eta$ plus the relevant projected endpoint error.
+
+For every rate of endpoint convergence use
+
+$$
+ \eta=L^{-1/4},\qquad
+ \delta=\max\{L^{-1/8},|\pi X_\varepsilon-x_0|,|\pi Y_\varepsilon-x_1|\},
+ \qquad \tau=\sqrt\delta .
+$$
+
+Then $\delta\ge1/L$ for large $L$, $\sqrt\eta\le\delta$, and $|\pi U|=O(\delta)$. The connector costs are $O(\sqrt\delta)$ and $O(L^{-13/16})$. The middle fast cost tends to zero with its $\eta^{-2}$ term $O(L^{-3/8})$. Traverse the middle on $[\tau,1-\tau]$ by a linear time change multiplying currents and action by $(1-2\tau)^{-1}$ and tending to the identity. The path is absolutely continuous, meets the exact physical endpoints and is strictly positive on $(0,1)$. Its action has upper limit at most $E_0(x,z,j)$.
+
+The projected paths converge uniformly by the mollification bound, continuity of $x$ and the mismatch estimate. Slow currents converge strongly in $L^2$ by convolution of the zero extension, vanishing mixing and continuity of shrinking-interval rescaling extended by zero. The rescaling convergence follows first for continuous functions and then by density and the uniform operator bound, including the current's time factor. The squared $L^2$ norm of the connector currents is $O(\delta^2/\tau)$. Allocations converge strongly in each finite $L^p$ by the approximate identity, the same rescaling argument and bounded allocations on the shrinking connectors. They also converge weak-* in $L^\infty$. The lower bound gives convergence of actions to $E_0(x,z,j)$.
+

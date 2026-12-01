@@ -1,0 +1,20 @@
+## 10. Logarithmic-mean transport with direct hub edges
+
+Let $G$ be a fixed finite undirected graph with nonempty vertex classes $B$ and $H$. A leaf means a vertex $i\in B$ with fixed physical mass $m_i>0$. A hub $h\in H$ has physical mass $\varepsilon r_h$, with $r_h>0$ fixed. Each edge has a fixed positive conductance $c_e$. Write $E_s,E_f,E_b$ for the leaf–hub, hub–hub and leaf–leaf edges, respectively. Let $C$ range over the connected components of $(H,E_f)$, including singleton hubs. The **slow quotient graph** has vertices $B$ and the components $C$, and edges induced by $E_s$, retaining multiplicities.
+
+Use probability coordinates $P=(p,z)$ in the closed simplex $\Delta$. Define $x=\pi P=(p,Z)$, with $Z_C=\sum_{h\in C}z_h$. The quotient $\Delta_q=\pi\Delta$ is the full probability simplex on $B$ and the components $C$. Use signed incidence with $+$ at the leaf of every leaf–hub edge, $-$ at its hub, and arbitrary fixed signs on the other edges. Write $B_s,B_f,B_b$ for the incidence matrices. The continuity equation for the respective currents $j,k,l$ is
+
+$$
+\dot P=B_sj+B_fk+B_bl.
+$$
+
+Set $A=\pi B_s$ and $A_b=\pi B_b$, extending $\pi$ linearly to vertex vectors. The leaf entries of $Aj$ are $\sum_h j_{ih}$, and its component entries are $-\sum_{h\in C}\sum_i j_{ih}$, with sums over incident edges. Also $\pi B_f=0$.
+
+Use the physical mass convention of §1. The logarithmic mean $\Lambda(a,b)$ is $(b-a)/(\log b-\log a)$ on positive unequal inputs, $a$ on the diagonal and zero when either input is zero. The integral formula $\int_0^1a^{1-s}b^s\,ds$ gives monotonicity and homogeneity. The squared physical distance $d_\varepsilon^2$ is the infimum of
+
+$$
+\int_0^1 \sum_{e=uv}\frac{J_e^2}{c_e\Lambda(P_u/m_u^\varepsilon,P_v/m_v^\varepsilon)}\,dt
+$$
+
+over absolutely continuous states $P$ with prescribed endpoints and measurable currents $J=(j,k,l)$ satisfying the continuity equation almost everywhere. Here $m_i^\varepsilon=m_i$ and $m_h^\varepsilon=\varepsilon r_h$. Count each edge once and use $0^2/0=0$, with cost $+\infty$ for nonzero current at zero mobility.
+

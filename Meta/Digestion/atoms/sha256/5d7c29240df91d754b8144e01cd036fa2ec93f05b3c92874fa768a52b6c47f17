@@ -1,0 +1,20 @@
+**Theorem 14.2 (Equal allocation on the same chain).** Prescribe $z_1=z_2=Z/2$ in the action (11.1) on the unit chain of Theorem 14.1. If $\min(u,1-u-\Delta_*)\ge\Delta_*/\pi$, the equal-allocation squared distance is $8\pi\Delta_*$. In particular at $u=\Delta_*=1/3$ the same chain and endpoint pair have squared distances $16/3$ with optimized allocation and $8\pi/3$ with prescribed equal allocation.
+
+*Proof.* The squared speed becomes $2(v_a^2+v_b^2)/Z=(\dot\xi^2+\dot Z^2)/Z$, the limiting action of the star in Theory #185 with conductances $1/2,1/2$ and unit hub coefficient. The cycloid bound can also be seen directly. At $Z>0$, the vector $(1/\sqrt H,\sqrt{1/Z-1/H})$ has norm $1/\sqrt Z$. Applying Cauchy–Schwarz to $(\dot\xi,|\dot Z|)$, integrating and splitting the vertical traversal as in (14.2) gives the length bound
+
+$$
+ \frac{d}{\sqrt H}+2\int_0^H\sqrt{1/z-1/H}\,dz
+ =\frac{d}{\sqrt H}+\pi\sqrt H\ \ge\ 2\sqrt{\pi d}.
+$$
+
+The integral uses $z=H\sin^2\theta$ and equality in the height bound occurs at $H=d/\pi$. With $\rho=d/(2\pi)=\Delta_*/\pi$, the cycloid
+
+$$
+ \xi-\xi(0)=\rho(\theta-\sin\theta),\qquad
+ Z=\rho(1-\cos\theta),\qquad \theta=2\pi t
+$$
+
+has this height and constant speed $2\sqrt{\pi d}$. It stays feasible because $0\le\xi-\xi(0)\le d$, $Z\le2\rho$, and the stated endpoint mass condition gives both $p_a,p_b\ge0$. It attains action $4\pi d=8\pi\Delta_*$.
+
+The exact-endpoint recovery in §12.3 applies to the discontinuous minimizing allocation of Theorem 14.1. For comparison, if each leaf is instead joined to both linked hubs by conductance $1/2$, with the same hub mass coefficients, the aggregate mobility per leaf is $Z/2$ for every split. On that different attachment pattern the equal-allocation formula is the optimized value. The graphs have the same unweighted quotient adjacency and total conductance from each leaf to the component. The distribution of the attachments among the hubs changes the quotient action.
+
