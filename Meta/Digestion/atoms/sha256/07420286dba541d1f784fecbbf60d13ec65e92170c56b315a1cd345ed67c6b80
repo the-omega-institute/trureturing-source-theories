@@ -1,0 +1,88 @@
+**Lemma 33.2 (upper Gibbs cone).** Under (33.1)–(33.2) let $1049/1000\le r\le6/5$. Suppose the sorted spectrum $x$ of $M/\lambda$ is $g+dh$, with $0<d\le1/128$, $\|h\|_\infty=1$, $h_0\ge0$, $h_1\le h_2$, and $h_3=0$. Then $\delta>0$ for every complex orthonormal eigenframe.
+
+Proof. With eigenvectors $\psi_i$, use the directed weights $W_{ij}=\sum_\ell|\langle\psi_i,J_\ell\psi_j\rangle|^2$ in target-source order. Put $F_{\rm occ}=\operatorname{diag}(1,0,0,-1)$, $z_i=\langle\psi_i,F_{\rm occ}\psi_i\rangle$, $\gamma=9/[4(1+r^3)]$ and $T_x=\sum_i x_i^3$. Using $GJ_\ell G^{-1}=r^{-1/2}J_\ell$ in (33.1) gives normalized energy $\gamma\sum_{ij}W_{ij}(r x_i-x_j)^2(r x_i+x_j)$. The row-plus-column weight is $2$ at each index and the row-minus-column weight is $2z_i$. Using $\log D=\log(ab)I-3(\log r)F_{\rm occ}$ gives the centered representation
+
+$$
+\begin{aligned}
+\delta&=H_c T_x+\alpha(r)\bigl[T_x\log(T_x/4)-\sum_i x_i^3\log x_i^3\bigr]
+        +\sum_{ij}W_{ij} f(x_i,x_j),\\
+f(v,w)&=\tfrac12 B_c(v^3-w^3)+c_r(v-w)^2(v+w)+e_r(v-w)^3,\\
+H_c&=\gamma(r-1)^2(r+1)+\alpha(r)\log(4ab),\\
+c_r&=\gamma r(r+1)/2,\qquad e_r=\gamma r(r-1)/6,\qquad
+B_c=\frac{2\gamma r(r-1)(r^2+4r+1)}{3(r^2+r+1)} .
+\end{aligned}
+\tag{33.5}
+$$
+
+Let $d_i=x_{i+1}-x_i$ and $s_i=x_{i+1}+x_i$ for $0\le i\le2$. For $i\le j$, let $U_{ij}$ be the sum of $W_{ab}$ over $a>j$, $b\le i$, and $D_{ij}$ the sum in both directions across those cuts. Write $R_i=\sum_{k>i}z_k$ and
+
+$$
+\begin{aligned}
+A_i&=c_r d_i^2 s_i,\qquad B_i=B_c(x_{i+1}^3-x_i^3)+2e_r d_i^3,\\
+E'_{ij}&=3e_r d_i d_j\bigl(d_i+d_j+2d_1\,\mathbf1_{(i,j)=(0,2)}\bigr),\\
+Z_{ij}&=c_r d_i d_j(s_i+s_j)-E'_{ij}\qquad(i<j).
+\end{aligned}
+\tag{33.6}
+$$
+
+Expanding the differences in $f$ over crossed increments gives the frame sum $\sum_i(A_iD_{ii}+B_iR_i)+\sum_{i<j}(Z_{ij}D_{ij}+2E'_{ij}U_{ij})$. The signed crossing mass is $2R_i$ for a single cut and $2U_{ij}-D_{ij}$ for the mixed terms. The coefficients $Z_{ij}$ are nonnegative because the sum of the two level sums dominates the assigned sum of increments and $c_r\ge3e_r$. In the ordered occupation frame all four nonzero weights are forward edges $(0,1),(0,2),(1,3),(2,3)$. Its frame sum is $2\sum_i A_i-\sum_i B_i+Z_{01}+Z_{12}$.
+
+Let $t_i$ be the squared norm of the projection of $\psi_i$ on the odd plane. Set $y_0=1-2t_0$, $y_3=1-2t_3$, $u=t_0+t_1-1$, $v=|R_1|$ and $w=1-v$. The singleton cuts have $D_{00}=(3+y_0^2)/2$ and $D_{22}=(3+y_3^2)/2$ by incidence and $W_{ii}=t_i(1-t_i)$. For $H=2\sum_{k>1}|\psi_k\rangle\langle\psi_k|-I$, $D_{11}=\operatorname{Tr}(H L_0^{\rm tr}(H))/4$, where $L_0^{\rm tr}$ is (33.1) at $\beta=0$. Write the even and odd diagonal blocks of $H$ as $uI+A$ and $-uI+C$ with $A,C$ traceless. The equation $H^2=I$ gives $\operatorname{Tr}A^2=\operatorname{Tr}C^2$. The tracial generator weights these two traceless blocks by $2$, the scalar parity part by $4$, and the off-diagonal blocks by at least $1$. Since $\operatorname{Tr}H^2/4=1$, the energy gives $D_{11}\ge1+(\operatorname{Tr}A^2+\operatorname{Tr}C^2)/4+3u^2$. The charge $v=|\operatorname{Tr}(F_{\rm occ}H)|/2$ satisfies $v^2\le\operatorname{Tr}A^2/2$, giving $D_{11}\ge1+v^2+3u^2$. The adjacent identities are $D_{01}=D_{11}/2-y_0u-u^2$ and $D_{12}=D_{11}/2+y_3u-u^2$. The singleton bounds $D_{01}\ge(1+y_0^2)/2$ and $D_{12}\ge(1+y_3^2)/2$ follow since each mutual edge is at most $1$. For a unit vector $\eta$ the four Hermitian CAR quadratures applied to $\eta$ are real-orthonormal. Apply real Bessel to the other unit vector $\xi$ and to $\mathrm i\xi$ and add. The resulting sum of four squared complex amplitudes is twice the mutual edge weight for the two lines.
+
+Put $a_0=2t_0$, $a_3=2t_3$, $S=a_0+a_3$ and $F=a_0-a_3$. Expanding the two literal jump amplitudes gives $D_{02}=W_{03}+W_{30}$ as $P^2+Q^2$ plus twice the real part of a product of the even and odd two-line determinants, where $P=\sqrt{(1-t_0)t_3}$ and $Q=\sqrt{t_0(1-t_3)}$. The absolute value of that product is at most $PQ$. Since $(P+Q)^2\le\min(1,S)$ and $P^2-Q^2=t_3-t_0$, we get $D_{02}\ge\max(1,1/S)F^2/4$ for $S>0$, also when $P=Q=0$.
+
+Write $Z_0=Z_{01}$, $Z_2=Z_{12}$, $\kappa=Z_{02}/4$, and set
+
+$$
+L_0=B_1/2-A_1,\qquad
+P_i=(A_i+Z_i-L_0)/2,\qquad G_i=B_i/2-2P_i\quad(i=0,2).
+\tag{33.7}
+$$
+
+If $0\le L_0\le\min(Z_0,Z_2)$, mix each adjacent identity with its singleton lower bound using fraction $L_0/Z_i$ on the identity. At $q=n$ both adjacent coefficients, $A_1$, $B_1$ and $L_0$ vanish, so the mixture fractions can be set to zero. The admissibility comparison uses the polynomial factors after extracting $q-n$, including
+
+$$
+B_1=(q-n)\bigl[B_c(n^2+nq+q^2)+2e_r(q-n)^2\bigr].
+\tag{33.8}
+$$
+
+Subtract the occupation frame value $\delta_{\rm occ}$ from the mixed bound. Dropping the nonnegative directed terms and using $R_1\ge-v$ gives
+
+$$
+\begin{aligned}
+\delta-\delta_{\rm occ}\ \ge\
+ & P_0a_0^2+P_2a_3^2+G_0a_0+G_2a_3+(B_1/2)w^2\\
+ & +(3A_1+L_0)u^2+L_0Fu+Z_{02}D_{02}\\
+ & +B_0(1-t_0-z_0)+B_2(1-t_3+z_3).
+\end{aligned}
+\tag{33.9}
+$$
+
+The last line is nonnegative by $|z_i|\le1-t_i$. Completing the $u$ square costs at most $L_0F^2/4$, with zero cost when $3A_1+L_0=0$. Thus for $S>0$ the angular correction is bounded below by
+
+$$
+P_0a_0^2+P_2a_3^2+G_0a_0+G_2a_3+
+\bigl[\kappa\max(1,1/S)-L_0/4\bigr]F^2.
+\tag{33.10}
+$$
+
+At $S=0$ the lower bound on the correction is zero. When $\kappa\ge L_0/4$ and $P_i>0$, the singleton terms are at least $\min(P_0,P_2)S^2/2+\min(0,G_0,G_2)S$. Choose $K\ge\max(1,-2\min(0,G_0/d,G_2/d)/\min(P_0,P_2))$. For $S\ge dK$ this gives $\delta\ge\delta_{\rm occ}$. For $0<S\le dK$, replace the long weight by $\kappa/(dK)$. Set
+
+$$
+\begin{aligned}
+p&=P_0+P_2,\quad b_{\rm diff}=P_0-P_2,\quad
+G_s=G_0+G_2,\quad G_{\rm diff}=G_0-G_2,\\
+J&=\kappa/(dK)+p/4-L_0/4,\qquad H_F=J-b_{\rm diff}^2/(4p).
+\end{aligned}
+$$
+
+The angular quadratic becomes $p S^2/4+G_s S/2+(b_{\rm diff} S+G_{\rm diff})F/2+JF^2$. If $p>0$ and $H_F>0$, completing the $S$ square and then the $F$ square gives
+
+$$
+\delta\ \ge\ \delta_{\rm occ}
+ -\frac{G_s^2}{4p}-\frac{(G_{\rm diff}-b_{\rm diff}G_s/p)^2}{16H_F}.
+\tag{33.11}
+$$
+
+Both subtractions are nonnegative, so (33.11) also applies at $S=0$ and $S\ge dK$. The test uses the scaled denominator $dK H_F$, which extends algebraically to $d=0$.
+
