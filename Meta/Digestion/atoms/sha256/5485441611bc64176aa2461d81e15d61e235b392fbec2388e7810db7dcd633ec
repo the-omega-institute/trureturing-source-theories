@@ -1,0 +1,358 @@
+**Theorem 7.1 (Finite-row threshold).** Under these hypotheses the
+exact risk infima satisfy
+
+$$
+0\le R_j^{\rm ind}-R_j^{\rm fb}
+\le\alpha_j\big[G_j(\min\{U_j,T_j\})-G_j(U_j)+O(e^{-4j})\big].
+\tag{7.3}
+$$
+
+Along any subsequence on which $\delta_j>0$ and
+$e^{-4j}=o(\delta_j^2)$,
+
+$$
+R_j^{\rm ind}-R_j^{\rm fb}\sim a\alpha_j\delta_j^2.
+\tag{7.4}
+$$
+
+The same conclusions hold for the infima with
+$\mathbb P_0(W_{\rm tot}>0)=\mathbb P_1(W_{\rm tot}>0)=\alpha_j$
+in all sufficiently large rows. For $\delta_j\le0$, (7.3) gives
+only the upper order $O(\alpha_j e^{-4j})$.
+
+### 7.1. Uniform continuation and the work converse
+
+For $z=A+B\sqrt2$ one has
+$\mathfrak q_L(z)=\mu[(A+B)^2+B^2]$. Its four nonzero points of
+energy $\mu$ are $\pm1,\pm L^{-1}$ and the next energy is $2\mu$.
+The shift from $j\mathfrak q_L$ to $j\mathfrak q_{r_j}$ and the
+covariance corrections in (4) are $O(\mathfrak q_L(z))$ uniformly
+on the lattice. Factoring off a summable Gaussian bounds the
+nonconstant Fourier sum by $O(A_j)$ and the sum outside the four
+points by $O(A_j^2)$, also with fixed polynomial weights. The bound
+holds for the Gaussian conditional on every real $Z$, since the
+conditional mean only changes phases. The two retained second
+frequencies have distinct nonzero absolute values for large $j$
+by the inversion formulas of Lemma 2.2. The first marginal is
+$1+O(A_j^2)$. Parseval on the second circle at a fixed interim
+readout yields (7.1), with the factor two from conjugate frequencies.
+In (7), the conditional first and second moments of $X$ now use
+$F_j(x^2)$ with errors $O(w_j A_j)$. Indeed the second moment of
+$p_{1,j}^x/p_{0,j}^x-1$ under arm 0 is
+$w_j[F_j(x^2)+O(A_j)]$, and its first moment vanishes. Expanding
+the logarithm and tilting gives the claimed moments. Differentiating
+the frozen kernel in $x$ retains the bound
+$D_{\rm KL}(p_{h,j}^x\Vert p_{h,j}^0)\le Cw_jx^2$ of Lemma 2.2.
+
+Apply the semigroup in (11)–(13) with $d_j$ and smooth by
+$\epsilon=e^{-8j}$. The conditional drift is
+$w_j(F_j(x^2)-d_j)\partial_s B_p$, which is nonnegative. It is
+zero for a constant maximizing kick. With $c_j$ in place of $d_j$
+it is zero for a passive continuation. The per-step Taylor error
+is bounded by $Cw_j e^{-20j}\epsilon^{-2}$, using the two moment
+bounds, $|X|\le CA_j$ and the Gaussian derivative bounds on
+$s\ge\epsilon$. Summing over at most $M_j$ runs and removing the
+smoothing costs $O(e^{-4j})$. These comparisons are uniform in
+the posterior and in the interim readout if the first window of
+the next run has already been observed.
+
+If $u=nw_j$ is the remaining time and $l$ the prefix log odds, the
+resulting conditional gain bound is $H_j(u,l)+O(e^{-4j})$ and is
+attained to this accuracy by a constant maximizing kick. By (14),
+
+$$
+H_j(u,l)=\int_{c_j u}^{d_j u}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds
+\le H_j(u,0)=G_j(u).
+\tag{7.5}
+$$
+
+The derivative in (15) with $(c_j,d_j)$ shows that $G_j$ increases
+up to $T_j$ and decreases thereafter. In a fixed neighborhood of
+$(T_j,0)$ the derivatives of $H_j$ through order two are uniformly
+bounded. Evenness in $l$ and stationarity in $u$ give
+$0\le G_j(T_j)-H_j(u,l)\le C[(u-T_j)^2+l^2]$. Differentiating (15)
+at its zero gives $-G_j''(T_j)/2\to a$, so
+$G_j(T_j)-G_j(U_j)=(a+o(1))\delta_j^2$.
+
+For the converse, the latent density comparison (9)–(10) applies
+with exactly the same physical signed work. In each arm a feasible
+policy has $\mathbb P_h(Q>0)\le C\alpha_j$ and
+$\mathbb P_h(Q>H)\le\alpha_j/(1-Ce^{-H/16})$ for large $H$.
+Set $H=w_j^{-1/2}$. As in the proof of Theorem 3.1, the auxiliary
+controller evaluates the original requests on its own records and
+physically erases each request before the one that first takes
+their cumulative charge above $H$. Compare the laws on the common
+space of seed and wrapped readouts. Each decoder reconstructs its
+own executed actions there. The first nonzero request event $E$
+has common mass $p_h$ in arm $h$, since the prefix through that
+request is passive in both laws. Their restrictions to $E^c$ agree.
+On original transcripts the erased charge is at most
+$H\mathbf1_E$. The conditional kernel bound and the KL chain rule
+give $Cw_jHp_h$ on this space. Conditioning on $E$ gives KL at
+most $Cw_jH$ if $p_h>0$, hence total variation at most
+$Cp_h\sqrt{w_jH}=O(\alpha_jw_j^{1/4})$. At $p_h=0$ the laws agree.
+
+The charge trigger is the event $Q>H$ on the original records. Its
+auxiliary mass in each arm is at most
+$\alpha_j[1+O(e^{-H/16}+w_j^{1/4})]$. Its stopped-prefix measure
+through the triggering first window agrees with that of the
+passive rule with the same trigger. The auxiliary and passive laws
+also agree on the no-trigger event. This is the common-prefix
+argument following (16). Integrating (7.5) over that common prefix
+and paying the two arm TV costs gives a causal gain over
+$R_j^{\rm pass}$ of at most
+$\alpha_j[G_j(\min\{U_j,T_j\})+O(e^{-4j})]$.
+[First-order audit, §4](../rotor-joint-feedback-independent-20261201/audit.txt)
+
+For an independent schedule, condition on its seed. On $Q=0$ the
+gain is zero. On $0<Q\le H$, KL to passive followed by Pinsker
+bounds the gain per unit seed mass by $C\sqrt{w_jH}$, and that mass
+is $O(\alpha_j)$. On $Q>H$, apply (7.5) at the equal prior and
+use (10). To attain the resulting bound, choose any maximizing
+$q_j$ of $F_j$. Uniform convergence and $d>c$ give
+$\inf_{j\ \mathrm{large}}q_j>0$. Fix $Q=M_jq_j$ and
+$p_Q=\Phi(\sqrt Q/2)$ before drawing the schedule coin. On an
+active branch the fixed kicks and fresh $Z_i$ give work $N(Q,4Q)$
+in the scaled units of (1) in either arm. A coin of probability
+$\alpha_j/p_Q$ therefore gives exact equality in both budgets
+for large $j$. The resulting independent optimum is
+
+$$
+R_j^{\rm pass}-R_j^{\rm ind}=\alpha_j[G_j(U_j)+O(e^{-4j})].
+\tag{7.6}
+$$
+
+The inclusion of independent schedules in the causal class, the
+causal bound and (7.6) give (7.3) in both constraint classes. Both
+converses use the exact finite passive risk. Proposition 4.1
+gives the finite-row centering counterexample (18)–(19), where
+replacing it by $R(cT)$ changes the normalized gain by order $j$.
+
+### 7.2. Attainment by a stopped physical prefix
+
+On a subsequence as in (7.4), abbreviate $\delta=\delta_j$,
+$\alpha=\alpha_j$ and $w=w_j$. With zero prefix kicks, let
+$\Lambda_s$ be the exact log likelihood after $s$ completed runs.
+Set $H_*=\delta(\alpha+\sqrt\delta)$, $e=\delta^{5/4}$,
+$k=\lfloor\delta/w\rfloor$ and $m=\lfloor H_*/w\rfloor$.
+If $\Lambda_k\in[\sqrt{H_*},2\sqrt{H_*}]$, stop at its first
+crossing down to $e$ within the next $m$ runs and call this event
+$B_+$. From the reflected starting interval stop at the first
+crossing up to $-e$ and call this event $B_-$. A failed test
+leaves the rule passive. Here $H_*=o(\delta)$,
+$H_*\ge\delta^{3/2}$, $e=o(\sqrt{H_*})$ and $A_j=o(e)$ by
+$e^{-4j}=o(\delta^2)$. The stopped values on $B_\pm$ lie in
+$[e/2,e]$ and $[-e,-e/2]$ respectively by the increment bound.
+
+In each arm the passive increments are independent and identically
+distributed within the row, with mean $O(w)$, variance
+$w(c+o(1))$ and centered third absolute moment $O(wA_j)$.
+At $k$ the Berry–Esseen error is $O(A_j/\sqrt\delta)$. The matching
+normal gives each starting interval mass comparable to
+$\sqrt{H_*/\delta}$, with relative approximation error
+$O(A_j/\sqrt{H_*})=o(1)$. The independent next $m$ increments
+have mean $O(H_*)$ and variance $(c+o(1))H_*$. An increment over
+this block of at least $2\sqrt{H_*}$ in the required direction
+ensures a crossing. The normal approximation with error
+$O(A_j/\sqrt{H_*})$ gives each such tail a positive lower bound
+in either arm. Thus both candidate masses are comparable to
+$\sqrt{H_*/\delta}$.
+
+Likelihood tilting on each stopped prefix is exact with derivative
+$e^{\Lambda_s}$, by summing the likelihood identity over stopping
+runs $s$. Set $D_+=\mathbb P_1(B_+)-\mathbb P_0(B_+)$ and
+$D_-=\mathbb P_0(B_-)-\mathbb P_1(B_-)$. Each is positive and
+comparable to $e\sqrt{H_*/\delta}$. The weights
+$v_+=\min(1,D_-/D_+)$ and $v_-=\min(1,D_+/D_-)$ make
+$m_*=\sum_\pm v_\pm\mathbb P_h(B_\pm)$ identical for the two arms.
+They are bounded below and $m_*\asymp\sqrt{\alpha+\sqrt\delta}$
+implies $m_*\ge2\alpha$ for large $j$.
+
+At a candidate prefix stopped at $s$, the planned active
+continuation has $n=M_j-s$ and $Q=nq_j$. The prefix already
+determines $p_Q=\Phi(\sqrt Q/2)$ before the independent acceptance
+uniform is drawn. Conditional on this realized prefix and
+acceptance, fixed kicks on the $n$ fresh runs give actual scaled
+total work $N(Q,4Q)$ in both arms. The prefix contributes zero
+work. Accept with probability $v_\pm\alpha/(m_*p_Q)\le1$ and
+otherwise use zero kicks. Taking expectations over prefixes and
+coins gives the full physical chance in each arm,
+
+$$
+\mathbb P_h(W_{\rm tot}>0)=
+\sum_\pm\mathbb E_h\!\left[
+\mathbf1_{B_\pm}\frac{v_\pm\alpha}{m_*p_Q}\,p_Q\right]=\alpha .
+\tag{7.7}
+$$
+
+The probability $p_Q$ in (7.7) is evaluated at the realized
+stopping run. Since $nw=T_j+O(H_*+w)$, acceptance has probability
+$\alpha[1+O(e^{-C/w})]$ in each arm. The common coin factor leaves
+the posterior log odds at $\Lambda_s$ on accepted prefixes. The
+continuation gain there is $H_j(nw,\Lambda_s)+O(e^{-4j})$.
+Using (7.3), (7.5) and (7.6) bounds the difference between the
+risk gap and $\alpha[G_j(T_j)-G_j(U_j)]$ by
+$C\alpha[e^{-4j}+(H_*+w)^2+e^2]=o(\alpha\delta^2)$ in absolute
+value. The curvature in (7.2) gives (7.4). $\square$
+
+### 7.3. Both parities at the rounded cap
+
+Keep (20) and Example 5.2. Write $\nu=(-1)^jL^{-2j}$. Inverting the
+lattice map gives the exact products
+
+$$
+\begin{aligned}
+K_jm_kn_k&=\frac{\kappa}{\Delta^2}
+   (L v_k^2-2u_kv_k\nu+L'u_k^2\nu^2),\\
+\sqrt{K_j}n_k&=\frac{\sqrt\kappa}{\Delta}
+   (L v_k-L'u_k\nu).
+\end{aligned}                                                   \tag{7.8}
+$$
+
+Let $t=\omega_0\sqrt q$ and $\eta=2^{-L^2}$. At the limit the
+two mode rates are $2(1+1/4-\cos t)$ and
+$2(1+\eta^2-2\eta\cos(Lt))$, with weights
+$e^{-2gz},e^{2gz}$ at tie parameter $z$. For $|z|\le10^{-4}$,
+the unique maximizer is $t=\pi$. Up to $t=2\pi/L$ the first
+weighted mode deficit from its cap value exceeds $.99\cdot.27$,
+and the second mode can recover at most $1.01\cdot8\eta$ with
+$\eta<.018$. On $(2\pi/L,\pi)$ both sine terms of the derivative
+are positive, and the second is positive at $\pi$. Compactness
+and derivative convergence give the same cap maximizer for all
+sufficiently large rows in these designs.
+
+Let $\mathcal B(c,d)=4\log(d/c)/(d-c)$. At the exact tie the
+weights are one. Set $C(\nu)=F_j(0)$, $D(\nu)=F_j(b)$ using
+(7.8) as smooth functions of $\nu$, and put
+$\tau=(d/d\nu)\mathcal B(C(\nu),D(\nu))|_{\nu=0}$.
+Writing $m_0=2\log(2)/L$, the attenuation derivatives at zero
+are $m_0/2,-m_0\eta$. The two phase derivatives at the cap are
+$\pi/L^2,-\pi/L^3$. Hence
+
+$$
+\begin{aligned}
+C'(0)&=-m_0+4m_0\eta(1-\eta),\\
+D'(0)&=3m_0-4m_0\eta(\eta-\cos(L\pi))
+                -4\eta\sin(L\pi)\,\pi/L^3.
+\end{aligned}                                                    \tag{7.9}
+$$
+
+The integral formula
+$\mathcal B(c,d)=4\int_0^1[(1-u)c+ud]^{-1}du$ gives both partial
+derivatives strictly negative. At this cap the enclosures
+$-.168<\mathcal B_c<-.166$, $-.088<\mathcal B_d<-.086$,
+$-.575<C'(0)<0$, $D'(0)>1.70$ give
+$\tau<.168\cdot.575-.086\cdot1.70<0$.
+
+At $M_j=\lfloor T/w_j\rfloor$ the rounding loss $\rho_j=T-U_j$
+is in $[0,w_j)$. Taylor expansion of (7.8)–(7.9) gives
+
+$$
+T_j-T=\tau(-1)^jL^{-2j}+O(L^{-4j}),\qquad
+\delta_j=-\tau(-1)^jL^{-2j}+O(L^{-4j}+w_j).
+\tag{7.10}
+$$
+
+Thus $T_j<T$ and $\delta_j>0$ on sufficiently large even rows,
+while $T_j>T$ and $\delta_j<0$ on sufficiently large odd rows.
+Since $g\mu>4\log L$ and $4\log L<4$, both $w_j$ and $e^{-4j}$
+are $o(L^{-4j})$. The even-row gap is
+$a\tau^2\alpha_jL^{-4j}(1+o(1))$ with
+$a\tau^2\approx1.0589845\times10^{-4}$. On odd rows only the
+subcritical upper order $O(\alpha_j e^{-4j})$ follows.
+
+For a second physical cap $b/100$, all parameters in (20) except
+the kick cap are fixed. Its endpoint is $t_*=\pi/10$, with
+$\sin t,\sin(Lt)>0$ for $0<t\le t_*$, so the cap is the limiting
+and eventual finite maximizer. Keep $C'(0)$ from (7.9). With
+$D(\nu)$ evaluated at this new cap the derivative is
+
+$$
+D'(0)=2m_0(1/2-\cos t_*)+2t_*\sin(t_*)/L^2
+ -4m_0\eta(\eta-\cos(Lt_*))-4\eta\sin(Lt_*)\,t_*/L^3 .
+\tag{7.11}
+$$
+
+Using $\cos t_*>.95$, $t_*<.315$, $L>2.4$,
+$.573<m_0<.575$ and $\eta<.018$ gives
+$D'(0)<-.9\cdot.573+2(.315)^2/(2.4)^2+4(.575)(.018)<-.43$.
+Both $C'(0)$ and $D'(0)$ are negative, hence the new $\tau$ is
+positive. At this cap's own rounded limiting threshold (7.10)
+gives $T_j>T$ and $\delta_j<0$ on even rows, and $T_j<T$ and
+$\delta_j>0$ on odd rows, eventually. The odd-row gap is
+$a\tau^2\alpha_jL^{-4j}(1+o(1))$ with the new constants giving
+$a\tau^2\approx5.67054\times10^{-5}$. On even rows only the
+subcritical upper order $O(\alpha_j e^{-4j})$ follows.
+
+### 7.4. Moving tie at the same limiting horizon
+
+For $s_j=\log(r_j/L)$, set $z_j=j\sinh s_j$ and
+$E_j=e^{-g\mu j(\cosh s_j-1)}$. The exact weights in (7.1) are
+$E_j e^{-2gz_j}$ and $E_j e^{2gz_j}$. With the limiting products
+in (7.8) and weights at $z$, denote the resulting rates by
+$c(z),d(z)$ and set $\theta(z)=\mathcal B(c(z),d(z))$. By uniform
+convergence of the products and homogeneity of $\mathcal B$,
+$T_j=E_j^{-1}\theta(z_j)+O(L^{-2j})$. For the canonical schedule
+$s_j=\zeta/j$, $z_j=\zeta+O(j^{-2})$. The maximum over a compact
+cap preserves local Lipschitz continuity in $z$. Thus for any
+fixed $\zeta\ne0$ and fixed positive cap, with $T=\theta(\zeta)$,
+
+$$
+T_j=T+\frac{B_0T}{j}+O(j^{-2}+L^{-2j}),\qquad
+B_0=g\mu\zeta^2/2>0 .
+\tag{7.12}
+$$
+
+The rounded cap then gives $\delta_j<0$ and only the subcritical
+upper order. For the original Example 5.2 cap at $\zeta=10^{-4}$,
+the endpoint is a smooth maximizer in a neighborhood of $\zeta$
+by the strict deficit and derivative bounds in §7.3. The rate
+derivatives from the two mode weights give
+$-2.14470<\theta'(\zeta)<-2.14469$. If
+$s_j=\zeta/j+\lambda/j^2$, the coefficient of $j^{-1}$ in $T_j-T$
+is $B_0T+\lambda\theta'(\zeta)$, since
+$z_j=\zeta+\lambda/j+O(j^{-2})$. Taking
+$\lambda=-2B_0T/\theta'(\zeta)\approx5.041542\times10^{-7}$
+yields $\delta_j=B_0T/j+O(j^{-2})$ with the same $T$ and $M_j$.
+The gap is then asymptotic to $a(B_0T)^2\alpha_j/j^2$, with
+$a(B_0T)^2\approx8.65554\times10^{-15}$.
+
+### 7.5. Reproduction and endpoint scope
+
+The interval replay certifies the original-cap endpoint for
+$|\nu|\le10^{-8}$ and $|z_j|\le.00011$. The finite phase factors
+relative to $t$ are $p_0=1+\nu/L^2$ and $p_1=L-\nu/L^3$.
+Put $t_0=2\pi/L+10^{-6}$ and $W_0=e^{-2gz_j}$,
+$W_1=e^{2gz_j}$. The interval lower bound
+
+$$
+4W_0\eta_{j,0}\big[\cos(p_0t_0)-\cos(p_0\pi)\big]
+       -8W_1\eta_{j,-1}>.12
+\tag{7.13}
+$$
+
+controls the deficit on $[0,t_0]$. On $[t_0,\pi-10^{-6}]$
+both sine terms are positive since $p_0(\pi-10^{-6})<\pi$,
+$p_1t_0>2\pi$ and $p_1\pi<3\pi$. On the final interval the
+derivative is bounded below by $.15$. For the smaller cap the
+replay checks $0<p_k\pi/10<\pi$ throughout the rectangle.
+
+The finite-row endpoint counterexample at $j=12$ and
+$r_j=L\exp(.1/j)$ uses the original cap. Evaluating (3) at the
+two exact Pell frequencies in (7.1) gives
+$F_j(b)\in(5081,5082)$ and $F_j(b/L^2)\in(5309,5310)$.
+Here the cap endpoint produces a threshold strictly above $T_j$
+because $\mathcal B$ decreases in its second argument. This
+counterexample concerns maximizing the finite rate. Proposition
+4.1 concerns the separate substitution of a limiting passive
+risk for the exact finite passive risk.
+[Second-order audit, §§3–5](../rotor-threshold-second-order-20261201/audit.txt)
+
+The revised replay checks the exact integer frequencies, the
+finite products and shifts, the interval signs and both caps'
+leading coefficients. The risk estimates and saturation of
+the two chance probabilities follow from the proof above.
+[Revised proof](../rotor-threshold-second-order-20261201/proof-revised.txt) ·
+[Revised replay](../rotor-threshold-second-order-20261201/replay-revised.py)
+

@@ -1,0 +1,39 @@
+## 7. Second-order separation at the Pell signed-work threshold
+
+Use Definitions 1.1, 1.2 and 2.1 at the exact tie $r_j=L$ or the
+moving tie $r_j=L\exp(\zeta/j+o(j^{-1}))$. Keep the deterministic
+run cap $M_j$, the physical kick cap $b$, the equal arm prior and
+the strictly positive pre-reset work event in (1) and (5). In each
+row fix the tolerance $\alpha_j$ for the full probability
+$\mathbb P_h(W_{\rm tot}>0)$ before drawing any policy seed. This
+probability integrates over both the seed and the physical draws.
+Take any $0<\alpha_j\to0$, with no lower bound relative to $j$ or
+$w_j$, and assume $U_j=M_jw_j\to T=4\log(d/c)/(d-c)$.
+
+Let $(u_k,v_k)=(L^k,(L')^k)$ for $k=0,-1$ and let $(m_k,n_k)$ be
+the corresponding integer frequency under $z=(-L)^j(n-mL)$.
+With $\mu=2\sqrt2$ and $w_j=e^{-g\mu j}$, retain both finite-row
+characters in the rate from (6).
+
+$$
+\begin{aligned}
+a_{j,k}^2&=\exp[-gj(\mathfrak q_{r_j}(L^k)-\mu)],&
+\eta_{j,k}&=\exp(-gK_jm_kn_k),&
+\omega_{j,k}&=2\pi\sqrt{K_j}|n_k|,\\
+F_j(q)&=2\sum_{k=0,-1}a_{j,k}^2
+  [1+\eta_{j,k}^2-2\eta_{j,k}\cos(\omega_{j,k}\sqrt q)],\\
+c_j&=F_j(0),& d_j&=\max_{0\le q\le b}F_j(q),&
+T_j&=\frac{4\log(d_j/c_j)}{d_j-c_j}.
+\end{aligned}                                                    \tag{7.1}
+$$
+
+The maximization uses the same $q=x^2$ in both terms. The functions
+$F_j$ converge uniformly to $F$ in (6), so $(c_j,d_j)\to(c,d)$
+with $0<c<d$.
+Write $\delta_j=U_j-T_j$, $G_j(u)=R(c_ju)-R(d_ju)$ and
+
+$$
+a=\frac{(d-c)\sqrt c\,e^{-cT/8}}{64\sqrt{2\pi T}}.
+\tag{7.2}
+$$
+

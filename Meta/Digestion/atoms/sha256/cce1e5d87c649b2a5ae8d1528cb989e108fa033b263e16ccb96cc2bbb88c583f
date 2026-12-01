@@ -1,0 +1,22 @@
+**Theorem 7.1 (Finite-row threshold).** Under these hypotheses the
+exact risk infima satisfy
+
+$$
+0\le R_j^{\rm ind}-R_j^{\rm fb}
+\le\alpha_j\big[G_j(\min\{U_j,T_j\})-G_j(U_j)+O(e^{-4j})\big].
+\tag{7.3}
+$$
+
+Along any subsequence on which $\delta_j>0$ and
+$e^{-4j}=o(\delta_j^2)$,
+
+$$
+R_j^{\rm ind}-R_j^{\rm fb}\sim a\alpha_j\delta_j^2.
+\tag{7.4}
+$$
+
+The same conclusions hold for the infima with
+$\mathbb P_0(W_{\rm tot}>0)=\mathbb P_1(W_{\rm tot}>0)=\alpha_j$
+in all sufficiently large rows. For $\delta_j\le0$, (7.3) gives
+only the upper order $O(\alpha_j e^{-4j})$.
+

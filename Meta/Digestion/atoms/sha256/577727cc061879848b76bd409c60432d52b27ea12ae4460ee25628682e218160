@@ -1,0 +1,33 @@
+### 7.4. Moving tie at the same limiting horizon
+
+For $s_j=\log(r_j/L)$, set $z_j=j\sinh s_j$ and
+$E_j=e^{-g\mu j(\cosh s_j-1)}$. The exact weights in (7.1) are
+$E_j e^{-2gz_j}$ and $E_j e^{2gz_j}$. With the limiting products
+in (7.8) and weights at $z$, denote the resulting rates by
+$c(z),d(z)$ and set $\theta(z)=\mathcal B(c(z),d(z))$. By uniform
+convergence of the products and homogeneity of $\mathcal B$,
+$T_j=E_j^{-1}\theta(z_j)+O(L^{-2j})$. For the canonical schedule
+$s_j=\zeta/j$, $z_j=\zeta+O(j^{-2})$. The maximum over a compact
+cap preserves local Lipschitz continuity in $z$. Thus for any
+fixed $\zeta\ne0$ and fixed positive cap, with $T=\theta(\zeta)$,
+
+$$
+T_j=T+\frac{B_0T}{j}+O(j^{-2}+L^{-2j}),\qquad
+B_0=g\mu\zeta^2/2>0 .
+\tag{7.12}
+$$
+
+The rounded cap then gives $\delta_j<0$ and only the subcritical
+upper order. For the original Example 5.2 cap at $\zeta=10^{-4}$,
+the endpoint is a smooth maximizer in a neighborhood of $\zeta$
+by the strict deficit and derivative bounds in §7.3. The rate
+derivatives from the two mode weights give
+$-2.14470<\theta'(\zeta)<-2.14469$. If
+$s_j=\zeta/j+\lambda/j^2$, the coefficient of $j^{-1}$ in $T_j-T$
+is $B_0T+\lambda\theta'(\zeta)$, since
+$z_j=\zeta+\lambda/j+O(j^{-2})$. Taking
+$\lambda=-2B_0T/\theta'(\zeta)\approx5.041542\times10^{-7}$
+yields $\delta_j=B_0T/j+O(j^{-2})$ with the same $T$ and $M_j$.
+The gap is then asymptotic to $a(B_0T)^2\alpha_j/j^2$, with
+$a(B_0T)^2\approx8.65554\times10^{-15}$.
+

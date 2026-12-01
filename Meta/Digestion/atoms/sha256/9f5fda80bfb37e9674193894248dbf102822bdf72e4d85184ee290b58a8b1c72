@@ -1,0 +1,109 @@
+### 7.1. Uniform continuation and the work converse
+
+For $z=A+B\sqrt2$ one has
+$\mathfrak q_L(z)=\mu[(A+B)^2+B^2]$. Its four nonzero points of
+energy $\mu$ are $\pm1,\pm L^{-1}$ and the next energy is $2\mu$.
+The shift from $j\mathfrak q_L$ to $j\mathfrak q_{r_j}$ and the
+covariance corrections in (4) are $O(\mathfrak q_L(z))$ uniformly
+on the lattice. Factoring off a summable Gaussian bounds the
+nonconstant Fourier sum by $O(A_j)$ and the sum outside the four
+points by $O(A_j^2)$, also with fixed polynomial weights. The bound
+holds for the Gaussian conditional on every real $Z$, since the
+conditional mean only changes phases. The two retained second
+frequencies have distinct nonzero absolute values for large $j$
+by the inversion formulas of Lemma 2.2. The first marginal is
+$1+O(A_j^2)$. Parseval on the second circle at a fixed interim
+readout yields (7.1), with the factor two from conjugate frequencies.
+In (7), the conditional first and second moments of $X$ now use
+$F_j(x^2)$ with errors $O(w_j A_j)$. Indeed the second moment of
+$p_{1,j}^x/p_{0,j}^x-1$ under arm 0 is
+$w_j[F_j(x^2)+O(A_j)]$, and its first moment vanishes. Expanding
+the logarithm and tilting gives the claimed moments. Differentiating
+the frozen kernel in $x$ retains the bound
+$D_{\rm KL}(p_{h,j}^x\Vert p_{h,j}^0)\le Cw_jx^2$ of Lemma 2.2.
+
+Apply the semigroup in (11)–(13) with $d_j$ and smooth by
+$\epsilon=e^{-8j}$. The conditional drift is
+$w_j(F_j(x^2)-d_j)\partial_s B_p$, which is nonnegative. It is
+zero for a constant maximizing kick. With $c_j$ in place of $d_j$
+it is zero for a passive continuation. The per-step Taylor error
+is bounded by $Cw_j e^{-20j}\epsilon^{-2}$, using the two moment
+bounds, $|X|\le CA_j$ and the Gaussian derivative bounds on
+$s\ge\epsilon$. Summing over at most $M_j$ runs and removing the
+smoothing costs $O(e^{-4j})$. These comparisons are uniform in
+the posterior and in the interim readout if the first window of
+the next run has already been observed.
+
+If $u=nw_j$ is the remaining time and $l$ the prefix log odds, the
+resulting conditional gain bound is $H_j(u,l)+O(e^{-4j})$ and is
+attained to this accuracy by a constant maximizing kick. By (14),
+
+$$
+H_j(u,l)=\int_{c_j u}^{d_j u}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds
+\le H_j(u,0)=G_j(u).
+\tag{7.5}
+$$
+
+The derivative in (15) with $(c_j,d_j)$ shows that $G_j$ increases
+up to $T_j$ and decreases thereafter. In a fixed neighborhood of
+$(T_j,0)$ the derivatives of $H_j$ through order two are uniformly
+bounded. Evenness in $l$ and stationarity in $u$ give
+$0\le G_j(T_j)-H_j(u,l)\le C[(u-T_j)^2+l^2]$. Differentiating (15)
+at its zero gives $-G_j''(T_j)/2\to a$, so
+$G_j(T_j)-G_j(U_j)=(a+o(1))\delta_j^2$.
+
+For the converse, the latent density comparison (9)–(10) applies
+with exactly the same physical signed work. In each arm a feasible
+policy has $\mathbb P_h(Q>0)\le C\alpha_j$ and
+$\mathbb P_h(Q>H)\le\alpha_j/(1-Ce^{-H/16})$ for large $H$.
+Set $H=w_j^{-1/2}$. As in the proof of Theorem 3.1, the auxiliary
+controller evaluates the original requests on its own records and
+physically erases each request before the one that first takes
+their cumulative charge above $H$. Compare the laws on the common
+space of seed and wrapped readouts. Each decoder reconstructs its
+own executed actions there. The first nonzero request event $E$
+has common mass $p_h$ in arm $h$, since the prefix through that
+request is passive in both laws. Their restrictions to $E^c$ agree.
+On original transcripts the erased charge is at most
+$H\mathbf1_E$. The conditional kernel bound and the KL chain rule
+give $Cw_jHp_h$ on this space. Conditioning on $E$ gives KL at
+most $Cw_jH$ if $p_h>0$, hence total variation at most
+$Cp_h\sqrt{w_jH}=O(\alpha_jw_j^{1/4})$. At $p_h=0$ the laws agree.
+
+The charge trigger is the event $Q>H$ on the original records. Its
+auxiliary mass in each arm is at most
+$\alpha_j[1+O(e^{-H/16}+w_j^{1/4})]$. Its stopped-prefix measure
+through the triggering first window agrees with that of the
+passive rule with the same trigger. The auxiliary and passive laws
+also agree on the no-trigger event. This is the common-prefix
+argument following (16). Integrating (7.5) over that common prefix
+and paying the two arm TV costs gives a causal gain over
+$R_j^{\rm pass}$ of at most
+$\alpha_j[G_j(\min\{U_j,T_j\})+O(e^{-4j})]$.
+[First-order audit, §4](../rotor-joint-feedback-independent-20261201/audit.txt)
+
+For an independent schedule, condition on its seed. On $Q=0$ the
+gain is zero. On $0<Q\le H$, KL to passive followed by Pinsker
+bounds the gain per unit seed mass by $C\sqrt{w_jH}$, and that mass
+is $O(\alpha_j)$. On $Q>H$, apply (7.5) at the equal prior and
+use (10). To attain the resulting bound, choose any maximizing
+$q_j$ of $F_j$. Uniform convergence and $d>c$ give
+$\inf_{j\ \mathrm{large}}q_j>0$. Fix $Q=M_jq_j$ and
+$p_Q=\Phi(\sqrt Q/2)$ before drawing the schedule coin. On an
+active branch the fixed kicks and fresh $Z_i$ give work $N(Q,4Q)$
+in the scaled units of (1) in either arm. A coin of probability
+$\alpha_j/p_Q$ therefore gives exact equality in both budgets
+for large $j$. The resulting independent optimum is
+
+$$
+R_j^{\rm pass}-R_j^{\rm ind}=\alpha_j[G_j(U_j)+O(e^{-4j})].
+\tag{7.6}
+$$
+
+The inclusion of independent schedules in the causal class, the
+causal bound and (7.6) give (7.3) in both constraint classes. Both
+converses use the exact finite passive risk. Proposition 4.1
+gives the finite-row centering counterexample (18)–(19), where
+replacing it by $R(cT)$ changes the normalized gain by order $j$.
+
