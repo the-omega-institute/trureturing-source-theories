@@ -1,0 +1,11 @@
+## 30. First-pole response of the actual cut Gibbs and Petz symbols
+
+Use physical sites and let $H_0$ have zero onsite field and hopping $t$ except for hopping $s$ at $(4,5)$. Let $J$ and $O$ include the first four and first two sites, respectively. The first-four-site matrix $W$ consists of four onsite and first two bond perturbations, and $H_W=H_0+JWJ^*$. Let $E$ include sites $2$ onward and set $e=e_1$. Put $f(z)=(1+e^z)^{-1}$ and $g(x)=\sqrt{x(1-x)}$. For either the full or cut system the ordinary Petz symbol is
+
+$$
+D=f(H_0),\quad C=f(H_W),\quad B=E^*DE,\quad
+T=g(D)E g(B)^{-1}E^*,\qquad R=D+T(C-D)T^*. \tag{91}
+$$
+
+This is the occupation version of the finite Gaussian Petz formula. The ordinary half-line map is the normal KMS adjoint of Proposition 2.1. Deleting the common bond block-diagonalizes both Hamiltonians. The functions and retained compressions in (91) respect that decomposition, so the observed formula uses the prefix reference $D^N$ and its own retained $B^N$. The disconnected tail drops out. Use superscript $N$ for cut quantities and $\Delta_N$ for cut minus uncut. The covariances and $T$ are real. In the complex resolvent formulas, the symmetric product uses transpose. [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7)
+
