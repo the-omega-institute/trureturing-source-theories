@@ -1,6 +1,6 @@
 ## Physical model
 
-Let $J$ be a theta with three internally vertex-disjoint paths $B_0,B_1,B_2$ from $a$ to $b$, of lengths $1,r_1,r_2$ with $r_i\ge2$, and with arbitrary trees attached to its vertices. Orient the paths from $a$ to $b$ and the tree edges arbitrarily. The adaptive theorem will allow an arbitrary finite simple triangle-free $J$.
+Fix a prime $p$ and integers $k\ge1$ and $t\ge1$. Let $J$ be a theta with three internally vertex-disjoint paths $B_0,B_1,B_2$ from $a$ to $b$, of lengths $1,r_1,r_2$ with $r_i\ge2$, and with arbitrary trees attached to its vertices. Orient the paths from $a$ to $b$ and the tree edges arbitrarily. The adaptive theorem will allow an arbitrary finite simple triangle-free $J$.
 
 For each source vertex create upper and lower copies with a vertical oriented from lower to upper. Replace each source edge $e$ by four private paths oriented as $e$. In order $U_e,P_e,L_e,Q_e$ these run in the upper, upper, lower and lower layers, with lengths $(t,t+1,t,t+1)$. The mask $G$ consists of all horizontal and vertical edges, with each segment a separate physical coordinate. Give one segment on each $U_e$ and $Q_e$ gain one in its oriented direction and every other edge gain zero. Write $U_e,P_e,L_e,Q_e$ also for the signed coefficients, constant along a path by conservation. Let $D$ be the head-positive incidence of $J$, let $T_e=U_e+P_e+L_e+Q_e$, and let $S_e=U_e+P_e$. The conservation equations are
 
