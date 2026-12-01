@@ -1,0 +1,152 @@
+## 20. Primitive four-vertex test with coupled phase marks
+
+Take h=U=1, c=1/2, $\alpha=\sqrt2-1$ and four Alice vertices A,B,C,E.
+Choose A as the fixed start. Use the literal input fees
+$f_0=g+D/2$ and $f_1=g-D/2$ on each of the following labelled edges.
+The parameter ξ will take the values 0 and α/2.
+
+| Edge | Displacement $D$ | Mean fee $g$ |
+| --- | --- | --- |
+| $A\to A$ | $\alpha$ | $0$ |
+| $A\to A$ | $\alpha-1$ | $0$ |
+| $B\to B$ | $-\alpha$ | $-\alpha/4$ |
+| $B\to B$ | $1-\alpha$ | $(1-\alpha)/4$ |
+| $A\to B$ | $0$ | $-1$ |
+| $B\to A$ | $0$ | $-\sqrt2$ |
+| $A\to C$ | $0$ | $-1$ |
+| $C\to E$ | $\alpha$ | $\alpha$ |
+| $E\to A$ | $2$ | $3/2-\alpha/2+\xi$ |
+
+Alice is strongly connected and has a loop. Thus Alice is
+primitive, and Bob's complete two-state graph is primitive.
+At $\lambda=0$ take $H_A=0$, $H_B=z/4$, $H_C=H_E=z$. All no-clipping
+horizontal edges and the no-clipping C→E edge are tight.
+The other allowed no-clipping edges A→B, B→A and A→C have
+losses 1+z/4, $\sqrt2$−z/4 and 1+z, respectively. In particular
+δ=1 works and there are tight walks of arbitrary length. Both
+signed directions occur in the same strongly connected strip
+component on each generic orbit. Each generic column has distinct
+$A$ and $B$ tracks incident to intercolumn edges, so every such column fails the one designated-track
+condition of Theorem 15.1. The underlying undirected strip has two
+vertex-disjoint lanes between its ends. A vertex deletion can block
+one directed crossing direction, for example left-to-right through a
+deleted A vertex. The strip has bounded width and a whole column
+separates across nearest-column moves.
+
+No common affine displacement adjustment at price zero makes
+the residual gains discrete. For any slope κ, the closed
+A→B→A walk has residual gain −1−$\sqrt2$. A second type of
+closed walk takes one eligible forward A edge, switches, takes
+its inverse B edge, and switches back. For the two eligible
+values D=α and D=α−1 the residual gains are
+−1−$\sqrt2$−D/4. Both are physically feasible, with total
+displacement zero. Their difference in absolute value is 1/4.
+A discrete subgroup of R containing 1/4 and −1−$\sqrt2$
+would give a rational ratio between these two numbers. This
+is impossible. Adding Alice vertex offsets does not affect
+the obstruction because all three witnesses are closed.
+
+For a three-edge detour A→C→E→A begun at score z, let
+y=clip(z+α,[0,1]) be the score at E. The final edge is
+strict and returns to A at 1. From (62) the gain of the whole
+detour is exactly
+
+$$
+-1+\alpha-(z+\alpha-y)/2+3/2-\alpha/2+\xi-(y+1)/2
+=\xi-z/2. \tag{64}
+$$
+
+Here $z+\alpha-y\ge0$. For $z=1-\alpha$, the $C\to E$ contact is no-clipping.
+For $0<z<1-\alpha$, a return from $A_1$ through a tight positive-length
+$A$ prefix and this detour is one strict-reset segment. The two affine marks of this tight-prefix return
+have weights
+
+$$
+\underbrace{-1-z}_{\text{negative entry loss}},\qquad
+\underbrace{1-\alpha/2+\xi+y/2}_{\text{adjusted strict reset reward}},
+$$
+
+and y=z+α. By density of the irrational rotation the pairs are dense
+along the line segment y=z+α for 0≤z≤1−α. Maximizing the contributions
+over their separate projections gives ξ+(1−α)/2. Maximizing jointly
+using (64) gives ξ. At ξ=0 dropping the correlation creates a strictly
+positive spurious self-cycle in the reset graph at the exact threshold.
+
+For a finite witness, use the entry mark from the return with n=5 and
+the terminal mark from the return with n=1. Their source scores are
+$z_5=5\alpha-2$ and $z_1=\alpha$, both in (0,1−α). The genuine gains are $-z_5/2$
+and $-z_1/2$. The mixed marks give
+
+$$
+
+z_1/2-z_5=(13-9\sqrt2)/2>0.
+$$
+
+Even within one pair of positive-sign fractional-part buckets one can
+mix the entry at n=29 with the terminal at n=5. The two source scores
+lie in (0,1−2α) and both raw marked errors lie in [0,1). The mixed gain
+is $(75-53\sqrt2)/2>0$.
+
+The positive column rotation
+samples miss the exact upper contact, since (n+1)α is never integral
+for n>0. The closed contact occurs in a literal six-edge return
+
+$$
+
+A_1\longrightarrow B_1\longrightarrow B_{1-\alpha}\longrightarrow
+A_{1-\alpha}\longrightarrow C_{1-\alpha}\longrightarrow E_1\longrightarrow A_1.
+$$
+
+The B loop has displacement −α. The C source is at column −1, row 0,
+and the contact at E has score 1 at column 0, row 1. The preceding moves
+have zero overshoot and only E→A is strict, with overshoot 2.
+
+The true cap $E((A,1),(A,1))$ is zero at $\xi=0$. For the upper
+bound, if the final reset is an A loop, its adjusted gain
+is strictly negative and its prefix has nonpositive adjusted
+gain. Otherwise the final reset is E→A. Its prefix must end
+with A→C→E. The no-clipping subprefix before the detour has
+nonpositive adjusted gain by (61), with zero potential at both A
+endpoints. Its unadjusted gain is therefore nonpositive. Equation (64)
+bounds the detour gain by zero. For the lower bound, follow the
+tight A rotation from A1 for n>0 steps to $z=\{n\alpha\}$, and use
+the detour when z<1−α. These scores approach zero through
+positive values. The cap is unattained. Equality in (64) at
+ξ=0 would require z=0 and zero loss on the preceding prefix.
+Such a prefix from A1 stays on the forward A track, which
+never reaches score zero from 1 without clipping. The
+first step reaches α and all later scores are nonzero by
+irrationality. All these returns therefore have negative gain.
+
+For a direct all-horizon check of V, on the A and B loops
+the adjusted gain as in §19.1 is at most zero even with clipping.
+This follows from q−(H_v(z')−H_v(z))=$s_v r-|r|/2$ with
+slopes $s_A=0$ and $s_B=1/4$. Switches have negative adjusted
+gain. Each completed detour has zero change in potential,
+and has gain at most zero by (64) at ξ=0. Initial and final
+partial detours have bounded gain. Thus V≤0, and the genuine
+no-clipping A rotation from the physical z=1/2 gives V≥0.
+
+For ξ=α/2, a return based at A1 using two A loops of
+displacement α−1 before the detour attains rate
+
+$$
+
+L_0=(3\alpha-1)/10>0.
+$$
+
+The first loop is no-clipping and the second clips to zero
+with overshoot 1−2α. Every period between two successive
+detour outputs at A1 has one detour and a preceding walk on
+A and B. If that walk visits B, the two switches cost in
+adjusted units at least 1+$\sqrt2$−1/4, and the period has
+negative gain. Otherwise the period uses n A loops followed
+by the detour and earns at most ξ. Any rate at least $L_0$
+therefore has duration at most $\lfloor\xi/L_0\rfloor=8$, so n≤5.
+If O is the total absolute overshoot on the A loops and z
+is their final score, the best gain for that n is ξ minus
+one half the minimum of O+z. Exact finite enumeration gives
+
+| $n$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\min(O+z)$ | $1$ | $\alpha$ | $1-2\alpha$ | $3\alpha-1$ | $2-4\alpha$ | $5\alpha-2$ |

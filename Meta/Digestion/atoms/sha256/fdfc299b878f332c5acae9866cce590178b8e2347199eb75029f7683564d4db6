@@ -1,0 +1,73 @@
+### 19.6 Comparing the certificate price and computing the original value
+
+If tight no-clipping walks have arbitrarily large actual
+length, their prefixes give all lengths. By (61) their unadjusted
+gain is λn+O(1), and all free-start no-clipping words have gain
+at most λn+O(1), with a common constant from H. Thus the free
+no-clipping rate is λ and V≥λ by the score comparison.
+
+Put the finite weights E(P,Q) on the boundary graph wherever
+a segment is feasible. If this graph has a positive cycle, it
+has a positive simple cycle. Choose actual segments approaching
+its finitely many suprema closely enough that the sum is
+positive. This finite witness can be found by enumeration.
+The actual reset outputs are exactly the next seeds, and
+potentials telescope around the label cycle. Its rate $L_0$ is a
+field lower bound for V, with $L_0>\lambda$. If there is no positive
+cycle, split a physical trajectory at strict resets. A trajectory with
+no strict reset has nonpositive adjusted gain by (61). The
+adjusted gain through the first reset is at most M and the
+suffix after the last has nonpositive adjusted gain. Bounding
+each intervening segment by E and deleting nonpositive cycles
+leaves a bounded number of terms from a finite graph. The
+adjusted gain of every trajectory is then bounded uniformly
+above. Restoring the potential and using §19.1 proves V≤λ. This
+gives equality in the tight branch even when some zero-weight
+edges or cycles of suprema are unattained.
+
+The other branch of §19.3 yields some N≥1 for which no length-N
+tight walk exists anywhere. Find N by enumerating original
+finite words and their actual tight feasible subsets of [0,U],
+using the finite intersection of interval and singleton guards.
+The absence of unbounded tight length proves termination.
+Every N-step no-clipping block then loses at least δ in adjusted
+units. Telescoping and splitting into blocks yields a bound
+
+$$
+\text{gain}\le \beta d+C,\qquad \beta=\lambda-\delta/N<\lambda,
+$$
+
+on all no-clipping words of d original edges with a known
+constant C. For example C=δ+sup H−inf H suffices. Both the
+construction and the count test include exact contacts.
+
+In the tight branch with $L_0>\lambda$, a uniform no-clipping bound of
+the same form is also computable with $\lambda<\beta<L_0$. In this case
+use gain≤λd+sup H−inf H. In both cases choose a field t with
+$\beta<t<L_0$ in the strict branch, or β<t<λ in the branch with no
+unbounded tight length. By enlarging C to $C_1\ge0$ using the
+supremum of the unadjusted strict one-edge gain, each segment
+of duration d, including its one strict reset, gains at most
+βd+$C_1$. The same bound works for the piece leading up to the
+first reset and for the final no-clipping suffix. If m is the
+number of boundary labels, a simple reset-label cycle of rate
+at least t has total duration at most $m C_1/(t-\beta)$. Enumerate
+all such cycles up to the integer cap, retaining their exact
+gains and lengths. Each segment in the list is computed by
+finite enumeration from its literal label, with all intermediate
+no-clipping tests weak and the last overshoot strict.
+
+Let R be the maximum of t and the enumerated rates. Any reset
+chain splits into simple label cycles and a path of at most
+m−1 segments. All cycles have rate at most R, and the path
+and outside pieces contribute at most a uniform additive
+constant above R times their lengths. Thus V≤R. If R>t an
+actual cycle of rate R gives V≥R. In the tight strict branch,
+$V\ge L_0>t$ implies R>t and the exact value is R. In the case with
+no unbounded tight length, if R<λ the answer is V<λ, and if
+R≥λ then R>t and V=R. This proves all assertions of the theorem.
+The threshold comparison tests literal equality by exact field
+arithmetic, with weak guards in the no-clipping graph and strict
+overshoot in the return graph. Whenever V is computed, comparison
+against any supplied field threshold uses the same exact arithmetic.
+

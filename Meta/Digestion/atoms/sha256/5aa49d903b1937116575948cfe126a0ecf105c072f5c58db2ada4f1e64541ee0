@@ -1,0 +1,18 @@
+## 20. Primitive four-vertex test with coupled phase marks
+
+Take h=U=1, c=1/2, $\alpha=\sqrt2-1$ and four Alice vertices A,B,C,E.
+Choose A as the fixed start. Use the literal input fees
+$f_0=g+D/2$ and $f_1=g-D/2$ on each of the following labelled edges.
+The parameter ξ will take the values 0 and α/2.
+
+| Edge | Displacement $D$ | Mean fee $g$ |
+| --- | --- | --- |
+| $A\to A$ | $\alpha$ | $0$ |
+| $A\to A$ | $\alpha-1$ | $0$ |
+| $B\to B$ | $-\alpha$ | $-\alpha/4$ |
+| $B\to B$ | $1-\alpha$ | $(1-\alpha)/4$ |
+| $A\to B$ | $0$ | $-1$ |
+| $B\to A$ | $0$ | $-\sqrt2$ |
+| $A\to C$ | $0$ | $-1$ |
+| $C\to E$ | $\alpha$ | $\alpha$ |
+| $E\to A$ | $2$ | $3/2-\alpha/2+\xi$ |

@@ -1,0 +1,434 @@
+**theorem 19.1 (exact value from a separated-loss certificate).** For the
+literal two-state fixed-toll game above, a passing certificate gives a finite
+algorithm deciding $V<\lambda$, $V=\lambda$, or $V>\lambda$. Whenever
+$V\ge\lambda$ it returns $V$ exactly in $K$. The algorithm decides whether
+tight no-clipping walks have unbounded actual edge length. If they do, their
+free-start no-clipping rate is $\lambda$ and it returns $V$ exactly. For
+each pair of boundary labels it also computes, in $K$ or as $-\infty$, the
+supremum of centered reward for a no-clipping prefix followed by one strict
+reset to the designated target. A finite supremum can be unattained.
+
+Finite certificates over $K$ can be enumerated and checked. Thus on the
+promise that a passing certificate with unbounded tight length exists, the
+search halts and proves both exact computation and field membership for
+$V$. A passing certificate with bounded tight length still gives the stated
+comparison and computes the value on the branch $V\ge\lambda$.
+
+### 19.1 Genuine scores and the two types of physical step
+
+For an Alice word, let a_i be Bob's conditional minimum ending at i.
+Start with $(a_0,a_1)=(0,0)$. The next score at j is
+$\min_i(a_i+f_i(e)+c\mathbf1_{i\ne j})$. If $z=(a_0-a_1+c)/h$ and $s=(a_0+a_1)/2$,
+then
+
+$$
+\begin{aligned}
+y&=z+D_e,& z'&=\operatorname{clip}(y,[0,U]),& r&=y-z',\\
+s'-s&=q_e(z)=g_e-h|r|/2,& \min_i a_i&=s-|hz-c|/2.
+\end{aligned} \tag{62}
+$$
+
+Indeed the two candidates before the cross toll differ by h y−c.
+When their difference in absolute value exceeds c, exactly the
+larger conditional score is reduced by the excess over c. This
+gives (62) and the clipped difference. Initially z=U/2 and s=0.
+The strict reset guard is $r\ne0$. At $y=0$ or $y=U$ the step stays in the
+no-clipping graph, even if this is its only feasible start.
+
+For a virtual z in [0,U], the mean-zero initial scores
+$((hz-c)/2,-(hz-c)/2)$ differ from the physical zero scores by at
+most c/2 in sup norm. The score maps are monotone and commute with
+addition of a common scalar, giving sup-norm nonexpansiveness.
+The terminal correction in (62) is at most c/2. Hence the true
+free-endpoint minimum for the very same word differs from its
+virtual sum of q by at most c for every length. A virtual
+boundary-to-boundary cycle repeats at its exact label (Alice
+vertex, score). If a start vertex is fixed, prepend a single
+Alice connector. Primitivity gives connectors of a common length J
+between every ordered vertex pair. The minimum Bob payoff on a
+connector is at least J times the smallest input fee, and the
+minimum on concatenated legal Alice words is at least the sum of
+the separate Bob minima. These comparisons justify all lower
+bounds at the genuine initial scores and prescribed Alice start.
+
+With Alice's start free, write $A_n$ for the maximum Bob minimum. If J is
+the common connector length and $f_{\min}$ the smallest literal fee, then
+for n ≥ J the fixed-start maximum lies between $A_{n-J}+J f_{\min}$ and $A_n$.
+After n steps both conditional scores are at most $A_n+c$, since
+the spread is at most c. Thus $A_{n+m}\le A_n+A_m+c$, so $A_n/n$ has a
+limit by subadditivity. The one-time fixed-length connector
+transfers this limit to a fixed Alice start. The same comparison
+shows that an arbitrary free-start no-clipping gain of λn+O(1)
+for every n gives V≥λ. A repeating reset label cycle of rate ρ
+gives V≥ρ by the same-word comparison on its powers and the
+existence of the limit.
+
+For any move P=(v,z)→Q=(w,z'), define its adjusted reward by
+
+$$
+
+q_e(z)-\lambda+H_v(z)-H_w(z').
+$$
+
+Its sum along a word equals the centered reward plus the initial
+potential minus the final potential. For a no-clipping edge it is
+$-L_e(z)$. A strict reset has bounded adjusted reward. Its reward
+as a function of the score before the reset is piecewise affine
+over K, with exact strict guards and literal cut values.
+
+### 19.2 The exact signed strip and finite frontiers
+
+Take a positive integer L such that $LU$, all $LD_e$ and all scaled
+cuts used in the tests lie in $\mathbb Z[\sqrt2]$. This includes the field
+cuts of the potential, loss and strict reset tests. Such cuts are
+obtained from finitely many affine refinements and are known before
+the strip is constructed. On a prescribed finite no-clipping word
+the successive scores are z plus fixed partial sums. Any finite
+collection of cell choices for these scores gives, as a condition
+on z, an interval with endpoints in (1/L)$\mathbb Z[\sqrt2]$ or a singleton
+in that lattice. A nonempty open part contains a lattice point by
+density. Thus the existence of arbitrary free-start finite tight
+words can be tested on this single lattice strip. A segment seeded
+at an actual boundary score already belongs to the lattice until
+its next reset.
+
+Use $\alpha=\sqrt2-1$, F(b)=floor(bα), $\theta_b=\{b\alpha\}$ and
+$w_b=F(b+1)-F(b)$ for b∈Z. The lattice score at column b on track
+(v,j) is $z=(j+\theta_b)/L$, with integer 0≤j≤floor(L U) and
+$0\le j+\theta_b\le LU$. The column b is the coefficient of $\sqrt2$ in L z.
+For $LD_e=p+q\sqrt2$, the target column is b+q and target row is
+j+p+q+F(b+q)−F(b). Each original edge is a separate label.
+
+Only bounded windows of the coding w and finitely many fixed
+positions are needed for the geometric and guard tests. In fact
+F(b+k)−F(b) is a signed sum of |k| consecutive coding bits. For a
+fractional part β={Bα} of a scaled cut, one has
+
+$$
+
+F(b-B)-F(b)=-F(B)+\lfloor\theta_b-\beta\rfloor.
+$$
+
+The floor separates $\theta_b<\beta$ from $\theta_b\ge\beta$. Equality occurs precisely
+at b=B. Track existence, all cut comparisons including singleton
+cells, and row changes follow. At either physical boundary the
+seed column and row are obtained directly from L z. When L U is
+integral the two end rows at phase zero are distinct vertices.
+Large strict-reset displacements use the original formula (62) in
+the terminal test.
+
+Fold the strip to positions n=|b|≥0, recording the sign of b in
+the track and representing b=0 once. A bounded jump stays a bounded
+distance apart after folding. Put $u=w_1w_2\cdots$ and number its word
+positions from zero. The reflected bits satisfy $w_{-j-1}=w_j$
+for j≥1, with $w_0=0$ and $w_{-1}=1$. Thus the same bounded windows
+read both sides of the strip. The fixed positions in the guard
+tests are implementable by a finite counter stopped after the
+largest relevant position. In any finite prefix of $u$, defer selection
+decisions until the full coding window is available, with the explicit start conventions at the fold.
+Forbid selected vertices in the unscannable right margin and finalize
+all selected degrees before accepting. Every finite graph
+witness fits into a sufficiently long prefix. Every accepted
+selection in such a prefix is a genuine graph witness.
+
+Here are the frontier states used in the proof. A left-to-right
+scan selects original labelled edges once when both endpoints are
+visible and before either expires. A fixed buffer provides all
+coding bits needed by a decision. Keep a selected vertex's two
+partial degrees and the partition of active selected vertices by
+weak connectivity including through forgotten vertices. For a
+path choose one source and one sink, with degree pairs (0,1) and
+(1,0). All other selected vertices require degree (1,1), as do all
+selected vertices in cycle mode. Check final degrees at forgetting.
+When a component loses its last active representative, allow
+sealing only if it is the unique component present and prohibit
+any subsequent selection. Enforce the required number of endpoints
+and one sealed nonempty component at acceptance. A finite weakly
+connected digraph with these degrees is a vertex-simple directed
+path or a simple directed cycle respectively. With path degrees,
+following successors from the source must reach the sink, since a
+first repetition would violate the in-degree restriction. No
+other vertex can attach to this directed path. With cycle degrees,
+successors form a permutation and connectivity leaves one orbit.
+The empty path is a separate single-vertex mode. Path endpoints
+may be prescribed or marked. The scan can count actual edges
+and track marked edge labels, source tracks and local affine cells.
+Lookahead, end checks and the optional existential selection bits
+give finite word automata, with a count of selected edges if needed.
+There is no charge per scan column. In a return query, select the
+no-clipping path and evaluate one physical strict exit at its sink,
+using its actual reward and one additional edge.
+
+### 19.3 Tight cycle existence and the unbounded path count
+
+The word u is the fixed point of σ(0)=01, σ(1)=010 starting in 0.
+To verify it, the kth 1 of u (one-based) is at floor(k/α), by
+telescoping the coding bits. Each σ-image has its only 1 in second
+position and length 2 plus its input bit. The kth 1 of σ(u) is at
+2k+floor(kα)=floor(k/α), using 1/α=2+α. The words $\sigma^N(0)$ are
+nested prefixes with unbounded lengths. Hence a finite automaton
+has a witness in the strip iff it accepts at one of these levels,
+when it is used with the padding convention of §19.2. Boolean
+transition matrices of $\sigma^N(0)$ and $\sigma^N(1)$ evolve by a finite
+deterministic recurrence. Testing the orbit through its first
+repeat decides existence, including the tight cycle query.
+A tight cycle can be repeated to arbitrary actual length.
+
+In the absence of a tight cycle, all tight walks are simple paths.
+The following count test decides whether the accepted edge counts
+of the path automaton are unbounded. It also works with zero-weight
+padding and with choices in the automaton. Let $X_N(a,i,j)$ be the
+maximum count along an automaton run from i to j on σ^N(a), with
+−∞ for infeasible. Each update is a max of finite sums of entries
+over intermediate states, by the fixed children of σ(a). Counts
+are nonnegative integers. Clip all positive counts to 1. With
+the order −∞<0<1, max and saturating addition implement the same
+recurrence for clipped counts. This finite state sequence is
+eventually periodic, of period p, with known preperiod.
+
+For each residue in the periodic part, compose p updates. Omit
+terms containing an infeasible child. The remaining coordinates
+have a fixed clipped status and the untruncated update is a max
+of sums of feasible child occurrences. Make a graph with an edge
+from a parent coordinate to every child occurrence of each feasible
+term. Label that edge if some other occurrence in its term has
+positive clipped count. Multiple occurrences count separately.
+An accepted output at this residue has unbounded count precisely
+if one of its coordinates can reach a directed cycle with a
+labelled edge. To prove sufficiency, each parent can take its
+chosen term and gain at least one over its chosen child on a
+labelled edge, uniformly at every level in that residue. Iterate
+the dependency cycle and then use the path from the accepting
+coordinate. For necessity, restrict to coordinates reachable from
+the output and work up their strongly connected components. Terms
+with no internal child are bounded by the previously treated
+components, since there are finitely many terms. An internal
+edge cannot be labelled, since it lies on a cycle. Therefore when
+a term has any internal child, every other occurrence is always
+zero and the term equals that child's value. The component's
+initial maxima and the bounded exit terms bound all its later
+values by induction. The finite preperiod does not affect
+unboundedness. This proves the decision including path automata
+with several initial and final states. Large padding on its own
+never increases the count.
+
+### 19.4 Exact joint readout of finitely many marked positions
+
+The required arithmetic statement is as follows. Given a finite
+automaton on prefixes of u with k named position marks, each used
+exactly once, and field coefficients, one can compute the supremum
+of an affine function of the k phases $\theta_{\pm n_i}$ over all accepted
+markings of all $\sigma^N(0)$. The signs can be fixed first or taken from
+finite tracks. One may constrain each phase by a field interval
+with literal endpoint flags, or by a singleton. Marks may share
+a position. The result is in K or −∞. The proof keeps all marks in
+one accepted word, which retains their correlations.
+
+For a letter a let $L_j(a)$ and $P_j(a)$ be the length and number of
+ones of $\sigma^j(a)$. The errors satisfy
+
+$$
+\alpha L_j(a)-P_j(a)=(-\alpha)^j E_0(a),\qquad
+E_0(0)=\alpha,\quad E_0(1)=\alpha-1. \tag{63}
+$$
+
+The identity at one level follows from α²=1−2α and the two images.
+The identity at all levels follows by additivity on children.
+The unmarked prefix before a mark at n contributes the sum of
+errors over its preceding sibling subtrees along the path to the
+root. For the $i$th mark define
+
+$$
+
+E_i=\sum_{j=0}^{N-1}(-\alpha)^j d_{i,j},
+$$
+
+where $d_{i,j}$ sums $E_0$ of the letters preceding its child in the
+parent image at that level. Then $E_i$ is $\alpha n_i$ minus the number of
+ones in the raw prefix of length n_i. In particular the required
+phase is $\{E_i\}$ or $\{-E_i\}$ for $b=+n_i$ or $b=-n_i$.
+
+A single finite automaton reads the joint addresses from leaves
+to root and produces the digit vector ($d_{i,j}$) at each step.
+For clarity, determinize the marked-word automaton and use its
+transition monoid, with transformations composed in word order.
+At depth zero partition the mark names according to their shared
+leaves. For each part choose the glyph of its leaf and initialize
+its marked transition transformation. At later depths maintain
+a partition of the names into the occupied subtrees at that
+level, and for every part keep its root glyph and the transition
+transformation of its marked expansion. Also keep the two unmarked
+transformations of $\sigma^j(a)$, updated deterministically at each level.
+To ascend, group the occupied subtrees into parents, choose a
+parent glyph for each group and inject the grouped subtrees into
+distinct child slots of the matching glyph. Compose in child
+order, using the unmarked transformations in vacant slots. The
+digit for each mark is the preceding-sibling sum for its child
+slot, including both occupied and vacant preceding slots. At
+the top require one part containing all marks, root glyph 0 and
+an accepting marked transformation. Every accepted construction
+expands to one genuine marked $\sigma^N(0)$, with common depth N and
+one placement of every name. Conversely the marked subtrees of
+any accepted word give these transitions. Depth zero is allowed.
+There are finitely many states since k is fixed. No bound on N
+or on the distance between marks is imposed.
+
+Here is the exact arithmetic on that automaton. Each $E_i$ lies
+in a known bounded interval because the digit alphabet is finite
+and β=−α has |β|<1. Comparisons to any constant t in K can be
+made by finite states. Read $r_0=t$ and $r_{j+1}=(r_j-d_j)/\beta$,
+tracking the parity of j. If $|r_j|$ exceeds a uniform upper bound
+for all possible suffix digit sums in absolute value, the parity
+and sign decide the comparison permanently. Otherwise the
+conjugate $r_j'$ is uniformly bounded since |1/β'|=α<1. All $r_j$
+lie in one denominator-cleared lattice because 1/β=−(2+α)
+belongs to $\mathbb Z[\sqrt2]$. The two bounded embeddings leave finitely
+many possibilities, effectively enumerated. When the word ends,
+compare the remaining suffix zero to $r_j$ with its parity. This
+decides strict, weak and exact comparisons. Apply the test in
+parallel to each relevant coordinate and bound, negating digits
+for a negative sign if needed. Choose an integer bucket [l,l+1)
+for each signed $E_i$. There are finitely many possibilities, and
+the bucket condition is decided by the comparison automaton.
+Within a bucket the phase is the signed error minus l. The
+same comparison construction enforces any added guard.
+
+For each feasible bucket tuple the objective is a fixed field
+constant plus a discounted sum of a fixed linear combination
+of the joint digits. Use parity to change the discount from
+−α to α with signed immediate rewards. In the resulting
+finite directed graph remove all states with no accepting
+continuation. Each accepting state may stop with reward zero.
+Every retained state has a continuation or this stopping action.
+The Bellman maximum over one-step reward plus α times the value
+of the next state, including stopping when available, is a
+contraction. Its fixed point gives the supremum over finite
+accepted words. The values from finite accepted words are
+bounded, and their suprema satisfy exactly this Bellman equation
+by conditioning on the first action. Choose a maximizing action
+at each state and solve the resulting finite linear system.
+A stopping row has value zero. All coefficients are in K and
+the policy equation is a contraction, hence nonsingular. For
+an exact algorithm, enumerate the finite policies and check
+the Bellman inequalities for the computed values. A policy from
+the fixed point will pass. Add the constant and maximize over
+nonempty bucket tuples and initial choices. In particular this
+procedure computes a finite-word supremum even when it is only
+approached at arbitrarily large depths. Strictness of a guard is
+checked before the supremum is taken.
+
+### 19.5 Exact boundary-to-boundary suprema
+
+For boundary labels P and Q, let E(P,Q) denote the supremum of
+adjusted reward at λ of a no-clipping prefix from P followed
+by one strict reset to Q. Add H(Q)−H(P) to get the corresponding
+centered reward supremum. An empty prefix is allowed. Deleting a
+closed subwalk returns to the same full score and Alice vertex.
+Its adjusted reward is nonpositive by (61), so deletion preserves
+the last edge's strict guard and can only improve the result.
+It follows that simple prefixes suffice.
+
+First test feasibility by the Boolean frontier path automaton
+with literal source and strict terminal guard. If feasible,
+enumerate finite segments from P until finding one with adjusted
+gain W. This is a finite terminating witness search. Let M be
+any uniform upper bound for the adjusted reward of a strict
+reset, found by the finite affine cell tests. Every competing
+segment of gain at least W has at most floor((M−W)/δ) non-tight
+edges by (61). Keep only simple prefixes whose number of such
+edges is within this cap. The kept segment supremum is exactly
+E(P,Q), since a simple segment of gain at least W exists, and
+no omitted segment can improve the supremum.
+
+For each possible count and choice of labels, source tracks and
+affine cells, put a named mark at the source of every non-tight
+selected edge and one mark at the terminal score. The finite
+frontier verifies that all the named edges are selected and
+that every non-tight selected edge has exactly one name. It
+also verifies that the terminal label and literal guard agree
+with Q. Distinct edges may have marks on the same folded
+position. Track identity remembers sign and row. The bound on
+the count does not constrain tight edge count, magnitudes of
+negative rewards, or the number of columns scanned. The objective
+is the sum of the named affine losses with a minus sign and
+the terminal adjusted reward. For each mark, $z=(j+\theta_b)/L$ with
+the known signed track, so the objective is an affine function
+of the jointly marked phases. Apply §19.4, treating a literal
+value as a constant on its singleton. Take the maximum over
+the finite choices. This proves field membership and exact
+computation for each E(P,Q). The calculation requires no common
+discrete subgroup for the centered weights.
+
+### 19.6 Comparing the certificate price and computing the original value
+
+If tight no-clipping walks have arbitrarily large actual
+length, their prefixes give all lengths. By (61) their unadjusted
+gain is λn+O(1), and all free-start no-clipping words have gain
+at most λn+O(1), with a common constant from H. Thus the free
+no-clipping rate is λ and V≥λ by the score comparison.
+
+Put the finite weights E(P,Q) on the boundary graph wherever
+a segment is feasible. If this graph has a positive cycle, it
+has a positive simple cycle. Choose actual segments approaching
+its finitely many suprema closely enough that the sum is
+positive. This finite witness can be found by enumeration.
+The actual reset outputs are exactly the next seeds, and
+potentials telescope around the label cycle. Its rate $L_0$ is a
+field lower bound for V, with $L_0>\lambda$. If there is no positive
+cycle, split a physical trajectory at strict resets. A trajectory with
+no strict reset has nonpositive adjusted gain by (61). The
+adjusted gain through the first reset is at most M and the
+suffix after the last has nonpositive adjusted gain. Bounding
+each intervening segment by E and deleting nonpositive cycles
+leaves a bounded number of terms from a finite graph. The
+adjusted gain of every trajectory is then bounded uniformly
+above. Restoring the potential and using §19.1 proves V≤λ. This
+gives equality in the tight branch even when some zero-weight
+edges or cycles of suprema are unattained.
+
+The other branch of §19.3 yields some N≥1 for which no length-N
+tight walk exists anywhere. Find N by enumerating original
+finite words and their actual tight feasible subsets of [0,U],
+using the finite intersection of interval and singleton guards.
+The absence of unbounded tight length proves termination.
+Every N-step no-clipping block then loses at least δ in adjusted
+units. Telescoping and splitting into blocks yields a bound
+
+$$
+\text{gain}\le \beta d+C,\qquad \beta=\lambda-\delta/N<\lambda,
+$$
+
+on all no-clipping words of d original edges with a known
+constant C. For example C=δ+sup H−inf H suffices. Both the
+construction and the count test include exact contacts.
+
+In the tight branch with $L_0>\lambda$, a uniform no-clipping bound of
+the same form is also computable with $\lambda<\beta<L_0$. In this case
+use gain≤λd+sup H−inf H. In both cases choose a field t with
+$\beta<t<L_0$ in the strict branch, or β<t<λ in the branch with no
+unbounded tight length. By enlarging C to $C_1\ge0$ using the
+supremum of the unadjusted strict one-edge gain, each segment
+of duration d, including its one strict reset, gains at most
+βd+$C_1$. The same bound works for the piece leading up to the
+first reset and for the final no-clipping suffix. If m is the
+number of boundary labels, a simple reset-label cycle of rate
+at least t has total duration at most $m C_1/(t-\beta)$. Enumerate
+all such cycles up to the integer cap, retaining their exact
+gains and lengths. Each segment in the list is computed by
+finite enumeration from its literal label, with all intermediate
+no-clipping tests weak and the last overshoot strict.
+
+Let R be the maximum of t and the enumerated rates. Any reset
+chain splits into simple label cycles and a path of at most
+m−1 segments. All cycles have rate at most R, and the path
+and outside pieces contribute at most a uniform additive
+constant above R times their lengths. Thus V≤R. If R>t an
+actual cycle of rate R gives V≥R. In the tight strict branch,
+$V\ge L_0>t$ implies R>t and the exact value is R. In the case with
+no unbounded tight length, if R<λ the answer is V<λ, and if
+R≥λ then R>t and V=R. This proves all assertions of the theorem.
+The threshold comparison tests literal equality by exact field
+arithmetic, with weak guards in the no-clipping graph and strict
+overshoot in the return graph. Whenever V is computed, comparison
+against any supplied field threshold uses the same exact arithmetic.
+

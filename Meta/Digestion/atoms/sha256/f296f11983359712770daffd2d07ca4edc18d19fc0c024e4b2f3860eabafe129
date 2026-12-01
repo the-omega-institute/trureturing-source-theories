@@ -1,0 +1,30 @@
+## 19. Separated losses on signed multivertex strips
+
+Let $K=\mathbb Q(\sqrt2)$. In the game of (6), Alice chooses a whole length-$n$
+walk in a finite primitive directed multigraph before Bob minimizes over
+his whole legal walk. Bob's graph has both loops and both cross edges on
+two vertices. His fee on $i\to j$ against Alice's edge $e$ is literally
+$f_i(e)+c\mathbf1_{i\ne j}$ for a single fixed $c>0$ and $K$-valued data.
+Both Bob endpoints are free. Alice's start can be free or prescribed and
+her terminal vertex is free. Write $V$ for the limiting maximum of Bob's
+minimum divided by $n$.
+
+Choose a normalization $h>0$ in $K$ and set $U=2c/h$,
+$D_e=(f_0(e)-f_1(e))/h$ and $g_e=(f_0(e)+f_1(e))/2$. The certificate gives a
+price $\lambda\in K$, bounded piecewise-affine potentials $H_v$ on $[0,U]$
+with finitely many $K$-valued cuts, slopes, intercepts and literal cut values,
+and $\delta>0$ in $K$. For each edge $e:v\to w$ and each real $z$ with
+$0\le z,z+D_e\le U$, it requires
+
+$$
+
+L_e(z)=\lambda+H_w(z+D_e)-H_v(z)-g_e\ \in\ \{0\}\cup[\delta,\infty). \tag{61}
+$$
+
+A no-clipping edge is tight when $L_e(z)=0$. Check (61) on the finite
+refinement into open cells and singletons. On an open cell the affine loss
+must either vanish identically or have infimum at least $\delta$, determined
+by its two one-sided limits. Test each singleton with its literal value.
+Displacements can have either sign, and the strip can have multivertex
+separators.
+
