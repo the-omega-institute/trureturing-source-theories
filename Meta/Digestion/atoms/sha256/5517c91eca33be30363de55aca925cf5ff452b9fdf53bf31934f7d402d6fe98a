@@ -1,0 +1,4 @@
+# State order and regulator independence for Yang’s two-boundary identity
+
+This continuation of *Boundary tightness for a fixed normal channel on split Ising intervals* gives a state-order hypothesis for removing finite regulators in the weighted two-boundary identity of Yang v2 §II.1, within the von Neumann algebra problem of §V.3. Uniform comparison of the normalized states on matching labels controls the endpoint even when the label likelihoods have infinite log expectation. The theorem also gives convergence to the ordinary Petz return in predual norm and in both orientations of relative entropy. [Original Theory manuscript](YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Yang v2 §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
+

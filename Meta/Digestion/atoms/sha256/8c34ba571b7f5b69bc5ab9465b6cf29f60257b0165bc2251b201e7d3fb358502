@@ -1,0 +1,47 @@
+## 2. Relative modular resolvents and the two-boundary formula
+
+Use the inner product linear in its second variable. The relative Tomita graph for $A$ has core $x\xi\mapsto x^*\xi_\sigma$ and polar form $S_M=J_MA^{1/2}$, with the analogous construction on $N$. Schwarz gives the two GNS contractions. The core equality $S_M C_0=V_\sigma S_N$ and closedness give $A^{1/2}C_0=C_1B^{1/2}$ on $\operatorname{Dom}(B^{1/2})$. Since $C_0\eta=\xi$ and both vectors have norm one, $C_0^*\xi=\eta$.
+
+For $a=(A+s)^{-1}\xi$, $b=(B+s)^{-1}\eta$, expand the two squares to obtain
+$$
+d(s)=s\|(a,0)-U_0 b\|^2
++\|(A^{1/2}a,0)-U_1B^{1/2}b\|^2. \tag{4}
+$$
+The isometries give the sum of the scalar resolvents on the diagonal. The cross terms before subtraction sum to
+$$
+2\operatorname{Re}\big[s\langle a,C_0b\rangle
++\langle A^{1/2}a,C_1B^{1/2}b\rangle\big]
+=2\operatorname{Re}\langle\xi,C_0b\rangle=2\langle\eta,b\rangle .
+$$
+The core at the unit gives first spectral moment one at each natural vector. Jensen and the scalar resolvent bound place each scalar resolvent in $[1/(1+s),1/s]$. Thus $0\le d(s)\le 1/[s(1+s)]$.
+
+For a faithful pair on an algebra $K$, completing the square on the closed relative form and using the Tomita core gives its scalar resolvent
+$$
+R_K(s)=\sup_{x\in K}\{2\operatorname{Re}\rho(x)-s\rho(x^*x)-\sigma(xx^*)\}. \tag{5}
+$$
+Bounded strong-* approximation from the increasing union makes every term converge, so $R_{K_n}(s)\uparrow R_K(s)$. In the Araki formula $D_K=\int_0^\infty[R_K(s)-1/(1+s)]\,ds$ the subtracted scalar resolvent is nonnegative by Jensen. At spectral value $\lambda>1$ the integral of the negative part of the kernel is $\log\lambda$. Its expectation is at most the first moment. Splitting into positive and negative parts justifies the extended integral and proves the two separate monotone entropy limits.
+
+For $h>0$ the identity
+$$
+\log(\lambda+h)-\log h=\int_h^\infty [1/s-1/(s+\lambda)]\,ds
+$$
+has a nonnegative integrand and integral at most $\lambda/h$. The expectations are finite and the two $\log h$ terms cancel, giving
+$$
+\langle\eta,\log(B+h)\eta\rangle-\langle\xi,\log(A+h)\xi\rangle
+=\int_h^\infty d(s)\,ds. \tag{6}
+$$
+This increases to $\Lambda$ as $h\downarrow0$. When the retained entropy is finite the separate log limits give the usual extended difference. A finite $\Lambda$ and infinite source entropy force infinite retained entropy. Then both unshifted log expectations are $-\infty$ and the common shift determines the loss.
+
+For a finite cutoff, put $x=\log s$, $G_0(x)=s[(a,0)-U_0b]$ and $G_1(x)=\sqrt{s}[(A^{1/2}a,0)-U_1B^{1/2}b]$. The integral of (4) is the sum of their squared $L^2(dx)$ norms. For the Fourier convention $e^{-itx}$ the scalar integrals are
+$$
+\begin{aligned}
+\int_0^\infty s^{-it}\big[(\lambda+s)^{-1}-(1+s)^{-1}\big]\,ds
+   &=\frac{\pi(\lambda^{-it}-1)}{i\sinh(\pi t)},\\
+\int_0^\infty s^{-1/2-it}\frac{\sqrt{\lambda}}{\lambda+s}\,ds
+   &=\frac{\pi\lambda^{-it}}{\cosh(\pi t)} .
+\end{aligned}
+$$
+The second integral is Euler’s beta integral. For the first, subtract at $\lambda=1$ in its open convergence strip and continue to exponent $1-it$. The subtracted kernel is bounded at zero and decays as $s^{-2}$ at infinity. At $t=0$ the scalar value is $-\log\lambda$. The unit term cancels in the vector transform because $U_0\eta=(\xi,0)$. Finite positive spectra give integrability of these Fourier integrands and (4) gives $L^2$. Plancherel gives $w_0$ and $w_1$ through the squared multipliers divided by $2\pi$. In particular $w_1(t)=\pi/(2\cosh^2(\pi t))$ integrates to one.
+
+In Yang’s matrix standard form $A^z=L_{\sigma^z}R_{\rho^{-z}}$ with $L,R$ here denoting left and right multiplication, and $T=\Phi^\dagger$. Then $A^zC_0B^{-z}\eta=\Gamma(z)$. Multiplication by $A^{it}$ identifies the lower mismatch with $\xi-\Gamma(it)$ and its defect with $1-\|\Gamma(it)\|^2$. Yang uses $\Gamma(-it)$ on that edge, so the integral agrees by evenness of $w_0$. The form identity gives $A^{it}C_1B^{-it}\eta=\Gamma(1/2+it)$, with upper defect $1-\|\Gamma(1/2+it)\|^2$. Yang’s upper recovery estimate uses rotation $t$ and his averaged recovery uses $w_1$. The state in (3) uses $t=0$. [Yang v2 §II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+

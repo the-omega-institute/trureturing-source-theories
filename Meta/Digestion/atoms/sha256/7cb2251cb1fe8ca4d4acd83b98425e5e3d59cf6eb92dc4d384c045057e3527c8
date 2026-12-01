@@ -1,0 +1,11 @@
+## 5. Both relative entropies to the ordinary return
+
+The centralizers and the multiplicative domain give
+$$
+K_{\sigma_n}(T_n(b),e_k)=\sigma_n(T_n(b)e_k)
+=\widehat\sigma_n(bf_k)=K_{\widehat\sigma_n}(b,f_k).
+$$
+By (7), $R_n(e_k)=f_k$. The multiplicative domain of $R_n$ then supplies label bimodularity. Compressing (7) to these corners cancels the common reference mass $v_k$ and identifies the conditional map as the ordinary conditional Petz transpose. The actual return on the label has mass $u_k$ and conditional state $\tau_k=\widehat\rho_k\circ R_k$. Both sides of (1) give $L^{-1}\widehat\sigma_k\le\widehat\rho_k\le L\widehat\sigma_k$, hence $L^{-1}\sigma_k\le\tau_k\le L\sigma_k$. The source and retained source are diagonal on their labels. Bimodularity makes the return diagonal as well, so summing the conditional comparisons gives $L^{-2}\tau_n\le\rho_n\le L^2\tau_n$.
+
+The lifted states obey the same comparison and it passes to their predual limits. In particular $\tau$ is faithful on the working support. For both orientations of each lifted pair, the inverse moment is at most $L^2$ by §4. Thus the absolute log tails vanish uniformly. The strong resolvent and spectral-law convergence of §3 applies to the lifted pairs as both states vary. Bounded continuous truncations of $\log$ converge in expectation, with omitted tails bounded by $K_{L^2}/R$. This proves both entropy limits. Data processing first for the expectation and then for restriction identifies the lifted entropies exactly with the finite ones, because restriction reverses the lift.
+
