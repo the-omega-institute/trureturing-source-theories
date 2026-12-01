@@ -1,0 +1,193 @@
+**Theorem 2.1 (Exact value under weighted synchronization).** Let $H$ be a finite primitive directed multigraph. In the offline game with complete two-state Bob and both endpoints free, let the costs be $f_i(e)+c\mathbf1_{i\ne j}$ over $K=\mathbb Q(\sqrt2)$ with $c>0$. Suppose a supplied $h>0$ in $K$ gives $U=2c/h\ge1$, and each $D_e=(f_0(e)-f_1(e))/h$ with $|D_e|\le U$ lies in $\mathbb Z+\alpha$ for a supplied $\alpha\in(0,1)\cap K$ with positive $\sqrt2$ coefficient. Suppose a supplied $L\ge1$ gives finite additive rank-one products of the closed no-clipping transfers on the full active rectangles of all open $L$-step itinerary cells.
+
+Then a terminating algorithm over $K$ computes the original $V\in K$ and the free-start no-clipping rate $\mu=V_{\rm nc}$. It computes the sums of the circular jumps of the synchronized scalar reward in each class modulo $\mathbb Z+\mathbb Z\alpha$. Any nonzero class sum implies $V>\mu$. If every class sum vanishes, the algorithm computes, for every ordered pair of literal boundary labels $P,Q\in A\times\{0,U\}$, the supremum of reward minus $\mu$ times duration over segments from $P$ to $Q$ made of a no-clipping prefix and one strictly clipping edge. Then $V=\mu$ exactly when this finite graph of suprema has no positive cycle. In either strict case the algorithm computes a finite duration bound for simple reset cycles and the exact maximum rate of an actual repeatable cycle. Any prescribed initial Alice vertex has the same limiting value.
+
+**Proof.** Fix an Alice word. If $s_i$ is the best Bob score ending in
+state $i$, its successor in state $j$ is
+$\min_i(s_i+f_i(e)+c\mathbf1_{i\ne j})$. Induction from $(0,0)$ gives
+the original offline minimum as $\min(s_0,s_1)$ at the end. For
+$z=(s_0-s_1+c)/h$ and $m=(s_0+s_1)/2$, taking the two minima gives
+
+$$
+z'=\operatorname{clip}_{[0,U]}(z+D_e),\qquad
+m'-m=q_e(z)=g_e-\tfrac h2|z+D_e-z'|,\qquad
+\min(s_0,s_1)=m-\tfrac12|hz-c|.
+$$
+
+Indeed the larger of $s_0+f_0(e),s_1+f_1(e)$ is reduced by its excess
+over the smaller plus $c$. Equality at a boundary has zero overshoot
+and belongs to the closed no-clipping dynamics. Strict overshoot resets
+to the actual lower or upper boundary. The physical start is $U/2$.
+A virtual start $z\in[0,U]$ lifts to two scores of mean zero at sup-norm
+distance at most $c/2$ from the physical vector. Monotonicity and common
+scalar equivariance make each update sup-norm nonexpansive. Thus the
+physical minimum differs from the virtual total reward by at most $c$
+on the same word.
+
+The score spread is at most $c$ after any prefix, giving
+$A_{n+m}\le A_n+A_m+c$. Subadditivity of $A_n+c$ gives the limit, which
+is finite by the single-edge cost bounds. Primitivity supplies a common
+connector length $J$ between all Alice vertex pairs. With $p_{\min}$
+the smallest one-edge Bob cost, every such connector costs at least
+$Jp_{\min}$. Concatenating words bounds their joint Bob minimum below by
+the sum of separate minima. Prefixing a connector therefore transfers
+the limiting value to any prescribed Alice start. Closing a virtual
+word of length $n$ and reward $Q$ by a connector and repeating gives
+the physical lower rate $(Q-c+Jp_{\min})/(n+J)$. A cycle that repeats
+both its Alice vertex and virtual position gives lower rate $Q/n$
+directly, since the comparison loss over the entire repetition is
+bounded by $c$.
+
+*Synchronization and the mean.* Closed guards and max-plus multiplication
+preserve the weights and durations of the corresponding original paths.
+Normalize the all-zero active row after the preceding $L$ moves by
+subtracting its maximum. The resulting profile $p(\theta)$ is the same
+for every nonempty incoming row after that window, by the outer-sum
+form of the product. Grouping an $L+1$ step product by its first or last
+$L$ factors gives
+
+$$
+p(\theta)M(\theta)=\rho(\theta)+p(R\theta),\qquad
+\mu=\int_0^1\rho(\theta)\,d\theta .
+$$
+
+Here $\rho$ is the maximum of the row on the left. Both $p$ and $\rho$
+have finitely many open-cell values in $K$, on the cuts
+$C=\bigcup_{i=-L}^1 R^{-i}C_0$. Summing interval lengths times values
+computes $\mu$ in $K$. To see uniform convergence of scalar orbit
+averages, for a convergent denominator $q$ compare $q$ rotation points
+to the translated rational grid of mesh $1/q$. The displacement is less
+than $1/q$, so each interval count differs from $q$ times its length
+by a bounded amount, uniformly in the starting point and $q$. Divide
+long sums into blocks of a fixed large such $q$ and a bounded remainder.
+
+On each nonexceptional stretch, the maximum reward after its first
+$L$ steps accumulates by the scalar identity. The first $L$ rewards
+are uniformly bounded. A literal orbit meets each point of $C_0$ at
+most once. Excising the edges adjacent to those visits leaves a
+uniformly bounded number of stretches with the same estimate. Hence
+the maximum $A_n^{\rm nc}$ over all real starts has
+$A_n^{\rm nc}/n\to\mu$, with a uniform upper estimate. For the lower
+bound the free zero row dominates the normalized row on any generic
+orbit, so it realizes at least the scalar sum. Tight predecessors for
+each finite horizon also give an infinite tight path by finite branching.
+Its reward differs from the scalar sum by bounded profile terms.
+Physical comparison gives $V\ge\mu$. The exact finite computation of
+$A_n^{\rm nc}$ takes the maximum over midpoints and the literal cuts
+of $C_n$. In particular, a word with only a single feasible initial
+position is retained.
+
+*Nonzero jump sums.* Set $F=\rho-\mu$ off the cuts. In a rotation
+class write each cut as $d+j\alpha\bmod1$ with jump $J_j$. The index
+$j$ is unique and is found by dividing the irrational coefficient of
+the difference by $b$, testing integrality, then testing that the
+rational remainder after subtracting $j\alpha$ is integral. For a class
+with nonzero sum $S$ and index span $w$, the sum
+$S_qF=\sum_{t=0}^{q-1}F\circ R^t$ has at least $q-w$ jumps of size
+$S$ for $q>w$. The corresponding translated cut indices contain all
+original class indices in their $q$-term window. Different classes
+cannot cancel these jumps.
+
+Clear denominators in the cut representatives and $\alpha$ by a
+fixed integer $D$. A nonzero shortest circular difference $d'$ of
+two translated cuts belongs to $D^{-1}\mathbb Z[\sqrt2]$, with
+$|d'|\le1/2$ and irrational coefficient $O(q)$. The conjugate therefore
+has absolute value $O(q)$, while the absolute norm is at least
+$D^{-2}$. The cuts are separated by at least $\eta/q$ for some
+fixed $\eta>0$. At each of the $q-w$ jumps, an adjacent interval has
+$|S_qF|\ge |S|/2$. Each interval is charged at most twice. This gives
+a uniform positive lower bound on the $L^1$ norm for large $q$.
+
+If positive prefix sums were essentially uniformly bounded,
+$B=\sup_{n\ge0} S_nF$ would be a bounded measurable function. It
+satisfies $B\ge F+B\circ R$, with equality almost everywhere by
+integration and invariance. Thus $S_qF=B-B\circ R^q$ tends to zero
+in $L^1$ along convergent denominators, by continuity of translations
+in $L^1$. The jump bound contradicts this. Arbitrarily large positive
+prefix sums therefore occur on open itinerary cells. The free zero
+row yields a no-clipping word with at least that excess over $n\mu$.
+Enumerate such finite words until the connector lower rate is
+$L_0>\mu$. The unbounded excess proves termination of this search.
+
+*Zero jump sums and literal resets.* For each class put
+$d_j=\sum_{k\ge j}J_k$. These tails have finite support when the
+class sum is zero. Prescribe jumps $d_j$ on a periodic piecewise
+affine function $u$ with common slope $-\sum_j d_j$, summing over
+all classes. The slope ensures periodicity. The jumps of
+$u-u\circ R$ equal those of $F$ and its slope is zero off the
+cuts. Its mean is zero, so $F=u-u\circ R$ on open cells. All
+affine coefficients can be taken in $K$. The scalar identity and
+the finite exceptional-step estimate now bound centered no-clipping
+reward uniformly above.
+
+For a literal label $P=(v,z_P)$, initialize a row at its single
+track with score zero. Refine $C$ by the jumps of $u$, their
+$R^{-1}$ shifts and the reset guard cuts $\{-D_e\}$ and
+$\{U-D_e\}$. Each refined cut is visited at most once by the seed
+orbit, at an exactly calculable nonnegative index if it is visited.
+Let $N$ be one plus the last such index plus $L$, using last index
+$-1$ if there is no hit. Enumerate exact no-clipping row updates and
+all strict exits at prefix lengths $0$ through $N-1$. If the row
+at $N$ is empty there are no later segments. Otherwise synchronization
+gives the exact score on track $i$ at length $n\ge N$ as
+$n\mu+B_P-u(\theta_n)+p_i(\theta_n)$, where
+$B_P=\max_i\mathrm{score}_N(i)-N\mu+u(\theta_N)$ and
+$\theta_n=R^n\{z_P\}$. This seed constant incorporates all literal
+startup effects.
+
+For each eligible strict exit $e$ to $Q$ from track $i=(v,j)$, the
+centered reward at actual duration $n+1$ is
+
+$$
+B_P-u(\theta_n)+p_i(\theta_n)+g_e-\mu
+             -\tfrac h2|j+\theta_n+D_e-z_Q|.
+$$
+
+On each open refined cell the overshoot sign is fixed and this
+expression is affine in phase. The seed's tail is dense and all
+active tracks are available there. Its supremum on the cell is
+the larger of the two one-sided limits, evaluated using the
+formula from inside that cell. A zero-overshoot limit uses the strict
+side for the supremum and the literal contact remains a no-clipping
+move. The maximum of these limits and the finite prefix records is
+the exact supremum $E(P,Q)$ in $K$, or $-\infty$ if there is no
+segment.
+
+A positive simple cycle of $E$-weights supplies real segments:
+for each edge take a segment within the total surplus divided by
+twice the cycle length of its supremum. Literal enumeration finds
+these witnesses. Concatenate at the boundary labels and repeat to
+obtain a lower rate $L_0>\mu$. If there is no positive cycle, every
+reset chain has bounded centered reward, since cycles of nonpositive
+weight can be deleted, leaving at most $2|A|-1$ edges. The first
+piece up to a reset and the last no-clipping suffix have bounded
+centered reward as well. Thus $V\le\mu$, proving the equality test.
+
+*Finite exact search above the mean.* With either strict lower
+bound $L_0>\mu$, enumerate closed horizons until
+$B_0=A_m^{\rm nc}/m<L_0$. Put $G=\max_e g_e$ and
+$C_1=m(G-B_0)$. A segment of duration $d$ has reward at most
+$dB_0+C_1$, by dividing its no-clipping prefix into $m$-step
+blocks and bounding its remainder, including the strict reset,
+by $G$ per edge. The same bound holds for the two pieces outside
+the reset chain. A simple reset cycle of rate at least $L_0$
+therefore has total duration at most
+$\lfloor 2|A|C_1/(L_0-B_0)\rfloor$. For each seed enumerate
+literal segments up to this bound, keeping the best realized
+reward per ordered label pair and exact duration. Combine the
+records on simple cycles with total duration within the bound.
+
+Applying the same estimate at $(B_0+L_0)/2$ shows that only
+finitely many duration records can contribute to cycles above
+that intermediate rate. If no cycle reached $L_0$, their
+maximum and the intermediate rate would bound all simple cycles
+by some $r<L_0$. Decomposing any reset chain into those cycles
+and a bounded number of residual segments would give total
+reward at most $nr+O(1)$, contradicting the lower bound.
+The bounded search consequently has a realized maximum at
+least $L_0$. Cycle decomposition gives the matching global upper
+bound at that maximum and repeating a realizing cycle gives
+the lower bound. All finite comparisons, phase cuts, floors and
+ratios used by the algorithm are exact in the ordered quadratic
+field. $\square$
+
