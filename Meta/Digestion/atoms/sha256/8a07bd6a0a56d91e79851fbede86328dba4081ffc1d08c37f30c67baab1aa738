@@ -1,0 +1,12 @@
+## Proposition 3. The shared Smith filling cutoff and CSS erasure
+
+In the integral cycle lattice, tree elimination gives the basis $x_0,x_1,x_2,x_3,a_1,b_1,a_2,b_2,a_3,b_3,u$. As chains, $x_0=r_1+r_2+r_3$ and $x_\ell=f_\ell-r_\ell$. Abelianizing the actual five attaching words gives
+
+$$
+\partial_2=(x_0,\ x_1-pu,\ x_2,\ x_3,\ p^{e+1}u).
+$$
+
+Replacing $x_1$ by $x_1-pu$ is unimodular, giving the nonzero Smith factors $1,1,1,1,p^{e+1}$ and $H_1(X;\mathbb Z)=\mathbb Z^6\oplus\mathbb Z/(p^{e+1})$, with torsion generator $[u]$. The primitive cycle $b=p^{e-1}x_1+x_2+x_3$ has all six mask coefficients nonzero and has class $p^e[u]$. The chain $p^{e-1}F_1+F_2+F_3+p^{-1}F_u$ fills $b$ rationally. A modular filling lifts to $b-\partial_2 w=p^j z$ with $z$ integral and $\partial_1 z=0$ by torsion-freeness of $C_0$. Conversely this identity gives a modular filling. Thus $b$ fills modulo $p^j$ exactly for $1\le j\le e$, and its nonzero class obstructs integral filling.
+
+Use one $\mathbb F_p$ qudit per edge, $X$ checks from $\operatorname{im}\partial_1^{\mathsf T}$ and $Z$ checks from $\operatorname{im}\partial_2$. These check spaces are orthogonal since $\partial_1\partial_2=0$. Their ranks are respectively $2$ and $4$, giving $13-2-4=7$ encoded qudits. Every mask-supported cycle is a combination of the four mask cycles, whose classes vanish modulo $p$. Every mask-supported cocycle evaluates to zero on the seven surviving loops, which span $H_1(X;\mathbb F_p)$. The perfect cohomology–homology pairing makes these cocycles trivial in cohomology. A Pauli on $E$ either acquires a nontrivial commutation phase with a check and compresses to zero, or acts as a scalar on the code. Products of errors supported in $E$ are still supported there. Their Pauli span therefore satisfies the erasure correction criterion for all errors on $E$. The incidence maps, conductances, vertex masses and erasure support are identical in the two realizations.
+

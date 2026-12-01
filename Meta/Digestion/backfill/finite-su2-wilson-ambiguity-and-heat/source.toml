@@ -1,0 +1,5 @@
+source_id = "finite-su2-wilson-ambiguity-and-heat"
+path = "docs/develop/theory/FINITE_SU2_WILSON_AMBIGUITY_AND_HEAT.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

@@ -1,0 +1,38 @@
+## Theorem 2. Exact two-window Wilson data and signed three-window separation
+
+Write $\chi(g)=\tfrac12\operatorname{Tr}_{\mathbb C}g=\operatorname{Re}g$ and set $c=\cos\theta$, $s=\sin\theta$, with $0<\theta<\pi/4$. Every Wilson character of every word supported on at most two of $x_1,x_2,x_3$ agrees across the two arms, including words with inverses, powers and pair commutators. The reference loop may also appear. For the pair $(1,2)$ the labels coincide. For a pair containing $3$, a half-turn about the preserved axis fixes that label and sends $k$ to $-k$. Thus each ordered pair is jointly conjugate, and every function of the common scalar readings agrees.
+
+The gauge classes of flat **masked restrictions** with these data form exactly two points. Tree gauge leaves simultaneous conjugation and the four generators $x_0,x_1,x_2,x_3$. The face $F_0$ fixes $x_0$ to identity. For unit quaternions $g_\ell=(a_\ell,v_\ell)$, the singles give $a_\ell$ and the pair-product characters give the Gram matrix $G_{\ell m}=v_\ell\cdot v_m$, with
+
+$$
+G_{\ell\ell}=1-a_\ell^2,\qquad G_{\ell m}=a_\ell a_m-\chi(g_\ell g_m)\quad(\ell\ne m).
+$$
+
+An isometry taking one tuple of vectors with this Gram matrix to another is defined on their span by preservation of norms of all linear combinations. At rank at most two it extends to a proper rotation using an unused direction. At rank three the two proper-rotation orbits are distinguished by the sign of $\det(v_1,v_2,v_3)$, whose magnitude is $\sqrt{\det G}$. Here $G=s^2I$ and both signs occur. Smooth edge potentials with fixed endpoints and the same transports are intertwined by their parallel frames, so the masked classification also holds under edge gauge. The full gauge fiber can be continuous. Conjugating one exterior pair by $\exp(\beta n_\ell)$ fixes its commutator and therefore every marked label. The pair moves because they have a nonidentity commutator while the centralizer of their marked label is Abelian. Simultaneous conjugations fixing all three marks lie in the center, so this variation gives distinct full local systems locally in $\beta$.
+
+Quaternion multiplication has scalar $ab-v\cdot w$ and vector $aw+bv+v\times w$ for $(a,v)(b,w)$. It gives
+
+$$
+\begin{aligned}
+\chi(g_1g_2g_3)&=a_1a_2a_3-a_3G_{12}-a_2G_{13}-a_1G_{23}-\det(v_1,v_2,v_3),\\
+\chi_+(U_1U_2U_3)&=c^3-s^3,\qquad
+\chi_-(U_1U_2U_3)=c^3+s^3 .
+\end{aligned}
+$$
+
+For the actual group commutator, $gh-hg=2v\times w$ and $[g,h]=(gh)(hg)^{-1}$ give
+
+$$
+\chi([g,h])=1-\tfrac12|gh-hg|^2=1-2|v\times w|^2.
+$$
+
+For $g=U_1U_2$ and $h=U_2U_3$ the two vectors are $(cs,cs,s^2)$ and $(\pm s^2,cs,\pm cs)$. Their norms agree across the arms, and their dot products are $c^2s^2\pm2cs^3$. Hence
+
+$$
+\chi_+([U_1U_2,U_2U_3])-\chi_-([U_1U_2,U_2U_3])=16c^3s^5>0.
+$$
+
+The simpler word $[U_1U_2,U_3]$ has equal character because the squared cross product is invariant under reversing the third vector. Each arm has noncommuting masked holonomy since $\chi([U_1,U_2])=1-2s^4<1$.
+
+For any fixed word, the scalar expansion through order $\theta^2$ uses only pairwise axis dot products. This follows by expanding each signed letter as $1\pm\theta n_\ell-\theta^2/2+O(\theta^3)$. The first-order vector of a word is the signed sum of its axes times $\theta$. For a commutator of two fixed words the first possible nonconstant scalar term has order $\theta^4$, with coefficient $-2$ times the squared cross product of the two signed sums. That coefficient also depends only on their Gram data. The exhibited gaps thus attain the sharp orders $\theta^3$ for fixed words and $\theta^5$ for commutators of fixed words, with constants $2$ and $16$ in their respective positive directions. Either scalar is a minimum supplement for exact discrimination of the masked classes.
+
