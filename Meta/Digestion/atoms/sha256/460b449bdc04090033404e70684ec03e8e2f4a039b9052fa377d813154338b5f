@@ -1,0 +1,67 @@
+## 40.9. Provenance and remaining domain
+
+Jinsong Wu, arXiv:2610.33686v1, Eqs. (2.1), (2.4),
+(3.20)-(3.27), Remark 3.15 (3.54)-(3.55), and Theorem 3.1.
+[https://arxiv.org/html/2610.33686v1#S3.E54](https://arxiv.org/html/2610.33686v1#S3.E54)
+The original source archive read for this proof has SHA-256
+c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0.
+Its source member Arakiv2_copy.tex has SHA-256
+c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+
+Published Theory #194, commit `2b45645e96503a2d410bb344a002299d3464c7c3`,
+§39.1–§39.6 and the accompanying rational replay. Also read the author
+proof and independent audit directories wu-full-marginal-sector-20261202
+and wu-full-marginal-sector-audit-20261202. The new input in (3)-(5)
+replaces the dimension-two use of ||C||_1<=sqrt(2)||C||_2 in §39.2.
+[https://github.com/the-omega-institute/trureturing-source-theories/pull/194](https://github.com/the-omega-institute/trureturing-source-theories/pull/194)
+
+Published Theory #187, commit ae742cda5fc3d4c39571766703dd4dc5c7c8255a,
+§37, and the source proof and audit of the signed matrix certificate.
+Read also the moving cold neighborhood, Theory #191 §38, with its
+proof and audit in wu-cold-marginal-stability-20261202 and
+wu-cold-marginal-stability-audit-20261202. The matrix certificate and
+local Hessian there serve distinct marginal domains from (A)-(B).
+[https://github.com/the-omega-institute/trureturing-source-theories/pull/187](https://github.com/the-omega-institute/trureturing-source-theories/pull/187)
+[https://github.com/the-omega-institute/trureturing-source-theories/pull/191](https://github.com/the-omega-institute/trureturing-source-theories/pull/191)
+
+Local Wu transfer proof and audit material includes
+wu-classical-spectator-lifting/{proof,pinching-obstruction}.txt,
+wu-cubic-conditional-tensorization/proof.txt, the signed recursion
+audit in wu-ranktwo-full-euler-20261123/sharp-signed-entropy-production,
+and the complete-interior-power, conditioned-complete-interior-power,
+signed-spin-complete-entropy-production and modular correction files
+in wu-parity-orbit. The classical spectator proof assumes diagonal
+spectator occupation. Its pinching obstruction and the conditional
+expectation induction obstruction retain different remainders.
+The fixed-marginal inert-ancilla counterexamples do not contradict
+(A), which retains the exact conditional deficits. §40.6 adds a
+separate dimension obstruction for CPTP equality of the physical active
+remainder with the same binary conditional experiment.
+
+F. Hiai and M. Mosonyi, Different quantum f-divergences and the
+reversibility of quantum operations, Theorem 3.18.
+[https://arxiv.org/html/1604.03089#S3.Thmthm18](https://arxiv.org/html/1604.03089#S3.Thmthm18)
+
+E. H. Lieb, Convex Trace Functions and the Wigner-Yanase-Dyson
+Inequality, Adv. Math. 11 (1973), 267-288, joint trace concavity.
+[https://doi.org/10.1016/0001-8708(73)90011-X](https://doi.org/10.1016/0001-8708(73)90011-X)
+
+The full unrestricted (3.54) remains open. When no admissible selected
+occupation or matched test succeeds and there is no independent leaf
+sector, the sign of the actual remainder in (2) plus its actual
+conditional deficits remains to be controlled. Exact probabilities,
+signed jump entries, auxiliary dissipations and entropy references
+are retained in all claims above.
+
+The independently audited original proof has SHA-256
+`b9e85d05298ee7f6c2cf5a92f9401c1fa6bf9040193f72ea21c48174fb772f67`.
+The audit has SHA-256
+`c6dcdf7ff939adc2eabf73638a70cee4c25ca9218778b7495baa40f33ca616e0`.
+The present continuation incorporates the audited physical reference scope
+and inert penalty, and specifies both the cube-root and Gibbs odds of the
+fixture. Both replay files are extracted verbatim from their respective
+sources.
+
+[wu40-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu40-39]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2b45645e96503a2d410bb344a002299d3464c7c3/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md
+

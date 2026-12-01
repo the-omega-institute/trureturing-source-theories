@@ -1,0 +1,31 @@
+**Theorem 40.2 (Matched bases and weighted overlaps).** For $1\le t\le R$
+and arbitrary finite $B$, suppose $A_0,A_1$ have orthonormal eigenbases
+$(a_j),(b_j)$ and $C=\sum_j c_j|a_j\rangle\langle b_j|$. Let $S_j$ be the
+logical two-by-two block of $\rho$ on the span of $|0,a_j\rangle$ and
+$|1,b_j\rangle$. If the $S_j$ can be ordered in Loewner order in their logical coordinates,
+or if the exact weighted overlap test $G\ge0$ of §40.5 holds, the active
+remainder is at least $\sum_{j:M_j>0}M_j\delta_t(S_j/M_j)+\alpha I_{\rm cl}$.
+For a full physical deficit this gives
+$$
+\Delta(\rho)\ge C_B(P)+J_B(\rho)
++\sum_{j:M_j>0}M_j\delta_t(S_j/M_j)+\alpha I_{\rm cl}. \qquad (B)
+$$
+
+Here $M_j=\operatorname{Tr} S_j$, $\delta_t$ is the one-qubit deficit at
+$\alpha$, and $I_{\rm cl}$ is the classical mutual information for the mass
+table whose $j$-th column contains the two diagonal entries of $S_j$.
+If both diagonal blocks have rank at most one, the Loewner test always
+holds by the support argument in §40.5. The auxiliary Jensen gain, the
+one-qubit deficits and $I_{\rm cl}$ are nonnegative. The sign of
+$C_B(P)$ depends on the actual conditional states $\sigma_i$.
+
+The occupation and matched-bases estimates for the active remainder can
+be tested separately on any finite input, pre-trace dilation or output.
+For (A) or (B) as a full physical deficit, that state must have its own
+compatible generator and faithful product reference as above. The
+conditional sum and Jensen gain refer to that state. Channel admissibility
+alone supplies (10) and (11). An arbitrary Stinespring isometry can give
+a singular image reference on its full codomain. An output passing a test
+certifies its own remainder. §40.6 gives an exact comparison of the active
+terms and an obstruction to exact bounded-dimensional compression.
+

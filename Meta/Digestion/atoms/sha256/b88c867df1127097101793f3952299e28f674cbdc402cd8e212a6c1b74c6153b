@@ -1,0 +1,13 @@
+**Lemma 40.3 (Actual signed conditional identity).** For every finite
+physical state in §40.1, $J_B(\rho)\ge0$ and
+$$
+\Delta(\rho)=C_B(P)+J_B(\rho)+E_t(\rho)-\alpha[k_t(q)+H]. \qquad (2)
+$$
+
+The entropy and energy splits just proved give (2). Each energy (1) is
+convex in S by Lieb joint trace concavity of the
+mixed terms. Pinching is the average under conjugation by Z, and every
+jump is invariant up to a global sign under that conjugation. Thus
+each physical energy is nondecreasing from P to rho, proving J_B>=0.
+This is the conditional identity of Theory #194 §39.1. [Pinned §39][wu40-39]
+

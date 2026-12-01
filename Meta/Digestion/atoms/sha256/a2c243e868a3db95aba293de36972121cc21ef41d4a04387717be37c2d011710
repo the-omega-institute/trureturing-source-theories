@@ -1,0 +1,41 @@
+## 40.6. CPTP transfer and obstruction to exact bounded compression
+
+Let Lambda be any finite-dimensional auxiliary CPTP map, and put
+rho'=(id tensor Lambda)(rho), P'=(id tensor Lambda)(P). Trace
+preservation fixes q and gives sigma'_i=Lambda(sigma_i) for all
+positive masses. The active energy and occupation entropy obey
+
+$$
+E_t(\rho')\le E_t(\rho),\qquad H'=D_{\rm rel}(\rho'\Vert P')\le H. \qquad (10)
+$$
+
+For the energy proof use any Stinespring isometry V for Lambda.
+With W=I tensor V, all positive powers of W rho W* are W rho^p W*
+on its range and vanish on the complementary space. The active
+jump intertwines W. Hence the isometry preserves the active
+energy. Twirl the dilation factor that is traced out in Lambda
+by its unitaries. The jump is fixed and (1) is convex, so twirling
+can only lower active energy. The twirled state is rho' tensor I/d
+with d the dimension traced out. The powers in each mixed term
+multiply to I/d on that factor, and tracing it leaves exactly
+E_t(rho'). The second inequality in (10) is relative entropy DPI
+for this same channel and the same input pinch.
+
+In particular, an exact identity for the active remainder of (2) is
+
+$$
+E_t(\rho)-\alpha[k_t(q)+H]
+=E_t(\rho')-\alpha[k_t(q)+H']
++[E_t(\rho)-E_t(\rho')]-\alpha[H-H']. \qquad (11)
+$$
+
+The two losses in (11) have opposing signs in the deficit. The
+certificates in §§40.3–40.4 hold for the original state using its
+own sqrt(rho), and for each compressed state using its own sqrt(rho').
+No compatibility between Lambda and the signed auxiliary generator
+is needed. The conditional sum and the auxiliary Jensen gain in
+(2) stay evaluated on the physical state on which the deficit is
+claimed. In particular (11) does not assign a physical Gibbs
+reference to a general channel output or substitute a channel
+output for a conditional state in the input deficit.
+

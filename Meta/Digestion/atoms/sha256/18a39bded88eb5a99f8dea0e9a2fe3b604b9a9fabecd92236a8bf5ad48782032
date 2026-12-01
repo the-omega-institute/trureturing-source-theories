@@ -1,0 +1,5 @@
+- $L_t(q)=\gamma_t/2$ for $7/20\le q\le1$.
+- $L_t(q)=\gamma_t/300$ for $0\le q\le9/(50t^3)$.
+- $L_t(q)=\gamma_t/40$ for $0\le q\le1/(6t^3)$.
+- $L_{16}(q)=1/100000$ for $0\le q\le1/23000$.
+

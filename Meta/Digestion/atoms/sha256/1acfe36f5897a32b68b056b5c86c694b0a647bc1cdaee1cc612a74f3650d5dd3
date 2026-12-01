@@ -1,0 +1,73 @@
+**Proposition 40.4 (Exact CPTP compression obstruction).** For every
+$m\ge2$, the following faithful likelihood family has strictly smaller
+active remainder under every auxiliary CPTP map to dimension $k<m$.
+The occupation and its entropy terms are preserved. For each fixed
+$(m,k)$ the active energy loss has a positive infimum over these maps.
+
+For the explicit family put
+
+    p_i=2i/[m(m+1)],    u_i=1/m  (1<=i<=m),
+    sigma_0=diag(p_i), sigma_1=diag(u_i),
+    rho=P=diag(q sigma_0,(1-q) sigma_1), q=7/20.
+
+This is faithful and is a physical normalized cubic density when
+m=2^N for an arbitrary signed N-spin environment at any allowed
+odds. Its normalized conditional states are precisely sigma_0 and
+sigma_1 and its exact deficit is C_B(P)+E_t(P)-alpha k_t(q), since
+both H and J_B vanish. For every channel with output dimension
+k<m, E_t((id tensor Lambda)(P)) is strictly smaller than E_t(P).
+The occupation entropy k_t is unchanged and H'=0. Thus keeping
+the true conditional contribution and computing the active part
+on a bounded-dimensional CPTP image cannot in general be exact.
+
+Proof of strictness. The two mixed traces in (1) are the positive
+mass factors q^p(1-q)^(1-p) times the Petz overlaps
+Q_p(sigma_0,sigma_1)=Tr sigma_0^p sigma_1^(1-p), p=1/3,2/3.
+For each p the overlap increases under Lambda by (10)'s twirling
+argument applied separately to the two input blocks. Equality for
+either overlap implies CPTP recovery of both states, by the finite
+Petz equality theorem for the standard f-divergence with f=-x^p
+(Theorem 3.18, (iv) implies (iii)). Here -x^p is operator convex,
+its representing measure has infinite support by the scalar power
+resolvent representation, and both inputs are faithful. The two
+outputs have the same support by comparison with positive multiples
+of the identity at input. Apply the theorem on that common support
+and extend the recovering map on its complement by state replacement.
+[Hiai–Mosonyi, Theorem 3.18](https://arxiv.org/html/1604.03089#S3.Thmthm18)
+
+To see why recovery requires k>=m, write S_i=Lambda(|i><i|) and
+measure the recovering channel's output in the original diagonal
+basis. The resulting POVM (M_j) on the channel output defines the
+column-stochastic matrix K_ji=Tr(M_j S_i). Recovery implies Kp=p
+and Ku=u. For each row with positive output probability, the
+output likelihood ratio is the u_i K_ji-weighted average of the
+input ratios p_i/u_i. For the strictly concave function x^p,
+classical Jensen and fixed output distributions give equality in
+every row. The ratios are all distinct, so each row can have only
+one contributing column. Every row and column contributes, hence K
+is a permutation. Kp=p with distinct p_i forces K=I. Consequently
+M_i has expectation one on S_i and zero on every S_j with j!=i.
+The support of S_i is in the 1-eigenspace of M_i and all other
+supports are in its kernel. These m nonzero supports are pairwise
+orthogonal in the output, a contradiction for k<m. Both overlap
+inequalities are therefore strict. They enter with negative weights
+in (1), yielding the claimed strict energy loss. For each fixed
+m,k there is even a positive infimum of this loss over the channels,
+by compactness of the k-dimensional output state tuples (S_i) and
+continuity of the overlaps. Every such tuple is realized by measuring
+the input basis and preparing S_i on outcome i. This obstruction concerns exact CPTP
+preservation of the same experiment. The lower-bound transfer in (A) uses
+the input's own square-root coherence.
+
+The two terms in (11) can give either direction of change. In the other
+direction, the audit uses a single physical spin at $t=16$ and inert
+$\tau=\operatorname{diag}(1,8)/9$. Let $D=d_{16}\otimes\tau$ and perturb it
+by $\varepsilon\sqrt{D_{00}D_{33}}(E_{03}+E_{30})$ in joint occupation
+order, for $0<\varepsilon<1$. Both marginals stay fixed and the pinch
+equals $D$, so $C_B=J_B=0$. The local energy-to-entropy ratio tends to
+$\alpha(32)<\alpha(16)$ by the amplified local coefficient with inert
+log-width $\log 8$. The independent replay at $\varepsilon=1/100$ gives
+active remainder approximately $-1.218809012522\times10^{-9}$, while
+tracing out the inert factor gives $d_{16}$ with remainder zero. This
+perturbation has Gibbs occupation outside the cuts of (A). [Fixture and inert comparison replay](../../wu-auxiliary-cubic-bound-20261202/fixture.py)
+

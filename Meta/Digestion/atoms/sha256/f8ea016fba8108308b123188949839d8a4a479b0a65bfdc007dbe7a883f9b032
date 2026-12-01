@@ -1,0 +1,80 @@
+## 40.3. Coherence estimate independent of environment dimension
+
+Write sqrt(rho)=[[L_0,B_01],[B_01*,L_1]], and put v=||B_01||_2^2,
+where ||.||_2 denotes the Hilbert-Schmidt norm. Set m_0=q, m_1=1-q.
+For each occupation block we have
+
+    Tr[((rho^(2/3))_ii)^(3/2)] <= m_i-v/2,
+    Tr[((rho^(1/3))_ii)^3]     <= m_i-v.                     (3)
+
+For the first inequality, let w run through a compression eigenbasis
+of (rho^(2/3))_ii. In the spectral measure of rho at w set
+x=<w,rho w>, y=<w,sqrt(rho) w>. Scalar Holder gives
+<w,rho^(2/3)w> <= y^(2/3) x^(1/3). After raising to 3/2, the defect
+is at least x-y sqrt(x) >= (x-y^2)/2 since the difference of these
+bounds is (sqrt(x)-y)^2/2. For the second inequality use a compression
+eigenbasis of (rho^(1/3))_ii. Monotonicity of scalar power means gives
+<w,rho^(1/3)w>^3 <= y^2. In either basis x-y^2 is the variance of
+sqrt(rho) at w. It contains the squared norm of the out-of-block
+component because w lies in the occupation plane. Its sum in either
+basis is at least ||B_01||_2^2. This proves (3), with no inverse or
+spectral floor. In particular m_i>=v.
+
+For t fixed define, for 0<q<1,
+
+    omega=((1-q)/q)^(1/3),
+    e_t(q)=gamma_t (t q^(1/3)-(1-q)^(1/3))^2
+                      (t q^(1/3)+(1-q)^(1/3)),
+    K_t(q)=(gamma_t/9)[t^2(omega+omega^(-2))
+                                +t(omega^(-1)+omega^2)].
+
+The jump e tensor I makes the mixed traces Tr[(rho^p)_00
+(rho^(1-p))_11]. By Schatten Holder and (3), the p=2/3 trace is
+bounded above by (q-v/2)^(2/3)(1-q-v)^(1/3), and the p=1/3 trace
+by (q-v)^(1/3)(1-q-v/2)^(2/3). Concavity of the weighted geometric
+means bounds each by its tangent at (q,1-q). Inserting these tangents
+into (1) gives
+
+    E_t(rho) >= e_t(q)+3 K_t(q) v.                          (4)
+
+At q=0,1 use E_t>=e_t and v=0. The coefficient 3 K_t comes from
+(2/3)(v/2)=(1/3)v for the first tangent and the analogous second
+one. This replaces the dimension-dependent Frobenius comparison of
+rho's coherence with a bound on the coherence of sqrt(rho).
+
+Let c=||C||_1. Since C=L_0 B_01+B_01 L_1, the Schatten product
+inequality and Tr rho=1 give
+
+    c <= (||L_0||_2+||L_1||_2) sqrt(v) <= sqrt(2 v(1-2v)).   (5)
+
+The two entropy caps are
+
+    H <= h(q),  H <= log(1+2c) <= b(v),
+    h(q)=-q log q-(1-q) log(1-q),
+    b(v)=log(1+2 sqrt(2v(1-2v))).                           (6)
+
+For the first, the isometry recording the occupation to a two-state
+register has joint entropy S(rho) and marginal entropies S(P), h(q).
+Araki-Lieb gives S(P)-S(rho)<=h(q). For the second, let
+Q=P+diag((CC*)^(1/2),(C*C)^(1/2)). In singular-vector bases of C,
+Q-rho is a direct sum of positive scalar two-by-two blocks, so
+rho<=Q. On the support, log monotonicity gives
+D_rel(rho||Q/Tr Q)<=log Tr Q. The exact entropy split for this
+block diagonal reference is D_rel(rho||Q/Tr Q)=H+D_rel(P||Q/Tr Q).
+This proves (6) with singular states obtained by restriction or
+continuity. No bound on a rank or least eigenvalue was used.
+
+Since the reciprocal alpha(t)^(-1) is (2 beta/9)[coth(beta/6)+
+coth(beta/3)] for beta=3 log t, the monotonicity of x coth(x) gives
+alpha(R)<=alpha(t) for R>=t. Both k_t and H are nonnegative. Thus (2),
+(4), and (6) give the scalar lower bound
+
+    Delta(rho)-C_B(P)-J_B(rho)
+       >= f_t(q)+3K_t(q)v+alpha(t) max(0,h(q)-b(v)),        (7)
+    f_t(q)=e_t(q)-alpha(t)[log(1+t^(-3))+3q log t].
+
+At the occupation endpoints the RHS is interpreted as f_t(q).
+The identity used is k_t(q)+h(q)=log(1+t^(-3))+3q log t. Equations
+(2)-(7) hold on the whole parameter domain regardless of whether
+any numerical occupation cut is used.
+
