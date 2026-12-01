@@ -1,0 +1,9 @@
+**Theorem 11.1 (Translation-block Hamming repair).** With probability tending to one, simultaneously for every finite source degree $m\ge2$, suppose a vertex gauge makes the edge transports preserve a common fibre partition and act on each part by translations of a finite vector space over a prime field, allowing singleton parts and different primes. There is a same-sheet frame cochain $\beta$ with
+$$
+d_w(\alpha,\beta)\le (12/c)\log(eg)\,\delta_X(\alpha).
+\tag{14}
+$$
+For a single translation part with minimum gauge support $s>0$ the factor improves to $(12/c)\log(eg/s)$, which is bounded for $s/g$ bounded below. The number of parts and their vector-space dimensions are arbitrary.
+
+**Proof.** Let $a$ take values in a finite-dimensional $V$ over $\mathbb F_\ell$, with $s=s(a)>0$ and $z=z_X(a)$. A uniformly chosen linear functional in $V^\ast$ preserves each nonzero triangle value with probability $1-1/\ell\ge1/2$. Some $\lambda$ thus has $B(\lambda a)\ge B(a)/2$, so $(n-2)s(\lambda a)\ge ns/6$ by (11), while $z_X(\lambda a)\le z$. Apply Theorem 9.1, monotonicity of $x/\log(eg/x)$ and $\log(eg/(s/6))\le3\log(eg/s)$ to get $z\ge(c/18)ds/\log(eg/s)$. A nonzero translation moves the whole part, so the defect on that part is $z/F$. A minimum-support vertex potential yields a frame at descending edge distance at most $d_{\max}s/(3F)\le 2ds/(3F)$. The ratio is at most $(12/c)\log(eg/s)$. At $s=0$ the original part already gives a frame. Combine the potentials part by part, averaging defect and distance with the fractions of sheets, and undo the initial vertex gauge on both source and target. Simultaneous same-degree vertex gauges preserve Hamming agreements and flatness.
+

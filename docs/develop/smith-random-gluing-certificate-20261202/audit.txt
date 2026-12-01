@@ -1,0 +1,499 @@
+Independent ordinary proof audit
+Signed triangle expansion and finite detectors in Y(n,n^(-3/4))
+2 December 2026
+
+ACCEPT Theorems A and B and the growing-degree consequences, with the
+scope clarifications in section 8 below. The estimates and probability
+quantifiers check out. The unrestricted random-model repair problem
+and the finite-detection input remain unresolved in the checked sources.
+
+Input ../smith-random-gluing-certificate-20261202/proof.txt, 583 lines.
+SHA-256 e3c83667fa1c514436b16dab00a61f5ea23fe53b77ba665a654b93ddce737f80.
+Line references below are to this input.
+
+1. Signed rows and the stopping time (lines 82–169)
+
+Orient the edge ij from i to j for i<j. The row for ijk is
+e_ij+e_jk-e_ik. In the complete graph, projection to the off-tree
+edges is an integral isomorphism on the cycle lattice. Its inverse
+sends each off-tree edge to its fundamental cycle with coefficient
++1 on that edge. Dually, taking the representative zero on the tree
+identifies cochains modulo vertex potentials with k^g. These coordinates
+preserve the actual triangle evaluations. Support is minimized in the
+original E edge coordinates. Each triangle row has norm at most sqrt(3)
+in every one of the tree coordinate systems used in the proof.
+
+For any abelian coefficients, gauge at v by setting all v-edges to
+zero. Each nonzero off-star edge then corresponds to exactly one bad
+triangle containing v. Summing the support of these representatives
+over v gives 3B(a)>=ns(a). Every triangle that violates a cochain in a
+minimum-support representative touches its support, so B(a)<=(n-2)s(a).
+For a j-dimensional annihilator W, evaluate its elements edgewise as
+a W*-valued cochain. In any gauge the edge values span W*, since their
+linear combinations around the fundamental cycles are the coordinate
+restrictions to W, which span W*. Its minimum support is at least j.
+Its bad triangles are precisely the rows with nonzero restriction to
+W. If W contains a class of support >=s, its bad triangles give the
+additional lower bound ns/3. Together at least n max(j,s)/3 rows are
+informative.
+
+Let sigma_s be the first draw count at which W has no class of minimum
+support >=s. This condition persists as W decreases. While active,
+every seen row vanishes on W and every informative row is still
+available. The conditional rank-drop probability is at least
+    n max(j,s)/(3K) = max(j,s)/g = q_j.
+An informative row cuts the dimension by exactly one. One coupling
+uses independent uniform streams indexed by j, visiting each active
+j at most once. At a draw a fresh uniform tests the actual conditional
+rank-drop probability. Conditional on this test, sample uniformly
+from the informative or uninformative remaining rows as appropriate.
+The dwell time at an active j is bounded by the first uniform <=q_j.
+The resulting sum of independent geometric variables, with successes
+included, dominates sigma_s. Appending uniform draws with replacement
+after exhaustion also has the required hazard and preserves initial
+sample prefixes. At exhaustion of the complete list the annihilator
+is already zero by the complete-triangle lower bound.
+
+For u=s/(4g), the geometric moment is
+    E exp(u G_j) = [1-(1-exp(-u))/q_j]^(-1).
+The subtracted term is <=1/4, so log of the moment is <=2u/q_j.
+Also sum_j 1/q_j = g(1+sum_{j>s} 1/j) <= g(1+log(g/s)).
+Since d=n^(1/4), eventually 2(1+log g)<=d/128. For T'>=dg/64,
+    P(sigma_s>T') <= exp[-u(T'-2g(1+log(g/s)))]
+                    <= exp(-ds/512).
+This also covers s=g, where q_j=1, and is valid down to s=1.
+The term s in the hazard controls the final part of the process
+while a large-support class survives, even when j is small.
+
+2. Two samples and the exceptional primes (lines 171–255)
+
+Independently for each complete face use three independent indicators
+with probabilities p/4, p/4, and (p-p_*)/(1-p_*), where
+p_*=1-(1-p/4)^2=p/2-p^2/16. The last probability is in [0,1].
+The union indicator has probability p and is independent across
+faces. The resulting X has the original law with a complete graph.
+
+Each of the first two batches has mean pK/4. For T=floor(pK/8),
+the failure of their size requirements costs at most 2 exp(-pK/32).
+The conditioning event is a product of events measurable in each
+batch. The random orders are independent, and by exchangeability
+each ordered T-prefix is uniform on distinct faces. Thus the two
+prefixes are independent given the size event. Cross-list overlap
+is allowed. Independence is used conditional on the first list and
+the size event. Conditioning on the realized union X would require
+a different argument and is unnecessary here. Keeping any fixed
+positions of either prefix gives a uniform ordered sample of the
+corresponding length.
+
+Write s0=floor(n/4)+1, L=log(eg/s), R_s=c d s/L, r=floor(R_s).
+Since pK=dg/3, eventually dg/32<=T<=dg, and R_s<=c dg<=T.
+Thus T-r>=dg(1/32-c)>dg/64. If r>0 the generating function of
+binomial coefficients with x=r/T<=1 gives
+    x^r sum_{i<=r} binom(T,i) <= (1+x)^T <= exp(r).
+For N_s=sum_{i<=r} binom(T,i), monotonicity of x log(eT/x) on
+[0,T] gives
+    log N_s <= R_s log(e dg/R_s)
+             = c d s [1+log(L/c)/L]
+             <= c d s [1+log(1/c)+1/e] < ds/8192.
+N_s=1 when r=0. The rational union bound is
+sum_s N_s exp(-ds/512) <= sum_s exp(-ds/1024), where s0<=s<=g.
+
+Fix a successful first list and any of its allowed deletions for s.
+The rational nullspace W lies in the union of the images of the
+coordinate subspaces supported on sets S with |S|<s. A finite union
+of proper subspaces cannot cover a rational vector space, as witnessed
+by a product of nonzero linear forms vanishing on those subspaces.
+Consequently one S works for the whole W. Extend a spanning forest
+of the graph on E minus S to a tree of the complete graph. The
+potential used to normalize a cochain supported on S is constant
+on each component of the forest. Each off-S edge has both endpoints
+in one component, so its coefficient stays zero. This explains why
+vanishing outside S becomes a set of coordinate equations in the
+new tree basis, including when E minus S is disconnected.
+
+Each of those coordinate functionals is in the rational row span of
+the surviving first-list matrix. Select a row basis and pivot columns
+to obtain an invertible integral matrix of size R with determinant
+Delta, taking Delta=1 at rank zero. Multiplying the expression for
+any such functional by Delta yields an integral combination of the
+chosen rows by the adjugate formula. This is an identity on the full
+row, since the rational expression already agrees there and is
+uniquely determined by the pivot columns. Hadamard gives
+|Delta|<=3^(R/2), so the number of distinct prime divisors is at most
+(R/2)log_2(3)<=g. For primes outside this finite set the first-list
+nullspace is zero in the off-S coordinates and has support <s. This
+transfers support containment from a possibly rank-deficient matrix.
+
+For each s and each first-list deletion, select S and the minor as
+functions of the first list. Given that list, apply the stopping-time
+bound to each exceptional prime and each fixed second-list deletion.
+The bound is uniform in the field and uses the second rows alone.
+The conditional failure bound is
+    g sum_{s=s0}^g N_s^2 exp(-ds/512)
+       <= g sum_{s=s0}^g exp(-ds/1024) = o(1).
+Indeed 1/512-2/8192=7/4096>1/1024 and ds0 grows on the order of
+n^(5/4). If a cochain of support s in the union complex had <=r bad
+faces, their positions could be removed from both lists within the
+two budgets, since each list has distinct faces. This applies even
+with the cochain, prime and deletions chosen after observing X. It
+gives z_X(a)>=r+1>c d s/L. The conclusion depends only on X, a finite
+sample space of face sets for each n, so the augmented experiment
+establishes the claim for the original law.
+
+3. Every deletion through the Smith threshold (lines 257–319)
+
+For any support of size s<=n/4, a specified support edge lies in
+at least n-2-(s-1)=n-s-1 triangles with just one support edge.
+Each such triangle has evaluation equal to a signed nonzero
+coefficient, in any abelian group. The sets for different support
+edges are disjoint. For n>=12 the binomial count on these triangles
+has mean at least (2/3)ds. The threshold (3/5)ds is at most 90% of
+this mean, so the claimed tail exp(-ds/300) follows from Chernoff.
+Summation over supports is bounded by the geometric series with
+ratio E exp(-d/300)=o(1). For s=1 the defect count is the degree
+of the support edge. Edgewise binomial concentration and a union
+bound give d_min/d,d_max/d -> 1 in probability and, in particular,
+d_min>1, d_min<=9d/8 and d_max<=2d with high probability. Also
+F/(pK) -> 1 in probability with pK~n^(9/4)/6.
+
+For 2<=s<=n/4 the defect lower bound is >=(6/5)d>9d/8.
+For s>=s0 the same comparison follows from the increasing function
+s/log(eg/s) and s0/log(eg/s0) -> infinity. Thus for any D of size
+<=d_min, a field cocycle on X-D has minimum support zero or one.
+An edge supporting a nonzero class must have lost every incident
+triangle. Such an edge can occur only if |D|=deg_X(e)=d_min and D
+is its star of triangular cofaces. Two such edges would have at
+least 2d_min-1>d_min cofaces in their union. In the exceptional
+case the unit cochain on e is nonzero modulo potentials, as a
+tree avoiding e exists and e is a chord. All classes are its
+scalar multiples. This determines the nullity over Q and over every
+prime field, simultaneously for all eligible D.
+
+Let C be the quotient of the integral cycle lattice by the retained
+triangle rows. Hom(C,k) is the computed field cocycle space. For a
+finitely generated abelian C, the Q dimension is its free rank and
+the F_l dimension adds one per nontrivial invariant factor divisible
+by l. The dimensions agree for each l, so the torsion vanishes.
+There are g unit factors below d_min and also at equality for
+nonexceptional D. For the exceptional deletion the g-1 nonzero
+factors are units and there is one free coordinate. Projection to
+the e coordinate maps the quotient onto Z, hence is an isomorphism
+on this rank-one free group. The corresponding fundamental cycle
+is the asserted generator. Hom(C,A) gives the stated consequence
+for any abelian group A, including prime-power cyclic coefficients.
+The integral filling statement concerns signed chains. For the
+edge CSS convention, the boundary identity gives commutation, face
+syndrome is the signed evaluation, and vertex X checks shift by
+potentials. The encoded dimension over any prime field is
+E-rank(partial_1)-rank(partial_2), the computed homology dimension.
+
+4. Mixed translation repair (lines 321–349)
+
+For a nonzero vector-valued class of gauge support s, averaging
+over the entire finite dual shows that some scalar projection
+lambda has B(lambda a)>=(1-1/l)B(a)>=ns/6. Therefore its scalar
+gauge support is at least ns/[6(n-2)]>=s/6, and its present defect
+count is at most that of a. The scalar bound in (1), monotonicity
+of x/log(eg/x), and L+log(6)<=3L for L>=1 yield
+    z_X(a) >= c d s/[6(L+log(6))] >= c d s/(18L).
+A translation on a part moves every label exactly when its shift
+is nonzero. The part defect is z_X(a)/F. Repairing by a minimum
+support vertex potential has exact edge cost equal to the sum of
+w_X(e) on its differing edges, at most 2ds/(3F). The resulting
+factor is at most 12L/c. A part with s=0 has zero cost and defect,
+including the singleton case. Taking direct sums of the vertex
+potentials produces a frame. Repair cost and defect are both
+averages with part weights |part|/m. Undo the original vertex
+gauges by applying the same bijections to the source and target,
+preserving agreement counts and the frame property. The one scalar
+event thus suffices for arbitrary dimensions, different primes
+across parts, and all finite numbers of parts and sheets. For a
+single part with s/g bounded below, L is bounded.
+
+5. Orbit size and flexible distance (lines 351–462)
+
+Put G_t=pi_1(X without the open t) and c_t equal to the based
+perimeter class. Attaching the original face gives the quotient
+by K_t=normal_closure(c_t). A spanning tree realizes a G_t action
+by edge transports on the same graph. Its holonomy on t is
+the image of c_t up to conjugation and inversion. Thus its original
+X defect is tau/F. All K_t-orbits have the same size b in a transitive
+action, because G_t permutes them. They partition each fibre without
+depending on the choice of path used to transport the partition.
+Their quotient transports are flat on X.
+
+For the upper bound, assign an independent uniform bijection to
+[b] for each (base vertex, fibre block). Within each quotient block
+transport keep the auxiliary label fixed. The composite around each
+X face is the identity on block and label. Along an edge the endpoint
+base vertices are distinct, giving probability 1/b of auxiliary
+label agreement for every input. The mean cost is 1-1/b over these
+same-degree flat targets. Some target attains at most this cost.
+
+For the spectral event, p n/log n -> infinity, so Chapman–Peled
+Fact 4.5 gives a uniform one-sided link eigenvalue bound tending
+to zero in probability. The degree of a vertex in a link is the
+degree of the corresponding base edge. Deleting one base triangle
+removes one link edge in each of three links. For old normalized
+adjacency S and degree matrices D,D', let R=D'^(-1/2)D^(1/2).
+The new adjacency is R S R-D'^(-1/2) B D'^(-1/2), where B is the
+adjacency of the removed edge. With ||S||<=1, the first term
+changes S by at most (||R||+1)||R-I||<=1/(d_min-1). The last term
+has norm at most 1/(d_min-1). This gives lambda=lambda_0+
+2/(d_min-1), valid at once for every puncture. On d_min>1 and
+lambda<1/2 these punctures are pure with connected links. The
+event has probability tending to one. The lower bound uses
+gamma=(1-2lambda)/(1-lambda), tending to one in probability.
+
+In a connected component of a genuine cover of a puncture each link
+is a copy of a base link. Under descending measures, choosing the
+centre with its vertex distribution and then a link edge is equivalent
+to choosing a uniformly weighted lifted triangle and marking one
+vertex uniformly. The edge opposite the marked vertex has precisely
+the descending edge distribution. For the graph walk P, a link
+vertex sample conditional on its centre is a graph-walk neighbour,
+and marginally has the stationary vertex distribution. Averaging
+link Poincare inequalities thus gives
+    <f,(I-P)f> >= (1-lambda)(||f||^2-||P f||^2).
+For an eigenvalue theta other than the simple eigenvalue 1, division
+by 1-theta gives theta<=lambda/(1-lambda). The indicator of a subset
+of mass q has variance q(1-q) and energy equal to half its crossing
+edge mass. That mass is at least 2 gamma q(1-q).
+
+Given any X-flat target beta of degree N, pad by fixed labels if
+N<m, retaining all old agreements with denominator m. Work with
+N>=m on the product cover over the puncture, with diagonal vertices
+(v,i,i), i<=m. For a given diagonal point the K_t-orbit of its
+first coordinate, holding its second at i, gives b different points
+of that component in the same fibre. Only one is diagonal, and
+the companions for different diagonal points of the fibre have
+different second coordinates. Hence the diagonal has relative mass
+q<=1/b in every component. Each lifted vertex over v has mass
+mu_0(v)/(mN), and a component of fibre cardinality k has total
+mass k/(mN). Summing the cut bound with these component masses
+gives total crossing mass >=2 gamma(1-1/b)/N.
+
+On a base edge let A_e be the number of diagonal inputs sent to
+diagonal outputs. The transport is a bijection on fibre pairs,
+and there are m diagonal points at both endpoints. Exactly m-A_e
+lifted edges go from diagonal to off-diagonal and exactly m-A_e
+go from off-diagonal to diagonal. This counts crossings even when
+a beta output is outside [m]. After multiplying by the lifted
+edge weights, the cut is 2x/N, where x=sum_e w_Y(e)(1-A_e/m).
+Thus x>=gamma(1-1/b), and the flexible cost on the puncture is
+1-m/N+(m/N)x>=x. Finally w_X(e)>=(F-1)w_Y(e)/F pointwise.
+Taking the infimum gives the lower bound in (4) against every flat
+target degree. A detector has b>=2 and tau>0, and substituting
+its defect gives (5). The two bounds have a common relative
+factor tending to one, uniformly over all detecting actions.
+
+6. Order cutoff and compatibility with earlier all-sheet results
+
+The audited order cutoff for Y(n,n^(-3/4)) already holds
+simultaneously for all |D|<d_min with M=floor(exp(2^(-22)d^3)).
+Intersect its event with the events above. Integral vanishing shows
+that all images are perfect, and a solvable perfect group is
+trivial. The sign of each permutation action, restricted to a
+monodromy orbit, is a homomorphism to C_2, so it is trivial.
+Edge signs of flat transports are F_2 cocycles and hence vertex
+sign coboundaries for these deletions.
+
+A regular normal subgroup U of a faithful transitive image has
+|U|=m. The point stabilizer injects into Aut(U) by conjugation,
+since a stabilizer element centralizing U fixes the whole orbit
+of the chosen point. At most log_2 m generators determine an
+automorphism, giving log |Q| <= log m+(log m)^2/log 2. Under
+log m<=2^(-13)d^(3/2), its leading coefficient is at most
+2^(-26)/log 2<2^(-22) times d^3. This is within the cutoff for
+large n. In a primitive faithful action, a nontrivial abelian
+normal subgroup is transitive by primitivity and regular by
+commutativity. The stated exclusion therefore covers this class.
+For general nontrivial transitive Q, perfectness gives |Q|<=m!/2.
+The least k>=2 with k!/2>M is Theta(d^3/log d) by Stirling's
+estimate. A nontrivial block action must have at least this many
+blocks, since its image is also a quotient of G_t. For m<2m_*,
+an action cannot have a block system with at least two blocks
+and block size at least two. In a primitive detector the nontrivial
+normal subgroup given by K_t is transitive, giving b=m in (4).
+If a detector has multiple K_t-orbits, their action has at least
+m_* blocks and m>=2m_*.
+
+The earlier all-sheet obstruction used the regular action of a
+detecting finite image Q and r=ord(image(c_t)), with lower bound
+((F-1)/F) gamma(1-1/r). In that same action tau=1 and the actual
+b is |normal_closure_Q(image(c_t))|>=r. Equation (4) strengthens
+that lower bound. It also handles nonregular actions with fixed
+points in c_t and gives a flat comparison using the block action.
+The earlier all-sheet reductions compare the same flexible Hamming
+distance and permit nontrivial flat holonomy. Their bound
+delta<=3D is compatible with the stronger separation on a one-face
+detector. Their upper estimate retains the component-cut residual.
+The same-degree translation estimate here applies to every sheet
+count under its block hypothesis. The earlier constant-4 estimate
+applies to all inputs in its bounded sheet window. The cutoff
+excludes nontrivial puncture actions in that window for large n.
+
+The deterministic Smith–CSS obstruction of theory PR #172 has a
+sparse skeleton, prescribed relators and an order-120 detector.
+It coexists with the random result, whose complete skeleton and
+actual independent face law give the stronger Smith threshold and
+exclude such a small detector. The earlier finite-quotient receipt
+already gives a C_2 quotient at deletion of a minimum-degree star.
+The present claim identifies the integral group at that threshold
+and shows uniqueness of the exceptional deletion pattern in terms
+of such stars.
+
+7. Provenance and the exact unresolved problem
+
+The proof uses the Linial–Meshulam face law with no higher cells.
+Its signed matrix has the original face boundaries as rows in an
+integral cycle basis. Its puncture removes an actual open face.
+Its cochains and comparisons use the original edge transports and
+the weights deg_X(e)/(3F) and 1/F. The only auxiliary probability
+space is the Bernoulli augmentation in section 2, whose union has
+exactly the same face law. This aligns with Chapman–Peled v2,
+Definition 2.2, (2.8), (2.10), Lemma 2.9 and section 4.2.
+
+Chapman–Lubotzky v3, section 6.3 asks for the typical stability
+rate of random objects and explicitly suspects instability in
+the middle range. The fixed-density project problem is whether
+there exists a deterministic finite C>0 such that
+    P_X[ for every finite m>=2 and every edge cochain alpha,
+                D_X(alpha)<=C delta_X(alpha) ] -> 1
+for p=n^(-3/4), or, equivalently, whether h_1(X,Sym) has a
+fixed positive lower bound with high probability. D_X permits
+flat targets of every degree N>=2. The more general literature
+question is to determine the typical rate in the middle range.
+Chapman–Peled v2 Theorem 1.1 at eta=1/4 gives the conditional
+conclusion of a typically non-sofic hyperbolic fundamental group
+from F h_1 -> infinity in probability, since F~n^(9/4)/6.
+Their Theorem 1.3 gives the positive bound in the different range
+p=n^(-1/2+eta), 0<eta<1/2. The known existence result of
+Sandhu–Thom v1 constructs a non-sofic hyperbolic group by a
+different construction. The checked results supply no rate for
+the chosen random regime.
+
+The exact unresolved input for the puncture route is the asymptotic
+probability of the event
+    exists t in X(2), finite Q and rho:G_t -> Q with rho(c_t)!=1.
+On the audited event any detecting image is nonabelian perfect
+and has order >M. Every detector restricts to a detecting transitive
+orbit, and b>=2, tau<=1 give h_1<=2/[gamma(F-1)]. Probability
+bounded away from zero along a subsequence already refutes the
+fixed-C high-probability assertion. Probability tending to one
+would give h_1=O(1/F) with high probability. These statements
+concern existence on at least one face. Detection probability for
+a uniformly sampled present face is a different, stronger route
+if one seeks a positive lower probability.
+
+The retained Costa–Farber and BHK audit gives hyperbolicity for
+every actual puncture and c_t!=1 for a 1-o(1) fraction of present
+faces with high probability. The latter follows from the fixed
+triple result by conditioning on all other face indicators and
+then using first-moment concentration for the fraction. Embedded
+tetrahedral boundaries give exceptions to all-face essentiality.
+Abstract essentiality establishes no finite detection. Absence
+of detection on every face says exactly that every c_t lies in
+the finite residual of G_t. Equivalently, each canonical quotient
+G_t -> pi_1(X) induces an isomorphism on profinite completions.
+Indeed all finite quotient kernels would contain the normal
+closure, and conversely the induced map on completions would
+otherwise kill a nontrivial finite image of c_t. This condition
+would still leave the general cochain repair inequality, including
+arbitrary noncommuting approximate transports at unbounded source
+degree and cochains with several small curvature defects.
+
+8. Corrections for the certificate text
+
+Both numerical theorems stand. At lines 77–78 and 469–475,
+state explicitly that the evenness assertion concerns each orbit
+of the entire puncture group action. The action of G_t on the set
+of K_t-orbits also has perfect image. A K_t-orbit need not be
+G_t-invariant, and parity for the K_t-action on an individual
+block does not follow. Let A_5 act on five pairs and let V be
+the group of even pair toggles. The semidirect product of V
+by A_5 is perfect. To see this, A_5 is perfect and for any two
+distinct j,k one can choose i distinct from both and an element
+of A_5 fixing i and mapping j to k. The difference of the
+toggle on pairs i,j and its conjugate toggles j,k, so [V,A_5]=V.
+The normal closure of a two-pair toggle is V, since A_5 acts
+transitively on unordered pairs of blocks. The toggles
+act evenly on all ten points but can act by a transposition on
+one pair. This is a group-theoretic scope example.
+
+At lines 60–76 and 353–357, specify m,N>=2 for the
+Chapman–Peled convention. If the trivial one-sheet source is
+included in the stated comparisons, allow the one-sheet flat
+target for it as well. Padding shows that allowing N=1 does not
+change D_X on m>=2. With m=1 and only N>=2 the infimum is 1/2,
+so mixing those two conventions would make (4) false for b=1.
+
+For the closing summary, replace any reference to detecting
+'a typical puncture boundary' as the missing obstruction input
+by finite detection of at least one present puncture, and label
+the uniformly sampled puncture question separately. Cite the
+bound from the earlier order receipt only for |D|<d_min. The
+certificate does so in section 8.
+
+9. Checks and sources
+
+The mathematical verification above is independent of the finite
+replays. The supplied Python replay exited successfully. It
+enumerated 64 and 729 classes over F_2 and F_3, respectively, and
+all 1,024 face sets of K_5 in each case. Its rank-deficient K_7
+example gave determinant of absolute value 2, nullity one over Q
+and the tested odd primes, and nullity two over F_2. An independent
+in-memory check with a path-tree cycle basis enumerated all 176
+deletions of at most three triangles from the complete K_5
+2-skeleton. It found 166 full-rank unit minors and 10 exceptional
+rank-five cases with unit minors. A separate finite product check
+used the ten-point pair-toggle action above and a twelve-point
+target extending the five-block action by fixed labels. It checked
+b=2, moved fraction 2/5, the component diagonal-density inequality
+and the two-crossings identity generator by generator. The Python
+runs peaked at 16,023,552 and 15,335,424 resident bytes. These
+finite cases corroborate the identities.
+
+The pinned primary texts for Chapman–Peled, Chapman–Lubotzky and
+Sandhu–Thom were reread and the public arXiv abstract version
+histories confirmed v2, v3 and v1 respectively. The direct arXiv
+read of Łuczak–Peled confirmed Lemma 2 (signed minor and prime
+control), Lemma 3 (dimension-drop process), Theorem 1 (ordinary
+uncovered-edge hitting time) and Theorem 13 (near-threshold
+torsion-free uncovered-edge rank). These are antecedents for the
+method. The simultaneous adversarial-deletion argument above is
+separate. Meshulam Proposition 3.1 supplies the complete-simplex
+support estimate. Local source inspection confirmed the frame
+identity in GlobalFrameCoboundaryCriterion and the analogous
+degree-two signed anchoring in SimplexTwoCochainRepair. The retained
+Theory #150 proof uses the vertex rephasing rows and transposed
+signed triangle-boundary columns for CSS, and Theory #158 supplies
+the companion deterministic relator placement. Worldwide priority
+and exhaustive literature status were outside this audit.
+
+https://arxiv.org/html/2509.21566v2
+https://arxiv.org/html/2311.06706v3
+https://arxiv.org/html/2610.24836v1
+https://arxiv.org/html/1607.06985
+https://arxiv.org/html/1308.3769v1
+https://github.com/the-omega-institute/trureturing-source-theories/pull/150
+https://github.com/the-omega-institute/trureturing-source-theories/pull/158
+https://github.com/the-omega-institute/trureturing-source-theories/pull/172
+
+Local comparison proofs and receipts
+
+../gluing-all-sheet-finite-action-obstruction-independent-audit-20261118/independent-audit-proof.txt
+../robust-gluing-unrestricted-sheet-research-20261118/profinite-puncture-obstruction.txt
+../robust-gluing-unrestricted-sheet-research-20261118/structural-reductions.txt
+../robust-gluing-hodge-open-anchor-20261118/mathematical-proof.txt
+../gluing-finite-quotient-size-independent-audit-20261118/finite-quotient-audit.txt
+../robust-gluing-residual-finiteness-independent-audit-20261118/preserved-run/audit-proof.txt
+../smith-css-robust-gluing-transfer-20261201/manuscript.txt
+../smith-css-robust-gluing-transfer-20261201/theory-delivery-receipt.txt
+../theory-smith-gluing-20261201/shared-edge-smith-proof.txt
+../smith-cap55-twisted-observations-20261201/proof.txt
+
+Only audit.txt and result.txt are audit deliverables. The checks
+used read-only source access and streamed or in-memory computations.
+No Lean execution, remote writes, worktree operations or temporary
+audit files were used.

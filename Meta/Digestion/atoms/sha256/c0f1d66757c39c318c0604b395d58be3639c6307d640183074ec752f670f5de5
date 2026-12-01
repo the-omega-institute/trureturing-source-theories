@@ -1,0 +1,4 @@
+## 9. Signed triangle expansion in the original random complex
+
+Let $X=Y(n,n^{-3/4})$ have the complete graph on $[n]$, with each of the $K=\binom n3$ triangles present independently with probability $p=n^{-3/4}$. Write $d=np=n^{1/4}$, $E=\binom n2$, $g=\binom{n-1}{2}$, $F=|X(2)|$, and $d_{\min},d_{\max}$ for the extreme edge degrees. All logarithms are natural and $c=2^{-20}$. Sections 9–13 hold together on a single event of probability tending to one. For an additive edge cochain $a$, use $a_{ji}=-a_{ij}$ and $(da)_{ijk}=a_{ij}+a_{jk}-a_{ik}$ for $i<j<k$. Write $s(a)$ for the minimum number of nonzero unoriented edges modulo vertex coboundaries, and $z_X(a)$ for the number of present triangles with $(da)_{ijk}\ne 0$.
+

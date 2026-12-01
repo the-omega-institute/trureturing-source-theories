@@ -1,0 +1,30 @@
+**Theorem 12.1 (Normal-closure orbit distance).** There is a function $\gamma=\gamma(X)$ tending to one in probability such that, with probability tending to one on the same $X$, the following holds for every present triangle $t$ and every transitive $m$-sheet puncture action with $m\ge2$. Let $Y=X-\{t\}$ denote deletion of the open face, $G_t=\pi_1(Y)$, $c_t=[\partial t]$, and $K_t=\langle\!\langle c_t\rangle\!\rangle_{G_t}$. All $K_t$-orbits have the same size $b$. If $\tau$ is the moved fraction of $c_t$ and $\alpha$ is the corresponding edge cochain on $X$, then
+$$
+\delta_X(\alpha)=\tau/F,\qquad
+\frac{F-1}{F}\,\gamma(1-1/b)\ \le\ D_X(\alpha)\ \le\ 1-1/b.
+\tag{15}
+$$
+Here $D_X$ is the weighted flexible distance in Section 1, with common input-output pairs divided by $\max(m,N)$ and the infimum over all flat target degrees $N\ge2$. The upper bound admits a target on the same $m$ sheets. If the action detects $c_t$ then $b\ge2$, and
+$$
+h_1(X,\mathrm{Sym})\le \frac{\tau}{\gamma(F-1)(1-1/b)}.
+\tag{16}
+$$
+The literature comparison uses $m,N\ge2$. One may also admit the trivial one-sheet source together with its one-sheet flat comparison.
+
+**Proof.** By tree normalization and van Kampen the action gives flat transport on $Y$, and the omitted face has holonomy conjugate to the action of $c_t$ up to orientation. Attaching the face gives $\pi_1(X)=G_t/K_t$. Normality makes the $K_t$-orbits a block system, and transitivity gives the common size $b$. Transport these blocks to each vertex along paths. The block transports factor through $\pi_1(X)$ and are flat on $X$.
+
+For the upper bound, independently identify each block at each vertex with $[b]$ by a uniform bijection. Define a flat target by following the block transport and keeping the auxiliary label fixed. For each edge input, the source preserves that auxiliary label with probability $1/b$ because the endpoints are distinct. The expected same-sheet edge distance is $1-1/b$, so some choice of bijections attains the bound.
+
+For the lower bound, let $\lambda_0$ be the maximum of zero and the second normalized adjacency eigenvalues of the links of $X$. Chapman–Peled, Fact 4.5, gives $\lambda_0\to0$ in probability since $pn/\log n\to\infty$. Removing $t$ deletes one edge in each of three links. If $S$ is normalized adjacency before deletion, $D,D'$ the two degree matrices and $B$ the adjacency of the deleted link edge, the new matrix is $RSR-D'^{-1/2}BD'^{-1/2}$ with $R=D'^{-1/2}D^{1/2}$. When $d_{\min}>1$, $\|S\|\le1$ and $\|R\|\le\sqrt{d_{\min}/(d_{\min}-1)}$. Thus $\|RSR-S\|\le(\|R\|+1)\|R-I\|\le1/(d_{\min}-1)$, and the second term has norm at most the same quantity. By the variational principle every puncture has its second link eigenvalues at most $\lambda=\lambda_0+2/(d_{\min}-1)$. Work on the event $d_{\min}>1$, $\lambda<1/2$, which has probability tending to one. Put $\gamma=(1-2\lambda)/(1-\lambda)$ there and $\gamma=0$ elsewhere.
+
+Every connected component of a finite cover of $Y$ inherits its links. With the lifted descending measures and reversible graph walk $P$, the link Poincaré inequality averaged over vertices gives
+$$
+\langle f,(I-P)f\rangle
+   \ge (1-\lambda)(\|f\|^2-\|Pf\|^2).
+$$
+The neighbor mean at $v$ is $Pf(v)$, the averaged neighbor marginal is the vertex measure, and the averaged link-edge energy is the descending graph energy. Dividing the estimate on a nonconstant eigenvector of eigenvalue $\theta$ by $1-\theta$ gives $\theta\le\lambda/(1-\lambda)$. The spectral gap is at least $\gamma$. A set of component vertex mass $q$ therefore has crossing edge mass at least $2\gamma q(1-q)$ by the indicator test.
+
+Take any flat target $\beta$ on $X$. If $N<m$, pad with fixed sheets to $m$, preserving old edge agreements and the denominator, so the distance cannot increase. For $N\ge m$ form the $mN$-sheet product cover on $Y$ and its diagonal vertices $(v,i,i)$ with $i\in[m]$. In any component, each diagonal point has $b$ companions in the same fibre obtained by acting on its first coordinate by $K_t$. Its second coordinate is fixed because $\beta$ factors through $X$. Each such set contains exactly one diagonal point and sets from distinct diagonal points in a fibre are disjoint. Thus the component diagonal mass is at most $1/b$. Applying the cut bound component by component, the total crossing edge mass is at least $2\gamma(1-1/b)/N$, since the total diagonal vertex mass is $1/N$.
+
+Let $x$ be the $Y$-edge average of the fraction of source inputs on which $\alpha_e$ and $\beta_e$ differ. On an oriented base edge a disagreement yields one product edge from the diagonal and one to it, the latter using the unique preimage under $\beta_e$ of the source output. An agreement gives neither crossing. The lifted edge weights give crossing mass $2x/N$. It follows that $x\ge\gamma(1-1/b)$. The flexible distance on $Y$ equals $1-m/N+(m/N)x\ge x$. Each weight satisfies $w_X(e)\ge (F-1)w_Y(e)/F$, so taking the infimum gives (15) and then (16). The estimate holds with fixed points in the deleted boundary action and is uniform in both sheet counts. Since $F\to\infty$ and $\gamma\to1$ in probability, the two sides determine $D_X$ up to a uniform relative factor $1-o_{\mathbb P}(1)$ for detecting transitive actions.
+
