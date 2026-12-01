@@ -376,3 +376,288 @@ The primary source was read from the versioned arXiv TeX archive. The SHA-256 of
 
 ## 追加锚（本行以下为增补区）
 
+
+## 8. The same split channel and its actual cutoff states
+
+The two moving cutoffs in Proposition 5.1 give different limits of the co-infinite loss. This appendix computes the experiments carried by those same cutoffs. The source-sign decision problem on each side of the channel is equivalent at either cutoff. When the hypotheses are two different reference strengths, the joint observations have equal one-copy risks at equal priors and strictly different risks at every larger copy number. The limiting risks occur at different sample sizes. The joint cutoff loss, the three decision problems, and the tensor loss below all use the same physical realization. [Pinned Theory #153, §§1–7](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md)
+
+### 8.1 Ambient inclusion and local observables
+
+Take intervals $I_A,I_B$ with disjoint closures in the vacuum Ising net. The multiplication isomorphism identifies $M=A_{\rm loc}\vee B_{\rm loc}$ with $A_{\rm loc}\bar\otimes B_{\rm loc}$, where $A_{\rm loc}=\mathcal A(I_A)$ and $B_{\rm loc}=\mathcal A(I_B)$ are type $\mathrm{III}_1$. The intermediate type I factor is in the ambient inclusion $A_{\rm loc}\subset B_{\rm loc}'$. In split representation coordinates this is $A_{\rm loc}\otimes1\subset B(H_A)\otimes1\subset(1\otimes B_{\rm loc})'$. An intermediate type I factor inside the join would admit a normal expectation onto $A_{\rm loc}$ by restricting a slice expectation. By normality and unitality it would have a rank-one projection with nonzero expectation. A nonzero spectral projection of that expectation above some $\epsilon>0$ contains infinitely many nonzero orthogonal subprojections $e_j$. Writing the rank-one projection as $|v\rangle\langle v|$, bimodularity gives $\epsilon\le\|E(e_j|v\rangle\langle v|e_j)\|\le\|e_j v\|^2$. Summing contradicts $\|v\|=1$. [Kawahigashi–Longo, §2.1 and Corollary 3.4](https://arxiv.org/html/math-ph/0201015#S3.Thmtheorem4) · [Kawahigashi–Longo–Müger, §§1–2](https://arxiv.org/abs/math/9903104)
+
+Use the internal number and qubit units of Proposition 3.1. In the retained algebra $N=A_{\rm loc}$ they give $B(\ell^2(\{s,t,1,2,\ldots\}))\bar\otimes M_2^A\bar\otimes A_0$, and on the other interval they give $B_{\rm loc}=M_2^B\bar\otimes B_0$. The nonzero remainder corners $A_0,B_0$ are type $\mathrm{III}_1$. The Heisenberg channel $T:N\to M$ acts by $\mathrm{id}\bar\otimes D_\theta\bar\otimes\mathrm{id}$ followed by tensoring with $1_{B_{\rm loc}}$, where $D_\theta(x)=\theta x+(1-\theta)\operatorname{Tr}(x)I_2/2$ and $\theta=1/2$. Write $\Phi=T_*$. Its number units are in the multiplicative domain. If $e_{ij}$ and $f_{ij}$ are the respective local qubit matrix units, the Bell projection is $P=\frac12\sum_{i,j=0}^1 e_{ij}f_{ij}$. The matrix-unit relations give $P^2=P=P^\ast$ and the two partial traces are $I_2/2$. Consequently the number-flag Bell effects are projections in the actual joint algebra. Their observation assumes joint access to both intervals. An optimum using operations separately localized in the two intervals would require a separate analysis. The vacuum representation provides the split geometry and the hypotheses are normal states of its local algebras.
+
+### 8.2 Restrictions, supports and common expectations
+
+Fix $0<m,v<1$, or take the common-support choice $m=v=1$. For $k\ge1$ let $\alpha_k=1/[k(k+1)]$ and $\beta_k=2^{-k}$. The number-diagonal sources $\rho_\pm$ have masses $m\alpha_k$ with qubit and remainder states $R_\pm\otimes\varphi_A\otimes\varphi_B$, and mass $1-m$ on $s$ with a common faithful conditional state. The baseline reference $\sigma$ has masses $v\beta_k$ with conditionals $S_{a_\ast}\otimes\varphi_A\otimes\chi_B$ and mass $1-v$ on $t$ with a fixed faithful conditional state. Unspecified masses vanish. With $Z=\operatorname{diag}(1,-1)$ the qubit matrices and their retained images are
+
+$$
+\begin{aligned}
+R_\pm &= \tfrac14[I_4\pm (Z\otimes Z+Z\otimes I_2)/4],
+& r_\pm &= \tfrac12(I_2\pm\theta Z/4),\\
+S_a &= aP+(1-a)(I_4-P)/3,
+& \Phi(S_a)\big|_{\rm qubit} &= I_2/2,\qquad a_\ast=5/8 .
+\end{aligned}
+$$
+
+Let $u_n=m\alpha_n$, $b_n=v\beta_n$, $w_\pm=\operatorname{Tr}(R_\pm P)$ and $w=w_+=5/16$. The reference $\sigma_n^{(c)}$ for finite $c\ge0$ replaces only the $n$-th qubit density by $S_{a_n(c)}$, where
+
+$$
+a_n(c)=a_\ast \exp[-c/(u_n w)].
+$$
+
+In particular $\sigma_n^{(0)}=\sigma$, $\|\sigma_n^{(c)}-\sigma\|=2b_n|a_n(c)-a_\ast|$, and $\Phi\sigma_n^{(c)}=\Phi\sigma$ exactly. Write $F_j$ for the number projections on $N$ and $\widehat F_j=T(F_j)$ on $M$. A positive operator of expectation zero has zero compression to every occupied flag by faithfulness of its conditional state. Its square root then kills each such flag. This gives the joint supports $p=1-\widehat F_t$, $e=1-\widehat F_s$ for the incomparable-support choice, and $p=e=1-\widehat F_s-\widehat F_t$ for the common-support choice. On $N$ use the same formulas with unhatted projections, denoting the supports by $q,f$. The retained conditionals are faithful because $D_\theta\ge\theta\,\mathrm{id}$ in completely positive order. The matched positive spectral mass is $\rho_\pm(e)=(\Phi\rho_\pm)(f)=m$.
+
+Let $H_K$ keep $s,t,1,\ldots,K$, for $K\ge0$. The number algebra at stage $K$ is $B(H_K\ell^2)\oplus\mathbb C(1-H_K)$. Tensor it with the full qubit and type III remainder algebras on each side, writing $M_K,N_K$ for the resulting algebras. The $\beta$-weighted normal tail slice uses weights $\beta_k/\beta_{>K}$ for $k>K$, where $\beta_{>K}=2^{-K}$. Keeping the full head compression and applying that slice on the tail gives a normal conditional expectation on each side. The expectations compose to the coarser expectation in both orders by nesting and preservation of the tail mean. They intertwine $T$, which acts only in the local side coordinates. The stages have strong* dense union by head compression. The actual restrictions of the states to the cutoff algebras sum each state's own tail weights and conditionals. In particular the source tail has mass $m/(K+1)$ with qubits $R_\pm$. The reference tail has mass $v2^{-K}$ and its qubit density pools the $S_a$ by their affine dependence on $a$. These stages retain type III factors even at finite $K$, as well as the full head off-diagonal matrix units. The same support projections belong to every cutoff and are the actual restricted supports.
+
+The exceptional observed reference block has reference mass $r$ and conditional Bell probability $x(c)$ given by
+
+$$
+(r,x(c))=
+\begin{cases}
+(b_n,a_n(c)), & K\ge n,\\
+(v2^{-K},\ a_\ast+2^{K-n}(a_n(c)-a_\ast)), & K<n .
+\end{cases}                                                     \tag{8}
+$$
+
+In particular the resolved cutoff $K=n$ isolates flag $n$, while the merged cutoff $K=n-1$ has $r=2b_n$ and $x=(a_\ast+a_n(c))/2$. At any fixed stage the retained reference law is independent of $c$. Between stages its flag alphabets differ, and the two constant experiments are equivalent by normal preparation.
+
+Finite strengths keep every $S_{a_n(c)}$ faithful. Taking $a_n=0$ at a fixed resolved stage would instead remove $\widehat F_nP$ from the reference support on $M$, without changing the retained support. For $\rho_\pm$ it would increase the input kernel mass by $u_n w_\pm$ and give the logarithmically divergent loss of Theorem 1.1. At the merged stage the baseline half of the pooled tail keeps it faithful. All results here use finite strengths.
+
+## 9. Simultaneous cutoff losses and both boundary profiles
+
+**Theorem 9.1 (Loss and zero-angle concentration for both source signs).** At a common normalized number flag define
+
+$$
+C_\pm(a)=D(R_\pm\|S_a)-D(r_\pm\|I_2/2)+d_B,\qquad
+d_B=D(\varphi_B\|\chi_B)>0,\qquad \Lambda_{\pm,\ast}=m C_\pm(a_\ast).
+$$
+
+The actual common-shift loss under the stage channel is denoted $\Lambda_{\pm,n,K}(c)$. With $w_-=3/16$, the exact excesses over $\Lambda_{\pm,\ast}$ are
+
+$$
+\begin{aligned}
+\Lambda_{\pm,n,n}(c)-\Lambda_{\pm,\ast}
+ &= (w_\pm/w)c+
+     u_n(1-w_\pm)\log\frac{1-a_\ast}{1-a_n(c)},\\
+\Lambda_{\pm,n,n-1}(c)-\Lambda_{\pm,\ast}
+ &= \frac mn\left[C_\pm\!\left(\frac{a_\ast+a_n(c)}2\right)-C_\pm(a_\ast)\right].
+\end{aligned}                                                     \tag{9}
+$$
+
+The first identity also holds in the ambient algebra. For fixed $c$, the excesses converge to $(w_\pm/w)c$ and zero. In the resolved sequence the lower Mellin and resolvent measures converge weakly to the respective baseline measures plus $(w_\pm/w)c\,\delta_0$. In the merged sequence the same measures tend in $L^1$ to baseline. The upper densities converge in $L^1$ at both cutoffs. The added mass for the identical regulator is $c$ against $\rho_+$ and $3c/5$ against $\rho_-$.
+
+*Proof.* In the actual standard forms the positive projections are $eJ_MpJ_M$ and $fJ_NqJ_N$, with the stage conjugations used at each cutoff. Both resolvents have zero-atom term $(1-m)/s$ at shift $s>0$, so it cancels before integration. The number diagonal sectors reduce the Tomita operators and the comparison maps by §3.3. Equivalently, the projection $\sum_j\widehat F_j J_M\widehat F_j J_M$ implements number pinching on the source and reference cores and commutes there with the relative Tomita map $x\xi_\rho\mapsto p x^\ast\xi_\sigma$. It commutes with conjugation and preserves the zero extension on the source-core orthogonal complement. The stage tail is one projection for this argument. Number bimodularity intertwines the corresponding sectors on both sides.
+
+On a common block of weights $u_j,v_j>0$, both normalized relative operators get the factor $\tau_j=v_j/u_j$ by rescaling the Tomita vectors. The physical resolvent defect is $u_j/\tau_j$ times the normalized defect at $s/\tau_j$, and the phases $\tau_j^{-it}$ cancel on each Mellin edge. The input normalized operator has qubit factor $L_{S_a}R_{R_\pm^{-1}}$ and the independent $(\chi_B,\varphi_B)$ relative operator on the erased $B_0$. The retained operator has qubit factor $L_{I_2/2}R_{r_\pm^{-1}}$. The common $A_0$ factor has modular law concentrated at eigenvalue one at its source vector. The fixed commutant tilt of §3 has $\varphi_B/3\le\chi_B\le3\varphi_B$. The first spectral moment on $\xi_{\varphi_B}$ is one, and the inverse moment is bounded by three by the form comparison with $\Delta_{\varphi_B,\varphi_B}/3$ and the shifted resolvent inequality. Thus the relative log law has finite second moment. Strict Jensen for $-\log$ gives $d_B>0$ because equality would fix the source vector under the relative half power and hence give $\chi_B=\varphi_B$. [Hiai, §12.1](https://arxiv.org/html/2004.02383#S12.SS1)
+
+At finite $a>0$ the normalized log laws are integrable and the block loss is $C_\pm(a)$. Nonnegativity of each block resolvent defect allows the block integrals to be summed by Tonelli before subtracting any global log integrals. The variable part of the loss is $-w_\pm\log a-(1-w_\pm)\log[(1-a)/3]$. The diagonal entries of $R_+$ are $(3/8,1/4,1/8,1/4)$ and $R_-$ swaps the first and third. The Bell projection averages the first and fourth entries, giving $5/16$ and $3/16$. The exceptional source mass is $u_n$ when resolved and $m/n$ when merged, which yields (9). The logarithmic correction on the first line is nonpositive and $O(u_n)$, and the full finite-$n$ excess can be negative for small positive $c$ since $C_\pm'(a_\ast)>0$. On the merged path the argument belongs to $[a_\ast/2,a_\ast]$, where $C_\pm$ is bounded.
+
+At a finite cutoff the positive-sector log integrals are finite on each side. For incomparable supports the ordinary Araki entropies are infinite even there because of the $s$ branch. For $m=v=1$ the cutoff states are faithful in their common corners and their finite ordinary entropy differences equal (9) plus the baseline. In the ambient algebras the positive-spectrum log divergence follows from $-\log(v\beta_j/(m\alpha_j))=j\log 2+\log(m\alpha_j/v)$, $\sum_j\alpha_j j=\infty$, and $\sum_j\alpha_j|\log\alpha_j|<\infty$. The normalized log means are bounded at baseline and only one block changes at fixed $(n,c)$. This proves divergence on the positive sector on both sides in both support choices. In the ambient common-support case the ordinary subtraction is undefined, while the common-shift definition gives the finite loss. Discarding the type III sides would discard $d_B$.
+
+For the resolved profile take $c>0$ and set $\ell_n=-\log a_n(c)$, so $u_nw\ell_n\to c$. In the lower isometric dilation of Theorem 1.1 the unit retained source vector maps to the embedded unit input source vector at time zero. Its normalized retained orbit has an $O(|t|)$ increment, as does the erased side input orbit by the second log moment. The qubit orbit is $S_a^{-it}\sqrt{R_\pm}R_\pm^{it}$. At $a=a_n(c)$ it equals $[e^{it\ell_n}P+1-P]\sqrt{R_\pm}+O(|t|)$ for $|t|\le1$, with uniform error since the complementary eigenvalue stays bounded away from zero. It follows that the normalized lower energy $e_{0,\pm,a_n(c)}(z/\ell_n)$ tends to $2w_\pm(1-\cos z)$ and is bounded by a constant times $\min(z^2,1)$. This uses the dilated norm and includes the lower Schwarz defect. Since $w_0(t)\le 1/(2\pi t^2)$, the new block's lower measure pushed to $z=\ell_nt$ has density $(u_n/\ell_n)w_0(z/\ell_n)e_{0,\pm,a_n(c)}(z/\ell_n)$ converging in $L^1$ to
+
+$$
+\frac{(w_\pm/w)c(1-\cos z)}{\pi z^2}.
+$$
+
+The dominating function is a constant times $\min(1,z^{-2})$, and the integral of $(1-\cos z)/z^2$ is $\pi$. The upper block densities have mass at most $4u_n$ on either path since the normalized upper energy is bounded by four and $\int w_1=1$.
+
+For the new block's resolvent measure keep the physical scale $\tau_n=b_n/u_n$ and push to $x=-\log(s/\tau_n)/\ell_n$. Its density is $u_n\ell_n$ times the input-minus-output expectation of $y/(y+\lambda)$ in the normalized positive laws at $y=e^{-\ell_n x}$. For $x<0$ both expectations tend to one. For $0<x<1$ only the input qubit branch proportional to $a_n(c)$ survives in the difference, with weight $w_\pm$ and a fixed strictly positive side variable. For $x>1$ both expectations tend to zero. Bounded convergence in the conditional laws proves these limits. The densities are nonnegative and their integrals $u_n C_\pm(a_n(c))$ tend to $(w_\pm/w)c$. Scheffé's lemma gives $L^1$ convergence to $(w_\pm/w)c\,\mathbf 1_{(0,1)}(x)$. On this support $s=\tau_n e^{-\ell_n x}\to0$, giving the claimed atom in the original closed half-line. The lower profile gives the atom at $t=0$ in the same way.
+
+The baseline strip measures at every stage agree with ambient baseline, since all their normalized energies agree and the source weights sum to $m$. For the baseline resolvent the cutoff change is supported in the sum over replaced blocks and is bounded in $L^1$ by $2m C_\pm(a_\ast)/(K+1)$, the sum of the original and new tail masses as measures. A baseline $n$ block contributes only $O(u_n)$ to each measure. The baseline and perturbed merged tail contributions are each bounded in mass by $(m/n)\sup_{[a_\ast/2,a_\ast]}C_\pm$, by Theorem 1.1. These estimates prove the assertions at both cutoffs. For the difference of two fixed strengths in the order $c_1$ minus $c_0$, the weak limits of the signed measure differences are $(w_\pm/w)(c_1-c_0)\delta_0$ at the resolved cutoff and zero at the merged cutoff. At $c=0$ there is only the baseline. $\square$
+
+### 9.2 Fixed-algebra formulation of the cutoffs
+
+Lift the restrictions by the expectations of §8.2. On each tail flag $k>K$, the lifted source and reference weights are their respective restricted tail weights times $\beta_k/\beta_{>K}$. All tail conditionals are the corresponding pooled conditionals. The mass ratio is therefore constant on the tail, equal to the cutoff mass ratio. Summing the lifted tail defects recovers the stage defect at every shift, with the same physical scale, and similarly recovers both strip measures and the kernel terms. The lifts retain the actual supports. The source lift differs from the original by at most $2m/(K+1)$ in predual norm, and the reference lift differs from baseline by at most $2b_n|a_n(c)-a_\ast|$ since the expectation preserves baseline and is contractive. The lift of the pulled-back state agrees with the pullback of the lift by intertwining. This verifies the fixed-algebra hypotheses of Theorem 2.1 along both moving cutoffs. In particular pointwise convergence at fixed resolvent shift and away from the lower singularity allows the loss of tightness in Theorem 9.1. The escaping centered log moment on the Bell branch is $u_n w_\pm\ell_n\to(w_\pm/w)c$.
+
+## 10. Exact collective decisions on the joint and retained algebras
+
+**Lemma 10.1 (Normal reduction to a finite experiment).** Suppose orthogonal projections $(E_i)$ sum to one, and a family of normal states is $\omega_h=\sum_i p_h(i)\eta_i$ for fixed normal states $\eta_i$ carried by $E_i$. Measuring $(E_i)$ and normally preparing $(\eta_i)$ implement both directions of statistical equivalence, also on any finite spatial tensor power. In particular the optimum over all collective POVMs equals the optimum over randomized rules on the classical product records.
+
+*Proof.* A POVM $(B_a)$ on the algebra gives the classical rule $i\mapsto(\eta_i(B_a))_a$ with identical risks. Conversely such a rule gives the effects $\sum_i\eta_i(B_a)E_i$, or the analogous linear combination for any prescribed classical rule. Evaluation at fixed normal states and the embedding by the projections are normal completely positive maps. On the product use products of the projections and the normal conditional states, with the same argument for arbitrary collective POVMs. A grouping with parameter-independent within-cell probabilities is reversible by preparation of the corresponding mixture. A zero-probability cell can be omitted from the experiment. This reduction uses the full algebra, including the type III coordinates and head off-diagonal observables. Related sufficiency results for hypothesis testing are developed by Jenčová. [Quantum Hypothesis Testing and Sufficient Subalgebras](https://doi.org/10.1007/s11005-010-0398-0) · [Recoverability of quantum channels via hypothesis testing](https://arxiv.org/abs/2303.11707) $\square$
+
+Write $B_j(k;x)=\binom jk x^k(1-x)^{j-k}$ for the binomial mass, and $H_j(x,y)=\frac12\sum_{k=0}^j\min\{B_j(k;x),B_j(k;y)\}$. The zero-trial law is a point mass at zero.
+
+**Proposition 10.2 (The source-sign experiment is cutoff-invariant).** On each side of the channel the binary family indexed by $\rho_\pm$ gives equivalent normal experiments on the ambient algebra and every stage $K$, for all copy numbers $L\ge1$ and every prior. The exact equal-prior joint and retained errors are
+
+$$
+\sum_{j=0}^L B_L(j;m/2)H_j(3/4,1/4),\qquad
+\sum_{j=0}^L B_L(j;m)H_j(1/2+\theta/8,1/2-\theta/8).
+$$
+
+*Proof.* In the joint algebra group the numeric qubit cells $00$, $10$, and everything else. The first two carry total probability $m/2$ for both signs, and the conditional probability of $00$ is $3/4$ for the plus state and $1/4$ for the minus state. The remaining qubit entries and the source state on $s$ agree. In the retained algebra group the numeric qubit cells $0$, $1$, and everything else. The first two carry mass $m$ and their conditional qubit-0 probabilities are $1/2\pm\theta/8$. Each of these partitions belongs to every stage and has fixed normal conditional preparations within each stage. In particular the number law within the sign-bearing cells is the same for both signs, with its own source tail sum. Lemma 10.1 gives equivalence and reduces the risks to the binomial count of sign-bearing records followed by the count of the first kind. The equal-prior rule is majority on those records with arbitrary randomization at a tie. At one copy the errors are $1/2-m/8$ and $1/2-m\theta/8$, with gap $m/16$. The equivalences apply to any regulator-dependent choice of finite $L$. $\square$
+
+**Theorem 10.3 (Exact optimal collective effect and endpoint composite risk).** Fix $n,K$ and let $\sigma_c$ denote the joint restriction of $\sigma_n^{(c)}$. For two strengths $0\le c_0<c_1<\infty$, write $x_i=x(c_i)$ and use $r$ in (8). Let $Q$ be $\widehat F_n$ for $K\ge n$ and $\widehat F_{>K}$ for $K<n$. On the joint stage the projections $1-Q,QP,Q(1-P)$ give the laws
+
+$$
+(1-r,\ rx(c),\ r(1-x(c))).                                   \tag{10}
+$$
+
+On $L$ copies let $E_{j,k}$ be the sum of all product readout projections having $j$ visits to $Q$ and $k$ Bell successes. For class priors $\pi_0+\pi_1=1$, $\pi_i\ge0$, an optimal collective effect deciding class 0 is
+
+$$
+B_0=\sum_{j=0}^L\sum_{k=0}^j d_{j,k} E_{j,k},\qquad
+d_{j,k}=
+\begin{cases}
+1,& \pi_0 B_j(k;x_0)>\pi_1 B_j(k;x_1),\\
+0,& \pi_0 B_j(k;x_0)<\pi_1 B_j(k;x_1),\\
+\gamma_{j,k}\in[0,1],& \text{at equality}.
+\end{cases}                                                 \tag{11}
+$$
+
+Its optimal risk is
+
+$$
+E_\pi(L;r,x_0,x_1)=\sum_{j=0}^L B_L(j;r)
+   \sum_{k=0}^j\min\{\pi_0 B_j(k;x_0),\ \pi_1 B_j(k;x_1)\}.    \tag{12}
+$$
+
+For class sets $I_0,I_1\subset[0,\infty)$ with attained finite endpoints $c_0=\max I_0<c_1=\min I_1$, the same effect solves
+
+$$
+\inf_{0\le B\le1}
+\left[\pi_0\sup_{c\in I_0}\sigma_c^{\otimes L}(1-B)
+      +\pi_1\sup_{c\in I_1}\sigma_c^{\otimes L}(B)\right]
+=E_\pi(L;r,x_0,x_1).
+$$
+
+The test uses a single unknown strength per class, common to the $L$ copies. The retained optimum in both problems is $\min(\pi_0,\pi_1)$.
+
+*Proof.* Conditional on either inside outcome of (10) the reference has fixed Bell density $P$ or $(1-P)/3$ and fixed side states. On the outside it has a common normal conditional state whenever the outside mass is positive. Lemma 10.1 therefore applies to all collective effects. The joint count law is $B_L(j;r)B_j(k;x(c))$. Within a count class the order is uniform, independently of $c$. On each product string the two weighted errors of a randomized rule add to at least the smaller weighted mass. The coefficient in (11) attains that lower bound, proving (12).
+
+For the composite objective the endpoint pair lower-bounds every effect's risk. With positive priors and $j$ fixed, the likelihood ratio for class 0 increases in $k$ by the factor $x_0(1-x_1)/(x_1(1-x_0))>1$. Thus (11) is increasing in $k$ at each visit count, including any randomization at the threshold. Coupling the $j$ Bernoulli marks by common uniform variables makes the expectation of this decision probability increasing in $x(c)$. Since $x(c)$ decreases in $c$ and the visit law is common, the classwise worst errors occur at $c_0,c_1$. A zero prior gives a constant optimal decision. The retained states are equal within each stage, giving the stated retained optimum. $\square$
+
+**Corollary 10.4 (Equal one-copy risk and strict loss from two copies onward).** At equal priors, the resolved and merged risks for the two reference strengths agree at $L=1$, where both equal $(1-b_n[a_n(c_0)-a_n(c_1)])/2$. For every $L\ge2$ the merged risk is strictly larger. This holds for the composite risks in Theorem 10.3 at equal priors as well.
+
+*Proof.* The one-copy total variation is $r(x_0-x_1)$, the same at both cutoffs. At $K=n$ refine the sufficient observation to outside, $n+$, $n-$, tail$+$, tail$-$, where $+$ is a Bell success and the tail is $>n$. The laws have masses $(1-2b,ba_i,b(1-a_i),ba_\ast,b(1-a_\ast))$, with $b=b_n$ and $a_i=a_n(c_i)$. The coarse observation merges the matching Bell marks. In the fiber of the ordered coarse pair $(+,-)$, the fine strings $(n+,\mathrm{tail}-)$ and $(\mathrm{tail}+ ,n-)$ have signed mass differences $b^2(a_0-a_1)(1-a_\ast)>0$ and $-b^2(a_0-a_1)a_\ast<0$. Pad both strings, if needed, by $L-2$ common tail$+$ outcomes of positive mass. They still lie in the same coarse fiber and have strictly opposite signed differences. This works even if the outside mass vanishes. The triangle inequality is strict on this fiber, hence total variation strictly contracts. At equal priors the risk is half of one minus the variation. For general priors (12) uses weighted masses, which can already differ at one copy. For instance $b=1/8$, $a_0=1/7$, $a_1=1/29$, $\pi_0=1/4$ give resolved risk $101/406$ and merged risk $1/4$. $\square$
+
+## 11. Sharp simultaneous rare-reference tests
+
+**Theorem 11.1 (Resolved Poisson and merged Gaussian scales).** Fix strengths $0<c_0<c_1<\infty$. Put $A_n=a_n(c_0)$, $A'_n=a_n(c_1)$, $\Delta_n=A_n-A'_n$, and $q_\ast=a_\ast/2=5/16$. Let $L_n\ge1$ be an integer copy number, used at both cutoffs, and denote the respective optimal equal-prior risks by $E_f,E_c$. Then
+
+$$
+\begin{aligned}
+L_n b_n A_n\to t\in[0,\infty]
+ &\ \Longrightarrow\ E_f\to e^{-t}/2,\\
+I_n=\frac{L_n(2b_n)(\Delta_n/2)^2}{q_n(1-q_n)}\to I\in[0,\infty],
+\qquad q_n=(a_\ast+A'_n)/2
+ &\ \Longrightarrow\ E_c\to G(-\sqrt I/2),
+\end{aligned}                                                  \tag{13}
+$$
+
+where $G$ is the standard normal CDF, and both limits are zero at the infinite endpoint of their own scale. In the merged formula $I_n\sim (128/55)L_n b_n A_n^2$. In the resolved critical window $0<t<\infty$ the merged risk tends to $1/2$. In the merged critical window $0<I<\infty$ the resolved risk tends to zero. There is an intermediate window with $(E_f,E_c)\to(0,1/2)$ whenever $L_n b_n A_n\to\infty$ and $L_n b_n A_n^2\to0$.
+
+*Proof.* Here $A_n\to0$ and $A'_n/A_n\to0$. At the resolved cutoff the one-record variation is $d=b_n\Delta_n$. The independent product of maximal one-record couplings shows that the product variation is at most $1-(1-d)^{L_n}$. The event of any Bell success gives the lower bound $(1-b_n A'_n)^{L_n}-(1-b_n A_n)^{L_n}$. Both tend to $1-e^{-t}$ for finite $t$ because $L_n b_n A'_n\to0$. For $t_n=L_n b_n A_n\to\infty$, decide $c_0$ when the success count is at least $t_n/2$. Under $c_0$ the count has variance at most $t_n$, and under $c_1$ its mean is $t_n A'_n/A_n$. Chebyshev and Markov bound the conditional errors by $4/t_n$ and $2A'_n/A_n$.
+
+At the merged cutoff write $r_n=2b_n$ and $\delta_n=\Delta_n/2$. Its one-record affinity, the sum of the square roots of paired masses, is
+
+$$
+F_n=1-r_n+r_n\big[\sqrt{q_n(q_n+\delta_n)}
+             +\sqrt{(1-q_n)(1-q_n-\delta_n)}\big].
+$$
+
+Uniform Taylor expansion on the interior probability interval yields $1-F_n=r_n\delta_n^2/[8q_n(1-q_n)]+O(r_n|\delta_n|^3)$. The product affinity is $F_n^{L_n}$. For any affinity $F$ the total variation is at most $\sqrt{1-F^2}$ by Cauchy–Schwarz and the equal-prior error is at most $F/2$ by the bound of the smaller mass by the geometric mean. These estimates prove the zero and infinite information limits.
+
+For $0<I<\infty$ the log likelihood of $q_n+\delta_n$ against $q_n$ is zero on an outside record and is
+
+$$
+Y\log(1+\delta_n/q_n)+(1-Y)\log(1-\delta_n/(1-q_n))
+$$
+
+on a visit with mark $Y\in\{0,1\}$. Under the higher and lower rows the respective means are $\pm r_n\delta_n^2/[2q_n(1-q_n)]+O(r_n|\delta_n|^3)$. Squaring the leading score on a visit gives variance $r_n\delta_n^2/[q_n(1-q_n)]+O(r_n|\delta_n|^3)$ under both rows. The centered third absolute moment is $O(r_n|\delta_n|^3)$ since the uncentered observation is $O(|\delta_n|)$ on a visit and zero elsewhere. For fixed real $u$ the centered one-record characteristic function is $1-u^2\operatorname{Var}/2+O(|u|^3r_n|\delta_n|^3)$. Its $L_n$-th power tends to $e^{-u^2I/2}$ because $L_nr_n|\delta_n|^3\to0$, the individual variance tends to zero and the sum of variances tends to $I$. The two log likelihoods converge to normals with means $I/2,-I/2$ and variance $I$. Their sign is the optimal decision by (11), and the limits have zero mass at zero. Hence both conditional errors tend to $G(-\sqrt I/2)$. More generally, fixed positive unequal priors set the threshold $h=\log(\pi_1/\pi_0)$ and the limiting risk is $\pi_0G((h-I/2)/\sqrt I)+\pi_1G((-h-I/2)/\sqrt I)$.
+
+Since $2q_\ast(1-q_\ast)=55/128$, these limits give (13) and the simultaneous comparisons. For example $L_n\sim(b_n A_n^{3/2})^{-1}$ realizes the intermediate window, and the ratio of the two sample scales is of order $A_n^{-1}$. For any unresolved cutoff $K<n$ the same merged likelihood proof uses $r_n=v2^{-K}$, $q_n=x(c_1)$ and $\delta_n=2^{K-n}\Delta_n$, with $q_\ast\le q_n\le a_\ast$ ensuring the uniform Taylor bounds. For $K\ge n$ the resolved experiment is exact. [Tsang, Poisson Quantum Information](https://doi.org/10.22331/q-2021-08-19-527) · [Le Cam, An Approximation Theorem for the Poisson Binomial Distribution](https://doi.org/10.2140/pjm.1960.10.1181) $\square$
+
+**Proposition 11.2 (Fisher information at the cutoff).** With $a=a_n(c)$ and $x=(a_\ast+a)/2$, the respective one-copy Fisher informations for $c$ are
+
+$$
+\frac{b_n a}{(u_n w)^2(1-a)},\qquad
+\frac{b_n a^2}{2(u_n w)^2x(1-x)}
+$$
+
+on the resolved and merged joint algebras. The retained information is zero.
+
+*Proof.* By (10) the outside record has zero score and the visit information is $r(\partial_c x)^2/[x(1-x)]$. Substituting (8) proves the formulas. Equation (9) gives a resolved excess derivative tending to one for $\rho_+$ at each fixed $c>0$, while the merged derivative is $O(n a_n(c))$. The latter goes to zero at each fixed positive strength. At $c=0$ the derivative limits cannot be obtained from these fixed-positive-strength estimates. $\square$
+
+**Proposition 11.3 (Baseline and local strength windows).** For $c_0=0<c_1$ and $L_n b_n\to\lambda<\infty$, the resolved risk tends to $e^{-\lambda a_\ast}/2$ and the merged risk tends to $\sum_{j\ge0}e^{-2\lambda}(2\lambda)^j H_j(a_\ast,q_\ast)/j!$. The merged limit is strictly larger for $\lambda>0$. Both risks tend to zero for $L_n b_n\to\infty$.
+
+Fix instead $c_\ast>0$ and $h_0<h_1$ bounded and independent of $n$. For the two strengths $c_n(h_i)=c_\ast+u_n w h_i$, put $A_n=a_n(c_\ast)$. At $L_n b_n A_n\to t<\infty$ the resolved risk tends to half the overlap of $\operatorname{Pois}(te^{-h_0})$ and $\operatorname{Pois}(te^{-h_1})$. The merged Gaussian limit is (13) with $I_n\sim (128/55)L_n b_n A_n^2(e^{-h_0}-e^{-h_1})^2$. These nearby strengths give the same limiting excess against $\rho_+$.
+
+*Proof.* In the baseline comparison the two resolved coupling bounds in Theorem 11.1 apply with $A_n=a_\ast$. On the merged side the visit count tends in total variation to $\operatorname{Pois}(2\lambda)$ and the two mark probabilities tend to $a_\ast,q_\ast$. The binomial laws converge at each fixed count, and tightness follows from the bounded visit mean, giving the displayed sum. For strictness, the resolved counts in $n$ and $>n$ converge to independent $\operatorname{Pois}(\lambda)$ counts by the joint multinomial generating function. Their conditional independent marks use probabilities $a_\ast,0$ in $n$ under the two hypotheses and $a_\ast$ on $>n$ under both. The signed masses of the two allocations in the fiber with one success and one failure have opposite nonzero signs when $\lambda>0$, as in Corollary 10.4. Merging the counts strictly contracts variation. If $L_n b_n\to\infty$, the fixed nonzero limiting differences of conditional mark probabilities yield one-copy affinity $1-\Theta(b_n)$ on each side, hence zero limiting risk.
+
+In the local window the exact Bell probabilities are $A_ne^{-h_i}$. Keep the success indicator of each resolved record. Given no success, the conditional probability of a visit failure is $f(a)=b_n(1-a)/(1-b_n a)$ at parameter $a$. For $a,a'=O(A_n)$ these probabilities are comparable to $b_n$ and differ by $O(b_n A_n)$. Using $(\sqrt x-\sqrt y)^2\le(x-y)^2/\min(x,y)$ on both binary outcomes bounds one minus the conditional affinity by $O(b_n A_n^2)$. Simulating all failures from a common conditional law after the success readout gives a total variation error $O(\sqrt{L_n b_n A_n^2})$, by the product affinity bound, uniformly on bounded sets of $h$. This error tends to zero on the local resolved scale. The binomial success count tends in total variation to the indicated Poisson law, for instance by Le Cam's bound of order $L_n(b_n A_ne^{-h})^2$ followed by continuity in the Poisson parameter. This proves the resolved risk including its lower bound. For the merged limit substitute $\Delta_n=A_n(e^{-h_0}-e^{-h_1})$ into the likelihood proof of (13). In (9), $c_n(h_i)\to c_\ast$ and the correction is $O(u_n)$, giving the last assertion. $\square$
+
+## 12. Product supports, intrinsic loss and comparison of experiments
+
+**Theorem 12.1 (Exact tensor loss on the actual supports).** For either source sign, any finite strength and any integer $L\ge1$, the $L$-fold product states and stage channel have intrinsic loss
+
+$$
+\Lambda^{(L)}_{\pm,n,K}(c)
+     = Lm^{L-1}\Lambda_{\pm,n,K}(c).                         \tag{14}
+$$
+
+The same identity holds in the ambient algebra with its ambient one-copy loss. The matched kernel masses are $1-m^L$. Conditioning to the common numeric branch yields $L\Lambda_{\pm,n,K}(c)/m$.
+
+*Proof.* The product states have actual support projections $p^{\otimes L}$ and $e^{\otimes L}$, and similarly on the retained side. On the joint standard form the positive spectral projection is $e^{\otimes L} J_{M^{\bar\otimes L}} p^{\otimes L} J_{M^{\bar\otimes L}}$. Its source weight is $\rho_\pm(e)^L=m^L$, also the retained positive weight. In number coordinates a tuple with $t$ has zero source mass, while a source tuple with any $s$ has zero reference mass. It lies in the relative kernel and contributes the same term on each side. Consequently the kernel cancels at every positive shift.
+
+On a common flag tuple $(j_1,\ldots,j_L)$ the diagonal relative operator is the tensor product of the normalized block operators scaled by $\prod_i(v_{j_i}/u_{j_i})$, by the relative Tomita product cores of §3.3. The corresponding source weight is $\prod_i u_{j_i}$. The product spectral law is the multiplicative pushforward of the conditional laws and has integrable log on this tuple. Its log integrates as a sum, and the common scalar shift cancels. Each tuple has a nonnegative resolvent defect by the product block channel. Its integral equals $\big(\prod_i u_{j_i}\big)\sum_i C_\pm(a_{j_i})$, where $a_{j_i}$ is that flag's observed parameter. Tonelli applies after kernel cancellation, including to the ambient countable sum. For each summand indexed by $i$, summing the remaining source weights gives $m^{L-1}$. This proves (14). Conditioning on common flags multiplies the source mass by $m^{-L}$. Normalizing the reference there by $v^{-L}$ only changes the common scalar in the relative operators, so the conditioned loss is the claimed value.
+
+For fixed finite strengths and $m<1$, the one-copy losses at the two cutoffs are bounded by (9). Hence every sequence $L_n\to\infty$ has vanishing unconditioned product loss, including the windows with nontrivial or vanishing optimal reference risk in Theorem 11.1. The positive resolvent measure has exactly that total mass and the two nonnegative Mellin measures have that mass in sum by Theorem 1.1. In the common-support version $m=v=1$, (14) is additive and agrees with ordinary entropy subtraction at each finite number cutoff. $\square$
+
+**Proposition 12.2 (A fixed flag separates the source from the reference).** There is $k\in\{1,2\}$ such that for both moving cutoffs, all sufficiently large $n$ and any finite strength $c$, the $L$-copy source-versus-reference test on either side has both conditional errors at most $1/[L(m\alpha_k-v\beta_k)^2]$, uniformly over the two signs and all such strengths.
+
+*Proof.* The ratios $\alpha_1/\beta_1=1$ and $\alpha_2/\beta_2=2/3$ differ, so at least one of the flag probabilities $m\alpha_k,v\beta_k$ differs. Both cutoffs eventually retain the flag and $T(F_k)=\widehat F_k$. Comparing its empirical frequency to the midpoint and using the Bernoulli variance bound $1/4$ proves the assertion by Chebyshev. This experiment already separates on a retained flag at every diverging copy scale. $\square$
+
+**Proposition 12.3 (Reverse statistical reconstruction).** For the two reference hypotheses at a fixed stage and copy count, let $D$ be the infimum, over common normal reconstructions from the merged observation to the resolved observation, of the maximum half-predual-norm error on the two hypotheses. Then
+
+$$
+E_c-E_f\le D\le 1/2-E_f .
+$$
+
+For fixed positive strengths the limits of $D$ in the resolved critical, intermediate and merged critical windows of Theorem 11.1 are respectively $(1-e^{-t})/2$, $1/2$ and $G(-\sqrt I/2)$. If the merged test is consistent the reverse error tends to zero. From the retained observation the corresponding reconstruction error is exactly $1/2-E_f$.
+
+*Proof.* The distance in half-predual norm between the resolved pair is at most the distance between the merged pair plus twice the worst reconstruction error, by contraction and the triangle inequality. The sufficient experiments identify these distances with total variation. Preparing the resolved midpoint gives the upper bound. On the resolved critical and intermediate scales the bounds meet in the limit. At the merged critical scale the two conditional errors of the merged likelihood test converge to the same Gaussian value. Measuring that test and normally preparing the selected resolved product state yields worst reconstruction error at most the larger conditional testing error, so the lower bound is attained in the limit. The same preparation works for a consistent merged test. With constant retained observations the lower bound equals the midpoint upper bound. The normal preparations are statistical comparison maps. The reference-corner Petz map and its stability estimate have their own support and quantifiers in Proposition 6.2. $\square$
+
+## 13. Relation to Yang's identities and provenance
+
+### 13.1 Boundary identity and the general surface problem
+
+In Yang's faithful finite-dimensional setting, with output restricted to the common output support, let $\Omega=\sqrt{\rho}$ and let $\Phi^\dagger$ be the adjoint of the channel on observables. Yang's strip vector is
+
+$$
+\Gamma(z)=\sigma^z\Phi^\dagger[(\Phi\sigma)^{-z}(\Phi\rho)^z]\rho^{1/2-z}.
+$$
+
+On the relative standard forms of Theorem 1.1 this is the finite-dimensional expression $A^zVB^{-z}\eta$. The two edge values use $C_0$ and $C_1$, the latter by the half-power form identity. Imaginary modular powers identify the squared difference from $\Omega$ with the vector mismatch on each edge. Schwarz gives the separate squared dilation term there, and even weights absorb the reversal of the lower boundary argument. Thus (1) gives the scalar total-boundary identity on the shared finite-dimensional domain of Yang's Theorem II.1. [Yang v2, Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+Yang's surface formula (II.7) adds the separate boundary Schwarz integrals to the area term
+
+$$
+2\int_0^{1/2}\!\int_{\mathbb R}
+  \frac{\sin(2\pi x)}{\cosh(2\pi t)-\cos(2\pi x)}
+      \|\Gamma'(x+it)\|^2\,dt\,dx .
+$$
+
+It uses the Green representation for $\|\Gamma(z)-\Omega\|^2$, whose Laplacian is $4\|\Gamma'(z)\|^2$, and takes the pole to the lower edge after division by its distance to that edge. The appendix's $L^1$ kernel convergence combines with the bounded derivative in the faithful finite-matrix setting. On the general matched-kernel standard forms, imaginary powers define the two boundary vectors using $A_+,B_+,C_0,C_1$ of Theorem 1.1, and the lower Schwarz term includes positive-space leakage. Finiteness of the scalar loss bounds these separate nonnegative edge integrals. The general surface extension still needs a supported analytic interior vector with those traces, its domain and boundary regularity, and a Green limiting argument controlling the weighted derivative, both edge terms and the exhaustion at infinity. A regularization proof would need convergence of the individual mismatch and Schwarz contributions or an identification of their defects. Equality of total boundary mass alone supplies no such identification. The resolved example exhibits lower-edge mass escaping to zero under pointwise convergence with a fixed normal channel, fixed actual supports and compatible cutoffs. It leaves open a fixed-pair Green identity or a uniform one under stronger bounds. Yang's §V.3 poses the von Neumann and AQFT extension and leaves the detailed finite-dimensional nonfaithful argument under $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ for further work. [Yang v2, §V.3 and Appendix](https://arxiv.org/html/2609.33815v2#S5.SS3)
+
+### 13.2 Measured recovery and the support obstruction
+
+Yang's Theorem II.2 is a separate identity for a strictly positive test operator $\omega$. Its variational term is $\rho(\log\omega)+1-\tau(\omega)$ with $\tau$ the weighted average of the rotated Petz recovered states. The infimum of the nonnegative remainder is the loss minus $D_{\mathrm{meas}}(\rho\|\tau)$. The normal variational supremum for measured relative entropy itself follows from operator concavity of $\log$. For a finite POVM $(E_i)$ and scalars $t_i>0$, $\log(\sum_i t_iE_i)\ge\sum_i(\log t_i)E_i$, bounding the measurement's classical variational values by the algebra supremum on bounded strictly positive observables. In the other direction, finite spectral step approximations of a bounded observable bounded away from zero converge in norm for both the observable and its logarithm. Their variational values are bounded by the corresponding measured supremum, including when it is infinite. The separate extension of II.2 requires the supported $\omega$-dependent boundary identity, an actual normal averaged recovered state with the specified support convention, and the upper Schwarz completion. [Yang v2, Theorem II.2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2) · [Faulkner–Hollands, symmetric KMS pairing for normal maps](https://arxiv.org/abs/2010.05513)
+
+On the incomparable-support fixture every state recovered solely through $eMe$, including any average of corner-recovered states, gives zero to $\widehat F_s$, whereas the unconditioned source gives it $1-m$. The two-cell measurement of this flag then gives infinite measured relative entropy, even though the intrinsic common-shift loss is finite. A version for this fixture needs conditioning or an extension beyond the reference corner. Proposition 6.2 uses a normal extension preparing the common source state on $s$ and proves its own stability estimate. Poisson and Gaussian testing in §11 concern pairs of references. In the common-support fixture the finite number cutoffs give ordinary finite Araki differences, whereas the two ambient entropies are infinite. This demonstrates nonuniform cutoff removal in a shared support and leaves Yang's finite-dimensional theorem intact.
+
+### 13.3 Sources and audit
+
+The published construction and its antecedents are in §§1–7 at the merge of Theory #153, including the relative modular and split-net inputs, the corrected split factor placement, the co-infinite entropy example, and the one-copy source decision gap. The new proofs derive the many-copy laws from the same states and cutoffs. The Bell perturbation is erased by the channel, which is a different mechanism from the passed reference sectors of Theory #143. The Poisson approximation, relative modular conventions, normal recovery framework and sufficiency background are literature inputs cited where used. [Pinned Theory #153](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Theory #143](https://github.com/the-omega-institute/trureturing-source-theories/blob/3dbec1037b60c3e78a5d758de0f9e5920e9c9616/docs/develop/theory/PETZ_REFERENCE_REPLACEMENT_ON_EXPECTED_SUBALGEBRAS.md) · [Original formalization request #1102](https://github.com/the-omega-institute/trureturing-requests/issues/1102)
+
+The independent transfer audit dated 1 December 2026 checked the normal collective lower bound and effect, ordered class endpoints, equal-prior strictness, both rare scales and the tensor support computation. It replayed 45 exact rational risk comparisons by two methods, 180 class-endpoint and effect cases on fixed-strength paths, and 24 tensor-weight identities. For example $b=1/8$, $a_0=1/7$, $a_1=1/29$ and $L=2$ give equal-prior resolved and merged errors $320839/659344$ and $5144589/10549504$. The audit also checked the matrix modular weights and isolated the scope corrections incorporated in §§8–13. The rational cases check the finite formulas, while the analytic claims use the proofs in the text. The versioned Yang TeX read in the audit has SHA-256 $6b65764733b3836e0ae74c8ccddb35eed533b848be89355e0994d79e4e071b20$ for the principal TeX file. [Versioned Yang source](https://arxiv.org/src/2609.33815v2)
+
+| Archived source | SHA-256 | Role |
+| --- | --- | --- |
+| Original co-infinite proof | c405903b90efa16d5a3bf4362d4e2411fd1c61fbda91e2df554a6d715dccf6a4 | Submitted original construction subsequently published in corrected form |
+| Transfer proof | 8d8be735434d0d4ad713495cc1c1133a03a39ba551e7b9fdc3d28fb4d184f740 | Many-copy derivation and tests |
+| Independent transfer audit | fb4e59ecf8be96cb9bf0dc9f0a957d474f1838a50fa2a33bd7f160ee1af2fa85 | Mathematical review, scope corrections and exact replays |
+| Transfer audit result | 23cf01a029fde06bf615a62eeaefdda3560bd8c88473011a0e5eb0fa639342e0 | Audit summary |
+
+## 追加锚（本行以下为增补区）

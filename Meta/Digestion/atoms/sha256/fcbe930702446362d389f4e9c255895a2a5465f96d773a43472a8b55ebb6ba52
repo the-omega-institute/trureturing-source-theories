@@ -1,0 +1,13 @@
+### 13.3 Sources and audit
+
+The published construction and its antecedents are in §§1–7 at the merge of Theory #153, including the relative modular and split-net inputs, the corrected split factor placement, the co-infinite entropy example, and the one-copy source decision gap. The new proofs derive the many-copy laws from the same states and cutoffs. The Bell perturbation is erased by the channel, which is a different mechanism from the passed reference sectors of Theory #143. The Poisson approximation, relative modular conventions, normal recovery framework and sufficiency background are literature inputs cited where used. [Pinned Theory #153](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Theory #143](https://github.com/the-omega-institute/trureturing-source-theories/blob/3dbec1037b60c3e78a5d758de0f9e5920e9c9616/docs/develop/theory/PETZ_REFERENCE_REPLACEMENT_ON_EXPECTED_SUBALGEBRAS.md) · [Original formalization request #1102](https://github.com/the-omega-institute/trureturing-requests/issues/1102)
+
+The independent transfer audit dated 1 December 2026 checked the normal collective lower bound and effect, ordered class endpoints, equal-prior strictness, both rare scales and the tensor support computation. It replayed 45 exact rational risk comparisons by two methods, 180 class-endpoint and effect cases on fixed-strength paths, and 24 tensor-weight identities. For example $b=1/8$, $a_0=1/7$, $a_1=1/29$ and $L=2$ give equal-prior resolved and merged errors $320839/659344$ and $5144589/10549504$. The audit also checked the matrix modular weights and isolated the scope corrections incorporated in §§8–13. The rational cases check the finite formulas, while the analytic claims use the proofs in the text. The versioned Yang TeX read in the audit has SHA-256 $6b65764733b3836e0ae74c8ccddb35eed533b848be89355e0994d79e4e071b20$ for the principal TeX file. [Versioned Yang source](https://arxiv.org/src/2609.33815v2)
+
+| Archived source | SHA-256 | Role |
+| --- | --- | --- |
+| Original co-infinite proof | c405903b90efa16d5a3bf4362d4e2411fd1c61fbda91e2df554a6d715dccf6a4 | Submitted original construction subsequently published in corrected form |
+| Transfer proof | 8d8be735434d0d4ad713495cc1c1133a03a39ba551e7b9fdc3d28fb4d184f740 | Many-copy derivation and tests |
+| Independent transfer audit | fb4e59ecf8be96cb9bf0dc9f0a957d474f1838a50fa2a33bd7f160ee1af2fa85 | Mathematical review, scope corrections and exact replays |
+| Transfer audit result | 23cf01a029fde06bf615a62eeaefdda3560bd8c88473011a0e5eb0fa639342e0 | Audit summary |
+

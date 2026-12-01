@@ -1,0 +1,4 @@
+## 8. The same split channel and its actual cutoff states
+
+The two moving cutoffs in Proposition 5.1 give different limits of the co-infinite loss. This appendix computes the experiments carried by those same cutoffs. The source-sign decision problem on each side of the channel is equivalent at either cutoff. When the hypotheses are two different reference strengths, the joint observations have equal one-copy risks at equal priors and strictly different risks at every larger copy number. The limiting risks occur at different sample sizes. The joint cutoff loss, the three decision problems, and the tensor loss below all use the same physical realization. [Pinned Theory #153, §§1–7](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md)
+

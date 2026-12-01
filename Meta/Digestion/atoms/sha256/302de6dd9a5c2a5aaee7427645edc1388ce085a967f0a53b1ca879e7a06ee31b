@@ -1,0 +1,35 @@
+**Theorem 11.1 (Resolved Poisson and merged Gaussian scales).** Fix strengths $0<c_0<c_1<\infty$. Put $A_n=a_n(c_0)$, $A'_n=a_n(c_1)$, $\Delta_n=A_n-A'_n$, and $q_\ast=a_\ast/2=5/16$. Let $L_n\ge1$ be an integer copy number, used at both cutoffs, and denote the respective optimal equal-prior risks by $E_f,E_c$. Then
+
+$$
+\begin{aligned}
+L_n b_n A_n\to t\in[0,\infty]
+ &\ \Longrightarrow\ E_f\to e^{-t}/2,\\
+I_n=\frac{L_n(2b_n)(\Delta_n/2)^2}{q_n(1-q_n)}\to I\in[0,\infty],
+\qquad q_n=(a_\ast+A'_n)/2
+ &\ \Longrightarrow\ E_c\to G(-\sqrt I/2),
+\end{aligned}                                                  \tag{13}
+$$
+
+where $G$ is the standard normal CDF, and both limits are zero at the infinite endpoint of their own scale. In the merged formula $I_n\sim (128/55)L_n b_n A_n^2$. In the resolved critical window $0<t<\infty$ the merged risk tends to $1/2$. In the merged critical window $0<I<\infty$ the resolved risk tends to zero. There is an intermediate window with $(E_f,E_c)\to(0,1/2)$ whenever $L_n b_n A_n\to\infty$ and $L_n b_n A_n^2\to0$.
+
+*Proof.* Here $A_n\to0$ and $A'_n/A_n\to0$. At the resolved cutoff the one-record variation is $d=b_n\Delta_n$. The independent product of maximal one-record couplings shows that the product variation is at most $1-(1-d)^{L_n}$. The event of any Bell success gives the lower bound $(1-b_n A'_n)^{L_n}-(1-b_n A_n)^{L_n}$. Both tend to $1-e^{-t}$ for finite $t$ because $L_n b_n A'_n\to0$. For $t_n=L_n b_n A_n\to\infty$, decide $c_0$ when the success count is at least $t_n/2$. Under $c_0$ the count has variance at most $t_n$, and under $c_1$ its mean is $t_n A'_n/A_n$. Chebyshev and Markov bound the conditional errors by $4/t_n$ and $2A'_n/A_n$.
+
+At the merged cutoff write $r_n=2b_n$ and $\delta_n=\Delta_n/2$. Its one-record affinity, the sum of the square roots of paired masses, is
+
+$$
+F_n=1-r_n+r_n\big[\sqrt{q_n(q_n+\delta_n)}
+             +\sqrt{(1-q_n)(1-q_n-\delta_n)}\big].
+$$
+
+Uniform Taylor expansion on the interior probability interval yields $1-F_n=r_n\delta_n^2/[8q_n(1-q_n)]+O(r_n|\delta_n|^3)$. The product affinity is $F_n^{L_n}$. For any affinity $F$ the total variation is at most $\sqrt{1-F^2}$ by Cauchy–Schwarz and the equal-prior error is at most $F/2$ by the bound of the smaller mass by the geometric mean. These estimates prove the zero and infinite information limits.
+
+For $0<I<\infty$ the log likelihood of $q_n+\delta_n$ against $q_n$ is zero on an outside record and is
+
+$$
+Y\log(1+\delta_n/q_n)+(1-Y)\log(1-\delta_n/(1-q_n))
+$$
+
+on a visit with mark $Y\in\{0,1\}$. Under the higher and lower rows the respective means are $\pm r_n\delta_n^2/[2q_n(1-q_n)]+O(r_n|\delta_n|^3)$. Squaring the leading score on a visit gives variance $r_n\delta_n^2/[q_n(1-q_n)]+O(r_n|\delta_n|^3)$ under both rows. The centered third absolute moment is $O(r_n|\delta_n|^3)$ since the uncentered observation is $O(|\delta_n|)$ on a visit and zero elsewhere. For fixed real $u$ the centered one-record characteristic function is $1-u^2\operatorname{Var}/2+O(|u|^3r_n|\delta_n|^3)$. Its $L_n$-th power tends to $e^{-u^2I/2}$ because $L_nr_n|\delta_n|^3\to0$, the individual variance tends to zero and the sum of variances tends to $I$. The two log likelihoods converge to normals with means $I/2,-I/2$ and variance $I$. Their sign is the optimal decision by (11), and the limits have zero mass at zero. Hence both conditional errors tend to $G(-\sqrt I/2)$. More generally, fixed positive unequal priors set the threshold $h=\log(\pi_1/\pi_0)$ and the limiting risk is $\pi_0G((h-I/2)/\sqrt I)+\pi_1G((-h-I/2)/\sqrt I)$.
+
+Since $2q_\ast(1-q_\ast)=55/128$, these limits give (13) and the simultaneous comparisons. For example $L_n\sim(b_n A_n^{3/2})^{-1}$ realizes the intermediate window, and the ratio of the two sample scales is of order $A_n^{-1}$. For any unresolved cutoff $K<n$ the same merged likelihood proof uses $r_n=v2^{-K}$, $q_n=x(c_1)$ and $\delta_n=2^{K-n}\Delta_n$, with $q_\ast\le q_n\le a_\ast$ ensuring the uniform Taylor bounds. For $K\ge n$ the resolved experiment is exact. [Tsang, Poisson Quantum Information](https://doi.org/10.22331/q-2021-08-19-527) · [Le Cam, An Approximation Theorem for the Poisson Binomial Distribution](https://doi.org/10.2140/pjm.1960.10.1181) $\square$
+

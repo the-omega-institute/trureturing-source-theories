@@ -1,0 +1,9 @@
+**Proposition 10.2 (The source-sign experiment is cutoff-invariant).** On each side of the channel the binary family indexed by $\rho_\pm$ gives equivalent normal experiments on the ambient algebra and every stage $K$, for all copy numbers $L\ge1$ and every prior. The exact equal-prior joint and retained errors are
+
+$$
+\sum_{j=0}^L B_L(j;m/2)H_j(3/4,1/4),\qquad
+\sum_{j=0}^L B_L(j;m)H_j(1/2+\theta/8,1/2-\theta/8).
+$$
+
+*Proof.* In the joint algebra group the numeric qubit cells $00$, $10$, and everything else. The first two carry total probability $m/2$ for both signs, and the conditional probability of $00$ is $3/4$ for the plus state and $1/4$ for the minus state. The remaining qubit entries and the source state on $s$ agree. In the retained algebra group the numeric qubit cells $0$, $1$, and everything else. The first two carry mass $m$ and their conditional qubit-0 probabilities are $1/2\pm\theta/8$. Each of these partitions belongs to every stage and has fixed normal conditional preparations within each stage. In particular the number law within the sign-bearing cells is the same for both signs, with its own source tail sum. Lemma 10.1 gives equivalence and reduces the risks to the binomial count of sign-bearing records followed by the count of the first kind. The equal-prior rule is majority on those records with arbitrary randomization at a tie. At one copy the errors are $1/2-m/8$ and $1/2-m\theta/8$, with gap $m/16$. The equivalences apply to any regulator-dependent choice of finite $L$. $\square$
+

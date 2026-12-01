@@ -1,0 +1,10 @@
+**Proposition 12.3 (Reverse statistical reconstruction).** For the two reference hypotheses at a fixed stage and copy count, let $D$ be the infimum, over common normal reconstructions from the merged observation to the resolved observation, of the maximum half-predual-norm error on the two hypotheses. Then
+
+$$
+E_c-E_f\le D\le 1/2-E_f .
+$$
+
+For fixed positive strengths the limits of $D$ in the resolved critical, intermediate and merged critical windows of Theorem 11.1 are respectively $(1-e^{-t})/2$, $1/2$ and $G(-\sqrt I/2)$. If the merged test is consistent the reverse error tends to zero. From the retained observation the corresponding reconstruction error is exactly $1/2-E_f$.
+
+*Proof.* The distance in half-predual norm between the resolved pair is at most the distance between the merged pair plus twice the worst reconstruction error, by contraction and the triangle inequality. The sufficient experiments identify these distances with total variation. Preparing the resolved midpoint gives the upper bound. On the resolved critical and intermediate scales the bounds meet in the limit. At the merged critical scale the two conditional errors of the merged likelihood test converge to the same Gaussian value. Measuring that test and normally preparing the selected resolved product state yields worst reconstruction error at most the larger conditional testing error, so the lower bound is attained in the limit. The same preparation works for a consistent merged test. With constant retained observations the lower bound equals the midpoint upper bound. The normal preparations are statistical comparison maps. The reference-corner Petz map and its stability estimate have their own support and quantifiers in Proposition 6.2. $\square$
+

@@ -1,0 +1,4 @@
+**Proposition 12.2 (A fixed flag separates the source from the reference).** There is $k\in\{1,2\}$ such that for both moving cutoffs, all sufficiently large $n$ and any finite strength $c$, the $L$-copy source-versus-reference test on either side has both conditional errors at most $1/[L(m\alpha_k-v\beta_k)^2]$, uniformly over the two signs and all such strengths.
+
+*Proof.* The ratios $\alpha_1/\beta_1=1$ and $\alpha_2/\beta_2=2/3$ differ, so at least one of the flag probabilities $m\alpha_k,v\beta_k$ differs. Both cutoffs eventually retain the flag and $T(F_k)=\widehat F_k$. Comparing its empirical frequency to the midpoint and using the Bernoulli variance bound $1/4$ proves the assertion by Chebyshev. This experiment already separates on a retained flag at every diverging copy scale. $\square$
+
