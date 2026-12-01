@@ -1,0 +1,106 @@
+**Theorem 18.1 (Terminal heat after adaptive frequencies at positive lead length).** Fix the design parameters of §§6 and 8, the nonzero balanced current $j$, and any common lead length $\ell>0$ satisfying $D_\ell=D_0-2\kappa\ell\sum_{i\in B}m_i/\sum_v m_v>4\Lambda$. Take the full Householder chart $\Omega$ of §8 with strictly positive weights of total mass one and distinct ordered atoms in the fixed interval $I$. A Borel protocol may acquire at most $2q-3$ informative positive-frequency orders under the prefix convention of §8 and then at most one full heat matrix at the lead tips, at any finite positive age selected from its frequency history and independent seed. The probability of exact recovery of $\mathcal D_j$ is zero under every absolutely continuous prior on $\Omega$. For each fixed deterministic policy, prior-almost every model has arbitrarily close physical siblings with the same full transcript and different $\mathcal D_j$. Both conclusions also hold for full DC admittance and equilibrium-normalized dissipation.
+
+*Physical chart and frequency fibers.* The interval $I$ has closure in $(0,\Lambda)$ and radius smaller than the Householder conductance margin of §8. Thus $\|S\|<\Lambda$, every complete-core edge has positive conductivity, and each loop conductivity is at least $(D_\ell-\Lambda)m_v/2$. The leads have conductivity $\kappa m_i$, all capacity densities are $\tau$ times the corresponding conductivity, and the total capacity is $C_*=\tau D_0\sum_v m_v/2$. These inequalities and the lead formula apply throughout the stated length range. The measured tips are precisely the degree-one vertices. The analytic atom chart is equivalent to the analytic coefficient chart of coprime monic fractions
+$$
+m(h)=\frac{P(h)}{Q(h)}=\sum_{i=1}^q\frac{\alpha_i}{h+\lambda_i},
+\qquad \deg P=q-1,\qquad \deg Q=q .
+$$
+Indeed the inverse reads the simple ordered roots of $Q$ and their positive residues, which sum to one. The coefficient image is open. By the full-matrix conversions in (6.1) and (8.2), freezing a prefix is equivalent to fixing the jets of $m$ at distinct positive shifts $\zeta_l=h_\ell(s_l)$ through order $k_l-1$, where $r=\sum_l k_l\le 2q-3$ counts the informative orders. These jets impose affine equations in the coefficients by equating the jets of $P$ and of $Q$ times the prescribed local Taylor polynomial. The DC coordinate is $\rho=m(0)$. On each frozen slice $\rho$ is a submersion by the everywhere augmented rank in §8.
+
+*Pencils and response subtraction.* Fix a base point on a slice and set
+$$
+H(h)=h\prod_l(h-\zeta_l)^{k_l},\qquad d=\deg H=r+1\le 2q-2 .
+$$
+For an empty prefix the product is one. The map $(U,V)\mapsto UQ-PV$ with $\deg U\le q-2$, $\deg V\le q-1$ is an isomorphism onto the polynomials of degree at most $2q-2$ by coprimality and dimension. Solve $UQ-PV=H$ and take $P_u=P+uU$, $Q_u=Q+uV$. The difference of the fractions is $uH/(QQ_u)$. For small real $u$ the coefficient chart remains physical and the pencil fixes the entire frequency prefix and $\rho$.
+
+Write $v=[h^{q-1}]V$ and $w=[h^{q-2}]U$. At the roots $\xi_i=-\lambda_i$, $P(\xi_i)=\alpha_i Q'(\xi_i)$, so Lagrange interpolation gives
+$$
+v=-\sum_i\frac{H(\xi_i)}{\alpha_i Q'(\xi_i)^2},
+\qquad \operatorname{sgn}v=(-1)^{d+1}.
+$$
+Comparison of the coefficients in degree $2q-2$ gives $w=v$ when $d<2q-2$ and $w=v+1$ when $d=2q-2$. In the latter case $r=2q-3\ge1$, so $H(-\lambda_i)>\lambda_i^{2q-2}$. Interpolation of $h^{q-1}$ gives $\sum_i\xi_i^{q-1}/Q'(\xi_i)=1$. Cauchy–Schwarz with $\sum_i\alpha_i=1$ now yields
+$$
+-v>\sum_i\frac{\lambda_i^{2q-2}}{\alpha_iQ'(\xi_i)^2}
+\ge \left(\sum_i\frac{\xi_i^{q-1}}{Q'(\xi_i)}\right)^2=1 .
+$$
+Thus $v+\gamma w$ has the sign of $v$ for every $\gamma>0$.
+
+Let $z=\sqrt{\tau s}$, $x=e^{-z}$, $y=e^{-2\ell z}$, $c=D_\ell/2$, $h=h_\ell(s)$, and $K=d_\ell f^{-1}$. For real $s>0$, the normalized tip response on the fixed direction $e$ is the scalar
+$$
+r_\ell(s,u)=b_\ell+a_\ell^2 f^{-1}\frac{P_u(h)}{Q_u(h)+K P_u(h)} .
+$$
+It results from the lead delivering $a_\ell$ times the tip load minus $d_\ell$ times the old port temperature to the core, and the tip temperature being $b_\ell$ times the tip load plus $a_\ell$ times the old port temperature. With $Z_0=Q(h)+K P(h)$ and $Z_1=V(h)+K U(h)$, cross multiplication cancels the two terms involving $K P P_u$ and gives
+$$
+r_\ell(s,u)-r_\ell(s,0)=a_\ell^2 f^{-1}\frac{uH(h)}{Z_0(Z_0+uZ_1)} .
+\tag{18.1}
+$$
+The block on $e^\perp$ is common to all laws, both for the response and for the heat matrix by (6.4).
+
+The hyperbolic factors in (18.1) satisfy
+$$
+h=c x^{-1}(1-x)^2,\qquad
+K=\frac{\kappa}{2}x^{-1}(1-x^2)\frac{1-y}{1+y},\qquad
+a_\ell^2 f^{-1}=\frac{2}{z}y x^{-1}\frac{1-x^2}{(1+y)^2}.
+$$
+Write $Z_0=x^{-q}F_0(x,y)$, $Z_1=x^{-(q-1)}F_1(x,y)$ and $H(h)=x^{-d}F_H(x)$. These functions are analytic near the origin and
+$$
+F_0(0,0)=c^q+\frac{\kappa}{2}c^{q-1}>0,\quad
+F_1(0,0)=c^{q-1}\left(v+\frac{\kappa}{2c}w\right),\quad
+F_H(0)=c^d>0 .
+$$
+In particular $F_1(0,0)$ has sign $(-1)^{d+1}$. Thus the response difference is $z^{-1}y x^{2q-1-d}$ times a function holomorphic in $(u,x,y)$ near the origin. Its $k$th Taylor coefficient in $u$, for $k\ge1$, is
+$$
+[u^k](r_\ell(s,u)-r_\ell(s,0))
+=B_k z^{-1}y x^{2q-1-d+k-1}W(x,y)G(x,y)^{k-1},
+\quad
+B_k=\frac{2F_H(0)}{F_0(0,0)^2}
+       \left(-\frac{F_1(0,0)}{F_0(0,0)}\right)^{k-1},
+\tag{18.2}
+$$
+where
+$$
+W=\frac{1-x^2}{(1+y)^2}\frac{F_H(x)}{F_H(0)}
+       \left(\frac{F_0(0,0)}{F_0(x,y)}\right)^2,
+\qquad
+G=\frac{F_1(x,y)}{F_1(0,0)}\frac{F_0(0,0)}{F_0(x,y)} .
+$$
+Both $W$ and $G$ equal one at the origin. The coefficient $B_k$ has sign $(-1)^{d(k-1)}$.
+
+*Gaussian inversion and dominance at fixed age.* For $L>0$ the Gaussian integral gives
+$$
+\int_0^\infty e^{-st}\frac{e^{-\tau L^2/(4t)}}{\sqrt{\pi\tau t}}\,dt
+=\frac{e^{-L\sqrt{\tau s}}}{\sqrt{\tau s}}\qquad (s>0).
+\tag{18.3}
+$$
+Expand the holomorphic factor of $z^{-1}y x^{2q-1-d}$ from (18.1) in $x,y$. On a fixed smaller closed parameter disk in $u$, its coefficients are holomorphic on a neighborhood of the disk and bounded by $C R^{-m-n}$ for some $R>0$. Each term has length $2\ell+2q-1-d+m+2\ell n$ for $m,n\ge0$. Since the increment is at least $\min(1,2\ell)(m+n)$, the resulting Gaussian series converges absolutely and uniformly on the closed parameter disk and each compact positive age interval. The series of exponentially weighted absolute integrals is finite for all sufficiently large real $s$, by (18.3) and $e^{-\sqrt{\tau s}},e^{-2\ell\sqrt{\tau s}}<R$. For real physical $u$, the actual scalar heat $A_t(u)=e^\top\widehat H_{\rm tip}(t;u)e$ is continuous for $t>0$. It is nonnegative by its spectral representation, with finite Laplace integral $r_\ell(s,u)$ for $s>0$ by the trace form argument of Theorem 1.1. Its difference at $u$ and zero is therefore exponentially integrable in absolute value. Uniqueness of the Laplace transform identifies $A_t(u)-A_t(0)$ with the Gaussian series at every $t>0$. Normal convergence gives a holomorphic germ in $u$ and justifies extraction of its Taylor coefficients.
+
+Let $L_k=2\ell+2q-1-d+k-1\ge 2\ell+k$ and write $W G^{k-1}=\sum_{m,n\ge0}c_{mn}^{(k)}x^my^n$. On the bidisk of radii $\delta/k$ for sufficiently small fixed $\delta>0$, $W$ is bounded and $|G|\le 1+C\delta/k$. Cauchy's estimate therefore gives
+$$
+c_{00}^{(k)}=1,\qquad |c_{mn}^{(k)}|\le C_1(k/\delta)^{m+n}
+$$
+with $C_1$ independent of $k,m,n$. By (18.2)–(18.3),
+$$
+[u^k]\bigl(A_t(u)-A_t(0)\bigr)=
+\frac{B_k}{\sqrt{\pi\tau t}}
+\sum_{m,n\ge0} c_{mn}^{(k)}
+   \exp\!\left[-\frac{\tau(L_k+m+2\ell n)^2}{4t}\right].
+\tag{18.4}
+$$
+The pair $(0,0)$ uniquely gives the shortest length for each $k$. If $2\ell$ is rational, different pairs can give the same larger length. The absolute estimates apply to the individual terms and hence also to any grouping by length. Relative to the absolute value of the $(0,0)$ term, the absolute sum of all the other terms is at most
+$$
+C_1\sum_{m+n>0}
+  \left(\frac{k}{\delta}e^{-\tau L_k/(2t)}\right)^m
+  \left(\frac{k}{\delta}e^{-\tau\ell L_k/t}\right)^n .
+$$
+Both geometric ratios tend to zero as $k\to\infty$ for every fixed finite $t>0$ and every fixed $\ell>0$. Thus the coefficients in (18.4) are nonzero for all sufficiently large $k$ at every base law and age. In particular $A_t$ is nonconstant on each local physical pencil preserving the frequencies and $\rho$.
+
+*Analytic rank and adaptive recovery.* At fixed positive $\ell$, the edge intervals and continuous edgewise $H^1$ form domain are fixed. Near any real model the positive edge conductivities are analytic in the law and extend to complex parameters. On the contour of (6.4) a small complex perturbation changes the shifted form by a uniformly small relative amount in the base energy-plus-$|s|$-mass norm. Rotation by $e^{-i\arg(s)/2}$ gives coercivity at the real base and keeps a uniform positive coercivity constant after shrinking the parameter neighborhood. The tip traces are bounded in the same norm for $|s|\ge1$. The inverse form operator is locally holomorphic by its Neumann series, and the resulting tip response is uniformly bounded on the contour. Exponential decay on the rays makes (6.4) locally holomorphic in the law for every positive age, with the heat and its law derivatives continuous in positive age by local domination.
+
+A frozen frequency fiber is relatively open in its affine coefficient space and has dimension $2q-1-r\ge2$. On each connected component the nonconstant pencil gives a point where $dA_t$ is nonzero on a tangent direction annihilated by $d\rho$. Since $\rho$ is a submersion on the fiber, $(\rho,A_t)$ has rank two there. Some analytic two-row minor is therefore nontrivial on that component, and the set where the pair drops rank has intrinsic volume zero. The components are countable.
+
+Fix the seed and replay the frequency protocol as in §8, using the unseen scalar orders and caching repeats. If the frequency stage terminates early, pad to $2q-3$ orders at fresh shifts and retain the original stop decision and chosen age. The replay and padding use frequency data alone, with the cache-only replay convention of §8 for infinite transcripts with finitely many acquisitions. Conditional on the padded numerical history, (8.3) gives an intrinsic density on the frozen fiber and fixes the presence or absence of heat and the age on the heat branch. On that branch the pushforward by $(\rho,A_t)$ is absolutely continuous in the plane. This follows by covering its regular set by countably many submersion charts and integrating in the remaining local coordinates. The estimator is a Borel function of the scalar heat and frozen history because the complementary heat block is common to the family. Its graph in the plane has measure zero. On the branch without heat a level of $\rho$ is already null by submersion. These are Borel events of the history and model. The coarea kernels of §8 and Fubini give probability zero, first for the fixed seed and then jointly with the independent seed.
+
+For each deterministic policy, at almost every encountered model both scalars are regular as a pair on the frequency fiber on the heat branch. There $\rho$ varies locally at a fixed heat value. Without heat it varies locally on the frequency fiber itself. The resulting arbitrarily close siblings are physical and replay the original full transcript, including the chosen age, by equality of the scalar prefixes and heat when present. Equation (8.1) converts the variation of $\rho$ into different ordinary dissipation. Multiplication by $C_*$ gives the equilibrium-normalized result. Full DC admittance determines the prescribed balanced-load dissipation by its inverse on the balanced subspace. $\square$
+
+This extension uses the pinned physical and full-frequency constructions and extends the terminal experiment of §13 to the stated positive lengths. The ordinary proof was independently audited from *proof.txt* (SHA-256 093c39b283ff317a47b0b16652423011f9bb9c02563c9a6a314e3b7988470c83). [§6](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L178-L283) · [§8](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L293-L373) · [§13](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L477-L507)
+

@@ -1,0 +1,8 @@
+## 17. Physical scope and sources of the mixed-fiber minima
+
+The parameters, conductance lift and stationary-age construction come from the pinned Theory PR #151, commit b3890d29b8998acb2b9355633432530f8e8f564d. The curvature argument extends Proposition 14.1 using Theorem 1.1 for the zero-length heat series and §6 for the lead transfer, contour and steady pairing. [Theorem 1.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L15-L47) · [§6](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L178-L283) · [Proposition 14.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L509-L533)
+
+The result is local in the ordered two-atom family of passive equilateral Kirchhoff cores with proportional leads and fixed total heat capacity. Each fiber fixes one positive Laplace shift and one exact impulse heat age in its own schedule, using full matrices at every lead tip. The DC target is dissipation for the prescribed balanced current.
+
+This extension is a repository-derived mathematical proof. Codex audited the research draft proof.txt, with SHA-256 4861e6f61dc66af1fe5cc1370c3de1529a405ae08c89d6ef1ff0c7cd9e27e1b3 and prepared the append from that audit.
+

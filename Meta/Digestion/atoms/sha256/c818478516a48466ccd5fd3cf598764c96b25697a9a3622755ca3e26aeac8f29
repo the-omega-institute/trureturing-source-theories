@@ -1,0 +1,104 @@
+**Theorem 16.1 (Two nondegenerate DC minima at one model).** In the two-atom family of Proposition 14.1 there exist one strictly positive passive Kirchhoff model with a common lead length $\ell>0$, one positive Laplace shift $s_0$, and two ages $t_-$ and $t_+$. With the lift parameter $D$ and the age scale $u=2t/D$ of that proposition, $2t_-/D\in(3/4,9/10)$ and $2t_+/D\in(3,4)$. For each of the two schedules $(s_0,t_\pm)$, the full frequency matrix and full impulse heat matrix are measured at all degree-one tips. In the physical law chart the joint observation map has rank two at the model, and ordinary DC dissipation for the prescribed nonzero balanced current has a nondegenerate strict local minimum there on the corresponding one-dimensional observation fiber. The same holds for equilibrium-normalized dissipation. In every regular $C^2$ local fiber coordinate $z$ centered at the model, either dissipation $E$ satisfies $E(z)=E(0)+c z^2+o(z^2)$ with $c>0$. Each sufficiently small positive increment $\eta$ has exactly two preimages in a sufficiently small fiber neighborhood, with coordinates $z_\pm=\pm\sqrt{\eta/c}+o(\sqrt{\eta})$.
+
+*Proof.* Use the fixed design masses $M$, port inclusion $J$, nonzero balanced current $j$, and $Q=M^{-1/2}J$ of §§1 and 6. Set $\tau=1$, take two hidden vertices, and choose $\Lambda>1$. Use ordered probability laws $\mu=p\delta_a+(1-p)\delta_b$ with $0<p<1$ and $0<a<b<\Lambda$. For a scalar function $k$ write $M_k=\int k\,d\mu$. The base law has $p=1/2$, $a=1$, and $b=1+\delta$ for a small $\delta>0$ to be chosen. Realize the law at $v=Qj/\|Qj\|$ by the smooth Householder construction of §6. Writing $w=M^{1/2}\mathbf{1}/\|M^{1/2}\mathbf{1}\|$, the deviation of the normalized core Laplacian from $I-ww^\top$ has norm $\max(|a-1|,|b-1|)$. Keep this strictly below $\min_{i\ne k}w_iw_k$. Then each off-diagonal of the normalized Laplacian is strictly negative, so mass congruence yields a strictly positive complete core. These inequalities, the spectral cap and the weight and atom-order inequalities hold on a compact neighborhood of the base law once $\delta$ is chosen small enough.
+
+*Zero-length rank and the fourth derivative.* Choose a large $D>4\Lambda$. Fix $s_0=\operatorname{arcosh}^2(1+1/D)$ and use $t=Du/2$. At $\ell=0$ the scalar rows for DC, frequency, and heat can be taken to be
+$$
+f(x)=\frac1x,\qquad g(x)=\frac1{x+1},\qquad
+H_D(x,u)=\frac D2\Phi_{Du/2}(x).
+$$
+Include the constant row $1$ for mass. Theorem 1.1 gives the heat series
+$$
+H_D(x,u)=\sum_{k\in\mathbb Z}
+  \exp\!\left[-\frac{Du}{2}\bigl(\theta_D(x)+2\pi k\bigr)^2\right],
+\qquad \theta_D(x)=\arccos(1-x/D).
+$$
+On a small complex disk about $1$ the branch positive on the real interval satisfies $\theta_D(x)^2=2x/D+O(D^{-2})$. For $k\ne0$ the real parts of the shifted squares are bounded below by a positive constant times $k^2$ for large $D$. Hence the tail is exponentially small in $D$, uniformly for $u$ in compact positive intervals. The principal term converges to $h(x)=e^{-ux}$ uniformly on the disk. Cauchy's estimates on a smaller disk give convergence through four $x$ derivatives.
+
+In the limiting Wronskians at $x=1$, expand along the constant column and divide derivative row $k$ by $(-1)^k k!$ and each other column by minus its first derivative at $1$. The normalized matrix from $(1,f,g,h)$ and the determinant from $(1,g,h)$ are
+$$
+\begin{pmatrix}
+1&1&1\\
+1&1/2&u/2\\
+1&1/4&u^2/6
+\end{pmatrix},
+\qquad
+\frac{u-1}{2}.
+$$
+The displayed matrix has determinant $-(2u^2-9u+6)/24$. Its simple roots $u_\pm^{(0)}=(9\pm\sqrt{33})/4$ lie in the interiors of the two prescribed intervals. All normalization factors have fixed nonzero sign. Take small disjoint closed brackets $J_\pm$ about the roots inside these intervals. The limiting augmented determinant changes sign across each bracket, and the observation Wronskian is nonzero throughout both brackets.
+
+For the finite $D$ problem define the residual $F=f-A-Bg-C H_D(\cdot,u)$ by the three conditions $F(a)=F'(a)=F(b)=0$. Replacing the last condition by
+$$
+\frac{F(b)-F(a)-\delta F'(a)}{\delta^2}=0
+$$
+gives a system whose rows converge to value, first derivative, and half the second derivative at $1$ as $\delta\downarrow0$. Its limiting determinant after $D\to\infty$ is a nonzero multiple of the observation Wronskian. In this limit the coefficients of the normalized $g,h$ columns matching the first two normalized derivative rows of $f$ are $(u-2)/(u-1)$ and $1/(u-1)$. The fourth derivative residual in the same normalization is
+$$
+\frac{F^{(4)}(1)}{24}
+=1-\frac{u-2}{8(u-1)}-\frac{u^3}{24(u-1)}
+=\frac{21u-18-u^3}{24(u-1)}.
+$$
+Here $-f'(1)=1$. At either limiting root, the relation $2u^2-9u+6=0$ reduces this to $(5u-6)/(32(u-1))$. At the lower root the numerator and denominator are both negative, and at the upper root both are positive. Shrink $J_\pm$ so the limiting fourth derivative at $1$ has a positive lower bound on their union. Invertibility of the interpolation system and the convergence through four derivatives then give $F^{(4)}>0$ on $[a,b]$ for every $u\in J_-\cup J_+$, for all sufficiently large fixed $D$ and then sufficiently small $\delta>0$.
+
+To track rank at these same parameter choices, use rows $(1,g,H_D,f)$ and let $V(x)$ be their column of values. In the independent-weight chart the Jacobian columns at the base are $V(a),pV'(a),V(b),(1-p)V'(b)$. Factor the positive weights from the derivative columns. Replace $V(b)$ by $V(b)-V(a)-\delta V'(a)$ and replace $V'(b)$ by $V'(b)-V'(a)$ minus $2/\delta$ times the new third column. The leading terms of the new columns are $\delta^2 V''(a)/2$ and $\delta^2 V'''(a)/6$. Thus the augmented determinant is $p(1-p)\delta^4 W_4/12+O(\delta^5)$, and the minor of the first three rows on the first three columns is $p\delta^2 W_3/2+O(\delta^3)$. The Wronskians $W_4,W_3$ are those of the four and three rows at $1$, with errors uniform on the brackets at fixed $D$. In the fixed-mass chart $(p,a,b)$ these are the determinant of $d(M_g,M_{H_D},M_f)$ and the $(p,a)$ minor of $d(M_g,M_{H_D})$, respectively. Indeed, subtract the second weight column from the first and expand the mass row at the second weight column. The heat convergence and the divided differences preserve the endpoint sign changes and the nonvanishing minor for sufficiently large $D$ and sufficiently small $\delta$. Fix one such pair $D,\delta$ satisfying the physical inequalities as well.
+
+*Zero-length curvature.* At a zero of the augmented determinant the DC row is a linear combination of the three rows consisting of mass and the two observations. Its coefficients $A,B,C$ are determined by the first three columns, so the remaining column gives $F'(b)=0$. Both atoms are now double zeros of $F$. The endpoint curvatures have the exact expressions
+$$
+\begin{aligned}
+F''(a)&=\delta^2\int_0^1 r(1-r)^2 F^{(4)}(a+\delta r)\,dr,\\
+F''(b)&=\delta^2\int_0^1 r^2(1-r) F^{(4)}(a+\delta r)\,dr .
+\end{aligned}
+$$
+To see this, integrate the fourth derivative of $r\mapsto F(a+\delta r)$ against each cubic weight by parts. The weights vanish at both endpoints, and the function and its first derivative vanish there. The endpoint derivatives of the first weight are $1,0$, and those of the second are $0,-1$, leaving precisely the indicated second derivatives after rescaling. Both integrals are strictly positive.
+
+Along the observation fiber at this age, $M_f-M_F=A+B M_g+C M_{H_D}$ is constant, with the coefficients evaluated at the stationary law and held fixed. For any regular parametrization of the fiber, differentiating twice there gives
+$$
+\frac{d^2 M_f}{dz^2}
+=p F''(a)\left(\frac{da}{dz}\right)^2
+ +(1-p)F''(b)\left(\frac{db}{dz}\right)^2.
+$$
+Terms involving $F$ and $F'$ vanish at the two atoms. If both atom velocities vanish, the fixed frequency moment gives $(g(a)-g(b))\,dp/dz=0$. The two atoms are distinct and $g$ is strictly decreasing, so the whole tangent would vanish. The displayed curvature is therefore positive at every stationary age in the two brackets at zero length.
+
+*Continuation for the actual tip heat matrix.* Keep $D$, $s_0$, and the base law fixed. Attach to each old port $i$ a lead of common length $\ell$, conductivity $\kappa m_i$ for a fixed $\kappa>0$, and heat capacity density $\kappa m_i$. As in §6 use $D_\ell=D-2\kappa\ell\sum_{i\in B}m_i/\sum_i m_i$. For small $\ell$ it exceeds $4\Lambda$ and the core loop conductivities $(D_\ell m_i-L_{ii})/2$ are uniformly positive on the chosen law neighborhood. The capacity of the leads exactly compensates the reduction in core capacity, leaving $C_* =D\sum_i m_i/2$. The tips are precisely all degree-one vertices. Each lead carries the imposed current at its tip in the steady problem. Equation (6.1) and the steady formula in §6 give the following scalar coordinates for the frequency observation and the ordinary dissipation:
+$$
+G_\ell=\int \frac{d\mu(x)}{x+h_\ell(s_0)},\qquad
+E_\ell=\|Qj\|^2 M_f+\ell\sum_{i\in B}\frac{j_i^2}{\kappa m_i},
+\qquad
+h_\ell(s)=D_\ell\bigl(\cosh\sqrt{s}-1\bigr).
+$$
+In (6.2) the scalar response is a strictly increasing function of $G_\ell$ at $s_0>0$. Its derivative is $a_\ell^2 f_{\rm lift}(s_0)^{-1}/(1+d_\ell n)^2>0$, where $f_{\rm lift}(s)=\sqrt{s}/\sinh\sqrt{s}$. The law-dependent part of the normalized response is in the fixed direction $ee^\top$, where $e=J^\top v$. Equation (6.4) gives the same fixed direction for differences of heat matrices. Thus the full matrices at fixed length and age have exactly the local fibers of
+$$
+O_{\ell,u}=\left(G_\ell,\frac D2 e^\top\widehat H_{\rm tip}(Du/2)e\right).
+$$
+The fixed mass congruence and inversion of a positive definite response preserve these fibers and the observation rank when frequency is read as admittance. At zero length the second scalar coordinate is $M_{H_D}$.
+
+We establish continuity of $O_{\ell,u}$ and its first two law derivatives down to $\ell=0$, uniformly on the compact age brackets and a compact law neighborhood. Let $y=(p,a,b)$ and use the sector $|s|\ge1$, $|\arg s|\le\theta$ with $\pi/2<\theta<\pi$. For the weak form use the norm with square equal to the energy plus $|s|$ times the mass norm squared. After rotation by $e^{-i\arg(s)/2}$ the real part of the shifted form bounds this norm squared below by a factor $\cos(\theta/2)$. Old-port traces are uniformly bounded in this norm by using fixed core intervals. By (6.1) the matrix $T$ is the old-port trace response on the augmented graph with no tip load. Tip traces are bounded as well by the lead estimate in §6.
+
+The core coefficients are smooth in $y$. The length dependence on the core is an additive affine term in each loop coefficient, independent of $y$. For the core, all form derivatives up to two law derivatives and one length derivative, including mixed derivatives of these orders, are therefore bounded relative to the same energy-plus-mass norm. For the augmented form at a fixed length the analogous law derivatives have uniform bounds, since the lead coefficients are independent of $y$. Applying the inverse derivative identity to the coercive form operators, and then taking traces, gives
+$$
+\partial_y^\beta N,\quad
+\partial_y^\beta\partial_\ell N,\quad
+\partial_y^\beta T=O(1),\qquad |\beta|\le2,
+$$
+where $\beta$ is a law multi-index. Each differentiated inverse is a sum of products of bounded inverses and bounded differentiated forms in the form norm and its dual. The length derivatives here use the fixed core domain.
+
+With the transfer factors of (6.1), write $P=(I+d_\ell N)^{-1}=I-d_\ell T$. The sector bounds for $\tanh$ and $\operatorname{sech}$ give $d_\ell=O(|s|^{1/2})$, $\partial_\ell d_\ell=O(|s|)$, $\partial_\ell(a_\ell^2)=O(|s|^{1/2})$, and $\partial_\ell b_\ell=O(1)$. Consequently $P$ and its first two law derivatives are $O(1+|s|^{1/2})$. Using
+$$
+\partial_\ell T=P(\partial_\ell N)P-(\partial_\ell d_\ell)T^2
+$$
+and differentiating in $y$ gives at most two factors of order $1+|s|^{1/2}$ per product in the first term. Substitution in (6.1) gives the uniform estimate
+$$
+\bigl\|\partial_y^\beta\partial_\ell\widehat R_{\rm tip}(s)\bigr\|
+\le C(1+|s|),\qquad |\beta|\le2 .
+$$
+At each point on the contour of (6.4), (6.1) gives joint continuity down to $\ell=0$ with the collapsed-core interpretation there. On its rays the last estimate times the heat exponential is bounded by $C(1+\rho)e^{t_{\min}\rho\cos\theta}$ with $\rho=|s|$ and $t_{\min}>0$ the least age used. The finite connecting arc has a uniform bound. The same argument bounds the tip resolvent and its first two law derivatives there, either by trace and coercivity or by (6.1). Differentiation under (6.4) and dominated convergence yield the required continuity and uniform $O(\ell)$ differences from zero length for the heat matrix and its first two law derivatives. The positive real frequency formula gives the corresponding continuity for $G_\ell$.
+
+*Persistence of the minima.* The observation minor on $(p,a)$ stays nonzero at the base law on both brackets, and the determinant of $d(O_{\ell,u},M_f)$ retains opposite endpoint signs on each bracket for small $\ell$. At each such length the determinant has an interior zero in each bracket. At a zero the observation rank is two and $dM_f$ vanishes on its one-dimensional kernel. Use $b$ as a local coordinate on the exact observation fiber through the base law. If $B_0$ denotes the $(p,a)$ observation Jacobian and $\xi$ is the fiber tangent with last coordinate one, the $(p,a)$ components of the velocity and acceleration are
+$$
+-B_0^{-1}\partial_b O_{\ell,u},
+\qquad
+-B_0^{-1}d_y^2O_{\ell,u}[\xi,\xi].
+$$
+Thus the fiber second derivative of $M_f$ at the base varies continuously with $\ell$ and $u$. If nonpositive curvature occurred at stationary ages for arbitrarily small positive lengths, compactness would give a limit age in one bracket with zero augmented determinant at zero length and nonpositive curvature. This contradicts the zero-length curvature identity. Therefore one sufficiently short positive length works at both stationary ages, for the same base law and shift. The two ages are distinct because their scaled brackets are disjoint. The steady formula for $E_\ell$ and multiplication by the common capacity $C_*$ preserve positivity of the curvature.
+
+A regular change of fiber coordinate at a stationary point multiplies the Hessian by the square of its nonzero first derivative. Taylor's theorem gives the asserted quadratic expansion and $E'(z)=2cz+o(z)$. The derivative signs on the two sides give the two nearby preimages of every sufficiently small positive increment. Inverting the quadratic expansion on these branches gives their stated displacement. $\square$
+
