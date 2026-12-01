@@ -1,0 +1,155 @@
+## Scalar reduction and exact Gaussian asymptotics
+
+Put $z=\sqrt{\tau s}$ and $f=z/\sinh z$ for $s>0$. On an interval
+of length $a$ and conductivity $c$ the Laplace-domain endpoint flux
+matrix has diagonal $c z\coth(az)$ and off-diagonal
+$-c z\,\operatorname{csch}(az)$. This follows by solving $u''=z^2u$
+with the two endpoint values. Summing on the core edges and loops
+gives $f(L+h(s)M)$. In mass-normalized coordinates the old-port
+response is therefore $N=f^{-1}J^\top(S+hI)^{-1}J$. The projection of
+$Jx$ onto $W$ is $(e^\top x)v$. Thus $N$ reduces the line spanned by
+$e$ and its orthogonal complement, with variable scalar
+$n=f^{-1}m_\theta(h)$ on that line and common complementary block.
+
+The normalized lead coefficients are
+$$
+a_\ell=\operatorname{sech}(\ell z),\qquad
+b_\ell=\frac{\tanh(\ell z)}{\kappa z},\qquad
+d_\ell=\kappa z\tanh(\ell z).
+$$
+If the normalized tip current is $I_{\rm tip}$ and the old-port
+temperature is $X$, elimination on the lead gives tip temperature
+$b_\ell I_{\rm tip}+a_\ell X$ and current
+$a_\ell I_{\rm tip}-d_\ell X$ into the core. Consequently
+$\widehat R_\theta=b_\ell I_p+a_\ell^2 N(I_p+d_\ell N)^{-1}$. Its
+scalar on $e$ is $b_\ell+a_\ell^2 n/(1+d_\ell n)$, with positive
+derivative in $m_\theta(h)$. Since $h'(s)>0$, taking derivatives
+at a positive shift gives an invertible triangular change between
+the two scalar prefixes. Full matrix prefixes give and are
+reconstructed from these scalars and the known complementary block.
+The response is positive definite at $s>0$ by the shifted energy form
+and independence of the tip traces. Matrix Taylor inversion exchanges
+response and admittance prefixes. All these conversions are Borel.
+
+For the nonnegative form operator $\mathsf A$ and mass-normalized
+tip trace $\mathsf C$, set $U=\mathsf C(\mathsf A+1)^{-1/2}$. The
+edge trace inequality makes $U$ bounded. The response and heat are
+the trace spectral multipliers $U(\mathsf A+1)(\mathsf A+s)^{-1}U^*$
+and $U(\mathsf A+1)e^{-t\mathsf A}U^*$. The positive-time heat is
+continuous, its scalar diagonal entries are nonnegative, and its
+Laplace transform is the response by integration of the spectral
+multipliers. The normalized heat difference of any two laws therefore
+lies in the span of $ee^\top$, by Laplace uniqueness and continuity.
+In physical coordinates the corresponding fixed direction is
+$M_B^{-1/2}ee^\top M_B^{-1/2}$.
+
+For a fixed schedule with distinct transformed shifts $u_l=h(s_l)$
+and lengths $b_l$, set $\Pi_r(u)=\prod_l (u-u_l)^{b_l}$, with $\Pi_0=1$
+when the prefix is empty.
+For two laws sharing the exact prefixes,
+$$
+H=P_1 Q_0-P_0 Q_1
+   =\Pi_r\sum_{j=0}^{k-1}\beta_j u^j.
+\tag{4}
+$$
+Indeed, $Q_i(u_l)>0$, so contact of the law transforms to order $b_l$
+is equivalent to divisibility of $H$ by $(u-u_l)^{b_l}$, and the
+leading coefficients cancel to give $\deg H\le d-1$.
+Equation (1) gives the exact difference
+$$
+\mathcal D_1-\mathcal D_0
+    =\frac{\gamma \Pi_r(0)}{Q_0(0)Q_1(0)}\beta_0 .
+\tag{5}
+$$
+The absolute multiplier is bounded above and away from zero on
+$\mathcal B^2$ uniformly over the stated compact range of shifts.
+
+For this pair of laws keep the denominators fixed. With $K=d_\ell/f$,
+the scalar response difference is
+$$
+\frac{a_\ell^2}{f}\,
+\frac{H(h)}{(Q_0(h)+KP_0(h))(Q_1(h)+KP_1(h))}.
+\tag{6}
+$$
+The column for $\Pi_r(u)u^j$ can be inverted directly. Put
+$$
+x=e^{-z},\quad y=e^{-2\ell z},\quad c_0=D/2,\quad
+X=c_0(1-x)^2,\quad Y=\frac{\kappa}{2}(1-x^2)\frac{1-y}{1+y}.
+$$
+Then $h=X/x$, $K=Y/x$ and
+$a_\ell^2/f=2yx^{-1}(1-x^2)/(z(1+y)^2)$. Define
+$$
+F_i(x,y)=x^q\bigl(Q_i(X/x)+(Y/x)P_i(X/x)\bigr),\qquad
+F_*=c_0^q+(\kappa/2)c_0^{q-1}.
+$$
+Both $F_i$ are analytic at the origin with common value $F_*>0$.
+Since the physical polynomial coefficients are bounded, a common
+closed bidisk of radius $R>0$ has $|F_i-F_*|\le F_*/2$
+for all models. Thus the column in (6) is
+$C_jz^{-1}y x^{d-r-j}W_j(x,y)$, where
+$$
+C_j=\frac{2c_0^{r+j}}{F_*^2},\qquad
+W_j=\frac{1-x^2}{(1+y)^2}
+ \frac{X^j\prod_l(X-u_l x)^{b_l}}{c_0^{r+j}}
+ \frac{F_*^2}{F_0F_1}.
+$$
+Its Taylor coefficients $w_{j,mn}$ satisfy $w_{j,00}=1$ and
+$|w_{j,mn}|\le C R^{-(m+n)}$ by Cauchy's estimate, uniformly in the
+model pair and bounded shift lists of total order $r$. The estimate
+allows roots to approach each other and also allows repeated roots.
+At a repeated shift the informative order is the length of the
+actual prefix supplied there.
+
+For a length $v'>0$ the Gaussian Laplace identity is
+$$
+\mathcal L\!\left[(\pi\tau t)^{-1/2}
+                  e^{-\tau(v')^2/(4t)}\right](s)
+=z^{-1}e^{-v'z}.
+$$
+It follows from the Gaussian integral, or by differentiating with
+respect to $v'$ and integrating by parts in $t$. Hence with
+$$
+L_j=2\ell+d-r-j,\qquad A_j=\frac{\tau L_j^2}{4},\qquad b=1/t,
+$$
+the exact heat column for (6) is
+$$
+\begin{aligned}
+K_j(t)&=C_j(\pi\tau t)^{-1/2}e^{-A_j/t}(1+R_j(b)),\\
+R_j(b)&=\sum_{m+n>0} w_{j,mn}
+ \exp\!\left[-\frac{\tau}{4}
+ ((L_j+m+2\ell n)^2-L_j^2)b\right].
+\end{aligned}
+\tag{7}
+$$
+In particular $A=A_0$ in (3). The Gaussian series converges normally
+on compact positive-time intervals, since its lengths grow
+at least linearly in $m+n$. At sufficiently large real $s$ the
+absolute Laplace integrals sum by the double geometric series in
+$e^{-z}/R$ and $e^{-2\ell z}/R$. The physical scalar heat has a finite
+exponentially weighted absolute integral by its trace spectral
+representation. Uniqueness of the Laplace transform identifies the
+physical heat difference with $\sum_j\beta_j K_j(t)$ for all $t>0$.
+
+For every fixed nonnegative integer $M$, there is $c_1>0$ such that
+$$
+\max_{0\le i\le M}|R_j^{(i)}(b)|=O(e^{-c_1 b})
+\quad (b\longrightarrow\infty)
+\tag{8}
+$$
+uniformly in the same parameters. Indeed, $L_j\ge2\ell+1$, so the
+exponent gap for $m+n>0$ is at least
+$\frac{\tau}{2}(2\ell+1)\min(1,2\ell)(m+n)$. Differentiation multiplies
+by a fixed power of that gap, which is absorbed by half the
+exponential decay for $b\ge1$. The remaining geometric series gives
+(8). Normal convergence on a small complex coefficient neighborhood
+of any model and on compact subsets of $\operatorname{Re}(1/t)>0$
+also gives local joint analyticity of the scalar heat response in
+the model and positive age, by using (6) with a fixed base law and
+the empty prefix. The heat of that base law is analytic in positive
+time by the trace spectral formula. For a coefficient tangent
+$(U,V)$ along a frequency level with $UQ-PV=\Pi_r\sum_j\beta_j u^j$,
+the difference numerator along
+the affine line in that direction is exactly the displacement times
+$UQ-PV$. Passing to the derivative gives (7) with the two denominators
+equal. Thus (7)–(8) also hold for all the tangent columns.
+

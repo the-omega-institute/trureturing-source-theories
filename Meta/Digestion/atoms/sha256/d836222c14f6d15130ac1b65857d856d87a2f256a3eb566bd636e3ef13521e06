@@ -1,0 +1,24 @@
+**Theorem 2 (Exact early measurements).** Fix any compact range of
+transformed shifts in $(0,\infty)$. There is $T_1>0$ such that every
+frozen schedule of $r$ frequency orders from that range and $h$
+distinct heat ages in $(0,T_1]$, with $r+h\le d-1$, has differential
+rank $r+h$ at every $\theta\in\Omega$. Augmenting by $\mathcal D$
+raises the rank by one. In the noiseless experiment every Borel
+causal policy of total informative order at most $d-1$ has zero
+exact-success probability for $\mathcal D$ under every absolutely
+continuous probability law on $\Omega$ and an independent seed.
+Frequency orders and heat ages may be interleaved. The conclusion
+includes a fixed frequency schedule followed by at most $k-1$ distinct
+heat ages. Upon prescribing the numerical values of a fixed prefix,
+the zero-success assertion holds for a prior with intrinsic density
+on its smooth level in $\Omega$. For each frozen seed and each physical
+baseline, arbitrarily close physical models give the same entire
+transcript and different dissipation.
+
+For a prescribed frequency schedule of order $r\le d-1$, any
+$k=d-r$ distinct ages in $(0,T_1]$ together with that schedule
+determine the entire law by a Borel decoder. Both exact statements
+allow arbitrarily small spacings. For any individual fixed positive
+frequency schedule a compact range can be chosen to contain its
+transformed shifts.
+

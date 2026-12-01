@@ -1,0 +1,5 @@
+source_id = "metric-graph-causal-heat-horizons"
+path = "docs/develop/theory/METRIC_GRAPH_CAUSAL_HEAT_HORIZONS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

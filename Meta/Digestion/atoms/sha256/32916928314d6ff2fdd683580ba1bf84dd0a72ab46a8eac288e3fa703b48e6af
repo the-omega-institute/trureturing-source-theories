@@ -1,0 +1,147 @@
+## Proof of Theorem 1
+
+At the stated ages the exact spacings are
+$$
+t_i-t_l=\frac{(\zeta_l-\zeta_i)T^2}
+                  {(1+\zeta_i T)(1+\zeta_l T)}\quad(i<l).
+$$
+Let $\mathsf M_{ij}=K_j(t_i)$ and $\mathsf V_{ij}=e^{-A_j\zeta_i}$,
+with $j=0,\ldots,k-1$. After dividing each row by
+$(\pi\tau t_i)^{-1/2}$ and each column by $C_j e^{-A_j/T}$, the
+matrix is $\mathsf V+O(e^{-c_1/T})$. Distinct real exponentials form a
+Chebyshev system. One can factor the first exponential, differentiate,
+and apply Rolle inductively to see that a nonzero combination of $k$
+of them has at most $k-1$ distinct zeros. Thus $\mathsf V$ is
+invertible. In particular, for $\zeta_i=(i-1)\zeta$ and $\zeta>0$ it
+is the ordinary Vandermonde matrix on $e^{-\zeta A_j}$.
+The exact leading determinant and row giving $\beta_0$ are
+$$
+\begin{aligned}
+\det\mathsf M&\sim(\pi\tau T)^{-k/2}
+ \Bigl(\prod_j C_j\Bigr)\det\mathsf V\,e^{-\sum_j A_j/T},\\
+e_0^\top\mathsf M^{-1}
+&=\frac{\sqrt{\pi\tau T}}{C_0}\,e^{A/T}
+ \bigl[e_0^\top\mathsf V^{-1}+O(e^{-c_1/T})\bigr]\,
+ \operatorname{diag}_{i}\bigl((1+\zeta_i T)^{-1/2}\bigr).
+\end{aligned}
+\tag{9}
+$$
+Here $e_0$ is the first coordinate vector in the column index.
+The equivalents and errors are uniform in the model pair and in
+the stated compact range. For $k=1$ the matrix $\mathsf V$ is $(1)$.
+For arithmetic offsets, the entries of $e_0^\top\mathsf V^{-1}$
+are the coefficients in ascending degree of the cardinal polynomial
+$\prod_{j>0}(u-e^{-\zeta A_j})/(e^{-\zeta A_0}-e^{-\zeta A_j})$.
+Equations (5) and (9) give the pairwise bound
+$$
+|\mathcal D_1-\mathcal D_0|
+ \le C\sqrt T\,e^{A/T}
+       \max_i |g_1(t_i)-g_0(t_i)|
+\tag{10}
+$$
+on every common frequency level inside $\mathcal B$.
+
+Use $N$ acquisitions and average the repetitions at each age, with
+each count at least $\lfloor N/k\rfloor\ge N/(2k)$. The maximum
+absolute discrepancy between the mean vector and the true vector is
+at most $\delta+Z_{\max}$, where
+$\mathbb E Z_{\max}\le C_k\sigma/\sqrt N$ by summing the mean absolute
+values of the $k$ averaged Gaussian errors. At the observed frequency
+values minimize the maximum heat residual over $\mathcal B$. The
+model section is nonempty compact on valid data. Take the midpoint
+of the maximum and minimum $\mathcal D$ among the residual minimizers.
+
+To see that this decoder is Borel, call the frequency map $F$ and
+the numerical data $(f_0,y_0)$. The minimum $m(f_0,y_0)$ is extended by
+$+\infty$ on invalid inputs. Each finite sublevel of $m$ is the
+projection, over the compact model space, of the closed set
+where $F=f_0$ and the residual is at most the sublevel value. It is
+therefore closed. With the model space restricted to the compact set
+$\{\mathcal D\ge a\}$, the same argument shows that the restricted
+minimum is Borel. On the valid set its equality to $m$ is exactly the
+event that the largest target of a residual minimizer is at least $a$.
+Using $\{\mathcal D\le a\}$ handles the smallest target. The midpoint
+is Borel on the valid set, with any constant extension to its Borel
+complement. Every minimizing heat vector is at distance at most
+$2(\delta+Z_{\max})$ from the true heat vector in maximum norm.
+Apply (10) and the fixed diameter of $\mathcal D(\mathcal B)$ to the
+midpoint, then take expectations. This gives the upper bound in (3).
+
+For the lower bounds, choose the center $(P_*,Q_*)$ of $\mathcal B$.
+The linear map $(U,V)\mapsto UQ_*-P_*V$ from the coefficient tangents
+$\deg U\le q-2$, $\deg V\le q-1$ to $\deg H\le d-1$ is an isomorphism.
+Both spaces have dimension $d$. Coprimality forces $Q_*$ to divide
+$V$ in the kernel, giving $V=0$ and then $U=0$. Solve for the target
+polynomial $\Pi_r$. For a fixed interval of real $\lambda$ about zero the
+line $(P_\lambda,Q_\lambda)=(P_*,Q_*)+\lambda(U,V)$ stays in
+$\mathcal B$, has numerator difference $\lambda\Pi_r$ and matches
+the given frequency schedule exactly. On a compact shift range the
+coefficients of $\Pi_r$ and thus those of $(U,V)$ are bounded. The
+physical DC gap is bounded above and below by positive constants
+times $|\lambda|$ by (5). The whole heat difference is $\lambda K_0$.
+Its maximum absolute value on $(0,T]$ is
+$$
+|\lambda| C_0(\pi\tau T)^{-1/2}e^{-A/T}
+                [1+O(e^{-c_1/T})].
+\tag{11}
+$$
+For small $T$ the column is positive and its logarithmic derivative
+in $b$ equals $1/(2b)-A+R'_0(b)/(1+R_0(b))<0$ by (8). Thus its
+maximum occurs at $t=T$, uniformly along the line.
+
+For the deterministic lower bound use
+$|\lambda|=a\min(1,\delta\sqrt T\,e^{A/T})$ with fixed sufficiently
+small $a>0$. Assign to each hypothesis its signed half-difference
+curve so that both observed means equal the midpoint at every age.
+Equation (11) fits the error budget. Both hypotheses and curves are
+fixed before the seed. With the same fresh Gaussian errors the
+transcript distributions agree, including under adaptive queries
+and stopping. The triangle inequality gives worst-case expected loss
+at least half the DC gap.
+
+For the Gaussian lower bound take zero bias and, if $\sigma>0$, use
+$|\lambda|=a\min(1,\sigma\sqrt T\,e^{A/T}/\sqrt N)$. At a common history
+and seed the policy makes the same next decision. A genuine Gaussian
+acquisition contributes conditional relative entropy equal to its
+squared mean gap divided by $2\sigma^2$. Pad stopped runs by a common
+dummy output and use the relative entropy chain rule, including the
+seed with its common law. By (11) the total relative entropy is at
+most a constant times $a^2$. Take $a$ small enough that Pinsker's
+inequality gives total variation at most $1/2$. The common part of
+the two transcript distributions then has mass at least $1/2$.
+Integrating the triangle inequality on this part bounds the maximum
+expected loss below by one quarter of the target gap. The maximum of
+the deterministic and Gaussian lower bounds gives (3), since
+$\max(\min(1,x),\min(1,y))\ge\min(1,x+y)/2$ for $x,y\ge0$.
+
+On a prescribed frequency section meeting the interior one starts
+the same line at an interior point of that section. Taking these
+points in a smaller concentric ball gives a uniform distance to the
+boundary, and compactness bounds the inverse polynomial map
+uniformly there. For the boundary example, a single value $m(u)=c$
+cuts coefficient space by the affine hyperplane $P(u)-cQ(u)=0$.
+A small closed ball inside the chart tangent to this hyperplane at a
+physical model has a singleton section for that answer.
+
+For full heat matrices the known scalar projection controls the
+projected bias and variance by fixed constants. The signed midpoint
+curves are realized in the fixed physical matrix direction
+$M_B^{-1/2}ee^\top M_B^{-1/2}$. The Gaussian conditional relative
+entropy is half the squared Mahalanobis norm of the mean gap, which
+is bounded by its squared norm times $C/\sigma^2$ from the lower
+covariance bound.
+These changes only modify constants. The two-sided rate yields
+consistency precisely when
+$(\delta+\sigma/\sqrt N)\sqrt T\,e^{A/T}$ tends to zero along the
+parameters of (3). At a fixed positive amplification level $u_*$,
+write $\epsilon=\delta+\sigma/\sqrt N$ and $H_*=\log(1/\epsilon)$.
+The early solution of $\epsilon\sqrt T e^{A/T}=u_*$ satisfies
+$$
+\frac{A}{T}
+=H_*+\tfrac12\log H_*+\log(u_*/\sqrt A)
+  +O\!\left(\frac{\log H_*}{H_*}\right)\qquad(\epsilon\downarrow0).
+$$
+Indeed the equation for $v_*=A/T$ is
+$v_*=H_*+\tfrac12\log v_*+\log(u_*/\sqrt A)$, whose large solution
+first gives $v_*/H_*\to1$ and then the displayed expansion.
+

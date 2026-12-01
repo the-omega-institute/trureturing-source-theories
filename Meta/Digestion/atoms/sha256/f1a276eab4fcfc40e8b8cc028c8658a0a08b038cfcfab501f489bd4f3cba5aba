@@ -1,0 +1,131 @@
+## Proof of Theorem 2
+
+At a fixed model the same coefficient isomorphism used above gives
+the transform differential $(UQ-PV)/Q^2$. Multiplication by $Q^{-2}$
+is an invertible triangular map of each positive-shift jet. Hermite
+interpolation gives rank $r$ for the frequency rows, since their
+prescribed jets can already be matched by polynomials of degree
+less than $r$ (with the empty case understood). Their tangent kernel
+corresponds to $\Pi_r$ times the polynomials of degree at most $d-1-r$.
+On that kernel use the columns $\Pi_r(u)u^j$ for $1\le j\le h$, which
+are available because $r+h\le d-1$. Their DC differentials vanish.
+
+Remove the positive common heat scale $(\pi\tau t)^{-1/2}$ and use
+reciprocal time $b=1/t$. Each selected column is
+$u_j(b)=C_j e^{-A_jb}(1+R_j(b))$. For an initial subfamily of $m$
+columns, the Wronskian in increasing column order has leading form
+$$
+\operatorname{Wr}(u_{j_1},\ldots,u_{j_m})(b)
+=\left(\prod_{\nu=1}^m C_{j_\nu}\right)
+ e^{-b\sum_\nu A_{j_\nu}}
+ \left[\prod_{\nu<\mu}(A_{j_\nu}-A_{j_\mu})+O(e^{-c_1 b})\right].
+\tag{12}
+$$
+To obtain (12), differentiate using (8), factor out the column
+scales, and use the Vandermonde determinant of the powers of
+$-A_{j_\nu}$. The $A_j$ are strictly decreasing, so all the leading
+coefficients are positive. Uniformity in (8) and the finite possible
+numbers of rows give one threshold for the entire compact shift
+range and the entire physical chart. In particular all initial
+Wronskians stay nonzero throughout the interval $[1/T_1,\infty)$.
+
+For completeness, if the leading Wronskians of $u_1,\ldots,u_h$
+are nonzero on an interval then $u_1$ is nowhere zero. The common
+factor rule for a Wronskian, followed by expansion of its constant
+column after division, gives
+$$
+\operatorname{Wr}(u_1,\ldots,u_m)
+=u_1^m\operatorname{Wr}((u_2/u_1)',\ldots,(u_m/u_1)').
+$$
+The common factor rule follows by Leibniz's formula as a lower
+triangular change of derivative rows. By induction, a nonzero
+combination of the differentiated ratios has at most $m-2$ distinct
+zeros. If a combination of the original functions uses any column
+other than the first, divide by $u_1$ and apply Rolle to bound its
+distinct zeros by $m-1$. A nonzero multiple of $u_1$ has none.
+The distinct-node evaluation matrix is consequently invertible on
+the entire early interval. This proves full heat rank on the chosen
+columns, including when the nodes approach one another.
+
+The column $\Pi_r(u)$ itself has nonzero DC differential by (5) on
+the diagonal. Subtract a combination of the other $h$ columns with
+the same heat differential. The resulting tangent preserves all
+observations and varies DC. This proves the two rank statements,
+with the empty heat block allowed. Apply (12) also to columns
+$j=0,\ldots,k-1$ of the two-law kernel of (7). Their invertible
+evaluation matrix shows that equality of the $k$ heat values and
+the prescribed frequencies forces $H=0$ in (4). The ordered poles
+and residues then agree. For each such fixed schedule the inverse
+is Borel, since the continuous injective observation map has a
+continuous inverse on each compact set of a countable compact
+exhaustion of $\Omega$ and the compact images cover the valid data.
+
+To treat measurable causal schedules, fix the seed. Replay a batch
+of frequency orders one unseen scalar at a time in prefix order.
+The pending orders are determined at the start of the batch and
+the full matrix answer is reconstructed at its end. Exact repeats
+can be replayed from the cache. Through any cache-only stretch, the
+existence and first position of a new acquisition or a stop are
+Borel by countable search. A measurable output on an infinite
+cache-only tail is determined by the cache and the seed. During
+replay choose a Borel default whenever a numerical history leads
+to an action outside the specified schedule or budget. After
+stopping or on such a tail, pad to $d-1$ scalar answers with unused
+distinct ages from a fixed countable subset of $(0,T_1]$. For a
+given early window the padding may be taken inside that window.
+The original output is Borel in the padded answers. The frozen
+schedule after each acquisition consists of distinct heat ages
+and longest prefixes at distinct frequency shifts. For a fixed
+initial numerical prefix one starts from its frozen level and
+pads only the remaining rows.
+
+For a fixed schedule $p'$ of $m$ scalar rows let $F_{p'}$ be its
+observation map and let
+$J_{p'}=(\det(D_\theta F_{p'}D_\theta F_{p'}^\top))^{1/2}$, with
+$J_{p'}=1$ for no rows. Its coarea kernel on $F_{p'}=y$ integrates
+with respect to $d\mathcal H^{d-m}/J_{p'}$. This integral is Borel
+in $(p',y)$ for every nonnegative Borel integrand of the schedule,
+values and model. To see this, split by the finite row patterns of
+types, coincidences and prefix lengths. The remaining shift and
+age coordinates are real parameters and the observations are
+jointly smooth in these coordinates and the model. On a chart
+with invertible pivot block $A'$ of $D_\theta F_{p'}$, use inverse
+coordinates $(p',F_{p'}(\theta),\theta_{\rm free})$. With free block
+$B'$, the graph derivative is $-(A')^{-1}B'$. Its area factor is
+$(\det(I+((A')^{-1}B')^\top(A')^{-1}B'))^{1/2}$. The row Gram
+Jacobian is this area factor times $|\det A'|$, by the rectangular
+determinant identity. Therefore the integral in those coordinates
+has weight $1/|\det A'|$ against ordinary free-coordinate volume.
+A countable chart cover and a Borel partition give the kernel
+by integration of Borel functions. Substituting a Borel causal
+schedule in this kernel requires no differentiation of the rule
+that chooses the schedule.
+
+For a chart density $\pi(\theta)$, start with ordinary integration
+in $\theta$. At a frozen numerical history $y$ with schedule $p'(y)$,
+restrict the next row $f_y$ to the current frozen level.
+The enlarged rank gives a nonzero tangential gradient there.
+The row Gram identity multiplies $J_{p'(y)}$ by
+$\|\nabla_{\rm level} f_y\|$ to give the enlarged factor. Scalar coarea
+on the level therefore proves inductively that the joint integration
+measure for answers and model is $dy$ times
+$\pi(\theta)d\mathcal H^{d-m}/J_{p'(y)}$ on the frozen level. This
+argument also starts with an intrinsic density on a prescribed
+frequency level, using coarea within that level for all subsequent
+rows. On every final frozen level the target is a submersion by
+the augmented rank. Each level of the target is intrinsic-volume
+null, including when the frozen level has dimension one. At fixed
+history the Borel decoder chooses a single number, so the exact
+success indicator has zero integral on each frozen level. Integrating
+over the history and then the independent seed proves the claim.
+
+Finally, at a deterministic baseline the implicit function theorem
+and the augmented rank give a local curve along the final frozen
+level with nonzero variation of the target. Equality of all frozen
+answers replays the decisions of the policy at each step, including
+repeats and stopping. Hence the points of this curve give physical
+same-transcript siblings at arbitrarily small distance. Full exact
+tip DC admittance would determine $\mathcal D$ by taking the
+balanced inverse, so the exact obstruction also applies to that
+matrix. All scalar conclusions also hold after multiplying by $C_*$.
+
