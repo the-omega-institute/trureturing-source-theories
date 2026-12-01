@@ -1,0 +1,132 @@
+**Proposition 92.1 (A noncommuting partial-trace family).** For the physical channel $\Phi=\operatorname{Tr}_{\rm env}$ on two qubits there are explicit faithful nonproduct states $\rho_n,\sigma_n$, for all integers $n\ge2$, with noncommuting joint states and noncommuting retained marginals $P_n,Q_n$. Their smallest joint and retained eigenvalues tend to zero while the environment marginals have a positive limiting spectral floor. With the actual ordinary return, the loss is positive and
+
+$$
+\Delta\longrightarrow0,\qquad
+\frac{\alpha}{\Delta}\longrightarrow0,\qquad
+S\longrightarrow\frac{2}{\log3}.
+\tag{92.1}
+$$
+
+For the binary measurement of the top eigenspace of the retained likelihood $K=Q^{-1/2}PQ^{-1/2}$, write $p_b,q_b$ for its actual probabilities on $P,Q$. Let $d(p_b\Vert q_b)$ be the relative entropy of the two Bernoulli laws and set $G=D(P\Vert Q)-d(p_b\Vert q_b)$. Then $G\to0$, with $G/\Delta\sim (2\log2/\log3)n^2$ and $G/\Delta>n^2/4$ at each $n\ge2$.
+
+Proof. Suppress the index $n$. Let $Z=\operatorname{diag}(1,-1)$ and $X_e=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ on the environment. Define
+
+$$
+\begin{gathered}
+A_0=I/2+Z/4,\qquad B_0=I/2+X_e/4,\qquad A_t=A_0+tX_e,\\
+u=2^{-n^4-1},\qquad s=\frac{2u}{1+u^2},\qquad c=\frac{1-u^2}{1+u^2},
+\qquad w=s^2,\qquad q=w^3,\qquad t=ns,\qquad
+U=\begin{pmatrix}c&-s\\ s&c\end{pmatrix}.
+\end{gathered}
+$$
+
+Use the actual states and partial trace
+
+$$
+\begin{aligned}
+\sigma&=\operatorname{diag}((1-q)A_0,q B_0),\\
+\rho&=(U\otimes I)\operatorname{diag}((1-q)A_t,qB_0)(U^\dagger\otimes I),\\
+Q&=\operatorname{Tr}_{\rm env}\sigma=\operatorname{diag}(1-q,q),\qquad
+P=\operatorname{Tr}_{\rm env}\rho=U Q U^\dagger .
+\end{aligned}
+\tag{92.2}
+$$
+
+Here $s^2+c^2=1$ and $0<s\le2^{-n^4}$, hence $0<w<1/256$ and $0<t<1/8$. Both retained spectra are $\{1-q,q\}$. The lower diagonal entry and upper off-diagonal entry of $P$ are $\alpha=q+(1-2q)w$ and $z=(1-2q)sc$, so $[P,Q]_{01}=(2q-1)z\ne0$. The $00$ environment block of $[\rho,\sigma]$ is
+
+$$
+(1-q)\left[(1-q)(1-w)t+\frac{wq}{4}\right][X_e,A_0]\ne0 .
+$$
+
+The joint eigenvalues are $(1-q)\{3/4,1/4\}$ and $q\{3/4,1/4\}$ for $\sigma$. For $\rho$ replace the first pair by $(1-q)\{1/2\pm\sqrt{1/16+t^2}\}$. Since $1/2-\sqrt{1/16+t^2}>1/8$ and $(1-q)/8>q/4$, both minima equal $q/4$. The environment marginals are $(1-q)A_0+qB_0$ and $(1-q)A_t+qB_0$, respectively. Their smaller eigenvalues tend to $1/4$ by convergence to $A_0$. Both states are nonproduct since their two normalized conditionals in their respective retained bases differ. Any reducing projection acting solely on the environment must commute with both of those conditionals. The Pauli directions of $A_0,B_0$ are nonparallel, as are those of $A_t,B_0$, so each such commutant consists of scalars.
+
+For this partial trace the sandwich of (90.1) is
+
+$$
+R=\begin{pmatrix}
+(1-\alpha)A_0 & z\sqrt{A_0}\sqrt{B_0}\\
+z\sqrt{B_0}\sqrt{A_0} & \alpha B_0
+\end{pmatrix}.
+\tag{92.3}
+$$
+
+In fact, the retained square-root weights of $\sqrt{\sigma}$ cancel the two factors of $Q^{-1/2}$. Thus $\operatorname{Tr}_{\rm ret}R=(1-\alpha)A_0+\alpha B_0$, and the upper off-diagonal entry of $\operatorname{Tr}_{\rm env}R$ is $z(2+\sqrt3)/4$ by tracing the product of square roots. With $M=\operatorname{diag}(\sqrt{A_0},\sqrt{B_0})$ the return is $M(P\otimes I)M$. Its spectrum is that of $(\sqrt P\otimes I)M^2(\sqrt P\otimes I)$ by the equality of the spectra of the two Gram matrices of a square matrix. Since $I/4\le M^2\le 3I/4$, its smaller two eigenvalues lie in $[q/4,3q/4]$ and its larger two lie in $[(1-q)/4,3(1-q)/4]$.
+
+To compute the true loss, write it as the trace against $\rho$ of the difference of $\log\rho-(\log P)\otimes I$ and $\log\sigma-(\log Q)\otimes I$. The first logarithm difference is the $U\otimes I$ conjugate of $\operatorname{diag}(\log A_t,\log B_0)$ and the second is $\operatorname{diag}(\log A_0,\log B_0)$. The diagonal blocks of $\rho$ in the $Q$ basis are $(1-q)(1-w)A_t+qw B_0$ and $(1-q)w A_t+q(1-w)B_0$. Substitution gives the exact cancellation of the retained logarithms in
+
+$$
+\Delta=(1-q)(1-w)D(A_t\Vert A_0)
+      +(1-q)w D(A_t\Vert B_0)+q w D(B_0\Vert A_0).
+\tag{92.4}
+$$
+
+The first term is positive. The diagonal entries of $A_t$ equal those of $A_0$, so $D(A_t\Vert A_0)$ is the von Neumann entropy of $A_0$ minus that of $A_t$. The larger eigenvalue of $A_t$ is $3/4+2t^2+O(t^4)$. The derivative of $x\log x+(1-x)\log(1-x)$ at $3/4$ is $\log3$. Thus $D(A_t\Vert A_0)=2(\log3)t^2+O(t^4)$. The other two terms in (92.4) are $O(w)$ by the faithful reference floors. Since $t^2=n^2w$ and $\alpha\sim w$,
+
+$$
+\Delta\sim 2(\log3)t^2,\qquad
+\frac{\alpha}{\Delta}\sim\frac{1}{2(\log3)n^2}.
+\tag{92.5}
+$$
+
+For the residual, let $\rho_0=\operatorname{diag}((1-q)A_t,qB_0)$. Each retained pure projection changes by full trace norm $2s$ under $U$, giving $\|\rho-\rho_0\|_1\le2s$. Trace contraction of the ordinary Petz map gives $\|R-\sigma\|_1\le\|P-Q\|_1=2(1-2q)s$. Also $\|\rho_0-\sigma\|_1=2(1-q)t$. The triangle inequality in both directions gives
+
+$$
+\left|\|\rho-R\|_1-2(1-q)t\right|\le4s .
+\tag{92.6}
+$$
+
+Because $s/t=1/n$, the residual is asymptotic to $2t$, proving the score limit in (92.1). In addition, the complementary marginal difference is $(1-q)tX_e+(1-2q)w(A_0-B_0)$. Testing against the norm-one observable $I\otimes X_e$ gives the finite lower bound $\|\rho-R\|_1\ge2(1-q)t-(1-2q)w/2>t$, since $(1-2q)(t-w/2)>0$.
+
+For the actual measurement of §81, put $\delta=K_{11}-K_{00}$ and $e=K_{01}$ in the $Q$ basis. The larger eigenline is spanned by $(x,1)$, where
+
+$$
+\delta=\frac{(1-2q)w}{q(1-q)}>0,\qquad e=\frac{z}{\sqrt{q(1-q)}},
+\qquad
+x=\frac{2e}{\delta+\sqrt{\delta^2+4e^2}},\qquad
+\frac{e}{\delta}=w\sqrt{(1-q)(1-w)} .
+$$
+
+Consequently $x=w(1+O(w))$. The exact probabilities on the projector and the exact retained divergence are
+
+$$
+q_b=\frac{q+(1-q)x^2}{1+x^2},\qquad
+p_b=\frac{\alpha+2xz+(1-\alpha)x^2}{1+x^2},\qquad
+D(P\Vert Q)=(1-2q)w\log\frac{1-q}{q}.
+\tag{92.7}
+$$
+
+The last identity follows by tracing the logarithms using the common spectrum of $P,Q$. The formulas give $q_b=w^2(1+O(w))$ and $p_b=w+O(w^{3/2})$. Thus $\log(p_b/q_b)=\log(1/w)+O(\sqrt w)$ and $w^{3/2}\log(1/w)=o(w)$. The complementary Bernoulli term is $O(w)$ by expansion at one. It follows that $d(p_b\Vert q_b)=w\log(1/w)+O(w)$, whereas the last term in (92.7) is $3w\log(1/w)+O(w)$. The measured channel has loss $\Delta+G$. Along (92.2) we have
+
+$$
+G\sim 2w\log(1/w)\longrightarrow0,\qquad
+\frac{G}{\Delta}\sim\frac{\log(1/w)}{(\log3)n^2}
+\sim\frac{2\log2}{\log3}n^2 ,
+\tag{92.8}
+$$
+
+where $w=2^{-2n^4}/(1+u^2)^2$.
+
+For finite bounds, Pinsker in the first term of (92.4) uses $\|A_t-A_0\|_1=2t$. The top eigenvalue displacement of $A_t$ is at most $2t^2$, and the eigenvalue is below $7/8$. The derivative of the negative binary entropy on this interval is at most $\log7<2$, as $\exp(2)>7$ by the first six terms of the exponential series. The two cross divergences are at most $\log4<2$ since $A_0,B_0\ge I/4$ and $\operatorname{Tr}(H\log H)\le0$ for a density $H$. This yields
+
+$$
+0<2(1-q)(1-w)t^2\le\Delta\le4t^2+2w .
+\tag{92.9}
+$$
+
+Write $r=e/\delta$. The factor $x/r=2/(1+\sqrt{1+4r^2})$ lies in $[1-r^2,1]$ because $\sqrt{1+4r^2}\le1+2r^2$. Since $q=w^3$ and $q+w^2\le w$, this implies $w(1-2w)\le x\le w$. The first probability in (92.7) is at least $w^2/2$ since $(1-q)(1-2w)^2/(1+w^2)>1/2$. The second is at most $w+2w^{3/2}+w^2+w^3\le5w/4$ since $w<1/256$. Moreover
+
+$$
+p_b-q_b=\frac{(\alpha-q)(1-x^2)+2xz}{1+x^2}>0.
+$$
+
+Thus the complementary Bernoulli term is nonpositive. For $\ell=\log(1/w)$, the binary divergence is at most $(5/4)w(\ell+2)$. The retained divergence is at least $(19/20)w(3\ell-1)$ by $1-2q\ge19/20$ and $\log(1-q)\ge-2q$. Therefore
+
+$$
+G\ge w\left[\tfrac85\ell-\tfrac{69}{20}\right]\ge w\ell,
+\qquad
+\frac{G}{\Delta}>\frac{n^2}{4}.
+\tag{92.10}
+$$
+
+Here $\ell\ge2n^4\log2>4n^4/3$ by $\log2=2\operatorname{arctanh}(1/3)>2/3$. For $n\ge2$ this gives $(3/5)\ell\ge69/20$ and $\ell>(n^2/4)(4n^2+2)$. Combining these with $\Delta\le(4n^2+2)w$ proves (92.10).
+

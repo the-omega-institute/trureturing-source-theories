@@ -1,0 +1,136 @@
+**Theorem 90.1 (Finite retained-population bound).** Let $\Phi$ be a finite CPTP map and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Set $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$ and suppose $\operatorname{rank}Q=2$. Work on $\operatorname{supp}Q$ for retained operators. Choose a top rank-one spectral projection $E$ of $Q$ and put $F=I-E$. Write
+
+$$
+p=\lambda_{\min}(P),\qquad q=\lambda_{\min}(Q)>0,\qquad
+\alpha=\operatorname{Tr}(PF),\qquad
+a=\log\frac{1-p}{p},\qquad b=\log\frac{1-q}{q}.
+$$
+
+Take $a=+\infty$ at $p=0$ and allow every rank-one $E$ when $Q=I/2$. Use natural logarithms, the full trace norm, and the ordinary Petz return and true Umegaki loss
+
+$$
+R=\mathcal R(P),\qquad
+\mathcal R(Y)=\sqrt{\sigma}\,\Phi^\dagger(Q^{-1/2}YQ^{-1/2})\sqrt{\sigma},
+\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{90.1}
+$$
+
+For $k(x)=(x/2)/\sinh(x/2)$ with $k(0)=1$ and $k(+\infty)=0$, the following holds for every such pair.
+
+$$
+\|\rho-R\|_1\le
+2\left[\sqrt{\Delta}+(1-k(a))\sqrt{2p}
++\left(1-k(b)+\sqrt{2(1-k(b))}\right)\sqrt{\alpha}\right].
+\tag{90.2}
+$$
+
+The joint spectra and complex environment blocks of a finite dilation are arbitrary subject to the stated support inclusion. The bound applies pointwise, including at $\Delta=0$.
+
+Proof. Use a Stinespring isometry $V$ for the given channel with the retained system first. Set $A=V\rho V^\dagger$, $B=V\sigma V^\dagger$, and $M=(I-\operatorname{supp}Q)\otimes I_{\rm env}$, identifying the support with its projection. Then $\|M\sqrt B\|_2^2=\operatorname{Tr}(MB)=0$, where $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The joint pair is therefore supported in $\operatorname{supp}Q\otimes\mathcal H_{\rm env}$. Its actual partial traces are $P=\operatorname{Tr}_{\rm env}A$ and $Q=\operatorname{Tr}_{\rm env}B$.
+
+Put $X=\sqrt A$, $Y=\sqrt B$, and $L=\sqrt P\,Q^{-1/2}$. A hat denotes a retained operator lifted by $I_{\rm env}$. Extend any retained operator by zero when applying the original channel adjoint. From $V\sqrt\sigma=YV$ and $\Phi^\dagger(T)=V^\dagger\widehat T V$ we have
+
+$$
+V R V^\dagger=Y\,\widehat{L^\dagger L}\,Y,\qquad
+\|\rho-R\|_1=\|A-Y\,\widehat{L^\dagger L}\,Y\|_1,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q).
+\tag{90.3}
+$$
+
+The isometry preserves the trace norm and relative entropy. The ordinary recovery map is completely positive and trace preserving on $\operatorname{supp}Q$, since tracing (90.1) uses $\Phi(\sigma)=Q$. It sends $Q$ to $\sigma$ by the reference support property above.
+
+First assume the joint matrices are faithful on the two-dimensional retained space tensored with the environment. In the strip formulas suppress the lift. For $t\in\mathbb R$ put
+
+$$
+U(t)=A^{1/2+it}B^{-it},\quad
+S_0(t)=X P^{it}Q^{-it},\quad
+S_1(t)=P^{1/2+it}Q^{-1/2-it}Y,\quad
+w_\pm(t)=\frac{\pi}{\cosh(2\pi t)\pm1}.
+$$
+
+Yang's faithful strip identity (II.2)–(II.5) uses $\Gamma(z)=B^zQ^{-z}P^zA^{1/2-z}$. The adjoint of partial trace is the lift and is a unital $\ast$-homomorphism. The boundary norm of $\Gamma$ is one on $\Re z=0$ by unitarity. At $z=1/2-it$, squaring its Hilbert–Schmidt norm and taking the partial trace reduces the expression to $\operatorname{Tr}(P^{1/2+it}Q^{-1/2-it}Q Q^{-1/2+it}P^{1/2-it})=1$. Thus the two Schwarz defects vanish. With $f(z)=X-\Gamma(\overline z)^\dagger$, evenness of the weights gives
+
+$$
+\Delta=\int_{\mathbb R}\left[w_-(t)\|f(it)\|_2^2+
+w_+(t)\|f(1/2+it)\|_2^2\right]\,dt .
+\tag{90.4}
+$$
+
+The function $f$ is entire, bounded on the closed strip, and satisfies $f(0)=0$. Multiplying either boundary value on the left by $A^{it}$ and on the right by $B^{-it}$ gives $U(t)-S_0(t)$ or $U(t)-S_1(t)$, respectively.
+
+The full logistic comparison is
+
+$$
+\int_{\mathbb R}w_+(t)\|S_0(t)-S_1(t)\|_2^2\,dt\le\Delta .
+\tag{90.5}
+$$
+
+To derive it, set $\zeta=\exp(2\pi i z)$ and use the upper half-plane branch to define $g(\zeta)=f(\operatorname{Log}\zeta/(2\pi i))/(\zeta-1)$. The zero of $f$ at $0$ makes the singularity at $\zeta=1$ removable. The bounds on $g$ are $O(1)$ near zero and $O(1/|\zeta|)$ at infinity. In an orthonormal Hilbert–Schmidt basis set $h(\zeta)=\sum_j g_j(\zeta)\overline{g_j(-\overline\zeta)}$. This function is holomorphic on the upper half-plane, with $h(-x)=\overline{h(x)}$ on the real axis. Upper semicircles indented at zero give
+
+$$
+\int_{\mathbb R}h(x)\,dx=0,\qquad
+\int_{\mathbb R}\frac{h(x)}{x^2+y^2}\,dx
+=\frac{\pi}{y}\|g(iy)\|_2^2\quad (y>0).
+$$
+
+The integrands are bounded at zero and decay at infinity, so the arcs vanish in the limits. The second contour has the pole at $iy$ with residue $h(iy)/(2iy)$, and $h(iy)=\|g(iy)\|_2^2$.
+
+Under $r=\exp(-2\pi t)$ the weighted differentials in (90.4) are $dr/(r-1)^2$ and $dr/(r+1)^2$ after reversing the limits. On the two boundaries the values of $f$ are $(r-1)g(r)$ and $-(r+1)g(-r)$. Thus (90.4) is $\int_{\mathbb R}\|g(x)\|_2^2\,dx$. By the common unitary multipliers, the left side of (90.5) is
+
+$$
+\int_0^\infty\left\|\frac{r-1}{r+1}g(r)+g(-r)\right\|_2^2\,dr.
+$$
+
+Its diagonal terms sum to at most $\Delta$. The cross term is $\Re\int_{\mathbb R}[(|x|-1)/(|x|+1)]h(x)\,dx$. Its constant part vanishes by the first contour identity. Partial fractions give
+
+$$
+\frac{1}{1+|x|}=\frac{2}{\pi}\int_0^\infty
+\frac{y^2}{(1+y^2)(x^2+y^2)}\,dy .
+$$
+
+Since $\int |h(x)|/(1+|x|)\,dx<\infty$, Fubini and the second contour identity turn the cross term into $-4\int_0^\infty y\|g(iy)\|_2^2/(1+y^2)\,dy$. This proves (90.5).
+
+Use the probability weight $w=w_+$. With $u=\exp(2\pi t)$ it becomes $du/(1+u)^2$. The beta integral and Euler's reflection formula give
+
+$$
+\int_{\mathbb R}w(t)e^{ixt}\,dt
+=\Gamma_{\rm Euler}(1+ix/(2\pi))\Gamma_{\rm Euler}(1-ix/(2\pi))
+=k(x).
+\tag{90.6}
+$$
+
+Define $X_t=\widehat P^{-it}X\widehat P^{it}$, $D_t=E+e^{ibt}F$, and $H_t=X_t\widehat D_t-\widehat L\widehat D_t Y$. Indeed, $(1-q)^{it}Q^{-it}=D_t$ and $D_t$ commutes with $Q^{-1/2}$. Hence $H_t$ is $S_0(t)-S_1(t)$ multiplied on the left by the unitary $(1-q)^{it}\widehat P^{-it}$. By (90.5) and Cauchy–Schwarz, $\|\int_{\mathbb R}w(t)H_t\,dt\|_2\le\sqrt\Delta$. The two reference-projection terms satisfy
+
+$$
+\begin{aligned}
+\|X_t\widehat F\|_2^2
+&=\operatorname{Tr}_{\rm joint}(\widehat F\widehat P^{-it}A\widehat P^{it}\widehat F)
+=\operatorname{Tr}_{\rm ret}(FP)=\alpha,\\
+\|\widehat L\widehat F Y\|_2^2
+&=\operatorname{Tr}_{\rm ret}(F L^\dagger L F Q)
+=q\operatorname{Tr}_{\rm ret}(FQ^{-1/2}P Q^{-1/2}F)=\alpha .
+\end{aligned}
+\tag{90.7}
+$$
+
+In the spectral decomposition of $P$, let $J$ be a top rank-one projection and write $X_{\rm off}$ for the two off-diagonal blocks of $X$ relative to $\widehat J$. They are adjoints, so
+
+$$
+\|X_{\rm off}\|_2^2=2\|\widehat JX(I-\widehat J)\|_2^2
+\le 2\|X(I-\widehat J)\|_2^2=2p .
+$$
+
+The blocks acquire the phases $e^{\pm iat}$ in $X_t$. By (90.6) the average of $X_t-X$ is $(k(a)-1)X_{\rm off}$. Now
+
+$$
+H_t-H_0=(X_t-X)+(e^{ibt}-1)(X_t\widehat F-\widehat L\widehat F Y),
+\qquad H_0=X-\widehat L Y .
+$$
+
+The two averages in the second term have norms bounded by $\sqrt{2(1-k(b))\alpha}$ and $(1-k(b))\sqrt\alpha$, respectively. The first bound uses Cauchy–Schwarz with $\int w(t)|e^{ibt}-1|^2\,dt=2(1-k(b))$ and (90.7). The second uses the exact mean $k(b)-1$ of the scalar factor. The triangle inequality bounds $\|H_0\|_2$ by the bracket in (90.2).
+
+For $T=\widehat L Y$, both $\|X\|_2$ and $\|T\|_2$ are one, the latter because $\operatorname{Tr}_{\rm ret}(L^\dagger L Q)=\operatorname{Tr}P$. Using $X^\dagger X-T^\dagger T=X^\dagger(X-T)+(X-T)^\dagger T$ and Schatten Hölder, we get $\|A-Y\widehat{L^\dagger L}Y\|_1\le2\|H_0\|_2$.
+
+For a fixed supported pair $A,B$, apply the faithful result to their common-weight mixtures with the density $I/(2\dim\mathcal H_{\rm env})$. The actual two marginals mix with $I/2$, and the selected $E$ stays a top projection. For each relative entropy, joint convexity gives the upper limit bounded by its finite original value and lower semicontinuity gives the matching lower limit. Square roots and the ordinary return converge by continuity, since $Q^{-1/2}$ acts on a fixed support where $Q>0$. The two factors $k(a),k(b)$ converge with the stated endpoint conventions. Taking the limit gives (90.2) on the original dilation and then on the original channel by (90.3). This argument works at each fixed finite datum even when the joint spectral floors and the environment dimensions vary along a sequence.
+

@@ -1,0 +1,28 @@
+**Corollary 91.1 (Small-loss population threshold).** Under Theorem 90.1 with $\Delta>0$, let $S=\|\rho-R\|_1^2/\Delta$. Then
+
+$$
+S\le 4\left[1+(1+2\sqrt2)\sqrt{\alpha/\Delta}\right]^2.
+\tag{91.1}
+$$
+
+For a sequence with $\Delta>0$ tending to zero, $\alpha=o(\Delta)$ implies $\limsup S\le4$. More generally,
+
+$$
+\limsup\frac{\alpha}{\Delta}\le
+\left[\frac{\sqrt{3/2}-1}{1+2\sqrt2}\right]^2
+\quad\Longrightarrow\quad \limsup S\le6 .
+\tag{91.2}
+$$
+
+For each fixed $\eta>0$, every datum with $S\ge6+\eta$ necessarily satisfies
+
+$$
+\frac{\alpha}{\Delta}\ge
+\left[\frac{\sqrt{6+\eta}/2-1}{1+2\sqrt2}\right]^2.
+\tag{91.3}
+$$
+
+Proof. Since $F$ has rank one, $p\le\alpha$. Using $0\le k\le1$ bounds the two spectral terms in (90.2) by $\sqrt{2\alpha}$ and $(1+\sqrt2)\sqrt\alpha$, respectively. Divide by $\sqrt\Delta$ and square to obtain (91.1). The limit bounds follow by monotonicity and continuity in $\alpha/\Delta$, and solving (91.1) for $\alpha/\Delta$ gives (91.3). The threshold in (91.2) is approximately $0.00344619$. Keeping the two terms separate in (90.2) also gives $\limsup S\le6$ whenever the limsup of their sum divided by $\sqrt\Delta$ is at most $\sqrt{3/2}-1$.
+
+If $P$ has a simple top eigenvalue and $\theta$ is the angle between its top eigenline and $E$, then $\alpha=p+(1-2p)\sin^2\theta$. Along a small-loss sequence, $\alpha=o(\Delta)$ forces $p=o(\Delta)$ and hence $1-2p\to1$, so it also forces $\sin^2\theta=o(\Delta)$. Those two little-oh conditions conversely imply $\alpha=o(\Delta)$. The lower eigenvalue $q$ of the reference may stay bounded away from zero or collapse at any rate.
+
