@@ -1,0 +1,76 @@
+**Theorem 8.1 (Sharp frequency orders for full tip DC admittance).** Write $d=2q-1$. On the fixed-mass equilateral class any prescribed frequency prefixes of total cost $d$ determine the full DC tip admittance by a Borel decoder. This includes $d$ distinct positive shifts or one prefix through order $d-1$.
+
+For every sufficiently small fixed $\ell>0$ there is a common $d$-dimensional physical family $\Omega$ within the class, with complete core topology, uniform positive coefficient bounds and common total capacity. At every baseline in $\Omega$, every deterministic protocol of cost at most $d-1$ has arbitrarily close models in $\Omega$ with the same transcript and different DC dissipation at the prescribed nonzero balanced current $j$. The positive frequency choices may depend arbitrarily on the transcript. For any absolutely continuous probability law on the chart and any measurable independent-seed protocol of that cost, the joint probability of exact recovery of the dissipation at $j$ is zero. The same lower bounds apply to full DC admittance, and to equilibrium-normalized dissipation.
+
+*Proof.* Use the notation $z=\sqrt{\tau s}$, $f=z/\sinh z$, $h_\ell=D_\ell(\cosh z-1)$ and $a_\ell,b_\ell,d_\ell$ from (6.1). Temperature and load normalization gives the fixed congruence $\widehat R_{\rm tip}=M_B^{1/2} R_{\rm tip}M_B^{1/2}$. The endpoint equations of §6 yield
+
+$$
+T=\frac{\widehat R_{\rm tip}-b_\ell I_p}{a_\ell^2},\qquad
+T=N(I_p+d_\ell N)^{-1},\qquad
+N=T(I_p-d_\ell T)^{-1}.
+$$
+
+Here $I_p-d_\ell T=(I_p+d_\ell N)^{-1}$. These identities hold locally in $s$ around every positive shift, so they also convert the entire prefixes. The response is positive definite since a nonzero tip load defines a nonzero trace functional on the form domain and the shifted form is positive definite.
+
+*Full-matrix reconstruction.* Multiply $N$ by $f$ and use $u=h_\ell(s)$, whose derivative is positive. Subtract the known stationary residue $J^\top ww^\top J/u$, with $w=M^{1/2}\mathbf1/\|M^{1/2}\mathbf1\|$. The result is $B_c^\top(S_c+uI)^{-1}B_c$, where $S_c=S|_{w^\perp}$ is positive definite in dimension $p+q-1$, and $B_c=(I-ww^\top)J$. The matrix $B_c$ has rank $p$ because $w$ has a nonzero hidden component. The measured prefixes give the matrix moments of $(\lambda+u_l)^{-b}$ for $1\le b\le k_l$, and $B_c^\top B_c$ supplies the known constant moment.
+
+Put $P(\lambda)=\prod_l(\lambda+u_l)^{k_l}$. The constant and the $d$ rational rows span $\lambda^i/P(\lambda)$ for $0\le i\le d$. After multiplication by $P$ they are polynomials of degree at most $d$. Uniqueness of the distinct principal parts and then the constant gives independence. Thus the data give
+
+$$
+M_i=U^\top S_c^i U,\qquad U=P(S_c)^{-1/2}B_c,\qquad 0\le i\le 2q-1.
+$$
+
+Let $V_j$ be the span of the columns of $S_c^iU$ for $0\le i\le j$. It starts in dimension $p$. Any plateau $V_{j+1}=V_j$ makes $V_j$ invariant under $S_c$ and all later spans equal. With no plateau in the first $q-1$ steps, $V_{q-1}$ fills dimension $p+q-1$. In either case $V_{q-1}$ is invariant.
+
+The matrix of pairings of the listed columns in $V_{q-1}$ is the block Gram matrix $(M_{i+j})_{0\le i,j\le q-1}$. Their pairings with $S_c$ inserted form $(M_{i+j+1})_{0\le i,j\le q-1}$. For two equal datasets the first gives an isometry of the spans pairing each column with its counterpart. The second makes it intertwine the restrictions of $S_c$, by testing against the spanning columns. Functional calculus on the invariant span then pairs $B_c=P(S_c)^{1/2}U$ with its counterpart, so the centered compressions agree, including $B_c^\top S_c^{-1}B_c$.
+
+For a physical balanced load $j'$ on the tips, $Qj'$ lies in $w^\perp$. Congruence by $M_B^{-1/2}$ of the last compression gives its core dissipation. At DC the lead at $i$ carries $j'_i$, so add $\ell\sum_{i\in B}(j'_i)^2/(\kappa m_i)$. This quadratic form determines the inverse of the DC admittance on the balanced subspace by polarization. Invert the resulting positive operator on the balanced subspace and extend by zero on constants to obtain the full admittance. For measurable reconstruction, select the first maximal positive principal Gram minor in a fixed ordering, with Gram matrix $G$. If $H$ is the corresponding shifted minor, the restriction has matrix $G^{-1}H$ in this basis. The Gram pairings with the initial $U$ columns give their coordinates by solving with $G$. Evaluating $P(S_c)S_c^{-1}$ on this restriction computes $B_c^\top S_c^{-1}B_c$ through $U$. These operations and inversion on the fixed balanced subspace define a Borel function on the valid data.
+
+*Physical chart and scalar observations.* Use $v=Qj/\|Qj\|$, $W=\operatorname{span}(v)\oplus F$, and $e=J^\top v$, where $F$ is the hidden-supported space orthogonal to $w$. Then $W$ has dimension $q$ and $e$ has unit norm. Fix $\lambda_0\in(0,\Lambda)$ and an open interval $I$ about it with closure in $(0,\Lambda)$ and radius strictly below $\lambda_0\min_{u\ne v}w_u w_v$ (the indices in this minimum are design vertices). The chart $\Omega$ consists of all strictly positive weights of mass one and ordered distinct $\lambda_1,\ldots,\lambda_q$ in $I$, with coordinates $x=(\alpha_1,\ldots,\alpha_{q-1},\lambda_1,\ldots,\lambda_q)$. It is open and connected. In a fixed basis of $W$ starting at $v$, reflect across the hyperplane normal to $(\sqrt{\alpha_a})_a-e_1$. The columns of the reflection give eigenvectors with first coordinates $\sqrt{\alpha_a}$. Assign eigenvalues $\lambda_a$ to these columns and use $\lambda_0(I-ww^\top)$ on $W^\perp$. The reflection is real analytic on the chart. The operator differs from $\lambda_0(I-ww^\top)$ by norm $\max_a|\lambda_a-\lambda_0|$. The radius bound gives a uniform strict negative margin on all off-diagonals. The congruence $L=M^{1/2}SM^{1/2}$ therefore gives a positive complete-network Laplacian. The edge and loop coefficients of §6 and the leads give a uniform positive coefficient box for $0<\ell<\ell_0$ with $\ell_0$ chosen to keep $D_\ell>4\Lambda$. The capacity is $C_\ast=\tau D_0\sum_v m_v/2$.
+
+Write $m_x(u)=\sum_a\alpha_a/(\lambda_a+u)$ and $\rho(x)=m_x(0)$. The same DC calculation gives
+
+$$
+\mathcal D_j(x)=\ell\sum_{i\in B}\frac{j_i^2}{\kappa m_i}+\|Qj\|^2\rho(x).
+\tag{8.1}
+$$
+
+The normalized core response has a scalar block $n=f^{-1}m_x(h_\ell(s))$ on $e$ and a common block on $e^\perp$, since the projection of $Jy$ onto $W$ is $(e^\top y)v$. By (6.1), the scalar tip block is $B=b_\ell+a_\ell^2n/(1+d_\ell n)$. At a positive shift the map from $m=m_x(h_\ell(s))$ to $B$ has derivative $a_\ell^2 f^{-1}/(1+d_\ell n)^2>0$ and inverse $m=f(B-b_\ell)/(a_\ell^2-d_\ell(B-b_\ell))$. The inverse denominator is positive on the data range. In the jet transformation the coefficient on the highest derivative of $m_x$ at order $n'$ is $(\partial B/\partial m)(h_\ell'(s))^{n'}$. Since $m_x^{(b-1)}(u)=(-1)^{b-1}(b-1)!\sum_a\alpha_a(\lambda_a+u)^{-b}$, each full matrix prefix at $s_l$ is interchangeable with the same-length scalar prefix
+
+$$
+F_{l,b}(x)=\sum_a\frac{\alpha_a}{(\lambda_a+u_l)^b},\qquad
+u_l=h_\ell(s_l),\qquad 1\le b\le k_l .
+\tag{8.2}
+$$
+
+The exchanges are Borel in the shift and data, and locally analytic on the valid data.
+
+On the scalar chart alone there is also a direct uniqueness argument. The difference of the transforms of two laws has denominator degree $m\le 2q$ with poles in the union of their atoms. Equal probability mass cancels the $1/u$ term at infinity, so its numerator, if nonzero, has degree at most $m-2$. Contact of total multiplicity $d$ at positive shifts forces that numerator to vanish. Principal parts then identify the laws. Compact exhaustions of the chart give a Borel inverse on the data images for any fixed collection of $d$ orders.
+
+*Rank at every frozen frequency prefix.* Freeze distinct $u_l>0$ and prefixes of total cost $r\le d-1$. Temporarily let all weights vary and add the mass row to the differential of $(F,\rho)$. A left null vector gives a rational function
+
+$$
+g(\lambda)=c_0+\frac{c_\ast}{\lambda}+\sum_{l,b}\frac{c_{l,b}}{(\lambda+u_l)^b}
+$$
+
+with $g(\lambda_a)=g'(\lambda_a)=0$ from the independent weight and rate columns, using $\alpha_a>0$. Multiplication by $\lambda\prod_l(\lambda+u_l)^{k_l}$ preserves the double zeros and gives a polynomial of degree at most $r+1\le2q-1$. The $q$ double zeros force it to vanish. Principal parts at zero and the distinct negative shifts, then the constant, make all coefficients zero. Any relation on the kernel of the mass row would lift to a relation including that row. Thus $(F,\rho)$ has rank $r+1$ at every $x\in\Omega$, also for $r=0$.
+
+Run a deterministic policy at $x_0$ and freeze its distinct shifts and longest prefixes. On the local level $F(x)=F(x_0)$, $\rho$ has nonzero tangential differential at $x_0$. A smooth curve in that level through $x_0$ varies $\rho$. Each point on the curve gives the same entire transcript, by induction over the sequence of requests using (8.2), including cached repeats and the stop decision. This proves the deterministic claim for any baseline and for each fixed seed.
+
+*Successive coarea for measurable adaptation.* Let $X$ have density $\pi$ on $\Omega$. Fix the seed, and replay cached replies. Expand a new jet request into its unseen scalar orders, with the entire batch determined at its start. Re-encode the matrix prefix at the end of the batch. If the policy stops early, pad to $N_0=d-1$ acquisitions with value orders at fresh shifts from a fixed enumerated list. The estimator ignores the padding. Cache-only stretches are a countable search. If replay on a numerical history never finds a new request or a stop, complete the padded rule with fresh shifts. An output defined measurably on an infinite cached transcript is also determined by the history and seed. Use a measurable default on invalid numerical histories. This gives a Borel replay with a single scalar row chosen at each step from its earlier answers. Each replayed list is a union of prefixes up to a row permutation.
+
+For a numerical history $y$ of length $r$, write $F_y$ for its $r$ frozen rows in acquisition order and $S_y=\{x\in\Omega:F_y(x)=y\}$. Define $J_r(x;y)=\sqrt{\det(D_xF_y D_xF_y^\top)}$ at fixed $y$, with $J_0=1$. For the actual padded history $Y_r$ and each nonnegative Borel $G_0$, the joint integration identity is
+
+$$
+\mathbb E[G_0(Y_r,X)]
+=\int_{\mathbb R^r}\int_{S_y}
+      G_0(y,x)\frac{\pi(x)}{J_r(x;y)}\,d\mathcal H^{d-r}(x)\,dy .
+\tag{8.3}
+$$
+
+For $r=0$ this is the density integral. Given $y$, the next row $f_y$ is fixed on the smooth level $S_y$. Its tangential gradient is nonzero by the enlarged frozen rank. Apply scalar coarea on $S_y$ to $f_y$. The Gram determinant with the new row equals the old Gram determinant times the squared length of the projection of $\nabla f_y$ to $T_x S_y$. Hence $J_{r+1}=J_r\|\nabla_{S_y}f_y\|$, and the next level is exactly $S_{(y,y_{\rm new})}$. This proves the induction.
+
+For the measurability in (8.3), partition the schedules at each $r$ by their finite patterns of shift coincidences and prefix orders. The remaining distinct shifts are open real parameters. On a chart with an invertible $x$-minor, use the inverse function theorem with coordinates given by shifts, frozen answer values, and the free $x$ coordinates. If $A$ is the pivot block and $B_0$ the free block of $D_x F$, the graph derivative is $-A^{-1}B_0$. Its area factor is $\sqrt{\det(I+(A^{-1}B_0)^\top A^{-1}B_0)}$. The row Gram Jacobian is this factor times $|\det A|$, by factoring $A$ out and using the determinant identity for the two rectangular products. Thus $d\mathcal H/J_r$ on the chart is ordinary integration in the free coordinates with weight $1/|\det A|$. A countable chart cover and a subordinate Borel partition give a Borel integral kernel in the shifts and answer values. Evaluate it at the replayed shifts. All differentiation here is in $x$ with the schedule fixed.
+
+For terminal history $y$, the estimate for $\rho$ is a single number by (8.1). The restriction of $\rho$ to $S_y$ is a submersion by the augmented rank, so each level of $\rho$ has zero $\mathcal H^{d-N_0}$ measure there, including when $d-N_0=1$. Inserting the success indicator in (8.3) gives probability zero for the fixed seed. Product integration over the independent seed gives joint success zero and seed-success probability zero for prior-almost every chart point for each protocol. Exact full DC recovery would give the dissipation at $j$ by the balanced inverse. Equilibrium normalization multiplies (8.1) by the known $C_\ast$.
+
