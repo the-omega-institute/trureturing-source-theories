@@ -1,0 +1,23 @@
+**Theorem 82.1 (Retained measurement gap).** With $c(L)=(L/2)/\sinh(L/2)$ and $c(0)=1$, one has
+$$
+\|R-R_b\|_1^2\le r^2\|W\|_1^2
+\le r^2\|W_\parallel\|_1^2+
+    [1-(1-r)c(L)]^2\|W_\perp\|_1^2
+\le 2G.                                                         \tag{82.1}
+$$
+These inequalities hold on each supported pair, including a singular $P$ and sequences of collapsing eigenvalues.
+
+Proof. Apply Sutter–Berta–Tomamichel, Corollary 4.2, to the measurement of $\Pi_i$ on $P,Q$. The classical output densities commute, so the rotated Petz state at parameter $u$ is $Q^{iu/2}\widehat P Q^{-iu/2}$. With $\beta_0(u)=\pi/[2(\cosh(\pi u)+1)]$, the average is $\widetilde P=Q+(1-r)\mathcal U_Q(W)$, where $\mathcal U_Q(Y)=\int_{\mathbb R}\beta_0(u)Q^{iu/2}YQ^{-iu/2}\,du$. The corollary gives $G\ge D_{\mathbb M}(P\Vert\widetilde P)$. Measure the positive spectral projection of $P-\widetilde P$ and its complement. The resulting classical $\ell^1$ distance equals $\|P-\widetilde P\|_1$, so classical Pinsker gives $2G\ge\|P-\widetilde P\|_1^2$.
+
+The off-diagonal phases are $e^{\pm iLu/2}$ and have the same integral by symmetry. Changing variables first to $y=\pi u/2$ and then to $x=e^{2y}$ gives
+$$
+\begin{aligned}
+\int_{\mathbb R}\beta_0(u)e^{iLu/2}\,du
+ &=\tfrac12\int_{\mathbb R}\operatorname{sech}^2 y\,e^{iLy/\pi}\,dy\\
+ &=\int_0^\infty\frac{x^{iL/(2\pi)}}{(1+x)^2}\,dx
+ =\Gamma(1+iL/(2\pi))\Gamma(1-iL/(2\pi))
+ =c(L).
+\end{aligned}
+$$
+Thus $\mathcal U_Q$ fixes $W_\parallel$ and multiplies $W_\perp$ by $c(L)$. A traceless Hermitian qubit matrix with diagonal entries $d,-d$ and upper entry $z$ has squared trace norm $4(d^2+|z|^2)$. Apply this to $P-\widetilde P=rW_\parallel+[1-(1-r)c(L)]W_\perp$. Since $0<c(L)\le1$, (81.2) and Pinsker give (82.1). The modular average enters the entropy bound for the readout. Both $R$ and $R_b$ are ordinary Petz returns.
+

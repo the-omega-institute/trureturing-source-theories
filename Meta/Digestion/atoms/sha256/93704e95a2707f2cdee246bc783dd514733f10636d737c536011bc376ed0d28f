@@ -1,0 +1,32 @@
+**Proposition 81.1 (Radial contraction).** The actual binary channel measures $\Pi_0,\Pi_1$ after $\Phi$. If $R_b$ is its ordinary Petz return to the original input, then
+$$
+p-q=(1-r)(t-q),\qquad t_1-p_1=(k_1-k_0)s,\qquad
+R_b=\sigma+(1-r)(R-\sigma).                                      \tag{81.1}
+$$
+In particular, writing $\omega_i=\sqrt Q\,\Pi_i\sqrt Q/q_i$ and $\tau_i=\mathcal R(\omega_i)$, one has
+$$
+\begin{aligned}
+\|R-R_b\|_1 &=(k_1-k_0)s\,\|\tau_1-\tau_0\|_1\\
+ &\le r\|P-Q\|_1
+ =2(k_1-k_0)s\sqrt{1-\frac{|Q_{01}|^2}{q_0q_1}} .
+\end{aligned}                                                   \tag{81.2}
+$$
+The displacement bound is sharp at fixed $P,Q$, even among realizations with positive loss.
+
+Proof. Each $\omega_i$ is pure and $Q=\sum_i q_i\omega_i$, $P=\sum_i t_i\omega_i$. The column-stochastic matrix of the readout on these preparations is
+$$
+T=\begin{pmatrix}1-s/q_0&s/q_1\\ s/q_0&1-s/q_1\end{pmatrix}.
+$$
+It fixes $q$, sends $t$ to $p$, and acts on zero-sum vectors by $1-r$. Since $q_0+q_1=1$, $k_0q_0+k_1q_1=1$ gives $t_1-q_1=(k_1-k_0)q_0q_1$. Cayley–Hamilton gives $\sqrt Q=(Q+\sqrt{\det Q}\,I)/\sqrt{1+2\sqrt{\det Q}}$. Hence $s=|Q_{01}|^2/(1+2\sqrt{\det Q})$ and $0\le r<1$ on the rank-two support.
+
+The ordinary retained return of the readout is $\widehat P=\sum_i p_i\omega_i=Q+(1-r)(P-Q)$. The cancellations in $\mathcal R(\omega_i)$ give $\tau_i=\sqrt{\sigma}\,\Phi^*(\Pi_i)\sqrt{\sigma}/q_i$, so $R=\sum_i t_i\tau_i$ and $R_b=\sum_i p_i\tau_i=\mathcal R(\widehat P)$. This proves the radial identity and the exact displacement. Trace-norm contractivity gives $\|\tau_1-\tau_0\|_1\le\|\omega_1-\omega_0\|_1$. The squared overlap of the pure vectors defining the $\omega_i$ is $|Q_{01}|^2/(q_0q_1)$. Also $P-Q=(t_1-q_1)(\omega_1-\omega_0)$. These facts give the bound. To attain it, take a partial trace over a qubit and use $\sigma=Q\otimes\xi$, $\rho=P\otimes\xi'$ with distinct faithful environment densities. Then $\tau_i=\omega_i\otimes\xi$ and $\Delta=D(\xi'\Vert\xi)>0$.
+
+The true loss of the binary channel is $\Delta+G$. The measurement gap $G$ satisfies
+$$
+0\le G=D(P\Vert Q)-d(p\Vert q)\le B=d(t\Vert q)-d(p\Vert q).
+                                                                    \tag{81.3}
+$$
+The two inequalities are data processing for the measurement and for the preparation $i\mapsto\omega_i$, respectively. Since $q_1\le p_1\le t_1$, the derivative of $d(\,\cdot\,\Vert q)$ at $t_1$ gives $B\le(k_1-k_0)s\log(k_1/k_0)$ when $k_0>0$. At $k_0=0$ the exact formula (81.3) is finite with the convention $0\log0=0$.
+
+The same output pair can also be realized by the preparation channel $i\mapsto\omega_i$ with diagonal input laws $t,q$. Its $\tau_j$ are the posteriors with entries $q_i T_{ji}/q_j$. Stationarity and the two-state detailed balance identity give $\|\tau_1-\tau_0\|_1=2(1-r)$ in this realization.
+

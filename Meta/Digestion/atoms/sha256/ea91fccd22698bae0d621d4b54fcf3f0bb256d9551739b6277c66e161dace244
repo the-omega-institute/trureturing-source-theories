@@ -1,0 +1,12 @@
+## 84. Reflected correlations with identical entropy losses
+
+Let $X,Z$ denote the Pauli matrices in the computational basis. In §§84–86 the channel is the actual partial trace over the second qubit and the first qubit is retained, so $R=\sqrt{\sigma}(K\otimes I)\sqrt{\sigma}$. In all the examples $Q$ has simple spectrum and is diagonal in the $Z$ basis. On a joint Hermitian matrix $W$, use the transverse projection and the corresponding ordinary Petz error
+
+$$
+\mathcal O_Q(W)=\tfrac12[W-(Z\otimes I)W(Z\otimes I)],
+\qquad T(\rho)=\|\mathcal O_Q(\rho-R)\|_1.
+\tag{84.1}
+$$
+
+For a retained matrix the same projection uses $Z$ alone. All states below are real symmetric in the joint computational basis.
+

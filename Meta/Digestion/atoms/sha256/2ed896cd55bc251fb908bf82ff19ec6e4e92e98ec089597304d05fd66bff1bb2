@@ -1,0 +1,16 @@
+## 81. The actual binary readout of a retained qubit
+
+Let $\Phi$ be a finite CPTP map, let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and write $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$. Suppose $\operatorname{rank}Q=2$. Work on the original reference supports and use the full trace norm and natural logarithms. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and, for $\Delta>0$, let $\mathcal S=\|\rho-R\|_1^2/\Delta$ be the ordinary Petz score. The ordinary Petz map on $\operatorname{supp}Q$ is
+$$
+\mathcal R(Y)=\sqrt{\sigma}\,\Phi^*(Q^{-1/2}YQ^{-1/2})\,\sqrt{\sigma},
+\qquad R=\mathcal R(P).
+$$
+It preserves trace there and $\mathcal R(Q)=\sigma$. The spectral likelihood $K=Q^{-1/2}PQ^{-1/2}$ is scalar exactly when $P=Q$. In that case $R=\sigma$ and Pinsker yields $\mathcal S\le2$.
+
+For a nonscalar $K$, write $K=k_0\Pi_0+k_1\Pi_1$ with $0\le k_0<k_1$ and let $|i\rangle$ be unit vectors in the ranges of $\Pi_i$. Define
+$$
+q_i=\operatorname{Tr}Q\Pi_i,\qquad
+p_i=\operatorname{Tr}P\Pi_i,\qquad t_i=k_iq_i,\qquad
+s=|\langle0|\sqrt Q|1\rangle|^2,\qquad r=\frac{s}{q_0q_1}.
+$$
+

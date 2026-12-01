@@ -1,0 +1,34 @@
+**Proposition 86.1 (Separation from measurement and Gibbs surpluses).** In (85.2) take $b=\varepsilon^5$ with fixed $a\in(0,1)$ and the range (85.1). Let $\ell(P)$ be the infimum of the original loss at the specified retained $P$ as in §75. Let $\ell_b$ be the infimum of the binary loss $D(\xi\Vert\sigma)-d(p\Vert q)$ over densities $\xi$ with $\operatorname{Tr}[\xi(\Pi_1\otimes I)]=p_1$. Then $G,B,\ell(P),\ell_b$ are all $o(\Delta)$, while $T(\rho_X)^2/\Delta\to2(1-a^2)$. The common transverse error after tracing the ordinary return back to the retained qubit obeys
+
+$$
+\|\mathcal O_Q(P-\Phi R)\|_1
+ = a\left(1-\frac{c_++c_-}{2}\right)
+ = \frac{a h^2}{2(1-b^2)^2}+O(h^4).
+\tag{86.1}
+$$
+
+Along this path $G/\|\mathcal O_Q(P-\Phi R)\|_1^2\to0$ and $\|R-R_b\|_1\sim a b^2/2$.
+
+Proof. Equations (85.4) and (85.9) give $G/\Delta\sim A(a)\varepsilon^8$. In the $K$ basis the square root of $Q$ differs from $I/\sqrt2$ by $O(b)$ in operator norm, so $s=O(b^2)$. The two eigenvalues of $K$ tend to $1\pm a$, hence (81.3) and its tangent bound give $B=O(b^2)$. Data processing and the admissible trial $\rho_0=P\otimes I/2$ in the two minimizations give
+
+$$
+0\le\ell(P)\le\Delta_0,\qquad 0\le\ell_b\le\Delta_0+G .
+$$
+
+Both upper bounds are $O(\varepsilon^4)$ by (85.3) and (85.9). Equation (85.7) supplies the transverse limit.
+
+Summing (85.5) over environment blocks gives $\Phi R=(I+a m X)/2$. The mean of the two square-root arguments is $1-h^2/U$, so $m<1$. Its even Taylor expansion in $h$ gives $m=1-h^2/(2U^2)+O(h^4)$, uniformly for $0\le b\le 1/2$. This yields (86.1) and
+
+$$
+\frac{G}{\|\mathcal O_Q(P-\Phi R)\|_1^2}
+ \sim \frac{2(\operatorname{arctanh}a/a-1)}{a^2}\,\varepsilon^2.
+$$
+
+In the $K$ basis $|Q_{01}|^2=a^2b^2U/(4H^2)$ and $q_0q_1=U(a^2+b^2)/(4H^2)$, by (85.8). With the square-root formula in §81 this gives
+
+$$
+r=\frac{a^2b^2}{(1+\sqrt U)(a^2+b^2)}\sim b^2/2 .
+$$
+
+Since $\|R-\sigma\|_1\to a$, (81.1) gives the claimed ordinary-to-binary displacement. Theorem 82.1 bounds this displacement by the true gap. Equations (85.7) and (86.1) concern the separate errors from the source to its ordinary return and from the retained source to the marginal of that return.
+
