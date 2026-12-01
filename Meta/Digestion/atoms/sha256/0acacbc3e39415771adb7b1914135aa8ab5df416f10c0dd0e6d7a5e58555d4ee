@@ -1,0 +1,14 @@
+## 79. A finite tilt bound for mean-matched binary ordinary Petz recovery
+
+Use natural logarithms and the full trace norm. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq S=\operatorname{supp}\sigma$. Work on $S$ and write $E$ for the compression of a binary effect to $S$, so $0\le E\le I_S$. Let $p=\operatorname{Tr}\rho E$ and $q=\operatorname{Tr}\sigma E$. For $0<q<1$, the ordinary Petz return and true entropy loss are
+
+$$
+R_p=\sqrt{\sigma}\left[\frac p q E+\frac{1-p}{1-q}(I_S-E)\right]\sqrt{\sigma},
+\qquad
+\Delta=D(\rho\Vert\sigma)-d(p\Vert q),
+$$
+
+where $d$ is the relative entropy of the two binary laws. At $q=0$ or $1$, the supported inverse gives $p=q$ and $R_p=\sigma$.
+
+This setting also describes a finite CPTP map $\Phi$ when $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$ commute and $Q^{-1/2}P Q^{-1/2}$ has at most two distinct values on $\operatorname{supp}Q$. Indeed, $P$ is supported on $\operatorname{supp}Q$ since $\rho\le c\sigma$ for some finite $c$. In each likelihood group $P$ is proportional to $Q$, so grouping preserves $D(P\Vert Q)$. The pullback of the first group projection gives $E$. The positive pullback of the output support complement has zero expectation in $\sigma$ and hence vanishes upon compression. The ordinary Petz return of $\Phi$ equals $R_p$. This includes the commuting retained rank-two case. A single likelihood value gives $P=Q$ and the return $\sigma$.
+

@@ -1,0 +1,31 @@
+**Proposition 80.2 (Sources supported on an effect eigenspace).** If $\rho$ is supported in a single eigenspace of the compressed effect $E$, then
+
+$$
+\|\rho-R_p\|_1^2\le4(1-e^{-\Delta})\le4\Delta.                   \tag{80.1}
+$$
+
+This covers both feasible endpoints $p=\alpha,\beta$, including interior binary probabilities, and the deterministic cases $p=0,1$. The uniform coefficient $4$ is sharp on the endpoint class.
+
+Proof. Cases with $q=0$ or $q=1$ have $R_p=\sigma$ and $\Delta=D(\rho\Vert\sigma)$. In all cases, use $E_1=E$, $E_0=I_S-E$, and binary probabilities $(p_i),(q_i)$. Put $T=\sqrt\sigma V^\dagger\sum_{i:q_i>0}\sqrt{p_i/q_i}\,\Pi_i$ in the two-copy space of §79. Then $TT^\dagger=R_p$. The root fidelity is $F_U(\rho,R_p)=\|\sqrt\rho\,T\|_1$, and the trace pairing with the isometry $V$ bounds it below by $|\operatorname{Tr}(\sqrt\rho\,T V)|$. Because $E_i\sqrt\rho=p_i\sqrt\rho$, the trace equals
+
+$$
+\operatorname{Tr}(\sqrt\rho\,\sqrt\sigma)\,
+       \sum_{i:q_i>0}p_i\sqrt{p_i/q_i}.
+$$
+
+Scalar Jensen in the spectral law with weights $r_i|\langle u_i,v_j\rangle|^2$, for positive source eigenvalues $r_i$ and reference eigenvectors $v_j$ on $S$, gives $\operatorname{Tr}(\sqrt\rho\,\sqrt\sigma)\ge e^{-D(\rho\Vert\sigma)/2}$. Jensen for the binary law gives the other factor at least $e^{d(p\Vert q)/2}$. Fuchs–van de Graaf gives (80.1). The endpoint support condition follows, for instance at $\beta$, from $\operatorname{Tr}\rho(\beta I_S-E)=0$.
+
+For sharpness, use the deterministic family of the earlier endpoint proof. Let $\sigma=\operatorname{diag}(b,1-b)$, $\varepsilon=b^2$, and $\rho=E=|u\rangle\langle u|$ for $u=(\sqrt{1-\varepsilon},\sqrt\varepsilon)$. Set $z=(1-b)/b$. The return is pure, and direct substitution gives
+
+$$
+\Delta=\log(1+\varepsilon(z-1))-\varepsilon\log z,\qquad
+1-F_U(\rho,R_1)^2
+ =\frac{\varepsilon(1-\varepsilon)(\sqrt z-1)^2}{1-\varepsilon+\varepsilon z}.
+$$
+
+As $b\downarrow0$, both quantities are asymptotic to $\varepsilon z$. The squared full trace norm for these pure states is four times the infidelity. To approach the same quotient with both binary probabilities in $(0,1)$, replace $E$ by $(1-\delta)E$ and take $\delta>0$ sufficiently small by continuity at each fixed $b$. The source stays on the top eigenspace and the loss there is positive for sufficiently small $\delta$.
+
+At $p=\beta$ or $\alpha$, the minimizer on the mean fibre is the normalized exponential of the compression of $A=\log(\sigma|_S)$ to the corresponding eigenspace. The trace identity on that space proves uniqueness. It is also the limit of $\Omega_t$ as $t\to+\infty$ or $-\infty$, respectively. For the upper endpoint compare $\Omega_t$ to any fixed endpoint trial $\xi$ in the Gibbs variational inequality $D(\Omega_t\Vert\sigma)+t(\beta-p_t)\le D(\xi\Vert\sigma)$. Every cluster point has mean $\beta$ and minimizes the entropy there. The lower endpoint follows by exchanging outcomes. The finite-diameter estimate concerns the finite interior matching field, while (80.1) applies directly on these endpoint fibres.
+
+For arbitrary means and tilts, the earlier two-level secant comparison gives the global binary upper bound $6$. Its field is the classical odds shift on the projective dilation. In the faithful projective case with $p,q\in(0,1)$, write $\theta=\log(p/(1-p))-\log(q/(1-q))$, $L=1-q+qe^\theta$ and $Z=\operatorname{Tr}e^{A+\theta E}$. For $\omega=e^{A+\theta E}/Z$ one has exactly $\Delta=D(\rho\Vert\omega)+\log(L/Z)$. The two-level secant bound gives $F_U(\omega,R_p)\ge\sqrt{Z/L}$, so the triangle inequality with Pinsker and Fuchs–van de Graaf gives $6\Delta$ for the squared error. The Naimark isometry of §79 preserves the input entropy and identifies the projective Petz state with $V R_p V^\dagger$. The faithful-reference argument extends by mixing the reference with the normalized identity on the dilation and taking the limit with the source fixed on the original support. The endpoint and constant-output arguments cover the remaining binary cases. The global bound also applies along arbitrary sequences of finite supported data. Theorem 13.1 of the first volume gives the stronger global upper bound $59999/10000$, which transfers to the two-likelihood class by the binary reduction in §79. The optimal global binary coefficient and the unrestricted output-reference-rank-two constant $C(2)$ remain open.
+

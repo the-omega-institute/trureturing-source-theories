@@ -2085,3 +2085,179 @@ The fixed-vector theorem is from *petz-hierarchical-matched-fixed-vector-sharp-p
 The earlier qubit obstruction to four is in *petz-retained-qubit-decisive-20261121/entropy-projection-obstruction.txt*. The explicit rational-reference example of §78 comes from Oracle task `93594240-e806-4e6a-a1a8-a88f908ca341` and was checked with `petz-matched-gibbs-rational-reference-check.py` (SHA-256 `276ffdbde2a0fd3108fc76a6b605642740edf2737d299c6c93d63d3789a3f7da`). The unrestricted output-rank constants $C(2)$ and $C(3)$ remain open. Formal coverage of the claims in this supplement is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 79. A finite tilt bound for mean-matched binary ordinary Petz recovery
+
+Use natural logarithms and the full trace norm. Let $\rho,\sigma$ be finite-dimensional densities with $\operatorname{supp}\rho\subseteq S=\operatorname{supp}\sigma$. Work on $S$ and write $E$ for the compression of a binary effect to $S$, so $0\le E\le I_S$. Let $p=\operatorname{Tr}\rho E$ and $q=\operatorname{Tr}\sigma E$. For $0<q<1$, the ordinary Petz return and true entropy loss are
+
+$$
+R_p=\sqrt{\sigma}\left[\frac p q E+\frac{1-p}{1-q}(I_S-E)\right]\sqrt{\sigma},
+\qquad
+\Delta=D(\rho\Vert\sigma)-d(p\Vert q),
+$$
+
+where $d$ is the relative entropy of the two binary laws. At $q=0$ or $1$, the supported inverse gives $p=q$ and $R_p=\sigma$.
+
+This setting also describes a finite CPTP map $\Phi$ when $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$ commute and $Q^{-1/2}P Q^{-1/2}$ has at most two distinct values on $\operatorname{supp}Q$. Indeed, $P$ is supported on $\operatorname{supp}Q$ since $\rho\le c\sigma$ for some finite $c$. In each likelihood group $P$ is proportional to $Q$, so grouping preserves $D(P\Vert Q)$. The pullback of the first group projection gives $E$. The positive pullback of the output support complement has zero expectation in $\sigma$ and hence vanishes upon compression. The ordinary Petz return of $\Phi$ equals $R_p$. This includes the commuting retained rank-two case. A single likelihood value gives $P=Q$ and the return $\sigma$.
+
+**Theorem 79.1 (Finite matched displacement).** Suppose the extreme eigenvalues of $E$ on $S$ are $\alpha<\beta$ and $\alpha<p<\beta$. Set $w=\beta-\alpha$, $A=\log(\sigma|_S)$, $f(t)=\log\operatorname{Tr}\exp(A+tE)$ and $\Omega_t=\exp(A+tE-f(t)I_S)$. There is a unique finite $\lambda$ such that $\operatorname{Tr}\Omega_\lambda E=p$. Write $\ell=D(\Omega_\lambda\Vert\sigma)-d(p\Vert q)$ and $\tau=w|\lambda|$. Then
+
+$$
+\begin{aligned}
+\Delta &=D(\rho\Vert\Omega_\lambda)+\ell,\\
+\|\Omega_\lambda-R_p\|_1^2 &\le 2 e^\tau\ell,\\
+\|\rho-R_p\|_1^2 &\le (2+2e^\tau)\Delta .
+\end{aligned}                                                    \tag{79.1}
+$$
+
+The bounds apply in every finite dimension, without a lower bound on the nonzero eigenvalues of $\sigma$ or on the two outcome probabilities. For $\tau\le\log(3/2)$ they give coefficients $3$ for the matched state and $5$ for every source with that mean. If $E$ is scalar on $S$, or if $p=q$, the return is $\sigma$ and Pinsker gives coefficient $2$ for $\rho$.
+
+Proof. The trace derivative gives $p_t=f'(t)=\operatorname{Tr}\Omega_t E$ and the second derivative is the centered Kubo–Mori variance $v_t=f''(t)$. In an eigenbasis of $\Omega_t$ with eigenvalues $a_i>0$, put $m(x,y)=(x-y)/(\log x-\log y)$ with $m(x,x)=x$. The divided difference of the exponential gives
+
+$$
+v_t=\sum_{ij}m(a_i,a_j)|E_{ij}|^2-p_t^2
+    =\sum_{ij}m(a_i,a_j)|(E-p_t I_S)_{ij}|^2.
+$$
+
+Thus $v_t>0$. For $t>0$, $f(t)-t\beta$ is bounded above and below by constants depending on $A$ and $\dim S$, by bounding the largest eigenvalue of $A+tE$ and then its exponential trace. Convexity gives $p_t\to\beta$. Complementing $E$ gives $p_t\to\alpha$ as $t\to-\infty$. Strict increase and continuity now give the unique match. Since $\log\Omega_\lambda=A+\lambda E-f(\lambda)I_S$, trace expansion at the matched mean gives the first line of (79.1). It also gives the unique minimum of the true loss on the mean fibre.
+
+**The scalar moment law.** Apply Stahl's BMV theorem to $A$ and $E$. Theorems 1 and 2 and (1.15) of his paper give a positive measure $\mu$ supported on $[\alpha,\beta]$ for $\operatorname{Tr}\exp(A-tE)$. It has mass one at $t=0$. Both the exponential trace and the compactly supported Laplace transform are entire in $t$, so $\operatorname{Tr}\exp(A+tE)=\int e^{tx}\,d\mu(x)$ for every real $t$. Let $d\mu_t=e^{tx-f(t)}d\mu(x)$, $k_t=p_t(1-p_t)$ and $h_t=k_t-v_t$. Then
+
+$$
+p_t=\mathbb E_{\mu_t}x,\qquad
+v_t=\operatorname{Var}_{\mu_t}(x),\qquad
+h_t=\mathbb E_{\mu_t}[x(1-x)].
+$$
+
+In particular $k_t>0$, $r_t=v_t/k_t\in(0,1]$, and either $h$ vanishes identically or $h_t>0$ for every finite $t$. Exchange the outcomes if necessary so that $\lambda\ge0$. This exchanges $E$ with $I_S-E$ and sends the matching field to $-\lambda$ without changing the states, losses or $\tau$. The difference of the binary log odds $\theta_t=\log(p_t/(1-p_t))-\log(q/(1-q))$ has derivative $r_t$ and $\theta_0=0$. The loss of $\Omega_t$ is $t p_t-f(t)-d(p_t\Vert q)$, with derivative $v_t(t-\theta_t)$. Integrating gives
+
+$$
+\ell=\int_{0<s<t<\lambda}\frac{h_s}{k_s}v_t\,ds\,dt
+    =\int_0^\lambda(p_\lambda-p_s)\frac{h_s}{k_s}\,ds.            \tag{79.2}
+$$
+
+**The matched amplitude.** Let $Vx=(\sqrt E x,\sqrt{I_S-E}\,x)$ and let $\Pi$ be the projection onto the first copy of $S$. Then $V^\dagger V=I_S$ and $V^\dagger\Pi V=E$. With $B_t=\sqrt{\Omega_t}$, take the rectangular factors
+
+$$
+X_t=B_tV^\dagger,\qquad
+T_t=\sqrt\sigma V^\dagger
+       \left[\sqrt{p_t/q}\,\Pi+\sqrt{(1-p_t)/(1-q)}(I-\Pi)\right].
+$$
+
+Their products with their adjoints are $\Omega_t$ and $R_{p_t}$, so both factors have Hilbert–Schmidt norm one. At $0$ they agree. Set $C_t=X_t(\Pi-p_t I)/2$. Differentiating $\operatorname{Tr} X_t\Pi X_t^\dagger=p_t$ and $\operatorname{Tr}X_tX_t^\dagger=1$ gives
+
+$$
+\|C_t\|_2^2=k_t/4,\qquad
+\operatorname{Re}\langle X'_t,C_t\rangle_{\rm HS}=v_t/4 .
+$$
+
+The two components of $X'_t-C_t$ on the right subspaces $\operatorname{ran}V$ and $\operatorname{ran}V^\perp$ have squared norms
+
+$$
+\|B'_t-B_t(E-p_t I_S)/2\|_2^2,\qquad
+\operatorname{Tr}\Omega_t(E-E^2)/4,
+$$
+
+respectively. The second identity uses $V^\dagger\Pi(I-VV^\dagger)\Pi V=E-E^2$. In the $\Omega_t$ eigenbasis, the entries of $B'_t+p_tB_t/2$ are $m(\sqrt{a_i},\sqrt{a_j}) E_{ij}/2$. For $x=\sqrt{a_i}$ and $y=\sqrt{a_j}$ let $b=(x+y)/2$ and $z=m(x,y)$, so $m(a_i,a_j)=bz$ and $0<z\le b$. Pairing the entries $(i,j)$ and $(j,i)$ in four times the first squared norm replaces the coefficient by
+
+$$
+\frac{(z-x)^2+(z-y)^2}{2}
+=(b-z)^2+(x-y)^2/4
+\le \frac{a_i+a_j}{2}-m(a_i,a_j).
+$$
+
+After summation, adding the second contribution gives $4\|X'_t-C_t\|_2^2\le p_t-p_t^2-v_t=h_t$. Subtracting the component along $C_t$ using the real inner product above yields
+
+$$
+\|X'_t-r_t C_t\|_2^2
+ = \|X'_t-C_t\|_2^2-\frac{h_t^2}{4k_t}
+ \le \frac{r_t h_t}{4}.                                       \tag{79.3}
+$$
+
+Direct differentiation gives $T'_t=r_t T_t(\Pi-p_t I)/2$. The difference of the two factors therefore solves a linear equation with forcing $X'_t-r_t C_t$. The right propagator from $s$ to $\lambda$ has weights $\sqrt{p_\lambda/p_s}$ and $\sqrt{(1-p_\lambda)/(1-p_s)}$. Since $p_t$ is increasing, its norm is the first weight. Variation of constants and the Schatten Hölder bound $\|X X^\dagger-T T^\dagger\|_1\le(\|X\|_2+\|T\|_2)\|X-T\|_2$ give
+
+$$
+\|\Omega_\lambda-R_p\|_1
+   \le\int_0^\lambda g_s\,ds,\qquad
+g_s=\sqrt{\frac{p_\lambda}{p_s}\frac{v_s}{k_s}h_s}.             \tag{79.4}
+$$
+
+**Comparison of the integrals.** For $h\equiv0$, (79.2) and (79.4) give zero loss and zero error. For positive $h$ and $s<t$, direct cancellation gives
+
+$$
+\frac{g_sg_t}{(h_s/k_s)v_t}
+=\frac{p_\lambda}{p_t}
+ \sqrt{\frac{v_s}{v_t}\frac{h_t}{h_s}\frac{1-p_s}{1-p_t}} .
+$$
+
+The logarithmic derivative of $h_t$ is at most $\beta-p_t$, by reweighting $\mu_t$ with $x(1-x)$. The third centered moment gives $v'_t\ge(\alpha-p_t)v_t$. Taking the expectation of $(x-\alpha)(\beta-x)\ge0$ yields $v_t\le(p_t-\alpha)(\beta-p_t)$. Hence $v_t/p_t\le\beta-p_t$, $v_t/(1-p_t)\le p_t-\alpha$, and
+
+$$
+\frac{d}{dt}\log\frac{h_t}{v_t(1-p_t)}
+  \le(\beta-p_t)+(p_t-\alpha)+(p_t-\alpha)\le2w .
+$$
+
+It follows that the ratio is at most $e^{w(\lambda-t)}e^{w(t-s)}\le e^{w\lambda}$. Integrate over the triangle and use (79.2) to bound $(\int g_s\,ds)^2$ by $2e^{w\lambda}\ell$. For the last line of (79.1), the triangle inequality and Pinsker bound the trace error by $\sqrt{2 D(\rho\Vert\Omega_\lambda)}+\sqrt{2e^\tau\ell}$. Scalar Cauchy–Schwarz completes the proof.
+
+## 80. Sharp matched coefficient and endpoint comparisons
+
+**Proposition 80.1 (Sharp small-diameter limit).** For each $\eta>0$, take the supremum of $\|\Omega_\lambda-R_p\|_1^2/\ell$ over the positive-loss data of Theorem 79.1 with $0<w|\lambda|\le\eta$. As $\eta\downarrow0$, this supremum tends to $2$. There are sequences attaining the limit with retained reference and source both of rank two and $p,q\to0$. The same holds with $p,q\to1$.
+
+Proof. The upper bound is $2e^\eta$. Fix $0<a<1$, put $\sigma=I_2/2$ and $E=q\,\operatorname{diag}(1+a,1-a)$ for $0<q<1/(1+a)$. Take $\lambda=q^{-1/2}$ and $x=\lambda a q$, so $w|\lambda|=2x\to0$. With $J=\operatorname{diag}(1,-1)$ the exact states and probabilities are
+
+$$
+\Omega_\lambda=\tfrac12(I+\tanh(x)J),\qquad
+p=q(1+a\tanh x),\qquad
+R_p=\tfrac12(I+c\tanh(x)J),\qquad c=\frac{q a^2}{1-q}.
+$$
+
+The binary measurement channel has actual outputs $\operatorname{diag}(p,1-p)$ and $\operatorname{diag}(q,1-q)$. These are distinct and faithful at every parameter. The loss satisfies
+
+$$
+D(\Omega_\lambda\Vert\sigma)=x\tanh x-\log\cosh x
+  =x^2/2+O(x^4),\qquad
+0\le d(p\Vert q)\le\frac{(p-q)^2}{q(1-q)}=c\tanh^2x.
+$$
+
+The classical upper bound follows from $\log u\le u-1$. Thus $\ell/x^2\to1/2$, whereas $\|\Omega_\lambda-R_p\|_1^2/x^2=(1-c)^2\tanh^2(x)/x^2\to1$. This gives positive loss for small $q$ and quotient tending to $2$, with $\lambda\to+\infty$. Both outputs are rank two until the limit. The same effect is the compression of a projection under the isometry of §79, so this sharp sequence also has a projective realization with a supported reference. Complementing $E$ proves the assertion at $1$.
+
+The window also allows joint probability and input spectral collapse with unbounded relative operator order. Take $N>1$, $\sigma=\operatorname{diag}(1-e^{-N},e^{-N})$ and $E$ the projection onto $(N^{-1/2},\sqrt{1-1/N})$. For fixed $0<\lambda\le\log(3/2)$, $q\sim 1/N$ and $p_\lambda\le e^\lambda q$ by $v_t/p_t\le1$. The diagonal gap of $\log\sigma+\lambda E$ is asymptotic to $N$ and the off-diagonal entry to $\lambda/\sqrt N$. Its top eigenvector has squared second component asymptotic to $\lambda^2/N^3$ and its Gibbs weight tends to one. Thus $\langle e_2,\Omega_\lambda e_2\rangle/\langle e_2,\sigma e_2\rangle\to\infty$.
+
+**Proposition 80.2 (Sources supported on an effect eigenspace).** If $\rho$ is supported in a single eigenspace of the compressed effect $E$, then
+
+$$
+\|\rho-R_p\|_1^2\le4(1-e^{-\Delta})\le4\Delta.                   \tag{80.1}
+$$
+
+This covers both feasible endpoints $p=\alpha,\beta$, including interior binary probabilities, and the deterministic cases $p=0,1$. The uniform coefficient $4$ is sharp on the endpoint class.
+
+Proof. Cases with $q=0$ or $q=1$ have $R_p=\sigma$ and $\Delta=D(\rho\Vert\sigma)$. In all cases, use $E_1=E$, $E_0=I_S-E$, and binary probabilities $(p_i),(q_i)$. Put $T=\sqrt\sigma V^\dagger\sum_{i:q_i>0}\sqrt{p_i/q_i}\,\Pi_i$ in the two-copy space of §79. Then $TT^\dagger=R_p$. The root fidelity is $F_U(\rho,R_p)=\|\sqrt\rho\,T\|_1$, and the trace pairing with the isometry $V$ bounds it below by $|\operatorname{Tr}(\sqrt\rho\,T V)|$. Because $E_i\sqrt\rho=p_i\sqrt\rho$, the trace equals
+
+$$
+\operatorname{Tr}(\sqrt\rho\,\sqrt\sigma)\,
+       \sum_{i:q_i>0}p_i\sqrt{p_i/q_i}.
+$$
+
+Scalar Jensen in the spectral law with weights $r_i|\langle u_i,v_j\rangle|^2$, for positive source eigenvalues $r_i$ and reference eigenvectors $v_j$ on $S$, gives $\operatorname{Tr}(\sqrt\rho\,\sqrt\sigma)\ge e^{-D(\rho\Vert\sigma)/2}$. Jensen for the binary law gives the other factor at least $e^{d(p\Vert q)/2}$. Fuchs–van de Graaf gives (80.1). The endpoint support condition follows, for instance at $\beta$, from $\operatorname{Tr}\rho(\beta I_S-E)=0$.
+
+For sharpness, use the deterministic family of the earlier endpoint proof. Let $\sigma=\operatorname{diag}(b,1-b)$, $\varepsilon=b^2$, and $\rho=E=|u\rangle\langle u|$ for $u=(\sqrt{1-\varepsilon},\sqrt\varepsilon)$. Set $z=(1-b)/b$. The return is pure, and direct substitution gives
+
+$$
+\Delta=\log(1+\varepsilon(z-1))-\varepsilon\log z,\qquad
+1-F_U(\rho,R_1)^2
+ =\frac{\varepsilon(1-\varepsilon)(\sqrt z-1)^2}{1-\varepsilon+\varepsilon z}.
+$$
+
+As $b\downarrow0$, both quantities are asymptotic to $\varepsilon z$. The squared full trace norm for these pure states is four times the infidelity. To approach the same quotient with both binary probabilities in $(0,1)$, replace $E$ by $(1-\delta)E$ and take $\delta>0$ sufficiently small by continuity at each fixed $b$. The source stays on the top eigenspace and the loss there is positive for sufficiently small $\delta$.
+
+At $p=\beta$ or $\alpha$, the minimizer on the mean fibre is the normalized exponential of the compression of $A=\log(\sigma|_S)$ to the corresponding eigenspace. The trace identity on that space proves uniqueness. It is also the limit of $\Omega_t$ as $t\to+\infty$ or $-\infty$, respectively. For the upper endpoint compare $\Omega_t$ to any fixed endpoint trial $\xi$ in the Gibbs variational inequality $D(\Omega_t\Vert\sigma)+t(\beta-p_t)\le D(\xi\Vert\sigma)$. Every cluster point has mean $\beta$ and minimizes the entropy there. The lower endpoint follows by exchanging outcomes. The finite-diameter estimate concerns the finite interior matching field, while (80.1) applies directly on these endpoint fibres.
+
+For arbitrary means and tilts, the earlier two-level secant comparison gives the global binary upper bound $6$. Its field is the classical odds shift on the projective dilation. In the faithful projective case with $p,q\in(0,1)$, write $\theta=\log(p/(1-p))-\log(q/(1-q))$, $L=1-q+qe^\theta$ and $Z=\operatorname{Tr}e^{A+\theta E}$. For $\omega=e^{A+\theta E}/Z$ one has exactly $\Delta=D(\rho\Vert\omega)+\log(L/Z)$. The two-level secant bound gives $F_U(\omega,R_p)\ge\sqrt{Z/L}$, so the triangle inequality with Pinsker and Fuchs–van de Graaf gives $6\Delta$ for the squared error. The Naimark isometry of §79 preserves the input entropy and identifies the projective Petz state with $V R_p V^\dagger$. The faithful-reference argument extends by mixing the reference with the normalized identity on the dilation and taking the limit with the source fixed on the original support. The endpoint and constant-output arguments cover the remaining binary cases. The global bound also applies along arbitrary sequences of finite supported data. Theorem 13.1 of the first volume gives the stronger global upper bound $59999/10000$, which transfers to the two-likelihood class by the binary reduction in §79. The optimal global binary coefficient and the unrestricted output-reference-rank-two constant $C(2)$ remain open.
+
+## Sources and scope for §§79–80
+
+The finite matched estimate and sharp family are from *petz-binary-commuting-finite-displacement-20261201/proof.txt* (SHA-256 `ef5b83d067148922b18b4edfb41477d76d23d371ee23632a79a08ddb7b6bde32`), independently audited against the companion replay. Sections 66–67 of this continuation treat binary retained likelihoods and §§75–76 treat global finite matching for the partial trace. The earlier *finite-projection-tilt-proof.txt* estimates a Golden–Thompson deficit at the classical odds field for a projection. The exact matched calculation here uses the moment law for the compressed effect and compares the actual true loss at the matched mean. The scalar input is Stahl's BMV theorem, Theorems 1–2 and (1.15). [Stahl, Proof of the BMV Conjecture](https://arxiv.org/abs/1107.4875v3)
+
+The global six comparison comes from *petz-binary-commuting-output-ordinary-six-proof.txt* (SHA-256 `fef41fbbf67a3b32c44dd356f08fafd470f97a23d91b58a71c0e279b5a48490d`) and the 2026-11-30 independent secant review. The sources for §§71–74 cite the same overlap. The deterministic estimate and its sharp example are from *petz-rank-one-support-opening/binary-deterministic-endpoint-and-pinching.txt*, with related support results in §49 of this continuation. The eigenspace extension in Proposition 80.2 follows from the fidelity argument in the independent audit. [Fuchs and van de Graaf, Cryptographic Distinguishability Measures for Quantum Mechanical States](https://arxiv.org/abs/quant-ph/9712042)
+
+## 追加锚（本行以下为增补区）

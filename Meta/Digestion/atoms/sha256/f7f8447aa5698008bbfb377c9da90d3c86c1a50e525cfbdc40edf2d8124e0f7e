@@ -1,0 +1,46 @@
+**The matched amplitude.** Let $Vx=(\sqrt E x,\sqrt{I_S-E}\,x)$ and let $\Pi$ be the projection onto the first copy of $S$. Then $V^\dagger V=I_S$ and $V^\dagger\Pi V=E$. With $B_t=\sqrt{\Omega_t}$, take the rectangular factors
+
+$$
+X_t=B_tV^\dagger,\qquad
+T_t=\sqrt\sigma V^\dagger
+       \left[\sqrt{p_t/q}\,\Pi+\sqrt{(1-p_t)/(1-q)}(I-\Pi)\right].
+$$
+
+Their products with their adjoints are $\Omega_t$ and $R_{p_t}$, so both factors have Hilbert–Schmidt norm one. At $0$ they agree. Set $C_t=X_t(\Pi-p_t I)/2$. Differentiating $\operatorname{Tr} X_t\Pi X_t^\dagger=p_t$ and $\operatorname{Tr}X_tX_t^\dagger=1$ gives
+
+$$
+\|C_t\|_2^2=k_t/4,\qquad
+\operatorname{Re}\langle X'_t,C_t\rangle_{\rm HS}=v_t/4 .
+$$
+
+The two components of $X'_t-C_t$ on the right subspaces $\operatorname{ran}V$ and $\operatorname{ran}V^\perp$ have squared norms
+
+$$
+\|B'_t-B_t(E-p_t I_S)/2\|_2^2,\qquad
+\operatorname{Tr}\Omega_t(E-E^2)/4,
+$$
+
+respectively. The second identity uses $V^\dagger\Pi(I-VV^\dagger)\Pi V=E-E^2$. In the $\Omega_t$ eigenbasis, the entries of $B'_t+p_tB_t/2$ are $m(\sqrt{a_i},\sqrt{a_j}) E_{ij}/2$. For $x=\sqrt{a_i}$ and $y=\sqrt{a_j}$ let $b=(x+y)/2$ and $z=m(x,y)$, so $m(a_i,a_j)=bz$ and $0<z\le b$. Pairing the entries $(i,j)$ and $(j,i)$ in four times the first squared norm replaces the coefficient by
+
+$$
+\frac{(z-x)^2+(z-y)^2}{2}
+=(b-z)^2+(x-y)^2/4
+\le \frac{a_i+a_j}{2}-m(a_i,a_j).
+$$
+
+After summation, adding the second contribution gives $4\|X'_t-C_t\|_2^2\le p_t-p_t^2-v_t=h_t$. Subtracting the component along $C_t$ using the real inner product above yields
+
+$$
+\|X'_t-r_t C_t\|_2^2
+ = \|X'_t-C_t\|_2^2-\frac{h_t^2}{4k_t}
+ \le \frac{r_t h_t}{4}.                                       \tag{79.3}
+$$
+
+Direct differentiation gives $T'_t=r_t T_t(\Pi-p_t I)/2$. The difference of the two factors therefore solves a linear equation with forcing $X'_t-r_t C_t$. The right propagator from $s$ to $\lambda$ has weights $\sqrt{p_\lambda/p_s}$ and $\sqrt{(1-p_\lambda)/(1-p_s)}$. Since $p_t$ is increasing, its norm is the first weight. Variation of constants and the Schatten Hölder bound $\|X X^\dagger-T T^\dagger\|_1\le(\|X\|_2+\|T\|_2)\|X-T\|_2$ give
+
+$$
+\|\Omega_\lambda-R_p\|_1
+   \le\int_0^\lambda g_s\,ds,\qquad
+g_s=\sqrt{\frac{p_\lambda}{p_s}\frac{v_s}{k_s}h_s}.             \tag{79.4}
+$$
+
