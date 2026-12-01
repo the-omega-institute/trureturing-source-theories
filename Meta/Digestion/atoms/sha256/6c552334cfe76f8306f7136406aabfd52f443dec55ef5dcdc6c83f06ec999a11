@@ -1,0 +1,31 @@
+**Proposition 21.1 (Critical bridge readout and response-equivalent networks).** Prescribe a Laplace-domain boundary voltage or density and zero source in the hub block of the linear equation with conductance Laplacian plus $s$ times physical mass matrix. In a time-dependent heat measurement this means zero interior initial source in the Laplace equation. On the unit chain of §20 the response and its off-diagonal magnitude are
+
+$$
+ S_\varepsilon(s)=(1+s)I_2-[(1+s\varepsilon)I_2+\gamma K_2]^{-1},\qquad
+ g_\varepsilon(s)=-S_\varepsilon(s)_{ab}=\frac{\gamma}{A(A+2\gamma)},
+ \quad A=1+s\varepsilon,\quad s\ge0 .
+$$
+
+The limiting unscaled DC response is zero, and $L g_{\rm DC}\to c$. For the known chain $\gamma=A^2g_\varepsilon(s)/(1-2Ag_\varepsilon(s))$ and $LA^2g_\varepsilon(s)\to c$ uniformly for $s\ge0$. Two candidate bridges give separation $|\gamma_2-\gamma_1|/[(A+2\gamma_1)(A+2\gamma_2)]$ in $g_\varepsilon(s)$. This exceeds $2\delta$ exactly when the two closed absolute-error intervals of radius $\delta$ are disjoint. For $\gamma_i=c_i/L$ with distinct fixed $c_i>0$ the separation is asymptotic to $|c_2-c_1|/(LA^2)$ uniformly for $s\ge0$.
+
+In the symmetric network of two unit leaves each attached to both hubs by unit edges, with equal physical hub masses $\varepsilon$, the response is independent of $\gamma$ at every Laplace frequency. At the **hub endpoints** $e_{h_2},e_{h_1}$, the full-state critical squared distance satisfies
+
+$$
+ \frac1{2+c/2}\le D_c(e_{h_2},e_{h_1})^2\le \frac{J_*^2}{c}.
+ \tag{21.1}
+$$
+
+Thus choosing $c_2>(2+c_1/2)J_*^2$ and $\gamma_i=c_i/L$ gives identical boundary response for every $\varepsilon,s$ and different full-state transport distances at those hub endpoints. Every leaf-face distance in this symmetric example is independent of $c$.
+
+**Proof.** The boundary and coupling blocks on the chain are $(1+s)I_2$ and $-I_2$, so the Schur complement gives the first formula. Inversion of $AI_2+\gamma K_2$ gives the scalar formula. At DC the response is $g_{\rm DC} K_2$. Subtraction and $A\ge1$ give the separation and uniform estimates. The derivative at zero is the one used in §20.
+
+More generally write $D_0$ for a grounded hub block before inserting an internal bridge $\gamma b b^\top$ with $b=e_h-e_k$. Write $C$ for the hub-by-boundary coupling and $R_s=(D_0+sM_H)^{-1}$ when the block is positive definite. The rank-one inverse identity inside the Schur complement gives
+
+$$
+ S_\gamma(s)-S_0(s)=\frac{\gamma}{1+\gamma b^\top R_s b}(C^\top R_s b)(C^\top R_s b)^\top .
+$$
+
+For $\gamma>0$ the response changes exactly when $C^\top R_s b\ne0$, and its signal under excitation $U$ is nonzero exactly when $b^\top R_s C U\ne0$. The DC bridge sensitivity is Dörfler–Bullo, Theorem 3.15, equation (3.25) in arXiv v1. [Dörfler–Bullo](https://arxiv.org/abs/1102.2950v1)
+
+For the symmetric network the columns of $C$ are both $-\mathbf 1$, and $R_s=(2+s\varepsilon)^{-1}I_2$. The response is $(2+s)I_2-[2/(2+s\varepsilon)]\mathbf 1\mathbf 1^\top$ for every $\gamma$. The mobility incident to $h_1$ is $2z_1+c\Lambda(z_1,z_2)\le2+c/2$. Weighted Cauchy–Schwarz across that incidence cut bounds the action below by the first bound in (21.1), since the change in $z_1$ is one. A hub-only transfer gives the upper bound by the length $J_*/\sqrt c$. For leaf-face endpoints, summing the two leaf currents at each leaf bounds the leaf action below by $\int(\dot p_a^2+\dot p_b^2)/Z$ with $Z=z_1+z_2$. Every competitor of this pooled problem lifts by $z_1=z_2=Z/2$ with each leaf current divided equally and zero bridge current, realizing the bound with the prescribed endpoints. At fixed conductances, separately, scaling all $r_h$ by $\lambda>0$ divides all retained mobilities by $\lambda$ and scales the limit distance by $\sqrt\lambda$ on the same probability coordinates and projection. Electrical DC is independent of the masses. Dynamic response may depend on them.
+

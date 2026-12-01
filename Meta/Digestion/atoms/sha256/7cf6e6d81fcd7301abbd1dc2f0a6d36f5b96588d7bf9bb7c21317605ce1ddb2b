@@ -1,0 +1,17 @@
+**Theorem 19.1 (Sharp cost of the allocation switch).** For every endpoint pair in §18 and every $c>0$,
+
+$$
+ E(c)-16d\ge d\min\{2^{-12},(1/12)c^{-2/3}\}.
+ \tag{19.1}
+$$
+
+For $c\ge64$ the two-sided bound is
+
+$$
+ \frac{d}{256}c^{-2/3}\le E(c)-16d
+ \le(256/3+2\pi^2)d\,c^{-2/3}.
+ \tag{19.2}
+$$
+
+In particular $c(E(c)-16d)\to+\infty$. The estimates include endpoints with zero leaf probabilities.
+

@@ -1,0 +1,21 @@
+### 19.2. The allocation change in a short interval
+
+Assume $0<\delta\le1/16$ and $e\le\delta^2/16$. Then $|A-1|\le\delta/2$. Set $H=A-2\delta$ and $U=\{Z>H\}$. On $Z\ge H$ we have $7/8\le A\le9/8$, $Z\ge3/4$ and $Z/A\ge6/7$, so $r\ge7/8$. The chain rule for $\min(Z,H)$ on the two sides of $t_0$ gives $\int_{Z\le H}s\dot Z=2H$, since $\dot Z=0$ almost everywhere on the level set. By (19.4) and the net contrast increment $2$,
+
+$$
+ \int_U\dot\xi\le 2-2H+\sqrt A\,e/8\le4\delta+4\sqrt e+e/4 .
+$$
+
+On $U$, the calibrated part of $\dot\xi$ is $4(z_1W_1-z_2W_2)\ge4\sqrt Z(2r-1)\ge2$. The residual bound gives $2|U|\le4\delta+6\sqrt e+e/4\le6\delta$, so $|U|\le3\delta$.
+
+Take the last hit of $H$ before $t_0$ and the first hit of $H$ afterward. Between them the path stays in $U$. The passage from that last hit to the first subsequent hit of $A-\delta$, and the passage from the last hit of $A-\delta$ to the first hit of $H$ afterward, both stay between the two levels. Each traverses net height $\delta$ in its own direction. The calibrated height velocity has absolute value at most $4\sqrt Z\le8$ and the residual is $-(R_1+R_2)$. For a passage of duration $T$, integration with the appropriate sign gives $\delta\le8T+2\sqrt e\le8T+\delta/2$, so $T\ge\delta/16$.
+
+On both passages $1-r=(A-Z)/(A(1+r))\ge\delta/(2A)$, hence $r(1-r)\ge\delta/4$. If $q>1/4$ almost everywhere on the first passage, the first formula for $\Theta$ and the passage duration would imply $16\int\Theta\ge\delta^2/4>e$. On the second passage the same argument with $1-q$ excludes $q<3/4$ almost everywhere there. Choose interior times $t_-,t_+$ in the two passages with $q(t_-)\le1/4$ and $q(t_+)\ge3/4$. Then $t_+-t_-\le3\delta$ and $z_1(t_+)-z_1(t_-)\ge A/2-3\delta/2$. Between these times $W_1\ge0$ on both sides of $t_0$. Integrating $v_1=4z_1W_1+R_1$ gives $p_a(t_+)-p_a(t_-)\ge-2\sqrt e\ge-\delta/2$. Thus
+
+$$
+ S(t_+)-S(t_-)\ge A/2-2\delta\ge1/4.
+ \tag{19.5}
+$$
+
+This argument allows arbitrarily many height crossings. If $e=0$, (19.5) holds for all such $\delta$ with the time separation tending to zero, contradicting continuity of $S$.
+

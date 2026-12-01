@@ -1,0 +1,11 @@
+**Proposition 19.2 (Lower bound across a hub cut).** Partition the hubs as $H_1\sqcup H_2$, with $a$ attached only to $H_1$ and $b$ only to $H_2$, and only hub edges crossing the cut. Take the leaf endpoints of §18 with zero hub masses at both ends. Write $z_i=\sum_{h\in H_i}z_h$, and bound the summed leaf-edge mobilities by $M_i(P)\le z_i$ and the total cut mobility by $M_{\rm cut}(P)\le\Gamma(z_1+z_2)$ for $\Gamma>0$. Then
+
+$$
+ E_{\rm graph}-16d\ge d\min\{2^{-12},3(432\Gamma)^{-2/3}\}.
+ \tag{19.6}
+$$
+
+For hub mobilities $\gamma_e\Lambda(z_h/r_h,z_k/r_k)$ one can take $\Gamma=\max_h(2r_h)^{-1}\sum_{e\ {\rm crossing},\,e\ni h}\gamma_e$ when this maximum is positive. In a simple graph the leaf bounds hold if each attachment has $c_{ih}/r_h\le1$. The bound also holds after contraction of fast components wholly within either side, with the mobility bounds on the lifted allocations.
+
+**Proof.** The leaf-edge sets and cut-edge set are disjoint. Summing continuity gives leaf velocities as the respective leaf inflows and the velocity of $S=p_a+z_1$ as net cut inflow into the $a$ side. The weighted Cauchy–Schwarz inequality on each edge set bounds the action by the pooled leaf action and the cut cost $\int\dot S^2/M_{\rm cut}$. The perspective convention covers zero mobilities. After normalization by $d$, the same calibration and crossing proof applies to the pooled variables, whose time traces are absolutely continuous in both the original and contracted graphs. The interval of (19.5) has cut cost at least $(1/16)/(\Gamma(9/8)3\delta)=1/(54\Gamma\delta)$. For $\delta=4\sqrt e$ the minimum of $e+1/(216\Gamma\sqrt e)$ is $3(432\Gamma)^{-2/3}$. The large-$e$ branch is as before. The formula for $\Gamma$ follows from the arithmetic-mean bound edge by edge. On the contracted graph, pooled variables are sums of projected totals, the summed projected equation still gives exactly the retained cut current, and the estimates use only almost-everywhere bounds on the lift. The chain is the case $\Gamma=c/2$.
+

@@ -1,0 +1,93 @@
+**Theorem 19.1 (Sharp cost of the allocation switch).** For every endpoint pair in §18 and every $c>0$,
+
+$$
+ E(c)-16d\ge d\min\{2^{-12},(1/12)c^{-2/3}\}.
+ \tag{19.1}
+$$
+
+For $c\ge64$ the two-sided bound is
+
+$$
+ \frac{d}{256}c^{-2/3}\le E(c)-16d
+ \le(256/3+2\pi^2)d\,c^{-2/3}.
+ \tag{19.2}
+$$
+
+In particular $c(E(c)-16d)\to+\infty$. The estimates include endpoints with zero leaf probabilities.
+
+### 19.1. Calibration and defects
+
+**Proof of Theorem 19.1.** For the lower bound divide all masses and currents by $d$. By homogeneity this divides the action by $d$. In normalized coordinates $\xi(1)-\xi(0)=2$, $Z(0)=Z(1)=0$ and $\dot Z=-v_1-v_2$, where $v_1=\dot p_a$, $v_2=\dot p_b$. Let the normalized leaf excess be $e=\int(v_1^2/z_1+v_2^2/z_2)-16$. Finite leaf energy forces both velocities to vanish almost everywhere where $Z=0$, so $A=\max Z>0$. Choose any maximum time $t_0$, and use the sign $s=1$ before $t_0$ and $s=-1$ after it. On $Z>0$ set
+
+$$
+ \alpha=1/\sqrt A,\quad \beta=1/\sqrt Z-\alpha,\quad
+ W=(\alpha-s\beta,-\alpha-s\beta),\quad r=\sqrt{Z/A},\quad q=z_1/Z .
+$$
+
+Take $W=0$ on $Z=0$. Then $W\cdot v=\alpha\dot\xi+s\beta\dot Z$ on $Z>0$ and $W\sqrt Z=(2r-1,-1)$ before the maximum and $(1,1-2r)$ after it. Consequently $\Theta=1-z_1W_1^2-z_2W_2^2$ equals $4qr(1-r)$ before the maximum, $4(1-q)r(1-r)$ after it, and $1$ on $Z=0$. By the chain rule with $\beta$ truncated at $n$ and then dominated convergence,
+
+$$
+ \ell_{\rm cal}:=\int W\cdot v=\frac{2}{\sqrt A}+2\int_0^A(1/\sqrt z-\alpha)\,dz
+ =\frac{2}{\sqrt A}+2\sqrt A\ge4 .
+$$
+
+The domination uses $|\beta\dot Z|\le (|v_1|+|v_2|)/\sqrt Z\le(v_1^2/z_1+v_2^2/z_2)^{1/2}$ at positive height and zero contribution on $Z=0$. Let $R_i=v_i-4z_iW_i$. Completing the square gives
+
+$$
+ e=\int(R_1^2/z_1+R_2^2/z_2)+16\int\Theta+8(\ell_{\rm cal}-4).
+ \tag{19.3}
+$$
+
+All terms are nonnegative. On a vanishing denominator both the velocity and residual vanish almost everywhere. Weighted Cauchy–Schwarz bounds each of $\int_B|R_1\pm R_2|$ and $\int_B|R_1|$ by $\sqrt{Ae|B|}$ on any measurable time set $B$. The last term gives $e\ge16(\sqrt A-1)^2/\sqrt A$. For $e\le1$ it follows that $1/2\le\sqrt A\le2$, then $|A-1|\le(3\sqrt2/4)\sqrt e\le2\sqrt e$.
+
+For $M=\max(|\dot\xi|,|\dot Z|)=|v_1|+|v_2|$, the quotient speed is $M/\sqrt Z$, set to zero on $Z=0$. Its excess over $W\cdot v$ on $Z>0$ is $\alpha(M-\dot\xi)+\beta(M-s\dot Z)\ge\alpha(s\dot Z-\dot\xi)_+$. Its integrated length is at most $\sqrt{16+e}$. Since $\ell_{\rm cal}\ge4$, this gives
+
+$$
+ \int (s\dot Z-\dot\xi)_+\le\sqrt A\,e/8 .
+ \tag{19.4}
+$$
+
+### 19.2. The allocation change in a short interval
+
+Assume $0<\delta\le1/16$ and $e\le\delta^2/16$. Then $|A-1|\le\delta/2$. Set $H=A-2\delta$ and $U=\{Z>H\}$. On $Z\ge H$ we have $7/8\le A\le9/8$, $Z\ge3/4$ and $Z/A\ge6/7$, so $r\ge7/8$. The chain rule for $\min(Z,H)$ on the two sides of $t_0$ gives $\int_{Z\le H}s\dot Z=2H$, since $\dot Z=0$ almost everywhere on the level set. By (19.4) and the net contrast increment $2$,
+
+$$
+ \int_U\dot\xi\le 2-2H+\sqrt A\,e/8\le4\delta+4\sqrt e+e/4 .
+$$
+
+On $U$, the calibrated part of $\dot\xi$ is $4(z_1W_1-z_2W_2)\ge4\sqrt Z(2r-1)\ge2$. The residual bound gives $2|U|\le4\delta+6\sqrt e+e/4\le6\delta$, so $|U|\le3\delta$.
+
+Take the last hit of $H$ before $t_0$ and the first hit of $H$ afterward. Between them the path stays in $U$. The passage from that last hit to the first subsequent hit of $A-\delta$, and the passage from the last hit of $A-\delta$ to the first hit of $H$ afterward, both stay between the two levels. Each traverses net height $\delta$ in its own direction. The calibrated height velocity has absolute value at most $4\sqrt Z\le8$ and the residual is $-(R_1+R_2)$. For a passage of duration $T$, integration with the appropriate sign gives $\delta\le8T+2\sqrt e\le8T+\delta/2$, so $T\ge\delta/16$.
+
+On both passages $1-r=(A-Z)/(A(1+r))\ge\delta/(2A)$, hence $r(1-r)\ge\delta/4$. If $q>1/4$ almost everywhere on the first passage, the first formula for $\Theta$ and the passage duration would imply $16\int\Theta\ge\delta^2/4>e$. On the second passage the same argument with $1-q$ excludes $q<3/4$ almost everywhere there. Choose interior times $t_-,t_+$ in the two passages with $q(t_-)\le1/4$ and $q(t_+)\ge3/4$. Then $t_+-t_-\le3\delta$ and $z_1(t_+)-z_1(t_-)\ge A/2-3\delta/2$. Between these times $W_1\ge0$ on both sides of $t_0$. Integrating $v_1=4z_1W_1+R_1$ gives $p_a(t_+)-p_a(t_-)\ge-2\sqrt e\ge-\delta/2$. Thus
+
+$$
+ S(t_+)-S(t_-)\ge A/2-2\delta\ge1/4.
+ \tag{19.5}
+$$
+
+This argument allows arbitrarily many height crossings. If $e=0$, (19.5) holds for all such $\delta$ with the time separation tending to zero, contradicting continuity of $S$.
+
+### 19.3. Lower bound and rounded competitor
+
+On the interval of (19.5), $\Lambda(z_1,z_2)\le Z/2\le9/16$. Weighted Cauchy–Schwarz, in product form at zero mobility, gives unweighted bridge action at least $(1/16)/((9/16)3\delta)=1/(27\delta)$. When $0<e\le2^{-12}$ take $\delta=4\sqrt e$. The normalized total excess is at least $e+1/(108c\sqrt e)\ge(1/12)c^{-2/3}$, since $e+k/\sqrt e$ has minimum $3(k/2)^{2/3}$ on $e>0$. When $e>2^{-12}$ the leaf term suffices. Restoring $d$ and taking the infimum yields (19.1). For $c\ge64$ both entries of its minimum dominate $(1/256)c^{-2/3}$.
+
+For the upper bound return to probability coordinates. The fast path has $Z_f=4d\min(t,1-t)^2$, $\dot\xi_f=8d\min(t,1-t)$, and $\xi_f(0)=2u-1$. Its leaves are $(u,1-u-Z_f)$ before the peak and $(u+d-Z_f,1-u-d)$ afterward. It assigns all hub mass to $h_2$ before the peak and $h_1$ afterward. For $0<w\le1/4$ keep this path outside $[b_-,b_+]$ with $b_\pm=1/2\pm w$. On that interval keep $\xi=\xi_f$ and put
+
+$$
+ q=\frac{t-b_-}{2w},\qquad \dot Z=(1-2q)\dot\xi_f,\qquad
+ Z(b_-)=Z_f(b_-),\qquad (z_1,z_2)=(qZ,(1-q)Z).
+$$
+
+The height derivative is odd about $1/2$ and on the first half it is between $0$ and $\dot Z_f$. Hence $Z$ matches both joins and $d/4\le Z\le Z_f\le d$. The leaves $(1-Z\pm\xi)/2$ dominate their fast-path values, so the joined path is nonnegative and absolutely continuous, even at zero endpoint leaves. On the first half $(Z_f-Z)^{\boldsymbol{\cdot}}=2q\dot\xi_f\le4d(t-b_-)/w$, so reflection gives $\int_{b_-}^{b_+}(Z_f-Z)\,dt\le(4/3)dw^2$. The leaf velocities are $q\dot\xi_f$ and $-(1-q)\dot\xi_f$. The new leaf density on the replacement interval is $\dot\xi_f^2/Z$, while the fast density is $16d$. The excess leaf cost is at most $(256/3)dw^2$ by $Z\ge d/4$.
+
+The bridge current vanishes outside the interval. Inside it $\dot S=2q(1-q)\dot\xi_f+Z/(2w)\le2d+d/(2w)\le d/w$. Using $\Lambda(z_1,z_2)=Z\Lambda(q,1-q)$ and $dt=2w\,dq$ gives unweighted bridge cost at most $(8d/w)K$, where
+
+$$
+ K=\int_0^1\frac{dq}{\Lambda(q,1-q)}
+ =\int_0^1\log\frac{1+x}{1-x}\frac{dx}{x}
+ =2\sum_{n\ge0}(2n+1)^{-2}=\pi^2/4.
+$$
+
+The change of variable $x=2q-1$ and symmetry give the second integral. The nonnegative logarithm series justifies termwise integration and covers the singularities at both joins. Take $w=c^{-1/3}$ to obtain the upper bound in (19.2).
+

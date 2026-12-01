@@ -1,0 +1,27 @@
+**Proposition 21.2 (Entropy-production readouts).** At positive physical densities $u_v=P_v/m_v^\varepsilon$, the unforced heat entropy production is
+
+$$
+ \mathrm{EP}_\varepsilon(P)=\sum_{vw}c_{vw}^\varepsilon(u_v-u_w)(\log u_v-\log u_w).
+$$
+
+For a bridge $h_1h_2$ of conductance $\gamma$ at positive $\lambda_i=z_i/r_i$ its contribution satisfies
+
+$$
+ \varepsilon L\,\mathrm{EP}^{h_1h_2}_\varepsilon(P)
+ =(L\gamma)(\lambda_1-\lambda_2)(\log\lambda_1-\log\lambda_2).
+ \tag{21.2}
+$$
+
+On the same state, varying only $\gamma$ cancels the unchanged terms in total production and gives the same formula with $L(\gamma_2-\gamma_1)$ for the difference. The signal is sensitive to $\gamma$ exactly when the two positive densities differ. Equal positive densities give zero signal with positive mobility for $\gamma>0$. At fixed $\gamma>0$, the extended production diverges as one density tends to zero with the other fixed positive. Edges of zero conductance have zero production.
+
+**Proof.** Differentiate $\sum_v P_v\log u_v$ under the physical heat edge law $J_{\rm heat}=c_{vw}^\varepsilon(u_w-u_v)$ toward $v$ and pair each current with the logarithmic drop. The additive entropy normalization has zero derivative. On each positive-conductance edge, production is exactly $J_{\rm heat}^2/[c_{vw}^\varepsilon\Lambda(u_v,u_w)]$. Substitution of the hub densities yields (21.2). At a fixed positive state the leaf attachment contribution satisfies
+
+$$
+ \frac{\varepsilon L}{L^2}\mathrm{EP}^{ih}_\varepsilon
+ =c_{ih}^\varepsilon(z_h/r_h-\varepsilon p_i/m_i)
+ \left[1+\frac{\log(z_h/r_h)-\log(p_i/m_i)}{L}\right]
+ \longrightarrow c_{ih}z_h/r_h .
+$$
+
+In the all-critical setting with positive retained leaf edges these leaf contributions dominate total production on the transport scale. The edge contribution or the difference experiment resolves the bridge coefficient. For positive clamped leaf densities $U_a,U_b$ on the unit chain, the common stationary current is $g_{\rm DC}(U_a-U_b)$. The logarithmic drops telescope to give $\mathrm{EP}_{\rm stat}=g_{\rm DC}(U_a-U_b)(\log U_a-\log U_b)$. Consequently $L\,\mathrm{EP}_{\rm stat}\to c(U_a-U_b)(\log U_a-\log U_b)$, with sensitivity exactly for $U_a\ne U_b$.
+
