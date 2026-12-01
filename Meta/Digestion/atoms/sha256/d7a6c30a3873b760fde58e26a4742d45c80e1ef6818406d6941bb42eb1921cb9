@@ -1,0 +1,47 @@
+**Theorem 9.1 (Simultaneous signed triangle expansion).** With probability tending to one, on the same $X$ for every $k\in\{\mathbb Q\}\cup\{\mathbb F_\ell:\ell\text{ prime}\}$ and every $k$-valued cochain $a$,
+$$
+z_X(a)\ \begin{cases}
+\ge (3/5)d\,s(a) & 1\le s(a)\le n/4,\\
+> c d\,s(a)/\log(eg/s(a)) & s(a)>n/4.
+\end{cases}
+$$
+For $s(a)=1$ the exact uniform lower bound is $d_{\min}$. In particular $z_X(a)\ge c d\,s(a)/\log(eg/s(a))$ for every $s(a)>0$.
+
+**Proof.** For a spanning tree $T$, every cochain class normalizes uniquely to zero on $T$ by subtracting a vertex coboundary. The remaining $g$ coordinates identify the classes with $k^g$. The same normalization works over $\mathbb Z$. The fundamental cycles of $T$ give an integral basis of the edge cycle lattice, since the coefficients on the non-tree edges determine a cycle. In these coordinates the row of a present face is its oriented boundary on the non-tree edges and has at most three entries, each $+1$ or $-1$.
+
+For arbitrary abelian coefficients let $B(a)$ count violated triangles of the complete 2-skeleton. The potential that zeroes the star at $v$ leaves on every other edge the signed triangle value with apex $v$, up to orientation. Thus the support in this gauge is the number of bad triangles containing $v$. A minimum-support representative supplies the upper bound in
+$$
+n s(a)/3\ \le B(a)\ \le (n-2)s(a).
+\tag{11}
+$$
+This is the complete-complex support method of Meshulam, Proposition 3.1. For a $j$-dimensional subspace $W$ of the cochain classes, take the $W^\ast$-valued cochain whose edge values are evaluation functionals on tree-normalized representatives. In every gauge these edge values span $W^\ast$ because their fundamental-cycle evaluations are the restrictions to $W$ of all the coordinate functionals. Its minimum support is therefore at least $j$. By (11) at least $nj/3$ triangles are informative, meaning that their rows are nonzero on $W$. If $W$ contains one class of support at least $s$, then at least $ns/3$ are informative as well.
+
+Fix a scalar field and $1\le s\le g$. In a uniform ordered sample of distinct triangles, let $W$ be the subspace killed by all rows already seen and stop once it contains no class of support at least $s$. While its dimension is $j$ and the process continues, all informative rows are still available. Since $K=ng/3$, the conditional dimension-drop probability is at least $q_j=\max(j,s)/g$. This also works for any starting subspace independent of the sample. The waiting time is dominated by a sum of independent geometric variables $G_j$ with parameters $q_j$, $1\le j\le g$, counted through the successful draw. Couple the draw at dimension $j$ to an independent stream of uniforms and use its first uniform at most $q_j$ as an upper bound on the time spent there. If needed, extend a finite sample by uniform draws with replacement, where the same probability bound holds.
+
+With $u=s/(4g)$, the geometric moment gives $\log\mathbb E e^{uG_j}=-\log(1-(1-e^{-u})/q_j)\le 2u/q_j$. The harmonic sum gives $\sum_j 1/q_j\le g(1+\log(g/s))$. For sufficiently large $n$, $2(1+\log g)\le d/128$. After $T'\ge dg/64$ rows the probability that a class of support at least $s$ survives is at most
+$$
+\exp\!\left(-u[T'-2g(1+\log(g/s))]\right)\le \exp(-ds/512).
+\tag{12}
+$$
+
+For transfer to every prime, construct the actual $X$ by taking the union of two independent Bernoulli batches $A,B$ of density $p/4$ and an independent third batch of density $(p-p_\ast)/(1-p_\ast)$, where $p_\ast=1-(1-p/4)^2$. The union indicators on distinct triangles are independent Bernoulli $p$. In each of $A,B$ take the first $T_0=\lfloor pK/8\rfloor$ triangles in a uniform ordering. The two batches both have this many triangles except with probability at most $2e^{-pK/32}$. Conditional on their sizes being at least $T_0$, the lists are independent uniform ordered samples. They may overlap across batches.
+
+Put $s_0=\lfloor n/4\rfloor+1$. For each integer $s_0\le s\le g$ let $L=\log(eg/s)$ and $r=\lfloor cds/L\rfloor$. Any fixed set of at most $r$ deleted positions leaves a uniform ordered sample with $T_0-r\ge dg/64$ for sufficiently large $n$. Each list has at most $N_s=\sum_{i\le r}\binom{T_0}{i}$ such deletion sets. For $r>0$, weighting the binomial sum by $(r/T_0)^r$ gives $N_s\le (eT_0/r)^r$. For $r=0$, $N_s=1$. Using monotonicity of $x\log(eT_0/x)$, $T_0\le dg$, $L\ge1$ and $\log L/L\le1/e$ gives
+$$
+\log N_s\le cds\,[1+\log(L/c)/L]\le ds/8192.
+\tag{13}
+$$
+By (12)–(13), with conditional failure at most $\sum_{s=s_0}^g e^{-ds/1024}$, all rational nullspaces from those deletions in $A$ contain only classes of support less than $s$.
+
+Fix such a first list. Each resulting rational nullspace is contained in the subspace of classes supported on a single set $S$ with $|S|<s$. Indeed, the finitely many subspaces for all such $S$ cover the nullspace. A finite union of proper subspaces of a rational space cannot cover it, as the product of linear forms vanishing on the proper subspaces would be a nonzero polynomial vanishing on the whole space. Choose a tree by extending a spanning forest of the complement of $S$. The normalizing potential of a cochain supported on $S$ is constant on each forest component, so its normalized support still lies in $S$. In this tree basis each coordinate functional outside $S$ is in the rational row span of the retained $A$ rows.
+
+Take independent retained rows and pivot columns with nonzero maximal square minor $\Delta$, or $\Delta=1$ at rank zero. At rank $R$ Hadamard gives $|\Delta|\le3^{R/2}$. Matching the pivot columns and using the adjugate shows that $\Delta$ times each coordinate functional outside $S$ is an integral combination of the chosen rows. Thus the same support containment holds modulo every prime that does not divide $\Delta$. There are at most $g$ prime divisors. This is the signed minor method of Łuczak–Peled, with the coordinate containment in the chosen tree basis carrying the support information.
+
+The exceptional lists of primes are fixed before drawing the second ordered sample. For each $s$, each deletion pattern in $A$, each prime on its list, and each deletion pattern in $B$, apply (12) to the surviving $B$ rows alone. The conditional failure probability is at most
+$$
+g\sum_{s=s_0}^g N_s^2 e^{-ds/512}\ \le g\sum_{s=s_0}^g e^{-ds/1024}.
+$$
+On the resulting event, all fields and both adversarial position deletions are covered simultaneously. If any class of support $s\ge s_0$ has at most $r$ violations in $X$, delete their positions from each list. Each list has distinct faces and so uses at most $r$ deletions. The retained rows would kill the class, a contradiction. The integer defect count is at least $r+1$. The assertion about $z_X$ is a property of $X$ itself and therefore has the stated probability under the original face law.
+
+For $1\le s\le n/4$, each support edge belongs to at least $n-s-1$ complete triangles containing exactly one support edge. These face sets for distinct support edges are disjoint, and every sampled face in them is violated for any choice of nonzero labels. Their total sampled count has mean at least $2ds/3$ for $n\ge12$. Chernoff bounds the probability of fewer than $(3/5)ds$ by $e^{-ds/300}$. Summing $\binom Es e^{-ds/300}$ over the support sizes gives $o(1)$ since $d/\log E\to\infty$. Single-edge support has exactly the edge degree as its defect count, and a nonzero assignment supported on a minimum-degree edge has minimum support one. This proves the theorem.
+

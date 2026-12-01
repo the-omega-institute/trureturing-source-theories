@@ -1,0 +1,372 @@
+Finite quotients after triangle deletions in Y(n,n^(-3/4))
+Ordinary proof
+
+1. Statement
+
+Use natural logarithms. Put p=n^(-3/4), d=pn=n^(1/4), E=binom(n,2),
+and M=floor(exp(2^(-22)d^3)). For all sufficiently large integers n, with
+probability at least 1-exp(-d/4096), the same X has the following properties.
+
+(a) Its minimum edge degree d_min is greater than floor(d/2).
+For every D subset of X(2) with |D|<d_min, every nontrivial finite quotient
+of pi_1(|X-D|) has order at least M+1, equivalently strictly greater
+than exp(2^(-22)n^(3/4)). X-D retains the whole 1-skeleton.
+In particular this holds for all present single-face punctures and all
+deletions of at most floor(d/2) faces. The failure is O_A(n^(-A))
+for every fixed A>0.
+
+(b) At exactly d_min deletions, there is a choice of D for which the
+punctured group maps onto C_2. Thus d_min-1 is the sharp simultaneous
+deletion budget for exclusion of order 2. Also d_min=(1+o_P(1))d by
+binomial edge-degree tails. The theorem can be intersected with any
+existing source event by adding its own failure probability.
+
+The proof uses the count of at most two finite simple isomorphism types
+per order, as used in Meshulam, arXiv:1308.3769v1, sections 2 and 4.
+The independent-batch argument also gives an exact single symmetric-group
+bound without finite group enumeration. See sections 7 and 8.
+
+2. Topology and the complete-complex inequality
+
+Let A be any finite group. Cochains have a_ij in A for ordered distinct
+vertices, with a_ji=a_ij^(-1). Curvature of the orientation (i,j,k) is
+a_ij a_jk a_ki in that order. Cyclic shifts conjugate this product,
+and reversal with the same starting vertex inverts it. Hence the set
+S(a) of bad unordered triangles is well-defined over the full simplex.
+A gauge g in A^n sends a_ij to g_i a_ij g_j^(-1), conjugating curvature
+at i. Let s be the least number of nonidentity unordered edges over this
+finite gauge orbit and choose a minimizing representative.
+
+For any root o the edges oi form a spanning tree. Gauge by g_o=1,
+g_i=a_oi, obtaining value 1 on each oi. Give a rooted path the product
+of its directed edge values from left to right, using the convention
+that path concatenation traverses the left factor first. Collapsing the
+tree in this connected CW complex is a homotopy equivalence: the tree
+is a contractible subcomplex and its inclusion is a cofibration.
+The collapsed 1-skeleton is a wedge of circles indexed by the
+non-tree edges. The 2-cells are exactly the retained faces and attach
+by their boundary words (with tree letters 1). Van Kampen gives the
+presentation with oriented generators x_ji=x_ij^(-1), x_oi=1, and
+relators x_ij x_jk x_ki=1 for each retained face i<j<k. Equivalently
+x_ij comes from the tree path o to i, edge ij, and the return j to o.
+Thus a cochain flat on the retained faces gives a homomorphism into A
+after this normalization. Each homomorphism gives such a normalized
+cochain. In another gauge its normalized labels change only by
+conjugation by the root gauge. It is trivial exactly when s=0.
+For a present singleton t, the geometric deletion is removal of the
+open 2-simplex, leaving its three boundary edges. If a puncture
+instead deletes an interior point, radial deformation in that closed
+triangle onto its boundary, fixing the boundary, gives the same pi_1.
+
+For each apex v, the gauge g_i=a_vi for i!=v, g_v=1 gives value 1 on
+edges incident to v and a_vi a_ij a_jv on ij disjoint from v. Its
+support counts exactly the violated triangles through v. Thus
+3|S(a)| >= ns by summing over apices (Meshulam Proposition 3.1).
+The cochains and gauges here are deterministic before any face draws
+when a union bound is taken. Minimization for a representation chosen
+after the sample will be covered by that union bound.
+
+If Q is a nontrivial finite quotient of order <=M, a maximal proper
+normal subgroup of Q gives a nontrivial simple quotient of order <=M.
+Consequently it suffices, for quotient exclusion, to exclude a
+nontrivial map onto any such simple group. Alternatively, to handle a
+nontrivial map into a finite group use its actual image first.
+Transport by a group isomorphism preserves gauge, support size and
+the triangle equations. A single representative per type suffices.
+This reduction does not require a prescribed element to survive in
+the simple quotient, which is relevant when interpreting finite detection.
+
+3. Supports of size at most n/4
+
+For an edge set B of size s, each edge e in B lies in at least
+n-s-1 triangles with exactly one edge in B. Indeed its n-2 triangles
+lose at most one per other edge in B, as two distinct edges are in
+at most one triangle together. A triangle counted this way has a
+unique edge in B, so there are at least s(n-s-1) such triangles.
+In any group all are bad for every cochain with that support.
+
+Let R=floor(9d/8). For n>=12 and 2<=s<=floor(n/4), the number of
+sampled singleton-support triangles for any fixed B has mean mu
+>=2ds/3. Since R/mu<=27/32, the lower-tail bound
+P(Bin<=R)<=exp(-(1-R/mu)^2 mu/2) gives <=exp(-ds/128).
+The probability of any failed support in this range is therefore
+at most sum_{s=2}^{floor(n/4)} binom(E,s) exp(-ds/128), where here
+and below a sum with empty range is zero. This is a single uniform
+event for every label group, including infinite groups.
+
+For s=1 the number of sampled violations equals the degree of the
+support edge. A fixed edge has degree Bin(n-2,p), stochastically
+bounded above by Bin(n,p). For a binomial of mean d, the upper tail at
+(9/8)d is <=exp(-d/136)<=exp(-d/200) by the usual multiplicative
+Chernoff inequality with increment 1/8. Thus P(d_min>R)<=exp(-d/200).
+For n>=8, the edge mean is >=3d/4 and d/2 <=2/3 of this mean, so
+P(d_min<=floor(d/2))<=E exp(-d/32). These estimates use the full X.
+
+4. Independent batches and determination of the remaining edges
+
+All estimates below are for n sufficiently large. Set
+k=ceil(1024/(pd)), L=floor(n/k), q_0=64/d. Take L pairwise disjoint
+deterministic blocks of k vertices. For each block the initial known
+edges are all unordered edges meeting the block. Set q_j=2^j q_0 and
+let J be the first j with q_j>=1/8. Then q_J<1/4 for large n.
+
+Independently over batches and all triangles, take the following face
+batches: an initial batch of density p/8, then J batches of densities
+p_j=8/(n q_j), 0<=j<J, then a final determination batch of density
+p/8, and an independent test batch of density p/2. The sum of the
+J intermediate densities is at most 16/(nq_0)=p/4. The sum of all
+densities is at most p. If the union of these batches retains a
+triangle with probability p_*<=p, add an independent batch of density
+(p-p_*)/(1-p_*). This constructs exactly Y(n,p), with independent
+unordered face choices. A triangle may occur in more than one batch.
+The same batches serve all blocks. No cross-block independence is used.
+
+For a fixed block, in the initial batch mark each edge outside the block
+as known if some triangle on that edge with its third vertex in the
+block is present. The other two edges were initially known. The triangle
+collections for different outside edges are disjoint. Thus the
+outside-edge marks are independent Bernoulli with parameter
+1-(1-p/8)^k >= 1-exp(-128/d) >= 64/d for d sufficiently large.
+The known graph contains a coupled G(n,q_0). Obtain it by independent
+thinning outside and independent Bernoulli choices on edges meeting
+the block.
+
+In each successive batch add all missing edges with a present triangle
+whose other two edges were known before the batch. Conditional on
+the past graph, and for all missing edges, the collections of eligible
+triangles are disjoint: an eligible triangle has exactly one unknown
+edge. Consequently the additions are conditionally independent.
+For any G(n,q_j) the common-neighbor count at a fixed pair is
+Bin(n-2,q_j^2). With probability of failure at most
+E exp(-n q_j^2/32), every pair has at least n q_j^2/2 common
+neighbors, by the same lower tail used for the edge degrees. If the
+known graph contains this G(n,q_j) and all these codegrees hold,
+each missing edge is added with conditional probability at least
+1-exp(-4q_j) >= 2q_j >= q_j/(1-q_j), using q_j<1/8.
+The first inequality follows from 1-exp(-x)>=x/(1+x).
+
+Here is an explicit coupling that retains the marginal G(n,q_j) at
+each stage without conditioning it on previous good events.
+Given the past, for each missing edge whose conditional addition
+probability is at least b=q_j/(1-q_j), independently thin its addition
+to a Bernoulli mark of probability b. For all other edges generate
+an independent Bernoulli(b) mark. The resulting marks are independent
+over pairs, with a constant conditional law given the past, hence
+independent of the earlier coupled graph. Its union with G(n,q_j)
+is exactly G(n,q_{j+1}) marginally, and is contained in the new
+known graph on all good codegree steps. This argument can be applied
+one block at a time for a marginal failure bound, then union over
+blocks. Auxiliary coins are unnecessary to define the known graphs.
+
+In the final determination batch, on the codegree event for q_J,
+each remaining pair has at least n/128 witnesses with two known
+edges. Its chance of remaining unknown is at most exp(-d/1024).
+Union bounds give failure at most
+  U = L E [ (J+1) exp(-n q_0^2/32) + exp(-d/1024) ].
+This is for the event that every block yields all edges before the
+test batch. To see the graph procedure depends only on the face batches,
+order edges added within each batch arbitrarily and pick a deterministic
+first eligible witness for each. Concatenate these orders and witnesses
+for each block. Every witness has its other edges earlier in the order.
+The same triangle cannot be a witness for two edges in an order,
+since only its last edge can use it. All the witnesses are faces of X.
+
+5. Counting only cochains almost flat on the determination batches
+
+Condition on the determination batches with the all-block property.
+Consider any nontrivial minimal-support cochain of support s>n/4
+and at most R sampled violations in X. Each edge meets at most two
+of the L blocks, so some block's known initial edges contain at most
+floor(2s/L) nonidentity labels. Record their positions and values.
+In its fixed determination order, record an exception and its
+actual label whenever the chosen triangle product is not 1.
+There are at most R exceptions because the witnesses are distinct.
+Decoding proceeds along the order. If there is no recorded exception,
+the two earlier labels determine the unknown label uniquely, by
+multiplication and inverses in the actual group. For example a_ij
+is a_ik a_kj if the missing edge is ij. If the exceptional label is
+1 it is recorded anyway. This also handles duplicate appearances of
+faces across independent batches, since a witness list uses a face
+only once.
+
+For one group of order m and one block, there are at most
+  [(E+1)m]^(floor(2s/L)+R)
+codes. For each of the two lists, use increasing indices, pad the list
+to its maximum length with a dummy symbol and use at most (E+1)m
+options per entry. This bounds the number of actual cochains in the
+range even if some codes are unused. To make the conditioning precise,
+retain only decoded cochains that have minimum support s>n/4 and are
+in a minimizing gauge. Membership in this set and the complete bad
+triangle set are determined before the test batch. Every purported
+counterexample with <=R sampled violations appears on this list,
+even if the eventual deletion or minimizing representative is chosen
+after all batches are seen.
+
+The count of test-batch violations for a fixed such cochain has mean
+at least ds/6, by the apex bound and test density p/2. For s>n/4 and
+large n, R<=ds/12. The chance of <=R test-batch violations is at most
+exp(-ds/48). If the total number of violations in X is <=R, then the
+number in the test batch is <=R because it is a subset of X.
+
+6. The failure bound and sharpness
+
+For any finite list of K target groups of order at most M' the same
+argument, between the two degree events and the small-support event,
+gives an upper bound
+  exp(-d/200) + E exp(-d/32)
+  + sum_{s=2}^{floor(n/4)} binom(E,s) exp(-ds/128)
+  + U
+  + L K sum_{s=floor(n/4)+1}^{E}
+      [(E+1)M']^(floor(2s/L)+R) exp(-ds/48).
+All terms apply for n sufficiently large to meet the inequalities in
+sections 4 and 5, independently of M' and K.
+
+Indeed k<=2048 n^(1/2) and L>=d^2/4096 eventually. For s>n/4,
+floor(2s/L)+R <= 2^14 s/d^2, since 2s/L<=8192s/d^2 and R<=s/d^2
+for sufficiently large d. For M'=M, eventually log(E+1)<=2^(-22)d^3
+and the log of the code count is at most ds/128. Combining this with
+the lower tail gives at most exp(-ds/96) per block and per group.
+Take all nontrivial simple types of order <=M, so K<=2M.
+The last term is at most 2LME exp(-dn/384), which decays faster than
+exp(-d/4096) since log M=O(d^3) and dn=d^5. The small-support
+term is at most (E exp(-d/128))^2/(1-E exp(-d/128)) once its
+denominator is positive. Also n q_0^2=4096 d^2 and J=O(log n),
+so U<=exp(-d/2048) eventually. Combining all terms gives
+failure at most exp(-d/4096) for all sufficiently large n.
+The cochain result on that event is every nontrivial minimal class
+into the representative simple groups has at least d_min violations
+among present faces: s=1 follows by degree, 2<=s<=floor(n/4) by
+the singleton argument, and larger s by the test. Hence deletion of
+fewer than d_min faces cannot produce any of the forbidden quotients.
+The topology argument applies to every such deletion simultaneously.
+This property is measurable in X alone, so the failure estimate on
+the augmented construction is its estimate in the original model.
+
+For sharpness take an edge of degree d_min and delete exactly all its
+incident faces. Use a root off that edge, available since n>=3. Send
+that edge generator to the nonidentity element of C_2 and every
+other edge generator to identity. No retained relator contains that edge,
+so the map is a quotient. The same assignment before deletion gives
+a gauge class of support one with exactly d_min violations. For
+d_min=(1+o_P(1))d, the union bound at every fixed relative deviation
+on Bin(n-2,p) over E edges suffices.
+
+7. Exact fixed-group and symmetric-group statements and method range
+
+For arbitrary integer n>=3, 0<p<=1, fixed finite group of order m>=2
+and integer r>=0, the direct uncompressed bound on the failure of
+simultaneous triviality after every deletion of at most r triangles is
+  sum_{s=1}^E binom(E,s)(m-1)^s
+      P(Bin(ceil(ns/3),p)<=r).
+Replace a bound greater than 1 by 1. The binomial probability is the
+exact sum from 0 to min(r,ceil(ns/3)), with the usual Bernoulli
+endpoint convention. This follows by counting minimizing representatives
+among all labels with support s and stochastic domination from the
+apex bound. A family of groups can sum this expression over its
+members. For Sym(b), use m=b! exactly. This tests every permutation
+action of degree <=b by adding fixed points. By the actual left
+regular action and padding, it also tests every finite group of order
+<=b on the same event. Hence this exact statement works without any
+classification or enumeration. The expression in section 6 with
+K=1, M'=b! is the corresponding strengthened bound with deletion
+budget d_min-1 in the given p regime. With b!<=M it yields the
+same exponential failure estimate and allows b of order
+d^3/log d, e.g. b=floor(2^(-24)d^3/log d) for sufficiently large d
+by log(b!)<=b log b. The main theorem separately implies the same
+degree window since every holonomy image in Sym(b) has order <=b!.
+
+The original one-batch estimate pays order entropy s log m against
+at most order ds in the direct binomial zero-violation bound.
+The geometric coefficient 1/3 in the universal apex bound is sharp:
+split 3h vertices into three parts of h and, over C_2, label just
+the edges between the first two parts by the nonidentity. Exactly
+h^3 triples are bad, one vertex per part. Each edge can meet at
+most h of those triples, so any representative has support at least
+h^2, achieved by this representative. Even perfect type enumeration leaves the individual-group
+entropy term, so the raw count stops at log M=O(d). Small supports
+alone remove the target-count penalty on s<=n/4. For example using
+p/2 test-scale tails (or the full sample) with the raw count on
+larger supports allows log M=Theta(d) even if one sums
+exp(O((log M)^3)) group types there, since d^3=o(dn).
+The improvement above uses roughly s/d^2 labels instead of s,
+plus R exceptional labels. Its entropy estimate needs
+s log M/d^2=O(ds), giving log M=O(d^3) at this choice of seeds
+and test. This limits the supplied count. The true smallest quotient order
+could be larger. No optimal lower bound
+on the size of determining seed sets is used. With only an
+exp(C(log M)^3) count of all group types and no reduction to
+simple groups, the section 6 expression still allows
+log M of order (dn)^(1/3)=n^(5/12) with a suitably small
+constant depending on C. It cannot use the full d^3 exponent
+with that type penalty at the least support sizes included there.
+
+8. Consequences for the repair question
+
+When m!<=M, all flat Sym(m) cochains on every permitted puncture
+represent trivial holonomy. More generally a nontrivial punctured
+holonomy image, in any sheet count, has order >M, and a nontrivial
+permutation action requires m!>M. A detecting regular action of an
+image Q uses |Q| sheets. A nonregular action can use far fewer
+sheets than the image order, so the order estimate does not yield
+an exponential sheet lower bound for all representations.
+
+This is an exact-flat exclusion and a discrete triangle-count bound.
+It provides no weighted Hamming estimate for approximate permutations.
+The existing bounded-sheet theorem supplies same-sheet weighted
+repair for m<=floor(n^(1/4)/(288 log n)) with its original weights
+and failure bound, and may be intersected with this event. This
+argument extends the flat-triviality window without extending those
+repair constants to additional sheets.
+
+For the established single-face obstruction a finite map must send
+the deleted boundary c_t to an element of order at least two.
+On this event a detecting image Q must have |Q|>M. For such a
+detector the earlier proof applies to its regular action, with
+defect 1/|X(2)| and positive distance to every flat target at every
+sheet count under the stated link hypotheses. The deleted boundary can die upon passage to a simple quotient.
+The remaining finite-detection question concerns genuine maps with
+image order above the cutoff. The finite residual of the punctures,
+non-residual-finiteness, and the all-sheet flexible Hamming repair
+assertion remain undecided by this bound.
+
+9. The alternative count through all finite groups
+
+Pyber's 1993 Annals article counts groups of a fixed order. The
+published mathematical review (zbMATH Zbl 0778.20012) states the
+estimate for prescribed Sylow types in that article. For
+m=product l_i^a_i with distinct primes l_i and mu=max a_i, fewer
+than m^(75 mu+16) isomorphism types realize a fixed tuple of
+Sylow subgroup types. The same review states the sharper
+f(m)<=m^((2/27+o(1))mu^2) as mu tends to infinity. The original
+publisher landing page supplied the bibliography but its full
+text was unavailable in the retrieved views. The following
+uniform numerical consequence uses the prescribed-Sylow estimate
+as stated in the review and does not rely on the asymptotic
+statement alone for bounded mu.
+
+For a prime l, an l-group of order l^a has a chain of normal
+subgroups H_j of order l^j, by passing iteratively to the quotient
+by a central subgroup of order l. Pick x_j in H_j generating
+H_j/H_(j-1). Each element of H_j has a unique normal form
+x_1^i_1 ... x_j^i_j with 0<=i_u<l. Record x_j^l and
+x_j^(-1)x_i x_j for i<j as normal forms in H_(j-1).
+These relations present the given group. Inductively in the
+abstract presentation, the subgroup generated by the first j-1
+letters has at most l^(j-1) elements. Conjugation by x_j^(-1)
+sends it into itself and hence onto itself, because it is finite.
+The relation on x_j^l then gives index at most l in the subgroup
+generated by the first j letters. At j=a the presented group
+has order at most l^a and surjects onto the original group of
+order l^a, so the presentation is exact. The count of such
+presentations is at most product_j l^(j(j-1)) <= l^(a^3).
+
+Multiplying these bounds for the Sylow tuples gives at most
+m^(mu^2+75 mu+16) groups of fixed order m>=2. Since mu<=log_2 m
+and mu>=1, summing through any integer M'>=2 gives at most
+exp(200(log M')^3) groups. Indeed the sum is at most
+M'^(93(log_2 M')^2) and 93/(log 2)^2<200. Inserting that
+count in the bound in section 6, one can take
+M'=floor(exp(2^(-10)(dn)^(1/3))) for all sufficiently large n,
+since log M'=o(d^3) and 200*2^(-30)<1/384. This is a separate
+route to the order exp(O(n^(5/12))) window. The simple-group
+count handles the larger window in section 1.
