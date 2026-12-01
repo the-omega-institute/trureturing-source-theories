@@ -1,0 +1,42 @@
+**Theorem 32.8 (cubic neighborhood for arbitrary signed multiplicities and actual odds).** Fix a finite $B\ge0$ and either a Lovász theta bound $\Theta\ge1$ or an operator norm ratio bound $K\ge1$. There exists $0<\rho<1$, depending only on $B$ and the chosen bound, with the following property. Take any cap $0\le\beta\le B$, any finite signed-spin system of §24, arbitrary exchange signs, and arbitrary actual log odds $b_i\in[0,\beta]$ on every mode. Let $X=I+H$ be complex Hermitian with $\operatorname{Tr}(DX)=1$ and let $V$ be the whole first Wick chaos of $H$. In the graph version assume $\vartheta(G_V)\le\Theta$ when $V\ne0$. In the norm version assume
+
+$$
+\frac{\|V\|}{(\operatorname{Tr}DV^2)^{1/2}}\le K
+\qquad(V\ne0).
+$$
+
+Both versions allow $V=0$. If $\|H\|\le\rho$, the actual deficit (32.1) satisfies $\Delta_{3,\beta}(X)\ge0$, with equality exactly at $X=I$. The radius allows arbitrary finite numbers of active and spectator modes and arbitrary higher-degree components and Bohr charges of $H$. In particular it includes the tracial cap and uses each system's own cap coefficient throughout the interval. [Wu v1, (3.54)–(3.55)][wu]
+
+Proof. For the graph hypothesis use the norm control $K=\sqrt{\Theta}$ from Lemma 32.3 and put $\lambda=1/\Theta$. For the ratio hypothesis use the given $K$ and let $\lambda=1/(4\binom r2)$ with $r$ as in that lemma. In either case $\Phi(U)\ge\lambda$ for $m>0$ and normalized $U=V/\sqrt m$. The estimates that follow give a quantitative lower bound by the sum of a positive multiple of $m^2+E_2(Z)$ and $Q_b(V,V)/2$.
+
+First fix an interval $\beta_0\le\beta\le B$ with $\beta_0>0$ and use $\kappa=\kappa_\beta$. Lemmas 32.5 and 32.6 give, with constants uniform on this interval,
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X_*)&\ge t^2 Q_b(U,U)
+   + a_\beta\lambda t^4-Ct^4\delta_b-Ct^6,\\
+|D\Delta_{3,\beta}(X_*)[Z]|&\le
+C(t^2\sqrt{\delta_b}+t^3)\sqrt{E_2(Z)} .
+\end{aligned}
+$$
+
+Use Young's inequality to absorb the derivative in (32.15) at a cost of $\eta E_2(Z)/8+C'(t^4\delta_b+t^6)$, where $C'$ is uniform since $\eta\ge2/(1+e^{B/2})$. By Lemma 32.1, $t^2 Q_b(U,U)\ge c_\beta t^2\delta_b$ with a positive uniform lower bound on $c_\beta$. By (32.5), $a_\beta$ also has a positive uniform lower bound. Taking $\rho$ smaller makes the $t^4\delta_b$ cost at most half the degree-one quadratic deficit and the $t^6$ cost at most half the quartic lower bound, using $t\le e$. This leaves
+
+$$
+\Delta_{3,\beta}(X)\ge
+\tfrac12 Q_b(V,V)+\tfrac12 a_\beta\lambda m^2+\tfrac{\eta}{8}E_2(Z).
+\tag{32.16}
+$$
+
+At any positive cap in this interval the first term is at least $(c_\beta/2)D_*$.
+
+For the interval near zero use $\kappa=0$. The norm bounds, the analytic remainders, and (32.15) are uniform there, with the lower bound on $\eta$ from the finite upper cap. By (32.11) and (32.14) the comparison value is at least $t^2Q_b(U,U)+t^4((15/8)\lambda-C\beta)-Ct^6$. The derivative has modulus at most $C(t^2\beta+t^3)\sqrt{E_2(Z)}$. Young's inequality now costs $\eta E_2(Z)/8+C'(t^4\beta^2+t^6)$. The one-mode coefficient $Q_b$ is nonnegative by Lemma 32.1. Choose a positive threshold $\beta_0$ small enough that $C\beta+C'\beta^2\le(15/32)\lambda$ for $0\le\beta\le\beta_0$. Shrink the radius so the $t^6$ terms cost at most a further $(15/32)\lambda t^4$. This gives
+
+$$
+\Delta_{3,\beta}(X)\ge Q_b(V,V)+\tfrac{15}{16}\lambda m^2+\tfrac{\eta}{8}E_2(Z)
+\qquad(0\le\beta\le\min(\beta_0,B)).
+\tag{32.17}
+$$
+
+Combine the radii for the nonempty cap ranges. For $V=0$ the value and derivative at $X_*=I$ vanish and (32.15) directly gives a positive multiple of $E_2(H)$, which is strictly positive for nonzero transverse $H$ by (24.2). For $V\ne0$ the quartic lower term is strictly positive. The equilibrium has zero deficit by (32.1). $\square$
+

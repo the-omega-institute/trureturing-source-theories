@@ -2966,3 +2966,387 @@ In the commuting model a first-chaos sum of Pauli $X$ operators on $n$ distinct 
 Theorem 31.1 has an independently reviewed mathematical proof. Its Lean coverage remains outstanding. A mode-count-independent radius for unrestricted first-chaos support and the global inequality in Wu v1 (3.54) remain outstanding in the general signed system, as does the unrestricted conjecture. The radius here is local at $s=3$ for finite caps and the stated support bound.
 
 ## 追加锚（本行以下为增补区）
+
+## 32. Uniform cubic Gibbs neighborhoods with bounded Lovász theta or first-chaos norm ratio
+
+The support bound in Theorem 31.1 can be replaced by a bound on the Lovász theta of the active anticommutation graph or on the norm ratio of the actual first chaos. The comparison uses a degree-two observable with the same first chaos as the given perturbation. Its fourth-order deficit and its derivative in higher degrees can both be controlled when the active odds differ.
+
+### 32.1. The cubic chart and quadratic detuning
+
+Use the physical signed-spin realization of §24 at $s=3$. For the actual log odds $0\le b_i\le\beta$, write $p_i=(1+e^{b_i})^{-1}$, $q_i=1-p_i$ and $D=\bigotimes_i\operatorname{diag}(p_i,q_i)$. Put $A=D^{1/3}$, $G=A^{1/2}$, $M=GXG$ and $T=\operatorname{Tr}M^3$. With $L$ the positive Wick degree generator, the deficit in this section is
+
+$$
+\begin{aligned}
+E_3(X)&=\tfrac98\operatorname{Tr}(M^2G L(X)G),\\
+\operatorname{Ent}_3(X)&=3\operatorname{Tr}M^3(\log M-\log A)-T\log T,\\
+\Delta_{3,\beta}(X)&=E_3(X)-\alpha_3(\beta)\operatorname{Ent}_3(X),\\
+g_3(b)&=\tfrac{b}{18}\bigl(\coth(b/6)+\coth(b/3)\bigr),
+\qquad \alpha_3(\beta)=\tfrac1{4g_3(\beta)},\qquad g_3(0)=\tfrac12 .
+\end{aligned}
+\tag{32.1}
+$$
+
+The coefficient uses the cap $\beta$ even if all actual log odds are below it. Write $E_2$ and $\operatorname{Ent}_2$ for the coefficients of $h^2$ in the energy and entropy at $I+hZ$. Let $Q_b,T_b,R_b$ be the symmetric Taylor forms of orders two through four for the deficit in the actual chart, with factorials included and the cap suppressed in the notation. The value and first derivative at $I$ vanish. We use $D\Delta_{3,\beta}(X)[Z]$ for the differential in direction $Z$. The transverse space consists of the Hermitian Wick degrees at least two. The norm $\|\cdot\|$ is the operator norm, and $\|Z\|_D=\|D^{1/4}ZD^{1/4}\|_2$ is the Gibbs KMS norm. By (24.2), the multiplier of $E_2$ on degree $d$ and absolute $\log D$ charge $v$ is $(9/4)d\cosh(v/6)$ in squared KMS norm. [Wu v1, (3.54)–(3.55)][wu]
+
+Use the normalized lowering letters $C_i$ of §24 (there denoted $U_i$), with $`N_i=C_i^\ast C_i`$. For a first chaos $V$, set
+
+$$
+V_i=v_i C_i^\ast+\overline{v_i}C_i,\qquad
+V=\sum_i V_i,\qquad P=\sum_i v_i C_i^\ast,\qquad
+w_i=|v_i|^2,\qquad m=\operatorname{Tr}DV^2=\sum_i w_i.
+\tag{32.2}
+$$
+
+The active modes are the indices with $w_i>0$. Write $\varepsilon_{ij}$ for the exchange sign of two distinct modes. The graph $G_V$ has the active modes as vertices and an edge for each negative exchange sign.
+
+The value and derivative localization from §31 apply at every odds vector. In the signed occupation realization a reordering carries a diagonal factor $(-1)^{\sum n_i n_j}$ over the inverted negative pairs. This puts the chosen literal subsystem in its own tensor factor, and the Gibbs marginal keeps exactly the Wick words supported there. For an embedded base in that subsystem, the values of the energy and entropy reduce to the subsystem values. In their first differentials the spectator root eigenvalue $a$ on each diagonal spectator block contributes $a^3$. For the energy this follows from the embedded generator and its adjoint factorization in (31.1). For entropy, the differential of the cube is paired with $3(\log M-\log A)-(\log T)I$, in which the spectator logarithms cancel. The weights $a^3$ give the Gibbs marginal of the arbitrary direction. Differentiating this identity at equilibrium and polarizing localizes Taylor forms with one arbitrary direction. Lifting a subsystem direction also preserves its $E_2$ norm. Independent occupation phases preserve the deficit, the degree and the Gibbs pairings.
+
+**Lemma 32.1 (one-mode detuning penalty).** For any actual odds vector and first chaos $V$,
+
+$$
+Q_b(V,V)=\sum_i e_2(b_i)\left(1-\frac{g_3(b_i)}{g_3(\beta)}\right)w_i,\qquad
+e_2(b)=\tfrac94\frac{e^{b/3}(1+e^{b/3})}{1+e^b}.
+\tag{32.3}
+$$
+
+For $\beta>0$, put $d_i=\beta-b_i$ and $D_*=\sum_i d_iw_i$. There are $0<c_\beta\le C_\beta<\infty$ with $c_\beta D_*\le Q_b(V,V)\le C_\beta D_*$. These two bounds can be chosen jointly on every cap interval $[\beta_0,B]$ with $0<\beta_0\le B<\infty$. The coefficient is zero at $\beta=0$ and nonnegative throughout $0\le\beta<\infty$.
+
+Proof. Formula (24.1) separates the first letters and gives the factor $1-g_3(b_i)/g_3(\beta)$. Locally $A_i=\operatorname{diag}(a_0,a_1)$ with $(a_0,a_1)=(p_i^{1/3},q_i^{1/3})$ and $L(V_i)=V_i$. Hence $(9/8)\operatorname{Tr}(A_iY+YA_i)Y=(9/4)a_0a_1(a_0+a_1)w_i$ for $Y=A_i^{1/2}V_i A_i^{1/2}$. This is $e_2(b_i)w_i$ and lifts with unit spectator mass. For $x>0$, the derivative of $x\coth x$ is positive since $\sinh x\cosh x>x$. Thus $g_3$ increases strictly and $g_3'(\beta)>0$ at positive caps. For $b\le\beta$ the quotient of the mode coefficient by $\beta-b$ extends as
+
+$$
+\frac{e_2(b)}{g_3(\beta)}
+   \int_0^1 g_3'\bigl(b+\lambda(\beta-b)\bigr)\,d\lambda .
+$$
+
+It is continuous and strictly positive on $0\le b\le\beta$ for positive caps, including at $b=\beta$. Compactness gives the claimed bounds. At $\beta=0$ all $b_i=0$. $\square$
+
+### 32.2. The saturated correction and the two bounds on its quartic
+
+**Lemma 32.2 (stationary correction at the cap).** Let $\beta>0$ and suppose that every active log odds parameter of $V$ equals $\beta$. On the transverse space the unique minimizer of
+
+$$
+Q_b(W,W)+3T_b(V,V,W)+R_b(V,V,V,V)
+$$
+
+and the corresponding minimum are
+
+$$
+\begin{aligned}
+W_{\rm cap}(V)&=\tfrac12(V^2-mI)
+   +\kappa_\beta\bigl(\tfrac12[P,P^\ast]+(\tfrac12-q_\beta)mI\bigr),
+\qquad q_\beta=\frac{e^\beta}{1+e^\beta},\\
+a_\beta\Phi(V)&=a_\beta\left(\sum_i w_i^2+
+                     2\!\sum_{i<j:\,\varepsilon_{ij}=-1} w_iw_j\right).
+\end{aligned}
+\tag{32.4}
+$$
+
+Here $\kappa_\beta$ and $a_\beta>0$ are continuous on $0<\beta<\infty$. The stationarity identity $2Q_b(W_{\rm cap}(V),Z)+3T_b(V,V,Z)=0$ holds for every transverse $Z$, with all actual spectator odds and signs.
+
+Proof. The transverse gap of Theorem 24.1 gives a positive definite quadratic form in $W$. Localization and the independent phase flips restrict $T_b(V_i,V_i,Z)$ to the centered occupation line at $i$, and $T_b(V_i,V_j,Z)$ for $i\ne j$ to the sector with one flip at each of $i,j$. The transverse quadratic form separates these sectors by Wick orthogonality, including at coincident charges. Thus the one-mode and two-mode minimizers determine the correction. Independent phases allow only $w_i^2$ and $w_iw_j$ in the resulting quartic, whose coefficients also come from those subsystems.
+
+For the saturated one-mode computation, put $c=e^{\beta/3}$, $B_c=(c-1)(c^2-1)$ and $k_c=(9/4)/(1+c^3)$. Divide the two eigenvalues of the embedded observable by the smaller eigenvalue, so that they are $1,y$. Let $z$ be the empty-state probability of the eigenvector for $y$ and let $u=y-c$. In this scale the energy and mass-normalized entropy are
+
+$$
+\begin{aligned}
+&k_c\bigl[z(1-z)(1+y^3)B_c+(1-z)^2(y^2-c^2)(y-c)
+       +z^2(c^2y^2-1)(cy-1)\bigr],\\
+&(1+y^3)D_{\rm Bern}\bigl(y^3/(1+y^3)\,\|\,c^3/(1+c^3)\bigr)
+        +\beta z(y^3-1),
+\end{aligned}
+$$
+
+where $D_{\rm Bern}$ is the relative entropy of Bernoulli probability vectors. These follow by evaluating the paired cubic energy of §28 in the two eigenvectors and by taking the trace of the log reference at the corresponding occupations. The Gibbs point has $(u,z)=(0,0)$. The linear term in $u$ vanishes at equilibrium and the linear term in $z$ cancels at $\alpha_3(\beta)=k_c(1+c^3)B_c/[\beta(c^3-1)]$. The quadratic part in $(u,z)$ is $d_2u^2+d_1uz+c_2z^2$, with
+
+$$
+d_2=k_c c\left(2-\frac{3B_c}{2\log(c)(c^3-1)}\right),
+\qquad d_1=-\frac{6k_c c^2B_c}{c^3-1},
+\qquad c_2=k_c B_c(c+c^2).
+$$
+
+To see positivity, put $x=\log(c)/2$, $s_j=\sinh(jx)$ for $j=1,2,3$. Then $B_c/(c^3-1)=2s_1s_2/s_3$ and $s_1s_2/s_3=1/(\coth x+\coth(2x))<2x/3$. This gives $d_2>0$. Substitution shows $c_2>d_1^2/(4d_2)$ is equivalent to
+
+$$
+2>\frac{3s_1s_2}{2xs_3}+\frac{9s_1s_2}{2s_3^2\cosh x}.
+$$
+
+The first term is less than one by the coth bound. The increase of $\sinh y/y$ for $y>0$ gives both $s_3>3s_1$ and $s_3>(3/2)s_2$, making the second term strictly less than one as well. For the path $I+tV_i+t^2\kappa w_i(N_i-q_\beta I)$ the $t^2$ coefficients of $z$ and $u$ are $cw_i/(c-1)^2$ and $cw_i(\kappa+(1+c)/(c-1))$. In the root Gibbs scale $\operatorname{diag}(1,c)$, the off-diagonal entry is $t\sqrt c\,v_i$ up to conjugation. Its eigenvalue shifts are $\mp cw_i/(c-1)$ at order two before the occupation shift. Taking the eigenvalue ratio gives the stated coefficient of $u$. Undoing the rescaling in the cubic deficit multiplies its fourth coefficient by $1/(1+c^3)$. Completing the square gives
+
+$$
+\kappa_\beta=-\frac{1+c}{c-1}-\frac{d_1}{2d_2(c-1)^2},
+\qquad
+a_\beta=\frac{1}{1+c^3}\left(\frac{c}{(c-1)^2}\right)^2
+           \left(c_2-\frac{d_1^2}{4d_2}\right)>0 .
+\tag{32.5}
+$$
+
+For a positive-sign pair, the product of the two one-mode corrected curves solves the second-order stationary equation. Each one-mode differential vanishes through order two on the occupation line by (32.5), on the coherence plane by cap nullity and phase parity, and on the scalar line by cubic homogeneity. The full product derivative identity from §31 therefore gives stationarity at order two against all pair directions. The order-two cross term is $V_iV_j$. The product deficit is the sum of each individual deficit times the other factor's cubic mass, so its fourth coefficient is $a_\beta(w_i^2+w_j^2)$. The higher terms of the product path leave this coefficient unchanged since $Q_b(V,\cdot)=0$ on centered directions at saturation.
+
+For a negative-sign pair the passive $U(2)$ action preserves the equal-cap Gibbs state and $L$, as in §26. In the two-mode algebra the corrected jumps are the literal jumps times minus the total parity, so the equal-rate jump sums are invariant under this action. Rotation to one letter gives the quartic $a_\beta(w_i+w_j)^2$. Rotating the occupation correction back supplies the exchange term $`\kappa_\beta(v_i\overline{v_j}C_i^\ast C_j+v_j\overline{v_i}C_j^\ast C_i)`$. The square in (32.4) supplies the positive-sign products and the commutator supplies the negative-sign exchange and the diagonal occupations. The sum is centered and of degree two. This proves the formula and its stationarity after lifting to the full system. $\square$
+
+**Lemma 32.3 (graph and directionwise quartic bounds).** For $m>0$ use the Lovász theta convention
+
+$$
+\vartheta(G)=\max\left\{\sum_{i,j}Z_{ij}\ \middle|\ 
+ Z=Z^{\mathsf T}\succeq0,\ \operatorname{Tr}Z=1,\ Z_{ij}=0\ \text{on edges}\right\}.
+$$
+
+Then $\|V\|^2\le\vartheta(G_V)m$ and $\Phi(V)\ge m^2/\vartheta(G_V)$. Alternatively, given $K\ge1$ and $\|V\|\le K\sqrt m$, choose an integer $r\ge2$ with $(2r-1)!!>2K^{2r}$. Then
+
+$$
+\Phi(V)\ge\frac{m^2}{4\binom{r}{2}}.
+\tag{32.6}
+$$
+
+Both bounds concern the actual signed letters and complex amplitudes and are independent of the odds.
+
+Proof. Each active $F_i=V_i/\sqrt{w_i}$ is a Hermitian involution. For any unit vector $\psi$, the real Gram matrix of $F_i\psi$ has diagonal one and vanishes at negative edges. Weighting by $\operatorname{diag}(\sqrt{w_i/m})$ on both sides gives a feasible matrix with objective $\|V\psi\|^2/m$. For $x_i=w_i/m$, the quartic divided by $m^2$ is $1-2\sum_{i<j:\,\varepsilon_{ij}=1}x_ix_j$. The maximum of the commuting edge sum on the probability simplex is $(1-1/k)/2$ for the largest commuting clique size $k$. Indeed, a maximizer of minimum support cannot assign positive mass to two nonadjacent vertices in the commuting graph, since redistribution of their joint mass is affine and a maximizing endpoint reduces the support. On a clique the formula follows from Cauchy–Schwarz, with equality for uniform mass on a largest clique. That clique is independent in $G_V$ and its uniform rank-one SDP witness gives $k\le\vartheta(G_V)$.
+
+For the directionwise bound normalize $m=1$ and write $\sigma=\Phi(V)$. Two independent draws with law $(w_i)$ repeat a label or anticommute with probability $\sigma$. For each pairing of $2r$ positions, put an independently drawn label in both positions of each pair. By the union bound, the weight of assignments with distinct pairwise commuting labels is at least $1-\binom r2\sigma$. Such a word in the $F_i$ has ordinary normalized trace one and is counted in a unique pairing. Words with odd multiplicity of any label flip that occupation bit and have trace zero. Other words reduce by exchanges to $\pm I$ and have a compatible pairing. The sum of bad assignment weights over pairings bounds the absolute negative contribution. The ordinary normalized trace $\operatorname{tr}$ therefore satisfies
+
+$$
+K^{2r}\ge\operatorname{tr}V^{2r}
+\ge (2r-1)!!\left(1-2\binom r2\sigma\right).
+$$
+
+The choice of $r$ gives (32.6), and homogeneity gives the claim for general $m$. $\square$
+
+### 32.3. Bounded-Bohr similarity and the analytic comparison path
+
+**Lemma 32.4 (Bohr-band similarity at arbitrary frequencies).** Let $A>0$ be a finite matrix and let $R$ be any complex matrix with entries supported on $|\log a_i-\log a_j|\le B_0$ in an $A$-eigenbasis. Then for real $s$,
+
+$$
+\|A^sRA^{-s}\|\le e^{B_0|s|}\|R\|.
+\tag{32.7}
+$$
+
+Proof. For unit vectors $\xi,\zeta$, the matrix coefficient $f(z)=\langle \xi,A^{iz} R A^{-iz}\zeta\rangle$ is a finite sum of $e^{i\omega z}$ with $|\omega|\le B_0$. Its real-axis modulus is at most $\|R\|$. In the upper half-plane $e^{iB_0z}f(z)$ has only nonnegative frequencies and is bounded there by the sum of the absolute coefficients of the finite sum. For $\epsilon>0$, divide this shifted sum by $1-i\epsilon z$. On the real axis the denominator has modulus at least one, and on upper semicircles its modulus is at least $\epsilon|z|$, since $|1-i\epsilon z|^2=1+2\epsilon\operatorname{Im}z+\epsilon^2|z|^2$. Apply the maximum principle on these half-disks, let the radius tend to infinity and then let $\epsilon$ tend to zero. This gives $|f(z)|\le e^{B_0\operatorname{Im}z}\|R\|$ for $\operatorname{Im}z\ge0$. In the lower half-plane use $e^{-iB_0z}$ and $1+i\epsilon z$. Evaluate at $z=-is$ and take the supremum over the vectors. The norm bound is independent of the number and spacing of frequencies. This extends the similarity step used in Theorem 28.2 to complex matrices on the analytic path. $\square$
+
+For general actual odds and any real $\kappa$ use the homogeneous degree-two correction in the first-chaos amplitudes
+
+$$
+W_{b,\kappa}(V)=\tfrac12(V^2-mI)
+   +\kappa\left(\tfrac12[P,P^\ast]+\sum_i(\tfrac12-q_i)w_i I\right).
+\tag{32.8}
+$$
+
+When $\kappa=\kappa_\beta$ this reduces to (32.4) at saturation. When $\kappa=0$ it gives the correction that will be used for small caps. At the actual odds the occupation part is $\kappa\sum_i w_i(N_i-q_iI)$. The other terms are $V_iV_j$ at positive signs and the exchange term of Lemma 32.2 with $\kappa$ at negative signs. Each has degree two and Gibbs mean zero. The log $D$ charges of $V_i$ are $\pm b_i$. The products on positive pairs have charges $\pm b_i\pm b_j$, those on negative pairs have charges $\pm(b_i-b_j)$, and the occupations have charge zero. Thus the comparison path and its image under $L$ have absolute $\log A$ charges at most $B_0=2\beta/3$ in (32.7).
+
+For $m>0$ set $t=\sqrt m$, $U=V/t$, $u_i=v_i/t$, $W=W_{b,\kappa}(U)$ and $H(z)=zU+z^2W$. If $\|U\|\le K$, the common occupation phase at $\pi/2$ takes $U$ to $U'=iP_U-iP_U^\ast$, where $`P_U=\sum_i u_i C_i^\ast=(U-iU')/2`$. Thus $\|P_U\|\le K$ and
+
+$$
+\|W\|\le C_W:=\tfrac12(K^2+1)+|\kappa|(K^2+\tfrac12).
+\tag{32.9}
+$$
+
+The actual corrected jumps are $J_j=C_j\prod_{i:\,\varepsilon_{ij}=-1}(I-2N_i)$. Each $J_j$ commutes with the letters of the other modes. The commutator with its own creation letter is a unitary parity product. In particular $\|[J_j,U]\|=\|[J_j,P_U]\|=|u_j|$ and $`[J_j,P_U^\ast]=0`$. The commutator product rule in (32.8) gives $\|[J_j,W]\|\le(1+|\kappa|)K|u_j|$. For Hermitian $H_0$ write
+
+$$
+\Gamma(H_0)=\sum_j\bigl(p_j[J_j,H_0]^\ast[J_j,H_0]
+                     +q_j[J_j^\ast,H_0]^\ast[J_j^\ast,H_0]\bigr).
+$$
+
+For real $t$, the adjoint jumps have the same commutator norms on $H(t)$ as the lowering jumps. Since $\sum_j|u_j|^2=1$ and $p_j+q_j=1$,
+
+$$
+\|H(t)\|\le K|t|+C_Wt^2,\qquad
+\|\Gamma(H(t))\|^{1/2}\le |t|+(1+|\kappa|)Kt^2.
+\tag{32.10}
+$$
+
+In addition the scalar sum $\sum_j\|[J_j,H(t)]\|^2$ is at most the square of the right side of (32.10).
+
+**Lemma 32.5 (uniform analytic value and transverse derivative).** Let $f(z)$ and $h(z;Z)$ denote the analytic continuations along $I+H(z)$ of $\Delta_{3,\beta}$ and its derivative against a fixed Hermitian transverse $Z$. They are holomorphic on a common disk $|z|<r_0$, with bounds $C$ and $C\sqrt{E_2(Z)}$ there. The radius and constants can be chosen with only bounds on $\beta$, $K$ and $|\kappa|$. Define
+
+$$
+\begin{aligned}
+G_b(U)&=Q_b(W,W)+3T_b(U,U,W)+R_b(U,U,U,U),\\
+F_b(Z)&=2Q_b(W,Z)+3T_b(U,U,Z).
+\end{aligned}
+$$
+
+Then for $|t|\le r_0/2$,
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(I+H(t))
+ &=t^2Q_b(U,U)+t^4G_b(U)+O(|t|^6),\\
+D\Delta_{3,\beta}(I+H(t))[Z]
+ &=t^2F_b(Z)+O(|t|^3\sqrt{E_2(Z)}).
+\end{aligned}
+\tag{32.11}
+$$
+
+Proof. Write $R_{[a]}=A^aRA^{-a}$ for real $a$. Choose $r_0>0$ with $e^{B_0}(Kr_0+2C_W r_0^2)\le1/16$. By Lemma 32.4, $H(z)_{[a]}$ and $(LH(z))_{[a]}$ have norm at most $1/16$ for $|a|\le1$, since $LH(z)=zU+2z^2W$. For $s\ge0$ put $R_s=(A+sI)^{-1}$, $T_s=A^{1/2}R_s^{1/2}$ and $B_s=A^{1/2}R_s$. The log difference at $M(z)=G(I+H(z))G$ extends by
+
+$$
+\ell(z)=\sum_{j\ge1}(-1)^{j-1}\int_0^\infty
+  B_s H(z)(T_s^2H(z))^{j-1}B_s\,ds .
+\tag{32.12}
+$$
+
+For real $z$ this is the logarithmic resolvent identity expanded in a Neumann series. Conjugation replaces each $H(z)$ in the integrand by $H(z)_{[a]}$. For complex $z$ apply scalar Cauchy–Schwarz to the matrix coefficients in the integral. The middle product has norm at most $(1/16)^j$, $\|T_s\|\le1$, and $\int_0^\infty B_s^2ds=I$. The series therefore converges holomorphically with $\|\ell(z)_{[a]}\|\le1/15$ for $|a|\le1$.
+
+Let $X_z=I+H(z)$ and $M=M(z)$. The cubic mass and energy obey the exact identities
+
+$$
+\begin{aligned}
+A^{-3/2}M^3 A^{-3/2}&=(X_z)_{[-1]}X_z(X_z)_{[1]},\\
+A^{-3/2}M^2G LH(z)G A^{-3/2}&=(X_z)_{[-1]}X_z(LH(z))_{[1]} .
+\end{aligned}
+$$
+
+The mass product differs from $I$ in norm by at most $(17/16)^3-1<1/2$. Since $\operatorname{Tr}D=1$, $|T-1|<1/2$ and $\log T$ is given by its series about one. For any matrix $B$, $\|D^{1/2}B D^{1/2}\|_1\le\|B\|$. The identities therefore bound $\|M^3\|_1$ and the energy uniformly. They give the holomorphic scalar bound with the exact mass term of (32.1).
+
+For derivatives put $Y=GZG$ and $K_z=3\ell(z)-(\log T)I$. The entropy differential on the real path is $\operatorname{Tr}(M^2Y+MYM+YM^2)K_z$. In differentiating the trace of the logarithm, the scalar mass derivative cancels the corresponding term from $T\log T$. Cycling $Y$ to the exterior gives the coefficient $D^{1/2}B D^{1/2}$ paired with $Z$, where
+
+$$
+B=(X_z)_{[-1/2]}(X_z)_{[1/2]}(K_z)_{[1]}
+ +(X_z)_{[-1/2]}K_z(X_z)_{[1/2]}
+ +(K_z)_{[-1]}(X_z)_{[-1/2]}(X_z)_{[1/2]}.
+$$
+
+For the energy differential, set $N_L=G LH(z)G$. Its two terms, before multiplication by $9/8$, are $\operatorname{Tr}Y(MN_L+N_LM)$ and $\operatorname{Tr}M^2G L(Z)G$. In the first trace the corresponding $B$ is $(X_z)_{[-1/2]}(LH(z))_{[1/2]}+(LH(z))_{[-1/2]}(X_z)_{[1/2]}$. In the second trace it is $(X_z)_{[-1/2]}(X_z)_{[1/2]}$ paired with $L(Z)$. All these coefficients are bounded in operator norm on the disk. For the scalar pairing, $|\operatorname{Tr}D^{1/2}B D^{1/2} Z|\le\|B\|_D\|Z\|_D$ and $\|B\|_D\le\|B\|$ by Schatten Hölder. The KMS-orthogonal Wick basis of §24 allows $L$ to be moved from $Z$ onto the last $B$. Modular conjugation preserves Wick degree, and the product of two words has degree at most the sum of their degrees, by reduction of the local letters. That $B$ has degrees at most four, so $\|L(B)\|_D\le4\|B\|_D$. This gives a uniform derivative bound by a multiple of $\|Z\|_D$, hence by a multiple of $\sqrt{E_2(Z)}$ since $E_2(Z)\ge(9/2)\|Z\|_D^2$. The argument applies to all transverse degrees and charges.
+
+The common $\pi$ phase sends $U$ to $-U$ and fixes $W$, so the scalar function is even. Its constant term is zero and its second and fourth coefficients are those in (32.11). The derivative has zero constant coefficient and $2Q_b(U,Z)=0$ by Wick degree orthogonality. Its second coefficient is $F_b(Z)$. Cauchy's coefficient bounds and a geometric sum on the half-radius give the two remainders. $\square$
+
+### 32.4. Local changes of coefficients and the tracial endpoint
+
+**Lemma 32.6 (quartic and dual derivative under detuning).** Fix $\beta>0$, take $\kappa=\kappa_\beta$ in (32.8), and put $x_i=|u_i|^2$ and $\delta_b=\sum_i(\beta-b_i)x_i$ for normalized $U$ with $\sum_i x_i=1$. Then
+
+$$
+|G_b(U)-a_\beta\Phi(U)|\le C\delta_b,\qquad
+|F_b(Z)|\le C\sqrt{\delta_b}\sqrt{E_2(Z)}
+\tag{32.13}
+$$
+
+for every transverse $Z$. The constants can be chosen jointly on $0<\beta_0\le\beta\le B<\infty$.
+
+Proof. By phases, $G_b$ is a homogeneous quartic with monomials $x_i^2$ and $x_ix_j$. On setting all other amplitudes to zero, (32.8) reduces to the corresponding subsystem correction, with its own Gibbs centering. Localization gives the one-mode coefficient from that mode and the pair coefficient from the two-mode quartic after subtracting its two one-mode terms. The local matrix dimension is at most four. The Gibbs roots stay uniformly positive on the odds intervals or squares. In these local systems the Gibbs matrices and the centered occupation coordinates depend smoothly on the odds, and the positive matrix logarithm and scalar mass logarithm are smooth in a common neighborhood of equilibrium. This follows from the resolvent formula for the matrix logarithm, including when eigenvalues coincide. The Taylor coefficients have bounded first odds derivatives on these compact sets. The same bounds are joint in the cap on $[\beta_0,B]$ by (32.5), with a maximum over the two pair signs. Comparing to the active cap for the same signed amplitudes, the one-mode error is bounded by $C d_i x_i^2$ and the pair error by $C(d_i+d_j)x_ix_j$, where $d_i=\beta-b_i$. Their sum is $C\delta_b$.
+
+The functional $F_b$ is supported on the centered occupation line at each mode and on the two-flip sector of each pair. For the $Q_b$ term this follows from (32.8) and quadratic Wick orthogonality. For $T_b$, localization with both first inputs on the same mode leaves its occupation line by that mode's $\pi$ phase. For distinct input modes the two independent $\pi$ phases require one flip on each. This includes both the double-creation and exchange orientations and their adjoints. These sectors are orthogonal for $E_2$, by the Wick basis underlying (24.2), even with coincident charges.
+
+Use the centered occupations $N_i-q_iI$ and real Hermitian combinations of the literal pair orientations as local coordinates at both the actual and cap odds. The local $E_2$ matrices have uniform positive lower and finite upper eigenvalue bounds on the compact sets, because (24.2) controls the KMS norm and the local Gibbs matrices are uniformly positive. The subsystem energy norm is preserved by lifting. In these coordinates each local coefficient list of $F_b$ is smooth and vanishes at saturation by Lemma 32.2. Bounded first odds derivatives and the quadratic dependence on the first-chaos amplitudes bound the local actual dual energy norms by $Cd_ix_i$ and $C(d_i+d_j)\sqrt{x_ix_j}$. The square of the full dual norm is bounded by
+
+$$
+C^2\left[\sum_i d_i^2 x_i^2+
+              \sum_{i<j}(d_i+d_j)^2 x_ix_j\right]\le 2\beta C^2\delta_b .
+$$
+
+Here $\sum_i d_i x_i^2+\sum_{i<j}(d_i+d_j)x_ix_j=\delta_b$. This gives (32.13) with uniform constants on the stated interval. $\square$
+
+**Lemma 32.7 (tracial correction and small-cap comparison).** At $\beta=0$, the transverse quartic minimization of Lemma 32.2 has the unique correction $W_{b,0}(V)=(V^2-mI)/2$. The minimum is $(15/8)\Phi(V)$, and the order-two transverse derivative at that correction vanishes. For $0\le b_i\le\beta$ near zero, use $W_{b,0}(U)$ in the actual chart. For normalized $U$ and arbitrary transverse $Z$ the coefficients obey
+
+$$
+|G_b(U)-\tfrac{15}{8}\Phi(U)|\le C\beta,\qquad
+|F_b(Z)|\le C\beta\sqrt{E_2(Z)}.
+\tag{32.14}
+$$
+
+Proof. At the tracial cap write $\operatorname{tr}$ for normalized ordinary trace. The energy is $(9/8)\operatorname{tr}((2H+H^2)LH)$ on $X=I+H$, since $\operatorname{tr}LH=0$. Through degree four the mass-normalized entropy on the centered slice has terms
+
+$$
+\tfrac92\operatorname{tr}H^2+\tfrac92\operatorname{tr}H^3
++\tfrac34\operatorname{tr}H^4-\tfrac92(\operatorname{tr}H^2)^2 .
+$$
+
+Indeed, the coefficients of $3(1+x)^3\log(1+x)$ from degree one through four are $3,15/2,11/2,3/4$, and the mass is $T=1+3\operatorname{tr}H^2+\operatorname{tr}H^3$. Subtracting $T\log T$ gives the displayed terms. With $\alpha_3(0)=1/2$, the quadratic deficit is $(9/4)\operatorname{tr}H(L-\mathrm{Id})H$. Its cubic term is $(9/8)\operatorname{tr}H^2(L-2\mathrm{Id})H$, where $\mathrm{Id}$ is the identity map. Put $V_{(2)}=V^2-mI$, which has degree two. For $H=tV+t^2W$, trace symmetry of $L$ gives the quartic terms containing $W$ as
+
+$$
+\tfrac94\bigl(\operatorname{tr}W(L-\mathrm{Id})W-\operatorname{tr}V_{(2)}W\bigr).
+$$
+
+The other terms are $-(3/8)\operatorname{tr}V^4+(9/4)m^2$. Completing the square in degree two and using the strict quadratic cost in higher degrees gives the unique correction $V_{(2)}/2$. It lowers the coefficient by $(9/16)(\operatorname{tr}V^4-m^2)$ and leaves
+
+$$
+\tfrac{15}{16}(3m^2-\operatorname{tr}V^4)=\tfrac{15}{8}\Phi(V).
+$$
+
+To obtain the last equality, $V_i^2=w_iI$ and words with any odd flip count have zero trace. For each pair the six words with two copies of each letter contribute $(4+2\varepsilon_{ij})w_iw_j$. The minimizing equation gives the claimed vanishing of the transverse derivative coefficient. This calculation uses the same tracial quartic as §31.
+
+For the comparison at small caps, $W_{b,0}(U)$ is still centered in the actual Gibbs state by (32.2). In the one- and two-mode calculations of Lemma 32.6 the cap coefficient $\alpha_3(\beta)$ depends smoothly on $\beta$ at zero by (32.1), and the actual coordinates and local energies stay uniformly controlled. Comparing the parameters $(\beta,b_i,b_j)$ to zero gives a $C\beta$ bound on each quartic coefficient difference. In the same occupation and two-flip coordinates the dual coefficients are bounded by $C\beta x_i$ and $C\beta\sqrt{x_ix_j}$. Summing the quartic errors and the squared dual bounds uses $\sum_i x_i^2+\sum_{i<j}x_ix_j\le1$. This proves (32.14). $\square$
+
+### 32.5. The physical comparison and the uniform neighborhood
+
+The bounded-Bohr clause of Proposition 29.2 supplies the entropy remainder at the real base $X_*=I+H(t)$. Its weighted estimates use (32.7) with band $B_0$ on $H(t)$ and with band $jB_0$ on the $j$-th log term of (32.12), since the resolvent factors have charge zero and matrix multiplication adds charges. The similarity factors at exponent $1/2$ are $k=e^{B_0/2}$ and $k^j$. In particular, that clause applies with $B_0=2\beta/3$, including zero, and with arbitrary $\log D$ charges for the direction. The logarithmic-band companion also gives an alternative entropy comparison and transverse remainder. Its unit-width bands of $\log A$ have block displacement $|d|\le\lceil B_0\rceil+1$ on this base, so its square-root weighted sum is bounded by
+
+$$
+\|H(t)\|\sum_{|d|\le\lceil B_0\rceil+1}\sqrt{1+|d|}.
+$$
+
+The commutator sum in its Corollary 3.1 is controlled by (32.10). We use Proposition 29.2 for the explicit bounded-Bohr coefficient below. [Cubic logarithmic-band companion, Theorem 1.2 and Corollary 3.1](WU_CUBIC_LOGARITHMIC_BANDS.md) · [PR #141](https://github.com/the-omega-institute/trureturing-source-theories/pull/141)
+
+For $X=I+H$ on the Gibbs-mean-one slice use $V$ equal to the whole first chaos of $H$ and $X_*=I+V+W_{b,\kappa}(V)$. Write $e=\|H\|$, $H_*=X_*-I$, $Z=X-X_*$ and $\tau=\max(\|H_*\|,\|H\|)$. The difference $Z$ is transverse. Wick orthogonality in the Gibbs trace gives $m\le\operatorname{Tr}DH^2\le e^2$, so $t=\sqrt m\le e$. For $e\le1$, (32.10) gives $\tau\le (1+K+C_W)e$ and $\|\Gamma(H_*)\|^{1/2}\le (1+(1+|\kappa|)K)e$. At $V=0$ set $X_*=I$. All endpoints are positive when $e$ is small enough.
+
+For a functional $F$ write $R_F(X,X_*)=F(X)-F(X_*)-DF(X_*)[Z]$. Proposition 29.2 gives $R_{\operatorname{Ent}_3}\le[1+(174+18k)\tau]\operatorname{Ent}_2(Z)$ for $\tau\le\min(1/8,1/(4k))$. Here $\operatorname{Tr}A^2 GZG=\operatorname{Tr}DZ=0$, so the quadratic form there is exactly the centered mass-normalized coefficient.
+
+In the paired cubic energy proof of Proposition 28.5, keep the commutator squares inside the trace. In its notation put $Y=GZG$, $B_j=[J_j,H_*]$, $c_j=e^{b_j/3}$ and $k_j=(9/4)p_j$. The pure quadratic term is bounded below by $(1-\tau)E_2(Z)$. For the cross term apply Cauchy–Schwarz before taking norms of $B_j$. The first squared sum is $E_2(Z)$ as in Proposition 28.5. The other squared sum is
+
+$$
+\sum_j k_j\bigl(c_j^3\|B_j^\ast GY\|_2^2+\|B_j GY\|_2^2\bigr)
+=\tfrac94\operatorname{Tr}YG\Gamma(H_*)GY
+\le\tfrac94\|\Gamma(H_*)\|\operatorname{Tr}AY^2 .
+$$
+
+The equality uses $p_j c_j^3=q_j$ and $[J_j^\ast,H_*]=-B_j^\ast$, each at the actual odds. The transverse degree bound in (24.2) gives $E_2(Z)\ge(9/2)\operatorname{Tr}AY^2$. The twice-real cross term therefore costs at most $\sqrt{2\|\Gamma(H_*)\|}E_2(Z)$. Finally Theorem 24.1 gives $\alpha_3(\beta)\operatorname{Ent}_2(Z)\le(1-\eta/2)E_2(Z)$ with $\eta=2/(1+e^{\beta/2})$, since degree $d\ge2$ has relative gap at least $\eta(d-1)/d$. Combining the two remainders gives
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X)\ \ge\ &\Delta_{3,\beta}(X_*)+
+ D\Delta_{3,\beta}(X_*)[Z]\\
+&+\bigl[\eta/2-(175+18k)\tau-\sqrt{2\|\Gamma(H_*)\|}\bigr]E_2(Z).
+\end{aligned}
+\tag{32.15}
+$$
+
+By (32.10), in a sufficiently small relative ball the bracket is at least $\eta/4$. The size of this ball, and the bounds in Lemma 32.5, can be chosen jointly under bounds on $\beta,K,|\kappa|$.
+
+**Theorem 32.8 (cubic neighborhood for arbitrary signed multiplicities and actual odds).** Fix a finite $B\ge0$ and either a Lovász theta bound $\Theta\ge1$ or an operator norm ratio bound $K\ge1$. There exists $0<\rho<1$, depending only on $B$ and the chosen bound, with the following property. Take any cap $0\le\beta\le B$, any finite signed-spin system of §24, arbitrary exchange signs, and arbitrary actual log odds $b_i\in[0,\beta]$ on every mode. Let $X=I+H$ be complex Hermitian with $\operatorname{Tr}(DX)=1$ and let $V$ be the whole first Wick chaos of $H$. In the graph version assume $\vartheta(G_V)\le\Theta$ when $V\ne0$. In the norm version assume
+
+$$
+\frac{\|V\|}{(\operatorname{Tr}DV^2)^{1/2}}\le K
+\qquad(V\ne0).
+$$
+
+Both versions allow $V=0$. If $\|H\|\le\rho$, the actual deficit (32.1) satisfies $\Delta_{3,\beta}(X)\ge0$, with equality exactly at $X=I$. The radius allows arbitrary finite numbers of active and spectator modes and arbitrary higher-degree components and Bohr charges of $H$. In particular it includes the tracial cap and uses each system's own cap coefficient throughout the interval. [Wu v1, (3.54)–(3.55)][wu]
+
+Proof. For the graph hypothesis use the norm control $K=\sqrt{\Theta}$ from Lemma 32.3 and put $\lambda=1/\Theta$. For the ratio hypothesis use the given $K$ and let $\lambda=1/(4\binom r2)$ with $r$ as in that lemma. In either case $\Phi(U)\ge\lambda$ for $m>0$ and normalized $U=V/\sqrt m$. The estimates that follow give a quantitative lower bound by the sum of a positive multiple of $m^2+E_2(Z)$ and $Q_b(V,V)/2$.
+
+First fix an interval $\beta_0\le\beta\le B$ with $\beta_0>0$ and use $\kappa=\kappa_\beta$. Lemmas 32.5 and 32.6 give, with constants uniform on this interval,
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X_*)&\ge t^2 Q_b(U,U)
+   + a_\beta\lambda t^4-Ct^4\delta_b-Ct^6,\\
+|D\Delta_{3,\beta}(X_*)[Z]|&\le
+C(t^2\sqrt{\delta_b}+t^3)\sqrt{E_2(Z)} .
+\end{aligned}
+$$
+
+Use Young's inequality to absorb the derivative in (32.15) at a cost of $\eta E_2(Z)/8+C'(t^4\delta_b+t^6)$, where $C'$ is uniform since $\eta\ge2/(1+e^{B/2})$. By Lemma 32.1, $t^2 Q_b(U,U)\ge c_\beta t^2\delta_b$ with a positive uniform lower bound on $c_\beta$. By (32.5), $a_\beta$ also has a positive uniform lower bound. Taking $\rho$ smaller makes the $t^4\delta_b$ cost at most half the degree-one quadratic deficit and the $t^6$ cost at most half the quartic lower bound, using $t\le e$. This leaves
+
+$$
+\Delta_{3,\beta}(X)\ge
+\tfrac12 Q_b(V,V)+\tfrac12 a_\beta\lambda m^2+\tfrac{\eta}{8}E_2(Z).
+\tag{32.16}
+$$
+
+At any positive cap in this interval the first term is at least $(c_\beta/2)D_*$.
+
+For the interval near zero use $\kappa=0$. The norm bounds, the analytic remainders, and (32.15) are uniform there, with the lower bound on $\eta$ from the finite upper cap. By (32.11) and (32.14) the comparison value is at least $t^2Q_b(U,U)+t^4((15/8)\lambda-C\beta)-Ct^6$. The derivative has modulus at most $C(t^2\beta+t^3)\sqrt{E_2(Z)}$. Young's inequality now costs $\eta E_2(Z)/8+C'(t^4\beta^2+t^6)$. The one-mode coefficient $Q_b$ is nonnegative by Lemma 32.1. Choose a positive threshold $\beta_0$ small enough that $C\beta+C'\beta^2\le(15/32)\lambda$ for $0\le\beta\le\beta_0$. Shrink the radius so the $t^6$ terms cost at most a further $(15/32)\lambda t^4$. This gives
+
+$$
+\Delta_{3,\beta}(X)\ge Q_b(V,V)+\tfrac{15}{16}\lambda m^2+\tfrac{\eta}{8}E_2(Z)
+\qquad(0\le\beta\le\min(\beta_0,B)).
+\tag{32.17}
+$$
+
+Combine the radii for the nonempty cap ranges. For $V=0$ the value and derivative at $X_*=I$ vanish and (32.15) directly gives a positive multiple of $E_2(H)$, which is strictly positive for nonzero transverse $H$ by (24.2). For $V\ne0$ the quartic lower term is strictly positive. The equilibrium has zero deficit by (32.1). $\square$
+
+### 32.6. Proof provenance and remaining scope
+
+The unequal-odds argument is from `wu-bounded-theta-cubic-unequal-odds.txt` at SHA-256 `36d7357d8baef21bfda17032d0a53f2f52cf6ae54f7026b11b4997ab1465cb99` and `wu-bounded-theta-unequal-odds-audit-20261201/audit.txt` at `4940c433292ab9c8bea561ea3642e581b8c30b799360447013665655708367ea`. The audit supplied the arbitrary-frequency transport for complex comparison paths, confirmed its use in the real entropy remainder, and verified the tracial endpoint and the joint finite-cap radius. The saturated correction, graph and norm estimates, and analytic coefficient argument use `wu-bounded-theta-cubic-theory-20261201/proof.txt` at `772a3416f0ce43a7127f13e53cd1542ab171e6af042fede09369229508315806`, independently checked in `wu-bounded-theta-audit-20261201/audit.txt` at `9c466ab8c85718951375fc5401c1c5bda65c4fc072c243ad67e2f67f1f037edb`. The weighted cross-term estimate in §32.5 uses §1 of `wu-cubic-physical-gamma-bregman-reverse-poincare-proof.txt`. Wu v1 supplies the physical setup, deficit and cap coefficient. Theorem 32.8 and its lemmas are ordinary mathematical proofs. [Wu v1][wu] · [Cubic logarithmic-band companion](WU_CUBIC_LOGARITHMIC_BANDS.md)
+
+**Open problem 32.9 (unrestricted first chaos and the full Wu inequality).** A dimension-independent cubic radius for the general signed-spin system with unrestricted first chaos remains open. Theorem 32.8 concerns the relative neighborhood of equilibrium under either of its first-chaos bounds. The unrestricted global inequality (3.54) with coefficient (3.55), the full exact-time conjecture, and formal coverage of the results of §32 remain outstanding. [Wu v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53)
+
+## 追加锚（本行以下为增补区）

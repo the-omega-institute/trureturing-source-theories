@@ -1,0 +1,31 @@
+**Lemma 32.7 (tracial correction and small-cap comparison).** At $\beta=0$, the transverse quartic minimization of Lemma 32.2 has the unique correction $W_{b,0}(V)=(V^2-mI)/2$. The minimum is $(15/8)\Phi(V)$, and the order-two transverse derivative at that correction vanishes. For $0\le b_i\le\beta$ near zero, use $W_{b,0}(U)$ in the actual chart. For normalized $U$ and arbitrary transverse $Z$ the coefficients obey
+
+$$
+|G_b(U)-\tfrac{15}{8}\Phi(U)|\le C\beta,\qquad
+|F_b(Z)|\le C\beta\sqrt{E_2(Z)}.
+\tag{32.14}
+$$
+
+Proof. At the tracial cap write $\operatorname{tr}$ for normalized ordinary trace. The energy is $(9/8)\operatorname{tr}((2H+H^2)LH)$ on $X=I+H$, since $\operatorname{tr}LH=0$. Through degree four the mass-normalized entropy on the centered slice has terms
+
+$$
+\tfrac92\operatorname{tr}H^2+\tfrac92\operatorname{tr}H^3
++\tfrac34\operatorname{tr}H^4-\tfrac92(\operatorname{tr}H^2)^2 .
+$$
+
+Indeed, the coefficients of $3(1+x)^3\log(1+x)$ from degree one through four are $3,15/2,11/2,3/4$, and the mass is $T=1+3\operatorname{tr}H^2+\operatorname{tr}H^3$. Subtracting $T\log T$ gives the displayed terms. With $\alpha_3(0)=1/2$, the quadratic deficit is $(9/4)\operatorname{tr}H(L-\mathrm{Id})H$. Its cubic term is $(9/8)\operatorname{tr}H^2(L-2\mathrm{Id})H$, where $\mathrm{Id}$ is the identity map. Put $V_{(2)}=V^2-mI$, which has degree two. For $H=tV+t^2W$, trace symmetry of $L$ gives the quartic terms containing $W$ as
+
+$$
+\tfrac94\bigl(\operatorname{tr}W(L-\mathrm{Id})W-\operatorname{tr}V_{(2)}W\bigr).
+$$
+
+The other terms are $-(3/8)\operatorname{tr}V^4+(9/4)m^2$. Completing the square in degree two and using the strict quadratic cost in higher degrees gives the unique correction $V_{(2)}/2$. It lowers the coefficient by $(9/16)(\operatorname{tr}V^4-m^2)$ and leaves
+
+$$
+\tfrac{15}{16}(3m^2-\operatorname{tr}V^4)=\tfrac{15}{8}\Phi(V).
+$$
+
+To obtain the last equality, $V_i^2=w_iI$ and words with any odd flip count have zero trace. For each pair the six words with two copies of each letter contribute $(4+2\varepsilon_{ij})w_iw_j$. The minimizing equation gives the claimed vanishing of the transverse derivative coefficient. This calculation uses the same tracial quartic as §31.
+
+For the comparison at small caps, $W_{b,0}(U)$ is still centered in the actual Gibbs state by (32.2). In the one- and two-mode calculations of Lemma 32.6 the cap coefficient $\alpha_3(\beta)$ depends smoothly on $\beta$ at zero by (32.1), and the actual coordinates and local energies stay uniformly controlled. Comparing the parameters $(\beta,b_i,b_j)$ to zero gives a $C\beta$ bound on each quartic coefficient difference. In the same occupation and two-flip coordinates the dual coefficients are bounded by $C\beta x_i$ and $C\beta\sqrt{x_ix_j}$. Summing the quartic errors and the squared dual bounds uses $\sum_i x_i^2+\sum_{i<j}x_ix_j\le1$. This proves (32.14). $\square$
+

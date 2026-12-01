@@ -1,0 +1,19 @@
+**Lemma 32.1 (one-mode detuning penalty).** For any actual odds vector and first chaos $V$,
+
+$$
+Q_b(V,V)=\sum_i e_2(b_i)\left(1-\frac{g_3(b_i)}{g_3(\beta)}\right)w_i,\qquad
+e_2(b)=\tfrac94\frac{e^{b/3}(1+e^{b/3})}{1+e^b}.
+\tag{32.3}
+$$
+
+For $\beta>0$, put $d_i=\beta-b_i$ and $D_*=\sum_i d_iw_i$. There are $0<c_\beta\le C_\beta<\infty$ with $c_\beta D_*\le Q_b(V,V)\le C_\beta D_*$. These two bounds can be chosen jointly on every cap interval $[\beta_0,B]$ with $0<\beta_0\le B<\infty$. The coefficient is zero at $\beta=0$ and nonnegative throughout $0\le\beta<\infty$.
+
+Proof. Formula (24.1) separates the first letters and gives the factor $1-g_3(b_i)/g_3(\beta)$. Locally $A_i=\operatorname{diag}(a_0,a_1)$ with $(a_0,a_1)=(p_i^{1/3},q_i^{1/3})$ and $L(V_i)=V_i$. Hence $(9/8)\operatorname{Tr}(A_iY+YA_i)Y=(9/4)a_0a_1(a_0+a_1)w_i$ for $Y=A_i^{1/2}V_i A_i^{1/2}$. This is $e_2(b_i)w_i$ and lifts with unit spectator mass. For $x>0$, the derivative of $x\coth x$ is positive since $\sinh x\cosh x>x$. Thus $g_3$ increases strictly and $g_3'(\beta)>0$ at positive caps. For $b\le\beta$ the quotient of the mode coefficient by $\beta-b$ extends as
+
+$$
+\frac{e_2(b)}{g_3(\beta)}
+   \int_0^1 g_3'\bigl(b+\lambda(\beta-b)\bigr)\,d\lambda .
+$$
+
+It is continuous and strictly positive on $0\le b\le\beta$ for positive caps, including at $b=\beta$. Compactness gives the claimed bounds. At $\beta=0$ all $b_i=0$. $\square$
+
