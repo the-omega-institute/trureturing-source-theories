@@ -1,0 +1,15 @@
+## 36. Four-root thickening at unequal Gibbs odds
+
+Use the occupation order $00,01,10,11$ and the conventions of (35.1)–(35.3). For $1\le r<R<\infty$ set $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$, $d_t=\operatorname{diag}(a_t,b_t)$, $\gamma_t=9a_t/4$, $D=d_r\otimes d_R$ and $G=D^{1/6}$. On the same physical input $X\ge0$ use $Y=GXG$, $J_r=e\otimes Z$ and $J_R=I\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. The convention of §34 is obtained by conjugating both jumps and the input by $W=\operatorname{diag}(1,1,1,-1)$, which commutes with $D$. With $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$, the mode generator is $L_t=2a_tK_{J_t}+2b_tK_{J_t^\ast}$. Use ordinary trace, $f(s)=s\log s$ with $f(0)=0$, and $T=\operatorname{Tr}Y^3$. The deficit at exponent $s=3$ and cap $\beta=3\log R$ is
+
+$$
+\begin{aligned}
+\Delta(Y)&=\sum_{t\in\{r,R\}}E_t(Y)-\alpha H_D(Y),&
+E_t(Y)&=\tfrac98\operatorname{Tr}[Y^2 G L_t(X)G],\\
+H_D(Y)&=\operatorname{Tr} f(Y^3)-f(T)-\operatorname{Tr}(Y^3\log D),&
+\alpha&=\alpha(R),\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\qquad\alpha(1)=\tfrac12 .
+\end{aligned}
+\tag{36.1}
+$$
+

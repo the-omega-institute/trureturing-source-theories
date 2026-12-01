@@ -4269,3 +4269,141 @@ The inequality at arbitrary separated unequal odds with four distinct weighted r
 [wu35-32d]: https://github.com/the-omega-institute/trureturing-source-theories/blob/4252488fa33ee1f90f52840b6747deb99696ad17/docs/develop/theory/ContextualSpacetimeQuantum/017_032_REFERENCE_AND_CONTROL.md#32d-指数三下迹态旁观模与二重中间根的精确最小亏量
 
 ## 追加锚（本行以下为增补区）
+
+## 36. Four-root thickening at unequal Gibbs odds
+
+Use the occupation order $00,01,10,11$ and the conventions of (35.1)–(35.3). For $1\le r<R<\infty$ set $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$, $d_t=\operatorname{diag}(a_t,b_t)$, $\gamma_t=9a_t/4$, $D=d_r\otimes d_R$ and $G=D^{1/6}$. On the same physical input $X\ge0$ use $Y=GXG$, $J_r=e\otimes Z$ and $J_R=I\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. The convention of §34 is obtained by conjugating both jumps and the input by $W=\operatorname{diag}(1,1,1,-1)$, which commutes with $D$. With $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$, the mode generator is $L_t=2a_tK_{J_t}+2b_tK_{J_t^\ast}$. Use ordinary trace, $f(s)=s\log s$ with $f(0)=0$, and $T=\operatorname{Tr}Y^3$. The deficit at exponent $s=3$ and cap $\beta=3\log R$ is
+
+$$
+\begin{aligned}
+\Delta(Y)&=\sum_{t\in\{r,R\}}E_t(Y)-\alpha H_D(Y),&
+E_t(Y)&=\tfrac98\operatorname{Tr}[Y^2 G L_t(X)G],\\
+H_D(Y)&=\operatorname{Tr} f(Y^3)-f(T)-\operatorname{Tr}(Y^3\log D),&
+\alpha&=\alpha(R),\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\qquad\alpha(1)=\tfrac12 .
+\end{aligned}
+\tag{36.1}
+$$
+
+**Theorem 36.1 (explicit middle cube-gap thickening).** Normalize nonzero $Y$ to ordered roots $(m,y,x,1)$ with $0\le m\le y\le x\le1$. Put $d=x^3-y^3$. For any $B\ge R$ finite and $\delta=\log(R/r)>0$, set
+
+$$
+K_B=\frac{3B^3}{2(B+1)(1+B^3)^3},
+\qquad \mu=K_B\delta^2(\log r+\delta/4)^2 .
+$$
+
+For every complex eigenframe,
+
+$$
+\Delta(Y)\ge \mu-d\bigl[9/2+\alpha(R)\log(4\exp(1)/d)\bigr],
+\tag{36.2}
+$$
+
+with zero cost at $d=0$. If $\delta\ge\delta_0>0$, set $\mu_0=\min\{1,K_B\delta_0^4/16\}$ and $d_0=\mu_0/[2(6+\log(1/\mu_0))]$. Then $d\le d_0$ gives $\Delta(Y)\ge\mu_0/4$. The root gap $x-y\le d_0/3$ suffices. At $m=y=0$ the exact width condition is $x^3\le d_0$, so it includes rank-two openings of rank one. The estimate also includes rank-three states, their faithful openings within the width, and the tied walls $m=y$ and $x=1$.
+
+On the closed spectral cone $2\le r\le4$, $16\le R<\infty$, $x\ge3/4$ and $d\le1/500$, one has $\Delta(Y)>1/1000$ uniformly in $R$, $m$ and the frame. For weighted roots $(hm,hy,hx,h)$ all deficit bounds are multiplied by $h^3$. The zero input has deficit zero.
+
+Proof. In a fixed eigenframe $(v_i)_{i=0}^3$ with roots $z_i$ let $\nu_i^{(t)}=\langle v_i,J_t^\ast J_tv_i\rangle$ and $w_{ik}^{(t)}=|\langle v_i,J_tv_k\rangle|^2$. The row and column sums are $1-\nu_i^{(t)}$ and $\nu_k^{(t)}$. By (35.3), which uses $GJ_tG^{-1}=t^{-1/2}J_t$, the directed target/source cost is $C_t(u,v)=\gamma_t(tu-v)^2(tu+v)$. Expand this cost and the field $(\log a_t)I+3\log(t)J_t^\ast J_t$ to get
+
+$$
+\begin{aligned}
+\Delta(z)
+&=\alpha[f(T)-\textstyle\sum_i f(z_i^3)]
++\sum_{t,i}z_i^3(k_t^0-q_t\nu_i^{(t)})-\sum_tP_t(z),\\
+k_t^0&=\gamma_t t^3+\alpha\log a_t,\qquad
+q_t=\gamma_t(t^3-1)-3\alpha\log t,\\
+P_t(z)&=\sum_{i,k}w_{ik}^{(t)}\gamma_t(t^2z_i^2z_k+t z_i z_k^2).
+\end{aligned}
+\tag{36.3}
+$$
+
+The reciprocal coefficient at $\beta_t=3\log t$ is $(2\beta_t/9)[\coth(\beta_t/6)+\coth(\beta_t/3)]$. Since $u\coth u$ increases, $\alpha\le\alpha(t)\le1/2$. To see that $q_t\ge0$, replace $\alpha$ by $\alpha(t)$ to lower it and clear the positive denominator. The remaining sign is that of $(t^3-1)(t^2+t+1)-(t^2-1)(t^3+1)=t(t-1)(t^2+3t+1)$. Also $k_t^0\le9/4$.
+
+In the upper anchor $z^+=(m,x,x,1)$ lower line $1$ from $x$ to $y$ in the same frame. With $b_+=1+m^3+x^3$, the spectral term drops by $\alpha J_+$, where
+
+$$
+J_+=f(b_++x^3)-f(b_++y^3)-f(x^3)+f(y^3)
+=\int_{y^3}^{x^3}\log\!\left(\frac{b_++s}{s}\right)\,ds .
+$$
+
+The mixed rewards $P_t$ are coordinatewise nondecreasing on nonnegative roots. The exact change in (36.3) therefore gives
+
+$$
+\Delta(z)=\Delta(z^+)-\alpha J_+-d\sum_t(k_t^0-q_t\nu_1^{(t)})
++\sum_t[P_t(z^+)-P_t(z)]
+\ \ge\ \Delta(z^+)-\alpha J_+-d\sum_t k_t^0 .
+\tag{36.4}
+$$
+
+The integral is finite at $y=0$. Since $b_++s\le4$, shifting the decreasing majorant $\log(4/s)$ down to the interval from $0$ to $d$ gives $J_+\le d\log(4\exp(1)/d)$. At $y=0$ this loss is of order $x^3\log(1/x)$ as $x\downarrow0$. The favorable sign of the mixed reward in (36.4) avoids a linear root-gap loss even when opening the rank.
+
+Apply (35.10) to $z^+$. It keeps the modewise nonnegative orientation losses and the nonnegative block-table mutual information. Its two upper blocks have roots $(x,1)$ and mass $1+x^3$. In particular $\Delta(z^+)\ge(1+x^3)[g_r(1/x)+g_R(1/x)]$ by (35.11), with the endpoint limits there. To quantify the scalar margin, write $l=\log s$, $\tau=\log t$ and $\psi_t(l)=D_0(l)/l$ for the $t$-dependent $D_0$ from (35.9), extended at zero by $D_0'(0)$. There $D_0''(l)\ge 8p_0\sinh(2l)\ge16p_0l$, and $\psi_t(\tau)=9\alpha(t)$, including $t=1$. Hence
+
+$$
+l^2\psi_t'(l)=\int_0^l uD_0''(u)\,du\ \ge\ (16p_0/3)l^3 .
+$$
+
+For $1\le s,t\le B$, the derivative of $g_t(\exp l)$ is $\exp(3l)l[\psi_t(l)-\psi_t(\tau)]/(1+\exp(3l))^2$. Its bracket has the sign of $l-\tau$ and absolute value at least $(8p_0/3)|l^2-\tau^2|$. The weight $\exp(3l)/(1+\exp(3l))^2$ is at least $B^3/(1+B^3)^2$. Integrating from the zero $g_t(t)=0$ yields
+
+$$
+g_t(s)\ge \frac{2p_0}{3}\frac{B^3}{(1+B^3)^2}
+\bigl[(\log s)^2-(\log t)^2\bigr]^2,\qquad
+p_0\ge\frac{\gamma_t t^2}{t+1}\ge\frac{9}{4(1+B^3)(B+1)} .
+$$
+
+The first bound on $p_0$ follows from $c-3e_0=\gamma_t t$ and $c+3e_0=\gamma_t t^2$ in (35.9). At $s_\ast=\sqrt{rR}$ the absolute squared-log difference for each mode is at least $\delta(\log r+\delta/4)$. For $s\ge s_\ast$, $g_r(s)\ge g_r(s_\ast)$ by monotonicity above $r$, including the limit at infinity. For $1\le s\le s_\ast$, $g_R(s)\ge g_R(s_\ast)$ by monotonicity below $R$. Both functions are nonnegative by (35.8)–(35.9). It follows that $\Delta(z^+)\ge\mu$, proving (36.2).
+
+For the common width, $\mu\ge\mu_0$. With $\ell=\log(1/\mu_0)\ge0$, $\log(1/d_0)=\ell+\log(2(6+\ell))\le6+2\ell$. The cost in (36.2) increases on $0<d\le1$. Since $\log(4\exp(1))<3$ and $\alpha\le1/2$, its value at $d_0$ is at most $d_0(9+\ell)\le3\mu_0/4$. The root-gap condition follows from $x^3-y^3\le3(x-y)$. The argument applies in each chosen frame at ties and at zero roots by continuity. Scaling by $h$ multiplies the energy and entropy by $h^3$, since the $\log(h^3)$ terms in the entropy cancel.
+
+For the cone with no upper cutoff on finite $R$, keep the warm upper block term $(\alpha(r)-\alpha(R))H_r$ in (35.10). Its entropy is bounded below by the Gibbs-aligned entropy, since alignment maximizes the log-Gibbs expectation at fixed roots. The mass is at least $91/64$, the aligned empty fraction is at least $27/91$, and $a_r\le1/9$. Binary relative entropy is at least twice the squared difference of the probabilities, by its second derivative lower bound $4$. Using $\alpha(4)-\alpha(16)=135/(1456\log2)$ and $\log2<7/10$ gives
+
+$$
+\Delta(z^+)\ \ge\
+(\alpha(4)-\alpha(16))\frac{91}{32}
+\left(\frac{27}{91}-\frac19\right)^2
+>\frac{9025}{695604}>\frac1{80}.
+$$
+
+Also $y^3\ge27/64-1/500>2/5$, so $J_+\le(5/2)d$ on the closed cone, by $\log 10<5/2$ and $b_++s\le4$. The inequality for $J_+$ is strict for $d>0$ and is equality at $d=0$. The logarithm bounds follow by summing the first four terms of $\exp(7/10)$ and the first five of $\exp(5/2)$. Equation (36.4) now gives $\Delta(z)>1/80-(9/2+5/4)/500=1/1000$, also at $d=0$. For instance $x=3/4$, $y=749/1000$ and $0<m<y$ give four distinct positive roots in this cone. $\square$
+
+**Proposition 36.2 (obstruction to exact Gibbs-field-preserving spectral pairing).** At $(r,R)=(1,2)$ take roots $(1/16,1/8,7/8,1)$ on the ordered lines
+
+$$
+(v_0,v_1,v_2,v_3)=
+\left(\frac{|00\rangle+i|11\rangle}{\sqrt2},\,|01\rangle,\,|10\rangle,\,
+\frac{i|00\rangle+|11\rangle}{\sqrt2}\right).
+$$
+
+No comparator on two orthogonal reducing planes of the cold jump with the same four roots preserves $\operatorname{Tr}(Y^3\log(I\otimes d_R))$ and has cold energy at most $E_R(Y)$. The physical input $X=G^{-1}YG^{-1}$ is faithful and $\Delta(Y)>46629/229376$.
+
+Proof. The nonzero cold cells are $(0,1),(3,1),(2,0),(2,3)$, each of weight $1/2$. The cold occupied cubed mass is $M=4113/8192$ and (35.3) gives $E_R(Y)=58077/32768$ and $E_r(Y)=27837/32768$ with the signed jumps of (36.1). Preserving the cold field is equivalent to matching $M$ since the spectrum fixes $T$ and $\log R>0$. Each reducing plane has a one-dimensional occupied and a one-dimensional empty subspace, paired isometrically by the jump. A pair $(a,b)$ of indices with $a<b$ contributes occupied mass $z_a^3+(z_b^3-z_a^3)p$ for upper occupation $0\le p\le1$. The pairing $(0,1),(2,3)$ requires mass at least $2745/4096>M$.
+
+For any other pairing $(a,b),(c,j)$ the second upper occupation must be $q=[M-z_a^3-z_c^3-(z_b^3-z_a^3)p]/(z_j^3-z_c^3)$. Put $C_{ik}=(2z_i-z_k)^2(2z_i+z_k)$. Four times the cold energy of the first pair is
+$C_{ab}p^2+C_{ba}(1-p)^2+(C_{aa}+C_{bb})p(1-p)$, independently of phase. Add the same polynomial for $(c,j)$ with $q$ and minimize over real $p$ to obtain a lower bound on the physical interval. Substitution gives quadratics with positive leading coefficients. Subtracting the square of the linear coefficient divided by four times the leading coefficient from the constant gives
+
+$$
+\begin{array}{c|cc}
+\text{pairing}&\text{minimum of four times energy}&\text{excess over }58077/8192\\ \hline
+(0,2),(1,3)&20414997/2773784&768325257/2840354816\\
+(0,3),(1,2)&10778841/1458176&441135/1458176
+\end{array}
+$$
+
+Both excesses exceed $1/4$, so every field-matching comparator increases the cold energy by more than $1/16$. For the physical deficit, $D$ has minimum eigenvalue $1/18$, so $H_D(Y)\le T\log18$ with $T=6849/4096$. By $18^2<2^9$ and $\alpha(2)=9/(28\log2)$,
+$\Delta(Y)>42957/16384-(81/56)(6849/4096)=46629/229376$. $\square$
+
+### 36.3. Scope and provenance
+
+The cone of Theorem 36.1 is a spectral certificate. The separate pinched-Gibbs benchmark at $(2,16)$ covers all positivity-allowed amplitudes over sufficiently near-Gibbs warm, cold or parity pinches on the cold-Gibbs marginal slice. At the Gibbs density itself the normalized roots are $(1/32,1/16,1/2,1)$ on $(|00\rangle,|10\rangle,|01\rangle,|11\rangle)$. The physical deficit there is zero. The comparison (36.4) drops a strictly positive cold reward difference $\gamma_R[R^2(x^2-y^2)+R(x-y)]$ from the cell $|11\rangle\to|10\rangle$. The resulting lower bound stays negative for sufficiently small faithful coherences between $|01\rangle$ and $|11\rangle$ added to $D$. Along that warm-pinched line the cold marginal stays Gibbs and the warm qubit inequality applied in each cold block gives $\Delta\ge(\alpha(2)-\alpha(16))H_D>0$, since the cold energy is nonnegative and the changed block is non-Gibbs. This exhibits a part of the benchmark outside the certificate.
+
+The unrestricted four-root inequality at general separated finite odds remains open. The obstruction in Proposition 36.2 concerns preserving the cold field with an exact spectral pairing of nonincreasing mode energy. Theorem 36.1 establishes a region of the two-mode CAR case of Eq. (3.54) at exponent $3$ and retains the coefficient of (3.55). Wu's Conjecture 3.14 with its original quantifiers remains open. [Wu v1, (3.54)–(3.55) and Remark 3.15][wu35-deficit]
+
+The transfer and witness are repo-derived from §35 and the author proof dated 1 December 2026. [Theory #180][wu36-pr] The independent Codex audit re-derived the physical identities and scalar margin, and checked the witness with exact two-by-two computations. Its closed-cone endpoint correction is incorporated above. The author SymPy replay checked the scalar derivative, split comparisons, cone constants and pairing energies in exact arithmetic.
+
+- Author proof, $`proof.txt`$, SHA-256 $`dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41`$.
+- Independent audit, $`audit.txt`$, SHA-256 $`a09bc9fd03af8caa0c0200f00fb1f088f6870d96292b6ce8d7c601f4747879ab`$.
+- Exact replay, $`replay.py`$, SHA-256 $`79ab0a59dbe4249808b47b906fd5ab466cbeaf238d2c5b6b585b19d27361a88a`$.
+
+[wu36-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/180
+
+## 追加锚（本行以下为增补区）

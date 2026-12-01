@@ -1,0 +1,6 @@
+The transfer and witness are repo-derived from §35 and the author proof dated 1 December 2026. [Theory #180][wu36-pr] The independent Codex audit re-derived the physical identities and scalar margin, and checked the witness with exact two-by-two computations. Its closed-cone endpoint correction is incorporated above. The author SymPy replay checked the scalar derivative, split comparisons, cone constants and pairing energies in exact arithmetic.
+
+- Author proof, $`proof.txt`$, SHA-256 $`dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41`$.
+- Independent audit, $`audit.txt`$, SHA-256 $`a09bc9fd03af8caa0c0200f00fb1f088f6870d96292b6ce8d7c601f4747879ab`$.
+- Exact replay, $`replay.py`$, SHA-256 $`79ab0a59dbe4249808b47b906fd5ab466cbeaf238d2c5b6b585b19d27361a88a`$.
+
