@@ -269,3 +269,233 @@ The local standalone manuscript `Theory manuscript.txt` has SHA-256 `477507e6b67
 - `frequency-audit.txt` · `16c602d17ac18c4062e9b3f36d37537ca01760883f0861a012b642e4ff9db55f`
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Sharp bounded-error stability and one-frequency Betti recovery
+
+Keep the physical calibration of §1 and a fixed set $S$ of $n=k-2$ hidden sensors. Write $O$ for the ports together with $S$, $p,q$ for the omitted labels, and $\Pi$ for their transposition. Denote the full measured matrix at $s>0$ by $G_A(s)$. Let $N(A)$ count the positive unordered hidden pairs, $E_{\rm fixed}$ count the fixed external and attachment edges, and $V$ count all vertices. Connectedness gives $\beta_1(A)=E_{\rm fixed}-V+1+N(A)$.
+
+Use the quotient distance
+
+$$
+\rho(A,A')=\min\bigl\{\|A-A'\|_F,\ \|A-\Pi A'\Pi^{\mathsf T}\|_F\bigr\}.
+$$
+
+The swap acts by isometries, so the Frobenius triangle inequality gives the triangle inequality on swap classes. In the bounded-error model the reply is $G_A(s)+E(s)$ with $\|E(s)\|_{\max}\le\delta$, where $\|\cdot\|_{\max}$ is the largest absolute entry. The error curve can be a deterministic function of $s$. For randomized estimators the graph and error function are fixed before the private seed, and risk averages over that seed. The edge-floor class at $\gamma>0$ consists of the graphs whose positive hidden weights are all at least $\gamma$.
+
+### Theorem 9.1. Sharp square-root minimax stability and quadratic Betti margin
+
+For any two fixed distinct positive frequencies, a deterministic estimator has quotient error at most $C\sqrt{\delta}$ on the calibrated family for sufficiently small $\delta$. Every estimator, including a randomized one that receives the entire noisy positive-frequency curve on $O$, has worst-case expected quotient error at least $c\sqrt{\delta}$ for sufficiently small $\delta$. Thus the minimax order is $\sqrt{\delta}$ both with the two fixed frequencies and with the full curve.
+
+On the edge-floor class the same two frequencies give exact Betti recovery when $\delta<c_0\gamma^2$. For every sufficiently small $\gamma>0$, if $\delta\ge C_0\gamma^2$, every estimator on $O$ has worst-case Betti error probability at least $1/2$, even from the full curve. In particular, the margin scale is quadratic as $\gamma\downarrow0$. The constants are positive and independent of $A$, $\delta$ and $\gamma$. The upper-bound constants may depend on the two frequencies. The lower bounds apply also to causal adaptive frequency queries with the sensor labels fixed.
+
+### Lemma 9.2. Two-frequency stability of the inverse
+
+Let $h=\mathbf 1/\sqrt{k}$, $W=h^\perp$, $u_i=e_i-\mathbf 1/k$ for $i\in S$, and $U=\operatorname{span}\{u_i:i\in S\}$. As in §§2–3, $U=W\cap v^\perp$ for $v=(e_p-e_q)/\sqrt{2}$. Let $Q$ be the known orthonormal basis matrix of $U$ and let $R$ have columns $Q^{\mathsf T}u_i$ in sensor order. In the basis $(Q,v)$ write
+
+$$
+A|_W=\begin{pmatrix}B&c\\c^{\mathsf T}&e\end{pmatrix},
+\qquad \operatorname{tr}B+e=-d.
+$$
+
+The trace uses the zero diagonal and $Ah=dh$. For the two query frequencies $s_i$ set $z_i=z(s_i)$, $b_i=b(s_i)$, $F_i=F(z_i)$ as in (2), and $K_i=F_i^{-1}$. If two physical models have maximum entrywise discrepancy $\varepsilon$ across those two matrices on $O$, then (2) gives
+
+$$
+\|F_i-F_i'\|_F\le n b_i\|R^{-1}\|_{\rm op}^2\,\varepsilon.
+$$
+
+Here $R^{\mathsf T}R=I-\mathbf 1_S\mathbf 1_S^{\mathsf T}/k$ has smallest eigenvalue $2/k$. Since $\|A\|_{\rm op}=d$ and $z_i>d$, the compressed resolvent satisfies
+
+$$
+(z_i+d)^{-1}I\ \preceq\ F_i\ \preceq\ (z_i-d)^{-1}I.
+$$
+
+The identity $K_i-K_i'=K_i(F_i'-F_i)K_i'$ therefore gives $\|K_i-K_i'\|_F\le (z_i+d)^2\|F_i-F_i'\|_F$.
+
+Set $P=cc^{\mathsf T}$. The Schur complement and the trace identity give the formulas of §3,
+
+$$
+\begin{aligned}
+K_i&=z_i I-B-\frac{P}{z_i-e},\\
+J&=\frac{K_2-K_1}{z_2-z_1}-I=\frac{P}{(z_1-e)(z_2-e)},\\
+(1+\operatorname{tr}J)e&=-d-nz_1+\operatorname{tr}K_1+z_2\operatorname{tr}J,\\
+B&=z_1 I-K_1-(z_2-e)J,\qquad P=(z_1-e)(z_2-e)J.
+\end{aligned}
+$$
+
+The separation $|z_2-z_1|$ is positive by strict monotonicity. The matrix $J$ is positive semidefinite and uniformly bounded since $|e|\le d$ and $\|c\|_2\le d$. Subtracting the trace equations gives
+
+$$
+(1+\operatorname{tr}J)(e-e')
+ =\operatorname{tr}(K_1-K_1')+(z_2-e')\operatorname{tr}(J-J').
+$$
+
+Thus $|e-e'|$ is bounded by a constant times $\varepsilon$, using $1+\operatorname{tr}J\ge 1$ and $|\operatorname{tr}X|\le\sqrt n\,\|X\|_F$. The formulas for $B$ and $P$ give the same order for their Frobenius differences.
+
+For the sign choice put $r=\|c\|_2$, $t=\|c'\|_2$, $a_c=|\langle c,c'\rangle|$ and $\Delta_c=r^2+t^2-2a_c=\min_{\sigma\in\{-1,1\}}\|c-\sigma c'\|_2^2$. Since $\|P-P'\|_F^2=r^4+t^4-2a_c^2$, we have
+
+$$
+2\|P-P'\|_F^2-\Delta_c^2=(r^2-t^2)^2+4a_c\Delta_c\ \ge\ 0.
+$$
+
+Consequently $\Delta_c\le\sqrt{2}\|P-P'\|_F$, with equality for orthogonal vectors of equal nonzero length. The transposition fixes $h$ and $U$ and negates $v$. Thus the quotient distance has the exact decomposition
+
+$$
+\rho(A,A')^2=\|B-B'\|_F^2+|e-e'|^2+2\Delta_c.
+$$
+
+The contribution of the two off-diagonal blocks is bounded by $2\sqrt{2}\|P-P'\|_F$. The equality case is possible within the physical family. Start from the complete hidden graph with all weights $d/(k-1)$. For each of two orthogonal sensor-supported vectors $f,f'$ of equal small nonzero norm and zero coordinate sum, perturb that graph by $fv^{\mathsf T}+vf^{\mathsf T}$ or $f'v^{\mathsf T}+vf'^{\mathsf T}$, respectively. These perturbations preserve the row sums and the diagonal, keep the weights positive for small norms, and give cross columns $Q^{\mathsf T}f,Q^{\mathsf T}f'$ with common $B,e$. The bounds for $B,e,P$ now give $\rho(A,A')\le C_1\sqrt{\varepsilon}$ for $\varepsilon\le1$. The physical family has finite diameter, so a larger $C_1$ gives the same bound for all $\varepsilon$.
+
+For $\delta>0$, fit a physical model to the two noisy matrices in maximum entrywise norm. The admissible adjacencies are compact, and their two-frequency responses vary continuously by the positive-definite inversion in §2. Fix a countable dense sequence of admissible adjacencies. A Borel fit selects the first with residual strictly below the infimum of the residuals plus $\delta$. The infimum is Borel as a countable infimum of continuous residual functions of the observations. By continuity in the adjacency it is at most the residual of the true model, which is at most $\delta$. The fitted and true physical responses therefore differ by at most $3\delta$. At $\delta=0$ use Lemma 3.1. A Borel representative on the exact data image is obtained by setting $c=0$ for $P=0$, and otherwise taking the column of $P$ at the first positive diagonal entry and dividing by the square root of that entry. This proves the deterministic upper bound in Theorem 9.1.
+
+If the true positive weights are at least $\gamma$ and $C\sqrt{\delta}<\gamma/2$, threshold the fitted weights at $\gamma/2$. After the permitted swap, each entry error is bounded by the Frobenius distance. The threshold therefore gives the hidden support up to the swap and hence gives $N(A)$ and $\beta_1(A)$ exactly. One may take $c_0=1/(4C^2)$ with the global upper bound above.
+
+### Lemma 9.3. A fixed all-frequency pair with exact response separation
+
+Choose two distinct labels $i_0,j_0\in S$, set $w_*=d/(n-1)$ and take $0<\gamma\le w_*/3$. In both graphs put weight $w_*$ on every sensor pair except $i_0j_0$, which has weight $w_*-2\gamma$. Give $pq$ weight $d-2\gamma$. In $A_0$, join each of $i_0,j_0$ to each of $p,q$ with weight $\gamma$. In $A_1$, give $i_0p$ and $j_0q$ weight $2\gamma$. All other sensor-to-omitted weights are zero. The two distinguished sensor rows have sensed degree $d-2\gamma$ and gain $2\gamma$ from the omitted vertices. The omitted rows have degree $(d-2\gamma)+2\gamma$, and all other rows have degree $d$. All present hidden weights are at least $\gamma$. The common attachments connect both physical graphs, and the two fewer hidden edges in $A_1$ give $\beta_1(A_0)-\beta_1(A_1)=2$. If the floor is applied to every physical edge, the pair also meets it for $\gamma$ at most the smallest fixed edge weight.
+
+Let $t_0=(e_{i_0}-e_{j_0})/\sqrt 2$. In $A_0$ the vectors $t_0,v$ have eigenvalues $\lambda=-w_*+2\gamma$ and $e=-d+2\gamma$, respectively, and
+
+$$
+A_1-A_0=2\gamma(t_0v^{\mathsf T}+vt_0^{\mathsf T}).
+$$
+
+The blocks on their span are $\operatorname{diag}(\lambda,e)$ and $\bigl(\begin{smallmatrix}\lambda&2\gamma\\2\gamma&e\end{smallmatrix}\bigr)$. The complementary blocks coincide. Since $\Pi$ fixes $A_0$, the quotient distance is exactly $2\sqrt 2\,\gamma$. Write $\lambda_+,\lambda_-$ for the eigenvalues of the second block. They and $\lambda$ lie in $[-d,d]$.
+
+This two-dimensional subspace lies in $W$ and reduces the full current matrix for both graphs. The inverse on its common complement contributes zero to the response difference. Put $x=a(s)-b(s)\lambda$ and $y=a(s)-b(s)e$. The inverse block has $t_0$ entry $1/x$ in the first graph and $y/(xy-4\gamma^2 b(s)^2)$ in the second. Compressing to $O$ retains $t_0$ with zero port coordinates and removes $v$. Factoring the difference gives
+
+$$
+G_{A_1}(s)-G_{A_0}(s)=
+\frac{4\gamma^2 b(s)^2\,t_0t_0^{\mathsf T}}
+{(a(s)-b(s)\lambda)(a(s)-b(s)\lambda_+)(a(s)-b(s)\lambda_-)} .
+$$
+
+The largest absolute entry is half the scalar coefficient. Write $L=g+\sum_j w_j>0$, where $w_j$ is the attachment conductivity from one hidden vertex to port $j$. By $\theta\coth\theta\ge1$ and §2, $a(s)-b(s)d\ge L$ and $0<b(s)\le1$. The difference in maximum entry norm is therefore at most $2\gamma^2/L^3$ for all $s>0$.
+
+For any $\xi\in[-d,d]$ the denominator factors have the form
+
+$$
+a(s)-b(s)\xi
+=sm+g+D_{\rm att}(s)
+ +\frac{d+\xi}{2}\tau\tanh(\tau/2)
+ +\frac{d-\xi}{2}\tau\coth(\tau/2),\qquad \tau=\sqrt{\nu s}.
+$$
+
+Both half-angle terms increase on $\tau>0$, by differentiation for the first and the derivative in §2 for the second. Their coefficients are nonnegative, $D_{\rm att}$ increases, and $m>0$. Each factor increases strictly, while $b(s)$ decreases strictly. With $a_0=d+L$, the limits $a(s)\to a_0$ and $b(s)\to1$ as $s\downarrow0$ give the exact separation
+
+$$
+\sup_{s>0}\|G_{A_1}(s)-G_{A_0}(s)\|_{\max}
+=\frac{2\gamma^2}{(a_0-\lambda)\bigl((a_0-\lambda)(a_0-e)-4\gamma^2\bigr)} .
+$$
+
+This supremum concerns the response difference. The common port and constant-mode contribution may diverge at zero.
+
+Give $A_0$ the continuous error $E_0(s)=(G_{A_1}(s)-G_{A_0}(s))/2$ and $A_1$ the error $E_1(s)=-E_0(s)$. Both report the same midpoint curve. Half the exact separation is the least uniform budget that permits a common curve for this pair, by the entrywise triangle inequality. In particular the errors are feasible for $\delta\ge\gamma^2/L^3$. The graphs and the two full error curves are fixed before the private seed. With the same seed on both inputs, the first query and reply agree, and matching past queries and replies imply the same next query or stopping decision. This gives the same transcripts and outputs for finite or countably many causal queries. Direct access to the full common curve gives the same output law.
+
+By the triangle inequality for $\rho$, the sum of the expected adjacency errors on the two fixed inputs is at least $2\sqrt{2}\,\gamma$. For small $\delta>0$ take $\gamma=L^{3/2}\sqrt{\delta}$ to obtain worst-case expected error at least $\sqrt{2}L^{3/2}\sqrt{\delta}$. For the Betti lower bound keep $\gamma$ fixed. Their distinct Betti values and common output law imply that the success probabilities sum to at most one. This proves Theorem 9.1 with $C_0=L^{-3}$ for the stated small floors. Arbitrarily small $\gamma$ also gives worst-case Betti error probability at least $1/2$ at every positive noise bound on the unrestricted family.
+
+### Theorem 9.4. One atomless exact frequency suffices for Betti recovery
+
+At the same fixed $k-2$ sensors, suppose one positive frequency is drawn before any graph-dependent observation, with law $\mu$ independent of the unknown graph. Given the realized $s$ and the exact measured matrix, a single Borel decoder recovers the physical first Betti number with probability one for every fixed graph if $\mu$ is atomless. It has at most $\lfloor(k-2)^2/4\rfloor$ possible error frequencies for each fixed graph. After evaluation of the known calibration, its matrix operations and comparisons take $O(k^3)$ exact real arithmetic operations using dense linear algebra.
+
+If $\mu$ has an atom of mass $a_*>0$ at a positive frequency $s_0$, every one-query decoder has error probability at least $a_*/2$ on some fixed physical input, even with additional private randomness. With no query the worst-case error probability is at least $1/2$. Accordingly the two-frequency threshold in Theorem 1.1(2) and §5 is for deterministic exact Betti recovery with these fixed sensors. The randomized one-frequency result is exact with probability one separately for each fixed graph.
+
+Use the same $h,W,Q,v$ as in Lemma 9.2. Set $u=(e_p+e_q)/\sqrt{2}$, and let $T$ be the matrix with columns $e_i$ for $i\in S$ in sensor order, followed by $u$. Its columns form an orthonormal basis of $v^\perp=\operatorname{span}(h)\oplus U$. Recover $F=F(z(s))$ by (2) and write $z=z(s)$. The measured matrix determines
+
+$$
+D=T^{\mathsf T}\bigl[d hh^{\mathsf T}+Q(zI-F^{-1})Q^{\mathsf T}\bigr]T.
+$$
+
+The compression of $(zI-A)^{-1}$ to $v^\perp$ consists of $(z-d)^{-1}$ on $h$ and $F$ on $U$. On $v^\perp$ the bracket in the last display is $zI$ minus the inverse of this compression. Set $w=A_{pq}$ and $c_T=T^{\mathsf T}Av$. The scalar pivot along $v$ in $zI-A$ is $z+w$, since $v^{\mathsf T}Av=-w$. The Schur complement therefore gives
+
+$$
+D=T^{\mathsf T}AT+\frac{c_Tc_T^{\mathsf T}}{z+w}.
+$$
+
+Index the last coordinate in $T$ by $u$, and write $c_i=(c_T)_i$ for sensor coordinates. Symmetry and the zero diagonal give
+
+$$
+D_{uu}=w,\qquad (c_T)_u=0,\qquad
+c_i=\frac{A_{ip}-A_{iq}}{\sqrt{2}},\qquad
+D_{ii}=\frac{c_i^2}{z+w},\qquad
+S_i=\sqrt{2}\,D_{iu}=A_{ip}+A_{iq}.
+$$
+
+The last two identities give $S_i^2-2(z+w)D_{ii}=4A_{ip}A_{iq}$. Nonnegativity of the true weights implies that the number of edges from $i$ to $\{p,q\}$ is $\mathbf 1_{\{S_i>0\}}+\mathbf 1_{\{S_i^2-2(z+w)D_{ii}>0\}}$. The edge $pq$ contributes $\mathbf 1_{\{w>0\}}$.
+
+For $i,j\in S$ distinct, $D_{ij}=A_{ij}+c_i c_j/(z+w)$, so
+
+$$
+D_{ij}^2-D_{ii}D_{jj}
+=A_{ij}\left(A_{ij}+\frac{2c_i c_j}{z+w}\right).
+$$
+
+This vanishes at every frequency on an absent edge. For $A_{ij}>0$ it can vanish only if $c_i c_j<0$ and
+
+$$
+z(s)=-w-\frac{2c_i c_j}{A_{ij}} .
+$$
+
+Strict monotonicity of $z$ gives at most one positive frequency per such pair. Let $\mathcal E(A)$ be the set of these frequencies over the positive sensor edges. If $n_+$ and $n_-$ count positive and negative $c_i$, respectively, then $|\mathcal E(A)|\le n_+n_-\le\lfloor n^2/4\rfloor$ since $n_++n_-\le n$. The decoder uses the nonzero test on $D_{ij}^2-D_{ii}D_{jj}$ because a nonzero value can have either sign. It computes
+
+$$
+\widehat N={\mathbf 1}_{\{w>0\}}
+ +\sum_{i\in S}\left(
+      {\mathbf 1}_{\{S_i>0\}}+
+      {\mathbf 1}_{\{S_i^2-2(z+w)D_{ii}>0\}}\right)
+ +\sum_{\substack{i,j\in S\\i<j}}
+       {\mathbf 1}_{\{D_{ij}^2-D_{ii}D_{jj}\ne0\}} .
+$$
+
+It returns $E_{\rm fixed}-V+1+\widehat N$. Each unordered hidden pair is in exactly one of the three counted groups. Outside $\mathcal E(A)$ the formula counts all present edges, so the error probability at fixed $A$ is at most $\mu(\mathcal E(A))$. This is zero for an atomless law.
+
+For a Borel definition on numerical inputs, take the domain where $s>0$, the matrix $F$ in (2) is symmetric positive definite, and the computed $D$ has $D_{uu}\ge0$ and $D_{ii}\ge0$ for all $i\in S$. On this domain set $w=D_{uu}$. All physical exact inputs lie in the domain, and $z+w>0$ there. The known calibration terms are continuous in $s>0$ by the flux assembly and inversion in §2. The domain is Borel because the tests for $D$ follow continuous inversion on the positive definite domain of $F$. The subsequent arithmetic and positivity and nonzero tests give Borel functions. A fixed integer output off the domain yields a Borel decoder everywhere. The compression, inversion and retained matrix use dense matrices of dimension at most $k$, and the count uses $O(k^2)$ pair tests. This operation count uses exact equality and order comparisons on the exact data.
+
+For the atomic lower bound choose the two graphs of Lemma 5.1 for the fixed $s_0$. They give equal full augmented data at $s_0$ and their Betti values differ by two. Couple both runs with the same complete seed, including the randomness for frequency selection and for producing the answer. On the event $s=s_0$, of probability $a_*$, both outputs agree and the two error indicators sum to at least one. Their error probabilities sum to at least $a_*$, hence one fixed input has error at least $a_*/2$. With no query the input information is common, and the same coupling on the entire seed space gives the bound $1/2$. For each realized frequency and seed, Lemma 5.1 supplies an indistinguishable pair at that frequency, so simultaneous correctness on all graphs fails for every realized frequency and seed. The probability-one guarantee allows the finite exceptional set to depend on the fixed graph. It requires exact observations. For positive bounded error, Theorem 9.1 gives the obstruction on the unrestricted family even with the full curve.
+
+### Theorem 9.5. A fixed-prior obstruction to exact weighted-adjacency recovery
+
+At the same fixed $k-2$ sensors, for every one-frequency law independent of the input, every measurable estimator has worst-case probability of failing to recover the exact weighted adjacency modulo $\Pi$ at least $1/2$. A single explicit prior, independent of the frequency law and all private randomness, gives prior-average error at least $47/96$ for every such estimator. Two fixed distinct positive frequencies recover the weighted adjacency exactly up to $\Pi$ by Lemma 3.1.
+
+Choose four sensors and put $\xi=(1,1,-1,-1)^{\mathsf T}$, $\eta=(1,-1,1,-1)^{\mathsf T}$, and $H=\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T}$ on those coordinates, extended by zero to the other sensors. Thus $H$ has zero diagonal and zero row sums, with entries in $\{0,2,-2\}$. Let $0<t\le d/16$, $w=d/2$, and $u_0=d/4$. In the family indexed by $\sigma=\xi$ or $\eta$, give $pq$ weight $w$ and give each of the four sensors the links
+
+$$
+A_{ip}=(u_0+\sqrt{2}\,t\sigma_i)/2,\qquad
+A_{iq}=(u_0-\sqrt{2}\,t\sigma_i)/2 .
+$$
+
+Both weights are positive, with sum $u_0$. Each omitted vertex has weighted degree $w+2u_0=d$ by the zero sum of $\sigma$. There are no other links to the omitted vertices. Write $r=k-6$. When $r\ge1$, each extra sensor joins each of the four chosen sensors with weight $d/(4r)$ and every other extra sensor with weight $d/r$. Its degree is $d/r+(r-1)d/r=d$, including the case $r=1$. Each of the four chosen sensors receives total weight $\Delta_*=d/4$ from these extra sensors, or $\Delta_*=0$ when $r=0$.
+
+In each family let $\ell$ vary in $I=[-d/16,d/16]$, of length $|I|=d/8$. On the six pairs of chosen sensors use weight $a_*+\ell H_{ij}$, where $a_*=(d-u_0-\Delta_*)/3$. Each weight is at least $d/6-d/8=d/24>0$, and $H$ has zero row sums, so each chosen sensor has degree $3a_*+u_0+\Delta_*=d$. Thus both families are physical for the common calibration. Their cross columns in the retained basis of Theorem 9.4 are $t\xi$ and $t\eta$ with a zero last coordinate. Since $\xi\ne\pm\eta$, the two families have disjoint classes modulo $\Pi$.
+
+Write $D_\sigma(s,\ell)$ for the retained matrix of the corresponding physical adjacency, and let $\chi(s)=t^2/(z(s)+w)$. The retained uncorrected blocks are identical at the same $\ell$, and increasing $\ell$ changes only the four-sensor block by the corresponding multiple of $H$. The Schur correction in Theorem 9.4 therefore gives
+
+$$
+D_\xi(s,\ell)=D_\eta(s,\ell+\chi(s))
+\quad\text{if }\ell,\ell+\chi(s)\in I.
+$$
+
+Equality here implies equality of the full measured matrices. Indeed $Q^{\mathsf T}T D_\sigma T^{\mathsf T}Q=zI-F^{-1}$ recovers $F$ from $D_\sigma$. Equation (2) gives the sensor block, and the entries involving the ports are common by §2. Since $z(s)>d$, the shift satisfies $0<\chi(s)<2t^2/(3d)\le d/384<|I|$.
+
+Choose a family with probability $1/2$ each and then a parameter uniformly on $I$. This prior is fixed before the frequency and complete private seed are drawn. Fix their realization $(s,\omega)$, and denote the two failure indicators by $e_\sigma(\ell,s,\omega)$. For $\ell\in I\cap(I-\chi(s))$ the two translated inputs have identical data and different adjacency classes. The output with the same seed must fail on at least one. Integration over the overlap and translation of the second integral give
+
+$$
+\frac{1}{2|I|}\int_I \bigl(e_\xi(\ell,s,\omega)+e_\eta(\ell,s,\omega)\bigr)\,d\ell
+ \ \ge\ \frac{|I|-\chi(s)}{2|I|}.
+$$
+
+The indicators are measurable since the response is continuous in $(s,\ell)$, the estimator is measurable, and success is equality to one of the two labelings of the input. Integrate over the independent frequency and seed to obtain prior-average error at least $1/2-8t^2/(3d^2)$. At $t=d/16$ this is $47/96$. For each smaller $t>0$ the worst-case error, as a supremum over fixed physical inputs, is at least the prior-average bound for that $t$. Letting $t$ decrease to zero proves the lower bound $1/2$. The translated matching depends on the realized frequency, while the prior on both physical families is independent of it.
+
+### Exact replay and source attribution
+
+Starting from the rational physical response matrices of §7, exact elimination followed by the detector gives the smaller graph's count on the common $s_1$ data of the §5 pair for $k=6,7,8,11$. At $s_2$ it gives each graph's own count. For $k=6$ these are the common decoded count $13$ at $s_1$ and the respective counts $15$ and $13$ at $s_2$. Repeating with the §5 pair prescribed at $s_2$ also exercises negative detector values on present edges at $s_1$. The decoder gives the true counts on both graphs of the 16 bounded-error audit pairs at their four replay frequencies.
+
+The base manuscript supplies the physical model, the compression and inverse formulas, and the prescribed-frequency counterpair in §§1–3 and 5. The base text has SHA-256 `ac918a103f399a5c58f8e39504e114a0fda96a7c45fb1ca273e393bce2973f9a`. [Public source at the verified commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/4672d7e105cfd4ffa6c270989421364ea24edacb/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md)
+
+The bounded-error results use the local audited appendix and audit. The retained compression, fixed-graph probability, and fixed-prior adjacency lower bound use the local one-frequency proof and independent audit. The direct detector follows from the retained matrix identities above. The local source digests are SHA-256.
+
+- Bounded-error Results appendix, `metric-hidden-betti-noise-20261201/Results appendix.txt` · `b7a2eacbf5105f3753f3fe7924bd85e28d25ec65c0bd9b05a766ffe3eb08fce0`
+- Bounded-error audit, `metric-hidden-betti-noise-20261201/audit.txt` · `a75c1245a616052dbe6e883432ab3ef4b3496aef222ac8722adc825bf430b649`
+- One-frequency proof, `metric-hidden-betti-randomized-one-frequency-20261201/proof.txt` · `8475d452a63e3c791dcf28e49499aa31684deb90dcc49e23723c5acf4d8cea18`
+- One-frequency independent audit, `metric-hidden-betti-randomized-one-frequency-20261201/audit-result.txt` · `2665bfa44602f0b5adc6276545085efe63ad1c0f7cd7c10b127ea43cd422444c`
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,33 @@
+### Theorem 9.5. A fixed-prior obstruction to exact weighted-adjacency recovery
+
+At the same fixed $k-2$ sensors, for every one-frequency law independent of the input, every measurable estimator has worst-case probability of failing to recover the exact weighted adjacency modulo $\Pi$ at least $1/2$. A single explicit prior, independent of the frequency law and all private randomness, gives prior-average error at least $47/96$ for every such estimator. Two fixed distinct positive frequencies recover the weighted adjacency exactly up to $\Pi$ by Lemma 3.1.
+
+Choose four sensors and put $\xi=(1,1,-1,-1)^{\mathsf T}$, $\eta=(1,-1,1,-1)^{\mathsf T}$, and $H=\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T}$ on those coordinates, extended by zero to the other sensors. Thus $H$ has zero diagonal and zero row sums, with entries in $\{0,2,-2\}$. Let $0<t\le d/16$, $w=d/2$, and $u_0=d/4$. In the family indexed by $\sigma=\xi$ or $\eta$, give $pq$ weight $w$ and give each of the four sensors the links
+
+$$
+A_{ip}=(u_0+\sqrt{2}\,t\sigma_i)/2,\qquad
+A_{iq}=(u_0-\sqrt{2}\,t\sigma_i)/2 .
+$$
+
+Both weights are positive, with sum $u_0$. Each omitted vertex has weighted degree $w+2u_0=d$ by the zero sum of $\sigma$. There are no other links to the omitted vertices. Write $r=k-6$. When $r\ge1$, each extra sensor joins each of the four chosen sensors with weight $d/(4r)$ and every other extra sensor with weight $d/r$. Its degree is $d/r+(r-1)d/r=d$, including the case $r=1$. Each of the four chosen sensors receives total weight $\Delta_*=d/4$ from these extra sensors, or $\Delta_*=0$ when $r=0$.
+
+In each family let $\ell$ vary in $I=[-d/16,d/16]$, of length $|I|=d/8$. On the six pairs of chosen sensors use weight $a_*+\ell H_{ij}$, where $a_*=(d-u_0-\Delta_*)/3$. Each weight is at least $d/6-d/8=d/24>0$, and $H$ has zero row sums, so each chosen sensor has degree $3a_*+u_0+\Delta_*=d$. Thus both families are physical for the common calibration. Their cross columns in the retained basis of Theorem 9.4 are $t\xi$ and $t\eta$ with a zero last coordinate. Since $\xi\ne\pm\eta$, the two families have disjoint classes modulo $\Pi$.
+
+Write $D_\sigma(s,\ell)$ for the retained matrix of the corresponding physical adjacency, and let $\chi(s)=t^2/(z(s)+w)$. The retained uncorrected blocks are identical at the same $\ell$, and increasing $\ell$ changes only the four-sensor block by the corresponding multiple of $H$. The Schur correction in Theorem 9.4 therefore gives
+
+$$
+D_\xi(s,\ell)=D_\eta(s,\ell+\chi(s))
+\quad\text{if }\ell,\ell+\chi(s)\in I.
+$$
+
+Equality here implies equality of the full measured matrices. Indeed $Q^{\mathsf T}T D_\sigma T^{\mathsf T}Q=zI-F^{-1}$ recovers $F$ from $D_\sigma$. Equation (2) gives the sensor block, and the entries involving the ports are common by §2. Since $z(s)>d$, the shift satisfies $0<\chi(s)<2t^2/(3d)\le d/384<|I|$.
+
+Choose a family with probability $1/2$ each and then a parameter uniformly on $I$. This prior is fixed before the frequency and complete private seed are drawn. Fix their realization $(s,\omega)$, and denote the two failure indicators by $e_\sigma(\ell,s,\omega)$. For $\ell\in I\cap(I-\chi(s))$ the two translated inputs have identical data and different adjacency classes. The output with the same seed must fail on at least one. Integration over the overlap and translation of the second integral give
+
+$$
+\frac{1}{2|I|}\int_I \bigl(e_\xi(\ell,s,\omega)+e_\eta(\ell,s,\omega)\bigr)\,d\ell
+ \ \ge\ \frac{|I|-\chi(s)}{2|I|}.
+$$
+
+The indicators are measurable since the response is continuous in $(s,\ell)$, the estimator is measurable, and success is equality to one of the two labelings of the input. Integrate over the independent frequency and seed to obtain prior-average error at least $1/2-8t^2/(3d^2)$. At $t=d/16$ this is $47/96$. For each smaller $t>0$ the worst-case error, as a supremum over fixed physical inputs, is at least the prior-average bound for that $t$. Letting $t$ decrease to zero proves the lower bound $1/2$. The translated matching depends on the realized frequency, while the prior on both physical families is independent of it.
+

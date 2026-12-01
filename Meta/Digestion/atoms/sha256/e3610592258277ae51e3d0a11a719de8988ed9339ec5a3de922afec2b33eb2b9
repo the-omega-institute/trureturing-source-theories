@@ -1,0 +1,61 @@
+### Lemma 9.2. Two-frequency stability of the inverse
+
+Let $h=\mathbf 1/\sqrt{k}$, $W=h^\perp$, $u_i=e_i-\mathbf 1/k$ for $i\in S$, and $U=\operatorname{span}\{u_i:i\in S\}$. As in §§2–3, $U=W\cap v^\perp$ for $v=(e_p-e_q)/\sqrt{2}$. Let $Q$ be the known orthonormal basis matrix of $U$ and let $R$ have columns $Q^{\mathsf T}u_i$ in sensor order. In the basis $(Q,v)$ write
+
+$$
+A|_W=\begin{pmatrix}B&c\\c^{\mathsf T}&e\end{pmatrix},
+\qquad \operatorname{tr}B+e=-d.
+$$
+
+The trace uses the zero diagonal and $Ah=dh$. For the two query frequencies $s_i$ set $z_i=z(s_i)$, $b_i=b(s_i)$, $F_i=F(z_i)$ as in (2), and $K_i=F_i^{-1}$. If two physical models have maximum entrywise discrepancy $\varepsilon$ across those two matrices on $O$, then (2) gives
+
+$$
+\|F_i-F_i'\|_F\le n b_i\|R^{-1}\|_{\rm op}^2\,\varepsilon.
+$$
+
+Here $R^{\mathsf T}R=I-\mathbf 1_S\mathbf 1_S^{\mathsf T}/k$ has smallest eigenvalue $2/k$. Since $\|A\|_{\rm op}=d$ and $z_i>d$, the compressed resolvent satisfies
+
+$$
+(z_i+d)^{-1}I\ \preceq\ F_i\ \preceq\ (z_i-d)^{-1}I.
+$$
+
+The identity $K_i-K_i'=K_i(F_i'-F_i)K_i'$ therefore gives $\|K_i-K_i'\|_F\le (z_i+d)^2\|F_i-F_i'\|_F$.
+
+Set $P=cc^{\mathsf T}$. The Schur complement and the trace identity give the formulas of §3,
+
+$$
+\begin{aligned}
+K_i&=z_i I-B-\frac{P}{z_i-e},\\
+J&=\frac{K_2-K_1}{z_2-z_1}-I=\frac{P}{(z_1-e)(z_2-e)},\\
+(1+\operatorname{tr}J)e&=-d-nz_1+\operatorname{tr}K_1+z_2\operatorname{tr}J,\\
+B&=z_1 I-K_1-(z_2-e)J,\qquad P=(z_1-e)(z_2-e)J.
+\end{aligned}
+$$
+
+The separation $|z_2-z_1|$ is positive by strict monotonicity. The matrix $J$ is positive semidefinite and uniformly bounded since $|e|\le d$ and $\|c\|_2\le d$. Subtracting the trace equations gives
+
+$$
+(1+\operatorname{tr}J)(e-e')
+ =\operatorname{tr}(K_1-K_1')+(z_2-e')\operatorname{tr}(J-J').
+$$
+
+Thus $|e-e'|$ is bounded by a constant times $\varepsilon$, using $1+\operatorname{tr}J\ge 1$ and $|\operatorname{tr}X|\le\sqrt n\,\|X\|_F$. The formulas for $B$ and $P$ give the same order for their Frobenius differences.
+
+For the sign choice put $r=\|c\|_2$, $t=\|c'\|_2$, $a_c=|\langle c,c'\rangle|$ and $\Delta_c=r^2+t^2-2a_c=\min_{\sigma\in\{-1,1\}}\|c-\sigma c'\|_2^2$. Since $\|P-P'\|_F^2=r^4+t^4-2a_c^2$, we have
+
+$$
+2\|P-P'\|_F^2-\Delta_c^2=(r^2-t^2)^2+4a_c\Delta_c\ \ge\ 0.
+$$
+
+Consequently $\Delta_c\le\sqrt{2}\|P-P'\|_F$, with equality for orthogonal vectors of equal nonzero length. The transposition fixes $h$ and $U$ and negates $v$. Thus the quotient distance has the exact decomposition
+
+$$
+\rho(A,A')^2=\|B-B'\|_F^2+|e-e'|^2+2\Delta_c.
+$$
+
+The contribution of the two off-diagonal blocks is bounded by $2\sqrt{2}\|P-P'\|_F$. The equality case is possible within the physical family. Start from the complete hidden graph with all weights $d/(k-1)$. For each of two orthogonal sensor-supported vectors $f,f'$ of equal small nonzero norm and zero coordinate sum, perturb that graph by $fv^{\mathsf T}+vf^{\mathsf T}$ or $f'v^{\mathsf T}+vf'^{\mathsf T}$, respectively. These perturbations preserve the row sums and the diagonal, keep the weights positive for small norms, and give cross columns $Q^{\mathsf T}f,Q^{\mathsf T}f'$ with common $B,e$. The bounds for $B,e,P$ now give $\rho(A,A')\le C_1\sqrt{\varepsilon}$ for $\varepsilon\le1$. The physical family has finite diameter, so a larger $C_1$ gives the same bound for all $\varepsilon$.
+
+For $\delta>0$, fit a physical model to the two noisy matrices in maximum entrywise norm. The admissible adjacencies are compact, and their two-frequency responses vary continuously by the positive-definite inversion in §2. Fix a countable dense sequence of admissible adjacencies. A Borel fit selects the first with residual strictly below the infimum of the residuals plus $\delta$. The infimum is Borel as a countable infimum of continuous residual functions of the observations. By continuity in the adjacency it is at most the residual of the true model, which is at most $\delta$. The fitted and true physical responses therefore differ by at most $3\delta$. At $\delta=0$ use Lemma 3.1. A Borel representative on the exact data image is obtained by setting $c=0$ for $P=0$, and otherwise taking the column of $P$ at the first positive diagonal entry and dividing by the square root of that entry. This proves the deterministic upper bound in Theorem 9.1.
+
+If the true positive weights are at least $\gamma$ and $C\sqrt{\delta}<\gamma/2$, threshold the fitted weights at $\gamma/2$. After the permitted swap, each entry error is bounded by the Frobenius distance. The threshold therefore gives the hidden support up to the swap and hence gives $N(A)$ and $\beta_1(A)$ exactly. One may take $c_0=1/(4C^2)$ with the global upper bound above.
+

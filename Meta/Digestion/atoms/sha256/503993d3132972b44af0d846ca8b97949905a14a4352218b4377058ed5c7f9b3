@@ -1,0 +1,7 @@
+The bounded-error results use the local audited appendix and audit. The retained compression, fixed-graph probability, and fixed-prior adjacency lower bound use the local one-frequency proof and independent audit. The direct detector follows from the retained matrix identities above. The local source digests are SHA-256.
+
+- Bounded-error Results appendix, `metric-hidden-betti-noise-20261201/Results appendix.txt` · `b7a2eacbf5105f3753f3fe7924bd85e28d25ec65c0bd9b05a766ffe3eb08fce0`
+- Bounded-error audit, `metric-hidden-betti-noise-20261201/audit.txt` · `a75c1245a616052dbe6e883432ab3ef4b3496aef222ac8722adc825bf430b649`
+- One-frequency proof, `metric-hidden-betti-randomized-one-frequency-20261201/proof.txt` · `8475d452a63e3c791dcf28e49499aa31684deb90dcc49e23723c5acf4d8cea18`
+- One-frequency independent audit, `metric-hidden-betti-randomized-one-frequency-20261201/audit-result.txt` · `2665bfa44602f0b5adc6276545085efe63ad1c0f7cd7c10b127ea43cd422444c`
+

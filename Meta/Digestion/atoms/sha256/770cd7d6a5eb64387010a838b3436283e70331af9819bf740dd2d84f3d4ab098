@@ -1,0 +1,12 @@
+## 9. Sharp bounded-error stability and one-frequency Betti recovery
+
+Keep the physical calibration of §1 and a fixed set $S$ of $n=k-2$ hidden sensors. Write $O$ for the ports together with $S$, $p,q$ for the omitted labels, and $\Pi$ for their transposition. Denote the full measured matrix at $s>0$ by $G_A(s)$. Let $N(A)$ count the positive unordered hidden pairs, $E_{\rm fixed}$ count the fixed external and attachment edges, and $V$ count all vertices. Connectedness gives $\beta_1(A)=E_{\rm fixed}-V+1+N(A)$.
+
+Use the quotient distance
+
+$$
+\rho(A,A')=\min\bigl\{\|A-A'\|_F,\ \|A-\Pi A'\Pi^{\mathsf T}\|_F\bigr\}.
+$$
+
+The swap acts by isometries, so the Frobenius triangle inequality gives the triangle inequality on swap classes. In the bounded-error model the reply is $G_A(s)+E(s)$ with $\|E(s)\|_{\max}\le\delta$, where $\|\cdot\|_{\max}$ is the largest absolute entry. The error curve can be a deterministic function of $s$. For randomized estimators the graph and error function are fixed before the private seed, and risk averages over that seed. The edge-floor class at $\gamma>0$ consists of the graphs whose positive hidden weights are all at least $\gamma$.
+
