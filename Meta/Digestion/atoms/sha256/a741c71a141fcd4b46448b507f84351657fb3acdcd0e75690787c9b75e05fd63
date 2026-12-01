@@ -1,0 +1,21 @@
+**Theorem 21.2 (Exponential band for early mixed inference and sharp DC risk).** Set $L=1+2\ell$ and $\beta=\tau(2L+1)/4$. There exist $\eta,T_0>0$ such that, for $0<T\le T_0$, allow any heat ages in $(0,T]$ and any transformed core shifts $0<\zeta\le\eta e^{\beta/T}$. For every frozen schedule with at most $d-1$ informative orders, the observation differential has rank equal to its informative count everywhere in $\Omega$, and appending $\rho$ increases the rank by one. Distinct ages require no minimum separation. In this regime arbitrary adaptive policies have joint exact success probability zero under every absolutely continuous prior, and each deterministic policy has arbitrarily close different-DC physical siblings with identical transcripts at every model in $\Omega$.
+
+For the quantitative statement, choose one sufficiently small closed monic coefficient ball $\mathcal B\subset\Omega$ of positive radius and fix its uniform prior before the seed or query parameters. Impose a frequency-order cap $R\in\{0,\dots,d-1\}$ and a lower shift $a$ with $0<a\le1$ and $a\le\eta e^{\beta/T}$. There exist $c_1,c_2,c_3>0$, independent of $a,T,R$ and the policy, such that every allowed policy with a measurable real estimate $\widehat{\mathcal D}$, including estimates defined by cache replay, satisfies
+
+$$
+\Pr\bigl(\lvert\widehat{\mathcal D}-\mathcal D_j(X)\rvert>c_1 a^R\bigr)\ge c_3 .
+$$
+
+The minimax expected absolute loss on $\mathcal B$ satisfies
+
+$$
+c_1c_3 a^R\le
+\inf_{\text{allowed policies}}\sup_{x\in\mathcal B}
+\mathbb E_{\rm seed}\lvert\widehat{\mathcal D}-\mathcal D_j(x)\rvert
+\le c_2 a^R .
+$$
+
+The same ball and uniform prior work for all bands and caps, with $a^0=1$.
+
+*Proof.* A two-law numerator of degree $b$ has shortest Gaussian length $2\ell+d-b$. In the frequency-kernel columns the loss in exponent for each degree below the top is at least $\beta/t$. This controls the expanding shift band in derivative norms in $1/t$. Iterated row differences turn the exponential evaluation determinants into integrals over interlacing nodes. The comparison with pure exponentials stays relative as distinct ages coalesce. The highest heat columns give an invertible block and have zero DC derivative. The remaining constant numerator factor supplies the extra DC rank. For the lower bound, two-law elimination on each frozen level writes its portion in the prior ball as a Lipschitz graph over the free affine frequency coordinates. Relative heat determinants and the affine frequency coarea identity bound the conditional density ratio uniformly. Sections in the coordinate controlling DC have small success volume, with scale bounded below by $\prod_\zeta(\zeta/(1+\zeta))\ge 2^{-R}a^R$ when shifts are counted with their multiplicities. The inner ball has prior mass $2^{-d}$. A prefix of length $R$ at $\zeta=a$ and the finite geometric expansion of $1/\lambda$ give the upper bound, with a constant estimate for $R=0$. The complete estimates, including uniformity of the graph and conditional density, are in §§2, 4 and 5 of the companion. [Full proof](../metric-mixed-adaptive-unrestricted-20261202/proof.txt)
+
