@@ -1,0 +1,36 @@
+## 11. Bond-deletion coherence and the actual entropy centers
+
+**Append navigation.** This addition settles the bond-deletion question posed in Proposition 9.1. The half-line targets stay diagonal in the fixed orbitals of §2 even as the parameters move. Section 11 compares the exact centers, §12 gives the separated-alternative formula and its collective POVM, and §§13–14 prove the physical sharpness result for the scale in Theorem 4.1. Section 15 records the remaining two-finite-offset question and the sources. [Proof](proof.txt) · [Independent audit](audit.txt)
+
+Use the two literal Gibbs labels $\rho_i=\rho_{K_{i,N}}$ and the two ordinary Petz labels $\sigma^{\rm alt}_j=\rho_{L_{j,N}}$ of §§2–3. At each row delete the same bond $(N,N+1)$ in the reference and both input Hamiltonians. In (1) use $D_N=f(H_{0,N})$ and $A_N=g(D_N)E g(E^*D_NE)^{-1}$ in the recovery of both inputs. Let $\Pi$ be pinching in the fixed $u_+,u_-$ occupation basis. Define $H_m^{\rm orb}(\epsilon)$ by the same risks and constraint as $H_m^{\rm cut}(\epsilon)$ in §3, with the effects restricted to the diagonal algebra of the fixed occupation words. Both optimizations evaluate the risks at the actual cut densities. Write $z_\epsilon=\Phi^{-1}(\epsilon)$.
+
+For a two-mode symbol $K$, the exact measured law in the order $(00,10,01,11)$ is
+
+$$
+P_K=\big(\det(I-K),\ K_{++}-\det K,\ K_{--}-\det K,\ \det K\big).
+\tag{23}
+$$
+
+Indeed the vacuum and two-particle masses follow from the exterior-power formula of §2, and the one-particle block is $K-\det(K)I_2$, as is seen in an eigenbasis. The orbital coherence enters the two determinants through $|K_{+-}|^2$. The actual centers are
+
+$$
+\begin{aligned}
+U_{ij}
+ &=D(\rho_i\|\sigma_j^{\rm alt})\\
+ &=\operatorname{tr}\big[h_0(K_{i,N})-h_0(L_{j,N})
+             -l(L_{j,N})(K_{i,N}-L_{j,N})\big],\\
+\mu_{ij}
+ &=D(\Pi\rho_i\|\Pi\sigma_j^{\rm alt})
+   =\sum_w P_{K_{i,N}}(w)\log\frac{P_{K_{i,N}}(w)}{P_{L_{j,N}}(w)} .
+\end{aligned}
+\tag{24}
+$$
+
+Here $h_0,l$ are as in (8). The linear change in $U_{ij}$ from the uncut value $I_j(x_j)$ is (9) evaluated on the actual symbol differences at the row parameters, with remainder $O(B_m^2)$. The calibration in §14 uses (24) in full. At the fixed positive tie, (2)–(3) and $p_-=1-p_+$ give
+
+$$
+\Sigma=V\begin{pmatrix} a^2&ab\\ ab&2b^2\end{pmatrix},
+\qquad V=p_+(1-p_+),\qquad \sigma_j=\sqrt{\Sigma_{jj}}>0.
+\tag{25}
+$$
+

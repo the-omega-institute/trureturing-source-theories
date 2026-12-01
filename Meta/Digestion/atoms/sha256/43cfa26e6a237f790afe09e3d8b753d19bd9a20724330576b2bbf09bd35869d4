@@ -1,0 +1,59 @@
+**Proposition 13.1 (Gibbs coherence and the joint cutoff bound).** Fix sufficiently small $t>0$, then sufficiently small $0<s<t$. Let $d_+$ be the uncut reference occupation of $u_+$. Choose $p_+\ne d_+$ sufficiently close to $d_+$ and $a>0$ sufficiently small, with $b$ fixed by $I_1(a)=I_2(b)$. Put
+
+$$
+n=N-4,\qquad y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\qquad
+q_N=y^{2n},\qquad \lambda=12t,\qquad e_N=\lambda^{2n}.
+\tag{36}
+$$
+
+The parameters can be chosen with $\lambda<1$ and $\lambda^3<y^2$. Near the positive tie, both cut Gibbs coherences have magnitude between $c_G q_N$ and $C_G q_N$. Their signed leading coefficients at the tie are distinct, and the two actual Gibbs densities fail to commute for all sufficiently large $N$ in this neighborhood. The symbol and density cutoff errors for both Gibbs labels, both Petz labels and the reference are $O(e_N)$, including their first derivatives in the moving parameters. The same bound holds for the errors in the centers (24) and their first derivatives.
+
+*Proof.* For $\omega_k=(2k+1)\pi$, define $y_k=2t/(\sqrt{\omega_k^2+4t^2}+\omega_k)$ and $m_k=-iy_k/t$. Write $H_4(W)$ for the four-site prefix with onsite fields $w_l$ and bonds $\beta_1,\beta_2,t$. At $z=i\omega_k$, let $G_W(z)=(zI_4-H_4(W)-s^2m_kE_{44})^{-1}$, with $E_{44}$ the site 4 projection. Its finite analogue $G_{W,n}$ replaces $m_k$ by $m_{k,n}$, the $n$-step tail iterate from §6. The resolvent difference is $s^2(m_{k,n}-m_k)G_{W,n}E_{44}G_W$. In the fixed orbital basis the off-diagonal of a real symmetric site matrix is half the difference of its two site diagonals. Thus the factor of two in the Matsubara formula cancels this factor of one half. Using the tail formula in §6 and the uncut orbital diagonality gives
+
+$$
+\begin{aligned}
+(K_{i,N})_{+-}
+ &=(-1)^n q_N\,\mathcal B(W_i)+O(q_N^2+y_1^{2n}),\\
+\mathcal B(W)
+ &=s^2(y/t)(1+y^2)\operatorname{Re}\!\left[
+             i\big(G_W(i\pi)_{14}^2-G_W(i\pi)_{24}^2\big)\right].
+\end{aligned}
+\tag{37}
+$$
+
+Both resolvent compressions have norm at most $1/\omega_k$. In the first term the finite resolvent may be replaced by the infinite one at cost $O(q_N^2)$ by a second use of the resolvent identity. For the higher terms the tail difference is bounded by $C(y_k/t)y_k^{2n}$, so factoring out $y_1^{2n}$ leaves a summable series. The estimate is uniform for real collar parameters. [Tail and Matsubara calculation, §5](../theory-rotor-jacobi-20261201/jacobi-joint-cutoff-critical-window.txt)
+
+To check nonvanishing, set $z=i\pi$ and $S(W)=G_W(z)_{14}^2-G_W(z)_{24}^2$. Cofactors give
+
+$$
+S(W)=
+\frac{(\beta_2t)^2[\beta_1^2-(z-w_1)^2]}
+     {\det(zI_4-H_4(W)-s^2m_0E_{44})^2}.
+\tag{38}
+$$
+
+Reversing all onsite fields is the negative of bipartite sign conjugation of the Hamiltonian. By $f(-H)=I-f(H)$ and $g(1-D)=g(D)$ in (1), both observed symbols transform as $K\mapsto I-S_{\rm o}KS_{\rm o}$ with $S_{\rm o}$ the site sign matrix. At $x_j=0$ the two prescribed symbols are both $K(p)$ and invariant under this transformation by complementarity. The local inverse therefore gives zero onsite fields at $W_j(p,0)$. For zero fields $S(W)$ is real, by bipartite symmetry at $z=i\pi$, so the bond directions have zero derivative of $\operatorname{Re}(iS)$ at this base.
+
+At $s=0$ and $p_+=d_+(t,0)$ consider the onsite direction $\dot w$ that keeps both Gibbs diagonals fixed and gives unit derivative of both recovered site diagonals. The diagonal inverse calculation of Proposition 2.1 has the two Gibbs rows, the first recovered row divided by $t^4$, and the second recovered row less $A_{22}^2$ times the second Gibbs row divided by $t^6$. The right-hand side for the rescaled unknown $t^6\dot w$ is $(0,0,t^2,1)$. The limiting triangular matrix has last diagonal $-5/9216$, giving $t^6\dot w\to(0,0,0,-9216/5)$. At this base (38) yields
+
+$$
+\frac{\dot S}{S}=\frac{2z\dot w_1}{t^2-z^2}
+             +2\sum_{l=1}^4(G_0(z))_{ll}\dot w_l,\qquad
+t^{-4}S\ \longrightarrow\ \pi^{-6},\qquad
+t^2\dot S\ \longrightarrow\ \frac{18432}{5}i\pi^{-7}.
+\tag{39}
+$$
+
+The last limit uses $(G_0(i\pi))_{ll}\to1/(i\pi)$. Fix $t$ sufficiently small to give a nonzero derivative of $\operatorname{Re}(iS)$, then choose positive $s$ sufficiently small by continuity of the analytic inverse and (38). At $p_+=d_+(t,s)$, the onsite parts of the directions of curves 1 and 2 at zero are the unit-output direction multiplied by $V/2$ and $V$, respectively, by the logit derivative in (2). Thus the two derivatives of $\operatorname{Re}(iS(W_j(p,x)))$ at zero are nonzero in ratio $1:2$. Equation (2) gives $b/a\to1/\sqrt 2$ uniformly near $d_+$ as $a\to0$. Consequently the coefficients along the two curves at $a,b$, divided by $a$, approach nonzero quantities in ratio $1:\sqrt 2$ as $(p_+,a)\to(d_+,0)$ with $t,s$ fixed. They remain nonzero and distinct for sufficiently close $p_+$ and sufficiently small $a$, and the strict bounds persist near the chosen tie.
+
+The Fock coherence equals $(K_{i,N})_{+-}$ by the one-particle block in §11. The differences of the two diagonal entries in those blocks tend to $p_+-p_-\ne0$. The off-diagonal commutator entry at order $(-1)^n q_N$ has coefficient $(p_+-p_-)(\mathcal B(W_2)-\mathcal B(W_1))$, nonzero at the tie. This establishes the Gibbs bound and noncommutation on the actual cut labels.
+
+For the joint bound, extend the local chart analytically to a small complex neighborhood with $\|W_j\|\le t$, so the reference and input Hamiltonians, including their cuts, have norm at most $3t$. Scale all Hamiltonians by the complex parameter $\zeta$. For $\|\zeta H\|\le1/4$ the Neumann series gives
+
+$$
+\|f(\zeta H)-I/2\|\le
+ \frac{e^{1/4}-1}{2(3-e^{1/4})}<1/8 .
+$$
+
+Expand the functions $g$ and $1/g$ in (1) about the half-identity on their respective carriers, with the transpose as the analytic extension of the real adjoint. The resulting expressions are uniformly bounded for $|\zeta|\le1/(12t)$. The degree-$l$ coefficients are sums of terms with $l$ nearest-neighbor or onsite Hamiltonian factors and coordinate compressions or inclusions. Any difference of observed entries requires a walk from site 1 or 2 to site $N+1$ and back to an observed site. The compressions and inclusions preserve site index, so this needs at least $2(N-1)$ Hamiltonian factors. Cauchy's estimate and summation at $\zeta=1$ give $O((12t)^{2(N-1)})$. Cauchy's estimate on a smaller complex parameter neighborhood gives the same bound for the first derivatives. This applies with the literal cut reference in (1). The two-mode Fock map is polynomial in the symbol, and the centers are smooth on the common gap, giving the asserted density and center estimates. Since $y/t>1/4$ for sufficiently small $t$, one may choose $t$ with $\lambda^3<y^2$. In particular $e_N^{3/2}=o(q_N)$ and $e_N^2=o(q_N)$. [Proof, §§2–3](proof.txt) · [Independent audit, §1](audit.txt)
+

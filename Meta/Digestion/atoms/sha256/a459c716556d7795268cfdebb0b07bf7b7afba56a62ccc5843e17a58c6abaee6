@@ -1,0 +1,83 @@
+**Theorem 12.1 (Second order at the actual centers).** Let $N_m\to\infty$, $x_{1,m}\to a$ and $x_{2,m}\to b$. Let $e_N\to0$ be a uniform bound, up to a constant, on the cut-to-uncut one-copy symbol errors in §5. Section 13 supplies $e_N=(12t)^{2(N-4)}$ at small coupling. In each row choose a label $j$ and let $k$ be the other. Suppose that
+
+$$
+\begin{aligned}
+I_j(x_{j,m})&=I+O(e_N+m^{-1/2}),&
+I_k(x_{k,m})&=I+r_m,\\
+r_m&>0,\qquad r_m\to0,&
+e_N&=o(r_m),\qquad \sqrt m\,r_m\to\infty .
+\end{aligned}
+\tag{28}
+$$
+
+With $U_*=\min_i U_{ij}$ and $\mu_*=\min_i\mu_{ij}$ computed separately for each row, for $0<\epsilon<1$ one has
+
+$$
+\begin{aligned}
+H_m^{\rm cut}(\epsilon)&=mU_*+\sqrt m\,\sigma_j z_\epsilon+o(\sqrt m),\\
+H_m^{\rm orb}(\epsilon)&=m\mu_*+\sqrt m\,\sigma_j z_\epsilon+o(\sqrt m).
+\end{aligned}
+\tag{29}
+$$
+
+The label $j$ may depend on $m$. Each expansion also holds when only that alternative is retained. With only the other alternative retained, the normalized correction relative to $mI$ tends to $+\infty$ in both experiments.
+
+*Proof.* For a faithful pair $R,S$, with eigenpairs $(r_d,a_d)$ and $(s_f,b_f)$, the random variable $\log(r_d/s_f)$ with mass $r_d|\langle b_f,a_d\rangle|^2$ has mean $U=D(R\|S)$ and variance
+
+$$
+V(R,S)=\operatorname{Tr} R(\log R-\log S-U I)^2 .
+\tag{30}
+$$
+
+These identities follow by expanding the first two moments in the two eigenbases. For tensor powers the corresponding law is the sum of independent copies of the one-copy law within that row. For $R=\rho_i$ and $S=\sigma_j^{\rm alt}$ the gap bounds the third absolute centered moment uniformly. Continuity of the matrix logarithms and the commuting limit give $V(\rho_i,\sigma_j^{\rm alt})\to\Sigma_{jj}$ on rows with active $j$. These variances are bounded away from zero, so Berry–Esseen is uniform for the four pairs.
+
+For the finite-copy direct bound, in the next construction use tensor eigenpairs in place of the one-copy eigenpairs. At threshold $A'$ let $P_d=\mathbf 1_{\{S^{\otimes m}\le r_d e^{-A'}\}}$ be the spectral projection of the alternative power at the indicated cutoff. Let $T_i$ project onto the span of the vectors $P_da_d$ from the null power $\rho_i^{\otimes m}$. Order the tensor null eigenvalues $r_d$ increasingly. The ranges of the projections are nested in this order, so each new unit vector produced by Gram–Schmidt lies in the current range and has alternative expectation at most $r_d e^{-A'}$. Summing over the added vectors bounds the alternative cost by $e^{-A'}$. The span contains each $P_da_d$, giving null rejection at most the lower likelihood tail at $A'$. [Ke Li, §3.2 and Theorem 5](https://arxiv.org/pdf/1208.1400v3)
+
+For the binary converse, any effect of cost $\beta\le e^{-A}$ and rejection $\alpha$ satisfies, using the tensor likelihood law,
+
+$$
+\sqrt{\Pr\{\log(r_d/s_f)\le A-g\}}
+   \ \le\ \sqrt\alpha+e^{-g/2},\qquad g>0 .
+\tag{31}
+$$
+
+Split $\langle b_f,a_d\rangle$ into the two matrix elements of $I-T$ and $T$. On the indicated event the weighted $\ell^2$ norm of the first is bounded by $\sqrt{\operatorname{Tr}R^{\otimes m}(I-T)^2}\le\sqrt\alpha$. For the second use $r_d\le e^{A-g}s_f$ on that event and $\operatorname{Tr}S^{\otimes m}T^2\le\beta$. The triangle inequality gives (31). Berry–Esseen with the direct threshold and (31) with $g=2\log m$ gives the binary expansion $mU+\sqrt{m V(R,S)}\,z_\epsilon+O(\log m)$, uniformly at fixed interior $\epsilon$. In the direct bound, a fixed downward shift of the threshold absorbs the $O(m^{-1/2})$ CDF error. In the converse a fixed upward shift after adding $g$ absorbs that error and the error from squaring (31). The logarithmic remainder uses the actual moving variance (30). Substituting $\Sigma_{jj}$ gives an $o(\sqrt m)$ remainder. Applying this binary upper bound to a null attaining $U_*$ gives the collective upper bound in (29).
+
+For the collective direct bound, fix $\eta>0$ and choose
+
+$$
+A=mU_*+\sqrt m\,(\sigma_j z_\epsilon-\eta).
+\tag{32}
+$$
+
+Form the two projections $T_i$ above at $A'=A+\log(2m)$ with the same actual active alternative. Since $U_{ij}\ge U_*$, the uniform normal approximation gives rejection at most some $\epsilon'<\epsilon$ for their own nulls for all sufficiently large rows. Each active cost is at most $e^{-A}/(2m)$. Set $S_0=T_1+T_2$ and $T_0=S_0(S_0+m^{-1}I)^{-1}$. By inverse order and spectral calculus,
+
+$$
+\frac{T_i}{1+m^{-1}}\le T_0\le mS_0,\qquad 0\le T_0\le I .
+\tag{33}
+$$
+
+Thus $T_0$ has both null acceptance margins and active cost at most $e^{-A}$.
+
+Diagonalize the actual active symbol $L_{j,N}$ and take its one-copy occupation basis, labelling its orbitals continuously from $u_\pm$. The limiting symbol has simple one-particle spectrum for the chosen small tie, and the spectral projections change by $O(e_N)$ from the fixed basis. Write $P_i^j,Q_k^j$ for the laws of the actual nulls and of the inactive alternative in this basis. The laws have a common probability gap and $D(P_i^j\|Q_k^j)=I+r_m+O(e_N)$ by (28) and smoothness. Let $B$ be the projection onto the occupation words in
+
+$$
+\bigcup_{i=1}^2
+\left\{w^m:\ \sum_{\nu=1}^m
+  \log\frac{P_i^j(w_\nu)}{Q_k^j(w_\nu)}\ \ge A+\log2\right\}.
+\tag{34}
+$$
+
+Change of measure gives $\operatorname{Tr}(\sigma_k^{\rm alt})^{\otimes m}B\le e^{-A}$. Under each null the corresponding word score has a per-copy mean at least $r_m/2$ above the threshold per copy for large $m$, since $U_*=I+O(e_N+m^{-1/2})$. Bounded variance then gives $\operatorname{Tr}\rho_i^{\otimes m}(I-B)=O(1/(m r_m^2))$.
+
+The two-outcome POVM on the observed Fock tensor power is
+
+$$
+\boxed{\ \{T,I-T\},\qquad T=B\,S_0(S_0+m^{-1}I)^{-1}B .\ }
+\tag{35}
+$$
+
+The first outcome accepts the null. It costs at most $e^{-A}$ under the inactive label by $T\le B$. Since $B$ commutes with the active density power, its active cost is at most the cost of $T_0$. The loss in null acceptance is bounded by $2\sqrt{\operatorname{Tr}\rho_i^{\otimes m}(I-B)}$ by expanding $T_0-BT_0B=(I-B)T_0+BT_0(I-B)$ and applying Hilbert–Schmidt Cauchy–Schwarz. Thus both null constraints hold eventually at the stated level. All operators in (35) act on the two observed modes of each copy. The spectral bases used to construct the $T_i$ can be chosen in each copy's particle-number sectors, so the resulting effect also preserves those sectors. Letting $\eta\downarrow0$ proves the collective lower bound. With only $j$ retained, the same bound uses $T_0$ alone.
+
+For the fixed orbital experiment use the diagonal bounds of (4) at $A=m\mu_*+\sqrt m\,x$ with converse margin $g=m^{1/4}$. Under both nulls the inactive lower tail tends to zero by (28). The centered active score obeys the bounded triangular-array normal limit with variance $\Sigma_{jj}$. At least one null attains $\mu_*$, while the other mean is no smaller and its variance has the same limit. Hence the largest active lower tail tends to $\Phi(x/\sigma_j)$ on rows with active $j$, with both threshold margins in (4). Squeezing at $x=\sigma_j z_\epsilon$ proves the orbital expansion. The same argument with one coordinate proves it for only $j$. With only $k$ retained, take the union of the two fixed-basis likelihood events at threshold $m(I+r_m/2)$. The two null rejection probabilities tend to zero by the inactive mean margin. The cost under $k$ is at most $2e^{-m(I+r_m/2)}$. This test is feasible in both experiments, and $\sqrt m\,r_m\to\infty$ gives the deletion assertion. [Proof, §5](proof.txt) · [Independent audit, §3](audit.txt)
+

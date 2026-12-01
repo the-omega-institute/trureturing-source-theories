@@ -1,0 +1,19 @@
+**Lemma 11.1 (Entropy loss under the fixed occupation measurement).** For real faithful two-mode Fock densities $R,S$ from the collar, write $r=R_{10,01}$ and $h=S_{10,01}$. Let $p_w,q_w$ be their respective diagonal masses and $\ell_w=p_w/q_w$. On the common gap,
+
+$$
+0\le D(R\|S)-D(\Pi R\|\Pi S)\le C(r^2+h^2).
+\tag{26}
+$$
+
+If $\ell_{10}\ne\ell_{01}$, equality at zero holds exactly for $r=h=0$. If $\ell_{10}=\ell_{01}=\ell$, equality at zero holds exactly for $r=\ell h$. There is a uniform lower bound $c(r^2+h^2)$ when $|\ell_{10}-\ell_{01}|$ is bounded away from zero, or when $|h|\ge M_0|r|$ for a sufficiently large fixed $M_0$. In column 1 the two limiting log ratios differ by $-a$ in the order $10$ minus $01$. In column 2 they coincide.
+
+*Proof.* On Hilbert–Schmidt matrices use the positive operator $\mathcal A_u(X)=SX+uXR$. Put $Y_u=\operatorname{diag}(p_w/(q_w+up_w))$ and $b_u=R-\mathcal A_uY_u$. The scalar integral for $-\log$ applied to the relative modular operator $X\mapsto SXR^{-1}$ at $\sqrt R$ gives the integrand $\langle R,\mathcal A_u^{-1}R\rangle-\operatorname{Tr}R/(1+u)$ for $D(R\|S)$. The diagonal contribution before the common subtraction is $\sum_w p_w^2/(q_w+up_w)$, which equals $2\operatorname{Re}\langle R,Y_u\rangle-\langle Y_u,\mathcal A_uY_u\rangle$. Subtract and complete the square to get
+
+$$
+D(R\|S)-D(\Pi R\|\Pi S)
+   =\int_0^\infty \langle b_u,\mathcal A_u^{-1}b_u\rangle_{\rm HS}\,du .
+\tag{27}
+$$
+
+Only the two entries between $10$ and $01$ can contribute to $b_u$. In either orientation $(w,w')$ the entry is $r/(1+u\ell_w)-h\ell_{w'}/(1+u\ell_{w'})$. The gap gives a bound $C(|r|+|h|)/(1+u)$ on these entries and $\mathcal A_u\ge c(1+u)I$, proving (26). At $u=0$ the entries are $r-h\ell_{01}$ and $r-h\ell_{10}$. Vanishing of the integral forces both to vanish by continuity and positivity. The stated equality conditions in turn give $b_u=0$ for every $u$. With separated ratios this two-component map has a uniform positive lower singular value. In the dominance sector the positive lower bound on the ratios gives a norm lower bound of order $|h|$. In each case a fixed interval at zero retains the lower bound up to a constant, and $\|\mathcal A_u\|$ is bounded there. Integrating proves the two quadratic lower estimates. The log-ratio difference follows from (2), since only the total occupation is tilted in the second column. [Independent audit, §2](audit.txt)
+
