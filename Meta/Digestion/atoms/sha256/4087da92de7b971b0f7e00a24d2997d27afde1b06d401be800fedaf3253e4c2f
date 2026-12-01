@@ -1,0 +1,24 @@
+### 38.6. Singular examples and prior overlap
+
+Let $a=1/4097$, $b=1-a$, and start from the rank-three density $\operatorname{diag}(0,b/9,a,8b/9)$. For $0<q\le\varepsilon/4$ use the cold unitary
+
+$$
+U_q=\frac1{1+q^2}\begin{pmatrix}1-q^2&2iq\\2iq&1-q^2\end{pmatrix}.
+$$
+
+Conjugating by $V\otimes U_q$ at $(r,R)=(2,16)$, with $V=(I+i(e+e^\ast))/\sqrt2$, gives nonzero warm coherence because the starting warm blocks differ, and genuinely cold-coherent marginal $U_qd_{16}U_q^\ast$ at operator distance $(b-a)2q/(1+q^2)\le\varepsilon/2$ from $d_{16}$. The warm mass is $w=1/2$, within the already certified variable-marginal tail $w\ge3/7$ at this pair.
+
+For a middle-occupation witness, rotate only the plane $(01,11)$ by
+
+$$
+\begin{pmatrix}\sqrt{15}/4&i/4\\i/4&\sqrt{15}/4\end{pmatrix}
+$$
+
+and then apply $I\otimes U_q$. With $\psi_j=U_q|j\rangle$, this gives $A=(23b/144)|\psi_1\rangle\langle\psi_1|$, $B=a|\psi_0\rangle\langle\psi_0|+(121b/144)|\psi_1\rangle\langle\psi_1|$, and $C$ proportional to $|\psi_1\rangle\langle\psi_1|$ with coefficient of modulus $7\sqrt{15}b/144$. Thus $1/32<23b/144<3/7$, the warm pinch is singular, the joint density has rank three, and the cold marginal is the same coherent $U_qd_{16}U_q^\ast$. Taking $r=2+\varepsilon/2,\ R=16$ gives a witness with perturbed actual odds. The inverse Gibbs sandwich at these odds yields a positive rank-three observable.
+
+In both examples the ordered eigenvalue ratios relative to the largest are $(0,9/32768,1/8,1)$. The normalized middle cube gap is $4087/32768>1/12$ and the upper middle root is $1/2$. These spectra miss the repeated-middle theorem, the uniform width and explicit cone of Theorem 36.1, and the upper slab in Theorem 34.3. The raw transfer bound (36.2) is strictly negative at $(2,16)$ because its $\mu$ is at most $36\cdot3/(2\cdot16^7)$ while the gap cost exceeds $3/8$. The same crude estimate applies at the perturbed pair using $2\le r\le2+\varepsilon/2$ and $\delta$ in (36.2) at most $\log 8<3$. The states have a non-Gibbs cold marginal and lie outside the positive relative observable Gibbs ball. A small mixture with the faithful moving product yields faithful examples with the same marginal and the strict spectral exclusions.
+
+The separated-odds pinching proof at $(2,16)$ already gives the comparison for sufficiently near-Gibbs warm pinches with variable cold marginal, every permitted amplitude over sufficiently near-Gibbs warm, cold and parity pinches on the exact cold Gibbs slice, and both warm occupation tails with variable marginals. Its conditional cold-occupation bound also uses the exact cold Gibbs slice. Section 37 covers the entire exact cold Gibbs slice at the benchmark pair. The middle-occupation witness above has a singular warm pinch, a perturbed odds pair and a coherent cold marginal. The previously derived local Wick-degree and Bohr-sector Hessian already identifies the two cold first-chaos flat directions at strictly unequal caps and positive transverse curvature. See §§24, 32.8, 34.6 and 36.3 and the local proof cited below. Under the normalized cube differential at Gibbs those cold directions have the density form (38.19). Conjugation by $\operatorname{diag}(1,1,1,-1)$ relates the two signed conventions of §§35–37, fixes $D$, and transports the constraint $A+B=\tau$ to $A+ZBZ=\tau$. The continuation here uses the quantitative physical comparison Hessian (38.11), the global benchmark margin (38.9), and rank-independent transfer to a full cold-marginal neighborhood around the moving product, with independently varying odds and arbitrary distance, occupation, complex amplitude and rank.
+
+Outside (38.3), the unrestricted two-mode inequality remains open where the local certificate (38.12), pointwise test (38.17), and independent prior regions give no conclusion. This includes general cold marginals at $(2,16)$ with four separated weighted roots outside the prior bounds. The full unequal-odds problem and Wu's Conjecture 3.14 remain open.
+

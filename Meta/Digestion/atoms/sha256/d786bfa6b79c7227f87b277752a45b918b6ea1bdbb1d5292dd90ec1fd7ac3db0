@@ -1,0 +1,17 @@
+### 38.7. Sources and independent verification
+
+Wu v1 supplies the single-mode inequality, coefficient and signed-spin normalization through (2.1), (2.4), (3.20)–(3.27) and (3.54)–(3.55). The $v1$ source archive SHA-256 is `c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0` and its `Arakiv2_copy.tex` SHA-256 is `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. Cubic rigidity uses Lemma 35.3 and its pinned prior audit. The fixed-marginal benchmark uses the merge-pinned §37 all-contraction certificate. The independent auditor accepted the theorem, equality, exact kernel and constants, and reran the checked integer replay with both occupation tails passing and $6176+7736$ accepted boxes at depths $22,23$. The audit's attribution and overlap repairs are included above along with its middle-occupation witness. [Wu v1 source][wu38-source] · [Pinned §37][wu38-benchmark] · [Pinned interval replay][wu38-replay]
+
+- Continuation proof SHA-256 `160eeae99927ed41aff8565bbcc6c6f233e0bdcfef878275f1ad4c130011141f`.
+- Continuation result SHA-256 `54a92f4629307e26b880919cb37914dc49bcd4ac09f177dc5687546cf61f1c2c`.
+- Independent audit SHA-256 `1f61eab38cb64f7ad74e2f7a0d07da931c322704ff1bd2434f3b156943a8f720`.
+- Independent audit result SHA-256 `f8c448ae7d3ab8c7470cdd5e69bb859ad4b18801b33763432999c1aca4056a20`.
+- Separated-odds pinching proof, 1 December 2026, §§1, 3, 4, SHA-256 `9ffc96bbdffac89f55310846dc3c38455c8a9407958f3882466b2360a6c9fc73`.
+- Unequal-odds local Gibbs proof SHA-256 `aa399c3828c26cb3319bdcc9d058211d28a4f55f6e3c1782c1a9afe955ffdf39`, with full-temperature result SHA-256 `8cb78694ed4e95ccd7b36ec95e3f2e55e513de17235bbf6e8eb180d382994f27`.
+
+[wu38-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu38-source]: https://arxiv.org/src/2610.33686v1
+[wu38-pr37]: https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+[wu38-benchmark]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#37-wu-cubic-inequality-on-the-cold-gibbs-marginal-slice
+[wu38-replay]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/wu-cold-gibbs-marginal-20261202/replay.cpp
+

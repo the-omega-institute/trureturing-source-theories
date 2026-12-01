@@ -4699,3 +4699,243 @@ Wu v1 supplies the single-mode inequality, coefficient and physical signed-spin 
 [wu37-replay]: ../../wu-cold-gibbs-marginal-20261202/replay.cpp
 
 ## 追加锚（本行以下为增补区）
+
+
+## 38. Uniform cold-marginal neighborhood for Wu’s cubic CAR inequality
+
+We extend the fixed cold Gibbs marginal theorem of [Theory #187][wu38-pr37] using its all-contraction certificate. We use the warm-first signed convention of §37, occupation order $00,01,10,11$, $e=|0\rangle\langle1|$, and $Z=\operatorname{diag}(1,-1)$. For cube-root odds $1<r<R$ put
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_r\otimes d_R,\qquad G=D^{1/6},\qquad J_r=e\otimes I,\qquad J_R=Z\otimes e.
+$$
+
+Write $\rho$ for a complex density on $\mathbb C^4$ with warm blocks $A,C;C^\ast,B$. Its warm pinch is $P=\operatorname{diag}(A,B)$, its cold marginal is $\tau=A+B$, and its empty warm probability is $w=\operatorname{Tr}A$. Use $\phi(S)=\operatorname{Tr}S\log S$, $k_r(w)=D_{\mathrm{KL}}((w,1-w)\Vert\operatorname{diag}d_r)$, and the continuous zero convention. All logarithms are natural and $\|\cdot\|_F$ is the unnormalized Frobenius norm.
+
+**Theorem 38.1 (Uniform cold-marginal neighborhood).** Set $\varepsilon=2^{-720}$. For every complex density $\rho$ such that
+
+$$
+|r-2|\le\varepsilon,\qquad |R-16|\le\varepsilon,\qquad \|\tau-d_{16}\|_{\mathrm{op}}\le\varepsilon, \tag{38.3}
+$$
+
+one has
+
+$$
+F_{r,R}(\rho):=E_r(\rho)+E_R(\rho)-E_R(P)-\alpha(R)[\phi(\rho)-\phi(P)+k_r(w)]
+\ \ge\ 2^{-37}\|\rho-d_r\otimes\tau\|_F^2. \tag{38.4}
+$$
+
+Here $E_t$ is the directed mode energy (38.2) below, with $\gamma_t=9/[4(1+t^3)]$ and $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. The zero set of $F_{r,R}$ is exactly the moving product $\rho=d_r\otimes\tau$. The full deficit $\Delta_{r,R}(\rho)=E_r(\rho)+E_R(\rho)-\alpha(R)D_{\mathrm{rel}}(\rho\Vert D)$ is nonnegative and vanishes exactly at $D$. In observable coordinates $Y=GXG$, $\rho=Y^3/\operatorname{Tr}Y^3$ for nonzero $X\ge0$, the physical Wu v1 deficit at exponent $3$ and cap $3\log R$ is $(\operatorname{Tr}Y^3)\Delta_{r,R}(\rho)$. Its equality set is $X=cI$, $c\ge0$, including zero by direct evaluation. Condition (38.3) also follows if $|r-2|$, $|R-16|$ and $\|\tau-d_R\|_{\mathrm{op}}$ are each at most $\varepsilon/4$. The comparison holds at all Gibbs distances, all warm occupations, every positivity-allowed complex coherence, and every rank within the marginal domain.
+
+**Proof.** The directed energy gives the physical normalization. We first bound the comparison on the benchmark slice, then use fixed-marginal curvature near the moving product and a uniform transfer estimate at greater distances.
+
+### 38.1. Physical normalization
+
+For $S\ge0$ with root eigenvalues $x_i$ and orthonormal root eigenvectors $v_i$,
+
+$$
+E_t(S)=\gamma_t\sum_{i,j}(t x_i-x_j)^2(t x_i+x_j)|\langle v_i,J_t v_j\rangle|^2. \tag{38.2}
+$$
+
+Set $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$. Wu's positive generator on this mode is $L_t=2(K_{J_t}+t^3K_{J_t^\ast})/(1+t^3)$. The sandwich satisfies $GJ_tG^{-1}=t^{-1/2}J_t$. The two jump projections commute with $G$ and sum to $I$. Expanding $(9/8)\operatorname{Tr}(Y^2GL_t(X)G)$ gives the pure terms $\gamma_t\operatorname{Tr}[Y^3(t^3J_tJ_t^\ast+J_t^\ast J_t)]$ and mixed coefficients $-\gamma_t t^2,-\gamma_t t$. After division by $\operatorname{Tr}Y^3$, the energy is
+
+$$
+E_t(S)=\gamma_t\big[\operatorname{Tr}S(t^3J_tJ_t^\ast+J_t^\ast J_t)-t^2\operatorname{Tr}(S^{2/3}J_tS^{1/3}J_t^\ast)-t\operatorname{Tr}(S^{1/3}J_tS^{2/3}J_t^\ast)\big]. \tag{38.5}
+$$
+
+The polynomial identity $t^3x^3+y^3-t^2x^2y-txy^2=(tx-y)^2(tx+y)$ gives (38.2). The physical entropy is $\operatorname{Tr}Y^3$ times $D_{\mathrm{rel}}(\rho\Vert D)$, and substituting exponent $3$ and cap $3\log t$ into (3.55) gives $\alpha(t)$. In (38.5) the cold jump retains the relative minus sign for complex warm coherences. The inverse sandwich $X=G^{-1}\rho^{1/3}G^{-1}$ realizes every density at unit cubic mass and preserves its rank. [Wu v1, Theorem 3.1 and Remark 3.15][wu38-wu]
+
+### 38.2. A quadratic bound on the benchmark slice
+
+Let $\tau_0=d_{16}$, $D_0=d_2\otimes\tau_0$, and $m=1/(64\cdot4097)$. For $\tau=\tau_0$, faithful $A,B$ and $1/32\le w\le3/7$, write $C=A^{1/2}TB^{1/2}$ with $\|T\|_{\mathrm{op}}\le1$, let $u=\operatorname{vec}(T)$ in the block eigenbases, and put $W=E_2(P)-\alpha(16)k_2(w)$. The signed quadratic energy increase along $P+s(\rho-P)$ minus the entropy envelope has Hermitian matrix $M$. Equations (37.3), (37.6), (37.7) and the mask certificate in §37.5 give
+
+$$
+F_{2,16}(\rho)\ge W+u^\ast M u,\qquad M+W D_{\mathrm{mask}}\succeq m I. \tag{38.6}
+$$
+
+The mask is a convex combination of row masks or column masks, with quadratic form at $u$ at most $\|T\|_{\mathrm{op}}^2$. The absolute interval matrix margin is $1/64$ at mass $4097$. On the two closed occupation tails §37 gives $F_{2,16}>9/16000$ for $w\le1/32$ and $F_{2,16}>11/11200$ for $w\ge3/7$, including singular states.
+
+For general $r<R$ and block-diagonal $P$, the warm mixed traces in (38.5) are $\operatorname{Tr}(A^pB^{1-p})$ for $p=1/3,2/3$. For $0<w<1$, apply scalar weighted Young to the eigenvalues of $A/w$ and $B/(1-w)$, weighted by squared eigenvector overlaps. The traces are at most $w^p(1-w)^{1-p}$, so $E_r(P)$ is at least the binary diagonal qubit energy. The endpoints follow by continuity. Wu's Theorem 3.1 gives
+
+$$
+W_{r,R}(P):=E_r(P)-\alpha(R)k_r(w)\ge(\alpha(r)-\alpha(R))k_r(w)\ge0. \tag{38.7}
+$$
+
+Indeed $1/\alpha(t)=(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ at $\beta=3\log t$, strictly increasing by the monotonicity of $x\coth x$ on $x>0$.
+
+For benchmark middle occupations put $V=A/w-B/(1-w)$. If $x,y$ are normalized block eigenvalues and $a=x^{1/3}$, $b=y^{1/3}$, the $p=2/3$ Young gap is
+
+$$
+2x/3+y/3-x^{2/3}y^{1/3}=(a-b)^2(2a+b)/3\ge (x-y)^2/27.
+$$
+
+For a nonzero pair use $2a+b\ge\max(a,b)$ and $a^2+ab+b^2\le3\max(a,b)^2$ with $\max(a,b)\le1$. At zero the gap vanishes. Summing the squared differences with the overlaps gives $\|V\|_F^2$. Its gap coefficient before division by $27$ is $\gamma_2\,2^2 w^{2/3}(1-w)^{1/3}\ge1/32$. Also $\alpha(2)-\alpha(16)=213/(1456\log 2)>1/8$ and $k_2(w)\ge2(w-1/9)^2$ by the binary entropy curvature. Thus
+
+$$
+W\ge \|V\|_F^2/864+(w-1/9)^2/4\ge \|P-D_0\|_F^2/3456. \tag{38.8}
+$$
+
+Use $A-w\tau_0=w(1-w)V$, $B=\tau_0-A$ and $\|\tau_0\|_F\le1$ for the last inequality. The pure terms of $E_2(P)$ are bounded by $9/4$ and its mixed terms subtract nonnegative traces, so $W\le3$.
+
+With $b=\|T\|_{\mathrm{op}}^2$, (38.6) gives $F_{2,16}\ge(1-b)W+m\|T\|_F^2$. Since $\|T\|_F^2\ge b$, this is at least $\min(W,m)\ge mW/3$. Independently it is at least $m\|T\|_F^2\ge4m\|C\|_F^2$, using $\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}}\le w(1-w)\le1/4$. Average the two bounds. Since $m>2^{-19}$, $6\cdot3456<2^{15}$ and $\|\rho-D_0\|_F^2=\|P-D_0\|_F^2+2\|C\|_F^2$, we obtain
+
+$$
+F_{2,16}(\rho)\ge2^{-34}\|\rho-D_0\|_F^2\qquad (\tau=\tau_0). \tag{38.9}
+$$
+
+For a singular pinch at an interior middle occupation take the limit from $(1-v)\rho+vD_0$ as $v\downarrow0$. These states preserve the cold marginal and eventually stay in the middle interval. Formula (38.5) and $\phi$ are continuous at zero eigenvalues. The two closed tails cover the remaining occupations since the squared Frobenius distance between densities is at most $2$.
+
+### 38.3. Physical curvature on fixed-marginal directions
+
+Let $\eta=2^{-93}$. On the real density and odds neighborhood given by $\max(\|\rho-D_0\|_{\mathrm{op}},|r-2|,|R-16|)\le\eta$, every Hermitian $K$ with $\operatorname{Tr}_{\mathrm{warm}}K=0$ satisfies
+
+$$
+D_\rho^2 F_{r,R}(\rho)[K,K]\ge 2^{-18}\|K\|_F^2. \tag{38.11}
+$$
+
+At $(D_0,2,16)$ the bound is $2^{-17}\|K\|_F^2$. At a moving product $\rho_\ast=d_r\otimes\tau$ in this neighborhood the homogeneous physical comparison, on unit-cubic-mass observable tangents whose normalized density derivative fixes the cold marginal, has Hessian at least $2^{-52}\|V\|_F^2$.
+
+At $D_0$, conjugation by $Z\otimes I$ fixes the diagonal warm tangent $K_d$ and negates its off-diagonal part $K_o$. This conjugation changes the sign of $J_r$ and fixes $J_R$, so the mixed Hessian is zero. On the diagonal line (38.8) gives quadratic coefficient at least $\|K_d\|_F^2/3456$. On the off-diagonal line $P=D_0$ and $W=0$, so (38.6) gives at least $4m\|C_K\|_F^2=2m\|K_o\|_F^2$ with $C_K$ the upper-right warm block of $K$. The lines are faithful near the origin and the first derivatives vanish at this fiber minimum. Doubling the coefficients gives
+$
+D_\rho^2 F_{2,16}(D_0)[K,K]\ge2^{-17}\|K\|_F^2. \tag{38.10}
+$
+
+Complexify $\operatorname{Tr}\rho=1$ and $r,R$ with directional norm $\max(\|V\|_{\mathrm{op}},|h|,|k|)$. On $\|\rho-D_0\|_{\mathrm{op}}\le2^{-18}$ and $|r-2|,|R-16|\le1/4$, the Hermitian real parts of $\rho$, $P$ and $\operatorname{diag}(w,1-w)$ are at least $\lambda I$ with $\lambda=2^{-17}$. Use $\lambda_{\min}(D_0)=1/(9\cdot4097)>2^{-16}$, contractivity of pinching also on complex matrices, and $|w-1/9|\le2\|\rho-D_0\|_{\mathrm{op}}$. Their norms are at most $2$ and the accretive resolvent is bounded by $(\lambda+u)^{-1}$ for $u\ge0$. The principal matrix functions for $p=1/3,2/3$ are
+
+$$
+S^p=\frac{\sin(\pi p)}{\pi}\int_0^\infty u^{p-1}S(S+uI)^{-1}\,du,\qquad
+\log S=\int_0^\infty\left[\frac I{1+u}-(S+uI)^{-1}\right]du .
+$$
+
+The integrals converge locally uniformly and give the principal matrix functions by the scalar identities and holomorphic functional calculus. In the power integral the matrix factor is bounded by $2$ on $(0,1)$ using $I-u(S+uI)^{-1}$ and by $2/u$ on $(1,\infty)$. Thus $\|S^p\|\le3$ since $\sin(\pi p)/\pi<1/3$. For the logarithm the integral over $(0,1)$ is bounded by $1+\log(1+1/\lambda)$, and that over $(1,\infty)$ by $3$ using $(S-I)(S+uI)^{-1}/(1+u)$. Hence $\|\log S\|<32$ and $|\phi(S)|\le256$ in dimension four and $\le128$ in dimension two.
+
+In either odds disk $|t-t_0|\le1/4$, $t_0=2,16$, we have $|t^3-t_0^3|<t_0^3/2$, $|t|^j<3t_0^3/2$ for $0\le j\le3$, and $|\gamma_t t^j|<8$. In the cold disk, $|t|\ge15$, $|\log t|>2$ and $|t^2+t+1|>(9/10)|t|^2$, giving $|\alpha(t)|<1$. For the warm disk use
+
+$$
+k_r(w)=\phi(\operatorname{diag}(w,1-w))+\log(1+r^3)-3(1-w)\log r .
+$$
+
+The principal logs of $r$ and $1+r^3$ have modulus at most $4$ and $8$, respectively, by the positive real parts and the modulus bounds $[1,3]$ and $[1,20]$. Hence $|k_r(w)|\le160$. In (38.5) each energy is bounded by $8(2\cdot8+2\cdot36)=704$ by splitting the two pure and two mixed traces. Altogether $|F|\le2^{12}$ on the complex domain.
+
+For a base point within $2^{-20}$ of $(D_0,2,16)$ use three directional complex variables of radius $2^{-21}$ in directions of norm at most one. The polydisc is contained in that domain, so Cauchy's formula bounds the mixed third derivative by $2^{12}2^{63}=2^{75}$. Integration from the center gives a Hessian change at most $2^{75}\eta\|K\|_{\mathrm{op}}^2\le2^{-18}\|K\|_F^2$, proving (38.11).
+
+At the faithful moving product $\rho_\ast=d_r\otimes\tau$, $F$ is zero and stationary on the trace-one affine space. For warm off-diagonal tangents use the sign symmetry. For diagonal ones use $F=W_{r,R}$ and (38.7). Under (38.3), $\|\rho_\ast-D_0\|_F\le8\varepsilon$ by $|(1/(1+r^3))'|\le3$ for $r\ge1$ and $\|\tau-\tau_0\|_F\le\sqrt2\|\tau-\tau_0\|_{\mathrm{op}}$. If $\|\rho-D_0\|_F\le\eta$, the segment from $\rho_\ast$ to $\rho$ stays in (38.11). This also holds whenever both odds deviations and the operator-norm distances of $\rho$ and $\rho_\ast$ from $D_0$ are at most $\eta$. The segment direction fixes the cold marginal, so Taylor's formula with integral remainder gives
+
+$$
+F_{r,R}(\rho)\ge2^{-19}\|\rho-\rho_\ast\|_F^2. \tag{38.12}
+$$
+
+For the observable bound set $S=\rho_\ast^{1/3}$, $X_\ast=G^{-1}SG^{-1}$ and $U=GVG$ for a Hermitian observable tangent $V$ with $\operatorname{Tr}(S^2 U)=0$. The normalized density derivative is $K=S^2 U+SUS+US^2$. If it fixes the cold marginal, the Hessian of the homogeneous comparison $(\operatorname{Tr}(GXG)^3)F_{r,R}((GXG)^3/\operatorname{Tr}(GXG)^3)$ is $D_\rho^2 F[K,K]$ at $X_\ast$ by stationarity, $F(\rho_\ast)=0$, and $\operatorname{Tr}S^3=1$. Both $D$ and $\rho_\ast$ have least eigenvalue at least $2^{-17}$, using $\|D-D_0\|_{\mathrm{op}}\le3(|r-2|+|R-16|)$ for $D$. The cube differential multiplies entries in the eigenbasis of $S$ by $s_i^2+s_i s_j+s_j^2\ge3\lambda_{\min}(S)^2$, and the sandwich stretches Frobenius norms by at least $\lambda_{\min}(G)^2$. Thus $\|K\|_F\ge2^{-17}\|V\|_F$ and (38.11) gives the stated observable bound. $\square$
+
+### 38.4. Transfer through singular states
+
+For densities $S,U$ at $h=\|S-U\|_{\mathrm{op}}\le1$, operator monotonicity of the fractional power follows from the positive resolvent formula. Applying it to $S\preceq U+hI$ and $U\preceq S+hI$ and using $(x+h)^p-x^p\le h^p$ gives $\|S^p-U^p\|_{\mathrm{op}}\le h^p$ for $p=1/3,2/3$. The same bound holds after pinching. For real $t\ge1$, $\gamma_t t^j\le9/4<3$ for $0\le j\le3$. In (38.5) the pure traces change by at most $24h$, and telescoping the mixed products costs at most $48h^{1/3}$, since the other factors have norm at most one and dimension is four. Thus each energy changes by at most $72h^{1/3}$.
+
+On $[0,1]$, $x\log x$ changes by at most $h(2-\log h)\le4h^{1/3}$ at separations at most $h$. Integrate $|1+\log x|\le1-\log x$ starting at zero, and use $v e^{-2v/3}\le3/(2e)$ at $v=\log(1/h)$. Weyl's inequality now bounds each trace entropy change by $16h^{1/3}$. The two $x\log x$ terms in $k_r$ cost at most $8\min(2h,1)^{1/3}$ because the warm mass changes by at most $2h$. The field costs at most $6h$ since $\log r<1$ for $|r-2|\le1/8$. Consequently, for both odds within $1/8$ of the benchmark, with $h=0$ by continuity,
+
+$$
+|F_{r,R}(S)-F_{r,R}(U)|\le2^9h^{1/3}. \tag{38.13}
+$$
+
+For each fixed density, of any rank, $F$ is analytic in the two odds disks of radius $1/4$ with $|F|\le2^{12}$ by the same bounds as in §38.3. The matrix powers now have norm at most one and the entropy is finite by continuity. Cauchy's formula with radii $1/8$ bounds both odds derivatives by $2^{15}$. Integrating from the benchmark for $\delta=\max(|r-2|,|R-16|)\le1/8$ gives
+
+$$
+|F_{r,R}(S)-F_{2,16}(S)|\le2^{16}\delta. \tag{38.14}
+$$
+
+Set $s=2^{13}\|\tau-\tau_0\|_{\mathrm{op}}$. If $0<s\le1$, put
+
+$$
+\tau'=\tau_0-\frac{1-s}{s}(\tau-\tau_0),\qquad \sigma=(1-s)\rho+s(d_2\otimes\tau').
+$$
+
+The corrector $\tau'$ is a density since its distance from $\tau_0$ is at most $2^{-13}<1/4097=\lambda_{\min}(\tau_0)$. The mixture has cold marginal $\tau_0$. The two inputs lie between $0$ and $I$, so $\|\sigma-\rho\|_{\mathrm{op}}\le s$ and $\|\sigma-\rho\|_F\le2s$. For $s=0$ use $\sigma=\rho$. Under (38.3), (38.13) and (38.14) give
+
+$$
+|F_{r,R}(\rho)-F_{2,16}(\sigma)|\le 2^9(2^{13}\varepsilon)^{1/3}+2^{16}\varepsilon\le2^{15}\varepsilon^{1/3}=2^{-225}. \tag{38.15}
+$$
+
+Write $d=\|\rho-D_0\|_F$. If $d\ge\eta$, both $\|\sigma-\rho\|_F$ and $\|\rho_\ast-D_0\|_F$ are at most $\eta/4$. Thus $\|\sigma-D_0\|_F\ge3d/4\ge\eta/2$, and (38.9) gives at least $2^{-34}(\eta/2)^2=2^{-222}$. The cost in (38.15) is less than half the benchmark bound. Also $\|\rho-\rho_\ast\|_F\le5d/4$, so $\|\sigma-D_0\|_F\ge\|\rho-\rho_\ast\|_F/2$. This proves
+
+$$
+F_{r,R}(\rho)\ge 2^{-35}\|\sigma-D_0\|_F^2\ge2^{-37}\|\rho-\rho_\ast\|_F^2. \tag{38.16}
+$$
+
+Equations (38.12) and (38.16) cover every distance and prove (38.4). The warm energy, coherence entropy and $k_r$ vanish at $\rho_\ast$, giving its exact zero family. For the version centered at the actual marginal use $\|d_R-d_{16}\|_{\mathrm{op}}\le3|R-16|$.
+
+The same argument also applies with $\delta\le1/8$, $s\le1$ outside the uniform box. By $\|\sigma-D_0\|_F\ge\max(d-2s,0)$, a sufficient condition for strict positivity is
+
+$$
+2^9 s^{1/3}+2^{16}\delta<2^{-34}\max(d-2s,0)^2. \tag{38.17}
+$$
+
+### 38.5. Gibbs equality and the exact kernel
+
+For every rank, $2P\ge\rho$ gives the support inclusion needed for $D_{\mathrm{rel}}(\rho\Vert P)=\phi(\rho)-\phi(P)$. Put $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. Expanding the Gibbs product field and tracing $\log P$ against the diagonal blocks yields
+
+$$
+\Delta_{r,R}(\rho)=F_{r,R}(\rho)+\sum_{i:w_i>0}w_i\big[E_R(A_i/w_i;e)-\alpha(R)D_{\mathrm{rel}}(A_i/w_i\Vert d_R)\big]. \tag{38.18}
+$$
+
+The cold jump is $e$ in one warm block and $-e$ in the other, with the sign cancelling in each block energy. Wu v1 Theorem 3.1 makes every conditional bracket nonnegative, including singular qubits by continuity. Strict cubic equality is supplied by Theory Lemma 35.3, equations (35.7)–(35.9), via the completed square and the strictly increasing scalar secant slope. Its equality condition is that the conditional density is $d_R$. When (38.4) vanishes both conditional states equal $\tau$ and both weights are positive. Hence $\Delta$ vanishes exactly at $D$. The inverse sandwich yields the claimed scalar ray. $\square$
+
+**Proposition 38.2 (Exact Hessian kernel).** For every odds pair of (38.3), the Hessian of $\Delta_{r,R}$ at $D$ on the trace-one Hermitian tangent space is positive semidefinite, with real two-dimensional kernel
+
+$$
+\ker D_\rho^2\Delta_{r,R}(D)=\{d_r\otimes H:H=H^\ast,\ H_{00}=H_{11}=0\}. \tag{38.19}
+$$
+
+On the product line $d_r\otimes(d_R+vH)$ the deficit reduces to the cold qubit deficit. Put $t=R$, $x=(1+t^3)^{-1/3}$ and $Y_0=\operatorname{diag}(x,tx)$. For $H$ off diagonal, the cube differential gives the first root variation $L_{01}=H_{01}/[x^2(1+t+t^2)]$ and $L_{10}=\overline{L_{01}}$. If $M_t=tYe-eY$, the directed energy is $\gamma_t[t\operatorname{Tr}(YM_tM_t^\ast)+\operatorname{Tr}(YM_t^\ast M_t)]$. At Gibbs $M_t=0$, with first variation $\operatorname{diag}(-\overline{L_{01}},t\overline{L_{01}})$. The coefficient of $v^2$ is $(9/4)(1+t)x|L_{01}|^2$. The entropy coefficient is
+
+$$
+\frac{\log((tx)^3)-\log(x^3)}{(tx)^3-x^3}|H_{01}|^2
+=\frac{3x(1+t+t^2)\log t}{t-1}|L_{01}|^2 .
+$$
+
+Differentiating $\operatorname{Tr}\rho\log\rho$ gives the divided difference of the logarithm from the resolvent integral $\int_0^\infty[(x^3+u)((tx)^3+u)]^{-1}\,du$. The two matrix entries give equal contributions and cancel the factor $1/2$ for the quadratic coefficient. Multiplication by $\alpha(t)$ gives the energy coefficient exactly. Cubic rigidity gives positive deficit for nonzero sufficiently small $v$ on each nonzero off-diagonal line.
+
+For $H=\operatorname{diag}(h,-h)$ both energy and entropy have quadratic coefficient $h^2/[2a(1-a)]$ at $a=1/(1+t^3)$. For energy use the derivative of $t w^{1/3}-(1-w)^{1/3}$ at $w=a$, which is $(1+t^3)/(3t^2x^2)$, and square it in the directed cell. For entropy use binary KL curvature. The deficit coefficient is positive for $h\ne0$ since $\alpha(t)<1$. The diagonal sign flip removes the qubit mixed quadratic term.
+
+For any Hermitian trace-zero $K$, the difference from the moving product on the Gibbs line is $v(K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K)$. The line stays in the marginal domain for small $v$ even at the odds boundary because $|(1/(1+t^3))'|<1$ for $15\le t\le17$. Hence (38.4) bounds the $F$ quadratic coefficient below by $2^{-37}\|K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K\|_F^2$. The smooth nonnegative sum in (38.18) is zero at $D$, so it also has positive semidefinite Hessian. This restricts any null direction to the product form, and the qubit coefficients give exactly (38.19). $\square$
+
+### 38.6. Singular examples and prior overlap
+
+Let $a=1/4097$, $b=1-a$, and start from the rank-three density $\operatorname{diag}(0,b/9,a,8b/9)$. For $0<q\le\varepsilon/4$ use the cold unitary
+
+$$
+U_q=\frac1{1+q^2}\begin{pmatrix}1-q^2&2iq\\2iq&1-q^2\end{pmatrix}.
+$$
+
+Conjugating by $V\otimes U_q$ at $(r,R)=(2,16)$, with $V=(I+i(e+e^\ast))/\sqrt2$, gives nonzero warm coherence because the starting warm blocks differ, and genuinely cold-coherent marginal $U_qd_{16}U_q^\ast$ at operator distance $(b-a)2q/(1+q^2)\le\varepsilon/2$ from $d_{16}$. The warm mass is $w=1/2$, within the already certified variable-marginal tail $w\ge3/7$ at this pair.
+
+For a middle-occupation witness, rotate only the plane $(01,11)$ by
+
+$$
+\begin{pmatrix}\sqrt{15}/4&i/4\\i/4&\sqrt{15}/4\end{pmatrix}
+$$
+
+and then apply $I\otimes U_q$. With $\psi_j=U_q|j\rangle$, this gives $A=(23b/144)|\psi_1\rangle\langle\psi_1|$, $B=a|\psi_0\rangle\langle\psi_0|+(121b/144)|\psi_1\rangle\langle\psi_1|$, and $C$ proportional to $|\psi_1\rangle\langle\psi_1|$ with coefficient of modulus $7\sqrt{15}b/144$. Thus $1/32<23b/144<3/7$, the warm pinch is singular, the joint density has rank three, and the cold marginal is the same coherent $U_qd_{16}U_q^\ast$. Taking $r=2+\varepsilon/2,\ R=16$ gives a witness with perturbed actual odds. The inverse Gibbs sandwich at these odds yields a positive rank-three observable.
+
+In both examples the ordered eigenvalue ratios relative to the largest are $(0,9/32768,1/8,1)$. The normalized middle cube gap is $4087/32768>1/12$ and the upper middle root is $1/2$. These spectra miss the repeated-middle theorem, the uniform width and explicit cone of Theorem 36.1, and the upper slab in Theorem 34.3. The raw transfer bound (36.2) is strictly negative at $(2,16)$ because its $\mu$ is at most $36\cdot3/(2\cdot16^7)$ while the gap cost exceeds $3/8$. The same crude estimate applies at the perturbed pair using $2\le r\le2+\varepsilon/2$ and $\delta$ in (36.2) at most $\log 8<3$. The states have a non-Gibbs cold marginal and lie outside the positive relative observable Gibbs ball. A small mixture with the faithful moving product yields faithful examples with the same marginal and the strict spectral exclusions.
+
+The separated-odds pinching proof at $(2,16)$ already gives the comparison for sufficiently near-Gibbs warm pinches with variable cold marginal, every permitted amplitude over sufficiently near-Gibbs warm, cold and parity pinches on the exact cold Gibbs slice, and both warm occupation tails with variable marginals. Its conditional cold-occupation bound also uses the exact cold Gibbs slice. Section 37 covers the entire exact cold Gibbs slice at the benchmark pair. The middle-occupation witness above has a singular warm pinch, a perturbed odds pair and a coherent cold marginal. The previously derived local Wick-degree and Bohr-sector Hessian already identifies the two cold first-chaos flat directions at strictly unequal caps and positive transverse curvature. See §§24, 32.8, 34.6 and 36.3 and the local proof cited below. Under the normalized cube differential at Gibbs those cold directions have the density form (38.19). Conjugation by $\operatorname{diag}(1,1,1,-1)$ relates the two signed conventions of §§35–37, fixes $D$, and transports the constraint $A+B=\tau$ to $A+ZBZ=\tau$. The continuation here uses the quantitative physical comparison Hessian (38.11), the global benchmark margin (38.9), and rank-independent transfer to a full cold-marginal neighborhood around the moving product, with independently varying odds and arbitrary distance, occupation, complex amplitude and rank.
+
+Outside (38.3), the unrestricted two-mode inequality remains open where the local certificate (38.12), pointwise test (38.17), and independent prior regions give no conclusion. This includes general cold marginals at $(2,16)$ with four separated weighted roots outside the prior bounds. The full unequal-odds problem and Wu's Conjecture 3.14 remain open.
+
+### 38.7. Sources and independent verification
+
+Wu v1 supplies the single-mode inequality, coefficient and signed-spin normalization through (2.1), (2.4), (3.20)–(3.27) and (3.54)–(3.55). The $v1$ source archive SHA-256 is `c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0` and its `Arakiv2_copy.tex` SHA-256 is `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. Cubic rigidity uses Lemma 35.3 and its pinned prior audit. The fixed-marginal benchmark uses the merge-pinned §37 all-contraction certificate. The independent auditor accepted the theorem, equality, exact kernel and constants, and reran the checked integer replay with both occupation tails passing and $6176+7736$ accepted boxes at depths $22,23$. The audit's attribution and overlap repairs are included above along with its middle-occupation witness. [Wu v1 source][wu38-source] · [Pinned §37][wu38-benchmark] · [Pinned interval replay][wu38-replay]
+
+- Continuation proof SHA-256 `160eeae99927ed41aff8565bbcc6c6f233e0bdcfef878275f1ad4c130011141f`.
+- Continuation result SHA-256 `54a92f4629307e26b880919cb37914dc49bcd4ac09f177dc5687546cf61f1c2c`.
+- Independent audit SHA-256 `1f61eab38cb64f7ad74e2f7a0d07da931c322704ff1bd2434f3b156943a8f720`.
+- Independent audit result SHA-256 `f8c448ae7d3ab8c7470cdd5e69bb859ad4b18801b33763432999c1aca4056a20`.
+- Separated-odds pinching proof, 1 December 2026, §§1, 3, 4, SHA-256 `9ffc96bbdffac89f55310846dc3c38455c8a9407958f3882466b2360a6c9fc73`.
+- Unequal-odds local Gibbs proof SHA-256 `aa399c3828c26cb3319bdcc9d058211d28a4f55f6e3c1782c1a9afe955ffdf39`, with full-temperature result SHA-256 `8cb78694ed4e95ccd7b36ec95e3f2e55e513de17235bbf6e8eb180d382994f27`.
+
+[wu38-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu38-source]: https://arxiv.org/src/2610.33686v1
+[wu38-pr37]: https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+[wu38-benchmark]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#37-wu-cubic-inequality-on-the-cold-gibbs-marginal-slice
+[wu38-replay]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/wu-cold-gibbs-marginal-20261202/replay.cpp
+
+## 追加锚（本行以下为增补区）

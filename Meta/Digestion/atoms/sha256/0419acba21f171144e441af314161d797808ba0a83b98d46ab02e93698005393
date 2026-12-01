@@ -1,0 +1,10 @@
+## 38. Uniform cold-marginal neighborhood for Wu’s cubic CAR inequality
+
+We extend the fixed cold Gibbs marginal theorem of [Theory #187][wu38-pr37] using its all-contraction certificate. We use the warm-first signed convention of §37, occupation order $00,01,10,11$, $e=|0\rangle\langle1|$, and $Z=\operatorname{diag}(1,-1)$. For cube-root odds $1<r<R$ put
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_r\otimes d_R,\qquad G=D^{1/6},\qquad J_r=e\otimes I,\qquad J_R=Z\otimes e.
+$$
+
+Write $\rho$ for a complex density on $\mathbb C^4$ with warm blocks $A,C;C^\ast,B$. Its warm pinch is $P=\operatorname{diag}(A,B)$, its cold marginal is $\tau=A+B$, and its empty warm probability is $w=\operatorname{Tr}A$. Use $\phi(S)=\operatorname{Tr}S\log S$, $k_r(w)=D_{\mathrm{KL}}((w,1-w)\Vert\operatorname{diag}d_r)$, and the continuous zero convention. All logarithms are natural and $\|\cdot\|_F$ is the unnormalized Frobenius norm.
+

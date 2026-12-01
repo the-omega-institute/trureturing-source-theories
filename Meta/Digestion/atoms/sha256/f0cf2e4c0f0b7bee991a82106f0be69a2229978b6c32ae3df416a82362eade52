@@ -1,0 +1,42 @@
+### 38.3. Physical curvature on fixed-marginal directions
+
+Let $\eta=2^{-93}$. On the real density and odds neighborhood given by $\max(\|\rho-D_0\|_{\mathrm{op}},|r-2|,|R-16|)\le\eta$, every Hermitian $K$ with $\operatorname{Tr}_{\mathrm{warm}}K=0$ satisfies
+
+$$
+D_\rho^2 F_{r,R}(\rho)[K,K]\ge 2^{-18}\|K\|_F^2. \tag{38.11}
+$$
+
+At $(D_0,2,16)$ the bound is $2^{-17}\|K\|_F^2$. At a moving product $\rho_\ast=d_r\otimes\tau$ in this neighborhood the homogeneous physical comparison, on unit-cubic-mass observable tangents whose normalized density derivative fixes the cold marginal, has Hessian at least $2^{-52}\|V\|_F^2$.
+
+At $D_0$, conjugation by $Z\otimes I$ fixes the diagonal warm tangent $K_d$ and negates its off-diagonal part $K_o$. This conjugation changes the sign of $J_r$ and fixes $J_R$, so the mixed Hessian is zero. On the diagonal line (38.8) gives quadratic coefficient at least $\|K_d\|_F^2/3456$. On the off-diagonal line $P=D_0$ and $W=0$, so (38.6) gives at least $4m\|C_K\|_F^2=2m\|K_o\|_F^2$ with $C_K$ the upper-right warm block of $K$. The lines are faithful near the origin and the first derivatives vanish at this fiber minimum. Doubling the coefficients gives
+$
+D_\rho^2 F_{2,16}(D_0)[K,K]\ge2^{-17}\|K\|_F^2. \tag{38.10}
+$
+
+Complexify $\operatorname{Tr}\rho=1$ and $r,R$ with directional norm $\max(\|V\|_{\mathrm{op}},|h|,|k|)$. On $\|\rho-D_0\|_{\mathrm{op}}\le2^{-18}$ and $|r-2|,|R-16|\le1/4$, the Hermitian real parts of $\rho$, $P$ and $\operatorname{diag}(w,1-w)$ are at least $\lambda I$ with $\lambda=2^{-17}$. Use $\lambda_{\min}(D_0)=1/(9\cdot4097)>2^{-16}$, contractivity of pinching also on complex matrices, and $|w-1/9|\le2\|\rho-D_0\|_{\mathrm{op}}$. Their norms are at most $2$ and the accretive resolvent is bounded by $(\lambda+u)^{-1}$ for $u\ge0$. The principal matrix functions for $p=1/3,2/3$ are
+
+$$
+S^p=\frac{\sin(\pi p)}{\pi}\int_0^\infty u^{p-1}S(S+uI)^{-1}\,du,\qquad
+\log S=\int_0^\infty\left[\frac I{1+u}-(S+uI)^{-1}\right]du .
+$$
+
+The integrals converge locally uniformly and give the principal matrix functions by the scalar identities and holomorphic functional calculus. In the power integral the matrix factor is bounded by $2$ on $(0,1)$ using $I-u(S+uI)^{-1}$ and by $2/u$ on $(1,\infty)$. Thus $\|S^p\|\le3$ since $\sin(\pi p)/\pi<1/3$. For the logarithm the integral over $(0,1)$ is bounded by $1+\log(1+1/\lambda)$, and that over $(1,\infty)$ by $3$ using $(S-I)(S+uI)^{-1}/(1+u)$. Hence $\|\log S\|<32$ and $|\phi(S)|\le256$ in dimension four and $\le128$ in dimension two.
+
+In either odds disk $|t-t_0|\le1/4$, $t_0=2,16$, we have $|t^3-t_0^3|<t_0^3/2$, $|t|^j<3t_0^3/2$ for $0\le j\le3$, and $|\gamma_t t^j|<8$. In the cold disk, $|t|\ge15$, $|\log t|>2$ and $|t^2+t+1|>(9/10)|t|^2$, giving $|\alpha(t)|<1$. For the warm disk use
+
+$$
+k_r(w)=\phi(\operatorname{diag}(w,1-w))+\log(1+r^3)-3(1-w)\log r .
+$$
+
+The principal logs of $r$ and $1+r^3$ have modulus at most $4$ and $8$, respectively, by the positive real parts and the modulus bounds $[1,3]$ and $[1,20]$. Hence $|k_r(w)|\le160$. In (38.5) each energy is bounded by $8(2\cdot8+2\cdot36)=704$ by splitting the two pure and two mixed traces. Altogether $|F|\le2^{12}$ on the complex domain.
+
+For a base point within $2^{-20}$ of $(D_0,2,16)$ use three directional complex variables of radius $2^{-21}$ in directions of norm at most one. The polydisc is contained in that domain, so Cauchy's formula bounds the mixed third derivative by $2^{12}2^{63}=2^{75}$. Integration from the center gives a Hessian change at most $2^{75}\eta\|K\|_{\mathrm{op}}^2\le2^{-18}\|K\|_F^2$, proving (38.11).
+
+At the faithful moving product $\rho_\ast=d_r\otimes\tau$, $F$ is zero and stationary on the trace-one affine space. For warm off-diagonal tangents use the sign symmetry. For diagonal ones use $F=W_{r,R}$ and (38.7). Under (38.3), $\|\rho_\ast-D_0\|_F\le8\varepsilon$ by $|(1/(1+r^3))'|\le3$ for $r\ge1$ and $\|\tau-\tau_0\|_F\le\sqrt2\|\tau-\tau_0\|_{\mathrm{op}}$. If $\|\rho-D_0\|_F\le\eta$, the segment from $\rho_\ast$ to $\rho$ stays in (38.11). This also holds whenever both odds deviations and the operator-norm distances of $\rho$ and $\rho_\ast$ from $D_0$ are at most $\eta$. The segment direction fixes the cold marginal, so Taylor's formula with integral remainder gives
+
+$$
+F_{r,R}(\rho)\ge2^{-19}\|\rho-\rho_\ast\|_F^2. \tag{38.12}
+$$
+
+For the observable bound set $S=\rho_\ast^{1/3}$, $X_\ast=G^{-1}SG^{-1}$ and $U=GVG$ for a Hermitian observable tangent $V$ with $\operatorname{Tr}(S^2 U)=0$. The normalized density derivative is $K=S^2 U+SUS+US^2$. If it fixes the cold marginal, the Hessian of the homogeneous comparison $(\operatorname{Tr}(GXG)^3)F_{r,R}((GXG)^3/\operatorname{Tr}(GXG)^3)$ is $D_\rho^2 F[K,K]$ at $X_\ast$ by stationarity, $F(\rho_\ast)=0$, and $\operatorname{Tr}S^3=1$. Both $D$ and $\rho_\ast$ have least eigenvalue at least $2^{-17}$, using $\|D-D_0\|_{\mathrm{op}}\le3(|r-2|+|R-16|)$ for $D$. The cube differential multiplies entries in the eigenbasis of $S$ by $s_i^2+s_i s_j+s_j^2\ge3\lambda_{\min}(S)^2$, and the sandwich stretches Frobenius norms by at least $\lambda_{\min}(G)^2$. Thus $\|K\|_F\ge2^{-17}\|V\|_F$ and (38.11) gives the stated observable bound. $\square$
+
