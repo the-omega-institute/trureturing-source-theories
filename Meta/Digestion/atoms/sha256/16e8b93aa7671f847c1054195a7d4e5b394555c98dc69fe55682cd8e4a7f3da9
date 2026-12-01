@@ -1,0 +1,11 @@
+**Definition 2.1 (Design and rate).** For a lattice point
+$z\in\mathbb Z[\sqrt 2]$ with real embeddings $(u,v)$ define
+$\mathfrak q_r(z)=ru^2+r^{-1}v^2$. The designs and amplitude coefficients
+are as follows.
+
+- For fixed $r_j=r\in[1,L^2]\setminus\{L\}$ use $S=\{k\}$ with $k=0$
+  for $r<L$ and $k=-1$ for $r>L$. Set $\mu=\mathfrak q_r(L^k)$ and $a_k=1$.
+- For $r_j=L\exp(\zeta/j+o(j^{-1}))$ with $\zeta\in\mathbb R$ fixed,
+  use $S=\{0,-1\}$, $\mu=2\sqrt2$, $a_0=e^{-g\zeta}$ and
+  $a_{-1}=e^{g\zeta}$. The exact tie $r_j=L$ uses $\zeta=0$.
+

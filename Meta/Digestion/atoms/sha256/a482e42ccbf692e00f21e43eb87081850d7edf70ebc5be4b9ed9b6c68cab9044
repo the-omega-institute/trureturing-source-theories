@@ -1,0 +1,12 @@
+# Joint rare signed-work feedback for two Langevin rotors
+
+> Theory companion prepared 2026-12-01 in generic-v1 format.
+
+The work of a boundary impulse is the instantaneous energy change,
+even when a Gibbs reset immediately removes its effect on the second
+window. With a separate chance budget in each arm, the best use of rare
+impulses is governed by the amount of observation time left when the
+controller acts. The joint limit below gives the sharp first-order gain
+over the exact passive experiment and a policy that spends both chance
+budgets exactly.
+

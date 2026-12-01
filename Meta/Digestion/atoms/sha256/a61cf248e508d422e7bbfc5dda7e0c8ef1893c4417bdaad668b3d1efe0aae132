@@ -1,0 +1,35 @@
+**Proposition 4.1 (Exact centering condition).** Under Theorem 3.1,
+centering either normalized gain at $R(cT)$ gives the same limit
+if and only if $R_j^{\rm pass}-R(cT)=o(\alpha_j)$. The run-cap
+condition alone permits divergence in either direction after
+this substitution, even in the fixed design $r=1$.
+
+Proof. The change in the normalized gain is exactly
+$(R(cT)-R_j^{\rm pass})/\alpha_j$, proving the equivalence.
+For the counterexample fix $r=1$, all physical parameters, any
+$T>0$, and take
+
+$$
+M_j=\left\lfloor\frac{T+1/j}{w_j}\right\rfloor,\qquad
+\alpha_j=j^{-2}.
+\tag{18}
+$$
+
+Here $\mu=2$ and $w_j=e^{-2gj}$. In (12) the fixed-design
+$\delta_j$ is exponentially small. The passive comparison then
+gives $R_j^{\rm pass}=R(cM_jw_j)+O(e^{-a j})$ for some $a>0$.
+The floor changes $M_jw_j$ by at most $w_j$. Taylor expansion at
+$cT>0$ gives
+
+$$
+R_j^{\rm pass}-R(cT)=\frac{cR'(cT)}j+O(j^{-2}),\qquad
+R'(s)=-\frac{e^{-s/8}}{4\sqrt{2\pi s}}.
+\tag{19}
+$$
+
+Thus the gain from $R(cT)$ divided by $\alpha_j$ tends to $+\infty$
+for either policy class, with leading term $-cR'(cT)j$. Replacing
+$T+1/j$ by $T-1/j$ for all sufficiently large $j$ makes it diverge
+to $-\infty$. In both rows the work and noise laws remain those of
+the physical experiment and $M_jw_j\to T$. $\square$
+

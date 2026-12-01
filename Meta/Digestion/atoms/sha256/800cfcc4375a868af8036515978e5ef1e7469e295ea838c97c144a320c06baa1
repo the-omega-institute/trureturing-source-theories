@@ -1,0 +1,58 @@
+## 6. Sources and verification
+
+The open-anchor research workspace supplies the underlying two-window
+problem (Direction 8). The reduction and thermostat, the Gibbs refresh
+and sampling, and the derivation of the impulse work and its units
+come from the three model notes below. The derivation of work is in
+§§1–2 of the actual-work note.
+[Two-rotor reduction and heat memory](../noether-two-rotor-reduced-heat-memory-20261119.txt) ·
+[Sampled Gaussian rotor decision](../rotor-memory-sampled-gaussian-decision.txt) ·
+[Actual work feedback](../rotor-actual-work-feedback/proof.txt)
+
+The physical lattice and its critical harmonics come from the
+singular-noise decision note and §§1–2 of the unrestricted
+Pell feedback note.
+[Pell singular-noise decision](../rotor-pell-singular-noise-decision.txt) ·
+[Unrestricted Pell chance feedback](../rotor-unrestricted-pell-chance-feedback/proof.txt)
+
+This companion adapts the December 1 joint proof and its separately
+prepared independent Codex CLI audit. The joint proof establishes
+the first-order theorem through the latent density comparison and
+the localized causal converse. The audit supplies sharper uniform
+estimates, exact simultaneous finite-row saturation, the explicit
+centering counterexample and the physical numerical replay. The
+replay was rerun during this preparation and reproduced the
+likelihood normalization and the coefficients of the worked example.
+[Joint proof](../theory-rotor-jacobi-20261201/rotor-joint-rare-work-proof.txt) ·
+[Independent audit](../rotor-joint-feedback-independent-20261201/audit.txt)
+
+The published Theory volume *Unified predictive geometry* treats
+symplectic reduction, Gibbs prediction and hidden-memory risk in
+§§2 and 5. In particular Theorem 5.2 concerns conditional mean-square
+risk of a positive-definite quadratic Hamiltonian system with a
+linear readout. The present benchmark is binary Bayes error for
+wrapped observations of an OU thermostat, including a choice between
+Gibbs refresh and continuation and a signed-work chance constraint.
+The volume on native long-time phase diffusion uses a conditional
+Gaussian periodization in Theorem 58.2, equation (58.3), with a
+different hidden height and observation law. These give published
+precedents for the physical motivation and the wrapping step.
+The actual rotor law and signed-work proof are derived above, giving
+an independently stated companion with its own append anchor.
+[Unified predictive geometry, §2](https://github.com/the-omega-institute/trureturing-source-theories/blob/2c95b12a079b115718d0e5a9f7efa491c6195e1f/docs/develop/theory/SYMPLECTIC_PREDICTIVE_COMPLETION.md#sec-predictive) ·
+[Unified predictive geometry, §5](https://github.com/the-omega-institute/trureturing-source-theories/blob/2c95b12a079b115718d0e5a9f7efa491c6195e1f/docs/develop/theory/SYMPLECTIC_PREDICTIVE_COMPLETION.md#sec-correlation) ·
+[Native long-time phase diffusion, §58](https://github.com/the-omega-institute/trureturing-source-theories/blob/2c95b12a079b115718d0e5a9f7efa491c6195e1f/docs/develop/theory/FIB_NATIVE_LONG_TIME_PHASE_DIFFUSION.md#58-the-finite-wrapped-sample-experiment-and-an-attained-upper-bound)
+
+The main trureturing sources identify the matching Fourier convention.
+The matrix Gaussian result is
+$\mathrm{MatrixGaussian.poisson\_gaussian}$ and the coordinate
+periodization result is $\mathrm{CoordinatePoisson.tsum\_eq\_tsum\_integral}$.
+Theorem 3.1 and Proposition 4.1 are prose proofs derived from the
+workspace research. Their scope is strict exceedance at zero work
+threshold and first order in the joint tolerance. The $\alpha^5$
+term in the rare-chance stopping note belongs to the Brownian
+problem after taking the physical limit at fixed tolerance.
+[Matrix Gaussian Poisson](https://github.com/the-omega-institute/trureturing/blob/2ff121e1d694ee5bf0fd1d60ff44ab6df916713f/D5/S3/Fourier/MatrixGaussianPoisson.lean) ·
+[Coordinate Poisson](https://github.com/the-omega-institute/trureturing/blob/2ff121e1d694ee5bf0fd1d60ff44ab6df916713f/D5/S3/Fourier/CoordinatePoisson.lean) ·
+[Ordered rare-chance stopping](../rotor-pell-rare-chance-sharp/proof.txt)
+

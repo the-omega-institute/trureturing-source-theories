@@ -1,0 +1,28 @@
+**Definition 1.2 (Policies, risk and chance budgets).** A single arm
+$h\in\{0,1\}$ governs the entire row, with equal prior probabilities.
+Conditional on the arm, all runs have fresh independent preparations,
+driving noises and position errors. A single causal policy uses any
+observed history, including $(U_i,Y_{1,i})$ on the current run, and
+independent randomization. It chooses $x_i$ before $Y_{2,i}$ and sees
+only the wrapped position records and its own choices and
+randomization. The Bayes risk is the probability of a wrong arm
+decision. An observation-independent schedule fixes all actions by
+a seed independent of the physical observations, with the seed
+available to the decoder. The run cap is the deterministic integer
+$M_j$. The two constraints are
+
+$$
+\mathbb P_0(W_{\rm tot}>0)\le\alpha_j,\qquad
+\mathbb P_1(W_{\rm tot}>0)\le\alpha_j.                         \tag{5}
+$$
+
+Denote by $R_j^{\rm pass}$ the exact Bayes error of $M_j$ zero-kick
+runs. Write $R_j^{\rm fb}$ and $R_j^{\rm ind}$ for the infima under
+(5) for the causal policies and observation-independent schedules,
+respectively. For the converse a shorter rule can be padded with zero
+kicks and its decoder given the extra observations. We can also
+reveal the independent seed realizing the action kernels as
+measurable decision functions of the observed history and independent
+uniforms. Both disclosures can only decrease risk. The attaining
+controllers use an available independent Haar readout and the Bayes decoder.
+

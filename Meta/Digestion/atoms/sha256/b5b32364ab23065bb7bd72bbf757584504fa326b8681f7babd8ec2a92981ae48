@@ -1,0 +1,31 @@
+**Definition 2.1 (Design and rate).** For a lattice point
+$z\in\mathbb Z[\sqrt 2]$ with real embeddings $(u,v)$ define
+$\mathfrak q_r(z)=ru^2+r^{-1}v^2$. The designs and amplitude coefficients
+are as follows.
+
+- For fixed $r_j=r\in[1,L^2]\setminus\{L\}$ use $S=\{k\}$ with $k=0$
+  for $r<L$ and $k=-1$ for $r>L$. Set $\mu=\mathfrak q_r(L^k)$ and $a_k=1$.
+- For $r_j=L\exp(\zeta/j+o(j^{-1}))$ with $\zeta\in\mathbb R$ fixed,
+  use $S=\{0,-1\}$, $\mu=2\sqrt2$, $a_0=e^{-g\zeta}$ and
+  $a_{-1}=e^{g\zeta}$. The exact tie $r_j=L$ uses $\zeta=0$.
+
+Set $A_j=e^{-gj\mu/2}$ and $w_j=A_j^2$, with the specified fixed
+$\mu$ also used in the moving tie. Define
+
+$$
+\begin{aligned}
+\eta_k&=\exp\!\left(-g\kappa L L^{-2k}/\Delta^2\right),&
+\omega_k&=2\pi\sqrt\kappa\, L L^{-k}/\Delta,\\
+F(q)&=2\sum_{k\in S}a_k^2
+       \left[1+\eta_k^2-2\eta_k\cos(\omega_k\sqrt q)\right],
+       &&0\le q\le b,\\
+c&=F(0),& d&=\max_{0\le q\le b}F(q).
+\end{aligned}                                                \tag{6}
+$$
+
+At the tie the same physical kick enters both phase terms. Off tie a
+maximizer is $q^\dagger=\min(b,\pi^2/\omega_k^2)$. In all cases
+$0<c<d$ since $0<\eta_k<1$ and the right derivative
+$F'(0)=2\sum_{k\in S}a_k^2\eta_k\omega_k^2$ is positive. Any
+maximizer $q^\dagger$ is positive.
+

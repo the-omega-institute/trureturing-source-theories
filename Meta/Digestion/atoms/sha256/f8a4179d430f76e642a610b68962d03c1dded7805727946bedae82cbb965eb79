@@ -1,0 +1,43 @@
+**Example 5.1 (A strict gain with realized work).** Take $P=0$,
+$\beta=2$, $c_0=1$, $r=1$ and
+
+$$
+\kappa=\frac{\Delta^2\log 2}{gL},\qquad
+b=\frac{\pi^2}{L\log 2},\qquad
+\gamma_j=\frac{1-e^{-1}}{\sqrt\kappa}L^j .
+\tag{20}
+$$
+
+Then $\sigma=1/2$, the physical windows have length $1/\gamma_j$,
+and (2) gives $K_j=\kappa L^{-2j}$ and
+$V_j=2e^{-1}\gamma_j^{-2}$. For this design the smaller eigenvalue
+of $\Sigma_j$ is $(1+(L')^2)jL^{-2j}$ for $j\ge1$. The inequality
+$2e^{-1}\kappa/(1-e^{-1})^2<1+(L')^2$ gives $\Gamma_j\succ0$
+already at $j=1$. Use the position errors in Definition 1.1
+with $E_0\sim N(0,1)$. The maximal-rate kick adds
+$\sqrt b/2$ to $p_1$ and subtracts it from $p_2$. Its physical signed
+work is $(b+2\sqrt b\,Z)/4$ in both arms.
+
+The single off-tie harmonic has $\eta_0=1/2$ and
+$\omega_0^2=L\log 2$. Thus $\omega_0\sqrt b=\pi$,
+$q^\dagger=b\approx5.89791621872557$, $c=1/2$, $d=9/2$ and
+$u_*=\log 9\approx2.19722457733622$. For the horizon $T=2\log9$,
+take $M_j=\lfloor 2\log9/w_j\rfloor$. Feedback looks for the
+balanced near-zero likelihood event after
+$\lfloor\log9/w_j\rfloor$ passive runs and uses the remaining runs
+for the constant kick if accepted. The observation-independent
+policy draws its activation coin before the row. The two gain
+coefficients are
+
+$$
+\begin{aligned}
+G(\log9)  &\approx0.242163998265850,\\
+G(2\log9) &\approx0.216208127589816,\\
+G(\log9)-G(2\log9)&\approx0.025955870676034 .
+\end{aligned}
+$$
+
+Both rules saturate the two separate budgets for all sufficiently
+large rows. For the same physical parameters and $T=\log9$ the
+time-zero coin attains the common coefficient $G(\log9)$.
+

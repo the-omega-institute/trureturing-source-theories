@@ -1,0 +1,19 @@
+**Example 5.2 (The two physical modes at the tie).** Keep the
+parameters in (20) and set $r_j=L$. At $j=3$ the sign pairs
+corresponding to $1$ and $L^{-1}$ are $\pm(5,12)$ and
+$\pm(12,29)$, as follows by substituting into
+$z=(-L)^j(n-mL)$. They have different second frequencies.
+In the limiting rate $\eta_{-1}=2^{-L^2}$ and
+$\omega_{-1}=L\omega_0$. The passive coefficient at the exact
+tie is
+
+$$
+c=2\big[(1-1/2)^2+(1-2^{-L^2})^2\big]\approx2.430226536146 .
+$$
+
+At a moving tie this becomes
+$2[e^{-2g\zeta}(1-1/2)^2+e^{2g\zeta}(1-2^{-L^2})^2]$.
+The two phases cannot both be odd multiples of $\pi$ because
+their ratio is the irrational number $L$. The cap optimization
+in (6) uses the whole two-term function.
+
