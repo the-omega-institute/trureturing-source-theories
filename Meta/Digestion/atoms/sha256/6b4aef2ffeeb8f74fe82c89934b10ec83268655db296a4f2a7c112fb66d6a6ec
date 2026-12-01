@@ -1,0 +1,4 @@
+# Exact finite-data aliases for scalar Euclidean Neumann diffusion
+
+For every prescribed finite schedule of heat ages and positive real Laplace-shift jets, there are two smooth scalar diffusions on one domain in $\mathbb R^3$ that agree on every measured port matrix and differ at DC. They use the same normalized flux profiles, the same temperature averages and the same total heat capacity. The proof gives a full symmetric-matrix Jacobian and attains exact equality at positive tube radius. This manuscript gives an ordinary mathematical proof based on the original construction and a separate independent audit. Corrections and extensions may be appended after the final anchor.
+

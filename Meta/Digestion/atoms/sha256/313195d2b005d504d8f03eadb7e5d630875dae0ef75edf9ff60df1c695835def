@@ -1,0 +1,23 @@
+## 2. Loaded forms and the constant mode
+
+Use the forms $a(u,v)=\int\kappa\nabla u\cdot\nabla\overline v$ and $b(u,v)=\int\rho u\overline v$ on $V=H^1(\Omega_\varepsilon)$. On a finite metric graph, use edgewise integrals with conductivities $c_e$ and capacities $\tau c_e$ on continuous edgewise $H^1$ functions, and take $C$ to be evaluation at the marked vertices. In each case the norm is $(a(u,u)+b(u,u))^{1/2}$ and the embedding into the mass space is dense and compact, by the usual Sobolev compact embedding on the domain or on each of the finitely many intervals. The trace or endpoint inequality bounds $C$ on $V$. The nonnegative self-adjoint mass-space operator $A$ associated to the closed energy form has constants as its kernel, since zero energy forces constancy and the geometry is connected. Truncation to $[0,1]$ decreases energy and preserves the form domain, so the homogeneous semigroup is Markov and conservative.
+
+The weak loaded equation is $(a+s b)(u,v)=I\cdot\overline{Cv}$. With $U=C(A+1)^{-1/2}$, form representation and the spectral theorem give
+
+$$
+R(s)=U(A+1)(A+s)^{-1}U^\ast,\qquad
+H(t)=U(A+1)e^{-tA}U^\ast. \tag{1}
+$$
+
+In a mass-orthonormal eigenbasis with eigenpairs $(\phi,\lambda)$, the impulse gives spectral coefficients $I\cdot\overline{C\phi}$. Divided by $(1+\lambda)^{1/2}$ these coefficients are square summable since the load is in $V^\ast$. Propagation by $e^{-t\lambda}$ gives an element of $V$ at each positive time. Convolution against a time-dependent input gives the zero-initial-value weak forced equation coefficientwise. Diagonal Tonelli with the finite positive spectral measures of $U^\ast$, followed by polarization, gives $\int_0^\infty e^{-st}H(t)\,dt=R(s)$ for real $s>0$ and local integrability at $t=0$.
+
+The normalized constant is $1/\sqrt{C_\ast}$ and $C1=\mathbf 1$. Its contribution to $R(s)$ is exactly $\mathbf 1\mathbf 1^\top/(sC_\ast)$. On the orthogonal complement there is a spectral gap and $(1+\lambda)/\lambda$ is bounded, giving the regular part $B$. Write $L(u)=b(u,1)$. Stabilize the energy with the form
+
+$$
+a^\sharp(u,v)=a(u,v)+L(u)L(\overline v)/C_\ast.
+$$
+
+For real coefficients the second factor is $\overline{L(v)}$. Writing it as $L(\overline v)$ also specifies the holomorphic extension in the coefficients. Testing the stabilized equation with $1$ gives $L(u)=\mathbf 1^\top I$. After subtracting the constant $(\mathbf 1^\top I)/C_\ast$, the solution is mass-mean-zero and solves the DC equation with load $I\cdot\overline{Cv}-(\mathbf 1^\top I)L(\overline v)/C_\ast$. Therefore the stabilized response is $B+\mathbf 1\mathbf 1^\top/C_\ast$. This prescription extends $B$ holomorphically when the stabilized equation remains coercive and the total capacity stays fixed.
+
+For real models the matrices are symmetric by real spectral calculus. At $s>0$, $R(s)$ is positive definite because the load functionals are independent and the response quadratic is the positive loaded form evaluated on the solution. For the graph, continuous piecewise linear tests can prescribe port values independently. On the domain, smooth tests equal to one near one profile support and zero near the others give the same independence. Testing the balanced DC equation with its solution yields positive definiteness of the compression of $B$ to $\mathbf 1^\perp$.
+

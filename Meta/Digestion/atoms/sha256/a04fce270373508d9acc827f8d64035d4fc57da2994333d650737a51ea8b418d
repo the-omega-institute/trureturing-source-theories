@@ -1,0 +1,31 @@
+## 5. Smooth embedding, windows and capacity
+
+Subdivide loops into triangles, place the finitely many vertices in general position in $\mathbb R^3$ and join by segments. Segments with disjoint endpoint pairs are skew and incident directions are distinct. Scale the drawing until every length is shorter than its assigned graph length. On each open edge select a ball meeting the drawing only in an interior straight piece. In the ball add a transverse smooth oscillation with a compact cutoff equal to one on a subinterval. Its length for fixed nonzero small amplitude is unbounded with frequency, by integrating the absolute transverse derivative on that subinterval. The longitudinal coordinate stays strictly increasing, and the support and amplitude can keep the modified piece in the ball. With frequency fixed sufficiently large, continuous variation of amplitude realizes the assigned length. This gives fixed embedded smooth arcs, straight at the ends, with bounded curvature.
+
+At a vertex of degree at least two use a reference ball of radius $R$ with outward cylinders of radius one along the unit incident rays $d$. For two rays $d,d'$ meeting at angle $\alpha>0$ and $z,z'\ge0$,
+
+$$
+|zd-z'd'|^2=(z-z')^2\cos^2(\alpha/2)+(z+z')^2\sin^2(\alpha/2).
+$$
+
+Choose $R$ large enough to separate the cylinders outside the ball and their seam neighborhoods. In axial coordinates $zd+y$, $y\perp d$, the seam is at $z=\sqrt{R^2-1}$. Replace the squared radial boundary $\max(R^2-z^2,1)$ in that neighborhood by
+
+$$
+\tfrac12\big(R^2-z^2+1+\psi(R^2-z^2-1)\big),
+$$
+
+where $\psi$ is the convolution of $|\cdot|$ with an even nonnegative smooth unit-integral function supported in a small interval. It equals $|\cdot|$ outside the interval, is at least $|\cdot|$ everywhere, and the squared radius stays positive at the seam. The exterior matches the sphere and each cylinder smoothly outside the seam region. Cut all cylinders at axial coordinate $A_v>R+2$, increasing it if needed for separation. The room is connected and Lipschitz including its cut faces, and smooth on its exterior away from the right-angle cut rims.
+
+At a lead tip use the reference cap $F(|y|^2)+G(-z)<1$ before cutting. Choose smooth $F$ zero for $|y|^2\le1/4$, with $F(1)=1$ and $F'(r)>0$ for $r>1/4$, and $G$ zero for arguments $\le0$, with $G(1)=1$ and $G'(r)>0$ for $r>0$. For example, integrate smooth functions flat at their thresholds and strictly positive to the right, then normalize. The defining level has nonzero gradient since either $G$ contributes a nonzero axial derivative or $F$ contributes a nonzero transverse one at $|y|>0$. This gives a planar disk $z=-1$, $|y|<1/2$ and a straight cylinder for $z>0$, cut at some $A_v>1$.
+
+Scale each reference room by $\varepsilon$ about its vertex and trim the incident arc by $A_v\varepsilon$ at that end, in its straight segment. Take the normal disk tube of radius $\varepsilon$ along each trimmed arc. For sufficiently small $\varepsilon$, normal coordinates are embedded by local invertibility and by compact separation of nonlocal pairs on each fixed arc. Distinct compact arc pieces away from the vertices have positive separation. Near a vertex the ray inequality separates outward pieces once $A_v\sin(\alpha/2)$ exceeds the reference cross-section radii. The portions beyond $A_v\varepsilon$ lie past the rounded ball, and the room on the same ray ends at its full perpendicular interface disk. Thus the only joins are the designated disks. These disks are internal interfaces and the exterior continues as the same straight cylinder on both sides. The glued domain is smooth, bounded and connected. Choose a window in each planar cap disk and a smooth nonnegative reference bump of integral one supported inside it. The scaled profile is $g_i(v_i+\varepsilon z)=\varepsilon^{-2}g_i^{\rm ref}(z)$ on its support. Its flux measure is non-atomic and has integral one for every positive radius.
+
+Let $A_\varepsilon=\pi\varepsilon^2$ and $d\nu=dx/A_\varepsilon$. Use provisional conductivity $c^0=c_e(x)$ on each tube. In a room take a smooth convex interpolation of the incident coefficients, with weights equal to their corresponding edge indicators near the separated cuts. The tip room has coefficient $c_{\rm lead}$ throughout. The common collars make the provisional coefficient smooth across the joins. The normalized volume of each tube is $L_e+O(\varepsilon)$, where $L_e$ is its graph length, and each room has normalized volume $O(\varepsilon)$. Thus $\int\tau c^0\,d\nu=C_\ast+O(\varepsilon)$ uniformly on the complex polydisk. Take a fixed nonnegative nonzero longitudinal bump $\chi$ on a core edge, supported away from the joins and constant on each disk section. Its normalized integral stays bounded and bounded away from zero. Set
+
+$$
+c=c^0+\frac{(C_\ast-\int\tau c^0\,d\nu)\chi}{\tau\int\chi\,d\nu},
+\qquad \kappa=c/A_\varepsilon,\qquad \rho=\tau\kappa. \tag{6}
+$$
+
+The correction is affine in $x$ and uniformly $O(\varepsilon)$. The real coefficients $c$ stay in a fixed positive box on a common small neighborhood. The capacity is exactly $C_\ast$, and the coefficients on the caps are independent of $x$. The normalized-volume forms with $c,\tau c$ are exactly the physical forms with $\kappa,\rho$ and Lebesgue volume.
+

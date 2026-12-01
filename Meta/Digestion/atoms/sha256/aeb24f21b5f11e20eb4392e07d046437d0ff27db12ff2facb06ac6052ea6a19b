@@ -1,0 +1,27 @@
+## 4. Complex form estimates and positive leads
+
+Use the real reference energy-plus-mass norms at $x_\ast$. Take a sector $|\arg s|\le\theta_0<\pi$ with $|s|\ge s_{\min}>0$, where $s_{\min}$ can be chosen below all specified shifts when there are any. The real part of the reference loaded form on $(u,u)$ after rotation by $e^{-i\arg(s)/2}$ is at least
+
+$$
+\cos(\theta_0/2)\big(a_{\rm ref}(u,u)+|s|b_{\rm ref}(u,u)\big).
+$$
+
+The coefficients in the graph and tube constructions are affine in $x$. On a small complex polydisk about $x_\ast$, their relative changes from the reference are uniformly bounded by a constant $\eta$ that can be made arbitrarily small. The change in the rotated form is bounded by $\eta(a_{\rm ref}(u,u)+|s|b_{\rm ref}(u,u))$ on $(u,u)$. The conjugation is in the test argument only. Complex Lax–Milgram gives a uniformly bounded inverse from the form dual to the form domain, using $|s|\ge s_{\min}$. The inverse-operator series gives local holomorphy in $x,s$. For the stabilized form it suffices to prove that $a_{\rm ref}+|L_{\rm ref}|^2/C_\ast$ uniformly controls the squared reference norm. Indeed, $|L_x(u)-L_{\rm ref}(u)|\le\eta\sqrt{C_\ast}\|u\|_V$ by mass Cauchy–Schwarz, so the stabilized perturbation is small in bounded form norm too.
+
+As $\ell\downarrow0$, the core reference norms are uniformly equivalent to those at $\ell=0$. On a lead the difference from the core endpoint value is at most $\sqrt{\ell/c_{\rm lead}}\sqrt{a_{\rm ref}(u,u)}$. The core trace bound then gives uniformly bounded tip functionals, and the lead mass norm is at most $C\sqrt\ell\|u\|_V$. Along any simple graph path of uniformly bounded weighted length $\sum_e L_e/c_e$, temperature differences are bounded by $C\sqrt{a_{\rm ref}(u,u)}$ by Cauchy–Schwarz. Averaging with respect to the mass from a fixed core vertex and using $C_\ast$ yields uniform control of the full form norm by the stabilized reference form.
+
+For load $I$, restrict the loaded solution $u_\ell$ to the core and test with a core function extended constantly along the leads. The lead energy vanishes and the lead mass pairing is $O(\ell)\|u_\ell\|_V\|v\|_V$ by the two lead mass bounds. The core coefficient change is $O(\ell)$, and the load on extended tests is exactly the core load. For the stabilized comparison, each mean changes by $O(\ell)$ in the relevant dual norm under restriction or constant extension, by the same mass estimates and the core coefficient change. Coercivity gives $\|u_\ell\|_V\le C\|I\|$. Comparing with the zero-lead solution and returning from the core endpoints to the tips therefore gives, on the common polydisk and sector,
+
+$$
+\|R_\ell(s,x)-R_0(s,x)\|\le C\sqrt\ell(1+|s|),
+\qquad \|B_\ell(x)-B_0(x)\|\le C\sqrt\ell . \tag{4}
+$$
+
+For heat take $\pi/2<\theta_0<\pi$ and orient the contour $\mathcal C$ inward on the ray of angle $-\theta_0$ to radius $s_{\min}$, along the arc through the positive real axis, and outward on the ray of angle $+\theta_0$. For a real model,
+
+$$
+H(t)=\frac{1}{2\pi i}\int_{\mathcal C}e^{st}R(s)\,ds. \tag{5}
+$$
+
+In (1), $|s+\lambda|\ge\cos(\theta_0/2)(|s|+\lambda)$ for $\lambda\ge0$, so $(1+\lambda)/|s+\lambda|$ is uniformly bounded on the contour. Fubini is justified by the finite spectral measures of $U^\ast$ and exponential ray decay. For fixed $\lambda$, closing on a large left arc encloses $-\lambda$, including zero when $\lambda=0$, and gives the scalar inverse Laplace integral $e^{-\lambda t}$. The uniform loaded form and port bounds continue (5) holomorphically in $x$. The ray weight integrates the factor $1+|s|$ in (4) at every prescribed age. Cauchy estimates in $x$ on a smaller polydisk and in $s$ on disks around each $s_l$ now give convergence of the tuple including $B$ in $C^1$ in the real parameters as $\ell\downarrow0$. Fix $\ell>0$ small enough that its joint derivative at $x_\ast$ remains invertible. Denote this graph by $\Gamma$ and its tuple by $Y_\Gamma$.
+

@@ -1,0 +1,5 @@
+source_id = "scalar-euclidean-neumann-finite-data-alias"
+path = "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
