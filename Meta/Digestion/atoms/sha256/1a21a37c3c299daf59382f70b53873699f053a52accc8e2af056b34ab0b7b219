@@ -1,0 +1,26 @@
+**Theorem 1 (Deterministic Smith–CSS obstruction).** For each integer $k\ge2$, take the scalar mixed-relator realization of [3, Theorem 5] and [4, Section 9] with prime $3$, the bare cap-55 mask $G$, the two prescribed connector words at heights $6$ and $7$, and one remaining word at each successive height, ending with the terminal word at $L=k+23$. Denote this complex by $X_k$ and its triangle count by $F_k$. There is a connected ten-sheet cochain $\alpha_k$ on $X_k$ such that
+
+$$
+\delta_{X_k}(\alpha_k)=\frac1{F_k},\qquad
+D_{X_k}(\alpha_k)\ge\frac{(k+2)L}{3F_k},\qquad
+h_1(X_k,\mathrm{Sym})\le\frac3{(k+2)L}.
+\tag{1}
+$$
+
+The cochain is flat on every triangle except one private triangle of the terminal disc, where its holonomy is a fixed-point-free involution. Its first factor on $\{1,2,3,4,5\}\times\mathbb Z/2$ is the prescribed flat $A_5$ connection. The full complex satisfies
+
+$$
+H_1(X_k;\mathbb Z)=\mathbb Z/(3^k)\,[u],\qquad
+[z]=3^{k-1}H(z)[u]\quad(z\in Z_1(G;\mathbb Z)),
+\tag{2}
+$$
+
+where $H$ is the scalar gain of the mask. Its edge CSS code encodes one qutrit and corrects erasure of the 94 mask edges. The scalar 55-query cap of [3, Theorem 7.1] applies to this mask. With the actual triangles counted without multiplicities,
+
+$$
+2(98+4k)L\le F_k\le20k^2+548k+12107\le140(k+2)L.
+\tag{3}
+$$
+
+In particular $\delta_{X_k}(\alpha_k)\to0$ and $D_{X_k}(\alpha_k)\ge1/420$. Every linear repair constant on $X_k$ is at least $(k+2)(k+23)/3$. More generally the family admits no common rate function tending to zero at zero.
+

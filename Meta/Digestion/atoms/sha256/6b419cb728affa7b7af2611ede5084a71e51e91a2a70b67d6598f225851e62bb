@@ -1,0 +1,4 @@
+## Abstract
+
+For the scalar Smith realization of the cap-55 shared-edge mask at prime $3$, we construct a connected ten-sheet permutation cochain with curvature supported on one triangle. Its distance from every flat permutation cochain, allowing arbitrary target sheet counts and vertex frames, stays bounded below as the Smith exponent increases. The construction retains the integral mask classes, correctability of the original CSS erasure and the prescribed surjective flat $A_5$ connection as its first permutation factor. The obstruction is quantitative on the actual simplicial realization, using disjoint copies of the Smith generators and their odd-order constraints. It establishes a deterministic failure of uniform permutation cocycle stability.
+
