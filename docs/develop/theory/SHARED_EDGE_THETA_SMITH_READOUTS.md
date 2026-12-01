@@ -462,3 +462,209 @@ verify_confirmed()
 The reserved-row schedule and the five-row support analysis are from the December 1, 2026 research proof `smith-double-triangle-screen-20261201/proof.txt` (SHA-256 `035ead9375303b64f52b9d9a9d92e8e7873f66f012601e504211103dc6cb3e4a`). The triangle policy and confirmed-state enumeration develop the November 26 research packet `mask-bare-triangle-four-error-exact` (proof SHA-256 `350c4f16a10639b0dc435a0d1ec845499c708ae4b905d9fb301207e8f248dcb2`). The cap-13 rule and the lower witnesses come from Theorem 3. The December 1 independent audit replayed the 105 ordinary and confirmed symbolic starting states and the signed triangle policy. Its separate exact checks over $\mathbb Z/9$ used both unit and nonunit differences. The general cap is a proof result. The scope here is the scalar readout on the five-edge bare source, with finite residue enumeration for candidate tests.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Oriented heat returns on the cap-55 mask
+
+**Theorem 9.1 (Two returns and sharp short-time error scale).** Fix an odd prime $p$, $k\ge2$, and $c=p^{k-1}$. Use the scalar mixed-relator realization of Theorem 5 on the physical mask of Theorem 7.1, with the two marked connectors and empty cylinder levels specified below. For every fixed assignment of positive finite symmetric conductances to the full one-skeleton, two collocated heat returns at the oriented root $r=a^+$, at times $h$ and $2h$, determine the prescribed oriented $A_5$ five-cycle class. More precisely, there are $h_0,c_0,C_0>0$ for this weighted complex such that, for every $0<h\le h_0$, the same pair of queries succeeds under additive operator-norm error $\varepsilon\le c_0h^{11}$ per block. If $\varepsilon\ge C_0h^{11}$, the two classes admit identical replies at every vertex and every time in $(0,2h]$, including with the whole residue word supplied. Exact returns have minimum worst-case budget two, also for measurable private randomized strategies with pointwise zero error. In a correct deterministic strategy every realized branch queries the root at least twice.
+
+*Physical mask and placement.* The bare source has the rows $ab,ac,cb,ad,db$, oriented from $a$ to $b$ along the shared edge and both detours. Each row has the four paths $U,P,L,Q$ of lengths $(4,5,4,5)$ in the upper, upper, lower and lower layers. The mask consists of their 90 actual horizontal segments and the four actual verticals oriented from minus to plus. Mark the first oriented segment of every $U$ and $Q$ with scalar gain one. The two based circuits used for holonomy are $s=U_{ab}P_{ab}^{-1}$ and $v$, which goes down the vertical at $a$, follows $Q_{ac}L_{ac}^{-1}$ and returns up the same vertical. Their integral chains are $U_{ab}-P_{ab}$ and $Q_{ac}-L_{ac}$. Removing the positive marked segment from each connector leaves two disjoint trees. Together with the vertical at $a$ they form a gain-zero forest. Extend it to a gain-zero spanning tree using connectivity from the $P,L$ paths, the verticals and the remaining $U,Q$ tails. Then $s,v$ are the based fundamental circuits of the two removed chords.
+
+Start the anchor path of Theorem 5 at $r$ and write $u'$ for the stage-$(k-1)$ circle based along the tree. The two gain-one circuits replace their basic relations by
+
+$$
+(sv)^2s^{-3}(u')^{-1},\qquad s^3v^{-5}(u')^2.
+$$
+
+Put their word discs at cylinder heights 6 and 7 and the other word discs at distinct heights at least 8. Use the graph cylinder over the extended bottom graph $\Gamma$ with the strip-and-ear discs of Theorem 5. Each projected cylinder edge traverses at most one bottom edge. Both physical layers belong to the bottom graph, so $a^+,a^-$ each have cylinder height zero.
+
+The mixed words have exponent columns $(-1,2)$ and $(3,-5)$ on $s,v$, with determinant $-1$. Together with the displayed $u'$ coefficients they give $[s]=[v]=[u']$. The other mask chords eliminate against their gains times $[u']$. The digit-stage unit pivots and the final cap give $[u']=c[u]$ and $H_1(X;\mathbb Z)=\mathbb Z/(p^k)$ on $[u]$. Both marked circuits have zero source totals and the same nonzero Smith mark of order $p$. The entire mask has zero image in $H_1(X;\mathbb F_p)$, and the off-mask circle $u$ generates that group. Consequently the edge CSS code of Theorem 5 corrects erasure of the original 94 coordinates and encodes one qupit. Indeed a centralizing $Z$ operator supported on the mask represents zero in field homology, and a centralizing $X$ operator there evaluates to zero on the off-mask generator and hence represents zero in field cohomology.
+
+*Connection and observations.* With right-to-left permutation composition put $S=(135)$ and $T=S^{-1}(12)(34)=(1\,2\,5\,3\,4)$ on the two oriented chords, and identity on every other bottom edge. These transport labels are separate from the scalar gains. The orders of $S,T,ST$ are $3,5,2$, so both mixed words and all other relators have identity transport. The identity $(TS)^2=1$ gives the same check when a walk is multiplied in traversal order on column vectors. The subgroup generated by $S,T$ has order divisible by $30$ in $A_5$. An index-two subgroup would induce a quotient of order two, which kills every 3-cycle and hence all of $A_5$. Thus the based holonomy is surjective.
+
+Use the bottom transports pulled back under cylinder projection, giving identity on the height edges. On each abstract rim polygon copy the prefix transport of its $i$th occurrence to the private strip vertex $z_i$. The trivial rim product makes these prefix frames cyclically consistent, and transports across the disc are the differences of the endpoint frames. This gives identity on all triangles. Repetition of a rim vertex causes no edge-label conflict because the two cylinder neighbors of a private strip vertex are consecutive, distinct rim vertices, and private vertices from different occurrences remain distinct.
+
+Represent each permutation by $P_ge_i=e_{g(i)}$ on $\mathbb R^5$ and restrict to $V=\{x\in\mathbb R^5:\sum_i x_i=0\}$ with its Euclidean metric, oriented by $b_i=e_i-e_5$ for $1\le i\le4$. Use the same notation for the restricted operators. The two inputs are the connection just constructed and its simultaneous conjugate by the restriction $Q$ of one fixed odd permutation. Its determinant on $V$ is $-1$. Both inputs use the same complex, vertex masses and conductances. The target is the $A_5$ conjugacy class of the five-cycle on $v$, with these classes identified using the reference orientation.
+
+At $r$ a block is recorded in an unknown oriented orthonormal frame, with coordinate change in $\mathrm{SO}(4)$. At every other vertex the coordinate change can be any member of $\mathrm O(4)$, independently at each vertex. Each vertex uses one stationary frame for all times and for both injection and observation. A heat query returns a single full $4\times4$ diagonal block at one vertex and one positive time. A residue query reads one signed physical coordinate of a word modulo $p^k$ which differs from the honest circulation on at most four coordinates. Every pair of honest circulation and admissible substituted word can accompany either connection and any allowed frames. The frames, scalar input and static substituted word are fixed before any private seed. The error lower bound below uses one fixed admissible reading for each vertex and time. The recovery guarantee holds with arbitrary admissible errors on the queried blocks.
+
+*First return coefficients.* For the transport $U_{yx}$ from $x$ to $y$ and edge conductance $w_{xy}=w_{yx}>0$, use unit vertex masses and the Laplacian
+
+$$
+L_{xx}=d_x I,\qquad d_x=\sum_{y\sim x}w_{xy},\qquad L_{yx}=-w_{xy}U_{yx}\quad(x\sim y).
+$$
+
+Its quadratic form is the sum of $w_{xy}\|f_y-U_{yx}f_x\|^2$ over unoriented edges, so $0\le L\le MI$ for $M=2\max_x d_x$. Set $B_x(t)=(e^{-tL})_{xx}$, $B(t)=B_r(t)$, and $C_j=((-L)^j)_{rr}$. Define $A=S+S^{\mathsf T}$ and $D_5=T+T^{\mathsf T}$ on $V$. The walk expansion gives
+
+$$
+\begin{aligned}
+C_j&\in\mathbb R I &&(0\le j\le8),\\
+C_9&\in\mathbb R I+\alpha A &&(\alpha>0),\\
+C_{10}&\in\operatorname{span}_{\mathbb R}\{I,A\},\\
+C_{11}&\in\operatorname{span}_{\mathbb R}\{I,A\}+\beta D_5 &&(\beta>0).
+\end{aligned}\tag{9.1}
+$$
+
+A move in a walk term carries its positive conductance and its transport. A hold carries $-d_x I$ with the degree taken in the full graph. A closed walk of at most eleven factors starting at height zero cannot reach height six, because its ascent and descent would cost at least twelve moves. Project to $\Gamma$, delete stationary projections and cancel backtracks. The transport is preserved. Each marked segment appearing after cancellation belongs to a full traversal of its horizontal path because the internal bottom vertices of the path have degree two. Anchor excursions have identity transport. The complete horizontal traversals project to a closed source walk with at most two row traversals, since each costs at least four moves. One traversal cannot close and two must traverse the same row in opposite directions. Reusing a marked path in reverse cancels its label. Thus the nonidentity terms through order eleven use only $S^{\pm1}$ or only $T^{\pm1}$.
+
+A traversal of $U_{ab}$ with its upper companion $P_{ab}$ costs nine, and a lower companion costs at least ten including the physical verticals. A traversal of $Q_{ac}$ requires five edges, at least four edges for its companion and at least two physical vertical moves from the upper root and back. The lower connector with the stem at $a$ and the rectangle with upper return along $U_{ac}$ attain eleven. Their bottom lifts, and the bottom lift of the upper connector at order nine, occur in the full expansion. At each first occurrence all factors are moves, so the coefficients there are strictly positive sums of conductance products. Reversal preserves the scalar factors, including any holds at later orders, and interchanges each label with its inverse. This proves (9.1).
+
+*Exact recovery.* For the commutator $[E,F]=EF-FE$, (9.1) gives
+
+$$
+[B(h),B(2h)]
+=\lambda h^{20}[A,D_5]+O(h^{21}),\qquad
+\lambda=\frac{(2^{11}-2^9)\alpha\beta}{9!\,11!}>0. \tag{9.2}
+$$
+
+All scalar terms commute and the first noncommuting terms pair orders nine and eleven. In the order $12,13,14,23,24,34$, direct multiplication of the permutation matrices gives the upper entries of $b_i^{\mathsf T}[A,D_5]b_j$ as $(-1,0,-4,-3,-3,-3)$ and those of $b_i^{\mathsf T}(T-T^{\mathsf T})b_j$ as $(-2,1,1,2,1,-2)$. Substituting in $K_{12}K_{34}-K_{13}K_{24}+K_{14}K_{23}$ gives Pfaffians $15$ and $5$. The Gram determinant of the $b_i$ is $5$, so the corresponding oriented orthonormal values are $3\sqrt5$ and $\sqrt5$.
+
+The Pfaffian of a skew form transforms by $\operatorname{Pf}(FKF^{\mathsf T})=\det(F)\operatorname{Pf}(K)$, by the top exterior power. The centralizer in $S_5$ of a five-cycle is its cyclic group of order five, which lies in $A_5$. Thus the $S_5$ class splits into two $A_5$ classes, distinguished by the sign of $\operatorname{Pf}(T-T^{\mathsf T})$ in this representation. Inversion preserves that sign in dimension four. Equation (9.2) gives
+
+$$
+\operatorname{Pf}([B(h),B(2h)])=3\sqrt5\,\lambda^2h^{40}+O(h^{41})
+$$
+
+on the reference connection and the opposite sign on its odd conjugate. The stationary root frame preserves the sign, so the two exact blocks recover the class for all sufficiently small positive $h$.
+
+*Perturbed returns.* Symmetrize each reply, subtract one fourth of its trace times $I$, then take the Pfaffian of their commutator. Symmetrization and trace removal give error at most $2\varepsilon$ per centered block, and scalar subtraction has no effect on the exact commutator. The spectral Taylor remainder after degree $j$ is bounded in norm by $(tM)^{j+1}/(j+1)!$. By (9.1) each exact centered block at $h$ or $2h$ has norm at most $K_0h^9$, where $K_0=2(2M)^9/9!$. The commutator error is at most $8K_0h^9\varepsilon+8\varepsilon^2$. Put $g=\lambda\sigma_{\min}([A,D_5])>0$ and take $0<h_0\le1$ so that the scaled exact commutator in (9.2) is within $g/4$ of its limit for $0<h\le h_0$. Choose $c_0>0$ with $8K_0c_0+8c_0^2\le g/4$. Under $\varepsilon\le c_0h^{11}$ the scaled measured commutator is within $g/2$ of the limit in the actual root frame and for the chosen hypothesis. The line segment between them is skew and invertible throughout, so the sign is preserved.
+
+*Matching error bound.* Choose one reflection $R_0$ in an eigenline of the symmetric matrix $A$. With identity frames on the reference input, take $R_0Q^{\mathsf T}$ at the root of the mirror and $Q^{\mathsf T}$ elsewhere. The nonroot blocks agree for all times. The two root blocks are $B(t)$ and $R_0B(t)R_0^{\mathsf T}$, whose Taylor polynomials through degree ten coincide by (9.1). Their difference has norm at most $2(tM)^{11}/11!$. At the root, use their midpoint as the common reply for every $0<t\le2h$. This incurs error at most $C_0h^{11}$ for $C_0=(2M)^{11}/11!$. These choices give the same whole stream before any queries or seed. The same honest current and static substituted word can accompany both streams. Thus arbitrary adaptive schedules in the window have identical observations for these two instances.
+
+*Exact lower bound.* An exact root return at any single time is real symmetric and has an odd eigenline reflection $R_1$ in its commutant. Given reference frames $F_x$, the mirror frames $F_xQ^{\mathsf T}$ away from the root match all nonroot data. The root frame $F_rR_1Q^{\mathsf T}$ matches the sole root reading and has determinant $+1$. For any deterministic transcript with at most one root query these choices reproduce that transcript on the other class, including all decisions and any interleaved scalar queries. Correctness therefore forces at least two root queries on every realized branch.
+
+For the randomized worst-case claim, fix a residue instance, including its static word. Draw the hidden frames independently with Haar laws on $\mathrm{SO}(4)$ at $r$ and $\mathrm O(4)$ elsewhere, independently of the private seed. The nonroot streams have the same joint law under the two classes. Given the seed and nonroot observations, the first root-query time is independent of its Haar frame. At any such time the symmetric blocks have the same $\mathrm{SO}(4)$ conjugation orbit by the reflection argument, so its reply also has the same conditional law. The stopped transcript up to the request for a second root query includes any earlier halt and its output. It has the same law under both classes. Pointwise zero error implies zero average error over frames. Since the targets differ, an earlier halt has probability zero under these distributions. In particular a uniform hard cap of one exact return is impossible.
+
+**Theorem 9.2 (Joint adaptive cap).** With unit cost for either a physical residue coordinate or a full collocated return block, the exact joint hard cap for the class and the Smith mark $cH$ is $57$. The same cap holds for the class paired with any one of $H$, the zero test of $H$ or the zero test of $cH$ in $\mathbb Z/(p^k)$. This holds also for measurable private randomized strategies with pointwise zero error. The cap is attained with bounded block errors at the recovery scale of Theorem 9.1.
+
+**Proof.** Use the 55 physical probes of Theorem 7.1 and the two returns of Theorem 9.1. For a deterministic lower bound, fix a connection and its frames. All exact heat answers are then fixed independently of the current and substituted word. Every realized branch spends at least two queries on root returns, so a cap of 56 would induce a scalar-only hard cap of 54 by simulating the heat replies. For a randomized strategy, use the exact Haar experiment above with a single reference connection. For each scalar instance the events of correctness, compliance with the hard cap and using at least two root returns have probability one. The set of scalar residue words and admissible static substitutions is finite, so some fixed frames and seed lie in the intersection of those events for all scalar instances. Keeping just the resulting choices and outputs on the finitely many scalar prefixes gives a deterministic scalar decision tree of depth at most 54 under a joint cap of 56. Both contradictions use the physical-coordinate lower bound of Theorem 7.1. The exact inputs are admissible for any nonnegative error tolerance, so the same lower bound applies in the noisy recovery range.
+
+## 10. Calibration and disc placement
+
+**Proposition 10.1 (Calibrated root).** For the weighted realization of Theorem 9.1, one exact root return at any sufficiently small positive time suffices when the root frame is known and common to the two hypotheses and the weighted graph and fixed conjugator are known. In that frame the first coefficient distinguishing the two hypotheses is at order nine or eleven. It is at order nine for the mirror by $(12)$.
+
+**Proof.** If $QAQ^{\mathsf T}=A$ and $QD_5Q^{\mathsf T}=D_5$, then $Q$ preserves the commutator of these matrices, although its odd determinant reverses the nonzero Pfaffian. Thus $Q$ changes at least one of $A,D_5$. By (9.1), a change in $A$ distinguishes the order-nine coefficients. If $Q$ preserves $A$, the coefficients through order ten coincide and the change in $D_5$ distinguishes the order-eleven coefficients. Analyticity then gives distinct blocks at every sufficiently small positive time, and comparison with the two known blocks gives the decoder. With no query the two classes share the entire residue word, so one is also necessary. For $(12)$, the conjugator changes the support of $S$ from $\{1,3,5\}$ to $\{2,3,5\}$ and changes $S+S^{-1}$ on $\mathbb R^5$. The two sums agree on the constant line, so the change persists on $V$. For a fixed finite subgroup of admissible oriented frame changes, comparison of the two finite orbits also suffices at small positive times. Apply the same leading-coefficient argument to each of the finitely many odd conjugators obtained by comparing a reference frame with a mirror frame, and take the smallest of the resulting time bounds.
+
+*Scope of the frame and query rules.* If the root also admits $\mathrm O(4)$, the frame $Q^{\mathsf T}$ everywhere on the mirror matches every exact local return of the reference. If the oriented root permits a different frame at each time, choose the eigenline reflection separately at each time to obtain the same equality. Individual return spectra and the full heat spectrum agree under odd conjugation. An oracle returning the entire exact heat kernel at one known positive time has a different budget. Its symmetric logarithm gives $-tL$ in the vertex frames, and the normalized off-diagonal edge blocks of $L$ give the transports whose product around $v$ yields the rooted five-cycle. The time window in Theorem 9.1 limits the matching error bound. Two sufficiently small fixed positive times give a positive tolerance independent of a separate shrinking time parameter. The constants in Theorem 9.1 concern the fixed weight assignment, since multiplying all weights by $\tau>0$ replaces time $t$ by $\tau t$.
+
+**Proposition 10.2 (Shallow word discs).** The coefficient structure (9.1), with its strictly positive first coefficients, still holds when every word disc is at cylinder height at least five. There are unit-conductance scalar realizations of Theorem 5 with the same mask and labels for which (9.1) fails when the first mixed word is at height one or four. With the placements specified below, at height one $C_5$ is nonscalar, and at height four $C_{11}$ lies outside $\operatorname{span}_{\mathbb R}\{I,A,D_5\}$.
+
+**Proof.** Assign each strip vertex its word-disc height. From level zero a visit to a private vertex at height $\ell$ needs at least $\ell+1$ moves, and a return needs at least as many. At $\ell\ge5$ no private vertex contributes through order eleven. A changed cylinder degree at height five can enter through a hold. Its walk has at most ten moves and hence projected label in $\{I,S,S^{-1}\}$ by the same path count. The additional terms are in $\operatorname{span}\{I,A\}$ by reversal. The positive shortest-walk contributions to $A$ at order nine and to $D_5$ at order eleven are unchanged.
+
+For the counterexamples take $(p,k)=(3,2)$ and put the two mixed words first at successive heights starting at $f=1$ or $f=4$. Put the remaining words at distinct greater heights. For every oriented bottom edge $x\to y$ choose the cylinder diagonal from $(x,i)$ to $(y,i+1)$. Orient the anchor path away from the root and each of its three circles from its anchor around the oriented triangle. The tree includes the first two edges of each such triangle. The first word uses the second circle, $u'$, and all traversals in the words retain their tree excursions. Fill each private polygon by first removing the left ear of its index interval, then the right ear, alternating until a triangle remains. At $f=1$, for instance, a five-move return goes by a cylinder diagonal from the root to the first interior vertex of $U_{ab}$ at level one, then along the private edge via $z_{66},z_8$, then via the first interior vertex of $P_{ab}$ back to the root. The two spokes are identity and the two private occurrences have prefix $S$, so the return carries $S$.
+
+The exact calculation below accounts also for all the other walks and holds. For unit weights let $F^{(j)}_x$ carry the four columns obtained after applying $(-L)^j$ to root inputs $b_i$ supported only at the root. With $F^{(0)}_r=(b_1,\ldots,b_4)$ and all other $F^{(0)}_x=0$, use $F^{(j+1)}_x=-d_xF^{(j)}_x+\sum_{y\sim x}U_{xy}F^{(j)}_y$. The root pairings give the rows below. All quantities are computed on integer vectors in $\mathbb R^5$.
+
+| First height $f$ | $j$ | $b_1^{\mathsf T}C_jb_2$ | $b_1^{\mathsf T}C_jb_3$ | $b_1^{\mathsf T}C_jb_4$ |
+| --- | --- | ---: | ---: | ---: |
+| 1 | 5 | $-1510746$ | $-1510744$ | $-1510745$ |
+| 4 | 11 | $-41298143394748$ | $-41298143394478$ | $-41298143394520$ |
+
+At $f=1$ the first two entries differ although $b_1^{\mathsf T}b_2=b_1^{\mathsf T}b_3=1$. At $f=4$ the last two entries minus twice the first give $498$. This combination vanishes on $I,A,D_5$ by direct evaluation on $b_1,\ldots,b_4$. The examples preserve the attaching words and hence the homology and flatness calculation of section 9.
+
+*Exact replay for Proposition 10.2.* The recurrence needs only the cylinder through height $\lfloor j/2\rfloor+1$ and the first two discs. The higher omitted discs are private above the reachable heights, and the extra cylinder level accounts for the degrees on the highest reachable vertices. The following uses the column $b_1$ and pairs it with $b_2,b_3,b_4$. The root block is symmetric, so these are the entries in the table.
+
+~~~python
+from collections import defaultdict
+
+identity = tuple(range(5))
+S = (2, 1, 4, 3, 0)
+T = (1, 4, 3, 0, 2)
+
+def product(g, h):
+    return tuple(g[h[i]] for i in identity)
+
+def inverse(g):
+    return tuple(g.index(i) for i in identity)
+
+def compose_walk(*walks):
+    return walks[0] + [vertex for walk in walks[1:] for vertex in walk[1:]]
+
+def replay(first, order):
+    paths, bottom = {}, {}
+    for row in ("ab", "ac", "cb", "ad", "db"):
+        for name, layer, length in (("U", "+", 4), ("P", "+", 5),
+                                    ("L", "-", 4), ("Q", "-", 5)):
+            path = [row[0] + layer] + [(row, name, i) for i in range(1, length)]
+            path.append(row[1] + layer)
+            paths[row, name] = path
+            for edge in zip(path, path[1:]):
+                bottom[edge] = identity
+    root = ("a+", 0)
+    for vertex in "abcd":
+        bottom[vertex + "-", vertex + "+"] = identity
+    bottom[tuple(paths["ab", "U"][:2])] = S
+    bottom[tuple(paths["ac", "Q"][:2])] = T
+    anchor = "a+"
+    for i in range(3):
+        a, b, c = ("anchor", i), ("b", i), ("c", i)
+        for edge in ((anchor, a), (a, b), (b, c), (c, a)):
+            bottom[edge] = identity
+        anchor = a
+    a0, a1 = ("anchor", 0), ("anchor", 1)
+    u = ["a+", a0, a1, ("b", 1), ("c", 1), a1, a0, "a+"]
+    s = compose_walk(paths["ab", "U"], paths["ab", "P"][::-1])
+    v = ["a+"] + compose_walk(paths["ac", "Q"], paths["ac", "L"][::-1]) + ["a+"]
+    rims = [compose_walk(s, v, s, v, *([s[::-1]] * 3), u[::-1]),
+            compose_walk(s, s, s, *([v[::-1]] * 5), u, u)]
+
+    neighbors = defaultdict(dict)
+    def add(x, y, g):
+        assert y not in neighbors[x] or neighbors[x][y] == g
+        neighbors[x][y], neighbors[y][x] = g, inverse(g)
+
+    vertices = {x for edge in bottom for x in edge}
+    top = order // 2 + 1
+    for level in range(top + 1):
+        for (x, y), g in bottom.items():
+            add((x, level), (y, level), g)
+            if level < top:
+                add((x, level), (y, level + 1), g)
+        if level < top:
+            for x in vertices:
+                add((x, level), (x, level + 1), identity)
+
+    for level, loop in enumerate(rims, first):
+        rim = [(vertex, level) for vertex in loop]
+        size = len(rim) - 1
+        strip = [("private", level, i) for i in range(size)]
+        prefix = [identity]
+        for i in range(size):
+            g = neighbors[rim[i]][rim[i + 1]]
+            prefix.append(product(g, prefix[-1]))
+            add(rim[i], strip[i], identity)
+            add(rim[i], strip[(i + 1) % size], g)
+            add(strip[i], strip[(i + 1) % size], g)
+        assert prefix[-1] == identity
+
+        def ear(x, y, z):
+            for i, j in ((x, y), (y, z), (z, x)):
+                add(strip[i], strip[j], product(prefix[j], inverse(prefix[i])))
+
+        left, right = 0, size - 1
+        while right - left > 2:
+            ear(left, left + 1, right)
+            left += 1
+            if right - left > 2:
+                ear(left, right - 1, right)
+                right -= 1
+        ear(left, left + 1, right)
+
+    state = {root: [1, 0, 0, 0, -1]}
+    for _ in range(order):
+        step = defaultdict(lambda: [0] * 5)
+        for x, vector in state.items():
+            for i in identity:
+                step[x][i] -= len(neighbors[x]) * vector[i]
+            for y, g in neighbors[x].items():
+                for i in identity:
+                    step[y][g[i]] += vector[i]
+        state = step
+    return tuple(state[root][i] - state[root][4] for i in (1, 2, 3))
+
+assert replay(1, 5) == (-1510746, -1510744, -1510745)
+assert replay(4, 11) == (-41298143394748, -41298143394478, -41298143394520)
+~~~
+
+*Provenance.* The physical model and mixed-word construction are from Theorem 5 and the exact scalar cap is from Theorem 7.1. Sections 9–10 use the December 1, 2026 research packet `smith-cap55-twisted-observations-20261201`, with proof SHA-256 `920be358eae5a9f02b2c3ca5921d782ed4df58e90e88cfbbbfb196fffceb6d2e` and independent audit SHA-256 `c2efb5ca19b5695d81907b164b793a7819bf8936d650b39e00f01cc2e3419c2c`. The antecedent integral filling, CSS erasure and holonomy problems are in `masked-integral-css-holonomy-20261123`. Its two-snapshot proofs use directed transfer on a different mask. The observable here uses the commutator of the two symmetric collocated returns on the scalar cap-55 realization. [Theory #136](https://github.com/the-omega-institute/trureturing-source-theories/pull/136) · [Theory #150](https://github.com/the-omega-institute/trureturing-source-theories/pull/150)
+
+## 追加锚（本行以下为增补区）
