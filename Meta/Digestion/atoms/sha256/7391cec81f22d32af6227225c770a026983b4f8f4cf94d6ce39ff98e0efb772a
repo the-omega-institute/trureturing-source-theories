@@ -1,0 +1,54 @@
+**Theorem 4.1 (Different limits with exactly matched leaf densities).** Let $n\ge2$ and let $f^a,f^b$ be distinct positive leaf profiles after normalization by $\sum_i m_i f_i^k=1$ for $k=a,b$. Set $x_i=m_i f_i^a$ and $y_i=m_i f_i^b$. The moving endpoint densities and probabilities are given by the following identities.
+
+$$
+\begin{aligned}
+u_i^{k,\varepsilon}&=\frac{f_i^k}{1+\varepsilon H(f^k)},&
+u_H^{k,\varepsilon}&=H(u^{k,\varepsilon}),\\
+p_i^{k,\varepsilon}&=m_i u_i^{k,\varepsilon},&
+z^{k,\varepsilon}&=\varepsilon H(u^{k,\varepsilon}),\\
+m_i^\varepsilon&=m_i+\varepsilon r_i,&
+R_i^{k,\varepsilon}&=m_i^\varepsilon u_i^{k,\varepsilon}
+                    =p_i^{k,\varepsilon}+\varepsilon r_i u_i^{k,\varepsilon}.
+\end{aligned}
+$$
+
+These are probability endpoints with exactly the same leaf densities on the star and the Kron graph. With these endpoints, $d_\varepsilon^{\rm star}=\sqrt{\varepsilon\log(1/\varepsilon)}(D(x,y)+o(1))$ with $0<D(x,y)<\infty$. The Kron distance converges to $d_0^{\rm Kron}(x,y)>0$ and the distance along paths constrained by $u_H=H(u)$ converges to $d_0^{\rm harm}(x,y)>0$. Both limits are finite. In particular the ratio of the unrestricted star distance to either comparison distance tends to zero. For feasible face cycloids the coefficient is $D(x,y)=2\sqrt\pi C^{-1/4}\sqrt{|y-x|_c}$.
+
+**Proof of Theorem 4.1.** The matched normalization is $\sum_i m_i^\varepsilon u_i=\sum_i m_i u_i+\varepsilon H(u)=1$. For raw positive inputs it is equivalently division by $\sum_i m_i f_i+\varepsilon H(f)$. The star endpoints are interior and converge to $x,y$ on the face, as do the reduced endpoints in their probability coordinates. Theorems 2.1 and 3.1 give the unrestricted asymptotic and positive recovery paths at the displayed moving endpoints.
+
+Use reduced probability coordinates $R$ with $\sum_iR_i=1$ and balanced velocity $v$. Write the squared speeds as
+
+$$
+\begin{aligned}
+g_\varepsilon^{\rm Kron}(R,v)
+ &=\min_{\operatorname{div}j=v}
+   \sum_{i<j}\frac{j_{ij}^{\,2}}
+     {\bar c_{ij}\Lambda(R_i/m_i^\varepsilon,R_j/m_j^\varepsilon)},\\
+g_\varepsilon^{\rm harm}(R,v)
+ &=\sum_i \frac{(m_i/m_i^\varepsilon)^2 v_i^2}
+     {c_i\Lambda(R_i/m_i^\varepsilon,H((R_j/m_j^\varepsilon)_j))}.
+\end{aligned}
+$$
+
+At a boundary state the minimum is $+\infty$ if there is no feasible current supported on positive-mobility edges. The harmonic formula follows by parametrizing the harmonic locus by $R_i=m_i^\varepsilon u_i$, so $\dot p_i=(m_i/m_i^\varepsilon)v_i$ and the center velocity follows by conservation. Define the limiting speeds by putting $m_i^\varepsilon=m_i$ in these formulas, with distances from the associated actions. For $\alpha=(1+\varepsilon\max_i r_i/m_i)^{-1}$, each density and its harmonic average lie between $\alpha$ and one times their $\varepsilon=0$ value. Homogeneity and monotonicity give
+
+$$
+\begin{aligned}
+g_0^{\rm Kron}&\le g_\varepsilon^{\rm Kron}\le \alpha^{-1}g_0^{\rm Kron},\\
+\alpha^2g_0^{\rm harm}&\le g_\varepsilon^{\rm harm}\le \alpha^{-1}g_0^{\rm harm}.
+\end{aligned}
+$$
+
+For the Kron bounds compare the same currents before minimizing. Zero mobility is preserved by these comparisons. Taking lengths gives the corresponding bounds with square-root factors at fixed endpoints. Near a positive probability state the limiting harmonic speed squared is at most a constant times $|v|_c^2$. For the limiting Kron metric all mobilities are bounded below there and a balanced velocity can be routed on the edges to one fixed leaf, with total squared current at most $|v|^2$ in the Euclidean norm. This yields the corresponding local upper bound. Straight segments near the positive limits connect the moving endpoints to $x,y$ at vanishing limiting cost. The triangle inequality and $\alpha\to1$ prove both distance limits.
+
+On the closed reduced simplex all zero-parameter Kron mobilities are at most $W=M\max_{i<j}\bar c_{ij}$. Vertexwise Cauchy–Schwarz gives $|v|^2\le2(n-1)\sum_{i<j}j_{ij}^2$, so $g_0^{\rm Kron}(R,v)\ge |v|^2/[2(n-1)W]$. Also $g_0^{\rm harm}(R,v)\ge |v|_c^2/M$. These inequalities give strictly positive distances for $x\ne y$. The segment from $x$ to $y$ stays positive and has finite length for both metrics.
+
+At a positive state, Proposition 1.1 compares $g_0^{\rm harm}$ and $g_0^{\rm Kron}$ on balanced velocities. At positive $\varepsilon$ even a harmonic path can have center velocity $\varepsilon H(\dot u)$. Its center probability stays at most $\varepsilon M$. For an unrestricted path the global mobility bound in Theorem 2.1 gives
+
+$$
+ E_\varepsilon(p)\ \ge\
+ \frac{|p(1)-p(0)|_c^2}{\beta(\max_t z(p(t))+\sigma)} .
+$$
+
+Thus bounded scaled action between endpoints with distinct limits forces center probabilities bounded below at some times independently of $\varepsilon$. Such excursions have center density of order $\varepsilon^{-1}$. The harmonic state constraint excludes those excursions, while the static comparison tests a prescribed divergence at a single density.
+

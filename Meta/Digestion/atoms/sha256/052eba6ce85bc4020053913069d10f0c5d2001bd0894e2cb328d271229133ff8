@@ -1,0 +1,43 @@
+**Theorem 2.1 (Uniform convergence and exact-endpoint recovery).** For any $x_\varepsilon,y_\varepsilon\in\Delta$ with $x_\varepsilon\to x$ and $y_\varepsilon\to y$,
+
+$$
+\lim_{\varepsilon\downarrow0}
+ \frac{d_\varepsilon^{\rm star}(x_\varepsilon,y_\varepsilon)}
+      {\sqrt{\varepsilon\log(1/\varepsilon)}}=D(x,y),\qquad
+D(x,y)^2=\min_{\substack{p\in AC([0,1];\Delta)\\p(0)=x,\ p(1)=y}}
+ E_0(p),\qquad E_0(p)=\int_0^1\frac{|\dot p|_c^2}{z(p)}\,dt .
+$$
+
+Here $D$ is a finite continuous metric with $D(x,y)\ge |x-y|_c$. The quotient uses the stated zero-denominator convention. The convergence of $d_\varepsilon^{\rm star}/\sqrt{\varepsilon\log(1/\varepsilon)}$ to $D$ is uniform on $\Delta\times\Delta$. Each finite-action limiting path admits recovery paths with the exact moving endpoints and positive masses on the open time interval. With positive endpoints the physical distance equals the infimum over paths positive on the entire interval. In particular, if $x\ne y$, for each $0<\eta<D(x,y)$ and all sufficiently small $\varepsilon$ the physical distance lies between $(D(x,y)-\eta)\sqrt{\varepsilon\log(1/\varepsilon)}$ and $(D(x,y)+\eta)\sqrt{\varepsilon\log(1/\varepsilon)}$.
+
+**Proof of Theorem 2.1.** For either action its metric speed is the square root of the action density. The infimum of lengths equals the square root of the infimum of energies. One inequality is Cauchy–Schwarz. For a finite-length absolutely continuous curve of speed $v_g$ and length $\ell$, use the time variable $s(t)=\int_0^t(v_g+\eta)\,dr/(\ell+\eta)$, with $\eta>0$. This is an absolutely continuous increasing bijection with Lipschitz inverse. The new energy is $(\ell+\eta)\int_0^1 v_g^2/(v_g+\eta)\,dt\le(\ell+\eta)\ell$ by the chain rule and change of variables. Let $\eta\downarrow0$. This also applies at zero mobility and preserves the positive path class. The same argument applies to the effective squared speeds below, which are homogeneous of degree two in the velocity.
+
+For $0<\varepsilon<1$ set $L=\log(1/\varepsilon)$, $b_{i,\varepsilon}(p)=\varepsilon L\Lambda(p_i/m_i,z/\varepsilon)$, and $E_\varepsilon(p)=\int_0^1\sum_i\dot p_i^2/(c_i b_{i,\varepsilon}(p))\,dt$. Its infimum is the squared rescaled distance. Put $M=\max(1,\max_i m_i^{-1})$, $\sigma=e^{-\sqrt L}$, and $\beta=(1-L^{-1/2}-(\log M)/L)^{-1}$. For small $\varepsilon$, $\beta>0$ and $\beta\to1$. On $z\ge\sigma$, monotonicity and the explicit mean give
+$b_{i,\varepsilon}(p)\le L(z-\varepsilon M)/(L+\log z-\log M)\le\beta z$, since $z/\varepsilon>M$. Below $\sigma$, monotonicity bounds the mobility by $\beta\sigma$. In particular,
+
+$$
+ b_{i,\varepsilon}(p)\le \beta(z+\sigma)\qquad(p\in\Delta).
+$$
+
+Bounded scaled action gives a uniform $L^2$ bound on $\dot p$ since $z\le1$. Cauchy–Schwarz gives uniform $1/2$-Hölder continuity, and compactness of $\Delta$ gives a uniformly convergent subsequence by Arzelà–Ascoli. The derivatives converge weakly in $L^2$ along a subsequence. Testing against smooth functions identifies their weak limit with the distributional derivative of the uniform limit, which lies in $AC([0,1];\Delta)$ and retains the limiting endpoints.
+
+For uniform convergence $p_\varepsilon\to p$, take a subsequence attaining a finite $\liminf E_\varepsilon(p_\varepsilon)$ and apply that derivative bound. For fixed $\eta>0$, the mobility estimate yields
+$E_\varepsilon(p_\varepsilon)\ge\beta^{-1}\int|\dot p_\varepsilon|_c^2/(z(p_\varepsilon)+\sigma+\eta)\,dt$. The inverse square roots of the regularized denominators converge uniformly, so the weighted derivatives converge weakly in $L^2$. Weak lower semicontinuity followed by monotone convergence as $\eta\downarrow0$ gives $\liminf E_\varepsilon(p_\varepsilon)\ge E_0(p)$. The same regularization proves lower semicontinuity of $E_0$ for bounded-action sequences, using its direct derivative bound from $z\le1$.
+
+For recovery, choose a fixed interior point $q$ and put $z_q=z(q)>0$. On positive states the exact mobility is
+
+$$
+ b_{i,\varepsilon}(p)=
+ \frac{z-\varepsilon p_i/m_i}{1+(\log z-\log(p_i/m_i))/L}
+$$
+
+with its continuous value at a vanishing denominator. Thus $b_{i,\varepsilon}(q)\ge \kappa=z_q/2$ for each $i$ and small $\varepsilon$. When each mass in $(p,z)$ dominates the corresponding mass of $\alpha(q,z_q)$, homogeneity and monotonicity give $b_{i,\varepsilon}(p)\ge\kappa\alpha$. In particular the arc $p(r)=(1-r)x+rq$ for $0\le r\le\delta$ has length at most $2|q-x|_c\sqrt{\delta/\kappa}$, by integration of $(\kappa r)^{-1/2}$. The analogous estimate for $E_0$ uses $\kappa=z_q$.
+
+Given a finite-action limiting curve $p$ with endpoints $x,y$, put $\delta=\max\{1/L,|x_\varepsilon-x|_c,|y_\varepsilon-y|_c\}$, $\tau=\sqrt{\delta}$, and $p^\delta=(1-\delta)p+\delta q$. Traverse $p^\delta$ at linearly rescaled time on $[\tau,1-\tau]$. Each mass there is at least its corresponding mass in $q$ divided by $L$. The exact formula gives $b_{i,\varepsilon}/z=1+O(\log L/L)$ uniformly on this set since $|\log z-\log(p_i/m_i)|=O(\log L)$ and $\varepsilon(p_i/m_i)/z=O(\varepsilon L)$. Also $E_0(p^\delta)\le(1-\delta)E_0(p)$ by its scaled derivative and increased denominator relative to $(1-\delta)z(p)$. At $z(p)=0$ finite action gives $\dot p=0$ almost everywhere. The middle energy therefore has upper limit at most $E_0(p)$ after the time factor $(1-2\tau)^{-1}$.
+
+Join $x_\varepsilon$ to $x^\delta=(1-\delta)x+\delta q$ in time $\tau$ along $(1-s)x_\varepsilon+s x^\delta$ with $s=(t/\tau)^2$. Each mass is bounded below by $s\delta$ times its $q$ mass. The connector energy is at most $4|x^\delta-x_\varepsilon|_c^2/(\kappa\delta\tau)$ since $\dot s^2/s=4/\tau^2$ for $t>0$. The displacement is $O(\delta)$ and the cost is $O(\sqrt\delta)$. The exit uses the reversed connector at $y$. The concatenated paths converge uniformly, with the stated positivity and exact endpoints. Their derivatives give exactly feasible currents. For fixed $\varepsilon$, the same mixing argument uses $\kappa=\min_i b_{i,\varepsilon}(q)>0$ and $b_{i,\varepsilon}(p^\delta)\ge(1-\delta)b_{i,\varepsilon}(p)$. For fixed positive endpoints this gives the equality of infima with the entirely positive path class.
+
+Arcs through $q$ give finite distances. For any fixed $\varepsilon$ the arc bound uses the positive mobility at $q$. The length formula gives symmetry and the triangle inequality, and $D(x,y)\ge |x-y|_c$ follows from $z\le1$. Compactness and lower semicontinuity give attainment of $D^2$. Recover a minimizer for the distance upper bound. For the lower bound take asymptotically minimizing scaled actions, bounded by the upper bound, and apply compactness and the lower bound to their limit. This proves convergence at moving endpoints.
+
+To see continuity of $D$, join $x,y$ to their mixtures with $q$ as above and connect the mixtures by a straight segment with $z\ge\delta z_q$. The two arcs cost $O(\sqrt\delta)$ in length, uniformly in the endpoints. The middle length is at most $|x-y|_c/\sqrt{\delta z_q}$. Take $\delta=|x-y|_c$ for small positive separation. The triangle inequality then gives joint continuity. If convergence were not uniform, a sequence of endpoint pairs with error bounded away from zero would have a convergent subsequence by compactness. The moving-endpoint limit and joint continuity contradict that error.
+

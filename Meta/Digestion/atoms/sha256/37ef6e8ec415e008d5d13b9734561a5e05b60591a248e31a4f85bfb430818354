@@ -1,0 +1,4 @@
+# Logarithmic-mean transport on a star with vanishing center mass
+
+An independently reviewed proof for a fixed finite star. As the center's physical mass $\varepsilon$ decreases to zero, its unrestricted transport distance has the sharp scale $\sqrt{\varepsilon\log(1/\varepsilon)}$. The rescaled distance converges uniformly on the closed probability simplex. The electrical Kron graph with matched endpoint densities and the star with harmonicity imposed throughout both have positive distance limits between distinct positive leaf profiles.
+

@@ -1,0 +1,26 @@
+**Theorem 3.1 (Cycloid coefficient and strict separation).** Let $x,y$ be distinct points of the face $z=0$, write $d=|y-x|_c$, $\rho=d/(2\pi)$, $e=(y-x)/d$, and set $\lambda(\theta)=(\theta-\sin\theta)/(2\pi)$. Then $D(x,y)^2\ge 4\pi d/\sqrt C$. Equality holds exactly when the displayed cycloid is feasible for $0\le\theta\le2\pi$.
+
+$$
+\begin{aligned}
+p_i(\theta)&=(1-\lambda(\theta))x_i+\lambda(\theta)y_i
+       -(c_i/\sqrt C)\rho(1-\cos\theta),\\
+z(\theta)&=\sqrt C\,\rho(1-\cos\theta).
+\end{aligned}
+$$
+
+Feasibility is equivalent to $p_i(\theta_i)\ge0$ for every $i$, where $\theta_i\in(0,2\pi)$ uniquely solves $\cot(\theta_i/2)=(y_i-x_i)\sqrt C/(c_i d)$. In particular $\min(x_i,y_i)\ge c_i d/(\pi\sqrt C)$ for all $i$ suffices and holds for nearby distinct endpoints around any fixed strictly positive face point. If the cycloid is infeasible then $D(x,y)>2\sqrt\pi\,C^{-1/4}\sqrt d$.
+
+**Proof of Theorem 3.1.** In the weighted inner product, $-c/\sqrt C$ is the inward unit normal for $c=(c_i)_i$. Write $h=z/\sqrt C$ and $s=p+(c/\sqrt C)h$ on the face hyperplane $\sum_i s_i=1$. The orthogonal splitting gives $|\dot p|_c^2=|\dot s|_c^2+\dot h^2$. The limiting length is $C^{-1/4}$ times the integral of $\sqrt{(|\dot s|_c^2+\dot h^2)/h}$. Relax the leaf inequalities and allow the entire half-space $h\ge0$. A finite-length curve of maximum height $A$ has $A>0$ for distinct face endpoints. At $h>0$, Cauchy–Schwarz gives
+
+$$
+ \sqrt{\frac{|\dot s|_c^2+\dot h^2}{h}}\ \ge\
+ \frac{\langle e,\dot s\rangle_c}{\sqrt A}
+        +\sqrt{1/h-1/A}\,|\dot h|.
+$$
+
+At $h=0$ the velocities vanish almost everywhere by finite length. The first term integrates to $d/\sqrt A$. Split at a time of maximum height. Each traversal contributes at least $\int_0^A\sqrt{1/h-1/A}\,dh=\pi\sqrt A/2$, for a total of $\pi\sqrt A$. This follows by applying the chain rule to antiderivatives of bounded truncations and then monotone convergence. The integral itself follows by $h=A\sin^2\phi$. The length is therefore at least $C^{-1/4}(d/\sqrt A+\pi\sqrt A)\ge 2\sqrt\pi\,C^{-1/4}\sqrt d$, with optimal $A=d/\pi$.
+
+The half-space cycloid is $s=x+\rho(\theta-\sin\theta)e$, $h=\rho(1-\cos\theta)$. It has $A=2\rho$ and $|ds/d\theta|_c^2+(dh/d\theta)^2=2\rho h$. Its length attains the lower bound, and linear $\theta$ in time gives finite action. Returning to the leaf coordinates yields the claimed formula and gives $\sum_i p_i+z=1$. For $a_i=(y_i-x_i)/(2\pi)$ and $b_i=(c_i/\sqrt C)\rho>0$, the derivative of $p_i$ is $2\sin^2(\theta/2)(a_i-b_i\cot(\theta/2))$. Because the cotangent decreases strictly, it changes sign from negative to positive just once. The criterion follows by evaluating the minimum per coordinate. The sufficient condition follows by bounding the subtraction by $2b_i$. For example, at three unit-conductance leaves take $x=((1-\omega-t)/2,(1-\omega+t)/2,\omega)$ and $y$ obtained by exchanging the first two entries. When $0<t<1-\omega$ and $0<\omega<\sqrt{2}\,t/(\pi\sqrt3)$, both endpoints are positive on the face but the third coordinate becomes negative at the apex.
+
+For strictness, equality in the length bound forces $A=d/\pi$. Equality in the vertical bound forces monotone ascent and descent, since the weight is positive on $0<h<A$ and $\dot h=0$ almost everywhere on the level sets $h=0,A$. Equality in Cauchy–Schwarz gives $\dot s=\dot X e$ with $\dot X\ge0$ and $\dot X=\sqrt{h/(A-h)}\,|\dot h|$ on $0<h<A$. On both the ascent and descent, integrating this derivative gives $\int_0^A\sqrt{h/(A-h)}\,dh=\pi A/2$, again using truncated antiderivatives and monotone convergence. These contributions already account for the full displacement $d$, so there is no horizontal displacement at the apex level. Integrating up to every intermediate height gives the cycloid image above, by substituting $h=(A/2)(1-\cos\theta)$. Since $D^2$ is attained, equality would force this image to lie in $\Delta$. An infeasible cycloid therefore gives strict separation.
+
