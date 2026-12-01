@@ -1,0 +1,18 @@
+**Proposition 4.2 (Activity, derivatives and physical switching).** For a limiting array with finite compound crossing, call a null row binding if it attains the minimum row crossing. Exactly the finite alternative offsets in a binding row influence that row crossing. Deleting an alternative strictly increases the compound crossing if and only if its offset is finite in every binding row. Both finite alternatives influence the common uncut row and its crossing is strictly below each binary coefficient $h_j+\sigma_j\Phi^{-1}(\epsilon)$, where $\Phi$ is the standard normal CDF.
+
+For finite offsets, set $x=x_\epsilon(d_i)$, $s_j=(x-d_{ij})/\sigma_j$ and
+
+$$
+w_{ij}=\frac{\phi(s_j)}{\sigma_j}
+       \left[1-\Phi\!\left(\frac{s_k-\varrho s_j}{\sqrt{1-\varrho^2}}\right)\right],
+\quad k\ne j,\qquad
+\partial_{d_{ij}}x_\epsilon(d_i)=\frac{w_{ij}}{w_{i1}+w_{i2}},       \tag{7}
+$$
+
+where $\phi$ is the standard normal density. On a differentiable finite-drift path, the right derivative of the compound crossing is the minimum of the row derivatives over binding rows. Its left derivative is their maximum. For a row with a single finite coordinate its derivative with respect to that offset is one.
+
+*Proof.* At any real threshold, increasing a finite offset removes a rectangle of positive Gaussian probability from the row's rejection event. Indeed that coordinate can lie strictly between its old and new boundaries while the other coordinate lies strictly above its own boundary. The same argument allows an increase to $+\infty$, including deletion of the last finite coordinate. Every other row crossing is weakly increasing in this change. A binding row where the offset is already infinite still attains the original value, and if all binding rows strictly increase then the finite list has a strict gap at the original minimum. At either binary crossing the unused finite coordinate rejects on an open rectangle of positive probability, proving the strict binary gaps. Differentiating the two Gaussian boundaries gives the positive weights in (7). In the local expansion of a finite minimum, rows with a strict gap can be dropped by continuity. The minimum of linear increments then gives the stated derivatives. Equality or reversal of the two alternative offsets leaves (7) regular. A limiting $-\infty$ entry forces the compound correction to $-\infty$ on its subsequence, by (5) at every finite threshold.
+
+For an explicit alternating experiment let $r_m>0$ tend to zero with $\sqrt m\,r_m\to\infty$. On even rows take $j=1$, on odd rows $j=2$, and set $\xi_{j,m}=-\sigma_j\Phi^{-1}(\epsilon)/\sqrt m$, $\xi_{k,m}=r_m$ for $k\ne j$. The inverse in §2 realizes these means with the same reference and collar. A common cut with $\sqrt m B_m\to0$, with $B_m$ defined in §5, changes the normalized centering by $o(1)$. On each parity the surviving one-coordinate crossing is zero and the other offset tends to $+\infty$. The full sequence has compound coefficient zero by (6), and the singleton active alternative changes with parity. Keeping only one fixed alternative gives a normalized correction tending to $+\infty$ on the parity where that alternative was inactive.
+
+

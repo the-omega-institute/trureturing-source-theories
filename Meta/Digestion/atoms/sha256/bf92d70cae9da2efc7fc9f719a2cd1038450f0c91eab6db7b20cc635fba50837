@@ -1,0 +1,15 @@
+## 3. The finite-copy collective bounds
+
+For each cut let $K_{i,N}$ and $L_{j,N}$ be the Gibbs and recovered observed symbols from (1), with densities $\rho_i$ and $\sigma^{\rm alt}_j$. Indices $i,j$ run from 1 to 2. Let $p_i,q_j^{\rm diag}$ be their diagonal matrices in the fixed orbital occupation basis, and $P_i,Q_j$ their diagonal laws. Use $\kappa_m$ for the largest operator norm of any of the four zero-diagonal parts. The choice of any equivalent one-copy matrix norm leaves all scale conditions unchanged. With row index $m$ suppressed, put
+
+$$
+\begin{aligned}
+\ell_{ij}(w)&=\log(P_i(w)/Q_j(w)), & \mu_{ij}&=D(P_i\|Q_j),\\
+L_{ij}(w^m)&=\sum_{\nu=1}^{m}\ell_{ij}(w_\nu),&
+X_i(w^m)&=\min_j L_{ij}(w^m),&
+d_{ij,m}&=\sqrt m(\mu_{ij}-I).
+\end{aligned}
+$$
+
+An effect $T$ accepts the null on the full observed $m$-copy Fock matrix algebra. Define $\alpha(T)=\max_i(1-\operatorname{Tr}T\rho_i^{\otimes m})$ and $\beta(T)=\max_j\operatorname{Tr}T(\sigma^{\rm alt}_j)^{\otimes m}$. Each adversary chooses one label for the entire row. The risks are unchanged by convexifying the whole-row powers, by linearity. Let $\pi_m(A)=\min_{\beta(T)\le e^{-A}}\alpha(T)$ and $H_m^{\rm cut}(\epsilon)=-\log\min_{\alpha(T)\le\epsilon}\beta(T)$. Compactness gives the minima. In particular $H_m^{\rm cut}(\epsilon)\ge A$ if and only if $\pi_m(A)\le\epsilon$.
+

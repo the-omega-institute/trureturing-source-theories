@@ -1,0 +1,53 @@
+**Proposition 5.1 (Derivatives along the physical collar and cut).** Write $h_0(z)=z\log z+(1-z)\log(1-z)$ and $l=h_0'=\operatorname{logit}$. For any two gapped observed symbols $K,L$, the Umegaki center $U(K,L)=D(\rho_K\|\rho_L)$ and its derivative along a differentiable physical path are
+
+$$
+\begin{aligned}
+U(K,L)&=\operatorname{tr}[h_0(K)-h_0(L)-l(L)(K-L)],\\
+\dot U(K,L)&=\operatorname{tr}[(l(K)-l(L))\dot K]
+           +\operatorname{tr}[(L-K)Dl(L)[\dot L]] .
+\end{aligned}                                                     \tag{8}
+$$
+
+At the commuting uncut pair $(K(p),K(q_j(x_{j,m})))$, the derivative reads, in the orbital basis,
+
+$$
+\dot U_{ij}=-x_{j,m}\, v_j\cdot\operatorname{diag}_{\rm orb}\dot K_i
+ +\sum_{\ell=\pm}\frac{q_{j\ell}-p_\ell}{q_{j\ell}(1-q_{j\ell})}
+                       (\dot L_j)_{\ell\ell}.                   \tag{9}
+$$
+
+For a change in $x_l$ at fixed reference, the uncut $\partial_{x_l}U_{ij}$ is $\mathbf 1_{\{j=l\}} I_j'(x_j)$ and the centered uncut score derivative is $-\mathbf 1_{\{j=l\}}v_j\cdot(X-p)$. At a cut, the literal derivative includes a null contribution when $i=l$ and a recovered contribution when $j=l$. Their sum converges uniformly to the uncut derivative on compact parameter neighborhoods, as does the derivative of the measured center. In particular the actual own-pair derivative is positive near each tied parameter at sufficiently large $N$.
+
+*Proof.* The Fock log is $\log\rho_K=\operatorname{tr}\log(I-K)+d\Gamma(l(K))$, where $d\Gamma$ is the one-particle operator summed over the particles. The expectation of $d\Gamma(V)$ is $\operatorname{tr}KV$. This gives the center formula. Differentiating the traces and using cyclicity cancels the terms containing $l(L)\dot L$ and yields (8). At the diagonal uncut base the diagonal entries of $Dl(L)[\dot L]$ are $l'(q_{j\ell})\dot L_{\ell\ell}$. This proves (9). The centered uncut derivative also follows directly from (2). More generally for the measured cut laws, at each outcome $w$ differentiate the exact centered score by
+
+$$
+\dot\ell_{ij}(w)=\frac{\dot P_i(w)}{P_i(w)}-\frac{\dot Q_j(w)}{Q_j(w)},\qquad
+\frac{d}{dz}(\ell_{ij}-\mu_{ij})(w)
+ =\dot\ell_{ij}(w)-\mathbb E_{P_i}\dot\ell_{ij}
+   -\sum_y\dot P_i(y)(\ell_{ij}(y)-\mu_{ij}).
+$$
+
+Here $\dot P_i,\dot Q_j$ are the diagonal entries of the differentiated Fock densities. The last term differentiates the law used to center the score.
+
+The inverse map gives $\partial_{x_l}W_l=(D\mathcal F(W_l))^{-1}(0,\partial_{x_l}K(q_l))$. Along this path the reference and $A$ are fixed. At finite $N$, $\partial_{x_l}C_{l,N}=Df(H_{0,N}+W_l)[\partial_{x_l}W_l]$ and $\partial_{x_l}R_{l,N}=A_NE^*(\partial_{x_l}C_{l,N})EA_N^*$. The two compressions enter (8) whenever their indices match. At the uncut pair $\dot K_i=0$ and $(\partial_{x_l}L_j)_{\ell\ell}=\mathbf 1_{\{j=l\}}v_{j\ell}q_{j\ell}(1-q_{j\ell})$. Equation (9) gives the claimed uncut mean derivative.
+
+For an exact bond-deletion derivative, give the shared $(N,N+1)$ bond a factor $z\in[0,1]$. Its derivative in every Hamiltonian is $b_N(|N\rangle\langle N+1|+|N+1\rangle\langle N|)$ with $b_N$ the uncut hopping on that bond. For each holomorphic scalar function $k$ use
+
+$$
+Dk(M)[V]=\frac{1}{2\pi i}\oint k(w)(w-M)^{-1}V(w-M)^{-1}\,dw.    \tag{10}
+$$
+
+Apply (10) to $f$ for $\dot C_i,\dot D$, then set $\dot B=E^*\dot D E$ and
+
+$$
+\begin{aligned}
+\dot A&=Dg(D)[\dot D] E g(B)^{-1}+g(D)E D(1/g)(B)[\dot B],\\
+Y_j&=E^*(C_j-D)E,\\
+\dot R_j&=\dot D+\dot A Y_jA^*+A E^*(\dot C_j-\dot D)EA^*+A Y_j\dot A^*.
+\end{aligned}
+$$
+
+The observed derivatives are $O^*\dot C_iO$ and $O^*\dot R_jO$. Integrating (8) from $z=1$ to $z=0$ gives the exact pairwise change, allowing either term in (9) to vanish or cancel. The compact bounds on Hamiltonians and recovered odds justify uniform contours.
+
+For uniform convergence of the derivatives use the exponential one-copy bound (11) below on a slightly larger compact parameter neighborhood. The means are smooth on the gap and (10) and the smooth inverse give uniform second derivative bounds. For a scalar difference of sup norm $E_N$ and bounded second derivative, the difference quotient at increment $\sqrt{E_N}$ gives a first derivative bound $O(\sqrt{E_N})$ on the smaller neighborhood. Apply it in each coordinate.
+

@@ -1,0 +1,34 @@
+**Proposition 8.1 (Actual modular inverse moment and the measured score).** For an actual observed pair $\rho_i,\sigma^{\rm alt}_j$, on Hilbert–Schmidt matrices let $\Delta_{ij}=L_{\sigma^{\rm alt}_j}R_{\rho_i^{-1}}$, with $L,R$ denoting left and right multiplication. Evaluate at source vector $\sqrt{\rho_i}$. If the densities have the common lower bound $\delta>0$, the spectrum lies in $[\delta,\delta^{-1}]$. A hard spectral truncation outside that interval leaves the log law unchanged. A positive scalar shift $u$ changes the one-copy log from $-\log\Delta_{ij}$ to $-\log(\Delta_{ij}+uI)$. Its expectation derivative at zero is
+
+$$
+-\mathcal M_{ij}
+=-\langle\sqrt{\rho_i},\Delta_{ij}^{-1}\sqrt{\rho_i}\rangle
+=-\operatorname{Tr}\rho_i^2(\sigma^{\rm alt}_j)^{-1}.              \tag{16}
+$$
+
+Using the fixed orbital readout defines a score and its own inverse moment,
+
+$$
+\begin{aligned}
+\ell_{ij}^{(u)}(w)&=\ell_{ij}(w)-\log(1+u e^{\ell_{ij}(w)}),\\
+M_{ij}&=\sum_w P_i(w)^2/Q_j(w),\\
+\mathbb E_{P_i}\ell_{ij}^{(u)}&=\mu_{ij}-u M_{ij}+O(u^2),\\
+M_{ij}&\ \longrightarrow\ M_j=\sum_w P(w)^2/Q_j(a_j)(w).
+\end{aligned}                                                     \tag{17}
+$$
+
+The quantities $\mathcal M_{ij}$ and $M_{ij}$ agree for labels diagonal in the readout basis. At a noncommuting cut their difference is $O(\kappa_m^2)$. The corresponding shifted one-copy means also differ by $O(\kappa_m^2)$, uniformly for $u$ in a bounded nonnegative interval.
+
+*Proof.* Use $\Delta_{ij}^{-1}=L_{(\sigma^{\rm alt}_j)^{-1}}R_{\rho_i}$ and trace cyclicity in (16), and $-\log(\Delta_{ij}+uI)+\log\Delta_{ij}=-\log(I+u\Delta_{ij}^{-1})$ for the uniform small-$u$ expansion. For diagonal labels the spectral weights on the source vector are the four occupations, and the modular eigenvalue there is $Q_j(w)/P_i(w)$. This gives (17) also as the measured expression at a cut. The inverse trace and the shifted expectation are simultaneously unitary invariant and smooth on the gapped set. The second derivatives of the expectation are uniformly bounded by differentiating the contour for the log and the square root. The diagonal phase argument of Proposition 5.2 proves both quadratic comparisons. The two binary spectral laws on noncommuting labels do not enter the joint covariance. The occupation measurement supplies that covariance, and Theorem 3.1 connects it to the optimized cutoff cost.
+
+For an exact moving-pair derivative of the actual shifted mean, set $S_0=\sqrt{\rho_i}$ and $G_u=-\log(\Delta_{ij}+uI)$. Differentiate $S_0^2=\rho_i$ to obtain $S_0\dot S_0+\dot S_0 S_0=\dot\rho_i$. The exact derivative is
+
+$$
+2\operatorname{Re}\langle\dot S_0,G_u S_0\rangle
++\left\langle S_0,D(-\log)(\Delta_{ij}+uI)[\dot\Delta_{ij}+\dot u I]S_0\right\rangle,
+$$
+
+where $\dot\Delta_{ij}=L_{\dot\sigma^{\rm alt}_j}R_{\rho_i^{-1}}-L_{\sigma^{\rm alt}_j}R_{\rho_i^{-1}\dot\rho_i\rho_i^{-1}}$ and (10) evaluates the Fréchet derivative. The two density derivatives come from their respective literal paths in §5.
+
+The $m$-copy score is the sum $L_{ij}^{(u)}$ of the one-copy shifted logs. For $u_m\to0$ its centered covariance converges to (3). If $\gamma_m=\sqrt m\,u_m\to\gamma<\infty$, its normalized drift for row $i$ is $d_{ij,m}-\gamma M_j+o(1)$. The raw row crossing is therefore $x_\epsilon(d_i-\gamma M)$ for finite limiting drifts, with the extended limit interpretation of §4 when applicable. Its derivative in $\gamma$ is the weighted derivative (7) in direction $-M$. The normalized common crossing across null rows uses the binding-row derivative rule. On each outcome the subtracted one-copy penalty is bounded below by $c\min(u,1)$ for all $u\ge0$ and bounded above by $Cu$ for $0\le u\le1$. Thus an existing finite raw normalized crossing of the unshifted scores is preserved exactly at the scale $\sqrt m u_m\to0$, and the raw normalized crossing tends to $-\infty$ when $\sqrt m u_m\to\infty$. The actual costs of accepting on these scores also depend on the removed penalties.
+

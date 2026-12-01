@@ -1,0 +1,6 @@
+## 1. Notation and provenance
+
+This companion uses the Theory volume and intake conventions for theorem numbering, source attribution and the append anchor. The authored calculation, numerical replay and independent mathematical review are separate local inputs. The review checked the physical construction, both cutoff scales, the threshold costs and the labelled transport, and corrected the identification of the noncommuting inverse moment. The manuscript incorporates that correction and reproduces the mathematical arguments. Its verification consists of ordinary proofs, the recorded independent audit and the finite replay reported in §10. [Proof](../jacobi-active-label-cutoff-20261201/proof.txt) · [Replay](../jacobi-active-label-cutoff-20261201/replay.py) · [Audit](../jacobi-active-label-cutoff-audit-20261201/audit.txt)
+
+Use natural logarithms. Write $\operatorname{tr}$ for the one-particle trace, $\operatorname{Tr}$ for the Fock trace and $\|\cdot\|_2$ for the Hilbert–Schmidt norm. The cutoff index is $N=N_m\ge4$ with $N_m\to\infty$ as the independent copy count $m\to\infty$. The uncut experiment is included by taking exact half-line labels throughout. We use $o(\cdot)$ for these limits, with all one-copy estimates uniform on a compact neighborhood of the limiting collar targets.
+
