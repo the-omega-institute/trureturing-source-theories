@@ -499,3 +499,234 @@ The bounded-error results use the local audited appendix and audit. The retained
 - One-frequency independent audit, `metric-hidden-betti-randomized-one-frequency-20261201/audit-result.txt` · `2665bfa44602f0b5adc6276545085efe63ad1c0f7cd7c10b127ea43cd422444c`
 
 ## 追加锚（本行以下为增补区）
+
+## 10. Exact weighted-adjacency classes at one frequency
+
+Keep the physical family and fixed measurements of §§1–2 and 9. Write $n=k-2\ge4$, $z=z(s)>d$, and $[A]$ for the weighted adjacency modulo the swap of the omitted labels $p,q$. A fiber at a prescribed $s>0$ means the set of all $[A]$ giving a specified full response on $O$.
+
+### Theorem 10.1. Sharp parity-dependent count and physical attainment
+
+For every prescribed positive frequency and every common calibration in §1, the maximum fiber size is
+
+$$
+M_n=
+\begin{cases}
+\tfrac12\binom{n}{n/2}, & n\text{ even},\\
+\binom{n-1}{(n-3)/2}, & n\text{ odd}.
+\end{cases}
+$$
+
+There is a fiber of size $M_n$ consisting entirely of strictly positive hidden adjacencies. Its reference adjacency can be held fixed as the prescribed frequency varies.
+
+For reconstruction use the retained matrix $D$ of Theorem 9.4 with basis matrix $T$ and last direction $u=(e_p+e_q)/\sqrt2$. Equality of $D$ at the same $s$ determines equality of the full physical response, because $Q^{\mathsf T}TDT^{\mathsf T}Q=zI-F^{-1}$ gives $F$, and (2) recovers $G_{SS}$ while the entries involving ports are common. Set $w=D_{uu}$, $y_i=\sqrt2 D_{iu}$ and $a_i=\sqrt{(z+w)D_{ii}}$. For $c'_i=\pm a_i$ with a single value at zero, the only possible weights are
+
+$$
+A'_{pq}=w,\qquad
+A'_{ip}=\frac{y_i+\sqrt2 c'_i}{2},\qquad
+A'_{iq}=\frac{y_i-\sqrt2 c'_i}{2},\qquad
+A'_{ij}=D_{ij}-\frac{c'_i c'_j}{z+w}\quad(i\ne j\text{ in }S).
+$$
+
+For physical data, $y_i\ge\sqrt2 a_i$ and $w+\tfrac12\sum_i y_i=d$. Thus the two omitted degrees equal $d$ exactly for balanced choices, $\sum_i c'_i=0$. Relative to a physical reference with signed column $c$, the sensor block changes by $(cc^{\mathsf T}-c'c'^{\mathsf T})/(z+w)$, which has zero diagonal and zero row sums by common squares and balance. The remaining test is nonnegativity of the sensor off-diagonal weights. Every passing choice gives the same $D$ by the Schur formula, and every physical candidate arises from the displayed weights. Swapping $p,q$ negates the column, and the two cross weights recover it, so the classes correspond exactly to passing sign vectors modulo global negation.
+
+Let $m$ be the number of positive magnitudes. At $m=0$ the candidate is unique, and $m=1$ cannot balance. For $m\ge2$ the positive sign sets of balanced columns form an antichain of subsets of $[m]$, each having half the total weight. Complementation pairs them without fixed points. For $m=2r$, the events that a uniform random maximal chain visits the individual sets are disjoint. The probability of visiting a prescribed $j$-set is $1/\binom mj$, so there are at most $\binom{2r}{r}$ such sets before complement pairing.
+
+For $m=2r+1$, take the smaller member of each pair to form an antichain $\mathcal A$ on levels at most $r$. Two disjoint members would exhaust the total weight with at most $2r$ labels, impossible with strictly positive magnitudes. Let $\mathcal U$ be the intersecting family of $r$-sets containing a member of $\mathcal A$. Whenever a random maximal chain visits $\mathcal A$, its $r$-set is in $\mathcal U$. Hence
+
+$$
+\frac{|\mathcal U|}{\binom mr}
+\ \ge\sum_{I\in\mathcal A}\frac1{\binom m{|I|}}
+\ \ge\frac{|\mathcal A|}{\binom mr}.
+$$
+
+In a cyclic placement of the $m$ labels, at most $r$ consecutive $r$-intervals can belong to $\mathcal U$. If one such interval starts at $0$, every other intersecting interval starts at $j$ or $j-r$ modulo $m$ for $1\le j\le r-1$. These two starts yield disjoint intervals, so each pair contributes at most one. Averaging over uniform placements gives $m|\mathcal U|/\binom mr\le r$, and hence $|\mathcal A|\le\binom{m-1}{r-1}$. This is the cyclic Erdős–Ko–Rado argument. For $r\ge1$ the successive ratios of the two formulas are $M_{2r+1}/M_{2r}=2r/(r+1)$ and $M_{2r+2}/M_{2r+1}=(2r+1)/r$. With $M_2=1$, every feasible support size gives at most $M_n$ candidates.
+
+For even $n$, all magnitudes equal to one give the half-size subsets. For odd $n=2r+1$, use a doubled first magnitude and $2r$ unit magnitudes. The positive side of the representative containing the doubled label must add exactly $r-1$ unit labels. These choices give the asserted counts. Let $x_j$ denote the resulting balanced columns with first coordinate positive, one per class, and choose a reference $x_0$ from them. All have the same squares and entries of absolute value at most two.
+
+Put $w=d/2$, $y_i=d/n$ and $c=t x_j$ for $0<t\le d/(8n)$. The weights to the omitted vertices are $(d/n\pm\sqrt2 t x_{j,i})/2>0$ and yield degree $d$ at both omitted labels. Let $B_0$ have zero diagonal and off-diagonal sensor weights $d/n$. At the prescribed $s$ use the sensor block
+
+$$
+B_j=B_0+\chi(s)(x_0x_0^{\mathsf T}-x_jx_j^{\mathsf T}),
+\qquad \chi(s)=\frac{t^2}{z(s)+w}.
+$$
+
+The perturbation has zero diagonal and zero row sums and entries of magnitude at most $8\chi(s)\le 16t^2/(3d)\le d/(12n^2)$. Hence all sensor edges are positive and all degrees are $d$. The retained sensor block is the common $B_0+\chi(s)x_0x_0^{\mathsf T}$, and the remaining retained entries are common by construction. The $M_n$ distinct classes exhaust the fiber by the upper bound. The graph using $x_0$ always has sensor block $B_0$. These are actual conductivities with densities $\nu A_{ij}$ and with the common attachments and vertex parameters. The hidden edge count in this fiber is $\binom k2$, so it has one Betti value.
+
+### Theorem 10.2. Exact one-frequency minimax error for every input-independent law
+
+For any probability law $\mu$ on $s>0$, suppose the entire seed, including frequency selection, is independent of the graph. The infimum over measurable one-query protocols of law $\mu$ of the supremum over fixed physical inputs of the exact class error is $1-1/M_n$. The same value holds when the input space is restricted to strictly positive hidden adjacencies.
+
+At each $s$ use the finite reconstruction list from Theorem 10.1. Enumerate signs in a fixed order with first nonzero coordinate positive and one choice when all coordinates vanish. Positive definiteness, square root domains, nonnegativity and the degree conditions are Borel tests, so the list and its size are Borel. With a default for invalid data, choose uniformly from the nonempty list using a fresh private uniform variable. The success probability conditional on $s$ and the input is at least $1/M_n$.
+
+For the reverse bound let $\mathcal V$ be the real space of symmetric zero-diagonal sensor blocks with zero row sums. Its dimension $\ell=\binom n2-n$ is positive. Indeed a linear dependency among row-sum constraints would have coefficients $\alpha_i+\alpha_j=0$ for all $i\ne j$, which forces all coefficients to vanish. Let $L_0:\mathbb R^\ell\to\mathcal V$ be a Frobenius isometry and put $C=[-b_0,b_0]^\ell$, where $b_0=d/(4n\sqrt\ell)$. For each fixed $0<t\le d/(8n)$, choose $j$ uniformly over the $M_n$ classes and $y$ independently uniformly on $C$. Give the input the same cross weights as in Theorem 10.1 with column $t x_j$ and the sensor block $B_0+L_0y$. Every such graph is strictly positive since $\|L_0y\|_F\le d/(4n)$. This prior is fixed before the seed and works for every law $\mu$.
+
+At $s$ the retained sensor block is $B_0+\chi(s)x_0x_0^{\mathsf T}+L_0(y+\delta_j(s))$ with
+
+$$
+\delta_j(s)=\chi(s)L_0^{-1}(x_jx_j^{\mathsf T}-x_0x_0^{\mathsf T}),
+\qquad
+\|\delta_j(s)\|_\infty\le \frac{16nt^2}{3d}=\varepsilon_t .
+$$
+
+The norm bound uses $\|x_jx_j^{\mathsf T}\|_F\le4n$. The shifts lie in the cube coordinates because the differences of outer products lie in $\mathcal V$. For $\varepsilon_t<b_0$, all shifted cubes contain $C_t=[-b_0+\varepsilon_t,b_0-\varepsilon_t]^\ell$. Fix a complete seed $r$ with query $s(r)$. For each $Y\in C_t$ the inputs indexed by $(j,Y-\delta_j(s(r)))$ give the same full observation, and the returned class succeeds on at most one. A randomized decoder can include its private draw in $r$, since canonical representatives for these finite swap orbits form a standard Borel space. If $e_j(r,y)$ denotes the error indicator, translation and summation give
+
+$$
+\frac{1}{M_n|C|}\sum_j\int_C e_j(r,y)\,dy
+\ \ge\frac{1}{M_n|C|}\int_{C_t}\sum_j e_j(r,Y-\delta_j(s(r)))\,dY
+\ \ge (1-1/M_n)(1-\varepsilon_t/b_0)^\ell .
+$$
+
+Assembly and inversion are continuous on these inputs, and class equality tests the two possible labelings, so the integrand is jointly measurable. Tonelli under the independent product of seed and input laws identifies the averaged left side with a prior average of fixed-input error probabilities. Their supremum dominates it for every sufficiently small $t>0$. Letting $t\downarrow0$ gives the claimed error. The limit is a bound on the supremum, and each prior used in the argument is strictly positive and independent of the seed. In comparison, Theorem 9.4 recovers Betti almost surely for each fixed graph under every atomless law. Two distinct exact frequencies recover the weighted class by Lemma 3.1.
+
+### Theorem 10.3. Hardness of counting and deciding a second class
+
+With $n$ variable, counting all physical classes compatible with a full exact response is #P-hard under a polynomial-time metric reduction using one count. With one compatible class supplied, counting the other classes is #P-hard by a parsimonious reduction and deciding whether there is a second is NP-hard by a many-one reduction. The reduction produces fibers in which all hidden adjacencies are strictly positive and rational, at the fixed physical frequency $s_0=(\log 2)^2$ in the calibration below. The full response has a rational encoding of polynomial bit size in a fixed known unit.
+
+Start with indexed positive binary integers $a_1,\ldots,a_m$, total $U$, and $1\le T_0\le U$. Add a distinct index of weight $T_0$ so the augmented total is $W=U+T_0$. Add two anchor labels of weights $B=2W+1$ and $C=B+W-2T_0$. Then $C\ge B>2W$. In the resulting $n=m+3$ labels the half-weight is $B+U$. Each balanced sign class has a unique representative positive on the designated $B$ label. Its positive side cannot contain the $C$ label, so it selects augmented indices of total $U$. Their complement in the augmented list has weight $T_0$. Such a complement either is the new singleton of weight $T_0$, which gives a known class $x_0$, or gives a subset sum on the original labels. This bijection also works when anchor weights coincide, since the labels are distinct.
+
+Fix $\lambda_0=\log 2$. Use one port with a unit attachment of conductivity and density one to each hidden vertex, zero grounds, $d=\nu=1$, and the fixed capacity $1/\lambda_0$ at every vertex. Let $K_{\rm cond}$ be the full conductivity adjacency including the attachments. The rational scaled vertex matrix and the exact encoded full response are
+
+$$
+N=\frac{M(s_0)}{\lambda_0}
+ = I+\frac53\operatorname{diag}(K_{\rm cond}\mathbf 1)-\frac43 K_{\rm cond},
+\qquad
+G_{\rm scaled}=\lambda_0 G_A(s_0)=(N^{-1})_{O,O}.
+$$
+
+Indeed $s_0/\lambda_0=\lambda_0$, and the unit density-to-conductivity ratio on every edge gives $\coth\lambda_0=5/3$ and $\operatorname{csch}\lambda_0=4/3$. The hidden diagonal of $N$ is $13/3$ with off-diagonal coefficient $-4/3$, giving $z=13/4$. The scale and the transcendental capacity are fixed exactly and are independent of the input. The edges, their lengths and densities, the grounds, and the scaled response have rational encodings.
+
+Let $P$ be the largest of the integer weights, $\eta=1/(4nP)$, $w=1/2$ and $g_0=\eta^2/(2(z+w))=2\eta^2/15$. For every balanced representative $x$ positive on the $B$ label use
+
+$$
+A_{pq}=\tfrac12,\qquad
+A_{ip}=\frac{1/n+\eta x_i}{2},\qquad
+A_{iq}=\frac{1/n-\eta x_i}{2},\qquad
+A_{ij}=\frac1n+g_0(x_{0,i}x_{0,j}-x_i x_j)\quad(i\ne j\text{ in }S).
+$$
+
+The links to $p,q$ are at least $3/(8n)$, and the sensor entries differ from $1/n$ by at most $2g_0P^2=1/(60n^2)$. Balance and common squares give degree one at every hidden vertex as in Theorem 10.1. The signed column is $\eta x/\sqrt2$, so the Schur correction on the sensors is $g_0xx^{\mathsf T}$. It cancels the change in the sensor block and all the other entries of $D$ are common. The reconstruction proof in Theorem 10.1 exhausts every compatible real adjacency via these signs. Hence all compatible classes have the same complete hidden support, so Betti is constant throughout the fiber.
+
+The reduction builds only the reference $A_0$ from $x_0$, whose denominators divide $8nP$. The matrix $Z=24nP N$ for this reference is integral, nonsingular, of order $n+3$, and has entries bounded in magnitude by $O(n^2P)$. Hadamard's bound gives $O(n(\log n+\log P))$ bits for its determinants and cofactors. Fraction-free elimination computes the scaled response as the appropriate submatrix of $24nP\operatorname{adj}(Z)/\det Z$ in polynomial time. All anchor weights have polynomial bit length, and the denominators of every realized adjacency divide $120n^2P^2$.
+
+For completeness, indexed #SUBSET-SUM with these restrictions is #P-hard parsimoniously. Encode a polynomial verifier circuit as a CNF with at most three literals per clause, with one variable for each gate, clauses for its equivalence to its inputs, and a unit clause forcing acceptance. Each witness has exactly one possible extension to the gate values. For each formula variable make two integers indexed by truth values, with digit $1$ in its own decimal column and, in each clause column, the number of literal occurrences made true by that value. Give each clause two additional integers with a single nonzero digit $1$ or $2$ in that clause column. Target digit $1$ in each variable column and $4$ in each clause column. There are no carries even in the sum of the whole list, since the respective totals are at most $2$ and $6$. A target subset chooses one truth value per variable. With $j$ true literal occurrences in a clause, the slack sum $4-j$ is representable exactly once for $j=1,2,3$ and is unavailable for $j=0$. The nonempty clauses ensure the target is at most the total digitwise. A forced variable can ensure there is at least one variable. The integers have polynomial binary length, and the same reduction gives NP-hardness of subset existence.
+
+Therefore the count including the known class is $1+\#\mathrm{SUBSET\text{-}SUM}(a,T_0)$ and the count excluding it is exactly $\#\mathrm{SUBSET\text{-}SUM}(a,T_0)$. Subtracting one from a single call gives the metric reduction for the total. Testing for a second class tests existence of an original solution. Supplying the rational reference preserves the hardness, and omitting it gives the response-only promise versions.
+
+In this unit-ratio calibration the fixed capacity matters. With rational positive capacities $m_i$ and rational grounds $g_i$, the scaled matrix would have the form $H(\lambda_0)$ with
+
+$$
+H(X)=X\operatorname{diag}(m)+\tfrac53\operatorname{diag}(K_{\rm cond}\mathbf 1)
+      -\tfrac43 K_{\rm cond}+X^{-1}\operatorname{diag}(g).
+$$
+
+For a port $o$ and measured sensor $i$ its conductivity $K_{{\rm cond},oi}$ is positive. The ratio $(H(X)^{-1})_{oi}/(H(X)^{-1})_{oo}$ has leading term $4K_{{\rm cond},oi}/(3m_i X)$ at infinity, by expanding the inverse about $X\operatorname{diag}(m)$. It is a nonconstant rational function with rational coefficients, defined at $\lambda_0$ by positive definiteness. Its value there is irrational because $\lambda_0$ is transcendental by Lindemann's theorem. Indeed a rational value would give a nonzero polynomial over the rationals vanishing at $\lambda_0$. A scalar change of units preserves the ratio.
+
+## 11. Gaussian observations at the same fixed sensors
+
+Use $N$ queries and keep $n=k-2$ for the sensor count. At frequency $s_j>0$ the reply is $Y_j=G_A(s_j)+\sigma E_j$, where all $M=|O|^2$ ordered entries of each $E_j$ are independent standard normals and the matrices are independent between queries. In particular the two copies of an off-diagonal mean have independent noise. The protocol has an input-independent seed, knows $\sigma$, and selects $s_j$ from the seed and past replies, before its fresh noise. Let $r_N=\sigma/\sqrt N$ and let $X_\gamma$ denote graphs with all positive hidden weights at least $\gamma$, including the full parameter space at $\gamma=0$. Use the quotient Frobenius distance $\rho(A,A')$ of §9 for expected adjacency loss. Betti risk is the probability of an incorrect integer, with the prescribed floor available to the estimator.
+
+### Theorem 11.1. Exact binary Gaussian comparison
+
+For two fixed inputs write $\mu_i(s)=\operatorname{vec}G_{A_i}(s)$, $\Delta_s=\mu_1(s)-\mu_0(s)$, and $\Delta_* =\sup_{s>0}\|\Delta_s\|_2$. For $\sigma>0$ the transcript laws with the seed included satisfy
+
+$$
+D_{\rm KL}(P_0\Vert P_1)=\frac{1}{2\sigma^2}\mathbb E_0
+    \sum_{j=1}^N\|\Delta_{s_j}\|_2^2.
+$$
+
+The chain rule gives the identity since the seed has a common law and the same query rule selects the same $s_j$ at a given history. Conditional on that history the two reply distributions are normal with common covariance $\sigma^2 I$. The transcript may include the queries since they are functions of the seed and replies. Omitting the seed gives the corresponding upper bound by data processing.
+
+If $0<\Delta_*<\infty$, the experiment of $N$ independent scalar normals with means $\pm\Delta_*/2$ and variance $\sigma^2$ Blackwell-dominates every adaptive transcript for the pair. Given the scalar data $X_j$ and fresh independent standard normal vectors $Z_j$, run the protocol with its own seed and generate its replies in sequence by
+
+$$
+\operatorname{vec}Y_j=
+ \frac{\mu_1(s_j)+\mu_0(s_j)}2+u_jX_j
+ +\sigma(I-u_ju_j^{\mathsf T})^{1/2}Z_j,qquad
+ u_j=\Delta_{s_j}/\Delta_* .
+$$
+
+The square root exists and is a continuous function of the positive semidefinite matrix. Conditional on the simulated history the mean is $\mu_i(s_j)$ under input $i$, and the covariance is $\sigma^2 I$. Thus the same randomized simulation produces the respective transcripts under both inputs. The equal-prior likelihood ratio test for the scalar experiment uses the sign of the sum and has equal type errors $\Phi(-\sqrt N\Delta_* /(2\sigma))$. Consequently this is a lower bound on the larger of the two errors of any adaptive test. Repeating a fixed $s$ gives the exact balanced error $\Phi(-\sqrt N\|\Delta_s\|_2/(2\sigma))$ by projection in the direction of $\Delta_s$, with random guessing at zero separation. Taking a sequence of frequencies with separation approaching $\Delta_*$ gives the exact binary minimax infimum
+
+$$
+\inf_{\rm protocols}\max_{i=0,1}P_i(\mathrm{error})=\Phi(-\sqrt N\Delta_* /(2\sigma)).
+$$
+
+At $\Delta_*=0$ it is $1/2$. For the physical pair of Lemma 9.3, with parameter denoted here by $g_*>0$ in place of that lemma's $\gamma$, the response difference is a scalar multiple of $t_0t_0^{\mathsf T}$ with $\|t_0\|_2=1$. Thus the Frobenius separation is twice the entrywise maximum there. With the eigenvalues and $a_0=d+L$ of that lemma,
+
+$$
+\Delta_*=
+ \frac{4g_*^2}{(a_0-\lambda)\big((a_0-\lambda)(a_0-e)-4g_*^2\big)}
+ \ le\frac{4g_*^2}{L^3}.
+$$
+
+The Frobenius separation is strictly decreasing on positive frequencies and attains its supremum in the limit $s\downarrow0$. The two physical inputs are fixed before the seed. The bounded-error midpoint pair of §9 remains the pre-seed construction for that separate error model.
+
+### Theorem 11.2. Two-frequency Gaussian minimax rates
+
+For $N\ge2$ the minimax expected adjacency loss is of order $\min\{d,\sqrt{r_N}\}$, with positive comparison constants depending only on the fixed calibration and $k$. For $0<\gamma\le d/2$ and $\sigma>0$ the minimax Betti error $R_\beta$ over $X_\gamma$ satisfies
+
+$$
+\Phi(-c_1\gamma^2/r_N)\le R_\beta(N,\sigma,\gamma)
+     \le \min\{1,c_2\exp(-c_3\gamma^4/r_N^2)\}
+$$
+
+for positive constants of the same dependence. As $N\gamma^4/\sigma^2$ grows, the error is $\exp[-\Theta(N\gamma^4/\sigma^2)]$. Two fixed positive frequencies attain the upper bounds. They give exact recovery at $\sigma=0$, even on $X_0$. At positive noise and $\gamma=0$ the finite-query worst-case Betti error is at least $1/2$. For $d/2<\gamma\le d$, every nonempty class has constant Betti number since each vertex belongs to one hidden edge of weight $d$. This requires even $k$, and $X_\gamma$ is empty for $\gamma>d$.
+
+Use $N_1=\lfloor N/2\rfloor$, $N_2=N-N_1$ samples at two fixed distinct frequencies and average each group. The largest absolute entrywise noise $E_*$ among the two averages has distribution and expectation
+
+$$
+\Pr(E_*\le t)=\prod_{i=1}^2[1-2\Phi(-t\sqrt{N_i}/\sigma)]^M\quad(t\ge0),
+\qquad \mathbb E E_*\le C r_N .
+$$
+
+The expectation uses $N_i\ge N/3$ and the expected maximum of $2M$ absolute standard normals. For any tolerance $\varepsilon>0$, take a finite $\varepsilon$-net of the compact physical two-frequency response image in the maximum entry norm. Retain a physical representative per point and choose the nearest point to the averages with deterministic tie breaking. This Borel fit gives a physical response within $2E_*+\varepsilon$ of the true pair. By Lemma 9.2, its quotient error is at most $H_0\sqrt{2E_*+\varepsilon}$ for some $H_0>0$. Taking $\varepsilon=r_N$ and applying Jensen's inequality gives the adjacency upper rate, with saturation from the diameter $\sqrt{2k}d$. For Betti choose $\varepsilon=\gamma^2/(48H_0^2)$ and threshold fitted edges at $\gamma/2$. On $E_*\le\varepsilon$ the quotient error is at most $\gamma/4$, giving exact support up to the omitted swap. The displayed distribution and the Gaussian union bound give an error at most $\min\{1,4M\exp[-N\varepsilon^2/(6\sigma^2)]\}$. At $\sigma=0$ the exact inverse of Lemmas 3.1 and 9.2 supplies a Borel representative and its true support.
+
+For the adjacency lower bound use the pair of Lemma 9.3 with $g_*=\min\{d/[3(k-3)],c\sqrt{r_N}\}$ at any fixed $c>0$. Then $\Delta_* /(2r_N)\le2c^2/L^3$ and the pair's quotient separation is $2\sqrt2 g_*$. Choosing the closer class to an adjacency estimate gives a binary test. On an error of this test the metric loss is at least half the separation by the triangle inequality, so Theorem 11.1 gives the claimed lower order. For Betti take $g_*=\gamma$ when $0<\gamma\le d/[3(k-3)]$. An incorrect binary decision from a Betti estimate is possible only when the estimate is incorrect because the values for the two inputs are distinct. Theorem 11.1 bounds the error below by $\Phi(-2\gamma^2/(L^3r_N))$. At $\gamma=0$ the same inequality with $g_*\downarrow0$ gives the stated lower bound.
+
+For the remaining range up to $d/2$, take a pair in $X_{d/2}$ with distinct support counts. For even $k$ compare a perfect matching to a four-cycle with a matching on the remaining vertices. For odd $k$ compare a triangle with a matching to a five-cycle with a matching. Set cycle weights to $d/2$ and matching weights to $d$. The two counts differ in each case and all degrees equal $d$. On the common constant and port subspace the responses cancel. On the complementary subspace the inverse difference identity followed by compression bounds their separation by $b(s)\|A-A'\|_F/(a(s)-b(s)d)^2\le\sqrt{2k}d/L^2$. This is at most $C\gamma^2$ on the remaining range, with a constant depending on $k,d,L$. The binary formula and elementary Gaussian tail bounds complete the comparison. All lower-bound pairs depend only on the calibration and risk parameters and are fixed before any protocol seed.
+
+### Proposition 11.3. Confidence from one independent random frequency repeated
+
+Fix a nondegenerate compact interval $I=[z_-,z_+]\subset(d+L,\infty)$ and independently draw $Z$ uniformly on $I$. Repeat $s=z^{-1}(Z)$ at all $N\ge1$ queries. For $\sigma>0$, $0<\gamma\le d$ and nonempty $X_\gamma$, this design has a Betti estimator with uniform error at most
+
+$$
+C\min\{1,(r_N/\gamma^2)\sqrt{\log(e+\gamma^2/r_N)}\}.
+$$
+
+For every such $I$ and all sufficiently small $\gamma>0$, the same design has worst-case Betti error at least $c\min\{1,r_N/\gamma\}$. The constants may depend on the calibration and $I$. Thus at fixed such $\gamma$ and fixed positive $\sigma$ this design has at most a polynomial confidence improvement with $N$, while two frequencies give exponential improvement. The sharp dependence on the margin and the logarithmic factor in the upper bound remains open. In the noiseless case one draw recovers Betti almost surely separately for each fixed graph, by Theorem 9.4.
+
+In the retained coordinates of Theorem 9.4, a sensor pair has detector $H_{ij}=D_{ij}^2-D_{ii}D_{jj}$. It vanishes identically on an absent edge. On a positive edge it equals $A_{ij}^2(Z-z_*)/(Z+w)$ where $z_*=-w-2c_ic_j/A_{ij}$. On $X_\gamma$ the event $|H_{ij}|\le t$ is contained in the interval of radius $(z_++d)t/\gamma^2$ about $z_*$, so its probability is at most $\min\{1,2(z_++d)t/(|I|\gamma^2)\}$. The omitted edge weight $w$ and the cross-link statistics $S_i=\sqrt2 D_{iu}$ and $P_i=S_i^2-2(Z+w)D_{ii}=4A_{ip}A_{iq}$ have positive margins $\gamma,\gamma,4\gamma^2$ respectively.
+
+Average the noisy replies, symmetrize the sensor block, and form $F_{\rm raw}$ by the affine map (2). Project in Frobenius norm onto the closed convex set $(z_++d)^{-1}I_{n}\preceq F\preceq(z_--d)^{-1}I_n$, which contains the true $F$. This continuous spectral clipping and the symmetrization are nonexpansive. With $E$ the largest absolute entry of the raw mean noise, the projected $F$ is within $C E$ of the truth in Frobenius norm. Both projected and physical matrices have uniformly bounded inverses. The inverse difference identity gives the same bound for the inverses, and hence for $\widehat D$ using the affine formula of Theorem 9.4 in $F^{-1}$. The retained matrices stay in a fixed bounded set, so the polynomial plug-in statistics $\widehat w,\widehat S_i,\widehat P_i,\widehat H_{ij}$ have absolute errors at most $L_1 E$ for a fixed $L_1>0$.
+
+Choose $0<\tau\le\min\{1,1/(4d)\}\gamma^2$ and count sensor edges with $|\widehat H_{ij}|>\tau$. Use the thresholds $\gamma/2,\gamma/2,2\gamma^2$ for $\widehat w,\widehat S_i,\widehat P_i$. On $E\le\tau/L_1$, these last three tests are correct, absent sensor edges are rejected, and present sensor edges pass whenever $|H_{ij}|>2\tau$. The Gaussian tail of $E$ and the union bound for the detector sublevel events give error at most
+
+$$
+\min\{1,1-[1-2\Phi(-\tau/(L_1r_N))]^M+C\tau/\gamma^2\}.
+$$
+
+For sufficiently small $r_N/\gamma^2$, take $\tau=L_1r_N\sqrt{2\log(2M\gamma^2/r_N)}$, which satisfies the threshold constraint and bounds the Gaussian term by $r_N/\gamma^2$. The bound by one covers larger ratios with a fixed change of constant. All operations are Borel.
+
+For the lower bound fix $z_0$ in the interior of $I$ before drawing $Z$. Use the four special sensors and the sign columns $\xi,\eta$ of Theorem 9.5, with $H=\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T}$, $w=d/2$, $u_0=d/4$, and the same completion off those sensors. Let $\delta$ be the total completion weight incident to each special sensor. Set $t^2=\gamma(z_0+w)/2$. For small enough $\gamma$, $t\le d/16$. In the $\xi$ graph set pairs $13,24$ to weight $\gamma$ and pairs $12,34,14,23$ to $(d-u_0-\delta-\gamma)/2$. In the $\eta$ graph add $(\gamma/2)H$ to the special block. The special rows keep the same degree since $H$ has zero row sums. The change removes $13,24$ and increases $12,34$ by $\gamma$, so the Betti values differ by two. The cross links, positive completion edges and surviving special pairs are bounded below by positive constants as $\gamma\downarrow0$. Both graphs therefore belong to $X_\gamma$ for small enough $\gamma$.
+
+By the retained matrix formula their difference is zero outside the special sensor block, where it is $(\gamma/2)[(Z-z_0)/(Z+w)]H$. Recover $F^{-1}$ by compression of this difference, apply the inverse difference identity, and recover the physical response via (2). The bounds on $F$ and the positive minimum of $b(s)$ on the compact frequency interval give $\|G_\eta(s)-G_\xi(s)\|_F\le C\gamma|Z-z_0|$. Conditional on $Z$, the optimal equal-prior error for the fixed pair is $\Phi(-\|G_\eta(s)-G_\xi(s)\|_F/(2r_N))$. Its average over $I$ is bounded below by $c\min\{1,r_N/\gamma\}$ by integrating over a subinterval centered at $z_0$ of length proportional to $\min\{1,r_N/\gamma\}$. The same lower bound holds for worst-case Betti error. The pair depends on $I$ and the floor, and is fixed before the draw.
+
+For adjacency, the same prior from Theorem 9.5 also bounds expected loss for every input-independent repeated single-frequency law, including a single query. The two sign families with $t=d/16$ have quotient distance at least $4t$ between any two inputs in different families, because the Frobenius distance contributed just by the $p,q$ cross blocks is $\sqrt2\min\{\|t\xi-t\eta\|_2,\|t\xi+t\eta\|_2\}=4t$. On the translated overlap of relative length at least $47/48$ the full responses agree at the selected frequency, so their noisy repetition laws agree there as well. The triangle inequality gives sum of expected losses at least $4t$ on each paired input. Integrating over the overlap and the independent seed yields worst-case expected loss at least $(47/48)2t$, including at zero noise. The physical diameter supplies the order-$d$ upper bound.
+
+## 12. Source attribution and verification for §§10–11
+
+The common model, inverse, physical separation pair and two-family prior are from the manuscript through §9. [Theory #178](https://github.com/the-omega-institute/trureturing-source-theories/pull/178)
+
+The chain and cyclic arguments use the classical antichain and intersection bounds. The complexity proof gives a count-preserving verifier-to-subset-sum construction. The exact response construction uses integer-preserving elimination and the rationality observation uses Lindemann's theorem. [Sperner](https://doi.org/10.1007/BF01171114) · [Erdős–Ko–Rado](https://doi.org/10.1093/qmath/12.1.313) · [Katona](https://doi.org/10.1016/0095-8956(72)90054-8) · [Valiant](https://doi.org/10.1137/0208032) · [Cook](https://doi.org/10.1145/800157.805047) · [Karp](https://doi.org/10.1007/978-1-4684-2001-2_9) · [Bareiss](https://doi.org/10.1090/S0025-5718-1968-0226829-0) · [Lindemann](https://doi.org/10.1007/BF01446522)
+
+The candidate-count audit enumerated extremizers for $4\le n\le12$, checked the bound on 1,996 multisets of magnitudes, and verified full responses by exact rational elimination on the two frequency-specific families for $4\le n\le9$. It also replayed 210 anchor instances with 526 adjacency classes, including equal anchor weights and zero original solutions. The separate Gaussian checks covered 12 physical quadratic pairs at four frequencies each and eight sign pairs, including degree and margin tests, full physical responses, the two-frequency inverse, and detector and cross-link formulas. The Gaussian checks also exercised the adaptive relative entropy and detector sublevel formulas. The displayed arguments establish the uniform bounds and exact minimax statements.
+
+The retained local proof inputs have the following SHA-256 digests.
+
+- `exact-candidate-count-proof.txt` · `b63f233225f6bb98ad07ccc295c3a7ccda634cb247cc50c5f4a1ac07e003d0e4`
+- `candidate-count-audit.txt` · `3a04f833c0a6356066e5f15b165bcc380dcca1a510f66a95f571ee7fc8b4e388`
+- `candidate-count-audit-result.txt` · `363511bc3260120f5e9286d7743ea8e935c09e1b3ed142671aaf7d0281c81139`
+- `gaussian-proof.txt` · `b712e100cb1758a03b216f1e64bbf7cadd924922b5c81b2eb2101a7c13bcf3b0`
+- `gaussian-result.txt` · `df208a35e1842d5dcf1acb97fa05804d1be2fe2741d45f2e4cf7191ad66694ad`
+
+## 追加锚（本行以下为增补区）

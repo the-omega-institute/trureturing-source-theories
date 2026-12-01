@@ -1,0 +1,8 @@
+The retained local proof inputs have the following SHA-256 digests.
+
+- `exact-candidate-count-proof.txt` · `b63f233225f6bb98ad07ccc295c3a7ccda634cb247cc50c5f4a1ac07e003d0e4`
+- `candidate-count-audit.txt` · `3a04f833c0a6356066e5f15b165bcc380dcca1a510f66a95f571ee7fc8b4e388`
+- `candidate-count-audit-result.txt` · `363511bc3260120f5e9286d7743ea8e935c09e1b3ed142671aaf7d0281c81139`
+- `gaussian-proof.txt` · `b712e100cb1758a03b216f1e64bbf7cadd924922b5c81b2eb2101a7c13bcf3b0`
+- `gaussian-result.txt` · `df208a35e1842d5dcf1acb97fa05804d1be2fe2741d45f2e4cf7191ad66694ad`
+

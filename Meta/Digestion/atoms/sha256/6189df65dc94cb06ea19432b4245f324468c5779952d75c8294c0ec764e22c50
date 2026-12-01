@@ -1,0 +1,36 @@
+### Theorem 11.1. Exact binary Gaussian comparison
+
+For two fixed inputs write $\mu_i(s)=\operatorname{vec}G_{A_i}(s)$, $\Delta_s=\mu_1(s)-\mu_0(s)$, and $\Delta_* =\sup_{s>0}\|\Delta_s\|_2$. For $\sigma>0$ the transcript laws with the seed included satisfy
+
+$$
+D_{\rm KL}(P_0\Vert P_1)=\frac{1}{2\sigma^2}\mathbb E_0
+    \sum_{j=1}^N\|\Delta_{s_j}\|_2^2.
+$$
+
+The chain rule gives the identity since the seed has a common law and the same query rule selects the same $s_j$ at a given history. Conditional on that history the two reply distributions are normal with common covariance $\sigma^2 I$. The transcript may include the queries since they are functions of the seed and replies. Omitting the seed gives the corresponding upper bound by data processing.
+
+If $0<\Delta_*<\infty$, the experiment of $N$ independent scalar normals with means $\pm\Delta_*/2$ and variance $\sigma^2$ Blackwell-dominates every adaptive transcript for the pair. Given the scalar data $X_j$ and fresh independent standard normal vectors $Z_j$, run the protocol with its own seed and generate its replies in sequence by
+
+$$
+\operatorname{vec}Y_j=
+ \frac{\mu_1(s_j)+\mu_0(s_j)}2+u_jX_j
+ +\sigma(I-u_ju_j^{\mathsf T})^{1/2}Z_j,qquad
+ u_j=\Delta_{s_j}/\Delta_* .
+$$
+
+The square root exists and is a continuous function of the positive semidefinite matrix. Conditional on the simulated history the mean is $\mu_i(s_j)$ under input $i$, and the covariance is $\sigma^2 I$. Thus the same randomized simulation produces the respective transcripts under both inputs. The equal-prior likelihood ratio test for the scalar experiment uses the sign of the sum and has equal type errors $\Phi(-\sqrt N\Delta_* /(2\sigma))$. Consequently this is a lower bound on the larger of the two errors of any adaptive test. Repeating a fixed $s$ gives the exact balanced error $\Phi(-\sqrt N\|\Delta_s\|_2/(2\sigma))$ by projection in the direction of $\Delta_s$, with random guessing at zero separation. Taking a sequence of frequencies with separation approaching $\Delta_*$ gives the exact binary minimax infimum
+
+$$
+\inf_{\rm protocols}\max_{i=0,1}P_i(\mathrm{error})=\Phi(-\sqrt N\Delta_* /(2\sigma)).
+$$
+
+At $\Delta_*=0$ it is $1/2$. For the physical pair of Lemma 9.3, with parameter denoted here by $g_*>0$ in place of that lemma's $\gamma$, the response difference is a scalar multiple of $t_0t_0^{\mathsf T}$ with $\|t_0\|_2=1$. Thus the Frobenius separation is twice the entrywise maximum there. With the eigenvalues and $a_0=d+L$ of that lemma,
+
+$$
+\Delta_*=
+ \frac{4g_*^2}{(a_0-\lambda)\big((a_0-\lambda)(a_0-e)-4g_*^2\big)}
+ \ le\frac{4g_*^2}{L^3}.
+$$
+
+The Frobenius separation is strictly decreasing on positive frequencies and attains its supremum in the limit $s\downarrow0$. The two physical inputs are fixed before the seed. The bounded-error midpoint pair of §9 remains the pre-seed construction for that separate error model.
+

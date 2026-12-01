@@ -1,0 +1,48 @@
+### Theorem 10.1. Sharp parity-dependent count and physical attainment
+
+For every prescribed positive frequency and every common calibration in §1, the maximum fiber size is
+
+$$
+M_n=
+\begin{cases}
+\tfrac12\binom{n}{n/2}, & n\text{ even},\\
+\binom{n-1}{(n-3)/2}, & n\text{ odd}.
+\end{cases}
+$$
+
+There is a fiber of size $M_n$ consisting entirely of strictly positive hidden adjacencies. Its reference adjacency can be held fixed as the prescribed frequency varies.
+
+For reconstruction use the retained matrix $D$ of Theorem 9.4 with basis matrix $T$ and last direction $u=(e_p+e_q)/\sqrt2$. Equality of $D$ at the same $s$ determines equality of the full physical response, because $Q^{\mathsf T}TDT^{\mathsf T}Q=zI-F^{-1}$ gives $F$, and (2) recovers $G_{SS}$ while the entries involving ports are common. Set $w=D_{uu}$, $y_i=\sqrt2 D_{iu}$ and $a_i=\sqrt{(z+w)D_{ii}}$. For $c'_i=\pm a_i$ with a single value at zero, the only possible weights are
+
+$$
+A'_{pq}=w,\qquad
+A'_{ip}=\frac{y_i+\sqrt2 c'_i}{2},\qquad
+A'_{iq}=\frac{y_i-\sqrt2 c'_i}{2},\qquad
+A'_{ij}=D_{ij}-\frac{c'_i c'_j}{z+w}\quad(i\ne j\text{ in }S).
+$$
+
+For physical data, $y_i\ge\sqrt2 a_i$ and $w+\tfrac12\sum_i y_i=d$. Thus the two omitted degrees equal $d$ exactly for balanced choices, $\sum_i c'_i=0$. Relative to a physical reference with signed column $c$, the sensor block changes by $(cc^{\mathsf T}-c'c'^{\mathsf T})/(z+w)$, which has zero diagonal and zero row sums by common squares and balance. The remaining test is nonnegativity of the sensor off-diagonal weights. Every passing choice gives the same $D$ by the Schur formula, and every physical candidate arises from the displayed weights. Swapping $p,q$ negates the column, and the two cross weights recover it, so the classes correspond exactly to passing sign vectors modulo global negation.
+
+Let $m$ be the number of positive magnitudes. At $m=0$ the candidate is unique, and $m=1$ cannot balance. For $m\ge2$ the positive sign sets of balanced columns form an antichain of subsets of $[m]$, each having half the total weight. Complementation pairs them without fixed points. For $m=2r$, the events that a uniform random maximal chain visits the individual sets are disjoint. The probability of visiting a prescribed $j$-set is $1/\binom mj$, so there are at most $\binom{2r}{r}$ such sets before complement pairing.
+
+For $m=2r+1$, take the smaller member of each pair to form an antichain $\mathcal A$ on levels at most $r$. Two disjoint members would exhaust the total weight with at most $2r$ labels, impossible with strictly positive magnitudes. Let $\mathcal U$ be the intersecting family of $r$-sets containing a member of $\mathcal A$. Whenever a random maximal chain visits $\mathcal A$, its $r$-set is in $\mathcal U$. Hence
+
+$$
+\frac{|\mathcal U|}{\binom mr}
+\ \ge\sum_{I\in\mathcal A}\frac1{\binom m{|I|}}
+\ \ge\frac{|\mathcal A|}{\binom mr}.
+$$
+
+In a cyclic placement of the $m$ labels, at most $r$ consecutive $r$-intervals can belong to $\mathcal U$. If one such interval starts at $0$, every other intersecting interval starts at $j$ or $j-r$ modulo $m$ for $1\le j\le r-1$. These two starts yield disjoint intervals, so each pair contributes at most one. Averaging over uniform placements gives $m|\mathcal U|/\binom mr\le r$, and hence $|\mathcal A|\le\binom{m-1}{r-1}$. This is the cyclic Erdős–Ko–Rado argument. For $r\ge1$ the successive ratios of the two formulas are $M_{2r+1}/M_{2r}=2r/(r+1)$ and $M_{2r+2}/M_{2r+1}=(2r+1)/r$. With $M_2=1$, every feasible support size gives at most $M_n$ candidates.
+
+For even $n$, all magnitudes equal to one give the half-size subsets. For odd $n=2r+1$, use a doubled first magnitude and $2r$ unit magnitudes. The positive side of the representative containing the doubled label must add exactly $r-1$ unit labels. These choices give the asserted counts. Let $x_j$ denote the resulting balanced columns with first coordinate positive, one per class, and choose a reference $x_0$ from them. All have the same squares and entries of absolute value at most two.
+
+Put $w=d/2$, $y_i=d/n$ and $c=t x_j$ for $0<t\le d/(8n)$. The weights to the omitted vertices are $(d/n\pm\sqrt2 t x_{j,i})/2>0$ and yield degree $d$ at both omitted labels. Let $B_0$ have zero diagonal and off-diagonal sensor weights $d/n$. At the prescribed $s$ use the sensor block
+
+$$
+B_j=B_0+\chi(s)(x_0x_0^{\mathsf T}-x_jx_j^{\mathsf T}),
+\qquad \chi(s)=\frac{t^2}{z(s)+w}.
+$$
+
+The perturbation has zero diagonal and zero row sums and entries of magnitude at most $8\chi(s)\le 16t^2/(3d)\le d/(12n^2)$. Hence all sensor edges are positive and all degrees are $d$. The retained sensor block is the common $B_0+\chi(s)x_0x_0^{\mathsf T}$, and the remaining retained entries are common by construction. The $M_n$ distinct classes exhaust the fiber by the upper bound. The graph using $x_0$ always has sensor block $B_0$. These are actual conductivities with densities $\nu A_{ij}$ and with the common attachments and vertex parameters. The hidden edge count in this fiber is $\binom k2$, so it has one Betti value.
+

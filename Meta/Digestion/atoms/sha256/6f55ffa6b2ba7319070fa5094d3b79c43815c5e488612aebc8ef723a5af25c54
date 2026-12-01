@@ -1,0 +1,26 @@
+### Theorem 10.2. Exact one-frequency minimax error for every input-independent law
+
+For any probability law $\mu$ on $s>0$, suppose the entire seed, including frequency selection, is independent of the graph. The infimum over measurable one-query protocols of law $\mu$ of the supremum over fixed physical inputs of the exact class error is $1-1/M_n$. The same value holds when the input space is restricted to strictly positive hidden adjacencies.
+
+At each $s$ use the finite reconstruction list from Theorem 10.1. Enumerate signs in a fixed order with first nonzero coordinate positive and one choice when all coordinates vanish. Positive definiteness, square root domains, nonnegativity and the degree conditions are Borel tests, so the list and its size are Borel. With a default for invalid data, choose uniformly from the nonempty list using a fresh private uniform variable. The success probability conditional on $s$ and the input is at least $1/M_n$.
+
+For the reverse bound let $\mathcal V$ be the real space of symmetric zero-diagonal sensor blocks with zero row sums. Its dimension $\ell=\binom n2-n$ is positive. Indeed a linear dependency among row-sum constraints would have coefficients $\alpha_i+\alpha_j=0$ for all $i\ne j$, which forces all coefficients to vanish. Let $L_0:\mathbb R^\ell\to\mathcal V$ be a Frobenius isometry and put $C=[-b_0,b_0]^\ell$, where $b_0=d/(4n\sqrt\ell)$. For each fixed $0<t\le d/(8n)$, choose $j$ uniformly over the $M_n$ classes and $y$ independently uniformly on $C$. Give the input the same cross weights as in Theorem 10.1 with column $t x_j$ and the sensor block $B_0+L_0y$. Every such graph is strictly positive since $\|L_0y\|_F\le d/(4n)$. This prior is fixed before the seed and works for every law $\mu$.
+
+At $s$ the retained sensor block is $B_0+\chi(s)x_0x_0^{\mathsf T}+L_0(y+\delta_j(s))$ with
+
+$$
+\delta_j(s)=\chi(s)L_0^{-1}(x_jx_j^{\mathsf T}-x_0x_0^{\mathsf T}),
+\qquad
+\|\delta_j(s)\|_\infty\le \frac{16nt^2}{3d}=\varepsilon_t .
+$$
+
+The norm bound uses $\|x_jx_j^{\mathsf T}\|_F\le4n$. The shifts lie in the cube coordinates because the differences of outer products lie in $\mathcal V$. For $\varepsilon_t<b_0$, all shifted cubes contain $C_t=[-b_0+\varepsilon_t,b_0-\varepsilon_t]^\ell$. Fix a complete seed $r$ with query $s(r)$. For each $Y\in C_t$ the inputs indexed by $(j,Y-\delta_j(s(r)))$ give the same full observation, and the returned class succeeds on at most one. A randomized decoder can include its private draw in $r$, since canonical representatives for these finite swap orbits form a standard Borel space. If $e_j(r,y)$ denotes the error indicator, translation and summation give
+
+$$
+\frac{1}{M_n|C|}\sum_j\int_C e_j(r,y)\,dy
+\ \ge\frac{1}{M_n|C|}\int_{C_t}\sum_j e_j(r,Y-\delta_j(s(r)))\,dY
+\ \ge (1-1/M_n)(1-\varepsilon_t/b_0)^\ell .
+$$
+
+Assembly and inversion are continuous on these inputs, and class equality tests the two possible labelings, so the integrand is jointly measurable. Tonelli under the independent product of seed and input laws identifies the averaged left side with a prior average of fixed-input error probabilities. Their supremum dominates it for every sufficiently small $t>0$. Letting $t\downarrow0$ gives the claimed error. The limit is a bound on the supremum, and each prior used in the argument is strictly positive and independent of the seed. In comparison, Theorem 9.4 recovers Betti almost surely for each fixed graph under every atomless law. Two distinct exact frequencies recover the weighted class by Lemma 3.1.
+
