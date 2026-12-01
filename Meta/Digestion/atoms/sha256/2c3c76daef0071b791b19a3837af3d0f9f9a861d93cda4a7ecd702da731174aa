@@ -1,0 +1,6 @@
+## 1. The physical pair and the continuum gap
+
+Use the three vertices $0,1,2$ and the two cyclically oriented edges $r_\ell,f_\ell$ on each side $\ell=1,2,3$. Write $E$ for these six edges. The full graph has in addition the loops $a_\ell,b_\ell$ and $u$ at $0$. The physical restriction to $E$ keeps the original parametrizations, fixed vertex frames and smooth profiles. In the two arms the transports of $r_\ell$ and $u$ are identity. The marked transports are $U_{\ell,\pm}=\cos\theta+n_{\ell,\pm}\sin\theta$ for $(n_{1,\pm},n_{2,\pm},n_{3,\pm})=(i,j,\pm k)$, with $ij=k$ and $0<\theta<\pi/4$. Each exterior transport on $a_\ell,b_\ell$ in either arm has the same angle $\eta$ as in the finite construction.
+
+For an oriented edge $e:v\to v'$ write $T_e'=T_e A_e$, $T_e(0)=I_2$, and $U_e=T_e(1)$. Here $A_e$ is the original skew-Hermitian generator. Take the diffusion form on edgewise $H^1$ sections with common vertex values $a_v\in\mathbb C^2$. Its energy is $\sum_e\int_0^1\|(\partial_x+A_e)u_e\|^2\,dx$, and the edge Hilbert measure is $\tau\,dx$. Denote its operator by $\mathcal A_\pm$. For vertex evaluation $C$ define the vertex impulse heat matrix by $H_\pm(t)=W_\pm(\mathcal A_\pm+1)e^{-t\mathcal A_\pm}W_\pm^\dagger$, with $W_\pm=C(\mathcal A_\pm+1)^{-1/2}$. The traces of $H_\pm(t)$ use all three vertex fibres in their physical frames.
+

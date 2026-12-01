@@ -1,0 +1,4 @@
+# Continuum SU(2) Wilson heat on the original nested graphs
+
+The two smooth connections of the finite Wilson companion give different covariant diffusion on the same six-edge mask and on its thirteen-edge ambient graph. Each original edge is a unit interval of unit conductivity and constant capacity density $\tau>0$. The full graph adds the seven original exterior loops with those same coefficients. Both the vertex impulse heat trace and the full operator heat trace distinguish the two arms at every positive time. [Finite SU(2) Wilson companion](FINITE_SU2_WILSON_AMBIGUITY_AND_HEAT.md)
+

@@ -1,0 +1,11 @@
+## 2. Exact covariant heat and spectrum
+
+Let $L=L_\pm$ be the finite connection Laplacian in the original frames. Its energy on vertex vectors is $\sum_e\|a_v-U_ea_{v'}\|^2$, with the same formula on loops. Write $G=\operatorname{diag}(g_v I_2)$ for the degree matrix counting both endpoints of each loop. In vertex order $0,1,2$ the degrees are $(4,4,4)$ and $(18,4,4)$ on the mask and full graph respectively. Use
+
+$$
+B=I-G^{-1/2}LG^{-1/2},\qquad
+\Psi_t(\xi)=1+2\sum_{n\ge1}q^{n^2}T_n(\xi),
+$$
+
+where $T_n$ is the Chebyshev polynomial of the first kind. The conjugates by $G^{1/2}$ of $I-B$ and $I+B$ have energies $\sum_e\|a_v-U_ea_{v'}\|^2$ and $\sum_e\|a_v+U_ea_{v'}\|^2$. In either kernel, the two parallel edges of a side impose the same signed relation with transports $I_2$ and $U_{\ell,\pm}$. Since $U_{\ell,\pm}$ has eigenvalues $e^{\pm i\theta}$, the endpoint values vanish, and connectivity gives the third zero. Thus $I\pm B$ are positive definite and $\operatorname{spec}B\subset(-1,1)$.
+
