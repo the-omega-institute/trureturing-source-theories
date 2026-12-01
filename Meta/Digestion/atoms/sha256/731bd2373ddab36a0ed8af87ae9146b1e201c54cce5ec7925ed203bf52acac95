@@ -1,0 +1,20 @@
+For each seed run a physical NC dynamic program up to that actual
+duration bound. Its state records exact spatial position and Alice
+vertex. Add every strict exit and retain the best segment gain for
+each ordered pair and actual duration, with edge predecessors for a
+maximizing word. Finite enumeration of simple label cycles and choices
+of durations under the bound gives a finite maximum and its witness.
+To verify sufficiency, let R be the maximum of t and
+all enumerated cycle rates. Every simple actual reset cycle has rate
+at most R by the bound. Removing such cycles from any reset chain
+leaves at most B−1 intervening segments, and the outside pieces and
+remaining segments are bounded by β times their durations plus a
+uniform constant. Hence V≤R. Because V≥L0>t, some enumerated cycle
+attains R≥L0. Repeating its actual edges from its literal boundary
+label and applying the spatial comparison gives V=R. Intermediate
+horizons differ from full repetitions by a bounded number of edges.
+The same proof computes the strict value when the lower bound first
+comes from a nonzero rotation jump class.
+
+7. Acyclic component extension with guarded crossing blocks
+

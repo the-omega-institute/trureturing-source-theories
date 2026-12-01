@@ -1,0 +1,14 @@
+For primitive offline games with two Bob states and a common switching
+toll, we give an exact value algorithm on rotation strips with variable
+positive integer advances and a finite rank-one certificate. It retains
+closed no-clipping contacts, treats strict resets in actual edge time,
+and admits forward crossings of several virtual columns between
+certified components. For a supplied window horizon, a finite affine
+test decides whether the generic certificate holds at the unknown
+no-clipping mean without requiring a price or price interval as input.
+Two primitive examples have isolated certificate prices. A contrasting
+fixture has exact physical value (179−54 sqrt(2))/100, attained by a
+25-edge reset cycle.
+
+1. Scope and theorem
+

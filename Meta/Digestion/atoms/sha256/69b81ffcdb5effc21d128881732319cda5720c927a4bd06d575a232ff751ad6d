@@ -1,0 +1,20 @@
+8.4. Delay support obstruction. Keeping all dummy labels active
+at every phase fails even in §8.1. For phases outside the translated
+entry guard a dummy column cannot be reached from any entry. With
+the correct activation rule there is a further genuine obstruction.
+Take α=sqrt(2)−1, U=1 and gain-zero loops of D=2α,2α−1,4α−1.
+Advances 2 and 4 are legal on overlapping open sets. The graph
+is primitive. Give ready tracks color zero and dummies color equal
+to their elapsed offset modulo two. Every generic transition flips
+the color. For odd L a ready source cannot reach a ready target.
+For even L choose a generic terminal phase with a first dummy
+active, which is possible on an open interval, and take a ready
+source at its L-fold backward phase. Its required odd-color
+destination is unreachable. Hence no full-support window exists
+for this fixed base rotation. Even gcd one for the list of all
+closed-legal advances is insufficient. Enlarge U to sqrt(2) and
+add D=U with advance one. The added edge is NC only at the
+singleton contact. It never changes the generic coloring.
+
+9. Exact replay
+

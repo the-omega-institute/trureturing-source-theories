@@ -1,0 +1,15 @@
+For the lower exit the unit edge of displacement a−1 adds
+−μ−(b−θ)/2 for θ<b. The pieces have positive slope and
+the candidates are a^− and b^−. Their difference is
+S(2a−ℓ)−ℓ/2<0, so b^− gives the cap −P S. For the upper
+exit the positive unit edge gives −P S as θ→b^+, and the
+long edge gives S(1−P) as θ→ℓ^+. The long-edge objective
+decreases between cuts and jumps down at a, so it gives
+the upper cap. The exact exits at N=0,1 are strictly below
+the respective caps. All four winning limits come from
+nonconstant affine pieces, giving [[0,S],[−S,0]] with every
+entry unattained. Every cycle in the graph of suprema has weight
+zero. This is the independent reset calculation in [4, §4].
+
+13. Sources and exact replay evidence
+

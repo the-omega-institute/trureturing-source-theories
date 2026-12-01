@@ -1,0 +1,28 @@
+Each ready-to-ready virtual path is in bijection, with edge identities
+retained, with a physical NC path from the same spatial phase. Its
+virtual length is the sum of the m_e and its adjusted weight is
+Q−λn, with Q the physical NC gain and n the actual edge count.
+For arbitrary virtual endpoints define d(track)=0 at ready and
+d(e,j,s)=m_e−s at a dummy. If a path has virtual length N and counts
+n entries, then
+  N = sum_{entries e} m_e + d(start) − d(end).                 (1)
+Indeed each virtual transfer uses one unit of remaining length and an
+entry creates m_e units just before it uses one. Consequently
+  max(0,(N−M+1)/M) ≤ n ≤ N.
+A free virtual path starting in a dummy can drop its forced initial
+continuation as far as the first ready track, at zero weight and
+with zero entries removed. If it never reaches ready it has zero weight
+and length at most M−1. A path with an entry can append the remaining
+forced steps at its terminal dummy up to the ready destination. The
+entry was legal when taken. This adds zero weight and zero entries
+and produces a genuine physical NC path. Each endpoint correction
+uses at most M−1 columns. The resulting first Alice vertex and z
+may be chosen in a free-start comparison. For a prescribed boundary
+seed one must instead start at its single literal ready state. A
+virtual prefix ending in a dummy in such a computation cannot exit
+there. It can only finish the chosen edge before any new opportunity.
+The comparison above explains both the cost bookkeeping and the reset
+opportunities, including a literal contact at the completion of a delay.
+
+3. Exact certificate and the actual-edge mean
+

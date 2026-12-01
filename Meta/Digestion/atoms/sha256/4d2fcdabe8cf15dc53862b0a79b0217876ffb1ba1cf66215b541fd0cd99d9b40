@@ -1,0 +1,19 @@
+At μ the uniform virtual upper becomes εN+C_ε. A physical NC path of
+n edges has N≤Mn and therefore gain at most (μ+Mε)n+C_ε.
+For a matching lower at every actual horizon, choose a wholly generic
+phase, meaning outside the full orbit of C0. For each final track,
+(2) supplies a maximizing predecessor. Finite backward tracing gives
+paths of all lengths with every transfer tight in (2). The finitely
+branching tree of these forward tight paths has an infinite branch.
+Its virtual prefix weight is the sum of ρ_μ plus the difference of
+the terminal and initial profiles, which is bounded independently of
+length because p_μ takes finitely many values. Its mean per column is
+zero. Discard a possible initial dummy tail. The branch then has a
+completed ready-to-ready prefix at each actual edge count n, because
+each edge finishes within M steps. Its adjusted gain is o(n) by
+n≤N≤Mn. Thus the limit of free-start NC maxima per actual edge exists
+and equals μ. The spatial comparison gives V≥μ. All upper estimates
+also hold for arbitrary real spatial starts, with no lattice restriction.
+
+4. The jump-class test at μ
+

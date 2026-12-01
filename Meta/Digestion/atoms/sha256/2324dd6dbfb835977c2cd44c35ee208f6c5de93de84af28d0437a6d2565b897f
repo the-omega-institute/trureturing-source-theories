@@ -1,0 +1,13 @@
+If every class sum vanishes, at translate index j take a transfer jump
+d_j=sum_{k≥j} J_k in its class. These lists have finite support. Give H a
+constant slope minus the sum of all its jumps and any initial constant,
+with those jumps at their field positions. This defines a bounded
+piecewise affine periodic H over K. The jumps of H−H∘R are d_j−d_(j+1),
+the slopes cancel, and integration sets the remaining constant to zero.
+Hence ρ=H−H∘R on all open refined cells. Together with (2) this bounds
+the adjusted gain of arbitrary NC paths by a uniform constant, by the
+same finite splitting after adding the jumps of H and their R^(−1)
+translates to the base cut set.
+
+5. Supremum of literal reset segments
+
