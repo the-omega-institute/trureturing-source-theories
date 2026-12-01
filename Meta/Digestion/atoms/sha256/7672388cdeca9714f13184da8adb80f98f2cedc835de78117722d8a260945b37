@@ -1,0 +1,21 @@
+**Proposition 9.1 (Rational perturbation with prescribed contacts).** At any chart point of Theorem 8.1 and any transformed shifts $u_l>0$ with multiplicities of total cost at most $2q-2$, there is an explicit rational curve of physical laws matching the prefixes and varying their reciprocal moment.
+
+*Proof.* Write the original transform $m_{x_0}=P_0/Q_0$ with $Q_0$ monic of degree $q$ and $P_0$ monic of degree $q-1$. Positive residues at distinct poles give coprimality. The linear map $(U_0,V_0)\mapsto U_0Q_0-P_0V_0$, for $\deg U_0\le q-2$ and $\deg V_0\le q-1$, is injective by coprimality and the degree bounds. Its domain and the polynomials of degree at most $2q-2$ have equal dimension. Solve it for the right side $H_0(u)=\prod_l(u-u_l)^{k_l}$. Then
+
+$$
+\frac{P_0+\varepsilon U_0}{Q_0+\varepsilon V_0}-\frac{P_0}{Q_0}
+=\frac{\varepsilon H_0}{Q_0(Q_0+\varepsilon V_0)} .
+$$
+
+For small real $\varepsilon$ the denominator roots remain real, simple and negative, with atoms in $I$, by the simple-root implicit function theorem. The residues vary analytically, stay positive and sum to one by the monic degrees. Thus (8.2) gives the same physical prefixes, while $H_0(0)\ne0$ gives different reciprocal moments at nonzero $\varepsilon$. With algebraic original atoms, weights and transformed shifts, sufficiently small nonzero rational $\varepsilon$ gives algebraic sibling atoms and weights.
+
+For an exact $q=2$ check use the masses, load and parameters of §7, with $\ell=1/50$, and take $\lambda_i=(80+i)/100$ for $0\le i\le3$. The perturbation is at most $0.03$, below the positivity margin $0.8\sqrt{2}/15$. For positive transformed shifts $a,b$, form signed weights
+
+$$
+w_i'=\frac{(\lambda_i+a)(\lambda_i+b)}{\prod_{k\ne i}(\lambda_i-\lambda_k)}.
+$$
+
+They alternate beginning negative. The Lagrange formula at the four nodes implies that $\sum_i P_1(\lambda_i)/\prod_{k\ne i}(\lambda_i-\lambda_k)=0$ for every polynomial $P_1$ of degree at most two, by comparing cubic coefficients. Hence the weights annihilate $1,(\lambda+a)^{-1},(\lambda+b)^{-1}$ for distinct $a,b$. At $b=a$ they annihilate $1,(\lambda+a)^{-1},(\lambda+a)^{-2}$. Divide the positive weights and the absolute negative weights by their common mass $W_+$. Polynomial division of $(\lambda+a)(\lambda+b)/\lambda$ and evaluation at zero of the partial fraction expansion of $1/\prod_i(u-\lambda_i)$ give the signed reciprocal gap $-ab/(W_+\prod_i\lambda_i)$, with sign positive law minus negative law.
+
+For $(a,b)=(1/2,1)$ the signed normalized weights are $(-25/102,23711/31824,-77/102,8113/31824)$ and the gap is $-3125/4386031416$. For $(a,b)=(1/2,1/2)$ the gap is $-3125/6355592532$. The physical Laplace shifts are $\tau^{-1}\operatorname{arcosh}^2(1+a/D_\ell)$ and $\tau^{-1}\operatorname{arcosh}^2(1+b/D_\ell)$. The first pair matches two full matrix values and the second matches one full value-and-first-derivative prefix. The ordinary DC gaps multiply the rational gaps by $\|Qj\|^2=10/3$, and equilibrium normalization supplies a further factor of $75$.
+
