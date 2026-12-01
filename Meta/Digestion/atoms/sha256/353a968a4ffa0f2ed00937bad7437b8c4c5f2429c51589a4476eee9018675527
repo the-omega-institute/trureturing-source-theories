@@ -1,0 +1,102 @@
+### 8.4. Decision-preserving suffix deletion and exact saturation
+
+Sort a maximizing deterministic schedule by increasing charge.
+This permutes independent runs and preserves both its risk and
+work law. Write $M=M_j$, $r=\lceil B_*/A\rceil$ for a constant
+$B_*$ to be chosen, and $k=M-r$. The suffix charge satisfies
+$Q_s\ge\rho r$, and the prefix charge $Q_p=Q-Q_s$ is of order
+$M$ since $r=o(M)$. If the completed prefix log likelihood
+$\ell_k$ exceeds $C_X(B_*+1)+1$, the sign of the final log
+likelihood is positive under every admissible suffix by (8.3).
+Call this event $E$. On $E$ the conditional Bayes error equals
+the prefix posterior probability of arm 0 because decision 1 is
+optimal for every final record. Delete the suffix kicks on $E$
+and use the original schedule elsewhere. The full active risk is
+preserved exactly.
+
+For $S$ the deterministic prefix or the full schedule, the
+momentum vector conditional on $W_S=v$ has the Gaussian
+representation
+$$
+Z_i^c=m_i+\xi_i-\frac{x_i}{Q_S}\sum_{l\in S}x_l\xi_l,\qquad
+m_i=\frac{x_i(v-Q_S)}{2Q_S},
+\tag{8.11}
+$$
+for independent standard normals $\xi_i$. Couple to
+$Z_i^\star=m_i+\xi_i$. The expected sum of squared differences
+on the prefix is $Q_p/Q_S\le1$. Given $\xi$, the prefix readouts
+are products of positive conditional densities with $O(A)$
+Lipschitz bound in the momentum. The joint entropy including
+$\xi$ is therefore $O(w)$, and after marginalization the
+prefix laws differ in total variation by $O(A)$, uniformly for
+every $v$.
+
+In the comparison product experiment evaluate the original
+likelihood increments. The shifted densities and original
+densities are $1+O(A)$, uniformly in $m_i$. With (8.3) the
+first moments change by $O(w)$, second moments by $O(A^3)$,
+and centered third absolute moments are $O(A^3)$.
+The variances per run remain between positive constants times
+$w$. As $kw$ stays away from zero and infinity, the sum has
+bounded mean, variance bounded above and away from zero, and
+Berry–Esseen error $O(A)$. The normal tail above the fixed
+threshold has a uniform positive lower bound. The same argument
+bounds the probability of a log likelihood interval
+$[-l,l]$ by $C(l+A)$. Together with the conditional total
+variation estimate this gives, in both arms,
+$\mathbb P_h(E\mid W_S=v)\ge c_E>0$ and
+$\mathbb P_h(|\ell_k|\le l\mid W_S=v)\le C(l+A)$.
+
+Under the original law, the saving in the strict work chance is
+$$
+\Delta_h
+  =\mathbb P_h(E,W_{\rm prefix}\le0)
+   -\mathbb P_h(E,W_{\rm full}\le0).
+\tag{8.12}
+$$
+Put $T(q)=\Phi(-\sqrt q/2)$. The first term is between
+$c_ET(Q_p)$ and $T(Q_p)$, and the second is at most $T(Q)$.
+Two-sided Mills bounds give $T(q)\asymp(1+\sqrt q)^{-1}e^{-q/8}$
+and $T(Q)/T(Q_p)\le C e^{-Q_s/8}$. Therefore
+$c_E T(Q_p)/2\le\Delta_h\le T(Q_p)$ for large rows. Take
+$\rho B_*/8>1$. Then $Q_s/8\ge 1/A$, $Q\le bM$, and
+$(1+\sqrt{Q_p})^{-1}\ge C A$, so each saving is at least
+$\epsilon_j=C'A\exp(-bM/8+1/A)>0$. Mixing the deleted-suffix
+policy with passivity at active probability
+$\alpha_{\min}/(p(Q)-\epsilon_j)$ is feasible for large rows.
+The gain over the independent optimum is at least
+$\alpha_{\min}\gamma\epsilon_j/(p(Q)-\epsilon_j)$, proving
+(8.1) for chance inequalities. The active policy also yields
+$J(\lambda)\le R^{\mathrm{pass}}-\gamma\epsilon_j$ for every
+nonnegative price pair summing to $\gamma$. This rules out
+(8.10) for the physical row.
+
+For equal savings a coin with weight $\alpha_j/(p(Q)-\Delta_0)$
+saturates both common budgets. Otherwise call the two savings
+$\Delta_{\rm hi}>\Delta_{\rm lo}$. Take a risk-neutral policy
+that is passive through run $M-1$ and uses a fixed nonzero last
+kick only when the prefix favors the high-saving arm by log odds
+greater than a fixed $H_0$ in its direction. The last readout
+cannot reverse the decision on the event, so the risk is exactly
+$R^{\mathrm{pass}}$. Its work costs $f_{\rm hi},f_{\rm lo}$
+are the respective event probabilities times the same Gaussian
+chance of a positive last-kick work. The event probabilities
+are bounded away from zero by (8.3) and Berry–Esseen, and
+likelihood change of measure gives $f_{\rm hi}/f_{\rm lo}\ge
+e^{H_0}$. Set
+$$
+u=\frac{\Delta_{\rm hi}-\Delta_{\rm lo}}{f_{\rm hi}-f_{\rm lo}},
+\qquad \eta=\Delta_{\rm lo}-u f_{\rm lo}.
+$$
+Choosing $e^{H_0}-1\ge4/c_E$ gives
+$u=O(T(Q_p))$ and $\eta\ge\Delta_{\rm lo}/2\ge\epsilon_j/2$.
+Use the deleted-suffix policy with probability
+$\alpha_j/(p(Q)-\eta)$, the risk-neutral policy with probability
+$u\alpha_j/(p(Q)-\eta)$, and passivity otherwise. The first
+two probabilities sum to at most one for large rows uniformly in
+$\alpha_j\le1/2$, because $p(Q)\to1$ and $u,\eta\to0$.
+Each arm's chance is exactly $\alpha_j$. The gain over the
+exactly saturated independent optimum is at least
+$\alpha_j\gamma\epsilon_j/2$. All constants and the row cutoff
+were chosen independently of the budgets.
+

@@ -1,0 +1,238 @@
+Finite-row feedback below the signed-work threshold of the two-Pell-mode rotor
+
+1. Result
+
+Use the physical experiment of Theory #165, §§1–3 and 7, with its uniform prior. Write L=1+sqrt(2), L'=1-sqrt(2), D_L=L-L', g=4 pi^2, mu=2 sqrt(2), A_j=exp(-g mu j/2), w_j=A_j^2 and U_j=M_j w_j. Take b,kappa>0 fixed, with r_j=L or r_j=L exp(zeta/j+o(1/j)) for fixed real zeta. Assume U_j tends to U in (0,infinity). The two positive limiting information rates c<d and their finite-row versions c_j,d_j are specified in §2. Denote the exact passive, observation-independent and causal Bayes risks by R_j^pass, R_j^ind and R_j^fb. Each arm h has its own chance inequality P_h(W_tot>0)<=alpha_h. The budgets are specified before randomization. The controller can use the entire available history, including the current first window, up to the boundary kick. Work and the real lifts are latent. The physical work is the sum of the pre-reset signed work increments in both arms.
+
+For all sufficiently large j, and every pair of positive budgets with alpha_min=min(alpha_0,alpha_1)<=1/2, there is strict finite-row gain. There is a constant C_->0 independent of the budgets such that
+
+  R_j^ind - R_j^fb >= C_- alpha_min A_j exp(-b M_j/8 + 1/A_j) > 0.       (1)
+
+In particular exact equality fails even at a fixed negative distance to the continuous threshold, at the canonical moving subcritical ties of Theory #165, and at the subcritical parity of its exact-tie example. The construction removes a deterministic suffix on a set of completed observations that already fixes the Bayes decision under every admissible suffix. The exact conditional lower tail of the prefix work then gives strictly smaller chance costs in both arms at the same error.
+
+For common positive budgets alpha_0=alpha_1=alpha_j<=1/2, put
+
+  G_j(u)=Phi(-sqrt(c_j u)/2)-Phi(-sqrt(d_j u)/2),
+  T_j=4 log(d_j/c_j)/(d_j-c_j).
+
+Uniformly in those budgets, for some constant C_+ independent of j and alpha_j,
+
+  R_j^ind - R_j^fb
+    <= alpha_j [G_j(min(U_j,T_j))-G_j(U_j) + C_+ A_j sqrt(1+j)].         (2)
+
+Thus the upper bound on U_j<=T_j improves to C_+ alpha_j sqrt(1+j) exp(-4 sqrt(2) pi^2 j). This covers a fixed limiting U<T=4 log(d/c)/(d-c) and all the subcritical rows in §7 of Theory #165. The estimates are uniform even when the budgets decay faster than any function of the row scale. The orders in (1) and (2) differ. They leave the leading subcritical asymptotic unresolved.
+
+Both (1) and (2) hold for common budgets when exact saturation is required in both arms. Section 4 gives an exact finite-row criterion for equality at positive budgets under the chance inequalities. It tests a Bellman inequality with two prices and the two actual conditional work laws. The policy giving (1) violates this criterion for every eligible pair of prices. If either budget is zero, positivity of the physical conditional work tail forces an entirely passive policy.
+
+2. Physical experiment and a sharper continuation estimate
+
+Let Z_i be the normalized standard Gaussian boundary momentum in run i. The work increment in units 1/(2 beta) is W_i=x_i^2+2 x_i Z_i, with |x_i|<=sqrt(b), in the reset arm h=0 as well as the continuation arm h=1. Multiplication by 1/(2 beta)>0 preserves the event of strict positive total work. The controller sees the independent Haar start and t=Y_1 before selecting x, then sees y=Y_2. In arm h, the unforced real lifts have covariance C_h=Sigma_j+h K_j J, with K_j=kappa L^(-2j), J interchanging the two coordinates and
+
+  (m,n) Sigma_j (m,n)^T
+    = j [r_j L^(2j)(n-mL)^2 + r_j^(-1)L^(-2j)(n-mL')^2].
+
+The second lift shifts by h sqrt(K_j) x. Given Z_i=z_0 the two shifted lifts have covariance C_h-v_h v_h^T and mean v_h z_0+(0,h sqrt(K_j)x)^T, where v_h=sqrt(K_j)(1,h)^T. These are the physical covariances, with the actual shared position errors and force timing of Theory #165. They are positive definite for large j. All new runs are fresh conditional on the arm before the action. A seed can be supplied to the decoder, and a shorter policy can be padded with passive observations through the cap. Bayes risks in this proof use the resulting full record.
+
+For the Fourier lattice write z=(-L)^j(n-mL)=a+b' L^(-1), with a,b' integers, and write z' for its conjugate. The elements 1 and L^(-1)=L-2 form an integral basis. For q_r(z)=r z^2+r^(-1)(z')^2 the exact identity is
+
+  q_L(a+b' L^(-1))=mu(a^2+(b')^2).                                    (3)
+
+Indeed conjugation sends L^(-1) to -L, so the cross inner product is L L^(-1)+L^(-1)(-L)=0 and both basis vectors have squared length mu. The conditional and unconditional wrapped Gaussian coefficient of frequency (m,n) has modulus bounded by
+
+  (C A_j)^(a^2+(b')^2).
+
+To see this use j q_(r_j)(z)=j q_L(z)+O(q_L(z)), and
+sqrt(K_j)(|m|+|n|)<=C sqrt(q_L(z)) from the inverse formulas
+m=(L^j z'-(-L)^(-j)z)/D_L and
+n=(L L^j z'-L'(-L)^(-j)z)/D_L.
+Both the cross covariance term and the conditioning correction are bounded by C q_L(z). The shifts are phases of modulus one even for arbitrary z_0. Absolute summation gives O(A_j) for the entire nonconstant series, O(A_j^2) after deleting the squared-length-one modes, and O(A_j^4) after also deleting squared length two. These estimates also hold with any fixed polynomial weight in a,b'. Every fixed nonzero lattice element has n nonzero for all sufficiently large j because z' is nonzero and the L^j term in n dominates. This statement holds simultaneously for any fixed finite set of lattice points.
+
+For k=0,-1 let (m_k,n_k) be the frequency corresponding to L^k, and define
+
+  a_(j,k)^2=exp[-g j (q_(r_j)(L^k)-mu)],
+  eta_(j,k)=exp(-g K_j m_k n_k),
+  omega_(j,k)=2 pi sqrt(K_j)|n_k|,
+  F_j(q)=2 sum_(k=0,-1) a_(j,k)^2
+                  [1+eta_(j,k)^2-2 eta_(j,k) cos(omega_(j,k) sqrt(q))],
+  c_j=F_j(0),     d_j=max_(0<=q<=b) F_j(q).
+
+These are the rates of proof-revised.txt. Both summands have positive attenuation tending to a limit strictly between zero and one. The weights tend to positive finite limits. For large j, F_j(q)>=c_j>0 for all q, and the limit F has F(0)=c>0 and max F=d>c. The strict inequality follows from the positive derivative in q at zero. The convergence F_j->F is uniform. The comparison permits several maximizing kicks.
+
+Let p_h^x(y|t) denote the observed conditional density at a frozen kick. It is the wrapped joint density divided by the common first marginal f_1(t). For large j no mode of squared length one or two has n=0, so f_1(t)=1+O(A_j^4). Write p_h^x=1+L_h+S_h+O(A_j^4), where L_h and S_h are the respective squared-length-one and squared-length-two Fourier sums of the unconditioned joint density. These sums are real, of sizes O(A_j) and O(A_j^2). In products with a fixed number of these characters, integration in y kills exactly the terms with nonzero sum of second frequencies. For up to three leading characters, or a pair consisting of one leading and one squared-length-two character, this is the same as requiring their lattice sum to be zero. This follows from the nonvanishing of n on the finite list of nonzero possible sums. Three leading lattice characters cannot sum to zero, since a+b' has odd parity on each. A leading character and a squared-length-two character cannot sum to zero either.
+
+With v=p_1^x/p_0^x-1, the absence of these pair and triple terms gives, conditionally on t and the action, under arm 0,
+
+  E_0 v=0,   E_0 v^2=w_j F_j(x^2)+O(w_j^2),
+  E_0 v^3=O(w_j^2),   E_0 |v|^4=O(w_j^2).                             (4)
+
+For the second moment expand the integrand (p_1^x-p_0^x)^2/p_0^x. At orders two and three it is (L_1-L_0)^2+2(L_1-L_0)(S_1-S_0)-L_0(L_1-L_0)^2. The last two terms integrate to zero. Orthogonality in the first term gives w_j F_j(x^2), with the Fourier coefficient difference A_j a_(j,k)[eta_(j,k) exp(-2 pi i n_k sqrt(K_j)x)-1] times a phase depending on t. The cubic moment at order three integrates the cube of L_1-L_0, which also vanishes. The bounds hold uniformly in t, x and the past. In particular for X=log(1+v) we have
+
+  |X|<=C A_j,
+  E_0 X=-w_j F_j(x^2)/2+O(w_j^2),  E_0 X^2=w_j F_j(x^2)+O(w_j^2),
+  E_0 X^3=O(w_j^2),                E_0 |X|^4=O(w_j^2).                (5)
+
+The same bounds hold under the tilt 1+v in arm 1 with positive sign in the mean. The equal first-window law gives no additional likelihood increment. The Fourier derivative in x is bounded by C A_j, since it inserts the weight 2 pi sqrt(K_j)|n|. Together with all observed densities bounded away from zero this implies
+
+  D_KL(p_h^x(.|t) || p_h^0(.|t)) <= C w_j x^2.                         (6)
+
+The estimate follows by bounding KL by the integral of the squared density difference divided by the passive density.
+
+For any prior p write phi_p(l)=min(1-p,p exp(l)), and let B_p(s,l)
+be E phi_p(l+sqrt(s)N-s/2), with N standard normal. The terminal function is uniformly bounded and 1-Lipschitz. Gaussian convolution gives
+  ||partial_l^k B_p(s,.)||_infty <= C_k s^(-(k-1)/2), 1<=k<=4.
+One may convolve the bounded weak first derivative with the (k-1)st derivative of the normal density. The heat equation with drift gives partial_s B_p=(partial_ll B_p-partial_l B_p)/2, and partial_s B_p<=0 by concavity of min(1-p,p z) in the likelihood z and the mean-one Gaussian likelihood multiplier. Consequently ||partial_ss B_p(s,.)||_infty<=C(1+s^(-3/2)).
+
+For a causal continuation of n<=M_j runs, use the time argument w_j+(n-i)d_j w_j after i likelihood increments. With s the time after the next decrement and l the current log likelihood, expand in X at (s,l) to order three and in time from s to s+d_j w_j. By (5), the expected one-step change is
+
+  w_j [F_j(x^2)-d_j] partial_s B_p(s,l)
+                       + O(w_j^2(1+s^(-3/2))).                         (7)
+
+This is conditional at the interim observation and action, including an already observed first window in the initial continuation run. The principal term is nonnegative and is zero for any fixed maximizing action. The remainder is summable since s ranges over w_j+k d_j w_j with k>=0 and d_j is bounded away from zero. Its total is at most C(w_j+w_j^(1/2)). Removing the extra w_j at both endpoints costs at most C sqrt(w_j) by the Lipschitz bound and the Gaussian semigroup. Thus the optimal error with n runs is at least B_p(n d_j w_j,0)-C A_j, and a fixed maximizing kick attains B_p(n d_j w_j,0)+O(A_j). Applying the same argument with c_j to the passive policy gives B_p(n c_j w_j,0)+O(A_j). All errors are uniform in n, the prior and the first-window value. The proof uses local conditional inequalities and therefore applies to arbitrary memory and randomization.
+
+For prior odds exp(ell), the difference between the two limiting-in-kernel risks just compared is
+
+  H_j(u,ell) = integral_(c_j u)^(d_j u)
+       exp(-s/8-ell^2/(2s))/(4 sqrt(2 pi s) cosh(ell/2)) ds,             (8)
+
+where u=n w_j. This follows by writing B_p as the sum of the two weighted normal tail probabilities at the likelihood crossing and differentiating in s. The posterior-weighted densities at that crossing agree. Thus H_j(u,ell)<=H_j(u,0)=G_j(u), and direct differentiation gives
+  G_j'(u)=[sqrt(d_j) exp(-d_j u/8)-sqrt(c_j) exp(-c_j u/8)]
+                     /(4 sqrt(2 pi u)).
+Its unique positive maximizing time is T_j.
+
+3. Uniform upper bound with two physical hazards
+
+On any fixed transcript and seed under arm h, the latent Z_i have independent conditional densities relative to the standard normal. The factors d_{h,i}(z_0) are the ratios of the periodized frozen-action density given Z_i=z_0 to the corresponding frozen-action marginal density at the recorded pair. To verify factorization, the joint density on transcript and latent variables is a product of the conditional wrapped factors, with actions determined at the recorded histories. Integrating against the product Gaussian at that fixed transcript yields the separate marginal denominators. In particular the arm-specific product D_h satisfies
+  integral D_h^2 dnu <= (1+C w_j)^M_j,
+  integral D_h^(-1) dnu <= (1+C w_j)^M_j,
+where nu is the product standard normal. Each factor integrates to one, is 1+O(A_j) uniformly, and the displayed bounds follow by expansion to second order. Both right sides are bounded. The same factorization and bounds apply through any fixed completed prefix.
+
+At a fixed transcript set Q=sum x_i^2. Under the reference nu with these fixed actions, work is N(Q,4Q) for Q>0 and zero for Q=0. For a latent event B the bounds on D_h and its reciprocal give
+  nu(B)^2/C <= integral_B D_h dnu <= sqrt(C nu(B)).
+The Gaussian upper tail at zero is at least 1/2 on Q>0, and the probability of W_tot<=0 is at most exp(-Q/8). It follows in each arm, for any feasible policy, that
+
+  P_h(Q>0)<=C alpha_h,
+  P_h(Q>H)<=alpha_h/[1-C exp(-H/16)]                                    (9)
+
+when H is large enough. These probabilities refer to the original observations and seed. The first bound also proves the assertion about a zero budget. The observable transcript laws of a common policy are equivalent in the two arms by positivity of their likelihood factors.
+
+For a feasible causal policy, emulate its requested actions on a common coordinate space for the seed and observations, tracking all requests internally. The comparison policy executes zero until the first request that would make cumulative requested charge exceed H, and executes all requests starting with that one. The threshold is tested after the current first window and before the second. The common event E of any nonzero request has identical probability under the original and comparison experiments in a fixed arm, since the observations through the first request use the same kernels. The laws also agree on E^c. On each transcript the total erased charge is at most H 1_E. The entropy chain rule and (6) give conditional relative entropy at most C w_j H between the two laws on E, whenever E has positive probability. Therefore their full total variation distance is at most C alpha_h A_j sqrt(H), by Pinsker's inequality and (9).
+
+Under the comparison law the event of triggering has probability at most
+  alpha_h[1+C exp(-H/16)+C A_j sqrt(H)].
+Up to each triggering first window the stopped prefix, including the trigger, has the passive law using the same trigger rule, since every preceding kick is zero. With no trigger the comparison is entirely passive. The common stopped-prefix Bayes risk decomposition compares the two conditional continuations at the same posterior, so (7)–(8) bound the gain on triggering by G_j(min(U_j,T_j))+C A_j. Integrating under the equal-weight mixture of the two arms and then bounding the risk change by total variation proves, for common budget alpha_j, that the gain of any feasible feedback policy over the exact passive risk is at most
+
+  alpha_j [G_j(min(U_j,T_j))+
+                     C(A_j+exp(-H/16)+A_j sqrt(H))].                    (10)
+
+In this calculation the observations on passive no-trigger paths and the stopping prefix on trigger paths are retained by both decoders.
+
+A maximizing fixed kick used on all M_j runs gives gain G_j(U_j)+O(A_j) by §2. The maximizing charges are bounded away from zero by uniform convergence of F_j and d>c. For the fixed active schedule with charge Q the exact chance cost in either arm is
+  p(Q)=Phi(sqrt(Q)/2).
+An independent coin of probability alpha_min/p(Q)<=1 activates this schedule and otherwise leaves every kick zero. Its gain is at least alpha_min[G_j(U_j)-C A_j] for large j, as the active gain is positive and p(Q)<=1. Choose H=32 log(1/A_j) in (10), then subtract this independent gain to obtain (2) for common budgets. All changes of measure in this argument carry the arm's own factor alpha_h before averaging. For unequal budgets, writing alpha_av=(alpha_0+alpha_1)/2 gives the same argument with upper bound
+  alpha_av G_j(min(U_j,T_j)) - alpha_min G_j(U_j)
+                                      + C alpha_av A_j sqrt(1+j).
+The common-budget bound also applies with exact saturation, since the independent construction saturates both constraints.
+
+4. An exact equality criterion with actual work and arbitrary memory
+
+Fix a physical row, and let R(a) denote the Bayes risk for a deterministic schedule a=(x_1,...,x_M) with the full observations. With Rpass the exact passive risk, define
+
+  gamma = max over Q(a)>0 of [Rpass-R(a)]/p(Q(a)).                        (11)
+
+In the rows of §1, this maximum is attained for sufficiently large j. Indeed the all-active construction in §3 gives a lower bound gamma>=g_*>0, uniform in j, since G_j(U_j) tends to a strictly positive limit. For any deterministic schedule (6) and the KL chain rule give |Rpass-R(a)|<=C sqrt(w_j Q(a)). The objective in (11) thus tends to zero at the zero schedule, because p(Q)>=1/2 for Q>0. Elsewhere it is continuous by continuity of the observation kernels and of p. It extends by zero to the whole compact action cube. Every maximizing schedule obeys Q>=rho M_j for a fixed rho>0, since U_j is bounded and gamma>=g_*. Its signed-work cost is exactly p(Q) in each arm, because the underlying momenta have independent standard normal laws for a deterministic schedule, including in the reset arm. Revealing the independent seed gives a mixture of such schedule risks and costs. Since the same cost applies in both arms, for 0<alpha_min<=1/2 the exact independent gain is gamma alpha_min. It is attained by using the maximizing schedule with probability alpha_min/p(Q) and otherwise remaining passive.
+
+Here is a Bellman test of when the same result can hold for all causal policies at prescribed positive budgets. Take lambda_0,lambda_1>=0. Use an unnormalized pair mu_0,mu_1 of measures on cumulative normalized work, with initial state (delta_0,delta_0). Their masses are the own-arm prefix likelihoods for the observations relative to product Haar measure. Given first-window value t, action x and second-window value y, update each measure by
+
+  (K_h^{t,x,y} mu_h)(B)
+    = integral mu_h(dw) integral nu_1(dz_0)
+          k_h(t,y | z_0,x) 1_B(w+x^2+2 x z_0),                         (12)
+
+where nu_1 is standard normal and k_h is the wrapped bivariate density given Z=z_0 from §2. Formula (12) accounts for the current first-window density inside the update. The action in the recursion is optimized after t is known and before integrating y.
+
+For a finite action grid S containing zero, let V_0 be the terminal function
+
+  V_0(mu_0,mu_1) = (1/2) min(mu_0(R),mu_1(R))
+                      + lambda_0 mu_0((0,infinity))
+                      + lambda_1 mu_1((0,infinity)).
+
+The finite-grid recursion for m remaining runs is
+
+  V_m(mu_0,mu_1)
+    = integral_0^1 min_(x in S) integral_0^1
+          V_(m-1)(K_0^{t,x,y} mu_0,K_1^{t,x,y} mu_1) dy dt.             (13)
+
+All the measures can be updated from observed history without access to the latent realized work. With a finite grid, conditioning and induction give the optimal rule via a measurable choice among the finitely many actions at each step. The independent Haar observations and the randomization do not lower the penalized infimum, since for each revealed choice one can optimize a deterministic action. The two measures encode the complete future optimization for any past observations or actions.
+
+For nested grids containing zero with dense union in [-sqrt(b),sqrt(b)], set J(lambda)=lim V_M(delta_0,delta_0). This equals the infimum of R(pi)+lambda_0 P_0^pi(W_tot>0)+lambda_1 P_1^pi(W_tot>0) over all causal policies. To justify the grid limit at the strict threshold, round each requested action at each seed and observable record, preserving exact zero, with grid error tending uniformly to zero. The rounded policy can form the original requests on the rounded policy's observed coordinates, including original virtual requests if the controller retains them. Relative to the common product base measure on observed coordinates and latent variables, the joint densities converge pointwise and are bounded for the fixed row. At a fixed record with positive original charge the zero set of work is a null hyperplane in the latent Gaussian coordinates. At a zero-charge record the rounded work stays exactly zero. Dominated convergence proves convergence of the two costs and of the observable densities in L^1, and hence convergence of the Bayes risk. This proves equality of the limiting infima with unrestricted memory. In particular (12)–(13) require no Gaussian posterior surrogate for work.
+
+Let the budgets be a=(alpha_0,alpha_1) in (0,1)^2 with alpha_min<1/2. Then exact equality of the independent and causal risks holds if and only if there is a pair lambda satisfying
+
+  lambda_h>=0,    lambda_0+lambda_1=gamma,
+  lambda_h=0 when alpha_h>alpha_min,    J(lambda)=Rpass.                 (14)
+
+For sufficiency, (14) gives every feasible causal gain at most lambda dot a=gamma alpha_min. For necessity write f(a) for the supremal causal gain. It is bounded, concave by initial randomized mixtures with revealed seed, and nondecreasing in each argument. It therefore has a nonnegative supporting supergradient lambda at each interior a. For any policy with costs H, mixing it with policies approaching f(a) shows
+  Rpass-R(pi) <= f(a)+lambda dot (H-a).
+This proof also covers policies with some boundary costs by mixing at an interior point on the segment. Weak duality and the last inequality yield the exact dual identity
+  f(a)=min_(lambda>=0) [Rpass-J(lambda)+lambda dot a],
+with an attained minimum. If f(a)=gamma alpha_min, the independent value at neighboring budgets lower-bounds f. Comparing the support inequality in both directions along (1,1) gives lambda_0+lambda_1=gamma. Varying a strictly larger budget in both directions makes its supporting price zero. Substitution gives J(lambda)=Rpass, as asserted. The test describes equality using the actual two chance costs and does not require an observation experiment to have a scalar information clock.
+
+5. Exact failure of the equality mechanism
+
+Use any maximizing deterministic schedule from (11). Permute its runs to arrange the largest charges last. This preserves its risk, since the product experiment is only relabeled, and preserves its work law. Write M=M_j and A=A_j. Let r=ceil(B/A) for a constant B>0 chosen below, and k=M-r. The total charge is Q>=rho M, the suffix charge is Q_s>=rho r, and the prefix charge Q_p=Q-Q_s is positive and of order M because r=o(M). Under the unchanged deterministic prefix let ell_k be its exact log likelihood. From (5), every continuation increment under every kick, including zero and including choices based on the first window, is bounded in absolute value by C_X A for a common constant C_X. Use the completed-prefix event
+
+  E={ell_k>C_X(B+1)+1}.
+
+For large rows on E the posterior odds favor arm 1 all the way through the last observation, under the original schedule and under a suffix of zero kicks. The two experiments on that event therefore have the same optimum conditional Bayes error, the posterior probability of arm 0 at the prefix. This follows either from the terminal likelihood sign or by conditioning the error of the constant decision 1. Off E retain all the original kicks, so the entire row risk is preserved exactly. The new policy uses only completed observations and switches to zero before the next boundary action.
+
+We need a probability bound for this decisive event even under the work lower tail. The following comparison holds for any deterministic prefix of k runs with k w_j bounded above and away from zero. Let S be the prefix or the full deterministic schedule, with charge Q_S>0, and condition on W_S=v. Under either arm the conditional Gaussian momentum vector in S is represented by
+
+  Z_i^c = m_i+xi_i - (x_i/Q_S) sum_(l in S) x_l xi_l,
+  m_i = x_i (v-Q_S)/(2 Q_S),                                             (15)
+
+where the xi_i are independent standard normals. Compare it to Z_i^*=m_i+xi_i, using the same xi_i. Conditional on either vector the readouts are a product of the respective wrapped kernels. The squared sum of the changes Z_i^c-Z_i^* over the prefix has expectation at most one. The Fourier derivative of a wrapped density in its latent argument is at most C A by §2, since differentiation inserts the bounded polynomial weight 2 pi |(m,n) dot v_h|. The densities are bounded away from zero. The relative entropy between the two joint laws of xi and the prefix readouts is consequently at most C w_j by the KL chain rule and this squared-change estimate. Marginalizing and applying Pinsker gives total variation at most C A between the observed prefix conditional on W_S=v and the comparison product experiment. The comparison and its constant are uniform in v. In particular they remain valid after mixing v over a lower tail.
+
+Under this product comparison, the exact original log likelihood increments are independent functions of the separate observed pairs. Each altered pair density and each original pair density is 1+O(A), uniformly even when m_i varies. Relative to the original moments from (5), the altered expectation of X changes by O(w_j), the second moment by O(A^3), and the centered third absolute moment stays O(w_j A). Therefore the prefix sum in the product experiment has mean in a fixed bounded interval, variance in a fixed compact subinterval of (0,infinity), and Berry–Esseen error O(A). The same statements apply to the unconditional original law by (5). It follows that P_h(E | W_S=v)>=c_E>0 for large j, uniformly in v, h and the maximizing schedule, since the comparison normal tails above the fixed threshold have a positive uniform lower bound. We will also use the bound P_h(|ell_k|<=l | W_S=v)<=C(l+A) for l>=0, which follows from the same normal density bound and total variation estimate.
+
+Let T(q)=Phi(-sqrt(q)/2). The chance savings of the modified active policy in arm h are exactly
+
+  Delta_h = P_h(E,W_prefix<=0)-P_h(E,W_full<=0),                          (16)
+
+where probabilities on the right are for the original deterministic schedule. It is valid to use its original physical prefix joint law, and the discarded suffix contributes zero in the modified policy. By (15), the first term is between c_E T(Q_p) and T(Q_p). The second is at most T(Q). The two-sided Gaussian tail bound
+
+  c_0 (1+sqrt(q))^(-1) exp(-q/8) <= T(q)
+                          <= C_0 (1+sqrt(q))^(-1) exp(-q/8)
+
+holds for q>=0. The lower bound follows by integrating the standard normal density from sqrt(q)/2 to sqrt(q)/2+1/(1+sqrt(q)/2). For the upper bound use the usual integration by parts bound above sqrt(q)/2>=1 and increase C_0 for the remaining compact interval. As Q_s>=rho r, the ratio T(Q)/T(Q_p) is O(exp(-Q_s/8)) and tends to zero. Thus for all large j
+
+  c_E T(Q_p)/2 <= Delta_h <= T(Q_p).
+
+Choose B so that rho B/8>1. Using Q<=bM, Q_s/8>=1/A, and (1+sqrt(bM))^(-1)>=C A gives a uniform lower bound Delta_h>=epsilon_j, where
+
+  epsilon_j=C' A exp(-b M/8+1/A)>0.
+
+The complement of W_tot<=0 is exactly the strict exceedance in the chance constraint. Since Q is of order M, p(Q) tends to one and p(Q)-epsilon_j>1/2 for large rows. An independent coin of probability alpha_min/[p(Q)-epsilon_j] activates the modified policy and otherwise runs the passive row. The active branch risk equals the unmodified schedule risk. Both physical chance costs are at most alpha_min and hence meet their respective budgets. The gain over the independent optimum is at least
+
+  alpha_min [gamma p(Q)/(p(Q)-epsilon_j)-gamma]
+    >= alpha_min g_* epsilon_j.
+
+This gives (1). For any lambda with lambda_0+lambda_1=gamma and nonnegative coordinates, the modified active policy also gives
+  J(lambda)<=Rpass-gamma epsilon_j.
+Thus every price pair required by (14) fails. The prerequisites for this obstruction are a uniform bound on the likelihood increment, positive probability of decisive completed prefixes conditional on the lower work tail, a deterministic maximizing schedule with substantial suffix charge after permutation, and a strict decrease of both signed-work hazards when that suffix is dropped. The original experiment satisfies each condition, for all U>0 finite.
+
+Exact saturation of common budgets. If the two savings coincide, mix the modified active policy with the passive one at weight alpha_j/[p(Q)-Delta_0]. If they differ, label the larger and smaller savings Delta_hi, Delta_lo, with arm labels h_hi,h_lo. Construct one more policy with risk exactly Rpass. Follow the passive schedule to the last completed prefix at M-1. On the event that its log likelihood exceeds a fixed H when h_hi=1, or is below -H when h_hi=0, use a fixed nonzero last kick. Else remain passive. For large j the Bayes decision on this event is fixed under both last-kick choices by (5). The two costs f_hi,f_lo of this policy are its own-arm event probabilities times p(x^2) for the last fixed kick. The multiplier for work is common because the fresh last momentum is independent of the event. Both event probabilities are bounded away from zero for fixed H by (5) and Berry–Esseen. The exact likelihood change of measure gives f_hi/f_lo>=exp(H). Choose H fixed with exp(H)-1>=4/c_E. Then for
+  u=(Delta_hi-Delta_lo)/(f_hi-f_lo),    eta=Delta_lo-u f_lo
+we have u=O(T(Q_p)) and eta>=Delta_lo/2>=epsilon_j/2. One part of the modified active policy combined with u parts of the additional policy has the same unnormalized chance cost p(Q)-eta in each arm. Use probabilities alpha_j/[p(Q)-eta] and u alpha_j/[p(Q)-eta] for the respective branches and assign the rest to the passive branch. These probabilities sum to at most one for large j and all alpha_j<=1/2. The chance probability in each arm is exactly alpha_j and the risk improvement over the exact independent optimum is at least alpha_j g_* epsilon_j/2. This proves the equality-constrained assertion for common budgets.
+
+A single omitted kick gives a separate matched calculation for a specified policy. For the same sorted schedule use k=M-1 and omit only the final kick on { |ell_k|>C_X A }. The decision is fixed on either side of this event. The conditional small-interval bound following (15) shows that the exceptional event has probability O(A) under either the prefix or the full work lower tail, in either arm. Write q_s=x_M^2>=rho. Equation (16) and the uniform Mills expansion T(Q-q_s)/T(Q)=exp(q_s/8)(1+O(1/Q)) therefore give
+
+  Delta_h=T(Q) [exp(q_s/8)-1] (1+O(A))
+
+simultaneously in the two arms. For chance inequalities and common budgets, mixing this modified active branch at weight alpha_j/[p(Q)-min_h Delta_h] gives a gain over the exact independent optimum of
+  alpha_j gamma T(Q) [exp(q_s/8)-1] (1+O(A)).
+Here p(Q)=1-T(Q), and 1/Q=O(w_j). This is a leading correction for the specified single-kick rule. The longer suffix construction proves that this correction alone cannot describe the optimal subcritical gain.
+
+6. Genealogy and scope
+
+The immediate sources are Theory #165 at dc61a2ac7b6d79a7e3f4f996fc6a88294216475c, especially §§3, 7.1 and 7.3–7.5, and ../rotor-threshold-second-order-20261201/proof-revised.txt, §§2–5. They provide the finite-row two-mode rate, the original continuation and erasure argument, and the signs for the canonical moving and parity examples. Their quantitative subcritical conclusion is O(alpha_j exp(-4j)). Identity (3), the conditional cubic cancellation and the summed fourth-order comparison supply the sharper error in (2), while keeping the signed-work erasure on the original transcript.
+
+Compared with ../theory-rotor-jacobi-20261201/rotor-joint-rare-work-proof.txt, ../rotor-unrestricted-pell-chance-feedback/proof.txt, ../rotor-pell-rare-chance-sharp/proof.txt, ../rotor-chance-work-sharp-stopping/proof.txt, and ../rotor-actual-work-feedback/proof.txt, the new finite-row conclusion is strict gain below the limiting threshold from a Bayes-decisive prefix with smaller signed-work cost in both arms. The earlier Gaussian switching and stopping recursions price their limiting activation or charge events. The recursion in (12)–(14) instead prices the two exact work events with their own conditional distributions. These novelty statements refer to the local Theory anchor and the cited rotor sources, surveyed for the same signed-work experiment, subcritical bounds and finite-row decision-based suffix removal. The main comparison treats each budget as an upper bound, as in Theory #165. Formula (1) and the equality criterion cover unequal positive budgets. For common budgets, both bounds also hold when the two inequalities are replaced by equalities.

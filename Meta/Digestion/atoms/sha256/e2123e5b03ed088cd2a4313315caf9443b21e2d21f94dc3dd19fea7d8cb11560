@@ -1,0 +1,64 @@
+### 8.3. The exact two-price Bellman criterion
+
+Fix a sufficiently large row of Theorem 8.1, suppress its index,
+and let $R(a)$ be the Bayes risk of a deterministic schedule.
+Define
+$$
+\gamma=\max_{a:Q(a)>0}\frac{R^{\mathrm{pass}}-R(a)}{p(Q(a))}.
+\tag{8.7}
+$$
+The fixed maximizing kick gives a positive lower bound for
+$\gamma$ uniform in the row. From (8.4) and Pinsker the risk
+difference is $O(\sqrt{wQ})$. The ratio extends continuously by
+zero at the zero schedule on the compact kick cube, so its maximum
+is attained and each maximizing schedule has $Q\ge\rho M_j$
+for some fixed $\rho>0$. For deterministic schedules the work
+chance $p(Q)$ is exact in both arms by independence of the fresh
+momenta. A revealed independent mixture therefore has gain at most
+$\alpha_{\min}\gamma$, attained by activating a maximizing
+schedule with probability $\alpha_{\min}/p(Q)$ for
+$0<\alpha_{\min}\le1/2$.
+
+For prices $\lambda_h\ge0$ let $\mu_h$ be the unnormalized
+conditional law of cumulative work under arm $h$, with mass
+equal to the prefix density relative to product Haar. The state
+starts at $(\delta_0,\delta_0)$. With standard normal law $\nu_1$
+the update on a Borel set $B$ is
+$$
+(K_h^{t,x,y}\mu_h)(B)=\int\mu_h(dw')\int\nu_1(dz)\,
+k_h(t,y\mid z,x)\,\mathbf 1_B(w'+x^2+2xz).
+\tag{8.8}
+$$
+This includes the current first-window density. For a finite
+action grid $S$ containing zero the recursion is
+$$
+\begin{aligned}
+V_0(\mu_0,\mu_1)
+ &=\tfrac12\min\{\mu_0(\mathbb R),\mu_1(\mathbb R)\}
+       +\lambda_0\mu_0((0,\infty))+\lambda_1\mu_1((0,\infty)),\\
+V_m(\mu_0,\mu_1)
+ &=\int_0^1\min_{x\in S}\int_0^1
+       V_{m-1}(K_0^{t,x,y}\mu_0,K_1^{t,x,y}\mu_1)\,dy\,dt .
+\end{aligned}
+\tag{8.9}
+$$
+The choice is made after $t$ and before $y$. Freshness in each arm
+and the terminal Bayes loss give this recursion by backward
+induction. Finite minimization gives measurable choices by ordered
+tie breaking. The independent Haar coordinate and revealed seed
+cannot improve the penalized optimum.
+
+Let $J(\lambda)$ be the decreasing limit of $V_M(\delta_0,\delta_0)$
+over nested grids containing zero with dense union. This is the
+unrestricted infimum of Bayes risk plus the two priced chance
+probabilities. To see convergence, evaluate an arbitrary policy's
+original requests and virtual action history on the common observed
+coordinates and round the executed actions while preserving zero.
+On the product observation, seed and Gaussian coordinates the
+bounded joint densities converge for the fixed row. At each record
+of positive original charge the work-zero set is a null affine
+hyperplane in the Gaussian coordinates. At zero charge the rounded
+work is exactly zero. Dominated convergence gives convergence of
+both strict chance terms and $L^1$ convergence of the observed
+densities, hence convergence of risk.
+

@@ -1,0 +1,36 @@
+**Proposition 8.2 (Finite-row equality criterion).** At
+$a=(\alpha_0,\alpha_1)\in(0,1)^2$ with
+$0<\alpha_{\min}\le1/2$, the independent and causal risks under
+chance inequalities are equal if and only if
+$$
+\lambda_h\ge0,\qquad \lambda_0+\lambda_1=\gamma,\qquad
+\lambda_h=0\ \text{if }\alpha_h>\alpha_{\min},\qquad
+J(\lambda)=R^{\mathrm{pass}}
+\tag{8.10}
+$$
+for some pair of prices.
+
+**Proof.** The conditions imply that any feasible policy's gain is
+at most $\lambda\cdot a=\gamma\alpha_{\min}$. Conversely let
+$f(a)$ be the supremal causal gain. It is bounded, concave by
+revealed initial mixing, and nondecreasing in each coordinate.
+At an interior $a$ there is a nonnegative supporting
+supergradient $\lambda$. Mixing any policy of gain $g$ and
+cost vector $H$ with policies approaching $f(a)$ gives
+$g\le f(a)+\lambda\cdot(H-a)$, including boundary $H$ by using
+points in the interior of the segment. It follows together with
+weak duality that
+$$
+f(a)=\min_{\lambda\ge0}
+  [R^{\mathrm{pass}}-J(\lambda)+\lambda\cdot a].
+$$
+If $f(a)=\gamma\alpha_{\min}$, compare the support plane with
+the independent gain on both sides along $(1,1)$, obtaining
+$\lambda_0+\lambda_1=\gamma$. This comparison includes
+$\alpha_{\min}=1/2$, since the maximizing schedule has
+$p(Q)>1/2$ and keeps the independent gain linear in a neighborhood.
+Varying a strictly larger budget yields zero price on that
+coordinate. Substitution gives (8.10). A unit budget imposes a
+redundant constraint and can be omitted from the supporting-price
+argument.
+

@@ -1,0 +1,113 @@
+### 8.1. Conditional moments and the continuation estimate
+
+Write $A=A_j$ and $w=A^2$ in the proof. Let $k_h(t,y\mid z,x)$
+be the wrapped two-window density for arm $h$, given the boundary
+momentum $Z=z$ and kick $x$. For the noise covariance
+$\Sigma_j$ of §7 and $K_j=\kappa L^{-2j}$, put
+$C_h=\Sigma_j+hK_jJ$, where $J$ interchanges the coordinates,
+and $v_h=\sqrt{K_j}(1,h)^{\mathsf T}$. The conditional real lifts
+have covariance $C_h-v_hv_h^{\mathsf T}$ and mean
+$v_hz+(0,h\sqrt{K_j}x)^{\mathsf T}$. The least eigenvalue of
+$\Sigma_j$ is of order $jL^{-2j}$, and the corrections have
+size $O(L^{-2j})$. The current first-window marginal $f_1(t)$
+is common to the two arms and does not depend on $x$.
+
+Use the square-lattice identity of §7.1 and its independent audit
+in the basis $1,L^{-1}$. If $z_{\rm lat}=(-L)^j(n-mL)
+=a+b' L^{-1}$ is the transformed frequency, then
+$q_L(z_{\rm lat})=\mu(a^2+(b')^2)$. In the exact and moving
+designs, $j(q_{r_j}-q_L)=O(q_L)$ on the lattice and the
+inverse frequency formulas give
+$\sqrt{K_j}(|m|+|n|)\le C\sqrt{q_L(z_{\rm lat})}$.
+The cross covariance and the correction from conditioning on $Z$
+therefore change the real exponent by $O(q_L)$. The conditional
+and marginal Fourier coefficients have modulus bounded by
+$(CA)^{a^2+(b')^2}$, uniformly in $z,x$. With any fixed
+polynomial frequency weight, the shells of squared length one and
+two contribute $O(A)$ and $O(A^2)$, and the remaining shells
+contribute $O(A^4)$.
+
+For a fixed finite list of nonzero lattice points, the second
+frequency is nonzero for all large $j$, since
+$n=(L^{j+1}z_{\rm lat}'-L'(-L)^{-j}z_{\rm lat})/(L-L')$.
+Thus $f_1=1+O(A^4)$. The marginal conditional readout density at a
+frozen $x$ has the form $p_h^x(y\mid t)=1+L_h+S_h+O(A^4)$,
+with $L_h,S_h$ from the length-one and length-two shells. A product
+of three unit lattice vectors' characters has zero $y$-average,
+because three unit vectors cannot sum to zero by parity. The
+product of a unit vector's and a diagonal vector's characters also
+has zero $y$-average. These cancellations hold at every fixed $t$.
+
+Let $v=p_1^x/p_0^x-1$. The second-moment integrand in arm 0
+through degree three in $A$ is
+$$
+(L_1-L_0)^2+2(L_1-L_0)(S_1-S_0)-L_0(L_1-L_0)^2 .
+$$
+Only the first term survives integration. Orthogonality gives
+$wF_j(x^2)$, using the two coefficient differences
+$A a_{j,k}[\eta_{j,k}e^{-2\pi i n_k\sqrt{K_j}x}-1]$, with the
+common $t$-phase and the rates of (7.1).
+The cubic moment has leading integrand $(L_1-L_0)^3$, which
+also integrates to zero. With $\mathbb E_0v=0$, Taylor expansion
+for $X=\log(1+v)$ gives
+$$
+\begin{aligned}
+|X|&\le C_XA, &
+\mathbb E_h X&=(2h-1)wF_j(x^2)/2+O(w^2),\\
+\mathbb E_h X^2&=wF_j(x^2)+O(w^2), &
+\mathbb E_h X^3&=O(w^2),&
+\mathbb E_h |X|^4&=O(w^2).
+\end{aligned}
+\tag{8.3}
+$$
+The arm-1 formulas follow by tilting by $1+v$. These bounds are
+conditional on the history and the current first window at the chosen
+kick. Differentiation of the Fourier series gives $O(A)$ bounds in
+$x$ for the marginal density and in $z$ for $k_h$. Positivity
+bounded away from zero gives
+$$
+D_{\mathrm{KL}}\bigl(p_h^x(\cdot\mid t)\Vert p_h^0(\cdot\mid t)\bigr)
+\le Cwx^2 .
+\tag{8.4}
+$$
+
+For prior $p$ on arm 1, let
+$\phi_p(l)=\min(1-p,p e^l)$ and
+$B_p(s,l)=\mathbb E\phi_p(l+\sqrt{s}N-s/2)$ for standard normal
+$N$. The terminal function is uniformly bounded and
+$1$-Lipschitz. Gaussian convolution gives
+$\|\partial_l^k B_p\|_\infty\le C_k s^{-(k-1)/2}$ for
+$1\le k\le4$.
+The drifted heat equation gives
+$2\partial_s B_p=(\partial_{ll}-\partial_l)B_p$, with
+$\partial_s B_p\le0$ by concavity in the likelihood and its
+mean-one Gaussian multiplier. In particular
+$\|\partial_{ss}B_p\|_\infty\le C(1+s^{-3/2})$.
+Compare at time $s$ after a step and $s+d_jw$ before it,
+with an extra $w$ at the terminal time. By (8.3) the
+conditional expected difference after the step, relative to
+$B_p(s+d_jw,l)$, is
+$$
+w\,[F_j(x^2)-d_j]\partial_s B_p(s,l)+O\bigl(w^2(1+s^{-3/2})\bigr).
+$$
+The first term is nonnegative and vanishes at a fixed maximizing
+kick. The error summed over $s=w+kd_jw$ is $O(A)$ for
+$n\le M_j$ runs. Removing the extra terminal $w$ costs $O(A)$
+by the Lipschitz bound and the Gaussian semigroup. Thus
+$B_p(nd_jw,0)-O(A)$ bounds any continuation's error below, and
+a fixed maximizing kick attains it to $O(A)$. Passivity gives
+$B_p(nc_jw,0)+O(A)$. These estimates include the case where the
+first window of the next run has already been observed.
+
+For posterior log odds $\ell$, differentiation of the two
+weighted Gaussian decision tails shows that the approximate gain
+over the passive continuation of length $u=nw$ is
+$$
+\int_{c_j u}^{d_j u}
+\frac{\exp(-s/8-\ell^2/(2s))}{4\sqrt{2\pi s}\cosh(\ell/2)}\,ds.
+$$
+The integrand is largest at $\ell=0$, where the integral
+equals $G_j(u)$. Differentiation in $u$ gives the unique
+positive maximizer $T_j$. Hence every continuation gain is
+bounded above by $G_j(\min(U_j,T_j))+O(A)$.
+

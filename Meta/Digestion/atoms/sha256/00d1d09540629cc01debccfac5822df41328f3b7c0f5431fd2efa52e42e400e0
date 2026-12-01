@@ -1,0 +1,25 @@
+## 8. Finite-row feedback strictly below the signed-work threshold
+
+Consider the physical two-Pell-mode experiment of §§1–3 and 7 with equal
+arm prior and fresh runs. Let $b,\kappa>0$ be fixed, let $r_j=L$ or
+$r_j=L\exp(\zeta/j+o(j^{-1}))$ for fixed real $\zeta$, and suppose
+$U_j=M_jw_j\to U\in(0,\infty)$. As in §7.1, write $g=4\pi^2$,
+$\mu=2\sqrt2$, $A_j=\exp(-g\mu j/2)$, $w_j=A_j^2$,
+$c_j=F_j(0)$ and $d_j=\max_{0\le q\le b}F_j(q)$. Here $F_j$
+is the two-mode rate in (7.1), and $c_j\to c>0$, $d_j\to d>c$.
+Set
+$$
+G_j(u)=\Phi(-\sqrt{c_j u}/2)-\Phi(-\sqrt{d_j u}/2),
+\qquad T_j=\frac{4\log(d_j/c_j)}{d_j-c_j}.
+$$
+
+A kick $x_i\in[-\sqrt b,\sqrt b]$ may depend on the entire observed
+history and the current first window. For the fresh normalized
+boundary momentum $Z_i$, normalized total work is
+$W=\sum_i(x_i^2+2x_iZ_i)$. This is the actual pre-reset work in
+both arms, multiplied by $2\beta>0$. The momenta are latent.
+The decoder uses all readouts and the revealed seed. Write
+$R_j^{\mathrm{pass}},R_j^{\mathrm{ind}},R_j^{\mathrm{fb}}$ for the
+exact passive risk and the two optimal risks at the prescribed arm
+budgets $\mathbb P_h(W>0)\le\alpha_h$.
+

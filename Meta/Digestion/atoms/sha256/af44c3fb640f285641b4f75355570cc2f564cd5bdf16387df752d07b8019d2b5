@@ -1,0 +1,27 @@
+**Theorem 8.1 (Strict finite-row feedback gain).** For all sufficiently
+large $j$ and all positive budgets with
+$\alpha_{\min}=\min(\alpha_0,\alpha_1)\le 1/2$, there is a constant
+$C_->0$, independent of the budgets, such that
+$$
+R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+\ \ge\ C_-\,\alpha_{\min} A_j\exp(-bM_j/8+1/A_j)>0.
+\tag{8.1}
+$$
+For common budgets $0<\alpha_j=\alpha_0=\alpha_1\le 1/2$, there
+is a constant $C_+>0$, independent of the row and budgets, such that
+$$
+R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+\ \le\ \alpha_j\bigl[G_j(\min(U_j,T_j))-G_j(U_j)
+                  +C_+A_j\sqrt{1+j}\bigr].
+\tag{8.2}
+$$
+Both bounds hold for the two optima with the common budgets imposed
+as exact equalities. At a zero budget, the only feasible kicks are
+zero almost surely in both arms. In particular (8.1)–(8.2) apply
+at fixed $U<4\log(d/c)/(d-c)$, the canonical moving subcritical
+ties of §7.4, and the subcritical parities of §7.3. On $U_j\le T_j$
+the upper order is $\alpha_j\sqrt{1+j}\exp(-4\sqrt2\pi^2 j)$.
+The two bounds leave the leading order of the optimal subcritical
+gap open. Sections 8.1–8.2 prove the upper bound and the zero-budget
+case. Section 8.4 proves strict improvement and exact saturation.
+

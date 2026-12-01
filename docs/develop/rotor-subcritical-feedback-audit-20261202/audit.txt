@@ -1,0 +1,462 @@
+Independent audit of subcritical feedback in the physical two-Pell-mode rotor
+
+Verdict
+
+The strict finite-row separation, both quantitative bounds, the finite-row
+Bellman criterion and the exact common-budget saturation all hold. The
+positive lower bound comes from a change in the actual signed-work chance
+probabilities in both arms at exactly the same active-branch Bayes risk.
+The upper bound uses the quartic-order conditional moment error and
+preserves the factor of the chance budget through the comparison of
+transcript laws. The optimal leading subcritical term remains open.
+
+Audited source is ../rotor-subcritical-feedback-20261202/proof.txt,
+SHA-256 5b412e4eac93c312fecdd4e4ad3a69aab2d4de560a57056e141f3938618132a9.
+The model is the exact or moving two-mode tie of Theory #165, with equal
+prior, fixed positive b and kappa, and U_j=M_j w_j tending to U in
+(0,infinity). Write A=A_j=exp(-4 sqrt(2) pi^2 j) and w=w_j=A^2.
+The large-row cutoff and constants may depend on the physical parameters
+and row sequence. They are independent of the two budgets.
+
+1. Physical kernel and conditional moments (proof §§1–2)
+
+At fixed total momentum, the relative kinetic energy is y^2 plus a
+constant. With sigma^2=1/(2 beta) the impulse y -> y+sigma x changes
+the energy by sigma^2(x^2+2xZ), with Z=y/sigma before the impulse.
+That energy change occurs before the reset in arm 0 and before
+continuation in arm 1. Stationary OU integration gives covariance K_j
+between the two unforced noisy lifts in arm 1 and zero in arm 0, and
+covariance sqrt(K_j)(1,h)^T between the lifts and Z in arm h.
+The impulse shifts the second lift by h sqrt(K_j)x. The covariance
+conditional on Z is C_h-v_h v_h^T as stated. Its positive definiteness
+for large j follows from the least eigenvalue of Sigma_j of order
+j L^(-2j), with corrections O(L^(-2j)). The shared Gaussian position
+errors of Theory #165 realize this Sigma_j. The initial Haar readout
+is independent of the lifts and Z. The current first-window density
+is common to the two arms and is evaluated before the kick.
+
+In the integral basis (1,L^(-1)), the conjugates are (1,-L). For
+q_L(z)=L z^2+L^(-1)(z')^2 the cross term vanishes and both squared
+lengths are 2 sqrt(2). Thus q_L(a+b' L^(-1))=mu(a^2+(b')^2).
+The exact and moving ties have j(q_(r_j)-q_L)=O(q_L) uniformly on
+the lattice. The inverse frequency formulas bound
+sqrt(K_j)(|m|+|n|) by C sqrt(q_L). At torus frequency (m,n), the
+finite-row cross term in the unconditional coefficient is
+-g h K_j m n in the exponent. Conditioning on Z adds
+g ((m,n) dot v_h)^2/2 to the real exponent. These corrections are
+O(q_L), and all shifts contribute unit-modulus phases. Hence the
+shells of squared length 1 and 2 contribute O(A) and O(A^2),
+respectively, and the rest contributes O(A^4). These sums have
+the same orders with fixed polynomial weights. Derivatives in x
+or in the conditional value of Z therefore have size O(A).
+
+Any fixed nonzero lattice sum has a nonzero second frequency for
+all sufficiently large j by the L^j z' term in n. Apply this to
+the finitely many sums of shell indices at degrees up to three
+that enter the moment calculation. The leading shell consists of
+the four coordinate unit vectors and the second shell of the four
+diagonals. Three unit vectors cannot sum to zero by parity of the
+sum of their coordinates. A unit vector and a diagonal cannot sum
+to zero. Each shell separately has zero y-average at fixed t.
+Consequently the first marginal is 1+O(A^4), and dividing the joint
+density by it preserves the expansions p_h=1+L_h+S_h+O(A^4),
+where L_h and S_h are the first and second shells.
+
+For v=p_1/p_0-1, let D=L_1-L_0 and B=S_1-S_0. The second-moment
+integrand against dy is D^2+2DB-L_0 D^2+O(A^4). The two cubic terms
+integrate to zero. The surviving square pairs each leading frequency
+with its conjugate, giving w F_j(x^2) with the factor of two and
+the attenuation exp(-g K_j m_k n_k) in the source's rate display
+on lines 52–57. The order-three term D^3 of the third-moment
+integrand also integrates to zero. Normalization gives E_0 v=0 exactly, and
+|v|<=C A gives E_0 |v|^4=O(w^2). Expanding log(1+v) and tilting
+by 1+v in the other arm gives, at every first-window value and kick,
+
+  |X|<=C A,   E_h X=(2h-1) w F_j(x^2)/2+O(w^2),
+  E_h X^2=w F_j(x^2)+O(w^2),   E_h X^3=O(w^2),
+  E_h |X|^4=O(w^2).
+
+The absolute centered third moment is O(A^3), which is the bound
+used for Berry–Esseen. The signed third-moment estimate is the
+one used in the semigroup comparison. The conditional likelihood
+increment is the same frozen-action likelihood when the action is
+a function of the first readout and past. The derivative in x and
+the positive lower bound on the densities also give
+D_KL(p_h^x(.|t) || p_h^0(.|t))<=C w x^2 by the chi-squared bound.
+In arm 0 this particular observation KL is zero. The actual work
+in arm 0 still depends on the kick.
+
+2. Continuation and the upper bound (proof §§2–3)
+
+For prior p, let B_p(s,l)=E[min(1-p,p exp(l+sqrt(s)N-s/2))] for
+standard normal N. The terminal function is bounded and 1-Lipschitz.
+Convolution of its bounded weak derivative gives l-derivative bounds
+C_k s^(-(k-1)/2) for k=1,...,4. The generator is
+(partial_ll-partial_l)/2. The semigroup decreases in s by concavity
+in the likelihood and the mean-one multiplier, and its second
+s-derivative is bounded by C(1+s^(-3/2)).
+
+Use s=w+k d_j w after the next time decrement. Expand the spatial
+increment at this s separately from the time increment at the
+unchanged likelihood. The conditional mean difference is
+w(F_j(x^2)-d_j) partial_s B_p plus a remainder bounded by
+C w^2(1+s^(-3/2)). The principal term is nonnegative and vanishes
+at a rate-maximizing kick. The sum of the remainders is O(w+A),
+since w^2 sum_(k>=0)[w(1+k d_j)]^(-3/2)=O(A), and M_j w is
+bounded. Adding or removing time w costs O(A) at each endpoint.
+Use c_j for the passive continuation. This gives a uniform O(A)
+continuation comparison for all lengths through M_j, all priors
+and a first window already in hand. Subtracting the Gaussian
+passive and maximum-rate risks gives the integral H_j(u,l) in (8).
+Its integrand is maximized at l=0, and G_j'=0 at the unique positive
+maximizer T_j. The uniform continuation gain bound is therefore
+G_j(min(U_j,T_j))+O(A).
+
+At each fixed observable transcript with seed, actions are fixed
+and the actual posterior density D_h of all boundary momenta
+relative to product standard Gaussian factors by run. Each factor
+is its conditional wrapped kernel divided by the same arm's
+frozen-action marginal kernel. It integrates to one and is
+1+O(A) uniformly. Thus both integrals of D_h^2 and of 1/D_h are
+bounded by (1+Cw)^(M_j). For an event of reference probability v,
+the true posterior probability lies between v^2/C and sqrt(Cv).
+In the Gaussian reference with the actions fixed, work has law
+N(Q,4Q) at Q>0, and is exactly zero at Q=0. Applying the bounds
+to the strictly positive event and its complement yields in each
+arm P_h(Q>0)<=C alpha_h and
+P_h(Q>H)<=alpha_h/(1-C exp(-H/16)) for large H. At a zero budget
+the same argument forces Q=0 almost surely, and positive transcript
+densities transfer this conclusion to the other arm.
+
+For the erasure comparison, put the seed and wrapped coordinates
+on one space and reconstruct the original virtual requests on
+either record. Execute zero until the request that first makes
+the accumulated virtual charge exceed H. The original and
+comparison laws agree through the first nonzero request and on
+records with no request. In arm h let p_h be their common mass
+of the event of any request. The total erased charge on each
+original record is at most H times this event's indicator. The
+full KL is at most C w H p_h and disintegrates exactly as p_h
+times conditional KL on that event. Hence the full TV is at
+most C p_h A sqrt(H) <= C alpha_h A sqrt(H). This conditioning
+preserves linear dependence on the budget even for arbitrarily
+small positive budgets.
+
+The trigger in the original record is Q>H. In the comparison law
+its probability is at most alpha_h[1+C exp(-H/16)+C A sqrt(H)].
+Through the triggering first window the comparison and passive
+experiments have the same stopped-prefix law, with the same
+posterior and retained observations. They agree on the no-trigger
+records as well. Integrate the uniform continuation comparison
+against the common trigger-prefix law in the equal-prior mixture
+and use the arm-wise TV bounds for the original risk. For common
+budgets the resulting gain over passive is bounded by
+alpha_j[G_j(min(U_j,T_j))+C(A+exp(-H/16)+A sqrt(H))].
+Taking H=32 log(1/A) gives exp(-H/16)=A^2. A fixed maximizing
+kick has charge bounded away from zero, exact active chance
+p(Q)=Phi(sqrt(Q)/2) and risk gain G_j(U_j)+O(A). Activating it
+with probability alpha_j/p(Q) gives the independent lower bound
+on gain with exact saturation. Subtraction gives (2) for the two
+risk classes separately. The same argument with the average arm
+budget in the converse and the smaller budget in the independent
+attainment gives the unequal-budget upper bound on lines 131–133.
+
+3. Independent optimum and the two-price Bellman criterion (proof §4)
+
+For a deterministic schedule the fresh Z_i are independent standard
+normals in both arms, so the actual chance is p(Q) at every positive
+charge. The gain divided by p(Q) tends to zero at the zero schedule
+by the schedule-to-passive observation KL bound CwQ and Pinsker.
+The ratio extended by zero is continuous on the compact action
+cube. The all-maximal-rate schedule has gain bounded below since
+G_j(U_j) tends to a positive number. Thus the maximum gamma is
+attained at positive charge and gamma>=g_*>0 uniformly. The same
+KL bound forces Q>=rho M_j for every maximizing schedule, for some
+rho>0 independent of the budgets. Revealed independent randomization
+is a mixture of these schedule risks and common chance costs.
+Gain is bounded by gamma times the smaller budget, and activation
+of a maximizing schedule at probability alpha_min/p(Q) attains it
+for 0<alpha_min<=1/2. This same optimum applies to exact common
+budgets because the mixture already saturates both.
+
+With nonnegative arm prices lambda_h, the state before a fresh run
+is the pair of unnormalized arm laws of cumulative work conditional
+on the observed prefix. Each mass is the corresponding prefix
+density relative to product Haar. For a proposed x after t, the
+update integrates over the fresh standard Gaussian Z, multiplying
+by k_h(t,y|Z,x) and translating work by x^2+2xZ. This automatically
+includes the density of t. The terminal Bayes loss is half the
+smaller arm mass, and each chance penalty uses its own arm mass
+on (0,infinity). Thus at each run the operation order is integration
+over t, minimization over x, then integration over y in the
+backward value formula (13). The independent Haar coordinate and
+seed cannot improve this penalized infimum. For a finite action
+grid the update and value are Borel, and a fixed tie-breaking order
+gives measurable choices. The state contains the information needed
+for future optimization because future runs are fresh in each arm.
+
+To pass to dense nested action grids, on the common record evaluate
+the original policy using its original virtual action history and
+round the requests for execution, preserving zero exactly. For
+fixed row the joint likelihood densities on the common observable
+and latent coordinates converge pointwise with a uniform integrable
+bound. At a record with positive original Q, the zero-work set
+is an affine hyperplane of Gaussian measure zero. At Q=0 every
+rounded kick stays zero. Dominated convergence then controls the
+strict chance penalties and L^1 observable densities. This proves
+that the decreasing grid infima converge to the unrestricted J.
+
+For the converse to the equality criterion, let f(a) be the
+maximum gain in the sense of supremum at budgets a. Revealed
+initial mixing gives concavity, and f is bounded and nondecreasing.
+Take a supporting supergradient lambda>=0 at a positive interior
+a. A policy of gain g and chance vector H can be mixed with policies
+approaching f(a), so f((1-t)a+tH)>=(1-t)f(a)+tg for 0<t<1. This
+point stays interior even at a boundary H. The supergradient
+gives g<=f(a)+lambda dot (H-a). Together with weak duality this
+proves the exact dual and an attained minimizing price vector
+without assuming an optimal causal policy exists. If
+f(a)=gamma alpha_min, compare the support plane to the independent
+gain on both sides along (1,1). This gives sum_h lambda_h=gamma.
+Varying a strictly larger budget locally gives zero price on that
+coordinate. Substituting in the dual gives J(lambda)=Rpass.
+Conversely these conditions bound every feasible gain by
+gamma alpha_min. They are exactly (14).
+
+The written criterion uses a in (0,1)^2 and alpha_min<1/2. It
+also applies at alpha_min=1/2 with both coordinates interior,
+since the independent formula stays linear along (1,1) in a
+neighborhood, up to the optimizing schedule's p(Q)>1/2. A unit
+budget is redundant and can be dropped in the supporting-price
+argument. The strict-gap theorem itself includes alpha_min=1/2
+and needs no support argument there.
+
+4. Decision-based suffix deletion and the lower bound (proof §5)
+
+Sort a maximizing deterministic schedule by charge, with the
+largest charges at the end. Permutation only relabels the
+deterministic product experiment and preserves its risk and work
+law. Let the suffix have r=ceil(B_*/A) runs, with B_* fixed.
+Since Q>=rho M_j, the suffix charge Q_s>=rho r. Its complement
+has Q_p>=Q-br of order M_j because r=o(M_j). On the completed
+prefix event E={ell_k>C_X(B_*+1)+1}, every remaining likelihood
+increment is bounded in absolute value by C_X A. The final odds
+favor arm 1 under every admissible suffix. On E the conditional
+Bayes error equals the prefix posterior probability of arm 0,
+as follows by integrating the error of the constant decision 1.
+Off E retain the original schedule. The policy that deletes
+the suffix on E therefore preserves the entire active risk exactly.
+
+For S the deterministic prefix or full schedule, the regression
+of the momentum vector on W_S=v is
+
+  Z_i^c=m_i+xi_i-(x_i/Q_S) sum_(l in S) x_l xi_l,
+  m_i=x_i(v-Q_S)/(2Q_S),
+
+where the xi_i are independent standard normals. This formula
+holds in both arms, with the arm dependence retained in the
+readout kernel given Z. Compare the prefix to independent shifted
+momenta Z_i^*=m_i+xi_i. The expectation of the sum of squared
+coordinate differences over the prefix equals Q_p/Q_S<=1.
+Under each arm the conditional readout kernels are positive
+and O(A)-Lipschitz in Z_i uniformly on the real line. The KL of
+the two joint experiments with xi included is therefore O(w)
+by the product KL bound conditional on xi. Marginalization and
+Pinsker give O(A) TV for the prefix, uniformly for every v.
+This is a conditional comparison, so its error stays O(A) after
+mixing over a lower work tail even when that tail is very rare.
+
+In the comparison product experiment, evaluate the original
+exact likelihood increments on the changed readouts. Each pair
+density differs from the original one by O(A), uniformly in
+m_i. Since |X_i|<=CA, the mean changes by O(w) and the second
+moment by O(A^3). The original variance per run is bounded
+above and below by positive constants times w, and the changed
+variance has the same bounds. Each centered third absolute
+moment is O(A^3). With k w bounded above and below, the
+comparison sum has bounded mean, variance in a positive compact
+interval, and Berry–Esseen error O(A). The matching normal gives
+a uniform positive mass above the fixed threshold defining E.
+The TV comparison therefore yields P_h(E | W_S=v)>=c_E>0 for
+every v in this version of the conditional law. The same reasoning
+gives P_h(|ell_k|<=l | W_S=v)<=C(l+A).
+
+The actual saving in arm h equals the following difference,
+with the two terms evaluated in the original deterministic law
+of that arm.
+
+  Delta_h=P_h(E,W_prefix<=0)-P_h(E,W_full<=0).
+
+Indeed on E the modified work consists precisely of its unchanged
+prefix work. The complement of strict positive work includes zero,
+as required by the chance constraint. The actual prefix and
+full deterministic work margins are N(Q_p,4Q_p) and N(Q,4Q).
+Write T(q)=Phi(-sqrt(q)/2). The first joint probability in the
+difference is at least c_E T(Q_p) and at most T(Q_p). The second
+is at most T(Q). Two-sided Mills bounds give
+T(Q)/T(Q_p)<=C exp(-Q_s/8), so eventually in both arms
+
+  c_E T(Q_p)/2 <= Delta_h <= T(Q_p).
+
+Choose B_* with rho B_*/8>1. Then Q_s/8>=1/A, Q<=b M_j, and
+(1+sqrt(Q_p))^(-1)>=C A. The Mills lower bound gives
+Delta_h>=epsilon_j=C' A exp(-b M_j/8+1/A)>0 in each arm.
+Here epsilon_j tends to zero and p(Q)-epsilon_j>1/2 for large j.
+Activating the modified branch with probability
+alpha_min/(p(Q)-epsilon_j) is feasible. Its excess gain over
+the exact independent optimum is at least
+alpha_min gamma epsilon_j/(p(Q)-epsilon_j)>=alpha_min g_* epsilon_j.
+The choice of row cutoff, deletion event and savings constants
+precedes the budget choice. The argument applies even if the
+budgets are smaller than the Gaussian lower tails by arbitrary
+factors. The same active policy has penalized cost at most
+Rpass-gamma epsilon_j for every nonnegative price pair summing
+to gamma, so all prices eligible in (14) fail.
+
+The single-kick calculation follows using the last charge q_s in
+[rho,b] and the event |ell_(M_j-1)|>C_X A. Its complement has
+conditional probability O(A) under each work lower tail. In both
+arms this gives
+
+  Delta_h=T(Q-q_s)(1+O(A))-T(Q)(1+O(A))
+         =T(Q)(exp(q_s/8)-1)(1+O(A)).
+
+The second step uses the uniform Mills ratio expansion and
+q_s>=rho to control the relative error of the subtraction.
+The corresponding feasible mixing gain on lines 230–231 is
+alpha_j gamma T(Q)(exp(q_s/8)-1)(1+O(A)). It is a rule-specific
+equivalent. The longer suffix saves at least c_E T(Q_p)/2,
+whose ratio to T(Q) diverges for the same maximizing schedule,
+so the single-kick equivalent cannot describe the optimum.
+
+5. Exact saturation of the two common budgets (proof §5)
+
+If the two savings agree, the two-branch coin directly saturates.
+Otherwise denote the larger and smaller savings by Delta_hi and
+Delta_lo. Take a separate policy that is passive through the
+first M_j-1 runs and makes a fixed nonzero last kick on a
+completed-prefix likelihood event favoring the high-saving arm
+by log odds greater than a fixed H_0 in its direction. For large
+rows the last increment cannot change the decision there. The
+policy has exact risk Rpass. Its own-arm chances f_hi,f_lo are
+the respective event probabilities times the same last-kick
+p(x^2), because the last momentum is fresh and the prefix
+contributes zero work. Berry–Esseen gives positive uniform
+lower bounds on the event probabilities for fixed H_0. Exact
+change of measure yields f_hi/f_lo>=exp(H_0) with the likelihood
+direction reversed when the high-saving arm is arm 0.
+
+Set u=(Delta_hi-Delta_lo)/(f_hi-f_lo) and
+eta=Delta_lo-u f_lo. Then u=O(T(Q_p)). Choose exp(H_0)-1>=4/c_E
+to get u f_lo<=T(Q_p)/(exp(H_0)-1)<=Delta_lo/2, hence
+eta>=epsilon_j/2. One unit of the deleted-suffix policy plus
+u units of this balancing policy has common unnormalized chance
+p(Q)-eta in both arms. Mixing with probabilities
+alpha_j/(p(Q)-eta), u alpha_j/(p(Q)-eta), and the residual passive
+probability gives exact chance alpha_j in each arm. The first
+two probabilities sum to at most one uniformly for alpha_j<=1/2
+in sufficiently large rows, since u and eta tend to zero and
+p(Q) tends to one. Only the first branch contributes risk gain.
+The gap over the exact saturated independent optimum is
+alpha_j gamma eta/(p(Q)-eta)>=alpha_j g_* epsilon_j/2.
+The upper bound already applies to this constraint class by the
+saturating independent construction in §2 of this audit. No
+finite-row reflection symmetry of the arm observation laws is
+needed for this balancing.
+
+6. Comparison with Theory #165 and prior proofs
+
+Read the committed anchor at dc61a2ac7b6d79a7e3f4f996fc6a88294216475c
+in the local trureturing-source-theories checkout,
+docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md. Its
+SHA-256 cee63f611b36e5338c708229931ae928f18d91e1f45d7d28ba8f6a54bdcf6405
+agrees with the publication receipt. Definitions 1.1, 1.2 and 2.1
+give the physical experiment. Theorem 3.1 already gives the joint
+rare-tolerance first-order gains over exact passive risk, with equal
+coefficients when U<=4 log(d/c)/(d-c). Theorem 7.1 already gives
+the finite-rate threshold, a subcritical O(alpha_j exp(-4j))
+upper bound, and the positive-side quadratic equivalent in its
+stated vanishing-tolerance regime. It treats both chance constraint
+classes. The finite physical rate, square-lattice identity,
+work-posterior comparison, early-kick erasure and continuation
+semigroup are inherited, with local details also in
+../rotor-threshold-second-order-20261201/proof-revised.txt,
+especially §§2–5. In particular the square-lattice identity
+already appears in Theory #165 §7.1 and its prior audit. The new
+use is the vanishing of the conditional cubic terms and the
+fourth-order Taylor comparison down to time w_j. Jointly with
+the logarithmic erasure cutoff this sharpens the subcritical
+upper order to O(alpha_j A_j sqrt(1+j)).
+
+Theory #165 §§7.3–7.5 supplies the rounded-cap signs. The
+original cap at the exact tie has odd subcritical rows, whereas
+the example with cap b/100 has even subcritical rows. The
+canonical nonzero moving tie r_j=L exp(zeta/j) has
+T_j-T=(g mu zeta^2/2)T/j+O(j^(-2)+L^(-2j))>0 eventually at its
+rounded cap. A general o(1/j) change in the log design can
+alter that sign, as the adjusted example in §7.4 shows. The
+present positive finite-row lower bound applies to these
+subcritical examples and to fixed U<T. I reran the local
+replay-revised.py interval checks, which passed, and independently
+recomputed the two parity derivatives as approximately
+-0.05960287560205781 and +0.32076004467525773. I also enumerated
+the relevant lattice-shell sums independently.
+
+The local source comparison has the following scope.
+
+- ../theory-rotor-jacobi-20261201/rotor-joint-rare-work-proof.txt
+  §§2–5 supplies the posterior work comparison, continuation,
+  erasure and joint rare-tolerance first-order threshold. Its
+  first-order equality of coefficients leaves the finite-row
+  risk gap undetermined below threshold.
+- ../rotor-unrestricted-pell-chance-feedback/proof.txt §§5–8
+  gives physical transfer at interior limiting tolerance, the
+  limiting Gaussian charge-control dual, and the zero-threshold
+  activation stopping recursion. Its scalar state includes
+  accumulated charge when needed. The physical finite-row
+  recursion here retains the two conditional laws of signed work.
+- ../rotor-pell-rare-chance-sharp/proof.txt §§1 and 6 gives exact
+  subcritical equality in the limiting activation problem and an
+  ordered-limit positive-side alpha^5 deficit. Its physical
+  statement takes the row limit at fixed positive tolerance
+  before the rare-tolerance limit. Neither result supplies a
+  leading subcritical term for the finite physical rows.
+- ../rotor-chance-work-sharp-stopping/proof.txt §§2–6 gives the
+  limiting rational chance optimum, the Gaussian continuation
+  gain formula and strict physical examples for specified Pell
+  menus. It already retains actual pre-reset work in its
+  physical comparisons and identifies the exact work law of a
+  deterministic schedule, with the Pell threshold claim scoped
+  to the menu.
+- ../rotor-actual-work-feedback/proof.txt §§1–2 and 4–5 gives
+  the physical work normalization, Gaussian residual law, and
+  prior likelihood-based savings for expected-work feedback.
+  Its exact finite-time dual is for a limiting rational
+  expected-work stopping problem. In its Pell construction
+  the always-active comparison can change decision across a
+  Gaussian continuation with a small probability. Here the
+  bounded exact increments give decision agreement on the
+  deletion event, and the conditional Gaussian regression
+  controls the signed-work lower tails in both arms.
+
+Within these sources the additions are the physical two-price
+finite-row equality criterion, the exact decision-preserving
+suffix deletion with strict savings in each arm, the sharper
+joint upper bound, and the risk-neutral balancing branch for
+exact common budgets in the subcritical construction. The earlier
+exact saturation argument of Theory #165 uses balancing of
+stopped-prefix activation events. The bounds audited here leave
+a wide gap between the proved subcritical scales. The single-kick
+Mills calculation determines a specified policy's correction only.
+
+7. Clarifications to the submitted text
+
+The substantive claims pass. In §3 the conditional entropy bound
+on the nonzero-request event follows from the full entropy chain
+rule and disintegration by that event's common mass. Applying
+the chain rule directly to kernels conditioned on the event
+would require a separate argument. In §4 the exact equivalence
+has the stated positive interior budget scope. The extension
+above covers alpha_min=1/2 at interior budgets. In §6 credit the square-lattice
+identity to the prior audit and Theory #165 §7.1. The sharpened
+moment cancellation is the new step.
