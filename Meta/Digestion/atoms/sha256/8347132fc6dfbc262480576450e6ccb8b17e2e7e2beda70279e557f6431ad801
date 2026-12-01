@@ -1,0 +1,121 @@
+**Proposition 10.2 (Shallow word discs).** The coefficient structure (9.1), with its strictly positive first coefficients, still holds when every word disc is at cylinder height at least five. There are unit-conductance scalar realizations of Theorem 5 with the same mask and labels for which (9.1) fails when the first mixed word is at height one or four. With the placements specified below, at height one $C_5$ is nonscalar, and at height four $C_{11}$ lies outside $\operatorname{span}_{\mathbb R}\{I,A,D_5\}$.
+
+**Proof.** Assign each strip vertex its word-disc height. From level zero a visit to a private vertex at height $\ell$ needs at least $\ell+1$ moves, and a return needs at least as many. At $\ell\ge5$ no private vertex contributes through order eleven. A changed cylinder degree at height five can enter through a hold. Its walk has at most ten moves and hence projected label in $\{I,S,S^{-1}\}$ by the same path count. The additional terms are in $\operatorname{span}\{I,A\}$ by reversal. The positive shortest-walk contributions to $A$ at order nine and to $D_5$ at order eleven are unchanged.
+
+For the counterexamples take $(p,k)=(3,2)$ and put the two mixed words first at successive heights starting at $f=1$ or $f=4$. Put the remaining words at distinct greater heights. For every oriented bottom edge $x\to y$ choose the cylinder diagonal from $(x,i)$ to $(y,i+1)$. Orient the anchor path away from the root and each of its three circles from its anchor around the oriented triangle. The tree includes the first two edges of each such triangle. The first word uses the second circle, $u'$, and all traversals in the words retain their tree excursions. Fill each private polygon by first removing the left ear of its index interval, then the right ear, alternating until a triangle remains. At $f=1$, for instance, a five-move return goes by a cylinder diagonal from the root to the first interior vertex of $U_{ab}$ at level one, then along the private edge via $z_{66},z_8$, then via the first interior vertex of $P_{ab}$ back to the root. The two spokes are identity and the two private occurrences have prefix $S$, so the return carries $S$.
+
+The exact calculation below accounts also for all the other walks and holds. For unit weights let $F^{(j)}_x$ carry the four columns obtained after applying $(-L)^j$ to root inputs $b_i$ supported only at the root. With $F^{(0)}_r=(b_1,\ldots,b_4)$ and all other $F^{(0)}_x=0$, use $F^{(j+1)}_x=-d_xF^{(j)}_x+\sum_{y\sim x}U_{xy}F^{(j)}_y$. The root pairings give the rows below. All quantities are computed on integer vectors in $\mathbb R^5$.
+
+| First height $f$ | $j$ | $b_1^{\mathsf T}C_jb_2$ | $b_1^{\mathsf T}C_jb_3$ | $b_1^{\mathsf T}C_jb_4$ |
+| --- | --- | ---: | ---: | ---: |
+| 1 | 5 | $-1510746$ | $-1510744$ | $-1510745$ |
+| 4 | 11 | $-41298143394748$ | $-41298143394478$ | $-41298143394520$ |
+
+At $f=1$ the first two entries differ although $b_1^{\mathsf T}b_2=b_1^{\mathsf T}b_3=1$. At $f=4$ the last two entries minus twice the first give $498$. This combination vanishes on $I,A,D_5$ by direct evaluation on $b_1,\ldots,b_4$. The examples preserve the attaching words and hence the homology and flatness calculation of section 9.
+
+*Exact replay for Proposition 10.2.* The recurrence needs only the cylinder through height $\lfloor j/2\rfloor+1$ and the first two discs. The higher omitted discs are private above the reachable heights, and the extra cylinder level accounts for the degrees on the highest reachable vertices. The following uses the column $b_1$ and pairs it with $b_2,b_3,b_4$. The root block is symmetric, so these are the entries in the table.
+
+~~~python
+from collections import defaultdict
+
+identity = tuple(range(5))
+S = (2, 1, 4, 3, 0)
+T = (1, 4, 3, 0, 2)
+
+def product(g, h):
+    return tuple(g[h[i]] for i in identity)
+
+def inverse(g):
+    return tuple(g.index(i) for i in identity)
+
+def compose_walk(*walks):
+    return walks[0] + [vertex for walk in walks[1:] for vertex in walk[1:]]
+
+def replay(first, order):
+    paths, bottom = {}, {}
+    for row in ("ab", "ac", "cb", "ad", "db"):
+        for name, layer, length in (("U", "+", 4), ("P", "+", 5),
+                                    ("L", "-", 4), ("Q", "-", 5)):
+            path = [row[0] + layer] + [(row, name, i) for i in range(1, length)]
+            path.append(row[1] + layer)
+            paths[row, name] = path
+            for edge in zip(path, path[1:]):
+                bottom[edge] = identity
+    root = ("a+", 0)
+    for vertex in "abcd":
+        bottom[vertex + "-", vertex + "+"] = identity
+    bottom[tuple(paths["ab", "U"][:2])] = S
+    bottom[tuple(paths["ac", "Q"][:2])] = T
+    anchor = "a+"
+    for i in range(3):
+        a, b, c = ("anchor", i), ("b", i), ("c", i)
+        for edge in ((anchor, a), (a, b), (b, c), (c, a)):
+            bottom[edge] = identity
+        anchor = a
+    a0, a1 = ("anchor", 0), ("anchor", 1)
+    u = ["a+", a0, a1, ("b", 1), ("c", 1), a1, a0, "a+"]
+    s = compose_walk(paths["ab", "U"], paths["ab", "P"][::-1])
+    v = ["a+"] + compose_walk(paths["ac", "Q"], paths["ac", "L"][::-1]) + ["a+"]
+    rims = [compose_walk(s, v, s, v, *([s[::-1]] * 3), u[::-1]),
+            compose_walk(s, s, s, *([v[::-1]] * 5), u, u)]
+
+    neighbors = defaultdict(dict)
+    def add(x, y, g):
+        assert y not in neighbors[x] or neighbors[x][y] == g
+        neighbors[x][y], neighbors[y][x] = g, inverse(g)
+
+    vertices = {x for edge in bottom for x in edge}
+    top = order // 2 + 1
+    for level in range(top + 1):
+        for (x, y), g in bottom.items():
+            add((x, level), (y, level), g)
+            if level < top:
+                add((x, level), (y, level + 1), g)
+        if level < top:
+            for x in vertices:
+                add((x, level), (x, level + 1), identity)
+
+    for level, loop in enumerate(rims, first):
+        rim = [(vertex, level) for vertex in loop]
+        size = len(rim) - 1
+        strip = [("private", level, i) for i in range(size)]
+        prefix = [identity]
+        for i in range(size):
+            g = neighbors[rim[i]][rim[i + 1]]
+            prefix.append(product(g, prefix[-1]))
+            add(rim[i], strip[i], identity)
+            add(rim[i], strip[(i + 1) % size], g)
+            add(strip[i], strip[(i + 1) % size], g)
+        assert prefix[-1] == identity
+
+        def ear(x, y, z):
+            for i, j in ((x, y), (y, z), (z, x)):
+                add(strip[i], strip[j], product(prefix[j], inverse(prefix[i])))
+
+        left, right = 0, size - 1
+        while right - left > 2:
+            ear(left, left + 1, right)
+            left += 1
+            if right - left > 2:
+                ear(left, right - 1, right)
+                right -= 1
+        ear(left, left + 1, right)
+
+    state = {root: [1, 0, 0, 0, -1]}
+    for _ in range(order):
+        step = defaultdict(lambda: [0] * 5)
+        for x, vector in state.items():
+            for i in identity:
+                step[x][i] -= len(neighbors[x]) * vector[i]
+            for y, g in neighbors[x].items():
+                for i in identity:
+                    step[y][g[i]] += vector[i]
+        state = step
+    return tuple(state[root][i] - state[root][4] for i in (1, 2, 3))
+
+assert replay(1, 5) == (-1510746, -1510744, -1510745)
+assert replay(4, 11) == (-41298143394748, -41298143394478, -41298143394520)
+~~~
+
+*Provenance.* The physical model and mixed-word construction are from Theorem 5 and the exact scalar cap is from Theorem 7.1. Sections 9–10 use the December 1, 2026 research packet `smith-cap55-twisted-observations-20261201`, with proof SHA-256 `920be358eae5a9f02b2c3ca5921d782ed4df58e90e88cfbbbfb196fffceb6d2e` and independent audit SHA-256 `c2efb5ca19b5695d81907b164b793a7819bf8936d650b39e00f01cc2e3419c2c`. The antecedent integral filling, CSS erasure and holonomy problems are in `masked-integral-css-holonomy-20261123`. Its two-snapshot proofs use directed transfer on a different mask. The observable here uses the commutator of the two symmetric collocated returns on the scalar cap-55 realization. [Theory #136](https://github.com/the-omega-institute/trureturing-source-theories/pull/136) · [Theory #150](https://github.com/the-omega-institute/trureturing-source-theories/pull/150)
+
