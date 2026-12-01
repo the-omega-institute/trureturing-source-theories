@@ -1,0 +1,32 @@
+### B.4. Exact endpoint length with the four weighted tail summands
+
+Define the prescribed products using the endpoint $\varepsilon=0$. Let $K_0$ be the scaled rank-nine Schur remainder of Section 1.1. Let $\jmath_b u=u\otimes b$ into its two-input space, $v_0=(1,-r/4)^{\mathsf T}$, $a_0=v_0\otimes f_0$ and $d_0=a_0^\dagger K_0^+a_0$. The inverse compression on $\jmath_w$ is $W$ from Section B.3. To see this, the weighted moments give $\sum_t w_tG(t)=0$ and hence the slices $w_tG(t)u$ solve $K_0x=\jmath_w u$. Their $t=0$ slice is zero, yielding $a_0^\dagger K_0^+\jmath_w=0$. Subtracting
+
+$$
+d_0^{-1}a_0a_0^\dagger+\jmath_w W^{-1}\jmath_w^\dagger
+$$
+
+removes orthogonal inverse-support projections of ranks one and two. The remaining positive operator has rank six and the same positive $t=0$ pivot as Appendix A at zero, since $w_0=0$. Its couplings from $t=0$ to each other coordinate are $-qI_2$. Eliminating the pivot with two product columns leaves a rank-four positive tail on $E_{\rm out}=(-2,-1,1,2)$.
+
+Let $e_E$ be the all-ones vector on these four coordinates, extended by zero at $t=0$ when used on the full output. After returning to physical input coordinates with $L$, put $\widehat F(t)=LF(t)L$ and
+
+$$
+M_E=\sum_{t\in E_{\rm out}}\widehat F(t)^{-1},\qquad
+W_E=\sum_{t\in E_{\rm out}}w_t^2\widehat F(t)^{-1}.
+$$
+
+The tail differs from $\bigoplus_{t\in E_{\rm out}}\widehat F(t)$ by a term supported on the two coefficient directions $e_E,w|_{E_{\rm out}}$ for each input coordinate. The mixed Gram block is zero by the moments of $w$. Whitening gives the identity on the four-dimensional orthogonal complement of the whitened coefficient directions. The tail is positive of rank four, so whitening gives exactly the projection onto that complement. On undoing the whitening its physical blocks are
+
+$$
+\widehat R(t,u)=\mathbf1_{t=u}\widehat F(t)-M_E^{-1}-w_tw_uW_E^{-1}.
+$$
+
+In input-block order write $\widehat R=\begin{pmatrix}P_R&Q_R\\Q_R^\dagger&P_R\end{pmatrix}$. The diagonal blocks agree by parity in $M_E,W_E$ and the equal diagonals of $\widehat F(t)$. If $P_Rx=0$, then $(x,0)$ is in the kernel of $\widehat R$. Multiplying by the reference $\bigoplus_t\widehat F(t)$ puts both $x$ and $D_-x$ in $\operatorname{span}\{e_E,w|_{E_{\rm out}}\}$, where $D_-(t)=2(-it-t^2)/100$. The determinant of $[e_E,w,D_-e_E,D_-w]$ restricted to $E_{\rm out}$ is $-7365061/1953125000$, and $D_-$ is invertible there. Thus $x=0$ and $P_R\succ0$. Rank four makes $P_R^{-1/2}Q_RP_R^{-1/2}$ unitary. Take an orthonormal eigenbasis $(x_j)_{j=1}^4$ with eigenvalues $\eta_j$. Let $b_j=P_R^{1/2}x_j$ extended by zero at $t=0$, and let $\iota(u)=(0,u_1,u_2)^{\mathsf T}$ embed the physical last two input coordinates. Define the four weighted PSD products by
+
+$$
+u_j=\iota\bigl((1,\overline{\eta_j})^{\mathsf T}\bigr),\qquad
+\Pi_j=(u_ju_j^\dagger)\otimes(b_jb_j^\dagger),\qquad 1\le j\le4. \tag{B.4}
+$$
+
+The spectral resolution gives $\sum_j\Pi_j=\widehat R$ embedded in the physical space. The four $b_j$ are independent. The weights in (B.4) are fixed by the orthonormal eigenvectors and $P_R^{1/2}$, or equivalently by the exactly specified matrices in the tail. Section B.7 verifies the eigenvalues are simple.
+

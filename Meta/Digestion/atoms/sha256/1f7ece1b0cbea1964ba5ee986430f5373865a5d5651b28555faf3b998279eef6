@@ -1,0 +1,456 @@
+### B.7. Sources and exact replay
+
+This appendix continues Theorem 1.1 and Proposition A.1 from Theory #152. The published volume at merge `7b858aead0f832cb8ddef847304d99b3230597fd` is 53,182 bytes with SHA-256 `5a457068c86f4feac630cd17ca2cddd70de13f97e87c383a8169a38475f23ca6`. [Published source](https://github.com/the-omega-institute/trureturing-source-theories/blob/7b858aead0f832cb8ddef847304d99b3230597fd/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md)
+
+The 1 December 2026 research dossier `ppt-arbitrary-outcome-length-endpoint-20261201` provides `proof.txt` (SHA-256 `61e7e2a27e94d0680be9a2dc0d31faf3b1a6b2db7e7a7d1b787109347edb77d7`) and the independent `audit-result.txt` (SHA-256 `fcd14019a3980d5b6134b3db5ce391f407cdbf940d2566821e72d880c7f4f9b5`). The audit also derived the endpoint pivot, the squarefree tail quartic and the two exclusion gcds from the physical blocks. The exact tail construction in Section B.4 comes from Section 5 of `../ppt-combined-preparation-upper-20261201/canonical-grouping-obstruction.txt` (SHA-256 `461a42be19bed21329fa88e3317a1c1ff29c524eb1d308e94a8e91b5904d386f`). In the fixed-first-pivot scheme with nine rank-one residual product columns, that companion proof obtains the sharp minima twelve at zero and thirteen at positive parameter.
+
+The first Python block reproduces `replay.py` byte for byte (SHA-256 `7066f948b5a137778c660dd6ea108ac6544928fb6b73027e3780f9c5c0742dba`). It checks the physical inverses and ten-outcome support estimates, the endpoint rank-one obstruction, the positive-interval inertia, the last-plane saturation identities and tail minor, the rank-six common tail, and the endpoint quartic and residual line exclusions. The dossier command is `python3 -B replay.py`.
+
+The second Python block reproduces `../ppt-grouping-endpoint-audit-20261201/check_exact.py` byte for byte (SHA-256 `3672b9979b87d3552c5d33001b76ac2acf44e3048438e0661b0b2431d6da69a2`). Its four groups check the inverse-support moments and grouping bounds, the uniform positive pivots and rank-two tail compression, the endpoint four-product tail, and the input-span polynomial identities. The dossier command is `python3 -B ../ppt-grouping-endpoint-audit-20261201/check_exact.py`.
+
+Each block runs independently with Python 3 and SymPy, with assertions enabled. Both passed locally with Python 3.9.6 and SymPy 1.14.0.
+
+~~~python
+"""Exact identities for the physical 3 x 5 arbitrary-rank restrictions.
+
+Run with python3 -B replay.py. The proof supplies the support and rank arguments.
+"""
+
+import sympy as sp
+
+
+R = sp.Rational
+i = sp.I
+labels = (-2, -1, 0, 1, 2)
+epsilon_max = R(1, 10**8)
+A = sp.diag(0, 1, 4)
+B = sp.Matrix([[0, R(1, 10), R(1, 5)],
+               [R(1, 10), 0, i/50], [R(1, 5), -i/50, 0]])
+scale = sp.diag(1, 2)
+embedding = sp.zeros(1, 2).col_join(scale)
+e = sp.ones(5, 1)
+delta = [R(1, 4) - R(t**4+t*t, 10000) for t in labels]
+h = sp.diag(*delta) * sp.Matrix([1, -4, 6, -4, 1])
+w = sp.diag(*delta) * sp.Matrix([-1, 2, 0, -2, 1])
+z = sp.diag(*delta) * sp.Matrix([-1, 3-i, -3+3*i, 1-3*i, i])
+ch, cw = (-1+i)/2, (1+i)/2
+
+
+def expand(matrix):
+    return matrix.applyfunc(sp.expand)
+
+
+def gram(a, b, inverse_blocks):
+    return expand(sum((sp.conjugate(a[j])*b[j]*block
+                       for j, block in enumerate(inverse_blocks)),
+                      sp.zeros(*inverse_blocks[0].shape)))
+
+
+# Witness blocks and the inverse seen by the physical last two input lines.
+t = sp.symbols('t', real=True)
+diagonal_block = sp.eye(3) + A*t*t/100 + B*t
+adj = expand(diagonal_block.adjugate())
+assert diagonal_block.det().expand() == 1-(t**4+t**2)/2500
+inverse = [adj.subs(t, s)/(4*d) for s, d in zip(labels, delta)]
+G = [expand(embedding.H*block*embedding) for block in inverse]
+assert gram(e, e, G) == sp.Matrix([[388563, 31180], [31180, 1554252]])/77438
+assert expand(z-ch*h-cw*w) == sp.zeros(5, 1)
+for b in (h, w, z, z.conjugate()):
+    assert gram(e, b, G) == sp.zeros(2)
+    assert all(sp.expand(sum(s**j*b[k]/delta[k] for k, s in enumerate(labels))) == 0
+               for j in range(3))
+assert embedding.H*gram(e, h, inverse) == sp.zeros(2, 3)
+
+# Numerical inequalities in the ten-outcome support proof in exact arithmetic.
+T = sp.diag(*labels)
+hi, h1, h0 = h[0], h[1], h[2]
+p = sp.Matrix([h1-h0, h0-hi, 2*(hi-h1), h0-hi, h1-h0])
+o = sp.Matrix([h1, -2*hi, 0, 2*hi, -h1])
+assert (e.T*p)[0] == (h.T*p)[0] == (o.T*T*h)[0] == 0
+assert (p.T*T*T*h)[0] == -R(1165689, 156250)
+assert (o.T*T*e)[0] == R(3118, 625)
+assert (p.T*p)[0] < 36 and (o.T*o)[0] < 4 and (h.T*h)[0] < 9
+assert sum(map(abs, h)) < 4 and min(map(abs, h)) == R(31, 125)
+assert sp.expand((z.H*z)[0]) < R(5, 2) < R(8, 5)**2
+assert epsilon_max*6*R(64, 25)*3 < R(1, 10**6)
+assert epsilon_max*6*R(64, 25)*3*12*100 < R(6, 10**4)
+assert epsilon_max*6*R(64, 25)*3*R(3, 2) < R(1, 10**6)
+assert R(400, 99) < R(124, 5)/5
+assert R(8, 5)*(1+R(400, 99)/R(124, 5)) < 2
+assert 2*epsilon_max*2*R(401, 100)*R(8, 5) < R(3, 10**7)
+print('Physical inverses and ten-outcome support bounds pass.')
+
+# At epsilon zero, eliminate rank-one inverse pairings with a real b.
+m0, y, v, s, m4 = sp.symbols('m0 y v s m4', real=True)
+moments = sp.Matrix([m0, y, v, s, m4])
+pairing = sum((adj.diff(t, j).subs(t, 0)*moments[j]/sp.factorial(j)
+               for j in range(5)), sp.zeros(3))
+assert pairing == sp.Matrix([
+    [m0+R(31, 625)*v+m4/2500, -s/250-i*v/250-y/10, -s/500+i*v/500-y/5],
+    [-s/250+i*v/250-y/10, m0, (v-i*y)/50],
+    [-s/500-i*v/500-y/5, (v+i*y)/50, m0],
+])
+pairing = pairing.subs(m0, 1)
+cross_minor = sp.expand(pairing[2, 0]-pairing[2, 1]*pairing[1, 0])
+basis = sp.groebner([y*y+v*v-2500, sp.re(cross_minor), sp.im(cross_minor)],
+                    s, y, v, domain=sp.QQ)
+assert list(basis) == [s-y*v, y*y-v, v*v+v-2500]
+rank_one_equation = 2500*(pairing[0, 0]-pairing[0, 1]*pairing[1, 0])
+top_basis = sp.groebner(list(basis), s, y, v, domain=sp.QQ.poly_ring(m4))
+assert top_basis.reduce(sp.expand(rank_one_equation))[1] == m4+v-2500
+
+vandermonde = sp.Matrix([[s0**j for s0 in labels] for j in range(5)])
+ordinary_moments = (vandermonde*sp.diag(*(1/a for a in h))*vandermonde.inv()
+                    * sp.Matrix([1, y, v, y*v, 2500-v]))
+r = sp.symbols('r', real=True)
+p0, p1, p2 = ordinary_moments[:3]
+last1 = r*p0/4+(p2-i*p1)/100
+last2 = p0+r*(p2+i*p1)/100
+test = sp.im(sp.expand(last2/2-(v+i*y)*last1/50))
+moment_basis = sp.groebner([y*y-v, v*v+v-2500], y, v, domain=sp.QQ.poly_ring(r))
+assert moment_basis.reduce(test)[1] == sp.expand(129521*r*y*(3*v-1252)/15487600)
+assert 3*50 < 1252
+print('Endpoint obstruction to a second higher-rank effect passes.')
+
+# Inverse-support comparison for the two PPT sides at h.
+lambda_z = gram(z, z, G)
+lambda_bar_z = gram(z.conjugate(), z.conjugate(), G)
+assert lambda_z == lambda_bar_z == sp.Matrix([[R(1249, 500), R(349, 5000)],
+                                             [R(349, 5000), R(1249, 125)]])
+assert max(sum(map(abs, lambda_z.row(j))) for j in range(2)) < 11
+V = embedding.H*gram(z, h, inverse)
+Vbar = embedding.H*gram(z.conjugate(), h, inverse)
+assert sum(sp.expand(a*sp.conjugate(a)) for a in V) < 64
+assert sum(sp.expand(a*sp.conjugate(a)) for a in Vbar) < 64
+P = expand(V.H*V-Vbar.H*Vbar)
+assert P.det() == -R(24381322716429436579478485347, 14901161193847656250000000000)
+assert P.det() < -1 and P[0, 0] > 0 and P[1, 1] < 0
+assert max(sum(map(abs, P.row(j))) for j in range(3)) < 6
+assert 128*11*epsilon_max < R(1, 36)
+print('Uniform rank-three restriction on the positive interval passes.')
+
+# Normality criterion on the last two physical input lines.
+H = gram(h, h, G)
+W = gram(w, w, G)
+gamma = R(1559, 31250)
+J = sp.Matrix([[0, -1], [1, 0]])
+assert gram(h, w, G) == gram(w, h, G) == i*gamma*J
+assert H[1, 1]*W[0, 1]-W[1, 1]*H[0, 1] == R(3497067, 7812500)
+assert expand(gram(z, h, G)-sp.conjugate(ch)*(H-gamma*J)) == sp.zeros(2)
+assert expand(gram(z, w, G)-sp.conjugate(cw)*(W+gamma*J)) == sp.zeros(2)
+assert expand(gram(z.conjugate(), h, G)-ch*(H+gamma*J)) == sp.zeros(2)
+assert expand(gram(z.conjugate(), w, G)-cw*(W-gamma*J)) == sp.zeros(2)
+for block in (H, W, lambda_z, gram(e, e, G)):
+    assert block[1, 1] == 4*block[0, 0] and block == block.T
+assert sp.expand(cw*sp.conjugate(cw)-ch*sp.conjugate(ch)) == 0
+
+# The common rank-six part of the thirteen-outcome construction has an
+# invertible first input compression by this four-row minor.
+minor = sp.Matrix([[1, z[j], 2*(-i*s0-s0*s0)/100, 2*(-i*s0-s0*s0)*z[j]/100]
+                   for j, s0 in enumerate(labels) if s0])
+assert sp.expand(minor.det()) == -3417397*i/781250000
+print('Unique last-plane saturation line and common tail minor pass.')
+
+scale_inverse = scale.inv()
+inverse_e = (scale_inverse*gram(e, e, G)*scale_inverse).inv()
+inverse_z = (scale_inverse*lambda_z*scale_inverse).inv()
+physical_blocks = [expand(scale*g.inv()*scale) for g in G]
+zero = sp.zeros(2)
+tail_blocks = [[expand((physical_blocks[j] if j == k else zero)
+                       - inverse_e - z[j]*sp.conjugate(z[k])*inverse_z)
+                for k in range(5)] for j in range(5)]
+diagonal_tail = sp.Matrix([[block[0, 0] for block in row] for row in tail_blocks])
+assert diagonal_tail == sp.Matrix([[block[1, 1] for block in row] for row in tail_blocks])
+assert all(diagonal_tail[:j, :j].det() > 0 for j in range(1, 6))
+off_diagonal_tail = sp.Matrix([[block[0, 1] for block in row] for row in tail_blocks])
+schur = expand(diagonal_tail-off_diagonal_tail.H*diagonal_tail.inv()*off_diagonal_tail)
+assert schur[0, 0] > 0
+assert expand(schur-schur[:, 0]*schur[0, :]/schur[0, 0]) == sp.zeros(5)
+print('Common six-product tail has positive compression and rank-one Schur defect.')
+
+# The four original endpoint tail preparations cannot reappear after
+# removing their projectors, even with the term at w in the residual.
+nonzero_indices = [j for j, s0 in enumerate(labels) if s0]
+tail_t = T.extract(nonzero_indices, nonzero_indices)
+tail_e = sp.ones(4, 1)
+tail_w = w.extract(nonzero_indices, [0])
+child_inverse = [scale_inverse*G[j]*scale_inverse for j in nonzero_indices]
+e_coefficient = gram(tail_e, tail_e, child_inverse).inv()
+w_coefficient = gram(tail_w, tail_w, child_inverse).inv()
+child_blocks = [[expand((child_inverse[j].inv() if j == k else zero)
+                        - e_coefficient - tail_w[j]*tail_w[k]*w_coefficient)
+                 for k in range(4)] for j in range(4)]
+child_diagonal = sp.Matrix([[block[0, 0] for block in row] for row in child_blocks])
+child_cross = sp.Matrix([[block[0, 1] for block in row] for row in child_blocks])
+child_phase = expand(child_cross*child_diagonal.inv())
+eta = sp.symbols('eta')
+characteristic = sp.Poly(child_phase.charpoly(eta).as_expr(), eta, extension=i)
+assert characteristic.as_expr() == (eta**4 + R(3183409, 36825305)*(eta**3+eta)
+                                    + R(510072654, 4603163125)*eta**2 + 1)
+assert sp.gcd(characteristic, characteristic.diff()).degree() == 0
+eigenvector = expand((eta*sp.eye(4)-child_phase).adjugate()[:, 0])
+span_minor = tail_e.row_join(tail_w).row_join(eigenvector)[:3, :].det()
+graph_minor = tail_w.row_join(eigenvector).row_join(tail_t*eigenvector)[:3, :].det()
+for row_minor in (span_minor, graph_minor):
+    minor_polynomial = sp.Poly(sp.expand(row_minor), eta, extension=i)
+    assert sp.gcd(characteristic, minor_polynomial).degree() == 0
+coordinates = tail_e.row_join(tail_w).row_join(tail_t*tail_e).row_join(tail_t*tail_w)
+assert coordinates.det() == R(3880351, 781250)
+print('Original four endpoint tail preparations are excluded from the residual range.')
+~~~
+
+~~~python
+"""Independent exact arithmetic for the fixed-pivot grouping audit.
+
+Run with python3 -B check_exact.py and SymPy. The proofs in audit.txt
+turn these identities and rational bounds into statements over the
+full real parameter interval.
+"""
+
+from math import isqrt
+
+import sympy as sp
+
+
+R, i = sp.Rational, sp.I
+eye = sp.eye(2)
+labels = (-2, -1, 0, 1, 2)
+tail = (-2, -1, 1, 2)
+epsilon_max = R(1, 10**8)
+D = sp.diag(1, R(1, 2))
+L = D.inv()
+F = {t: sp.Matrix([[1, (i*t-t*t)/100],
+                    [(-i*t-t*t)/100, R(1, 4)]]) for t in labels}
+delta = {t: sp.expand(F[t].det()) for t in labels}
+G = {t: F[t].inv().applyfunc(sp.expand_complex) for t in labels}
+Ghat = {t: D * G[t] * D for t in labels}
+
+
+def weighted(coefficients):
+    return dict(zip(labels, (delta[t]*v for t, v in zip(labels, coefficients))))
+
+
+e = dict.fromkeys(labels, 1)
+h = weighted((1, -4, 6, -4, 1))
+w = weighted((-1, 2, 0, -2, 1))
+z = weighted((-1, 3-i, -3+3*i, 1-3*i, i))
+ch, cw = (-1+i)/2, (1+i)/2
+
+
+def gram(a, b, indices=labels, inverse=G):
+    total = sum((sp.conjugate(a[t])*b[t]*inverse[t] for t in indices), sp.zeros(2))
+    return total.applyfunc(sp.expand)
+
+
+def squared_abs(value):
+    return sp.expand(sp.conjugate(value)*value)
+
+
+def row_norm(matrix):
+    return max(sum(abs(x) for x in matrix.row(j)) for j in range(matrix.rows))
+
+
+def radical_reduce(matrix):
+    return matrix.applyfunc(lambda x: sp.expand(sp.radsimp(sp.cancel(x))))
+
+
+def tail_minor(b):
+    def lower_entry(t):
+        return 2*(-i*t-t*t)/100
+
+    matrix = sp.Matrix([[1, b[t], lower_entry(t), b[t]*lower_entry(t)] for t in tail])
+    return sp.expand(matrix.det())
+
+
+for t in labels:
+    assert delta[t] == R(1, 4) - R(t**4+t*t, 10000) > 0
+    assert F[t][0, 0] - R(1, 5) > 0
+    assert sp.expand((F[t]-eye/5).det()) > 0
+    assert sp.expand(z[t] - ch*h[t] - cw*w[t]) == 0
+    assert G[-t] == G[t].conjugate()
+    assert squared_abs(z[t]) == squared_abs(z[-t]) > 0
+for b in (h, w, z):
+    assert all(sp.expand(sum(t**j*b[t]/delta[t] for t in labels)) == 0
+               for j in range(3))
+    assert gram(e, b) == sp.zeros(2)
+assert len(set(z.values())) == len(labels)
+z_norm_sq = sum(squared_abs(value) for value in z.values())
+weight = squared_abs(z[0])
+assert z_norm_sq == R(3120011, 1250000) < R(5, 2)
+assert weight == R(9, 8) == max(map(squared_abs, z.values()))
+
+# Recover the scaled residual directly from the physical witness.
+entry = sp.symbols("c")
+physical_A = sp.diag(0, 1, 4)
+physical_B = sp.Matrix([[0, R(1, 10), R(1, 5)],
+                        [R(1, 10), 0, i/50], [R(1, 5), -i/50, 0]])
+graph = {t: sp.Matrix([1, R(t, 10), R(t, 5)]) for t in labels}
+for t in labels:
+    diagonal = sp.eye(3) + (R(t*t, 100)+entry)*physical_A + t*physical_B
+    residual = diagonal-graph[t]*graph[t].T
+    assert residual[0, :] == sp.zeros(1, 3)
+    assert residual[:, 0] == sp.zeros(3, 1)
+    assert D*residual[1:, 1:]*D == F[t]+entry*eye
+assert D*physical_A[1:, 1:]*D == eye
+
+M = gram(e, e)
+H, W, cross, lam = gram(h, h), gram(w, w), gram(h, w), gram(z, z)
+gamma = R(1559, 31250)
+J = sp.Matrix([[0, -1], [1, 0]])
+Hp, Wp = H-gamma*J, W+gamma*J
+assert M == sp.Matrix([[388563, 31180], [31180, 1554252]])/77438
+assert H == sp.Matrix([[R(10931, 2500), R(1559, 15625)],
+                       [R(1559, 15625), R(10931, 625)]])
+assert W == sp.Matrix([[R(1559, 2500), R(2489, 62500)],
+                       [R(2489, 62500), R(1559, 625)]])
+assert cross == gram(w, h) == i*gamma*J
+assert lam == sp.Matrix([[R(1249, 500), R(349, 5000)],
+                         [R(349, 5000), R(1249, 125)]])
+assert gram(z, h) == sp.conjugate(ch)*Hp
+assert gram(z, w) == sp.conjugate(cw)*Wp
+assert sp.re(ch*sp.conjugate(cw)) == 0
+assert H[0, 0] > 0 and H.det() > 0
+assert W[0, 0] > 0 and W.det() > 0
+assert lam[0, 0] > 0 and lam.det() > 0
+assert row_norm(H) < 18 and row_norm(W) < 3 and row_norm(lam) < 11
+assert row_norm(Hp)*row_norm(Hp.T) < 19**2
+assert row_norm(Wp)*row_norm(Wp.T) < 4**2
+assert 0 < gamma < R(1, 20)
+
+minor = H[1, 1]*W[0, 1] - W[1, 1]*H[0, 1]
+assert minor == R(3497067, 7812500) > R(2, 5)
+assert (W[0, 1]+W[1, 1])/minor < 7
+assert (H[0, 1]+H[1, 1])/minor < 46
+assert 1/gamma < 21
+assert ((19+4)**2)/R(2) < 22**2
+assert 46*22**2*epsilon_max < R(1, 1000)
+assert W[0, 0] == W[1, 1]/4
+gap = gamma-W[0, 1]
+assert gap == R(629, 62500)
+assert gap-88*epsilon_max > R(1, 100)
+h_min = min(map(abs, h.values()))
+assert h_min == R(31, 125)
+assert h_min**2/(2*100**2) > R(1, 600)**2
+assert weight < R(11, 10)**2
+assert 76*epsilon_max*R(11, 10) < R(13, 10**7)
+assert epsilon_max*z_norm_sq < R(1, 25)
+print("Moments, inverse-support matrices and grouping bounds pass.")
+
+# Rational enclosures from an integer bracket for the sole square root.
+den = 77438
+diag_diff, off = den*(M[1, 1]-M[0, 0]), den*M[0, 1]
+disc = diag_diff**2 + 4*off**2
+lo = isqrt(int(disc))
+hi = lo+1
+assert disc == 1362719614321 and lo**2 < disc < hi**2
+
+
+def eigen_parameters(root):
+    return (2*den/(den*sp.trace(M)+root), 2*off/(diag_diff+root), den/root)
+
+
+q_lo, r_lo, alpha_lo = eigen_parameters(sp.Integer(hi))
+q_hi, r_hi, alpha_hi = eigen_parameters(sp.Integer(lo))
+assert R(1, 25) < q_lo < q_hi < R(1, 20)
+assert 0 < r_lo < r_hi < 1
+assert alpha_lo > R(1, 25)
+assert sum(R(t*t, 100) for t in labels) - 5*q_hi > -R(3, 20)
+
+# Use 0 < (I + epsilon*Lambda)^(-1) <= I in the support quadratic.
+d_lo = 1 + r_lo**2/4 + alpha_lo*(1+r_lo**2) - epsilon_max*weight*(1+r_hi**2)
+d_hi = 1 + r_hi**2/4 + alpha_hi*(1+r_hi**2)
+assert d_lo > 1
+tau_lo, tau_hi = 1/d_hi, 1/d_lo
+p11_lo = 1 - q_hi - tau_hi
+p22_lo = R(1, 4) - q_hi - tau_hi*r_hi**2/16
+p22_hi = R(1, 4) - q_lo + epsilon_max*weight - tau_lo*r_lo**2/16
+p12_lo, p12_hi = tau_lo*r_lo/4, tau_hi*r_hi/4
+det_lo = p11_lo*p22_lo - p12_hi**2
+assert p11_lo > R(1, 100) and p22_lo > 0 and p12_lo > 0
+assert det_lo > R(1, 500)
+p_inverse_11_hi = p22_hi/det_lo
+
+ME = gram(e, e, tail, Ghat)
+ZE = gram(z, z, tail, Ghat)
+WE = gram(w, w, tail, Ghat)
+assert ME == sp.Matrix([[R(311125, 77438), R(7795, 38719)],
+                        [R(7795, 38719), R(311125, 77438)]])
+assert ZE == sp.Matrix([[R(1373, 1000), R(349, 10000)],
+                        [R(349, 10000), R(1373, 1000)]])
+assert WE == D*W*D == sp.Matrix([[R(1559, 2500), R(2489, 125000)],
+                                 [R(2489, 125000), R(1559, 2500)]])
+assert gram(e, z, tail, Ghat) == -z[0]*eye
+assert gram(e, w, tail, Ghat) == sp.zeros(2)
+assert tail_minor(z) == -3417397*i/781250000
+assert tail_minor(w) == -R(7365061, 1953125000)
+
+gram_inverse = sp.zeros(2)
+for sign in (1, -1):
+    m = ME[0, 0] + sign*ME[0, 1]
+    ell = ZE[0, 0] + sign*ZE[0, 1]
+    gram_det = m*ell-weight
+    assert m > 0 and ell > 0 and gram_det > 0
+    gram_inverse += sp.Matrix([[ell, 1], [1, m]])/(2*gram_det)
+a_lo = gram_inverse[0, 0] - q_hi - q_hi**2*p_inverse_11_hi
+b_lo = gram_inverse[1, 1] - epsilon_max**2*weight*p_inverse_11_hi
+c_hi = gram_inverse[0, 1] + q_hi*epsilon_max*p_inverse_11_hi
+assert a_lo > R(3, 50) and b_lo > 0
+assert a_lo*b_lo-weight*c_hi**2 > R(1, 10000)
+print("Uniform positive pivot and rank-two tail compression bounds pass.")
+
+# Check the endpoint Schur coefficients directly in Q(sqrt(disc)).
+q, r, alpha = map(sp.radsimp, eigen_parameters(sp.sqrt(disc)))
+g, perp = sp.Matrix([r, 1]), sp.Matrix([1, -r])
+assert radical_reduce((M-eye/q)*g) == sp.zeros(2, 1)
+assert radical_reduce((M-eye*(sp.trace(M)-1/q))*perp) == sp.zeros(2, 1)
+v0 = sp.Matrix([1, -r/4])
+d0 = 1+r*r/4+alpha*(1+r*r)
+P0 = radical_reduce(F[0]-q*eye-v0*v0.T/d0)
+assert radical_reduce(L*(q*eye+q*q*P0.inv())*L) == ME.inv()
+assert L*W.inv()*L == WE.inv()
+
+# In the projected physical tail, verify the rank-four Schur equality exactly.
+def tail_block(t, u):
+    return (L*F[t]*L if t == u else sp.zeros(2)) - ME.inv() - w[t]*w[u]*WE.inv()
+
+
+AR = sp.Matrix([[tail_block(t, u)[0, 0] for u in tail] for t in tail])
+BR = sp.Matrix([[tail_block(t, u)[0, 1] for u in tail] for t in tail])
+assert AR == sp.Matrix([[tail_block(t, u)[1, 1] for u in tail] for t in tail])
+assert all(AR[:j, :j].det() > 0 for j in range(1, 5))
+assert (BR.H*AR.inv()*BR-AR).applyfunc(sp.expand) == sp.zeros(4)
+phase = sp.symbols("eta")
+phase_polynomial = (BR*AR.inv()).applyfunc(sp.expand).charpoly(phase).as_expr()
+assert phase_polynomial == (phase**4 + R(3183409, 36825305)*(phase**3+phase)
+                            + R(510072654, 4603163125)*phase**2 + 1)
+print("Endpoint coefficients, positive compression and exact four-product tail pass.")
+
+# Necessary input-span identities for the unrestricted endpoint lower bound.
+x, y, s, rr = sp.symbols("x y s r", real=True)
+alpha_full = 1+rr**2/4
+beta = (1-rr**2/4)/(100*alpha_full)
+kappa = (1-rr)/(1000*beta)
+p0, p1, p2, p3 = sp.symbols("p0:4", real=True)
+g1 = rr*p0/4 + (p2-i*p1)/100
+g2 = p0 + rr*(p2+i*p1)/100
+g0 = -((1+rr/4)*p1+(1+rr)*p3/100+i*(rr-1)*p2/100)/10
+moment_u = rr*g1+g2
+moment_n = g1-rr*moment_u/(4*alpha_full)
+moment_ell = g0-i*kappa*moment_n
+assert sp.simplify(moment_u-(alpha_full*p0+rr*p2/50)) == 0
+assert sp.simplify(moment_n-(beta*p2-i*p1/100)) == 0
+assert sp.simplify(moment_ell+((1+rr/4)/10+kappa/100)*p1+(1+rr)*p3/1000) == 0
+X = sp.Matrix([[x, s/10, s/5], [s/10, x+y, i*s/50],
+               [s/5, -i*s/50, x+4*y]])
+assert sp.expand(X.det()-x*(x+y)*(x+4*y)+(63*x+100*y)*s*s/1250) == 0
+adj = X.adjugate()[:, 0]
+u = rr*adj[1]+2*adj[2]
+ell = adj[0]-i*kappa*(adj[1]-rr*u/(4*alpha_full))
+assert sp.simplify(sp.im(u)-(rr-1)*s*s/250) == 0
+expected = 3*rr*(rr-1)*s*s*(2500*x*x-10000*y*y-s*s)/(625000*(rr**2-4))
+assert sp.simplify(sp.im(ell*sp.conjugate(u))-expected) == 0
+assert sp.expand(X.det().subs(s**2, 2500*(1-4*y*y)).subs(x, 1)
+                 -(8*y+5)*(100*y*y+y-25)) == 0
+print("Input-span polynomial identities for the unrestricted lower bound pass.")
+~~~
+

@@ -1,0 +1,21 @@
+### B.6. Physical normalization and outcome bounds
+
+The physical marginal is
+
+$$
+N_\varepsilon=\operatorname{Tr}_{\rm out}H_\varepsilon=5I_3+\operatorname{tr}(C_\varepsilon)A\succ0,
+\qquad \operatorname{tr}(C_\varepsilon)\ge1/10-5q>-3/20.
+$$
+
+For each physical summand $X\otimes bb^\dagger$, the effect and preparation of $J_\varepsilon$ are
+
+$$
+E_b=\|b\|^2\bigl(N_\varepsilon^{-1/2}XN_\varepsilon^{-1/2}\bigr)^{\mathsf T},
+\qquad \sigma_b=\frac{bb^\dagger}{\|b\|^2},
+\qquad J_\varepsilon=\frac13\sum_b E_b^{\mathsf T}\otimes\sigma_b.
+$$
+
+The effects sum to $I_3$. The invertible congruence, positive scalar, and transpose preserve ranks and order on each preparation line, including the domination of the four weighted tail summands at zero. Proposition B.5 fixes the preparations throughout the interval. Its statement about the variation of the input factors is before normalization, since $N_\varepsilon$ varies.
+
+By Theorem 1.1 and Theorem B.4, the unrestricted minimum satisfies $10\le m(0)\le12$. By Theorem 1.1 and Proposition B.5, it satisfies $10\le m(\varepsilon)\le13$ for $0<\varepsilon\le10^{-8}$. The rank-one outcome minimum remains fourteen on the closed interval.
+

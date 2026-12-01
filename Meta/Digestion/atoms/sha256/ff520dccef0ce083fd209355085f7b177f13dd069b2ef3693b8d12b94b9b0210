@@ -1,0 +1,28 @@
+### B.5. Thirteen preparations fixed over the closed interval
+
+**Proposition B.5 (A common set of thirteen pure preparations).** For every $0\le\varepsilon\le10^{-8}$, the physical witness has an exact realization using thirteen distinct fixed preparation lines, twelve rank-one effects and the rank-two term (B.3). Its five original first-pivot product columns and seven additional product columns are fixed. All parameter dependence of the physical input factors is in (B.3). After normalization the same thirteen pure preparations work on the whole interval.
+
+**Proof.** Extract the five original products $(1,t/10,t/5)^{\mathsf T}\otimes f_t$. The remainder is on the last two physical input lines. In scaled coordinates the inverse compression of the rank-nine Schur remainder on $\jmath_z$ is $\Lambda(I_2+\varepsilon\Lambda)^{-1}$. Indeed the slices $z_tG(t)u$ solve $K_0x=\jmath_z u$ by the moments of $z$, and Woodbury gives the stated compression. Thus (B.3) removes two inverse-support directions, leaving a rank-seven remainder independent of $\varepsilon$. In physical coordinates let $j_b u=u\otimes b$, $\widehat F=\bigoplus_t LF(t)L$, $M_e=L^{-1}ML^{-1}$ and $M_z=L^{-1}\Lambda L^{-1}$. The rank-seven residual is
+
+$$
+\begin{aligned}
+R&=\widehat F-qj_e L^2j_e^\dagger-j_z L\Lambda^{-1}L j_z^\dagger
+  =W_0+j_e(M_e^{-1}-q L^2)j_e^\dagger,\\
+W_0&=\widehat F-j_eM_e^{-1}j_e^\dagger-j_zM_z^{-1}j_z^\dagger.
+\end{aligned}
+$$
+
+The mixed Gram $j_e^\dagger\widehat F^{-1}j_z$ vanishes by the moments. Whitening by $\widehat F^{-1/2}$ makes $W_0$ the projection off the four independent columns of the two embeddings. Thus $W_0$ is positive of rank six. The other term, in the complementary four-dimensional space after whitening, is positive of rank one because $R$ is positive of rank seven. This gives one fixed product with preparation $e$.
+
+In input-block order $W_0=\begin{pmatrix}P&Q\\Q^\dagger&P\end{pmatrix}$ since $LF(t)L$ and both Gram blocks and their inverses have equal diagonals. The projection formula gives $\ker W_0=\widehat F^{-1}\operatorname{ran}[j_e,j_z]$. If $P$ had a nonzero null vector $x$, positivity would put $(x,0)$ in that kernel. Applying $\widehat F$ gives $x,D_-x\in\operatorname{span}\{e,z\}$. The minor of $[e,z,D_-e,D_-z]$ on rows $(-2,-1,1,2)$ is $-3417397i/781250000$, so $D_-x=0$. Thus $x$ is proportional to $f_0$, which is outside $\operatorname{span}\{e,z\}$ because the entries of $z$ away from zero are distinct. It follows that $P\succ0$.
+
+The Schur identity for rank six makes $I_5-C^\dagger C$ positive of rank one for $C=P^{-1/2}QP^{-1/2}$. Take a singular value decomposition $C=U\operatorname{diag}(1,1,1,1,\sigma)V^\dagger$ with $0\le\sigma<1$. In six dimensions, extend the diagonal by the unitary block $\begin{pmatrix}\sigma&\sqrt{1-\sigma^2}\\\sqrt{1-\sigma^2}&-\sigma\end{pmatrix}$ in slots five and six, then multiply by $U\oplus1$ and $V^\dagger\oplus1$. Let $x_j$ be orthonormal eigenvectors of the resulting unitary with eigenvalues $\eta_j$, and let $\pi$ delete the sixth coordinate. Its spectral resolution, compressed by $\pi$, gives the six product columns
+
+$$
+(1,\overline{\eta_j})^{\mathsf T}\otimes P^{1/2}\pi x_j,\qquad 1\le j\le6,
+$$
+
+whose projectors sum to $W_0$. They are nonzero and independent because $\operatorname{rank}W_0=6$. The bases and square roots can be chosen over algebraic numbers, as the matrices have algebraic entries.
+
+For distinctness, a product in $\operatorname{ran}W_0$ cannot have its output in $\operatorname{span}\{e,z\}$. It would belong to $\operatorname{ran}[j_e,j_z]$ and be orthogonal to its image under $\widehat F^{-1}$, contradicting positive definiteness of $\widehat F^{-1}$. A product on a coordinate line $f_t$ would be orthogonal to $\widehat F^{-1}j_e u$ for every $u$, which is impossible because $\widehat F(t)$ is invertible. Finally, if two of the six independent columns had the same line $b$, their input directions would span the last two physical input lines at $b$. By (B.1) applied to the resulting grouped effect in a decomposition of $H_0$, $b=uh+vw$. Its full two-input fiber in $\operatorname{ran}W_0$ is orthogonal to $\widehat F^{-1}\operatorname{ran}j_z$, giving $\sum_t\overline z_t b_t\widehat F(t)^{-1}=L^{-1}S(z,b)L^{-1}=0$. The symmetric part of $S(z,b)$ has coefficients $u\overline{c_h},v\overline{c_w}$ on the independent matrices $H,W$. Both coefficients would vanish. Thus the six lines are distinct, and with $e,z$ and the five coordinate lines the total is thirteen. $\square$
+

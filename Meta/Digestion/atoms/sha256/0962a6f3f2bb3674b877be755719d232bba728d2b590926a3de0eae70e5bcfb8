@@ -1,0 +1,58 @@
+**Theorem B.2 (Restrictions on rank-three effects).** At $\varepsilon=0$ the maximal term on $\mathbb Ch$ is $X_h\otimes hh^\dagger$ with $X_h=(J_h^\dagger H_0^+J_h)^{-1}$. Its subtraction leaves a PPT operator of rank eleven on each side. Every term of any positive product decomposition of that residual has input rank one, so a realization containing the maximal term requires at least twelve outcomes. For every $0<\varepsilon\le10^{-8}$, a realization with any rank-three effect has total effect rank at least sixteen.
+
+**Proof at zero.** The residual $R_0=H_0-X_h\otimes hh^\dagger$ has rank eleven by (B.2). Since $H_0^\Gamma=\overline{H_0}$ and $h$ is real, $R_0^\Gamma=\overline{R_0}$. For a real output vector $b$, the additional condition for a product input to survive the subtraction is annihilation by
+
+$$
+M(b)=4\sum_t h_t b_t F_{\rm full}(t)^{-1}.
+$$
+
+Indeed take the adjoint of the inverse solution for $J_h$ and contract against the supported product. For a complex output $b$, the two PPT sides give the annihilation conditions for $M(b)$ and $M(\overline b)$ by the same calculation and conjugation on the second side. If an input range has dimension at least two, choose a nonzero real part or imaginary part of its preparation and call it $b$. Its input range is annihilated by the Hermitian $M(b)$ and orthogonal to $G_{\rm full}b$ by (B.1). Thus $M(b)$ has rank at most one, and when its rank is one, $G_{\rm full}b$ must lie in its range.
+
+Set $m_j=\sum_t h_tb_tt^j/\Delta(t)$ for $0\le j\le4$. Direct expansion gives
+
+$$
+M(b)=
+\begin{pmatrix}
+m_0+31m_2/625+m_4/2500 & -m_3/250-im_2/250-m_1/10 & -m_3/500+im_2/500-m_1/5\\
+-m_3/250+im_2/250-m_1/10 & m_0 & (m_2-im_1)/50\\
+-m_3/500-im_2/500-m_1/5 & (m_2+im_1)/50 & m_0
+\end{pmatrix}.
+$$
+
+If $m_0=0$, the lower rows and columns vanish since a rank-one Hermitian matrix is a real multiple of a projector. Thus $m_1=m_2=m_3=0$, and the four Vandermonde moments give $b\propto e$. For $b\ne0$, $M(b)$ is then a nonzero multiple of the first-coordinate projector. But the last coordinate of $G_{\rm full}e$ is $\sum_t(1+rt^2/100)/(2\Delta(t))>0$.
+
+For $m_0\ne0$, scale to $m_0=1$ and put $(y,v,s)=(m_1,m_2,m_3)$. The lower $2\times2$ minor and the equation $M_{20}-M_{21}M_{10}=0$ in zero-based input indices give
+
+$$
+y^2+v^2-2500=0,\qquad
+2sv-50s+52yv-5000y=0,\qquad
+2sy+50y^2-2v^2-50v=0.
+$$
+
+Their rational lexicographic Gröbner basis in $(s,y,v)$ is $(s-yv,\ y^2-v,\ v^2+v-2500)$. The top-left minor then gives $m_4=2500-v$. In particular $0<v<50$ and $y\ne0$. Column one generates the rank-one range and its last two entries are $(1,(v+iy)/50)$. Write the lower coordinates of $G_{\rm full}b$ as $(L_1,L_2/2)$ with $L_1=rp_0/4+(p_2-ip_1)/100$ and $L_2=p_0+r(p_2+ip_1)/100$. For the Vandermonde matrix $V_t=(t^j)_{j,t}$ with $0\le j\le4$, the moment vector $(p_j)_j$ is $V_t\operatorname{diag}(1/h_t)V_t^{-1}(m_j)_j$. Reducing the imaginary part of $L_2/2-(v+iy)L_1/50$ by the basis gives
+
+$$
+\frac{129521r y(3v-1252)}{15487600},
+$$
+
+which is nonzero. Both cases contradict the range condition. The rank-eleven residual therefore needs at least eleven rank-one outcomes in any realization.
+
+**Proof for positive $\varepsilon$.** Put
+
+$$
+\Lambda=\sum_t |z_t|^2G(t)=
+\begin{pmatrix}1249/500&349/5000\\349/5000&1249/125\end{pmatrix},\qquad
+U_\varepsilon=(I_2+\varepsilon\Lambda)^{-1}.
+$$
+
+On the conjugated $\Gamma$ side the physical matrix is $H_0+\varepsilon Z_{\overline z}Z_{\overline z}^\dagger$. Since $h$ is real, the subtracted input effect there is the same $X$ as on the original side. Both update compressions equal $\Lambda$. With $V=Z_z^\dagger H_0^+J_h$ and $V_-=Z_{\overline z}^\dagger H_0^+J_h$, Woodbury on the common support gives the difference of inverse compressions to $J_h$ as
+
+$$
+D_+-D_-=-\varepsilon P_\varepsilon,\qquad
+P_\varepsilon=V^\dagger U_\varepsilon V-V_-^{\dagger} U_\varepsilon V_-.
+$$
+
+The exact arithmetic gives $\|\Lambda\|<11$, $\|V\|,\|V_-\|<8$, $\|P_0\|<6$, $\det P_0<-1$, $(P_0)_{00}>0$ and $(P_0)_{11}<0$. Thus $P_0$ has two positive eigenvalues and one negative eigenvalue, all with modulus exceeding $1/36$. The uniform bound $\|P_\varepsilon-P_0\|\le128\cdot11\,\varepsilon<1/36$ preserves the inertia.
+
+By (B.1) any rank-three term has preparation $\mathbb Ch$, with its scale absorbed in $X\succ0$. For $A_\pm=X^{-1}-D_\pm$, both are positive semidefinite and $A_+-A_-=\varepsilon P_\varepsilon$. The form of $A_+$ is strictly positive on the positive eigenspace of $P_\varepsilon$, giving $\operatorname{rank}A_+\ge2$. On the negative eigenspace the same argument gives $\operatorname{rank}A_-\ge1$. The original-side residual thus has rank at least thirteen by (B.2). Its effect ranks sum to at least thirteen and the removed effect contributes three. $\square$
+

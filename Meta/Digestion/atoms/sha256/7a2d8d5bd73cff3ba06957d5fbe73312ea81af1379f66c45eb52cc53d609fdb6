@@ -1,0 +1,32 @@
+**Theorem B.3 (The maximal effect at $z$).** For $0<\varepsilon\le10^{-8}$, a realization of total effect rank fourteen can have at most one rank-two effect with range equal to the last two physical input lines. If present, its preparation is $\mathbb Cz$ and the physical term is
+
+$$
+Q_z(\varepsilon)=Z_z(\Lambda^{-1}+\varepsilon I_2)Z_z^\dagger. \tag{B.3}
+$$
+
+For every $0\le\varepsilon\le10^{-8}$, subtracting (B.3) gives the same PPT residual, of rank twelve on both sides. On the closed interval, a ten-outcome realization containing (B.3) has total effect rank at least sixteen.
+
+**Proof.** By (B.1), write the preparation of a rank-two effect on the last two physical input lines as $b=uh+vw$. For $a,b$ in that same output plane define $S(a,b)=\sum_t\overline a_t b_t G(t)$. Since $\sum_t b_tG(t)=0$, the inverse compression $Z_a^\dagger H_0^+Z_b$ equals $S(a,b)$. The matrices $H=S(h,h)$ and $W=S(w,w)$ are real symmetric, and
+
+$$
+S(h,w)=S(w,h)=i\gamma J_2,\qquad
+\gamma=1559/31250,\qquad J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+$$
+
+Each of $H,W,\Lambda$ has lower diagonal entry four times the upper one. The determinant $H_{22}W_{12}-W_{22}H_{12}=3497067/7812500$ in one-based indices gives linear independence of $H,W$. Parity gives $S(z,h)=\overline{c_h}(H-\gamma J_2)$ and $S(z,w)=\overline{c_w}(W+\gamma J_2)$. Replacing $z$ by $\overline z$ conjugates the scalar factors and reverses the signs of the skew parts.
+
+Set $a=u\overline{c_h}$, $d=v\overline{c_w}$ and $\mathcal L_b=S(z,b)=aH+dW+\gamma(d-a)J_2$. Then $S(\overline z,\overline b)=\mathcal L_b^\dagger$, and $S(b,b)=S(\overline b,\overline b)$ because the mixed coefficient is $2\operatorname{Re}(\overline u v)$. At total rank fourteen, (B.2) forces the original and conjugated partial-transpose inverse compressions to agree. For positive $\varepsilon$, Woodbury reduces this equality to
+
+$$
+\mathcal L_b^\dagger U_\varepsilon\mathcal L_b
+=\mathcal L_b U_\varepsilon\mathcal L_b^\dagger.
+$$
+
+Thus $U_\varepsilon^{1/2}\mathcal L_b U_\varepsilon^{1/2}$ is normal. The traceless parts of $U_\varepsilon^{1/2}H U_\varepsilon^{1/2}$ and $U_\varepsilon^{1/2}W U_\varepsilon^{1/2}$ are real-linearly independent. A dependence would make a real linear combination of $H,W$ proportional to $I_2+\varepsilon\Lambda$, whose diagonal entries violate the four-to-one relation for any nonzero multiple.
+
+The traceless part of a normal $2\times2$ matrix is a complex scalar times a Hermitian matrix by unitary diagonalization. In this case its symmetric traceless part is a combination of the two independent real symmetric matrices with coefficients $a,d$. These coefficients have a common phase because after division by the scalar the symmetric part of a Hermitian matrix is real. After the same division, the skew part is real skew symmetric, which can be Hermitian only if it vanishes. It follows that $a=d$. Conversely $a=d$ makes the matrix a scalar times a real symmetric matrix. Because $|c_h|=|c_w|\ne0$, this condition is equivalent to $b\propto z$.
+
+At $z$, the paired kernels constrain every effect to the last two physical input lines. The lower coordinates of both kernel contractions vanish, and at least one contraction is nonzero since $z\notin\mathbb Ch$. Woodbury gives the compression $\Lambda(I_2+\varepsilon\Lambda)^{-1}$ on both sides, so (B.2) gives the unique maximal term (B.3). A further rank-two term there would contradict maximality. Since the update of $H_\varepsilon$ is $\varepsilon Z_z Z_z^\dagger$, the residual is independent of $\varepsilon$, including zero. Its rank on each side follows from (B.2). A realization of total effect rank fourteen including (B.3) is therefore equivalent to a total-rank-twelve realization of that residual together with (B.3).
+
+If a ten-outcome realization contains (B.3), Proposition B.1 puts every input factor in $L_{\rm in}+\mathbb R X_z$, where $X_z=E(\Lambda^{-1}+\varepsilon I_2)E^\dagger$. This matrix is real with zero first row and nonzero lower off-diagonal entry. Its class modulo $L_{\rm in}$ is nonzero because the only lower off-diagonal contribution in $L_{\rm in}$ is purely imaginary. An effect in this span with $X_{00}=x>0$ has first row $(x,s/10,s/5)$ for real $s$. If it had rank one, its lower off-diagonal entry would be real, forcing $s=0$ since the $sB$ term alone supplies its imaginary part. Rank one would then require $X=xe_0e_0^\dagger$. Its zero lower off-diagonal entry would force the coefficient of $X_z$ to vanish, and $xI_3+yA$ cannot have both lower diagonal entries zero when $x>0$. At least five terms have $X_{00}>0$ because their weighted output projectors sum to $I_5$. They each have rank at least two, and (B.3) is an additional rank-two effect. Ten outcomes then have rank sum at least $10+6=16$. $\square$
+
