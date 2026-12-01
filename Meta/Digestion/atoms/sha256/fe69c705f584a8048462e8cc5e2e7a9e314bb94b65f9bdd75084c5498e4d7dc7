@@ -1,0 +1,13 @@
+## 13. One repeated frequency with Gaussian noise
+
+Use the calibrated positive-capacity graph family of §§1–2 with $k\ge6$, known hidden weighted degree $d>0$, and exactly $k-2$ fixed named hidden sensors $S$. Write $p,q$ for the omitted hidden labels and $O$ for the ports and $S$ together. The physical graph remains connected through the attachments. Its first Betti number $\beta(A)$ is a common known constant plus the number of positive unordered hidden pairs. Let $X_\gamma$ be the class with every positive hidden edge weight at least $\gamma$.
+
+The design draws one positive Laplace frequency independently of the graph and noise, reveals it, and repeats it $N\ge1$ times at the same measured labels. Each reply adds independent $\mathcal N(0,\sigma^2)$ noise on every ordered entry of the full physical response $G_A(s)=(M_s^{-1})_{O,O}$. Set $\rho=\sigma/\sqrt N$ and $M=|O|^2$. For $\rho>0$ the conditional experiment is equivalent to observing the vectorized sample mean with covariance $\rho^2 I_M$. An orthogonal transformation across repetitions has the scaled mean as its first coordinate and independent centered Gaussian residuals whose law is common to all graphs. Hence the residuals can be simulated from the mean experiment. Decoder randomization is allowed. Additional seed information independent of graph and noise adds only such randomization conditional on the frequency.
+
+Write $R_\mu(\rho,\gamma)$ for the infimum over decoders of the worst-case error probability for Betti over $X_\gamma$ when the transformed frequency $Z=z(s)$ has law $\mu$. Let $R_*(\rho,\gamma)$ be the infimum of $R_\mu$ over atomless laws on the physical $z$ range. The design may depend on $\gamma,\rho$ and the calibration. Define
+
+$$
+f(r)=\min\{1,r\sqrt{\log(e+1/r)}\},\qquad
+H_\gamma=\frac{\gamma^4}{\log^2(e+d/\gamma)}.
+$$
+

@@ -1,0 +1,33 @@
+### Lemma 13.1. Full physical and retained separations
+
+In the calibrated family the physical $z$ range is $(z_b,\infty)$, where $z_b=d+L$ and $L>0$ is the hidden ground conductance plus the sum of the attachment conductivities at one hidden vertex. For $z$ in this range and graph pairs with degree $d$, let $D_A(z)$ be the retained Schur adjacency of Theorem 9.4. Then
+
+$$
+\begin{aligned}
+\|G_A(s(z))-G_B(s(z))\|_F
+&\asymp \frac{\|D_A(z)-D_B(z)\|_F}{a(z)z},\\
+a(z)&\asymp [1+\log(z/z_b)]^2,\\
+\|G_A(s(z))-G_B(s(z))\|_F
+&\le L^{-2}\|A-B\|_F .
+\end{aligned}
+$$
+
+Here and below the comparison constants may depend on the fixed calibration and $k$. They are uniform in $z$ and the graph pair.
+
+Indeed, write $x=\sqrt{\nu s}$, $b=x\,\mathrm{csch}\,x$, and $a=sm+g+D_{\mathrm{att}}(s)+d x\coth x$ with the common attachment diagonal $D_{\mathrm{att}}$. The exact flux formula in §2 makes each attachment diagonal term a positive multiple of the corresponding $\theta\coth\theta$. Since this function increases and $b$ decreases, $z=a/b$ increases continuously from $z_b$ to infinity. Also $0<b\le1$ and $a-bd=sm+g+D_{\mathrm{att}}(s)+d x\tanh(x/2)\ge L$. As $x$ tends to infinity, $a=(m/\nu)x^2+O(x+1)$ because the hidden vertex capacity $m$ is positive, and $b\sim2x e^{-x}$. Thus $\log z\sim x$. Together with continuity and the positive limit of $a$ at $z_b$, this gives the estimate on $a(z)$.
+
+Let $h=\mathbf 1/\sqrt{k}$, $v=(e_p-e_q)/\sqrt2$ and $u=(e_p+e_q)/\sqrt2$. Let the columns of $T$ be $(e_i)_{i\in S},u$, and let $Q$ have orthonormal columns spanning $h^\perp\cap v^\perp$ within the hidden space. The ports and $h$ form a common reducing subspace, so the entries involving a port cancel in differences. On $h^\perp$ the physical inverse is $b^{-1}(zI-A|_{h^\perp})^{-1}$. Its normalized $Q$ compression $F_A$ is obtained from the sensor block by
+
+$$
+F_A=b R^{-\mathsf T}\bigl(G_{A,SS}-(\alpha(s)/k)\mathbf 1\mathbf 1^{\mathsf T}\bigr)R^{-1},
+$$
+
+where $R$ has columns $Q^{\mathsf T}(e_i-h/\sqrt{k})$ and $\alpha(s)$ is the common inverse entry in the $h$ direction. The eigenvalues of $R^{\mathsf T}R=I-\mathbf1\mathbf1^{\mathsf T}/k$ are $1$ and $2/k$. With $w=A_{pq}$ and $c=T^{\mathsf T}Av$, eliminating $v$ from $zI-A$ gives
+
+$$
+D_A=T^{\mathsf T}AT+\frac{cc^{\mathsf T}}{z+w}
+=T^{\mathsf T}\bigl[d hh^{\mathsf T}+Q(zI-F_A^{-1})Q^{\mathsf T}\bigr]T.
+$$
+
+The common $h$ term cancels, so $\|D_A-D_B\|_F=\|F_B^{-1}-F_A^{-1}\|_F$. The eigenvalues of $F_A$ lie in $[(z+d)^{-1},(z-d)^{-1}]$ since $\|A\|_{\rm op}=d$. Both endpoints are comparable to $1/z$ since $z_b>d$. Multiplying the inverse difference on the left and right by $F_A,F_B$ and transforming back with $R$ and $1/b$ yields the factor $1/(bz^2)=1/(az)$. This holds even when the common inverse entry diverges at zero frequency. Finally, the resolvent identity on the common reducing complement and compression to $O$ bound the raw difference by $b\|A-B\|_F/(a-bd)^2$, giving the uniform Lipschitz bound.
+

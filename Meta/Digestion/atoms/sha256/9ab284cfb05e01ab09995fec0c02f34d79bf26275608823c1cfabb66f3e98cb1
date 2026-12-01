@@ -1,0 +1,11 @@
+## 15. Optimized frequency design and margin crossover
+
+For $0<\gamma\le d/2$ define the minimum raw separation of the Betti classes at physical frequency $z$ by
+
+$$
+\Delta_\gamma(z)=\min_{\substack{A,B\in X_\gamma\\\beta(A)\ne\beta(B)}}\|G_A(s(z))-G_B(s(z))\|_F,\qquad
+\Delta_\gamma^*=\sup_{z>z_b}\Delta_\gamma(z).
+$$
+
+Each Betti class is compact because it is a finite union of closed bounded weight polytopes with specified supports. There are distinct Betti classes throughout this range, as shown by the pairs below. Minima are attained at every $z$ and $\Delta_\gamma$ is continuous by minimization over a fixed compact set. Let $\Phi$ denote the standard normal distribution function.
+

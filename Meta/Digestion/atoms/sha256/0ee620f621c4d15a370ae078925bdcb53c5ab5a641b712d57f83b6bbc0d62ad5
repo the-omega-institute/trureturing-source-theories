@@ -1,0 +1,18 @@
+### Theorem 16.1. Variational Gaussian exponent
+
+For each fixed $0<\gamma\le d/2$, one has $0<\Delta_\gamma^*\asymp H_\gamma$. The exact normalized exponent of the optimized atomless design is
+
+$$
+\lim_{\rho\downarrow0}-8\rho^2\log R_*(\rho,\gamma)=(\Delta_\gamma^*)^2.
+$$
+
+For every fixed input-independent frequency law $\mu$ the corresponding limit is $(\operatorname{ess\,inf}_{Z\sim\mu}\Delta_\gamma(Z))^2$. The constants in the order bound on $\Delta_\gamma^*$ are uniform for $0<\gamma\le d/2$. Consequently the optimized coefficient is of order $\gamma^8/\log^4(e+d/\gamma)$ as $\gamma\downarrow0$, and its exact value is the squared supremum of the raw physical gaps. A high-frequency band gives the correct order, with its own exact coefficient given by the fixed-law formula.
+
+The high-frequency estimate in Theorem 15.1 gives $\Delta_\gamma^*\ge c H_\gamma$. For small $\gamma$, every physical $z\le a_c^2/(4\gamma)$ is covered by Lemma 14.2's collision construction with $x_1=V$. Above this threshold the fixed small-margin pair of Theorem 15.1 has separation at most $C H_\gamma$. At the remaining margins use the even or odd pairs and the uniform resolvent bound from that theorem. This proves $\Delta_\gamma^*\le C H_\gamma$.
+
+Given $0<\varepsilon<\Delta_\gamma^*$, continuity and the supremum definition give a nondegenerate compact interval where $\Delta_\gamma\ge\Delta_\gamma^*-\varepsilon$. Uniform sampling there and nearest-class estimation give a risk at most the standard $M$-dimensional Gaussian norm tail at threshold $(\Delta_\gamma^*-\varepsilon)/(2\rho)$. Existence of a frequency attaining the supremum is unnecessary.
+
+For the converse, take finite nets in adjacency Frobenius norm inside each compact Betti class. By the uniform Lipschitz bound of Lemma 13.1, meshes of radius at most $\varepsilon L^2/2$ give a finite collection of distinct-Betti pairs whose events of having separation at most $\Delta_\gamma^*+\varepsilon$ cover the physical range. If there are $J_\varepsilon$ such pairs, at least one pair's event has $\mu$-mass at least $1/J_\varepsilon$ for every design law $\mu$. The chosen pair can depend on the law and is fixed before the seed. Its averaged binary testing error is at least $J_\varepsilon^{-1}\Phi(-(\Delta_\gamma^*+\varepsilon)/(2\rho))$. This bound is uniform in the law, including laws depending on $\rho$. The Gaussian norm tail in fixed dimension and the scalar Gaussian tail both have logarithm asymptotic to $-t^2/2$ at threshold $t\to\infty$. Letting $\rho\downarrow0$ and then $\varepsilon\downarrow0$ proves the limit, with the factor $8$ coming from the half-separation threshold and the Gaussian tail exponent.
+
+For fixed $\mu$ put $\delta_\mu=\operatorname{ess\,inf}_{Z\sim\mu}\Delta_\gamma(Z)$. The nearest-class upper bound uses $\delta_\mu$ if positive. For the converse restrict to the positive-mass frequency set where $\Delta_\gamma\le\delta_\mu+\varepsilon$. The same finite-net construction covers this set by pair events with gap at most $\delta_\mu+2\varepsilon$. One pre-seed pair then gives the corresponding Gaussian tail times a positive factor independent of $\rho$. If $\delta_\mu=0$, this lower bound on the risk and nonnegativity of the normalized negative logarithm give the zero exponent. In particular, a compact collision-free interval gives a positive exponent, and on a fixed compact interval at sufficiently small margin the pointwise gap is zero and the uniform design has the risk of Theorem 14.1.
+

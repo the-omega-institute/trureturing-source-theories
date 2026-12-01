@@ -1,0 +1,49 @@
+### Theorem 15.1. Uniform risk bounds and crossover
+
+For all $0<\gamma\le d/2$ and $\rho>0$, there are calibration-dependent constants $c,C>0$ such that
+
+$$
+c\min\{f(\rho/\gamma^2),\Phi(-C H_\gamma/\rho)\}
+\le R_*(\rho,\gamma)
+\le C\min\{f(\rho/\gamma^2),\exp[-c(H_\gamma/\rho)^2]\}.
+$$
+
+The lower bound holds for every input-independent law, and the upper bound uses either one draw on a fixed compact interval or one draw on $[C_0/\gamma,2C_0/\gamma]$, each uniform and chosen before observations. For small $\gamma$ the crossover scale is of order
+
+$$
+\frac{H_\gamma}{\sqrt{\log(e+\gamma^2/H_\gamma)}}
+\asymp \frac{\gamma^4}{\log^{5/2}(e+d/\gamma)} .
+$$
+
+At or above a sufficiently large constant times this scale, $R_*\asymp f(\rho/\gamma^2)$. At or below a sufficiently small constant times it, $R_*=\exp[-\Theta((H_\gamma/\rho)^2)]$. These are order estimates. The exact fixed-margin exponent is given in Theorem 16.1.
+
+For the upper bound the compact design follows from the estimator in Theorem 14.1. A fixed interval gives its upper bound also for the remaining margins through $d/2$ because the detector estimates hold uniformly on that interval. For the second design, choose $C_0$ large enough that $z\ge C_0/\gamma$ implies $z\ge2z_b$ and $|c_i c_j|/(z+w)\le\gamma/8$ for every graph and sensor pair, using $|c_i|\le d/\sqrt2$. A sensed edge that changes support then yields a retained entry gap at least $3\gamma/4$. A change in whether $w$ or $S_i$ is positive also gives a gap of at least a fixed multiple of $\gamma$. If the indicator for $P_i>0$ changes, the difference of $P_i$ is at least $4\gamma^2$, and its formula in §14 and the boundedness of the retained entries give $|P_i(A)-P_i(B)|\le Cz\|D_A-D_B\|_F$. If the Betti numbers differ, at least one of these indicators differs. Using Lemma 13.1 gives
+
+$$
+\Delta_\gamma(z)\ge \frac{c\gamma^2}{a(z)z^2}\quad (z\ge C_0/\gamma),
+\qquad
+\Delta_\gamma(z)\ge c' H_\gamma\quad (C_0/\gamma\le z\le 2C_0/\gamma).
+$$
+
+At the measured frequency return the closest Betti class image to the raw sample mean, with deterministic ties. The class distances are continuous in $(z,\text{mean})$ by compactness, so this rule is Borel. Noise of Frobenius norm less than $\Delta_\gamma(z)/2$ guarantees the correct class. A fixed-dimensional Gaussian norm tail on this band gives the exponential upper bound.
+
+For the lower bound at small $\gamma$, use the fixed pair of Lemma 9.3 with $g_*=\gamma$. The pair gains two edges and has equal retained adjacency before the Schur update, equal $w$, and cross vector changing from zero to a vector of norm $2\gamma$. Thus the retained update has norm $4\gamma^2/(z+w)$ and Lemma 13.1 gives
+
+$$
+\|G_A(s(z))-G_B(s(z))\|_F\le \frac{K_2\gamma^2}{a(z)z^2}.
+$$
+
+This holds when $\gamma\le d/[3(k-3)]$. By the binary Gaussian testing formula of Theorem 11.1, the fixed pair's conditional equal-prior error is at least $\Phi(-C H_\gamma/\rho)$ for $z\ge a_c^2/(4\gamma)$, using the lower bound on $a(z)$ from Lemma 13.1. For $z\ge z_b\max\{1,(\rho/\gamma^2)^{-1/2}\}$ the same pair gives a positive constant lower bound because $a(z)$ is bounded below.
+
+Assign the pair at least half the graph prior. For every dyadic band with left endpoint $U_j=2^j z_b\le a_c^2/(4\gamma)$, assign its Lemma 14.2 prior weight $c_1/(1+j)^2$ with $c_1$ fixed small enough that the sum is at most one half. Put the remaining mass on the fixed pair. This prior is chosen before the draw and works for every noise level. Write $r=\rho/\gamma^2$. If the left endpoint of a frequency's band meets both bounds $U_j\le a_c^2/(4\gamma)$ and $U_j\le z_b\max\{1,r^{-1/2}\}$, that band component gives conditional error at least a constant times
+
+$$
+(1+j)^{-2} f\bigl(r(1+j)^2\bigr)\ge c' f(r).
+$$
+
+For $r\downarrow0$ the latter threshold gives $j=O(1+\log(1/r))$, so $r(1+j)^2$ tends uniformly to zero and $\log(e+1/[r(1+j)^2])$ is comparable to $\log(e+1/r)$. This cancels the mixture weight against the quadratic factor in the unsaturated part of $f$. For $r$ bounded away from zero the allowed $j$ are bounded and monotonicity of $f$ gives the comparison. The constant factors relating $[1+\log(U_j/z_b)]^2$ to $(1+j)^2$ are harmless since $f(tr)\ge t f(r)$ for $0<t\le1$. If either endpoint bound fails, $z$ exceeds that threshold and the fixed pair component supplies a lower bound proportional to $\Phi(-C H_\gamma/\rho)$. Taking the smaller bound and averaging over the law of $Z$ proves the small-margin lower estimate for any decoder.
+
+For the remaining margins up to $d/2$, choose a pair in $X_{d/2}$. For even $k$ compare a matching to a four-cycle plus a matching. For odd $k$ compare a triangle plus a matching to a five-cycle plus a matching. Cycle edges have weight $d/2$ and matching edges weight $d$. Their hidden edge counts differ by two and one respectively. The uniform Lipschitz bound of Lemma 13.1 bounds their raw separation at all frequencies. Since $H_\gamma$ is bounded below away from $\gamma=0$, binary testing gives the lower bound $\Phi(-C H_\gamma/\rho)$ after adjusting $C$. For $d/2<\gamma\le d$ every vertex must have a single incident edge of weight $d$. Thus only even $k$ has any such graphs and they have constant Betti number. The class is empty for $\gamma>d$.
+
+For the crossover, put $s_0=H_\gamma/\gamma^2$ and $t_0=H_\gamma/\rho$. Then $s_0\to0$ as $\gamma\downarrow0$ and the compact term is $f(s_0/t_0)$. For $t_0\le1$ the lower Gaussian tail term is bounded below by a positive constant. For $1\le t_0\le c_2\sqrt{\log(e+1/s_0)}$ with $c_2$ small, normal tail bounds give $\Phi(-Ct_0)\ge c_3\sqrt{s_0}$, while $f(s_0/t_0)\le f(s_0)=o(\sqrt{s_0})$. This proves the compact order above a sufficiently large multiple of the crossover noise. For $t_0\ge C_2\sqrt{\log(e+1/s_0)}$ with $C_2$ large, $f(s_0/t_0)\ge s_0/t_0$ and $\log(t_0/s_0)=O(t_0^2)$. Both lower terms then exceed $\exp(-C_3t_0^2)$ after changing constants, and the exponential upper bound has the same order in its exponent. Between these two regimes the displayed bounds give the two risk envelopes.
+

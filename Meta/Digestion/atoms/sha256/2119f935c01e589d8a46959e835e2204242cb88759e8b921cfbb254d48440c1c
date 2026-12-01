@@ -1,0 +1,17 @@
+## 17. Source attribution and independent verification for §§13–16
+
+The calibrated model and the raw observation are those of §§1–2. Lemma 9.3 supplies the fixed pair, Theorem 9.4 the noiseless detector, and Theorem 11.1 the raw Gaussian testing normalization. The compact upper bound reuses Proposition 11.3. The continuous graph prior and its overlap calculation give the matching compact lower bound. The high-frequency estimate, dyadic mixture and uniform finite nets give the optimized risk bounds and exact exponent. In the upper separation inequality following Theorem 11.1, the mistyped relation is $\le$. It follows by lower bounding each of the three denominator factors from Lemma 9.3 by $L$. [Theory #183](https://github.com/the-omega-institute/trureturing-source-theories/pull/183)
+
+The independent audit checked the proof, the source calibration, and the exact full-response replays. For the one-port fixture take $d=\nu=1$, unit attachment conductivities and densities, zero grounds, and vertex masses $1/\log 2$. At $s=(n\log 2)^2$, the full current matrix divided by $n\log 2$ has entries in $\mathbb Q(\sqrt2)$. Its pre-edge vertex diagonal is $n$, the edge diagonal coefficient per unit conductivity is $(2^{2n}+1)/(2^{2n}-1)$, and the negated off-diagonal coefficient is $2^{n+1}/(2^{2n}-1)$. The inverse compressed to the port and sensors is $(n\log 2)G_A$.
+
+| $n$ | $z$ | Dyadic left endpoint $U$ |
+| --- | --- | --- |
+| $1$ | $13/4$ | $2$ |
+| $2$ | $8$ | $8$ |
+| $4$ | $767/16$ | $32$ |
+| $9$ | $2883577/1024$ | $2048$ |
+
+At each table row and $k=6,7,8,11$, the audit used $\gamma=1/(10000z)$, $V=5/2$ and $y=(V+x_1)U/(z+w)$. The 32 exact inversions checked the band conditions, symmetry, zero diagonal, degree, edge floor and the two-edge gain. At $x_1=V$ all 16 full measured pairs agreed. At $x_1=V+1/4$ all 16 measured differences had rank one with zero port rows and columns and the stated retained difference. The audit additionally recovered the raw rank-one formula of Lemma 9.3 in 16 full-response checks at $\gamma=1/[3(k-3)]$ and checked the even and odd large-margin support pairs at $\gamma=1/2$. The finite replays verify the fixtures. The uniform bounds and limits follow from the arguments above.
+
+The retained proof and independent audit have SHA-256 digests `234c7fffd82732ae41ae55c53f3903291bc13e4fcf08cae87a6d604c58789228` and `20fdae3c456d94832cd2559c8643f70439c422c1a770b36b6a8a0e3415389dd0`, respectively. The merged prior manuscript at `747324791172976f0477cd4aef8626ff6b895821` has SHA-256 `88ec2249bcf093bcf665b0c2f2bf5aea9844471ca395d89dc13d37f2d01c0873`. The earlier proof inputs retain the attribution and digests in §§8 and 12.
+
