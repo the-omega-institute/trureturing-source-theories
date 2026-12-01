@@ -1,0 +1,14 @@
+**Proposition 4.2 (A bounded subcritical run fixes its terminal phase).** In §3 decrease the common reward of every internal $B$ edge by $1$, including such an edge when used as a strict reset. The means become $\mu_A=0$ and $\mu_B=-1$, with the same horizons, since each internal $B$ product of length $d$ changes by the scalar $-d$. Thus $\rho=0$. For $(A_0,0)$ to $(B_0,1)$ the optimal reward at the indicated phases is
+
+$$
+(x-1)/4-(z-\beta)/2-(m+1),\qquad \beta<x<1,\quad z>\beta,\quad z=R^m(x-\beta).
+$$
+
+The $m+1$ shifted moves comprise the internal $B$ prefix and its strict exit. The literal witness $n=2$, $m=1$ has $x=2\alpha$, $z=4\alpha-1$, and $E_0=-5/4-2\alpha>-3$. Its total duration is five. Every candidate has $Q\le-1-m$, so lengths capable of matching the witness have $m\le1$. At $m=0$ the phase $z=x-\beta<\alpha<\beta$ forbids the exit. At $m=1$ there is no wrap and $z=x-\beta+\alpha$. The feasible interval is $2\beta-\alpha<x<1$, on which the objective has slope $-1/4$. The literal $A$ orbit is dense in this interval and approaches its lower endpoint from above. The exact supremum is
+
+$$
+-2+(1-3\alpha)/4=-1-3\sqrt2/4.
+$$
+
+The lower endpoint would be an exact upper contact, so the strict-reset supremum is unattained. Freeing $z$ independently after the fixed step would admit the incompatible limits $x\to1^-$ and $z\to\beta^+$ and give the false supremum $-2$.
+

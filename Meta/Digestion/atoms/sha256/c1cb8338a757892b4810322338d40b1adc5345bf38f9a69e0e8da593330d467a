@@ -1,0 +1,6 @@
+# Meyerovitch–Young Q6.1 — Exact offline values for certified acyclic unit-column rotation strips
+
+For a class of primitive games with two Bob states in Meyerovitch–Young Question 6.1 (v1), this volume gives a finite algorithm for the exact value in $\mathbb Q(\sqrt2)$. The weighted no-clipping dynamics must advance one lattice column per edge, have an acyclic component order on open phase cells, and synchronize with full support inside each component. The algorithm retains literal boundary contacts and computes exact reset suprema. In a primitive four-vertex game, every sequence approaching one such supremum requires two internal durations to tend to infinity on the same rotation orbit.
+
+This volume gives mathematical proofs and finite exact replay. It uses the `generic-v1` volume structure. Subsequent additions go after the terminal append anchor.
+

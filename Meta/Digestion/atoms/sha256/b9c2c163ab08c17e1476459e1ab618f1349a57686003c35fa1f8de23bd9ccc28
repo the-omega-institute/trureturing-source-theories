@@ -1,0 +1,49 @@
+**Proposition 3.1 (An unattained reset supremum with two long critical runs).** There is a primitive four-vertex game satisfying §1 with $V=\rho=0$, in which the reset excess from $(A_0,0)$ to $(B_0,1)$ has supremum $0$. It is unattained. Along every sequence of segments with gains tending to $0$, both internal durations tend to infinity. The seed is reachable from the physical zero scores of the same game.
+
+Take $s=1$, $W=1$, $c=1/2$, $\beta=1-\alpha$, and $a=1/4$. Alice has vertices $A_0,A_1,B_0,B_1$. Inside each of $A$ and $B$, put one edge for every ordered pair $(i,j)$ of its two vertices and each displacement $d\in\{\alpha,\alpha-1\}$. With $L$ denoting a matrix of vertex costs, set
+
+$$
+L=\begin{pmatrix}0&-1\\-1&-3\end{pmatrix},\qquad
+g_{A_i,A_j}(d)=ad+L_{ij},\qquad
+g_{B_i,B_j}(d)=L_{ij}.
+$$
+
+Add $A_0\to B_0$ of displacement $-\beta$ and common reward $-a$, and $B_0\to A_0$ of displacement $-2$ and common reward $-1$. For every edge take $f_0=g+\delta/2$, $f_1=g-\delta/2$ and the Bob graph and toll of §1. Alice's graph has loops and is strongly connected. The return edge always strictly resets, and the forward cross edge has a closed no-clipping guard $x\ge\beta$. The generic component order is $A$ before $B$.
+
+Away from phase $0$ there is a single active row per vertex. The internal displacement on the open cells is $\alpha$ below $\beta$ and $\alpha-1$ above $\beta$. At $x=\beta$ both endpoint arrivals are legal. The endpoints $0$ and $1$ at column $0$ are distinct rows. On a generic run the internal product is the max-plus power of $L$, plus the scalar $a(x_{\rm end}-x_{\rm start})$ in $A$ and zero in $B$. The opposite-corner sums of $L$ are $-3$ and $-2$. Its square is
+
+$$
+K_0=L^2=\begin{pmatrix}0&-1\\-1&-2\end{pmatrix},\qquad K_0L=K_0
+$$
+
+in max-plus arithmetic, with $(K_0)_{ij}=-i-j$. Thus both horizons are $2$, and horizon $1$ fails the rank-one test. Generic optimal internal weights are uniformly bounded because of the matrix powers and the bounded scalar. By (1) both means are zero.
+
+For the indicated ordered pair there must be a no-clipping cross from $A_0$ to $B_0$ and a final upper reset in $B$. A strict cross would arrive at $(B_0,0)$. Write $n$ for the internal $A$ duration and $m$ for the internal $B$ duration, so the segment takes $n+m+2$ edges. Let $x$ be the source phase of the cross and $z$ the source phase of the upper reset. From seed $0$, the cross requires $n>0$ and $x=\{n\alpha\}>\beta$. Indeed the contact $x=\beta$ has column $-1$ and is outside that forward prefix. The cross lands at $x-\beta$, in column $n+1$, and $z=R^m(x-\beta)=\{(n+1+m)\alpha\}>\beta$. The last edge uses $\alpha$. Telescoping in $A$ gives the exact reward
+
+$$
+Q=(x-1)/4-(z-\beta)/2+\sum_{\text{internal and final edges}} L_{ij}.\qquad\text{(3)}
+$$
+
+The vertex costs are nonpositive, with zero achieved by staying at index $0$ in each component. Every actual reward is strictly negative. For every sufficiently small $\varepsilon>0$, choose $n$ with $x\in(1-\varepsilon,1)$ and then $m$ with $z\in(\beta,\beta+\varepsilon)$ from the actual cross arrival. The density argument permits arbitrary separate lower bounds on $n$ and $m$. These paths give $Q>-3\varepsilon/4$, so the supremum is $0$.
+
+Any sequence with $Q\to0$ has $x\to1^-$ and $z\to\beta^+$. Bounded $n$ along a subsequence leaves a finite set of phases below $1$. Bounded $m$ along a subsequence allows a further subsequence of constant $m$, for which $z=R^m(x-\beta)$ has limit $\{(m+1)\alpha\}$. That limit is interior and cannot equal $\beta$, since then $(m+2)\alpha$ would be an integer. This proves the necessity of both duration limits and a strictly lower supremum under any fixed bound on either duration, with $-\infty$ for an empty family.
+
+The physical scores $(0,0)$ give $x=1/2$. An $A_0$ loop with displacement $\alpha-1$ from this phase strictly resets to $(A_0,0)$. From the same physical start, taking legal $A_0$ rotations instead yields the distinct phases $\{1/2+k\alpha\}$ for all integers $k\ge0$. To compute the game value directly, use the potential $F(A_i,x)=ax$, $F(B_i,x)=0$. For an internal $A$ edge the gain minus the potential increment is $L_{ij}+a u-|u|/2\le0$ with signed overshoot $u=x+\delta-x'$. For an internal $B$ edge it is $L_{ij}-|u|/2\le0$. The cross has gain at most $-a\le-ax$, and the return lands at $A_0,0$ with negative gain. All play gains are therefore uniformly bounded above. The legal $A_0$ rotation gives bounded gain at every horizon, so $V=0$. The largest common-reward cycle mean is $\alpha/4>0$, since every edge weight is at most $\alpha/4$ and the positive-displacement $A_0$ loop attains it.
+
+For the full reset table, use vertex indices $i,j\in\{0,1\}$ and boundary phases $p,q\in\{0,1\}$.
+
+$$
+\begin{aligned}
+E_{(A_i,p),(A_j,q)}&=a(q-p)+(K_0)_{ij},\\
+E_{(B_i,p),(B_j,q)}&=(K_0)_{ij},\\
+E_{(A_i,p),(B_j,q)}&=-ap+(K_0)_{i0}+(K_0)_{0j},\\
+E_{(B_i,p),(A_0,0)}&=-3/2+(K_0)_{i0}.
+\end{aligned}
+$$
+
+Every other $B$-to-$A$ entry is $-\infty$.
+
+For an internal segment of at least one edge, the vertex cost is at most $(K_0)_{ij}$ and attains this bound at each length at least two by using index $0$ in between. For $A$ the weights telescope to $a(q-p)$ plus that cost and the last-edge correction $au-|u|/2$. For $B$ the last correction is $-|u|/2$. The forward orbit from either boundary lets the strict exit phase approach $\beta$ from the appropriate side, so these corrections have supremum zero. The displacement sequence and internal vertex choices can be combined independently because every internal ordered pair has both displacements.
+
+A no-clipping cross after an $A$ prefix contributes at most $a(x-p)-a+(K_0)_{i0}$ including the prefix. A final strict reset in $B$ adds at most $(K_0)_{0j}$. For either boundary destination one can take $x\to1^-$ and the $B$ exit phase to $\beta$ from the required strict side by sequential forward returns, realizing the optimal vertex costs on arbitrarily long runs. A final strict cross directly from $A$ requires $x<\beta$ and lands at $(B_0,0)$. Its reward including the prefix is at most $a(\beta-p)-a+(K_0)_{i0}$, strictly below the table entry. The return can only be final and has gain $-2+x/2$. A $B$ prefix ending at $B_0$ approaches $x=1$ from below with cost $(K_0)_{i0}$, giving the stated return supremum. A detour from $A$ through the cross and back can only end at $(A_0,0)$ and costs at least $3/2$ in reward relative to the listed upper bound by the cross estimate and the return penalty. This proves all 52 finite and 12 absent entries. Each finite entry is bounded by $F(\mathrm{target})-F(\mathrm{source})$, so the supremum graph has no positive cycle. Its loop at $(B_0,0)$ has weight zero, yet every actual segment realizing that label pair pays a strictly positive overshoot penalty and has negative gain.
+

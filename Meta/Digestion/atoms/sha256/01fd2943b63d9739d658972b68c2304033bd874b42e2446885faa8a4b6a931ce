@@ -1,0 +1,14 @@
+### 2.5 Reset cycles and all game horizons
+
+There are $N=2|\mathcal V_H|$ boundary labels. Between them use the directed graph with weight $E_{ab}$ when finite. A cycle with positive total in this graph exists exactly when actual reset segments can form a cycle with positive total centered gain. An actual positive cycle is bounded above by its supremum weights. In the reverse direction approximate the finitely many suprema within a tolerance smaller than the positive margin divided by the cycle length. The segments match at the exact vertex and boundary labels. Finite segment enumeration therefore finds an actual positive cycle whenever the graph test succeeds.
+
+Let $\tau$ be the maximum of $\rho$ and the supremum of rates $Q/d$ of actual reset cycles, using $-\infty$ when there are none. This is finite by bounded edge rewards. Split any play at its strict resets. The initial no-clipping prefix and first reset, and the final no-clipping suffix, have uniformly bounded upper excess at $\rho$, and hence at $\tau$. The whole reset segments between these pieces form a walk on the label graph. Delete cycles between repeated labels, each of nonpositive excess at $\tau$. At most $N-1$ segments survive and each has bounded upper excess by the no-clipping estimate and the bounded last-edge reward. This proves $V_n\le n\tau+O(1)$. The critical runs give the lower rate $\rho$. For a fixed actual reset cycle of duration $d$ and gain $Q$, follow it $\lfloor n/d\rfloor$ times and then follow its first $n\bmod d$ edges. The finitely many partial-cycle rewards and the virtual comparison give $V_n\ge nQ/d-O(1)$ for **every** horizon $n$. These upper and lower estimates give $V=\tau$.
+
+In the absence of a positive supremum cycle the algorithm returns $\rho$, also when zero-weight cycles have unattained edge suprema. Otherwise find an actual cycle of rate $L_0>\rho$. Decomposing a reset cycle into simple reset-label cycles of actual segments expresses its rate as a duration-weighted average. Let $C_{\rm seg}\ge0$ bound one segment's excess above $\rho$ by the no-clipping bound plus a nonnegative upper bound on centered exit rewards. Every simple reset cycle of rate at least $L_0$ then has **total** duration at most
+
+$$
+\left\lfloor N C_{\rm seg}/(L_0-\rho)\right\rfloor .
+$$
+
+Enumerate simple cycles of actual segments within this bound by literal closed dynamic programming and strict exits, retaining the best gain for each duration. At least one simple cycle meets the rate threshold, and the largest enumerated rate equals $V$. All rewards, durations, and rate comparisons used by the finite search are exact, and the result belongs to $K$.
+

@@ -1,0 +1,37 @@
+### 2.1 Internal products and their means
+
+Suppress the component index and write $L$ for the certified horizon. Work first at phases outside the entire orbit of $0$. These phases meet no cuts at any iterate. Each internal one-step matrix has a finite entry in every source row and every target column, because it appears as the first and as the last factor of a full finite $L$-product. Take any row of $P_L(R^{-L}t)$ and subtract its maximum. Its resulting vector $p(t)$ is independent of the row and has maximum zero. A full finite rank-one matrix stays full finite rank one on right multiplication by a matrix with no empty target column or on left multiplication by a matrix with no empty source row. Factoring the length-$L+1$ product from $R^{-L}t$ by its first and by its last factor therefore gives
+
+$$
+p(t)M(t)=\gamma(t)+p(Rt),\qquad
+\gamma(t)=\max_d(p(t)M(t))_d.
+$$
+
+In the factorization that removes the first edge, the normalized rows of the remaining $L$-product are $p(Rt)$. In the factorization that removes the last edge they are obtained by normalizing $p(t)M(t)$. Both $p$ and $\gamma$ are $K$-valued step data with finitely many orbit cuts. Let $\mu$ be the sum, over open cells, of the value of $\gamma$ times the cell length. It belongs to $K$.
+
+For an open arc starting at $a$ of length $\ell=\{k\alpha\}\in(0,1)$, its indicator centered by $\ell$ equals $\{t-a-k\alpha\}-\{t-a\}$ off the endpoints. This is $H(t)-H(Rt)$ with the following signed transfer functions:
+
+$$
+H(t)=
+\begin{cases}
+\displaystyle\sum_{r=1}^{k}\{t-a-r\alpha\}, & k>0,\\
+\displaystyle-\sum_{r=0}^{-k-1}\{t-a+r\alpha\}, & k<0 .
+\end{cases}
+$$
+
+The sums telescope. Every proper cell between orbit cuts has such a length. For a constant on the entire circle the centered function is zero. Summing the transfers with the values of $\gamma$ yields a bounded piecewise-affine $H$ over $K$ with orbit cuts and $\gamma-\mu=H-H\circ R$ off its cuts and those of the step data. Summing the arc identity gives a discrepancy from $n\ell$ bounded by twice the supremum of the absolute value of the arc transfer function. Endpoint conventions change the count by at most one visit per endpoint on a literal rotation orbit.
+
+Let $r_a(t)=\max_d P_L(t)_{ad}$. Induction from the $L$-product and the normalized update gives, for an internal run of length $n\ge L$,
+
+$$
+\begin{aligned}
+P_n(t)_{ad}
+ &= r_a(t)+(n-L)\mu + H(R^L t)-H(R^n t)+p_d(R^n t),\\
+P_n(t)_{ad}-\rho n
+ &= A_a(t)+B_d(R^n t)+(\mu-\rho)n,\qquad\text{(1)}\\
+A_a(t)&=r_a(t)-L\mu+H(R^L t),\qquad B_d(t)=p_d(t)-H(t).
+\end{aligned}
+$$
+
+These weights are achieved on finite internal paths with the specified endpoints. The endpoint functions are bounded, piecewise affine over $K$, and have orbit cuts. For $n<L$ the actual $n$-step product applies, including the identity at length zero. For each component choose $C_i\ge0$ bounding the excess over $n\mu_i$ for every such generic run. Take a maximum using the finitely many short products and the endpoint suprema in (1).
+

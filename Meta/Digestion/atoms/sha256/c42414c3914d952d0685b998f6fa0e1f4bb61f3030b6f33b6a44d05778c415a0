@@ -1,0 +1,41 @@
+## 1. The primitive offline game and the strip certificate
+
+Let $K=\mathbb Q(\sqrt2)$, $\alpha=\sqrt2-1$, and $\Lambda=\mathbb Z+\mathbb Z\alpha$. Use the original offline order of play. Alice chooses a complete walk of $n$ edges in a finite primitive directed multigraph $H$. Bob then minimizes over complete walks of $n$ edges with both endpoints free in $G$, the two-state graph with one edge for every ordered pair including loops. Alice's endpoints are also free. For an Alice edge $e$, Bob's edge $i\to j$ costs $f_i(e)+c\mathbf 1_{i\ne j}$, with $f_0(e),f_1(e),c\in K$ and the same positive $c$ on all switches. Writing $\mathcal W_n$ for the set of $n$-edge walks and $P$ for this payoff, the two values are
+
+$$
+V_n=\max_{p\in\mathcal W_n(H)}\min_{q\in\mathcal W_n(G)}
+       \sum_{k=1}^{n} P(q_k,p_k),\qquad
+V=\lim_{n\to\infty} V_n/n.
+$$
+
+This is the finite-horizon definition in §4 immediately before equation (6) and the limiting value in (6), with $K$-valued payoffs as in Question 6.1. [Meyerovitch–Young v1, §4](https://arxiv.org/html/2603.21449v1#S4.Ex38) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+For a fixed Alice walk, $a_i$ is the minimum accumulated payoff of a Bob walk ending at $i$. Both initial scores are zero and the terminal payoff is $\min(a_0,a_1)$. With $b_i=a_i+f_i(e)$ the next scores are
+
+$$
+a'_0=\min(b_0,b_1+c),\qquad a'_1=\min(b_0+c,b_1).
+$$
+
+Set $W=2c$, $\delta_e=f_0(e)-f_1(e)$, $g_e=(f_0(e)+f_1(e))/2$, $x=a_0-a_1+c$, and $m=(a_0+a_1)/2$. The cases $b_0-b_1<-c$, $|b_0-b_1|\le c$, and $b_0-b_1>c$ give
+
+$$
+x'=\operatorname{clip}_{[0,W]}(x+\delta_e),\qquad
+m'-m=g_e-\tfrac12\operatorname{dist}(x+\delta_e,[0,W])=:R_e(x).
+$$
+
+The literal initial phase is $x=c$. A **no-clipping step** has $x+\delta_e\in[0,W]$, including either exact contact. A **strict reset** has $x+\delta_e$ outside that interval and ends at the corresponding boundary. Every Alice edge takes one unit of time.
+
+For a virtual start at any $x\in[0,W]$, initialize the two scores to $((x-c)/2,-(x-c)/2)$. Their sup norm distance from the literal initial scores is at most $c/2$. The min-plus update is order preserving and commutes with common translations, so it preserves this bound along the very same Alice walk. The virtual terminal mean differs from the virtual terminal minimum by $|x_n-c|/2\le c/2$. The virtual gain $\sum_e R_e$ therefore differs from the literal offline payoff by at most $c$ for every word and every horizon. This allows arbitrary virtual starts for rate lower bounds, including repeated reset cycles.
+
+Take a positive integer $s$ with $U=sW$ and $D_e=s\delta_e$ all in $\Lambda$. The certificate requires that every edge with $|D_e|\le U$ have $D_e\in\alpha+\mathbb Z$, including edges feasible solely at equality. Edges with $|D_e|>U$ always strictly reset. Write $X=sx$, take $R(t)=\{t+\alpha\}$ on $[0,1)$ with braces denoting fractional part, and put $t_b=\{b\alpha\}$ for integer columns $b$. The lattice point $X\in\Lambda$ has the unique representation $X=j+t_b$ with $j\in\mathbb Z$ and $b$ its coefficient of $\alpha$ in the basis $(1,\alpha)$. An active track is $(v,j)$ with $v$ an Alice vertex and $0\le j+t_b\le U$. A no-clipping edge with $D_e=h+\alpha$ advances from $b$ to $b+1$ and from row $j$ to row $j+h+\lfloor t_b+\alpha\rfloor$.
+
+At a general circle phase use the same row formula and closed guards. On active source and target tracks the one-step max-plus matrix $M(t)$ gives weight $g_e$ to a legal edge, maximizes over parallel edges with the same track endpoints, and assigns $-\infty$ to missing entries. Products use $(AB)_{ij}=\max_k(A_{ik}+B_{kj})$. The active sets, carry, edge guards, and matrices are constant on open arcs separated by finitely many cuts $\{k\alpha\}$, including the seam $0$. Indeed, all tests are row bounds, guard equalities with lattice constants, or carry changes. At cuts use the literal track and every allowed equality. Irrationality implies $\{k\alpha\}=t_b$ exactly when $b=k$.
+
+Partition the finite ambient track set into $m\ge2$ components. Every component has nonempty active tracks on each open one-step cell. A supplied strict topological order advances along every intercomponent edge on each such cell, and at least one open-cell intercomponent edge exists. Singleton columns retain all literal transfers, with no order restriction there. For each component $i$ a positive integer $L_i$ certifies that every generic product
+
+$$
+P_{i,L_i}(t)=M_i(t) M_i(Rt)\cdots M_i(R^{L_i-1}t)
+$$
+
+of internal one-step matrices is finite on **all** active source-target pairs and has additive rank one. This means that its entries are $u_a+v_d$ for some source and target vectors. The length-$L_i$ generic cells remove the finitely many backwards translates of the one-step cuts for times $0,\ldots,L_i-1$. Compute the product on each open cell, checking full finiteness and the rectangle identities $P_{ab}+P_{cd}=P_{ad}+P_{cb}$. This and the component-order check are finite tests. With the partition and horizons unknown, a positive search over partitions, orders, and horizon tuples finds a certificate whenever one exists.
+
