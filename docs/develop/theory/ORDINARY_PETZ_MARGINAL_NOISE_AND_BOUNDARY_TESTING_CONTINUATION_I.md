@@ -2661,3 +2661,151 @@ Sections 84–86 use *petz-retained-qubit-binary-comparison-20261201/next-proof.
 **Outstanding.** The unrestricted retained-reference-rank-two constant $C(2)$ remains open, including the proposed bound $C(2)\le6$ for the full source-to-ordinary-return score. Corollary 82.2 controls the small relative-gap regime, and the collapsing family of §83 can have $G/\Delta\to+\infty$ with score tending to $2$. The coefficient $2$ in the pointwise supremum of Corollary 85.2 is for the transverse error within (85.2). On the unrestricted class the construction gives the necessary lower bound on a proposed scalar majorant.
 
 ## 追加锚（本行以下为增补区）
+
+## 87. Strict-excess transfer at critical copy counts
+
+Use natural logarithms, the full trace norm and root fidelity $F(A,B)=\|\sqrt A\sqrt B\|_1$. For the physical partial trace $\mathcal T=\operatorname{Tr}_E$ onto a qubit, set $P=\mathcal T\rho$, $Q=\mathcal T\sigma$ and
+
+$$
+R=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad r=\|\rho-R\|_1,\qquad S=r^2/\Delta .
+\tag{87.1}
+$$
+
+Inverses act on reference supports. The two labels of the experiment are the source $\rho$ and the ordinary Petz return $R$. For physical copywise encoders $C_i=\operatorname{id}\otimes\Lambda_i$, the transported labels are $\bigotimes_i C_i\rho$ and $\bigotimes_i C_i R$. The reverse error $e$ is the maximum full trace error on the two labels of a common CPTP decoder, with access to all retained and encoded systems. If the compressed experiment uses the returns $R_i'$ recomputed from $C_i\sigma$ and $P,Q$, the forward error is $e_f=\|\bigotimes_i C_i R-\bigotimes_i R_i'\|_1$. The forward source and reference transports are exact, and $e_r$ is the decoder's maximum error from the recomputed labels. These conventions also apply to an isometric realization of a physical binary channel.
+
+**Lemma 87.1 (Fidelity and reverse error).** Write $f=F(\rho,R)$ and $f_i=F(C_i\rho,C_i R)$. Every collective decoder satisfies
+
+$$
+e\ \ge\ \frac{(\prod_i f_i-f^N)^2}{8}.
+\tag{87.2}
+$$
+
+The same bound holds for $e_f+e_r$ with the prescribed forward encoders and recomputed returns. On a retained qubit the ordinary pair satisfies $2(1-f)\le 3\Delta$.
+
+Proof. Use the contractive metric $d(A,B)=\sqrt{2(1-F(A,B))}$ with $d(A,B)^2\le\|A-B\|_1$. Its triangle inequality bounds the original product distance minus the encoded distance by $2\sqrt e$. Both distances are at most $\sqrt2$. Multiplying by their sum proves (87.2) by fidelity tensorization. Feeding the transported labels to the decoder for recomputed labels incurs error at most $e_r+e_f$ by trace contraction. The bound on the maximum of the two errors is half the bound on the sum.
+
+For the qubit estimate, the supported physical strip amplitude inequality (the local antecedent cited below) bounds the squared Hilbert–Schmidt difference at zero by
+$(\nu_+(P)+\nu_+(Q)-1)\int_{\mathbb R}\frac{\pi}{\cosh(2\pi s)+1}\|X(s)-Z(s)\|_2^2\,ds$, with the integral at most $\Delta$. Here $\nu_+$ counts distinct positive levels. The row of $Q$ with eigenvalue $q_i$ and column of $P$ with eigenvalue $p_j$ have frequency sets $\{\log p_\ell-\log q_i\}_\ell$ and $\{\log p_j-\log q_\ell\}_\ell$, sharing $\log p_j-\log q_i$. The zero amplitudes are $\sqrt\rho$ and $\sqrt\sigma(Q^{-1/2}P^{1/2}\otimes I)$, with left Grams $\rho,R$. Their squared Hilbert–Schmidt difference upper bounds $2(1-f)$ by purification, giving the factor at most three.
+
+**Theorem 87.2 (Conditional critical transfer and sharp bounded-core memory).** Fix $\eta_{\rm in}>\eta_{\rm out}>0$ and $0<a<1$ such that $a^2(6+\eta_{\rm in})>6+\eta_{\rm out}$, and put $b=1-a$. Suppose there is a sequence of faithful qubit partial-trace cores with $S\ge6+\eta_{\rm in}$ and $\Delta\downarrow0$. There are faithful physical amplifications, with real representatives in a common retained basis, preserving both $P,Q$ exactly and satisfying $S_*>6+\eta_{\rm out}$. If $N\Delta\to\lambda\in(0,\infty)$ on the cores, then $N\Delta_*\to(a+b/2)\lambda$. For any fixed local environment cap $k$, even with different complex CPTP encoders on each copy and an arbitrary collective decoder, the amplified transported pair satisfies
+
+$$
+\liminf e\ \ge\ h^2/8,\qquad h=\tfrac b8\lambda e^{-3\lambda/2}.
+\tag{87.3}
+$$
+
+The same lower bound holds for $\liminf(e_f+e_r)$ with recomputed returns. The constant is independent of the fixed cap, and (87.3) also holds at $k=o(\log(1/\Delta))$.
+
+For uniformly bounded core dimensions the sharp leading environment dimension for vanishing critical-window error is $\tfrac12\log_2(1/\Delta)$. More precisely, for $L=\lfloor\frac14\log_2(1/\Delta)\rfloor+1$, vanishing error requires $\liminf k/L\ge2$, even with unbounded cores. Bounded cores admit vanishing error at any cap sequence with $\liminf k/L\ge2$, for both comparisons. Here $k$ is the maximum local output dimension allowed across the copies. For a uniformly bounded core and any prescribed fixed cap $k\ge\sup\dim E+1$ in the construction, the infimum of the one-copy fidelity gain over encoders of output dimension at most $k$ is $(b/8)\Delta+o(\Delta)$. Erasing the auxiliary flags with one output flag intertwines the recomputed return exactly and drops only $o(\sqrt\Delta)$ from the residual, while its score still exceeds $6+\eta_{\rm out}$.
+
+Proof. For a finite positive probability law $w$ let $W=\operatorname{diag}(w)$ and $U=\operatorname{diag}(w(1+Y))$, where $\mathbb E_wY=0$ and $|Y|\le1/2$. On the orthogonal environmental sum define
+
+$$
+\begin{aligned}
+\sigma_*&=a\sigma\oplus b(Q\otimes W),&
+\rho_*&=a\rho\oplus b(P\otimes U),&
+R_*&=aR\oplus b(P\otimes W),\\
+\Delta_*&=a\Delta+bD(U\Vert W),&
+r_*&=ar+b\,\mathbb E_w|Y| .
+\end{aligned}
+\tag{87.4}
+$$
+
+The first line follows by partial tracing and substitution in (87.1), and the second follows by entropy additivity on tensor factors and matching direct sums. When $D(U\Vert W)\le\Delta$, (87.4) gives $S_*\ge a^2S$. To obtain real cores, diagonalize $Q$ and choose the phase making $P$ real. On an extra two-dimensional environment register replace each density $H$ by $\tfrac12\begin{pmatrix}\Re H&-\Im H\\ \Im H&\Re H\end{pmatrix}$. An environment unitary gives $(H\oplus\bar H)/2$, which preserves the real marginals, entropy loss and ordinary residual. This doubles the core dimension at most. Faithful retained margins with a supported singular core may also be treated by a preliminary common-weight mixture with $P\otimes I_E/\dim E$ and $Q\otimes I_E/\dim E$. Joint convexity and lower semicontinuity give entropy convergence and the ordinary sandwich is continuous at fixed $P,Q$. Any prescribed slack below the input margin survives, with $o(\Delta)$ loss change and $o(\sqrt\Delta)$ residual change along a sequence.
+
+For positive definite $A,B$ on their common support let $H=B^{-1/2}\sqrt{\sqrt B A\sqrt B}B^{-1/2}$. Then $A=HBH$, $F(A,B)=\operatorname{Tr}BH$. The spectral measurement of $H$ attains this fidelity with at most the support dimension in outcomes. For an encoder with environment dimension $k$, first keep the block record of (87.4) for the fidelity calculation and then discard it. The restrictions to the environmental summands are CPTP. On the auxiliary block the retained factor is $P$ on both labels. Its encoded environment pair is comparable in positive order, so a fidelity-attaining measurement induces a stochastic outcome $J$ with at most $k$ values on the classical labels. Write $q_j=\Pr_w(J=j)$ and $m_j=\mathbb E_w[Y\mid J=j]$ on the positive outcomes. Monotonicity of fidelity on the core and under forgetting the block record gives, for the actual encoder,
+
+$$
+F(C\rho_*,CR_*)-F(\rho_*,R_*)\ \ge\
+ b\left(\sum_j q_j\sqrt{1+m_j}-\mathbb E_w\sqrt{1+Y}\right).
+\tag{87.5}
+$$
+
+Take $t=\sqrt\Delta$ and assign $Y=\pm t2^\ell$ masses $1/(2L4^\ell)$ each for $0\le\ell<L$, placing the rest at zero. The signed symmetry gives mean zero. Geometric summation gives $\mathbb E Y^2=t^2$, $\mathbb E|Y|\le 2t/L$, $\|Y\|_\infty\le\sqrt t$, and $\Pr(|Y|\ge s)\le A/s^2$ with $A=4t^2/(3L)$. The function $(1+y)\log(1+y)-y$ has second derivative $1/(1+y)$. Thus $D(U\Vert W)\le t^2$ for small $t$, and Taylor expansion gives $D(U\Vert W)=t^2/2+o(t^2)$ and $F(U,W)=1-t^2/8+o(t^2)$.
+
+For each outcome, layer integration gives $|q_jm_j|\le\int_0^\infty\min(q_j,A/s^2)\,ds=2\sqrt{q_jA}$. Therefore $\sum_j q_jm_j^2\le16kt^2/(3L)$. Taylor expansion of the square root in (87.5) gives a gain at least $(bt^2/8)(1-16k/(3L))+o(t^2)$. The remainder is uniform by $\mathbb E m_J^2\le t^2$ and $\|Y\|_\infty\to0$. For $f_*=F(\rho_*,R_*)$ we have $\liminf f_*^{N-1}\ge e^{-3\lambda/2}$ using $\Delta_*\le\Delta$ and Lemma 87.1. If every local gain is at least $g\ge0$, the product gain is at least $Ng f_*^{N-1}$. This yields (87.3) and explains the dependence on the core window $\lambda$.
+
+For the leading dimension, the $2L$ intervals of radii $|y|/4$ about the nonzero levels $y$ are disjoint. At most $k$ contain a conditional mean. Each uncovered level contributes at least $w_y y^2/16=t^2/(32L)$ to $\mathbb E (Y-m_J)^2$. The Jensen gap in (87.5) is at least this mean squared error divided by $8(1+\sqrt t)^{3/2}$, by the curvature of the negative square root. If $k/L\le2-\delta$ along a subsequence, all copies there gain at least a positive multiple of $\Delta$, and the powered fidelity floor and (87.2) exclude vanishing error along it.
+
+At bounded core dimension, retain the core and both signs of $L-o(L)$ scales and send the rest, including zero, to a single cell. The cell and core fit within the cap by keeping at most $\lfloor(k-\dim E-1)/2\rfloor$ scales. Decode the cell into the original labels with their conditional reference weights. The likelihood of the pooled cell is one by sign symmetry, and the benchmark recomputes and decodes exactly by (87.4). The squared amplitude error of the decoded source is at most $b\mathbb E[Y^2\mathbf 1_{\rm pooled}]=o(t^2)$, since $(\sqrt{1+y}-1)^2\le y^2$. Fidelity tensorization and $\|A-B\|_1\le2\sqrt{1-F(A,B)^2}$ give the full trace convergence. Pooling all auxiliary flags gives compressed loss $a\Delta$, residual $ar$, and fidelity gain $b(1-F(U,W))$. This gain attains the fixed-cap asymptotic lower bound. The residual drop is at most $2bt/L$ and the compressed score is $aS$.
+
+## 88. Fixed-loss transfer from one strict witness
+
+**Theorem 88.1 (Conditional fixed-loss obstruction).** Given a single faithful core with $0<\Delta<\infty$ and $S\ge6+\eta_{\rm in}$, fix $a,b,\eta_{\rm in},\eta_{\rm out}$ as in Theorem 87.2 and any $0<t\le1/2$ with $t^2\le\Delta$. There are faithful real amplifications with exactly the same $P,Q$ and $S_*>6+\eta_{\rm out}$ and loss tending to a finite positive value. For each fixed environment cap $k$, the transported one-copy reverse error has positive liminf as the number of auxiliary labels tends to infinity at fixed $t$. The same holds for $e_f+e_r$ with the fixed physical encoder and recomputed return.
+
+Proof. Use (87.4) with the uniform grid $Y_i=t(2i-1-m)/m$, $1\le i\le m$. Its mean is zero, $D(U\Vert W)\le t^2$, and the loss converges by Riemann summation. For any $k$ conditional centers the squared error is bounded below by assigning points to nearest centers and then replacing each center by the mean of its assigned points. A cell of $\ell$ grid points has sum of squared deviations at least $t^2(\ell^3-\ell)/(3m^2)$, from the pairwise-distance formula and spacing $2t/m$. Jensen's inequality for the $k$ occupancies, including empty cells, yields mean squared error at least $t^2(k^{-2}-m^{-2})/3$. The square-root curvature bounds the gain in (87.5) from below by $bt^2(k^{-2}-m^{-2})/[24(1+t)^{3/2}]$. Its liminf is positive at fixed $k$, so (87.2) applies at $N=1$.
+
+## 89. Exact binary Gibbs matching with finite-memory deficiency
+
+**Theorem 89.1 (Unconditional Gibbs family).** There is an explicit faithful real family $(\rho_m(t),\sigma_m)$ with physical qubit output, $Q=I/2$ and $P=\operatorname{diag}(p_m(t),1-p_m(t))$, where $p_m(t)>1/2$ for all sufficiently small $t>0$, uniformly in $m$. The source is the exact normalized Gibbs tilt for the binary projection and the unique entropy minimizer at its full retained marginal. The source and reference conditional environment states for outcome $0$ do not commute. Before copying the outcome, the two reference conditionals also do not commute. In the joint limit $m\to\infty$, $t\downarrow0$, $\Delta_m/t^2\to d_0>0$ and $r_m/t\to c_r>0$.
+
+For every fixed cap $k$ and $N\Delta_m\to\lambda\in(0,\infty)$ in that joint limit, the transported pair has $\liminf e\ge h_G^2/8>0$, with $h_G$ given below. The bound holds for possibly different copywise complex CPTP encoders, including encoders of the full Stinespring environment of the binary readout, and arbitrary collective CPTP decoders. The same bound holds for $\liminf(e_f+e_r)$ for the recomputed pair. Arbitrary finite faithful spectral spectators identical within each reference, source and return flag preserve these conclusions.
+
+Proof. Let $X,Z$ be Pauli matrices, $\Pi=(I+Z)/2\otimes I$, $\alpha=1/16$, $\beta=1/2$, and $x_i=\alpha+\alpha(i-\tfrac12)/m$. Give the real active densities $S_x=(I\otimes I+xX\otimes X)/4$ at $x=x_i$ separate environment flags of weight $\beta/m$. The two remaining flags have weight $(1-\beta)/2$ each and environment dimension three. The first carries $\tau=\exp(\varepsilon M)/\operatorname{Tr}\exp(\varepsilon M)$ for $\varepsilon=10^{-4}$, and the second carries its conjugate by $X\otimes I$. With parity $Z\otimes\operatorname{diag}(1,1,-1)$ take
+
+$$
+M_+=\begin{pmatrix}D&w\\ w^{\mathsf T}&0\end{pmatrix},\quad
+D=\operatorname{diag}(0,1),\quad w=(1,1)^{\mathsf T},\qquad
+M_-=X\oplus 0
+\tag{89.1}
+$$
+
+in the ordered plus basis $(|0,0\rangle,|0,1\rangle,|1,2\rangle)$ and minus basis $(|1,0\rangle,|1,1\rangle,|0,2\rangle)$. Write $\sigma_m$ for this flagged direct sum. Define $f_m(t)=\log\operatorname{Tr}\exp(\log\sigma_m+t\Pi)$, $\rho_m(t)=\exp(\log\sigma_m+t\Pi-f_m(t))$, and $p_m(t)=f_m'(t)$. Parity forces the retained off-diagonal entries to vanish on each flag, and the equal auxiliary weights give $Q=I/2$ with the active blocks. For any $\omega$ at mean $p_m(t)$,
+
+$$
+D(\omega\Vert\sigma_m)=D(\omega\Vert\rho_m(t))+t p_m(t)-f_m(t).
+\tag{89.2}
+$$
+
+This proves the minimizer claim for the actual partial trace. For $\Phi=\operatorname{dephase}_Z\circ\operatorname{Tr}_E$ the output states and ordinary return agree with those of the partial trace because $P,Q$ and the retained likelihood are diagonal. The isometry $|b,e\rangle\mapsto |b,e,b\rangle$ implements $\Phi$ with real matrices and transports the supported ordinary sandwich. Optional spectator factors tensor into each flag and commute with the field in the exponential.
+
+For noncommutation, let $A(t)$ be the upper corner of $\exp(\varepsilon M_++t\operatorname{diag}(1,1,0))$. Its value at zero and its field derivative have constant and linear coefficients $I,D$ in $\varepsilon$ and quadratic coefficients $(D^2+ww^{\mathsf T})/2$ and $D^2/2+ww^{\mathsf T}/3$, respectively. Their commutator has leading coefficient $-[D,ww^{\mathsf T}]\varepsilon^3/6$ of norm $\varepsilon^3/6$. Since $\|M_+\|\le3$, the series product remainder is bounded by $2 e^{6\varepsilon}(6\varepsilon)^4/4!$, strictly smaller at the chosen $\varepsilon$. Thus $[A(0),A(t)]\ne0$ for small positive $t$. The reference conditional corners for outcomes $0,1$ before copying have leading commutator $\varepsilon^2[D,X]$ and remainder at most $2e^{4\varepsilon}(4\varepsilon)^3/6<\varepsilon^2$. These corners give the commutators of the full conditional matrices since each corner reduces its conditional matrix. Normalizing multiplies by positive scalars. Copying the outcome preserves the within-outcome commutator.
+
+For the uniform scales put $v_m=f_m''(0)$, $\mu_m=4v_m$, and $g(x)=x/\operatorname{arctanh}x$. The centered field in each active parity sector is $Z/2$. The exponential derivative multiplies its off-diagonal entries in the eigenbasis of $S_x$ by the logarithmic mean $g(x)/4$, giving derivative $g(x)(Z\otimes I)/8$ and variance $g(x)/4$. The Bogoliubov–Kubo–Mori variance gives $\mu_m=\beta\,m^{-1}\sum_i g(x_i)+(1-\beta)4v_{\rm aux}$, with the equally weighted auxiliary direct sum centered at the global mean $1/2$. Each auxiliary density is at least $e^{-6\varepsilon} I/6$ by $\|M\|\le3$, hence $4v_{\rm aux}\ge e^{-6\varepsilon}\ge9/10$ by the logarithmic-mean floor. The arithmetic-mean bound on the logarithmic mean gives $4v_{\rm aux}\le1$. Using $1-x^2\le g(x)<1$ on the active interval gives $9/10\le\mu_m\le\beta\max_{[\alpha,2\alpha]}g+1-\beta<1$. Midpoint sums give $\mu_m\to\mu\in(0,1)$.
+
+The reference-weight-normalized blocks vary over a compact positive family and the common normalization is a weighted sum of analytic traces. Taylor remainders near $t=0$ are uniform in $m$ and spectators tensor out. Thus $p_m(t)=1/2+v_m t+O(t^2)$ and the exact binary relative entropy gives
+
+$$
+\Delta_m=t p_m(t)-f_m(t)-D(P\Vert I/2)
+       =\tfrac12 v_m(1-4v_m)t^2+O(t^3),\qquad d_0=\mu(1-\mu)/8.
+\tag{89.3}
+$$
+
+The return is $R_m=\sqrt{\sigma_m}[I+2(p_m(t)-1/2)Z\otimes I]\sqrt{\sigma_m}$. On an active block define $h_m(x)=(g(x)-\mu_m\sqrt{1-x^2})/4$. The source-minus-return derivative after dividing by the reference weight is $h_m(x)(Z\otimes I)/2$, using $\sqrt{S_x}(Z\otimes I)\sqrt{S_x}=\sqrt{1-x^2}(Z\otimes I)/4$. The positive amplitude $H_x$ from §87 solves the Lyapunov equation at zero with the same right hand side. Its expansion is $H_x=I+t h_m(x) Z\otimes I+O(t^2)$. Indeed $S_x$ anticommutes with $Z\otimes I$ in its correlation term, so the anticommutator of $S_x$ with $Z\otimes I$ is $(Z\otimes I)/2$. From $\operatorname{arctanh}x\le x/\sqrt{1-x^2}$ we obtain a uniform positive lower bound for $h_m$. The derivative series gives $g'(x)\ge-2x/3-x^3/(1-x^2)$, so $h'_m(x)\ge (x/4)(9/10-2/3-x^2/(1-x^2))\ge x/20$. The active contributions to $r_m/t$ are $2h_m(x)$ per unit weight in the limit. Midpoint sums and convergence of the fixed auxiliary derivatives at $\mu$ yield a finite, strictly positive joint limit $c_r$.
+
+For the fidelity obstruction, let $(M_j)$ be a POVM on any comparable pair $A=HBH,B$. Put $p_j=\operatorname{Tr}A M_j$, $q_j=\operatorname{Tr}B M_j$, $u_j=\sqrt{p_j/q_j}$ for positive outcomes, and $F_M=\sum_j\sqrt{p_jq_j}$. Expanding the square and summing effects gives the exact identity
+
+$$
+2(F_M-F(A,B))=\sum_j u_j^{-1}\operatorname{Tr}B(H-u_jI)M_j(H-u_jI).
+\tag{89.4}
+$$
+
+Apply it to the Gibbs pair. Uniform comparability near zero gives $u_j\in[1/2,2]$. The normalized active returns satisfy $R_x\ge\nu I$ with $\nu=1/10$, or $R_x\otimes\xi\ge\nu I\otimes\xi$ with a spectator $\xi$. Keep the top eigenvector of each $H_{x_i}$ in (89.4). The POVM weights on this vector sum to one, also after averaging against $\xi$. For $z_i=\lambda_{\max}(H_{x_i})$ this yields
+
+$$
+F_M-F\ \ge\ \frac{\beta\nu}{4m}\sum_i\min_j|z_i-u_j|^2.
+\tag{89.5}
+$$
+
+The values $h_m(x_i)$ have spacing at least $s_0\alpha/m$ with $s_0=\alpha/20$. The grid cell argument of §88 gives average squared error at least $(s_0\alpha)^2(d^{-2}-m^{-2})/12$ for any $d$ centers. Since $(z_i-1)/t=h_m(x_i)+O(t)$ uniformly, the root mean squared distance to the centers $(u_j-1)/t$ decreases by at most $O(t)$. Thus $\liminf (F_M-F)/t^2\ge\beta\nu(s_0\alpha)^2/(48d^2)$ for fixed $d$. A fidelity-attaining measurement after the encoder has at most $2k$ outcomes and pulls back through the encoder and any binary isometry. The bound is uniform over those measurements. With $N\Delta_m\to\lambda$, (89.3) gives $Nt^2\to\lambda/d_0$. Lemma 87.1 gives the powered fidelity floor $e^{-3\lambda/2}$ in the limit. The product gain argument from §87 and (87.2) now apply with
+
+$$
+h_G=\frac{\lambda}{d_0}\,e^{-3\lambda/2}\,
+      \frac{\beta\nu(s_0\alpha)^2}{48(2k)^2}.
+\tag{89.6}
+$$
+
+With trivial spectators a one-copy comparison is available by pooling the active flags into $K$ equal-width bins of $x$, keeping the two-dimensional environment within each bin and both auxiliary flags. The output dimension is at most $2K+6$ before copying and at most twice that with the copied outcome retained. Pooling preserves $P,Q$. The transported residual loses $O(t^2)$ because the active derivatives are positive multiples of the same matrix. The recomputed return uses $S_{\bar x}$ in each bin and its derivative differs from transport by the bin weight times $(v_m/2)(\sqrt{1-\bar x^2}-\overline{\sqrt{1-x^2}})Z\otimes I$. Bounded second derivative gives total full trace discrepancy $O(t/K^2+t^2)$. Thus at sufficiently large fixed $K$ the relative one-copy recomputed residual loss can be made arbitrarily small, and the fixed-cap critical deficiency is still positive.
+
+## Sources and scope for §§87–89
+
+The transfer and construction are local derivations from *petz-strict-excess-warm-binary-transfer-20261201/proof.txt*, revised SHA-256 `81962e7c080a2d38134aa2ede9f15fb2feed7c1bf04312a0bd5937f2893f11ca`, independently approved in the adjacent *petz-strict-excess-warm-binary-transfer-audit-20261201/audit.txt* (SHA-256 `b8aab21265161b76c48aa01b3678cbbc255fef304626bb519f18e58d03f901d5`) and *audit-result.txt* (SHA-256 `2401fd7c1885ca7b5fb2c64d41fc1798afae02014ce44e742a46a60379cf270a`). The author’s *replay.py* (SHA-256 `797b64fa68e4510546c62ff64f258f59b281c3538dbe6c70e7ceea182e3f61e4`) passed the exact Gibbs commutator and derivative identities, dyadic laws and grid constants. The audit independently re-derived the estimates and verified the corrected fixed-cap infimum and sharp leading coefficient. The supported strip antecedent is *petz-approximate-compression-bures/proof.txt*, §6, equation (9), SHA-256 `ae521515dcade3a2abfead2cc5b3188255526ca1caff6c2987b49c23406fadd0`.
+
+Yang's *Quantum data processing equality*, arXiv:2609.33815v2, revised 4 October 2026, gives the faithful finite Poisson and surface identity in Theorem II.1, the evaluation coefficient in Lemma IV.4, and the prescribed-rotation estimate in Theorem IV.5. The independent audit checked the archived versioned HTML and TeX excerpts. The archived TeX pin is `6b65764733b3836e0ae74c8ccddb35eed533b848be89355e0994d79e4e071b20`. The fidelity floor here uses the local supported finite strip estimate on the retained partial trace. The general von Neumann boundary identity remains open in Yang's §V.3. [Yang v2](https://arxiv.org/html/2609.33815v2)
+
+The commuting bound in the first volume's Theorem 13.1 forces every above-six core here to have noncommuting $P,Q$. The mean-matched finite-field estimate of §79 gives $r_m^2\le2e^t\Delta_m$ for the faithful Gibbs family. Sections 81–86 compare the actual binary readout and the distinct scalar surpluses in the ordinary recovery problem. [Theory #154](https://github.com/the-omega-institute/trureturing-source-theories/pull/154) · [Theory #160](https://github.com/the-omega-institute/trureturing-source-theories/pull/160)
+
+**Outstanding.** The unrestricted rank-two question $C(2)=6$, including the existence of any score above six or of a uniform above-six small-loss sequence, remains open. The memory theorems concern two-label reverse deficiency under copywise forward encoders. Score-only bounded-dimension compression and collective or adaptive forward encoding remain outside their scope.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,14 @@
+**Lemma 87.1 (Fidelity and reverse error).** Write $f=F(\rho,R)$ and $f_i=F(C_i\rho,C_i R)$. Every collective decoder satisfies
+
+$$
+e\ \ge\ \frac{(\prod_i f_i-f^N)^2}{8}.
+\tag{87.2}
+$$
+
+The same bound holds for $e_f+e_r$ with the prescribed forward encoders and recomputed returns. On a retained qubit the ordinary pair satisfies $2(1-f)\le 3\Delta$.
+
+Proof. Use the contractive metric $d(A,B)=\sqrt{2(1-F(A,B))}$ with $d(A,B)^2\le\|A-B\|_1$. Its triangle inequality bounds the original product distance minus the encoded distance by $2\sqrt e$. Both distances are at most $\sqrt2$. Multiplying by their sum proves (87.2) by fidelity tensorization. Feeding the transported labels to the decoder for recomputed labels incurs error at most $e_r+e_f$ by trace contraction. The bound on the maximum of the two errors is half the bound on the sum.
+
+For the qubit estimate, the supported physical strip amplitude inequality (the local antecedent cited below) bounds the squared Hilbert–Schmidt difference at zero by
+$(\nu_+(P)+\nu_+(Q)-1)\int_{\mathbb R}\frac{\pi}{\cosh(2\pi s)+1}\|X(s)-Z(s)\|_2^2\,ds$, with the integral at most $\Delta$. Here $\nu_+$ counts distinct positive levels. The row of $Q$ with eigenvalue $q_i$ and column of $P$ with eigenvalue $p_j$ have frequency sets $\{\log p_\ell-\log q_i\}_\ell$ and $\{\log p_j-\log q_\ell\}_\ell$, sharing $\log p_j-\log q_i$. The zero amplitudes are $\sqrt\rho$ and $\sqrt\sigma(Q^{-1/2}P^{1/2}\otimes I)$, with left Grams $\rho,R$. Their squared Hilbert–Schmidt difference upper bounds $2(1-f)$ by purification, giving the factor at most three.
+

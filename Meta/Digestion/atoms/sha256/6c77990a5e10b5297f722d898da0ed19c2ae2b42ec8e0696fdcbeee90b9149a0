@@ -1,0 +1,60 @@
+**Theorem 89.1 (Unconditional Gibbs family).** There is an explicit faithful real family $(\rho_m(t),\sigma_m)$ with physical qubit output, $Q=I/2$ and $P=\operatorname{diag}(p_m(t),1-p_m(t))$, where $p_m(t)>1/2$ for all sufficiently small $t>0$, uniformly in $m$. The source is the exact normalized Gibbs tilt for the binary projection and the unique entropy minimizer at its full retained marginal. The source and reference conditional environment states for outcome $0$ do not commute. Before copying the outcome, the two reference conditionals also do not commute. In the joint limit $m\to\infty$, $t\downarrow0$, $\Delta_m/t^2\to d_0>0$ and $r_m/t\to c_r>0$.
+
+For every fixed cap $k$ and $N\Delta_m\to\lambda\in(0,\infty)$ in that joint limit, the transported pair has $\liminf e\ge h_G^2/8>0$, with $h_G$ given below. The bound holds for possibly different copywise complex CPTP encoders, including encoders of the full Stinespring environment of the binary readout, and arbitrary collective CPTP decoders. The same bound holds for $\liminf(e_f+e_r)$ for the recomputed pair. Arbitrary finite faithful spectral spectators identical within each reference, source and return flag preserve these conclusions.
+
+Proof. Let $X,Z$ be Pauli matrices, $\Pi=(I+Z)/2\otimes I$, $\alpha=1/16$, $\beta=1/2$, and $x_i=\alpha+\alpha(i-\tfrac12)/m$. Give the real active densities $S_x=(I\otimes I+xX\otimes X)/4$ at $x=x_i$ separate environment flags of weight $\beta/m$. The two remaining flags have weight $(1-\beta)/2$ each and environment dimension three. The first carries $\tau=\exp(\varepsilon M)/\operatorname{Tr}\exp(\varepsilon M)$ for $\varepsilon=10^{-4}$, and the second carries its conjugate by $X\otimes I$. With parity $Z\otimes\operatorname{diag}(1,1,-1)$ take
+
+$$
+M_+=\begin{pmatrix}D&w\\ w^{\mathsf T}&0\end{pmatrix},\quad
+D=\operatorname{diag}(0,1),\quad w=(1,1)^{\mathsf T},\qquad
+M_-=X\oplus 0
+\tag{89.1}
+$$
+
+in the ordered plus basis $(|0,0\rangle,|0,1\rangle,|1,2\rangle)$ and minus basis $(|1,0\rangle,|1,1\rangle,|0,2\rangle)$. Write $\sigma_m$ for this flagged direct sum. Define $f_m(t)=\log\operatorname{Tr}\exp(\log\sigma_m+t\Pi)$, $\rho_m(t)=\exp(\log\sigma_m+t\Pi-f_m(t))$, and $p_m(t)=f_m'(t)$. Parity forces the retained off-diagonal entries to vanish on each flag, and the equal auxiliary weights give $Q=I/2$ with the active blocks. For any $\omega$ at mean $p_m(t)$,
+
+$$
+D(\omega\Vert\sigma_m)=D(\omega\Vert\rho_m(t))+t p_m(t)-f_m(t).
+\tag{89.2}
+$$
+
+This proves the minimizer claim for the actual partial trace. For $\Phi=\operatorname{dephase}_Z\circ\operatorname{Tr}_E$ the output states and ordinary return agree with those of the partial trace because $P,Q$ and the retained likelihood are diagonal. The isometry $|b,e\rangle\mapsto |b,e,b\rangle$ implements $\Phi$ with real matrices and transports the supported ordinary sandwich. Optional spectator factors tensor into each flag and commute with the field in the exponential.
+
+For noncommutation, let $A(t)$ be the upper corner of $\exp(\varepsilon M_++t\operatorname{diag}(1,1,0))$. Its value at zero and its field derivative have constant and linear coefficients $I,D$ in $\varepsilon$ and quadratic coefficients $(D^2+ww^{\mathsf T})/2$ and $D^2/2+ww^{\mathsf T}/3$, respectively. Their commutator has leading coefficient $-[D,ww^{\mathsf T}]\varepsilon^3/6$ of norm $\varepsilon^3/6$. Since $\|M_+\|\le3$, the series product remainder is bounded by $2 e^{6\varepsilon}(6\varepsilon)^4/4!$, strictly smaller at the chosen $\varepsilon$. Thus $[A(0),A(t)]\ne0$ for small positive $t$. The reference conditional corners for outcomes $0,1$ before copying have leading commutator $\varepsilon^2[D,X]$ and remainder at most $2e^{4\varepsilon}(4\varepsilon)^3/6<\varepsilon^2$. These corners give the commutators of the full conditional matrices since each corner reduces its conditional matrix. Normalizing multiplies by positive scalars. Copying the outcome preserves the within-outcome commutator.
+
+For the uniform scales put $v_m=f_m''(0)$, $\mu_m=4v_m$, and $g(x)=x/\operatorname{arctanh}x$. The centered field in each active parity sector is $Z/2$. The exponential derivative multiplies its off-diagonal entries in the eigenbasis of $S_x$ by the logarithmic mean $g(x)/4$, giving derivative $g(x)(Z\otimes I)/8$ and variance $g(x)/4$. The Bogoliubov–Kubo–Mori variance gives $\mu_m=\beta\,m^{-1}\sum_i g(x_i)+(1-\beta)4v_{\rm aux}$, with the equally weighted auxiliary direct sum centered at the global mean $1/2$. Each auxiliary density is at least $e^{-6\varepsilon} I/6$ by $\|M\|\le3$, hence $4v_{\rm aux}\ge e^{-6\varepsilon}\ge9/10$ by the logarithmic-mean floor. The arithmetic-mean bound on the logarithmic mean gives $4v_{\rm aux}\le1$. Using $1-x^2\le g(x)<1$ on the active interval gives $9/10\le\mu_m\le\beta\max_{[\alpha,2\alpha]}g+1-\beta<1$. Midpoint sums give $\mu_m\to\mu\in(0,1)$.
+
+The reference-weight-normalized blocks vary over a compact positive family and the common normalization is a weighted sum of analytic traces. Taylor remainders near $t=0$ are uniform in $m$ and spectators tensor out. Thus $p_m(t)=1/2+v_m t+O(t^2)$ and the exact binary relative entropy gives
+
+$$
+\Delta_m=t p_m(t)-f_m(t)-D(P\Vert I/2)
+       =\tfrac12 v_m(1-4v_m)t^2+O(t^3),\qquad d_0=\mu(1-\mu)/8.
+\tag{89.3}
+$$
+
+The return is $R_m=\sqrt{\sigma_m}[I+2(p_m(t)-1/2)Z\otimes I]\sqrt{\sigma_m}$. On an active block define $h_m(x)=(g(x)-\mu_m\sqrt{1-x^2})/4$. The source-minus-return derivative after dividing by the reference weight is $h_m(x)(Z\otimes I)/2$, using $\sqrt{S_x}(Z\otimes I)\sqrt{S_x}=\sqrt{1-x^2}(Z\otimes I)/4$. The positive amplitude $H_x$ from §87 solves the Lyapunov equation at zero with the same right hand side. Its expansion is $H_x=I+t h_m(x) Z\otimes I+O(t^2)$. Indeed $S_x$ anticommutes with $Z\otimes I$ in its correlation term, so the anticommutator of $S_x$ with $Z\otimes I$ is $(Z\otimes I)/2$. From $\operatorname{arctanh}x\le x/\sqrt{1-x^2}$ we obtain a uniform positive lower bound for $h_m$. The derivative series gives $g'(x)\ge-2x/3-x^3/(1-x^2)$, so $h'_m(x)\ge (x/4)(9/10-2/3-x^2/(1-x^2))\ge x/20$. The active contributions to $r_m/t$ are $2h_m(x)$ per unit weight in the limit. Midpoint sums and convergence of the fixed auxiliary derivatives at $\mu$ yield a finite, strictly positive joint limit $c_r$.
+
+For the fidelity obstruction, let $(M_j)$ be a POVM on any comparable pair $A=HBH,B$. Put $p_j=\operatorname{Tr}A M_j$, $q_j=\operatorname{Tr}B M_j$, $u_j=\sqrt{p_j/q_j}$ for positive outcomes, and $F_M=\sum_j\sqrt{p_jq_j}$. Expanding the square and summing effects gives the exact identity
+
+$$
+2(F_M-F(A,B))=\sum_j u_j^{-1}\operatorname{Tr}B(H-u_jI)M_j(H-u_jI).
+\tag{89.4}
+$$
+
+Apply it to the Gibbs pair. Uniform comparability near zero gives $u_j\in[1/2,2]$. The normalized active returns satisfy $R_x\ge\nu I$ with $\nu=1/10$, or $R_x\otimes\xi\ge\nu I\otimes\xi$ with a spectator $\xi$. Keep the top eigenvector of each $H_{x_i}$ in (89.4). The POVM weights on this vector sum to one, also after averaging against $\xi$. For $z_i=\lambda_{\max}(H_{x_i})$ this yields
+
+$$
+F_M-F\ \ge\ \frac{\beta\nu}{4m}\sum_i\min_j|z_i-u_j|^2.
+\tag{89.5}
+$$
+
+The values $h_m(x_i)$ have spacing at least $s_0\alpha/m$ with $s_0=\alpha/20$. The grid cell argument of §88 gives average squared error at least $(s_0\alpha)^2(d^{-2}-m^{-2})/12$ for any $d$ centers. Since $(z_i-1)/t=h_m(x_i)+O(t)$ uniformly, the root mean squared distance to the centers $(u_j-1)/t$ decreases by at most $O(t)$. Thus $\liminf (F_M-F)/t^2\ge\beta\nu(s_0\alpha)^2/(48d^2)$ for fixed $d$. A fidelity-attaining measurement after the encoder has at most $2k$ outcomes and pulls back through the encoder and any binary isometry. The bound is uniform over those measurements. With $N\Delta_m\to\lambda$, (89.3) gives $Nt^2\to\lambda/d_0$. Lemma 87.1 gives the powered fidelity floor $e^{-3\lambda/2}$ in the limit. The product gain argument from §87 and (87.2) now apply with
+
+$$
+h_G=\frac{\lambda}{d_0}\,e^{-3\lambda/2}\,
+      \frac{\beta\nu(s_0\alpha)^2}{48(2k)^2}.
+\tag{89.6}
+$$
+
+With trivial spectators a one-copy comparison is available by pooling the active flags into $K$ equal-width bins of $x$, keeping the two-dimensional environment within each bin and both auxiliary flags. The output dimension is at most $2K+6$ before copying and at most twice that with the copied outcome retained. Pooling preserves $P,Q$. The transported residual loses $O(t^2)$ because the active derivatives are positive multiples of the same matrix. The recomputed return uses $S_{\bar x}$ in each bin and its derivative differs from transport by the bin weight times $(v_m/2)(\sqrt{1-\bar x^2}-\overline{\sqrt{1-x^2}})Z\otimes I$. Bounded second derivative gives total full trace discrepancy $O(t/K^2+t^2)$. Thus at sufficiently large fixed $K$ the relative one-copy recomputed residual loss can be made arbitrarily small, and the fixed-cap critical deficiency is still positive.
+
