@@ -1,0 +1,17 @@
+## 95. A faithful correlated two-qubit separation of the two denominators
+
+Take $\Phi=\operatorname{Tr}_{\rm env}$ on two qubits. Choose $x,y>0$ with $x^2+y^2=1$, $h,\kappa>0$ and $s_0>s_1>0$ with $s_0+s_1=1$. Write $\tau=\operatorname{diag}(s_0,s_1)$, $C=\sqrt\tau$, and use the environment Pauli matrices $W=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $Z=\operatorname{diag}(1,-1)$ and the retained Pauli matrix $Y_{\rm r}=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$. For small $t>0$ define
+$$
+\begin{aligned}
+p&=\kappa t^2,\qquad q=t^8,\qquad Q=\operatorname{diag}(1-q,q),\qquad
+U_t=\begin{pmatrix}\sqrt{1-t^2}&-t\\t&\sqrt{1-t^2}\end{pmatrix},\\
+P&=U_t\operatorname{diag}(1-p,p)U_t^*,\qquad
+\eta=\tau-hytW,\qquad A^{(0)}=P\otimes\eta,\qquad A=A^{(0)}+t^4Y_{\rm r}\otimes Z,\\
+B&=\begin{pmatrix}
+(1-q)\tau & \sqrt{q(1-q)}\,y C W C\\
+\sqrt{q(1-q)}\,y C W C & q\tau
+\end{pmatrix},\qquad
+K=\sqrt B(Q^{-1/2}\otimes I),\qquad R=K(P\otimes I)K^*.
+\end{aligned}\tag{95.1}
+$$
+

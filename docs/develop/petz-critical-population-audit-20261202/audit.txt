@@ -1,0 +1,126 @@
+Independent audit of ordinary Petz recovery at critical retained population
+2 December 2026
+
+Verdict
+
+The signed cell identities, faithful strip slack, supported finite inequality, critical bound and finite separation all check. The exact replay passed. The Gaussian test in §5 checks, and the same states admit a Poisson count test and a joint Gaussian–Poisson test. The manuscript comparison uses the file served at the merge of Theory PR #189. The scope check uses Yang's original v1 and cited v2.
+
+Audited inputs
+  ../petz-collapse-critical-population-20261202/proof.txt
+  SHA-256 9dfb44734c247341ee19a924461e20dea0cb0695cd7967fb99e11fe09353189e
+  ../petz-collapse-critical-population-20261202/verify_exact.py
+  SHA-256 ff9a744a92eb943901fe599abe4a35808113fe64153e9347b70c570dbef95c47
+
+1. Physical marginals, supports and signed cell traces
+
+Let V dilate the actual channel, A=VρV*, B=VσV*, P=Tr_env A, Q=Tr_env B. For M=(I−supp Q)⊗I, Tr(MB)=||M√B||₂²=0. The support inclusion puts A and B in supp Q⊗E. Write X=√A, Y=√B and T=√P Q^(−1/2)Y, with the retained operators lifted and the inverse on supp Q. Since √B=V√σV*, T*T=V R V* for the ordinary Petz return R. Tr T*T=Tr_ret(√P Q^(−1/2) Q Q^(−1/2)√P)=1. Also X*X=A and Tr A=1. The isometry preserves the trace norm and the supported Umegaki entropy. The loss is exactly Δ=D(A||B)−D(P||Q).
+
+Use ⟨C,D⟩=Tr(C*D), with cell indices ij and kl. The two unmixed traces are
+
+  ⟨S_ij,S_kl⟩ = Tr_ret(F_j J_i P J_k F_l)
+               = δ_jl δ_ik p_i Tr_ret(J_i F_j).
+  ⟨T_ij,T_kl⟩ = √(p_i p_k/(q_j q_l)) Tr_ret(F_j J_i J_k F_l Q)
+               = δ_ik δ_jl p_i Tr_ret(J_i F_j).
+
+Here the cyclic moves use F_l F_j in the first trace and F_l Q F_j in the second. The mixed trace is
+
+  M_(ij,kl) = √(p_k/q_l) Tr_joint(F_j J_i X J_k F_l Y).
+
+Thus ⟨d_i,d_j⟩=2δ_ij m_i−M_(i,j)−conj M_(j,i) for single-letter cell indices. In particular the off-diagonal real part is −Re(M_(i,j)+M_(j,i)). The two orthogonal families give ||Σ v_i d_i||₂≤2(Σ |v_i|²m_i)^(1/2). These reductions use the actual P and Q while the mixed traces retain the joint roots. If p_i=0, support of A in supp P⊗E gives XJ_i=0, and the reference term carries √p_i. Group equal frequencies before applying a Gram inverse.
+
+Up to the phase exp(−is log(p_0/q_0)), H(s) is X P^(is)Q^(−is)−P^(1/2+is)Q^(−1/2−is)Y, in that order. The two physical amplitudes each have Hilbert–Schmidt norm 1. At zero H(0)=X−T. Expanding X*X−T*T as X*(X−T)+(X−T)*T and using Schatten Hölder gives e≤2||H(0)||₂.
+
+2. Logistic comparison and strip slack
+
+For faithful dilated joint states, use Yang's Γ(z)=B^z Q^(−z)P^z A^(1/2−z) for the partial trace. The lower-boundary norm of Γ is 1 by unitarity. The upper-boundary squared norm reduces by the true partial trace of B to Tr_ret(P^(1/2+is) Q^(−1/2−is) Q Q^(−1/2+is) P^(1/2−is))=1, with the sign of s chosen by reflection. The adjoint is the unital *-homomorphism that lifts retained operators, so both Schwarz defects in (II.5) vanish. Set f(z)=X−Γ(conj z)*. Reflection of the upper integration variable is allowed by the even weight. Then Δ is the sum of ||f(is)||₂² and ||f(1/2+is)||₂² integrated with weights π/(cosh(2πs)−1) and π/(cosh(2πs)+1). Multiplying these two operators on the left by A^(is) and the right by B^(−is) gives the differences from the same amplitude A^(1/2+is)B^(−is). Subtracting cancels that amplitude and gives H(s) up to phase and sign. https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1
+
+The bounded analytic strip function f vanishes at 0, so g(ζ)=f(Log ζ/(2πi))/(ζ−1) has a removable boundary point at ζ=1. It is bounded near ζ=0 and O(1/|ζ|) at infinity on the closed upper half-plane away from 0. In Hilbert–Schmidt coordinates set h(ζ)=Σ g_j(ζ) conj g_j(−conj ζ). With r=exp(−2πs), the weighted differentials are dr/(r−1)² and dr/(r+1)² after reversal, and the two boundary numerators are (r−1)g(r) and −(r+1)g(−r). Thus Δ=∫_R ||g(x)||₂² dx and ℒ=∫_0^∞ ||[(r−1)/(r+1)] g(r)+g(−r)||₂² dr.
+
+The reflected cross term in ℒ is Re∫_R [(|x|−1)/(|x|+1)] h(x) dx. Closing in the upper half-plane, with indentation at 0, gives ∫ h=0 and ∫ h(x)/(x²+y²) dx=π||g(iy)||₂²/y. The small arcs vanish by boundedness and the large arcs by O(|ζ|^−2) for h. Replace the cross coefficient by −2/(1+|x|) using the zero integral. Partial fractions give (1+|x|)^−1=(2/π)∫_0^∞ y²/[(1+y²)(x²+y²)] dy. Absolute integrability follows by applying this positive kernel to |h(x)|. The cross term is therefore −4∫_0^∞ y||g(iy)||₂²/(1+y²) dy. Subtracting the diagonal terms of ℒ from those of Δ gives the other positive contribution 4∫_0^∞ r||g(r)||₂²/(1+r)² dr. Substitution on both rays now gives exactly
+
+  Δ−ℒ=2π∫_R [csch²(2πs)||f(is)||₂²
+                    +sech²(2πs)||f(1/4+is)||₂²] ds.
+
+For faithful P,Q the common-weight product mixtures preserve both P,Q exactly. For singular P the scalar identity mixtures give faithful approximants whose marginals are their actual partial traces. Joint convexity bounds the limsup of each relative entropy by its original finite value and lower semicontinuity gives the liminf. At fixed s the supported positive-eigenvalue amplitudes converge. The zero-p cells vanish by their m_i bounds, and √A kills the kernel of P. The physical boundary amplitudes have norm 1, so dominated convergence in the logistic integral applies. The ordinary return is continuous as Q is positive on its fixed compressed support. The limit proves Δ−ℒ≥0 for the original singular pair. The explicit strip integral above is certified as stated for faithful joint states. The supported proof uses a pointwise limit for the inequality, so no uniform approximation in the spectral floor or environment dimension is needed.
+
+3. Gram estimate and critical population
+
+The substitution u=exp(2πs) takes w(s)ds to du/(1+u)². Its Fourier transform is |Γ_Euler(1+iω/(2π))|²=k(ω)=(ω/2)/sinh(ω/2). For a subset U, let k_i=k(ω_i). Direct integration gives ℒ_U=Σ_ij k(ω_i−ω_j)⟨d_i,d_j⟩. The mean of H_U is Σ k_i d_i=H_U(0)−W_U. Subtracting its squared norm leaves the centered Gram C_ij=k(ω_i−ω_j)−k_i k_j. Deleting cell l subtracts ||d_l||₂² plus 2Σ_i k(ω_l−ω_i) Re⟨d_l,d_i⟩ from Δ−ℛ. These are the signs in (6)–(7).
+
+The positive definite Gram G on n distinct frequencies gives squared evaluation norm 1*G^−1 1. Since frequency zero is in U, the constants are a unit one-dimensional summand with evaluation norm 1. The centered summand therefore has squared evaluation norm β_U=1*G^−1 1−1. For the bound β_U≤n−1, the unit vectors u^(iω_i/(2π)) in L²(e^−u du) have rank-one projectors with Hilbert–Schmidt Gram G. The trace of Σ c_i Π_i is Σ c_i, and Cauchy–Schwarz against the identity on the span of the vectors bounds its squared trace by n times its squared Hilbert–Schmidt norm.
+
+Coordinatewise centered evaluation gives ℒ_U≥||H_U(0)−W_U||₂²+||W_U||₂²/β_U, with W_U=0 when β_U=0. The population cap is ||W_U||₂≤2(Σ (1−k_i)²m_i)^(1/2). The triangle inequality for H_U(0) and then for the omitted cells yields the finite maximization in (9).
+
+For p and q the smaller eigenvalues and u=sin²θ=Tr(J_0 F_1), the identity α=p+(1−2p)u gives p≤α and u=O(α) in the small-loss regime. The discarded cell 10 has norm at most 2√(pu)=O(Δ) under α=O(Δ). Its weighted L² norm obeys the same bound, so ℒ_U/Δ−ℒ/Δ→0. The remaining frequencies 0,b,b−a give β_U≤2. Their nonzero-frequency population cap is 2√M with M=(1−k(b))²(1−p)u+(1−k(b−a))²p(1−u)≤α. At p=0 the second term vanishes. Normalize v=||W_U||₂/√Δ and take a convergent subsequence along the upper limit. For r=limsup M/Δ and ℓ=limsup ℒ/Δ the bound becomes
+
+  limsup e²/Δ ≤ 4 max { (√(ℓ−v²/2)+v)² : 0≤v≤2√r, v²≤2ℓ }.
+
+At ℓ=1 the unsquared expression increases from v=0 to v=2/√3. Its first crossing of √(3/2) is v=(√6−√3)/3, with √(3/2)−v positive when squaring. Thus α/Δ with limsup at most (3−2√2)/12 suffices for six. The threshold is 0.01429773960448. This derivation uses α=O(Δ) and Δ→0 and also holds when q stays positive. In the stated collapse regime p/q→1 and u=o(Δ) imply b−a→0 and M=o(Δ), giving four even for some nonvanishing limiting α/Δ. The population threshold is sufficient. The full critical regime remains open.
+
+4. Faithful family and entropy, residual and logistic coefficients
+
+For the matrices (12), A=P⊗η+t⁴ Y_r⊗Z, with trace-zero Pauli factors. B has diagonal blocks (1−q)τ and qτ, and upper/lower off-diagonal block L=√(q(1−q)) y CWC with trace zero. The retained marginals are exactly P,Q and the environment marginals are exactly η,τ. Both joint matrices have trace 1. The lower Schur complement of B is q x²τ. The least eigenvalue of A is at least p λ_min(η)−t⁴ for small t where p is the smaller eigenvalue. These estimates give full support for the finite and asymptotic witnesses. A differs from the product of its marginals by its nonzero Pauli perturbation, and B differs by its nonzero L. An environment-only projection reducing B commutes with τ and W. A reducing projection for A commutes with η and Z, by its bright diagonal block and the imaginary perturbation in its retained off-diagonal block. Both commutants are scalar. The retained commutator is nonzero since z=(1−2p)t√(1−t²)>0 and q≠1/2. The joint commutator is also nonzero for the finite profile. Its bright block is [(1−α)(1−q)hyt+z√(q(1−q))y√(s_0s_1)] [τ,W], using ZW+WZ=0.
+
+The ordinary return is R=K(P⊗I)K*, K=√B(Q^−1/2⊗I), with Tr_env(K*K)=I. Its Gram is K*K=(I⊗C)[[I,yW],[yW,I]](I⊗C), bounded between (1−y)s_1 I and (1+y)s_0 I. Thus the least eigenvalues of B and R are comparable to q and p respectively. In each invariant bright–rare pair, B_i has trace d_tr=(1−q)s+q u and determinant q(1−q)x²su. Cayley–Hamilton gives its positive square root (B_i+√det B_i I)/√(d_tr+2√det B_i). The normalized columns tend to (√s,0) and (y√u,x√u) with error O(√q). Hence K=K_0+O(t⁴), K_0=[[C,yWC],[0,xC]]. The eigenvalues are s+O(q) and q x²u(1+O(q)), with bright projection error O(√q). It follows that log B−(log Q)⊗I=diag(log τ,log(x²τ))+O(√q |log q|).
+
+For A^(0)=P⊗η, the source log minus the retained source log is I⊗log η. Taking the trace against A^(0) gives Δ^(0)=D(η||τ)−2α log x+O(t⁴ |log t|). The Pauli perturbation changes neither marginal. Integrating the entropy derivative along A^(0)+v(A−A^(0)) and using λ_min≥c t² there bounds the change of loss by O(t⁴ |log t|). The top eigenvalue of η increases by h² y² t²/(s_0−s_1)+O(t⁴) and its diagonal is fixed. Differentiating the binary spectral entropy yields D_0=lim Δ/t² below.
+
+Expanding A−R at first order gives bright block −(h+1)yW, off-diagonal retained blocks (1−x)τ and zero rare block after division by t. In path order (rare 0, bright 0, bright 1, rare 1), the three weights are (1−x)s_0, −(h+1)y, (1−x)s_1. Its odd–even block has squared nuclear norm equal to the sum of the squares plus twice the absolute product of the end weights. Thus e²/t² tends to E_0 below.
+
+For A^(0) the source root commutes with retained P^(is). Left multiplication of the physical difference by P^(−is), followed by adjoint, leaves the two phases of Q with coefficients (|j⟩⊗√η−K_j)(⟨j|⊗I)(√P⊗I). The coefficient squared norm is the column difference squared times P_jj. The logistic cross term is bounded by k(b) times the sum of squared norms and k(b)→0. The bright column uses the derivative of √η, which is −hyW/(√s_0+√s_1) from the Sylvester equation. The rare column has limiting squared difference y²+(1−x)². The source root perturbation has Hilbert–Schmidt norm O(t³), by solving its Sylvester equation with least root eigenvalues of order t. This perturbs √ℒ by at most O(t³) because the retained marginals and B stay fixed.
+
+  D_0 = h² y² log(s_0/s_1)/(s_0−s_1)−2(1+κ) log x.
+  E_0 = 4[(h+1)² y²+(1−x)²].
+  L_0 = 2h² y²/(√s_0+√s_1)²+(1+κ)[y²+(1−x)²].
+
+Using log(s_0/s_1)/(s_0−s_1)≥2 and −2 log x≥y²+2(1−x)² gives 6D_0−E_0≥8(h−1/2)²y²+8(1−x)²+6κy²>0. The fixed profiles approach six in outer limits with h=1/2, x↑1, s_0↓1/2, κ↓0. Along these outer limits α/Δ=(1+κ)/D_0 in the inner t limit grows without bound.
+
+5. Exact certification at t=2^−20
+
+For h=1, κ=1/8, (s_0,s_1)=(3/5,2/5) and (x,y)=(12/13,5/13), λ_min(η)>9/25 and λ_min(A^(0)+v(A−A^(0)))≥t²/64 for 0<t≤1/16, 0≤v≤1. This follows from 2/5−y/16>9/25 and (9/25)/8−1/256>1/64. Set δ=t⁴=√q. In each invariant reference block the root denominator d obeys d,√s≥1/2, |d²−s|≤2δ and |1/d−1/√s|≤8δ. Substitution into its four normalized entries gives respective errors ≤7δ,5δ,δ,7δ. Across both blocks these give ||K−K_0||₂≤20δ. The Hilbert–Schmidt norms of K and K_0 are √2 and ||P||_op≤1. Hence ||R−K_0(P⊗I)K_0*||₁≤40√2δ<120δ. With ||P−diag(1,0)−tX_r||₁≤2α+2|z−t|≤5t², the first-order errors for A and for K_0(P⊗I)K_0* are ≤8t² and ≤20t², respectively. This proves |e/t−√(404/169)|≤30t.
+
+For the loss, the two reference blocks satisfy λ_+≥1/3, |λ_+−s|≤2δ, λ_-≥q/8, with bright projection error ≤2δ from the rare-to-bright eigenvector ratio. Each diagonal log error after subtracting the retained log is ≤8δ by the mean value bound for log and the determinant formula. The gap in the two block logarithms is ≤|log q|+3. Thus the reference log's total error is bounded by (14+2|log q|)δ. The interpolation cost for A is bounded by 4t⁴(2|log t|+log 64+|log q|+3), at most (40|log t|+36)t⁴. The top eigenvalue increment v of η solves v=5y²t²−5v² with v≤5t²/4. The binary negative entropy has second derivative at most 5 on [3/5,2/3], giving |D(η||τ)−5y² log(3/2)t²|≤5v²≤8t⁴. Replacing α by (9/8)t² costs at most t⁴/4. Their sum is bounded by (60|log t|+70)t⁴.
+
+For the logistic bound, the Sylvester estimate gives ||√η−C||₂≤ct with c=(5/6)√2 y, and ||√A−√A^(0)||₂≤8t³. The column norms before the last perturbation are bounded by ct+20δ and √α(√(26/169)+ct+20δ). The exact formula k(b)=b√(q(1−q))/(1−2q) gives k(b)≤320δ at t=2^−20. Indeed b≤8|log t|, 1/(1−2q)<2 and |log t|=20 log 2<20 there. These estimates yield the right side of (22).
+
+I ran Python 3.9.6 and SymPy 1.14.0 with
+  python3 -B ../petz-collapse-critical-population-20261202/verify_exact.py
+It exited 0 and printed “Exact marginals, ordinary Petz roots, residual, and finite score bounds passed.” The script checks symbolic identities and exact inequalities between algebraic or rational bounds. The interpolation and logarithm estimates above justify their application to the matrix loss.
+
+I also ran an independent fractions.Fraction check using different rational bounds. For log((1+w)/(1−w)) use the interval with endpoints 2(w+w³/3) and 2(w+w³/3)+2w⁵/[5(1−w²)]. For D_0, take w=1/5 and w=1/25, with weights 125/169 and 9/4, and expand the interval by 1270t² at both ends. This gives 47/100<Δ/t²<49/100. The exact endpoint comparisons
+  (77/50+30t)² < 404/169 < (31/20−30t)²
+give 77/50<e/t<31/20. For (22), take c'=125/273 from √2<10/7 and cap √(26/169) by 2/5. The check was
+  (1+320t⁴)[(c'+20t³)²+(9/8)(2/5+c't+20t⁴)²]
+       < (5/8−8t²)²,   5/8−8t²>0.
+The concluding rational comparisons are 4(49/100)<(77/50)², (31/20)²<6(47/100), and 6(5/8)²<(77/50)². Therefore 4Δ<e²<6Δ and 6ℒ<e² with strictly positive loss.
+
+A separate 110-decimal matrix reconstruction using direct eigendecompositions and the full signed four-cell logistic sum gave e/t=1.5461347109412141, Δ/t²=0.4799963201561026 and ℒ/t²=0.3225155538959021 at the finite t. The finite scores are 4.9803143149094 and 7.4121465321603. The coefficient formulas give D_0=0.4799963201561111, E_0=404/169 and L_0=0.3225155538959228, so the limits are α/Δ→2.3437679681255, e²/Δ→4.9803143149123 and e²/ℒ→7.4121465321643. The numerical reconstruction is a cross-check of the exact bounds.
+
+6. Critical-copy testing on the same physical states
+
+Use A(t)^⊗N and R(t)^⊗N with equal priors and NΔ→λ∈(0,∞). The product ordinary return is exactly the tensor power, by the tensor products of reference roots and retained inverses. Additivity gives true product loss NΔ and t√N→√(λ/D_0).
+
+Measuring (I+W)/2 on the environment gives plus probability 1/2−yt under A and 1/2+yt+O(t²) under R, by the exact marginal η and the first-order expansion of K_0(P⊗I)K_0*. The triangular-array binomial CLT gives the two standardized thresholds ±2y√(λ/D_0) for the majority decision. The tie probability tends to zero by continuity of the normal limit. The equal-prior risk tends to Φ_normal(−2y√(λ/D_0)), as claimed in (23).
+
+For the Poisson test, measure the lower Q eigenprojection F_1 on the retained qubit. The two rare probabilities are α and x²α+O(t⁴). Indeed, the rare diagonal block of K_0(P⊗I)K_0* is x²α τ and the trace-norm error to the physical R is O(t⁴). Let μ=(9/8)λ/D_0 and ν=x²μ. The event count converges in total variation to Pois(μ) under A and Pois(ν) under R. For either label with rare probability r_t, a coupling to independent Pois(r_t) variables bounds the count error by Nr_t², and coupling means costs at most |Nr_t−μ| or |Nr_t−ν|. Both go to zero. The count test has limiting optimal equal-prior risk (1/2) Σ_{k≥0} min(e^−μ μ^k/k!, e^−ν ν^k/k!). The likelihood under R exceeds that under A when μ−ν+k log(x²)>0. For 0<λ<∞ this risk is strictly between 0 and 1/2.
+
+The same copies also give a joint test. Use the three projectors “bright and W+”, “bright and W−”, and “rare”, since these retained and environmental projectors commute. Write Z_N=(N_+−N_−)/√N for bright sign counts and K_N for the rare count. Put a_λ=2y√(λ/D_0). The one-copy sign S is zero on rare outcomes. Then E_A S=−2yt+O(t²), E_R S=2yt+O(t²), E S²=1−r_t, and S times the rare indicator is zero. The one-copy joint characteristic function at (u/√N,v) is E exp(iu S/√N)+r_t(e^(iv)−1). Its Nth power converges to the product of the normal and Poisson characteristic functions. Under A the limit of (Z_N,K_N) is N(−a_λ,1)⊗Pois(μ), and under R it is N(a_λ,1)⊗Pois(ν).
+
+For the optimum risk of this measurement, decompose the finite log likelihood under R versus A into the conditional bright signs and the bright/rare count. The conditional bright probabilities are 1/2±yt+O(t²). The bright sign coefficient in the log likelihood is 4yt+O(t²), and the sign-independent coefficient within the conditional bright law is O(t³), since both products of plus and minus probabilities are 1/4−y²t²+O(t³). The bright/rare log likelihood contributes μ−ν+K_N log(x²)+o_P(1). Thus its full limit is 2a_λ Z+μ−ν+K log(x²). The risk converges to (1/2) E_A[min(1,exp(2a_λ Z+μ−ν+K log(x²)))] by bounded continuity. This improves strictly on the Gaussian-only limiting risk, since the Poisson likelihood ratios differ across k and shift the decision thresholds on intervals of positive Gaussian mass. The Poisson and joint tests here are audit derivations beyond §5.
+
+Each measured risk bounds the limsup of the unrestricted quantum Helstrom risk from above. The Gram trace bound on the full list gives ||H(0)||₂²≤4ℒ. For root fidelity F between the physical A,R, the two amplitudes give 2(1−F)≤||H(0)||₂² by the polar decomposition or purification overlap. Thus liminf F(A,R)^(2N)≥exp(−4λ L_0/D_0). The fidelity–trace inequality gives a positive liminf Helstrom risk of at least (1−√(1−exp(−4λ L_0/D_0)))/2. The exact unrestricted quantum risk and a two-way reconstruction of the quantum product pair are outside these measured limits. The product retained rank is 2^N.
+
+7. Source scope and comparison with published work
+
+Tai-Hsuan Yang's Quantum data processing equality v1 (27 September 2026) assumes faithful finite input states and a CPTP channel. Its §II.1 explicitly reduces the output algebra to the common support. Theorem II.1 (II.8)–(II.9) gives the Poisson boundary and surface identities with Schwarz defects. In v2 (4 October 2026), the overlap is (II.2), the boundary identity is (II.5), the pointwise rotated-recovery inequality is (II.6), and the surface identity is (II.7). The reference-support compression is automatic for the partial trace on the faithful strip data used here. Theorem II.2 concerns measured relative entropy to the averaged rotated return. In v2, Lemma IV.4 and Theorem IV.5 give prescribed-parameter estimates, including s=0 for ordinary Petz, with spectral-count or logarithmic reference constants. Yang leaves supported nonfaithful finite extension for future work in v1 §V.4 and v2 §V.3, and identifies the exact identity for general von Neumann algebras and its QFT scope as open. The audited support argument concerns the finite comparison, while the signed population bound and copy-count Poisson laws come from the present physical calculation. In Yang “Poisson” refers to the strip integral kernel. https://arxiv.org/html/2609.33815v1#S2.Thmtheorem1 https://arxiv.org/html/2609.33815v1#S5.SS4 https://arxiv.org/html/2609.33815v2#S5.SS3 https://arxiv.org/html/2609.33815v2#S4.Thmtheorem5
+
+Theory PR #189 is merged at dbfac7e52b72d5fcd54409afabeaf10616399897. I independently matched the SHA-256 of the remote pinned manuscript to ../petz-strict-excess-small-loss-existence-20261202/manuscript.txt, bfd2ddca95d864c24f48c2421f7b9e7eb76e3a7781f9b85bc38037f91a38dd04. Theorem 90.1 bounds e/2 by √Δ+(1−k(a))√(2p)+[1−k(b)+√(2(1−k(b)))]√α. Its Corollary 91.1 gives limsup S≤4 for α=o(Δ) and the sufficient six threshold [(√(3/2)−1)/(1+2√2)]²≈0.00344618677. The signed Gram method sharpens the sufficient population threshold to 0.01429773960 by accounting for the energy spent moving the mean to s=0. The Lorentzian contour and full logistic estimate are already visible in §90. The explicit exact remainder and evaluation Gram also appear in the antecedent ../petz-optimal-coefficient-20261121/codex-proof.txt §§2–3. https://github.com/the-omega-institute/trureturing-source-theories/pull/189
+https://github.com/the-omega-institute/trureturing-source-theories/blob/dbfac7e52b72d5fcd54409afabeaf10616399897/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md
+
+Proposition 92.1 uses a faithful nonproduct pair with p=q and α=o(Δ), has S→2/log 3, and separates true loss from the retained binary-readout loss by G/Δ→∞. Its G=D(P||Q)−d(p_b||q_b) is the classical readout gap of §§81–83. In the audited pair p is of order Δ, q=t⁸ and α/Δ tends to a positive constant. Its continuum logistic energy ℒ is the denominator in the strict six separation. Both keep the actual relative-entropy loss and the ordinary return. The manuscript's §§87–88, carried by #184, require strict true score excess above six for their transfer. The witness here has true score below six. Theorem 69.1 already has a two-way marked Poisson approximation for a different, flagged marginal-matched Gibbs family, with its own true minimum loss and ordered faithful limits. The current Poisson upper bound follows from an observed retained eigenline with rates μ,ν, and the simultaneous bright sign readout supplies the Gaussian factor. https://github.com/the-omega-institute/trureturing-source-theories/pull/184
+
+Earlier local antecedents include an exactly pure retained, ordered-limit logistic separation in ../petz-retained-qubit-decisive-20261121/pure-retained-compressed-log-upper.txt §5 and the finite-flag critical limit in ../petz-pure-qubit-edge-regimes/proof.txt §§2,5–6. The latter's faithful lift has smaller retained source eigenvalue negligible on its critical scale. The present witness keeps p/Δ→(1/8)/D_0>0 with two faithful correlated joint states on a single simultaneous path. The unrestricted C(2)=6 question and the existence of strict above-six scores at arbitrarily small true loss remain open.
+
+8. Precision notes
+
+At proof.txt lines 152–153, read the supported extension of (5) as Δ−ℒ≥0 with ℛ defined by this difference. Its displayed f-integral formula is proved there in the faithful case. At line 389 the stated lower bound 2/5−ty>9/25 uses the specifically fixed y=5/13. At line 448 the needed finite estimate k(b)≤320δ follows directly as shown in §5 of this audit. Formula (23) is an achievable measured risk. The Poisson count, joint test and quantum lower bound in §6 of this audit are additional consequences for the same physical pair.

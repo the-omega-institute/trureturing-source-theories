@@ -1,0 +1,51 @@
+**Proposition 95.1 (Strict denominator separation).** The states $A,B$ in (95.1) are faithful and correlated for sufficiently small $t>0$, with actual retained marginals $P,Q$ and ordinary Petz return $R$. The retained leakage is $\alpha=(1+\kappa)t^2-2\kappa t^4$. For the quantities of §93,
+$$
+\begin{aligned}
+D_0&=\lim_{t\to0}\frac{\Delta}{t^2}
+  =h^2y^2\frac{\log(s_0/s_1)}{s_0-s_1}-2(1+\kappa)\log x,\\
+E_0&=\lim_{t\to0}\frac{e^2}{t^2}=4[(h+1)^2y^2+(1-x)^2],\\
+L_0&=\lim_{t\to0}\frac{\mathcal L}{t^2}
+  =\frac{2h^2y^2}{(\sqrt{s_0}+\sqrt{s_1})^2}+(1+\kappa)[y^2+(1-x)^2].
+\end{aligned}\tag{95.2}
+$$
+In the rational profile $h=1$, $\kappa=1/8$, $(s_0,s_1)=(3/5,2/5)$, and $(x,y)=(12/13,5/13)$, the ratio $\alpha/\Delta$ tends to $(1+\kappa)/D_0\simeq2.34376797$. The true score tends to $E_0/D_0\simeq4.98031431$ and the ratio with logistic denominator tends to $E_0/L_0\simeq7.41214653$. At the finite value $t=2^{-20}$ the same ordinary residual satisfies
+$$
+0<4\Delta<e^2<6\Delta,\qquad 6\mathcal L<e^2 .
+\tag{95.3}
+$$
+
+*Proof.* Partial tracing gives retained marginals $P,Q$ and complementary marginals $\eta,\tau$ exactly, using the traces of $Y_{\rm r},Z,CWC$. The Schur complement of the bright block of $B$ is $qx^2\tau$. Weyl's bound gives $\lambda_{\min}(A)\ge p\lambda_{\min}(\eta)-t^4>0$ for small $t$. Both joint states differ from the products of their respective marginals. Any environment-only reducing projection for $B$ commutes with $\tau,CWC$. For $A$ it commutes with $\eta$ by the bright diagonal block and with $Z$ by the imaginary off-diagonal perturbation. Each commutant is scalar. The retained off-diagonal is $z=(1-2p)t\sqrt{1-t^2}$, so $P,Q$ do not commute. The lower diagonal entry of $P$ gives the stated $\alpha$.
+
+The normalization of $R$ follows from $\operatorname{Tr}_{\rm env}(K^*K)=I$. The matrix $K^*K$ is the congruence of $\begin{pmatrix}I&yW\\yW&I\end{pmatrix}$ by $I\otimes C$, giving the uniform bounds $(1-y)s_1 I\le K^*K\le(1+y)s_0 I$. They imply that the least eigenvalues of $B$ and $R$ are of order $q$ and $p$, respectively. In each invariant two-dimensional block of $B$, indexed by bright label $i$ and rare label $1-i$, the determinant is $q(1-q)x^2s_i s_{1-i}$. The positive square root of such a block $B_i$ is $(B_i+\sqrt{\det B_i}I)/\sqrt{\operatorname{Tr}B_i+2\sqrt{\det B_i}}$ by Cayley–Hamilton. Its normalized columns give
+$$
+K=K_0+O(\sqrt q),\qquad K_0=\begin{pmatrix}C&yWC\\0&xC\end{pmatrix}.
+\tag{95.4}
+$$
+The bright eigenvalue is $s_i+O(q)$, the rare eigenvalue is $qx^2s_{1-i}(1+O(q))$ and the bright projection differs from the coordinate projection by $O(\sqrt q)$. Hence
+$$
+\log B-(\log Q)\otimes I
+=\operatorname{diag}(\log\tau,\log(x^2\tau))+O(\sqrt q\,|\log q|).
+$$
+For $A^{(0)}$, the product source log and the retained source log give $I\otimes\log\eta$ after subtraction. The loss at $A^{(0)}$ is then $D(\eta\Vert\tau)-2\alpha\log x+O(\sqrt q\,|\log q|)$. The interpolating source states between $A^{(0)}$ and $A$ have least eigenvalues bounded below by a positive multiple of $t^2$. Integrating the derivative of $\operatorname{Tr}A\log A$ and using $\|A-A^{(0)}\|_1=4t^4$ gives an error of $O(t^4|\log t|)$. The reference log term obeys the same error by its spectral floor and the retained terms stay exact. The largest eigenvalue of $\eta$ is $s_0+h^2y^2t^2/(s_0-s_1)+O(t^4)$, with the diagonal of $\eta$ unchanged from $\tau$. The binary spectral entropy derivative gives the first formula of (95.2), with $D_0>0$.
+
+Using (95.4) and $P=|0\rangle\langle0|+t\begin{pmatrix}0&1\\1&0\end{pmatrix}+O(t^2)$ gives
+$$
+A-R=t\begin{pmatrix}-(h+1)yW&(1-x)\tau\\(1-x)\tau&0\end{pmatrix}+O(t^2).
+$$
+In the order rare $0$, bright $0$, bright $1$, rare $1$, the first-order coefficient is a three-edge path of weights $(1-x)s_0,-(h+1)y,(1-x)s_1$. Its odd–even off-diagonal block is two by two with Frobenius norm squared equal to the sum of squared weights and absolute determinant the product of the end weights. The full trace norm is twice the sum of its singular values, giving $E_0$. For each fixed profile, $\log(s_0/s_1)/(s_0-s_1)\ge2$ and $-2\log x\ge y^2+2(1-x)^2$ imply $6D_0-E_0\ge8(h-1/2)^2y^2+8(1-x)^2+6\kappa y^2>0$. With $h=1/2$, the outer limits $x\uparrow1$, $s_0\downarrow1/2$, and $\kappa\downarrow0$ bring $E_0/D_0$ to six from below while letting $(1+\kappa)/D_0$ diverge.
+
+For $A^{(0)}$ the source root commutes with $P^{is}$. Left multiplication by $P^{-is}$ in the physical boundary difference of §93 and then adjoint leaves the two frequencies of $Q$. If $K_j$ is the retained column of $K$, their coefficients are $(|j\rangle\otimes\sqrt\eta-K_j)(\langle j|\otimes I)(\sqrt P\otimes I)$. Their squared norms are the squared column differences times $\operatorname{Tr}(P F_j)$. The absolute cross term is bounded by $k(b)$ times the sum of those squared norms, with $k(b)\to0$. The Sylvester equation at $C$ gives the derivative of $\sqrt\eta$ as $-hyW/(\sqrt{s_0}+\sqrt{s_1})$. The limiting squared rare-column difference is $y^2+(1-x)^2$. Moreover the Sylvester equation for $\sqrt A-\sqrt{A^{(0)}}$ bounds its Hilbert–Schmidt norm by $O(t^3)$, since the least root eigenvalues are of order $t$. This changes $\sqrt{\mathcal L}$ by at most $O(t^3)$ with the actual marginals fixed and proves the last formula of (95.2).
+
+For the rational profile the analytic estimates in §4 of the accompanying proof give, for $0<t\le1/16$,
+$$
+\left|e/t-2\sqrt{101}/13\right|\le30t,\qquad
+\left|\Delta/t^2-D_0\right|\le (60|\log t|+70)t^2.
+\tag{95.5}
+$$
+These follow by bounding each entry of the normalized root block in (95.4), the two reference logarithms, and the integrated entropy derivative. The source eigenvalue floor throughout interpolation is $t^2/64$. In the logistic estimate take $\delta=t^4$, $c=(5/6)\sqrt{2}\,y$. The column bounds are $ct+20\delta$ and $\sqrt\alpha(\sqrt{26}/13+ct+20\delta)$, with root perturbation at most $8t^3$. At $t=2^{-20}$ the exact Fourier factor is $k(b)=b\sqrt{(1-q)q}/(1-2q)\le 320\delta$, so
+$$
+\frac{\sqrt{\mathcal L}}t\le
+\sqrt{(1+320\delta)[(c+20t^3)^2+(9/8)(\sqrt{26}/13+ct+20\delta)^2]}+8t^2<5/8.
+$$
+The logarithm integral bounds $D_0$ between $D_{\rm low}=125/507+9/52$ and $D_{\rm up}=125/338+3/16$. The exact replay checks $77/50<e/t<31/20$ from (95.5), $0<D_{\rm low}-1270t^2$, and the rational comparisons $4(D_{\rm up}+1270t^2)<(77/50)^2$, $6(D_{\rm low}-1270t^2)>(31/20)^2$, and $6(5/8)^2<(77/50)^2$. This yields (95.3). $\square$ [Full proof and finite error derivation](../petz-collapse-critical-population-20261202/proof.txt) · [Exact replay](../petz-collapse-critical-population-20261202/verify_exact.py)
+

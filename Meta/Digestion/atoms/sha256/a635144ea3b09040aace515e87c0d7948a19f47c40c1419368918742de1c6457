@@ -1,0 +1,26 @@
+## 93. Signed cell bound for ordinary Petz recovery
+
+Let $\Phi$ be a finite CPTP map and let $\rho,\sigma$ be states with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, and assume $\operatorname{rank}Q=2$. The ordinary Petz state, true Umegaki loss and full trace-norm residual are
+$$
+R=\sqrt{\sigma}\,\Phi^*(Q^{-1/2}P Q^{-1/2})\sqrt{\sigma},\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-R\|_1.
+\tag{93.1}
+$$
+Take the inverse on $\operatorname{supp}Q$ and use natural logarithms. For a Stinespring isometry $V$ set $A=V\rho V^*$, $B=V\sigma V^*$ and work on the retained support tensored with the environment. Put $X=\sqrt A$, $Y=\sqrt B$. Retained operators in joint expressions are tensored with the environment identity.
+
+Let $P=\sum_i p_i J_i$ and $Q=\sum_j q_j F_j$, with rank-one projections numbered from the larger eigenvalue. Define the cells, omitting $p_i=0$, by
+$$
+\begin{aligned}
+S_{ij}&=XJ_iF_j,& T_{ij}&=\sqrt{p_i/q_j}\,J_iF_jY,& d_{ij}&=S_{ij}-T_{ij},\\
+m_{ij}&=p_i\operatorname{Tr}_{\rm ret}(J_iF_j),&&&
+\omega_{ij}&=\log(p_i/q_j)-\log(p_0/q_0).
+\end{aligned}\tag{93.2}
+$$
+Subscripts $i,j$ in sums over cells below stand for whole cells. Set $w(s)=\pi/(\cosh(2\pi s)+1)$ and $k(x)=(x/2)/\sinh(x/2)$ with $k(0)=1$. For a subset $U$ containing cell $00$, let
+$$
+H_U(s)=\sum_{i\in U}e^{is\omega_i}d_i,\qquad
+\mathcal L_U=\int_{\mathbb R}w(s)\|H_U(s)\|_2^2\,ds,\qquad
+W_U=\sum_{i\in U}(1-k(\omega_i))d_i.
+$$
+The full set has energy $\mathcal L$ and slack $\mathcal R=\Delta-\mathcal L$.
+
