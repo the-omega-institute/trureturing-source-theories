@@ -1,0 +1,38 @@
+## 1. Witness and outcome counts
+
+Let $\Gamma$ denote partial transpose on the three-dimensional input in the basis $(0,1,2)$. The ordered output basis is $(f_{-2},f_{-1},f_0,f_1,f_2)$. Write $I_d$ for the identity, $\dagger$ for adjoint, and an overline for entrywise conjugation. The pure-product length of a positive operator is the least number of nonzero rank-one positive terms of the form $(aa^\dagger)\otimes(bb^\dagger)$ that sum to it, with weights absorbed in the vectors.
+
+Set $T=\operatorname{diag}(-2,-1,0,1,2)$, $e=(1,1,1,1,1)^{\mathsf T}$, and
+
+$$
+A=\operatorname{diag}(0,1,4),\qquad
+B=\begin{pmatrix}
+0&1/10&1/5\\
+1/10&0&i/50\\
+1/5&-i/50&0
+\end{pmatrix}.
+$$
+
+For $t=-2,-1,0,1,2$ define
+
+$$
+\begin{aligned}
+F(t)&=\begin{pmatrix}1&(it-t^2)/100\\(-it-t^2)/100&1/4\end{pmatrix},
+&\Delta(t)&=\det F(t)=\frac14-\frac{t^4+t^2}{10000},\\
+M&=\sum_t F(t)^{-1}
+  =\frac1{77438}\begin{pmatrix}388563&31180\\31180&1554252\end{pmatrix},
+&q&=\lambda_{\max}(M)^{-1},\qquad r=\frac{M_{12}}{1/q-M_{11}},\\
+z&=\operatorname{diag}(\Delta(t))\,(-1,\,3-i,\,-3+3i,\,1-3i,\,i)^{\mathsf T},
+&C_\varepsilon&=T^2/100-qee^\dagger+\varepsilon zz^\dagger,\\
+H_\varepsilon&=I_3\otimes I_5+A\otimes C_\varepsilon+B\otimes T.
+\end{aligned}
+$$
+
+When $N=\operatorname{Tr}_{\rm out}H_\varepsilon$ is positive definite, put
+
+$$
+J_\varepsilon=\tfrac13(N^{-1/2}\otimes I_5)H_\varepsilon(N^{-1/2}\otimes I_5).
+$$
+
+The outcome convention is $J_\varepsilon=\tfrac13\sum_{j=1}^m E_j^{\mathsf T}\otimes\sigma_j$, where the nonzero effects $E_j\succeq0$ sum to $I_3$ and the preparations $\sigma_j$ are pure states on $\mathbb C^5$.
+

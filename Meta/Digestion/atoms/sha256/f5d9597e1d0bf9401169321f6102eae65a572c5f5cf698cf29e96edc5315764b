@@ -1,0 +1,52 @@
+### 1.1. Two Schur eliminations in the physical bases
+
+The $A=0$ input pivot is $I_5$ with column couplings $T/10$ and $T/5$. Subtract the five rank-one outer products of $(1,t/10,t/5)^{\mathsf T}\otimes f_t$ and rescale the remaining two input lines by $D=\operatorname{diag}(1,1/2)$. In output grouping the remainder has input blocks
+
+$$
+K_{tu}=\mathbf 1_{t=u}F(t)+(-q+\varepsilon z_t\overline z_u)I_2.
+$$
+
+Indeed the unscaled diagonal input blocks are $I_5+C_\varepsilon-T^2/100$ and $I_5+4C_\varepsilon-T^2/25$. The unscaled upper off-diagonal input block is $iT/50-T^2/50$. Input transpose replaces $F(t)$ by $\overline{F(t)}$ and keeps the same output update. The real pivot inputs and the real scaling give this same Schur reduction on both sides.
+
+Each $F(t)\succ I_2/5$ by its two leading minors after subtracting $I_2/5$. At $\varepsilon=0$, whiten the block diagonal $\bigoplus_t F(t)$. The two nonzero eigenvalues of the subtracted operator are the eigenvalues of $qM$, since the block column of the whitened update has blocks $F(t)^{-1/2}$ and Gram matrix $M$. Its largest eigenvalue is one and simple, and the other is strictly smaller. The same reasoning holds with $\overline{F(t)}$, since $\sum_t\overline{F(t)}^{-1}=M$. Both remainders are positive semidefinite of rank nine. The vector with slices $F(t)^{-1}(r,1)^{\mathsf T}$ generates the first kernel, and its conjugate generates the second. Write its components as
+
+$$
+k_1(t)=\frac{r/4+(t^2-it)/100}{\Delta(t)},\qquad
+k_2(t)=\frac{1+r(t^2+it)/100}{\Delta(t)}.
+$$
+
+The real and imaginary coefficient lists of $z_t/\Delta(t)$ each annihilate the monomials $1,t,t^2$ under summation over $t$. Thus $z^\dagger k_h=z^\dagger\overline{k_h}=0$ for both $h$. The positive update $I_2\otimes\varepsilon zz^\dagger$ kills both kernels and leaves the two ranks unchanged. The first pivot adds five to each rank. In physical coordinates the kernel of $H_\varepsilon$ has slices
+
+$$
+g(t)=\bigl(-t(k_1(t)+k_2(t))/10,\ k_1(t),\ k_2(t)/2\bigr)^{\mathsf T}.
+$$
+
+Here $D$ restores the last two coordinates, and the pivot equation gives the first. The kernel of $H_\varepsilon^\Gamma$ has slices $\overline{g(t)}$.
+
+In the second elimination take the $t=0$ output pivot of $K$. Use $E=(-2,-1,1,2)$ for the remaining output labels, $d_1=1$, $d_2=1/4$, and put
+
+$$
+p_h^0=d_h-q,\qquad p_h=p_h^0+\varepsilon |z_0|^2,\qquad n_t=z_t\overline{z_0},\qquad s_t=-q+\varepsilon n_t.
+$$
+
+The pivot is $\operatorname{diag}(p_1,p_2)\succ0$, and the coupling from zero to $t\in E$ is $s_t I_2$. For each two-dimensional input basis vector $e_h$ the corresponding graph column is
+
+$$
+e_h\otimes\left(\sqrt{p_h} f_0+\sum_{t\in E}\frac{s_t}{\sqrt{p_h}}f_t\right).
+$$
+
+Subtracting the two rank-one outer products gives the Schur tail $R$. In the $h$-th diagonal input block it subtracts $ss^\dagger/p_h$. The upper off-diagonal input block stays $\operatorname{diag}_{t\in E}((it-t^2)/100)$. The graph inputs are real, so the transposed remainder is exactly $R^\Gamma$. Both tails have rank seven. Their kernel generators are the restrictions of $k$ and $\overline k$ to $E$, since the invertible pivot determines the omitted component of each kernel vector from the rest.
+
+Writing $e_E=(1,1,1,1)^{\mathsf T}$, the two diagonal input blocks of $R$ are
+
+$$
+\begin{aligned}
+R_{hh}&=d_h I_4-(q+q^2/p_h^0)e_E e_E^\dagger+\varepsilon U_h,\\
+(U_h)_{tu}
+ &=z_t\overline z_u+\frac{q^2|z_0|^2}{p_h p_h^0}
+   +\frac{q(n_t+\overline{n_u})}{p_h}-\frac{\varepsilon n_t\overline{n_u}}{p_h}.
+\end{aligned}
+$$
+
+This follows by expanding $ss^\dagger/p_h$, with the identity $1/p_h^0-1/p_h=\varepsilon |z_0|^2/(p_h p_h^0)$. It supplies the target for the scaled equations at both endpoints.
+
