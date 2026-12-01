@@ -3578,3 +3578,415 @@ The lower-half approval 6b0866a17243d5c867d3a3a3 supplies the result on $m\le r^
 This is an independently reviewed ordinary proof with a rational certificate. Its quantifiers are two anticommuting CAR modes, a common attained cap and exponent $3$. The sufficient family of Remark 3.15 at general exponents, mode counts, odds and signs, and the general exact-time equivalence of Conjecture 3.14 remain beyond this theorem. [Wu v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53)
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Physical parity optimization and two unequal-odds regions for Wu’s cubic inequality
+
+For two CAR modes at finite unequal odds, the deficit at exponent three has an attained minimum over the physical orientations of each fixed spectral parity projection. The minimum uses a two-by-two Hermitian eigenvalue, an odd-plane projection and a determinant phase. An explicit finite-detuning box of embedded spectra has a uniform positive deficit in every complex frame. Along each finite band of the cold tracial-spectator edge there is an all-matrix strip of positive width, with exactly scalar equality. The published equal-odds Theorem 33.1 also gives a compact near-diagonal continuation. [Published §33][wu34-33]
+
+### 34.1. Physical normalization and directed energy
+
+Use ordinary trace and natural logarithms. Let $1\le r\le R<\infty$, put $t_1=R$ and $t_2=r$, and write $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$ and $d_t=\operatorname{diag}(a_t,b_t)$. In occupation order $00,01,10,11$, use zero-based matrix units and set
+
+$$
+\begin{aligned}
+D&=d_r\otimes d_R,\qquad G=D^{1/6},\qquad M=GXG,\qquad T=\operatorname{Tr}M^3,\\
+J_1&=E_{01}-E_{23}=Z\otimes e,\qquad
+J_2=E_{02}+E_{13}=e\otimes I,\qquad
+Z=\operatorname{diag}(1,-1),\quad e=|0\rangle\langle1|,\\
+K_J(Y)&=\tfrac12\{J^\ast J,Y\}-J^\ast YJ,\qquad
+L=L_1+L_2,\qquad L_j=2a_{t_j}K_{J_j}+2b_{t_j}K_{J_j^\ast}.
+\end{aligned}
+\tag{34.1}
+$$
+
+For complex Hermitian $X\succeq0$ define
+
+$$
+\begin{aligned}
+\mathcal E_j(M)&=\tfrac98\operatorname{Tr}\bigl(M^2G L_j(X)G\bigr),\\
+H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D),\\
+\Delta_{r,R}(X)&=\mathcal E_1(M)+\mathcal E_2(M)-\alpha(R)H_D(M),\\
+\alpha(R)&=\frac{3(R^2-1)}{4(R^2+R+1)\log R}\quad(R>1),\qquad \alpha(1)=\tfrac12 .
+\end{aligned}
+\tag{34.2}
+$$
+
+The convention $0\log0=0$ extends the formula continuously to singular inputs, including $X=0$. Wu v1 (2.1), (2.4) and (3.54) give the entropy, symmetric embedding and prefactor $3(3/2)/4=9/8$. In (3.20)–(3.27), the last mode occupies the left tensor factor. Differentiating the one-qubit channel with stationary state $d_t$ in the positive-generator convention gives the entries $2b_t(Y_{00}-Y_{11})$, $2a_t(Y_{11}-Y_{00})$ on the diagonal and off-diagonal rate one. The right channel is conjugated by $\operatorname{diag}(I,Z)$, giving the sign of $J_1$. The unitary fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ exchanges the jumps and the Gibbs factors. [Wu v1, embedding, signed-spin generator and cap][wu34-wu]
+
+The actual log odds are $3\log t_j$ and the cap is $\beta=3\log R$. At $s=3$, the coefficient in (3.55) is $(9/2)\sinh(\beta/6)\sinh(\beta/3)/[\beta\sinh(\beta/2)]$, which gives (34.2) and agrees with (33.3). Its reciprocal is $4g_3(\beta)$, where $g_3(b)=b[\coth(b/6)+\coth(b/3)]/18$ and $g_3(0)=1/2$. Since the derivative of $v\coth v$ is positive for $v>0$ by $\sinh(2v)>2v$, one has $0<\alpha(R)\le\alpha(t)\le1/2$ for $1\le t\le R$, with strict decrease away from the tracial endpoint. For $T>0$ let $\rho=M^3/T$. Then $H_D(M)=T D_{\rm rel}(\rho\Vert D)$, where $D_{\rm rel}$ is quantum relative entropy. Its nonnegativity makes the actual cap the strongest admissible finite cap for fixed odds. Every proved nonnegative or strict sign also holds at any larger finite cap for the same odds and inputs. [Wu v1, Remark 3.15][wu34-cap]
+
+Congruence by $G$ bijects the complex positive semidefinite cone onto itself and preserves rank. Every density $\rho$ is realized by $M=\rho^{1/3}$, and every labelled spectrum and complex orthonormal frame is physical through $X=G^{-1}M G^{-1}$. In (34.2) the logarithms of the scale cancel, so scaling $X$ by a nonnegative constant scales the deficit cubically. At $X=cI$ one has $L(cI)=0$ and $M^3=c^3D$. For $X\ne0$, the condition $\rho=D$ is equivalent to $X=cI$ with $c>0$.
+
+Write $M=U\Lambda U^\ast$, $\Lambda=\operatorname{diag}(x_i)_{i=0}^3$ and $w^{(j)}_{ik}=|(U^\ast J_jU)_{ik}|^2$, with $i$ the target and $k$ the source. For one mode $t=t_j$, set $J=J_j$, $N=J^\ast J$ and $P_J=JJ^\ast=I-N$. From $GJG^{-1}=t^{-1/2}J$ and its adjoint relations,
+
+$$
+G L_j(X)G
+=a_t\{N,M\}+b_t\{P_J,M\}-2a_t t J^\ast M J-2b_t t^{-1}J M J^\ast .
+\tag{34.3}
+$$
+
+The column sums of $w^{(j)}$ are $n_i^{(j)}=(U^\ast N U)_{ii}$ and the row sums are $1-n_i^{(j)}$. Taking the trace against $(9/8)M^2$ in (34.3) gives
+
+$$
+\mathcal E_j(M)=\sum_{i,k}\gamma_t(t x_i-x_k)^2(t x_i+x_k)w^{(j)}_{ik},
+\qquad \gamma_t=\frac{9}{4(1+t^3)} .
+\tag{34.4}
+$$
+
+Indeed the two losses contribute $\gamma_t(t^3x_i^3+x_k^3)$ per cell and the two gains contribute $-\gamma_t(t^2 x_i^2x_k+t x_i x_k^2)$. The calculation applies at zero and repeated roots. Put $p_i=x_i^3$ and use $\log D=\log(a_ra_R)I+\sum_j3\log(t_j)J_j^\ast J_j$. The deficit is $F-\mathcal R$, where
+
+$$
+\begin{aligned}
+A_t&=\gamma_t t^2,\qquad B_t=\gamma_t t,\qquad q_t=\gamma_t(t^3-1)-3\alpha(R)\log t,\\
+F&=\bigl[\gamma_R R^3+\gamma_r r^3+\alpha(R)\log(a_Ra_r)\bigr]T
+      +\alpha(R)\sum_{p_i>0} p_i\log(T/p_i),\\
+\mathcal R&=\sum_{j=1}^2\sum_{i,k}
+\bigl(A_{t_j}x_i^2x_k+B_{t_j}x_ix_k^2+q_{t_j}p_k\bigr)w^{(j)}_{ik}.
+\end{aligned}
+\tag{34.5}
+$$
+
+The pure cells in (34.4) contribute $\gamma_t t^3 T-\gamma_t(t^3-1)\sum_i n_i^{(j)}p_i$. The Gibbs occupation field adds $3\alpha(R)\log t\sum_i n_i^{(j)}p_i$, giving the sign of $q_t$ in (34.5).
+
+### 34.2. Exact minimum over the physical parity orientations
+
+**Theorem 34.1 (unequal-odds parity minimum).** Fix a nonnegative labelled diagonal $\Lambda$ and a rank-two orthogonal projection $P$ in spectral coordinates. Let $P_{\rm e}$ be the physical projection onto the $00,11$ plane. Take orthonormal row bases $E,O$ of $P,I-P$, respectively, meaning that $E^\ast E=P$ and $O^\ast O=I-P$. For $j=1,2,3$ put $E_j=E\Lambda^j E^\ast$, $O_j=O\Lambda^j O^\ast$ and $C_j=O\Lambda^j E^\ast$. For each rank-one orthogonal projection $Q$ on the reference odd plane put
+
+$$
+\begin{aligned}
+D_A&=A_r I+(A_R-A_r)Q,\qquad D_A^{\rm op}=(A_R+A_r)I-D_A,\\
+D_B&=B_r I+(B_R-B_r)Q,\qquad D_B^{\rm op}=(B_R+B_r)I-D_B,\\
+D_q&=q_r I+(q_R-q_r)Q,\\
+K(Q)&=\operatorname{Tr}(E_1)\operatorname{Tr}(D_A^{\rm op} O_2)
+      +\operatorname{Tr}(E_2)\operatorname{Tr}(D_B^{\rm op} O_1)
+      +\operatorname{Tr}(D_q O_3)+(q_R+q_r)\operatorname{Tr}(E_3),\\
+L(Q)&=\operatorname{Tr}\bigl((D_B-D_A^{\rm op}) O_2\bigr)E_1
+      +\operatorname{Tr}\bigl((D_A-D_B^{\rm op}) O_1\bigr)E_2-(q_R+q_r)E_3,\\
+H_B(Q)&=\operatorname{adj}(C_1)D_B C_2,\qquad
+V(Q)=\operatorname{adj}(D_A C_1)C_2+\operatorname{Tr}\bigl(H_B(Q)\bigr)I-H_B(Q).
+\end{aligned}
+\tag{34.6}
+$$
+
+Then the minimum of the physical deficit over $U\in U(4)$ with $U^\ast P_{\rm e}U=P$ is
+
+$$
+F-\max_{\substack{Q=Q^\ast=Q^2,\ \operatorname{Tr}Q=1\\ |z|=1}}
+\left[K(Q)+\lambda_{\max}\bigl(L(Q)+zV(Q)+\bar z V(Q)^\ast\bigr)\right].
+\tag{34.7}
+$$
+
+Every maximizer of the right-hand reward is realized by a physical frame. The formula includes ties and zero roots, and a corresponding relabelling of $\Lambda$ and $P$ leaves the value invariant. Minimizing (34.7) also over $P$ gives the full spectral-orbit minimum.
+
+Proof. The even rows of $U$, in order $00,11$, are the rows of $WE$, and its odd rows, in order $01,10$, are the rows of $SO$, with $W,S\in U(2)$. All such choices give unitary frames and exhaust the fiber. Denote the even rows by $f,g$ and the odd rows by $h,k$. The two jump entries from spectral column $\ell$ to $i$ are $\overline{f_i}h_\ell-\overline{k_i}g_\ell$ and $\overline{f_i}k_\ell+\overline{h_i}g_\ell$. Let $e_0,e_1$ be the coordinate vectors of a row plane and put $Q=S^\ast e_0e_0^\ast S$, $w=W^\ast e_0$. In the sum of squared individual terms, the odd weights for even target $f$ are $D_A$ and $D_B$ in the reference odd plane. They are switched to $D_A^{\rm op}$ and $D_B^{\rm op}$ for even source $g$. Thus the $A$ part uses $(WE_2W^\ast)_{00}\operatorname{Tr}(D_A O_1)$ and $(WE_1W^\ast)_{11}\operatorname{Tr}(D_A^{\rm op} O_2)$. The $B$ part uses $(WE_1W^\ast)_{00}\operatorname{Tr}(D_B O_2)$ and $(WE_2W^\ast)_{11}\operatorname{Tr}(D_B^{\rm op} O_1)$. The occupation part is $\operatorname{Tr}(D_q O_3)+(q_R+q_r)(WE_3W^\ast)_{11}$. Replacing the second even diagonal entry by the trace minus the first gives $K(Q)+w^\ast L(Q)w$.
+
+For the interference put $C'_j=SC_jW^\ast$. The signed entries give twice the real part of the two determinants
+
+$$
+\det\bigl(C'_2 e_0,\operatorname{diag}(A_R,A_r)C'_1 e_1\bigr),
+\qquad
+\det\bigl(C'_1 e_0,\operatorname{diag}(B_R,B_r)C'_2 e_1\bigr).
+\tag{34.8}
+$$
+
+For instance the first determinant is $A_r(C'_2)_{00}(C'_1)_{11}-A_R(C'_2)_{10}(C'_1)_{01}$. In (34.8) remove $S$ from the odd columns, then set $z=\det(S)\overline{\det(W)}$. For two square matrices $A,B$ of order two the determinants with columns $(Be_0,Ae_1)$ and $(Ae_0,Be_1)$ are the $00$ and $11$ entries of $\operatorname{adj}(A)B$, respectively. Applying this identity and $\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$ gives $z$ times the $00$ entry of $W\operatorname{adj}(D_A C_1)C_2W^\ast$ and $z$ times the $11$ entry of $WH_B(Q)W^\ast$. These are polynomial identities, including for singular blocks. Again replacing the second diagonal by trace minus first gives $2\operatorname{Re}(z\,w^\ast V(Q)w)$.
+
+Choose $S$ for any $Q$ and complete any unit $w$ to the first column of $W^\ast$. Multiplying $S$ on the left by $\operatorname{diag}(\zeta,1)$ preserves $Q$ while multiplying $z$ by the arbitrary phase $\zeta$. Hence $Q,w,z$ are independently realizable. Rayleigh's principle maximizes over $w$ and compactness gives attainment over $Q,z$, including multiple top eigenvalues. The jumps retain the same rotations and phase throughout. $\square$
+
+At equal odds the $Q$ dependence vanishes. For $H=\operatorname{adj}(C_1)C_2$ the phase matrix becomes $B_R\operatorname{Tr}(H)I+(A_R-B_R)H$, as in the earlier equal-odds parity reduction. For any fixed $Q$, an upper bound on the largest eigenvalue in (34.7) is equivalent to nonnegative trace and determinant of the bound times $I$ minus the displayed Hermitian matrix for all $|z|=1$. Substituting $z=(1+\mathrm i u)/(1-\mathrm i u)$ and clearing the positive denominators gives real polynomial inequalities of degrees at most two and four, respectively, with $z=-1$ checked separately. For fixed $w,z$, the reward is affine in $Q$ since the two-by-two adjugate is linear. Writing it as a constant plus the trace of $Q$ against a Hermitian matrix gives another two-by-two largest-eigenvalue reduction if the odd variable is eliminated first.
+
+### 34.3. A rephasing-invariant complex orbit
+
+**Proposition 34.2 (a separated complex example).** At $(r,R)=(2,16)$ use the labelled roots $(1/256,1/2,1/128,1)$, so the embedded condition number is $256$. There is a parity projection $P$ with $\operatorname{Im}(P_{01}P_{12}P_{20})\ne0$ for which every frame has $\Delta_{2,16}>44/100000$. In one such frame the warmer energy is strictly below the conditional entropy bound, in the scale
+
+$$
+\mathcal E_2(M)<\alpha(R)T D_{\rm rel}\bigl(\rho\Vert d_r\otimes\tau\bigr),
+\qquad \tau=\operatorname{Tr}_{\rm left}\rho .
+\tag{34.9}
+$$
+
+The orbit sign and the shortfall for a continuing choice of frame persist in a neighborhood of the two odds, the labelled roots and the cut.
+
+Proof. Start at $P_0=\operatorname{diag}(1,0,0,1)$. The blocks $C_1,C_2$ vanish and $E_j,O_j$ are diagonal. In (34.6) the reward is separately affine in $Q_{00}$ and $|w_0|^2$, each in $[0,1]$. Its maximum is attained at a corner, corresponding to the independently swapped even and odd coordinate assignments. The exact enclosures in §34.7 give every corner deficit greater than $46/100000$.
+
+Put $a=a_{16}$, $p_i=x_i^3$ and $m=(aT-p_0-p_2)/(p_3-p_0)$. The rational value satisfies $0<m<1$. Let $F_0$ act on the physical even rows by the unitary with diagonal $\sqrt{1-m}$ and both off-diagonal entries $\mathrm i\sqrt m$, and as the identity on the odd rows. In this frame the cold marginal is exactly $d_{16}$. Its zero-bit mass increases by $m(p_3-p_0)$ before division by $T$, and the $00,11$ coherence has zero partial trace. The two energies interpolate linearly between the original and even-swapped assignments, with weights $1-m,m$. The entropy increases by $m(p_3-p_0)\log(D_{33}/D_{00})$. The replay gives
+
+$$
+\alpha(R)H_D(M)-\mathcal E_2(M)>1/10000,\qquad
+\mathcal E_2(M)+\mathcal E_1(M)-\alpha(R)H_D(M)>95/100000 .
+\tag{34.10}
+$$
+
+At this frame $H_D(M)=T D_{\rm rel}(\rho\Vert d_r\otimes\tau)$. The strict shortfall in (34.10) thus has the same fixed-marginal mechanism as the earlier conditional example. The full deficit includes the physical colder energy.
+
+For the new cut take $\nu=10^{-8}$, $c=(1-\nu^2)/(1+\nu^2)$ and $s=2\nu/(1+\nu^2)$. Let $V$ be the product, from left to right, of the Givens rotations in ordered planes $(0,1),(0,2),(3,1),(3,2)$, with respective phases $1,1,1,\mathrm i$. The block of phase $\xi$ on its ordered plane is $\left(\begin{smallmatrix}c&-\bar\xi s\\ \xi s&c\end{smallmatrix}\right)$. Put $P=V^\ast P_0 V$. The two even rows of $V$ are
+
+$$
+\begin{pmatrix}
+c^2&-cs&-c^2s-\mathrm i s^3&-(1+\mathrm i)cs^2\\
+0&-s&\mathrm i cs&c^2
+\end{pmatrix}.
+\tag{34.11}
+$$
+
+Their Gram matrix gives $P_{01}=-c^3s$, $P_{12}=c^3s^2(1-\mathrm i)$ and $P_{20}=-c^4 s+\mathrm i c^2s^3$, using $c^2+s^2=1$. Consequently
+
+$$
+\operatorname{Im}(P_{01}P_{12}P_{20})=-c^8 s^4\ne0 .
+\tag{34.12}
+$$
+
+Diagonal rephasing multiplies the three factors by phases whose product is one. Thus no rephasing of these distinct eigenlines can make $P$ real. A real eigenframe would give a real $U^\ast P_{\rm e}U$, so every frame realizing the cut requires complex eigenvectors even after rephasing.
+
+Each rotation differs from the identity in operator norm by $2\nu/\sqrt{1+\nu^2}$, hence $\delta_V=\|V-I\|\le8\nu<2/10^7$. Every frame for $P$ is $U_0V$ with $U_0$ a frame for $P_0$. For $J'=U_0^\ast J_jU_0$, Cauchy–Schwarz for the change of squared moduli gives
+
+$$
+\sum_{i,k}\bigl|| (V^\ast J'V)_{ik}|^2-|J'_{ik}|^2\bigr|
+\le 2\sqrt2\|V^\ast J'V-J'\|_2\le8\delta_V ,
+\tag{34.13}
+$$
+
+where $\|\cdot\|_2$ is the Hilbert–Schmidt norm and $\|J'\|_2=\sqrt2$. For $x_i\le1$, the energy cell is in $[0,9/4]$ by $(u-v)^2(u+v)\le\max(u,v)^3$ for $u,v\ge0$. The orientation-dependent Gibbs coefficient $3\alpha(R)\log(t_j)p_k$ also belongs to $[0,9/4]$. Their sum bounds the absolute coefficient for each cell by $9/2$. Thus (34.13) bounds the change in $\Delta_{2,16}$ over these two fibers by $72\delta_V$. It gives the same bound for the change in $\alpha(R)H_D(M)-\mathcal E_2(M)$. The first claim follows from $46/100000-72(2/10^7)>44/100000$.
+
+For $U=F_0V$ the density changes by at most $2\delta_V$ in trace norm, since the trace-one diagonal density is unitarily conjugated by $V$. The same bound holds for the cold marginal by contractivity of partial trace. Along the segment from $d_{16}$ to $\tau$, every smallest eigenvalue is at least $a_{16}/2$, using $2\delta_V\le 4/10^7<a_{16}/2$. The trace derivative of $D_{\rm rel}(\cdot\Vert d_{16})$ there pairs the direction with $\log\tau-\log d_{16}+I$, of operator norm at most $2\log(2/a_{16})+1<25$. The product logarithm and partial trace give
+
+$$
+T D_{\rm rel}(\rho\Vert d_r\otimes\tau)
+=H_D(M)-T D_{\rm rel}(\tau\Vert d_{16}) .
+\tag{34.14}
+$$
+
+The subtracted term in the scaled shortfall costs at most $\alpha(R)T\cdot25\cdot2\delta_V\le100\delta_V$, since $T\le4$ and $\alpha(R)\le1/2$. The shortfall therefore stays positive by $1/10000-172(2/10^7)>0$. Nearby projections admit continuous row bases, for instance by projecting each reference basis and applying inverse square-root orthonormalization. The deficit is continuous in both odds, the roots and these bases, with a compact parameter space $U(2)\times U(2)$ for the orientations. This preserves the uniform sign on nearby fibers. Taking the same rotations in the chosen bases preserves (34.9) for the continuing frame. $\square$
+
+### 34.4. A uniform bound on an independently varying spectral box
+
+**Theorem 34.3 (all frames near a one-distinguished-root spectrum).** For any $1\le r\le R<\infty$ and nonzero $X$, write the ordered spectrum of $M$ as $h(u,y,x,1)$, where $h>0$ is its largest eigenvalue. Put $p=u^3$, $f(v)=v\log v$ with $f(0)=0$, and
+
+$$
+I(p)=f(p)+f(3+p)-2f(1+p)-4\log2,\qquad d=(1-y^3)+(1-x^3).
+$$
+
+If $y>0$, then
+
+$$
+\frac{\Delta_{r,R}(X)}{h^3}
+\ \ge\ \alpha(R) I(p)-\left[\frac92+\alpha(R)\log\frac{3+p}{y^3}\right]d .
+\tag{34.15}
+$$
+
+In particular the entire closed box
+
+$$
+\frac32\le r\le\frac52,\qquad 12\le R\le20,\qquad
+0\le u\le\frac12,\qquad
+\frac{999}{1000}\le y\le x\le1
+\tag{34.16}
+$$
+
+satisfies $\Delta_{r,R}(X)>(33852889/10^9)h^3>h^3/40$ for every complex frame. This includes rank three, all openings of its zero root through the box, repeated-root walls and faithful four-level spectra.
+
+Proof. By homogeneity take $h=1$. At the anchor roots $(u,1,1,1)$, write $M=I+(u-1)vv^\ast$ with $\|v\|=1$, so that $T_0=3+p$. For one jump $J$ let $n=\langle v,J^\ast Jv\rangle$. The pure terms of the energy depend on $v$ only through $n$. In each of $\operatorname{Tr}(M^2J^\ast M J)$ and $\operatorname{Tr}(M^2J M J^\ast)$ expand $M^\ell=I+(u^\ell-1)vv^\ast$. The terms containing one $vv^\ast$ depend on $n$ or $1-n$. The two-projection term is $(1-u)(1-u^2)|\langle v,Jv\rangle|^2$ in both traces and enters the energy with negative sign by (34.3). Cauchy–Schwarz on the range and source planes gives $|\langle v,Jv\rangle|^2\le n(1-n)$.
+
+In the tensor representation for this individual mode, conjugate by $\operatorname{diag}(I,Z)$ for $J_1$ and use the identity for $J_2$. The conjugation commutes with $D$ and the occupation projectors and puts the jump on a single qubit. In these coordinates a mode vector of occupation $n$ tensored with a unit spectator vector attains $n(1-n)$. Replacing $v$ by this auxiliary vector leaves the spectrum and mode Gibbs field fixed and can only decrease this mode's energy. Apply this comparison individually to the two modes on the original $v$.
+
+In the normalized auxiliary density the spectator decomposes into its chosen line and its orthogonal line, of masses $(1+p)/T_0$ and $2/T_0$. The conditional mode densities have eigenvalues $(p,1)/(1+p)$ and $(1,1)/2$. The powers $1/3$ and $2/3$ in the energy give a factor equal to the block mass, so the normalized mode energy is a mass-weighted sum of its two conditional energies. Wu's one-qubit theorem at parameter $3\log t/2$ gives each conditional energy at least $\alpha(t)$ times its relative entropy to $d_t$. We may use $\alpha(R)\le\alpha(t)$ by nonnegative relative entropy. At $p=0$ use continuity of the one-qubit formula. The two conditional entropies averaged over the spectator combine to the contribution $-S_{\rm joint}+S_{\rm sp}$ and the expectation of the negative mode Gibbs logarithm. Here $S_{\rm joint}$ is the entropy of $(p,1,1,1)/T_0$ and $S_{\rm sp}$ that of $((1+p),2)/T_0$. The Gibbs terms are the original ones by the preserved occupation. After summing the two mode bounds and subtracting the full entropy in (34.2), the remaining bound is $\alpha(R)T_0(2S_{\rm sp}-S_{\rm joint})=\alpha(R)I(p)$. The entropy difference is the classical mutual information of the mass table $\left(\begin{smallmatrix}p&1\\1&1\end{smallmatrix}\right)/T_0$. [Wu v1, one-qubit theorem][wu34-wu]
+
+Return to the original frame and lower two of the three unit roots to $y,x$, holding the smallest root $u$ fixed. The pure energy coefficient of a decreased cubed root is $\gamma_t[t^3(1-n_i^{(j)})+n_i^{(j)}]\le9/4$ per jump. Every mixed monomial is nondecreasing in each root before its negative coefficient, so lowering roots only improves the mixed contribution. The energy loss is therefore at most $(9/2)d$. The entropy derivative in a diminished mass $p_i$ is $\log(p_i/T)-\langle v_i,\log D\,v_i\rangle$, with $v_i$ its fixed eigenvector. Since $\log D\preceq0$, $p_i\ge y^3$ and $T\le3+p$ along the path, it is bounded below by $-\log((3+p)/y^3)$. The entropy increase from decreasing those masses is at most $d\log((3+p)/y^3)$. This calculation also applies with the fixed root $u=0$. It proves (34.15).
+
+For (34.16), $I'(p)=\log[p(3+p)/(1+p)^2]<0$ on $0<p<1$, with continuous extension of $I$ at zero. The logarithm in (34.15) increases with $p$ and decreases with $y$, and $d$ is at most $d_* = 2[1-(999/1000)^3]=2997001/500000000$. Put $L_*=\log[(25/8)/(999/1000)^3]$. The rational enclosures in §34.7 give $I(1/8)-d_*L_*>0$. Thus the right side of (34.15) on the full box is at least
+
+$$
+\alpha(20)[I(1/8)-d_*L_*]-\tfrac92 d_*
+>\frac{33852889}{10^9}.
+\tag{34.17}
+$$
+
+The minimum of that sufficient lower bound is taken at $R=20$, $p=1/8$, $y=x=999/1000$, by monotonicity of $\alpha$ and the stated bounds. $\square$
+
+At $(r,R)=(2,16)$ the roots $(1/2,999/1000,1999/2000,1)$ give $\lambda_{\max}(\rho)\le[1+2(999/1000)^3]^{-1}<1/2$ and $\langle11|D|11\rangle>7/8$. The projection onto $|11\rangle$ in the variational formula yields $\|\rho-D\|_1>1/2$ in every frame. The earlier sufficient marginal criterion requires $\tau=\operatorname{Tr}_{\rm left}\rho$ faithful and $2\alpha(R)c(1/m)\le1$, where $m=a_r\lambda_{\min}(\tau)$ and $c(v)=(v\log v-v+1)/(\sqrt v-1)^2$ with $c(1)=2$. In (34.16), $m\le4/35$. The function $c$ is increasing for $v\ge1$ because with $z=\sqrt v$ its derivative has the sign of $(z^2-1-2z\log z)/(z-1)^3$, and the numerator increases from zero at $z=1$. The rational bound $(35/4)\log(35/4)-35/4+1>10$ and $(\sqrt{35/4}-1)^2<4$ give $c(35/4)>5/2$. Moreover $\alpha(R)>9/40$ on $[12,20]$, using $\log20<3$ and the increasing ratio $(R^2-1)/(R^2+R+1)\ge143/157>9/10$. Hence $2\alpha(R)c(1/m)>9/8$ whenever $m>0$ on this box. At $m=0$ the criterion's faithfulness hypothesis fails.
+
+### 34.5. Kernel opening and the normalized minimizer floor
+
+**Proposition 34.4 (support opening).** Fix finite odds and a nonzero singular $X$. In a fixed eigenframe of $M$ open a nonempty subset $A$ of its zero roots to a common $\varepsilon>0$. Write $S$ for the original positive-root labels and set
+
+$$
+c_1=\sum_j\left[
+\sum_{i\in S,\,k\in A} A_{t_j}x_i^2 w^{(j)}_{ik}
++\sum_{i\in A,\,k\in S} B_{t_j}x_k^2 w^{(j)}_{ik}\right].
+\tag{34.18}
+$$
+
+If $c_1>0$, the deficit and its ratio to the mass decrease for sufficiently small $\varepsilon$. If $c_1=0$, they increase for sufficiently small $\varepsilon$. Opening the whole kernel always has $c_1>0$. In particular faithful nonnegativity at fixed odds implies strict positivity at every nonzero singular input.
+
+Proof. The linear change from (34.4) is $-c_1\varepsilon$, and the entropy change is $|A|\varepsilon^3\log(\varepsilon^3)+O(\varepsilon^3)$ since the initial mass $T$ is positive. If $c_1>0$ the deficit change is $-c_1\varepsilon+O(\varepsilon^2)$. If $c_1=0$, all directed crossings between $A$ and $S$ vanish, so the energy change is $O(\varepsilon^3)$ and the leading deficit change is $-\alpha(R)|A|\varepsilon^3\log(\varepsilon^3)$. Dividing by the new mass $T+|A|\varepsilon^3$ preserves both leading signs. For example, opening only $|00\rangle$ from support $|11\rangle$ has no one-jump crossing. Opening the whole kernel in that example also opens the one-jump neighbors.
+
+For a whole-kernel opening, zero crossing would make the support projection commute with both jumps and their adjoints. The second jump and its adjoint generate the left matrix factor. This factor supplies $Z\otimes I$, whose product with $J_1$ yields the ordinary right lowering matrix, hence the generated algebra is $M_4(\mathbb C)$. Its commutant is scalar, which rules out a nonzero proper support with zero crossing. A negative singular deficit gives negative faithful deficits by continuity, and a zero singular deficit gives them by the strictly improving opening. $\square$
+
+**Corollary 34.5 (positive smallest-root floor).** At any finite odds let $\Phi=\Delta_{r,R}/T$ on nonzero inputs. Every global minimizer on trace-one densities is faithful. On scaling its largest embedded root to one, its smallest root satisfies
+
+$$
+x_0\ge\left(\frac{3}{224R^2}\right)^7 .
+\tag{34.19}
+$$
+
+Proof. Compactness and continuity on trace-one densities give a minimum, which is at most zero by the scalar input. Proposition 34.4 shows faithfulness. Normalize the roots at such a minimum as $0<x_0\le x_1\le x_2\le x_3=1$. In a fixed eigenframe, all four positive roots may vary independently when differentiating the homogeneous ratio. Ordering is used only to choose a cut at the minimizer, so ties pose no differentiability condition on an eigenbasis.
+
+Let $S_\rho=-\sum_i(p_i/T)\log(p_i/T)$ and use (34.5) to write $\Phi=\mathrm{constant}+\alpha(R)S_\rho-\mathcal R/T$. For $1\le t\le R$,
+
+$$
+0\le \frac94\left[\frac{t^3-1}{1+t^3}-\frac{t^2-1}{t^2+t+1}\right]
+\le q_t\le\gamma_t(t^3-1) .
+\tag{34.20}
+$$
+
+The middle bound uses $\alpha(R)\le\alpha(t)$, with the tracial term interpreted by continuity. The difference in brackets has numerator $t(t-1)(t^2+3t+1)$ over $(1+t^3)(t^2+t+1)$. Weighted AM–GM bounds $x_i^2x_k$ by $(2p_i+p_k)/3$ and $x_ix_k^2$ by $(p_i+2p_k)/3$. Using the row and column sums then bounds each mode's reward per unit mass by
+
+$$
+\max\left\{\frac{2A_t+B_t}{3},\,\frac{A_t+2B_t}{3}+q_t\right\}\le3.
+\tag{34.21}
+$$
+
+For the first entry use $A_t+B_t\le9/4$, since $1+t^3-t^2-t=(t-1)^2(t+1)$. For the second use the upper bound in (34.20). The resulting comparison reduces to $t^3-t^2-2t+7\ge0$, since the upper bound is $3(3t^3+t^2+2t-3)/[4(1+t^3)]$. At $t=1+z$ the polynomial is $z^3+2z^2-z+5>0$ because $2z^2-z\ge-1/8$. Thus $\mathcal R/T\le6$.
+
+Differentiation of the normalized deficit at positive roots gives the exact stationarity comparison
+
+$$
+T\,\partial_{x_i}\Phi
+=3x_i^2\left[\frac{\mathcal R}{T}+\alpha(R)(\log(T/p_i)-S_\rho)\right]
+-\partial_{x_i}\mathcal R=0.
+\tag{34.22}
+$$
+
+Indeed the entropy derivative with respect to $p_i$ is $(\log(T/p_i)-S_\rho)/T$, and the quotient derivative of the reward supplies the term $\mathcal R/T$ in brackets. Here $T\le4$, $S_\rho\ge0$ and $\alpha(R)\le1/2$. The term preceding $-\partial_{x_i}\mathcal R$ is at most $3x_i^2[6+\tfrac12\log(4/x_i^3)]\le21x_i$. For the last estimate use $\log4<2$ and $v\log(1/v)\le1-v$ on $0<v\le1$, giving an upper bound $x_i[21x_i+\tfrac92(1-x_i)]$.
+
+Sum (34.22) over the first $k$ roots for $k=1,2,3$. All reward derivatives are nonnegative by (34.20). For every crossing cell the derivative in its small root is at least $B_{\min}x_k^2$ times its weight, where $B_{\min}=\min(B_R,B_r)$. This follows from the $A_t x_i^2x_\ell$ term if the source $\ell$ is small and from the $B_t x_ix_\ell^2$ term if the target $i$ is small, using $A_t\ge B_t$.
+
+For the physical rank-$k$ cut projection $P_k$, the sum of both directed crossing weights is $\operatorname{Tr}(P_k L^0(P_k))$, with $L^0=\sum_j(K_{J_j}+K_{J_j^\ast})$. Indeed each jump contributes $k-2\operatorname{Tr}(P_k J_jP_k J_j^\ast)$. The four Hermitian Majoranas $J_j+J_j^\ast,\mathrm i(J_j-J_j^\ast)$ anticommute and square to $I$. Write them as $m_a$, $1\le a\le4$. One has $L^0=2\,\mathrm{Id}-\tfrac12\sum_a\operatorname{Ad}_{m_a}$, where $\operatorname{Ad}_{m_a}(Y)=m_aYm_a$. On a word of length $\ell$, conjugation has sign $(-1)^{\ell-1}$ for the $\ell$ letters in the word and $(-1)^\ell$ for the other $4-\ell$. Thus $L^0$ has eigenvalue $\ell$ for even $\ell$ and $4-\ell$ for odd $\ell$. Every nonempty word has trace zero, by conjugation by some letter with negative sign. Distinct words are orthogonal by the same trace argument applied to their product with adjoint, so the words are a basis and the traceless gap is one. This gives $\operatorname{Tr}(P_k L^0(P_k))\ge\operatorname{Tr}[(P_k-kI/4)^2]=k(4-k)/4$.
+
+Combining the crossing estimate with (34.22) yields $21k x_{k-1}\ge B_{\min}x_k^2 k(4-k)/4$. Since $B_t\ge9/(8t^2)$ for $t\ge1$, it follows that $x_{k-1}\ge[3/(224R^2)]x_k^2$. Iterating from $x_3=1$ proves (34.19). The bound localizes global minimizers to a compact domain of faithful spectra. $\square$
+
+### 34.6. Continuation from two full-matrix edges
+
+**Theorem 34.6 (cold tracial-spectator strip).** Let $R_0=\exp(10^{21})$. For every finite $B>R_0$ there is an $\varepsilon_B\in(0,\log 2)$ such that (34.2) is nonnegative for every complex Hermitian $X\succeq0$ if $R_0\le R\le B$ and $0\le\log r\le\varepsilon_B$. Equality holds exactly at $X=cI$ with $c\ge0$.
+
+Proof. Use the norm version of Theorem 32.8 on the cap interval $[0,3\log B]$. Its first-chaos ratio is automatically one for two CAR modes. In the Wick realization the lowering letters are $I\otimes e$ and $e\otimes Z$. Their four normalized Hermitian components anticommute and square to $I$, so every Hermitian first-chaos component $V$ has $V^2$ equal to a nonnegative scalar times $I$. Hence $\|V\|^2=\operatorname{Tr}DV^2$. This holds for both modes with their actual rates, and Theorem 32.8 includes $V=0$. For example, the degree-one quadratic coefficient in the squared Gibbs KMS norm for mode log odds $b$ is $(9/4)\cosh(b/6)[1-g_3(b)/g_3(3\log R)]$ by (24.1)–(24.2). It vanishes for the colder mode and for both modes on the diagonal. Theorem 32.8 supplies strictness with its quartic term also in these cases. It gives a single operator-norm radius $\varrho$ on the complex centered chart $\operatorname{Tr}(DX)=1$ throughout the finite cap interval.
+
+Work on the compact slice $\mathcal S=\{X\succeq0:\operatorname{Tr}X=4\}$. If $\|X-I\|\le s<1$, then $|\operatorname{Tr}(DX)-1|\le s$ and
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|\le\frac{2s}{1-s}.
+\tag{34.23}
+$$
+
+Choose $s>0$ with $2s/(1-s)<\varrho$. The centered theorem and homogeneity give strict positivity throughout this part of the slice except at $I$. Put $\mathcal K=\{X\in\mathcal S:\|X-I\|\ge s\}$. On $\mathcal K\times[R_0,B]$ Corollary 23.2 and Theorem 21.1 give $\Delta_{1,R}(X)>0$, including the singular boundary. Thus its minimum $m_B$ on this set is positive. On $\mathcal K\times[1,2]\times[R_0,B]$ the energy and entropy in (34.2) are jointly continuous, since $D$ stays faithful and $v\log v$ is continuous at zero. Uniform continuity makes the change from $r=1$ less than $m_B/2$ on the entire compact set with $0\le\log r\le\varepsilon_B$, for a common $\varepsilon_B\in(0,\log2)$. The reference coefficient stays $\alpha(R)$ for this comparison. The two parts of the slice cover every nonzero input by positive scaling. The scalar ray has equality as in §34.1. $\square$
+
+**Corollary 34.7 (near-diagonal continuation of Theorem 33.1).** For every finite $B\ge1$ there is $\eta_B>0$ such that at $1\le r\le R\le B$ and $0\le\log(R/r)\le\eta_B$, the deficit is nonnegative for every complex positive semidefinite $X$, with equality precisely on the scalar ray.
+
+Proof. Use the same $\mathcal S,\mathcal K$ and radius for the interval $[0,3\log B]$. On $\mathcal K\times[1,B]$ Theorem 33.1 gives a positive minimum of $\Delta_{R,R}$, with singular inputs included. Joint continuity on the compact domain $X\in\mathcal K$, $1\le r\le R\le B$ yields a uniform positive width by comparing $r$ to $R$, since $|R-r|\le B\log(R/r)$. The scalar neighborhood and homogeneity complete the proof. This continuation uses the published all-temperature equal-odds theorem, including the tracial endpoint. [Theorem 33.1][wu34-33] $\square$
+
+The width in Theorem 34.6 is existential for each finite band. Theorem 34.3 gives explicit independent odds and spectral intervals. The all-matrix inequality for unrestricted separated unequal odds remains open.
+
+### 34.7. Exact replay and provenance
+
+This section is an append payload for *Wu’s cubic inequality near the tracial-spectator rank-two orbit*. The base is the volume through §33 as published by Theory PR #161, with SHA-256 `ef9c5355a135f88303d5477fc8429511fedb7997eb410a6abe6e499dbe2a3a84`. Its final 18,759 bytes are the pinned `../wu-cubic-join-cold-band/manuscript.txt` with SHA-256 `3b3e2e676e4c4a3e22e4bcff51ee784403fa8c75ecae62765ffb2ff47a4a7275`. Theorem 33.1 supplies the all-temperature equal-odds comparison in Corollary 34.7. Corollary 23.2 and Theorem 21.1 supply the cold edge, and Theorem 32.8 supplies the uniform actual-odds local radius. The pinned volume records the proofs and replay provenance for these inputs. [Pinned volume and §33][wu34-33] · [Cold cutoff][wu34-cold] · [Uniform neighborhood][wu34-local] · [Theory PR #161][wu34-pr]
+
+Wu v1 is the literature source for the two-mode generator, entropy, embedding and coefficient, and for the one-mode bound. Its retained verbatim source record is `../nontracial-ou-primary-source-check-20261117/source-evidence.json` and pins the archive member `Arakiv2_copy.tex` at SHA-256 `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. [Wu v1][wu34-wu] · [Source archive](https://arxiv.org/src/2610.33686v1)
+
+The repository-derived arguments build on the equal-odds parity calculation in `../wu-full-four-spectrum-hot-middle-20261201/proof.txt` and its independent audit, the one-distinguished-level comparison in `../wu-signed-one-distinguished-level.txt`, and the earlier conditional comparison and marginal floor in `../wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt`. The near-diagonal continuation uses the compact-slice argument of `../wu-cubic-unequal-near-diagonal/proof.txt` with the uniform local radius and the published diagonal theorem. The present source is `proof.txt`, with `audit.txt` recording the independent review of the physical quantifiers, both sign arguments and the parity formula. The audit supplies the normalized differentiation (34.22), which directly compares the crossing reward to the positive bracket at stationarity, and the rephasing-invariant replacement (34.11)–(34.12). The original example's single imaginary edge checks coordinate nonreality. The three-edge product proves the stronger invariant used here.
+
+| Local input | SHA-256 |
+| --- | --- |
+| `proof.txt` | `b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed` |
+| `audit.txt` | `b691d7ca4c910151b14b87fef870f4ed593dc4a9558eb3b3a6e75a59d192ba1a` |
+| `replay.py` | `f6588fde4d1f4bd96911f41ddd6e1f5522738a9e91f3cf9da270796086ced4f4` |
+
+From the directory holding these files, run the two certificates with assertions enabled. Both commands exited zero under Python 3.9.6 and SymPy 1.14.0. The second program uses only the standard library.
+
+~~~sh
+python3 -B replay.py
+awk '/^BEGIN PYTHON$/{p=1;next}/^END PYTHON$/{p=0}p' audit.txt | python3 -B -
+~~~
+
+Both programs reduce a positive rational logarithm argument by powers of two to $1\le w\le2$. With $z=(w-1)/(w+1)$, the lower endpoint uses $2\sum_{j=0}^{N-1}z^{2j+1}/(2j+1)$ and the upper endpoint adds $2z^{2N+1}/[(2N+1)(1-z^2)]$. This tail follows by replacing each omitted denominator by $2N+1$ and summing the geometric series. The original replay uses $N=24$, while the independent interval computation uses $N=16$. Binary shifts use the same enclosure of $\log2$ with the corresponding signed multiplier. All endpoints and comparison margins below are rational.
+
+| Quantity | Open interval in units of $10^{-9}$ |
+| --- | ---: |
+| $I(1/8)$ | $(263201389,263201390)$ |
+| $L_*$ | $(1142435784,1142435785)$ |
+| Lower-bound expression in (34.17) | $(33852889,33852890)$ |
+| Coordinate deficit, neither plane swapped | $(463746,463747)$ |
+| Coordinate deficit, odd plane swapped | $(321880209,321880210)$ |
+| Coordinate deficit, even plane swapped | $(1791076484,1791076485)$ |
+| Coordinate deficit, both planes swapped | $(1111489104,1111489105)$ |
+| Warm shortfall at $F_0$ | $(174161,174162)$ |
+| Total deficit at $F_0$ | $(954472,954473)$ |
+
+The original replay checks the box at the coarser $h^3/40$ margin, the four coordinate deficits and the conditional comparison before rotation. It also checks the signed reward identity on complex even and odd rotations at unequal and equal odds, including tied and zero roots, the two support-opening energy orders, and the physical sandwich against the directed cells on a singular complex input. The independent numerical replay produces the table and checks the stronger Weyl comparison $4/10^7<a_{16}/2$, the log derivative bound and the final perturbation margins. The audit separately checked the six-coefficient reward identity on independent Gaussian-rational frames and the 16 tracial generator eigenwords.
+
+The following supplement reproduces the audit's exact phase and gap checks and verifies the polynomial reduction used in the normalized derivative bound. Run the block as written with the same Python and SymPy. It computes the phase identity symbolically before substituting the rational parameter. The gap check uses exactly the physical jumps (34.1).
+
+~~~sh
+python3 -B - <<'PY'
+from itertools import combinations
+from sympy import I, Rational, conjugate, diag, expand, eye, factor, symbols, zeros
+
+nu = symbols("nu", real=True)
+c = (1 - nu**2) / (1 + nu**2)
+s = 2*nu / (1 + nu**2)
+
+def rotation(i, j, phase=1):
+    matrix = eye(4)
+    matrix[i, i] = matrix[j, j] = c
+    matrix[j, i] = phase*s
+    matrix[i, j] = -conjugate(phase)*s
+    return matrix
+
+V = rotation(0, 1)*rotation(0, 2)*rotation(3, 1)*rotation(3, 2, I)
+P = V.H*diag(1, 0, 0, 1)*V
+triangle = expand(P[0, 1]*P[1, 2]*P[2, 0], complex=True)
+imaginary_part = factor(triangle.as_real_imag()[1])
+assert factor(imaginary_part + c**8*s**4) == 0
+assert imaginary_part.subs(nu, Rational(1, 10**8)) < 0
+assert 8*Rational(1, 10**8) < Rational(2, 10**7)
+
+t, z = symbols("t z")
+q_difference = (t**3-1)/(1+t**3) - (t**2-1)/(t**2+t+1)
+denominator = (1+t**3)*(t**2+t+1)
+assert factor(q_difference*denominator) == t*(t-1)*(t**2+3*t+1)
+reward_polynomial = t**3-t**2-2*t+7
+assert expand(reward_polynomial.subs(t, z+1)) == z**3+2*z**2-z+5
+assert Rational(9, 8)/(4*21) == Rational(3, 224)
+
+J1, J2 = zeros(4), zeros(4)
+J1[0, 1], J1[2, 3] = 1, -1
+J2[0, 2], J2[1, 3] = 1, 1
+letters = [J1+J1.H, I*(J1-J1.H), J2+J2.H, I*(J2-J2.H)]
+
+def dissipator(jump, word):
+    occupation = jump.H*jump
+    return (occupation*word + word*occupation)/2 - jump.H*word*jump
+
+for degree in range(5):
+    for selected in combinations(letters, degree):
+        word = eye(4)
+        for letter in selected:
+            word = word*letter
+        generator = sum((dissipator(jump, word)
+                         for jump in (J1, J1.H, J2, J2.H)), zeros(4))
+        eigenvalue = 4-degree if degree % 2 else degree
+        assert generator == eigenvalue*word
+
+print("Phase invariant, reward identities and all 16 CAR words verified.")
+PY
+~~~
+
+The exact replays certify the displayed constants and algebraic checks. The optimization over all frames, the normalized minimizer floor and the compact continuations use the ordinary proofs above.
+
+[wu34-wu]: https://arxiv.org/html/2610.33686v1
+[wu34-cap]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu34-33]: https://github.com/the-omega-institute/trureturing-source-theories/blob/60427f11b0c0503c3dac604a5449f9d86d8c5877/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#33-wus-equal-odds-cubic-inequality-for-two-car-modes-at-all-temperatures
+[wu34-cold]: https://github.com/the-omega-institute/trureturing-source-theories/blob/60427f11b0c0503c3dac604a5449f9d86d8c5877/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#23-a-sharper-weighted-hessian-bound-and-an-explicit-cold-cutoff
+[wu34-local]: https://github.com/the-omega-institute/trureturing-source-theories/blob/60427f11b0c0503c3dac604a5449f9d86d8c5877/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#325-the-physical-comparison-and-the-uniform-neighborhood
+[wu34-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/161
+
+## 追加锚（本行以下为增补区）

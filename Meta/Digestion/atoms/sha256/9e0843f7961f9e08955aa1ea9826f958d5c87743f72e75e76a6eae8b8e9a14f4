@@ -1,0 +1,6 @@
+**Corollary 34.7 (near-diagonal continuation of Theorem 33.1).** For every finite $B\ge1$ there is $\eta_B>0$ such that at $1\le r\le R\le B$ and $0\le\log(R/r)\le\eta_B$, the deficit is nonnegative for every complex positive semidefinite $X$, with equality precisely on the scalar ray.
+
+Proof. Use the same $\mathcal S,\mathcal K$ and radius for the interval $[0,3\log B]$. On $\mathcal K\times[1,B]$ Theorem 33.1 gives a positive minimum of $\Delta_{R,R}$, with singular inputs included. Joint continuity on the compact domain $X\in\mathcal K$, $1\le r\le R\le B$ yields a uniform positive width by comparing $r$ to $R$, since $|R-r|\le B\log(R/r)$. The scalar neighborhood and homogeneity complete the proof. This continuation uses the published all-temperature equal-odds theorem, including the tracial endpoint. [Theorem 33.1][wu34-33] $\square$
+
+The width in Theorem 34.6 is existential for each finite band. Theorem 34.3 gives explicit independent odds and spectral intervals. The all-matrix inequality for unrestricted separated unequal odds remains open.
+

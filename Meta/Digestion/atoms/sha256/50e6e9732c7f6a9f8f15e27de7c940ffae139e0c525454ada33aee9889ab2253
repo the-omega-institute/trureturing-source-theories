@@ -1,0 +1,61 @@
+**Proposition 34.2 (a separated complex example).** At $(r,R)=(2,16)$ use the labelled roots $(1/256,1/2,1/128,1)$, so the embedded condition number is $256$. There is a parity projection $P$ with $\operatorname{Im}(P_{01}P_{12}P_{20})\ne0$ for which every frame has $\Delta_{2,16}>44/100000$. In one such frame the warmer energy is strictly below the conditional entropy bound, in the scale
+
+$$
+\mathcal E_2(M)<\alpha(R)T D_{\rm rel}\bigl(\rho\Vert d_r\otimes\tau\bigr),
+\qquad \tau=\operatorname{Tr}_{\rm left}\rho .
+\tag{34.9}
+$$
+
+The orbit sign and the shortfall for a continuing choice of frame persist in a neighborhood of the two odds, the labelled roots and the cut.
+
+Proof. Start at $P_0=\operatorname{diag}(1,0,0,1)$. The blocks $C_1,C_2$ vanish and $E_j,O_j$ are diagonal. In (34.6) the reward is separately affine in $Q_{00}$ and $|w_0|^2$, each in $[0,1]$. Its maximum is attained at a corner, corresponding to the independently swapped even and odd coordinate assignments. The exact enclosures in §34.7 give every corner deficit greater than $46/100000$.
+
+Put $a=a_{16}$, $p_i=x_i^3$ and $m=(aT-p_0-p_2)/(p_3-p_0)$. The rational value satisfies $0<m<1$. Let $F_0$ act on the physical even rows by the unitary with diagonal $\sqrt{1-m}$ and both off-diagonal entries $\mathrm i\sqrt m$, and as the identity on the odd rows. In this frame the cold marginal is exactly $d_{16}$. Its zero-bit mass increases by $m(p_3-p_0)$ before division by $T$, and the $00,11$ coherence has zero partial trace. The two energies interpolate linearly between the original and even-swapped assignments, with weights $1-m,m$. The entropy increases by $m(p_3-p_0)\log(D_{33}/D_{00})$. The replay gives
+
+$$
+\alpha(R)H_D(M)-\mathcal E_2(M)>1/10000,\qquad
+\mathcal E_2(M)+\mathcal E_1(M)-\alpha(R)H_D(M)>95/100000 .
+\tag{34.10}
+$$
+
+At this frame $H_D(M)=T D_{\rm rel}(\rho\Vert d_r\otimes\tau)$. The strict shortfall in (34.10) thus has the same fixed-marginal mechanism as the earlier conditional example. The full deficit includes the physical colder energy.
+
+For the new cut take $\nu=10^{-8}$, $c=(1-\nu^2)/(1+\nu^2)$ and $s=2\nu/(1+\nu^2)$. Let $V$ be the product, from left to right, of the Givens rotations in ordered planes $(0,1),(0,2),(3,1),(3,2)$, with respective phases $1,1,1,\mathrm i$. The block of phase $\xi$ on its ordered plane is $\left(\begin{smallmatrix}c&-\bar\xi s\\ \xi s&c\end{smallmatrix}\right)$. Put $P=V^\ast P_0 V$. The two even rows of $V$ are
+
+$$
+\begin{pmatrix}
+c^2&-cs&-c^2s-\mathrm i s^3&-(1+\mathrm i)cs^2\\
+0&-s&\mathrm i cs&c^2
+\end{pmatrix}.
+\tag{34.11}
+$$
+
+Their Gram matrix gives $P_{01}=-c^3s$, $P_{12}=c^3s^2(1-\mathrm i)$ and $P_{20}=-c^4 s+\mathrm i c^2s^3$, using $c^2+s^2=1$. Consequently
+
+$$
+\operatorname{Im}(P_{01}P_{12}P_{20})=-c^8 s^4\ne0 .
+\tag{34.12}
+$$
+
+Diagonal rephasing multiplies the three factors by phases whose product is one. Thus no rephasing of these distinct eigenlines can make $P$ real. A real eigenframe would give a real $U^\ast P_{\rm e}U$, so every frame realizing the cut requires complex eigenvectors even after rephasing.
+
+Each rotation differs from the identity in operator norm by $2\nu/\sqrt{1+\nu^2}$, hence $\delta_V=\|V-I\|\le8\nu<2/10^7$. Every frame for $P$ is $U_0V$ with $U_0$ a frame for $P_0$. For $J'=U_0^\ast J_jU_0$, Cauchy–Schwarz for the change of squared moduli gives
+
+$$
+\sum_{i,k}\bigl|| (V^\ast J'V)_{ik}|^2-|J'_{ik}|^2\bigr|
+\le 2\sqrt2\|V^\ast J'V-J'\|_2\le8\delta_V ,
+\tag{34.13}
+$$
+
+where $\|\cdot\|_2$ is the Hilbert–Schmidt norm and $\|J'\|_2=\sqrt2$. For $x_i\le1$, the energy cell is in $[0,9/4]$ by $(u-v)^2(u+v)\le\max(u,v)^3$ for $u,v\ge0$. The orientation-dependent Gibbs coefficient $3\alpha(R)\log(t_j)p_k$ also belongs to $[0,9/4]$. Their sum bounds the absolute coefficient for each cell by $9/2$. Thus (34.13) bounds the change in $\Delta_{2,16}$ over these two fibers by $72\delta_V$. It gives the same bound for the change in $\alpha(R)H_D(M)-\mathcal E_2(M)$. The first claim follows from $46/100000-72(2/10^7)>44/100000$.
+
+For $U=F_0V$ the density changes by at most $2\delta_V$ in trace norm, since the trace-one diagonal density is unitarily conjugated by $V$. The same bound holds for the cold marginal by contractivity of partial trace. Along the segment from $d_{16}$ to $\tau$, every smallest eigenvalue is at least $a_{16}/2$, using $2\delta_V\le 4/10^7<a_{16}/2$. The trace derivative of $D_{\rm rel}(\cdot\Vert d_{16})$ there pairs the direction with $\log\tau-\log d_{16}+I$, of operator norm at most $2\log(2/a_{16})+1<25$. The product logarithm and partial trace give
+
+$$
+T D_{\rm rel}(\rho\Vert d_r\otimes\tau)
+=H_D(M)-T D_{\rm rel}(\tau\Vert d_{16}) .
+\tag{34.14}
+$$
+
+The subtracted term in the scaled shortfall costs at most $\alpha(R)T\cdot25\cdot2\delta_V\le100\delta_V$, since $T\le4$ and $\alpha(R)\le1/2$. The shortfall therefore stays positive by $1/10000-172(2/10^7)>0$. Nearby projections admit continuous row bases, for instance by projecting each reference basis and applying inverse square-root orthonormalization. The deficit is continuous in both odds, the roots and these bases, with a compact parameter space $U(2)\times U(2)$ for the orientations. This preserves the uniform sign on nearby fibers. Taking the same rotations in the chosen bases preserves (34.9) for the continuing frame. $\square$
+

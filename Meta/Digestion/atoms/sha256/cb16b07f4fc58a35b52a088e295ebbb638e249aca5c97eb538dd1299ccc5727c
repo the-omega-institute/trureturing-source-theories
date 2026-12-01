@@ -1,0 +1,34 @@
+### 34.7. Exact replay and provenance
+
+This section is an append payload for *Wu’s cubic inequality near the tracial-spectator rank-two orbit*. The base is the volume through §33 as published by Theory PR #161, with SHA-256 `ef9c5355a135f88303d5477fc8429511fedb7997eb410a6abe6e499dbe2a3a84`. Its final 18,759 bytes are the pinned `../wu-cubic-join-cold-band/manuscript.txt` with SHA-256 `3b3e2e676e4c4a3e22e4bcff51ee784403fa8c75ecae62765ffb2ff47a4a7275`. Theorem 33.1 supplies the all-temperature equal-odds comparison in Corollary 34.7. Corollary 23.2 and Theorem 21.1 supply the cold edge, and Theorem 32.8 supplies the uniform actual-odds local radius. The pinned volume records the proofs and replay provenance for these inputs. [Pinned volume and §33][wu34-33] · [Cold cutoff][wu34-cold] · [Uniform neighborhood][wu34-local] · [Theory PR #161][wu34-pr]
+
+Wu v1 is the literature source for the two-mode generator, entropy, embedding and coefficient, and for the one-mode bound. Its retained verbatim source record is `../nontracial-ou-primary-source-check-20261117/source-evidence.json` and pins the archive member `Arakiv2_copy.tex` at SHA-256 `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. [Wu v1][wu34-wu] · [Source archive](https://arxiv.org/src/2610.33686v1)
+
+The repository-derived arguments build on the equal-odds parity calculation in `../wu-full-four-spectrum-hot-middle-20261201/proof.txt` and its independent audit, the one-distinguished-level comparison in `../wu-signed-one-distinguished-level.txt`, and the earlier conditional comparison and marginal floor in `../wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt`. The near-diagonal continuation uses the compact-slice argument of `../wu-cubic-unequal-near-diagonal/proof.txt` with the uniform local radius and the published diagonal theorem. The present source is `proof.txt`, with `audit.txt` recording the independent review of the physical quantifiers, both sign arguments and the parity formula. The audit supplies the normalized differentiation (34.22), which directly compares the crossing reward to the positive bracket at stationarity, and the rephasing-invariant replacement (34.11)–(34.12). The original example's single imaginary edge checks coordinate nonreality. The three-edge product proves the stronger invariant used here.
+
+| Local input | SHA-256 |
+| --- | --- |
+| `proof.txt` | `b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed` |
+| `audit.txt` | `b691d7ca4c910151b14b87fef870f4ed593dc4a9558eb3b3a6e75a59d192ba1a` |
+| `replay.py` | `f6588fde4d1f4bd96911f41ddd6e1f5522738a9e91f3cf9da270796086ced4f4` |
+
+From the directory holding these files, run the two certificates with assertions enabled. Both commands exited zero under Python 3.9.6 and SymPy 1.14.0. The second program uses only the standard library.
+
+~~~sh
+python3 -B replay.py
+awk '/^BEGIN PYTHON$/{p=1;next}/^END PYTHON$/{p=0}p' audit.txt | python3 -B -
+~~~
+
+Both programs reduce a positive rational logarithm argument by powers of two to $1\le w\le2$. With $z=(w-1)/(w+1)$, the lower endpoint uses $2\sum_{j=0}^{N-1}z^{2j+1}/(2j+1)$ and the upper endpoint adds $2z^{2N+1}/[(2N+1)(1-z^2)]$. This tail follows by replacing each omitted denominator by $2N+1$ and summing the geometric series. The original replay uses $N=24$, while the independent interval computation uses $N=16$. Binary shifts use the same enclosure of $\log2$ with the corresponding signed multiplier. All endpoints and comparison margins below are rational.
+
+| Quantity | Open interval in units of $10^{-9}$ |
+| --- | ---: |
+| $I(1/8)$ | $(263201389,263201390)$ |
+| $L_*$ | $(1142435784,1142435785)$ |
+| Lower-bound expression in (34.17) | $(33852889,33852890)$ |
+| Coordinate deficit, neither plane swapped | $(463746,463747)$ |
+| Coordinate deficit, odd plane swapped | $(321880209,321880210)$ |
+| Coordinate deficit, even plane swapped | $(1791076484,1791076485)$ |
+| Coordinate deficit, both planes swapped | $(1111489104,1111489105)$ |
+| Warm shortfall at $F_0$ | $(174161,174162)$ |
+| Total deficit at $F_0$ | $(954472,954473)$ |

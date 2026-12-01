@@ -1,0 +1,45 @@
+**Theorem 34.3 (all frames near a one-distinguished-root spectrum).** For any $1\le r\le R<\infty$ and nonzero $X$, write the ordered spectrum of $M$ as $h(u,y,x,1)$, where $h>0$ is its largest eigenvalue. Put $p=u^3$, $f(v)=v\log v$ with $f(0)=0$, and
+
+$$
+I(p)=f(p)+f(3+p)-2f(1+p)-4\log2,\qquad d=(1-y^3)+(1-x^3).
+$$
+
+If $y>0$, then
+
+$$
+\frac{\Delta_{r,R}(X)}{h^3}
+\ \ge\ \alpha(R) I(p)-\left[\frac92+\alpha(R)\log\frac{3+p}{y^3}\right]d .
+\tag{34.15}
+$$
+
+In particular the entire closed box
+
+$$
+\frac32\le r\le\frac52,\qquad 12\le R\le20,\qquad
+0\le u\le\frac12,\qquad
+\frac{999}{1000}\le y\le x\le1
+\tag{34.16}
+$$
+
+satisfies $\Delta_{r,R}(X)>(33852889/10^9)h^3>h^3/40$ for every complex frame. This includes rank three, all openings of its zero root through the box, repeated-root walls and faithful four-level spectra.
+
+Proof. By homogeneity take $h=1$. At the anchor roots $(u,1,1,1)$, write $M=I+(u-1)vv^\ast$ with $\|v\|=1$, so that $T_0=3+p$. For one jump $J$ let $n=\langle v,J^\ast Jv\rangle$. The pure terms of the energy depend on $v$ only through $n$. In each of $\operatorname{Tr}(M^2J^\ast M J)$ and $\operatorname{Tr}(M^2J M J^\ast)$ expand $M^\ell=I+(u^\ell-1)vv^\ast$. The terms containing one $vv^\ast$ depend on $n$ or $1-n$. The two-projection term is $(1-u)(1-u^2)|\langle v,Jv\rangle|^2$ in both traces and enters the energy with negative sign by (34.3). Cauchy–Schwarz on the range and source planes gives $|\langle v,Jv\rangle|^2\le n(1-n)$.
+
+In the tensor representation for this individual mode, conjugate by $\operatorname{diag}(I,Z)$ for $J_1$ and use the identity for $J_2$. The conjugation commutes with $D$ and the occupation projectors and puts the jump on a single qubit. In these coordinates a mode vector of occupation $n$ tensored with a unit spectator vector attains $n(1-n)$. Replacing $v$ by this auxiliary vector leaves the spectrum and mode Gibbs field fixed and can only decrease this mode's energy. Apply this comparison individually to the two modes on the original $v$.
+
+In the normalized auxiliary density the spectator decomposes into its chosen line and its orthogonal line, of masses $(1+p)/T_0$ and $2/T_0$. The conditional mode densities have eigenvalues $(p,1)/(1+p)$ and $(1,1)/2$. The powers $1/3$ and $2/3$ in the energy give a factor equal to the block mass, so the normalized mode energy is a mass-weighted sum of its two conditional energies. Wu's one-qubit theorem at parameter $3\log t/2$ gives each conditional energy at least $\alpha(t)$ times its relative entropy to $d_t$. We may use $\alpha(R)\le\alpha(t)$ by nonnegative relative entropy. At $p=0$ use continuity of the one-qubit formula. The two conditional entropies averaged over the spectator combine to the contribution $-S_{\rm joint}+S_{\rm sp}$ and the expectation of the negative mode Gibbs logarithm. Here $S_{\rm joint}$ is the entropy of $(p,1,1,1)/T_0$ and $S_{\rm sp}$ that of $((1+p),2)/T_0$. The Gibbs terms are the original ones by the preserved occupation. After summing the two mode bounds and subtracting the full entropy in (34.2), the remaining bound is $\alpha(R)T_0(2S_{\rm sp}-S_{\rm joint})=\alpha(R)I(p)$. The entropy difference is the classical mutual information of the mass table $\left(\begin{smallmatrix}p&1\\1&1\end{smallmatrix}\right)/T_0$. [Wu v1, one-qubit theorem][wu34-wu]
+
+Return to the original frame and lower two of the three unit roots to $y,x$, holding the smallest root $u$ fixed. The pure energy coefficient of a decreased cubed root is $\gamma_t[t^3(1-n_i^{(j)})+n_i^{(j)}]\le9/4$ per jump. Every mixed monomial is nondecreasing in each root before its negative coefficient, so lowering roots only improves the mixed contribution. The energy loss is therefore at most $(9/2)d$. The entropy derivative in a diminished mass $p_i$ is $\log(p_i/T)-\langle v_i,\log D\,v_i\rangle$, with $v_i$ its fixed eigenvector. Since $\log D\preceq0$, $p_i\ge y^3$ and $T\le3+p$ along the path, it is bounded below by $-\log((3+p)/y^3)$. The entropy increase from decreasing those masses is at most $d\log((3+p)/y^3)$. This calculation also applies with the fixed root $u=0$. It proves (34.15).
+
+For (34.16), $I'(p)=\log[p(3+p)/(1+p)^2]<0$ on $0<p<1$, with continuous extension of $I$ at zero. The logarithm in (34.15) increases with $p$ and decreases with $y$, and $d$ is at most $d_* = 2[1-(999/1000)^3]=2997001/500000000$. Put $L_*=\log[(25/8)/(999/1000)^3]$. The rational enclosures in §34.7 give $I(1/8)-d_*L_*>0$. Thus the right side of (34.15) on the full box is at least
+
+$$
+\alpha(20)[I(1/8)-d_*L_*]-\tfrac92 d_*
+>\frac{33852889}{10^9}.
+\tag{34.17}
+$$
+
+The minimum of that sufficient lower bound is taken at $R=20$, $p=1/8$, $y=x=999/1000$, by monotonicity of $\alpha$ and the stated bounds. $\square$
+
+At $(r,R)=(2,16)$ the roots $(1/2,999/1000,1999/2000,1)$ give $\lambda_{\max}(\rho)\le[1+2(999/1000)^3]^{-1}<1/2$ and $\langle11|D|11\rangle>7/8$. The projection onto $|11\rangle$ in the variational formula yields $\|\rho-D\|_1>1/2$ in every frame. The earlier sufficient marginal criterion requires $\tau=\operatorname{Tr}_{\rm left}\rho$ faithful and $2\alpha(R)c(1/m)\le1$, where $m=a_r\lambda_{\min}(\tau)$ and $c(v)=(v\log v-v+1)/(\sqrt v-1)^2$ with $c(1)=2$. In (34.16), $m\le4/35$. The function $c$ is increasing for $v\ge1$ because with $z=\sqrt v$ its derivative has the sign of $(z^2-1-2z\log z)/(z-1)^3$, and the numerator increases from zero at $z=1$. The rational bound $(35/4)\log(35/4)-35/4+1>10$ and $(\sqrt{35/4}-1)^2<4$ give $c(35/4)>5/2$. Moreover $\alpha(R)>9/40$ on $[12,20]$, using $\log20<3$ and the increasing ratio $(R^2-1)/(R^2+R+1)\ge143/157>9/10$. Hence $2\alpha(R)c(1/m)>9/8$ whenever $m>0$ on this box. At $m=0$ the criterion's faithfulness hypothesis fails.
+

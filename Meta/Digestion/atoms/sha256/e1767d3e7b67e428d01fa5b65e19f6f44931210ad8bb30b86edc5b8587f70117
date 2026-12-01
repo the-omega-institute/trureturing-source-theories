@@ -1,0 +1,15 @@
+**Proposition 34.4 (support opening).** Fix finite odds and a nonzero singular $X$. In a fixed eigenframe of $M$ open a nonempty subset $A$ of its zero roots to a common $\varepsilon>0$. Write $S$ for the original positive-root labels and set
+
+$$
+c_1=\sum_j\left[
+\sum_{i\in S,\,k\in A} A_{t_j}x_i^2 w^{(j)}_{ik}
++\sum_{i\in A,\,k\in S} B_{t_j}x_k^2 w^{(j)}_{ik}\right].
+\tag{34.18}
+$$
+
+If $c_1>0$, the deficit and its ratio to the mass decrease for sufficiently small $\varepsilon$. If $c_1=0$, they increase for sufficiently small $\varepsilon$. Opening the whole kernel always has $c_1>0$. In particular faithful nonnegativity at fixed odds implies strict positivity at every nonzero singular input.
+
+Proof. The linear change from (34.4) is $-c_1\varepsilon$, and the entropy change is $|A|\varepsilon^3\log(\varepsilon^3)+O(\varepsilon^3)$ since the initial mass $T$ is positive. If $c_1>0$ the deficit change is $-c_1\varepsilon+O(\varepsilon^2)$. If $c_1=0$, all directed crossings between $A$ and $S$ vanish, so the energy change is $O(\varepsilon^3)$ and the leading deficit change is $-\alpha(R)|A|\varepsilon^3\log(\varepsilon^3)$. Dividing by the new mass $T+|A|\varepsilon^3$ preserves both leading signs. For example, opening only $|00\rangle$ from support $|11\rangle$ has no one-jump crossing. Opening the whole kernel in that example also opens the one-jump neighbors.
+
+For a whole-kernel opening, zero crossing would make the support projection commute with both jumps and their adjoints. The second jump and its adjoint generate the left matrix factor. This factor supplies $Z\otimes I$, whose product with $J_1$ yields the ordinary right lowering matrix, hence the generated algebra is $M_4(\mathbb C)$. Its commutant is scalar, which rules out a nonzero proper support with zero crossing. A negative singular deficit gives negative faithful deficits by continuity, and a zero singular deficit gives them by the strictly improving opening. $\square$
+
