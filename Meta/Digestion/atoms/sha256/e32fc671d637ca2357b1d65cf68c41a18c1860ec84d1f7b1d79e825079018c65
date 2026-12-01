@@ -1,0 +1,81 @@
+### 37.3. The signed matrix envelope
+
+Use scaled mass $m=4097$ for the matrix computation and the charts below, so $A+B=\operatorname{diag}(1,4096)$. The contraction $T$ is unchanged and $W,g,H,S$ scale linearly. A simultaneous cold diagonal phase makes $A_{01}=o\ge0$ and $B_{01}=-o$. It changes the cold jump by a scalar phase and preserves the warm jump. Write
+
+$$
+A=\begin{pmatrix}k&o\\o&4096p\end{pmatrix},
+\qquad B=\begin{pmatrix}1-k&-o\\-o&4096(1-p)\end{pmatrix}.
+$$
+
+The second diagonal entry exceeds the first in both blocks on the charts used below. Use the real eigenbasis of $A$ with columns $(c,-u),(u,c)$ and that of $B$ with columns $(d,v),(-v,d)$, in increasing eigenvalue order and with nonnegative rotation parameters. The cold jump has diagonal blocks $J_A,J_B$. The warm jump has only the upper-right block $(J_2)_{A,B}$.
+
+$$
+J_A=\begin{pmatrix}-cu&c^2\\-u^2&cu\end{pmatrix},
+\qquad J_B=\begin{pmatrix}-dv&-d^2\\v^2&dv\end{pmatrix},
+\qquad (J_2)_{A,B}=\begin{pmatrix}cd-uv&-ud-cv\\ud+cv&cd-uv\end{pmatrix}.
+\tag{37.8}
+$$
+
+The entries of $T$ in these bases remain arbitrary complex numbers. Number the four vertices $0,1,2,3$ in block order. For $F=\operatorname{diag}(x_i)=P^{1/3}$, write $\rho_s^{1/3}=F+sL+s^2Q+O(s^3)$ and $\rho_s^{2/3}=F^2+sN_1+s^2N+O(s^3)$ at faithful $P$. With $D_{vw}=x_v^2+x_vx_w+x_w^2$, cubing and squaring give
+
+$$
+\begin{aligned}
+ L_{vw}&=K_{vw}/D_{vw}, & (N_1)_{vw}&=(x_v+x_w)L_{vw},\\
+ Q_{vw}&=-\sum_z(x_v+x_z+x_w)L_{vz}L_{zw}/D_{vw},\\
+ N_{vw}&=-\sum_z[x_vx_w+(x_v+x_w)x_z]L_{vz}L_{zw}/D_{vw}.
+\end{aligned}
+\tag{37.9}
+$$
+
+Define the real symmetric matrices
+
+$$
+F_N=\sum_t\gamma_t(t^2J_tFJ_t^*+tJ_t^*FJ_t),\qquad
+F_Q=\sum_t\gamma_t(tJ_tF^2J_t^*+t^2J_t^*F^2J_t).
+$$
+
+The mixed traces give
+
+$$
+g=-\operatorname{Tr}(NF_N)-\operatorname{Tr}(QF_Q)
+-\gamma_{16}\big[256\operatorname{Tr}(N_1 J_{16} L J_{16}^*)
+                 +16\operatorname{Tr}(L J_{16} N_1 J_{16}^*)\big].
+\tag{37.10}
+$$
+
+The corresponding warm cross terms vanish because $J_2$ has only its upper-right block and $L,N_1$ are block off-diagonal. Order the coordinates of $T$ by edges $(0,2),(0,3),(1,2),(1,3)$. For $e=(i,j)$ let $\ell_e=(x_i x_j)^{3/2}/D_{ij}$ and $\eta_e=(x_i+x_j)\ell_e$. Thus $L_{ij}=\ell_e T_{ij}$ and $(N_1)_{ij}=\eta_e T_{ij}$. The first two traces of (37.10) contribute to the diagonal at edge $e$
+
+$$
+q_i(F_Q)_{ii}+q_j(F_Q)_{jj}+n_i(F_N)_{ii}+n_j(F_N)_{jj},
+\quad q_i=\frac{x_i x_j^3(2x_i+x_j)}{3D_{ij}^2},\quad
+n_i=\frac{x_i^2x_j^3(x_i+2x_j)}{3D_{ij}^2},
+$$
+
+where $q_j,n_j$ exchange $i,j$. Distinct edges $e,f$ sharing a vertex $z$ with other vertices $v,w$ have entry
+
+$$
+\frac{\ell_e\ell_f}{D_{vw}}
+\left[(x_v+x_w+x_z)(F_Q)_{vw}
++[x_vx_w+(x_v+x_w)x_z](F_N)_{vw}\right].
+$$
+
+Disjoint edges have zero entry from these traces. A shared $A$ vertex gives the product $\overline{T_e}T_f$ and its conjugate, while a shared $B$ vertex interchanges the conjugation. For any edges $e=(i,j), f=(k,l)$, including $e=f$, the last two traces contribute
+
+$$
+-\gamma_{16}\left[
+ J_{ik}J_{jl}(256\eta_e\ell_f+16\ell_e\eta_f)
+ +J_{ki}J_{lj}(256\ell_e\eta_f+16\eta_e\ell_f)\right],
+\quad J=J_{16}.
+\tag{37.11}
+$$
+
+Indeed the two opposite block traces in $\operatorname{Tr}(N_1JLJ^*)$ sum to $2\sum_{e,f}\eta_e\ell_f J_{ik}J_{jl}\operatorname{Re}(\overline{T_e}T_f)$. Symmetrizing gives the two terms with factor $256$ and exchanging $\ell,\eta$ gives those with factor $16$. Thus (37.9)–(37.11) specify the entire matrix of $g$ as a Hermitian form on $\mathbb C^4$.
+
+Let $M$ be this matrix minus $\alpha S(a_i,b_j)$ at the diagonal edge $(i,j)$. The warm mixing weights are $1-\theta$ on the two diagonal cells of $(J_2)_{A,B}$ and $\theta=(ud+cv)^2$ on its off-diagonal cells. A warm cell of roots $x,y$ has energy $(2x-y)^2(2x+y)/4$. With $\omega=\operatorname{Tr}A$ in scaled units, subtract
+
+$$
+\alpha\left[\omega\log\frac{9\omega}{m}+(m-\omega)\log\frac{9(m-\omega)}{8m}\right]
+$$
+
+from the weighted warm energy to obtain $W$.
+

@@ -1,0 +1,14 @@
+### 37.6. Singular states, equality and physical deficit
+
+Combining (37.6), (37.7) and (37.13) and dividing the scaled margin by $4097$ gives (37.3). The two occupation tails give strictness there because $W-\alpha H(s)>0$ and $g\ge0$. At $T=0$, equality is decided by $W$, whose only zero is $P=D$.
+
+For singular $P$ use $\rho_\epsilon=(1-\epsilon)\rho+\epsilon D$. Its pinched blocks are faithful and it fixes the cold marginal. The support of $P$ contains the support of $\rho$ because $2P\ge\rho$. The identity $H(1)=S_{\mathrm{vN}}(P)-S_{\mathrm{vN}}(\rho)$ is continuous through this boundary and the energy is continuous by its trace expression. For interior middle occupations use $\|C_\epsilon\|_F\le\sqrt{\|A_\epsilon\|_{\mathrm{op}}\|B_\epsilon\|_{\mathrm{op}}}\|T_\epsilon\|_F\le\|T_\epsilon\|_F/2$ in trace-one units. The lower bound $4\|C\|_F^2/(64\cdot4097)$ therefore passes to the limit. The closed tails cover the thresholds using continuity of the energy comparison $E(ho_s)\ge E(P)$ and their scalar bounds. If $C=0$, the comparison reduces to $W$. This proves (37.2) with its claimed equality case at all ranks.
+
+The entropy against $D$ splits into $H(1)$, the binary relative entropy against the warm Gibbs weights, and $\sum_{i:w_i>0} w_i D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})$, with $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. The sign inside the second cold block cancels in $E_{16}(P)$. Hence the full deficit equals the surplus in (37.2) plus
+
+$$
+\sum_{i:w_i>0} w_i\left[E_{16}(A_i/w_i;e)-\alpha D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})\right].
+$$
+
+Each bracket is nonnegative by Wu's qubit theorem at exponent $3$, extended to singular qubit states by continuity. At $D$ every term vanishes. For nonzero $X$ the condition $\rho=D$ is equivalent to $GXG=cD^{1/3}$ for $c>0$, which gives $X=cI$. At $X=0$ both sides of the physical inequality vanish by homogeneity. $\square$
+

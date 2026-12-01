@@ -1,0 +1,31 @@
+**Theorem 37.1 (cold Gibbs marginal at odds $(2,16)$).** Let $\rho$ be any complex positive semidefinite trace-one matrix with $\operatorname{Tr}_{\mathrm{warm}}\rho=d_{16}$. Write $P=\operatorname{diag}(A,B)$ for its warm occupation pinching, $C$ for the upper-right block of $\rho$, and $w_0=\operatorname{Tr}A$. Then
+
+$$
+E(\rho)-E_{16}(P)
+\ \ge\
+\alpha\left[D_{\mathrm{rel}}(\rho\Vert P)
++D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right)\right].
+\tag{37.2}
+$$
+
+Equality holds exactly at $\rho=D$. In particular, $E(\rho)\ge\alpha D_{\mathrm{rel}}(\rho\Vert D)$ with the same equality case. For a nonzero positive semidefinite physical observable $X$, set $Y=GXG$ and $\rho=Y^3/\operatorname{Tr}Y^3$. When $\rho$ has the stated marginal, Wu v1 Eq. (3.54) holds at exponent $3$ with coefficient $\alpha$ from Eq. (3.55). Its equality cases, including the zero observable, are exactly $X=cI$ with $c\ge0$. The theorem includes both possible nonzero ranks of $C$, all complex entries, every positivity-allowed amplitude, and singular states.
+
+For $A,B>0$ write $C=A^{1/2}TB^{1/2}$, so positivity is equivalent to $\|T\|_{\mathrm{op}}\le1$. Let $K$ have upper-right block $C$, lower-left block $C^*$ and zero diagonal blocks, and let $\rho_s=P+sK$ for $0\le s\le1$. Define $g=[s^2]E(\rho_s)$ and
+
+$$
+W=E_2(P)-\alpha D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right),
+\qquad H(s)=D_{\mathrm{rel}}(\rho_s\Vert P).
+$$
+
+The proof gives $W+g\ge\alpha H(1)$, with equality only when $T=0$ and $P=D$. For $1/32\le w_0\le 3/7$ it gives the quantitative bounds
+
+$$
+\begin{aligned}
+ W+g-\alpha H(1)&\ge \frac{\|T\|_F^2}{64\cdot4097},\\
+ W+E(\rho_s)-E(P)-\alpha H(s)&\ge (1-s^2)W+\frac{s^2\|T\|_F^2}{64\cdot4097}.
+\end{aligned}
+\tag{37.3}
+$$
+
+**Proof.** Write $a_t=1/(1+t^3)$, $b_t=t^3a_t$ and $\mathcal K_J(X)=\{J^*J,X\}/2-J^*XJ$. In Wu's signed-spin convention the generator of mode $t$ is $2a_t\mathcal K_{J_t}+2b_t\mathcal K_{J_t^*}$. Here $GJ_tG^{-1}=t^{-1/2}J_t$ and the occupation projections commute with $G$. In the cubic energy $(9/8)\operatorname{Tr}(Y^2G\mathcal L_t(X)G)$ the pure terms are $(9/4)\operatorname{Tr}(Y^3[a_tJ_t^*J_t+b_tJ_tJ_t^*])$. The mixed terms are $-(9a_t/4)[t^2\operatorname{Tr}(Y^2J_tYJ_t^*)+t\operatorname{Tr}(YJ_tY^2J_t^*)]$. Entry by entry this gives (37.1) with the roots of $Y^3$. Wu's entropy equals $\operatorname{Tr}(Y^3)D_{\mathrm{rel}}(\rho\Vert D)$ and the energy scales by the same factor. At $\beta=3\log t$, Eq. (3.55) reads $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. In particular $\alpha(2)-\alpha(16)=213/(1456\log 2)>0$. [Wu v1, Theorem 3.1 and Eqs. (3.54)–(3.55)][wu37-wu]
+

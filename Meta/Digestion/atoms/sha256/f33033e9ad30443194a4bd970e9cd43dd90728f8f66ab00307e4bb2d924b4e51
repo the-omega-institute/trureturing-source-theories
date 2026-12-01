@@ -1,0 +1,8 @@
+Wu v1 supplies the single-mode inequality, coefficient and physical signed-spin normalization. The fixed-marginal extension is adapted from the original proof of 2 December 2026 and is derived here from the warm-pinch comparison, the endpoint determinant envelope and the signed energy matrix. The independent audit re-derived those steps, proved the two rational tail bounds, checked the interval coverage argument, and ran the replay with assertions and undefined-behavior checks enabled. Its corrections for general rank-one contractions are incorporated in §§37.1 and 37.5.
+
+- Author proof SHA-256 b334c0d6d1b1a075c1c6dee6ad3a162afe9846780fe46ed12a9a0dfff4c1df9c.
+- Author result SHA-256 912680f0fbf74df8a04df6d87db69044ed63abe66f24df18fcbfee0508e62a0e.
+- Independent audit SHA-256 7d49156ee952a3461493f69ad494169d3f18b7454622424ac6fbf04f0d382f08.
+- Independent audit result SHA-256 f8efde4593a15f2c96146a171e9ee20b9a8c5a3312dd2c122701d3b738a9d725.
+- Replay SHA-256 a2e40d844a0d3d707e0b45561c573e0566bbaf6109328aba1cfabccea8c4a5e7. [Replay][wu37-replay]
+

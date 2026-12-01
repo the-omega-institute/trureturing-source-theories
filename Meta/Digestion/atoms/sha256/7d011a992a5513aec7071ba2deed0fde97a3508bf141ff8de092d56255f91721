@@ -1,0 +1,16 @@
+### 37.7. Scope and provenance
+
+This theorem fixes both odds and the full cold marginal. The unrestricted unequal-odds two-mode inequality and Wu's Conjecture 3.14 remain open. Section 36 instead gives a spectral region for varying odds, including states off this slice. Its jumps are carried into the present convention by conjugation with $\operatorname{diag}(1,1,1,-1)$. That conjugation fixes $D$ and transports the marginal condition on warm blocks from $A+B=d_{16}$ to $A+ZBZ=d_{16}$. At Gibbs the cold cell $|11\rangle\to|10\rangle$ alone contributes $70\gamma_{16}$ to the mixed reward dropped in (36.4), so that transfer lower bound is strictly negative there. The same strict difference persists for sufficiently small faithful warm coherences between $|01\rangle$ and $|11\rangle$ added to $D$. These states preserve the cold Gibbs marginal and (37.2) is strict on them. [Theory #182][wu37-pr36] · [Wu v1, Remark 3.15][wu37-wu]
+
+Wu v1 supplies the single-mode inequality, coefficient and physical signed-spin normalization. The fixed-marginal extension is adapted from the original proof of 2 December 2026 and is derived here from the warm-pinch comparison, the endpoint determinant envelope and the signed energy matrix. The independent audit re-derived those steps, proved the two rational tail bounds, checked the interval coverage argument, and ran the replay with assertions and undefined-behavior checks enabled. Its corrections for general rank-one contractions are incorporated in §§37.1 and 37.5.
+
+- Author proof SHA-256 b334c0d6d1b1a075c1c6dee6ad3a162afe9846780fe46ed12a9a0dfff4c1df9c.
+- Author result SHA-256 912680f0fbf74df8a04df6d87db69044ed63abe66f24df18fcbfee0508e62a0e.
+- Independent audit SHA-256 7d49156ee952a3461493f69ad494169d3f18b7454622424ac6fbf04f0d382f08.
+- Independent audit result SHA-256 f8efde4593a15f2c96146a171e9ee20b9a8c5a3312dd2c122701d3b738a9d725.
+- Replay SHA-256 a2e40d844a0d3d707e0b45561c573e0566bbaf6109328aba1cfabccea8c4a5e7. [Replay][wu37-replay]
+
+[wu37-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu37-pr36]: https://github.com/the-omega-institute/trureturing-source-theories/pull/182
+[wu37-replay]: ../../wu-cold-gibbs-marginal-20261202/replay.cpp
+
