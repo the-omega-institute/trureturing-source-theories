@@ -1,0 +1,54 @@
+## 33. Collective testing with one bracketed binding null
+
+Use the common particle-number and spin blocks of §§19 and 23. If a pattern has $\ell_s=d+2r$ single slots, the spin carrier is $\operatorname{Sym}^d(\mathbb C^2)$ with multiplicity $v=\binom{\ell_s}{r}-\binom{\ell_s}{r-1}$. A one-copy single-sector matrix $B$ acts as $(\det B)^r\operatorname{Sym}^d B$ on that carrier, tensored with identity on the multiplicity. Vacuum and double slots provide scalar factors. Compression to the common blocks preserves all actual risks. [Keyl–Werner, §II](https://arxiv.org/html/quant-ph/0102027#S2)
+
+Let $R_i(K),S_j(K)$ be the largest null and recovered eigenvalues in block $K$ with scalar and determinant factors included. The recovered spin block is $S_j(K)e^{-g_{j,m}K_j}$, where $K_j$ counts excitations from its high orbital. The conditional null in its own axis has a truncated geometric law for the excitation $k$, with uniformly bounded first and second moments. Set $t_{ij}=\sin^2(\theta_i-\phi_j)=O(1/n)$ and
+
+$$
+Y_{ij}(K)=\log(R_i(K)/S_j(K))+d g_{j,m}t_{ij},\qquad
+\mathbb E_i[(K_j-dt_{ij})^2\mid K]\le C(1+dt_{ij}). \tag{110}
+$$
+
+For the moment bound, in the null spin basis the diagonal of $K_j$ at excitation $k$ is $dt_{ij}+(1-2t_{ij})k$. The two off-diagonal squared entries are $t_{ij}(1-t_{ij})(k+1)(d-k)$ and $t_{ij}(1-t_{ij})k(d-k+1)$. These are the adjacent entries of the sum of the rotated one-spin low projections on normalized symmetric vectors. Average the squared norm against the conditional geometric law. With $d\le m$, the conditional tail of $g_{j,m}K_j$ at distance $zn$ from $d g_{j,m}t_{ij}$ is $O_z(1/n)$ for each fixed $z>0$.
+
+Couple the block label to the null eigen-orbital counts. The high-minus-low count $d-2k$ is a sum of $m$ bounded independent variables with mean $\Delta_{i,m}$ per copy. Thus $k=O_{\Pr}(1)$ and $d=m\Delta_{i,m}+O_{\Pr}(n)$. The aligned list score equals $\log(R_i/S_j)+(g_{j,m}-g_{i,m})k$ for the same four counts in both columns. Equation (109)'s entropy identity then gives an $O_{\Pr}(1)$ difference between the centered block score $Y_{ij}-mU_{ij}$ and the centered list score, simultaneously in $j$. The limiting centered summands are $-a(X_+-p_+)$ and $-b(X_++X_--1)$ for independent bits of means $p_+,p_-$. The bounded triangular-array CLT gives
+
+$$
+\left(\frac{Y_{i1}-mI}{n},\frac{Y_{i2}-mI}{n}\right)
+\ \Longrightarrow\ (Z_1+D_{i1},Z_2+D_{i2}). \tag{111}
+$$
+
+This is the Umegaki-centered law used by Theorem 19.1. For the converse at $L=mI+nx$, a bad block for null $i$ has some $Y_{ij}\le L-zn$. Assign one such $j$ to that block. On the projection onto $g_{j,m}(K_j-dt_{ij})\le zn/2$, the alternative is at least $R_i(K)e^{-L+zn/2}$ times the projection, and the null block is at most $R_i(K)I$. Summing over the actual multiplicities with the two cost constraints bounds accepted restricted null mass by $2e^{-zn/2}$. The excluded null mass is $O_z(1/n)$ by (110). Hilbert–Schmidt triangle, applied to the direct sum of the accepting effect square roots times the null square roots, bounds the full accepted null mass on bad blocks by the square of the sum of the two square roots. This tends to zero. Use (111) and send $z\downarrow0$ to get the lower bound in (90). The maximum over the two null rows is row 2 because both $D_{1j}>D_{2j}$.
+
+For the direct bound fix $z>0$. The actual high orbital for null 2 lies strictly between the two actual recovered high orbitals for all large rows by (89). Apply the projection of §24, (80), to row 2. Use zero on blocks where some $Y_{2j}<L+zn$. In the other blocks use
+
+$$
+\begin{aligned}
+k_j&=\max\left(0,\left\lceil\frac{L+zn/2-\log(R_2(K)/S_j(K))}{g_{j,m}}\right\rceil\right),
+& Q_j&=\mathbf 1_{\{K_j<k_j\}},\\
+P_{2,K}&=I-\operatorname{proj}(\operatorname{ran}Q_1+\operatorname{ran}Q_2).
+\end{aligned} \tag{112}
+$$
+
+This projection has support in $K_j\ge k_j$ for both $j$. Each block costs at most $(d+1)R_2(K)e^{-L-zn/2}$ under either alternative, including when the unrounded cutoff is nonpositive. Since $\sum_K v R_2(K)\le1$, the full cost is at most $(m+1)e^{-L-zn/2}$.
+
+For clarity, let $\ell_j$ be the projective distance from the null 2 high orbital to recovered orbital $f_j$. Here distance is $\arccos|\langle u,v\rangle|$ for unit vectors. We have $\ell_j\le Ch$. Whenever $Q_j\ne0$, (112) gives $k_j-1<d\sin^2\ell_j-zn/(2g_{j,m})$. Thus $\ell_j\ge c_z h$. For fixed $\eta>0$ small with $\eta<c_z/2$ and $2C\eta<z/(4g_{\max})$, consider the cap about $f_j$ of radius $\ell_j-\eta h$. On its boundary the binomial mean $d\sin^2(\ell_j-\eta h)$ is $O(n)$ and exceeds $k_j-1$ by at least $zn/(4g_{\max})$, by the bound $2C\eta n$ on the change in the mean. Outside that cap the coherent-state excitation law stochastically dominates the boundary binomial. The binomial bound $\Pr(X\le\mu-v)\le e^{-v^2/(2\mu)}$ follows from exponential Markov and $e^{-s}-1+s\le s^2/2$ for $s\ge0$. It gives $\|Q_j u^{\otimes d}\|^2\le e^{-c n}$ outside the cap, uniformly on the blocks used.
+
+Bracketing gives $\ell_1+\ell_2=\operatorname{dist}(f_1,f_2)$, so the shrunk caps are disjoint when both are present. The invariant probability measure on the complex projective line resolves the identity on $\operatorname{Sym}^d$ as
+
+$$
+I=(d+1)\int |u^{\otimes d}\rangle\langle u^{\otimes d}|\,d\nu(u).
+$$
+
+This follows by unitary invariance, irreducibility and trace. At each point at least one projected coherent norm is exponentially small. Integration yields $\delta=\|Q_1Q_2\|\le(m+1)e^{-c n/2}$, with $\delta=0$ if either projection vanishes. The projection on the sum of their ranges is bounded by $(Q_1+Q_2)/(1-\delta)$. Indeed the addition map from the direct sum of the ranges has Gram operator bounded below by $(1-\delta)I$. Each $Q_j$ has conditional row-2 null mass $O_z(1/n)$ by the margin in (112) and (110). Thus (111) bounds the limiting worst large-row rejection for the row-2 branch under its null by $\Pr\{\min_j(Z_j+D_{2j})<x+z\}$.
+
+For row 1 take the fixed-orbital word likelihood projection $P_1$ accepting on both actual measured likelihood scores $\ge L+zn/2$. Change of measure gives each actual alternative cost at most $e^{-L-zn/2}$. By the exact measured centers and the same limiting classical covariance, its row-1 rejection tends to $\Pr\{\min_j(Z_j+M)<x+z/2\}$. Its membership depends on the common particle-number pattern and total fixed-orbital excitation. Both commute with the spin decomposition. Combine $P_1$ with the direct sum $P_2$ of (112) via (82),
+
+$$
+P=\mathbf 1_{[1/m,\infty)}(P_1+P_2). \tag{113}
+$$
+
+The projection inequality $P\le m(P_1+P_2)$ bounds both actual alternative costs by $m(m+2)e^{-L-zn/2}\le e^{-L}$ eventually. For either branch $\|(I-P)P_i\|\le m^{-1/2}$, because $(I-P)P_i(I-P)\le(I-P)/m$. Hilbert–Schmidt triangle bounds square-root rejection of $P$ under each null by the corresponding branch square-root rejection plus $m^{-1/2}$. Since $M>D_{2j}$ in both columns, the row-1 limiting bound is below the row-2 bound. Send $z\downarrow0$ to match the converse at every $x$.
+
+The Gaussian density is positive since $\det\Sigma=V^2a^2b^2>0$. The crossing distribution is continuous and strictly increasing, giving the exponent in (90) by squeezing the threshold around $x_\epsilon(D_2)$. For a single level-$\epsilon$ sequence take the largest integer $q\le m$ for which (113) with $x=x_\epsilon(D_2)-2/q$ and $z=1/q$ meets the two actual cost constraints and the actual level constraint. Each fixed $q$ is feasible eventually, so the chosen $q$ tends to infinity. On finite rows with no such $q$, use identity at threshold zero. This constructs the stated sequence of PVMs.
+

@@ -1,0 +1,19 @@
+**Theorem 29.1 (Deletion-only achievability at critical relative angles).** At inverse temperature $1$, there exist fixed sufficiently small $t>0$, then $0<s<t$, complementary occupations $p_+<1/2$, $p_-=1-p_+$ with $p_+$ distinct from the reference occupation, and small fixed positive shifts $a,b$ tied at $I=I_1(a)=I_2(b)$ in directions $(1,0)$ and $(1,1)$. For every $\gamma>0$ the calibration of §17 has a sequence of even $N-4$ and strictly increasing copy counts $m$ with binding null $i_*=2$. Every uncut target for the Gibbs nulls and ordinary Petz recoveries is diagonal in the same fixed physical orbitals $(u_-,u_+)$ on every row. The calibration varies only diagonal occupations. The two finite inputs and their reference come from deleting the same bond $(N,N+1)$, and the finite Petz map uses its own cut reference and retained space.
+
+Set $h=m^{-1/4}$ and $n=\sqrt m$. The signed angles of the actual high one-particle orbitals from $u_-$, with positive first component, have limits $\theta_i/h\to A_i$ and $\phi_j/h\to B_j$ given by (106), with
+
+$$
+B_2<A_2<B_1<A_1<0. \tag{89}
+$$
+
+The relative recovered angle is of order $h$, the two nulls eventually fail to commute, and $n\kappa_m^2\to\gamma$. For a fixed finite $M$ the actual fixed-orbital entropy centers are $\mu_{2j}=I$ and $\mu_{1j}=I+M/n$. All four Umegaki offsets $D_{ij}=\lim n(U_{ij}-I)$ are finite and given by (109), with $D_{1j}>D_{2j}$ in both columns.
+
+Let $\pi_m(L)$ be the infimum of worst null rejection over collective effects satisfying both actual alternative costs $\le e^{-L}$. For $Z\sim\mathcal N(0,\Sigma)$ with $V=p_+(1-p_+)$, set $\Sigma=V\left(\begin{smallmatrix}a^2&ab\\ab&2b^2\end{smallmatrix}\right)$, and write $x_\epsilon(c)$ for the $\epsilon$-quantile of $\min_j(Z_j+c_j)$. Then for every real $x$ and every $0<\epsilon<1$,
+
+$$
+\pi_m(mI+nx)\longrightarrow \Pr\{\min_j(Z_j+D_{2j})<x\},\qquad
+H_m^{\rm cut}(\epsilon)=mI+n x_\epsilon(D_2)+o(n). \tag{90}
+$$
+
+A single sequence of collective two-outcome PVMs attains the exponent at level $\epsilon$. The fixed-orbital exponent has coefficient $x_\epsilon((0,0))<x_\epsilon(D_2)$. Deleting either recovered alternative strictly increases the exponent at order $n$. Thus both alternatives are operationally active.
+

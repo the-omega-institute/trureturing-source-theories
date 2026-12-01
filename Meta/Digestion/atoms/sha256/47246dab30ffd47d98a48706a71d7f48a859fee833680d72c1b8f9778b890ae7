@@ -1,0 +1,87 @@
+**Proposition 30.1 (Signed first-pole coefficients).** Put $z_k=i\omega_k$ and $\omega_k=(2k+1)\pi$ for $k\ge0$. Define the uncut resolvent data
+
+$$
+\begin{aligned}
+G_k&=J^*(z_k-H_0)^{-1}J,& L_k&=O^*T(z_k-H_0)^{-1}J,& M_k&=W(I-G_k W)^{-1},\\
+u&=G_0 e_4,& u_o&=O^*Ju,& u_W&=(I+G_0 M_0)u,& v_W&=u_o+L_0 M_0 u.
+\end{aligned} \tag{92}
+$$
+
+Here $e_4$ is the last unit vector in the four-site block. Set
+
+$$
+\ell=N-4,\qquad y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\qquad
+q_N=y^{2\ell},\qquad c=s^2(y/t)(1+y^2),\qquad
+F(v)=\operatorname{Re}\bigl(i(v_1^2-v_2^2)\bigr). \tag{93}
+$$
+
+With $P(W)=cF(u_W)$ and $Q(W)=cF(v_W)$, the actual differences in the $(u_-,u_+)$ orbital off-diagonals are
+
+$$
+\Delta_N(O^*CO)_{-+}=(-1)^\ell q_N P(W)+o(q_N),\qquad
+\Delta_N(O^*RO)_{-+}=(-1)^\ell q_N Q(W)+o(q_N). \tag{94}
+$$
+
+The full observed matrix differences in physical-site coordinates have leading term $2\operatorname{Re}(ic(-1)^\ell q_N ww^{\mathsf T})$, with $w$ the first two entries of $u_W$ for Gibbs and $w=v_W$ for Petz. The remainders are uniform on a compact real neighborhood in the inverse collar.
+
+**Proof.** For $z$ off the constant-tail band, let $\lambda$ solve $z=t(\lambda+\lambda^{-1})$ with $|\lambda|<1$. The recursion $m\mapsto (z-t^2m)^{-1}$ has fixed points $\lambda/t$ and $1/(t\lambda)$. Their cross-ratio is multiplied by $\lambda^2$ on each iteration from $m_0=0$, giving
+
+$$
+m_\ell(z)-m_\infty(z)=-\frac{\lambda}{t}(1-\lambda^2)
+  \frac{\lambda^{2\ell}}{1-\lambda^{2\ell+2}}. \tag{95}
+$$
+
+For $z=z_k$ write $\lambda=-iy_k$, where $y_k$ is (93) with $\pi$ replaced by $\omega_k$. The four-site Schur complement uses the self-energy $s^2 m_\infty(z)e_4e_4^{\mathsf T}$. The rank-one resolvent identity gives
+
+$$
+\Delta_N G_0=ic(-1)^\ell q_N uu^{\mathsf T}+O(q_N^2). \tag{96}
+$$
+
+For $k\ge1$ the difference is bounded by $C(y_k/t)y_k^{2\ell}/\omega_k^2$, with $y_k<y$. Inserting $W$ replaces the endpoint column at $z_0$ with $u_W$. Differentiating the product for $\cosh$ gives $f(H)=I/2+2\operatorname{Re}\sum_{k\ge0}(z_k-H)^{-1}$, with summable real terms for bounded real self-adjoint $H$. This proves the Gibbs expansion with uniform higher-pole domination. The orbital off-diagonal is half the difference of the physical-site diagonals, as in (37).
+
+To combine the reference factors in $L_k$, use the arcsine law $d\nu(r)=dr/(\pi\sqrt{1-r^2})$ for $-1<r<1$ and set
+
+$$
+F_r(z)=\frac{2\cosh(z/2)}{\cosh(z/2)-r\sinh(z/2)},\qquad
+U_r(z)=\frac{1}{\cosh(z/2)-r\sinh(z/2)},\qquad
+V_{r,k}(z)=\frac{F_r(z)}{z_k-z}. \tag{97}
+$$
+
+On the real axis $F_r(z)=[1/2+r(f(z)-1/2)]^{-1}$ and $U_r=g(f)F_r$. The arcsine average of $(a+br)^{-1}$ is $(a^2-b^2)^{-1/2}$ for $a>|b|$, by substituting $r=\cos\vartheta$ and then the half-angle tangent. The average of $F_r(H_0)$ is $g(D)^{-1}$ and the average of the corresponding retained inverses is $g(B)^{-1}$. By the Schur complement the embedded retained inverse equals
+$F_r(H_0)-F_r(H_0)ee^{\mathsf T}F_r(H_0)/(F_r(H_0))_{11}$.
+Multiplying by $g(D)$, integrating, and composing with the resolvent gives
+
+$$
+L_k=O^*(z_k-H_0)^{-1}J-
+\int \frac{(O^*U_r(H_0)e)(e^{\mathsf T}V_{r,k}(H_0)J)}
+                 {(F_r(H_0))_{11}}\,d\nu(r). \tag{98}
+$$
+
+This holds with the cut reference throughout. For $r\ne0$ the apparent pole of $V_{r,k}$ at $z_k$ is removable. With $x_r=2\operatorname{atanh}r$, the nearest poles of $F_r,U_r$ are $x_r\pm i\pi$, and their upper residues are $4r/(1-r^2)$ and $-2i/\sqrt{1-r^2}$. The lower residues are conjugates. At the upper pole the residue of $V_{r,0}$ divides that of $F_r$ by $-x_r$, so it stays bounded on a small fixed interval by $|r/x_r|\le1/2$. At the lower pole for all $k$ and at the upper pole for $k\ge1$, the imaginary separation bounds the residue by $C/\omega_k$ there. The point $r=0$ has zero arcsine mass.
+
+Choose an ellipse $|\lambda|=\varrho<y$ with imaginary semiaxis between $\pi$ and $3\pi$. For $|r|\le r_0$ with $r_0>0$ small, the two displaced poles lie inside with positive separation from its boundary. For $|r|\ge r_0$ choose a second fixed ellipse with $\varrho<y$ sufficiently close to $y$ that the displaced poles lie outside with positive separation. Indeed the ellipse at $|\lambda|=y$ meets the lines $\operatorname{Im}z=\pm\pi$ only at $\operatorname{Re}z=0$. Both contours enclose $[-2t,2t]$ and the functions on them are uniformly bounded, including at $r=\pm1$ where the denominators are exponentials. For $V_{r,k}$ the contour bound includes $1/\omega_k$. Deform the functional-calculus contour to the appropriate ellipse, subtracting the crossed residues times their resolvents.
+
+For local entries in the first four sites (95) bounds the resolvent difference on each contour by $C\varrho^{2\ell}$. The crossed poles satisfy $|\lambda(x_r\pm i\pi)|<y$ for each $r\ne0$ and $|\lambda|\le y$ uniformly. Their resolvent differences are thus $O(q_N)$ uniformly and $o(q_N)$ pointwise. The local entries of $F_r,U_r,V_{r,k}$ obey the same bounds, with an additional $1/\omega_k$ for $V_{r,k}$. The scalar $(F_r(H_0))_{11}$ is uniformly positive by the real spectral bound, and the corresponding norms on the real spectrum are uniformly bounded. Taking product and quotient differences in (98) and using dominated convergence shows that the integral difference is $o(q_N)$ for fixed $k$ and $O(q_N/\omega_k)$ uniformly. Consequently
+
+$$
+\Delta_N L_0=ic(-1)^\ell q_Nu_o u^{\mathsf T}+o(q_N),\qquad
+\Delta_N L_k=o(q_N)\quad(k\ge1),\qquad
+\|\Delta_N L_k\|\le C q_N/\omega_k. \tag{99}
+$$
+
+The finite-rank formula applied inside the Matsubara sum gives the exact series and difference identity
+
+$$
+O^*RO=O^*DO+2\operatorname{Re}\sum_{k\ge0}L_kM_kL_k^{\mathsf T},\qquad
+\Delta_NM_k=M_k^N(\Delta_NG_k)M_k. \tag{100}
+$$
+
+In particular $M_k=W+WJ^*(z_k-H_W)^{-1}JW$ is symmetric and uniformly bounded on the collar, and $\|L_k\|\le C/\omega_k$. Writing $v=L_0M_0u$, the leading terms from $D$, the left $L$, the right $L$ and $M$ sum to
+
+$$
+u_o u_o^{\mathsf T}+u_o v^{\mathsf T}+v u_o^{\mathsf T}+v v^{\mathsf T}
+=(u_o+v)(u_o+v)^{\mathsf T}. \tag{101}
+$$
+
+The prefactor is $2\operatorname{Re}$ applied to $ic(-1)^\ell q_N$ times this matrix. By (95), (99) and (100) the higher-pole differences divided by $q_N$ are bounded by $C/\omega_k^2$ and tend to zero termwise, uniformly on the compact collar. This proves the Petz part of (94), including the direct reference term and both linear terms.
+

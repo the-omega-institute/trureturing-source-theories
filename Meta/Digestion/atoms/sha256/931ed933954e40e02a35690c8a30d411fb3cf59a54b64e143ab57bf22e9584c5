@@ -1,0 +1,15 @@
+**Corollary 34.1 (Strict binary gaps and strict gain over fixed-orbital testing).** Along Theorem 29.1's sequence, the exponent coefficient with only recovered alternative $j$ is $D_{2j}+\sqrt{\Sigma_{jj}}\Phi^{-1}(\epsilon)$, where $\Phi$ is the standard normal CDF. Each of the two coefficients strictly exceeds $x_\epsilon(D_2)$ by a finite positive amount. The fixed-orbital coefficient $x_\epsilon((0,0))$ is strictly smaller than $x_\epsilon(D_2)$.
+
+**Proof.** The one-score version of (110)–(111) and §20 gives the converse. For achievability use the single-alternative spectral projection of (112) separately for each null on its own good blocks. The same conditional moment bound gives vanishing rejection on those blocks, with cost at most $(m+1)e^{-L-zn/2}$ per branch. Both projections are blockwise spectral projections of the same alternative, so their union costs at most twice that quantity. Let $z\downarrow0$ and use the one-score crossing, with row 2 binding. At the single-alternative coefficient the omitted score rejects on an open set where the retained score accepts. The nonsingular Gaussian gives that set positive probability, so the two-alternative crossing is strictly smaller for each deletion.
+
+In the measured experiment the union of the two sets where both corresponding likelihoods are $\ge L+\log 2$ has each cost at most $e^{-L}$. For any feasible measured test its accepted mass under a null on the union where some corresponding likelihood is $\le L-zn$ is at most $2e^{-zn}$. Using the joint measured CLT and the exact measured rows $(0,0)$ and $(M,M)$ gives coefficient $x_\epsilon((0,0))$. Since $D_{21}=L_{21}\ge0$ and $D_{22}=L_{22}>0$, the nonsingular Gaussian gives a strictly larger crossing for $D_2$.
+
+The geometric-mean comparison uses §25, equation (84). Put $u_j=g_j/2$, $H=(u_1+u_2)/2$, $w=\sinh u_2/(\sinh u_1+\sinh u_2)$, $w_0=u_2/(u_1+u_2)$, $v=B_2-B_1$ and $s_i=A_i-B_1$. The correction there is
+
+$$
+C_i=\Delta\bigl[4H(w-w_0)s_i v+
+(2H(w_0-w^2)-2w(1-w)\sinh H\cosh H)v^2\bigr].
+$$
+
+With the $t,s,p$ of §31 fixed and the tied shift taken small, $s_i/v$ stays bounded by the distinct linear angle coefficients and the common normalization in (106). As the shift decreases to zero, $u_j,H\to g/2>0$ and $w,w_0\to1/2$. Hence $C_i/(\Delta v^2)$ tends to $(g/2-\sinh(g/2)\cosh(g/2))/2<0$. The shifts can therefore be chosen so that $C_i<0$ on both rows. The third score of §25 is the average of the two scores minus $C_i$, and so leaves their minimum unchanged on this sequence. [Mosonyi–Szilágyi–Weiner, (IV.95)–(IV.97)](https://arxiv.org/html/2011.04645v2#S4.SS1)
+

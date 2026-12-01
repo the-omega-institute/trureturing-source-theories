@@ -1,0 +1,14 @@
+**Proposition 32.1 (Four offsets on the deletion sequence).** The pinching loss limits $L_{ij}=\lim n(U_{ij}-\mu_{ij})$ are independent of $M$. The offsets in null order are
+
+$$
+\begin{aligned}
+L_{ij}&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2
+       +\Delta_j(\beta/\beta_j-\alpha/\alpha_j)B_j^2,\\
+(D_{11},D_{12},D_{21},D_{22})&=(M+L_{11},\,M+L_{12},\,L_{21},\,L_{22}).
+\end{aligned} \tag{109}
+$$
+
+**Proof.** Use the moving eigenvalue lists indexed by vacuum, high single, low single and double. The actual Umegaki entropy equals the relative entropy of the aligned lists plus $\Delta_{i,m} g_{j,m}\sin^2(\theta_i-\phi_j)$, by evaluating the recovered log block in the rotated null orbitals. Fixed-orbital pinching moves the two single probabilities of the null list by $\Delta_{i,m}\sin^2\theta_i$ with signs $(-,+)$. It changes the recovered list in the same way with its own gap and $\phi_j$. Expand the classical entropy at the moving lists. The null move contributes $\Delta_{i,m}(g_{i,m}-g_{j,m})\sin^2\theta_i$ to the loss, and the recovered move contributes its gap times the difference of low and high likelihood ratios times $\sin^2\phi_j$. The quadratic remainders are $O(h^4)$ by the uniform gap. Multiply by $n$ and use $nh^2=1$ and (106). This yields (109), and substituting the normalized coherences in (106) gives (50) in §17.
+
+Data processing gives $L_{ij}\ge0$. Equality of the log gaps $g_2=g$ gives $\alpha/\alpha_2=\beta/\beta_2$ and $L_{22}=\Delta g(A_2-B_2)^2>0$. Also the factor $c_2$ of §17 equals $\Delta/\Delta_2$, and (89) gives same-sign $A_2,B_2$ of different magnitude. Thus the §17 selection criterion holds for $(i_*,j_*)=(2,2)$. Choose finite $M>1+\max_j L_{2j}$ large enough for (60). Then $D_{1j}>D_{2j}$ in both columns. The formulas for the leading angles and losses use the frozen tie, so this choice of $M$ affects the diagonal offsets in (109) and leaves the loss limits independent of it.
+

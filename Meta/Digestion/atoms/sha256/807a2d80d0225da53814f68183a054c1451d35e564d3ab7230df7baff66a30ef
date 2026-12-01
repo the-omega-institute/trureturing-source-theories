@@ -1,0 +1,33 @@
+## 32. Actual diagonal calibration and four Umegaki offsets
+
+For the copy-count choice freeze the two pairs at $(K(p),K(q_1(a)))$ and $(K(p),K(q_2(b)))$. Write $P_i=P(W_i^0)$, $Q_j=Q(W_j^0)$ and $c_*=\max(|P_1|,|P_2|,|Q_1|,|Q_2|)>0$ for the first-pole coefficients in this section. A two-mode symbol $K$ has one-particle Fock block $K-\det(K)I$, with the same angle, off-diagonal and gap. The maximal frozen coherence is $h_N=c_*q_N+o(q_N)$ by (94). On even $\ell=N-4$, round $\gamma^2/h_N^4$ to the nearest integer $m$, passing to strictly increasing counts, so $n h_N^2\to\gamma$. The actual high orbital has angle asymptotic to the off-diagonal divided by the limiting positive gap, by the half-arctangent formula. The frozen scaled limits are
+
+$$
+A_i=\frac{\sqrt{\gamma}\,P_i}{c_*\Delta},\qquad B_j=\frac{\sqrt{\gamma}\,Q_j}{c_*\Delta_j}. \tag{106}
+$$
+
+Their ordering is (89) by §31. The frozen signed responses on odd $\ell$ reverse sign.
+
+For each calibrated row use the fixed-orbital diagonal uncut null targets $K(p)$ for label 2 and $K(p+\zeta)$ for label 1, where $\zeta=(\zeta_+,\zeta_-)$ varies only the occupations. The two uncut recovered targets use the prescribed logit shifts $x_1,x_2$ of the original base $p$. Apply the simultaneous uncut inverse to each pair, then delete the common bond in both inputs and the reference. The cut reference defines the cut ordinary Petz map. For both measured centers use the occupation probabilities of the actual cut symbol $K$ in order vacuum, high single in the fixed basis, low single, double,
+
+$$
+\bigl(\det(I-K),\;K_{--}-\det K,\;K_{++}-\det K,\;\det K\bigr). \tag{107}
+$$
+
+In particular the determinants retain the cut coherence. For finite $M>0$ solve $\mu_{2j}=I$ and $\mu_{1j}=I+M/n$ for $j=1,2$. In rows $(21,22,11,12)$ and variables $(x_1,x_2,\zeta_+,\zeta_-)$ the uncut Jacobian at the tie is
+
+$$
+\begin{pmatrix}
+I_1'(a)&0&0&0\\
+0&I_2'(b)&0&0\\
+I_1'(a)&0&-a&0\\
+0&I_2'(b)&-b&-b
+\end{pmatrix}. \tag{108}
+$$
+
+The occupation derivatives are differences of Bernoulli logits, and the first two diagonal entries are $v_j\cdot(q_j-p)>0$. Subtracting the first two rows from the last two in order gives determinant $I_1'(a)I_2'(b)ab>0$. Proposition 13.1 and §17 give the uniform $O(e_N)$ estimate in $C^1$ for $e_N=(12t)^{2\ell}$. In the convergent series obtained by scaling the Hamiltonians, a changed coefficient must include a walk to $N+1$ and back, of length at least $2(N-1)$. Cauchy's bounds give the derivative estimate, using the analytic inverse on a smaller chart and the uniform probability gap. The full symbol expansion (94) gives residual $O(q_N+M/n)$ at the frozen tie. Preconditioning the actual four equations by (108) gives a contraction with derivative norm at most $1/2$ on a fixed sufficiently small neighborhood for large $N$. A ball of radius twice the preconditioned residual maps into itself and yields the exact centers. The calibration displacement is $O(q_N+M/n)$.
+
+The moving uncut targets remain diagonal and the cutoff expansion is uniform. Thus (106) still gives the actual scaled angles. In particular $\kappa_m=c_*q_N+o(q_N)$ and $n\kappa_m^2\to\gamma$. The null commutator has an off-diagonal proportional at leading order to $\Delta(P_2-P_1)q_N$, nonzero by §31.
+
+Let $\alpha>\beta$ be the limiting null one-particle eigenvalues $p_-^2,p_+^2$, and let $\alpha_j=q_{j,-}(1-q_{j,+})$ and $\beta_j=q_{j,+}(1-q_{j,-})$ be the recovered ones. Write $g=\log(\alpha/\beta)$ and $g_j=\log(\alpha_j/\beta_j)$, with $g_1=g-a>0$ and $g_2=g$. The gaps are $\Delta=\alpha-\beta$ and $\Delta_j=\alpha_j-\beta_j$.
+

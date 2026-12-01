@@ -1,0 +1,60 @@
+## 31. Strict comparison of the signed angle slopes
+
+Use the analytic collar inverse of Proposition 2.1. At the reference occupation and zero shift the inverse image is $W=0$. At fixed small $t$ the slope calculation can start at $s=0$ in the four-site prefix. The data in (92) extend continuously to $s=0$, so compare the coefficients $P/c,Q/c$ before restoring the common factor $c$. Let $w$ be the onsite inverse direction with zero Gibbs diagonal output and unit variation of both recovered site diagonals. Write $J_4$ for the four-site path adjacency and $J_3$ for the retained three-site path adjacency.
+
+At $s=0$, parity gives the first two rows of $T$ on the retained sites as $a_{13}e_3^{\mathsf T}$ and $a_{22}e_2^{\mathsf T}+a_{24}e_4^{\mathsf T}$. Their coefficients are
+
+$$
+a_{13}=-t^2/8+O(t^4),\qquad a_{22}=1-t^2/8+O(t^4),
+\qquad a_{24}=-5t^4/384+O(t^6). \tag{102}
+$$
+
+Indeed, put $Z=B-I/2$ and $F=e_2e_2^{\mathsf T}$ on the retained prefix. The expansions are
+
+$$
+\begin{aligned}
+g(D)&=I/2-t^2J_4^2/16+5t^4J_4^4/768+O(t^6),\\
+Z&=-tJ_3/4+t^3(J_3^3+J_3F+FJ_3)/48+O(t^5),\\
+g(B)&=I/2-Z^2-Z^4+O(t^6),\qquad g(B)^{-1}=2I+t^2J_3^2/4+O(t^4).
+\end{aligned}
+$$
+
+The retained block of $g(D)$ minus $g(B)$ equals $-t^2F/16+t^4(J_3^2F+FJ_3^2-3J_3FJ_3+5F)/768+O(t^6)$. Multiplying by $g(B)^{-1}$ gives the coefficient $-1/64+1/384=-5/384$ of $t^4$ in $a_{24}$. The order-$t^2$ coefficients follow from the same series.
+
+For $X=df(tJ_4)[w]$, the expansion is $X=-w/4+t^2(J_4^2w+J_4wJ_4+wJ_4^2)/48+O(t^4\|w\|)$. The four diagonal outputs are $X_{11},X_{22},a_{13}^2X_{33}$ and $a_{22}^2X_{22}+2a_{22}a_{24}X_{24}+a_{24}^2X_{44}$. Subtract $a_{22}^2$ times the second row from the fourth. Divide the third and fourth rows by $t^4,t^6$. The limiting map has rows $-w_1/4,-w_2/4,-w_3/256,-5(w_2+w_3+w_4)/9216$. It is invertible, and the right-hand side for the scaled unknown $t^6w$ is $(0,0,t^2,1)$. Hence
+
+$$
+t^6 w\longrightarrow(0,0,0,-9216/5). \tag{103}
+$$
+
+The two bond directions belong to the other, invertible parity block of the Jacobian of Proposition 2.1. They also have zero derivative in $P/c,Q/c$ at the reference. With zero onsite fields, bipartite particle-hole symmetry makes both site diagonals $1/2$ for Gibbs and recovery, before and after the cut. For Gibbs use $f(-H)=I-f(H)$. For recovery use (91), since $g(1-D)=g(D)$ and the reference transfer intertwines the sign matrices. The signed off-diagonals thus vanish on the bond-only subspace. By uniqueness and the same symmetry, the two inverse curves at zero shift have zero onsite fields for every nearby complementary $p$.
+
+At $W=0$ the onsite slopes $F_G,F_R$ of $P/c,Q/c$ in the direction (103) are
+
+$$
+\begin{aligned}
+F_G&=\operatorname{Re}\left(2i\sum_{j=1}^4 w_j u_j(u_1G_{1j}-u_2G_{2j})\right),\\
+F_R&=\operatorname{Re}\left(2i\sum_{j=1}^4 w_j u_j(u_1L_{1j}-u_2L_{2j})\right).
+\end{aligned} \tag{104}
+$$
+
+These follow by differentiating (92) at $W=0$. In (104) let $z=i\pi$, $G=(zI-tJ_4)^{-1}$, and $L$ be the first two rows of $TG$. The Neumann series gives $u_j=t^{4-j}/z^{5-j}+O(t^{6-j})$ and $G_{ab}=O(t^{|a-b|})$. For $t^2 F_G$ only site $4$ contributes in the limit by (103), through $-2i w_4 t^4/z^7$ before taking the real part.
+
+For the difference, $L_{1j}-G_{1j}=a_{13}G_{3j}-G_{1j}$ and $L_{2j}-G_{2j}=(a_{22}-1)G_{2j}+a_{24}G_{4j}$. The orders across the columns are respectively $(1,t,t^2,t^3)$ and $(t^3,t^2,t^3,t^4)$, so each coefficient $u_j[u_1(L_{1j}-G_{1j})-u_2(L_{2j}-G_{2j})]$ is $O(t^6)$. Only site $4$ survives (103). There,
+$L_{14}-G_{14}=t^3(-1/(8z^2)-1/z^4)+O(t^5)$ and
+$L_{24}-G_{24}=t^4(-1/(8z^3)-5/(384z))+O(t^6)$.
+The two terms from the order-$t^2$ entries of $T$ cancel in the difference. The site-$4$ coefficient becomes $t^6(5/(384z^5)-1/z^9)+O(t^8)$. Substituting (103) gives
+
+$$
+\begin{aligned}
+t^2F_G&\longrightarrow -18432/(5\pi^7),\\
+F_R-F_G&\longrightarrow 48(384-5\pi^4)/(5\pi^9)<0,\\
+F_R/F_G&=1+\left(5\pi^2/384-1/\pi^2\right)t^2+o(t^2).
+\end{aligned} \tag{105}
+$$
+
+The correction is strictly positive because $\pi>3$ implies $5\pi^4>384$. Fix $t$ small enough for $1<F_R/F_G<\sqrt 2$ and the cutoff assumptions of §13, including $12t<1$ and $(12t)^3<y^2$. Continuity of the divided coefficients and the inverse at fixed $t$ gives the same strict inequalities and $F_G<0$ for sufficiently small positive $s<t$. Write $r_*=F_R/F_G$ at these parameters.
+
+At $p=d(t,s)$, the reference occupation, the first logit shift has derivative $V/2$ in each recovered site diagonal, and the second has derivative $V$. Both keep the Gibbs target fixed. The bond part contributes zero to the slopes in (104). Since $b/a\to1/\sqrt2$ at the tie as $a\downarrow0$, the four signed coefficients after dividing by $a$ converge in order Gibbs 1, Petz 1, Gibbs 2, Petz 2 to $K,r_*K,\sqrt2 K,\sqrt2 r_*K$, with $K=cVF_G/(2\Delta)<0$ and $\Delta=p_--p_+$. Here the coefficients are divided by their limiting high-minus-low gaps. The gaps are positive. The two responses vanish at zero shift for nearby complementary $p$ as shown above, so the strict slope ordering persists when $p_+$ is chosen sufficiently near and distinct from $d_+$, followed by a sufficiently small fixed $a>0$. The tie determines the unique small $b>0$. Writing $\Delta_j=q_{j,-}-q_{j,+}$ and using $W_i^0$ for the frozen inverse images, this gives
+$Q(W_2^0)/\Delta_2<P(W_2^0)/\Delta<Q(W_1^0)/\Delta_1<P(W_1^0)/\Delta<0$.
+
