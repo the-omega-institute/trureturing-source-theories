@@ -1,0 +1,17 @@
+**Proposition 16.1 (Real retained-spectrum binary POVM).** Put $q_0=e^{-s_0T}$ and write
+
+$$
+ K_{\mathcal S}^{\ge q_0}=\int_{q_0}^\infty F_{\mathcal S}(q)\,\frac{dq}{q^2}
+ =\sum_{z,i,j}\frac{w_{zij}}{x_{zij}+q_0}.
+ \tag{16.1}
+$$
+
+On sparse supplies this quantity is at most $\exp[-ET+O_h(B+\log(T+1))]$ for all the priors of Theorem 15.1 and has exact rate $E$ for both Haar priors. In each true sector retain the alternative eigenvalues $\mu_j\ge q_0$, forming the subnormalized physical operator $B_{\rm hi}$. Let $S=A_{\mathcal S}+B_{\rm hi}$. The effects $S^{-1/2}A_{\mathcal S}S^{-1/2}$ and $S^{-1/2}B_{\rm hi}S^{-1/2}$ on the joint support, completed by real binary effects on its orthogonal complement, form a real binary POVM. Its error with equal hypothesis weights on the retained operators is at most $8K_{\mathcal S}^{\ge q_0}$. On the actual trace-one mixtures its error is at most
+
+$$
+ 8K_{\mathcal S}^{\ge q_0}+\tfrac12\operatorname{Tr}(B_{\mathcal S}-B_{\rm hi}).
+ \tag{16.2}
+$$
+
+**Proof.** Integration gives (16.1) termwise. On $[q_0,1]$ use (15.1). For $m=2$ the first term integrates at constant cost and for $m=1$ it costs at most $s_0T$. The exponential remainder costs at most $e^{-c_hT}/q_0\le1$. For $q\ge1$ use the unweighted transfer bound. With both Haar priors, $x_{zij}+q_0\le3$ and the overlap lower bound in the theorem give the matching exponent. For a retained eigenvalue $x_{zij}\ge q_0$, so its unsmoothed weight $w_{zij}/x_{zij}$ is at most $2w_{zij}/(x_{zij}+q_0)$. Proposition 14.1's grouped square-root estimate applies to subnormalized operators as well. In its proof the two off-diagonal Gram blocks give the same Hilbert–Schmidt contribution and interpolation of the square root costs at most $4K(A_{\mathcal S},B_{\rm hi})$ in equal-weight error. The two effects are real because the physical mixtures, spectral projections and inverse square root on the joint support are real. The discarded alternative contributes at most half its trace to the full error. $\square$
+
