@@ -1,0 +1,13 @@
+### Exact replay and source attribution
+
+Starting from the rational physical response matrices of §7, exact elimination followed by the detector gives the smaller graph's count on the common $s_1$ data of the §5 pair for $k=6,7,8,11$. At $s_2$ it gives each graph's own count. For $k=6$ these are the common decoded count $13$ at $s_1$ and the respective counts $15$ and $13$ at $s_2$. Repeating with the §5 pair prescribed at $s_2$ also exercises negative detector values on present edges at $s_1$. The decoder gives the true counts on both graphs of the 16 bounded-error audit pairs at their four replay frequencies.
+
+The base manuscript supplies the physical model, the compression and inverse formulas, and the prescribed-frequency counterpair in §§1–3 and 5. The base text has SHA-256 `ac918a103f399a5c58f8e39504e114a0fda96a7c45fb1ca273e393bce2973f9a`. [Public source at the verified commit](https://github.com/the-omega-institute/trureturing-source-theories/blob/4672d7e105cfd4ffa6c270989421364ea24edacb/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md)
+
+The bounded-error results use the local audited appendix and audit. The retained compression, fixed-graph probability, and fixed-prior adjacency lower bound use the local one-frequency proof and independent audit. The direct detector follows from the retained matrix identities above. The local source digests are SHA-256.
+
+- Bounded-error Results appendix, `metric-hidden-betti-noise-20261201/Results appendix.txt` · `b7a2eacbf5105f3753f3fe7924bd85e28d25ec65c0bd9b05a766ffe3eb08fce0`
+- Bounded-error audit, `metric-hidden-betti-noise-20261201/audit.txt` · `a75c1245a616052dbe6e883432ab3ef4b3496aef222ac8722adc825bf430b649`
+- One-frequency proof, `metric-hidden-betti-randomized-one-frequency-20261201/proof.txt` · `8475d452a63e3c791dcf28e49499aa31684deb90dcc49e23723c5acf4d8cea18`
+- One-frequency independent audit, `metric-hidden-betti-randomized-one-frequency-20261201/audit-result.txt` · `2665bfa44602f0b5adc6276545085efe63ad1c0f7cd7c10b127ea43cd422444c`
+

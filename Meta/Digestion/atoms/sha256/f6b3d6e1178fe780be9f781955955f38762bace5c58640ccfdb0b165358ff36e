@@ -1,0 +1,6 @@
+### Theorem 9.1. Sharp square-root minimax stability and quadratic Betti margin
+
+For any two fixed distinct positive frequencies, a deterministic estimator has quotient error at most $C\sqrt{\delta}$ on the calibrated family for sufficiently small $\delta$. Every estimator, including a randomized one that receives the entire noisy positive-frequency curve on $O$, has worst-case expected quotient error at least $c\sqrt{\delta}$ for sufficiently small $\delta$. Thus the minimax order is $\sqrt{\delta}$ both with the two fixed frequencies and with the full curve.
+
+On the edge-floor class the same two frequencies give exact Betti recovery when $\delta<c_0\gamma^2$. For every sufficiently small $\gamma>0$, if $\delta\ge C_0\gamma^2$, every estimator on $O$ has worst-case Betti error probability at least $1/2$, even from the full curve. In particular, the margin scale is quadratic as $\gamma\downarrow0$. The constants are positive and independent of $A$, $\delta$ and $\gamma$. The upper-bound constants may depend on the two frequencies. The lower bounds apply also to causal adaptive frequency queries with the sensor labels fixed.
+

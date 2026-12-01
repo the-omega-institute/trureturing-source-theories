@@ -1,0 +1,44 @@
+### Lemma 9.3. A fixed all-frequency pair with exact response separation
+
+Choose two distinct labels $i_0,j_0\in S$, set $w_*=d/(n-1)$ and take $0<\gamma\le w_*/3$. In both graphs put weight $w_*$ on every sensor pair except $i_0j_0$, which has weight $w_*-2\gamma$. Give $pq$ weight $d-2\gamma$. In $A_0$, join each of $i_0,j_0$ to each of $p,q$ with weight $\gamma$. In $A_1$, give $i_0p$ and $j_0q$ weight $2\gamma$. All other sensor-to-omitted weights are zero. The two distinguished sensor rows have sensed degree $d-2\gamma$ and gain $2\gamma$ from the omitted vertices. The omitted rows have degree $(d-2\gamma)+2\gamma$, and all other rows have degree $d$. All present hidden weights are at least $\gamma$. The common attachments connect both physical graphs, and the two fewer hidden edges in $A_1$ give $\beta_1(A_0)-\beta_1(A_1)=2$. If the floor is applied to every physical edge, the pair also meets it for $\gamma$ at most the smallest fixed edge weight.
+
+Let $t_0=(e_{i_0}-e_{j_0})/\sqrt 2$. In $A_0$ the vectors $t_0,v$ have eigenvalues $\lambda=-w_*+2\gamma$ and $e=-d+2\gamma$, respectively, and
+
+$$
+A_1-A_0=2\gamma(t_0v^{\mathsf T}+vt_0^{\mathsf T}).
+$$
+
+The blocks on their span are $\operatorname{diag}(\lambda,e)$ and $\bigl(\begin{smallmatrix}\lambda&2\gamma\\2\gamma&e\end{smallmatrix}\bigr)$. The complementary blocks coincide. Since $\Pi$ fixes $A_0$, the quotient distance is exactly $2\sqrt 2\,\gamma$. Write $\lambda_+,\lambda_-$ for the eigenvalues of the second block. They and $\lambda$ lie in $[-d,d]$.
+
+This two-dimensional subspace lies in $W$ and reduces the full current matrix for both graphs. The inverse on its common complement contributes zero to the response difference. Put $x=a(s)-b(s)\lambda$ and $y=a(s)-b(s)e$. The inverse block has $t_0$ entry $1/x$ in the first graph and $y/(xy-4\gamma^2 b(s)^2)$ in the second. Compressing to $O$ retains $t_0$ with zero port coordinates and removes $v$. Factoring the difference gives
+
+$$
+G_{A_1}(s)-G_{A_0}(s)=
+\frac{4\gamma^2 b(s)^2\,t_0t_0^{\mathsf T}}
+{(a(s)-b(s)\lambda)(a(s)-b(s)\lambda_+)(a(s)-b(s)\lambda_-)} .
+$$
+
+The largest absolute entry is half the scalar coefficient. Write $L=g+\sum_j w_j>0$, where $w_j$ is the attachment conductivity from one hidden vertex to port $j$. By $\theta\coth\theta\ge1$ and §2, $a(s)-b(s)d\ge L$ and $0<b(s)\le1$. The difference in maximum entry norm is therefore at most $2\gamma^2/L^3$ for all $s>0$.
+
+For any $\xi\in[-d,d]$ the denominator factors have the form
+
+$$
+a(s)-b(s)\xi
+=sm+g+D_{\rm att}(s)
+ +\frac{d+\xi}{2}\tau\tanh(\tau/2)
+ +\frac{d-\xi}{2}\tau\coth(\tau/2),\qquad \tau=\sqrt{\nu s}.
+$$
+
+Both half-angle terms increase on $\tau>0$, by differentiation for the first and the derivative in §2 for the second. Their coefficients are nonnegative, $D_{\rm att}$ increases, and $m>0$. Each factor increases strictly, while $b(s)$ decreases strictly. With $a_0=d+L$, the limits $a(s)\to a_0$ and $b(s)\to1$ as $s\downarrow0$ give the exact separation
+
+$$
+\sup_{s>0}\|G_{A_1}(s)-G_{A_0}(s)\|_{\max}
+=\frac{2\gamma^2}{(a_0-\lambda)\bigl((a_0-\lambda)(a_0-e)-4\gamma^2\bigr)} .
+$$
+
+This supremum concerns the response difference. The common port and constant-mode contribution may diverge at zero.
+
+Give $A_0$ the continuous error $E_0(s)=(G_{A_1}(s)-G_{A_0}(s))/2$ and $A_1$ the error $E_1(s)=-E_0(s)$. Both report the same midpoint curve. Half the exact separation is the least uniform budget that permits a common curve for this pair, by the entrywise triangle inequality. In particular the errors are feasible for $\delta\ge\gamma^2/L^3$. The graphs and the two full error curves are fixed before the private seed. With the same seed on both inputs, the first query and reply agree, and matching past queries and replies imply the same next query or stopping decision. This gives the same transcripts and outputs for finite or countably many causal queries. Direct access to the full common curve gives the same output law.
+
+By the triangle inequality for $\rho$, the sum of the expected adjacency errors on the two fixed inputs is at least $2\sqrt{2}\,\gamma$. For small $\delta>0$ take $\gamma=L^{3/2}\sqrt{\delta}$ to obtain worst-case expected error at least $\sqrt{2}L^{3/2}\sqrt{\delta}$. For the Betti lower bound keep $\gamma$ fixed. Their distinct Betti values and common output law imply that the success probabilities sum to at most one. This proves Theorem 9.1 with $C_0=L^{-3}$ for the stated small floors. Arbitrarily small $\gamma$ also gives worst-case Betti error probability at least $1/2$ at every positive noise bound on the unrestricted family.
+
