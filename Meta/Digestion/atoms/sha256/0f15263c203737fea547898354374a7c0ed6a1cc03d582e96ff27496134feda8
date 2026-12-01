@@ -1,0 +1,7 @@
+The author proof and independent audit were produced on 1 December 2026 in separate Codex sessions using the same gpt-6.2-sol model family. The audit followed the pinned terminal proof, re-derived the signed energy and entropy identities, checked the scalar convexity algebra symbolically and independently evaluated the witness and complex-frame tests in exact arithmetic. Its verdict passed without a substantive proof repair. This append uses the theory-volume-template and codex-theory-ingest conventions. The published prefix through §34 is from Theory #171, merge commit `4252488fa33ee1f90f52840b6747deb99696ad17`, SHA-256 `2a6354eded948d2fd6914f2081a915b65ba3ec2597ccd7e56422a72fd4acf8d8`.
+
+- Author proof, `proof.txt`, SHA-256 `230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835`.
+- Author exact replay, `replay.py`, SHA-256 `a915a609314af436a22712ccd29a6fff518ac69b646353be974ae2a62950f731`.
+- Independent audit, `../wu-unequal-repeated-middle-audit-20261201/audit.txt`, SHA-256 `408bffcc2de68005434a88e9e86fcefc5464f248190a5ee5020499ad850f468a`.
+- Independent audit result, `../wu-unequal-repeated-middle-audit-20261201/result.txt`, SHA-256 `046c69ac660ade2873abb5f5f18b8f8818c40622a72c9b4c969a3765abc4972f`.
+

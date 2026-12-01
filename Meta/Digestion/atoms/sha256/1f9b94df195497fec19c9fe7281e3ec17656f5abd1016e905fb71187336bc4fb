@@ -1,0 +1,41 @@
+### 35.1. Physical normalization and the single-mode minimum
+
+Use ordinary trace, natural logarithms and occupation order $00,01,10,11$. For each finite $t\ge1$ set $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$, $d_t=\operatorname{diag}(a_t,b_t)$ and $\gamma_t=9a_t/4$. For $1\le r\le R<\infty$ put $D=d_r\otimes d_R$, $G=D^{1/6}$ and $Y=GXG$. The lowering jumps in this convention are
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),
+\qquad W=\operatorname{diag}(1,1,1,-1),\\
+J_r&=W(e\otimes I)W=e\otimes Z,\qquad J_R=I\otimes e.
+\end{aligned}
+\tag{35.1}
+$$
+
+The subscripts $r,R$ label the two distinct modes even when the ratios coincide. In these coordinates the Wick lowering letters, up to normalization, are $e\otimes I$ and $Z\otimes e$. Each dissipator commutes in its action with multiplication by the other mode's Wick letters. On its own single-mode basis $I$, the Wick letter, its adjoint and $N_t-b_t I$, it has rates $0,1,1,2$, where $N_t=J_t^\ast J_t$. Hence the sum has the Wick-degree rates of Wu's number generator. Equivalently, Wu's product channel (3.20)–(3.27) conjugates the first qubit channel by $W$ in this tensor order. Conjugation of both jumps by $W$ gives the warm jump $e\otimes I$ and the cold jump $Z\otimes e$ used in §34.1 and commutes with $D$. [Wu v1, two-mode channel][wu35-channel]
+
+With $K_J(A)=\{J^\ast J,A\}/2-J^\ast A J$ use the positive Dirichlet-sign generator $L=\sum_{t=r,R}(2a_t K_{J_t}+2b_t K_{J_t^\ast})$, summing over modes. Let $f(u)=u\log u$ for $u>0$ and $f(0)=0$. At $s=3$ the physical forms at cap $\beta=3\log R$ are
+
+$$
+\begin{aligned}
+T&=\operatorname{Tr}Y^3,\qquad
+E_D(X)=\tfrac98\operatorname{Tr}(Y^2G L(X)G),\\
+H_D(X)&=\operatorname{Tr} f(Y^3)-f(T)-\operatorname{Tr}(Y^3\log D),\\
+\alpha(t)&=\frac{3(t^2-1)}{4(t^2+t+1)\log t}\quad(t>1),\qquad
+\alpha(1)=\tfrac12,\qquad
+\Delta_{r,R}(X)=E_D(X)-\alpha(R)H_D(X).
+\end{aligned}
+\tag{35.2}
+$$
+
+At $\beta=3\log t>0$, (3.55) gives $\alpha(t)^{-1}=(2\beta/9)[\coth(\beta/3)+\coth(\beta/6)]$. The function $u\coth u$ is strictly increasing for $u>0$ because $\sinh(2u)>2u$, and it tends to $1$ as $u$ decreases to zero. Thus $\alpha$ is positive, continuous and strictly decreasing on the finite ratios $t\ge1$. [Wu v1, (3.54)–(3.55)][wu35-deficit]
+
+The modular identity $GJG^{-1}=t^{-1/2}J$ for $J=J_t$ gives gain terms $-2a_t tJ^\ast YJ$ and $-2b_t t^{-1}JYJ^\ast$ in the sandwiched generator. The anticommutator terms have projections $N=J^\ast J$ and $I-N=JJ^\ast$. After contracting against $(9/8)Y^2$ and cycling the trace, the mode energy is
+
+$$
+E_t(Y;J)=\gamma_t\operatorname{Tr}\bigl([t^3(I-N)+N]Y^3\bigr)
+-\gamma_t\bigl[t^2\operatorname{Tr}(Y^2JYJ^\ast)+t\operatorname{Tr}(YJY^2J^\ast)\bigr].
+\tag{35.3}
+$$
+
+The same formula defines $E_t(B;e)$ for a weighted qubit. In a complex orthonormal eigenbasis $(v_i)$ with roots $(x_i)$, the directed cost at target $x$ and source $y$ is $C_t(x,y)=\gamma_t(tx-y)^2(tx+y)$. The weights are $w_{ik}=|\langle v_i,Jv_k\rangle|^2$ with row and column sums $1-\langle v_i,Nv_i\rangle$ and $\langle v_k,Nv_k\rangle$, respectively. Summing $C_t(x_i,x_k)w_{ik}$ gives (35.3). The matrix elements use the signed jumps in (35.1).
+

@@ -1,0 +1,17 @@
+**Lemma 35.2 (entropy of the comparison blocks).** With the blocks of Lemma 35.1 define $H_t(B)=\operatorname{Tr}f(B^3)-f(\operatorname{Tr}B^3)-\operatorname{Tr}(B^3\log d_t)$. Set $T_-=m^3+n^3$, $T_+=n^3+1$, $T=T_-+T_+$ and $S_0=f(m^3)+2f(n^3)+f(1)$. Then
+
+$$
+\begin{aligned}
+\sum_{t=r,R}\sum_{i\in\{-,+\}}H_t(B_{t,i})&=H_D(X)+I_\ast,\\
+I_\ast&= S_0+f(T)-2f(T_-)-2f(T_+)\\
+      &= T D_{\mathrm{rel}}(\pi\Vert\pi_{\mathrm{row}}\otimes\pi_{\mathrm{col}}),
+\qquad
+\pi=\frac1T\begin{pmatrix}m^3&n^3\\ n^3&1\end{pmatrix}.
+\end{aligned}
+\tag{35.6}
+$$
+
+Here $I_\ast\ge0$ with equality exactly for $m=n^2$, including the case $T_-=0$.
+
+Proof. Each $H_t(B)$ is the mass $\operatorname{Tr}B^3$ times the relative entropy of the trace-one cube to $d_t$ when that mass is positive, and is zero at zero mass. It is nonnegative by Klein's inequality. For a fixed mode the preserved occupations and the cube expansion give the sum of the two qubit log-field terms as $\operatorname{Tr}(Y^3[(\log a_t)I+3(\log t)N_t])$. The two fields sum to $\log D$. Each mode contributes one $S_0$ and the two mass normalization terms $-f(T_-)-f(T_+)$. Subtracting the physical entropy gives the first expression for $I_\ast$. Both marginals of the classical block table are $(T_-,T_+)/T$, giving the second expression by expansion. Every occupied cell has positive product-marginal mass. Classical relative entropy vanishes precisely at the product distribution, which for this two-by-two table is equivalent to $m^3=n^6$, also when the first row and column vanish. The table encodes the comparison block masses and the common spectrum. $\square$
+

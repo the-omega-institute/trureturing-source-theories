@@ -1,0 +1,26 @@
+**Lemma 35.1 (modewise minimum at fixed endpoint occupations).** Let $Y=nI+(m-n)P+(1-n)Q$ with $0\le m\le n\le1$ and complex orthogonal rank-one projections $P,Q$. Put $(P_-,P_+)=(P,Q)$ and $(x_-,x_+)=(m,1)$. For one physical jump $J=J_t$, set $\nu_i=\operatorname{Tr}(P_iN)$ and $w_{ik}=\operatorname{Tr}(P_iJP_kJ^\ast)$ for $i,k\in\{-,+\}$. Define
+
+$$
+\begin{aligned}
+u_i&=(\sqrt{1-\nu_i},\sqrt{\nu_i})^{\mathsf T},\qquad
+B_{t,i}=nI_2+(x_i-n)u_i u_i^\ast,\\
+K_{ik}&=\gamma_t(x_i-n)(x_k-n)\bigl[t^2(x_i+n)+t(x_k+n)\bigr].
+\end{aligned}
+\tag{35.4}
+$$
+
+The comparison blocks have roots $(m,n)$ and $(n,1)$, and the following identity gives the minimum over all frames at the two prescribed occupations for this mode.
+
+$$
+\begin{aligned}
+E_t(Y;J)&=E_t(B_{t,-};e)+E_t(B_{t,+};e)+L_t,\\
+L_t&=\sum_i K_{ii}\bigl[\nu_i(1-\nu_i)-w_{ii}\bigr]
+      +\sum_{i\ne k}(-K_{ik})w_{ik}\ \ge0 .
+\end{aligned}
+\tag{35.5}
+$$
+
+Proof. Subtract the separable cost $C_t(x,n)+C_t(n,y)-C_t(n,n)$ from each directed cost. Its weighted sum depends only on the roots and the two endpoint occupations, since the two lines at $n$ have total occupation $2-\nu_--\nu_+$. The remaining cost is zero if either root equals $n$ and is $-K_{ik}$ on the endpoint cells. The bracket in (35.4) is nonnegative, so $K_{ii}\ge0$ and $K_{ik}\le0$ for $i\ne k$. The jump maps the occupied plane isometrically onto the empty plane and vanishes on the empty plane. Cauchy–Schwarz applied to the two components of each endpoint gives $w_{ii}\le\nu_i(1-\nu_i)$.
+
+Choose orthonormal $f_-,f_+$ in the empty plane. The planes spanned by $(f_i,J^\ast f_i)$ are mutually orthogonal and reduce $J$ and $J^\ast$. Place endpoint $i$ at $\sqrt{1-\nu_i}\,f_i+\sqrt{\nu_i}\,J^\ast f_i$ and use root $n$ on its orthogonal line within that plane. The jump is $e$ in each ordered basis and the weighted matrices are exactly $B_{t,i}$. This realizes both diagonal bounds and gives zero off-diagonal endpoint weights. The separable sum is preserved, so subtracting the achieved energy proves (35.5). The construction applies separately to each physical mode. Both equalities in (35.5) refer to the energy contributions of the same original $Y$, and the two auxiliary frames may differ. At a tie the corresponding centered coefficient vanishes. $\square$
+
