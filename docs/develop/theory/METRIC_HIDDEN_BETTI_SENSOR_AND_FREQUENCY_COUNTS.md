@@ -730,3 +730,210 @@ The retained local proof inputs have the following SHA-256 digests.
 - `gaussian-result.txt` · `df208a35e1842d5dcf1acb97fa05804d1be2fe2741d45f2e4cf7191ad66694ad`
 
 ## 追加锚（本行以下为增补区）
+
+## 13. One repeated frequency with Gaussian noise
+
+Use the calibrated positive-capacity graph family of §§1–2 with $k\ge6$, known hidden weighted degree $d>0$, and exactly $k-2$ fixed named hidden sensors $S$. Write $p,q$ for the omitted hidden labels and $O$ for the ports and $S$ together. The physical graph remains connected through the attachments. Its first Betti number $\beta(A)$ is a common known constant plus the number of positive unordered hidden pairs. Let $X_\gamma$ be the class with every positive hidden edge weight at least $\gamma$.
+
+The design draws one positive Laplace frequency independently of the graph and noise, reveals it, and repeats it $N\ge1$ times at the same measured labels. Each reply adds independent $\mathcal N(0,\sigma^2)$ noise on every ordered entry of the full physical response $G_A(s)=(M_s^{-1})_{O,O}$. Set $\rho=\sigma/\sqrt N$ and $M=|O|^2$. For $\rho>0$ the conditional experiment is equivalent to observing the vectorized sample mean with covariance $\rho^2 I_M$. An orthogonal transformation across repetitions has the scaled mean as its first coordinate and independent centered Gaussian residuals whose law is common to all graphs. Hence the residuals can be simulated from the mean experiment. Decoder randomization is allowed. Additional seed information independent of graph and noise adds only such randomization conditional on the frequency.
+
+Write $R_\mu(\rho,\gamma)$ for the infimum over decoders of the worst-case error probability for Betti over $X_\gamma$ when the transformed frequency $Z=z(s)$ has law $\mu$. Let $R_*(\rho,\gamma)$ be the infimum of $R_\mu$ over atomless laws on the physical $z$ range. The design may depend on $\gamma,\rho$ and the calibration. Define
+
+$$
+f(r)=\min\{1,r\sqrt{\log(e+1/r)}\},\qquad
+H_\gamma=\frac{\gamma^4}{\log^2(e+d/\gamma)}.
+$$
+
+### Lemma 13.1. Full physical and retained separations
+
+In the calibrated family the physical $z$ range is $(z_b,\infty)$, where $z_b=d+L$ and $L>0$ is the hidden ground conductance plus the sum of the attachment conductivities at one hidden vertex. For $z$ in this range and graph pairs with degree $d$, let $D_A(z)$ be the retained Schur adjacency of Theorem 9.4. Then
+
+$$
+\begin{aligned}
+\|G_A(s(z))-G_B(s(z))\|_F
+&\asymp \frac{\|D_A(z)-D_B(z)\|_F}{a(z)z},\\
+a(z)&\asymp [1+\log(z/z_b)]^2,\\
+\|G_A(s(z))-G_B(s(z))\|_F
+&\le L^{-2}\|A-B\|_F .
+\end{aligned}
+$$
+
+Here and below the comparison constants may depend on the fixed calibration and $k$. They are uniform in $z$ and the graph pair.
+
+Indeed, write $x=\sqrt{\nu s}$, $b=x\,\mathrm{csch}\,x$, and $a=sm+g+D_{\mathrm{att}}(s)+d x\coth x$ with the common attachment diagonal $D_{\mathrm{att}}$. The exact flux formula in §2 makes each attachment diagonal term a positive multiple of the corresponding $\theta\coth\theta$. Since this function increases and $b$ decreases, $z=a/b$ increases continuously from $z_b$ to infinity. Also $0<b\le1$ and $a-bd=sm+g+D_{\mathrm{att}}(s)+d x\tanh(x/2)\ge L$. As $x$ tends to infinity, $a=(m/\nu)x^2+O(x+1)$ because the hidden vertex capacity $m$ is positive, and $b\sim2x e^{-x}$. Thus $\log z\sim x$. Together with continuity and the positive limit of $a$ at $z_b$, this gives the estimate on $a(z)$.
+
+Let $h=\mathbf 1/\sqrt{k}$, $v=(e_p-e_q)/\sqrt2$ and $u=(e_p+e_q)/\sqrt2$. Let the columns of $T$ be $(e_i)_{i\in S},u$, and let $Q$ have orthonormal columns spanning $h^\perp\cap v^\perp$ within the hidden space. The ports and $h$ form a common reducing subspace, so the entries involving a port cancel in differences. On $h^\perp$ the physical inverse is $b^{-1}(zI-A|_{h^\perp})^{-1}$. Its normalized $Q$ compression $F_A$ is obtained from the sensor block by
+
+$$
+F_A=b R^{-\mathsf T}\bigl(G_{A,SS}-(\alpha(s)/k)\mathbf 1\mathbf 1^{\mathsf T}\bigr)R^{-1},
+$$
+
+where $R$ has columns $Q^{\mathsf T}(e_i-h/\sqrt{k})$ and $\alpha(s)$ is the common inverse entry in the $h$ direction. The eigenvalues of $R^{\mathsf T}R=I-\mathbf1\mathbf1^{\mathsf T}/k$ are $1$ and $2/k$. With $w=A_{pq}$ and $c=T^{\mathsf T}Av$, eliminating $v$ from $zI-A$ gives
+
+$$
+D_A=T^{\mathsf T}AT+\frac{cc^{\mathsf T}}{z+w}
+=T^{\mathsf T}\bigl[d hh^{\mathsf T}+Q(zI-F_A^{-1})Q^{\mathsf T}\bigr]T.
+$$
+
+The common $h$ term cancels, so $\|D_A-D_B\|_F=\|F_B^{-1}-F_A^{-1}\|_F$. The eigenvalues of $F_A$ lie in $[(z+d)^{-1},(z-d)^{-1}]$ since $\|A\|_{\rm op}=d$. Both endpoints are comparable to $1/z$ since $z_b>d$. Multiplying the inverse difference on the left and right by $F_A,F_B$ and transforming back with $R$ and $1/b$ yields the factor $1/(bz^2)=1/(az)$. This holds even when the common inverse entry diverges at zero frequency. Finally, the resolvent identity on the common reducing complement and compression to $O$ bound the raw difference by $b\|A-B\|_F/(a-bd)^2$, giving the uniform Lipschitz bound.
+
+## 14. Sharp risk on a compact frequency interval
+
+### Theorem 14.1. Compact one-frequency minimax rate
+
+For each fixed nondegenerate compact $I\subset(z_b,\infty)$, there is $\gamma_I>0$ such that, for all $0<\gamma\le\gamma_I$ and $\rho>0$,
+
+$$
+R_{\mathrm{Unif}(I)}(\rho,\gamma)\asymp_I
+f(\rho/\gamma^2)
+=\min\left\{1,\frac{\rho}{\gamma^2}\sqrt{\log(e+\gamma^2/\rho)}\right\}.
+$$
+
+For every law supported on $I$ the same lower bound holds with one constant depending on $I$ and the calibration. Thus the square root of the logarithm is necessary even when the atomless law is optimized on $I$. At zero noise any atomless law recovers Betti almost surely for each fixed graph, including on $X_0$.
+
+For the upper bound reuse the detectors of Proposition 11.3. In the retained coordinates, $c_u=0$, $c_i=(A_{ip}-A_{iq})/\sqrt2$, and
+
+$$
+D_{uu}=w,\qquad
+S_i=\sqrt2 D_{iu}=A_{ip}+A_{iq},\qquad
+P_i=S_i^2-2(z+w)D_{ii}=4A_{ip}A_{iq}.
+$$
+
+Count $pq$ by $\mathbf 1_{\{w>0\}}$ and the cross edges at sensor $i$ by $\mathbf 1_{\{S_i>0\}}+\mathbf 1_{\{P_i>0\}}$. The positive gaps for $w,S_i,P_i$ are $\gamma,\gamma,4\gamma^2$. For sensed $i\ne j$ use $H_{ij}=D_{ij}^2-D_{ii}D_{jj}$. This vanishes on an absent edge. On a present edge it is $A_{ij}^2(z-z_*)/(z+w)$ with $z_*=-w-2c_ic_j/A_{ij}$. Thus for $Z$ uniform on $I=[z_-,z_+]$, the sublevel event $|H_{ij}|\le t$ for a present edge has probability at most $2(z_++d)t/(|I|\gamma^2)$.
+
+Symmetrize the sensor mean, form $F$ by the affine map in Lemma 13.1 and project it in Frobenius norm onto the closed convex spectral band $[(z_++d)^{-1},(z_--d)^{-1}]$. The true $F$ belongs to that band, and inversion there is uniformly Lipschitz. The plug-in errors in $w,S_i,P_i,H_{ij}$ are therefore bounded by $K E$, with $E$ the largest absolute raw mean noise entry and $K$ uniform on $I$. Use thresholds $\gamma/2,\gamma/2,2\gamma^2$ for the first three detectors and test $|\widehat H_{ij}|>\tau$ for sensed edges. If $0<\tau\le c\gamma^2$ for a sufficiently small $c$ and $E\le\tau/K$, only present sensed edges with $|H_{ij}|\le2\tau$ can be misclassified. A union bound gives error at most $2M\exp[-\tau^2/(2K^2\rho^2)]+C_I\tau/\gamma^2$. For small $\rho/\gamma^2$ take $\tau=K\rho\sqrt{2\log(\gamma^2/\rho)}$. For larger ratios the bound by one suffices. With zero noise, strict tests at zero are correct except at finitely many frequencies for each graph. This also proves the pointwise assertion on $X_0$.
+
+For the lower bound, use the graph prior of Lemma 14.2 on each of the finitely many half-open dyadic bands $[2^jz_b,2^{j+1}z_b)$ meeting $I$. Decrease $\gamma_I$ so every needed band is admissible and mix their priors with equal weights before the frequency draw. At any $z\in I$, every decoder incurs conditional prior error at least the error for the component covering $z$, times its fixed prior mass. The function $f$ is nondecreasing. Its unsaturated part has derivative $\sqrt{\log(e+1/r)}-[2(er+1)\sqrt{\log(e+1/r)}]^{-1}>0$. The lemma thus gives a lower bound proportional to $f(\rho/\gamma^2)$ at every $z\in I$. Averaging over any law on $I$ and bounding worst-case error below by prior error proves the result.
+
+### Lemma 14.2. Continuous graph prior on a frequency band
+
+Put $a_c=d/16$. For sufficiently small $0<\gamma\le\gamma_0$, and $z_b\le U\le a_c^2/(4\gamma)$, there is a single prior on $X_\gamma$ chosen before the seed and independent of $\rho$. At every physical $z\in[U,2U]$, its conditional Bayes Betti error is at least $c f(\rho[1+\log(U/z_b)]^2/\gamma^2)$ for a constant $c>0$ independent of $U,\rho,\gamma$.
+
+Use four special sensed labels $1,2,3,4$. Set $w=d/2$ and give each special row total weight $u_0=d/4$ to $p,q$. All other sensed rows have zero cross weight to $p,q$. With no extra sensor the completion is empty. With one extra sensor join it to all four special labels at weight $d/4$, and with at least two extras put a separate weighted degree $d$ clique on the extras. Write $\delta=d/4$ in the one-extra case and $\delta=0$ otherwise. Define $\ell=(1,-1,0,0)^{\mathsf T}$, $j=(0,0,1,-1)^{\mathsf T}$ and $J=\ell j^{\mathsf T}+j\ell^{\mathsf T}$ on the special labels, extended by zero. The matrix $J$ has zero diagonal and row sums. Its positive entries on unordered pairs are $13,24$, and its negative entries are $14,23$. The base block has weight $B_0=(d-u_0-\delta)/2$ on $12,34,14,23$ and zero on $13,24$.
+
+Family 0 uses the base block and $c=a_c\ell+t j$. Family 1 adds $\lambda J$ to the block and uses $c=a_c\ell-t'j$. The cross weights in each special row are $(u_0\pm\sqrt2 c_i)/2$. They sum to $u_0$ and the cross differences sum to zero across the special rows. The degree of each omitted label is $w+2u_0=d$, and the degree of each special sensor is $2B_0+u_0+\delta=d$. The completion gives degree $d$ on the other rows. For $0<t,t'\le a_c$ all eight special cross weights are at least $d/8-a_c/\sqrt2>0$. If $\gamma\le\lambda\le 8\gamma$ and $9\gamma\le B_0$, the reduced edges still meet the floor. Choose $\gamma_0$ also below the fixed positive cross, completion and $pq$ weights. Family 1 gains exactly two edges, so its physical Betti number is two greater.
+
+Set $T_0=\gamma U/a_c$ and give the two families equal mass. In family 0 take $x_0$ uniform on $[2,3]$ and $t=T_0 x_0$. In family 1 take $x_1$ and $y$ independently uniform on $[1,4]$ and $[1,8]$ respectively, and set $t'=T_0x_1$, $\lambda=\gamma y$. The bound on $U$ ensures $4T_0\le a_c$.
+
+At the realized $z$, reveal also the coefficient of $J$ in the retained adjacency after subtracting the common retained block and the common $\ell\ell^{\mathsf T}$ term, scaled by $(z+w)/(a_cT_0)$. Denote it by $V$. The Schur formula gives
+
+$$
+V=x_0\quad\text{in family 0},\qquad
+V=b_U y-x_1\quad\text{in family 1},\qquad b_U=(z+w)/U\in[1,5/2].
+$$
+
+The first family's density in $V$ is one on $[2,3]$. The second family's joint density in $(V,x_1)$ is $1/(21 b_U)$ on the transformed rectangle, which contains all $V\in[2,3]$ with $|x_1-V|\le1/2$. Indeed $x_1\in[3/2,7/2]$ there and $y=(V+x_1)/b_U$ lies between $3.5/2.5$ and $6.5$. At equal $V=v_0$ the sole retained difference is $T_0^2(x_1^2-v_0^2)jj^{\mathsf T}/(z+w)$. At $x_1=v_0$ the full physical means coincide. By Lemma 13.1 the raw mean gap throughout the strip satisfies
+
+$$
+\|m_1(v_0,x_1;z)-m_0(v_0;z)\|_2
+\le K_1\,\frac{\gamma^2|x_1-v_0|}{[1+\log(U/z_b)]^2}.
+$$
+
+Here the retained gap is bounded by a constant times $T_0^2|x_1-v_0|/U$ and the physical factor is at most a constant times $1/(U[1+\log(U/z_b)]^2)$.
+
+For the overlap in the experiment augmented by $V$, put $r_U=\rho[1+\log(U/z_b)]^2/\gamma^2$ and $h_0=\varepsilon f(r_U)\le1/2$. At each $v_0\in[2,3]$ keep the second-family subdensity from $|x_1-v_0|\le h_0$. In the observation ball of radius $\rho(1+K_1h_0/r_U)$ about $m_0$, the likelihood ratio of each kept Gaussian to the first-family Gaussian is at most $\exp[(1+K_1h_0/r_U)^2/2]$ by the Gaussian density formula. The joint subdensity ratio there is at most $(2h_0/21)\exp[(1+K_1h_0/r_U)^2/2]$. Using $(1+t)^2/2\le1+t^2$, this is bounded by
+
+$$
+\frac{2e\varepsilon}{21}\, f(r_U)(e+1/r_U)^{K_1^2\varepsilon^2}.
+$$
+
+For $K_1^2\varepsilon^2\le1/4$ the factor after the prefactor is bounded uniformly, tending to zero as $r_U\downarrow0$. One fixed small $\varepsilon$ makes the ratio at most one. The ball contains the radius-$\rho$ ball about each kept mean by the gap estimate, so each kept Gaussian puts at least $\Pr(\|\mathcal N(0,I_M)\|\le1)>0$ inside. Integrating the dominated subdensity over $v_0\in[2,3]$ and the strip of width $2h_0$ gives overlap at least a constant times $h_0$, since $b_U\le5/2$. The equal-prior Bayes error for the two Betti values is half the overlap. Revealing $V$ can only reduce Bayes error. The same lower bound holds in the original experiment at every $z$ in the band for the single graph prior just constructed.
+
+## 15. Optimized frequency design and margin crossover
+
+For $0<\gamma\le d/2$ define the minimum raw separation of the Betti classes at physical frequency $z$ by
+
+$$
+\Delta_\gamma(z)=\min_{\substack{A,B\in X_\gamma\\\beta(A)\ne\beta(B)}}\|G_A(s(z))-G_B(s(z))\|_F,\qquad
+\Delta_\gamma^*=\sup_{z>z_b}\Delta_\gamma(z).
+$$
+
+Each Betti class is compact because it is a finite union of closed bounded weight polytopes with specified supports. There are distinct Betti classes throughout this range, as shown by the pairs below. Minima are attained at every $z$ and $\Delta_\gamma$ is continuous by minimization over a fixed compact set. Let $\Phi$ denote the standard normal distribution function.
+
+### Theorem 15.1. Uniform risk bounds and crossover
+
+For all $0<\gamma\le d/2$ and $\rho>0$, there are calibration-dependent constants $c,C>0$ such that
+
+$$
+c\min\{f(\rho/\gamma^2),\Phi(-C H_\gamma/\rho)\}
+\le R_*(\rho,\gamma)
+\le C\min\{f(\rho/\gamma^2),\exp[-c(H_\gamma/\rho)^2]\}.
+$$
+
+The lower bound holds for every input-independent law, and the upper bound uses either one draw on a fixed compact interval or one draw on $[C_0/\gamma,2C_0/\gamma]$, each uniform and chosen before observations. For small $\gamma$ the crossover scale is of order
+
+$$
+\frac{H_\gamma}{\sqrt{\log(e+\gamma^2/H_\gamma)}}
+\asymp \frac{\gamma^4}{\log^{5/2}(e+d/\gamma)} .
+$$
+
+At or above a sufficiently large constant times this scale, $R_*\asymp f(\rho/\gamma^2)$. At or below a sufficiently small constant times it, $R_*=\exp[-\Theta((H_\gamma/\rho)^2)]$. These are order estimates. The exact fixed-margin exponent is given in Theorem 16.1.
+
+For the upper bound the compact design follows from the estimator in Theorem 14.1. A fixed interval gives its upper bound also for the remaining margins through $d/2$ because the detector estimates hold uniformly on that interval. For the second design, choose $C_0$ large enough that $z\ge C_0/\gamma$ implies $z\ge2z_b$ and $|c_i c_j|/(z+w)\le\gamma/8$ for every graph and sensor pair, using $|c_i|\le d/\sqrt2$. A sensed edge that changes support then yields a retained entry gap at least $3\gamma/4$. A change in whether $w$ or $S_i$ is positive also gives a gap of at least a fixed multiple of $\gamma$. If the indicator for $P_i>0$ changes, the difference of $P_i$ is at least $4\gamma^2$, and its formula in §14 and the boundedness of the retained entries give $|P_i(A)-P_i(B)|\le Cz\|D_A-D_B\|_F$. If the Betti numbers differ, at least one of these indicators differs. Using Lemma 13.1 gives
+
+$$
+\Delta_\gamma(z)\ge \frac{c\gamma^2}{a(z)z^2}\quad (z\ge C_0/\gamma),
+\qquad
+\Delta_\gamma(z)\ge c' H_\gamma\quad (C_0/\gamma\le z\le 2C_0/\gamma).
+$$
+
+At the measured frequency return the closest Betti class image to the raw sample mean, with deterministic ties. The class distances are continuous in $(z,\text{mean})$ by compactness, so this rule is Borel. Noise of Frobenius norm less than $\Delta_\gamma(z)/2$ guarantees the correct class. A fixed-dimensional Gaussian norm tail on this band gives the exponential upper bound.
+
+For the lower bound at small $\gamma$, use the fixed pair of Lemma 9.3 with $g_*=\gamma$. The pair gains two edges and has equal retained adjacency before the Schur update, equal $w$, and cross vector changing from zero to a vector of norm $2\gamma$. Thus the retained update has norm $4\gamma^2/(z+w)$ and Lemma 13.1 gives
+
+$$
+\|G_A(s(z))-G_B(s(z))\|_F\le \frac{K_2\gamma^2}{a(z)z^2}.
+$$
+
+This holds when $\gamma\le d/[3(k-3)]$. By the binary Gaussian testing formula of Theorem 11.1, the fixed pair's conditional equal-prior error is at least $\Phi(-C H_\gamma/\rho)$ for $z\ge a_c^2/(4\gamma)$, using the lower bound on $a(z)$ from Lemma 13.1. For $z\ge z_b\max\{1,(\rho/\gamma^2)^{-1/2}\}$ the same pair gives a positive constant lower bound because $a(z)$ is bounded below.
+
+Assign the pair at least half the graph prior. For every dyadic band with left endpoint $U_j=2^j z_b\le a_c^2/(4\gamma)$, assign its Lemma 14.2 prior weight $c_1/(1+j)^2$ with $c_1$ fixed small enough that the sum is at most one half. Put the remaining mass on the fixed pair. This prior is chosen before the draw and works for every noise level. Write $r=\rho/\gamma^2$. If the left endpoint of a frequency's band meets both bounds $U_j\le a_c^2/(4\gamma)$ and $U_j\le z_b\max\{1,r^{-1/2}\}$, that band component gives conditional error at least a constant times
+
+$$
+(1+j)^{-2} f\bigl(r(1+j)^2\bigr)\ge c' f(r).
+$$
+
+For $r\downarrow0$ the latter threshold gives $j=O(1+\log(1/r))$, so $r(1+j)^2$ tends uniformly to zero and $\log(e+1/[r(1+j)^2])$ is comparable to $\log(e+1/r)$. This cancels the mixture weight against the quadratic factor in the unsaturated part of $f$. For $r$ bounded away from zero the allowed $j$ are bounded and monotonicity of $f$ gives the comparison. The constant factors relating $[1+\log(U_j/z_b)]^2$ to $(1+j)^2$ are harmless since $f(tr)\ge t f(r)$ for $0<t\le1$. If either endpoint bound fails, $z$ exceeds that threshold and the fixed pair component supplies a lower bound proportional to $\Phi(-C H_\gamma/\rho)$. Taking the smaller bound and averaging over the law of $Z$ proves the small-margin lower estimate for any decoder.
+
+For the remaining margins up to $d/2$, choose a pair in $X_{d/2}$. For even $k$ compare a matching to a four-cycle plus a matching. For odd $k$ compare a triangle plus a matching to a five-cycle plus a matching. Cycle edges have weight $d/2$ and matching edges weight $d$. Their hidden edge counts differ by two and one respectively. The uniform Lipschitz bound of Lemma 13.1 bounds their raw separation at all frequencies. Since $H_\gamma$ is bounded below away from $\gamma=0$, binary testing gives the lower bound $\Phi(-C H_\gamma/\rho)$ after adjusting $C$. For $d/2<\gamma\le d$ every vertex must have a single incident edge of weight $d$. Thus only even $k$ has any such graphs and they have constant Betti number. The class is empty for $\gamma>d$.
+
+For the crossover, put $s_0=H_\gamma/\gamma^2$ and $t_0=H_\gamma/\rho$. Then $s_0\to0$ as $\gamma\downarrow0$ and the compact term is $f(s_0/t_0)$. For $t_0\le1$ the lower Gaussian tail term is bounded below by a positive constant. For $1\le t_0\le c_2\sqrt{\log(e+1/s_0)}$ with $c_2$ small, normal tail bounds give $\Phi(-Ct_0)\ge c_3\sqrt{s_0}$, while $f(s_0/t_0)\le f(s_0)=o(\sqrt{s_0})$. This proves the compact order above a sufficiently large multiple of the crossover noise. For $t_0\ge C_2\sqrt{\log(e+1/s_0)}$ with $C_2$ large, $f(s_0/t_0)\ge s_0/t_0$ and $\log(t_0/s_0)=O(t_0^2)$. Both lower terms then exceed $\exp(-C_3t_0^2)$ after changing constants, and the exponential upper bound has the same order in its exponent. Between these two regimes the displayed bounds give the two risk envelopes.
+
+## 16. Exact small-noise exponent at fixed margin
+
+### Theorem 16.1. Variational Gaussian exponent
+
+For each fixed $0<\gamma\le d/2$, one has $0<\Delta_\gamma^*\asymp H_\gamma$. The exact normalized exponent of the optimized atomless design is
+
+$$
+\lim_{\rho\downarrow0}-8\rho^2\log R_*(\rho,\gamma)=(\Delta_\gamma^*)^2.
+$$
+
+For every fixed input-independent frequency law $\mu$ the corresponding limit is $(\operatorname{ess\,inf}_{Z\sim\mu}\Delta_\gamma(Z))^2$. The constants in the order bound on $\Delta_\gamma^*$ are uniform for $0<\gamma\le d/2$. Consequently the optimized coefficient is of order $\gamma^8/\log^4(e+d/\gamma)$ as $\gamma\downarrow0$, and its exact value is the squared supremum of the raw physical gaps. A high-frequency band gives the correct order, with its own exact coefficient given by the fixed-law formula.
+
+The high-frequency estimate in Theorem 15.1 gives $\Delta_\gamma^*\ge c H_\gamma$. For small $\gamma$, every physical $z\le a_c^2/(4\gamma)$ is covered by Lemma 14.2's collision construction with $x_1=V$. Above this threshold the fixed small-margin pair of Theorem 15.1 has separation at most $C H_\gamma$. At the remaining margins use the even or odd pairs and the uniform resolvent bound from that theorem. This proves $\Delta_\gamma^*\le C H_\gamma$.
+
+Given $0<\varepsilon<\Delta_\gamma^*$, continuity and the supremum definition give a nondegenerate compact interval where $\Delta_\gamma\ge\Delta_\gamma^*-\varepsilon$. Uniform sampling there and nearest-class estimation give a risk at most the standard $M$-dimensional Gaussian norm tail at threshold $(\Delta_\gamma^*-\varepsilon)/(2\rho)$. Existence of a frequency attaining the supremum is unnecessary.
+
+For the converse, take finite nets in adjacency Frobenius norm inside each compact Betti class. By the uniform Lipschitz bound of Lemma 13.1, meshes of radius at most $\varepsilon L^2/2$ give a finite collection of distinct-Betti pairs whose events of having separation at most $\Delta_\gamma^*+\varepsilon$ cover the physical range. If there are $J_\varepsilon$ such pairs, at least one pair's event has $\mu$-mass at least $1/J_\varepsilon$ for every design law $\mu$. The chosen pair can depend on the law and is fixed before the seed. Its averaged binary testing error is at least $J_\varepsilon^{-1}\Phi(-(\Delta_\gamma^*+\varepsilon)/(2\rho))$. This bound is uniform in the law, including laws depending on $\rho$. The Gaussian norm tail in fixed dimension and the scalar Gaussian tail both have logarithm asymptotic to $-t^2/2$ at threshold $t\to\infty$. Letting $\rho\downarrow0$ and then $\varepsilon\downarrow0$ proves the limit, with the factor $8$ coming from the half-separation threshold and the Gaussian tail exponent.
+
+For fixed $\mu$ put $\delta_\mu=\operatorname{ess\,inf}_{Z\sim\mu}\Delta_\gamma(Z)$. The nearest-class upper bound uses $\delta_\mu$ if positive. For the converse restrict to the positive-mass frequency set where $\Delta_\gamma\le\delta_\mu+\varepsilon$. The same finite-net construction covers this set by pair events with gap at most $\delta_\mu+2\varepsilon$. One pre-seed pair then gives the corresponding Gaussian tail times a positive factor independent of $\rho$. If $\delta_\mu=0$, this lower bound on the risk and nonnegativity of the normalized negative logarithm give the zero exponent. In particular, a compact collision-free interval gives a positive exponent, and on a fixed compact interval at sufficiently small margin the pointwise gap is zero and the uniform design has the risk of Theorem 14.1.
+
+## 17. Source attribution and independent verification for §§13–16
+
+The calibrated model and the raw observation are those of §§1–2. Lemma 9.3 supplies the fixed pair, Theorem 9.4 the noiseless detector, and Theorem 11.1 the raw Gaussian testing normalization. The compact upper bound reuses Proposition 11.3. The continuous graph prior and its overlap calculation give the matching compact lower bound. The high-frequency estimate, dyadic mixture and uniform finite nets give the optimized risk bounds and exact exponent. In the upper separation inequality following Theorem 11.1, the mistyped relation is $\le$. It follows by lower bounding each of the three denominator factors from Lemma 9.3 by $L$. [Theory #183](https://github.com/the-omega-institute/trureturing-source-theories/pull/183)
+
+The independent audit checked the proof, the source calibration, and the exact full-response replays. For the one-port fixture take $d=\nu=1$, unit attachment conductivities and densities, zero grounds, and vertex masses $1/\log 2$. At $s=(n\log 2)^2$, the full current matrix divided by $n\log 2$ has entries in $\mathbb Q(\sqrt2)$. Its pre-edge vertex diagonal is $n$, the edge diagonal coefficient per unit conductivity is $(2^{2n}+1)/(2^{2n}-1)$, and the negated off-diagonal coefficient is $2^{n+1}/(2^{2n}-1)$. The inverse compressed to the port and sensors is $(n\log 2)G_A$.
+
+| $n$ | $z$ | Dyadic left endpoint $U$ |
+| --- | --- | --- |
+| $1$ | $13/4$ | $2$ |
+| $2$ | $8$ | $8$ |
+| $4$ | $767/16$ | $32$ |
+| $9$ | $2883577/1024$ | $2048$ |
+
+At each table row and $k=6,7,8,11$, the audit used $\gamma=1/(10000z)$, $V=5/2$ and $y=(V+x_1)U/(z+w)$. The 32 exact inversions checked the band conditions, symmetry, zero diagonal, degree, edge floor and the two-edge gain. At $x_1=V$ all 16 full measured pairs agreed. At $x_1=V+1/4$ all 16 measured differences had rank one with zero port rows and columns and the stated retained difference. The audit additionally recovered the raw rank-one formula of Lemma 9.3 in 16 full-response checks at $\gamma=1/[3(k-3)]$ and checked the even and odd large-margin support pairs at $\gamma=1/2$. The finite replays verify the fixtures. The uniform bounds and limits follow from the arguments above.
+
+The retained proof and independent audit have SHA-256 digests `234c7fffd82732ae41ae55c53f3903291bc13e4fcf08cae87a6d604c58789228` and `20fdae3c456d94832cd2559c8643f70439c422c1a770b36b6a8a0e3415389dd0`, respectively. The merged prior manuscript at `747324791172976f0477cd4aef8626ff6b895821` has SHA-256 `88ec2249bcf093bcf665b0c2f2bf5aea9844471ca395d89dc13d37f2d01c0873`. The earlier proof inputs retain the attribution and digests in §§8 and 12.
+
+## 追加锚（本行以下为增补区）

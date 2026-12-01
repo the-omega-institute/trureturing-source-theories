@@ -1,0 +1,26 @@
+### Theorem 14.1. Compact one-frequency minimax rate
+
+For each fixed nondegenerate compact $I\subset(z_b,\infty)$, there is $\gamma_I>0$ such that, for all $0<\gamma\le\gamma_I$ and $\rho>0$,
+
+$$
+R_{\mathrm{Unif}(I)}(\rho,\gamma)\asymp_I
+f(\rho/\gamma^2)
+=\min\left\{1,\frac{\rho}{\gamma^2}\sqrt{\log(e+\gamma^2/\rho)}\right\}.
+$$
+
+For every law supported on $I$ the same lower bound holds with one constant depending on $I$ and the calibration. Thus the square root of the logarithm is necessary even when the atomless law is optimized on $I$. At zero noise any atomless law recovers Betti almost surely for each fixed graph, including on $X_0$.
+
+For the upper bound reuse the detectors of Proposition 11.3. In the retained coordinates, $c_u=0$, $c_i=(A_{ip}-A_{iq})/\sqrt2$, and
+
+$$
+D_{uu}=w,\qquad
+S_i=\sqrt2 D_{iu}=A_{ip}+A_{iq},\qquad
+P_i=S_i^2-2(z+w)D_{ii}=4A_{ip}A_{iq}.
+$$
+
+Count $pq$ by $\mathbf 1_{\{w>0\}}$ and the cross edges at sensor $i$ by $\mathbf 1_{\{S_i>0\}}+\mathbf 1_{\{P_i>0\}}$. The positive gaps for $w,S_i,P_i$ are $\gamma,\gamma,4\gamma^2$. For sensed $i\ne j$ use $H_{ij}=D_{ij}^2-D_{ii}D_{jj}$. This vanishes on an absent edge. On a present edge it is $A_{ij}^2(z-z_*)/(z+w)$ with $z_*=-w-2c_ic_j/A_{ij}$. Thus for $Z$ uniform on $I=[z_-,z_+]$, the sublevel event $|H_{ij}|\le t$ for a present edge has probability at most $2(z_++d)t/(|I|\gamma^2)$.
+
+Symmetrize the sensor mean, form $F$ by the affine map in Lemma 13.1 and project it in Frobenius norm onto the closed convex spectral band $[(z_++d)^{-1},(z_--d)^{-1}]$. The true $F$ belongs to that band, and inversion there is uniformly Lipschitz. The plug-in errors in $w,S_i,P_i,H_{ij}$ are therefore bounded by $K E$, with $E$ the largest absolute raw mean noise entry and $K$ uniform on $I$. Use thresholds $\gamma/2,\gamma/2,2\gamma^2$ for the first three detectors and test $|\widehat H_{ij}|>\tau$ for sensed edges. If $0<\tau\le c\gamma^2$ for a sufficiently small $c$ and $E\le\tau/K$, only present sensed edges with $|H_{ij}|\le2\tau$ can be misclassified. A union bound gives error at most $2M\exp[-\tau^2/(2K^2\rho^2)]+C_I\tau/\gamma^2$. For small $\rho/\gamma^2$ take $\tau=K\rho\sqrt{2\log(\gamma^2/\rho)}$. For larger ratios the bound by one suffices. With zero noise, strict tests at zero are correct except at finitely many frequencies for each graph. This also proves the pointwise assertion on $X_0$.
+
+For the lower bound, use the graph prior of Lemma 14.2 on each of the finitely many half-open dyadic bands $[2^jz_b,2^{j+1}z_b)$ meeting $I$. Decrease $\gamma_I$ so every needed band is admissible and mix their priors with equal weights before the frequency draw. At any $z\in I$, every decoder incurs conditional prior error at least the error for the component covering $z$, times its fixed prior mass. The function $f$ is nondecreasing. Its unsaturated part has derivative $\sqrt{\log(e+1/r)}-[2(er+1)\sqrt{\log(e+1/r)}]^{-1}>0$. The lemma thus gives a lower bound proportional to $f(\rho/\gamma^2)$ at every $z\in I$. Averaging over any law on $I$ and bounding worst-case error below by prior error proves the result.
+

@@ -1,0 +1,12 @@
+## 17. Source attribution and independent verification for §§13–16
+
+The calibrated model and the raw observation are those of §§1–2. Lemma 9.3 supplies the fixed pair, Theorem 9.4 the noiseless detector, and Theorem 11.1 the raw Gaussian testing normalization. The compact upper bound reuses Proposition 11.3. The continuous graph prior and its overlap calculation give the matching compact lower bound. The high-frequency estimate, dyadic mixture and uniform finite nets give the optimized risk bounds and exact exponent. In the upper separation inequality following Theorem 11.1, the mistyped relation is $\le$. It follows by lower bounding each of the three denominator factors from Lemma 9.3 by $L$. [Theory #183](https://github.com/the-omega-institute/trureturing-source-theories/pull/183)
+
+The independent audit checked the proof, the source calibration, and the exact full-response replays. For the one-port fixture take $d=\nu=1$, unit attachment conductivities and densities, zero grounds, and vertex masses $1/\log 2$. At $s=(n\log 2)^2$, the full current matrix divided by $n\log 2$ has entries in $\mathbb Q(\sqrt2)$. Its pre-edge vertex diagonal is $n$, the edge diagonal coefficient per unit conductivity is $(2^{2n}+1)/(2^{2n}-1)$, and the negated off-diagonal coefficient is $2^{n+1}/(2^{2n}-1)$. The inverse compressed to the port and sensors is $(n\log 2)G_A$.
+
+| $n$ | $z$ | Dyadic left endpoint $U$ |
+| --- | --- | --- |
+| $1$ | $13/4$ | $2$ |
+| $2$ | $8$ | $8$ |
+| $4$ | $767/16$ | $32$ |
+| $9$ | $2883577/1024$ | $2048$ |
