@@ -1,0 +1,15 @@
+## 25. Causal Gaussian recovery on a four-vertex mass window
+
+The graph has four unit-mass vertices indexed from $0$ to $3$. Let $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, and $\lambda=M/8$. Write $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$, and let $P$ be orthogonal projection onto $\mathbf 1^\perp$. In the centered orthonormal basis
+$z_0=Pb/\|Pb\|_2$, $u=(0,1,-2,1)/\sqrt6$, $h_0=(0,-1,0,1)/\sqrt2$, the plus Laplacian has matrix
+
+$$
+\begin{pmatrix}
+\lambda & -\sqrt2\gamma & 0\\
+-\sqrt2\gamma & \lambda-\gamma/2 & q\\
+0 & q & \lambda+\gamma/2
+\end{pmatrix}.
+$$
+
+It vanishes on $\mathbf 1$. The minus Laplacian is its conjugate under $U=I-2uu^\top$, which fixes $\mathbf 1,b,x$. Each Laplacian differs from $\lambda P$ by an operator of norm at most $4\gamma+q<M/32$. The off-diagonal entries of $\lambda P$ are $-M/32$, so every conductance is strictly positive in both graphs. The centered spectra lie in $[3M/32,5M/32]$. [Four-vertex graph construction](https://github.com/the-omega-institute/trureturing/blob/642b411342f6ffa318e33121e42aca22243f0b0b/D5/S3/Observer/Linear/FourVertexPortPulses.lean#L52)
+

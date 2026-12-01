@@ -1,0 +1,161 @@
+**Theorem 25.1 (Causal Gaussian minimax risk with a mass bound).** For either graph let $k(t)=e^{-tL}b$ and take a nonnegative source temperature $p$ in $K=\{p\ge0:m_0\le\mathbf 1^\top p\le H\}$, with $H>0$, $0\le m_0\le H$, and $w=H-m_0$. The target is $x^\top p$. At each query of age $t_i\in[0,T]$, $T>0$, observe
+
+$$
+Y_i=k(t_i)^\top p+e(t_i)+\sigma Z_i.
+$$
+
+The graph label, the state and the single Borel curve $e$, with $|e(t)|\le\delta$, are fixed before the independent private seed. The independent standard Gaussians $Z_i$ are independent of the seed and fresh at every query, including repeats. The graph label may be known or unknown within the given pair. A policy can choose ages measurably from the seed and past observations, repeat ages, and stop after at most $N$ observations. Write $R_N$ for the minimax expected absolute error over these policies and fixed admissible inputs. The stationary part of the raw port response is determined by the physical mass. Both $\delta$ and $\sigma$ may be zero.
+
+Let $u_j=(-L)^j Pb/j!$ and let $n$ be the unit centered normal to $u_1,u_2$ oriented by $c=n^\top u_3>0$. Put
+
+$$
+\begin{aligned}
+h&=MT,& A&=x^\top n,& \mu&=-b^\top n,&
+\kappa&=4\mu,& v&=n+\mu\mathbf 1,\\
+J(y)&=\max\left\{\sum_i(y_i)_+,\sum_i(-y_i)_+\right\}.
+\end{aligned}
+$$
+
+The quantities $A,c,\mu$ are positive and common to both labels. Write $J_*=J(v)$ for a known label and $J_*=\min(J(v_+),J(v_-))$ for an unknown label. Define
+
+$$
+D=\min\{H/J_*,w/\kappa\},\qquad
+\xi=\frac{\delta+\sigma/\sqrt N}{cT^3}.
+$$
+
+For every $N\ge4$ and all sufficiently small $h>0$, there are absolute positive constants $C_1,C_2$ such that
+
+$$
+C_1\max\{\min(H,h\xi),\min(D,\xi)\}
+\le R_N\le
+C_2\max\{\min(H,h\xi),\min(D,\xi)\}.
+\qquad\text{(25.1)}
+$$
+
+For $d,B,s\ge0$, let $\rho(d,B,s)$ be the scalar minimax absolute-error risk for estimating $a\in[-d/2,d/2]$ from one reading $a+\beta+sZ$. Here $|\beta|\le B$ is fixed before the independent standard Gaussian $Z$ and any estimator randomization. In particular $\rho(0,B,s)=0$ and $\rho(d,B,0)=\min(d/2,B)$.
+
+For the sharp formula assume $D>0$, fix $0<Z_0<\infty$, and impose the relative noise window $\xi\le Z_0D$. Choose ages $Ts_i$ whose normalized nodes are within $\eta$ of $(0,1/4,3/4,1)$. Use positive integer counts $N_i$ summing to $N$, with $\pi_i=N_i/N$ bounded below by an absolute positive constant, and write $b_N=\max_i|\pi_i-(1,2,2,1)_i/6|$. For sufficiently small $h+\eta+b_N$,
+
+$$
+R_N=A\,\rho\!\left(D,\frac{32\delta}{cT^3},\frac{32\sigma}{\sqrt N\,cT^3}\right)
+ + O_{Z_0}\!\left(D(\sqrt h+\eta+b_N)\right).
+\qquad\text{(25.2)}
+$$
+
+The error is additive and uniform as the positive couplings and the relative width $w/(\kappa H)$ vary together, including arbitrarily small positive relative widths. The upper bound uses these fixed nodes and counts. Both bounds apply on a Borel age grid containing the nodes. For (25.1) it suffices that $\eta$ be small and the four counts be bounded below by an absolute fraction of $N$. The lower bounds allow every age in $[0,T]$. Counts can be rounded with $b_N=O(1/N)$, and $b_N=0$ when $N$ is a multiple of six and the ideal allocation is used. At exact mass $w=0$, (25.1) gives the quadratic scale $\min(H,h\xi)$.
+
+**Proof.** Set $S=L|_{\mathbf 1^\perp}/M$, $a_0=Pb$, $a_j=u_j/M^j$ for $j\ge1$, and $\bar c=c/M^3$. Write the characteristic polynomial of $S$ as $X^3-s_1X^2+s_2X-d$, so $d$ is bounded below and the coefficients are absolutely bounded. Cayley–Hamilton gives
+
+$$
+a_3=-\tfrac d6a_0-\tfrac{s_2}{6}a_1-\tfrac{s_1}{3}a_2.
+\qquad\text{(25.3)}
+$$
+
+In plus coordinates $(z_0,u,h_0)$ the oriented normal is proportional to $(-\sqrt2\gamma q,-\lambda q,Q)$, where $Q=\lambda^2-\lambda\gamma/2-2\gamma^2>0$. The normalization factor is $\sqrt{Q^2+q^2(\lambda^2+2\gamma^2)}$. Since $x^\top h_0=1/\sqrt7$, $x^\top u=0$ and $x^\top z_0<0$, it follows that $A\asymp1$. Also $\mu\asymp(\gamma/M)(q/M)$, and (25.3) gives $\bar c=d\mu/6$. Reflection preserves these pairings. The matrix with columns $a_0,a_1,a_2$ is triangular in the displayed centered basis. Its diagonal entries have magnitudes of orders $1,\gamma/M,\gamma q/M^2$, its entry in row $u$ and column $a_2$ is $O(\gamma/M)$, and the other entries are bounded. Back substitution therefore bounds its inverse by $C/\bar c$ uniformly.
+
+The four dual vectors $V_j$ to $(b,a_1,a_2,a_3)$ are scaled so that each diagonal pairing is $\bar c$. Invertibility follows from (25.3). In particular $V_0=\bar c\mathbf 1$ and $V_3=v$. For $j\ge1$, the $a_0$ pairing is $O(\bar c)$ by (25.3), the centered part is $O(1)$ by the centered inverse, and its constant shift is the negative of that $a_0$ pairing since $b^\top V_j=0$. Thus all four vectors are bounded in $\|y\|_*=\max(\|y\|_\infty,|\mathbf 1^\top y|/\kappa)$. For $r\in[0,1]$ let $B_j(r)=k(Tr)^\top V_j/(\bar c h^j)$. Then
+
+$$
+B_0(r)=1,\qquad B_j(r)=r^j+O(h^{4-j})\quad (1\le j\le3).
+\qquad\text{(25.4)}
+$$
+
+Indeed the first three powers of $-S$ applied to $Pb$ have coordinates $e_1,2e_2,6e_3$ in the basis $a_1,a_2,a_3$. All higher powers have coordinates bounded by $C^\ell$ at power $\ell$ by the characteristic recurrence. The exponential remainder after degree three in that basis is $O(h^4)$, and pairing with the dual vectors yields (25.4) uniformly even as either coupling tends to zero.
+
+For the physical domain,
+
+$$
+K-K=\{y:J(y)\le H,\ |\mathbf 1^\top y|\le w\}.
+$$
+
+Necessity follows from nonnegativity and the mass bounds. For sufficiency, add the same nonnegative vector of mass $H-J(y)$ to the positive and negative parts of $y$. The resulting endpoint masses are $H$ and $H-|\mathbf 1^\top y|$. Hence for a direction $d'$ of positive mass, the maximum chord length in units of $d'$ is $\min(H/J(d'),w/(\mathbf 1^\top d'))$, with both endpoints attained.
+
+For an unknown label we can work in plus coordinates, where the domain is $K\cup UK$. The following coordinate margin bounds chords whose endpoints come from different labels. With $B=4\gamma q/\sqrt3$, $E_0=\lambda q/\sqrt3$, and $F=\sqrt2\sqrt{Q^2+q^2(\lambda^2+2\gamma^2)}$, the normal and its reflection give
+
+$$
+\begin{aligned}
+Fv_+&=(0,-Q+B-E_0,\ B+2E_0,\ Q+B-E_0),\\
+Fv_-&=(0,-Q+B+E_0,\ B-2E_0,\ Q+B+E_0).
+\end{aligned}
+$$
+
+The bounds $B/E_0\le1/8$ and $E_0/Q<1/1000$ follow from the parameter range. The positive-part sums dominate by positivity of the mass and equal $(Q+2B+E_0)/F$ and $(Q+B+E_0)/F$, respectively. In either physical label, $(3/2)(-v_1)>(5/4)\max(J(v_+),J(v_-))$, where $v_1$ is the coordinate at vertex $1$.
+
+On the four nodes use the inner product weighted by $\pi_i$. Project the sampled column $B_3$ orthogonally onto the three columns of $B_0,B_1,B_2$, with coefficients $\ell_0,\ell_1,\ell_2$. They are uniformly bounded because (25.4) and separated nodes give uniformly invertible Gram matrices when the weights are bounded below. Define the function and direction
+
+$$
+R(r)=B_3(r)-\sum_{j=0}^2\ell_j B_j(r),\qquad
+d_T=V_3-\sum_{j=0}^2 h^{3-j}\ell_j V_j.
+$$
+
+Set $L_1=\sum_i\pi_i|R(s_i)|$, $L_2^2=\sum_i\pi_iR(s_i)^2$, and $L_\infty=\max_{0\le r\le1}|R(r)|$. Then $k(Tr)^\top d_T=cT^3R(r)$ on the whole interval. Full Vandermonde rank gives a uniform positive lower bound on $L_2$, and all three norms are bounded above. Also $\|d_T-v\|_*=O(h)$. Consequently $A_T=x^\top d_T=A(1+O(h))$ and $m_T=\mathbf 1^\top d_T=\kappa(1+O(h))>0$. In the unknown-label experiment $d_T$ is in common plus coordinates, so its physical version in the minus label is $Ud_T$, with the same $A_T,m_T$. Use $J_T=J(d_T)$ in a known label and $J_T=\min(J(d_T),J(Ud_T))$ in common plus coordinates. Then
+
+$$
+D_T=\min\{H/J_T,w/m_T\}=D(1+O(h)).
+$$
+
+At the ideal nodes and allocation the residual is the monic Chebyshev polynomial $P_3(r)=T_3(2r-1)/32=r^3-3r^2/2+9r/16-1/32$, where $T_3(y)=4y^3-3y$. Its sampled values are $(-1,1,-1,1)/32$, with signed weighted moments of orders zero, one and two equal to zero. Each of the three norms is $1/32$. The formula for the projection in terms of the Gram inverse, (25.4), and the node and weight displacements give the uniform bound
+
+$$
+L_1,\ L_2,\ L_\infty=1/32+O(h+\eta+b_N).
+\qquad\text{(25.5)}
+$$
+
+Write each state as $p=z+a d_T$ with $z$ in the span of $V_0,V_1,V_2$. The projection of the node means onto the three lower columns yields an estimate $\widehat z=z+E$ by inversion in those columns. The orthogonal statistic from the same means $\overline Y_i$ is
+
+$$
+\begin{aligned}
+X&=\frac{\sum_i\pi_iR(s_i)\overline Y_i}{cT^3L_2^2}
+   =a+\beta_e+s_T Z,\\
+|\beta_e|&\le\frac{\delta L_1}{cT^3L_2^2},&
+s_T&=\frac{\sigma}{\sqrt N\,cT^3L_2},&
+\mathbb E\|E\|_*&\le C h\xi.
+\end{aligned}
+\qquad\text{(25.6)}
+$$
+
+The Gaussian parts of $\widehat z$ and $X$ are independent, because the noise covariance after multiplying each node mean by $\sqrt{\pi_i}$ is $(\sigma^2/N)I$. This also gives expected squared weighted noise norm $4\sigma^2/N$. The error curve has weighted norm at most $\delta$. Converting the projected coefficients to the physical vectors divides by $\bar c h^j$ for $j\le2$, which proves the last bound in (25.6).
+
+If two feasible states $p'=z'+a'd_T$ and $p''=z''+a''d_T$ satisfy $\|z'-z''\|_*\le r$, then
+
+$$
+|a'-a''|\le D_T+Cr.
+\qquad\text{(25.7)}
+$$
+
+The mass bound gives $|a'-a''|m_T\le w+\kappa r$. For endpoints in the same label the chord theorem and the triangle inequality for $J$ give $|a'-a''|\le H/J_T+Cr$, using boundedness of $U$ in $\|\cdot\|_*$. For different labels, order the endpoints so that $a'\ge a''$ and work in the physical coordinates of the first. The second endpoint now has coordinate at vertex $1$ at most $2H/3$, since row $1$ of $U$ is $(0,2/3,2/3,-1/3)$ and its source in the second physical chart is nonnegative of mass at most $H$. Nonnegativity of the first endpoint gives $(a'-a'')(-d_{T,1})\le 2H/3+Cr$ in its chart. The displayed coordinate margin persists under the $O(h)$ perturbation, so again $|a'-a''|\le H/J_T+Cr$. Taking the smaller of this bound and the mass bound proves (25.7).
+
+Choose a physical label attaining $J_T$ and a chord $p=p_c+a d_T$ with $|a|\le D_T/2$. In that label put $g(t)=k(t)^\top d_T$ and $M_T=cT^3L_\infty=\max_t|g(t)|$. Each scalar bias $|\beta|\le\delta/M_T$ defines the fixed admissible curve $e(t)=\beta g(t)$. From independent scalar readings $W_i=a+\beta+(\sigma/M_T)G_i$ and fresh independent standard Gaussians $G_i'$ one can simulate the causal experiment. After the policy selects $t_i$, return
+
+$$
+k(t_i)^\top p_c+g(t_i)W_i+
+\sigma\sqrt{1-g(t_i)^2/M_T^2}\,G_i'.
+$$
+
+Conditional on the seed and past, the mean and variance are the required ones. Repeats use fresh variables and stopping discards unused readings. The $N$ scalar readings reduce to their sample mean since the Gaussian residuals are independent of it and have parameter-free law. At $\sigma=0$ all the readings coincide. The risk of every policy is therefore bounded below by
+
+$$
+A_T\,\rho\!\left(D_T,\frac{\delta}{cT^3L_\infty},
+                    \frac{\sigma}{\sqrt N\,cT^3L_\infty}\right).
+\qquad\text{(25.8)}
+$$
+
+The same simulation works on any physical chord, with its own target slope and supremum of the port signal.
+
+The scalar risk is nondecreasing in $d,B,s$, with monotonicity in $s$ obtained by adding independent Gaussian noise. It is jointly homogeneous of degree one by scaling, and it is invariant under a known translation of the interval. Returning its midpoint or clipping the raw reading gives $\rho(d,B,s)\le\min(d/2,B+s\mathbb E|Z|)$. The two targets $\pm\min(d/2,B)$ can have the same mean by choosing opposite biases, yielding a lower bound of $\min(d/2,B)$. At zero bias and $s>0$, the targets $\pm a_0'$ with $a_0'=\min(d/2,s)$ give an equal-prior lower bound $2a_0'\Phi(-a_0'/s)\ge2a_0'\Phi(-1)$, where $\Phi$ is the standard Gaussian distribution function. This follows by integrating the pointwise minimum of the two densities times half the target gap. Thus $\rho(d,B,s)\asymp\min(d,B+s)$, and the clipping and identical-mean bounds coincide at $s=0$.
+
+Equation (25.8) gives the lower term $\min(D,\xi)$ in (25.1). For the other term use the plus direction $h_0$, which has mass zero, target slope $1/\sqrt7$, and chord length $\sqrt2 H$ at every width. For a known minus label use its reflection, which has the same pairings and chord length. The $a_0$ and $a_1$ pairings vanish and the $a_2$ pairing has magnitude $\sqrt6\gamma q/(4M^2)\asymp\bar c$. In the centered basis $a_0,a_1,a_2$ the characteristic recurrence bounds the port signal by $C\bar c h^2$ on $[0,T]$, and its nonzero second derivative gives positive signal supremum. The scalar simulation on this chord yields $C_1\min(H,h\xi)$. For (25.2), the corresponding scalar arguments in (25.8) and (25.2) differ at most by multiplicative factors $1+O(h+\eta+b_N)$, with zeros preserved. Monotonicity, homogeneity, $\rho(d,B,s)\le d/2$, and $A_T=A(1+O(h))$ give a lower error bounded by $CD(h+\eta+b_N)$.
+
+The direct estimate $x^\top\widehat z+A_T X$ has error at most $C\xi$ by (25.6), and returning zero gives error at most $CH$. For another estimate let $d(\widehat z)=\min_{p'\ {\rm feasible}}\|z(p')-\widehat z\|_*$, where $z(p')$ is the lower component of $p'$. This distance is attained and at most $\|E\|_*$. Use the midpoint of the extreme $a$ coordinates among minimizing states and add the estimated lower target component. Both extremizing states have lower components within $2\|E\|_*$ of the true one. Equation (25.7) bounds the expected error by $C(D+h\xi)$. The direct and zero estimates suffice for $\xi\le D$, and the distance-based and zero estimates suffice for $\xi>D$. This proves the upper bound in (25.1).
+
+For (25.2) and $\xi>0$ let $\tau=\sqrt h\,\xi$. By (25.6) the event $\|E\|_*>\tau$ has probability at most $C\sqrt h$. Take the interval $[l,r]$ of extreme $a$ coordinates of feasible states with $\|z(p')-\widehat z\|_*\le d(\widehat z)+\tau$. If $\|E\|_*\le\tau$, the true $a$ belongs to the interval and (25.7) gives $r-l\le D_T+C\tau$. Use an arbitrarily close scalar minimax rule for length $D_T+C\tau$ translated to center $(l+r)/2$, with reading $X$ and bias and noise parameters from (25.6). Clip its output $\widehat a$ to $[l,r]$. For each fixed input the good event is determined by $\widehat z$, and conditional on $\widehat z$ the noise in $X$ is independent and the bias fixed. On the good event the resulting conditional scalar risk is bounded by the indicated scalar value up to the arbitrarily small optimization error. On the complement, each extremizer's lower component is within $2\|E\|_*+\tau$ of the true one, so clipping and (25.7) give $|\widehat a-a|\le D_T+C(\|E\|_*+\tau)$ there. The estimator $x^\top\widehat z+A_T\widehat a$ consequently has risk at most
+
+$$
+A_T\,\rho\!\left(D_T+C\tau,\frac{\delta L_1}{cT^3L_2^2},s_T\right)
+   + C(D\sqrt h+h\xi)
+$$
+
+after taking the optimization error to zero. The feasible domains are compact. The distance is continuous, and the two extreme coordinates are measurable because the candidate graph is closed and the candidate state lies in a fixed compact set. In particular upper level sets of the maximum and lower level sets of the minimum are closed by subsequence extraction. The scalar rule is a fixed Borel randomized estimator translated by the measurable center. At $\xi=0$ the direct inverse is exact. In the relative window, $\tau\le Z_0D\sqrt h$. Applying (25.5), monotonicity and homogeneity to the upper bound proves (25.2).
+
+The physical contrast has weights $\alpha_i=\pi_iR(s_i)/(cT^3L_2^2)$. Since $B_0=1$ belongs to the projected space, $\sum_i\alpha_i=0$ exactly. The endpoint of the signed pulse train at those ages is $\sum_i\alpha_i k(Ts_i)=u_3/c$. Its pairings with $V_0,V_1,V_2$ vanish and its pairing with $V_3$ is one, as are the corresponding pairings of $u_3/c$. Heat evolution preserves mass, so the pulse injects zero total heat. The estimator uses raw pointwise readings for the lower projection and the zero-net pulse contrast for the scalar rule.
+
