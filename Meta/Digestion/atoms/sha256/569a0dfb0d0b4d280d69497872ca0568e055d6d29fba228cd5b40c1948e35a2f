@@ -1,0 +1,40 @@
+**Proposition 3.2 (A normal reference path with fixed supports and retained reference).** Let $F_j$ be the number projection on $N$ and $\widehat F_j=T(F_j)$ on $M$. Fix $m,v\in(0,1)$ and define $\alpha_k=1/[k(k+1)]$, $\beta_k=2^{-k}$ for $k\ge1$. All states below vanish on off-diagonal number entries. The source hypotheses $\rho_\pm$ have mass $m\alpha_k$ and conditional state $R_\pm\otimes\varphi_A\otimes\varphi_B$ on $k\ge1$, with factors placed in their tensor coordinates. Give both mass $1-m$ and the same faithful conditional state on $s$, for example the two trace states tensored with $\varphi_A,\varphi_B$. Give them zero mass on $t$. The reference $\sigma$ has mass $v\beta_k$ and conditional state $S_{a_*}\otimes\varphi_A\otimes\chi_B$ on $k\ge1$. Give it mass $1-v$ with a fixed faithful conditional state on $t$ and zero mass on $s$.
+
+For $c>0$, set $u_n=m\alpha_n$ and replace $S_{a_*}$ only on block $n$ by $S_{a_n}$, where
+
+$$
+L_n=-\log a_*+\frac{c}{u_n w},\qquad a_n=e^{-L_n}.             \tag{5}
+$$
+
+Call the resulting reference $\sigma_n^{(c)}$. For $c=0$ use the constant path. The outputs obey $\Phi\sigma_n^{(c)}=\Phi\sigma$, and
+$\|\sigma_n^{(c)}-\sigma\|=2v\beta_n(a_*-a_n)\to0$. The actual fixed supports on $M,N$ are
+
+$$
+p=1-\widehat F_t,\quad e=1-\widehat F_s,\qquad
+q=1-F_t,\quad f=1-F_s,\qquad
+\rho_\pm(e)=\Phi\rho_\pm(f)=m.                                \tag{6}
+$$
+
+*Proof.* The diagonal functionals are countable positive norm sums and hence normal states. Each conditional state on an occupied sector is faithful, also after pullback by (4). If a positive operator has zero state value, its compressions on all occupied sectors vanish by faithfulness, and its square root therefore kills their sum. This gives precisely the projections in (6), which are incomparable on each side. The common marginal $I_2/2$ on block $n$ gives equality of the entire retained references. The eigenvalues of $S_{a_n}-S_{a_*}$ are $a_n-a_*$ and three copies of $-(a_n-a_*)/3$, giving the predual norm formula. $\square$
+
+### 3.3 The physical relative operators on the number sectors
+
+For a local side algebra $\mathcal D$, the number representation in standard form is $\mathrm{HS}(\ell^2(J))\otimes H_\mathcal D$. Let $\xi_k$ and $\zeta_\ell$ be unit natural source and reference vectors in occupied conditional blocks with total weights $u_k$ and $v_\ell$. For a matrix unit $e_{\ell k}$ the Tomita graph sends
+
+$$
+e_{\ell k}\otimes\sqrt{u_k}\,x\xi_k
+    \ \longmapsto\ e_{k\ell}\otimes\sqrt{v_\ell}\,x^*\zeta_\ell
+\qquad(u_k,v_\ell>0).
+$$
+
+A zero reference row has zero image, and a zero source column is in the added kernel. Finite matrix corners approximate bounded operators strongly* and give a graph core by the Tomita formula. After conjugation this gives the actual relative operator $(v_\ell/u_k)\Delta_{\sigma_\ell,\rho_k}$ on sector $(\ell,k)$. The source vectors are diagonal. The maps $V$ and $W$ on the diagonal are the normalized local maps by the source and reference core formulas and block bimodularity of $T$. Thus the original right and left supports are used throughout. In particular the common $s$ source branch gives the kernel mass $1-m$ on each side.
+
+On a positive diagonal block of $\rho_+$ with parameter $a$, the normalized input operator has matrix factor $L_{S_a}R_{R_+^{-1}}$ on $\mathrm{HS}(M_4)$, factor $C_B$ on $B_0$, and the ordinary $\varphi_A$ modular operator on $A_0$. Here $L$ and $R$ denote left and right multiplication. The normalized output operator has matrix factor $L_{I_2/2}R_{r_+^{-1}}$ on $\mathrm{HS}(M_2)$ and the same $\varphi_A$ factor. These product formulas follow on elementary Tomita tensors and then by closure. One can first truncate to finite spectral bands in each factor and approximate there by finite sums of tensor vectors. Then approximate each factor in the graph norm of its half power using the individual Tomita cores. Conversely, each bounded observable in the full block algebra is a strong* limit of bounded algebraic tensor approximants. Acting with the approximants on the source vector and with their adjoints on the reference vector gives convergence in the Tomita graph. This identifies the product closure with the actual operator. The ordinary modular law on $A_0$ is $\delta_0$ in the log coordinate at its state vector.
+
+The local matrix comparison maps are those of $T_0$. The lower one is tensored with the identity on $H_{A_0}$ and the isometry that adjoins $\xi_{\varphi_B}$. The upper one adjoins $\xi_{\chi_B}$, by the reference core formula and the standard conjugations. In particular $\varphi_B$ and $\chi_B$ occur in their actual modular orbits.
+
+For use below, put $b=(1-a)/3$. The normalized input matrix law at $\sqrt{R_+}$ has the following atoms, with equal locations combined when necessary.
+
+| $\lambda$ | $8a/3$ | $4a$ | $8b/3$ | $4b$ | $8b$ |
+| --- | --- | --- | --- | --- | --- |
+| mass | $3/16$ | $1/8$ | $3/16$ | $3/8$ | $1/8$ |

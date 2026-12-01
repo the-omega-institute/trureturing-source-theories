@@ -1,0 +1,4 @@
+# Boundary tightness for a fixed normal channel on split Ising intervals
+
+For a fixed normal channel and normal state pairs with matched modular kernel masses, the intrinsic common-shift loss is the sum of two Mellin boundary energies on the actual supports. Under predual convergence and strong convergence of the supports, convergence to a finite loss is equivalent to tightness at zero of the lower boundary measure, or of the resolvent measure. On two split Ising intervals a fixed local channel and a norm-convergent reference sequence with exactly constant retained reference produce an arbitrary excess $c\delta_0$ in both measures. Two cutoffs of the same expectation chain give different limiting losses while the exact binary decision gap stays fixed.
+

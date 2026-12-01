@@ -1,0 +1,21 @@
+**Theorem 2.1 (Continuity exactly under tightness at zero).** On fixed $M,N,T$ suppose $(\rho_n,\sigma_n)\to(\rho,\sigma)$ in predual norm, the four actual supports $p_n,e_n,q_n,f_n$ converge strongly to the respective supports, and the two kernel masses match at every $n$ and at the limit. Use the notation of Theorem 1.1 with subscript $n$. Then $d_n(s)\to d(s)$ for every $s>0$, and $E_{j,n}(t)\to E_j(t)$ for every $t\in\mathbb R$. The upper densities converge in $L^1$. If $\Lambda<\infty$, the following are equivalent.
+
+$$
+\begin{aligned}
+&\Lambda_n\longrightarrow\Lambda,\\
+&\lim_{a\downarrow0}\limsup_n\int_0^a d_n(s)\,ds=0,\\
+&\lim_{a\downarrow0}\limsup_n\int_{|t|<a} w_0(t)E_{0,n}(t)\,dt=0 .
+\end{aligned}                                                   \tag{3}
+$$
+
+Either tightness condition yields $L^1$ convergence of the corresponding densities. Along a subsequence with $\Lambda_n\to\Lambda+c<\infty$, the resolvent measures on $[0,\infty)$ and lower boundary measures on $\mathbb R$ converge weakly to their respective limiting densities plus $c\delta_0$. If $\Lambda=\infty$ then $\Lambda_n\to\infty$.
+
+*Proof.* The Powers–Størmer natural vector bound gives $\|\xi_{\omega_n}-\xi_\omega\|^2\le\|\omega_n-\omega\|$. Pullback is contractive, so all four vectors converge in norm. For the input relative Tomita core, $(x\xi_n,p_n x^*\zeta_n)\to(x\xi,p x^*\zeta)$ in graph coordinates. Approximate $(y,0)$ with $y\perp\overline{M\xi}$ by $((I-J_Mp_nJ_M)y,0)$. These approximations apply also to the operators scaled by $1/\sqrt s$. Regard the graphs as real Hilbert subspaces. The real adjoint of $S=JA^{1/2}$ is $JSJ$ and the orthogonal graph complement is the set of $(-S^*y,y)$ for $y$ in its domain. Conjugation transfers core approximation to the adjoint graphs and hence to the graph complements. Approximation in both subspaces gives strong convergence of the graph projections, by first testing on the limiting graph and complement separately. The first coordinate of the projection of $(v,0)$ onto the scaled graph is $(I+A/s)^{-1}v$, by minimizing the squared distance to the graph. This gives strong resolvent convergence for $A_n$ and, by the output argument, for $B_n$.
+
+The positive projections converge strongly. Assigning eigenvalue one temporarily to $\ker A_n$ adds $((1+s)^{-1}-s^{-1})(I-P_{A_n})$ to its resolvent, and likewise for $B_n$. The filled operators converge in strong resolvent sense with injective limits. Continuous spectral cutoffs away from zero and infinity give convergence for their cut-off imaginary powers. The cutoffs can be removed on each fixed vector by convergence of its spectral measures, the absence of a limiting zero atom and tightness at infinity. Multiplying by the positive projections gives strong convergence of $A_{n,+}^{-it}P_{A_n}$ and $B_{n,+}^{-it}P_{B_n}$, including $t=0$. The common-shift logarithms and the resolvent defect still use the original operators.
+
+The contractions $V_n$ converge strongly by testing first on $b\eta_n\to b\eta$, with $V_n(b\eta_n)=T(b)\xi_n$, and then using the strong convergence of the source-cyclic projections on the orthogonal complements. The same proof applies to the reference contractions. Taking products gives strong convergence of the compressed comparison maps extended by zero. The overlap formula in Theorem 1.1 now gives pointwise convergence of the energies and the resolvents give pointwise convergence of $d_n$.
+
+For each $a>0$ the bounds from Theorem 1.1 and dominated convergence give $L^1$ convergence of the resolvent densities on $[a,\infty)$ and of the lower densities on $|t|\ge a$. The upper density converges in $L^1$ on the entire line since $E_{j,n}\le4$ and $\int w_1=1$. For finite $\Lambda$ the limiting densities are integrable. Comparing each total mass with the mass off a neighborhood of zero proves both directions of (3). If tightness holds, the $L^1$ difference on the neighborhood is bounded by the sum of the two masses there. For the subsequential weak limits, apply the off-zero convergence and subtract from the convergent total masses. A bounded continuous test function has arbitrarily small oscillation in a sufficiently small neighborhood of zero, so the excess $c$ contributes $c$ times its value at zero. Fatou applied to $d_n$ gives the infinite-loss assertion. $\square$
+
+

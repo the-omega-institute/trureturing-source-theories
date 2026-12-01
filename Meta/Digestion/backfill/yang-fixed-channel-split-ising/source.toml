@@ -1,0 +1,5 @@
+source_id = "yang-fixed-channel-split-ising"
+path = "docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

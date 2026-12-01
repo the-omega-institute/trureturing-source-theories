@@ -1,0 +1,15 @@
+### 2.2 A sufficient centered modular bound
+
+Suppose countable orthogonal partitions $(P_k)$ of $1_M$ and $(Q_k)$ of $1_N$ satisfy $T(Q_k)=P_k$, and the states are diagonal for these partitions. The two normal pinchings intertwine with $T$ by the multiplicative domain. A finite partition that separates the first few projections and merges the rest gives a compatible pinching on each side. Successive pinchings compose to the finer one.
+
+Assume each source and reference conditional state is faithful on its occupied block, on both sides. On a block with source and reference weights $u_k,v_k>0$, let $\mu_k,\nu_k$ be the laws of the logarithms of the normalized local relative operators at the unit source vectors. The diagonal subspace reduces the actual Tomita operators and comparison maps. Indeed each number projection belongs to both state centralizers, so the Hilbert space projection $\sum_k P_k J_MP_kJ_M$ implements the pinching on both state cores. On the source core it commutes with $S_M$ by the formula in §1 and commutation of $p$ with the $P_k$. It also commutes with $J_M$ and preserves the zero-extended core. The same argument applies to individual diagonal projections and on $N$. The comparison maps respect these projections by block bimodularity on the source and reference cores. The corresponding normalized operator on each side is scaled by the same $v_k/u_k$, as is seen by rescaling the Tomita core vectors. Thus the block phase $(v_k/u_k)^{-it}$ cancels in the dilated norm, and the lower energy is a sum with weights $u_k$. Blocks of zero reference weight give the matching kernel contributions, and blocks of zero source weight carry no source vector.
+
+For a family of such decompositions, weighted uniform integrability of the normalized absolute log moments suffices for (3). In precise terms, assume
+
+$$
+\lim_{R\to\infty}\sup_n\sum_{k}u_{n,k}
+       \int_{|\ell|>R}|\ell|\,d(\mu_{n,k}+\nu_{n,k})(\ell)=0
+$$
+
+on the positive blocks. On each block $U_0$ takes the unit output source vector to the embedded unit input source vector. The squared lower difference is bounded by twice the sum of the two squared increments of the centered vector orbits. For each log value $\ell$, integrate $|e^{-it\ell}-1|^2\le\min(t^2\ell^2,4)$ against $w_0(t)\le 1/(2\pi t^2)$ over $|t|<a$. The result is bounded by a universal constant times $\min(a\ell^2,|\ell|)$. Split the log laws at $|\ell|=R$ and then let $a\downarrow0$ to get tightness. The same argument works with a common scalar centering of the two logarithms on each block. A uniform bound $H|t|^\gamma$ on the actual dilated lower orbit difference, for $\gamma>1/2$, also suffices by direct integration.
+

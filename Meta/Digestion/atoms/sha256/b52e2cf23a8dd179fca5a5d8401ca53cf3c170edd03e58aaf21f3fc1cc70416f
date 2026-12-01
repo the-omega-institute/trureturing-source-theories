@@ -1,0 +1,61 @@
+**Theorem 4.1 (Prescribed mass at zero).** For the pair $(\rho_+,\sigma_n^{(c)})$ of §3 and its limit $(\rho_+,\sigma)$, denote the losses by $\Lambda_n^{(c)},\Lambda_*$. For every $c>0$ and every fixed $h>0$ the shifted losses converge to $\Lambda_*(h)$, but the full losses converge to $\Lambda_*+c$, with $0<\Lambda_*<\infty$. The lower boundary and resolvent measures converge weakly to the baseline measures plus $c\delta_0$. After pushing the new block's lower boundary measure to $u=L_nt$, its density converges in $L^1$ to $c(1-\cos u)/(\pi u^2)$.
+
+*Proof of the loss formula.* On an occupied diagonal block the scale is $\tau_k=v\beta_k/(m\alpha_k)$ and the scalar phase cancels in the two boundary energies as in §2.2. The actual contribution to $d(s)$ is $u_k\tau_k^{-1}d_a(s/\tau_k)$ for $u_k=m\alpha_k$, where $d_a$ is the normalized local defect. This follows directly from the actual sector operators. In the integral make the substitution $s=\tau_k x$. The countable sum can be integrated by Tonelli since each local defect is nonnegative. The integrated normalized loss is
+
+$$
+C(a)=D(R_+\|S_a)-D(r_+\|I_2/2)+d_B .
+$$
+
+This follows from finite entropy on the block, the product modular laws and the entropy formula in Theorem 1.1. The two matching terms from the source kernel cancel for every $s$. Therefore
+
+$$
+\begin{aligned}
+\Lambda_*&=mC(a_*),\\
+\Lambda_n^{(c)}-\Lambda_*&=u_n[C(a_n)-C(a_*)]\\
+ &=c+u_n(1-w)\log\frac{1-a_*}{1-a_n}.                        \tag{7}
+\end{aligned}
+$$
+
+In the last line the Bell term is $u_n w\log(a_*/a_n)=c$, and the other Bell eigenvalues give the displayed correction. In particular
+$0\le c-(\Lambda_n^{(c)}-\Lambda_*)\le u_n(1-w)\log(8/3)$ at finite $n$. Matrix data processing and $d_B>0$ give positivity of $\Lambda_*$. Fixed-shift convergence follows from Theorem 2.1 and dominated convergence on $[h,\infty)$. Thus the two iterated limits are
+
+$$
+\lim_{h\downarrow0}\lim_{n\to\infty}\Lambda_n^{(c)}(h)=\Lambda_*,
+\qquad
+\lim_{n\to\infty}\lim_{h\downarrow0}\Lambda_n^{(c)}(h)=\Lambda_*+c.     \tag{8}
+$$
+
+*Proof of the lower boundary profile.* Write $e_{j,a}(t)$ for the normalized block energies. They are bounded by four. The weighted upper difference has $L^1$ norm at most $8u_n$. At the lower boundary use the isometry $U_0$ on the block. The output orbit is within $O(|t|)$ of its initial vector for $|t|\le1$, uniformly in $a$, by the two fixed retained ratios. The erased orbit differs from its initial vector by $O(|t|)$ by its log second moment. The qubit input orbit is $S_{a_n}^{-it}\sqrt{R_+}R_+^{it}$. Uniformly in $n$ it differs by $O(|t|)$ in Hilbert–Schmidt norm from
+
+$$
+[e^{itL_n}P+(I_4-P)]\sqrt{R_+},
+$$
+
+since $\log((1-a_n)/3)$ is bounded and $R_+$ is fixed and strictly positive. The common $\varphi_A$ orbit at its state vector is constant. In the dilation the output orbit starts at the input source vector with auxiliary part zero, so at $t=u/L_n$ the limiting squared displacement is
+
+$$
+e_{0,a_n}(u/L_n)\longrightarrow |e^{iu}-1|^2\,\operatorname{Tr}(R_+P)
+                                     =2w(1-\cos u).
+$$
+
+For $|u|\le1$ the difference is $O(|u|)$ in norm using the same estimates and $|e^{iu}-1|\le |u|$. For $|u|>1$ use $e_{0,a_n}\le4$. This gives $e_{0,a_n}(u/L_n)\le C\min(u^2,1)$ for sufficiently large $n$ and all $u$. The Schwarz term is included in the dilation. In fact, writing $r_0,r_1$ for the entries of $r_+$ and $z_j=((1/2)/r_j)^{-it}$, the squared lower Schwarz correction equals $(1-\theta^2)|z_0-z_1|^2/4$. Each row of the diagonal depolarizing transition averages the two phases with weights $(1\pm\theta)/2$, and the variance in each row is this same expression. It is positive whenever the phases differ.
+
+The pushed-forward density and the two normalization limits are
+
+$$
+g_n(u)=\frac{u_n}{L_n}\,w_0(u/L_n)e_{0,a_n}(u/L_n),\qquad
+u_n L_n=\frac{c}{w}-u_n\log a_*\longrightarrow \frac{c}{w},\qquad
+\frac{w_0(u/L_n)}{L_n^2}\longrightarrow\frac{1}{2\pi u^2}\quad(u\ne0).
+$$
+
+The factor $w$ cancels against the Bell energy. The bound $w_0(t)\le1/(2\pi t^2)$ gives an integrable majorant proportional to $\min(1,u^{-2})$. Thus $g_n$ converges in $L^1$ to $g(u)=c(1-\cos u)/(\pi u^2)$, with continuous value $c/(2\pi)$ at zero. The square of the absolute Fourier transform of $\mathbf 1_{[0,1]}$ is $2(1-\cos u)/u^2$, so Plancherel gives total mass $c$ on the whole line. The old block's weighted lower measure has total mass at most $u_n C(a_*)\to0$. For a bounded continuous test in the original coordinate, testing the new block gives $\int \psi(u/L_n)g_n(u)\,du\to c\psi(0)$. Hence the limit has the stated atom and fails (3).
+
+*Proof on the resolvent scale.* Theorem 2.1 and (7) already identify the weak resolvent limit. The new block also has an explicit profile. For $\tau_n=v\beta_n/u_n$ use $x=-\log(s/\tau_n)/L_n$. With $y=e^{-L_n x}$ the pushed-forward density of the new block is
+
+$$
+u_n L_n\left(\int\frac{y}{y+\lambda}\,d\mu_{a_n}^{\rm in}(\lambda)
+                 -\int\frac{y}{y+\lambda}\,d\mu^{\rm out}(\lambda)\right),
+$$
+
+where the measures are the normalized laws of the positive relative operators, before taking logs. For $x<0$ both expectations tend to one. For $0<x<1$, the input expectation tends to $w$ from the two exceptional atoms proportional to $a_n$, multiplied by the fixed strictly positive spectral variable of $C_B$. All other input terms and all output terms tend to zero. For $x>1$ both expectations tend to zero. Each spectral expectation admits dominated convergence since its integrand lies in $[0,1]$. The densities are nonnegative and their masses $u_n C(a_n)$ tend to $c$. Scheffé's lemma gives $L^1$ convergence on the $x$-line to $c\,\mathbf 1_{(0,1)}(x)$. The old block has mass $u_n C(a_*)\to0$, and $\tau_ne^{-L_nx}\to0$ for $0<x<1$. This gives the same $c\delta_0$ on the closed resolvent half-line. $\square$
+

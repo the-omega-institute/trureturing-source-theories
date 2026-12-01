@@ -1,0 +1,11 @@
+**Proposition 6.2 (Stability of reference-corner Petz reconstruction).** On the actual reference corner use the ordinary normal Petz adjoint for the reference $\sigma_n^{(c)}$ or $\sigma$. Extend its reconstruction in the incomparable-support case by preparing the common source-conditional state on $s$ from the mass of $1-f$. For each retained hypothesis the Petz-reconstructed full state changes in predual norm by at most $2u_n$ under the regulator. This bound also holds for each fixed modular rotation or fixed probability mixture of these maps. Thus the equal-prior error for testing an original hypothesis against its own reconstruction varies by at most $u_n/2$.
+
+*Proof.* The corner map is the compression of (4) from $fNf$ to $eMe$, where the reference supports are faithful for the respective references and $T(f)=e$. On a block $k\ge1$, the recovered qubit density from a retained density $r$ is
+
+$$
+K_a(r)=S_a^{1/2}T_0(2r)S_a^{1/2}.
+$$
+
+The symmetric KMS pairing gives this formula from the retained reference $I_2/2$. The $A_0$ part passes through and the $B_0$ part prepares $\chi_B$, by splitting that pairing on elementary tensors. The number projections are in the reference centralizers, and $T$ carries them multiplicatively. Their diagonal pinchings reduce the reference Tomita maps, hence the KMS pairing with diagonal retained states sees only the diagonal input blocks. The common reference block weight $v\beta_k$ cancels in the block adjoint. This identifies the recovered diagonal states by normality. The normalized recovered block has trace one since $\operatorname{Tr}(S_a T_0(2r))=\operatorname{Tr}r$. The extension off $f$ is normal UCP in the Heisenberg direction by summing the corner map with scalar evaluation on $s$ times $1-f$. It is common to both hypotheses. Only branch $n$ changes, with weight $u_n$, and the predual distance between any two normalized states is at most two. Modular rotations fix the number projections and preserve the block weights. Integrating a fixed probability mixture preserves the bound by convexity. Apply the Helstrom formula and the triangle inequality to get $u_n/2$. [Faulkner–Hollands, symmetric KMS pairing, Eq. (12)](https://arxiv.org/html/2010.05513#S2.SS3) $\square$
+
+

@@ -1,0 +1,46 @@
+**Proposition 3.1 (Ambient split and local channel).** Take two intervals $I_A,I_B$ with disjoint closures in the vacuum Ising conformal net, the $c_{\mathrm{Vir}}=1/2$ discrete-series Virasoro net. Write $A_{\rm loc}=\mathcal A(I_A)$ and $B_{\rm loc}=\mathcal A(I_B)$. These are type $\mathrm{III}_1$ factors, and the split isomorphism identifies their join with their spatial tensor product by multiplication on simple tensors. In split coordinates the intermediate type I factor lies in the ambient commutant inclusion
+$A_{\rm loc}\otimes1\subset B(H_A)\otimes1\subset(1\otimes B_{\rm loc})'$.
+The inclusion $A_{\rm loc}\otimes1\subset A_{\rm loc}\bar\otimes B_{\rm loc}$ has no intermediate type I factor. The states used below are normal states of the vacuum representation's local algebras. [Kawahigashi–Longo, §2.1 and Corollary 3.4](https://arxiv.org/html/math-ph/0201015#S3.Thmtheorem4) · [Kawahigashi–Longo–Müger, §§1–2](https://arxiv.org/html/math/9903104#S2)
+
+*Proof of the obstruction.* A normal slice expectation $\mathrm{id}\otimes\varphi$ from the join would restrict to a normal conditional expectation $E$ from an intermediate type I factor $F\simeq B(K)$ onto $A_{\rm loc}\otimes1$. Normality and unitality give a rank-one projection $q_v=|v\rangle\langle v|$ with $E(q_v)\ne0$ for some unit vector $v$ in $K$. For a suitable $\epsilon>0$ the spectral projection of $E(q_v)$ for $[\epsilon,\infty)$ is nonzero. In this type III projection choose infinitely many pairwise orthogonal nonzero subprojections $e_j$. Bimodularity gives $\epsilon e_j\le E(e_jq_ve_j)$, while $\|E(e_jq_ve_j)\|\le\|e_jv\|^2$. This contradicts $\sum_j\|e_jv\|^2\le1$. $\square$
+
+Use matrix units internal to the interval factors. Partition the unit of $A_{\rm loc}$ into a countable family of equivalent nonzero projections indexed by $J=\{s,t,1,2,\ldots\}$. Their matrix units give $B(\ell^2(J))$, and a two-piece partition in the common corner gives $M_2^A$. Do the two-piece splitting also in $B_{\rm loc}$. The remaining nonzero corners $A_0,B_0$ are type $\mathrm{III}_1$. Use the resulting tensor coordinates
+
+$$
+N=A_{\rm loc}= B(\ell^2(J))\bar\otimes M_2^A\bar\otimes A_0,\qquad
+M=A_{\rm loc}\bar\otimes B_{\rm loc},\quad
+B_{\rm loc}=M_2^B\bar\otimes B_0 .
+$$
+
+Fix $\theta=1/2$ and set $D_\theta(x)=\theta x+(1-\theta)\operatorname{Tr}(x)I_2/2$, with unnormalized matrix trace. The channel is
+
+$$
+T(b)=[(\mathrm{id}\bar\otimes D_\theta\bar\otimes\mathrm{id})(b)]\otimes 1_{B_{\rm loc}}.       \tag{4}
+$$
+
+It is normal UCP and faithful on positives because $\theta>0$. It is nonmultiplicative because $D_\theta(Z^2)=I_2$ and $D_\theta(Z)^2=\theta^2 I_2$ for the Pauli matrix $Z=\operatorname{diag}(1,-1)$. Its linear range is the retained interval algebra, since $D_\theta$ is invertible as a linear map. The predual is restriction to that interval followed by depolarization on its qubit.
+
+Choose faithful normal states $\varphi_A,\varphi_B$ on $A_0,B_0$. There is a self-adjoint contraction $k\in B_0'$ moved by the modular dynamics of $\varphi_B$ in standard form. Trivial modular action on the commutant would give trivial action on $B_0$ by conjugation and would make $\varphi_B$ a trace. Set $h_B=I+k/2$ and define
+
+$$
+\chi_B(y)=\frac{\langle\xi_{\varphi_B},y h_B\xi_{\varphi_B}\rangle}
+                {\langle\xi_{\varphi_B}, h_B\xi_{\varphi_B}\rangle}.
+$$
+
+This faithful normal state lies between $\varphi_B/3$ and $3\varphi_B$. It is moved by the same dynamics since the map $h\mapsto\langle\xi_{\varphi_B},(\cdot)h\xi_{\varphi_B}\rangle$ is injective on the commutant by cyclicity and separation. For $C_B=\Delta_{\chi_B,\varphi_B}$ the Tomita forms give $C_B\ge\Delta_{\varphi_B,\varphi_B}/3$ as forms. The first positive moment at $\xi_{\varphi_B}$ is one. The inverse first moment is at most three by shifted resolvent order, since $\Delta_{\varphi_B,\varphi_B}\xi_{\varphi_B}=\xi_{\varphi_B}$. Thus the log law has finite second moment by $(\log\lambda)^2\le C(\lambda+\lambda^{-1})$ for a numerical constant $C$. Set $d_B=D(\varphi_B\|\chi_B)$. Strict Jensen for $-\log$ gives $d_B>0$, since equality would make the spectral law $\delta_1$, giving $\xi_{\chi_B}=C_B^{1/2}\xi_{\varphi_B}=\xi_{\varphi_B}$ by Tomita at the unit. The erased type III factor therefore contributes a nonconstant relative modular law of finite entropy.
+
+Put $\Omega=(|00\rangle+|11\rangle)/\sqrt2$, $P=|\Omega\rangle\langle\Omega|$, and $a_*=5/8$. Use the faithful matrix densities
+
+$$
+R_\pm=\frac14\left[I_4\pm\frac{Z\otimes Z+Z\otimes I_2}{4}\right],\qquad
+S_a=aP+\frac{1-a}{3}(I_4-P),\quad 0<a<1.
+$$
+
+Under $T_0(x)=D_\theta(x)\otimes I_2$ their retained densities are
+
+$$
+r_\pm=\frac{I_2\pm\theta Z/4}{2},\qquad \operatorname{Tr}_B S_a=I_2/2 .
+$$
+
+The latter equality uses $\operatorname{Tr}_B P=I_2/2$. In the product basis $R_+=\operatorname{diag}(3/8,1/4,1/8,1/4)$ and $w:=\operatorname{Tr}(R_+P)=5/16$. The reference and source matrices fail to commute for $a\ne1/4$, since the $00,11$ entry of $[P,R_+]$ is $-1/16$. The partial transpose of $S_{a_*}$ has eigenvalue $(1-2a_*)/2=-1/8$, so its qubits are entangled. The reference modular derivative of $Z\otimes I_2$ has $00,11$ entry $-i\log5$ there, whereas that entry vanishes on retained qubit observables. An expectation onto the retained interval would have the form $\mathrm{id}\otimes\chi$ by bimodularity and factoriality. Its state lift would be a product across the split and cannot give this block reference. The same obstruction applies within the reference corner.
+
