@@ -1,0 +1,26 @@
+**Theorem 1.1 (Exact aliases at positive tube radius).** Fix an integer $p\ge2$, a proportionality constant $\tau>0$ and a nonzero balanced current $j\in\mathbb R^p$, so $\mathbf 1^\top j=0$. Prescribe distinct ages $t_b>0$ and distinct positive real Laplace shifts $s_l$, with derivative orders $0,\ldots,k_l-1$ at $s_l$ for an integer $k_l\ge1$. Either list can be empty, with $m=\#\{t_b\}+\sum_l k_l\ge1$. Write $d=p(p+1)/2$.
+
+For every sufficiently small $\varepsilon>0$ there is a bounded connected $C^\infty$ domain $\Omega_\varepsilon\subset\mathbb R^3$ made from tubes of radius $\varepsilon$ and smooth junctions. It has $p$ disjoint relatively open boundary windows $W_i$ with nonnegative profiles $g_i\in C_c^\infty(W_i)$ of surface integral one. On this domain there is an open real-analytic $(m+1)d$-parameter family of smooth positive scalar conductivities $\kappa$ and capacities $\rho=\tau\kappa$. The domain, windows, profiles and coefficients near the windows are fixed across the family. Its total heat capacity $C_\ast=\int_{\Omega_\varepsilon}\rho\,dx$ is common across the family and all radii. The coefficients are bounded above and below by positive multiples of $\varepsilon^{-2}$, uniformly on the parameter neighborhood.
+
+In the zero-initial-temperature experiment take
+
+$$
+\rho u_t-\operatorname{div}(\kappa\nabla u)=0,\qquad
+\kappa\partial_n u=\sum_{i=1}^p I_i g_i,\qquad
+(Cu)_i=\int_{\partial\Omega_\varepsilon}g_i u\,dS.
+$$
+
+Thus $I_i$ is integrated physical flux and the output is a surface-weighted temperature average. Let $H(t)$ be the impulse matrix for this input and output and let $R(s)$ be the response matrix for the loaded equation $(-\operatorname{div}(\kappa\nabla)+s\rho)u=0$. Put
+
+$$
+B=\lim_{s\downarrow0}\left(R(s)-\frac{\mathbf 1\mathbf 1^\top}{sC_\ast}\right).
+$$
+
+The map to the full tuple $(H(t_b),R^{(h)}(s_l),B)$, where $0\le h<k_l$, is a local real-analytic diffeomorphism at an interior model, with target $\operatorname{Sym}(p)^{m+1}$. For some $\delta_\ast>0$ independent of $\varepsilon$, and for every $|\delta|<\delta_\ast$, there is a model on the same domain with all the prescribed heat matrices and resolvent jets equal to those at the interior model and with
+
+$$
+B_\delta-B_0=\delta\,\frac{jj^\top}{\|j\|^2}.
+$$
+
+The models form a real-analytic path in $\delta$. The prescribed jets of $R(s)^{-1}$ agree as well. The balanced DC admittance is the inverse on $\mathbf 1^\perp$ of the compression of $B$ to that space. It differs for $\delta\ne0$, with an operator-norm gap bounded below by a positive constant times $|\delta|$ uniformly in $\varepsilon$. The signed ordinary steady dissipation change for $j$ is $\delta\|j\|^2$. For the unit-mass equilibrium mobility it is $C_\ast\delta\|j\|^2$.
+

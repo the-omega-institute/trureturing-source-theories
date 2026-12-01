@@ -1,0 +1,18 @@
+## 8. Bounded coefficients and the data scope
+
+Scaling $(\kappa,\rho)$ simultaneously by $a>0$ fixes the generator and multiplies $R,H,B$ by $a^{-1}$ at the same integrated current. This follows from the weak forms, which are both multiplied by $a$ with the load unchanged. Capacity is multiplied by $a$. To impose any specified common capacity $C_{\rm req}>0$ in Theorem 1.1, use $a=C_{\rm req}/C_\ast$ throughout. The tuple is rescaled by a fixed scalar and its Jacobian stays invertible.
+
+For the bounded-coefficient variant take $a=A_\varepsilon$ in (6), giving uniform positive upper and lower bounds for $\kappa=c$ and $\rho=\tau c$. At each radius the pair shares capacity $A_\varepsilon C_\ast$. More generally if the physical current is also multiplied by $b>0$, the ordinary and equilibrium dissipation gaps relative to the original pair and $j$ are multiplied by $b^2/a$ and $b^2$. At fixed physical current $j$ in the bounded-coefficient variant, the ordinary gap is $|\delta|\|j\|^2/A_\varepsilon$ and the equilibrium gap is $C_\ast|\delta|\|j\|^2$. With physical current $A_\varepsilon j$, the temperatures for input label $j$ recover the original transfer convention. The ordinary gap is then $A_\varepsilon|\delta|\|j\|^2$ and the equilibrium gap is $A_\varepsilon^2 C_\ast|\delta|\|j\|^2$. The common capacity in this variant tends to zero. In fact the domain volume is $A_\varepsilon(\sum_e L_e+O(\varepsilon))$, so a radius-independent upper bound on $\rho$ forces vanishing capacity on these shrinking domains.
+
+An interior accumulation of matching positive heat ages or matching positive shifts determines the entire respective positive curve by (1) and analyticity. It then determines $B$ by the Laplace transform and the constant-mode pole. Equivalently,
+
+$$
+B=\int_0^\infty \left(H(t)-\mathbf 1\mathbf 1^\top/C_\ast\right)dt.
+$$
+
+After removing constants, diagonal Tonelli is justified by the bound for $(1+\lambda)/\lambda$ on the positive spectral space. Polarization gives the matrix identity. In particular, even the scalar collocated heat waveform $j^\top H(t)j$ of one fixed balanced input determines $j^\top B j$ if known exactly on an open positive-time interval.
+
+For a fixed pattern of age counts and shift multiplicities, choose one reference schedule and use its construction to fix the domain, windows, parameter family and reference $x_\ast$. The determinant of the tuple derivative at $x_\ast$ is real analytic on the connected chamber of ordered distinct positive ages and ordered distinct positive shifts with those multiplicities. For the heat rows this follows from local convergence of (5) at complex ages near positive real ages and Cauchy's estimates in $x$. For the frequency rows it follows from joint form holomorphy. This determinant is nonzero at the reference schedule, so its zero set is null and has empty interior. Almost every schedule in the chamber therefore has full rank on this fixed construction, with its own target radius. Literal duplicate rows would force singularity.
+
+The construction chooses the geometry and windows. The rank and exact-alias problem on an externally preassigned Euclidean domain with prescribed windows remains open here. The question of conductivity recovery from one generic applied current and its entire spatially resolved boundary voltage also remains open within the scope of this work. The latter is the one-experiment question in Alberti, Poletti, Sanna and Santacesaria, §1.5. Its observable is a whole boundary function, whereas this theorem concerns finitely many matrices of window averages at a prescribed temporal schedule. [Alberti–Poletti–Sanna–Santacesaria, arXiv:2608.14324v2, §1.5](https://arxiv.org/pdf/2608.14324v2)
+

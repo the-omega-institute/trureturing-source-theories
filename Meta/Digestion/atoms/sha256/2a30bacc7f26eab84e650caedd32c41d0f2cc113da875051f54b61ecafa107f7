@@ -1,0 +1,30 @@
+## 7. Inverting the full tuple on the fixed domain
+
+Give the output the Euclidean product of Frobenius norms and the parameters their Euclidean norm. Let $J_\ast=DY_\Gamma(x_\ast)$ and $M=\|J_\ast^{-1}\|$. Choose a closed parameter ball $K$ of radius $r$ centered at $x_\ast$ in the positive chart, with $\|J_\ast^{-1}(DY_\Gamma-J_\ast)\|\le1/4$ there. By (11), for all sufficiently small $\varepsilon$ the corresponding bound with $DY_\varepsilon$ is $1/2$. For any target $Z$ with $\|Z-Y_\varepsilon(x_\ast)\|\le r/(4M)$, consider
+
+$$
+x\longmapsto x+J_\ast^{-1}(Z-Y_\varepsilon(x)).
+$$
+
+On $K$ the map is $1/2$-Lipschitz by the derivative estimate and convexity. It moves the center by at most $r/4$, so it maps $K$ into its interior and has a unique fixed point there. At that point $Y_\varepsilon(x)=Z$. The derivative is invertible throughout $K$ by the inverse series with inverse norm at most $2M$. The map and its local inverse are real analytic by the preceding holomorphy and the real-analytic inverse function theorem. The uniqueness of the fixed point makes these local inverses agree on the target ball.
+
+Change only the $B$ coordinate of $Y_\varepsilon(x_\ast)$ by $\delta jj^\top/\|j\|^2$, whose Frobenius norm is $|\delta|$. The fixed-point argument applies for $|\delta|<r/(4M)$, the same interval for every sufficiently small positive radius. Its inverse path has tangent of norm at most $2M$ and the tangent is nonzero since its image under $DY_\varepsilon$ is the unit $B$ direction. The absolute ordinary dissipation derivative in the normalized parameter tangent is at least $\|j\|^2/(2M)$.
+
+Since $R(s)$ is positive definite at each real $s>0$, its inverse is analytic near each $s_l$. The identity $R_1^{-1}-R_0^{-1}=R_1^{-1}(R_0-R_1)R_0^{-1}$ preserves vanishing through derivative order $k_l-1$. At DC let $P_0=I_p-\mathbf 1\mathbf 1^\top/p$. The port-temperature class modulo constants for balanced loads is represented by the compression $T=P_0 B P_0|_{\mathbf 1^\perp}$. Its inverse is the balanced admittance. For the reference and the point at parameter $\delta$, with difference $\delta jj^\top/\|j\|^2$ in $B$, multiply the identity for the inverses on the two sides by the balanced resistances to obtain
+
+$$
+\|T_1^{-1}-T_0^{-1}\|\ge \frac{|\delta|}{\|T_0\|\|T_1\|}.
+$$
+
+Here the norms are operator norms, and the denominator is bounded above uniformly by (10) on $K$.
+
+For a balanced load $j$ the mean-zero DC solution satisfies $a(u_j,u_j)=j^\top B j$ by the weak equation. This is the ordinary dissipated power. Indeed the stationary flux $q_\ast=-\kappa\nabla u_j$ has zero divergence and weak normal trace $-\sum_i j_i g_i$. It minimizes $\int |q|^2/\kappa\,dx$ among square-integrable fluxes with those constraints. The difference of any feasible flux and $q_\ast$ has zero divergence and zero normal trace, so the cross term vanishes by weak Green's identity. The unit-mass equilibrium has density $1/C_\ast$ relative to $\rho\,dx$, with mobility $\kappa/C_\ast$. Its minimum inverse-mobility quadratic is $C_\ast j^\top B j$. These identities give the signed gaps in Theorem 1.1.
+
+For clarity, differentiating the balanced weak equation at fixed $j$ and testing with $u_j$ gives $D(j^\top B j)[\dot\kappa]=-\int\dot\kappa|\nabla u_j|^2\,dx$. The balanced observation annihilates the constant from differentiating the mass gauge. At positive $s$, differentiating the loaded equation and using reciprocity gives for real currents $I,J$ and their solutions $u_I,u_J$
+
+$$
+I^\top\dot R(s)J=-\int\left(\dot\kappa\,\nabla u_I\cdot\nabla u_J+s\dot\rho\,u_Iu_J\right)dx .
+$$
+
+Any estimator using the matched data has worst-case expected absolute error on the pair at least half the dissipation gap. The triangle inequality holds under the common data law, including when the matched measurements are perturbed by the same signal-independent noise law.
+

@@ -1,0 +1,61 @@
+## 6. Form convergence for the normalized boundary loads
+
+In an arclength coordinate $r$ on a fixed arc choose an orthonormal parallel normal frame, whose normal vectors have purely tangential derivatives. For $y$ in the unit disk use physical displacement $\varepsilon y$ in this frame and put $\mu=1-\varepsilon\,\mathrm{curv}(r)\cdot y$, with the curvature vector expressed in the frame. The axial metric factor is $\mu^2$ and the transverse one is $\varepsilon^2 I$, with zero cross terms. Parametrize the trimmed arclength by $r=A_v\varepsilon+\beta_e X$, where $X\in[0,L_e]$ and $\beta_e=1-(A_v+A_w)\varepsilon/L_e$. Relative to $dX\,dy/\pi$ the normalized volume multiplier is $\beta_e\mu$ and the axial energy multiplier is $(\beta_e\mu)^{-1}$. Both are uniformly $1+O(\varepsilon)$, and the transverse gradient term controls $\varepsilon^{-2}|\partial_y u|^2$.
+
+Write $V_\varepsilon,V_\Gamma$ for the real reference form norms on the two geometries. The squared tube-domain norm is uniformly equivalent to $\int(|\nabla u|^2+|u|^2)\,d\nu$. Denote the unweighted disk average on an edge by $m_e(X)$. Jensen gives $\|m_e\|_{H^1}\le C\|u\|_{V_\varepsilon}$ and $\|m_e'\|_{L^2}\le C\|\nabla u\|_{L^2(d\nu)}$. Disk Poincaré gives $\|u-m_e\|_{L^2(\mathrm{tube},d\nu)}\le C\varepsilon\|\nabla u\|_{L^2(\mathrm{tube},d\nu)}$.
+
+On a fixed connected Lipschitz reference room $D_v$, the difference of its volume mean and either a cut-disk mean or the normalized cap-bump mean is a bounded trace functional on $H^1(D_v)$ that annihilates constants. Trace and Poincaré bound it by $C\|\nabla u_{\rm ref}\|_{L^2(D_v)}$. Scaling yields $\|\nabla u_{\rm ref}\|_{L^2(D_v)}^2=\pi\varepsilon\|\nabla u\|_{L^2(\varepsilon D_v,d\nu)}^2$. If $U_v$ is the physical room mean, this gives
+
+$$
+\begin{aligned}
+|m_e(\mathrm{end})-U_v|&\le C\sqrt\varepsilon\,\|\nabla u\|_{L^2(\mathrm{room},d\nu)},\\
+|C_{\varepsilon,i}u-U_{\mathrm{tip},i}|&\le C\sqrt\varepsilon\,\|\nabla u\|_{L^2(\mathrm{cap},d\nu)} .
+\end{aligned} \tag{7}
+$$
+
+The traces from both sides of a cut agree for $H^1$ functions. The endpoint of the disk average equals the interface mean by density and continuity of the cylinder trace. The one-dimensional endpoint inequality and (7) bound each $|U_v|$ by $C\|u\|_{V_\varepsilon}$, and they bound the port operators uniformly. Scaled Poincaré in a room gives $\|u-U_v\|_{L^2(\mathrm{room},d\nu)}\le C\varepsilon\|\nabla u\|_{L^2(\mathrm{room},d\nu)}$. The $O(\varepsilon)$ normalized room volume then gives $\|u\|_{L^2(\mathrm{room},d\nu)}\le C\sqrt\varepsilon\|u\|_{V_\varepsilon}$.
+
+Extend a graph function by $Ev=v_e(X)$ on each tube and by its incident vertex value constantly in each room. Matching traces give an $H^1$ extension with $\|Ev\|_{V_\varepsilon}\le C\|v\|_{V_\Gamma}$. In the reverse direction define $Pu$ by adding affine endpoint corrections to $m_e$ to attain $U_v$ at each vertex. By (7) and the fixed edge lengths the corrections have graph $H^1$ norm at most $C\sqrt\varepsilon\|\nabla u\|_{L^2(d\nu)}$. Thus $PE$ is the identity and
+
+$$
+\begin{aligned}
+\|Pu\|_{V_\Gamma}&\le C\|u\|_{V_\varepsilon},&
+\|(Pu)'\|_{L^2(\Gamma)}&\le C\|\nabla u\|_{L^2(d\nu)},\\
+\|u-EPu\|_{L^2(d\nu)}&\le C\sqrt\varepsilon\,\|\nabla u\|_{L^2(d\nu)},&
+C_\varepsilon E&=C_\Gamma,\\
+\|C_\varepsilon u-C_\Gamma Pu\|&\le C\sqrt\varepsilon\|u\|_{V_\varepsilon}.
+\end{aligned} \tag{8}
+$$
+
+The difference $u-EPu$ uses disk Poincaré and the corrections on tubes and room Poincaré in rooms. The load identity uses the cap integral one.
+
+On each tube, $a_\varepsilon(u,Ev)$ has main term $c_e\int m_e'\overline{v_e'}$. The axial multiplier and (6) change this by at most $C\varepsilon\|u\|_{V_\varepsilon}\|v\|_{V_\Gamma}$ by Cauchy–Schwarz. The mass pairing has main term $\tau c_e\int m_e\overline{v_e}$ with the same error from the volume multiplier and (6). The room energy against $Ev$ vanishes, and each room mass pairing is $O(\varepsilon)\|u\|_{V_\varepsilon}\|v\|_{V_\Gamma}$ because each factor has an $O(\sqrt\varepsilon)$ room mass bound. Adding the endpoint corrections gives
+
+$$
+|a_\varepsilon(u,Ev)-a_\Gamma(Pu,v)|+
+|b_\varepsilon(u,Ev)-b_\Gamma(Pu,v)|
+\le C\sqrt\varepsilon\|u\|_{V_\varepsilon}\|v\|_{V_\Gamma} . \tag{9}
+$$
+
+This holds on the complex polydisk. Setting $v=1$ compares $L_\varepsilon(u)$ with $L_\Gamma(Pu)$. Taking $u=Ew$ in the same comparison and using $PE=\mathrm{Id}$ also compares $L_\varepsilon(Ew)$ with $L_\Gamma(w)$. The mean functionals have uniform norm. Using the common $C_\ast$ in their product gives (9) with the stabilized energies in place of $a$.
+
+At the real reference, the graph path bound gives $\|Pu\|_{V_\Gamma}\le C(\|(Pu)'\|_{L^2(\Gamma)}+|L_\Gamma(Pu)|)$. The extension and (8) give $\|u\|_{V_\varepsilon}\le C(\|\nabla u\|_{L^2(d\nu)}+\|Pu\|_{V_\Gamma})$. Substitute the derivative bound from (8) and the mean comparison from (9), then absorb $C\sqrt\varepsilon\|u\|_{V_\varepsilon}$ for small $\varepsilon$. The result is $\|u\|_{V_\varepsilon}\le C(\|\nabla u\|_{L^2(d\nu)}+|L_\varepsilon(u)|)$, yielding uniform stabilized coercivity at the reference. By (6) the affine coefficient changes in the tube family have uniformly small relative size on a common small polydisk. Section 4 now gives the corresponding uniform complex coercivity for both loaded forms.
+
+For a load $I$, the Euclidean solution has $\|u_\varepsilon\|_{V_\varepsilon}\le C\|I\|$ by the uniform port bound and coercivity. Testing against $Ev$ gives exactly the graph load. By (9), $Pu_\varepsilon$ solves the graph equation with a form-dual defect at most $C\sqrt\varepsilon(1+|s|)\|I\|$. Graph coercivity and (8) then imply
+
+$$
+\|R_\varepsilon(s,x)-R_\Gamma(s,x)\|\le C\sqrt\varepsilon(1+|s|),
+\qquad
+\|B_\varepsilon(x)-B_\Gamma(x)\|\le C\sqrt\varepsilon. \tag{10}
+$$
+
+For the second estimate apply the same test to the stabilized equations, then subtract the identical $\mathbf 1\mathbf 1^\top/C_\ast$ terms. This controls the DC regular part directly at the singular shift. The bounds concern the physical boundary pairings, including the normalized loads on the shrinking windows.
+
+Integrate (10) against the heat contour (5), apply Cauchy in $s$ on fixed disks at the specified positive shifts, and apply Cauchy in $x$ on a smaller polydisk. On a fixed compact real parameter ball $K$ about $x_\ast$ the joint tuple satisfies
+
+$$
+\|Y_\varepsilon-Y_\Gamma\|_{C^1(K)}\le C_K\sqrt\varepsilon. \tag{11}
+$$
+
+The contour also gives uniform transfer for compact positive age intervals with any fixed number of time derivatives by inserting the corresponding power of $s$. Cauchy gives the analogous bounded-order transfer on compact positive shift intervals. The inverse bound at a schedule is a separate estimate. For example, as two heat ages merge their two rows coincide in the limiting data map of a fixed construction.
+
