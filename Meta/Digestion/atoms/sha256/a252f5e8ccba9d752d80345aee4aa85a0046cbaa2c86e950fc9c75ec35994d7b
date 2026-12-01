@@ -1,0 +1,46 @@
+**Theorem 19.1 (Mixed and heat-only exact recovery).** Fix the physical $q$-atom Householder chart of §8 and a common lead length $\ell>0$ with $D_\ell>4\Lambda$. Prescribe full positive-frequency prefixes of total informative order $0\le r\le 2q-2$ under the convention of §8. Set $k=2q-1-r$ and fix $0<\tau_1<\cdots<\tau_k$. There is an $\varepsilon_*>0$ such that, for each $0<\varepsilon\le\varepsilon_*$, the prescribed prefixes and the full tip heat matrices at ages $t_i=\varepsilon\tau_i$ determine the entire ordered law and hence the full DC tip admittance. The exact decoder is Borel. The threshold is uniform over the entire chart and can be chosen uniformly for core shifts in a fixed compact subset of $(0,\infty)$ with total order $r$, including coincident shifts specified by a single prefix of the combined order. The case $r=0$ uses $2q-1$ heat ages alone.
+
+*Proof.* For two laws, write $m_b=P_b/Q_b$, $b=0,1$, with $P_b,Q_b$ monic of degrees $q-1,q$. Let $\zeta_l=h_\ell(s_l)$ be the distinct core shifts with prefix orders $k_l$. By (8.2), equal frequency data give equal jets of $m_b$ at these shifts. Hence
+$$
+H=P_1Q_0-P_0Q_1=A\sum_{j=0}^{k-1}\beta_j h^j,\qquad
+A(h)=\prod_l(h-\zeta_l)^{k_l}.
+$$
+Indeed $Q_0Q_1$ is nonzero at the shifts, and monicity gives $\deg H\le 2q-2$. For an empty prefix $A=1$. With $K=d_\ell f^{-1}$ and $h=h_\ell(s)$, subtract (6.2) for the two laws to obtain the scalar response difference on the fixed unit direction $e$,
+$$
+\Delta r(s)=a_\ell^2 f^{-1}
+ \frac{H(h)}{(Q_0(h)+K P_0(h))(Q_1(h)+K P_1(h))}.
+$$
+The terms involving $K P_0P_1$ cancel, and the block on $e^\perp$ is common. For this pair of laws both denominator factors are fixed when we expand $H$ in the basis $A(h)h^j$.
+
+Put $z=\sqrt{\tau s}$, $x=e^{-z}$, $y=e^{-2\ell z}$ and $c=D_\ell/2$. Set $X=c(1-x)^2$ and $B=(\kappa/2)(1-x^2)(1-y)/(1+y)$. Then $h=X/x$, $K=B/x$ and $a_\ell^2 f^{-1}=2yx^{-1}(1-x^2)/(z(1+y)^2)$. The rescaled denominator for law $b$ is
+$$
+F_b(x,y)=x^q(Q_b(h)+K P_b(h))
+=\prod_a(X+\lambda_{b,a}x)+B\sum_a\alpha_{b,a}\prod_{a'\ne a}(X+\lambda_{b,a'}x).
+$$
+Both factors have the common constant term $F_*=c^q+(\kappa/2)c^{q-1}>0$. The formula is analytic on a common bidisk near zero and jointly continuous for atoms in $[0,\Lambda]$ and weights in the closed probability simplex. Compactness gives a smaller closed bidisk of radius $R>0$ on which $|F_b-F_*|\le F_*/2$ for every law. This bound persists as atoms coalesce or weights tend to zero.
+
+The response column for $A(h)h^j$ is $C_j z^{-1}y x^{2q-1-r-j}W_j(x,y)$, where
+$$
+C_j=\frac{2c^{r+j}}{F_*^2},\qquad
+W_j=\frac{1-x^2}{(1+y)^2}\,
+     \frac{X^j\prod_l(X-\zeta_l x)^{k_l}}{c^{r+j}}\,
+     \frac{F_*^2}{F_0F_1}.
+$$
+Here $C_j>0$ and $W_j(0,0)=1$. Cauchy's bound gives $|[x^my^n]W_j|\le C R^{-(m+n)}$ uniformly in $j$, both laws and the stated compact shift lists. Each monomial has Gaussian length $L_j+m+2\ell n$, where $L_j=2\ell+2q-1-r-j\ge 2\ell+1$. By the Laplace pair (18.3), its inverse has Gaussian factor $(\pi\tau t)^{-1/2}\exp[-\tau(L_j+m+2\ell n)^2/(4t)]$. The series converges absolutely and locally uniformly in $t>0$ by the coefficient bound and linear growth of the lengths. The absolute Laplace integrals are summable for large real $s$ since $x,y<R$. By the trace spectral representation in Theorem 1.1 and §6, each actual scalar heat is nonnegative and has finite Laplace integral $r_b(s)$. The heat difference and the Gaussian sum are therefore absolutely integrable with an exponential weight. Their Laplace transforms agree for large $s$, so uniqueness and continuity identify them for all $t>0$.
+
+Thus the heat difference at $t_i$ is $\sum_j M_{ij}\beta_j$, with
+$$
+M_{ij}=\frac{C_j}{\sqrt{\pi\tau\varepsilon\tau_i}}\,
+e^{-\tau L_j^2/(4\varepsilon\tau_i)}(1+E_{ij}),\qquad
+\max_{i,j}|E_{ij}|=O(e^{-\gamma/\varepsilon})
+$$
+for some $\gamma>0$, uniformly in both laws and the stated shift lists. In fact, with $\delta=\min(1,2\ell)>0$, the squared length increment is at least $2(2\ell+1)\delta(m+n)$. After division by the shortest Gaussian the tail is bounded by $C\sum_{m+n>0}v^{m+n}$, where $v=R^{-1}\exp[-\tau(2\ell+1)\delta/(2\varepsilon\tau_k)]$. The shortest term is unique, even when longer lengths coincide.
+
+Remove the positive row and column factors of $M$ and write $S_\pi=\sum_i L_{\pi(i)}^2/\tau_i$ for the cost of an assignment of columns to rows. For $i<i'$ and $L_{\pi(i)}>L_{\pi(i')}$, exchanging the two columns decreases the cost by $(1/\tau_i-1/\tau_{i'})(L_{\pi(i)}^2-L_{\pi(i')}^2)>0$. Since the columns are ordered by increasing $j$ and hence decreasing length, the unique minimum is the reverse assignment $\pi(i)=k-i$. Its sign is $(-1)^{k(k-1)/2}$. For $k\ge2$, the gap $\Delta=\min_{\pi\ne\mathrm{rev}}(S_\pi-S_{\mathrm{rev}})$ is positive. If $\eta=\max_{i,j}|E_{ij}|<1$, the sum of the absolute values of the other determinant terms divided by the absolute value of the reverse term is bounded by
+$$
+(k!-1)\left(\frac{1+\eta}{1-\eta}\right)^k e^{-\tau\Delta/(4\varepsilon)}.
+$$
+For all sufficiently small $\varepsilon$ this is strictly less than one, uniformly in the two laws. For $k=1$ the sole entry is positive when $\eta<1$. Thus $\det M$ has sign $(-1)^{k(k-1)/2}$ in the stated orders. Equal full heat matrices give $M\beta=0$ and hence $H=0$. Equality of the rational transforms gives equality of the ordered poles and positive residues.
+
+The frequency and heat observations are continuous on the chart by (6.1), (8.2) and (6.4). On each set of a countable compact exhaustion the injective observation map has a continuous inverse on its compact image. These inverses give a Borel decoder on the union of the images. The recovered law determines the core and thus the DC tip admittance with the fixed leads. $\square$
+
