@@ -1,0 +1,23 @@
+## 25. A stronger converse from the geometric mean
+
+Put $G=\sigma_1\#\sigma_2$, using the positive operator mean $X\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}$. It respects direct sums and tensors by functional calculus. The scalar inequality $(I+C)/2\ge C^{1/2}$ for $C\ge0$ gives $G^{\otimes m}=\sigma_1^{\otimes m}\#\sigma_2^{\otimes m}\le(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$. Every feasible effect therefore has $G^{\otimes m}$ cost at most $e^{-L}$. Use $G$ at its actual trace. If $G$ were divided by $c=\operatorname{Tr}G$, its block score and the threshold would both shift by $m\log c$. The scalar Fock masses of $G$ are the geometric means of the scalar masses and its one-particle block is $G_o=B_1\#B_2$. [Mosonyi–Szilágyi–Weiner, §IV.A, (IV.95)–(IV.97) and Lemma IV.1](https://arxiv.org/html/2011.04645v2#S4.SS1)
+
+Set $\ell_i=\langle e_i,(\log G_o-(\log B_1+\log B_2)/2)e_i\rangle$. For the score $Y_{i*}$ of $G$ one has the exact identity
+
+$$
+Y_{i*}(B)=(Y_{i1}(B)+Y_{i2}(B))/2-d\ell_i.
+\tag{83}
+$$
+
+Indeed the comparison term subtracted from $\log R_i$ is the sum of the scalar-sector logs, $r$ times the log determinant of the one-particle block, and $d$ times the null high-orbital expectation of its log. Both the scalar logs and the log determinant average exactly under the geometric mean.
+
+Use the limiting values $u_j=\lim g'_j/2$, $H=(u_1+u_2)/2$, $w=\sinh(u_2)/(\sinh(u_1)+\sinh(u_2))$ and $w_0=u_2/(u_1+u_2)$. Write $s_i=a_i-b_1$ and $v=b_2-b_1$. Define
+
+$$
+C_i=\Delta\left[
+  4H(w-w_0)s_i v
+  +\big(2H(w_0-w^2)-2w(1-w)\sinh H\cosh H\big)v^2
+  \right].
+\tag{84}
+$$
+

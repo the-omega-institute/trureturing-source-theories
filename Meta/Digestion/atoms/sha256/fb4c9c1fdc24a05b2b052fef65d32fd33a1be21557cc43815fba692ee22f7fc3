@@ -1,0 +1,20 @@
+## 27. Pinching and the unresolved mixture spectrum
+
+Grouping occupation patterns by the three sector counts gives $O(m^3)$ distinct symbolically specified spin matrices of dimension at most $m+1$. The spectral pinching bound $A\le v\Pi(A)$ for positive $A$ uses $v$ spectral projections of the pinching observable. It controls operator order by a polynomial factor for polynomial $v$. [Mosonyi–Ogawa, Lemma II.2](https://arxiv.org/html/1309.3228#S2.Thmdefinition2)
+
+Pinching *within* the spin space in the eigenbasis of one null can lose on the critical scale. Put $M_j=B_j/\lambda_{\max}(B_j)$ with entries $a_0,b_0$ on the diagonal and $z_0$ off it in that null's basis. On excitation $k$ the diagonal of $\operatorname{Sym}^d M_j$ is
+
+$$
+\sum_{\ell=0}^{\min(d-k,k)}
+  \binom{d-k}{\ell}\binom{k}{\ell}
+     a_0^{d-k-\ell}b_0^{k-\ell}|z_0|^{2\ell}.
+$$
+
+The binomial factors count exchanged high and low slots in the normalized symmetric number vector. For fixed $k$, the ratio to the term at $\ell=0$ is between 1 and a polynomial in $1+dt_{ij}$ of degree at most $k$ with bounded coefficients, since $|z_0|^2=O(t_{ij})$ and the diagonals stay positive. The null excitation $k$ is tight, and $a_0=1-(1-e^{-g'_j})t_{ij}$. Consequently the pinched log likelihood is
+
+$$
+\log(R_i/S_j)+d(1-e^{-g'_j})t_{ij}+O_P(\log(m+1)).
+$$
+
+Its limiting offset loses $\Delta[\lim g'_j-(1-\exp(-\lim g'_j))](a_i-b_j)^2$ from (78). Both losses are strictly positive for row 1 of the bracketing example. For a classical test following that eigen-type readout, assign a witnessing alternative on each outcome with some log likelihood at most $L-zn$. The accepted null weight there is at most $2e^{-zn}$ by the two cost bounds. The resulting converse has strictly smaller crossing than (79), by positive Gaussian mass.
+

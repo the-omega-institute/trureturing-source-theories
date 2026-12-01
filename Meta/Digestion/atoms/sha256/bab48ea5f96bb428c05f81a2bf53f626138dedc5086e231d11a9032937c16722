@@ -1,0 +1,17 @@
+**Proposition 27.1 (Reduction to the spectral law of the actual mixture).** Let $\Omega=(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$ and $L_i^\Omega=\log R_i(B)-\log\Omega_B$ on spin block $B$. Spectral probabilities include the block law of null $i$. For every $u>0$,
+
+$$
+\begin{aligned}
+\max_i\Pr_i[L_i^\Omega\le L-u]-2e^{-u/2}-e^{-u}
+&\le \pi_m(L)\\
+&\le \max_i\Pr_i[L_i^\Omega<L+\log(4(m+1))].
+\end{aligned}
+\tag{88}
+$$
+
+*Proof.* A feasible effect has $\Omega$ cost at most $e^{-L}$. On the blockwise projection $P$ onto $L_i^\Omega\le L-u$, the mixture dominates $e^{-L+u}R_i(B)P$ and the unnormalized null is bounded by $R_i(B)I$ in each block. The accepted compressed null mass is at most $e^{-u}$. The Hilbert–Schmidt split used in §23 gives total acceptance at most $(\sqrt{1-\Pr_i(P)}+e^{-u/2})^2$. This proves the lower bound. For the upper bound, in every block take the union of the two commuting projections onto $L_i^\Omega\ge L+\log(4(m+1))$. The mixture cost of each branch is at most $e^{-L}/4$ by the spin rank bound and the repeated top eigenvalue sum. Each actual alternative is dominated by $2\Omega$ and each null's projection is included. This proves the upper bound.
+
+Taking $1\ll u\ll n$ in (88) makes both shifts negligible on the normalized scale. If the two normalized spectral laws converge with continuous CDFs and their maximum has a strict level-$\epsilon$ crossing, the squeeze gives the exact crossing. The relevant spectral law is that of the sum of two displaced spin thermal matrices. Its evaluation in the nonbracketing example, and the exact optimum there, remain open.
+
+Embedding the symmetric spin number vector $k$ as the oscillator number vector $k$ is exact for $0\le k\le d$. Orbital rotations of size $h$ give an excitation mean of order $n$ on typical blocks with nonzero rescaled separation, corresponding to oscillator displacement of order $m^{1/4}$. Guţă–Kahn's two-way trace-norm approximation gives uniformity for bounded local parameters at angular scale $l^{-1/2}$. A block-normalized test cost here can be $e^{-cn}$, which needs relative control beyond an additive $o(1)$ trace error. The construction in (80)–(82) uses exact finite-spin support. [Guţă–Kahn, Theorem 1.1](https://arxiv.org/html/quant-ph/0512075v3#S1.Thmtheorem1)
+

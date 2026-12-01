@@ -1,0 +1,66 @@
+**Theorem 24.1 (Exact critical-angle crossing under closed bracketing).** Assume (73), the positive tie and the four finite offsets of §23. If each $a_i$ belongs to the closed interval with endpoints $b_1,b_2$, then for all real $x$ and $0<\epsilon<1$,
+
+$$
+\begin{aligned}
+\pi_m(mI+nx)&\longrightarrow F_D(x)
+   :=\max_i\Pr[\min_j(Z_j+D_{ij})<x],\\
+H_m^{\rm cut}(\epsilon)&=mI+n x_*+o(n),
+\qquad x_*=\min_i x_\epsilon(D_i),
+\end{aligned}
+\tag{79}
+$$
+
+where $x_\epsilon(c)$ is the $\epsilon$-quantile of $\min_j(Z_j+c_j)$. The projections below specify one sequence of two-outcome PVMs achieving this exponent at level $\epsilon$.
+
+*Proof.* Fix $z>0$ and $L=mI+nx$. Use the branch for null $i$ only on blocks with both $Y_{ij}\ge L+zn$. In such a block define
+
+$$
+\begin{aligned}
+k_j&=\max\left(0,\left\lceil
+       \frac{L+zn/2-\log(R_i(B)/S_j(B))}{g'_j}\right\rceil\right),\\
+Q_j&=\mathbf 1_{\{K_j<k_j\}},\qquad
+P_{i,B}=I-\operatorname{proj}\big(\operatorname{ran}Q_1+\operatorname{ran}Q_2\big).
+\end{aligned}
+\tag{80}
+$$
+
+Elsewhere use $P_{i,B}=0$. The used projection is supported in $K_j\ge k_j$ for each $j$, so its cost against that spin block is at most $(d+1)R_i(B)e^{-L-zn/2}$. The same holds at a zero cutoff since the unrounded cutoff is nonpositive. Summing with multiplicities gives cost at most $(m+1)e^{-L-zn/2}$ for each branch under either alternative.
+
+Let $\operatorname{dist}(u,v)=\arccos|\langle u,v\rangle|$ on the complex projective line and $\ell_j=\operatorname{dist}(e_i,f_j)\le Ch$. If $Q_j\ne0$, then $\lceil y\rceil-1<y$ and the good-block inequality give $k_j-1<d\sin^2\ell_j-zn/(2g'_j)$, so $\ell_j\ge c_z h>0$ by $d\le m$ and a uniform bound $g_{\max}$ on the gaps. Fix $\eta>0$ with $\eta<c_z/2$ and $2C\eta<z/(4g_{\max})$. Give each nonzero $Q_j$ a cap of radius $\ell_j-\eta h$ around $f_j$. Its boundary mean satisfies
+
+$$
+d\sin^2(\ell_j-\eta h)-(k_j-1)\ge zn/(4g_{\max}),
+\qquad d\sin^2(\ell_j-\eta h)\le C^2n.
+$$
+
+Here the change in mean is at most $2C\eta n$ by the sine-square derivative bound. For a unit $u$, the excitation law of the coherent vector $u^{\otimes d}$ is binomial with probability $\sin^2\operatorname{dist}(u,f_j)$. Outside the cap it stochastically dominates the boundary law. The binomial lower tail satisfies $\Pr[X\le\mu-v]\le e^{-v^2/(2\mu)}$ by exponential Markov and $e^{-s}-1+s\le s^2/2$ for $s\ge0$. Thus uniformly outside the cap,
+
+$$
+\|Q_j u^{\otimes d}\|^2\le e^{-cn}
+\tag{81}
+$$
+
+for some $c>0$ depending on $z$ and the angle bound.
+
+Closed bracketing in (73), including its endpoints, gives $\ell_1+\ell_2-\operatorname{dist}(f_1,f_2)=o(h)$ for the small real angles. The sum of the two cap radii is strictly below their center distance for large $m$. The triangle inequality makes the caps disjoint on the entire complex projective line. The invariant probability measure $\nu$ on that line gives $I_{\operatorname{Sym}^d}=(d+1)\int |u^{\otimes d}\rangle\langle u^{\otimes d}|\,d\nu(u)$ by irreducibility and trace. At each $u$ the product of the two projected coherent norms is at most $e^{-cn/2}$. Consequently $\delta_B=\|Q_1Q_2\|\le(m+1)e^{-cn/2}$ uniformly, with $\delta_B=0$ when a forbidden projection vanishes. The addition map $J(v,w)=v+w$ on the direct sum of their ranges has $J^\dagger J\ge(1-\delta_B)I$ and $JJ^\dagger=Q_1+Q_2$. Hence
+
+$$
+\operatorname{proj}(\operatorname{ran}Q_1+\operatorname{ran}Q_2)
+     \le (Q_1+Q_2)/(1-\delta_B).
+$$
+
+Each forbidden projection has conditional null mass $O_z(1/n)$ by (76) and the cutoff margin. This bounds the conditional rejection of $P_{i,B}$ uniformly on used blocks.
+
+Combine the two branches by taking the spin projection
+
+$$
+T_B=\mathbf 1_{[1/m,\infty)}(P_{1,B}+P_{2,B})
+\tag{82}
+$$
+
+tensored with the multiplicity identity. Accept on the direct sum of these projections and reject on its complement. Because $T_B\le m(P_{1,B}+P_{2,B})$, the total cost against each alternative is at most $2m(m+1)e^{-L-zn/2}\le e^{-L}$ for large $m$. For $Q=I-T_B$ one has $\|QP_{i,B}\|^2=\|QP_{i,B}Q\|\le\|Q(P_{1,B}+P_{2,B})Q\|\le 1/m$. For the conditional null spin density $\xi$, splitting $Q\sqrt{\xi}$ with $P_{i,B}$ and its complement bounds the square root of its rejection by $m^{-1/2}+\sqrt{\operatorname{Tr}\xi(I-P_{i,B})}$. This tends to zero uniformly on the blocks used for $i$.
+
+The direct bound from (78) is $F_D(x+z)$ in the limit superior and §23 gives the lower bound $F_D(x-z)$ in the limit inferior. At $z\downarrow0$, continuity gives (79) at every $x$, including the crossing. The Gaussian has positive density, so each row CDF and their maximum have a unique strict crossing at each level between zero and one. The feasibility equivalence in §23 gives the exponent.
+
+For one specified sequence at the actual level $\epsilon$, at row $m$ form (80)–(82) for integers $1\le q\le m$ with $z=1/q$ and $x=x_*-2/q$. Use the largest $q$ for which both actual costs are at most $e^{-mI-nx}$ and the worst actual null rejection is at most $\epsilon$, evaluated by the block traces. Use the identity with threshold zero if the list is empty. For each fixed $q$, the costs have exponential slack and the limiting upper rejection bound is $F_D(x_*-1/q)<\epsilon$. Thus the selected $q$ tends to infinity and the PVMs attain (79). This feasibility argument uses relaxed finite-row thresholds tending to $x_*$ on the normalized scale.
+
