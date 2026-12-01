@@ -1,0 +1,4 @@
+## 11. Gaussian observations at the same fixed sensors
+
+Use $N$ queries and keep $n=k-2$ for the sensor count. At frequency $s_j>0$ the reply is $Y_j=G_A(s_j)+\sigma E_j$, where all $M=|O|^2$ ordered entries of each $E_j$ are independent standard normals and the matrices are independent between queries. In particular the two copies of an off-diagonal mean have independent noise. The protocol has an input-independent seed, knows $\sigma$, and selects $s_j$ from the seed and past replies, before its fresh noise. Let $r_N=\sigma/\sqrt N$ and let $X_\gamma$ denote graphs with all positive hidden weights at least $\gamma$, including the full parameter space at $\gamma=0$. Use the quotient Frobenius distance $\rho(A,A')$ of §9 for expected adjacency loss. Betti risk is the probability of an incorrect integer, with the prescribed floor available to the estimator.
+

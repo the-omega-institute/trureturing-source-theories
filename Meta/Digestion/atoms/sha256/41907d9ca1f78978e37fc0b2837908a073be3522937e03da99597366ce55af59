@@ -1,0 +1,24 @@
+### Theorem 11.2. Two-frequency Gaussian minimax rates
+
+For $N\ge2$ the minimax expected adjacency loss is of order $\min\{d,\sqrt{r_N}\}$, with positive comparison constants depending only on the fixed calibration and $k$. For $0<\gamma\le d/2$ and $\sigma>0$ the minimax Betti error $R_\beta$ over $X_\gamma$ satisfies
+
+$$
+\Phi(-c_1\gamma^2/r_N)\le R_\beta(N,\sigma,\gamma)
+     \le \min\{1,c_2\exp(-c_3\gamma^4/r_N^2)\}
+$$
+
+for positive constants of the same dependence. As $N\gamma^4/\sigma^2$ grows, the error is $\exp[-\Theta(N\gamma^4/\sigma^2)]$. Two fixed positive frequencies attain the upper bounds. They give exact recovery at $\sigma=0$, even on $X_0$. At positive noise and $\gamma=0$ the finite-query worst-case Betti error is at least $1/2$. For $d/2<\gamma\le d$, every nonempty class has constant Betti number since each vertex belongs to one hidden edge of weight $d$. This requires even $k$, and $X_\gamma$ is empty for $\gamma>d$.
+
+Use $N_1=\lfloor N/2\rfloor$, $N_2=N-N_1$ samples at two fixed distinct frequencies and average each group. The largest absolute entrywise noise $E_*$ among the two averages has distribution and expectation
+
+$$
+\Pr(E_*\le t)=\prod_{i=1}^2[1-2\Phi(-t\sqrt{N_i}/\sigma)]^M\quad(t\ge0),
+\qquad \mathbb E E_*\le C r_N .
+$$
+
+The expectation uses $N_i\ge N/3$ and the expected maximum of $2M$ absolute standard normals. For any tolerance $\varepsilon>0$, take a finite $\varepsilon$-net of the compact physical two-frequency response image in the maximum entry norm. Retain a physical representative per point and choose the nearest point to the averages with deterministic tie breaking. This Borel fit gives a physical response within $2E_*+\varepsilon$ of the true pair. By Lemma 9.2, its quotient error is at most $H_0\sqrt{2E_*+\varepsilon}$ for some $H_0>0$. Taking $\varepsilon=r_N$ and applying Jensen's inequality gives the adjacency upper rate, with saturation from the diameter $\sqrt{2k}d$. For Betti choose $\varepsilon=\gamma^2/(48H_0^2)$ and threshold fitted edges at $\gamma/2$. On $E_*\le\varepsilon$ the quotient error is at most $\gamma/4$, giving exact support up to the omitted swap. The displayed distribution and the Gaussian union bound give an error at most $\min\{1,4M\exp[-N\varepsilon^2/(6\sigma^2)]\}$. At $\sigma=0$ the exact inverse of Lemmas 3.1 and 9.2 supplies a Borel representative and its true support.
+
+For the adjacency lower bound use the pair of Lemma 9.3 with $g_*=\min\{d/[3(k-3)],c\sqrt{r_N}\}$ at any fixed $c>0$. Then $\Delta_* /(2r_N)\le2c^2/L^3$ and the pair's quotient separation is $2\sqrt2 g_*$. Choosing the closer class to an adjacency estimate gives a binary test. On an error of this test the metric loss is at least half the separation by the triangle inequality, so Theorem 11.1 gives the claimed lower order. For Betti take $g_*=\gamma$ when $0<\gamma\le d/[3(k-3)]$. An incorrect binary decision from a Betti estimate is possible only when the estimate is incorrect because the values for the two inputs are distinct. Theorem 11.1 bounds the error below by $\Phi(-2\gamma^2/(L^3r_N))$. At $\gamma=0$ the same inequality with $g_*\downarrow0$ gives the stated lower bound.
+
+For the remaining range up to $d/2$, take a pair in $X_{d/2}$ with distinct support counts. For even $k$ compare a perfect matching to a four-cycle with a matching on the remaining vertices. For odd $k$ compare a triangle with a matching to a five-cycle with a matching. Set cycle weights to $d/2$ and matching weights to $d$. The two counts differ in each case and all degrees equal $d$. On the common constant and port subspace the responses cancel. On the complementary subspace the inverse difference identity followed by compression bounds their separation by $b(s)\|A-A'\|_F/(a(s)-b(s)d)^2\le\sqrt{2k}d/L^2$. This is at most $C\gamma^2$ on the remaining range, with a constant depending on $k,d,L$. The binary formula and elementary Gaussian tail bounds complete the comparison. All lower-bound pairs depend only on the calibration and risk parameters and are fixed before any protocol seed.
+

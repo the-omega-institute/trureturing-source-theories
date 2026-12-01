@@ -1,0 +1,43 @@
+### Theorem 10.3. Hardness of counting and deciding a second class
+
+With $n$ variable, counting all physical classes compatible with a full exact response is #P-hard under a polynomial-time metric reduction using one count. With one compatible class supplied, counting the other classes is #P-hard by a parsimonious reduction and deciding whether there is a second is NP-hard by a many-one reduction. The reduction produces fibers in which all hidden adjacencies are strictly positive and rational, at the fixed physical frequency $s_0=(\log 2)^2$ in the calibration below. The full response has a rational encoding of polynomial bit size in a fixed known unit.
+
+Start with indexed positive binary integers $a_1,\ldots,a_m$, total $U$, and $1\le T_0\le U$. Add a distinct index of weight $T_0$ so the augmented total is $W=U+T_0$. Add two anchor labels of weights $B=2W+1$ and $C=B+W-2T_0$. Then $C\ge B>2W$. In the resulting $n=m+3$ labels the half-weight is $B+U$. Each balanced sign class has a unique representative positive on the designated $B$ label. Its positive side cannot contain the $C$ label, so it selects augmented indices of total $U$. Their complement in the augmented list has weight $T_0$. Such a complement either is the new singleton of weight $T_0$, which gives a known class $x_0$, or gives a subset sum on the original labels. This bijection also works when anchor weights coincide, since the labels are distinct.
+
+Fix $\lambda_0=\log 2$. Use one port with a unit attachment of conductivity and density one to each hidden vertex, zero grounds, $d=\nu=1$, and the fixed capacity $1/\lambda_0$ at every vertex. Let $K_{\rm cond}$ be the full conductivity adjacency including the attachments. The rational scaled vertex matrix and the exact encoded full response are
+
+$$
+N=\frac{M(s_0)}{\lambda_0}
+ = I+\frac53\operatorname{diag}(K_{\rm cond}\mathbf 1)-\frac43 K_{\rm cond},
+\qquad
+G_{\rm scaled}=\lambda_0 G_A(s_0)=(N^{-1})_{O,O}.
+$$
+
+Indeed $s_0/\lambda_0=\lambda_0$, and the unit density-to-conductivity ratio on every edge gives $\coth\lambda_0=5/3$ and $\operatorname{csch}\lambda_0=4/3$. The hidden diagonal of $N$ is $13/3$ with off-diagonal coefficient $-4/3$, giving $z=13/4$. The scale and the transcendental capacity are fixed exactly and are independent of the input. The edges, their lengths and densities, the grounds, and the scaled response have rational encodings.
+
+Let $P$ be the largest of the integer weights, $\eta=1/(4nP)$, $w=1/2$ and $g_0=\eta^2/(2(z+w))=2\eta^2/15$. For every balanced representative $x$ positive on the $B$ label use
+
+$$
+A_{pq}=\tfrac12,\qquad
+A_{ip}=\frac{1/n+\eta x_i}{2},\qquad
+A_{iq}=\frac{1/n-\eta x_i}{2},\qquad
+A_{ij}=\frac1n+g_0(x_{0,i}x_{0,j}-x_i x_j)\quad(i\ne j\text{ in }S).
+$$
+
+The links to $p,q$ are at least $3/(8n)$, and the sensor entries differ from $1/n$ by at most $2g_0P^2=1/(60n^2)$. Balance and common squares give degree one at every hidden vertex as in Theorem 10.1. The signed column is $\eta x/\sqrt2$, so the Schur correction on the sensors is $g_0xx^{\mathsf T}$. It cancels the change in the sensor block and all the other entries of $D$ are common. The reconstruction proof in Theorem 10.1 exhausts every compatible real adjacency via these signs. Hence all compatible classes have the same complete hidden support, so Betti is constant throughout the fiber.
+
+The reduction builds only the reference $A_0$ from $x_0$, whose denominators divide $8nP$. The matrix $Z=24nP N$ for this reference is integral, nonsingular, of order $n+3$, and has entries bounded in magnitude by $O(n^2P)$. Hadamard's bound gives $O(n(\log n+\log P))$ bits for its determinants and cofactors. Fraction-free elimination computes the scaled response as the appropriate submatrix of $24nP\operatorname{adj}(Z)/\det Z$ in polynomial time. All anchor weights have polynomial bit length, and the denominators of every realized adjacency divide $120n^2P^2$.
+
+For completeness, indexed #SUBSET-SUM with these restrictions is #P-hard parsimoniously. Encode a polynomial verifier circuit as a CNF with at most three literals per clause, with one variable for each gate, clauses for its equivalence to its inputs, and a unit clause forcing acceptance. Each witness has exactly one possible extension to the gate values. For each formula variable make two integers indexed by truth values, with digit $1$ in its own decimal column and, in each clause column, the number of literal occurrences made true by that value. Give each clause two additional integers with a single nonzero digit $1$ or $2$ in that clause column. Target digit $1$ in each variable column and $4$ in each clause column. There are no carries even in the sum of the whole list, since the respective totals are at most $2$ and $6$. A target subset chooses one truth value per variable. With $j$ true literal occurrences in a clause, the slack sum $4-j$ is representable exactly once for $j=1,2,3$ and is unavailable for $j=0$. The nonempty clauses ensure the target is at most the total digitwise. A forced variable can ensure there is at least one variable. The integers have polynomial binary length, and the same reduction gives NP-hardness of subset existence.
+
+Therefore the count including the known class is $1+\#\mathrm{SUBSET\text{-}SUM}(a,T_0)$ and the count excluding it is exactly $\#\mathrm{SUBSET\text{-}SUM}(a,T_0)$. Subtracting one from a single call gives the metric reduction for the total. Testing for a second class tests existence of an original solution. Supplying the rational reference preserves the hardness, and omitting it gives the response-only promise versions.
+
+In this unit-ratio calibration the fixed capacity matters. With rational positive capacities $m_i$ and rational grounds $g_i$, the scaled matrix would have the form $H(\lambda_0)$ with
+
+$$
+H(X)=X\operatorname{diag}(m)+\tfrac53\operatorname{diag}(K_{\rm cond}\mathbf 1)
+      -\tfrac43 K_{\rm cond}+X^{-1}\operatorname{diag}(g).
+$$
+
+For a port $o$ and measured sensor $i$ its conductivity $K_{{\rm cond},oi}$ is positive. The ratio $(H(X)^{-1})_{oi}/(H(X)^{-1})_{oo}$ has leading term $4K_{{\rm cond},oi}/(3m_i X)$ at infinity, by expanding the inverse about $X\operatorname{diag}(m)$. It is a nonconstant rational function with rational coefficients, defined at $\lambda_0$ by positive definiteness. Its value there is irrational because $\lambda_0$ is transcendental by Lindemann's theorem. Indeed a rational value would give a nonzero polynomial over the rationals vanishing at $\lambda_0$. A scalar change of units preserves the ratio.
+

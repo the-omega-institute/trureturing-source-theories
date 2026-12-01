@@ -1,0 +1,16 @@
+## 12. Source attribution and verification for §§10–11
+
+The common model, inverse, physical separation pair and two-family prior are from the manuscript through §9. [Theory #178](https://github.com/the-omega-institute/trureturing-source-theories/pull/178)
+
+The chain and cyclic arguments use the classical antichain and intersection bounds. The complexity proof gives a count-preserving verifier-to-subset-sum construction. The exact response construction uses integer-preserving elimination and the rationality observation uses Lindemann's theorem. [Sperner](https://doi.org/10.1007/BF01171114) · [Erdős–Ko–Rado](https://doi.org/10.1093/qmath/12.1.313) · [Katona](https://doi.org/10.1016/0095-8956(72)90054-8) · [Valiant](https://doi.org/10.1137/0208032) · [Cook](https://doi.org/10.1145/800157.805047) · [Karp](https://doi.org/10.1007/978-1-4684-2001-2_9) · [Bareiss](https://doi.org/10.1090/S0025-5718-1968-0226829-0) · [Lindemann](https://doi.org/10.1007/BF01446522)
+
+The candidate-count audit enumerated extremizers for $4\le n\le12$, checked the bound on 1,996 multisets of magnitudes, and verified full responses by exact rational elimination on the two frequency-specific families for $4\le n\le9$. It also replayed 210 anchor instances with 526 adjacency classes, including equal anchor weights and zero original solutions. The separate Gaussian checks covered 12 physical quadratic pairs at four frequencies each and eight sign pairs, including degree and margin tests, full physical responses, the two-frequency inverse, and detector and cross-link formulas. The Gaussian checks also exercised the adaptive relative entropy and detector sublevel formulas. The displayed arguments establish the uniform bounds and exact minimax statements.
+
+The retained local proof inputs have the following SHA-256 digests.
+
+- `exact-candidate-count-proof.txt` · `b63f233225f6bb98ad07ccc295c3a7ccda634cb247cc50c5f4a1ac07e003d0e4`
+- `candidate-count-audit.txt` · `3a04f833c0a6356066e5f15b165bcc380dcca1a510f66a95f571ee7fc8b4e388`
+- `candidate-count-audit-result.txt` · `363511bc3260120f5e9286d7743ea8e935c09e1b3ed142671aaf7d0281c81139`
+- `gaussian-proof.txt` · `b712e100cb1758a03b216f1e64bbf7cadd924922b5c81b2eb2101a7c13bcf3b0`
+- `gaussian-result.txt` · `df208a35e1842d5dcf1acb97fa05804d1be2fe2741d45f2e4cf7191ad66694ad`
+
