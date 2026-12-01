@@ -1,0 +1,98 @@
+**Definition 1.1 (The physical experiment).** Two unit-inertia rotors have
+angles $q_1,q_2 \in \mathbb T=\mathbb R/\mathbb Z$, momenta $p_1,p_2$ and
+Hamiltonian $H=(p_1^2+p_2^2)/2$. With $\omega=-d(p_1\,dq_1+p_2\,dq_2)$,
+diagonal rotations have momentum map $p_1+p_2$. Fix its value $P$ and
+write $\theta=q_1-q_2$ and $y=(p_1-p_2)/2$. The canonical one-form on the
+level is $(y+P/2)d\theta+P\,dq_2$, so quotienting the diagonal circle
+gives $d\theta\wedge dy$ and $H_P=y^2+P^2/4$. The angular velocities are
+$\dot q_i=p_i$. At inverse temperature $\beta>0$ and friction
+$\gamma_j>0$, the increments of $p_1,p_2$ due to the thermostat are
+opposite. Taking the increment of $p_1$ to be
+$-\gamma_j y\,dt+\sqrt{\gamma_j/\beta}\,dB_t$ gives
+
+$$
+d\theta=2y\,dt\pmod 1,\qquad
+dy=-\gamma_j y\,dt+\sqrt{\gamma_j/\beta}\,dB_t,\qquad
+\sigma^2=\frac1{2\beta}.
+$$
+
+Each run starts with an independent Haar relative angle and a Gibbs
+momentum $N(0,\sigma^2)$. There are two adjacent windows of physical
+length $\ell_j=c_0/\gamma_j$, where $c_0>0$ is fixed. At the boundary, let
+$Z=y_{\ell_j-}/\sigma$. The controller reads the first window and
+chooses $x\in[-\sqrt b,\sqrt b]$ for a fixed $b>0$. Apply impulses
+$(+\sigma x,-\sigma x)$ to $(p_1,p_2)$, then apply the arm's boundary
+rule. Arm $h=0$ replaces $y$ by an independent Gibbs draw at fixed
+$P$, with angle continuous. Arm $h=1$ continues the shifted trajectory.
+The impulse changes $H_P$ by $\sigma^2 W_i$, where
+
+$$
+W_i=x_i^2+2x_i Z_i,\qquad
+W_{\rm tot}=\sum_i W_i,\qquad Q=\sum_i x_i^2.                 \tag{1}
+$$
+
+The pre-reset energy difference is used in both arms. Since $\sigma^2>0$,
+strict positivity of $W_{\rm tot}$ is strict positivity of the total
+mechanical impulse work.
+
+The stationary OU covariance is $\sigma^2e^{-\gamma_j|t-s|}$. The
+unforced physical window increments are integrals of $2y$. Integrating
+on a square for the variance and on the two adjacent windows for
+the cross-covariance gives
+
+$$
+V_j=\frac{8\sigma^2}{\gamma_j^2}(c_0-1+e^{-c_0}),\qquad
+K_j=\left[\frac{2\sigma(1-e^{-c_0})}{\gamma_j}\right]^2 .
+\tag{2}
+$$
+
+Their covariance is $hK_j$. Their covariances with the pre-impulse $Z$
+are $\sqrt{K_j}$ and $h\sqrt{K_j}$ by integration up to and away from
+the boundary. The continued impulse contributes
+$2\sigma x\int_0^{\ell_j}e^{-\gamma_j s}\,ds=\sqrt{K_j}x$ to the second
+lift in arm 1. In arm 0 the Gibbs refresh removes that contribution.
+
+Put $L=1+\sqrt2$, $L'=1-\sqrt2=-1/L$, $\Delta=L-L'$ and $g=4\pi^2$.
+Fix $\kappa>0$ and choose $\gamma_j$ by $K_j=\kappa L^{-2j}$.
+For a positive design parameter $r_j$ as in Definition 2.1, the
+quadratic form of the reset covariance $\Sigma_j$ at a frequency
+$\xi=(m,n)^{\mathsf T}$ is
+
+$$
+\xi^{\mathsf T}\Sigma_j\xi=
+j\left[r_j L^{2j}(n-mL)^2+r_j^{-1}L^{-2j}(n-mL')^2\right].
+\tag{3}
+$$
+
+The vectors $(-L,1)$ and $(-L',1)$ are orthogonal. For large $j$
+the lesser eigenvalue of $\Sigma_j$ is
+$(1+(L')^2)j r_j^{-1}L^{-2j}$. Since $V_j=O(L^{-2j})$, the matrix
+$\Gamma_j=\Sigma_j-V_j I$ is positive definite, including throughout
+the specified moving tie. To realize it with actual position errors,
+draw $(N_1,N_2)\sim N(0,\Gamma_j)$ independently of the rotor. Draw a
+nondegenerate Gaussian $E_0$ independently of the pair and the rotor.
+Add errors
+$(E_0,E_0+N_1,E_0+N_1+N_2)$ to the three sampled positions, modulo one.
+Write $U$ for the initial noisy position and $Y_1,Y_2$ for the
+successive differences modulo one. The three positions and the
+triple $(U,Y_1,Y_2)$ determine each other. The independent initial Haar
+angle makes $U$ independent of all lifts, momenta and position errors.
+
+Writing $(T_1,T_2^0)$ for the unforced noisy lifts, $J$ for the two-by-two
+coordinate swap and $e_2=(0,1)^{\mathsf T}$, we have
+
+$$
+C_h=\operatorname{Cov}_h(T_1,T_2^0)=\Sigma_j+hK_jJ,\qquad
+v_h=\operatorname{Cov}_h\big((T_1,T_2^0)^{\mathsf T},Z\big)
+    =\sqrt{K_j}(1,h)^{\mathsf T}.
+\tag{4}
+$$
+
+For fixed $x$ the observed pair is
+$(T_1,T_2^0+h\sqrt{K_j}x)\bmod 1$. Its Gaussian lift, conditional on
+$Z=z$, has mean $v_h z+h\sqrt{K_j}x e_2$ and covariance
+$C_h-v_hv_h^{\mathsf T}$. The two arms have identical passive
+single-window marginals. In particular the interim readout $(U,Y_1)$
+has exactly the same law in both arms, independently of the available
+history. Its first-window density is independent of the action.
+

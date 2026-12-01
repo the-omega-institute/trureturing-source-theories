@@ -1,0 +1,31 @@
+**Theorem 3.1 (Sharp signed-work gains).** In Definitions 1.1, 1.2 and
+2.1, let $M_jw_j\to T$ for $0<T<\infty$. Take any sequence
+$\alpha_j>0$ with $\alpha_j\to0$. Put
+
+$$
+R(s)=\Phi(-\sqrt{s}/2),\qquad
+G(u)=R(cu)-R(du),\qquad
+u_*=\frac{4\log(d/c)}{d-c},
+$$
+
+where $\Phi$ is the standard normal distribution function. Then
+
+$$
+\begin{aligned}
+\lim_{j\to\infty}\frac{R_j^{\rm pass}-R_j^{\rm fb}}{\alpha_j}
+ &=\max_{0\le u\le T}G(u)=G(\min\{T,u_*\}),\\
+\lim_{j\to\infty}\frac{R_j^{\rm pass}-R_j^{\rm ind}}{\alpha_j}
+ &=G(T).
+\end{aligned}                                                \tag{8}
+$$
+
+The feedback coefficient is strictly larger exactly when $T>u_*$.
+For such $T$, $R_j^{\rm ind}-R_j^{\rm fb}
+=\alpha_j[G(u_*)-G(T)+o(1)]>0$ for all sufficiently large $j$.
+Both coefficients are attainable by physical policies with
+$\mathbb P_h(W_{\rm tot}>0)=\alpha_j$ for each $h$ in all sufficiently
+large rows. At exactly zero tolerance every feasible policy has only
+zero impulses almost surely in either arm for all sufficiently
+large $j$. Equality of the first-order coefficients for $T\le u_*$
+permits finite-row differences of order $o(\alpha_j)$.
+

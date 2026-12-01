@@ -1,0 +1,334 @@
+**Theorem 3.1 (Sharp signed-work gains).** In Definitions 1.1, 1.2 and
+2.1, let $M_jw_j\to T$ for $0<T<\infty$. Take any sequence
+$\alpha_j>0$ with $\alpha_j\to0$. Put
+
+$$
+R(s)=\Phi(-\sqrt{s}/2),\qquad
+G(u)=R(cu)-R(du),\qquad
+u_*=\frac{4\log(d/c)}{d-c},
+$$
+
+where $\Phi$ is the standard normal distribution function. Then
+
+$$
+\begin{aligned}
+\lim_{j\to\infty}\frac{R_j^{\rm pass}-R_j^{\rm fb}}{\alpha_j}
+ &=\max_{0\le u\le T}G(u)=G(\min\{T,u_*\}),\\
+\lim_{j\to\infty}\frac{R_j^{\rm pass}-R_j^{\rm ind}}{\alpha_j}
+ &=G(T).
+\end{aligned}                                                \tag{8}
+$$
+
+The feedback coefficient is strictly larger exactly when $T>u_*$.
+For such $T$, $R_j^{\rm ind}-R_j^{\rm fb}
+=\alpha_j[G(u_*)-G(T)+o(1)]>0$ for all sufficiently large $j$.
+Both coefficients are attainable by physical policies with
+$\mathbb P_h(W_{\rm tot}>0)=\alpha_j$ for each $h$ in all sufficiently
+large rows. At exactly zero tolerance every feasible policy has only
+zero impulses almost surely in either arm for all sufficiently
+large $j$. Equality of the first-order coefficients for $T\le u_*$
+permits finite-row differences of order $o(\alpha_j)$.
+
+### Proof of Theorem 3.1
+
+Fix a policy and condition on the full wrapped transcript and the
+independent seed in a fixed arm. On fixed transcript coordinates all
+actions are determined numbers, although the action functions may
+use the current first window. Given all latent $Z_i$, the density
+factors across runs into the conditional wrapped densities from (4)
+at those actions. In each run the first coordinate is drawn before
+the action and its conditional density given $Z_i$ is action-independent.
+This justifies the product by sequential sampling. The Haar positions
+have independent constant density. Integrating against the product
+standard normal measure $\nu^{M_j}$ normalizes each factor by the
+corresponding frozen-action marginal. Thus the posterior density of the
+latent vector relative to $\nu^{M_j}$ is $D_h=\prod_i d_{h,i}$, where
+$\int d_{h,i}\,d\nu=1$. Both the conditional and unconditional wrapped
+densities differ from one by at most $CA_j$ by the Fourier bound.
+Their ratio satisfies $|d_{h,i}-1|\le CA_j$ uniformly over the
+transcript and all real values of the latent coordinate.
+
+For a factor $d=1+v$ with $\int v\,d\nu=0$,
+$\int d^2\,d\nu\le1+Cw_j$ and $\int d^{-1}\,d\nu\le1+Cw_j$.
+The second inequality uses $1/(1+v)=1-v+v^2/(1+v)$.
+Since $M_jw_j$ is bounded, there is one constant $C_1$ with
+$\int D_h^2\,d\nu^{M_j}\le C_1$ and
+$\int D_h^{-1}\,d\nu^{M_j}\le C_1$ for every transcript and each arm.
+For any latent event $B$, Cauchy–Schwarz gives
+
+$$
+\nu^{M_j}(B)^2/C_1
+\le\mathbb P_h(B\mid\mathrm{transcript},\mathrm{seed})
+\le\sqrt{C_1\nu^{M_j}(B)}.                                    \tag{9}
+$$
+
+For the lower bound apply the inequality to
+$\sqrt{D_h}\,D_h^{-1/2}$ on $B$.
+
+With the actions fixed under the reference product measure, (1) has
+law $N(Q,4Q)$ if $Q>0$ and is exactly zero at $Q=0$. For $Q>0$ its
+reference positive probability is $\Phi(\sqrt Q/2)\ge1/2$ and its
+nonpositive probability is at most $e^{-Q/8}$. Applying (9) gives a
+conditional chance lower bound $1/(4C_1)$ on $Q>0$ and a conditional
+nonpositive probability at most $\sqrt{C_1}e^{-Q/16}$ there. Each arm
+of a feasible policy therefore satisfies
+
+$$
+\mathbb P_h(Q>0)\le4C_1\alpha_j,\qquad
+\mathbb P_h(Q>H)\le
+\frac{\alpha_j}{1-\sqrt{C_1}e^{-H/16}}                         \tag{10}
+$$
+
+for $H$ with positive denominator. The first inequality proves the
+assertion at exactly zero tolerance. The conditional comparison retains
+a multiplicative bound at arbitrary $\alpha_j$, including
+$\alpha_j\ll w_j$.
+
+
+For a posterior $p=\mathbb P(h=1\mid\text{prefix})$, define
+
+$$
+\phi_p(l)=\min(1-p,p e^l),\qquad
+B_p(s,l)=\mathbb E\phi_p(l+\sqrt{s}N-s/2),\qquad N\sim N(0,1).
+$$
+
+If $L_n$ is the exact log likelihood of $n$ continuation runs
+starting at $L_0=0$, the conditional Bayes error is
+$\mathbb E_0\phi_p(L_n)$. This follows by integrating the smaller
+of the two posterior-weighted likelihoods. The common first-window
+kernel contributes likelihood factor one. The same is true when the
+current first window is already fixed at the continuation prefix,
+and (7) remains uniform at that value.
+
+The functions $\phi_p$ are uniformly bounded by one and
+one-Lipschitz in $l$. The Gaussian semigroup satisfies
+$\partial_s B_p=(\partial_{ll}B_p-\partial_l B_p)/2$ and
+$\partial_s B_p\le0$. The latter follows by applying Jensen to
+the concave map $z\mapsto\min(1-p,pz)$ and the independent
+mean-one exponential likelihood increment. The same argument gives
+$B_p(\epsilon,l)\le\phi_p(l)$. Independent Gaussian increments also
+give
+
+$$
+|B_p(s+\epsilon,l)-B_p(s,l)|\le\sqrt\epsilon+\epsilon/2 .
+\tag{11}
+$$
+
+On a bounded time interval with lower endpoint $\epsilon\in(0,1]$,
+the spatial derivatives through order three are bounded by
+$C\epsilon^{-3/2}$, and the mixed derivative $\partial_{sl}$ and
+second time derivative are bounded by $C\epsilon^{-2}$.
+These bounds follow by integrating $\phi_p$ against the corresponding
+Gaussian kernel derivatives and using their $L^1$ norms.
+
+With $s_i=\epsilon+(n-i)d w_j$ and likelihood $L_i$ after $i$ runs,
+expand $B_p(s_{i+1},L_i+X)$ about $(s_i,L_i)$. Under arm 0 the
+conditional change, by (7), equals
+
+$$
+w_j(F(x^2)-d)\partial_s B_p(s_i,L_i)
+   +O\!\left(w_j(\rho_j+\sqrt{w_j})/\epsilon^2\right).
+\tag{12}
+$$
+
+The remainder follows from $\mathbb E|X|^3=O(w_j^{3/2})$ and from
+the second time and mixed terms of order $O(w_j^2+w_j^{3/2})$
+before the derivative bound. Condition first on the interim
+observation and action, then average when either is unrevealed.
+The leading term in (12) is nonnegative. Telescoping and (11)
+give a lower bound $B_p(ndw_j,0)-O(\delta_j)$ on the error of any
+continuation, where
+$\delta_j=(\rho_j+\sqrt{w_j})^{1/5}$ follows by choosing
+$\epsilon=(\rho_j+\sqrt{w_j})^{2/5}$. The comparison holds uniformly
+in $p$, histories and $n\le M_j$. For constant $x=\sqrt{q^\dagger}$
+the drift term vanishes, giving equality up to $O(\delta_j)$.
+For zero actions the same calculation with $c$ in place of $d$
+gives equality up to $O(\delta_j)$ with $B_p(ncw_j,0)$. Thus
+
+$$
+B_p(ncw_j,0)-B_p(ndw_j,0)+O(\delta_j)
+\tag{13}
+$$
+
+bounds the remaining improvement over the exact passive continuation
+and gives the actual improvement up to $O(\delta_j)$ for constant
+maximal-rate kicks.
+
+To evaluate (13), put $p=e^l/(1+e^l)$. Splitting the Gaussian
+likelihood integral at the posterior crossing $-l$ yields, for $s>0$,
+
+$$
+B_p(s,0)=(1-p)\Phi((l-s/2)/\sqrt{s})
+          +p\Phi((-l-s/2)/\sqrt{s}).
+$$
+
+The weighted normal densities of the two terms are equal at the
+crossing. Differentiating gives
+
+$$
+-\partial_sB_p(s,0)=
+\frac{\exp(-s/8-l^2/(2s))}{4\sqrt{2\pi s}\cosh(l/2)}.
+\tag{14}
+$$
+
+Integrating from $cu$ to $du$ shows that the gain at $u>0$ is maximized
+at $l=0$, strictly against every finite $l\ne0$. The endpoint priors
+$p=0,1$ have zero gain. At $p=1/2$ one has $B_{1/2}(s,0)=R(s)$, so
+the maximal gain is $G(u)$. The derivative for $u>0$ is
+
+$$
+G'(u)=
+\frac{\sqrt d\,e^{-du/8}-\sqrt c\,e^{-cu/8}}{4\sqrt{2\pi u}}.
+\tag{15}
+$$
+
+It is positive up to $u_*$ and negative after it. Continuity at zero
+gives the stated maximum on $[0,T]$.
+
+Now take a feasible rule, with the same action and trigger functions
+defined on each possible transcript and seed. Set $H_j=w_j^{-1/2}$.
+An auxiliary controller evaluates the original action requests on
+its own observations and stores the running sum of their squared
+sizes. It uses zero physical actions before the first request that
+would make the running sum exceed $H_j$. It executes that request
+and all later requests. Any internal record of the requested actions
+can be generated from the seed and the observations. The trigger
+fires before the corresponding second-window readout. On the
+original transcript the trigger event is exactly $Q>H_j$.
+
+Let $E$ be the event of making a first nonzero request at some run.
+The original and auxiliary laws have the same probability $p_h$
+of $E$ in arm $h$, because the physical prefix up to that request is
+passive in both. Their restrictions to $E^c$ coincide. Along each
+original transcript, the erased charges total at most $H_j\mathbf1_E$.
+The chain rule for relative entropy, applied to the kernels in (7)
+at those transcript coordinates, then gives
+
+$$
+D_{\rm KL}(P_h^{\rm orig}\Vert P_h^{\rm aux})
+    \le Cw_j H_j p_h .
+$$
+
+Here the laws include the seed and all window observations. For
+$p_h>0$, disintegrate on $E$ and $E^c$ and apply Pinsker on $E$.
+For $p_h=0$ the laws coincide. In either case (10) yields
+
+$$
+\|P_h^{\rm orig}-P_h^{\rm aux}\|_{\rm TV}
+ \le C p_h\sqrt{w_jH_j}
+ =O(\alpha_j w_j^{1/4})=o(\alpha_j).
+\tag{16}
+$$
+
+The localization on the common event $E$ preserves the factor
+$\alpha_j$ in the change of measure.
+
+By (10) and (16), the auxiliary trigger has probability at most
+$\alpha_j(1+o(1))$ separately under $h=0$ and $h=1$. Its stopped
+prefix, including the triggering first window, has the same
+measure as evaluating the trigger on a fully passive transcript.
+Indeed all second-window kernels strictly before the trigger are
+passive. On no trigger the two full transcript measures agree.
+Thus conditional on a trigger prefix there is a common posterior,
+and if $n$ runs remain including the trigger run, (13) gives conditional
+gain at most $G(nw_j)+O(\delta_j)$. The mixture mass of these
+prefixes is at most $\alpha_j(1+o(1))$. Integrating against it gives
+auxiliary gain at most
+$\alpha_j[\max_{0\le u\le T}G(u)+o(1)]$, since $M_jw_j\to T$.
+The mean of the two arm TV bounds in (16) bounds the difference
+of the optimal Bayes risks for the two transcript experiments,
+because the decision loss lies in $[0,1]$. This proves the
+unrestricted upper bound on gain, uniformly over feasible policies.
+
+For an observation-independent schedule, condition on the seed,
+which fixes all kicks and leaves the passive reference risk
+$R_j^{\rm pass}$ unchanged. On $Q=0$ the gain is zero. For
+$0<Q\le H_j$, the summed relative entropies to passive and Pinsker
+bound the conditional gain by $C\sqrt{w_jH_j}$, and the seed mass
+of these schedules is $O(\alpha_j)$ by (10). For $Q>H_j$ the seed
+mass is at most $\alpha_j(1+o(1))$, again by (10). Applying (13)
+from the equal prior bounds the conditional gain there by
+$G(M_jw_j)+O(\delta_j)$. This proves the independent upper bound
+in (8).
+
+To attain the two bounds, use a constant $x=\sqrt{q^\dagger}$ on
+each of $n_j$ activated runs and zero actions elsewhere. Use only
+a record independent of their momenta to decide activation.
+Conditional on activation, the $Z_i$ of those runs are independent
+standard normals in either arm. Therefore for
+$Q_j=n_jq^\dagger>0$ the exact positive-work probability on
+activation is $p_{Q_j}=\Phi(\sqrt{Q_j}/2)$ in both arms. With
+no activation the work is exactly zero. In all the constructions
+$n_jw_j$ has a strictly positive limit, so $Q_j\to\infty$ and
+$0<1-p_{Q_j}\le e^{-Q_j/8}$. Exact saturation requires
+activation probability $\alpha_j/p_{Q_j}$ in both arms.
+
+For $T\le u_*$ take $n_j=M_j$ and use an independent coin with
+that probability, for instance a threshold on the first Haar
+readout $U_1$. The coin is independent of the momenta in all runs.
+The initial posterior is $1/2$, and (13) gives gain
+$\alpha_j[G(T)+o(1)]$ relative to $R_j^{\rm pass}$.
+For the observation-independent optimum use the same construction
+for every $T>0$, with an external independent seed fixing the
+schedule before any observations.
+
+For feedback at $T>u_*$, let $t_*=T-u_*>0$ and take
+$k_j=\lfloor t_*/w_j\rfloor$ completed passive runs, followed
+by $n_j=M_j-k_j$ available runs. Compute the exact passive-prefix
+log likelihood $\Lambda_j$ by summing
+$\log(p_{1,j}^0(Y_{2,i}\mid Y_{1,i})/p_{0,j}^0(Y_{2,i}\mid Y_{1,i}))$
+over the completed runs. Under each fixed arm the passive
+per-run increments are independent, bounded by $C\sqrt{w_j}$,
+and have the moments (7). Their means sum to $(2h-1)ct_*/2+o(1)$
+and their variances sum to $ct_*+o(1)$. The Lindeberg central
+limit theorem gives
+
+$$
+\Lambda_j\ \xrightarrow{\rm law}\
+N\big((2h-1)ct_*/2,ct_*\big)\quad\text{in arm }h .
+\tag{17}
+$$
+
+At a fixed radius $e>0$ define
+$A_+=\{e/2<\Lambda_j<e\}$ and
+$A_-=\{-e<\Lambda_j<-e/2\}$. Both have probability bounded
+away from zero in both arms for large $j$. Exact likelihood
+tilting, $dP_1/dP_0=e^{\Lambda_j}$ on the prefix, gives positive
+imbalances $\Delta_+=P_1(A_+)-P_0(A_+)$ and
+$\Delta_-=P_0(A_-)-P_1(A_-)$ bounded below for this fixed $e$.
+Use acceptance weights
+
+$$
+a_+=\min(1,\Delta_-/\Delta_+),\qquad
+a_-=\min(1,\Delta_+/\Delta_-).
+$$
+
+Because $a_+\Delta_+=a_-\Delta_-$, the weighted mass
+$m_j=a_+P_h(A_+)+a_-P_h(A_-)$ is identical in both arms and
+bounded below for fixed $e$. From the grid $1,1/2,\ldots,1/j$,
+take the smallest radius $e_j$ for which both imbalances are
+positive and the resulting mass satisfies $m_j\ge2\alpha_j$.
+Every fixed grid radius qualifies eventually, so the chosen
+radii exist for large $j$ and tend to zero. This selection uses
+exact prefix probabilities at finite $j$, with (17) needed
+only for fixed radii.
+
+On $A_\pm$ activate with probability
+$a_\pm\alpha_j/(p_{Q_j}m_j)$, using an independent Haar readout
+as a uniform coin. The factor is at most one because
+$p_{Q_j}\ge1/2$ and $m_j\ge2\alpha_j$. For example $U_1$ in
+the passive prefix is independent of $\Lambda_j$ and of the
+future momenta. This construction makes each activation
+probability exactly $\alpha_j/p_{Q_j}$. The posterior on
+activation is uniformly $1/2+o(1)$ since
+$|\Lambda_j|\le e_j$ and the coin supplies a common likelihood
+factor. Also $n_jw_j\to u_*$. Comparing exact finite-row
+conditional risks after the same passive prefix gives gain
+$G(u_*)+o(1)$ on activation by (13) and continuity of $B_p(s,0)$.
+On the other branch the continuation is passive. The mixture
+gain is $\alpha_j[G(u_*)+o(1)]$, with exact work probabilities
+in both arms. Passive rules suffice for the finitely many rows
+before the constructions are feasible. This proves (8),
+attainment and the strict boundary. $\square$
+
+

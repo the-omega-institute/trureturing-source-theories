@@ -1,0 +1,108 @@
+**Lemma 2.2 (Uniform likelihood estimates at the interim readout).**
+For an action $x$ and $Y_1=t$, let $p_{h,j}^x(\,\cdot\mid t)$ be
+the conditional density of $Y_2$ on the normalized circle. There are
+constants $C,\lambda>0$ and a sequence $\rho_j\to0$ such that uniformly
+over $t$, $|x|\le\sqrt b$ and $h\in\{0,1\}$,
+
+$$
+\begin{aligned}
+|p_{h,j}^x-1|&\le CA_j,&
+|p_{h,j}^x-p_{h,j}^0|&\le CA_j|x|,&
+D_{\rm KL}(p_{h,j}^x\Vert p_{h,j}^0)&\le Cw_jx^2,\\
+|X|&\le C\sqrt{w_j},&
+\mathbb E_h X&=(2h-1)w_jF(x^2)/2+O(w_j\rho_j),&
+\mathbb E_h X^2&=w_jF(x^2)+O(w_j\rho_j),
+\end{aligned}                                                \tag{7}
+$$
+
+where $X=\log(p_{1,j}^x/p_{0,j}^x)$ and the expectations condition on
+the interim history and chosen action. One can take
+$\rho_j=A_j+e^{-\lambda j}+L^{-2j}$ for fixed $r$, including the
+exact tie. For a moving tie add
+$j^{-1}+|j\log(r_j/L)-\zeta|$.
+
+Proof. The substitution $z=(-L)^j(n-mL)$ is a bijection on
+$\mathbb Z[\sqrt2]$. Set $u_{\rm old}=(-L)^{-j}u$ and $v_{\rm old}=L^j v$.
+Then
+
+$$
+m=(v_{\rm old}-u_{\rm old})/\Delta,\qquad
+n=(L v_{\rm old}-L' u_{\rm old})/\Delta.
+$$
+
+The reset form is $j\mathfrak q_{r_j}(z)$, and
+$\sqrt{K_j}(|m|+|n|)\le C\sqrt{\mathfrak q_{r_j}(z)}$.
+The covariance corrections $2hK_jmn$ and $-K_j(m+hn)^2$ are each
+$O(\mathfrak q_{r_j}(z))$ uniformly. The moving design changes
+$j\mathfrak q_L(z)$ by $O(\mathfrak q_L(z))$. These observations
+also give positive definite conditional covariances for sufficiently
+large $j$.
+
+The nonzero integral norm $uv$ gives $\mathfrak q_r(z)\ge 2|uv|$,
+at least $4$ for nonunits. For a unit, multiply by a power of $L$ and
+a sign to arrange $1\le u<L$, $|v|\le1$. Writing the reduced unit as
+$n-mL$ gives $m=(v-u)/\Delta\in\{-1,0\}$. If $m=0$ the unit is 1.
+If $m=-1$ then $n=-1$, giving $\sqrt2$ of norm $-2$. Hence the units
+are precisely $\pm L^k$, on which
+$\mathfrak q_r(L^k)=2\cosh(\log r+2k\log L)$. Its minimum is at most
+$2\sqrt2$ for the given range and occurs precisely at the pairs in
+Definition 2.1 for the limiting fixed form. There is a positive gap
+$\delta$ to all other nonzero lattice points since bounded ellipses
+contain finitely many points.
+
+For a Gaussian lift with mean $\mathbf m$ and covariance $C_0$, the
+periodized density has Fourier coefficient
+$\exp(-g\xi^{\mathsf T} C_0\xi/2-2\pi i\,\xi^{\mathsf T}\mathbf m)$.
+This follows by partitioning Euclidean space into lattice translates
+and integrating the Gaussian characteristic function. For the
+unconditional and conditional covariances in (4), the sums of the
+nonconstant coefficients in absolute value, also with any fixed
+polynomial weight in the limiting form $\mathfrak q$, are $O(A_j)$.
+Indeed, factor out $e^{-g\mathfrak q(z)}$ from the bound
+$\exp[-g(j-C)\mathfrak q(z)/2]$. Sum that factor with the polynomial
+weight and bound the remaining exponent at $\mu$, or at $\mu+\delta$
+when the retained pairs are removed. The latter bound is
+$O(A_j e^{-\lambda j})$. Both bounds hold for arbitrary mean shifts,
+including every conditional $Z$ value.
+
+For the retained pair $\pm L^k$, the scaled reset amplitude is
+$a_{j,k}=\exp[-gj(\mathfrak q_{r_j}(L^k)-\mu)/2]$.
+At the moving tie, with $s=\log(r_j/L)$, the two values are
+$2\sqrt2\cosh(s)\pm2\sinh(s)$, with plus for $k=0$.
+This yields $a_{j,k}\to a_k$ with error
+$O(j^{-1}+|j s-\zeta|)$. The inverse frequency formulas give
+
+$$
+K_j mn\longrightarrow \kappa L L^{-2k}/\Delta^2,\qquad
+\sqrt{K_j}|n|\longrightarrow \sqrt\kappa\,L L^{-k}/\Delta
+$$
+
+with errors $O(L^{-2j})$. In particular the retained $n$ are eventually
+nonzero, with distinct absolute values at the tie.
+
+Integrating over the second coordinate therefore makes the common
+first-window density $f_1(t)=1+O(A_j e^{-\lambda j})$. The conditional
+density is the frozen-action joint density divided by $f_1(t)$.
+Sequential sampling gives this kernel also at $x$ chosen from the
+current first window. At fixed $t$, the leading coefficients of the
+conditional density difference in the $n$ modes are
+
+$$
+\frac{A_j a_{j,k}}{f_1(t)}
+  \big[\exp(-gK_j mn-2\pi i n\sqrt{K_j}x)-1\big]e^{2\pi i mt}
+$$
+
+and their conjugates. Orthogonality on the second circle eliminates
+all cross terms at each $t$. Squaring and integrating yields $w_jF(x^2)$
+up to the errors in (7). Differentiating the action phase inserts
+$2\pi |n|\sqrt{K_j}$, controlled by the weighted sum. This gives the
+density difference bound to $x=0$. The relative entropy bound follows
+by the integrated squared difference divided by $p_{h,j}^0$.
+In arm 0 the action leaves the observation kernel equal to the passive
+one exactly.
+
+Write $u_0=p_{1,j}^x/p_{0,j}^x-1$. It has conditional mean zero under
+arm 0 and second moment $w_j(F(x^2)+O(\rho_j))$. Use
+$\log(1+u_0)=u_0-u_0^2/2+O(|u_0|^3)$ under arm 0 and tilt by $1+u_0$
+under arm 1 to obtain the remaining estimates. $\square$
+
