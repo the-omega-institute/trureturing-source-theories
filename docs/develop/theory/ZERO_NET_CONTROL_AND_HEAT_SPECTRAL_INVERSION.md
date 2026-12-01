@@ -1845,3 +1845,126 @@ The physical contrast has weights $\alpha_i=\pi_iR(s_i)/(cT^3L_2^2)$. Since $B_0
 The ordinary proof is from lines 1–361 of `four-vertex-causal-gaussian-mass-window.proof.txt` (audited prefix SHA-256 `ab1dfa553c7c505e7a0a0c2723549c15b720e3d31016d634a2db5457d8418dff`). Independent mathematical review `6b0dc4d8175514cb3630ad77`, attempt 1, approved that prefix and checked the contrast endpoint. The proof draws on the uniform characteristic-polynomial estimates in §2 of `four-vertex-port-randomized-bounded-intercept.proof.txt` and the physical chord geometry in §1 of `four-vertex-positive-state-critical-risk/finite-horizon-mass-dual.txt`. Formal coverage remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Sharp causal recovery with at most three queries on a four-vertex mass window
+
+**Theorem 26.1 (Minimax risk for one, two or three causal queries).** Use the positive four-vertex reflected pair of §25. The vertices have unit mass, $M>0$, $0<\gamma\le M/256$, and $0<q\le\gamma^2/M$. Write $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$, and $P$ for the orthogonal projection onto $\mathbf 1^\perp$. For the physical Laplacian $L$ in either label, put $k(t)=e^{-tL}b$. The source temperature lies in $K=\{p\ge0:m_0\le\mathbf 1^\top p\le H\}$ with $H>0$ and $0\le m_0\le H$. A query at age $t_i\in[0,T]$, $T>0$, returns $Y_i=k(t_i)^\top p+e(t_i)+\sigma Z_i$, with $\sigma,\delta\ge0$ and a single Borel error curve $|e(t)|\le\delta$. The label, state and curve are fixed before the independent private seed. The standard Gaussians $Z_i$ are fresh at every query, including repeats, and independent of the seed. A policy may choose ages by arbitrary Borel rules based on that seed and earlier readings, and may stop at any time within its hard cap $N$. As in Theorem 25.1, $R_N$ is the minimax expected absolute error for the target $x^\top p$.
+
+Retain the definitions of Theorem 25.1. For $u_j=(-L)^jPb/j!$, let $n$ be the unit normal to $u_1,u_2$ in $\mathbf 1^\perp$, oriented by $c=n^\top u_3>0$. Set $h=MT$, $w=H-m_0$, $A=x^\top n$, $\mu=-b^\top n$, $\kappa=4\mu$, and $v=n+\mu\mathbf 1$. The quantities $A,c,\mu$ are positive and common to both labels. Write $J(y)=\max\{\sum_i(y_i)_+,\sum_i(-y_i)_+\}$. For a known label take $J_\ast=J(v)$, and for an unknown label take $J_\ast=\min\{J(v_+),J(v_-)\}$. Thus
+
+$$
+D=\min\{H/J_\ast,w/\kappa\},\qquad
+\xi=\frac{\delta+\sigma/\sqrt N}{cT^3}.
+$$
+
+In particular $\xi=0$ at $\delta=\sigma=0$.
+
+For all sufficiently small $h>0$ with an absolute threshold, both the known-label and the unknown-label experiments satisfy
+
+$$
+R_N\asymp H\quad(N=1,2),\qquad
+R_3\asymp\max\{D,\min(H,h\xi)\}.
+\qquad\text{(26.1)}
+$$
+
+The comparison constants are absolute and uniform over the positive couplings and the entire mass window. With exact readings, two queries have risk of order $H$ even at known positive mass. Three queries recover the target exactly at known mass and give risk of order $D$ at every positive mass width. Theorem 25.1 supplies exact recovery for all widths at zero noise with four queries and the matching noisy rates for $N\ge4$.
+
+**Proof.** Use the scaled Krylov coordinates of (25.3)–(25.4). Set $S=L|_{\mathbf 1^\perp}/M$, $a_0=Pb$, $a_j=(-S)^ja_0/j!$ for $j\ge1$, and $\bar c=c/M^3$. Let $W_j\in\mathbf 1^\perp$ for $0\le j\le2$ satisfy $a_i^\top W_j=\bar c\,\mathbf 1_{\{i=j\}}$ for $0\le i\le2$. The centered inverse bound after (25.3) gives $\|W_j\|_2\le C$. In the plus basis $(z_0,u,h_0)$ of §25, $a_0,a_1$ span the first two coordinates and $a_2^\top h_0=-\sqrt6\gamma q/(4M^2)$ has magnitude comparable to $\bar c$, with $h_0=(0,-1,0,1)/\sqrt2$. Thus $W_2=(\bar c/(a_2^\top h_0))h_0$ has a multiplier bounded in absolute value above and away from zero. Since $x^\top h_0=1/\sqrt7$, $|x^\top W_2|$ is bounded below. The corresponding minus vectors are the reflections of the plus vectors, with the same target pairings.
+
+For $s\in[0,1]$ define $E_j(s)=k(Ts)^\top W_j/(\bar c h^j)$ for $0\le j\le2$. Let $V_j$ be the full-space duals to $(b,a_1,a_2,a_3)$ with diagonal pairing $\bar c$, so $V_0=\bar c\mathbf 1$, $V_3=v$, and all four are bounded in $\|y\|_\ast=\max(\|y\|_\infty,|\mathbf 1^\top y|/\kappa)$. As in (25.4), put $B_j(s)=k(Ts)^\top V_j/(\bar c h^j)$. The uniform estimates in $C^2([0,1])$ are
+
+$$
+E_j(s)=s^j+O(h^{3-j})\quad(0\le j\le2),\qquad
+B_0=1,\qquad B_j(s)=s^j+O(h^{4-j})\quad(1\le j\le3).
+\qquad\text{(26.2)}
+$$
+
+Indeed, (25.3) gives the order-three characteristic recurrence for $(-S)^m a_0$. In the frame $(a_0,a_1,a_2)$ the powers $m=0,1,2$ have coordinates $e_0,e_1,2e_2$. In $(a_1,a_2,a_3)$ the powers $m=1,2,3$ have coordinates $e_1,2e_2,6e_3$. In either frame the recurrence bounds the coordinate norm of every subsequent power by $C_0 C_1^m$ for absolute constants. For each derivative of order $r\le2$, the term $(hs)^m/m!$ with $m\ge r$ has supremum at most $h^m/(m-r)!$. The two tails are consequently $O(h^3)$ and $O(h^4)$ in their respective frames before pairing with the scaled duals. The constant term of $k(Ts)$ is $b$, and $k(Ts)^\top\mathbf 1=1$ identically.
+
+At any two distinct nodes in $[0,1]$, apply the first Newton divided difference to the second row of the sampled $(E_0,E_1)$ matrix, keeping the first value row. For the columns $(1,s)$ the transformed rows are $(1,s_1)$ and $(0,1)$. The bounds (26.2) and the mean-value bound on divided differences give a uniformly small perturbation, and the transformed $E_2$ column is bounded. Thus $E_2$ interpolates in those columns with bounded coefficients $\ell_0,\ell_1$, uniformly even as the nodes coalesce. For the corresponding physical ages the centered direction
+
+$$
+d_2=W_2-h^2\ell_0W_0-h\ell_1W_1
+$$
+
+has zero response at both ages, $\|d_2\|_2\le C$, and $|x^\top d_2|\ge c_0>0$ for small $h$. Invertibility of the transformed block also gives rank two on the centered space.
+
+For three distinct nodes apply Newton divided differences of orders zero, one and two on the initial segments to $(B_0,B_1,B_2)$. The rows for $(1,s,s^2)$ are $(1,s_1,s_1^2)$, $(0,1,s_1+s_2)$ and $(0,0,1)$. A divided difference of order $r\le2$ is bounded by $\|f^{(r)}\|_\infty/r!$, so (26.2) again gives a uniformly invertible block and bounded interpolation coefficients $\ell_0,\ell_1,\ell_2$ for $B_3$. The direction
+
+$$
+d_3=V_3-\sum_{j=0}^2h^{3-j}\ell_j V_j
+$$
+
+has zero response at all three ages. Since $\|d_3-v\|_\ast=O(h)$ and $A=x^\top v\asymp1$ by §25, it satisfies $|x^\top d_3|\ge c_1>0$, $|\mathbf 1^\top d_3|\le C\kappa$, and $\|P d_3\|_2\le C$. The same block proves rank three on the full space. These rank conclusions and direction bounds require only distinctness of the ages.
+
+For the two-query lower bound, use the prior $p=(H/4)\mathbf 1+(H/64)u$ for $u$ uniform on the unit ball of $\mathbf 1^\perp$. This prior lies at mass $H$. For the three-query bound with $w>0$, use $u=(u_0,u_c)$ uniform on the Euclidean unit ball of $\mathbb R\oplus\mathbf 1^\perp$ and take
+
+$$
+m_c=(m_0+H)/2,\qquad p=\frac{m_c+(w/8)u_0}{4}\mathbf 1+\frac H{64}u_c.
+$$
+
+Both priors have strictly positive coordinates and lie in $K$. For the second, $[m_c-w/8,m_c+w/8]\subseteq[m_0,H]$ and $m_c-w/8\ge3H/8$. Write either prior as $p=p_\ast+L_bu$ on a unit ball $B_d$ with $d=3$ or $4$, using orthonormal coordinates on the parameter space. The first has $p_\ast=(H/4)\mathbf 1$ and $L_bu=(H/64)u$. The second has $p_\ast=(m_c/4)\mathbf 1$ and $L_b(u_0,u_c)=(w/32)u_0\mathbf 1+(H/64)u_c$. In each case $L_b$ is invertible onto the corresponding linear space of physical variations. Fix one physical label and choose the prior independently of the seed.
+
+In the exact experiment replay each repeated age using its first exact answer. Upon stopping, pad to two or three distinct ages using the first unused entry of a fixed enumeration of $T$ times the rationals in $(0,1)$, and ignore the padding in the estimate. Equality of ages is a Borel test, and the bounded policy length and countable padding choices make the transformed policy Borel in the seed and answers. Each resulting prefix has full row rank, since its rows can be extended to the appropriate number of distinct ages and $L_b$ parametrizes the relevant physical space.
+
+For a fixed seed and a numerical prefix $y=(y_1,\ldots,y_j)$, form the matrix $A_j$ with rows $k(t_i)^\top L_b$ and the vector $b_j$ with entries $y_i-k(t_i)^\top p_\ast$. Here each $t_i$ is evaluated on its earlier numerical prefix. The set of parameters realizing this prefix is exactly $\mathcal S_j=B_d\cap\{u:A_ju=b_j\}$, because any parameter satisfying the equations produces the given prefix by induction on its answers. Define
+
+$$
+G_j=A_jA_j^\top,\quad
+u_j^\star=A_j^\top G_j^{-1}b_j,\quad
+Q_j=I-A_j^\top G_j^{-1}A_j,\quad
+r_j^2=1-\|u_j^\star\|_2^2.
+$$
+
+The empty prefix has $u_0^\star=0$, $Q_0=I$, $r_0=1$, $\det G_0=1$, and $\mathcal S_0=B_d$. On the set $r_j^2>0$, the section is a ball of radius $r_j$ about $u_j^\star$ in $u_j^\star+\ker A_j$. Choose an orthonormal frame $F_j$ of $\ker A_j$ by Gram–Schmidt on the first lexicographically independent $(d-j)$-tuple of projections $Q_je_i$ of coordinate vectors. Positive Gram minors give Borel selection sets. With $\zeta$ uniform on $B_{d-j}$, take the law of $u_j^\star+r_jF_j\zeta$ as the kernel and any fixed probability measure on $B_d$ off the positive-radius set. Matrix inversion, the finite frame selection, and integration over a fixed unit ball give joint Borel measurability in the seed and prefix.
+
+To verify the kernel, condition on a positive-radius prefix of length $j-1$ and assume its section is uniform. The next age is fixed on that section. The next affine response has tangential gradient $Q_{j-1}L_b^\top k(t_j)$ of norm $\lambda_j>0$ by full row rank. Fubini in coordinates along the unit tangential gradient and perpendicular to it gives the next answer's conditional Lebesgue density
+
+$$
+\frac{\operatorname{vol}_{d-j}(\mathcal S_j)}
+{\lambda_j\,\operatorname{vol}_{d-j+1}(\mathcal S_{j-1})}.
+\qquad\text{(26.3)}
+$$
+
+Here volumes are Euclidean in the corresponding affine spaces and the density is zero outside the section's projected support. The two boundary values have probability zero. At almost every next answer the conditional law is uniform on $\mathcal S_j$. This proves the disintegration by induction from the uniform law on $B_d$. The Gram determinant satisfies $\det G_j=\lambda_j^2\det G_{j-1}$ by orthogonalizing the new row against the preceding ones. Multiplying (26.3) yields the following version of the Lebesgue density of the numerical prefix for each fixed seed.
+
+$$
+\frac{\operatorname{vol}_{d-j}(\mathcal S_j)}
+{\operatorname{vol}_d(B_d)\sqrt{\det G_j}}.
+\qquad\text{(26.4)}
+$$
+
+The density in (26.4) is zero on empty or degenerate sections. The determinant factor is constant on the frozen fiber and cancels upon normalizing the fiber measure. The conditional density of the parameter with respect to Euclidean volume on the fiber is $1/\operatorname{vol}_{d-j}(\mathcal S_j)$. The slicing argument freezes the next row on each preceding section, so it applies to discontinuous Borel age rules.
+
+Every prior draw in the radius-$1/2$ ball belongs to a terminal section whose nearest point to the origin has norm at most $1/2$. Thus the terminal radius is at least $\sqrt3/2$ with probability at least $2^{-d}$. The direction $d_2$ lifts to a vector in $\ker A_2$ of norm at most $C/H$. For $w>0$, the direction $d_3$ lifts to a vector in $\ker A_3$ with components $8\mathbf 1^\top d_3/w$ and $64Pd_3/H$, hence norm at most $C(\kappa/w+1/H)\le C'/D$. Here $J_\ast$ is bounded above and away from zero. Indeed, $\|y\|_2/2\le J(y)\le2\|y\|_2$, and $\|v\|_2$ is bounded with $\|Pv\|_2=1$ in both labels. By the target pairings of $d_2,d_3$, the absolute target slope on the terminal fiber is at least a constant times $H$ or $D$, respectively. The terminal section in either case is an interval. If its radius is $r$ and its absolute target slope is $s_\mathrm{tar}>0$, the conditional probability of absolute error at most $\varepsilon$ for any history-measurable estimate is at most $\min\{1,\varepsilon/(r s_\mathrm{tar})\}$. On the positive-probability large-radius event, choose $\varepsilon$ to be a sufficiently small absolute constant times $H$ or $D$ and integrate over the histories and independent seed. The resulting Bayes risk is a lower bound for the supremum risk over the same fixed prior support, yielding $R_2\gtrsim H$ and the width term $R_3\gtrsim D$. At $w=0$ the width term is zero. The one-query lower bound follows by inclusion of the policy classes.
+
+These lower bounds carry over to the noisy experiment by using $e=0$. An exact controller can simulate any such noisy policy using independent artificial Gaussians as part of its seed. For each original query it adds fresh noise to the exact baseline, including when that exact baseline comes from the cache for a repeated age. The controller uses at most the original hard cap of exact calls and reproduces the noisy policy's law. For the unknown-label lower bounds, the supremum contains the fixed physical label. For each known label the same proof uses that label's physical prior and the corresponding directions.
+
+For the remaining noisy lower term at $N=3$, take the centered physical chord from $He_1$ to $He_3$, with midpoint $p_c$ and unit direction $h_0$. Its length is $L_q=H/J(h_0)=\sqrt2 H$, its mass is $H$ throughout, and its target slope is $1/\sqrt7$. In either label put $g(t)=k(t)^\top h_0$ and $G=\max_{0\le t\le T}|g(t)|$. The first two centered Krylov pairings vanish, the quadratic pairing is nonzero, and (26.2) applied to $W_2$ gives $0<G\le C\bar c h^2$. A scalar bias $|\beta|\le\delta/G$ defines the fixed admissible curve $e(t)=\beta g(t)$ before the seed.
+
+Use the scalar simulation of (25.8) for the chord coordinate $a\in[-L_q/2,L_q/2]$. Given $X=a+\beta+\sigma Z/(\sqrt3 G)$, form
+
+$$
+W_i'=X+(\sigma/G)(U_i-\overline U),\qquad i=1,2,3,
+$$
+
+where the $U_i$ are independent standard Gaussians independent of $X$, and $\overline U$ is their mean. For a fixed input the $W_i'$ are independent Gaussians of mean $a+\beta$ and variance $\sigma^2/G^2$, since the residual covariance complements the common mean covariance. At $\sigma=0$ they are constants. After the policy selects its next age $t_i$, return
+
+$$
+k(t_i)^\top p_c+g(t_i)W_i'
++\sigma\sqrt{1-g(t_i)^2/G^2}\,U_i',
+$$
+
+with fresh independent standard Gaussians $U_i'$. The variables for this reply are independent of the preceding history at each fixed input. The conditional mean and variance match the physical reply, with fresh noise even at repeated ages and with unused variables discarded at stopping. Hence the scalar risk with bias bound $\delta/G$ and noise standard deviation $\sigma/(\sqrt3 G)$, times the chord's target slope, lower-bounds the causal risk.
+
+For bias bound $B$ and scalar noise standard deviation $s$, opposite coordinates of magnitude $\min(L_q/2,B)$ can be given identical means with opposite biases. With zero bias and $s>0$, use opposite coordinates of magnitude $a_\ast=\min(L_q/2,s)$. Their normal densities have overlap $2\Phi(-a_\ast/s)\ge2\Phi(-1)$, where $\Phi$ is the standard normal distribution function, so their equal-prior absolute loss is at least $2a_\ast\Phi(-1)$. The larger of the applicable two lower bounds is at least an absolute constant times $\min(L_q,B+s)$, including when $s=0$ or $B=0$. With $cT^3=\bar c h^3$, this gives $R_3\gtrsim\min(H,h\xi)$. Together with the width bound it proves the maximum in (26.1).
+
+For the three-query upper bound use the fixed normalized nodes $0,1/2,1$. The matrix $F$ of sampled $E_0,E_1,E_2$ is uniformly invertible by (26.2) and the fixed Vandermonde matrix. Write $Pp=\sum_{j=0}^2\theta_j W_j$ and subtract $m_c/4$ from each reading. Apply $F^{-1}$ and divide coordinate $j$ by $\bar c h^j$ to recover an estimate of $\theta_j$. The deterministic error vector has norm at most $\sqrt3\delta$ and the Gaussian error vector has expected norm at most $\sqrt3\sigma$. Using the bounded $W_j$, their contribution to expected Euclidean error is bounded by $C(\delta+\sigma/\sqrt3)/(\bar c h^2)=Ch\xi$.
+
+The stationary error is the constant column times $(\mathbf 1^\top p-m_c)/4$. By $E_0=1+O(h^3)$ and the uniform inverse bound, the constant column satisfies $F^{-1}\mathbf 1=e_0+O(h^3)$ in the three sampled coordinates. Division by $\bar c h^j$ for $j\le2$ therefore gives a vector of norm at most $C/\bar c$. The contribution to the reconstructed centered state is at most $Cw/\bar c$. Take $x^\top$ of the reconstruction, since $x^\top\mathbf 1=0$. For an unknown label use common plus coordinates. The reflection fixes $b,x,\mathbf 1$ and carries a minus state to a state with the same target and mass, so the same estimator and error bounds apply. The inverse yields a real target estimate for every data vector.
+
+The midpoint of the target range has error at most $CH$ for every query cap. With the inverse this yields $R_3\le C\min(H,w/\bar c+h\xi)\le C'\max\{D,\min(H,h\xi)\}$, since $\kappa\asymp\bar c$ by (25.3) and $J_\ast\asymp1$. At known mass and zero noise the fixed three-node inverse is exact. The midpoint estimate also gives the claimed upper bound for $N=1,2$.
+
+The ordinary proof is from *proof-revised.txt* dated 1 December 2026 (SHA-256 09be377cab965646968f234791275262c551ffeaf61ebd66238ca8c08b174b9f). The independent *audit.txt* (SHA-256 dace43676bfbcf0a4b9ec8b2222823cbe708553161c070738a321da804131ccb) verifies the uniform estimates and supplies the adaptive disintegration used in (26.3)–(26.4). The physical graph, exact parameter definitions and scalar chord simulation come from §25 at the Theory #133 merge. Formal coverage of Theorem 26.1 remains outstanding. [Published §25](https://github.com/the-omega-institute/trureturing-source-theories/blob/3d62d79eb6020ece5e594b363af09f7d568c6c11/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#25-causal-gaussian-recovery-on-a-four-vertex-mass-window) · [Theory PR #133](https://github.com/the-omega-institute/trureturing-source-theories/pull/133)
+
+## 追加锚（本行以下为增补区）
