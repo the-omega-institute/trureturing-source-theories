@@ -1,0 +1,53 @@
+## 4. Sources and exact reproduction
+
+- *Literature-attested.* Tom Meyerovitch and Aidan Young, *Rationality
+  and computability of the covering radius for sofic shifts*,
+  arXiv:2603.21449v1, §4 Eq. (6) and §6 Question 6.1 supply the
+  offline value and the exact computation question.
+  [Eq. (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+  [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+- *Repo-derived background.* *Closed survival for quadratic vector
+  step skews*, Prop. 2.1 and §§3–6, supplies cut classes, the
+  piecewise affine transfer construction and closed-lift context.
+  The pinned source is commit `ff613f80c9458fd379b983cd6956da2937ea05b7`,
+  SHA-256 `058854b5fbafd783c93e8daee2405ede07913c9dfc77c2957e5770aad69adf81`.
+  [Pinned Theory source](https://github.com/the-omega-institute/trureturing-source-theories/blob/ff613f80c9458fd379b983cd6956da2937ea05b7/docs/develop/theory/MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)
+- *Repo-derived result.* Theorem 2.1 and the examples come from
+  the December 1 weighted-strip proof `proof.txt`, SHA-256
+  `b9bdf9b1b7a6e0bd6799025e9f09db68c40ed5f82ef8167ebe040013f3f5aa74`.
+  The three-loop construction comes from the companion
+  `q61-nonzero-jump-class-20261201/proof.txt`, SHA-256
+  `2d3472b4c85a0852939938f10cfe0e74e9369df2b038051c591cc00375c772c3`.
+  The weighted-strip architecture and exact-test reviews approved
+  this scope. The quality review found a constructor defect in the
+  replay's handling of single-pass iterables. The proof bytes and
+  theorem hypotheses were preserved in the repair.
+
+Run `python3 -B -u replay.py` from the directory containing
+`replay.py`. The fixed standard-library script has SHA-256
+`206ff78381fa8e6cbef921b4f24a4ded34573d85fe2f0690f77b4a2cc3b8d236`.
+Python 3.9.6 reproduced the eight rows and performed 13,620 exact
+Alice-word and initial-lift comparisons through horizon four.
+Each comparison enumerates every complete Bob walk and checks both
+endpoint costs. The two strict-witness searches give
+$(3-\sqrt2)/10$ from a cap cycle and $(1+2\sqrt2)/20$ from a
+generic rotation word with a connector. Exact replay output is
+`exact-replay.log` alongside this manuscript, SHA-256
+`f683104a3982b46de14eb82c830e7daf81d3cdbabc13ecdedae3c02273287dda`.
+
+The iterator check uses $U=h=L=1$ and one vertex with two loops of
+zero common reward, at $\alpha=\sqrt2-1$ and $\alpha-1$. The list
+and one-shot iterator agree on the materialized edges, guard cuts,
+gain and fee extrema, mean, and full solve result. Both give
+$V=\mu=0$. A separate exact audit checked the reset search without
+a profitable one-edge self-loop. Take two Alice vertices,
+$U=3/2+\sqrt2/10$, $h=2/3$, $\alpha=\sqrt2/2$ and $L=1$.
+Every ordered vertex pair has the displacements
+$\alpha-2,\alpha-1,\alpha$ with zero common reward. Add reset-only
+edges $0\to1$ of displacement $U+1$ and $1\to0$ of displacement
+$-U-1$, each of reward $1$. The literal alternating resets give
+rate $2/3$, an upper bound edge by edge, and the original
+offline minimum on the alternating word from the physical center
+is $2n/3-c$. Here $\mu=0$ and $V=2/3$. The exact audit checked
+physical horizons through $16$ via the two endpoint-score recurrence.
+

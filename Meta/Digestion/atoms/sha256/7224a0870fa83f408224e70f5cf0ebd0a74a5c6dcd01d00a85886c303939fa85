@@ -1,0 +1,23 @@
+- *Literature-attested.* Tom Meyerovitch and Aidan Young, *Rationality
+  and computability of the covering radius for sofic shifts*,
+  arXiv:2603.21449v1, §4 Eq. (6) and §6 Question 6.1 supply the
+  offline value and the exact computation question.
+  [Eq. (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+  [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+- *Repo-derived background.* *Closed survival for quadratic vector
+  step skews*, Prop. 2.1 and §§3–6, supplies cut classes, the
+  piecewise affine transfer construction and closed-lift context.
+  The pinned source is commit `ff613f80c9458fd379b983cd6956da2937ea05b7`,
+  SHA-256 `058854b5fbafd783c93e8daee2405ede07913c9dfc77c2957e5770aad69adf81`.
+  [Pinned Theory source](https://github.com/the-omega-institute/trureturing-source-theories/blob/ff613f80c9458fd379b983cd6956da2937ea05b7/docs/develop/theory/MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)
+- *Repo-derived result.* Theorem 2.1 and the examples come from
+  the December 1 weighted-strip proof `proof.txt`, SHA-256
+  `b9bdf9b1b7a6e0bd6799025e9f09db68c40ed5f82ef8167ebe040013f3f5aa74`.
+  The three-loop construction comes from the companion
+  `q61-nonzero-jump-class-20261201/proof.txt`, SHA-256
+  `2d3472b4c85a0852939938f10cfe0e74e9369df2b038051c591cc00375c772c3`.
+  The weighted-strip architecture and exact-test reviews approved
+  this scope. The quality review found a constructor defect in the
+  replay's handling of single-pass iterables. The proof bytes and
+  theorem hypotheses were preserved in the repair.
+

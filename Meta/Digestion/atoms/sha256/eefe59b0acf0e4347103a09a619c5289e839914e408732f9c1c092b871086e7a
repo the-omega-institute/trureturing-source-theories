@@ -1,0 +1,81 @@
+## 3. Examples and certificate boundary
+
+For all examples in the table take $h=1$ and recover $f_0,f_1$ as
+$g_e\pm D_e/2$. Put $\alpha=\sqrt2-1$ unless otherwise indicated.
+In the two-vertex examples the two displacements $\alpha,\alpha-1$
+occur on every ordered pair. The affine family has $U=3/2$, $L=2$
+and $g_e=2+tD_e$. The first non-affine family has $U=1$, $L=3$ and
+reward matrices $k[[-2,0],[-2,1]]$ and $k[[0,-2],[0,-2]]$, with
+rows indexing the source. The non-affine tie replaces these
+matrices by $D_e/4+[[0,0],[-1,1/8]]$ and
+$D_e/4+[[0,-1],[0,-1]]$, adding the scalar to each entry.
+
+| Fixture | $\mu$ | $V$ | Exact diagnostic |
+| --- | --- | --- | --- |
+| Affine $t=1/4$ | $2$ | $2$ | Zero cycle supremum with strictly losing actual reset cycles |
+| Affine $t=1/2$ | $2$ | $2$ | Attained upper reset tie |
+| Affine $t=1$ | $2$ | $(3+\sqrt2)/2$ | Positive reset cycle, duration cap $93$ |
+| Non-affine $k=1/32$ | $(3-2\sqrt2)/32$ | $(3-2\sqrt2)/32$ | Zero cycle supremum with strictly losing actual reset cycles |
+| Non-affine $k=1/2$ | $(3-2\sqrt2)/2$ | $(2-\sqrt2)/2$ | Same supports, positive reset cycle, duration cap $93$ |
+| Non-affine tie | $(3-2\sqrt2)/8$ | $(3-2\sqrt2)/8$ | Literal upper-loop reset attains the tie |
+| Three loops with advance coefficient $3$ | $3-2\sqrt2$ | $(5-3\sqrt2)/2$ | Class sums $-1,1$, duration cap $88$ |
+| Endpoint-only and reset-only edges | $0$ | $0$ | The literal contact raises the one-edge closed maximum |
+
+For affine $t=1/4$, the reward is at most $2+(z'-z)/4$ with strict
+inequality at every overshoot. For any periodic word of length $n$,
+its nonzero total displacement forces mean absolute overshoot per
+period at least $|\sum_e D_e|$ in the long run. Its rate is at most
+$2-|\sum_eD_e|/(4n)<2$. From the physical start one can instead
+follow the irrational rotation in $[0,1)$, attaining rate $2$ and
+giving infinitely many distinct physical score differences.
+
+For $k=1/32$, the largest cycle mean of the original $g$-weights
+is $k>\mu$. The two single-letter loops of weights $k$ at
+$D_e=\alpha$ and $0$ at $D_e=\alpha-1$ force respectively
+$t\ge2k$ and $t\le\mu/(1-\alpha)$ in any bound
+$g_e\le\mu+tD_e+\phi(\operatorname{src}e)-\phi(\operatorname{dst}e)$.
+These inequalities are incompatible. In order $(A,0),(A,1),(B,0),(B,1)$
+the cap matrix scaled by $32$ has rows
+$(0,-2,-2,1),(-1,-3,-3,0),(1,-1,-1,2),(-1,-3,-3,0)$.
+The scaled boundary potential $(1,0,2,0)$ bounds each entry by
+source minus target. To check strict loss for actual reset cycles,
+write $O$ for total absolute overshoot. A positive $a$-edge
+immediately after a $b$-edge can be charged to that preceding
+edge, so common reward is at most $k(\#aa+1)$, with letters for
+$\alpha,\alpha-1$. The adjacent pair difference $\#aa-\#bb$
+differs from $\#a-\#b$ by at most one. Also
+$|\alpha n-\#b|\le1+O$ and $\#bb\le O/(1-2\alpha)$.
+Hence clipped reward is at most
+$n\mu+4k-(1/2-2k-k/(1-2\alpha))O$, with positive coefficient
+of the loss. Repeating a strict-reset cycle forces rate below
+$\mu$. The physical rotation in $[0,1)$ gives infinitely many
+distinct score differences. The non-affine tie also has
+$V<\lambda=(2\sqrt2-1)/8$, where $\lambda$ is the largest
+cycle mean of $g$.
+
+The three-loop input has $U=\sqrt2$, $L=4$, advance
+$a_3=3\sqrt2-4$ and $(D_e,g_e)$ equal to
+$(a_3-1,0),(a_3,0),(a_3+1,1)$. Its positive loop is available
+in the open phase interval $(0,\sqrt2-1-a_3)$ and each such
+bonus can be collected by returning to row zero on the next
+step. The two jumps are in distinct rotation classes. The contact
+control has one vertex, $U=\sqrt2$, $L=4$, and displacements
+$\alpha-1,\alpha,\sqrt2$ with rewards $D_e/4$, together with a
+reset-only loop of displacement $-5/2-2\sqrt2$ and reward $-1$.
+
+Full Boolean support alone is insufficient for the certificate.
+For the affine $t=1/4$ input, subtract $1$ from the reward of every
+edge changing Alice vertex. The two-step products keep all their
+generic support but have a nonzero additive minor. The supported
+theorem uses the full weighted rectangle on open cells and literal
+closed inequalities at singleton phases. To see why a literal head
+admits arbitrarily long no-clipping prefixes, approach its position
+by generic positions. For each fixed horizon extract a constant
+word along a subsequence and pass to the limit in the closed guards.
+Both the
+proof and the replay allow positive fractional coefficients of
+$\sqrt2$, arbitrary quadratic widths, and reset-only displacements
+outside the common class. Searching over $L$ terminates on positive
+certificate instances. The unrestricted Question 6.1 is outside
+the resulting claim.
+

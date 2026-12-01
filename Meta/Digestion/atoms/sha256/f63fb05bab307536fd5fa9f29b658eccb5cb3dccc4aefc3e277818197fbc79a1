@@ -1,0 +1,6 @@
+- *Repo-derived background.* *Closed survival for quadratic vector
+  step skews*, Prop. 2.1 and §§3–6, supplies cut classes, the
+  piecewise affine transfer construction and closed-lift context.
+  The pinned source is commit `ff613f80c9458fd379b983cd6956da2937ea05b7`,
+  SHA-256 `058854b5fbafd783c93e8daee2405ede07913c9dfc77c2957e5770aad69adf81`.
+  [Pinned Theory source](https://github.com/the-omega-institute/trureturing-source-theories/blob/ff613f80c9458fd379b983cd6956da2937ea05b7/docs/develop/theory/MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)

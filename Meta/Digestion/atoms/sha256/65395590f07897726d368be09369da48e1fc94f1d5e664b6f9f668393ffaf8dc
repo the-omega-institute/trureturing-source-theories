@@ -1,0 +1,22 @@
+## 3. Examples and certificate boundary
+
+For all examples in the table take $h=1$ and recover $f_0,f_1$ as
+$g_e\pm D_e/2$. Put $\alpha=\sqrt2-1$ unless otherwise indicated.
+In the two-vertex examples the two displacements $\alpha,\alpha-1$
+occur on every ordered pair. The affine family has $U=3/2$, $L=2$
+and $g_e=2+tD_e$. The first non-affine family has $U=1$, $L=3$ and
+reward matrices $k[[-2,0],[-2,1]]$ and $k[[0,-2],[0,-2]]$, with
+rows indexing the source. The non-affine tie replaces these
+matrices by $D_e/4+[[0,0],[-1,1/8]]$ and
+$D_e/4+[[0,-1],[0,-1]]$, adding the scalar to each entry.
+
+| Fixture | $\mu$ | $V$ | Exact diagnostic |
+| --- | --- | --- | --- |
+| Affine $t=1/4$ | $2$ | $2$ | Zero cycle supremum with strictly losing actual reset cycles |
+| Affine $t=1/2$ | $2$ | $2$ | Attained upper reset tie |
+| Affine $t=1$ | $2$ | $(3+\sqrt2)/2$ | Positive reset cycle, duration cap $93$ |
+| Non-affine $k=1/32$ | $(3-2\sqrt2)/32$ | $(3-2\sqrt2)/32$ | Zero cycle supremum with strictly losing actual reset cycles |
+| Non-affine $k=1/2$ | $(3-2\sqrt2)/2$ | $(2-\sqrt2)/2$ | Same supports, positive reset cycle, duration cap $93$ |
+| Non-affine tie | $(3-2\sqrt2)/8$ | $(3-2\sqrt2)/8$ | Literal upper-loop reset attains the tie |
+| Three loops with advance coefficient $3$ | $3-2\sqrt2$ | $(5-3\sqrt2)/2$ | Class sums $-1,1$, duration cap $88$ |
+| Endpoint-only and reset-only edges | $0$ | $0$ | The literal contact raises the one-edge closed maximum |

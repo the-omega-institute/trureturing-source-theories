@@ -1,0 +1,34 @@
+## 1. The offline game and the certificate
+
+Let $K=\mathbb Q(\sqrt2)$. Alice's graph $H$ is a finite primitive
+directed multigraph with vertex set $A$. Bob has two states and all four
+directed transitions, including loops. Alice chooses an entire $n$-edge
+walk and Bob then minimizes its total cost over Bob walks with both
+endpoints free. The cost when Alice uses $e$ and Bob goes from $i$ to $j$
+is $f_i(e)+c\mathbf1_{i\ne j}$, with $f_i(e),c\in K$ and $c>0$.
+Write $A_n$ for Alice's maximum of these minima and $V=\lim_n A_n/n$.
+
+Given a spatial unit $h\in K_{>0}$, write $U=2c/h$,
+$D_e=(f_0(e)-f_1(e))/h$ and $g_e=(f_0(e)+f_1(e))/2$. Assume $U\ge1$.
+There is a supplied common advance $\alpha=a+b\sqrt2\in(0,1)$ with
+$a,b\in\mathbb Q$ and $b>0$. Every edge with $|D_e|\le U$ satisfies
+$D_e\in\mathbb Z+\alpha$. This includes edges with $|D_e|=U$ that
+are feasible without clipping only at one endpoint. Edges with
+$|D_e|>U$ have arbitrary $D_e,g_e\in K$ and remain in the game.
+
+Let $R\theta=\{\theta+\alpha\}$ on the circle, where braces mean fractional
+part. The active tracks at $\theta$ are $(v,j)$ with $v\in A$, $j\in
+\mathbb Z$ and $0\le j+\theta\le U$. A no-clipping edge from this track
+requires $0\le j+\theta+D_e\le U$. Its target track has Alice vertex
+$\operatorname{dst}(e)$ and row $\lfloor j+\theta+D_e\rfloor$, at phase
+$R\theta$. Let $M(\theta)$ be the corresponding max-plus matrix, whose
+entries are the maximum $g_e$ among those original moves, or $-\infty$.
+Put $C_0=\{0,\{U\}\}$ and $C_m=\bigcup_{i=0}^m R^{-i}C_0$.
+
+A certificate is a supplied integer $L\ge1$ such that on every open
+component of the complement of $C_L$, the $L$-step product of $M$ is
+finite on the entire source-by-target rectangle and equals $u_i+v_j$
+there. This is tested by a midpoint per cell and equality of all additive
+rectangles. Active fibers and integer carries are constant on these cells.
+Singleton phases use the literal closed guards.
+
