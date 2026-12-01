@@ -1,0 +1,65 @@
+### 34.1. Physical normalization and directed energy
+
+Use ordinary trace and natural logarithms. Let $1\le r\le R<\infty$, put $t_1=R$ and $t_2=r$, and write $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$ and $d_t=\operatorname{diag}(a_t,b_t)$. In occupation order $00,01,10,11$, use zero-based matrix units and set
+
+$$
+\begin{aligned}
+D&=d_r\otimes d_R,\qquad G=D^{1/6},\qquad M=GXG,\qquad T=\operatorname{Tr}M^3,\\
+J_1&=E_{01}-E_{23}=Z\otimes e,\qquad
+J_2=E_{02}+E_{13}=e\otimes I,\qquad
+Z=\operatorname{diag}(1,-1),\quad e=|0\rangle\langle1|,\\
+K_J(Y)&=\tfrac12\{J^\ast J,Y\}-J^\ast YJ,\qquad
+L=L_1+L_2,\qquad L_j=2a_{t_j}K_{J_j}+2b_{t_j}K_{J_j^\ast}.
+\end{aligned}
+\tag{34.1}
+$$
+
+For complex Hermitian $X\succeq0$ define
+
+$$
+\begin{aligned}
+\mathcal E_j(M)&=\tfrac98\operatorname{Tr}\bigl(M^2G L_j(X)G\bigr),\\
+H_D(M)&=\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D),\\
+\Delta_{r,R}(X)&=\mathcal E_1(M)+\mathcal E_2(M)-\alpha(R)H_D(M),\\
+\alpha(R)&=\frac{3(R^2-1)}{4(R^2+R+1)\log R}\quad(R>1),\qquad \alpha(1)=\tfrac12 .
+\end{aligned}
+\tag{34.2}
+$$
+
+The convention $0\log0=0$ extends the formula continuously to singular inputs, including $X=0$. Wu v1 (2.1), (2.4) and (3.54) give the entropy, symmetric embedding and prefactor $3(3/2)/4=9/8$. In (3.20)–(3.27), the last mode occupies the left tensor factor. Differentiating the one-qubit channel with stationary state $d_t$ in the positive-generator convention gives the entries $2b_t(Y_{00}-Y_{11})$, $2a_t(Y_{11}-Y_{00})$ on the diagonal and off-diagonal rate one. The right channel is conjugated by $\operatorname{diag}(I,Z)$, giving the sign of $J_1$. The unitary fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ exchanges the jumps and the Gibbs factors. [Wu v1, embedding, signed-spin generator and cap][wu34-wu]
+
+The actual log odds are $3\log t_j$ and the cap is $\beta=3\log R$. At $s=3$, the coefficient in (3.55) is $(9/2)\sinh(\beta/6)\sinh(\beta/3)/[\beta\sinh(\beta/2)]$, which gives (34.2) and agrees with (33.3). Its reciprocal is $4g_3(\beta)$, where $g_3(b)=b[\coth(b/6)+\coth(b/3)]/18$ and $g_3(0)=1/2$. Since the derivative of $v\coth v$ is positive for $v>0$ by $\sinh(2v)>2v$, one has $0<\alpha(R)\le\alpha(t)\le1/2$ for $1\le t\le R$, with strict decrease away from the tracial endpoint. For $T>0$ let $\rho=M^3/T$. Then $H_D(M)=T D_{\rm rel}(\rho\Vert D)$, where $D_{\rm rel}$ is quantum relative entropy. Its nonnegativity makes the actual cap the strongest admissible finite cap for fixed odds. Every proved nonnegative or strict sign also holds at any larger finite cap for the same odds and inputs. [Wu v1, Remark 3.15][wu34-cap]
+
+Congruence by $G$ bijects the complex positive semidefinite cone onto itself and preserves rank. Every density $\rho$ is realized by $M=\rho^{1/3}$, and every labelled spectrum and complex orthonormal frame is physical through $X=G^{-1}M G^{-1}$. In (34.2) the logarithms of the scale cancel, so scaling $X$ by a nonnegative constant scales the deficit cubically. At $X=cI$ one has $L(cI)=0$ and $M^3=c^3D$. For $X\ne0$, the condition $\rho=D$ is equivalent to $X=cI$ with $c>0$.
+
+Write $M=U\Lambda U^\ast$, $\Lambda=\operatorname{diag}(x_i)_{i=0}^3$ and $w^{(j)}_{ik}=|(U^\ast J_jU)_{ik}|^2$, with $i$ the target and $k$ the source. For one mode $t=t_j$, set $J=J_j$, $N=J^\ast J$ and $P_J=JJ^\ast=I-N$. From $GJG^{-1}=t^{-1/2}J$ and its adjoint relations,
+
+$$
+G L_j(X)G
+=a_t\{N,M\}+b_t\{P_J,M\}-2a_t t J^\ast M J-2b_t t^{-1}J M J^\ast .
+\tag{34.3}
+$$
+
+The column sums of $w^{(j)}$ are $n_i^{(j)}=(U^\ast N U)_{ii}$ and the row sums are $1-n_i^{(j)}$. Taking the trace against $(9/8)M^2$ in (34.3) gives
+
+$$
+\mathcal E_j(M)=\sum_{i,k}\gamma_t(t x_i-x_k)^2(t x_i+x_k)w^{(j)}_{ik},
+\qquad \gamma_t=\frac{9}{4(1+t^3)} .
+\tag{34.4}
+$$
+
+Indeed the two losses contribute $\gamma_t(t^3x_i^3+x_k^3)$ per cell and the two gains contribute $-\gamma_t(t^2 x_i^2x_k+t x_i x_k^2)$. The calculation applies at zero and repeated roots. Put $p_i=x_i^3$ and use $\log D=\log(a_ra_R)I+\sum_j3\log(t_j)J_j^\ast J_j$. The deficit is $F-\mathcal R$, where
+
+$$
+\begin{aligned}
+A_t&=\gamma_t t^2,\qquad B_t=\gamma_t t,\qquad q_t=\gamma_t(t^3-1)-3\alpha(R)\log t,\\
+F&=\bigl[\gamma_R R^3+\gamma_r r^3+\alpha(R)\log(a_Ra_r)\bigr]T
+      +\alpha(R)\sum_{p_i>0} p_i\log(T/p_i),\\
+\mathcal R&=\sum_{j=1}^2\sum_{i,k}
+\bigl(A_{t_j}x_i^2x_k+B_{t_j}x_ix_k^2+q_{t_j}p_k\bigr)w^{(j)}_{ik}.
+\end{aligned}
+\tag{34.5}
+$$
+
+The pure cells in (34.4) contribute $\gamma_t t^3 T-\gamma_t(t^3-1)\sum_i n_i^{(j)}p_i$. The Gibbs occupation field adds $3\alpha(R)\log t\sum_i n_i^{(j)}p_i$, giving the sign of $q_t$ in (34.5).
+

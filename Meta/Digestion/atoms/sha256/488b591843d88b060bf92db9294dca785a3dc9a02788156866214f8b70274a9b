@@ -1,0 +1,43 @@
+**Corollary 34.5 (positive smallest-root floor).** At any finite odds let $\Phi=\Delta_{r,R}/T$ on nonzero inputs. Every global minimizer on trace-one densities is faithful. On scaling its largest embedded root to one, its smallest root satisfies
+
+$$
+x_0\ge\left(\frac{3}{224R^2}\right)^7 .
+\tag{34.19}
+$$
+
+Proof. Compactness and continuity on trace-one densities give a minimum, which is at most zero by the scalar input. Proposition 34.4 shows faithfulness. Normalize the roots at such a minimum as $0<x_0\le x_1\le x_2\le x_3=1$. In a fixed eigenframe, all four positive roots may vary independently when differentiating the homogeneous ratio. Ordering is used only to choose a cut at the minimizer, so ties pose no differentiability condition on an eigenbasis.
+
+Let $S_\rho=-\sum_i(p_i/T)\log(p_i/T)$ and use (34.5) to write $\Phi=\mathrm{constant}+\alpha(R)S_\rho-\mathcal R/T$. For $1\le t\le R$,
+
+$$
+0\le \frac94\left[\frac{t^3-1}{1+t^3}-\frac{t^2-1}{t^2+t+1}\right]
+\le q_t\le\gamma_t(t^3-1) .
+\tag{34.20}
+$$
+
+The middle bound uses $\alpha(R)\le\alpha(t)$, with the tracial term interpreted by continuity. The difference in brackets has numerator $t(t-1)(t^2+3t+1)$ over $(1+t^3)(t^2+t+1)$. Weighted AM–GM bounds $x_i^2x_k$ by $(2p_i+p_k)/3$ and $x_ix_k^2$ by $(p_i+2p_k)/3$. Using the row and column sums then bounds each mode's reward per unit mass by
+
+$$
+\max\left\{\frac{2A_t+B_t}{3},\,\frac{A_t+2B_t}{3}+q_t\right\}\le3.
+\tag{34.21}
+$$
+
+For the first entry use $A_t+B_t\le9/4$, since $1+t^3-t^2-t=(t-1)^2(t+1)$. For the second use the upper bound in (34.20). The resulting comparison reduces to $t^3-t^2-2t+7\ge0$, since the upper bound is $3(3t^3+t^2+2t-3)/[4(1+t^3)]$. At $t=1+z$ the polynomial is $z^3+2z^2-z+5>0$ because $2z^2-z\ge-1/8$. Thus $\mathcal R/T\le6$.
+
+Differentiation of the normalized deficit at positive roots gives the exact stationarity comparison
+
+$$
+T\,\partial_{x_i}\Phi
+=3x_i^2\left[\frac{\mathcal R}{T}+\alpha(R)(\log(T/p_i)-S_\rho)\right]
+-\partial_{x_i}\mathcal R=0.
+\tag{34.22}
+$$
+
+Indeed the entropy derivative with respect to $p_i$ is $(\log(T/p_i)-S_\rho)/T$, and the quotient derivative of the reward supplies the term $\mathcal R/T$ in brackets. Here $T\le4$, $S_\rho\ge0$ and $\alpha(R)\le1/2$. The term preceding $-\partial_{x_i}\mathcal R$ is at most $3x_i^2[6+\tfrac12\log(4/x_i^3)]\le21x_i$. For the last estimate use $\log4<2$ and $v\log(1/v)\le1-v$ on $0<v\le1$, giving an upper bound $x_i[21x_i+\tfrac92(1-x_i)]$.
+
+Sum (34.22) over the first $k$ roots for $k=1,2,3$. All reward derivatives are nonnegative by (34.20). For every crossing cell the derivative in its small root is at least $B_{\min}x_k^2$ times its weight, where $B_{\min}=\min(B_R,B_r)$. This follows from the $A_t x_i^2x_\ell$ term if the source $\ell$ is small and from the $B_t x_ix_\ell^2$ term if the target $i$ is small, using $A_t\ge B_t$.
+
+For the physical rank-$k$ cut projection $P_k$, the sum of both directed crossing weights is $\operatorname{Tr}(P_k L^0(P_k))$, with $L^0=\sum_j(K_{J_j}+K_{J_j^\ast})$. Indeed each jump contributes $k-2\operatorname{Tr}(P_k J_jP_k J_j^\ast)$. The four Hermitian Majoranas $J_j+J_j^\ast,\mathrm i(J_j-J_j^\ast)$ anticommute and square to $I$. Write them as $m_a$, $1\le a\le4$. One has $L^0=2\,\mathrm{Id}-\tfrac12\sum_a\operatorname{Ad}_{m_a}$, where $\operatorname{Ad}_{m_a}(Y)=m_aYm_a$. On a word of length $\ell$, conjugation has sign $(-1)^{\ell-1}$ for the $\ell$ letters in the word and $(-1)^\ell$ for the other $4-\ell$. Thus $L^0$ has eigenvalue $\ell$ for even $\ell$ and $4-\ell$ for odd $\ell$. Every nonempty word has trace zero, by conjugation by some letter with negative sign. Distinct words are orthogonal by the same trace argument applied to their product with adjoint, so the words are a basis and the traceless gap is one. This gives $\operatorname{Tr}(P_k L^0(P_k))\ge\operatorname{Tr}[(P_k-kI/4)^2]=k(4-k)/4$.
+
+Combining the crossing estimate with (34.22) yields $21k x_{k-1}\ge B_{\min}x_k^2 k(4-k)/4$. Since $B_t\ge9/(8t^2)$ for $t\ge1$, it follows that $x_{k-1}\ge[3/(224R^2)]x_k^2$. Iterating from $x_3=1$ proves (34.19). The bound localizes global minimizers to a compact domain of faithful spectra. $\square$
+

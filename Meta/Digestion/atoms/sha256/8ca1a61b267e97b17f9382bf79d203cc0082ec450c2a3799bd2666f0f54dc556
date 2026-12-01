@@ -1,0 +1,45 @@
+**Theorem 34.1 (unequal-odds parity minimum).** Fix a nonnegative labelled diagonal $\Lambda$ and a rank-two orthogonal projection $P$ in spectral coordinates. Let $P_{\rm e}$ be the physical projection onto the $00,11$ plane. Take orthonormal row bases $E,O$ of $P,I-P$, respectively, meaning that $E^\ast E=P$ and $O^\ast O=I-P$. For $j=1,2,3$ put $E_j=E\Lambda^j E^\ast$, $O_j=O\Lambda^j O^\ast$ and $C_j=O\Lambda^j E^\ast$. For each rank-one orthogonal projection $Q$ on the reference odd plane put
+
+$$
+\begin{aligned}
+D_A&=A_r I+(A_R-A_r)Q,\qquad D_A^{\rm op}=(A_R+A_r)I-D_A,\\
+D_B&=B_r I+(B_R-B_r)Q,\qquad D_B^{\rm op}=(B_R+B_r)I-D_B,\\
+D_q&=q_r I+(q_R-q_r)Q,\\
+K(Q)&=\operatorname{Tr}(E_1)\operatorname{Tr}(D_A^{\rm op} O_2)
+      +\operatorname{Tr}(E_2)\operatorname{Tr}(D_B^{\rm op} O_1)
+      +\operatorname{Tr}(D_q O_3)+(q_R+q_r)\operatorname{Tr}(E_3),\\
+L(Q)&=\operatorname{Tr}\bigl((D_B-D_A^{\rm op}) O_2\bigr)E_1
+      +\operatorname{Tr}\bigl((D_A-D_B^{\rm op}) O_1\bigr)E_2-(q_R+q_r)E_3,\\
+H_B(Q)&=\operatorname{adj}(C_1)D_B C_2,\qquad
+V(Q)=\operatorname{adj}(D_A C_1)C_2+\operatorname{Tr}\bigl(H_B(Q)\bigr)I-H_B(Q).
+\end{aligned}
+\tag{34.6}
+$$
+
+Then the minimum of the physical deficit over $U\in U(4)$ with $U^\ast P_{\rm e}U=P$ is
+
+$$
+F-\max_{\substack{Q=Q^\ast=Q^2,\ \operatorname{Tr}Q=1\\ |z|=1}}
+\left[K(Q)+\lambda_{\max}\bigl(L(Q)+zV(Q)+\bar z V(Q)^\ast\bigr)\right].
+\tag{34.7}
+$$
+
+Every maximizer of the right-hand reward is realized by a physical frame. The formula includes ties and zero roots, and a corresponding relabelling of $\Lambda$ and $P$ leaves the value invariant. Minimizing (34.7) also over $P$ gives the full spectral-orbit minimum.
+
+Proof. The even rows of $U$, in order $00,11$, are the rows of $WE$, and its odd rows, in order $01,10$, are the rows of $SO$, with $W,S\in U(2)$. All such choices give unitary frames and exhaust the fiber. Denote the even rows by $f,g$ and the odd rows by $h,k$. The two jump entries from spectral column $\ell$ to $i$ are $\overline{f_i}h_\ell-\overline{k_i}g_\ell$ and $\overline{f_i}k_\ell+\overline{h_i}g_\ell$. Let $e_0,e_1$ be the coordinate vectors of a row plane and put $Q=S^\ast e_0e_0^\ast S$, $w=W^\ast e_0$. In the sum of squared individual terms, the odd weights for even target $f$ are $D_A$ and $D_B$ in the reference odd plane. They are switched to $D_A^{\rm op}$ and $D_B^{\rm op}$ for even source $g$. Thus the $A$ part uses $(WE_2W^\ast)_{00}\operatorname{Tr}(D_A O_1)$ and $(WE_1W^\ast)_{11}\operatorname{Tr}(D_A^{\rm op} O_2)$. The $B$ part uses $(WE_1W^\ast)_{00}\operatorname{Tr}(D_B O_2)$ and $(WE_2W^\ast)_{11}\operatorname{Tr}(D_B^{\rm op} O_1)$. The occupation part is $\operatorname{Tr}(D_q O_3)+(q_R+q_r)(WE_3W^\ast)_{11}$. Replacing the second even diagonal entry by the trace minus the first gives $K(Q)+w^\ast L(Q)w$.
+
+For the interference put $C'_j=SC_jW^\ast$. The signed entries give twice the real part of the two determinants
+
+$$
+\det\bigl(C'_2 e_0,\operatorname{diag}(A_R,A_r)C'_1 e_1\bigr),
+\qquad
+\det\bigl(C'_1 e_0,\operatorname{diag}(B_R,B_r)C'_2 e_1\bigr).
+\tag{34.8}
+$$
+
+For instance the first determinant is $A_r(C'_2)_{00}(C'_1)_{11}-A_R(C'_2)_{10}(C'_1)_{01}$. In (34.8) remove $S$ from the odd columns, then set $z=\det(S)\overline{\det(W)}$. For two square matrices $A,B$ of order two the determinants with columns $(Be_0,Ae_1)$ and $(Ae_0,Be_1)$ are the $00$ and $11$ entries of $\operatorname{adj}(A)B$, respectively. Applying this identity and $\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$ gives $z$ times the $00$ entry of $W\operatorname{adj}(D_A C_1)C_2W^\ast$ and $z$ times the $11$ entry of $WH_B(Q)W^\ast$. These are polynomial identities, including for singular blocks. Again replacing the second diagonal by trace minus first gives $2\operatorname{Re}(z\,w^\ast V(Q)w)$.
+
+Choose $S$ for any $Q$ and complete any unit $w$ to the first column of $W^\ast$. Multiplying $S$ on the left by $\operatorname{diag}(\zeta,1)$ preserves $Q$ while multiplying $z$ by the arbitrary phase $\zeta$. Hence $Q,w,z$ are independently realizable. Rayleigh's principle maximizes over $w$ and compactness gives attainment over $Q,z$, including multiple top eigenvalues. The jumps retain the same rotations and phase throughout. $\square$
+
+At equal odds the $Q$ dependence vanishes. For $H=\operatorname{adj}(C_1)C_2$ the phase matrix becomes $B_R\operatorname{Tr}(H)I+(A_R-B_R)H$, as in the earlier equal-odds parity reduction. For any fixed $Q$, an upper bound on the largest eigenvalue in (34.7) is equivalent to nonnegative trace and determinant of the bound times $I$ minus the displayed Hermitian matrix for all $|z|=1$. Substituting $z=(1+\mathrm i u)/(1-\mathrm i u)$ and clearing the positive denominators gives real polynomial inequalities of degrees at most two and four, respectively, with $z=-1$ checked separately. For fixed $w,z$, the reward is affine in $Q$ since the two-by-two adjugate is linear. Writing it as a constant plus the trace of $Q$ against a Hermitian matrix gives another two-by-two largest-eigenvalue reduction if the odd variable is eliminated first.
+

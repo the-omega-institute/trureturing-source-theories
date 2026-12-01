@@ -1,0 +1,13 @@
+**Theorem 34.6 (cold tracial-spectator strip).** Let $R_0=\exp(10^{21})$. For every finite $B>R_0$ there is an $\varepsilon_B\in(0,\log 2)$ such that (34.2) is nonnegative for every complex Hermitian $X\succeq0$ if $R_0\le R\le B$ and $0\le\log r\le\varepsilon_B$. Equality holds exactly at $X=cI$ with $c\ge0$.
+
+Proof. Use the norm version of Theorem 32.8 on the cap interval $[0,3\log B]$. Its first-chaos ratio is automatically one for two CAR modes. In the Wick realization the lowering letters are $I\otimes e$ and $e\otimes Z$. Their four normalized Hermitian components anticommute and square to $I$, so every Hermitian first-chaos component $V$ has $V^2$ equal to a nonnegative scalar times $I$. Hence $\|V\|^2=\operatorname{Tr}DV^2$. This holds for both modes with their actual rates, and Theorem 32.8 includes $V=0$. For example, the degree-one quadratic coefficient in the squared Gibbs KMS norm for mode log odds $b$ is $(9/4)\cosh(b/6)[1-g_3(b)/g_3(3\log R)]$ by (24.1)–(24.2). It vanishes for the colder mode and for both modes on the diagonal. Theorem 32.8 supplies strictness with its quartic term also in these cases. It gives a single operator-norm radius $\varrho$ on the complex centered chart $\operatorname{Tr}(DX)=1$ throughout the finite cap interval.
+
+Work on the compact slice $\mathcal S=\{X\succeq0:\operatorname{Tr}X=4\}$. If $\|X-I\|\le s<1$, then $|\operatorname{Tr}(DX)-1|\le s$ and
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|\le\frac{2s}{1-s}.
+\tag{34.23}
+$$
+
+Choose $s>0$ with $2s/(1-s)<\varrho$. The centered theorem and homogeneity give strict positivity throughout this part of the slice except at $I$. Put $\mathcal K=\{X\in\mathcal S:\|X-I\|\ge s\}$. On $\mathcal K\times[R_0,B]$ Corollary 23.2 and Theorem 21.1 give $\Delta_{1,R}(X)>0$, including the singular boundary. Thus its minimum $m_B$ on this set is positive. On $\mathcal K\times[1,2]\times[R_0,B]$ the energy and entropy in (34.2) are jointly continuous, since $D$ stays faithful and $v\log v$ is continuous at zero. Uniform continuity makes the change from $r=1$ less than $m_B/2$ on the entire compact set with $0\le\log r\le\varepsilon_B$, for a common $\varepsilon_B\in(0,\log2)$. The reference coefficient stays $\alpha(R)$ for this comparison. The two parts of the slice cover every nonzero input by positive scaling. The scalar ray has equality as in §34.1. $\square$
+
