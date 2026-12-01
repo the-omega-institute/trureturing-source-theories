@@ -1,0 +1,35 @@
+## 6. Logarithmic-mean transport with several vanishing hubs
+
+The last question in §5 asks for the scale and limiting metric when several vertex masses vanish. Here the graph is fixed, finite, connected and bipartite, with nonempty leaf and hub classes $B$ and $H$. The names designate vertex classes, so a leaf may meet more than one hub. In particular the result includes several hubs with overlapping neighborhoods. Each edge $ih$ has conductance $c_{ih}>0$, extended by zero off the edge set. The physical masses are $m_i>0$ at leaves and $\varepsilon r_h$ at hubs for fixed $r_h>0$. Write $P=(p,z)$ for the state in the closed simplex $\Delta=\{p_i,z_h\ge0,\ \sum_i p_i+\sum_h z_h=1\}$.
+
+Orient each edge with positive incidence at its leaf. With signed incidence matrix $\partial$, the continuity equation is
+
+$$
+ \partial J=\dot P,\qquad
+ \dot p_i=\sum_h J_{ih},\qquad \dot z_h=-\sum_i J_{ih}.
+ \tag{6.1}
+$$
+
+All action sums are over actual edges, each counted once. As in §1, $\Lambda$ is the logarithmic mean, extended to the diagonal and set to zero when either input vanishes. Use $0^2/0=0$ and $j^2/0=+\infty$ for $j\ne0$. The physical squared distance $d_\varepsilon^2$ is the infimum over absolutely continuous probability paths and measurable currents satisfying (6.1) with the prescribed endpoints, of
+
+$$
+ \int_0^1\sum_{ih}
+ \frac{J_{ih}^2}{c_{ih}\Lambda(p_i/m_i,z_h/(\varepsilon r_h))}\,dt.
+$$
+
+If $M_\varepsilon$ is total physical mass, the reversible probability at a vertex of mass $m_v^\varepsilon$ is $m_v^\varepsilon/M_\varepsilon$, the off-diagonal rate is $c_{vw}/m_v^\varepsilon$, and the relative density is $M_\varepsilon P_v/m_v^\varepsilon$. Homogeneity cancels $M_\varepsilon$ against the reversible edge weight $c_{vw}/M_\varepsilon$. The two orientations cancel the factor $1/2$ in the reversible-chain current action. The finite-chain references in §9 use these action and length formulations.
+
+Set $L=\log(1/\varepsilon)$ for $0<\varepsilon<1$ and define
+
+$$
+ \begin{aligned}
+ b_{ih}^\varepsilon(P)&=\varepsilon L c_{ih}\Lambda(p_i/m_i,z_h/(\varepsilon r_h)),
+ & b_{ih}^0(P)&=c_{ih}z_h/r_h,\\
+ E_\varepsilon(P,J)&=\int_0^1\sum_{ih}\frac{J_{ih}^2}{b_{ih}^\varepsilon(P)}\,dt,
+ & E_0(P,J)&=\int_0^1\sum_{ih}\frac{J_{ih}^2}{b_{ih}^0(P)}\,dt.
+ \end{aligned}
+ \tag{6.2}
+$$
+
+For each prescribed endpoint pair, $\inf E_\varepsilon=d_\varepsilon^2/(\varepsilon L)$.
+

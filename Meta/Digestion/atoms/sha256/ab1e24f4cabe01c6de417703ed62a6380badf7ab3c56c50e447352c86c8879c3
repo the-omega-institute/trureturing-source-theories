@@ -1,0 +1,88 @@
+**Theorem 6.1 (Uniform closed-simplex limit for vanishing hubs).** The expression
+
+$$
+ D(X,Y)^2=\min_{\substack{P\in AC([0,1];\Delta),\ \partial J=\dot P\\P(0)=X,\ P(1)=Y}}E_0(P,J)
+ \tag{6.3}
+$$
+
+defines a finite continuous metric $D$ on $\Delta$. For every $X_\varepsilon\to X$ and $Y_\varepsilon\to Y$ in $\Delta$,
+
+$$
+ \frac{d_\varepsilon(X_\varepsilon,Y_\varepsilon)}{\sqrt{\varepsilon\log(1/\varepsilon)}}
+ \longrightarrow D(X,Y),\qquad
+ \sup_{X,Y\in\Delta}\left|\frac{d_\varepsilon(X,Y)}{\sqrt{\varepsilon\log(1/\varepsilon)}}-D(X,Y)\right|\longrightarrow0 .
+ \tag{6.4}
+$$
+
+The scale is sharp for distinct limiting endpoints. Bounded scaled actions give subsequential compactness with uniform convergence of probabilities and weak $L^2$ convergence of currents. The continuity equation is preserved, and the lower action limit bounds $E_0$ from below. Every finite-action limiting pair has a recovery sequence with the actual moving endpoints, all coordinates positive at interior times, uniform convergence of the paths, strong $L^2$ convergence of the currents and convergence of the actions. At fixed $\varepsilon>0$ and positive endpoints, the infimum agrees with that over entirely positive paths.
+
+**Proof of Theorem 6.1.** Put $a=p_i/m_i$, $\lambda=z_h/r_h$, $\sigma=\exp(-\sqrt L)$ and $M=\max(1,\max_i m_i^{-1})$. For small $\varepsilon$ set $\beta=(1-L^{-1/2}-(\log M)/L)^{-1}>0$, so $\beta\to1$. For $\lambda\ge\sigma$ one has $\lambda/\varepsilon>M$ and monotonicity gives
+
+$$
+ \varepsilon L\Lambda(a,\lambda/\varepsilon)
+ \le \frac{L(\lambda-\varepsilon M)}{L+\log\lambda-\log M}\le\beta\lambda .
+$$
+
+For $\lambda<\sigma$, use monotonicity and the bound at $\sigma$. Thus throughout $\Delta$,
+
+$$
+ b_{ih}^\varepsilon(P)\le\beta c_{ih}(z_h/r_h+\sigma).
+ \tag{6.5}
+$$
+
+At positive inputs the exact identity, extended continuously when the two densities agree, is
+
+$$
+ b_{ih}^\varepsilon(P)/c_{ih}=\frac{\lambda-\varepsilon a}{1+(\log\lambda-\log a)/L}.
+ \tag{6.6}
+$$
+
+Fix any interior $Q\in\Delta$. On $P\ge Q/L$ coordinatewise, both $a$ and $\lambda$ lie between fixed positive multiples of $1/L$ and fixed upper bounds. Hence $|\log\lambda-\log a|=O(\log L)$ and $\varepsilon a/\lambda=O(\varepsilon L)$, giving $b_{ih}^{\varepsilon}/b_{ih}^0=1+O(\log L/L)$ uniformly on these states. When $p_i=0$ and $z_h>0$, $b_{ih}^\varepsilon=0$ and $b_{ih}^0>0$.
+
+For small $\varepsilon$ and at $\varepsilon=0$ the mobilities have a uniform upper bound $M_b$. Pointwise $|J|^2\le M_b\sum_{ih}J_{ih}^2/b_{ih}$ on finite-action pairs. The current and $\dot P=\partial J$ are therefore bounded in $L^2$ along a bounded-action sequence. Cauchy–Schwarz gives a uniform $1/2$-Hölder estimate for the paths. Compactness of $\Delta$ yields a uniformly convergent subsequence $P_n\to P$ with $J_n\rightharpoonup J$ in $L^2$ after further extraction. Testing against smooth functions gives $\dot P=\partial J$ in distributions, so $P$ is absolutely continuous with this derivative almost everywhere. Convergence preserves the endpoints.
+
+For $\varepsilon_n\to0$, along any such convergent sequence it suffices to consider a subsequence realizing a finite lower limit of the actions. For fixed $\eta>0$, (6.5) gives
+
+$$
+ E_{\varepsilon_n}(P_n,J_n)
+ \ge\beta_n^{-1}\int_0^1\sum_{ih}
+ \frac{J_{n,ih}^2}{c_{ih}(z_{n,h}/r_h+\sigma_n+\eta)}\,dt .
+$$
+
+The inverse square roots of these denominators converge uniformly. Multiplying $J_n$ by them preserves weak convergence to the correspondingly weighted $J$, by testing against any $L^2$ field. Weak lower semicontinuity of the squared norm yields the lower bound by the regularized integral at $(P,J)$. Monotone convergence as $\eta\downarrow0$ gives $\liminf_n E_{\varepsilon_n}(P_n,J_n)\ge E_0(P,J)$. The argument with $b^0$ gives lower semicontinuity of $E_0$ itself.
+
+At a zero hub probability every incident limiting current vanishes almost everywhere on the zero set. At a zero leaf probability the continuity equation forces zero net current almost everywhere on the zero set, by the level-set property of the derivative of an absolutely continuous function. Individual currents can still pass through the leaf. For example, on the path $a$–$h_1$–$b$–$h_2$–$c$ with unit conductances and $r_h=1$, take $p_b=0$, $z_1=z_2=1/4$, $p_a=(1-t)/2$ and $p_c=t/2$. The currents $(-1,1,-1,1)/2$ in path order give (6.1) and action $4$. At fixed $\varepsilon$ the incident currents at $b$ must vanish on this face. This conserves each of $p_a+z_1$ and $p_c+z_2$ and prevents any finite-action path on the face between these endpoints.
+
+Connectedness gives a bounded linear right inverse $T$ of $\partial$ on zero-sum vertex vectors. For example, route each nonroot coordinate to a root along a spanning tree with the corresponding signs. By (6.6) and positivity of $Q$, there is $\kappa>0$ with $b_{ih}^\varepsilon(Q)\ge\kappa$ on all edges for small $\varepsilon$ and at zero. If $P\ge\alpha Q$, homogeneity and monotonicity give $b_{ih}^\varepsilon(P)\ge\alpha\kappa$. For the physical mobilities at any fixed $\varepsilon>0$, the same estimate holds with a constant depending on $\varepsilon$.
+
+For a finite $E_0$ pair $(P,J)$ from $X$ to $Y$ define, using the Euclidean vertex norm,
+
+$$
+ \delta=\max\{1/L,|X_\varepsilon-X|,|Y_\varepsilon-Y|\},\quad
+ \tau=\sqrt\delta,\qquad
+ P^\delta=(1-\delta)P+\delta Q,\quad J^\delta=(1-\delta)J.
+$$
+
+For small $\varepsilon$ one has $\tau<1/4$. This pair satisfies (6.1) and $E_0(P^\delta,J^\delta)\le(1-\delta)E_0(P,J)$ because $b^0$ is linear and $J_{ih}=0$ almost everywhere where $b_{ih}^0(P)=0$. Run it on $[\tau,1-\tau]$ with a linear time change and the corresponding current multiplier $(1-2\tau)^{-1}$. Since $P^\delta\ge Q/L$, the scaled action on this interval is at most
+
+$$
+ \bigl(1+O(\log L/L)\bigr)\frac{(1-\delta)E_0(P,J)}{1-2\tau}.
+$$
+
+On $[0,\tau]$ set $U=P^\delta(0)-X_\varepsilon$, $s(t)=(t/\tau)^2$, $P_{\rm in}=X_\varepsilon+sU$, $J_{\rm in}=\dot s\,TU$. This satisfies (6.1) and $P_{\rm in}\ge s\delta Q$. Its energy is at most
+
+$$
+ \frac{|TU|^2}{\kappa\delta}\int_0^\tau\frac{\dot s^2}{s}\,dt
+ =\frac{4|TU|^2}{\kappa\delta\tau}=O(\sqrt\delta)
+$$
+
+because $|U|=O(\delta)$. At the exit reverse the connector from $Y_\varepsilon$ to $P^\delta(1)$, including the sign of its current. The pieces have matching probabilities at the junctions, meet the prescribed endpoints and are positive for $0<t<1$.
+
+The probabilities converge uniformly by uniform continuity of $P$ and the vanishing connector displacements. Each connector has squared current norm $O(\delta^2/\tau)$. The middle time-change operator on currents, extended by zero off the middle interval, has $L^2$ norm $(1-2\tau)^{-1/2}$ and converges strongly to the identity. For continuous fields this follows from uniform continuity on the middle interval and the vanishing measure of the omitted intervals. Density and the operator norm bound give the result for $L^2$ currents. Including the factor $1-\delta$ proves strong convergence to $J$. The upper estimate and the lower bound give convergence of actions. For any fixed $\varepsilon>0$, apply the same mixing and connectors to a finite physical-action pair with fixed endpoints and let $\delta\downarrow0$. The physical mobilities at $P^\delta$ are at least $1-\delta$ times their values at $P$, by monotonicity and homogeneity. When the endpoints are positive the resulting paths are entirely positive.
+
+For either action the square root of the infimum of energy equals the infimum of length, where length is the integral of the square root $f$ of the action integrand. Cauchy–Schwarz gives energy at least length squared. For a pair of finite length $\ell$, reparameterize with $s(t)=(\ell+\eta)^{-1}\int_0^t(f+\eta)\,dr$ for $\eta>0$. This is increasing and absolutely continuous with Lipschitz inverse. Multiplying the current by $dt/ds$ preserves (6.1). The new energy is $(\ell+\eta)\int_0^1 f^2/(f+\eta)\,dt\le(\ell+\eta)\ell$. Let $\eta\downarrow0$. The length formulation gives symmetry and the triangle inequality by reversal and concatenation.
+
+From $X$ toward $Q$, the arc $X+s(Q-X)$ for $0\le s\le\delta$ has length at most $2|T(Q-X)|\sqrt{\delta/\kappa}$, since the mobility is at least $s\kappa$. Thus any two points can be connected via $Q$ with finite length. The current bound and (6.1) give $D(X,Y)\ge |X-Y|/(\|\partial\|\sqrt{M_b})$. The straight segment between the $\delta$ mixtures of $X,Y$ with $Q$ lies in $P\ge\delta Q$ and has length at most $\|T\||Y-X|/\sqrt{\kappa\delta}$. With the two short arcs and $\delta=|Y-X|$ for small positive separation this gives $D(X,Y)=O(|Y-X|^{1/2})$ uniformly. The triangle inequality gives joint continuity.
+
+The compactness and lower bound for $E_0$ yield a minimizer in (6.3). Recover it to bound $\limsup d_\varepsilon^2/(\varepsilon L)$ at any moving endpoints. For the lower bound, choose pairs within $o(1)$ of the scaled infimum along a subsequence realizing the lower limit. They have bounded scaled action by the upper bound. The limit pair has the limiting endpoints and action at least $D(X,Y)^2$. Taking square roots proves moving-endpoint convergence. If the same-endpoint convergence were nonuniform, compactness of $\Delta\times\Delta$ would give a convergent subsequence of endpoint pairs with error bounded away from zero. Moving-endpoint convergence and joint continuity of $D$ contradict this.
+
