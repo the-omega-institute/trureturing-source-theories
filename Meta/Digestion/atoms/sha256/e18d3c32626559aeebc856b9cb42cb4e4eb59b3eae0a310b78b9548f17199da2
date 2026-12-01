@@ -1,0 +1,10 @@
+### 31.1. Proof provenance and remaining scope
+
+The ordinary proof is from `wu-cubic-sparse-first-chaos-proof.txt` at SHA-256 `05ec211351d28d5535939e02a885476135ef3f1577bc245cf7c6f0c7b977e508`. The independent approval and clarifications are in `consensus-rnd/sshx/wu-cubic-sparse-first-chaos-review-01a1da1d-20261201/attempt-1/result.json` at SHA-256 `363c77392d301ea2ec54290bc6da16e2320912935a2373f3834499168b5de916`. The review checked the signed permutation on three-mode lowering entries and verified the marginal, generator and adjoint factorization and paired cubic energy identity in exact complex arithmetic at unequal odds. It also derived the tracial coefficient on the observable slice.
+
+The signed reordering and quartic use `wu-parity-orbit/signed-wick-conjugation.txt` and `wu-parity-orbit/signed-spin-local-quartic-factorization.txt`. The full-system estimates use `wu-bohr-uniform-weighted-gap-proof.txt`, `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` and `wu-cubic-radial-resolvent-uniform-neighborhood-proof.txt`, in Theorem 24.1 and Propositions 28.5 and 29.2. Section 30 and its source `wu-cubic-fixed-car-quotient-proof.txt` supply the earlier fixed-quotient comparison. The bounded-support argument allows all spectator odds and cross signs independently of the active data. [Wu v1, Remark 3.15][wu]
+
+In the commuting model a first-chaos sum of Pauli $X$ operators on $n$ distinct factors with coefficients $2^i$ has $2^n$ distinct eigenvalues. First chaos on at most $k$ commuting factors has at most $2^k$. Unitary conjugation preserves spectrum, so the symmetry clause does not yield a fixed support bound for all systems and observables.
+
+Theorem 31.1 has an independently reviewed mathematical proof. Its Lean coverage remains outstanding. A mode-count-independent radius for unrestricted first-chaos support and the global inequality in Wu v1 (3.54) remain outstanding in the general signed system, as does the unrestricted conjecture. The radius here is local at $s=3$ for finite caps and the stated support bound.
+

@@ -2822,3 +2822,147 @@ The independent approval is recorded in `consensus-rnd/sshx/wu-cubic-bounded-boh
 A radius uniform as the quotient size grows and the cubic inequality for general signed systems remain outstanding. The inequality beyond the established neighborhood and formal coverage of Theorem 30.1 also remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 31. Uniform cubic Gibbs neighborhoods with bounded first-chaos support
+
+**Theorem 31.1 (bounded first-chaos support at exponent three).** Fix a finite cap $\beta\ge0$ and an integer $k\ge1$. In any finite physical signed-spin system of §24, allow arbitrary exchange signs and arbitrary actual log odds $b_i\in[0,\beta]$. Write the full Wick degree-one projection of $X-I$ as $\sum_i(z_iU_i+\overline{z_i}U_i^\ast)$ in the physical normalized Wick letters. Suppose at most $k$ of the physical modes have $z_i\ne0$. There exists $\delta(\beta,k)>0$ such that every complex Hermitian $X$ with $\operatorname{Tr}(DX)=1$ and $\|X-I\|_{\rm op}\le\delta(\beta,k)$ satisfies
+
+$$
+\Delta_{3,\beta}(X)=E_3(X)-\alpha_3(\beta)\operatorname{Ent}_3(X)\ge0,
+$$
+
+with equality exactly at $I$. Here $\alpha_3(\beta)$ is the original coefficient (3.55), evaluated at the cap even when all actual odds are strictly below it. The radius is independent of the total mode count, the signs and the actual odds. Every higher Wick degree and every Bohr charge are allowed. For every finite $B\ge0$ one radius works for all $0\le\beta\le B$, with the same $k$ and each system's own cap coefficient. The support hypothesis may also be met after conjugating by a unitary $U$ with $UDU^\ast=D$ and $\operatorname{Ad}_U L=L\operatorname{Ad}_U$. [Wu v1, (3.54)–(3.55)][wu]
+
+Proof. Use the physical chart and energy of §24, with $\|\cdot\|$ the operator norm. A real signed occupation permutation puts a chosen active set $\mathcal I$ last. It multiplies the ordinary occupation permutation by $(-1)^{\sum n_i n_j}$, with the sum over inverted negative-sign pairs and $n_i$ the occupation bits. Flipping bit $i$ changes exactly the factors in the string whose relative order changed. Use the later-string convention for the literal Wick letters $U_i$, obtained from the earlier-string convention by reversing the order or by the real diagonal sign conjugation of the signed Wick representation. If $P_i=I-2N_i$, the corrected lowering jump is $J_i=U_i\prod_{h\ne i,\,\varepsilon_{hi}=-1}P_h$. Its string lies on earlier modes. Thus the literal active algebra is $I_{\rm S}\otimes M_{2^{|\mathcal I|}}$. The corrected spectator jumps act on the spectator factor alone. Each corrected active jump is its intrinsic active jump times a diagonal spectator parity, which commutes with all spectator Gibbs powers. This reordering transports the physical $L$ and $D$ with the modes.
+
+Write $D=D_{\rm S}\otimes D_{\mathcal I}$. The Gibbs marginal $\mathbb E_{\mathcal I}=(\operatorname{Tr}(D_{\rm S}\,\cdot)\otimes\mathrm{id})$ kills each Wick word with a nonidentity spectator letter. An off-diagonal spectator letter flips its bit and all sign strings are diagonal. When the spectator letters are diagonal, a nonidentity letter is centered and the product spectator Gibbs expectation vanishes. Words with all spectator letters trivial retain their degree. Applying this argument with one mode last, the odd part of its marginal, $(Y-P_iYP_i)/2$, extracts exactly $V_i=z_iU_i+\overline{z_i}U_i^\ast$ after embedding. The Gibbs marginal and the odd projection are operator-norm contractions on Hermitian inputs. Hence $\|V_i\|\le\|X-I\|$ and the full first part $V$ with at most $k$ terms satisfies $\|V\|\le k\|X-I\|$.
+
+We use the exact localization of both value and derivative. Set $G=D^{1/6}$ and $\mathcal T(M)=G L(G^{-1}MG^{-1})G$. At an observable $X_0=I_{\rm S}\otimes X_{\mathcal I}$, the embedded matrix is $M_0=S\otimes B_0$, where $S=D_{\rm S}^{1/3}$ and $B_0=D_{\mathcal I}^{1/6}X_{\mathcal I}D_{\mathcal I}^{1/6}$. Spectator terms kill $S$, their trace adjoints kill $S^2$ by Gibbs stationarity, and the diagonal spectator signs fix both powers. Consequently
+
+$$
+\begin{aligned}
+\mathcal T(M_0)&=S\otimes\mathcal T_{\mathcal I}(B_0),&
+\mathcal T^\ast(M_0^2)&=S^2\otimes\mathcal T_{\mathcal I}^\ast(B_0^2).
+\end{aligned}
+$$
+
+The gradient of $(9/8)\operatorname{Tr}(M^2\mathcal T(M))$ in embedded coordinates has spectator factor $S^2$ by these identities and differentiation of $M^2$. For entropy the multiplier before applying the trace-self-adjoint derivative of the cube is $I_{\rm S}\otimes(3\log B_0-\log D_{\mathcal I}-(\log\operatorname{Tr}B_0^3)I)$, since $\operatorname{Tr}S^3=1$. That derivative likewise gives a gradient with spectator factor $S^2$. Pairing the gradients with $GZG$ gives the spectator weight $S^3=D_{\rm S}$. The values reduce as well, by $\operatorname{Tr}S^3=1$ and cancellation of the spectator logarithm. Thus for every Hermitian $Z$,
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X_0)&=\Delta_{3,\beta,\mathcal I}(X_{\mathcal I}),\\
+\mathrm d\Delta_{3,\beta}(X_0)[Z]
+ &=\mathrm d\Delta_{3,\beta,\mathcal I}(X_{\mathcal I})[\mathbb E_{\mathcal I} Z].
+\end{aligned}
+\tag{31.1}
+$$
+
+The same cap is used on both sides. This identity also applies to any subset of modes of the active system.
+
+Now fix $j=|\mathcal I|$ with $1\le j\le k$ and an active sign matrix. On the compact parameter set $\mathcal P_j=\{(\beta,b_1,\ldots,b_j):0\le b_i\le\beta\le B\}$, write $m=(\beta,b_1,\ldots,b_j)$ and
+
+$$
+F_m(V,W)=\Delta_{3,\beta,\mathcal I}(I+V+W),
+$$
+
+where $V$ is first chaos and $W$ ranges over centered Hermitian Wick degrees at least two. The ordered words in the normalized lowering and raising letters and the centered occupations give smooth real Hermitian coordinate frames, by taking real and imaginary Hermitian combinations of adjoint pairs. The frame is indexed by words and does not change when Bohr frequencies coincide. The active Gibbs root has spectrum bounded away from zero on $\mathcal P_j$. The coordinate, KMS and operator norms compare uniformly. Matrix powers and logarithms are smooth in the parameters and analytic in the matrix directions on a common small faithful neighborhood. The cap coefficient $1/(4g_3(\beta))$ has its smooth limiting value $1/2$ at zero. The finite formulas extend locally across the parameter boundary with positive Gibbs matrices.
+
+At $(V,W)=(0,0)$ the full differential vanishes. The mixed Hessian block is zero by (24.1). Its transverse block $H_m=\partial_W^2 F_m(0,0)$ has uniformly bounded inverse by the transverse gap of Theorem 24.1 and the finite norm comparison. In fixed coordinates the map $W\mapsto W-H_m^{-1}\partial_W F_m(V,W)$ is a contraction of ratio at most $1/2$ on a common small closed ball after shrinking the two coordinate radii. This follows from the vanishing of its $W$ derivative at $(0,0)$ uniformly on the compact set. At $W=0$ its displacement is uniformly $O(\|V\|^2)$ by the vanishing mixed Hessian, so a further reduction of the $V$ radius makes the ball invariant. Its unique solution $W_m(V)$ satisfies $\partial_W F_m(V,W_m(V))=0$ and $\|W_m(V)\|\le C_*\|V\|^2$. The implicit function theorem on a smaller common ball gives continuous parameter dependence and bounded derivatives through order six in $V$. The transverse Hessian stays positive there.
+
+Each independent occupation phase $\exp(i\theta N_i)$ preserves $D$ and $L$ and acts by a unit scalar on the corresponding first-letter coordinate. Uniqueness makes $W_m$ equivariant under these phases. The reduced deficit $f_m(V)=F_m(V,W_m(V))$ is phase invariant, in particular even by total occupation parity. It has the uniform expansion
+
+$$
+f_m(V)=Q_m(V)+R_m(V)+O(\|V\|^6),
+\tag{31.2}
+$$
+
+with continuous quadratic and quartic coefficients. By (24.1), the degree-one cost in each mode is a positive weight times $1-g_3(b_i)/g_3(\beta)$. Strict increase of $g_3$ at positive frequency gives $Q_m\ge0$ and $\ker Q_m$ is precisely the cap-saturating first-letter plane, including every first letter when $\beta=0$.
+
+For $\beta>0$, the reduced quartic on this kernel is the signed-spin quartic of the proof source below. We give its mode and pair reduction. The quadratic forcing of the transverse correction has no unsaturated first-letter component. A product of two saturated first-letter coordinates can have no character of an unsaturated occupation phase. Consequently allowing positive-Hessian unsaturated first-letter directions in the quadratic correction gives the same minimized coefficient. Second-order kernel corrections also leave the coefficient unchanged, by the zero Hessian on the kernel and the absence of a pure first-chaos cubic. Axis and two-mode restrictions of $R_m$ equal their subsystem optima by (31.1). In fact the subsystem stationary curve embeds as a stationary curve against all transverse directions, since the marginal preserves degree. The independent phases permit only the monomials $|z_i|^4$ and $|z_i|^2|z_h|^2$.
+
+For the one-mode coefficient use Wu's qubit square $C(u)(z+B(u)/(2C(u)))^2+G(u)$ in (3.8)–(3.14), where $z$ here is the density Bloch alignment and $h=\beta/2$. At the Gibbs point $(h,1)$ one has $C(h)>0$, $B(h)=-2C(h)$ and $G(h)=G'(h)=0$. Wu's (3.13) gives $G''(h)>0$ from
+
+$$
+hV'(h)-V(h)=\int_0^h uV''(u)\,du>0
+$$
+
+in his scalar notation. At $s=3$ the $R$ term of that scalar $V$ has strictly positive second derivative for $u>0$, and the other terms are convex with nonnegative coefficients. For a nonzero tangent coherence the Bloch direction tilts at first order, so $z=1-dt^2+o(t^2)$ with $d>0$ fixed by the coherence. A quadratic population correction can change $u=h+u_2t^2+o(t^2)$ but leaves $d$ fixed. The resulting quartic, up to a positive normalization, is
+
+$$
+C(h)\left(-d+\left(\frac{B}{2C}\right)'(h)u_2\right)^2
+   +\tfrac12 G''(h)u_2^2 .
+$$
+
+It has strictly positive minimum over $u_2\in\mathbb R$. The density coordinate is $\rho=M^3/\operatorname{Tr}M^3$. Its analytic inverse on the mean-one section takes a positive cubic root, unpacks the Gibbs sandwich and divides by Gibbs mean. The derivative on a saturated observable coherence multiplies its local coordinate by $\sqrt{xy}(x^2+xy+y^2)$, where $x,y$ are the two local eigenvalues of $D_i^{1/3}$, and supplies the spectator density. Indeed the off-diagonal cube derivative has the multiplier $x^2+xy+y^2$, the sandwich gives $\sqrt{xy}$, and the mass derivative is zero on the coherence. Since the mass is one at Gibbs, the Hessian vanishes on the tangent kernel, and all quadratic transverse corrections are transported by the invertible chart, the minimized quartic is multiplied by the fourth power of that common positive tangent factor when expressed in observable coherence. [Wu v1, qubit square (3.8)–(3.14)](https://arxiv.org/html/2610.33686v1#S3.E8)
+
+On a negative-sign pair, equal cap odds give the passive $U(2)$ CAR rotation symmetry of §26. Transitivity on the sphere of coherences gives the one-mode coefficient times $(|z_i|^2+|z_h|^2)^2$. On a positive-sign pair, the two-mode generator is a product sum. At a product embedded point $B_1\otimes B_2$, differentiating the energy and the mass-normalized entropy gives the full gradient $\nabla\Delta_1(B_1)\otimes B_2^2+B_1^2\otimes\nabla\Delta_2(B_2)$ in embedded coordinates. For the entropy this uses $\log(\operatorname{Tr}(B_1\otimes B_2)^3)=\log\operatorname{Tr}B_1^3+\log\operatorname{Tr}B_2^3$. Each one-mode stationary curve has gradient $O(t^3)$ in all directions, by transverse stationarity, the reduced quartic and cubic scale homogeneity. Their product therefore solves the order-two stationary equation for the pair and gives the minimized quartic by positive transverse Hessian. Its value is additive to order four because the product deficit is $\operatorname{Tr}B_2^3\,\Delta_1(B_1)+\operatorname{Tr}B_1^3\,\Delta_2(B_2)$ and the masses tend to one. The mixed coefficient on a positive-sign pair is zero. Thus, on cap-saturating indices only, the observable quartic is
+
+$$
+R_m(V)=c_\beta\left(\sum_i|z_i|^4+
+   2\sum_{i<h,\,\varepsilon_{ih}=-1}|z_i|^2|z_h|^2\right),\qquad c_\beta>0 .
+\tag{31.3}
+$$
+
+At $\beta=0$ use normalized trace $\operatorname{tr}$ and $\alpha_3(0)=1/2$. Write $K=\sum_i K_i$ for the Hermitian first chaos, $q=\operatorname{tr}K^2$, and $K_2=K^2-qI$ in degree two. For centered $H$ with $X=I+H$, expand $E_3=(9/8)\operatorname{tr}((I+H)^2 L(H))$ and the entropy $\operatorname{tr}(3(I+H)^3\log(I+H))-T\log T$, where $T=\operatorname{tr}(I+H)^3$. In the scalar series $3(1+h)^3\log(1+h)$ the coefficients through degree four are $3,15/2,11/2,3/4$ starting at degree one. With $\mathrm{Id}$ the identity map, the deficit through order four is
+
+$$
+\tfrac94\operatorname{tr}H(L-\mathrm{Id})H+
+\tfrac98\operatorname{tr}H^2(L-2\mathrm{Id})H
+ -\tfrac38\operatorname{tr}H^4+\tfrac94(\operatorname{tr}H^2)^2 .
+$$
+
+For $H=tK+t^2W$, the terms depending on $W$ at order four are $(9/4)(\operatorname{tr}W(L-\mathrm{Id})W-\operatorname{tr}K_2 W)$. Since $L(K_2)=2K_2$, their minimum occurs at $W=K_2/2$. Set $u_i=\operatorname{tr}K_i^2$ so that $K_i^2=u_iI$. The negative-sign pairs cancel in $K^2$, and the positive-sign pair products are trace orthogonal by their Wick supports. This gives $\operatorname{tr}K^4=q^2+4\sum_{i<h,\,\varepsilon_{ih}=1}u_i u_h$. The minimized quartic is
+
+$$
+R_m(K)=\tfrac{15}{16}(3q^2-\operatorname{tr}K^4)
+ =\tfrac{15}{8}\left(\sum_i u_i^2+
+        2\sum_{i<h,\,\varepsilon_{ih}=-1}u_i u_h\right)
+ \ge \tfrac{15}{8j}q^2 .
+\tag{31.4}
+$$
+
+Equations (31.3) and (31.4) give strict positivity of $R_m$ on nonzero kernel vectors. To get a uniform bound $f_m(V)\ge c\|V\|^4$ on a common small ball, use a fixed coordinate norm, uniformly equivalent to the operator norm. If such a bound fails there are $m_l\to m_*$ and $V_l=t_l u_l$ with $t_l\downarrow0$, $u_l\to u_*$ of norm one, and $f_{m_l}(V_l)/t_l^4\le1/l$ after subselection. Dividing (31.2) by $t_l^2$ forces $Q_{m_*}(u_*)=0$. Continuity then gives $R_{m_l}(u_l)$ bounded below by a positive constant, contradicting the bound after division by $t_l^4$ since $Q_{m_l}\ge0$ and the remainder goes to zero. This argument covers changing saturation sets and strictly subcap tuples. Finitely many $j\le k$ and active sign matrices give common $c,C_*$ and a common closed operator-norm radius $r>0$ inside the stationary neighborhood. For $V=0$ use the comparison $I$ directly, including the empty active set.
+
+Lift $I+V+W_m(V)$ from the active system to $X_*$ on the full system and put $Z=X-X_*$. The Gibbs mean and the entire first chaos of $Z$ vanish. By (31.1), $\Delta_{3,\beta}(X_*)=f_m(V)$ and $\mathrm d\Delta_{3,\beta}(X_*)[Z]=0$, since $\mathbb E_{\mathcal I}Z$ is in the active transverse space. The remaining estimates apply on the full system. Put $\tau=\max(\|X-I\|,\|X_*-I\|)$, $A=D^{1/3}$, and $Y=GZG$, so $\operatorname{Tr}A^2Y=\operatorname{Tr}DZ=0$.
+
+For the energy, use the exact paired term of Proposition 28.5. With $M=GXG$, $c_i=e^{b_i/3}$, $p_i=(1+c_i^3)^{-1}$ and $V_i(M)=J_iM-c_iMJ_i$, the term is
+
+$$
+\tfrac98\,2p_i\,\operatorname{Tr}\bigl(V_i(M)^\ast(c_i M V_i(M)+V_i(M)M)\bigr).
+$$
+
+It includes both physical rates $2p_i$ and $2p_ic_i^3$. Subtracting the first derivative leaves the quadratic term in $J_iY-c_iYJ_i$ at $M\ge(1-\tau)A$ and the cross terms with $V_i(M_*)=\sqrt{c_i}\,G[J_i,X_*-I]G$. The Cauchy–Schwarz estimate (28.5) bounds the cross loss by $\sqrt{2\sum_i\|[J_i,X_*-I]\|^2}\,E_3^{(2)}(Z)$, using $2\operatorname{Tr}AY^2\le (4/9)E_3^{(2)}(Z)$ on transverse directions. The spectator commutators vanish and each active jump has norm one, so the energy remainder is at least $(1-(1+2\sqrt{2k})\tau)E_3^{(2)}(Z)$.
+
+For entropy, $A=S\otimes D_{\mathcal I}^{1/3}$ and $M_*=S\otimes B_0$ share the spectator Gibbs root $S$. The active condition number is $\kappa=\exp(\sum_{i\in\mathcal I} b_i/3)\le\kappa_0=\exp(k\beta/3)$. The tensor-local case of Proposition 29.2 bounds the mass-normalized entropy remainder by $(1+H_0\tau)\operatorname{Ent}_3^{(2)}(Z)$, with $C_0=2(3+\kappa_0)\kappa_0^2$ and $H_0=146+3C_0+8\sqrt{3\kappa_0}$. Here $Q_A(Y)=\operatorname{Ent}_3^{(2)}(Z)$ by centering. The estimate allows all complex Hermitian $Y$ with the stated trace condition, including every transverse Bohr frequency.
+
+Set $\eta=2/(1+e^{\beta/2})$. Theorem 24.1 gives $\alpha_3(\beta)\operatorname{Ent}_3^{(2)}(Z)\le(1-\eta/2)E_3^{(2)}(Z)$ by summing the degree-$d\ge2$ gap $\eta(d-1)/d$ relative to energy. Thus
+
+$$
+\Delta_{3,\beta}(X)\ge f_m(V)+
+       \bigl[\eta/2-(1+2\sqrt{2k}+H_0)\tau\bigr] E_3^{(2)}(Z).
+\tag{31.5}
+$$
+
+Choose
+
+$$
+\tau_0=\min\left\{\tfrac18,\ \tfrac1{2C_0},\
+         \frac{\eta}{4(1+2\sqrt{2k}+H_0)}\right\},\qquad
+\delta=\min\left\{\frac r k,\frac{\tau_0}{k(1+C_*r)}\right\}.
+$$
+
+The norm bound on $V$ and the quadratic correction give $\|V\|\le r$ and $\tau\le\tau_0$. The coefficient in (31.5) is at least $\eta/4$. Equation (24.2) is strictly positive for nonzero transverse $Z$. The reduced bound is strict for $V\ne0$, and when both $V$ and $Z$ vanish one has $X_*=X=I$. For the uniform cap interval, use the common active constants constructed on $\mathcal P_j$ and evaluate the lower bound for $\eta$ and the upper bound for $\kappa_0$ at $B$. Each deficit retains its actual cap coefficient.
+
+For the symmetry clause, the unitary preserves the Gibbs slice, the operator norm and the deficit. The degree-one projection is the spectral projection of $L$ onto eigenvalue one, so it transforms equivariantly. Apply the same estimate after conjugation. $\square$
+
+### 31.1. Proof provenance and remaining scope
+
+The ordinary proof is from `wu-cubic-sparse-first-chaos-proof.txt` at SHA-256 `05ec211351d28d5535939e02a885476135ef3f1577bc245cf7c6f0c7b977e508`. The independent approval and clarifications are in `consensus-rnd/sshx/wu-cubic-sparse-first-chaos-review-01a1da1d-20261201/attempt-1/result.json` at SHA-256 `363c77392d301ea2ec54290bc6da16e2320912935a2373f3834499168b5de916`. The review checked the signed permutation on three-mode lowering entries and verified the marginal, generator and adjoint factorization and paired cubic energy identity in exact complex arithmetic at unequal odds. It also derived the tracial coefficient on the observable slice.
+
+The signed reordering and quartic use `wu-parity-orbit/signed-wick-conjugation.txt` and `wu-parity-orbit/signed-spin-local-quartic-factorization.txt`. The full-system estimates use `wu-bohr-uniform-weighted-gap-proof.txt`, `wu-cubic-entropy-hessian-relative-obstruction-proof.txt` and `wu-cubic-radial-resolvent-uniform-neighborhood-proof.txt`, in Theorem 24.1 and Propositions 28.5 and 29.2. Section 30 and its source `wu-cubic-fixed-car-quotient-proof.txt` supply the earlier fixed-quotient comparison. The bounded-support argument allows all spectator odds and cross signs independently of the active data. [Wu v1, Remark 3.15][wu]
+
+In the commuting model a first-chaos sum of Pauli $X$ operators on $n$ distinct factors with coefficients $2^i$ has $2^n$ distinct eigenvalues. First chaos on at most $k$ commuting factors has at most $2^k$. Unitary conjugation preserves spectrum, so the symmetry clause does not yield a fixed support bound for all systems and observables.
+
+Theorem 31.1 has an independently reviewed mathematical proof. Its Lean coverage remains outstanding. A mode-count-independent radius for unrestricted first-chaos support and the global inequality in Wu v1 (3.54) remain outstanding in the general signed system, as does the unrestricted conjecture. The radius here is local at $s=3$ for finite caps and the stated support bound.
+
+## 追加锚（本行以下为增补区）
