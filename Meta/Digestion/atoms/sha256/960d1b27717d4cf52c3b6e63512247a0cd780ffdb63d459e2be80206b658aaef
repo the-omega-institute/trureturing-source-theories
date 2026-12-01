@@ -1,0 +1,4 @@
+# Sharp current readouts for the shared-edge theta
+
+The exact fixed thresholds are $12t+8$ queries for the joint detour totals and $2m(2t+1)+\tau(J)$ for the full residue current or the scalar gain and its integral mark. Here $m$ is the number of source edges, $\tau(J)$ is the vertex-cover number, and the bounds hold for every $t\ge1$ and every residue ring $\mathbb Z/(p^k)$ with $k\ge1$. With four substitutions, the exact adaptive scalar threshold on simple triangle-free sources with $m\ge1$ is $10m+5$ for odd $p$ and $k\ge2$. The simplicial realization carries both a correctable CSS erasure for $k\ge2$ and surjective based $A_5$ holonomy on the same physical mask.
+

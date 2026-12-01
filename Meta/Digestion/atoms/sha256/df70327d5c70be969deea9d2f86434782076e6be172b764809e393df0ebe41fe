@@ -1,0 +1,16 @@
+## Physical model
+
+Let $J$ be a theta with three internally vertex-disjoint paths $B_0,B_1,B_2$ from $a$ to $b$, of lengths $1,r_1,r_2$ with $r_i\ge2$, and with arbitrary trees attached to its vertices. Orient the paths from $a$ to $b$ and the tree edges arbitrarily. The adaptive theorem will allow an arbitrary finite simple triangle-free $J$.
+
+For each source vertex create upper and lower copies with a vertical oriented from lower to upper. Replace each source edge $e$ by four private paths oriented as $e$. In order $U_e,P_e,L_e,Q_e$ these run in the upper, upper, lower and lower layers, with lengths $(t,t+1,t,t+1)$. The mask $G$ consists of all horizontal and vertical edges, with each segment a separate physical coordinate. Give one segment on each $U_e$ and $Q_e$ gain one in its oriented direction and every other edge gain zero. Write $U_e,P_e,L_e,Q_e$ also for the signed coefficients, constant along a path by conservation. Let $D$ be the head-positive incidence of $J$, let $T_e=U_e+P_e+L_e+Q_e$, and let $S_e=U_e+P_e$. The conservation equations are
+
+$$
+DT=0,\qquad V=-DS,\qquad H=\sum_e(U_e+Q_e).
+$$
+
+On a theta, $T=0$ on each tree edge by leaf elimination. The value of $T$ is constant $x_i$ on $B_i$ and $x_0+x_1+x_2=0$. Thus $(x_1,x_2)$ are the coefficients in the source circuit basis $B_1-B_0,B_2-B_0$.
+
+The input is an integral circulation supported on $G$, and a probe sees a signed residue in $R=\mathbb Z/(p^k)$. Write $c=p^{k-1}$. A full substituted word differs from the honest word in at most $t$ physical coordinates. The input and this word are fixed before any private seed. Each edge can be queried once. Honest ambient values outside $G$ are zero. A compatible adaptive prefix extends to a full static word for each candidate by taking honest replies elsewhere. A fixed readout determines its target exactly when every pair with distinct target values has Hamming distance at least $2t+1$. The converse uses the triangle inequality, and necessity follows by splitting at most $2t$ differing coordinates into two sets of size at most $t$ to make a common reply. These statements also give lower bounds for zero-error randomized hard caps. There are only finitely many residue inputs and substituted words on a fixed finite graph, so a seed in the intersection of their probability-one events works for them all. The model permits every prior on these static inputs and words.
+
+Every residue circulation lifts to an integral one. Expand $T$ in a source fundamental-cycle basis by subtracting a circuit with the appropriate coefficient at each non-tree edge. The remaining forest current vanishes by leaf elimination. Lift the coefficients of that expansion, then lift $U,P,L$ independently, take $Q=T-U-P-L$ and take $V=-DS$ over the integers. This argument also applies to disconnected sources, using a spanning forest.
+

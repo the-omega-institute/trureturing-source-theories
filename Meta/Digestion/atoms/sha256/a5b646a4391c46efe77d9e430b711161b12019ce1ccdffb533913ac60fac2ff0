@@ -1,0 +1,27 @@
+## Theorem 3. Exact adaptive scalar threshold for four substitutions
+
+Let $t=4$, $p$ be odd, $k\ge2$, and $J$ be finite, simple and triangle-free with $m\ge1$ edges. Each of $H$, $cH$ and the zero test of either scalar has exact adaptive hard cap $10m+5$, also under zero-error randomization in the static model. For a shared-edge theta this applies when both detours have length at least three, with all its tree attachments. The adaptive argument treats scalar gain. The fixed theorem covers the joint detour readout, the full marked triple and the bare pair of triangles.
+
+Read one copy of each path on every row and let $F$ be the vector of reported sums. At each stage, enumerate compatible residue circulations with at most four discrepancies to test uniqueness of $T$. If $T$ is already unique, flag each wrong-sum row at length four. For every other row, continue in the order below, stopping at the first repeat that disagrees with its first reply.
+
+```text
+U P L Q U L Q U P Q
+```
+
+When the first stage leaves $T$ ambiguous, reserve $e$ if $DF=\delta D_e$ for $\delta\ne0$, with $D_e$ the incidence column of $e$. The two nonzero positions identify at most one edge by simplicity, also over the residue ring. Screen every unreserved row by repeats alone. Before screening a reserved row, test uniqueness again. If totals are unique and its sum is wrong, flag it at four. In all other cases use the repeat screen there.
+
+This schedule guarantees the following property. A row whose first sum is wrong can go beyond four only if each compatible candidate with that wrong sum has a discrepancy outside the row. For an unreserved row $f$, a candidate agreeing everywhere else would have caused $DF=(F_f-T_f)D_f$ and reserved $f$. For the deferred row, suppose such a candidate exists with wrong first sum. All other rows are then unanimous with their sums correct for that candidate. Any different total differs on at least four rows, since the support of a nonzero source circulation has minimum incident degree two on its nonisolated vertices and therefore contains a cycle. At least three changed rows lie outside the reserved edge. The other candidate has at least two discrepancies on each of those unanimous rows, exceeding four. So the totals are unique before the reserved row is screened, and the wrong sum triggers a flag at four.
+
+*Ambiguous totals after screening.* Compare two compatible circulations with different totals. A changed unanimous row costs at least two combined discrepancies because every path has at least two copies. A changed flagged row also costs at least two, since each candidate disagrees with at least one reply. Every differing support has at least four rows and the combined budget is eight. The support is exactly a four-cycle, each changed row costs exactly two combined, and there are no discrepancies elsewhere. Every candidate can be paired with one of different totals, and so each has spent all four errors.
+
+Every flagged row costs one per candidate, and all paths except the flagged one are truthful. A disagreement on the third copy determines that coefficient by majority. A disagreement on the second copy occurs by position nine, so a third copy fits within ten probes and is truthful. On a changed unanimous row, one candidate has the reported sum, since both having a wrong sum would cost at least four combined there. The candidate with the correct sum equals the reported row, since a change at fixed sum costs at least four. The other changes only one of $P,L$, the two paths with two copies. Thus the unanimous gain is correct for every candidate. This exit costs at most $10m$. In particular it can leave detour totals ambiguous even when the gain is zero. On a source square, compare zero with a unit circuit wholly on the $P$ paths, reporting the circuit on both copies of two rows and zero elsewhere. Each input fits with four substitutions, and both have gain zero.
+
+*Unique totals after screening.* Use the following local bounds with the now-known row total $K$. A local budget counts row disagreements and discrepancies on any endpoint verticals used. Normalize an endpoint vertical at vertex $v$ by applying $-\sigma(r+O_v)$ to raw reply $r$, where $\sigma=D[v,e]\in\{-1,1\}$ and $O_v$ is the known upper incidence from other rows. The ideal value is $W=U+P$. The caps include all prefix probes.
+
+| Flag | Budget | Available endpoint verticals | Cap |
+| --- | --- | --- | --- |
+| Sum flag at four, or first repeat flag with correct initial sum | 4 | 2 | 15 |
+| Sum flag at four, or first repeat flag with correct initial sum | 3 | 1 | 12 |
+| Sum flag at four, or first repeat flag with correct initial sum | 2 | 0 | 10 |
+| First repeat flag with wrong initial sum | 3 | 0 | 12 |
+| First repeat flag with wrong initial sum | 2 | 0 | 10 |
