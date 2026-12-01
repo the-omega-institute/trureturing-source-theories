@@ -1,0 +1,4 @@
+# Meyerovitch–Young Q6.1 — Closed survival for quadratic vector step skews
+
+A companion to the closed assignment-threshold and scalar quadratic step volumes. It decides infinite survival with free physical starts in every finite dimension and transfers the decision to the assignment threshold for a class of primitive offline games. [Closed phase control, #134](MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md) · [Scalar quadratic step skews, #138](MEYEROVITCH_YOUNG_QUADRATIC_INTEGER_STEP_SKEW.md)
+

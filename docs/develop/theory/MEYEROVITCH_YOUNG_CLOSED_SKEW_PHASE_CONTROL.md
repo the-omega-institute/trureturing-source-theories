@@ -173,3 +173,9 @@ These ordinary proofs are from the authored research note *Closed assignment thr
 Theorems 3.1 and 4.1 cover the specified skew translation with rational nonintegral mean. At the cap the value is computed exactly in $K$. Below it the algorithm supplies a strict gap, while exact recovery below the cap in this class is open. The unrestricted closed translation problem and general field membership in Question 6.1 remain open. Formalization of the present results is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Finite-dimensional vector skew extension
+
+The vector companion extends closed-guard survival to every finite number of skew coordinates using the lattice of actual cut-class sums. Its game transfer keeps a fixed starting Alice phase and both Bob endpoints free. The audited parameter-wall example compares a surviving upper seam lift with a four-step obstruction at the lower lift. [Vector step companion](MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)
+
+## 追加锚（本行以下为增补区）

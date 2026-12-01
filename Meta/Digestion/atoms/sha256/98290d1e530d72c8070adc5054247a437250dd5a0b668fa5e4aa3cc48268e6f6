@@ -1,0 +1,8 @@
+## 1. The physical input and the decision theorem
+
+Let $K=\mathbb Q(\sqrt2)$ and $\mathbb T=\mathbb R/\mathbb Z$. The input has irrational $\alpha,\beta\in K$ and an integer-vector step function $f\colon\mathbb T\to\mathbb Z^r$ with finitely many cuts in $K/\mathbb Z$. Insert $0$ as a cut if needed and write $I_i$ for the consecutive open intervals in $[0,1]$, with values $f_i$. A physical branch has displacement $\delta=(\alpha,\beta f_i)-n$ for $n\in\mathbb Z^{r+1}$. Its domain consists of $p=(x,y)\in[0,1]^{r+1}$ with $x\in\overline I_i$ and $p+\delta\in[0,1]^{r+1}$, with the interval closure taken in the physical lift. It sends $p$ to $p+\delta$. The cube bounds leave finitely many wraps. An interior cut allows the two adjacent vector values, each as a whole. The intervals adjacent to the circular seam use their respective endpoint lifts.
+
+A finite directed phase graph specifies the allowed transitions. Each edge has a branch tag and a closed $K$-polyhedral guard contained in that branch domain. A finite union of such guards can be split into parallel tagged edges. A permitted path uses the actual endpoints in the cube at every step. Both its initial controller phase and its real physical point are free.
+
+The free-start decision is Theorem 5.1. A surviving parameter is the parameter of a permitted tail in the flat coordinates of §2. The $K$ hypotheses concern cuts and guard coefficients as well as the rotation and vertical increment. For example, with $f=0$, all horizontal wraps and a guard $y_1=\gamma$ for $\gamma\in(0,1)\setminus K$, survival is possible and every physical start has $y_1=\gamma$.
+

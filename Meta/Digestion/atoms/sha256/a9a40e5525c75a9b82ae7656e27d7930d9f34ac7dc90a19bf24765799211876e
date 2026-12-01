@@ -1,0 +1,38 @@
+**Proposition 7.1 (Survival on a parameter wall and four-step mortality at the lower seam).** There is a three-coordinate step input with two flat coordinates and one singular coordinate, a four-sheet cover, and difference guards surviving on the wall $c_2=0$. Its positive finite certificate works throughout $0\le c_1<1/100$ on that wall, with a one-letter witness and hitting bound $209$. A change of the target lift at the upper seam gives an infeasible physical horizon of four and a fixed-Alice offline value at most $-(\sqrt2-1)/80$ in the corresponding five-state Bob game. The positive and mortal games both have assignment bound zero.
+
+**Proof.** Set $a=\sqrt2-1$, $b=a/4$, $\alpha=a$, $\beta=b$, and let $F=\mathbf 1_{[0,a)}$ and $h=\mathbf 1_{[0,1/2)}$. Use
+$$
+f(x)=(F(x),F(x)+h(x),h(x)-h(Rx)),\qquad R(x)=[x+a].
+$$
+Take the consecutive cuts $0,1/2-a,a,1/2,1-a,1$, with the endpoints of each interval retained in the physical model. The class sums at $0+\mathbb Z a$ and $1/2+\mathbb Z a$ modulo one are $(0,1,0)$ and $(0,-1,0)$. The flat coordinates can be taken along rows $e_1,e_3$ and the singular one along $e_2$. The transfers are $g_1(x)=\{x-a\}$ and $g_3=h$, and the flat means are $(a,0)$. Put $z_1=[y_1+b g_1(x)]$, $z_3=[y_3+b h(x)]$, and $w=[y_2]$. Take
+$$
+(A_1,A_2,t)=(x+2z_1,z_3,-z_1)\pmod1,\qquad
+\rho=(1/2,0),\qquad \eta=-1/4+a/2 .
+$$
+Then $x=[c_1+j/2+2t]$, with degree two on each of the two phases. Advancing $(j,t)$ by $(1,\eta)$ advances $x$ by $a$ modulo one. For a nonzero character $k$, the scalar step $k(F+h)$ has mean $k(a+1/2)$ and a nonzero class sum, so the descent in §3 uses frequency four with an irrational mean.
+
+In the one-phase physical controller let $h_i,h'_i$ be the respective interior values of $h(x)$ and $h(Rx)$ on interval $i$. On every closed branch of the first three physical coordinates $x,y_1,y_2$, require $y_3=1-b h_i$ and choose the target $y'_3=1-b h'_i$. These are literal branch choices with difference guards. At good $x$ on $c_2=0$, the compatible lift is $1$ where $h=0$ and $1-b$ where $h=1$. Successive generic edges share that lift, so every generic orbit lifts to a permitted path. Off the wall every generic letter is empty. The criterion in Proposition 4.1 therefore gives precisely the wall as the surviving parameters. In particular $c_1=\sqrt3/1000$ survives as does $c_1=0$.
+
+The independent exact check found 12 one-letter factors and 23 two-letter factors at $c_1=0$ on the wall, with the same lists on $0<c_1<1/100$. One can reproduce the lists by tagging letters by interval and wraps in $y_1,y_2$. The interior $x$ wrap and lift bits are fixed by the interval. In each chart compute $x=\{c_1+j/2+2t\}$ and $y_1=\{-t-b\{x-a\}\}$. Intersect the strict $x$ interval and the strict source and target wrap tests. The bounds in $w$ have constant $K$ endpoints. Bounds in $t$ are affine over $K$ in $c_1$. For two letters add the second bounds pulled back by $t\mapsto t+\eta$ and $w\mapsto w+b(F+h)$ with their prescribed wraps. Pair each strict lower bound with each strict upper bound. The resulting parameter inequalities give the listed counts and the same tags throughout the interval.
+
+For the hitting certificate at $c_1=0$, take phase $j=0$ and
+$$
+O_{\mathrm{inner}}=(1/9,1/6)\times(1/8,3/4).
+$$
+Start from its closed complement in phase zero and the full closed square in phase one. Intersect each rectangle with $[j/2+2t]$ in the respective closed $x$ intervals $[0,a]$, $[a,1/2]$, $[1/2,1]$. Their $w$ increments are $2b,b,0$. Translate by $(\eta,\text{increment})$ modulo one, allowing both torus seam representatives, and intersect with the closed avoidance set of the next phase. The exact union of rectangles first becomes empty after 209 steps. Endpoints can be stored in $1440^{-1}\mathbb Z[\sqrt2]$. The shift $t\mapsto t-c_1/2$ commutes with advancement and keeps the horizontal projection, transporting the inner box into
+$$
+O=(1/10,7/40)\times(1/8,3/4)
+$$
+for $0\le c_1<1/100$. Thus the same bound holds for $O$. Its closure lies in the chart $1/2-a<x<a$ with $x+a>1/2$ throughout this range, with zero $x,y_1,y_2$ wraps for the step. On the wall it witnesses a single tagged letter $u$ from the interior physical lift $1-b$ to the upper seam $1$. Its image $Qu$ consists of $\varnothing$ and the singleton target state. All consecutive generic letters compose with the prescribed lift. Every tested generic return ending in $u$ preserves that image. This is the finite test of Theorem 5.1 with $h=1$ and $H=209$.
+
+For the mortal variant use $y'_3=0$ whenever $h_i=1,h'_i=0$, by taking literal displacement $b-1$ in that coordinate. All input guards still require $y_3=1-b$ or $1$. Writing $L_3=1-b$, the third-coordinate input and output pairs in the five intervals are
+$$
+(L_3,L_3),\quad (L_3,0),\quad (L_3,0),\quad (1,1),\quad (1,L_3).
+$$
+Both legal endpoint wraps in $x$ give seven projected branch labels. The adjacent intervals at $x=1-a$ each allow both endpoint wraps. Pull the closed horizontal intervals and third-coordinate source singletons back by the literal prefix sums. The counts of feasible projected words at lengths $1,2,3,4$ are $7,6,4,0$. The full $y_1,y_2$ branches can extend every feasible projected prefix by half-open wraps. This computation includes the physical cut and seam point intervals.
+
+For the quantitative bound, take the seven projected labels and enumerate their $7^4$ words, intersecting each horizontal input interval with its own closed wrap domain before the pullback. In each coordinate take the largest lower bound minus the smallest upper bound of the pulled-back intervals. The minimum across words of the larger of the two gaps is $b$. This is an exact comparison in the basis $(1,\sqrt2)$ using the displayed pairs. For an actual four-step original block in the min-plus game, let $D_{
+m loss}$ be its mean loss and $C_i(t)$ the sum of column $i$ deficits strictly before time $t$. The virtual diagonal profile in coordinate $j$ equals the actual projective profile plus $C_j(t)-C_0(t)$. A guard bound $l\le p_j\le u$ relaxes in the actual profile by at most $v_0(t)$ below and $v_j(t)$ above, by the column competitors for columns $0$ and $j$. Thus the virtual profile at that input is in $[l-C_0(4),u+C_j(4)]$. The total increase of width is at most $\sum_i C_i(4)=5D_{\rm loss}$. The measured gap forces $D_{\rm loss}\ge b/5$. A connector loses at least one. A consecutive auxiliary pair has gap one, which by the same deficit bound gives loss at least $1/5$. A block can pass between the original and auxiliary systems only through a connector. Therefore every four-step block loses at least $b/5$, giving $V\le-b/20=-a/80$.
+
+The audit also replayed 256 positive steps in $K$ from $c_1=c_2=0$, $j=0$, $(t,w)=(1/7,2/7)$, including 128 inputs using $y_3=1$. It compared virtual and actual scores from a fixed auxiliary Alice phase with a prepended connector, checked all 120 assignments for each of three tested original matrices, and matched direct enumeration of Bob walks with the terminal minima on four prefixes. It separately tested the cover count and sheet bijection on 48 exact points. The all-real conclusions follow from the closed hitting and survival proofs.
+

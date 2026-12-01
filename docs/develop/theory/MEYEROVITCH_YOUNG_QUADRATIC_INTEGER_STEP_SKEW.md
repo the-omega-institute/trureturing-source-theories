@@ -259,3 +259,9 @@ The finite replay in the research archive, `q61-full-closed-skew-delivery-202612
 **Scope.** Theorems 1.1 and 6.1 concern the stated two-coordinate integer-step relation and its difference-guard primitive realization. Equality returns the exact value at the mean-assignment bound. A negative threshold decision certifies a strict upper bound in $K$ for $V$. Exact recovery of $V$ in the strict-gap case remains open here. The original exact-value and field-membership questions for arbitrary primitive graph pairs, and the unrestricted closed translation decision problem, remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Finite-dimensional vector skew extension
+
+The vector companion applies the scalar phase obstruction of Theorem 2.1 to each nonzero transverse character via the finite flat cover. It gives the free-start decision for arbitrary finite vector dimension using relative parameter cells, literal lift bits and finite physical closed-word certificates. [Vector step companion](MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)
+
+## 追加锚（本行以下为增补区）
