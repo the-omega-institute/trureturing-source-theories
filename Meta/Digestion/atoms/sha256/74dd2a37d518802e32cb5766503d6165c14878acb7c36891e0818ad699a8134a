@@ -1,0 +1,19 @@
+## 6. Exact replay, sources and scope
+
+For the positive one-letter certificate take $u$ to name branch 1 and use the box $(1/10,2/5)\times(1/10,1/2)$. There are eight full branches, including the two extra $f=0$ seam lifts for each of its two $x$ branches. Use the four overlapping closed rectangles forming the box complement in the square. Start at this union for zero remaining steps. At each step take its inverse translates, intersect with the matching full branch domains and the box complement, and deduplicate identical rectangles. This gives precisely the starts of avoiding prefixes. In exact $K$ arithmetic the first empty union is at $H=30$. The independent replay's counts at horizons $0$ through $30$ were
+
+$$
+\begin{gathered}
+4,32,69,104,130,157,176,191,195,181,163,133,119,100,96,90,83,\\
+75,66,59,51,40,29,17,14,10,8,6,4,2,0.
+\end{gathered}
+$$
+
+The one-phase automaton has the nonempty phase set and the sink, so $|Qu|=2$. Every generic letter enables a loop. All 1,095 generic return factors of lengths 2 through 32 passed the return condition in Theorem 3.1. The independent replay also checked the four assignment means, 4,096 physical updates and terminal minima from zero, and direct minimization over Bob walks for two seven-step words. Closed rectangle pullbacks for the alternating game gave four length-six branch words from each phase and zero at length seven. From $A$ the length-six words were $141423$, $142413$, $241413$, $241423$. From $B$ they were $414142$, $414241$, $424141$, $424241$.
+
+Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, supply the offline payoff in equation (6) and pose Question 6.1. The minimum there runs over full Bob walks in $G$, as the formula and payoff domain specify. Theorem C gives rationality and finite-time exact computation on primitive graphs with integer payoffs. Section 6 covers rational payoffs by clearing denominators. Theorems A and B address the covering radius of primitive sofic shifts. Theorem D gives the invariant-joining formula with the stated integer-payoff hypothesis. Question 6.2 asks a separate shift-space question. The public record has one version dated 22 March 2026 and gives no journal reference. [arXiv record](https://arxiv.org/abs/2603.21449) · [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Theorem C](https://arxiv.org/html/2603.21449v1#Thmthm3) · [Theorem D](https://arxiv.org/html/2603.21449v1#Thmthm4) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [DOI](https://doi.org/10.48550/arXiv.2603.21449)
+
+These ordinary proofs are from the authored research note *Closed assignment threshold for a two-coordinate skew translation* dated 1 December 2026, with SHA-256 a7d1d5bafb4df248df3efb410bca7111fad3090ba2ab4f89a7c6e0ba32ac5db8. The Theory publication follows a separate sshx review of that exact note, with one approval and no required corrections. The review independently replayed the finite examples using integer-pair arithmetic in $K$. The minimum-image certificate comes from the discrete-projection work in §23 of the assignment volume. The earlier guarded-translation research note supplied the uniform-margin, exact-face-return and balanced-block comparisons. [Assignment-volume provenance](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#23-deciding-the-closed-threshold-with-a-discrete-linear-projection)
+
+Theorems 3.1 and 4.1 cover the specified skew translation with rational nonintegral mean. At the cap the value is computed exactly in $K$. Below it the algorithm supplies a strict gap, while exact recovery below the cap in this class is open. The unrestricted closed translation problem and general field membership in Question 6.1 remain open. Formalization of the present results is outstanding.
+

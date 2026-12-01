@@ -1,0 +1,5 @@
+source_id = "meyerovitch-young-closed-skew-phase-control"
+path = "docs/develop/theory/MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

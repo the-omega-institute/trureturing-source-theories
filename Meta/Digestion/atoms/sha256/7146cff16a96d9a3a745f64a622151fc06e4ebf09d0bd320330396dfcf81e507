@@ -1,0 +1,27 @@
+**Lemma 2.2 (Haar empirical distribution and effective uniform hitting).** Every infinite full closed branch path has empirical distribution equal to Haar on the torus. For any open box with $K$ endpoints strictly inside the square, one can compute $H$ such that every full path hits it at a time in $[0,H]$.
+
+**Proof.** Consider a stationary process on full branch paths and write $\nu$ for the one-time torus law. Its $x$ marginal is invariant under rotation by $\alpha$. By Fourier coefficients and irrationality this marginal is Lebesgue, so the cuts are null. The joint law is then invariant under $T$ with any measurable choice of values at cuts, since legal output lifts agree on the torus.
+
+For $k\in\mathbb Z\setminus\{0\}$, let $h_k$ be the Radon–Nikodym density, with respect to Lebesgue in $x$, of the complex measure $A\mapsto\int_{A\times\mathbb T} e^{2\pi i k y}\,d\nu(x,y)$. Its modulus is at most one and invariance gives
+
+$$
+h_k(x+\alpha)=e^{2\pi i k\beta f(x)}h_k(x)
+$$
+
+almost everywhere. The modulus is constant almost everywhere, since a rotation-invariant $L^2$ function has only the constant Fourier coefficient. If the constant is positive, normalize to a function $h$ of modulus one.
+
+Let $a_q/q$ run through convergents of $\alpha$ with $d\nmid q$. There are infinitely many, since successive denominators are coprime. We have $q\alpha-a_q\to0$. Put $F_q(x)=\sum_{j=0}^{q-1} f(x+j\alpha)$ and $D_q(x)=dF_q(x)-pq$. Each of the first $q$ orbit points is within circular distance $1/q$ of its partner on the shifted $q$-grid $x+j a_q/q$. The grid counts each partition interval to within two of $q$ times its length. Changing the grid to the orbit changes the count only at grid points within $1/q$ of an endpoint, a uniformly bounded number. The finitely many fixed step heights therefore give a uniform bound on $D_q$. Cut choices also change the count by a uniformly bounded amount, since an irrational-rotation orbit hits each cut at most once. The integer $D_q$ is nonzero because $d\nmid pq$.
+
+Write $\beta=r+s\alpha$ with $r,s\in\mathbb Q$, using that $K$ has degree two. Then
+
+$$
+\beta F_q(x)=\frac p d(rq+s a_q)+\frac{\beta}{d}D_q(x)
+             +\frac{ps}{d}(q\alpha-a_q).
+$$
+
+The first term modulo one lies in a fixed finite rational set. The second lies in a fixed finite set of irrational numbers, since $\beta$ is irrational and $D_q$ is bounded and nonzero. After multiplication by $k\ne0$, all their sums have a common positive distance from the integers. The last term tends uniformly to zero. Thus $e^{2\pi i k\beta F_q(x)}$ stays uniformly separated from one for large qualifying $q$. Iterating the density equation gives this same exponential as $h(x+q\alpha)\overline{h(x)}$ almost everywhere. Continuity of translations in $L^2(\mathbb T)$ forces convergence to one in $L^2$, a contradiction. All $h_k$ for $k\ne0$ vanish. Together with the Lebesgue $x$ marginal, this determines $\nu$ as product Haar by trigonometric polynomials.
+
+Record square points and branch labels in the one-sided full path space. It is compact by closedness of the branches, and its shift is continuous. Empirical measures of successive shifts of any full path have stationary subsequential limits by telescoping. Every limit has one-time torus marginal Haar by the preceding argument. This proves empirical convergence and implies that every full path visits every interior open box.
+
+For a proposed $H$, test whether a full prefix with $H$ edges and $H+1$ points can avoid the box. Its complement in the square is a finite union of closed rectangles. Enumerate the branches and a rectangle for each of the $H+1$ points. Pull each constraint back by the appropriate prefix translation and solve weak affine feasibility over $K$. Field elements and their signs are exact, so ordinary linear elimination decides this test. If a prefix existed at every horizon, finite branching and nested compact sets of starts would give an infinite avoiding path. The Haar conclusion rules this out. Hence the first infeasible avoidance horizon is a verified bound $H$. The test retains the original closed choices at cuts and seams.
+

@@ -1,0 +1,8 @@
+**Definition 2.1 (Full branches and closed phase control).** Put $K=\mathbb Q(\sqrt 2)$ and take irrational $\alpha,\beta\in K\cap(0,1)$. Let $f$ be integer-valued and constant on the open intervals of a finite circle partition at $K$-valued cuts, including zero. Its mean $\mu=\int_{\mathbb T} f(x)\,dx$ is an exact element of $K$, obtained by multiplying lengths by step values and summing. We assume $\mu=p/d$ in lowest terms with $d\ge2$. The torus rule away from the cuts is
+
+$$
+T(x,y)=(x+\alpha,\ y+\beta f(x))\pmod 1.
+$$
+
+For each interval of value $j$, take its closure in $[0,1]$. For every integer pair $(a,b)$, keep the part of that interval times $[0,1]$ whose translate by $(\alpha-a,\beta j-b)$ lies in the square. The nonempty parts give finitely many closed rectangular branches, including any degenerate lifts. This keeps both adjacent values at an interior cut, the adjacent values at the respective lifts $0$ and $1$ of the $x$ seam, and every legal square output at a wrap. A permitted edge between two of finitely many phases uses one full branch translation on a closed $K$-polyhedral subset of its domain. Any real start in the square and any phase are allowed.
+
