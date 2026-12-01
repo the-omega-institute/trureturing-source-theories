@@ -1,0 +1,12 @@
+## 87. Strict-excess transfer at critical copy counts
+
+Use natural logarithms, the full trace norm and root fidelity $F(A,B)=\|\sqrt A\sqrt B\|_1$. For the physical partial trace $\mathcal T=\operatorname{Tr}_E$ onto a qubit, set $P=\mathcal T\rho$, $Q=\mathcal T\sigma$ and
+
+$$
+R=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad r=\|\rho-R\|_1,\qquad S=r^2/\Delta .
+\tag{87.1}
+$$
+
+Inverses act on reference supports. The two labels of the experiment are the source $\rho$ and the ordinary Petz return $R$. For physical copywise encoders $C_i=\operatorname{id}\otimes\Lambda_i$, the transported labels are $\bigotimes_i C_i\rho$ and $\bigotimes_i C_i R$. The reverse error $e$ is the maximum full trace error on the two labels of a common CPTP decoder, with access to all retained and encoded systems. If the compressed experiment uses the returns $R_i'$ recomputed from $C_i\sigma$ and $P,Q$, the forward error is $e_f=\|\bigotimes_i C_i R-\bigotimes_i R_i'\|_1$. The forward source and reference transports are exact, and $e_r$ is the decoder's maximum error from the recomputed labels. These conventions also apply to an isometric realization of a physical binary channel.
+
