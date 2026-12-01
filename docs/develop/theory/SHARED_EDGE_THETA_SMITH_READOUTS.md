@@ -344,3 +344,121 @@ The archived exact replay is `shared-edge-replay.py` in the research packet `the
 The prior exact replay enumerated 28,552 actual simple mask cycles, 9,570 fixed transcripts including 2,250 requiring a vertical, 84 folded kernels and 180 adaptive transcripts including four with ambiguous totals. The simplicial face matrices at $(p,k,t)=(2,2,1)$ and $(3,2,2)$ had three Smith factors equal to $4$ and $9$ respectively. The replay checked the 17 marked circuit classes and every mixed $A_5$ rim word on each of those instances. The embedded finite verifier discharges the local adaptive bounds used in Theorem 3.
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Exact adaptive cap on the bare pair of triangles
+
+This addition to Theorem 3 treats the source with $r_1=r_2=2$ and no attached edges. Section 8 gives the extra local certificate used in the proof. [PR #136](https://github.com/the-omega-institute/trureturing-source-theories/pull/136)
+
+**Theorem 7.1 (Exact adaptive scalar cap on the bare pair of triangles).** Let $p$ be an odd prime, $k\ge2$, $R=\mathbb Z/(p^k)$, and $c=p^{k-1}$. On the physical mask with path lengths $(4,5,4,5)$ and at most four static substitutions, each of $H$, $cH$, and the zero test of either has exact adaptive hard cap $55$. Here $cH$ is the coordinate of the marked class on the generator of Theorem 5. A deterministic decoder attains the cap, and the lower bound also holds for hard-cap zero-error randomization.
+
+**Proof.** Use the signed coordinates of the physical model, with $D$ head-positive, $T=U+P+L+Q$, $S=U+P$ and $V=-DS$. A candidate is a residue circulation with at most four discrepancies on the queried coordinates. All such candidates lift and their consistent prefixes extend to static words by the physical model. We can enumerate the candidates whenever the proof tests their totals. The difference of two totals is a source circulation. A vertex incident to precisely one edge of its nonzero support would force the coefficient there to vanish. Thus a difference has at least three support edges, and a difference with exactly three is supported on a triangle. These facts use only incidence signs.
+
+*Initial queries and reservation.* Query $U,P,L,Q$ once on each row and write $F$ for the vector of first sums. Reserve the row $e$ if $DF=\delta D_e$ for some nonzero $\delta$. The two support vertices of $DF$ identify $e$ by simplicity and an incidence entry determines $\delta$. The conserved vector with $T_e=F_e-\delta$ and $T_f=F_f$ for $f\ne e$ is denoted $T^0$. This is the only possibility for a total that differs from $F$ on exactly one row.
+
+*Screen orders.* Stop each row at its first repeat disagreement, called a flag. The displayed orders include the first four replies.
+
+~~~text
+standard    U P L Q U L Q U P Q
+balanced    U P L Q U L Q P U Q
+extended    U P L Q U L Q U P Q P L
+~~~
+
+A peer-pair screen takes one row to eight in the balanced order. If it flags, use the standard screen on the other row. If it reaches eight unanimously, use the extended screen on the other row. If that row flags, resume the short row in balanced order through ten or its flag. A successful pair screen has two copies per path on the short row and three per path on the long row. After a failed pair screen all its clean rows have $(3,2,2,3)$ copies, and at most one flag can be late, at position 11 or 12 on the third copy of $P$ or $L$.
+
+*Schedule and reserved exits.* With no reservation, screen every row in the standard order. If the reservation is an unshared edge, first screen the two rows outside its triangle in the standard order. At a flag there, use the standard order on all remaining rows. If both outside rows are unanimous, run the peer-pair screen on the other two rows of the triangle through $e$. At failure use the standard screen on $e$. At success the four rows outside $e$ have used $10+10+8+12=40$ probes. A candidate with $T\ne T^0$ either differs from $T^0$ on a support triangle through $e$ or differs on at least three rows outside $e$. The former spends at least $2+3$ on its peers and the latter at least six outside $e$. Thus $T=T^0$. The wrong first sum on $e$ costs one, and changing a correct-sum row with at least two copies per path costs four. All outside rows are therefore exact. Apply Theorem 3's ordinary sum-flag cap 15 on $e$ from its initial four replies. Each endpoint's actual vertical gives one probe of $S_e$ after subtracting the known incidence contribution and accounting for its sign. This costs at most $40+15$.
+
+If the reservation is the shared edge, run the peer-pair screen on one detour $A$. At failure screen all other rows by the standard order. At success, both rows of $A$ are exact before any repeats on the other detour. Their totals coincide when the detours are oriented from $a$ to $b$. Their first sums likewise coincide because they equal their entries of $T^0$. Changing this common total would cost at least five on $A$. Since $DF\ne0$, with the totals on $A$ correct there is at least one discrepancy elsewhere. A coefficient change at fixed total costs at least four on either row of $A$. This fixes all their coefficients.
+
+Take a reference circulation $z^0$ whose horizontals are the initial replies except that $Q_e$ is decreased by $\delta$. Its totals are $T^0$ and its vertical vector is $V^0=-DS^0$. Subtract the reference from each reply of the three remaining rows and their three vertices. On the horizontals in $A$ the actual difference is zero, and on the vertical at the internal vertex of $A$ it is zero as well. Writing $D_\triangle$ for incidence on the remaining triangle, its actual vertical vector is
+$$
+(V-V^0)|_\triangle=-D_\triangle\big((S-S^0)|_{E(\triangle)}\big).
+$$
+At the shared endpoints this uses the original physical vertical once each, with the whole reference vertical subtracted, including the known contribution of $A$. The difference is therefore a circulation on the bare triangle. Each normalized reply comes from its corresponding original physical coordinate by translation and, for cyclic horizontal orientations, possibly negation. The static discrepancies on those coordinates are preserved. The first four replies of each triangle row are already available. Its cyclic first sums on the two peers are equal and its shared row is an outlier. The triangle policy below uses at most 35 queries including those first replies and any vertex probes. The successful detour screen adds 20. Add the known gain of $z^0$ to the triangle result.
+
+*Regular screen exits.* At each such exit every clean row has $(3,2,2,3)$ copies and each flagged row has one repeat disagreement. At most one flag is late. Unless a sole flag is handled immediately as described below, confirm a second-copy flag by taking a third copy on that path. Third-copy flags already have their triples. A normal flagged row then uses at most ten probes since its latest second-copy flag is at position nine. A late flag uses at most twelve. A flagged triple with a majority fixes a unique row of cost one, obtained by using its majority coefficient and using the first values on the other paths. At cost at most two, this majority row can change in at most one coefficient. A triple with three distinct values requires cost at least two. For a late flag the first gain is already correct at cost at most three. A gain change would cost three on one gain path in addition to the flag discrepancy.
+
+With no flags there is no reservation. Each wrong clean sum costs two, so either zero or two sums are wrong. In the first case a gain change at fixed sum needs at least five discrepancies. In the second case each wrong row spends exactly two and can change only $P$ or $L$. Thus the first gains suffice at 50 probes.
+
+With at least two flags, all clean gains are exact because changing a gain path on a clean row costs three in addition to the flag costs. With three or four flags all clean sums are also exact. Relative to the majority rows, at most one flagged row can have cost at least two, including a row with three distinct replies. If there is a three-distinct row, all other flags have cost one and only the total on that row is unspecified by the majorities. Otherwise any two candidate totals can differ on at most two rows, and hence agree by conservation. At the known totals a flagged row of cost at most two with majority sum equal to its total must equal its majority. The exceptional row, if present, spends two in addition to the other two flags, so fresh $U,Q$ probes are truthful. The cost is at most 54, using at most two probes beyond the screen and confirmations.
+
+With exactly two flags, a candidate total with a wrong clean sum must use the two majority rows and have just one wrong clean sum of cost two. The total is unique among such candidates since two of them could differ only on two clean rows. There is also at most one total with every clean sum correct, by the same support argument on the two flags. If both totals occur, their difference is a triangle on the two flags and the wrong clean row. The all-correct-clean total must therefore differ from each flagged majority sum and spend at least two at each flag. Both alternatives have used all four errors. Read fresh $U,Q$ on each normal flagged row and use the first gain on a late row, if present. This uses at most $50+4$ or $52+2$. If the total is unique, each flag has local budget at most three. On normal flags use the confirmed horizontal cap 12 from Section 8. A late flag needs no more probes. The total is at most $30+12+12$.
+
+With a sole flag, test before confirming it whether a candidate has all clean sums correct. For such a candidate, comparison with any other total changes at most the flag and one clean row, so the total is unique. All clean rows are exact because of the flag discrepancy. In an unreserved schedule the flagged first sum must be correct, since a sole wrong first sum would reserve that row. In a reserved schedule the regular exit already has a flag outside the reservation. If this is the sole flag, the all-correct-clean candidate is impossible by the defining defect $DF=\delta D_e$. Thus this exit uses an unconfirmed standard repeat flag with correct initial sum. Apply the cap-15 ordinary continuation with the two normalized endpoint verticals, for at most $40+15$ probes.
+
+In the other sole-flag exits every candidate has exactly one wrong clean sum, since two wrong clean sums and a flag would cost at least five. Confirm the flag. If the total is now unique, the flag has local budget at most two, so use the confirmed horizontal cap 12 on a normal flag or keep the first gain on a late flag. The wrong-sum clean row has local budget at most three and uses the cap 13 rule below. The other three rows cost ten each, giving $30+12+13=55$.
+
+If totals remain ambiguous, two different vectors must have different wrong clean rows and differ on exactly the triangle containing those two rows and the flag. A third wrong clean row would give a different triangle sharing the flag and one of the first pair of clean rows, impossible in a simple graph. The same wrong clean row cannot support two different totals. The two rows off the active triangle are exact. Take any feasible total vector as reference, and subtract its entries on the active triangle from the $Q$ coordinates there. After signing the rows cyclically, the two candidates have common cyclic totals equal to the two different clean first sums. Only horizontal probes are used below for this case. This transformation preserves all discrepancy counts and the gain is restored using the known offsets and orientation signs. The triangle continuation takes at most 35 including its screen and confirmation. The two outside rows add 20.
+
+*Unanimous completion at cap 13.* With a known wrong first sum, ten unanimous replies and budget three, exactly one coefficient differs from the consensus. Read the fourth $U$. If it disagrees, $Q$ is exact because a changed $Q$ would leave no substitution for this $U$ reply. Read one fresh copy each of $P,L$, stopping at the first disagreement. A disagreement excludes changed $U$, which would have exhausted the budget. With two agreements a change on $P$ or $L$ would cost three copies on its own path plus the false fourth $U$. Hence $U$ changed and its fourth reply is truthful. If the fourth $U$ agrees, $U$ is exact. Read a fresh $Q$ and read one more only on disagreement. Two disagreements force a changed $Q$, since an unchanged $Q$ would use two extra substitutions above the cost of changing another path. An agreement forces the consensus $Q$, since a changed $Q$ already spends three. All continuations fit the remaining capacities.
+
+*Triangle continuation when the two clean sums differ.* Work in cyclic coordinates and let $a,b$ be the clean first sums. Let $X$ be the confirmed flagged row. The common total is $a$ or $b$ by the budget, and the correct-sum clean row is exact. The other clean row differs in only one coefficient. If $X$ has no majority or its majority sum lies outside $\{a,b\}$, it costs at least two. The wrong-sum clean row spends exactly two on $P$ or $L$, and fresh $U,Q$ on $X$ are truthful. This costs at most $32+2$.
+
+Otherwise name the clean rows $A,B$ so that the majority sum on $X$ is $a$. At total $a$, $X$ equals its majority because a same-sum change there costs at least three. The change on $B$ either spends three on a gain path, exhausting the budget with $X$, or spends two on $P$ or $L$, leaving one substitution. At total $b$, $B$ is exact and both $X$ and $A$ cost two, with the change on $A$ confined to $P$ or $L$. All future probes at total $b$ are truthful.
+
+Read a fresh $U$ on $B$. A disagreement forces total $a$ and fixes $Q$ at the consensus. Read fresh $P,L$ on $B$, stopping on a disagreement, to distinguish changed $U$ from a corrupt fresh $U$ by the same discrepancy counts as in the cap-13 rule. If the new $U$ agrees, keep its consensus and read fresh $Q$ on $B$. A disagreement forces total $a$. A second fresh $Q$ decides between a changed $Q$ on two disagreements and the consensus on agreement. These disagreement exits add at most three probes.
+
+If both gain probes on $B$ agree, $B$ has its consensus gain. On $X$, test any gain path on which changing its majority coefficient by $b-a$ would fit the local cost of two. At a late flag there are no such paths. Otherwise test each once until a disagreement with the majority. Agreements exclude each tested deviation. A disagreement uses the last substitution at total $a$ and is truthful at total $b$. Another fresh copy of that path, if available, gives the truthful coefficient. If the path is exhausted it is $U$, since $Q$ has length five. In that case the three earlier copies of $U$ could support the deviation only if $U$ itself was flagged. Such a flag was confirmed by query nine on its row, so the screen and confirmation used at most 29 on the triangle. Read $P$ and $L$ on $A$. A disagreement from its first values identifies total $b$ and validates the new $U$ on $X$. If both agree, the majority on $X$ is correct. With a fresh copy available the normal screen bound is $30+2+2+1=35$. With $U$ exhausted it is $29+2+2+2=35$. A late flag uses at most $32+3=35$.
+
+*Full bare-triangle policy.* After one probe of each path on each row, use standard screens if the cyclic first sums are all equal or all distinct. With an outlier, run the peer-pair screen on the two equal-sum rows. If it succeeds, changing their common total would cost five. Any fixed-sum change would cost four in addition to the outlier discrepancy, so the peers are exact. Use cap 15 on the outlier with the two real normalized endpoint verticals for $8+12+15=35$. If the pair screen fails, screen the outlier by the standard order. The regular screen bounds above apply with three rows, saving 20 probes from the five-row counts in the zero-, two-, and three-flag cases. With one flag and equal clean sums, the correct total is their common sum and both clean rows are exact. This case comes from the all-equal initial pattern, since any failed outlier screen has a peer flag and hence different clean sums when only one flag occurs. Use the unconfirmed cap-15 continuation for $20+15$. With one flag and different clean sums, use the triangle continuation just proved. Each of these policies determines the gain of each triangle row and so allows the original orientation signs in the sum.
+
+*Sharpness.* The lower-bound witnesses in Theorem 3 are integral circulations supported on one row and possibly its two endpoint verticals, so they apply on the five-row source. On a zero transcript let $B$ be the first query by which each upper and lower connector and each direct/direct and alternate/alternate rectangle has five hits. Each witness has gain $\pm1$. Below five hits its word can imitate zero, so a correct strategy must reach $B$. The ten disjoint connector obligations give $B\ge50$. If $B\ge51$, follow zero through $B-1$ and then follow a witness with fifth hit at $B$. Both words fit through $B+3$, which forces at least $B+4\ge55$ probes.
+
+If $B=50$, the query prefix through $B$ is entirely horizontal. The connector and rectangle inequalities force the counts on every row to be $(a,b,b,a)$ with $a+b=5$ and $1\le a,b\le4$. On path $j$ queried at $B$, answer $+1$ in path orientation. The two row circulations with $+1$ on $j$ and $-1$ on either path of opposite gain, and with the required verticals, each have four earlier discrepancies. One is a connector and one is a rectangle. Their supports off $j$ are disjoint. During the next four probes answer $+1$ on $j$ until the first probe off it. At that probe choose a circulation that is zero there and follow it thereafter. It fits through $B+4$, as does zero since among the five replies from $B$ at least one is zero. If all four probes stay on $j$, the path has length five and had count one at $B$. The other path of the same gain also had count one. A circulation with $+1$ on $j$ and $-1$ on that partner has gain zero and fits with one discrepancy, while an opposite-gain circulation still fits. Each ambiguous prefix extends to the two static words. A unit gain is distinct from zero both before and after multiplication by $c$. The finite seed argument of the physical model gives the same lower bound for every listed objective under zero-error randomization.
+
+## 8. Confirmed local states and sources for Theorem 7.1
+
+The potential-system verifier of Theorem 3 tracks the known-total row and the exact remaining physical capacities. Its equations use additions and unit signs, so the same checks apply to nonunit reply differences. The cap 15 states are the seven ordinary states checked by `verify_ordinary`. A second-copy repeat flag followed by one more read creates additional states. The check below uses Theorem 3's verifier to cover those states, including every equality class of the confirmation reply, both possible first-sum conditions, and the late flags. A terminal state imposes one value of the target difference on every feasible family. The budgets count all probes already taken on that row.
+
+~~~python
+def verify_confirmed():
+    balanced = (0, 1, 2, 3, 0, 2, 3, 1, 0, 3)
+    schedules = (
+        (SCREEN, range(5, 11), (14, 32)),
+        (balanced, range(5, 11), (14, 32)),
+        (SCREEN + (1, 2), (11, 12), (2, 4)),
+    )
+    budget, cap = 3, 12
+
+    def split(state, kind):
+        remaining, families, fresh, unequal = state
+        options = branches(families, kind, fresh, unequal, budget)
+        assert options is not None
+        remaining = consume(remaining, kind)
+        return [(value, (remaining, *child)) for value, child in options]
+
+    for order, flag_lengths, expected_counts in schedules:
+        for wrong_sum, expected_count in zip((False, True), expected_counts):
+            state = start(budget, 0)
+            checked = 0
+            for length, kind in enumerate(order[3:], 4):
+                options = split(state, kind)
+                expected = ()
+                if wrong_sum and kind == 3:
+                    expected = None if length == 4 else (1,)
+                state = next(child for value, child in options if value == expected)
+                if length not in flag_lengths:
+                    continue
+                for value, child in options:
+                    if value == expected or not child[1]:
+                        continue
+                    if order[:length].count(kind) == 2:
+                        completions = split(child, kind)
+                        prefix_length = length + 1
+                    else:
+                        completions = [(value, child)]
+                        prefix_length = length
+                    for _, confirmed in completions:
+                        remaining, families, fresh, unequal = confirmed
+                        policy = strategy(remaining, cap - prefix_length,
+                                          families, fresh, unequal, budget)
+                        assert policy is not None
+                        checked += 1
+            assert checked == expected_count
+    print('98 confirmed cap-12 states using horizontal probes only')
+
+verify_confirmed()
+~~~
+
+The reserved-row schedule and the five-row support analysis are from the December 1, 2026 research proof `smith-double-triangle-screen-20261201/proof.txt` (SHA-256 `035ead9375303b64f52b9d9a9d92e8e7873f66f012601e504211103dc6cb3e4a`). The triangle policy and confirmed-state enumeration develop the November 26 research packet `mask-bare-triangle-four-error-exact` (proof SHA-256 `350c4f16a10639b0dc435a0d1ec845499c708ae4b905d9fb301207e8f248dcb2`). The cap-13 rule and the lower witnesses come from Theorem 3. The December 1 independent audit replayed the 105 ordinary and confirmed symbolic starting states and the signed triangle policy. Its separate exact checks over $\mathbb Z/9$ used both unit and nonunit differences. The general cap is a proof result. The scope here is the scalar readout on the five-edge bare source, with finite residue enumeration for candidate tests.
+
+## 追加锚（本行以下为增补区）
