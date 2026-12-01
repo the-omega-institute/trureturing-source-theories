@@ -1,0 +1,35 @@
+**Theorem 4.1 (Physical assignment comparison).** If the permitted guards in Definition 2.1 are difference guards in $(0,x,y)$, there is an effective primitive Alice game with complete three-state Bob and mean-assignment cap zero. It has physical value $V=0$ exactly when the closed system survives. In the negative case one can compute a strict gap. The same test decides equality at the computed cap of a primitive input game with complete three-state Bob whenever its entire tight relation is of the form in Definition 2.1.
+
+**Proof.** For an Alice edge $e$ with matrix $M_e$, let $S=(S_0,S_1,S_2)$ store Bob's three least costs conditional on the final vertex. With $F_w$ denoting the composition in word order,
+
+$$
+F_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad
+S_{\mathrm{initial}}=(0,0,0),\qquad W(w)=\min_j F_w(0)_j.
+$$
+
+This follows by splitting Bob's walk at its final edge. The physical zero allows all starts, and the final minimum allows all ends. Put $z=(0,x,y)$ where $x=S_1-S_0$ and $y=S_2-S_0$. Combine bounds of the same type $z_j-z_i\le c_{ij}$ by minima and fill missing types with redundant bounds valid on the bounded guard. Discard an empty guard. For its branch displacement $\eta=(\eta_1,\eta_2)$ define
+
+$$
+d_0=-\frac{\eta_1+\eta_2}{3},\qquad d_j=d_0+\eta_j\ (j=1,2),\qquad
+M_e(j,j)=d_j,\quad M_e(i,j)=d_j+c_{ij}\ (i\ne j).
+$$
+
+Write $b(S)=\frac13\sum_i S_i$. The diagonal candidates show $b(F_e(S))\le b(S)$. Equality holds exactly when all diagonal candidates minimize their columns, which is precisely the closed difference guard. In that case $S$ advances by $d$ and $(x,y)$ by $\eta$. A rectangle is a difference guard by its bounds on $x,y$ and a redundant pair on their difference. At a guard point each column comparison can be summed against any permutation of the input rows. The input scores cancel, proving that every assignment costs at least the zero diagonal sum. Hence each synthesized guard edge has minimum assignment mean zero.
+
+Include a connector of constant matrix $-1$ for every ordered pair of phases, including loops. It outputs $(\min_i S_i-1)\mathbf 1$ and lowers $b$ by at least one. Add two auxiliary phases with zero-displacement edges in opposite directions guarded respectively by the singletons $(0,0)$ and $(1,1)$, and connect them by the same rule. These two guarded edges cannot be tight consecutively, but their assignment weights make a cycle of mean zero even when the original system is mortal. The maximum cycle mean of the minimum assignment weights is therefore zero. Both adjacency matrices are positive. A common $K$-valued scalar added to every payoff shifts both the cap and the value by that scalar.
+
+Completeness of Bob gives a uniform spread bound
+$B=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|$ on the output of any edge. Compare column minima using a row minimizing one column and then exchange the columns. Centering by the mean gives the compact score domain $\{S:b(S)=0,\ \max_i S_i-\min_i S_i\le B\}$, containing physical zero. Monotonicity and equivariance under adding a constant imply
+
+$$
+\lVert F_w(S)-F_w(S')\rVert_\infty\le\lVert S-S'\rVert_\infty
+$$
+
+for every word. Given an infinite tight trajectory, center its virtual start at mean zero. Every positive-length virtual prefix has terminal minimum at least $-B$. From any prescribed Alice start one connector reaches the virtual phase and leaves actual score $-\mathbf1$. The bound above transfers the virtual terminal minimum to the physical one at a cost independent of prefix length. When starting in the virtual phase, one may instead play directly from zero. The asymptotic physical value is therefore at least zero, and the mean bound gives the reverse inequality.
+
+If the system is mortal, choose an infeasible tight horizon $N\ge2$. The same horizon excludes tight paths in the synthesized game, since connectors lose and the auxiliary part cannot be tight twice. Over every legal length-$N$ word and the compact centered score domain, total mean loss is a continuous nonnegative function, strictly positive since zero would require all steps to be tight. Its common minimum $\Delta>0$ is computable over $K$. Choose each column minimizer at each step, use its weak affine comparisons to define a chamber, and minimize the resulting affine loss on each nonempty chamber. There are finitely many chambers and words. Every physical word of length $n$ loses at least $\lfloor n/N\rfloor\Delta$ in mean. Its free terminal minimum is at most its terminal mean, giving $V\le-\Delta/N$.
+
+For completeness, let $H_n=\max_{|w|=n} W(w)$ with free Alice endpoints. After a length-$n$ prefix the score vector is componentwise at most $(H_n+B)\mathbf1$. Thus $H_{n+m}\le H_n+H_m+B$ for $n,m>0$. Fekete's lemma applied to $H_n+B$ gives an ordinary normalized limit, bounded below by the least one-edge payoff. A connector from a prescribed Alice start to a maximizing word costs one unit and adds one step, so the prescribed-start limit agrees with the free one.
+
+For the input-game comparison, let $g(e)=\frac13\min_\pi\sum_j M_e(\pi(j),j)$ and let $\lambda$ be its maximum cycle mean. Summing the column inequalities for a minimizing assignment proves $b(F_e(S))-b(S)\le g(e)$. Set $H(v)$ to the maximum walk weight from $v$ in weights $g-\lambda$, including the empty walk. Every cycle has nonpositive weight, so removing such cycles shows that a finite maximum suffices. Then $g(e)\le\lambda+H(\mathrm{source})-H(\mathrm{target})$. The latter edge bound minus the actual mean increment is a nonnegative loss. It vanishes exactly when the potential inequality is tight and an assignment attaining $g(e)$ minimizes all its columns. Potential terms telescope to a bounded endpoint difference. A tight trajectory then gives a virtual payoff at least $n\lambda-O(1)$, which transfers to actual zero by nonexpansiveness and a bounded-length Alice path to the virtual phase. In a primitive graph one may choose a common bridge length for all ordered phase pairs. Its bounded cost also gives the prescribed-start limit from the free one. If there is no tight trajectory, the same compact, piecewise-affine block minimum gives $V\le\lambda-\Delta/N$. The mean bound gives $V\le\lambda$ in either case. In particular, the equality case gives the exact value $\lambda\in K$.
+

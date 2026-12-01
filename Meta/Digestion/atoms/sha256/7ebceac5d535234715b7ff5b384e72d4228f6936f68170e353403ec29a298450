@@ -1,0 +1,36 @@
+**Proposition 5.1 (Rank-four physical equality and unbounded discrepancy).** Take $\alpha=\beta=\theta=\sqrt2-1$ with $f=1$ on $(0,1/2)$ and $f=0$ on $(1/2,1)$. Use one phase and the following four permitted branches, numbered in display order.
+
+$$
+\begin{array}{c|c|c}
+\text{displacement}&x\text{ domain}&y\text{ domain}\\ \hline
+(\theta,\theta)&[0,1/2]&[0,1-\theta]\\
+(\theta,\theta-1)&[0,1/2]&[1-\theta,1]\\
+(\theta,0)&[1/2,1-\theta]&[0,1]\\
+(\theta-1,0)&[1-\theta,1]&[0,1]
+\end{array}
+$$
+
+The last two permitted branches use the identity lift on the whole closed $y$ interval. The game of Theorem 4.1 using these loops and the negative connector has cap and value zero, with a tight path from actual zero. The displacement group has rational rank four and no nonzero discrete $K$-linear projection. Every infinite tight path is dense, has unbounded count discrepancy, and cannot be made by concatenating a fixed finite list of blocks with bounded count discrepancy in the block counts.
+
+**Proof.** The half-open convention on $[0,1)^2$ supplies an infinite permitted path from $(0,0)$. The guarded loops already give zero assignment cap. On the path from actual zero the mean remains zero and the free terminal minimum is $-(x+y)/3\ge-2/3$. Integer combinations of the four shifts give $(1,0),(0,1),(\theta,0),(0,\theta)$. They generate the two coordinate copies of $\mathbb Z+\theta\mathbb Z$, so the rank is four. Any nonzero $K$-linear form has nonzero coefficient on at least one coordinate, on which its image contains a nonzero multiple of the dense group $\mathbb Z+\theta\mathbb Z$. Lemma 2.2 gives density of every infinite tight path in the square.
+
+Density forces the path arbitrarily close to the square sides, so there is no positive uniform guard margin. A specified vertical edge face can occur at most once, since $x$ rotates by $\theta$ at every step. Steps with $f=1$ have bounded gaps by uniform hitting of an open subinterval of the lower half under irrational rotation. Each advances $y$ by $\theta$ modulo one. A specified horizontal face therefore permits at most one count of these steps, and that count lasts only finitely many steps. Thus there is no infinite repetition of a specified edge-face contact.
+
+Let $S_n$ count the $f=1$ steps among the first $n$. In the basis $(1,\theta)$ the two irrational coefficients of cumulative displacement are $(n,S_n)$. Equidistribution of $x$ and the finite number of cut visits give $S_n/n\to1/2$. Nevertheless,
+
+$$
+\sup_{n\ge1}|S_n-n/2|=\infty .
+$$
+
+To prove this, use the half-open convention, since cut choices change sums by a bounded amount. In the general setting of Definition 2.1 let $U_n(x)=\sum_{j=0}^{n-1}(f(x+j\alpha)-\mu)$. If $|U_n(x_0)|\le M$ for all $n$, subtraction gives $|U_n(x_0+t\alpha)|\le2M$ for every $t\ge0$ and $n\ge1$. For each $n$, density of the forward orbit extends this bound to every open interval of constancy of $U_n$. The bound then holds for all $n$ on a common full-measure set, which may be made invariant by intersecting its rotation translates. The finite function $g(x)=\limsup_n U_n(x)$ satisfies $g(x+\alpha)=g(x)-f(x)+\mu$ almost everywhere. Since $f$ is integer-valued, $e^{2\pi i g}$ is an $L^2$ rotation eigenfunction with eigenvalue $e^{2\pi i\mu}$. Its nonzero Fourier coefficients require that eigenvalue to equal $e^{2\pi i m\alpha}$ for some $m\in\mathbb Z$. Irrationality of $\alpha$ and rational nonintegrality of $\mu$ make this impossible.
+
+The coefficient path $(n,S_n)$ lies on no finite union of affine lines even with real slopes. A line of slope other than $1/2$ contains only finitely many of its indices by the limiting proportion, and a vertical line contains at most one. A finite union of the remaining lines would give bounded discrepancy.
+
+For the block assertion, let the fixed nonempty blocks have lengths $\ell_j$, $f=1$ counts $s_j$ and block counts $N_j(m)=p_j m+O(1)$ after $m$ blocks. At block ends,
+
+$$
+n=m\sum_j p_j\ell_j+O(1),\qquad S_n=m\sum_j p_j s_j+O(1).
+$$
+
+The limiting proportion forces $\sum_j p_j s_j=\frac12\sum_j p_j\ell_j$. Bounded block lengths extend the resulting bounded discrepancy to all times, a contradiction. In particular, the earlier closed zonotope schedule, which orders the event times $k/\lambda_j$ for normalized block weights $\lambda_j$, obeys $|N_j-T\lambda_j|\le1$ at event time $T$ and $m=T+O(1)$, so it cannot produce this path. The obstruction also applies to position-dependent return domains if their schedule still has bounded block-count discrepancy with a fixed finite list. The full square itself is controlled invariant, since every point admits at least one of the four permitted branches.
+
