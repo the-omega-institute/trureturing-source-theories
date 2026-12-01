@@ -1,0 +1,29 @@
+## 13. A quadratic gain for the floored cross-Gram energy
+
+Fix the stationary edge-MPS model of §1, with null closure $0$ and alternative closure $h\in(0,1]$. Each hypothesis retains its full $O(2)$ frame family. For a deterministic supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ of $B\ge 1$ independent stationary blocks with positive integer lengths $\ell_b$, put $T=\sum_b\ell_b$. One frame is used throughout a supply under each hypothesis. The two frame variables in a cross kernel range independently.
+
+Use column transitions and put $r=1/75$, $a=24/25$, and $b=79/75$. For a real pair of transitions $M,M'$, write $G_{ij}=\sqrt{M_{ij}M'_{ij}}$. Define
+
+$$
+\begin{aligned}
+ E&=E_{\rm pair}(h)=-2\log\max_{M,M'}\rho(G),\\
+ p_z&=(M^\ell)_z/3,\qquad p'_z=((M')^\ell)_z/3,\qquad w_z=(G^\ell)_z/3,\\
+ Z_\ell(\tau;M,M')&=\sum_{z=(i,j)}
+       \frac{w_z^2}{p_z^{1-\tau}(p'_z)^\tau},\\
+ E_{\mathcal S}&=\min_{M,M'}\max_{0\le \tau\le1}
+           \left(-\frac1T\sum_{b=1}^B\log Z_{\ell_b}(\tau;M,M')\right),\qquad
+ E_{\rm ref}=\max(E,E_{\mathcal S}).
+\end{aligned}
+$$
+
+The pair extrema range over the entire null and alternative families. Let $A_{\mathcal S},B_{\mathcal S}$ be the trace-one physical mixtures for any two probability priors on those families. In each true endpoint tuple $z$, use their positive sector eigenpairs $(\lambda_i,a_i)$, $(\mu_j,b_j)$. Define
+
+$$
+ F_{\mathcal S}(q)=\sum_{z,i,j}
+        \frac{q^2\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}
+             {(\lambda_i+\mu_j+q)^2}.
+ \tag{13.1}
+$$
+
+The eigenvalues in (13.1) include the actual sector masses, and the same $q$ applies to all sectors.
+

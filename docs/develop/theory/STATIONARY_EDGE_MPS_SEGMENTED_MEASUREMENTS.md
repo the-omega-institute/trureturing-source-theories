@@ -553,3 +553,211 @@ Theorems 10.1 and 11.1 settle the arbitrary deterministic segmentation question 
 The physical projection and support estimates come from Theorems 6.1 and 7.1 as merged in Theory #145 at commit b68ee2a553c842aa969ffbecbd3d46a8dec39ca9. The positive-density argument uses *Universal null-dark coherent gain for stationary edge-MPS segmentations* (SHA-256 c652781f189839f53dc278feed993be6ab275b85cddcab566b5bf61e7f8dfaa0), and the singleton argument uses *The composite exponent when coherent two-edge windows have vanishing density* (7eb370fe1c85fea2785b2c969836449d80de68e2b8119f1cc9cd09261d6ce439). The independent *Audit of the sharp segmentation transfer* of 1 December 2026 (16560f4a13dc8c9381c4f31ba6db9b5160c7cb634475d86643c23323c965276c) supplies the full-band conditional support transfer and the quadratic-in-contrast remainder estimate in (11.1). [Theory #145](https://github.com/the-omega-institute/trureturing-source-theories/pull/145)
 
 ## 追加锚（本行以下为增补区）
+## 13. A quadratic gain for the floored cross-Gram energy
+
+Fix the stationary edge-MPS model of §1, with null closure $0$ and alternative closure $h\in(0,1]$. Each hypothesis retains its full $O(2)$ frame family. For a deterministic supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ of $B\ge 1$ independent stationary blocks with positive integer lengths $\ell_b$, put $T=\sum_b\ell_b$. One frame is used throughout a supply under each hypothesis. The two frame variables in a cross kernel range independently.
+
+Use column transitions and put $r=1/75$, $a=24/25$, and $b=79/75$. For a real pair of transitions $M,M'$, write $G_{ij}=\sqrt{M_{ij}M'_{ij}}$. Define
+
+$$
+\begin{aligned}
+ E&=E_{\rm pair}(h)=-2\log\max_{M,M'}\rho(G),\\
+ p_z&=(M^\ell)_z/3,\qquad p'_z=((M')^\ell)_z/3,\qquad w_z=(G^\ell)_z/3,\\
+ Z_\ell(\tau;M,M')&=\sum_{z=(i,j)}
+       \frac{w_z^2}{p_z^{1-\tau}(p'_z)^\tau},\\
+ E_{\mathcal S}&=\min_{M,M'}\max_{0\le \tau\le1}
+           \left(-\frac1T\sum_{b=1}^B\log Z_{\ell_b}(\tau;M,M')\right),\qquad
+ E_{\rm ref}=\max(E,E_{\mathcal S}).
+\end{aligned}
+$$
+
+The pair extrema range over the entire null and alternative families. Let $A_{\mathcal S},B_{\mathcal S}$ be the trace-one physical mixtures for any two probability priors on those families. In each true endpoint tuple $z$, use their positive sector eigenpairs $(\lambda_i,a_i)$, $(\mu_j,b_j)$. Define
+
+$$
+ F_{\mathcal S}(q)=\sum_{z,i,j}
+        \frac{q^2\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}
+             {(\lambda_i+\mu_j+q)^2}.
+ \tag{13.1}
+$$
+
+The eigenvalues in (13.1) include the actual sector masses, and the same $q$ applies to all sectors.
+
+**theorem 13.1 (All deterministic supplies).** For each fixed $h\in(0,1]$ there are $A=A(h)\ge10$ and $C_h<\infty$, independent of the supply and both priors, such that for $0<s\le E/3$,
+
+$$
+ F_{\mathcal S}(e^{-sT})
+ \le C_h(1+s^{-4})(T+1)^8
+       \exp\!\left[-T\left(E_{\rm ref}+\frac{s^2}{2048A^4}\right)\right].
+ \tag{13.2}
+$$
+
+For all $q>0$,
+
+$$
+ F_{\mathcal S}(q)\le e^{-T E_{\rm ref}-d_* B},\qquad
+ d_*=\log4-\log b-6\log(b/a)>\log2.
+ \tag{13.3}
+$$
+
+In particular, $d_*B\ge sT$ gives the full linear increment $s$. For $B=o(T)$, $E_{\mathcal S}=E+o(1)$, and (13.2) gives a strict gain for fixed $s$ in its stated range. At $h=1$ the interval $[1/148125,2/148125]$ is contained in this range.
+
+**Proof.** In one true block the real vector $v_{M,z}$ has coordinates $3^{-1/2}\prod_e\sqrt{M_e}$ on legal paths with endpoints $z$. The density operator is the orthogonal sum of the corresponding rank-one operators. Tensoring these vectors over true blocks yields the sector vectors for the supplied state, with one stationary factor per block. In the two probability $L^2$ spaces let $U_z,V_z$ be the maps synthesizing those unnormalized physical vectors. The unnormalized sector mixtures are $U_zU_z^*,V_zV_z^*$, and the cross kernel is
+
+$$
+ C_z(t,u)=(U_z^*V_z)(t,u)
+     =\prod_b\frac{(G(M(t),M'(u))^{\ell_b})_{z_b}}{3}.
+ \tag{13.4}
+$$
+
+Here the angle variables carry their respective orientation labels. In the positive right singular bases of $U_z,V_z$, the entries of $C_z$ are $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. Thus (13.1) is the Hilbert–Schmidt norm squared after multiplying those entries by $q/(\lambda_i+\mu_j+q)$. In particular $F_{\mathcal S}(q)\le\sum_z\|C_z\|_{\rm HS}^2=\operatorname{Tr}(A_{\mathcal S}B_{\mathcal S})$.
+
+*Transfer estimates and pair costs.* The entries of $M$, its positive powers and the real transfer $G$ lie in $[a/3,b/3]$. For $M$, this follows from the entrywise bound $2/3$ on the zero-sum-frame perturbation and the explicit stationary projection. Column stochasticity propagates the band to the powers. The real $G$ is row and column substochastic by Cauchy–Schwarz. Its positive right Perron vector, normalized to sum to one, has coordinates at least $a/3$. Weighting the column Hellinger deficits by this vector gives
+
+$$
+ 1-\rho(G)\ge \frac{a}{8b}\|M-M'\|_F^2.
+$$
+
+The differences of the symmetric and skew radii between the two closures are each $rh/\sqrt2$, and these parts are orthogonal. Their common-frame distance equals $rh$. In that frame each column deficit is at most $3r^2h^2/(8a)=h^2/14400$, and the minimum column sum bounds $\rho$ from below. Consequently
+
+$$
+ \frac{18}{79}r^2h^2\le E\le-2\log(1-h^2/14400)\le 2/14399 .
+$$
+
+For the positive left Perron vector of $G$, the coordinate ratios are in $[a/b,b/a]$. Its diagonal similarity sends $G/\rho(G)$ to a column-stochastic matrix with entries between $(a/b)^2/3$ and $(b/a)^2/3$. This band is inherited by its powers, so
+
+$$
+ \frac{(a/b)^3}{3}\le \frac{(G^\ell)_{ij}}{\rho(G)^\ell}
+ \le \frac{(b/a)^3}{3}<\frac12 .
+$$
+
+Each block then contributes at most $\rho(G)^{2\ell}/4$ to the sum of the nine squared overlap entries. Tensor products and integration over the two probability priors give $F_{\mathcal S}(q)\le4^{-B}e^{-ET}$. Also
+
+$$
+ \frac{(a/b)^6}{b}\rho(G)^{2\ell}\le Z_\ell(\tau;M,M')
+       \le\frac{(b/a)^6}{a}\rho(G)^{2\ell}.
+$$
+
+The upper bound gives $E_{\mathcal S}\ge E-[6\log(b/a)-\log a]B/T$. Evaluating the lower bound at a pair maximizing $\rho(G)$ gives $E_{\mathcal S}\le E+(\log b+6\log(b/a))B/T$. These bounds give (13.3) and the asserted sublinear-boundary limit.
+
+The schedule cost has a direct physical interpretation. For a fixed pair with tuple masses $p,p'$ and overlap $w$, the equal-prior Helstrom contribution is $w^2/(p+p'+\sqrt{(p+p')^2-4w^2})$. It lies between $1/4$ and $1$ times $\min(pc,p'c)$, where $c=w^2/(pp')$. This pointwise minimum is taken between two product weights. At the minimizing affinity tilt the mean of their log ratio $L$ is zero in the interior, nonnegative at $\tau=0$, and nonpositive at $\tau=1$. The variance is at most $B\log^2(b/a)$. On the event within two standard deviations of the mean, the factor $\exp[-\tau L_+-(1-\tau)(-L)_+]$ relating the minimum to the tilted weight is at least $\exp[-2\sqrt{B}\log(b/a)]$. That event has tilted probability at least $3/4$. The reference $E_{\mathcal S}$ is therefore the hardest fixed pair's equal-prior error exponent per edge up to $O((1+\sqrt B)/T)$, uniformly in the supply.
+
+*Physical realization of angular modes.* On the zero-sum plane take $e=(1,-1,0)/\sqrt2$, $f=(1,1,-2)/\sqrt6$, and define $S=ef^{\mathsf T}+fe^{\mathsf T}$, $L_0=ff^{\mathsf T}-ee^{\mathsf T}$, $K=ef^{\mathsf T}-fe^{\mathsf T}$. With the doubled rotation angle and a possible shift by $\pi$ on the reflected chart, the orbits at closure $\delta=0,h$ have the form
+
+$$
+ M(t,\sigma,\delta)
+ =P+r(I-P)+\frac r2\big[(1+\delta)(S\cos t+L_0\sin t)+\sigma(1-\delta)K\big],
+ \quad \sigma=\pm1 .
+$$
+
+At $\delta=1$ the two labels describe one circle, and the probability measure can be pushed forward to that circle.
+
+Suppose $B\le T/32$ and $0\le k\le T/8$. Allocate $k$ pairs of loops among initial return prefixes of selected true blocks, with $k_b$ pairs on a selected block. Each selected prefix has a three-cycle backbone starting and ending at the true initial vertex. Give one selected prefix six additional edges, and keep at least one residual edge in every block. For $k>0$ this allocation is possible since $\sum_b\lfloor\max(\ell_b-10,0)/2\rfloor\ge(T-11B)/2$. For $k=0$ use one block of length at least ten. The residual lengths $m_b$ sum to $N\ge T-3B-2k-6\ge T/2$ for all sufficiently large $T$.
+
+Two loops at vertex $i$ multiply a path amplitude by $M_{ii}$. The sum of the three diagonal entries is $1+2r$, and the diagonals of $S,L_0$ give independent angular coordinates. Homogenizing by $\sum_i M_{ii}/(1+2r)$, a linear combination of the prefix paths with $k_b$ loop pairs produces any $e^{int}$ with $|n|\le k_b$, times the backbone amplitude. Multiplying over prefixes produces every mode $|n|\le k$, with coefficient sum bounded by a fixed constant raised to $k$.
+
+In the designated six-edge part, all terms return to the same initial vertex. Six loops give the multiplier $1$ by cubing the homogenizing expression. Two cycles in one direction minus two in the reverse direction give $\sigma D_\delta$, where $D_\delta=2c(xy+xz+yz+c^2)$, $c=r(1-\delta)/(2\sqrt3)$, and $x,y,z$ are the symmetric off-diagonal entries. Those entries are the diagonal entries plus a common constant, up to permutation. Their sum and squared sum are independent of $t$, so $D_\delta$ is a positive constant for $\delta<1$. Taking half the sum and half the difference of the corresponding multipliers $1,\sigma D_\delta/D_\delta$ produces the two orientation indicators. At $\delta=1$ use the multiplier $1$ on the single circle.
+
+In a given endpoint tuple and orientation let $\psi(t)$ be the tensor product of the normalized residual bridges of lengths $m_b$. Set $w=\int\psi(t)\,dt/(2\pi)$, let $p(t)$ be the product of residual masses, and let $b_0(t)$ be the product of selected backbone amplitudes. Inserting any fixed prefix embeds the corresponding residual path vectors isometrically in the original physical sector. Apply the prefix combinations above to $w$, which has norm at most one. This produces physical vectors $\xi_{\sigma,n}$ satisfying
+
+$$
+ (U_z^*\xi_{\sigma,n})(t,\sigma')=
+      \mathbf 1_{\sigma'=\sigma}e^{int}g(t),\qquad
+ g(t)=b_0(t)\sqrt{p(t)}\,\langle\psi(t),w\rangle,\qquad
+ \|\xi_{\sigma,n}\|\le C_h^{k+B+1}.
+ \tag{13.5}
+$$
+
+The same construction applies to $V_z$. Each path retains its original stationary factor. The uniform integral defining $w$ is an auxiliary vector construction and (13.5) is a pointwise identity valid in either prior's label space.
+
+*Nonvanishing and Fourier approximation.* For a fixed closure and orientation, the bilinearly extended normalized bridge overlap of a residual block is
+
+$$
+ H_{m,z}(t,u)=\frac{(G(M(t),M(u))^m)_z}
+                    {\sqrt{(M(t)^m)_z(M(u)^m)_z}}
+             =e^{mL(t,u)}R_{m,z}(t,u),
+$$
+
+where $L$ is the log of the Perron root on the real torus. The positive Doob band gives a uniform spectral gap after Perron normalization. On a fixed smaller complex strip the simple eigenvalue and its spectral projector are holomorphic, and the remainder of the normalized power is $O(\eta^m)$, $\eta<1$, by the resolvent on an intermediate circle. Projector entries are uniformly positive on the real torus. For large $m$ the remainder is uniformly small on the strip. For the finitely many shorter powers, positivity on the real torus allows a further common shrinking. This gives holomorphic bounded logarithms, through order-three derivatives on an interior strip, for the Perron-normalized entries. The diagonal $t=u$ gives the same property for the denominator, since the Perron root is one there. It follows that $\log R_{m,z}$ and its derivatives through order three are uniformly bounded.
+
+Both $L$ and $\log R_{m,z}$ vanish to second order on the diagonal by symmetry and normalization. On the real circle $\|M(t)-M(t+x)\|_F^2=r^2(1+\delta)^2(1-\cos x)$, so $L(t,t+x)\le -2c_0 x^2$ for a fixed $c_0>0$ and $|x|\le\pi$. Shifting both arguments together by $iy$ changes the second difference derivative by $O(|y|)$. On a fixed strip this gives $\operatorname{Re} L(t,t+x)\le-c_0x^2$ and $|\log R_{m,z}(t,t+x)|\le C_h x^2$. For $B\le\beta N$ and sufficiently small fixed $\beta>0$, the sum $\Phi(t,x)=\sum_b\log H_{m_b,z_b}(t,t+x)$ satisfies
+
+$$
+ \operatorname{Re}\Phi(t,x)\le-c_0Nx^2/2,\qquad
+ \Phi(t,x)=-ND(t)x^2/2+O_h(N|x|^3),\qquad
+ \operatorname{Re}D(t)\ge c_0,\quad |D(t)|\le C_h.
+$$
+
+By periodicity, shift the contour of the auxiliary average to the line with imaginary part $\operatorname{Im}t$. The overlap factor in (13.5) becomes
+
+$$
+ \frac1{2\pi}\int_{-\pi}^{\pi}e^{\Phi(t,x)}\,dx
+      =\frac1{\sqrt{2\pi N D(t)}}+O_h(N^{-1}).
+$$
+
+Indeed the error integrand after subtracting the Gaussian is bounded by $C_h N|x|^3e^{-c_0Nx^2/2}$ by interpolating the exponents, and the omitted Gaussian tail is exponentially small. The leading term has modulus bounded below by a fixed multiple of $N^{-1/2}$. The mass roots and backbones have positive modulus bounds per true block on a fixed strip by the same entry estimates. Thus for some $u_*>0$ and all sufficiently large $N$ the functions $g$ are holomorphic and obey $|g|\ge C_h^{-B-1}/\sqrt N$ on $|\operatorname{Im}t|\le u_*$, with $|g|\le1$ on the real circle.
+
+On the two-variable strip of width $v\le \min(1,u_*)$, each transition entry increases in modulus by at most $e^{C_h v^2}$ relative to its real part's angle. The log is real on the real circle and its first imaginary increment is purely imaginary. Positivity in the real transfer bounds (13.4) on this strip by $e^{-ET/2+C_h v^2T}$. Divide each orientation-pair kernel by its two factors $g(t)g'(u)$ and expand in Fourier modes. The quotient supremum is at most $C_h^{B+1}(T+1)e^{-ET/2+C_h v^2T}$. Each retained coefficient with $|n|,|m|\le k$ is bounded by the real supremum and, after restoring the factors $g,g'$, is realized by (13.5) using $|\xi_{\sigma,n}\rangle\langle\xi'_{\sigma',-m}|$. In the tail, shifting contours separately in the two angles gives a sum bounded by the strip supremum times $O(v^{-2}e^{-vk})$. This uses the geometric series for the coefficients outside the square of retained modes.
+
+The resulting $C_z=U_z^*X_zV_z+R_z$ gives direct sums $X,R$. The Hilbert–Schmidt norms over the $9^B$ endpoint tuples incur at most $3^B$, and there are at most four pairs of orientations. The remainder estimate uses normalized probability measures. Replacing $E$ by $E_{\rm ref}$ costs at most $(\log b+6\log(b/a))B/2$ in the amplitude exponent. Absorbing these factors yields a single $A=A(h)\ge10$ with $1/A\le\min(\beta,u_*,1)$ and
+
+$$
+ \begin{aligned}
+ \|X\|_{\rm HS}&\le A(T+1)^3\,e^{-T E_{\rm ref}/2+A(k+B+1)},\\
+ \|R\|_{\rm HS}&\le A(T+1)^3v^{-2}\,e^{-T E_{\rm ref}/2+AB+Av^2T-vk}.
+ \end{aligned}
+$$
+
+*Applying the floor.* For the $X$ term, the floored singular-basis factors obey $q\sqrt{\lambda_i\mu_j}/(\lambda_i+\mu_j+q)\le q/2$. For the remainder the floor is a Hilbert–Schmidt contraction. Hence $\sqrt{F_{\mathcal S}(q)}\le(q/2)\|X\|_{\rm HS}+\|R\|_{\rm HS}$. Put $b_s=s^2/(1024A^4)$, $v=s/(32A^2)$, and $k=\lfloor sT/(8A)\rfloor$. When $B/T\ge b_s$, (13.3) gives at least $b_s/2$ in exponent. Otherwise the prefix and strip estimates apply for all sufficiently large $T$ with a threshold depending only on $h$. Relative to $e^{-T E_{\rm ref}/2}$ the exponents of the two terms are at most $-3sT/4+A$ and $-2s^2T/(1024A^3)+v$, respectively. Squaring gives (13.2), since $v^{-4}=32^4 A^8s^{-4}$. For bounded $T$, (13.3) suffices after enlarging $C_h$ uniformly over the stated $s$-interval. $\square$
+
+## 14. Physical risk and the scope of the floor estimate
+
+**proposition 14.1 (Real binary test).** With the same physical eigenvalues define
+
+$$
+ K_{\mathcal S}=\sum_{z,i,j}
+     \frac{\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{\lambda_i+\mu_j}
+     =\int_0^\infty F_{\mathcal S}(q)\,\frac{dq}{q^2}.
+$$
+
+For any two frame probability priors and equal weights on the two hypotheses, every binary POVM has Bayes error at least $K_{\mathcal S}/2$. The real binary POVM with effects
+
+$$
+ (A_{\mathcal S}+B_{\mathcal S})^{-1/2}
+       A_{\mathcal S}(A_{\mathcal S}+B_{\mathcal S})^{-1/2},
+ \qquad
+ (A_{\mathcal S}+B_{\mathcal S})^{-1/2}
+       B_{\mathcal S}(A_{\mathcal S}+B_{\mathcal S})^{-1/2}
+$$
+
+on the joint support, completed by real binary effects on its orthogonal complement, has Bayes error at most $4K_{\mathcal S}$.
+
+For Haar angular priors and equal orientation weights, the worst conditional error of these effects is bounded by $C_h(T+1)K_{\mathcal S}$. For these Haar priors, the full-family minimax error is at least $K_{\mathcal S}/2$ and at most $C_h(T+1)K_{\mathcal S}$.
+
+**Proof.** Integrating the summands gives the integral identity. For an effect $P$ deciding the null, split $\langle a_i,b_j\rangle$ through $P$ and $I-P$. Weighted Cauchy–Schwarz bounds the associated summand of $K_{\mathcal S}$ by $\mu_j|\langle a_i,Pb_j\rangle|^2+\lambda_i|\langle a_i,(I-P)b_j\rangle|^2$. Bessel's inequality and $0\le P\le I$ give $K_{\mathcal S}\le\operatorname{Tr}(B_{\mathcal S}P)+\operatorname{Tr}(A_{\mathcal S}(I-P))$, twice the error.
+
+The displayed effects are positive and add to the identity on the joint support. On the finite positive label supports put $W=[U,V]$ for the direct sums of sector maps, $H=W^*W$, and $D=\operatorname{diag}(U^*U,V^*V)$. The polar decomposition gives $W^*(WW^*)^{-1/2}W=\sqrt H$. Its off-diagonal block has squared Hilbert–Schmidt norm equal to the Bayes error of the displayed POVM. For $H_t=(1-t)D+tH$, $0\le t<1$, the derivative of $\sqrt{H_t}$ solves the Sylvester equation with right-hand side $H-D$. In the eigenbasis of $H_t$, use $(\sqrt x+\sqrt y)^2\ge x+y$ and $H_t\ge(1-t)D$ to bound
+
+$$
+ \left\|\frac{d}{dt}\sqrt{H_t}\right\|_{\rm HS}^2
+ \le \left\langle H-D,(\mathcal L_{H_t}+\mathcal R_{H_t})^{-1}(H-D)\right\rangle_{\rm HS}
+ \le \frac{2K_{\mathcal S}}{1-t},
+$$
+
+where $\mathcal L,\mathcal R$ are left and right multiplication. Integration bounds $\|\sqrt H-\sqrt D\|_{\rm HS}^2$ by $8K_{\mathcal S}$. The two off-diagonal blocks contribute equally to this squared norm, giving the upper bound. The physical matrices and the effects are real.
+
+For Haar domination, fix an orientation and closure. The positive branches of the square roots of the nine Laurent-polynomial entries in $z=e^{it}$ lift the circle to an embedded analytic curve on the compact normalized Riemann surface of the finite extension generated by those roots. Each path amplitude against a test vector is meromorphic there, with poles only over $0,\infty$ of orders at most $T$ times fixed orders. Cut the surface along the lifted circle. The weighted sum of Dirichlet Green functions for those poles has zero boundary values and is $O(|\operatorname{Im}t|)$ in a collar. The maximum principle applied to the logarithm of the amplitude modulus minus $T$ times that sum bounds its modulus in the collar by $e^{C_hT|\operatorname{Im}t|}$ times its maximum on the real circle. Cauchy's estimate gives an angular derivative bound $C_h(T+1)$ times the real maximum. An arc of length at least $c_h/(T+1)$ about a maximizer therefore retains at least half that maximum in modulus. The square of the maximum is at most $C_h(T+1)$ times the Haar mean square. Summing across the true endpoint sectors and assigning half the prior to each orientation gives the corresponding Loewner domination of the individual supplied states by their mixture. This yields the worst-case upper bound for the same real effects. The Haar Bayes risk lower bounds the full-family minimax risk. $\square$
+
+The linear Haar comparison also applies to priors with a fixed positive density lower bound relative to Haar, with the reciprocal density bound in the constant. To see why full support alone is insufficient for linear Loewner domination, use $T$ one-edge blocks and the sector that stays at vertex $1$ in every block. Its mass is $p(t)^T$, $p(t)=M_{11}(t)/3$, with a quadratic angular maximum at $t_*$. A full-support density proportional to $(1-\cos(t-t_*))^2$, with equal orientation weights, gives averaged mass $O_h(p(t_*)^T T^{-5/2})$. Domination at $t_*$ requires a factor of order at least $T^{5/2}$. Equations (13.2) and (13.3) and the Bayes comparison still hold for that prior.
+
+For $0<s_1\le E/3$, the portion of $K_{\mathcal S}$ with $q\ge e^{-s_1T}$ has weights $1/(\lambda_i+\mu_j+e^{-s_1T})$. Substitute $q=e^{-sT}$ for $e^{-s_1T}\le q\le1$, using (13.3) for $s\le s_1/2$ and (13.2) for $s\ge s_1/2$. Since the Jacobian contributes $T e^{sT}$ and $s-s^2/(2048A^4)$ increases over the interval, the truncated expression is at most
+
+$$
+ \operatorname{poly}_{h,s_1}(T)\,
+ \exp\!\left[-T\left(E_{\rm ref}-s_1+\frac{s_1^2}{2048A^4}\right)\right].
+$$
+
+For general supplies with $d_*B<sT$, the linear target $E_{\rm ref}+s$ in the range $0<s\le E/3$ remains open. Control of the remaining small-$q$ integral and the full unrestricted minimax exponent at fixed contrast also remain open. The floor estimate concerns the fixed closures $0,h$. The risk comparisons in §§9–12 address the leading small-contrast gain over edge readout.
+
+Theorem 13.1 and Proposition 14.1 use the 1 December 2026 proof *Small-floor cross-Gram bounds for the stationary edge MPS* (SHA-256 d2c4ca13977caa2e34410bc1db3f8166b97ccf7f7f0611618eeef02a124100ee) and its independent audit (4cebc98fd51b171f7ec7e3ac92a4cb0d90d9d2b04bd93a6bb65c700f4fd52cd2). The model and the earlier contiguous spectral question come from §§1 and 8 of Theory #145. The deterministic supply convention and the window-density results come from §§9–12 of Theory #156. [Theory #145 §1](https://github.com/the-omega-institute/trureturing-source-theories/blob/b68ee2a553c842aa969ffbecbd3d46a8dec39ca9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#1-the-stationary-physical-model) · [Theory #145 §8](https://github.com/the-omega-institute/trureturing-source-theories/blob/b68ee2a553c842aa969ffbecbd3d46a8dec39ca9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#8-scope-and-provenance-of-the-continuous-frame-release) · [Theory #156 §9](https://github.com/the-omega-institute/trureturing-source-theories/blob/ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#9-complete-edge-readout-under-deterministic-segmentation) · [Theory #156 §12](https://github.com/the-omega-institute/trureturing-source-theories/blob/ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#12-scope-and-provenance-of-the-window-density-extension)
+
+## 追加锚（本行以下为增补区）
