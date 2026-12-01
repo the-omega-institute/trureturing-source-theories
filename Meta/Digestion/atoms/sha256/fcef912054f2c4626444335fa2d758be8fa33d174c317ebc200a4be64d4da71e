@@ -1,0 +1,4 @@
+**Corollary 14.2 (Identity transport on the critical rows).** The trace distance of the cut and uncut reference tensor powers tends to one along the designated critical subsequence. For general rows in this small-coupling collar, $\sqrt m\,q_{N_m}\to0$ is necessary for all-five identity transport, and $\sqrt m\,e_{N_m}\to0$ is sufficient.
+
+*Proof.* Section 6 gives a nonzero leading reference hopping error of order $q_N$ and the tensor fidelity comparison for each label. On the designated rows, $\sqrt m\,q_N$ is asymptotic to $\gamma q_N/h_N^2$ and diverges because $h_N\le Ce_N$ and $e_N^2=o(q_N)$. The necessary and sufficient scale bounds follow from the reference lower bound and the joint upper bound of Proposition 13.1, respectively, in (12). Also $\kappa_m\le CB_m$, so (40)'s critical rows cannot satisfy $\sqrt m B_m^2\to0$, the hypothesis for the linearized centers in Proposition 5.2. [Independent audit, §5](audit.txt)
+

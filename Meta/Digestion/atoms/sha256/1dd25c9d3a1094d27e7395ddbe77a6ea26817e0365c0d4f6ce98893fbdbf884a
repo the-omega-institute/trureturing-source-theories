@@ -1,0 +1,56 @@
+**Theorem 14.1 (Critical coherence and switching activity).** Fix the admissible small-coupling collar and positive tie of Proposition 13.1. For every $0<\epsilon<1$ and every $\gamma>0$ there are moving $x_{1,m}\to a$, $x_{2,m}\to b$ and a common cutoff $N_m\to\infty$ such that $H_m^{\rm cut}(\epsilon)=mI+o(\sqrt m)$ on the full sequence. The active label $j_*$ on even rows and its complement on odd rows are the singleton active alternative in both the collective and orbital experiments. Here deleting that row's active alternative sends the correction relative to $mI$, divided by $\sqrt m$, to $+\infty$ on its parity, and deleting the other changes the exponent by $o(\sqrt m)$.
+
+On an infinite subsequence of even rows, $\sqrt m\,\kappa_m^2\to\gamma$, and, with limits along that subsequence,
+
+$$
+0<c\gamma\le
+\liminf\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+\le
+\limsup\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+\le C\gamma .
+\tag{40}
+$$
+
+A further subsequence has a strictly positive limiting normalized gap. For the actual measured offsets $d_{ij,m}=\sqrt m(\mu_{ij}-I)$ of §3, $\liminf F_{d_m}(0)>\epsilon$ on the designated critical subsequence. In particular the equality and one-sided measured-center criteria of Theorem 4.1 fail at critical coherence. The two actual Gibbs nulls are noncommuting for all sufficiently large rows.
+
+*Proof.* At the fixed tie and cut $N$, write $h_N$ for the maximum coherence of the four Fock labels and $h_{j,N}$ for that of recovered label $j$. The bounds of Proposition 13.1 give $c_G q_N\le h_N\le C e_N$. Select column 2 when $h_{2,N}\ge M\max(q_N,h_{1,N})$, and column 1 otherwise, with $M>\max(2,4C_G\max(1,M_0))$. In selection 1 the recovered coherence of label 1 together with either Gibbs coherence controls $h_N$ up to a constant, since each Gibbs coherence is at least $c_G q_N$. In selection 2 the recovered coherence equals $h_N$ and dominates both Gibbs coherences with a strict margin over the $M_0$ threshold of Lemma 11.1. Pass to infinitely many volumes with one selected column $j_*$.
+
+For each of these volumes choose the even integer nearest $\gamma^2/h_N^4$, then pass to a subsequence with these integers strictly increasing. On these rows take $N_m=N$ and $r_m=e_N^{1/2}$, set $j=j_*$ and let $k$ be the other label. Solve $I_k(x_{k,m})=I+r_m$ by strict increase in (2). Choose the active parameter by the exact root
+
+$$
+\min_i U_{ij}(x_{1,m},x_{2,m};N)
+      = I-\frac{\sigma_j z_\epsilon}{\sqrt m}.
+\tag{41}
+$$
+
+Both functions inside the minimum have derivative $I_j'(x_j)+O(e_N)$ in $x_j$, including the literal null contribution for $i=j$ by Proposition 5.1. On a fixed interval about the tie this derivative has a positive lower bound for large $N$. Their minimum inherits the same lower slope bound on increments, including where the minimizing null changes. At the tied active parameter the minimum differs from $I$ by $O(e_N)$, uniformly in the chosen inactive parameter near its tie. Continuity and the lower slope bound give a unique root there. The two parameter displacements are $O(e_N+m^{-1/2})$ in the active column and $O(r_m)$ in the inactive one.
+
+Along these rows $m^{-1/2}=O(h_N^2)=O(e_N^2)$ and $\sqrt m\,r_m\to\infty$ since $h_N\le Ce_N$. The first derivative bound for the off-diagonals in Proposition 13.1 makes their changes from the fixed tie $O(e_N^{3/2})=o(q_N)$. Hence $\kappa_m/h_N\to1$, and the column selection bounds persist. In selection 1 the limiting one-particle likelihood ratios differ. In selection 2 the recovered coherence still dominates each Gibbs coherence by the required factor. Applying Lemma 11.1 to each actual pair in the active column gives
+
+$$
+c h_N^2\le U_{ij}-\mu_{ij}\le C h_N^2\qquad(i=1,2).
+\tag{42}
+$$
+
+The same bounds hold for $U_*-\mu_*$ by taking minima on the two inequalities for $\mu_{ij}$. This permits different minimizing nulls for the two centers. The positive lower constant is for the fixed tie. Rounding the even integers gives $\sqrt m\,h_N^2\to\gamma$, and (36) bounds the critical volumes by
+
+$$
+\frac{\log m}{8\log(1/y)}-O(1)
+\ \le N_m-4\le\
+\frac{\log m}{8\log(1/\lambda)}+O(1).
+\tag{43}
+$$
+
+On every remaining even row take the same $j=j_*$, and on odd rows take its complement. Choose $N_m$ with $e_{N_m}\le m^{-1}$ and set $r_m=m^{-1/4}$, using the same root for $I_k$ and the same calibration (41). The normalized coherence $\sqrt m\,\kappa_m^2$ tends to zero on these remaining rows. In all rows (28) holds, and the active uncut mean differs from $I$ by $o(r_m)$ while the other is $I+r_m$. The corresponding half-line labels come from the same fixed inverse chart and are diagonal in the same orbitals. Their cut labels use solely the common deletion and its reference Petz recovery. Noncommutation follows from Proposition 13.1.
+
+Combining (29) with (41) gives the stated collective expansion and the deletion assertions on the full sequence. Along the designated even rows the normalized gap is $\sqrt m(U_*-\mu_*)+o(1)$, so (42) proves (40). Boundedness and the positive lower bound give the further convergent subsequence. For $F_{d_m}(0)$ both inactive offsets tend to $+\infty$. With the same active Gaussian variance in either row, its largest remaining lower tail is
+
+$$
+F_{d_m}(0)=
+  \Phi\!\left(z_\epsilon+\frac{\sqrt m(U_*-\mu_*)}{\sigma_j}\right)
+  +o(1).
+\tag{44}
+$$
+
+The strict liminf follows from (42) on the critical subsequence. On the remaining rows (26) gives $\sqrt m(U_*-\mu_*)\to0$, so $F_{d_m}(0)\to\epsilon$ there. The full-sequence limsup exceeds $\epsilon$ even though the normalized collective correction tends to zero, violating both proposed extensions of Theorem 4.1 at $x_*=0$. Its subcritical condition $\sqrt m\,\kappa_m^2\to0$ already gives the measured-center crossing, by choosing a margin $1+m\kappa_m^2\ll g\ll\sqrt m$ in (4). The physical sequence therefore establishes sharpness, for this class, of the $o(m^{-1/4})$ coherence condition for the fixed orbital readout. [Proof, §6](proof.txt) · [Independent audit, §4](audit.txt)
+

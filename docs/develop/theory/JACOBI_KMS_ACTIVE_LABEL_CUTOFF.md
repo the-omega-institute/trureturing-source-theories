@@ -423,3 +423,276 @@ The local replay exited zero. Its largest remainders across the four linearized 
 The independent audit also compares the finite covariance rule against the actual five-site Fock Petz sandwich and reports maximum entry error $1.46\times10^{-16}$. Its divided-difference common bond derivative agrees with centered finite differences of all four actual pair means within $4.04\times10^{-14}$ at the tested phase. The audited proof snapshot has SHA-256 `05acaf18d934dadc5514a669cbb4dda54bdd3917bf4d97a90fd3f9546464f612`. These finite calculations check the displayed cases, with the existence and limiting statements proved in the preceding sections. [Independent audit, §10](../jacobi-active-label-cutoff-audit-20261201/audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Bond-deletion coherence and the actual entropy centers
+
+**Append navigation.** This addition settles the bond-deletion question posed in Proposition 9.1. The half-line targets stay diagonal in the fixed orbitals of §2 even as the parameters move. Section 11 compares the exact centers, §12 gives the separated-alternative formula and its collective POVM, and §§13–14 prove the physical sharpness result for the scale in Theorem 4.1. Section 15 records the remaining two-finite-offset question and the sources. [Proof](proof.txt) · [Independent audit](audit.txt)
+
+Use the two literal Gibbs labels $\rho_i=\rho_{K_{i,N}}$ and the two ordinary Petz labels $\sigma^{\rm alt}_j=\rho_{L_{j,N}}$ of §§2–3. At each row delete the same bond $(N,N+1)$ in the reference and both input Hamiltonians. In (1) use $D_N=f(H_{0,N})$ and $A_N=g(D_N)E g(E^*D_NE)^{-1}$ in the recovery of both inputs. Let $\Pi$ be pinching in the fixed $u_+,u_-$ occupation basis. Define $H_m^{\rm orb}(\epsilon)$ by the same risks and constraint as $H_m^{\rm cut}(\epsilon)$ in §3, with the effects restricted to the diagonal algebra of the fixed occupation words. Both optimizations evaluate the risks at the actual cut densities. Write $z_\epsilon=\Phi^{-1}(\epsilon)$.
+
+For a two-mode symbol $K$, the exact measured law in the order $(00,10,01,11)$ is
+
+$$
+P_K=\big(\det(I-K),\ K_{++}-\det K,\ K_{--}-\det K,\ \det K\big).
+\tag{23}
+$$
+
+Indeed the vacuum and two-particle masses follow from the exterior-power formula of §2, and the one-particle block is $K-\det(K)I_2$, as is seen in an eigenbasis. The orbital coherence enters the two determinants through $|K_{+-}|^2$. The actual centers are
+
+$$
+\begin{aligned}
+U_{ij}
+ &=D(\rho_i\|\sigma_j^{\rm alt})\\
+ &=\operatorname{tr}\big[h_0(K_{i,N})-h_0(L_{j,N})
+             -l(L_{j,N})(K_{i,N}-L_{j,N})\big],\\
+\mu_{ij}
+ &=D(\Pi\rho_i\|\Pi\sigma_j^{\rm alt})
+   =\sum_w P_{K_{i,N}}(w)\log\frac{P_{K_{i,N}}(w)}{P_{L_{j,N}}(w)} .
+\end{aligned}
+\tag{24}
+$$
+
+Here $h_0,l$ are as in (8). The linear change in $U_{ij}$ from the uncut value $I_j(x_j)$ is (9) evaluated on the actual symbol differences at the row parameters, with remainder $O(B_m^2)$. The calibration in §14 uses (24) in full. At the fixed positive tie, (2)–(3) and $p_-=1-p_+$ give
+
+$$
+\Sigma=V\begin{pmatrix} a^2&ab\\ ab&2b^2\end{pmatrix},
+\qquad V=p_+(1-p_+),\qquad \sigma_j=\sqrt{\Sigma_{jj}}>0.
+\tag{25}
+$$
+
+**Lemma 11.1 (Entropy loss under the fixed occupation measurement).** For real faithful two-mode Fock densities $R,S$ from the collar, write $r=R_{10,01}$ and $h=S_{10,01}$. Let $p_w,q_w$ be their respective diagonal masses and $\ell_w=p_w/q_w$. On the common gap,
+
+$$
+0\le D(R\|S)-D(\Pi R\|\Pi S)\le C(r^2+h^2).
+\tag{26}
+$$
+
+If $\ell_{10}\ne\ell_{01}$, equality at zero holds exactly for $r=h=0$. If $\ell_{10}=\ell_{01}=\ell$, equality at zero holds exactly for $r=\ell h$. There is a uniform lower bound $c(r^2+h^2)$ when $|\ell_{10}-\ell_{01}|$ is bounded away from zero, or when $|h|\ge M_0|r|$ for a sufficiently large fixed $M_0$. In column 1 the two limiting log ratios differ by $-a$ in the order $10$ minus $01$. In column 2 they coincide.
+
+*Proof.* On Hilbert–Schmidt matrices use the positive operator $\mathcal A_u(X)=SX+uXR$. Put $Y_u=\operatorname{diag}(p_w/(q_w+up_w))$ and $b_u=R-\mathcal A_uY_u$. The scalar integral for $-\log$ applied to the relative modular operator $X\mapsto SXR^{-1}$ at $\sqrt R$ gives the integrand $\langle R,\mathcal A_u^{-1}R\rangle-\operatorname{Tr}R/(1+u)$ for $D(R\|S)$. The diagonal contribution before the common subtraction is $\sum_w p_w^2/(q_w+up_w)$, which equals $2\operatorname{Re}\langle R,Y_u\rangle-\langle Y_u,\mathcal A_uY_u\rangle$. Subtract and complete the square to get
+
+$$
+D(R\|S)-D(\Pi R\|\Pi S)
+   =\int_0^\infty \langle b_u,\mathcal A_u^{-1}b_u\rangle_{\rm HS}\,du .
+\tag{27}
+$$
+
+Only the two entries between $10$ and $01$ can contribute to $b_u$. In either orientation $(w,w')$ the entry is $r/(1+u\ell_w)-h\ell_{w'}/(1+u\ell_{w'})$. The gap gives a bound $C(|r|+|h|)/(1+u)$ on these entries and $\mathcal A_u\ge c(1+u)I$, proving (26). At $u=0$ the entries are $r-h\ell_{01}$ and $r-h\ell_{10}$. Vanishing of the integral forces both to vanish by continuity and positivity. The stated equality conditions in turn give $b_u=0$ for every $u$. With separated ratios this two-component map has a uniform positive lower singular value. In the dominance sector the positive lower bound on the ratios gives a norm lower bound of order $|h|$. In each case a fixed interval at zero retains the lower bound up to a constant, and $\|\mathcal A_u\|$ is bounded there. Integrating proves the two quadratic lower estimates. The log-ratio difference follows from (2), since only the total occupation is tilted in the second column. [Independent audit, §2](audit.txt)
+
+## 12. Separated alternatives and the collective POVM
+
+**Theorem 12.1 (Second order at the actual centers).** Let $N_m\to\infty$, $x_{1,m}\to a$ and $x_{2,m}\to b$. Let $e_N\to0$ be a uniform bound, up to a constant, on the cut-to-uncut one-copy symbol errors in §5. Section 13 supplies $e_N=(12t)^{2(N-4)}$ at small coupling. In each row choose a label $j$ and let $k$ be the other. Suppose that
+
+$$
+\begin{aligned}
+I_j(x_{j,m})&=I+O(e_N+m^{-1/2}),&
+I_k(x_{k,m})&=I+r_m,\\
+r_m&>0,\qquad r_m\to0,&
+e_N&=o(r_m),\qquad \sqrt m\,r_m\to\infty .
+\end{aligned}
+\tag{28}
+$$
+
+With $U_*=\min_i U_{ij}$ and $\mu_*=\min_i\mu_{ij}$ computed separately for each row, for $0<\epsilon<1$ one has
+
+$$
+\begin{aligned}
+H_m^{\rm cut}(\epsilon)&=mU_*+\sqrt m\,\sigma_j z_\epsilon+o(\sqrt m),\\
+H_m^{\rm orb}(\epsilon)&=m\mu_*+\sqrt m\,\sigma_j z_\epsilon+o(\sqrt m).
+\end{aligned}
+\tag{29}
+$$
+
+The label $j$ may depend on $m$. Each expansion also holds when only that alternative is retained. With only the other alternative retained, the normalized correction relative to $mI$ tends to $+\infty$ in both experiments.
+
+*Proof.* For a faithful pair $R,S$, with eigenpairs $(r_d,a_d)$ and $(s_f,b_f)$, the random variable $\log(r_d/s_f)$ with mass $r_d|\langle b_f,a_d\rangle|^2$ has mean $U=D(R\|S)$ and variance
+
+$$
+V(R,S)=\operatorname{Tr} R(\log R-\log S-U I)^2 .
+\tag{30}
+$$
+
+These identities follow by expanding the first two moments in the two eigenbases. For tensor powers the corresponding law is the sum of independent copies of the one-copy law within that row. For $R=\rho_i$ and $S=\sigma_j^{\rm alt}$ the gap bounds the third absolute centered moment uniformly. Continuity of the matrix logarithms and the commuting limit give $V(\rho_i,\sigma_j^{\rm alt})\to\Sigma_{jj}$ on rows with active $j$. These variances are bounded away from zero, so Berry–Esseen is uniform for the four pairs.
+
+For the finite-copy direct bound, in the next construction use tensor eigenpairs in place of the one-copy eigenpairs. At threshold $A'$ let $P_d=\mathbf 1_{\{S^{\otimes m}\le r_d e^{-A'}\}}$ be the spectral projection of the alternative power at the indicated cutoff. Let $T_i$ project onto the span of the vectors $P_da_d$ from the null power $\rho_i^{\otimes m}$. Order the tensor null eigenvalues $r_d$ increasingly. The ranges of the projections are nested in this order, so each new unit vector produced by Gram–Schmidt lies in the current range and has alternative expectation at most $r_d e^{-A'}$. Summing over the added vectors bounds the alternative cost by $e^{-A'}$. The span contains each $P_da_d$, giving null rejection at most the lower likelihood tail at $A'$. [Ke Li, §3.2 and Theorem 5](https://arxiv.org/pdf/1208.1400v3)
+
+For the binary converse, any effect of cost $\beta\le e^{-A}$ and rejection $\alpha$ satisfies, using the tensor likelihood law,
+
+$$
+\sqrt{\Pr\{\log(r_d/s_f)\le A-g\}}
+   \ \le\ \sqrt\alpha+e^{-g/2},\qquad g>0 .
+\tag{31}
+$$
+
+Split $\langle b_f,a_d\rangle$ into the two matrix elements of $I-T$ and $T$. On the indicated event the weighted $\ell^2$ norm of the first is bounded by $\sqrt{\operatorname{Tr}R^{\otimes m}(I-T)^2}\le\sqrt\alpha$. For the second use $r_d\le e^{A-g}s_f$ on that event and $\operatorname{Tr}S^{\otimes m}T^2\le\beta$. The triangle inequality gives (31). Berry–Esseen with the direct threshold and (31) with $g=2\log m$ gives the binary expansion $mU+\sqrt{m V(R,S)}\,z_\epsilon+O(\log m)$, uniformly at fixed interior $\epsilon$. In the direct bound, a fixed downward shift of the threshold absorbs the $O(m^{-1/2})$ CDF error. In the converse a fixed upward shift after adding $g$ absorbs that error and the error from squaring (31). The logarithmic remainder uses the actual moving variance (30). Substituting $\Sigma_{jj}$ gives an $o(\sqrt m)$ remainder. Applying this binary upper bound to a null attaining $U_*$ gives the collective upper bound in (29).
+
+For the collective direct bound, fix $\eta>0$ and choose
+
+$$
+A=mU_*+\sqrt m\,(\sigma_j z_\epsilon-\eta).
+\tag{32}
+$$
+
+Form the two projections $T_i$ above at $A'=A+\log(2m)$ with the same actual active alternative. Since $U_{ij}\ge U_*$, the uniform normal approximation gives rejection at most some $\epsilon'<\epsilon$ for their own nulls for all sufficiently large rows. Each active cost is at most $e^{-A}/(2m)$. Set $S_0=T_1+T_2$ and $T_0=S_0(S_0+m^{-1}I)^{-1}$. By inverse order and spectral calculus,
+
+$$
+\frac{T_i}{1+m^{-1}}\le T_0\le mS_0,\qquad 0\le T_0\le I .
+\tag{33}
+$$
+
+Thus $T_0$ has both null acceptance margins and active cost at most $e^{-A}$.
+
+Diagonalize the actual active symbol $L_{j,N}$ and take its one-copy occupation basis, labelling its orbitals continuously from $u_\pm$. The limiting symbol has simple one-particle spectrum for the chosen small tie, and the spectral projections change by $O(e_N)$ from the fixed basis. Write $P_i^j,Q_k^j$ for the laws of the actual nulls and of the inactive alternative in this basis. The laws have a common probability gap and $D(P_i^j\|Q_k^j)=I+r_m+O(e_N)$ by (28) and smoothness. Let $B$ be the projection onto the occupation words in
+
+$$
+\bigcup_{i=1}^2
+\left\{w^m:\ \sum_{\nu=1}^m
+  \log\frac{P_i^j(w_\nu)}{Q_k^j(w_\nu)}\ \ge A+\log2\right\}.
+\tag{34}
+$$
+
+Change of measure gives $\operatorname{Tr}(\sigma_k^{\rm alt})^{\otimes m}B\le e^{-A}$. Under each null the corresponding word score has a per-copy mean at least $r_m/2$ above the threshold per copy for large $m$, since $U_*=I+O(e_N+m^{-1/2})$. Bounded variance then gives $\operatorname{Tr}\rho_i^{\otimes m}(I-B)=O(1/(m r_m^2))$.
+
+The two-outcome POVM on the observed Fock tensor power is
+
+$$
+\boxed{\ \{T,I-T\},\qquad T=B\,S_0(S_0+m^{-1}I)^{-1}B .\ }
+\tag{35}
+$$
+
+The first outcome accepts the null. It costs at most $e^{-A}$ under the inactive label by $T\le B$. Since $B$ commutes with the active density power, its active cost is at most the cost of $T_0$. The loss in null acceptance is bounded by $2\sqrt{\operatorname{Tr}\rho_i^{\otimes m}(I-B)}$ by expanding $T_0-BT_0B=(I-B)T_0+BT_0(I-B)$ and applying Hilbert–Schmidt Cauchy–Schwarz. Thus both null constraints hold eventually at the stated level. All operators in (35) act on the two observed modes of each copy. The spectral bases used to construct the $T_i$ can be chosen in each copy's particle-number sectors, so the resulting effect also preserves those sectors. Letting $\eta\downarrow0$ proves the collective lower bound. With only $j$ retained, the same bound uses $T_0$ alone.
+
+For the fixed orbital experiment use the diagonal bounds of (4) at $A=m\mu_*+\sqrt m\,x$ with converse margin $g=m^{1/4}$. Under both nulls the inactive lower tail tends to zero by (28). The centered active score obeys the bounded triangular-array normal limit with variance $\Sigma_{jj}$. At least one null attains $\mu_*$, while the other mean is no smaller and its variance has the same limit. Hence the largest active lower tail tends to $\Phi(x/\sigma_j)$ on rows with active $j$, with both threshold margins in (4). Squeezing at $x=\sigma_j z_\epsilon$ proves the orbital expansion. The same argument with one coordinate proves it for only $j$. With only $k$ retained, take the union of the two fixed-basis likelihood events at threshold $m(I+r_m/2)$. The two null rejection probabilities tend to zero by the inactive mean margin. The cost under $k$ is at most $2e^{-m(I+r_m/2)}$. This test is feasible in both experiments, and $\sqrt m\,r_m\to\infty$ gives the deletion assertion. [Proof, §5](proof.txt) · [Independent audit, §3](audit.txt)
+
+## 13. The physical cutoff rates in the small-coupling collar
+
+**Proposition 13.1 (Gibbs coherence and the joint cutoff bound).** Fix sufficiently small $t>0$, then sufficiently small $0<s<t$. Let $d_+$ be the uncut reference occupation of $u_+$. Choose $p_+\ne d_+$ sufficiently close to $d_+$ and $a>0$ sufficiently small, with $b$ fixed by $I_1(a)=I_2(b)$. Put
+
+$$
+n=N-4,\qquad y=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},\qquad
+q_N=y^{2n},\qquad \lambda=12t,\qquad e_N=\lambda^{2n}.
+\tag{36}
+$$
+
+The parameters can be chosen with $\lambda<1$ and $\lambda^3<y^2$. Near the positive tie, both cut Gibbs coherences have magnitude between $c_G q_N$ and $C_G q_N$. Their signed leading coefficients at the tie are distinct, and the two actual Gibbs densities fail to commute for all sufficiently large $N$ in this neighborhood. The symbol and density cutoff errors for both Gibbs labels, both Petz labels and the reference are $O(e_N)$, including their first derivatives in the moving parameters. The same bound holds for the errors in the centers (24) and their first derivatives.
+
+*Proof.* For $\omega_k=(2k+1)\pi$, define $y_k=2t/(\sqrt{\omega_k^2+4t^2}+\omega_k)$ and $m_k=-iy_k/t$. Write $H_4(W)$ for the four-site prefix with onsite fields $w_l$ and bonds $\beta_1,\beta_2,t$. At $z=i\omega_k$, let $G_W(z)=(zI_4-H_4(W)-s^2m_kE_{44})^{-1}$, with $E_{44}$ the site 4 projection. Its finite analogue $G_{W,n}$ replaces $m_k$ by $m_{k,n}$, the $n$-step tail iterate from §6. The resolvent difference is $s^2(m_{k,n}-m_k)G_{W,n}E_{44}G_W$. In the fixed orbital basis the off-diagonal of a real symmetric site matrix is half the difference of its two site diagonals. Thus the factor of two in the Matsubara formula cancels this factor of one half. Using the tail formula in §6 and the uncut orbital diagonality gives
+
+$$
+\begin{aligned}
+(K_{i,N})_{+-}
+ &=(-1)^n q_N\,\mathcal B(W_i)+O(q_N^2+y_1^{2n}),\\
+\mathcal B(W)
+ &=s^2(y/t)(1+y^2)\operatorname{Re}\!\left[
+             i\big(G_W(i\pi)_{14}^2-G_W(i\pi)_{24}^2\big)\right].
+\end{aligned}
+\tag{37}
+$$
+
+Both resolvent compressions have norm at most $1/\omega_k$. In the first term the finite resolvent may be replaced by the infinite one at cost $O(q_N^2)$ by a second use of the resolvent identity. For the higher terms the tail difference is bounded by $C(y_k/t)y_k^{2n}$, so factoring out $y_1^{2n}$ leaves a summable series. The estimate is uniform for real collar parameters. [Tail and Matsubara calculation, §5](../theory-rotor-jacobi-20261201/jacobi-joint-cutoff-critical-window.txt)
+
+To check nonvanishing, set $z=i\pi$ and $S(W)=G_W(z)_{14}^2-G_W(z)_{24}^2$. Cofactors give
+
+$$
+S(W)=
+\frac{(\beta_2t)^2[\beta_1^2-(z-w_1)^2]}
+     {\det(zI_4-H_4(W)-s^2m_0E_{44})^2}.
+\tag{38}
+$$
+
+Reversing all onsite fields is the negative of bipartite sign conjugation of the Hamiltonian. By $f(-H)=I-f(H)$ and $g(1-D)=g(D)$ in (1), both observed symbols transform as $K\mapsto I-S_{\rm o}KS_{\rm o}$ with $S_{\rm o}$ the site sign matrix. At $x_j=0$ the two prescribed symbols are both $K(p)$ and invariant under this transformation by complementarity. The local inverse therefore gives zero onsite fields at $W_j(p,0)$. For zero fields $S(W)$ is real, by bipartite symmetry at $z=i\pi$, so the bond directions have zero derivative of $\operatorname{Re}(iS)$ at this base.
+
+At $s=0$ and $p_+=d_+(t,0)$ consider the onsite direction $\dot w$ that keeps both Gibbs diagonals fixed and gives unit derivative of both recovered site diagonals. The diagonal inverse calculation of Proposition 2.1 has the two Gibbs rows, the first recovered row divided by $t^4$, and the second recovered row less $A_{22}^2$ times the second Gibbs row divided by $t^6$. The right-hand side for the rescaled unknown $t^6\dot w$ is $(0,0,t^2,1)$. The limiting triangular matrix has last diagonal $-5/9216$, giving $t^6\dot w\to(0,0,0,-9216/5)$. At this base (38) yields
+
+$$
+\frac{\dot S}{S}=\frac{2z\dot w_1}{t^2-z^2}
+             +2\sum_{l=1}^4(G_0(z))_{ll}\dot w_l,\qquad
+t^{-4}S\ \longrightarrow\ \pi^{-6},\qquad
+t^2\dot S\ \longrightarrow\ \frac{18432}{5}i\pi^{-7}.
+\tag{39}
+$$
+
+The last limit uses $(G_0(i\pi))_{ll}\to1/(i\pi)$. Fix $t$ sufficiently small to give a nonzero derivative of $\operatorname{Re}(iS)$, then choose positive $s$ sufficiently small by continuity of the analytic inverse and (38). At $p_+=d_+(t,s)$, the onsite parts of the directions of curves 1 and 2 at zero are the unit-output direction multiplied by $V/2$ and $V$, respectively, by the logit derivative in (2). Thus the two derivatives of $\operatorname{Re}(iS(W_j(p,x)))$ at zero are nonzero in ratio $1:2$. Equation (2) gives $b/a\to1/\sqrt 2$ uniformly near $d_+$ as $a\to0$. Consequently the coefficients along the two curves at $a,b$, divided by $a$, approach nonzero quantities in ratio $1:\sqrt 2$ as $(p_+,a)\to(d_+,0)$ with $t,s$ fixed. They remain nonzero and distinct for sufficiently close $p_+$ and sufficiently small $a$, and the strict bounds persist near the chosen tie.
+
+The Fock coherence equals $(K_{i,N})_{+-}$ by the one-particle block in §11. The differences of the two diagonal entries in those blocks tend to $p_+-p_-\ne0$. The off-diagonal commutator entry at order $(-1)^n q_N$ has coefficient $(p_+-p_-)(\mathcal B(W_2)-\mathcal B(W_1))$, nonzero at the tie. This establishes the Gibbs bound and noncommutation on the actual cut labels.
+
+For the joint bound, extend the local chart analytically to a small complex neighborhood with $\|W_j\|\le t$, so the reference and input Hamiltonians, including their cuts, have norm at most $3t$. Scale all Hamiltonians by the complex parameter $\zeta$. For $\|\zeta H\|\le1/4$ the Neumann series gives
+
+$$
+\|f(\zeta H)-I/2\|\le
+ \frac{e^{1/4}-1}{2(3-e^{1/4})}<1/8 .
+$$
+
+Expand the functions $g$ and $1/g$ in (1) about the half-identity on their respective carriers, with the transpose as the analytic extension of the real adjoint. The resulting expressions are uniformly bounded for $|\zeta|\le1/(12t)$. The degree-$l$ coefficients are sums of terms with $l$ nearest-neighbor or onsite Hamiltonian factors and coordinate compressions or inclusions. Any difference of observed entries requires a walk from site 1 or 2 to site $N+1$ and back to an observed site. The compressions and inclusions preserve site index, so this needs at least $2(N-1)$ Hamiltonian factors. Cauchy's estimate and summation at $\zeta=1$ give $O((12t)^{2(N-1)})$. Cauchy's estimate on a smaller complex parameter neighborhood gives the same bound for the first derivatives. This applies with the literal cut reference in (1). The two-mode Fock map is polynomial in the symbol, and the centers are smooth on the common gap, giving the asserted density and center estimates. Since $y/t>1/4$ for sufficiently small $t$, one may choose $t$ with $\lambda^3<y^2$. In particular $e_N^{3/2}=o(q_N)$ and $e_N^2=o(q_N)$. [Proof, §§2–3](proof.txt) · [Independent audit, §1](audit.txt)
+
+## 14. Sharpness for one common physical bond deletion
+
+**Theorem 14.1 (Critical coherence and switching activity).** Fix the admissible small-coupling collar and positive tie of Proposition 13.1. For every $0<\epsilon<1$ and every $\gamma>0$ there are moving $x_{1,m}\to a$, $x_{2,m}\to b$ and a common cutoff $N_m\to\infty$ such that $H_m^{\rm cut}(\epsilon)=mI+o(\sqrt m)$ on the full sequence. The active label $j_*$ on even rows and its complement on odd rows are the singleton active alternative in both the collective and orbital experiments. Here deleting that row's active alternative sends the correction relative to $mI$, divided by $\sqrt m$, to $+\infty$ on its parity, and deleting the other changes the exponent by $o(\sqrt m)$.
+
+On an infinite subsequence of even rows, $\sqrt m\,\kappa_m^2\to\gamma$, and, with limits along that subsequence,
+
+$$
+0<c\gamma\le
+\liminf\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+\le
+\limsup\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+\le C\gamma .
+\tag{40}
+$$
+
+A further subsequence has a strictly positive limiting normalized gap. For the actual measured offsets $d_{ij,m}=\sqrt m(\mu_{ij}-I)$ of §3, $\liminf F_{d_m}(0)>\epsilon$ on the designated critical subsequence. In particular the equality and one-sided measured-center criteria of Theorem 4.1 fail at critical coherence. The two actual Gibbs nulls are noncommuting for all sufficiently large rows.
+
+*Proof.* At the fixed tie and cut $N$, write $h_N$ for the maximum coherence of the four Fock labels and $h_{j,N}$ for that of recovered label $j$. The bounds of Proposition 13.1 give $c_G q_N\le h_N\le C e_N$. Select column 2 when $h_{2,N}\ge M\max(q_N,h_{1,N})$, and column 1 otherwise, with $M>\max(2,4C_G\max(1,M_0))$. In selection 1 the recovered coherence of label 1 together with either Gibbs coherence controls $h_N$ up to a constant, since each Gibbs coherence is at least $c_G q_N$. In selection 2 the recovered coherence equals $h_N$ and dominates both Gibbs coherences with a strict margin over the $M_0$ threshold of Lemma 11.1. Pass to infinitely many volumes with one selected column $j_*$.
+
+For each of these volumes choose the even integer nearest $\gamma^2/h_N^4$, then pass to a subsequence with these integers strictly increasing. On these rows take $N_m=N$ and $r_m=e_N^{1/2}$, set $j=j_*$ and let $k$ be the other label. Solve $I_k(x_{k,m})=I+r_m$ by strict increase in (2). Choose the active parameter by the exact root
+
+$$
+\min_i U_{ij}(x_{1,m},x_{2,m};N)
+      = I-\frac{\sigma_j z_\epsilon}{\sqrt m}.
+\tag{41}
+$$
+
+Both functions inside the minimum have derivative $I_j'(x_j)+O(e_N)$ in $x_j$, including the literal null contribution for $i=j$ by Proposition 5.1. On a fixed interval about the tie this derivative has a positive lower bound for large $N$. Their minimum inherits the same lower slope bound on increments, including where the minimizing null changes. At the tied active parameter the minimum differs from $I$ by $O(e_N)$, uniformly in the chosen inactive parameter near its tie. Continuity and the lower slope bound give a unique root there. The two parameter displacements are $O(e_N+m^{-1/2})$ in the active column and $O(r_m)$ in the inactive one.
+
+Along these rows $m^{-1/2}=O(h_N^2)=O(e_N^2)$ and $\sqrt m\,r_m\to\infty$ since $h_N\le Ce_N$. The first derivative bound for the off-diagonals in Proposition 13.1 makes their changes from the fixed tie $O(e_N^{3/2})=o(q_N)$. Hence $\kappa_m/h_N\to1$, and the column selection bounds persist. In selection 1 the limiting one-particle likelihood ratios differ. In selection 2 the recovered coherence still dominates each Gibbs coherence by the required factor. Applying Lemma 11.1 to each actual pair in the active column gives
+
+$$
+c h_N^2\le U_{ij}-\mu_{ij}\le C h_N^2\qquad(i=1,2).
+\tag{42}
+$$
+
+The same bounds hold for $U_*-\mu_*$ by taking minima on the two inequalities for $\mu_{ij}$. This permits different minimizing nulls for the two centers. The positive lower constant is for the fixed tie. Rounding the even integers gives $\sqrt m\,h_N^2\to\gamma$, and (36) bounds the critical volumes by
+
+$$
+\frac{\log m}{8\log(1/y)}-O(1)
+\ \le N_m-4\le\
+\frac{\log m}{8\log(1/\lambda)}+O(1).
+\tag{43}
+$$
+
+On every remaining even row take the same $j=j_*$, and on odd rows take its complement. Choose $N_m$ with $e_{N_m}\le m^{-1}$ and set $r_m=m^{-1/4}$, using the same root for $I_k$ and the same calibration (41). The normalized coherence $\sqrt m\,\kappa_m^2$ tends to zero on these remaining rows. In all rows (28) holds, and the active uncut mean differs from $I$ by $o(r_m)$ while the other is $I+r_m$. The corresponding half-line labels come from the same fixed inverse chart and are diagonal in the same orbitals. Their cut labels use solely the common deletion and its reference Petz recovery. Noncommutation follows from Proposition 13.1.
+
+Combining (29) with (41) gives the stated collective expansion and the deletion assertions on the full sequence. Along the designated even rows the normalized gap is $\sqrt m(U_*-\mu_*)+o(1)$, so (42) proves (40). Boundedness and the positive lower bound give the further convergent subsequence. For $F_{d_m}(0)$ both inactive offsets tend to $+\infty$. With the same active Gaussian variance in either row, its largest remaining lower tail is
+
+$$
+F_{d_m}(0)=
+  \Phi\!\left(z_\epsilon+\frac{\sqrt m(U_*-\mu_*)}{\sigma_j}\right)
+  +o(1).
+\tag{44}
+$$
+
+The strict liminf follows from (42) on the critical subsequence. On the remaining rows (26) gives $\sqrt m(U_*-\mu_*)\to0$, so $F_{d_m}(0)\to\epsilon$ there. The full-sequence limsup exceeds $\epsilon$ even though the normalized collective correction tends to zero, violating both proposed extensions of Theorem 4.1 at $x_*=0$. Its subcritical condition $\sqrt m\,\kappa_m^2\to0$ already gives the measured-center crossing, by choosing a margin $1+m\kappa_m^2\ll g\ll\sqrt m$ in (4). The physical sequence therefore establishes sharpness, for this class, of the $o(m^{-1/4})$ coherence condition for the fixed orbital readout. [Proof, §6](proof.txt) · [Independent audit, §4](audit.txt)
+
+**Corollary 14.2 (Identity transport on the critical rows).** The trace distance of the cut and uncut reference tensor powers tends to one along the designated critical subsequence. For general rows in this small-coupling collar, $\sqrt m\,q_{N_m}\to0$ is necessary for all-five identity transport, and $\sqrt m\,e_{N_m}\to0$ is sufficient.
+
+*Proof.* Section 6 gives a nonzero leading reference hopping error of order $q_N$ and the tensor fidelity comparison for each label. On the designated rows, $\sqrt m\,q_N$ is asymptotic to $\gamma q_N/h_N^2$ and diverges because $h_N\le Ce_N$ and $e_N^2=o(q_N)$. The necessary and sufficient scale bounds follow from the reference lower bound and the joint upper bound of Proposition 13.1, respectively, in (12). Also $\kappa_m\le CB_m$, so (40)'s critical rows cannot satisfy $\sqrt m B_m^2\to0$, the hypothesis for the linearized centers in Proposition 5.2. [Independent audit, §5](audit.txt)
+
+## 15. Open critical regime, sources and verification
+
+**Open problem 15.1 (Two finite alternative offsets at critical coherence).** Determine the collective second-order law when $\sqrt m\,\kappa_m^2\to\gamma>0$ and both alternative columns have finite offsets. This includes the case where all four $\sqrt m(\mu_{ij}-I)$ and all four $\sqrt m(U_{ij}-I)$ converge to finite limits. The proof of Theorem 12.1 uses $\sqrt m\,r_m\to\infty$ to ensure that the projection in (34) loses $o(1)$ null acceptance. The two-finite-offset regime removes this margin. The critical construction also leaves the leading recovered-coherence asymptotics open. [Independent audit, §§4–6](audit.txt)
+
+The finite ordinary fermionic Gaussian Petz rule in (1) is literature-attested by Swingle and Wang, *Recovery Map for Fermionic Gaussian Channels*, §I Eq. (7) and §III. The half-line identification uses Proposition 2.1. The binary likelihood law and projection construction in §12 are literature-attested by Ke Li, *Second-Order Asymptotics for Quantum Hypothesis Testing*, Ann. Statist. 42 (2014), 171–189, §3.2 and Theorem 5. The residual bounds for these columns, the separated compound POVM argument, and the bond-deletion critical construction in §§11–14 are repo-derived. [Swingle–Wang, Eq. (7)](https://arxiv.org/html/1811.04956v3#S1.E7) · [Li, arXiv:1208.1400v3](https://arxiv.org/pdf/1208.1400v3) · [Local proof](proof.txt) · [Independent audit](audit.txt)
+
+The local proof and the subsequent independent audit supply the mathematical inputs. The present preparation uses the canonical theory-volume append template and integrates the audit's likelihood-ratio equality conditions and moving-variance bound into the proofs. The audit reports a 145-decimal finite-tail cross-check of the first-pole coefficients and the Gibbs commutator. It supports those finite checks, while the analytic proof gives the half-line and second-order limits. [Audit, §6](audit.txt)
+
+## 追加锚（本行以下为增补区）
