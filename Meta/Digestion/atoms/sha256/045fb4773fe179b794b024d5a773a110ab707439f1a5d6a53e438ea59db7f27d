@@ -1,0 +1,19 @@
+**Proposition 38.2 (Exact Hessian kernel).** For every odds pair of (38.3), the Hessian of $\Delta_{r,R}$ at $D$ on the trace-one Hermitian tangent space is positive semidefinite, with real two-dimensional kernel
+
+$$
+\ker D_\rho^2\Delta_{r,R}(D)=\{d_r\otimes H:H=H^\ast,\ H_{00}=H_{11}=0\}. \tag{38.19}
+$$
+
+On the product line $d_r\otimes(d_R+vH)$ the deficit reduces to the cold qubit deficit. Put $t=R$, $x=(1+t^3)^{-1/3}$ and $Y_0=\operatorname{diag}(x,tx)$. For $H$ off diagonal, the cube differential gives the first root variation $L_{01}=H_{01}/[x^2(1+t+t^2)]$ and $L_{10}=\overline{L_{01}}$. If $M_t=tYe-eY$, the directed energy is $\gamma_t[t\operatorname{Tr}(YM_tM_t^\ast)+\operatorname{Tr}(YM_t^\ast M_t)]$. At Gibbs $M_t=0$, with first variation $\operatorname{diag}(-\overline{L_{01}},t\overline{L_{01}})$. The coefficient of $v^2$ is $(9/4)(1+t)x|L_{01}|^2$. The entropy coefficient is
+
+$$
+\frac{\log((tx)^3)-\log(x^3)}{(tx)^3-x^3}|H_{01}|^2
+=\frac{3x(1+t+t^2)\log t}{t-1}|L_{01}|^2 .
+$$
+
+Differentiating $\operatorname{Tr}\rho\log\rho$ gives the divided difference of the logarithm from the resolvent integral $\int_0^\infty[(x^3+u)((tx)^3+u)]^{-1}\,du$. The two matrix entries give equal contributions and cancel the factor $1/2$ for the quadratic coefficient. Multiplication by $\alpha(t)$ gives the energy coefficient exactly. Cubic rigidity gives positive deficit for nonzero sufficiently small $v$ on each nonzero off-diagonal line.
+
+For $H=\operatorname{diag}(h,-h)$ both energy and entropy have quadratic coefficient $h^2/[2a(1-a)]$ at $a=1/(1+t^3)$. For energy use the derivative of $t w^{1/3}-(1-w)^{1/3}$ at $w=a$, which is $(1+t^3)/(3t^2x^2)$, and square it in the directed cell. For entropy use binary KL curvature. The deficit coefficient is positive for $h\ne0$ since $\alpha(t)<1$. The diagonal sign flip removes the qubit mixed quadratic term.
+
+For any Hermitian trace-zero $K$, the difference from the moving product on the Gibbs line is $v(K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K)$. The line stays in the marginal domain for small $v$ even at the odds boundary because $|(1/(1+t^3))'|<1$ for $15\le t\le17$. Hence (38.4) bounds the $F$ quadratic coefficient below by $2^{-37}\|K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K\|_F^2$. The smooth nonnegative sum in (38.18) is zero at $D$, so it also has positive semidefinite Hessian. This restricts any null direction to the product form, and the qubit coefficients give exactly (38.19). $\square$
+

@@ -1,0 +1,40 @@
+### 38.2. A quadratic bound on the benchmark slice
+
+Let $\tau_0=d_{16}$, $D_0=d_2\otimes\tau_0$, and $m=1/(64\cdot4097)$. For $\tau=\tau_0$, faithful $A,B$ and $1/32\le w\le3/7$, write $C=A^{1/2}TB^{1/2}$ with $\|T\|_{\mathrm{op}}\le1$, let $u=\operatorname{vec}(T)$ in the block eigenbases, and put $W=E_2(P)-\alpha(16)k_2(w)$. The signed quadratic energy increase along $P+s(\rho-P)$ minus the entropy envelope has Hermitian matrix $M$. Equations (37.3), (37.6), (37.7) and the mask certificate in §37.5 give
+
+$$
+F_{2,16}(\rho)\ge W+u^\ast M u,\qquad M+W D_{\mathrm{mask}}\succeq m I. \tag{38.6}
+$$
+
+The mask is a convex combination of row masks or column masks, with quadratic form at $u$ at most $\|T\|_{\mathrm{op}}^2$. The absolute interval matrix margin is $1/64$ at mass $4097$. On the two closed occupation tails §37 gives $F_{2,16}>9/16000$ for $w\le1/32$ and $F_{2,16}>11/11200$ for $w\ge3/7$, including singular states.
+
+For general $r<R$ and block-diagonal $P$, the warm mixed traces in (38.5) are $\operatorname{Tr}(A^pB^{1-p})$ for $p=1/3,2/3$. For $0<w<1$, apply scalar weighted Young to the eigenvalues of $A/w$ and $B/(1-w)$, weighted by squared eigenvector overlaps. The traces are at most $w^p(1-w)^{1-p}$, so $E_r(P)$ is at least the binary diagonal qubit energy. The endpoints follow by continuity. Wu's Theorem 3.1 gives
+
+$$
+W_{r,R}(P):=E_r(P)-\alpha(R)k_r(w)\ge(\alpha(r)-\alpha(R))k_r(w)\ge0. \tag{38.7}
+$$
+
+Indeed $1/\alpha(t)=(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ at $\beta=3\log t$, strictly increasing by the monotonicity of $x\coth x$ on $x>0$.
+
+For benchmark middle occupations put $V=A/w-B/(1-w)$. If $x,y$ are normalized block eigenvalues and $a=x^{1/3}$, $b=y^{1/3}$, the $p=2/3$ Young gap is
+
+$$
+2x/3+y/3-x^{2/3}y^{1/3}=(a-b)^2(2a+b)/3\ge (x-y)^2/27.
+$$
+
+For a nonzero pair use $2a+b\ge\max(a,b)$ and $a^2+ab+b^2\le3\max(a,b)^2$ with $\max(a,b)\le1$. At zero the gap vanishes. Summing the squared differences with the overlaps gives $\|V\|_F^2$. Its gap coefficient before division by $27$ is $\gamma_2\,2^2 w^{2/3}(1-w)^{1/3}\ge1/32$. Also $\alpha(2)-\alpha(16)=213/(1456\log 2)>1/8$ and $k_2(w)\ge2(w-1/9)^2$ by the binary entropy curvature. Thus
+
+$$
+W\ge \|V\|_F^2/864+(w-1/9)^2/4\ge \|P-D_0\|_F^2/3456. \tag{38.8}
+$$
+
+Use $A-w\tau_0=w(1-w)V$, $B=\tau_0-A$ and $\|\tau_0\|_F\le1$ for the last inequality. The pure terms of $E_2(P)$ are bounded by $9/4$ and its mixed terms subtract nonnegative traces, so $W\le3$.
+
+With $b=\|T\|_{\mathrm{op}}^2$, (38.6) gives $F_{2,16}\ge(1-b)W+m\|T\|_F^2$. Since $\|T\|_F^2\ge b$, this is at least $\min(W,m)\ge mW/3$. Independently it is at least $m\|T\|_F^2\ge4m\|C\|_F^2$, using $\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}}\le w(1-w)\le1/4$. Average the two bounds. Since $m>2^{-19}$, $6\cdot3456<2^{15}$ and $\|\rho-D_0\|_F^2=\|P-D_0\|_F^2+2\|C\|_F^2$, we obtain
+
+$$
+F_{2,16}(\rho)\ge2^{-34}\|\rho-D_0\|_F^2\qquad (\tau=\tau_0). \tag{38.9}
+$$
+
+For a singular pinch at an interior middle occupation take the limit from $(1-v)\rho+vD_0$ as $v\downarrow0$. These states preserve the cold marginal and eventually stay in the middle interval. Formula (38.5) and $\phi$ are continuous at zero eigenvalues. The two closed tails cover the remaining occupations since the squared Frobenius distance between densities is at most $2$.
+

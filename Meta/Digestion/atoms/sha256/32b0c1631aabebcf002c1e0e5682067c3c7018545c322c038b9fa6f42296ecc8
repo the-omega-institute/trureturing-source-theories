@@ -1,0 +1,17 @@
+**Theorem 38.1 (Uniform cold-marginal neighborhood).** Set $\varepsilon=2^{-720}$. For every complex density $\rho$ such that
+
+$$
+|r-2|\le\varepsilon,\qquad |R-16|\le\varepsilon,\qquad \|\tau-d_{16}\|_{\mathrm{op}}\le\varepsilon, \tag{38.3}
+$$
+
+one has
+
+$$
+F_{r,R}(\rho):=E_r(\rho)+E_R(\rho)-E_R(P)-\alpha(R)[\phi(\rho)-\phi(P)+k_r(w)]
+\ \ge\ 2^{-37}\|\rho-d_r\otimes\tau\|_F^2. \tag{38.4}
+$$
+
+Here $E_t$ is the directed mode energy (38.2) below, with $\gamma_t=9/[4(1+t^3)]$ and $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. The zero set of $F_{r,R}$ is exactly the moving product $\rho=d_r\otimes\tau$. The full deficit $\Delta_{r,R}(\rho)=E_r(\rho)+E_R(\rho)-\alpha(R)D_{\mathrm{rel}}(\rho\Vert D)$ is nonnegative and vanishes exactly at $D$. In observable coordinates $Y=GXG$, $\rho=Y^3/\operatorname{Tr}Y^3$ for nonzero $X\ge0$, the physical Wu v1 deficit at exponent $3$ and cap $3\log R$ is $(\operatorname{Tr}Y^3)\Delta_{r,R}(\rho)$. Its equality set is $X=cI$, $c\ge0$, including zero by direct evaluation. Condition (38.3) also follows if $|r-2|$, $|R-16|$ and $\|\tau-d_R\|_{\mathrm{op}}$ are each at most $\varepsilon/4$. The comparison holds at all Gibbs distances, all warm occupations, every positivity-allowed complex coherence, and every rank within the marginal domain.
+
+**Proof.** The directed energy gives the physical normalization. We first bound the comparison on the benchmark slice, then use fixed-marginal curvature near the moving product and a uniform transfer estimate at greater distances.
+

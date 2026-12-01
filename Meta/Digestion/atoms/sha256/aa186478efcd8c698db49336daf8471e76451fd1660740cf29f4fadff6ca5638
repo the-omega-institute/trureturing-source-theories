@@ -1,0 +1,10 @@
+### 38.5. Gibbs equality and the exact kernel
+
+For every rank, $2P\ge\rho$ gives the support inclusion needed for $D_{\mathrm{rel}}(\rho\Vert P)=\phi(\rho)-\phi(P)$. Put $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. Expanding the Gibbs product field and tracing $\log P$ against the diagonal blocks yields
+
+$$
+\Delta_{r,R}(\rho)=F_{r,R}(\rho)+\sum_{i:w_i>0}w_i\big[E_R(A_i/w_i;e)-\alpha(R)D_{\mathrm{rel}}(A_i/w_i\Vert d_R)\big]. \tag{38.18}
+$$
+
+The cold jump is $e$ in one warm block and $-e$ in the other, with the sign cancelling in each block energy. Wu v1 Theorem 3.1 makes every conditional bracket nonnegative, including singular qubits by continuity. Strict cubic equality is supplied by Theory Lemma 35.3, equations (35.7)–(35.9), via the completed square and the strictly increasing scalar secant slope. Its equality condition is that the conditional density is $d_R$. When (38.4) vanishes both conditional states equal $\tau$ and both weights are positive. Hence $\Delta$ vanishes exactly at $D$. The inverse sandwich yields the claimed scalar ray. $\square$
+
