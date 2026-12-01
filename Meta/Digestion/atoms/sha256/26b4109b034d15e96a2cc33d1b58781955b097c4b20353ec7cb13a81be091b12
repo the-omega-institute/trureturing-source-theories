@@ -1,0 +1,107 @@
+**Theorem 2.1 (Exact value under the acyclic synchronization certificate).** For every primitive offline game satisfying §1, there are computable means $\mu_i\in K$ for the generic internal components. The free-start no-clipping value is $\rho=\max_i\mu_i$. For every pair of labels $(v,X)$ with $X\in\{0,U\}$, the supremum of $Q-\rho d$ over segments from the first label to the second is computable in $K\cup\{-\infty\}$. Here $Q$ is the gain, the segment is a possibly empty no-clipping prefix followed by one strict reset, and $d$ includes that reset. The algorithm also decides attainment for each nonempty pair. The value $V$ of the original game is computable in $K$.
+
+### 2.1 Internal products and their means
+
+Suppress the component index and write $L$ for the certified horizon. Work first at phases outside the entire orbit of $0$. These phases meet no cuts at any iterate. Each internal one-step matrix has a finite entry in every source row and every target column, because it appears as the first and as the last factor of a full finite $L$-product. Take any row of $P_L(R^{-L}t)$ and subtract its maximum. Its resulting vector $p(t)$ is independent of the row and has maximum zero. A full finite rank-one matrix stays full finite rank one on right multiplication by a matrix with no empty target column or on left multiplication by a matrix with no empty source row. Factoring the length-$L+1$ product from $R^{-L}t$ by its first and by its last factor therefore gives
+
+$$
+p(t)M(t)=\gamma(t)+p(Rt),\qquad
+\gamma(t)=\max_d(p(t)M(t))_d.
+$$
+
+In the factorization that removes the first edge, the normalized rows of the remaining $L$-product are $p(Rt)$. In the factorization that removes the last edge they are obtained by normalizing $p(t)M(t)$. Both $p$ and $\gamma$ are $K$-valued step data with finitely many orbit cuts. Let $\mu$ be the sum, over open cells, of the value of $\gamma$ times the cell length. It belongs to $K$.
+
+For an open arc starting at $a$ of length $\ell=\{k\alpha\}\in(0,1)$, its indicator centered by $\ell$ equals $\{t-a-k\alpha\}-\{t-a\}$ off the endpoints. This is $H(t)-H(Rt)$ with the following signed transfer functions:
+
+$$
+H(t)=
+\begin{cases}
+\displaystyle\sum_{r=1}^{k}\{t-a-r\alpha\}, & k>0,\\
+\displaystyle-\sum_{r=0}^{-k-1}\{t-a+r\alpha\}, & k<0 .
+\end{cases}
+$$
+
+The sums telescope. Every proper cell between orbit cuts has such a length. For a constant on the entire circle the centered function is zero. Summing the transfers with the values of $\gamma$ yields a bounded piecewise-affine $H$ over $K$ with orbit cuts and $\gamma-\mu=H-H\circ R$ off its cuts and those of the step data. Summing the arc identity gives a discrepancy from $n\ell$ bounded by twice the supremum of the absolute value of the arc transfer function. Endpoint conventions change the count by at most one visit per endpoint on a literal rotation orbit.
+
+Let $r_a(t)=\max_d P_L(t)_{ad}$. Induction from the $L$-product and the normalized update gives, for an internal run of length $n\ge L$,
+
+$$
+\begin{aligned}
+P_n(t)_{ad}
+ &= r_a(t)+(n-L)\mu + H(R^L t)-H(R^n t)+p_d(R^n t),\\
+P_n(t)_{ad}-\rho n
+ &= A_a(t)+B_d(R^n t)+(\mu-\rho)n,\qquad\text{(1)}\\
+A_a(t)&=r_a(t)-L\mu+H(R^L t),\qquad B_d(t)=p_d(t)-H(t).
+\end{aligned}
+$$
+
+These weights are achieved on finite internal paths with the specified endpoints. The endpoint functions are bounded, piecewise affine over $K$, and have orbit cuts. For $n<L$ the actual $n$-step product applies, including the identity at length zero. For each component choose $C_i\ge0$ bounding the excess over $n\mu_i$ for every such generic run. Take a maximum using the finitely many short products and the endpoint suprema in (1).
+
+### 2.2 Literal columns, contact times, and the no-clipping rate
+
+For a boundary $q\in\{0,U\}$ let $b_q$ be its coefficient of $\alpha$. A contact with $q$ has arrival column $b_q$ and source column $b_q-1$. From a lattice seed in column $b_*$, the contact must be edge number $b_q-b_*$ of the no-clipping prefix, counting from one. This requires a positive index and holds for negative seed columns and equality-only edges. At the seam distinct active rows can have the same fractional phase. Their literal rows determine the guards. From a nonlattice start the coset modulo $\Lambda$ is unchanged along no-clipping translations, so any first boundary arrival is a strict reset and starts a new prefix at the boundary's known column.
+
+Form the finite set $J$ of column indices of the cuts of the active sets, one-step matrices, intercomponent guards, and $p,\gamma,H,r,A,B$ in every component. Include the seam, the cuts of the short products and the length-$L_i$ products, and the cuts of all strict exit guards and their affine weights. From track $(v,j)$ at phase $t$, a proposed strict final edge $e$ contributes
+
+$$
+g_e-\rho-\operatorname{dist}(j+t+D_e,[0,U])/(2s).
+$$
+
+Its strict side fixes the destination boundary, and all guard and affine-piece cuts are orbit cuts. Mark a no-clipping step $b\to b+1$ if either column is in $J$. In a positive-length unmarked stretch the open-cell expressions apply at every visited column, including each column used for the initial $L_i$-product and for every subsequent normalized update and transfer identity. The identities extend from the dense set outside the orbit of $0$ to these open cells. Length-zero runs use the identity at the actual phase. Translating a cut backwards through a fixed chunk of $d$ edges places its index at $k-d$.
+
+If a finite no-clipping word is feasible from any real scaled phase, let $S_0=0,S_1,\ldots,S_n$ be its partial displacement sums. Its exact interval of scaled starts is
+
+$$
+[-\min_{0\le i\le n}S_i,\ U-\max_{0\le i\le n}S_i].
+$$
+
+Both endpoints lie in $\Lambda$, and every point in the interval reproduces the word with the same sum of common rewards. This includes a singleton and applies even when the physical start $sc$ lies outside $\Lambda$.
+
+Set $\rho=\max_i\mu_i$ and call component $i$ critical if $\mu_i=\rho$ and subcritical if $\mu_i<\rho$. An unmarked stretch visits a chain of at most $m$ components and crosses at most $m-1$ times. An internal duration $n_i$ contributes at most $C_i+(\mu_i-\rho)n_i$ to the centered weight. The cross weights are bounded. Because the column increases by one, a word has at most $2|J|$ marked steps, each with bounded centered reward. Splitting at those steps yields an explicit $C_{\rm nc}\ge0$ bounding the excess over $\rho n$ of every length-$n$ no-clipping word. The lattice-start argument extends the bound to real starts. Conversely, start a critical component in a column past all marks. Its full-support products of every length $n\ge L_i$ give weight $\rho n+O(1)$ by (1). The free-start no-clipping rate exists and is exactly $\rho$. The virtual comparison also gives the original game a rate lower bound of $\rho$.
+
+For a given boundary label $a=(v,X)$, the seed column $b_a$ is the coefficient of $\alpha$ in $X$. Its row is $X-t_{b_a}$. Choose an integer $T$ strictly greater than every index in $J$, all columns incident to marks, and both seed columns. From each seed apply literal no-clipping max-plus dynamic programming up to column $T$. At a source column $b<T$, evaluate each proposed strict exit with the literal row and record the best centered reward to each destination label. The equality cases are no-clipping transitions in the dynamic program. The exact surviving weight at track $r$ in column $T$ is $w_r$ and is $-\infty$ if unreachable. It represents $T-b_a$ elapsed edges. Any later segment must pass through a surviving track at $T$. An exit with source column $b$ has total duration $b-b_a+1$, including the strict exit itself. An exit with source $T$ is treated in the tail. A cut pulled back through a later fixed chunk has index $k-d\le k<T$. Consequently every tail variable lies off the cuts imposed on it, including those from long fixed chunks.
+
+### 2.3 Open phase choices on one forward orbit
+
+For every forward time threshold the irrational rotation hits every nonempty open interval. To see this effectively, pigeonhole $N+1$ fractional parts of multiples of $\alpha$ to find $1\le q\le N$ with $0<\varepsilon=\|q\alpha\|<2/N$. Forward multiples of $q$ advance by $+\varepsilon$ or $-\varepsilon$ modulo one. From any start, the first $\lfloor1/\varepsilon\rfloor+1$ such points have gaps at most $\varepsilon$. Take $2/N$ smaller than the interval length and apply the net from the phase at the given threshold. A hit occurs within an additional $q\lfloor1/\varepsilon\rfloor$ steps. All comparisons are exact over $K$ for the data used here.
+
+Now prescribe a finite sequence of fixed chunks and flexible internal runs, with an open target interval for each flexible terminal phase and any separate lower bound on each flexible duration, at least its synchronization horizon. Choose the first duration by forward-tail density, advance the intervening chunk by its actual $d$ edges and rotation $R^d$, and choose the next duration from that actual phase. Induction hits the specified intervals on one and the same orbit, including when a chunk has length zero. Repeating the argument for arbitrary open subintervals gives density in their product. Each fixed-chunk phase is an exact rotate of the most recent flexible terminal phase, or of the literal start. Its guard and weight conditions must be pulled back to that phase. Full support realizes the designated active endpoints of every flexible run for every chosen duration.
+
+### 2.4 Exact reset excess, including attainment
+
+For an ordered pair $a,b$ of reset labels, write $E_{ab}=\sup(Q-\rho d)$ over the segments in the theorem, with $E_{ab}=-\infty$ for the empty family. The dynamic program in §2.2 already gives the early exits. For the rest, enumerate surviving initial tracks at $T$, directed chains of components, an actual intercomponent edge for each cross, the track endpoints of each internal run, and the actual final exit edge. These choices are finite by acyclicity. Each cross takes one step. In the feasibility pass choose each internal length from $0,\ldots,L_i-1$ or declare it flexible with length at least $L_i$, also for subcritical components. Consecutive fixed moves form chunks. A fixed internal run requires a finite entry of the exact product. A cross uses the actual closed guard and track endpoints, a flexible run requires active endpoints, and the exit uses its actual strict guard and specified destination.
+
+Use one variable for each flexible terminal phase. Pull back all fixed-piece and activity cuts by the known rotations. Each variable has finitely many open cells with endpoints in $\Lambda$ modulo one. Tests involving only the phase at $T$ are exact. The remaining feasibility tests are constant on each resulting open box. Literal tail phases avoid the box boundaries by §2.2. Every actual segment selects a feasible box or an entirely fixed chain. Conversely, §2.3 gives a tuple of actual durations realizing each retained box, and the finite paths concatenate at the specified tracks and phases. Find one such witness by exact forward returns and finite dynamic programming for the selected durations. An entirely fixed chain is tested at its literal phase. This decides emptiness even if only early exits supply a witness.
+
+For a nonempty pair let $E_0$ be the centered reward of any such finite witness, early or late. There is a computable $C$ such that every tail segment satisfies
+
+$$
+Q-\rho d\le C-\sum_{i\ \mathrm{visited}}(\rho-\mu_i)n_i,\qquad\text{(2)}
+$$
+
+where $n_i$ counts the internal moves in the tail. For instance add the maximum of zero and the finite surviving head weights, $\sum_i C_i$, and $m\max(0,\max_e(g_e-\rho))$ for the at most $m-1$ crosses and the final exit. The exit's overshoot penalty is nonpositive. Increase $C$ if needed to cover the early exits. If there are subcritical components let $\Delta=\min_{\mu_i<\rho}(\rho-\mu_i)>0$. Any tail segment matching or exceeding the witness satisfies
+
+$$
+\sum_{\mu_i<\rho}n_i\le\left\lfloor(C-E_0)/\Delta\right\rfloor.
+$$
+
+Keep the witness as a candidate. A negative bound excludes tail improvement. This controls the small and large subcritical lengths without bounding any critical duration.
+
+Repeat the enumeration with subcritical durations fixed within this bound and critical durations either fixed below $L_i$ or flexible. Add the head weight, each fixed product entry minus $\rho$ times its length, each cross weight $g_e-\rho$, and the centered strict exit weight. Each flexible critical reward is exactly $A_{i,a}(\mathrm{start})+B_{i,d}(\mathrm{end})$ by (1). Pull back all weight cuts under the fixed rotations and refine the boxes. On each retained box the total reward is affine over $K$ in the flexible terminal phases. A bounded subcritical run contributes with its actual duration and correlates its two endpoint phases exactly.
+
+The affine supremum equals the maximum of the affine extension at the corners of the closed box, taken with the one-sided values from that open box. Density along actual concatenated paths yields the exact same supremum over literal segments. A corner at an exit contact gives only a limiting value. It supplies no strict-exit witness. The best of these finite corner values, early exits, entirely fixed chains and the retained witness gives $E_{ab}$. All interval operations, signs, and floors are effective in $K$. Attainment holds exactly if some maximizing head, witness, or fixed-chain candidate attains it, or a maximizing open box has constant objective in every flexible coordinate. On a box with a nonzero slope a favorable motion inside that coordinate increases the objective at every interior point.
+
+### 2.5 Reset cycles and all game horizons
+
+There are $N=2|\mathcal V_H|$ boundary labels. Between them use the directed graph with weight $E_{ab}$ when finite. A cycle with positive total in this graph exists exactly when actual reset segments can form a cycle with positive total centered gain. An actual positive cycle is bounded above by its supremum weights. In the reverse direction approximate the finitely many suprema within a tolerance smaller than the positive margin divided by the cycle length. The segments match at the exact vertex and boundary labels. Finite segment enumeration therefore finds an actual positive cycle whenever the graph test succeeds.
+
+Let $\tau$ be the maximum of $\rho$ and the supremum of rates $Q/d$ of actual reset cycles, using $-\infty$ when there are none. This is finite by bounded edge rewards. Split any play at its strict resets. The initial no-clipping prefix and first reset, and the final no-clipping suffix, have uniformly bounded upper excess at $\rho$, and hence at $\tau$. The whole reset segments between these pieces form a walk on the label graph. Delete cycles between repeated labels, each of nonpositive excess at $\tau$. At most $N-1$ segments survive and each has bounded upper excess by the no-clipping estimate and the bounded last-edge reward. This proves $V_n\le n\tau+O(1)$. The critical runs give the lower rate $\rho$. For a fixed actual reset cycle of duration $d$ and gain $Q$, follow it $\lfloor n/d\rfloor$ times and then follow its first $n\bmod d$ edges. The finitely many partial-cycle rewards and the virtual comparison give $V_n\ge nQ/d-O(1)$ for **every** horizon $n$. These upper and lower estimates give $V=\tau$.
+
+In the absence of a positive supremum cycle the algorithm returns $\rho$, also when zero-weight cycles have unattained edge suprema. Otherwise find an actual cycle of rate $L_0>\rho$. Decomposing a reset cycle into simple reset-label cycles of actual segments expresses its rate as a duration-weighted average. Let $C_{\rm seg}\ge0$ bound one segment's excess above $\rho$ by the no-clipping bound plus a nonnegative upper bound on centered exit rewards. Every simple reset cycle of rate at least $L_0$ then has **total** duration at most
+
+$$
+\left\lfloor N C_{\rm seg}/(L_0-\rho)\right\rfloor .
+$$
+
+Enumerate simple cycles of actual segments within this bound by literal closed dynamic programming and strict exits, retaining the best gain for each duration. At least one simple cycle meets the rate threshold, and the largest enumerated rate equals $V$. All rewards, durations, and rate comparisons used by the finite search are exact, and the result belongs to $K$.
+

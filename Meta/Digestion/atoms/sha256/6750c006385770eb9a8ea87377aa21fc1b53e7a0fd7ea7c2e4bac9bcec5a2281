@@ -1,0 +1,24 @@
+### 2.2 Literal columns, contact times, and the no-clipping rate
+
+For a boundary $q\in\{0,U\}$ let $b_q$ be its coefficient of $\alpha$. A contact with $q$ has arrival column $b_q$ and source column $b_q-1$. From a lattice seed in column $b_*$, the contact must be edge number $b_q-b_*$ of the no-clipping prefix, counting from one. This requires a positive index and holds for negative seed columns and equality-only edges. At the seam distinct active rows can have the same fractional phase. Their literal rows determine the guards. From a nonlattice start the coset modulo $\Lambda$ is unchanged along no-clipping translations, so any first boundary arrival is a strict reset and starts a new prefix at the boundary's known column.
+
+Form the finite set $J$ of column indices of the cuts of the active sets, one-step matrices, intercomponent guards, and $p,\gamma,H,r,A,B$ in every component. Include the seam, the cuts of the short products and the length-$L_i$ products, and the cuts of all strict exit guards and their affine weights. From track $(v,j)$ at phase $t$, a proposed strict final edge $e$ contributes
+
+$$
+g_e-\rho-\operatorname{dist}(j+t+D_e,[0,U])/(2s).
+$$
+
+Its strict side fixes the destination boundary, and all guard and affine-piece cuts are orbit cuts. Mark a no-clipping step $b\to b+1$ if either column is in $J$. In a positive-length unmarked stretch the open-cell expressions apply at every visited column, including each column used for the initial $L_i$-product and for every subsequent normalized update and transfer identity. The identities extend from the dense set outside the orbit of $0$ to these open cells. Length-zero runs use the identity at the actual phase. Translating a cut backwards through a fixed chunk of $d$ edges places its index at $k-d$.
+
+If a finite no-clipping word is feasible from any real scaled phase, let $S_0=0,S_1,\ldots,S_n$ be its partial displacement sums. Its exact interval of scaled starts is
+
+$$
+[-\min_{0\le i\le n}S_i,\ U-\max_{0\le i\le n}S_i].
+$$
+
+Both endpoints lie in $\Lambda$, and every point in the interval reproduces the word with the same sum of common rewards. This includes a singleton and applies even when the physical start $sc$ lies outside $\Lambda$.
+
+Set $\rho=\max_i\mu_i$ and call component $i$ critical if $\mu_i=\rho$ and subcritical if $\mu_i<\rho$. An unmarked stretch visits a chain of at most $m$ components and crosses at most $m-1$ times. An internal duration $n_i$ contributes at most $C_i+(\mu_i-\rho)n_i$ to the centered weight. The cross weights are bounded. Because the column increases by one, a word has at most $2|J|$ marked steps, each with bounded centered reward. Splitting at those steps yields an explicit $C_{\rm nc}\ge0$ bounding the excess over $\rho n$ of every length-$n$ no-clipping word. The lattice-start argument extends the bound to real starts. Conversely, start a critical component in a column past all marks. Its full-support products of every length $n\ge L_i$ give weight $\rho n+O(1)$ by (1). The free-start no-clipping rate exists and is exactly $\rho$. The virtual comparison also gives the original game a rate lower bound of $\rho$.
+
+For a given boundary label $a=(v,X)$, the seed column $b_a$ is the coefficient of $\alpha$ in $X$. Its row is $X-t_{b_a}$. Choose an integer $T$ strictly greater than every index in $J$, all columns incident to marks, and both seed columns. From each seed apply literal no-clipping max-plus dynamic programming up to column $T$. At a source column $b<T$, evaluate each proposed strict exit with the literal row and record the best centered reward to each destination label. The equality cases are no-clipping transitions in the dynamic program. The exact surviving weight at track $r$ in column $T$ is $w_r$ and is $-\infty$ if unreachable. It represents $T-b_a$ elapsed edges. Any later segment must pass through a surviving track at $T$. An exit with source column $b$ has total duration $b-b_a+1$, including the strict exit itself. An exit with source $T$ is treated in the tail. A cut pulled back through a later fixed chunk has index $k-d\le k<T$. Consequently every tail variable lies off the cuts imposed on it, including those from long fixed chunks.
+

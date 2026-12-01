@@ -1,0 +1,24 @@
+### 2.4 Exact reset excess, including attainment
+
+For an ordered pair $a,b$ of reset labels, write $E_{ab}=\sup(Q-\rho d)$ over the segments in the theorem, with $E_{ab}=-\infty$ for the empty family. The dynamic program in §2.2 already gives the early exits. For the rest, enumerate surviving initial tracks at $T$, directed chains of components, an actual intercomponent edge for each cross, the track endpoints of each internal run, and the actual final exit edge. These choices are finite by acyclicity. Each cross takes one step. In the feasibility pass choose each internal length from $0,\ldots,L_i-1$ or declare it flexible with length at least $L_i$, also for subcritical components. Consecutive fixed moves form chunks. A fixed internal run requires a finite entry of the exact product. A cross uses the actual closed guard and track endpoints, a flexible run requires active endpoints, and the exit uses its actual strict guard and specified destination.
+
+Use one variable for each flexible terminal phase. Pull back all fixed-piece and activity cuts by the known rotations. Each variable has finitely many open cells with endpoints in $\Lambda$ modulo one. Tests involving only the phase at $T$ are exact. The remaining feasibility tests are constant on each resulting open box. Literal tail phases avoid the box boundaries by §2.2. Every actual segment selects a feasible box or an entirely fixed chain. Conversely, §2.3 gives a tuple of actual durations realizing each retained box, and the finite paths concatenate at the specified tracks and phases. Find one such witness by exact forward returns and finite dynamic programming for the selected durations. An entirely fixed chain is tested at its literal phase. This decides emptiness even if only early exits supply a witness.
+
+For a nonempty pair let $E_0$ be the centered reward of any such finite witness, early or late. There is a computable $C$ such that every tail segment satisfies
+
+$$
+Q-\rho d\le C-\sum_{i\ \mathrm{visited}}(\rho-\mu_i)n_i,\qquad\text{(2)}
+$$
+
+where $n_i$ counts the internal moves in the tail. For instance add the maximum of zero and the finite surviving head weights, $\sum_i C_i$, and $m\max(0,\max_e(g_e-\rho))$ for the at most $m-1$ crosses and the final exit. The exit's overshoot penalty is nonpositive. Increase $C$ if needed to cover the early exits. If there are subcritical components let $\Delta=\min_{\mu_i<\rho}(\rho-\mu_i)>0$. Any tail segment matching or exceeding the witness satisfies
+
+$$
+\sum_{\mu_i<\rho}n_i\le\left\lfloor(C-E_0)/\Delta\right\rfloor.
+$$
+
+Keep the witness as a candidate. A negative bound excludes tail improvement. This controls the small and large subcritical lengths without bounding any critical duration.
+
+Repeat the enumeration with subcritical durations fixed within this bound and critical durations either fixed below $L_i$ or flexible. Add the head weight, each fixed product entry minus $\rho$ times its length, each cross weight $g_e-\rho$, and the centered strict exit weight. Each flexible critical reward is exactly $A_{i,a}(\mathrm{start})+B_{i,d}(\mathrm{end})$ by (1). Pull back all weight cuts under the fixed rotations and refine the boxes. On each retained box the total reward is affine over $K$ in the flexible terminal phases. A bounded subcritical run contributes with its actual duration and correlates its two endpoint phases exactly.
+
+The affine supremum equals the maximum of the affine extension at the corners of the closed box, taken with the one-sided values from that open box. Density along actual concatenated paths yields the exact same supremum over literal segments. A corner at an exit contact gives only a limiting value. It supplies no strict-exit witness. The best of these finite corner values, early exits, entirely fixed chains and the retained witness gives $E_{ab}$. All interval operations, signs, and floors are effective in $K$. Attainment holds exactly if some maximizing head, witness, or fixed-chain candidate attains it, or a maximizing open box has constant objective in every flexible coordinate. On a box with a nonzero slope a favorable motion inside that coordinate increases the objective at every interior point.
+
