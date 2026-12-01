@@ -1,0 +1,76 @@
+**Theorem 19.1 (Joint collective converse at the positive tie).** For actual cut labels in the collar converging to the positive tie of §2 with all four $D_{ij}$ in (46) finite, at every real $x$,
+
+$$
+\begin{aligned}
+\liminf_m\pi_m(mI+\sqrt m\,x)&\ge F_D(x),\\
+\limsup_m\frac{H_m^{\rm cut}(\epsilon)-mI}{\sqrt m}
+    &\le \min_i x_\epsilon(D_i)\qquad(0<\epsilon<1).
+\end{aligned}
+\tag{61}
+$$
+
+Only convergence to the tie and the finite Umegaki offsets are required here. In particular the coherence need only tend to zero for the block estimates in the proof.
+
+*Proof.* Use the central blocks $B$ of the pattern and spin decomposition (52), prior to resolving the fixed-orbital excitation. The four state powers are block diagonal, so compressing an arbitrary effect $T$ to these blocks preserves its risks. Write $R_i(B)$ and $S_j(B)$ for the maximum eigenvalues of the actual null and alternative in the block, including the scalar sector and determinant factors. The density on the multiplicity is the identity times the spin density, with each spin eigenvalue repeated. Let $g_i$ and $g'_j$ be the moving one-particle high-to-low log ratios for the null and alternative. They are uniformly bounded above and away from zero. If $K_j$ is the excitation in alternative $j$'s eigenbasis, its density in the block is $S_j(B)e^{-g'_jK_j}$ on the spin space, tensored with the multiplicity identity. Use the null and alternative high eigenvectors $e_i,f_j$ to define
+
+$$
+t_{ij}=1-|\langle e_i,f_j\rangle|^2,\qquad
+Y_{ij}(B)=\log(R_i(B)/S_j(B))+d g'_j t_{ij}.
+\tag{62}
+$$
+
+The angles between the high lines and the fixed high orbital are $O(\kappa_m)$ by the two-dimensional eigenprojection formula and the positive block gaps. Hence $t_{ij}=O(\kappa_m^2)$.
+
+In a null spin number vector of excitation $k$, the diagonal expectation of $K_j$ is $d t_{ij}+(1-2t_{ij})k$. The squared norm of its off-diagonal action on the vector is
+
+$$
+t_{ij}(1-t_{ij})\big[(k+1)(d-k)+k(d-k+1)\big].
+$$
+
+These are the squared matrix elements of the spin raising and lowering terms, obtained by counting one-orbital flips in the normalized symmetric tensor basis. Taking the conditional null expectation with the truncated geometric law of $k$ gives $\mathbb E_i[(K_j-d t_{ij})^2\mid B]\le C(1+d t_{ij})$. The expectation is the trace of the squared operator against the conditional null, and the bound uses the first two geometric moments. Thus for every fixed $z>0$ the individual spectral probability obeys
+
+$$
+\Pr_i\bigl(|g'_j(K_j-d t_{ij})|>z\sqrt m\mid B\bigr)
+   \le C_z(1/m+\kappa_m^2)
+\tag{63}
+$$
+
+uniformly in $B$.
+
+Fix $i$, $A=mI+\sqrt m\,x$, and $z>0$. In each block with $\min_jY_{ij}(B)\le A-z\sqrt m$, choose one witnessing alternative $j$. Let $P_B$ be the spectral projection of that $K_j$ where $g'_j(K_j-d t_{ij})\le z\sqrt m/2$. The alternative block density dominates $R_i(B)e^{-A+z\sqrt m/2}P_B$, and the null block density $\rho_{i,B}=\rho_i^{\otimes m}|_B$ is at most $R_i(B)I_B$. For any effect with both costs at most $e^{-A}$, summing $\operatorname{Tr}(T_B P_B\rho_{i,B} P_B)$ over the indicated blocks therefore gives at most $2e^{-z\sqrt m/2}$. The sum of the null mass outside the corresponding $P_B$ is at most $C_z(1/m+\kappa_m^2)$ by (63).
+
+Decompose $\sqrt{T_B}\sqrt{\rho_{i,B}}$ by inserting $P_B+(I_B-P_B)$ between the factors and use the Hilbert–Schmidt triangle inequality on the orthogonal sum of the indicated blocks. The full accepted null weight on their union is bounded by the square of the sum of the square roots of the last two bounds, hence by $o(1)$. This uses the same $T$ for both alternative costs, with one spectral projection per assigned block. Maximizing over nulls and minimizing over feasible effects gives
+
+$$
+\pi_m(A)\ \ge\
+   \max_i\Pr_i\{\min_jY_{ij}(B)\le A-z\sqrt m\}-o(1).
+\tag{64}
+$$
+
+For the joint law in (64), couple the block under null $i$ with its eigen-orbital counts as in (55). Let $S_{ij}^{\rm eig}$ be the sum of the classical log ratios for the one-copy eigenvalue lists, both indexed by vacuum, high single, low single and double. Both $j$ use the same null eigen-orbital counts. There are $r+k$ low and $r+d-k$ high single outcomes, so exactly
+
+$$
+S_{ij}^{\rm eig}=\log(R_i(B)/S_j(B))+(g'_j-g_i)k .
+$$
+
+With $\lambda(\cdot)$ denoting the eigenvalue list in that indexing, the actual one-copy center is
+
+$$
+U_{ij}=D\bigl(\lambda(\rho_i)\,\|\,\lambda(\sigma_j^{\rm alt})\bigr)
+                              +\Delta_i g'_j t_{ij}.
+\tag{65}
+$$
+
+Indeed the rotated log-alternative expectation in the high null orbital is below its aligned value by $g'_j t_{ij}$, while the low null orbital expectation is greater by the same amount. Weighting these changes by the null eigenvalues gives the term in (65).
+
+By $k=O_{\Pr}(1)$ and (55), the difference between $Y_{ij}(B)-mU_{ij}$ and $S_{ij}^{\rm eig}-\mathbb E_iS_{ij}^{\rm eig}$ is $O_{\Pr}(1+\sqrt m\,\kappa_m^2)$. After scaling by $\sqrt m$ this error tends to zero in probability. The two one-copy eigenvalue scores have bounded third moments and limiting covariance (25), since the eigenvalue lists approach their fixed common-orbital limits. Their joint triangular-array CLT gives
+
+$$
+\left(\frac{Y_{ij}(B)-mI}{\sqrt m}\right)_{j=1,2}
+      \ \Longrightarrow\ (Z_j+D_{ij})_{j=1,2}
+\quad\text{under null }i.
+\tag{66}
+$$
+
+Passing to the limit in (64), then sending $z\downarrow0$, gives (61)'s first bound. The strict crossings in §4 and the threshold equivalence in §3 yield its exponent bound. The lower union in (64) uses both joint coordinates. With finite offsets and positive Gaussian density, its crossing is strictly below each single-coordinate crossing for that row.
+

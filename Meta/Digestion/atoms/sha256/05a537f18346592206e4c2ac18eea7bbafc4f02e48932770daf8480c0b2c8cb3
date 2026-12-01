@@ -1,0 +1,22 @@
+**Theorem 16.1 (A physical gap with two finite alternative offsets).** For every $0<\epsilon<1$ and $\gamma>0$, there is a sequence of strictly increasing integer copy counts $m$ and cut volumes $N=N_m\to\infty$ in the connected Jacobi collar of §2. The two inputs are Gibbs states and the two alternatives are their ordinary Petz recoveries, formed with the same bond deletion in the inputs and reference. Their uncut observed symbols are diagonal in the fixed orbitals and converge to the positive tie, and the actual cut Gibbs densities have a nonzero commutator for all sufficiently large rows. On this sequence,
+
+$$
+\sqrt m\,\kappa_m^2\longrightarrow\gamma,\qquad
+d_{ij}=\lim_m\sqrt m(\mu_{ij}-I)\in\mathbb R,\qquad
+D_{ij}=\lim_m\sqrt m(U_{ij}-I)\in\mathbb R.
+\tag{46}
+$$
+
+For some null $i_*$ and a fixed finite $M>0$, the measured offsets are exactly $(0,0)$ in row $i_*$ and $(M,M)$ in the other row, already at each sufficiently large row before passage to the limit. The four Umegaki offsets are given in (51) below.
+
+There is an explicit accepting projection for which the worst null rejection is at most $\epsilon$ and each actual alternative acceptance is at most $\exp[-mI-\sqrt m(x_0+\eta)]$, for some $\eta>0$ and all sufficiently large rows. In particular,
+
+$$
+H_m^{\rm orb}(\epsilon)=mI+\sqrt m\,x_0+o(\sqrt m),\qquad
+\liminf_m\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+   \ge \eta.
+\tag{47}
+$$
+
+Deleting either alternative strictly increases the collective exponent on the $\sqrt m$ scale, with a finite upper bound on the normalized increase. Sections 17–18 prove the calibration and gain, and §20 proves the deletion assertions. The general joint converse is Theorem 19.1. Theorem 21.1 gives the matching Umegaki-centered law under a relative-orbital hypothesis.
+

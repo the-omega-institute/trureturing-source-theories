@@ -696,3 +696,414 @@ The finite ordinary fermionic Gaussian Petz rule in (1) is literature-attested b
 The local proof and the subsequent independent audit supply the mathematical inputs. The present preparation uses the canonical theory-volume append template and integrates the audit's likelihood-ratio equality conditions and moving-variance bound into the proofs. The audit reports a 145-decimal finite-tail cross-check of the first-pole coefficients and the Gibbs commutator. It supports those finite checks, while the analytic proof gives the half-line and second-order limits. [Audit, §6](audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Critical coherence with two finite alternative offsets
+
+Use the cut experiment of §§2–3 and the measured and Umegaki centers $\mu_{ij}$ and $U_{ij}$ in (24). In §§16–22 the one-particle Fock sector is ordered as $(u_-,u_+)$, with $u_-$ the common limiting high orbital. Write $\Pi$ for pinching in the fixed orbital occupation basis. The coherence convention is
+
+$$
+\kappa_m=\max_{S\in\{\rho_1,\rho_2,\sigma^{\rm alt}_1,\sigma^{\rm alt}_2\}}
+                       \|S-\Pi S\|_{\rm op}.
+\tag{45}
+$$
+
+The norm here is the operator norm on the full two-mode Fock density. Gauge invariance leaves a single off-diagonal entry and its conjugate in the one-particle block, so each norm in (45) equals the absolute value of that entry. Let $H_m^{\rm orb}(\epsilon)$ denote the optimization in §3 restricted to the fixed occupation-word algebra. Both exponents evaluate the actual cut densities.
+
+For the positive tie in §2 let $Z\sim N(0,\Sigma)$ with $\Sigma$ from (25). Use $F_d$ and $x_\epsilon(d_i)$ from §4 and write $x_0=x_\epsilon((0,0))$. The covariance has determinant $V^2a^2b^2>0$. For a finite row, increasing any one coordinate strictly increases its crossing. At the old threshold, increasing that coordinate removes from the rejection event a rectangle of positive Gaussian probability on which the other coordinate accepts. A common translation of the offsets translates the crossing by the same amount.
+
+**Theorem 16.1 (A physical gap with two finite alternative offsets).** For every $0<\epsilon<1$ and $\gamma>0$, there is a sequence of strictly increasing integer copy counts $m$ and cut volumes $N=N_m\to\infty$ in the connected Jacobi collar of §2. The two inputs are Gibbs states and the two alternatives are their ordinary Petz recoveries, formed with the same bond deletion in the inputs and reference. Their uncut observed symbols are diagonal in the fixed orbitals and converge to the positive tie, and the actual cut Gibbs densities have a nonzero commutator for all sufficiently large rows. On this sequence,
+
+$$
+\sqrt m\,\kappa_m^2\longrightarrow\gamma,\qquad
+d_{ij}=\lim_m\sqrt m(\mu_{ij}-I)\in\mathbb R,\qquad
+D_{ij}=\lim_m\sqrt m(U_{ij}-I)\in\mathbb R.
+\tag{46}
+$$
+
+For some null $i_*$ and a fixed finite $M>0$, the measured offsets are exactly $(0,0)$ in row $i_*$ and $(M,M)$ in the other row, already at each sufficiently large row before passage to the limit. The four Umegaki offsets are given in (51) below.
+
+There is an explicit accepting projection for which the worst null rejection is at most $\epsilon$ and each actual alternative acceptance is at most $\exp[-mI-\sqrt m(x_0+\eta)]$, for some $\eta>0$ and all sufficiently large rows. In particular,
+
+$$
+H_m^{\rm orb}(\epsilon)=mI+\sqrt m\,x_0+o(\sqrt m),\qquad
+\liminf_m\frac{H_m^{\rm cut}(\epsilon)-H_m^{\rm orb}(\epsilon)}{\sqrt m}
+   \ge \eta.
+\tag{47}
+$$
+
+Deleting either alternative strictly increases the collective exponent on the $\sqrt m$ scale, with a finite upper bound on the normalized increase. Sections 17–18 prove the calibration and gain, and §20 proves the deletion assertions. The general joint converse is Theorem 19.1. Theorem 21.1 gives the matching Umegaki-centered law under a relative-orbital hypothesis.
+
+## 17. Exact calibration of the physical cut centers
+
+Fix $t$ small and then $0<s<t$ small as in Proposition 13.1. Use its $n=N-4$, $q_N=y^{2n}$, $\lambda=12t$, $e_N=\lambda^{2n}$, with $\lambda<1$ and $\lambda^3<y^2$. Use the inverse in Proposition 2.1 for each input separately. At every cut use (1) with $D_N=f(H_{0,N})$ and $B_N=E^*D_NE$, so both recovery factors use the cut reference. The deleted bond is $(N,N+1)$ for the reference and both perturbed Hamiltonians. Shrink the chart to retain positive bonds before deletion and the common density gap. In particular, for any actual two-mode symbol $K$, the fixed occupation law in vacuum, high single, low single, double order is
+
+$$
+\big(\det(I-K),\ K_{--}-\det K,\ K_{++}-\det K,\ \det K\big).
+$$
+
+These probabilities include the squared coherence through the determinants.
+
+First freeze the two uncut pairs at $(K(p),K(q_1(a)))$ and $(K(p),K(q_2(b)))$, with the distinct $p_+$ and small positive tied shifts of Propositions 2.2 and 13.1. Write $W_1^0,W_2^0$ for their inverse images. At these frozen parameters let $h_N$ be the maximum of the four cut coherences in the norm (45). By (37) the Gibbs off-diagonals are $(-1)^nq_N\mathcal B(W_i^0)+o(q_N)$. The cofactor direction calculation (38)–(39) makes the derivative in the second logit direction twice that in the first, with both nonzero at the reference. The two tie shifts satisfy $b/a\to 1/\sqrt2$ as $a\downarrow0$, since $I_j''(0)=V\|v_j\|^2$. Thus the ratio of absolute Gibbs coefficients tends to $\sqrt2$ as $p_+$ approaches the reference and $a$ approaches zero with $t,s$ fixed. Choose $p_+$ distinct from and sufficiently near the reference occupation and $a>0$ sufficiently small so that $0<|\mathcal B(W_1^0)|<|\mathcal B(W_2^0)|$. The one-particle Fock block is $K-\det(K)I_2$, so this is also its coherence asymptotic. Proposition 13.1 then gives $c q_N\le h_N\le C e_N$.
+
+Round $\gamma^2/h_N^4$ to the nearest integer $m_N$. Pass to a subsequence of volumes on which the counts strictly increase and the signed coherences of the two frozen Gibbs densities and the two frozen recoveries, divided by $h_N$, converge to $r_1,r_2,s_1,s_2$, respectively. This is possible since $h_N\to0$ and the normalized vector is in $[-1,1]^4$. Its maximum absolute coordinate is 1. Both $r_i$ are zero or both are nonzero with distinct absolute values, by the ratio of the Gibbs coefficients. Write $(\alpha,\beta)$ and $(\alpha_j,\beta_j)$ for the limiting null and alternative one-particle block diagonals in the chosen order. They satisfy
+
+$$
+\begin{aligned}
+\alpha&=p_-^2,\qquad \beta=p_+^2,\qquad \Delta=\alpha-\beta=p_--p_+>0,\\
+\alpha_j&=q_{j,-}(1-q_{j,+}),\qquad \beta_j=q_{j,+}(1-q_{j,-}),\\
+\Delta_j&=\alpha_j-\beta_j>0,\qquad c_j=\sqrt{\alpha\beta/(\alpha_j\beta_j)},
+\end{aligned}
+$$
+
+where $q_j$ is evaluated at the tie and the positivity of $\Delta_j$ follows by taking the shifts small. Select a pair $(i_*,j_*)$ for which $r_{i_*}^2\ne c_{j_*}^2s_{j_*}^2$. If both null limits vanish, one recovered limit has absolute value 1 and its column supplies the pair. Otherwise a single recovered column cannot match both null magnitudes.
+
+Let $i_o$ be the other null label. Use $x_1,x_2$ for the two recovered logit shifts, keep the uncut null of $i_*$ equal to $K(p)$, and give $i_o$ the uncut null $K(p+z)$ with $z=(z_+,z_-)$. For each label the prescribed pair determines its one physical input through the same local inverse. In the order $(i_*,1),(i_*,2),(i_o,1),(i_o,2)$, the uncut four-center Jacobian at $(a,b,0,0)$ in the variables $(x_1,x_2,z_+,z_-)$ is
+
+$$
+\mathcal J=
+\begin{pmatrix}
+I'_1(a)&0&0&0\\
+0&I'_2(b)&0&0\\
+I'_1(a)&0&-a&0\\
+0&I'_2(b)&-b&-b
+\end{pmatrix}.
+\tag{48}
+$$
+
+The last two columns use the derivative of Bernoulli relative entropy in its first mean, $\operatorname{logit}(p_\ell)-\operatorname{logit}(q_{j,\ell})$. Its determinant is $I'_1(a)I'_2(b)ab>0$.
+
+The $O(e_N)$ cutoff estimate in $C^1$ applies to all four calibration variables. To see this for the two extra null means, extend the prescribed pairs and the local inverse to a smaller common complex neighborhood of the tie with $\|H_0+W_i\|\le3t$, also for the cuts. Use transpose in the complex extension of (1). Scaling the Hamiltonians by $\zeta$, the series for $f$, $g$ and $1/g$ in Proposition 13.1 give uniform operator bounds on $|\zeta|\le1/(12t)$. All Taylor coefficients of the observed cut and uncut symbols agree below degree $2(N-1)$. A walk seeing the deleted bond must reach site $N+1$ from site 1 or 2 and return to one of those sites, and the intermediate coordinate compressions and inclusions preserve the site index. Cauchy's estimate in $\zeta$, then the estimate for the four parameter derivatives on a smaller neighborhood, give the claimed $C^1$ error for the symbols. Equation (23) and the common density gap give it for the measured centers.
+
+For any fixed finite $M>0$, the cut center equation is
+
+$$
+\mu_{i_*j}=I,\qquad \mu_{i_oj}=I+M/\sqrt m,\qquad j=1,2 .
+\tag{49}
+$$
+
+At the tie parameters the residual of the cut equation is $O(e_N+M/\sqrt m)$. Precondition the cut equation by $\mathcal J^{-1}$ and subtract the preconditioned residual from the parameter vector. The resulting map has derivative of norm less than $1/2$ on a fixed small ball about the tie for large $N$, by continuity and the $C^1$ estimate. The concentric ball of twice the norm of the preconditioned residual at the tie is mapped into itself. The contraction gives an exact solution with displacement $O(e_N+m^{-1/2})$ for fixed $M$.
+
+Every uncut pair is diagonal throughout this chart, so the derivatives of the cut coherences are $O(e_N)$. Because $m^{-1/2}=O(h_N^2)=O(e_N^2)$, the change in each coherence is $O(e_N^2)=o(q_N)$. It follows that all four normalized limits survive the calibration, $\kappa_m/h_N\to1$, and $\sqrt m\,\kappa_m^2\to\gamma$. The two Gibbs one-particle diagonal differences tend to $\Delta$. Their actual commutator entry in $(u_-,u_+)$ order is
+
+$$
+(-1)^nq_N\,\Delta\big(\mathcal B(W_2^0)-\mathcal B(W_1^0)\big)+o(q_N).
+$$
+
+This is nonzero for all sufficiently large rows.
+
+**Proposition 17.1 (All four Umegaki offsets).** Put $g=\log(\alpha/\beta)$ and $g_j=\log(\alpha_j/\beta_j)$. The limits $L_{ij}=\lim_m\sqrt m(U_{ij}-\mu_{ij})$ on the calibrated sequence are
+
+$$
+L_{ij}=\gamma\left[
+   \frac{g-g_j}{\Delta}\,r_i^2
+  +\frac{\beta/\beta_j-\alpha/\alpha_j}{\Delta_j}\,s_j^2
+  +\Delta g_j\left(\frac{r_i}{\Delta}-\frac{s_j}{\Delta_j}\right)^2
+  \right].
+\tag{50}
+$$
+
+They are nonnegative and independent of the fixed $M$ in (49). In row order $(i_*,i_o)$ the offset array is
+
+$$
+D=\begin{pmatrix}
+L_{i_*1}&L_{i_*2}\\
+M+L_{i_o1}&M+L_{i_o2}
+\end{pmatrix}.
+\tag{51}
+$$
+
+In column 1 the quadratic form in (50) is positive definite. In column 2 it is $\gamma(g/\Delta)(r_i-c_2s_2)^2$, with a genuine zero direction. In particular the selected pair has strictly positive $L_{i_*j_*}$.
+
+*Proof.* Expand at the moving diagonal entries of the two blocks. A real one-particle block with entries $a_m>b_m$ and coherence $w_m$ has eigenvalues $a_m+w_m^2/(a_m-b_m)+O(w_m^4)$ and $b_m-w_m^2/(a_m-b_m)+O(w_m^4)$. Its high eigenvector rotates by the signed angle $w_m/(a_m-b_m)+O(w_m^3)$ toward the low orbital. In aligned eigenvalue relative entropy the eigenvalue derivatives are $\log(p/q)+1$ and $-p/q$. This gives the first two terms of (50). The rotation contribution to $U_{ij}$ is exactly the null eigenvalue difference times the alternative high-to-low log ratio times the squared sine of the relative angle, by taking the diagonal expectations of the rotated alternative log. The scalar sectors cancel in $U_{ij}-\mu_{ij}$. The uniform block gaps control the remainders, and $\sqrt m\,h_N^2\to\gamma$ gives the third term and the limit. The diagonals and normalized coherences in this formula are independent of $M$. Nonnegativity follows by pinching data processing.
+
+For column 1, the two limiting high and low likelihood ratios differ by a factor $e^a$. The uniform lower bound in Lemma 11.1 gives $L_{i1}\ge c\gamma(r_i^2+s_1^2)$. In column 2 the two ratios both equal $c_2$, so $\Delta_2=\Delta/c_2$ and $g_2=g$. Substitution yields the stated square, which is positive for the selected pair when $j_*=2$. Equation (49) now gives (51).
+
+## 18. Exact alternative costs for the collective projection
+
+On each copy project onto the vacuum, one-particle and double-occupation sectors. Fix a pattern with $l$ one-particle slots. Their Schur–Weyl decomposition, with $r=0,\ldots,\lfloor l/2\rfloor$, is
+
+$$
+(\mathbb C^2)^{\otimes l}
+ =\bigoplus_r\big[(\det)^r\operatorname{Sym}^{d}(\mathbb C^2)\big]\otimes\mathcal M_{l,r},
+\qquad
+d=l-2r,\qquad
+\dim\mathcal M_{l,r}=\binom lr-\binom l{r-1}.
+\tag{52}
+$$
+
+Here $(\det)^r$ denotes the one-dimensional determinant representation and $\binom l{-1}=0$. The spin is $d/2$. A one-particle block $A_0$ acts as $(\det A_0)^r\operatorname{Sym}^d A_0$ on the spin space and as identity on the multiplicity. The rank formula follows by counting fixed excitation weights on the two sides of (52). In addition to the pattern and spin, measure the total number $v$ of low fixed-orbital occupations on the single slots. This observable commutes with the spin projections and restricts to $r+K$, with $K\in\{0,\ldots,d\}$ the excitation observable in the fixed basis of $\operatorname{Sym}^d(\mathbb C^2)$. The joint projections form a PVM on the actual observed tensor Fock space and preserve the particle number on each copy. The pattern and $v$ determine the four orbital occupation counts. [Keyl–Werner, arXiv:quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1)
+
+Conditional on pattern and spin, the spin density is proportional to $\operatorname{Sym}^d A_0$. With $J_u=\operatorname{diag}(1,e^u)$ in fixed orbital order, multiplicativity and trace cyclicity give
+
+$$
+\mathbb E_{A_0}(e^{uK}\mid \text{pattern},r)
+=\frac{\operatorname{tr}_{\rm spin}\operatorname{Sym}^d(J_u^{1/2}A_0J_u^{1/2})}
+       {\operatorname{tr}_{\rm spin}\operatorname{Sym}^d A_0}.
+\tag{53}
+$$
+
+Suppose the diagonal of $A_0$ is $(a_m,b_m)\to(\alpha,\beta)$ and its coherence $w_m$ obeys $\sqrt m\,|w_m|^2\to G$. For $|u|\le u_0=\frac12\log(\alpha/\beta)$, the top tilted eigenvalue is
+$a_m+e^u|w_m|^2/(a_m-e^u b_m)+O(|w_m|^4)$. The ratio of the smaller to larger eigenvalue is bounded away from 1 on this interval. The trace of the symmetric power equals the top eigenvalue to power $d$ times a truncated geometric sum with bounded log, including when $d=0$. Because $d\le m$, (53) gives, uniformly in pattern and spin,
+
+$$
+\frac{\log\mathbb E_{A_0}(e^{uK}\mid\text{pattern},r)}{\sqrt m}
+=\frac d m\,G\,\psi_*(u)+o(1),\qquad
+\psi_*(u)=\frac{e^u}{\alpha(\alpha-e^u\beta)}-\frac1{\alpha\Delta},
+\qquad
+\psi_*'(0)=\Delta^{-2}.
+\tag{54}
+$$
+
+Under a null, one may couple pattern and spin with a measurement of the excitation $k$ in its own eigenbasis. This leaves the pattern and spin marginal unchanged. Given that block, $k$ has a truncated geometric law with ratio bounded away from 1, so $k=O_{\Pr}(1)$ uniformly. The high-minus-low eigen-orbital count is $d-2k$. It is a sum of $m$ bounded iid variables in that row, with one-copy mean $\Delta_i$, the moving difference of the two null one-particle eigenvalues. Thus
+
+$$
+d=m\Delta_i+O_{\Pr}(\sqrt m),\qquad d/m\longrightarrow\Delta
+\quad\text{in probability under null }i.
+\tag{55}
+$$
+
+For the fixed-orbital PVM, (54) and exponential Markov bounds at small fixed tilts of both signs give $K/\sqrt m\to\gamma r_i^2/\Delta$ in null $i$ probability. Indeed, on $|d/m-\Delta|$ sufficiently small, the derivative of the limiting normalized log moment at zero is arbitrarily close to $\gamma r_i^2/\Delta$. For each fixed positive tolerance a tilt of each sign makes the corresponding conditional tail decay exponentially at speed $\sqrt m$. Equation (55) controls the other blocks.
+
+Write $L_{ij}^{(m)}$ for the likelihood sum from §3 evaluated on the counts of a refined outcome, and set
+
+$$
+F_{ij}^{\rm diag}=\operatorname{diag}_w\sqrt{P_i(w)/Q_j(w)},\qquad
+\widetilde\sigma_{ij}=F_{ij}^{\rm diag}\,\sigma_j^{\rm alt}\,F_{ij}^{\rm diag}.
+$$
+
+The tilted density has diagonal $P_i$ and trace one. The tensor of $F_{ij}^{\rm diag}$ is scalar on each joint projection because the counts are fixed there. Thus for every refined outcome $\omega$ the actual alternative probability obeys the exact identity
+
+$$
+\Pr_{\sigma_j^{\rm alt}}(\omega)
+  =e^{-L_{ij}^{(m)}(\omega)}\,\Pr_{\widetilde\sigma_{ij}}(\omega),
+\tag{56}
+$$
+
+where the probabilities use the respective $m$-fold powers. In the one-particle block the tilt multiplies the coherence by a factor tending to $c_j$.
+
+For the selected pair put $G_R=\gamma r_{i_*}^2$, $G_S=\gamma c_{j_*}^2s_{j_*}^2$, $k_R=G_R/\Delta$ and $k_S=G_S/\Delta$. These last two constants differ. Define
+
+$$
+\begin{aligned}
+\delta&=|k_R-k_S|/4,\qquad C_\psi=\tfrac12\max_{|v|\le u_0}|\psi_*''(v)|,\\
+u&=\operatorname{sgn}(k_R-k_S)\min\left\{u_0,
+            \frac{|k_R-k_S|-\delta}{2(1+\Delta G_SC_\psi)}\right\},\\
+B_*&=u k_R-|u|\delta-\Delta G_S\psi_*(u),\\
+\delta_d&=\min\{\Delta/4,B_*/[8(1+G_S|\psi_*(u)|)]\},
+\qquad \tau=B_*/4.
+\end{aligned}
+\tag{57}
+$$
+
+Taylor's bound and $\psi_*'(0)=\Delta^{-2}$ give $B_*\ge |u|(|k_R-k_S|-\delta)/2>0$. Let $G_i$ be the full outcome space for $i\ne i_*$, and put
+
+$$
+G_{i_*}=\{|d/m-\Delta|\le\delta_d,\ |K/\sqrt m-k_R|\le\delta\}.
+$$
+
+Its null $i_*$ probability tends to one. For the $\widetilde\sigma_{i_*j_*}$ probability, condition on each pattern and spin with $|d/m-\Delta|\le\delta_d$. On $G_{i_*}$ one has $uK/\sqrt m\ge u k_R-|u|\delta$. Applying (54) with $G_S$ gives a normalized log probability bound of $-B_*+B_*/8+o(1)$, uniformly over those blocks. Averaging gives $\Pr_{\widetilde\sigma_{i_*j_*}}(G_{i_*})\le e^{-2\tau\sqrt m}$ for all sufficiently large rows. This estimate includes a zero coherence limit on either side.
+
+Let $\tau_{ij}$ be $\tau$ on $(i_*,j_*)$ and zero elsewhere. At a real threshold $A$ accept the union over $i$ of refined outcomes in $G_i$ satisfying
+
+$$
+L_{ij}^{(m)}\ge A+\log 2-\sqrt m\,\tau_{ij},\qquad j=1,2 .
+\tag{58}
+$$
+
+For each $i,j$, (56) bounds the cost of the $i$-th accepting set against actual alternative $j$ by $e^{-A-\log 2+\sqrt m\,\tau_{ij}}\Pr_{\widetilde\sigma_{ij}}(G_i)$. The selected-pair bound and the trivial probability bound for the other pairs make every term at most $e^{-A}/2$ for all large rows. The projection therefore costs at most $e^{-A}$ against each actual alternative.
+
+Under null $i$, summing the PVM over $r$ restores the fixed-orbital count distribution. The two log likelihood sums use the same counts. The bounded one-copy scores have centered covariance tending to (25), so their joint centered law divided by $\sqrt m$ tends to $Z$ by the bounded triangular-array CLT. Taking only the $i$-th accepting set under its null in (58), the limiting upper bound on worst rejection at $A=mI+\sqrt m\,x$ is
+
+$$
+\max_i\Pr\{\min_j(Z_j+d_{ij}+\tau_{ij})<x\}.
+\tag{59}
+$$
+
+Each Gaussian boundary has zero mass and the event discarded from the selected null has probability $o(1)$. Let $x_\tau=x_\epsilon((\tau_{i_*1},\tau_{i_*2}))>x_0$ by the strict coordinate effect in §16. Fix
+
+$$
+\eta=(x_\tau-x_0)/2,\qquad
+M>1+\max\{x_\tau-x_0,\ \max_j L_{i_*j}\}.
+\tag{60}
+$$
+
+These choices use only the frozen limits and the tie, since Proposition 17.1 is independent of $M$. At $x=x_0+\eta$ both rows of (59) are strictly below $\epsilon$. The projection (58) consequently satisfies both error requirements for all sufficiently large rows of the calibrated sequence.
+
+For the restricted orbital problem, the union of the two ordinary likelihood acceptance sets at margin $\log 2$ gives the classical direct bound. For any feasible orbital effect, the accepted $P_i^{\otimes m}$ mass on $\{L_{ij}^{(m)}\le A-m^{1/4}\}$ is at most $e^{-m^{1/4}}$ by change of measure. The union over $j$ thus gives a converse with error at most $2e^{-m^{1/4}}$. The same joint CLT and strict crossings give the coefficient $\min\{x_0,x_0+M\}=x_0$. This proves (47). At $x=x_0+\eta$ the fixed-orbital Gaussian rejection exceeds $\epsilon$, while the collective projection attains level $\epsilon$.
+
+## 19. The joint converse at the Umegaki centers
+
+**Theorem 19.1 (Joint collective converse at the positive tie).** For actual cut labels in the collar converging to the positive tie of §2 with all four $D_{ij}$ in (46) finite, at every real $x$,
+
+$$
+\begin{aligned}
+\liminf_m\pi_m(mI+\sqrt m\,x)&\ge F_D(x),\\
+\limsup_m\frac{H_m^{\rm cut}(\epsilon)-mI}{\sqrt m}
+    &\le \min_i x_\epsilon(D_i)\qquad(0<\epsilon<1).
+\end{aligned}
+\tag{61}
+$$
+
+Only convergence to the tie and the finite Umegaki offsets are required here. In particular the coherence need only tend to zero for the block estimates in the proof.
+
+*Proof.* Use the central blocks $B$ of the pattern and spin decomposition (52), prior to resolving the fixed-orbital excitation. The four state powers are block diagonal, so compressing an arbitrary effect $T$ to these blocks preserves its risks. Write $R_i(B)$ and $S_j(B)$ for the maximum eigenvalues of the actual null and alternative in the block, including the scalar sector and determinant factors. The density on the multiplicity is the identity times the spin density, with each spin eigenvalue repeated. Let $g_i$ and $g'_j$ be the moving one-particle high-to-low log ratios for the null and alternative. They are uniformly bounded above and away from zero. If $K_j$ is the excitation in alternative $j$'s eigenbasis, its density in the block is $S_j(B)e^{-g'_jK_j}$ on the spin space, tensored with the multiplicity identity. Use the null and alternative high eigenvectors $e_i,f_j$ to define
+
+$$
+t_{ij}=1-|\langle e_i,f_j\rangle|^2,\qquad
+Y_{ij}(B)=\log(R_i(B)/S_j(B))+d g'_j t_{ij}.
+\tag{62}
+$$
+
+The angles between the high lines and the fixed high orbital are $O(\kappa_m)$ by the two-dimensional eigenprojection formula and the positive block gaps. Hence $t_{ij}=O(\kappa_m^2)$.
+
+In a null spin number vector of excitation $k$, the diagonal expectation of $K_j$ is $d t_{ij}+(1-2t_{ij})k$. The squared norm of its off-diagonal action on the vector is
+
+$$
+t_{ij}(1-t_{ij})\big[(k+1)(d-k)+k(d-k+1)\big].
+$$
+
+These are the squared matrix elements of the spin raising and lowering terms, obtained by counting one-orbital flips in the normalized symmetric tensor basis. Taking the conditional null expectation with the truncated geometric law of $k$ gives $\mathbb E_i[(K_j-d t_{ij})^2\mid B]\le C(1+d t_{ij})$. The expectation is the trace of the squared operator against the conditional null, and the bound uses the first two geometric moments. Thus for every fixed $z>0$ the individual spectral probability obeys
+
+$$
+\Pr_i\bigl(|g'_j(K_j-d t_{ij})|>z\sqrt m\mid B\bigr)
+   \le C_z(1/m+\kappa_m^2)
+\tag{63}
+$$
+
+uniformly in $B$.
+
+Fix $i$, $A=mI+\sqrt m\,x$, and $z>0$. In each block with $\min_jY_{ij}(B)\le A-z\sqrt m$, choose one witnessing alternative $j$. Let $P_B$ be the spectral projection of that $K_j$ where $g'_j(K_j-d t_{ij})\le z\sqrt m/2$. The alternative block density dominates $R_i(B)e^{-A+z\sqrt m/2}P_B$, and the null block density $\rho_{i,B}=\rho_i^{\otimes m}|_B$ is at most $R_i(B)I_B$. For any effect with both costs at most $e^{-A}$, summing $\operatorname{Tr}(T_B P_B\rho_{i,B} P_B)$ over the indicated blocks therefore gives at most $2e^{-z\sqrt m/2}$. The sum of the null mass outside the corresponding $P_B$ is at most $C_z(1/m+\kappa_m^2)$ by (63).
+
+Decompose $\sqrt{T_B}\sqrt{\rho_{i,B}}$ by inserting $P_B+(I_B-P_B)$ between the factors and use the Hilbert–Schmidt triangle inequality on the orthogonal sum of the indicated blocks. The full accepted null weight on their union is bounded by the square of the sum of the square roots of the last two bounds, hence by $o(1)$. This uses the same $T$ for both alternative costs, with one spectral projection per assigned block. Maximizing over nulls and minimizing over feasible effects gives
+
+$$
+\pi_m(A)\ \ge\
+   \max_i\Pr_i\{\min_jY_{ij}(B)\le A-z\sqrt m\}-o(1).
+\tag{64}
+$$
+
+For the joint law in (64), couple the block under null $i$ with its eigen-orbital counts as in (55). Let $S_{ij}^{\rm eig}$ be the sum of the classical log ratios for the one-copy eigenvalue lists, both indexed by vacuum, high single, low single and double. Both $j$ use the same null eigen-orbital counts. There are $r+k$ low and $r+d-k$ high single outcomes, so exactly
+
+$$
+S_{ij}^{\rm eig}=\log(R_i(B)/S_j(B))+(g'_j-g_i)k .
+$$
+
+With $\lambda(\cdot)$ denoting the eigenvalue list in that indexing, the actual one-copy center is
+
+$$
+U_{ij}=D\bigl(\lambda(\rho_i)\,\|\,\lambda(\sigma_j^{\rm alt})\bigr)
+                              +\Delta_i g'_j t_{ij}.
+\tag{65}
+$$
+
+Indeed the rotated log-alternative expectation in the high null orbital is below its aligned value by $g'_j t_{ij}$, while the low null orbital expectation is greater by the same amount. Weighting these changes by the null eigenvalues gives the term in (65).
+
+By $k=O_{\Pr}(1)$ and (55), the difference between $Y_{ij}(B)-mU_{ij}$ and $S_{ij}^{\rm eig}-\mathbb E_iS_{ij}^{\rm eig}$ is $O_{\Pr}(1+\sqrt m\,\kappa_m^2)$. After scaling by $\sqrt m$ this error tends to zero in probability. The two one-copy eigenvalue scores have bounded third moments and limiting covariance (25), since the eigenvalue lists approach their fixed common-orbital limits. Their joint triangular-array CLT gives
+
+$$
+\left(\frac{Y_{ij}(B)-mI}{\sqrt m}\right)_{j=1,2}
+      \ \Longrightarrow\ (Z_j+D_{ij})_{j=1,2}
+\quad\text{under null }i.
+\tag{66}
+$$
+
+Passing to the limit in (64), then sending $z\downarrow0$, gives (61)'s first bound. The strict crossings in §4 and the threshold equivalence in §3 yield its exponent bound. The lower union in (64) uses both joint coordinates. With finite offsets and positive Gaussian density, its crossing is strictly below each single-coordinate crossing for that row.
+
+## 20. Strict gain from deleting either alternative
+
+**Corollary 20.1 (One retained alternative).** Under the hypotheses of Theorem 19.1, let $H_m^{(j)}(\epsilon)$ denote the exponent when only alternative $j$ is retained and both nulls are still tested. Then
+
+$$
+H_m^{(j)}(\epsilon)=mI+\sqrt m\,B_j+o(\sqrt m),\qquad
+B_j=\min_i D_{ij}+\sqrt{\Sigma_{jj}}\,\Phi^{-1}(\epsilon).
+\tag{67}
+$$
+
+For the physical sequence of Theorem 16.1 and either $j$,
+
+$$
+0<B_j-\min_i x_\epsilon(D_i)
+ \le \liminf_m\frac{H_m^{(j)}(\epsilon)-H_m^{\rm cut}(\epsilon)}{\sqrt m}
+ \le \limsup_m\frac{H_m^{(j)}(\epsilon)-H_m^{\rm cut}(\epsilon)}{\sqrt m}
+ \le B_j-x_0-\eta<\infty .
+\tag{68}
+$$
+
+*Proof.* The single-coordinate form of (64) and (66) gives the converse in (67). For the direct bound, in each block $B$ project for null $i$ onto eigenvalues of the retained alternative at most $R_i(B)e^{-A}/[2(m+1)]$. The spin rank is at most $m+1$, and $\sum_B(\dim\mathcal M_{l,r})R_i(B)\le1$ because each block's null trace is at least its repeated top eigenvalue. Thus each null's test costs at most $e^{-A}/2$. Their union is a projection with cost at most $e^{-A}$, since both tests are spectral projections of the same alternative within each block. On blocks with $Y_{ij}(B)\ge A+z\sqrt m$ the null $i$ rejection tends uniformly to zero by (63), since the excitation threshold is below $d t_{ij}$ by a constant times $\sqrt m$ after the $O(\log m)$ rank penalty. Applying (66) and letting $z\downarrow0$ proves (67). This is a block form of the binary spectral projection argument. [Li, arXiv:1208.1400v3, §3.2 and Theorem 5](https://arxiv.org/pdf/1208.1400v3)
+
+In the physical sequence, (51) and (60) make $i_*$ the unique minimizing row in each column. At $B_j$ its $j$-coordinate rejects with probability $\epsilon$. The other coordinate rejects on a positive-probability rectangle where coordinate $j$ accepts. Thus $x_\epsilon(D_{i_*})<B_j$ for both $j$. Combining (61) and (67) gives the lower bound in (68), and (58)–(60) give its upper bound. The strict deletion comparisons hold even if the two-alternative exponent has no limiting second-order coefficient. The upper bound in (61) also bounds the normalized gap in (47) by $\min_i x_\epsilon(D_i)-x_0$ in the limit superior. A further subsequence therefore has a finite limiting gap at least $\eta$, with the four offset limits preserved.
+
+## 21. Achievability for sufficiently close recovered high orbitals
+
+**Theorem 21.1 (Matching law under a relative-orbital condition).** Under the hypotheses of Theorem 19.1, suppose $\sqrt m\,\kappa_m^2$ stays bounded and the recovered high orbitals satisfy
+
+$$
+v_m=1-|\langle f_1,f_2\rangle|^2=o(m^{-1/2}).
+\tag{69}
+$$
+
+Equivalently their angle is $o(m^{-1/4})$. Then for each real $x$ and $0<\epsilon<1$,
+
+$$
+\begin{aligned}
+\pi_m(mI+\sqrt m\,x)&\longrightarrow F_D(x),\\
+H_m^{\rm cut}(\epsilon)
+    &=mI+\sqrt m\,\min_i x_\epsilon(D_i)+o(\sqrt m).
+\end{aligned}
+\tag{70}
+$$
+
+The null-to-recovered angles can still be of order $m^{-1/4}$.
+
+*Proof.* Let $A=mI+\sqrt m\,x$, fix $z>0$, and for each null $i$ use only the blocks satisfying $Y_{ij}(B)\ge A+z\sqrt m$ for both $j$. In those blocks use the spectral projection of $K_1$ onto $K_1\ge k_i(B)$, where
+
+$$
+k_i(B)=\max\left\{0,\
+     \max_{j=1,2}\left\lceil
+     \frac{A+(z/2)\sqrt m-\log(R_i(B)/S_j(B))}{g'_j}
+                       \right\rceil\right\}.
+\tag{71}
+$$
+
+The distance of two rank-one orthogonal projections in operator norm is the square root of one minus the squared overlap of their ranges. The reverse triangle inequality therefore gives
+
+$$
+|t_{i1}-t_{i2}|\le(\sqrt{t_{i1}}+\sqrt{t_{i2}})\sqrt{v_m}
+                      =o(m^{-1/2}).
+$$
+
+In each used block the $j$-th fraction in (71) is at most $d t_{ij}-(z/(2g'_j))\sqrt m$. Using the uniform bounds on $g'_j$ and $t_{ij}=O(m^{-1/2})$, the cutoff is $O(\sqrt m)$ uniformly. If it is positive, it is at least $c_z\sqrt m$ below $d t_{i1}$ for a constant $c_z>0$ and all large rows. It then lies within the spin spectrum. A zero cutoff accepts the whole block. Equation (63) gives conditional null rejection $o(1)$ uniformly on the used blocks.
+
+For the costs, write the alternative spin block without multiplicity as $S_j(B)\operatorname{Sym}^d M_j$, where $M_j$ is its one-copy block divided by its larger eigenvalue, so its eigenvalues are $1,e^{-g'_j}$. Fix $0<\xi<\inf_{m,j}g'_j$ on the large rows. In the first alternative basis set $u=g'_j-\xi$ and $J_u=\operatorname{diag}(1,e^u)$. Exponential Markov and the trace identity as in (53) bound the block cost by
+
+$$
+S_j(B)e^{-u k_i(B)}
+           \operatorname{tr}_{\rm spin}\operatorname{Sym}^d(J_u^{1/2} M_j J_u^{1/2}).
+$$
+
+For $j=1$ the tilted eigenvalues are $1,e^{-\xi}$. For $j=2$ the two tilted diagonal entries are $1+O(v_m),e^{-\xi}+O(v_m)$, and the off-diagonal is $O(\sqrt{v_m})$. The gap at fixed $\xi$ gives a top eigenvalue at most $1+C_\xi v_m$ and an eigenvalue ratio bounded away from 1. In both cases the symmetric-power trace is at most $C_\xi e^{C_\xi d v_m}$. By (71), the block cost is therefore at most
+
+$$
+C_\xi R_i(B)\exp[-A-(z/2)\sqrt m+\xi k_i(B)+C_\xi d v_m].
+\tag{72}
+$$
+
+This estimate holds also when $k_i(B)=0$. Choose $\xi$ small enough that $\xi k_i(B)\le (z/8)\sqrt m$ uniformly. For this fixed $\xi$, $d v_m=o(\sqrt m)$. Summation with multiplicities, using the bound from §20 on the sum of repeated top null eigenvalues, gives a cost at most $e^{-A}/2$ for each null's test under either alternative for all large rows.
+
+The two accepting projections commute, since both use $K_1$ in every block. Their union costs at most $e^{-A}$ under each alternative. By (66) its limiting upper bound on worst null rejection is $F_D(x+z)$. Let $z\downarrow0$ and combine with (61) to get (70). The exponent statement follows by feasibility on either side of the strict crossing.
+
+At a general critical relative angle the trace estimate in this test can contribute on the $\sqrt m$ scale. For $j=2$, writing $r'=e^{-g'_2}$, the tilted top eigenvalue at $u=g'_2-\xi>0$ has expansion
+
+$$
+1+\frac{(1-r')(e^u-1)}{1-r'e^u}\,v_m+O_\xi(v_m^2).
+$$
+
+The coefficient is positive. If $v_m$ is asymptotic to a positive constant times $m^{-1/2}$ and $d/m$ tends to a positive constant, the tilted spin trace has an order-$\sqrt m$ log penalty. Umegaki-centered achievability at general critical relative angles and the leading recovered-coherence asymptotics in Open Problem 15.1 remain open.
+
+## 22. Sources and verification
+
+The physical inverse, ordinary KMS-adjoint identification, cutoff estimates and exact pinching loss used here are in Proposition 2.1, Lemma 11.1 and Proposition 13.1 of the immutable Theory #169 source. The finite ordinary fermionic Gaussian Petz formula is due to Swingle and Wang. The spectrum measurement in (52) uses the two-row Schur–Weyl decomposition as in Keyl and Werner (DOI 10.1103/PhysRevA.64.052311). The fixed-count refinement (53)–(58) and the joint block comparison (62)–(66) are derived in this append. [Theory #169 source at b9b78bfed670a3c010c382c5a57b7ca4794ba644](https://raw.githubusercontent.com/the-omega-institute/trureturing-source-theories/b9b78bfed670a3c010c382c5a57b7ca4794ba644/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) · [Swingle–Wang, arXiv:1811.04956v3, Eq. (7) and §III](https://arxiv.org/abs/1811.04956v3)
+
+The research proof is *Two finite alternative offsets at critical Jacobi cutoff coherence* (`proof.txt`, SHA-256 `cacce9f5b125bc982c7899b9ebfcceea5f69a0eda35838b1850cdeeb0f204708`). The independent review is *Independent audit of the critical Jacobi cutoff example* (`audit.txt`, SHA-256 `3a13f12f2cc8be0f5e399ac384c0846589b14294d2f0239c5679bd0f68ce67db`). Its §§1–7 independently derive the physical calibration, the four entropy offsets and the two testing bounds. Its §8 reports finite auxiliary checks, and its §9 fixes the operator norm convention and the range of rows on which the constructed projection meets both error constraints.
+
+## 追加锚（本行以下为增补区）
