@@ -1,0 +1,111 @@
+**Theorem 10.1 (Buffered sixteen-window POVM).** Fix $0<\omega\le1/2$. For either choice of $\mathcal B_h$ there are $h_\omega>0$, $\varepsilon_\omega>0$ and a single tilt $s_\omega\in[1/4,1/2)$ such that, if $W_2\ge\omega T$, $T\ge36/\omega$ and $0<h<h_\omega$, the physical POVM below has affinity satisfying
+
+$$
+-\frac1T\log H_{\rm buf}(s_\omega;A,B)\ge(b_E+\varepsilon_\omega)h^2
+\qquad(A\in\mathcal A,\ B\in\mathcal B_h).
+$$
+
+The POVM uses the projection of Theorem 6.1 on sixteen middle windows with two buffer windows per group. Its design depends on the schedule and is common to all contrasts and frames. There is a composite test on its record with worst-case error at most
+
+$$
+C(T+1)^p\exp[-T(b_E+\varepsilon_\omega)h^2+C/T],
+\qquad
+p=\begin{cases}2&\text{for fixed contrast},\\4&\text{for the interval alternative}.\end{cases}
+$$
+
+Write $E_{\rm buf}$ for the exponent of the stated test's worst-case error, so $E_Q\ge E_{\rm buf}$. Along any schedule sequence with $W_2\ge\omega T$ eventually, at each fixed $0<h<h_\omega$,
+$\liminf_{T\to\infty}E_{\rm buf}(T,h)\ge\limsup_{T\to\infty}E_E(T,h)+\varepsilon_\omega h^2/2$.
+In a joint limit $T\to\infty$, $h\downarrow0$ with this density bound and $\log(T+1)=o(Th^2)$, the edge exponent divided by $h^2$ tends to $b_E$ and $\liminf E_{\rm buf}(T,h)/h^2\ge b_E+\varepsilon_\omega$.
+
+**Proof of the POVM and likelihood regularity.** Tile each true block by consecutive disjoint two-edge windows and read any remaining last edge in the physical edge basis. Measure each window's ordered endpoints with projectors diagonal in its legal physical basis, retaining the intermediate-vertex coherence. For each consistent record $y$ of endpoints and remaining edges the law is
+
+$$
+m_M(y)=3^{-N_{\rm b}}\prod_{\text{windows}}(M^2)_{ij}
+                          \prod_{\text{remaining edges}}M_{ij}, \tag{10.1}
+$$
+
+where $N_{\rm b}$ counts the true blocks and each $j$ is a source and $i$ a destination. Adjacent windows in a true block share one recorded vertex. At a true reset the two vertices are separate even if their labels agree. The record includes the final singleton edge of each odd block and the edge of every true length-one block.
+
+In each true block the record fixes its two outer endpoints, so one rank-one summand from §1 survives. Its path coordinates factor into $\sqrt{M_{ik}M_{kj}}$ for intermediate vertex $k$ in each window, times scalars for the stationary start and the recorded remaining edges. The intermediate vertices range over a Cartesian product. Squaring the norm gives (10.1), and normalizing gives a tensor product of bridge vectors
+
+$$
+\psi_M(i,j)_k=\sqrt{\frac{M_{ik}M_{kj}}{(M^2)_{ij}}},\qquad k=1,2,3 . \tag{10.2}
+$$
+
+This factorization of the projected physical state holds inside a true block and across resets. Conditional on $y$, full edge readout has the product of the squared bridge coordinates.
+
+Set $m=16$ and list the windows chronologically. Use $G=\lfloor W_2/(m+2)\rfloor$ complete groups of $m+2$ consecutive windows in this list, reading any incomplete group in full. Fully read the first and last windows of every complete group. Mark a group if all $m$ middle windows have endpoints $(3,3)$, and fully read the middle windows in every unmarked group. In a marked group identify its physical bridge-word basis with the ordered intermediate-vertex words $x\in\{1,2,3\}^m$. Apply $D=P_\eta$ of Theorem 6.1 in this basis with good effects $(I-D)|x\rangle\langle x|(I-D)$. They sum with $D$ to the sector identity. The outcome of $D$ is a click. Conditioning on the projective record defines one physical POVM, completed by the projector on the common unused physical subspace. Every outcome, including a click, retains the endpoint, remaining-edge and buffer records. The middle-window effects can act jointly on their sixteen windows even when those windows belong to different true blocks.
+
+Write $g_j=\sqrt{M_{3j}M_{j3}}$ and $w_M=\psi_M(3,3)^{\otimes m}=g^{\otimes m}/\|g\|^m$. The selected tuple in §6 on sixteen independent two-edge blocks has amplitude $3^{-m/2}g^{\otimes m}$. The normalization here differs by a positive scalar, so $Dw_A=0$ throughout the null. The resultant bound and word convention of Theorem 6.1 give $|\langle\eta,g^{\otimes m}\rangle|\ge g_3^{16}r^2\delta/20$. Since $g_3\ge1/3$ and $\|g\|^2=(M^2)_{33}\le b$, the conditional click probability is at least $c_*\delta^2$, with $c_*=3^{-32}r^4/(400\|\eta\|^2b^{16})>0$.
+
+The relative amplitude correction $|(Dw_M)_x|/(w_M)_x$ is invariant under the same scalar change. The full-band bound in §7 is less than $3/10$, so every conditional good probability satisfies
+
+$$
+|[(I-D)w_M]_x|^2\ge \frac{49}{100}(w_M)_x^2
+\qquad (0\le\delta\le1,\ \sigma=\pm1).
+$$
+
+This bound includes high contrast in the interval alternative. The good conditional factors are analytic on each circle and have a common positive lower bound since $m$ is fixed and each ordinary bridge probability is at least $a^2/b$. Their angular and contrast log derivatives are bounded by compactness. The unmodified factors from (10.1)–(10.2) have bounded log derivatives as well. There are $O(T)$ factors per good record, so its log likelihood is uniformly $O(T)$-Lipschitz. On the null the probability of every good record equals that of its corresponding full-edge path. Under the alternative the good record law carries the original subprobability mass after removing clicks.
+
+**Proof of the affinity gain for local pairs.** For a local pair of §9 let $w=w_A$ and $\dot w=\partial_h w_{B_h}|_{h=0}$ for $B_h=M((\sigma,\theta+\kappa h),\tau h)$. Set $J=4\|\dot w\|^2$ and $\lambda=\|D\dot w\|^2$. Differentiating $Dw_A=0$ along the null circle kills the angular contribution. Thus $\lambda=\tau^2\|D\partial_\delta w_{M(\alpha,\delta)}|_{\delta=0}\|^2\ge\tau^2c_*$ by dividing the conditional click bound by $\delta^2$ and taking $\delta\downarrow0$.
+
+The conditional null probabilities $p_x=w_x^2$ are positive. The derivatives of the ordinary and good alternative probabilities at zero are $2w_x\dot w_x$ and $2w_x[(I-D)\dot w]_x$. The squared derivatives divided by $p_x$ sum to $J$ and $J-4\lambda$, respectively. The good mass is $1-\lambda h^2+O(h^3)$ by orthogonality and normalization of $w_{B_h}$. A click has zero null probability and contributes zero at an interior tilt. Expanding $\sum_x p_x(1+(q_x-p_x)/p_x)^{1-s}$ for the ordinary or good alternative probabilities $q_x$ gives the conditional marked affinities
+
+$$
+\begin{aligned}
+F_E(s)&=1-c_sJh^2+O(h^3),\\
+F_D(s)&=1-\big[(1-s)\lambda+c_s(J-4\lambda)\big]h^2+O(h^3),\\
+\frac{F_D(s)}{F_E(s)}&=1-(1-s)(1-2s)\lambda h^2+O(h^3). \tag{10.3}
+\end{aligned}
+$$
+
+The mass change gives the linear term in $q_x-p_x$. Positivity, finite dimension and bounded $\kappa,\tau$ give uniform remainders for both circles and $s\in[1/4,1/2]$. For fixed $u\in(0,1/4]$, set $s=1/2-u$. Since $(1-s)(1-2s)\ge u$, for sufficiently small $h$ the ratio in (10.3) is at most $1-\gamma h^2$ with $\gamma=uc_*/2$.
+
+Let $E_j$ be the mark of group $j$, and let $\nu_s$ be the probability obtained by normalizing the mixed weights $(p_A^E)^s(p_B^E)^{1-s}$ of the original full paths. Its $y$ marginal is proportional to $m_A(y)^s m_B(y)^{1-s}$ times the full conditional edge affinity. The conditional affinities factor over bridges and groups by (10.2), and all unmodified factors cancel in the conditional ratio. Thus
+
+$$
+\frac{H_{\rm buf}(s)}{H_E(s)}
+=\mathbb E_{\nu_s}\prod_{j=1}^G
+ \left[1+\left(\frac{F_D(s)}{F_E(s)}-1\right)\mathbf1_{E_j}\right]. \tag{10.4}
+$$
+
+All marks have the same conditional ratio since their ordered middle endpoints are all $(3,3)$. The expectation retains the original tilted path law, including every remaining edge and reset.
+
+To bound the correlated marks, concatenate the true paths with one auxiliary transition $P$ between successive blocks. This encodes each independent uniform start and introduces zero physical edges. The unnormalized $\nu_s$ weight then has initial column $\pi$, factors $K_s$ on the physical edges and factors $P$ on auxiliary edges. Every factor has entries in $[a,b]$. Given all other vertices, any prescribed value at one vertex has conditional probability at least $q=(a/b)^2/3$, by comparing the products of its at most two incident factors for the three possible values. The initial uniform factor cancels for the first vertex. Averaging preserves this bound when the conditioning fixes a subset of the other vertices.
+
+The span of a group runs from the source of its first buffer to the destination of its last buffer in the augmented path. Every middle endpoint lies strictly inside, including when a reset or singleton intervenes. Distinct spans have disjoint interiors, and the other groups' marks are measurable outside a given interior. Conditional on that exterior, including both boundary vertices, prescribe label $3$ at the at most $2m$ distinct middle endpoints one at a time. This gives $\nu_s(E_j\mid\text{exterior})\ge\rho$ with $\rho=q^{2m}$. Applying conditional expectation to each nonnegative factor in (10.4) in turn yields
+
+$$
+H_{\rm buf}(s)\le H_E(s)(1-\rho\gamma h^2)^G
+              \le H_E(s)e^{-\rho\gamma Gh^2}. \tag{10.5}
+$$
+
+**Proof of localization and the common tilt.** Keep the first physical edge of each buffer as a marginal of the entire POVM. It has the law of those edges in the full path because summing over other outcomes preserves the endpoint and buffer record probabilities from (10.1)–(10.2). The first selected source has law $\pi$. Between successive selected edges in the same true block, at least the second edge of the earlier buffer is unobserved in this marginal. A gap of $k\ge1$ unobserved physical edges contributes $M^k$ from the previous destination to the next source. Across a true reset the gap contributes $P$ by independent stationarity. The half-tilt affinity of the marginal thus has factors $K_{1/2}$ on selected edges and $\sqrt{A^k\odot B^k}$ or $P$ on gaps, with entrywise square root. They have entries at least $a$ and column sums at most one. The normalized input to each selected edge has coordinates at least $a$. Using the deficit from (9.1) at the $2G$ selected edges bounds the marginal negative log affinity below by $2Gc_0\|A-B\|_F^2$. By Cauchy–Schwarz, summing probabilities over the fibers of a coarsening raises half affinity. The buffer records are present even on clicks, so this marginal coarsens the full law and gives
+
+$$
+-\log H_{\rm buf}(1/2)\ge 2Gc_0\|A-B\|_F^2. \tag{10.6}
+$$
+
+Put $g_\omega=\omega/[2(m+2)]$. The assumed $T$ gives $G/T\ge g_\omega$. On good outcomes Hölder's inequality gives $H_{\rm buf}(s)\le H_{\rm buf}(1/2)^{2s}$ for $1/4\le s\le1/2$ using alternative good mass at most one. Choose $K$ so that $g_\omega c_0K^2\ge b_E+1$. For $\|A-B\|_F>Kh$, (10.6) then gives $-T^{-1}\log H_{\rm buf}(s)\ge(b_E+1)h^2$ throughout this tilt interval, for all frames and contrasts in the two experiments.
+
+For $\|A-B\|_F\le Kh$, put
+
+$$
+d_\omega=g_\omega\rho c_*/2,\qquad
+u_\omega=\min(1/4,d_\omega/(8b_E)),\qquad
+s_\omega=1/2-u_\omega,\qquad
+\varepsilon_\omega=\min(1/2,d_\omega u_\omega/4).
+$$
+
+Equations (9.2) and (10.5), with $I_A(U)\ge8b_E$ and $\gamma=u_\omega c_*/2$, give
+
+$$
+-\frac1T\log H_{\rm buf}(s_\omega)
+\ge h^2[(1-4u_\omega^2)b_E+d_\omega u_\omega]-C_\omega h^3
+\ge h^2[b_E+d_\omega u_\omega/2]-C_\omega h^3 .
+$$
+
+Choose $h_\omega$ small enough to absorb the remainder and enforce the local estimates uniformly. This proves the pair bound at the same tilt for all pairs. The displayed guaranteed $\varepsilon_\omega$ is of order $\omega^2$ as $\omega\downarrow0$.
+
+Decide alternative on any click. On all-good records apply the likelihood comparison of §9 with $N=T$ and tilt $s_\omega$. The log regularity holds across the full band, and the alternative bound uses the unnormalized good law. This proves the stated risk. Shrink $h_\omega$ so that the edge upper bound's $O(h^3)$ term is at most $\varepsilon_\omega h^2/2$. As $T\to\infty$ at fixed such $h$, the other terms vanish and yield the fixed-contrast gap. For the joint limit, divide the bounds by $h^2$ and use $h\sqrt T\to\infty$ from $\log(T+1)=o(Th^2)$.
+

@@ -1,0 +1,52 @@
+**Theorem 9.1 (Uniform edge benchmark).** For either choice of $\mathcal B_h$, uniformly over deterministic schedules and all sufficiently small $h>0$,
+
+$$
+E_E(T,h)=b_Eh^2+O\!\left(h^3+\frac{h}{\sqrt T}+\frac{\log(T+1)}{T}\right),
+\qquad b_E=\frac18\min_{\alpha,\ \kappa\in\mathbb R}I_{A_\alpha}(V_\alpha+\kappa X_\alpha)>0,
+$$
+
+where $I_A(U)=\frac13\sum_{ij}U_{ij}^2/A_{ij}$ and $X_\alpha,V_\alpha$ are as in §5.
+
+**Proof.** Use $\pi=\mathbf1/3$, $P=\pi\mathbf1^T$, and entry bounds $a=23/75$, $b=27/75$, which contain the tighter band of §1. Every positive power of a transition matrix has entries in $[a,b]$ because its columns are convex combinations of columns of the original matrix. Set $K_s=A^{\odot s}\odot B^{\odot(1-s)}$ with entrywise products and powers. Its entries are in $[a,b]$ and its column sums are at most one by Hölder's inequality. Complete edge readout gives the stationary path law of §1 on each true block, so $H_E(s)=\prod_b\mathbf1^T K_s^{\ell_b}\pi$. At $s=1/2$ the loss of column $j$ is
+
+$$
+1-\sum_i(K_{1/2})_{ij}
+=\frac12\sum_i(\sqrt{A_{ij}}-\sqrt{B_{ij}})^2
+\ge\frac{1}{8b}\sum_i(A_{ij}-B_{ij})^2.
+$$
+
+Start each block at $\pi$ and normalize after each transfer. Every input probability column has coordinates at least $a$ because the entries of $K_s$ are at least $a$ and the mass multiplier is at most one. Thus, with $c_0=a/(8b)$,
+
+$$
+-\log H_E(1/2)\ge T c_0\|A-B\|_F^2. \tag{9.1}
+$$
+
+For fixed $K>0$, pairs with $\|A-B\|_F\le Kh$ have a uniform local description. The skew part of $M((\sigma,\theta),\delta)$ on the reference plane has off-diagonal entries $r\sigma(1-\delta)/2$ and $-r\sigma(1-\delta)/2$. Hence $\|A-B\|_F\ge r\delta/\sqrt2$ for either pair of orientations, and nulls of opposite orientation have distance at least $\sqrt2 r$. Within one orientation, $\langle N_\theta,N_{\theta'}\rangle_F=\cos^2(\theta'-\theta)$, so the distance between null matrices is $\sqrt2 r|\sin(\theta'-\theta)|$. Since $\|M(\beta,\delta)-A_\beta\|_F=r\delta$, a local pair has $\delta=\tau h$ with bounded $\tau\ge1$. For sufficiently small $h$ the orientations agree and the shortest angle displacement modulo $\pi$ is unique and equals $\kappa h$ with bounded $\kappa$. The fixed-contrast case has $\tau=1$. Uniformly on these ranges,
+
+$$
+B=M((\sigma,\theta+\kappa h),\tau h)=A_\alpha+hU+O(h^2),
+\qquad U=\tau V_\alpha+\kappa X_\alpha .
+$$
+
+Here $X_\alpha=r\sigma(q_\theta q_\theta^T-p_\theta p_\theta^T)$ and $\|V_\alpha+\kappa X_\alpha\|_F^2=r^2(1+2\kappa^2)$. The entry band gives coercivity in $\kappa$ and positivity of the minimum defining $b_E$. Compactness of the circles then gives attainment. Homogeneity gives $I_A(U)\ge8\tau^2 b_E$.
+
+Put $\Delta=B-A$ and $c_s=s(1-s)/2$. Uniformly in $0\le s\le1$ the entrywise Taylor expansion is $K_s=A+(1-s)\Delta-c_s\Delta^{\odot2}/A+O(h^3)$, with entrywise division. Both row and column sums of the exact $\Delta$ vanish. Hence those of $K_s$ are $1+O(h^2)$. For a probability column $v$ put $\Phi(v)=K_s v/(\mathbf1^TK_s v)$. On a mass-zero difference $v-w$, subtracting $a\mathbf1\mathbf1^T$ from $K_s$ gives $\|K_s(v-w)\|_1\le(1-3a)\|v-w\|_1$. The difference of the two normalizing factors is at most $Ch^2\|v-w\|_1$ by the column sums, and each factor is at least $1-Ch^2$. Subtracting the normalized vectors then gives Lipschitz constant at most $(1-3a+Ch^2)/(1-Ch^2)$, uniformly below one for small $h$. The row sums give $\Phi(\pi)=\pi+O(h^2)$. Every iterate from $\pi$ stays $O(h^2)$ from $\pi$, uniformly in its position in a block. The corresponding mass multiplier differs from $\mathbf1^TK_s\pi$ by $O(h^4)$ by the column sums on a mass-zero difference. The expansion gives $\mathbf1^TK_s\pi=1-c_sh^2I_A(U)+O(h^3)$. Summing the logs of the multipliers over all physical edges yields
+
+$$
+-\frac1T\log H_E(s)=c_sh^2I_A(U)+O(h^3). \tag{9.2}
+$$
+
+The remainder is uniform in the schedule, in $s$, and on bounded local parameter ranges.
+
+For the likelihood comparison used below, suppose the log likelihood of every record used in the comparison is $O(N)$-Lipschitz in angle on each circle and in contrast for the interval alternative. Here $N$ is the number of physical edges used, or the number of singleton observations when those are the only data. Nets of mesh $(N+1)^{-2}$ with centers in the classes have $O((N+1)^2)$ points for a fixed contrast or the null and $O((N+1)^4)$ for the interval alternative. The closest point in the true class approximates the exact log likelihood within $\epsilon_N=O((N+1)^{-1})$. Compare the two maximum net likelihoods with fixed tie breaking. An error requires some opposing net likelihood at least $e^{-\epsilon_N}$ times the true likelihood. For each such event, apply Markov's inequality under a true null to power $1-s$ of the opposing-to-true likelihood ratio and under a true alternative to power $s$. Each contribution is at most $e^{\epsilon_N}H(s)$ with the truth and opposing net point as the pair. The tilt in this bound may depend on the pair because the decision itself uses only likelihoods. A union bound supplies the net-size factor. If any outcomes are assigned to the alternative immediately because they have zero null probability, the calculation on the retained records uses their original probabilities, including the alternative subprobability. For $0<s<1$ those retained records give the full affinity.
+
+For complete paths the log derivatives per edge are bounded by the entry band. Use the comparison with $N=T$ and $s=1/2$. For $K$ with $c_0K^2\ge b_E+1$, equation (9.1) gives cost at least $(b_E+1)h^2$ per edge outside the local range. Inside it, (9.2) and $I_A(U)\ge8b_E$ give cost at least $b_Eh^2-O(h^3)$ per edge. Thus $E_E(T,h)\ge b_Eh^2-O(h^3+\log(T+1)/T)$.
+
+For the converse choose a minimizing $(\alpha,\kappa)$ for $b_E$ and the actual alternative $M((\sigma,\theta+\kappa h),h)$. By (9.2), its optimized edge cost $C_E=-\min_s\log H_E(s)$ equals $T(b_Eh^2+O(h^3))$. For any strictly positive pair of laws let $Z=\log(p_A/p_B)$ and tilt by the normalized mixed weight at a minimizing $s$. The derivative of $\log H(s)$ is the tilted mean of $Z$. It is zero at an interior minimum, nonnegative at $s=0$, and nonpositive at $s=1$. The ratio of the pointwise minimum to the mixed weight is $\exp[-s Z_+-(1-s)(-Z)_+]$. On $|Z-\mathbb E_s Z|\le2\sigma_Z$, with $\sigma_Z$ the tilted standard deviation, the penalty in this exponential is at most $2\sigma_Z$ in all three cases. Chebyshev gives probability at least $3/4$ for the event, or one when $\sigma_Z=0$. The equal-prior error for optimized cost $C_{\rm pair}$ is therefore at least
+
+$$
+e(A,B)\ge\tfrac38\exp[-C_{\rm pair}-2\sigma_Z]. \tag{9.3}
+$$
+
+For the edge pair the tilted blocks are independent. Inside a block the tilted transition has columns $(K_s)_{ij} f_i/\sum_k(K_s)_{kj} f_k$, with $f_i>0$ the total remaining path weight from destination $i$. Each column contains a common component of mass $a/b$ distributed as $f/\sum_i f_i$. Conditional expectation across a step contracts oscillation by at most $1-a/b$. Each edge increment of $Z$ is bounded by $L_0=\max_{ij}|\log(A_{ij}/B_{ij})|=O(h)$, and the uniform initial factors cancel. At lag $k\ge1$ the conditional mean of the later increment given the earlier destination has oscillation at most $2L_0(1-a/b)^{k-1}$. The tilted Markov property and centering the earlier increment thus bound the absolute covariance by $4L_0^2(1-a/b)^{k-1}$. Summing within the blocks gives $\sigma_Z^2\le CTh^2$. The minimax risk dominates the equal-prior error of this pair. Equation (9.3) gives $E_E(T,h)\le b_Eh^2+O(h^3+h/\sqrt T+1/T)$ and proves the claimed benchmark.
+
