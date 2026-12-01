@@ -1,0 +1,72 @@
+## 39.1. Physical normalization and conditional deficits
+
+Use occupation order $00,01,10,11$, with the warm mode first. Set $e=|0\rangle\langle 1|$, $Z=\operatorname{diag}(1,-1)$, and let $1\le r\le R<\infty$ be the cube roots of the two Gibbs odds. Put $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$, $D=d_r\otimes d_R$, and $G=D^{1/6}$. The warm jump is $J_r=e\otimes I$. The cold jump is $J_R=Z\otimes e$ for CAR and $J_R=I\otimes e$ for the commuting sign. These are $E_{02}+E_{13}$ and $E_{01}\mp E_{23}$, respectively for the two signs of the cold jump, in zero-based matrix units, with the minus for CAR. Define
+
+$$
+\alpha=\alpha_3^\ast(3\log R)
+=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad
+\alpha(1)=\frac12,\qquad \gamma_t=\frac9{4(1+t^3)}.
+$$
+
+For a complex density $\rho$ write $\Delta(\rho)=E_r(\rho)+E_R(\rho)-\alpha D_{\rm rel}(\rho\Vert D)$. For eigenpairs $(x_i,v_i)$ of $S^{1/3}$ the mode energy is
+
+$$
+E_t(S)=\gamma_t\sum_{i,j}(t x_i-x_j)^2(t x_i+x_j)
+ |\langle v_i,J_t v_j\rangle|^2. \qquad (1)
+$$
+
+Wu v1 (3.20)–(3.27) fixes the signed convention. Differentiating (3.26) with the positive-generator sign gives diagonal occupation actions $2b_t(X_{00}-X_{11})$ and $2a_t(X_{11}-X_{00})$ and off-diagonal rate one, where $a_t=1/(1+t^3)$ and $b_t=1-a_t$. With warm last-added, (3.24) conjugates the spectator channel by $\operatorname{diag}(I,-Z)$ for CAR, giving opposite spectator jump signs on the two warm occupations. A global phase on either jump cancels. The generator is $L_t=2a_t K_{J_t}+2b_t K_{J_t^\ast}$ for $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$. Occupation projections commute with $G$, and $GJ_tG^{-1}=t^{-1/2}J_t$. For $Y=GXG$ the two sandwiched gains are $-2a_t t J_t^\ast Y J_t$ and $-2b_t t^{-1}J_t Y J_t^\ast$. Tracing against $(9/8)Y^2$ gives the two mixed coefficients below. The affine terms contribute $t^3$ on the target occupation and $1$ on the source. Expanding (1) thus gives the physical trace formula.
+
+$$
+\begin{aligned}
+E_t(S)=\gamma_t\big[&
+ \operatorname{Tr}S(t^3J_tJ_t^\ast+J_t^\ast J_t)\\
+ &-t^2\operatorname{Tr}(S^{2/3}J_t S^{1/3}J_t^\ast)
+ -t\operatorname{Tr}(S^{1/3}J_t S^{2/3}J_t^\ast)\big]. \qquad (2)
+\end{aligned}
+$$
+
+Wu's entropy in (2.1), (2.4), and (3.54)–(3.55) at $s=3$ equals $\operatorname{Tr}(Y^3)D_{\rm rel}(\rho\Vert D)$ for $\rho=Y^3/\operatorname{Tr}(Y^3)$. The physical deficit at nonzero $X\ge0$ is $\operatorname{Tr}(Y^3)\Delta(\rho)$, and every density is realized by $X=G^{-1}\rho^{1/3}G^{-1}$. We use ordinary traces, natural logs, and continuous values at zero eigenvalues. At $X=0$ the deficit is zero. At the benchmark $(r,R)=(2,16)$, $\alpha=255/(1456\log2)$. [Wu v1, (3.54)–(3.55)][wu39-wu]
+
+For either pinch put the chosen mode first with jump $e\otimes I$. To choose the cold mode, use the ordinary swap for the commuting model and $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ for CAR. The fermionic swap interchanges the physical jumps under common conjugation and transports the product Gibbs density and the occupation projections. Its transported occupation weights, block traces and spectra, pinching entropy, and Frobenius norm of the coherence are preserved. The cold-occupation argument uses the diagonal weight of the ordinary cold marginal. The spectator jump is $Z\otimes e$ or $I\otimes e$.
+
+Write $t$ for the chosen odds and $u$ for the spectator odds. Write $\rho=\begin{pmatrix}A&C\\C^\ast&B\end{pmatrix}$, $P=\operatorname{diag}(A,B)$, $m_0=q=\operatorname{Tr}A$ and $m_1=1-q$. Let $\sigma_i$ denote the normalized blocks for $m_i>0$. With $\phi(S)=\operatorname{Tr}S\log S$ let
+
+$$
+\begin{aligned}
+H&=\phi(\rho)-\phi(P)=D_{\rm rel}(\rho\Vert P),&
+k_t(q)&=D_{\rm KL}((q,1-q)\Vert\operatorname{diag}d_t),\\
+d_u^\alpha(\sigma)&=E_u(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_u),&
+C_u(P)&=\sum_{i:m_i>0}m_i d_u^\alpha(\sigma_i).
+\end{aligned}
+$$
+
+The logs of $P$ and $D$ and the support inclusion $\rho\le2P$ give the entropy chain identity including the PSD boundary. At $P$ the spectator energies split into the two blocks and their relative jump sign cancels. Lieb concavity makes (2) convex in $S$. The average over conjugation by $Z\otimes I$ pinches $\rho$. Each jump is invariant up to sign, hence $E_v(\rho)\ge E_v(P)$ for both modes. The exact decomposition is
+
+$$
+\Delta(\rho)=E_t(\rho)-\alpha[k_t(q)+H]
+                  +[E_u(\rho)-E_u(P)]+C_u(P). \qquad (4)
+$$
+
+Wu's single-qubit theorem and continuity give $d_v^\alpha\ge0$. Indeed $\alpha\le\alpha_v=\alpha_3^\ast(3\log v)$ for either mode. The reciprocal of the coefficient at $\beta=3\log v$ is $(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ and increases strictly since $x\coth x$ increases for $x>0$. Lemma 35.3 and (35.8)–(35.9) give equality only at $d_v$. The radial derivative changes strictly from negative to positive across root ratio $v$, and the angular square forces the Gibbs orientation there for $v>1$. At $v=1$ the radial equality forces equal eigenvalues. The increasing greater-root-ratio branch excludes pure equality at finite odds. Reducing the coefficient adds a nonnegative relative entropy term. Thus the conditional sum is nonnegative and vanishes exactly when every occupied conditional block is Gibbs. [Wu v1, Theorem 3.1][wu39-wu] · [Pinned §35 and Lemma 35.3][wu39-prior]
+
+For a nonzero coherence ray let $\rho_s=P+sK$, where the upper-right block of $K$ is $A^{1/2}T_0 B^{1/2}$ with $\|T_0\|_{\rm op}=1$ and $0\le s\le1$. The factorization of a positive block matrix gives this representation for the coherence with its suitable amplitude $s$. Set $g=[s^2](E_t(\rho_s)+E_u(\rho_s))$ and $W=E_t(P)-\alpha k_t(q)$, and write $H(s)=D_{\rm rel}(\rho_s\Vert P)$. With $a_i,b_j$ the block eigenvalues the bounds are
+
+$$
+\begin{aligned}
+E_t(\rho_s)+E_u(\rho_s)-E_t(P)-E_u(P)&\ge s^2 g,\\
+H(s)&\le s^2H(1)\le s^2\sum_{i,j}|(T_0)_{ij}|^2 S(a_i,b_j),\\
+S(a,b)&=(a+b)\log(a+b)-a\log a-b\log b. \qquad (5)
+\end{aligned}
+$$
+
+The determinant entropy bound comes from pinned §37.1. The Schur complement determinant ratio is $\det(I-s^2 M_z)$ with $M_z\ge0$. Integrating the positive power series for $-\log\det(I-s^2 M_z)$ gives the first entropy inequality. Unitary dilation of the contraction and trace Araki–Lieb–Thirring at integer powers give the diagonal bound. The quadratic growth estimate is pinned §37.2. Each negative mixed trace has an inverse-resolvent loss of the form $s^2\langle b,(I-s^2 V^2)^{-1}b\rangle$ under the integral after averaging the two signs of $s$, with $-I\le V\le I$. It dominates its quadratic coefficient, obtained by dominated convergence on any compact subinterval of $|s|<1$ using the loss at a larger amplitude there. Continuity includes $s=1$. Pinned §37.3 gives the explicit signed Hessian. These arguments use parity covariance and positivity at both ray endpoints and extend to variable marginals. The positive matrix margin of Theorem 37.1 uses the exact ordinary cold Gibbs marginal at $(2,16)$ for CAR. At a singular $P$ one compresses the jumps in mixed traces to $\operatorname{supp}P$ and leaves the affine terms as affine forms. The support is parity invariant and contains both signs of the ray, so the same bounds apply. [Pinned §37][wu39-fixed]
+
+Weighted Young in the two block eigenbases bounds the mixed traces at $P$ by $q^p(1-q)^{1-p}$ using the doubly stochastic squared overlaps and normalizing the blocks. Hence $E_t(P)\ge e_t(q)$, the diagonal single-qubit energy given in (8), and $W\ge0$. Equation (4) on the ray now gives
+
+$$
+\Delta(\rho_s)\ge (1-s^2)[W+C_u(P)]+s^2[W+C_u(P)+g-\alpha H(1)] .\qquad (6)
+$$
+
+At $C=0$ the decomposition gives $W+C_u(P)$. In the warm notation $\Delta=F+C_R(P)$, with $F=E_r(\rho)-\alpha[k_r(q)+H]+E_R(\rho)-E_R(P)$. The witness below tests the quadratic estimate for this $F$.
+

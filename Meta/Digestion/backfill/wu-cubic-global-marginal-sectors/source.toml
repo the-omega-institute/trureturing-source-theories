@@ -1,0 +1,5 @@
+source_id = "wu-cubic-global-marginal-sectors"
+path = "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

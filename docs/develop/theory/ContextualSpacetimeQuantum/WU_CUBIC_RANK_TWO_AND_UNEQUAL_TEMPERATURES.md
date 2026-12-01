@@ -4939,3 +4939,15 @@ Wu v1 supplies the single-mode inequality, coefficient and signed-spin normaliza
 [wu38-replay]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/wu-cold-gibbs-marginal-20261202/replay.cpp
 
 ## 追加锚（本行以下为增补区）
+
+## 39. Global marginal sectors for Wu's cubic inequality
+
+At the coefficient $\alpha_3^\ast(3\log R)$, both exchange signs obey strict all-rank bounds at the two ends of the cold empty occupation $q$. At $R=16$ and every $1\le r\le16$, the normalized deficit exceeds $10^{-5}$ on $q\le1/23000$ or $q\ge7/15$. At every $1\le r\le R$ with $R\ge16$, it exceeds $\gamma_R/40$ on $q\le 1/(6R^3)$ and $\gamma_R/10$ on $q\ge47/100$, where $\gamma_R=9/[4(1+R^3)]$.
+
+At all finite odds, either occupation pinch gives a strict result when both diagonal blocks have rank at most one, and a result with Gibbs equality under the matched-basis rearrangement condition. At $(2,16)$ either pinch gives deficit greater than $1/4000$ when the sum of its least block eigenvalues is at most $2^{-128}$.
+
+A faithful CAR witness at $(2,16)$ makes the signed quadratic lower test for the warm remainder $F$ negative even with the exact coherence entropy. Its actual $F$ is positive and its full normalized physical deficit lies in $[0.01420,0.01422]$. The unrestricted Wu inequality remains open.
+
+The continuation contains the complete statements, proofs, and audit corrections. [§39 continuation](WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md) · [Rational replay](../../wu-global-marginal-sectors-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）
