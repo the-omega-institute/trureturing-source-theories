@@ -1,0 +1,28 @@
+## 7. Exact rational replay on a physical network
+
+Use $d=\nu=1$, one port, unit conductivity and unit heat-capacity density on every attachment, and all ground conductances zero. Let $\ell=\log 2$ and set every vertex capacity to $1/\ell$. At $s_j=j^2\ell^2$ for $j=1,2$, every edge has $\theta_e=j\ell$. To compute the physical response, form the full conductivity adjacency $D$ by appending the port to $A$, with $D_{i,\mathrm{port}}=D_{\mathrm{port},i}=1$ and $D_{\mathrm{port},\mathrm{port}}=0$. Then
+
+$$
+\begin{aligned}
+N_j&=M(s_j)/(j\ell)
+ =jI+\coth(j\ell)\operatorname{diag}(D\mathbf 1_{k+1})-\operatorname{csch}(j\ell)D,\\
+G_O(s_j)&=(N_j^{-1})_{O,O}/(j\ell).
+\end{aligned}
+$$
+
+The vector $\mathbf 1_{k+1}$ is all ones including the port coordinate. The pairs $(\coth(j\ell),\operatorname{csch}(j\ell))$ are $(5/3,4/3)$ and $(17/15,8/15)$. Consequently $z(s_1)=13/4$ and $z(s_2)=8$. In §4 use the displayed weights with $d=1$. In §5 prescribe $s_1$ and take $t=1/(16\sqrt 2)$, so $\sqrt 2\,t=1/16$, $\gamma=1/1920$, and for $k=6$ the weight $x=719/1920$. The respective $p,q$ weights at a sensor with sign $+1$ are $5/32$ and $3/32$, interchanged at sign $-1$. This choice makes $D$ rational in both pairs.
+
+For replay, assemble $N_j$ and solve $N_jX=I$ using rational row operations, then keep the rows and columns of $X$ indexed by the port and the sensors specified in the construction. For $k=6$ the hidden edge counts are $15$ and $12$ in §4 and $15$ and $13$ in §5. With sensor $1$ the first label of $S_0$ in §4, the normalized sensor diagonal values $X_{11}$ are as follows.
+
+| Pair | Frequency index | Graph | $X_{11}$ |
+| --- | --- | --- | --- |
+| §4 | $j=1$ | Both | $41113/154770$ |
+| §4 | $j=2$ | Both | $155977/655248$ |
+| §5 | $j=1$ | Both | $15932540905771/60075882366096$ |
+| §5 | $j=2$ | First | $18144982399092565/76235100094314512$ |
+| §5 | $j=2$ | Second | $1612876700102385/6776368912593616$ |
+
+Exact rational elimination for $k=6,7,8,11$ verifies unit weighted degree and the support differences. It gives equality of the full observed matrices at both frequencies for §4 and at $s_1$ for §5. For the §5 pair selected at $s_1$, the full observed matrices differ at $s_2$ in each of those cases.
+
+For a rational replay of reconstruction, let $L_j$ be the matrix on the left of (1) and $\Gamma$ the Gram matrix of $(u_i)$. In this basis $F(z_j)$ has operator matrix $\Gamma^{-1}L_j$, so use $K_j=L_j^{-1}\Gamma$ in the trace and block formulas of §3. The common factor $j\ell$ cancels between $G_{SS}(s_j)$ and $b(s_j)$ in (1), leaving rational entries. Using $e_p-e_q$ as the omitted direction of squared norm two, this calculation recovers each §5 adjacency up to the omitted-label swap for all four tested values of $k$.
+

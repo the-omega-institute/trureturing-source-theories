@@ -1,0 +1,7 @@
+The local standalone manuscript `Theory manuscript.txt` has SHA-256 `477507e6b67357a867de0d816284cbcc77fe870ead8bc519f7beb4a5fa4cc831`. The four incorporated local inputs have the following SHA-256 digests.
+
+- `proof.txt` · `1514f465f60f28d1d105bb4fe528037d961a8eda0980fb1d9358d9b793d99bd4`
+- `frequency-count.txt` · `12aa937985b75165811ee032a8a8d84a37ce38bc6519eb36da7f35053dde5a1c`
+- `audit.txt` · `5c7f5df9299acdcac7110253da436481c30276db7389f30c67fe5956fc9196fa`
+- `frequency-audit.txt` · `16c602d17ac18c4062e9b3f36d37537ca01760883f0861a012b642e4ff9db55f`
+

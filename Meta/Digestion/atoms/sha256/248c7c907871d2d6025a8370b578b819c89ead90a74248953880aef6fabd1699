@@ -1,0 +1,36 @@
+### Lemma 5.1. Counterpair at one prescribed positive frequency
+
+For every calibration in §1, every fixed set $S$ of $k-2$ hidden sensors, and every prescribed $s>0$, there are two admissible connected physical graphs with the same calibration and total heat capacity, identical full augmented response at $s$, and first Betti numbers differing by two. The pair is selected for the prescribed $s$.
+
+Put $z=z(s)$. Pick four labels of $S$ and denote them $1,2,3,4$, and write $p,q$ for the omitted labels. Use
+
+$$
+\begin{aligned}
+\xi&=(1,1,-1,-1)^{\mathsf T}, & \eta&=(1,-1,1,-1)^{\mathsf T},\\
+u&=d/4, & w&=d/2,\qquad 0<t\le d/16,\qquad \gamma=t^2/(z+w).
+\end{aligned}
+$$
+
+The choice $t=d/16$ gives the original construction. Both graphs have an edge $\{p,q\}$ of weight $w$. For $i=1,2,3,4$ the first graph has
+
+$$
+A_{ip}=(u+\sqrt 2\,t\xi_i)/2,\qquad A_{iq}=(u-\sqrt 2\,t\xi_i)/2.
+$$
+
+Use $\eta$ in place of $\xi$ for the second graph. All eight weights in each graph are positive since $\sqrt 2\,t<u$. The zero sums of the sign vectors give each omitted vertex degree $w+2u=d$. Each of the four sensors gets degree $u$ from $p,q$. The other hidden labels have no edges to $p,q$.
+
+Among the four sensors, give the pairs $12,34,14,23$ weight $x$ and the pairs $13,24$ weight $2\gamma$ in the first graph. Again put $r=k-6$. For $r=0$ or $r\ge 2$ use $x=(3d/4-2\gamma)/2$. If $r\ge 2$, give the extra sensors only the clique edges of weight $d/(r-1)$. For $r=1$ join the extra sensor to the four special sensors with weight $d/4$ each and use $x=(d/2-2\gamma)/2$. Each of the four sensors has total hidden degree $u+2x+2\gamma$, with an additional $d/4$ when $r=1$, so its degree is $d$. The extra vertices have degree $d$ by construction, and $x>0$ since $0<\gamma<d/384$.
+
+The second graph adds $\gamma(\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T})$ in the four-sensor block. The update has zero diagonal and zero row sums. It adds $2\gamma$ on the pairs $12$ and $34$, deletes the two edges $13$ and $24$, and is zero on $14$ and $23$. Each present unit hidden edge obeys the same law, with heat-capacity density equal to $\nu$ times its conductivity. The individual densities on connections to $p,q$ and on sensor pairs $12$ and $34$ change in proportion to their conductivity changes. The total hidden conductivity $kd/2$ and total hidden distributed heat capacity $\nu kd/2$ are the same in both graphs.
+
+To compare measurements, eliminate $v=(e_p-e_q)/\sqrt 2$ directly from the full $M(s)$ at the prescribed $s$. The retained space is the ports plus the hidden $v^\perp$. The scalar adjacency entry along $v$ is $-w$. The hidden cross columns of $A$ from $v$ into $v^\perp$ are $t\xi$ and $t\eta$, extended by zeros. In particular the $p,q$ average has zero cross entry with $v$. Its couplings to the four sensors are common since $A_{ip}+A_{iq}=u$. The two retained adjacency blocks differ by $\gamma(\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T})$, with vectors embedded in the retained space.
+
+Set $\beta=b(s)$. The scalar pivot of $M(s)$ along $v$ is $\beta(z+w)$ and the cross columns are $-\beta t\xi$ and $-\beta t\eta$. They have zero port coordinates by the identical attachments of $p$ and $q$. If $M_{{\rm ret},1}$ denotes the first retained principal block, the first Schur complement is $M_{{\rm ret},1}-\beta\gamma\xi\xi^{\mathsf T}$. The second Schur complement is
+
+$$
+M_{{\rm ret},1}-\beta\gamma(\xi\xi^{\mathsf T}-\eta\eta^{\mathsf T})-\beta\gamma\eta\eta^{\mathsf T}
+=M_{{\rm ret},1}-\beta\gamma\xi\xi^{\mathsf T}.
+$$
+
+Inverting this common Schur complement gives the common compression of $M(s)^{-1}$ to the retained space. The observed coordinate subspace of the ports and $S$ lies inside that space, so all entries of the full augmented response at the prescribed $s$ agree. The second graph has exactly two fewer physical edges, with common vertices and a connected physical network in each case. Hence $\beta_1(\text{first})-\beta_1(\text{second})=2$. This proves sharpness for a deterministic fixed frequency schedule at exactly $k-2$ fixed hidden sensors, with a witness pair for each prescribed query.
+

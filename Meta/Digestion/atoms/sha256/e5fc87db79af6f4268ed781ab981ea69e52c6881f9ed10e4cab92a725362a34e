@@ -1,0 +1,13 @@
+## 8. Source attribution
+
+The physical setup and edge-flux derivation in §§1–2 follow §§1–2 of the local proof *Hidden cycles in metric graphs with positive edge heat capacity* (`port-metric-graph-hidden-hodge-proof.txt`, SHA-256 `5c9049ca8d7418bc9297415e35eb8405b79340679eae2aab193e1036de0ffbe2`), as cited in `proof.txt`. The derivation and its hypotheses are included here in full.
+
+The moment reconstruction and three-omitted-label construction in §§3–4 use `proof.txt`, lines 27–107, with the coordinate, degree and heat-response checks of `audit.txt`, lines 10–127. The two-frequency inversion and the prescribed-frequency construction in §§3 and 5 use `frequency-count.txt`, lines 11–73, and `frequency-audit.txt`, lines 11–144, including strict frequency monotonicity and the full physical Schur complement. Section 6 uses the independently audited adaptive relabelling and coupling argument in `audit.txt`, lines 129–157. The exact physical-frequency replay in §7 uses the same constructions.
+
+The local standalone manuscript `Theory manuscript.txt` has SHA-256 `477507e6b67357a867de0d816284cbcc77fe870ead8bc519f7beb4a5fa4cc831`. The four incorporated local inputs have the following SHA-256 digests.
+
+- `proof.txt` · `1514f465f60f28d1d105bb4fe528037d961a8eda0980fb1d9358d9b793d99bd4`
+- `frequency-count.txt` · `12aa937985b75165811ee032a8a8d84a37ce38bc6519eb36da7f35053dde5a1c`
+- `audit.txt` · `5c7f5df9299acdcac7110253da436481c30276db7389f30c67fe5956fc9196fa`
+- `frequency-audit.txt` · `16c602d17ac18c4062e9b3f36d37537ca01760883f0861a012b642e4ff9db55f`
+
