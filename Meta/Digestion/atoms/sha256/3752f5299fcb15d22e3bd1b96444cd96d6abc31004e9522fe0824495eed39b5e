@@ -1,0 +1,16 @@
+**theorem 19.1 (exact value from a separated-loss certificate).** For the
+literal two-state fixed-toll game above, a passing certificate gives a finite
+algorithm deciding $V<\lambda$, $V=\lambda$, or $V>\lambda$. Whenever
+$V\ge\lambda$ it returns $V$ exactly in $K$. The algorithm decides whether
+tight no-clipping walks have unbounded actual edge length. If they do, their
+free-start no-clipping rate is $\lambda$ and it returns $V$ exactly. For
+each pair of boundary labels it also computes, in $K$ or as $-\infty$, the
+supremum of centered reward for a no-clipping prefix followed by one strict
+reset to the designated target. A finite supremum can be unattained.
+
+Finite certificates over $K$ can be enumerated and checked. Thus on the
+promise that a passing certificate with unbounded tight length exists, the
+search halts and proves both exact computation and field membership for
+$V$. A passing certificate with bounded tight length still gives the stated
+comparison and computes the value on the branch $V\ge\lambda$.
+

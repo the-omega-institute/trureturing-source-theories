@@ -1,0 +1,38 @@
+## 21. Scope, sources and exact replay
+
+The input-specific promise in Theorem 19.1 extends the signed strips of
+Theorem 15.1 by using separated losses and the joint readout in §19.4.
+The general lemma on bounded-width frontier transfers and the actual-time
+reset reduction come from §§15–16. The multi-mark readout couples every
+marked score to the same accepted return, including marks in the same
+column. [Theory #175](https://github.com/the-omega-institute/trureturing-source-theories/pull/175)
+
+The unrestricted question in Meyerovitch–Young v1 quantifies over arbitrary
+primitive Bob and Alice graphs and arbitrary $K$-valued payoff tables.
+This appendix handles the literal two-state fixed-toll model under the
+stated certificate. Unconditional exact computation and field membership
+within the full two-state fixed-toll model remain open here.
+For arbitrary primitive inputs, field membership remains open here.
+Theory #68 independently supplies an undecidability result for unrestricted
+exact-value computation with decidable zero comparison, using a complete
+nine-state Bob and a fixed finite payoff alphabet. It is compatible with
+the algorithm for the certified two-state class proved here.
+[Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) ·
+[Theory #68](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+
+The companion proof is the original research input. The independent audit
+rederives the algorithm and checks the fixture in exact arithmetic. This
+appendix incorporates its clarifications about weak connectivity, prefix
+loss, joint density and the literal seam. The companion replay adds the
+six-edge contact witness and the finite false positive to the audited
+fixture checks. It checks the six duration minima, 238 coupled phase
+pairs and 960 direct offline Bob payoffs against the score recurrence.
+The general algorithm and termination proof are in §19.
+[Original proof](../q61-signed-multivertex-separators-20261202/proof.txt) ·
+[Independent audit](../q61-signed-multivertex-separators-20261202/audit.txt) ·
+[Replay](../q61-signed-multivertex-separators-20261202/replay.py)
+
+From the Theory checkout run
+`python3 -B docs/develop/q61-signed-multivertex-separators-20261202/replay.py`.
+

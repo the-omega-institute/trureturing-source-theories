@@ -1,0 +1,53 @@
+### 19.3 Tight cycle existence and the unbounded path count
+
+The word u is the fixed point of σ(0)=01, σ(1)=010 starting in 0.
+To verify it, the kth 1 of u (one-based) is at floor(k/α), by
+telescoping the coding bits. Each σ-image has its only 1 in second
+position and length 2 plus its input bit. The kth 1 of σ(u) is at
+2k+floor(kα)=floor(k/α), using 1/α=2+α. The words $\sigma^N(0)$ are
+nested prefixes with unbounded lengths. Hence a finite automaton
+has a witness in the strip iff it accepts at one of these levels,
+when it is used with the padding convention of §19.2. Boolean
+transition matrices of $\sigma^N(0)$ and $\sigma^N(1)$ evolve by a finite
+deterministic recurrence. Testing the orbit through its first
+repeat decides existence, including the tight cycle query.
+A tight cycle can be repeated to arbitrary actual length.
+
+In the absence of a tight cycle, all tight walks are simple paths.
+The following count test decides whether the accepted edge counts
+of the path automaton are unbounded. It also works with zero-weight
+padding and with choices in the automaton. Let $X_N(a,i,j)$ be the
+maximum count along an automaton run from i to j on σ^N(a), with
+−∞ for infeasible. Each update is a max of finite sums of entries
+over intermediate states, by the fixed children of σ(a). Counts
+are nonnegative integers. Clip all positive counts to 1. With
+the order −∞<0<1, max and saturating addition implement the same
+recurrence for clipped counts. This finite state sequence is
+eventually periodic, of period p, with known preperiod.
+
+For each residue in the periodic part, compose p updates. Omit
+terms containing an infeasible child. The remaining coordinates
+have a fixed clipped status and the untruncated update is a max
+of sums of feasible child occurrences. Make a graph with an edge
+from a parent coordinate to every child occurrence of each feasible
+term. Label that edge if some other occurrence in its term has
+positive clipped count. Multiple occurrences count separately.
+An accepted output at this residue has unbounded count precisely
+if one of its coordinates can reach a directed cycle with a
+labelled edge. To prove sufficiency, each parent can take its
+chosen term and gain at least one over its chosen child on a
+labelled edge, uniformly at every level in that residue. Iterate
+the dependency cycle and then use the path from the accepting
+coordinate. For necessity, restrict to coordinates reachable from
+the output and work up their strongly connected components. Terms
+with no internal child are bounded by the previously treated
+components, since there are finitely many terms. An internal
+edge cannot be labelled, since it lies on a cycle. Therefore when
+a term has any internal child, every other occurrence is always
+zero and the term equals that child's value. The component's
+initial maxima and the bounded exit terms bound all its later
+values by induction. The finite preperiod does not affect
+unboundedness. This proves the decision including path automata
+with several initial and final states. Large padding on its own
+never increases the count.
+

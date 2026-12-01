@@ -1,0 +1,42 @@
+### 19.5 Exact boundary-to-boundary suprema
+
+For boundary labels P and Q, let E(P,Q) denote the supremum of
+adjusted reward at λ of a no-clipping prefix from P followed
+by one strict reset to Q. Add H(Q)−H(P) to get the corresponding
+centered reward supremum. An empty prefix is allowed. Deleting a
+closed subwalk returns to the same full score and Alice vertex.
+Its adjusted reward is nonpositive by (61), so deletion preserves
+the last edge's strict guard and can only improve the result.
+It follows that simple prefixes suffice.
+
+First test feasibility by the Boolean frontier path automaton
+with literal source and strict terminal guard. If feasible,
+enumerate finite segments from P until finding one with adjusted
+gain W. This is a finite terminating witness search. Let M be
+any uniform upper bound for the adjusted reward of a strict
+reset, found by the finite affine cell tests. Every competing
+segment of gain at least W has at most floor((M−W)/δ) non-tight
+edges by (61). Keep only simple prefixes whose number of such
+edges is within this cap. The kept segment supremum is exactly
+E(P,Q), since a simple segment of gain at least W exists, and
+no omitted segment can improve the supremum.
+
+For each possible count and choice of labels, source tracks and
+affine cells, put a named mark at the source of every non-tight
+selected edge and one mark at the terminal score. The finite
+frontier verifies that all the named edges are selected and
+that every non-tight selected edge has exactly one name. It
+also verifies that the terminal label and literal guard agree
+with Q. Distinct edges may have marks on the same folded
+position. Track identity remembers sign and row. The bound on
+the count does not constrain tight edge count, magnitudes of
+negative rewards, or the number of columns scanned. The objective
+is the sum of the named affine losses with a minus sign and
+the terminal adjusted reward. For each mark, $z=(j+\theta_b)/L$ with
+the known signed track, so the objective is an affine function
+of the jointly marked phases. Apply §19.4, treating a literal
+value as a constant on its singleton. Take the maximum over
+the finite choices. This proves field membership and exact
+computation for each E(P,Q). The calculation requires no common
+discrete subgroup for the centered weights.
+

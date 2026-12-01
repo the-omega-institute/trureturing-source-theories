@@ -1,0 +1,384 @@
+Independent audit of the signed multivertex strip proof
+
+Verdict
+
+The theorem in proof.txt is correct for its stated two-state fixed-toll
+class and a passing separated-loss certificate. The threshold decision,
+exact value for V >= lambda, and exact boundary return suprema follow.
+Searching certificates gives exact value and field membership on the
+stated promise of unbounded tight length. The four-vertex example is an
+actual counterexample to independent phase maximization. Its original
+values are 0 and (3 sqrt(2) - 4)/10 at the two specified parameters.
+The fixes below make the seam, separator, and replay statements precise.
+
+1. Primary source and Theory #175
+
+I checked Meyerovitch and Young's v1, §§2.2, 4 and 6. The displayed
+finite-horizon formula defining (6) takes max over Alice walks in H and
+min over Bob walks in G, with free endpoints. The prose just above it
+mistakenly gives Bob's walks as walks in H. The displayed formula and
+the explicit assignment of G to Bob in §5 agree. The paper permits
+parallel edges and loops, so all nine Alice labels in the fixture are
+legal. Question 6.1 quantifies over arbitrary primitive G, H and all
+K-valued payoff tables, where K = Q(sqrt(2)). The audited theorem covers
+a subclass of that question. The arXiv submission history lists only
+v1. The DataCite record returned version 1, citationCount 0 and an
+empty relatedIdentifiers list. Those are bibliographic observations.
+https://arxiv.org/abs/2603.21449
+https://arxiv.org/html/2603.21449v1#S4.E6
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+https://api.datacite.org/dois/10.48550/arxiv.2603.21449
+
+Theory #175 is merged at f88492042f69c3ac2c8491516a4ba41ee0be464f.
+I read the merged manuscript §§15–18 and the local signed-mixed-cycle
+proof. Theorem 15.1 gives a finite weighted frontier on arbitrary
+bounded windows. Its unbounded-window exact value result requires
+recurrent selected columns at which every incident intercolumn edge
+uses one designated track, with crossings in both directions. The
+actual-time reset reduction is already §16. Proposition 17.1 already
+exhibits opposite signs, an unattained simple-cycle supremum, and the
+failure of bounded span and net advance to bound actual time. The
+separated-loss hypothesis and joint marked readout in the current proof
+give an exact algorithm on a different sufficient condition. On the
+fixture's generic strip both A and B use every column in different
+tracks, so the designated-track condition fails at every column of
+that orbit. The adjacent-lane geometry itself already occurs in #175.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/175
+
+2. Original game and repetition, proof.txt §2
+
+Write u_i = a_i + f_i(e). The two new scores are min(u_0,u_1+c) and
+min(u_1,u_0+c). Their difference is clip(u_0-u_1,[-c,c]). The larger
+unclipped score loses exactly max(0,abs(u_0-u_1)-c), so the mean loses
+h abs(r)/2 relative to the provisional mean. Thus (2) computes the
+exact offline minimum of a fixed original word, including the terminal
+correction. Start at a_0=a_1=0 and z=U/2. Equality at either end of the
+strip gives r=0. Only a strict overshoot changes the mean by the toll
+correction.
+
+For any virtual z in [0,U], the two mean-zero scores differ from (0,0)
+by at most c/2 in sup norm. Monotonicity and translation equivariance
+preserve this bound under the same Alice word. Subtracting the virtual
+terminal correction costs at most another c/2. This proves an error
+at most c for the entire word, including arbitrarily many repetitions
+of a label cycle. The word can repeat because both its Alice vertex
+and its score match. Splitting any Bob walk at an Alice concatenation
+gives the sum-of-separate-minima lower bound. If f_min is the smallest
+original fee and J is a common Alice connector length, then for n>=J
+the free-start and fixed-start maxima satisfy
+
+    A_(n-J) + J f_min <= A_n^(fixed) <= A_n.
+
+The bound on score spread gives A_(n+m) <= A_n+A_m+c. Fekete's lemma
+applies to A_n+c, which is bounded below linearly. The displayed
+connector inequalities transfer the limit. These two facts justify
+arbitrary virtual finite witnesses and periodic lower bounds in (6).
+
+3. Lattice, folded strip, and joint phases, proof.txt §§3–5
+
+After scaling by a common integer L, all cut coordinates and shifts
+are in Z[sqrt(2)]. Each finite word and choice of cells imposes a finite
+intersection of translated intervals and singleton tests on its start.
+A nonempty intersection contains a lattice point, either its exact
+singleton or a point in its open part by density of Z+sqrt(2)Z.
+Boundary-seeded paths already lie in that lattice through the next
+strict reset. This use of density concerns one common start score.
+
+For Lz = a+b sqrt(2), the row is j=a+b+F(b). A shift p+q sqrt(2)
+therefore changes the column by q and the row by
+
+    p+q+F(b+q)-F(b).
+
+This holds for q of either sign. For a cut with fractional part
+theta_B, F(b-B)-F(b)+F(B) equals -1 below the cut and 0 at or above it.
+The exact equality test is b=B. The row is compared first when the
+integer parts differ. For exact evaluation, F(n)=floor(n sqrt(2))-n.
+For n>0 the radical floor is isqrt(2n^2), for n<0 it is
+-isqrt(2n^2)-1, and for n=0 it is zero. Folding uses w_(-j-1)=w_j
+for j>=1 with w_(-1)=1 and w_0=0. Both endpoint rows survive when
+theta_b=0 and LU is integral. A literal test distinguishes them.
+
+At zero-based word position n, the letter is w_(n+1) and the raw
+prefix has F(n+1) ones. Therefore its error E=n alpha-F(n+1) has
+fractional part theta_n. The negative track uses {-E}, including 0
+when n=0. The kth 1 identity floor(k/alpha)=2k+floor(k alpha) verifies
+the substitution with the stated indexing. Under substitution each
+prefix error scales by beta=-alpha, so the digit sums read bottom to
+top give exactly that same E. Grouping occupied subtrees and injecting
+them into distinct matching child slots is reversible. It preserves
+the one common depth, order, shared leaves, and all marked transition
+transformations. It therefore describes the joint marking language.
+
+For a comparator to t in K the identity at depth j is
+
+    E-t = beta^j (remaining suffix - r_j).
+
+Keep literal equality when the suffix is zero. An undecided remainder
+has bounded real embedding by the geometric tail bound. The conjugate
+embedding is bounded uniformly because beta' = 1+sqrt(2) and
+abs(1/beta')=alpha. The update stays in one denominator-cleared lattice
+since 1/beta=-(1+sqrt(2)). Boundedness of both embeddings bounds each
+rational coordinate and makes the state set finite. Clipping on a
+strictly exceeded tail bound preserves order with parity. Half-open
+integer buckets then implement fractional part, including phase zero.
+All literal guards are applied to the accepted finite words before
+taking a supremum. No joint density assumption is needed for this
+algorithm.
+
+After fixing buckets and signs, the objective is a constant plus a
+discounted joint digit sum. Prune states with no finite accepting
+continuation, allow a stop of value zero at accepting states, and use
+discount alpha after inserting parity in the state. Finite accepted
+word suprema are bounded and satisfy the Bellman equation by splitting
+off the first action. The contraction makes that bounded solution
+unique. Every maximizing policy has a nonsingular linear system over
+K. Enumerating policies and checking the Bellman inequalities gives
+the exact finite-word supremum even if a maximizing infinite policy
+never stops. Empty languages are detected by reachability.
+
+4. Frontier, finite loss bounds, and value decision, proof.txt §§3–7
+
+The frontier tracks in/out degree and weak connectivity through
+forgotten vertices. Deciding each labeled edge once, finalizing the
+degrees at expiration, and sealing only a sole component yields
+exactly the required simple path or cycle. A loop contributes both
+degrees. The empty path needs its separate literal mode. A bounded
+buffer handles signed jumps and right padding. Count selected original
+edges, including parallel-label choices once per selection. If there
+is no tight cycle, a repeated vertex in a tight walk would give a
+tight cycle, so simple path counts suffice. The periodic clipped
+matrix recurrence is valid because counts are nonnegative.
+
+In one period of the exact recurrence, each feasible term yields a
+dependency from its output to each child occurrence. A dependency
+with another positive child gives an increase of at least one
+uniformly at that residue. A reachable cycle using such an edge makes
+the accepting count unbounded. Conversely, if none exists, a term
+with an internal dependency in a reachable strongly connected
+component has all its other occurrences zero. It can only copy one
+count. Terms using only downstream components are bounded by induction.
+The initial component maxima and these bounded terms then bound all
+levels. Multiplicity of child occurrences matters, including repeated
+uses of the same coordinate.
+
+Let C_H = sup H - inf H across all vertices, cuts and open pieces. The
+adjusted reward of a no-clipping subwalk is minus the total loss. A
+closed prefix subwalk can be deleted at its exact full state without
+changing the final strict test, improving or preserving the gain.
+After any feasible witness W for a reset pair is found, competitors
+of adjusted gain >=W have at most floor((M-W)/delta) non-tight prefix
+edges, with M an upper bound on single strict-reset adjusted gain.
+One field bound valid even without strict exits is
+
+    M = max(0, max_e g_e - lambda + C_H).
+
+Mark those losses and the one terminal edge. The resulting joint
+affine objective is exactly the adjusted gain. A literal singleton
+has its specified value. Shifting by H(Q)-H(P) restores the centered
+gain after taking the supremum.
+
+If the finite boundary graph has a positive simple cycle of suprema,
+choose each actual segment within less than half the cycle margin
+divided by its edge count. The actual total stays positive and the
+exact label cycle repeats. With no positive cycle, erasing cycles
+leaves at most m-1 terms from the boundary graph, where m counts the
+labels. The initial piece through the first reset is bounded above
+in adjusted units by M, and the last no-clipping piece by zero. With
+no reset the whole trajectory has nonpositive adjusted gain. This
+proves the upper bound V<=lambda. Unbounded tight lengths give all
+horizons by taking prefixes, with reward in [lambda n-C_H,lambda n+C_H].
+
+In the bounded tight-length case the search for a horizon N with no
+tight walk halts. Each disjoint block of N no-clipping moves loses at
+least delta. This gives beta_0=lambda-delta/N and C=delta+C_H in the
+bound beta_0 d+C. In the strict branch with a witnessed L_0>lambda
+and unbounded tight paths, take lambda<beta_0<L_0 and C=C_H. In either
+case a uniform constant for adding a strict exit is
+
+    C_1 = C + max(0, max_e g_e - beta_0).
+
+The same constant covers the no-clipping suffix and the piece through
+the first reset. For t>beta_0, a simple reset-label cycle earning at
+least t per edge has duration at most floor(m C_1/(t-beta_0)). A finite
+enumeration from literal labels suffices, including zero-length
+no-clipping prefixes and exactly one strict exit per segment. Removing
+simple cycles from any actual reset chain bounds the rest by at most
+m-1 segment constants plus two outside constants. Hence the maximum
+R of t and the enumerated rates is an upper bound. If R>t a realizing
+cycle gives equality. Taking t between beta_0 and L_0 in the strict
+branch or between beta_0 and lambda in the bounded-tight branch gives
+exactly the claimed comparisons. Every cap and comparison is in K.
+
+5. Four-vertex fixture and exact witnesses, proof.txt §8
+
+Here alpha=sqrt(2)-1, c=1/2 and h=U=1. The original f_0 and f_1 fees,
+before adding the toll on cross edges, are
+
+    label (D)                f_0                   f_1
+    A->A (+alpha)            alpha/2               -alpha/2
+    A->A (alpha-1)            (alpha-1)/2           (1-alpha)/2
+    B->B (-alpha)            -3 alpha/4             alpha/4
+    B->B (1-alpha)            3(1-alpha)/4         -(1-alpha)/4
+    A->B (0)                 -1                    -1
+    B->A (0)                 -sqrt(2)              -sqrt(2)
+    A->C (0)                 -1                    -1
+    C->E (+alpha)             3 alpha/2             alpha/2
+    E->A (2)                  5/2-alpha/2+xi        1/2-alpha/2+xi
+
+With H_A=0, H_B=z/4 and H_C=H_E=z, the no-clipping loops and C->E
+are tight. The other losses are 1+z/4, sqrt(2)-z/4 and 1+z. The
+middle loss exceeds 1 since 2>25/16. The A rotation has arbitrary
+length. A->B->A at any score and the two four-step inverse-loop
+witnesses have zero displacement. For the latter choose initial
+score 0 for D=alpha and 1 for D=alpha-1, then use B's inverse loop.
+Their gains differ by 1/4 while the two-switch closed gain is
+-1-sqrt(2). Those two elements have irrational ratio. Any common
+affine displacement correction and Alice vertex offsets cancel on
+the witnesses. No discrete additive subgroup can contain the
+corrected residual gains.
+
+The detour from A at z is A->C->E->A. At E its score is
+y=min(1,z+alpha), and the final overshoot is y+1. Its gain is exactly
+xi-z/2, even if the C->E move clips. From A1 a positive-length tight
+A prefix lands at z={n alpha}>0. For z<1-alpha the detour contains
+one strict reset, y=z+alpha and the two marks are
+
+    entry = -1-z, terminal = 1-alpha/2+xi+y/2.
+
+The actual set of pairs from such prefixes is dense along the line
+segment y=z+alpha, 0<=z<=1-alpha. The irrational rotation is dense
+on any open subinterval. Explicit endpoint witnesses also follow
+from the substitution identity. For n=|sigma^(2j)(0)| with j>=1,
+z=alpha^(2j+1) tends to 0 from above. For n+1=|sigma^(2j+1)(0)| with
+j large, y=1-alpha^(2j+2) tends to 1 from below and z=y-alpha.
+The separate suprema are -1 and 3/2-alpha/2+xi, with sum
+xi+(1-alpha)/2. The joint supremum is xi.
+
+At xi=0, an entirely finite false-positive witness uses the entry
+of the n=5 return and the terminal of the n=1 return. Their source
+scores are z_5=5 alpha-2 and z_1=alpha. Both are in (0,1-alpha).
+Their genuine gains are -z_5/2 and -z_1/2. Mixing their marks gives
+
+    z_1/2-z_5 = (13-9 sqrt(2))/2 > 0, since 169>162.
+
+The false positive persists even within one tuple of positive-sign
+fractional-part buckets. Mix n=29 for the entry with n=5 for the
+terminal. Both source scores lie in (0,1-2 alpha), both raw marked
+errors lie in [0,1), and the mixed gain is
+(75-53 sqrt(2))/2>0 since 5625>5618.
+
+On the closed upper contact z=1-alpha, C->E ends at physical score
+y=1 with r=0. This lies at b=0, row 1. From A1 a literal one-reset
+return reaching that contact is
+
+    A1 -> B1 -> B(1-alpha) -> A(1-alpha) -> C(1-alpha) -> E1 -> A1.
+
+The B loop has D=-alpha. C(1-alpha) is at b=-1, row 0. Every move
+before E1->A1 has zero overshoot, and the last has overshoot 2.
+At the same seam source z=1-alpha, the two A loops reach 1 and 0
+respectively, both without clipping. At z=alpha, the two B loops
+reach 0 and 1, both without clipping. Their targets share column
+b=0 and use distinct rows. The positive tight A prefix misses the
+contact since {n alpha}=1-alpha would require (n+1)alpha integral.
+
+For the complete A1->A1 cap at xi=0, an A-loop strict exit has
+negative reward plus a nonpositive adjusted prefix. An E->A exit
+finishes the indicated detour. The no-clipping subprefix before the
+detour has nonpositive adjusted gain, with zero potential at both
+of its A endpoints. The remaining gain is -z/2. Equality would
+require z=0 and a tight subprefix, impossible on the A orbit from 1.
+The small positive z witnesses show E(A1,A1)=0, unattained. For the
+whole original game, adjusted A/B loops contribute s_v r-abs(r)/2
+with s_A=0 and s_B=1/4, so their gains are nonpositive even under
+clipping. Switches cost strictly and completed detours at xi=0 have
+nonpositive gain. Bounded partial detours and terminal correction
+give V<=0. The genuine no-clipping A rotation from z=1/2 gives V>=0.
+
+At xi=alpha/2, each completed detour ends at A1. Between successive
+outputs, a visit to B costs at least 1+sqrt(2)-1/4 from its switches
+in adjusted units, more than the detour's maximum xi. An A-only
+period with n loops and final score z earns xi-(O+z)/2, where O is
+the sum of absolute loop overshoots. Two D=alpha-1 moves give
+1 -> alpha -> 0, with O=1-2 alpha, followed by the detour back to 1.
+The period gain is (3 alpha-1)/2, and its rate L_0=(3 alpha-1)/10
+is positive since 18>16. The duration cap is floor(xi/L_0)=8.
+Indeed 8L_0<=xi<9L_0 follows from 2*19^2<27^2 and 2*22^2>31^2.
+Exhaustive exact enumeration for n=0 through 5 gives
+
+    n          0      1        2          3         4         5
+    min(O+z)   1      alpha    1-2alpha   3alpha-1  2-4alpha  5alpha-2
+
+Comparing by positive integer cross multiplication makes n=2 the
+unique maximizing length. Every longer period earns at most xi
+over at least 9 edges. Before the first and after the last completed
+detour, the adjusted gain is bounded above uniformly. A genuine
+three-edge detour from z=1/2 reaches A1. After that prelude and k
+copies of the five-edge witness, the original Bob minimum is exactly
+xi-1/2+k(3 alpha-1)/2 at horizon 3+5k. This gives the claimed
+original value with the finite-period upper bound.
+
+6. Replay and independent checks
+
+The supplied python3 replay.py passed. It printed (-2/5,3/10), 238
+correlated mark pairs and 960 direct Bob walk enumerations. Its
+comparison operator handles mixed signs by squaring positive
+magnitudes, and its use of integer division arguments preserves
+Fraction coefficients. It is a finite fixture replay. The general
+frontier, address product and Bellman algorithm are verified above
+by the proof.
+
+I independently used integer coefficient pairs over a common
+denominator 8 for the fixture and exact signs via a^2-2b^2. From
+literal payoff tables I computed the two-state Bob recurrence on
+every legal original Alice word through horizon 7 for both bonuses
+(8,946 word/bonus pairs including the empty words). I re-enumerated
+the six loss minima, checked the true repeating payoff and all
+literal seams above, and reconstructed the 238 pairs using integer
+square-root floors. The finite-block joint maximum is
+-(169 sqrt(2)-239)/2<0, from n=169. The sum of separate maxima is
+71-50 sqrt(2)>0, combining the entry at n=169 with the terminal at
+n=238. Additional exact cases checked 8,211 signed cut tests,
+69,069 signed row/column shifts, and 15,302 signed discounted order
+tests including exact ties. No real-valued approximation was used.
+
+7. Necessary edits and concrete replacement text
+
+1. At proof.txt 477–483 qualify the separator claim as weak
+   connectivity and name #175's condition precisely. Suggested text
+   follows. “Each generic column has distinct A and B tracks incident
+   to intercolumn edges, so no such column has the one designated
+   track required by Theory #175. The underlying undirected strip
+   has two vertex-disjoint lanes between its ends.” A deletion can
+   block one directed crossing direction, for example deleting the
+   A vertex blocks left-to-right travel across its column.
+
+2. At proof.txt 516–521 insert the explicit nonpositivity of the
+   no-clipping subprefix before the detour. Its A endpoints have
+   zero potential, so its actual gain is nonpositive. At 509–514
+   state the coupled density as density along y=z+alpha and give the
+   finite n=5 and n=1 witness above. This establishes the false
+   positive directly in the original game instance.
+
+3. At proof.txt 503–505 and 575–579 distinguish the contact from
+   positive-column rotation samples. Give the literal return through
+   B above. The standalone step test in replay.py 136 is correct.
+   In replay.py 196–198 the current positive-column range excludes
+   z=1-alpha, so y=z+alpha holds there. Use an explicit strict
+   interior guard z<1-alpha in that phase-only loop, and separately
+   exercise the literal return at equality. If the phase loop is
+   extended to signed columns, the raw target phase at contact is
+   0 and the target row is 1. The actual score used in that sum is 1.
+
+4. Keep the certificate and exactness promises explicit when citing
+   the theorem. At proof.txt 161–165 one can specify that the scan
+   defers decisions until the entire required window is available,
+   forbids selected vertices in the unscannable right margin, and
+   finalizes selected degrees before accepting. At 403 the case
+   without any strict reset is covered directly by nonpositive
+   adjusted no-clipping gains. The proof requires no new bound or
+   replacement argument for either case.
+
+Audited input hashes (SHA-256)
+
+proof.txt  ec61e289a0707d62b077fc8110554fb20250ecf028f46f683ff13c2069b8da44
+replay.py  a13deff5e37810b982cd89caffd2fda128dc3e0655b61e2191e91533bf57c73a

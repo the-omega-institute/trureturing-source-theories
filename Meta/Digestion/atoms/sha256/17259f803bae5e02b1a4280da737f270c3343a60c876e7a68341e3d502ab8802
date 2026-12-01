@@ -1,0 +1,105 @@
+### 19.4 Exact joint readout of finitely many marked positions
+
+The required arithmetic statement is as follows. Given a finite
+automaton on prefixes of u with k named position marks, each used
+exactly once, and field coefficients, one can compute the supremum
+of an affine function of the k phases $\theta_{\pm n_i}$ over all accepted
+markings of all $\sigma^N(0)$. The signs can be fixed first or taken from
+finite tracks. One may constrain each phase by a field interval
+with literal endpoint flags, or by a singleton. Marks may share
+a position. The result is in K or −∞. The proof keeps all marks in
+one accepted word, which retains their correlations.
+
+For a letter a let $L_j(a)$ and $P_j(a)$ be the length and number of
+ones of $\sigma^j(a)$. The errors satisfy
+
+$$
+\alpha L_j(a)-P_j(a)=(-\alpha)^j E_0(a),\qquad
+E_0(0)=\alpha,\quad E_0(1)=\alpha-1. \tag{63}
+$$
+
+The identity at one level follows from α²=1−2α and the two images.
+The identity at all levels follows by additivity on children.
+The unmarked prefix before a mark at n contributes the sum of
+errors over its preceding sibling subtrees along the path to the
+root. For the $i$th mark define
+
+$$
+
+E_i=\sum_{j=0}^{N-1}(-\alpha)^j d_{i,j},
+$$
+
+where $d_{i,j}$ sums $E_0$ of the letters preceding its child in the
+parent image at that level. Then $E_i$ is $\alpha n_i$ minus the number of
+ones in the raw prefix of length n_i. In particular the required
+phase is $\{E_i\}$ or $\{-E_i\}$ for $b=+n_i$ or $b=-n_i$.
+
+A single finite automaton reads the joint addresses from leaves
+to root and produces the digit vector ($d_{i,j}$) at each step.
+For clarity, determinize the marked-word automaton and use its
+transition monoid, with transformations composed in word order.
+At depth zero partition the mark names according to their shared
+leaves. For each part choose the glyph of its leaf and initialize
+its marked transition transformation. At later depths maintain
+a partition of the names into the occupied subtrees at that
+level, and for every part keep its root glyph and the transition
+transformation of its marked expansion. Also keep the two unmarked
+transformations of $\sigma^j(a)$, updated deterministically at each level.
+To ascend, group the occupied subtrees into parents, choose a
+parent glyph for each group and inject the grouped subtrees into
+distinct child slots of the matching glyph. Compose in child
+order, using the unmarked transformations in vacant slots. The
+digit for each mark is the preceding-sibling sum for its child
+slot, including both occupied and vacant preceding slots. At
+the top require one part containing all marks, root glyph 0 and
+an accepting marked transformation. Every accepted construction
+expands to one genuine marked $\sigma^N(0)$, with common depth N and
+one placement of every name. Conversely the marked subtrees of
+any accepted word give these transitions. Depth zero is allowed.
+There are finitely many states since k is fixed. No bound on N
+or on the distance between marks is imposed.
+
+Here is the exact arithmetic on that automaton. Each $E_i$ lies
+in a known bounded interval because the digit alphabet is finite
+and β=−α has |β|<1. Comparisons to any constant t in K can be
+made by finite states. Read $r_0=t$ and $r_{j+1}=(r_j-d_j)/\beta$,
+tracking the parity of j. If $|r_j|$ exceeds a uniform upper bound
+for all possible suffix digit sums in absolute value, the parity
+and sign decide the comparison permanently. Otherwise the
+conjugate $r_j'$ is uniformly bounded since |1/β'|=α<1. All $r_j$
+lie in one denominator-cleared lattice because 1/β=−(2+α)
+belongs to $\mathbb Z[\sqrt2]$. The two bounded embeddings leave finitely
+many possibilities, effectively enumerated. When the word ends,
+compare the remaining suffix zero to $r_j$ with its parity. This
+decides strict, weak and exact comparisons. Apply the test in
+parallel to each relevant coordinate and bound, negating digits
+for a negative sign if needed. Choose an integer bucket [l,l+1)
+for each signed $E_i$. There are finitely many possibilities, and
+the bucket condition is decided by the comparison automaton.
+Within a bucket the phase is the signed error minus l. The
+same comparison construction enforces any added guard.
+
+For each feasible bucket tuple the objective is a fixed field
+constant plus a discounted sum of a fixed linear combination
+of the joint digits. Use parity to change the discount from
+−α to α with signed immediate rewards. In the resulting
+finite directed graph remove all states with no accepting
+continuation. Each accepting state may stop with reward zero.
+Every retained state has a continuation or this stopping action.
+The Bellman maximum over one-step reward plus α times the value
+of the next state, including stopping when available, is a
+contraction. Its fixed point gives the supremum over finite
+accepted words. The values from finite accepted words are
+bounded, and their suprema satisfy exactly this Bellman equation
+by conditioning on the first action. Choose a maximizing action
+at each state and solve the resulting finite linear system.
+A stopping row has value zero. All coefficients are in K and
+the policy equation is a contraction, hence nonsingular. For
+an exact algorithm, enumerate the finite policies and check
+the Bellman inequalities for the computed values. A policy from
+the fixed point will pass. Add the constant and maximize over
+nonempty bucket tuples and initial choices. In particular this
+procedure computes a finite-word supremum even when it is only
+approached at arbitrarily large depths. Strictness of a guard is
+checked before the supremum is taken.
+

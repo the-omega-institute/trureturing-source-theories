@@ -1,0 +1,83 @@
+### 19.2 The exact signed strip and finite frontiers
+
+Take a positive integer L such that $LU$, all $LD_e$ and all scaled
+cuts used in the tests lie in $\mathbb Z[\sqrt2]$. This includes the field
+cuts of the potential, loss and strict reset tests. Such cuts are
+obtained from finitely many affine refinements and are known before
+the strip is constructed. On a prescribed finite no-clipping word
+the successive scores are z plus fixed partial sums. Any finite
+collection of cell choices for these scores gives, as a condition
+on z, an interval with endpoints in (1/L)$\mathbb Z[\sqrt2]$ or a singleton
+in that lattice. A nonempty open part contains a lattice point by
+density. Thus the existence of arbitrary free-start finite tight
+words can be tested on this single lattice strip. A segment seeded
+at an actual boundary score already belongs to the lattice until
+its next reset.
+
+Use $\alpha=\sqrt2-1$, F(b)=floor(bα), $\theta_b=\{b\alpha\}$ and
+$w_b=F(b+1)-F(b)$ for b∈Z. The lattice score at column b on track
+(v,j) is $z=(j+\theta_b)/L$, with integer 0≤j≤floor(L U) and
+$0\le j+\theta_b\le LU$. The column b is the coefficient of $\sqrt2$ in L z.
+For $LD_e=p+q\sqrt2$, the target column is b+q and target row is
+j+p+q+F(b+q)−F(b). Each original edge is a separate label.
+
+Only bounded windows of the coding w and finitely many fixed
+positions are needed for the geometric and guard tests. In fact
+F(b+k)−F(b) is a signed sum of |k| consecutive coding bits. For a
+fractional part β={Bα} of a scaled cut, one has
+
+$$
+
+F(b-B)-F(b)=-F(B)+\lfloor\theta_b-\beta\rfloor.
+$$
+
+The floor separates $\theta_b<\beta$ from $\theta_b\ge\beta$. Equality occurs precisely
+at b=B. Track existence, all cut comparisons including singleton
+cells, and row changes follow. At either physical boundary the
+seed column and row are obtained directly from L z. When L U is
+integral the two end rows at phase zero are distinct vertices.
+Large strict-reset displacements use the original formula (62) in
+the terminal test.
+
+Fold the strip to positions n=|b|≥0, recording the sign of b in
+the track and representing b=0 once. A bounded jump stays a bounded
+distance apart after folding. Put $u=w_1w_2\cdots$ and number its word
+positions from zero. The reflected bits satisfy $w_{-j-1}=w_j$
+for j≥1, with $w_0=0$ and $w_{-1}=1$. Thus the same bounded windows
+read both sides of the strip. The fixed positions in the guard
+tests are implementable by a finite counter stopped after the
+largest relevant position. In any finite prefix of $u$, defer selection
+decisions until the full coding window is available, with the explicit start conventions at the fold.
+Forbid selected vertices in the unscannable right margin and finalize
+all selected degrees before accepting. Every finite graph
+witness fits into a sufficiently long prefix. Every accepted
+selection in such a prefix is a genuine graph witness.
+
+Here are the frontier states used in the proof. A left-to-right
+scan selects original labelled edges once when both endpoints are
+visible and before either expires. A fixed buffer provides all
+coding bits needed by a decision. Keep a selected vertex's two
+partial degrees and the partition of active selected vertices by
+weak connectivity including through forgotten vertices. For a
+path choose one source and one sink, with degree pairs (0,1) and
+(1,0). All other selected vertices require degree (1,1), as do all
+selected vertices in cycle mode. Check final degrees at forgetting.
+When a component loses its last active representative, allow
+sealing only if it is the unique component present and prohibit
+any subsequent selection. Enforce the required number of endpoints
+and one sealed nonempty component at acceptance. A finite weakly
+connected digraph with these degrees is a vertex-simple directed
+path or a simple directed cycle respectively. With path degrees,
+following successors from the source must reach the sink, since a
+first repetition would violate the in-degree restriction. No
+other vertex can attach to this directed path. With cycle degrees,
+successors form a permutation and connectivity leaves one orbit.
+The empty path is a separate single-vertex mode. Path endpoints
+may be prescribed or marked. The scan can count actual edges
+and track marked edge labels, source tracks and local affine cells.
+Lookahead, end checks and the optional existential selection bits
+give finite word automata, with a count of selected edges if needed.
+There is no charge per scan column. In a return query, select the
+no-clipping path and evaluate one physical strict exit at its sink,
+using its actual reward and one additional edge.
+

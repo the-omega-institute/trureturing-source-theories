@@ -1,0 +1,62 @@
+### 19.1 Genuine scores and the two types of physical step
+
+For an Alice word, let a_i be Bob's conditional minimum ending at i.
+Start with $(a_0,a_1)=(0,0)$. The next score at j is
+$\min_i(a_i+f_i(e)+c\mathbf1_{i\ne j})$. If $z=(a_0-a_1+c)/h$ and $s=(a_0+a_1)/2$,
+then
+
+$$
+\begin{aligned}
+y&=z+D_e,& z'&=\operatorname{clip}(y,[0,U]),& r&=y-z',\\
+s'-s&=q_e(z)=g_e-h|r|/2,& \min_i a_i&=s-|hz-c|/2.
+\end{aligned} \tag{62}
+$$
+
+Indeed the two candidates before the cross toll differ by h y−c.
+When their difference in absolute value exceeds c, exactly the
+larger conditional score is reduced by the excess over c. This
+gives (62) and the clipped difference. Initially z=U/2 and s=0.
+The strict reset guard is $r\ne0$. At $y=0$ or $y=U$ the step stays in the
+no-clipping graph, even if this is its only feasible start.
+
+For a virtual z in [0,U], the mean-zero initial scores
+$((hz-c)/2,-(hz-c)/2)$ differ from the physical zero scores by at
+most c/2 in sup norm. The score maps are monotone and commute with
+addition of a common scalar, giving sup-norm nonexpansiveness.
+The terminal correction in (62) is at most c/2. Hence the true
+free-endpoint minimum for the very same word differs from its
+virtual sum of q by at most c for every length. A virtual
+boundary-to-boundary cycle repeats at its exact label (Alice
+vertex, score). If a start vertex is fixed, prepend a single
+Alice connector. Primitivity gives connectors of a common length J
+between every ordered vertex pair. The minimum Bob payoff on a
+connector is at least J times the smallest input fee, and the
+minimum on concatenated legal Alice words is at least the sum of
+the separate Bob minima. These comparisons justify all lower
+bounds at the genuine initial scores and prescribed Alice start.
+
+With Alice's start free, write $A_n$ for the maximum Bob minimum. If J is
+the common connector length and $f_{\min}$ the smallest literal fee, then
+for n ≥ J the fixed-start maximum lies between $A_{n-J}+J f_{\min}$ and $A_n$.
+After n steps both conditional scores are at most $A_n+c$, since
+the spread is at most c. Thus $A_{n+m}\le A_n+A_m+c$, so $A_n/n$ has a
+limit by subadditivity. The one-time fixed-length connector
+transfers this limit to a fixed Alice start. The same comparison
+shows that an arbitrary free-start no-clipping gain of λn+O(1)
+for every n gives V≥λ. A repeating reset label cycle of rate ρ
+gives V≥ρ by the same-word comparison on its powers and the
+existence of the limit.
+
+For any move P=(v,z)→Q=(w,z'), define its adjusted reward by
+
+$$
+
+q_e(z)-\lambda+H_v(z)-H_w(z').
+$$
+
+Its sum along a word equals the centered reward plus the initial
+potential minus the final potential. For a no-clipping edge it is
+$-L_e(z)$. A strict reset has bounded adjusted reward. Its reward
+as a function of the score before the reset is piecewise affine
+over K, with exact strict guards and literal cut values.
+
