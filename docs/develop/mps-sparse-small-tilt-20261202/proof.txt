@@ -1,0 +1,618 @@
+The linear small-floor gain for the stationary O(2) edge MPS
+
+1. Statement
+
+Fix h in (0,1]. Keep the full null and alternative O(2) families at
+closures 0 and h. Use a deterministic supply S=(ell_1,...,ell_B) of
+positive-length independent stationary blocks, with T=sum_b ell_b.
+Within either hypothesis its one frame is used in every block. The two
+priors are independent. Write E=E_pair(h) for the contiguous pair
+benchmark, and use the actual sector eigenvalues lambda_i,mu_j of the
+trace-one mixtures. Put
+
+  W_S(q) = sum_(z,i,j : lambda_i+mu_j <= q)
+                    lambda_i mu_j |<a_i,b_j>|^2,
+  F_S(q) = sum_(z,i,j) [q/(lambda_i+mu_j+q)]^2
+                    lambda_i mu_j |<a_i,b_j>|^2.
+
+These sums use only positive eigenvalues. The threshold and floor q are
+common to all true endpoint tuples z.
+
+There are positive constants beta_h,c_h,C_h, with C_h>=1, such that
+when B<=beta_h T, for all q>0,
+
+  W_S(q) <= C_h(T+1) exp(-ET+C_h B) [q^m+exp(-c_h T)],
+  F_S(q) <= C_h(T+1) exp(-ET+C_h B) [q^m+exp(-c_h T)].       (1)
+
+One can also replace the cutoff in W_S by mu_j<=q alone.
+Here m=1 for arbitrary probability priors. With Haar alternative
+prior m=2, regardless of the null prior. The m=2 result also holds
+when the alternative prior dominates a fixed positive multiple of
+Haar, with a constant depending on that multiple.
+
+In particular, fix s_0=min(E/3,c_h/2)>0. For every deterministic
+supply sequence with B=o(T), the literal floor q=exp(-sT) satisfies
+
+  F_S(exp(-sT)) <= exp[-T(E+m s)+O_h(B+log(T+1))],
+                  uniformly for 0<=s<=s_0.                (2)
+
+One can replace E by Theory #174's E_ref=max(E,E_S) in (1) and (2)
+by increasing the coefficient of B. With both Haar priors the
+exponential rate in (2) is exactly E+2s on that interval. The
+part of the physical risk integral from q>=exp(-s_0 T) has exact
+rate E with both Haar priors. Section 7 gives the test consequence.
+
+2. Exact kernels and the earlier estimates
+
+Take r=1/75, a=24/25, b=79/75 and P=11^transpose/3. Let Q=I-P,
+e=(1,-1,0)/sqrt(2) and f=(1,1,-2)/sqrt(6). Put
+S_0=ef^transpose+fe^transpose, L_0=ff^transpose-ee^transpose,
+K=ef^transpose-fe^transpose and U(t)=S_0 cos(t)+L_0 sin(t).
+The physical angular chart, after shifting one orientation's
+angle if needed, is
+
+  M(t,sigma,delta)=P+rQ+(r/2)[(1+delta)U(t)+sigma(1-delta)K].
+
+Angles use the real circle and orientation labels use sigma=+1,-1.
+At h=1 the two alternative labels describe the identical physical
+curve and are pushed forward to one circle. Every matrix is doubly
+stochastic, with entries in [a/3,b/3]. Its restriction to Q has
+operator norm at most 2r. The matrices S_0,L_0,K are Frobenius
+orthogonal with squared norms 2. Every entry of U(t), U'(t) and
+U''(t) has absolute value at most 2/3.
+
+On a length-ell physical word from vertex j to i the sector vector
+has amplitude 3^(-1/2) times the product of sqrt(M_e) over actual
+edges. On an endpoint tuple z its vector is the tensor product of
+these unnormalized vectors. For real transitions A,B let
+G(A,B)_{ij}=sqrt(A_{ij} B_{ij}) and L(A,B)=log rho(G(A,B)).
+Polarizing the actual path products gives
+
+  C_z(t,u) = product_b (G(M(t),N(u))^ell_b)_{z_b}/3,         (3)
+
+where t and u include their orientations and N is the h family.
+Let U_z and V_z be the two synthesis maps in their probability
+L^2 label spaces. Thus C_z=U_z^* V_z and J_z=V_z^* V_z has (3)
+with both parameters in the alternative. The singular bases give
+C_{z,ij}=sqrt(lambda_i mu_j)<a_i,b_j>. In particular the spectrum
+in (1) includes all true sector masses and each true boundary
+contributes exactly one stationary factor to (3). Label zero modes
+have zero cross entries.
+
+Here L_* = max L(M,N) = -E/2. For the real transfer let
+D=(A+B)/2-G(A,B) be its positive entrywise Hellinger deficit.
+If x=||A-B||_F then
+
+  [a/(8b)] x^2 <= 1-rho(G) <= [b/(8a^2)] x^2.               (4)
+
+In fact D_ij=(A_ij-B_ij)^2/[2(sqrt(A_ij)+sqrt(B_ij))^2].
+The right Perron vector normalized to sum one has coordinates
+between a/3 and b/(3a), using a<=rho(G)<=1 and the entry band.
+Weight the column deficits by this vector. The same-frame null
+and alternative have x=rh, while every cross pair has x>=rh.
+These facts give E>0. The same-frame column estimate of
+Theory #174 also gives E<=2/14399.
+
+For clarity, the seven-edge fixed-window bound in the existing
+frontier gives exponents 2s+g(h) and s+1/3500. Its g(h)<E/3
+was checked in Section 2 of the 1 December supplier using the
+same-frame bridge distance and the intersection mass bound.
+It supplies the linear target near E, with the same exponential
+rates on sparse supplies using at least T/7-B windows.
+Theory #174, Theorem 13.1, gives the all-schedule quadratic gain
+s^2/(2048 A(h)^4) for 0<s<=E/3. Its other bound
+F_S(q)<=exp(-T E_ref-d_* B) covers d_*B>=sT. Its Fourier-prefix
+construction realizes degree k at exponential cost in k and
+bounds the cross remainder by a strip shift with exponent of order
+k^2/T. The following argument uses the alternative's within-class
+kernel directly. It uses no internal windows or inserted paths.
+
+We will use one analytic transfer estimate from that supplier. For
+every fixed pair of orientation charts used here there is a common
+complex neighborhood of the real tori where the entrywise square
+roots and log Perron root are holomorphic extensions of their real
+values. On a smaller neighborhood the entries of
+G(A,B)^ell / rho(G(A,B))^ell and their reciprocals are uniformly
+bounded for every ell>=1, and their logarithmic first derivatives
+are uniformly bounded. To verify this, conjugate each real G/rho
+by its positive left Perron vector into a stochastic matrix with
+entries bounded below. On the zero-sum subspace this has a
+uniform gap by the contraction of a stochastic matrix with every
+entry bounded below. The simple eigenvalue, its spectral projector
+and the rest of the normalized transfer extend holomorphically
+on a fixed strip by compactness and the resolvent formula. The
+rest's ell-th power is O(eta^ell), eta<1, by a resolvent contour
+strictly inside the unit circle. The Perron projector entries on
+the real torus are uniformly positive. For large ell, shrinking
+the strip and using the remainder bound retains a uniform
+positive real-part bound on each normalized transfer entry.
+The finitely many smaller ell are strictly positive on the real
+torus and allow the same conclusion on a smaller strip. Cauchy's
+estimate gives the derivative bound. Consequently any kernel
+of form (3) equals exp(T L) times a nonvanishing holomorphic
+prefactor with modulus between exp(-C_h B) and exp(C_h B).
+The logarithmic derivatives of this prefactor are O_h(B).
+
+3. Strict angular curvature at the maximizing cross pairs
+
+Use p=r/2, w=p(1+h) and theta=u-t for a fixed null and a fixed
+alternative orientation. In differentiation below hold the null
+transition M fixed and differentiate N=N(u). The Frobenius
+difference satisfies
+
+  x^2=||M-N||_F^2 >= r^2 h^2+4pw(1-cos theta).              (5)
+
+The first term includes both the radius difference and the
+minimum skew difference. For an opposite orientation the
+squared skew difference is greater or equal. By (4), every
+global maximizing pair has x< (6/5)rh. Indeed a common-frame
+pair bounds its deficit from above and the squared distance
+ratio is at most b^2/a^3=156025/124416<36/25. For fixed h there
+is an eta>0 such that L(M,N)>=L_*-eta forces x< (6/5)rh.
+
+At a critical point of u -> L(M,N(u)) satisfying x<= (6/5)rh,
+let d_c=-partial_u^2 L(M,N(u)). At that same alternative
+angle put d_a=-partial_u^2 L(N(u_0),N(u)) at u=u_0. Then
+
+  d_c >= pw/5,                 d_a-d_c >= (2/5)pwh.         (6)
+
+Here is a quantitative proof. Put m_0=a/3, M_0=b/3 and let
+d_0=1^transpose D 1/3. Use Euclidean operator norms unless marked
+Frobenius. The following bounds follow from the displayed deficit,
+||N'||_F=||N''||_F=sqrt(2)w, and the entry bounds for U:
+
+  ||D|| <= e_0=(2/5)x^2,
+  ||D'|| <= e_1=wx,
+  ||D''|| <= e_2=2w^2+wx.
+
+Indeed D'=(1-sqrt(M/N))N'/2 and
+D''=sqrt(M/N)(N')^2/(4N)+(1-sqrt(M/N))N''/2, entrywise, with
+|1-sqrt(M/N)|<=|M-N|/(2m_0). At x<= (6/5)rh we have
+x<=2/125, w<=1/75.
+
+In coordinates along 1/sqrt(3) and its perpendicular plane,
+the transfer has blocks [[1-d_0,b_0],[c_0,A_0]]. The off-diagonal
+blocks come only from -D, and their derivatives through order
+two are bounded by e_0,e_1,e_2 respectively. The lower block
+obeys ||A_0||<=2r+e_0, ||A_0'||,||A_0''||<=w
+by sqrt(2)w/2+e_j<=w, j=1,2.
+The row sums give rho>=1-2e_0, so R=(rho I-A_0)^(-1) obeys
+||R||<=2. The Schur identity is rho=1-d_0+b_0 R c_0.
+At the critical point rho'=0, R'=R A_0' R and
+R''=2R A_0' R A_0' R+R A_0'' R-rho''R^2.
+It follows that
+
+  |(1+b_0 R^2 c_0)rho''+d_0''|
+   <= 4 e_0 e_2+4 e_1^2+16 w e_0 e_1+(16w^2+4w)e_0^2.
+
+Since d_c=-rho''/rho at this point and |d_0''|<=e_2, we get
+
+  |d_c-d_0''| <= wx/100.                                  (7)
+
+For a rational check of (7), divide the numerator bound plus
+(2e_0+4e_0^2)e_2 by wx, and divide by
+(1-2e_0)(1-4e_0^2). The resulting upper bound is
+
+  [(8/5)x(2w+x)+4wx+(32/5)wx^2+(16w+4)(4/25)x^3
+      +((4/5)x+(16/25)x^3)(2w+x)]/[(1-2e_0)(1-4e_0^2)].
+
+Every numerator term increases in x,w, and the denominator
+decreases in x. At x=2/125, w=1/75 the fraction is <1/100.
+For x=0 the estimate follows directly from D=D'=0.
+
+At a same-angle same-orientation alternative pair the off-diagonal
+blocks and their first derivatives vanish. Thus the reference
+curvature is exactly d_a=(1/12) sum_ij (N'_ij)^2/N_ij.
+In particular |d_a-w^2/2| <= (3/100) w^2 by the entry band.
+The formula for D'' gives
+
+  d_a-d_0'' =
+     (1/12) sum_ij (1-sqrt(M_ij/N_ij))(N'_ij)^2/N_ij
+       - (1/6) sum_ij (1-sqrt(M_ij/N_ij)) N''_ij.
+
+The first sum in absolute value is <= w^2 x/(24m_0^2) using
+||N'||_infty<=2w/3, ||N'||_F<=3w/2, and Cauchy-Schwarz.
+In the second sum the coefficient of -(N-M)_ij N''_ij
+is 1/[6 sqrt(N_ij)(sqrt(M_ij)+sqrt(N_ij))], within 13/1000
+of 1/4. The Frobenius pairing -(1/4)<N-M,N''> is
+w(w-p cos theta)/2 by orthogonality of S_0,L_0,K.
+It follows from (7) and
+1/100+(3/2)(13/1000)+(1/75)/(24m_0^2)<1/25 that
+
+  |(d_a-d_c)-w(w-p cos theta)/2| <= wx/25.
+
+The gap d_a-d_c is at least
+pwh(1/2-(12/5)/25) > (2/5)pwh.
+By (5), cos theta >=1-(11/25)h^2/(1+h)>=39/50.
+Therefore d_c>=pw(39/100-6/100-(12/5)/25)>pw/5.
+This proves (6) at every stated critical point, including both
+alternative orientations when h<1.
+
+For an orientation pair and fixed t, consider the alternative
+maximizing angle u_0 for u -> L(M(t),N(u)). If its maximum is at
+least L_*-eta, the maximizing angle is unique. Any two such maxima
+would lie in the short arc around t from (5). Along the interval
+between them the distance x has its maximum at an endpoint, since
+for fixed orientations its square is a constant plus
+4pw(1-cos theta). An interior minimum of L on that interval would
+be a critical point with x< (6/5)rh and nonnegative second
+derivative. Equation (6) excludes it, including the case of a
+constant interval. Compactness gives continuity of u_0 on this
+closed set of relevant parameters. Local holomorphic dependence
+follows from the nonzero second derivative. For any sufficiently
+small fixed arc radius about u_0, there is a uniform gap from L_*
+outside that arc after decreasing eta if necessary. Otherwise a
+sequence with eta decreasing to zero has a subsequential limit
+with a global maximizing pair outside the arc of its own
+maximizing angle, contradicting uniqueness and continuity.
+
+4. Matching the Perron phase to the same-class phase
+
+Fix an orientation pair and a null angle t whose cross maximum
+is at least L_*-eta. Use its unique center u_0 from Section 3.
+Write L_c(u)=L(M(t),N(u)), c(u)=L_c(u)-L_c(u_0), and
+L_a(u,v)=L(N(u),N(v)) on this alternative orientation.
+The latter is symmetric and L_a(u,u)=0. At (u_0,u_0),
+its pure second derivatives equal -d_a and its mixed derivative
+equals d_a. These identities follow by differentiating the
+diagonal identity and symmetry.
+
+The implicit equation partial_u L_a(u,v(u))=c'(u) with
+v(u_0)=u_0 has a holomorphic solution locally since
+partial_u partial_v L_a=d_a>0. Its derivative at u_0 is
+
+  alpha=v'(u_0)=1-d_c/d_a in (0,1).
+
+Equation (6) gives bounds away from 0 and 1 for fixed h,
+uniformly in the relevant parameters. Use its holomorphic local
+inverse u=u(x), where x=v(u)-u_0. Define the holomorphic function j
+by
+
+  j(v(u)-u_0) = L_a(u,v(u))-c(u).
+
+Differentiating this identity and the implicit equation gives
+j'(x)=partial_v L_a(u(x),u_0+x). In particular j(0)=j'(0)=0
+and j''(0)=d_c/alpha>0. Define
+
+  Phi(x,y)=L_a(u(x),u_0+y)-j(y)-c(u(x)).
+
+Then Phi(x,x)=partial_y Phi(x,x)=0. At the center,
+partial_y^2 Phi(0,0)=-d_a/alpha<0.
+Choose d>0 so that the phase and the diagonal identities
+extend to a neighborhood of the square polydisc |x|,|y|<=4d.
+Writing Phi(x,y)=-(y-x)^2 H(x,y) gives holomorphic H by Taylor
+expansion in y along the diagonal. After shrinking d uniformly,
+on |x|<=3d, |y|<=2d the following bounds hold.
+
+  partial_y Phi=(y-x) kappa(x,y),       |kappa|>=c_1>0,
+  zeta(x,y)=(y-x) sqrt(H(x,y)),
+  Phi=-zeta^2,                        partial_y zeta>c_1
+                                      on the real rectangle.
+
+Here H is uniformly close to its positive center value, so
+the square root is its positive-at-real branch and the displayed
+derivative is positive after shrinking d. We also take
+j(y)>=c_1 y^2 on |y|<=d. The common radius and bounds follow
+from the analytic implicit and inverse function theorems on a
+compact set and the uniform strict inequalities in (6). One
+can take this compact set with eta fixed as in Section 3, then
+decrease eta to obtain the off-arc gap for the chosen d.
+For each center, the region of real u corresponding to
+|x|<=d/2 contains a fixed-radius arc around u_0.
+
+For the actual endpoint tuple z, use the exact analytic
+prefactors
+
+  a_z(x,y)=exp[-T L_a(u(x),u_0+y)] J_z(u(x),u_0+y),
+  b_z(x)=exp[-T L_c(u(x))] C_z(t,u(x)).
+
+Here J_z(u,v) denotes the same-orientation kernel even when used
+with auxiliary angular integration. The order of arguments
+can be reversed because J_z is symmetric. By Section 2 the
+bounds for a_z, 1/a_z, b_z on the indicated polydisc are exp(C_h B)
+and |partial_y log a_z|<=C_h B. These bounds use the whole lengths
+ell_b directly, including length one.
+
+5. Inverting the local integral with exponential accuracy
+
+All integrals in this section use ordinary real dy on I=[-d,d].
+We construct a function D_z(t,u_0+y) supported on this interval
+such that its integral against J_z in the chosen orientation
+reconstructs C_z(t,u) up to a uniform error exponentially
+smaller than exp(-ET/2).
+
+Suppress z in a_z,b_z. On the two-variable polydisc start with
+
+  f_0(x,y) = sqrt(T/pi) b(x) (partial_y zeta(x,y))/a(x,y).
+
+For real |x|<=d/2, the integral of exp(T Phi) a f_0 over I is
+b(x)+O(exp(C_h B-delta T)) for some delta>0. Indeed
+Phi=-zeta^2, the real change of variable zeta is increasing,
+and both endpoints lie at real distance at least c_1 d/2
+from zero. The integral is the ordinary normalized Gaussian
+up to its two exponentially small tails.
+
+For a holomorphic f define
+
+  Q_f(x,y) = [f(x,y)-f(y,y)]/(partial_y Phi(x,y)),
+  R f = partial_y Q_f+(partial_y a/a) Q_f.
+
+The numerator vanishes on x=y, so Q_f extends holomorphically
+through that diagonal. If ||f||_r denotes the supremum on
+|x|<=3d, |y|<=r, for 3d/2<=r<=2d, then
+||Q_f||_r<=C_h||f||_r. To see this, hold y fixed and bound the
+quotient first on |x|=3d, where |x-y|>=d and |kappa|>=c_1.
+Use the maximum principle on the x disk. In particular the
+division uses a fixed separation in x. Cauchy's y estimate on
+a smaller disk yields
+
+  ||R f||_(r') <= C_h[(r-r')^(-1)+B] ||f||_r,
+                 3d/2<=r'<r<=2d.                          (8)
+
+Choose n=floor(epsilon_h T), with epsilon_h>0 sufficiently
+small. For the n steps between radii 2d and 3d/2 use equal
+decrements d/(2n). If B<=beta_h T for sufficiently small
+beta_h>0, (8) implies for 0<=j<=n that
+
+  ||(-1/T)^j R^j f_0||_(3d/2)
+      <= 2^(-j) ||f_0||_2d <= C_h sqrt(T) exp(C_h B) 2^(-j).
+                                                               (9)
+
+Choose constants so this holds whenever n>=1. The finitely
+many remaining values of T will be treated by a larger constant.
+
+The identity f=f(y,y)+(partial_y Phi)Q_f and integration by
+parts give, for real |x|<=d/2,
+
+  integral_I exp(T Phi) a f dy =
+    integral_I exp(T Phi) a f(y,y) dy
+      + (1/T)[exp(T Phi) a Q_f]_(y=-d)^(y=d)
+      - (1/T) integral_I exp(T Phi) a R f dy.
+
+Consequently put
+  d_z(t,y)=sum_(j=0)^(n-1) (-1/T)^j (R^j f_0)(y,y).
+It is bounded on I by C_h sqrt(T) exp(C_h B). Iterating the
+identity verifies
+
+  integral_I exp(T Phi(x,y)) a(x,y) d_z(t,y) dy =
+       b(x)+O(C_h sqrt(T) exp(C_h B-delta_h T))              (10)
+
+for some delta_h>0. In detail, on real I the phase is
+nonpositive. The n-th integrated remainder is bounded with
+(9) by C_h sqrt(T) exp(C_h B) 2^(-n). At the boundary of I,
+Phi<=-(c_1 d/2)^2, and the quotient bound and (9) bound the
+sum of the boundary terms by a geometric series times this
+exponential. This proves (10), including the initial Gaussian
+error, with constants uniform in z, supply, angle and
+orientation.
+
+Set the coefficient in the integral to
+
+  D_z(t,u_0+y) =
+       exp[T L_c(u_0)] exp[-T j(y)] d_z(t,y),   |y|<=d,
+
+and zero elsewhere on that orientation circle. Multiply (10)
+by exp[T L_c(u(x))]. By the definition of Phi, the result is
+the desired integral of D_z(t,v) J_z(v,u). The reconstruction
+error on the central arc is at most
+
+  C_h sqrt(T) exp(-ET/2+C_h B-delta_h T).                    (11)
+
+The same bound, with a smaller delta_h, holds off that arc.
+For the original cross kernel, this follows from the uniform
+gap in Section 3. For the integral, (4) gives the real
+same-orientation bound L_a(u,v)<=-c_2 dist(u,v)^2, since on that
+circle ||N(u)-N(v)||_F^2=4w^2(1-cos(u-v)). On the support of the
+coefficient j(y)>=c_1 y^2. The triangle inequality on the circle
+therefore bounds L_a(u,u_0+y)-j(y) by -c_3 dist(u,u_0)^2.
+The latter distance is bounded below off the central arc.
+If the cross maximum of the given orientation pair is less
+than L_*-eta, use coefficient zero. Its cross kernel satisfies
+(11) directly. In all cases the coefficient obeys the uniform
+pointwise bound C_h sqrt(T) exp(-ET/2+C_h B).
+
+Use one coefficient on each alternative circle. For h<1
+the two circles have opposite nonzero skew part, so every
+off-orientation alternative transfer has L bounded by a
+strictly negative constant depending on h, by (4). Applying
+one circle's coefficient through the other circle's kernel
+therefore contributes only an error of the form (11).
+At h=1 a single circle gives the physical pushforward.
+Multiply the coefficients by the fixed factor converting dy
+to Haar probability on each circle, including the orientation
+weight. The coefficient is measurable in t and v, since on
+the retained compact set the center and local construction
+depend continuously on t in local coordinates and coefficients
+agree under period shifts. The support interval may be taken
+using the unique real displacement from the center of size
+at most d. Its endpoints do not affect integration.
+
+Write J_z^H for the alternative Haar Gram and V_z^H for its
+synthesis map. What has been proved is a simultaneous
+pointwise identity with a bounded remainder,
+
+  C_z(t,u) = integral D_z(t,v) J_z(v,u) dH(v) + R_z(t,u),
+  |D_z(t,v)| <= C_h sqrt(T) exp(-ET/2+C_h B),
+  |R_z(t,u)| <= C_h sqrt(T) exp(-ET/2+C_h B-delta_h T).
+                                                               (12)
+
+Here H is the probability Haar prior and u may be any physical
+alternative label. The two angular variables range independently.
+In particular the approximate factorization for Haar alternative
+prior is C_z=D_z J_z^H+R_z.
+
+6. Spectral consequences for the actual floor
+
+Let the priors be arbitrary. Regard D_z as an operator from
+the Haar alternative label space to the actual null label
+space. Identity (12) in the actual label spaces is
+
+  C_z = X_z V_z+R_z,          X_z=D_z (V_z^H)^*.
+
+Since the trace of V_z^H(V_z^H)^* is the Haar sector mass and
+is at most one, ||X_z||_HS<=||D_z||_HS. If the alternative
+prior is Haar, use C_z=D_z J_z+R_z directly. If it dominates
+kappa_0 H for a fixed kappa_0>0, represent the same integral
+in (12) with coefficient D_z(t,v) (dH/dpi)(v). Its squared
+HS norm relative to the actual priors is at most kappa_0^(-1)
+times the one using dH, so the same argument applies with J_z
+for that prior.
+
+Sum squared HS norms over the 9^B true endpoint tuples. By
+(12), the squared norms of D and X are at most
+C_h(T+1) exp(-ET+C_h B), and the squared norm of R is at most
+that bound times exp(-2 delta_h T), after increasing C_h.
+This uses probability measures and no bound on the number
+of positive mixture eigenvalues. For the true eigenbases the
+contribution of X_z V_z carries the factor sqrt(mu_j).
+Indeed V_z maps its j-th positive label eigenvector to
+sqrt(mu_j) b_j. For D_z J_z the factor is mu_j. Thus the
+squared mass on mu_j<=q is bounded by q or q^2 times the
+corresponding squared HS norm. Restricting further to
+lambda_i+mu_j<=q gives the claim for W_S.
+
+For the literal floor multiply entrywise by
+q/(lambda_i+mu_j+q). This is an HS contraction for the
+remainder. The other factors obey
+
+  q^2 mu_j/(lambda_i+mu_j+q)^2 <= q/4,
+  q mu_j/(lambda_i+mu_j+q) <= q.
+
+The first bound is used for X_z V_z, the second for D_z J_z
+before squaring. The two cases give (1) by the squared norm
+triangle bound, with c_h<=2 delta_h. A larger C_h covers the
+finitely many initial T using W_S,F_S<=exp(-ET) from the
+unweighted bound of Theory #174 and the positive remainder
+term in (1). For optional replacement of E by E_ref, use the
+Theory #174 inequality E_ref<=E+(log b+6 log(b/a)) B/T.
+
+For 0<=s<=s_0 both exp(-T m s) and the residual bound in (1)
+give (2). The same C_h and s_0 apply to all sparse deterministic
+supply sequences, including B=1, with the explicit boundary
+dependence displayed. With both Haar priors, there is a
+matching lower bound for every s>=0,
+
+  F_S(exp(-sT)) >= c_h' (T+1)^(-2) exp[-(E+2s)T-C_h B].     (13)
+
+In fact restrict the two angular integrations for Tr(A_S B_S)
+to arcs of size 1/(T+1) at a maximizing pair and use its own
+orientations. This costs at most a polynomial factor. The real
+log Perron root has uniformly bounded derivatives and the
+normalized power entries are uniformly bounded below, as in
+Section 2. Even one endpoint tuple then supplies the bound
+c_h'(T+1)^(-2) exp(-ET-C_h B) for Tr(A_S B_S). Since
+lambda_i+mu_j+q<=3 for q<=1, each squared cross entry retains
+at least q^2/9. This proves (13) and the exact small-floor
+rate for the Haar experiment.
+
+7. Physical risk integral and a real test
+
+Let q_0=exp(-s_0 T) and let K_S^{>=q_0} be the integral of
+F_S(q) dq/q^2 over q>=q_0. Direct integration term by term gives
+
+  K_S^{>=q_0} =
+     sum_(z,i,j) lambda_i mu_j |<a_i,b_j>|^2
+                       /(lambda_i+mu_j+q_0).                (14)
+
+For Haar alternative prior the bound (1) with m=2, integrated over
+[q_0,1], gives at most C_h(T+1) exp(-ET+C_h B) because
+exp(-c_h T)/q_0<=1. The unweighted cross bound controls q>=1.
+For arbitrary priors m=1 gives the same exponential rate
+upper bound with one extra factor O(T+1) from the integration
+of 1/q on [q_0,1]. With both Haar priors the lower bound for
+Tr(A_S B_S) above and lambda_i+mu_j+q_0<=3 give the matching
+rate E for (14) on B=o(T).
+
+For a concrete test consequence keep the alternative's positive
+spectral part B_hi on mu_j>=q_0, as a subnormalized physical
+operator. Its unsmoothed weighted energy against A_S is at
+most 2 K_S^{>=q_0}, since its retained denominators obey
+lambda_i+mu_j>=q_0. The real binary grouped square-root POVM
+for A_S and B_hi on their joint support has effects
+(A_S+B_hi)^(-1/2) A_S (A_S+B_hi)^(-1/2) and the analogous
+effect for B_hi, with any real completion off this support.
+The inverse square root acts on the joint support. Its
+equal-prior sum of error traces divided by two for A_S and
+B_hi is at most 8 K_S^{>=q_0}. When applied to the actual
+trace-one mixtures, the discarded alternative contributes
+at most Tr(B_S-B_hi)/2 in addition.
+
+For the physical comparison used here, collect synthesis maps
+into W=[U V]. The two error traces for the grouped effects are
+both the squared HS norm of the off-diagonal block of
+sqrt(W^* W). Interpolate from the diagonal Gram D to the joint
+Gram D+Delta along D+t Delta. The derivative of its square root
+solves the Sylvester equation with right side Delta. Its squared
+HS norm is bounded by 2 K/(1-t), since
+(sqrt(x)+sqrt(y))^2>=x+y and D+t Delta>=(1-t)D on the positive
+label supports. Here K is the unsmoothed weighted cross energy.
+Integrating the derivative gives a bound 4 K for the equal-prior
+error. Conversely, any optimum Helstrom null projection P obeys
+
+  lambda_i mu_j |<a_i,b_j>|^2/(lambda_i+mu_j)
+      <= lambda_i |<a_i,(I-P)b_j>|^2
+          + mu_j |<a_i,P b_j>|^2.
+
+Summing and using Bessel gives equal-prior error at least K/2.
+The same comparison applies to the full physical mixtures,
+for which K integrates F_S from zero to infinity. The bounds
+here control (14) and the corresponding retained spectral test.
+The lower-floor part 0<q<q_0 of the full risk integral requires
+a further bound.
+
+Sources and scope
+
+Theory #174, Theorem 13.1 and Proposition 14.1, and its local
+proof.txt and audit.txt in ../mps-small-tilt-physical-overlap-20261201.
+Theorem 13.1 supplies the exact schedule benchmark, quadratic
+floor bound and all-q boundary bound. Proposition 14.1 gives the
+physical test comparison and Haar-to-minimax domination.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L556
+
+../mps-continuous-gram-exponent-frontier/proof.txt, Sections 2-5
+and its independent review. The fixed seven-edge spans and their
+principal angles control the interval near E. The fixed-window
+spectrum estimate is a separate consequence of those spans.
+../mps-weighted-gram-intermediate/proof.txt, Sections 3-6.
+The pilot construction gives a genuine composite test and hence
+a floor bound with exponent s+theta for theta<E.
+../mps-minimax-cross-gram-full-exponent/proof.txt, Sections 1-3.
+This establishes the literal Sylvester floor convention, grouped
+physical test, and the earlier single-length spectral certificate.
+../mps-fixed-contrast-collective-pairwise/proof.txt, Sections 1, 4-5.
+This supplies the physical model, pair exponent and prior design.
+
+Read-only trureturing source D5/S3/Combinatorics/Graph/Pressure/
+MarkovAdditiveGlobal.lean contains the positive Perron-vector
+and exact Doob normalization statements in row convention.
+D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean
+contains the legal-path endpoint transfer identity in its model.
+The present column-convention three-state transfer follows
+directly by summing the actual amplitudes in (3).
+
+D. Perez-Garcia, F. Verstraete, M. M. Wolf and J. I. Cirac,
+Matrix product state representations, Quantum Information and
+Computation 7 (2007), Sections 2.1-2.2 and Theorem 5.
+Their tensor contraction and transfer map give the general MPS
+framework. Formula (3) specifies its mixed transfer and actual
+stationary endpoint factors in this family.
+https://arxiv.org/abs/quant-ph/0608197
+
+Ke Li, Discriminating quantum states: The multiple Chernoff
+distance, Annals of Statistics 44 (2016), Theorem 2 and Sections
+4.2-4.3. The finite testing result charges min-eigenvalue
+weighted overlap across separate hypotheses.
+https://arxiv.org/abs/1508.06624
+
+M. Mosonyi, Z. Szilagyi and M. Weiner, On the error exponents of
+binary state discrimination with composite hypotheses, IEEE
+Transactions on Information Theory 68 (2022), Theorem IV.15.
+Its rank-one equality treats finite collections. Here both
+angle variables remain continuous in the actual physical kernels.
+https://arxiv.org/abs/2011.04645
+
+Sections 3-6 give the curvature comparison, inverse by integration
+by parts, and new tail estimate. The exact replay checks the
+rational estimates in Section 3 and the scalar comparisons for
+the earlier seven-edge bound in Section 2. The interval constants
+here are existence constants for each fixed positive h.

@@ -1,0 +1,33 @@
+## 17. The intermediate denominator band
+
+The full physical energy of Proposition 14.1 is $K_{\mathcal S}=\sum_{z,i,j} w_{zij}/x_{zij}$. Equation (15.1) gives the linear target $E+s$ through $s=c_h$ by $q^m\le q$ on $q\le1$. Integrating that bound as above controls $q\ge q_{\rm hi}=e^{-c_hT}$ at rate at least $E$. For the other end, the earlier seven-edge estimate gives
+
+$$
+ F_{\mathcal S}(q)\le
+ \exp[O_h(B+\log(T+1))]\left(q^2e^{-g(h)T}+q e^{-\gamma T}\right),
+ \qquad \gamma=1/3500>E,\quad 0<g(h)<E/3.
+ \tag{16.3}
+$$
+
+Here $g(h)=-(2\tau/7)\log k(h)$ with $\tau=1/2000$. The number $k(h)\in[1/2,1)$ is the maximum of $1/2$ and the norms of products of the two class-span projectors after removing their intersection in each of the nine normalized seven-edge bridge spaces. For the comparison $g(h)<E/3$, the same-frame normalized bridges have squared distance at most $4r^2h^2$ by the seven-edge estimate. Projecting off their common span intersection and normalizing again costs a factor at most $200$ in squared distance because each projected vector has squared norm at least $1/200$. Thus $k(h)\ge 1-400r^2h^2$ and
+
+$$
+ g(h)\le \frac{2\tau}{7}\frac{400}{1-400r^2}\,r^2h^2
+ <\frac{a}{12b}r^2h^2\le E/3
+$$
+
+by (15.5) and the rational replay. Cutting inside each true block gives $N=\sum_b\lfloor\ell_b/7\rfloor\ge T/7-B$ pieces. Conditional on cut vertices, each frame gives a product of normalized bridges. Each seven-edge bridge has squared mass at least $1/200$ outside the intersection, so the projection onto fewer than $\tau N$ such positions has probability at most $2^{\tau N}(1-1/400)^N\le e^{-N/500}$. In the complementary projection each retained pattern has class-span overlap norm at most $k(h)^{\tau N}$ by tensor products, with orthogonal patterns and tuples. The rank per true endpoint tuple is at most $\binom{T+8}{8}$ since each path amplitude depends on the frame through its nine edge counts. Splitting each overlap through the two projections, use $q^2\lambda_i\mu_j/(x_{zij}+q)^2\le q^2/4$ on the large-count projection and $q^2\lambda_i\mu_j/(x_{zij}+q)^2\le q\lambda_i/4$ on the low-count projection. The product overlap bound and Bessel's inequality give (16.3) for arbitrary independent priors.
+
+Equation (16.3) gives the linear target for $s\ge E-g(h)$. It also controls the integral over $0<q\le q_{\rm lo}=e^{-(E-g(h))T}$ at rate at least $E$. Indeed on $q\le e^{-\gamma T}$ use $F_{\mathcal S}(q)\le q^2 9^B\binom{T+8}{8}/4$ by Bessel. Above that scale integrate (16.3). The $q^2$ term contributes $e^{-ET}$ times the displayed overhead and the $q$ term costs at most $\gamma T e^{-\gamma T}$ times that overhead.
+
+When $c_h<E-g(h)$, the remaining floor band has $c_h<s<E-g(h)$. Its exact contribution is
+
+$$
+ \int_{q_{\rm lo}}^{q_{\rm hi}} F_{\mathcal S}(q)\,\frac{dq}{q^2}
+ =\sum_{z,i,j} w_{zij}\frac{q_{\rm hi}-q_{\rm lo}}
+ {(x_{zij}+q_{\rm lo})(x_{zij}+q_{\rm hi})}.
+ \tag{16.4}
+$$
+
+Equivalently, the remaining task is to bound $\sum_{q_{\rm lo}<x_{zij}<q_{\rm hi}} w_{zij}/x_{zij}$ by $\exp[-ET+o(T)]$. The two resolved integrals control the weighted sums on $x_{zij}\ge q_{\rm hi}$ and $x_{zij}\le q_{\rm lo}$ within a factor of two. On the intermediate denominator band the weight in (16.4) is comparable to $1/x_{zij}$ for fixed positive band width in $s$ and sufficiently large $T$. Another equivalent target is the same weighted estimate for the remainder in (15.7), since the reconstructed term has global weighted squared norm at most $\sum_z\|X_z\|_{\rm HS}^2$ by $\mu_j/x_{zij}\le1$. The existence proof for $c_h$ supplies no comparison $c_h\ge E-g(h)$. Attaining the full fixed-contrast minimax exponent at the pair benchmark still requires control of this contribution. The retained-test estimate (16.2) also keeps the discarded trace term explicit.
+

@@ -761,3 +761,218 @@ For general supplies with $d_*B<sT$, the linear target $E_{\rm ref}+s$ in the ra
 Theorem 13.1 and Proposition 14.1 use the 1 December 2026 proof *Small-floor cross-Gram bounds for the stationary edge MPS* (SHA-256 d2c4ca13977caa2e34410bc1db3f8166b97ccf7f7f0611618eeef02a124100ee) and its independent audit (4cebc98fd51b171f7ec7e3ac92a4cb0d90d9d2b04bd93a6bb65c700f4fd52cd2). The model and the earlier contiguous spectral question come from §§1 and 8 of Theory #145. The deterministic supply convention and the window-density results come from §§9–12 of Theory #156. [Theory #145 §1](https://github.com/the-omega-institute/trureturing-source-theories/blob/b68ee2a553c842aa969ffbecbd3d46a8dec39ca9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#1-the-stationary-physical-model) · [Theory #145 §8](https://github.com/the-omega-institute/trureturing-source-theories/blob/b68ee2a553c842aa969ffbecbd3d46a8dec39ca9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#8-scope-and-provenance-of-the-continuous-frame-release) · [Theory #156 §9](https://github.com/the-omega-institute/trureturing-source-theories/blob/ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#9-complete-edge-readout-under-deterministic-segmentation) · [Theory #156 §12](https://github.com/the-omega-institute/trureturing-source-theories/blob/ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#12-scope-and-provenance-of-the-window-density-extension)
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Linear small-floor gain for sparse supplies
+
+Keep the physical model of §§13–14, with closures $0$ and $h\in(0,1]$ and both full $O(2)$ frame families. The supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ consists of deterministic positive lengths with $T=\sum_b\ell_b$. Under each hypothesis one frame is shared across all true stationary blocks. The two Borel probability priors $\pi_0,\pi_1$ are independent and may depend on the supply. Write $E=E_{\rm pair}(h)>0$. In each true endpoint tuple $z$, use the positive eigenvalues $\lambda_i,\mu_j$ and orthonormal physical eigenvectors $a_i,b_j$ of the actual trace-one mixtures $A_{\mathcal S},B_{\mathcal S}$, with their sector masses. Write $x_{zij}=\lambda_i+\mu_j$ and $w_{zij}=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2$. The common threshold and floor are
+
+$$
+ W_{\mathcal S}(q)=\sum_{x_{zij}\le q}w_{zij},\qquad
+ F_{\mathcal S}(q)=\sum_{z,i,j}w_{zij}\left(\frac q{x_{zij}+q}\right)^2 .
+$$
+
+**Theorem 15.1 (Sparse-supply linear floor gain).** For each fixed $h$ there exist $\beta_h,c_h>0$ and $C_h\ge1$ such that for every $B\le\beta_h T$ and $q>0$,
+
+$$
+ W_{\mathcal S}(q),\ F_{\mathcal S}(q)
+ \ \le C_h(T+1)e^{-ET+C_hB}\bigl(q^m+e^{-c_hT}\bigr).
+ \tag{15.1}
+$$
+
+The bound on $W_{\mathcal S}$ also holds with the larger cutoff $\mu_j\le q$. For arbitrary independent priors, including singular or atomic priors, $m=1$ with constants uniform in both priors. If $\pi_1$ is Haar or dominates $\kappa H$ as a measure for some fixed $\kappa>0$, where $H$ is the physical Haar prior, then $m=2$ with any null prior. Under domination the prefactor may depend on $\kappa$.
+
+Set $s_0(h)=\min(E/3,c_h/2)>0$. For every deterministic sequence with $B=o(T)$, uniformly for $0\le s\le s_0(h)$,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le
+ \exp\bigl[-T(E+ms)+O_h(B+\log(T+1))\bigr].
+ \tag{15.2}
+$$
+
+The upper bounds hold with $E_{\rm ref}=\max(E,E_{\mathcal S})$ in place of $E$ after increasing the coefficient of $B$. For both Haar priors the rate is exact,
+
+$$
+ \log F_{\mathcal S}(e^{-sT})=-T(E+2s)+O_h(B+\log(T+1))
+ \qquad (0\le s\le s_0(h)).
+ \tag{15.3}
+$$
+
+**Proof.** For two real transitions $M,N$ let $G_{ij}=\sqrt{M_{ij}N_{ij}}$ and $L=\log\rho(G)$. In the angular chart of §13, take $p=r/2$, $w=p(1+h)$ and $r=1/75$. At $h=1$ push the alternative orientation labels forward to the one physical circle. Summing products of the true path amplitudes gives the cross kernel
+
+$$
+ C_z(t,u)=\prod_{b=1}^B\frac{(G(M(t),N(u))^{\ell_b})_{z_b}}3
+ = (U_z^{*}V_z)(t,u).
+ \tag{15.4}
+$$
+
+Here $U_z,V_z$ synthesize the physical sector vectors from the probability label spaces. The same formula with two alternative frames gives the alternative Gram kernel $J_z(u,v)$. Each block contributes one stationary factor $1/3$. In the positive right singular bases the entries of $C_z$ are $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. Label zero modes have zero cross entries.
+
+*Transfer estimates.* Put $a=24/25$, $b=79/75$, $d_F=\|M-N\|_F$ and $D=(M+N)/2-G$. Entrywise,
+
+$$
+ D_{ij}=\frac{(M_{ij}-N_{ij})^2}{2(\sqrt{M_{ij}}+\sqrt{N_{ij}})^2}.
+$$
+
+The normalized positive right Perron vector has entries between $a/3$ and $b/(3a)$. Pairing it with the column deficits gives
+
+$$
+ \frac{a}{8b}d_F^2\le 1-\rho(G)\le \frac b{8a^2}d_F^2 .
+ \tag{15.5}
+$$
+
+In particular $L_*=\max L=-E/2$. The normalized transfer in §13 has a uniform gap on the real torus. On a common smaller complex neighborhood the entries of $G^\ell/\rho(G)^\ell$ and their reciprocals and logarithmic first derivatives are uniformly bounded for $\ell\ge1$. Indeed the simple eigenvalue and its projector extend holomorphically. A contour inside the unit circle bounds the remaining powers by $O(\eta^\ell)$ for some $\eta<1$. The projector entries have a positive real lower bound on a shrinking of the strip. Positivity of the finitely many shorter powers and Cauchy's estimate then give the claimed uniform bounds. Thus each kernel in (15.4) has the form $e^{TL}$ times a holomorphic nonvanishing factor with modulus and reciprocal at most $e^{C_hB}$ and logarithmic first derivatives bounded by $C_hB$.
+
+*Curvature near the maximizing cross pairs.* For fixed orientations write $\theta=u-t$. Orthogonality of the symmetric plane matrices and the skew matrix in §13 gives
+
+$$
+ d_F^2\ge r^2h^2+4pw(1-\cos\theta).
+$$
+
+A same-frame pair has distance $rh$. Equation (15.5) and $b^2/a^3<36/25$ place all global maximizing pairs in $d_F<(6/5)rh$. The same strict bound holds when $L\ge L_*-\eta_h$ for sufficiently small $\eta_h>0$. At a critical alternative angle with $d_F\le(6/5)rh$, define $d_c=-\partial_u^2 L(M(t),N(u))$. At the same angle define $d_a$ by taking the second derivative in the second argument of the alternative-to-alternative log transfer at the diagonal, with the same minus sign. We use
+
+$$
+ d_c\ge pw/5,\qquad d_a-d_c\ge (2/5)pwh.
+ \tag{15.6}
+$$
+
+To verify the constants, write $m_0=a/3$ and use Euclidean operator norms on transfer blocks. Direct differentiation of $D$ gives bounds $e_0=(2/5)d_F^2$, $e_1=wd_F$ and $e_2=2w^2+wd_F$ on $D,D',D''$. The derivatives used here are $D'=(1-\sqrt{M/N})N'/2$ and $D''=\sqrt{M/N}(N')^2/(4N)+(1-\sqrt{M/N})N''/2$, entrywise. They use $|1-\sqrt{M/N}|\le |M-N|/(2m_0)$, entries of $N',N''$ bounded by $2w/3$, and their Frobenius norms $\sqrt2\,w$.
+
+In the constant and zero-sum splitting write the blocks of $G$ as $1-d_0,b_0,c_0,A_0$ with $d_0=\mathbf1^{\mathsf T}D\mathbf1/3$. The off-diagonal blocks come from $-D$. We have $\|A_0\|\le2r+e_0$, $\|A_0'\|,\|A_0''\|\le w$ and $\rho\ge1-2e_0$. Thus $R=(\rho I-A_0)^{-1}$ has norm at most $2$. At a critical point $\rho'=0$, so $R'=RA_0'R$ and $R''=2RA_0'RA_0'R+RA_0''R-\rho''R^2$. Differentiating $\rho=1-d_0+b_0Rc_0$ twice gives
+
+$$
+ \bigl|(1+b_0R^2c_0)\rho''+d_0''\bigr|
+ \le 4e_0e_2+4e_1^2+16we_0e_1+(16w^2+4w)e_0^2 .
+$$
+
+Adding $(2e_0+4e_0^2)e_2$ to the right and dividing by $(1-2e_0)(1-4e_0^2)$ gives an upper bound on $|d_c-d_0''|$. This is at most $wd_F/100$. After division by $wd_F$ the bound increases with $d_F,w$, and the exact rational inequality is checked at $d_F=2/125$, $w=1/75$. At $d_F=0$ the off-diagonal terms and their first derivatives vanish.
+
+On the alternative diagonal the same vanishing gives $d_a=\sum_{ij}(N'_{ij})^2/(12N_{ij})$, with $|d_a-w^2/2|\le(3/100)w^2$. In $d_a-d_0''$ the term with $(N')^2$ has magnitude at most $w^2d_F/(24m_0^2)$. The coefficient of $-(N-M)_{ij}N''_{ij}$ differs from $1/4$ by at most $13/1000$. The corresponding Frobenius pairing with that constant coefficient is $w(w-p\cos\theta)/2$. Combining the errors gives
+
+$$
+ \left|(d_a-d_c)-\frac{w(w-p\cos\theta)}2\right|\le wd_F/25.
+$$
+
+Since $d_F\le(6/5)rh$, this yields the second bound of (15.6). Moreover $\cos\theta\ge1-(11/25)h^2/(1+h)\ge39/50$ and $w\le2p$, which yield the first bound. The accompanying rational replay verifies the scalar comparisons.
+
+For each fixed null angle and orientation pair with cross maximum at least $L_*-\eta_h$, the maximizing alternative angle $u_0$ is unique. Two such maxima would lie in a short arc about $t$. The distance $d_F$ between them along that arc is bounded by the maximum of its endpoint values since its square is a constant plus $4pw(1-\cos\theta)$. An interior minimum of $L$ would contradict (15.6). Compactness gives continuous centers and, for any sufficiently small fixed arc about the center, a uniform gap from $L_*$ outside it after decreasing $\eta_h$. The latter follows by taking a convergent sequence of violating pairs tending to a global maximum and using uniqueness.
+
+*Matching the two log transfers.* Write $L_c(u)=L(M(t),N(u))$, $c(u)=L_c(u)-L_c(u_0)$ and $L_a(u,v)=L(N(u),N(v))$ on the chosen alternative circle. Symmetry and $L_a(u,u)=0$ give pure second derivatives $-d_a$ and mixed derivative $d_a$ at $(u_0,u_0)$. The holomorphic implicit equation $\partial_u L_a(u,v(u))=c'(u)$ with $v(u_0)=u_0$ has $v'(u_0)=\alpha=1-d_c/d_a$. Equation (15.6) bounds $\alpha$ away from $0$ and $1$ for fixed $h$. Use the inverse $u=u(x)$ for $x=v(u)-u_0$ and set
+
+$$
+ j(v(u)-u_0)=L_a(u,v(u))-c(u),\qquad
+ \Phi(x,y)=L_a(u(x),u_0+y)-j(y)-c(u(x)).
+$$
+
+The implicit equation gives $j'(x)=\partial_v L_a(u(x),u_0+x)$, so $j(0)=j'(0)=0$ and $j''(0)=d_c/\alpha$. The phase satisfies $\Phi(x,x)=\partial_y\Phi(x,x)=0$ and $\partial_y^2\Phi(0,0)=-d_a/\alpha$. On a fixed small complex polydisc, uniformly over eligible centers, write $\Phi=-(y-x)^2H_0(x,y)=-\zeta(x,y)^2$ with $\zeta=(y-x)\sqrt{H_0}$ and the branch positive for $\sqrt{H_0}$ on real arguments. Take the radii so that on $|x|\le3d,\ |y|\le2d$, the factor in $\partial_y\Phi=(y-x)\kappa_1(x,y)$ is bounded away from zero. On real arguments $\partial_y\zeta$ is positive and bounded away from zero and $j(y)\ge c_1y^2$ for $|y|\le d$. These uniform choices follow from (15.6), holomorphic implicit and inverse function theorems, and compactness. The region $|x|\le d/2$ contains a fixed-radius real arc in $u$.
+
+*Reconstruction by integration by parts.* For each true tuple, put $a_z(x,y)=e^{-TL_a(u(x),u_0+y)}J_z(u(x),u_0+y)$ and $b_z(x)=e^{-TL_c(u(x))}C_z(t,u(x))$. The bounds on the normalized transfer give $|a_z|,|1/a_z|,|b_z|\le e^{C_hB}$ and $|\partial_y a_z/a_z|\le C_hB$. Suppress the tuple subscript in this construction and use ordinary $dy$ on $I=[-d,d]$. Start with $f_0=\sqrt{T/\pi}\,b\,\partial_y\zeta/a$. For real $|x|\le d/2$ the integral of $e^{T\Phi}af_0$ over $I$ is $b(x)+O(e^{C_hB-\delta T})$ for some $\delta>0$. The change of variable $\zeta$ leaves a normalized real Gaussian with both omitted tails at fixed positive distance from its center.
+
+For holomorphic $f$ set
+
+$$
+ Q_f(x,y)=\frac{f(x,y)-f(y,y)}{\partial_y\Phi(x,y)},\qquad
+ \mathcal R f=\partial_y Q_f+(\partial_y a/a)Q_f.
+$$
+
+Division extends holomorphically across $x=y$. In the supremum norms $\|f\|_r$ on $|x|\le3d,\ |y|\le r$, $3d/2\le r\le2d$, the quotient costs a fixed constant by first bounding it at $|x|=3d$, then applying the maximum principle. Cauchy's estimate in $y$ gives
+
+$$
+ \|\mathcal R f\|_{r'}\le C_h\bigl((r-r')^{-1}+B\bigr)\|f\|_r,\qquad 3d/2\le r'<r\le2d.
+$$
+
+Take $n=\lfloor\epsilon_h T\rfloor$, with $\epsilon_h$ and $\beta_h$ small enough. Equal radius decrements $d/(2n)$ give $\|(-1/T)^k\mathcal R^k f_0\|_{3d/2}\le 2^{-k}C_h\sqrt T\,e^{C_hB}$ for $0\le k\le n$. For $n\ge1$ define $d_z(t,y)=\sum_{k=0}^{n-1}(-1/T)^k(\mathcal R^k f_0)(y,y)$. Integration by parts gives
+
+$$
+ \int_I e^{T\Phi}af\,dy
+ =\int_I e^{T\Phi}af(y,y)\,dy
+ +\frac1T[e^{T\Phi}aQ_f]_{-d}^{d}
+ -\frac1T\int_I e^{T\Phi}a\mathcal R f\,dy .
+$$
+
+Iteration shows that integrating $d_z$ against $e^{T\Phi}a$ recovers $b(x)$ up to $C_h\sqrt T\,e^{C_hB-\delta_hT}$ for some $\delta_h>0$. The last integral costs $2^{-n}$ and the boundary terms are a geometric sum times $e^{-T(c_1d/2)^2}$, after allowing a smaller $c_1$.
+
+Multiply by $e^{TL_c(u(x))}$. This reconstructs the cross kernel on the central arc by integrating $J_z(v,u)$ against $e^{TL_c(u_0)}e^{-Tj(y)}d_z(t,y)$ at $v=u_0+y$, supported on $I$. Off this arc the original cross kernel has the uniform gap from $L_*$. For the reconstruction integral, (15.5) gives $L_a(u,v)\le-c_2\operatorname{dist}(u,v)^2$ on the circle, and $j(y)\ge c_1y^2$. It follows that $L_a(u,u_0+y)-j(y)$ is at most $-c_3\operatorname{dist}(u,u_0)^2$ on the support, by the triangle inequality. For orientation pairs with maximum below $L_*-\eta_h$, use zero coefficient. At $h<1$ the alternative circles have opposite nonzero skew parts, so terms integrating across distinct circles have a fixed negative transfer exponent by (15.5). At $h=1$ use the single physical circle. Converting $dy$ to physical Haar probability on each circle gives a measurable coefficient $D_z(t,v)$ and the simultaneous pointwise identity
+
+$$
+ \begin{aligned}
+ C_z(t,u)&=\int D_z(t,v)J_z(v,u)\,dH(v)+R_z(t,u),\\
+ |D_z(t,v)|&\le C_h\sqrt T\,e^{-ET/2+C_hB},\\
+ |R_z(t,u)|&\le C_h\sqrt T\,e^{-ET/2+C_hB-\delta_hT}.
+ \end{aligned}
+ \tag{15.7}
+$$
+
+Measurability follows from continuity in local coordinates on the retained set of centers and the fixed-radius real support. This argument uses the true full block lengths, including length one.
+
+*Spectral bounds.* In the actual label spaces (15.7) gives $C_z=X_zV_z+R_z$ with $`X_z=D_z(V_z^H)^*`$ and $V_z^H$ the Haar synthesis map. The Haar sector mass is at most one, so $\|X_z\|_{\rm HS}\le\|D_z\|_{\rm HS}$. For Haar alternative the identity is $C_z=D_zJ_z+R_z$. If $\pi_1\ge\kappa H$, use $D_z(t,v)(dH/d\pi_1)(v)$ in the integral. Its squared Hilbert–Schmidt norm increases by at most $\kappa^{-1}$ by the Radon–Nikodym bound, and the factorization again uses the actual alternative Gram. Summing squared norms over the $9^B$ true endpoint tuples preserves the scale $C_h(T+1)e^{-ET+C_hB}$ after enlarging $C_h$. The remainder gains a factor $e^{-2\delta_hT}$ from (15.7).
+
+In positive singular bases the reconstructed column carries $\sqrt{\mu_j}$ for $X_zV_z$ and $\mu_j$ for $D_zJ_z$. Thus restricting to $\mu_j\le q$ costs $q$ or $q^2$ in squared norm. For the floor, the inequalities
+
+$$
+ \frac{q^2\mu_j}{(\lambda_i+\mu_j+q)^2}\le q/4,\qquad
+ \frac{q\mu_j}{\lambda_i+\mu_j+q}\le q
+$$
+
+give the same respective powers. The floor is a Hilbert–Schmidt contraction on the remainder. Squaring the norm bound proves (15.1) with $c_h\le2\delta_h$. The unweighted transfer bound of §13 and the positive exponential remainder cover the finitely many initial $T$. Since $ms\le c_h$ on the stated interval, (15.2) follows. The estimate $0\le E_{\rm ref}-E\le(\log b+6\log(b/a))B/T$ in §13 gives the replacement by $E_{\rm ref}$.
+
+For the two-Haar lower bound take two arcs of radius $(T+1)^{-1}$ in the attaining orientations about a global maximizing pair. Their joint Haar mass is at least a constant times $(T+1)^{-2}$. The real Perron log is uniformly Lipschitz and the normalized transfer entries are bounded below. Even one tuple in (15.4) therefore contributes at least $c'_h(T+1)^{-2}e^{-ET-C_hB}$ to $\operatorname{Tr}(A_{\mathcal S}B_{\mathcal S})$. For $q\le1$, each floor factor is at least $q^2/9$ because $x_{zij}+q\le3$. This proves (15.3). The same lower bound up to a prior-dependent constant holds if both priors dominate fixed positive multiples of Haar. $\square$
+
+## 16. Retained-spectrum physical risk
+
+**Proposition 16.1 (Real retained-spectrum binary POVM).** Put $q_0=e^{-s_0T}$ and write
+
+$$
+ K_{\mathcal S}^{\ge q_0}=\int_{q_0}^\infty F_{\mathcal S}(q)\,\frac{dq}{q^2}
+ =\sum_{z,i,j}\frac{w_{zij}}{x_{zij}+q_0}.
+ \tag{16.1}
+$$
+
+On sparse supplies this quantity is at most $\exp[-ET+O_h(B+\log(T+1))]$ for all the priors of Theorem 15.1 and has exact rate $E$ for both Haar priors. In each true sector retain the alternative eigenvalues $\mu_j\ge q_0$, forming the subnormalized physical operator $B_{\rm hi}$. Let $S=A_{\mathcal S}+B_{\rm hi}$. The effects $S^{-1/2}A_{\mathcal S}S^{-1/2}$ and $S^{-1/2}B_{\rm hi}S^{-1/2}$ on the joint support, completed by real binary effects on its orthogonal complement, form a real binary POVM. Its error with equal hypothesis weights on the retained operators is at most $8K_{\mathcal S}^{\ge q_0}$. On the actual trace-one mixtures its error is at most
+
+$$
+ 8K_{\mathcal S}^{\ge q_0}+\tfrac12\operatorname{Tr}(B_{\mathcal S}-B_{\rm hi}).
+ \tag{16.2}
+$$
+
+**Proof.** Integration gives (16.1) termwise. On $[q_0,1]$ use (15.1). For $m=2$ the first term integrates at constant cost and for $m=1$ it costs at most $s_0T$. The exponential remainder costs at most $e^{-c_hT}/q_0\le1$. For $q\ge1$ use the unweighted transfer bound. With both Haar priors, $x_{zij}+q_0\le3$ and the overlap lower bound in the theorem give the matching exponent. For a retained eigenvalue $x_{zij}\ge q_0$, so its unsmoothed weight $w_{zij}/x_{zij}$ is at most $2w_{zij}/(x_{zij}+q_0)$. Proposition 14.1's grouped square-root estimate applies to subnormalized operators as well. In its proof the two off-diagonal Gram blocks give the same Hilbert–Schmidt contribution and interpolation of the square root costs at most $4K(A_{\mathcal S},B_{\rm hi})$ in equal-weight error. The two effects are real because the physical mixtures, spectral projections and inverse square root on the joint support are real. The discarded alternative contributes at most half its trace to the full error. $\square$
+
+## 17. The intermediate denominator band
+
+The full physical energy of Proposition 14.1 is $K_{\mathcal S}=\sum_{z,i,j} w_{zij}/x_{zij}$. Equation (15.1) gives the linear target $E+s$ through $s=c_h$ by $q^m\le q$ on $q\le1$. Integrating that bound as above controls $q\ge q_{\rm hi}=e^{-c_hT}$ at rate at least $E$. For the other end, the earlier seven-edge estimate gives
+
+$$
+ F_{\mathcal S}(q)\le
+ \exp[O_h(B+\log(T+1))]\left(q^2e^{-g(h)T}+q e^{-\gamma T}\right),
+ \qquad \gamma=1/3500>E,\quad 0<g(h)<E/3.
+ \tag{16.3}
+$$
+
+Here $g(h)=-(2\tau/7)\log k(h)$ with $\tau=1/2000$. The number $k(h)\in[1/2,1)$ is the maximum of $1/2$ and the norms of products of the two class-span projectors after removing their intersection in each of the nine normalized seven-edge bridge spaces. For the comparison $g(h)<E/3$, the same-frame normalized bridges have squared distance at most $4r^2h^2$ by the seven-edge estimate. Projecting off their common span intersection and normalizing again costs a factor at most $200$ in squared distance because each projected vector has squared norm at least $1/200$. Thus $k(h)\ge 1-400r^2h^2$ and
+
+$$
+ g(h)\le \frac{2\tau}{7}\frac{400}{1-400r^2}\,r^2h^2
+ <\frac{a}{12b}r^2h^2\le E/3
+$$
+
+by (15.5) and the rational replay. Cutting inside each true block gives $N=\sum_b\lfloor\ell_b/7\rfloor\ge T/7-B$ pieces. Conditional on cut vertices, each frame gives a product of normalized bridges. Each seven-edge bridge has squared mass at least $1/200$ outside the intersection, so the projection onto fewer than $\tau N$ such positions has probability at most $2^{\tau N}(1-1/400)^N\le e^{-N/500}$. In the complementary projection each retained pattern has class-span overlap norm at most $k(h)^{\tau N}$ by tensor products, with orthogonal patterns and tuples. The rank per true endpoint tuple is at most $\binom{T+8}{8}$ since each path amplitude depends on the frame through its nine edge counts. Splitting each overlap through the two projections, use $q^2\lambda_i\mu_j/(x_{zij}+q)^2\le q^2/4$ on the large-count projection and $q^2\lambda_i\mu_j/(x_{zij}+q)^2\le q\lambda_i/4$ on the low-count projection. The product overlap bound and Bessel's inequality give (16.3) for arbitrary independent priors.
+
+Equation (16.3) gives the linear target for $s\ge E-g(h)$. It also controls the integral over $0<q\le q_{\rm lo}=e^{-(E-g(h))T}$ at rate at least $E$. Indeed on $q\le e^{-\gamma T}$ use $F_{\mathcal S}(q)\le q^2 9^B\binom{T+8}{8}/4$ by Bessel. Above that scale integrate (16.3). The $q^2$ term contributes $e^{-ET}$ times the displayed overhead and the $q$ term costs at most $\gamma T e^{-\gamma T}$ times that overhead.
+
+When $c_h<E-g(h)$, the remaining floor band has $c_h<s<E-g(h)$. Its exact contribution is
+
+$$
+ \int_{q_{\rm lo}}^{q_{\rm hi}} F_{\mathcal S}(q)\,\frac{dq}{q^2}
+ =\sum_{z,i,j} w_{zij}\frac{q_{\rm hi}-q_{\rm lo}}
+ {(x_{zij}+q_{\rm lo})(x_{zij}+q_{\rm hi})}.
+ \tag{16.4}
+$$
+
+Equivalently, the remaining task is to bound $\sum_{q_{\rm lo}<x_{zij}<q_{\rm hi}} w_{zij}/x_{zij}$ by $\exp[-ET+o(T)]$. The two resolved integrals control the weighted sums on $x_{zij}\ge q_{\rm hi}$ and $x_{zij}\le q_{\rm lo}$ within a factor of two. On the intermediate denominator band the weight in (16.4) is comparable to $1/x_{zij}$ for fixed positive band width in $s$ and sufficiently large $T$. Another equivalent target is the same weighted estimate for the remainder in (15.7), since the reconstructed term has global weighted squared norm at most $\sum_z\|X_z\|_{\rm HS}^2$ by $\mu_j/x_{zij}\le1$. The existence proof for $c_h$ supplies no comparison $c_h\ge E-g(h)$. Attaining the full fixed-contrast minimax exponent at the pair benchmark still requires control of this contribution. The retained-test estimate (16.2) also keeps the discarded trace term explicit.
+
+## 18. Provenance and verification
+
+The analytic reconstruction, sparse-supply theorem and retained-spectrum test use the 2 December 2026 proof *The linear small-floor gain for the stationary O(2) edge MPS*. The independent audit checks the transfer with actual endpoint masses, both prior bounds, the physical test and the remaining denominator range. The replay checks the rational curvature and earlier fixed-window scalar inequalities. The earlier seven-edge result is recorded in *Continuous-frame stationary edge MPS*, §§2–5, and its scalar comparison and sparse extension are traced in the audit. [Proof](../mps-sparse-small-tilt-20261202/proof.txt) · [Independent audit](../mps-sparse-small-tilt-20261202/audit.txt) · [Rational replay](../mps-sparse-small-tilt-20261202/replay.py)
+
+The segmented supply model comes from §§9–12, and the all-schedule quadratic floor and physical comparison come from Theorem 13.1 and Proposition 14.1. [Theory #156](https://github.com/the-omega-institute/trureturing-source-theories/pull/156) · [Theory #174](https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L556)
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,9 @@
+## 15. Linear small-floor gain for sparse supplies
+
+Keep the physical model of §§13–14, with closures $0$ and $h\in(0,1]$ and both full $O(2)$ frame families. The supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ consists of deterministic positive lengths with $T=\sum_b\ell_b$. Under each hypothesis one frame is shared across all true stationary blocks. The two Borel probability priors $\pi_0,\pi_1$ are independent and may depend on the supply. Write $E=E_{\rm pair}(h)>0$. In each true endpoint tuple $z$, use the positive eigenvalues $\lambda_i,\mu_j$ and orthonormal physical eigenvectors $a_i,b_j$ of the actual trace-one mixtures $A_{\mathcal S},B_{\mathcal S}$, with their sector masses. Write $x_{zij}=\lambda_i+\mu_j$ and $w_{zij}=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2$. The common threshold and floor are
+
+$$
+ W_{\mathcal S}(q)=\sum_{x_{zij}\le q}w_{zij},\qquad
+ F_{\mathcal S}(q)=\sum_{z,i,j}w_{zij}\left(\frac q{x_{zij}+q}\right)^2 .
+$$
+

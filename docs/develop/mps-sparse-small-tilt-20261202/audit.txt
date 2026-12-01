@@ -1,0 +1,378 @@
+Independent audit of the sparse stationary edge-MPS linear floor bound
+2026-12-02
+
+Theorem (1), its uniform interval (2), the exact two-Haar floor rate,
+and the truncated physical risk claim check out. The argument establishes
+the linear gain for every fixed h in (0,1] and every deterministic supply
+with B=o(T). The full risk still requires a weighted estimate at
+intermediate denominator scales. Section 6 below specifies those scales.
+
+1. Literal trace-one experiment
+
+The original tensor is sqrt(M_ij)|i><j| in column convention. In a
+length-ell endpoint sector (i,j), the squared norm is (M^ell)_ij/3.
+The cross inner product is (G(M,N)^ell)_ij/3, with G_ij=sqrt(M_ij N_ij),
+by summing actual paths from j to i. Thus a true tuple z has cross
+kernel C_z(t,u)=product_b [(G(M(t),N(u))^ell_b)_(z_b)/3]. The stationary
+factor is 3^(-B/2) per physical tuple vector. Summing squared norms over
+the true tuples gives one for each frame. Mixing the products over one
+frame in each class gives trace-one A_S and B_S with sectors U_z U_z*
+and V_z V_z*. The two label variables have product measure
+pi_0(dt) pi_1(du). This construction preserves the shared frame across
+all blocks under each hypothesis.
+
+On the positive right singular bases, U_z and V_z take their label
+eigenvectors to sqrt(lambda_i)a_i and sqrt(mu_j)b_j. Consequently
+C_z=U_z*V_z has entries C_ij=sqrt(lambda_i mu_j)<a_i,b_j>. Components
+from the zero label eigenspaces vanish. The eigenvalues are those of
+the physical mixture sectors with their actual masses. With
+x=lambda_i+mu_j and w=|C_ij|^2 the physical floor is
+
+    F_S(q) = sum_(z,i,j) w q^2/(x+q)^2.
+
+It uses one literal q for the entire experiment. The denominator
+cutoff W_S(q) sums the same w over x<=q. Equivalently the floor is a
+Hilbert-Schmidt multiplier on the cross Gram, with no sector
+renormalization. These are Theory #174 (13.1) and (13.4).
+
+2. Within-class Gram and curvature
+
+Let x_F=||M-N||_F and D=(M+N)/2-G. Its entries are
+(M_ij-N_ij)^2/[2(sqrt(M_ij)+sqrt(N_ij))^2]. The normalized right
+Perron vector of G has coordinates between a/3 and b/(3a).
+Weighting the column deficits gives
+
+    (a/(8b)) x_F^2 <= 1-rho(G) <= (b/(8a^2)) x_F^2.
+
+The same estimate applies within a class. In a single alternative
+orientation, x_F^2=4w_a^2(1-cos(u-v)) with w_a=r(1+h)/2. Since
+a<=rho(G)<=1, it follows that -C_h dist(u,v)^2 <= L_a(u,v) <=
+-c_h' dist(u,v)^2 with positive constants. The real Doob bounds from
+#174 give (a/b)^3/3 <= (G^ell)_ij/rho(G)^ell <= (b/a)^3/3 uniformly
+for ell>=1. Including the stationary factors, the real within-class
+kernel is bounded below by exp[-C_h B-C_h T dist(u,v)^2] and above by
+exp[C_h B-c_h' T dist(u,v)^2] on a single circle. Its diagonal is
+the physical sector mass, between (a/9)^B and (b/9)^B. The identical
+argument holds for the null circle with radius r/2. For h<1, opposing
+alternative orientations have Frobenius distance at least
+sqrt(2)r(1-h) from their skew difference. Their mixed transfer rate
+has a fixed negative upper bound. At h=1 the two alternative charts
+have the same physical image and Haar pushes forward to one circle.
+
+The within-class pointwise lower bound gives a lower bound of
+c_h'(T+1)^(-1/2) exp(-C_h B) on the largest Haar sector eigenvalue,
+by testing the Gram on a normalized constant on one orientation
+and integrating over pairs within (T+1)^(-1/2). The smallest positive
+sector eigenvalue can be arbitrarily small over the allowed priors.
+Already at length two there is an endpoint with linearly independent
+bridges for two distinct transitions, by the original source's
+two-edge bridge rigidity. Appending the same terminal loops to those
+paths preserves their different component ratios for any longer
+single block. A prior assigning weights 1-epsilon and epsilon to
+those frames has a positive smaller eigenvalue at most epsilon times
+the squared norm of the second vector. Test the Rayleigh quotient
+on the direction orthogonal to the first vector in the joint span.
+
+For a Haar lower-density prior, integrating the rank-one quadratic
+forms gives the physical Loewner lower bound V_pi V_pi* >= kappa
+V_H V_H*. Separately, #174's pointwise frame-state domination by
+O_h(T+1) times the Haar mixture applies to all these schedules. On
+each fixed orientation the square roots of the transition Laurent
+polynomials lift to meromorphic functions on a fixed compact
+algebraic curve. In a sector, a frame amplitude paired against any
+test vector has pole orders O(T) on that curve since every word
+uses exactly T edges. The Green-function collar bound in #174
+therefore gives an angular derivative at most O_h(T+1) times the
+real supremum of the amplitude. An arc of length c_h'/(T+1)
+around a maximizer retains at least half this amplitude. Integrating
+its square, accounting for the orientation weight and summing the
+sectors gives the stated domination in physical quadratic forms.
+
+The cross maximum L_*=-E/2 is negative. A common-frame pair has
+x_F=rh, and for every cross pair
+x_F^2>=r^2h^2+4p w_a(1-cos(u-t)), with p=r/2. Comparing deficits
+places every maximizing pair strictly inside x_F<(6/5)rh since
+b^2/a^3<36/25. Compactness gives the same strict band for sufficiently
+near-maximizing pairs. At a critical point in the band, write
+d_c=-partial_u^2 L(M,N(u)) and d_a=-partial_v^2 L(N(u),N(v)) at v=u.
+The claimed bounds are d_c>=p w_a/5 and d_a-d_c>=(2/5)p w_a h.
+
+The entry band and derivative bounds give
+e_0=(2/5)x_F^2, e_1=w_a x_F and e_2=2w_a^2+w_a x_F as bounds for
+||D||, ||D'|| and ||D''||. In the constant/perpendicular decomposition
+of G, with lower block A_0 and off-diagonals b_0,c_0,
+rho=1-d_0+b_0 R c_0, R=(rho I-A_0)^(-1) and d_0=1^t D 1/3.
+Here ||R||<=2 and ||A_0'||,||A_0''||<=w_a. Differentiating twice at
+rho'=0 yields 4e_0e_2, 4e_1^2, 16w_a e_0e_1 and (16w_a^2+4w_a)e_0^2
+as the four terms in (7)'s numerator before normalization. The factors
+rho and 1+b_0R^2 c_0 have lower bounds 1-2e_0 and 1-4e_0^2. The
+replay's rational bound at x_F=2/125 and w_a=1/75 bounds the
+normalized error by w_a x_F/100 throughout the band.
+
+On the same-class diagonal, D=D'=0, so
+d_a=sum_ij (N'_ij)^2/(12N_ij) and |d_a-w_a^2/2|<=0.03w_a^2.
+In the difference d_a-d_0'', the pairing with N'' has coefficient
+1/[6 sqrt(N_ij)(sqrt(M_ij)+sqrt(N_ij))]. Its deviation from 1/4
+is bounded by 13/1000 using the two entry-band endpoints. The other
+term is bounded by w_a^2 x_F/(24(a/3)^2). Combining these estimates
+gives an error at most w_a x_F/25 about
+w_a(w_a-p cos(u-t))/2 for d_a-d_c. Together with cos(u-t)>=39/50
+and x_F<=(12/5)p h this gives both claimed curvature margins.
+
+For a fixed null angle and pair of orientations, two maxima in
+the near-maximizer band would lie in the short arc around t. Between
+them x_F cannot exceed its endpoint maximum, by its explicit cosine
+formula. An intervening minimum or a constant interval would violate
+the curvature bound at a critical point. This proves uniqueness on
+each retained chart, and compactness gives a uniform rate gap off a
+fixed neighborhood of its center after decreasing the near-maximum
+tolerance. The curvature bounds permit uniform analytic neighborhoods
+for each fixed h.
+
+3. Reconstruction and schedule uniformity
+
+The complex extension is valid on a common strip because the entrywise
+square roots have positive real branches and the normalized Perron
+eigenvalue is uniformly isolated by the real Doob contraction.
+Resolvent contours separate the holomorphic Perron projector from
+the remaining powers, which decay uniformly as eta^ell, eta<1.
+Positive projector entries and the finitely many short powers give
+a lower modulus bound on a smaller strip for every normalized power
+entry. Cauchy bounds its logarithmic derivatives there. Products over
+the true blocks therefore cost exp(O_h(B)) in the prefactors and
+O_h(B) in their logarithmic derivatives. This includes ell=1.
+
+Let u_0 be the unique relevant cross maximum. The stationary-phase
+matching equation partial_u L_a(u,v(u))=c'(u), with c(u) the cross
+phase centered at u_0, defines v with derivative
+alpha=1-d_c/d_a in (0,1) at u_0. The uniform curvature margins bound
+alpha away from both endpoints for fixed h. With x=v(u)-u_0,
+the defining identity for j gives j''(0)=d_c/alpha>0. For
+Phi(x,y)=L_a(u(x),u_0+y)-j(y)-c(u(x)), both Phi and partial_y Phi
+vanish at y=x. At the center partial_y^2 Phi=-d_a/alpha. Hence
+Phi=-(y-x)^2 H(x,y) with H holomorphic and close to a positive
+constant on the local polydisc. This gives the real increasing
+Gaussian change of variable and a quadratic lower bound for j.
+
+The proof's f_0 cancels the analytic within-class prefactor, leaving
+the normalized Gaussian times the cross prefactor. The quotient
+Q_f=(f(x,y)-f(y,y))/partial_y Phi has a uniform supremum bound by the
+maximum principle in x with |x|=3d and |y|<=2d. Only the y radius is
+spent in differentiating Q_f. Thus n equal radius decrements bound
+each R/T step by C_h(n/T+B/T). Taking n=floor(epsilon_h T) and
+B<=beta_h T gives a bound of 1/2 per step. Integration by parts
+telescopes to the diagonal coefficient values evaluated at (y,y)
+inside the y integral. The last integrated
+remainder is exponentially small by 2^(-n), and the two endpoints
+have a fixed Gaussian gap, so their summed terms are exponentially
+small as well. Off the reconstruction arc, the within-class Gaussian
+upper bound and the quadratic cost j suppress the reconstructed
+integral. The cross kernel is suppressed there by the off-arc gap.
+The off-orientation pieces for h<1 cost another fixed exponential.
+
+The resulting pointwise identity (12) therefore holds on the full
+physical label product, with coefficient D and remainder R obeying
+
+    |D_z(t,v)| <= C_h sqrt(T) exp(-ET/2+C_h B),
+    |R_z(t,u)| <= C_h sqrt(T) exp(-ET/2+C_h B-delta_h T).
+
+The reconstruction integrates in a fixed Haar probability measure.
+The center depends continuously on retained t within each chart.
+Local shifts agree by periodicity, and a coefficient set to zero
+outside the retained t region is measurable. Summing squared
+Hilbert-Schmidt norms over all 9^B true tuples adds an exp(O(B))
+cost. No convergence of the lengths or their empirical profile is
+used. Every B=o(T) sequence eventually enters the same B<=beta_h T
+regime. The constants and the small-floor interval are fixed-h
+existence constants. The proof gives no quantitative lower bound on
+the interval size as h varies, and treating h=1 separately is essential
+to this argument because the off-orientation gap can shrink as h
+approaches 1 from below.
+
+4. Priors, cutoff, and exact Haar rate
+
+The auxiliary Haar synthesis V_z^H gives C_z=X_z V_z+R_z in the
+actual label spaces, with X_z=D_z(V_z^H)* and ||X_z||_HS<=||D_z||_HS
+because the Haar sector mass is at most one. This works for every
+pair of Borel probability priors, including singular or atomic priors
+and supply-dependent choices. It gives m=1 with constants independent
+of both. In the positive label basis X_z V_z carries sqrt(mu_j).
+Restricting to mu_j<=q costs q in squared norm. The floor satisfies
+q^2 mu_j/(lambda_i+mu_j+q)^2<=q/4. The stronger cutoff by mu_j alone
+therefore implies the cutoff with lambda_i+mu_j<=q.
+
+For pi_1=H, the identity is C_z=D_z J_z+R_z with J_z=V_z*V_z. The
+spectral factor is mu_j, hence the squared cost is q^2 on the cutoff
+and the floor has cost at most q^2 since q mu_j/(lambda_i+mu_j+q)<=q.
+For pi_1>=kappa H as measures, replace the coefficient in the
+integral by D_z dH/dpi_1. The squared Hilbert-Schmidt bound increases
+by at most kappa^(-1). This also permits supply-dependent priors with
+a common fixed kappa>0. In both m=2 cases pi_0 remains arbitrary.
+The exponent constants can be kept while allowing the prefactor to
+depend on kappa. Asserting only full support would not justify the
+Radon-Nikodym bound.
+
+The remainder multiplier has norm at most one. Squaring and summing
+gives the two bounds of (1) with c_h<=2delta_h. The finitely many
+initial T are absorbed uniformly over q and the priors using the
+positive remainder term and the unweighted transfer bound. With
+q=e^(-sT), m s<=c_h for both m on 0<=s<=s_0=min(E/3,c_h/2). This
+gives the stated O_h(B+log(T+1)) uniformly in s, even for varying s
+in that interval. For the fixed lower-density extension the implicit
+constant may also depend on kappa. Since E_ref-E is between zero and
+(log b+6 log(b/a)) B/T by #174, substituting E_ref changes only the
+coefficient of B.
+
+For both Haar priors, take arcs of radius (T+1)^(-1) around a global
+maximizing pair with its attaining orientations. Their joint Haar
+mass is at least a fixed times (T+1)^(-2). Uniform bounds on the
+derivatives of L and the normalized transfer entries yield
+Tr(A_S B_S)>=c_h''(T+1)^(-2) exp(-ET-C_h B), using even one tuple.
+For q<=1, x+q<=3 and F_S(q)>=q^2 Tr(A_S B_S)/9. It follows that
+log F_S(e^(-sT))=-(E+2s)T+O_h(B+log(T+1)) on the common interval.
+The upper factor of two uses Haar domination on the alternative
+alone. The matching lower bound uses mass near both maximizing
+angles. In particular equality is certified for both Haar priors,
+and also if both priors dominate fixed positive multiples of Haar.
+The lower bound is for F_S. A matching rate for the sharp cutoff W_S
+does not follow from it.
+
+5. Physical risk and the retained-spectrum test
+
+Termwise integration gives
+
+    K_S = sum w/x = integral_0^infinity F_S(q) dq/q^2,
+    K_S^{>=q0} = sum w/(x+q0),
+    K_S-K_S^{>=q0} = sum w q0/[x(x+q0)].
+
+The optimal equal-prior physical Bayes error lies between K_S/2 and
+4 K_S. For the lower bound, split <a_i,b_j> through the null effect
+P and I-P, use weighted Cauchy-Schwarz and then Bessel. For the upper
+bound, the off-diagonal block of sqrt([U V]*[U V]) gives the error of
+the grouped real square-root POVM. Interpolating the joint label Gram
+from its diagonal blocks bounds the squared Hilbert-Schmidt derivative
+by 2K_S/(1-t). This follows by solving the Sylvester equation in the
+current eigenbasis and using the operator order of left plus right
+multiplication. Integrating gives a squared norm bound 8K_S, with two
+equal off-diagonal block contributions. The argument holds for the
+retained subnormalized operators with the same conventions.
+
+For q0=e^(-s_0 T), integrating (1) on [q0,1] costs at most a factor
+O_h(T+1) in addition to its prefactor for m=1, and a constant for
+m=2. The residual contributes exp(-c_h T)/q0<=1 and the unweighted
+bound controls q>=1. The two-Haar overlap lower bound and x+q0<=3
+give exact exponent E for K_S^{>=q0}. For B_hi retaining mu_j>=q0,
+the retained x satisfy x>=q0, hence K(A_S,B_hi)<=2K_S^{>=q0}. The
+real square-root test for these two operators has retained equal-prior
+error at most 8K_S^{>=q0}. Its error on the actual trace-one mixtures
+is bounded by this plus Tr(B_S-B_hi)/2. The rank bound gives only
+Tr(B_S-B_hi)<=exp[-s_0 T+O_h(B+log(T+1))] by this argument, with
+s_0<=E/3.
+
+6. Remaining intermediate scales and source comparison
+
+Equation (1) itself gives the linear target E+s up to s<=c_h since
+q^m<=q for q<=1. It certifies the two-Haar equality up to s<=c_h/2,
+with no E/3 cap needed in this deduction from (1). The explicitly
+stated common interval is the conservative s_0 in section 1 of the
+supplier. The rate E for K_S^{>=exp(-c_h T)} also follows directly
+by the integration in section 5.
+
+The earlier seven-edge proof gives
+
+    F_S(q) <= exp[O_h(B+log(T+1))]
+               (q^2 exp(-g(h)T)+q exp(-gamma T)),
+    gamma=1/3500 > E,   0<g(h)<E/3.
+
+There are sum_b floor(ell_b/7)>=T/7-B windows, and the endpoint and
+rank overheads are subexponential. The rank per true tuple is at
+most binom(T+8,8) in each class because the angle dependence of all
+legal words factors through their nine edge counts. The seven-edge
+projection estimates use the full class spans and bounds for each
+frame, so their upper bounds also apply to arbitrary priors. This
+gives the target E+s for s>=E-g(h). It also bounds the integral over
+0<q<=exp[-(E-g(h))T] at rate at least E. To see this directly, use
+F_S(q)<=q^2 9^B binom(T+8,8)/4 by Bessel for q<=exp(-gamma T).
+Above that cutoff integrate the displayed two-term bound. Its first
+term gives exp(-ET+O_h(B+log(T+1))) and the second adds at most a
+factor gamma T to exp(-gamma T+O_h(B+log(T+1))).
+
+Thus the two usable ends leave c_h<s<E-g(h) when c_h<E-g(h), or
+s_0<s<E-g(h) if using only the stated interval. No lower bound
+c_h>=E-g(h) is established. Put q_lo=exp[-(E-g(h))T] and
+q_hi=exp(-c_h T), assuming the unresolved band is nonempty. The exact
+remaining integral to bound at rate E is
+
+    integral_(q_lo)^(q_hi) F_S(q) dq/q^2
+      = sum w (q_hi-q_lo)/[(x+q_lo)(x+q_hi)].
+
+Equivalently it suffices to bound the weighted spectral sum sum w/x
+on q_lo<x<q_hi, with boundary equality assignable to either
+adjacent band. For x>=q_hi the estimates on K_S^{>=q_hi} bound
+sum w/x there by twice that quantity. For x<=q_lo the small-q
+integral bounds sum w/x there by twice that integral. Inside the band
+the exact integral weight is comparable to 1/x for any fixed
+nonempty width in s as T grows. Another equivalent formulation uses
+the supplier's approximation C_z=L_z+R_z in the actual positive
+Gram bases. The term L_z=X_z V_z has weighted squared norm
+sum |(L_z)_ij|^2/x<=sum ||X_z||_HS^2 because mu_j/x<=1. In the
+Haar case L_z=D_z J_z gives the same by mu_j^2/x<=mu_j<=1.
+Thus the remaining estimate is the weighted squared norm of R,
+sum |(R_z)_ij|^2/x<=exp[-ET+o(T)]. Its unweighted exponential
+remainder bound is insufficient by itself when x<<exp(-c_h T).
+
+Theory #145 sections 1 and 8 give the original physical model and
+ask for cumulative cross energy of rate E+s at every fixed 0<s<E
+for one contiguous block. The original fixed-contrast proof, section
+4, equations (10)-(11), derives the same criterion from the weighted
+energy and the polynomial rank. Replacing its rank by
+9^B binom(T+8,8) extends that criterion to B=o(T). Necessity follows
+from K_S>=W_S(e^(-sT)) e^(sT). Sufficiency follows by a finite mesh
+in s and the rank bound on the last, smallest-denominator band.
+The #156 supply convention is the same. Its window-density theorem
+concerns a different risk comparison with physical edge readout.
+
+Theory #174, Theorem 13.1, gives E_ref+s^2/(2048 A(h)^4) up to E/3
+for every supply and arbitrary priors, with prefactor
+C_h(1+s^(-4))(T+1)^8. Its separate boundary estimate gives the
+linear target when d_* B>=sT. For B=o(T) that condition cannot reach
+a fixed s>0 asymptotically, while the quadratic increment falls
+short of the linear target. Proposition 14.1 gives the physical
+Bayes and full-Haar minimax comparisons. The new reconstruction
+improves the sparse-supply small-s end and raises the truncated
+Haar risk exponent to E. Pairwise attainment and the full fixed-h
+minimax rate still require the weighted bound on the intermediate
+band. The earlier pilot exponent s+theta with theta<E does not
+fill it.
+
+7. Verification record
+
+python3 -B ../mps-sparse-small-tilt-linear-20261202/replay.py exited
+zero with “All rational curvature and fixed-window checks passed.”
+The script checks rational inequalities for the Schur and curvature
+estimates and the earlier window bound. The analytic reconstruction
+and prior and risk arguments were audited separately in sections 1–6.
+An independent explicit path enumeration and sector diagonalization
+with unequal atomic weights on supplies (3), (1,2,3), and (2,1), at
+h=0.37, 0.72, and 1, reproduced the transfer entries to 1.4e-17,
+both unit traces, the physical/label floor and integral weights, and
+the bounds K_S/2 <= Helstrom error <= grouped error <= 4K_S.
+
+Audited files
+../mps-sparse-small-tilt-linear-20261202/proof.txt
+SHA-256 635ad5f5e845be4cb2bd6fc87dfaf3f9eeec64403baa8e7e657062b5269bb1d2
+../mps-sparse-small-tilt-linear-20261202/replay.py
+SHA-256 f863152a6b652b048a813283242cd33e307f6ff60bb38c5e671c023decffe354
+
+Published and original sources checked
+Theory #174, merge b53351533dd1aed9e6c0736bab062b83d4cc35f5, sections 13–14.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L556
+Theory #145, merge b68ee2a553c842aa969ffbecbd3d46a8dec39ca9, sections 1, 2 and 8.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/b68ee2a553c842aa969ffbecbd3d46a8dec39ca9/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L303
+Theory #156, merge ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574, sections 9 and 12.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/ec5d1cd3bd40eeaf4d2b031e684cddb8047c5574/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L312
+../mps-fixed-contrast-collective-pairwise/proof.txt, sections 1 and 4–5.
+../mps-small-tilt-physical-overlap-20261201/proof.txt, sections 2–7,
+and audit.txt. Their SHA-256 digests match the pinned #174 provenance.
+../mps-continuous-gram-exponent-frontier/proof.txt, sections 2–5.
+../mps-weighted-gram-intermediate/proof.txt, sections 5–6.

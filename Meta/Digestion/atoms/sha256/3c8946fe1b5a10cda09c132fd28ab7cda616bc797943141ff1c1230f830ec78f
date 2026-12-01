@@ -1,0 +1,6 @@
+## 18. Provenance and verification
+
+The analytic reconstruction, sparse-supply theorem and retained-spectrum test use the 2 December 2026 proof *The linear small-floor gain for the stationary O(2) edge MPS*. The independent audit checks the transfer with actual endpoint masses, both prior bounds, the physical test and the remaining denominator range. The replay checks the rational curvature and earlier fixed-window scalar inequalities. The earlier seven-edge result is recorded in *Continuous-frame stationary edge MPS*, §§2–5, and its scalar comparison and sparse extension are traced in the audit. [Proof](../mps-sparse-small-tilt-20261202/proof.txt) · [Independent audit](../mps-sparse-small-tilt-20261202/audit.txt) · [Rational replay](../mps-sparse-small-tilt-20261202/replay.py)
+
+The segmented supply model comes from §§9–12, and the all-schedule quadratic floor and physical comparison come from Theorem 13.1 and Proposition 14.1. [Theory #156](https://github.com/the-omega-institute/trureturing-source-theories/pull/156) · [Theory #174](https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L556)
+
