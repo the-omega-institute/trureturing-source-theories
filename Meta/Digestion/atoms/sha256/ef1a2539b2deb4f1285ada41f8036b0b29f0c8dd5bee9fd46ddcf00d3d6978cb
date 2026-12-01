@@ -1,0 +1,29 @@
+### B.1. Paired kernels and ten-outcome decompositions
+
+Set $G(t)=F(t)^{-1}$ and define
+
+$$
+\begin{aligned}
+h&=\operatorname{diag}(\Delta(t))(1,-4,6,-4,1)^{\mathsf T},&
+w&=\operatorname{diag}(\Delta(t))(-1,2,0,-2,1)^{\mathsf T},\\
+z&=c_hh+c_ww,& c_h&=(-1+i)/2,\qquad c_w=(1+i)/2,\\
+k(t)&=G(t)(r,1)^{\mathsf T},&
+g(t)&=\bigl(-t(k_1(t)+k_2(t))/10,\ k_1(t),\ k_2(t)/2\bigr)^{\mathsf T}.
+\end{aligned}
+$$
+
+By the Schur reduction in Section 1.1, the kernels of $H_\varepsilon$ and $H_\varepsilon^\Gamma$ have respective generators with slices $g(t)$ and $\overline{g(t)}$. Let $G_{\rm full}$ have columns $g(t)$. Each positive product summand kills the corresponding kernel on both sides. The $H_\varepsilon$ side gives $XG_{\rm full}\overline b=0$. Conjugating the condition after input transpose gives $XG_{\rm full}b=0$. Thus
+
+$$
+XG_{\rm full}b=XG_{\rm full}\overline b=0. \tag{B.1}
+$$
+
+For real $b$, let $p_j(b)=\sum_t t^j b_t/\Delta(t)$. The last two coordinates of $G_{\rm full}b$ are
+
+$$
+r p_0/4+(p_2-i p_1)/100,\qquad
+\bigl(p_0+r(p_2+i p_1)/100\bigr)/2.
+$$
+
+Their imaginary and real parts force $p_0=p_1=p_2=0$ when both coordinates vanish, since $0<r<1$. The first coordinate then equals $-(1+r)p_3/1000$. The Vandermonde equations through degree three leave the real line $\mathbb Rh$. Applying (B.1) to the real and imaginary parts shows that a rank-three effect must prepare $\mathbb Ch$. For an effect whose range is the whole last two physical input lines, the lower coordinates must vanish on both parts. The moment equations through degree two give $b\in\operatorname{span}_{\mathbb C}\{h,w\}$.
+

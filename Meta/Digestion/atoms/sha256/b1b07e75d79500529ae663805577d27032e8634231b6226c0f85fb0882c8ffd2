@@ -1,0 +1,58 @@
+### B.4. Exact endpoint length with the four weighted tail summands
+
+Define the prescribed products using the endpoint $\varepsilon=0$. Let $K_0$ be the scaled rank-nine Schur remainder of Section 1.1. Let $\jmath_b u=u\otimes b$ into its two-input space, $v_0=(1,-r/4)^{\mathsf T}$, $a_0=v_0\otimes f_0$ and $d_0=a_0^\dagger K_0^+a_0$. The inverse compression on $\jmath_w$ is $W$ from Section B.3. To see this, the weighted moments give $\sum_t w_tG(t)=0$ and hence the slices $w_tG(t)u$ solve $K_0x=\jmath_w u$. Their $t=0$ slice is zero, yielding $a_0^\dagger K_0^+\jmath_w=0$. Subtracting
+
+$$
+d_0^{-1}a_0a_0^\dagger+\jmath_w W^{-1}\jmath_w^\dagger
+$$
+
+removes orthogonal inverse-support projections of ranks one and two. The remaining positive operator has rank six and the same positive $t=0$ pivot as Appendix A at zero, since $w_0=0$. Its couplings from $t=0$ to each other coordinate are $-qI_2$. Eliminating the pivot with two product columns leaves a rank-four positive tail on $E_{\rm out}=(-2,-1,1,2)$.
+
+Let $e_E$ be the all-ones vector on these four coordinates, extended by zero at $t=0$ when used on the full output. After returning to physical input coordinates with $L$, put $\widehat F(t)=LF(t)L$ and
+
+$$
+M_E=\sum_{t\in E_{\rm out}}\widehat F(t)^{-1},\qquad
+W_E=\sum_{t\in E_{\rm out}}w_t^2\widehat F(t)^{-1}.
+$$
+
+The tail differs from $\bigoplus_{t\in E_{\rm out}}\widehat F(t)$ by a term supported on the two coefficient directions $e_E,w|_{E_{\rm out}}$ for each input coordinate. The mixed Gram block is zero by the moments of $w$. Whitening gives the identity on the four-dimensional orthogonal complement of the whitened coefficient directions. The tail is positive of rank four, so whitening gives exactly the projection onto that complement. On undoing the whitening its physical blocks are
+
+$$
+\widehat R(t,u)=\mathbf1_{t=u}\widehat F(t)-M_E^{-1}-w_tw_uW_E^{-1}.
+$$
+
+In input-block order write $\widehat R=\begin{pmatrix}P_R&Q_R\\Q_R^\dagger&P_R\end{pmatrix}$. The diagonal blocks agree by parity in $M_E,W_E$ and the equal diagonals of $\widehat F(t)$. If $P_Rx=0$, then $(x,0)$ is in the kernel of $\widehat R$. Multiplying by the reference $\bigoplus_t\widehat F(t)$ puts both $x$ and $D_-x$ in $\operatorname{span}\{e_E,w|_{E_{\rm out}}\}$, where $D_-(t)=2(-it-t^2)/100$. The determinant of $[e_E,w,D_-e_E,D_-w]$ restricted to $E_{\rm out}$ is $-7365061/1953125000$, and $D_-$ is invertible there. Thus $x=0$ and $P_R\succ0$. Rank four makes $P_R^{-1/2}Q_RP_R^{-1/2}$ unitary. Take an orthonormal eigenbasis $(x_j)_{j=1}^4$ with eigenvalues $\eta_j$. Let $b_j=P_R^{1/2}x_j$ extended by zero at $t=0$, and let $\iota(u)=(0,u_1,u_2)^{\mathsf T}$ embed the physical last two input coordinates. Define the four weighted PSD products by
+
+$$
+u_j=\iota\bigl((1,\overline{\eta_j})^{\mathsf T}\bigr),\qquad
+\Pi_j=(u_ju_j^\dagger)\otimes(b_jb_j^\dagger),\qquad 1\le j\le4. \tag{B.4}
+$$
+
+The spectral resolution gives $\sum_j\Pi_j=\widehat R$ embedded in the physical space. The four $b_j$ are independent. The weights in (B.4) are fixed by the orthonormal eigenvectors and $P_R^{1/2}$, or equivalently by the exactly specified matrices in the tail. Section B.7 verifies the eigenvalues are simple.
+
+**Theorem B.4 (Twelve outcomes with the four weighted tail subterms retained).** Among realizations of $H_0$ in which each of the four prescribed weighted PSD products $\Pi_j$ in (B.4) occurs as a positive subterm, the minimum number of outcomes is twelve. For each $j$, the term on $\mathbb C b_j$, after grouping any outcomes on that line, must dominate the entire specified $\Pi_j$ in positive semidefinite order, with its original weight. In the representation $X_j\otimes b_jb_j^\dagger$ using the fixed vector $b_j$ of (B.4), this is the condition $X_j-u_ju_j^\dagger\succeq0$. The first Schur pivot and the ranks of the remaining effects are unrestricted. The same minimum holds for the normalized channel with the four corresponding weighted subterms retained.
+
+**Proof.** Put $H_{\rm rem}=H_0-\sum_{j=1}^4\Pi_j$ and $U'=\operatorname{span}_{\mathbb C}\{f_0,e_E,w\}$. In first-input block order $H_{\rm rem}$ still has pivot $I_5$ and couplings $d_1T,d_2T$ for $(d_1,d_2)=(1/10,1/5)$. Its Schur complement $K_{\rm rem}$ has rank five and output support in $U'$. Indeed the scaled Schur remainder after deleting the rank-four tail is the sum of the rank-two term at $w$, the canonical subtraction at $f_0$, and the two products from the positive $t=0$ pivot. The output couplings of those pivot products are constant on $E_{\rm out}$. The four remaining summands have ranks at most two, one, one and one, respectively. Since deleting a rank-four operator from the rank-nine remainder leaves rank at least five, the Schur complement has rank five. Undoing the Schur congruence and the input scaling gives $\operatorname{rank}H_{\rm rem}=10$.
+
+For any supported product $a\otimes b$, the first Schur congruence gives
+
+$$
+(a_1b-a_0d_1Tb,\ a_2b-a_0d_2Tb)\in\operatorname{ran}K_{\rm rem}, \tag{B.5}
+$$
+
+where $a_0,a_1,a_2$ now denote physical input coordinates. Suppose $b$ is on one of the four retained lines. The independence checks below give $b\notin U'$, so $a_0\ne0$. Reducing the two components of (B.5) modulo $U'$ yields $a_1/(a_0d_1)=a_2/(a_0d_2)=\lambda$ and $(T-\lambda I_5)b=\mu e_E+\nu w$, since $b$ is supported on $E_{\rm out}$. Scale the last input by $\operatorname{diag}(1,1/2)$ and pair (B.5) with the inherited kernel of $K_0$, whose slices are $k(t)$. The scaled direction $(d_1,d_2/2)^{\mathsf T}=(1,1)^{\mathsf T}/10$ has zero contraction at $w$ by the moments. At $e_E$ its contraction is strictly positive because both real parts of $k(t)$ are positive and the imaginary parts cancel in pairs. Hence $\mu=0$. A retained line could recur only if $\operatorname{rank}[w,b,Tb]\le2$.
+
+The $b_j$ are eigenvectors of $Q_RP_R^{-1}$, which is similar to the unitary used in (B.4). Its characteristic polynomial is
+
+$$
+f(\eta)=\eta^4+\frac{3183409}{36825305}(\eta^3+\eta)+\frac{510072654}{4603163125}\eta^2+1.
+$$
+
+Let $b(\eta)$ be the first column of $\operatorname{adj}(\eta I_4-Q_RP_R^{-1})$. The minors of $[e_E,w,b(\eta)]$ and $[w,b(\eta),Tb(\eta)]$ on the three rows $(-2,-1,1)$ each have gcd one with $f$ over $\mathbb Q(i)$, and $f$ is squarefree. Section B.7 reproduces the polynomial and the gcd checks from the physical blocks. At each root, $b(\eta)$ is a nonzero eigenvector and both minors are nonzero. Thus each $b_j$ is outside $U'$ and $\operatorname{rank}[w,b_j,Tb_j]=3$. No retained line can occur in a positive decomposition of $H_{\rm rem}$. In particular after grouping coincident preparations, any additional positive part of an effect retaining $\Pi_j$ would give a residual term on that same line. Its full effect must equal the prescribed one.
+
+It remains to bound the ranks in $H_{\rm rem}$. If an input range of dimension at least two contains a direction with nonzero first coordinate, it also contains a nonzero direction with first coordinate zero. Applying (B.5) to both gives $b,Tb\in U'$. The determinant of $[e_E,w,Te_E,Tw]$ on $E_{\rm out}$ is $3880351/781250$, so $b\propto f_0$. On that line the inherited two-input scaled kernel slice is $(r,4)^{\mathsf T}$. The directions with zero first coordinate have dimension at most one, so the effect has rank at most two.
+
+If the input range is the last two physical lines and has rank two, (B.5) again gives $b\in U'$. Contracting the inherited scaled kernel with $f_0$ and $e_E$ gives the real vectors $(r,4)^{\mathsf T}$ and $(r,1)^{\mathsf T}/q-(r,4)^{\mathsf T}$. They are independent since $r>0$. The contraction at $w$ is zero, so the only preparation line in this case is $\mathbb C w$. The effects on the other lines have rank one, and grouping at either exceptional line gives rank at most two there. If the residual uses $m_{\rm rem}$ distinct lines, its total rank contribution is therefore at most $m_{\rm rem}+2$. Its rank ten forces $m_{\rm rem}\ge8$, in addition to the four prescribed preparations.
+
+For attainment, reassemble the four tail products, the grouped rank-two term at $w$, the two positive $t=0$ pivot products and the five original first-pivot products. Join the positive canonical subtraction $d_0^{-1}a_0a_0^\dagger$, lifted back to physical input coordinates, to the original product at $f_0$. This gives at most twelve outcomes and includes the four specified weighted summands. The lower bound gives exactly twelve. The normalized channel has the same count by the invertible correspondence in Section B.6. $\square$
+

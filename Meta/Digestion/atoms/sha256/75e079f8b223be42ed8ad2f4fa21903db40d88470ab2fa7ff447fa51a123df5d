@@ -1,0 +1,4 @@
+## Appendix B. Arbitrary-rank effects and the retained-tail endpoint
+
+Use the physical bases, witness $H_\varepsilon$, and normalized Choi state $J_\varepsilon$ of Theorem 1.1. A physical summand is $X\otimes bb^\dagger$ with $X\succeq0$ and $b\ne0$. One outcome pairs a nonzero POVM effect of arbitrary rank with a pure preparation. Effects on the same preparation line may be added when minimizing the number of outcomes. Section B.6 gives the physical normalization.
+
