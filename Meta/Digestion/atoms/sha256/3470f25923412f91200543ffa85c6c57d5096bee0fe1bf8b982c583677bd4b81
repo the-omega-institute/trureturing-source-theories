@@ -1,0 +1,65 @@
+**Theorem 7.1 (Strict coherent gain over the complete edge and single-block benchmarks).** Use the full two-circle null and either alternative of §5 on independent, stationary, supplied length-two blocks. Set $m=16$. On each group of $m$ blocks apply the same physical POVM with effects $P_\eta$, $(I-P_\eta)|x\rangle\langle x|(I-P_\eta)$ for each legal group path word $x$, and the projector onto the illegal subspace. Let $R_{\rm coh}(n,h)$ be the minimax risk of the classical decision on $n$ such outcomes and $E_{\rm coh}(h)=\liminf_{n\to\infty}[-\log R_{\rm coh}(n,h)]/(2mn)$. There is an $\varepsilon_*>0$ for which
+
+$$
+E_{\rm coh}(h)\ge (b_E+\varepsilon_*)h^2-O(h^3),\qquad
+\liminf_{h\downarrow0}\frac{E_{\rm coh}(h)}{h^2}>b_E.
+$$
+
+The projection, the group size and the readout are fixed independently of $h$ and of either frame. The comparison takes the sample size to infinity at specified $h$ before taking $h\downarrow0$. In the interval experiment $h$ is the known lower contrast threshold.
+
+**Proof of the physical POVM and uniform support.** The sum of the legal path effects is $\Pi_{\rm legal}-P_\eta$. Adding the projection and $I-\Pi_{\rm legal}$ makes a POVM on the whole physical Hilbert space. It can be implemented by the projective measurement of $P_\eta$ followed on its complement by ordinary edge readout. Illegal words have zero probability. For a legal $x$ in sector $z'$ the good outcome, comprising no click and readout $x$, has unnormalized probability
+
+$$
+q_x(M)=|[(I-P_\eta)w_{z'}(M)]_x|^2,\qquad
+\sum_x q_x(M)=1-\pi(M).
+$$
+
+On the null this is exactly the ordinary path law $p_M^E(x)$. To bound it across the whole band let $m_0=24/75$ and $m_1=79/225$ as in §1. All $g_j$ belong to $[m_0,m_1]$ and $A_F\le1+2(3m_1)^2<4$. The sum of the two roots is $2r/A_F$, so $|z_-|\le z_+\le9/25$. The derivative bound and the value at $z$ give $G(z_+)\le r^2(4/9+2r)$, since $(1+\delta)^2-1\le3$ and $1-z\le2/3$. Also
+
+$$
+G(z_-)\le 3(9/25+a)^2(1+9/25)^2+(7r)^2(9/25)^4<3.
+$$
+
+Consequently $0\le R\le4^4\cdot3r^2(4/9+2r)<1/15$. The $xy$ coefficient of the same Sylvester determinant is $-43234981123755226/27030487060546875$, which gives $\|\eta\|>1$. For a direct coefficient replay, work in $\mathbb Q[x,y]/(x^2,y^2)$, take the descending coefficient lists $f,g$ of $F,G$, and form the six rows $[0]^k+f+[0]^{3-k}$ for $k=0,\ldots,3$ and $[0]^k+g+[0]^{1-k}$ for $k=0,1$, where $[0]^k$ means a list of $k$ zeros and $+$ concatenates lists. In the signed determinant expansion sum the terms with exactly one $x$ and one $y$. This yields the stated coefficient. Each $3^8 w_{z_*}(x)$ is a product of sixteen $g_j$. Since every coordinate of $\eta$ is bounded by $\|\eta\|$, the relative amplitude correction in the selected sector satisfies
+
+$$
+\frac{|(P_\eta w_{z_*})_x|}{w_{z_*}(x)}
+ \le (m_1/m_0)^{16}\frac{|R|}{\|\eta\|}
+ < (9/2)(1/15)=3/10 .
+$$
+
+The projection has zero action in the other sectors. Thus $q_x(M)\ge(49/100)p_M^E(x)>0$ for every legal word across the full parameter band, even on the one-sided alternative far from its lower threshold. The finite alphabet and positive entry band give a common positive lower bound. The probabilities are analytic finite products and sums with the fixed projection. Their parameter derivatives and the derivatives of the good log probabilities are uniformly bounded by compactness.
+
+**Proof of the local Chernoff gain.** For $A=A_\alpha$ and $B=M((\sigma,\theta+\kappa\delta),\delta)$ put $D=V_\alpha+\kappa X_\alpha$. Write $w'_{z'}$ for the group amplitude tangent at zero. The identity $P_\eta w_{z_*}(M(\alpha,0))=0$ for every $\theta$ kills the angular part of $w'_{z_*}$. Thus $\lambda=\|P_\eta w'_{z_*}\|^2=\lambda(\alpha)$ for every slope. For each good word the null probability is $p_x=w_{z'}(A)_x^2$ and the good tangent is $q'_x=2w_{z'}(A)_x[(I-P_\eta)w'_{z'}]_x$. The ordinary group score sums $2m$ martingale differences as in §5, yielding
+
+$$
+J_{\rm red}=\sum_x\frac{(q'_x)^2}{p_x}=J-4\lambda,\qquad
+J=4\sum_{z'}\|w'_{z'}\|^2=2m I_A(D).
+$$
+
+For $0<s<1$ let $H_s(A,B)=\sum_x p_x^s q_x(B)^{1-s}$ on the good support. The special outcome has zero null probability. Extend continuously to $H_0=1-\pi(B)$ and $H_1=1$. In the expansion $q_x=p_x+\delta a_x+\delta^2 b_x+O(\delta^3)$ the coefficient sums are $\sum_x a_x=0$ and $\sum_x b_x=-\lambda$. Hence
+
+$$
+-\log H_s
+=\delta^2\left[(1-s)\lambda+\tfrac12s(1-s)J_{\rm red}\right]+O(\delta^3).
+$$
+
+The remainder is uniform on the circles, $s\in[0,1]$ and bounded $\kappa$, by the positive good support and bounded derivatives. In particular the good likelihoods carry their original missing mass. The quadratic coefficient at $s=1/2-u$ is $J/8+u\lambda-u^2(J-4\lambda)/2$. On any fixed bounded slope set choose $\lambda_{\min}=\min_\alpha\lambda(\alpha)>0$, an upper bound $J_{\max}$ on $J$ and $u=\min(1/4,\lambda_{\min}/J_{\max})$. The positive increment over $J/8$ is at least $u\lambda_{\min}/2$, uniformly on that set.
+
+**Proof of localization and minimax achievability.** Define $C(A,B)=\sup_{0<s<1}(-\log H_s(A,B))$. A same-frame trial at $\delta=h$ costs $O(h^2)$, by the local expansion uniform in $s$. Consider pairs in $C(A,B)\le C_0h^2$ for a fixed $C_0$ larger than the trial's upper coefficient. The squared Hellinger distance of the normalized laws including the special outcome is $2(1-H_{1/2})\le2C(A,B)$. Its special contribution alone is $\pi(B)\ge c\delta^2$, so $\delta=O(h)$. The good lists differ in Euclidean norm by $O(h)$, using $|p_x-q_x|\le2|\sqrt{p_x}-\sqrt{q_x}|$. The good list of $B$ differs from its own ordinary edge law by $O(\delta)$, by the bounded derivatives and equality at its null frame. The null good list is its ordinary edge law. Marginalization to the first physical edge of the group recovers $M_{ij}/3$ from the ordinary path law and is a fixed linear map. Thus $\|B-A\|_F=O(h)$ and the corresponding two null matrices are $O(h)$ apart. The exact orbit distances of §5 match the orientations and give a bounded slope by $\delta\ge h$. Applying the common tilt on this fixed slope set gives
+
+$$
+C(A,B)\ge \delta^2(2m b_E+u\lambda_{\min}/2)-O(\delta^3)
+        \ge h^2(2m b_E+u\lambda_{\min}/2)-O(h^3).
+$$
+
+The infimum of all pair costs can be taken over the localized range since that range contains the trial pair.
+
+For $n$ independent group outcomes, decide alternative on a special click. On all-good records compare the two maximal likelihoods on nets of mesh $n^{-2}$ in the angular parameters, and also in the alternative contrast for the interval experiment. The centers are in their hypothesis classes. A true parameter's nearest point changes every all-good log likelihood by at most $\epsilon_n=O(n^{-1})$ uniformly. Under a true null, an error requires the likelihood ratio $Q^n/P^n$ of some opposite net law against the truth to be at least $e^{-\epsilon_n}$. Markov's inequality at power $1-s$ gives $e^{(1-s)\epsilon_n}H_s^n$. Under a true alternative, the corresponding bound uses $(P^n/Q^n)^s$ on all-good records and integrates against their actual subprobability law, giving $e^{s\epsilon_n}H_s^n$. Optimizing each pair's tilt and summing over the opposing net gives a worst-case risk at most
+
+$$
+\max(|\mathcal N_0|,|\mathcal N_1|)\exp\{\epsilon_n-n\inf_{A,B}C(A,B)\}.
+$$
+
+There are $O(n^2)$ points per fixed-contrast class and $O(n^4)$ for the interval alternative. The net overhead divided by $2mn$ tends to zero. The resulting per-edge gain in the theorem holds with $\varepsilon_*=u\lambda_{\min}/(4m)>0$. The same bound gives the comparison along joint local limits with $\log n=o(nh^2)$.
+

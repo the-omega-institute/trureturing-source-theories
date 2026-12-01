@@ -1,0 +1,50 @@
+**Theorem 5.1 (Predetermined single-block benchmark).** Let $R_{\rm prod}(n,h)$ be the minimax risk over protocols that measure the $n$ supplied blocks individually. Each block POVM is predetermined conditional on a private seed whose law is common to all parameters. It can vary with the seed, block index, $n$ and $h$, and may use an arbitrary measurable outcome space. The decision uses the seed and the entire classical record. Let $R_E(n,h)$ be the minimax risk for complete physical edge readout. For both alternatives,
+
+$$
+\begin{aligned}
+E_E(h)&=\lim_{n\to\infty}\frac{-\log R_E(n,h)}{2n}
+       =h^2 b_E+O(h^3),\\
+\lim_{h\downarrow0}\frac{1}{h^2}\limsup_{n\to\infty}
+       \frac{-\log R_{\rm prod}(n,h)}{2n}&=b_E,\qquad
+b_E=\min_{\alpha,\ \kappa\in\mathbb R}\frac{I_{A_\alpha}(V_\alpha+\kappa X_\alpha)}8 .
+\end{aligned}
+$$
+
+The minimum ranges over both orientation circles for $\alpha$ and over real slopes $\kappa$. The coefficient agrees with §3. Indeed $X_\alpha=r\sigma(q_\theta q_\theta^T-p_\theta p_\theta^T)$ is Frobenius orthogonal to $V_\alpha$, and $\|V_\alpha+\kappa X_\alpha\|_F^2=r^2(1+2\kappa^2)$. The positive entry band gives uniform coercivity, so the minimum is attained.
+
+**Proof of the edge benchmark.** The classical positive path law gives a per-edge pair cost $I_A(B-A)/8+O(\|B-A\|_F^3)$ uniformly near the null by §3. A same-frame trial at $\delta=h$ costs $O(h^2)$. A pair of comparable cost satisfies $\|B-A\|_F=O(h)$ by Hellinger contraction to the first-transition marginal $M_{ij}/3$. In the centered plane the skew part of $N_\theta$ is the constant $J/2$, where $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Thus for $B=M((\sigma',\phi),\delta)$ and $A=A_{(\sigma,\theta)}$ the skew difference has norm $r|\sigma'(1-\delta)-\sigma|/\sqrt2\ge r\delta/\sqrt2$. This forces $\delta=O(h)$, including for the one-sided alternative. Also $\|B-A_{(\sigma',\phi)}\|_F=r\delta$.
+
+For a fixed orientation, $\langle N_\theta,N_\phi\rangle_F=\cos^2(\theta-\phi)$. Thus null matrices in the same circle have distance $r\sqrt2|\sin(\theta-\phi)|$, while opposite null orientations are separated by at least $r\sqrt2$ by their skew parts. The derivative has constant nonzero norm $r\sqrt2$. This gives a smooth embedded union of two disjoint circles, with no further null frame identifications. For the shortest angular displacement $t$ modulo $\pi$, $|\sin t|\ge2|t|/\pi$. A low-cost pair therefore has the same orientation and a unique shortest signed displacement $\kappa\delta=O(h)$ with bounded $\kappa$, since $\delta\ge h$. Hence $B-A=\delta(V_\alpha+\kappa X_\alpha)+O(\delta^2)$ uniformly on such pairs. This gives a lower bound $h^2 b_E-O(h^3)$ on the minimum pair cost per edge. A minimizing tangent realized at $\delta=h$ gives the matching upper bound. At fixed $h$ the net likelihood proof in §3 works for either compact alternative because the log path likelihood is uniformly Lipschitz and a matrix net has polynomial size. The binary Chernoff converse for any fixed pair gives equality of the edge minimax exponent with the minimum pair cost. [Chernoff, classical i.i.d. exponent](https://doi.org/10.1214/aoms/1177729330)
+
+**Proof of the product converse.** Compress the effects to the 27-dimensional legal path space $\mathcal H$ and let $\mathcal K$ be the compact space of positive trace-one operators on $\mathcal H$. The POVM of block $i$ at seed $u$ has a trace measure $\tau_i^u$ and a density $e_i(u,y)\in\mathcal K$. For general measurable kernels take matrix-entry Radon–Nikodym derivatives of the joint operator measure $\nu(du)E_i^u(dy)$ relative to $\nu(du)\tau_i^u(dy)$, with $\nu$ the seed law. A countable dense set of quadratic forms gives positivity almost everywhere, and the trace identity gives trace one. Testing against seed events gives the identity first moment for almost every seed. Exceptional seeds can use the constant density $I_{\mathcal H}/27$. For each outcome event the resulting probability kernel agrees with the original for almost every seed by the same seed-event test. Products with the seed law then agree on rectangles and on the generated sigma algebra. Let $\mu_i^u$ be the pushforward of $\tau_i^u$ under $e_i$, so $\mu_i^u(\mathcal K)=27$ and $\int e\,d\mu_i^u(e)=I_{\mathcal H}$.
+
+Fix $\alpha,\kappa$ and use the actual local pair $A=A_\alpha$, $B_h=M((\sigma,\theta+\kappa h),h)$. Put $D=V_\alpha+\kappa X_\alpha$, $a(e)=\mathrm{Tr}(e\rho_A^{(2)})$, $b(e)=\mathrm{Tr}(e\rho_{B_h}^{(2)})$ and $v(e)=\partial_h b(e)|_{h=0}$. The square roots of $a,b$ are norms of concatenated endpoint vectors after applying $e^{1/2}$. The positive entry band gives $\Delta=(\sqrt a-\sqrt b)^2=O(h^2)$ uniformly on $\mathcal K$. Differentiation and Cauchy–Schwarz give $v^2\le4a\sum_z\|e^{1/2}w'_z\|^2$. The identity first moment gives
+
+$$
+\int_{a>0}\frac{v^2}{a}\,d\mu_i^u\le4\sum_z\|w'_z\|^2=2I_A(D).
+$$
+
+The last identity is the path score variance. The two increments $D_{ij}/A_{ij}$ have conditional mean zero by the column sums of $D$. Each source is stationary uniform, so the increments have second moment $I_A(D)$ and are orthogonal. The single-block conditional affinity is $H_i(u)=\int\sqrt{ab}\,d\mu_i^u=1-\frac12\int\Delta\,d\mu_i^u$. Its negative log is $\frac12\int\Delta\,d\mu_i^u+O(h^4)$ uniformly. On $a\ge\varepsilon>0$, $\Delta/2=h^2v^2/(8a)+O_\varepsilon(h^3)$. On $a<\varepsilon$ use $\Delta=O(h^2)$. With $\overline\mu_{n,h}=n^{-1}\mathbb E_U\sum_i\mu_i^U$ this gives
+
+$$
+\frac{\mathbb E_U\sum_i(-\log H_i(U))}{nh^2}
+\le \frac{2I_A(D)}8+O_\varepsilon(h)
+   +O(\overline\mu_{n,h}\{a\le\varepsilon\})+O(h^2).
+$$
+
+Given the seed, tilt each coordinate to the probability density $\sqrt{ab}/H_i$ relative to $\tau_i^u$ and write $L=\sum_i\log(a/b)$ under the product tilt, on its common support. The conditional equal-prior binary error is $\frac12(\prod_i H_i)\mathbb E_*\exp(-|L|/2)$. Define $\sqrt{ab}\log^j(a/b)$ as zero on the axes for $j=1,2$. Uniformly for $a,b\ge0$,
+
+$$
+|\sqrt{ab}\log(a/b)-(a-b)|\le C\Delta,\qquad
+\sqrt{ab}\log^2(a/b)\le C\Delta.
+$$
+
+For positive $a,b$, divide by $a$ and set $t=\sqrt{b/a}$. The numerators are $t^2-1-2t\log t$ and $4t(\log t)^2$, and dividing by $(1-t)^2$ gives bounded ratios at zero, one and infinity. The first numerator vanishes to order three at one, so the first bound improves to $O_\varepsilon(h^3)$ on $a\ge\varepsilon$. Normalization cancels the integral of $a-b$. For small $h$, the $H_i$ are uniformly bounded below, and tilted independence gives $\mathrm{Var}_* L=O(nh^2)$. Averaging the absolute conditional mean gives $\mathbb E_U|\mathbb E_* L|/(nh^2)\le O_\varepsilon(h)+O(\overline\mu_{n,h}\{a\le\varepsilon\})$. Without a cutoff the absolute conditional mean is uniformly $O(nh^2)$. The risk $R_\Pi$ of any protocol dominates the seed average of the conditional binary error for this fixed pair. Jensen's inequality, first in the tilt and then over the seed, gives
+
+$$
+-\log R_\Pi\le\log 2+\mathbb E_U\sum_i(-\log H_i(U))
+                  +\tfrac12\mathbb E_U|\mathbb E_* L|+O(h\sqrt n).
+$$
+
+For a fixed common-frame pair this is $O(nh^2+h\sqrt n+1)$ uniformly in the protocols. For the fixed-contrast converse, choose $h_l\downarrow0$ approaching the outer upper limit and $n_l$ approaching the respective fixed-$h_l$ exponents to accuracy $o(h_l^2)$ with $n_l h_l^2\to\infty$. Choose protocols within a factor two of optimal risk. Along a subsequence their $\overline\mu_{n_l,h_l}$ converge weakly to a measure $\mu$ on $\mathcal K$. On each orientation circle the null span from §3 makes $a_\alpha(e)$ a nonzero analytic function for every $e$. Fubini gives $\mu\{a_\alpha=0\}=0$ on a dense full-measure set of angles on each circle. Fix such an angle and any slope. The chosen pair is fixed at each $h_l$ independently of its realized seed. The closed sets $\{a_\alpha\le\varepsilon\}$ have limiting upper masses at most $\mu\{a_\alpha\le\varepsilon\}$, which tend to zero. Apply the bounds at fixed $\varepsilon$ and then let $\varepsilon\downarrow0$. After division by $2n_l h_l^2$ the upper limit is at most $I_{A_\alpha}(D)/8$. Continuity at a minimizing angle with the slope held fixed gives $b_E$. The one-sided product risk dominates the fixed-contrast product risk by inclusion of $\delta=h$. Complete edge readout supplies the matching lower exponent for both classes.
+

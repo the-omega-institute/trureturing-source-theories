@@ -1,0 +1,58 @@
+**Theorem 6.1 (A null-dark physical projection on sixteen blocks).** On one group of sixteen independently supplied stationary two-edge blocks, there is a fixed real rank-one projection $P_\eta$ supported in the endpoint tuple in which each block starts and ends at vertex 3. Its probability is zero at every null frame. On both orientation circles and for every $0<\delta\le1$, its probability is at least $c\delta^2$ for a constant $c>0$ independent of the frame and contrast.
+
+**Proof.** Let $z=g_3=M_{33}$ and $g_j=\sqrt{M_{3j}M_{j3}}$, the positive physical return-path weights. Put $a=(1+2r)/3$ and
+
+$$
+u=\frac{r\sigma(1+\delta)\sin(2\theta)}{3},
+\qquad v=\frac{r\sigma(1+\delta)\cos(2\theta)}{2\sqrt3},
+\qquad b=\frac{r\sigma(1-\delta)}{2\sqrt3}.
+$$
+
+Expanding the two plane basis vectors gives $z=a+u$. The entries $M_{31},M_{13}$ are $(1-z)/2-v+b,(1-z)/2-v-b$, and $M_{32},M_{23}$ are $(1-z)/2+v-b,(1-z)/2+v+b$, respectively. Therefore
+
+$$
+g_1^2=((1-z)/2-v)^2-b^2,\quad
+g_2^2=((1-z)/2+v)^2-b^2,\quad
+v^2+\tfrac34u^2=\frac{r^2(1+\delta)^2}{12}.
+$$
+
+For $x=g_1^2/z^2$ and $y=g_2^2/z^2$, use the polynomials in the indeterminate $Z$
+
+$$
+\begin{aligned}
+F(Z)&=(x+y+1)Z^2+(1-3a)Z+(3a^2-1)/2,\\
+G(Z)&=3(Z-a)^2(1-Z)^2+(y-x)^2Z^4-(r^2/3)(1-Z)^2 .
+\end{aligned}
+$$
+
+Here $(y-x)z^2=2(1-z)v$ and $(x+y)z^2=(1-z)^2/2+2(v^2-b^2)$. It follows that
+
+$$
+F(z)=\tfrac32 u^2+2(v^2-b^2)=2r^2\delta/3,\qquad
+G(z)=\tfrac{r^2}{3}\big((1+\delta)^2-1\big)(1-z)^2.
+$$
+
+At $\delta=0$ the physical $z$ is a common root. In the whole band, $A_F=x+y+1>1$ and the constant term of $F$ is negative. Its roots satisfy $z_-<0<z_+$ and $F'(z_+)=\sqrt{4r^2+2A_F(1-3a^2)}>1$. By convexity, $0\le z-z_+\le2r^2\delta/3$. The bounds $|u|\le2r/3$, $|v|\le r/\sqrt3$ and $1/3\le z\le79/225$ imply $8/25\le Z\le9/25$, $|Z-a|\le3r/4$ and $|y-x|\le7r$ on $[z_+,z]$. Differentiating $G$ gives the uniform bound
+
+$$
+|G'(Z)|\le 6(3r/4)(7/10)^2+6(3r/4)^2(7/10)
+             +4(7r)^2(9/25)^3+2r^2(7/10)/3<3r.
+$$
+
+It follows that $G(z_+)\ge r^2\delta[(2/3)(16/25)^2-2r]\ge r^2\delta/5$. At the negative root, $G(z_-)\ge(3a^2-r^2/3)(1-z_-)^2>1/4$. Use the Sylvester determinant $R(x,y)=\mathrm{Res}_Z(F,G)$, with four shifted descending coefficient rows of $F$ followed by two of $G$. Its root formula is $R=A_F^4G(z_+)G(z_-)$. Thus $R$ is zero on the null and at least $r^2\delta/20$ on the alternative. The determinant's four rows of degree at most one and two rows of degree at most two give total degree at most eight in $x,y$.
+
+Homogenize by setting $\mathcal B(g_1,g_2,g_3)=g_3^{16}R(g_1^2/g_3^2,g_2^2/g_3^2)$. For each monomial $g_1^{2i}g_2^{2j}g_3^{16-2i-2j}$ take the word of sixteen successive intermediate vertices with these counts in the order $1,2,3$. Each symbol represents the legal block path $3\to j'\to3$ for that intermediate vertex $j'$. Put the monomial's real coefficient on that word to define $\eta$ in the fixed endpoint sector $z_*$. Different monomials give orthogonal physical words. The unnormalized group amplitude $w_{z_*}(M)$ is a tensor product of the block amplitudes, so
+
+$$
+\langle\eta,w_{z_*}(M)\rangle=3^{-8}\mathcal B(g_1,g_2,g_3).
+$$
+
+The lower bound for $R$ implies $\eta\ne0$. The group density is the orthogonal sum of the outer products of its endpoint vectors, so the projection $P_\eta=|\eta\rangle\langle\eta|/\|\eta\|^2$ has probability
+
+$$
+\pi(M)=\frac{3^{-16}|\mathcal B(g_1,g_2,g_3)|^2}{\|\eta\|^2}
+\ \ge\ c\delta^2,\qquad c=\frac{3^{-48}r^4}{400\|\eta\|^2}.
+$$
+
+This uses $g_3\ge1/3$. On the null the overlap is exactly zero. The amplitude is real analytic in the parameters. Its squared overlap has the uniform expansion $\pi(M(\alpha,\delta))=\delta^2\lambda(\alpha)+O(\delta^3)$, with $\lambda(\alpha)\ge c$, by the exact zero and the quadratic lower bound.
+
