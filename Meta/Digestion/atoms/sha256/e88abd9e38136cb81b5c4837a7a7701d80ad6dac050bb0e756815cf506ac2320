@@ -1,0 +1,4 @@
+## 2. The cut-class criterion
+
+For a genuine jump at $c$, including a jump across $0$, write $J(c)=f(c+)-f(c-)$. Group the jumps by $c\sim c'$ if $c-c'\in\mathbb Z+\mathbb Z\alpha$. Expanding $c-c'$ in the rational basis $(1,\alpha)$ decides this relation and gives the offset in each class.
+

@@ -1,0 +1,52 @@
+**Theorem 6.1 (The mean-assignment bound).** Every controller of Theorem 1.1 whose guards are given by closed bounds on $z_j-z_i$, with $z=(0,x,y)$, has a primitive game realization over $K$ with complete three-state Bob. The game uses physical zero initial costs and the offline minimum over Bob walks with both endpoints free. For the realization the free-start survival decision is equivalent to equality at a computable mean-assignment upper bound $\lambda$. In the equality case the exact value is $\lambda\in K$. In the other case one can compute $N\ge1$ and $\Delta\in K$, $\Delta>0$, giving $V\le\lambda-\Delta/N$. The comparison also applies to a given primitive Alice game with complete three-state Bob when its full tight relation on the compact centered domain has the form of Theorem 1.1.
+
+**Proof.** Against each Alice edge $e$, let $M_e(i,j)$ be the payoff for Bob's edge $i\to j$, for $i,j\in\{0,1,2\}$. For an Alice word $w=e_1\cdots e_n$, define $F_w=F_{e_n}\circ\cdots\circ F_{e_1}$. Splitting the Bob response at its last edge gives the literal recursion
+
+$$
+F_e(S)_j=\min_i\{S_i+M_e(i,j)\},\qquad
+S_{\mathrm{in}}=(0,0,0),\qquad W(w)=\min_j F_w(0)_j.            \tag{10}
+$$
+
+The zero vector gives free choice of Bob's initial vertex and the last minimum gives free choice of his terminal vertex. Write $H_n$ for the maximum of $W(w)$ over legal length-$n$ Alice words. Write $b(S)=\frac13\sum_j S_j$, and use $(x,y)=(S_1-S_0,S_2-S_0)$ as literal projective coordinates.
+
+Each $F_e$ is order preserving and commutes with addition of a common scalar to all scores. Therefore $\|F_w(S)-F_w(S')\|_\infty\le\|S-S'\|_\infty$ for every word. Also
+
+$$
+B=\max_{e,i,j,k}|M_e(i,j)-M_e(i,k)|
+$$
+
+bounds the spread of every one-step output. For two columns, use the minimizing row of one column as a candidate for the other and exchange the columns. Centered outputs belong to the compact polyhedron $D_B=\{S:b(S)=0,\ \max_j S_j-\min_j S_j\le B\}$, which also contains the zero start. The terminal minimum is within $B$ of the mean at every positive length. In particular every output of a length-$n$ word from zero is componentwise at most $(H_n+B)\mathbf 1$. Applying monotonicity and scalar equivariance to the next $m$ steps gives $H_{n+m}\le H_n+H_m+B$ for $n,m\ge1$. Subadditivity of $H_n+B$ gives the ordinary limit $V=\lim H_n/n$, finite by the bounds on the payoff entries. In a primitive Alice graph a prescribed initial vertex can reach any vertex by a path of one common finite length. Prepending such a path and using nonexpansiveness changes the payoff by at most a constant independent of the remaining length. This gives the same normalized value with a prescribed Alice vertex.
+
+For the game comparison put
+
+$$
+m(e)=\tfrac13\min_{\pi}\sum_j M_e(\pi(j),j),\qquad
+\lambda=\max_{\gamma}\frac{\sum_{e\in\gamma} m(e)}{|\gamma|},
+                                                                    \tag{11}
+$$
+
+where $\pi$ ranges over permutations and the maximum runs over directed cycles. It suffices to enumerate simple directed cycles. Summing the candidate inequalities for a minimizing assignment gives $b(F_e(S))-b(S)\le m(e)$. There is a vertex potential $P$ with $m(e)\le\lambda+P(\mathrm{src}\,e)-P(\mathrm{dst}\,e)$. Indeed take $P(v)$ to be the maximum weight of a walk starting at $v$ in edge weights $m(e)-\lambda$, including the empty walk. Nonpositive cycles can be dropped, so a finite search suffices, and prepending one edge proves the inequality. The continuous, scalar-invariant loss
+
+$$
+L_e(S)=\lambda+P(\mathrm{src}\,e)-P(\mathrm{dst}\,e)
+                   -b(F_e(S))+b(S)                              \tag{12}
+$$
+
+is nonnegative. A tight edge means $L_e(S)=0$. This requires equality in the potential inequality and that a minimizing assignment attain the column minima. These are weak affine score-difference tests over $K$. Thus the tight relation can be computed on $D_B$. When supplied in the stated model it can be decided by Theorem 1.1. In a given game a proposed identification of the tight guards and updates can be checked by finite affine feasibility, splitting failures of weak rows into strict inequalities.
+
+The losses telescope, giving $V\le\lambda$. If a virtual infinite tight path starts from a centered score, its mean after $n$ steps is $n\lambda$ plus the bounded potential difference. Its terminal minimum is at least that mean minus $B$. Playing its legal Alice word from actual zero changes the terminal minimum by at most the norm of the virtual initial score, by nonexpansiveness. A prescribed Alice start is handled by the same bounded-length bridge. Thus an infinite tight path implies $V=\lambda$ for the physical game. Exact tight survival from literal zero is a separate predicate from equality of the normalized value, which uses a bounded change of initial scores.
+
+Suppose no infinite tight path exists. By compactness there is a length $N$ with no tight word from any centered score in $D_B$. The sum of losses along a fixed $N$-word is a nonnegative continuous function of its starting score, and a zero would realize a tight word. Its minimum on $D_B$ is positive. Take the minimum $\Delta$ over all legal $N$-words. It is computable over $K$ by enumerating column minimizers at every step. Each such choice gives weak affine inequalities and affine scores on a compact chamber of the initial score space. Minimize the resulting affine loss on every nonempty chamber. Every physical block of length $N$ then loses at least $\Delta$ because its centered starting score is in $D_B$. The potential contributes only a bounded endpoint term, and $W$ is at most the terminal mean. Division by the total length gives $V\le\lambda-\Delta/N$.
+
+For the realization, discard empty guards and combine repeated bounds with the same ordered pair by taking the minimum. Add redundant bounds for missing pairs on the bounded guards. Write a guard as $z_j-z_i\le c_{ij}$ for all $i\ne j$. For its literal displacement $(\eta_1,\eta_2)$ put
+
+$$
+d_0=-(\eta_1+\eta_2)/3,\qquad d_j=d_0+\eta_j\quad(j=1,2),
+\qquad
+M_e(j,j)=d_j,\qquad M_e(i,j)=d_j+c_{ij}\quad(i\ne j).           \tag{13}
+$$
+
+The diagonal candidates make the mean nonincreasing. Equality holds exactly when all of them minimize their columns, equivalently when the guard holds with its ties. The projective update there is the required literal translation. At any point of the nonempty guard, summing the candidate inequalities for a permutation gives assignment sum at least zero after canceling the input scores. The sum on the diagonal is zero, so $m(e)=0$.
+
+Add a connector with constant matrix $-1$ from every Alice vertex to every Alice vertex, including all loops. It sends the scores to $(\min_i S_i-1)\mathbf 1$, losing at least one in mean. To set the cap to zero even if the original controller has no cycle, include two auxiliary phases with zero-displacement edges in opposite directions, one guarded at $(0,0)$ and the other at $(1,1)$. They give a zero assignment cycle and have no two-step tight word. Give the auxiliary phases the same connectors. Both adjacency matrices are positive. The cap is zero and every infinite tight path comes from the original controller. Any closed infeasible horizon at least two for the controller also gives a horizon without tight words on $D_B$, since all other edges are either strict-loss connectors or the isolated tight auxiliary moves. Conversely, an infinite controller path supplies a virtual tight path, whose centered scores after its first step are in $D_B$. The game conclusions now follow from (10)–(12). Adding a common scalar in $K$ to every payoff translates both $V$ and $\lambda$ by that scalar.
+

@@ -1,0 +1,11 @@
+**Lemma 3.1 (Disjoint returns).** Suppose a nonempty factor language comes from infinite sequences on which every factor occurs with bounded gaps, with the same language on every sequence. Assume finite factor lists and a bound $H$ on the wait to the next start of a given factor $u$ can be computed. Acceptance of every factor from $S$ is decidable. A positive certificate is a nonempty factor $u$ of length $h$, a return bound $H$ for $u$, and the finite tests
+
+$$
+C=\mathcal Q u,\qquad |C|\ge2,\qquad
+Cvu=C\quad\text{for every factor }uvu\text{ with }|v|\le H.     \tag{6}
+$$
+
+On a sequence beginning with this $u$, any specified subset $X$ with $Xu\ne\varnothing$ has a compatible infinite continuation starting from $X$.
+
+**Proof.** If every factor is accepted, choose $u$ with minimum image cardinality among nonempty factors. Each $\mathcal Q(uvu)$ is contained in $\mathcal Q u$ because the word ends in $u$, and minimality gives equality. For sufficiency choose successive disjoint occurrences of $u$, waiting at most $H$ positions after the end of the preceding occurrence. The suffix $vu$ between the two end positions maps $C$ onto itself by (6). It permutes this finite collection and fixes the empty subset. A nonempty state of $C$ therefore stays nonempty at every return, and at every intermediate step by absorption of the empty state. This applies to $Xu$ for every specified $X$ with $Xu\ne\varnothing$. Finite branching gives a compatible infinite walk. Taking $X=S$ at an occurrence of $u$, recurrence puts every factor arbitrarily far along this walk's letter sequence, so every factor is accepted. Dovetail the search for a rejected factor with the finite tests (6) for successive $u$. One search terminates. The return tests use lengths at most $2h+H$.
+

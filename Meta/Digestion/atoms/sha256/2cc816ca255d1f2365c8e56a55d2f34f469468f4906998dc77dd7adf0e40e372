@@ -1,0 +1,18 @@
+**Proposition 7.1 (An oblique guard and a literal cut).** Set $\theta=\sqrt2-1$, $\alpha=\theta$, $\beta=\theta/2$, and $f(x)=\lfloor x+\theta\rfloor$ on the half-open chart. Take $g(x)=x$ on that chart. The mean is $\theta$, and (2) follows from $x-\{x+\theta\}=-\theta+\lfloor x+\theta\rfloor$. Use one phase and, on each full branch, allow each nonempty intersection of its domain with a line
+
+$$
+y+(1+\beta)x=m/2,\qquad m\in\mathbb Z.                          \tag{14}
+$$
+
+The system survives from literal $(0,0)$ on a two-circle fibre. If only integral levels in (14) are retained, the maximal feasible horizon is one.
+
+**Proof.** Since $\beta\theta=1/2-\theta$, the coordinates $A=[x+z]$, $t=[-x]$ give increments $1/2,-\theta$. The two circles for $c=0$ are exchanged each step. With half-open representatives and the floor convention the wrap $a$ equals the step value. If $F_n=\lfloor n\theta\rfloor$, the path from zero has $x_n=\{n\theta\}$, $y_n=\{\beta F_n\}$ and
+
+$$
+y_n+(1+\beta)x_n=n/2-F_n-\lfloor\beta F_n\rfloor .
+$$
+
+Thus its guards hold at every input. The lines are planar-null and contain open arcs of their fibre, where their equalities retain sign zero. For the integral-level variant the change of $y+(1+\beta)x$ modulo one on any full branch is $1/2+\beta(f-a)$. Since $f,a\in\{0,1\}$ and $0<\beta<1/2$, it is never integral, including at cuts and seams. Hence a second edge is impossible, and the half-open move from zero gives a first one.
+
+At the literal cut input $(1-\theta,0)$ in the full relation, the choices include $(f,a,b)=(0,0,0)$ with output $(1,0)$ and $(1,1,0)$ with output $(0,\beta)$. For a separate controller in this same step model, retain only the first of these moves at its singleton input in one phase. It has a one-step path and no two-step path. If the edge instead leads to a second phase allowing all full branches, the same prescribed cut start survives through the literal $x=1$ seam. These controllers use the original cut domains of (1).
+

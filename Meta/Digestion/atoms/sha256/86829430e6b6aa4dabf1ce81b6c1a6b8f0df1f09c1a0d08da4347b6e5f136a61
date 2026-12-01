@@ -1,0 +1,19 @@
+**Proposition 7.2 (Seam alternation and a physical gap).** Set $\alpha=\beta=\theta$ and $f=0$. In one phase, for each legal closed $x$ wrap $a$, retain the two maps
+
+$$
+(x,0)\mapsto(x+\theta-a,1),\qquad
+(x,1)\mapsto(x+\theta-a,0).
+$$
+
+The guards use $x\in[0,1-\theta]$ for $a=0$ and $x\in[1-\theta,1]$ for $a=1$, and the displayed input $y$. Use the redundant bounds $|x-y|\le1$ in (13). The resulting difference-guard game with its negative connector has cap and value zero. Deleting all edges from $y=1$ to $y=0$ retains cap zero and gives $V\le -1/6$.
+
+**Proof.** The only fibre with enabled edges has $[y]=0$. Each generic letter exchanges the two literal lifts. The tags for the two $x$ wraps can differ, but both induce the same permutation of the lift states and of their four subsets. For a witness one may take the letter for no $x$ wrap. The wait to it is at most one step on a generic orbit, since after a wrap the new $x$ is less than $\theta<1-\theta$. Its image satisfies (6). From physical zero, choose half-open $x$ and alternate the two $y$ values. All moves are tight. For the resulting length-$n$ Alice word $w_n$, (10) gives the terminal minimum
+
+$$
+W(w_n)=-\frac{\{n\theta\}+(n\bmod 2)}{3}.
+$$
+
+Every guarded edge is a loop with assignment mean zero, so auxiliary phases are unnecessary. If the down edges are removed, the horizon two is infeasible for tight words because an up edge ends at literal $y=1$. Collapsing the two seam lifts would give a spurious two-step path.
+
+For the gap use (13) with the two $y=0$ rows and redundant $|x-y|\le1$. For an up edge let $\ell_j=S_j+d_j-F_e(S)_j\ge0$ be the column deficits. The two $y$ rows give $\ell_0\ge-y$ and $\ell_2\ge y$ even off the guard. The next projective coordinate satisfies $y'=y+1+\ell_0-\ell_2\ge 1-\ell_2$. On a second up edge $\ell_2'\ge y'$, so $\ell_2+\ell_2'\ge1$. In such a block the total mean loss is at least $1/3$. A block containing the connector loses at least one. Divide the two-step loss bound by two and use the bound of the terminal minimum by the mean.
+

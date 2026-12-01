@@ -1,0 +1,39 @@
+**Theorem 5.1 (Decision on the invariant circles).** Under the zero cut-class condition of Theorem 2.1, survival from a free start is equivalent to a finite certificate at some fibre parameter $c\in K$. At a prescribed literal start in $K^2$, one can compute the finite exceptional prefix choices and decide survival on the resulting fixed fibres.
+
+**Proof.** Take a finite set $E_x$ of exceptional $x$ residues containing $0$, the $f$ and $g$ cuts, and their needed rotation preimages for (2) and the coordinate formulas. Every full path satisfies $[x_i]=[x_0+i\alpha]$, so each exceptional residue can be visited at most once. Any infinite physical path therefore has a tail on which (5) applies at inputs and outputs. Parameterize a fibre by $c,t\in[0,1)$ and $j\in\{0,\ldots,d-1\}$ with $A=[c+jr]$. Its base update is
+
+$$
+(j,t)\longmapsto (j+1\bmod d,\{t+\eta\}).                       \tag{7}
+$$
+
+A fibre may have several names $c$, which is harmless for the searches. At every cyclic phase the map $t\mapsto[x]=[QA-Ct]$ has degree $-C\ne0$ and meets the exceptional residues only at finitely many points.
+
+To code a step, compute the half-open representatives of $(x,z)=U^{-1}(A,t)$ and $y_0=\{z-\beta g(x)\}$. The unique literal $x$ is in $(0,1)$ away from $E_x$. Use two $y$ lift bits. Bit $0$ gives $y=y_0$. Bit $1$ is valid exactly at $y_0=0$ and gives $y=1$. Use the pairs of control phase and bit as the finite set $S$. A letter contains each tagged edge between allowed source and target states for which the source satisfies its guard and the source plus its original displacement equals the lifted target point in the square. The same target bit is required as the next source bit. Thus equality of the physical intermediate square points is part of the coding.
+
+Here are the finite tests for this letter. Choose the integer wraps for $A,x,z,y_0,t+\eta$ at the relevant endpoints and the open pieces of $g$. On each of these cases the formulas for source and target are $K$-affine in $(c,t)$. All wrap integers have finite ranges by boundedness of $c,t$ and the finite list of formulas. Include tests for chart membership, exceptional $x$ residues, both lift conditions, every guard row and both coordinates of the displacement equality. The signs of the resulting finite list of affine forms per cyclic phase determine the letter, with the designated strict and weak comparisons. At each fixed $c$, remove the chart endpoints and the isolated $t$ roots of these tests. A form constant in $t$ keeps its sign, including zero on an entire interval. This rule retains a full fibre arc on a guard support or a physical seam.
+
+At every fixed real $c$, the removed points in each phase are finite. Since $d\eta$ is irrational, each removed pair $(j,t)$ occurs at most once on any forward trajectory of (7). Every trajectory therefore has a generic tail that avoids these points. Every nonempty open interval in a circle contains generic starts because the excluded pullbacks are countable.
+
+For any finite length, pull the tests back by (7), including the wrap tests. The generic factors are the words on nonempty open $t$ intervals, over all starting phases. Every witnessing interval is hit within a bounded time from every position on that fibre. Wait for its phase, then use the irrational rotation by $d\eta$. The backward translates of the interval cover the return circle and have a finite subcover. When $c\in K$, exact endpoint comparisons compute such a cover and the factor lists. A surviving physical tail gives a compatible generic orbit and hence accepts every factor on its fibre. Conversely, acceptance gives compatible paths of every finite length along a chosen generic orbit. Finite branching supplies an infinite walk, which reconstructs a literal physical path by the tagged edge and lift equations.
+
+For the free decision, suppose some fibre survives. If its parameter lies outside $K$, fix a finite length bound $N$ and pull back all letter tests through that length. A row depending on $t$ has a root of the form $t=u_0 c+v_0$ with $u_0,v_0\in K$. Distinct root functions cross only at a $K$ parameter. Coincident functions are grouped, and the chart endpoints are included in the order tests. A nonconstant row independent of $t$ changes sign only at a $K$ root. Structural zeros stay zero. It follows that the exact list of generic factors through length $N$ is locally constant at every $c$ outside $K$.
+
+Choose a minimum-image factor $u$ at the surviving fibre and an open interval whose closure is strictly inside one cell witnessing it, with endpoints in $K$. The interval in that cyclic phase still witnesses $u$ on a neighborhood of the parameter. Its covering bound $H$ depends only on the interval and the common rotation and phase increments, so it works throughout this neighborhood. Shrink the neighborhood using $N=2|u|+H$. The certificate (6) then holds at nearby parameters, including a parameter in $K$. Parameters in $K$ where a persistent guard or lift equality occurs are tested directly. To produce a literal $K$ start, fix a common denominator $D_c$ for the removed $t$ residues and $\eta$ in $D_c^{-1}\mathbb Z[\sqrt2]$. A rational $t=1/p$ for any prime $p$ not dividing $D_c$ avoids every pulled-back cut, including the $t$ seam. Every pulled-back residue is in that lattice modulo one. The inverse formulas and the physical walk along this generic orbit then give a start in $K^2$.
+
+Dovetail the search over $K$ parameters for a positive certificate with the search for a globally infeasible horizon in the literal system. The latter uses the compactness argument in Theorem 1.1. One search terminates. Each tested $K$ fibre can be decided by Lemma 3.1 or the bound below.
+
+Now specify a literal phase and point $(x_0,y_0)\in K^2$. For each $e\in E_x$, expand $e-x_0$ in $(1,\alpha)$ to solve
+
+$$
+e-x_0=m+n\alpha,\qquad m,n\in\mathbb Z,\quad n\ge0.             \tag{8}
+$$
+
+There is at most one solution per $e$. Enumerate all original physical paths to time $N_x$, one past the last such hit, taking $N_x=0$ if there are none. Each surviving endpoint has specified literal coordinates in $K^2$. From each endpoint form $(A,t_0)$ by (5), take $c=\{A\}$ and start (7) at phase zero. Both the fibre and the transformed future orbit are determined by this endpoint. For every removed point $b$ of cyclic phase $j$, expand $b-t_0$ in $(1,\eta)$ to solve
+
+$$
+b-t_0=\ell+k\eta,\qquad
+\ell,k\in\mathbb Z,\quad k\ge0,\quad k\equiv j\pmod d.           \tag{9}
+$$
+
+Advance the original physical paths to one past the last such hit, or advance zero steps if there is none. This keeps every exceptional branch and literal lift and supplies the actual reachable subset of phase and lift states at its own generic handoff. If the subset is empty, this candidate fails. At a rejected fibre, recurrence places a rejected factor along the very same generic suffix, killing every reachable subset. At an accepted fibre, propagate the actual subset through the end of the first occurrence of a certified $u$. If the resulting subset is empty the candidate fails. Otherwise it is a nonempty member of $C$ in (6), whose bounded returns preserve it among the nonempty states of $C$. The infinite compatible walk from Lemma 3.1 thus extends an actual finite path from the prescribed start. Checking every candidate completes the decision.
+

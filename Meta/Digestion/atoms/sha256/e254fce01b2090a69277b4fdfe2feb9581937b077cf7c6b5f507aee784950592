@@ -1,0 +1,16 @@
+## 1. The closed step model
+
+The offline game of Meyerovitch and Young maximizes over Alice's walks and minimizes over Bob's responses with both Bob endpoints free. Theorem 3.1 of the earlier Theory companion decides closed phase control when the skew step has rational nonintegral mean. The integer steps of arbitrary mean require two decisions. One uses uniform hitting in the square. The other uses an affine change of coordinates and uniform hitting on finite unions of circles. Both decisions retain the literal point at a prescribed start. [Earlier Theory companion at PR #134](https://github.com/the-omega-institute/trureturing-source-theories/blob/7e0f4505384b57908dadfa612fead98fcbf9d091/docs/develop/theory/MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md)
+
+Put $K=\mathbb Q(\sqrt2)$ and $\mathbb T=\mathbb R/\mathbb Z$. Write $[x]$ for the residue class and $\{x\}$ for the representative in $[0,1)$. Take irrational $\alpha,\beta\in K\cap(0,1)$ and a finite integer-valued step function $f$ on $\mathbb T$ with cuts in $K$, including $0$ as a partition endpoint. Put $R[x]=[x+\alpha]$ and $\mu=\int_{\mathbb T}f\,dx$. Its closed square relation on $D=[0,1]^2$ uses the following branches. For each open partition interval $I$ of value $j_I$ and each pair of integers $a,b$, use the closure of $I$ in the literal interval $[0,1]$ in
+
+$$
+p=(x,y)\longmapsto p+\Delta,\qquad
+\Delta=(\alpha-a,\beta j_I-b),\qquad
+x\in\overline I,\quad p,p+\Delta\in D.                         \tag{1}
+$$
+
+Retain each nonempty branch with its own tag. There are finitely many. Interior cuts carry both side values. At the $x$ seam the left and right side values are attached to the literal inputs $1$ and $0$ respectively. At a wrapped output both lifts are available when allowed by (1). At an interior cut that is also a wrap point, the side value and wrap integers are chosen subject to (1).
+
+A finite directed graph supplies the control phases. Each edge has a closed $K$-polyhedral guard within its tagged branch domain and uses the branch's literal displacement. A path must use the same literal square point and phase at each join. The full relation uses all branches of (1) without control. We say a controlled path survives if it has infinitely many steps.
+

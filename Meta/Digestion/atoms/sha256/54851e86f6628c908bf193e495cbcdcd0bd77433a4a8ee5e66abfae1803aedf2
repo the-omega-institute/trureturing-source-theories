@@ -1,0 +1,2 @@
+**Scope.** Theorems 1.1 and 6.1 concern the stated two-coordinate integer-step relation and its difference-guard primitive realization. Equality returns the exact value at the mean-assignment bound. A negative threshold decision certifies a strict upper bound in $K$ for $V$. Exact recovery of $V$ in the strict-gap case remains open here. The original exact-value and field-membership questions for arbitrary primitive graph pairs, and the unrestricted closed translation decision problem, remain open.
+
