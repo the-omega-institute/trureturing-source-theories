@@ -1,0 +1,37 @@
+**Proposition 2.1 (Heat and ground energy from the normalized connection matrix).** In either arm on either graph,
+
+$$
+\begin{aligned}
+H(t)&=\frac{G^{-1/2}\Psi_t(B)G^{-1/2}}{\sqrt{\pi\tau t}},\\
+\operatorname{Tr}e^{-t\mathcal A}
+ &=\frac{\tau}{2\sqrt{\pi\tau t}}\operatorname{Tr}\Psi_t(B)
+   +(2|E_\Gamma|-6)\sum_{k\ge1}\exp\!\left(-t(k\pi)^2/\tau\right),\\
+\inf\operatorname{spec}\mathcal A
+ &=\frac{\arccos(\lambda_{\max}(B))^2}{\tau},
+\end{aligned}
+$$
+
+where $E_\Gamma$ is the edge set of the chosen graph. Each positive Dirichlet level $(k\pi)^2/\tau$ has multiplicity $6$ on the mask and $20$ on the full graph. These eigenspaces have zero vertex trace.
+
+*Proof.* The form is dense by interior test sections. The smooth unitary gauges $u_e\mapsto y_e=T_eu_e$ reduce the form norms to interval $H^1$ norms, and the endpoint constraints are closed by the interval trace inequality. Integration by parts yields $\mathcal A=-\tau^{-1}(\partial_x+A_e)^2$ in each interior and zero sum of outward conormals at every vertex. The form domain embeds compactly into the edge Hilbert space.
+
+For a positive Laplace shift $s$, put $z=\sqrt{\tau s}$ and $f(s)=z/\sinh z$. The solution on $e$ in its tail frame satisfies $y_e''=z^2y_e$ with values $a_v$ and $U_ea_{v'}$. Its outward conormals in the physical endpoint frames are $-y_e'(0)$ and $U_e^\dagger y_e'(1)$. The two diagonal blocks are $z\coth z\,I_2$ and the off-diagonal blocks are $-f(s)U_e$ and $-f(s)U_e^\dagger$. Summing the blocks at a loop gives $2z\coth z\,I_2-f(s)(U_e+U_e^\dagger)$. The loaded conormal matrix therefore equals
+
+$$
+K(s)=f(s)[L+(\cosh z-1)G]
+    =f(s)G^{1/2}(\cosh z\,I-B)G^{1/2}.
+$$
+
+In particular $K(0)=L$ by continuity. The trace inequality makes $W=C(\mathcal A+1)^{-1/2}$ bounded. A vertex current is a load on the form domain paired with $C$. The Laplace transform of $H(t)$ is $W(\mathcal A+1)(\mathcal A+s)^{-1}W^\dagger=K(s)^{-1}$ by the spectral theorem and this loaded form equation. For a scalar $\xi=\cos\alpha\in(-1,1)$, periodizing the resolvent kernel gives
+
+$$
+\sum_{m\in\mathbb Z}\frac{1}{z^2+(\alpha+2\pi m)^2}
+ =\frac{\sinh z}{2z(\cosh z-\cos\alpha)}.
+$$
+
+Its Fourier coefficients are $e^{-z|n|}/(2z)$. The inverse transform of $\sinh z/[z(\cosh z-\xi)]$ is consequently $(2/\tau)\sum_m e^{-t(\alpha+2\pi m)^2/\tau}$. Gaussian Poisson summation gives $\Psi_t(\xi)/\sqrt{\pi\tau t}$ for this series. Applying it to $B$ proves the vertex formula. This is the scalar periodization of the passive companion, with the degree matrix accounted for by congruence. [Scalar metric-graph diffusion, Theorem 1.1](PASSIVE_METRIC_GRAPH_DIFFUSION.md)
+
+For an energy $\sigma>0$ away from $(k\pi)^2/\tau$, the interval solution is uniquely determined by its endpoints. Substituting $s=-\sigma$ into the conormal calculation gives the Kirchhoff equation $B G^{1/2}a=\cos(\sqrt{\tau\sigma})G^{1/2}a$. Each eigenvalue $\xi=\cos\alpha$ of $B$ therefore gives the energies $(\alpha+2\pi m)^2/\tau$, $m\in\mathbb Z$, with the multiplicity of $\xi$. They are distinct within each family because $0<\alpha<\pi$, and different values of $\xi$ give disjoint families by the cosine equation. Zero energy would force parallel compatibility along all edges, excluded by the parallel pair. The least of the positive Dirichlet energies exceeds the principal energy of each family.
+
+At $\sigma=(k\pi)^2/\tau$, write $\epsilon_k=(-1)^k$. In the tail frame the interval solution is $a_v\cos(k\pi x)+b_e\sin(k\pi x)$ and $a_v=\epsilon_k U_e a_{v'}$. The parallel identity and marked transports force all $a_v=0$ for either parity. The conormal column for $b_e\in\mathbb C^2$ is $k\pi(-b_e,\epsilon_k U_e^\dagger b_e)$, with entries added at a loop. Its adjoint incidence equation is precisely the same twisted endpoint relation. The adjoint kernel is zero, so the incidence map from the $2|E_\Gamma|$ complex sine coefficients has rank $6$. This proves the multiplicities. The complete spectrum follows from compactness and the interval solution in every case. Summing the visible families by the Gaussian identity and adding the exceptional levels proves the full trace formula.
+

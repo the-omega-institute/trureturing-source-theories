@@ -1,0 +1,5 @@
+source_id = "continuum-su2-wilson-heat"
+path = "docs/develop/theory/CONTINUUM_SU2_WILSON_HEAT.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

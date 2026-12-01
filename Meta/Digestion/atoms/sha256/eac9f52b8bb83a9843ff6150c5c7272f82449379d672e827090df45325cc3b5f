@@ -1,0 +1,20 @@
+**Theorem 1.1 (Strict continuum heat separation on both original graphs).** On each of the six-edge and thirteen-edge unit-conductance graphs the ground energy of $\mathcal A_-$ is strictly smaller than that of $\mathcal A_+$. For every $t>0$ one has $\operatorname{Tr}H_-(t)>\operatorname{Tr}H_+(t)$ and $\operatorname{Tr}e^{-t\mathcal A_-}>\operatorname{Tr}e^{-t\mathcal A_+}$. The two-dimensional diagonal block at each vertex of $H_-(t)-H_+(t)$ is a strictly positive scalar times $I_2$.
+
+Write $\Delta$ for the value in arm $-$ minus that in arm $+$, and set $q=e^{-\tau/(4t)}$. At fixed $\theta>0$ and $\tau>0$, the first terms of the vertex and full trace gaps respectively are
+
+$$
+\bigl(\Delta\operatorname{Tr}H(t),\ \Delta\operatorname{Tr}e^{-t\mathcal A}\bigr)
+=\frac{\sin^3\theta\, q^9}{\sqrt{\pi\tau t}}
+\begin{cases}
+(3/4,\ 3\tau/2) & \text{on the six-edge mask},\\
+(10/81,\ \tau/3) & \text{on the thirteen-edge full graph}
+\end{cases}
++O(q^{16}/\sqrt t).
+$$
+
+The expansion is as $t\downarrow0$. The exact heat formulas are in §2 and the exact relative traces are in §3.
+
+All framed linear Weyl readings prescribed in advance as in the finite companion vanish exactly in both arms, and the homogeneous log-transport coefficients of degrees $1,\ldots,d-1$ vanish on paths delimited by its declared cuts and vertices for the prescribed order $d\ge2$. Every Wilson character of a word on at most two completed marked windows agrees, with powers, inverses, pair commutators and the reference loop allowed. The ordered triple has normalized character $\cos^3\theta\mp\sin^3\theta$ in the two arms. These facts use the original smooth generator profiles in their fixed edge frames and the original edge transports. The continuum change of variables below is internal to the edge equation.
+
+The five attaching words remain $x_0$, $x_1[a_1,b_1]^{-1}u^{-p}$, $x_2[a_2,b_2]^{-1}$, $x_3[a_3,b_3]^{-1}$ and $u^{p^{e+1}}$, where $x_0=r_1r_2r_3$ and $x_\ell=f_\ell r_\ell^{-1}$ is based at $0$ along the reference tree. Here $p$ is a prime and $e\ge1$. The primitive cycle $p^{e-1}x_1+x_2+x_3$ has the same rational filling and fills modulo $p^j$ exactly for $1\le j\le e$, with nonzero integral class $p^e[u]$. The six edges $E$ give the same correctable CSS erasure of the seven encoded $\mathbb F_p$ qudits. Indeed, the cells, the edge support and both boundary maps are exactly those of the finite companion's Proposition 3. The diffusion uses only the metric edges of this complex, with no vertex atoms or balancing loops. [Finite construction and topology, Theorems 1–2 and Proposition 3](FINITE_SU2_WILSON_AMBIGUITY_AND_HEAT.md)
+

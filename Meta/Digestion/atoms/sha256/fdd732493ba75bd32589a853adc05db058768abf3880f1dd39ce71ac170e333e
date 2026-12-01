@@ -1,0 +1,47 @@
+## 3. Strictness and the first short-time coefficients
+
+The diagonal blocks of $B_\pm$ are common real scalars $d_v I_2$. They vanish at every vertex of the mask and at vertices $1,2$ of the full graph. At vertex $0$ of the full graph the scalar is $(12\cos\eta+2)/18$. On cyclic side $\ell$ from $v$ to $v'$ the block is the quaternion matrix
+
+$$
+M_{\ell,\pm}=\frac{I_2+U_{\ell,\pm}}{\sqrt{g_vg_{v'}}}.
+$$
+
+Each such block is a positive scalar $\rho_\ell$ times a unit quaternion, with common $\rho_\ell$ in the two arms. Vertex gauges along the two tree sides make their blocks $\rho_1I_2$ and $\rho_2I_2$. Diagonalizing the remaining unit quaternion splits the matrix into two Hermitian scalar sectors of size three. The sectors are complex conjugates, so real spectral functions have identical real diagonal entries in both sectors. In the physical frames each vertex block of such a function is therefore scalar.
+
+Let $p_\pm(z)$ denote the characteristic polynomial in either sector and $Q_v(z)$ the diagonal cofactor of $zI-B_\pm$ in that sector. The cofactor is $(z-d_{v'})(z-d_{v''})-\rho_\ell^2$ for the side $\ell$ between the other two vertices. It is the same in both arms. Expanding the determinant gives $\prod_v(z-d_v)-\sum_\ell \rho_\ell^2(z-d_{\mathrm{opp}(\ell)})$ and the two cyclic terms $-2\operatorname{Re}(M_{1,\pm}M_{2,\pm}M_{3,\pm})$, where $\mathrm{opp}(\ell)$ is the vertex opposite side $\ell$. The cyclic product has real part $[(1+\cos\theta)^3\mp\sin^3\theta]/(g_0g_1g_2)$, since the imaginary axes are orthogonal and $ij=k$. Set $w=\sin^3\theta/(g_0g_1g_2)$. Thus $p_+(z)-p_-(z)=4w>0$. At the largest root of $p_+$ the polynomial $p_-$ is negative and tends to positive infinity at the right. Hence the largest root in arm $-$ is strictly larger. Proposition 2.1 and the strict decrease of $\arccos(\xi)^2$ on $(-1,1)$ give the ground gap.
+
+The Jacobi triple product for $0<q<1$ gives
+
+$$
+\Psi_t(\xi)=
+\prod_{m\ge1}(1-q^{2m})(1+2q^{2m-1}\xi+q^{4m-2}).
+$$
+
+For $\xi\in[-1,1]$ each affine factor has positive slope and is bounded below by $(1-q^{2m-1})^2>0$. A third derivative of a partial product is a sum of nonnegative terms. The term differentiating precisely the first three affine factors has a strictly positive limit, since the remaining factors have a positive product by summability. Local uniform convergence on compact complex sets follows from the same geometric bounds and gives convergence of the derivatives. Therefore $\Psi_t'''(\xi)>0$ throughout the spectral interval at every $t>0$.
+
+In either sector the difference of the diagonal resolvents is
+
+$$
+\frac{Q_v(z)}{p_-(z)}-\frac{Q_v(z)}{p_+(z)}
+ =4w\,\frac{Q_v(z)}{p_-(z)}\frac{1}{p_+(z)} .
+$$
+
+Write $\mu_j^\pm$, $j=1,2,3$, for the sector roots counted with multiplicity. The diagonal spectral measure in arm $-$ gives $Q_v(z)/p_-(z)=\sum_j\omega_{vj}/(z-\mu_j^-)$, where $\omega_{vj}\ge0$ and $\sum_j\omega_{vj}=1$. The contour formula for $\Psi_t$ applied to this resolvent difference yields the exact scalar diagonal gap
+
+$$
+D_v(t)=4w\sum_j\omega_{vj}[\mu_j^-,\mu_1^+,\mu_2^+,\mu_3^+]\Psi_t.
+$$
+
+The bracket is the third divided difference, obtained by integrating $\Psi_t(z)$ over the product of the four corresponding linear factors with the usual factor $1/(2\pi i)$. Repeated nodes use the Hermite limit. All nodes lie in $(-1,1)$. The divided difference is positive by $\Psi_t'''>0$, including repeated nodes by the integral formula over the simplex. Thus $D_v(t)>0$ and the vertex block gap of $H(t)$ is $D_v(t)I_2/(g_v\sqrt{\pi\tau t})$. The exact relative traces are
+
+$$
+\Delta\operatorname{Tr}H(t)=\frac{2}{\sqrt{\pi\tau t}}\sum_v\frac{D_v(t)}{g_v},
+\qquad
+\Delta\operatorname{Tr}e^{-t\mathcal A}
+ =\frac{\tau}{\sqrt{\pi\tau t}}\sum_v D_v(t).
+$$
+
+The common Dirichlet terms cancel from the second expression.
+
+The diagonal block moments in the two arms agree through degree two because the diagonal and the squared side magnitudes agree. In degree three all closed walks other than the two cyclic triangles use only scalar diagonals and backtracking pairs. The triangles contribute twice the real part of their product at each vertex. Cyclic invariance of the real part thus gives $(B_-^3-B_+^3)_{vv}=4wI_2$. Since $T_3(\xi)=4\xi^3-3\xi$, the first term of $D_v(t)$ is $32w q^9$. For $n\ge4$, $|T_n(\xi)|\le1$ on both spectra, so the remaining series contributes $O(q^{16})$ as $t\downarrow0$. The vertex coefficient before $q^9/\sqrt{\pi\tau t}$ is $64w\sum_v g_v^{-1}$ and the full coefficient is $96\tau w$. Substitution of $(4,4,4)$ and $(18,4,4)$ proves the coefficients in Theorem 1.1.
+

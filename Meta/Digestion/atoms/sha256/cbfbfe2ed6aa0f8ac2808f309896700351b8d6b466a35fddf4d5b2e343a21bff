@@ -1,0 +1,18 @@
+**Theorem 5.1 (Weighted extension).** Give the reference edge and marked edge on side $\ell$ arbitrary fixed positive conductances $\alpha_\ell,\beta_\ell$ respectively. Give each exterior loop an arbitrary positive conductance. Use the same weights in the two arms and keep each of the six conductances when passing to the full graph. Each edge of conductance $c_e$ has length one, conductivity $c_e$ and capacity density $\tau c_e$. Then the strict ground gap, the strict diagonal vertex heat gaps and the strict full heat trace gap of Theorem 1.1 hold on both graphs. Define $g_v$ as the weighted degree of vertex $v$ counting both ends of a loop and put
+
+$$
+w=\frac{\beta_1\beta_2\beta_3\sin^3\theta}{g_0g_1g_2}.
+$$
+
+The first coefficients before $q^9/\sqrt{\pi\tau t}$ are $64w\sum_v g_v^{-1}$ for the vertex trace and $96\tau w$ for the full trace, with the same $O(q^{16}/\sqrt t)$ remainder at fixed weights, $\theta$ and $\tau$.
+
+*Proof.* Use the weighted form $\sum_e c_e\int_0^1\|(\partial_x+A_e)u_e\|^2\,dx$ and Hilbert measure $\tau c_e\,dx$ on edge $e$. The interior equation and the endpoint interpolation are the same as in §2 since the ratio of conductivity to density is $1/\tau$. Multiplying each conormal by $c_e$ gives the formula for $K(s)$ with the weighted $L$ and $G$. The two sign energies for $I\pm B$ are weighted by the same positive $c_e$, so their kernels are again zero by the parallel relations. The form still has compact embedding and bounded vertex evaluation. At the exceptional levels each incidence column is scaled by $c_e>0$, preserving rank and zero vertex trace. Thus the three formulas of Proposition 2.1 apply with weighted $B$ and $G$.
+
+On side $\ell:v\to v'$ replace the numerator of $M_{\ell,\pm}$ by $\alpha_\ell I_2+\beta_\ell U_{\ell,\pm}$. Its modulus is positive and independent of the arm, as its square before degree normalization is $\alpha_\ell^2+\beta_\ell^2+2\alpha_\ell\beta_\ell\cos\theta$. The diagonal block at any vertex is the sum of $c_e(U_e+U_e^\dagger)/g_v$ over its loops, which is scalar and common since each loop in the finite pair has the same angle in both arms. The tree gauges and the common cofactor calculation thus apply. The cyclic product has real part
+
+$$
+\frac{\prod_\ell(\alpha_\ell+\beta_\ell\cos\theta)\mp\beta_1\beta_2\beta_3\sin^3\theta}{g_0g_1g_2},
+$$
+
+because pairwise products of distinct imaginary axes contribute zero real part. Therefore $p_+-p_-=4w>0$, giving the strict ground inequality by the largest-root argument. The same resolvent calculation yields $D_v(t)$ of §3 with the weighted sector roots and weights. Its strict positivity and the two exact relative trace formulas follow with the corresponding degrees. The cyclic moment computation still gives $(B_-^3-B_+^3)_{vv}=4wI_2$, so the Chebyshev expansion yields the asserted coefficients. This extension uses the same transports, edge cuts, cellular attachments and designated erasure.
+
