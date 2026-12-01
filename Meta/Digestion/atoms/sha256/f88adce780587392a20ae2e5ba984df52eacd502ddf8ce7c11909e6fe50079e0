@@ -1,0 +1,22 @@
+### 35.6. Sources, audit and outstanding scope
+
+The literature-attested inputs are Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, (2.3)–(2.5) for the forms and embedding, (3.20)–(3.27) for the two-mode channel, Theorem 3.1 for the qubit inequality and (3.54)–(3.55) for the target and coefficient in Remark 3.15. The two-endpoint comparison, entropy transfer, two-mode strictness, restricted sharpness quantifier and exact witness in this section are repo-derived. Lemma 35.3 uses the repository's one-mode cubic scalar calculation with the strict derivative signs retained and independently checked. The earlier supplies for the two-mode reduction are the repeated-root expansion in §32D of the reference and control volume and the one-distinguished-root comparison in §34.4 of this volume. [Wu v1][wu35-arxiv] · [Wu v1, (3.54)–(3.55)][wu35-deficit] · [Reference and control, §32D][wu35-32d] · [Theory #171][wu35-pr]
+
+The author proof and independent audit were produced on 1 December 2026 in separate Codex sessions using the same gpt-6.2-sol model family. The audit followed the pinned terminal proof, re-derived the signed energy and entropy identities, checked the scalar convexity algebra symbolically and independently evaluated the witness and complex-frame tests in exact arithmetic. Its verdict passed without a substantive proof repair. This append uses the theory-volume-template and codex-theory-ingest conventions. The published prefix through §34 is from Theory #171, merge commit `4252488fa33ee1f90f52840b6747deb99696ad17`, SHA-256 `2a6354eded948d2fd6914f2081a915b65ba3ec2597ccd7e56422a72fd4acf8d8`.
+
+- Author proof, `proof.txt`, SHA-256 `230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835`.
+- Author exact replay, `replay.py`, SHA-256 `a915a609314af436a22712ccd29a6fff518ac69b646353be974ae2a62950f731`.
+- Independent audit, `../wu-unequal-repeated-middle-audit-20261201/audit.txt`, SHA-256 `408bffcc2de68005434a88e9e86fcefc5464f248190a5ee5020499ad850f468a`.
+- Independent audit result, `../wu-unequal-repeated-middle-audit-20261201/result.txt`, SHA-256 `046c69ac660ade2873abb5f5f18b8f8818c40622a72c9b4c969a3765abc4972f`.
+
+The author replay runs as `python3 -B replay.py` with SymPy 1.14.0. It checks the three exact witness energies and the comparison identity on Gaussian-rational frames, including singular cases. The audit independently recovers the two signed gaps and positive deficit bound, and checks the scalar coefficient and derivative identities by rational-function cancellation. The ordinary arguments in §§35.1–35.4 establish the universal statements.
+
+The inequality at arbitrary separated unequal odds with four distinct weighted roots remains outstanding outside the previously proved regions, including those of §34. Centering at a point between distinct middle roots can put two different roots on the same side and reverse the useful off-diagonal sign. For example, with $t=2$, roots $(1/8,1/4,1/2,1)$ and center $3/8$, the directed cell from $1/4$ to $1/8$ has centered cost $-13/512$ and weight one when these lines are $01$ and $00$ for $J=I\otimes e$. This shows the boundary of the sign argument. Wu's unrestricted conjecture retains its original quantifiers and remains outstanding here. [Wu v1, Conjecture 3.14 and Remark 3.15][wu35-deficit]
+
+[wu35-arxiv]: https://arxiv.org/abs/2610.33686v1
+[wu35-channel]: https://arxiv.org/html/2610.33686v1#S3.E20
+[wu35-qubit]: https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+[wu35-deficit]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu35-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/171
+[wu35-32d]: https://github.com/the-omega-institute/trureturing-source-theories/blob/4252488fa33ee1f90f52840b6747deb99696ad17/docs/develop/theory/ContextualSpacetimeQuantum/017_032_REFERENCE_AND_CONTROL.md#32d-指数三下迹态旁观模与二重中间根的精确最小亏量
+

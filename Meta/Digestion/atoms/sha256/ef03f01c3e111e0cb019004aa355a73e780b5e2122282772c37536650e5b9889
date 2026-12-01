@@ -1,0 +1,4 @@
+## 35. Wu’s cubic inequality for two CAR modes with a repeated middle weighted root
+
+Theorem 35.4 covers all finite unequal odds and all complex frames at a repeated middle weighted root. It extends the one-distinguished-root comparison of Theorem 34.3 to two endpoint lines and uses the repeated-level expansion of §32D in the reference and control volume. The sharpness quantifier and the two commuting-jump obstructions are in §35.4. [Theory #171][wu35-pr] · [Reference and control, §32D][wu35-32d]
+

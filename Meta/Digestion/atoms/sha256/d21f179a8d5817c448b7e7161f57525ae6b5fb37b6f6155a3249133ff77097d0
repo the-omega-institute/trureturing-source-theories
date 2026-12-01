@@ -1,0 +1,17 @@
+### 35.5. Direct equal-cap substitution
+
+The independent audit also tests changing the warm reference directly to the cold reference while holding the weighted input fixed. Write $\Phi_{t,4}(Y)=\Delta_{t,4}(G^{-1}YG^{-1})$ with $G=(d_t\otimes d_4)^{1/6}$. For $Y_u=\operatorname{diag}(u^{-2},u^{-1},u^{-1},1)$, the warm energies at ratios $2,4$ are $(0,243/2080)$ at $u=2$ and $(195/2048,0)$ at $u=4$ by (35.3). The cold contributions cancel in the difference. The entropy change from $(4,4)$ to $(2,4)$ is $T\log(9/65)+3\log(2)\operatorname{Tr}(Y_u^3N_r)$. Consequently
+
+$$
+\begin{aligned}
+(\Phi_{2,4}-\Phi_{4,4})(Y_2)
+&=-\frac{243}{2080}+\frac{15}{56}\frac{81}{64}\left[\log_2(65/9)-\frac83\right]
+<-\frac{891}{232960},\\
+(\Phi_{2,4}-\Phi_{4,4})(Y_4)
+&=\frac{195}{2048}-\frac{15}{56}\left(\frac{65}{64}\right)^2
+\left[\frac{192}{65}-\log_2(65/9)\right]>\frac{65}{4096}.
+\end{aligned}
+$$
+
+The rational estimates use $(65/9)^3>2^8$ and $65/9<2^3$. These opposite signs rule out a direct order between the two deficits on the repeated-middle family.
+

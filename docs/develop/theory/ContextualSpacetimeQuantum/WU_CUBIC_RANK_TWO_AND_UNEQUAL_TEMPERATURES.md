@@ -3990,3 +3990,282 @@ The exact replays certify the displayed constants and algebraic checks. The opti
 [wu34-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/161
 
 ## 追加锚（本行以下为增补区）
+
+## 35. Wu’s cubic inequality for two CAR modes with a repeated middle weighted root
+
+Theorem 35.4 covers all finite unequal odds and all complex frames at a repeated middle weighted root. It extends the one-distinguished-root comparison of Theorem 34.3 to two endpoint lines and uses the repeated-level expansion of §32D in the reference and control volume. The sharpness quantifier and the two commuting-jump obstructions are in §35.4. [Theory #171][wu35-pr] · [Reference and control, §32D][wu35-32d]
+
+### 35.1. Physical normalization and the single-mode minimum
+
+Use ordinary trace, natural logarithms and occupation order $00,01,10,11$. For each finite $t\ge1$ set $a_t=(1+t^3)^{-1}$, $b_t=t^3a_t$, $d_t=\operatorname{diag}(a_t,b_t)$ and $\gamma_t=9a_t/4$. For $1\le r\le R<\infty$ put $D=d_r\otimes d_R$, $G=D^{1/6}$ and $Y=GXG$. The lowering jumps in this convention are
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),
+\qquad W=\operatorname{diag}(1,1,1,-1),\\
+J_r&=W(e\otimes I)W=e\otimes Z,\qquad J_R=I\otimes e.
+\end{aligned}
+\tag{35.1}
+$$
+
+The subscripts $r,R$ label the two distinct modes even when the ratios coincide. In these coordinates the Wick lowering letters, up to normalization, are $e\otimes I$ and $Z\otimes e$. Each dissipator commutes in its action with multiplication by the other mode's Wick letters. On its own single-mode basis $I$, the Wick letter, its adjoint and $N_t-b_t I$, it has rates $0,1,1,2$, where $N_t=J_t^\ast J_t$. Hence the sum has the Wick-degree rates of Wu's number generator. Equivalently, Wu's product channel (3.20)–(3.27) conjugates the first qubit channel by $W$ in this tensor order. Conjugation of both jumps by $W$ gives the warm jump $e\otimes I$ and the cold jump $Z\otimes e$ used in §34.1 and commutes with $D$. [Wu v1, two-mode channel][wu35-channel]
+
+With $K_J(A)=\{J^\ast J,A\}/2-J^\ast A J$ use the positive Dirichlet-sign generator $L=\sum_{t=r,R}(2a_t K_{J_t}+2b_t K_{J_t^\ast})$, summing over modes. Let $f(u)=u\log u$ for $u>0$ and $f(0)=0$. At $s=3$ the physical forms at cap $\beta=3\log R$ are
+
+$$
+\begin{aligned}
+T&=\operatorname{Tr}Y^3,\qquad
+E_D(X)=\tfrac98\operatorname{Tr}(Y^2G L(X)G),\\
+H_D(X)&=\operatorname{Tr} f(Y^3)-f(T)-\operatorname{Tr}(Y^3\log D),\\
+\alpha(t)&=\frac{3(t^2-1)}{4(t^2+t+1)\log t}\quad(t>1),\qquad
+\alpha(1)=\tfrac12,\qquad
+\Delta_{r,R}(X)=E_D(X)-\alpha(R)H_D(X).
+\end{aligned}
+\tag{35.2}
+$$
+
+At $\beta=3\log t>0$, (3.55) gives $\alpha(t)^{-1}=(2\beta/9)[\coth(\beta/3)+\coth(\beta/6)]$. The function $u\coth u$ is strictly increasing for $u>0$ because $\sinh(2u)>2u$, and it tends to $1$ as $u$ decreases to zero. Thus $\alpha$ is positive, continuous and strictly decreasing on the finite ratios $t\ge1$. [Wu v1, (3.54)–(3.55)][wu35-deficit]
+
+The modular identity $GJG^{-1}=t^{-1/2}J$ for $J=J_t$ gives gain terms $-2a_t tJ^\ast YJ$ and $-2b_t t^{-1}JYJ^\ast$ in the sandwiched generator. The anticommutator terms have projections $N=J^\ast J$ and $I-N=JJ^\ast$. After contracting against $(9/8)Y^2$ and cycling the trace, the mode energy is
+
+$$
+E_t(Y;J)=\gamma_t\operatorname{Tr}\bigl([t^3(I-N)+N]Y^3\bigr)
+-\gamma_t\bigl[t^2\operatorname{Tr}(Y^2JYJ^\ast)+t\operatorname{Tr}(YJY^2J^\ast)\bigr].
+\tag{35.3}
+$$
+
+The same formula defines $E_t(B;e)$ for a weighted qubit. In a complex orthonormal eigenbasis $(v_i)$ with roots $(x_i)$, the directed cost at target $x$ and source $y$ is $C_t(x,y)=\gamma_t(tx-y)^2(tx+y)$. The weights are $w_{ik}=|\langle v_i,Jv_k\rangle|^2$ with row and column sums $1-\langle v_i,Nv_i\rangle$ and $\langle v_k,Nv_k\rangle$, respectively. Summing $C_t(x_i,x_k)w_{ik}$ gives (35.3). The matrix elements use the signed jumps in (35.1).
+
+**Lemma 35.1 (modewise minimum at fixed endpoint occupations).** Let $Y=nI+(m-n)P+(1-n)Q$ with $0\le m\le n\le1$ and complex orthogonal rank-one projections $P,Q$. Put $(P_-,P_+)=(P,Q)$ and $(x_-,x_+)=(m,1)$. For one physical jump $J=J_t$, set $\nu_i=\operatorname{Tr}(P_iN)$ and $w_{ik}=\operatorname{Tr}(P_iJP_kJ^\ast)$ for $i,k\in\{-,+\}$. Define
+
+$$
+\begin{aligned}
+u_i&=(\sqrt{1-\nu_i},\sqrt{\nu_i})^{\mathsf T},\qquad
+B_{t,i}=nI_2+(x_i-n)u_i u_i^\ast,\\
+K_{ik}&=\gamma_t(x_i-n)(x_k-n)\bigl[t^2(x_i+n)+t(x_k+n)\bigr].
+\end{aligned}
+\tag{35.4}
+$$
+
+The comparison blocks have roots $(m,n)$ and $(n,1)$, and the following identity gives the minimum over all frames at the two prescribed occupations for this mode.
+
+$$
+\begin{aligned}
+E_t(Y;J)&=E_t(B_{t,-};e)+E_t(B_{t,+};e)+L_t,\\
+L_t&=\sum_i K_{ii}\bigl[\nu_i(1-\nu_i)-w_{ii}\bigr]
+      +\sum_{i\ne k}(-K_{ik})w_{ik}\ \ge0 .
+\end{aligned}
+\tag{35.5}
+$$
+
+Proof. Subtract the separable cost $C_t(x,n)+C_t(n,y)-C_t(n,n)$ from each directed cost. Its weighted sum depends only on the roots and the two endpoint occupations, since the two lines at $n$ have total occupation $2-\nu_--\nu_+$. The remaining cost is zero if either root equals $n$ and is $-K_{ik}$ on the endpoint cells. The bracket in (35.4) is nonnegative, so $K_{ii}\ge0$ and $K_{ik}\le0$ for $i\ne k$. The jump maps the occupied plane isometrically onto the empty plane and vanishes on the empty plane. Cauchy–Schwarz applied to the two components of each endpoint gives $w_{ii}\le\nu_i(1-\nu_i)$.
+
+Choose orthonormal $f_-,f_+$ in the empty plane. The planes spanned by $(f_i,J^\ast f_i)$ are mutually orthogonal and reduce $J$ and $J^\ast$. Place endpoint $i$ at $\sqrt{1-\nu_i}\,f_i+\sqrt{\nu_i}\,J^\ast f_i$ and use root $n$ on its orthogonal line within that plane. The jump is $e$ in each ordered basis and the weighted matrices are exactly $B_{t,i}$. This realizes both diagonal bounds and gives zero off-diagonal endpoint weights. The separable sum is preserved, so subtracting the achieved energy proves (35.5). The construction applies separately to each physical mode. Both equalities in (35.5) refer to the energy contributions of the same original $Y$, and the two auxiliary frames may differ. At a tie the corresponding centered coefficient vanishes. $\square$
+
+### 35.2. The entropy identity and qubit equality
+
+**Lemma 35.2 (entropy of the comparison blocks).** With the blocks of Lemma 35.1 define $H_t(B)=\operatorname{Tr}f(B^3)-f(\operatorname{Tr}B^3)-\operatorname{Tr}(B^3\log d_t)$. Set $T_-=m^3+n^3$, $T_+=n^3+1$, $T=T_-+T_+$ and $S_0=f(m^3)+2f(n^3)+f(1)$. Then
+
+$$
+\begin{aligned}
+\sum_{t=r,R}\sum_{i\in\{-,+\}}H_t(B_{t,i})&=H_D(X)+I_\ast,\\
+I_\ast&= S_0+f(T)-2f(T_-)-2f(T_+)\\
+      &= T D_{\mathrm{rel}}(\pi\Vert\pi_{\mathrm{row}}\otimes\pi_{\mathrm{col}}),
+\qquad
+\pi=\frac1T\begin{pmatrix}m^3&n^3\\ n^3&1\end{pmatrix}.
+\end{aligned}
+\tag{35.6}
+$$
+
+Here $I_\ast\ge0$ with equality exactly for $m=n^2$, including the case $T_-=0$.
+
+Proof. Each $H_t(B)$ is the mass $\operatorname{Tr}B^3$ times the relative entropy of the trace-one cube to $d_t$ when that mass is positive, and is zero at zero mass. It is nonnegative by Klein's inequality. For a fixed mode the preserved occupations and the cube expansion give the sum of the two qubit log-field terms as $\operatorname{Tr}(Y^3[(\log a_t)I+3(\log t)N_t])$. The two fields sum to $\log D$. Each mode contributes one $S_0$ and the two mass normalization terms $-f(T_-)-f(T_+)$. Subtracting the physical entropy gives the first expression for $I_\ast$. Both marginals of the classical block table are $(T_-,T_+)/T$, giving the second expression by expansion. Every occupied cell has positive product-marginal mass. Classical relative entropy vanishes precisely at the product distribution, which for this two-by-two table is equivalent to $m^3=n^6$, also when the first row and column vanish. The table encodes the comparison block masses and the common spectrum. $\square$
+
+**Lemma 35.3 (strict cubic qubit bound).** For a finite $t\ge1$ and any positive semidefinite weighted qubit $B$, put $F_t(B)=E_t(B;e)-\alpha(t)H_t(B)$. Then $F_t(B)\ge0$, with equality exactly when $B^3=(\operatorname{Tr}B^3)d_t$.
+
+Proof. The inequality is Wu v1, Theorem 3.1, at parameter magnitude $(3/2)\log t$, with the singular case by continuity. The following scalar calculation gives the equality condition. Write $a=a_t$, $b=b_t$, $\gamma=\gamma_t$ and $\alpha=\alpha(t)$, and put
+
+$$
+\begin{aligned}
+c&=\gamma t(t+1)/2,\qquad e_0=\gamma t(t-1)/6,\\
+d&=\frac{2\gamma t(t-1)(t^2+4t+1)}{3(t^2+t+1)},\qquad
+h=\gamma(t-1)^2(t+1)+\alpha\log(4ab).
+\end{aligned}
+$$
+
+Let $v\le w$ be the roots and $z=1-2\nu$ for occupation $\nu$ of the upper line. The two self weights are $(1-z^2)/4$, and the low/high and high/low weights are $(1-z)^2/4$ and $(1+z)^2/4$ in target/source order. Expanding (35.3) and the entropy field, whose linear coefficient in $z$ is $(3/2)\log(t)(w^3-v^3)$, gives
+
+$$
+\begin{aligned}
+F_t(B)
+&=\tfrac h2(v^3+w^3)
++\alpha\bigl[(v^3+w^3)\log((v^3+w^3)/2)-f(v^3)-f(w^3)\bigr]\\
+&\quad+\tfrac12\bigl[c(w-v)^2(w+v)(1+z^2)
++(d(w^3-v^3)+2e_0(w-v)^3)z\bigr].
+\end{aligned}
+\tag{35.7}
+$$
+
+The linear term uses $d+2e_0=\gamma(t^3-1)-3\alpha\log t$. For $0<v<w$ use the ratio $q=w/v$, and define
+
+$$
+\begin{aligned}
+A(q)&=c(q-1)^2(q+1),\qquad
+N(q)=(d+2e_0)(q^2+1)+(d-4e_0)q,\\
+Q(q)&=\log((1+q^3)/2)-\frac{3q^3\log q}{1+q^3},\\
+g_t(q)&=\frac h2+\alpha Q(q)+\frac{A(q)}{2(1+q^3)}
+-\frac{N(q)^2}{8c(q+1)(1+q^3)} .
+\end{aligned}
+$$
+
+Completing the square in (35.7) gives
+
+$$
+\frac{F_t(B)}{v^3+w^3}
+=g_t(q)+\frac{A(q)}{2(1+q^3)}
+\left[z+\frac{N(q)}{2c(q-1)(q+1)}\right]^2 .
+\tag{35.8}
+$$
+
+For $q>1$, differentiation gives
+
+$$
+\begin{aligned}
+g_t'(q)&=\frac{q^2}{(1+q^3)^2}[D_0(\log q)-9\alpha\log q],\\
+D_0(x)&=2p_0\sinh(2x)+2q_0\sinh x-k_0\tanh(x/2),\\
+p_0&=\frac{(d-4e_0)^2+4(c-3e_0)(c+3e_0)}{8c},\\
+q_0&=\frac{d^2+4de_0+2c^2+22e_0^2}{2c},\qquad
+k_0=\frac{3(d+8e_0)^2}{8c}.
+\end{aligned}
+\tag{35.9}
+$$
+
+Indeed $Q'(q)=-9q^2\log(q)/(1+q^3)^2$, and the rational part of the derivative after multiplication by $(1+q^3)^2/q^2$ collects into $p_0(q^2-q^{-2})+q_0(q-q^{-1})-k_0(q-1)/(q+1)$. Since $c-3e_0=\gamma t>0$ and $d,e_0\ge0$, the coefficients $p_0,q_0$ are positive and $k_0\ge0$. Thus
+
+$$
+D_0''(x)=8p_0\sinh(2x)+2q_0\sinh(x)
++\tfrac{k_0}{2}\operatorname{sech}^2(x/2)\tanh(x/2)>0\qquad(x>0).
+$$
+
+As $D_0(0)=0$, its secant slope $D_0(x)/x$ strictly increases on $x>0$. For $t>1$, substitution of $\alpha\log t=3(t^2-1)/(4(t^2+t+1))$ gives $D_0(\log t)=9\alpha\log t$ and $N(t)=2c(t-1)(t+1)$. Hence $g_t$ has its unique minimum at $q=t$. There the square vanishes at $z=-1$, the Gibbs-aligned qubit, so $g_t(t)=0$ by vanishing of the energy and entropy. At $t=1$, $D_0'(0)=9\alpha(1)$ and $g_1(1)=0$ by substitution, so $g_1'(q)>0$ for $q>1$.
+
+For $v=w>0$ the deficit per mass is $h/2\ge g_t(1)$, using the continuous rational formula at $q=1$. This is positive for $t>1$, and a flat qubit at $t=1$ is Gibbs. For $v=0<w$, $Q(q)$ tends to $-\log 2$ and the rational terms in $g_t$ have finite limits. Since $g_t$ strictly increases for $q>t$, $g_t(\infty)>0$. Continuity of (35.7) then gives $F_t(B)\ge w^3g_t(\infty)>0$. Finally $B=0$ has zero energy and entropy. These cases and (35.8) give the stated equality condition. [Wu v1, Theorem 3.1][wu35-qubit] $\square$
+
+### 35.3. Strict inequality at unequal odds
+
+**Theorem 35.4 (two-mode CAR cubic inequality at repeated middle weighted roots).** Let $1\le r\le R<\infty$ be cube roots of the two Gibbs odds, with $D=d_r\otimes d_R$, $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$, and cap $\beta=3\log R$. Use the physical CAR generator from (35.1)–(35.2) at exponent $s=3$. For every pair of complex orthogonal rank-one projections $P,Q$ and every $0\le m\le n\le1$, set
+
+$$
+Y=nI+(m-n)P+(1-n)Q,\qquad X=D^{-1/6}YD^{-1/6}.
+$$
+
+If $r<R$ then $E_D(X)-\alpha(R)H_D(X)>0$, including all tied and zero-root faces. On this normalization the deficit has a positive lower bound over all roots and frames for every nonempty compact subset of the finite unequal-odds domain. The strict inequality extends by homogeneity to every nonzero complex positive semidefinite $X$ with a repeated middle eigenvalue of $D^{1/6}XD^{1/6}$, equivalently of its cube. For $r=R$ the deficit is nonnegative on the same spectral family, with equality exactly at scalar physical inputs $X=cI$, $c\ge0$. At unequal odds the zero input gives equality on the unnormalized family.
+
+Proof. Combine (35.5) and (35.6) with the qubit deficits of Lemma 35.3. This gives the exact decomposition
+
+$$
+\Delta_{r,R}(X)=\alpha(R)I_\ast+
+\sum_{t=r,R}\left\{L_t+\sum_{i\in\{-,+\}}\left[
+F_t(B_{t,i})+(\alpha(t)-\alpha(R))H_t(B_{t,i})
+\right]\right\}.
+\tag{35.10}
+$$
+
+All terms on the right are nonnegative by (35.5), (35.6), Lemma 35.3 and monotonicity of $\alpha$. Each qubit keeps its own Gibbs reference. The upper blocks have positive mass $1+n^3$ and roots $(n,1)$. Their two qubit deficits can vanish simultaneously only if $n=1/r=1/R$. More explicitly, the estimates for $g_t$ give
+
+$$
+\Delta_{r,R}(X)\ge\alpha(R)I_\ast
++(1+n^3)\bigl[g_r(1/n)+g_R(1/n)\bigr],
+\tag{35.11}
+$$
+
+where $1/n=\infty$ at $n=0$, and the estimate at $n=1$ uses $h/2\ge g_t(1)$. The right side is positive at unequal odds. For $m=n=0$ the lower blocks have zero mass and $I_\ast=0$, while both upper blocks are rank one and give strictness. At $m=0<n$ one has $I_\ast>0$. The formulas also cover $m=n$ and $n=1$.
+
+At equal ratio $t$ equality forces $m=n^2$ by (35.6) and $n=1/t$ by the upper block equality. For $t>1$, both qubit spectra have distinct positive roots. Each lower endpoint must be empty and each upper endpoint occupied for each mode, by their Gibbs alignment. Thus $P$ projects onto $00$, $Q$ onto $11$, and $Y=\operatorname{diag}(t^{-2},t^{-1},t^{-1},1)$ is proportional to $D^{1/3}$. At $t=1$, $m=n=1$ and $Y=I$. A scalar physical input gives zero directly since $L(I)=0$ and its weighted cube is proportional to $D$.
+
+For finite odds the reference is faithful and the energy and entropy are continuous in the roots and the complex frame, also on the singular faces by $f(0)=0$. The normalized root triangle and the space of orthogonal rank-one pairs are compact, giving the positive minimum on the asserted compact odds sets. Any nonzero input of the specified spectral type has weighted roots $(hm,hn,hn,h)$ with $h>0$. Scaling $Y$ and $X$ by $h$ multiplies the energy and entropy by $h^3$, since the entropy's two scalar logarithmic contributions cancel. This proves the unnormalized claim. $\square$
+
+### 35.4. Sharpness of the cap and exact comparison obstructions
+
+**Corollary 35.5 (sharp cap uniformly in the warm odds).** For each fixed finite $R>1$, $\alpha(R)$ is the largest coefficient valid on the repeated-middle family simultaneously for all $1\le r<R$. At each fixed unequal pair the coefficient admits a strict improvement on this family. The same $\alpha(R)$ is an upper bound for any coefficient on the full two-mode positive cone at any fixed pair $1\le r\le R$ with $R>1$.
+
+Proof. Take a cold qubit $B_\theta$ with roots $(1/R,1)$, whose upper line is rotated from $|1\rangle$ by an angle $\theta$, so that $z=-1+2\sin^2\theta$. Its entropy is exactly $3\log R(1-R^{-3})\sin^2\theta$. At $q=R$ the square in (35.8) gives a positive constant times $\sin^4\theta$ for the deficit. It follows that $E_R(B_\theta;e)/H_R(B_\theta)\longrightarrow\alpha(R)$ as $\theta$ tends to zero through nonzero angles.
+
+Put $A=\operatorname{diag}(1/r,1)$ and lift by $Y=W(A\otimes B_\theta)W$. Conjugating both jumps by $W$ puts them at $e\otimes I$ and $Z\otimes e$. The warm contribution vanishes because $A^3$ is proportional to $d_r$. Since $[A,Z]=0$, (35.3) multiplies the cold qubit energy by $\operatorname{Tr}A^3$. The product logarithm and the Gibbs alignment of $A$ give the same multiplier for $H_D$ relative to $H_R(B_\theta)$. This proves the coefficient upper bound on the full cone. At $r=R$ the lift has roots $(R^{-2},R^{-1},R^{-1},1)$. A coefficient valid uniformly over $1\le r<R$ at this fixed $R$ would extend to $r=R$ by continuity for each of these fixed weighted inputs, taking $X=D^{-1/6}YD^{-1/6}$ for each pair. The limiting ratio therefore proves sharpness with the asserted quantifier. At the fully tracial cap the whole-cone coefficient upper bound $1/2$ also follows by lifting the tracial qubit sharpness example of Wu v1.
+
+At a fixed unequal pair Theorem 35.4 gives a positive minimum $\delta$ on the normalized family. There $H_D(X)\le T\log(1/\lambda_{\min}(D))\le4\log(1/\lambda_{\min}(D))$. Adding $\delta/[4\log(1/\lambda_{\min}(D))]$ to $\alpha(R)$ preserves the bound, first on the normalization and then by homogeneity. [Wu v1, one-qubit sharpness][wu35-qubit] $\square$
+
+**Proposition 35.6 (two untwisting comparisons fail at $(r,R)=(2,4)$).** In (35.1)–(35.2) take $m=1/4$, $n=1/2$, $P=uu^\ast$ and $Q=vv^\ast$, with $u=(1,1,1,0)^{\mathsf T}/\sqrt3$ and $v=(0,-1,1,1)^{\mathsf T}/\sqrt3$. Replacing the warm jump by $e\otimes I$ produces commuting jumps. The physical energy on $Y$ is smaller than the commuting-jump energy on $Y$ by $1/12$ and smaller than the commuting-jump energy on $WYW$ by $9/260$. The physical deficit is greater than $1143/3640$.
+
+Proof. The two vectors are orthonormal and give
+
+$$
+Y=\frac1{12}\begin{pmatrix}
+5&-1&-1&0\\
+-1&7&-3&-2\\
+-1&-3&7&2\\
+0&-2&2&8
+\end{pmatrix},
+\qquad D=\operatorname{diag}(1,64,8,512)/585 .
+$$
+
+For each jump $J$ apply the sandwiched linear map
+
+$$
+\mathcal A_t(Y;J)=
+\frac{NY+YN+t^3[(I-N)Y+Y(I-N)]-2tJ^\ast YJ-2t^2JYJ^\ast}{1+t^3}
+$$
+
+with $N=J^\ast J$ and contract against $(9/8)Y^2$ for the given input. The two mode values and their sum are
+
+$$
+\begin{array}{c|ccc}
+ &\text{warm}&\text{cold}&\text{sum}\\
+\mathrm{CAR}\text{ on }Y &117/256&12663/16640&5067/4160\\
+\text{commuting on }Y &415/768&12663/16640&16241/12480\\
+\text{commuting on }WYW &117/256&13239/16640&5211/4160 .
+\end{array}
+$$
+
+Thus the physical energy minus the respective comparison energies is $-1/12$ and $-9/260$. The fixed $D$ commutes with $W$, so both comparisons use the same entropy. The mass is $81/64$, and the diagonal of $Y^3$ is $(17,73,73,80)/192$. Inserting these entries and the four cubed roots into (35.2) gives $H_D=(81/64)\log(65/9)-(27/64)\log2$. Since $\alpha(4)=15/(56\log2)$ and $65/9<8$, it follows that $\alpha(4)H_D<405/448$ and hence the physical deficit exceeds $5067/4160-405/448=1143/3640$. $\square$
+
+### 35.5. Direct equal-cap substitution
+
+The independent audit also tests changing the warm reference directly to the cold reference while holding the weighted input fixed. Write $\Phi_{t,4}(Y)=\Delta_{t,4}(G^{-1}YG^{-1})$ with $G=(d_t\otimes d_4)^{1/6}$. For $Y_u=\operatorname{diag}(u^{-2},u^{-1},u^{-1},1)$, the warm energies at ratios $2,4$ are $(0,243/2080)$ at $u=2$ and $(195/2048,0)$ at $u=4$ by (35.3). The cold contributions cancel in the difference. The entropy change from $(4,4)$ to $(2,4)$ is $T\log(9/65)+3\log(2)\operatorname{Tr}(Y_u^3N_r)$. Consequently
+
+$$
+\begin{aligned}
+(\Phi_{2,4}-\Phi_{4,4})(Y_2)
+&=-\frac{243}{2080}+\frac{15}{56}\frac{81}{64}\left[\log_2(65/9)-\frac83\right]
+<-\frac{891}{232960},\\
+(\Phi_{2,4}-\Phi_{4,4})(Y_4)
+&=\frac{195}{2048}-\frac{15}{56}\left(\frac{65}{64}\right)^2
+\left[\frac{192}{65}-\log_2(65/9)\right]>\frac{65}{4096}.
+\end{aligned}
+$$
+
+The rational estimates use $(65/9)^3>2^8$ and $65/9<2^3$. These opposite signs rule out a direct order between the two deficits on the repeated-middle family.
+
+### 35.6. Sources, audit and outstanding scope
+
+The literature-attested inputs are Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, (2.3)–(2.5) for the forms and embedding, (3.20)–(3.27) for the two-mode channel, Theorem 3.1 for the qubit inequality and (3.54)–(3.55) for the target and coefficient in Remark 3.15. The two-endpoint comparison, entropy transfer, two-mode strictness, restricted sharpness quantifier and exact witness in this section are repo-derived. Lemma 35.3 uses the repository's one-mode cubic scalar calculation with the strict derivative signs retained and independently checked. The earlier supplies for the two-mode reduction are the repeated-root expansion in §32D of the reference and control volume and the one-distinguished-root comparison in §34.4 of this volume. [Wu v1][wu35-arxiv] · [Wu v1, (3.54)–(3.55)][wu35-deficit] · [Reference and control, §32D][wu35-32d] · [Theory #171][wu35-pr]
+
+The author proof and independent audit were produced on 1 December 2026 in separate Codex sessions using the same gpt-6.2-sol model family. The audit followed the pinned terminal proof, re-derived the signed energy and entropy identities, checked the scalar convexity algebra symbolically and independently evaluated the witness and complex-frame tests in exact arithmetic. Its verdict passed without a substantive proof repair. This append uses the theory-volume-template and codex-theory-ingest conventions. The published prefix through §34 is from Theory #171, merge commit `4252488fa33ee1f90f52840b6747deb99696ad17`, SHA-256 `2a6354eded948d2fd6914f2081a915b65ba3ec2597ccd7e56422a72fd4acf8d8`.
+
+- Author proof, `proof.txt`, SHA-256 `230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835`.
+- Author exact replay, `replay.py`, SHA-256 `a915a609314af436a22712ccd29a6fff518ac69b646353be974ae2a62950f731`.
+- Independent audit, `../wu-unequal-repeated-middle-audit-20261201/audit.txt`, SHA-256 `408bffcc2de68005434a88e9e86fcefc5464f248190a5ee5020499ad850f468a`.
+- Independent audit result, `../wu-unequal-repeated-middle-audit-20261201/result.txt`, SHA-256 `046c69ac660ade2873abb5f5f18b8f8818c40622a72c9b4c969a3765abc4972f`.
+
+The author replay runs as `python3 -B replay.py` with SymPy 1.14.0. It checks the three exact witness energies and the comparison identity on Gaussian-rational frames, including singular cases. The audit independently recovers the two signed gaps and positive deficit bound, and checks the scalar coefficient and derivative identities by rational-function cancellation. The ordinary arguments in §§35.1–35.4 establish the universal statements.
+
+The inequality at arbitrary separated unequal odds with four distinct weighted roots remains outstanding outside the previously proved regions, including those of §34. Centering at a point between distinct middle roots can put two different roots on the same side and reverse the useful off-diagonal sign. For example, with $t=2$, roots $(1/8,1/4,1/2,1)$ and center $3/8$, the directed cell from $1/4$ to $1/8$ has centered cost $-13/512$ and weight one when these lines are $01$ and $00$ for $J=I\otimes e$. This shows the boundary of the sign argument. Wu's unrestricted conjecture retains its original quantifiers and remains outstanding here. [Wu v1, Conjecture 3.14 and Remark 3.15][wu35-deficit]
+
+[wu35-arxiv]: https://arxiv.org/abs/2610.33686v1
+[wu35-channel]: https://arxiv.org/html/2610.33686v1#S3.E20
+[wu35-qubit]: https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+[wu35-deficit]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu35-pr]: https://github.com/the-omega-institute/trureturing-source-theories/pull/171
+[wu35-32d]: https://github.com/the-omega-institute/trureturing-source-theories/blob/4252488fa33ee1f90f52840b6747deb99696ad17/docs/develop/theory/ContextualSpacetimeQuantum/017_032_REFERENCE_AND_CONTROL.md#32d-指数三下迹态旁观模与二重中间根的精确最小亏量
+
+## 追加锚（本行以下为增补区）

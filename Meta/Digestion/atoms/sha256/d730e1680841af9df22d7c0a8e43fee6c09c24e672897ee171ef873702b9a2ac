@@ -1,0 +1,34 @@
+**Proposition 35.6 (two untwisting comparisons fail at $(r,R)=(2,4)$).** In (35.1)–(35.2) take $m=1/4$, $n=1/2$, $P=uu^\ast$ and $Q=vv^\ast$, with $u=(1,1,1,0)^{\mathsf T}/\sqrt3$ and $v=(0,-1,1,1)^{\mathsf T}/\sqrt3$. Replacing the warm jump by $e\otimes I$ produces commuting jumps. The physical energy on $Y$ is smaller than the commuting-jump energy on $Y$ by $1/12$ and smaller than the commuting-jump energy on $WYW$ by $9/260$. The physical deficit is greater than $1143/3640$.
+
+Proof. The two vectors are orthonormal and give
+
+$$
+Y=\frac1{12}\begin{pmatrix}
+5&-1&-1&0\\
+-1&7&-3&-2\\
+-1&-3&7&2\\
+0&-2&2&8
+\end{pmatrix},
+\qquad D=\operatorname{diag}(1,64,8,512)/585 .
+$$
+
+For each jump $J$ apply the sandwiched linear map
+
+$$
+\mathcal A_t(Y;J)=
+\frac{NY+YN+t^3[(I-N)Y+Y(I-N)]-2tJ^\ast YJ-2t^2JYJ^\ast}{1+t^3}
+$$
+
+with $N=J^\ast J$ and contract against $(9/8)Y^2$ for the given input. The two mode values and their sum are
+
+$$
+\begin{array}{c|ccc}
+ &\text{warm}&\text{cold}&\text{sum}\\
+\mathrm{CAR}\text{ on }Y &117/256&12663/16640&5067/4160\\
+\text{commuting on }Y &415/768&12663/16640&16241/12480\\
+\text{commuting on }WYW &117/256&13239/16640&5211/4160 .
+\end{array}
+$$
+
+Thus the physical energy minus the respective comparison energies is $-1/12$ and $-9/260$. The fixed $D$ commutes with $W$, so both comparisons use the same entropy. The mass is $81/64$, and the diagonal of $Y^3$ is $(17,73,73,80)/192$. Inserting these entries and the four cubed roots into (35.2) gives $H_D=(81/64)\log(65/9)-(27/64)\log2$. Since $\alpha(4)=15/(56\log2)$ and $65/9<8$, it follows that $\alpha(4)H_D<405/448$ and hence the physical deficit exceeds $5067/4160-405/448=1143/3640$. $\square$
+
