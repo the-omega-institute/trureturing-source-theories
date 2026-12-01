@@ -1,0 +1,5 @@
+source_id = "stationary-edge-mps-segmented-measurements"
+path = "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
