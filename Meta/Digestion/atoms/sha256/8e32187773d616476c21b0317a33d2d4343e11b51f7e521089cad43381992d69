@@ -1,0 +1,30 @@
+### 8.5. The single-kick equivalent and the optimal gap
+
+For the same sorted schedule, omit just the final kick on
+$\{|\ell_{M-1}|>C_X A\}$, so the decision is again fixed. The
+conditional interval bound after (8.11) bounds the complement's
+probability by $O(A)$ under either lower work tail in either arm.
+With $q_s=x_M^2\in[\rho,b]$, (8.12) and the uniform Mills ratio
+$T(Q-q_s)/T(Q)=e^{q_s/8}(1+O(1/Q))$ give
+$$
+\Delta_h=T(Q)(e^{q_s/8}-1)(1+O(A)).
+$$
+Mixing this branch at weight $\alpha_j/(p(Q)-\min_h\Delta_h)$
+gives a risk improvement over the independent optimum of
+$\alpha_j\gamma T(Q)(e^{q_s/8}-1)(1+O(A))$. This equivalent
+concerns the single-kick policy. The saving of the longer suffix
+on the same schedule is at least $c_E T(Q_p)/2$, with
+$T(Q_p)/T(Q)\to\infty$. The leading term of the optimal
+subcritical gap is outstanding.
+
+Section 7.1 and its audit supply the square-lattice identity.
+The new continuation estimate uses vanishing conditional cubic
+terms and a summable fourth-order comparison down to time $w_j$.
+The proof companion records the comparison with the earlier
+physical and limiting rotor results. The manuscript includes the
+audit's full-transcript entropy disintegration in (8.6) and its
+interior-budget endpoint in Proposition 8.2.
+[Submitted proof](../rotor-subcritical-feedback-20261202/proof.txt) ·
+[Independent audit](../rotor-subcritical-feedback-audit-20261202/audit.txt) ·
+[Second-order audit](../rotor-threshold-second-order-20261201/audit.txt)
+

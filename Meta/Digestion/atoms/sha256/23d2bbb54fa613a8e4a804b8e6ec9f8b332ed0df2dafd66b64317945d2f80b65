@@ -1,0 +1,57 @@
+### 8.2. Erasing early kicks with an arm-wise probability factor
+
+On a fixed observable transcript and seed, the requested actions
+are fixed. The posterior density $D_h$ of the momenta relative to
+product standard Gaussian $\nu$ is the product of the conditional
+wrapped densities divided by the frozen-action marginal densities.
+Each factor is $1+O(A)$ uniformly and integrates to one. Thus
+$\int D_h^2\,d\nu$ and $\int D_h^{-1}\,d\nu$ are at most
+$(1+Cw)^{M_j}$. A latent event of reference probability $v$ has
+posterior probability between $v^2/C$ and $\sqrt{Cv}$ by
+Cauchy–Schwarz. For these fixed kicks, work under $\nu$ is
+$N(Q,4Q)$ for $Q=\sum_i x_i^2>0$ and is identically zero for
+$Q=0$. Consequently each arm obeys
+$$
+\mathbb P_h(Q>0)\le C\alpha_h,\qquad
+\mathbb P_h(Q>H)\le\frac{\alpha_h}{1-Ce^{-H/16}}
+\tag{8.5}
+$$
+for large $H$. The first inequality gives passivity at a zero
+budget, using equivalence of the two observable transcript laws.
+
+On the common record space, track the original policy's virtual
+requests and execute zero until the request first making their
+cumulative charge exceed $H$. Execute all requests starting at
+that crossing. The event $E$ of any nonzero request has common
+mass $p_h$ under the two arm-$h$ transcript laws $P_h,\widetilde
+P_h$, since their laws agree through the first such request and
+on $E^c$. Pathwise the erased charge is at most $H1_E$.
+Apply the entropy chain rule to the full transcript using (8.4)
+and then disintegrate by $E$. For $p_h>0$ this gives
+$$
+p_hD_{\mathrm{KL}}(P_h(\cdot\mid E)\Vert\widetilde P_h(\cdot\mid E))
+=D_{\mathrm{KL}}(P_h\Vert\widetilde P_h)\le CwHp_h .
+\tag{8.6}
+$$
+Pinsker's inequality on $E$ and (8.5) now bound full total
+variation by $Cp_h A\sqrt H\le C\alpha_h A\sqrt H$, also valid if
+$p_h=0$. This keeps the linear dependence on each budget.
+
+In the comparison experiment the probability of triggering is at
+most $\alpha_h[1+C e^{-H/16}+CA\sqrt H]$. Through the triggering
+first window its stopped-prefix law agrees with the passive
+experiment using the same trigger rule. They also agree on
+no-trigger records. Compare continuation risks at the common
+posterior and integrate under the equal-prior mixture. Adding the
+arm-wise total variation errors bounds the gain over passive by
+$\alpha_j[G_j(\min(U_j,T_j))+C(A+e^{-H/16}+A\sqrt H)]$
+for common budgets. A fixed maximizing kick over the row attains
+gain $G_j(U_j)+O(A)$. Its exact arm-wise chance is
+$p(Q)=\Phi(\sqrt Q/2)$ at positive $Q$. With a revealed
+independent coin of weight $\alpha_{\min}/p(Q)$, this schedule
+gives gain at least $\alpha_{\min}[G_j(U_j)-CA]$ and exactly
+saturates common budgets. Take $H=32\log(1/A)$ and subtract to
+obtain (8.2) for both constraint classes. For unequal budgets the
+same upper bound uses $\alpha_{\mathrm{av}}=(\alpha_0+\alpha_1)/2$
+on the converse and $\alpha_{\min}$ on the independent gain.
+
