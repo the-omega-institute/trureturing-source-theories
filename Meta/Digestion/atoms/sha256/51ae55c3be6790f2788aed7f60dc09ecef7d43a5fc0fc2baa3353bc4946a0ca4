@@ -1,0 +1,234 @@
+## Theorem 3. Exact adaptive scalar threshold for four substitutions
+
+Let $t=4$, $p$ be odd, $k\ge2$, and $J$ be finite, simple and triangle-free with $m\ge1$ edges. Each of $H$, $cH$ and the zero test of either scalar has exact adaptive hard cap $10m+5$, also under zero-error randomization in the static model. For a shared-edge theta this applies when both detours have length at least three, with all its tree attachments. The adaptive argument treats scalar gain. The fixed theorem covers the joint detour readout, the full marked triple and the bare pair of triangles.
+
+Read one copy of each path on every row and let $F$ be the vector of reported sums. At each stage, enumerate compatible residue circulations with at most four discrepancies to test uniqueness of $T$. If $T$ is already unique, flag each wrong-sum row at length four. For every other row, continue in the order below, stopping at the first repeat that disagrees with its first reply.
+
+```text
+U P L Q U L Q U P Q
+```
+
+When the first stage leaves $T$ ambiguous, reserve $e$ if $DF=\delta D_e$ for $\delta\ne0$, with $D_e$ the incidence column of $e$. The two nonzero positions identify at most one edge by simplicity, also over the residue ring. Screen every unreserved row by repeats alone. Before screening a reserved row, test uniqueness again. If totals are unique and its sum is wrong, flag it at four. In all other cases use the repeat screen there.
+
+This schedule guarantees the following property. A row whose first sum is wrong can go beyond four only if each compatible candidate with that wrong sum has a discrepancy outside the row. For an unreserved row $f$, a candidate agreeing everywhere else would have caused $DF=(F_f-T_f)D_f$ and reserved $f$. For the deferred row, suppose such a candidate exists with wrong first sum. All other rows are then unanimous with their sums correct for that candidate. Any different total differs on at least four rows, since the support of a nonzero source circulation has minimum incident degree two on its nonisolated vertices and therefore contains a cycle. At least three changed rows lie outside the reserved edge. The other candidate has at least two discrepancies on each of those unanimous rows, exceeding four. So the totals are unique before the reserved row is screened, and the wrong sum triggers a flag at four.
+
+*Ambiguous totals after screening.* Compare two compatible circulations with different totals. A changed unanimous row costs at least two combined discrepancies because every path has at least two copies. A changed flagged row also costs at least two, since each candidate disagrees with at least one reply. Every differing support has at least four rows and the combined budget is eight. The support is exactly a four-cycle, each changed row costs exactly two combined, and there are no discrepancies elsewhere. Every candidate can be paired with one of different totals, and so each has spent all four errors.
+
+Every flagged row costs one per candidate, and all paths except the flagged one are truthful. A disagreement on the third copy determines that coefficient by majority. A disagreement on the second copy occurs by position nine, so a third copy fits within ten probes and is truthful. On a changed unanimous row, one candidate has the reported sum, since both having a wrong sum would cost at least four combined there. The candidate with the correct sum equals the reported row, since a change at fixed sum costs at least four. The other changes only one of $P,L$, the two paths with two copies. Thus the unanimous gain is correct for every candidate. This exit costs at most $10m$. In particular it can leave detour totals ambiguous even when the gain is zero. On a source square, compare zero with a unit circuit wholly on the $P$ paths, reporting the circuit on both copies of two rows and zero elsewhere. Each input fits with four substitutions, and both have gain zero.
+
+*Unique totals after screening.* Use the following local bounds with the now-known row total $K$. A local budget counts row disagreements and discrepancies on any endpoint verticals used. Normalize an endpoint vertical at vertex $v$ by applying $-\sigma(r+O_v)$ to raw reply $r$, where $\sigma=D[v,e]\in\{-1,1\}$ and $O_v$ is the known upper incidence from other rows. The ideal value is $W=U+P$. The caps include all prefix probes.
+
+| Flag | Budget | Available endpoint verticals | Cap |
+| --- | --- | --- | --- |
+| Sum flag at four, or first repeat flag with correct initial sum | 4 | 2 | 15 |
+| Sum flag at four, or first repeat flag with correct initial sum | 3 | 1 | 12 |
+| Sum flag at four, or first repeat flag with correct initial sum | 2 | 0 | 10 |
+| First repeat flag with wrong initial sum | 3 | 0 | 12 |
+| First repeat flag with wrong initial sum | 2 | 0 | 10 |
+
+Charge one discrepancy to each flagged row and two to each wrong-sum unanimous row. With any positive charge, all unflagged correct-sum rows are fully determined, since changing one costs at least four plus outside evidence. If the total charge is zero, all gains are correct as reported because a change in gain at fixed sum costs at least five. A sole flag is ordinary by the reservation property and can use both endpoint verticals at cap 15. For two flags and no other evidence, each local budget is at most three. By simplicity each flag has an endpoint outside the other flagged row, so the two ordinary completions can use distinct normalized probes. Wrong-sum repeat flags at this budget use no vertical. For at least three flags or a charge-two row, each flagged row has budget at most two. Outside charges bound the combined cost of the local row and any used verticals because those charges count only horizontal discrepancies on other rows.
+
+A wrong-sum unanimous row has budget at most three. With outside evidence that follows by subtracting the evidence. With no outside evidence, the reservation property guarantees an actual discrepancy outside the row. At budget two, both gain paths of count three are correct. At budget three, exactly one path has a coefficient different from its consensus. Probe the fourth $U$. If it agrees, $U$ is correct. Probe $Q$ again, using a second extra $Q$ only on disagreement. Two extra disagreements certify that $Q$ is changed, as an unchanged $Q$ and a change on a different path would cost at least four. Either extra agreement certifies the consensus, since changing $Q$ already costs three. The changed coefficient is truthful on its extra probes. If the fourth $U$ disagrees, $Q$ cannot be changed. Probe one more $P$ and $L$, stopping on disagreement. Such disagreement rules out a changed $U$, as its old copies would spend all three errors. If both agree, a change of $P$ or $L$ would cost three on that path plus the fourth $U$, so the new $U$ is truthful. This rule costs at most 13. At most one wrong-sum unanimous row can have budget three since two such rows already charge two apiece. Summing the row caps gives excess over $10m$ of at most five for a sole flag, four for two flags, or three from a wrong-sum unanimous row.
+
+*Lower bound.* Follow a zero transcript and let $B$ be the first query by which each connector and each direct/direct and alternate/alternate rectangle has five hits. Each is a unit-gain witness, so a correct policy must reach $B$. The connectors are disjoint and force $B\ge10m$. If $B\ge10m+1$, take a witness with fifth hit at $B$. Follow zero through $B-1$ and that witness afterwards. Through $B+3$ both the witness and zero are compatible, forcing at least $B+4$ queries.
+
+If $B=10m$, every connector has exactly five hits and there are no verticals in the prefix through $B$. The two rectangles force exactly five hits on the two direct paths together and on the two alternate paths together. The four counts are therefore $(a,b,b,a)$ with $a+b=5$ and $1\le a,b\le4$. On the pending probe $B$ of path $j$, reply $+1$ in path orientation. Either of the two row circuits with $+1$ on $j$ and $-1$ on one of the opposite-gain paths now fits with four errors. Their physical supports away from $j$ are disjoint. During the next four probes give $+1$ on $j$ until the first probe outside it, then choose a circuit that reads zero there and follow it. Through $B+4$ that circuit fits, and so does zero since at most four of the five new replies are nonzero. If all four probes stay on $j$, it was an alternate path with count one at $B$. The same-gain partner also had count one, and the zero-gain row circuit using $+1$ on $j$ and $-1$ on that partner fits with one discrepancy. An opposite-gain circuit still fits. Both continuations require at least $B+5$ queries. The gain-zero and unit-gain alternatives also have distinct scaled scalar zero status.
+
+*Verification of the local bounds.* For known $K=T_e$, write
+
+$$
+(U,P,L,Q,W)=(x,w-x,y-w,K-y,w),\qquad U+Q=K+x-y.
+$$
+
+Translate the four potentials $(0,x,y,w)$ by $(0,u,u+p_0+\ell,u+p_0)$, where $u,p_0,\ell$ are the first $U,P,L$ replies. This makes those replies zero as potential differences. Use the signed reply $K-Q$ for the fourth type. At a wrong initial sum its normalized first value is the nonzero symbol $q=K-F_e$, and the expected repeat on $Q$ is then $q$. Other repeated expectations are zero.
+
+The verifier below works with families of feasible potential systems. Each system stores connected components, relative offsets as integral forms in reply symbols, and a count of skipped equations. An equation across components can be imposed by joining them with the given offset. Within a component it forces a form. Each branch keeps the possible matches and all skips within budget, retaining the least cost for identical systems. For an actual evaluation of the symbols, this union represents precisely the feasible tuples, since any feasible tuple skips only its mismatches. The search declines a probe if two distinct forced forms have an unresolved equality. Otherwise each reply either equals a unique forced form or introduces a fresh symbol different from all forced forms. The inequalities stored by the verifier are exactly differences witnessed to be nonzero, up to sign. Thus every actual reply follows a certified branch even when some ring elements are nonunits. Extra symbolic branches only strengthen the check. When all feasible systems give the same formal value of $x-y$, evaluate it and undo the translation to return $H$ on the row. An empty family is an infeasible transcript. Recursion on remaining depth proves that a successful search specifies a legal adaptive strategy. The capacity of $W$ counts available distinct endpoint probes.
+
+The following standard-library Python block gives the full finite verification. A successful run verifies the seven ordinary flag lengths for each of the two vertical budgets and 37 horizontal completions, including both formal equalities and fresh replies at wrong-sum flags.
+
+```python
+from collections import defaultdict
+from functools import lru_cache
+from itertools import combinations, zip_longest
+
+# Potentials (0, x, y, w). Probe types are U, P, L, -Q, W, then the target.
+PAIRS = ((1, 0), (3, 1), (2, 3), (2, 0), (3, 0), (1, 2))
+CAPACITY = (4, 5, 4, 5, 2)
+SCREEN = (0, 1, 2, 3, 0, 2, 3, 0, 1, 3)
+ZERO = ()
+INITIAL = tuple((node, ZERO) for node in range(4))
+
+
+def trim(coefficients):
+    coefficients = tuple(coefficients)
+    end = len(coefficients)
+    while end and not coefficients[end - 1]:
+        end -= 1
+    return coefficients[:end]
+
+
+def add(left, right):
+    return trim(a + b for a, b in zip_longest(left, right, fillvalue=0))
+
+
+def neg(form):
+    return tuple(-coefficient for coefficient in form)
+
+
+def sub(left, right):
+    return add(left, neg(right))
+
+
+def sign_normal(form):
+    return neg(form) if form and form[-1] < 0 else form
+
+
+# A system stores the least vertex in each known component and offsets from it.
+def difference(system, head, tail):
+    root_head, offset_head = system[head]
+    root_tail, offset_tail = system[tail]
+    return sub(offset_head, offset_tail) if root_head == root_tail else None
+
+
+def connect(system, head, tail, reply):
+    root_head, offset_head = system[head]
+    root_tail, offset_tail = system[tail]
+    assert root_head != root_tail
+    root_difference = add(sub(reply, offset_head), offset_tail)
+    if root_head < root_tail:
+        losing, winning, shift = root_tail, root_head, neg(root_difference)
+    else:
+        losing, winning, shift = root_head, root_tail, root_difference
+    return tuple((winning, add(offset, shift)) if root == losing else (root, offset)
+                 for root, offset in system)
+
+
+def canonical(systems, budget):
+    costs = {}
+    for system, cost in systems:
+        costs[system] = min(costs.get(system, budget), cost)
+    return tuple(sorted(costs.items()))
+
+
+def branches(families, probe, fresh, unequal, budget):
+    """Return the possible replies and children or decline this probe."""
+    head, tail = PAIRS[probe]
+    forced = defaultdict(list)
+    free = []
+    for system, cost in families:
+        value = difference(system, head, tail)
+        if value is None:
+            free.append((system, cost))
+        else:
+            forced[value].append((system, cost))
+    values = tuple(sorted(forced))
+    # Declining an unresolved collision makes the search conservative.
+    if any(sign_normal(sub(left, right)) not in unequal
+           for left, right in combinations(values, 2)):
+        return None
+
+    unnamed = (0,) * fresh + (1,)
+    outcomes = []
+    for reply in (*values, unnamed):
+        children = [(connect(system, head, tail, reply), cost) for system, cost in free]
+        children.extend((system, cost + 1) for system, cost in free if cost < budget)
+        for value, systems in forced.items():
+            if value == reply:
+                children.extend(systems)
+            else:
+                children.extend((system, cost + 1) for system, cost in systems if cost < budget)
+        if reply == unnamed:
+            known = unequal | {sign_normal(sub(reply, value)) for value in values}
+            outcomes.append((None, (canonical(children, budget), fresh + 1, known)))
+        else:
+            outcomes.append((reply, (canonical(children, budget), fresh, unequal)))
+    return outcomes
+
+
+def targets(families):
+    return {difference(system, *PAIRS[-1]) for system, _ in families}
+
+
+@lru_cache(maxsize=12000)
+def strategy(remaining, depth, families, fresh, unequal, budget):
+    possibilities = targets(families)
+    if not possibilities or (len(possibilities) == 1 and None not in possibilities):
+        return 'stop'
+    if not depth:
+        return None
+    for probe in range(len(remaining)):
+        if not remaining[probe]:
+            continue
+        children = branches(families, probe, fresh, unequal, budget)
+        if children is None:
+            continue
+        shorter = consume(remaining, probe)
+        if all(strategy(shorter, depth - 1, *child, budget) is not None for _, child in children):
+            return probe
+    return None
+
+
+def consume(remaining, probe):
+    return remaining[:probe] + (remaining[probe] - 1,) + remaining[probe + 1:]
+
+
+def start(budget, verticals):
+    """The first three queries are the spanning tree U, P, L, normalized to zero."""
+    families = ((INITIAL, 0),)
+    remaining = CAPACITY[:-1] + (verticals,)
+    for probe in SCREEN[:3]:
+        head, tail = PAIRS[probe]
+        children = [(connect(system, head, tail, ZERO), cost) for system, cost in families]
+        children.extend((system, cost + 1) for system, cost in families if cost < budget)
+        families = canonical(children, budget)
+        remaining = consume(remaining, probe)
+    return remaining, families, 0, frozenset()
+
+
+def verify_ordinary():
+    for budget, cap, verticals in ((4, 15, 2), (3, 12, 1)):
+        for length in range(4, len(SCREEN) + 1):
+            state = start(budget, verticals)
+            for index, probe in enumerate(SCREEN[3:length], start=4):
+                remaining, families, fresh, unequal = state
+                options = branches(families, probe, fresh, unequal, budget)
+                assert options is not None
+                expected = None if index == length else ZERO
+                child = next(child for value, child in options if value == expected)
+                state = (consume(remaining, probe), *child)
+            assert strategy(state[0], cap - length, *state[1:], budget) is not None
+        strategy.cache_clear()
+        print(f'Seven ordinary flag lengths at budget {budget}, cap {cap}')
+
+
+def verify_horizontal():
+    checked = 0
+    for budget, cap in ((2, 10), (3, 12)):
+        for wrong in (False, True):
+            state = start(budget, 0)
+            for length, kind in enumerate(SCREEN[3:], 4):
+                remaining, families, fresh, unequal = state
+                options = branches(families, kind, fresh, unequal, budget)
+                assert options is not None
+                expected = None if wrong and length == 4 else (1,) if wrong and kind == 3 else ()
+                remaining = consume(remaining, kind)
+                for value, child in options:
+                    if value != expected and not (length == 4 and (wrong or budget == 3)):
+                        # The length-four budget-three case uses one endpoint.
+                        assert strategy(remaining, cap - length, *child, budget) is not None
+                        checked += 1
+                    if value == expected:
+                        state = (remaining, *child)
+            if budget == 2:
+                target, = targets(state[1])
+                assert target == ((-1,) if wrong else ())
+            strategy.cache_clear()
+    assert checked == 37
+    print(f'{checked} horizontal flag completions')
+
+
+if __name__ == "__main__":
+    verify_ordinary()
+    verify_horizontal()
+```
+
