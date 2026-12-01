@@ -1,0 +1,30 @@
+**Theorem 13.1 (Terminal heat after adaptive frequencies).** On the zero-lead Householder family of Theorem 1.1 at the original design ports, a Borel protocol may acquire at most $2q-3$ informative frequency orders and then at most one full heat matrix at any positive age chosen from the frequency history. For any absolutely continuous prior on the chart and independent private seed, the joint probability of exact recovery of $\mathcal D_0(j)$ is zero. For each fixed deterministic policy, prior-almost every physical model has arbitrarily close physical siblings with the same full transcript and different $\mathcal D_0(j)$.
+
+*Proof.* With the fixed mass normalization the one variable heat block is the scalar $A_t(x)=\sum_i\alpha_i\Phi_t(\lambda_i)$ by Theorem 1.1. Its Chebyshev series is entire in the atom argument and analytic jointly in the model and positive age by local Gaussian domination. Fix a frequency history of total length $r\le2q-3$, and a positive age $t$. For each model on its affine frequency slice, use the polynomial isomorphism from the proof of Proposition 9.1 to solve
+
+$$
+H(z)=z\prod_l(z-z_l)^{k_l},\qquad UQ-PV=H.
+$$
+
+For small real $u$, the pencil $(P_u,Q_u)=(P+uU,Q+uV)$ preserves the frequencies and $\rho$. At a root $\xi_i=-\lambda_i$ of $Q$, $V(\xi_i)=-H(\xi_i)/(\alpha_iQ'(\xi_i))$. By Lagrange interpolation the coefficient $v_{q-1}$ of $z^{q-1}$ in $V$ is
+
+$$
+v_{q-1}=-\sum_i\frac{H(\xi_i)}{\alpha_iQ'(\xi_i)^2}\ne0
+$$
+
+because the numerator values all have the same strict sign.
+
+The contour integral of $\Phi_t(-z)P_u(z)/Q_u(z)$ around all the roots of $Q_u$, divided by $2\pi i$, extends the scalar heat to an entire function of $u$. Monicity gives a common enclosing circle in each bounded parameter neighborhood, and the integrals agree by contour deformation. Let real $u$ diverge with sign opposite to $v_{q-1}$. By Rouché's theorem on a fixed circle containing the roots of $V$, $q-1$ roots stay bounded and the remaining root $\zeta_u$ is real and simple. The sum of roots gives $\zeta_u=-u v_{q-1}+O(1)\to+\infty$. The bounded roots contribute a bounded integral since $P_u/Q_u\to U/V$ on that fixed circle. The escaping residue is
+
+$$
+\frac{P_u(\zeta_u)}{Q_u'(\zeta_u)}
+=\frac{uH(\zeta_u)}{Q(\zeta_u)Q_u'(\zeta_u)}
+\sim -v_{q-1}^{-1}\zeta_u^{\deg H-2q+2}.
+$$
+
+The terms of the Chebyshev series at $\Phi_t(-\zeta_u)$ are positive, and the term of each fixed index $b$ grows as a positive constant times $\zeta_u^b$. Thus the escaping contribution is unbounded in absolute value. The identity theorem gives nonconstancy on every physical pencil segment.
+
+The restriction of $\rho$ to each frozen frequency slice is regular by §8. The pencil nonconstancy gives a point of rank two for $(A_t,\rho)$ in every connected component of the physical slice, since some derivative tangent to the constant-$\rho$ level is nonzero. The analytic rank-drop set is therefore intrinsically null on each component. There are countably many components since the physical slice is open in its affine space.
+
+Fix the seed and condition on the numerical frequency prefix using (8.3). The event of stopping at a particular length and taking heat is measurable in that prefix. One may pad the frequency process for the prefix integration and keep the original stop and age. On the heat branch the chosen $t$ is fixed given the prefix, so its rank-drop set is null under the conditional distribution. On the regular part, scalar coarea in $A_t$ gives absolutely continuous mass on the local joint observation fibers, where $\rho$ is a submersion. The target guess is fixed by the frequency history and heat value and its $\rho$-level has measure zero on those fibers. The frequency-only branch uses regularity of $\rho$ on its frequency slice directly. Parametric submersion charts with $t>0$ as an additional parameter yield Borel fiber integrals on the regular part, using a countable cover as in §8. Integrating over histories and the independent seed proves the zero-success statement. At the encountered regular points for a deterministic policy, varying $\rho$ along the local joint fiber gives the siblings. Their equal scalar answers reproduce the full matrix transcript and the same chosen age.
+
