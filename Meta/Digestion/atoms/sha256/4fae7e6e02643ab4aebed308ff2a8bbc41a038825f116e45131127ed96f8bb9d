@@ -1,0 +1,24 @@
+**Proposition 14.1 (Stationarity of DC on mixed observation fibers).** There are a strictly positive two-atom model with common positive lead length, a positive frequency, and two distinct positive heat ages such that at either age the frequency and heat observations have joint rank two in the physical chart. At both schedules the augmented map that adds DC dissipation still has rank two. In particular the DC differential along the local one-dimensional observation fiber vanishes at the model. The observations are full matrices at all degree-one tips.
+
+*Proof.* Take $\tau=1$, $\lambda_0=1$, $\Lambda>1$, and a large $D=D_0>4\Lambda$. Set $s=\operatorname{arcosh}^2(1+1/D)$, so at zero lead length the frequency row, up to a known positive factor, is $g(\lambda)=1/(\lambda+1)$. The DC row is $f_0(\lambda)=1/\lambda$ up to a positive factor, and the mass row is $1$. At $t=Du/2$, the scaled heat row is
+
+$$
+H_D(\lambda,u)=\frac D2\Phi_{Du/2}(\lambda)
+=\sum_{k\in\mathbb Z}\exp\!\left[-\frac{Du}{2}\big(\arccos(1-\lambda/D)+2\pi k\big)^2\right].
+$$
+
+On a small complex disk about $1$, the analytic inverse of $x\mapsto1-\cos\sqrt{x}$ gives $\arccos(1-\lambda/D)^2=2\lambda/D+O(D^{-2})$. Choose the angle positive on the real neighborhood. The real part of each squared shifted angle for $k\ne0$ is bounded below by a positive constant times $k^2$ for large $D$. The tail is exponentially small in $D$, uniformly on compact positive $u$ intervals. The principal term tends to $e^{-u\lambda}$, and Cauchy estimates give convergence through three $\lambda$ derivatives on a smaller disk.
+
+At $\lambda=1$ use derivative order for Wronskian rows. After expansion along the constant column, dividing derivative row $k$ by $(-1)^k k!$ and the other columns by their first signed derivative gives, for $(1,f_0,g,e^{-u\lambda})$ and $(1,g,e^{-u\lambda})$, the normalized determinants
+
+$$
+-\frac12\left(\frac{u^2}{6}-\frac{3u}{4}+\frac12\right),
+\qquad \frac{u-1}{2}.
+$$
+
+The quadratic in parentheses takes values $1/32,-1/25$ at the ends of $I_1=[3/4,9/10]$ and $-1/4,1/6$ at the ends of $I_2=[3,4]$. The second determinant is bounded away from zero on both intervals. All normalization factors have fixed sign. For large fixed $D$ these endpoint sign changes and observation nonvanishing hold with $H_D$.
+
+Choose the two atoms $1,1+\delta$ with equal positive weights $\alpha_1,\alpha_2$. For the four rows the independent-weight Jacobian, in the column order of value and weighted derivative at each successive atom, has determinant $\alpha_1\alpha_2\delta^4 W_4/12+O(\delta^5)$, where $W_4$ is the Wronskian at $1$. Indeed, after factoring the weights, subtract the first value and $\delta$ times the first derivative from the second value column. Subtract the first derivative and $2/\delta$ times the new value column from the second derivative column. The resulting leading columns are $\delta^2 V''/2$ and $\delta^2 V'''/6$ for the column $V$ of function values. For the three observation rows including mass, the minor on the first three columns is $\alpha_1\delta^2 W_3/2+O(\delta^3)$. The remainders are uniform for $u\in I_1\cup I_2$. Small positive $\delta$ preserves both sign changes and the nonzero minor, with distinct atoms obeying the physical margins. Restricting to the kernel of the mass row drops the rank by one and retains the augmented sign changes in the normalized coordinates.
+
+Keep that model and the actual frequency $s$ fixed as $\ell$ increases from zero. The response Jacobian is continuous by (6.1). Equations (6.3)–(6.4) give uniform continuity of the heat Jacobian at $\ell=0$ on the compact positive ages in question. On the rays of the contour the mixed length and model derivative has majorant $C(1+\varrho)e^{t_{\min}\varrho\cos\theta}$, where $\varrho$ is the radius and $t_{\min}>0$ is the least age. The DC Jacobian gains only the fixed load factor, since the lead term is independent of the atoms and weights. Thus one sufficiently small positive $\ell$ keeps observation rank two throughout both intervals and preserves opposite signs at the ends of each interval for the augmented determinant. Continuity gives an interior zero in each interval. By (6.1) and (6.4) the variable matrix parts are in the fixed span of $ee^\top$. Congruence and frequency matrix inversion preserve the observation fibers. Rank two gives their local one-dimensional manifolds, and the augmented rank condition gives the claimed tangent differential.
+

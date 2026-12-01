@@ -1,0 +1,45 @@
+**Theorem 12.1 (Sharp bounded-frequency error).** Fix an admissible common lead length $\ell>0$, the family $\mathcal B$, $A>0$, and $1\le m\le2q-2$. Permit exact full response or admittance prefixes, of total cost at most $m$ in the convention of §8, at frequencies with $h_\ell(s)\in[a,A]$, where $0<a<\min(1,A/2)$. Among Borel adaptive protocols with an independent private seed, the minimax expected absolute error for $\mathcal D_\ell(j)$ is bounded below and above by positive constants times $a^m$. The uniform coefficient prior on $\mathcal B$ gives joint probability at least $2^{-d-1}$ of error greater than $c a^m$ for some $c>0$, where $d=2q-1$. The constants are uniform in $a$ and the protocol. The upper rate is attained by one prefix or by $m$ distinct values.
+
+*Proof.* The known mass congruence and (6.1) leave a single variable scalar block. Its response on $e$ is $b_\ell+a_\ell^2 n/(1+d_\ell n)$ with $n=f^{-1}m_x(h_\ell(s))$. The derivative of this block in $m_x(h_\ell(s))$ is positive and $h_\ell'(s)>0$. At derivative order $k$ the coefficient of $m_x^{(k)}$ is that positive derivative times $h_\ell'(s)^k$. Inversion of the positive definite response exchanges the two matrix prefixes. Consequently every prefix and the full matrix history can be reconstructed from the corresponding raw scalar derivative data and the chosen shifts, as in §8.
+
+Freeze a numerical prefix $y$, with distinct transformed shifts $z_l$ of lengths $k_l$ and total length $r$. Let $F_y$ be the frozen derivative map and $Y_l$ the observed Taylor polynomial at $z_l$. Fixing $F_y(x)=y$ is equivalent to the affine equations $L_y(x)=0$ obtained by taking the prefixes of $P_x-Q_xY_l$. This follows because $Q_x(z_l)>0$ makes multiplication by its jet invertible. On the slice $E_y=\{L_y=0\}$, differentiation holding the data fixed gives
+
+$$
+D L_y=T(Q_x)D F_y,\qquad
+J_{F_y}(x)=\frac{J_{L_y}}{\prod_l Q_x(z_l)^{k_l}}.
+\tag{12.1}
+$$
+
+Indeed the term containing $\delta Q_x$ times $m_x-Y_l$ has zero observed jet. The remaining multiplication by $Q_x$ is lower triangular on each prefix with diagonal $Q_x(z_l)$. The rank is $r$ by §8, and the positive Gram Jacobian $J_{L_y}$ of the affine equations is constant on the slice.
+
+Fix the seed and successively apply scalar coarea as in (8.3). Cached orders add no data. Within a batch the pending orders are fixed, and any unused orders can be filled by the next missing derivative at an allowed shift. The estimator ignores the padding. At each numerical prefix the next row is fixed, and its tangential gradient norm multiplies the previous Gram Jacobian to give the enlarged one. The resulting density on the frozen fiber is the prior density divided by $J_{F_y}$. For Borel dependence one can write $L_y=A_yx+b_y$, choose the minimum-norm solution when $A_y$ has full row rank, and apply Gram–Schmidt to the first independent coordinate vectors projected onto $\ker A_y$. This gives a Borel parametrization with orthonormal free coordinates. Rank-deficient affine systems contain no physical point on their level, by (12.1). Integrating the physical-domain indicator and the coarea weight in these coordinates gives a Borel kernel. Replay of the full matrices uses only the frozen scalar answers and seed.
+
+For the uniform prior the normalizer on $\mathcal B\cap E_y$ cancels $J_{L_y}$. The conditional density is proportional to $\prod_l Q_x(z_l)^{k_l}$ with respect to intrinsic volume. Since $\lambda_-^q\le Q_x(z)\le(A+\lambda_+)^q$ for $0\le z\le A$, the density ratio on every nonnull section is bounded by a constant independent of $a$ and the spacing of the shifts.
+
+At the padded history of length $m$ set $H(z)=\prod_l(z-z_l)^{k_l}$. Given any $x_0$ in the slice, the isomorphism of Proposition 9.1 solves $UQ_{x_0}-P_{x_0}V=H$. The vector $v=(U,V)$ is tangent to the affine slice since the ratio differential is $H/Q_{x_0}^2$. Its coefficient norm is bounded by a constant $K$ using compactness of $\mathcal B$ and the coefficient bound $(1+A)^m$ on $H$. If a proposed guess $g$ satisfies $|\rho(x_0)-g|\le k a^m$ at some point of the section, the affine function $L=P_x(0)-gQ_x(0)$ satisfies
+
+$$
+D L(v)=\frac{H(0)}{Q_{x_0}(0)}+(\rho(x_0)-g)V(0).
+$$
+
+Since $|H(0)|\ge a^m$, choosing $k>0$ small in terms of $K$ and $\sup_{\mathcal B}Q_x(0)$ bounds the gradient of $L$ along the slice below by a positive constant times $a^m$. The entire success set lies in $|L|\le ka^m\sup_{\mathcal B}Q_x(0)$, an affine slab of thickness at most a constant times $k$.
+
+A slice meeting the radius-$R/2$ concentric ball cuts $\mathcal B$ in a $(d-m)$-ball of radius at least $\sqrt{3}R/2$. Its uniform mass in the slab is bounded by the thickness times its largest parallel section area divided by its volume, hence by a constant times $k/R$. The density ratio bound then gives conditional success probability at most $1/2$ for small fixed $k$. The inner-ball event has prior probability $2^{-d}$ and forces the encountered slice to meet it. Integrating over histories and the independent seed gives the strict tail lower bound at scale $\gamma k a^m$. The worst-case expected loss is at least the prior-average loss.
+
+For the upper bound, a prefix at $z=a$ provides the moments of $(\lambda+a)^{-j}$ for $1\le j\le m$. The residual of the corresponding geometric sum is
+
+$$
+\frac1\lambda-\sum_{j=1}^m \frac{a^{j-1}}{(\lambda+a)^j}
+=\frac{a^m}{\lambda(\lambda+a)^m}.
+$$
+
+For distinct shifts $z_l\in[a,2a]$, partial fractions give
+
+$$
+\frac1\lambda-\sum_l \frac{b_l}{\lambda+z_l}
+=\frac{\prod_l z_l}{\lambda\prod_l(\lambda+z_l)},\qquad
+b_l=\prod_{i\ne l}\frac{z_i}{z_i-z_l}.
+$$
+
+The bounds after integration are $a^m/\lambda_-^{m+1}$ and $(2a)^m/\lambda_-^{m+1}$, respectively, for $\rho$. The positive affine conversion completes the proof. Equilibrium normalization multiplies the error constants by the common capacity $C_\ast$. For fixed $\ell$, $a=h_\ell(s_{\min})\sim D_\ell\tau s_{\min}/2$, giving the same exponent in the positive Laplace cutoff.
+

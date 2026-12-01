@@ -420,3 +420,124 @@ Sections 8–10 use the physical lift of Theorem 1.1 and the lead and contour id
 For the sufficiently short positive leads in Theorem 8.1, the sharp frequency count concerns exact full matrices with the given design masses, equilateral core lift and known proportional leads. The mixed result concerns heat values and frequency prefixes from a fixed countable menu. Unrestricted mixed choices and quantitative stability at the tips remain open here. In particular, with $a_I=\min\overline I>0$, one has $|m_x(u)-\rho(x)|\le u/a_I^2$ uniformly on the chart. Arbitrarily small positive shifts thus allow arbitrarily small uniform absolute error for the dissipation at $j$ from a single frequency value.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Sharp bounded-frequency error at the lead tips
+
+This append follows §11 of the volume at PR #147. Section 12 treats a positive frequency cutoff. Section 13 permits one terminal heat age at the original ports, and §14 gives a positive-length obstruction to an everywhere full-rank mixed Jacobian. [Baseline](https://github.com/the-omega-institute/trureturing-source-theories/blob/6bedb1699cf37addf31a54e7b0a55ab961dbb03d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md)
+
+In the Householder chart in §8, the minimum in the off-diagonal margin $\lambda_0\min_{u\ne v} w_u w_v$ ranges over all distinct core vertices in $B\cup I$. This makes the perturbation norm smaller than the absolute value of each off-diagonal of the reference matrix, as in §6. The loop at $v$ has positive conductivity precisely when $D_\ell>S_{vv}$. The hypothesis $D_\ell>4\Lambda$ guarantees this uniformly. For every prescribed finite $\ell>0$ one can choose a fixed core value $D_\ell>4\Lambda$ and take $D_0=D_\ell+2\kappa\ell\sum_{i\in B}m_i/\sum_v m_v$. With $D_0$ fixed across lengths, the published class uses only lengths with $D_\ell>4\Lambda$.
+
+Write the scalar transform as $m_x=P_x/Q_x$ with the monic degrees $q-1,q$ of §9. The letter $Q$ in §§12–13 denotes the polynomial denominator. Write $\rho(x)=m_x(0)$ and $\mathcal D_\ell(j)=\beta_\ell+\gamma\rho(x)$ for (8.1), where $\beta_\ell=\ell\sum_{i\in B} j_i^2/(\kappa m_i)$ and $\gamma=\|M^{-1/2}Jj\|^2>0$. The ordered simple roots of the denominator and the residues give an analytic inverse to the coefficient chart. Take a closed Euclidean ball $\mathcal B$ of radius $R>0$ strictly inside its physical range. All its atoms lie in a fixed $[\lambda_-,\lambda_+]\subset(0,\Lambda)$. Here the cap refers to the normalized finite core operator $S$. The edge diffusion operator has unbounded spectrum.
+
+**Theorem 12.1 (Sharp bounded-frequency error).** Fix an admissible common lead length $\ell>0$, the family $\mathcal B$, $A>0$, and $1\le m\le2q-2$. Permit exact full response or admittance prefixes, of total cost at most $m$ in the convention of §8, at frequencies with $h_\ell(s)\in[a,A]$, where $0<a<\min(1,A/2)$. Among Borel adaptive protocols with an independent private seed, the minimax expected absolute error for $\mathcal D_\ell(j)$ is bounded below and above by positive constants times $a^m$. The uniform coefficient prior on $\mathcal B$ gives joint probability at least $2^{-d-1}$ of error greater than $c a^m$ for some $c>0$, where $d=2q-1$. The constants are uniform in $a$ and the protocol. The upper rate is attained by one prefix or by $m$ distinct values.
+
+*Proof.* The known mass congruence and (6.1) leave a single variable scalar block. Its response on $e$ is $b_\ell+a_\ell^2 n/(1+d_\ell n)$ with $n=f^{-1}m_x(h_\ell(s))$. The derivative of this block in $m_x(h_\ell(s))$ is positive and $h_\ell'(s)>0$. At derivative order $k$ the coefficient of $m_x^{(k)}$ is that positive derivative times $h_\ell'(s)^k$. Inversion of the positive definite response exchanges the two matrix prefixes. Consequently every prefix and the full matrix history can be reconstructed from the corresponding raw scalar derivative data and the chosen shifts, as in §8.
+
+Freeze a numerical prefix $y$, with distinct transformed shifts $z_l$ of lengths $k_l$ and total length $r$. Let $F_y$ be the frozen derivative map and $Y_l$ the observed Taylor polynomial at $z_l$. Fixing $F_y(x)=y$ is equivalent to the affine equations $L_y(x)=0$ obtained by taking the prefixes of $P_x-Q_xY_l$. This follows because $Q_x(z_l)>0$ makes multiplication by its jet invertible. On the slice $E_y=\{L_y=0\}$, differentiation holding the data fixed gives
+
+$$
+D L_y=T(Q_x)D F_y,\qquad
+J_{F_y}(x)=\frac{J_{L_y}}{\prod_l Q_x(z_l)^{k_l}}.
+\tag{12.1}
+$$
+
+Indeed the term containing $\delta Q_x$ times $m_x-Y_l$ has zero observed jet. The remaining multiplication by $Q_x$ is lower triangular on each prefix with diagonal $Q_x(z_l)$. The rank is $r$ by §8, and the positive Gram Jacobian $J_{L_y}$ of the affine equations is constant on the slice.
+
+Fix the seed and successively apply scalar coarea as in (8.3). Cached orders add no data. Within a batch the pending orders are fixed, and any unused orders can be filled by the next missing derivative at an allowed shift. The estimator ignores the padding. At each numerical prefix the next row is fixed, and its tangential gradient norm multiplies the previous Gram Jacobian to give the enlarged one. The resulting density on the frozen fiber is the prior density divided by $J_{F_y}$. For Borel dependence one can write $L_y=A_yx+b_y$, choose the minimum-norm solution when $A_y$ has full row rank, and apply Gram–Schmidt to the first independent coordinate vectors projected onto $\ker A_y$. This gives a Borel parametrization with orthonormal free coordinates. Rank-deficient affine systems contain no physical point on their level, by (12.1). Integrating the physical-domain indicator and the coarea weight in these coordinates gives a Borel kernel. Replay of the full matrices uses only the frozen scalar answers and seed.
+
+For the uniform prior the normalizer on $\mathcal B\cap E_y$ cancels $J_{L_y}$. The conditional density is proportional to $\prod_l Q_x(z_l)^{k_l}$ with respect to intrinsic volume. Since $\lambda_-^q\le Q_x(z)\le(A+\lambda_+)^q$ for $0\le z\le A$, the density ratio on every nonnull section is bounded by a constant independent of $a$ and the spacing of the shifts.
+
+At the padded history of length $m$ set $H(z)=\prod_l(z-z_l)^{k_l}$. Given any $x_0$ in the slice, the isomorphism of Proposition 9.1 solves $UQ_{x_0}-P_{x_0}V=H$. The vector $v=(U,V)$ is tangent to the affine slice since the ratio differential is $H/Q_{x_0}^2$. Its coefficient norm is bounded by a constant $K$ using compactness of $\mathcal B$ and the coefficient bound $(1+A)^m$ on $H$. If a proposed guess $g$ satisfies $|\rho(x_0)-g|\le k a^m$ at some point of the section, the affine function $L=P_x(0)-gQ_x(0)$ satisfies
+
+$$
+D L(v)=\frac{H(0)}{Q_{x_0}(0)}+(\rho(x_0)-g)V(0).
+$$
+
+Since $|H(0)|\ge a^m$, choosing $k>0$ small in terms of $K$ and $\sup_{\mathcal B}Q_x(0)$ bounds the gradient of $L$ along the slice below by a positive constant times $a^m$. The entire success set lies in $|L|\le ka^m\sup_{\mathcal B}Q_x(0)$, an affine slab of thickness at most a constant times $k$.
+
+A slice meeting the radius-$R/2$ concentric ball cuts $\mathcal B$ in a $(d-m)$-ball of radius at least $\sqrt{3}R/2$. Its uniform mass in the slab is bounded by the thickness times its largest parallel section area divided by its volume, hence by a constant times $k/R$. The density ratio bound then gives conditional success probability at most $1/2$ for small fixed $k$. The inner-ball event has prior probability $2^{-d}$ and forces the encountered slice to meet it. Integrating over histories and the independent seed gives the strict tail lower bound at scale $\gamma k a^m$. The worst-case expected loss is at least the prior-average loss.
+
+For the upper bound, a prefix at $z=a$ provides the moments of $(\lambda+a)^{-j}$ for $1\le j\le m$. The residual of the corresponding geometric sum is
+
+$$
+\frac1\lambda-\sum_{j=1}^m \frac{a^{j-1}}{(\lambda+a)^j}
+=\frac{a^m}{\lambda(\lambda+a)^m}.
+$$
+
+For distinct shifts $z_l\in[a,2a]$, partial fractions give
+
+$$
+\frac1\lambda-\sum_l \frac{b_l}{\lambda+z_l}
+=\frac{\prod_l z_l}{\lambda\prod_l(\lambda+z_l)},\qquad
+b_l=\prod_{i\ne l}\frac{z_i}{z_i-z_l}.
+$$
+
+The bounds after integration are $a^m/\lambda_-^{m+1}$ and $(2a)^m/\lambda_-^{m+1}$, respectively, for $\rho$. The positive affine conversion completes the proof. Equilibrium normalization multiplies the error constants by the common capacity $C_\ast$. For fixed $\ell$, $a=h_\ell(s_{\min})\sim D_\ell\tau s_{\min}/2$, giving the same exponent in the positive Laplace cutoff.
+
+## 13. An arbitrary terminal heat age at the original ports
+
+**Theorem 13.1 (Terminal heat after adaptive frequencies).** On the zero-lead Householder family of Theorem 1.1 at the original design ports, a Borel protocol may acquire at most $2q-3$ informative frequency orders and then at most one full heat matrix at any positive age chosen from the frequency history. For any absolutely continuous prior on the chart and independent private seed, the joint probability of exact recovery of $\mathcal D_0(j)$ is zero. For each fixed deterministic policy, prior-almost every physical model has arbitrarily close physical siblings with the same full transcript and different $\mathcal D_0(j)$.
+
+*Proof.* With the fixed mass normalization the one variable heat block is the scalar $A_t(x)=\sum_i\alpha_i\Phi_t(\lambda_i)$ by Theorem 1.1. Its Chebyshev series is entire in the atom argument and analytic jointly in the model and positive age by local Gaussian domination. Fix a frequency history of total length $r\le2q-3$, and a positive age $t$. For each model on its affine frequency slice, use the polynomial isomorphism from the proof of Proposition 9.1 to solve
+
+$$
+H(z)=z\prod_l(z-z_l)^{k_l},\qquad UQ-PV=H.
+$$
+
+For small real $u$, the pencil $(P_u,Q_u)=(P+uU,Q+uV)$ preserves the frequencies and $\rho$. At a root $\xi_i=-\lambda_i$ of $Q$, $V(\xi_i)=-H(\xi_i)/(\alpha_iQ'(\xi_i))$. By Lagrange interpolation the coefficient $v_{q-1}$ of $z^{q-1}$ in $V$ is
+
+$$
+v_{q-1}=-\sum_i\frac{H(\xi_i)}{\alpha_iQ'(\xi_i)^2}\ne0
+$$
+
+because the numerator values all have the same strict sign.
+
+The contour integral of $\Phi_t(-z)P_u(z)/Q_u(z)$ around all the roots of $Q_u$, divided by $2\pi i$, extends the scalar heat to an entire function of $u$. Monicity gives a common enclosing circle in each bounded parameter neighborhood, and the integrals agree by contour deformation. Let real $u$ diverge with sign opposite to $v_{q-1}$. By Rouché's theorem on a fixed circle containing the roots of $V$, $q-1$ roots stay bounded and the remaining root $\zeta_u$ is real and simple. The sum of roots gives $\zeta_u=-u v_{q-1}+O(1)\to+\infty$. The bounded roots contribute a bounded integral since $P_u/Q_u\to U/V$ on that fixed circle. The escaping residue is
+
+$$
+\frac{P_u(\zeta_u)}{Q_u'(\zeta_u)}
+=\frac{uH(\zeta_u)}{Q(\zeta_u)Q_u'(\zeta_u)}
+\sim -v_{q-1}^{-1}\zeta_u^{\deg H-2q+2}.
+$$
+
+The terms of the Chebyshev series at $\Phi_t(-\zeta_u)$ are positive, and the term of each fixed index $b$ grows as a positive constant times $\zeta_u^b$. Thus the escaping contribution is unbounded in absolute value. The identity theorem gives nonconstancy on every physical pencil segment.
+
+The restriction of $\rho$ to each frozen frequency slice is regular by §8. The pencil nonconstancy gives a point of rank two for $(A_t,\rho)$ in every connected component of the physical slice, since some derivative tangent to the constant-$\rho$ level is nonzero. The analytic rank-drop set is therefore intrinsically null on each component. There are countably many components since the physical slice is open in its affine space.
+
+Fix the seed and condition on the numerical frequency prefix using (8.3). The event of stopping at a particular length and taking heat is measurable in that prefix. One may pad the frequency process for the prefix integration and keep the original stop and age. On the heat branch the chosen $t$ is fixed given the prefix, so its rank-drop set is null under the conditional distribution. On the regular part, scalar coarea in $A_t$ gives absolutely continuous mass on the local joint observation fibers, where $\rho$ is a submersion. The target guess is fixed by the frequency history and heat value and its $\rho$-level has measure zero on those fibers. The frequency-only branch uses regularity of $\rho$ on its frequency slice directly. Parametric submersion charts with $t>0$ as an additional parameter yield Borel fiber integrals on the regular part, using a countable cover as in §8. Integrating over histories and the independent seed proves the zero-success statement. At the encountered regular points for a deterministic policy, varying $\rho$ along the local joint fiber gives the siblings. Their equal scalar answers reproduce the full matrix transcript and the same chosen age.
+
+## 14. Two mixed rank degeneracies at a single positive-length model
+
+**Proposition 14.1 (Stationarity of DC on mixed observation fibers).** There are a strictly positive two-atom model with common positive lead length, a positive frequency, and two distinct positive heat ages such that at either age the frequency and heat observations have joint rank two in the physical chart. At both schedules the augmented map that adds DC dissipation still has rank two. In particular the DC differential along the local one-dimensional observation fiber vanishes at the model. The observations are full matrices at all degree-one tips.
+
+*Proof.* Take $\tau=1$, $\lambda_0=1$, $\Lambda>1$, and a large $D=D_0>4\Lambda$. Set $s=\operatorname{arcosh}^2(1+1/D)$, so at zero lead length the frequency row, up to a known positive factor, is $g(\lambda)=1/(\lambda+1)$. The DC row is $f_0(\lambda)=1/\lambda$ up to a positive factor, and the mass row is $1$. At $t=Du/2$, the scaled heat row is
+
+$$
+H_D(\lambda,u)=\frac D2\Phi_{Du/2}(\lambda)
+=\sum_{k\in\mathbb Z}\exp\!\left[-\frac{Du}{2}\big(\arccos(1-\lambda/D)+2\pi k\big)^2\right].
+$$
+
+On a small complex disk about $1$, the analytic inverse of $x\mapsto1-\cos\sqrt{x}$ gives $\arccos(1-\lambda/D)^2=2\lambda/D+O(D^{-2})$. Choose the angle positive on the real neighborhood. The real part of each squared shifted angle for $k\ne0$ is bounded below by a positive constant times $k^2$ for large $D$. The tail is exponentially small in $D$, uniformly on compact positive $u$ intervals. The principal term tends to $e^{-u\lambda}$, and Cauchy estimates give convergence through three $\lambda$ derivatives on a smaller disk.
+
+At $\lambda=1$ use derivative order for Wronskian rows. After expansion along the constant column, dividing derivative row $k$ by $(-1)^k k!$ and the other columns by their first signed derivative gives, for $(1,f_0,g,e^{-u\lambda})$ and $(1,g,e^{-u\lambda})$, the normalized determinants
+
+$$
+-\frac12\left(\frac{u^2}{6}-\frac{3u}{4}+\frac12\right),
+\qquad \frac{u-1}{2}.
+$$
+
+The quadratic in parentheses takes values $1/32,-1/25$ at the ends of $I_1=[3/4,9/10]$ and $-1/4,1/6$ at the ends of $I_2=[3,4]$. The second determinant is bounded away from zero on both intervals. All normalization factors have fixed sign. For large fixed $D$ these endpoint sign changes and observation nonvanishing hold with $H_D$.
+
+Choose the two atoms $1,1+\delta$ with equal positive weights $\alpha_1,\alpha_2$. For the four rows the independent-weight Jacobian, in the column order of value and weighted derivative at each successive atom, has determinant $\alpha_1\alpha_2\delta^4 W_4/12+O(\delta^5)$, where $W_4$ is the Wronskian at $1$. Indeed, after factoring the weights, subtract the first value and $\delta$ times the first derivative from the second value column. Subtract the first derivative and $2/\delta$ times the new value column from the second derivative column. The resulting leading columns are $\delta^2 V''/2$ and $\delta^2 V'''/6$ for the column $V$ of function values. For the three observation rows including mass, the minor on the first three columns is $\alpha_1\delta^2 W_3/2+O(\delta^3)$. The remainders are uniform for $u\in I_1\cup I_2$. Small positive $\delta$ preserves both sign changes and the nonzero minor, with distinct atoms obeying the physical margins. Restricting to the kernel of the mass row drops the rank by one and retains the augmented sign changes in the normalized coordinates.
+
+Keep that model and the actual frequency $s$ fixed as $\ell$ increases from zero. The response Jacobian is continuous by (6.1). Equations (6.3)–(6.4) give uniform continuity of the heat Jacobian at $\ell=0$ on the compact positive ages in question. On the rays of the contour the mixed length and model derivative has majorant $C(1+\varrho)e^{t_{\min}\varrho\cos\theta}$, where $\varrho$ is the radius and $t_{\min}>0$ is the least age. The DC Jacobian gains only the fixed load factor, since the lead term is independent of the atoms and weights. Thus one sufficiently small positive $\ell$ keeps observation rank two throughout both intervals and preserves opposite signs at the ends of each interval for the augmented determinant. Continuity gives an interior zero in each interval. By (6.1) and (6.4) the variable matrix parts are in the fixed span of $ee^\top$. Congruence and frequency matrix inversion preserve the observation fibers. Rank two gives their local one-dimensional manifolds, and the augmented rank condition gives the claimed tangent differential.
+
+## 15. Sources and scope of the frequency and terminal heat results
+
+These additions are repo-derived ordinary mathematical proofs. They use the physical lift and heat series of Theorem 1.1, the lead identities and contour estimates of Theorem 6.1, the full-matrix replay and adaptive coarea of §8, and the rational pencil of Proposition 9.1. Adaptive coarea on finite spectral families also appears in §18 of the companion. [Original lift](https://github.com/the-omega-institute/trureturing-source-theories/pull/137) · [Lead-tip extension](https://github.com/the-omega-institute/trureturing-source-theories/pull/142) · [Adaptive frequency and countable menus](https://github.com/the-omega-institute/trureturing-source-theories/pull/147) · [Companion](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#18-exact-cumulative-sampling-of-scalar-heat-and-boundary-resolvent)
+
+Codex composed this append from the research proof *metric-all-tip-adaptive-dc-20261201/quantitative-frequency-band.txt* (SHA-256 642abdd96e3f6ebb3cfb5a5b2794e990a16a77119d147a9a60235725eedfcacc) and its independent review *metric-quantitative-frequency-audit-20261201/audit.txt*. Sections 13 and 14 use the research proofs *adaptive-terminal-heat.txt* and *mixed-rank-obstruction.txt* from the same source directory, independently reviewed in *metric-terminal-heat-rank-audit-20261201/audit.txt* (SHA-256 2acea96b061518c1103c591372a518d31dd7fa81b7161daa706fd25d74968664).
+
+Theorem 12.1 treats exact frequency data on a compact core family bounded away from zero in its positive atom spectrum. Theorem 13.1 applies at zero lead length for one heat readout at the end of the frequency stage. Proposition 14.1 establishes first-order stationarity on the mixed observation fibers. Higher-order behavior there, arbitrary interleaved heat schedules at the tips, and noisy frequency rates remain open in these arguments.
+
+## 追加锚（本行以下为增补区）
