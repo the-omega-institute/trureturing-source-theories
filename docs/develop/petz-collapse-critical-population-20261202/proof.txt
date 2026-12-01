@@ -1,0 +1,505 @@
+Ordinary Petz recovery at critical retained population
+2 December 2026
+
+1. Statements and prior work
+
+Let Φ be a finite CPTP map, let supp ρ ⊆ supp σ, and put P=Φ(ρ),
+Q=Φ(σ), with rank Q=2. On supp Q use the ordinary Petz return R of P
+at σ. Write Δ=D(ρ||σ)−D(P||Q), e=||ρ−R||_1, and S=e²/Δ when Δ>0.
+The logarithm is natural and the trace norm is the full norm. Let q and
+p be the smaller eigenvalues of Q and P. Let α be the mass of P on
+the lower eigenline of Q.
+
+For arbitrary joint coherence and arbitrary finite environment
+dimensions, the comparison in §2 retains the signed mixed terms and
+the exact slack between the two-boundary loss and the logistic
+energy. In particular, for Δ→0, q→0, and α=O(Δ), it gives
+
+  limsup S ≤ 6  if  limsup α/Δ ≤ (3−2√2)/12 = 0.0142977... .       (1)
+
+A frequency-dependent condition in §2 includes cases with much larger
+α/Δ. Theory #189 gives the sufficient threshold
+[(√(3/2)−1)/(1+2√2)]² ≈ 0.0034462. Both bounds give limsup S≤4
+for α=o(Δ).
+
+Sections 3–5 construct faithful, correlated two-qubit states A and B
+for the physical channel Tr_env. The exact retained source spectrum
+is {1−t²/8,t²/8}, q=t⁸ and α/Δ→2.3437679... . For their ordinary
+Petz residual the limits are
+
+  e²/Δ → 4.9803143... ,       e²/ℒ → 7.4121465... ,               (2)
+
+where ℒ is the full logistic energy of the difference of the two
+physical strip boundaries. Section 4 certifies 4Δ<e²<6Δ and e²>6ℒ
+at the explicit finite parameter t=2^(-20). Thus coefficient six for
+a comparison using ℒ alone fails even with both retained spectra
+positive, both joint states faithful and correlated, and α/Δ tending
+to a finite positive value. The unrestricted equality C(2)=6 and
+the upper bound six for the entire critical regime remain open.
+
+Theory #189, §§90–92, gives the prior triangle estimate and a
+correlated example in the sector α=o(Δ). Theory #184, §§87–88,
+transfers a strict score witness under its strict-excess hypothesis.
+The present witness and its testing limit use no strict true score
+above six. Yang, Quantum data processing equality, arXiv:2609.33815v2,
+§II.1 and Theorem II.1 (II.2)–(II.7), supplies the faithful
+two-boundary identity. The logistic comparison, its exact
+nonnegative remainder, and the evaluation bound for an exponential
+sum come from ../petz-optimal-coefficient-20261121/codex-proof.txt
+§§2–3. Exact amplitudes with the physical sizes used below also occur
+in ../petz-bounded-rank-degenerate-reference-floor/proof.txt §2.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/189
+https://github.com/the-omega-institute/trureturing-source-theories/pull/184
+https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1
+
+The archived ../petz-retained-qubit-decisive-20261121/
+pure-retained-compressed-log-upper.txt §5 has an ordered fixed-angle,
+exactly pure retained example separating logistic and true scores.
+The finite-flag model in ../petz-pure-qubit-edge-regimes/proof.txt
+§§2, 5–6 computes a pure-source critical limit, with a faithful lift
+whose smaller retained source eigenvalue is negligible on that scale.
+The witness below has that eigenvalue of order Δ along a single
+simultaneous path. Its environment reference is coherent with a
+nontracial marginal and has no reducing environmental flag. The
+population criterion uses neither a flag decomposition nor the
+rank-one compression of the joint source.
+
+2. Quantitative comparison retaining the signed cross terms
+
+Use the finite Stinespring isometry V and let A=VρV*, B=VσV*,
+P=Tr_env A, Q=Tr_env B. Positivity and the vanishing trace of B on
+ker Q tensored with the environment show that B is supported on
+supp Q tensored with the environment. The same holds for A by support
+inclusion. Compress the retained factor to supp Q. Write X=√A,
+Y=√B, T=√P Q^(-1/2)Y, where retained operators are lifted by the
+environment identity. Then X*X=A and T*T=VRV* exactly, by the adjoint
+formula for the channel. Both amplitudes have Hilbert–Schmidt norm
+one, the latter because Tr_env B=Q. The isometry preserves the
+relative entropy of the supported pair and the trace norm.
+
+Write J_i and F_j for ordered rank-one eigenprojections of P and Q,
+i,j=0,1 with 0 the larger eigenvalue. Use eigenvalues p_i,q_j.
+For each cell with p_i>0 define
+
+  S_ij=X J_i F_j,   T_ij=√(p_i/q_j) J_i F_j Y,
+  d_ij=S_ij−T_ij,   m_ij=p_i Tr_ret(J_i F_j),
+  ω_ij=log(p_i/q_j)−log(p_0/q_0).                                 (3)
+
+Cells with p_i=0 are omitted. The two families S_ij and T_ij are
+each pairwise Hilbert–Schmidt orthogonal and each cell has squared
+norm m_ij in both families. For the source family, orthogonality in
+j follows by cyclicity and F_jF_l=0 for j≠l, and for equal j the trace
+reduces using J_i P J_k=p_i δ_ik J_i. For the reference family, the
+trace reduces using F_j Q F_l=q_j δ_jl F_j and J_i J_k=δ_ik J_i.
+These identities also give the two norms. In particular, for any
+subset of cells U and real weights v_ij,
+
+  ||Σ_U v_ij d_ij||_2 ≤ 2(Σ_U v_ij² m_ij)^(1/2).                  (4)
+
+Let H(s)=Σ_ij exp(isω_ij)d_ij and w(s)=π/(cosh(2πs)+1). Up to
+the scalar phase in (3), H is exactly the difference of the two
+physical boundary amplitudes
+
+  X P^(is) Q^(−is) − P^(1/2+is) Q^(−1/2−is) Y.
+
+Also H(0)=X−T. Define ℒ=∫ w(s)||H(s)||_2² ds. To specify the slack
+explicitly for faithful joint states, write
+
+  f(z)=X−A^(1/2−z)P^z Q^(−z) B^z.
+
+Yang's identity for partial trace gives Δ as the sum of the weighted
+squares of f(is) and f(1/2+is). Both Schwarz defects vanish because
+the adjoint of partial trace is a homomorphism. The weight on the
+first boundary is π/(cosh(2πs)−1) and on the second is w. Common
+unitary multiplication by A^(is) and B^(−is) gives the two physical
+amplitudes upon subtraction, with the common modular source
+cancelling. The reflected cross integral of the archived strip
+comparison then gives the exact slack
+
+  ℛ=Δ−ℒ
+   =2π∫ [csch²(2πs)||f(is)||_2²
+          +sech²(2πs)||f(1/4+is)||_2²] ds ≥ 0.                   (5)
+
+One way to check the constants is to map the strip to the upper
+half-plane by ζ=exp(2πiz), put g(ζ)=f(Log ζ/(2πi))/(ζ−1), and set
+h(ζ)=Σ_k g_k(ζ) overline(g_k(−conj ζ)) in Hilbert–Schmidt coordinates.
+The reflected cross term in the energy of the difference is
+Re∫ [(|x|−1)/(|x|+1)]h(x) dx. The pole identities
+∫h(x)dx=0 and ∫ h(x)/(x²+y²)dx=π||g(iy)||²/y yield this term as
+−4∫_0^∞ y||g(iy)||²/(1+y²)dy by the representation
+(1+|x|)^(-1)=(2/π)∫_0^∞ y²/[(1+y²)(x²+y²)]dy. Subtracting the
+difference energy from the two boundary energies adds the lower
+positive-ray contribution 4∫_0^∞ r||g(r)||²/(1+r)² dr.
+The substitutions r,y=exp(−2πs) give (5). The contour and
+absolute-convergence estimates are in the cited archive and in
+Theory #189. Here f is bounded on the closed strip, f(0)=0 and f is
+entire, as required for those estimates.
+
+For singular supported joint states, the inequality ℛ≥0 extends
+pointwise. For faithful P,Q one may mix A and B with P⊗I/m and
+Q⊗I/m, respectively, with the same weight ε and m=dim env. The two
+marginals are then exact throughout. Joint convexity and lower
+semicontinuity give convergence of D(A_ε||B_ε), since the relative
+entropy of the added product pair is finite. For singular P one may
+instead mix both joint matrices with I/(2m). Both relative entropies
+converge by the same argument. At positive eigenvalues the amplitudes
+converge by functional calculus. Cells at a zero eigenvalue of P
+have norm tending to zero by (3). Dominated convergence applies
+to ℒ, since the two summed boundary amplitudes separately have
+norm one for real s. At a repeated eigenvalue the cells can either be
+grouped or resolved in fixed lines since their phases coincide. The
+Petz state converges by continuity of Q^(-1/2) on its compressed
+support. Thus (3)–(4), (5) with ℛ defined by Δ−ℒ, and all the energy
+comparisons below apply to the original supported data. No uniform
+spectral floor or uniformity in the approximations is required.
+
+For a set U of cells containing 00 let H_U use only those cells.
+Put k(x)=(x/2)/sinh(x/2), k(0)=1 and k(∞)=0. The logistic measure
+has mass one and Fourier transform k, by the substitution
+u=e^(2πs) and the beta integral. Write k_i=k(ω_i) with cell indices
+abbreviated by single letters. The following is an exact identity:
+
+  W_U=Σ_U (1−k_i)d_i,          C_ij=k(ω_i−ω_j)−k_i k_j,
+  ℒ_U=∫ w||H_U||_2²
+      =||H_U(0)−W_U||_2² + Σ_(i,j in U) C_ij ⟨d_i,d_j⟩.         (6)
+
+The sum is real and uses signed real cross terms. For instance,
+for i≠j, Re⟨d_i,d_j⟩=−Re(⟨S_i,T_j⟩+⟨T_i,S_j⟩). If U is the
+full set then ℒ_U=Δ−ℛ. If only cell l is omitted, then
+
+  ℒ_U=Δ−ℛ−||d_l||_2²−2Σ_(i in U) k(ω_l−ω_i) Re⟨d_l,d_i⟩.      (7)
+
+For quantitative use, combine identical frequencies and form their
+Gram G_ij=k(ω_i−ω_j). Define β_U=1*G^(-1)1−1, where 1 denotes the
+vector of ones. The Gram on distinct frequencies is positive
+definite by independence of the exponentials, and β_U is the squared
+norm of evaluation at s=0 restricted to the mean-zero part of their
+span. Indeed, evaluation on the whole span has squared norm
+1*G^(-1)1 by Cauchy–Schwarz, and since U contains frequency zero,
+the complementary constant direction is unit norm and evaluates to
+one. Equivalently the mean-zero comparison is
+|Σ(1−k_i)c_i|²≤β_U Σ C_ij overline(c_i)c_j for scalar coefficients.
+It has the best coefficient on that scalar span. Applying it by
+coordinates and using (4) yields
+
+  ℒ_U ≥ ||H_U(0)−W_U||_2² + ||W_U||_2²/β_U,
+  ||W_U||_2 ≤ 2√(Σ_U (1−k_i)² m_i).                             (8)
+
+If β_U=0 the quotient is read as zero since W_U=0. In particular,
+letting z_U=2√(Σ_U(1−k_i)² m_i), the finite upper bound is
+
+  e/2 ≤ Σ_(i outside U) ||d_i||_2
+        + max_(0≤v≤min(z_U,√(β_U ℒ_U)))
+                       [√(ℒ_U−v²/β_U)+v].                       (9)
+
+For β_U=0 the maximum is √ℒ_U. The first step uses the right-Gram
+difference and ||X||_2=||T||_2=1, so that e/2≤||H(0)||_2.
+Formula (9) with the full set and (5) is a finite replacement for the
+triangle estimate on rotating phases. It accounts for the energy
+spent changing the endpoint relative to the mean. The conventions
+for zero source mass and repeated frequencies avoid singular Grams.
+
+For clarity, β_U≤n−1 with n the number of distinct frequencies.
+In L²((0,∞),e^(−u)du) the vectors u^(iω_i/(2π)) are unit, and
+the rank-one projectors onto them have Hilbert–Schmidt Gram G by
+the gamma integral. The trace of Σ c_i Π_i is Σ c_i. Applying
+Hilbert–Schmidt Cauchy–Schwarz against the identity on their
+at-most-n-dimensional span gives 1*G^(-1)1≤n. This also explains
+why a bound for the whole scalar span need not be sharp on physical
+Petz data.
+
+To apply (9) at critical collapse, set θ by
+sin²θ=Tr_ret(J_0 F_1). Then α=p+(1−2p)sin²θ. Use
+a=log((1−p)/p), b=log((1−q)/q), and U={00,01,11} retaining positive
+source modes. Its frequencies are 0,b,b−a. The missing amplitude is
+d_10 and has norm at most 2√p sinθ. If α=O(Δ) and Δ→0, then
+p≤α, sin²θ=O(α), and ||d_10||_2=o(√Δ). This also yields
+√ℒ_U≤√(Δ−ℛ)+o(√Δ). With the zero-mass convention at p=0 put
+
+  M=(1−k(b))²(1−p)sin²θ+(1−k(b−a))² p cos²θ ≤ α.              (10)
+
+In (8) the cap is 2√M and β_U≤2. Thus if
+r=limsup M/Δ<∞ and ℓ=limsup ℒ/Δ≤1, then
+
+  limsup S ≤ 4 [ max_(0≤v≤2√r, v²≤2ℓ) (√(ℓ−v²/2)+v) ]².       (11)
+
+For a sequence the norm ||W_U||_2/√Δ is the feasible v before
+taking the limsup. Along a subsequence attaining the limsup, take
+a convergent subsubsequence of these bounded v. The support and
+Gram arguments above allow the environment dimension to vary.
+
+At ℓ=1 the expression under the maximum increases up to 2/√3.
+Its first crossing of √(3/2) occurs at v=(√6−√3)/3.
+This proves (1) with r≤limsup α/Δ. More generally (11) applies
+directly with M. In particular, if p/q→1 and sin²θ=o(Δ) in this
+critical regime, then b−a→0, M=o(Δ), and limsup S≤4 even when
+α/Δ has a positive limit. This comparison uses the actual
+population in both spectral cells and allows arbitrary joint
+coherence.
+
+3. A coherent, faithful critical family
+
+Use a retained and an environment qubit. Fix real x,y>0 with
+x²+y²=1, fix κ>0 and h>0, and let τ=diag(s_0,s_1) where
+s_0>s_1>0, s_0+s_1=1. Use the environment Pauli matrices
+W=[[0,1],[1,0]], Z=diag(1,−1), the retained Pauli matrix
+Y_r=[[0,−i],[i,0]], and the retained flip X_r=[[0,1],[1,0]].
+For small t>0 set
+
+  p=κt², q=t⁸, Q=diag(1−q,q), C=√τ,
+  U=[[√(1−t²),−t],[t,√(1−t²)]],  P=U diag(1−p,p) U*,
+  η=τ−hyt W,  A^(0)=P⊗η,  A=A^(0)+t⁴ Y_r⊗Z,
+  B=[[ (1−q)τ,               √(q(1−q)) y C W C ],
+     [ √(q(1−q)) y C W C,     q τ                  ]].          (12)
+
+The actual channel is Tr_env. Since Tr(CWC)=0 and Tr Z=0, its
+marginals are exactly P and Q. The complementary marginals are
+η and τ by the zero trace of Y_r. Both matrices have trace one.
+The reference is faithful by Schur complement, with lower Schur
+block q x² τ. For small t, the minimum source eigenvalue is at
+least p λ_min(η)−t⁴>0 by the eigenvalues of A^(0) and the norm of
+the perturbation. Both states are correlated. A has a nonzero
+added off-diagonal block at the same product marginals, and B
+has a nonzero joint off-diagonal block with a diagonal retained
+marginal. A projection acting only on the environment and
+reducing B commutes with τ and CWC and is scalar. For A it must
+commute with η by the 00 block. The imaginary part of its
+off-diagonal block after subtracting the part proportional to η
+forces it to commute with Z. Since η has a nonzero W part, the
+projection is scalar. Thus there is no reducing environmental
+flag for either matrix. The retained off-diagonal is
+z=(1−2p)t√(1−t²), so [P,Q]≠0. The leakage is exactly
+
+  α=p+(1−2p)t²=(1+κ)t²−2κt⁴.                                   (13)
+
+Here and below h=1, κ=1/8, s_0=3/5, s_1=2/5, x=12/13 and y=5/13
+give the instance in (2). We first compute for fixed general
+parameters in (12).
+
+Let K=B^(1/2)(Q^(-1/2)⊗I). The true ordinary return is
+R=K(P⊗I)K*. Its exact normalization follows from
+Tr_env(K*K)=I. For the support scales, the matrix K*K is
+the congruence of [[I,yW],[yW,I]] by I⊗C, so it lies between
+(1−y) min_i(s_i) I and (1+y) max_i(s_i) I. Congruence by
+Q^(1/2)⊗I bounds B between the same two multiples of Q⊗I.
+The spectrum of R equals that of (√P⊗I)K*K(√P⊗I), which
+lies between the same multiples of P⊗I. Thus the minimum
+eigenvalues of B and R are of orders q and p respectively.
+The operator-norm perturbation in (12) shows that the minimum
+source eigenvalue is also of order p. All supports are full
+at every sufficiently small positive t.
+
+Each of the two invariant blocks for B has bright
+environment label i and rare label 1−i. The two-by-two block
+has diagonal entries (1−q)s_i and q s_(1−i), off-diagonal entry
+√(q(1−q)) y√(s_i s_(1−i)), and determinant
+q(1−q)x² s_i s_(1−i). Its positive root is (B_i+√det(B_i) I)
+divided by √(Tr B_i+2√det(B_i)). Consequently,
+
+  K=K_0+O(√q),    K_0=[[C,y W C],[0,x C]].                        (14)
+
+Indeed the two normalized columns in each invariant block tend
+to (√s_i,0)^T and (y√s_(1−i),x√s_(1−i))^T. The same eigenvalue
+formula gives λ_+=s_i+O(q), λ_-=q x² s_(1−i)(1+O(q)), and the
+upper spectral projection differs from diag(1,0) by O(√q).
+It follows that
+
+  log B−(log Q)⊗I
+    =diag(log τ, log(x²τ))+O(√q |log q|).                         (15)
+
+For A^(0) the joint and retained source logs cancel exactly
+except log η. Subtracting the retained reference log in (15)
+then gives
+
+  Δ^(0)=D(η||τ)−2α log x+O(√q |log q|).                          (16)
+
+The true loss of A differs from Δ^(0) by O(t⁴ |log t|). To see
+this, integrate the derivative of Tr A log A along the positive
+line between A^(0) and A, whose minimum eigenvalue is bounded
+below by a positive constant times t². The perturbation has trace
+zero and trace norm 4t⁴, so the derivative pairs it with log A.
+The change in the reference log term has the same order since
+λ_min(B) is a positive constant times q. Both retained states
+stay exact. Finally the top eigenvalue of η is
+s_0+h² y²t²/(s_0−s_1)+O(t⁴). Its diagonal is that of τ, so the
+coefficient of D(η||τ) follows by differentiating the binary
+spectral entropy. Hence
+
+  Δ/t² → D_0=h² y² log(s_0/s_1)/(s_0−s_1)−2(1+κ)log x >0,
+  α/Δ → (1+κ)/D_0.                                              (17)
+
+For the actual trace score, use (14) and
+P=|0><0|+t X_r+O(t²). Then
+
+  A−R=t M_0+O(t²),    M_0=[[-(h+1)y W, (1−x)τ],
+                            [ (1−x)τ,     0    ]].               (18)
+
+In the order (rare env 0, bright env 0, bright env 1, rare env 1),
+this is a path with three real edge weights (1−x)s_0, −(h+1)y,
+(1−x)s_1. Its odd-even decomposition has a two-by-two off-diagonal
+matrix with squared Frobenius norm equal to the sum of the three
+squared weights and absolute determinant equal to the product of
+the end weights. Its trace norm is twice the sum of the two
+singular values of that block. In particular,
+
+  e²/t² → E_0=4[(h+1)² y²+(1−x)²].                              (19)
+
+The logistic denominator uses A and B from the same path. For
+A^(0), conjugation of √A^(0) by P^(is) fixes it. Multiplication
+of the physical amplitude difference on the left by P^(−is)
+and removal of a common scalar phase thus leave just the two
+frequencies 0 and b of Q. For j=0,1, let K_j be the columns of K
+with retained input j. The coefficient, after taking adjoints,
+is
+
+  (|j>⊗√η−K_j)(<j|√P⊗I).
+
+Its squared norm is Tr(P F_j)|| |j>⊗√η−K_j ||_2², where the norm
+inside is Frobenius on the column operator. The cross term is
+bounded in magnitude by k(b) times the sum of the squared norms,
+and k(b)→0. The derivative of √η is the solution of the Sylvester
+equation with C, namely −hy W/(√s_0+√s_1). In the first column
+of K this contributes the first term of the limit below. In
+the rare column, the limiting squared column difference is
+y²+(1−x)². Since α/t²→1+κ,
+
+  ℒ/t² → L_0=2h² y²/(√s_0+√s_1)²+(1+κ)[y²+(1−x)²].             (20)
+
+To pass from A^(0) to A, the Sylvester equation
+√A(√A−√A^(0))+(√A−√A^(0))√A^(0)=A−A^(0)
+bounds the Hilbert–Schmidt norm of the root difference by
+O(t³), since the sum of the least root eigenvalues is at least a
+positive constant times t. With P,B fixed this changes the
+square root of the logistic energy by at most that difference.
+All limits in (17), (19) and (20) are therefore for the actual
+correlated states (12).
+
+For every fixed choice in (12), E_0<6D_0. In fact
+log(s_0/s_1)/(s_0−s_1)≥2 and −2 log x≥y²+2(1−x)²
+by integration or the logarithm series. Thus
+6D_0−E_0≥8(h−1/2)²y²+8(1−x)²+6κy²>0.
+This family can approach six from below by taking h=1/2 and, in
+outer parameter limits, x↑1, s_0↓1/2 and κ↓0. For each fixed
+profile α/Δ has a finite positive limit in t. The outer limits
+toward six let that ratio grow without bound.
+
+4. Exact finite separation for the fixed rational profile
+
+Now fix the parameters specified following (13). At 0<t≤1/16,
+λ_min(η)≥2/5−t y>9/25. The source minimum throughout the
+interpolation used in §3 is at least t²/64, by p=t²/8 and
+t⁴≤t²/256. Both joint states and both retained states have full
+support. The following explicit error bounds suffice for the
+claimed finite certificate:
+
+  |e/t−2√101/13| ≤ 30t,
+  |Δ/t²−D_0| ≤ (60|log t|+70)t².                                 (21)
+
+To verify the first bound, write δ=√q=t⁴. In a reference pair let
+s=s_i, u=s_(1−i) and d²=(1−q)s+q u+2δ x√(1−q)√(su).
+Then d,√s≥1/2, |d²−s|≤2δ and
+|d^(-1)−s^(-1/2)|≤8δ. The four entries of the normalized
+root block are
+
+  (√(1−q)s+δx√(su))/d,  √(1−q)y√(su)/d,
+  δ y√(su)/d,           (δu+√(1−q)x√(su))/d
+
+in row order. Since |√(1−q)−1|≤q and √(su)≤1/2, the respective
+errors from their limits are bounded by 7δ,5δ,δ,7δ.
+Thus ||K−K_0||_2≤20δ. Also ||K||_op,||K_0||_op≤√2 by
+Tr(K*K)=Tr(K_0*K_0)=2. The first trace identity follows from the
+actual marginal of B. Hölder gives
+||R−K_0(P⊗I)K_0*||_1≤120δ. Equation (13) and the retained
+off-diagonal z give
+||P−|0><0|−tX_r||_1≤2α+2|z−t|≤5t².
+The source expansion in (18) has trace-norm error at most 8t²,
+by tensoring this last estimate with η, bounding the cross term
+by 4yt², and adding 4t⁴. The return expansion with K_0 has
+trace-norm error at most 20t² since ||I_env||_1=2. The total
+is at most 28t²+120t⁴≤30t², proving the first line of (21).
+
+For the second bound, within each B block λ_+≥1/3,
+|λ_+−s|≤2δ by the operator norm of the perturbation of
+diag(s,0), and λ_-≥q/8 by the determinant and λ_+≤1.
+The upper eigenvector has rare-to-bright component ratio at
+most (δ/2)/(s−q)≤2δ, by its second row equation. Thus its
+projection has operator-norm error at most 2δ. The logarithmic
+diagonal comparisons satisfy
+|log λ_+−log(1−q)−log s|≤8δ and
+|log(λ_-/q)−log(x²u)|≤8δ, using the determinant formula.
+The log gap is at most |log q|+3. This bounds the error term in
+(15) by (14+2|log q|)δ and bounds ||log B||_op by |log q|+3.
+The perturbation of A in the loss therefore costs at most
+(40|log t|+36)t⁴, by the source lower eigenvalue bound and the
+derivative argument following (16). The top eigenvalue
+increment v of η satisfies v=5y²t²−5v² and 0≤v≤5t²/4.
+The second derivative of g(s)=s log s+(1−s)log(1−s) is at most
+5 on [3/5,2/3], containing the perturbed eigenvalue. Therefore
+|D(η||τ)−5y²log(3/2)t²|≤5v²≤8t⁴. The correction from replacing
+α by (9/8)t² in (16) is at most t⁴/4 since 2|log x|<1.
+Together these estimates imply (21).
+
+The logistic upper bound at t=2^(-20) can also be certified
+rationally. The same Sylvester argument bounds
+||√η−C||_2≤c t for c=(5/6)√2 y, since both least root
+eigenvalues are at least 3/5. The two column estimates
+from (14) give norms bounded by c t+20δ and
+√α(√(y²+(1−x)²)+c t+20δ) respectively. Also
+k(b)=b√((1−q)q)/(1−2q)≤16|log t|δ≤320δ
+at this t. The change from A^(0) to A costs at most 8t³ in
+the square root of the logistic energy by the lower eigenvalue
+bound. It follows that
+
+  √ℒ/t ≤ [(1+320δ)((c+20t³)²
+         +(9/8)(√(y²+(1−x)²)+c t+20δ)²)]^(1/2)+8t² < 5/8.     (22)
+
+For the last inequality one may use √2<99/70 and
+√(y²+(1−x)²)=√26/13<51/130 and square the resulting positive
+rational comparison. For (21), |log t|<20 because log 2<1.
+For the coefficient D_0 in (17), integrate 1/(1+u) to use
+u/(1+u)<log(1+u)<u for u>0. The resulting rational brackets are
+
+  D_low=125/507+9/52 < D_0 < 125/338+3/16=D_up.
+
+The exact comparisons replayed in verify_exact.py give
+77/50<e/t<31/20 and
+
+  4[D_up+1270t²] < (77/50)²,
+  6[D_low−1270t²] > (31/20)²,
+  6(5/8)² < (77/50)²,             D_low−1270t²>0.
+
+They prove 4Δ<e²<6Δ and 6ℒ<e² at the given finite t.
+Equations (17), (19) and (20) give the limiting values in (2).
+
+5. A critical-copy binary experiment with the same states
+
+For the fixed rational profile, take A(t)^⊗N versus R(t)^⊗N
+with equal priors, and let N=N(t) satisfy NΔ→λ∈(0,∞).
+These are the original source and the ordinary Petz return for
+the physical product partial trace. The product return follows
+by tensoring the square roots and marginals in the ordinary
+Petz formula. The true product loss is NΔ by additivity.
+
+Measure the environment projector (I+W)/2 on every copy, with
+the same measurement under both hypotheses. The Bernoulli plus
+probability is exactly 1/2−yt under A, since its environment
+marginal is η. Under R it is 1/2+yt+O(t²) by (14) and (18), or
+by taking the retained partial trace of its expansion. Decide
+R when the plus count is greater than N/2 and A otherwise.
+For the physical measured probabilities, N times the variance
+of one trial is N(1/4+o(1)). The centered binomial has a standard
+normal limit by the bounded triangular-array central limit
+theorem. Under the two hypotheses the normalized threshold
+tends to respectively 2y√(λ/D_0) and −2y√(λ/D_0), since
+t√N→√(λ/D_0) and t²√N→0. Either convention at a count tie gives
+the same limit by continuity of the normal distribution.
+The two conditional decision errors, and hence the equal-prior
+risk, tend to
+
+  Φ_normal(−2y√(λ/D_0)),                                        (23)
+
+strictly between zero and 1/2. This is an achievable risk and
+therefore an upper bound on the unrestricted quantum Helstrom
+risk in the limit. It uses the faithful source and ordinary
+return of the same finite experiment in (2) and no surrogate
+retained likelihood or rotated recovery.

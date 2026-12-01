@@ -3127,3 +3127,224 @@ The transfer of Theorem 87.2 preserves $P,Q$ and thus preserves $\alpha$ with th
 **Outstanding.** The unrestricted rank-two question $C(2)=6$ and the existence of a fixed positive score margin above six along a sequence of vanishing positive loss remain open. Equations (91.2)–(91.3) give a population restriction on such a sequence.
 
 ## 追加锚（本行以下为增补区）
+
+## 93. Signed cell bound for ordinary Petz recovery
+
+Let $\Phi$ be a finite CPTP map and let $\rho,\sigma$ be states with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, and assume $\operatorname{rank}Q=2$. The ordinary Petz state, true Umegaki loss and full trace-norm residual are
+$$
+R=\sqrt{\sigma}\,\Phi^*(Q^{-1/2}P Q^{-1/2})\sqrt{\sigma},\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-R\|_1.
+\tag{93.1}
+$$
+Take the inverse on $\operatorname{supp}Q$ and use natural logarithms. For a Stinespring isometry $V$ set $A=V\rho V^*$, $B=V\sigma V^*$ and work on the retained support tensored with the environment. Put $X=\sqrt A$, $Y=\sqrt B$. Retained operators in joint expressions are tensored with the environment identity.
+
+Let $P=\sum_i p_i J_i$ and $Q=\sum_j q_j F_j$, with rank-one projections numbered from the larger eigenvalue. Define the cells, omitting $p_i=0$, by
+$$
+\begin{aligned}
+S_{ij}&=XJ_iF_j,& T_{ij}&=\sqrt{p_i/q_j}\,J_iF_jY,& d_{ij}&=S_{ij}-T_{ij},\\
+m_{ij}&=p_i\operatorname{Tr}_{\rm ret}(J_iF_j),&&&
+\omega_{ij}&=\log(p_i/q_j)-\log(p_0/q_0).
+\end{aligned}\tag{93.2}
+$$
+Subscripts $i,j$ in sums over cells below stand for whole cells. Set $w(s)=\pi/(\cosh(2\pi s)+1)$ and $k(x)=(x/2)/\sinh(x/2)$ with $k(0)=1$. For a subset $U$ containing cell $00$, let
+$$
+H_U(s)=\sum_{i\in U}e^{is\omega_i}d_i,\qquad
+\mathcal L_U=\int_{\mathbb R}w(s)\|H_U(s)\|_2^2\,ds,\qquad
+W_U=\sum_{i\in U}(1-k(\omega_i))d_i.
+$$
+The full set has energy $\mathcal L$ and slack $\mathcal R=\Delta-\mathcal L$.
+
+**Theorem 93.1 (Signed cell and endpoint bounds).** In the setting above $\mathcal R\ge0$. Write $\langle D,E\rangle=\operatorname{Tr}(D^*E)$ and $k_i=k(\omega_i)$. The signed energy identities are
+$$
+\begin{aligned}
+\mathcal L_U&=\|H_U(0)-W_U\|_2^2+
+  \sum_{i,j\in U}[k(\omega_i-\omega_j)-k_i k_j]\langle d_i,d_j\rangle,\\
+\mathcal L_U&=\Delta-\mathcal R-\|d_l\|_2^2-
+  2\sum_{i\in U} k(\omega_l-\omega_i)\operatorname{Re}\langle d_l,d_i\rangle
+  \quad\text{if only cell }l\text{ is omitted}.
+\end{aligned}\tag{93.3}
+$$
+Combine equal frequencies to form the Gram matrix $G_{ij}=k(\omega_i-\omega_j)$ on the $n$ distinct frequencies. Let $\beta_U=\mathbf 1^*G^{-1}\mathbf 1-1\in[0,n-1]$ and $z_U=2(\sum_{i\in U}(1-k_i)^2m_i)^{1/2}$, using the original cells in $z_U$. Then
+$$
+\begin{aligned}
+\mathcal L_U &\ge \|H_U(0)-W_U\|_2^2+\|W_U\|_2^2/\beta_U,\qquad \|W_U\|_2\le z_U,\\
+e/2 &\le\sum_{i\notin U}\|d_i\|_2+
+\max_{0\le v\le\min(z_U,\sqrt{\beta_U\mathcal L_U})}
+       \left(\sqrt{\mathcal L_U-v^2/\beta_U}+v\right).
+\end{aligned}\tag{93.4}
+$$
+When $\beta_U=0$, $W_U=0$ and the maximum is $\sqrt{\mathcal L_U}$. For faithful $A,B$ on the retained support times the environment, set $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. The slack then has the exact representation
+$$
+\mathcal R=2\pi\int_{\mathbb R}\left[
+  \operatorname{csch}^2(2\pi s)\|f(is)\|_2^2+
+  \operatorname{sech}^2(2\pi s)\|f(1/4+is)\|_2^2\right]\,ds.
+\tag{93.5}
+$$
+
+*Proof.* For the projection onto the orthogonal complement of the retained support tensored with the environment, the trace against $B$ vanishes. This puts $B$, and by inclusion $A$, on the compressed space. Isometric invariance of relative entropy gives the loss $D(A\Vert B)-D(P\Vert Q)$. The two amplitudes $X,T=\sqrt P Q^{-1/2}Y$ have Hilbert–Schmidt norm one and right Grams $A,VRV^*$, respectively. For the second amplitude these facts follow by the channel adjoint formula and $\operatorname{Tr}_{\rm env} B=Q$. The full $H$ is the difference
+$$
+XP^{is}Q^{-is}-P^{1/2+is}Q^{-1/2-is}Y
+$$
+up to the common scalar phase in (93.2), so $H(0)=X-T$ and Schatten Hölder gives $e\le2\|H(0)\|_2$.
+
+The two unmixed cell traces reduce to
+$$
+\begin{aligned}
+\langle S_{ij},S_{kl}\rangle
+ &=\operatorname{Tr}_{\rm ret}(F_jJ_iPJ_kF_l),\\
+\langle T_{ij},T_{kl}\rangle
+ &=\sqrt{p_ip_k/(q_jq_l)}\,\operatorname{Tr}_{\rm ret}(F_jJ_iJ_kF_lQ).
+\end{aligned}
+$$
+Each equals $\delta_{ik}\delta_{jl}m_{ij}$ by cyclicity and the spectral projections. The mixed trace is $M_{ij,kl}=\sqrt{p_k/q_l}\operatorname{Tr}(F_jJ_i X J_k F_l Y)$. Thus the off-diagonal real part of $\langle d_i,d_j\rangle$ is $-\operatorname{Re}(M_{i,j}+M_{j,i})$. The unmixed orthogonality also gives $\|\sum_i v_i d_i\|_2\le 2(\sum_i |v_i|^2m_i)^{1/2}$.
+
+For faithful $A,B$, Yang's two-boundary identity gives $\Delta$ as the integrals of the squared norms of $f(is)$ and $f(1/2+is)$ with weights $\pi/(\cosh(2\pi s)-1)$ and $w(s)$. The two Schwarz defects vanish for the homomorphic adjoint of the partial trace. Multiplying both boundary values on the left by $A^{is}$ and on the right by $B^{-is}$ makes their difference the physical amplitude difference up to sign. See Yang, arXiv:2609.33815v2, (II.2)–(II.5). [Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+For the exact slack, let $\zeta=\exp(2\pi iz)$ and $g(\zeta)=f(\operatorname{Log}\zeta/(2\pi i))/(\zeta-1)$ on the upper half-plane. Boundedness of $f$ on the strip and $f(0)=0$ give a removable point at $1$, boundedness near $0$, and $g=O(1/|\zeta|)$ at infinity. With $r=e^{-2\pi s}$ the two energy integrals become
+$$
+\Delta=\int_{\mathbb R}\|g(x)\|_2^2\,dx,\qquad
+\mathcal L=\int_0^\infty\left\|\frac{r-1}{r+1}g(r)+g(-r)\right\|_2^2\,dr .
+$$
+In Hilbert–Schmidt coordinates put $h(\zeta)=\sum_j g_j(\zeta)\overline{g_j(-\bar\zeta)}$. Contour integration, indenting at $0$, gives $\int h(x)\,dx=0$ and $\int h(x)/(x^2+y^2)\,dx=\pi\|g(iy)\|_2^2/y$ for $y>0$. The cross term in $\mathcal L$ is the real integral of $[(|x|-1)/(|x|+1)]h(x)$. Using the zero integral and
+$$
+\frac{1}{1+|x|}=\frac2\pi\int_0^\infty\frac{y^2}{(1+y^2)(x^2+y^2)}\,dy
+$$
+evaluates it as $-4\int_0^\infty y\|g(iy)\|_2^2/(1+y^2)\,dy$. Fubini follows by applying the positive kernel to $|h|$. The difference of diagonal terms contributes $4\int_0^\infty r\|g(r)\|_2^2/(1+r)^2\,dr$. Substituting $r,y=e^{-2\pi s}$ proves (93.5).
+
+For supported singular data with $P$ faithful, mix the two joint states at the same weight with $P\otimes I/m,Q\otimes I/m$, where $m$ is the environment dimension. If $P$ is singular use $I/(2m)$ for both. Joint convexity and lower semicontinuity give convergence of both relative entropies. On the fixed compressed support $Q^{-1/2}$ is continuous. Zero-source cells tend to zero by their mass bounds and equal-frequency cells can be grouped. The boundary amplitudes for the approximants have Hilbert–Schmidt norm one, giving dominated convergence of the logistic integral. This gives the supported finite inequality $\Delta-\mathcal L\ge0$ pointwise. Formula (93.5) concerns the faithful case.
+
+The substitution $u=e^{2\pi s}$ takes $w(s)\,ds$ to $du/(1+u)^2$ with mass one. Its Fourier transform is $k$ by the beta integral. The mean of $H_U$ is $H_U(0)-W_U$, which gives the first identity of (93.3) by subtracting the squared mean. Expansion of the full squared norm gives the deletion identity.
+
+The distinct-frequency Gram is positive definite by independence of the exponentials. The squared norm of evaluation at zero is $\mathbf 1^*G^{-1}\mathbf 1$. Frequency zero supplies the unit constant summand, so $\beta_U$ is the squared evaluation norm on the centered span. To bound it, represent $G$ as the Hilbert–Schmidt Gram of the rank-one projectors onto $u^{i\omega_i/(2\pi)}$ in $L^2(e^{-u}du)$ by the gamma integral. The trace of any linear combination of these projectors is the sum of its coefficients. Cauchy–Schwarz against the identity on their vectors' span bounds the squared trace by $n$ times the squared Hilbert–Schmidt norm. Centered evaluation applied in Hilbert–Schmidt coordinates gives the lower bound in (93.4), while the unmixed orthogonality bounds $\|W_U\|_2$. Applying the triangle inequality at $s=0$ and then adding back the omitted cells gives the stated maximum. $\square$
+
+## 94. A wider sufficient critical population threshold
+
+**Corollary 94.1 (Critical retained population).** In the setting of Theorem 93.1 put $p=p_1$, $q=q_1$, $u=\operatorname{Tr}_{\rm ret}(J_0F_1)$ and $\alpha=\operatorname{Tr}_{\rm ret}(P F_1)=p+(1-2p)u$. For a sequence with $\Delta>0$, $q,\Delta\to0$ and $\alpha=O(\Delta)$, put $a=\log((1-p)/p)$, $b=\log((1-q)/q)$ and
+$$
+M=(1-k(b))^2(1-p)u+(1-k(b-a))^2p(1-u),\qquad
+r=\limsup M/\Delta,\qquad \ell=\limsup \mathcal L/\Delta.
+$$
+Use zero for the second summand at $p=0$. Then
+$$
+\limsup \frac{e^2}{\Delta}\ \le\
+4\max_{\substack{0\le v\le2\sqrt r\\v^2\le2\ell}}
+  \left(\sqrt{\ell-v^2/2}+v\right)^2.
+\tag{94.1}
+$$
+In particular $\limsup e^2/\Delta\le6$ if $\limsup\alpha/\Delta\le(3-2\sqrt 2)/12\simeq0.01429774$. This widens the sufficient threshold of about $0.00344619$ in Corollary 91.1. If $M=o(\Delta)$ then the limsup is at most four. This includes $\alpha=o(\Delta)$ and the case $p/q\to1$ with $u=o(\Delta)$ under the stated hypotheses. The environment may vary along the sequence.
+
+*Proof.* Here $p\le\alpha$ and $u=O(\alpha)$. Keep the positive-source cells among $00,01,11$, whose frequencies are $0,b,b-a$. The remaining cell satisfies $\|d_{10}\|_2\le2\sqrt{pu}=O(\Delta)$. Its logistic $L^2$ norm has the same bound, so $\sqrt{\mathcal L_U}=\sqrt{\mathcal L}+o(\sqrt\Delta)$. On $U$ we have $\beta_U\le2$ and $z_U=2\sqrt M$. Replace the $\beta_U$ in the upper bound by two and normalize $v=\|W_U\|_2/\sqrt\Delta$. Taking a convergent subsubsequence of these bounded $v$ along the limsup proves (94.1). Since $M\le\alpha$ and $\ell\le1$, it suffices to consider the function $\sqrt{1-v^2/2}+v$, increasing up to $2/\sqrt3$, with first crossing of $\sqrt{3/2}$ at $v=(\sqrt6-\sqrt3)/3$. The squared crossing divided by four gives the stated threshold. For $p/q\to1$, $b-a\to0$ and $u=o(\Delta)$ makes the first term of $M$ negligible. $\square$
+
+## 95. A faithful correlated two-qubit separation of the two denominators
+
+Take $\Phi=\operatorname{Tr}_{\rm env}$ on two qubits. Choose $x,y>0$ with $x^2+y^2=1$, $h,\kappa>0$ and $s_0>s_1>0$ with $s_0+s_1=1$. Write $\tau=\operatorname{diag}(s_0,s_1)$, $C=\sqrt\tau$, and use the environment Pauli matrices $W=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $Z=\operatorname{diag}(1,-1)$ and the retained Pauli matrix $Y_{\rm r}=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$. For small $t>0$ define
+$$
+\begin{aligned}
+p&=\kappa t^2,\qquad q=t^8,\qquad Q=\operatorname{diag}(1-q,q),\qquad
+U_t=\begin{pmatrix}\sqrt{1-t^2}&-t\\t&\sqrt{1-t^2}\end{pmatrix},\\
+P&=U_t\operatorname{diag}(1-p,p)U_t^*,\qquad
+\eta=\tau-hytW,\qquad A^{(0)}=P\otimes\eta,\qquad A=A^{(0)}+t^4Y_{\rm r}\otimes Z,\\
+B&=\begin{pmatrix}
+(1-q)\tau & \sqrt{q(1-q)}\,y C W C\\
+\sqrt{q(1-q)}\,y C W C & q\tau
+\end{pmatrix},\qquad
+K=\sqrt B(Q^{-1/2}\otimes I),\qquad R=K(P\otimes I)K^*.
+\end{aligned}\tag{95.1}
+$$
+
+**Proposition 95.1 (Strict denominator separation).** The states $A,B$ in (95.1) are faithful and correlated for sufficiently small $t>0$, with actual retained marginals $P,Q$ and ordinary Petz return $R$. The retained leakage is $\alpha=(1+\kappa)t^2-2\kappa t^4$. For the quantities of §93,
+$$
+\begin{aligned}
+D_0&=\lim_{t\to0}\frac{\Delta}{t^2}
+  =h^2y^2\frac{\log(s_0/s_1)}{s_0-s_1}-2(1+\kappa)\log x,\\
+E_0&=\lim_{t\to0}\frac{e^2}{t^2}=4[(h+1)^2y^2+(1-x)^2],\\
+L_0&=\lim_{t\to0}\frac{\mathcal L}{t^2}
+  =\frac{2h^2y^2}{(\sqrt{s_0}+\sqrt{s_1})^2}+(1+\kappa)[y^2+(1-x)^2].
+\end{aligned}\tag{95.2}
+$$
+In the rational profile $h=1$, $\kappa=1/8$, $(s_0,s_1)=(3/5,2/5)$, and $(x,y)=(12/13,5/13)$, the ratio $\alpha/\Delta$ tends to $(1+\kappa)/D_0\simeq2.34376797$. The true score tends to $E_0/D_0\simeq4.98031431$ and the ratio with logistic denominator tends to $E_0/L_0\simeq7.41214653$. At the finite value $t=2^{-20}$ the same ordinary residual satisfies
+$$
+0<4\Delta<e^2<6\Delta,\qquad 6\mathcal L<e^2 .
+\tag{95.3}
+$$
+
+*Proof.* Partial tracing gives retained marginals $P,Q$ and complementary marginals $\eta,\tau$ exactly, using the traces of $Y_{\rm r},Z,CWC$. The Schur complement of the bright block of $B$ is $qx^2\tau$. Weyl's bound gives $\lambda_{\min}(A)\ge p\lambda_{\min}(\eta)-t^4>0$ for small $t$. Both joint states differ from the products of their respective marginals. Any environment-only reducing projection for $B$ commutes with $\tau,CWC$. For $A$ it commutes with $\eta$ by the bright diagonal block and with $Z$ by the imaginary off-diagonal perturbation. Each commutant is scalar. The retained off-diagonal is $z=(1-2p)t\sqrt{1-t^2}$, so $P,Q$ do not commute. The lower diagonal entry of $P$ gives the stated $\alpha$.
+
+The normalization of $R$ follows from $\operatorname{Tr}_{\rm env}(K^*K)=I$. The matrix $K^*K$ is the congruence of $\begin{pmatrix}I&yW\\yW&I\end{pmatrix}$ by $I\otimes C$, giving the uniform bounds $(1-y)s_1 I\le K^*K\le(1+y)s_0 I$. They imply that the least eigenvalues of $B$ and $R$ are of order $q$ and $p$, respectively. In each invariant two-dimensional block of $B$, indexed by bright label $i$ and rare label $1-i$, the determinant is $q(1-q)x^2s_i s_{1-i}$. The positive square root of such a block $B_i$ is $(B_i+\sqrt{\det B_i}I)/\sqrt{\operatorname{Tr}B_i+2\sqrt{\det B_i}}$ by Cayley–Hamilton. Its normalized columns give
+$$
+K=K_0+O(\sqrt q),\qquad K_0=\begin{pmatrix}C&yWC\\0&xC\end{pmatrix}.
+\tag{95.4}
+$$
+The bright eigenvalue is $s_i+O(q)$, the rare eigenvalue is $qx^2s_{1-i}(1+O(q))$ and the bright projection differs from the coordinate projection by $O(\sqrt q)$. Hence
+$$
+\log B-(\log Q)\otimes I
+=\operatorname{diag}(\log\tau,\log(x^2\tau))+O(\sqrt q\,|\log q|).
+$$
+For $A^{(0)}$, the product source log and the retained source log give $I\otimes\log\eta$ after subtraction. The loss at $A^{(0)}$ is then $D(\eta\Vert\tau)-2\alpha\log x+O(\sqrt q\,|\log q|)$. The interpolating source states between $A^{(0)}$ and $A$ have least eigenvalues bounded below by a positive multiple of $t^2$. Integrating the derivative of $\operatorname{Tr}A\log A$ and using $\|A-A^{(0)}\|_1=4t^4$ gives an error of $O(t^4|\log t|)$. The reference log term obeys the same error by its spectral floor and the retained terms stay exact. The largest eigenvalue of $\eta$ is $s_0+h^2y^2t^2/(s_0-s_1)+O(t^4)$, with the diagonal of $\eta$ unchanged from $\tau$. The binary spectral entropy derivative gives the first formula of (95.2), with $D_0>0$.
+
+Using (95.4) and $P=|0\rangle\langle0|+t\begin{pmatrix}0&1\\1&0\end{pmatrix}+O(t^2)$ gives
+$$
+A-R=t\begin{pmatrix}-(h+1)yW&(1-x)\tau\\(1-x)\tau&0\end{pmatrix}+O(t^2).
+$$
+In the order rare $0$, bright $0$, bright $1$, rare $1$, the first-order coefficient is a three-edge path of weights $(1-x)s_0,-(h+1)y,(1-x)s_1$. Its odd–even off-diagonal block is two by two with Frobenius norm squared equal to the sum of squared weights and absolute determinant the product of the end weights. The full trace norm is twice the sum of its singular values, giving $E_0$. For each fixed profile, $\log(s_0/s_1)/(s_0-s_1)\ge2$ and $-2\log x\ge y^2+2(1-x)^2$ imply $6D_0-E_0\ge8(h-1/2)^2y^2+8(1-x)^2+6\kappa y^2>0$. With $h=1/2$, the outer limits $x\uparrow1$, $s_0\downarrow1/2$, and $\kappa\downarrow0$ bring $E_0/D_0$ to six from below while letting $(1+\kappa)/D_0$ diverge.
+
+For $A^{(0)}$ the source root commutes with $P^{is}$. Left multiplication by $P^{-is}$ in the physical boundary difference of §93 and then adjoint leaves the two frequencies of $Q$. If $K_j$ is the retained column of $K$, their coefficients are $(|j\rangle\otimes\sqrt\eta-K_j)(\langle j|\otimes I)(\sqrt P\otimes I)$. Their squared norms are the squared column differences times $\operatorname{Tr}(P F_j)$. The absolute cross term is bounded by $k(b)$ times the sum of those squared norms, with $k(b)\to0$. The Sylvester equation at $C$ gives the derivative of $\sqrt\eta$ as $-hyW/(\sqrt{s_0}+\sqrt{s_1})$. The limiting squared rare-column difference is $y^2+(1-x)^2$. Moreover the Sylvester equation for $\sqrt A-\sqrt{A^{(0)}}$ bounds its Hilbert–Schmidt norm by $O(t^3)$, since the least root eigenvalues are of order $t$. This changes $\sqrt{\mathcal L}$ by at most $O(t^3)$ with the actual marginals fixed and proves the last formula of (95.2).
+
+For the rational profile the analytic estimates in §4 of the accompanying proof give, for $0<t\le1/16$,
+$$
+\left|e/t-2\sqrt{101}/13\right|\le30t,\qquad
+\left|\Delta/t^2-D_0\right|\le (60|\log t|+70)t^2.
+\tag{95.5}
+$$
+These follow by bounding each entry of the normalized root block in (95.4), the two reference logarithms, and the integrated entropy derivative. The source eigenvalue floor throughout interpolation is $t^2/64$. In the logistic estimate take $\delta=t^4$, $c=(5/6)\sqrt{2}\,y$. The column bounds are $ct+20\delta$ and $\sqrt\alpha(\sqrt{26}/13+ct+20\delta)$, with root perturbation at most $8t^3$. At $t=2^{-20}$ the exact Fourier factor is $k(b)=b\sqrt{(1-q)q}/(1-2q)\le 320\delta$, so
+$$
+\frac{\sqrt{\mathcal L}}t\le
+\sqrt{(1+320\delta)[(c+20t^3)^2+(9/8)(\sqrt{26}/13+ct+20\delta)^2]}+8t^2<5/8.
+$$
+The logarithm integral bounds $D_0$ between $D_{\rm low}=125/507+9/52$ and $D_{\rm up}=125/338+3/16$. The exact replay checks $77/50<e/t<31/20$ from (95.5), $0<D_{\rm low}-1270t^2$, and the rational comparisons $4(D_{\rm up}+1270t^2)<(77/50)^2$, $6(D_{\rm low}-1270t^2)>(31/20)^2$, and $6(5/8)^2<(77/50)^2$. This yields (95.3). $\square$ [Full proof and finite error derivation](../petz-collapse-critical-population-20261202/proof.txt) · [Exact replay](../petz-collapse-critical-population-20261202/verify_exact.py)
+
+## 96. Gaussian and Poisson testing for the physical product pair
+
+**Proposition 96.1 (Critical-copy measured risks).** Take the rational profile of Proposition 95.1, the equal-prior pair $A(t)^{\otimes N},R(t)^{\otimes N}$, and $N\Delta\to\lambda\in(0,\infty)$. Set
+$$
+a_\lambda=2y\sqrt{\lambda/D_0},\qquad \mu=(9/8)\lambda/D_0,\qquad \nu=x^2\mu.
+$$
+The environment sign readout has a majority test whose limiting risk is $\Phi_{\rm normal}(-a_\lambda)$. The retained rare count has limiting laws $\mathrm{Pois}(\mu),\mathrm{Pois}(\nu)$ in total variation and limiting optimal equal-prior risk
+$$
+\tfrac12\sum_{k\ge0}\min(e^{-\mu}\mu^k/k!,e^{-\nu}\nu^k/k!).
+\tag{96.1}
+$$
+The single three-outcome readout of bright plus, bright minus, and rare has joint limiting laws
+$$
+\mathcal N(-a_\lambda,1)\otimes\mathrm{Pois}(\mu),\qquad
+\mathcal N(a_\lambda,1)\otimes\mathrm{Pois}(\nu)
+\tag{96.2}
+$$
+for the normalized bright sign sum and rare count. Its limiting optimal risk is
+$$
+\tfrac12\,\mathbb E_A\left[\min(1,\exp(2a_\lambda Z+\mu-\nu+K\log(x^2)))\right]
+\tag{96.3}
+$$
+under the first law, where $Z,K$ are the limiting sign and count. This risk is strictly below the Gaussian-only limiting risk. All measured risks bound the limsup of the quantum Helstrom risk from above. That risk has positive liminf at least
+$$
+\frac{1-\sqrt{1-\exp(-4\lambda L_0/D_0)}}2 .
+\tag{96.4}
+$$
+
+*Proof.* The product partial trace has exact ordinary return $R(t)^{\otimes N}$ by tensoring the roots and inverse on retained support. The true loss is $N\Delta$ by additivity and $t\sqrt N\to\sqrt{\lambda/D_0}$. The environment measurement $(I+W)/2$ has plus probability $1/2-yt$ under $A$ by its exact marginal, and $1/2+yt+O(t^2)$ under $R$ by (95.4). The triangular-array binomial central limit theorem puts the majority thresholds at $a_\lambda,-a_\lambda$ in standardized coordinates under the two hypotheses. The limit is continuous at the thresholds, giving the same risk for either tie rule.
+
+The retained $F_1$ readout has rare probabilities $\alpha$ and $x^2\alpha+O(t^4)$, as the rare block of $K_0(P\otimes I)K_0^*$ is $x^2\alpha\tau$. Coupling the $N$ Bernoulli trials with independent Poisson variables of the same one-copy mean $r_t$ costs at most $Nr_t^2$ in total variation. Coupling the resulting Poisson sum to its limiting mean costs at most the mean difference. This proves convergence and (96.1). The limiting log likelihood under $R$ versus $A$ at count $k$ is $\mu-\nu+k\log(x^2)$.
+
+For the three-outcome measurement the retained and environment projectors commute. Let $S$ be the one-copy bright sign, zero on rare, so $\mathbb E_A S=-2yt+O(t^2)$, $\mathbb E_R S=2yt+O(t^2)$ and $\mathbb E S^2=1-r_t$. The one-copy characteristic function at $(u/\sqrt N,v)$ is $\mathbb E e^{iuS/\sqrt N}+r_t(e^{iv}-1)$. Its $N$th power tends to the product characteristic function in (96.2). To obtain the risk, the conditional bright plus probabilities are $1/2\pm yt+O(t^2)$. The sign-dependent log-likelihood coefficient is $4yt+O(t^2)$ and the sign-independent coefficient in the conditional bright law is $O(t^3)$ because both products of plus and minus probabilities are $1/4-y^2t^2+O(t^3)$. The bright/rare log likelihood contributes $\mu-\nu+K_N\log(x^2)+o_{\mathbb P}(1)$ at count $K_N$. This gives convergence in distribution of the full log likelihood to the exponent of (96.3). The function $\min(1,\exp(\cdot))$ is bounded and continuous, giving risk convergence. The positive Poisson likelihood ratios differ across counts. They shift the Gaussian decision threshold over intervals of positive Gaussian measure where the preferred decision depends on the count, giving strict improvement.
+
+For the lower bound, evaluation on at most four frequencies gives $\|H(0)\|_2^2\le4\mathcal L$ by the Gram trace argument in §93. For root fidelity $F(A,R)$, the two physical amplitudes yield $2(1-F(A,R))\le\|H(0)\|_2^2$ by the polar decomposition. Thus $\liminf F(A,R)^{2N}\ge\exp(-4\lambda L_0/D_0)$ and the fidelity–trace inequality gives (96.4). The product retained rank is $2^N$. The exact unrestricted quantum risk remains open for this product limit. $\square$
+
+## Sources and scope for §§93–96
+
+The proof and exact replay were independently audited. The audit verified the signed cell trace, faithful strip slack, supported extension, strict finite separation and Gaussian testing limit. Its §6 derived the Poisson and joint limits and the fidelity lower bound. [Accepted proof](../petz-collapse-critical-population-20261202/proof.txt) · [Exact replay](../petz-collapse-critical-population-20261202/verify_exact.py) · [Independent audit](../petz-critical-population-audit-20261202/audit.txt)
+
+Section 93 uses Yang's faithful boundary identity. The logistic comparison, exact remainder and scalar evaluation estimate also occur in the local antecedent *petz-optimal-coefficient-20261121/codex-proof.txt*, §§2–3. The support argument here extends the inequality to finite supported inputs. Section 94 strengthens the sufficient threshold of Corollary 91.1. Proposition 92.1 instead concerns the retained binary readout gap $G$ in the sector $\alpha=o(\Delta)$. The denominator in Proposition 95.1 is the two-boundary logistic energy $\mathcal L$. The transfers in §§87–88 start with a strict excess in the true score. The witness here gives $e^2/\Delta<6<e^2/\mathcal L$ at the certified scale. Section 69 uses a different flagged family for its marked Poisson approximation. The Poisson law in §96 comes from the observed rare retained eigenline of the same faithful pair as §95. [Theory #189](https://github.com/the-omega-institute/trureturing-source-theories/pull/189) · [Theory #184](https://github.com/the-omega-institute/trureturing-source-theories/pull/184) · [Yang v1](https://arxiv.org/html/2609.33815v1#S2.Thmtheorem1) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+**Outstanding.** The unrestricted rank-two equality $C(2)=6$, the upper bound six throughout the whole critical regime, and the existence of a fixed positive true-score margin above six along a sequence of vanishing positive loss remain open.
+
+## 追加锚（本行以下为增补区）

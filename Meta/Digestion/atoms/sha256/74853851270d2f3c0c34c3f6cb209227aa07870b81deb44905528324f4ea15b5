@@ -1,0 +1,16 @@
+**Corollary 94.1 (Critical retained population).** In the setting of Theorem 93.1 put $p=p_1$, $q=q_1$, $u=\operatorname{Tr}_{\rm ret}(J_0F_1)$ and $\alpha=\operatorname{Tr}_{\rm ret}(P F_1)=p+(1-2p)u$. For a sequence with $\Delta>0$, $q,\Delta\to0$ and $\alpha=O(\Delta)$, put $a=\log((1-p)/p)$, $b=\log((1-q)/q)$ and
+$$
+M=(1-k(b))^2(1-p)u+(1-k(b-a))^2p(1-u),\qquad
+r=\limsup M/\Delta,\qquad \ell=\limsup \mathcal L/\Delta.
+$$
+Use zero for the second summand at $p=0$. Then
+$$
+\limsup \frac{e^2}{\Delta}\ \le\
+4\max_{\substack{0\le v\le2\sqrt r\\v^2\le2\ell}}
+  \left(\sqrt{\ell-v^2/2}+v\right)^2.
+\tag{94.1}
+$$
+In particular $\limsup e^2/\Delta\le6$ if $\limsup\alpha/\Delta\le(3-2\sqrt 2)/12\simeq0.01429774$. This widens the sufficient threshold of about $0.00344619$ in Corollary 91.1. If $M=o(\Delta)$ then the limsup is at most four. This includes $\alpha=o(\Delta)$ and the case $p/q\to1$ with $u=o(\Delta)$ under the stated hypotheses. The environment may vary along the sequence.
+
+*Proof.* Here $p\le\alpha$ and $u=O(\alpha)$. Keep the positive-source cells among $00,01,11$, whose frequencies are $0,b,b-a$. The remaining cell satisfies $\|d_{10}\|_2\le2\sqrt{pu}=O(\Delta)$. Its logistic $L^2$ norm has the same bound, so $\sqrt{\mathcal L_U}=\sqrt{\mathcal L}+o(\sqrt\Delta)$. On $U$ we have $\beta_U\le2$ and $z_U=2\sqrt M$. Replace the $\beta_U$ in the upper bound by two and normalize $v=\|W_U\|_2/\sqrt\Delta$. Taking a convergent subsubsequence of these bounded $v$ along the limsup proves (94.1). Since $M\le\alpha$ and $\ell\le1$, it suffices to consider the function $\sqrt{1-v^2/2}+v$, increasing up to $2/\sqrt3$, with first crossing of $\sqrt{3/2}$ at $v=(\sqrt6-\sqrt3)/3$. The squared crossing divided by four gives the stated threshold. For $p/q\to1$, $b-a\to0$ and $u=o(\Delta)$ makes the first term of $M$ negligible. $\square$
+

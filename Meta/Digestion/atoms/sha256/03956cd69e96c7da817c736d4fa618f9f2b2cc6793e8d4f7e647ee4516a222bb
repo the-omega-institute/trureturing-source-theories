@@ -1,0 +1,34 @@
+**Proposition 96.1 (Critical-copy measured risks).** Take the rational profile of Proposition 95.1, the equal-prior pair $A(t)^{\otimes N},R(t)^{\otimes N}$, and $N\Delta\to\lambda\in(0,\infty)$. Set
+$$
+a_\lambda=2y\sqrt{\lambda/D_0},\qquad \mu=(9/8)\lambda/D_0,\qquad \nu=x^2\mu.
+$$
+The environment sign readout has a majority test whose limiting risk is $\Phi_{\rm normal}(-a_\lambda)$. The retained rare count has limiting laws $\mathrm{Pois}(\mu),\mathrm{Pois}(\nu)$ in total variation and limiting optimal equal-prior risk
+$$
+\tfrac12\sum_{k\ge0}\min(e^{-\mu}\mu^k/k!,e^{-\nu}\nu^k/k!).
+\tag{96.1}
+$$
+The single three-outcome readout of bright plus, bright minus, and rare has joint limiting laws
+$$
+\mathcal N(-a_\lambda,1)\otimes\mathrm{Pois}(\mu),\qquad
+\mathcal N(a_\lambda,1)\otimes\mathrm{Pois}(\nu)
+\tag{96.2}
+$$
+for the normalized bright sign sum and rare count. Its limiting optimal risk is
+$$
+\tfrac12\,\mathbb E_A\left[\min(1,\exp(2a_\lambda Z+\mu-\nu+K\log(x^2)))\right]
+\tag{96.3}
+$$
+under the first law, where $Z,K$ are the limiting sign and count. This risk is strictly below the Gaussian-only limiting risk. All measured risks bound the limsup of the quantum Helstrom risk from above. That risk has positive liminf at least
+$$
+\frac{1-\sqrt{1-\exp(-4\lambda L_0/D_0)}}2 .
+\tag{96.4}
+$$
+
+*Proof.* The product partial trace has exact ordinary return $R(t)^{\otimes N}$ by tensoring the roots and inverse on retained support. The true loss is $N\Delta$ by additivity and $t\sqrt N\to\sqrt{\lambda/D_0}$. The environment measurement $(I+W)/2$ has plus probability $1/2-yt$ under $A$ by its exact marginal, and $1/2+yt+O(t^2)$ under $R$ by (95.4). The triangular-array binomial central limit theorem puts the majority thresholds at $a_\lambda,-a_\lambda$ in standardized coordinates under the two hypotheses. The limit is continuous at the thresholds, giving the same risk for either tie rule.
+
+The retained $F_1$ readout has rare probabilities $\alpha$ and $x^2\alpha+O(t^4)$, as the rare block of $K_0(P\otimes I)K_0^*$ is $x^2\alpha\tau$. Coupling the $N$ Bernoulli trials with independent Poisson variables of the same one-copy mean $r_t$ costs at most $Nr_t^2$ in total variation. Coupling the resulting Poisson sum to its limiting mean costs at most the mean difference. This proves convergence and (96.1). The limiting log likelihood under $R$ versus $A$ at count $k$ is $\mu-\nu+k\log(x^2)$.
+
+For the three-outcome measurement the retained and environment projectors commute. Let $S$ be the one-copy bright sign, zero on rare, so $\mathbb E_A S=-2yt+O(t^2)$, $\mathbb E_R S=2yt+O(t^2)$ and $\mathbb E S^2=1-r_t$. The one-copy characteristic function at $(u/\sqrt N,v)$ is $\mathbb E e^{iuS/\sqrt N}+r_t(e^{iv}-1)$. Its $N$th power tends to the product characteristic function in (96.2). To obtain the risk, the conditional bright plus probabilities are $1/2\pm yt+O(t^2)$. The sign-dependent log-likelihood coefficient is $4yt+O(t^2)$ and the sign-independent coefficient in the conditional bright law is $O(t^3)$ because both products of plus and minus probabilities are $1/4-y^2t^2+O(t^3)$. The bright/rare log likelihood contributes $\mu-\nu+K_N\log(x^2)+o_{\mathbb P}(1)$ at count $K_N$. This gives convergence in distribution of the full log likelihood to the exponent of (96.3). The function $\min(1,\exp(\cdot))$ is bounded and continuous, giving risk convergence. The positive Poisson likelihood ratios differ across counts. They shift the Gaussian decision threshold over intervals of positive Gaussian measure where the preferred decision depends on the count, giving strict improvement.
+
+For the lower bound, evaluation on at most four frequencies gives $\|H(0)\|_2^2\le4\mathcal L$ by the Gram trace argument in §93. For root fidelity $F(A,R)$, the two physical amplitudes yield $2(1-F(A,R))\le\|H(0)\|_2^2$ by the polar decomposition. Thus $\liminf F(A,R)^{2N}\ge\exp(-4\lambda L_0/D_0)$ and the fidelity–trace inequality gives (96.4). The product retained rank is $2^N$. The exact unrestricted quantum risk remains open for this product limit. $\square$
+

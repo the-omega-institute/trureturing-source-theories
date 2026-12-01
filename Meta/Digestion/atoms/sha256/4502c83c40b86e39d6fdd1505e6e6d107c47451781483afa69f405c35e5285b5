@@ -1,0 +1,63 @@
+**Theorem 93.1 (Signed cell and endpoint bounds).** In the setting above $\mathcal R\ge0$. Write $\langle D,E\rangle=\operatorname{Tr}(D^*E)$ and $k_i=k(\omega_i)$. The signed energy identities are
+$$
+\begin{aligned}
+\mathcal L_U&=\|H_U(0)-W_U\|_2^2+
+  \sum_{i,j\in U}[k(\omega_i-\omega_j)-k_i k_j]\langle d_i,d_j\rangle,\\
+\mathcal L_U&=\Delta-\mathcal R-\|d_l\|_2^2-
+  2\sum_{i\in U} k(\omega_l-\omega_i)\operatorname{Re}\langle d_l,d_i\rangle
+  \quad\text{if only cell }l\text{ is omitted}.
+\end{aligned}\tag{93.3}
+$$
+Combine equal frequencies to form the Gram matrix $G_{ij}=k(\omega_i-\omega_j)$ on the $n$ distinct frequencies. Let $\beta_U=\mathbf 1^*G^{-1}\mathbf 1-1\in[0,n-1]$ and $z_U=2(\sum_{i\in U}(1-k_i)^2m_i)^{1/2}$, using the original cells in $z_U$. Then
+$$
+\begin{aligned}
+\mathcal L_U &\ge \|H_U(0)-W_U\|_2^2+\|W_U\|_2^2/\beta_U,\qquad \|W_U\|_2\le z_U,\\
+e/2 &\le\sum_{i\notin U}\|d_i\|_2+
+\max_{0\le v\le\min(z_U,\sqrt{\beta_U\mathcal L_U})}
+       \left(\sqrt{\mathcal L_U-v^2/\beta_U}+v\right).
+\end{aligned}\tag{93.4}
+$$
+When $\beta_U=0$, $W_U=0$ and the maximum is $\sqrt{\mathcal L_U}$. For faithful $A,B$ on the retained support times the environment, set $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. The slack then has the exact representation
+$$
+\mathcal R=2\pi\int_{\mathbb R}\left[
+  \operatorname{csch}^2(2\pi s)\|f(is)\|_2^2+
+  \operatorname{sech}^2(2\pi s)\|f(1/4+is)\|_2^2\right]\,ds.
+\tag{93.5}
+$$
+
+*Proof.* For the projection onto the orthogonal complement of the retained support tensored with the environment, the trace against $B$ vanishes. This puts $B$, and by inclusion $A$, on the compressed space. Isometric invariance of relative entropy gives the loss $D(A\Vert B)-D(P\Vert Q)$. The two amplitudes $X,T=\sqrt P Q^{-1/2}Y$ have Hilbert–Schmidt norm one and right Grams $A,VRV^*$, respectively. For the second amplitude these facts follow by the channel adjoint formula and $\operatorname{Tr}_{\rm env} B=Q$. The full $H$ is the difference
+$$
+XP^{is}Q^{-is}-P^{1/2+is}Q^{-1/2-is}Y
+$$
+up to the common scalar phase in (93.2), so $H(0)=X-T$ and Schatten Hölder gives $e\le2\|H(0)\|_2$.
+
+The two unmixed cell traces reduce to
+$$
+\begin{aligned}
+\langle S_{ij},S_{kl}\rangle
+ &=\operatorname{Tr}_{\rm ret}(F_jJ_iPJ_kF_l),\\
+\langle T_{ij},T_{kl}\rangle
+ &=\sqrt{p_ip_k/(q_jq_l)}\,\operatorname{Tr}_{\rm ret}(F_jJ_iJ_kF_lQ).
+\end{aligned}
+$$
+Each equals $\delta_{ik}\delta_{jl}m_{ij}$ by cyclicity and the spectral projections. The mixed trace is $M_{ij,kl}=\sqrt{p_k/q_l}\operatorname{Tr}(F_jJ_i X J_k F_l Y)$. Thus the off-diagonal real part of $\langle d_i,d_j\rangle$ is $-\operatorname{Re}(M_{i,j}+M_{j,i})$. The unmixed orthogonality also gives $\|\sum_i v_i d_i\|_2\le 2(\sum_i |v_i|^2m_i)^{1/2}$.
+
+For faithful $A,B$, Yang's two-boundary identity gives $\Delta$ as the integrals of the squared norms of $f(is)$ and $f(1/2+is)$ with weights $\pi/(\cosh(2\pi s)-1)$ and $w(s)$. The two Schwarz defects vanish for the homomorphic adjoint of the partial trace. Multiplying both boundary values on the left by $A^{is}$ and on the right by $B^{-is}$ makes their difference the physical amplitude difference up to sign. See Yang, arXiv:2609.33815v2, (II.2)–(II.5). [Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+For the exact slack, let $\zeta=\exp(2\pi iz)$ and $g(\zeta)=f(\operatorname{Log}\zeta/(2\pi i))/(\zeta-1)$ on the upper half-plane. Boundedness of $f$ on the strip and $f(0)=0$ give a removable point at $1$, boundedness near $0$, and $g=O(1/|\zeta|)$ at infinity. With $r=e^{-2\pi s}$ the two energy integrals become
+$$
+\Delta=\int_{\mathbb R}\|g(x)\|_2^2\,dx,\qquad
+\mathcal L=\int_0^\infty\left\|\frac{r-1}{r+1}g(r)+g(-r)\right\|_2^2\,dr .
+$$
+In Hilbert–Schmidt coordinates put $h(\zeta)=\sum_j g_j(\zeta)\overline{g_j(-\bar\zeta)}$. Contour integration, indenting at $0$, gives $\int h(x)\,dx=0$ and $\int h(x)/(x^2+y^2)\,dx=\pi\|g(iy)\|_2^2/y$ for $y>0$. The cross term in $\mathcal L$ is the real integral of $[(|x|-1)/(|x|+1)]h(x)$. Using the zero integral and
+$$
+\frac{1}{1+|x|}=\frac2\pi\int_0^\infty\frac{y^2}{(1+y^2)(x^2+y^2)}\,dy
+$$
+evaluates it as $-4\int_0^\infty y\|g(iy)\|_2^2/(1+y^2)\,dy$. Fubini follows by applying the positive kernel to $|h|$. The difference of diagonal terms contributes $4\int_0^\infty r\|g(r)\|_2^2/(1+r)^2\,dr$. Substituting $r,y=e^{-2\pi s}$ proves (93.5).
+
+For supported singular data with $P$ faithful, mix the two joint states at the same weight with $P\otimes I/m,Q\otimes I/m$, where $m$ is the environment dimension. If $P$ is singular use $I/(2m)$ for both. Joint convexity and lower semicontinuity give convergence of both relative entropies. On the fixed compressed support $Q^{-1/2}$ is continuous. Zero-source cells tend to zero by their mass bounds and equal-frequency cells can be grouped. The boundary amplitudes for the approximants have Hilbert–Schmidt norm one, giving dominated convergence of the logistic integral. This gives the supported finite inequality $\Delta-\mathcal L\ge0$ pointwise. Formula (93.5) concerns the faithful case.
+
+The substitution $u=e^{2\pi s}$ takes $w(s)\,ds$ to $du/(1+u)^2$ with mass one. Its Fourier transform is $k$ by the beta integral. The mean of $H_U$ is $H_U(0)-W_U$, which gives the first identity of (93.3) by subtracting the squared mean. Expansion of the full squared norm gives the deletion identity.
+
+The distinct-frequency Gram is positive definite by independence of the exponentials. The squared norm of evaluation at zero is $\mathbf 1^*G^{-1}\mathbf 1$. Frequency zero supplies the unit constant summand, so $\beta_U$ is the squared evaluation norm on the centered span. To bound it, represent $G$ as the Hilbert–Schmidt Gram of the rank-one projectors onto $u^{i\omega_i/(2\pi)}$ in $L^2(e^{-u}du)$ by the gamma integral. The trace of any linear combination of these projectors is the sum of its coefficients. Cauchy–Schwarz against the identity on their vectors' span bounds the squared trace by $n$ times the squared Hilbert–Schmidt norm. Centered evaluation applied in Hilbert–Schmidt coordinates gives the lower bound in (93.4), while the unmixed orthogonality bounds $\|W_U\|_2$. Applying the triangle inequality at $s=0$ and then adding back the omitted cells gives the stated maximum. $\square$
+
