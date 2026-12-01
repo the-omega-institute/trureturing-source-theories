@@ -1,0 +1,126 @@
+**theorem 15.1 (finite frontier and single-vertex separators).** With
+arbitrary signed $m_e$, each bounded induced strip interval admits an
+exact finite-state weighted frontier transfer for simple paths and
+simple cycles. Suppose a supplied phase-cell set $C$ with endpoints
+in $K$ and one designated track at each of its phases satisfy the
+following conditions, including at literal singletons.
+
+- Every orbit has a selected column in each $B\ge1$ consecutive
+  columns. Each designated track is active. No edge skips a selected
+  column and every intercolumn edge incident there uses that track.
+- Between successive selected columns there are directed crossings
+  both ways using only the designated tracks at the two ends.
+
+This geometric certificate is decidable by finite local tests and
+gives $\mu,V\in K$, including the strict-reset branches. It permits
+cycles of opposite signed totals in the same strip component.
+
+For phase $\theta$, column $b\in\mathbb Z$ has phase
+$\theta_b=\{\theta+b\alpha\}$. A track $(v,j)$ there represents score
+$j+\theta_b\in[0,U]$. An eligible edge moves to column $b+m_e$ and
+adds $k_e+\lfloor\theta_b+m_e\alpha\rfloor$ to the row, with the closed
+guard. Irrationality makes the full column–vertex–row state unique
+for each $(v,z)$ on that orbit. Put $J=\max(1,\max_e|m_e|)$ and let $D$
+bound the number of tracks per column. A bounded window is computed
+on the finite refinement of guard and carry cuts, with literal
+tests on singletons. Test the gap condition by the cover by
+$R^{-i}C$ for $0\le i<B$, where here $R\theta=\{\theta+\alpha\}$.
+It gives $|C|\ge1/B$. Examine radius $J$ for incidence and skipping
+and windows of span at most $B$ for the two reachability tests.
+
+In the frontier transfer introduce a column and decide each labelled
+edge at its larger endpoint column, including loops and parallel edges.
+Forget vertices once their last possible incident edge has been decided.
+At most $(J+1)D$ vertices are present. Record selected vertices, partial
+in/out degrees at most one, the partition by weak connectivity through
+processed edges, and in path mode the unique source and sink roles.
+Apply final degree tests at forgetting, with $(0,1)$ at the source,
+$(1,0)$ at the sink and $(1,1)$ elsewhere. A loop increments both
+degrees. Preserve equivalences through forgotten vertices. A part
+can lose its last representative only as the sole selected component.
+Seal it and forbid further selections. Accept a single sealed
+component with the required endpoint roles. The degrees and
+connectivity give exactly one simple directed path or one simple
+cycle by following successors. Conversely each such path or cycle
+passes these tests. Test empty paths separately. Each selected
+edge contributes $(1,g_e)$. Keep the exact duration/gain pairs, the
+best intercept by duration, or the envelope $\max_d(G_d-d\lambda)$.
+The frontier control states are finite while the gain and duration
+records can grow with the window.
+
+In a general signed strip, deleting repeated full vertices gives
+$\mu$ as the maximum of the supremum of simple-cycle means and the
+limiting supremum of simple-path means as span tends to infinity,
+over all phases. A simple path of span $S$ has at most $D(S+1)-1$
+edges, and $S\le Jn$ for $n$ edges. At any price above both terms,
+cycles and sufficiently wide paths have nonpositive excess and
+the bounded-span remainder has bounded excess. Repeated cycles and
+paths of unbounded span give the reverse inequality by subadditivity
+of $A_n$. Empty contributions have value $-\infty$.
+
+Under the certificate, partition into intervals between consecutive
+selected columns with their designated end vertices, and same-column
+graphs at selected columns. Assign loops at a designated vertex to
+its same-column graph. The pieces meet only at designated vertices.
+A simple cycle lies in one piece. A simple path meets consecutive
+designated vertices in monotone order, with two bounded end fragments.
+Each piece has at most $D(B+1)$ vertices. Let $z_{\rm loc}$ be the
+greatest local cycle mean over all types including singletons. At
+the left phase $\theta\in C$ of each interval piece, let
+$F_\pm(\theta,\lambda)$ be the best adjusted simple crossing in the
+indicated direction. Extend both by zero off $C$. The envelopes on
+$C$ have durations from $1$ to $D(B+1)-1$. Their integrals
+$\eta_\pm(\lambda)$ are continuous piecewise affine over $K$, with
+decrease at least $|C|$ per unit price and opposite weak signs at the
+extreme eligible edge gains. Compute their unique zeros $\mu_\pm$.
+Then
+$$
+\mu=\max(z_{\rm loc},\mu_+,\mu_-).
+$$
+Both directions sum their own signed rewards anchored at the left
+column of each piece. Maximizing crossings concatenate. Uniform
+denominator-block averaging bounds crossing excess at $\mu$ by
+$\epsilon S+O_\epsilon(1)$ for span $S$. End pieces and literal
+cut hits add bounded error. Cycle deletion and $S\le Jn$ prove the
+upper rate in actual time. A long maximizing crossing at its
+directional root takes at least $S/B$ edges, so its $o(S)$ excess
+proves the directional lower rate. Repeating a local cycle gives
+the remaining lower term.
+
+At $\mu$ apply §14's jump test to each direction with zero integral.
+A nonzero class sum gives unbounded positive NC excess by concatenating
+crossings and trimming to selected endpoints at bounded cost. The
+primitive connector gives $L_0>\mu$. Otherwise critical crossing
+sums telescope with transfers $H_\pm$. A negative-mean direction
+has effective upper bound $-\delta S+O(1)$, $\delta>0$. Thus all
+NC words have bounded excess above at $\mu$.
+
+For each literal seed delete nonpositive centered NC cycles from a
+reset prefix. This preserves the strict exit at the same physical
+vertex and score. Include the crossing, separator, transfer, carry
+and strict-exit cuts, and the pullbacks needed for the finite terminal
+windows. Find all integer hit columns on the seed's orbit. Choose
+selected columns $b_-<0<b_+$ strictly outside the seed and hit range.
+Enumerate simple paths ending in the core $[b_-,b_+]$ using the next
+selected column beyond each end. Going farther would repeat an
+outer designated vertex before reaching the endpoint. Compute the
+finite optimal heads to the two core gates.
+
+A tail consists of its head, complete crossings and a terminal
+fragment. Anchor a right interior endpoint at the piece's left
+gate and a left endpoint at its right gate. The terminal path may
+visit the opposite gate and return within the piece before the
+strict exit. At a selected-column endpoint use its same-column
+graph. At the first tail anchors keep only outside-core endpoints.
+The pieces used meet only at their joins, so the maxima concatenate.
+For anchor $r$ the critical crossing sum is
+$H_+(\theta_{b_+})-H_+(\theta_r)$ on the right and
+$H_-(\theta_r)-H_-(\theta_{b_-})$ on the left. Add the locally affine
+terminal candidate with its literal strict guard and one-edge
+charge. Each orbit tail is dense, giving exact one-sided affine
+endpoint suprema. In a negative direction an absent head or empty
+open exit family makes the tail infeasible. Otherwise find a finite
+record by density and use the negative span bound to discard
+anchors unable to match it. The finite core handles the actual cut
+hits. The reset-pair suprema thus lie in $K\cup\{-\infty\}$.
+

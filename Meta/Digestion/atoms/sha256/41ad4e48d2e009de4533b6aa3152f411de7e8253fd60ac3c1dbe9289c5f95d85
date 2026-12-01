@@ -1,0 +1,19 @@
+**Sharp subdivision.** Take a directed Alice $n$-cycle, $n\ge2$.
+Its first link has the two displacements $\{-\alpha\},\{-\alpha\}-1$
+of advance $-1$, its last link has $\{2\alpha\},\{2\alpha\}-1$ of
+advance $2$, and each intervening link has displacement and advance
+zero. All these gains are $2$. A displacement-$2$, gain-zero loop
+at vertex $0$ makes $H$ primitive and is reset-only. Every simple
+eligible cycle has total advance $1$ in $n$ edges, so $s_{\min}=n$.
+At $s=n$ use $\pi(0)=0$, $\pi(v)=n+v$ for $1\le v<n$. The advances
+are all one and the residues run through $0,\ldots,n-1$. Each
+generic residue-zero fiber has one ready track and each return
+has weight $n(2-\lambda)$ by the complementary choices, so $L=1$.
+From the literal midpoint those choices give return scores
+$\{1/2+k\alpha\}$, use a negative displacement on the first
+link and have gain $2$ per edge. The upper $q_e\le2$ proves
+$\mu=V=2$. Even a change to a common irrational base $\alpha'$
+with the same unit row period and real vertex offsets would
+have to satisfy $\alpha+\text{integer}=a\alpha'$ with integer
+$a\ge n$ if all reweighted integer advances are positive.
+

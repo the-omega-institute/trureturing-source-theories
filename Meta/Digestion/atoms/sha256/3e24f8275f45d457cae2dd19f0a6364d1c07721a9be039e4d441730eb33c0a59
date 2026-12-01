@@ -1,0 +1,13 @@
+**theorem 15.1 (finite frontier and single-vertex separators).** With
+arbitrary signed $m_e$, each bounded induced strip interval admits an
+exact finite-state weighted frontier transfer for simple paths and
+simple cycles. Suppose a supplied phase-cell set $C$ with endpoints
+in $K$ and one designated track at each of its phases satisfy the
+following conditions, including at literal singletons.
+
+- Every orbit has a selected column in each $B\ge1$ consecutive
+  columns. Each designated track is active. No edge skips a selected
+  column and every intercolumn edge incident there uses that track.
+- Between successive selected columns there are directed crossings
+  both ways using only the designated tracks at the two ends.
+

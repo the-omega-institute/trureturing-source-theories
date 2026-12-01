@@ -1,0 +1,10 @@
+**theorem 14.2 (nonnegative cycle totals).** Suppose every eligible
+Alice cycle has nonnegative column total. Use the nonnegative
+reweighting and stationary threshold $z_*$ below, assume a generically
+legal positive entry, and supply $L\ge1$. Require every generic fiber
+to be nonempty and every generic $L$-column product of closure-and-advance
+matrices to be full and additive rank one at one of these prices.
+
+- In (a) the price is $\lambda\ge z_*$ with advancing mean $\eta(\lambda)=0$.
+- In (b) the price is the finite $z_*$ with $\eta(z_*)<0$.
+

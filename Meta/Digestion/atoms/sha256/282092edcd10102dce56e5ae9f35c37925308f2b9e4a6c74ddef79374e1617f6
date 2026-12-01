@@ -1,0 +1,55 @@
+## 16. Exact reset-cycle bound in actual time
+
+In the bounded-excess branches of §§14–15 put an edge of weight
+$E(P,Q)$ on the boundary label graph for each finite reset-pair
+supremum, centered at $\mu$. A positive simple label cycle gives
+compatible literal segments of positive total excess by approximating
+each weight within half the cycle margin divided by its length.
+Their repetition supplies $L_0>\mu$. If there is no positive cycle,
+cycle deletion leaves at most $2|A|-1$ bounded inter-reset segments.
+The initial NC piece and terminal suffix have bounded excess, as
+does the one final reset on the initial piece. Thus $V=\mu$.
+The test permits unattained suprema.
+
+In every strict branch choose $\mu<b<t<L_0$ in $K$. Search for an
+actual horizon $N$ with $A_N\le bN$, using the closed word test
+of §14. Convergence to $\mu$ proves termination. Set
+$$
+K_1=\max_{0\le d<N}(A_d-bd),\qquad
+K_2=K_1+\max(0,\max_e g_e-b).
+$$
+Subadditivity gives $A_n\le bn+K_1$, and a segment of actual
+duration $d$ has gain at most $bd+K_2$. The uniform literal virtual
+bounds in the delay cases give the same form directly at per-column
+error at most $(b-\mu)/M$. In the return case let $K_B$ count the
+return cuts, $W=\max_e|g_e-\mu|$ over eligible edges, and
+$F=\max_I|\rho(I)|$, $D_\rho=6\sum_I|\rho(I)|$ on scalar open cells.
+For a convergent denominator $q$ with $D_\rho/q\le s\epsilon$,
+a literal path of virtual length $t_v$ has adjusted gain at most
+$\epsilon t_v+C_\epsilon$, where
+$$
+C_\epsilon=[2(s-1)+sK_B+sL(K_B+1)]W+(K_B+1)qF.
+$$
+The grid discrepancy is at most six visits per interval per
+denominator block. The terms bound the end fragments, cut returns,
+synchronization and scalar remainders. Greedy decomposition into
+convergent-denominator blocks also gives $O(\log(2+t_v))$ excess,
+since the quadratic rotation has effectively bounded partial
+quotients. In the stationary case the
+actual bound permits arbitrary repeated stationary cycles because
+closure at $\mu$ can only improve their adjusted gain.
+
+Any simple reset-label cycle of rate at least $t$ has total actual
+duration at most
+$$
+\left\lfloor\frac{2|A|K_2}{t-b}\right\rfloor .
+$$
+Enumerate literal physical NC prefixes and strict exits through
+this inclusive cap, retaining the best gain at each pair and actual
+duration. Enumerate simple label cycles within the total cap.
+The maximum of $t$ and their rates bounds $V$ above by cycle deletion,
+since the remaining pieces have the rate bound $b$ with boundedly
+many additive corrections. Since $V\ge L_0>t$, an enumerated cycle
+attains the bound. Repeat it and apply §2 to get the exact original
+value in $K$.
+

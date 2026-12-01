@@ -1,0 +1,28 @@
+## 14. Signed advances and stationary periods
+
+Use the offline game [1, equation (6) and Question 6.1] of §1. Alice
+chooses her entire walk in the primitive graph $H$ before Bob minimizes
+over his entire walk in $G$. Both players have free endpoints. Keep
+the complete two-state Bob graph and fee $f_i(e)+c\mathbf 1_{i\ne j}$,
+with fixed $c>0$ and all data in $K=\mathbb Q(\sqrt 2)$. In §2's
+coordinates the literal start is $(a_0,a_1)=(0,0)$, or $z=U/2$ with
+score mean zero. An edge has output $z'=\operatorname{clip}(z+D_e,[0,U])$
+and gain $q_e(z)=g_e-h|z+D_e-z'|/2$. At the final score the free
+terminal minimum is the accumulated gain minus $|hz'-c|/2$. The
+comparison of §2 bounds the difference between the original payoff and
+the spatial gain of the same word from any virtual start by $c$.
+
+For every eligible edge $|D_e|\le U$, write $D_e=k_e+m_e\alpha$ with
+$k_e,m_e\in\mathbb Z$ and common irrational $\alpha\in K$, $0<\alpha<1$.
+The closed no-clipping (NC) guard is $0\le z+D_e\le U$. The complementary
+strict inequalities define resets. Each reset, including a strict use
+of an eligible edge, has actual duration one. The boundary labels
+$(v,z)$, $z\in\{0,U\}$, retain their vertex and endpoint even when their
+phases agree. Let $A_n$ be the best free-start NC gain at actual duration
+$n$, with $A_0=0$. A word's feasible starting interval is the intersection
+of $[0,U]$ with its translates by the negatives of the prefix displacements.
+This gives an exact finite computation of $A_n$, including singleton
+intervals. Splitting words gives subadditivity and
+$\mu=\lim_n A_n/n=\inf_{n\ge1} A_n/n$ when all horizons are feasible.
+The score comparison gives $V\ge\mu$.
+

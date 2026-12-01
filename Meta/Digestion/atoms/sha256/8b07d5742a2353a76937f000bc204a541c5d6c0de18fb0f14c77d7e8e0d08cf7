@@ -1,0 +1,136 @@
+**theorem 14.2 (nonnegative cycle totals).** Suppose every eligible
+Alice cycle has nonnegative column total. Use the nonnegative
+reweighting and stationary threshold $z_*$ below, assume a generically
+legal positive entry, and supply $L\ge1$. Require every generic fiber
+to be nonempty and every generic $L$-column product of closure-and-advance
+matrices to be full and additive rank one at one of these prices.
+
+- In (a) the price is $\lambda\ge z_*$ with advancing mean $\eta(\lambda)=0$.
+- In (b) the price is the finite $z_*$ with $\eta(z_*)<0$.
+
+This certificate is decidable. In (a), $\mu=\lambda$. In (b), $\mu=z_*$.
+The test computes $\mu,V\in K$. A stationary tie at $\eta(z_*)=0$
+belongs to (a).
+
+Use reversed weights $m_e$ in the shortest-distance construction.
+The advances $N_e=m_e+\pi(\operatorname{dst}e)-\pi(\operatorname{src}e)$
+are nonnegative and $X=z+\pi(v)\alpha$. At fixed phase, freeze
+the $N_e=0$ graph on active ready tracks in each open cell and literal
+singleton. Let $z_*$ be its greatest simple-cycle mean over all cells,
+or $-\infty$ if none exists. A frozen cycle returns to the same row
+and vertex and repeats at that exact score. The phase test enforces
+zero net physical translation and the common closed guard. A
+stationary period can occur at a singleton contact.
+
+At $\lambda\ge z_*$, remove zero-column closed subwalks of nonpositive
+adjusted weight. Each best closure entry is attained by a simple
+path of length at most $r-1$, including the empty path, where $r$
+counts ambient ready tracks. The closure $Z_\theta$ charges
+$g_e-\lambda$ per actual zero edge and acts as identity on dummies,
+with no ready–dummy entries. In source-row convention use
+$C_\theta=Z_\theta M_\theta$ with the delayed positive transfer
+$M_\theta$. Allow a terminal $Z_\theta$ at ready, including at column
+zero and at literal delay completion. The generic cuts now include
+zero-edge guards. The start and end delay corrections of Theorem 14.1
+apply, preserving every charged terminal entry. With
+$M=\max_{N_e>0}N_e$, a realizing $N$-column path has between
+$\max(0,(N-M+1)/M)$ and $N$ positive entries and at most $rN+r$
+actual edges after simple closures. Every original NC word of $n$
+edges satisfies $N\le Mn$, even with repeated stationary cycles.
+At its price the compressed optimum bounds that word's excess above.
+
+**Proof of the price tests and the mean in Theorems 14.1–14.2.**
+Use §10 with $B$ and $T$ in Theorem 14.1, and $C$ and rotation by
+$\alpha$ in Theorem 14.2. Entries are the finite envelopes of
+$G_j-j\lambda$ indexed by actual entry count, including every zero
+edge in Theorem 14.2. Support is price-independent. With $S_j$ the
+unrestricted maximum of $j$ factors starting $L$ factors before
+$\theta$, put $\rho_\lambda(\theta)=S_{L+1}-S_L$. At a rank-one price
+the first-$L$ and last-$L$ groupings give (2) for the normalized row
+$p_\lambda$. Refine by the preceding $L$ factors and the current
+factor and integrate the open-cell step values to get $\eta(\lambda)$.
+Solve the rectangle equations and $\eta=0$ on the closed common
+affine price cells in $[\min_e g_e-1,\max_e g_e+1]$, intersected
+with $[z_*,\infty)$ when $z_*$ is finite in Theorem 14.2. Include
+every breakpoint. Branch (b) uses a direct test at $z_*$. All
+calculations are over $K$.
+
+Between synchronized prices the same finite path families give
+secant slopes in $[-s,-s/M]$ for the return mean, and an upper
+secant slope of $-1/M$ for the closure mean. For returns one can
+sharpen the interval to $[-s/M_{\min},-s/M_{\max}]$ using the extreme
+simple eligible Alice cycle means of $M_e$. The charged edges form
+an Alice walk. Erasing cycles leaves at most $|A|-1$ edges and the
+delay identity absorbs the endpoint error. The asymptotic count
+per return is between $s/M_{\max}$ and $s/M_{\min}$. Thus a certified
+zero is unique and in $K$. A negative advancing mean at $z_*$
+excludes a certified zero at any larger price.
+
+By §3 a synchronized price has uniform literal upper bound
+$(\eta+\epsilon)N+C_\epsilon$ per $N$ factors, with bounded end
+fragments. Mark factors meeting a base cut and allow $L$ steps for
+a new profile on each intervening run. Each base cut occurs at
+most once on the factor orbit. In Theorem 14.2 the finite closure
+also bounds the gain of arbitrarily long waits at that phase. A
+generic orbit has a tight infinite ray by maximizing predecessors
+in (2) and finite branching as in §3. At zero integral the ray
+gives adjusted gain $o(n)$ at actual horizons, using the entry
+bounds and bounded closure lengths, and the literal bound gives
+the matching upper rate since virtual length is at most $Mn$.
+In Theorem 14.1 either nonzero sign of $\eta$ gives the same strict
+sign for $\mu-\lambda$ by the two-sided time conversion. This proves
+equivalence to the test at the unknown mean. In branch (b) the
+literal bound is $-\delta N+C$ for effective $\delta>0$ in virtual
+columns. This bounds the excess of every original NC word at $z_*$,
+even on stationary runs. A maximizing frozen cycle proves $\mu=z_*$.
+
+**Literal resets in Theorems 14.1–14.2.** At a zero integral use
+§4 on the scalar step function with rotation by $\alpha$. For a
+jump class modulo $\mathbb Z+\mathbb Z\alpha$ with nonzero total $J$
+and index width $w$, the $q$-term sum has at least $q-w$ jumps of
+size $J$. Quadratic norm separation gives spacing at least $\kappa/q$
+between distinct translated cuts and hence an $L^1$ lower bound
+$|J|\kappa(q-w)/(4q)$. This contradicts a bounded forward supremum
+by the measurable coboundary argument of §4. Search for large
+positive surplus on open itineraries. Complete a charged terminal
+delay and close the physical Alice word with a primitive connector
+as in §4 to obtain a strict literal lower rate $L_0>\mu$.
+
+When all jump sums vanish, the cumulative jumps of §4 give a bounded
+piecewise-affine $H$ with $\rho=H-H\circ T$, with $T$ the rotation by
+$\alpha$. In Theorem 14.1 take the literal seed $X_P=z_P+\pi(v)\beta$
+to its first residue-zero slice after $a\equiv-\pi(v)\pmod s$,
+$0\le a<s$. Test every earlier exit. The slice may contain only
+dummies or be empty. At slice $k\ge0$ propagate another $b$ steps
+for each $0\le b<s$ and test exits from reached ready tracks at time
+$a+sk+b$. The physical score there is $j+R^b\theta-\pi(u)\beta$.
+In Theorem 14.2 start at the single literal seed and apply terminal
+$Z$ at the exit column. Test each final edge with its original
+displacement, strict inequality and overshoot, subtracting $\mu$ once.
+
+Include every strict-exit and carry cut, with the $R^{-b}$ pullbacks
+for returns. In shifted ready coordinates the exit boundaries have
+phases $\{\pi(u)\beta-D_e\}$ and $\{\pi(u)\beta+U-D_e\}$ in Theorem 14.1.
+Use $\alpha$ instead of $\beta$ in Theorem 14.2. Refine also by
+profile and scalar cuts and the cuts of $H$ and $H\circ T$ where used.
+Compute every hit on a seed's factor orbit by comparing the
+$\sqrt2$ coefficients and testing the rational remainder modulo one.
+Evaluate the literal prefix and all exits before a cutoff past the
+last hit with $L$ further generic factors. A dead row stays dead.
+Otherwise all active tracks are reachable on the remaining open
+itinerary. At zero integral the row there has exact form
+$K_P-H(\theta)+p_i(\theta)$. After the finite terminal operations
+each exit candidate is affine on its open cell. Density gives the
+larger one-sided endpoint limit as its supremum. An early literal
+record or a constant maximizing open-cell candidate gives attainment.
+An excluded contact contributes only its limit to this calculation.
+
+In branch (b), test existence by the same literal prefix and open
+exit cells after synchronization. Every nonempty eligible open cell
+is visited by density. For each feasible pair obtain a finite
+witness of excess $B_0$. The bound $-\delta N+C$, including terminal
+closure and the strict edge in $C$, discards $N>(C-B_0)/\delta$.
+The inclusive search gives an attained maximum even when extra
+stationary cycles preserve the excess at fixed virtual length.
+The reset-label test and strict exact value calculation are in §16.
+
