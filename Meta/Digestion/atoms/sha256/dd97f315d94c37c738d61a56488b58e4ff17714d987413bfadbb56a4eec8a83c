@@ -1,0 +1,12 @@
+**Support boundary.** With one vertex, one loop of displacement
+$\alpha=3\sqrt2-4$, $U=1/3$, $s=1$ and $\pi=0$, the ready arc and its
+backward two-step translate are disjoint since $U<2\alpha<1-U$.
+The $L=2$ rectangle equations hold vacuously while their scalar
+maxima are undefined. For the closure test the same phenomenon
+occurs with $U=1/10$, $\alpha=\sqrt2/100$ and $L=10$, even though
+the positive loop is legal on an open set. Also, adding a vertex
+with shift one to the sharp $n=2$ fixture via reset-only links
+of displacement $2$ in both directions preserves the residue-zero
+certificate. Its active ready track at residue one has empty
+NC row and column, and its reset seed dies before the next slice.
+

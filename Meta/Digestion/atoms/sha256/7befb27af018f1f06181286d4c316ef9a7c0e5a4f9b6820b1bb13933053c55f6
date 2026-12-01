@@ -1,0 +1,64 @@
+**Stationary threshold with two positive advances.** At each
+ordered pair of Alice vertices $A,B$, including loops, put
+$(\alpha,1),(\alpha-1,1),(2\alpha,9/8),(2\alpha-1,0)$.
+Add $A\to B$ of displacement $1$ and gain $21/16$, and
+$B\to A$ of displacement $-1$ and gain $19/16$, both of advance
+zero. Then $(A,0)\to(B,1)\to(A,0)$ is a two-edge stationary
+period of mean $z_*=5/4$ at closed contacts. Those zero edges
+are absent on generic fibers.
+
+Write $\ell=1-2\alpha$, $a=1-\lambda$ and $b(\theta)=9/8-\lambda$
+on $(0,\ell)$, $-\lambda$ elsewhere on open cells. A ready source
+has weight $a$ to either ready destination and weight $b(\theta)$
+to each appropriate dummy. Each dummy goes to its ready
+destination at zero cost. In a generic two-step product a ready
+source has weights $\max(2a,b(\theta))$ to each ready target and
+$a+b(R\theta)$ to each dummy target. The corresponding dummy-source
+weights are $a$ and $b(R\theta)$. Thus $b(\theta)\le2a$ gives full
+rank one. The high arc is never consecutive, and the low arc
+satisfies this inequality at the two prices below. Every generic
+three-step product is full and rank one, since each one-step
+factor has nonempty rows and columns and one adjacent pair is
+rank one.
+
+At $z_*$ the centered gain per virtual column is
+$$
+\eta(z_*)=-1/4+(3/8)\ell=(7-6\sqrt2)/8<0.
+$$
+Indeed each available high long edge improves on two units by
+$3/8$ and the high entries are disjoint. The low long edge loses
+$3/4$ relative to two units. Long and unit entries have positive
+densities $\ell$ and $1-2\ell$ per advancing column. Removing
+the stationary pair gives NC mean $\mu_{\rm adv}=(15+\sqrt2)/16$
+from $\eta(\lambda)=(1-\ell)(1-\lambda)+\ell/8$ near the root.
+Changing the two stationary gains to $\mu_{\rm adv}\pm1/16$
+gives the separate tie case (a), with both witnesses at that rate.
+
+In branch (b) the potential $F(A)=0,F(B)=1/16$ gives
+$q_e-5/4\le F(\operatorname{dst}e)-F(\operatorname{src}e)$, with an
+extra loss of at least $1/16$ on positive edges. From $(A,1/2)$
+the two-edge stationary word starts with one strict reset to
+$(B,1)$ and uses closed contacts thereafter. The actual Bob
+minimum at horizon $n\ge1$ is $5n/4-7/16$ for odd $n$ and
+$5n/4-1/2$ for even $n$. This gives $V=z_*$. For the literal
+exit test at zero columns, from $(A,0)$ use its zero edge and
+then the $B\to B$ upper strict unit $\alpha$. This gives
+$-3/16-\alpha/2$ at actual duration two. Alternatively the
+long wrap from $(B,1)$ enters its paid delay and completes at
+$(A,2\alpha)$ after two positive virtual columns.
+
+For an exact check of the strict-pair maxima set $u=\sqrt2$.
+The potential bounds every segment of $N$ advancing columns by
+$F(Q)-F(P)-N/32$ at price $z_*$. Records through column six give
+row caps $18,20,17,18$. The inclusive computation in order
+$A0,A1,B0,B1$ gives the attained excesses
+$$
+\begin{pmatrix}
+u-27/16&5/16-u/2&u-31/16&3/8-u/2\\
+u-2&1/4-u/2&u-2&5/16-u/2\\
+u-27/16&13/8-3u/2&u/2-5/4&5/16-u/2\\
+u-7/4&1/4-u/2&u-2&5/16-u/2
+\end{pmatrix}.
+$$
+Each lies strictly below its potential difference.
+

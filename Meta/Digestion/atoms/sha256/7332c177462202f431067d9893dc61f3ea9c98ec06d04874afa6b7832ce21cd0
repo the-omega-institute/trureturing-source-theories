@@ -1,0 +1,43 @@
+**Signed separator with a two-column shortcut.** On one vertex
+take $(\alpha,2),(\alpha-1,2),(-\alpha,1),(1-\alpha,1),(2\alpha,3)$.
+The shortcut skips exactly columns with phase in
+$[\alpha,1-\alpha]$. The separator set is
+$(0,\alpha)\cup(1-\alpha,1)$, excluding also the seam at zero.
+Complementary units cross both ways. Generic omissions are
+isolated and the exceptional run $1-\alpha,0,\alpha$ has selected
+neighbors, so the sharp gap is $B=4$. A generic shortcut replaces
+two units. Thus $\eta_+=2-\lambda+\ell\max(0,\lambda-1)$ and
+$\eta_-=1-\lambda$. A cycle with $p$ positive units and $m$
+shortcuts has $p+2m$ negative units and mean
+$(3p+5m)/(2p+3m)\le5/3$. A shortcut and two reverse units attain
+$5/3$ from $1/2-\alpha$, reachable from the literal midpoint by
+one reverse unit. The two signs occur in one strip component.
+The forward root gives $\mu=(3+\sqrt2)/2$.
+
+For the full game the potential $z/2$ gives
+$q_e(z)-(z'-z)/2\le g_e-D_e/2\le 3-\alpha$. The shortcut from
+the midpoint resets to $1$ and stays there with gain $3-\alpha$
+thereafter. Thus $V=4-\sqrt2>\mu$. At $\mu$ the right crossing
+transfer is $H(\theta)=(w-1)\theta-\{\theta+\alpha\}
++w\{\theta-\alpha\}$ with $w=2-\mu$. Its difference under rotation
+is the forward excess on open cells. The reverse excess across
+$d$ columns is $d(1-\mu)$. The finite core bounded by columns
+$-7,7$ on the boundary orbit, with outer columns $-8,8$, and
+the one-sided tail limits give excesses
+$(u/2,\ 9/2-2u,\ -1/2,\ 4-5u/2)$ in order $00,01,10,11$ with
+$u=\sqrt2$. The core maxima in that order are $(u-1)/2$,
+$12-15u/2$, $-1/2$, $4-5u/2$ by the finite simple-prefix test.
+The left-tail bound $8(1-\mu)+(3-\mu)$ is below all four.
+The two right head gains are $9/2-5u/2$ and $4-3u$.
+The maximizing local right-tail expressions minus $H$ approach
+their suprema as the anchor phase approaches $\alpha$ from below.
+They use the lower unit wrap for exit to $0$ and the shortcut for
+exit to $1$. The limit at $1$ from below is lower by $1/2-\alpha$.
+The interior terminal alternatives in the longer piece give no
+increase. Adding each right head and $H(\theta_7)$ gives the four
+suprema. The first two are unattained and the last two tie their
+literal core records. The affine comparisons are in [9]. For the
+strict scan, $A_0,\ldots,A_4=0,3,5,7,9$. With $b=9/4$ and
+$t=12/5$, §16 gives $K_1=3/4$, $K_2=3/2$ and the actual cap $20$.
+The maximizing reset cycle is the one-edge shortcut at $1$.
+

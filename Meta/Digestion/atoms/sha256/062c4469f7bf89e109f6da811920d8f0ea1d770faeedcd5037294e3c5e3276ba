@@ -1,0 +1,27 @@
+**proposition 17.1 (fixed-span obstruction).** On two Alice
+vertices $A,B$ put the forward complementary loops of gain $3$
+at $A$, the backward complementary loops of gain $1$ at $B$,
+and the two displacement-zero, gain-zero switches between vertices.
+This primitive graph has both signs in one strongly connected
+NC strip on the orbit of $1/2$. With span at most an integer
+$B_0\ge0$ the exact maximum simple-cycle mean is
+$2B_0/(B_0+1)$. The unrestricted cycle supremum is $2$ and is
+unattained. Simple paths with zero net column displacement have
+unbounded actual duration. The full value and NC mean are both $3$.
+
+From the midpoint take $m$ forward edges, switch, take $m$ reverse
+edges and switch back. This simple cycle has span $m$, gain $4m$
+and duration $2m+2$. Omitting the final switch gives a simple
+path with zero net displacement of duration $2m+1$. For the
+upper bound any cycle uses equal forward and reverse counts and
+at least two switches. At each cut between adjacent columns at
+least one endpoint column is off the seam by irrationality.
+That column has a single track on each lane, so the degree
+bounds allow at most one crossing in either direction per cut
+even when the other column has two rows per lane. Thus a cycle
+of span at most $B_0$ uses at most $B_0$ forward edges, and
+the construction with $m=B_0$ attains the bound. Following the
+forward complementary loops alone gives gain $3$ per edge,
+matching the upper bound on every physical increment. The
+distinct lane tracks prevent the single-vertex separator test.
+

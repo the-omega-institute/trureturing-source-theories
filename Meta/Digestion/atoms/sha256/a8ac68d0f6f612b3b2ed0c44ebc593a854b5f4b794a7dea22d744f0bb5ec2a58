@@ -1,0 +1,50 @@
+**Literal resets in Theorems 14.1–14.2.** At a zero integral use
+§4 on the scalar step function with rotation by $\alpha$. For a
+jump class modulo $\mathbb Z+\mathbb Z\alpha$ with nonzero total $J$
+and index width $w$, the $q$-term sum has at least $q-w$ jumps of
+size $J$. Quadratic norm separation gives spacing at least $\kappa/q$
+between distinct translated cuts and hence an $L^1$ lower bound
+$|J|\kappa(q-w)/(4q)$. This contradicts a bounded forward supremum
+by the measurable coboundary argument of §4. Search for large
+positive surplus on open itineraries. Complete a charged terminal
+delay and close the physical Alice word with a primitive connector
+as in §4 to obtain a strict literal lower rate $L_0>\mu$.
+
+When all jump sums vanish, the cumulative jumps of §4 give a bounded
+piecewise-affine $H$ with $\rho=H-H\circ T$, with $T$ the rotation by
+$\alpha$. In Theorem 14.1 take the literal seed $X_P=z_P+\pi(v)\beta$
+to its first residue-zero slice after $a\equiv-\pi(v)\pmod s$,
+$0\le a<s$. Test every earlier exit. The slice may contain only
+dummies or be empty. At slice $k\ge0$ propagate another $b$ steps
+for each $0\le b<s$ and test exits from reached ready tracks at time
+$a+sk+b$. The physical score there is $j+R^b\theta-\pi(u)\beta$.
+In Theorem 14.2 start at the single literal seed and apply terminal
+$Z$ at the exit column. Test each final edge with its original
+displacement, strict inequality and overshoot, subtracting $\mu$ once.
+
+Include every strict-exit and carry cut, with the $R^{-b}$ pullbacks
+for returns. In shifted ready coordinates the exit boundaries have
+phases $\{\pi(u)\beta-D_e\}$ and $\{\pi(u)\beta+U-D_e\}$ in Theorem 14.1.
+Use $\alpha$ instead of $\beta$ in Theorem 14.2. Refine also by
+profile and scalar cuts and the cuts of $H$ and $H\circ T$ where used.
+Compute every hit on a seed's factor orbit by comparing the
+$\sqrt2$ coefficients and testing the rational remainder modulo one.
+Evaluate the literal prefix and all exits before a cutoff past the
+last hit with $L$ further generic factors. A dead row stays dead.
+Otherwise all active tracks are reachable on the remaining open
+itinerary. At zero integral the row there has exact form
+$K_P-H(\theta)+p_i(\theta)$. After the finite terminal operations
+each exit candidate is affine on its open cell. Density gives the
+larger one-sided endpoint limit as its supremum. An early literal
+record or a constant maximizing open-cell candidate gives attainment.
+An excluded contact contributes only its limit to this calculation.
+
+In branch (b), test existence by the same literal prefix and open
+exit cells after synchronization. Every nonempty eligible open cell
+is visited by density. For each feasible pair obtain a finite
+witness of excess $B_0$. The bound $-\delta N+C$, including terminal
+closure and the strict edge in $C$, discards $N>(C-B_0)/\delta$.
+The inclusive search gives an attained maximum even when extra
+stationary cycles preserve the excess at fixed virtual length.
+The reset-label test and strict exact value calculation are in §16.
+

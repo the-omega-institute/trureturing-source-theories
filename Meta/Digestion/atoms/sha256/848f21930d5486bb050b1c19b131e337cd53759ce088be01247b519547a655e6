@@ -1,0 +1,16 @@
+**Resets through dummy slices.** On one Alice vertex take
+$(\alpha,2),(\alpha-1,2),(2,3),(-2,3)$. Use any $s\ge2$ and
+$\pi=r$, $0\le r<s$. For $r>0$ a generic residue-zero fiber is a
+single dummy of offset $s-r$. The return completes its edge and
+admits the next, giving $2-\lambda$ and $L=1$, $\mu=2$. Both
+literal boundary seeds reach a dummy at their first slice
+$a=s-r$. Later ready exits require $b=r$. For $r=0$ the slices
+are ready and $a=b=0$. After $j\ge1$ NC edges either seed has
+score $\{j\alpha\}$. The displacement $2$ and $-2$ resets have
+respective excess $(1-z)/2$ and $z/2$, and the other edges have
+nonpositive reset excess. All four reset-pair suprema equal $1/2$.
+The off-diagonal values are attained at time zero, and the diagonal
+values are unattained. Alternating the two reset-only edges realizes
+$V=5/2$, the one-edge upper bound. Thus exits at other residues are
+essential when $r>0$.
+

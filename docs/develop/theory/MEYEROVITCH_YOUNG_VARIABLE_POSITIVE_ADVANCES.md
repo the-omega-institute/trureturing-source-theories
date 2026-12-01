@@ -1183,3 +1183,635 @@ The SHA-256 identifiers of the audited local inputs and output are
 The local primary-source HTML used by the independent audit is
 ../q61-nondiscrete-two-coordinate-next/independent-review/primary.html,
 SHA-256 584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+## 14. Signed advances and stationary periods
+
+Use the offline game [1, equation (6) and Question 6.1] of §1. Alice
+chooses her entire walk in the primitive graph $H$ before Bob minimizes
+over his entire walk in $G$. Both players have free endpoints. Keep
+the complete two-state Bob graph and fee $f_i(e)+c\mathbf 1_{i\ne j}$,
+with fixed $c>0$ and all data in $K=\mathbb Q(\sqrt 2)$. In §2's
+coordinates the literal start is $(a_0,a_1)=(0,0)$, or $z=U/2$ with
+score mean zero. An edge has output $z'=\operatorname{clip}(z+D_e,[0,U])$
+and gain $q_e(z)=g_e-h|z+D_e-z'|/2$. At the final score the free
+terminal minimum is the accumulated gain minus $|hz'-c|/2$. The
+comparison of §2 bounds the difference between the original payoff and
+the spatial gain of the same word from any virtual start by $c$.
+
+For every eligible edge $|D_e|\le U$, write $D_e=k_e+m_e\alpha$ with
+$k_e,m_e\in\mathbb Z$ and common irrational $\alpha\in K$, $0<\alpha<1$.
+The closed no-clipping (NC) guard is $0\le z+D_e\le U$. The complementary
+strict inequalities define resets. Each reset, including a strict use
+of an eligible edge, has actual duration one. The boundary labels
+$(v,z)$, $z\in\{0,U\}$, retain their vertex and endpoint even when their
+phases agree. Let $A_n$ be the best free-start NC gain at actual duration
+$n$, with $A_0=0$. A word's feasible starting interval is the intersection
+of $[0,U]$ with its translates by the negatives of the prefix displacements.
+This gives an exact finite computation of $A_n$, including singleton
+intervals. Splitting words gives subadditivity and
+$\mu=\lim_n A_n/n=\inf_{n\ge1} A_n/n$ when all horizons are feasible.
+The score comparison gives $V\ge\mu$.
+
+**theorem 14.1 (strictly positive cycle totals).** Suppose every directed
+cycle of eligible edges has positive sum of its $m_e$. Choose integers
+$s\ge1$ and $\pi(v)$ with $M_e=sm_e+\pi(\operatorname{dst}e)-\pi(\operatorname{src}e)\ge1$.
+Use the residue-zero returns below. For supplied $L\ge1$, require a
+nonempty active residue-zero carrier in every generic fiber and full
+support and additive rank one on every generic $L$-return rectangle
+at the free actual-edge mean. The fixed-$L$ certificate is decidable
+without supplying the mean. On success it computes $\mu,V\in K$ with
+all literal contacts and strict resets.
+
+For a simple eligible cycle $C$ put $m(C)=\sum_{e\in C} m_e$. The least
+possible subdivision is
+$$
+s_{\min}=\max\bigl(\{1\}\cup
+  \{\lceil |C|/m(C)\rceil : C\text{ simple eligible cycle}\}\bigr)
+  \le |A|,
+$$
+where $A$ is the vertex set of $H$. Summation gives necessity. For
+sufficiency assign the reversed constraint arc of $e$ weight $sm_e-1$.
+Every reversed cycle has nonnegative weight. Distances from an added
+zero-cost source give integral $\pi$ satisfying
+$\pi(\operatorname{src}e)-\pi(\operatorname{dst}e)\le sm_e-1$.
+
+Put $\beta=\alpha/s$ and use the shifted score $X=z+\pi(v)\beta$ in
+$I_v=[\pi(v)\beta,\pi(v)\beta+U]$. The new displacement is
+$\Delta_e=k_e+M_e\beta$. Use §2's delayed transfer with these intervals
+and advances and with $R\theta=\{\theta+\beta\}$. A ready track over $v$
+has residue $\pi(v)\bmod s$. A dummy $(e,j,a)$ at offset $a$ has residue
+$\pi(\operatorname{src}e)+a\bmod s$. Its backward-recovered source
+$X_0=j+R^{-a}\theta$ and committed target $X_0+\Delta_e$ satisfy the
+original shifted interval guards. Every transition advances the
+residue by one. Thus $s$ columns return to residue zero and rotate
+by $T\theta=\{\theta+\alpha\}$. The return matrix $B_\theta$ maximizes
+over legal intermediate tracks, with $g_e-\lambda$ charged at entry
+and zero on continuation. The one-step cuts $C_0$ include shifted
+ready endpoints, entry and carry cuts, the seam, and their translates
+for backward reconstruction and delays. A return window includes
+$\bigcup_{0\le i\le s}R^{-i}C_0$, including its terminal fiber.
+Generic itineraries avoid all tested cuts, including both endpoints.
+At singletons use the literal closed guards.
+
+Full generic $L$-support implies a finite entry in each generic
+one-return row and column by using that return first and last.
+It supplies a track on a complete return at each intermediate
+residue of a generic itinerary. Individual tracks outside residue
+zero can have empty rows or columns. The forced residue advance
+precludes full support on an all-residue rectangle when $s>1$.
+Test nonemptiness before the rectangle identities so the scalar
+maxima are defined.
+
+For $t$ virtual columns and $j$ charged entries, the remaining delay
+$d$ of §2 satisfies $t=\sum M_e+d(\mathrm{start})-d(\mathrm{end})$.
+For $N$ returns and $M=\max_e M_e$ this gives
+$$
+\max(0,(sN-M+1)/M)\le j\le sN.
+$$
+Drop a leading forced continuation and finish a charged terminal
+delay at zero further cost and zero further entries. A fragment
+confined to an initial delay realizes the empty physical word.
+Each correction uses at most $M-1$ columns and preserves the recorded
+gain and actual time. A literal path has at most $s-1$ steps before
+its first residue-zero slice and after its last one. Paths with no
+slice or no full return use bounded direct fragments.
+
+**theorem 14.2 (nonnegative cycle totals).** Suppose every eligible
+Alice cycle has nonnegative column total. Use the nonnegative
+reweighting and stationary threshold $z_*$ below, assume a generically
+legal positive entry, and supply $L\ge1$. Require every generic fiber
+to be nonempty and every generic $L$-column product of closure-and-advance
+matrices to be full and additive rank one at one of these prices.
+
+- In (a) the price is $\lambda\ge z_*$ with advancing mean $\eta(\lambda)=0$.
+- In (b) the price is the finite $z_*$ with $\eta(z_*)<0$.
+
+This certificate is decidable. In (a), $\mu=\lambda$. In (b), $\mu=z_*$.
+The test computes $\mu,V\in K$. A stationary tie at $\eta(z_*)=0$
+belongs to (a).
+
+Use reversed weights $m_e$ in the shortest-distance construction.
+The advances $N_e=m_e+\pi(\operatorname{dst}e)-\pi(\operatorname{src}e)$
+are nonnegative and $X=z+\pi(v)\alpha$. At fixed phase, freeze
+the $N_e=0$ graph on active ready tracks in each open cell and literal
+singleton. Let $z_*$ be its greatest simple-cycle mean over all cells,
+or $-\infty$ if none exists. A frozen cycle returns to the same row
+and vertex and repeats at that exact score. The phase test enforces
+zero net physical translation and the common closed guard. A
+stationary period can occur at a singleton contact.
+
+At $\lambda\ge z_*$, remove zero-column closed subwalks of nonpositive
+adjusted weight. Each best closure entry is attained by a simple
+path of length at most $r-1$, including the empty path, where $r$
+counts ambient ready tracks. The closure $Z_\theta$ charges
+$g_e-\lambda$ per actual zero edge and acts as identity on dummies,
+with no ready–dummy entries. In source-row convention use
+$C_\theta=Z_\theta M_\theta$ with the delayed positive transfer
+$M_\theta$. Allow a terminal $Z_\theta$ at ready, including at column
+zero and at literal delay completion. The generic cuts now include
+zero-edge guards. The start and end delay corrections of Theorem 14.1
+apply, preserving every charged terminal entry. With
+$M=\max_{N_e>0}N_e$, a realizing $N$-column path has between
+$\max(0,(N-M+1)/M)$ and $N$ positive entries and at most $rN+r$
+actual edges after simple closures. Every original NC word of $n$
+edges satisfies $N\le Mn$, even with repeated stationary cycles.
+At its price the compressed optimum bounds that word's excess above.
+
+**Proof of the price tests and the mean in Theorems 14.1–14.2.**
+Use §10 with $B$ and $T$ in Theorem 14.1, and $C$ and rotation by
+$\alpha$ in Theorem 14.2. Entries are the finite envelopes of
+$G_j-j\lambda$ indexed by actual entry count, including every zero
+edge in Theorem 14.2. Support is price-independent. With $S_j$ the
+unrestricted maximum of $j$ factors starting $L$ factors before
+$\theta$, put $\rho_\lambda(\theta)=S_{L+1}-S_L$. At a rank-one price
+the first-$L$ and last-$L$ groupings give (2) for the normalized row
+$p_\lambda$. Refine by the preceding $L$ factors and the current
+factor and integrate the open-cell step values to get $\eta(\lambda)$.
+Solve the rectangle equations and $\eta=0$ on the closed common
+affine price cells in $[\min_e g_e-1,\max_e g_e+1]$, intersected
+with $[z_*,\infty)$ when $z_*$ is finite in Theorem 14.2. Include
+every breakpoint. Branch (b) uses a direct test at $z_*$. All
+calculations are over $K$.
+
+Between synchronized prices the same finite path families give
+secant slopes in $[-s,-s/M]$ for the return mean, and an upper
+secant slope of $-1/M$ for the closure mean. For returns one can
+sharpen the interval to $[-s/M_{\min},-s/M_{\max}]$ using the extreme
+simple eligible Alice cycle means of $M_e$. The charged edges form
+an Alice walk. Erasing cycles leaves at most $|A|-1$ edges and the
+delay identity absorbs the endpoint error. The asymptotic count
+per return is between $s/M_{\max}$ and $s/M_{\min}$. Thus a certified
+zero is unique and in $K$. A negative advancing mean at $z_*$
+excludes a certified zero at any larger price.
+
+By §3 a synchronized price has uniform literal upper bound
+$(\eta+\epsilon)N+C_\epsilon$ per $N$ factors, with bounded end
+fragments. Mark factors meeting a base cut and allow $L$ steps for
+a new profile on each intervening run. Each base cut occurs at
+most once on the factor orbit. In Theorem 14.2 the finite closure
+also bounds the gain of arbitrarily long waits at that phase. A
+generic orbit has a tight infinite ray by maximizing predecessors
+in (2) and finite branching as in §3. At zero integral the ray
+gives adjusted gain $o(n)$ at actual horizons, using the entry
+bounds and bounded closure lengths, and the literal bound gives
+the matching upper rate since virtual length is at most $Mn$.
+In Theorem 14.1 either nonzero sign of $\eta$ gives the same strict
+sign for $\mu-\lambda$ by the two-sided time conversion. This proves
+equivalence to the test at the unknown mean. In branch (b) the
+literal bound is $-\delta N+C$ for effective $\delta>0$ in virtual
+columns. This bounds the excess of every original NC word at $z_*$,
+even on stationary runs. A maximizing frozen cycle proves $\mu=z_*$.
+
+**Literal resets in Theorems 14.1–14.2.** At a zero integral use
+§4 on the scalar step function with rotation by $\alpha$. For a
+jump class modulo $\mathbb Z+\mathbb Z\alpha$ with nonzero total $J$
+and index width $w$, the $q$-term sum has at least $q-w$ jumps of
+size $J$. Quadratic norm separation gives spacing at least $\kappa/q$
+between distinct translated cuts and hence an $L^1$ lower bound
+$|J|\kappa(q-w)/(4q)$. This contradicts a bounded forward supremum
+by the measurable coboundary argument of §4. Search for large
+positive surplus on open itineraries. Complete a charged terminal
+delay and close the physical Alice word with a primitive connector
+as in §4 to obtain a strict literal lower rate $L_0>\mu$.
+
+When all jump sums vanish, the cumulative jumps of §4 give a bounded
+piecewise-affine $H$ with $\rho=H-H\circ T$, with $T$ the rotation by
+$\alpha$. In Theorem 14.1 take the literal seed $X_P=z_P+\pi(v)\beta$
+to its first residue-zero slice after $a\equiv-\pi(v)\pmod s$,
+$0\le a<s$. Test every earlier exit. The slice may contain only
+dummies or be empty. At slice $k\ge0$ propagate another $b$ steps
+for each $0\le b<s$ and test exits from reached ready tracks at time
+$a+sk+b$. The physical score there is $j+R^b\theta-\pi(u)\beta$.
+In Theorem 14.2 start at the single literal seed and apply terminal
+$Z$ at the exit column. Test each final edge with its original
+displacement, strict inequality and overshoot, subtracting $\mu$ once.
+
+Include every strict-exit and carry cut, with the $R^{-b}$ pullbacks
+for returns. In shifted ready coordinates the exit boundaries have
+phases $\{\pi(u)\beta-D_e\}$ and $\{\pi(u)\beta+U-D_e\}$ in Theorem 14.1.
+Use $\alpha$ instead of $\beta$ in Theorem 14.2. Refine also by
+profile and scalar cuts and the cuts of $H$ and $H\circ T$ where used.
+Compute every hit on a seed's factor orbit by comparing the
+$\sqrt2$ coefficients and testing the rational remainder modulo one.
+Evaluate the literal prefix and all exits before a cutoff past the
+last hit with $L$ further generic factors. A dead row stays dead.
+Otherwise all active tracks are reachable on the remaining open
+itinerary. At zero integral the row there has exact form
+$K_P-H(\theta)+p_i(\theta)$. After the finite terminal operations
+each exit candidate is affine on its open cell. Density gives the
+larger one-sided endpoint limit as its supremum. An early literal
+record or a constant maximizing open-cell candidate gives attainment.
+An excluded contact contributes only its limit to this calculation.
+
+In branch (b), test existence by the same literal prefix and open
+exit cells after synchronization. Every nonempty eligible open cell
+is visited by density. For each feasible pair obtain a finite
+witness of excess $B_0$. The bound $-\delta N+C$, including terminal
+closure and the strict edge in $C$, discards $N>(C-B_0)/\delta$.
+The inclusive search gives an attained maximum even when extra
+stationary cycles preserve the excess at fixed virtual length.
+The reset-label test and strict exact value calculation are in §16.
+
+## 15. Mixed-direction strips
+
+**theorem 15.1 (finite frontier and single-vertex separators).** With
+arbitrary signed $m_e$, each bounded induced strip interval admits an
+exact finite-state weighted frontier transfer for simple paths and
+simple cycles. Suppose a supplied phase-cell set $C$ with endpoints
+in $K$ and one designated track at each of its phases satisfy the
+following conditions, including at literal singletons.
+
+- Every orbit has a selected column in each $B\ge1$ consecutive
+  columns. Each designated track is active. No edge skips a selected
+  column and every intercolumn edge incident there uses that track.
+- Between successive selected columns there are directed crossings
+  both ways using only the designated tracks at the two ends.
+
+This geometric certificate is decidable by finite local tests and
+gives $\mu,V\in K$, including the strict-reset branches. It permits
+cycles of opposite signed totals in the same strip component.
+
+For phase $\theta$, column $b\in\mathbb Z$ has phase
+$\theta_b=\{\theta+b\alpha\}$. A track $(v,j)$ there represents score
+$j+\theta_b\in[0,U]$. An eligible edge moves to column $b+m_e$ and
+adds $k_e+\lfloor\theta_b+m_e\alpha\rfloor$ to the row, with the closed
+guard. Irrationality makes the full column–vertex–row state unique
+for each $(v,z)$ on that orbit. Put $J=\max(1,\max_e|m_e|)$ and let $D$
+bound the number of tracks per column. A bounded window is computed
+on the finite refinement of guard and carry cuts, with literal
+tests on singletons. Test the gap condition by the cover by
+$R^{-i}C$ for $0\le i<B$, where here $R\theta=\{\theta+\alpha\}$.
+It gives $|C|\ge1/B$. Examine radius $J$ for incidence and skipping
+and windows of span at most $B$ for the two reachability tests.
+
+In the frontier transfer introduce a column and decide each labelled
+edge at its larger endpoint column, including loops and parallel edges.
+Forget vertices once their last possible incident edge has been decided.
+At most $(J+1)D$ vertices are present. Record selected vertices, partial
+in/out degrees at most one, the partition by weak connectivity through
+processed edges, and in path mode the unique source and sink roles.
+Apply final degree tests at forgetting, with $(0,1)$ at the source,
+$(1,0)$ at the sink and $(1,1)$ elsewhere. A loop increments both
+degrees. Preserve equivalences through forgotten vertices. A part
+can lose its last representative only as the sole selected component.
+Seal it and forbid further selections. Accept a single sealed
+component with the required endpoint roles. The degrees and
+connectivity give exactly one simple directed path or one simple
+cycle by following successors. Conversely each such path or cycle
+passes these tests. Test empty paths separately. Each selected
+edge contributes $(1,g_e)$. Keep the exact duration/gain pairs, the
+best intercept by duration, or the envelope $\max_d(G_d-d\lambda)$.
+The frontier control states are finite while the gain and duration
+records can grow with the window.
+
+In a general signed strip, deleting repeated full vertices gives
+$\mu$ as the maximum of the supremum of simple-cycle means and the
+limiting supremum of simple-path means as span tends to infinity,
+over all phases. A simple path of span $S$ has at most $D(S+1)-1$
+edges, and $S\le Jn$ for $n$ edges. At any price above both terms,
+cycles and sufficiently wide paths have nonpositive excess and
+the bounded-span remainder has bounded excess. Repeated cycles and
+paths of unbounded span give the reverse inequality by subadditivity
+of $A_n$. Empty contributions have value $-\infty$.
+
+Under the certificate, partition into intervals between consecutive
+selected columns with their designated end vertices, and same-column
+graphs at selected columns. Assign loops at a designated vertex to
+its same-column graph. The pieces meet only at designated vertices.
+A simple cycle lies in one piece. A simple path meets consecutive
+designated vertices in monotone order, with two bounded end fragments.
+Each piece has at most $D(B+1)$ vertices. Let $z_{\rm loc}$ be the
+greatest local cycle mean over all types including singletons. At
+the left phase $\theta\in C$ of each interval piece, let
+$F_\pm(\theta,\lambda)$ be the best adjusted simple crossing in the
+indicated direction. Extend both by zero off $C$. The envelopes on
+$C$ have durations from $1$ to $D(B+1)-1$. Their integrals
+$\eta_\pm(\lambda)$ are continuous piecewise affine over $K$, with
+decrease at least $|C|$ per unit price and opposite weak signs at the
+extreme eligible edge gains. Compute their unique zeros $\mu_\pm$.
+Then
+$$
+\mu=\max(z_{\rm loc},\mu_+,\mu_-).
+$$
+Both directions sum their own signed rewards anchored at the left
+column of each piece. Maximizing crossings concatenate. Uniform
+denominator-block averaging bounds crossing excess at $\mu$ by
+$\epsilon S+O_\epsilon(1)$ for span $S$. End pieces and literal
+cut hits add bounded error. Cycle deletion and $S\le Jn$ prove the
+upper rate in actual time. A long maximizing crossing at its
+directional root takes at least $S/B$ edges, so its $o(S)$ excess
+proves the directional lower rate. Repeating a local cycle gives
+the remaining lower term.
+
+At $\mu$ apply §14's jump test to each direction with zero integral.
+A nonzero class sum gives unbounded positive NC excess by concatenating
+crossings and trimming to selected endpoints at bounded cost. The
+primitive connector gives $L_0>\mu$. Otherwise critical crossing
+sums telescope with transfers $H_\pm$. A negative-mean direction
+has effective upper bound $-\delta S+O(1)$, $\delta>0$. Thus all
+NC words have bounded excess above at $\mu$.
+
+For each literal seed delete nonpositive centered NC cycles from a
+reset prefix. This preserves the strict exit at the same physical
+vertex and score. Include the crossing, separator, transfer, carry
+and strict-exit cuts, and the pullbacks needed for the finite terminal
+windows. Find all integer hit columns on the seed's orbit. Choose
+selected columns $b_-<0<b_+$ strictly outside the seed and hit range.
+Enumerate simple paths ending in the core $[b_-,b_+]$ using the next
+selected column beyond each end. Going farther would repeat an
+outer designated vertex before reaching the endpoint. Compute the
+finite optimal heads to the two core gates.
+
+A tail consists of its head, complete crossings and a terminal
+fragment. Anchor a right interior endpoint at the piece's left
+gate and a left endpoint at its right gate. The terminal path may
+visit the opposite gate and return within the piece before the
+strict exit. At a selected-column endpoint use its same-column
+graph. At the first tail anchors keep only outside-core endpoints.
+The pieces used meet only at their joins, so the maxima concatenate.
+For anchor $r$ the critical crossing sum is
+$H_+(\theta_{b_+})-H_+(\theta_r)$ on the right and
+$H_-(\theta_r)-H_-(\theta_{b_-})$ on the left. Add the locally affine
+terminal candidate with its literal strict guard and one-edge
+charge. Each orbit tail is dense, giving exact one-sided affine
+endpoint suprema. In a negative direction an absent head or empty
+open exit family makes the tail infeasible. Otherwise find a finite
+record by density and use the negative span bound to discard
+anchors unable to match it. The finite core handles the actual cut
+hits. The reset-pair suprema thus lie in $K\cup\{-\infty\}$.
+
+## 16. Exact reset-cycle bound in actual time
+
+In the bounded-excess branches of §§14–15 put an edge of weight
+$E(P,Q)$ on the boundary label graph for each finite reset-pair
+supremum, centered at $\mu$. A positive simple label cycle gives
+compatible literal segments of positive total excess by approximating
+each weight within half the cycle margin divided by its length.
+Their repetition supplies $L_0>\mu$. If there is no positive cycle,
+cycle deletion leaves at most $2|A|-1$ bounded inter-reset segments.
+The initial NC piece and terminal suffix have bounded excess, as
+does the one final reset on the initial piece. Thus $V=\mu$.
+The test permits unattained suprema.
+
+In every strict branch choose $\mu<b<t<L_0$ in $K$. Search for an
+actual horizon $N$ with $A_N\le bN$, using the closed word test
+of §14. Convergence to $\mu$ proves termination. Set
+$$
+K_1=\max_{0\le d<N}(A_d-bd),\qquad
+K_2=K_1+\max(0,\max_e g_e-b).
+$$
+Subadditivity gives $A_n\le bn+K_1$, and a segment of actual
+duration $d$ has gain at most $bd+K_2$. The uniform literal virtual
+bounds in the delay cases give the same form directly at per-column
+error at most $(b-\mu)/M$. In the return case let $K_B$ count the
+return cuts, $W=\max_e|g_e-\mu|$ over eligible edges, and
+$F=\max_I|\rho(I)|$, $D_\rho=6\sum_I|\rho(I)|$ on scalar open cells.
+For a convergent denominator $q$ with $D_\rho/q\le s\epsilon$,
+a literal path of virtual length $t_v$ has adjusted gain at most
+$\epsilon t_v+C_\epsilon$, where
+$$
+C_\epsilon=[2(s-1)+sK_B+sL(K_B+1)]W+(K_B+1)qF.
+$$
+The grid discrepancy is at most six visits per interval per
+denominator block. The terms bound the end fragments, cut returns,
+synchronization and scalar remainders. Greedy decomposition into
+convergent-denominator blocks also gives $O(\log(2+t_v))$ excess,
+since the quadratic rotation has effectively bounded partial
+quotients. In the stationary case the
+actual bound permits arbitrary repeated stationary cycles because
+closure at $\mu$ can only improve their adjusted gain.
+
+Any simple reset-label cycle of rate at least $t$ has total actual
+duration at most
+$$
+\left\lfloor\frac{2|A|K_2}{t-b}\right\rfloor .
+$$
+Enumerate literal physical NC prefixes and strict exits through
+this inclusive cap, retaining the best gain at each pair and actual
+duration. Enumerate simple label cycles within the total cap.
+The maximum of $t$ and their rates bounds $V$ above by cycle deletion,
+since the remaining pieces have the rate bound $b$ with boundedly
+many additive corrections. Since $V\ge L_0>t$, an enumerated cycle
+attains the bound. Repeat it and apply §2 to get the exact original
+value in $K$.
+
+## 17. Physical fixtures and the fixed-span obstruction
+
+In the fixtures use $h=U=1$, $c=1/2$, $\alpha=\sqrt2-1$, unless a
+different interval or rotation is specified. A pair $(D,g)$ denotes
+the actual fees $f_0=g+D/2$, $f_1=g-D/2$, with the same switch toll
+on both switch edges. The physical midpoint is $z=1/2$.
+
+**Sharp subdivision.** Take a directed Alice $n$-cycle, $n\ge2$.
+Its first link has the two displacements $\{-\alpha\},\{-\alpha\}-1$
+of advance $-1$, its last link has $\{2\alpha\},\{2\alpha\}-1$ of
+advance $2$, and each intervening link has displacement and advance
+zero. All these gains are $2$. A displacement-$2$, gain-zero loop
+at vertex $0$ makes $H$ primitive and is reset-only. Every simple
+eligible cycle has total advance $1$ in $n$ edges, so $s_{\min}=n$.
+At $s=n$ use $\pi(0)=0$, $\pi(v)=n+v$ for $1\le v<n$. The advances
+are all one and the residues run through $0,\ldots,n-1$. Each
+generic residue-zero fiber has one ready track and each return
+has weight $n(2-\lambda)$ by the complementary choices, so $L=1$.
+From the literal midpoint those choices give return scores
+$\{1/2+k\alpha\}$, use a negative displacement on the first
+link and have gain $2$ per edge. The upper $q_e\le2$ proves
+$\mu=V=2$. Even a change to a common irrational base $\alpha'$
+with the same unit row period and real vertex offsets would
+have to satisfy $\alpha+\text{integer}=a\alpha'$ with integer
+$a\ge n$ if all reweighted integer advances are positive.
+
+**Resets through dummy slices.** On one Alice vertex take
+$(\alpha,2),(\alpha-1,2),(2,3),(-2,3)$. Use any $s\ge2$ and
+$\pi=r$, $0\le r<s$. For $r>0$ a generic residue-zero fiber is a
+single dummy of offset $s-r$. The return completes its edge and
+admits the next, giving $2-\lambda$ and $L=1$, $\mu=2$. Both
+literal boundary seeds reach a dummy at their first slice
+$a=s-r$. Later ready exits require $b=r$. For $r=0$ the slices
+are ready and $a=b=0$. After $j\ge1$ NC edges either seed has
+score $\{j\alpha\}$. The displacement $2$ and $-2$ resets have
+respective excess $(1-z)/2$ and $z/2$, and the other edges have
+nonpositive reset excess. All four reset-pair suprema equal $1/2$.
+The off-diagonal values are attained at time zero, and the diagonal
+values are unattained. Alternating the two reset-only edges realizes
+$V=5/2$, the one-edge upper bound. Thus exits at other residues are
+essential when $r>0$.
+
+**Support boundary.** With one vertex, one loop of displacement
+$\alpha=3\sqrt2-4$, $U=1/3$, $s=1$ and $\pi=0$, the ready arc and its
+backward two-step translate are disjoint since $U<2\alpha<1-U$.
+The $L=2$ rectangle equations hold vacuously while their scalar
+maxima are undefined. For the closure test the same phenomenon
+occurs with $U=1/10$, $\alpha=\sqrt2/100$ and $L=10$, even though
+the positive loop is legal on an open set. Also, adding a vertex
+with shift one to the sharp $n=2$ fixture via reset-only links
+of displacement $2$ in both directions preserves the residue-zero
+certificate. Its active ready track at residue one has empty
+NC row and column, and its reset seed dies before the next slice.
+
+**Stationary threshold with two positive advances.** At each
+ordered pair of Alice vertices $A,B$, including loops, put
+$(\alpha,1),(\alpha-1,1),(2\alpha,9/8),(2\alpha-1,0)$.
+Add $A\to B$ of displacement $1$ and gain $21/16$, and
+$B\to A$ of displacement $-1$ and gain $19/16$, both of advance
+zero. Then $(A,0)\to(B,1)\to(A,0)$ is a two-edge stationary
+period of mean $z_*=5/4$ at closed contacts. Those zero edges
+are absent on generic fibers.
+
+Write $\ell=1-2\alpha$, $a=1-\lambda$ and $b(\theta)=9/8-\lambda$
+on $(0,\ell)$, $-\lambda$ elsewhere on open cells. A ready source
+has weight $a$ to either ready destination and weight $b(\theta)$
+to each appropriate dummy. Each dummy goes to its ready
+destination at zero cost. In a generic two-step product a ready
+source has weights $\max(2a,b(\theta))$ to each ready target and
+$a+b(R\theta)$ to each dummy target. The corresponding dummy-source
+weights are $a$ and $b(R\theta)$. Thus $b(\theta)\le2a$ gives full
+rank one. The high arc is never consecutive, and the low arc
+satisfies this inequality at the two prices below. Every generic
+three-step product is full and rank one, since each one-step
+factor has nonempty rows and columns and one adjacent pair is
+rank one.
+
+At $z_*$ the centered gain per virtual column is
+$$
+\eta(z_*)=-1/4+(3/8)\ell=(7-6\sqrt2)/8<0.
+$$
+Indeed each available high long edge improves on two units by
+$3/8$ and the high entries are disjoint. The low long edge loses
+$3/4$ relative to two units. Long and unit entries have positive
+densities $\ell$ and $1-2\ell$ per advancing column. Removing
+the stationary pair gives NC mean $\mu_{\rm adv}=(15+\sqrt2)/16$
+from $\eta(\lambda)=(1-\ell)(1-\lambda)+\ell/8$ near the root.
+Changing the two stationary gains to $\mu_{\rm adv}\pm1/16$
+gives the separate tie case (a), with both witnesses at that rate.
+
+In branch (b) the potential $F(A)=0,F(B)=1/16$ gives
+$q_e-5/4\le F(\operatorname{dst}e)-F(\operatorname{src}e)$, with an
+extra loss of at least $1/16$ on positive edges. From $(A,1/2)$
+the two-edge stationary word starts with one strict reset to
+$(B,1)$ and uses closed contacts thereafter. The actual Bob
+minimum at horizon $n\ge1$ is $5n/4-7/16$ for odd $n$ and
+$5n/4-1/2$ for even $n$. This gives $V=z_*$. For the literal
+exit test at zero columns, from $(A,0)$ use its zero edge and
+then the $B\to B$ upper strict unit $\alpha$. This gives
+$-3/16-\alpha/2$ at actual duration two. Alternatively the
+long wrap from $(B,1)$ enters its paid delay and completes at
+$(A,2\alpha)$ after two positive virtual columns.
+
+For an exact check of the strict-pair maxima set $u=\sqrt2$.
+The potential bounds every segment of $N$ advancing columns by
+$F(Q)-F(P)-N/32$ at price $z_*$. Records through column six give
+row caps $18,20,17,18$. The inclusive computation in order
+$A0,A1,B0,B1$ gives the attained excesses
+$$
+\begin{pmatrix}
+u-27/16&5/16-u/2&u-31/16&3/8-u/2\\
+u-2&1/4-u/2&u-2&5/16-u/2\\
+u-27/16&13/8-3u/2&u/2-5/4&5/16-u/2\\
+u-7/4&1/4-u/2&u-2&5/16-u/2
+\end{pmatrix}.
+$$
+Each lies strictly below its potential difference.
+
+**Signed separator with a two-column shortcut.** On one vertex
+take $(\alpha,2),(\alpha-1,2),(-\alpha,1),(1-\alpha,1),(2\alpha,3)$.
+The shortcut skips exactly columns with phase in
+$[\alpha,1-\alpha]$. The separator set is
+$(0,\alpha)\cup(1-\alpha,1)$, excluding also the seam at zero.
+Complementary units cross both ways. Generic omissions are
+isolated and the exceptional run $1-\alpha,0,\alpha$ has selected
+neighbors, so the sharp gap is $B=4$. A generic shortcut replaces
+two units. Thus $\eta_+=2-\lambda+\ell\max(0,\lambda-1)$ and
+$\eta_-=1-\lambda$. A cycle with $p$ positive units and $m$
+shortcuts has $p+2m$ negative units and mean
+$(3p+5m)/(2p+3m)\le5/3$. A shortcut and two reverse units attain
+$5/3$ from $1/2-\alpha$, reachable from the literal midpoint by
+one reverse unit. The two signs occur in one strip component.
+The forward root gives $\mu=(3+\sqrt2)/2$.
+
+For the full game the potential $z/2$ gives
+$q_e(z)-(z'-z)/2\le g_e-D_e/2\le 3-\alpha$. The shortcut from
+the midpoint resets to $1$ and stays there with gain $3-\alpha$
+thereafter. Thus $V=4-\sqrt2>\mu$. At $\mu$ the right crossing
+transfer is $H(\theta)=(w-1)\theta-\{\theta+\alpha\}
++w\{\theta-\alpha\}$ with $w=2-\mu$. Its difference under rotation
+is the forward excess on open cells. The reverse excess across
+$d$ columns is $d(1-\mu)$. The finite core bounded by columns
+$-7,7$ on the boundary orbit, with outer columns $-8,8$, and
+the one-sided tail limits give excesses
+$(u/2,\ 9/2-2u,\ -1/2,\ 4-5u/2)$ in order $00,01,10,11$ with
+$u=\sqrt2$. The core maxima in that order are $(u-1)/2$,
+$12-15u/2$, $-1/2$, $4-5u/2$ by the finite simple-prefix test.
+The left-tail bound $8(1-\mu)+(3-\mu)$ is below all four.
+The two right head gains are $9/2-5u/2$ and $4-3u$.
+The maximizing local right-tail expressions minus $H$ approach
+their suprema as the anchor phase approaches $\alpha$ from below.
+They use the lower unit wrap for exit to $0$ and the shortcut for
+exit to $1$. The limit at $1$ from below is lower by $1/2-\alpha$.
+The interior terminal alternatives in the longer piece give no
+increase. Adding each right head and $H(\theta_7)$ gives the four
+suprema. The first two are unattained and the last two tie their
+literal core records. The affine comparisons are in [9]. For the
+strict scan, $A_0,\ldots,A_4=0,3,5,7,9$. With $b=9/4$ and
+$t=12/5$, §16 gives $K_1=3/4$, $K_2=3/2$ and the actual cap $20$.
+The maximizing reset cycle is the one-edge shortcut at $1$.
+
+**proposition 17.1 (fixed-span obstruction).** On two Alice
+vertices $A,B$ put the forward complementary loops of gain $3$
+at $A$, the backward complementary loops of gain $1$ at $B$,
+and the two displacement-zero, gain-zero switches between vertices.
+This primitive graph has both signs in one strongly connected
+NC strip on the orbit of $1/2$. With span at most an integer
+$B_0\ge0$ the exact maximum simple-cycle mean is
+$2B_0/(B_0+1)$. The unrestricted cycle supremum is $2$ and is
+unattained. Simple paths with zero net column displacement have
+unbounded actual duration. The full value and NC mean are both $3$.
+
+From the midpoint take $m$ forward edges, switch, take $m$ reverse
+edges and switch back. This simple cycle has span $m$, gain $4m$
+and duration $2m+2$. Omitting the final switch gives a simple
+path with zero net displacement of duration $2m+1$. For the
+upper bound any cycle uses equal forward and reverse counts and
+at least two switches. At each cut between adjacent columns at
+least one endpoint column is off the seam by irrationality.
+That column has a single track on each lane, so the degree
+bounds allow at most one crossing in either direction per cut
+even when the other column has two rows per lane. Thus a cycle
+of span at most $B_0$ uses at most $B_0$ forward edges, and
+the construction with $m=B_0$ attains the bound. Following the
+forward complementary loops alone gives gain $3$ per edge,
+matching the upper bound on every physical increment. The
+distinct lane tracks prevent the single-vertex separator test.
+
+## 18. Sources and remaining question
+
+Sections 14–18 continue the variable-positive-advance manuscript
+published in Theory #167. They use its original notation, physical
+comparison, scalar jump proof and actual-time reset reduction.
+
+Theorems 14.1, 14.2 and 15.1 concern three sufficient certificates
+for the literal two-state fixed-toll subclass of [1]. The finite
+frontier computes each bounded-window contribution in arbitrary
+signed strips. Optimizing the cycle and large-span path terms
+over unbounded windows without the separator certificate remains
+open in this argument. Proposition 17.1 concerns the separate
+cycle term and the failure of net displacement to bound actual
+time. It has a field-valued full optimum. The exact algorithm and
+field membership asked for in unrestricted Question 6.1 remain open
+here.
+
+[8] The residue-return and stationary extensions use the independently
+audited proof.txt and audit.txt in the local research directories
+q61-residue-return-synchronization-20261201 and
+q61-nonnegative-cycle-zero-advance-20261201. The latter audit's
+replay.py checks the rank cells, all 16 reset maxima, the tie and
+the original Bob recurrence.
+
+[9] The mixed-direction argument and fixtures use proof.txt and
+audit.txt in q61-signed-mixed-cycle-crossings-20261201. The
+independent audit matches the weighted frontier to exact direct
+enumeration in 800 cases across 160 multigraphs and checks the
+separator fixture through the 20-edge cap. The primary problem is
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Question 6.1.
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+
+## 追加锚（本行以下为增补区）

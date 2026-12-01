@@ -1,0 +1,64 @@
+**theorem 14.1 (strictly positive cycle totals).** Suppose every directed
+cycle of eligible edges has positive sum of its $m_e$. Choose integers
+$s\ge1$ and $\pi(v)$ with $M_e=sm_e+\pi(\operatorname{dst}e)-\pi(\operatorname{src}e)\ge1$.
+Use the residue-zero returns below. For supplied $L\ge1$, require a
+nonempty active residue-zero carrier in every generic fiber and full
+support and additive rank one on every generic $L$-return rectangle
+at the free actual-edge mean. The fixed-$L$ certificate is decidable
+without supplying the mean. On success it computes $\mu,V\in K$ with
+all literal contacts and strict resets.
+
+For a simple eligible cycle $C$ put $m(C)=\sum_{e\in C} m_e$. The least
+possible subdivision is
+$$
+s_{\min}=\max\bigl(\{1\}\cup
+  \{\lceil |C|/m(C)\rceil : C\text{ simple eligible cycle}\}\bigr)
+  \le |A|,
+$$
+where $A$ is the vertex set of $H$. Summation gives necessity. For
+sufficiency assign the reversed constraint arc of $e$ weight $sm_e-1$.
+Every reversed cycle has nonnegative weight. Distances from an added
+zero-cost source give integral $\pi$ satisfying
+$\pi(\operatorname{src}e)-\pi(\operatorname{dst}e)\le sm_e-1$.
+
+Put $\beta=\alpha/s$ and use the shifted score $X=z+\pi(v)\beta$ in
+$I_v=[\pi(v)\beta,\pi(v)\beta+U]$. The new displacement is
+$\Delta_e=k_e+M_e\beta$. Use §2's delayed transfer with these intervals
+and advances and with $R\theta=\{\theta+\beta\}$. A ready track over $v$
+has residue $\pi(v)\bmod s$. A dummy $(e,j,a)$ at offset $a$ has residue
+$\pi(\operatorname{src}e)+a\bmod s$. Its backward-recovered source
+$X_0=j+R^{-a}\theta$ and committed target $X_0+\Delta_e$ satisfy the
+original shifted interval guards. Every transition advances the
+residue by one. Thus $s$ columns return to residue zero and rotate
+by $T\theta=\{\theta+\alpha\}$. The return matrix $B_\theta$ maximizes
+over legal intermediate tracks, with $g_e-\lambda$ charged at entry
+and zero on continuation. The one-step cuts $C_0$ include shifted
+ready endpoints, entry and carry cuts, the seam, and their translates
+for backward reconstruction and delays. A return window includes
+$\bigcup_{0\le i\le s}R^{-i}C_0$, including its terminal fiber.
+Generic itineraries avoid all tested cuts, including both endpoints.
+At singletons use the literal closed guards.
+
+Full generic $L$-support implies a finite entry in each generic
+one-return row and column by using that return first and last.
+It supplies a track on a complete return at each intermediate
+residue of a generic itinerary. Individual tracks outside residue
+zero can have empty rows or columns. The forced residue advance
+precludes full support on an all-residue rectangle when $s>1$.
+Test nonemptiness before the rectangle identities so the scalar
+maxima are defined.
+
+For $t$ virtual columns and $j$ charged entries, the remaining delay
+$d$ of §2 satisfies $t=\sum M_e+d(\mathrm{start})-d(\mathrm{end})$.
+For $N$ returns and $M=\max_e M_e$ this gives
+$$
+\max(0,(sN-M+1)/M)\le j\le sN.
+$$
+Drop a leading forced continuation and finish a charged terminal
+delay at zero further cost and zero further entries. A fragment
+confined to an initial delay realizes the empty physical word.
+Each correction uses at most $M-1$ columns and preserves the recorded
+gain and actual time. A literal path has at most $s-1$ steps before
+its first residue-zero slice and after its last one. Paths with no
+slice or no full return use bounded direct fragments.
+

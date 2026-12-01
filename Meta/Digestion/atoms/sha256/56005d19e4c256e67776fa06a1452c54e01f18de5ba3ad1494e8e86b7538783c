@@ -1,0 +1,32 @@
+## 18. Sources and remaining question
+
+Sections 14–18 continue the variable-positive-advance manuscript
+published in Theory #167. They use its original notation, physical
+comparison, scalar jump proof and actual-time reset reduction.
+
+Theorems 14.1, 14.2 and 15.1 concern three sufficient certificates
+for the literal two-state fixed-toll subclass of [1]. The finite
+frontier computes each bounded-window contribution in arbitrary
+signed strips. Optimizing the cycle and large-span path terms
+over unbounded windows without the separator certificate remains
+open in this argument. Proposition 17.1 concerns the separate
+cycle term and the failure of net displacement to bound actual
+time. It has a field-valued full optimum. The exact algorithm and
+field membership asked for in unrestricted Question 6.1 remain open
+here.
+
+[8] The residue-return and stationary extensions use the independently
+audited proof.txt and audit.txt in the local research directories
+q61-residue-return-synchronization-20261201 and
+q61-nonnegative-cycle-zero-advance-20261201. The latter audit's
+replay.py checks the rank cells, all 16 reset maxima, the tie and
+the original Bob recurrence.
+
+[9] The mixed-direction argument and fixtures use proof.txt and
+audit.txt in q61-signed-mixed-cycle-crossings-20261201. The
+independent audit matches the weighted frontier to exact direct
+enumeration in 800 cases across 160 multigraphs and checks the
+separator fixture through the 20-edge cap. The primary problem is
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Question 6.1.
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+
