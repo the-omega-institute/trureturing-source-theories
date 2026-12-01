@@ -1,0 +1,11 @@
+## 1. Actual supports and the Mellin identity
+
+Let $T:N\to M$ be normal unital completely positive in the Heisenberg direction and let $\Phi=T_*$, so $\Phi\omega=\omega\circ T$. All logarithms are natural. For normal states $\rho,\sigma$ on $M$ let $p,e$ be their supports and let $q,f$ be the supports of $\Phi\rho,\Phi\sigma$ in that order. Use full standard forms $(H_M,J_M)$ and $(H_N,J_N)$ and natural cone vectors $\xi=\xi_\rho$, $\eta=\xi_{\Phi\rho}$, $\zeta=\xi_\sigma$, $\upsilon=\xi_{\Phi\sigma}$. Put
+
+$$
+A=\Delta_{\sigma,\rho},\qquad B=\Delta_{\Phi\sigma,\Phi\rho},
+\qquad P_A=eJ_MpJ_M,\qquad P_B=fJ_NqJ_N.
+$$
+
+The last two projections are the positive spectral projections. The right support is the source support and the left support is the reference support. The relative Tomita operator $S_M$ has graph core $M\xi\oplus\overline{M\xi}^{\,\perp}$, sends $x\xi$ to $p x^*\zeta$, and is zero on that orthogonal complement. Its polar form with the full conjugation is $S_M=J_M A^{1/2}$. The analogous formula holds for $S_N$. In particular the positive spectral compression still uses the original source right support and vector. [Hiai, Definition 12.1 and Proposition 12.3](https://arxiv.org/html/2004.02383#S12.SS1)
+

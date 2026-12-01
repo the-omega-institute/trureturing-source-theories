@@ -1,0 +1,19 @@
+**Proposition 3.2 (A normal reference path with fixed supports and retained reference).** Let $F_j$ be the number projection on $N$ and $\widehat F_j=T(F_j)$ on $M$. Fix $m,v\in(0,1)$ and define $\alpha_k=1/[k(k+1)]$, $\beta_k=2^{-k}$ for $k\ge1$. All states below vanish on off-diagonal number entries. The source hypotheses $\rho_\pm$ have mass $m\alpha_k$ and conditional state $R_\pm\otimes\varphi_A\otimes\varphi_B$ on $k\ge1$, with factors placed in their tensor coordinates. Give both mass $1-m$ and the same faithful conditional state on $s$, for example the two trace states tensored with $\varphi_A,\varphi_B$. Give them zero mass on $t$. The reference $\sigma$ has mass $v\beta_k$ and conditional state $S_{a_*}\otimes\varphi_A\otimes\chi_B$ on $k\ge1$. Give it mass $1-v$ with a fixed faithful conditional state on $t$ and zero mass on $s$.
+
+For $c>0$, set $u_n=m\alpha_n$ and replace $S_{a_*}$ only on block $n$ by $S_{a_n}$, where
+
+$$
+L_n=-\log a_*+\frac{c}{u_n w},\qquad a_n=e^{-L_n}.             \tag{5}
+$$
+
+Call the resulting reference $\sigma_n^{(c)}$. For $c=0$ use the constant path. The outputs obey $\Phi\sigma_n^{(c)}=\Phi\sigma$, and
+$\|\sigma_n^{(c)}-\sigma\|=2v\beta_n(a_*-a_n)\to0$. The actual fixed supports on $M,N$ are
+
+$$
+p=1-\widehat F_t,\quad e=1-\widehat F_s,\qquad
+q=1-F_t,\quad f=1-F_s,\qquad
+\rho_\pm(e)=\Phi\rho_\pm(f)=m.                                \tag{6}
+$$
+
+*Proof.* The diagonal functionals are countable positive norm sums and hence normal states. Each conditional state on an occupied sector is faithful, also after pullback by (4). If a positive operator has zero state value, its compressions on all occupied sectors vanish by faithfulness, and its square root therefore kills their sum. This gives precisely the projections in (6), which are incomparable on each side. The common marginal $I_2/2$ on block $n$ gives equality of the entire retained references. The eigenvalues of $S_{a_n}-S_{a_*}$ are $a_n-a_*$ and three copies of $-(a_n-a_*)/3$, giving the predual norm formula. $\square$
+

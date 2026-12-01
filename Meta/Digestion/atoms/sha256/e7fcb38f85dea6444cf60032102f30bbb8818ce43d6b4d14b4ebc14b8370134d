@@ -1,0 +1,85 @@
+**Theorem 1.1 (Common shift and both boundary measures).** Define, for $s,h>0$,
+
+$$
+\begin{aligned}
+d(s)&=\langle\xi,(A+s)^{-1}\xi\rangle-\langle\eta,(B+s)^{-1}\eta\rangle,\\
+\Lambda(h)&=\langle\eta,\log(B+h)\eta\rangle-\langle\xi,\log(A+h)\xi\rangle,\qquad
+\Lambda=\lim_{h\downarrow 0}\Lambda(h).
+\end{aligned}
+$$
+
+Then $0\le d(s)\le\min(s^{-1},s^{-2})$, $\Lambda(h)=\int_h^\infty d(s)\,ds$ and $\Lambda\in[0,\infty]$. When the retained Araki entropy is finite, $\Lambda=D(\rho\|\sigma)-D(\Phi\rho\|\Phi\sigma)$, including the case of infinite input entropy. Set $\kappa=\Phi\rho(f)-\rho(e)$. Then $\kappa\ge0$ and $s d(s)\to\kappa$ at zero. For $\kappa>0$, $\Lambda(h)=\kappa\log(1/h)+o(\log(1/h))$.
+
+For $\kappa=0$ put $m=\rho(e)=\Phi\rho(f)$ and $\xi_+=P_A\xi$, $\eta_+=P_B\eta$. Write $A_+,B_+$ for the injective restrictions to the positive spectral spaces. Define $V$ on the source core by $V(b\eta)=T(b)\xi$, with zero extension off the cyclic space, and define $V_\sigma$ in the same way for the references. Use the contractions from $P_BH_N$ to $P_AH_M$
+
+$$
+C_0=P_A V|_{P_BH_N},\qquad
+C_1=W|_{P_BH_N},\qquad
+W=(J_MpJ_M)J_M V_\sigma J_N(J_NqJ_N).
+$$
+
+For $j=0,1$ let $U_j y=(C_jy,(I-C_j^*C_j)^{1/2}y)$, an isometry into $P_AH_M\oplus P_BH_N$. Define
+
+$$
+\begin{aligned}
+E_j(t)&=\|(A_+^{-it}\xi_+,0)-U_j B_+^{-it}\eta_+\|^2\\
+&=\|A_+^{-it}\xi_+-C_j B_+^{-it}\eta_+\|^2
+  +\|(I-C_j^*C_j)^{1/2}B_+^{-it}\eta_+\|^2\\
+&=2m-2\operatorname{Re}\langle A_+^{-it}\xi_+,C_j B_+^{-it}\eta_+\rangle .
+\end{aligned}
+$$
+
+Then the identity holds in $[0,\infty]$,
+
+$$
+\Lambda=\int_0^\infty d(s)\,ds
+       =\int_{\mathbb R} w_0(t)E_0(t)\,dt+\int_{\mathbb R} w_1(t)E_1(t)\,dt,
+\qquad
+w_0(t)=\frac{\pi}{\cosh(2\pi t)-1},\quad
+w_1(t)=\frac{\pi}{\cosh(2\pi t)+1}.                       \tag{1}
+$$
+
+Here $\int_{\mathbb R} w_1\,dt=1$ and the value assigned to the weighted lower integrand at the single point zero is immaterial. For $m=0$, $d$ and both energies vanish.
+
+*Proof.* Schwarz gives the two contractions and $V\eta=\xi$, $V^*\xi=\eta$. From $\rho(T(1-q))=0$ we get $pT(1-q)p=0$. If $z=(1-q)b^*$, then $T(z)T(z)^*\le T(zz^*)\le\|b\|^2 T(1-q)$, so $pT(z)=0$. Consequently $S_MV(b\eta)=p V_\sigma S_N(b\eta)$. The two sides vanish on the orthogonal complement of the source cyclic space. Closedness on the core and the polar forms give the domain inclusion and equality
+
+$$
+V\operatorname{Dom}B^{1/2}\subseteq\operatorname{Dom}A^{1/2},
+\qquad A^{1/2}V=WB^{1/2}\quad\text{on }\operatorname{Dom}B^{1/2}.
+$$
+
+The reference contraction sends the reference cyclic space into the corresponding input space. Hence the formula for $W$ sends $P_BH_N$ into $P_AH_M$. The form equality also gives $V\ker B\subseteq\ker A$.
+
+In the full spaces put $a_s=(A+s)^{-1}\xi$ and $b_s=(B+s)^{-1}\eta$ and write $U_C y=(Cy,(I-C^*C)^{1/2}y)$ for either full contraction $C=V,W$. Then
+
+$$
+d(s)=s\|(a_s,0)-U_V b_s\|^2+
+        \|(A^{1/2}a_s,0)-U_W B^{1/2}b_s\|^2.              \tag{2}
+$$
+
+The diagonal terms give the sum of the two resolvent expectations. The cross terms, by the form equality, add to $-2\operatorname{Re}\langle(A+s)a_s,V b_s\rangle=-2\langle\eta,b_s\rangle$. The first moments of the spectral laws at $\xi,\eta$ are $\sigma(p)$ and $\Phi\sigma(q)$, by evaluating the Tomita maps at the units. The bound $d(s)\le s^{-1}$ follows from the first resolvent. The bound $d(s)\le s^{-2}$ follows from replacing the first resolvent expectation by $1/s$ and using the output first moment. Integrating $\log(\lambda+h)=\log h+\int_h^\infty (1/s-1/(\lambda+s))\,ds$ against each spectral law gives the formula for $\Lambda(h)$. The first moments justify both scalar integrals. Each shifted log expectation decreases to its spectral log expectation, with value $-\infty$ allowed, by monotone convergence of $\log(\lambda+1)-\log(\lambda+h)$ for $0<h\le1$. A finite retained entropy therefore gives the stated extended Araki difference.
+
+The atom weights at zero are $1-\rho(e)$ and $1-\Phi\rho(f)$, since $J_MpJ_M\xi=\xi$ and similarly on $N$. Spectral dominated convergence gives $sd(s)\to\kappa$. Integrating the asymptotics near zero gives the logarithmic divergence when $\kappa>0$. When the weights match, $V(I-P_B)\eta$ lies in $\ker A$ and pairs with $\xi$ to give $\|(I-P_B)\eta\|^2$. Equality of the atom weights and contractivity force $V(I-P_B)\eta=(I-P_A)\xi$. Thus $V\eta_+=\xi_+$, and $U_0\eta_+=(\xi_+,0)$. The two terms $(1-m)/s$ cancel in $d(s)$ for every $s$. Formula (2) holds on the positive spaces with $a_s=(A_++s)^{-1}\xi_+$, $b_s=(B_++s)^{-1}\eta_+$ and with $C_0,C_1$ in the isometries. The same expansion proves it using the compressed form equality. For $y\in P_BH_N$ the lower Schwarz correction is
+
+$$
+\|(I-C_0^*C_0)^{1/2}y\|^2
+  =\|y\|^2-\|Vy\|^2+\|(I-P_A)Vy\|^2 .
+$$
+
+The last summand accounts for leakage out of the actual positive spectral space.
+
+For $x=\log s$, set $G_0(x)=s[(a_s,0)-U_0 b_s]$ and $G_1(x)=\sqrt s[(A_+^{1/2}a_s,0)-U_1 B_+^{1/2}b_s]$. Equation (2) gives $\int d(s)\,ds=\|G_0\|_2^2+\|G_1\|_2^2$. For the Fourier convention $\widehat G(t)=\int e^{-itx}G(x)\,dx$, the scalar beta integrals at $\lambda>0$ are
+
+$$
+\begin{aligned}
+\int_0^\infty s^{-it}\left(\frac1{\lambda+s}-\frac1{1+s}\right)ds
+ &=\frac{\pi(\lambda^{-it}-1)}{i\sinh(\pi t)}\quad(t\ne 0),\\
+\int_0^\infty s^{-1/2-it}\frac{\sqrt\lambda}{\lambda+s}\,ds
+ &=\frac{\pi\lambda^{-it}}{\cosh(\pi t)} .
+\end{aligned}
+$$
+
+The first follows by subtracting at $\lambda=1$ in the beta formula and continuing the combined integral to exponent $1-it$. The second uses exponent $1/2-it$. The subtracted term in the first transform cancels by $U_0\eta_+=(\xi_+,0)$. The resulting transforms are the corresponding dilated orbit differences times $\pi/(i\sinh\pi t)$ and $\pi/\cosh\pi t$.
+
+For the extended identity, first truncate in $x$. The first truncated scalar integral is bounded by $4/|t|$ uniformly in $\lambda$ and in the truncation. Integration by parts uses the bound one and total variation at most two for $s/(\lambda+s)-s/(1+s)$ as a function of $x$. The second is bounded by $\pi$ by absolute integration. Spectral dominated convergence and testing against smooth compactly supported functions of $t$ identify the Fourier transforms as distributions off zero on the lower boundary and everywhere on the upper boundary. Both $G_j$ are bounded and tend to zero as $x\to\pm\infty$ by the spectral theorem. At $x\to+\infty$ this uses the lower subtraction. If the candidate lower transform belongs to $L^2$, subtract its inverse $L^2$ transform from $G_0$. After scalar testing the difference is a polynomial, because its Fourier transform is supported at zero. A bounded function tending to zero at both ends cannot differ from a nonzero polynomial by an $L^2$ function, so the difference vanishes. Conversely an $L^2$ function $G_0$ has its Plancherel transform given almost everywhere by the identified function off zero. On the upper boundary the identification already holds on the whole line. Plancherel therefore gives each identity in the extended sense. The factor $1/(2\pi)$ changes the squared multipliers into $w_0$ and $w_1$ in (1). $\square$
+

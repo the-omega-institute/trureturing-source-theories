@@ -1,0 +1,23 @@
+**Proposition 5.1 (Exact finite-cutoff loss and failure of uniqueness of the limit).** On each side let $H_K$ be the number projection retaining $s,t,1,\ldots,K$. Write $\mathcal D_M=M_4\bar\otimes A_0\bar\otimes B_0$ and $\mathcal D_N=M_2\bar\otimes A_0$ for the respective local side algebras. The increasing cutoff algebras have the form $(M_{K+2}\bar\otimes\mathcal D)\oplus\mathcal D$ with $\mathcal D$ the local side algebra. They have normal compatible conditional expectations intertwining (4), and their union is strong* dense in the ambient algebra. Denote by $\Lambda^{(c)}_{n,K}$ the common-shift loss of the actual restricted pair and the stage channel $T$ restricted to the retained cutoff algebra. Then
+
+$$
+\Lambda^{(c)}_{n,K}-\Lambda_*=
+\begin{cases}
+ c+u_n(1-w)\log\big((1-a_*)/(1-a_n)\big), & n\le K,\\
+ m\alpha_{>K}\,[C(\bar a)-C(a_*)], & n>K,
+\end{cases}                                                  \tag{9}
+$$
+
+where $\alpha_{>K}=1/(K+1)$ and $\bar a=(1-b)a_*+ba_n$ with $b=2^{K-n}$ in the second case. Thus $K_n=n$ gives $\Lambda_*+c$ and $K_n=n-1$ gives $\Lambda_*$. For any integer cutoffs $K_n\to\infty$ these are the limits along the corresponding infinite subsequences $n\le K_n$ and $n>K_n$.
+
+*Proof.* Let $\beta_{>K}=\sum_{k>K}\beta_k=2^{-K}$. The expectation keeps $H_K xH_K$ with all its matrix entries, removes the head–tail entries, and takes the normalized diagonal $\beta$-average in the tail. On the tail algebra it acts as
+
+$$
+x\longmapsto I_{\ell^2(k>K)}\otimes
+               \frac{\sum_{k>K}\beta_k x_{kk}}{\beta_{>K}} .
+$$
+
+The weighted slice is normal UCP, and the full map fixes its range and is bimodular over it. The expectations at nested cutoffs compose in either order to the coarser one, because the finer one preserves the coarse tail mean and the coarse range is inside the finer range. Since $H_K x H_K\to x$ strongly*, the union is strong* dense. Intertwining holds on every matrix entry and under the tail slice because $T$ acts on the local coordinates alone. In particular this is a shared chain for a single ambient channel. Both summands remain type III.
+
+The states restrict diagonally across the individual head blocks and the tail. The exact desired reduction is the block calculation of §3.3, also in the full head matrix algebra. The baseline tail has the same conditional states as the baseline head blocks numbered $k\ge1$. The reference output is fixed at each cutoff. If $n\le K$, the changed block is present with its original weight, giving the exact expression (7). If $n>K$, the source tail still has its conditional source matrix $R_+$ and the reference tail has matrix $S_{\bar a}$ by the linear dependence on $a$. The reference weight of block $n$ relative to the tail is $b=\beta_n/\beta_{>K}\le1/2$. Thus $\bar a\in[a_*/2,a_*]$ and the second line of (9) is bounded in absolute value by a constant times $m/(K+1)$ by continuity of $C$. This proves the two limits. The supports for the incomparable pair are the projections in (6) in each cutoff algebra. Its ordinary Araki entropies remain infinite because of the branch outside the reference support. $\square$
+

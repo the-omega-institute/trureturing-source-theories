@@ -1,0 +1,33 @@
+### 3.3 The physical relative operators on the number sectors
+
+For a local side algebra $\mathcal D$, the number representation in standard form is $\mathrm{HS}(\ell^2(J))\otimes H_\mathcal D$. Let $\xi_k$ and $\zeta_\ell$ be unit natural source and reference vectors in occupied conditional blocks with total weights $u_k$ and $v_\ell$. For a matrix unit $e_{\ell k}$ the Tomita graph sends
+
+$$
+e_{\ell k}\otimes\sqrt{u_k}\,x\xi_k
+    \ \longmapsto\ e_{k\ell}\otimes\sqrt{v_\ell}\,x^*\zeta_\ell
+\qquad(u_k,v_\ell>0).
+$$
+
+A zero reference row has zero image, and a zero source column is in the added kernel. Finite matrix corners approximate bounded operators strongly* and give a graph core by the Tomita formula. After conjugation this gives the actual relative operator $(v_\ell/u_k)\Delta_{\sigma_\ell,\rho_k}$ on sector $(\ell,k)$. The source vectors are diagonal. The maps $V$ and $W$ on the diagonal are the normalized local maps by the source and reference core formulas and block bimodularity of $T$. Thus the original right and left supports are used throughout. In particular the common $s$ source branch gives the kernel mass $1-m$ on each side.
+
+On a positive diagonal block of $\rho_+$ with parameter $a$, the normalized input operator has matrix factor $L_{S_a}R_{R_+^{-1}}$ on $\mathrm{HS}(M_4)$, factor $C_B$ on $B_0$, and the ordinary $\varphi_A$ modular operator on $A_0$. Here $L$ and $R$ denote left and right multiplication. The normalized output operator has matrix factor $L_{I_2/2}R_{r_+^{-1}}$ on $\mathrm{HS}(M_2)$ and the same $\varphi_A$ factor. These product formulas follow on elementary Tomita tensors and then by closure. One can first truncate to finite spectral bands in each factor and approximate there by finite sums of tensor vectors. Then approximate each factor in the graph norm of its half power using the individual Tomita cores. Conversely, each bounded observable in the full block algebra is a strong* limit of bounded algebraic tensor approximants. Acting with the approximants on the source vector and with their adjoints on the reference vector gives convergence in the Tomita graph. This identifies the product closure with the actual operator. The ordinary modular law on $A_0$ is $\delta_0$ in the log coordinate at its state vector.
+
+The local matrix comparison maps are those of $T_0$. The lower one is tensored with the identity on $H_{A_0}$ and the isometry that adjoins $\xi_{\varphi_B}$. The upper one adjoins $\xi_{\chi_B}$, by the reference core formula and the standard conjugations. In particular $\varphi_B$ and $\chi_B$ occur in their actual modular orbits.
+
+For use below, put $b=(1-a)/3$. The normalized input matrix law at $\sqrt{R_+}$ has the following atoms, with equal locations combined when necessary.
+
+| $\lambda$ | $8a/3$ | $4a$ | $8b/3$ | $4b$ | $8b$ |
+| --- | --- | --- | --- | --- | --- |
+| mass | $3/16$ | $1/8$ | $3/16$ | $3/8$ | $1/8$ |
+
+Indeed the Hilbert–Schmidt eigenoperators are left reference eigenvectors times adjoints of right source eigenvectors, with masses given by the squared overlaps with $\sqrt{R_+}$. For $\theta=1/2$ the retained matrix law has weights $9/16,7/16$ at $8/9,8/7$. To obtain the physical diagonal log laws, add the common scalar $\log(v_k/u_k)$ on both sides and the independent log law of $C_B$ on the input. Each separate Araki entropy in this example is infinite because its source has mass on the zero spectral part. Additionally the positive-sector contribution to each entropy diverges, since
+
+$$
+\sum_{k\ge1}\alpha_k k=\infty,\qquad
+\sum_{k\ge1}\alpha_k|\log\alpha_k|<\infty,\qquad
+-\log(v\beta_k/(m\alpha_k))=k\log2+\log(m\alpha_k/v).
+$$
+
+The conditional absolute first log moments are uniform at baseline. Changing one block at a fixed $n$ preserves the divergence on the positive spectra because the changed block still has finite absolute log moment.
+
+

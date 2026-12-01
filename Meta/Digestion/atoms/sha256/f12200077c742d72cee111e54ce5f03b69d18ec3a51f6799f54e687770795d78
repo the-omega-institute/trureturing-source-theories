@@ -1,0 +1,14 @@
+**Proposition 6.1 (Helstrom gap for the retained observer).** Give the source hypotheses $\rho_\pm$ equal prior probability. Optimize effects over all of $M$ for the two-interval observer and all of $N$ for the observer of the outputs $\Phi\rho_\pm$. The optimal errors are
+
+$$
+\operatorname{err}_M=\frac12-\frac m8,\qquad
+\operatorname{err}_N=\frac12-\frac{m\theta}{8},\qquad
+\operatorname{err}_N-\operatorname{err}_M=\frac m{16}\quad(\theta=1/2). \tag{10}
+$$
+
+They are also the exact risks at every common cutoff, and the common-support version has $m=1$. A common normal channel reconstructing both outputs as $\nu_\pm$ has average predual error at least $m(1-\theta)/4$.
+
+*Proof.* The normal Jordan decomposition of the state difference gives the optimal error $1/2-\|\omega_+-\omega_-\|/4$, attained by the positive support effect. Here $R_+-R_-=\operatorname{diag}(1/4,0,-1/4,0)$ with trace norm $1/2$. The retained difference is $\theta Z/4$ with trace norm $\theta/2$. Tensoring the common side states preserves the norms because the Jordan parts keep their orthogonal supports. Contributions from disjoint number blocks add, while $s$ is common and $t$ is null for both sources. Thus the two predual norms are $m/2$ and $m\theta/2$. The effects $|00\rangle\langle00|$ and $|0\rangle\langle0|$ on each occupied common number block attain the corresponding positive masses. Those effects are constant across the tail, so they belong to every cutoff and attain the same risks there. Finally use
+$\|\rho_+-\rho_-\|\le\|\rho_+-\nu_+\|+\|\rho_--\nu_-\|+\|\Phi\rho_+-\Phi\rho_-\|$
+by the triangle inequality and predual contractivity of reconstruction. The regulator tuning in §4 is for $\rho_+$, whereas the binary risks use both fixed hypotheses. With plain restriction, $\theta=1$, the loss construction persists and this pair has zero decision gap. $\square$
+
