@@ -1,0 +1,21 @@
+If the row vanishes at N, there are no later exits. Otherwise full
+support gives its exact profile at N. Let w_N be its best adjusted
+weight and B_P=w_N+H(θ_N). For all t≥N the row at track i is exactly
+  B_P−H(θ_t)+p_i(θ_t).
+An exit e from a ready track i=(v,j) with strict sign fixed on its cell
+and boundary destination Q has total adjusted gain
+  B_P−H(θ)+p_i(θ)+g_e−μ−h|j+θ+D_e−z_Q|/2.                 (4)
+The virtual orbit of the seed has dense forward tail because α is
+irrational, and every active track has finite weight on that tail.
+Thus the supremum on an eligible cell is the larger of its two
+one-sided affine endpoint limits. This computes the unrestricted real
+supremum over literal segments exactly. A limiting contact is only a
+limit from the strict side. The actual equality remains NC. Arbitrary
+reset-only edges enter (4) with their own D_e and no virtual delay.
+The maximum of early records and tail candidates is E(P,Q). A finite
+supremum is attained exactly when an early record attains it or some
+maximizing open cell has zero affine slope for its corresponding
+candidate. Each reachable DP entry at each time is a finite maximum.
+
+6. Reset cycles and strict exact value
+

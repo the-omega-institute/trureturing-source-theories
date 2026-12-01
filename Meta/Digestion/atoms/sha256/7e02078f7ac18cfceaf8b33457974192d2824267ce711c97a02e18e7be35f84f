@@ -1,0 +1,9 @@
+The command python3 -B replay.py reproduces replay.log for the four
+single-component cases in §8. The exact replay uses the ordered-field
+arithmetic and offline Bob enumerator of [2]. It tests breakpoints,
+means, jump classes, reset suprema and the strict-cycle duration caps.
+Section 13 records the independent comparisons and the additional
+acyclic and pointwise checks.
+
+10. Detecting a pointwise certificate at the unknown mean
+

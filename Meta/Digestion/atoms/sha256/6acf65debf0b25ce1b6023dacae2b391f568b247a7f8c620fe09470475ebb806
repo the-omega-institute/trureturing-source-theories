@@ -1,0 +1,11 @@
+Each physical spatial step gains at most 2, giving V_n≤2n
+from the original initial scores. From the exact physical start
+z=1/2, legal unit loops stay NC indefinitely along the irrational
+orbit with gain 2 per edge. The terminal-minimum correction is
+at most 1/4, giving V_n≥2n−1/4 and V=μ=2. One can also take a
+legal crossing of advance two and follow the orbit from the new
+vertex. This is the independent two-vertex construction in
+[6], with its literal contacts retained by §2.
+
+12. Independent checks of literal crossings and a strict value
+

@@ -1,0 +1,15 @@
+For an internal strip in §7, define F_n using internal virtual
+paths with exactly n entries and arbitrary active endpoints.
+Their lengths are at most Mn+M−1 by (1). Full support supplies
+every count n, and splitting just after the nth entry proves
+subadditivity. The upper bound and generic tight paths give
+the same sign test by (1), since a bounded endpoint offset has
+no effect on the limiting rate. Apply the affine solve to the
+supplied L_i of each component and use μ=max_i μ_i. Critical
+components use their profiles at μ and subcritical ones use
+(5). The full literal head, guarded blocks and tail optimization
+are those proved in §7. This proves the ordered extension with
+pointwise certificates at the separately recovered prices. [5]
+
+11. Two primitive isolated-price games
+

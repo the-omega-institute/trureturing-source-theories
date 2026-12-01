@@ -1,0 +1,20 @@
+For each nonempty family fix a witness of excess E_0, early or late.
+A computable upper bound for any tail is C−∑_i δ_i n_i, where C
+bounds the head, the bounded crossing and exit charges and the
+internal constants, and the sum runs over subcritical durations in
+virtual columns. Thus a tail that can match E_0 has total subcritical
+duration at most floor((C−E_0)/min_i δ_i) if there are subcritical
+components. Keep the witness even when the bound excludes all tail
+candidates. In the second pass fix subcritical lengths within that
+finite bound, keeping critical short runs fixed and critical long
+runs flexible. Refine the boxes by pulling back the weight cuts of
+fixed products and critical endpoint functions. The objective on
+each box is affine over K, and density gives its supremum as the
+largest corner value of the affine extension. It is attained on the
+open box exactly if the objective is constant. Compare these results
+with early exits, entirely fixed chains and the retained witness.
+This gives E(P,Q) and its attainment, and §6 then applies with the
+duration cap in actual edges.
+
+8. Primitive mixed-advance fixtures and obstruction
+
