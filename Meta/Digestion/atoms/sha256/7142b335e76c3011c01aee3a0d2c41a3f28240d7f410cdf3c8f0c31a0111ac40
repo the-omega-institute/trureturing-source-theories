@@ -1,0 +1,17 @@
+**Proposition 1.1 (exact Gibbs quadratic coefficient).** If $A>0$ and $\operatorname{Tr}A^3=1$, then for every Hermitian $V$,
+
+$$
+\frac12D^2\operatorname{Ent}_A(A)[V,V]
+=\frac32P_A(V)-\frac92(\operatorname{Tr}A^2V)^2 .
+$$
+
+Proof. In the powered-density variable $U=X^3$, the differential of $\operatorname{Tr}U(\log U-\log A^3)-s\log s$, $s=\operatorname{Tr}U$, vanishes at $U=A^3$. Its Hessian on a variation $W$ is $\operatorname{Tr}(W D\log(A^3)[W])-(\operatorname{Tr}W)^2$. For $W=A^2V+AVA+VA^2$, its entry multiplier is $x^2+xz+z^2$ in the $A$ basis, its trace is $3\operatorname{Tr}A^2V$, and $\ell(x^3,z^3)=3\ell(x,z)/(x^2+xz+z^2)$. Substitution proves the formula. Under Gibbs centering $\operatorname{Tr}A^2V=0$, the coefficient is precisely $(3/2)P_A(V)$. $\square$
+
+For the rest of the matrix comparison take $A>0$, $\operatorname{Tr}A^3=1$, and let $P_i$ be the spectral projection of $\log A$ on $[i,i+1)$ for $i\in\mathbb Z$. For a Hermitian base perturbation $H_0$ set
+
+$$
+h_d=\sup_i\|P_{i+d}H_0P_i\|,
+\qquad U_d=(1+|d|)^{1/2},
+\qquad m=\sum_d U_d h_d .
+$$
+

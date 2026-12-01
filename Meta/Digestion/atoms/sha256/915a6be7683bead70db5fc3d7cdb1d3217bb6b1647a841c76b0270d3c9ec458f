@@ -1,0 +1,14 @@
+**Corollary 3.1 (physical cubic transverse remainder).** Let $X_0=I+H_0$ and $X=I+H$ be the two physical endpoints, and suppose $\tau=\max(\|H_0\|,\|H\|)\le1/8$ and $m\le1/4$ for the logarithmic bands of $A$ and base $H_0$ in §1. Suppose $Z=X-X_0$ is Hermitian with Wick degrees at least two. Set $\Gamma=\sum_j\|[J_j,H_0]\|^2$, $\eta=2/(1+e^{\beta/2})$, and let $E_3^{(2)}(Z)$ be the coefficient of $u^2$ in $E_3(I+uZ)$. Then for an absolute $C$,
+
+$$
+R_{\Delta_3}(X,X_0)\ge
+\left[\frac{\eta}{2}-\tau-\sqrt{2\Gamma}-C(m+\tau)\right] E_3^{(2)}(Z).
+\tag{5}
+$$
+
+In particular the remainder is strictly positive for $Z\ne0$ whenever the bracket is positive.
+
+Proof. With $Y=GZG$, Wick centering gives $\operatorname{Tr}A^2Y=\operatorname{Tr}DZ=0$. The weighted Bohr gap bounds the quadratic deficit below by $\eta(\ell-1)/\ell$ times the Gibbs quadratic energy on degree $\ell$ and absolute charge $v\le\ell\beta$. Summing the orthogonal degree and charge components for $\ell\ge2$ yields $\alpha_3(\beta)(3/2)P_A(Y)\le (1-\eta/2)E_3^{(2)}(Z)$. This energy form is positive for a nonzero transverse $Z$. For these endpoints the physical cubic energy bound gives $R_{E_3}(X,X_0)\ge(1-\tau-\sqrt{2\Gamma})E_3^{(2)}(Z)$. Applying Theorem 1.2 in the cubic sandwich and subtracting yields (5). $\square$ [Theorem 24.1 in the Wu companion](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#241-occupation-convention-and-the-weighted-bohr-gap) · [Proposition 28.5 in the Wu companion](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#28-conjugate-exponent-gibbs-neighborhoods-and-cubic-high-charge-obstructions)
+
+The example of §2 at $\varepsilon_n=c_0/\sqrt n$ has $m=O_\beta(c_0)$ and $\Gamma\le 4n\varepsilon_n^2=4c_0^2$ by $\|J_j\|=1$. On the extreme block every fixed real $r\ne0$ gives $\|A_n^r H_{0,n}A_n^{-r}\|=\varepsilon_n e^{|r|\Lambda}\to\infty$. For $|u|\le c_0$ along $X=X_0+uZ_n$ we have $\tau\le2c_0$. Choosing $c_0$ small at fixed $\beta$ makes (5) strict whenever $u\ne0$, even with divergent real modular similarity norms.
+

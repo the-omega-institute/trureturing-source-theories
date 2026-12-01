@@ -1,0 +1,4 @@
+## 4. Proof provenance and remaining scope
+
+The band proof is derived from `wu-cubic-logarithmic-band-remainder.txt` at SHA-256 `581c6933ecc758efa24ccaa119204f902ae304fa1cdf6aabb9f188cef0a06106`. The independent Codex derivation is recorded in `wu-logarithmic-band-audit-20261201/audit.txt`, and the independent GPT-6 Pro derivation in `wu-cubic-log-band-oracle-review.txt`. Both verified the band and reference-change estimates and the true entropy obstruction. The Codex audit also rederived the signed-spin energy and gap inputs, while the Pro audit gave the physical implication conditional on those inputs. Here the published energy and gap theorems supply them. Wu v1 is the source for the entropy, physical generator, sharp coefficient and original open statements. The square-root estimates and threshold are ordinary mathematical results of this companion. [Wu v1](https://arxiv.org/abs/2610.33686v1)
+

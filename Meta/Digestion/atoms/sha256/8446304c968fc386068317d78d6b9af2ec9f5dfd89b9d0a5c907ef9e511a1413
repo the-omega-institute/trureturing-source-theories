@@ -1,0 +1,17 @@
+## 1. Cubic entropy and the logarithmic bands
+
+Use finite-dimensional complex Hilbert spaces, the ordinary trace, the operator norm $\|\cdot\|$ and the Hilbert–Schmidt norm $\|\cdot\|_2$. For each positive definite reference $B$ let $s_X=\operatorname{Tr}X^3$ and define, for $X>0$,
+
+$$
+\operatorname{Ent}_B(X)=
+\operatorname{Tr}X^3\bigl(\log X^3-\log(B^3/s_B)\bigr)-s_X\log s_X.
+$$
+
+For a differentiable functional $F$ write its Bregman remainder as $R_F(N,M)=F(N)-F(M)-DF(M)[N-M]$. For eigenvalues $b_r$ of $B$ and a Hermitian matrix $V$ written in a $B$-eigenbasis, put
+
+$$
+\ell(x,z)=\int_0^\infty\frac{dt}{(x+t)(z+t)}=\log[x,z],
+\qquad
+P_B(V)=\sum_{r,j}(b_r^2+b_rb_j+b_j^2)\ell(b_r,b_j)|V_{rj}|^2.
+$$
+
