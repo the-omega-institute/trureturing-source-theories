@@ -1,0 +1,4 @@
+## 32. Uniform cubic Gibbs neighborhoods with bounded Lovász theta or first-chaos norm ratio
+
+The support bound in Theorem 31.1 can be replaced by a bound on the Lovász theta of the active anticommutation graph or on the norm ratio of the actual first chaos. The comparison uses a degree-two observable with the same first chaos as the given perturbation. Its fourth-order deficit and its derivative in higher degrees can both be controlled when the active odds differ.
+

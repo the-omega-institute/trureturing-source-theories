@@ -1,0 +1,43 @@
+**Lemma 32.4 (Bohr-band similarity at arbitrary frequencies).** Let $A>0$ be a finite matrix and let $R$ be any complex matrix with entries supported on $|\log a_i-\log a_j|\le B_0$ in an $A$-eigenbasis. Then for real $s$,
+
+$$
+\|A^sRA^{-s}\|\le e^{B_0|s|}\|R\|.
+\tag{32.7}
+$$
+
+Proof. For unit vectors $\xi,\zeta$, the matrix coefficient $f(z)=\langle \xi,A^{iz} R A^{-iz}\zeta\rangle$ is a finite sum of $e^{i\omega z}$ with $|\omega|\le B_0$. Its real-axis modulus is at most $\|R\|$. In the upper half-plane $e^{iB_0z}f(z)$ has only nonnegative frequencies and is bounded there by the sum of the absolute coefficients of the finite sum. For $\epsilon>0$, divide this shifted sum by $1-i\epsilon z$. On the real axis the denominator has modulus at least one, and on upper semicircles its modulus is at least $\epsilon|z|$, since $|1-i\epsilon z|^2=1+2\epsilon\operatorname{Im}z+\epsilon^2|z|^2$. Apply the maximum principle on these half-disks, let the radius tend to infinity and then let $\epsilon$ tend to zero. This gives $|f(z)|\le e^{B_0\operatorname{Im}z}\|R\|$ for $\operatorname{Im}z\ge0$. In the lower half-plane use $e^{-iB_0z}$ and $1+i\epsilon z$. Evaluate at $z=-is$ and take the supremum over the vectors. The norm bound is independent of the number and spacing of frequencies. This extends the similarity step used in Theorem 28.2 to complex matrices on the analytic path. $\square$
+
+For general actual odds and any real $\kappa$ use the homogeneous degree-two correction in the first-chaos amplitudes
+
+$$
+W_{b,\kappa}(V)=\tfrac12(V^2-mI)
+   +\kappa\left(\tfrac12[P,P^\ast]+\sum_i(\tfrac12-q_i)w_i I\right).
+\tag{32.8}
+$$
+
+When $\kappa=\kappa_\beta$ this reduces to (32.4) at saturation. When $\kappa=0$ it gives the correction that will be used for small caps. At the actual odds the occupation part is $\kappa\sum_i w_i(N_i-q_iI)$. The other terms are $V_iV_j$ at positive signs and the exchange term of Lemma 32.2 with $\kappa$ at negative signs. Each has degree two and Gibbs mean zero. The log $D$ charges of $V_i$ are $\pm b_i$. The products on positive pairs have charges $\pm b_i\pm b_j$, those on negative pairs have charges $\pm(b_i-b_j)$, and the occupations have charge zero. Thus the comparison path and its image under $L$ have absolute $\log A$ charges at most $B_0=2\beta/3$ in (32.7).
+
+For $m>0$ set $t=\sqrt m$, $U=V/t$, $u_i=v_i/t$, $W=W_{b,\kappa}(U)$ and $H(z)=zU+z^2W$. If $\|U\|\le K$, the common occupation phase at $\pi/2$ takes $U$ to $U'=iP_U-iP_U^\ast$, where $`P_U=\sum_i u_i C_i^\ast=(U-iU')/2`$. Thus $\|P_U\|\le K$ and
+
+$$
+\|W\|\le C_W:=\tfrac12(K^2+1)+|\kappa|(K^2+\tfrac12).
+\tag{32.9}
+$$
+
+The actual corrected jumps are $J_j=C_j\prod_{i:\,\varepsilon_{ij}=-1}(I-2N_i)$. Each $J_j$ commutes with the letters of the other modes. The commutator with its own creation letter is a unitary parity product. In particular $\|[J_j,U]\|=\|[J_j,P_U]\|=|u_j|$ and $`[J_j,P_U^\ast]=0`$. The commutator product rule in (32.8) gives $\|[J_j,W]\|\le(1+|\kappa|)K|u_j|$. For Hermitian $H_0$ write
+
+$$
+\Gamma(H_0)=\sum_j\bigl(p_j[J_j,H_0]^\ast[J_j,H_0]
+                     +q_j[J_j^\ast,H_0]^\ast[J_j^\ast,H_0]\bigr).
+$$
+
+For real $t$, the adjoint jumps have the same commutator norms on $H(t)$ as the lowering jumps. Since $\sum_j|u_j|^2=1$ and $p_j+q_j=1$,
+
+$$
+\|H(t)\|\le K|t|+C_Wt^2,\qquad
+\|\Gamma(H(t))\|^{1/2}\le |t|+(1+|\kappa|)Kt^2.
+\tag{32.10}
+$$
+
+In addition the scalar sum $\sum_j\|[J_j,H(t)]\|^2$ is at most the square of the right side of (32.10).
+

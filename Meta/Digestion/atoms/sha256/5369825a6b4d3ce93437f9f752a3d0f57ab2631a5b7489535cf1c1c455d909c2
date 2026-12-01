@@ -1,0 +1,62 @@
+**Lemma 32.2 (stationary correction at the cap).** Let $\beta>0$ and suppose that every active log odds parameter of $V$ equals $\beta$. On the transverse space the unique minimizer of
+
+$$
+Q_b(W,W)+3T_b(V,V,W)+R_b(V,V,V,V)
+$$
+
+and the corresponding minimum are
+
+$$
+\begin{aligned}
+W_{\rm cap}(V)&=\tfrac12(V^2-mI)
+   +\kappa_\beta\bigl(\tfrac12[P,P^\ast]+(\tfrac12-q_\beta)mI\bigr),
+\qquad q_\beta=\frac{e^\beta}{1+e^\beta},\\
+a_\beta\Phi(V)&=a_\beta\left(\sum_i w_i^2+
+                     2\!\sum_{i<j:\,\varepsilon_{ij}=-1} w_iw_j\right).
+\end{aligned}
+\tag{32.4}
+$$
+
+Here $\kappa_\beta$ and $a_\beta>0$ are continuous on $0<\beta<\infty$. The stationarity identity $2Q_b(W_{\rm cap}(V),Z)+3T_b(V,V,Z)=0$ holds for every transverse $Z$, with all actual spectator odds and signs.
+
+Proof. The transverse gap of Theorem 24.1 gives a positive definite quadratic form in $W$. Localization and the independent phase flips restrict $T_b(V_i,V_i,Z)$ to the centered occupation line at $i$, and $T_b(V_i,V_j,Z)$ for $i\ne j$ to the sector with one flip at each of $i,j$. The transverse quadratic form separates these sectors by Wick orthogonality, including at coincident charges. Thus the one-mode and two-mode minimizers determine the correction. Independent phases allow only $w_i^2$ and $w_iw_j$ in the resulting quartic, whose coefficients also come from those subsystems.
+
+For the saturated one-mode computation, put $c=e^{\beta/3}$, $B_c=(c-1)(c^2-1)$ and $k_c=(9/4)/(1+c^3)$. Divide the two eigenvalues of the embedded observable by the smaller eigenvalue, so that they are $1,y$. Let $z$ be the empty-state probability of the eigenvector for $y$ and let $u=y-c$. In this scale the energy and mass-normalized entropy are
+
+$$
+\begin{aligned}
+&k_c\bigl[z(1-z)(1+y^3)B_c+(1-z)^2(y^2-c^2)(y-c)
+       +z^2(c^2y^2-1)(cy-1)\bigr],\\
+&(1+y^3)D_{\rm Bern}\bigl(y^3/(1+y^3)\,\|\,c^3/(1+c^3)\bigr)
+        +\beta z(y^3-1),
+\end{aligned}
+$$
+
+where $D_{\rm Bern}$ is the relative entropy of Bernoulli probability vectors. These follow by evaluating the paired cubic energy of §28 in the two eigenvectors and by taking the trace of the log reference at the corresponding occupations. The Gibbs point has $(u,z)=(0,0)$. The linear term in $u$ vanishes at equilibrium and the linear term in $z$ cancels at $\alpha_3(\beta)=k_c(1+c^3)B_c/[\beta(c^3-1)]$. The quadratic part in $(u,z)$ is $d_2u^2+d_1uz+c_2z^2$, with
+
+$$
+d_2=k_c c\left(2-\frac{3B_c}{2\log(c)(c^3-1)}\right),
+\qquad d_1=-\frac{6k_c c^2B_c}{c^3-1},
+\qquad c_2=k_c B_c(c+c^2).
+$$
+
+To see positivity, put $x=\log(c)/2$, $s_j=\sinh(jx)$ for $j=1,2,3$. Then $B_c/(c^3-1)=2s_1s_2/s_3$ and $s_1s_2/s_3=1/(\coth x+\coth(2x))<2x/3$. This gives $d_2>0$. Substitution shows $c_2>d_1^2/(4d_2)$ is equivalent to
+
+$$
+2>\frac{3s_1s_2}{2xs_3}+\frac{9s_1s_2}{2s_3^2\cosh x}.
+$$
+
+The first term is less than one by the coth bound. The increase of $\sinh y/y$ for $y>0$ gives both $s_3>3s_1$ and $s_3>(3/2)s_2$, making the second term strictly less than one as well. For the path $I+tV_i+t^2\kappa w_i(N_i-q_\beta I)$ the $t^2$ coefficients of $z$ and $u$ are $cw_i/(c-1)^2$ and $cw_i(\kappa+(1+c)/(c-1))$. In the root Gibbs scale $\operatorname{diag}(1,c)$, the off-diagonal entry is $t\sqrt c\,v_i$ up to conjugation. Its eigenvalue shifts are $\mp cw_i/(c-1)$ at order two before the occupation shift. Taking the eigenvalue ratio gives the stated coefficient of $u$. Undoing the rescaling in the cubic deficit multiplies its fourth coefficient by $1/(1+c^3)$. Completing the square gives
+
+$$
+\kappa_\beta=-\frac{1+c}{c-1}-\frac{d_1}{2d_2(c-1)^2},
+\qquad
+a_\beta=\frac{1}{1+c^3}\left(\frac{c}{(c-1)^2}\right)^2
+           \left(c_2-\frac{d_1^2}{4d_2}\right)>0 .
+\tag{32.5}
+$$
+
+For a positive-sign pair, the product of the two one-mode corrected curves solves the second-order stationary equation. Each one-mode differential vanishes through order two on the occupation line by (32.5), on the coherence plane by cap nullity and phase parity, and on the scalar line by cubic homogeneity. The full product derivative identity from §31 therefore gives stationarity at order two against all pair directions. The order-two cross term is $V_iV_j$. The product deficit is the sum of each individual deficit times the other factor's cubic mass, so its fourth coefficient is $a_\beta(w_i^2+w_j^2)$. The higher terms of the product path leave this coefficient unchanged since $Q_b(V,\cdot)=0$ on centered directions at saturation.
+
+For a negative-sign pair the passive $U(2)$ action preserves the equal-cap Gibbs state and $L$, as in §26. In the two-mode algebra the corrected jumps are the literal jumps times minus the total parity, so the equal-rate jump sums are invariant under this action. Rotation to one letter gives the quartic $a_\beta(w_i+w_j)^2$. Rotating the occupation correction back supplies the exchange term $`\kappa_\beta(v_i\overline{v_j}C_i^\ast C_j+v_j\overline{v_i}C_j^\ast C_i)`$. The square in (32.4) supplies the positive-sign products and the commutator supplies the negative-sign exchange and the diagonal occupations. The sum is centered and of degree two. This proves the formula and its stationarity after lifting to the full system. $\square$
+

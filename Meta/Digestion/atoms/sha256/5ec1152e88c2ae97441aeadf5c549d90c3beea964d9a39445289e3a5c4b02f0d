@@ -1,0 +1,30 @@
+### 32.1. The cubic chart and quadratic detuning
+
+Use the physical signed-spin realization of §24 at $s=3$. For the actual log odds $0\le b_i\le\beta$, write $p_i=(1+e^{b_i})^{-1}$, $q_i=1-p_i$ and $D=\bigotimes_i\operatorname{diag}(p_i,q_i)$. Put $A=D^{1/3}$, $G=A^{1/2}$, $M=GXG$ and $T=\operatorname{Tr}M^3$. With $L$ the positive Wick degree generator, the deficit in this section is
+
+$$
+\begin{aligned}
+E_3(X)&=\tfrac98\operatorname{Tr}(M^2G L(X)G),\\
+\operatorname{Ent}_3(X)&=3\operatorname{Tr}M^3(\log M-\log A)-T\log T,\\
+\Delta_{3,\beta}(X)&=E_3(X)-\alpha_3(\beta)\operatorname{Ent}_3(X),\\
+g_3(b)&=\tfrac{b}{18}\bigl(\coth(b/6)+\coth(b/3)\bigr),
+\qquad \alpha_3(\beta)=\tfrac1{4g_3(\beta)},\qquad g_3(0)=\tfrac12 .
+\end{aligned}
+\tag{32.1}
+$$
+
+The coefficient uses the cap $\beta$ even if all actual log odds are below it. Write $E_2$ and $\operatorname{Ent}_2$ for the coefficients of $h^2$ in the energy and entropy at $I+hZ$. Let $Q_b,T_b,R_b$ be the symmetric Taylor forms of orders two through four for the deficit in the actual chart, with factorials included and the cap suppressed in the notation. The value and first derivative at $I$ vanish. We use $D\Delta_{3,\beta}(X)[Z]$ for the differential in direction $Z$. The transverse space consists of the Hermitian Wick degrees at least two. The norm $\|\cdot\|$ is the operator norm, and $\|Z\|_D=\|D^{1/4}ZD^{1/4}\|_2$ is the Gibbs KMS norm. By (24.2), the multiplier of $E_2$ on degree $d$ and absolute $\log D$ charge $v$ is $(9/4)d\cosh(v/6)$ in squared KMS norm. [Wu v1, (3.54)–(3.55)][wu]
+
+Use the normalized lowering letters $C_i$ of §24 (there denoted $U_i$), with $`N_i=C_i^\ast C_i`$. For a first chaos $V$, set
+
+$$
+V_i=v_i C_i^\ast+\overline{v_i}C_i,\qquad
+V=\sum_i V_i,\qquad P=\sum_i v_i C_i^\ast,\qquad
+w_i=|v_i|^2,\qquad m=\operatorname{Tr}DV^2=\sum_i w_i.
+\tag{32.2}
+$$
+
+The active modes are the indices with $w_i>0$. Write $\varepsilon_{ij}$ for the exchange sign of two distinct modes. The graph $G_V$ has the active modes as vertices and an edge for each negative exchange sign.
+
+The value and derivative localization from §31 apply at every odds vector. In the signed occupation realization a reordering carries a diagonal factor $(-1)^{\sum n_i n_j}$ over the inverted negative pairs. This puts the chosen literal subsystem in its own tensor factor, and the Gibbs marginal keeps exactly the Wick words supported there. For an embedded base in that subsystem, the values of the energy and entropy reduce to the subsystem values. In their first differentials the spectator root eigenvalue $a$ on each diagonal spectator block contributes $a^3$. For the energy this follows from the embedded generator and its adjoint factorization in (31.1). For entropy, the differential of the cube is paired with $3(\log M-\log A)-(\log T)I$, in which the spectator logarithms cancel. The weights $a^3$ give the Gibbs marginal of the arbitrary direction. Differentiating this identity at equilibrium and polarizing localizes Taylor forms with one arbitrary direction. Lifting a subsystem direction also preserves its $E_2$ norm. Independent occupation phases preserve the deficit, the degree and the Gibbs pairings.
+

@@ -1,0 +1,35 @@
+### 32.5. The physical comparison and the uniform neighborhood
+
+The bounded-Bohr clause of Proposition 29.2 supplies the entropy remainder at the real base $X_*=I+H(t)$. Its weighted estimates use (32.7) with band $B_0$ on $H(t)$ and with band $jB_0$ on the $j$-th log term of (32.12), since the resolvent factors have charge zero and matrix multiplication adds charges. The similarity factors at exponent $1/2$ are $k=e^{B_0/2}$ and $k^j$. In particular, that clause applies with $B_0=2\beta/3$, including zero, and with arbitrary $\log D$ charges for the direction. The logarithmic-band companion also gives an alternative entropy comparison and transverse remainder. Its unit-width bands of $\log A$ have block displacement $|d|\le\lceil B_0\rceil+1$ on this base, so its square-root weighted sum is bounded by
+
+$$
+\|H(t)\|\sum_{|d|\le\lceil B_0\rceil+1}\sqrt{1+|d|}.
+$$
+
+The commutator sum in its Corollary 3.1 is controlled by (32.10). We use Proposition 29.2 for the explicit bounded-Bohr coefficient below. [Cubic logarithmic-band companion, Theorem 1.2 and Corollary 3.1](WU_CUBIC_LOGARITHMIC_BANDS.md) · [PR #141](https://github.com/the-omega-institute/trureturing-source-theories/pull/141)
+
+For $X=I+H$ on the Gibbs-mean-one slice use $V$ equal to the whole first chaos of $H$ and $X_*=I+V+W_{b,\kappa}(V)$. Write $e=\|H\|$, $H_*=X_*-I$, $Z=X-X_*$ and $\tau=\max(\|H_*\|,\|H\|)$. The difference $Z$ is transverse. Wick orthogonality in the Gibbs trace gives $m\le\operatorname{Tr}DH^2\le e^2$, so $t=\sqrt m\le e$. For $e\le1$, (32.10) gives $\tau\le (1+K+C_W)e$ and $\|\Gamma(H_*)\|^{1/2}\le (1+(1+|\kappa|)K)e$. At $V=0$ set $X_*=I$. All endpoints are positive when $e$ is small enough.
+
+For a functional $F$ write $R_F(X,X_*)=F(X)-F(X_*)-DF(X_*)[Z]$. Proposition 29.2 gives $R_{\operatorname{Ent}_3}\le[1+(174+18k)\tau]\operatorname{Ent}_2(Z)$ for $\tau\le\min(1/8,1/(4k))$. Here $\operatorname{Tr}A^2 GZG=\operatorname{Tr}DZ=0$, so the quadratic form there is exactly the centered mass-normalized coefficient.
+
+In the paired cubic energy proof of Proposition 28.5, keep the commutator squares inside the trace. In its notation put $Y=GZG$, $B_j=[J_j,H_*]$, $c_j=e^{b_j/3}$ and $k_j=(9/4)p_j$. The pure quadratic term is bounded below by $(1-\tau)E_2(Z)$. For the cross term apply Cauchy–Schwarz before taking norms of $B_j$. The first squared sum is $E_2(Z)$ as in Proposition 28.5. The other squared sum is
+
+$$
+\sum_j k_j\bigl(c_j^3\|B_j^\ast GY\|_2^2+\|B_j GY\|_2^2\bigr)
+=\tfrac94\operatorname{Tr}YG\Gamma(H_*)GY
+\le\tfrac94\|\Gamma(H_*)\|\operatorname{Tr}AY^2 .
+$$
+
+The equality uses $p_j c_j^3=q_j$ and $[J_j^\ast,H_*]=-B_j^\ast$, each at the actual odds. The transverse degree bound in (24.2) gives $E_2(Z)\ge(9/2)\operatorname{Tr}AY^2$. The twice-real cross term therefore costs at most $\sqrt{2\|\Gamma(H_*)\|}E_2(Z)$. Finally Theorem 24.1 gives $\alpha_3(\beta)\operatorname{Ent}_2(Z)\le(1-\eta/2)E_2(Z)$ with $\eta=2/(1+e^{\beta/2})$, since degree $d\ge2$ has relative gap at least $\eta(d-1)/d$. Combining the two remainders gives
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(X)\ \ge\ &\Delta_{3,\beta}(X_*)+
+ D\Delta_{3,\beta}(X_*)[Z]\\
+&+\bigl[\eta/2-(175+18k)\tau-\sqrt{2\|\Gamma(H_*)\|}\bigr]E_2(Z).
+\end{aligned}
+\tag{32.15}
+$$
+
+By (32.10), in a sufficiently small relative ball the bracket is at least $\eta/4$. The size of this ball, and the bounds in Lemma 32.5, can be chosen jointly under bounds on $\beta,K,|\kappa|$.
+

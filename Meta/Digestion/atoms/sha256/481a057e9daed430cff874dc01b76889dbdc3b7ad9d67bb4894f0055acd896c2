@@ -1,0 +1,27 @@
+**Lemma 32.3 (graph and directionwise quartic bounds).** For $m>0$ use the Lovász theta convention
+
+$$
+\vartheta(G)=\max\left\{\sum_{i,j}Z_{ij}\ \middle|\ 
+ Z=Z^{\mathsf T}\succeq0,\ \operatorname{Tr}Z=1,\ Z_{ij}=0\ \text{on edges}\right\}.
+$$
+
+Then $\|V\|^2\le\vartheta(G_V)m$ and $\Phi(V)\ge m^2/\vartheta(G_V)$. Alternatively, given $K\ge1$ and $\|V\|\le K\sqrt m$, choose an integer $r\ge2$ with $(2r-1)!!>2K^{2r}$. Then
+
+$$
+\Phi(V)\ge\frac{m^2}{4\binom{r}{2}}.
+\tag{32.6}
+$$
+
+Both bounds concern the actual signed letters and complex amplitudes and are independent of the odds.
+
+Proof. Each active $F_i=V_i/\sqrt{w_i}$ is a Hermitian involution. For any unit vector $\psi$, the real Gram matrix of $F_i\psi$ has diagonal one and vanishes at negative edges. Weighting by $\operatorname{diag}(\sqrt{w_i/m})$ on both sides gives a feasible matrix with objective $\|V\psi\|^2/m$. For $x_i=w_i/m$, the quartic divided by $m^2$ is $1-2\sum_{i<j:\,\varepsilon_{ij}=1}x_ix_j$. The maximum of the commuting edge sum on the probability simplex is $(1-1/k)/2$ for the largest commuting clique size $k$. Indeed, a maximizer of minimum support cannot assign positive mass to two nonadjacent vertices in the commuting graph, since redistribution of their joint mass is affine and a maximizing endpoint reduces the support. On a clique the formula follows from Cauchy–Schwarz, with equality for uniform mass on a largest clique. That clique is independent in $G_V$ and its uniform rank-one SDP witness gives $k\le\vartheta(G_V)$.
+
+For the directionwise bound normalize $m=1$ and write $\sigma=\Phi(V)$. Two independent draws with law $(w_i)$ repeat a label or anticommute with probability $\sigma$. For each pairing of $2r$ positions, put an independently drawn label in both positions of each pair. By the union bound, the weight of assignments with distinct pairwise commuting labels is at least $1-\binom r2\sigma$. Such a word in the $F_i$ has ordinary normalized trace one and is counted in a unique pairing. Words with odd multiplicity of any label flip that occupation bit and have trace zero. Other words reduce by exchanges to $\pm I$ and have a compatible pairing. The sum of bad assignment weights over pairings bounds the absolute negative contribution. The ordinary normalized trace $\operatorname{tr}$ therefore satisfies
+
+$$
+K^{2r}\ge\operatorname{tr}V^{2r}
+\ge (2r-1)!!\left(1-2\binom r2\sigma\right).
+$$
+
+The choice of $r$ gives (32.6), and homogeneity gives the claim for general $m$. $\square$
+

@@ -1,0 +1,23 @@
+**Lemma 32.6 (quartic and dual derivative under detuning).** Fix $\beta>0$, take $\kappa=\kappa_\beta$ in (32.8), and put $x_i=|u_i|^2$ and $\delta_b=\sum_i(\beta-b_i)x_i$ for normalized $U$ with $\sum_i x_i=1$. Then
+
+$$
+|G_b(U)-a_\beta\Phi(U)|\le C\delta_b,\qquad
+|F_b(Z)|\le C\sqrt{\delta_b}\sqrt{E_2(Z)}
+\tag{32.13}
+$$
+
+for every transverse $Z$. The constants can be chosen jointly on $0<\beta_0\le\beta\le B<\infty$.
+
+Proof. By phases, $G_b$ is a homogeneous quartic with monomials $x_i^2$ and $x_ix_j$. On setting all other amplitudes to zero, (32.8) reduces to the corresponding subsystem correction, with its own Gibbs centering. Localization gives the one-mode coefficient from that mode and the pair coefficient from the two-mode quartic after subtracting its two one-mode terms. The local matrix dimension is at most four. The Gibbs roots stay uniformly positive on the odds intervals or squares. In these local systems the Gibbs matrices and the centered occupation coordinates depend smoothly on the odds, and the positive matrix logarithm and scalar mass logarithm are smooth in a common neighborhood of equilibrium. This follows from the resolvent formula for the matrix logarithm, including when eigenvalues coincide. The Taylor coefficients have bounded first odds derivatives on these compact sets. The same bounds are joint in the cap on $[\beta_0,B]$ by (32.5), with a maximum over the two pair signs. Comparing to the active cap for the same signed amplitudes, the one-mode error is bounded by $C d_i x_i^2$ and the pair error by $C(d_i+d_j)x_ix_j$, where $d_i=\beta-b_i$. Their sum is $C\delta_b$.
+
+The functional $F_b$ is supported on the centered occupation line at each mode and on the two-flip sector of each pair. For the $Q_b$ term this follows from (32.8) and quadratic Wick orthogonality. For $T_b$, localization with both first inputs on the same mode leaves its occupation line by that mode's $\pi$ phase. For distinct input modes the two independent $\pi$ phases require one flip on each. This includes both the double-creation and exchange orientations and their adjoints. These sectors are orthogonal for $E_2$, by the Wick basis underlying (24.2), even with coincident charges.
+
+Use the centered occupations $N_i-q_iI$ and real Hermitian combinations of the literal pair orientations as local coordinates at both the actual and cap odds. The local $E_2$ matrices have uniform positive lower and finite upper eigenvalue bounds on the compact sets, because (24.2) controls the KMS norm and the local Gibbs matrices are uniformly positive. The subsystem energy norm is preserved by lifting. In these coordinates each local coefficient list of $F_b$ is smooth and vanishes at saturation by Lemma 32.2. Bounded first odds derivatives and the quadratic dependence on the first-chaos amplitudes bound the local actual dual energy norms by $Cd_ix_i$ and $C(d_i+d_j)\sqrt{x_ix_j}$. The square of the full dual norm is bounded by
+
+$$
+C^2\left[\sum_i d_i^2 x_i^2+
+              \sum_{i<j}(d_i+d_j)^2 x_ix_j\right]\le 2\beta C^2\delta_b .
+$$
+
+Here $\sum_i d_i x_i^2+\sum_{i<j}(d_i+d_j)x_ix_j=\delta_b$. This gives (32.13) with uniform constants on the stated interval. $\square$
+

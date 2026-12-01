@@ -1,0 +1,54 @@
+**Lemma 32.5 (uniform analytic value and transverse derivative).** Let $f(z)$ and $h(z;Z)$ denote the analytic continuations along $I+H(z)$ of $\Delta_{3,\beta}$ and its derivative against a fixed Hermitian transverse $Z$. They are holomorphic on a common disk $|z|<r_0$, with bounds $C$ and $C\sqrt{E_2(Z)}$ there. The radius and constants can be chosen with only bounds on $\beta$, $K$ and $|\kappa|$. Define
+
+$$
+\begin{aligned}
+G_b(U)&=Q_b(W,W)+3T_b(U,U,W)+R_b(U,U,U,U),\\
+F_b(Z)&=2Q_b(W,Z)+3T_b(U,U,Z).
+\end{aligned}
+$$
+
+Then for $|t|\le r_0/2$,
+
+$$
+\begin{aligned}
+\Delta_{3,\beta}(I+H(t))
+ &=t^2Q_b(U,U)+t^4G_b(U)+O(|t|^6),\\
+D\Delta_{3,\beta}(I+H(t))[Z]
+ &=t^2F_b(Z)+O(|t|^3\sqrt{E_2(Z)}).
+\end{aligned}
+\tag{32.11}
+$$
+
+Proof. Write $R_{[a]}=A^aRA^{-a}$ for real $a$. Choose $r_0>0$ with $e^{B_0}(Kr_0+2C_W r_0^2)\le1/16$. By Lemma 32.4, $H(z)_{[a]}$ and $(LH(z))_{[a]}$ have norm at most $1/16$ for $|a|\le1$, since $LH(z)=zU+2z^2W$. For $s\ge0$ put $R_s=(A+sI)^{-1}$, $T_s=A^{1/2}R_s^{1/2}$ and $B_s=A^{1/2}R_s$. The log difference at $M(z)=G(I+H(z))G$ extends by
+
+$$
+\ell(z)=\sum_{j\ge1}(-1)^{j-1}\int_0^\infty
+  B_s H(z)(T_s^2H(z))^{j-1}B_s\,ds .
+\tag{32.12}
+$$
+
+For real $z$ this is the logarithmic resolvent identity expanded in a Neumann series. Conjugation replaces each $H(z)$ in the integrand by $H(z)_{[a]}$. For complex $z$ apply scalar Cauchy–Schwarz to the matrix coefficients in the integral. The middle product has norm at most $(1/16)^j$, $\|T_s\|\le1$, and $\int_0^\infty B_s^2ds=I$. The series therefore converges holomorphically with $\|\ell(z)_{[a]}\|\le1/15$ for $|a|\le1$.
+
+Let $X_z=I+H(z)$ and $M=M(z)$. The cubic mass and energy obey the exact identities
+
+$$
+\begin{aligned}
+A^{-3/2}M^3 A^{-3/2}&=(X_z)_{[-1]}X_z(X_z)_{[1]},\\
+A^{-3/2}M^2G LH(z)G A^{-3/2}&=(X_z)_{[-1]}X_z(LH(z))_{[1]} .
+\end{aligned}
+$$
+
+The mass product differs from $I$ in norm by at most $(17/16)^3-1<1/2$. Since $\operatorname{Tr}D=1$, $|T-1|<1/2$ and $\log T$ is given by its series about one. For any matrix $B$, $\|D^{1/2}B D^{1/2}\|_1\le\|B\|$. The identities therefore bound $\|M^3\|_1$ and the energy uniformly. They give the holomorphic scalar bound with the exact mass term of (32.1).
+
+For derivatives put $Y=GZG$ and $K_z=3\ell(z)-(\log T)I$. The entropy differential on the real path is $\operatorname{Tr}(M^2Y+MYM+YM^2)K_z$. In differentiating the trace of the logarithm, the scalar mass derivative cancels the corresponding term from $T\log T$. Cycling $Y$ to the exterior gives the coefficient $D^{1/2}B D^{1/2}$ paired with $Z$, where
+
+$$
+B=(X_z)_{[-1/2]}(X_z)_{[1/2]}(K_z)_{[1]}
+ +(X_z)_{[-1/2]}K_z(X_z)_{[1/2]}
+ +(K_z)_{[-1]}(X_z)_{[-1/2]}(X_z)_{[1/2]}.
+$$
+
+For the energy differential, set $N_L=G LH(z)G$. Its two terms, before multiplication by $9/8$, are $\operatorname{Tr}Y(MN_L+N_LM)$ and $\operatorname{Tr}M^2G L(Z)G$. In the first trace the corresponding $B$ is $(X_z)_{[-1/2]}(LH(z))_{[1/2]}+(LH(z))_{[-1/2]}(X_z)_{[1/2]}$. In the second trace it is $(X_z)_{[-1/2]}(X_z)_{[1/2]}$ paired with $L(Z)$. All these coefficients are bounded in operator norm on the disk. For the scalar pairing, $|\operatorname{Tr}D^{1/2}B D^{1/2} Z|\le\|B\|_D\|Z\|_D$ and $\|B\|_D\le\|B\|$ by Schatten Hölder. The KMS-orthogonal Wick basis of §24 allows $L$ to be moved from $Z$ onto the last $B$. Modular conjugation preserves Wick degree, and the product of two words has degree at most the sum of their degrees, by reduction of the local letters. That $B$ has degrees at most four, so $\|L(B)\|_D\le4\|B\|_D$. This gives a uniform derivative bound by a multiple of $\|Z\|_D$, hence by a multiple of $\sqrt{E_2(Z)}$ since $E_2(Z)\ge(9/2)\|Z\|_D^2$. The argument applies to all transverse degrees and charges.
+
+The common $\pi$ phase sends $U$ to $-U$ and fixes $W$, so the scalar function is even. Its constant term is zero and its second and fourth coefficients are those in (32.11). The derivative has zero constant coefficient and $2Q_b(U,Z)=0$ by Wick degree orthogonality. Its second coefficient is $F_b(Z)$. Cauchy's coefficient bounds and a geometric sum on the half-radius give the two remainders. $\square$
+
