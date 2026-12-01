@@ -1,0 +1,35 @@
+**Theorem 2.1 (sharp exponent for the weighted band hypothesis).** For each real $a<1/2$ and fixed log odds $\beta>0$, there is a sequence of equal-odds finite CAR systems, normalized Gibbs roots $A_n$ and Hermitian base perturbations $H_{0,n}$ for which
+
+$$
+m_a=\sum_d(1+|d|)^a h_d\longrightarrow0,\qquad \|H_{0,n}\|\longrightarrow0.
+$$
+
+There are Gibbs-centered diagonal physical directions $Z_n$ of Wick degrees at least two, with $V_n=A_n^{1/2}Z_n A_n^{1/2}$, such that for $M_n=A_n^{1/2}(I+H_{0,n})A_n^{1/2}$ both $P_{M_n}(V_n)/P_{A_n}(V_n)$ and $D^2\operatorname{Ent}_{A_n}(M_n)[V_n,V_n]/(3P_{A_n}(V_n))$ tend to infinity. In particular, replacing $m$ in Theorem 1.2 by $m_a$ fails for both comparisons under the same endpoint smallness hypotheses, including on centered physical directions.
+
+Proof. Fix $p>q>0$ with $p+q=1$ and $p/q=e^\beta$. In the two extreme occupation states the eigenvalues of $A_n$ are $x=p^{n/3}$ and $xt$ for $t=(q/p)^{n/3}$. Put $\Lambda=\log(1/t)=n\beta/3$. Take $H_{0,n}$ to be the Hermitian transition between the extremes with real amplitude $\varepsilon$, and $Z_n=P_{\rm lo}-t^3P_{\rm hi}$ for the corresponding occupation projections. The mean of $Z_n$ in the Gibbs state is zero since the low probability is $x^3t^3$. A diagonal observable expands in products of centered occupations of local Wick degree two, so centering leaves only degrees at least two. On the extreme block,
+
+$$
+M_n=x\begin{pmatrix}1&\varepsilon\sqrt t\\ \varepsilon\sqrt t&t\end{pmatrix},
+\qquad V_n=x\begin{pmatrix}-t^3&0\\0&t\end{pmatrix}.
+$$
+
+The rest of $M_n$ agrees with $A_n$ and the rest of $V_n$ vanishes. Directly $P_{A_n}(V_n)=3x^3t^3(1+t^3)$. With $g_t=\sqrt{(1-t)^2+4\varepsilon^2t}$ the gap of the unscaled block, the magnitude of the rotated off-diagonal entry of $V_n$ is $x(t+t^3)\varepsilon\sqrt t/g_t$. The high eigenvalue of the unscaled block tends uniformly to $1$, and its low eigenvalue is comparable to $t$, for $0\le\varepsilon\le1/8$. The weight bound in §1 now gives $P_{M_n}(V_n)/P_{A_n}(V_n)\ge c\varepsilon^2\Lambda$ for an absolute $c>0$ and sufficiently small $t$.
+
+For the true entropy Hessian, let $X(u)=M_n+uV_n$ and write its unscaled extreme block as $C(u)$ with diagonal $b=1-t^3u$, $tv=t(1+u)$ and the same off-diagonal entry. If $\lambda_\pm(u)$ are its eigenvalues, the trace term of the entropy divided by $3x^3$ is $\sum_\pm\lambda_\pm^3\log\lambda_\pm-(C(u)^3)_{{\rm lo},{\rm lo}}\log t$. The low diagonal of the cube is $\varepsilon^2t(b+2tv)+t^3v^3$, with second derivative $6t^3$ at zero. The separated high root has the uniform expansion
+
+$$
+\lambda_+= b+\frac{\varepsilon^2t}{b}
++t^2\left(\frac{\varepsilon^2v}{b^2}-\frac{\varepsilon^4}{b^3}\right)+O(t^3)
+$$
+
+in $C^2$ on a fixed small interval of $u$, by Taylor expansion of the quadratic formula. Since $b'= -t^3$ and $v$ is affine, its cubic logarithm contributes $O(t^3)$ to the second derivative. By the determinant, $\lambda_-/t=(bv-\varepsilon^2)/\lambda_+=1+u-\varepsilon^2+O(t)$ in $C^2$ and is uniformly bounded away from zero there. Thus the low root contributes $t^3[6(1-\varepsilon^2)\log t+O(1)]$ to the second derivative. The total mass $s_{X(u)}=1+x^3(\operatorname{Tr}C(u)^3-1-t^3)$ has value $1+O(x^3t)$, derivative $O(x^3t^2)$ and second derivative $O(x^3t^3)$ at zero. The second derivative of $s_{X(u)}\log s_{X(u)}$ is therefore $O(x^3t^3)$. The normalized result is
+
+$$
+D^2\operatorname{Ent}_{A_n}(M_n)[V_n,V_n]
+=18x^3\varepsilon^2t^3\Lambda+O(x^3t^3),
+$$
+
+with a uniform error for $0\le\varepsilon\le1/8$. This is the extreme-occupation Hessian calculation from the earlier companion, with both divergent ratios now measured against the weaker band budget. [Proposition 28.4 in the Wu companion](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#28-conjugate-exponent-gibbs-neighborhoods-and-cubic-high-charge-obstructions)
+
+The base occupies exactly two block diagonals for large $n$, at indices $\pm d_n$ where $d_n=\lfloor\log x\rfloor-\lfloor\log(xt)\rfloor=\Lambda+O(1)$. Thus $m_a=2(1+d_n)^a\varepsilon$. Choose $\max(0,a)<b_0<1/2$ and $\varepsilon_n=c_0n^{-b_0}$ with $0<c_0\le1/8$. Then $m_a$ and $\|H_{0,n}\|=\varepsilon_n$ tend to zero, and $\varepsilon_n^2\Lambda$ diverges. The entropy Hessian ratio is $2\varepsilon_n^2\Lambda+O(1)$ by the formula for $P_{A_n}(V_n)$. A uniform finite remainder bound with $m_a$ would give a uniform Hessian bound by taking $u\to0$ at each fixed $n$. In that limit the endpoints $M_n$ and $M_n+uV_n$ stay in the chart since the norm of the physical endpoint perturbation is at most $\varepsilon_n+|u|$. This proves sharpness for the two uniform comparisons. $\square$
+

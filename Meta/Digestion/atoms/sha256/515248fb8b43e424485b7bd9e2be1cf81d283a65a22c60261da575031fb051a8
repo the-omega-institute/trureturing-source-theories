@@ -1,0 +1,108 @@
+**Theorem 1.2 (square-root logarithmic-band comparison).** Let $H_0,H$ be Hermitian, put $M=A^{1/2}(I+H_0)A^{1/2}$, $N=A^{1/2}(I+H)A^{1/2}$ and $Y=N-M$. Suppose $m\le1/4$ and $\tau=\max(\|H_0\|,\|H\|)\le1/8$. For an absolute constant $C$, independent of dimension and the spectrum of $A$,
+
+$$
+P_M(V)\le(1+Cm)P_A(V)\quad\text{for every Hermitian }V,
+\qquad
+R_{\operatorname{Ent}_A}(N,M)\le[1+C(m+\tau)]\frac32P_A(Y).
+$$
+
+The hypotheses on the direction in the second comparison are exactly those supplied by the two endpoints.
+
+Proof. For $g(s)=s/(1-e^{-s})$ with $g(0)=1$, one has $x\ell(x,z)=g(\log(x/z))$ and $0<g(s)\le1+s_+$. For $s\ge0$, $g(s)\ge\max(1,s)$. Evaluating the spectral weight $w(x,z)=(x^2+xz+z^2)\ell(x,z)$ at the larger of its two arguments gives
+
+$$
+w(x,z)\ge\tfrac12\max(x,z)(1+|\log(x/z)|).
+$$
+
+Write $r_z(x)=1+|\log(x/z)|$ and $C_z=(A r_z(A))^{1/2}$. For an orthonormal eigenbasis $Ae_j=z_j e_j$,
+
+$$
+\sum_j\|C_{z_j}V e_j\|^2\le2P_A(V).
+\tag{1}
+$$
+
+On any fixed block diagonal $i-j=d$, the nonzero input blocks and the corresponding output blocks are separately orthogonal. The operator norm of that block diagonal is the supremum of its block norms. In particular $\kappa=\|H_0\|\le\sum_d h_d\le m$. With $E=M-A$ the column operator factors as
+
+$$
+\ell(A,z)^{1/2}E C_z^{-1}=(A\ell(A,z))^{1/2}H_0r_z(A)^{-1/2}.
+$$
+
+For $x$ in bin $i$ and $y$ in bin $j$, the squared product of these diagonal factors is at most
+
+$$
+\frac{1+(\log(x/z))_+}{1+|\log(y/z)|}
+\le 1+|\log(x/y)|\le 2(1+|i-j|).
+$$
+
+Since this holds for every pair in the two bins, one can bound the two diagonal multipliers separately in operator norm on their bins. Summing the diagonal norms gives $\|\ell(A,z)^{1/2}EC_z^{-1}\|\le\sqrt2\,m$, uniformly in $z$. Put $R_B(t)=(B+tI)^{-1}$. The spectral integral for $\ell$, applied column by column, gives
+
+$$
+\int_0^\infty\|R_A(t)^{1/2}EVR_A(t)^{1/2}\|_2^2\,dt
+=\sum_j\|\ell(A,z_j)^{1/2}EVe_j\|^2\le 4m^2P_A(V).
+\tag{2}
+$$
+
+Define $Q_B(V)=\int_0^\infty\|R_B(t)^{1/2}BV R_B(t)^{1/2}\|_2^2\,dt$ and $S_B(V)=\int_0^\infty\|f_t(B)^{1/2}V f_t(B)^{1/2}\|_2^2\,dt$ for $f_t(B)=BR_B(t)$. For Hermitian $V$ the two square terms in the spectral formula for $P_B$ agree, so $P_B=2Q_B+S_B$. For $0\le F\le cG$ and $G>0$, factoring $F^{1/2}ZF^{1/2}$ through $G^{1/2}ZG^{1/2}$ bounds its Hilbert–Schmidt norm by $c\|G^{1/2}ZG^{1/2}\|_2$ for any matrix $Z$. Each exterior factor has operator norm at most $\sqrt c$. Apply this first to $R_M(t)\le(1-\kappa)^{-1}R_A(t)$ with $Z=MV=(A+E)V$. The triangle inequality in the integrated norm and (2) give
+
+$$
+\sqrt{Q_M(V)}\le(1-\kappa)^{-1}
+ \left(\sqrt{Q_A(V)}+2m\sqrt{P_A(V)}\right).
+$$
+
+Since $f_t(B)=I-tR_B(t)$ is operator monotone, $f_t(M)\le f_t((1+\kappa)A)\le(1+\kappa)f_t(A)$ by scalar comparison. The factorization then gives $S_M(V)\le(1+\kappa)^2 S_A(V)$. Expanding the square and using $2Q_A\le P_A$ gives
+
+$$
+P_M(V)\le\frac{1+4\sqrt2\,m+8m^2}{(1-\kappa)^2}P_A(V).
+\tag{3}
+$$
+
+The coefficient in (3) is bounded by $1+Cm$ on $0\le\kappa\le m\le1/4$.
+
+For the entropy comparison put $L=\log M-\log A$, $T_t=A^{1/2}R_A(t)^{1/2}$ and $B_t=A^{1/2}R_A(t)$. Expanding $(I+T_tH_0T_t)^{-1}$ in the resolvent integral gives $L=\sum_{k\ge1}(-1)^{k-1}L_k$, where
+
+$$
+L_k=\int_0^\infty B_tH_0(T_t^2H_0)^{k-1}B_t\,dt .
+$$
+
+For fixed $A$ termwise integration follows by the geometric bound $\|H_0\|<1$ and $\int_0^\infty\|B_t\|^2\,dt<\infty$. For $x=e^i$, $y=e^j$, expand the intermediate bins, on each of which $T_t^2$ is a contraction. The two endpoint factors have norms at most $\sqrt{ex}/(x+t)$ and $\sqrt{ey}/(y+t)$, respectively. Thus with $h^{*k}$ the $k$-fold discrete convolution of $h$,
+
+$$
+\|P_iL_kP_j\|\le e\sqrt{xy}\,\ell(x,y)(h^{*k})_{i-j}.
+$$
+
+The comparison factor $e$ occurs at the endpoints alone. On one bin the ratio between any two values of $r_z$ is at most $2$. Including the factors of $C_z^{-1}$ and $A C_z^{-1}$ gives
+
+$$
+\|P_i C_z^{-1}L_k A C_z^{-1}P_j\|
+\le C\,\frac{y\ell(x,y)}{\sqrt{r_z(x)r_z(y)}}(h^{*k})_{i-j}
+\le C U_{i-j}(h^{*k})_{i-j}.
+$$
+
+Indeed $y\ell(x,y)\le 1+|\log(x/y)|$ and $r_z(x)r_z(y)\ge1+|\log(x/y)|$. The weight satisfies $U_{d+e}\le U_dU_e$, hence $\sum_d U_d(h^{*k})_d\le m^k$. Summing the fixed-diagonal norm bounds and then the series gives $\|C_z^{-1}LAC_z^{-1}\|\le Cm/(1-m)$. Also $C_z A^{-1}EC_z^{-1}=r_z(A)^{1/2}H_0r_z(A)^{-1/2}$ has norm at most $\sqrt2\,m$ by the same pairwise bin estimate. Using $LE=(LA)(A^{-1}E)$ in these weighted norms gives $\|C_z^{-1}LMC_z^{-1}\|\le Cm$. The bound for $ML$ follows by adjunction.
+
+The exact reference change is
+
+$$
+\operatorname{Ent}_A(X)-\operatorname{Ent}_M(X)=\operatorname{Tr}X^3K,
+\qquad K=3L-(\log s_M)I .
+$$
+
+Operator monotonicity of $\log$ applied to $(1-\tau)A\le M\le(1+\tau)A$ gives $\|L\|\le-\log(1-\tau)$. Ordered eigenvalue comparison gives $(1-\tau)^3\le s_M\le(1+\tau)^3$. Thus $\|K\|\le12\tau$. Since $C_z^2\ge A$ and $M\le(1+\tau)A$, the scalar term in $C_z^{-1}KMC_z^{-1}$ is $O(\tau)$. Altogether the norms of $C_z^{-1}KMC_z^{-1}$ and its adjoint are bounded by $C(m+\tau)$, uniformly in $z$.
+
+The polynomial $X\mapsto\operatorname{Tr}X^3K$ contributes exactly
+
+$$
+\operatorname{Tr}Y^2(KM+MK)+\operatorname{Tr}YMYK+\operatorname{Tr}Y^3K
+\tag{4}
+$$
+
+after subtracting its value and derivative at $M$. Writing the first trace as the sum of the forms of $KM+MK$ on $Ye_j$ and applying (1) bounds it by $C(m+\tau)P_A(Y)$ in absolute value. The middle term is bounded by $\|K\|\operatorname{Tr}MY^2$, since $YMY\ge0$. The endpoints give $-\delta M\le Y\le\delta M$ for $\delta=2\tau/(1-\tau)\le2/7$. For an orthonormal eigenbasis $Yv_j=\lambda_jv_j$, this gives $|\lambda_j|\le\delta\langle v_j,Mv_j\rangle$. Multiplying by $\lambda_j^2$ and summing gives $\operatorname{Tr}|Y|^3\le\delta\operatorname{Tr}MY^2$. Therefore the last trace is bounded by $\|K\|\delta\operatorname{Tr}MY^2$. Since $\operatorname{Tr}MY^2\le(1+\tau)\operatorname{Tr}AY^2\le2(1+\tau)P_A(Y)$, (4) in total is bounded by $C(m+\tau)P_A(Y)$ in absolute value.
+
+At $M$, the entropy $\operatorname{Ent}_M$ has zero value and first derivative in every direction. More explicitly,
+
+$$
+\operatorname{Ent}_M(N)=D_+(N^3\|M^3)-d_+(s_N\|s_M),
+$$
+
+where $D_+(U\|V)=\operatorname{Tr}U(\log U-\log V)-\operatorname{Tr}U+\operatorname{Tr}V$ and $d_+(u\|v)=u\log(u/v)-u+v\ge0$. Both divergences vanish to first order at coincident inputs. The relative radial estimate bounds $D_+(N^3\|M^3)$ by $(1+14\delta)(3/2)P_M(Y)$ under the relative order bounds just proved. Applying (3) and adding (4) proves the asserted entropy inequality. $\square$ [Lemma 29.1 in the Wu companion](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#29-radial-cubic-entropy-and-a-uniform-equal-odds-car-neighborhood)
+

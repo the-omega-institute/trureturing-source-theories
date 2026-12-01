@@ -1,0 +1,4 @@
+# The sharp square-root logarithmic-band weight for cubic Gibbs entropy
+
+Small perturbations of a Gibbs base in a square-root weighted sum of logarithmic bands control the cubic entropy curvature in every Hermitian direction. At fixed nontracial odds, weakening the band exponent makes both the quadratic-form comparison and the actual mass-normalized entropy comparison fail. The band estimate also gives a transverse Bregman inequality for Wu’s signed-spin cubic deficit. This companion uses the radial entropy estimate, extreme-occupation construction and signed-spin estimates of the main Wu volume. [Wu companion volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md) · [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+

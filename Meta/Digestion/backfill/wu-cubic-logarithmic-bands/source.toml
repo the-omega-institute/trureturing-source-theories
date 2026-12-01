@@ -1,0 +1,5 @@
+source_id = "wu-cubic-logarithmic-bands"
+path = "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_LOGARITHMIC_BANDS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
