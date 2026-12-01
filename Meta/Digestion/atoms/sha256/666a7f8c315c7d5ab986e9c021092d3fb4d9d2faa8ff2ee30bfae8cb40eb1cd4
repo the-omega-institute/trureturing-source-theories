@@ -1,0 +1,15 @@
+**Example 76.3 (Original reference in a Hessian-null direction).** On two qubits take the Pauli matrices $Y,Z$, put $A=Z\otimes Z/\sqrt2$, $F=Y/\sqrt2$, and set
+
+$$
+\Omega=e^A/[4\cosh(1/\sqrt2)],\qquad
+\sigma=e^{A-F\otimes I}/[4\cosh 1],\qquad P=I/2,\qquad T=Z/2 .
+$$
+
+The marginal of $\Omega$ is $P$ and its matching field is $F+\log(\cosh 1/\cosh(1/\sqrt2)) I$. The modular condition holds since $\Omega$ commutes with $Z\otimes I$ and $G=Z$. For the original reference, $Q=(I-bY)/2$ with $b=\tanh(1)/\sqrt2$, and $Q^{-1/2}TQ^{-1/2}=Z/\sqrt{1-b^2}$. In the two $Z_E$ blocks the exponent of $\sigma$ is $K_j=(jZ-Y)/\sqrt2$ for $j=\pm1$, with $K_j^2=I$. In the square-root sandwich the terms $\{K_j,Z\}$ and $K_j ZK_j$ cancel upon summing, leaving $2\cosh^2(1/2)Z$ before normalization. Thus
+
+$$
+V^\dagger\mathcal R_\sigma(T)=\frac{1+\cosh 1}{\sqrt{2(1+\cosh^2 1)}}\,T .
+$$
+
+The coefficient is strictly less than one because the squared denominator exceeds the squared numerator by $(\cosh 1-1)^2$. The tangent recovered by $\mathcal R_\Omega$ has marginal $T$.
+

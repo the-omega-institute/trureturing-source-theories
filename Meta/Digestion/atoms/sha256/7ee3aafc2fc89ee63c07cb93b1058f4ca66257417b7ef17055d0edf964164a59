@@ -1,0 +1,72 @@
+**Theorem 77.1 (Sharp coefficient for exact minimizers at fixed retained vector).** Fix $d\ge2$ and a real unit vector $p$ with $p_i>0$ in the retained eigenbasis. Write $P=pp^\dagger$. For any finite flag space with faithful density $\Lambda$, take a fixed Hermitian block matrix $X=(X_{ij})$ with $\operatorname{Tr}X_{ij}=0$ for each pair, and put
+
+$$
+Q_t=\frac{\operatorname{diag}_{i=1}^d(t^{2(i-1)})}{\sum_{i=1}^d t^{2(i-1)}},
+\qquad
+\sigma_{t,\epsilon}=(Q_t^{1/2}\otimes I)(I\otimes\Lambda+\epsilon X)(Q_t^{1/2}\otimes I).
+$$
+
+For $t>0$ and sufficiently small $|\epsilon|$, the reference is faithful with exact marginal $Q_t$. Let $\Omega_{t,\epsilon}$ be the exact Gibbs optimizer at $P$, and $\delta_{t,\epsilon}$ its true Umegaki loss under the physical partial trace. For each direction giving positive loss near the limit, the quotient $\|\Omega_{t,\epsilon}-\mathcal R_{\sigma_{t,\epsilon}}(P)\|_1^2/\delta_{t,\epsilon}$ has a joint limit as $t\downarrow0$, $\epsilon\to0$, $\epsilon\ne0$. Its sharp bound over the fixed flag data is
+
+$$
+2\lambda_{\max}(T_p),\qquad
+T_p=\operatorname{diag}_{i=1}^d(1+2(d-i))-pp^\dagger .
+$$
+
+This includes noncommuting flag blocks and faithful nonflat flag references. Two classical flags attain the bound in the joint limit. At fixed sufficiently small nonzero finite parameters the strict lower approximations persist for faithful Gibbs sources and faithful retained marginals. In $d=2$ the bound is $3+\sqrt{1+8p_2^2}$. It is strictly below $4d-2$ at every admissible fixed $p$, and its supremum over these $p$ is $4d-2$.
+
+Let $J_p v=p\otimes v$, $r_i=p_i^2$ and $L=\Lambda^{1/2}$. By Theorem 75.1, $\Omega_{t,\epsilon}=J_p\tau_{t,\epsilon}J_p^\dagger$ with $\tau_{t,\epsilon}$ the normalized exponential of $J_p^\dagger\log\sigma_{t,\epsilon}J_p$. The compression of $\log Q_t\otimes I_E$ is scalar and cancels in that normalization.
+
+We recall the relative logarithm and square-root limits of the earlier hierarchical calculation. Put $C=I\otimes\Lambda+\epsilon X$ and $D_t=\operatorname{diag}_i(t^{i-1}I_E)$. Uniformly with each fixed order of $\epsilon$ derivatives on a small interval,
+
+$$
+\begin{aligned}
+\log(D_t C D_t)-\log D_t^2&\longrightarrow\operatorname{diag}_i(\log F_i),\\
+(D_t C D_t)^{1/2}D_t^{-1}&\longrightarrow A,
+\end{aligned}
+$$
+
+where $F_i$ are the ordered block Schur pivots of $C$ and $A$ is the upper triangular factor with $A^\dagger A=C$ and positive diagonal blocks. To see the uniformity, split off the first block and denote the remaining scale by $D_r=\operatorname{diag}_{j=1}^{d-1}(t^j I_E)$. The low invariant subspace is the graph of $ZD_r$ over the last blocks. The graph equation is $C_{11}Z+C_{1r}=ZD_r^2(C_{r1}Z+C_{rr})$. The analytic implicit function theorem at $t=0$ applies since its derivative in $Z$ there is multiplication by $C_{11}$, and $Z(0,\epsilon)=-C_{11}^{-1}C_{1r}$. The isometry of the graph has columns $\binom{ZD_r}{I}(I+D_r Z^\dagger ZD_r)^{-1/2}$. Expanding the last factor as $I+D_r Y D_r$ with analytic $Y$ shows that the low compression is $D_r C_{\rm red}D_r$ with $C_{\rm red}$ analytic and equal at $t=0$ to the Schur complement of $C_{11}$. The complementary graph isometry tends to the first block inclusion. Dividing the low compression by $t^2$ and iterating gives an analytic diagonalizer $U=I+O(t)$ with blocks $t^{2(i-1)}G_i(t,\epsilon)$, where $G_i(0,\epsilon)=F_i(\epsilon)>0$. In the logarithm the error from conjugating $\log D_t^2$ is $O(t|\log t|)$ with the same derivative control. For the square root the numerator extends analytically using the blocks $t^{i-1}G_i^{1/2}$. The right-preconditioned square root has Gram matrix exactly $C$, so boundedness forces the Taylor coefficients below degree $j-1$ in column $j$ to vanish for each small $\epsilon$. The quotient extends analytically. Self-adjointness of the numerator forces the limiting lower blocks to vanish. The Gram identity gives invertible diagonal blocks, which are positive by continuity. This identifies the triangular factor uniquely.
+
+Each pivot has expansion $F_i=\Lambda+\epsilon X_{ii}-\epsilon^2\sum_{k<i}X_{ik}\Lambda^{-1}X_{ki}+O(\epsilon^3)$ by the Schur formula. The compressed limiting logarithm is $\sum_i r_i\log F_i$. With $M=\sum_i r_i X_{ii}$ its derivative at zero is $\mathrm D\log_\Lambda[M]$. The derivative of the normalized exponential is therefore $M$ since $\operatorname{Tr}M=0$. In particular $\tau_{0,0}=\Lambda$, $\partial_\epsilon\tau_{0,0}=M$. The uniform limits carry through this normalization since the exponential trace has a strictly positive lower bound locally.
+
+Write $\kappa_\Lambda(B)=\operatorname{Tr}B\,\mathrm D\log_\Lambda[B]$ on Hermitian matrices, $D_i=X_{ii}-M$, and let $S$ be the Sylvester derivative of the square root, $LS(B)+S(B)L=B$. The limiting quadratic cost and first residual are
+
+$$
+\begin{aligned}
+\delta_{t,\epsilon}/\epsilon^2 &\longrightarrow g/2,\qquad
+g=\sum_i r_i\kappa_\Lambda(D_i)+2\sum_{i<j}r_j\|L^{-1}X_{ij}\|_2^2,\\
+\|\Omega_{t,\epsilon}-\mathcal R_{\sigma_{t,\epsilon}}(P)\|_1/|\epsilon|
+ &\longrightarrow \|E_0\|_1,\qquad E_0=J_p M J_p^\dagger-ZLJ_p^\dagger-J_pLZ^\dagger,\\
+Z_i&=p_iS(X_{ii})+\sum_{j>i}p_j L^{-1}X_{ij}.
+\end{aligned}
+$$
+
+For the first formula, the entropy loss is $\operatorname{Tr}\tau(\log\tau-J_p^\dagger(\log\sigma_{t,\epsilon}-\log Q_t\otimes I)J_p)$. At $t=0$ the second derivative terms involving $\tau''$ cancel by normalization and stationarity at $\Lambda$. Using $\operatorname{Tr}\Lambda\,\mathrm D\log_\Lambda[B]=\operatorname{Tr}B$ and $\operatorname{Tr}\Lambda\,\mathrm D^2\log_\Lambda[B,B]=-\kappa_\Lambda(B)$, the remaining cost is $\kappa_\Lambda(M)-2\operatorname{Tr}M\,\mathrm D\log_\Lambda[M]+\sum_i r_i\kappa_\Lambda(X_{ii})$ plus the displayed off-diagonal cost from the second-order pivots. For every $t>0$, the value and its first derivative vanish at $\epsilon=0$ by product recovery and nonnegativity for both signs. Uniform third derivatives give the joint limit. The second formula follows by differentiating $A^\dagger A=C$ at zero. The diagonal derivative is $S(X_{ii})$ and the upper derivative is $L^{-1}X_{ij}$. The preconditioned square root and its adjoint sandwich $P\otimes I$ in the actual ordinary return. Both source and return equal $P\otimes\Lambda$ at $\epsilon=0$, and the uniform derivatives thus give the claimed norm limit. If $g=0$, each $X_{ii}=M$ and each off-diagonal block is zero, giving a product reference and zero loss. If $g>0$, the loss is positive for sufficiently small admissible parameters.
+
+For a single joint Hermitian contraction $Y$, let $B_i$ be the block rows of $YJ_p$ and $B_0=\sum_i p_i B_i=J_p^\dagger YJ_p$. Then $\sum_i B_i^\dagger B_i\le I$. Pairing $E_0$ with $Y$ gives
+
+$$
+-2\operatorname{Re}\sum_i p_i\operatorname{Tr}[(B_i-p_iB_0)^\dagger S(D_i)L]
+-2\operatorname{Re}\sum_{i<j}p_j\operatorname{Tr}[B_i^\dagger (L^{-1}X_{ij})L].
+$$
+
+Indeed, the common $M$ contribution cancels since $B_0$ is Hermitian and $LS(M)+S(M)L=M$. The centering by $p_iB_0$ uses $\sum_i r_i D_i=0$. For a flag matrix $B$, the squared dual norm of $2\operatorname{Re}\operatorname{Tr}B^\dagger S(D)L$ against $\kappa_\Lambda(D)$ is at most $\|BL\|_2^2$. In an eigenbasis this follows from the mean inequality $m_{\log}(x,y)/(\sqrt x+\sqrt y)^2\le1/4$ applied to the entries of $BL+LB^\dagger$, using $\|BL+LB^\dagger\|_2\le2\|BL\|_2$. The scalar inequality is the arithmetic mean bound for the logarithmic mean of $\sqrt x,\sqrt y$. The off-diagonal functional has squared dual norm $2\|B_i L\|_2^2$ for each $i<j$ against its weighted cost. Cauchy–Schwarz and centering therefore give
+
+$$
+|\operatorname{Tr}Y E_0|^2\le g\left[\sum_i(1+2(d-i))\|B_i L\|_2^2-\|B_0 L\|_2^2\right].
+$$
+
+The bracket is the quadratic form of $T_p$ on the Hilbert–Schmidt components $(B_i L)_i$. Since $\sum_i\|B_i L\|_2^2\le\operatorname{Tr}\Lambda=1$, trace-norm duality gives $\|E_0\|_1^2\le g\,\lambda_{\max}(T_p)$.
+
+For attainment, take a real unit top eigenvector $v$ of $T_p$ and a real self-adjoint orthogonal reflection $U$ with $Up=v$. For $p\ne v$ use $U=I-2(p-v)(p-v)^\dagger/\|p-v\|^2$, and for $p=v$ use the identity. Set $\Lambda=I/2$ on two flags, $J_f=\operatorname{diag}(1,-1)$ and $Y=U\otimes J_f$. Thus $B_i=v_iJ_f$ and $B_0=(p^\dagger v)J_f$. Choose the flag blocks by
+
+$$
+X_{ii}=-(B_i-p_i B_0)/(2p_i),\qquad
+L^{-1}X_{ij}=-B_iL/p_j\quad(i<j),\qquad X_{ji}=X_{ij}^\dagger .
+$$
+
+They are diagonal and traceless on the flags with $M=0$. Here $L=I/\sqrt2$ and $S(D)=D/\sqrt2$. Substituting into the cost and pairing gives $g=v^\dagger T_p v=\operatorname{Tr}Y E_0>0$. The upper bound forces $\|E_0\|_1=g$, so the quotient tends to $2\lambda_{\max}(T_p)$. At a fixed finite positive-loss tuple replace $P$ by $(1-\eta)P+\eta I/d$ and use its exact optimizer. As $\eta\downarrow0$, any cluster point lies on the original fibre. The feasible trial $(1-\eta)\Omega_{t,\epsilon}+\eta(I/d\otimes\Lambda)$ and continuity of entropy against the faithful reference force each cluster point to minimize the original objective. Uniqueness then gives convergence and continuity of the quotient. The approximating optimizers are faithful by Theorem 75.1.
+
+For $d=2$, the two eigenvalues of $T_p$ have sum $3$ and product $2p_1^2$, giving the stated formula. For all $d$, testing on $e_1$ gives $\lambda_{\max}(T_p)\ge 2d-1-p_1^2$. Equality to the maximum diagonal entry $2d-1$ would require a vector in the span of $e_1$ orthogonal to $p$, which is impossible. Taking admissible $p$ with $p_1\to0$ yields the stated supremum.
+

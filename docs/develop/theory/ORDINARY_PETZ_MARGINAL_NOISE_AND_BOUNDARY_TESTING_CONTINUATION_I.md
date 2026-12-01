@@ -1880,3 +1880,208 @@ Independent reviews `petz-fixed-spectrum-rare-flag-review-01a1da1d-20261130` and
 For arbitrary faithful mixed $P$ the fixed-spectrum inequality $B\le c(Q)\Delta$ remains open, as does the universal finite-$q$ mixed-state coefficient bound. The unrestricted output-rank constants $C(2)$ and $C(3)$ for the squared full trace-norm score remain open. The thinning identity for deficiency is an ordered-limit statement, with small-$t$ bounds at fixed faithful matrices. Formal coverage of the new claims is outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 75. Exact finite marginal Gibbs matching
+
+**Theorem 75.1 (Global matching and exact fibre optimizer).** Let $\sigma>0$ be a density on finite complex spaces $R\otimes E$, write $V H=H\otimes I_E$, let $V^\dagger=\operatorname{Tr}_E$ for the Hilbert–Schmidt pairing, and put $Q=V^\dagger\sigma$. Use natural logarithms. For a retained density $P$, let $\ell(P)$ be the infimum of $D(\rho\Vert\sigma)-D(P\Vert Q)$ over joint states with marginal $P$. For $P>0$ there is a unique Hermitian field $H(P)$ such that $\Omega(P)=\exp(\log\sigma+VH(P))$ has marginal $P$. The matching map and its inverse extend analytically between all Hermitian fields and the positive definite cone of arbitrary mass. For every trial state on the fibre,
+
+$$
+D(\rho\Vert\sigma)-D(P\Vert Q)
+ =D(\rho\Vert\Omega(P))+\ell(P),\qquad
+\ell(P)=\operatorname{Tr}P[H(P)-\log P+\log Q].
+$$
+
+For singular $P$ with support $\Pi$, the unique optimizer has support exactly $\operatorname{ran}\Pi\otimes E$. On that space the same construction uses the compression of $\log\sigma$ as the reference logarithm and matches the faithful restriction of $P$. The identity with the relative entropy to the optimizer continues to hold for all trials on this support.
+
+For a positive definite marginal of mass $a>0$, minimize $F_P(H)=\operatorname{Tr}\exp(\log\sigma+VH)-\operatorname{Tr}PH$. The exponential derivative and cyclicity give $\mathrm dF_P(H)[K]=\operatorname{Tr}[(V^\dagger\Omega-P)K]$, where $\Omega=\exp(\log\sigma+VH)$. Define the positive Hilbert–Schmidt operator $\mathcal K_X(B)=\int_0^1 X^s B X^{1-s}\,\mathrm ds$. The second derivative is $\langle VK,\mathcal K_\Omega VK\rangle$. In an eigenbasis of $\Omega$ its coefficients are strictly positive logarithmic means, hence $F_P$ is strictly convex. Write $M,m$ for the extreme eigenvalues of $H$ and $c,p$ for the least eigenvalues of $\sigma,P$. The maximum eigenvalue of $\log\sigma+VH$ is at least $\log c+M$. Also $\operatorname{Tr}P(MI-H)\ge p(M-m)$. Thus $F_P(H)\ge c e^M-aM+p(M-m)$. Sublevels bound $M$ from both sides and then bound $M-m$. The minimum exists by compactness and is unique by strict convexity. Stationarity gives the physical marginal. The derivative of the matching map is $J=V^\dagger\mathcal K_\Omega V>0$ and is invertible. The local analytic inverses agree by uniqueness and cover the positive cone.
+
+Trace expansion on the fibre gives the displayed identity for normalized states, with singular trials allowed by continuity of $x\log x$. Klein's inequality gives uniqueness. At singular $P$ every feasible state $\rho$ has zero trace against $(I-\Pi)\otimes I_E$, so its square root annihilates the complementary space. Restrict the minimization to $\operatorname{ran}\Pi\otimes E$ and run the same argument with positive reference $\exp((\Pi\otimes I_E)\log\sigma(\Pi\otimes I_E)|_{\operatorname{ran}\Pi\otimes E})$, whose mass need not be one. The compressed logarithm is exactly the linear term of the original objective on this support. This also gives the fibre identity by trace expansion there. For the two-flag path of Lemma 68.1, the global field agrees with the local matching branch at small positive rare weight and extends it analytically throughout the positive interval $t>0$, $Q-tS>0$.
+
+## 76. Modular Hessian and affine equality
+
+**Theorem 76.1 (Hessian and ordinary Petz tangent).** In Theorem 75.1 let $P>0$ have trace one, put $\Omega=\Omega(P)$, and take a traceless Hermitian tangent $T$. Set $G=\mathcal K_P^{-1}T$, $W=(\mathcal K_P-J)G$. Then
+
+$$
+\begin{aligned}
+\mathrm d\ell(P)[T]&=\operatorname{Tr}T[H(P)-\log P+\log Q],\\
+\mathrm d^2\ell(P)[T,T]
+ &=\langle T,(J^{-1}-\mathcal K_P^{-1})T\rangle
+ =\langle G,(\mathcal K_P-J)G\rangle+\langle W,J^{-1}W\rangle .
+\end{aligned}
+$$
+
+Both terms in the last expression are nonnegative. Its vanishing is equivalent to
+
+$$
+\Omega^{iu}(G\otimes I_E)\Omega^{-iu}
+  =(P^{iu} G P^{-iu})\otimes I_E\qquad(u\in\mathbb R),
+$$
+
+and also to $V^\dagger\mathcal R_\Omega(T)=T$, where for any faithful joint state $X$ with marginal $P_X$ the ordinary Petz map is
+
+$$
+\mathcal R_X(B)=X^{1/2}V(P_X^{-1/2}BP_X^{-1/2})X^{1/2}.
+$$
+
+In a null direction the joint optimizer tangent equals $\mathcal R_\Omega(T)$.
+
+Differentiating the value formula, $\operatorname{Tr}P\,\mathrm dH=0$ follows by differentiating $\operatorname{Tr}\exp(\log\sigma+VH)=1$. The eigenbasis formula for $\mathrm D\log_P$ gives $\operatorname{Tr}P\,\mathrm D\log_P[T]=\operatorname{Tr}T=0$. The derivatives of matching and of the logarithm are $J^{-1}$ and $\mathcal K_P^{-1}$, respectively. The joint tangent is $\mathcal K_\Omega VJ^{-1}T$. Expanding $T=JG+W$ in the inverse quadratic proves the second equality.
+
+On the complex Hilbert–Schmidt spaces write $L_XB=XB$, $R_XB=BX$, and $\Delta_X=L_XR_X^{-1}$. The map $U=R_\Omega^{1/2}VR_P^{-1/2}$ satisfies $U^\dagger U=I$ and $U^\dagger\Delta_\Omega U=\Delta_P$ by $V^\dagger R_\Omega V=R_P$ and $V^\dagger L_\Omega V=L_P$. For $f(x)=\int_0^1 x^s\,\mathrm ds$, one has $\mathcal K_X=R_X f(\Delta_X)$. Hence $\mathcal K_P-J=R_P^{1/2}[f(\Delta_P)-U^\dagger f(\Delta_\Omega)U]R_P^{1/2}$. For $t>0$ put $S_t=\Delta_\Omega+tI$, $B_t=\Delta_P+tI$. Expansion of the square, using $U^\dagger S_t U=B_t$, yields
+
+$$
+\langle b,[U^\dagger S_t^{-1}U-B_t^{-1}]b\rangle
+ =\|S_t^{1/2}(S_t^{-1}U b-U B_t^{-1}b)\|_2^2 .
+$$
+
+In the scalar beta integral $x^s=(\sin(\pi s)/\pi)\int_0^\infty t^{s-1}x/(x+t)\,\mathrm dt$ for $0<s<1$, the identity terms cancel in the compression defect. The remaining integrand is nonnegative, so Tonelli's theorem and $\int_0^1(\sin(\pi s)/\pi)t^s\,\mathrm ds=(t+1)/((\log t)^2+\pi^2)$ give the exact remainder
+
+$$
+\langle G,(\mathcal K_P-J)G\rangle
+ =\int_0^\infty \frac{t+1}{(\log t)^2+\pi^2}
+      \|S_t^{1/2}(S_t^{-1}U b-U B_t^{-1}b)\|_2^2\,\mathrm dt,
+ \qquad b=R_P^{1/2}G .
+$$
+
+If the Hessian vanishes, the positive weight and continuity give $S_t^{-1}Ub=UB_t^{-1}b$ for every $t>0$. Expanding for large $t$ gives $\Delta_\Omega^j Ub=U\Delta_P^j b$ for each $j\ge0$. Polynomial interpolation on the combined finite spectra gives intertwining on this vector for every spectral function. Apply $x^{iu}$ and cancel $R_\Omega^{1/2}$ to get the stated modular identity. Conversely, differentiate that identity in $u$ and interpolate on the logarithmic spectra to recover the resolvent identities. Zero in the remainder gives $(\mathcal K_P-J)G=0$ by positivity, so $J^{-1}T=G$.
+
+For the null tangent, apply modular intertwining to $x^{-1/2}f(x)$. The identity $X^{-1/2}\mathcal K_X(B)X^{-1/2}=\Delta_X^{-1/2}f(\Delta_X)B$ gives $\mathcal K_\Omega(VG)=\mathcal R_\Omega(T)$, with marginal $T$. Conversely, let $\mathcal C_X=L_X^{1/2}R_X^{1/2}$ and $B=\mathcal C_P^{-1}T$. If $V^\dagger\mathcal R_\Omega(T)=T$, then $V^\dagger\mathcal C_\Omega V B=\mathcal C_P B$. The compression identity and beta integral for $f(x)=x^{1/2}$ give the same nonnegative resolvent integral, now with weight $t^{1/2}/\pi$, and zero defect on $B$. This gives spectral intertwining on $B$. Applying a spectral function to that vector preserves intertwining, in particular for $G=\mathcal K_P^{-1}\mathcal C_P B=(\Delta_P^{1/2}/f(\Delta_P))B$.
+
+**Proposition 76.2 (Finite displacement and the whole equality line).** For faithful retained densities $P_0,P_1$ write $\Omega_i=\Omega(P_i)$ and $g_0=H(P_0)-\log P_0+\log Q$. The Bregman gap of the minimal loss is
+
+$$
+\begin{aligned}
+\ell(P_1)-\ell(P_0)-\operatorname{Tr}(P_1-P_0)g_0
+ &=D(\Omega_1\Vert\Omega_0)-D(P_1\Vert P_0)\\
+ &=\int_0^1(1-s)\,\mathrm d^2\ell(P_0+s(P_1-P_0))[P_1-P_0,P_1-P_0]\,\mathrm ds.
+\end{aligned}
+$$
+
+Equality to zero holds exactly when $\Omega_1=\mathcal R_{\Omega_0}(P_1)$. A traceless Hermitian $T$ is Hessian-null at $P_0$ exactly when a faithful point $P_0+uT$, $u\ne0$, has zero Bregman gap from $P_0$. In that case $\Omega(P_0+uT)=\mathcal R_{\Omega_0}(P_0+uT)$ and the entropy gap on the right vanishes for every $u$ with $P_0+uT$ a density, including singular endpoints.
+
+Trace expansion gives $D(\Omega_1\Vert\Omega_0)=\operatorname{Tr}P_1[H(P_1)-H(P_0)]$. Subtract the retained entropy and use Theorem 75.1 for the first identity. Taylor's formula gives the integral and the Petz equality criterion gives the stated finite equality. Write $P_u=P_0+uT$. If $T$ is null, Theorem 76.1 gives $V^\dagger\mathcal R_{\Omega_0}(T)=T$. The state $\rho_u=\mathcal R_{\Omega_0}(P_u)$ has marginal $P_u$ by linearity. Data processing for the trace-preserving Petz map and the physical partial trace gives $D(\rho_u\Vert\Omega_0)=D(P_u\Vert P_0)$. On this fibre $D(\rho\Vert\sigma)-D(\rho\Vert\Omega_0)=\operatorname{Tr}P_u H(P_0)$ is constant. Data processing therefore gives minimality of $\rho_u$ and Theorem 75.1 gives uniqueness, with the support restriction at a singular endpoint. Conversely, finite equality at one faithful point with $u\ne0$ gives $\Omega(P_u)=\mathcal R_{\Omega_0}(P_u)$. Taking the marginal and using linearity yields fixation of $T$, hence Hessian nullity.
+
+**Example 76.3 (Original reference in a Hessian-null direction).** On two qubits take the Pauli matrices $Y,Z$, put $A=Z\otimes Z/\sqrt2$, $F=Y/\sqrt2$, and set
+
+$$
+\Omega=e^A/[4\cosh(1/\sqrt2)],\qquad
+\sigma=e^{A-F\otimes I}/[4\cosh 1],\qquad P=I/2,\qquad T=Z/2 .
+$$
+
+The marginal of $\Omega$ is $P$ and its matching field is $F+\log(\cosh 1/\cosh(1/\sqrt2)) I$. The modular condition holds since $\Omega$ commutes with $Z\otimes I$ and $G=Z$. For the original reference, $Q=(I-bY)/2$ with $b=\tanh(1)/\sqrt2$, and $Q^{-1/2}TQ^{-1/2}=Z/\sqrt{1-b^2}$. In the two $Z_E$ blocks the exponent of $\sigma$ is $K_j=(jZ-Y)/\sqrt2$ for $j=\pm1$, with $K_j^2=I$. In the square-root sandwich the terms $\{K_j,Z\}$ and $K_j ZK_j$ cancel upon summing, leaving $2\cosh^2(1/2)Z$ before normalization. Thus
+
+$$
+V^\dagger\mathcal R_\sigma(T)=\frac{1+\cosh 1}{\sqrt{2(1+\cosh^2 1)}}\,T .
+$$
+
+The coefficient is strictly less than one because the squared denominator exceeds the squared numerator by $(\cosh 1-1)^2$. The tangent recovered by $\mathcal R_\Omega$ has marginal $T$.
+
+## 77. Exact fixed-vector coefficient in the retained hierarchy
+
+**Theorem 77.1 (Sharp coefficient for exact minimizers at fixed retained vector).** Fix $d\ge2$ and a real unit vector $p$ with $p_i>0$ in the retained eigenbasis. Write $P=pp^\dagger$. For any finite flag space with faithful density $\Lambda$, take a fixed Hermitian block matrix $X=(X_{ij})$ with $\operatorname{Tr}X_{ij}=0$ for each pair, and put
+
+$$
+Q_t=\frac{\operatorname{diag}_{i=1}^d(t^{2(i-1)})}{\sum_{i=1}^d t^{2(i-1)}},
+\qquad
+\sigma_{t,\epsilon}=(Q_t^{1/2}\otimes I)(I\otimes\Lambda+\epsilon X)(Q_t^{1/2}\otimes I).
+$$
+
+For $t>0$ and sufficiently small $|\epsilon|$, the reference is faithful with exact marginal $Q_t$. Let $\Omega_{t,\epsilon}$ be the exact Gibbs optimizer at $P$, and $\delta_{t,\epsilon}$ its true Umegaki loss under the physical partial trace. For each direction giving positive loss near the limit, the quotient $\|\Omega_{t,\epsilon}-\mathcal R_{\sigma_{t,\epsilon}}(P)\|_1^2/\delta_{t,\epsilon}$ has a joint limit as $t\downarrow0$, $\epsilon\to0$, $\epsilon\ne0$. Its sharp bound over the fixed flag data is
+
+$$
+2\lambda_{\max}(T_p),\qquad
+T_p=\operatorname{diag}_{i=1}^d(1+2(d-i))-pp^\dagger .
+$$
+
+This includes noncommuting flag blocks and faithful nonflat flag references. Two classical flags attain the bound in the joint limit. At fixed sufficiently small nonzero finite parameters the strict lower approximations persist for faithful Gibbs sources and faithful retained marginals. In $d=2$ the bound is $3+\sqrt{1+8p_2^2}$. It is strictly below $4d-2$ at every admissible fixed $p$, and its supremum over these $p$ is $4d-2$.
+
+Let $J_p v=p\otimes v$, $r_i=p_i^2$ and $L=\Lambda^{1/2}$. By Theorem 75.1, $\Omega_{t,\epsilon}=J_p\tau_{t,\epsilon}J_p^\dagger$ with $\tau_{t,\epsilon}$ the normalized exponential of $J_p^\dagger\log\sigma_{t,\epsilon}J_p$. The compression of $\log Q_t\otimes I_E$ is scalar and cancels in that normalization.
+
+We recall the relative logarithm and square-root limits of the earlier hierarchical calculation. Put $C=I\otimes\Lambda+\epsilon X$ and $D_t=\operatorname{diag}_i(t^{i-1}I_E)$. Uniformly with each fixed order of $\epsilon$ derivatives on a small interval,
+
+$$
+\begin{aligned}
+\log(D_t C D_t)-\log D_t^2&\longrightarrow\operatorname{diag}_i(\log F_i),\\
+(D_t C D_t)^{1/2}D_t^{-1}&\longrightarrow A,
+\end{aligned}
+$$
+
+where $F_i$ are the ordered block Schur pivots of $C$ and $A$ is the upper triangular factor with $A^\dagger A=C$ and positive diagonal blocks. To see the uniformity, split off the first block and denote the remaining scale by $D_r=\operatorname{diag}_{j=1}^{d-1}(t^j I_E)$. The low invariant subspace is the graph of $ZD_r$ over the last blocks. The graph equation is $C_{11}Z+C_{1r}=ZD_r^2(C_{r1}Z+C_{rr})$. The analytic implicit function theorem at $t=0$ applies since its derivative in $Z$ there is multiplication by $C_{11}$, and $Z(0,\epsilon)=-C_{11}^{-1}C_{1r}$. The isometry of the graph has columns $\binom{ZD_r}{I}(I+D_r Z^\dagger ZD_r)^{-1/2}$. Expanding the last factor as $I+D_r Y D_r$ with analytic $Y$ shows that the low compression is $D_r C_{\rm red}D_r$ with $C_{\rm red}$ analytic and equal at $t=0$ to the Schur complement of $C_{11}$. The complementary graph isometry tends to the first block inclusion. Dividing the low compression by $t^2$ and iterating gives an analytic diagonalizer $U=I+O(t)$ with blocks $t^{2(i-1)}G_i(t,\epsilon)$, where $G_i(0,\epsilon)=F_i(\epsilon)>0$. In the logarithm the error from conjugating $\log D_t^2$ is $O(t|\log t|)$ with the same derivative control. For the square root the numerator extends analytically using the blocks $t^{i-1}G_i^{1/2}$. The right-preconditioned square root has Gram matrix exactly $C$, so boundedness forces the Taylor coefficients below degree $j-1$ in column $j$ to vanish for each small $\epsilon$. The quotient extends analytically. Self-adjointness of the numerator forces the limiting lower blocks to vanish. The Gram identity gives invertible diagonal blocks, which are positive by continuity. This identifies the triangular factor uniquely.
+
+Each pivot has expansion $F_i=\Lambda+\epsilon X_{ii}-\epsilon^2\sum_{k<i}X_{ik}\Lambda^{-1}X_{ki}+O(\epsilon^3)$ by the Schur formula. The compressed limiting logarithm is $\sum_i r_i\log F_i$. With $M=\sum_i r_i X_{ii}$ its derivative at zero is $\mathrm D\log_\Lambda[M]$. The derivative of the normalized exponential is therefore $M$ since $\operatorname{Tr}M=0$. In particular $\tau_{0,0}=\Lambda$, $\partial_\epsilon\tau_{0,0}=M$. The uniform limits carry through this normalization since the exponential trace has a strictly positive lower bound locally.
+
+Write $\kappa_\Lambda(B)=\operatorname{Tr}B\,\mathrm D\log_\Lambda[B]$ on Hermitian matrices, $D_i=X_{ii}-M$, and let $S$ be the Sylvester derivative of the square root, $LS(B)+S(B)L=B$. The limiting quadratic cost and first residual are
+
+$$
+\begin{aligned}
+\delta_{t,\epsilon}/\epsilon^2 &\longrightarrow g/2,\qquad
+g=\sum_i r_i\kappa_\Lambda(D_i)+2\sum_{i<j}r_j\|L^{-1}X_{ij}\|_2^2,\\
+\|\Omega_{t,\epsilon}-\mathcal R_{\sigma_{t,\epsilon}}(P)\|_1/|\epsilon|
+ &\longrightarrow \|E_0\|_1,\qquad E_0=J_p M J_p^\dagger-ZLJ_p^\dagger-J_pLZ^\dagger,\\
+Z_i&=p_iS(X_{ii})+\sum_{j>i}p_j L^{-1}X_{ij}.
+\end{aligned}
+$$
+
+For the first formula, the entropy loss is $\operatorname{Tr}\tau(\log\tau-J_p^\dagger(\log\sigma_{t,\epsilon}-\log Q_t\otimes I)J_p)$. At $t=0$ the second derivative terms involving $\tau''$ cancel by normalization and stationarity at $\Lambda$. Using $\operatorname{Tr}\Lambda\,\mathrm D\log_\Lambda[B]=\operatorname{Tr}B$ and $\operatorname{Tr}\Lambda\,\mathrm D^2\log_\Lambda[B,B]=-\kappa_\Lambda(B)$, the remaining cost is $\kappa_\Lambda(M)-2\operatorname{Tr}M\,\mathrm D\log_\Lambda[M]+\sum_i r_i\kappa_\Lambda(X_{ii})$ plus the displayed off-diagonal cost from the second-order pivots. For every $t>0$, the value and its first derivative vanish at $\epsilon=0$ by product recovery and nonnegativity for both signs. Uniform third derivatives give the joint limit. The second formula follows by differentiating $A^\dagger A=C$ at zero. The diagonal derivative is $S(X_{ii})$ and the upper derivative is $L^{-1}X_{ij}$. The preconditioned square root and its adjoint sandwich $P\otimes I$ in the actual ordinary return. Both source and return equal $P\otimes\Lambda$ at $\epsilon=0$, and the uniform derivatives thus give the claimed norm limit. If $g=0$, each $X_{ii}=M$ and each off-diagonal block is zero, giving a product reference and zero loss. If $g>0$, the loss is positive for sufficiently small admissible parameters.
+
+For a single joint Hermitian contraction $Y$, let $B_i$ be the block rows of $YJ_p$ and $B_0=\sum_i p_i B_i=J_p^\dagger YJ_p$. Then $\sum_i B_i^\dagger B_i\le I$. Pairing $E_0$ with $Y$ gives
+
+$$
+-2\operatorname{Re}\sum_i p_i\operatorname{Tr}[(B_i-p_iB_0)^\dagger S(D_i)L]
+-2\operatorname{Re}\sum_{i<j}p_j\operatorname{Tr}[B_i^\dagger (L^{-1}X_{ij})L].
+$$
+
+Indeed, the common $M$ contribution cancels since $B_0$ is Hermitian and $LS(M)+S(M)L=M$. The centering by $p_iB_0$ uses $\sum_i r_i D_i=0$. For a flag matrix $B$, the squared dual norm of $2\operatorname{Re}\operatorname{Tr}B^\dagger S(D)L$ against $\kappa_\Lambda(D)$ is at most $\|BL\|_2^2$. In an eigenbasis this follows from the mean inequality $m_{\log}(x,y)/(\sqrt x+\sqrt y)^2\le1/4$ applied to the entries of $BL+LB^\dagger$, using $\|BL+LB^\dagger\|_2\le2\|BL\|_2$. The scalar inequality is the arithmetic mean bound for the logarithmic mean of $\sqrt x,\sqrt y$. The off-diagonal functional has squared dual norm $2\|B_i L\|_2^2$ for each $i<j$ against its weighted cost. Cauchy–Schwarz and centering therefore give
+
+$$
+|\operatorname{Tr}Y E_0|^2\le g\left[\sum_i(1+2(d-i))\|B_i L\|_2^2-\|B_0 L\|_2^2\right].
+$$
+
+The bracket is the quadratic form of $T_p$ on the Hilbert–Schmidt components $(B_i L)_i$. Since $\sum_i\|B_i L\|_2^2\le\operatorname{Tr}\Lambda=1$, trace-norm duality gives $\|E_0\|_1^2\le g\,\lambda_{\max}(T_p)$.
+
+For attainment, take a real unit top eigenvector $v$ of $T_p$ and a real self-adjoint orthogonal reflection $U$ with $Up=v$. For $p\ne v$ use $U=I-2(p-v)(p-v)^\dagger/\|p-v\|^2$, and for $p=v$ use the identity. Set $\Lambda=I/2$ on two flags, $J_f=\operatorname{diag}(1,-1)$ and $Y=U\otimes J_f$. Thus $B_i=v_iJ_f$ and $B_0=(p^\dagger v)J_f$. Choose the flag blocks by
+
+$$
+X_{ii}=-(B_i-p_i B_0)/(2p_i),\qquad
+L^{-1}X_{ij}=-B_iL/p_j\quad(i<j),\qquad X_{ji}=X_{ij}^\dagger .
+$$
+
+They are diagonal and traceless on the flags with $M=0$. Here $L=I/\sqrt2$ and $S(D)=D/\sqrt2$. Substituting into the cost and pairing gives $g=v^\dagger T_p v=\operatorname{Tr}Y E_0>0$. The upper bound forces $\|E_0\|_1=g$, so the quotient tends to $2\lambda_{\max}(T_p)$. At a fixed finite positive-loss tuple replace $P$ by $(1-\eta)P+\eta I/d$ and use its exact optimizer. As $\eta\downarrow0$, any cluster point lies on the original fibre. The feasible trial $(1-\eta)\Omega_{t,\epsilon}+\eta(I/d\otimes\Lambda)$ and continuity of entropy against the faithful reference force each cluster point to minimize the original objective. Uniqueness then gives convergence and continuity of the quotient. The approximating optimizers are faithful by Theorem 75.1.
+
+For $d=2$, the two eigenvalues of $T_p$ have sum $3$ and product $2p_1^2$, giving the stated formula. For all $d$, testing on $e_1$ gives $\lambda_{\max}(T_p)\ge 2d-1-p_1^2$. Equality to the maximum diagonal entry $2d-1$ would require a vector in the span of $e_1$ orthogonal to $p$, which is impossible. Taking admissible $p$ with $p_1\to0$ yields the stated supremum.
+
+## 78. Explicit finite violation for exact faithful Gibbs recovery
+
+**Example 78.1 (Strict excess over four at a rational reference).** On a retained qubit and two classical flags $j=\pm1$, set $q=2^{-16}$ and $X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Write the reference blocks as $M_j/2$, where
+
+$$
+M_j=\begin{pmatrix}
+q(1-j/4)&j/1024\\
+j/1024&1-q(1-j/4)
+\end{pmatrix},
+\qquad Q=\operatorname{diag}(q,1-q).
+$$
+
+The determinants are positive and $Q=(M_++M_-)/2$ is the physical marginal. Set $A_j=\exp(\log M_j+16X_0)$ and $a=\operatorname{Tr}(A_++A_-)$. The faithful joint state with blocks $\Omega_j=A_j/a$ has faithful marginal $P=\Omega_++\Omega_-$ and exact matching field $16X_0-\log(a/2)I$. By Theorem 75.1 it is the optimizer for $P$. The return blocks are $R_j=M_j^{1/2}Q^{-1/2}P Q^{-1/2}M_j^{1/2}/2$, using the original reference $\sigma$.
+
+To verify the strict quotient, for each real symmetric $2\times2$ matrix $B$ in these formulas compute $\lambda_\pm=(B_{11}+B_{22})/2\pm\sqrt{((B_{11}-B_{22})/2)^2+B_{12}^2}$. Evaluate the logarithms, exponentials and square roots by $f(B)=f(\lambda_-)I+(f(\lambda_+)-f(\lambda_-))(B-\lambda_-I)/(\lambda_+-\lambda_-)$. The two eigenvalues of each $\Omega_j-R_j$ straddle zero, so their difference is its full trace norm. Directed interval evaluation at 65 decimal digits gives
+
+$$
+\begin{aligned}
+0.029696 &< \ell(P) <0.029697,\\
+4.474 &< \frac{\|\Omega-\mathcal R_\sigma(P)\|_1^2}{\ell(P)} <4.475,
+\qquad \|\Omega-\mathcal R_\sigma(P)\|_1^2-4\ell(P)>0.014 .
+\end{aligned}
+$$
+
+The replay evaluates $\ell(P)$ both by the matching field and by direct joint minus retained relative entropy. The example concerns the same exact finite fibre optimizer and original-reference score as Theorem 77.1.
+
+## Sources and scope for §§75–78
+
+The finite matching, Hessian and equality results are from *petz-global-marginal-gibbs-modular-hessian-proof.txt* (SHA-256 `42bd95ae2a3874176265242b3278a325912d021fa4f2c6012b5cd8c00605cb32`). The independent Codex CLI review, flight `6b0dbafc8c08a6070d91432d`, approved the scope and supplied the affine equality argument and the mismatched-reference example. The two-flag matching identity given a matching field precedes this supplement. The retained-spectrum derivative result formalized upstream concerns §71.1. Global matching and the modular Hessian are tracked for Lean in the requests repository. The finite equality criterion is Petz's sufficiency theorem. [Two-flag matching](https://github.com/the-omega-institute/trureturing/pull/36485) · [Retained-spectrum proof](https://github.com/the-omega-institute/trureturing/pull/36633) · [Formalization request #982](https://github.com/the-omega-institute/trureturing-requests/issues/982) · [Petz, Sufficiency of Channels over von Neumann Algebras (1988)](https://doi.org/10.1093/qmath/39.1.97)
+
+The fixed-vector theorem is from *petz-hierarchical-matched-fixed-vector-sharp-proof.txt* (SHA-256 `6543b211c4810a9cef011ea37d04c9211f5d12ebc60b7d48ddaf401b38cda6e5`), approved in independent Codex CLI flight `6b0dbcec6bebc2ebdf1ad986`. The hierarchy, derivative convergence and common contraction calculation build on *petz-retained-qubit-decisive-20261121/hierarchical-retained-tangent-sharp.txt* (SHA-256 `9717f6ba2824b6a3111611e4501bec47baf457eb4a42f7feab6e8ed6c426607c`). The lower bound $C_{\rm EP}(d)\ge4d-2$ for the wider finite-pair supremum over exact fibre minimizers was already established, including faithful approximations, in *petz-retained-qubit-decisive-20261121/all-rank-entropy-projection-obstruction.txt* (SHA-256 `49b01a4ffccccbc296474ce505fb5da5e2795c4cbf14d8071e9385714647b022`). That construction gave the fixed-$p$ lower estimate $2(2d-1-p_1^2)$. The refinement here identifies the exact fixed-$p$ coefficient in the stated hierarchical limit.
+
+The earlier qubit obstruction to four is in *petz-retained-qubit-decisive-20261121/entropy-projection-obstruction.txt*. The explicit rational-reference example of §78 comes from Oracle task `93594240-e806-4e6a-a1a8-a88f908ca341` and was checked with `petz-matched-gibbs-rational-reference-check.py` (SHA-256 `276ffdbde2a0fd3108fc76a6b605642740edf2737d299c6c93d63d3789a3f7da`). The unrestricted output-rank constants $C(2)$ and $C(3)$ remain open. Formal coverage of the claims in this supplement is outstanding.
+
+## 追加锚（本行以下为增补区）

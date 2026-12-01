@@ -1,0 +1,48 @@
+**Theorem 76.1 (Hessian and ordinary Petz tangent).** In Theorem 75.1 let $P>0$ have trace one, put $\Omega=\Omega(P)$, and take a traceless Hermitian tangent $T$. Set $G=\mathcal K_P^{-1}T$, $W=(\mathcal K_P-J)G$. Then
+
+$$
+\begin{aligned}
+\mathrm d\ell(P)[T]&=\operatorname{Tr}T[H(P)-\log P+\log Q],\\
+\mathrm d^2\ell(P)[T,T]
+ &=\langle T,(J^{-1}-\mathcal K_P^{-1})T\rangle
+ =\langle G,(\mathcal K_P-J)G\rangle+\langle W,J^{-1}W\rangle .
+\end{aligned}
+$$
+
+Both terms in the last expression are nonnegative. Its vanishing is equivalent to
+
+$$
+\Omega^{iu}(G\otimes I_E)\Omega^{-iu}
+  =(P^{iu} G P^{-iu})\otimes I_E\qquad(u\in\mathbb R),
+$$
+
+and also to $V^\dagger\mathcal R_\Omega(T)=T$, where for any faithful joint state $X$ with marginal $P_X$ the ordinary Petz map is
+
+$$
+\mathcal R_X(B)=X^{1/2}V(P_X^{-1/2}BP_X^{-1/2})X^{1/2}.
+$$
+
+In a null direction the joint optimizer tangent equals $\mathcal R_\Omega(T)$.
+
+Differentiating the value formula, $\operatorname{Tr}P\,\mathrm dH=0$ follows by differentiating $\operatorname{Tr}\exp(\log\sigma+VH)=1$. The eigenbasis formula for $\mathrm D\log_P$ gives $\operatorname{Tr}P\,\mathrm D\log_P[T]=\operatorname{Tr}T=0$. The derivatives of matching and of the logarithm are $J^{-1}$ and $\mathcal K_P^{-1}$, respectively. The joint tangent is $\mathcal K_\Omega VJ^{-1}T$. Expanding $T=JG+W$ in the inverse quadratic proves the second equality.
+
+On the complex Hilbert–Schmidt spaces write $L_XB=XB$, $R_XB=BX$, and $\Delta_X=L_XR_X^{-1}$. The map $U=R_\Omega^{1/2}VR_P^{-1/2}$ satisfies $U^\dagger U=I$ and $U^\dagger\Delta_\Omega U=\Delta_P$ by $V^\dagger R_\Omega V=R_P$ and $V^\dagger L_\Omega V=L_P$. For $f(x)=\int_0^1 x^s\,\mathrm ds$, one has $\mathcal K_X=R_X f(\Delta_X)$. Hence $\mathcal K_P-J=R_P^{1/2}[f(\Delta_P)-U^\dagger f(\Delta_\Omega)U]R_P^{1/2}$. For $t>0$ put $S_t=\Delta_\Omega+tI$, $B_t=\Delta_P+tI$. Expansion of the square, using $U^\dagger S_t U=B_t$, yields
+
+$$
+\langle b,[U^\dagger S_t^{-1}U-B_t^{-1}]b\rangle
+ =\|S_t^{1/2}(S_t^{-1}U b-U B_t^{-1}b)\|_2^2 .
+$$
+
+In the scalar beta integral $x^s=(\sin(\pi s)/\pi)\int_0^\infty t^{s-1}x/(x+t)\,\mathrm dt$ for $0<s<1$, the identity terms cancel in the compression defect. The remaining integrand is nonnegative, so Tonelli's theorem and $\int_0^1(\sin(\pi s)/\pi)t^s\,\mathrm ds=(t+1)/((\log t)^2+\pi^2)$ give the exact remainder
+
+$$
+\langle G,(\mathcal K_P-J)G\rangle
+ =\int_0^\infty \frac{t+1}{(\log t)^2+\pi^2}
+      \|S_t^{1/2}(S_t^{-1}U b-U B_t^{-1}b)\|_2^2\,\mathrm dt,
+ \qquad b=R_P^{1/2}G .
+$$
+
+If the Hessian vanishes, the positive weight and continuity give $S_t^{-1}Ub=UB_t^{-1}b$ for every $t>0$. Expanding for large $t$ gives $\Delta_\Omega^j Ub=U\Delta_P^j b$ for each $j\ge0$. Polynomial interpolation on the combined finite spectra gives intertwining on this vector for every spectral function. Apply $x^{iu}$ and cancel $R_\Omega^{1/2}$ to get the stated modular identity. Conversely, differentiate that identity in $u$ and interpolate on the logarithmic spectra to recover the resolvent identities. Zero in the remainder gives $(\mathcal K_P-J)G=0$ by positivity, so $J^{-1}T=G$.
+
+For the null tangent, apply modular intertwining to $x^{-1/2}f(x)$. The identity $X^{-1/2}\mathcal K_X(B)X^{-1/2}=\Delta_X^{-1/2}f(\Delta_X)B$ gives $\mathcal K_\Omega(VG)=\mathcal R_\Omega(T)$, with marginal $T$. Conversely, let $\mathcal C_X=L_X^{1/2}R_X^{1/2}$ and $B=\mathcal C_P^{-1}T$. If $V^\dagger\mathcal R_\Omega(T)=T$, then $V^\dagger\mathcal C_\Omega V B=\mathcal C_P B$. The compression identity and beta integral for $f(x)=x^{1/2}$ give the same nonnegative resolvent integral, now with weight $t^{1/2}/\pi$, and zero defect on $B$. This gives spectral intertwining on $B$. Applying a spectral function to that vector preserves intertwining, in particular for $G=\mathcal K_P^{-1}\mathcal C_P B=(\Delta_P^{1/2}/f(\Delta_P))B$.
+

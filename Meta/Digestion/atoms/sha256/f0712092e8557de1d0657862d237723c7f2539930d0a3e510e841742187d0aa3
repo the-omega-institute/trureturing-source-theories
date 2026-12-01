@@ -1,0 +1,14 @@
+**Proposition 76.2 (Finite displacement and the whole equality line).** For faithful retained densities $P_0,P_1$ write $\Omega_i=\Omega(P_i)$ and $g_0=H(P_0)-\log P_0+\log Q$. The Bregman gap of the minimal loss is
+
+$$
+\begin{aligned}
+\ell(P_1)-\ell(P_0)-\operatorname{Tr}(P_1-P_0)g_0
+ &=D(\Omega_1\Vert\Omega_0)-D(P_1\Vert P_0)\\
+ &=\int_0^1(1-s)\,\mathrm d^2\ell(P_0+s(P_1-P_0))[P_1-P_0,P_1-P_0]\,\mathrm ds.
+\end{aligned}
+$$
+
+Equality to zero holds exactly when $\Omega_1=\mathcal R_{\Omega_0}(P_1)$. A traceless Hermitian $T$ is Hessian-null at $P_0$ exactly when a faithful point $P_0+uT$, $u\ne0$, has zero Bregman gap from $P_0$. In that case $\Omega(P_0+uT)=\mathcal R_{\Omega_0}(P_0+uT)$ and the entropy gap on the right vanishes for every $u$ with $P_0+uT$ a density, including singular endpoints.
+
+Trace expansion gives $D(\Omega_1\Vert\Omega_0)=\operatorname{Tr}P_1[H(P_1)-H(P_0)]$. Subtract the retained entropy and use Theorem 75.1 for the first identity. Taylor's formula gives the integral and the Petz equality criterion gives the stated finite equality. Write $P_u=P_0+uT$. If $T$ is null, Theorem 76.1 gives $V^\dagger\mathcal R_{\Omega_0}(T)=T$. The state $\rho_u=\mathcal R_{\Omega_0}(P_u)$ has marginal $P_u$ by linearity. Data processing for the trace-preserving Petz map and the physical partial trace gives $D(\rho_u\Vert\Omega_0)=D(P_u\Vert P_0)$. On this fibre $D(\rho\Vert\sigma)-D(\rho\Vert\Omega_0)=\operatorname{Tr}P_u H(P_0)$ is constant. Data processing therefore gives minimality of $\rho_u$ and Theorem 75.1 gives uniqueness, with the support restriction at a singular endpoint. Conversely, finite equality at one faithful point with $u\ne0$ gives $\Omega(P_u)=\mathcal R_{\Omega_0}(P_u)$. Taking the marginal and using linearity yields fixation of $T$, hence Hessian nullity.
+
