@@ -1,0 +1,4 @@
+## 7. The two moderate windows
+
+Fix $r_m>0$ with $r_m\to0$ and $\sqrt m r_m\to\infty$. Write $v_m=m r_m^2$ and $c_m=m r_m$. Let $d_{ij}^{\rm mod}=\lim_m(\mu_{ij}-I)/r_m$ be finite, and assume $\kappa_m^2=o(r_m)$. Proposition 5.2 permits using the actual Umegaki centers at this scale. Define $J(z)=z^\mathsf T\Sigma^{-1}z/2$ and $U_+(d)=\max_{J(z)\le1}\min_j(d_j+z_j)$.
+

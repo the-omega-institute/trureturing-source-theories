@@ -1,0 +1,23 @@
+**Proposition 7.2 (Upper-window activity and a physical binary gap).** For one row of drifts $d$, choose $j$ minimizing $b_j^+=d_j+\sqrt2\,\sigma_j$, with $k\ne j$. Then
+
+$$
+U_+(d)=b_j^+
+\quad\Longleftrightarrow\quad d_k+\sqrt2\,\varrho\sigma_k\ge b_j^+.
+                                                                    \tag{14}
+$$
+
+If the inequality fails, both coordinates bind and $x=U_+(d)$ is the largest feasible root of $J(x-d_1,x-d_2)=1$. Equality in (14) permits a zero multiplier for the second constraint.
+
+*Proof.* The unique ellipsoid maximizer of coordinate $j$ has $z_j=\sqrt2\,\sigma_j$ and $z_k=\sqrt2\,\varrho\sigma_k$ by Cauchy–Schwarz after writing $z=\Sigma^{1/2}w$. It attains the binary bound precisely under (14). If (14) fails, the maximizer of coordinate $k$ also fails to attain a common optimum with just that coordinate binding, since its $j$ score is less than $b_j^+\le b_k^+$. A point with one strict constraint could otherwise be moved toward the maximizer of its binding coordinate along a short segment, increasing the common minimum. Hence both constraints bind. The maximizing point lies on the ellipsoid boundary because an interior point could increase both coordinates.
+
+Now set $\xi_{j,m}=-\sqrt2\,\sigma_j r_m$ by the physical inverse. The literal collar parameters satisfy $x_{j,m}=a_j+\xi_{j,m}/I_j'(a_j)+o(r_m)$. Use a common physical cut with $B_m=o(r_m)$, for instance $N_m=4+\lceil C\log m\rceil$ for sufficiently large fixed $C$. Both null rows have limiting drifts $d_j=-\sqrt2\,\sigma_j$. The single-alternative problem for either $j$, retaining both actual nulls, has upper moderate coefficient zero by the one-coordinate version of (13). In the common problem the coefficient is strictly negative and is the unique root in $(\max_j[-\sqrt2(1-\varrho)\sigma_j],0)$ of
+
+$$
+\frac{(\sqrt2+x/\sigma_1)^2+(\sqrt2+x/\sigma_2)^2
+ -2\varrho(\sqrt2+x/\sigma_1)(\sqrt2+x/\sigma_2)}{2(1-\varrho^2)}=1.
+                                                                    \tag{15}
+$$
+
+To see the strict lower endpoint, take the point maximizing the larger-standard-deviation coordinate. At the left endpoint its other coordinate is at its required boundary and its own coordinate has strict slack. Move a short distance toward the point maximizing the smaller-standard-deviation coordinate to give both strict slack. The right endpoint would require both distinct coordinate maxima at once. On the open interval both coordinates of $\Sigma^{-1}(x-d)$ are positive. After multiplication by positive factors each numerator is $\sqrt2(1-\varrho)+x(1/\sigma_j-\varrho/\sigma_k)$, positive by $x>-\sqrt2(1-\varrho)\sigma_j$ when the slope is nonnegative and by $x<0$ otherwise. Thus the left side of (15) is strictly increasing there, and the two binding constraints identify the root. The gap is a positive multiple of $c_m$ at actual worst alternative cost.
+
+

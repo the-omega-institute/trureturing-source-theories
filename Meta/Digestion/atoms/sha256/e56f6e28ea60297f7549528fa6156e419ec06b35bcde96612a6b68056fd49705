@@ -1,0 +1,28 @@
+**Corollary 8.3 (Separate calibration and strict common-threshold loss in the connected family).** On the identity-preserving volume window $\sqrt m B_m\to0$, suppose $\sqrt m\,\xi_{j,m}\to h_j\in\mathbb R$. For finite $\gamma=\lim\sqrt m\,u_m$, each single-alternative calibrated shifted test has its unregulated binary coefficient $h_j+\sigma_j\Phi^{-1}(\epsilon)$. In the compound test, separately calibrated coordinate thresholds
+
+$$
+A_{j,m}=mI+\sqrt m\,[x_\epsilon(h)-\gamma M_j-\eta_m],
+\qquad \eta_m\downarrow0\ \text{sufficiently slowly},             \tag{22}
+$$
+
+give feasible tests with the optimal unregulated coefficient $x_\epsilon(h)$. The common shifted threshold has the same coefficient precisely if $\gamma=0$ or $M_1=M_2$. For sufficiently small fixed $a>0$ in the connected tie, $M_2>M_1$. In this example, for every sequence $u_m\to0$, preservation by a common shifted threshold holds if and only if $\sqrt m u_m\to0$ on the identity-preserving volume window. Requiring identity comparison and preservation together in this example is equivalent to $\sqrt m B_m\to0$ and $\sqrt m u_m\to0$.
+
+*Proof.* On this window each null row has drift $h$ by Proposition 5.2 and Theorem 6.1. The binary threshold subtracts $\gamma M_j$ from its normalized cutoff and (21) adds it back. For (22) the separate boundaries of the shifted vector give the unregulated survival $1-\epsilon$ in the limit, since the shifts in the means are exactly the subtracted cutoffs. For every fixed downward margin there is a strict feasible rejection margin for large $m$. Choosing the margins tending slowly to zero gives exact level. The proof of (21) uses the respective coordinate boundary on each rectangle and yields $x_\epsilon(h)$ for both costs. A common scalar threshold instead gives, by (18) and common translation, $x_\epsilon(h-\gamma(M-M_{\min}\mathbf 1))$. At positive $\gamma$ and unequal moments the strict influence in Proposition 4.2 makes this coefficient strictly smaller. The comparison is with the optimum over the full observed quantum test algebra.
+
+In the connected example, let $p=p_+$ and $V=p(1-p)$. The partition function gives
+
+$$
+\log M_j=\psi(\theta+a_jv_j)+\psi(\theta-a_jv_j)-2\psi(\theta).
+$$
+
+Complementarity cancels the cubic term in $I_2$, so the tie implies $Vb^2=Va^2/2+V(1-2p)a^3/6+O(a^4)$, with $b/a\to1/\sqrt2$. The even expansions are $\log M_1=Va^2+O(a^4)$ and $\log M_2=2Vb^2+O(b^4)$. Thus $\log(M_2/M_1)=V(1-2p)a^3/3+O(a^4)>0$. With $0<h_2-h_1<\gamma(M_2-M_1)$ a positive shift even reverses the two raw shifted mean offsets. Both Gaussian coordinates still influence the common crossing.
+
+It remains to treat a subsequence $u_m\to0$ with $\sqrt m u_m\to\infty$. Use the moderate scale $r_m=u_m$. The unshifted normalized scores after subtracting $mI$ and dividing by $mu_m$ converge to zero under each null by the law of large numbers at that scale. Both null patterns agree at this scale by the identity-preserving window. With the subtracted penalties their common minimum converges in probability to $-M_2$. For every fixed small $\eta>0$, all feasible thresholds are eventually at most $mI+mu_m(-M_2+\eta)$. Take $6\eta<M_2-M_1$. Under one null use the rectangle of radius $\eta/2$ in the normalized unshifted vector centered at $(-M_2+M_1+3\eta,3\eta)$. Its probability is at least $\exp(-C_\eta m u_m^2)$ by the open moderate lower bound, since the unshifted drifts at this scale vanish. Intersect with both penalties divided by $mu_m$ lying within $\eta/2$ of $M_j$, losing at most $O(e^{-c_\eta m})$. Both shifted coordinates now strictly exceed $-M_2+\eta$, so this event is accepted at every feasible threshold. There $L_{i1}\le mI+mu_m(-M_2+M_1+4\eta)$. Change measure to the actual first alternative to obtain
+
+$$
+-\log \beta_1\le mI+mu_m(-M_2+M_1+4\eta)+O_\eta(m u_m^2).
+$$
+
+The loss divided by $\sqrt m$ diverges. Every subsequence where $\sqrt m u_m$ stays away from zero has a further subsequence with a positive finite limit or a divergent limit. Equation (18) and the preceding bound exclude both for preservation. Sufficiency follows from (18) at $\gamma=0$. Equation (12) then gives the joint criterion.
+
+

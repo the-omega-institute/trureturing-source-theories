@@ -1,0 +1,24 @@
+**Proposition 2.2 (Realizing the moving tie and its joint readout).** In the physical orbitals $u_\pm=(e_1\pm e_2)/\sqrt{2}$, write $K(p)$ for the symbol with diagonal $p=(p_+,p_-)$, where $p_- = 1-p_+$ and $p_+<1/2$ is sufficiently near the reference occupation. Choose it distinct from the reference occupation. On the four occupation outcomes $X=(X_+,X_-)$ let $P$ be the independent bit law with means $p$. Put $\theta=\operatorname{logit}(p)$ componentwise, $\psi(\theta)=\sum_\ell\log(1+e^{\theta_\ell})$, $v_1=(1,0)$ and $v_2=(1,1)$. Let $q_j(x)$ have logits $\theta+xv_j$, and $Q_j(x)$ its occupation law. The one-copy log-ratio and its center are
+
+$$
+\begin{aligned}
+\ell_j(x;X)&=\psi(\theta+xv_j)-\psi(\theta)-xv_j\cdot X,\\
+I_j(x)&=D(P\|Q_j(x))=\psi(\theta+xv_j)-\psi(\theta)-xv_j\cdot p,\\
+I_j'(x)&=v_j\cdot(q_j(x)-p)>0\quad(x>0),\\
+\ell_j(x;X)-I_j(x)&=-xv_j\cdot(X-p).
+\end{aligned}                                                     \tag{2}
+$$
+
+Fix a sufficiently small $a>0$ and the positive $b$ satisfying $I_1(a)=I_2(b)=I>0$. For any $\xi_{j,m}\to0$ there are unique $x_{j,m}$ near $a_1=a$, $a_2=b$ with $I_j(x_{j,m})=I+\xi_{j,m}$. The literal Hamiltonians are $H_0+W_j$, with $W_j=\mathcal F^{-1}(K(p),K(q_j(x_{j,m})))$. They realize the common uncut Gibbs null and the two distinct recovered alternatives exactly.
+
+*Proof.* Particle-hole symmetry gives equal reference site diagonals $1/2$, so the orbitals diagonalize the observed reference. Its nonzero negative hopping covariance puts the symmetric occupation below $1/2$. The exponential family on the two occupations gives (2). Both $I_j$ start at zero and have positive second derivative at zero. Strict increase for positive $x$ then gives the tie and the moving roots. All pairs fit in the open inverse neighborhood by choosing $p,a,b$ close enough to their reference values. A single joint measurement of the two orbital occupations gives both scores on one outcome. At the limiting tie the centered scores are $-a(X_+-p_+)$ and $-b((X_+-p_+)+(X_--p_-))$. With $V_\ell=p_\ell(1-p_\ell)$ the covariance is
+
+$$
+\Sigma=\begin{pmatrix}
+a^2V_+&abV_+\\ abV_+&b^2(V_++V_-)
+\end{pmatrix},\qquad
+\det\Sigma=a^2b^2V_+V_->0,\qquad
+\varrho=\frac{\Sigma_{12}}{\sigma_1\sigma_2}=\frac1{\sqrt2},\quad
+\sigma_j=\sqrt{\Sigma_{jj}}.                                      \tag{3}
+$$
+

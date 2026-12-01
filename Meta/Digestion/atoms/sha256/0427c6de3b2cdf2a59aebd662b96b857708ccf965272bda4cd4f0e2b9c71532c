@@ -1,0 +1,16 @@
+**Theorem 3.1 (Collective converse and common-threshold direct bound).** For every real $A$ and $g>0$, a uniform constant $C$ gives
+
+$$
+\max_i P_i^{\otimes m}\{X_i\le A-g\}-C e^{-g/8+C m\kappa_m^2}
+\ \le\ \pi_m(A)\ \le\
+\max_i P_i^{\otimes m}\{X_i<A+\log2\}.                           \tag{4}
+$$
+
+For diagonal labels the lower error can be taken as $2e^{-g}$.
+
+*Proof.* The occupation projection accepting on $\bigcup_i\{X_i\ge A+\log2\}$ accepts at least the indicated $i$ pattern under each null $i$. For any $j$, change of measure gives $Q_j^{\otimes m}$ mass at most $e^{-A}/2$ per pattern, which bounds the actual alternative cost. In the diagonal case an arbitrary effect has the same risks as its diagonal. Its accepted $P_i^{\otimes m}$ mass where $L_{ij}\le A-g$ is at most $e^{A-g}$ times its cost under $Q_j^{\otimes m}$. Sum over the two coordinates.
+
+For the collective bound take any feasible $T$. For $E_0\ge0$, $S>0$ and $Y=Y^*$, Hilbert–Schmidt Cauchy–Schwarz gives $|\operatorname{Tr}E_0Y|^2\le(\operatorname{Tr}E_0S)\operatorname{Tr}(E_0YS^{-1}Y)$. If $E_0\le I$, the second trace is at most $\operatorname{Tr}YS^{-1}Y$. The first-order term of the inverse expansion about $q_j^{\rm diag}$ has zero diagonal, giving $( (\sigma^{\rm alt}_j)^{-1})_{ww}\le (1+C\kappa_m^2)/Q_j(w)$ on the gap. Expanding the null around $p_i$ gives $\operatorname{Tr}\rho_i p_i^{-1}\rho_i\le1+C\kappa_m^2$, because both linear terms have zero trace.
+
+Fix $i$. Let $B_j$ project onto words with $L_{ij}\le A-g$. Apply the inequality with $E_0=T$, $S=(\sigma^{\rm alt}_j)^{\otimes m}$ and $Y=B_jp_i^{\otimes m}B_j$. On this diagonal support $\sum P_i^{\otimes m}(w)^2/Q_j^{\otimes m}(w)\le e^{A-g}$. The tensor inverse-diagonal estimate then gives $\operatorname{Tr}T B_jp_i^{\otimes m} B_j\le e^{-g/2+C m\kappa_m^2}$. For the projection $B$ onto the union, sum these two diagonal bounds. Apply the same trace inequality with $E_0=BTB$, $S=p_i^{\otimes m}$ and $Y=\rho_i^{\otimes m}$. Tensorizing the null trace bound yields $v=\operatorname{Tr}T B\rho_i^{\otimes m}B\le\sqrt{2}e^{-g/4+C m\kappa_m^2}$. The complementary block contributes at most $1-P_i^{\otimes m}(B)$ to null acceptance. The absolute sum of the cross terms is at most $2\sqrt v$ by Cauchy–Schwarz on the two blocks with the positive effect $T$. Since $v\le 1$, the sum of $v$ and this bound is at most $3\sqrt v$. Maximize over $i$ to obtain (4).
+

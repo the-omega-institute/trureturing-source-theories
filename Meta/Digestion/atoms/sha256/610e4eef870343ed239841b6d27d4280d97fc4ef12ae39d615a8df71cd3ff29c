@@ -1,0 +1,20 @@
+**Proposition 5.2 (Cutoff drift in actual data).** Define the maximum over the five observed symbol errors at row $m$ by
+
+$$
+B_m=\max\left\{\|K_{i,N}-K(p)\|_2,\ 
+\|L_{j,N}-K(q_j(x_{j,m}))\|_2,\ 
+\|O^*(D_N-D)O\|_2:\ i,j=1,2\right\}.
+$$
+
+There are uniform $C,c>0$ with
+
+$$
+B_m\le C e^{-c(N_m-4)},\qquad \kappa_m\le C B_m.                 \tag{11}
+$$
+
+The exact means $\mu_{ij}$ in (5)–(6) can be replaced by the pairwise $U(K_{i,N},L_{j,N})$ under the coherence assumption of Theorem 4.1. If $\sqrt m B_m^2\to0$, they can also be replaced by $I+\xi_{j,m}$ plus (9) evaluated on the literal differences $K_{i,N}-K(p)$ and $L_{j,N}-K(q_j(x_{j,m}))$, at the actual row parameters.
+
+*Proof.* The weighted Jacobi resolvent estimate follows by conjugating with a bounded clipped exponential weight about site 4. The banded Hamiltonian changes under this conjugation by $O(c)$ in norm, so its resolvents on common contours have uniform weighted bounds. Insert the rank-two changed bond in the resolvent identity and propagate from the collar or the observed sites to that bond. This yields exponential local changes in $C_i,D$ and exponential trace-norm changes in the collar-supported resolvent expansion of $C_i-D$. The same weighted contour argument on the gapped covariance intervals gives exponential one-sided differences for $g(D)$ and $g(B)^{-1}$ against the inverse collar weight. Expanding $A_NY_{j,N}A_N^*-AY_jA^*$ one factor at a time gives the local recovered estimate, using the two-sided weighted trace bound on $Y_{j,N}$ and $Y_j$. These are uniform estimates for the common finite reference. The smooth Fock map gives the $\kappa_m$ bound since the uncut labels are diagonal in the readout basis. [Weighted resolvent and physical recovery estimates, §§1–3](../jacobi-petz-thermodynamic-cutoff-rate.txt)
+
+For any smooth scalar function of two faithful densities invariant under simultaneous conjugation by diagonal unitaries, its first derivative at a diagonal pair in two zero-diagonal directions is zero. Average the directions over the diagonal phases and use linearity of the derivative. Uniformly bounded second derivatives on the common gap then give $O(\kappa_m^2)$ errors in the comparison of the actual and diagonal quantities. This applies to $U$ by the Fock log or matrix logarithm. Taylor expansion of (8) at the moving uncut base adds the remainder $O(B_m^2)$. Since the scaled error is $o(1)$ in each asserted replacement, the extended-limit argument for (5)–(6) applies with those centers.
+

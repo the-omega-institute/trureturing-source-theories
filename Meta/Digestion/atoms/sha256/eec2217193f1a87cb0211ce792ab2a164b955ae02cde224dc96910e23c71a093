@@ -1,0 +1,19 @@
+**Theorem 4.1 (Hard-cutoff iff).** Suppose $\kappa_m^2=o(m^{-1/2})$. For every real $x$,
+
+$$
+\pi_m(mI+\sqrt m\,x)=F_{d_m}(x)+o(1).                            \tag{5}
+$$
+
+For $0<\epsilon<1$ and every finite $x_*$,
+
+$$
+H_m^{\rm cut}(\epsilon)=mI+\sqrt m\,x_*+o(\sqrt m)
+\quad\Longleftrightarrow\quad F_{d_m}(x_*)\longrightarrow\epsilon. \tag{6}
+$$
+
+The corresponding one-sided attainment criterion, with $\liminf_m (H_m^{\rm cut}(\epsilon)-mI)/\sqrt m\ge x_*$, is $\limsup_m F_{d_m}(x_*)\le\epsilon$. If $d_m$ has a finite limit $d$, the coefficient is $\min_i x_\epsilon(d_i)$. In the uncut experiment with $\sqrt m\,\xi_{j,m}\to h_j$ it is $x_\epsilon(h)$.
+
+*Proof.* The one-copy scores are uniformly bounded by the density gap. Under each $P_i$, their centered covariance converges to (3), since the four measured masses and the log-ratios converge to those of the uncut limits. Taylor expansion of the centered characteristic function at frequency $\lambda/\sqrt m$ gives the joint Gaussian limit because the quadratic term tends to $-\lambda^\mathsf T\Sigma\lambda/2$ in the log characteristic function of the sum and the bounded third-order remainder is $O_\lambda(m^{-1/2})$. Take $g$ in (4) with $(1+m\kappa_m^2)/g\to0$ and $g/\sqrt m\to0$. On any subsequence extract a further one with all $d_{ij,m}$ converging in the compact extended line. Tightness discards $+\infty$ coordinates and makes a $-\infty$ coordinate cross with probability tending to one. Finite coordinates have Gaussian boundary probability zero. This gives the same limits for both bounds and $F_{d_m}(x)$, proving (5).
+
+If $F_{d_m}(x_*)\to\epsilon$, each extended limit has a strict crossing there. At $x_*-\eta$ and $x_*+\eta$ its values bracket $\epsilon$ strictly for every $\eta>0$. Subsequence compactness makes these inequalities eventual for $\pi_m$ at the two thresholds, proving the exponent expansion. Conversely the expansion forces $F_d(x_*-\eta)\le\epsilon\le F_d(x_*+\eta)$ for every extended limit $d$. Continuity gives $F_d(x_*)=\epsilon$. For one-sided attainment, every limit satisfying $F_d(x_*)\le\epsilon$ gives $F_d(x)<\epsilon$ for $x<x_*$, including when $F_d=0$. Compactness and (5) give feasibility eventually at each such threshold. The direct thresholds in (4) can use margins tending sufficiently slowly to zero. If some $F_d(x_*)>\epsilon$, continuity gives an $x<x_*$ with $F_d(x)>\epsilon$, and the collective bound excludes the proposed $\liminf$.
+

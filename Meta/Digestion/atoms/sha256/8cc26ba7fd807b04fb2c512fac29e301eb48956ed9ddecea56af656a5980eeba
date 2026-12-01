@@ -1,0 +1,15 @@
+**Theorem 7.1 (Collective moderate-deviation expansions).** Under the stated assumptions,
+
+$$
+\begin{aligned}
+H_m^{\rm cut}(e^{-v_m})
+ &=mI+c_m\min_{i,j}(d_{ij}^{\rm mod}-\sqrt2\,\sigma_j)+o(c_m),\\
+H_m^{\rm cut}(1-e^{-v_m})
+ &=mI+c_m\min_i U_+(d_i^{\rm mod})+o(c_m).
+\end{aligned}                                                    \tag{13}
+$$
+
+*Proof.* Under each $P_i$ write $Y$ for the centered one-copy two-coordinate vector. Its log moment generating function at $r_m\lambda$ equals $r_m^2\lambda^\mathsf T\Sigma_{i,m}\lambda/2+O_\lambda(r_m^3)$, with $\Sigma_{i,m}\to\Sigma$. This yields a moderate-deviation principle for $\sum_\nu Y_\nu/c_m$ at speed $v_m$ and rate $J$. For the upper bound use exponential Markov with $\lambda=\Sigma^{-1}z$ on a small neighborhood of $z$, then a finite cover of a compact set. Apply Markov with positive and negative multiples of each coordinate to obtain exponential tightness, extending to closed sets. For the open lower bound tilt each copy by $\exp(r_m\lambda\cdot Y)$ divided by its expectation. The normalized sum under the tilt converges to $\Sigma\lambda=z$ with variance $O(1/v_m)$. Changing back on a small ball gives exponent arbitrarily close to $-J(z)$ as the radius shrinks. For the finite-boundary orthants and unions of lower halfspaces used here, the open and closed rate infima coincide by moving boundary points slightly into the interior. The rate limits therefore also apply to moving thresholds converging to a fixed normalized threshold.
+
+Use (4) with $(1+v_m+m\kappa_m^2)/g\to0$ and $g/c_m\to0$, so the additive converse error is superexponentially small at speed $v_m$. At $A=mI+c_m x$, null rejection is controlled by the union of lower halfspaces, with each coordinate rate $((d_{ij}^{\rm mod}-x)_+)^2/(2\sigma_j^2)$. Below the first crossing in (13) every rate exceeds one. Above it some rate is below one. This gives feasibility and infeasibility by (4). For the upper error sequence each null must be accepted with probability at least $e^{-v_m}$. Its $i$-orthant rate is $\inf\{J(z): z_j+d_{ij}^{\rm mod}\ge x\ \text{for every }j\}$. If $x<U_+(d_i^{\rm mod})$, shrink a maximizing ellipsoid point slightly toward zero, retaining strict inequalities with $J<1$. If $x>U_+(d_i^{\rm mod})$, the feasible set has infimum strictly greater than one by compact sublevel sets. Use (4) and its complementary acceptance bound to squeeze the minimum crossing over $i$.
+

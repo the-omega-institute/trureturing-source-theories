@@ -1,0 +1,35 @@
+**Proposition 2.1 (Connected realization with ordinary Petz).** On $\ell^2(\mathbb N)$ let $H_0$ have zero diagonal, hopping $t>0$ on every bond except $(4,5)$, and hopping $s>0$ on $(4,5)$. At inverse temperature $\beta=1$ let $E$ include the retained subspace starting at site 2, and let $O$ include the first two physical sites. The perturbation $W$ consists of four onsite fields and changes to the first two bonds. For sufficiently small $t>0$ followed by sufficiently small $s>0$, the map from $W$ to the two real symmetric observed symbols of the Gibbs input and its ordinary Petz recovery is an analytic local diffeomorphism at $W=0$. The actual input Hamiltonians can all have positive bonds. The reference and each realized observed symbol can all have nonzero hopping covariance in the site basis.
+
+Put $f(z)=(1+e^z)^{-1}$ and $g(z)=\sqrt{z(1-z)}$. The symbols and the observation map are
+
+$$
+\begin{aligned}
+D&=f(H_0), & C(W)&=f(H_0+W), & B&=E^*DE,\\
+A&=g(D)E g(B)^{-1},&
+R(W)&=D+A E^*(C(W)-D)E A^*,&
+\mathcal F(W)&=(O^*C(W)O,O^*R(W)O).
+\end{aligned}                                                     \tag{1}
+$$
+
+At a finite cut delete the common bond $(N,N+1)$ in every Hamiltonian. Use (1) with the cut reference $D_N$ and $B_N=E^*D_NE$ to obtain the actual cut labels. The decoupled common tail can equivalently be discarded. All observed densities have a uniform positive lower eigenvalue bound.
+
+*Proof.* For a finite gapped symbol $K$ let $J_K=K(I-K)^{-1}$ and $\rho_K=\det(I-K)\Gamma(J_K)$, with $\Gamma$ the direct sum of exterior powers. Restriction to retained modes compresses $K$ by the Wick rule. With the retained modes first in the Fock ordering, the ordinary Petz sandwich on a retained density $\tau$ is
+
+$$
+\rho_D^{1/2}\big[(\rho_B^{-1/2}\tau\rho_B^{-1/2})\otimes I_{\rm erased}\big]\rho_D^{1/2}.
+$$
+
+Its trace is one by partial trace. For $T_0=E^*CE$, multiplicativity on exterior powers gives the odds $J_D^{1/2}[I+E(M-I)E^*]J_D^{1/2}$, where $M=J_B^{-1/2}J_{T_0}J_B^{-1/2}$. The inverse of identity plus these odds equals $I-D-g(D)E U E^*g(D)$ for $U=(M-I)(I+B(M-I))^{-1}$, by multiplication. Invertibility follows from $I-B+B^{1/2}MB^{1/2}>0$. The same identity on the retained space gives $T_0-B=g(B)U g(B)$. This proves (1) and supplies uniform upper and lower bounds on the recovered odds from those on $J_D,J_B,J_{T_0}$. Compression and the finite two-mode Fock formula give the density gap. The finite covariance rule is the number-preserving erasure case of the Gaussian Petz formula. [Swingle and Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7)
+
+For the half-line, strong convergence of the one-particle functions in (1) and their adjoints gives convergence of Wick expectations. The finite recovery adjoints on gauge-invariant local observables have the quasi-free rule with linear part $A^*$ on fields and contraction matrix $D-ABA^*$. Its finite sums on monomials converge in CAR norm, since field operators depend continuously on their one-particle vectors. The finite KMS adjoint identity tests a full observable $a$ against a retained polynomial $b$ by pairing the recovery adjoint of $a$ with $\sigma^{\rm ret}_{-i/2}(b)$ at the retained reference, and pairing $a$ with $\sigma_{-i/2}(\iota(b))$ at the full reference, where $\iota$ is inclusion. The modular analytic continuations converge in CAR norm on these polynomials by strong convergence of the uniformly bounded one-particle log odds and their exponentials. The transformed field vectors span a dense space because the one-particle exponentials are bounded and invertible. Thus the limiting pairing identifies the ordinary normal KMS adjoint by faithfulness. The collar perturbation has trace-class covariance difference by the contour resolvent identity. The common covariance gap makes both square-root differences Hilbert–Schmidt, which gives normality of the perturbed quasi-free states in the reference representations by the Powers–Størmer criterion. Gauge invariance extends the identification of the recovered state to all local observables. [Half-line KMS adjoint proof, §§1–2](../jacobi-petz-fixed-infinite-volume.txt)
+
+For invertibility, use $s=0$ to compute the derivative on the four-site prefix. Let $J$ be its path adjacency, $J_{\rm ret}$ the adjacency on sites $2,3,4$, and $P_2$ the projection onto site 2 there. Alternating signs on the sites give $f(-H)=I-f(H)$ and $g(1-z)=g(z)$, so the onsite and bond directions give separate diagonal and off-diagonal blocks of $D\mathcal F(0)$. Write $X=Df(tJ)[W]$. Expanding $g(f(tJ))=(2\cosh(tJ/2))^{-1}$ and $g(E^*f(tJ)E)^{-1}$ gives the first two rows of $A$ on the retained prefix as $A_{13} e_3^*$ and $A_{22}e_2^*+A_{24}e_4^*$, where
+
+$$
+A_{13}=-t^2/8+O(t^4),\qquad
+A_{22}=1-t^2/8+O(t^4),\qquad
+A_{24}=-5t^4/384+O(t^6).
+$$
+
+For the last coefficient, the retained difference $E^*g(D)E-g(B)$ has order-$t^2$ term $-P_2/16$ and order-$t^4$ term $(J_{\rm ret}^2P_2+P_2J_{\rm ret}^2-3J_{\rm ret}P_2J_{\rm ret}+5P_2)/768$. Multiply by $g(B)^{-1}=2I+t^2J_{\rm ret}^2/4+O(t^4)$. On onsite directions $X=-W/4+t^2(J^2W+JWJ+WJ^2)/48+O(t^4\|W\|)$, so $X_{24}=t^2(w_2+w_3+w_4)/48+O(t^4\|W\|)$. The four outputs are $X_{11},X_{22},A_{13}^2X_{33}$ and $A_{22}^2X_{22}+2A_{22}A_{24}X_{24}+A_{24}^2X_{44}$. Subtract $A_{22}^2$ times the second from the fourth and divide the third and fourth rows by $t^4,t^6$. The leading diagonal is $(-1/4,-1/4,-1/256,-5/9216)$ and the rescaled matrix is triangular. On bond directions the leading outputs, with the second divided by $t^2$, are $(-b_1/4,b_2/32)$. The determinants before rescaling have leading terms $5t^{10}/37748736$ and $-t^2/128$. Analyticity by common contours and continuity in $s$ give invertibility at small positive $s$. The reference $(1,2)$ covariance starts at $-t/4+O(t^3)$ at $s=0$. Shrinking the inverse neighborhood preserves this nonzero covariance and the positive hopping. A gauge-invariant product on the two physical sites has zero expectation for $a_1^*a_2$, so these observed states are nonproduct in the physical sites. [Original connected collar construction, §2](../jacobi-composite-label-tie-window/proof.txt)
+

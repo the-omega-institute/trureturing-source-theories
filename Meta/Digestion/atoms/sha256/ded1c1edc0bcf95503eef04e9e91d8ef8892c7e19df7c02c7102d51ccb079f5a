@@ -1,0 +1,4 @@
+## 4. The hard volume cutoff and active labels
+
+For $Z\sim N(0,\Sigma)$ and an extended-real array $d$, write $F_d(x)=\max_i\Pr\{\min_j(Z_j+d_{ij})<x\}$. A row with a $-\infty$ entry contributes one, and a row of all $+\infty$ entries contributes zero. Every other row gives a continuous strictly increasing CDF on $\mathbb R$, by the full Gaussian support. For a row with a finite crossing write $x_\epsilon(d_i)$ for its unique solution of the survival equation $\Pr(Z_j+d_{ij}\ge x\ \text{for all }j)=1-\epsilon$. Use crossings $-\infty,+\infty$ for the constant one and zero cases.
+

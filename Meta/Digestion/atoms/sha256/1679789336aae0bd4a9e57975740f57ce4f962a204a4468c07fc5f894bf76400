@@ -1,0 +1,32 @@
+**Theorem 6.1 (Five-label identity criterion and reference obstruction).** For the two Gibbs, two recovered and one reference label, let $\tau_{\lambda,N}$ and $\tau_\lambda$ be the cut and uncut observed densities at the same row parameters. On the fixed two-site carrier,
+
+$$
+\max_\lambda\sup_{0\le T\le I}
+\left|\operatorname{Tr}T(\tau_{\lambda,N}^{\otimes m}-\tau_\lambda^{\otimes m})\right|
+ \longrightarrow 0
+ \quad\Longleftrightarrow\quad \sqrt m\, B_m\longrightarrow0.     \tag{12}
+$$
+
+This is also the criterion for uniform identity transport of all decision rules, losses in $[0,1]$ and priors on the label list. If $\sqrt m B_m\to\infty$, the maximum in (12) tends to one. If (12) holds and $\sqrt m\,\xi_{j,m}\to h_j\in\mathbb R$, the cutoff retains the uncut compound coefficient $x_\epsilon(h)$.
+
+For this reference let $n=N-4$ and $y_0=2t/(\sqrt{\pi^2+4t^2}+\pi)$. The reference alone forces the necessary condition $\sqrt m\,y_0^{2(N_m-4)}\to0$ in (12).
+
+*Proof.* For root fidelity $F$, the inequalities $F(\rho,\sigma)\ge \operatorname{Tr}\sqrt\rho\sqrt\sigma$ and $D_{\rm tr}(\rho,\sigma)\le\sqrt{1-F(\rho,\sigma)^2}$ give upper and lower bounds on $1-F$ by positive constants times $\|\rho-\sigma\|_2^2$ on the fixed gapped set. For the upper bound use $1-\operatorname{Tr}\sqrt\rho\sqrt\sigma=\|\sqrt\rho-\sqrt\sigma\|_2^2/2$ and smoothness of the square root. For the lower bound use $1-F\ge D_{\rm tr}^2/2$ and $D_{\rm tr}=\|\rho-\sigma\|_1/2$. The two-mode Fock symbol map is Lipschitz on the gap, with Lipschitz inverse given by bounded one-particle expectations. Thus $1-F$ is comparable to the squared symbol error. Root fidelity multiplies under tensor powers, and $1-F^m\le D_{\rm tr}(\rho^{\otimes m},\sigma^{\otimes m})\le\sqrt{1-F^{2m}}$ gives (12), the divergence assertion and the bound $\min(1,C\sqrt m B_m)$. Integrating a loss in $[0,1]$ against a decision POVM gives an effect for each label. Conversely singleton priors and two-outcome losses give all the effect tests. Under (12), (11) gives the needed coherence bound and the smooth center changes are $o(m^{-1/2})$. Apply (6).
+
+For the reference rate put $\omega_k=(2k+1)\pi$ and $y_k=2t/(\sqrt{\omega_k^2+4t^2}+\omega_k)$. At $z=i\omega_k$, the boundary resolvent of the constant tail is $m_\infty=-iy_k/t$. The finite tail value $m_n$ is the $n$th iterate at zero of $w\mapsto(z-t^2w)^{-1}$. Using its second fixed point $i/(t y_k)$ gives
+
+$$
+m_n-m_\infty=\frac{i(y_k/t)(1+y_k^2)(-1)^n y_k^{2n}}
+                         {1-(-1)^{n+1}y_k^{2n+2}} .
+$$
+
+Let $H_4$ be the reference prefix, $K=zI_4-H_4-s^2m_\infty E_{44}$ the Schur complement and $K_n$ its finite counterpart. The cofactors in the resolvent identity give the $(1,2)$ difference $s^2(m_n-m_\infty)zt^5/(\det K_n\det K)$. Both determinants are real positive and at least $\omega_k^4$ at these arguments. For instance $\det K=(\omega_k+s^2 y_k/t)(\omega_k^3+2\omega_k t^2)+t^2(\omega_k^2+t^2)$, with the analogous formula using $-\operatorname{Im}m_n$ for the finite tail. The logistic Matsubara identity $f(H)=I/2+2\sum_{k\ge0}\operatorname{Re}(i\omega_k-H)^{-1}$ follows from the product for $\cosh$ and converges in norm for bounded $H$. The terms in the off-diagonal difference have the same alternating sign in $n$, and the $k=0$ term dominates since $y_1<y_0$. The two site diagonals are exactly $1/2$. Consequently
+
+$$
+(D_N-D)_{12}=(-1)^{n+1}\,
+ \frac{2s^2\pi t^4 y_0(1+y_0^2)}{(\det K(i\pi))^2}
+ y_0^{2n}(1+o(1)).
+$$
+
+The prefactor has positive absolute value. It bounds the maximum symbol error from below and proves the reference obstruction. [Reference calculation, §5](../theory-rotor-jacobi-20261201/jacobi-joint-cutoff-critical-window.txt)
+

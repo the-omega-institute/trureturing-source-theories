@@ -1,0 +1,35 @@
+**Theorem 8.2 (Evaluated common-threshold test).** At cutoff suppose $\sqrt m B_m^2\to0$, $d_{ij,m}\to d_{ij}\in\mathbb R$ and $\gamma_m\to\gamma\in[0,\infty)$. The uncut case takes $B_m=0$. Consider the accepting projection on $\bigcup_i\{\min_jL_{ij}^{(u_m)}\ge A\}$, allowing randomization at the threshold. Write $H_m^u(\epsilon)$ for the best exponent of its actual worst alternative acceptance under the same null constraint as in §3, optimized over this common scalar threshold family. With $M_{\min}=\min_j M_j$,
+
+$$
+H_m^u(\epsilon)
+ =mI+\sqrt m\,[\min_i x_\epsilon(d_i-\gamma M)+\gamma M_{\min}]
+    +o(\sqrt m).                                                   \tag{18}
+$$
+
+If $d_{ij,m}$ and $\gamma_m$ are merely bounded, the exponent has finite coefficient $x_*$ if and only if
+
+$$
+\max_i\Pr\{\min_j[Z_j+d_{ij,m}-\gamma_m(M_j-M_{\min})]<x_*\}
+     \longrightarrow\epsilon.                                    \tag{19}
+$$
+
+In the two moderate windows of Theorem 7.1, assume $B_m^2=o(r_m)$ and $u_m/r_m\to\gamma<\infty$. At actual costs the two formulas (13) apply within this common shifted threshold family with the replacements
+
+$$
+d_{ij}^{\rm mod}\ \mapsto\ d_{ij}^{\rm mod}-\gamma(M_j-M_{\min}).   \tag{20}
+$$
+
+*Proof.* Under null $P_i$ the difference of the unshifted scores when using pattern $k$ instead of pattern $i$ is the sum of $\log(P_k/P_i)$. Each summand is bounded in absolute value by $CB_m$, has mean $-D(P_i\|P_k)=O(B_m^2)$, and variance $O(B_m^2)$. The extra change in the subtracted penalties is bounded pointwise by $Cmu_m B_m$ since the derivative of $\log(1+u e^\ell)$ in $\ell$ is $O(u)$. At fixed $\epsilon$, the pattern differences are $o_{\Pr}(\sqrt m)$, so the normalized rejection at $A=mI+\sqrt m x$ tends to $F_{d-\gamma M}(x)$. This holds whether threshold equality is accepted or rejected because the limit has zero boundary mass. The feasible thresholds are squeezed at the strict crossing $\min_i x_\epsilon(d_i-\gamma M)$.
+
+At the moderate scale the centered unshifted pattern difference exceeds $\eta c_m$ with probability at most $2\exp(-c_\eta v_m/B_m^2)$ by the bounded-variable exponential estimate, with coincident patterns when $B_m=0$. The mean and the deterministic penalty difference are $o(c_m)$. Bound the union acceptance and rejection under each $i$ by the corresponding single pattern at displaced thresholds $x\pm\eta$, up to this superexponentially small exception. The centered shifted vector obeys the same tilt argument as in Theorem 7.1. Its drift at the moderate scale is $d_{ij}^{\rm mod}-\gamma M_j$ by (17). The halfspace and orthant rate infima are continuous under threshold shifts. For orthants this follows by translating feasible points a small distance to meet stricter inequalities and by compactness of sublevel sets for the reverse limit. The same reasoning or the explicit coordinate rates applies to lower halfspaces. Thus the moderate feasible threshold crossings are those of (13) with $d_{ij}^{\rm mod}-\gamma M_j$.
+
+It remains to evaluate the true alternatives at these thresholds. Write $s_m=\sqrt m$ at fixed $\epsilon$ and $s_m=c_m$ at the moderate error sequences. For fixed $x$ use $A=mI+s_m x$. For each $i,j$, put $B_{ij}=L_{ij}-L_{ij}^{(u_m)}$. Under $P_i$, the one-copy penalty divided by $u_m>0$ is uniformly bounded and has mean approaching $M_j$. If $\gamma>0$, the probability that $B_{ij}/s_m$ differs from $\gamma M_j$ by more than any fixed $\eta>0$ is $O_\eta(e^{-c_\eta m})$ by a bounded-variable Chernoff estimate. If $\gamma=0$ the penalty is uniformly $o(s_m)$. Change measure with the actual unshifted likelihood $e^{-L_{ij}}$ on each accepting pattern. The typical part has cost at most $\exp[-A-s_m(\gamma M_j-\eta)]$. The exceptional part uses $L_{ij}\ge L_{ij}^{(u_m)}\ge A$, so it has cost at most $e^{-A}O_\eta(e^{-c_\eta m})$. Sum over $i$ for an upper bound on the cost of alternative $j$.
+
+For the reverse bound use one null pattern and an open rectangle with its normalized shifted $j$-score in $(x,x+\eta)$ and the other shifted score above $x+\eta$. Under that null it has probability bounded away from zero at fixed $\epsilon$ by the joint Gaussian limit. In the moderate case the tilt lower bound gives at least $\exp(-C_\eta v_m)$ with $v_m=o(s_m)$. Intersect with the typical penalty event and change measure. On this event $L_{ij}\le A+s_m(\gamma M_j+2\eta)$, giving the lower cost bound. Open margins justify both bounds for threshold randomization. Since the effect is diagonal, these costs are exactly its costs on the quantum alternatives. Let $\eta\downarrow0$ to obtain
+
+$$
+-\log\beta_j(A)=mI+s_m(x+\gamma M_j)+o(s_m).                      \tag{21}
+$$
+
+Taking the worst $j$ adds $\gamma M_{\min}$ to the normalized feasible threshold. Nested effects and fixed margins about the crossing justify (18) and (20). For (19), take convergent subsequences of $d_m,\gamma_m$ and use the strict crossing at their limits. A common translation of every drift translates the crossing by that constant, yielding the array in (19). The same argument allows cancellation of volume and regulator drifts at one prescribed $\epsilon$.
+
