@@ -1,0 +1,75 @@
+## The physical model
+
+Fix $p,q\ge2$, positive design masses $(m_v)$ on $p$ core ports and $q$
+hidden core vertices, and a nonzero balanced physical current $j$ on the
+ports. Write $M=\operatorname{diag}(m_v)$, let $M_B$ be its port block, and
+let $J$ be the coordinate inclusion of the port space. Define
+$$
+w=\frac{M^{1/2}\mathbf1}{\|M^{1/2}\mathbf1\|},\qquad
+v=\frac{M^{-1/2}Jj}{\|M^{-1/2}Jj\|},\qquad
+e=J^\top v,\qquad
+\gamma=\|M^{-1/2}Jj\|^2 .
+$$
+The space $W$ spanned by $v$ and the hidden-supported vectors orthogonal
+to $w$ has dimension $q$ and lies in $w^\perp$. In a fixed orthonormal
+basis of $W$ starting at $v$, reflect across the hyperplane normal to
+$(\sqrt{\alpha_a})_{a=1}^q-e_1$. Use the columns of this reflection as
+eigenvectors on $W$, with eigenvalues $\lambda_a$. Thus the spectral law
+at $v$ is the probability measure
+$\mu=\sum_a\alpha_a\delta_{\lambda_a}$ with all $\alpha_a>0$.
+On $W^\perp$ use $\lambda_0(I-ww^\top)$ for some
+$0<\lambda_0<\Lambda$. The resulting symmetric operator $S$ kills $w$.
+Take the ordered distinct $\lambda_a$ in an open interval $I$ about
+$\lambda_0$, with closure in $(0,\Lambda)$ and radius smaller than
+$\lambda_0\min_{u\ne v'}w_u w_{v'}$, where the minimum runs over all
+distinct core vertices. The bound on the norm of
+$S-\lambda_0(I-ww^\top)$ makes every off-diagonal of $S$ negative. Hence
+$L=M^{1/2}SM^{1/2}$ is the Laplacian of a positive complete core.
+
+Fix $\tau,\kappa,\ell>0$ and $D_0$ so that
+$D=D_0-2\kappa\ell\sum_{i\in B}m_i/\sum_v m_v>4\Lambda$, where $B$
+is the set of core ports. Put conductivity $-L_{uv}$ on each unit core
+edge and $(D m_v-L_{vv})/2$ on the unit loop at $v$. At old port $i$
+attach a lead of length $\ell$ and conductivity $\kappa m_i$. Every
+interval has capacity density $\tau$ times its conductivity. All these
+coefficients are positive. The leads' tips are the degree-one ports.
+The total capacity is the common constant $C_*=\tau D_0\sum_v m_v/2$.
+We impose continuity and Kirchhoff flux balance using the energy form
+$\sum_{\rm edges}\int c\,|u'|^2$ in the capacity-weighted $L^2$ space.
+
+Write the law transform as
+$$
+m_\theta(u)=\sum_{a=1}^q\frac{\alpha_a}{u+\lambda_a}
+           =\frac{P_\theta(u)}{Q_\theta(u)} .
+$$
+The numerator and denominator are monic of degrees $q-1$ and $q$.
+Their non-leading coefficients form a chart $\theta$ on an open
+set $\Omega\subset\mathbb R^d$, $d=2q-1$. In fact the poles are simple
+and negative, the residues are positive and the ordered poles and
+residues give a local analytic inverse. The ordinary DC dissipation
+for the fixed current is
+$$
+\mathcal D(\theta)=\ell\sum_{i\in B}\frac{j_i^2}{\kappa m_i}
+                      +\gamma m_\theta(0).
+\tag{1}
+$$
+Each lead carries $j_i$ at steady state, each loop has zero steady
+current, and the core contribution is the inverse of $S$ on $w^\perp$
+paired against $M^{-1/2}Jj$. Equilibrium-normalized dissipation is
+$C_*\mathcal D$.
+
+Write $R_\theta(s)$ and $H_\theta(t)$ for the physical tip
+Neumann-to-Dirichlet response and impulse heat matrices. Use hats for
+the fixed congruence by $M_B^{1/2}$ and let
+$g_\theta(t)=e^\top\widehat H_\theta(t)e$. The variable scalar in a
+positive-frequency query can be taken to be a prefix of the derivatives
+of $m_\theta$ at
+$$
+h(s)=D(\cosh\sqrt{\tau s}-1).
+\tag{2}
+$$
+A prefix of length $b$ includes orders $0,\ldots,b-1$. Count only the
+longest prefix at each distinct shift. Response and admittance prefixes
+at the same shift supply the same orders. Heat costs one exact
+informative row for each distinct positive age.
+

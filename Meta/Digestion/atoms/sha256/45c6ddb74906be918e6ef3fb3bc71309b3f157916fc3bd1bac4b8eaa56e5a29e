@@ -1,0 +1,12 @@
+## Source attribution
+
+The metric realization and normalized lead response are those of
+*Passive Metric-Graph Diffusion*, Theory #151, §§1, 6, 8 and 12.
+The companion *Exact reconstruction by any split of frequency and
+early heat* gives the earlier two-variable Gaussian column expansion.
+
+The companion's exact recovery and matching rank for fixed early schedules
+are published in §19 of *Passive Metric-Graph Diffusion*. Its deterministic
+minimax result for a fixed schedule appears in §20.
+[Theory #162](https://github.com/the-omega-institute/trureturing-source-theories/pull/162)
+

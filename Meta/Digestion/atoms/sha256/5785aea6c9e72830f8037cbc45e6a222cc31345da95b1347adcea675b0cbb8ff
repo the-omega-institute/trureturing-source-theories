@@ -1,0 +1,42 @@
+**Theorem 1 (Causal minimax heat horizon).** Fix a closed Euclidean
+ball $\mathcal B\subset\Omega$ of positive radius and fix frequency
+query locations and prefix lengths of total order $0\le r\le d-1$.
+Each model supplies its exact prefix values. Put
+$$
+k=d-r,\qquad A=\frac{\tau}{4}(2\ell+k)^2 .
+$$
+At each heat acquisition at age $t\in(0,T]$ the scalar observation is
+$g_\theta(t)+\eta(t)+\sigma Z$, with fresh independent standard normal
+$Z$. One fixed Borel curve $\eta$ satisfies $\|\eta\|_\infty\le\delta$.
+A policy may choose ages causally, repeat an age, stop, and use a
+private seed independent of the model, nuisance and Gaussian draws.
+Its actions and output are jointly Borel. It makes at most $N$ heat
+acquisitions. Let $\mathcal R(T,N,\delta,\sigma)$ be the infimum over
+such policies of the supremum over $\theta\in\mathcal B$ and all
+admissible $\eta$ of expected absolute loss for $\mathcal D(\theta)$.
+
+There are $T_0,c,C>0$ such that for all $0<T\le T_0$, integers
+$N\ge k$, and $\delta,\sigma\ge0$,
+$$
+c\min\!\left\{1,(\delta+\sigma/\sqrt N)\sqrt T\,e^{A/T}\right\}
+\ \le\ \mathcal R(T,N,\delta,\sigma)\
+\le C\min\!\left\{1,(\delta+\sigma/\sqrt N)\sqrt T\,e^{A/T}\right\}.
+\tag{3}
+$$
+The constants can be taken uniformly over fixed schedules of order
+$r$ whose transformed shifts are in a fixed compact subset of
+$(0,\infty)$. An attaining design up to constants uses
+$t_i=(T^{-1}+\zeta_i)^{-1}$ for fixed
+$0=\zeta_1<\cdots<\zeta_k$ and balanced repetition counts.
+The same bounds hold for full heat matrices with bounded error curves
+in a fixed norm, and with independent Gaussian errors whose common
+known per-acquisition covariance is uniformly comparable to
+$\sigma^2$ times the identity in the normalized matrix space.
+A known covariance may depend on the queried age.
+
+If the numerical frequency data are prescribed in advance, the bounds
+hold on their section of $\mathcal B$ whenever it meets
+$\operatorname{int}\mathcal B$. The constants can be made uniform
+over sections meeting a fixed smaller concentric ball. A section
+touching only the boundary can be a singleton.
+
