@@ -1,0 +1,11 @@
+**Proposition 3.2 (Failure when the passed image lacks the original expectation).** Let $T:M_2\to M_2\otimes M_2$ be $T(x)=x\otimes I$. Take $B_0=M_2$, $A_0=M_2\otimes 1$ and $\rho=\sigma=\operatorname{diag}(3/5,1/5,1/20,3/20)$ in the product basis. Let $H=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and $\kappa=(H\otimes I)\sigma(H\otimes I)$. The retained algebra has its expectation $\mathrm{id}$, and $T$ is multiplicative. The image $A_0$ lacks a $\sigma$-preserving normal expectation. This noncommuting passed-unitary change takes the intrinsic loss from zero to $(\log 3)/4$ and changes the ordinary Petz map.
+
+Proof. The retained reference $s=r$ has density $S$. The new retained reference has density $HSH=K$. The two phases on the second-factor diagonal entries of $\sigma_t^\sigma(e_{12}\otimes I)$ are $12^{it}$ and $(4/3)^{it}$. They give failure of modular invariance, and Takesaki's theorem rules out the preserving expectation. In each second-factor block, rotating the two diagonal entries $(a,b)$ by $H$ contributes $(a-b)\log(a/b)/2$ to the relative entropy. Applying this to $(3/5,1/20)$ and $(1/5,3/20)$ and then subtracting the analogous retained entropy gives
+
+$$
+\frac{11}{40}\log 12 + \frac1{40}\log(4/3)-\frac3{10}\log 4
+=\frac14\log 3.
+$$
+
+For $I\otimes p$, the original Petz value is $\operatorname{diag}(3/4,1/4)$ and the new value is its Hadamard conjugate $\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix}$. The distinct finite losses also imply distinct strips by the boundary identity in §1.2.
+

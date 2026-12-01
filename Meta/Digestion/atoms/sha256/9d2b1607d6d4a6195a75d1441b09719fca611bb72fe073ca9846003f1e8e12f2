@@ -1,0 +1,4 @@
+# Normal Petz reference replacement on expected subalgebras
+
+A normal channel can pass a noncommutative reference algebra exactly while losing information elsewhere. Replacing the reference state through the expectation onto that algebra preserves the entire relative modular strip, the integrated resolvent loss, and the ordinary Petz adjoint. A fixed-point criterion identifies all faithful replacements that preserve the adjoint. The finite-dimensional examples distinguish integral invariance from pointwise resolvent invariance and show what can fail without the required expectation. This companion uses standard forms for general normal channels. [Ordinary Petz marginal noise and boundary testing](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md)
+

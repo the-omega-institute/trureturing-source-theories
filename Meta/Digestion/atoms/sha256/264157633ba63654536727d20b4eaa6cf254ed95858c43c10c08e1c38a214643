@@ -1,0 +1,21 @@
+## 1. Reference replacement and the two strip boundaries
+
+Let $T:N\to M$ be normal unital completely positive on $\sigma$-finite von Neumann algebras. Let $\rho,\sigma$ be faithful normal states on $M$ with faithful pullbacks $r=\rho\circ T$ and $s=\sigma\circ T$. In standard form write $\xi_\phi$ for the natural cone vector and $\Delta_{\beta,\phi}$ for the relative modular operator, with $\beta$ the left reference. Set
+
+$$
+A=\Delta_{\sigma,\rho},\quad B=\Delta_{s,r},\quad
+V(Y\xi_r)=T(Y)\xi_\rho,\quad V_\sigma(Y\xi_s)=T(Y)\xi_\sigma,
+\quad W=J_M V_\sigma J_N.
+$$
+
+For $\lambda>0$ define the resolvent defect $R_\sigma(\lambda)$ and intrinsic loss $\mathcal L_\sigma$ by
+
+$$
+R_\sigma(\lambda)
+=\langle\xi_\rho,(A+\lambda)^{-1}\xi_\rho\rangle
+ -\langle\xi_r,(B+\lambda)^{-1}\xi_r\rangle,\qquad
+\mathcal L_\sigma=\int_0^\infty R_\sigma(\lambda)\,d\lambda.
+$$
+
+Write $P_{\sigma,T}:M\to N$ for the ordinary normal UCP Petz adjoint. For the symmetric standard-form embedding $j_\phi$, its pairing is $j_s(Y)(P_{\sigma,T}(X))=j_\sigma(TY)(X)$.
+

@@ -1,0 +1,94 @@
+**Theorem 1.1 (Reference replacement on an expected subalgebra).** Suppose $B_0\subset N$ and $A_0\subset M$ are common-unit von Neumann subalgebras, $B_0$ lies in the multiplicative domain of $T$, and $\alpha=T|_{B_0}:B_0\to A_0$ is a normal $*$-isomorphism. Assume $B_0$ and $A_0$ are invariant under the modular groups of $s$ and $\sigma$, respectively. Let $E_s$ and $E_\sigma$ be the corresponding state-preserving normal expectations. Given any faithful normal state $\kappa_0$ on $A_0$, put $\kappa=\kappa_0\circ E_\sigma$ and $k=\kappa\circ T$. Then the bounded extensions of $A^zVB^{-z}$ and $\Delta_{\kappa,\rho}^z V\Delta_{k,r}^{-z}$ agree on $0\le\operatorname{Re}z\le 1/2$, including both actual strip boundary operators. The intrinsic losses agree in $[0,\infty]$, and $P_{\kappa,T}=P_{\sigma,T}$ as normal maps on $M$.
+
+**Proof of the strip assertion.** Takesaki's theorem gives the expectations and the restriction of the modular groups. The equality $s|_{B_0}=(\sigma|_{A_0})\circ\alpha$ then gives $\alpha\sigma_t^s(b)=\sigma_t^\sigma(\alpha(b))$ for $b\in B_0$. The expectations intertwine. Indeed bimodularity and the multiplicative domain give, for $Y\in N$ and $b\in B_0$,
+
+$$
+\sigma(\alpha(b)E_\sigma(TY))=\sigma(T(bY))=s(bY)
+ =s(bE_sY)=\sigma(\alpha(b)\alpha(E_sY)).
+$$
+
+The difference of the two tested elements is in $A_0$. Test by its adjoint and use faithfulness to obtain $E_\sigma T=\alpha E_s$. Thus $k=(\kappa_0\circ\alpha)\circ E_s$. Both lifted states are faithful since the expectations preserve faithful states.
+
+The expectation lift for the Connes cocycle and isomorphism covariance give the actual unitaries
+
+$$
+u_t=[D\kappa:D\sigma]_t=[D\kappa_0:D(\sigma|_{A_0})]_t,\qquad
+v_t=[Dk:Ds]_t=[D(\kappa_0\circ\alpha):D(s|_{B_0})]_t,\qquad
+\alpha(v_t)=u_t.
+$$
+
+For the lift, the entrywise expectation on $M\bar\otimes M_2$ preserves the state $[x_{ij}]\mapsto(\sigma(x_{11})+\kappa(x_{22}))/2$. Modular restriction applied to $1\otimes e_{21}$ identifies its cocycle coefficient before and after restriction. The retained lift and transport by $\alpha$ follow by the same matrix corner. This identifies the phase as well as the inner implementation. See Hiai, Theorem 6.6 and §12. [Hiai, *Concise lectures on selected topics of von Neumann algebras*](https://arxiv.org/abs/2004.02383v1)
+
+With $A'=\Delta_{\kappa,\rho}$ and $B'=\Delta_{k,r}$, relative modular covariance gives the ordered identities
+
+$$
+A'^{it}=u_t A^{it},\qquad B'^{it}=v_tB^{it},\qquad B'^{-it}=B^{-it}v_t^*.
+$$
+
+Schwarz makes $V$ a contraction. The multiplicative domain gives $Vb=\alpha(b)V$ on the retained Hilbert space. For $F_0(t)=A^{it}VB^{-it}$, the relative modular powers act on the left algebras by the reference modular groups. Thus $F_0(t)b=\alpha(b)F_0(t)$ by the covariance on $B_0$. The primed lower edge is
+
+$$
+A'^{it}VB'^{-it}=u_tF_0(t)v_t^*
+ =u_t\alpha(v_t^*)F_0(t)=F_0(t).
+$$
+
+For the upper edge, $V_\sigma$ is contractive by Schwarz. On $N\xi_r$ the relative Tomita operators satisfy $S_{\sigma,\rho}V=V_\sigma S_{s,r}$. The retained vectors form a core for $S_{s,r}$. Closedness and the polar decompositions give $A^{1/2}V=W B^{1/2}$ on $\operatorname{Dom} B^{1/2}$, including the form-domain inclusion. The primed pair gives its own $W'=J_M V_\kappa J_N$ in the same way.
+
+For $P_m=1_{[1/m,m]}(A)$ and $Q_m=1_{[1/m,m]}(B)$ form the spectral-band family $A^zP_mVQ_mB^{-z}$, with powers taken on the bands. Its lower and upper edges are the compressions of $A^{it}VB^{-it}$ and $A^{it}WB^{-it}$, respectively. Both are contractions, so three-lines bounds the family by one. Compressing the $m$-th family to any smaller pair of bands yields the smaller family. As both modular operators are injective, the bands exhaust the spaces. Bounding the two tails of each matrix coefficient gives uniform convergence on the closed strip for that coefficient. This defines a weakly continuous family, holomorphic inside. It extends the product on $\operatorname{Dom} B^{-z}$ by closedness of $A^z$ and strong convergence of the spectral projections. The same construction applies to the primed pair. The scalar matrix coefficients of their difference vanish on the lower edge. Schwarz reflection across a segment of that edge and the identity theorem give equality inside. Continuity gives equality on the upper edge, including $W'=W$ at $t=0$.
+
+### 1.2 Intrinsic integrated loss
+
+Put $\xi=\xi_\rho$ and $\eta=\xi_r$. The contractions $V,W$ have isometric dilations $\widetilde C y=(Cy,(I-C^*C)^{1/2}y)$ for $C=V,W$, into the direct sum of the two Hilbert spaces. Since $V\eta=\xi$ and both vectors have norm one, $V^*\xi=\eta$ and $\widetilde V\eta=(\xi,0)$. For $x=(A+\lambda)^{-1}\xi$ and $y=(B+\lambda)^{-1}\eta$ the form relation gives
+
+$$
+R_\sigma(\lambda)
+=\lambda\|(x,0)-\widetilde V y\|^2+
+ \|(A^{1/2}x,0)-\widetilde W B^{1/2}y\|^2.
+$$
+
+In the expansion the diagonal terms sum to $\langle \xi,x\rangle+\langle\eta,y\rangle$, and the two cross terms sum to $-2\operatorname{Re}\langle \xi,Vy\rangle$. Hence the defect is nonnegative. Set $\Gamma_0(t)=F_0(t)\eta$, $\Gamma_1(t)=A^{it}WB^{-it}\eta$ and $e_j(t)=\|\xi-\Gamma_j(t)\|^2+1-\|\Gamma_j(t)\|^2$. The following identity holds in $[0,\infty]$.
+
+$$
+\mathcal L_\sigma
+=\int_{\mathbb R}\frac{\pi e_0(t)}{\cosh(2\pi t)-1}\,dt
+ +\int_{\mathbb R}\frac{\pi e_1(t)}{\cosh(2\pi t)+1}\,dt.
+$$
+
+To see this, use $\ell=\log\lambda$. Let $G_0(\ell)$ be $\lambda$ times the first vector difference in the squared norms and $G_1(\ell)$ be $\sqrt\lambda$ times the second. The integrals of their squared norms in $\ell$ give the two resolvent energies. The beta integral, with the subtraction in the lower term supplied by $\widetilde V\eta=(\xi,0)$, gives the scalar Fourier multipliers
+
+$$
+\begin{aligned}
+\int_0^\infty \lambda^{-it}
+  \big((a+\lambda)^{-1}-(1+\lambda)^{-1}\big)\,d\lambda
+ &= \frac{\pi(1-a^{-it})}{\sin(-i\pi t)}\quad(t\ne0),\\
+\int_0^\infty\lambda^{-1/2-it}\frac{\sqrt a}{a+\lambda}\,d\lambda
+ &= \frac{\pi a^{-it}}{\cosh(\pi t)}.
+\end{aligned}
+$$
+
+After applying spectral calculus the transformed vector differences, up to their scalar factors, are $(A^{-it}\xi,0)-\widetilde C B^{-it}\eta$ for $C=V,W$, with squared norms $e_0,e_1$. Plancherel in the convention $\widehat G(t)=\int e^{-it\ell}G(\ell)\,d\ell$ yields the weights above. To justify it in the extended-real case, truncate the integrals in $\ell$. The first scalar integral is uniformly bounded in $a$ and the cutoff by $4/|t|$ by integration by parts using the total variation of the difference of the two monotone resolvent cutoffs. The second is bounded by $\pi$ by absolute integration. The bounded $G_j$ tend to zero at each end by spectral convergence. Thus the truncated transforms identify the distributional transforms locally away from zero in the lower case, and everywhere in the upper case. If the indicated transform has finite squared integral, the possible lower-case discrepancy at zero has, after scalar testing, a polynomial inverse Fourier transform. Decay of $G_0$ at both ends forces that polynomial to vanish modulo $L^2$. Conversely, finite resolvent energy gives the same transforms almost everywhere by $L^2$ convergence of truncations. This proves the identity, including the case of infinite energy.
+
+For $\epsilon>0$, the scalar log formula gives
+
+$$
+\int_\epsilon^\infty R_\sigma(\lambda)\,d\lambda
+ =\langle\eta,\log(B+\epsilon)\eta\rangle
+  -\langle\xi,\log(A+\epsilon)\xi\rangle.
+$$
+
+The two spectral measures have first moment one by the relative Tomita form at the identity. Their positive log parts are therefore integrable. The integral agrees with $D_M(\rho\Vert\sigma)-D_N(r\Vert s)$ whenever the extended-real subtraction is defined. When both entropies are infinite, $\mathcal L_\sigma$ is defined by the nonnegative resolvent integral and equals the monotone limit of the shifted-log differences. Both boundary energies agree after replacement by the strip result, proving $\mathcal L_\kappa=\mathcal L_\sigma$. [Yang, *Quantum data processing equality*, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
+
+### 1.3 Ordinary normal Petz adjoint
+
+First suppose $\kappa_0\le C\,\sigma|_{A_0}$ as positive functionals, so $\kappa\le C\sigma$ and $k\le Cs$. The dominated cocycles have bounded endpoints $u=[D\kappa:D\sigma]_{-i/2}$ and $v=[Dk:Ds]_{-i/2}$. The endpoint bounds are at most $\sqrt C$. In standard form, the form inequality $\|\Delta_{\kappa,\sigma}^{1/2}x\xi_\sigma\|^2\le C\|\Delta_\sigma^{1/2}x\xi_\sigma\|^2$ on the relative Tomita core gives the bounded strip for $\Delta_{\kappa,\sigma}^{iw}\Delta_\sigma^{-iw}$, $-1/2\le\operatorname{Im}w\le0$, by the same spectral-band argument. Applying the endpoint to $\xi_\sigma$ gives $u\xi_\sigma=\xi_\kappa$. The retained identity is $v\xi_s=\xi_k$. Scalar uniqueness, first tested against normal functionals annihilating the expected subalgebras and then against arbitrary normal functionals after transport, gives $u\in A_0$, $v\in B_0$, and $\alpha(v)=u$. [Hiai, Lemma 8.12](https://arxiv.org/pdf/2004.02383v1#page=72)
+
+The right action $\mathsf R_J(X)=JX^*J$ reverses products. With the inner product linear in the second entry, $j_\phi(X)(Z)=\langle \xi_\phi,Z\mathsf R_J(X)\xi_\phi\rangle$. Since both cone vectors are fixed by $J$, $\xi_\kappa=u\xi_\sigma=\mathsf R_J(u^*)\xi_\sigma$. Commuting left and right actions and using the reversed multiplication gives the ordered sandwiches
+
+$$
+j_\kappa(X)=j_\sigma(u^*Xu),\qquad j_k(Y)=j_s(v^*Yv).
+$$
+
+Insert $v^*Yv$ in the original Petz pairing. The multiplicative domain gives $T(v^*Yv)=u^*T(Y)u$, yielding $j_k(Y)(P_{\sigma,T}(X))=j_\kappa(TY)(X)$. Faithfulness of $k$ makes $\xi_k$ cyclic for the right algebra and separating for the left, so the pairings determine the map. [Hiai, Corollary 6.8 and Definition 6.9](https://arxiv.org/pdf/2004.02383v1#page=58)
+
+For arbitrary faithful $\kappa_0$, approximate its cone vector in the standard form of $A_0$ by $b_m'\xi_{\sigma|_{A_0}}$ with bounded commutant operators $b_m'$. This is possible by commutant cyclicity. The associated vector functionals are dominated by $\|b_m'\|^2\sigma|_{A_0}$. Normalize the nonzero approximants and mix with a positive vanishing proportion of $\sigma|_{A_0}$ to obtain faithful dominated states converging in predual norm. Transport and lift them through the two expectations. Norm convergence of the lifted states gives norm convergence of their cone vectors by Powers–Størmer. For each bounded $X$ the symmetric embeddings then converge in predual norm by the two-vector estimate $2\|X\|\|\xi_{\phi_m}-\xi_\phi\|$. Pass to the limit in the pairing with the fixed bounded map $P_{\sigma,T}$. This proves the Petz assertion of Theorem 1.1.
+

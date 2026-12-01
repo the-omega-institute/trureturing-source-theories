@@ -1,0 +1,38 @@
+**Theorem 1.1 (Reference replacement on an expected subalgebra).** Suppose $B_0\subset N$ and $A_0\subset M$ are common-unit von Neumann subalgebras, $B_0$ lies in the multiplicative domain of $T$, and $\alpha=T|_{B_0}:B_0\to A_0$ is a normal $*$-isomorphism. Assume $B_0$ and $A_0$ are invariant under the modular groups of $s$ and $\sigma$, respectively. Let $E_s$ and $E_\sigma$ be the corresponding state-preserving normal expectations. Given any faithful normal state $\kappa_0$ on $A_0$, put $\kappa=\kappa_0\circ E_\sigma$ and $k=\kappa\circ T$. Then the bounded extensions of $A^zVB^{-z}$ and $\Delta_{\kappa,\rho}^z V\Delta_{k,r}^{-z}$ agree on $0\le\operatorname{Re}z\le 1/2$, including both actual strip boundary operators. The intrinsic losses agree in $[0,\infty]$, and $P_{\kappa,T}=P_{\sigma,T}$ as normal maps on $M$.
+
+**Proof of the strip assertion.** Takesaki's theorem gives the expectations and the restriction of the modular groups. The equality $s|_{B_0}=(\sigma|_{A_0})\circ\alpha$ then gives $\alpha\sigma_t^s(b)=\sigma_t^\sigma(\alpha(b))$ for $b\in B_0$. The expectations intertwine. Indeed bimodularity and the multiplicative domain give, for $Y\in N$ and $b\in B_0$,
+
+$$
+\sigma(\alpha(b)E_\sigma(TY))=\sigma(T(bY))=s(bY)
+ =s(bE_sY)=\sigma(\alpha(b)\alpha(E_sY)).
+$$
+
+The difference of the two tested elements is in $A_0$. Test by its adjoint and use faithfulness to obtain $E_\sigma T=\alpha E_s$. Thus $k=(\kappa_0\circ\alpha)\circ E_s$. Both lifted states are faithful since the expectations preserve faithful states.
+
+The expectation lift for the Connes cocycle and isomorphism covariance give the actual unitaries
+
+$$
+u_t=[D\kappa:D\sigma]_t=[D\kappa_0:D(\sigma|_{A_0})]_t,\qquad
+v_t=[Dk:Ds]_t=[D(\kappa_0\circ\alpha):D(s|_{B_0})]_t,\qquad
+\alpha(v_t)=u_t.
+$$
+
+For the lift, the entrywise expectation on $M\bar\otimes M_2$ preserves the state $[x_{ij}]\mapsto(\sigma(x_{11})+\kappa(x_{22}))/2$. Modular restriction applied to $1\otimes e_{21}$ identifies its cocycle coefficient before and after restriction. The retained lift and transport by $\alpha$ follow by the same matrix corner. This identifies the phase as well as the inner implementation. See Hiai, Theorem 6.6 and §12. [Hiai, *Concise lectures on selected topics of von Neumann algebras*](https://arxiv.org/abs/2004.02383v1)
+
+With $A'=\Delta_{\kappa,\rho}$ and $B'=\Delta_{k,r}$, relative modular covariance gives the ordered identities
+
+$$
+A'^{it}=u_t A^{it},\qquad B'^{it}=v_tB^{it},\qquad B'^{-it}=B^{-it}v_t^*.
+$$
+
+Schwarz makes $V$ a contraction. The multiplicative domain gives $Vb=\alpha(b)V$ on the retained Hilbert space. For $F_0(t)=A^{it}VB^{-it}$, the relative modular powers act on the left algebras by the reference modular groups. Thus $F_0(t)b=\alpha(b)F_0(t)$ by the covariance on $B_0$. The primed lower edge is
+
+$$
+A'^{it}VB'^{-it}=u_tF_0(t)v_t^*
+ =u_t\alpha(v_t^*)F_0(t)=F_0(t).
+$$
+
+For the upper edge, $V_\sigma$ is contractive by Schwarz. On $N\xi_r$ the relative Tomita operators satisfy $S_{\sigma,\rho}V=V_\sigma S_{s,r}$. The retained vectors form a core for $S_{s,r}$. Closedness and the polar decompositions give $A^{1/2}V=W B^{1/2}$ on $\operatorname{Dom} B^{1/2}$, including the form-domain inclusion. The primed pair gives its own $W'=J_M V_\kappa J_N$ in the same way.
+
+For $P_m=1_{[1/m,m]}(A)$ and $Q_m=1_{[1/m,m]}(B)$ form the spectral-band family $A^zP_mVQ_mB^{-z}$, with powers taken on the bands. Its lower and upper edges are the compressions of $A^{it}VB^{-it}$ and $A^{it}WB^{-it}$, respectively. Both are contractions, so three-lines bounds the family by one. Compressing the $m$-th family to any smaller pair of bands yields the smaller family. As both modular operators are injective, the bands exhaust the spaces. Bounding the two tails of each matrix coefficient gives uniform convergence on the closed strip for that coefficient. This defines a weakly continuous family, holomorphic inside. It extends the product on $\operatorname{Dom} B^{-z}$ by closedness of $A^z$ and strong convergence of the spectral projections. The same construction applies to the primed pair. The scalar matrix coefficients of their difference vanish on the lower edge. Schwarz reflection across a segment of that edge and the identity theorem give equality inside. Continuity gives equality on the upper edge, including $W'=W$ at $t=0$.
+

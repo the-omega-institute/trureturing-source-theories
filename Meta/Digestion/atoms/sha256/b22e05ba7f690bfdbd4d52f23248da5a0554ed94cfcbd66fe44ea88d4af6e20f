@@ -1,0 +1,20 @@
+**Theorem 2.1 (Faithful references with a common ordinary Petz adjoint).** Let $T:N\to M$ be normal UCP and let $\sigma$ and $s=\sigma\circ T$ be faithful normal states. Put $P=P_{\sigma,T}$ and $U=T\circ P$. The fixed algebra $A_0=\operatorname{Fix}(U)$ has a faithful $\sigma$-preserving normal expectation $E_\sigma$. For every faithful normal reference $\kappa$ on $M$ with $k=\kappa\circ T$, the following are equivalent.
+
+1. $P_{\kappa,T}=P$.
+2. $\kappa\circ U=\kappa$.
+3. $\kappa=\kappa_0\circ E_\sigma$ for a faithful normal state $\kappa_0$ on $A_0$.
+
+For every such $\kappa$ and every faithful normal input $\rho$ with faithful retained state, the entire closed relative modular strip and the intrinsic integrated loss agree with those for $\sigma$. The loss equality holds in $[0,\infty]$, including when the separate entropies are infinite.
+
+**Proof.** The pairing at the identity gives $sP=\sigma$, so $\sigma U=\sigma$. For a fixed $x$, Schwarz gives $U(x^*x)\ge x^*x$ and $U(xx^*)\ge xx^*$. Both gaps evaluate to zero under the faithful $\sigma$. Thus $x$ is in the multiplicative domain of $U$. The fixed set is a unital $*$-algebra, ultraweakly closed by normality of $U$.
+
+The map $x\xi_\sigma\mapsto U(x)\xi_\sigma$ is contractive, so the Hilbert mean ergodic theorem makes the vectors of the Cesàro means converge in norm. The bounded operator means have ultraweak cluster points with that same vector, by testing against vectors of the standard Hilbert space. The separating vector gives a unique cluster point and hence an ultraweak limit $E_\sigma(x)$. The telescoping estimate puts the range in the fixed algebra, and the means fix that algebra pointwise. The limit is UCP and $\sigma$-preserving. Fixed elements are in the multiplicative domain of every power, which gives bimodularity. For $0\le x_i\uparrow x$, normality of $\sigma$ makes $\sup_i E_\sigma(x_i)\le E_\sigma(x)$ agree with $E_\sigma(x)$ under $\sigma$, so faithfulness gives equality and $E_\sigma$ is normal. A normal $\kappa$ fixed by precomposition with $U$ is fixed by precomposition with $E_\sigma$ by this limit. The converse follows from $E_\sigma U=E_\sigma$. This proves the equivalence of conditions 2 and 3. The same construction for $P T$ and $s$ yields $B_0=\operatorname{Fix}(P T)$ with its $s$-preserving normal expectation, so both fixed algebras are modularly invariant by Takesaki's theorem.
+
+The channel and adjoint restrict to inverse maps between the fixed sets because $TPx=x$ on $A_0$ and $PTy=y$ on $B_0$. To check the multiplicative domain explicitly, for $y\in B_0$ the two Schwarz inequalities give
+
+$$
+y^*y\le P(T(y)^*T(y))\le P T(y^*y)=y^*y.
+$$
+
+The last equality uses that $B_0$ is an algebra. As $sP=\sigma$, the map $P$ is faithful on positives, so the gap $T(y^*y)-T(y)^*T(y)$ vanishes. The same argument for $yy^*$ gives $y\in\operatorname{MD}(T)$. On $A_0$ the exchanged inequalities give $\operatorname{MD}(P)$ using faithfulness of $T$, which follows from $\sigma T=s$. This proves that the restrictions are normal $*$-isomorphisms. Condition 1 implies condition 2 by $kP_{\kappa,T}=\kappa$. Under condition 3, Theorem 1.1 applies to the two fixed algebras. It yields condition 1 and both strip and loss conclusions for each input. The fixed-algebra and recovery characterization use standard sufficiency ingredients. Its strip consequence here comes from the ordered cocycle cancellation. [Petz, *Sufficiency of channels over von Neumann algebras*](https://doi.org/10.1093/qmath/39.1.97) · [Takesaki, *Conditional expectations in von Neumann algebras*](https://doi.org/10.1016/0022-1236(72)90004-3)
+
