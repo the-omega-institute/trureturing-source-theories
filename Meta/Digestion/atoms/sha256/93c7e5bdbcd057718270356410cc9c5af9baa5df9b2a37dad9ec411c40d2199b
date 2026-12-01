@@ -1,0 +1,89 @@
+### 7.3. Both parities at the rounded cap
+
+Keep (20) and Example 5.2. Write $\nu=(-1)^jL^{-2j}$. Inverting the
+lattice map gives the exact products
+
+$$
+\begin{aligned}
+K_jm_kn_k&=\frac{\kappa}{\Delta^2}
+   (L v_k^2-2u_kv_k\nu+L'u_k^2\nu^2),\\
+\sqrt{K_j}n_k&=\frac{\sqrt\kappa}{\Delta}
+   (L v_k-L'u_k\nu).
+\end{aligned}                                                   \tag{7.8}
+$$
+
+Let $t=\omega_0\sqrt q$ and $\eta=2^{-L^2}$. At the limit the
+two mode rates are $2(1+1/4-\cos t)$ and
+$2(1+\eta^2-2\eta\cos(Lt))$, with weights
+$e^{-2gz},e^{2gz}$ at tie parameter $z$. For $|z|\le10^{-4}$,
+the unique maximizer is $t=\pi$. Up to $t=2\pi/L$ the first
+weighted mode deficit from its cap value exceeds $.99\cdot.27$,
+and the second mode can recover at most $1.01\cdot8\eta$ with
+$\eta<.018$. On $(2\pi/L,\pi)$ both sine terms of the derivative
+are positive, and the second is positive at $\pi$. Compactness
+and derivative convergence give the same cap maximizer for all
+sufficiently large rows in these designs.
+
+Let $\mathcal B(c,d)=4\log(d/c)/(d-c)$. At the exact tie the
+weights are one. Set $C(\nu)=F_j(0)$, $D(\nu)=F_j(b)$ using
+(7.8) as smooth functions of $\nu$, and put
+$\tau=(d/d\nu)\mathcal B(C(\nu),D(\nu))|_{\nu=0}$.
+Writing $m_0=2\log(2)/L$, the attenuation derivatives at zero
+are $m_0/2,-m_0\eta$. The two phase derivatives at the cap are
+$\pi/L^2,-\pi/L^3$. Hence
+
+$$
+\begin{aligned}
+C'(0)&=-m_0+4m_0\eta(1-\eta),\\
+D'(0)&=3m_0-4m_0\eta(\eta-\cos(L\pi))
+                -4\eta\sin(L\pi)\,\pi/L^3.
+\end{aligned}                                                    \tag{7.9}
+$$
+
+The integral formula
+$\mathcal B(c,d)=4\int_0^1[(1-u)c+ud]^{-1}du$ gives both partial
+derivatives strictly negative. At this cap the enclosures
+$-.168<\mathcal B_c<-.166$, $-.088<\mathcal B_d<-.086$,
+$-.575<C'(0)<0$, $D'(0)>1.70$ give
+$\tau<.168\cdot.575-.086\cdot1.70<0$.
+
+At $M_j=\lfloor T/w_j\rfloor$ the rounding loss $\rho_j=T-U_j$
+is in $[0,w_j)$. Taylor expansion of (7.8)–(7.9) gives
+
+$$
+T_j-T=\tau(-1)^jL^{-2j}+O(L^{-4j}),\qquad
+\delta_j=-\tau(-1)^jL^{-2j}+O(L^{-4j}+w_j).
+\tag{7.10}
+$$
+
+Thus $T_j<T$ and $\delta_j>0$ on sufficiently large even rows,
+while $T_j>T$ and $\delta_j<0$ on sufficiently large odd rows.
+Since $g\mu>4\log L$ and $4\log L<4$, both $w_j$ and $e^{-4j}$
+are $o(L^{-4j})$. The even-row gap is
+$a\tau^2\alpha_jL^{-4j}(1+o(1))$ with
+$a\tau^2\approx1.0589845\times10^{-4}$. On odd rows only the
+subcritical upper order $O(\alpha_j e^{-4j})$ follows.
+
+For a second physical cap $b/100$, all parameters in (20) except
+the kick cap are fixed. Its endpoint is $t_*=\pi/10$, with
+$\sin t,\sin(Lt)>0$ for $0<t\le t_*$, so the cap is the limiting
+and eventual finite maximizer. Keep $C'(0)$ from (7.9). With
+$D(\nu)$ evaluated at this new cap the derivative is
+
+$$
+D'(0)=2m_0(1/2-\cos t_*)+2t_*\sin(t_*)/L^2
+ -4m_0\eta(\eta-\cos(Lt_*))-4\eta\sin(Lt_*)\,t_*/L^3 .
+\tag{7.11}
+$$
+
+Using $\cos t_*>.95$, $t_*<.315$, $L>2.4$,
+$.573<m_0<.575$ and $\eta<.018$ gives
+$D'(0)<-.9\cdot.573+2(.315)^2/(2.4)^2+4(.575)(.018)<-.43$.
+Both $C'(0)$ and $D'(0)$ are negative, hence the new $\tau$ is
+positive. At this cap's own rounded limiting threshold (7.10)
+gives $T_j>T$ and $\delta_j<0$ on even rows, and $T_j<T$ and
+$\delta_j>0$ on odd rows, eventually. The odd-row gap is
+$a\tau^2\alpha_jL^{-4j}(1+o(1))$ with the new constants giving
+$a\tau^2\approx5.67054\times10^{-5}$. On even rows only the
+subcritical upper order $O(\alpha_j e^{-4j})$ follows.
+

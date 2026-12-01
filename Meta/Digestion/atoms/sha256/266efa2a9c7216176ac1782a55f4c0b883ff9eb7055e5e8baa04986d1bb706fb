@@ -1,0 +1,38 @@
+### 7.5. Reproduction and endpoint scope
+
+The interval replay certifies the original-cap endpoint for
+$|\nu|\le10^{-8}$ and $|z_j|\le.00011$. The finite phase factors
+relative to $t$ are $p_0=1+\nu/L^2$ and $p_1=L-\nu/L^3$.
+Put $t_0=2\pi/L+10^{-6}$ and $W_0=e^{-2gz_j}$,
+$W_1=e^{2gz_j}$. The interval lower bound
+
+$$
+4W_0\eta_{j,0}\big[\cos(p_0t_0)-\cos(p_0\pi)\big]
+       -8W_1\eta_{j,-1}>.12
+\tag{7.13}
+$$
+
+controls the deficit on $[0,t_0]$. On $[t_0,\pi-10^{-6}]$
+both sine terms are positive since $p_0(\pi-10^{-6})<\pi$,
+$p_1t_0>2\pi$ and $p_1\pi<3\pi$. On the final interval the
+derivative is bounded below by $.15$. For the smaller cap the
+replay checks $0<p_k\pi/10<\pi$ throughout the rectangle.
+
+The finite-row endpoint counterexample at $j=12$ and
+$r_j=L\exp(.1/j)$ uses the original cap. Evaluating (3) at the
+two exact Pell frequencies in (7.1) gives
+$F_j(b)\in(5081,5082)$ and $F_j(b/L^2)\in(5309,5310)$.
+Here the cap endpoint produces a threshold strictly above $T_j$
+because $\mathcal B$ decreases in its second argument. This
+counterexample concerns maximizing the finite rate. Proposition
+4.1 concerns the separate substitution of a limiting passive
+risk for the exact finite passive risk.
+[Second-order audit, §§3–5](../rotor-threshold-second-order-20261201/audit.txt)
+
+The revised replay checks the exact integer frequencies, the
+finite products and shifts, the interval signs and both caps'
+leading coefficients. The risk estimates and saturation of
+the two chance probabilities follow from the proof above.
+[Revised proof](../rotor-threshold-second-order-20261201/proof-revised.txt) ·
+[Revised replay](../rotor-threshold-second-order-20261201/replay-revised.py)
+

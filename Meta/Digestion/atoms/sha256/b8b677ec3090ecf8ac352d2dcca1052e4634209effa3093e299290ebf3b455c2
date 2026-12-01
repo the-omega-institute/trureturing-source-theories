@@ -1,0 +1,67 @@
+### 7.2. Attainment by a stopped physical prefix
+
+On a subsequence as in (7.4), abbreviate $\delta=\delta_j$,
+$\alpha=\alpha_j$ and $w=w_j$. With zero prefix kicks, let
+$\Lambda_s$ be the exact log likelihood after $s$ completed runs.
+Set $H_*=\delta(\alpha+\sqrt\delta)$, $e=\delta^{5/4}$,
+$k=\lfloor\delta/w\rfloor$ and $m=\lfloor H_*/w\rfloor$.
+If $\Lambda_k\in[\sqrt{H_*},2\sqrt{H_*}]$, stop at its first
+crossing down to $e$ within the next $m$ runs and call this event
+$B_+$. From the reflected starting interval stop at the first
+crossing up to $-e$ and call this event $B_-$. A failed test
+leaves the rule passive. Here $H_*=o(\delta)$,
+$H_*\ge\delta^{3/2}$, $e=o(\sqrt{H_*})$ and $A_j=o(e)$ by
+$e^{-4j}=o(\delta^2)$. The stopped values on $B_\pm$ lie in
+$[e/2,e]$ and $[-e,-e/2]$ respectively by the increment bound.
+
+In each arm the passive increments are independent and identically
+distributed within the row, with mean $O(w)$, variance
+$w(c+o(1))$ and centered third absolute moment $O(wA_j)$.
+At $k$ the Berry–Esseen error is $O(A_j/\sqrt\delta)$. The matching
+normal gives each starting interval mass comparable to
+$\sqrt{H_*/\delta}$, with relative approximation error
+$O(A_j/\sqrt{H_*})=o(1)$. The independent next $m$ increments
+have mean $O(H_*)$ and variance $(c+o(1))H_*$. An increment over
+this block of at least $2\sqrt{H_*}$ in the required direction
+ensures a crossing. The normal approximation with error
+$O(A_j/\sqrt{H_*})$ gives each such tail a positive lower bound
+in either arm. Thus both candidate masses are comparable to
+$\sqrt{H_*/\delta}$.
+
+Likelihood tilting on each stopped prefix is exact with derivative
+$e^{\Lambda_s}$, by summing the likelihood identity over stopping
+runs $s$. Set $D_+=\mathbb P_1(B_+)-\mathbb P_0(B_+)$ and
+$D_-=\mathbb P_0(B_-)-\mathbb P_1(B_-)$. Each is positive and
+comparable to $e\sqrt{H_*/\delta}$. The weights
+$v_+=\min(1,D_-/D_+)$ and $v_-=\min(1,D_+/D_-)$ make
+$m_*=\sum_\pm v_\pm\mathbb P_h(B_\pm)$ identical for the two arms.
+They are bounded below and $m_*\asymp\sqrt{\alpha+\sqrt\delta}$
+implies $m_*\ge2\alpha$ for large $j$.
+
+At a candidate prefix stopped at $s$, the planned active
+continuation has $n=M_j-s$ and $Q=nq_j$. The prefix already
+determines $p_Q=\Phi(\sqrt Q/2)$ before the independent acceptance
+uniform is drawn. Conditional on this realized prefix and
+acceptance, fixed kicks on the $n$ fresh runs give actual scaled
+total work $N(Q,4Q)$ in both arms. The prefix contributes zero
+work. Accept with probability $v_\pm\alpha/(m_*p_Q)\le1$ and
+otherwise use zero kicks. Taking expectations over prefixes and
+coins gives the full physical chance in each arm,
+
+$$
+\mathbb P_h(W_{\rm tot}>0)=
+\sum_\pm\mathbb E_h\!\left[
+\mathbf1_{B_\pm}\frac{v_\pm\alpha}{m_*p_Q}\,p_Q\right]=\alpha .
+\tag{7.7}
+$$
+
+The probability $p_Q$ in (7.7) is evaluated at the realized
+stopping run. Since $nw=T_j+O(H_*+w)$, acceptance has probability
+$\alpha[1+O(e^{-C/w})]$ in each arm. The common coin factor leaves
+the posterior log odds at $\Lambda_s$ on accepted prefixes. The
+continuation gain there is $H_j(nw,\Lambda_s)+O(e^{-4j})$.
+Using (7.3), (7.5) and (7.6) bounds the difference between the
+risk gap and $\alpha[G_j(T_j)-G_j(U_j)]$ by
+$C\alpha[e^{-4j}+(H_*+w)^2+e^2]=o(\alpha\delta^2)$ in absolute
+value. The curvature in (7.2) gives (7.4). $\square$
+

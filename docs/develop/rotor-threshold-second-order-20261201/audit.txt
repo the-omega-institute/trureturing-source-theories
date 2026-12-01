@@ -1,0 +1,357 @@
+Audit of the finite-row signed-work threshold
+
+Scope and verdict
+
+The second-order claim holds for the physical experiment in Definitions 1.1,
+1.2 and 2.1 of ../rotor-joint-feedback-theory-preparation-20261201/manuscript.txt.
+Use its exact wrapped observations, fixed positive kick cap, equal arm prior,
+and separate probabilities of strictly positive pre-reset work. Take either
+tied design, U_j=M_j w_j tending to T=4 log(d/c)/(d-c), and any sequence
+0<alpha_j -> 0. With c_j,d_j formed from the two finite-row harmonics,
+T_j=4 log(d_j/c_j)/(d_j-c_j), delta_j=U_j-T_j, and
+G_j(u)=Phi(-sqrt(c_j u)/2)-Phi(-sqrt(d_j u)/2), the verified conclusions are
+
+  0 <= R_j^ind-R_j^fb
+    <= alpha_j [G_j(min(U_j,T_j))-G_j(U_j)+O(exp(-4j))],
+
+  R_j^ind-R_j^fb ~ a alpha_j delta_j^2
+    if delta_j>0 and exp(-4j)=o(delta_j^2), where
+  a=(d-c) sqrt(c) exp(-cT/8)/(64 sqrt(2 pi T)).
+
+Both conclusions also hold for the two infima with exact equality of the two
+chance probabilities in all sufficiently large rows. The subcritical case
+delta_j<=0 gives an upper bound. The displayed remainder leaves the leading
+gap undetermined when delta_j^2 is comparable to that remainder. At zero
+tolerance the work comparison forces all kicks to vanish almost surely. The
+quadratic equivalent is a vanishing-tolerance assertion.
+
+No defect changes the advertised asymptotics of Example 5.2. The KL step needs
+an explicit common observation space, the work law needs its stopped-prefix
+conditioning, and the replay's endpoint threshold needs its parameter scope.
+The even-row advantage is specific to the example cap. A cap one hundredth as
+large produces the strict opposite parity with the same physical rotors.
+
+1. Physical model and joint harmonic normalization
+
+At fixed total momentum P, H_P=y^2+P^2/4, where y=(p_1-p_2)/2. Stationary
+OU gives y_before=sigma Z, sigma^2=1/(2 beta). The work of the kick
+(+sigma x,-sigma x) is sigma^2(x^2+2xZ) before either boundary rule.
+Integrating the OU covariance and kick response over the two adjacent
+windows gives C_h=Sigma_j+h K_j J, Cov(lifts,Z)=sqrt(K_j)(1,h)^T, and the
+second-lift shift h sqrt(K_j)x. Conditioning on Z subtracts the corresponding
+rank-one matrix. The prescribed position-noise covariance is positive
+definite for large j since its least reset eigenvalue is of order j L^(-2j)
+and V_j is O(L^(-2j)). The initial Haar readout and the common first-window
+kernel contribute likelihood factor one.
+
+Write L=1+sqrt(2), L'=1-sqrt(2), D=L-L', g=4 pi^2, mu=2 sqrt(2).
+The Fourier coefficient at (m,n) for a frozen x is
+
+  exp[-g j q_(r_j)(z)/2 - g h K_j mn - 2 pi i n h sqrt(K_j)x],
+  z=(-L)^j(n-mL), q_r(z)=r u^2+r^(-1)v^2,
+  m=(L^j v-(-L)^(-j)u)/D,
+  n=(L^(j+1) v-L'(-L)^(-j)u)/D,
+
+where (u,v) are the embeddings of z. This follows from the characteristic
+function at 2 pi (m,n) and the covariance cross term 2h K_j mn. For
+z=A+B sqrt(2), one can replace the unit argument in proof.txt:34 with
+
+  q_L(z)=mu [(A+B)^2+B^2].
+
+The four retained points are exactly +/-1 and +/-L^(-1), of energy mu.
+The next energy is 2 mu. The moving tie changes j q_L by O(q_L) and either
+covariance correction is O(q_L), uniformly on the lattice. Factoring off a
+summable Gaussian gives a total nonconstant coefficient bound O(A_j),
+where A_j=exp(-g mu j/2). The discarded sum is O(A_j^2), also with any
+fixed polynomial weight, uniformly in x and in the real value of Z.
+This verifies the weaker O(A_j exp(-20j)) used in proof.txt.
+
+In particular the common first-window marginal f_1=1+O(A_j^2). At fixed
+first readout t, the two retained second frequencies have distinct nonzero
+absolute values for large j. Each contributes its coefficient and conjugate.
+Dividing by f_1 and applying Parseval over the second circle therefore gives
+
+  F_j(q)=2 sum_(k in {0,-1}) a_(j,k)^2
+                    [1+eta_(j,k)^2-2 eta_(j,k) cos(omega_(j,k) sqrt(q))],
+  a_(j,k)^2=exp[-g j(q_(r_j)(L^k)-mu)],
+  eta_(j,k)=exp(-g K_j m_k n_k), omega_(j,k)=2 pi sqrt(K_j)|n_k|.
+
+The factor two counts the conjugate frequencies. The amplitude is squared
+once and the arm attenuation uses g K_j mn. The rate uses a single q=x^2
+inside the sum before maximizing. If p_h is the frozen conditional density
+and v=p_1/p_0-1, then E_0 v=0 and E_0 v^2=w_j[F_j(q)+O(A_j)],
+w_j=A_j^2. The log expansion and arm-1 tilt give conditional mean
+(2h-1) w_j F_j(q)/2+O(w_j A_j) and second moment w_j F_j(q)+O(w_j A_j).
+The absolute increment is O(A_j). Differentiation in x inserts
+2 pi sqrt(K_j)|n|=O(sqrt(q_L)), giving the uniform bound
+D_KL(p_h^x || p_h^0)<=C w_j x^2. Freezing x after observing t gives these
+same estimates for a causal kick.
+
+2. Continuation comparison and the critical expansion
+
+For prior p let phi_p(l)=min(1-p,p exp(l)) and
+B_p(s,l)=E phi_p(l+sqrt(s)N-s/2), N standard normal. The terminal phi_p
+is bounded and 1-Lipschitz. The Gaussian semigroup satisfies
+partial_s B_p=(partial_ll B_p-partial_l B_p)/2 <= 0, by concavity in the
+mean-one likelihood. Run the semigroup backward from
+s_i=epsilon+(n-i)d_j w_j. Under arm 0 the Taylor drift in one step is
+w_j(F_j(x^2)-d_j) partial_s B_p, which is nonnegative. The error is
+O(w_j exp(-20j) epsilon^(-2)), from the first two moments, the third
+absolute moment O(w_j A_j), and the mixed and second time terms. The
+Gaussian derivatives have these bounds down to epsilon. Summing uses
+n w_j<=U_j=O(1). Removing the smoothing costs O(sqrt(epsilon)).
+With epsilon=exp(-8j), both terms are O(exp(-4j)). Constant maximizing
+actions make the drift zero. Zero actions do so with c_j in place of d_j.
+These comparisons are uniform in posterior, remaining horizon and any
+current first-window value. The exact lattice gap in section 1 also permits
+O(A_j^(1/5)) by taking epsilon=A_j^(2/5) with the O(w_j A_j) moments.
+The conservative exp(-4j) remainder suffices for every example here.
+
+For log odds l, the Gaussian continuation gain at remaining time u is
+
+  H_j(u,l)=integral_(c_j u)^(d_j u)
+    exp(-s/8-l^2/(2s))/(4 sqrt(2 pi s) cosh(l/2)) ds.
+
+This follows by differentiating the two Gaussian tail probabilities split
+at the likelihood crossing -l. The posterior-weighted normal densities
+there are equal. It gives H_j(u,l)<=H_j(u,0)=G_j(u), strictly for u>0
+and l!=0. The derivative G_j'(u) has numerator
+sqrt(d_j) exp(-d_j u/8)-sqrt(c_j) exp(-c_j u/8) and denominator
+4 sqrt(2 pi u). Its one sign change is at T_j. The derivative of that
+numerator at T_j is -(d_j-c_j) sqrt(c_j) exp(-c_j T_j/8)/8. Hence
+
+  G_j(T_j)-G_j(U_j)=a_j delta_j^2+O(|delta_j|^3),
+  a_j=(d_j-c_j) sqrt(c_j) exp(-c_j T_j/8)/(64 sqrt(2 pi T_j)) -> a>0.
+
+The Taylor remainder is uniform near T. Evenness in l and the stationary
+point in u also give 0<=G_j(T_j)-H_j(u,l)<=C[(u-T_j)^2+l^2] there.
+
+3. Work converse and arm-wise exact attainment
+
+On a fixed wrapped transcript and seed in arm h, the action sequence is
+fixed. Sequential sampling gives the conditional latent density
+D_h=product_i d_i relative to independent standard normals nu. Each d_i
+is the frozen joint density conditional on Z_i divided by its unconditional
+counterpart. Thus d_i=1+O(A_j) uniformly and integrates to one. Centering
+the error gives integral d_i^2 and integral 1/d_i bounded by 1+Cw_j.
+The two product integrals stay bounded since M_j w_j=O(1). Cauchy-Schwarz
+gives nu(B)^2/C <= P_h(B | transcript,seed) <= sqrt(C nu(B)).
+Under nu the fixed-action work is N(Q,4Q) if Q=sum x_i^2>0 and is
+identically zero at Q=0. Apply the lower bound to positive work and the
+upper bound to nonpositive work to get, separately for h=0 and h=1,
+
+  P_h(Q>0)<=C alpha_j,
+  P_h(Q>H)<=alpha_j/(1-C exp(-H/16)).
+
+For proof.txt:72 specify that both KL/TV laws are on the seed and wrapped
+readouts, or the same deterministic requested history generated from them.
+Each decoder can reconstruct its own executed actions from those data.
+Appending each policy's executed actions to the compared laws can make the
+KL infinite. For example, on a nonzero-probability seed branch, an initial
+nonzero kick with squared size below H is executed by the original rule
+and erased by the auxiliary rule. The arm-specific KL estimate on wrapped
+readouts follows from the chain rule, with erased charge at most H on the
+original transcript. The event E of any request has a common mass p_h in
+the two laws, since its first request precedes any change of observation
+kernel, and the restrictions to E^c agree. Thus the KL on E conditional
+laws is at most C w_j H. Pinsker gives TV <= C p_h sqrt(w_j H). With
+H=w_j^(-1/2) this is O(alpha_j w_j^(1/4)), including arbitrarily small
+alpha_j. The trigger prefix, including the triggering first window, is
+passive. Its mixture mass is bounded by
+alpha_j[1+O(w_j^(1/4)+exp(-H/16))]. The continuation bound yields the
+feedback upper bound on gain over exact passive risk.
+
+For independent schedules, condition on the seed. The small-charge branch
+0<Q<=H gains at most C sqrt(w_j H) per unit seed mass by KL to passive.
+On Q>H use the equal-prior continuation bound G_j(U_j)+O(exp(-4j)).
+For attainment draw an independent coin of mass alpha_j/p_Q, with
+Q=M_j q_j and q_j any maximizer of F_j. Uniform convergence and d>c
+bound q_j away from zero. Given the activated branch the kicks are fixed
+and their Z_i are independent standard normals in each arm. Thus
+p_Q=Phi(sqrt(Q)/2) exactly. The coin gives chance alpha_j in each arm
+and R_j^pass-R_j^ind=alpha_j[G_j(U_j)+O(exp(-4j))].
+
+For feedback with delta=delta_j>0 and exp(-4j)=o(delta^2), set
+H_*=delta(alpha_j+sqrt(delta)), e=delta^(5/4). Start at
+k=floor(delta/w_j), and allow m=floor(H_*/w_j) further passive runs.
+From log likelihood in [sqrt(H_*),2 sqrt(H_*)], stop at its first
+crossing down to e. From the reflected interval, stop at the first
+crossing up to -e. Stop testing after m runs. The increment bound
+O(A_j)=o(e) puts the respective stopped likelihoods in [e/2,e] and
+[-e,-e/2]. The initial k-run Berry-Esseen error is O(A_j/sqrt(delta)).
+The starting intervals have normal mass comparable to sqrt(H_*/delta),
+uniformly for small alpha_j. Their relative normal-approximation error is
+O(A_j/sqrt(H_*)). The independent m-run changes have comparable normal
+variance H_* and mean O(H_*). A change at least 2 sqrt(H_*) in the
+required direction ensures a crossing and has probability bounded below
+in either arm. These estimates give both candidate masses comparable to
+sqrt(H_*/delta), with constants independent of alpha_j.
+
+Let B_+,B_- be the two candidate events and D_+=P_1(B_+)-P_0(B_+),
+D_-=P_0(B_-)-P_1(B_-). Exact likelihood tilting on the stopped prefix
+gives D_+,D_->0, each comparable to e sqrt(H_*/delta). Use weights
+v_+=min(1,D_-/D_+), v_-=min(1,D_+/D_-). The weighted candidate mass
+m_*=v_+P_h(B_+)+v_-P_h(B_-) agrees under both arms and is comparable
+to sqrt(alpha_j+sqrt(delta)). In particular m_*>=2 alpha_j for all
+sufficiently small alpha_j, uniformly in large j along this regime.
+On sign s and stopping time k' take Q=(M_j-k')q_j and accept with
+probability v_s alpha_j/(m_* p_Q), using an independent uniform seed.
+Condition on the stopped prefix and the accepted coin before asserting
+the N(Q,4Q) work law in proof.txt:99. Unconditioning mixes over Q.
+The future runs are fresh in either arm under this conditioning. Since
+the preceding kicks were zero, multiplying by p_Q then integrating gives
+P_h(W_tot>0)=alpha_j for each h. The p_Q in the coin is evaluated at
+the realized k'. A common fixed p_Q for random k' would leave a work
+factor inside the stopped likelihood integrals.
+
+On the activated branch, remaining time is T_j+O(H_*+w_j) and |l|<=e.
+The acceptance mass is alpha_j[1+O(exp(-C/w_j))] in each arm.
+The conditional gain estimate and converse therefore squeeze the gap to
+alpha_j[G_j(T_j)-G_j(U_j)] with absolute error at most
+
+  C alpha_j [exp(-4j)+(delta(alpha_j+sqrt(delta))+w_j)^2+delta^(5/2)].
+
+All three terms in brackets are o(delta^2) under the stated hypotheses.
+This makes the joint quantifier explicit. In proof.txt:5 state
+"Take any sequence 0<alpha_j -> 0, with no lower bound relative to j or
+w_j." In proof.txt:25 specify the same bounds for equality-constrained
+infima, with the budget equalities realized by the attaining constructions.
+
+4. Finite threshold, rounding, and strict signs
+
+Let v=(-1)^j L^(-2j) for this section, and (u_k,v_k) be the two
+embeddings of L^k. The exact products from the inverse embedding are
+
+  K_j m_k n_k=(kappa/D^2)(L v_k^2-2 u_k v_k v+L' u_k^2 v^2),
+  sqrt(K_j) n_k=(sqrt(kappa)/D)(L v_k-L' u_k v).
+
+Let s_j=log(r_j/L), z_j=j sinh(s_j),
+E_j=exp[-g mu j(cosh(s_j)-1)]. The exact weights are
+E_j exp(-2g z_j) and E_j exp(2g z_j). For the rates built from the
+finite products at v and weights exp(-2g z), exp(2g z), write
+Theta(z,v)=B(C(z,v),D_max(z,v)), where C is the passive rate, D_max
+the maximum over the cap, and B(c,d)=4 log(d/c)/(d-c).
+
+  T_j=E_j^(-1) Theta(z_j,v),  T=Theta(zeta,0),
+  delta_j=T-T_j-rho_j,  0<=rho_j=T-w_j floor(T/w_j)<w_j
+
+for the rounded cap. These identities hold even if there are multiple
+maximizers. Uniform Taylor expansion on the cap shows that the first
+directional change of the maximal rate is the maximum of the directional
+changes over the original maximizing set. For the upper inequality take
+perturbed maximizers and use compactness to put their limits in that set.
+For the lower inequality test its original maximizers. At the exact tie
+this gives right derivative max partial_v F and left derivative min
+partial_v F over that set. A nonzero one-sided threshold derivative
+gives a signed displacement of order L^(-2j) on the corresponding parity.
+For a canonical schedule at any fixed zeta!=0, z_j=zeta+O(j^(-2))
+and Theta is locally Lipschitz, so
+T_j=T+g mu zeta^2 T/(2j)+O(j^(-2)+L^(-2j)), with positive shift.
+
+For the manuscript cap, t=omega_0 sqrt(q) ranges up to pi,
+eta_0=1/2, and eta=eta_(-1)=2^(-L^2). The two limiting rate functions
+are 2(1+1/4-cos t) and 2(1+eta^2-2eta cos(L t)). For
+|z|<=10^(-4), on t<=2pi/L the weighted deficit at the cap exceeds
+.99*.27-1.01*8*.018=.12186. Above 2pi/L both sine terms are
+positive up to the endpoint where sin(L pi)>0 still gives positive
+derivative. Thus the unique maximizer is the cap. Uniform convergence
+plus the strictly positive endpoint derivative gives the same maximizer
+for all sufficiently large j and smoothness near the example parameters.
+
+At z=0 set M=2 log(2)/L. The attenuation derivatives in v are M/2
+and -M eta. At the cap the phase derivatives are pi/L^2 and -pi/L^3.
+Consequently
+
+  C_v=-M+4M eta(1-eta),
+  D_v=3M-4M eta(eta-cos(L pi))-4eta sin(L pi) pi/L^3.
+
+Using B(c,d)=4 integral_0^1 [(1-u)c+u d]^(-1) du gives B_c,B_d<0.
+The proof's enclosures imply
+tau=B_c C_v+B_d D_v < .168*.575-.086*1.70=-.0496.
+An independent interval calculation gives -.059603<tau<-.059602.
+Therefore
+
+  T_j=T+tau (-1)^j L^(-2j)+O(L^(-4j)),
+  delta_j=-tau (-1)^j L^(-2j)+O(L^(-4j)+w_j).
+
+Here g mu=111.66182719..., 4 log L=3.52549435...<4, and hence
+w_j=o(L^(-4j)) and exp(-4j)=o(L^(-4j)). The positive displacement
+occurs on even rows and squaring produces the L^(-4j) gap.
+The coefficient is a tau^2=0.0001058984527261.... Odd rows have
+the O(alpha_j exp(-4j)) bound.
+
+For zeta=.0001 put theta(z)=Theta(z,0), B_0=g mu zeta^2/2.
+With s_j=zeta/j+lambda/j^2, the threshold expands as
+
+  T_j=T+(B_0 T+lambda theta'(zeta))/j+O(j^(-2)+L^(-2j)).
+
+The two terms follow from E_j^(-1)=1+B_0/j+O(j^(-2)) and
+z_j=zeta+lambda/j+O(j^(-2)). The derivative enclosure in proof.txt
+gives theta'(zeta)/(2g)<-.166*1.448+.088*2.469=-.023096.
+The independent enclosure is -2.14470<theta'(zeta)<-2.14469.
+B_0 T=5.40627762567601e-7. The canonical rounded displacement is
+negative. With lambda=-2 B_0 T/theta'(zeta)=5.04154189025675e-7,
+the displacement is positive with leading term B_0 T/j. Its gap is
+asymptotic to a (B_0 T)^2 alpha_j/j^2, with
+a (B_0 T)^2=8.65553839471531e-15. Both schedules use the same limiting
+weights and the same integer cap.
+
+For this smooth endpoint and the exact schedule s_j=zeta/j+lambda/j^2,
+the coefficient of j^(-2) in T_j is
+
+  T (g mu zeta lambda+B_0^2/2) + B_0 lambda theta'(zeta)
+          + (zeta^3/6) theta'(zeta) + (lambda^2/2) theta''(zeta).
+
+Indeed the j^(-2) coefficient of E_j^(-1) is
+g mu zeta lambda+B_0^2/2 and that of z_j is zeta^3/6. The remainder
+after this term is O(j^(-3)+L^(-2j)). If the j^(-1) shift is tuned
+to zero, its cancellation alone gives neither sign.
+
+The parity is cap-dependent. Keep all Example 5.2 parameters except take
+b/100, so the endpoint is t=pi/10. Both sine terms are positive up
+to the endpoint, and the endpoint is again the eventual finite maximizer.
+Now
+
+  D_v=2M(1/2-cos t)+2t sin(t)/L^2
+               -4M eta(eta-cos(Lt))-4eta sin(Lt)t/L^3.
+
+Using cos t>.95, t<.315, L>2.4, .573<M<.575 and eta<.018 gives
+D_v<-.9*.573+2*.315^2/2.4^2+4*.575*.018<-.43. Also C_v<0.
+Both partials of B are negative, so tau>0. The independent interval
+is .32076<tau<.32077. At this cap's own rounded limiting threshold,
+odd rows have the leading positive gap and even rows the subcritical
+bound. The coefficient on the odd rows is about 5.67054e-5.
+
+5. Replay verification and exact repair
+
+The supplied replay passed. An independent calculation used integer pairs
+(m,n)=(0,1),(-1,-2) followed by j updates (m,n)=(n,2n+m), from
+multiplying n-mL by 2-L=1-sqrt(2). It used the original quadratic form
+of Sigma_j at high precision and differentiated 4 log(d/c)/(d-c)
+and the Gaussian gain directly. The finite threshold ratios at
+j=12,13,24,25 and j=32,128,1024 and both stated coefficients agree.
+The rounding signs follow from the exact floor bound above.
+
+At replay.py:100-126, finite_threshold computes B(F_j(0),F_j(b)).
+For the existing samples this is T_j. To make the endpoint assumption
+explicit, rename it cap_endpoint_threshold and describe that formula
+in its docstring. If it retains the finite_threshold name, guard its
+return with a sufficient cap certificate. A single certificate for all
+existing samples uses |v|<=1e-8, |z_j|<=.00011. Set
+p_0=1+v/L^2, p_1=L-v/L^3, t_0=2pi/L+1e-6 and W_0, W_1=exp(+/-2g z_j)
+with minus for mode 0. The finite phases are p_k t and the exact
+attenuations come from the product formula above. The interval check
+
+  4 W_0 eta_0 [cos(p_0 t_0)-cos(p_0 pi)]-8 W_1 eta_1 > .12
+
+certifies the deficit up to t_0. On [t_0,pi-1e-6] both sine terms
+are positive by p_0(pi-1e-6)<pi, p_1 t_0>2pi, p_1 pi<3pi.
+On [pi-1e-6,pi] interval evaluation bounds the derivative
+4 sum_k W_k eta_k p_k sin(p_k t) below by .15. All these interval
+checks passed on the full rectangle. In a wider parameter domain the
+return needs the actual global cap maximum. For example, at j=12 and
+canonical zeta=.1, the original cap gives F_j(b)=5081.1532... while
+F_j(b/L^2)=5309.6782.... Direct interval evaluation of the original
+quadratic form encloses these rates in (5081,5082) and (5309,5310).
+The endpoint threshold there is strictly too large because B decreases
+with its second argument.
