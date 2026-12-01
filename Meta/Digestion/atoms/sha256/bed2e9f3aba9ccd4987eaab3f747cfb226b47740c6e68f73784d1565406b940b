@@ -1,0 +1,41 @@
+**Theorem 2.1 (Haar or affine conjugacy).** If some class has nonzero total jump, every stationary law on the full closed branch paths has Haar one-time torus marginal. If every class has total jump zero, one can construct a periodic piecewise $K$-affine function $g$ with finitely many cuts in $K$ such that
+
+$$
+f(x)=\mu+g(x)-g(Rx)                                           \tag{2}
+$$
+
+off a finite set. In the latter case $z=[y+\beta g(x)]$ conjugates the torus update away from the exceptional $x$ values to translation by $(\alpha,\beta\mu)$. There are stationary full closed branch laws with non-Haar torus marginal.
+
+**Proof.** Write $F_q(x)=\sum_{r=0}^{q-1} f(R^r x)$. Choose $D_0\ge1$ integral with the cuts and $\alpha$ in $D_0^{-1}\mathbb Z[\sqrt2]$. For any two distinct translated cut residues $c-r\alpha$ and $c'-s\alpha$ with $0\le r,s<q$, a difference lift of absolute value at most $1/2$ has nonzero quadratic norm of absolute value at least $D_0^{-2}$. The integer subtracted in taking that lift is $O(q)$, so the conjugate has absolute value at most a computable constant times $q$. Hence distinct translated cuts have circular separation at least $\kappa/q$ for an effective $\kappa>0$.
+
+In a class with total $J_*\ne0$, write the cuts as $c_*+n\alpha$ modulo one, with $n$ ranging over a finite set of integers. Each index from $n_{\max}-q+1$ to $n_{\min}$ gives a translated point receiving every jump of this class, and no other class contributes there. There are $q-(n_{\max}-n_{\min})$ such points for sufficiently large $q$. Each is a jump of $F_q$ by $J_*$, so at least one adjacent open interval has $F_q\ne L$ for any fixed $L\in\mathbb R$. Each interval accounts for at most two selected jumps. The separation bound shows, uniformly in $L$ and all sufficiently large $q$, that
+
+$$
+\operatorname{Leb}\{x:F_q(x)\ne L\}\ \ge\ \kappa/4.              \tag{3}
+$$
+
+Let $a_j/q_j$ be the continued-fraction convergents of $\alpha$ and set $\delta_j=q_j\alpha-a_j$. The usual convergent inequality pairs the first $q_j$ orbit points with a shifted $q_j$-grid at circular distances less than $1/q_j$. The grid counts each step interval with bounded error, and the pairing can change interval membership only for a bounded number of grid points per endpoint. Thus $F_{q_j}-q_j\mu$ is uniformly bounded off the translated cuts. Since $\mu\in K$, write $\mu=m+n\alpha$ and $\beta\mu=u+v\alpha$ with $m,n,u,v\in\mathbb Q$. The quantities $D_j(x)=F_{q_j}(x)-m q_j-n a_j$ belong to a fixed rational lattice and are uniformly bounded, since $D_j=F_{q_j}-q_j\mu+n\delta_j$. They therefore range over a finite set. For a fixed $k\in\mathbb Z\setminus\{0\}$ the exact phase identity is
+
+$$
+k\beta F_{q_j}(x)=k\bigl(u q_j+v a_j+\beta D_j(x)\bigr)
+                  +k(v-\beta n)\delta_j.                     \tag{4}
+$$
+
+Modulo one the rational part $k(uq_j+v a_j)$ ranges over a finite set. Each $k\beta D$ with $D$ a nonzero possible value of $D_j$ is irrational. The first term in (4) is consequently a uniformly positive distance from the integers on $\{D_j\ne0\}$. The last term tends uniformly to zero. By (3) with $L=mq_j+n a_j$, the phases $e^{2\pi i k\beta F_{q_j}}$ fail to converge to $1$ in probability.
+
+In any stationary full branch law the $x$ marginal is invariant under irrational rotation and hence is Lebesgue. Its null cut set can be dropped in the invariance equation, and literal seam lifts project to the same torus coordinate. If $\nu_x$ is the conditional torus law in the $y$ coordinate, put $h_k(x)=\int e^{2\pi i k y}\,d\nu_x(y)$. Stationarity gives $h_k(Rx)=e^{2\pi i k\beta f(x)}h_k(x)$. Ergodicity makes $|h_k|$ constant. A positive constant would allow normalization to modulus one, after which iteration makes the phase in (4) equal to $h_k(x+q_j\alpha)\overline{h_k(x)}$ almost everywhere. Continuity of translation in $L^2(\mathbb T)$ makes this ratio converge to $1$, contrary to (3)–(4). All nonzero vertical coefficients vanish, which gives Haar.
+
+If every class sum is zero, for each class extend its jump sequence $J_n$ by zero and put $d_n=\sum_{\ell\ge n}J_\ell$. This sequence is finitely supported and $d_n-d_{n+1}=J_n$. Prescribe jumps $d_n$ at $c_*+n\alpha$ in all classes and slope $s=-\sum_{\text{classes},n}d_n$ between these points. The continuous increment and sum of the jumps cancel around the circle. Fixing one initial one-sided value in $K$ gives the periodic piecewise $K$-affine $g$. The slope of $g-g\circ R$ is zero on the open pieces and its jumps are exactly $J_n$. The remaining constant in (2) is its required value $\mu$ by integration. The slope and the jumps of $g$ are integers, so $g(x)-g(Rx)\in -s\alpha+\mathbb Z$ on the open pieces. In particular, $\mu\in\mathbb Z+\mathbb Z\alpha$ in this case.
+
+Substitution proves the conjugacy. Write $\beta\mu=a_0+b_0\alpha$ with rational $a_0,b_0$ and $b_0=B/C$ in lowest terms with $C>0$. Choose integers $P,Q$ with $-BQ-CP=1$ and put
+
+$$
+U=\begin{pmatrix}-B&C\\ P&Q\end{pmatrix},\qquad
+(A,t)=U(x,z)\pmod1,\qquad
+(r,\eta)=(Ca_0,Qa_0-\alpha/C).                                \tag{5}
+$$
+
+Translation in $(A,t)$ has increments $r$ and $\eta$. Let $d$ be the order of $[r]$ in $\mathbb T$, including $d=1$ if $r$ is integral. Each union $A\in\{[c+jr]:0\le j<d\}$ carries the invariant probability with equal mass on its circles and Haar in $t$. The inverse formula $[x]=[QA-Ct]$ has degree $-C$ on each circle. The $x$ marginal is Haar, so all times avoid the exceptional $x$ residues almost surely. Applying the inverse of the change of coordinates and selecting half-open representatives gives a stationary full closed branch law. Its torus marginal is supported on finitely many affine segments up to a null set and is non-Haar.
+
+The mean alone cannot decide the cut test. For example, the two values $1,-1$ on the two open halves of the circle give mean zero. The jumps lie at $0$ and $1/2$ in different classes and have nonzero totals. Theorem 2.1 therefore gives the Haar case at a mean in $\mathbb Z+\mathbb Z\alpha$.
+

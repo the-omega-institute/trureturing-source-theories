@@ -1,0 +1,4 @@
+## 3. A finite certificate for a recurrent factor language
+
+Let $S$ be a finite set of control states. A letter describes a relation on $S$, possibly retaining distinct edge tags, and acts on a subset $X\subseteq S$ by taking all reachable targets. Write $Xw$ for the result of reading $w$ and use the full powerset $\mathcal Q=2^S$. For a collection $C$ of subsets let $Cw=\{Xw:X\in C\}$. All letter actions preserve inclusion and fix $\varnothing$. Thus $Sw\ne\varnothing$ exactly when $|\mathcal Q w|\ge2$. This is a cardinality of a collection of subsets.
+
