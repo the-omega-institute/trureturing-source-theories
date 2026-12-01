@@ -1,0 +1,721 @@
+Adaptive mixed DC inference at every leaf tip
+2 December 2026
+
+1. Results and physical experiment
+
+Fix the Householder family of Passive Metric Graph Diffusion §§6 and 8,
+with q ≥ 2, d = 2q−1, and a nonzero balanced tip current j. Keep the
+design masses M, the physical parameters D_0, τ, κ, the cap Λ, and any
+admissible common lead length ℓ > 0 fixed. Thus
+D_ℓ = D_0−2κℓ Σ_(i in B)m_i/Σ_v m_v > 4Λ. The chart Ω consists of
+positive probability weights at q distinct ordered rates in a fixed
+interval I with closure in (0,Λ). The radius of I about the spectator
+eigenvalue λ_0 is smaller than λ_0 min_(u≠v) w_u w_v, with
+w = M^(1/2)1/||M^(1/2)1||. The Householder lift differs from the
+reference λ_0(I−ww^T) by at most this radius in operator norm. Hence its
+core has strictly positive complete-graph conductivities −L_uv,
+loop conductivities (D_ℓ m_v−L_vv)/2, and lead conductivities κm_i.
+Capacity density is τ times conductivity on each interval and total
+capacity is the common τD_0 Σ_v m_v/2. The only degree-one vertices
+are the tip endpoints. These properties hold for all models used below.
+
+Use monic coefficient coordinates x=(P_x,Q_x) for
+m_x(h)=P_x(h)/Q_x(h)=Σ_i α_i/(h+λ_i), with degrees q−1 and q. These
+are d real coordinates. The chart is open because the ordered
+negative simple roots and positive residues vary analytically.
+Write ρ(x)=m_x(0). The physical ordinary dissipation is
+D_j(x)=ℓ Σ_(i in B) j_i²/(κm_i) + Γρ(x), where
+Γ=||M^(−1/2)Jj||² > 0 and J is port inclusion. It follows by passing
+the current through the lead and adding the core balanced energy.
+Equilibrium normalization multiplies D_j by the common capacity.
+
+The measurements are noiseless full tip heat matrices at positive
+ages and full tip resolvent or admittance jets at positive Laplace
+shifts. A distinct heat value costs one. A frequency contributes the
+length of its longest supplied derivative prefix. The fixed mass
+congruence makes the only variable block a scalar in the unit
+direction e=J^T M^(−1/2)Jj/||M^(−1/2)Jj||. Let A_t(x) be the
+normalized heat scalar. For z=√(τs), set
+h=D_ℓ(cosh z−1), f=z/sinh z, a_ℓ=sech(ℓz),
+b_ℓ=tanh(ℓz)/(κz), and K=κz tanh(ℓz) f^(−1).
+The scalar tip response is
+  B_x(s)=b_ℓ+a_ℓ² f^(−1) P_x(h)/(Q_x(h)+K P_x(h)).          (1)
+This follows by eliminating the old ports in the lead conormal
+matrix. The other block is common. The map from m_x(h) to B_x(s)
+has strictly positive derivative for s>0. Also h'(s)>0 and h maps
+positive shifts bijectively onto (0,∞). The full positive response
+matrix is positive definite. Its inverse jet, the mass congruence,
+and the scalar triangular jet transformation are reversible and Borel.
+Thus exact prefixes are equivalent to the scalar jets at the core
+shifts ζ=h(s). The scalar A_t is the inverse Laplace transform of
+B_x and it captures all heat dependence on x.
+
+Policies may interleave the two kinds of queries in any order and
+choose query parameters by Borel functions of their actual earlier
+data and private seed. The seed is independent of the model.
+
+Theorem A. With at most d−1 informative orders in total and at most
+one distinct heat age, the policy has probability zero of exact DC
+recovery under every absolutely continuous prior on Ω. The heat age
+and all positive core shifts are unrestricted. For each deterministic
+policy, almost every model has arbitrarily close physical models with
+the identical transcript and different DC dissipation.
+
+Theorem B. Put L=1+2ℓ and β=τ(2L+1)/4. There are constants η,T_0>0
+such that the following holds for 0<T≤T_0. Allow any heat ages in
+(0,T], with no separation requirement, and any core shifts in
+(0,η exp(β/T)]. For every frozen schedule with cost at most d−1,
+the observation map has full row rank everywhere on Ω, and adding
+ρ increases the rank by one. Arbitrary adaptive policies in this
+regime have zero exact success under every absolutely continuous
+prior. Every deterministic policy in the regime has different-DC
+siblings arbitrarily close to every interior baseline.
+
+In the same regime, fix a sufficiently small closed coefficient
+ball C⊂Ω of positive radius and take its uniform prior before the
+seed or query parameters. For each frequency-order cap R between
+0 and d−1, impose also ζ≥a with 0<a≤1 and
+a≤η exp(β/T). There exist c_1,c_2,c_3>0, independent of a,T and
+the policy, such that every policy with a measurable real estimate,
+frequency cap R and total cost at most d−1 satisfies
+  Pr{|D_hat−D_j(X)| > c_1 a^R} ≥ c_3 .
+The infimum over these policies of sup_(x in C) E_seed |D_hat−D_j(x)|
+lies in [c_1 c_3 a^R, c_2 a^R]. One fixed prior and constants chosen
+over the finitely many caps work for all bands and caps, with a^0=1.
+
+Proposition C. At every fixed model of Ω, choose any fixed prefix of
+r−1=2q−4 positive frequency orders. For every sufficiently small
+t>0 one can add a new positive frequency with transformed shift
+  ζ(t) ~ (D_ℓ/2) exp(β/t)
+and one exact heat value at t. The observation map has rank d−1
+there, and DC has a nondegenerate strict local minimum on the
+one-dimensional mixed level through that model. In particular the
+exponent β in Theorem B is sharp for the everywhere augmented-rank
+conclusion. The fold establishes a differential obstruction. An
+unrestricted exact-success theorem for two or more arbitrary
+distinct heat ages remains open here.
+
+2. Frequency slices and sequential coarea
+
+At x define the linear map S_x(U,V)=UQ_x−P_xV, from degrees at most
+q−2 and q−1 to polynomials of degree at most d−1. It is an isomorphism
+by coprimality and the matching dimensions. On differentiation,
+the observed frequency coordinates are the prescribed jets of
+S_x(U,V)/Q_x². They have row rank r for a prefix of total length r
+by Hermite interpolation. The kernel consists of S_x(U,V) divisible
+by the monic product of (h−ζ) with the prefix multiplicities. Adding
+the DC differential appends evaluation of S_x(U,V)/Q_x² at zero.
+Adding this distinct interpolation node increases the rank by one
+for r≤d−1. In coefficients a frozen frequency level is affine
+intersected with Ω. Its equations say that the jets of P−QY are zero,
+where Y is the frozen Taylor polynomial at each shift. A frozen DC
+level is also affine, given by P(0)−ρQ(0)=0.
+
+Here is the coarea principle used in both theorems. Fix a seed,
+replay cached replies, and unroll each new jet into unseen scalar
+orders, with its remaining orders already chosen at the start of
+the batch. For numerical history y let F_y be its frozen row map
+in actual order and M_y the level through y on the open set where
+D F_y has full row rank. Suppose every next frozen row has nonzero
+tangential differential intrinsically almost everywhere on these
+levels, ignoring histories of zero probability. Then for each
+length i the joint law of the length-i history and X, on paths
+reaching that length, has the successive coarea formula
+  ∫ dy 1_(reach i)(y) ∫_(M_y) G(y,x) π(x)/J_i(x;y) dH^(d−i)(x),
+  J_i(x;y) = sqrt det(D F_y (D F_y)^T),                      (2)
+for nonnegative test functions. For a stopped history also insert
+the indicator of stopping with that history, or of having no further
+acquisition for an infinite cache-only tail. Cache replay up to the
+next informative order or stop is measurable by countable search.
+Theory §8 gives Borel replay of the full cache-only tail from the
+finite informative history at a fixed seed. Measurable real estimates
+on such transcripts are included in the expected-loss experiment.
+
+To prove (2), start with the prior density π and apply scalar coarea
+on each regular fiber to its fixed next row. The product of the
+previous Jacobian and the new tangential gradient norm is the new
+Gram Jacobian by orthogonal projection of the new row. Any
+exceptional subset of zero intrinsic measure from that step drops
+out of the integral. At each prefix length the finite coincidence
+and jet-order patterns reduce the observation parameters to open
+sets of distinct real ages and shifts. On the open set of nonzero
+minors, use countably many parametric implicit-function charts with
+coordinates (parameters, F, free model coordinates). With a Borel
+partition subordinate to these charts, the fiber integrals in (2)
+are ordinary integrals in the free coordinates divided by the
+absolute pivot determinant. This yields measurable kernels also
+when the frozen parameters are Borel functions of the history.
+No derivative of a policy occurs. If (F_y,ρ) has full rank at
+almost every reached point, (2) makes the guess locus null by its
+intrinsic codimension one. At a regular reached point the submersion
+theorem gives a nearby ρ-varying curve with fixed observations.
+Freezing and then replaying its answers gives the same full
+transcript, including chosen locations, prefixes and stop.
+Integrating the success probability over the independent seed
+proves the joint prior assertion.
+
+A measure-zero set in models for each fixed schedule gives neither
+of the fiberwise hypotheses of (2). For example on a three-dimensional
+open box with x_1>0, read x_1 first, with target x_3, and offer second
+row f_u=x_3+(x_1−u)x_2 for u>0. Every fixed u gives augmented rank
+three off the null hyperplane x_1=u. The adaptive u=x_1 puts the
+whole current fiber on that hyperplane and reads the target exactly.
+The example is an analytic coarea obstruction. The physical folds in
+Proposition C concern the rank of the actual heat and frequency rows.
+
+3. One heat reading in any position
+
+Use the following pointwise nonconstancy theorem from Theory §18,
+in the stronger pencil formulation proved there. Fix any real
+physical model and any frequency prefix of r≤d−2 orders. For every
+fixed t>0 there is an affine line through the model preserving
+those orders and ρ on which A_t is nonconstant on every sufficiently
+short open segment. The line is obtained by taking
+S_x(U,V)=h Π_l(h−ζ_l)^(k_l). Here is the mechanism establishing
+nonconstancy with positive leads. At each negative root of Q_x,
+V(−λ_i)=−S_x(U,V)(−λ_i)/(α_i Q_x'(−λ_i)). Interpolation gives the
+leading coefficient v of V as
+−Σ_i S_x(U,V)(−λ_i)/(α_i Q_x'(−λ_i)^2), which is nonzero.
+The leading coefficient w of U equals v except at top numerator
+degree, when w=v+1 and v<−1 by weighted Cauchy–Schwarz and
+Σ_i (−λ_i)^(q−1)/Q_x'(−λ_i)=1. The strict inequality uses the
+positive shifts in that top-degree case. Thus v+(κ/D_ℓ)w is nonzero.
+In (1) the change along the pencil has the form
+  a_ℓ² f^(−1) u S_x(U,V)(h) / [D(s)(D(s)+u D_1(s))],
+  D(s)=Q_x(h)+KP_x(h),   D_1(s)=V(h)+KU(h).                 (3)
+In x'=e^(−z), y'=e^(−2ℓz), the normalized series for the coefficient
+of u^j has shortest term proportional to
+z^(−1) exp[−(2ℓ+d−deg S_x+j−1)z], with nonzero coefficient.
+The remaining terms add lengths m+2ℓn, m+n>0. Dividing by the
+shortest coefficient, their analytic coefficients are bounded by
+C(C'j)^(m+n), by Cauchy on a bidisk of radius proportional to
+1/j applied to a fixed analytic factor times the (j−1)-th power
+of an analytic unit. After Gaussian inversion as in §4 below,
+the sum of the relative tails tends to zero for fixed t as
+j→∞, since the shortest length grows linearly in j. Therefore
+each sufficiently high coefficient of A_t along the line is
+nonzero. The physical line near the base stays in Ω. Section 18
+supplies this argument for any admissible fixed ℓ, all positive
+shifts, and every finite positive age.
+
+Suppose a heat row arrives on a regular frequency slice. Its pair
+with ρ has rank two intrinsically almost everywhere. In fact ρ is
+regular there and the pencil inside each ρ level shows the heat
+derivative in that level is nonzero somewhere arbitrarily near any
+base point. On each component the analytic rank-drop set is therefore
+intrinsic-volume null. The real analyticity in coefficient and age
+coordinates follows from the normally convergent inverse Laplace
+series in §4, or from the contour argument of Theory §6.
+
+Now suppose one heat value at t and r frequency orders have already
+been observed. Work on any connected component of the regular heat
+level A_t=c in their affine frequency slice E. Let g be a new
+scalar frequency coordinate selected from the numerical history.
+The ambient map (g,ρ) on E is a submersion because r+1≤d−2.
+The joint levels of g and ρ in E are affine sections. On the
+regular hypersurface A_t=c the rank of (g,ρ) is at least one by
+linear algebra. If it is one on an open piece of that hypersurface,
+the constant-rank theorem gives local levels of (g,ρ) there of
+dimension dim E−2. Each lies in the ambient affine level of the
+same dimension and is locally open in that affine level. Thus the
+heat is locally constant on the full affine level through a point
+of the piece. This contradicts the pencil theorem for the enlarged
+frequency prefix, with r+1≤d−2. Consequently the restricted
+rank-drop set has zero intrinsic measure on every component by
+analyticity. This argument includes an extension of a jet at a
+shift used before the heat.
+
+For clarity, the analytic zero-set fact used here is local. On a
+connected analytic manifold a nontrivial analytic scalar has a
+volume-null zero set. At a zero where the first nonzero derivative
+has order m, a suitable derivative of order m−1 has a regular zero
+level. Countably many such charts cover the strata. For an analytic
+rank-drop locus one applies this fact to a nontrivial minor, or
+uses the same local argument on coordinate neighborhoods. Regular
+open components and chart covers are countable. A first or later
+frequency row before heat uses §2 directly. After heat the
+restricted-pair argument applies at every later acquisition with
+the heat time held fixed. These are precisely the conditional rank
+claims that (2) needs. This proves Theorem A. In particular it
+covers heat first followed by arbitrary adaptive frequencies,
+which does not follow by conditioning on a terminal frequency
+schedule in the terminal-heat theorem.
+
+4. Gaussian columns and uniform Chebyshev estimates
+
+For two physical laws x_0,x_1, put H=P_1Q_0−P_0Q_1. Subtract (1).
+The scalar response difference is
+  a_ℓ² f^(−1) H(h)/[(Q_0(h)+KP_0(h))(Q_1(h)+KP_1(h))].    (4)
+Keep the two denominator laws fixed and use (4) as a linear
+operation on the polynomial H. At coincident laws this is also
+the derivative when H=S_x(U,V). Denote the corresponding inverse
+Laplace function for H=h^b by K_b(t;x_0,x_1), 0≤b≤d−1. This K_b
+denotes a time-dependent column, distinct from K in (1).
+
+Set c=D_ℓ/2, ξ=e^(−z), υ=e^(−2ℓz), X=c(1−ξ)^2, and
+B=(κ/2)(1−ξ²)(1−υ)/(1+υ). Then h=X/ξ, K=B/ξ, and
+a_ℓ² f^(−1)=2υ ξ^(−1)(1−ξ²)/(z(1+υ)^2). The polynomial denominators
+in (4) have normalized forms
+  F_i = ξ^q (Q_i(h)+KP_i(h))
+      = Π_a(X+λ_(i,a)ξ)
+        +B Σ_a α_(i,a) Π_(a'≠a)(X+λ_(i,a')ξ).
+At the origin they equal F_*=c^q+(κ/2)c^(q−1)>0. A fixed small
+bidisk keeps F_i uniformly away from zero by compactness of the
+closed parameter box 0≤λ≤Λ and of the closed weight simplex. The
+normalized response column for h^b is therefore
+  C_b z^(−1) υ ξ^(d−b) W_b(ξ,υ),   C_b=2c^b/F_*²,          (5)
+where W_b is analytic with W_b(0,0)=1 and coefficients bounded by
+C s_0^(−m−n) on a common radius s_0>0. These conclusions also hold
+in a small complex neighborhood of each physical coefficient point,
+by the polynomial formulas for F_i and its constant term.
+
+The Laplace inverse of z^(−1)e^(−az) for a>0 is
+(π τ t)^(−1/2) exp(−τ a²/(4t)). Each coefficient in (5) has length
+L_b+m+2ℓn, with L_b=2ℓ+d−b and L_b≥L. The Gaussian sum converges
+absolutely and locally normally for t>0 and locally for complex
+coefficient parameters. The termwise Laplace integrals are
+absolutely summable for sufficiently large real s because ξ,υ<s_0.
+For a physical difference the Laplace transform agrees with (4)
+and the real physical impulse is continuous. The physical scalar
+impulses are nonnegative with finite Laplace integrals by the trace
+spectral formula of Theory §1, so their difference is absolutely
+integrable with an exponential weight. Laplace uniqueness establishes
+equality for all t>0. Use the same argument for the pencil (3) and,
+by differentiating the normally convergent series, for the tangent
+columns. For real analyticity of the heat itself one can take a
+local difference with a fixed base law. Locally complex t near
+each t>0 has Re(1/t)>0 and gives normal convergence.
+
+In the variable u=1/t and after removing the common row factor
+(π τ t)^(−1/2), the monomial column is
+  C_b exp(d_b u)(1+E_b(u)),  d_b=−τ L_b²/4.                 (6)
+For each derivative up to order d the relative error E_b is
+O(e^(−γu)) uniformly on the chart for u sufficiently large.
+Indeed the phase gap of each nonconstant coefficient is at least
+τ L min(1,2ℓ)(m+n)/2 and differentiation multiplies by a fixed
+power of the full phase gap, bounded by a polynomial in m+n.
+Summing the resulting geometric majorant with polynomial factors
+gives the estimate with some γ>0. The common bound holds for all
+denominator pairs, including coincident pairs.
+
+For a frozen frequency prefix of count r write the normalized
+polynomial
+  A(h)=Π_(r factors) (h−ζ)/(1+ζ).
+Its leading coefficient p_A=Π (1+ζ)^(−1)>0. Use columns
+M_j(t;x_0,x_1) for H=A(h)h^j, 0≤j≤d−1−r. Dividing by the
+heat row factor and by p_A C_(r+j), their functions in u are
+  exp(d_(r+j) u) (1+E_(A,j)(u)).
+If ζ≤η exp(β/T) and u≥1/T, the relative errors and derivatives
+through order d are O(η+e^(−γ/T)) for η≤1. In fact the absolute
+coefficient at degree b−l in A(h)h^j, divided by p_A, is at
+most binom(r,l)(max ζ)^l for b=r+j and l≥1. Its exponential
+loss relative to degree b has rate
+  d_b−d_(b−l)=τ(2L_b l+l²)/4 ≥ β l .
+The loss compensates the factor exp(β l/T), leaving η^l times
+fixed constants. Derivatives of these relative terms bring
+bounded extra factors, because the finitely many phase gaps
+between monomial leading terms are fixed. This proves the
+asserted bound even as shifts coalesce or diverge with T.
+
+We give the determinant estimate needed when u-values coalesce.
+For any ordered subset of k column indices, factor out the
+positive row and column factors just described. Uniformly on
+u≥1/T the normalized functions f_j are exp(d_j u) times a unit
+whose deviation from one is small in C^(k−1), with the d_j
+strictly increasing. For distinct u_1<...<u_k,
+  det[f_j(u_i)] ≍ det[exp(d_j u_i)] > 0,                     (7)
+where ≍ means a uniform upper and lower positive factor. To
+prove (7), factor f_1(u_i) from row i, then replace each row
+after the first by its difference from its predecessor, using
+the original rows for that subtraction. Expand by the first
+column. Each remaining row is an integral of the functions
+(f_j/f_1)' on [u_i,u_(i+1)]. Multilinearity makes the determinant
+an integral of the smaller evaluation determinant over the
+product of the intervals. If f_j=e^(d_j u)(1+ε_j), then
+(f_j/f_1)'=(d_j−d_1)e^((d_j−d_1)u)(1+ε'_j) where here ε'_j
+denotes a new error, bounded in C^(k−2) by a fixed constant
+times the previous C^(k−1) errors. This follows by quotient and
+product rule, since 1+ε_1 is bounded away from zero and
+d_j−d_1>0. Absorb the positive gap constants into columns.
+Iterate this comparison with the exact exponentials, with
+constants uniform over the finite sets of exponents. The
+integration nodes are ordered and strictly ordered off an
+integration-null set. For η,T_0 sufficiently small every
+comparison has positive bounds. This proves (7). Equivalently
+the initial Wronskians, divided by e^(Σ d_j u), are perturbations
+of nonzero Vandermonde determinants. The integral proof also
+controls relative determinants, including arbitrarily close
+nodes. It applies to the early regime specified here.
+
+We also need a comparison of two pure exponential determinants.
+If increasing exponent lists d'_1<...<d'_k and d_1<...<d_k
+satisfy d'_i≤d_i for all i, then for u_1≥u_*=1/T,
+  det[e^(d'_j u_i)] / det[e^(d_j u_i)]
+  ≤ (Π_(i<j)(d'_j−d'_i)/Π_(i<j)(d_j−d_i))
+      exp[−u_* Σ_j(d_j−d'_j)].                             (8)
+Translate all nodes by u_*, factoring out the indicated column
+exponentials. For nonnegative translated nodes apply the same
+integral recursion to pure exponentials. Its product of gap
+constants is the Vandermonde. The remaining integral is over
+interlacing lists of lengths k,k−1,...,1, the next list having
+one node between each successive pair of the current list.
+The integrand is exp(Σ_j d_j b_j), with b_j the sum of the
+current list minus the sum of the next, with the empty list
+at the end. This follows by unpacking in succession the
+subtractions of the least exponent. Each b_j is nonnegative,
+since every entry of the shorter list is at most the next
+entry of the longer list. The domain depends only on the nodes.
+The integral thus increases in each exponent, proving (8).
+
+For k heat ages sort the u-values by size. Let n=d−r and use
+the k highest columns {n−k,...,n−1} of M, called M_hi, with
+remaining columns M_lo. For k≥1 the high columns are invertible
+by (7). Its absolute determinant is comparable, uniformly over
+the two laws, to a positive number depending only on the shifts
+and ages. In Cramer's rule for C_M=M_hi^(−1) M_lo each replacement
+low exponent, once sorted into the remaining high list, gives
+a componentwise smaller list and lowers their sum by at least
+β. From (7) and (8), including the bounded ratios of the
+C_b factors, we obtain
+  ||C_M|| ≤ C exp(−β/T).                                   (9)
+The row factors and the common p_A cancel. These claims use
+distinct ages with no separation bound, and exact repeated ages
+are handled from the cache. When k=0 retain all columns as
+free coordinates and use determinant one for the empty high
+matrix.
+
+For derivatives on the frequency kernel the columns are exactly
+the above with x_0=x_1 and H=A times a polynomial of degree
+≤n−1. If r+k≤d−1 then n−k≥1, so all high columns have zero
+DC differential. The invertible high block gives joint rank
+r+k, and the j=0 column gives one additional rank after
+appending ρ because A(0)≠0. This works at every prefix for
+every fixed schedule in the early regime. Equation (2) proves
+the exact-success and deterministic sibling claims of Theorem B.
+
+5. Quantitative conditional bounds for adaptive data
+
+Fix a closed ball C of radius b>0 in the coefficient chart,
+with a slightly larger concentric closed ball still inside Ω.
+Take b sufficiently small in the estimates below and sample
+the model uniformly on C before the seed. Uniform coefficient
+norms and bounds for S_x and its inverse hold on these balls.
+For each history let r≤R be its actual frequency count and
+k its distinct heat count. We work on histories of positive
+normalizer that have a point x_* in the concentric ball of
+radius b/2. The probability of these histories is at least
+2^(−d) at each fixed seed because all runs from that inner ball
+produce such histories. This event is Borel: for each frozen schedule
+and data vector it is the zero level of the minimum observation
+residual on the compact inner ball. That minimum is continuous within
+each fixed acquisition pattern, followed by Borel substitution of the
+schedule. The bounds hold for any reference x_* in the inner ball.
+
+Write E for the affine frequency level and parameterize it
+by β-coordinates v in R^n, n=d−r, centered at x_* via
+  x(v)=x_*+S_(x_*)^(−1)(A(h) Σ_(j=0)^(n−1) v_j h^j).
+This parameterization is uniformly bi-Lipschitz in the
+Euclidean norms of its domain and the affine space. Indeed
+A's factors have the form θh−(1−θ) for 0<θ<1. On the compact
+closure θ∈[0,1] no product polynomial is zero, even at
+θ=0. For each of the finitely many r, multiplication by A
+has uniformly bounded operator norm and smallest singular
+value bounded below, by continuity and polynomial
+injectivity on that compact parameter set.
+
+At any x=x(v) define the linear matrix S(v) on R^n by
+transporting tangent numerators on E: if Δx is the
+coordinate direction Δv, set S_x(Δx)=A Σ_j (S(v)Δv)_j h^j.
+It is well defined by the fixed affine constraints. At v=0
+it is the identity. Linearity of P,Q in coefficients and
+the uniform multiplication estimates give
+||S(v)−I||≤C||x(v)−x_*|| uniformly. In particular this can be
+made as small as desired on the larger ball by choosing b
+small. For a pair x(v),x(w) on E the two-law numerator
+P_w Q_v−P_v Q_w equals S_(x(v))(x(w)−x(v)) exactly. Equations
+(4) and (9) yield the following implication for two such
+points in the same final heat level:
+  [C_M, I] S(v)(w−v)=0,   ||w_hi−v_hi|| ≤ C_*||w_lo−v_lo||. (10)
+Here the low coordinates are indices 0,...,n−k−1 and the
+high coordinates are the k other coordinates. Indeed
+[C_M,I] is uniformly bounded, and its product with S(v)
+has a high block within a small fixed distance of I.
+A fixed bound C_* suffices. When k=0 there are no high
+coordinates and (10) holds by convention.
+
+The final level in C is therefore a graph over its projection
+in the low coordinates, with a uniform Lipschitz bound.
+Where the graph is in the interior of C it is smooth,
+because the high partial Jacobian of the heat is
+  ∂_hi A_heat = M_hi(x,x) ([C_M,I] S(v))_hi .              (11)
+The absolute determinant in (11) is bounded above and below
+by fixed multiples of the same schedule-dependent positive
+number, by (7), (9) and the near-identity estimate. The
+projection contains a low-coordinate disk of radius c b
+around zero, with c independent of the history. To verify
+this, continue the local graph at zero along any radial
+segment in that low-coordinate disk. As long as the
+continuation lies in C, (10) bounds its distance from zero
+in all coordinates by a constant times the segment radius.
+Choose c so the corresponding distance from x_* is less
+than b/4. At any finite endpoint along the segment the
+graph has a limit by the Lipschitz bound and closed heat
+constraints, and this limit is in the interior of C, where
+(11) continues it. This proves the disk claim. Uniform
+bi-Lipschitz bounds on the affine parameterization show
+that the entire projection lies in a disk of radius C b.
+
+The conditional density on this graph, pushed to the low
+coordinates, has a uniformly bounded ratio of maximum
+to minimum on its projection, up to null sets. Here are
+the coarea factors. Let F be the frozen vector of scalar
+frequency jets. The affine constraints L_y from P−QY satisfy
+at equality D L_y=T(Q_x) D F, with T block triangular and
+diagonal Q_x(ζ_l) repeated k_l times. Thus
+  J_F(x) = J_(L_y) / Π_l Q_x(ζ_l)^(k_l).
+The apparent small Jacobian from coalescing shifts lies
+in the constant J_(L_y)>0 and cancels in the density ratio.
+For all ζ≥0 and models in C, Q_x(ζ)=Π_i(ζ+λ_i), so ratios for
+two models are between fixed positive constants independent
+of ζ, and the total order is bounded. The Jacobian in (2)
+factors as J_F times the heat coarea Jacobian intrinsic to
+E by the row Gram identity, after permuting the frozen
+rows. Under the affine coordinates on E, intrinsic volume
+has a constant volume multiplier. In local coordinates
+(v_lo,A_heat), Fubini on E gives the conditional low-coordinate
+density proportional to
+  J_F(x(v))^(−1) |det ∂_hi A_heat(x(v))|^(−1) .
+This is the graph form of coarea, since the constant volume
+multiplier cancels at normalization. It follows locally
+from ordinary change of variables and globally by the graph
+uniqueness in (10). The pivot remains invertible at boundary
+points in an open physical chart, so the same formula applies
+with the indicator of C, including any boundary contribution.
+Now (11) supplies the uniform ratio. Formula (2) justifies
+using this density for each reached adaptive history for
+almost every value of that history. The relative bounds are
+independent of the order in which heat and frequency were
+acquired.
+
+For any two points on the graph with the same other low
+coordinates, (10) and the near-identity bound imply
+  |(S(v)(w−v))_0| ≥ |w_0−v_0|/2
+by choosing b small enough. The exact two-law DC formula is
+  ρ(x(w))−ρ(x(v))
+   = A(0)(S(v)(w−v))_0 / [Q_(x(w))(0) Q_(x(v))(0)].
+Its absolute value is at least C' |A(0)| |w_0−v_0| for a
+fixed C'>0. For any guess, the good event of ρ-error ≤e
+therefore has section diameter at most 2e/(C'|A(0)|) in
+the v_0 coordinate. By Fubini, the outer projection disk
+bounds its volume by a constant times b^(n−k−1)e/|A(0)|.
+The inner disk gives projection volume at least a constant
+times b^(n−k). The bounded conditional density ratio then
+gives good probability at most C e/(b|A(0)|), with constants
+uniform over the finitely many r,k. Also
+  |A(0)| = Π ζ/(1+ζ) ≥ (a/(1+a))^r ≥ 2^(−R) a^R,
+since 0<a≤1 and r≤R. Choose e a sufficiently small fixed
+multiple of a^R to bound conditional good probability by
+1/2 on all histories meeting the inner ball. Thus joint
+failure probability is at least 2^(−d−1) for each fixed
+seed, and hence after integration over the seed. The fixed
+affine conversion from ρ to D_j gives the risk lower bound c_1 c_3 a^R by averaging over
+the prior and taking the supremum.
+There are no model-dependent choices of the prior, frequency
+band or seed in this step.
+
+For the matching upper bound, when R≥1 take a prefix of
+length R at ζ=a. It provides the moments of (λ+a)^(−b)
+for b=1,...,R. The finite geometric identity
+  λ^(−1) = Σ_(b=1)^R a^(b−1)(λ+a)^(−b)
+             + a^R/[λ(λ+a)^R]
+gives a uniform O(a^R) error because λ is bounded away
+from zero. The fixed affine conversion gives the upper bound
+c_2 a^R for D_j. When R=0 a constant answer has bounded worst-case
+error on C. Taking minima of the positive lower constants and a
+maximum of upper constants over the finitely many caps yields
+uniform constants. These policies obey the total budget and frequency cap. The lower result
+also applies when a policy is required to use heat, subject
+to the same total count.
+
+6. Physical folds at the exponential cutoff
+
+Fix a base x, let r=2q−3, and let B_*(h) be the monic shift
+polynomial of the prescribed r−1 old orders. Use the first
+variation columns K_j^*(t) for H=B_*(h) h^j, j=0,1,2, at x.
+Their degrees are r−1+j and their leading Gaussian lengths
+are L+2−j. The shifts in B_* are fixed. Equations (5)–(6)
+give, as t↓0,
+  K_j^*(t) = [2c^(r−1+j)/F_*²](π τ t)^(−1/2)
+               exp[−τ(L+2−j)²/(4t)](1+o(1)).
+All three columns are positive at sufficiently early t.
+Choose ζ(t)=K_2^*(t)/K_1^*(t). It has the claimed asymptotic,
+and its unique physical positive frequency is distinct from
+the old ones for all sufficiently small t. The enlarged
+frequency level is an affine plane. At the base use its
+coordinates (v,u) from the directions whose tangent
+numerators are
+  H_0=B_*(h)(h−ζ),    H_1=B_*(h)h(h−ζ).
+Along H_1 the heat derivative is zero by the choice of ζ.
+Along H_0 it is K_1^*−ζK_0^*>0 for small t, because
+ζK_0^*/K_1^* ~ exp[−τ/(2t)]. The two directions are linearly
+independent. The ordinary DC derivative along H_0 is negative,
+since r−1 is even, B_*(0)>0 and H_0(0)=−ζB_*(0).
+The affine H_1 line preserves DC exactly.
+
+For curvature, use the pencil along H_1 in (3). Its quadratic
+coefficient in the response is
+  (a_ℓ² f^(−1) H_1/D²) (−D_1/D).
+The function D_1 depends linearly on its direction polynomial.
+For the direction H=B_* h of degree r<d−1, its U,V have equal
+leading coefficients w=v by comparison of the top degree of
+UQ−PV. The interpolation formula in §3 gives v>0 because
+B_*(−λ_i)(−λ_i)<0. Hence the analytic expansion of D_1[H]/D
+has form ξ times an analytic function with strictly positive
+constant term, say J_*>0. At H_1=B_*h²−ζ B_*h, the expansion
+of −D_1[H_1]/(ζ D) is also ξ times an analytic function, with
+constant term tending to J_* and uniform coefficients on a
+fixed small bidisk as ζ→∞. These statements use the rescaled
+denominators in §4 and the degree bounds on U,V.
+
+Multiplying by the numerator transfer of B_*h² raises its
+shortest length from L to L+1. Multiplying the transfer of
+B_*h raises its shortest length from L+1 to L+2. Factoring
+out the same positive constant term of −D_1[H_1]/(ζ ξ D)
+and using the Cauchy bounds, the shorter Gaussian from
+B_*h² has a relative error tending to zero uniformly as
+t↓0. The transfer from −ζ B_*h, relative to the shorter
+Gaussian, has absolute size
+  (ζ/c) exp[−τ((L+2)²−(L+1)²)/(4t)](1+o(1))
+  ~ exp[−τ/(2t)].
+Thus the coefficient of u² in the physical heat along the
+H_1 line is positive. The normal convergence and Laplace
+identification in §4 justify the coefficient calculation.
+In particular A_(t,uu)>0 at the base with ζ(t) held fixed.
+
+The full mixed data level is locally v=φ(u), by A_(t,v)>0,
+with φ'(0)=0 and φ''(0)=−A_(t,uu)/A_(t,v)<0. DC is exactly
+constant along v=0 and its v derivative is negative.
+Therefore its second derivative along the mixed level at
+the base is positive. The augmented rank degeneracy is a
+strict local minimum on that level and the observation rank
+is d−1. All coefficients remain physical on the local
+plane and curve. Taking t=T shows that any upper band of
+order exp((β+ε)/T), ε>0, eventually contains such a fold
+and cannot satisfy Theorem B's rank conclusion. The
+same fold with t=T lies in the band with upper cutoff
+η exp(β/T) for every fixed η>D_ℓ/2 and sufficiently small T.
+Exact recovery under a fixed absolutely continuous prior
+depends on the conditional incidence of these folds.
+
+7. Scope and source checks
+
+Theory §10 and its audit treat a predeclared countable menu
+with their own admissible-length quantifier. They use a
+fixed-schedule exceptional set and a countable union. Theorem A proves fiberwise nonconcentration for arbitrary
+placement of one heat row via the post-heat restriction argument.
+It uses the affine pencil and inversion of Theory §18 from
+PR #157 (3dddd3b0c497de807abe1958b679d146b08a9c0c) and the frequency
+coarea of Theory §8 and the earlier adaptive-DC proof and audit.
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/3dddd3b0c497de807abe1958b679d146b08a9c0c/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#18-one-arbitrary-terminal-heat-age-at-the-lead-tips Once two or
+more arbitrary heat values occur, the prior level can be
+a nonlinear intersection of heat hypersurfaces. The
+constant-rank argument in §3 no longer forces an ambient
+affine frequency-and-DC slice to lie in an earlier heat
+level. The known determinant zeros from §§14 and 16 also
+preclude applying the early Chebyshev estimate globally.
+For any fixed model with some already independent rows,
+the age curve offers genuine analytic variation. If a
+nonzero tangent coefficient direction annihilated every
+heat derivative, its Laplace transform in (4) would vanish
+for all sufficiently large s, forcing the nonzero tangent
+polynomial to vanish. In particular a fresh age can avoid
+any given proper row span at that model and the exceptional
+ages are discrete, by analyticity in t. The location of
+those age exceptions can depend on the model and the
+frozen history. For arbitrary Borel adaptive choices the
+relevant statement is about exceptional models within
+the current history fiber as in (2).
+
+Theory Theorem 19.1 and Proposition 19.2 supply the two-law
+Gaussian expansion and fixed early mixed rank. The audited
+causal horizon companion already allows arbitrarily close
+distinct early ages and adaptive interleaving on a compact
+transformed-shift range. Theorem B adds the growing cutoff,
+relative determinant comparison and mixed conditional density.
+Theorem 20.1 supplies moving tangent coordinates and a
+deterministic noise modulus for a fixed full schedule. Theory
+§12 supplies the frequency-only antecedent of the fixed prior,
+the DC identity (12.1), the inner-ball mass and the geometric-series
+estimator. The rate here covers exact interleaved data under a
+subthreshold total budget. The frequency estimator attains the
+upper bound and the lower bound allows every permitted use of heat. Proposition C generalizes the separate two-atom
+early unbounded-shift fold in the workspace to arbitrary q
+and any fixed initial prefix of the stated size. Arbitrarily
+small positive shifts give uniform approximation to DC, so
+the positive quantitative lower bound includes a prescribed
+positive lower shift a.
+
+The upper cutoff in the physical Laplace variable s is
+τ^(−1) arcosh(1+η exp(β/T)/D_ℓ)². Its leading order is
+β²/(τT²). The same lead and mass congruences transfer the
+zero-success results to full DC admittance, since that
+matrix determines D_j for the fixed balanced current.
+
+Workspace inputs read
+  ../metric-all-tip-adaptive-dc-20261201/proof.txt, §§1–3.
+  ../metric-all-tip-adaptive-dc-audit-20261201/audit.txt, §§1–3, 5–7.
+  ../metric-horizon-heat-minimax-20261201/proof.txt, §4.
+  ../metric-early-unbounded-shift-fold-20261201/proof.txt.
+  PASSIVE_METRIC_GRAPH_DIFFUSION.md at current dev
+  281aeaea497f89110f21e6481b0a0f3a51e4c6a9, §§1, 2, 5, 6, 8–10, 12–20.
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md
+
+GitHub record #199 resolves to the merged Theory PR on one
+noisy repeated frequency for the hidden Betti target. Its
+continuous, seed-independent prior construction motivates
+checking the order of quantifiers here. Its observation
+model and target provide context for the prior quantifiers.
+The direct statistical antecedent is Theory §12. Here the
+prior is uniform on a physical coefficient ball, and the
+conditional calculation uses its intersection with each
+realized mixed level.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/199
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md#lemma-142-continuous-graph-prior-on-a-frequency-band
+
+Primary literature cited by the passive-diffusion volume
+  Dörfler–Bullo, Kron Reduction of Graphs with Applications
+  to Electrical Networks, §2.1 and Lemma 2.1. The Schur
+  complement gives the finite balanced-current elimination.
+  https://arxiv.org/pdf/1102.2950v1
+
+  Post, Equilateral Quantum Graphs and Boundary Triples,
+  Lemma 5.5 and Theorem 5.7. The equilateral Weyl function
+  has the 1−cos√z spectral parameter. The weighted diffusion
+  coefficients and positive-lead factor in (1) use the
+  workspace lift and its endpoint formulas.
+  https://arxiv.org/pdf/0712.1501v2
+
+  Avdonin–Mikhaylov–Nurtazina, On inverse dynamical and spectral
+  problems for the wave and Schrödinger equations on finite trees.
+  The leaf peeling method, §§1–4, and Avdonin–Kurasov, Inverse
+  Problems for Quantum Trees, publisher abstract. The tree results concern a reduced Weyl
+  matrix or a dynamic boundary operator on a time interval.
+  The graphs in this proof contain cycles, and the data
+  are finitely many scalar orders despite full tip access.
+  https://arxiv.org/pdf/2505.07466v1
+  https://doi.org/10.3934/ipi.2008.2.1
+
+  Avdonin–Bell, Determining a distributed conductance
+  parameter for a neuronal cable model defined on a tree
+  graph, publisher abstract. The tree cable inverse
+  problem recovers a distributed membrane term. Our
+  physical variation couples longitudinal conductivity to
+  capacity density and fixes the metric topology.
+  https://doi.org/10.3934/ipi.2015.9.645
+
+Exact coefficient replays for q=2,3,4 give the leading
+coefficient signs in §6. High-precision determinant
+replays through six columns with nearly coalescing nodes
+check the scaling and orientation in §4. The determinant
+and conditional-density claims use the integral and
+coarea proofs above.
