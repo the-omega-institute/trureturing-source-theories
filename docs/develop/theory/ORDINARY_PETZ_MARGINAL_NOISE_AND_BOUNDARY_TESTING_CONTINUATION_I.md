@@ -2809,3 +2809,321 @@ The commuting bound in the first volume's Theorem 13.1 forces every above-six co
 **Outstanding.** The unrestricted rank-two question $C(2)=6$, including the existence of any score above six or of a uniform above-six small-loss sequence, remains open. The memory theorems concern two-label reverse deficiency under copywise forward encoders. Score-only bounded-dimension compression and collective or adaptive forward encoding remain outside their scope.
 
 ## 追加锚（本行以下为增补区）
+
+## 90. Finite ordinary Petz bound from retained populations
+
+Sections 90–92 continue §§87–89 of Theory #184. The finite bound uses the population of the actual retained source outside the top direction of the actual retained reference. It yields a necessary population threshold for the strict cores of §§87–88. A faithful two-qubit example compares this criterion with the relative measurement gap of §82. [Theory #184](https://github.com/the-omega-institute/trureturing-source-theories/pull/184)
+
+**Theorem 90.1 (Finite retained-population bound).** Let $\Phi$ be a finite CPTP map and let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Set $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$ and suppose $\operatorname{rank}Q=2$. Work on $\operatorname{supp}Q$ for retained operators. Choose a top rank-one spectral projection $E$ of $Q$ and put $F=I-E$. Write
+
+$$
+p=\lambda_{\min}(P),\qquad q=\lambda_{\min}(Q)>0,\qquad
+\alpha=\operatorname{Tr}(PF),\qquad
+a=\log\frac{1-p}{p},\qquad b=\log\frac{1-q}{q}.
+$$
+
+Take $a=+\infty$ at $p=0$ and allow every rank-one $E$ when $Q=I/2$. Use natural logarithms, the full trace norm, and the ordinary Petz return and true Umegaki loss
+
+$$
+R=\mathcal R(P),\qquad
+\mathcal R(Y)=\sqrt{\sigma}\,\Phi^\dagger(Q^{-1/2}YQ^{-1/2})\sqrt{\sigma},
+\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{90.1}
+$$
+
+For $k(x)=(x/2)/\sinh(x/2)$ with $k(0)=1$ and $k(+\infty)=0$, the following holds for every such pair.
+
+$$
+\|\rho-R\|_1\le
+2\left[\sqrt{\Delta}+(1-k(a))\sqrt{2p}
++\left(1-k(b)+\sqrt{2(1-k(b))}\right)\sqrt{\alpha}\right].
+\tag{90.2}
+$$
+
+The joint spectra and complex environment blocks of a finite dilation are arbitrary subject to the stated support inclusion. The bound applies pointwise, including at $\Delta=0$.
+
+Proof. Use a Stinespring isometry $V$ for the given channel with the retained system first. Set $A=V\rho V^\dagger$, $B=V\sigma V^\dagger$, and $M=(I-\operatorname{supp}Q)\otimes I_{\rm env}$, identifying the support with its projection. Then $\|M\sqrt B\|_2^2=\operatorname{Tr}(MB)=0$, where $\|\cdot\|_2$ is the Hilbert–Schmidt norm. The joint pair is therefore supported in $\operatorname{supp}Q\otimes\mathcal H_{\rm env}$. Its actual partial traces are $P=\operatorname{Tr}_{\rm env}A$ and $Q=\operatorname{Tr}_{\rm env}B$.
+
+Put $X=\sqrt A$, $Y=\sqrt B$, and $L=\sqrt P\,Q^{-1/2}$. A hat denotes a retained operator lifted by $I_{\rm env}$. Extend any retained operator by zero when applying the original channel adjoint. From $V\sqrt\sigma=YV$ and $\Phi^\dagger(T)=V^\dagger\widehat T V$ we have
+
+$$
+V R V^\dagger=Y\,\widehat{L^\dagger L}\,Y,\qquad
+\|\rho-R\|_1=\|A-Y\,\widehat{L^\dagger L}\,Y\|_1,\qquad
+\Delta=D(A\Vert B)-D(P\Vert Q).
+\tag{90.3}
+$$
+
+The isometry preserves the trace norm and relative entropy. The ordinary recovery map is completely positive and trace preserving on $\operatorname{supp}Q$, since tracing (90.1) uses $\Phi(\sigma)=Q$. It sends $Q$ to $\sigma$ by the reference support property above.
+
+First assume the joint matrices are faithful on the two-dimensional retained space tensored with the environment. In the strip formulas suppress the lift. For $t\in\mathbb R$ put
+
+$$
+U(t)=A^{1/2+it}B^{-it},\quad
+S_0(t)=X P^{it}Q^{-it},\quad
+S_1(t)=P^{1/2+it}Q^{-1/2-it}Y,\quad
+w_\pm(t)=\frac{\pi}{\cosh(2\pi t)\pm1}.
+$$
+
+Yang's faithful strip identity (II.2)–(II.5) uses $\Gamma(z)=B^zQ^{-z}P^zA^{1/2-z}$. The adjoint of partial trace is the lift and is a unital $\ast$-homomorphism. The boundary norm of $\Gamma$ is one on $\Re z=0$ by unitarity. At $z=1/2-it$, squaring its Hilbert–Schmidt norm and taking the partial trace reduces the expression to $\operatorname{Tr}(P^{1/2+it}Q^{-1/2-it}Q Q^{-1/2+it}P^{1/2-it})=1$. Thus the two Schwarz defects vanish. With $f(z)=X-\Gamma(\overline z)^\dagger$, evenness of the weights gives
+
+$$
+\Delta=\int_{\mathbb R}\left[w_-(t)\|f(it)\|_2^2+
+w_+(t)\|f(1/2+it)\|_2^2\right]\,dt .
+\tag{90.4}
+$$
+
+The function $f$ is entire, bounded on the closed strip, and satisfies $f(0)=0$. Multiplying either boundary value on the left by $A^{it}$ and on the right by $B^{-it}$ gives $U(t)-S_0(t)$ or $U(t)-S_1(t)$, respectively.
+
+The full logistic comparison is
+
+$$
+\int_{\mathbb R}w_+(t)\|S_0(t)-S_1(t)\|_2^2\,dt\le\Delta .
+\tag{90.5}
+$$
+
+To derive it, set $\zeta=\exp(2\pi i z)$ and use the upper half-plane branch to define $g(\zeta)=f(\operatorname{Log}\zeta/(2\pi i))/(\zeta-1)$. The zero of $f$ at $0$ makes the singularity at $\zeta=1$ removable. The bounds on $g$ are $O(1)$ near zero and $O(1/|\zeta|)$ at infinity. In an orthonormal Hilbert–Schmidt basis set $h(\zeta)=\sum_j g_j(\zeta)\overline{g_j(-\overline\zeta)}$. This function is holomorphic on the upper half-plane, with $h(-x)=\overline{h(x)}$ on the real axis. Upper semicircles indented at zero give
+
+$$
+\int_{\mathbb R}h(x)\,dx=0,\qquad
+\int_{\mathbb R}\frac{h(x)}{x^2+y^2}\,dx
+=\frac{\pi}{y}\|g(iy)\|_2^2\quad (y>0).
+$$
+
+The integrands are bounded at zero and decay at infinity, so the arcs vanish in the limits. The second contour has the pole at $iy$ with residue $h(iy)/(2iy)$, and $h(iy)=\|g(iy)\|_2^2$.
+
+Under $r=\exp(-2\pi t)$ the weighted differentials in (90.4) are $dr/(r-1)^2$ and $dr/(r+1)^2$ after reversing the limits. On the two boundaries the values of $f$ are $(r-1)g(r)$ and $-(r+1)g(-r)$. Thus (90.4) is $\int_{\mathbb R}\|g(x)\|_2^2\,dx$. By the common unitary multipliers, the left side of (90.5) is
+
+$$
+\int_0^\infty\left\|\frac{r-1}{r+1}g(r)+g(-r)\right\|_2^2\,dr.
+$$
+
+Its diagonal terms sum to at most $\Delta$. The cross term is $\Re\int_{\mathbb R}[(|x|-1)/(|x|+1)]h(x)\,dx$. Its constant part vanishes by the first contour identity. Partial fractions give
+
+$$
+\frac{1}{1+|x|}=\frac{2}{\pi}\int_0^\infty
+\frac{y^2}{(1+y^2)(x^2+y^2)}\,dy .
+$$
+
+Since $\int |h(x)|/(1+|x|)\,dx<\infty$, Fubini and the second contour identity turn the cross term into $-4\int_0^\infty y\|g(iy)\|_2^2/(1+y^2)\,dy$. This proves (90.5).
+
+Use the probability weight $w=w_+$. With $u=\exp(2\pi t)$ it becomes $du/(1+u)^2$. The beta integral and Euler's reflection formula give
+
+$$
+\int_{\mathbb R}w(t)e^{ixt}\,dt
+=\Gamma_{\rm Euler}(1+ix/(2\pi))\Gamma_{\rm Euler}(1-ix/(2\pi))
+=k(x).
+\tag{90.6}
+$$
+
+Define $X_t=\widehat P^{-it}X\widehat P^{it}$, $D_t=E+e^{ibt}F$, and $H_t=X_t\widehat D_t-\widehat L\widehat D_t Y$. Indeed, $(1-q)^{it}Q^{-it}=D_t$ and $D_t$ commutes with $Q^{-1/2}$. Hence $H_t$ is $S_0(t)-S_1(t)$ multiplied on the left by the unitary $(1-q)^{it}\widehat P^{-it}$. By (90.5) and Cauchy–Schwarz, $\|\int_{\mathbb R}w(t)H_t\,dt\|_2\le\sqrt\Delta$. The two reference-projection terms satisfy
+
+$$
+\begin{aligned}
+\|X_t\widehat F\|_2^2
+&=\operatorname{Tr}_{\rm joint}(\widehat F\widehat P^{-it}A\widehat P^{it}\widehat F)
+=\operatorname{Tr}_{\rm ret}(FP)=\alpha,\\
+\|\widehat L\widehat F Y\|_2^2
+&=\operatorname{Tr}_{\rm ret}(F L^\dagger L F Q)
+=q\operatorname{Tr}_{\rm ret}(FQ^{-1/2}P Q^{-1/2}F)=\alpha .
+\end{aligned}
+\tag{90.7}
+$$
+
+In the spectral decomposition of $P$, let $J$ be a top rank-one projection and write $X_{\rm off}$ for the two off-diagonal blocks of $X$ relative to $\widehat J$. They are adjoints, so
+
+$$
+\|X_{\rm off}\|_2^2=2\|\widehat JX(I-\widehat J)\|_2^2
+\le 2\|X(I-\widehat J)\|_2^2=2p .
+$$
+
+The blocks acquire the phases $e^{\pm iat}$ in $X_t$. By (90.6) the average of $X_t-X$ is $(k(a)-1)X_{\rm off}$. Now
+
+$$
+H_t-H_0=(X_t-X)+(e^{ibt}-1)(X_t\widehat F-\widehat L\widehat F Y),
+\qquad H_0=X-\widehat L Y .
+$$
+
+The two averages in the second term have norms bounded by $\sqrt{2(1-k(b))\alpha}$ and $(1-k(b))\sqrt\alpha$, respectively. The first bound uses Cauchy–Schwarz with $\int w(t)|e^{ibt}-1|^2\,dt=2(1-k(b))$ and (90.7). The second uses the exact mean $k(b)-1$ of the scalar factor. The triangle inequality bounds $\|H_0\|_2$ by the bracket in (90.2).
+
+For $T=\widehat L Y$, both $\|X\|_2$ and $\|T\|_2$ are one, the latter because $\operatorname{Tr}_{\rm ret}(L^\dagger L Q)=\operatorname{Tr}P$. Using $X^\dagger X-T^\dagger T=X^\dagger(X-T)+(X-T)^\dagger T$ and Schatten Hölder, we get $\|A-Y\widehat{L^\dagger L}Y\|_1\le2\|H_0\|_2$.
+
+For a fixed supported pair $A,B$, apply the faithful result to their common-weight mixtures with the density $I/(2\dim\mathcal H_{\rm env})$. The actual two marginals mix with $I/2$, and the selected $E$ stays a top projection. For each relative entropy, joint convexity gives the upper limit bounded by its finite original value and lower semicontinuity gives the matching lower limit. Square roots and the ordinary return converge by continuity, since $Q^{-1/2}$ acts on a fixed support where $Q>0$. The two factors $k(a),k(b)$ converge with the stated endpoint conventions. Taking the limit gives (90.2) on the original dilation and then on the original channel by (90.3). This argument works at each fixed finite datum even when the joint spectral floors and the environment dimensions vary along a sequence.
+
+## 91. A necessary population threshold for scores above six
+
+**Corollary 91.1 (Small-loss population threshold).** Under Theorem 90.1 with $\Delta>0$, let $S=\|\rho-R\|_1^2/\Delta$. Then
+
+$$
+S\le 4\left[1+(1+2\sqrt2)\sqrt{\alpha/\Delta}\right]^2.
+\tag{91.1}
+$$
+
+For a sequence with $\Delta>0$ tending to zero, $\alpha=o(\Delta)$ implies $\limsup S\le4$. More generally,
+
+$$
+\limsup\frac{\alpha}{\Delta}\le
+\left[\frac{\sqrt{3/2}-1}{1+2\sqrt2}\right]^2
+\quad\Longrightarrow\quad \limsup S\le6 .
+\tag{91.2}
+$$
+
+For each fixed $\eta>0$, every datum with $S\ge6+\eta$ necessarily satisfies
+
+$$
+\frac{\alpha}{\Delta}\ge
+\left[\frac{\sqrt{6+\eta}/2-1}{1+2\sqrt2}\right]^2.
+\tag{91.3}
+$$
+
+Proof. Since $F$ has rank one, $p\le\alpha$. Using $0\le k\le1$ bounds the two spectral terms in (90.2) by $\sqrt{2\alpha}$ and $(1+\sqrt2)\sqrt\alpha$, respectively. Divide by $\sqrt\Delta$ and square to obtain (91.1). The limit bounds follow by monotonicity and continuity in $\alpha/\Delta$, and solving (91.1) for $\alpha/\Delta$ gives (91.3). The threshold in (91.2) is approximately $0.00344619$. Keeping the two terms separate in (90.2) also gives $\limsup S\le6$ whenever the limsup of their sum divided by $\sqrt\Delta$ is at most $\sqrt{3/2}-1$.
+
+If $P$ has a simple top eigenvalue and $\theta$ is the angle between its top eigenline and $E$, then $\alpha=p+(1-2p)\sin^2\theta$. Along a small-loss sequence, $\alpha=o(\Delta)$ forces $p=o(\Delta)$ and hence $1-2p\to1$, so it also forces $\sin^2\theta=o(\Delta)$. Those two little-oh conditions conversely imply $\alpha=o(\Delta)$. The lower eigenvalue $q$ of the reference may stay bounded away from zero or collapse at any rate.
+
+## 92. Faithful two-qubit collapse with a large relative likelihood gap
+
+**Proposition 92.1 (A noncommuting partial-trace family).** For the physical channel $\Phi=\operatorname{Tr}_{\rm env}$ on two qubits there are explicit faithful nonproduct states $\rho_n,\sigma_n$, for all integers $n\ge2$, with noncommuting joint states and noncommuting retained marginals $P_n,Q_n$. Their smallest joint and retained eigenvalues tend to zero while the environment marginals have a positive limiting spectral floor. With the actual ordinary return, the loss is positive and
+
+$$
+\Delta\longrightarrow0,\qquad
+\frac{\alpha}{\Delta}\longrightarrow0,\qquad
+S\longrightarrow\frac{2}{\log3}.
+\tag{92.1}
+$$
+
+For the binary measurement of the top eigenspace of the retained likelihood $K=Q^{-1/2}PQ^{-1/2}$, write $p_b,q_b$ for its actual probabilities on $P,Q$. Let $d(p_b\Vert q_b)$ be the relative entropy of the two Bernoulli laws and set $G=D(P\Vert Q)-d(p_b\Vert q_b)$. Then $G\to0$, with $G/\Delta\sim (2\log2/\log3)n^2$ and $G/\Delta>n^2/4$ at each $n\ge2$.
+
+Proof. Suppress the index $n$. Let $Z=\operatorname{diag}(1,-1)$ and $X_e=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ on the environment. Define
+
+$$
+\begin{gathered}
+A_0=I/2+Z/4,\qquad B_0=I/2+X_e/4,\qquad A_t=A_0+tX_e,\\
+u=2^{-n^4-1},\qquad s=\frac{2u}{1+u^2},\qquad c=\frac{1-u^2}{1+u^2},
+\qquad w=s^2,\qquad q=w^3,\qquad t=ns,\qquad
+U=\begin{pmatrix}c&-s\\ s&c\end{pmatrix}.
+\end{gathered}
+$$
+
+Use the actual states and partial trace
+
+$$
+\begin{aligned}
+\sigma&=\operatorname{diag}((1-q)A_0,q B_0),\\
+\rho&=(U\otimes I)\operatorname{diag}((1-q)A_t,qB_0)(U^\dagger\otimes I),\\
+Q&=\operatorname{Tr}_{\rm env}\sigma=\operatorname{diag}(1-q,q),\qquad
+P=\operatorname{Tr}_{\rm env}\rho=U Q U^\dagger .
+\end{aligned}
+\tag{92.2}
+$$
+
+Here $s^2+c^2=1$ and $0<s\le2^{-n^4}$, hence $0<w<1/256$ and $0<t<1/8$. Both retained spectra are $\{1-q,q\}$. The lower diagonal entry and upper off-diagonal entry of $P$ are $\alpha=q+(1-2q)w$ and $z=(1-2q)sc$, so $[P,Q]_{01}=(2q-1)z\ne0$. The $00$ environment block of $[\rho,\sigma]$ is
+
+$$
+(1-q)\left[(1-q)(1-w)t+\frac{wq}{4}\right][X_e,A_0]\ne0 .
+$$
+
+The joint eigenvalues are $(1-q)\{3/4,1/4\}$ and $q\{3/4,1/4\}$ for $\sigma$. For $\rho$ replace the first pair by $(1-q)\{1/2\pm\sqrt{1/16+t^2}\}$. Since $1/2-\sqrt{1/16+t^2}>1/8$ and $(1-q)/8>q/4$, both minima equal $q/4$. The environment marginals are $(1-q)A_0+qB_0$ and $(1-q)A_t+qB_0$, respectively. Their smaller eigenvalues tend to $1/4$ by convergence to $A_0$. Both states are nonproduct since their two normalized conditionals in their respective retained bases differ. Any reducing projection acting solely on the environment must commute with both of those conditionals. The Pauli directions of $A_0,B_0$ are nonparallel, as are those of $A_t,B_0$, so each such commutant consists of scalars.
+
+For this partial trace the sandwich of (90.1) is
+
+$$
+R=\begin{pmatrix}
+(1-\alpha)A_0 & z\sqrt{A_0}\sqrt{B_0}\\
+z\sqrt{B_0}\sqrt{A_0} & \alpha B_0
+\end{pmatrix}.
+\tag{92.3}
+$$
+
+In fact, the retained square-root weights of $\sqrt{\sigma}$ cancel the two factors of $Q^{-1/2}$. Thus $\operatorname{Tr}_{\rm ret}R=(1-\alpha)A_0+\alpha B_0$, and the upper off-diagonal entry of $\operatorname{Tr}_{\rm env}R$ is $z(2+\sqrt3)/4$ by tracing the product of square roots. With $M=\operatorname{diag}(\sqrt{A_0},\sqrt{B_0})$ the return is $M(P\otimes I)M$. Its spectrum is that of $(\sqrt P\otimes I)M^2(\sqrt P\otimes I)$ by the equality of the spectra of the two Gram matrices of a square matrix. Since $I/4\le M^2\le 3I/4$, its smaller two eigenvalues lie in $[q/4,3q/4]$ and its larger two lie in $[(1-q)/4,3(1-q)/4]$.
+
+To compute the true loss, write it as the trace against $\rho$ of the difference of $\log\rho-(\log P)\otimes I$ and $\log\sigma-(\log Q)\otimes I$. The first logarithm difference is the $U\otimes I$ conjugate of $\operatorname{diag}(\log A_t,\log B_0)$ and the second is $\operatorname{diag}(\log A_0,\log B_0)$. The diagonal blocks of $\rho$ in the $Q$ basis are $(1-q)(1-w)A_t+qw B_0$ and $(1-q)w A_t+q(1-w)B_0$. Substitution gives the exact cancellation of the retained logarithms in
+
+$$
+\Delta=(1-q)(1-w)D(A_t\Vert A_0)
+      +(1-q)w D(A_t\Vert B_0)+q w D(B_0\Vert A_0).
+\tag{92.4}
+$$
+
+The first term is positive. The diagonal entries of $A_t$ equal those of $A_0$, so $D(A_t\Vert A_0)$ is the von Neumann entropy of $A_0$ minus that of $A_t$. The larger eigenvalue of $A_t$ is $3/4+2t^2+O(t^4)$. The derivative of $x\log x+(1-x)\log(1-x)$ at $3/4$ is $\log3$. Thus $D(A_t\Vert A_0)=2(\log3)t^2+O(t^4)$. The other two terms in (92.4) are $O(w)$ by the faithful reference floors. Since $t^2=n^2w$ and $\alpha\sim w$,
+
+$$
+\Delta\sim 2(\log3)t^2,\qquad
+\frac{\alpha}{\Delta}\sim\frac{1}{2(\log3)n^2}.
+\tag{92.5}
+$$
+
+For the residual, let $\rho_0=\operatorname{diag}((1-q)A_t,qB_0)$. Each retained pure projection changes by full trace norm $2s$ under $U$, giving $\|\rho-\rho_0\|_1\le2s$. Trace contraction of the ordinary Petz map gives $\|R-\sigma\|_1\le\|P-Q\|_1=2(1-2q)s$. Also $\|\rho_0-\sigma\|_1=2(1-q)t$. The triangle inequality in both directions gives
+
+$$
+\left|\|\rho-R\|_1-2(1-q)t\right|\le4s .
+\tag{92.6}
+$$
+
+Because $s/t=1/n$, the residual is asymptotic to $2t$, proving the score limit in (92.1). In addition, the complementary marginal difference is $(1-q)tX_e+(1-2q)w(A_0-B_0)$. Testing against the norm-one observable $I\otimes X_e$ gives the finite lower bound $\|\rho-R\|_1\ge2(1-q)t-(1-2q)w/2>t$, since $(1-2q)(t-w/2)>0$.
+
+For the actual measurement of §81, put $\delta=K_{11}-K_{00}$ and $e=K_{01}$ in the $Q$ basis. The larger eigenline is spanned by $(x,1)$, where
+
+$$
+\delta=\frac{(1-2q)w}{q(1-q)}>0,\qquad e=\frac{z}{\sqrt{q(1-q)}},
+\qquad
+x=\frac{2e}{\delta+\sqrt{\delta^2+4e^2}},\qquad
+\frac{e}{\delta}=w\sqrt{(1-q)(1-w)} .
+$$
+
+Consequently $x=w(1+O(w))$. The exact probabilities on the projector and the exact retained divergence are
+
+$$
+q_b=\frac{q+(1-q)x^2}{1+x^2},\qquad
+p_b=\frac{\alpha+2xz+(1-\alpha)x^2}{1+x^2},\qquad
+D(P\Vert Q)=(1-2q)w\log\frac{1-q}{q}.
+\tag{92.7}
+$$
+
+The last identity follows by tracing the logarithms using the common spectrum of $P,Q$. The formulas give $q_b=w^2(1+O(w))$ and $p_b=w+O(w^{3/2})$. Thus $\log(p_b/q_b)=\log(1/w)+O(\sqrt w)$ and $w^{3/2}\log(1/w)=o(w)$. The complementary Bernoulli term is $O(w)$ by expansion at one. It follows that $d(p_b\Vert q_b)=w\log(1/w)+O(w)$, whereas the last term in (92.7) is $3w\log(1/w)+O(w)$. The measured channel has loss $\Delta+G$. Along (92.2) we have
+
+$$
+G\sim 2w\log(1/w)\longrightarrow0,\qquad
+\frac{G}{\Delta}\sim\frac{\log(1/w)}{(\log3)n^2}
+\sim\frac{2\log2}{\log3}n^2 ,
+\tag{92.8}
+$$
+
+where $w=2^{-2n^4}/(1+u^2)^2$.
+
+For finite bounds, Pinsker in the first term of (92.4) uses $\|A_t-A_0\|_1=2t$. The top eigenvalue displacement of $A_t$ is at most $2t^2$, and the eigenvalue is below $7/8$. The derivative of the negative binary entropy on this interval is at most $\log7<2$, as $\exp(2)>7$ by the first six terms of the exponential series. The two cross divergences are at most $\log4<2$ since $A_0,B_0\ge I/4$ and $\operatorname{Tr}(H\log H)\le0$ for a density $H$. This yields
+
+$$
+0<2(1-q)(1-w)t^2\le\Delta\le4t^2+2w .
+\tag{92.9}
+$$
+
+Write $r=e/\delta$. The factor $x/r=2/(1+\sqrt{1+4r^2})$ lies in $[1-r^2,1]$ because $\sqrt{1+4r^2}\le1+2r^2$. Since $q=w^3$ and $q+w^2\le w$, this implies $w(1-2w)\le x\le w$. The first probability in (92.7) is at least $w^2/2$ since $(1-q)(1-2w)^2/(1+w^2)>1/2$. The second is at most $w+2w^{3/2}+w^2+w^3\le5w/4$ since $w<1/256$. Moreover
+
+$$
+p_b-q_b=\frac{(\alpha-q)(1-x^2)+2xz}{1+x^2}>0.
+$$
+
+Thus the complementary Bernoulli term is nonpositive. For $\ell=\log(1/w)$, the binary divergence is at most $(5/4)w(\ell+2)$. The retained divergence is at least $(19/20)w(3\ell-1)$ by $1-2q\ge19/20$ and $\log(1-q)\ge-2q$. Therefore
+
+$$
+G\ge w\left[\tfrac85\ell-\tfrac{69}{20}\right]\ge w\ell,
+\qquad
+\frac{G}{\Delta}>\frac{n^2}{4}.
+\tag{92.10}
+$$
+
+Here $\ell\ge2n^4\log2>4n^4/3$ by $\log2=2\operatorname{arctanh}(1/3)>2/3$. For $n\ge2$ this gives $(3/5)\ell\ge69/20$ and $\ell>(n^2/4)(4n^2+2)$. Combining these with $\Delta\le(4n^2+2)w$ proves (92.10).
+
+## Sources and scope for §§90–92
+
+These sections use *petz-strict-excess-small-loss-existence-20261202/proof.txt* (SHA-256 `3aba3fa11e729cebbcca8f6d1a1d9a96785e222f4dc047309196780c5577999e`) and *verify_exact.py* (SHA-256 `1edee96f59f2c2182e5acb8492462e523d19d6ac338f4380b1e54ccd500ce93f`). The independent *petz-collapse-small-loss-audit-20261202/audit.txt* (SHA-256 `50eb469560a15d6f540afe78e81764fd66bcbd135005d0f14c1a0a45969efb73`) rederived the boundary comparison, the supported extension, and the finite and asymptotic witness estimates. The exact replay checks the physical matrices, spectra, ordinary return, logarithmic contraction and rational bounds at $n=2,3,4$. The proof of Proposition 92.1 supplies the analytic logarithm estimates and the conclusions for all $n$.
+
+Yang's *Quantum data processing equality*, arXiv:2609.33815v2, §II.1 and (II.2)–(II.5), supplies the faithful two-boundary identity. The full logistic comparison and its Fourier weight follow the local pairing argument in *petz-optimal-coefficient-20261121/codex-proof.txt*, §§1–3. The archived final general qubit bound is $8+2\sqrt2$, recorded in *petz-qubit-pairing-delivery/close-gap-result.txt*. The new finite estimate uses the populations of the actual marginals, and continuity extends this estimate to supported finite inputs. Yang §V.3 treats the separate open general von Neumann relative-entropy-loss identity and its quantum-field-theory scope. [Yang v2, Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1) · [Yang v2, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
+
+Section 82 gives $\limsup S\le6$ when $G=o(\Delta)$. Section 83 has a fixed nonzero retained angle, with $\alpha\to1/2$ and $G\to(3/2)\log2$. Proposition 92.1 has an angle tending to zero, $\alpha=o(\Delta)$, and $G\to0$ with $G/\Delta\to\infty$. It falls within (91.2) and outside Corollary 82.2's small-relative-gap regime. The full ordinary recovery error in Theorem 90.1 uses the original channel, source and reference throughout. [Theory #160](https://github.com/the-omega-institute/trureturing-source-theories/pull/160)
+
+The transfer of Theorem 87.2 preserves $P,Q$ and thus preserves $\alpha$ with the same choice of $E$. Its critical path has $\Delta_*\sim(a+b/2)\Delta$, so the order of $\alpha/\Delta$ persists under that amplification. Theorems 87.2 and 88.1 require strict cores. Proposition 92.1 has limiting score $2/\log3<6$. [Theory #184](https://github.com/the-omega-institute/trureturing-source-theories/pull/184)
+
+**Outstanding.** The unrestricted rank-two question $C(2)=6$ and the existence of a fixed positive score margin above six along a sequence of vanishing positive loss remain open. Equations (91.2)–(91.3) give a population restriction on such a sequence.
+
+## 追加锚（本行以下为增补区）
