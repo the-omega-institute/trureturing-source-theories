@@ -1,0 +1,12 @@
+## 40.8. Rational replay
+
+Run both replays from the repository root. The fixture uses Python 3
+with mpmath. The rational replay uses the Python standard library.
+
+~~~sh
+python3 -B docs/develop/wu-auxiliary-cubic-bound-20261202/replay.py
+python3 -B docs/develop/wu-auxiliary-cubic-bound-20261202/fixture.py
+~~~
+
+[Rational replay](../../wu-auxiliary-cubic-bound-20261202/replay.py) · [All-sign fixture and inert comparison](../../wu-auxiliary-cubic-bound-20261202/fixture.py)
+

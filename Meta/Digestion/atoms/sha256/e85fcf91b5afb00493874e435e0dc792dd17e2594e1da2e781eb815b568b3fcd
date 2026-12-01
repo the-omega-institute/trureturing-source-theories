@@ -1,0 +1,72 @@
+**Proposition 40.5 (Faithful three-mode fixture for all signs).** In
+(selected, warm, cold) order the cube-root Gibbs odds are $(16,2,16)$,
+so the Gibbs odds are $(4096,8,4096)$. Take $t=R=16$ and $q=7/20$.
+The state below has $\rho\ge(3/50)I$ and
+$$
+\Delta(\rho)>\frac{9}{8\cdot4097}+\frac{1}{100000}
+$$
+for all eight exchange-sign triples at $\alpha=255/(1456\log2)$.
+
+In zero-based occupation order $00,01,10,11$ on the auxiliary system, use
+$E_{ij}=|i\rangle\langle j|$ and put
+
+$$
+\begin{aligned}
+\sigma_0&=I_4/4+(E_{03}+E_{30})/40,\\
+\sigma_1&=I_4/4+\mathrm i(E_{12}-E_{21})/40+(E_{01}+E_{10})/40,\\
+A_0&=q\sigma_0,\qquad A_1=(1-q)\sigma_1,\qquad
+C=(\mathrm i E_{03}+E_{10}+E_{32}/2)/100.
+\end{aligned}
+$$
+
+Both conditional states are at least $I_4/5$ by the triangle inequality. Hence P>=(7/100)I_8. The columns of C
+have disjoint supports, so ||rho-P||=||C||=1/100. The trace-one
+rho is faithful with genuinely complex
+coherence. The terms in C and the diagonal blocks include several
+distinct bitwise differences, including 111, 101, 011 and 001. There
+is no unused occupation bit and no single common nonzero difference. In
+particular $\rho\ge(3/50)I_8$.
+
+Each actual conditional state has cold empty weight 1/2. By the
+published #194 cold theorem at auxiliary cube-root odds $(2,16)$, each carries
+conditional deficit >1/100000 for either auxiliary exchange sign.
+Theorem 40.1 gives Delta(rho)>9/(8*4097)+1/100000 for every choice of
+the three signs, at the exact v1 coefficient 255/(1456 log 2). The
+chosen occupation is strictly below the old upper cutoff 7/15 and
+is far from the cold Gibbs occupation. The example also has C outside
+the matched-bases hypothesis: A_0 C C* and C C* A_0 differ because
+C C*=diag(1,1,0,1/4)/10000 and sigma_0 couples indices 0 and 3.
+
+In this order the three signed lowering jumps are $e\otimes I\otimes I$,
+$Z_{aw}\otimes e\otimes I$ and $Z_{ac}\otimes Z_{wc}\otimes e$, with
+$Z_{ij}=\operatorname{diag}(1,\epsilon_{ij})$. The audit evaluates the
+original dissipators at 55 decimal digits. For either $wc$ sign the two
+conditional deficits are approximately $0.43252030234139454$ and
+$0.43280964818797928$, giving $C_B(P)\approx0.43270837714167462$.
+The active remainder is approximately $0.15018435479983553$. The values
+below numerically reproduce the fixture with the analytic lower bound
+proved above. [All-sign replay](../../wu-auxiliary-cubic-bound-20261202/fixture.py)
+
+    (aw, ac, wc)             J_B(rho)                Delta(rho)
+    (+, +, +)          0.000409432867371003     0.58330216480888116
+    (+, +, -)          0.000409432867176113     0.58330216480868627
+    (+, -, +)          0.000409432867176113     0.58330216480868627
+    (+, -, -)          0.000409432867371003     0.58330216480888116
+    (-, +, +)          0.000958803470326550     0.58385153541183670
+    (-, +, -)          0.000958803470131660     0.58385153541164181
+    (-, -, +)          0.000958803470131660     0.58385153541164181
+    (-, -, -)          0.000958803470326550     0.58385153541183670
+
+The same argument iterates. At a branch select a spin for which the
+occupation test or (B) succeeds. Continue with its two normalized
+occupation blocks on the actual restricted signed system, retaining
+the common cap. A one- or two-mode leaf can use its corresponding proved sector when
+that sector's hypotheses hold. If a leaf's own cap is smaller, the same
+inequality holds at the common cap by monotonicity of alpha and
+D_rel>=0. Iterating (2) averages the certified leaf deficits with
+their actual branch probabilities and adds the nonnegative losses
+proved at each split. A strict branch contribution with positive
+branch mass gives strictness. The occupation tests constrain only
+the selected occupations along the chosen branches and make no
+assumption about ancilla size, rank, or a fixed joint marginal.
+

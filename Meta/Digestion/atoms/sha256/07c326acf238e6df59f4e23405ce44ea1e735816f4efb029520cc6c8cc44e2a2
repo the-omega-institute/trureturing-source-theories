@@ -1,0 +1,50 @@
+## 40.5. Transfer of the matched-bases sector
+
+In the bases of Theorem 40.2 put W_ij=|<a_i,b_j>|^2, which is doubly
+stochastic. For p=1/3,2/3 put u_i^(p)=(S_i^p)_00 and
+z_i^(p)=(S_i^p)_11 in logical coordinates. The sum of the true
+active mixed traces in (1) is given termwise by
+
+    Tr(rho^p (e tensor I) rho^(1-p) (e* tensor I))
+       = sum_ij u_i^(p) z_j^(1-p) W_ij.                    (9)
+
+Thus the exact energy difference from sum_i E_t(S_i;e) is
+
+    G = gamma_t sum_{p in {1/3,2/3}} t^(3p)
+         sum_ij u_i^(p) z_j^(1-p) (1_{i=j}-W_ij).
+
+The exact criterion for the energy comparison is $G\ge0$. In environment
+dimension two it reduces to $(1-\lambda)G_t\ge0$, as in (12)–(13) of Theory #194. Under the stated Loewner ordering,
+operator monotonicity gives equally ordered sequences u_i^(p) and
+z_i^(1-p). Rearrangement over each permutation and the Birkhoff
+representation of W prove that each summand indexed by p is
+nonnegative, including repeated and zero blocks.
+
+Let x_ij be the diagonal mass in row i and column j of the logical
+blocks. Direct-sum entropy gives
+
+    sum_{j:M_j>0} M_j D_rel(S_j/M_j||d_t) = k_t(q)+H+I_cl,
+    I_cl=sum_{ij:x_ij>0} x_ij log[x_ij/(m_i M_j)].
+
+In fact both sides without the classical mutual information differ
+by exactly the entropy of the two margins minus the entropy of the
+joint table. Inserting the identities in (2) proves (B), with the
+additional exact term G. Wu's Theorem 3.1 at the exact coefficient
+alpha(t), followed by alpha(R)<=alpha(t), certifies each one-qubit
+logical deficit. If A_0,A_1 have rank at most one, then PSD implies
+C acts between their support lines. Choose these lines as the first
+pair of eigenvectors, completing either zero block arbitrarily.
+Only one logical block can be nonzero, so the Loewner test applies
+at every environment dimension. The condition permits arbitrarily
+many distinct nonzero coherent logical blocks as well.
+
+The audit gives a matched example with $G<0$. Take
+$A_0=A_1=\operatorname{diag}(a,b)$, $a=3/8$, $b=1/8$, and
+$C=\sqrt{ab}|0\rangle\langle1|$. The nonzero $C$ forces the reversed
+pairing. The two logical blocks are the rank-one matrix with diagonal
+$(a,b)$ and coherence $\sqrt{ab}$, and $\operatorname{diag}(b,a)$.
+The first block has eigenvalues $1/2,0$. For $p=1/3,2/3$, its $00$ entry
+after taking the power is $2^{1-p}a>b^p$ and its $11$ entry is
+$2^{1-p}b<a^p$. The overlap swaps the two labels, so the product of
+opposed diagonal differences is strictly negative at both powers.
+

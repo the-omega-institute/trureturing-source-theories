@@ -1,0 +1,47 @@
+## 40.1. Statement
+
+Let $R$ be the cube root of the maximum allowed Gibbs odds. Let
+$1\le t\le R<\infty$ be the cube-root odds of a selected spin. Write
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+\gamma_t=\frac{9}{4(1+t^3)},\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\quad \alpha(1)=\frac12.
+$$
+
+Use $\alpha=\alpha(R)$, exactly Wu's $\alpha_3^\ast(3\log R)$. Put the
+selected spin first with the untwisted jump $e\otimes I$,
+$e=|0\rangle\langle1|$. Let $B$ be its finite environment and write the
+complex trace-one PSD state as
+
+$$
+\rho=\begin{pmatrix}A_0&C\\ C^\ast&A_1\end{pmatrix},\quad
+P=\operatorname{diag}(A_0,A_1),\quad
+q=\operatorname{Tr}A_0,\quad m=(q,1-q),\quad \sigma_i=A_i/m_i\quad(m_i>0).
+$$
+
+To interpret a full deficit equip the state with a compatible signed-spin
+environment generator and a faithful product reference $D_B$. Genuine inert
+matrix factors may be included with any faithful reference and zero generator.
+Each signed jump is then tensored with the identity on the inert factor.
+Let $E_B^{\rm phys}$ be the sum of the actual signed environment energies on
+the joint system, and $E_B$ their restricted counterpart on $B$. Define
+$$
+\begin{aligned}
+\delta_B(\sigma)&=E_B(\sigma)-\alpha D_{\rm rel}(\sigma\Vert D_B),\\
+C_B(P)&=\sum_{i:m_i>0}m_i\delta_B(\sigma_i),\\
+J_B(\rho)&=E_B^{\rm phys}(\rho)-E_B^{\rm phys}(P).
+\end{aligned}
+$$
+
+The states $\sigma_i$ are the actual normalized diagonal blocks. For an
+inert-only environment of reference $\tau$,
+$$
+C_B(P)=-\alpha\sum_{i:m_i>0}m_iD_{\rm rel}(\sigma_i\Vert\tau),
+\qquad J_B(\rho)=0.
+$$
+Fixing the ordinary inert marginal to $\tau$ still gives
+$C_B(P)=-\alpha I(\mathrm{occupation},\mathrm{inert})_P$, which can be
+negative. This mutual information is the Holevo information of the inert
+ensemble conditioned on the classical occupation register.
+

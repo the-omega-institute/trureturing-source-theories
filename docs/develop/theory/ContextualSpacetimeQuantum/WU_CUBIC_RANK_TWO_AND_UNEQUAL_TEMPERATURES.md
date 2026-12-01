@@ -4951,3 +4951,11 @@ A faithful CAR witness at $(2,16)$ makes the signed quadratic lower test for the
 The continuation contains the complete statements, proofs, and audit corrections. [§39 continuation](WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md) · [Rational replay](../../wu-global-marginal-sectors-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 40. Dimension-free occupation transfer for Wu's cubic inequality
+
+At Wu v1's exact cubic coefficient, the dimension-free occupation estimate controls the active remainder of the signed deficit. For selected cube-root odds $16\le t\le R$, the normalized deficit exceeds the actual conditional sum plus the auxiliary Jensen gain by $\gamma_t/2$ at $q\ge7/20$, by $\gamma_t/300$ at $q\le9/(50t^3)$, and by $\gamma_t/40$ at $q\le1/(6t^3)$. The $1/100000$ floor at $t=16$, $q\le1/23000$ also holds.
+
+The matched-bases result uses the weighted overlap condition, with Loewner order as a sufficient test. Faithful binary likelihood families obstruct exact bounded-dimensional CPTP compression of the active remainder. A faithful three-mode fixture exceeds $9/(8\cdot4097)+1/100000$ for all eight pairwise signs by applying §39 to its actual conditional blocks. The unrestricted inequality remains open. [§40 continuation](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md) · [Rational replay](../../wu-auxiliary-cubic-bound-20261202/replay.py) · [All-sign fixture replay](../../wu-auxiliary-cubic-bound-20261202/fixture.py)
+
+## 追加锚（本行以下为增补区）

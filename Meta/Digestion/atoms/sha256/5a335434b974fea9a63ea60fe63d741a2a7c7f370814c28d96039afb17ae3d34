@@ -1,0 +1,26 @@
+**Theorem 40.1 (Dimension-free occupation transfer).** For any finite
+auxiliary dimension and $R\ge t\ge16$, the active remainder
+$E_t(\rho)-\alpha[k_t(q)+H]$ strictly exceeds $L_t(q)$ on the occupation
+sectors below, with $H=D_{\rm rel}(\rho\Vert P)$ and
+$k_t(q)=D_{\rm KL}((q,1-q)\Vert\operatorname{diag}d_t)$. For a full
+physical deficit as specified above this gives
+$$
+\Delta(\rho)>C_B(P)+J_B(\rho)+L_t(q). \qquad (A)
+$$
+
+- $L_t(q)=\gamma_t/2$ for $7/20\le q\le1$.
+- $L_t(q)=\gamma_t/300$ for $0\le q\le9/(50t^3)$.
+- $L_t(q)=\gamma_t/40$ for $0\le q\le1/(6t^3)$.
+- $L_{16}(q)=1/100000$ for $0\le q\le1/23000$.
+
+Take the maximum of the applicable bounds when they overlap.
+The Jensen gain J_B(rho) is nonnegative. Thus certified nonnegative
+conditional deficits at the common cap imply the strict physical (3.54)
+on any of these sectors with any number of active auxiliaries, any rank
+and all complex joint coherences allowed by PSD. In two active modes the
+conditional deficits are nonnegative by Wu's one-qubit theorem. Then the
+upper cut in §39.2 improves from $7/15$ at $R=t=16$ and from $47/100$ in
+the uniform $R=t\ge16$ case to $7/20$, with floor $\gamma_t/2$. Both
+previous low cuts retain their floors and the $9/(50t^3)$ cut extends the
+low sector at floor $\gamma_t/300$. [Pinned §39][wu40-39]
+

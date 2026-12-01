@@ -1,0 +1,11 @@
+**Theorem 40.1 (Dimension-free occupation transfer).** For any finite
+auxiliary dimension and $R\ge t\ge16$, the active remainder
+$E_t(\rho)-\alpha[k_t(q)+H]$ strictly exceeds $L_t(q)$ on the occupation
+sectors below, with $H=D_{\rm rel}(\rho\Vert P)$ and
+$k_t(q)=D_{\rm KL}((q,1-q)\Vert\operatorname{diag}d_t)$. For a full
+physical deficit as specified above this gives
+$$
+\Delta(\rho)>C_B(P)+J_B(\rho)+L_t(q). \qquad (A)
+$$
+
+- $L_t(q)=\gamma_t/2$ for $7/20\le q\le1$.
