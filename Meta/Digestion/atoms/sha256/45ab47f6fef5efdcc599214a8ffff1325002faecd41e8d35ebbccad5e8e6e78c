@@ -1,0 +1,30 @@
+## 4. Moving label blocks and endpoint control
+
+We prove the remaining assertions of Theorem 1.1. Temporarily suppress $n$. For a label projection $e_k$ in both cutoff centralizers, the orthogonal projection $Q_k=e_kJ_Me_kJ_M$ on the cutoff standard form acts by $x\xi\mapsto e_kxe_k\xi$ and by the same compression on the reference core. It commutes with the conjugation and reduces the relative Tomita operator and $A$. This is the diagonal standard form of $e_kM_ne_k$. Its components of the source and reference vectors are the unit conditional vectors times $\sqrt{u_k}$ and $\sqrt{v_k}$, respectively. Thus the relative Tomita map is scaled by $\sqrt{c_k}$ and the relative modular operator by $c_k=v_k/u_k$. The same masses occur on the retained side by $T_n(f_k)=e_k$. The projection $f_k$ is in the multiplicative domain of $T_n$, so diagonal compressions intertwine both comparison maps on their state cores and also the conjugated comparison map. The diagonal components exhaust both source vectors, including when the label projections are noncentral in the algebras. Orthogonality, cancellation of the common phase $c_k^{-it}$, and the scalar resolvent dilation give
+$$
+H_{j,n}(t)=\sum_k u_k H_{j,nk}(t),\qquad
+d_n(s)=\sum_k \frac{u_k}{c_k}\,d_{nk}(s/c_k). \tag{9}
+$$
+The mismatch and defect split separately by the first rule. For the defect, subtract the squared norms of the orthogonal components and their images.
+
+For normalized faithful states $\phi,\psi$ with $\psi\ge L^{-1}\phi$, the closed relative forms satisfy $q_{\psi,\phi}\ge L^{-1}q_{\phi,\phi}$ on the first form domain. The inequality holds on the common core $x\xi_\phi$. Form closure gives inclusion of this domain in the second and extends the inequality. Shifted inverse order tested at $\xi_\phi$, and $\Delta_{\phi,\phi}\xi_\phi=\xi_\phi$, give the inverse moment by monotone convergence. The unit gives the first moment. For the relative spectral law $\mu$ at $\xi_\phi$,
+$$
+\int \lambda^{-1}\,d\mu\le L,\qquad
+\int \lambda\,d\mu=1,\qquad
+\int(\log\lambda)^2\,d\mu\le K_L=\frac{4}{\exp(2)}(1+L).
+$$
+The last bound follows from maximizing $x^2e^{-x}$ for $x\ge0$. In particular the absolute log tails outside $|\log\lambda|\le R$ are at most $K_L/R$. Both normalized block laws satisfy these estimates, by (1) and its pullback. They are centered block laws, while the full uncentered laws below have infinite absolute log expectation.
+
+On a normalized block $U_0\eta=(\xi,0)$. Center both orbits at their natural vectors and use $|e^{-it\log\lambda}-1|\le |t\log\lambda|$ to obtain $H_{0,nk}(t)\le 4K_Lt^2$. Both edge energies are at most four and their summands are nonnegative. Formula (9) therefore bounds the lower densities by $w_0\min(4,4K_Lt^2)$ and the upper densities by $4w_1$. The first bound is integrable since $w_0\le1/(2\pi t^2)$ and decays exponentially at infinity. With the pointwise limits of §3, dominated convergence proves the four weighted $L^1$ limits.
+
+By (4) and the inverse first moment, $0\le d_{nk}(s)\le\min(L,1/[s(1+s)])$. Its integral is at most $K'_L=L+\log 2$ by splitting at one. Dilation in (9) may move a gap toward $s=0$. For any projection $p\in M$, approximate $\xi$ by $x'\xi_\sigma$ with $x'\in M'$ using commutant cyclicity. Then $\sqrt{\rho(p)}\le\|\xi-x'\xi_\sigma\|+\|x'\|\sqrt{\sigma(p)}$, so
+$$
+a(\delta)=\sup\{\rho(p):p\text{ a projection},\ \sigma(p)\le\delta\}\longrightarrow0
+\quad(\delta\downarrow0).
+$$
+The sum of labels with $c_k<\delta$ is a projection of $\sigma$ mass at most $\delta$. By (9) those blocks contribute at most $K'_L a(\delta)$ to $\int_0^h d_n(s)\,ds$. Each other block contributes at most $u_k Lh/c_k$, giving
+$$
+\int_0^h d_n(s)\,ds\le K'_L a(\delta)+Lh/\delta .
+$$
+Send $h$ to zero at fixed $\delta$ and then send $\delta$ to zero. Fatou gives the same small-endpoint bound for $d$. Pointwise convergence and domination by $1/[s(1+s)]$ on $[h,\infty)$ now give full $L^1$ convergence. Integration of the finite identity proves (2). The lower order bound in (1) alone suffices for this step.
+

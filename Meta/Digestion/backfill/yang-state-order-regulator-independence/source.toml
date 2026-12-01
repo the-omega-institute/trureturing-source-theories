@@ -1,0 +1,5 @@
+source_id = "yang-state-order-regulator-independence"
+path = "docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

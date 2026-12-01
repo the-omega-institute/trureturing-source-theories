@@ -1,0 +1,8 @@
+**Proposition 3.1 (Zero-angle upper-edge estimate).** For the ambient faithful pair and each cutoff, the ordinary return satisfies
+$$
+\|\rho-\tau\|^2\le 4H_1(0). \tag{8}
+$$
+In Theorem 1.1, $\Lambda=0$ implies $\tau=\rho$.
+
+**Proof.** Take a minimal Stinespring dilation $T(b)=L^*\pi(b)L$ with $L$ an isometry and define the isometry $I(b\xi_{\widehat\sigma})=\pi(b)L\xi_\sigma$. Then $L^*I=V_\sigma$. The commutant of $M$ acts by $\pi(b)Lv\mapsto\pi(b)Lx'v$ for $x'\in M'$. Positivity of the Stinespring Gram matrix and its commutation with the diagonal action of $x'$ give boundedness, and testing on the defining span gives normality. For $x'=J_M x^*J_M$, its represented operator compressed by $I$ commutes with the retained algebra and has pairing (7). It equals $J_N R(x)^*J_N$. The vectors $L\xi,I\eta$ induce $\rho,\tau$ on these right actions. Their squared distance is $2-2\operatorname{Re}\langle\xi,C_1\eta\rangle=H_1(0)$, using that $J_M\xi=\xi$ and $J_N\eta=\eta$. The norm distance between unit-vector states is at most twice the vector distance. This yields (8), the standard-form version of Yang’s finite pointwise upper-edge bound. Continuity of $H_1$ and strict positivity of $w_1$ give the exact recovery claim from (2). [Yang v2 §II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+

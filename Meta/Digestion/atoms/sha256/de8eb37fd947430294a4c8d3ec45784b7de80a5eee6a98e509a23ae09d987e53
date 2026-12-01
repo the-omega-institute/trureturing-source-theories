@@ -1,0 +1,37 @@
+**Theorem 1.1 (Regulator independence under normalized state order).** Let $T:N\to M$ be a normal unital completely positive map on observables and write $\widehat\omega=\omega\circ T$. Take faithful normal states $\rho,\sigma$ on $M$ with faithful pullbacks $\widehat\rho,\widehat\sigma$. Let $M_n,N_n$ be increasing unital finite-dimensional subalgebras with ultraweakly dense unions. Suppose that $T(N_n)\subset M_n$ and that normal conditional expectations $E_n:M\to M_n$ and $F_n:N\to N_n$ preserve $\sigma$ and $\widehat\sigma$, respectively. Subscript $n$ denotes the actual restrictions, including $T_n=T|_{N_n}$. Use natural vectors $\xi=\xi_\rho$, $\eta=\xi_{\widehat\rho}$ in the standard forms and set
+$$
+A=\Delta_{\sigma,\rho},\qquad B=\Delta_{\widehat\sigma,\widehat\rho},\qquad
+d(s)=\langle\xi,(A+s)^{-1}\xi\rangle-\langle\eta,(B+s)^{-1}\eta\rangle,\qquad
+\Lambda=\int_0^\infty d(s)\,ds.
+$$
+
+At each stage let $e_{nk}\in(M_n)_{\rho_n}\cap(M_n)_{\sigma_n}$ and $f_{nk}\in(N_n)_{\widehat\rho_n}\cap(N_n)_{\widehat\sigma_n}$ be partitions of the two units into nonzero projections, with $T_n(f_{nk})=e_{nk}$. Here the subscript on an algebra denotes a state centralizer. Write $u_{nk}=\rho(e_{nk})$ and $v_{nk}=\sigma(e_{nk})$. The normalized states $\rho_{nk},\sigma_{nk}$ are the restrictions of the cutoff states to $e_{nk}M_ne_{nk}$ divided by $u_{nk},v_{nk}$, respectively. Define the retained conditional states on $f_{nk}N_nf_{nk}$ in the same way. For a single constant $L\ge1$ assume
+$$
+L^{-1}\rho_{nk}\le \sigma_{nk}\le L\rho_{nk} \tag{1}
+$$
+as positive functionals for all $n,k$. The retained states inherit (1) by pullback. The partitions may vary with $n$ and the ratios $v_{nk}/u_{nk}$ may be unbounded in either direction.
+
+Define the contractions $V_\rho(b\eta)=T(b)\xi$ and $V_\sigma(b\xi_{\widehat\sigma})=T(b)\xi_\sigma$ on the GNS cores. With $C_0=V_\rho$, $C_1=J_M V_\sigma J_N$, let $U_j y=(C_jy,(1-C_j^*C_j)^{1/2}y)$, an isometry into $H_M\oplus H_N$. Set
+$$
+H_j(t)=\|(A^{-it}\xi,0)-U_jB^{-it}\eta\|^2,\qquad
+w_0(t)=\frac{\pi}{\cosh(2\pi t)-1},\qquad
+w_1(t)=\frac{\pi}{\cosh(2\pi t)+1}.
+$$
+The densities are understood almost everywhere, with $\int_{\mathbb R}w_1(t)\,dt=1$. The two summands of $H_j$ are the squared vector mismatch and the squared Schwarz defect. Then $d_n\to d$ in $L^1(0,\infty)$, and the weighted boundary densities and each of their four weighted summands converge in $L^1(\mathbb R)$. In particular
+$$
+\Lambda
+=\lim_{n\to\infty}\bigl[D_{M_n}(\rho_n\|\sigma_n)-D_{N_n}(\widehat\rho_n\|\widehat\sigma_n)\bigr]
+=\int_{\mathbb R} w_0H_0\,dt+\int_{\mathbb R} w_1H_1\,dt<\infty. \tag{2}
+$$
+
+Let $R:M\to N$ be the ordinary zero-rotation Petz transpose for the true reference $\sigma$, and $R_n$ its cutoff counterpart. The states $\tau=\widehat\rho\circ R$ and $\tau_n=\widehat\rho_n\circ R_n$ satisfy, in full predual norms,
+$$
+\begin{aligned}
+\|\tau_n\circ E_n-\tau\|&\longrightarrow0,&
+\|\rho_n-\tau_n\|&\longrightarrow\|\rho-\tau\|,\\
+D_{M_n}(\rho_n\|\tau_n)&\longrightarrow D_M(\rho\|\tau)<\infty,&
+D_{M_n}(\tau_n\|\rho_n)&\longrightarrow D_M(\tau\|\rho)<\infty.
+\end{aligned} \tag{3}
+$$
+The norm conclusions hold under the exhaustion and expectation hypotheses alone. Each input/reference relative entropy separately increases to its Araki value, allowing $+\infty$. With finite retained entropy, $\Lambda$ is the ordinary difference. In the co-infinite case $\Lambda$ is defined by the resolvent integral, or equivalently by the common additive shift in (6). Every exhaustion satisfying the hypotheses gives the same limits for the fixed channel and state pair.
+
