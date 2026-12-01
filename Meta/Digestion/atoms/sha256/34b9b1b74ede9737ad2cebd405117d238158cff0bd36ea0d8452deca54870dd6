@@ -1,0 +1,77 @@
+### Lemma 2.1. Physical response and hidden resolvent compression
+
+In the family of §1, at every $s>0$ the Laplace response on the measured coordinates is a principal submatrix of the inverse of the positive definite vertex current matrix $M(s)$ obtained by exact edge flux assembly. Its hidden block is $a(s)I-b(s)A$ with the calibrated coefficients below. The measured sensor block determines the resolvent compression in (1), and $z(s)=a(s)/b(s)>d$ is strictly increasing with limit $+\infty$. Equality of the measured response at all $s>0$ is equivalent to equality at all positive heat ages.
+
+For an edge $e$ write $c_e$ for its conductivity and $\rho_e$ for its heat-capacity density. Write $m_v$ and $g_v$ for the vertex capacity and ground conductance. The heat Hilbert space is the direct sum of $L^2((0,1),\rho_e\,dx)$ over the edges and the vertex space with inner product weighted by $m_v$. Use the nonnegative quadratic form
+
+$$
+q(u)=\sum_e c_e\int_0^1 |u_e'(x)|^2\,dx+\sum_v g_v|u_v|^2
+$$
+
+on edge $H^1$ functions with endpoint traces equal to the corresponding vertex values. Smooth interior approximations and boundary bumps of arbitrarily small $L^2$ norm allow approximation of arbitrary edge and vertex data, so this domain is dense. The form norm controls each edge $H^1$ norm and the weighted vertex norm. The continuity of the trace maps makes the matching conditions closed in that norm.
+
+The associated nonnegative self-adjoint operator $L$ generates the heat semigroup $\exp(-tL)$. A unit current at vertex $v$ is represented by $f_v=e_v/m_v$ in the vertex summand, where $e_v$ is a coordinate unit vector. Pairing with $f_v$ gives the vertex temperature. Thus the impulse entry $\langle f_i,\exp(-tL)f_j\rangle$ is bounded and continuous in $t$, and its Laplace transform is $\langle f_i,(sI+L)^{-1}f_j\rangle$. Equality of these transforms at all $s>0$ gives equality at every positive age by uniqueness of the Laplace transform and continuity.
+
+At $s>0$ the edge equation for a vertex current input is $c_e u_e''=s\rho_e u_e$. Put $\theta_e=\sqrt{s\rho_e/c_e}$. For endpoint values $x$ and $y$ the solution at $r\in[0,1]$ is
+
+$$
+\frac{x\sinh(\theta_e(1-r))+y\sinh(\theta_e r)}{\sinh\theta_e}.
+$$
+
+Minus the slopes into the interval times $c_e$ give the endpoint flux matrix
+
+$$
+c_e\theta_e
+\begin{pmatrix}
+\coth\theta_e & -\operatorname{csch}\theta_e\\
+-\operatorname{csch}\theta_e & \coth\theta_e
+\end{pmatrix}.
+$$
+
+Assemble these matrices at their incident vertices and add the vertex diagonal $g_v+sm_v$ to obtain the full vertex current matrix $M(s)$. Each edge contribution is positive definite on its two endpoints and the vertex diagonal is positive, so $M(s)$ is positive definite. The resolvent form equation tested against continuous vertex traces is exactly $M(s)$ times the vertex temperatures equal to the applied vertex currents. Thus $M(s)^{-1}$ maps vertex currents to vertex temperatures in ordinary vertex coordinates. For a measured set $O$ consisting of the ports and $S$, let $P_O$ be the Euclidean orthogonal projection onto $\operatorname{span}\{e_i:i\in O\}$. The observed matrix $G_O(s)$ represents $P_O M(s)^{-1}P_O$ restricted to that subspace in the named coordinate basis. Equivalently it is the principal submatrix $(M(s)^{-1})_{O,O}$.
+
+Let $\tau=\sqrt{\nu s}$, and let $D_{\rm att}(s)$ be the known diagonal contribution from the attachments at one hidden vertex. Regularity gives the hidden block $a(s)I-b(s)A$, where
+
+$$
+\begin{aligned}
+a(s)&=sm+g+D_{\rm att}(s)+d\tau\coth\tau,\\
+b(s)&=\tau\operatorname{csch}\tau,\\
+z(s)&=a(s)/b(s).
+\end{aligned}
+$$
+
+The function $D_{\rm att}(s)$ is a sum of terms $c_e\theta_e\coth\theta_e$. We have $b(s)>0$ and
+
+$$
+a(s)-b(s)d=sm+g+D_{\rm att}(s)+d\tau\tanh(\tau/2)>0.
+$$
+
+The derivatives with respect to $x$ of $x\coth x$ and $x\operatorname{csch}x$ are
+
+$$
+\frac{\sinh x\cosh x-x}{\sinh^2 x}
+\quad\text{and}\quad
+\frac{\sinh x-x\cosh x}{\sinh^2 x},
+$$
+
+respectively. For $x>0$ the first is positive and the second is negative, since the two numerators start at zero and have derivatives $2\sinh^2 x$ and $-x\sinh x$. Hence $a(s)$ strictly increases, $b(s)$ strictly decreases, and $z(s)$ strictly increases on $s>0$. Also $z(s)\to\infty$ as $s\to\infty$, since $a(s)\ge sm$ and $b(s)\to 0$. The continuous range of $z$ therefore contains an entire tail above $d$.
+
+Write $h=\mathbf 1/\sqrt{k}$ and $W=h^\perp$ in the hidden vertex space. In the full vertex coordinate space, the ports together with $\operatorname{span}(h)$ form a reducing subspace $V_0$ of $M(s)$. Each port couples to the hidden vertices along $h$, and $Ah=dh$. The restriction to $V_0$ is known from the calibration and $d$. On its orthogonal complement, identified with $W$, the matrix $M(s)$ is $b(s)(z(s)I-A|_W)$. The symmetric nonnegative matrix $A$ has operator norm $d$, since its absolute row sums are $d$ and $d$ is an eigenvalue.
+
+Put $\alpha(s)=\langle h,(M(s)|_{V_0})^{-1}h\rangle$, with $h$ embedded in $V_0$. The projection of each hidden $e_i$ onto $V_0$ is $h/\sqrt{k}$. Its projection onto $W$ is $u_i=e_i-\mathbf 1/k$. Thus each entry of the sensor block $G_{SS}(s)$ has a known $V_0$ contribution $\alpha(s)/k$, and
+
+$$
+b(s)\bigl[G_{SS}(s)_{ij}-\alpha(s)/k\bigr]
+=\langle u_i,(z(s)I-A|_W)^{-1}u_j\rangle,\qquad i,j\in S. \tag{1}
+$$
+
+Every entry with at least one port belongs entirely to the known contribution. For $|S|=k-2$ put $U=\operatorname{span}\{u_i:i\in S\}$. The Gram matrix of these vectors is $I-\mathbf 1_S\mathbf 1_S^{\mathsf T}/k$, with eigenvalues $1$ and $2/k$, where $\mathbf 1_S$ is the vector of ones indexed by $S$. Let $Q$ have the columns of a known orthonormal basis of $U$, and let $R$ have columns $Q^{\mathsf T}u_i$ in the sensor order. Then $R$ is invertible. The actual resolvent compression in that orthonormal basis is
+
+$$
+\begin{aligned}
+F(z(s)) &= Q^{\mathsf T}(z(s)I-A|_W)^{-1}Q\\
+&=R^{-\mathsf T} b(s)
+  \bigl[G_{SS}(s)-(\alpha(s)/k)\mathbf 1_S\mathbf 1_S^{\mathsf T}\bigr]R^{-1}.
+\end{aligned} \tag{2}
+$$
+

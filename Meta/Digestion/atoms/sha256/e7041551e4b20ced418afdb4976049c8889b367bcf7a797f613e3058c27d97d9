@@ -1,0 +1,4 @@
+## Abstract
+
+For a connected positive-capacity metric graph with $k\ge 6$ labelled hidden vertices, identical port attachments, and fixed known hidden weighted degree $d>0$, the sharp number of fixed supplementary sensors for recovering the physical first Betti number is $k-2$. At that sensor count, any two distinct positive Laplace frequencies determine the hidden adjacency up to swapping the two unsensed labels. For each single prescribed frequency there is a pair with the same measured matrix and Betti numbers differing by two. A separate pair for each set of $k-3$ fixed sensors agrees at all frequencies and all heat ages, with a Betti difference of three. Relabelling this second pair gives the same sharp sensor count for adaptive deterministic and randomized zero-error protocols with a worst-case sensor budget.
+

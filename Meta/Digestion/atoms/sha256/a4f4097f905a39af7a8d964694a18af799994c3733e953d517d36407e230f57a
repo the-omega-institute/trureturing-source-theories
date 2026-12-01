@@ -1,0 +1,6 @@
+For every $k\ge 6$, $d>0$, and common calibration in this section, the following statements hold.
+
+1. Every fixed set of $k-2$ hidden sensors determines $\beta_1$ from the complete time or frequency data. For each fixed set of at most $k-3$ sensors there are two graphs with different $\beta_1$ and identical complete data.
+2. At every fixed set of exactly $k-2$ hidden sensors, any two distinct positive frequencies determine $\beta_1$. For every such set and every single prescribed positive frequency there are two graphs with different $\beta_1$ and identical data at that frequency.
+3. With the complete-data adaptive queries defined above, the sharp worst-case number of distinct hidden sensors is $k-2$, for deterministic exact and randomized probability-one exact recovery. For any randomized protocol with budget at most $k-3$, there is a fixed physical input on which its error probability is at least $1/(2\binom{k}{3})$.
+

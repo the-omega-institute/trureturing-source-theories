@@ -1,0 +1,50 @@
+### Lemma 3.1. Reconstruction from two moments or two positive frequencies
+
+In the family of §1, for every fixed set $S$ of $k-2$ sensors, the first two compressed adjacency moments on $U$ and the known trace of $A|_W$ determine $A$ up to swapping the two omitted labels. The complete positive-frequency or positive-age data determine these moments. Any two distinct positive frequencies also determine $A$ up to the same swap.
+
+Let $p,q$ be the two omitted hidden labels. A vector in $W$ orthogonal to every $u_i$ for $i\in S$ has zero coordinates on $S$ and zero hidden sum. Therefore $W=U\oplus\operatorname{span}(v)$, where $v=(e_p-e_q)/\sqrt 2$. In the basis given by $Q$ and $v$, write
+
+$$
+A|_W=\begin{pmatrix}B&c\\c^{\mathsf T}&e\end{pmatrix},
+\qquad e=v^{\mathsf T}Av=-A_{pq},\qquad \operatorname{tr}(B)+e=-d.
+$$
+
+The trace identity uses the zero diagonal of $A$ and its eigenvalue $d$ on $h$. The blocks $B$, $e$, and $cc^{\mathsf T}$ determine $A$ up to swapping $p$ and $q$. Indeed a nonzero $cc^{\mathsf T}$ determines $c$ up to sign, while $cc^{\mathsf T}=0$ gives $c=0$. For a chosen factor $c$ the reconstructed adjacency is
+
+$$
+A=dhh^{\mathsf T}+QBQ^{\mathsf T}+Qcv^{\mathsf T}+vc^{\mathsf T}Q^{\mathsf T}+evv^{\mathsf T}.
+$$
+
+The transposition of $p$ and $q$ fixes $h$ and $U$ pointwise and sends $v$ to $-v$. In particular the full hidden support count is unique.
+
+With data at all positive frequencies, expand (2) at infinity. The Neumann series for $z>d$ gives
+
+$$
+F(z)=I/z+B/z^2+(B^2+cc^{\mathsf T})/z^3+O(z^{-4}).
+$$
+
+The remainder bound follows from the geometric tail in operator norm. Successive limits after subtracting the lower-order terms give $B$ and $B^2+cc^{\mathsf T}$. The trace gives $e$. The all-positive-age data give the same information by Laplace transformation.
+
+In fact let $s_1,s_2$ be any two distinct positive frequencies and $z_i=z(s_i)$. By strict monotonicity $z_1\ne z_2$. Each $F(z_i)$ is positive definite, as is $z_i I-A|_W$. The Schur complement of the scalar $z_i-e$ gives
+
+$$
+K_i=F(z_i)^{-1}=z_i I-B-\frac{cc^{\mathsf T}}{z_i-e}.
+$$
+
+With $n=k-2$, the known matrix
+
+$$
+J=\frac{K_2-K_1}{z_2-z_1}-I=\frac{cc^{\mathsf T}}{(z_1-e)(z_2-e)}
+$$
+
+is positive semidefinite. Substituting $B$ into $\operatorname{tr}(B)+e=-d$ gives
+
+$$
+\begin{aligned}
+B &= z_1 I-K_1-(z_2-e)J,\\
+(1+\operatorname{tr}J)e&=-d-nz_1+\operatorname{tr}K_1+z_2\operatorname{tr}J.
+\end{aligned}
+$$
+
+The coefficient of $e$ is at least one. After solving for $e$, recover $B$ and $cc^{\mathsf T}=(z_1-e)(z_2-e)J$. This identifies the full adjacency up to the same transposition. Since the fixed graph and attachments are known, $\beta_1$ follows from the number of positive hidden weights.
+

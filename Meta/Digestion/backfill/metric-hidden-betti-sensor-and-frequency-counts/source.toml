@@ -1,0 +1,5 @@
+source_id = "metric-hidden-betti-sensor-and-frequency-counts"
+path = "docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

@@ -1,0 +1,14 @@
+### Lemma 6.1. Adaptive lower bound on fixed physical inputs
+
+In the complete-data query model of §1, each deterministic protocol with a worst-case budget of at most $k-3$ distinct hidden sensors fails on some fixed physical input. Every randomized protocol with that budget has a fixed physical input on which its error probability is at least $1/(2\binom{k}{3})$.
+
+Fix an abstract copy of the all-frequency pair in §4 with its common set of $k-3$ sensors. Every hidden relabelling preserves admissibility. For a deterministic protocol with budget $k-3$, start with the common port data. At each new named query assign that name to the next unused abstract sensor and return the common matrix on the labels assigned so far and the ports. At termination extend the assignments to a bijection. Applying it to both abstract graphs gives two fixed inputs. At each step the data cause the protocol to make the same choices as in the simulation, so its outputs agree even though the Betti numbers differ.
+
+For a randomized protocol with the same worst-case budget, use a common uniform hidden relabelling of the two graphs and couple the random seeds. Pad any early stop with unused names up to $k-3$, keeping its output. Conditional on the seed and the abstract images of the names already queried, the images of unused names remain uniform. Indeed the next choice is a function of the seed and the data determined by those already assigned images. On the first input, the probability that all $k-3$ queried names land in the abstract sensor set is
+
+$$
+\frac{(k-3)!\,3!}{k!}=\frac{1}{\binom{k}{3}}.
+$$
+
+On that event the two coupled executions agree step by step, including at the stopping decision and in their output. At least one of the two outputs is then wrong. Taking a uniform choice of graph sign, independently of relabelling and seed, shows that the average error is at least $1/(2\binom{k}{3})$. The worst-case error is at least that large because the averaging uses a finite family of physical inputs. In particular a randomized protocol exact with probability one on every input needs a worst-case budget of at least $k-2$. The fixed $k-2$ protocol is also an adaptive upper bound in either data model.
+

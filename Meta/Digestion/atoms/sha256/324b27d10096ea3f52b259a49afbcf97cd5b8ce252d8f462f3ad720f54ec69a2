@@ -1,0 +1,18 @@
+### Lemma 4.1. All-frequency counterpair at $k-3$ fixed sensors
+
+For every calibration in §1 and every fixed set of $k-3$ hidden sensors, there are two admissible connected physical graphs with the same calibration and total heat capacity. Their full measured responses agree at every positive Laplace frequency and every positive heat age. Their first Betti numbers differ by three. The same conclusion holds at any smaller fixed sensor set.
+
+Fix any $k-3$ sensor labels and let $T$ be the omitted triple. Pick an ordered triple $S_0$ of sensors and order $T$. On $T$ use $H=J_3/3$ and $P=I_3-H$, where $J_3$ is the all-ones matrix. Put $R_T=H-P$ and $w=d/4$. The $S_0$-by-$T$ adjacency blocks of the two graphs are
+
+$$
+C_+=w(H+P/2),\qquad C_-=w(H-P/2).
+$$
+
+The row and column sums are $w$. In $C_+$ the diagonal and off-diagonal entries are $d/6$ and $d/24$. In $C_-$ they are $0$ and $d/8$. In both graphs the $T$ triangle has weight $3d/8$ on each edge, giving degree $d$ at each $T$ vertex after adding $w$. There are no other hidden edges incident to $T$.
+
+Write $r=k-6$ for the number of remaining sensors. If $r=0$ or $r\ge 2$, give the $S_0$ triangle weight $3d/8$ per edge. For $r\ge 2$ the remaining $r$ sensors form a separate clique with edge weight $d/(r-1)$. If $r=1$, join that extra sensor to each member of $S_0$ with weight $d/3$ and give the $S_0$ triangle weight $5d/24$ per edge. Each member of $S_0$ then has degree $d/4+d/3+2(5d/24)=d$, and the extra sensor has degree $d$. In the other cases each member of $S_0$ has degree $d/4+2(3d/8)=d$ and the clique vertices have degree $d$. All edge weights assigned to present edges are positive.
+
+The reflection $R_T$ is orthogonal, fixes the constant vector, and satisfies $C_+R_T=C_-$. The $T$ triangle commutes with $R_T$ because its block is $(3d/8)(J_3-I_3)$. Extend $R_T$ by the identity on every other vertex, including all ports. This conjugates the hidden adjacencies and fixes the common external couplings. The two physical current matrices are conjugate by this extension at every $s>0$. Their inverses are conjugate by the same matrix, which fixes every observed coordinate, so their full measured matrices agree. Section 2 gives equality at every heat age.
+
+Both graphs have the six triangle edges and the same completion edges. The cross blocks contribute nine and six edges, respectively. The common attachments connect the physical graphs, so their Betti numbers differ by three. Any smaller fixed set can be extended to a set of $k-3$ sensors and the common response restricted to the original set. Together with §3 this proves the fixed-sensor threshold $k-2$ for all-positive-frequency and all-positive-age data.
+
