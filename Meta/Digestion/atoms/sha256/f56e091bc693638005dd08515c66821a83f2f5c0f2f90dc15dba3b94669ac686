@@ -1,0 +1,17 @@
+**Proposition 39.4 (Negative quadratic lower test and positive physical deficit).** At $(r,R)=(2,16)$ with CAR, use the warm pinch and the common cold basis rotated from Gibbs by $U=\begin{pmatrix}45&-28\\28&45\end{pmatrix}/53$. In that basis let $P=\operatorname{diag}(a,b,c,d)$, where
+
+$$
+ a=\frac19(1/5)^3,\quad b=\frac19-a,\quad
+ c=\frac89(2/15)^3,\quad d=\frac89-c.
+$$
+
+Let $K_{03}=i\sqrt{ad}$, $K_{30}=\overline{K_{03}}$ and all other entries vanish. At $s=999/1000$ the density $\rho_s=P+sK$ is faithful. With the signed quadratic coefficient $g$ and pinching notation of (5)–(6), the following intervals hold.
+
+| Quantity | Certified interval |
+| --- | --- |
+| $W+g-\alpha H(1)$ | $[-0.0000200,-0.0000180]$ |
+| $W+s^2(g-\alpha H(1))$ | $[-0.0000184,-0.0000182]$ |
+| $W+s^2g-\alpha H(s)$ | $[-0.0000156,-0.0000154]$ |
+| Exact $F(\rho_s)$ | $[0.00109,0.00110]$ |
+| $C_R(P)$ | $[0.01311,0.01312]$ |
+| Exact $\Delta(\rho_s)$ | $[0.01420,0.01422]$ |

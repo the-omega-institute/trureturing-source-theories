@@ -1,0 +1,84 @@
+**Theorem 39.1 (All ranks on the cold occupation cuts).** For either exchange sign use the physical conventions in §39.1 and let $q=\langle0|\operatorname{Tr}_{\rm warm}\rho|0\rangle$. At $R=16$, for every $1\le r\le16$, every complex density with $0\le q\le1/23000$ or $7/15\le q\le1$ satisfies $\Delta(\rho)>1/100000$. This covers the entire joint fiber over each such physical marginal, including arbitrary marginal off-diagonal entries and all ranks. More generally at $1\le r\le R$ with $R\ge16$, every density with $q\ge47/100$ satisfies $\Delta(\rho)>\gamma_R/10$, and every density with $q\le 1/(6R^3)$ satisfies $\Delta(\rho)>\gamma_R/40$.
+
+**Proof.** Choose the cold pinch so $t=R$, and write $U=\|C\|_F^2$. For the compression estimate at a general $t$ let $S=\rho^{2/3}$. For a member $v$ of a compression eigenbasis of $S_{ii}$, the convexity of $x^{3/2}-(3/8)x^2$ on $[0,1]$ gives
+
+$$
+\langle v,S^{3/2}v\rangle-\langle v,Sv\rangle^{3/2}
+  \ge \frac38\big(\langle v,S^2v\rangle-\langle v,Sv\rangle^2\big).
+$$
+
+The difference on the right is the squared norm of the component of $Sv$ outside the plane. For the occupation projection, the squared Hilbert–Schmidt commutator norm is twice the squared norm of the off-diagonal block. The divided difference of $x^{3/2}$ in the eigenbasis of $S$ is bounded by $3/2$, giving $\|C\|_F\le(3/2)\|S_{01}\|_F$. Summing the spectral measure bound gives
+
+$$
+\operatorname{Tr}(S_{ii}^{3/2})\le m_i-U/6. \qquad (7)
+$$
+
+For $Y=\rho^{1/3}$, the spectral measure at an eigenvector of $Y_{ii}$ has a variable $X\in[0,1]$ of mean $y$. Then $\mathbb E[X^3]-y^3=\mathbb E[(X-y)^2(X+2y)]$. The variance of $X^3$ is at most $\mathbb E[(X^3-y^3)^2]\le3\mathbb E[(X-y)^2(X+2y)]$ since $(X^2+Xy+y^2)^2\le3(X+2y)$. This variance bounds the squared norm of the component of $\rho v$ outside the plane. Summing over the compression eigenbasis gives $\operatorname{Tr}(Y_{ii}^3)\le m_i-U/3$.
+
+The mixed traces of (2) are $\operatorname{Tr}(S_{00}Y_{11})$ and $\operatorname{Tr}(Y_{00}S_{11})$. Schatten Hölder bounds them by $(q-U/6)^{2/3}(1-q-U/3)^{1/3}$ and $(q-U/3)^{1/3}(1-q-U/6)^{2/3}$ respectively. Taking tangents of the concave weighted geometric means at the undiminished masses gives, for $0<q<1$,
+
+$$
+\begin{aligned}
+E_t(\rho)&\ge e_t(q)+K_t(q)U,\\
+e_t(q)&=\gamma_t(tq^{1/3}-(1-q)^{1/3})^2(tq^{1/3}+(1-q)^{1/3}),\\
+K_t(q)&=\frac{\gamma_t}{9}\big[t^2(\omega+\omega^{-2})+
+                         t(\omega^{-1}+\omega^2)\big],\quad
+\omega=((1-q)/q)^{1/3}. \qquad (8)
+\end{aligned}
+$$
+
+At $q=0,1$ the coherence vanishes and $E_t\ge e_t$ suffices. There are two entropy caps. Recording occupation in an orthogonal register by an isometry gives marginals $P$ and $\operatorname{diag}(q,1-q)$ with joint entropy that of $\rho$. Araki–Lieb gives $H\le h(q)$, where $h(q)=-q\log q-(1-q)\log(1-q)$. Also $\rho\le Q=P+\operatorname{diag}((CC^\ast)^{1/2},(C^\ast C)^{1/2})$. Indeed $Q-\rho$ has off-diagonal $-C$ and is positive by splitting into scalar two-by-two matrices in singular-vector bases. For a normalized block diagonal reference $Q/\operatorname{Tr}Q$, the relative entropy splits as $H$ plus the relative entropy from $P$ to that reference. Operator log monotonicity gives $D_{\rm rel}(\rho\Vert Q/\operatorname{Tr}Q)\le\log\operatorname{Tr}Q$, with continuity on the support at singularity. As $\|C\|_1\le\sqrt2\|C\|_F$,
+
+$$
+H\le \min\{h(q),\log(1+2\sqrt{2U})\}. \qquad (9)
+$$
+
+Substituting (8)–(9) into (4), with the spectator Jensen gain and conditional deficits nonnegative, gives
+
+$$
+\begin{aligned}
+\Delta &\ge f_R(q)+K_R(q)U+
+                \alpha\max\{0,h(q)-\log(1+2\sqrt{2U})\},\\
+f_R(q)&=e_R(q)-\alpha[\log(1+R^{-3})+3q\log R]. \qquad (10)
+\end{aligned}
+$$
+
+Here $U$ is the joint coherence of the cold pinch. At the two pure occupation endpoints (10) means $\Delta\ge f_R(q)$. The parity argument for the spectator Jensen gain applies to either sign.
+
+For $R\ge16$ and $7/15\le q\le13/25$, put $U_0=123/1000$. The replay gives $h(q)\ge h(7/15)>\log(1+2\sqrt{2U_0})$. The derivative of $b(U)=\log(1+2\sqrt{2U})$ is at least $2$ when $0<U\le1/8$. Thus $h(q)-b(U)\ge2(U_0-U)$ when $0\le U\le U_0$. Here $19/20\le\omega\le21/20$, so $K_R/\gamma_R\le(R^2+R)/3$. Differentiation and the value at 16 give $\log R\le(11/60)R$ for $R\ge16$, and $(R^2-1)/(R^2+R+1)>9/10$. The coefficient formula gives $\alpha/\gamma_R\ge(18/11)R^2$ and therefore $2\alpha\ge K_R$. For $U\le U_0$ the two nonnegative terms after $f_R$ in (10) cost at least $K_R U_0$ in total, and for $U\ge U_0$ the energy term alone gives this lower bound.
+
+At $R=16$, $e_R$ is affine minus positive multiples of the two concave weighted geometric means, hence convex. It has its zero minimum at $1/4097$ and the subtracted field has positive slope. Thus $f_R$ is decreasing through the first cut and the replay gives $f_R(1/23000)>0.000011$. On the upper side $f_R(7/15)>f_R(2/5)$, so convexity gives monotonic increase from $7/15$. For $q\ge51/100$ use $f_R(51/100)>0.00047$. For $7/15\le q\le51/100$ the replay gives $f_R>-0.00388$ and $K_R>0.03256$. For the second bound, $\omega+\omega^{-2}$ decreases and $\omega^{-1}+\omega^2$ increases with $\omega$ on the relevant interval, so endpoints suffice. Thus $f_R+K_R U_0>1/100000$ there. All these scalar comparisons are rational interval bounds.
+
+For arbitrary $R\ge16$, expansion of (10) gives
+
+$$
+\begin{aligned}
+f_R(q)/\gamma_R&=c_R+R^2q(1-\omega)+Rq(1-\omega^2)
+                     -qR(4R+2)/(R^2+R+1),\\
+c_R&=1-(\alpha/\gamma_R)\log(1+R^{-3})>22/25. \qquad (10a)
+\end{aligned}
+$$
+
+The constant bound uses $\alpha\le\alpha(16)<13/50$ and $\log(1+R^{-3})\le R^{-3}$. Also $R(4R+2)/(R^2+R+1)<4$. For $q\ge13/25$, use $\omega\le39/40$ and $(4R+2)/R^3\le33/2048$. Since $1/40-33/2048>1/125$, (10a) gives $f_R(q)>\gamma_R R^2 q/125>\gamma_R/10$, including $q=1$.
+
+On $47/100\le q\le1/2$, $1\le\omega\le25/24$. The bound $K_R/\gamma_R\ge[R^2(25/24+(24/25)^2)+2R]/9$ follows from (8). Subtract the upper cost $28/25+R^2/48+R[(25/24)^2-1]/2$ from this lower bound times $U_0$. The resulting quadratic has positive leading coefficient and derivative $1767339/10000000$ at $R=16$, where its value is $968963/5625000>1/10$. On $1/2\le q\le13/25$, use $f_R/\gamma_R\ge-4/3$ and $K_R U_0/\gamma_R\ge (19/20)R^2 U_0/9$. Their sum is at least $1244/625$ and increases in $R$. These comparisons prove the high occupation cut.
+
+For the remaining lower cut set $q_0=1/(6R^3)$. Convex $e_R$ attains its minimum at $1/(1+R^3)>q_0$, so $f_R$ decreases on $[0,q_0]$. At $q_0$ one has $0.550<Rq_0^{1/3}<0.551$ and $(1-q_0)^{1/3}>0.9999$. For the two subtracted fields use $\alpha\le13/50$, $\log(1+R^{-3})\le R^{-3}$ and $3\alpha\log R\le9/4$. Their sum divided by $\gamma_R$ is at most $(26/225+1/6)(1+R^{-3})$. Consequently
+
+$$
+f_R(q_0)/\gamma_R\ge
+ (0.9999-0.551)^2(0.9999+0.550)-(26/225+1/6)(1+16^{-3})
+ =\frac{540559804447}{18000000000000}>\frac1{40}.
+$$
+
+This proves all the claimed bounds. [Rational replay][wu39-replay]
+
+At $q=1/2$ every cold marginal with diagonal $(1/2,1/2)$ and off-diagonal $z$ with $|z|\le1/2$ is allowed. For a faithful CAR example at $(2,16)$ conjugate $\operatorname{diag}(1,9,40,50)/100$ by $V\otimes U$, where
+
+$$
+ V=\frac15\begin{pmatrix}\sqrt{24}&-1\\1&\sqrt{24}\end{pmatrix},
+ \qquad U=\frac1{\sqrt2}\begin{pmatrix}1&i\\ i&1\end{pmatrix}.
+$$
+
+Its cold off-diagonal is $9i/100$, its warm empty occupation is $33/250$, and both occupation coherences are present. The spectrum is simple, with normalized middle cube gap $31/50$. This exceeds the $1/500$ cone cutoff of Theorem 36.1. Its general bound (36.2) also fails to certify this example. At $(2,16)$ and $B\ge16$, the positive term is $\mu<54/16^7$, and the cost is at least $9/2$ times the normalized gap. The smaller middle root divided by the largest is $(9/50)^{1/3}<999/1000$, the lower edge in (34.16) of Theorem 34.3 in §34.4. [Pinned §§34–36][wu39-prior]
+

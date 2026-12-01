@@ -1,0 +1,24 @@
+**Proposition 39.4 (Negative quadratic lower test and positive physical deficit).** At $(r,R)=(2,16)$ with CAR, use the warm pinch and the common cold basis rotated from Gibbs by $U=\begin{pmatrix}45&-28\\28&45\end{pmatrix}/53$. In that basis let $P=\operatorname{diag}(a,b,c,d)$, where
+
+$$
+ a=\frac19(1/5)^3,\quad b=\frac19-a,\quad
+ c=\frac89(2/15)^3,\quad d=\frac89-c.
+$$
+
+Let $K_{03}=i\sqrt{ad}$, $K_{30}=\overline{K_{03}}$ and all other entries vanish. At $s=999/1000$ the density $\rho_s=P+sK$ is faithful. With the signed quadratic coefficient $g$ and pinching notation of (5)–(6), the following intervals hold.
+
+| Quantity | Certified interval |
+| --- | --- |
+| $W+g-\alpha H(1)$ | $[-0.0000200,-0.0000180]$ |
+| $W+s^2(g-\alpha H(1))$ | $[-0.0000184,-0.0000182]$ |
+| $W+s^2g-\alpha H(s)$ | $[-0.0000156,-0.0000154]$ |
+| Exact $F(\rho_s)$ | $[0.00109,0.00110]$ |
+| $C_R(P)$ | $[0.01311,0.01312]$ |
+| Exact $\Delta(\rho_s)$ | $[0.01420,0.01422]$ |
+
+**Proof.** The determinant on the moving plane is $ad(1-s^2)>0$ for $0<s<1$, and $b,c>0$. The least mass at the stated amplitude lies strictly between $0.00000177511$ and $0.00000177512$. The warm occupation is exactly $1/9$ so $k_2=0$ and $W=E_2(P)$. The cold marginal is independent of $s$ and has empty occupation in $(0.28,0.29)$ and off-diagonal magnitude above $0.44$. To recover physical coordinates conjugate by $I\otimes U$. In the common rotated basis the warm jump is $e\otimes I$ and the cold jump is $\operatorname{diag}(U^\ast e U,-U^\ast e U)$.
+
+The two moving masses are $(a+d\pm L_s)/2$ with $L_s=\sqrt{(d-a)^2+4s^2ad}$. The imaginary rotation on the moving plane has squared amplitude $m_s=(1-(d-a)/L_s)/2$. Each jump entry with one index in the plane mixes a real entry with a purely imaginary multiple of a real entry. Its squared modulus interpolates the original and simultaneously swapped squared entries. The warm compression to that plane vanishes and the signed cold compression is the scalar $(45)(28)/53^2$ times the identity. This gives the same interpolation for entries with both indices in the plane. The speeds in $s^2$ at zero for the masses are $(-ad/(d-a),0,0,ad/(d-a))$ and for the mixing weight the speed is $ad/(d-a)^2$. Differentiating (1) gives $g$. The replay computes the energy separately at $s=999/1000$ using the exact rotated spectrum and weights. At the endpoint $H(1)=\phi(\operatorname{diag}(a+d,b,c,0))-\phi(P)$, which agrees with the diagonal contraction bound in (5) on this one edge.
+
+The independent audit also computed the trace of the ambient physical generator at 125 decimal digits, without the interpolation. For $Y=\rho_s^{1/3}=Y_0+sY_1+s^2Y_2+\cdots$ in the pinched basis with $Y_0=\operatorname{diag}(x_i)$, let $D_{ij}=x_i^2+x_ix_j+x_j^2$. The cube identity gives $(Y_1)_{ij}=K_{ij}/D_{ij}$ and $(Y_2)_{ij}=-\sum_k(x_i+x_k+x_j)(Y_1)_{ik}(Y_1)_{kj}/D_{ij}$. The coefficient of $s^2$ in the physical trace after conjugation gives $g\approx0.001425833930677033$. It reproduces the six replay intervals. The audit's exact endpoint comparisons give $W+C_R(P)+g-\alpha H(1)>0.01309$. The nonlinear energy gain beyond $s^2g$ and the conditional cold deficits are both positive. With the commuting sign on the same coordinates, the audit obtains $g\approx0.001521230816337441$ and a positive exact-entropy quadratic test. [Rational replay][wu39-replay]
+
