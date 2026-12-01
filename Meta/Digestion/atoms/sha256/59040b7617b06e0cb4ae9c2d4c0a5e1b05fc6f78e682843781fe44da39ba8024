@@ -1,0 +1,56 @@
+## 8. Confirmed local states and sources for Theorem 7.1
+
+The potential-system verifier of Theorem 3 tracks the known-total row and the exact remaining physical capacities. Its equations use additions and unit signs, so the same checks apply to nonunit reply differences. The cap 15 states are the seven ordinary states checked by `verify_ordinary`. A second-copy repeat flag followed by one more read creates additional states. The check below uses Theorem 3's verifier to cover those states, including every equality class of the confirmation reply, both possible first-sum conditions, and the late flags. A terminal state imposes one value of the target difference on every feasible family. The budgets count all probes already taken on that row.
+
+~~~python
+def verify_confirmed():
+    balanced = (0, 1, 2, 3, 0, 2, 3, 1, 0, 3)
+    schedules = (
+        (SCREEN, range(5, 11), (14, 32)),
+        (balanced, range(5, 11), (14, 32)),
+        (SCREEN + (1, 2), (11, 12), (2, 4)),
+    )
+    budget, cap = 3, 12
+
+    def split(state, kind):
+        remaining, families, fresh, unequal = state
+        options = branches(families, kind, fresh, unequal, budget)
+        assert options is not None
+        remaining = consume(remaining, kind)
+        return [(value, (remaining, *child)) for value, child in options]
+
+    for order, flag_lengths, expected_counts in schedules:
+        for wrong_sum, expected_count in zip((False, True), expected_counts):
+            state = start(budget, 0)
+            checked = 0
+            for length, kind in enumerate(order[3:], 4):
+                options = split(state, kind)
+                expected = ()
+                if wrong_sum and kind == 3:
+                    expected = None if length == 4 else (1,)
+                state = next(child for value, child in options if value == expected)
+                if length not in flag_lengths:
+                    continue
+                for value, child in options:
+                    if value == expected or not child[1]:
+                        continue
+                    if order[:length].count(kind) == 2:
+                        completions = split(child, kind)
+                        prefix_length = length + 1
+                    else:
+                        completions = [(value, child)]
+                        prefix_length = length
+                    for _, confirmed in completions:
+                        remaining, families, fresh, unequal = confirmed
+                        policy = strategy(remaining, cap - prefix_length,
+                                          families, fresh, unequal, budget)
+                        assert policy is not None
+                        checked += 1
+            assert checked == expected_count
+    print('98 confirmed cap-12 states using horizontal probes only')
+
+verify_confirmed()
+~~~
+
+The reserved-row schedule and the five-row support analysis are from the December 1, 2026 research proof `smith-double-triangle-screen-20261201/proof.txt` (SHA-256 `035ead9375303b64f52b9d9a9d92e8e7873f66f012601e504211103dc6cb3e4a`). The triangle policy and confirmed-state enumeration develop the November 26 research packet `mask-bare-triangle-four-error-exact` (proof SHA-256 `350c4f16a10639b0dc435a0d1ec845499c708ae4b905d9fb301207e8f248dcb2`). The cap-13 rule and the lower witnesses come from Theorem 3. The December 1 independent audit replayed the 105 ordinary and confirmed symbolic starting states and the signed triangle policy. Its separate exact checks over $\mathbb Z/9$ used both unit and nonunit differences. The general cap is a proof result. The scope here is the scalar readout on the five-edge bare source, with finite residue enumeration for candidate tests.
+

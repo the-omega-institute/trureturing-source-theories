@@ -1,0 +1,4 @@
+## 7. Exact adaptive cap on the bare pair of triangles
+
+This addition to Theorem 3 treats the source with $r_1=r_2=2$ and no attached edges. Section 8 gives the extra local certificate used in the proof. [PR #136](https://github.com/the-omega-institute/trureturing-source-theories/pull/136)
+
