@@ -1,0 +1,47 @@
+**Theorem 26.1 (Physical bracketing and strict-converse examples).** There are two sequences on the connected Jacobi collar of §2 with a common bond deletion in the two inputs and the reference and ordinary Petz recovery computed from the cut reference. The initial angles move already in the uncut observations. In each case the measured offsets are exactly $(0,0)$ and $(M,M)$ in rows 1 and 2 after multiplication by $n$, and the four true offsets are $(L_{11},L_{12})$ and $(M+L_{21},M+L_{22})$, with the losses in (87). In both examples $\sqrt m\,\kappa_m^2$ has a finite positive limit, the nulls eventually fail to commute, every null-to-recovered separation is of order $m^{-1/4}$, and deleting either alternative strictly increases the exponent at order $\sqrt m$. For recovered and null rescaled angles $(-1,1)$ and $(-1/3,1/3)$ the exact law (79) holds. The second example has recovered angles $(0,1)$ and both null angles above 2, with $C_1>0$ and row 1 binding in the two-score law at every level. Then (85) gives the strict limsup upper bound at every fixed $0<\epsilon<1$.
+
+*Proof.* Take the fixed half-line reference of §2 with zero onsite fields, hopping $t$ except for $s$ on bond $(4,5)$, and $0<s<t$ small in the order prescribed by Proposition 2.1. The erased site is 1 and the observation is on sites 1 and 2. The six-variable collar inverse uses four onsite fields and two bond perturbations to prescribe the observed Gibbs and recovered symbols by the *same* input perturbation for each label. Choose $p_+$ near the reference and both positive tied shifts small enough that the two tie pairs lie in the regular inverse chart. All hoppings are positive before deletion.
+
+Delete the same bond $(N_m,N_m+1)$ in both inputs and the reference. The full collar $C^1$ cutoff estimate in Proposition 13.1 and §17 includes the off-diagonal directions. Choose $N_m$ a sufficiently large multiple of $\log m$ to give a cut-to-uncut $C^1$ error $O(m^{-2})$ on fixed small compact parameter balls. If $D=f(H_0^{\rm cut})$, $C=f(H_{\rm input}^{\rm cut})$, $E$ includes the retained sites, and $g_{\rm P}(x)=\sqrt{x(1-x)}$, the ordinary recovered covariance is
+
+$$
+A=g_{\rm P}(D)E\,g_{\rm P}(E^\dagger D E)^{-1},
+\qquad R=D+A E^\dagger(C-D)E A^\dagger .
+$$
+
+The two reference factors use the cut reference. The observed two-mode symbol $K$ gives scalar Fock weights $\det(I-K),\det K$ and one-particle block $K-\det(K)I$, whose eigenvectors are those of $K$. [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7)
+
+At each tie the uncut derivative is invertible. Preconditioning the cut equation by that inverse gives a contraction on a fixed small ball for targets in a smaller ball, by continuity and the $C^1$ bound. The cut and uncut inverse images of such targets differ by $O(m^{-2})$. Shrink the chart to retain positive hoppings and a fixed faithful density bound. Thus the prescribed cut observations below determine exact physical inputs. Their uncut observations differ by $O(m^{-2})$ from the cut targets.
+
+In the moving eigenbases keep null 1 at the covariance spectrum $K(p)$ and use orbital means $p+z$ for null 2, where here $z$ is a vector of two mean adjustments. Use $q_j(x_j)$ for the alternative orbital means along the two tied logit directions. Rotate the associated high orbitals by $h a_i$ and $h b_j$ exactly in the cut targets. For the measured entropies $\mu_{ij}$ of the fixed-orbital occupation laws, impose
+
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n,\qquad j=1,2.
+\tag{86}
+$$
+
+In variables $(x_1,x_2,z_+,z_-)$ the Jacobian at $(a,b,0,0)$ and $h=0$ is (48), with determinant $I'_1(a)I'_2(b)ab>0$. The derivatives $I'_j$ are positive by strict convexity of the Bernoulli log-partition function along the positive shifts. Fixed orbital probabilities are analytic and even in each angle, using the invariant sector determinants and the squared sine of the rotations. The inverse function theorem solves (86) with spectral parameters changing by $O(h^2)$ for fixed $M$. Imposing the four equations on $U_{ij}$ instead would use the same Jacobian and evenness under simultaneous angle reversal.
+
+Write $g=\log(\alpha/\beta)$ and let $g'_j=\log(\alpha'_j/\beta'_j)$ in the limiting formula, with $\Delta'_j=\alpha'_j-\beta'_j$. Then
+
+$$
+L_{ij}=\lim_m n(U_{ij}-\mu_{ij})
+=\Delta g'_j(a_i-b_j)^2+\Delta(g-g'_j)a_i^2
+    -\Delta'_j(\alpha/\alpha'_j-\beta/\beta'_j)b_j^2.
+\tag{87}
+$$
+
+Pinching moves the null high and low masses by $(-1,+1)\Delta_i\sin^2(h a_i)$ and the corresponding recovered masses by $(-1,+1)$ times their moving gap times $\sin^2(h b_j)$. The scalar weights are invariant. Taylor expansion of the classical entropy at the moving eigenvalue lists, together with (77), gives (87). The faithful bound controls the remainders and data processing gives $L_{ij}\ge0$. Thus the four true offsets are $D_{1j}=L_{1j}$ and $D_{2j}=M+L_{2j}$. Taking $M>1+\max_j L_{1j}$ makes row 1 strictly least in both columns and binding for $F_D$ at all levels.
+
+For bracketing take $(b_1,b_2)=(-1,1)$ and $(a_1,a_2)=(-1/3,1/3)$. The recovered separation is $2h$ and Theorem 24.1 applies. For strictness take $(b_1,b_2)=(0,1)$. Here $g'_1=g-a$ and $g'_2=g$ at the tie because the log ratio is the high occupation logit minus the low occupation logit. Choose $0<a<g$. Then $u_2>u_1>0$ and $w>w_0$ since $\sinh(u)/u$ is strictly increasing for $u>0$. Put $J=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H$ and take
+
+$$
+a_1=2+\frac{1+|J|}{4H(w-w_0)},\qquad a_2=a_1+1 .
+$$
+
+This gives $C_1=\Delta[4H(w-w_0)a_1+J]>0$ in (84), so Theorem 25.1 applies at every fixed error level. The recovered separation is $h$. All four null-to-recovered differences have nonzero coefficients in both examples. The two nondegenerate null blocks have distinct high orbitals at small nonzero angles and hence have a nonzero commutator eventually. By the norm convention (45), $n\kappa_m^2$ tends to the maximum of the four numbers $(\Delta a_i)^2$ and $(\Delta'_j b_j)^2$, a finite positive constant. The uncut observations have the same leading angles since their distance from the cut targets is $O(m^{-2})$.
+
+For the experiment retaining only alternative $j$, the order-$n$ coefficient is $B_j=\min_i D_{ij}+\sqrt{\Sigma_{jj}}\Phi^{-1}(\epsilon)$. This follows from the one-score form of §23 and the spectral projection in (80) for the single $K_j$ on blocks with $Y_{ij}\ge L+zn$. Its rejection vanishes there by (76), and the two null branches commute blockwise since they use the same $K_j$. The spin rank, repeated-top-eigenvalue bound and exponential slack control the alternative cost of the union. At $B_j$, row 1 rejects on coordinate $j$ with probability $\epsilon$. An open rectangle where $j$ accepts and the other coordinate rejects has positive probability by (74). Thus $B_j>x_*$. The two-score converse bounds the compound coefficient from above by $x_*$ even in the strict example. For a finite lower bound, use the fixed-orbital PVM and accept the union over the two null labels of their simultaneous classical log likelihood inequalities at threshold $L+\log 2$. Each branch costs at most $e^{-L}/2$ under either alternative by change of measure. The bounded triangular-array CLT at the exact means (86) gives crossing $x_0=x_\epsilon((0,0))$ for this rule. It follows that the liminf of the order-$n$ exponent gain upon retaining only $j$ is at least $B_j-x_*>0$ and its limsup is at most $B_j-x_0<\infty$, for both $j$.
+
+For the particular cutoff-induced subsequences of §§16–17, the high eigenprojection of the real $2\times2$ block gives $a_i=\sqrt\gamma\,r_i/\Delta$ and $b_j=\sqrt\gamma\,s_j/\Delta'_j$ in their signed coherence convention. Equation (87) then reduces to (50). Where the recovered coefficients are distinct, (79) applies if their ordering brackets both nulls, and (84)–(85) give the sign criterion on a binding row. The existing construction guarantees a nonzero entry among the four normalized coherences. The required recovered ordering and the sign criterion evaluated on those deletion-only subsequences remain open.
+

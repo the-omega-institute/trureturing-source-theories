@@ -1,0 +1,58 @@
+## 23. Critical relative angles in the common spin blocks
+
+At relative angles of order $m^{-1/4}$, closed bracketing by the two recovered high orbitals gives an exact Gaussian crossing attained by one level-$\epsilon$ collective projection. A geometric-mean comparison strictly lowers the limsup bound in a nonbracketing example. Both examples use the connected Jacobi collar with prescribed moving initial angles, all four finite Umegaki offsets and two operationally active alternatives. The bracketing and sign criteria apply conditionally to the deletion-only subsequences of §§16–17. Their specialization to those subsequences and the exact nonbracketing optimum remain open. [Theory #173, §§16–22](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L700)
+
+Write $n=\sqrt m$ and $h=m^{-1/4}$. In this append use the real orbital basis $(u_-,u_+)$, with the common limiting high orbital first. The null $\rho_i$ and its ordinary Petz alternative $\sigma_i$ each consist of positive vacuum and double-occupation masses and a positive one-particle block. Write $A_i,B_j$ for the moving null and alternative one-particle blocks, $g_i,g'_j$ for their log high-to-low eigenvalue ratios, and $e_i,f_j$ for their high unit vectors. The limiting eigenvalues are $\alpha>\beta>0$ for the nulls and $\alpha'_j>\beta'_j>0$ for the alternatives. Put $\Delta=\alpha-\beta$ and let $\Delta_i$ be the moving null gap in eigenvalues. Fix the signs of the high vectors near the first orbital. Their signed angles $\theta_i,\phi_j$ satisfy
+
+$$
+\theta_i/h\longrightarrow a_i,\qquad
+\phi_j/h\longrightarrow b_j,\qquad b_1\ne b_2 .
+\tag{73}
+$$
+
+Thus $1-|\langle f_1,f_2\rangle|^2\sim (b_1-b_2)^2/n$. All these angles refer to the actual tested states. Assume the four offsets $D_{ij}=\lim_m n(U_{ij}-I)$ are finite for $U_{ij}=D(\rho_i\|\sigma_j)$. At the positive tie of §2 the null has independent occupation means $p_+<1/2$ and $p_-=1-p_+$. The two recovered logit shifts in $(+,-)$ order are $a(1,0)$ and $b(1,1)$, with $a,b>0$ yielding the same entropy $I>0$. Let $Z$ have law $N(0,\Sigma)$ with
+
+$$
+\Sigma=p_+(1-p_+)\begin{pmatrix}a^2&ab\\ ab&2b^2\end{pmatrix}.
+\tag{74}
+$$
+
+As in §19, $\pi_m(L)$ is the least worst null rejection subject to each actual alternative acceptance being at most $e^{-L}$, and $H_m^{\rm cut}(\epsilon)$ is the optimal exponent at worst null rejection at most $\epsilon$. Compactness of the finite-row effects gives $H_m^{\rm cut}(\epsilon)\ge L$ exactly when $\pi_m(L)\le\epsilon$.
+
+Measure the pattern of vacuum, single and double occupation, then the common Schur–Weyl spin on the $l$ single slots as in (52). Write $l=d+2r$ for the block $B$ with spin $d/2$. Its spin space is $\operatorname{Sym}^d(\mathbb C^2)$ and its multiplicity is $v_B=\binom lr-\binom l{r-1}$, with $\binom l{-1}=0$. A one-particle matrix $M$ acts as $(\det M)^r\operatorname{Sym}^d M$ tensored with the multiplicity identity. The spin blocks have top eigenvalues $R_i(B)$ for the null and $S_j(B)$ for the alternative, including all scalar sector and determinant factors. Relative to $f_j$ the alternative spin block is $S_j(B)e^{-g'_j K_j}$, with $K_j$ the spin excitation observable. In its own basis the conditional null spin law of excitation $k$ is geometric with ratio $e^{-g_i}$ truncated to $0\le k\le d$. Its first two moments are uniformly bounded. Counting each pattern individually gives $\sum_B v_B R_i(B)\le1$. [Keyl–Werner, §II](https://arxiv.org/html/quant-ph/0102027)
+
+Put $t_{ij}=\sin^2(\theta_i-\phi_j)$ and define the score
+
+$$
+Y_{ij}(B)=\log(R_i(B)/S_j(B))+d g'_j t_{ij}.
+\tag{75}
+$$
+
+In the null's $k$-th number vector, the diagonal of $K_j$ is $dt_{ij}+(1-2t_{ij})k$. The two squared off-diagonal entries are $t_{ij}(1-t_{ij})(k+1)(d-k)$ and $t_{ij}(1-t_{ij})k(d-k+1)$. These are the matrix entries of the sum of the one-qubit low projections restricted to the symmetric tensor space. Taking the geometric expectation gives the uniform spectral moment bound
+
+$$
+\mathbb E_i[(K_j-dt_{ij})^2\mid B]\le C(1+dt_{ij}).
+\tag{76}
+$$
+
+It holds for any comparison spin block with a bounded positive limiting log gap and a high orbital at $O(h)$ from the null. Since $d\le m$ and $t_{ij}=O(1/n)$, the probability at distance at least $zn$ is $O_z(1/n)$ for each fixed $z>0$.
+
+Couple the block with the null eigen-orbital counts. The total high-minus-low count is $d-2k$ and has the marginal law of a sum of $m$ independent bounded eigenvalue-list observations of mean $\Delta_i$. Thus $d=m\Delta_i+O_P(n)$. Let $S_{ij}^{\rm eig}$ sum the log likelihood ratios of the two ordered lists $\lambda_i,\lambda'_j$ indexed by vacuum, double, high and low. Both sums for a fixed $i$ use the same counts. They satisfy $S_{ij}^{\rm eig}=\log(R_i/S_j)+(g'_j-g_i)k$. Evaluating the diagonal entries of $\log B_j$ in the null eigenbasis gives
+
+$$
+U_{ij}=D(\lambda_i\|\lambda'_j)+\Delta_i g'_j t_{ij}.
+\tag{77}
+$$
+
+The difference between $Y_{ij}-mU_{ij}$ and $S_{ij}^{\rm eig}-\mathbb E_i S_{ij}^{\rm eig}$ is $(d-m\Delta_i)g'_j t_{ij}-(g'_j-g_i)k=O_P(1)$. The bounded triangular-array central limit theorem therefore gives
+
+$$
+\big((Y_{i1}-mI)/n,(Y_{i2}-mI)/n\big)
+   \ \Rightarrow\ (Z_1+D_{i1},Z_2+D_{i2}).
+\tag{78}
+$$
+
+The limiting centered summands are $-a(X_+-p_+)$ and $-b(X_++X_--1)$. The determinant of (74) is $[p_+(1-p_+)]^2a^2b^2>0$.
+
+For the converse, allow a fixed finite list of $J$ cost bounds $e^{-L}$ on operators of the spin-block form above, including positive comparisons of trace below one. Given an arbitrary feasible effect $T$, compress it to $\sum_B E_B T E_B$ with $E_B$ the common central block projections. Every tested risk is exactly preserved because the tested operators, including the comparisons used below, commute with all $E_B$. For null $i$ call a block bad if $\min_j Y_{ij}(B)\le L-zn$ and assign one witnessing $j$ to it. In the full block let $P_B$ be the spectral projection of $g'_j(K_j-dt_{ij})$ onto $(-\infty,zn/2]$ tensored with the multiplicity identity. The discarded conditional null probability is $O_z(1/n)$ by (76). The comparison dominates $R_i(B)e^{-L+zn/2}P_B$. With the unnormalized null block $\widehat\rho_{i,B}=E_B\rho_i^{\otimes m}E_B$, one has $P_B\widehat\rho_{i,B}P_B\le R_i(B)P_B$. Thus summing $\operatorname{Tr}(T_B P_B\widehat\rho_{i,B}P_B)$ over the bad blocks costs at most $J e^{-zn/2}$ in total. The discarded trace sums to $O_z(1/n)$ because the full null weights sum to one. Split $\sqrt{T_B}\sqrt{\widehat\rho_{i,B}}$ by inserting $P_B+(I-P_B)$ between the factors. The Hilbert–Schmidt triangle inequality across bad blocks bounds the accepted mass there by $(\sqrt{J e^{-zn/2}}+\sqrt{O_z(1/n)})^2=o(1)$. The worst rejection is at least the largest bad-block probability over $i$, minus this error, uniformly over feasible effects. For the two actual alternatives this gives (61) by (78) and $z\downarrow0$.
+

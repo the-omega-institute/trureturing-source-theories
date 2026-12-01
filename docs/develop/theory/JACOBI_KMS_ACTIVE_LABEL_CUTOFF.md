@@ -1107,3 +1107,285 @@ The physical inverse, ordinary KMS-adjoint identification, cutoff estimates and 
 The research proof is *Two finite alternative offsets at critical Jacobi cutoff coherence* (`proof.txt`, SHA-256 `cacce9f5b125bc982c7899b9ebfcceea5f69a0eda35838b1850cdeeb0f204708`). The independent review is *Independent audit of the critical Jacobi cutoff example* (`audit.txt`, SHA-256 `3a13f12f2cc8be0f5e399ac384c0846589b14294d2f0239c5679bd0f68ce67db`). Its §§1–7 independently derive the physical calibration, the four entropy offsets and the two testing bounds. Its §8 reports finite auxiliary checks, and its §9 fixes the operator norm convention and the range of rows on which the constructed projection meets both error constraints.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Critical relative angles in the common spin blocks
+
+At relative angles of order $m^{-1/4}$, closed bracketing by the two recovered high orbitals gives an exact Gaussian crossing attained by one level-$\epsilon$ collective projection. A geometric-mean comparison strictly lowers the limsup bound in a nonbracketing example. Both examples use the connected Jacobi collar with prescribed moving initial angles, all four finite Umegaki offsets and two operationally active alternatives. The bracketing and sign criteria apply conditionally to the deletion-only subsequences of §§16–17. Their specialization to those subsequences and the exact nonbracketing optimum remain open. [Theory #173, §§16–22](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L700)
+
+Write $n=\sqrt m$ and $h=m^{-1/4}$. In this append use the real orbital basis $(u_-,u_+)$, with the common limiting high orbital first. The null $\rho_i$ and its ordinary Petz alternative $\sigma_i$ each consist of positive vacuum and double-occupation masses and a positive one-particle block. Write $A_i,B_j$ for the moving null and alternative one-particle blocks, $g_i,g'_j$ for their log high-to-low eigenvalue ratios, and $e_i,f_j$ for their high unit vectors. The limiting eigenvalues are $\alpha>\beta>0$ for the nulls and $\alpha'_j>\beta'_j>0$ for the alternatives. Put $\Delta=\alpha-\beta$ and let $\Delta_i$ be the moving null gap in eigenvalues. Fix the signs of the high vectors near the first orbital. Their signed angles $\theta_i,\phi_j$ satisfy
+
+$$
+\theta_i/h\longrightarrow a_i,\qquad
+\phi_j/h\longrightarrow b_j,\qquad b_1\ne b_2 .
+\tag{73}
+$$
+
+Thus $1-|\langle f_1,f_2\rangle|^2\sim (b_1-b_2)^2/n$. All these angles refer to the actual tested states. Assume the four offsets $D_{ij}=\lim_m n(U_{ij}-I)$ are finite for $U_{ij}=D(\rho_i\|\sigma_j)$. At the positive tie of §2 the null has independent occupation means $p_+<1/2$ and $p_-=1-p_+$. The two recovered logit shifts in $(+,-)$ order are $a(1,0)$ and $b(1,1)$, with $a,b>0$ yielding the same entropy $I>0$. Let $Z$ have law $N(0,\Sigma)$ with
+
+$$
+\Sigma=p_+(1-p_+)\begin{pmatrix}a^2&ab\\ ab&2b^2\end{pmatrix}.
+\tag{74}
+$$
+
+As in §19, $\pi_m(L)$ is the least worst null rejection subject to each actual alternative acceptance being at most $e^{-L}$, and $H_m^{\rm cut}(\epsilon)$ is the optimal exponent at worst null rejection at most $\epsilon$. Compactness of the finite-row effects gives $H_m^{\rm cut}(\epsilon)\ge L$ exactly when $\pi_m(L)\le\epsilon$.
+
+Measure the pattern of vacuum, single and double occupation, then the common Schur–Weyl spin on the $l$ single slots as in (52). Write $l=d+2r$ for the block $B$ with spin $d/2$. Its spin space is $\operatorname{Sym}^d(\mathbb C^2)$ and its multiplicity is $v_B=\binom lr-\binom l{r-1}$, with $\binom l{-1}=0$. A one-particle matrix $M$ acts as $(\det M)^r\operatorname{Sym}^d M$ tensored with the multiplicity identity. The spin blocks have top eigenvalues $R_i(B)$ for the null and $S_j(B)$ for the alternative, including all scalar sector and determinant factors. Relative to $f_j$ the alternative spin block is $S_j(B)e^{-g'_j K_j}$, with $K_j$ the spin excitation observable. In its own basis the conditional null spin law of excitation $k$ is geometric with ratio $e^{-g_i}$ truncated to $0\le k\le d$. Its first two moments are uniformly bounded. Counting each pattern individually gives $\sum_B v_B R_i(B)\le1$. [Keyl–Werner, §II](https://arxiv.org/html/quant-ph/0102027)
+
+Put $t_{ij}=\sin^2(\theta_i-\phi_j)$ and define the score
+
+$$
+Y_{ij}(B)=\log(R_i(B)/S_j(B))+d g'_j t_{ij}.
+\tag{75}
+$$
+
+In the null's $k$-th number vector, the diagonal of $K_j$ is $dt_{ij}+(1-2t_{ij})k$. The two squared off-diagonal entries are $t_{ij}(1-t_{ij})(k+1)(d-k)$ and $t_{ij}(1-t_{ij})k(d-k+1)$. These are the matrix entries of the sum of the one-qubit low projections restricted to the symmetric tensor space. Taking the geometric expectation gives the uniform spectral moment bound
+
+$$
+\mathbb E_i[(K_j-dt_{ij})^2\mid B]\le C(1+dt_{ij}).
+\tag{76}
+$$
+
+It holds for any comparison spin block with a bounded positive limiting log gap and a high orbital at $O(h)$ from the null. Since $d\le m$ and $t_{ij}=O(1/n)$, the probability at distance at least $zn$ is $O_z(1/n)$ for each fixed $z>0$.
+
+Couple the block with the null eigen-orbital counts. The total high-minus-low count is $d-2k$ and has the marginal law of a sum of $m$ independent bounded eigenvalue-list observations of mean $\Delta_i$. Thus $d=m\Delta_i+O_P(n)$. Let $S_{ij}^{\rm eig}$ sum the log likelihood ratios of the two ordered lists $\lambda_i,\lambda'_j$ indexed by vacuum, double, high and low. Both sums for a fixed $i$ use the same counts. They satisfy $S_{ij}^{\rm eig}=\log(R_i/S_j)+(g'_j-g_i)k$. Evaluating the diagonal entries of $\log B_j$ in the null eigenbasis gives
+
+$$
+U_{ij}=D(\lambda_i\|\lambda'_j)+\Delta_i g'_j t_{ij}.
+\tag{77}
+$$
+
+The difference between $Y_{ij}-mU_{ij}$ and $S_{ij}^{\rm eig}-\mathbb E_i S_{ij}^{\rm eig}$ is $(d-m\Delta_i)g'_j t_{ij}-(g'_j-g_i)k=O_P(1)$. The bounded triangular-array central limit theorem therefore gives
+
+$$
+\big((Y_{i1}-mI)/n,(Y_{i2}-mI)/n\big)
+   \ \Rightarrow\ (Z_1+D_{i1},Z_2+D_{i2}).
+\tag{78}
+$$
+
+The limiting centered summands are $-a(X_+-p_+)$ and $-b(X_++X_--1)$. The determinant of (74) is $[p_+(1-p_+)]^2a^2b^2>0$.
+
+For the converse, allow a fixed finite list of $J$ cost bounds $e^{-L}$ on operators of the spin-block form above, including positive comparisons of trace below one. Given an arbitrary feasible effect $T$, compress it to $\sum_B E_B T E_B$ with $E_B$ the common central block projections. Every tested risk is exactly preserved because the tested operators, including the comparisons used below, commute with all $E_B$. For null $i$ call a block bad if $\min_j Y_{ij}(B)\le L-zn$ and assign one witnessing $j$ to it. In the full block let $P_B$ be the spectral projection of $g'_j(K_j-dt_{ij})$ onto $(-\infty,zn/2]$ tensored with the multiplicity identity. The discarded conditional null probability is $O_z(1/n)$ by (76). The comparison dominates $R_i(B)e^{-L+zn/2}P_B$. With the unnormalized null block $\widehat\rho_{i,B}=E_B\rho_i^{\otimes m}E_B$, one has $P_B\widehat\rho_{i,B}P_B\le R_i(B)P_B$. Thus summing $\operatorname{Tr}(T_B P_B\widehat\rho_{i,B}P_B)$ over the bad blocks costs at most $J e^{-zn/2}$ in total. The discarded trace sums to $O_z(1/n)$ because the full null weights sum to one. Split $\sqrt{T_B}\sqrt{\widehat\rho_{i,B}}$ by inserting $P_B+(I-P_B)$ between the factors. The Hilbert–Schmidt triangle inequality across bad blocks bounds the accepted mass there by $(\sqrt{J e^{-zn/2}}+\sqrt{O_z(1/n)})^2=o(1)$. The worst rejection is at least the largest bad-block probability over $i$, minus this error, uniformly over feasible effects. For the two actual alternatives this gives (61) by (78) and $z\downarrow0$.
+
+## 24. A collective PVM when the recovered angles bracket the nulls
+
+**Theorem 24.1 (Exact critical-angle crossing under closed bracketing).** Assume (73), the positive tie and the four finite offsets of §23. If each $a_i$ belongs to the closed interval with endpoints $b_1,b_2$, then for all real $x$ and $0<\epsilon<1$,
+
+$$
+\begin{aligned}
+\pi_m(mI+nx)&\longrightarrow F_D(x)
+   :=\max_i\Pr[\min_j(Z_j+D_{ij})<x],\\
+H_m^{\rm cut}(\epsilon)&=mI+n x_*+o(n),
+\qquad x_*=\min_i x_\epsilon(D_i),
+\end{aligned}
+\tag{79}
+$$
+
+where $x_\epsilon(c)$ is the $\epsilon$-quantile of $\min_j(Z_j+c_j)$. The projections below specify one sequence of two-outcome PVMs achieving this exponent at level $\epsilon$.
+
+*Proof.* Fix $z>0$ and $L=mI+nx$. Use the branch for null $i$ only on blocks with both $Y_{ij}\ge L+zn$. In such a block define
+
+$$
+\begin{aligned}
+k_j&=\max\left(0,\left\lceil
+       \frac{L+zn/2-\log(R_i(B)/S_j(B))}{g'_j}\right\rceil\right),\\
+Q_j&=\mathbf 1_{\{K_j<k_j\}},\qquad
+P_{i,B}=I-\operatorname{proj}\big(\operatorname{ran}Q_1+\operatorname{ran}Q_2\big).
+\end{aligned}
+\tag{80}
+$$
+
+Elsewhere use $P_{i,B}=0$. The used projection is supported in $K_j\ge k_j$ for each $j$, so its cost against that spin block is at most $(d+1)R_i(B)e^{-L-zn/2}$. The same holds at a zero cutoff since the unrounded cutoff is nonpositive. Summing with multiplicities gives cost at most $(m+1)e^{-L-zn/2}$ for each branch under either alternative.
+
+Let $\operatorname{dist}(u,v)=\arccos|\langle u,v\rangle|$ on the complex projective line and $\ell_j=\operatorname{dist}(e_i,f_j)\le Ch$. If $Q_j\ne0$, then $\lceil y\rceil-1<y$ and the good-block inequality give $k_j-1<d\sin^2\ell_j-zn/(2g'_j)$, so $\ell_j\ge c_z h>0$ by $d\le m$ and a uniform bound $g_{\max}$ on the gaps. Fix $\eta>0$ with $\eta<c_z/2$ and $2C\eta<z/(4g_{\max})$. Give each nonzero $Q_j$ a cap of radius $\ell_j-\eta h$ around $f_j$. Its boundary mean satisfies
+
+$$
+d\sin^2(\ell_j-\eta h)-(k_j-1)\ge zn/(4g_{\max}),
+\qquad d\sin^2(\ell_j-\eta h)\le C^2n.
+$$
+
+Here the change in mean is at most $2C\eta n$ by the sine-square derivative bound. For a unit $u$, the excitation law of the coherent vector $u^{\otimes d}$ is binomial with probability $\sin^2\operatorname{dist}(u,f_j)$. Outside the cap it stochastically dominates the boundary law. The binomial lower tail satisfies $\Pr[X\le\mu-v]\le e^{-v^2/(2\mu)}$ by exponential Markov and $e^{-s}-1+s\le s^2/2$ for $s\ge0$. Thus uniformly outside the cap,
+
+$$
+\|Q_j u^{\otimes d}\|^2\le e^{-cn}
+\tag{81}
+$$
+
+for some $c>0$ depending on $z$ and the angle bound.
+
+Closed bracketing in (73), including its endpoints, gives $\ell_1+\ell_2-\operatorname{dist}(f_1,f_2)=o(h)$ for the small real angles. The sum of the two cap radii is strictly below their center distance for large $m$. The triangle inequality makes the caps disjoint on the entire complex projective line. The invariant probability measure $\nu$ on that line gives $I_{\operatorname{Sym}^d}=(d+1)\int |u^{\otimes d}\rangle\langle u^{\otimes d}|\,d\nu(u)$ by irreducibility and trace. At each $u$ the product of the two projected coherent norms is at most $e^{-cn/2}$. Consequently $\delta_B=\|Q_1Q_2\|\le(m+1)e^{-cn/2}$ uniformly, with $\delta_B=0$ when a forbidden projection vanishes. The addition map $J(v,w)=v+w$ on the direct sum of their ranges has $J^\dagger J\ge(1-\delta_B)I$ and $JJ^\dagger=Q_1+Q_2$. Hence
+
+$$
+\operatorname{proj}(\operatorname{ran}Q_1+\operatorname{ran}Q_2)
+     \le (Q_1+Q_2)/(1-\delta_B).
+$$
+
+Each forbidden projection has conditional null mass $O_z(1/n)$ by (76) and the cutoff margin. This bounds the conditional rejection of $P_{i,B}$ uniformly on used blocks.
+
+Combine the two branches by taking the spin projection
+
+$$
+T_B=\mathbf 1_{[1/m,\infty)}(P_{1,B}+P_{2,B})
+\tag{82}
+$$
+
+tensored with the multiplicity identity. Accept on the direct sum of these projections and reject on its complement. Because $T_B\le m(P_{1,B}+P_{2,B})$, the total cost against each alternative is at most $2m(m+1)e^{-L-zn/2}\le e^{-L}$ for large $m$. For $Q=I-T_B$ one has $\|QP_{i,B}\|^2=\|QP_{i,B}Q\|\le\|Q(P_{1,B}+P_{2,B})Q\|\le 1/m$. For the conditional null spin density $\xi$, splitting $Q\sqrt{\xi}$ with $P_{i,B}$ and its complement bounds the square root of its rejection by $m^{-1/2}+\sqrt{\operatorname{Tr}\xi(I-P_{i,B})}$. This tends to zero uniformly on the blocks used for $i$.
+
+The direct bound from (78) is $F_D(x+z)$ in the limit superior and §23 gives the lower bound $F_D(x-z)$ in the limit inferior. At $z\downarrow0$, continuity gives (79) at every $x$, including the crossing. The Gaussian has positive density, so each row CDF and their maximum have a unique strict crossing at each level between zero and one. The feasibility equivalence in §23 gives the exponent.
+
+For one specified sequence at the actual level $\epsilon$, at row $m$ form (80)–(82) for integers $1\le q\le m$ with $z=1/q$ and $x=x_*-2/q$. Use the largest $q$ for which both actual costs are at most $e^{-mI-nx}$ and the worst actual null rejection is at most $\epsilon$, evaluated by the block traces. Use the identity with threshold zero if the list is empty. For each fixed $q$, the costs have exponential slack and the limiting upper rejection bound is $F_D(x_*-1/q)<\epsilon$. Thus the selected $q$ tends to infinity and the PVMs attain (79). This feasibility argument uses relaxed finite-row thresholds tending to $x_*$ on the normalized scale.
+
+## 25. A stronger converse from the geometric mean
+
+Put $G=\sigma_1\#\sigma_2$, using the positive operator mean $X\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}$. It respects direct sums and tensors by functional calculus. The scalar inequality $(I+C)/2\ge C^{1/2}$ for $C\ge0$ gives $G^{\otimes m}=\sigma_1^{\otimes m}\#\sigma_2^{\otimes m}\le(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$. Every feasible effect therefore has $G^{\otimes m}$ cost at most $e^{-L}$. Use $G$ at its actual trace. If $G$ were divided by $c=\operatorname{Tr}G$, its block score and the threshold would both shift by $m\log c$. The scalar Fock masses of $G$ are the geometric means of the scalar masses and its one-particle block is $G_o=B_1\#B_2$. [Mosonyi–Szilágyi–Weiner, §IV.A, (IV.95)–(IV.97) and Lemma IV.1](https://arxiv.org/html/2011.04645v2#S4.SS1)
+
+Set $\ell_i=\langle e_i,(\log G_o-(\log B_1+\log B_2)/2)e_i\rangle$. For the score $Y_{i*}$ of $G$ one has the exact identity
+
+$$
+Y_{i*}(B)=(Y_{i1}(B)+Y_{i2}(B))/2-d\ell_i.
+\tag{83}
+$$
+
+Indeed the comparison term subtracted from $\log R_i$ is the sum of the scalar-sector logs, $r$ times the log determinant of the one-particle block, and $d$ times the null high-orbital expectation of its log. Both the scalar logs and the log determinant average exactly under the geometric mean.
+
+Use the limiting values $u_j=\lim g'_j/2$, $H=(u_1+u_2)/2$, $w=\sinh(u_2)/(\sinh(u_1)+\sinh(u_2))$ and $w_0=u_2/(u_1+u_2)$. Write $s_i=a_i-b_1$ and $v=b_2-b_1$. Define
+
+$$
+C_i=\Delta\left[
+  4H(w-w_0)s_i v
+  +\big(2H(w_0-w^2)-2w(1-w)\sinh H\cosh H\big)v^2
+  \right].
+\tag{84}
+$$
+
+**Theorem 25.1 (Three-score critical-angle converse).** Under the hypotheses of §23, set $W_{ij}=Z_j+D_{ij}$. For every real $x$,
+
+$$
+\liminf_m\pi_m(mI+nx)\ \ge\
+F_3(x):=\max_i\Pr\left[\min\left(W_{i1},W_{i2},
+                 (W_{i1}+W_{i2})/2-C_i\right)<x\right].
+\tag{85}
+$$
+
+Let $x_3$ and $x_*$ be the level-$\epsilon$ crossings of $F_3$ and $F_D$. If a row controlling $x_*$ has $C_i>0$, then $\limsup_m(H_m^{\rm cut}(\epsilon)-mI)/n\le x_3<x_*$.
+
+*Proof.* Put $D_j^{\rm det}=B_j/\sqrt{\det B_j}$. For determinant-one positive $2\times2$ matrices the geometric mean equals their sum divided by the square root of the determinant of the sum. To see this, take $C=(D_1^{\rm det})^{-1/2}D_2^{\rm det}(D_1^{\rm det})^{-1/2}$. Cayley–Hamilton gives $C^{1/2}=(I+C)/\sqrt{2+\operatorname{Tr}C}$. Undoing the congruence gives the identity. The positive scalar factors removed from $B_j$ cancel in $\ell_i$.
+
+In the Taylor calculation use the moving versions of $u_j,H,w,w_0$. Rotate the first recovered basis to angle zero and write $\delta=\phi_2-\phi_1$ and $\tau=\theta_i-\phi_1$. The real traceless part of $D_j^{\rm det}$ has length $\sinh u_j$ and doubled orbital angle. The traceless vector of the sum has doubled angle $2w\delta+O(\delta^3)$ and its length is $\big(\sinh u_1+\sinh u_2\big)\big(1-2w(1-w)\delta^2+O(\delta^4)\big)$. At alignment its ratio to the scalar part is $\tanh H$. Taking $\operatorname{artanh}$ of the ratio gives the positive log eigenvalue of the determinant-normalized mean,
+
+$$
+H-2w(1-w)\sinh H\cosh H\,\delta^2+O(\delta^4).
+$$
+
+Multiply this by $\cos(2\tau-2w\delta+O(\delta^3))$ for the high-orbital expectation, and subtract $\big(u_1\cos(2\tau)+u_2\cos(2\tau-2\delta)\big)/2$. The pure $\tau^2$ term cancels and one obtains
+
+$$
+\ell_i=4H(w-w_0)\tau\delta+
+   \big(2H(w_0-w^2)-2w(1-w)\sinh H\cosh H\big)\delta^2
+   +O((|\tau|+|\delta|)^4).
+$$
+
+The estimate is uniform near the limiting positive gaps. Since $nh^2=1$, (73) gives $n\ell_i\to C_i/\Delta$, and $d/m\to\Delta$ in null probability. Thus (78) and (83) give the joint limit with third coordinate $(W_{i1}+W_{i2})/2-C_i$. The high orbital of $G_o$ is within $O(h)$ of the null and its limiting log gap is positive. Apply (76) and the three-cost version of the bad-block argument in §23 and let $z\downarrow0$ to obtain (85).
+
+All three affine Gaussian boundary events have probability zero. Translating both Gaussian coordinates together shows that the row CDFs are strictly increasing, since the joint density is everywhere positive. Their maximum has a unique strict crossing. A row with $C_i>0$ adds the open positive-probability rectangle $x<W_{i1},W_{i2}<x+C_i$ to its two-score rejection event. If it controls the two-score crossing, $F_3(x_*)>\epsilon$ and $x_3<x_*$. For every $x>x_3$, (85) makes $mI+nx$ infeasible eventually, which proves the limsup bound. For equal gaps $u_1=u_2=H$, (84) reduces to $\Delta(H-\sinh H\cosh H)v^2/2<0$ and the third inequality is redundant.
+
+## 26. Connected Jacobi examples with moving initial angles
+
+**Theorem 26.1 (Physical bracketing and strict-converse examples).** There are two sequences on the connected Jacobi collar of §2 with a common bond deletion in the two inputs and the reference and ordinary Petz recovery computed from the cut reference. The initial angles move already in the uncut observations. In each case the measured offsets are exactly $(0,0)$ and $(M,M)$ in rows 1 and 2 after multiplication by $n$, and the four true offsets are $(L_{11},L_{12})$ and $(M+L_{21},M+L_{22})$, with the losses in (87). In both examples $\sqrt m\,\kappa_m^2$ has a finite positive limit, the nulls eventually fail to commute, every null-to-recovered separation is of order $m^{-1/4}$, and deleting either alternative strictly increases the exponent at order $\sqrt m$. For recovered and null rescaled angles $(-1,1)$ and $(-1/3,1/3)$ the exact law (79) holds. The second example has recovered angles $(0,1)$ and both null angles above 2, with $C_1>0$ and row 1 binding in the two-score law at every level. Then (85) gives the strict limsup upper bound at every fixed $0<\epsilon<1$.
+
+*Proof.* Take the fixed half-line reference of §2 with zero onsite fields, hopping $t$ except for $s$ on bond $(4,5)$, and $0<s<t$ small in the order prescribed by Proposition 2.1. The erased site is 1 and the observation is on sites 1 and 2. The six-variable collar inverse uses four onsite fields and two bond perturbations to prescribe the observed Gibbs and recovered symbols by the *same* input perturbation for each label. Choose $p_+$ near the reference and both positive tied shifts small enough that the two tie pairs lie in the regular inverse chart. All hoppings are positive before deletion.
+
+Delete the same bond $(N_m,N_m+1)$ in both inputs and the reference. The full collar $C^1$ cutoff estimate in Proposition 13.1 and §17 includes the off-diagonal directions. Choose $N_m$ a sufficiently large multiple of $\log m$ to give a cut-to-uncut $C^1$ error $O(m^{-2})$ on fixed small compact parameter balls. If $D=f(H_0^{\rm cut})$, $C=f(H_{\rm input}^{\rm cut})$, $E$ includes the retained sites, and $g_{\rm P}(x)=\sqrt{x(1-x)}$, the ordinary recovered covariance is
+
+$$
+A=g_{\rm P}(D)E\,g_{\rm P}(E^\dagger D E)^{-1},
+\qquad R=D+A E^\dagger(C-D)E A^\dagger .
+$$
+
+The two reference factors use the cut reference. The observed two-mode symbol $K$ gives scalar Fock weights $\det(I-K),\det K$ and one-particle block $K-\det(K)I$, whose eigenvectors are those of $K$. [Swingle–Wang, Eq. (7) and §III](https://arxiv.org/html/1811.04956v3#S1.E7)
+
+At each tie the uncut derivative is invertible. Preconditioning the cut equation by that inverse gives a contraction on a fixed small ball for targets in a smaller ball, by continuity and the $C^1$ bound. The cut and uncut inverse images of such targets differ by $O(m^{-2})$. Shrink the chart to retain positive hoppings and a fixed faithful density bound. Thus the prescribed cut observations below determine exact physical inputs. Their uncut observations differ by $O(m^{-2})$ from the cut targets.
+
+In the moving eigenbases keep null 1 at the covariance spectrum $K(p)$ and use orbital means $p+z$ for null 2, where here $z$ is a vector of two mean adjustments. Use $q_j(x_j)$ for the alternative orbital means along the two tied logit directions. Rotate the associated high orbitals by $h a_i$ and $h b_j$ exactly in the cut targets. For the measured entropies $\mu_{ij}$ of the fixed-orbital occupation laws, impose
+
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n,\qquad j=1,2.
+\tag{86}
+$$
+
+In variables $(x_1,x_2,z_+,z_-)$ the Jacobian at $(a,b,0,0)$ and $h=0$ is (48), with determinant $I'_1(a)I'_2(b)ab>0$. The derivatives $I'_j$ are positive by strict convexity of the Bernoulli log-partition function along the positive shifts. Fixed orbital probabilities are analytic and even in each angle, using the invariant sector determinants and the squared sine of the rotations. The inverse function theorem solves (86) with spectral parameters changing by $O(h^2)$ for fixed $M$. Imposing the four equations on $U_{ij}$ instead would use the same Jacobian and evenness under simultaneous angle reversal.
+
+Write $g=\log(\alpha/\beta)$ and let $g'_j=\log(\alpha'_j/\beta'_j)$ in the limiting formula, with $\Delta'_j=\alpha'_j-\beta'_j$. Then
+
+$$
+L_{ij}=\lim_m n(U_{ij}-\mu_{ij})
+=\Delta g'_j(a_i-b_j)^2+\Delta(g-g'_j)a_i^2
+    -\Delta'_j(\alpha/\alpha'_j-\beta/\beta'_j)b_j^2.
+\tag{87}
+$$
+
+Pinching moves the null high and low masses by $(-1,+1)\Delta_i\sin^2(h a_i)$ and the corresponding recovered masses by $(-1,+1)$ times their moving gap times $\sin^2(h b_j)$. The scalar weights are invariant. Taylor expansion of the classical entropy at the moving eigenvalue lists, together with (77), gives (87). The faithful bound controls the remainders and data processing gives $L_{ij}\ge0$. Thus the four true offsets are $D_{1j}=L_{1j}$ and $D_{2j}=M+L_{2j}$. Taking $M>1+\max_j L_{1j}$ makes row 1 strictly least in both columns and binding for $F_D$ at all levels.
+
+For bracketing take $(b_1,b_2)=(-1,1)$ and $(a_1,a_2)=(-1/3,1/3)$. The recovered separation is $2h$ and Theorem 24.1 applies. For strictness take $(b_1,b_2)=(0,1)$. Here $g'_1=g-a$ and $g'_2=g$ at the tie because the log ratio is the high occupation logit minus the low occupation logit. Choose $0<a<g$. Then $u_2>u_1>0$ and $w>w_0$ since $\sinh(u)/u$ is strictly increasing for $u>0$. Put $J=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H$ and take
+
+$$
+a_1=2+\frac{1+|J|}{4H(w-w_0)},\qquad a_2=a_1+1 .
+$$
+
+This gives $C_1=\Delta[4H(w-w_0)a_1+J]>0$ in (84), so Theorem 25.1 applies at every fixed error level. The recovered separation is $h$. All four null-to-recovered differences have nonzero coefficients in both examples. The two nondegenerate null blocks have distinct high orbitals at small nonzero angles and hence have a nonzero commutator eventually. By the norm convention (45), $n\kappa_m^2$ tends to the maximum of the four numbers $(\Delta a_i)^2$ and $(\Delta'_j b_j)^2$, a finite positive constant. The uncut observations have the same leading angles since their distance from the cut targets is $O(m^{-2})$.
+
+For the experiment retaining only alternative $j$, the order-$n$ coefficient is $B_j=\min_i D_{ij}+\sqrt{\Sigma_{jj}}\Phi^{-1}(\epsilon)$. This follows from the one-score form of §23 and the spectral projection in (80) for the single $K_j$ on blocks with $Y_{ij}\ge L+zn$. Its rejection vanishes there by (76), and the two null branches commute blockwise since they use the same $K_j$. The spin rank, repeated-top-eigenvalue bound and exponential slack control the alternative cost of the union. At $B_j$, row 1 rejects on coordinate $j$ with probability $\epsilon$. An open rectangle where $j$ accepts and the other coordinate rejects has positive probability by (74). Thus $B_j>x_*$. The two-score converse bounds the compound coefficient from above by $x_*$ even in the strict example. For a finite lower bound, use the fixed-orbital PVM and accept the union over the two null labels of their simultaneous classical log likelihood inequalities at threshold $L+\log 2$. Each branch costs at most $e^{-L}/2$ under either alternative by change of measure. The bounded triangular-array CLT at the exact means (86) gives crossing $x_0=x_\epsilon((0,0))$ for this rule. It follows that the liminf of the order-$n$ exponent gain upon retaining only $j$ is at least $B_j-x_*>0$ and its limsup is at most $B_j-x_0<\infty$, for both $j$.
+
+For the particular cutoff-induced subsequences of §§16–17, the high eigenprojection of the real $2\times2$ block gives $a_i=\sqrt\gamma\,r_i/\Delta$ and $b_j=\sqrt\gamma\,s_j/\Delta'_j$ in their signed coherence convention. Equation (87) then reduces to (50). Where the recovered coefficients are distinct, (79) applies if their ordering brackets both nulls, and (84)–(85) give the sign criterion on a binding row. The existing construction guarantees a nonzero entry among the four normalized coherences. The required recovered ordering and the sign criterion evaluated on those deletion-only subsequences remain open.
+
+## 27. Pinching and the unresolved mixture spectrum
+
+Grouping occupation patterns by the three sector counts gives $O(m^3)$ distinct symbolically specified spin matrices of dimension at most $m+1$. The spectral pinching bound $A\le v\Pi(A)$ for positive $A$ uses $v$ spectral projections of the pinching observable. It controls operator order by a polynomial factor for polynomial $v$. [Mosonyi–Ogawa, Lemma II.2](https://arxiv.org/html/1309.3228#S2.Thmdefinition2)
+
+Pinching *within* the spin space in the eigenbasis of one null can lose on the critical scale. Put $M_j=B_j/\lambda_{\max}(B_j)$ with entries $a_0,b_0$ on the diagonal and $z_0$ off it in that null's basis. On excitation $k$ the diagonal of $\operatorname{Sym}^d M_j$ is
+
+$$
+\sum_{\ell=0}^{\min(d-k,k)}
+  \binom{d-k}{\ell}\binom{k}{\ell}
+     a_0^{d-k-\ell}b_0^{k-\ell}|z_0|^{2\ell}.
+$$
+
+The binomial factors count exchanged high and low slots in the normalized symmetric number vector. For fixed $k$, the ratio to the term at $\ell=0$ is between 1 and a polynomial in $1+dt_{ij}$ of degree at most $k$ with bounded coefficients, since $|z_0|^2=O(t_{ij})$ and the diagonals stay positive. The null excitation $k$ is tight, and $a_0=1-(1-e^{-g'_j})t_{ij}$. Consequently the pinched log likelihood is
+
+$$
+\log(R_i/S_j)+d(1-e^{-g'_j})t_{ij}+O_P(\log(m+1)).
+$$
+
+Its limiting offset loses $\Delta[\lim g'_j-(1-\exp(-\lim g'_j))](a_i-b_j)^2$ from (78). Both losses are strictly positive for row 1 of the bracketing example. For a classical test following that eigen-type readout, assign a witnessing alternative on each outcome with some log likelihood at most $L-zn$. The accepted null weight there is at most $2e^{-zn}$ by the two cost bounds. The resulting converse has strictly smaller crossing than (79), by positive Gaussian mass.
+
+**Proposition 27.1 (Reduction to the spectral law of the actual mixture).** Let $\Omega=(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$ and $L_i^\Omega=\log R_i(B)-\log\Omega_B$ on spin block $B$. Spectral probabilities include the block law of null $i$. For every $u>0$,
+
+$$
+\begin{aligned}
+\max_i\Pr_i[L_i^\Omega\le L-u]-2e^{-u/2}-e^{-u}
+&\le \pi_m(L)\\
+&\le \max_i\Pr_i[L_i^\Omega<L+\log(4(m+1))].
+\end{aligned}
+\tag{88}
+$$
+
+*Proof.* A feasible effect has $\Omega$ cost at most $e^{-L}$. On the blockwise projection $P$ onto $L_i^\Omega\le L-u$, the mixture dominates $e^{-L+u}R_i(B)P$ and the unnormalized null is bounded by $R_i(B)I$ in each block. The accepted compressed null mass is at most $e^{-u}$. The Hilbert–Schmidt split used in §23 gives total acceptance at most $(\sqrt{1-\Pr_i(P)}+e^{-u/2})^2$. This proves the lower bound. For the upper bound, in every block take the union of the two commuting projections onto $L_i^\Omega\ge L+\log(4(m+1))$. The mixture cost of each branch is at most $e^{-L}/4$ by the spin rank bound and the repeated top eigenvalue sum. Each actual alternative is dominated by $2\Omega$ and each null's projection is included. This proves the upper bound.
+
+Taking $1\ll u\ll n$ in (88) makes both shifts negligible on the normalized scale. If the two normalized spectral laws converge with continuous CDFs and their maximum has a strict level-$\epsilon$ crossing, the squeeze gives the exact crossing. The relevant spectral law is that of the sum of two displaced spin thermal matrices. Its evaluation in the nonbracketing example, and the exact optimum there, remain open.
+
+Embedding the symmetric spin number vector $k$ as the oscillator number vector $k$ is exact for $0\le k\le d$. Orbital rotations of size $h$ give an excitation mean of order $n$ on typical blocks with nonzero rescaled separation, corresponding to oscillator displacement of order $m^{1/4}$. Guţă–Kahn's two-way trace-norm approximation gives uniformity for bounded local parameters at angular scale $l^{-1/2}$. A block-normalized test cost here can be $e^{-cn}$, which needs relative control beyond an additive $o(1)$ trace error. The construction in (80)–(82) uses exact finite-spin support. [Guţă–Kahn, Theorem 1.1](https://arxiv.org/html/quant-ph/0512075v3#S1.Thmtheorem1)
+
+## 28. Literature, provenance and replay
+
+Berta–Brandão–Hirche's Theorem 1.1 concerns fixed closed convex one-copy families under their support condition and gives a regularized first-order rate in the vanishing-error limit. Convexifying the one-copy labels here would add powers of mixtures. Convexifying only the whole-row powers preserves the actual linear worst-case risks. [Berta–Brandão–Hirche, Theorem 1.1](https://arxiv.org/html/1709.07268v2#S1.Thmtheorem1)
+
+Gao's arXiv:2610.02134v1 Theorem 1.2 gives a first-order regularized Araki rate at fixed error and a strong converse for a fixed i.i.d. null under Assumption 1.1 (A1–A3). A1 requires nonempty convex families, A2 ordered tensor-product stability and A3 a one-copy comparator of finite relative entropy to the null. A2 already fails for the whole-row convex hull of two fixed distinct labels $A,B$. The ordered product $A\otimes B$ has distinct marginals, while every element of $\operatorname{conv}\{A^{\otimes2},B^{\otimes2}\}$ has equal marginals. The Jacobi rows also have moving labels and two worst nulls. [Gao, Assumption 1.1 and Theorem 1.2](https://arxiv.org/html/2610.02134v1#S1.Thmtheorem2)
+
+Tomamichel–Hayashi's classical Theorem 12 uses Axioms 2–5, including uniqueness, relative-interior membership near Rényi order one and Hessian conditions. The two limiting labels here tie at order one. Han–Nomura's information-spectrum formula supplies the classical mixed-source comparison. For two actual classical whole-row laws, the log likelihood against their equal mixture is between the minimum of the two log likelihoods and that minimum plus $\log 2$. This reduction uses both likelihoods on the same observation. [Tomamichel–Hayashi, Theorem 12](https://arxiv.org/html/1511.04874v3#Thmlemma12) · [Han–Nomura, Theorem II.2](https://arxiv.org/html/1703.06279v2#S2.Thmtheorem2)
+
+Datta–Pautrat–Rouzé give a binary second-order theorem at a moving entropy center under their analytic Condition 1, with an extra recentering condition in Corollary 1. Li gives a fixed-i.i.d.-pair binary construction and finite-size bounds. Applying Li's bounds rowwise here uses uniform bounded log-ratio moments, from the common faithful bounds, and a positive limiting binary variance $\Sigma_{jj}$. Section 26 supplies the one-alternative construction directly. Pautrat–Wang give a binary modular spectral bound for faithful normal states. Applying a binary comparison to the actual mixture still requires its spectral fluctuation law. [Datta–Pautrat–Rouzé, Theorem 1 and Corollary 1](https://arxiv.org/html/1510.04682v4#Thmtheorem1) · [Li, §3.2 and Theorem 5](https://arxiv.org/html/1208.1400v3#Thmtheorem5) · [Pautrat–Wang, Theorem 1](https://arxiv.org/html/2010.02177v3#Thmdefi1)
+
+The geometric-mean domination in §25 is literature-attested by Mosonyi–Szilágyi–Weiner, whose Theorem IV.3 gives first-order gaps for fixed families. The critical-order coefficient (84), the common three-score converse and its connected Jacobi realization are derived here. The exact support exclusion and the union projection in §24 also come from this proof. The physical inverse, cutoff estimate and positive tie use the existing Jacobi manuscript. [Mosonyi–Szilágyi–Weiner, §IV.A](https://arxiv.org/html/2011.04645v2#S4.SS1) · [Theory #173](https://github.com/the-omega-institute/trureturing-source-theories/pull/173)
+
+This append uses the research proof *Critical relative angles in connected Jacobi Gibbs and ordinary Petz testing* (SHA-256 `4148b02702567094add52b60a8c0ee4cfce7c4f375f8e8172354869d10a21617`) and the separate review *Independent audit of critical-angle connected Jacobi testing* (SHA-256 `af535d34018010d1d78afbe7faef465bc8cd093f22340e22992ab36232a03236`). The review checked the common block law, finite-row PVM, geometric-mean sign and normalization, connected inverse, four offsets and deletion activity. Its independent high-precision arithmetic checked the geometric-mean coefficient and entropy losses at illustrative spectra. The exact symbolic replay checks one rational Riccati instance, the quadratic coefficient and spin diagonals through degree five. The general identities and asymptotic claims follow from the proofs above. [Symbolic replay](../jacobi-critical-collective-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）

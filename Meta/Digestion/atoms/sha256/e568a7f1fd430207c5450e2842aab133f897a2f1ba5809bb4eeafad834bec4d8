@@ -1,0 +1,31 @@
+**Theorem 25.1 (Three-score critical-angle converse).** Under the hypotheses of §23, set $W_{ij}=Z_j+D_{ij}$. For every real $x$,
+
+$$
+\liminf_m\pi_m(mI+nx)\ \ge\
+F_3(x):=\max_i\Pr\left[\min\left(W_{i1},W_{i2},
+                 (W_{i1}+W_{i2})/2-C_i\right)<x\right].
+\tag{85}
+$$
+
+Let $x_3$ and $x_*$ be the level-$\epsilon$ crossings of $F_3$ and $F_D$. If a row controlling $x_*$ has $C_i>0$, then $\limsup_m(H_m^{\rm cut}(\epsilon)-mI)/n\le x_3<x_*$.
+
+*Proof.* Put $D_j^{\rm det}=B_j/\sqrt{\det B_j}$. For determinant-one positive $2\times2$ matrices the geometric mean equals their sum divided by the square root of the determinant of the sum. To see this, take $C=(D_1^{\rm det})^{-1/2}D_2^{\rm det}(D_1^{\rm det})^{-1/2}$. Cayley–Hamilton gives $C^{1/2}=(I+C)/\sqrt{2+\operatorname{Tr}C}$. Undoing the congruence gives the identity. The positive scalar factors removed from $B_j$ cancel in $\ell_i$.
+
+In the Taylor calculation use the moving versions of $u_j,H,w,w_0$. Rotate the first recovered basis to angle zero and write $\delta=\phi_2-\phi_1$ and $\tau=\theta_i-\phi_1$. The real traceless part of $D_j^{\rm det}$ has length $\sinh u_j$ and doubled orbital angle. The traceless vector of the sum has doubled angle $2w\delta+O(\delta^3)$ and its length is $\big(\sinh u_1+\sinh u_2\big)\big(1-2w(1-w)\delta^2+O(\delta^4)\big)$. At alignment its ratio to the scalar part is $\tanh H$. Taking $\operatorname{artanh}$ of the ratio gives the positive log eigenvalue of the determinant-normalized mean,
+
+$$
+H-2w(1-w)\sinh H\cosh H\,\delta^2+O(\delta^4).
+$$
+
+Multiply this by $\cos(2\tau-2w\delta+O(\delta^3))$ for the high-orbital expectation, and subtract $\big(u_1\cos(2\tau)+u_2\cos(2\tau-2\delta)\big)/2$. The pure $\tau^2$ term cancels and one obtains
+
+$$
+\ell_i=4H(w-w_0)\tau\delta+
+   \big(2H(w_0-w^2)-2w(1-w)\sinh H\cosh H\big)\delta^2
+   +O((|\tau|+|\delta|)^4).
+$$
+
+The estimate is uniform near the limiting positive gaps. Since $nh^2=1$, (73) gives $n\ell_i\to C_i/\Delta$, and $d/m\to\Delta$ in null probability. Thus (78) and (83) give the joint limit with third coordinate $(W_{i1}+W_{i2})/2-C_i$. The high orbital of $G_o$ is within $O(h)$ of the null and its limiting log gap is positive. Apply (76) and the three-cost version of the bad-block argument in §23 and let $z\downarrow0$ to obtain (85).
+
+All three affine Gaussian boundary events have probability zero. Translating both Gaussian coordinates together shows that the row CDFs are strictly increasing, since the joint density is everywhere positive. Their maximum has a unique strict crossing. A row with $C_i>0$ adds the open positive-probability rectangle $x<W_{i1},W_{i2}<x+C_i$ to its two-score rejection event. If it controls the two-score crossing, $F_3(x_*)>\epsilon$ and $x_3<x_*$. For every $x>x_3$, (85) makes $mI+nx$ infeasible eventually, which proves the limsup bound. For equal gaps $u_1=u_2=H$, (84) reduces to $\Delta(H-\sinh H\cosh H)v^2/2<0$ and the third inequality is redundant.
+
