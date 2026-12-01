@@ -1,0 +1,22 @@
+**Corollary 20.1 (One retained alternative).** Under the hypotheses of Theorem 19.1, let $H_m^{(j)}(\epsilon)$ denote the exponent when only alternative $j$ is retained and both nulls are still tested. Then
+
+$$
+H_m^{(j)}(\epsilon)=mI+\sqrt m\,B_j+o(\sqrt m),\qquad
+B_j=\min_i D_{ij}+\sqrt{\Sigma_{jj}}\,\Phi^{-1}(\epsilon).
+\tag{67}
+$$
+
+For the physical sequence of Theorem 16.1 and either $j$,
+
+$$
+0<B_j-\min_i x_\epsilon(D_i)
+ \le \liminf_m\frac{H_m^{(j)}(\epsilon)-H_m^{\rm cut}(\epsilon)}{\sqrt m}
+ \le \limsup_m\frac{H_m^{(j)}(\epsilon)-H_m^{\rm cut}(\epsilon)}{\sqrt m}
+ \le B_j-x_0-\eta<\infty .
+\tag{68}
+$$
+
+*Proof.* The single-coordinate form of (64) and (66) gives the converse in (67). For the direct bound, in each block $B$ project for null $i$ onto eigenvalues of the retained alternative at most $R_i(B)e^{-A}/[2(m+1)]$. The spin rank is at most $m+1$, and $\sum_B(\dim\mathcal M_{l,r})R_i(B)\le1$ because each block's null trace is at least its repeated top eigenvalue. Thus each null's test costs at most $e^{-A}/2$. Their union is a projection with cost at most $e^{-A}$, since both tests are spectral projections of the same alternative within each block. On blocks with $Y_{ij}(B)\ge A+z\sqrt m$ the null $i$ rejection tends uniformly to zero by (63), since the excitation threshold is below $d t_{ij}$ by a constant times $\sqrt m$ after the $O(\log m)$ rank penalty. Applying (66) and letting $z\downarrow0$ proves (67). This is a block form of the binary spectral projection argument. [Li, arXiv:1208.1400v3, §3.2 and Theorem 5](https://arxiv.org/pdf/1208.1400v3)
+
+In the physical sequence, (51) and (60) make $i_*$ the unique minimizing row in each column. At $B_j$ its $j$-coordinate rejects with probability $\epsilon$. The other coordinate rejects on a positive-probability rectangle where coordinate $j$ accepts. Thus $x_\epsilon(D_{i_*})<B_j$ for both $j$. Combining (61) and (67) gives the lower bound in (68), and (58)–(60) give its upper bound. The strict deletion comparisons hold even if the two-alternative exponent has no limiting second-order coefficient. The upper bound in (61) also bounds the normalized gap in (47) by $\min_i x_\epsilon(D_i)-x_0$ in the limit superior. A further subsequence therefore has a finite limiting gap at least $\eta$, with the four offset limits preserved.
+

@@ -1,0 +1,14 @@
+## 16. Critical coherence with two finite alternative offsets
+
+Use the cut experiment of §§2–3 and the measured and Umegaki centers $\mu_{ij}$ and $U_{ij}$ in (24). In §§16–22 the one-particle Fock sector is ordered as $(u_-,u_+)$, with $u_-$ the common limiting high orbital. Write $\Pi$ for pinching in the fixed orbital occupation basis. The coherence convention is
+
+$$
+\kappa_m=\max_{S\in\{\rho_1,\rho_2,\sigma^{\rm alt}_1,\sigma^{\rm alt}_2\}}
+                       \|S-\Pi S\|_{\rm op}.
+\tag{45}
+$$
+
+The norm here is the operator norm on the full two-mode Fock density. Gauge invariance leaves a single off-diagonal entry and its conjugate in the one-particle block, so each norm in (45) equals the absolute value of that entry. Let $H_m^{\rm orb}(\epsilon)$ denote the optimization in §3 restricted to the fixed occupation-word algebra. Both exponents evaluate the actual cut densities.
+
+For the positive tie in §2 let $Z\sim N(0,\Sigma)$ with $\Sigma$ from (25). Use $F_d$ and $x_\epsilon(d_i)$ from §4 and write $x_0=x_\epsilon((0,0))$. The covariance has determinant $V^2a^2b^2>0$. For a finite row, increasing any one coordinate strictly increases its crossing. At the old threshold, increasing that coordinate removes from the rejection event a rectangle of positive Gaussian probability on which the other coordinate accepts. A common translation of the offsets translates the crossing by the same amount.
+

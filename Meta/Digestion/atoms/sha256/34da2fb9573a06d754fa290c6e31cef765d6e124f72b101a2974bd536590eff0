@@ -1,0 +1,65 @@
+**Theorem 21.1 (Matching law under a relative-orbital condition).** Under the hypotheses of Theorem 19.1, suppose $\sqrt m\,\kappa_m^2$ stays bounded and the recovered high orbitals satisfy
+
+$$
+v_m=1-|\langle f_1,f_2\rangle|^2=o(m^{-1/2}).
+\tag{69}
+$$
+
+Equivalently their angle is $o(m^{-1/4})$. Then for each real $x$ and $0<\epsilon<1$,
+
+$$
+\begin{aligned}
+\pi_m(mI+\sqrt m\,x)&\longrightarrow F_D(x),\\
+H_m^{\rm cut}(\epsilon)
+    &=mI+\sqrt m\,\min_i x_\epsilon(D_i)+o(\sqrt m).
+\end{aligned}
+\tag{70}
+$$
+
+The null-to-recovered angles can still be of order $m^{-1/4}$.
+
+*Proof.* Let $A=mI+\sqrt m\,x$, fix $z>0$, and for each null $i$ use only the blocks satisfying $Y_{ij}(B)\ge A+z\sqrt m$ for both $j$. In those blocks use the spectral projection of $K_1$ onto $K_1\ge k_i(B)$, where
+
+$$
+k_i(B)=\max\left\{0,\
+     \max_{j=1,2}\left\lceil
+     \frac{A+(z/2)\sqrt m-\log(R_i(B)/S_j(B))}{g'_j}
+                       \right\rceil\right\}.
+\tag{71}
+$$
+
+The distance of two rank-one orthogonal projections in operator norm is the square root of one minus the squared overlap of their ranges. The reverse triangle inequality therefore gives
+
+$$
+|t_{i1}-t_{i2}|\le(\sqrt{t_{i1}}+\sqrt{t_{i2}})\sqrt{v_m}
+                      =o(m^{-1/2}).
+$$
+
+In each used block the $j$-th fraction in (71) is at most $d t_{ij}-(z/(2g'_j))\sqrt m$. Using the uniform bounds on $g'_j$ and $t_{ij}=O(m^{-1/2})$, the cutoff is $O(\sqrt m)$ uniformly. If it is positive, it is at least $c_z\sqrt m$ below $d t_{i1}$ for a constant $c_z>0$ and all large rows. It then lies within the spin spectrum. A zero cutoff accepts the whole block. Equation (63) gives conditional null rejection $o(1)$ uniformly on the used blocks.
+
+For the costs, write the alternative spin block without multiplicity as $S_j(B)\operatorname{Sym}^d M_j$, where $M_j$ is its one-copy block divided by its larger eigenvalue, so its eigenvalues are $1,e^{-g'_j}$. Fix $0<\xi<\inf_{m,j}g'_j$ on the large rows. In the first alternative basis set $u=g'_j-\xi$ and $J_u=\operatorname{diag}(1,e^u)$. Exponential Markov and the trace identity as in (53) bound the block cost by
+
+$$
+S_j(B)e^{-u k_i(B)}
+           \operatorname{tr}_{\rm spin}\operatorname{Sym}^d(J_u^{1/2} M_j J_u^{1/2}).
+$$
+
+For $j=1$ the tilted eigenvalues are $1,e^{-\xi}$. For $j=2$ the two tilted diagonal entries are $1+O(v_m),e^{-\xi}+O(v_m)$, and the off-diagonal is $O(\sqrt{v_m})$. The gap at fixed $\xi$ gives a top eigenvalue at most $1+C_\xi v_m$ and an eigenvalue ratio bounded away from 1. In both cases the symmetric-power trace is at most $C_\xi e^{C_\xi d v_m}$. By (71), the block cost is therefore at most
+
+$$
+C_\xi R_i(B)\exp[-A-(z/2)\sqrt m+\xi k_i(B)+C_\xi d v_m].
+\tag{72}
+$$
+
+This estimate holds also when $k_i(B)=0$. Choose $\xi$ small enough that $\xi k_i(B)\le (z/8)\sqrt m$ uniformly. For this fixed $\xi$, $d v_m=o(\sqrt m)$. Summation with multiplicities, using the bound from §20 on the sum of repeated top null eigenvalues, gives a cost at most $e^{-A}/2$ for each null's test under either alternative for all large rows.
+
+The two accepting projections commute, since both use $K_1$ in every block. Their union costs at most $e^{-A}$ under each alternative. By (66) its limiting upper bound on worst null rejection is $F_D(x+z)$. Let $z\downarrow0$ and combine with (61) to get (70). The exponent statement follows by feasibility on either side of the strict crossing.
+
+At a general critical relative angle the trace estimate in this test can contribute on the $\sqrt m$ scale. For $j=2$, writing $r'=e^{-g'_2}$, the tilted top eigenvalue at $u=g'_2-\xi>0$ has expansion
+
+$$
+1+\frac{(1-r')(e^u-1)}{1-r'e^u}\,v_m+O_\xi(v_m^2).
+$$
+
+The coefficient is positive. If $v_m$ is asymptotic to a positive constant times $m^{-1/2}$ and $d/m$ tends to a positive constant, the tilted spin trace has an order-$\sqrt m$ log penalty. Umegaki-centered achievability at general critical relative angles and the leading recovered-coherence asymptotics in Open Problem 15.1 remain open.
+

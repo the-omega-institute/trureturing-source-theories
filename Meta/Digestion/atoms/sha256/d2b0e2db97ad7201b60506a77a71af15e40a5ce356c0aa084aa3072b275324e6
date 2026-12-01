@@ -1,0 +1,58 @@
+## 17. Exact calibration of the physical cut centers
+
+Fix $t$ small and then $0<s<t$ small as in Proposition 13.1. Use its $n=N-4$, $q_N=y^{2n}$, $\lambda=12t$, $e_N=\lambda^{2n}$, with $\lambda<1$ and $\lambda^3<y^2$. Use the inverse in Proposition 2.1 for each input separately. At every cut use (1) with $D_N=f(H_{0,N})$ and $B_N=E^*D_NE$, so both recovery factors use the cut reference. The deleted bond is $(N,N+1)$ for the reference and both perturbed Hamiltonians. Shrink the chart to retain positive bonds before deletion and the common density gap. In particular, for any actual two-mode symbol $K$, the fixed occupation law in vacuum, high single, low single, double order is
+
+$$
+\big(\det(I-K),\ K_{--}-\det K,\ K_{++}-\det K,\ \det K\big).
+$$
+
+These probabilities include the squared coherence through the determinants.
+
+First freeze the two uncut pairs at $(K(p),K(q_1(a)))$ and $(K(p),K(q_2(b)))$, with the distinct $p_+$ and small positive tied shifts of Propositions 2.2 and 13.1. Write $W_1^0,W_2^0$ for their inverse images. At these frozen parameters let $h_N$ be the maximum of the four cut coherences in the norm (45). By (37) the Gibbs off-diagonals are $(-1)^nq_N\mathcal B(W_i^0)+o(q_N)$. The cofactor direction calculation (38)–(39) makes the derivative in the second logit direction twice that in the first, with both nonzero at the reference. The two tie shifts satisfy $b/a\to 1/\sqrt2$ as $a\downarrow0$, since $I_j''(0)=V\|v_j\|^2$. Thus the ratio of absolute Gibbs coefficients tends to $\sqrt2$ as $p_+$ approaches the reference and $a$ approaches zero with $t,s$ fixed. Choose $p_+$ distinct from and sufficiently near the reference occupation and $a>0$ sufficiently small so that $0<|\mathcal B(W_1^0)|<|\mathcal B(W_2^0)|$. The one-particle Fock block is $K-\det(K)I_2$, so this is also its coherence asymptotic. Proposition 13.1 then gives $c q_N\le h_N\le C e_N$.
+
+Round $\gamma^2/h_N^4$ to the nearest integer $m_N$. Pass to a subsequence of volumes on which the counts strictly increase and the signed coherences of the two frozen Gibbs densities and the two frozen recoveries, divided by $h_N$, converge to $r_1,r_2,s_1,s_2$, respectively. This is possible since $h_N\to0$ and the normalized vector is in $[-1,1]^4$. Its maximum absolute coordinate is 1. Both $r_i$ are zero or both are nonzero with distinct absolute values, by the ratio of the Gibbs coefficients. Write $(\alpha,\beta)$ and $(\alpha_j,\beta_j)$ for the limiting null and alternative one-particle block diagonals in the chosen order. They satisfy
+
+$$
+\begin{aligned}
+\alpha&=p_-^2,\qquad \beta=p_+^2,\qquad \Delta=\alpha-\beta=p_--p_+>0,\\
+\alpha_j&=q_{j,-}(1-q_{j,+}),\qquad \beta_j=q_{j,+}(1-q_{j,-}),\\
+\Delta_j&=\alpha_j-\beta_j>0,\qquad c_j=\sqrt{\alpha\beta/(\alpha_j\beta_j)},
+\end{aligned}
+$$
+
+where $q_j$ is evaluated at the tie and the positivity of $\Delta_j$ follows by taking the shifts small. Select a pair $(i_*,j_*)$ for which $r_{i_*}^2\ne c_{j_*}^2s_{j_*}^2$. If both null limits vanish, one recovered limit has absolute value 1 and its column supplies the pair. Otherwise a single recovered column cannot match both null magnitudes.
+
+Let $i_o$ be the other null label. Use $x_1,x_2$ for the two recovered logit shifts, keep the uncut null of $i_*$ equal to $K(p)$, and give $i_o$ the uncut null $K(p+z)$ with $z=(z_+,z_-)$. For each label the prescribed pair determines its one physical input through the same local inverse. In the order $(i_*,1),(i_*,2),(i_o,1),(i_o,2)$, the uncut four-center Jacobian at $(a,b,0,0)$ in the variables $(x_1,x_2,z_+,z_-)$ is
+
+$$
+\mathcal J=
+\begin{pmatrix}
+I'_1(a)&0&0&0\\
+0&I'_2(b)&0&0\\
+I'_1(a)&0&-a&0\\
+0&I'_2(b)&-b&-b
+\end{pmatrix}.
+\tag{48}
+$$
+
+The last two columns use the derivative of Bernoulli relative entropy in its first mean, $\operatorname{logit}(p_\ell)-\operatorname{logit}(q_{j,\ell})$. Its determinant is $I'_1(a)I'_2(b)ab>0$.
+
+The $O(e_N)$ cutoff estimate in $C^1$ applies to all four calibration variables. To see this for the two extra null means, extend the prescribed pairs and the local inverse to a smaller common complex neighborhood of the tie with $\|H_0+W_i\|\le3t$, also for the cuts. Use transpose in the complex extension of (1). Scaling the Hamiltonians by $\zeta$, the series for $f$, $g$ and $1/g$ in Proposition 13.1 give uniform operator bounds on $|\zeta|\le1/(12t)$. All Taylor coefficients of the observed cut and uncut symbols agree below degree $2(N-1)$. A walk seeing the deleted bond must reach site $N+1$ from site 1 or 2 and return to one of those sites, and the intermediate coordinate compressions and inclusions preserve the site index. Cauchy's estimate in $\zeta$, then the estimate for the four parameter derivatives on a smaller neighborhood, give the claimed $C^1$ error for the symbols. Equation (23) and the common density gap give it for the measured centers.
+
+For any fixed finite $M>0$, the cut center equation is
+
+$$
+\mu_{i_*j}=I,\qquad \mu_{i_oj}=I+M/\sqrt m,\qquad j=1,2 .
+\tag{49}
+$$
+
+At the tie parameters the residual of the cut equation is $O(e_N+M/\sqrt m)$. Precondition the cut equation by $\mathcal J^{-1}$ and subtract the preconditioned residual from the parameter vector. The resulting map has derivative of norm less than $1/2$ on a fixed small ball about the tie for large $N$, by continuity and the $C^1$ estimate. The concentric ball of twice the norm of the preconditioned residual at the tie is mapped into itself. The contraction gives an exact solution with displacement $O(e_N+m^{-1/2})$ for fixed $M$.
+
+Every uncut pair is diagonal throughout this chart, so the derivatives of the cut coherences are $O(e_N)$. Because $m^{-1/2}=O(h_N^2)=O(e_N^2)$, the change in each coherence is $O(e_N^2)=o(q_N)$. It follows that all four normalized limits survive the calibration, $\kappa_m/h_N\to1$, and $\sqrt m\,\kappa_m^2\to\gamma$. The two Gibbs one-particle diagonal differences tend to $\Delta$. Their actual commutator entry in $(u_-,u_+)$ order is
+
+$$
+(-1)^nq_N\,\Delta\big(\mathcal B(W_2^0)-\mathcal B(W_1^0)\big)+o(q_N).
+$$
+
+This is nonzero for all sufficiently large rows.
+

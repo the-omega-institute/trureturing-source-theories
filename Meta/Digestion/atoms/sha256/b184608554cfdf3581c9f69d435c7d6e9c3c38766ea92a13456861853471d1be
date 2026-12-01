@@ -1,0 +1,27 @@
+**Proposition 17.1 (All four Umegaki offsets).** Put $g=\log(\alpha/\beta)$ and $g_j=\log(\alpha_j/\beta_j)$. The limits $L_{ij}=\lim_m\sqrt m(U_{ij}-\mu_{ij})$ on the calibrated sequence are
+
+$$
+L_{ij}=\gamma\left[
+   \frac{g-g_j}{\Delta}\,r_i^2
+  +\frac{\beta/\beta_j-\alpha/\alpha_j}{\Delta_j}\,s_j^2
+  +\Delta g_j\left(\frac{r_i}{\Delta}-\frac{s_j}{\Delta_j}\right)^2
+  \right].
+\tag{50}
+$$
+
+They are nonnegative and independent of the fixed $M$ in (49). In row order $(i_*,i_o)$ the offset array is
+
+$$
+D=\begin{pmatrix}
+L_{i_*1}&L_{i_*2}\\
+M+L_{i_o1}&M+L_{i_o2}
+\end{pmatrix}.
+\tag{51}
+$$
+
+In column 1 the quadratic form in (50) is positive definite. In column 2 it is $\gamma(g/\Delta)(r_i-c_2s_2)^2$, with a genuine zero direction. In particular the selected pair has strictly positive $L_{i_*j_*}$.
+
+*Proof.* Expand at the moving diagonal entries of the two blocks. A real one-particle block with entries $a_m>b_m$ and coherence $w_m$ has eigenvalues $a_m+w_m^2/(a_m-b_m)+O(w_m^4)$ and $b_m-w_m^2/(a_m-b_m)+O(w_m^4)$. Its high eigenvector rotates by the signed angle $w_m/(a_m-b_m)+O(w_m^3)$ toward the low orbital. In aligned eigenvalue relative entropy the eigenvalue derivatives are $\log(p/q)+1$ and $-p/q$. This gives the first two terms of (50). The rotation contribution to $U_{ij}$ is exactly the null eigenvalue difference times the alternative high-to-low log ratio times the squared sine of the relative angle, by taking the diagonal expectations of the rotated alternative log. The scalar sectors cancel in $U_{ij}-\mu_{ij}$. The uniform block gaps control the remainders, and $\sqrt m\,h_N^2\to\gamma$ gives the third term and the limit. The diagonals and normalized coherences in this formula are independent of $M$. Nonnegativity follows by pinching data processing.
+
+For column 1, the two limiting high and low likelihood ratios differ by a factor $e^a$. The uniform lower bound in Lemma 11.1 gives $L_{i1}\ge c\gamma(r_i^2+s_1^2)$. In column 2 the two ratios both equal $c_2$, so $\Delta_2=\Delta/c_2$ and $g_2=g$. Substitution yields the stated square, which is positive for the selected pair when $j_*=2$. Equation (49) now gives (51).
+

@@ -1,0 +1,113 @@
+## 18. Exact alternative costs for the collective projection
+
+On each copy project onto the vacuum, one-particle and double-occupation sectors. Fix a pattern with $l$ one-particle slots. Their Schur–Weyl decomposition, with $r=0,\ldots,\lfloor l/2\rfloor$, is
+
+$$
+(\mathbb C^2)^{\otimes l}
+ =\bigoplus_r\big[(\det)^r\operatorname{Sym}^{d}(\mathbb C^2)\big]\otimes\mathcal M_{l,r},
+\qquad
+d=l-2r,\qquad
+\dim\mathcal M_{l,r}=\binom lr-\binom l{r-1}.
+\tag{52}
+$$
+
+Here $(\det)^r$ denotes the one-dimensional determinant representation and $\binom l{-1}=0$. The spin is $d/2$. A one-particle block $A_0$ acts as $(\det A_0)^r\operatorname{Sym}^d A_0$ on the spin space and as identity on the multiplicity. The rank formula follows by counting fixed excitation weights on the two sides of (52). In addition to the pattern and spin, measure the total number $v$ of low fixed-orbital occupations on the single slots. This observable commutes with the spin projections and restricts to $r+K$, with $K\in\{0,\ldots,d\}$ the excitation observable in the fixed basis of $\operatorname{Sym}^d(\mathbb C^2)$. The joint projections form a PVM on the actual observed tensor Fock space and preserve the particle number on each copy. The pattern and $v$ determine the four orbital occupation counts. [Keyl–Werner, arXiv:quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1)
+
+Conditional on pattern and spin, the spin density is proportional to $\operatorname{Sym}^d A_0$. With $J_u=\operatorname{diag}(1,e^u)$ in fixed orbital order, multiplicativity and trace cyclicity give
+
+$$
+\mathbb E_{A_0}(e^{uK}\mid \text{pattern},r)
+=\frac{\operatorname{tr}_{\rm spin}\operatorname{Sym}^d(J_u^{1/2}A_0J_u^{1/2})}
+       {\operatorname{tr}_{\rm spin}\operatorname{Sym}^d A_0}.
+\tag{53}
+$$
+
+Suppose the diagonal of $A_0$ is $(a_m,b_m)\to(\alpha,\beta)$ and its coherence $w_m$ obeys $\sqrt m\,|w_m|^2\to G$. For $|u|\le u_0=\frac12\log(\alpha/\beta)$, the top tilted eigenvalue is
+$a_m+e^u|w_m|^2/(a_m-e^u b_m)+O(|w_m|^4)$. The ratio of the smaller to larger eigenvalue is bounded away from 1 on this interval. The trace of the symmetric power equals the top eigenvalue to power $d$ times a truncated geometric sum with bounded log, including when $d=0$. Because $d\le m$, (53) gives, uniformly in pattern and spin,
+
+$$
+\frac{\log\mathbb E_{A_0}(e^{uK}\mid\text{pattern},r)}{\sqrt m}
+=\frac d m\,G\,\psi_*(u)+o(1),\qquad
+\psi_*(u)=\frac{e^u}{\alpha(\alpha-e^u\beta)}-\frac1{\alpha\Delta},
+\qquad
+\psi_*'(0)=\Delta^{-2}.
+\tag{54}
+$$
+
+Under a null, one may couple pattern and spin with a measurement of the excitation $k$ in its own eigenbasis. This leaves the pattern and spin marginal unchanged. Given that block, $k$ has a truncated geometric law with ratio bounded away from 1, so $k=O_{\Pr}(1)$ uniformly. The high-minus-low eigen-orbital count is $d-2k$. It is a sum of $m$ bounded iid variables in that row, with one-copy mean $\Delta_i$, the moving difference of the two null one-particle eigenvalues. Thus
+
+$$
+d=m\Delta_i+O_{\Pr}(\sqrt m),\qquad d/m\longrightarrow\Delta
+\quad\text{in probability under null }i.
+\tag{55}
+$$
+
+For the fixed-orbital PVM, (54) and exponential Markov bounds at small fixed tilts of both signs give $K/\sqrt m\to\gamma r_i^2/\Delta$ in null $i$ probability. Indeed, on $|d/m-\Delta|$ sufficiently small, the derivative of the limiting normalized log moment at zero is arbitrarily close to $\gamma r_i^2/\Delta$. For each fixed positive tolerance a tilt of each sign makes the corresponding conditional tail decay exponentially at speed $\sqrt m$. Equation (55) controls the other blocks.
+
+Write $L_{ij}^{(m)}$ for the likelihood sum from §3 evaluated on the counts of a refined outcome, and set
+
+$$
+F_{ij}^{\rm diag}=\operatorname{diag}_w\sqrt{P_i(w)/Q_j(w)},\qquad
+\widetilde\sigma_{ij}=F_{ij}^{\rm diag}\,\sigma_j^{\rm alt}\,F_{ij}^{\rm diag}.
+$$
+
+The tilted density has diagonal $P_i$ and trace one. The tensor of $F_{ij}^{\rm diag}$ is scalar on each joint projection because the counts are fixed there. Thus for every refined outcome $\omega$ the actual alternative probability obeys the exact identity
+
+$$
+\Pr_{\sigma_j^{\rm alt}}(\omega)
+  =e^{-L_{ij}^{(m)}(\omega)}\,\Pr_{\widetilde\sigma_{ij}}(\omega),
+\tag{56}
+$$
+
+where the probabilities use the respective $m$-fold powers. In the one-particle block the tilt multiplies the coherence by a factor tending to $c_j$.
+
+For the selected pair put $G_R=\gamma r_{i_*}^2$, $G_S=\gamma c_{j_*}^2s_{j_*}^2$, $k_R=G_R/\Delta$ and $k_S=G_S/\Delta$. These last two constants differ. Define
+
+$$
+\begin{aligned}
+\delta&=|k_R-k_S|/4,\qquad C_\psi=\tfrac12\max_{|v|\le u_0}|\psi_*''(v)|,\\
+u&=\operatorname{sgn}(k_R-k_S)\min\left\{u_0,
+            \frac{|k_R-k_S|-\delta}{2(1+\Delta G_SC_\psi)}\right\},\\
+B_*&=u k_R-|u|\delta-\Delta G_S\psi_*(u),\\
+\delta_d&=\min\{\Delta/4,B_*/[8(1+G_S|\psi_*(u)|)]\},
+\qquad \tau=B_*/4.
+\end{aligned}
+\tag{57}
+$$
+
+Taylor's bound and $\psi_*'(0)=\Delta^{-2}$ give $B_*\ge |u|(|k_R-k_S|-\delta)/2>0$. Let $G_i$ be the full outcome space for $i\ne i_*$, and put
+
+$$
+G_{i_*}=\{|d/m-\Delta|\le\delta_d,\ |K/\sqrt m-k_R|\le\delta\}.
+$$
+
+Its null $i_*$ probability tends to one. For the $\widetilde\sigma_{i_*j_*}$ probability, condition on each pattern and spin with $|d/m-\Delta|\le\delta_d$. On $G_{i_*}$ one has $uK/\sqrt m\ge u k_R-|u|\delta$. Applying (54) with $G_S$ gives a normalized log probability bound of $-B_*+B_*/8+o(1)$, uniformly over those blocks. Averaging gives $\Pr_{\widetilde\sigma_{i_*j_*}}(G_{i_*})\le e^{-2\tau\sqrt m}$ for all sufficiently large rows. This estimate includes a zero coherence limit on either side.
+
+Let $\tau_{ij}$ be $\tau$ on $(i_*,j_*)$ and zero elsewhere. At a real threshold $A$ accept the union over $i$ of refined outcomes in $G_i$ satisfying
+
+$$
+L_{ij}^{(m)}\ge A+\log 2-\sqrt m\,\tau_{ij},\qquad j=1,2 .
+\tag{58}
+$$
+
+For each $i,j$, (56) bounds the cost of the $i$-th accepting set against actual alternative $j$ by $e^{-A-\log 2+\sqrt m\,\tau_{ij}}\Pr_{\widetilde\sigma_{ij}}(G_i)$. The selected-pair bound and the trivial probability bound for the other pairs make every term at most $e^{-A}/2$ for all large rows. The projection therefore costs at most $e^{-A}$ against each actual alternative.
+
+Under null $i$, summing the PVM over $r$ restores the fixed-orbital count distribution. The two log likelihood sums use the same counts. The bounded one-copy scores have centered covariance tending to (25), so their joint centered law divided by $\sqrt m$ tends to $Z$ by the bounded triangular-array CLT. Taking only the $i$-th accepting set under its null in (58), the limiting upper bound on worst rejection at $A=mI+\sqrt m\,x$ is
+
+$$
+\max_i\Pr\{\min_j(Z_j+d_{ij}+\tau_{ij})<x\}.
+\tag{59}
+$$
+
+Each Gaussian boundary has zero mass and the event discarded from the selected null has probability $o(1)$. Let $x_\tau=x_\epsilon((\tau_{i_*1},\tau_{i_*2}))>x_0$ by the strict coordinate effect in §16. Fix
+
+$$
+\eta=(x_\tau-x_0)/2,\qquad
+M>1+\max\{x_\tau-x_0,\ \max_j L_{i_*j}\}.
+\tag{60}
+$$
+
+These choices use only the frozen limits and the tie, since Proposition 17.1 is independent of $M$. At $x=x_0+\eta$ both rows of (59) are strictly below $\epsilon$. The projection (58) consequently satisfies both error requirements for all sufficiently large rows of the calibrated sequence.
+
+For the restricted orbital problem, the union of the two ordinary likelihood acceptance sets at margin $\log 2$ gives the classical direct bound. For any feasible orbital effect, the accepted $P_i^{\otimes m}$ mass on $\{L_{ij}^{(m)}\le A-m^{1/4}\}$ is at most $e^{-m^{1/4}}$ by change of measure. The union over $j$ thus gives a converse with error at most $2e^{-m^{1/4}}$. The same joint CLT and strict crossings give the coefficient $\min\{x_0,x_0+M\}=x_0$. This proves (47). At $x=x_0+\eta$ the fixed-orbital Gaussian rejection exceeds $\epsilon$, while the collective projection attains level $\epsilon$.
+
