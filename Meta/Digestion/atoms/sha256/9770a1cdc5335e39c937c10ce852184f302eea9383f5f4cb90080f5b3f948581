@@ -1,0 +1,21 @@
+**Theorem 79.1 (Finite matched displacement).** Suppose the extreme eigenvalues of $E$ on $S$ are $\alpha<\beta$ and $\alpha<p<\beta$. Set $w=\beta-\alpha$, $A=\log(\sigma|_S)$, $f(t)=\log\operatorname{Tr}\exp(A+tE)$ and $\Omega_t=\exp(A+tE-f(t)I_S)$. There is a unique finite $\lambda$ such that $\operatorname{Tr}\Omega_\lambda E=p$. Write $\ell=D(\Omega_\lambda\Vert\sigma)-d(p\Vert q)$ and $\tau=w|\lambda|$. Then
+
+$$
+\begin{aligned}
+\Delta &=D(\rho\Vert\Omega_\lambda)+\ell,\\
+\|\Omega_\lambda-R_p\|_1^2 &\le 2 e^\tau\ell,\\
+\|\rho-R_p\|_1^2 &\le (2+2e^\tau)\Delta .
+\end{aligned}                                                    \tag{79.1}
+$$
+
+The bounds apply in every finite dimension, without a lower bound on the nonzero eigenvalues of $\sigma$ or on the two outcome probabilities. For $\tau\le\log(3/2)$ they give coefficients $3$ for the matched state and $5$ for every source with that mean. If $E$ is scalar on $S$, or if $p=q$, the return is $\sigma$ and Pinsker gives coefficient $2$ for $\rho$.
+
+Proof. The trace derivative gives $p_t=f'(t)=\operatorname{Tr}\Omega_t E$ and the second derivative is the centered Kubo–Mori variance $v_t=f''(t)$. In an eigenbasis of $\Omega_t$ with eigenvalues $a_i>0$, put $m(x,y)=(x-y)/(\log x-\log y)$ with $m(x,x)=x$. The divided difference of the exponential gives
+
+$$
+v_t=\sum_{ij}m(a_i,a_j)|E_{ij}|^2-p_t^2
+    =\sum_{ij}m(a_i,a_j)|(E-p_t I_S)_{ij}|^2.
+$$
+
+Thus $v_t>0$. For $t>0$, $f(t)-t\beta$ is bounded above and below by constants depending on $A$ and $\dim S$, by bounding the largest eigenvalue of $A+tE$ and then its exponential trace. Convexity gives $p_t\to\beta$. Complementing $E$ gives $p_t\to\alpha$ as $t\to-\infty$. Strict increase and continuity now give the unique match. Since $\log\Omega_\lambda=A+\lambda E-f(\lambda)I_S$, trace expansion at the matched mean gives the first line of (79.1). It also gives the unique minimum of the true loss on the mean fibre.
+

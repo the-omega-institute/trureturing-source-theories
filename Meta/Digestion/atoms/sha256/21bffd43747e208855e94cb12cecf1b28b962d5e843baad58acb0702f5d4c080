@@ -1,0 +1,22 @@
+**Proposition 80.1 (Sharp small-diameter limit).** For each $\eta>0$, take the supremum of $\|\Omega_\lambda-R_p\|_1^2/\ell$ over the positive-loss data of Theorem 79.1 with $0<w|\lambda|\le\eta$. As $\eta\downarrow0$, this supremum tends to $2$. There are sequences attaining the limit with retained reference and source both of rank two and $p,q\to0$. The same holds with $p,q\to1$.
+
+Proof. The upper bound is $2e^\eta$. Fix $0<a<1$, put $\sigma=I_2/2$ and $E=q\,\operatorname{diag}(1+a,1-a)$ for $0<q<1/(1+a)$. Take $\lambda=q^{-1/2}$ and $x=\lambda a q$, so $w|\lambda|=2x\to0$. With $J=\operatorname{diag}(1,-1)$ the exact states and probabilities are
+
+$$
+\Omega_\lambda=\tfrac12(I+\tanh(x)J),\qquad
+p=q(1+a\tanh x),\qquad
+R_p=\tfrac12(I+c\tanh(x)J),\qquad c=\frac{q a^2}{1-q}.
+$$
+
+The binary measurement channel has actual outputs $\operatorname{diag}(p,1-p)$ and $\operatorname{diag}(q,1-q)$. These are distinct and faithful at every parameter. The loss satisfies
+
+$$
+D(\Omega_\lambda\Vert\sigma)=x\tanh x-\log\cosh x
+  =x^2/2+O(x^4),\qquad
+0\le d(p\Vert q)\le\frac{(p-q)^2}{q(1-q)}=c\tanh^2x.
+$$
+
+The classical upper bound follows from $\log u\le u-1$. Thus $\ell/x^2\to1/2$, whereas $\|\Omega_\lambda-R_p\|_1^2/x^2=(1-c)^2\tanh^2(x)/x^2\to1$. This gives positive loss for small $q$ and quotient tending to $2$, with $\lambda\to+\infty$. Both outputs are rank two until the limit. The same effect is the compression of a projection under the isometry of §79, so this sharp sequence also has a projective realization with a supported reference. Complementing $E$ proves the assertion at $1$.
+
+The window also allows joint probability and input spectral collapse with unbounded relative operator order. Take $N>1$, $\sigma=\operatorname{diag}(1-e^{-N},e^{-N})$ and $E$ the projection onto $(N^{-1/2},\sqrt{1-1/N})$. For fixed $0<\lambda\le\log(3/2)$, $q\sim 1/N$ and $p_\lambda\le e^\lambda q$ by $v_t/p_t\le1$. The diagonal gap of $\log\sigma+\lambda E$ is asymptotic to $N$ and the off-diagonal entry to $\lambda/\sqrt N$. Its top eigenvector has squared second component asymptotic to $\lambda^2/N^3$ and its Gibbs weight tends to one. Thus $\langle e_2,\Omega_\lambda e_2\rangle/\langle e_2,\sigma e_2\rangle\to\infty$.
+

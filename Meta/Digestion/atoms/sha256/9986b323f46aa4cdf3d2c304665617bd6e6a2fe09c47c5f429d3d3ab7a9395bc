@@ -1,0 +1,15 @@
+**The scalar moment law.** Apply Stahl's BMV theorem to $A$ and $E$. Theorems 1 and 2 and (1.15) of his paper give a positive measure $\mu$ supported on $[\alpha,\beta]$ for $\operatorname{Tr}\exp(A-tE)$. It has mass one at $t=0$. Both the exponential trace and the compactly supported Laplace transform are entire in $t$, so $\operatorname{Tr}\exp(A+tE)=\int e^{tx}\,d\mu(x)$ for every real $t$. Let $d\mu_t=e^{tx-f(t)}d\mu(x)$, $k_t=p_t(1-p_t)$ and $h_t=k_t-v_t$. Then
+
+$$
+p_t=\mathbb E_{\mu_t}x,\qquad
+v_t=\operatorname{Var}_{\mu_t}(x),\qquad
+h_t=\mathbb E_{\mu_t}[x(1-x)].
+$$
+
+In particular $k_t>0$, $r_t=v_t/k_t\in(0,1]$, and either $h$ vanishes identically or $h_t>0$ for every finite $t$. Exchange the outcomes if necessary so that $\lambda\ge0$. This exchanges $E$ with $I_S-E$ and sends the matching field to $-\lambda$ without changing the states, losses or $\tau$. The difference of the binary log odds $\theta_t=\log(p_t/(1-p_t))-\log(q/(1-q))$ has derivative $r_t$ and $\theta_0=0$. The loss of $\Omega_t$ is $t p_t-f(t)-d(p_t\Vert q)$, with derivative $v_t(t-\theta_t)$. Integrating gives
+
+$$
+\ell=\int_{0<s<t<\lambda}\frac{h_s}{k_s}v_t\,ds\,dt
+    =\int_0^\lambda(p_\lambda-p_s)\frac{h_s}{k_s}\,ds.            \tag{79.2}
+$$
+

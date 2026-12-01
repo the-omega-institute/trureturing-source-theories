@@ -1,0 +1,17 @@
+**Comparison of the integrals.** For $h\equiv0$, (79.2) and (79.4) give zero loss and zero error. For positive $h$ and $s<t$, direct cancellation gives
+
+$$
+\frac{g_sg_t}{(h_s/k_s)v_t}
+=\frac{p_\lambda}{p_t}
+ \sqrt{\frac{v_s}{v_t}\frac{h_t}{h_s}\frac{1-p_s}{1-p_t}} .
+$$
+
+The logarithmic derivative of $h_t$ is at most $\beta-p_t$, by reweighting $\mu_t$ with $x(1-x)$. The third centered moment gives $v'_t\ge(\alpha-p_t)v_t$. Taking the expectation of $(x-\alpha)(\beta-x)\ge0$ yields $v_t\le(p_t-\alpha)(\beta-p_t)$. Hence $v_t/p_t\le\beta-p_t$, $v_t/(1-p_t)\le p_t-\alpha$, and
+
+$$
+\frac{d}{dt}\log\frac{h_t}{v_t(1-p_t)}
+  \le(\beta-p_t)+(p_t-\alpha)+(p_t-\alpha)\le2w .
+$$
+
+It follows that the ratio is at most $e^{w(\lambda-t)}e^{w(t-s)}\le e^{w\lambda}$. Integrate over the triangle and use (79.2) to bound $(\int g_s\,ds)^2$ by $2e^{w\lambda}\ell$. For the last line of (79.1), the triangle inequality and Pinsker bound the trace error by $\sqrt{2 D(\rho\Vert\Omega_\lambda)}+\sqrt{2e^\tau\ell}$. Scalar Cauchy–Schwarz completes the proof.
+
