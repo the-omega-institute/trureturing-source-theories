@@ -1,0 +1,10 @@
+**Corollary 2.** For any integer $q\ge2$ coprime to $3$, the same $X_k$ admits a connected $5q$-sheet cochain $\alpha_{k,q}$ with
+
+$$
+\delta_{X_k}(\alpha_{k,q})=1/F_k,\qquad
+D_{X_k}(\alpha_{k,q})\ge\frac{2L(k/q+1)}{3F_k}.
+\tag{12}
+$$
+
+**Proof.** Replace $C_2$ in (6) by $C_q$. Set the second coordinate of $x_i$ to $3^i\bmod q$ and that of each mask generator to its scalar gain times $3^{k-1}\bmod q$, retaining the first coordinates. The digit equations and all mask exponent equations hold by direct substitution. The image of $x_0$ generates $C_q$ alone, and $S,T$ generate the first factor after cancelling their second coordinates. The resulting quotient of the same punctured group is onto $A_5\times C_q$. Use its transitive action on $\{1,2,3,4,5\}\times C_q$ and the cochain construction of Section 3. The punctured boundary acts by translation by $\pm3^k$, a nonzero unit modulo $q$. Each circle transport consists of five cycles of length $q$. For any flat target the order on each circle divides $3^{k-i}$. If every directed match on a source $q$-cycle agreed, that cycle would also be a target cycle, which contradicts $q\ge2$ and $\gcd(q,3)=1$. There is at least one disagreement in every source $q$-cycle. Thus the cost in (9) is at least $1/q$ for $i<k$ and again $1$ for $i=k$. Summing with the identical weights gives (12). Taking $q=k$ when $3\nmid k$, and $q=k+1$ otherwise, gives unbounded connected sheet counts with $D/\delta\ge2L/3\to\infty$. At $q=2$ equation (12) recovers Theorem 1. $\square$
+

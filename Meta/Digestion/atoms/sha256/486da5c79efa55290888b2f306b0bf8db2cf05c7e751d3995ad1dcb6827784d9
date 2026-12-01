@@ -1,0 +1,26 @@
+## 5. Edge-disjoint Smith circles and the lower bound
+
+For $0\le i\le k$ and $0\le l\le L$ let $P_{i,l}$ be the three-edge circle at anchor $i$ in cylinder level $l$, with its based stem omitted. There are exactly $(k+1)(L+1)$ such loops, using $3(k+1)(L+1)$ distinct horizontal circle edges. They are pairwise edge-disjoint, because distinct circles at the bottom have disjoint edges and different levels have different horizontal edges. The attaching discs add private edges but do not identify any of these horizontal edges. The cylinder homotopies and the anchor stems identify each loop with $x_i$ up to change of basepoint and conjugation, both on $X$ and on $Y$.
+
+For the source $\alpha_k$, every $P_{i,l}$ has fixed-point-free involution holonomy by (6), including when its local fibre is in a different frame. For any flat target on $X$, its based holonomy is a representation of $\pi_1(X,r)$. By (5), every target holonomy on $P_{i,l}$ has order dividing $3^{k-i}$ and in particular has odd order. For $i=k$ it is identity. This argument covers arbitrary target actions, including disconnected actions and actions with nontrivial masked holonomy. Equation (8) gives
+
+$$
+\sum_{e\in P_{i,l}}b_e\ge
+\begin{cases}1/2,&0\le i<k,\\1,&i=k.\end{cases}
+\tag{9}
+$$
+
+Let $t_l=1$ for $l=0,L$ and $t_l=2$ for $0<l<L$. Each horizontal circle edge belongs to exactly one cylinder triangle in every adjacent band, regardless of which diagonal is chosen. Its degree in $X$ is therefore at least $t_l$, allowing additional word-disc incidences. All weights are nonnegative, so edge disjointness, (7) and (9) imply
+
+$$
+\begin{aligned}
+d_w(\alpha_k,\beta)&\ge\frac1{3F}\sum_{e\in X(1)}\deg_X(e)b_e\\
+&\ge\frac1{3F}\sum_{l=0}^L t_l\sum_{i=0}^k\sum_{e\in P_{i,l}} b_e\\
+&\ge\frac1{3F}\sum_{l=0}^L t_l\left(\frac{k}{2}+1\right)\\
+&=\frac{(k+2)L}{3F}.
+\end{aligned}
+\tag{10}
+$$
+
+The last equality uses $\sum_l t_l=2+2(L-1)=2L$. Each edge in the inner sum occurs once, and the factor $3F$ comes from the full triangle-to-edge marginal. The weight of the deleted triangle is included throughout. By taking the infimum over flat comparisons, (10) proves the distance assertion of (1). Dividing the exact defect by this lower bound gives the stated bound on $h_1$.
+

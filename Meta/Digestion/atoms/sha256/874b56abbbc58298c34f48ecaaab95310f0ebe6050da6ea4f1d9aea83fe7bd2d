@@ -1,0 +1,41 @@
+## 2. The actual simplicial complex and its puncture
+
+Fix $k$ and write $X=X_k$, $F=F_k$. The bare source theta graph has vertices $a,b,c,d$ and rows $ab,ac,cb,ad,db$, oriented from $a$ to $b$ along each of its three paths. Each source vertex has two physical copies, joined by a vertical directed from minus to plus. For each row $e$ introduce four paths $U_e,P_e,L_e,Q_e$ of lengths $4,5,4,5$, with internally private vertices. The first two are in the upper layer and the last two in the lower layer, each oriented along its row. The physical verticals and the horizontal segments are all at cylinder height zero. Their union is $G$. The gain is one on the first segment of each $U_e$ and $Q_e$, and zero on every other edge. For a signed integral cycle $z$, $H(z)$ is the sum of its coefficients on these gain-one segments. The connected mask has
+
+$$
+ |G(0)|=8+5(3+4+3+4)=78,\qquad |G(1)|=4+5(4+5+4+5)=94,
+$$
+
+and cycle rank $94-78+1=17$.
+
+Root the mask at $r=a^+$. Let $s$ traverse $U_{ab}P_{ab}^{-1}$ and let $v$ descend at $a$, traverse $Q_{ac}L_{ac}^{-1}$, then ascend at $a$. Their lengths are $9$ and $11$, and both have gain one. Remove the marked segment from each of their connector cycles. The remaining upper and lower connector paths together with the vertical at $a$ form a forest of gain-zero edges. The gain-zero subgraph of the mask is connected, using the $P,L$ paths and verticals and the remaining tails of the $U,Q$ paths. Extend the forest to a spanning tree of this subgraph. The two removed edges have based fundamental loops exactly $s,v$. Let $\gamma_j$ denote the other 15 fundamental loops, oriented along their chords, and $a_j=H(\gamma_j)\in\{0,1\}$. They and $s,v$ form the integral cycle basis after passing to chains, and the corresponding based paths form a free basis of $\pi_1(G,r)$.
+
+Extend $G$ to a graph $\Gamma$ by a path of $k+1$ new private anchors issuing from $r$. At its anchor $i$, for $0\le i\le k$, place an unfilled three-edge circle with two further private vertices. Its based loop through the anchor path is $x_i$, with $x_0=u$. Extend the tree along the anchor path and two edges of each circle. The count of new edges is $4(k+1)$, and the length of a full based excursion along $x_i$ is $2i+5$.
+
+Use the graph cylinder $\Gamma\times[0,L]$ with integer levels, triangulating every graph-edge square over a unit interval by one diagonal. The prime $3$ has binary expansion $11$, so the digit multiplication rule of [3] gives one word $x_{i-1}^3x_i^{-1}$ at each stage $1\le i\le k$. The mask and terminal words are
+
+$$
+ (sv)^2s^{-3}x_{k-1}^{-1},\qquad s^3v^{-5}x_{k-1}^{2},\qquad
+ \gamma_jx_{k-1}^{-a_j}\ (1\le j\le15),\qquad x_k.
+\tag{4}
+$$
+
+The first two are assigned heights $6,7$. There are $17+k+1=k+18$ words altogether, with the other 15 mask words and the $k$ digit words at distinct consecutive levels starting at $8$, and the terminal word last at level $L=k+23$. Products in (4) specify based excursions, using the same physical directions as the connector paths. We retain the full excursions, including the stems, so the realization requires no free reduction of its rim words. Reversing the convention for concatenating paths reverses the multiplication order of the transports, and all relation checks below hold in either convention.
+
+Here are the disc attachments on the genuine simplicial complex. For a word of length $\ell$, use an abstract polygon with rim flags $v_0,\ldots,v_{\ell-1}$ and private vertices $z_0,\ldots,z_{\ell-1}$ on an inner polygon. Join the two with strip triangles
+
+$$
+\{v_j,v_{j+1},z_{j+1}\},\qquad \{v_j,z_{j+1},z_j\}\qquad(j\bmod\ell).
+$$
+
+Triangulate the inner polygon by alternating ears from the two ends of its cyclic order. This forms a triangulated abstract disc whose boundary maps along the specified rim walk at the assigned level. All words have $\ell\ge3$ and consecutive rim vertices, including the cyclic pair, are distinct. Repetitions of nonconsecutive rim vertices and edges are allowed. Each private strip vertex has exactly two outer neighbours, coming from consecutive rim flags, so these neighbours remain distinct after attaching. Private vertices have distinct names for all flags and discs. The strip triangles with one private vertex are distinct by that vertex, and the strip triangles with two private vertices are distinct by the corresponding consecutive pair. The ear triangles involve only private vertices. Thus the rim identifications introduce no collapsed or duplicated non-rim simplices. The simplicial complex realizes precisely the topological attachment of the abstract discs along their boundaries. Each cylinder edge lies in a square triangulation because $\Gamma$ has no isolated vertices. Each new private edge lies in a word-disc triangle. Hence $X$ is pure and connected.
+
+The cylinder retracts to $\Gamma$. By van Kampen, its based free generators $s,v,\gamma_j,x_i$ give a presentation for $\pi_1(X,r)$ with relations the digit words and (4). In particular the nonabelian relations imply
+
+$$
+x_i=u^{3^i}\quad(0\le i\le k),\qquad u^{3^k}=1.
+\tag{5}
+$$
+
+Choose any ear triangle $f$ in the terminal word disc, and put $Y=X\setminus\mathring f$, retaining the entire one-skeleton. The triangle lies wholly in the interior of the original abstract disc, since even the boundary of the inner polygon is strictly inside its outer rim. Removing its open triangle leaves a closed annulus. The annulus deformation retracts to its outer rim, fixing the rim pointwise. This deformation descends through the outer rim identifications and extends by the identity to the rest of the complex. Consequently $\pi_1(Y,r)$ has precisely the same presentation with the final relation $x_k=1$ omitted. The boundary of $f$, transported to the root along a path, represents a conjugate of $x_k$ or $x_k^{-1}$. All three edges of $f$ were interior edges of the abstract disc and belong to another triangle of that disc. Hence $Y$ still has covered edges. Identity (5) without its final equality holds in $\pi_1(Y,r)$.
+

@@ -1,0 +1,34 @@
+## 1. Statement and conventions
+
+Let $X$ be a finite connected pure two-dimensional simplicial complex with $F=|X(2)|>0$ unoriented triangles. Here $X(i)$ denotes the set of unoriented $i$-simplices. Use the descending probability measures
+
+$$
+\mu_2(t)=\frac1F,\qquad
+w_e=\mu_1(e)=\frac{\deg_X(e)}{3F},\qquad
+\mu_0(v)=\frac{|\{t\in X(2):v\in t\}|}{3F}.
+$$
+
+Here $\deg_X(e)$ counts triangles containing $e$. Indeed $\sum_e\deg_X(e)=3F$, and $\mu_0(v)=\frac12\sum_{e\ni v}w_e$ since a triangle containing $v$ contributes two incident edges. Each measure has total mass one. On oriented simplices divide the displayed masses by the number of orientations (two for an edge and six for an ordered triangle). All defect and distance averages below are unchanged by that convention.
+
+A permutation cochain of size $m\ge2$ assigns a map $\alpha_e\in\mathrm{Sym}(m)$ from the fibre at the tail of an oriented edge to that at its head, with $\alpha_{\bar e}=\alpha_e^{-1}$. The transport along a walk is the composition of its successive maps, acting on the left. Write $\alpha(\partial t)$ for the cyclic transport at a chosen vertex of a triangle, and define
+
+$$
+\delta_X(\alpha)=\frac1F\sum_{t\in X(2)}\frac{|\{a\in[m]:\alpha(\partial t)(a)\ne a\}|}{m}.
+$$
+
+The summand is independent of the starting vertex and direction by conjugation and inversion. A cochain is flat when every triangle transport is the identity. For a cochain $\beta$ of size $N\ge2$, put
+
+$$
+ A_e(\alpha,\beta)=|\{a\in[\min(m,N)]:\alpha_e(a)=\beta_e(a)\}|,\qquad
+ d_w(\alpha,\beta)=\sum_{e\in X(1)}w_e\left(1-\frac{A_e(\alpha,\beta)}{\max(m,N)}\right).
+$$
+
+Common input-output pairs are exchanged under taking inverses, so $A_e$ is independent of the selected edge orientation. With the flexible Hamming convention of [1, 2], write
+
+$$
+ D_X(\alpha)=\inf_{N\ge2,\ \beta\text{ flat in }\mathrm{Sym}(N)}d_w(\alpha,\beta),\qquad
+ h_1(X,\mathrm{Sym})=\inf_{m\ge2,\ \delta_X(\alpha)>0}\frac{\delta_X(\alpha)}{D_X(\alpha)}.
+$$
+
+The graph cover of $\alpha$ has vertices $(v,a)$ with $a\in[m]$, and over each edge $v\to w$ it joins $(v,a)$ to $(w,\alpha_e(a))$. We call the cochain connected when this graph is connected. A vertex gauge consists of arbitrary permutations in the fibres, acting on the transport $v\to w$ by $\alpha_e\mapsto g_w^{-1}\alpha_e g_v$.
+

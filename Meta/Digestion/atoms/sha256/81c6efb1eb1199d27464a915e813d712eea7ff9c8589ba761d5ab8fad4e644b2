@@ -1,0 +1,29 @@
+## 4. Flexible Hamming comparisons and closed-walk constraints
+
+We use an elementary inequality valid for any source cochain $\alpha$ of size $m\ge2$ on a finite connected complex with descending edge weights. Let $\beta$ be any flat target of size $N\ge2$. If $N<m$, extend every target transport by fixed points to size $m$. The extension is flat and retains every old common agreement with the denominator still equal to $m$. Its distance is at most the old distance. It therefore suffices to obtain a lower bound for all $N\ge m$.
+
+For such a target define
+
+$$
+b_e=\frac{|\{a\in[m]:\alpha_e(a)\ne\beta_e(a)\}|}{m},\qquad B=\sum_e w_e b_e.
+$$
+
+The inverse edge orientations have the same $b_e$ because common agreements are counted as pairs. Since $0\le B\le1$, the precise unequal-size normalization gives
+
+$$
+d_w(\alpha,\beta)=1-\frac mN+\frac mN B\ge B.
+\tag{7}
+$$
+
+Let $P$ be a walk. The source prefix before each step is a bijection from its initial $m$ labels to the $m$ labels at the current vertex. Exactly a fraction $b_e$ of initial labels encounter a source-target disagreement at that step along the source path. If none of these events occurs along a starting label's source path, induction on the steps shows that the entire comparison path has the same outputs. This applies even when the target may send some labels outside $[m]$, because equality at every previous step keeps the path in $[m]$. Taking the union bound over step occurrences yields
+
+$$
+\sum_{e\text{ occurring in }P}b_e\ \ge\
+\frac{|\{a\in[m]:\alpha(P)(a)\ne\beta(P)(a)\}|}{m}.
+\tag{8}
+$$
+
+For a closed walk $P$, suppose $\alpha(P)$ is a fixed-point-free involution and $\beta(P)$ has odd order. Each pair $\{a,\alpha(P)(a)\}$ costs at least one disagreement. Two agreements on that pair would give a two-cycle in $\beta(P)$, incompatible with its odd order. Hence the right side of (8) is at least $1/2$. If $\beta(P)$ is identity it is exactly $1$.
+
+These estimates allow independently chosen target frames. In particular, for any source vertex gauges in $\mathrm{Sym}(m)$ and $N\ge m$, apply the same gauges extended by fixed points to the target. This permutes the initial $m$ labels and applies the same bijection to both outputs, preserving each agreement count. It also preserves flatness and gives a bijection on targets of size $N$. Applying the inverse gauges and the fixed-point extension argument for smaller targets proves invariance of $D_X$ under arbitrary source gauges. Alternatively (8) and the order tests hold after any independent reindexing of either cochain, by conjugacy of closed-walk holonomy. Thus the bound concerns the infimum over every flat target and every choice of frames, with no prescribed target monodromy sector.
+

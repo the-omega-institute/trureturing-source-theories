@@ -1,0 +1,42 @@
+## 6. Triangle count and the retained integer and CSS structure
+
+The actual number of cylinder triangles is $2|\Gamma(1)|L=2(98+4k)L$. Every word disc of length $\ell$ has $2\ell$ strip triangles and $\ell-2$ ears. As proved in Section 2 these survive as distinct simplices. Thus if $\ell_w$ denotes the length of an attaching word's full rim walk,
+
+$$
+F=2(98+4k)L+\sum_w(3\ell_w-2).
+\tag{11}
+$$
+
+The based $x_i$ length is $2i+5$, giving length $8i+14=3(2i+3)+(2i+5)$ for the digit word at stage $i$. The terminal word has length $2k+5$. Any based mask fundamental loop has length at most $155=2\cdot77+1$ from the mask tree size. For each of the 15 individual words the length is at most $155+(2k+3)$. The two mixed words have combined length at most
+
+$$
+ (5\cdot9+2\cdot11)+(3\cdot9+5\cdot11)+3(2k+3)=6k+158.
+$$
+
+Summing gives $\sum_w\ell_w\le4k^2+56k+2533$. In particular,
+
+$$
+\begin{aligned}
+2(98+4k)L&\le F\\
+&\le 2(98+4k)(k+23)+3(4k^2+56k+2533)\\
+&=20k^2+548k+12107.
+\end{aligned}
+$$
+
+Here the upper bound discards the negative $-2(k+18)$ term in (11). Subtracting the upper bound from $140(k+2)(k+23)$ gives $120k^2+2952k-5667$, positive at $k=2$ and increasing for $k\ge2$. This proves (3) and, together with (10), yields $D_X(\alpha_k)\ge1/420$ and the claimed divergence of the repair ratio. The complex maintains uniformly bounded vertex degree as $k$ varies. The bottom graph has bounded degree, a rim contains a bounded number of simple tree paths and circle or mask excursions, each level has at most one attached word, and the alternating-ear triangulation has bounded vertex degree. In particular the skeleton has bounded degree while the number of vertices increases.
+
+For integer homology, abelianize the fundamental-group presentation of the full $X$. Each digit relation immediately eliminates $[x_i]$ with unit pivot, giving $[x_i]=3^i[u]$. In the mask basis the two mixed equations are
+
+$$
+-[s]+2[v]-[x_{k-1}]=0,\qquad
+3[s]-5[v]+2[x_{k-1}]=0.
+$$
+
+The determinant on $[s],[v]$ is $5-6=-1$. Hence $[s]=[v]=[x_{k-1}]$. Each of the other 15 equations sets $[\gamma_j]=a_j[x_{k-1}]$ by a unit pivot. Since the mask fundamental cycles give an integral basis and their gains are $1,1,a_j$, the inclusion of any integral mask cycle has class $H(z)[x_{k-1}]=3^{k-1}H(z)[u]$. The final equation $[x_k]=0$ imposes the sole remaining nonunit Smith relation $3^k[u]=0$. This proves (2). The two specified connectors represent the same nonzero class of order three. The punctured abelianization before imposing the final equation is the infinite cyclic group $H_1(Y;\mathbb Z)=\mathbb Z[u]$, with the same integral assignments of the mask generators.
+
+Over $\mathbb F_3$, the same homology presentation gives $H_1(X;\mathbb F_3)=\mathbb F_3[u]$ and zero image of $H_1(G;\mathbb F_3)$ because $k\ge2$. Equivalently, that field presentation follows by the same eliminations on cellular chains after contracting the graph tree. The unfilled representative $u$ at level zero is completely off the physical mask.
+
+Put one qutrit on each edge of $X$. Use the rows of the oriented vertex-edge incidence $\partial_1$ as $X$-type Pauli checks and the columns of $\partial_2$ as $Z$-type Pauli checks over $\mathbb F_3$. Commutation is $\partial_1\partial_2=0$. The number of logical qutrits is $|X(1)|-\operatorname{rank}\partial_1-\operatorname{rank}\partial_2=\dim H_1(X;\mathbb F_3)=1$.
+
+A $Z$-type Pauli supported on the erased edges and centralizing the checks is a cycle in $G$. Its class in $X$ vanishes, so its vector is a boundary and it lies in the stabilizer up to phase. An $X$-type Pauli supported on these edges and centralizing the checks is a cocycle on $X$ that evaluates to zero on $u$. The homology-cohomology pairing over $\mathbb F_3$ is perfect, so its cohomology class vanishes and it is a coboundary, again giving a stabilizer up to phase. A general supported Pauli centralizes the checks exactly when both of its components do. Hence every centralizing Pauli supported on the mask acts on the code space by a scalar. Every supported Pauli that fails to centralize a check has zero compression to that space, since it carries it to a different stabilizer eigenspace. Supported Paulis span the full operator algebra on the erased qutrits. The scalar-compression error-correction criterion therefore holds for the entire mask erasure. The code and homology here refer to the full complex with the terminal face present. The cochain uses the same full complex and its first factor retains the flat masked $A_5$ holonomy. This completes the proof of Theorem 1.
+

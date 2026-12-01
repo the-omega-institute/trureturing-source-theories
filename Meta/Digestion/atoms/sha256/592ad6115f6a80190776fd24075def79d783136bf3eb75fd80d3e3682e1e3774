@@ -1,0 +1,19 @@
+## References and pinned provenance
+
+[1] M. Chapman and A. Lubotzky, *Stability of Homomorphisms, Coverings and Cocycles II: Examples, Applications and Open problems*, arXiv:2311.06706v3, Sections 3.3 and 6.3. https://arxiv.org/html/2311.06706v3
+
+[2] M. Chapman and Y. Peled, *Cocycle stability in permutations of random simplicial complexes*, arXiv:2509.21566v2, Theorems 1.1, 1.3, 1.4, Section 2, Lemma 2.9 and Section 4.2. https://arxiv.org/html/2509.21566v2
+
+[3] *Shared-edge theta Smith readouts*, Theory PR #150, Theorems 5 and 7.1, commit `fd4722366d4e3e493c8d5f871b81bc42c405f810`, volume SHA-256 `f7e285391098c3d3a3d50bdb269faff611b8d73db81ca4ffc85506b54f2ac6ec`. The physical mask, digit and mixed-word construction, Smith class and sharp scalar cap are taken from this antecedent. The 65,126-byte prefix of the locally verified [4] volume matches this SHA-256. https://github.com/the-omega-institute/trureturing-source-theories/blob/fd4722366d4e3e493c8d5f871b81bc42c405f810/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md
+
+[4] *Shared-edge theta Smith readouts*, Theory PR #158, Theorem 9.1 and its physical placement, commit `1fb1eb6a913e3abc5346d7ce6633860e3d23cfff`, volume SHA-256 `610b23d22b25f038aae47f92134389fc2d47db1af9b2584cba6de7c825130a9d`. This specifies the two connector circuits, their $A_5$ labels and the starting disc heights, all retained here. The volume was checked against the exact recorded SHA-256 during preparation of this manuscript. https://github.com/the-omega-institute/trureturing-source-theories/blob/1fb1eb6a913e3abc5346d7ce6633860e3d23cfff/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md
+
+[5] *Bounded-sheet quantitative nonabelian gluing on a random 2-complex*, local proof dated 18 November 2026, `../robust-gluing-hodge-open-anchor-20261118/mathematical-proof.txt`, SHA-256 `444d4932c309dd8b45e1e12b5c53ed7d8d85799d4bf8246146910aa900750466`.
+
+[6] *All-sheet transport reductions, with an explicit compression residual*, local proof dated 18 November 2026, `../robust-gluing-unrestricted-sheet-research-20261118/structural-reductions.txt`, SHA-256 `72571952b2b44653af89bed5b0cee8dc118d6629f70b5b3c40d90f2b4234440b`.
+
+[7] *Finite actions of triangular punctures: a deterministic all-sheet obstruction*, local proof dated 18 November 2026, `../robust-gluing-unrestricted-sheet-research-20261118/profinite-puncture-obstruction.txt`, SHA-256 `1be5a079dcadfc6b221b678c9b57d15d50924dc5ed3c76b8700da1dcf3c052e6`.
+
+[8] *Finite quotients after triangle deletions in Y(n,n^(-3/4))*, local proof dated 18 November 2026, `../gluing-finite-quotient-size-puncture-20261118/finite-quotient-proof.txt`, SHA-256 `8985d7f14cea1295660d52126cb4fda2c105ed09604805f9d2c0b4fe4695a4a4`.
+
+The local sources underlying [3] and [4] are `../theory-smith-gluing-20261201/shared-edge-smith-proof.txt`, SHA-256 `bd0eae8469b154059cd7e0f9796bb7fdda16616a29dbcfd4c30d9993d7d4b3d9`, and `../smith-cap55-twisted-observations-20261201/proof.txt`, SHA-256 `920be358eae5a9f02b2c3ca5921d782ed4df58e90e88cfbbbfb196fffceb6d2e`. The result originates in the independently audited construction `proof.txt`, SHA-256 `19cf1bf2ea45803d56df926197c751e5e17185e6e2903eb8d3977f4a90d51ed5` (updated during the audit with clarifications concerning gauges and the cyclic-action variant). The topological, metric, counting and CSS arguments are given in full above. The mathematical result concerns the deterministic specialization, and literature-wide novelty has not been established.
