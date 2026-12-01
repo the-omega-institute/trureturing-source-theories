@@ -1,0 +1,29 @@
+**Proposition 7.1 (Current-minimized action with hub velocities).** For a tangent velocity $(v,u)=(\dot p,\dot z)$ the minimum of $\sum_{ih}J_{ih}^2/b_{ih}$ subject to (6.1) equals
+
+$$
+ \sum_h\frac{u_h^2}{A_h}+(v+Wu)^{\mathsf T}K^\dagger(v+Wu).
+ \tag{7.2}
+$$
+
+Assign this value $+\infty$ if any inactive hub has $u_h\ne0$ or if $v+Wu\notin\operatorname{ran}K$. The latter condition for finite cost is that $v+Wu$ have sum zero on each component of the graph of positive $g_{ij}$, including each isolated leaf. For the limiting mobility the coefficients are
+
+$$
+ C_h=\sum_i c_{ih},\qquad w_{ih}=c_{ih}/C_h,\qquad
+ A_h=C_hz_h/r_h,\qquad g_{ij}(z)=\sum_h (z_h/r_h)c_{ih}c_{jh}/C_h .
+ \tag{7.3}
+$$
+
+One may use these fixed columns of $W$ even where $z_h=0$. In the physical and limiting actions the pointwise minimization gives the exact probability-path action.
+
+**Proof of Proposition 7.1.** Every feasible finite-cost current vanishes at zero mobility and on each active hub is uniquely $J_{ih}=-w_{ih}u_h+I_{ih}$ with $\sum_i I_{ih}=0$ and $I_{ih}=0$ when $b_{ih}=0$. The cross term vanishes since $w_{ih}/b_{ih}=1/A_h$ on positive edges. The cost becomes $\sum_h u_h^2/A_h+\sum_{ih}I_{ih}^2/b_{ih}$ with leaf constraint $\sum_h I_{ih}=(v+Wu)_i$. All positive-mobility neighbors of an active hub belong to a single leaf component, so these centered sums must balance on each component. The Laplacian quadratic form identifies $\ker K$ as the vectors constant on each such component, giving the stated range condition.
+
+For $F=v+Wu\in\operatorname{ran}K$ take $\phi=K^\dagger F$ and use
+
+$$
+ I_{ih}=b_{ih}\left(\phi_i-\sum_jw_{jh}\phi_j\right)
+$$
+
+on active columns and zero elsewhere. Its column sums vanish and its row sums are $K\phi=F$, so the reconstructed $J$ obeys both constraints. A difference from any other centered current has zero row and column sums and zero entries at zero mobility. Its weighted inner product with this $I$ is zero by summing against the leaf and hub potentials. The centered cost is $\phi^{\mathsf T}K\phi=F^{\mathsf T}K^\dagger F$ by the sum of weighted variances. This proves (7.2). Formula (7.3) follows by substitution, and the fixed columns at zero hub probability make no contribution since those hub velocities must vanish. Each hub contributes a clique on its incident leaves, with contributions added on shared pairs. The matrix is the Schur complement of the active hub block, with the shifted source and the separate hub cost arising from the current decomposition.
+
+Along an absolutely continuous path the positive edge set has finitely many possibilities. On each such set the kernel is fixed and the inverse on its orthogonal complement depends continuously on the positive weights. The formula for $\phi$ and the reconstruction give a measurable minimizing current wherever (7.2) is finite. A finite integral of (7.2) makes that current square integrable because the mobilities are bounded on $\Delta$ for each fixed $\varepsilon$ and at zero. This proves exact minimization of the path action. For a single hub the currents are $J_i=\dot p_i$, and $r_h=1$ gives the limiting speed of Theorem 2.1.
+

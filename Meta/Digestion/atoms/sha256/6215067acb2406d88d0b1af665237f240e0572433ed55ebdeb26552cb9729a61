@@ -1,0 +1,27 @@
+**Theorem 8.2 (Strict surrogate gap with matched harmonic data).** Give both leaves physical mass $1$, take conductance columns $(1,1)$ and $(1,2)$, and put $r_1=1$, $r_2=2$. There is a physical single-hub surrogate with $r_*=3$ and conductances $21/11$ and $3$ that matches the electrical Kron conductance, total hub physical mass and both harmonic effective leaf masses. For the harmonic moving endpoints built from $f^a=(1/3,2/3)$ and $f^b=(2/3,1/3)$ below, the two networks have identical leaf densities and identical total hub probability at each endpoint. Their limiting squared coefficients on the scale $\varepsilon\log(1/\varepsilon)$ are
+
+$$
+ D^2=\frac{4\pi}{3},\qquad D_*^2=\frac{4\pi}{3}\sqrt{\frac{11}{7}} .
+ \tag{8.5}
+$$
+
+The ratio of the physical surrogate distance to the original two-hub distance tends to $(11/7)^{1/4}>1$.
+
+**Proof of Theorem 8.2.** In the two-hub network,
+
+$$
+ (q_1,k_1,w_1)=(2,1/2,1/2),\qquad (q_2,k_2,w_2)=(3/2,1/3,1/3).
+$$
+
+Both coefficient orders are strict. For $x=1/3$, $y=2/3$ the peak probability of hub 1 is $2/(3\pi)<1/3$, so Theorem 8.1 yields $D^2=4\pi/3$ and every minimizer uses $z_2\equiv0$.
+
+The electrical reduced conductance is $g_{\rm el}=1/2+2/3=7/6$. With $r_*=r_1+r_2=3$ and $w_*=(r_1w_1+r_2w_2)/r_*=7/18$, put $C_*=g_{\rm el}/[w_*(1-w_*)]=54/11$. The surrogate conductances $C_*w_*$ and $C_*(1-w_*)$ are $21/11$ and $3$. For a leaf density vector $u$, let $H_h(u)=w_hu_1+(1-w_h)u_2$ and use $w_*$ in the surrogate. Then
+
+$$
+ r_*H_*(u)=\sum_h r_h H_h(u)=(7/6)u_1+(11/6)u_2.
+$$
+
+For $f=f^a$ or $f^b$, put $u=f/(1+\varepsilon\sum_h r_h H_h(f))$. The two-hub probabilities at the leaves are $u$, with $z_h=\varepsilon r_h H_h(u)$ at the hubs. For the surrogate the leaf probabilities are also $u$ and the hub probability is $\varepsilon r_*H_*(u)=\sum_h z_h$. Homogeneity of the harmonic maps gives total probability one in each network. In particular the common leaf densities are $f^a/(1+29\varepsilon/18)$ and $f^b/(1+25\varepsilon/18)$. These identities match the leaf densities at both harmonic endpoints and the total hidden probability exactly. The surrogate hub density is the physical-mass-weighted average of the individual hub densities. The two harmonic effective leaf masses are $1+(7/6)\varepsilon$ and $1+(11/6)\varepsilon$ in both networks. The moving endpoints are positive and converge to the stated leaf-face pairs.
+
+The one-hub squared speed is (8.4) with $q_*=C_*/r_*=18/11$ and $k_*=g_{\rm el}/r_*=7/18$. Its cycloid has peak probability $6/(\pi\sqrt{77})<1/3$ and is feasible, giving $D_*^2=4\pi/(3\sqrt{q_*k_*})=(4\pi/3)\sqrt{11/7}$. Theorem 6.1 includes one hub with any $r_*>0$. Equivalently, in Theorem 2.1 put $\varepsilon'=r_*\varepsilon$, so $\varepsilon'\log(1/\varepsilon')/[\varepsilon\log(1/\varepsilon)]\to r_*$. This gives the same normalization for the surrogate. Applying moving-endpoint convergence on the common scale yields the ratio in the theorem. Thus the electrical Kron conductance, total hub mass and harmonic effective leaf masses do not determine the sharp physical transport coefficient under this single-hub replacement.
+

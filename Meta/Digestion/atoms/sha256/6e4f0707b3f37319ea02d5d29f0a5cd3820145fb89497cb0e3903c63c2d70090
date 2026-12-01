@@ -1,0 +1,39 @@
+**Theorem 8.1 (Feasible cycloid and strict hub selection).** Suppose $q_1\ge q_2$ and $k_1\ge k_2$. Take $X=(x,1-x,0,0)$ and $Y=(y,1-y,0,0)$ with $x\ne y$, and set $\rho=|y-x|/(2\pi\sqrt{k_1})$. For $0\le\theta\le2\pi$ use
+
+$$
+ \begin{aligned}
+ S&=x+(y-x)(\theta-\sin\theta)/(2\pi),&
+ z_1&=\sqrt{q_1}\rho(1-\cos\theta),&z_2&=0,\\
+ p_1&=S-w_1z_1,&p_2&=1-S-(1-w_1)z_1.
+ \end{aligned}
+ \tag{8.2}
+$$
+
+If its leaf probabilities are nonnegative, this path attains
+
+$$
+ D(X,Y)^2=\frac{4\pi |y-x|}{\sqrt{q_1k_1}}.
+ \tag{8.3}
+$$
+
+A sufficient feasibility condition is $\sqrt{q_1/k_1}|y-x|/\pi\le\min\{x,y,1-x,1-y\}$. The right side of (8.3) is a lower bound even when the lift is infeasible. If both coefficient orders are strict and the lift is feasible, every minimizing path has $z_2\equiv0$. For any physical paths with moving endpoints tending to $X,Y$ and scaled actions within $o(1)$ of the infimum, $z_{2,\varepsilon}$ then tends uniformly to zero.
+
+**Proof of Theorem 8.1.** Weighted Cauchy–Schwarz with weights $q_hz_h$ bounds the radial sum in (8.1) below by $\dot Z^2/(q_1z_1+q_2z_2)$, hence by $\dot Z^2/(q_1Z)$. Also $k_1z_1+k_2z_2\le k_1Z$. The resulting projected squared speed is
+
+$$
+ \frac{\dot Z^2}{q_1Z}+\frac{\dot S^2}{k_1Z}.
+ \tag{8.4}
+$$
+
+Both comparisons respect the zero-mobility convention and are equalities when lifted with $z_1=Z$, $z_2=0$. Set $q=q_1$, $k=k_1$, $H=Z/\sqrt q$, $\xi=\operatorname{sgn}(y-x)(S-x)/\sqrt k$ and $d=|y-x|/\sqrt k$. The projected length is $q^{-1/4}$ times the length integral with speed $\sqrt{(\dot\xi^2+\dot H^2)/H}$ from $(0,0)$ to $(d,0)$. Allow the entire half-plane $H\ge0$ for a lower bound. A finite-length curve has positive maximum height $A$, since velocities vanish almost everywhere where $H=0$. For $H>0$, Cauchy–Schwarz gives
+
+$$
+ \sqrt{(\dot\xi^2+\dot H^2)/H}\ge\dot\xi/\sqrt A+\sqrt{1/H-1/A}\,|\dot H|.
+$$
+
+The horizontal term integrates to $d/\sqrt A$. On each side of a time of maximum height the vertical term contributes at least $\int_0^A\sqrt{1/H-1/A}\,dH=\pi\sqrt A/2$. Apply the chain rule to antiderivatives of bounded truncations of the vertical weight, then use monotone convergence. The integral follows by $H=A\sin^2\phi$. This is the cycloid calibration of Theorem 3.1 in the projected coordinates. The length is at least $q^{-1/4}(d/\sqrt A+\pi\sqrt A)\ge2\sqrt\pi\,q^{-1/4}\sqrt d$.
+
+The cycloid $\xi=\rho(\theta-\sin\theta)$, $H=\rho(1-\cos\theta)$ has $(d\xi/d\theta)^2+(dH/d\theta)^2=2\rho H$. Its length attains the bound and at $\theta=2\pi t$ the speed is constant almost everywhere, so energy equals length squared. The lift (8.2) gives the same speed. The maximum of $z_1$ is $\sqrt{q/k}|y-x|/\pi$ and $S$ stays between $x$ and $y$, proving the sufficient feasibility condition and (8.3).
+
+With both orders strict, the length of an energy minimizer is at most $D$, while its projected length is at least $D$ and at most its original length. The pointwise speed comparisons are then equalities almost everywhere. Where $z_2>0$ the radial denominator $q_1z_1+q_2z_2$ is strictly smaller than $q_1 Z$ and the horizontal denominator is strictly smaller than $k_1Z$. Equality forces $\dot Z=\dot S=0$ there. The full speed in (8.1) then vanishes and in particular $\dot z_2=0$ there. On the zero set its derivative is zero almost everywhere by absolute continuity, so $z_2\equiv0$. For physical near-minimizers, Theorem 6.1 and the lower bound give a subsequential limit that minimizes (6.3). If $\sup_t z_{2,\varepsilon}(t)$ stayed bounded away from zero along a subsequence, uniform convergence along a further subsequence would contradict $z_2\equiv0$.
+

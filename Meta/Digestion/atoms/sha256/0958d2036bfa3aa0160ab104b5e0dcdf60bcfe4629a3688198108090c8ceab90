@@ -1,0 +1,16 @@
+## 8. Exact two-hub coefficient and a matched physical surrogate
+
+Take two leaves and two hubs, with both leaves incident to each hub. Set
+
+$$
+ q_h=C_h/r_h,\qquad k_h=c_{1h}c_{2h}/(C_hr_h),\qquad w_h=c_{1h}/C_h,\qquad
+ Z=z_1+z_2,\qquad S=p_1+w_1z_1+w_2z_2 .
+$$
+
+The centered leaf velocity in (7.2) is $(\dot S,-\dot S)$, so the exact limiting squared speed is
+
+$$
+ \frac{\dot z_1^2}{q_1z_1}+\frac{\dot z_2^2}{q_2z_2}+\frac{\dot S^2}{k_1z_1+k_2z_2}.
+ \tag{8.1}
+$$
+

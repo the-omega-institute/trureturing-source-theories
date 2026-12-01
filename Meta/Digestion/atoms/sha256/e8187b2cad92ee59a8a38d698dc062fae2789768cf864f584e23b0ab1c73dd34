@@ -1,0 +1,10 @@
+## 7. Exact action after current minimization
+
+At a fixed state, write $b_{ih}\ge0$ for the edge mobilities, taking either choice in (6.2) or any nonnegative weights on the edges. Set $A_h=\sum_i b_{ih}$ and call a hub active when $A_h>0$. Use the columns $w_{ih}=b_{ih}/A_h$ on active hubs, with zero columns otherwise, and put $W=(w_{ih})$. Let $K$ be the leaf Laplacian with edge weights
+
+$$
+ g_{ij}=\sum_{h:A_h>0}\frac{b_{ih}b_{jh}}{A_h}\quad(i\ne j),\qquad
+ (K\phi)_i=\sum_{j\ne i}g_{ij}(\phi_i-\phi_j).
+ \tag{7.1}
+$$
+
