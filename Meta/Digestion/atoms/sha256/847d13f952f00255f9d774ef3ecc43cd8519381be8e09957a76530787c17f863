@@ -1,0 +1,24 @@
+**Proposition 4.1 (A noncommuting replacement in type III factors).** There are $\sigma$-finite type III factors $M=N$, a non-idempotent normal UCP $T:N\to M$, and faithful normal states $\rho,\sigma,\kappa$ with faithful pullbacks such that Theorem 1.1 applies. The restricted references do not commute in the passed qubit blocks. Each of the four source and retained Araki entropies against $\sigma$ and $\kappa$ is infinite, and the two intrinsic losses are equal, strictly positive and finite.
+
+Proof. Let $F$ be any $\sigma$-finite type III factor with faithful normal state $\nu$. Set
+
+$$
+M=N=B(\ell^2(\mathbb N))\bar\otimes M_2^P\bar\otimes M_2^Q\bar\otimes F,\qquad
+T=\mathrm{id}\otimes\mathrm{id}_P\otimes D_Q\otimes\mathrm{id}_F.
+$$
+
+Take $A_0=B_0$ to be the diagonal flag algebra tensored with all of $M_2^P$ and the identity on $Q,F$. On flag $n\ge1$, the block states of $\sigma$ have weights $q_n\propto e^{-n}$ and conditional states $S_n\otimes C_n\otimes\nu$. On odd and even flags, respectively, take $S_n=S$ and $\operatorname{diag}(1/5,4/5)$, and take $C_n=I/2$ and $\operatorname{diag}(3/5,2/5)$. The $\sigma$-preserving expectation at flag $n$ sends $X$ to $(\mathrm{id}_P\otimes C_n\otimes\nu)(X_{nn})$, using the density $C_n$ as a state. The retained expectation replaces $C_n$ by $D_*(C_n)$. These are normal expectations preserving their respective faithful states, so both algebras are modularly invariant. The channel passes this common subalgebra in its multiplicative domain.
+
+For any $b>0$ take the passed reference with weights $q'_n\propto q_n(n+1)^b$ and conditional densities $K_n=HS_nH$. Its lift $\kappa$ keeps the original states $C_n,\nu$ off the passed algebra. In particular the conditional $Q$ references satisfy $C_n\ge(2/5)I$ uniformly, as do their depolarized images. The passed replacements do not commute with $S_n$ and the ratio $q'_n/q_n$ is unbounded. Choose $\rho$ with weights $p_n\propto n^{-2}$ and conditional states $S_n\otimes L_n\otimes\nu$, where $L_n=L$ on odd flags and $\operatorname{diag}(2/3,1/3)$ on even flags. The product states and positive flag weights give faithfulness on the full algebra. The pullbacks apply $D_*$ to the $Q$ density in each block and are faithful as well.
+
+By restriction to the flag algebra, each separate Araki entropy is bounded below by the corresponding classical flag entropy. Both classical entropies diverge, since $\log(p_n/q_n)=n-2\log n+O(1)$ and $\log(p_n/q'_n)=n-(2+b)\log n+O(1)$. To evaluate the intrinsic loss, the diagonal flag subspace in standard form reduces the relative modular operators and contains the two physical vectors. In the $n$-th block, the two operators have the common flag scale $q_n/p_n$ or $q'_n/p_n$, and the same passed $P$ factor, given by $\Delta_{S_n,S_n}$ or $\Delta_{K_n,S_n}$. Their $F$ factor is $\Delta_{\nu,\nu}$ at the fixed vector $\xi_\nu$. For either reference the two remaining $Q$ modular operators give a nonnegative defect $R_{Q,n}$. A shared scale $a>0$ multiplies that defect to $a^{-1}R_{Q,n}(\lambda/a)$, leaving its integral invariant. Integrate first in $\lambda$, then over the passed-factor spectral measure of mass one, and then sum using Tonelli. The resulting loss for either reference is
+
+$$
+\sum_{n\ge1}p_n
+  \big[D(L_n\Vert C_n)-D(D_*L_n\Vert D_*C_n)\big].
+$$
+
+Every conditional defect is bounded above by $\log(5/2)$ by the uniform lower bound on $C_n$. It is strictly positive on the odd flags by the strict log-sum inequality for the positive binary transition of $D_*$, since $L_n$ and $C_n$ there are distinct. Hence the total loss is finite and positive. The strip operators and the Petz adjoint also agree by Theorem 1.1.
+
+The uniform spectrum assumption controls finiteness. With the same input densities, take instead $C_n=\operatorname{diag}(1-\delta_n,\delta_n)$ with $\delta_n=e^{-n^2}/2$. Each $C_n$ is faithful. The original conditional relative entropy is at least $n^2/4-\log 2$ because the second input probability is at least $1/4$, and the retained relative entropy is at most $\log 4$ since $D_*C_n\ge I/4$. The same nonnegative sum now diverges, and the replacement still preserves its value in $[0,\infty]$.
+

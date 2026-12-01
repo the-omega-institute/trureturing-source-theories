@@ -1,0 +1,42 @@
+### 1.2 Intrinsic integrated loss
+
+Put $\xi=\xi_\rho$ and $\eta=\xi_r$. The contractions $V,W$ have isometric dilations $\widetilde C y=(Cy,(I-C^*C)^{1/2}y)$ for $C=V,W$, into the direct sum of the two Hilbert spaces. Since $V\eta=\xi$ and both vectors have norm one, $V^*\xi=\eta$ and $\widetilde V\eta=(\xi,0)$. For $x=(A+\lambda)^{-1}\xi$ and $y=(B+\lambda)^{-1}\eta$ the form relation gives
+
+$$
+R_\sigma(\lambda)
+=\lambda\|(x,0)-\widetilde V y\|^2+
+ \|(A^{1/2}x,0)-\widetilde W B^{1/2}y\|^2.
+$$
+
+In the expansion the diagonal terms sum to $\langle \xi,x\rangle+\langle\eta,y\rangle$, and the two cross terms sum to $-2\operatorname{Re}\langle \xi,Vy\rangle$. Hence the defect is nonnegative. Set $\Gamma_0(t)=F_0(t)\eta$, $\Gamma_1(t)=A^{it}WB^{-it}\eta$ and $e_j(t)=\|\xi-\Gamma_j(t)\|^2+1-\|\Gamma_j(t)\|^2$. The following identity holds in $[0,\infty]$.
+
+$$
+\mathcal L_\sigma
+=\int_{\mathbb R}\frac{\pi e_0(t)}{\cosh(2\pi t)-1}\,dt
+ +\int_{\mathbb R}\frac{\pi e_1(t)}{\cosh(2\pi t)+1}\,dt.
+$$
+
+To see this, use $\ell=\log\lambda$. Let $G_0(\ell)$ be $\lambda$ times the first vector difference in the squared norms and $G_1(\ell)$ be $\sqrt\lambda$ times the second. The integrals of their squared norms in $\ell$ give the two resolvent energies. The beta integral, with the subtraction in the lower term supplied by $\widetilde V\eta=(\xi,0)$, gives the scalar Fourier multipliers
+
+$$
+\begin{aligned}
+\int_0^\infty \lambda^{-it}
+  \big((a+\lambda)^{-1}-(1+\lambda)^{-1}\big)\,d\lambda
+ &= \frac{\pi(1-a^{-it})}{\sin(-i\pi t)}\quad(t\ne0),\\
+\int_0^\infty\lambda^{-1/2-it}\frac{\sqrt a}{a+\lambda}\,d\lambda
+ &= \frac{\pi a^{-it}}{\cosh(\pi t)}.
+\end{aligned}
+$$
+
+After applying spectral calculus the transformed vector differences, up to their scalar factors, are $(A^{-it}\xi,0)-\widetilde C B^{-it}\eta$ for $C=V,W$, with squared norms $e_0,e_1$. Plancherel in the convention $\widehat G(t)=\int e^{-it\ell}G(\ell)\,d\ell$ yields the weights above. To justify it in the extended-real case, truncate the integrals in $\ell$. The first scalar integral is uniformly bounded in $a$ and the cutoff by $4/|t|$ by integration by parts using the total variation of the difference of the two monotone resolvent cutoffs. The second is bounded by $\pi$ by absolute integration. The bounded $G_j$ tend to zero at each end by spectral convergence. Thus the truncated transforms identify the distributional transforms locally away from zero in the lower case, and everywhere in the upper case. If the indicated transform has finite squared integral, the possible lower-case discrepancy at zero has, after scalar testing, a polynomial inverse Fourier transform. Decay of $G_0$ at both ends forces that polynomial to vanish modulo $L^2$. Conversely, finite resolvent energy gives the same transforms almost everywhere by $L^2$ convergence of truncations. This proves the identity, including the case of infinite energy.
+
+For $\epsilon>0$, the scalar log formula gives
+
+$$
+\int_\epsilon^\infty R_\sigma(\lambda)\,d\lambda
+ =\langle\eta,\log(B+\epsilon)\eta\rangle
+  -\langle\xi,\log(A+\epsilon)\xi\rangle.
+$$
+
+The two spectral measures have first moment one by the relative Tomita form at the identity. Their positive log parts are therefore integrable. The integral agrees with $D_M(\rho\Vert\sigma)-D_N(r\Vert s)$ whenever the extended-real subtraction is defined. When both entropies are infinite, $\mathcal L_\sigma$ is defined by the nonnegative resolvent integral and equals the monotone limit of the shifted-log differences. Both boundary energies agree after replacement by the strip result, proving $\mathcal L_\kappa=\mathcal L_\sigma$. [Yang, *Quantum data processing equality*, §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3)
+

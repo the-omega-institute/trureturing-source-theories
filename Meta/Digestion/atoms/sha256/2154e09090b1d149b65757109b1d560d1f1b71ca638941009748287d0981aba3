@@ -1,0 +1,22 @@
+**Proposition 3.1 (An invariant integral with distinct pointwise defects).** Let $T=\mathrm{id}\otimes D$ on $M=N=M_2\otimes M_2$, where $D(X)=X/2+\operatorname{Tr}(X)I/4$ with the unnormalized trace. Use the matrices
+
+$$
+S=\operatorname{diag}(4/5,1/5),\qquad
+K=\frac1{10}\begin{pmatrix}5&3\\3&5\end{pmatrix},\qquad
+L=\operatorname{diag}(3/4,1/4),\qquad
+\tau=I/2,\qquad L'=D(L)=\operatorname{diag}(5/8,3/8).
+$$
+
+Take $\rho=S\otimes L$, $\sigma=S\otimes\tau$, $\kappa=K\otimes\tau$. The replacement through $M_2\otimes 1$ preserves the strip, integrated loss and ordinary Petz adjoint. It changes the resolvent defect at $\lambda=1$ from $8/315$ to $2119/117040$.
+
+Proof. Both expectations are $\mathrm{id}\otimes\tau$ with the output embedded in the first factor. The ordered cocycle on the passed factor is $K^{it}S^{-it}$, with $[S,K]_{12}=9/50$. For $t=\pi/\log 4$, the product is $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and reversing the two factors reverses its sign. The Petz adjoint for both references is $\mathrm{id}\otimes D$ by factorization and trace self-adjointness on the second factor.
+
+Under $\sigma$, the passed-factor modular spectral law at $\sqrt S$ is $\delta_1$. Under $\kappa$ it has masses $2/5,1/2,1/10$ at $1/4,1,4$, respectively, from squared eigenbasis overlaps $1/2$ and weights $S_j/2$ at $K_i/S_j$. For $a$ in that spectrum the second-factor defect contributes $a^{-1}R_Q(\lambda/a)$, where
+
+$$
+R_Q(\lambda)=\sum_i \frac{L_i}{1/(2L_i)+\lambda}
+ -\sum_i\frac{L'_i}{1/(2L'_i)+\lambda}.
+$$
+
+Thus $R_\sigma(1)=R_Q(1)=8/315$, and the weighted sum of the three rescaled values at $1$ gives $R_\kappa(1)=2119/117040$. Each rescaling has the same integral by substitution. That common integral is $c=D(L\Vert\tau)-D(L'\Vert\tau)>0$ by strict convexity and $L'=(L+\tau)/2$. With the same source and channel, the reference $S\otimes L$ also restricts to $S$ on the passed algebra. It changes the second tensor factor of the reference, so it lies outside the lift. Its loss is zero because it equals the source. On $I\otimes p$ with $p=e_{11}$, it changes the second-factor Petz value from $\operatorname{diag}(3/4,1/4)$ to $\operatorname{diag}(9/10,1/2)$ by the finite-dimensional sandwich formula.
+

@@ -1,0 +1,14 @@
+### 1.3 Ordinary normal Petz adjoint
+
+First suppose $\kappa_0\le C\,\sigma|_{A_0}$ as positive functionals, so $\kappa\le C\sigma$ and $k\le Cs$. The dominated cocycles have bounded endpoints $u=[D\kappa:D\sigma]_{-i/2}$ and $v=[Dk:Ds]_{-i/2}$. The endpoint bounds are at most $\sqrt C$. In standard form, the form inequality $\|\Delta_{\kappa,\sigma}^{1/2}x\xi_\sigma\|^2\le C\|\Delta_\sigma^{1/2}x\xi_\sigma\|^2$ on the relative Tomita core gives the bounded strip for $\Delta_{\kappa,\sigma}^{iw}\Delta_\sigma^{-iw}$, $-1/2\le\operatorname{Im}w\le0$, by the same spectral-band argument. Applying the endpoint to $\xi_\sigma$ gives $u\xi_\sigma=\xi_\kappa$. The retained identity is $v\xi_s=\xi_k$. Scalar uniqueness, first tested against normal functionals annihilating the expected subalgebras and then against arbitrary normal functionals after transport, gives $u\in A_0$, $v\in B_0$, and $\alpha(v)=u$. [Hiai, Lemma 8.12](https://arxiv.org/pdf/2004.02383v1#page=72)
+
+The right action $\mathsf R_J(X)=JX^*J$ reverses products. With the inner product linear in the second entry, $j_\phi(X)(Z)=\langle \xi_\phi,Z\mathsf R_J(X)\xi_\phi\rangle$. Since both cone vectors are fixed by $J$, $\xi_\kappa=u\xi_\sigma=\mathsf R_J(u^*)\xi_\sigma$. Commuting left and right actions and using the reversed multiplication gives the ordered sandwiches
+
+$$
+j_\kappa(X)=j_\sigma(u^*Xu),\qquad j_k(Y)=j_s(v^*Yv).
+$$
+
+Insert $v^*Yv$ in the original Petz pairing. The multiplicative domain gives $T(v^*Yv)=u^*T(Y)u$, yielding $j_k(Y)(P_{\sigma,T}(X))=j_\kappa(TY)(X)$. Faithfulness of $k$ makes $\xi_k$ cyclic for the right algebra and separating for the left, so the pairings determine the map. [Hiai, Corollary 6.8 and Definition 6.9](https://arxiv.org/pdf/2004.02383v1#page=58)
+
+For arbitrary faithful $\kappa_0$, approximate its cone vector in the standard form of $A_0$ by $b_m'\xi_{\sigma|_{A_0}}$ with bounded commutant operators $b_m'$. This is possible by commutant cyclicity. The associated vector functionals are dominated by $\|b_m'\|^2\sigma|_{A_0}$. Normalize the nonzero approximants and mix with a positive vanishing proportion of $\sigma|_{A_0}$ to obtain faithful dominated states converging in predual norm. Transport and lift them through the two expectations. Norm convergence of the lifted states gives norm convergence of their cone vectors by Powers–Størmer. For each bounded $X$ the symmetric embeddings then converge in predual norm by the two-vector estimate $2\|X\|\|\xi_{\phi_m}-\xi_\phi\|$. Pass to the limit in the pairing with the fixed bounded map $P_{\sigma,T}$. This proves the Petz assertion of Theorem 1.1.
+

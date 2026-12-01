@@ -1,0 +1,6 @@
+**Theorem 2.1 (Faithful references with a common ordinary Petz adjoint).** Let $T:N\to M$ be normal UCP and let $\sigma$ and $s=\sigma\circ T$ be faithful normal states. Put $P=P_{\sigma,T}$ and $U=T\circ P$. The fixed algebra $A_0=\operatorname{Fix}(U)$ has a faithful $\sigma$-preserving normal expectation $E_\sigma$. For every faithful normal reference $\kappa$ on $M$ with $k=\kappa\circ T$, the following are equivalent.
+
+1. $P_{\kappa,T}=P$.
+2. $\kappa\circ U=\kappa$.
+3. $\kappa=\kappa_0\circ E_\sigma$ for a faithful normal state $\kappa_0$ on $A_0$.
+

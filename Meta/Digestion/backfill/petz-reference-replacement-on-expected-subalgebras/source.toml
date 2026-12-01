@@ -1,0 +1,5 @@
+source_id = "petz-reference-replacement-on-expected-subalgebras"
+path = "docs/develop/theory/PETZ_REFERENCE_REPLACEMENT_ON_EXPECTED_SUBALGEBRAS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
