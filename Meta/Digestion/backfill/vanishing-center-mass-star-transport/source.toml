@@ -1,0 +1,5 @@
+source_id = "vanishing-center-mass-star-transport"
+path = "docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []
