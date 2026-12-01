@@ -767,3 +767,147 @@ For each deterministic policy, at almost every encountered model both scalars ar
 This extension uses the pinned physical and full-frequency constructions and extends the terminal experiment of §13 to the stated positive lengths. The ordinary proof was independently audited from *proof.txt* (SHA-256 093c39b283ff317a47b0b16652423011f9bb9c02563c9a6a314e3b7988470c83). [§6](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L178-L283) · [§8](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L293-L373) · [§13](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3890d29b8998acb2b9355633432530f8e8f564d/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L477-L507)
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Exact reconstruction from frequencies and early heat at the lead tips
+
+**Theorem 19.1 (Mixed and heat-only exact recovery).** Fix the physical $q$-atom Householder chart of §8 and a common lead length $\ell>0$ with $D_\ell>4\Lambda$. Prescribe full positive-frequency prefixes of total informative order $0\le r\le 2q-2$ under the convention of §8. Set $k=2q-1-r$ and fix $0<\tau_1<\cdots<\tau_k$. There is an $\varepsilon_*>0$ such that, for each $0<\varepsilon\le\varepsilon_*$, the prescribed prefixes and the full tip heat matrices at ages $t_i=\varepsilon\tau_i$ determine the entire ordered law and hence the full DC tip admittance. The exact decoder is Borel. The threshold is uniform over the entire chart and can be chosen uniformly for core shifts in a fixed compact subset of $(0,\infty)$ with total order $r$, including coincident shifts specified by a single prefix of the combined order. The case $r=0$ uses $2q-1$ heat ages alone.
+
+*Proof.* For two laws, write $m_b=P_b/Q_b$, $b=0,1$, with $P_b,Q_b$ monic of degrees $q-1,q$. Let $\zeta_l=h_\ell(s_l)$ be the distinct core shifts with prefix orders $k_l$. By (8.2), equal frequency data give equal jets of $m_b$ at these shifts. Hence
+$$
+H=P_1Q_0-P_0Q_1=A\sum_{j=0}^{k-1}\beta_j h^j,\qquad
+A(h)=\prod_l(h-\zeta_l)^{k_l}.
+$$
+Indeed $Q_0Q_1$ is nonzero at the shifts, and monicity gives $\deg H\le 2q-2$. For an empty prefix $A=1$. With $K=d_\ell f^{-1}$ and $h=h_\ell(s)$, subtract (6.2) for the two laws to obtain the scalar response difference on the fixed unit direction $e$,
+$$
+\Delta r(s)=a_\ell^2 f^{-1}
+ \frac{H(h)}{(Q_0(h)+K P_0(h))(Q_1(h)+K P_1(h))}.
+$$
+The terms involving $K P_0P_1$ cancel, and the block on $e^\perp$ is common. For this pair of laws both denominator factors are fixed when we expand $H$ in the basis $A(h)h^j$.
+
+Put $z=\sqrt{\tau s}$, $x=e^{-z}$, $y=e^{-2\ell z}$ and $c=D_\ell/2$. Set $X=c(1-x)^2$ and $B=(\kappa/2)(1-x^2)(1-y)/(1+y)$. Then $h=X/x$, $K=B/x$ and $a_\ell^2 f^{-1}=2yx^{-1}(1-x^2)/(z(1+y)^2)$. The rescaled denominator for law $b$ is
+$$
+F_b(x,y)=x^q(Q_b(h)+K P_b(h))
+=\prod_a(X+\lambda_{b,a}x)+B\sum_a\alpha_{b,a}\prod_{a'\ne a}(X+\lambda_{b,a'}x).
+$$
+Both factors have the common constant term $F_*=c^q+(\kappa/2)c^{q-1}>0$. The formula is analytic on a common bidisk near zero and jointly continuous for atoms in $[0,\Lambda]$ and weights in the closed probability simplex. Compactness gives a smaller closed bidisk of radius $R>0$ on which $|F_b-F_*|\le F_*/2$ for every law. This bound persists as atoms coalesce or weights tend to zero.
+
+The response column for $A(h)h^j$ is $C_j z^{-1}y x^{2q-1-r-j}W_j(x,y)$, where
+$$
+C_j=\frac{2c^{r+j}}{F_*^2},\qquad
+W_j=\frac{1-x^2}{(1+y)^2}\,
+     \frac{X^j\prod_l(X-\zeta_l x)^{k_l}}{c^{r+j}}\,
+     \frac{F_*^2}{F_0F_1}.
+$$
+Here $C_j>0$ and $W_j(0,0)=1$. Cauchy's bound gives $|[x^my^n]W_j|\le C R^{-(m+n)}$ uniformly in $j$, both laws and the stated compact shift lists. Each monomial has Gaussian length $L_j+m+2\ell n$, where $L_j=2\ell+2q-1-r-j\ge 2\ell+1$. By the Laplace pair (18.3), its inverse has Gaussian factor $(\pi\tau t)^{-1/2}\exp[-\tau(L_j+m+2\ell n)^2/(4t)]$. The series converges absolutely and locally uniformly in $t>0$ by the coefficient bound and linear growth of the lengths. The absolute Laplace integrals are summable for large real $s$ since $x,y<R$. By the trace spectral representation in Theorem 1.1 and §6, each actual scalar heat is nonnegative and has finite Laplace integral $r_b(s)$. The heat difference and the Gaussian sum are therefore absolutely integrable with an exponential weight. Their Laplace transforms agree for large $s$, so uniqueness and continuity identify them for all $t>0$.
+
+Thus the heat difference at $t_i$ is $\sum_j M_{ij}\beta_j$, with
+$$
+M_{ij}=\frac{C_j}{\sqrt{\pi\tau\varepsilon\tau_i}}\,
+e^{-\tau L_j^2/(4\varepsilon\tau_i)}(1+E_{ij}),\qquad
+\max_{i,j}|E_{ij}|=O(e^{-\gamma/\varepsilon})
+$$
+for some $\gamma>0$, uniformly in both laws and the stated shift lists. In fact, with $\delta=\min(1,2\ell)>0$, the squared length increment is at least $2(2\ell+1)\delta(m+n)$. After division by the shortest Gaussian the tail is bounded by $C\sum_{m+n>0}v^{m+n}$, where $v=R^{-1}\exp[-\tau(2\ell+1)\delta/(2\varepsilon\tau_k)]$. The shortest term is unique, even when longer lengths coincide.
+
+Remove the positive row and column factors of $M$ and write $S_\pi=\sum_i L_{\pi(i)}^2/\tau_i$ for the cost of an assignment of columns to rows. For $i<i'$ and $L_{\pi(i)}>L_{\pi(i')}$, exchanging the two columns decreases the cost by $(1/\tau_i-1/\tau_{i'})(L_{\pi(i)}^2-L_{\pi(i')}^2)>0$. Since the columns are ordered by increasing $j$ and hence decreasing length, the unique minimum is the reverse assignment $\pi(i)=k-i$. Its sign is $(-1)^{k(k-1)/2}$. For $k\ge2$, the gap $\Delta=\min_{\pi\ne\mathrm{rev}}(S_\pi-S_{\mathrm{rev}})$ is positive. If $\eta=\max_{i,j}|E_{ij}|<1$, the sum of the absolute values of the other determinant terms divided by the absolute value of the reverse term is bounded by
+$$
+(k!-1)\left(\frac{1+\eta}{1-\eta}\right)^k e^{-\tau\Delta/(4\varepsilon)}.
+$$
+For all sufficiently small $\varepsilon$ this is strictly less than one, uniformly in the two laws. For $k=1$ the sole entry is positive when $\eta<1$. Thus $\det M$ has sign $(-1)^{k(k-1)/2}$ in the stated orders. Equal full heat matrices give $M\beta=0$ and hence $H=0$. Equality of the rational transforms gives equality of the ordered poles and positive residues.
+
+The frequency and heat observations are continuous on the chart by (6.1), (8.2) and (6.4). On each set of a countable compact exhaustion the injective observation map has a continuous inverse on its compact image. These inverses give a Borel decoder on the union of the images. The recovered law determines the core and thus the DC tip admittance with the fixed leads. $\square$
+
+**Proposition 19.2 (Matching lower count for fixed early schedules).** On the chart of Theorem 19.1, prescribe positive-frequency prefixes of total informative order $r$ and $k\ge0$ heat ages $\varepsilon\tau_i$ with fixed $0<\tau_1<\cdots<\tau_k$. If $r+k\le 2q-2$, then for all sufficiently small $\varepsilon>0$ the exact observation map has rank $r+k$ everywhere on the chart. Appending ordinary DC dissipation $\mathcal D_j$ at the fixed nonzero balanced load raises the rank by one. Every model has arbitrarily close physical models with the same full observations and different dissipation. Any Borel decoder has probability zero of recovering the exact dissipation under every absolutely continuous prior on the coefficient chart, also with an independent private seed.
+
+*Proof.* At $(P,Q)$ the map from monic coefficient variations $(U,V)$ to $UQ-PV$ is an isomorphism onto the polynomials of degree at most $2q-2$. Its kernel is zero by coprimality and the degree bounds $\deg U\le q-2$, $\deg V\le q-1$, and the dimensions agree. By (8.2) the frequency rows differentiate to the prescribed jets of $(UQ-PV)/Q^2$, up to an invertible change of data coordinates. Hermite interpolation gives rank $r$. Their kernel corresponds to numerators $A(h)\sum_{j=0}^{2q-2-r}\beta_j h^j$ with $A$ as in Theorem 19.1. On this kernel the DC derivative is $\gamma A(0)\beta_0/Q(0)^2$ by (8.1), where $\gamma=\|M^{-1/2}Jj\|^2$ and $A(0)\ne0$.
+
+For a kernel numerator $A(h)h^j$, take the affine coefficient pencil with variations $(U,V)$ supplied by the isomorphism. It stays physical locally and preserves the frequency prefixes exactly. Its two-law numerator is the pencil parameter times $A(h)h^j$. Divide the two-law heat formula by that parameter and take the limit. The Gaussian series converges locally uniformly in the coefficient pair by the bidisk bounds in Theorem 19.1, so the derivative is the column from that theorem with the two denominators equal at $(P,Q)$. The columns $j=1,\ldots,k$ all have zero DC derivative, and their heat matrix is invertible by the same strict reverse pairing of the distinct lengths $2\ell+2q-1-r-j$ with the distinct ages. The error bound is uniform over the chart. Column $0$ raises the rank by one because its DC derivative is nonzero. For $k=0$ only the frequency and DC rows are needed. The scalar rows give the stated ranks for full observations by the smooth frequency conversions and the fixed heat block on $e^\perp$.
+
+The submersion theorem gives nearby physical models on each observation level where dissipation varies. In local coordinates for the augmented submersion, a decoder's success set is a graph over the observation coordinates in the DC coordinate, with the remaining chart coordinates free. It has zero volume by Fubini on a countable cover of such charts. Integrating over an independent seed preserves probability zero. $\square$
+
+Theorem 2 of the separately audited companion *Sharp causal heat horizons at the tips of positive-length leads* (2026-12-01) proves the same two rank statements for arbitrary distinct ages in a uniform early interval, including arbitrarily small spacings. It also gives the zero-success result for Borel causal policies interleaving exact heat with positive-frequency prefixes in a compact transformed-shift range under the same total informative budget. Theorem 18.1 concerns one terminal heat readout at any finite positive age. [§18](#18-one-arbitrary-terminal-heat-age-at-the-lead-tips) · [§20](#20-sharp-deterministic-noise-modulus-for-early-mixed-lead-tip-data)
+
+## 20. Sharp deterministic noise modulus for early mixed lead-tip data
+
+**Theorem 20.1 (Minimax error from early mixed heat data).** Fix the physical $q$-atom Householder chart of §8, a nonzero balanced load $j$, and a common lead length $\ell>0$ with $D_\ell>4\Lambda$. Let $\mathcal B$ be any closed Euclidean ball of positive radius contained in the open monic coefficient chart. Use the fixed schedule of Theorem 19.1, with exact positive-frequency prefixes of total informative order $0\le r\le 2q-2$ and $k=2q-1-r$ heat ages $t_i=\varepsilon\tau_i$, where $0<\tau_1<\cdots<\tau_k$. At each age the normalized scalar heat value on the fixed direction $e$ is observed with arbitrary additive error of absolute value at most $\delta$.
+
+For all sufficiently small $\varepsilon>0$ and all $\delta\ge0$, the minimax expected absolute error for ordinary DC dissipation $\mathcal D_j$ on $\mathcal B$ is bounded above and below by fixed positive constants times
+$$
+\min\{1,\ \delta\sqrt{\varepsilon}\,e^{E/\varepsilon}\},
+\qquad
+E=A_0b_k+\sum_{j=1}^{k-1}A_j(b_{k-j}-b_{k-j+1}),
+$$
+where
+$$
+L_j=2\ell+2q-1-r-j,\qquad A_j=\frac{\tau L_j^2}{4}\quad (0\le j<k),
+\qquad b_i=\tau_i^{-1}\quad (1\le i\le k).
+$$
+Here $1/\tau$ is the common diffusivity. The constants depend on the fixed chart ball and design, independently of $\varepsilon$ and $\delta$. The infimum is over measurable estimators with an optional independent private seed, and the supremum is over models in $\mathcal B$ and admissible error vectors fixed before that seed. The expectation is over the seed. The same order holds with additive errors of norm at most $\delta$ per full tip heat matrix in any fixed matrix norm. Equilibrium normalization multiplies the risk by the fixed total capacity.
+
+*Two-law heat differences and the DC coordinate.* The physical chart has positive weights of mass one, distinct ordered atoms in $I$, and the complete-core conductance margin of §§6, 8 and 12. The core edges, loops and leads have the fixed lengths of those sections and positive conductivity. The normalized tip heat matrix $\widehat H_{\rm tip}=M_B^{1/2}H_{\rm tip}M_B^{1/2}$ has a common block on $e^\perp$ by (6.1) and (6.4). Write $g_i(y)=e^\top\widehat H_{\rm tip}(\varepsilon\tau_i;y)e$ for the variable scalar at model $y$. The two monic polynomials in $m_y=P_y/Q_y$ have degrees $q-1,q$. Simple negative roots and their positive residues give the inverse of the coefficient chart, so a neighborhood of $\mathcal B$ is physical. In particular $Q_y(0)=\prod_a\lambda_a$ is bounded above and away from zero on $\mathcal B$.
+
+At the prescribed transformed shifts $\zeta_l=h_\ell(s_l)>0$, equality of the exact full prefixes is equivalent by (8.2) to equality of the scalar jets of $m$ up to order $k_l-1$. The convention of §8 counts only the longest prefix at each distinct shift. For two laws $y_0,y_1$ with common prefixes, put
+$$
+A(h)=\prod_l(h-\zeta_l)^{k_l},
+\qquad
+P_1Q_0-P_0Q_1=A(h)\sum_{j=0}^{k-1}\beta_j h^j .
+$$
+Here $A=1$ for $r=0$ and $A(0)\ne0$ in all cases. Equation (8.1) gives
+$$
+\mathcal D_j(y_1)-\mathcal D_j(y_0)=
+\frac{\gamma A(0)}{Q_0(0)Q_1(0)}\,\beta_0,
+\qquad \gamma=\|M^{-1/2}Jj\|^2>0.
+\tag{20.1}
+$$
+
+The two-law calculation of Theorem 19.1 gives $g(y_1)-g(y_0)=M(y_0,y_1)\beta$, where the column associated with $A(h)h^j$ satisfies
+$$
+ M_{ij}=\varepsilon^{-1/2}p_i C_j\,e^{-A_jb_i/\varepsilon}
+            \bigl(1+O(e^{-c_0/\varepsilon})\bigr),
+ \qquad p_i=(\pi\tau\tau_i)^{-1/2},\qquad
+ C_j=\frac{2(D_\ell/2)^{r+j}}
+ {\bigl((D_\ell/2)^q+(\kappa/2)(D_\ell/2)^{q-1}\bigr)^2}.
+\tag{20.2}
+$$
+We use this matrix for every pair, including coincident laws. Indeed, in the two-law Laplace formula the columns are defined with numerator $A(h)h^j$ and the pair's two fixed denominators $Q_b(h)+d_\ell f^{-1}P_b(h)$. With $z=\sqrt{\tau s}$, $x=e^{-z}$ and $y=e^{-2\ell z}$ as in the proof of Theorem 19.1, the rescaled denominator factors have a common positive constant term that is independent of both monic coefficient vectors. A common small bidisk in $(x,y)$ keeps the factors bounded away from zero uniformly on a complex coefficient neighborhood of $\mathcal B\times\mathcal B$. Thus the Gaussian series for each column converges normally in these parameters at each positive age, by the uniform Cauchy bounds and the quadratic decay in the lengths $L_j+m+2\ell n$. This gives smooth dependence of $M$ at each fixed $\varepsilon$. For (20.2) the relative tail is bounded by the sum of $C R^{-(m+n)}\exp[-\tau L_j(m+2\ell n)/(2\varepsilon\tau_i)]$ over $m+n>0$, where $R>0$ is the common Cauchy radius. Since $L_j\ge 1+2\ell$ and $m+2\ell n\ge\min(1,2\ell)(m+n)$, the tail is exponentially small uniformly over the pairs, rows and columns.
+
+*Inverse row and the earliest heat age.* Both sequences of exponent weights strictly decrease in their respective index orders. Factoring the positive row and column factors in (20.2) gives a unique minimizing reverse pairing for any square submatrix, with a fixed positive cost gap to the other permutations when the size exceeds one. For a size-$n$ minor, the reverse term has sign $(-1)^{n(n-1)/2}$, and all other terms divided by its absolute value have exponentially small absolute sum. Its magnitude is therefore comparable to $\varepsilon^{-n/2}$ times the exponential of minus the reverse cost divided by $\varepsilon$, uniformly on $\mathcal B\times\mathcal B$. The empty minor has determinant one and cost zero.
+
+The full reverse cost is $F=\sum_{j=0}^{k-1}A_j b_{k-j}$. Let $G_i$ be the reverse cost of the minor that deletes row $i$ and column $0$. Deleting row $1$ leaves the componentwise smallest list of retained $b_i$, and hence minimizes $G_i$ because every remaining $A_j$ is positive. In particular $G_1=\sum_{j=1}^{k-1}A_j b_{k-j+1}$ and $F-G_1=E>0$. The cofactor formula gives
+$$
+ \|(M^{-1})_{0,*}\|_1\asymp \sqrt{\varepsilon}\,e^{E/\varepsilon},
+ \qquad
+ \left|\frac{\det M}{\det M_{2:k,\,1:k-1}}\right|
+   \asymp \varepsilon^{-1/2}e^{-E/\varepsilon}.
+\tag{20.3}
+$$
+Indeed the $i$th inverse entry in row $0$ has magnitude of order $\sqrt{\varepsilon}\,e^{(F-G_i)/\varepsilon}$, and the entry at $i=1$ gives the matching lower bound on the row norm. These formulas include $k=1$, in which case $E=A_0b_1$.
+
+*Upper bound.* For fixed $\varepsilon,\delta$, a model in $\mathcal B$ is feasible if its frequency data equal the observed prefixes and each heat prediction is within $\delta$ of the corresponding reading. Feasibility is closed in data and model. Its projection onto data is closed because $\mathcal B$ is compact. The same argument with the additional closed model constraints $\mathcal D_j\le a$ or $\mathcal D_j\ge a$ gives Borel minimum and maximum feasible values of $\mathcal D_j$ on the valid data, for every real threshold $a$. The estimator takes the midpoint of those two values and uses a fixed default outside the valid data. Any two feasible models have common exact frequencies and heat differences bounded by $2\delta$ in each coordinate. Equations (20.1) and (20.3) bound their DC gap by $C\delta\sqrt{\varepsilon}\,e^{E/\varepsilon}$. The DC range on $\mathcal B$ also bounds their gap by a fixed constant. This gives the upper bound since the true model is feasible.
+
+*Physical alternatives.* Fix an interior point $y_*=(P_*,Q_*)$ of $\mathcal B$. On pairs of polynomials with $\deg U\le q-2$ and $\deg V\le q-1$, the map $(U,V)\mapsto UQ_*-P_*V$ is an isomorphism onto the polynomials of degree at most $2q-2$, by coprimality and equal dimensions. Use it to define $(U(\beta),V(\beta))$ from $A(h)\sum_j\beta_j h^j$, and write $y_\beta=(P_*+U(\beta),Q_*+V(\beta))$. This affine parametrization lies in the exact frequency fiber. Fix a closed ball $\|\beta\|\le R_\beta$ about zero with an open neighborhood that maps into the interior of $\mathcal B$.
+
+For a direction $w$ at $\beta$, the cross numerator of $y_{\beta+t w}$ and $y_\beta$ is exactly $t(U(w)Q_\beta-P_\beta V(w))$. Both laws preserve the prefixes, so this tangent polynomial is divisible by $A$. Define the matrix $S(\beta)$ by
+$$
+ U(w)Q_\beta-P_\beta V(w)=A(h)\sum_j (S(\beta)w)_j h^j.
+$$
+It is smooth and equals the identity at zero. Shrink the fixed ball if needed so that $S^{-1}$ is uniformly bounded there and defined on a neighborhood. Taking the difference quotient in the exact two-law formulas yields
+$$
+ d g(y_\beta)[w]=M(y_\beta,y_\beta)S(\beta)w,\qquad
+ d\mathcal D_j(y_\beta)[w]=\frac{\gamma A(0)}{Q_\beta(0)^2}(S(\beta)w)_0 .
+\tag{20.4}
+$$
+The brackets denote derivatives in the $\beta$ coordinates.
+
+At each $\beta$ use $M=M(y_\beta,y_\beta)$ and choose the vector $\nu$ with $\nu_0=1$ and $(M\nu)_i=0$ for $2\le i\le k$. The minor in (20.3) is invertible. If $k>1$, each Cramer numerator for $\nu_j$, $j\ge1$, replaces column $j$ of that minor by column $0$. Its sorted column weights increase componentwise, with total increment $A_0-A_j$. Since every retained row weight is at least $b_k$, its reverse cost increases by at least $b_k(A_0-A_j)>0$. No power of $\varepsilon$ remains in the ratio of these same-size minors. Thus $\nu_j=O(e^{-b_k(A_0-A_j)/\varepsilon})$ uniformly. For $k=1$ set $\nu=(1)$.
+
+The field $\beta'=S(\beta)^{-1}\nu(\beta)$ is smooth at each fixed sufficiently small $\varepsilon$ and has uniformly bounded speed $K_0$ on the chosen ball. The solution from $\beta(0)=0$ exists on $[0,s_*]$ with $s_*=R_\beta/(2\max(1,K_0))$. Indeed it stays within half the radius there by the speed bound. Any earlier finite maximal endpoint would have an interior limit by that same bound, at which local existence extends the solution. Along the curve all later heat values and the exact frequencies remain constant. The DC derivative in (20.4) has constant sign and its absolute value is bounded below. Block elimination gives $(M\nu)_1=\det M/\det M_{2:k,\,1:k-1}$. Consequently the models at times $0$ and $s$ have DC gap at least $c_Ds$, and their earliest heat values differ by at most $C_Hs\,\varepsilon^{-1/2}e^{-E/\varepsilon}$.
+
+Set $u=\delta\sqrt{\varepsilon}\,e^{E/\varepsilon}$ and take $s=a\min(1,u)$ for a fixed $a>0$ with $a\le s_*$ and $C_Ha\le2$. The earliest heat gap is at most $2\delta$. Assign the midpoint of the two heat data vectors to both models by choosing separate permissible error vectors. Their exact prefixes already agree. These two physical inputs and their errors are fixed before the seed. The estimator therefore has the same output law on both inputs, and the sum of its two expected absolute errors is at least their DC gap by the triangle inequality. The larger expected error is at least $c_D a\min(1,u)/2$, giving the lower bound.
+
+For full physical heat matrices, the model-dependent difference at each age is a scalar times $T=M_B^{-1/2}ee^\top M_B^{-1/2}$. The scalar projection $E\mapsto e^\top M_B^{1/2}EM_B^{1/2}e$ is bounded in any fixed matrix norm, so the upper bound applies after scaling the scalar error budget by a fixed constant. For the lower bound, a scalar midpoint perturbation of size $|\eta|$ is realized by $\eta T$ of norm $|\eta|\|T\|$. Rescaling the scalar budget by $\|T\|^{-1}$ gives the claimed matrix rate. $\square$
+
+Sections 19 and 20 use the same fixed-mass equilateral Kirchhoff model as Theory #157 at `3dddd3b0c497de807abe1958b679d146b08a9c0c`. The core has unit edges of conductivity $-L_{uv}$, unit loops of conductivity $(D_\ell m_v-L_{vv})/2$, and leads of length $\ell$ and conductivity $\kappa m_i$. Here $D_\ell=D_0-2\kappa\ell\sum_{i\in B}m_i/\sum_v m_v>4\Lambda$, each interval has capacity density $\tau$ times its conductivity, and the common total capacity is $C_*=\tau D_0\sum_v m_v/2$. The constructions use the complete-core positivity margin over all distinct core vertices, the fixed mass congruence at the lead tips, and the DC and prefix identities (8.1)–(8.2). The Gaussian inversion uses (18.3). Section 20 applies the two-law matrix of Theorem 19.1 to bounded additive heat errors at the same fixed design. [Pinned Theory #157 source](https://github.com/the-omega-institute/trureturing-source-theories/blob/3dddd3b0c497de807abe1958b679d146b08a9c0c/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md) · [§1](#1-the-physical-lift-and-the-port-observables) · [§6](#6-mixed-heat-and-resolvent-data-at-every-lead-tip) · [§8](#8-sharp-exact-frequency-recovery-at-the-lead-tips) · [§12](#12-sharp-bounded-frequency-error-at-the-lead-tips) · [§19](#19-exact-reconstruction-from-frequencies-and-early-heat-at-the-lead-tips)
+
+The archived drafts for the two theorems are `metric-positive-lead-all-terminal-ages-20261201/mixed-attainment.txt` (SHA-256 `b01e4ccede3c9aa898176aa7c30fc3a949c7b67a8b0bdf0f57c346a5f87c0469`) and `metric-early-heat-statistical-20261201/proof.txt` (SHA-256 `b69678482566dc90e43a576013f4caf853e90bb91f75790b3085decb2f80a127`). Proposition 19.2 comes from the independently checked `early-mixed-lower.txt` in the first archive (SHA-256 `1552ba4286ebd4857bfa1ef4fe2ea326615e2c4e0a285e00c416d000f536c768`). The causal companion is archived in `metric-horizon-heat-minimax-20261201/manuscript.txt` (SHA-256 `4b282c09782c051fc714f884cb0bdf8a908e4d9d9c5bb4013748a82f010db34d`). The corresponding independent Codex audits are `mixed-attainment-audit.txt` (SHA-256 `86144aec42b97d2a3221f9f2abcc1bba8f7df8907704e61c0984fa3d2eb72bfa`) and the two companion directories' `audit.txt` files (SHA-256 `371f58974b20372e504085c3a8cf894ae62c7b748cc9436087c559698d9bc689` and `ba565b30321a6b6e504d5ffaeb27dac1bfe839daeca6316bb7152493383e3911`, in the same order). All three audit sessions used `gpt-6.2-sol` with `xhigh` reasoning effort.
+
+## 追加锚（本行以下为增补区）
