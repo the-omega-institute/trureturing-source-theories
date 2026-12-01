@@ -1,0 +1,7 @@
+fingerprints:
+  raw_sha256: sha256:3558ac51625b4d67fd977e2c75e9869325f1a37b244554bcba1a4152d805c260
+  normalized_sha256: sha256:3558ac51625b4d67fd977e2c75e9869325f1a37b244554bcba1a4152d805c260
+cas_ref: sha256:3558ac51625b4d67fd977e2c75e9869325f1a37b244554bcba1a4152d805c260
+coverage_gids: []
+receipts:
+  unresolved_subitems: []

@@ -1,0 +1,277 @@
+**Theorem 37.1 (cold Gibbs marginal at odds $(2,16)$).** Let $\rho$ be any complex positive semidefinite trace-one matrix with $\operatorname{Tr}_{\mathrm{warm}}\rho=d_{16}$. Write $P=\operatorname{diag}(A,B)$ for its warm occupation pinching, $C$ for the upper-right block of $\rho$, and $w_0=\operatorname{Tr}A$. Then
+
+$$
+E(\rho)-E_{16}(P)
+\ \ge\
+\alpha\left[D_{\mathrm{rel}}(\rho\Vert P)
++D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right)\right].
+\tag{37.2}
+$$
+
+Equality holds exactly at $\rho=D$. In particular, $E(\rho)\ge\alpha D_{\mathrm{rel}}(\rho\Vert D)$ with the same equality case. For a nonzero positive semidefinite physical observable $X$, set $Y=GXG$ and $\rho=Y^3/\operatorname{Tr}Y^3$. When $\rho$ has the stated marginal, Wu v1 Eq. (3.54) holds at exponent $3$ with coefficient $\alpha$ from Eq. (3.55). Its equality cases, including the zero observable, are exactly $X=cI$ with $c\ge0$. The theorem includes both possible nonzero ranks of $C$, all complex entries, every positivity-allowed amplitude, and singular states.
+
+For $A,B>0$ write $C=A^{1/2}TB^{1/2}$, so positivity is equivalent to $\|T\|_{\mathrm{op}}\le1$. Let $K$ have upper-right block $C$, lower-left block $C^*$ and zero diagonal blocks, and let $\rho_s=P+sK$ for $0\le s\le1$. Define $g=[s^2]E(\rho_s)$ and
+
+$$
+W=E_2(P)-\alpha D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right),
+\qquad H(s)=D_{\mathrm{rel}}(\rho_s\Vert P).
+$$
+
+The proof gives $W+g\ge\alpha H(1)$, with equality only when $T=0$ and $P=D$. For $1/32\le w_0\le 3/7$ it gives the quantitative bounds
+
+$$
+\begin{aligned}
+ W+g-\alpha H(1)&\ge \frac{\|T\|_F^2}{64\cdot4097},\\
+ W+E(\rho_s)-E(P)-\alpha H(s)&\ge (1-s^2)W+\frac{s^2\|T\|_F^2}{64\cdot4097}.
+\end{aligned}
+\tag{37.3}
+$$
+
+**Proof.** Write $a_t=1/(1+t^3)$, $b_t=t^3a_t$ and $\mathcal K_J(X)=\{J^*J,X\}/2-J^*XJ$. In Wu's signed-spin convention the generator of mode $t$ is $2a_t\mathcal K_{J_t}+2b_t\mathcal K_{J_t^*}$. Here $GJ_tG^{-1}=t^{-1/2}J_t$ and the occupation projections commute with $G$. In the cubic energy $(9/8)\operatorname{Tr}(Y^2G\mathcal L_t(X)G)$ the pure terms are $(9/4)\operatorname{Tr}(Y^3[a_tJ_t^*J_t+b_tJ_tJ_t^*])$. The mixed terms are $-(9a_t/4)[t^2\operatorname{Tr}(Y^2J_tYJ_t^*)+t\operatorname{Tr}(YJ_tY^2J_t^*)]$. Entry by entry this gives (37.1) with the roots of $Y^3$. Wu's entropy equals $\operatorname{Tr}(Y^3)D_{\mathrm{rel}}(\rho\Vert D)$ and the energy scales by the same factor. At $\beta=3\log t$, Eq. (3.55) reads $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. In particular $\alpha(2)-\alpha(16)=213/(1456\log 2)>0$. [Wu v1, Theorem 3.1 and Eqs. (3.54)–(3.55)][wu37-wu]
+
+### 37.1. Warm comparison and entropy integral
+
+For $P$, the pure warm terms depend only on the two block traces. The two mixed traces $\operatorname{Tr}(A^{2/3}B^{1/3})$ and $\operatorname{Tr}(A^{1/3}B^{2/3})$ are bounded by the corresponding products of powers of those traces. For positive masses this follows by diagonalizing the normalized blocks in their own bases and applying $u^p v^{1-p}\le pu+(1-p)v$ with the squared overlaps as weights. Equality requires equal normalized eigenvalues on every pair with nonzero overlap. Each eigenvector therefore belongs to the matching eigenspace of the other block, including at zero eigenvalues. If a mass vanishes, the mixed terms vanish. Consequently
+
+$$
+E_2(P)\ge e(w_0)
+=\tfrac14\big(2w_0^{1/3}-(1-w_0)^{1/3}\big)^2
+            \big(2w_0^{1/3}+(1-w_0)^{1/3}\big).
+$$
+
+Wu's warm qubit inequality gives $W\ge(\alpha(2)-\alpha)D_{\mathrm{KL}}((w_0,1-w_0)\Vert(1/9,8/9))$. If $W=0$, then $w_0=1/9$ and the normalized blocks are equal. Since $A+B=d_{16}$, this is exactly $P=D$.
+
+Take $P>0$. For $z>0$ put $A_z=A(A+zI)^{-1}$, $B_z=B(B+zI)^{-1}$ and $M_z=A_z^{1/2}TB_zT^*A_z^{1/2}$. The Schur complement gives
+
+$$
+\frac{\det(\rho_s+zI)}{\det(P+zI)}=\det(I-s^2M_z),\qquad
+H(s)=-\int_0^\infty \log\det(I-s^2 M_z)\,dz .
+\tag{37.4}
+$$
+
+Indeed $\operatorname{Tr}K\log P=0$. In $x\log x=\int_0^\infty[x/(1+z)-x/(x+z)]\,dz$ the equal-mass terms cancel, leaving the integral of $z$ times the derivative of the log determinant ratio. The log is $O(z^{-2})$ at infinity and $O(1+|\log z|)$ at zero, also for singular $\rho_s$. Integration by parts gives (37.4). Congruence by $\operatorname{diag}(A^{-1/2},B^{-1/2})$ shows that at $s=1$ the nullity of $\rho_1$ is the number of unit singular values of $T$.
+
+Let $a_i,b_j$ be eigenvalues of $A,B$ in their separate eigenbases, and let $f(x)=-\log(1-x)$. For a scalar pair $(a,b)$ with unit saturated coherence, the endpoint spectrum is $(a+b,0)$. Thus the scalar integral of $f(ab/[(a+z)(b+z)])$ is
+
+$$
+S(a,b)=(a+b)\log(a+b)-a\log a-b\log b .
+\tag{37.5}
+$$
+
+The calculation requires equal masses for the two arguments of the relative entropy and works for any scalar pair, with the zero conventions by continuity.
+
+For rank one write $T=\sigma uv^*$ with unit $u,v$ and $0<\sigma\le1$. The determinant in (37.4) is $1-s^2\sigma^2\langle u,A_z u\rangle\langle v,B_z v\rangle$. Jensen's inequality with the weights $|u_i|^2|v_j|^2$ and $f(\sigma^2 x)\le \sigma^2 f(x)$ give the endpoint integral bound with coefficients $\sigma^2|u_i|^2|v_j|^2=|T_{ij}|^2$.
+
+For a general contraction, dilate $T$ to the upper-left block of a unitary $U$ by replacing each singular value $\sigma$ with the rotation having diagonal $\sigma$ and off-diagonals $\sqrt{1-\sigma^2}$ and $-\sqrt{1-\sigma^2}$, then using the left and right singular bases. Set $A'=\operatorname{diag}(A_z,0)$ and $B'=U\operatorname{diag}(B_z,0)U^*$. Their product in the form $(A')^{1/2}B'(A')^{1/2}$ equals $\operatorname{diag}(M_z,0)$. Trace Araki–Lieb–Thirring at every integer power $n\ge1$ gives
+
+$$
+\operatorname{Tr} M_z^n\le\operatorname{Tr}[(A')^n(B')^n]
+=\sum_{i,j}|T_{ij}|^2
+\left[\frac{a_i b_j}{(a_i+z)(b_j+z)}\right]^n .
+$$
+
+Multiply by $s^{2n}/n$, sum the positive series, and integrate by monotone convergence. Since $s^{2n}\le s^2$ and (37.5) is finite, this yields
+
+$$
+H(s)\le s^2\sum_{i,j}|T_{ij}|^2 S(a_i,b_j),\qquad 0\le s\le1 .
+\tag{37.6}
+$$
+
+### 37.2. Quadratic energy growth
+
+The pure energy terms are constant along $\rho_s$ because their projections are warm block diagonal. Each mixed trace is the Hilbert–Schmidt form at $J_t$ of $L_{\rho_s}^{p}R_{\rho_s}^{1-p}$, with $p=1/3$ or $2/3$ and $L,R$ left and right multiplication. The scalar kernel $xy/(x+\lambda y)$ with measure $\sin(\pi p)\lambda^{p-1}d\lambda/\pi$ integrates to $x^p y^{1-p}$. Put $U_s=R_{\rho_s}$, $F_s=U_s+L_{\rho_s}/\lambda$ and $z=F_0^{-1}U_0J_t$. Then the kernel is $U_s-U_s F_s^{-1}U_s$. Writing $U_s J_t=F_s z+s a$ makes its form at $J_t$ affine in $s$ minus $s^2\langle a,F_s^{-1}a\rangle$.
+
+Conjugation by $Z\otimes I$ sends $s$ to $-s$ and each jump to itself or its negative. Averaging the two resolvents expresses the overlap loss as $s^2$ times the integral of $\langle b,(I-s^2V^2)^{-1}b\rangle$, where $b=F_0^{-1/2}a$ and $V=F_0^{-1/2}F'_0F_0^{-1/2}$. Both endpoints are positive semidefinite, so $-I\le V\le I$. Evaluating at any fixed $0<s_0<1$ proves integrability of $\|b\|^2$ because the mixed traces are finite and the resolvent dominates $I$. For $|s|\le s_0$, the integrand is bounded by $\|b\|^2/(1-s_0^2)$, so its integral at zero is the quadratic coefficient. The domination by $I$ and continuity of the powers in (37.1) give
+
+$$
+E(\rho_s)-E(P)\ge s^2g,\qquad g\ge0,\qquad 0\le s\le1 .
+\tag{37.7}
+$$
+
+### 37.3. The signed matrix envelope
+
+Use scaled mass $m=4097$ for the matrix computation and the charts below, so $A+B=\operatorname{diag}(1,4096)$. The contraction $T$ is unchanged and $W,g,H,S$ scale linearly. A simultaneous cold diagonal phase makes $A_{01}=o\ge0$ and $B_{01}=-o$. It changes the cold jump by a scalar phase and preserves the warm jump. Write
+
+$$
+A=\begin{pmatrix}k&o\\o&4096p\end{pmatrix},
+\qquad B=\begin{pmatrix}1-k&-o\\-o&4096(1-p)\end{pmatrix}.
+$$
+
+The second diagonal entry exceeds the first in both blocks on the charts used below. Use the real eigenbasis of $A$ with columns $(c,-u),(u,c)$ and that of $B$ with columns $(d,v),(-v,d)$, in increasing eigenvalue order and with nonnegative rotation parameters. The cold jump has diagonal blocks $J_A,J_B$. The warm jump has only the upper-right block $(J_2)_{A,B}$.
+
+$$
+J_A=\begin{pmatrix}-cu&c^2\\-u^2&cu\end{pmatrix},
+\qquad J_B=\begin{pmatrix}-dv&-d^2\\v^2&dv\end{pmatrix},
+\qquad (J_2)_{A,B}=\begin{pmatrix}cd-uv&-ud-cv\\ud+cv&cd-uv\end{pmatrix}.
+\tag{37.8}
+$$
+
+The entries of $T$ in these bases remain arbitrary complex numbers. Number the four vertices $0,1,2,3$ in block order. For $F=\operatorname{diag}(x_i)=P^{1/3}$, write $\rho_s^{1/3}=F+sL+s^2Q+O(s^3)$ and $\rho_s^{2/3}=F^2+sN_1+s^2N+O(s^3)$ at faithful $P$. With $D_{vw}=x_v^2+x_vx_w+x_w^2$, cubing and squaring give
+
+$$
+\begin{aligned}
+ L_{vw}&=K_{vw}/D_{vw}, & (N_1)_{vw}&=(x_v+x_w)L_{vw},\\
+ Q_{vw}&=-\sum_z(x_v+x_z+x_w)L_{vz}L_{zw}/D_{vw},\\
+ N_{vw}&=-\sum_z[x_vx_w+(x_v+x_w)x_z]L_{vz}L_{zw}/D_{vw}.
+\end{aligned}
+\tag{37.9}
+$$
+
+Define the real symmetric matrices
+
+$$
+F_N=\sum_t\gamma_t(t^2J_tFJ_t^*+tJ_t^*FJ_t),\qquad
+F_Q=\sum_t\gamma_t(tJ_tF^2J_t^*+t^2J_t^*F^2J_t).
+$$
+
+The mixed traces give
+
+$$
+g=-\operatorname{Tr}(NF_N)-\operatorname{Tr}(QF_Q)
+-\gamma_{16}\big[256\operatorname{Tr}(N_1 J_{16} L J_{16}^*)
+                 +16\operatorname{Tr}(L J_{16} N_1 J_{16}^*)\big].
+\tag{37.10}
+$$
+
+The corresponding warm cross terms vanish because $J_2$ has only its upper-right block and $L,N_1$ are block off-diagonal. Order the coordinates of $T$ by edges $(0,2),(0,3),(1,2),(1,3)$. For $e=(i,j)$ let $\ell_e=(x_i x_j)^{3/2}/D_{ij}$ and $\eta_e=(x_i+x_j)\ell_e$. Thus $L_{ij}=\ell_e T_{ij}$ and $(N_1)_{ij}=\eta_e T_{ij}$. The first two traces of (37.10) contribute to the diagonal at edge $e$
+
+$$
+q_i(F_Q)_{ii}+q_j(F_Q)_{jj}+n_i(F_N)_{ii}+n_j(F_N)_{jj},
+\quad q_i=\frac{x_i x_j^3(2x_i+x_j)}{3D_{ij}^2},\quad
+n_i=\frac{x_i^2x_j^3(x_i+2x_j)}{3D_{ij}^2},
+$$
+
+where $q_j,n_j$ exchange $i,j$. Distinct edges $e,f$ sharing a vertex $z$ with other vertices $v,w$ have entry
+
+$$
+\frac{\ell_e\ell_f}{D_{vw}}
+\left[(x_v+x_w+x_z)(F_Q)_{vw}
++[x_vx_w+(x_v+x_w)x_z](F_N)_{vw}\right].
+$$
+
+Disjoint edges have zero entry from these traces. A shared $A$ vertex gives the product $\overline{T_e}T_f$ and its conjugate, while a shared $B$ vertex interchanges the conjugation. For any edges $e=(i,j), f=(k,l)$, including $e=f$, the last two traces contribute
+
+$$
+-\gamma_{16}\left[
+ J_{ik}J_{jl}(256\eta_e\ell_f+16\ell_e\eta_f)
+ +J_{ki}J_{lj}(256\ell_e\eta_f+16\eta_e\ell_f)\right],
+\quad J=J_{16}.
+\tag{37.11}
+$$
+
+Indeed the two opposite block traces in $\operatorname{Tr}(N_1JLJ^*)$ sum to $2\sum_{e,f}\eta_e\ell_f J_{ik}J_{jl}\operatorname{Re}(\overline{T_e}T_f)$. Symmetrizing gives the two terms with factor $256$ and exchanging $\ell,\eta$ gives those with factor $16$. Thus (37.9)–(37.11) specify the entire matrix of $g$ as a Hermitian form on $\mathbb C^4$.
+
+Let $M$ be this matrix minus $\alpha S(a_i,b_j)$ at the diagonal edge $(i,j)$. The warm mixing weights are $1-\theta$ on the two diagonal cells of $(J_2)_{A,B}$ and $\theta=(ud+cv)^2$ on its off-diagonal cells. A warm cell of roots $x,y$ has energy $(2x-y)^2(2x+y)/4$. With $\omega=\operatorname{Tr}A$ in scaled units, subtract
+
+$$
+\alpha\left[\omega\log\frac{9\omega}{m}+(m-\omega)\log\frac{9(m-\omega)}{8m}\right]
+$$
+
+from the weighted warm energy to obtain $W$.
+
+### 37.4. Occupation tails and closed charts
+
+In trace-one units let an isometry copy the warm occupation into a two-level register. Its joint output has the entropy of $\rho_s$ and its marginals have the entropies of $P$ and the binary occupation. Araki–Lieb gives $H(s)\le h_{\mathrm{bin}}(w_0)$. Adding the binary Gibbs relative entropy cancels the binary entropy, so $W-\alpha H(s)\ge f_0(w_0)$ with
+
+$$
+f_0(w_0)=e(w_0)-\alpha\log(9/8)-c_0w_0,\qquad c_0=765/1456.
+$$
+
+The pure terms of $e$ are affine, and the mixed terms are negative multiples of concave weighted geometric means. Thus $e$ is convex with minimum zero at $1/9$. On $w_0\le1/32$, $f_0(w_0)\ge f_0(1/32)>0$. On $w_0\ge3/7$, the secant from $1/9$ to $3/7$ has slope greater than $c_0$, and $f_0(w_0)\ge f_0(3/7)>0$. The replay verifies both signs and the secant inequality. Independently, $\log2>56/81$ from its first two atanh terms gives $\alpha<51/200$, and $c_0<53/100$, $\log(9/8)<1/8$. Cubing rational endpoints gives $31/100<(1/32)^{1/3}<63/200$, $(31/32)^{1/3}>49/50$, $(3/7)^{1/3}>3/4$ and $41/50<(4/7)^{1/3}<83/100$. These imply $e(1/32)>49/1000$ and $e(3/7)>130181/500000>26/100$, giving $f_0(1/32)>9/16000$, $f_0(3/7)>11/11200$ and $e(3/7)>c_0(3/7-1/9)$.
+
+Return to scaled mass $m$ for the middle range. Since $0\le k\le1$, the inequalities $1+4096(31/1000)<m/32$ and $4096(43/100)>3m/7$ put $p$ in $[31/1000,43/100]$. The second diagonal entry exceeds the first in both blocks. Positivity requires $o^2\le\min\{4096kp,4096(1-k)(1-p)\}$. For $z,h\in[0,1]$ the two closed charts are
+
+$$
+\begin{array}{c|c|c|c}
+ & k & a & \text{inactive determinant minus active determinant}\\ \hline
+ 1 &(1-p)z &4096kp &4096(1-p)(1-z)\\
+ 2 &1-p+pz &4096(1-k)(1-p) &4096pz
+\end{array}
+\qquad o^2=a(1-h^3).
+\tag{37.12}
+$$
+
+The active determinant is $ah^3$ and belongs to $A$ in chart 1 and $B$ in chart 2. The difference of the pre-coherence determinants is $4096(k+p-1)$, giving the two branches and the inactive determinant in the table. For $a>0$ recover $h=(1-o^2/a)^{1/3}$. At $a=0$ positivity forces $o=0$ and any $h$ works. These charts are surjective on the required scaled blocks in the phase gauge, including their common boundary and all determinant-zero faces.
+
+### 37.5. Integer interval verification
+
+The finite certificate proves, on each box, that $M+W D_0\ge I/64$, where $D_0$ is a convex combination of row masks or of column masks. A row mask is diagonal with ones on the two coordinates in that row and zeros elsewhere, and the corresponding column mask uses a column. In edge order the eight masks tested, before division by four, are
+
+$$
+(3,3,1,1),\ (0,4,0,4),\ (4,4,0,0),\ (0,0,4,4),\
+(4,0,4,0),\ (2,2,2,2),\ (3,1,3,1),\ (1,3,1,3).
+$$
+
+For every complex contraction $T$, both $TT^*\le I$ and $T^*T\le I$ give squared row and column norms at most one. Thus $\operatorname{vec}(T)^*D_0\operatorname{vec}(T)\le1$. At rank one, $\|T\|_F^2=\|T\|_{\mathrm{op}}^2=\sigma^2\le1$, so the identity mask would also be valid there. The eight masks apply at every rank. Since $W\ge0$, the verified matrix bound yields
+
+$$
+W+g-\alpha\sum_{i,j}|T_{ij}|^2S(a_i,b_j)\ge\|T\|_F^2/64
+\tag{37.13}
+$$
+
+in scaled units.
+
+The companion C++17 replay evaluates (37.8)–(37.12) on closed intervals with denominator $2^{37}$. Integer addition, multiplication and division enclose with outward floor or ceiling, using the numerator signs for division by a positive interval. Squaring treats a zero crossing explicitly. Widened products use signed 128-bit integers, with checked narrowing. Integer bisection compares $k^n$ to the input endpoint times $2^{37(n-1)}$ for $n=2,3$, and adds one unit at the upper root when the threshold is inexact. The upper trials are $16384\cdot 2^{37}$ for square roots and $32\cdot 2^{37}$ for cube roots, with cube inputs at most $4097$. The largest trial cube is $2^{126}$.
+
+To enclose $\log x$, powers of two reduce each positive endpoint to an interval in $[1,2]$. With $y=(x-1)/(x+1)$, evaluate the first $13$ terms of $2\sum_{j\ge0}y^{2j+1}/(2j+1)$ and add the interval from zero to an upper bound on $2y^{27}/[27(1-y^2)]$. Monotonicity gives enclosures on input intervals. For diagonal entries $u_0,v_0$ with $v_0>u_0$, set $\delta=\sqrt{(v_0-u_0)^2+4o^2}$. The upper eigenvalue is $(u_0+v_0+\delta)/2$, the lower eigenvalue is the determinant divided by the upper one, and the nonnegative rotation tangent is $2o/(\delta+v_0-u_0)$. Its sine and cosine give (37.8).
+
+In the one-edge expressions let $m_e=\max(x_i,x_j)$, $x_i=m_e a_0$, $x_j=m_e b_0$. At positive $m_e$ one ratio is one and both lie in $[0,1]$, hence $d_0=a_0^2+a_0b_0+b_0^2\ge1$. Use
+
+$$
+\ell_e=m_e a_0b_0\sqrt{a_0b_0}/d_0,\quad
+q_i=\frac{m_e a_0 b_0^3(2a_0+b_0)}{3d_0^2},\quad
+n_i=\frac{m_e^2a_0^2 b_0^3(a_0+2b_0)}{3d_0^2}
+$$
+
+and the exchanged expressions. If the interval for $m_e$ touches zero, use $[0,1]$ for both ratios and intersect the interval for $d_0$ with $[1,\infty)$. The factors of $m_e$ extend the quantities at zero. Shared-vertex denominators contain the strictly positive upper root of a block.
+
+For each edge, monotonicity of $S$, with derivative $\log(1+b/a)$ in the first argument and the exchanged derivative in the second, lets the right eigenvalue endpoints supply an upper bound $U_e$ for $S$. The surrogate matrix using $U_e$ in place of $S$ is below $M$ in the positive semidefinite order. The maximum of the binary relative entropy on the weight interval is bounded using its two endpoints by convexity. The resulting lower bound $W_{\mathrm{low}}$ can be clipped at zero. For each mask the intervals enclose the surrogate matrix plus $W_{\mathrm{low}}D_0-I/64$. Strictly positive lower endpoints of all four pivots in the interval Schur complements, in order $(3,2,0,1)$, certify positive definiteness for every point of the box. Since $D_0$ is positive semidefinite, this implies the claimed bound for $M+W D_0$.
+
+The initial $p$ interval rounds $31/1000$ down and $43/100$ up on the dyadic grid, and the other two coordinates start at $[0,1]$. A box is accepted only when one mask passes all pivots. Otherwise split the axis of largest width weighted by $(4,1,1)$ in $(p,z,h)$ order, breaking ties by first axis, at the integer midpoint rounded down. Both closed children are mandatory. The replay rejects unresolved depth $54$. Thus a successful finite recursion proves coverage by induction from the leaves on each chart. The final leaf counts record that execution.
+
+Run the companion verifier with a C++17 compiler supporting signed 128-bit integers and with assertions enabled. The command used for the independent replay is equivalent to the following, with the SDK path supplied explicitly on the audit host. [Complete replay source][wu37-replay]
+
+```sh
+clang++ -std=c++17 -O3 -Wall -Wextra -fsanitize=undefined \
+  -fno-sanitize-recover=undefined replay.cpp -o replay-bin
+./replay-bin
+```
+
+```text
+occupation tail inequalities verified
+chart 1: 6176 positive boxes, maximum depth 22
+chart 2: 7736 positive boxes, maximum depth 23
+```
+
+Only the unresolved-box diagnostic uses floating point. The 13,912 accepted boxes establish (37.13) with the absolute matrix margin $1/64$ in scaled units.
+
+### 37.6. Singular states, equality and physical deficit
+
+Combining (37.6), (37.7) and (37.13) and dividing the scaled margin by $4097$ gives (37.3). The two occupation tails give strictness there because $W-\alpha H(s)>0$ and $g\ge0$. At $T=0$, equality is decided by $W$, whose only zero is $P=D$.
+
+For singular $P$ use $\rho_\epsilon=(1-\epsilon)\rho+\epsilon D$. Its pinched blocks are faithful and it fixes the cold marginal. The support of $P$ contains the support of $\rho$ because $2P\ge\rho$. The identity $H(1)=S_{\mathrm{vN}}(P)-S_{\mathrm{vN}}(\rho)$ is continuous through this boundary and the energy is continuous by its trace expression. For interior middle occupations use $\|C_\epsilon\|_F\le\sqrt{\|A_\epsilon\|_{\mathrm{op}}\|B_\epsilon\|_{\mathrm{op}}}\|T_\epsilon\|_F\le\|T_\epsilon\|_F/2$ in trace-one units. The lower bound $4\|C\|_F^2/(64\cdot4097)$ therefore passes to the limit. The closed tails cover the thresholds using continuity of the energy comparison $E(ho_s)\ge E(P)$ and their scalar bounds. If $C=0$, the comparison reduces to $W$. This proves (37.2) with its claimed equality case at all ranks.
+
+The entropy against $D$ splits into $H(1)$, the binary relative entropy against the warm Gibbs weights, and $\sum_{i:w_i>0} w_i D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})$, with $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. The sign inside the second cold block cancels in $E_{16}(P)$. Hence the full deficit equals the surplus in (37.2) plus
+
+$$
+\sum_{i:w_i>0} w_i\left[E_{16}(A_i/w_i;e)-\alpha D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})\right].
+$$
+
+Each bracket is nonnegative by Wu's qubit theorem at exponent $3$, extended to singular qubit states by continuity. At $D$ every term vanishes. For nonzero $X$ the condition $\rho=D$ is equivalent to $GXG=cD^{1/3}$ for $c>0$, which gives $X=cI$. At $X=0$ both sides of the physical inequality vanish by homogeneity. $\square$
+
+### 37.7. Scope and provenance
+
+This theorem fixes both odds and the full cold marginal. The unrestricted unequal-odds two-mode inequality and Wu's Conjecture 3.14 remain open. Section 36 instead gives a spectral region for varying odds, including states off this slice. Its jumps are carried into the present convention by conjugation with $\operatorname{diag}(1,1,1,-1)$. That conjugation fixes $D$ and transports the marginal condition on warm blocks from $A+B=d_{16}$ to $A+ZBZ=d_{16}$. At Gibbs the cold cell $|11\rangle\to|10\rangle$ alone contributes $70\gamma_{16}$ to the mixed reward dropped in (36.4), so that transfer lower bound is strictly negative there. The same strict difference persists for sufficiently small faithful warm coherences between $|01\rangle$ and $|11\rangle$ added to $D$. These states preserve the cold Gibbs marginal and (37.2) is strict on them. [Theory #182][wu37-pr36] · [Wu v1, Remark 3.15][wu37-wu]
+
+Wu v1 supplies the single-mode inequality, coefficient and physical signed-spin normalization. The fixed-marginal extension is adapted from the original proof of 2 December 2026 and is derived here from the warm-pinch comparison, the endpoint determinant envelope and the signed energy matrix. The independent audit re-derived those steps, proved the two rational tail bounds, checked the interval coverage argument, and ran the replay with assertions and undefined-behavior checks enabled. Its corrections for general rank-one contractions are incorporated in §§37.1 and 37.5.
+
+- Author proof SHA-256 b334c0d6d1b1a075c1c6dee6ad3a162afe9846780fe46ed12a9a0dfff4c1df9c.
+- Author result SHA-256 912680f0fbf74df8a04df6d87db69044ed63abe66f24df18fcbfee0508e62a0e.
+- Independent audit SHA-256 7d49156ee952a3461493f69ad494169d3f18b7454622424ac6fbf04f0d382f08.
+- Independent audit result SHA-256 f8efde4593a15f2c96146a171e9ee20b9a8c5a3312dd2c122701d3b738a9d725.
+- Replay SHA-256 a2e40d844a0d3d707e0b45561c573e0566bbaf6109328aba1cfabccea8c4a5e7. [Replay][wu37-replay]
+
+[wu37-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu37-pr36]: https://github.com/the-omega-institute/trureturing-source-theories/pull/182
+[wu37-replay]: ../../wu-cold-gibbs-marginal-20261202/replay.cpp
+

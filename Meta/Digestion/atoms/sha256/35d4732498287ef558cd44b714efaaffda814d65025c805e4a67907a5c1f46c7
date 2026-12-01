@@ -1,0 +1,11 @@
+### 37.2. Quadratic energy growth
+
+The pure energy terms are constant along $\rho_s$ because their projections are warm block diagonal. Each mixed trace is the Hilbert–Schmidt form at $J_t$ of $L_{\rho_s}^{p}R_{\rho_s}^{1-p}$, with $p=1/3$ or $2/3$ and $L,R$ left and right multiplication. The scalar kernel $xy/(x+\lambda y)$ with measure $\sin(\pi p)\lambda^{p-1}d\lambda/\pi$ integrates to $x^p y^{1-p}$. Put $U_s=R_{\rho_s}$, $F_s=U_s+L_{\rho_s}/\lambda$ and $z=F_0^{-1}U_0J_t$. Then the kernel is $U_s-U_s F_s^{-1}U_s$. Writing $U_s J_t=F_s z+s a$ makes its form at $J_t$ affine in $s$ minus $s^2\langle a,F_s^{-1}a\rangle$.
+
+Conjugation by $Z\otimes I$ sends $s$ to $-s$ and each jump to itself or its negative. Averaging the two resolvents expresses the overlap loss as $s^2$ times the integral of $\langle b,(I-s^2V^2)^{-1}b\rangle$, where $b=F_0^{-1/2}a$ and $V=F_0^{-1/2}F'_0F_0^{-1/2}$. Both endpoints are positive semidefinite, so $-I\le V\le I$. Evaluating at any fixed $0<s_0<1$ proves integrability of $\|b\|^2$ because the mixed traces are finite and the resolvent dominates $I$. For $|s|\le s_0$, the integrand is bounded by $\|b\|^2/(1-s_0^2)$, so its integral at zero is the quadratic coefficient. The domination by $I$ and continuity of the powers in (37.1) give
+
+$$
+E(\rho_s)-E(P)\ge s^2g,\qquad g\ge0,\qquad 0\le s\le1 .
+\tag{37.7}
+$$
+

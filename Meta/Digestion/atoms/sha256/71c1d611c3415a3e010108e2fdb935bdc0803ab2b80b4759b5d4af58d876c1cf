@@ -1,0 +1,48 @@
+### 37.1. Warm comparison and entropy integral
+
+For $P$, the pure warm terms depend only on the two block traces. The two mixed traces $\operatorname{Tr}(A^{2/3}B^{1/3})$ and $\operatorname{Tr}(A^{1/3}B^{2/3})$ are bounded by the corresponding products of powers of those traces. For positive masses this follows by diagonalizing the normalized blocks in their own bases and applying $u^p v^{1-p}\le pu+(1-p)v$ with the squared overlaps as weights. Equality requires equal normalized eigenvalues on every pair with nonzero overlap. Each eigenvector therefore belongs to the matching eigenspace of the other block, including at zero eigenvalues. If a mass vanishes, the mixed terms vanish. Consequently
+
+$$
+E_2(P)\ge e(w_0)
+=\tfrac14\big(2w_0^{1/3}-(1-w_0)^{1/3}\big)^2
+            \big(2w_0^{1/3}+(1-w_0)^{1/3}\big).
+$$
+
+Wu's warm qubit inequality gives $W\ge(\alpha(2)-\alpha)D_{\mathrm{KL}}((w_0,1-w_0)\Vert(1/9,8/9))$. If $W=0$, then $w_0=1/9$ and the normalized blocks are equal. Since $A+B=d_{16}$, this is exactly $P=D$.
+
+Take $P>0$. For $z>0$ put $A_z=A(A+zI)^{-1}$, $B_z=B(B+zI)^{-1}$ and $M_z=A_z^{1/2}TB_zT^*A_z^{1/2}$. The Schur complement gives
+
+$$
+\frac{\det(\rho_s+zI)}{\det(P+zI)}=\det(I-s^2M_z),\qquad
+H(s)=-\int_0^\infty \log\det(I-s^2 M_z)\,dz .
+\tag{37.4}
+$$
+
+Indeed $\operatorname{Tr}K\log P=0$. In $x\log x=\int_0^\infty[x/(1+z)-x/(x+z)]\,dz$ the equal-mass terms cancel, leaving the integral of $z$ times the derivative of the log determinant ratio. The log is $O(z^{-2})$ at infinity and $O(1+|\log z|)$ at zero, also for singular $\rho_s$. Integration by parts gives (37.4). Congruence by $\operatorname{diag}(A^{-1/2},B^{-1/2})$ shows that at $s=1$ the nullity of $\rho_1$ is the number of unit singular values of $T$.
+
+Let $a_i,b_j$ be eigenvalues of $A,B$ in their separate eigenbases, and let $f(x)=-\log(1-x)$. For a scalar pair $(a,b)$ with unit saturated coherence, the endpoint spectrum is $(a+b,0)$. Thus the scalar integral of $f(ab/[(a+z)(b+z)])$ is
+
+$$
+S(a,b)=(a+b)\log(a+b)-a\log a-b\log b .
+\tag{37.5}
+$$
+
+The calculation requires equal masses for the two arguments of the relative entropy and works for any scalar pair, with the zero conventions by continuity.
+
+For rank one write $T=\sigma uv^*$ with unit $u,v$ and $0<\sigma\le1$. The determinant in (37.4) is $1-s^2\sigma^2\langle u,A_z u\rangle\langle v,B_z v\rangle$. Jensen's inequality with the weights $|u_i|^2|v_j|^2$ and $f(\sigma^2 x)\le \sigma^2 f(x)$ give the endpoint integral bound with coefficients $\sigma^2|u_i|^2|v_j|^2=|T_{ij}|^2$.
+
+For a general contraction, dilate $T$ to the upper-left block of a unitary $U$ by replacing each singular value $\sigma$ with the rotation having diagonal $\sigma$ and off-diagonals $\sqrt{1-\sigma^2}$ and $-\sqrt{1-\sigma^2}$, then using the left and right singular bases. Set $A'=\operatorname{diag}(A_z,0)$ and $B'=U\operatorname{diag}(B_z,0)U^*$. Their product in the form $(A')^{1/2}B'(A')^{1/2}$ equals $\operatorname{diag}(M_z,0)$. Trace Araki–Lieb–Thirring at every integer power $n\ge1$ gives
+
+$$
+\operatorname{Tr} M_z^n\le\operatorname{Tr}[(A')^n(B')^n]
+=\sum_{i,j}|T_{ij}|^2
+\left[\frac{a_i b_j}{(a_i+z)(b_j+z)}\right]^n .
+$$
+
+Multiply by $s^{2n}/n$, sum the positive series, and integrate by monotone convergence. Since $s^{2n}\le s^2$ and (37.5) is finite, this yields
+
+$$
+H(s)\le s^2\sum_{i,j}|T_{ij}|^2 S(a_i,b_j),\qquad 0\le s\le1 .
+\tag{37.6}
+$$
+
