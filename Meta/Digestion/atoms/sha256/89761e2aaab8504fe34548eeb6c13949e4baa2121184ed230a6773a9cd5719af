@@ -1,0 +1,11 @@
+**Proposition 11.2 (Fisher information at the cutoff).** With $a=a_n(c)$ and $x=(a_\ast+a)/2$, the respective one-copy Fisher informations for $c$ are
+
+$$
+\frac{b_n a}{(u_n w)^2(1-a)},\qquad
+\frac{b_n a^2}{2(u_n w)^2x(1-x)}
+$$
+
+on the resolved and merged joint algebras. The retained information is zero.
+
+*Proof.* By (10) the outside record has zero score and the visit information is $r(\partial_c x)^2/[x(1-x)]$. Substituting (8) proves the formulas. Equation (9) gives a resolved excess derivative tending to one for $\rho_+$ at each fixed $c>0$, while the merged derivative is $O(n a_n(c))$. The latter goes to zero at each fixed positive strength. At $c=0$ the derivative limits cannot be obtained from these fixed-positive-strength estimates. $\square$
+

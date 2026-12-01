@@ -1,0 +1,15 @@
+**Theorem 12.1 (Exact tensor loss on the actual supports).** For either source sign, any finite strength and any integer $L\ge1$, the $L$-fold product states and stage channel have intrinsic loss
+
+$$
+\Lambda^{(L)}_{\pm,n,K}(c)
+     = Lm^{L-1}\Lambda_{\pm,n,K}(c).                         \tag{14}
+$$
+
+The same identity holds in the ambient algebra with its ambient one-copy loss. The matched kernel masses are $1-m^L$. Conditioning to the common numeric branch yields $L\Lambda_{\pm,n,K}(c)/m$.
+
+*Proof.* The product states have actual support projections $p^{\otimes L}$ and $e^{\otimes L}$, and similarly on the retained side. On the joint standard form the positive spectral projection is $e^{\otimes L} J_{M^{\bar\otimes L}} p^{\otimes L} J_{M^{\bar\otimes L}}$. Its source weight is $\rho_\pm(e)^L=m^L$, also the retained positive weight. In number coordinates a tuple with $t$ has zero source mass, while a source tuple with any $s$ has zero reference mass. It lies in the relative kernel and contributes the same term on each side. Consequently the kernel cancels at every positive shift.
+
+On a common flag tuple $(j_1,\ldots,j_L)$ the diagonal relative operator is the tensor product of the normalized block operators scaled by $\prod_i(v_{j_i}/u_{j_i})$, by the relative Tomita product cores of §3.3. The corresponding source weight is $\prod_i u_{j_i}$. The product spectral law is the multiplicative pushforward of the conditional laws and has integrable log on this tuple. Its log integrates as a sum, and the common scalar shift cancels. Each tuple has a nonnegative resolvent defect by the product block channel. Its integral equals $\big(\prod_i u_{j_i}\big)\sum_i C_\pm(a_{j_i})$, where $a_{j_i}$ is that flag's observed parameter. Tonelli applies after kernel cancellation, including to the ambient countable sum. For each summand indexed by $i$, summing the remaining source weights gives $m^{L-1}$. This proves (14). Conditioning on common flags multiplies the source mass by $m^{-L}$. Normalizing the reference there by $v^{-L}$ only changes the common scalar in the relative operators, so the conditioned loss is the claimed value.
+
+For fixed finite strengths and $m<1$, the one-copy losses at the two cutoffs are bounded by (9). Hence every sequence $L_n\to\infty$ has vanishing unconditioned product loss, including the windows with nontrivial or vanishing optimal reference risk in Theorem 11.1. The positive resolvent measure has exactly that total mass and the two nonnegative Mellin measures have that mass in sum by Theorem 1.1. In the common-support version $m=v=1$, (14) is additive and agrees with ordinary entropy subtraction at each finite number cutoff. $\square$
+

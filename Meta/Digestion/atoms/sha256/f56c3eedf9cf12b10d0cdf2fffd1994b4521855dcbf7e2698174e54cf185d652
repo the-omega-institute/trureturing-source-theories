@@ -1,0 +1,20 @@
+### 13.1 Boundary identity and the general surface problem
+
+In Yang's faithful finite-dimensional setting, with output restricted to the common output support, let $\Omega=\sqrt{\rho}$ and let $\Phi^\dagger$ be the adjoint of the channel on observables. Yang's strip vector is
+
+$$
+\Gamma(z)=\sigma^z\Phi^\dagger[(\Phi\sigma)^{-z}(\Phi\rho)^z]\rho^{1/2-z}.
+$$
+
+On the relative standard forms of Theorem 1.1 this is the finite-dimensional expression $A^zVB^{-z}\eta$. The two edge values use $C_0$ and $C_1$, the latter by the half-power form identity. Imaginary modular powers identify the squared difference from $\Omega$ with the vector mismatch on each edge. Schwarz gives the separate squared dilation term there, and even weights absorb the reversal of the lower boundary argument. Thus (1) gives the scalar total-boundary identity on the shared finite-dimensional domain of Yang's Theorem II.1. [Yang v2, Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+Yang's surface formula (II.7) adds the separate boundary Schwarz integrals to the area term
+
+$$
+2\int_0^{1/2}\!\int_{\mathbb R}
+  \frac{\sin(2\pi x)}{\cosh(2\pi t)-\cos(2\pi x)}
+      \|\Gamma'(x+it)\|^2\,dt\,dx .
+$$
+
+It uses the Green representation for $\|\Gamma(z)-\Omega\|^2$, whose Laplacian is $4\|\Gamma'(z)\|^2$, and takes the pole to the lower edge after division by its distance to that edge. The appendix's $L^1$ kernel convergence combines with the bounded derivative in the faithful finite-matrix setting. On the general matched-kernel standard forms, imaginary powers define the two boundary vectors using $A_+,B_+,C_0,C_1$ of Theorem 1.1, and the lower Schwarz term includes positive-space leakage. Finiteness of the scalar loss bounds these separate nonnegative edge integrals. The general surface extension still needs a supported analytic interior vector with those traces, its domain and boundary regularity, and a Green limiting argument controlling the weighted derivative, both edge terms and the exhaustion at infinity. A regularization proof would need convergence of the individual mismatch and Schwarz contributions or an identification of their defects. Equality of total boundary mass alone supplies no such identification. The resolved example exhibits lower-edge mass escaping to zero under pointwise convergence with a fixed normal channel, fixed actual supports and compatible cutoffs. It leaves open a fixed-pair Green identity or a uniform one under stronger bounds. Yang's §V.3 poses the von Neumann and AQFT extension and leaves the detailed finite-dimensional nonfaithful argument under $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ for further work. [Yang v2, §V.3 and Appendix](https://arxiv.org/html/2609.33815v2#S5.SS3)
+

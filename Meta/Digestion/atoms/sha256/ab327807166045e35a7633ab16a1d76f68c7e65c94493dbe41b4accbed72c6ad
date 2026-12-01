@@ -1,0 +1,40 @@
+**Theorem 10.3 (Exact optimal collective effect and endpoint composite risk).** Fix $n,K$ and let $\sigma_c$ denote the joint restriction of $\sigma_n^{(c)}$. For two strengths $0\le c_0<c_1<\infty$, write $x_i=x(c_i)$ and use $r$ in (8). Let $Q$ be $\widehat F_n$ for $K\ge n$ and $\widehat F_{>K}$ for $K<n$. On the joint stage the projections $1-Q,QP,Q(1-P)$ give the laws
+
+$$
+(1-r,\ rx(c),\ r(1-x(c))).                                   \tag{10}
+$$
+
+On $L$ copies let $E_{j,k}$ be the sum of all product readout projections having $j$ visits to $Q$ and $k$ Bell successes. For class priors $\pi_0+\pi_1=1$, $\pi_i\ge0$, an optimal collective effect deciding class 0 is
+
+$$
+B_0=\sum_{j=0}^L\sum_{k=0}^j d_{j,k} E_{j,k},\qquad
+d_{j,k}=
+\begin{cases}
+1,& \pi_0 B_j(k;x_0)>\pi_1 B_j(k;x_1),\\
+0,& \pi_0 B_j(k;x_0)<\pi_1 B_j(k;x_1),\\
+\gamma_{j,k}\in[0,1],& \text{at equality}.
+\end{cases}                                                 \tag{11}
+$$
+
+Its optimal risk is
+
+$$
+E_\pi(L;r,x_0,x_1)=\sum_{j=0}^L B_L(j;r)
+   \sum_{k=0}^j\min\{\pi_0 B_j(k;x_0),\ \pi_1 B_j(k;x_1)\}.    \tag{12}
+$$
+
+For class sets $I_0,I_1\subset[0,\infty)$ with attained finite endpoints $c_0=\max I_0<c_1=\min I_1$, the same effect solves
+
+$$
+\inf_{0\le B\le1}
+\left[\pi_0\sup_{c\in I_0}\sigma_c^{\otimes L}(1-B)
+      +\pi_1\sup_{c\in I_1}\sigma_c^{\otimes L}(B)\right]
+=E_\pi(L;r,x_0,x_1).
+$$
+
+The test uses a single unknown strength per class, common to the $L$ copies. The retained optimum in both problems is $\min(\pi_0,\pi_1)$.
+
+*Proof.* Conditional on either inside outcome of (10) the reference has fixed Bell density $P$ or $(1-P)/3$ and fixed side states. On the outside it has a common normal conditional state whenever the outside mass is positive. Lemma 10.1 therefore applies to all collective effects. The joint count law is $B_L(j;r)B_j(k;x(c))$. Within a count class the order is uniform, independently of $c$. On each product string the two weighted errors of a randomized rule add to at least the smaller weighted mass. The coefficient in (11) attains that lower bound, proving (12).
+
+For the composite objective the endpoint pair lower-bounds every effect's risk. With positive priors and $j$ fixed, the likelihood ratio for class 0 increases in $k$ by the factor $x_0(1-x_1)/(x_1(1-x_0))>1$. Thus (11) is increasing in $k$ at each visit count, including any randomization at the threshold. Coupling the $j$ Bernoulli marks by common uniform variables makes the expectation of this decision probability increasing in $x(c)$. Since $x(c)$ decreases in $c$ and the visit law is common, the classwise worst errors occur at $c_0,c_1$. A zero prior gives a constant optimal decision. The retained states are equal within each stage, giving the stated retained optimum. $\square$
+

@@ -1,0 +1,45 @@
+**Theorem 9.1 (Loss and zero-angle concentration for both source signs).** At a common normalized number flag define
+
+$$
+C_\pm(a)=D(R_\pm\|S_a)-D(r_\pm\|I_2/2)+d_B,\qquad
+d_B=D(\varphi_B\|\chi_B)>0,\qquad \Lambda_{\pm,\ast}=m C_\pm(a_\ast).
+$$
+
+The actual common-shift loss under the stage channel is denoted $\Lambda_{\pm,n,K}(c)$. With $w_-=3/16$, the exact excesses over $\Lambda_{\pm,\ast}$ are
+
+$$
+\begin{aligned}
+\Lambda_{\pm,n,n}(c)-\Lambda_{\pm,\ast}
+ &= (w_\pm/w)c+
+     u_n(1-w_\pm)\log\frac{1-a_\ast}{1-a_n(c)},\\
+\Lambda_{\pm,n,n-1}(c)-\Lambda_{\pm,\ast}
+ &= \frac mn\left[C_\pm\!\left(\frac{a_\ast+a_n(c)}2\right)-C_\pm(a_\ast)\right].
+\end{aligned}                                                     \tag{9}
+$$
+
+The first identity also holds in the ambient algebra. For fixed $c$, the excesses converge to $(w_\pm/w)c$ and zero. In the resolved sequence the lower Mellin and resolvent measures converge weakly to the respective baseline measures plus $(w_\pm/w)c\,\delta_0$. In the merged sequence the same measures tend in $L^1$ to baseline. The upper densities converge in $L^1$ at both cutoffs. The added mass for the identical regulator is $c$ against $\rho_+$ and $3c/5$ against $\rho_-$.
+
+*Proof.* In the actual standard forms the positive projections are $eJ_MpJ_M$ and $fJ_NqJ_N$, with the stage conjugations used at each cutoff. Both resolvents have zero-atom term $(1-m)/s$ at shift $s>0$, so it cancels before integration. The number diagonal sectors reduce the Tomita operators and the comparison maps by §3.3. Equivalently, the projection $\sum_j\widehat F_j J_M\widehat F_j J_M$ implements number pinching on the source and reference cores and commutes there with the relative Tomita map $x\xi_\rho\mapsto p x^\ast\xi_\sigma$. It commutes with conjugation and preserves the zero extension on the source-core orthogonal complement. The stage tail is one projection for this argument. Number bimodularity intertwines the corresponding sectors on both sides.
+
+On a common block of weights $u_j,v_j>0$, both normalized relative operators get the factor $\tau_j=v_j/u_j$ by rescaling the Tomita vectors. The physical resolvent defect is $u_j/\tau_j$ times the normalized defect at $s/\tau_j$, and the phases $\tau_j^{-it}$ cancel on each Mellin edge. The input normalized operator has qubit factor $L_{S_a}R_{R_\pm^{-1}}$ and the independent $(\chi_B,\varphi_B)$ relative operator on the erased $B_0$. The retained operator has qubit factor $L_{I_2/2}R_{r_\pm^{-1}}$. The common $A_0$ factor has modular law concentrated at eigenvalue one at its source vector. The fixed commutant tilt of §3 has $\varphi_B/3\le\chi_B\le3\varphi_B$. The first spectral moment on $\xi_{\varphi_B}$ is one, and the inverse moment is bounded by three by the form comparison with $\Delta_{\varphi_B,\varphi_B}/3$ and the shifted resolvent inequality. Thus the relative log law has finite second moment. Strict Jensen for $-\log$ gives $d_B>0$ because equality would fix the source vector under the relative half power and hence give $\chi_B=\varphi_B$. [Hiai, §12.1](https://arxiv.org/html/2004.02383#S12.SS1)
+
+At finite $a>0$ the normalized log laws are integrable and the block loss is $C_\pm(a)$. Nonnegativity of each block resolvent defect allows the block integrals to be summed by Tonelli before subtracting any global log integrals. The variable part of the loss is $-w_\pm\log a-(1-w_\pm)\log[(1-a)/3]$. The diagonal entries of $R_+$ are $(3/8,1/4,1/8,1/4)$ and $R_-$ swaps the first and third. The Bell projection averages the first and fourth entries, giving $5/16$ and $3/16$. The exceptional source mass is $u_n$ when resolved and $m/n$ when merged, which yields (9). The logarithmic correction on the first line is nonpositive and $O(u_n)$, and the full finite-$n$ excess can be negative for small positive $c$ since $C_\pm'(a_\ast)>0$. On the merged path the argument belongs to $[a_\ast/2,a_\ast]$, where $C_\pm$ is bounded.
+
+At a finite cutoff the positive-sector log integrals are finite on each side. For incomparable supports the ordinary Araki entropies are infinite even there because of the $s$ branch. For $m=v=1$ the cutoff states are faithful in their common corners and their finite ordinary entropy differences equal (9) plus the baseline. In the ambient algebras the positive-spectrum log divergence follows from $-\log(v\beta_j/(m\alpha_j))=j\log 2+\log(m\alpha_j/v)$, $\sum_j\alpha_j j=\infty$, and $\sum_j\alpha_j|\log\alpha_j|<\infty$. The normalized log means are bounded at baseline and only one block changes at fixed $(n,c)$. This proves divergence on the positive sector on both sides in both support choices. In the ambient common-support case the ordinary subtraction is undefined, while the common-shift definition gives the finite loss. Discarding the type III sides would discard $d_B$.
+
+For the resolved profile take $c>0$ and set $\ell_n=-\log a_n(c)$, so $u_nw\ell_n\to c$. In the lower isometric dilation of Theorem 1.1 the unit retained source vector maps to the embedded unit input source vector at time zero. Its normalized retained orbit has an $O(|t|)$ increment, as does the erased side input orbit by the second log moment. The qubit orbit is $S_a^{-it}\sqrt{R_\pm}R_\pm^{it}$. At $a=a_n(c)$ it equals $[e^{it\ell_n}P+1-P]\sqrt{R_\pm}+O(|t|)$ for $|t|\le1$, with uniform error since the complementary eigenvalue stays bounded away from zero. It follows that the normalized lower energy $e_{0,\pm,a_n(c)}(z/\ell_n)$ tends to $2w_\pm(1-\cos z)$ and is bounded by a constant times $\min(z^2,1)$. This uses the dilated norm and includes the lower Schwarz defect. Since $w_0(t)\le 1/(2\pi t^2)$, the new block's lower measure pushed to $z=\ell_nt$ has density $(u_n/\ell_n)w_0(z/\ell_n)e_{0,\pm,a_n(c)}(z/\ell_n)$ converging in $L^1$ to
+
+$$
+\frac{(w_\pm/w)c(1-\cos z)}{\pi z^2}.
+$$
+
+The dominating function is a constant times $\min(1,z^{-2})$, and the integral of $(1-\cos z)/z^2$ is $\pi$. The upper block densities have mass at most $4u_n$ on either path since the normalized upper energy is bounded by four and $\int w_1=1$.
+
+For the new block's resolvent measure keep the physical scale $\tau_n=b_n/u_n$ and push to $x=-\log(s/\tau_n)/\ell_n$. Its density is $u_n\ell_n$ times the input-minus-output expectation of $y/(y+\lambda)$ in the normalized positive laws at $y=e^{-\ell_n x}$. For $x<0$ both expectations tend to one. For $0<x<1$ only the input qubit branch proportional to $a_n(c)$ survives in the difference, with weight $w_\pm$ and a fixed strictly positive side variable. For $x>1$ both expectations tend to zero. Bounded convergence in the conditional laws proves these limits. The densities are nonnegative and their integrals $u_n C_\pm(a_n(c))$ tend to $(w_\pm/w)c$. Scheffé's lemma gives $L^1$ convergence to $(w_\pm/w)c\,\mathbf 1_{(0,1)}(x)$. On this support $s=\tau_n e^{-\ell_n x}\to0$, giving the claimed atom in the original closed half-line. The lower profile gives the atom at $t=0$ in the same way.
+
+The baseline strip measures at every stage agree with ambient baseline, since all their normalized energies agree and the source weights sum to $m$. For the baseline resolvent the cutoff change is supported in the sum over replaced blocks and is bounded in $L^1$ by $2m C_\pm(a_\ast)/(K+1)$, the sum of the original and new tail masses as measures. A baseline $n$ block contributes only $O(u_n)$ to each measure. The baseline and perturbed merged tail contributions are each bounded in mass by $(m/n)\sup_{[a_\ast/2,a_\ast]}C_\pm$, by Theorem 1.1. These estimates prove the assertions at both cutoffs. For the difference of two fixed strengths in the order $c_1$ minus $c_0$, the weak limits of the signed measure differences are $(w_\pm/w)(c_1-c_0)\delta_0$ at the resolved cutoff and zero at the merged cutoff. At $c=0$ there is only the baseline. $\square$
+
+### 9.2 Fixed-algebra formulation of the cutoffs
+
+Lift the restrictions by the expectations of §8.2. On each tail flag $k>K$, the lifted source and reference weights are their respective restricted tail weights times $\beta_k/\beta_{>K}$. All tail conditionals are the corresponding pooled conditionals. The mass ratio is therefore constant on the tail, equal to the cutoff mass ratio. Summing the lifted tail defects recovers the stage defect at every shift, with the same physical scale, and similarly recovers both strip measures and the kernel terms. The lifts retain the actual supports. The source lift differs from the original by at most $2m/(K+1)$ in predual norm, and the reference lift differs from baseline by at most $2b_n|a_n(c)-a_\ast|$ since the expectation preserves baseline and is contractive. The lift of the pulled-back state agrees with the pullback of the lift by intertwining. This verifies the fixed-algebra hypotheses of Theorem 2.1 along both moving cutoffs. In particular pointwise convergence at fixed resolvent shift and away from the lower singularity allows the loss of tightness in Theorem 9.1. The escaping centered log moment on the Bell branch is $u_n w_\pm\ell_n\to(w_\pm/w)c$.
+

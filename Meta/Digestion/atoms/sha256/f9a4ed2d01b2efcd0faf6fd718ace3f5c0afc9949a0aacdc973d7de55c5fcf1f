@@ -1,0 +1,37 @@
+### 8.2 Restrictions, supports and common expectations
+
+Fix $0<m,v<1$, or take the common-support choice $m=v=1$. For $k\ge1$ let $\alpha_k=1/[k(k+1)]$ and $\beta_k=2^{-k}$. The number-diagonal sources $\rho_\pm$ have masses $m\alpha_k$ with qubit and remainder states $R_\pm\otimes\varphi_A\otimes\varphi_B$, and mass $1-m$ on $s$ with a common faithful conditional state. The baseline reference $\sigma$ has masses $v\beta_k$ with conditionals $S_{a_\ast}\otimes\varphi_A\otimes\chi_B$ and mass $1-v$ on $t$ with a fixed faithful conditional state. Unspecified masses vanish. With $Z=\operatorname{diag}(1,-1)$ the qubit matrices and their retained images are
+
+$$
+\begin{aligned}
+R_\pm &= \tfrac14[I_4\pm (Z\otimes Z+Z\otimes I_2)/4],
+& r_\pm &= \tfrac12(I_2\pm\theta Z/4),\\
+S_a &= aP+(1-a)(I_4-P)/3,
+& \Phi(S_a)\big|_{\rm qubit} &= I_2/2,\qquad a_\ast=5/8 .
+\end{aligned}
+$$
+
+Let $u_n=m\alpha_n$, $b_n=v\beta_n$, $w_\pm=\operatorname{Tr}(R_\pm P)$ and $w=w_+=5/16$. The reference $\sigma_n^{(c)}$ for finite $c\ge0$ replaces only the $n$-th qubit density by $S_{a_n(c)}$, where
+
+$$
+a_n(c)=a_\ast \exp[-c/(u_n w)].
+$$
+
+In particular $\sigma_n^{(0)}=\sigma$, $\|\sigma_n^{(c)}-\sigma\|=2b_n|a_n(c)-a_\ast|$, and $\Phi\sigma_n^{(c)}=\Phi\sigma$ exactly. Write $F_j$ for the number projections on $N$ and $\widehat F_j=T(F_j)$ on $M$. A positive operator of expectation zero has zero compression to every occupied flag by faithfulness of its conditional state. Its square root then kills each such flag. This gives the joint supports $p=1-\widehat F_t$, $e=1-\widehat F_s$ for the incomparable-support choice, and $p=e=1-\widehat F_s-\widehat F_t$ for the common-support choice. On $N$ use the same formulas with unhatted projections, denoting the supports by $q,f$. The retained conditionals are faithful because $D_\theta\ge\theta\,\mathrm{id}$ in completely positive order. The matched positive spectral mass is $\rho_\pm(e)=(\Phi\rho_\pm)(f)=m$.
+
+Let $H_K$ keep $s,t,1,\ldots,K$, for $K\ge0$. The number algebra at stage $K$ is $B(H_K\ell^2)\oplus\mathbb C(1-H_K)$. Tensor it with the full qubit and type III remainder algebras on each side, writing $M_K,N_K$ for the resulting algebras. The $\beta$-weighted normal tail slice uses weights $\beta_k/\beta_{>K}$ for $k>K$, where $\beta_{>K}=2^{-K}$. Keeping the full head compression and applying that slice on the tail gives a normal conditional expectation on each side. The expectations compose to the coarser expectation in both orders by nesting and preservation of the tail mean. They intertwine $T$, which acts only in the local side coordinates. The stages have strong* dense union by head compression. The actual restrictions of the states to the cutoff algebras sum each state's own tail weights and conditionals. In particular the source tail has mass $m/(K+1)$ with qubits $R_\pm$. The reference tail has mass $v2^{-K}$ and its qubit density pools the $S_a$ by their affine dependence on $a$. These stages retain type III factors even at finite $K$, as well as the full head off-diagonal matrix units. The same support projections belong to every cutoff and are the actual restricted supports.
+
+The exceptional observed reference block has reference mass $r$ and conditional Bell probability $x(c)$ given by
+
+$$
+(r,x(c))=
+\begin{cases}
+(b_n,a_n(c)), & K\ge n,\\
+(v2^{-K},\ a_\ast+2^{K-n}(a_n(c)-a_\ast)), & K<n .
+\end{cases}                                                     \tag{8}
+$$
+
+In particular the resolved cutoff $K=n$ isolates flag $n$, while the merged cutoff $K=n-1$ has $r=2b_n$ and $x=(a_\ast+a_n(c))/2$. At any fixed stage the retained reference law is independent of $c$. Between stages its flag alphabets differ, and the two constant experiments are equivalent by normal preparation.
+
+Finite strengths keep every $S_{a_n(c)}$ faithful. Taking $a_n=0$ at a fixed resolved stage would instead remove $\widehat F_nP$ from the reference support on $M$, without changing the retained support. For $\rho_\pm$ it would increase the input kernel mass by $u_n w_\pm$ and give the logarithmically divergent loss of Theorem 1.1. At the merged stage the baseline half of the pooled tail keeps it faithful. All results here use finite strengths.
+
