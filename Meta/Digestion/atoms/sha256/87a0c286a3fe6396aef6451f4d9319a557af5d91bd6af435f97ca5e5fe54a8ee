@@ -1,0 +1,17 @@
+### 33.3. Replay and provenance
+
+Use Python 3.12.13 with SymPy 1.14.0 and assertions enabled. From the directory of the original proof and its wrapper, with the sibling lower-proof directory in place, run
+
+~~~sh
+python3.12 -Bu normalized_upper.py --matched --cone 1049/1000 53/50 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 53/50 11/10 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 11/10 23/20 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 23/20 6/5 1/128
+~~~
+
+The wrapper has SHA-256 78c667cd199fdcbef2fa93bdcdff8e393b1819d5ba37f5732c0edf0e438f7a64. It applies the matched and cone changes in memory to the byte-pinned lower calculation. Its immediate dependencies are normalized_check.py and local_check.py in the sibling lower-proof directory. The original all-temperature proof has SHA-256 53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb. Audit 6b08672efa7b56eafa807b09, attempt 1, independently checked the source bridge, the square completions, the polynomial changes and all four upper-cone replays.
+
+The lower-half approval 6b0866a17243d5c867d3a3a3 supplies the result on $m\le r^{-2}$. The far-upper approval 6b0853597ac259ffb10b3117 supplies the two strict predicates. The hot sector uses assertion (i) of the residual spectral-shape proof and its independent receipt. The cold sector uses continuation review 6b08640f3c5796331c6c6185, initial join review 6b085d9feec8b7ed661eabab, and the approved $[7/5,\infty)$ predecessor. The continuation receipt records the counts from the reviewed code after the charge refinement. The pinned cold proof also preserves the earlier counts. The companion dependency-receipt.txt gives the individual hashes and the extent of replay for each sector. The replay-materials.zip archive contains the source tree and approval receipts used by exact-replay.txt.
+
+This is an independently reviewed ordinary proof with a rational certificate. Its quantifiers are two anticommuting CAR modes, a common attained cap and exponent $3$. The sufficient family of Remark 3.15 at general exponents, mode counts, odds and signs, and the general exact-time equivalence of Conjecture 3.14 remain beyond this theorem. [Wu v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53)
+

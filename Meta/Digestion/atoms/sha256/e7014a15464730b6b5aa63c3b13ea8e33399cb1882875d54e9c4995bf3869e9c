@@ -1,0 +1,16 @@
+#### 33.2.2. Exact rational cover
+
+The faces $h_0=1$, $h_1=-1$, $h_2=1$ exhaust the ordered upper cone with $\|h\|_\infty=1$. In fact $h_1=1$ forces $h_2=1$ and $h_2=-1$ forces $h_1=-1$. Start on each closed face rectangle with $d\in[0,1/128]$, $h_0\in[0,1]$ and $h_1,h_2\in[-1,1]$ subject to its fixed coordinate. The first gap is at least $(49/1000)/(6/5)^2-1/64>0$ and the last at least $1-1000/1049-1/128>0$. Only the strict order violation $\inf h_1>\sup h_2$ is pruned. On the other boxes the divided middle gap can be intersected with the nonnegative half-line.
+
+The replay encloses rational operations outwards on the $2^{-48}$ lattice. It checks the gap-cancelled mixture inequalities, positivity of $P_0,P_2,p,dK H_F$, the long-weight bound $\kappa\ge L_0/4$, and a strictly positive lower endpoint for (33.13)–(33.14). On failure it bisects the widest scaled axis into two closed children, using weights $(20,250,1,1,1)$ in $(r,d,h_0,h_1,h_2)$. Each terminal box is certified or disjoint. The number of processed boxes plus the number of roots equals twice the number of terminal boxes.
+
+| Closed $r$ slab | Radius | Certified leaves | Disjoint leaves | Maximum depth |
+| --- | ---: | ---: | ---: | ---: |
+| $[1049/1000,53/50]$ | $1/128$ | 37,748 | 178 | 18 |
+| $[53/50,11/10]$ | $1/128$ | 27,218 | 200 | 19 |
+| $[11/10,23/20]$ | $1/128$ | 4,720 | 66 | 16 |
+| $[23/20,6/5]$ | $1/128$ | 2,330 | 26 | 13 |
+| All four slabs | $1/128$ | 72,016 | 470 | 19 |
+
+Closed children preserve the slab joins and face boundaries, including $h_1=h_2$. On the physical cone with $d>0$, positivity of the quotient gives $\delta>0$. $\square$
+

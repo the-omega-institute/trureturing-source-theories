@@ -1,0 +1,39 @@
+#### 33.2.1. Cancellation at Gibbs and the rational enclosure
+
+The occupation energy divided by $d^2$ is exactly $\gamma\sum_{(i,j)}(rh_i-h_j)^2[2g_j+d(rh_i+h_j)]$ on the four forward edges because $rg_i=g_j$ there. Put $T_g=\sum_i g_i^3$. The occupation entropy is the sum of $\phi_{g_i}(x_i)=3x_i^3\log(x_i/g_i)-(x_i^3-g_i^3)$ minus $\psi(T_x)=T_x\log(T_x/T_g)-(T_x-T_g)$. It is nonnegative by relative entropy. Along the level segments the arguments are at least $1/2$. Since $\phi_g^{(4)}(v)=18/v$, the upper Taylor bound is $\tfrac92g(dh)^2+\tfrac92(dh)^3+\tfrac32(dh)^4$. Since $\psi^{(4)}(v)=2/v^3>0$, the lower Taylor bound on the mass term is $(T_x-T_g)^2/(2T_g)-(T_x-T_g)^3/(6T_g^2)$. Using $\alpha\le1/2$ gives the rational lower bound $O$ for $\delta_{\rm occ}/d^2$,
+
+$$
+\begin{aligned}
+m_d&=3\sum_i g_i^2h_i+d\left(3\sum_i g_i h_i^2+d\sum_i h_i^3\right),\\
+O&=\gamma\sum_{(i,j)}(rh_i-h_j)^2\bigl[2g_j+d(rh_i+h_j)\bigr]
+  -\tfrac94\sum_i(g_i h_i^2+d h_i^3)-\tfrac34 d^2\sum_i h_i^4
+  +\frac{m_d^2}{4T_g}-\frac{d\,m_d^3}{12T_g^2}.
+\end{aligned}
+\tag{33.12}
+$$
+
+Here $T_x-T_g=d m_d$. Write $O=O_0+dO_1(d)$ and $O_1(d)=O_1(0)+dO_2(d)$. In (33.7), $p=(A_0+A_2+Z_0+Z_2)/2+A_1-B_1/2$. Write $p=p_0+dp_1+d^2p_2(d)$ with $p_0=9(r-1)^2(r+1)^2/(16r^5)$. Relative to the charged lower-side calculation, the upper-cone replay subtracts $3B_c g_1^2(h_2-h_1)/2$ in $p_1$ and the remaining term of $B_1/2$ divided by $d^2$ in $p_2$. The latter includes $e_r d(h_2-h_1)^3$. The $G_i$ polynomials are the same.
+
+The scaled $G_i/d$ extend polynomially to zero. Write $G_s/d=b_0+dG_1+d^2G_2^{\rm rem}$, where $b_0$ is the pairing with $h$ of the sum of the two Gibbs gradients. Those gradients are $C(1/r,0,-1/r^2)$ and $C(0,r,0)$ with $C=27(r-1)/[4(r^2-r+1)(r^2+r+1)]$. Grouping the common tilt in (33.11) before interval evaluation gives
+
+$$
+\begin{aligned}
+4pO-(G_s/d)^2&=4p_0 Q_0+d C_3+d^2 C_4,\qquad Q_0=O_0-b_0^2/(4p_0),\\
+C_3&=4p_0O_1(0)+4p_1O_0-2b_0G_1,\\
+C_4&=4(p_0O_2+p_1O_1+p_2O)-(G_1+dG_2^{\rm rem})^2-2b_0G_2^{\rm rem}.
+\end{aligned}
+\tag{33.13}
+$$
+
+The $-B_1/2$ term enters the cubic $C_3$. The code recovers its ten coefficients by homogeneous interpolation in $(h_0,h_1-rh_0,h_2)$ using the unit vectors, their pairwise sums and differences, and $(1,1,1)$. Let $N(r)$ represent $Q_0-\|h\|_2^2/6-h_0(h_2-h_1)/2$ on the first three coordinates. The bilinear term restored to $Q_0$ is nonnegative on the ordered upper cone. Thus $Q_0\ge h^\mathsf{T}N(r)h+\|h\|_2^2/6$, with the last coordinate suppressed. For each leading principal minor of $N$, the replay takes its rational numerator and denominator and clears powers of $1+z$ under $r=(1+(6/5)z)/(1+z)$. The transformed coefficients and the endpoint values give positive minors on $[1,6/5]$, using the removable extension at $r=1$. The replay evaluates the exact $LDL^\mathsf{T}$ square decomposition.
+
+The lower enclosure of $\delta/d^2$ uses (33.13) divided by $4p$ with this bound on $Q_0$. Its final subtraction is
+
+$$
+d\,\frac{K}{16(dK H_F)}
+       \left[(G_{\rm diff}/d)-b_{\rm diff}(G_s/d)/p\right]^2 .
+\tag{33.14}
+$$
+
+The scaled gradients and gap expressions are evaluated as polynomials. The comparison extends to $d=0$ and $q=n$ and divides only by verified positive denominators. The test at $d=0$ concerns the extended quotient. Equation (33.9) gives the equality analysis at the Gibbs spectrum.
+

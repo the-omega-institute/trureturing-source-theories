@@ -3350,3 +3350,231 @@ The unequal-odds argument is from `wu-bounded-theta-cubic-unequal-odds.txt` at S
 **Open problem 32.9 (unrestricted first chaos and the full Wu inequality).** A dimension-independent cubic radius for the general signed-spin system with unrestricted first chaos remains open. Theorem 32.8 concerns the relative neighborhood of equilibrium under either of its first-chaos bounds. The unrestricted global inequality (3.54) with coefficient (3.55), the full exact-time conjecture, and formal coverage of the results of §32 remain outstanding. [Wu v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53)
 
 ## 追加锚（本行以下为增补区）
+
+## 33. Wu’s equal-odds cubic inequality for two CAR modes at all temperatures
+
+For two CAR modes at equal odds with both caps attained, a finite rational certificate joins the low- and high-temperature sectors across the remaining band. The relative neighborhoods of §§29–32 apply near Gibbs, and §§3–23 treat tracial-spectator regimes. The reference volume already treats two-level spectra, exponents near two, and tracial-spectator spectra with repeated middle roots. Theorem 33.1 supplies the all-spectrum conclusion at exponent three and equal attained odds. [Reference and control, §§32B–32D](017_032_REFERENCE_AND_CONTROL.md) · [Cubic logarithmic-band companion](WU_CUBIC_LOGARITHMIC_BANDS.md)
+
+### 33.1. The physical inequality
+
+**Theorem 33.1 (two equal-odds CAR modes).** Fix a finite $\beta\ge0$, set $r=e^{\beta/3}$, and let $a=(1+r^3)^{-1}$ and $b=r^3a$. Use the occupation order $00,01,10,11$ and zero-based matrix units $E_{ij}$. Put
+
+$$
+\begin{aligned}
+D &= \operatorname{diag}(a,b)\otimes\operatorname{diag}(a,b),
+& G &= D^{1/6}, & M &= GXG,\\
+J_1 &= E_{01}-E_{23},
+& J_2 &= E_{02}+E_{13},\\
+K_J(X)&=\tfrac12\{J^\ast J,X\}-J^\ast XJ,
+& L_\beta &= \sum_{j=1}^{2}\left(2aK_{J_j}+2bK_{J_j^\ast}\right).
+\end{aligned}
+\tag{33.1}
+$$
+
+For every complex Hermitian $X\succeq0$ in $M_4(\mathbb C)$, with $T=\operatorname{Tr}M^3$ and ordinary trace, the deficit
+
+$$
+\begin{aligned}
+\Delta_r(X)&=\tfrac98\operatorname{Tr}\bigl(M^2G L_\beta(X)G\bigr)
+    -\alpha(r)\left[\operatorname{Tr}(M^3\log M^3)
+           -T\log T-\operatorname{Tr}(M^3\log D)\right],\\
+\alpha(r)&=
+\begin{cases}
+\dfrac{3(r^2-1)}{4(r^2+r+1)\log r},&r>1,\\[4pt]
+\tfrac12,&r=1
+\end{cases}
+\end{aligned}
+\tag{33.2}
+$$
+
+is nonnegative, and it is zero exactly at $X=cI$ for real $c\ge0$. The entropy uses the continuous extension $0\log0=0$, including when $T=0$. Every nonzero singular input has strictly positive deficit.
+
+Proof. The symmetric embedding in Wu v1 (2.4) at $s=3$, $s'=3/2$ gives $G=D^{1/6}$ and the prefactor $ss'/4=9/8$. Equation (3.21) gives the displayed density at $\mu_1^4=\mu_2^4=e^\beta$. In the positive-generator convention $\Phi_\tau=e^{-\tau L_\beta}$, differentiation of (3.26) gives rate $1$ on off-diagonal entries and the diagonal generator entries $2b(X_{00}-X_{11})$ and $2a(X_{11}-X_{00})$ on one mode. The preceding mode is conjugated by the parity sign in (3.25)–(3.27), taking $E_{01}+E_{23}$ to $E_{01}-E_{23}$. These are the two summands of (33.1). At $\beta>0$, the source coefficient (3.55) specializes to
+
+$$
+\alpha_3^\ast(\beta)
+ =\frac{(9/2)\sinh(\beta/6)\sinh(\beta/3)}{\beta\sinh(\beta/2)}
+ =\frac{3\sinh u}{2u(1+2\cosh u)},\qquad u=\log r .
+\tag{33.3}
+$$
+
+The last expression is (33.2), with limit $1/2$ at $u=0$. Comparing the power series of $3\sinh u$ and $u(1+2\cosh u)$ gives $\alpha(r)\le1/2$ on $r\ge1$. Wu’s entropy in (2.1) gives the bracket of (33.2). [Wu v1, (2.1) and (2.4)](https://arxiv.org/html/2610.33686v1#S2.E1) · [Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Positive scaling of $X$ scales $\Delta_r$ cubically. The two logarithms involving the scaling of $M^3$ and its mass cancel. For $X\ne0$ let $\lambda=\lambda_{\max}(M)$, and write $x=(m,n,q,1)$ for the increasing spectrum of $M/\lambda$ in any complex orthonormal eigenframe. Put $\delta=\Delta_r(X)/\lambda^3$ and $g=(r^{-2},r^{-1},r^{-1},1)$.
+
+The hot theorem covers every input for $1\le r\le\exp(29/600)$, or $0\le\beta\le29/200$. The cold continuation and its predecessor cover every input for $r\ge6/5$, with the predecessor starting at $7/5$. Both give scalar-only equality. Since $1+29/600+(29/600)^2/2-1049/1000=361/720000>0$, it suffices to fill the closed band $[1049/1000,6/5]$.
+
+On the larger closed band $[26/25,7/5]$, the lower spectral theorem covers $m\le r^{-2}$ in every complex frame, with strict positivity off the scalar ray. This includes $m=0$ and the common wall. The far-upper theorem gives $\delta>10^{-5}$ for $m\ge r^{-2}+1/256$ or for $m\ge r^{-2}$ with either $n\le r^{-1}-1/128$ or $q\ge r^{-1}+1/128$. The remaining upper spectra satisfy
+
+$$
+0\le m-r^{-2}<1/256,\qquad r^{-1}-1/128<n\le q<r^{-1}+1/128 .
+\tag{33.4}
+$$
+
+For $d=\|x-g\|_\infty>0$, write $x=g+dh$. Then $0<d\le1/128$, $h_0\ge0$, $h_1\le h_2$, $h_3=0$ and $\|h\|_\infty=1$. Lemma 33.2 gives strict positivity there.
+
+At $d=0$ on the intermediate band the occupation value is zero. In (33.9) below the Gibbs values are $L_0=G_0=G_2=B_1=0$ and $P_i=A_i/2>0$ for $i=0,2$. The singleton squares force $t_0=t_3=0$ at equality. The retained charge terms force $z_0=1$ and $z_3=-1$ because $B_0,B_2>0$. Hence the bottom and top eigenlines are the $00$ and $11$ occupation lines, respectively, and the repeated middle eigenspace is the odd plane. This places $M/\lambda$ at $D^{1/3}/\lambda_{\max}(D^{1/3})$ and makes $X$ scalar. At $\beta=0$ the hot theorem applies, $D=I/4$, and the flat Gibbs spectrum already forces $X$ to be scalar. The scalar ray attains equality since $L_\beta(I)=0$ and $M^3=c^3D$ there. At $c=0$ all terms vanish by the continuous convention. $\square$
+
+### 33.2. The complex frame estimate on the upper cone
+
+**Lemma 33.2 (upper Gibbs cone).** Under (33.1)–(33.2) let $1049/1000\le r\le6/5$. Suppose the sorted spectrum $x$ of $M/\lambda$ is $g+dh$, with $0<d\le1/128$, $\|h\|_\infty=1$, $h_0\ge0$, $h_1\le h_2$, and $h_3=0$. Then $\delta>0$ for every complex orthonormal eigenframe.
+
+Proof. With eigenvectors $\psi_i$, use the directed weights $W_{ij}=\sum_\ell|\langle\psi_i,J_\ell\psi_j\rangle|^2$ in target-source order. Put $F_{\rm occ}=\operatorname{diag}(1,0,0,-1)$, $z_i=\langle\psi_i,F_{\rm occ}\psi_i\rangle$, $\gamma=9/[4(1+r^3)]$ and $T_x=\sum_i x_i^3$. Using $GJ_\ell G^{-1}=r^{-1/2}J_\ell$ in (33.1) gives normalized energy $\gamma\sum_{ij}W_{ij}(r x_i-x_j)^2(r x_i+x_j)$. The row-plus-column weight is $2$ at each index and the row-minus-column weight is $2z_i$. Using $\log D=\log(ab)I-3(\log r)F_{\rm occ}$ gives the centered representation
+
+$$
+\begin{aligned}
+\delta&=H_c T_x+\alpha(r)\bigl[T_x\log(T_x/4)-\sum_i x_i^3\log x_i^3\bigr]
+        +\sum_{ij}W_{ij} f(x_i,x_j),\\
+f(v,w)&=\tfrac12 B_c(v^3-w^3)+c_r(v-w)^2(v+w)+e_r(v-w)^3,\\
+H_c&=\gamma(r-1)^2(r+1)+\alpha(r)\log(4ab),\\
+c_r&=\gamma r(r+1)/2,\qquad e_r=\gamma r(r-1)/6,\qquad
+B_c=\frac{2\gamma r(r-1)(r^2+4r+1)}{3(r^2+r+1)} .
+\end{aligned}
+\tag{33.5}
+$$
+
+Let $d_i=x_{i+1}-x_i$ and $s_i=x_{i+1}+x_i$ for $0\le i\le2$. For $i\le j$, let $U_{ij}$ be the sum of $W_{ab}$ over $a>j$, $b\le i$, and $D_{ij}$ the sum in both directions across those cuts. Write $R_i=\sum_{k>i}z_k$ and
+
+$$
+\begin{aligned}
+A_i&=c_r d_i^2 s_i,\qquad B_i=B_c(x_{i+1}^3-x_i^3)+2e_r d_i^3,\\
+E'_{ij}&=3e_r d_i d_j\bigl(d_i+d_j+2d_1\,\mathbf1_{(i,j)=(0,2)}\bigr),\\
+Z_{ij}&=c_r d_i d_j(s_i+s_j)-E'_{ij}\qquad(i<j).
+\end{aligned}
+\tag{33.6}
+$$
+
+Expanding the differences in $f$ over crossed increments gives the frame sum $\sum_i(A_iD_{ii}+B_iR_i)+\sum_{i<j}(Z_{ij}D_{ij}+2E'_{ij}U_{ij})$. The signed crossing mass is $2R_i$ for a single cut and $2U_{ij}-D_{ij}$ for the mixed terms. The coefficients $Z_{ij}$ are nonnegative because the sum of the two level sums dominates the assigned sum of increments and $c_r\ge3e_r$. In the ordered occupation frame all four nonzero weights are forward edges $(0,1),(0,2),(1,3),(2,3)$. Its frame sum is $2\sum_i A_i-\sum_i B_i+Z_{01}+Z_{12}$.
+
+Let $t_i$ be the squared norm of the projection of $\psi_i$ on the odd plane. Set $y_0=1-2t_0$, $y_3=1-2t_3$, $u=t_0+t_1-1$, $v=|R_1|$ and $w=1-v$. The singleton cuts have $D_{00}=(3+y_0^2)/2$ and $D_{22}=(3+y_3^2)/2$ by incidence and $W_{ii}=t_i(1-t_i)$. For $H=2\sum_{k>1}|\psi_k\rangle\langle\psi_k|-I$, $D_{11}=\operatorname{Tr}(H L_0^{\rm tr}(H))/4$, where $L_0^{\rm tr}$ is (33.1) at $\beta=0$. Write the even and odd diagonal blocks of $H$ as $uI+A$ and $-uI+C$ with $A,C$ traceless. The equation $H^2=I$ gives $\operatorname{Tr}A^2=\operatorname{Tr}C^2$. The tracial generator weights these two traceless blocks by $2$, the scalar parity part by $4$, and the off-diagonal blocks by at least $1$. Since $\operatorname{Tr}H^2/4=1$, the energy gives $D_{11}\ge1+(\operatorname{Tr}A^2+\operatorname{Tr}C^2)/4+3u^2$. The charge $v=|\operatorname{Tr}(F_{\rm occ}H)|/2$ satisfies $v^2\le\operatorname{Tr}A^2/2$, giving $D_{11}\ge1+v^2+3u^2$. The adjacent identities are $D_{01}=D_{11}/2-y_0u-u^2$ and $D_{12}=D_{11}/2+y_3u-u^2$. The singleton bounds $D_{01}\ge(1+y_0^2)/2$ and $D_{12}\ge(1+y_3^2)/2$ follow since each mutual edge is at most $1$. For a unit vector $\eta$ the four Hermitian CAR quadratures applied to $\eta$ are real-orthonormal. Apply real Bessel to the other unit vector $\xi$ and to $\mathrm i\xi$ and add. The resulting sum of four squared complex amplitudes is twice the mutual edge weight for the two lines.
+
+Put $a_0=2t_0$, $a_3=2t_3$, $S=a_0+a_3$ and $F=a_0-a_3$. Expanding the two literal jump amplitudes gives $D_{02}=W_{03}+W_{30}$ as $P^2+Q^2$ plus twice the real part of a product of the even and odd two-line determinants, where $P=\sqrt{(1-t_0)t_3}$ and $Q=\sqrt{t_0(1-t_3)}$. The absolute value of that product is at most $PQ$. Since $(P+Q)^2\le\min(1,S)$ and $P^2-Q^2=t_3-t_0$, we get $D_{02}\ge\max(1,1/S)F^2/4$ for $S>0$, also when $P=Q=0$.
+
+Write $Z_0=Z_{01}$, $Z_2=Z_{12}$, $\kappa=Z_{02}/4$, and set
+
+$$
+L_0=B_1/2-A_1,\qquad
+P_i=(A_i+Z_i-L_0)/2,\qquad G_i=B_i/2-2P_i\quad(i=0,2).
+\tag{33.7}
+$$
+
+If $0\le L_0\le\min(Z_0,Z_2)$, mix each adjacent identity with its singleton lower bound using fraction $L_0/Z_i$ on the identity. At $q=n$ both adjacent coefficients, $A_1$, $B_1$ and $L_0$ vanish, so the mixture fractions can be set to zero. The admissibility comparison uses the polynomial factors after extracting $q-n$, including
+
+$$
+B_1=(q-n)\bigl[B_c(n^2+nq+q^2)+2e_r(q-n)^2\bigr].
+\tag{33.8}
+$$
+
+Subtract the occupation frame value $\delta_{\rm occ}$ from the mixed bound. Dropping the nonnegative directed terms and using $R_1\ge-v$ gives
+
+$$
+\begin{aligned}
+\delta-\delta_{\rm occ}\ \ge\
+ & P_0a_0^2+P_2a_3^2+G_0a_0+G_2a_3+(B_1/2)w^2\\
+ & +(3A_1+L_0)u^2+L_0Fu+Z_{02}D_{02}\\
+ & +B_0(1-t_0-z_0)+B_2(1-t_3+z_3).
+\end{aligned}
+\tag{33.9}
+$$
+
+The last line is nonnegative by $|z_i|\le1-t_i$. Completing the $u$ square costs at most $L_0F^2/4$, with zero cost when $3A_1+L_0=0$. Thus for $S>0$ the angular correction is bounded below by
+
+$$
+P_0a_0^2+P_2a_3^2+G_0a_0+G_2a_3+
+\bigl[\kappa\max(1,1/S)-L_0/4\bigr]F^2.
+\tag{33.10}
+$$
+
+At $S=0$ the lower bound on the correction is zero. When $\kappa\ge L_0/4$ and $P_i>0$, the singleton terms are at least $\min(P_0,P_2)S^2/2+\min(0,G_0,G_2)S$. Choose $K\ge\max(1,-2\min(0,G_0/d,G_2/d)/\min(P_0,P_2))$. For $S\ge dK$ this gives $\delta\ge\delta_{\rm occ}$. For $0<S\le dK$, replace the long weight by $\kappa/(dK)$. Set
+
+$$
+\begin{aligned}
+p&=P_0+P_2,\quad b_{\rm diff}=P_0-P_2,\quad
+G_s=G_0+G_2,\quad G_{\rm diff}=G_0-G_2,\\
+J&=\kappa/(dK)+p/4-L_0/4,\qquad H_F=J-b_{\rm diff}^2/(4p).
+\end{aligned}
+$$
+
+The angular quadratic becomes $p S^2/4+G_s S/2+(b_{\rm diff} S+G_{\rm diff})F/2+JF^2$. If $p>0$ and $H_F>0$, completing the $S$ square and then the $F$ square gives
+
+$$
+\delta\ \ge\ \delta_{\rm occ}
+ -\frac{G_s^2}{4p}-\frac{(G_{\rm diff}-b_{\rm diff}G_s/p)^2}{16H_F}.
+\tag{33.11}
+$$
+
+Both subtractions are nonnegative, so (33.11) also applies at $S=0$ and $S\ge dK$. The test uses the scaled denominator $dK H_F$, which extends algebraically to $d=0$.
+
+#### 33.2.1. Cancellation at Gibbs and the rational enclosure
+
+The occupation energy divided by $d^2$ is exactly $\gamma\sum_{(i,j)}(rh_i-h_j)^2[2g_j+d(rh_i+h_j)]$ on the four forward edges because $rg_i=g_j$ there. Put $T_g=\sum_i g_i^3$. The occupation entropy is the sum of $\phi_{g_i}(x_i)=3x_i^3\log(x_i/g_i)-(x_i^3-g_i^3)$ minus $\psi(T_x)=T_x\log(T_x/T_g)-(T_x-T_g)$. It is nonnegative by relative entropy. Along the level segments the arguments are at least $1/2$. Since $\phi_g^{(4)}(v)=18/v$, the upper Taylor bound is $\tfrac92g(dh)^2+\tfrac92(dh)^3+\tfrac32(dh)^4$. Since $\psi^{(4)}(v)=2/v^3>0$, the lower Taylor bound on the mass term is $(T_x-T_g)^2/(2T_g)-(T_x-T_g)^3/(6T_g^2)$. Using $\alpha\le1/2$ gives the rational lower bound $O$ for $\delta_{\rm occ}/d^2$,
+
+$$
+\begin{aligned}
+m_d&=3\sum_i g_i^2h_i+d\left(3\sum_i g_i h_i^2+d\sum_i h_i^3\right),\\
+O&=\gamma\sum_{(i,j)}(rh_i-h_j)^2\bigl[2g_j+d(rh_i+h_j)\bigr]
+  -\tfrac94\sum_i(g_i h_i^2+d h_i^3)-\tfrac34 d^2\sum_i h_i^4
+  +\frac{m_d^2}{4T_g}-\frac{d\,m_d^3}{12T_g^2}.
+\end{aligned}
+\tag{33.12}
+$$
+
+Here $T_x-T_g=d m_d$. Write $O=O_0+dO_1(d)$ and $O_1(d)=O_1(0)+dO_2(d)$. In (33.7), $p=(A_0+A_2+Z_0+Z_2)/2+A_1-B_1/2$. Write $p=p_0+dp_1+d^2p_2(d)$ with $p_0=9(r-1)^2(r+1)^2/(16r^5)$. Relative to the charged lower-side calculation, the upper-cone replay subtracts $3B_c g_1^2(h_2-h_1)/2$ in $p_1$ and the remaining term of $B_1/2$ divided by $d^2$ in $p_2$. The latter includes $e_r d(h_2-h_1)^3$. The $G_i$ polynomials are the same.
+
+The scaled $G_i/d$ extend polynomially to zero. Write $G_s/d=b_0+dG_1+d^2G_2^{\rm rem}$, where $b_0$ is the pairing with $h$ of the sum of the two Gibbs gradients. Those gradients are $C(1/r,0,-1/r^2)$ and $C(0,r,0)$ with $C=27(r-1)/[4(r^2-r+1)(r^2+r+1)]$. Grouping the common tilt in (33.11) before interval evaluation gives
+
+$$
+\begin{aligned}
+4pO-(G_s/d)^2&=4p_0 Q_0+d C_3+d^2 C_4,\qquad Q_0=O_0-b_0^2/(4p_0),\\
+C_3&=4p_0O_1(0)+4p_1O_0-2b_0G_1,\\
+C_4&=4(p_0O_2+p_1O_1+p_2O)-(G_1+dG_2^{\rm rem})^2-2b_0G_2^{\rm rem}.
+\end{aligned}
+\tag{33.13}
+$$
+
+The $-B_1/2$ term enters the cubic $C_3$. The code recovers its ten coefficients by homogeneous interpolation in $(h_0,h_1-rh_0,h_2)$ using the unit vectors, their pairwise sums and differences, and $(1,1,1)$. Let $N(r)$ represent $Q_0-\|h\|_2^2/6-h_0(h_2-h_1)/2$ on the first three coordinates. The bilinear term restored to $Q_0$ is nonnegative on the ordered upper cone. Thus $Q_0\ge h^\mathsf{T}N(r)h+\|h\|_2^2/6$, with the last coordinate suppressed. For each leading principal minor of $N$, the replay takes its rational numerator and denominator and clears powers of $1+z$ under $r=(1+(6/5)z)/(1+z)$. The transformed coefficients and the endpoint values give positive minors on $[1,6/5]$, using the removable extension at $r=1$. The replay evaluates the exact $LDL^\mathsf{T}$ square decomposition.
+
+The lower enclosure of $\delta/d^2$ uses (33.13) divided by $4p$ with this bound on $Q_0$. Its final subtraction is
+
+$$
+d\,\frac{K}{16(dK H_F)}
+       \left[(G_{\rm diff}/d)-b_{\rm diff}(G_s/d)/p\right]^2 .
+\tag{33.14}
+$$
+
+The scaled gradients and gap expressions are evaluated as polynomials. The comparison extends to $d=0$ and $q=n$ and divides only by verified positive denominators. The test at $d=0$ concerns the extended quotient. Equation (33.9) gives the equality analysis at the Gibbs spectrum.
+
+#### 33.2.2. Exact rational cover
+
+The faces $h_0=1$, $h_1=-1$, $h_2=1$ exhaust the ordered upper cone with $\|h\|_\infty=1$. In fact $h_1=1$ forces $h_2=1$ and $h_2=-1$ forces $h_1=-1$. Start on each closed face rectangle with $d\in[0,1/128]$, $h_0\in[0,1]$ and $h_1,h_2\in[-1,1]$ subject to its fixed coordinate. The first gap is at least $(49/1000)/(6/5)^2-1/64>0$ and the last at least $1-1000/1049-1/128>0$. Only the strict order violation $\inf h_1>\sup h_2$ is pruned. On the other boxes the divided middle gap can be intersected with the nonnegative half-line.
+
+The replay encloses rational operations outwards on the $2^{-48}$ lattice. It checks the gap-cancelled mixture inequalities, positivity of $P_0,P_2,p,dK H_F$, the long-weight bound $\kappa\ge L_0/4$, and a strictly positive lower endpoint for (33.13)–(33.14). On failure it bisects the widest scaled axis into two closed children, using weights $(20,250,1,1,1)$ in $(r,d,h_0,h_1,h_2)$. Each terminal box is certified or disjoint. The number of processed boxes plus the number of roots equals twice the number of terminal boxes.
+
+| Closed $r$ slab | Radius | Certified leaves | Disjoint leaves | Maximum depth |
+| --- | ---: | ---: | ---: | ---: |
+| $[1049/1000,53/50]$ | $1/128$ | 37,748 | 178 | 18 |
+| $[53/50,11/10]$ | $1/128$ | 27,218 | 200 | 19 |
+| $[11/10,23/20]$ | $1/128$ | 4,720 | 66 | 16 |
+| $[23/20,6/5]$ | $1/128$ | 2,330 | 26 | 13 |
+| All four slabs | $1/128$ | 72,016 | 470 | 19 |
+
+Closed children preserve the slab joins and face boundaries, including $h_1=h_2$. On the physical cone with $d>0$, positivity of the quotient gives $\delta>0$. $\square$
+
+### 33.3. Replay and provenance
+
+Use Python 3.12.13 with SymPy 1.14.0 and assertions enabled. From the directory of the original proof and its wrapper, with the sibling lower-proof directory in place, run
+
+~~~sh
+python3.12 -Bu normalized_upper.py --matched --cone 1049/1000 53/50 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 53/50 11/10 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 11/10 23/20 1/128
+python3.12 -Bu normalized_upper.py --matched --cone 23/20 6/5 1/128
+~~~
+
+The wrapper has SHA-256 78c667cd199fdcbef2fa93bdcdff8e393b1819d5ba37f5732c0edf0e438f7a64. It applies the matched and cone changes in memory to the byte-pinned lower calculation. Its immediate dependencies are normalized_check.py and local_check.py in the sibling lower-proof directory. The original all-temperature proof has SHA-256 53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb. Audit 6b08672efa7b56eafa807b09, attempt 1, independently checked the source bridge, the square completions, the polynomial changes and all four upper-cone replays.
+
+The lower-half approval 6b0866a17243d5c867d3a3a3 supplies the result on $m\le r^{-2}$. The far-upper approval 6b0853597ac259ffb10b3117 supplies the two strict predicates. The hot sector uses assertion (i) of the residual spectral-shape proof and its independent receipt. The cold sector uses continuation review 6b08640f3c5796331c6c6185, initial join review 6b085d9feec8b7ed661eabab, and the approved $[7/5,\infty)$ predecessor. The continuation receipt records the counts from the reviewed code after the charge refinement. The pinned cold proof also preserves the earlier counts. The companion dependency-receipt.txt gives the individual hashes and the extent of replay for each sector. The replay-materials.zip archive contains the source tree and approval receipts used by exact-replay.txt.
+
+This is an independently reviewed ordinary proof with a rational certificate. Its quantifiers are two anticommuting CAR modes, a common attained cap and exponent $3$. The sufficient family of Remark 3.15 at general exponents, mode counts, odds and signs, and the general exact-time equivalence of Conjecture 3.14 remain beyond this theorem. [Wu v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E53)
+
+## 追加锚（本行以下为增补区）

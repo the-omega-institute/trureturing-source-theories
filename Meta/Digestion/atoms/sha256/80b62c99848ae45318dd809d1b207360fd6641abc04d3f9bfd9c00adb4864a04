@@ -1,0 +1,58 @@
+**Theorem 33.1 (two equal-odds CAR modes).** Fix a finite $\beta\ge0$, set $r=e^{\beta/3}$, and let $a=(1+r^3)^{-1}$ and $b=r^3a$. Use the occupation order $00,01,10,11$ and zero-based matrix units $E_{ij}$. Put
+
+$$
+\begin{aligned}
+D &= \operatorname{diag}(a,b)\otimes\operatorname{diag}(a,b),
+& G &= D^{1/6}, & M &= GXG,\\
+J_1 &= E_{01}-E_{23},
+& J_2 &= E_{02}+E_{13},\\
+K_J(X)&=\tfrac12\{J^\ast J,X\}-J^\ast XJ,
+& L_\beta &= \sum_{j=1}^{2}\left(2aK_{J_j}+2bK_{J_j^\ast}\right).
+\end{aligned}
+\tag{33.1}
+$$
+
+For every complex Hermitian $X\succeq0$ in $M_4(\mathbb C)$, with $T=\operatorname{Tr}M^3$ and ordinary trace, the deficit
+
+$$
+\begin{aligned}
+\Delta_r(X)&=\tfrac98\operatorname{Tr}\bigl(M^2G L_\beta(X)G\bigr)
+    -\alpha(r)\left[\operatorname{Tr}(M^3\log M^3)
+           -T\log T-\operatorname{Tr}(M^3\log D)\right],\\
+\alpha(r)&=
+\begin{cases}
+\dfrac{3(r^2-1)}{4(r^2+r+1)\log r},&r>1,\\[4pt]
+\tfrac12,&r=1
+\end{cases}
+\end{aligned}
+\tag{33.2}
+$$
+
+is nonnegative, and it is zero exactly at $X=cI$ for real $c\ge0$. The entropy uses the continuous extension $0\log0=0$, including when $T=0$. Every nonzero singular input has strictly positive deficit.
+
+Proof. The symmetric embedding in Wu v1 (2.4) at $s=3$, $s'=3/2$ gives $G=D^{1/6}$ and the prefactor $ss'/4=9/8$. Equation (3.21) gives the displayed density at $\mu_1^4=\mu_2^4=e^\beta$. In the positive-generator convention $\Phi_\tau=e^{-\tau L_\beta}$, differentiation of (3.26) gives rate $1$ on off-diagonal entries and the diagonal generator entries $2b(X_{00}-X_{11})$ and $2a(X_{11}-X_{00})$ on one mode. The preceding mode is conjugated by the parity sign in (3.25)–(3.27), taking $E_{01}+E_{23}$ to $E_{01}-E_{23}$. These are the two summands of (33.1). At $\beta>0$, the source coefficient (3.55) specializes to
+
+$$
+\alpha_3^\ast(\beta)
+ =\frac{(9/2)\sinh(\beta/6)\sinh(\beta/3)}{\beta\sinh(\beta/2)}
+ =\frac{3\sinh u}{2u(1+2\cosh u)},\qquad u=\log r .
+\tag{33.3}
+$$
+
+The last expression is (33.2), with limit $1/2$ at $u=0$. Comparing the power series of $3\sinh u$ and $u(1+2\cosh u)$ gives $\alpha(r)\le1/2$ on $r\ge1$. Wu’s entropy in (2.1) gives the bracket of (33.2). [Wu v1, (2.1) and (2.4)](https://arxiv.org/html/2610.33686v1#S2.E1) · [Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Positive scaling of $X$ scales $\Delta_r$ cubically. The two logarithms involving the scaling of $M^3$ and its mass cancel. For $X\ne0$ let $\lambda=\lambda_{\max}(M)$, and write $x=(m,n,q,1)$ for the increasing spectrum of $M/\lambda$ in any complex orthonormal eigenframe. Put $\delta=\Delta_r(X)/\lambda^3$ and $g=(r^{-2},r^{-1},r^{-1},1)$.
+
+The hot theorem covers every input for $1\le r\le\exp(29/600)$, or $0\le\beta\le29/200$. The cold continuation and its predecessor cover every input for $r\ge6/5$, with the predecessor starting at $7/5$. Both give scalar-only equality. Since $1+29/600+(29/600)^2/2-1049/1000=361/720000>0$, it suffices to fill the closed band $[1049/1000,6/5]$.
+
+On the larger closed band $[26/25,7/5]$, the lower spectral theorem covers $m\le r^{-2}$ in every complex frame, with strict positivity off the scalar ray. This includes $m=0$ and the common wall. The far-upper theorem gives $\delta>10^{-5}$ for $m\ge r^{-2}+1/256$ or for $m\ge r^{-2}$ with either $n\le r^{-1}-1/128$ or $q\ge r^{-1}+1/128$. The remaining upper spectra satisfy
+
+$$
+0\le m-r^{-2}<1/256,\qquad r^{-1}-1/128<n\le q<r^{-1}+1/128 .
+\tag{33.4}
+$$
+
+For $d=\|x-g\|_\infty>0$, write $x=g+dh$. Then $0<d\le1/128$, $h_0\ge0$, $h_1\le h_2$, $h_3=0$ and $\|h\|_\infty=1$. Lemma 33.2 gives strict positivity there.
+
+At $d=0$ on the intermediate band the occupation value is zero. In (33.9) below the Gibbs values are $L_0=G_0=G_2=B_1=0$ and $P_i=A_i/2>0$ for $i=0,2$. The singleton squares force $t_0=t_3=0$ at equality. The retained charge terms force $z_0=1$ and $z_3=-1$ because $B_0,B_2>0$. Hence the bottom and top eigenlines are the $00$ and $11$ occupation lines, respectively, and the repeated middle eigenspace is the odd plane. This places $M/\lambda$ at $D^{1/3}/\lambda_{\max}(D^{1/3})$ and makes $X$ scalar. At $\beta=0$ the hot theorem applies, $D=I/4$, and the flat Gibbs spectrum already forces $X$ to be scalar. The scalar ray attains equality since $L_\beta(I)=0$ and $M^3=c^3D$ there. At $c=0$ all terms vanish by the continuous convention. $\square$
+
