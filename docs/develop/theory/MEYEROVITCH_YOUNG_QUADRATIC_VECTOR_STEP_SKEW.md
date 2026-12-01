@@ -186,3 +186,108 @@ The vector proof adapts the closed hitting and assignment methods of #134 and th
 The source is *Finite closed-guard survival for quadratic vector step skew translations* (1 December 2026), `q61-multicoordinate-skew-theory-20261201/proof.txt`, SHA-256 `e8980ec2df7dc72d714d1fee946ac8a41add95fe800bd53590536e311dfb169f`. The independent audit, `q61-vector-skew-audit-20261201/audit.txt`, SHA-256 `ebdef185466641d5b30aedb756984d486cf1a06714397fb2712a3e95b7851fc2`, checks this exact proof and supplies the mixed-rank example and finite checks in §7. The scalar source checked by the audit is `q61-quadratic-step-cocycle-dichotomy.txt`, SHA-256 `2b20c627e078db319319e7cc8ae3a6e2e67bb48ad9824f7d0083f9fb127b8356`. The vector claims are repository-derived ordinary mathematics with independent mathematical audit. Formal coverage remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Survival from a prescribed literal start
+
+This appendix to the vector companion resolves the prescribed-start question raised in §8. It uses the closed physical input of §1, the flat cycle of §2, and the fixed-fibre Haar and language results of §§3–4. The example in §10 has two singular coordinates and distinguishes two literal starts with the same torus projection. [Theory PR #144](https://github.com/the-omega-institute/trureturing-source-theories/pull/144)
+
+**定理 9.1（Prescribed literal closed-guard survival）.** For the input of §1 in every finite dimension $r$, prescribe the initial physical controller phase and a literal point $p_0\in[0,1]^{r+1}\cap K^{r+1}$. Existence of an infinite permitted path from this state is decidable. A positive answer has a finite certificate using an exact physical prefix and a stable subset image on the ensuing flat fibre. A negative answer yields a computable integer horizon at which every physical edge word from the prescribed state is infeasible, with all tests exact over $K$. On every permitted path from this start all physical points belong to $K^{r+1}$.
+
+**Proof.** Every physical edge has horizontal displacement $\alpha$ minus an integer. Along every legal prefix the horizontal residue at time $n$ is $[x_0+n\alpha]$, where brackets denote reduction modulo one. Let $E$ be the finite exceptional set of §2, including the seam, step and transfer cuts, and preimages needed for the successor chart. For each $e\in E$ choose a representative in $K$ and compute the rational coefficients below.
+
+$$
+\alpha=a+b\sqrt2,\qquad e-x_0=A+B\sqrt2,\qquad
+n=B/b,\qquad m=A-an .
+$$
+
+Here the four coefficients are rational and $b\ne0$. The hit equation $e-x_0=m+n\alpha$ has a solution with integer $m$ and nonnegative integer $n$ exactly when the displayed $m,n$ meet those conditions. An integer change of representative changes only $m$. Take $N_x=0$ if there are no hits and $N_x=1+\max n$ otherwise. This computes every exceptional time, including time zero. Guard and lift walls in other coordinates are handled by the later chart and compactness arguments.
+
+Enumerate the original tagged edge words of length $N_x$ from the specified phase and literal point. Each step adds its prescribed displacement and tests its closed domain, guard and literal endpoint over $K$. This includes both available endpoint lifts of a seam and both adjacent whole-vector branches at an interior cut. If the list is empty, $N_x$ is already an infeasible horizon. Otherwise, for each endpoint compute the §2 flat coordinate $A$ by the $K$-affine charts, set $c=A$ and take cyclic phase $j=0$ there. Carry the physical phase and point as well. Different endpoints of the prefix can give different $c$. Every physical continuation from such an endpoint projects to the closed auxiliary relation at $c$, with flat coordinates $c+j\rho$ and horizontal residue outside $E$ at every time. With no flat coordinates $c$ is the empty tuple. With no singular coordinates the spatial chart uses just the circle coordinate $t$.
+
+Fix such an endpoint and its $c$. Theorem 3.1 applies on this fixed fibre, including on a parameter wall. In its singular-character argument, each nonzero character $k$ gives an integer row $(0,k)V$ with nonzero cut-class sum. Multiplication over the $D$ base sheets reduces the obstruction to the scalar one at frequency $D$, with $D\beta$ still irrational. With no singular coordinates the irrational circle return supplies the base Haar law. Use the resulting hitting bound for the full closed auxiliary relation, and Proposition 4.1 for the exact generic factors and their recurrence. In particular any surviving physical tail at $c$ requires acceptance of every generic factor there. This necessity uses a stationary empirical limit of the paired physical and auxiliary tail, whose Haar marginal sees the generic factors even if the original tail lies on later guard walls.
+
+Let $P$ consist of the physical phases equipped with complete lift bit vectors as in §4, and use the full powerset $Q=2^P$. Each letter is a set of tagged edges with exact guard and translation tests and with an indicated lift at both ends. Its subset action takes the union of all successors of the input subset. The shared endpoint tag identifies the literal point between consecutive edges. Each action is monotone and fixes $\varnothing$. For a word $w$ write $Qw$ for the set of images of all elements of $Q$. Rejection from $P$ is equivalent to $Qw=\{\varnothing\}$. The full powerset makes the singleton for any prescribed phase and lift available to the certificate.
+
+On the fixed fibre interleave two searches. At round $i\ge1$ compute the generic factors of length $i$ and test for a rejected factor, and test the $i$-th candidate triple in an effective enumeration of $(u,O,H)$. The word $u$ has length $h\ge1$, the open box $O$ has $K$ endpoints in a single cyclic phase, and $H$ is a nonnegative integer. A valid triple passes all three tests below.
+
+1. Verify charts and witness signs on the closure of $O$ through the end of $u$, including the successor reconstruction. After specializing $c$, keep the zero sign of each row that vanishes identically in the spatial chart. The nonconstant spatial tests of the witness have fixed strict signs on the box closure. These tests make $u$ the common letter word on $O$ and keep the available entry lifts and their affine reconstructions fixed there.
+2. Verify that every full closed auxiliary path visits $O$ at some time $0\le k\le H$. Search for a length-$H$ auxiliary prefix avoiding $O$ at all its $H+1$ points, using all closed branches. The complement of $O$ is given by finitely many weak affine alternatives in its phase, with the other phases unrestricted. Every finite auxiliary prefix extends, so infeasibility is equivalent to the hitting bound.
+3. Set $C=Qu$ and require $|C|\ge2$. In the complete generic list through length $2h+H$, require
+
+   $$
+   Cv=C\quad\text{for every generic factor }uv\text{ ending in }u
+   \text{ with }2h\le |uv|\le 2h+H .
+   $$
+
+Each individual test terminates. For the generic lists use the finite chart and affine sign tests of §4 at the computed $c$, using strict signs for nonconstant spatial rows. For the box and hitting tests use finite affine feasibility over $K$. If a rejected generic factor exists, the first search finds one. If every generic factor is accepted, choose a nonempty generic $u$ minimizing $|Qu|$ among nonempty generic words. Its image contains the empty subset and at least one nonempty subset. For a generic $uv$ ending in $u$, write $uv=w u$. Since $Qw\subseteq Q$, we have $Q(uv)\subseteq Qu$, and minimality gives equality. Proposition 4.1 supplies the sign box, and Theorem 3.1 supplies its finite hitting bound. A successful triple therefore appears in the second search. The enumeration tests candidate triples directly and needs only the existence of a minimizer for termination.
+
+For a successful triple, enumerate the literal physical prefixes from the endpoint at times $0\le k\le H$. At each projected entry in $O$ test readability of $u$ from its actual singleton $S$ for $h$ further edges. The test uses the closed physical updates. If there is an infinite physical continuation, it hits $O$ by $H$ and supplies a readable occurrence. To prove sufficiency, take a reached entry where $Su\ne\varnothing$. The chart checks give the same tagged subset $Su\in C$ at generic points of the box with that entry lift. Along such a generic orbit, after each chosen occurrence of $u$ ends, choose another beginning within the next $H$ steps, allowing a start at the end time itself. The occurrences are disjoint. The segment from the preceding start to the new end is one of the tested words $uv$. Its continuation $v$ acts on $C$ as a permutation because $C$ is finite and $Cv=C$. The permutation fixes the empty subset. The successive images of $Su$ stay nonempty, and every intervening prefix has nonempty image since the empty subset is absorbing. The finite branching tree of tagged paths on this generic orbit consequently has an infinite branch from the same initial singleton.
+
+At a literal entry in $O$, all specialized rows supporting an entry seam or guard equality retain their zero sign on the chart. In particular, a bit selecting literal $1$ is available throughout that chart at the same $c$ whenever its coordinate is identically zero in the half-open representative. A transverse seam at entry would violate a required strict sign. The chosen entry lift thus gives a continuous affine map on the box. Take generic points at the same $c$ and cyclic phase tending to the actual entry, using this lift and the same physical phase. Choose an infinite physical path from each of them as above. In the product of closed physical cubes and finite phase and original edge labels, there is a convergent subsequence. For each time the edge label eventually agrees with its limit, and its closed guard and equality $p'=p+\delta$ hold at the limit. The limiting initial point is the required literal lift by continuity of the entry chart. At later times the limiting physical endpoints determine the lifts, including any new seams. Concatenation at the entry now gives an infinite path from the original prescribed start. The readability test is existential over the $h$-step traversals. The limit supplies a continuation from the entry itself.
+
+There is an explicit infeasible horizon when every endpoint at time $N_x$ fails. For an endpoint with a successful triple but no readable entry, take $H+h$ additional steps. Any such prefix would project to an auxiliary prefix that hits $O$ by $H$, giving the missing traversal. For an endpoint with a rejected generic factor, take $u$ to be that factor, choose a witnessing sign box by §4, and compute its hitting bound by the same avoidance test. A prefix of length $H+|u|$ would visit this box in time to read the rejected word from a physical singleton. The uniform chart tests make this impossible at every point of the box. The resulting horizon is $N_x$ plus the maximum of these additional lengths over the finitely many endpoints. Its infeasibility can also be verified directly by enumerating all original closed edge words of that length from the fixed input. Finally, all points on any physical path from $p_0$ are obtained by successive addition of $K$-valued translations. $\square$
+
+## 10. Two singular coordinates and a seam after nineteen steps
+
+**命题 10.1（A late seam from a surviving literal start）.** There is an example with two flat and two singular coordinates and closed difference guards in which a prescribed $K$-valued start survives. After a three-step exceptional prefix, a chosen handoff reaches a singular seam at relative time $19$, with both literal lifts realized by infinite paths from that handoff. Changing only the initial lift of a different coordinate makes the original start infeasible in one step. The same immediate failure occurs for the alternate lift of that coordinate at the chosen handoff, at the same point of the auxiliary witness box.
+
+**Proof.** Set $\alpha=\sqrt2-1$, $\beta=\alpha/4$, and use
+
+$$
+f(x)=(\mathbf 1_{[0,\alpha)}(x),\mathbf 1_{[0,1/2)}(x),
+       \mathbf 1_{[0,1/3)}(x),0)
+$$
+
+in physical coordinates $(x,y_1,y_2,y_3,y_4)$. The three cut classes $\{0,\alpha\}$, $\{1/2\}$ and $\{1/3\}$ have totals $(0,1,1,0)$, $(0,-1,0,0)$ and $(0,0,-1,0)$. The flat directions are $y_1,y_4$ and the singular ones are $y_2,y_3$. With $R(x)=[x+\alpha]$ and $g(x)=x-\mathbf 1_{[\alpha,1)}(x)$ on $[0,1)$, the first flat step is $\alpha+g-g\circ R$ off the exceptional set, and the fourth vertical coordinate has zero mean and zero transfer. Use $z_1=[y_1+\beta g(x)]$, $z_4=[y_4]$ and $(w_1,w_2)=([y_2],[y_3])$. A unimodular change on the three base coordinates gives
+
+$$
+(A_1,A_2,t)=(x+2z_1,z_4,-z_1)\pmod1,\qquad
+\rho=(1/2,0),\qquad \eta=-1/4+\alpha/2 .
+$$
+
+The increments follow from $\alpha^2=1-2\alpha$. Here $d=2$, the projection $x=[c_1+j/2+2t]$ has degree $v_0=2$ on each phase, and there are four sheets.
+
+Take two physical phases $L,U$. In each phase permit every closed branch and wrap in $x,y_1,y_2,y_3$. The $L\to U$ edges require $y_4=0$ and add $1$ to $y_4$. The $U\to L$ edges require $y_4=1$ and subtract $1$ from $y_4$. These coordinate equality guards and the closed branch domains are difference guards. From a point with its phase's required $y_4$ lift one can choose an interval at its literal $x$ and take a valid wrap in each coordinate. The next point has its successor's required lift, giving survival from every such state.
+
+Write $q=1-7\beta$. Prescribe phase $L$ and
+
+$$
+p_0=(1-\alpha,1/4,1/4,q,0).
+$$
+
+For $E=\{0,\alpha,1/2,1/3\}\cup R^{-1}\{0,\alpha,1/2,1/3\}$ the hit exponents are $0,1,2$ with residues $1-\alpha,0,\alpha$. The two noninteger rational cut classes are disjoint from the orbit of $0$. Thus $N_x=3$. At time $1$ the literal $x$ can be $0$ or $1$. At time $2$, $x=\alpha$ admits the vector on either adjacent interval. There are $2,2,4$ literal prefixes at lengths $1,2,3$, respectively. Let $\epsilon$ be $1$ for $x=0$ at time $1$ and $0$ for $x=1$. Let $\ell$ be $1$ for the left interval at time $2$ and $0$ for the right. The four endpoints are in phase $U$, with the following points and parameters.
+
+$$
+\begin{aligned}
+p_3&=(2\alpha,\ 1/4+(\epsilon+\ell)\beta,\
+      1/4+(1+\epsilon)\beta,\ q+\epsilon\beta,\ 1),\\
+c_1&=(1-\alpha)/2+2(\epsilon+\ell)\beta,\qquad c_2=0 .
+\end{aligned}
+$$
+
+Choose $\epsilon=\ell=0$. Its $j=0$ spatial entry lies strictly inside the box $O$.
+
+$$
+(t,w_1,w_2)=((1+5\alpha)/4,\ 1/4+\beta,\ q)
+\ \in\ O=(3/4,4/5)\times(1/3,3/8)\times(1/5,3/10).
+$$
+
+On the box closure the source $x=c_1+2t-1$ lies in $(1/2,1)$ and the successor $x'=x+\alpha-1$ lies in $(0,1/3)$. The literal $y_1=1-t-\beta(x-1)$ is interior and unchanged by this step, and the interior singular coordinates are unchanged as well. The one-letter word $u$ on $O$ therefore consists of the two tagged edges between $a=(L,\mathbf 0)$ and $b=(U,e_{y_4})$, where $e_{y_4}$ selects literal $1$ in the fourth vertical coordinate only. The half-open $y_4=0$ row is identically zero on the fixed fibre. Throughout this fibre every generic letter induces the same swap of $a,b$, with its own physical branch and wrap tags. The other lift bits are zero at generic points, and the other states have no successors. Thus $C=\{\varnothing,\{a\},\{b\},\{a,b\}\}$ and $Cv=C$ for every generic continuation $v$, in particular every tested return. Theorem 3.1 supplies a hitting bound for $O$. The chosen handoff starts inside $O$ with singleton $\{b\}$, which reads $u$ with image $\{a\}$.
+
+The handoff lies on a nongeneric orbit. At relative source times $n=0,\ldots,18$, the condition $\{(2+n)\alpha\}<1/3$, where braces denote fractional part, holds exactly at
+
+$$
+1,\ 3,\ 6,\ 8,\ 13,\ 15,\ 18 .
+$$
+
+The seventh increment sends the $y_3$ residue to zero at time $19$. At that time the horizontal residue is $21\sqrt2-29$. The source $y_3$ on the last edge is $1-\beta$, so the closed updates with wraps $0$ and $1$ give literal endpoints $1$ and $0$, respectively. To see both as limits in the proof of Theorem 9.1, approach the entry by generic points at the same $c$ with $w_2<q$ and with $w_2>q$. Sufficiently close points follow the same horizontal steps through relative time $19$. On the lower side the last update gives $y_3$ below $1$ without wrapping and tends to $1$. On the upper side the update wraps and tends to $0$. Both sides have infinite continuations from their entry tag $b$, so the two compact limits give full paths from the chosen literal handoff and can be joined to its original three-edge prefix.
+
+Changing only $y_4$ from $0$ to $1$ in $p_0$ while keeping phase $L$ gives no outgoing edge. At the chosen handoff, changing only $y_4$ from $1$ to $0$ while keeping phase $U$ likewise gives no outgoing edge. Both changes preserve the torus point. The latter preserves the very same entry in $O$ and has empty singleton image under $u$, even though the stable $C$ is the same. $\square$
+
+## 11. Assignment threshold, provenance and verification
+
+The prescribed-start theorem concerns tight survival from the specified literal state. The closed assignment-threshold conclusion is Theorem 6.1. Its difference-guard synthesis uses $r+2$ complete Bob states, primitive Alice connectors, actual zero initial scores and both Bob endpoints free. For existing complete-Bob primitive games the threshold decision requires an effective path-preserving representation by the §1 model of the entire tight relation on the compact centered score set after the assignment potential is applied. In these settings global tight survival gives equality with the mean-assignment bound from each fixed Alice phase, and global tight mortality gives a computable strict gap. A prescribed-start failure alone only bounds the length of a tight prefix from that state. A bounded-cost prefix can access a surviving tight tail, and sup-norm nonexpansiveness of min-plus compositions bounds the effect of a change of initial scores independently of the horizon. Exact subthreshold values and field membership, the representation of arbitrary polyhedral guards by that difference-guard synthesis, and the unrestricted primitive-pair questions remain open in this treatment. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+Codex prepared this appendix using the Theory writing and intake skills. The mathematical sources are *Prescribed algebraic starts for the quadratic vector-step closed skew model*, 1 December 2026, research file *q61-vector-skew-prescribed-start.txt*, SHA-256 42a71c1a7d8900a71d54d991475854eca8cb9c099c85ea22b24a78a96409875f, and the independent audit in *q61-vector-prescribed-start-audit-20261201/audit.txt*, SHA-256 31aeed4e6f06029ef5d696f73e97b86c3cb63fc1e61c06fa92ffd6e441a7e392. The audit supplies the interleaving argument and the example. The horizon formula here also uses the rejected word's witness box to bound a failing prefix directly. An exact rational-basis replay checked the exceptional exponents, the four handoffs, the box and successor charts, the seam times and lifts, and both one-edge failures. These are repository-derived mathematical results with independent audit. Formal coverage remains outstanding. The vector dependency is pinned at merge commit ff613f80c9458fd379b983cd6956da2937ea05b7. [Theory PR #144](https://github.com/the-omega-institute/trureturing-source-theories/pull/144)
+
+## 追加锚（本行以下为增补区）

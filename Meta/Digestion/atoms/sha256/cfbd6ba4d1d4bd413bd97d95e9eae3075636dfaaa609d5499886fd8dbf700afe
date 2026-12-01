@@ -1,0 +1,55 @@
+**命题 10.1（A late seam from a surviving literal start）.** There is an example with two flat and two singular coordinates and closed difference guards in which a prescribed $K$-valued start survives. After a three-step exceptional prefix, a chosen handoff reaches a singular seam at relative time $19$, with both literal lifts realized by infinite paths from that handoff. Changing only the initial lift of a different coordinate makes the original start infeasible in one step. The same immediate failure occurs for the alternate lift of that coordinate at the chosen handoff, at the same point of the auxiliary witness box.
+
+**Proof.** Set $\alpha=\sqrt2-1$, $\beta=\alpha/4$, and use
+
+$$
+f(x)=(\mathbf 1_{[0,\alpha)}(x),\mathbf 1_{[0,1/2)}(x),
+       \mathbf 1_{[0,1/3)}(x),0)
+$$
+
+in physical coordinates $(x,y_1,y_2,y_3,y_4)$. The three cut classes $\{0,\alpha\}$, $\{1/2\}$ and $\{1/3\}$ have totals $(0,1,1,0)$, $(0,-1,0,0)$ and $(0,0,-1,0)$. The flat directions are $y_1,y_4$ and the singular ones are $y_2,y_3$. With $R(x)=[x+\alpha]$ and $g(x)=x-\mathbf 1_{[\alpha,1)}(x)$ on $[0,1)$, the first flat step is $\alpha+g-g\circ R$ off the exceptional set, and the fourth vertical coordinate has zero mean and zero transfer. Use $z_1=[y_1+\beta g(x)]$, $z_4=[y_4]$ and $(w_1,w_2)=([y_2],[y_3])$. A unimodular change on the three base coordinates gives
+
+$$
+(A_1,A_2,t)=(x+2z_1,z_4,-z_1)\pmod1,\qquad
+\rho=(1/2,0),\qquad \eta=-1/4+\alpha/2 .
+$$
+
+The increments follow from $\alpha^2=1-2\alpha$. Here $d=2$, the projection $x=[c_1+j/2+2t]$ has degree $v_0=2$ on each phase, and there are four sheets.
+
+Take two physical phases $L,U$. In each phase permit every closed branch and wrap in $x,y_1,y_2,y_3$. The $L\to U$ edges require $y_4=0$ and add $1$ to $y_4$. The $U\to L$ edges require $y_4=1$ and subtract $1$ from $y_4$. These coordinate equality guards and the closed branch domains are difference guards. From a point with its phase's required $y_4$ lift one can choose an interval at its literal $x$ and take a valid wrap in each coordinate. The next point has its successor's required lift, giving survival from every such state.
+
+Write $q=1-7\beta$. Prescribe phase $L$ and
+
+$$
+p_0=(1-\alpha,1/4,1/4,q,0).
+$$
+
+For $E=\{0,\alpha,1/2,1/3\}\cup R^{-1}\{0,\alpha,1/2,1/3\}$ the hit exponents are $0,1,2$ with residues $1-\alpha,0,\alpha$. The two noninteger rational cut classes are disjoint from the orbit of $0$. Thus $N_x=3$. At time $1$ the literal $x$ can be $0$ or $1$. At time $2$, $x=\alpha$ admits the vector on either adjacent interval. There are $2,2,4$ literal prefixes at lengths $1,2,3$, respectively. Let $\epsilon$ be $1$ for $x=0$ at time $1$ and $0$ for $x=1$. Let $\ell$ be $1$ for the left interval at time $2$ and $0$ for the right. The four endpoints are in phase $U$, with the following points and parameters.
+
+$$
+\begin{aligned}
+p_3&=(2\alpha,\ 1/4+(\epsilon+\ell)\beta,\
+      1/4+(1+\epsilon)\beta,\ q+\epsilon\beta,\ 1),\\
+c_1&=(1-\alpha)/2+2(\epsilon+\ell)\beta,\qquad c_2=0 .
+\end{aligned}
+$$
+
+Choose $\epsilon=\ell=0$. Its $j=0$ spatial entry lies strictly inside the box $O$.
+
+$$
+(t,w_1,w_2)=((1+5\alpha)/4,\ 1/4+\beta,\ q)
+\ \in\ O=(3/4,4/5)\times(1/3,3/8)\times(1/5,3/10).
+$$
+
+On the box closure the source $x=c_1+2t-1$ lies in $(1/2,1)$ and the successor $x'=x+\alpha-1$ lies in $(0,1/3)$. The literal $y_1=1-t-\beta(x-1)$ is interior and unchanged by this step, and the interior singular coordinates are unchanged as well. The one-letter word $u$ on $O$ therefore consists of the two tagged edges between $a=(L,\mathbf 0)$ and $b=(U,e_{y_4})$, where $e_{y_4}$ selects literal $1$ in the fourth vertical coordinate only. The half-open $y_4=0$ row is identically zero on the fixed fibre. Throughout this fibre every generic letter induces the same swap of $a,b$, with its own physical branch and wrap tags. The other lift bits are zero at generic points, and the other states have no successors. Thus $C=\{\varnothing,\{a\},\{b\},\{a,b\}\}$ and $Cv=C$ for every generic continuation $v$, in particular every tested return. Theorem 3.1 supplies a hitting bound for $O$. The chosen handoff starts inside $O$ with singleton $\{b\}$, which reads $u$ with image $\{a\}$.
+
+The handoff lies on a nongeneric orbit. At relative source times $n=0,\ldots,18$, the condition $\{(2+n)\alpha\}<1/3$, where braces denote fractional part, holds exactly at
+
+$$
+1,\ 3,\ 6,\ 8,\ 13,\ 15,\ 18 .
+$$
+
+The seventh increment sends the $y_3$ residue to zero at time $19$. At that time the horizontal residue is $21\sqrt2-29$. The source $y_3$ on the last edge is $1-\beta$, so the closed updates with wraps $0$ and $1$ give literal endpoints $1$ and $0$, respectively. To see both as limits in the proof of Theorem 9.1, approach the entry by generic points at the same $c$ with $w_2<q$ and with $w_2>q$. Sufficiently close points follow the same horizontal steps through relative time $19$. On the lower side the last update gives $y_3$ below $1$ without wrapping and tends to $1$. On the upper side the update wraps and tends to $0$. Both sides have infinite continuations from their entry tag $b$, so the two compact limits give full paths from the chosen literal handoff and can be joined to its original three-edge prefix.
+
+Changing only $y_4$ from $0$ to $1$ in $p_0$ while keeping phase $L$ gives no outgoing edge. At the chosen handoff, changing only $y_4$ from $1$ to $0$ while keeping phase $U$ likewise gives no outgoing edge. Both changes preserve the torus point. The latter preserves the very same entry in $O$ and has empty singleton image under $u$, even though the stable $C$ is the same. $\square$
+

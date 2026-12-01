@@ -1,0 +1,11 @@
+On the fixed fibre interleave two searches. At round $i\ge1$ compute the generic factors of length $i$ and test for a rejected factor, and test the $i$-th candidate triple in an effective enumeration of $(u,O,H)$. The word $u$ has length $h\ge1$, the open box $O$ has $K$ endpoints in a single cyclic phase, and $H$ is a nonnegative integer. A valid triple passes all three tests below.
+
+1. Verify charts and witness signs on the closure of $O$ through the end of $u$, including the successor reconstruction. After specializing $c$, keep the zero sign of each row that vanishes identically in the spatial chart. The nonconstant spatial tests of the witness have fixed strict signs on the box closure. These tests make $u$ the common letter word on $O$ and keep the available entry lifts and their affine reconstructions fixed there.
+2. Verify that every full closed auxiliary path visits $O$ at some time $0\le k\le H$. Search for a length-$H$ auxiliary prefix avoiding $O$ at all its $H+1$ points, using all closed branches. The complement of $O$ is given by finitely many weak affine alternatives in its phase, with the other phases unrestricted. Every finite auxiliary prefix extends, so infeasibility is equivalent to the hitting bound.
+3. Set $C=Qu$ and require $|C|\ge2$. In the complete generic list through length $2h+H$, require
+
+   $$
+   Cv=C\quad\text{for every generic factor }uv\text{ ending in }u
+   \text{ with }2h\le |uv|\le 2h+H .
+   $$
+
