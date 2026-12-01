@@ -1,0 +1,16 @@
+## 16. Critical and mixed hub conductances
+
+This continuation of §§10–15 allows a direct hub edge to keep a finite mobility at the scale $\sqrt{\varepsilon\log(1/\varepsilon)}$. Write $L=\log(1/\varepsilon)$. A leaf $i$ has mass $m_i>0$ and a hub $h$ has mass $\varepsilon r_h$ with $r_h>0$. On the closed probability simplex $\Delta$, write $P=(p,z)$ and $u_v=P_v/m_v^\varepsilon$. The logarithmic mean $\Lambda(a,b)=\int_0^1 a^{1-t}b^t\,dt$ extends continuously by zero when either argument is zero. Use $\Psi(j,b)=j^2/b$ with $\Psi(0,0)=0$ and $\Psi(j,0)=+\infty$ for $j\ne0$.
+
+Orient each edge once, with incidence $\partial$ positive at its receiving end. The squared distance $d_\varepsilon^2$ minimizes the integral of $\sum_{vw}\Psi(J_{vw},c_{vw}^\varepsilon\Lambda(u_v,u_w))$ over absolutely continuous probability paths satisfying $\dot P=\partial J$. For total physical mass $M_\varepsilon$, the reversible weights of the continuous-time generator are $c_{vw}^\varepsilon/M_\varepsilon$ and the relative densities are $M_\varepsilon u_v$. Homogeneity cancels $M_\varepsilon$, and counting each unoriented edge once absorbs the factor $1/2$ of the oriented sum. If the generator $Q_{\rm phys}$ is written as a Markov kernel $I+\alpha Q_{\rm phys}$ for sufficiently small $\alpha>0$, the kernel metric is the continuous-time metric divided by $\sqrt{\alpha}$. Dividing the physical energy by $\varepsilon L$ multiplies the mobilities by $\varepsilon L$. [Maas](https://arxiv.org/abs/1102.5238v2) · [Erbar–Maas](https://arxiv.org/abs/1111.2687v2)
+
+All conductances are finite and nonnegative at finite $\varepsilon$. For **every potential leaf–hub edge** $ih$, assume $c_{ih}^\varepsilon\to c_{ih}\in[0,\infty)$. Retain it exactly when $c_{ih}>0$. All leaf–leaf conductances are uniformly bounded and their edges are in the vanishing set $V_0$. On each potential hub–hub edge suppose $a_e^\varepsilon=Lc_e^\varepsilon\to a_e\in[0,\infty]$. Put it in $V_0$ for $a_e=0$, in the retained set $R$ for $0<a_e<\infty$, and in the fast set $F$ for $a_e=+\infty$. Include the retained leaf–hub edges in $R$ and the other leaf–hub edges in $V_0$. The leaf–hub assumption excludes an additional genuinely fast mechanism. For example, on the retained unit edges $a$–$h_1$, $b$–$h_1$ and $b$–$h_2$, adding $a$–$h_2$ of conductance $L$ makes the scaled squared distance from $e_a$ to $e_{h_2}$ at most $O(1/L)$ by the two-vertex star calculation in Theorem 2.1. With that extra edge omitted, the connected retained graph gives a positive limit.
+
+Let $\pi$ keep all leaf probabilities and the hub probability totals of the components of $(H,F)$, including singletons. Put $A=\pi\partial_R$. The retained mobilities of a lift $P$ are
+
+$$
+ b_{ih}(P)=c_{ih}z_h/r_h,\qquad b_{hk}(P)=a_{hk}\Lambda(z_h/r_h,z_k/r_k).
+$$
+
+For an absolutely continuous projected path $x$ use measurable $P\in\Delta$ with $\pi P=x$ almost everywhere, and $J\in L^2$ with $\dot x=AJ$. Write $f(P,J)=\sum_{e\in R}\Psi(J_e,b_e(P))$. An edge of $R$ internal to a fast component has zero projected incidence and its optimal current is zero.
+

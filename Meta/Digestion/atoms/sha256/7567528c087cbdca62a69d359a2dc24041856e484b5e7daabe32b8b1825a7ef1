@@ -1,0 +1,32 @@
+### 19.1. Calibration and defects
+
+**Proof of Theorem 19.1.** For the lower bound divide all masses and currents by $d$. By homogeneity this divides the action by $d$. In normalized coordinates $\xi(1)-\xi(0)=2$, $Z(0)=Z(1)=0$ and $\dot Z=-v_1-v_2$, where $v_1=\dot p_a$, $v_2=\dot p_b$. Let the normalized leaf excess be $e=\int(v_1^2/z_1+v_2^2/z_2)-16$. Finite leaf energy forces both velocities to vanish almost everywhere where $Z=0$, so $A=\max Z>0$. Choose any maximum time $t_0$, and use the sign $s=1$ before $t_0$ and $s=-1$ after it. On $Z>0$ set
+
+$$
+ \alpha=1/\sqrt A,\quad \beta=1/\sqrt Z-\alpha,\quad
+ W=(\alpha-s\beta,-\alpha-s\beta),\quad r=\sqrt{Z/A},\quad q=z_1/Z .
+$$
+
+Take $W=0$ on $Z=0$. Then $W\cdot v=\alpha\dot\xi+s\beta\dot Z$ on $Z>0$ and $W\sqrt Z=(2r-1,-1)$ before the maximum and $(1,1-2r)$ after it. Consequently $\Theta=1-z_1W_1^2-z_2W_2^2$ equals $4qr(1-r)$ before the maximum, $4(1-q)r(1-r)$ after it, and $1$ on $Z=0$. By the chain rule with $\beta$ truncated at $n$ and then dominated convergence,
+
+$$
+ \ell_{\rm cal}:=\int W\cdot v=\frac{2}{\sqrt A}+2\int_0^A(1/\sqrt z-\alpha)\,dz
+ =\frac{2}{\sqrt A}+2\sqrt A\ge4 .
+$$
+
+The domination uses $|\beta\dot Z|\le (|v_1|+|v_2|)/\sqrt Z\le(v_1^2/z_1+v_2^2/z_2)^{1/2}$ at positive height and zero contribution on $Z=0$. Let $R_i=v_i-4z_iW_i$. Completing the square gives
+
+$$
+ e=\int(R_1^2/z_1+R_2^2/z_2)+16\int\Theta+8(\ell_{\rm cal}-4).
+ \tag{19.3}
+$$
+
+All terms are nonnegative. On a vanishing denominator both the velocity and residual vanish almost everywhere. Weighted Cauchy–Schwarz bounds each of $\int_B|R_1\pm R_2|$ and $\int_B|R_1|$ by $\sqrt{Ae|B|}$ on any measurable time set $B$. The last term gives $e\ge16(\sqrt A-1)^2/\sqrt A$. For $e\le1$ it follows that $1/2\le\sqrt A\le2$, then $|A-1|\le(3\sqrt2/4)\sqrt e\le2\sqrt e$.
+
+For $M=\max(|\dot\xi|,|\dot Z|)=|v_1|+|v_2|$, the quotient speed is $M/\sqrt Z$, set to zero on $Z=0$. Its excess over $W\cdot v$ on $Z>0$ is $\alpha(M-\dot\xi)+\beta(M-s\dot Z)\ge\alpha(s\dot Z-\dot\xi)_+$. Its integrated length is at most $\sqrt{16+e}$. Since $\ell_{\rm cal}\ge4$, this gives
+
+$$
+ \int (s\dot Z-\dot\xi)_+\le\sqrt A\,e/8 .
+ \tag{19.4}
+$$
+

@@ -718,3 +718,336 @@ The physical convention and the feasible star cycloid are from Theorems 2.1 and 
 The closed-simplex slow mobility comparison, incidence formulation and boundary connector without hub–hub edges are from Theorem 6.1 of Theory #186. When every fast component is a singleton, (11.1) recovers its slow action. [Pinned multi-hub proof at #186](https://github.com/the-omega-institute/trureturing-source-theories/blob/b3dcb187fd3379677d238b432da7ebfec4f6314f/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md#6-logarithmic-mean-transport-with-several-vanishing-hubs)
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Critical and mixed hub conductances
+
+This continuation of §§10–15 allows a direct hub edge to keep a finite mobility at the scale $\sqrt{\varepsilon\log(1/\varepsilon)}$. Write $L=\log(1/\varepsilon)$. A leaf $i$ has mass $m_i>0$ and a hub $h$ has mass $\varepsilon r_h$ with $r_h>0$. On the closed probability simplex $\Delta$, write $P=(p,z)$ and $u_v=P_v/m_v^\varepsilon$. The logarithmic mean $\Lambda(a,b)=\int_0^1 a^{1-t}b^t\,dt$ extends continuously by zero when either argument is zero. Use $\Psi(j,b)=j^2/b$ with $\Psi(0,0)=0$ and $\Psi(j,0)=+\infty$ for $j\ne0$.
+
+Orient each edge once, with incidence $\partial$ positive at its receiving end. The squared distance $d_\varepsilon^2$ minimizes the integral of $\sum_{vw}\Psi(J_{vw},c_{vw}^\varepsilon\Lambda(u_v,u_w))$ over absolutely continuous probability paths satisfying $\dot P=\partial J$. For total physical mass $M_\varepsilon$, the reversible weights of the continuous-time generator are $c_{vw}^\varepsilon/M_\varepsilon$ and the relative densities are $M_\varepsilon u_v$. Homogeneity cancels $M_\varepsilon$, and counting each unoriented edge once absorbs the factor $1/2$ of the oriented sum. If the generator $Q_{\rm phys}$ is written as a Markov kernel $I+\alpha Q_{\rm phys}$ for sufficiently small $\alpha>0$, the kernel metric is the continuous-time metric divided by $\sqrt{\alpha}$. Dividing the physical energy by $\varepsilon L$ multiplies the mobilities by $\varepsilon L$. [Maas](https://arxiv.org/abs/1102.5238v2) · [Erbar–Maas](https://arxiv.org/abs/1111.2687v2)
+
+All conductances are finite and nonnegative at finite $\varepsilon$. For **every potential leaf–hub edge** $ih$, assume $c_{ih}^\varepsilon\to c_{ih}\in[0,\infty)$. Retain it exactly when $c_{ih}>0$. All leaf–leaf conductances are uniformly bounded and their edges are in the vanishing set $V_0$. On each potential hub–hub edge suppose $a_e^\varepsilon=Lc_e^\varepsilon\to a_e\in[0,\infty]$. Put it in $V_0$ for $a_e=0$, in the retained set $R$ for $0<a_e<\infty$, and in the fast set $F$ for $a_e=+\infty$. Include the retained leaf–hub edges in $R$ and the other leaf–hub edges in $V_0$. The leaf–hub assumption excludes an additional genuinely fast mechanism. For example, on the retained unit edges $a$–$h_1$, $b$–$h_1$ and $b$–$h_2$, adding $a$–$h_2$ of conductance $L$ makes the scaled squared distance from $e_a$ to $e_{h_2}$ at most $O(1/L)$ by the two-vertex star calculation in Theorem 2.1. With that extra edge omitted, the connected retained graph gives a positive limit.
+
+Let $\pi$ keep all leaf probabilities and the hub probability totals of the components of $(H,F)$, including singletons. Put $A=\pi\partial_R$. The retained mobilities of a lift $P$ are
+
+$$
+ b_{ih}(P)=c_{ih}z_h/r_h,\qquad b_{hk}(P)=a_{hk}\Lambda(z_h/r_h,z_k/r_k).
+$$
+
+For an absolutely continuous projected path $x$ use measurable $P\in\Delta$ with $\pi P=x$ almost everywhere, and $J\in L^2$ with $\dot x=AJ$. Write $f(P,J)=\sum_{e\in R}\Psi(J_e,b_e(P))$. An edge of $R$ internal to a fast component has zero projected incidence and its optimal current is zero.
+
+**Theorem 16.1 (Closed-simplex limit for critical and mixed rates).** Suppose the retained graph on the contracted vertices is connected. The minimum of $\int_0^1 f(P,J)\,dt$ over the above pairs with given projected endpoints is attained. Its square root $D$ is a continuous metric on $\pi\Delta$, and $D(\pi X,\pi Y)$ is a continuous pseudometric on $\Delta$ with zero pairs exactly $\pi X=\pi Y$. In particular,
+
+$$
+\sup_{X,Y\in\Delta}\left|\frac{d_\varepsilon(X,Y)}{\sqrt{\varepsilon L}}-D(\pi X,\pi Y)\right|\longrightarrow0.
+\tag{16.1}
+$$
+
+Every finite-action pair has recovery with convergence of the scaled action, the exact physical endpoints $X_\varepsilon,Y_\varepsilon$ whenever their projections tend to the prescribed endpoints, and strictly positive coordinates at every interior time. The recovery converges uniformly in projection, strongly in $L^2$ on retained currents, and strongly in every finite $L^p$ on the full states. With $F=\varnothing$, the projection is the full state and convergence is uniform there, each hub velocity enters the continuity equation, and the limit is a metric on the full simplex.
+
+**Proposition 16.2 (Effective action and active incidence).** The pointwise effective integrand and its dual are
+
+$$
+g(x,v)=\min_{\pi P=x,\,AJ=v} f(P,J)
+=\sup_\phi\left[2\phi\cdot v-\max_{\pi P=x}\sum_{e\in R}b_e(P)(A^\top\phi)_e^2\right].
+\tag{16.2}
+$$
+
+The finite minimum admits a Borel minimizing allocation and current. At fixed $P$ let $L_P=A\operatorname{diag}(b(P))A^\top$. For $v\in\operatorname{ran}L_P$ the minimum is $v^\top L_P^\dagger v$, attained by $J=\operatorname{diag}(b(P))A^\top L_P^\dagger v$. Off this range the cost is $+\infty$. The range is the incidence image of the edges of positive mobility, so it consists of velocities balancing on every active component, including isolated vertices. At fixed $x$ the finite domain of $g$ is the incidence image of the maximal active graph, realized by any split assigning positive proportions within each component of positive total mass.
+
+**Proof.** On the positive quadrant the Hessian of $a^{1-s}b^s$ has quadratic form $-s(1-s)a^{1-s}b^s(da/a-db/b)^2$ for $0<s<1$. Integration gives concavity of $\Lambda$, and the weighted arithmetic–geometric mean inequality gives $\Lambda(a,b)\le(a+b)/2$. Each summand of $f$ is the supremum of $2uJ_e-u^2 b_e(P)$ over $u\in\mathbb R$. Thus $f$ is closed and jointly convex. Its bounded mobilities imply $f\ge |J|^2/K$ for some $K>0$. Compactness of the allocation fiber and this coercivity give attainment at finite value and closedness of the projected epigraph. Linearity of the constraints gives convexity of $g$. Maximizing first over each edge current gives the conjugate in $v$ with pairing $2\phi\cdot v$ and the attained maximum over the compact allocation fiber in (16.2). Biconjugacy gives the formula, including infinite values. At fixed $P$ the displayed potential current is feasible on $\operatorname{ran}L_P$. Pairing with the potential gives weighted orthogonality to divergence-free active currents. A strictly positive proportional split in each positive component activates every edge that any allocation of $x$ can activate.
+
+For the selector, minimize $f+(|P|^2+|J|^2)/n$ on the same fiber. The minimizer is unique at finite $g$. Its membership in any closed subset is equality of the unrestricted regularized value and the value restricted to that subset. Both values are lower semicontinuous by the same compactness of bounded sublevels, so the unique minimizer is Borel. Comparison with the minimum-norm minimizer of $f$ bounds its norm by that minimum norm and forces its $f$-value to converge to $g$. All subsequential limits are that same minimum-norm minimizer, unique by convexity and strict convexity of the squared norm. Their pointwise limit is Borel. Along a path of finite integrated $g$ the selected current is in $L^2$ by coercivity, giving the same path action. When only leaf–hub edges are retained, set $\alpha_h^2=\sum_i J_{ih}^2/(c_{ih}/r_h)$ over retained attachments. At fixed $J$ the optimal cost on a fast component of mass $Z_C$ is $(\sum_{h\in C}\alpha_h)^2/Z_C$, with split $z_h=Z_C\alpha_h/\sum_{k\in C}\alpha_k$ for positive numerator and mass. Cauchy–Schwarz and the perspective convention give the remaining cases. This recovers Proposition 11.1.
+
+## 17. Proof of the mixed-rate limit
+
+### 17.1. Mobility estimates and weak compactness
+
+Write $b^\varepsilon_e$ for the physical mobility multiplied by $\varepsilon L$. On hub edges it is exactly $a_e^\varepsilon\Lambda(z_h/r_h,z_k/r_k)$. On leaf–leaf edges it is uniformly $O(\varepsilon L)$. For a leaf attachment put $a=p_i/m_i$, $\lambda=z_h/r_h$, and fix $M\ge\max(1,\max_i 1/m_i)$. For positive inputs the scalar identity, independent of conductance, is
+
+$$
+\varepsilon L\Lambda(a,\lambda/\varepsilon)
+=\frac{\lambda-\varepsilon a}{1+(\log\lambda-\log a)/L}.
+$$
+
+At $\lambda=\varepsilon a$ its continuous value is $\varepsilon L a$. With $\sigma=\exp(-\sqrt L)$ and $\beta=(1-L^{-1/2}-\log M/L)^{-1}$, monotonicity first replaces $a$ by $M$. For $\lambda\ge\sigma$ the denominator is at least $\beta^{-1}$ and the numerator at most $\lambda$. Below $\sigma$ monotonicity bounds the expression by its value at $\sigma$. Hence $b_{ih}^\varepsilon\le\beta c_{ih}^\varepsilon(\lambda+\sigma)$. In particular $b_{0,\varepsilon}=\max_{P,e\in V_0}b_e^\varepsilon(P)\to0$, where an empty maximum is zero. On $P\ge Q/L$ for a fixed positive reference simplex point $Q$, the scalar factor relative to $\lambda$ is $1+O(\log L/L)$ because $a,\lambda$ are bounded above and bounded below by positive multiples of $1/L$. On retained attachments the full ratio includes $c_{ih}^\varepsilon/c_{ih}$. On retained hub edges the ratio is $a_e^\varepsilon/a_e$. Thus on this floor $b_e^\varepsilon=(1+o(1))b_e$ uniformly on $R$.
+
+Set $T_\varepsilon=\min(L,\min_{e\in F} a_e^\varepsilon)$ with empty minimum $+\infty$. On $P\ge sQ$ for $0\le s\le1$, monotonicity and homogeneity give lower bounds $\kappa s$ on $R$ and $\kappa s T_\varepsilon$ on $F$. Here $T_\varepsilon\to\infty$ even with different fast rates, and the constant $\kappa>0$ is independent of small $\varepsilon$. The limiting attachment mobility can be positive at $p_i=0<z_h$ whereas the physical mobility vanishes there. The global upper envelope and the relative estimate on the positive floor supply the two controls needed at such states.
+
+A bounded scaled action $E_\varepsilon$ bounds the retained currents in $L^2$ and bounds the squared $L^2$ norm of the vanishing currents by $b_{0,\varepsilon}E_\varepsilon$. Since $\pi\partial_F=0$, the projected paths are bounded in $H^1$. Extract uniform convergence of projections $x_\varepsilon\to x$, weak $L^2$ convergence $J_\varepsilon\rightharpoonup J$ on $R$, and weak $L^2$ convergence $P_\varepsilon\rightharpoonup P$ of the simplex-valued states. The weak limit remains in the simplex by closedness and convexity, and $\pi P=x$ almost everywhere. The projected equation passes to distributions and the projected endpoints pass by uniform convergence.
+
+On $R$ use the upper envelopes $B_e^\varepsilon(P)$ given by the leaf–hub estimate and the exact hub–hub mobilities. These converge uniformly to $b_e(P)$. For each bounded measurable $\psi$ the action term is bounded below by the integral of $2\psi J_{\varepsilon,e}-\psi^2 B_e^\varepsilon(P_\varepsilon)$. The functional $P\mapsto-\int\psi^2 b_e(P)$ is convex and norm-continuous on simplex-valued $L^2$ fields by boundedness and continuity of $b_e$. Extended by $+\infty$ it is weakly lower semicontinuous there. Supremizing after passage to the limit gives $\liminf E_\varepsilon\ge\int f(P,J)$. Indeed clipping $J_e/b_e$ at magnitude $n$ on $b_e>0$ and using $n\operatorname{sign}(J_e)$ at $b_e=0$ gives nonnegative tests increasing to the perspective. The same test with $b_e$ directly gives lower semicontinuity for the limiting action. This argument allows oscillation within fast fibers. When $F$ is empty, a zero hub coordinate forces every incident current to vanish almost everywhere on its zero set. On a zero leaf set the net current vanishes almost everywhere by the level-set property of absolutely continuous functions, and individual limiting currents can cancel there.
+
+### 17.2. Exact moving endpoints and recovery
+
+First take $F=\varnothing$ and a finite-action path $P,J$. Mix with $Q$ at fraction $\delta=\max(1/L,|X_\varepsilon-P(0)|,|Y_\varepsilon-P(1)|)$ and multiply $J$ by $1-\delta$. Joint convexity bounds the mixed limiting action by $(1-\delta)\int f(P,J)$. The physical scaled comparison on the floor $\delta Q$ gives the same bound up to $1+o(1)$. Use a spanning-tree right inverse of $\partial_R$ on zero-sum displacements. At entry put $U=(1-\delta)P(0)+\delta Q-X_\varepsilon$, $\tau=\sqrt\delta$, and $s=(t/\tau)^2$. The connector $X_\varepsilon+sU$ has floor $s\delta Q$ and current given by the right inverse applied to $\dot s U$. Since $\int_0^\tau\dot s^2/s=4/\tau$, its scaled cost is $O(|U|^2/(\delta\tau))=O(\sqrt\delta)$, and its squared current norm is $O(\delta^2/\tau)$. Reverse the corresponding connector at exit. The action on the middle acquires a factor $(1-2\tau)^{-1}$ under affine time compression. This yields exact endpoints, positivity on the open interval, uniform state convergence and strong current convergence. The lower bound gives action convergence.
+
+For general $F$ choose a right inverse $T$ of $A$ on balanced quotient vectors and a right inverse $T_F$ of $\partial_F$ on $\ker\pi$. These come from a spanning tree on the quotient and one within each fast component. Extend $x$ by constants, $P$ by any corresponding constant lifts, and $J$ by zero off the interval. The projected equation has no derivative atom at the joins. Convolve with a nonnegative unit-integral smooth kernel of width $\eta$ to get $P^\eta,J^\eta$. Jensen and integration over the extended line bound their action on $[0,1]$ by the original action, since the extension adds zero action. The projected error is $O(\sqrt\eta\,\|\dot x\|_2)$, $\|J^\eta\|_2\le\|J\|_2$ and $\|\dot P^\eta\|_2=O(1/\eta)$ by the kernel derivative's $L^1$ norm and boundedness of $P$. Mix $P^\eta,J^\eta$ as above, denoting the mixed fields by $P_m,J_m$. Use the fast middle current $T_F(\dot P_m-\partial_R J_m)$, whose argument belongs to $\ker\pi$. Its cost is at most $C(\eta^{-2}+\|J\|_2^2)/(\delta T_\varepsilon)$. The retained cost uses the same interior comparison as before.
+
+Connect $X_\varepsilon$ to $P_m(0)$ with the same quadratic parameter. For $U=P_m(0)-X_\varepsilon$ route $\dot s T\pi U$ on $R$ and $\dot s T_F(U-\partial_R T\pi U)$ on $F$. The respective costs are $O(|\pi U|^2/(\delta\tau))$ and $O(1/(\delta\tau T_\varepsilon))$, using bounded full displacement even when the endpoint allocations differ by order one. Use the reversed connector at exit. Choose
+
+$$
+\eta=T_\varepsilon^{-1/4},\qquad
+\delta=\max\{T_\varepsilon^{-1/8},|\pi X_\varepsilon-x(0)|,|\pi Y_\varepsilon-x(1)|\},
+\qquad\tau=\sqrt\delta .
+$$
+
+Then $\delta\ge1/L$ for small $\varepsilon$, $|\pi U|=O(\delta)$, and the fast middle and connector costs are $O(T_\varepsilon^{-3/8})$ and $O(T_\varepsilon^{-13/16})$. The retained connectors cost $O(\sqrt\delta)$. Compress time on the middle as before. Convolution and mixing converge strongly in finite $L^p$ for states and in $L^2$ for retained currents. The affine compression has the same convergence by approximation with continuous fields and bounded operator norms. On the shrinking connectors the states are bounded and the squared retained current norms are $O(\delta^2/\tau)$. This proves all recovery claims, including uniform projected convergence, exact full continuity and strict positivity on the open interval.
+
+### 17.3. Attainment and uniformity
+
+For the limit problem the same compactness and lower semicontinuity give attainment at finite value. For finiteness and continuity choose $q=\pi Q$. If $x\ge s q$, a split proportional to $Q$ in each component has $P\ge s Q$. A tree routing of $\dot x$ costs at most $C|\dot x|^2/s$. The quadratic connector from $x$ to its $\delta$-mixture with $q$ costs $O(\delta)$, and the straight segment between the mixtures of $x,y$ costs $O(|x-y|^2/\delta)$ at unit time. Concatenate on equal thirds with $\delta=|x-y|$ for small separations to get $D(x,y)\le C\sqrt{|x-y|}$. Routing through $q$ gives global finiteness. Bounded mobility and integrated continuity give $D(x,y)\ge c_0|x-y|$ on a nonsingleton quotient. Reversal gives symmetry, and concatenation on durations proportional to the two lengths gives the triangle inequality. Compactness and recovery prove convergence for any moving endpoint projections. Compactness of the endpoint pair and continuity of $D$ then give (16.1). At fixed $\varepsilon$, the full-incidence compactness argument also gives attainment whenever the physical action is finite.
+
+**Proposition 17.1 (Fibers and disconnected blocks).** Equal projected endpoints admit scaled squared cost at most $C\sum_C Z_C/T_\varepsilon$ with projection held fixed. For a disconnected retained quotient with connected blocks $K$, the scaled distances converge uniformly on the relation of exactly matching block masses at each $\varepsilon$. The squared limit is
+
+$$
+\sum_{K:M_K>0} M_K D_K(x_K/M_K,y_K/M_K)^2
+$$
+
+on a slice of common block masses $M_K$, with the mass-one distance $D_K$ of each block. Different limiting block masses force divergent scaled distances. Equality of limiting block masses alone allows divergence as well as convergence.
+
+**Proof.** Within a positive-mass fast component route through its fixed positive proportional split by quadratic connectors. For component mass $Z_C$, the fast mobility floor scales as $sZ_C T_\varepsilon$ and the current as $\dot s Z_C$, giving the stated cost. Components of zero mass have zero current. For the block claim, integrating the physical continuity equation across any block boundary and applying Cauchy–Schwarz bounds its endpoint mass difference by $C\sqrt{b_{0,\varepsilon} E_\varepsilon}$ for every admissible path. Only vanishing edges contribute across this boundary. Exact matching allows suppression of those edges for recovery. Each positive block is normalized to mass one and its action scales linearly with its mass. Uniform boundedness of the mass-one distances allows blocks tending to zero. Singleton leaves have zero cost and singleton fast blocks use the fiber estimate. Recovery uses positive allocations within the positive-mass blocks. The lower bound uses the full graph. The displayed block formula is continuous on the compact matched relation, giving uniform convergence by the same moving-endpoint argument.
+
+For a vanishing bridge on the unit-attachment chain $a$–$h_1$–$h_2$–$b$, let $Lc_{h_1h_2}^\varepsilon=t_\varepsilon\downarrow0$ with $t_\varepsilon>0$ and $r_1=r_2=1$. Take leaf-face endpoints with $p_a=u$ and $p_a=u+t_\varepsilon^{1/4}$ for fixed $u\in(0,1)$. The integral of the bridge current is $t_\varepsilon^{1/4}$ and its scaled mobility is at most $t_\varepsilon/2$, so the scaled action is at least $2/\sqrt{t_\varepsilon}$. By contrast a transfer of $q=t_\varepsilon^2$ between the same leaves on this chain has cost $O(q/t_\varepsilon)$ on the squared scale. The positive reference mobilities are at least $\kappa t_\varepsilon$. Use a mixture of fraction $q$, quadratic connectors and a straight mixed middle on fixed time subintervals. The connector displacements and middle displacement are $O(q)$, and the floors are bounded below by a constant times $s q t_\varepsilon$ on the connectors and $q t_\varepsilon$ in the middle. Thus this unmatched pair converges to zero distance.
+
+## 18. Exact finite-critical interpolation on the unit chain
+
+Give $a$–$h_1$–$h_2$–$b$ unit leaf masses, unit hub mass coefficients $r_h$, unit leaf attachments, and a critical coefficient $c>0$ on $h_1h_2$. In coordinate order $(p_a,p_b,z_1,z_2)$, take $X=(u,1-u,0,0)$ and $Y=(u+d,1-u-d,0,0)$ for $0\le u<1$ and $0<d\le1-u$. Write $Z=z_1+z_2$, $\xi=p_a-p_b$, $S=p_a+z_1$, and
+
+$$
+ I=\int_u^{u+d}\frac{ds}{\sqrt{\Lambda(s,1-s)}},
+ \qquad J_*=\int_0^1\frac{ds}{\sqrt{\Lambda(s,1-s)}} .
+$$
+
+The squared integrands have logarithmic growth at $s=0,1$, so both lengths are finite even for zero endpoint leaves. Orient the leaf edges toward the leaves and the bridge toward $h_1$. Incidence gives the leaf currents $\dot p_a,\dot p_b$ and the bridge current $\dot S$ by summing the equations on the $a,h_1$ side. Theorem 16.1 gives the exact finite-critical squared distance
+
+$$
+ E(c)=D_c(X,Y)^2=
+ \min\int_0^1\left[\frac{\dot p_a^2}{z_1}+\frac{\dot p_b^2}{z_2}+
+ \frac{\dot S^2}{c\Lambda(z_1,z_2)}\right]dt .
+ \tag{18.1}
+$$
+
+**Theorem 18.1 (Strict interpolation and exact endpoints).** For the stated endpoints the following hold.
+
+$$
+\begin{aligned}
+ 16d+\frac{I^2}{c}&\le E(c)
+ \le\min\left\{(4+I/\sqrt c)^2,\;(4\sqrt d+\sqrt{d/c}\,J_*)^2\right\},\\
+ E(c_1)-E(c_2)&\ge I^2(1/c_1-1/c_2)>0\qquad(0<c_1<c_2),\\
+ \lim_{c\downarrow0}cE(c)&=I^2,\qquad
+ \lim_{c\to\infty}E(c)=16d .
+\end{aligned}
+\tag{18.2}
+$$
+
+The function $E$ is a continuous decreasing bijection onto $(16d,\infty)$. At the pair $u=d=1/3$ of Theorem 14.1, the fast squared distance is $16/3$ and exactly one finite critical coefficient gives $E(c)=8\pi/3$, the prescribed equal-allocation value of Theorem 14.2.
+
+**Proof.** The leaf cost dominates $\int (|\dot p_a|+|\dot p_b|)^2/Z$, which minimizes to $16d$ by Theorem 14.1. Since $z_1\le S$ and $z_2\le1-S$, the bridge mobility without $c$ is at most $\Lambda(S,1-S)$. Time Cauchy–Schwarz bounds the unweighted bridge action below by the square of the length of its $S$ projection. The chain rule for primitives of $\min(n,\Lambda(s,1-s)^{-1/2})$, followed by monotone convergence, bounds that length below by $I$. Here $\dot S=0$ almost everywhere on the two endpoint levels of $S$. In particular $I\ge\sqrt{2}d$ by the arithmetic-mean bound. Test a $c_1$ minimizer at $c_2$ to get the strict comparison. As a function of $q=1/c$, the value is a finite concave function of $q>0$ by the affine dependence of each finite path cost on $q$.
+
+For the first upper bound empty both leaves into their adjacent hubs, keeping $S$ fixed. If the masses are $m$ and $1-m$, set $(z_1,z_2)=(m,1-m)t^2$ on this leg to get constant speed $2$. Transfer on the hub edge alone at length $I/\sqrt c$ and refill the leaves by reversing the first construction with the final masses, at length $2$. For the second bound, move only $d$ from $b$ to $h_2$, across the bridge, then to $a$. The leaf legs have length $2\sqrt d$ each and the bridge leg has length $\sqrt{d/c}\,J_*$. For either concatenation, a path of speed $f$ and length $\ell$ can be reparametrized with the time map $(\ell+\delta)^{-1}\int_0^t(f+\delta)$ for $\delta>0$, giving energy at most $(\ell+\delta)\ell$. Let $\delta\downarrow0$. This gives the two bounds and the endpoints in (18.2). The rate theorem below quantifies the obstruction from the one-sided essential allocation limits of Theorem 14.1.
+
+For the equal split, use the cycloid $z_i=Z/2$, $Z=(d/\pi)(1-\cos(2\pi t))$ and $\xi-\xi(0)=(d/\pi)(2\pi t-\sin(2\pi t))$. The precise feasibility condition for this path is $\min(u,1-u-d)\ge(d/\pi)(1-\pi/4)$, by evaluating the minimum of each leaf at angle $\pi/2$ or its reflection. Its leaf action is $8\pi d$. The identities $\dot S=\dot\xi/2$, $\Lambda(z_1,z_2)=Z/2$ and $\dot\xi=2\pi Z$ give extra bridge action $2\pi d/c$. Hence $E(c)\le 8\pi d+2\pi d/c$ whenever this cycloid is feasible.
+
+## 19. Sharp large-conductance exponent
+
+**Theorem 19.1 (Sharp cost of the allocation switch).** For every endpoint pair in §18 and every $c>0$,
+
+$$
+ E(c)-16d\ge d\min\{2^{-12},(1/12)c^{-2/3}\}.
+ \tag{19.1}
+$$
+
+For $c\ge64$ the two-sided bound is
+
+$$
+ \frac{d}{256}c^{-2/3}\le E(c)-16d
+ \le(256/3+2\pi^2)d\,c^{-2/3}.
+ \tag{19.2}
+$$
+
+In particular $c(E(c)-16d)\to+\infty$. The estimates include endpoints with zero leaf probabilities.
+
+### 19.1. Calibration and defects
+
+**Proof of Theorem 19.1.** For the lower bound divide all masses and currents by $d$. By homogeneity this divides the action by $d$. In normalized coordinates $\xi(1)-\xi(0)=2$, $Z(0)=Z(1)=0$ and $\dot Z=-v_1-v_2$, where $v_1=\dot p_a$, $v_2=\dot p_b$. Let the normalized leaf excess be $e=\int(v_1^2/z_1+v_2^2/z_2)-16$. Finite leaf energy forces both velocities to vanish almost everywhere where $Z=0$, so $A=\max Z>0$. Choose any maximum time $t_0$, and use the sign $s=1$ before $t_0$ and $s=-1$ after it. On $Z>0$ set
+
+$$
+ \alpha=1/\sqrt A,\quad \beta=1/\sqrt Z-\alpha,\quad
+ W=(\alpha-s\beta,-\alpha-s\beta),\quad r=\sqrt{Z/A},\quad q=z_1/Z .
+$$
+
+Take $W=0$ on $Z=0$. Then $W\cdot v=\alpha\dot\xi+s\beta\dot Z$ on $Z>0$ and $W\sqrt Z=(2r-1,-1)$ before the maximum and $(1,1-2r)$ after it. Consequently $\Theta=1-z_1W_1^2-z_2W_2^2$ equals $4qr(1-r)$ before the maximum, $4(1-q)r(1-r)$ after it, and $1$ on $Z=0$. By the chain rule with $\beta$ truncated at $n$ and then dominated convergence,
+
+$$
+ \ell_{\rm cal}:=\int W\cdot v=\frac{2}{\sqrt A}+2\int_0^A(1/\sqrt z-\alpha)\,dz
+ =\frac{2}{\sqrt A}+2\sqrt A\ge4 .
+$$
+
+The domination uses $|\beta\dot Z|\le (|v_1|+|v_2|)/\sqrt Z\le(v_1^2/z_1+v_2^2/z_2)^{1/2}$ at positive height and zero contribution on $Z=0$. Let $R_i=v_i-4z_iW_i$. Completing the square gives
+
+$$
+ e=\int(R_1^2/z_1+R_2^2/z_2)+16\int\Theta+8(\ell_{\rm cal}-4).
+ \tag{19.3}
+$$
+
+All terms are nonnegative. On a vanishing denominator both the velocity and residual vanish almost everywhere. Weighted Cauchy–Schwarz bounds each of $\int_B|R_1\pm R_2|$ and $\int_B|R_1|$ by $\sqrt{Ae|B|}$ on any measurable time set $B$. The last term gives $e\ge16(\sqrt A-1)^2/\sqrt A$. For $e\le1$ it follows that $1/2\le\sqrt A\le2$, then $|A-1|\le(3\sqrt2/4)\sqrt e\le2\sqrt e$.
+
+For $M=\max(|\dot\xi|,|\dot Z|)=|v_1|+|v_2|$, the quotient speed is $M/\sqrt Z$, set to zero on $Z=0$. Its excess over $W\cdot v$ on $Z>0$ is $\alpha(M-\dot\xi)+\beta(M-s\dot Z)\ge\alpha(s\dot Z-\dot\xi)_+$. Its integrated length is at most $\sqrt{16+e}$. Since $\ell_{\rm cal}\ge4$, this gives
+
+$$
+ \int (s\dot Z-\dot\xi)_+\le\sqrt A\,e/8 .
+ \tag{19.4}
+$$
+
+### 19.2. The allocation change in a short interval
+
+Assume $0<\delta\le1/16$ and $e\le\delta^2/16$. Then $|A-1|\le\delta/2$. Set $H=A-2\delta$ and $U=\{Z>H\}$. On $Z\ge H$ we have $7/8\le A\le9/8$, $Z\ge3/4$ and $Z/A\ge6/7$, so $r\ge7/8$. The chain rule for $\min(Z,H)$ on the two sides of $t_0$ gives $\int_{Z\le H}s\dot Z=2H$, since $\dot Z=0$ almost everywhere on the level set. By (19.4) and the net contrast increment $2$,
+
+$$
+ \int_U\dot\xi\le 2-2H+\sqrt A\,e/8\le4\delta+4\sqrt e+e/4 .
+$$
+
+On $U$, the calibrated part of $\dot\xi$ is $4(z_1W_1-z_2W_2)\ge4\sqrt Z(2r-1)\ge2$. The residual bound gives $2|U|\le4\delta+6\sqrt e+e/4\le6\delta$, so $|U|\le3\delta$.
+
+Take the last hit of $H$ before $t_0$ and the first hit of $H$ afterward. Between them the path stays in $U$. The passage from that last hit to the first subsequent hit of $A-\delta$, and the passage from the last hit of $A-\delta$ to the first hit of $H$ afterward, both stay between the two levels. Each traverses net height $\delta$ in its own direction. The calibrated height velocity has absolute value at most $4\sqrt Z\le8$ and the residual is $-(R_1+R_2)$. For a passage of duration $T$, integration with the appropriate sign gives $\delta\le8T+2\sqrt e\le8T+\delta/2$, so $T\ge\delta/16$.
+
+On both passages $1-r=(A-Z)/(A(1+r))\ge\delta/(2A)$, hence $r(1-r)\ge\delta/4$. If $q>1/4$ almost everywhere on the first passage, the first formula for $\Theta$ and the passage duration would imply $16\int\Theta\ge\delta^2/4>e$. On the second passage the same argument with $1-q$ excludes $q<3/4$ almost everywhere there. Choose interior times $t_-,t_+$ in the two passages with $q(t_-)\le1/4$ and $q(t_+)\ge3/4$. Then $t_+-t_-\le3\delta$ and $z_1(t_+)-z_1(t_-)\ge A/2-3\delta/2$. Between these times $W_1\ge0$ on both sides of $t_0$. Integrating $v_1=4z_1W_1+R_1$ gives $p_a(t_+)-p_a(t_-)\ge-2\sqrt e\ge-\delta/2$. Thus
+
+$$
+ S(t_+)-S(t_-)\ge A/2-2\delta\ge1/4.
+ \tag{19.5}
+$$
+
+This argument allows arbitrarily many height crossings. If $e=0$, (19.5) holds for all such $\delta$ with the time separation tending to zero, contradicting continuity of $S$.
+
+### 19.3. Lower bound and rounded competitor
+
+On the interval of (19.5), $\Lambda(z_1,z_2)\le Z/2\le9/16$. Weighted Cauchy–Schwarz, in product form at zero mobility, gives unweighted bridge action at least $(1/16)/((9/16)3\delta)=1/(27\delta)$. When $0<e\le2^{-12}$ take $\delta=4\sqrt e$. The normalized total excess is at least $e+1/(108c\sqrt e)\ge(1/12)c^{-2/3}$, since $e+k/\sqrt e$ has minimum $3(k/2)^{2/3}$ on $e>0$. When $e>2^{-12}$ the leaf term suffices. Restoring $d$ and taking the infimum yields (19.1). For $c\ge64$ both entries of its minimum dominate $(1/256)c^{-2/3}$.
+
+For the upper bound return to probability coordinates. The fast path has $Z_f=4d\min(t,1-t)^2$, $\dot\xi_f=8d\min(t,1-t)$, and $\xi_f(0)=2u-1$. Its leaves are $(u,1-u-Z_f)$ before the peak and $(u+d-Z_f,1-u-d)$ afterward. It assigns all hub mass to $h_2$ before the peak and $h_1$ afterward. For $0<w\le1/4$ keep this path outside $[b_-,b_+]$ with $b_\pm=1/2\pm w$. On that interval keep $\xi=\xi_f$ and put
+
+$$
+ q=\frac{t-b_-}{2w},\qquad \dot Z=(1-2q)\dot\xi_f,\qquad
+ Z(b_-)=Z_f(b_-),\qquad (z_1,z_2)=(qZ,(1-q)Z).
+$$
+
+The height derivative is odd about $1/2$ and on the first half it is between $0$ and $\dot Z_f$. Hence $Z$ matches both joins and $d/4\le Z\le Z_f\le d$. The leaves $(1-Z\pm\xi)/2$ dominate their fast-path values, so the joined path is nonnegative and absolutely continuous, even at zero endpoint leaves. On the first half $(Z_f-Z)^{\boldsymbol{\cdot}}=2q\dot\xi_f\le4d(t-b_-)/w$, so reflection gives $\int_{b_-}^{b_+}(Z_f-Z)\,dt\le(4/3)dw^2$. The leaf velocities are $q\dot\xi_f$ and $-(1-q)\dot\xi_f$. The new leaf density on the replacement interval is $\dot\xi_f^2/Z$, while the fast density is $16d$. The excess leaf cost is at most $(256/3)dw^2$ by $Z\ge d/4$.
+
+The bridge current vanishes outside the interval. Inside it $\dot S=2q(1-q)\dot\xi_f+Z/(2w)\le2d+d/(2w)\le d/w$. Using $\Lambda(z_1,z_2)=Z\Lambda(q,1-q)$ and $dt=2w\,dq$ gives unweighted bridge cost at most $(8d/w)K$, where
+
+$$
+ K=\int_0^1\frac{dq}{\Lambda(q,1-q)}
+ =\int_0^1\log\frac{1+x}{1-x}\frac{dx}{x}
+ =2\sum_{n\ge0}(2n+1)^{-2}=\pi^2/4.
+$$
+
+The change of variable $x=2q-1$ and symmetry give the second integral. The nonnegative logarithm series justifies termwise integration and covers the singularities at both joins. Take $w=c^{-1/3}$ to obtain the upper bound in (19.2).
+
+**Proposition 19.2 (Lower bound across a hub cut).** Partition the hubs as $H_1\sqcup H_2$, with $a$ attached only to $H_1$ and $b$ only to $H_2$, and only hub edges crossing the cut. Take the leaf endpoints of §18 with zero hub masses at both ends. Write $z_i=\sum_{h\in H_i}z_h$, and bound the summed leaf-edge mobilities by $M_i(P)\le z_i$ and the total cut mobility by $M_{\rm cut}(P)\le\Gamma(z_1+z_2)$ for $\Gamma>0$. Then
+
+$$
+ E_{\rm graph}-16d\ge d\min\{2^{-12},3(432\Gamma)^{-2/3}\}.
+ \tag{19.6}
+$$
+
+For hub mobilities $\gamma_e\Lambda(z_h/r_h,z_k/r_k)$ one can take $\Gamma=\max_h(2r_h)^{-1}\sum_{e\ {\rm crossing},\,e\ni h}\gamma_e$ when this maximum is positive. In a simple graph the leaf bounds hold if each attachment has $c_{ih}/r_h\le1$. The bound also holds after contraction of fast components wholly within either side, with the mobility bounds on the lifted allocations.
+
+**Proof.** The leaf-edge sets and cut-edge set are disjoint. Summing continuity gives leaf velocities as the respective leaf inflows and the velocity of $S=p_a+z_1$ as net cut inflow into the $a$ side. The weighted Cauchy–Schwarz inequality on each edge set bounds the action by the pooled leaf action and the cut cost $\int\dot S^2/M_{\rm cut}$. The perspective convention covers zero mobilities. After normalization by $d$, the same calibration and crossing proof applies to the pooled variables, whose time traces are absolutely continuous in both the original and contracted graphs. The interval of (19.5) has cut cost at least $(1/16)/(\Gamma(9/8)3\delta)=1/(54\Gamma\delta)$. For $\delta=4\sqrt e$ the minimum of $e+1/(216\Gamma\sqrt e)$ is $3(432\Gamma)^{-2/3}$. The large-$e$ branch is as before. The formula for $\Gamma$ follows from the arithmetic-mean bound edge by edge. On the contracted graph, pooled variables are sums of projected totals, the summed projected equation still gives exactly the retained cut current, and the estimates use only almost-everywhere bounds on the lift. The chain is the case $\Gamma=c/2$.
+
+## 20. Harmonic endpoints and comparison distances on the same chain
+
+**Proposition 20.1 (Matched harmonic densities at a critical bridge).** On the unit chain of §18 let the physical bridge be $\gamma=c_{h_1h_2}^\varepsilon$ with $L\gamma\to c\in(0,\infty)$. Put $K_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ and $H_\gamma=(I_2+\gamma K_2)^{-1}$. For $s=u,u+d$, use leaf densities $U=(s,1-s)/(1+\varepsilon)$ and physical endpoints $(U,\varepsilon H_\gamma U)$. For the electrical Kron distance with matched endpoint leaf densities and the physical distance constrained to harmonic hub densities throughout, respectively, one has
+
+$$
+ d_{\rm Kron}^2=\frac{(1+\varepsilon)I^2}{g_{\rm DC}}
+ \sim \frac{L I^2}{c},\qquad
+ d_{\rm harm}^2\sim\frac{L I^2}{c},
+ \qquad g_{\rm DC}=\frac{\gamma}{1+2\gamma}.
+ \tag{20.1}
+$$
+
+At the same physical endpoints the unrestricted distance satisfies $d_\varepsilon^2\sim\varepsilon L E(c)$. Both squared ratios of the unrestricted distance to the comparison distances are asymptotic to $\varepsilon cE(c)/I^2$.
+
+**Proof.** Since $\mathbf 1^\top H_\gamma=\mathbf 1^\top$, the harmonic lift normalizes with effective diagonal probability masses $1+\varepsilon$ at both leaves. These masses match the leaf densities, and the reduced probabilities are $(s,1-s)$. The dynamic response derivative at zero Laplace frequency is the matrix $I_2+\varepsilon H_\gamma^2$. The Kron squared speed is $(1+\varepsilon)\dot s^2/[g_{\rm DC}\Lambda(s,1-s)]$, giving (20.1) by the one-dimensional length formula. Under the harmonic constraint write $A_\gamma(s)=(s+\gamma)/(1+2\gamma)$. The two hub densities are $(A_\gamma(s),1-A_\gamma(s))/(1+\varepsilon)$. The leaf currents have magnitude $|\dot s|/(1+\varepsilon)$ and the bridge current is $\dot s[1+\varepsilon/(1+2\gamma)]/(1+\varepsilon)$ by the cut equation. Thus the harmonic-constrained squared speed is $\dot s^2$ times
+
+$$
+ \frac{1}{1+\varepsilon}\left[
+ \frac1{\Lambda(s,A_\gamma(s))}
+ +\frac1{\Lambda(1-s,1-A_\gamma(s))}
+ +\frac{(1+\varepsilon/(1+2\gamma))^2}{\gamma\Lambda(A_\gamma(s),1-A_\gamma(s))}
+ \right].
+$$
+
+Multiplying this coefficient by $\gamma$ gives the pointwise limit $1/\Lambda(s,1-s)$ on $(0,1)$. For $\gamma\le1/2$, $A_\gamma(s)\ge s/2$ and $1-A_\gamma(s)\ge(1-s)/2$. Monotonicity and homogeneity bound the square root of the scaled coefficient by a constant times $s^{-1/2}+(1-s)^{-1/2}+\Lambda(s,1-s)^{-1/2}$, which is integrable. The length formula and dominated convergence prove the harmonic asymptotic including $s=0,1$. The exact physical endpoints converge to $X,Y$ of §18. Theorem 16.1 then gives the unrestricted asymptotic.
+
+## 21. Boundary response and entropy production
+
+**Proposition 21.1 (Critical bridge readout and response-equivalent networks).** Prescribe a Laplace-domain boundary voltage or density and zero source in the hub block of the linear equation with conductance Laplacian plus $s$ times physical mass matrix. In a time-dependent heat measurement this means zero interior initial source in the Laplace equation. On the unit chain of §20 the response and its off-diagonal magnitude are
+
+$$
+ S_\varepsilon(s)=(1+s)I_2-[(1+s\varepsilon)I_2+\gamma K_2]^{-1},\qquad
+ g_\varepsilon(s)=-S_\varepsilon(s)_{ab}=\frac{\gamma}{A(A+2\gamma)},
+ \quad A=1+s\varepsilon,\quad s\ge0 .
+$$
+
+The limiting unscaled DC response is zero, and $L g_{\rm DC}\to c$. For the known chain $\gamma=A^2g_\varepsilon(s)/(1-2Ag_\varepsilon(s))$ and $LA^2g_\varepsilon(s)\to c$ uniformly for $s\ge0$. Two candidate bridges give separation $|\gamma_2-\gamma_1|/[(A+2\gamma_1)(A+2\gamma_2)]$ in $g_\varepsilon(s)$. This exceeds $2\delta$ exactly when the two closed absolute-error intervals of radius $\delta$ are disjoint. For $\gamma_i=c_i/L$ with distinct fixed $c_i>0$ the separation is asymptotic to $|c_2-c_1|/(LA^2)$ uniformly for $s\ge0$.
+
+In the symmetric network of two unit leaves each attached to both hubs by unit edges, with equal physical hub masses $\varepsilon$, the response is independent of $\gamma$ at every Laplace frequency. At the **hub endpoints** $e_{h_2},e_{h_1}$, the full-state critical squared distance satisfies
+
+$$
+ \frac1{2+c/2}\le D_c(e_{h_2},e_{h_1})^2\le \frac{J_*^2}{c}.
+ \tag{21.1}
+$$
+
+Thus choosing $c_2>(2+c_1/2)J_*^2$ and $\gamma_i=c_i/L$ gives identical boundary response for every $\varepsilon,s$ and different full-state transport distances at those hub endpoints. Every leaf-face distance in this symmetric example is independent of $c$.
+
+**Proof.** The boundary and coupling blocks on the chain are $(1+s)I_2$ and $-I_2$, so the Schur complement gives the first formula. Inversion of $AI_2+\gamma K_2$ gives the scalar formula. At DC the response is $g_{\rm DC} K_2$. Subtraction and $A\ge1$ give the separation and uniform estimates. The derivative at zero is the one used in §20.
+
+More generally write $D_0$ for a grounded hub block before inserting an internal bridge $\gamma b b^\top$ with $b=e_h-e_k$. Write $C$ for the hub-by-boundary coupling and $R_s=(D_0+sM_H)^{-1}$ when the block is positive definite. The rank-one inverse identity inside the Schur complement gives
+
+$$
+ S_\gamma(s)-S_0(s)=\frac{\gamma}{1+\gamma b^\top R_s b}(C^\top R_s b)(C^\top R_s b)^\top .
+$$
+
+For $\gamma>0$ the response changes exactly when $C^\top R_s b\ne0$, and its signal under excitation $U$ is nonzero exactly when $b^\top R_s C U\ne0$. The DC bridge sensitivity is Dörfler–Bullo, Theorem 3.15, equation (3.25) in arXiv v1. [Dörfler–Bullo](https://arxiv.org/abs/1102.2950v1)
+
+For the symmetric network the columns of $C$ are both $-\mathbf 1$, and $R_s=(2+s\varepsilon)^{-1}I_2$. The response is $(2+s)I_2-[2/(2+s\varepsilon)]\mathbf 1\mathbf 1^\top$ for every $\gamma$. The mobility incident to $h_1$ is $2z_1+c\Lambda(z_1,z_2)\le2+c/2$. Weighted Cauchy–Schwarz across that incidence cut bounds the action below by the first bound in (21.1), since the change in $z_1$ is one. A hub-only transfer gives the upper bound by the length $J_*/\sqrt c$. For leaf-face endpoints, summing the two leaf currents at each leaf bounds the leaf action below by $\int(\dot p_a^2+\dot p_b^2)/Z$ with $Z=z_1+z_2$. Every competitor of this pooled problem lifts by $z_1=z_2=Z/2$ with each leaf current divided equally and zero bridge current, realizing the bound with the prescribed endpoints. At fixed conductances, separately, scaling all $r_h$ by $\lambda>0$ divides all retained mobilities by $\lambda$ and scales the limit distance by $\sqrt\lambda$ on the same probability coordinates and projection. Electrical DC is independent of the masses. Dynamic response may depend on them.
+
+**Proposition 21.2 (Entropy-production readouts).** At positive physical densities $u_v=P_v/m_v^\varepsilon$, the unforced heat entropy production is
+
+$$
+ \mathrm{EP}_\varepsilon(P)=\sum_{vw}c_{vw}^\varepsilon(u_v-u_w)(\log u_v-\log u_w).
+$$
+
+For a bridge $h_1h_2$ of conductance $\gamma$ at positive $\lambda_i=z_i/r_i$ its contribution satisfies
+
+$$
+ \varepsilon L\,\mathrm{EP}^{h_1h_2}_\varepsilon(P)
+ =(L\gamma)(\lambda_1-\lambda_2)(\log\lambda_1-\log\lambda_2).
+ \tag{21.2}
+$$
+
+On the same state, varying only $\gamma$ cancels the unchanged terms in total production and gives the same formula with $L(\gamma_2-\gamma_1)$ for the difference. The signal is sensitive to $\gamma$ exactly when the two positive densities differ. Equal positive densities give zero signal with positive mobility for $\gamma>0$. At fixed $\gamma>0$, the extended production diverges as one density tends to zero with the other fixed positive. Edges of zero conductance have zero production.
+
+**Proof.** Differentiate $\sum_v P_v\log u_v$ under the physical heat edge law $J_{\rm heat}=c_{vw}^\varepsilon(u_w-u_v)$ toward $v$ and pair each current with the logarithmic drop. The additive entropy normalization has zero derivative. On each positive-conductance edge, production is exactly $J_{\rm heat}^2/[c_{vw}^\varepsilon\Lambda(u_v,u_w)]$. Substitution of the hub densities yields (21.2). At a fixed positive state the leaf attachment contribution satisfies
+
+$$
+ \frac{\varepsilon L}{L^2}\mathrm{EP}^{ih}_\varepsilon
+ =c_{ih}^\varepsilon(z_h/r_h-\varepsilon p_i/m_i)
+ \left[1+\frac{\log(z_h/r_h)-\log(p_i/m_i)}{L}\right]
+ \longrightarrow c_{ih}z_h/r_h .
+$$
+
+In the all-critical setting with positive retained leaf edges these leaf contributions dominate total production on the transport scale. The edge contribution or the difference experiment resolves the bridge coefficient. For positive clamped leaf densities $U_a,U_b$ on the unit chain, the common stationary current is $g_{\rm DC}(U_a-U_b)$. The logarithmic drops telescope to give $\mathrm{EP}_{\rm stat}=g_{\rm DC}(U_a-U_b)(\log U_a-\log U_b)$. Consequently $L\,\mathrm{EP}_{\rm stat}\to c(U_a-U_b)(\log U_a-\log U_b)$, with sensitivity exactly for $U_a\ne U_b$.
+
+## 22. Sources and scope of the critical-rate continuation
+
+Theorems 2.1 and 3.1 and §4 of Theory #185 treat the star, closed-simplex recovery, the feasible cycloid and matched leaf densities with fixed positive conductances. The present matched-density example has vanishing reduced conductance. Theory #186 proves the leaf–hub action without direct hub edges and gives the active-component constraint in Proposition 7.1 and the matched static single-hub surrogate in Theorem 8.2. The present response example uses two physical networks with the same full boundary response and transport between hub endpoints. Theorems 10.1, 14.1 and 14.2 and Proposition 13.2 of Theory #188 supply the fixed-positive hub-conductance case $Lc_{hk}^\varepsilon\to\infty$, the exactly matched disconnected limit, the forced one-sided essential limits and the two exact unit-chain coefficients. Theory #187 concerns Wu's cold Gibbs marginal slice. [Theory #185](https://github.com/the-omega-institute/trureturing-source-theories/pull/185) · [Theory #186](https://github.com/the-omega-institute/trureturing-source-theories/pull/186) · [Theory #187](https://github.com/the-omega-institute/trureturing-source-theories/pull/187) · [Pinned Theory #188](https://github.com/the-omega-institute/trureturing-source-theories/blob/5a6857887dd288b136317ea7c86b69c7e9bbb91b/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md#10-logarithmic-mean-transport-with-direct-hub-edges)
+
+Maas, Theorem 1.2, Example 2.6 and Lemmas 3.6 and 3.9, and Erbar–Maas, Definition 2.3 and Lemmas 2.9 and 3.1, give the logarithmic-mean transport action, its entropy heat flow, current representation and length reparametrization. Dörfler–Bullo §2.1 and Lemma 2.1 give the static reduction, and Theorem 3.15 gives the DC rank-one update. The earlier local derivation *Dynamic Kron reduction for boundary heat* gives the dynamic Schur complement and invisible antisymmetric hub mode. Here those identities enter the critical-scale bridge readout and hub-endpoint transport separation. [Maas](https://arxiv.org/abs/1102.5238v2) · [Erbar–Maas](https://arxiv.org/abs/1111.2687v2) · [Dörfler–Bullo](https://arxiv.org/abs/1102.2950v1)
+
+Gladbach–Kopfer–Maas Theorems 1.1 and 1.4 concern spatial mesh refinement. Gladbach–Kopfer–Maas–Portinale treat periodic homogenization with geometry-dependent allocation, including the one-dimensional periodic case. Mielke–Stephan's corrected Theorems 5.3 and 5.4 concern tilted EDP convergence for fast–slow reactions with cosh-type dissipation and fast equilibration. The results here concern a fixed graph, unrestricted quadratic logarithmic-mean action, measurable fast-fiber allocations and exact moving probability endpoints. Attribution of the critical and mixed-rate limits, quantitative switch, and critical-scale transport comparisons is scoped to the checked sources. [Scaling limits](https://arxiv.org/abs/1809.01092v3) · [Periodic homogenization](https://arxiv.org/abs/2110.15321) · [One-dimensional homogenization](https://arxiv.org/abs/1905.05757v2) · [Fast–slow reactions](https://arxiv.org/abs/1911.06234v2)
+
+The critical-rate derivation and the sharp-switch derivation were independently audited before this append. Their source SHA-256 digests are respectively 6304013b4caf3dcda011a352bfdaeca5ab4bb0c6e433410d6319f19711a49981 and e27a21573e91d7dcc34f2355c5608775d6003c3eb24390d08ef1d0d27fb0bb7c. The quantitative argument in §19 supplies the sharp power for the upper estimate from the critical-rate derivation.
+
+## 追加锚（本行以下为增补区）

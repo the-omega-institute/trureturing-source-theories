@@ -1,0 +1,9 @@
+**Theorem 16.1 (Closed-simplex limit for critical and mixed rates).** Suppose the retained graph on the contracted vertices is connected. The minimum of $\int_0^1 f(P,J)\,dt$ over the above pairs with given projected endpoints is attained. Its square root $D$ is a continuous metric on $\pi\Delta$, and $D(\pi X,\pi Y)$ is a continuous pseudometric on $\Delta$ with zero pairs exactly $\pi X=\pi Y$. In particular,
+
+$$
+\sup_{X,Y\in\Delta}\left|\frac{d_\varepsilon(X,Y)}{\sqrt{\varepsilon L}}-D(\pi X,\pi Y)\right|\longrightarrow0.
+\tag{16.1}
+$$
+
+Every finite-action pair has recovery with convergence of the scaled action, the exact physical endpoints $X_\varepsilon,Y_\varepsilon$ whenever their projections tend to the prescribed endpoints, and strictly positive coordinates at every interior time. The recovery converges uniformly in projection, strongly in $L^2$ on retained currents, and strongly in every finite $L^p$ on the full states. With $F=\varnothing$, the projection is the full state and convergence is uniform there, each hub velocity enters the continuity equation, and the limit is a metric on the full simplex.
+

@@ -1,0 +1,18 @@
+## 18. Exact finite-critical interpolation on the unit chain
+
+Give $a$–$h_1$–$h_2$–$b$ unit leaf masses, unit hub mass coefficients $r_h$, unit leaf attachments, and a critical coefficient $c>0$ on $h_1h_2$. In coordinate order $(p_a,p_b,z_1,z_2)$, take $X=(u,1-u,0,0)$ and $Y=(u+d,1-u-d,0,0)$ for $0\le u<1$ and $0<d\le1-u$. Write $Z=z_1+z_2$, $\xi=p_a-p_b$, $S=p_a+z_1$, and
+
+$$
+ I=\int_u^{u+d}\frac{ds}{\sqrt{\Lambda(s,1-s)}},
+ \qquad J_*=\int_0^1\frac{ds}{\sqrt{\Lambda(s,1-s)}} .
+$$
+
+The squared integrands have logarithmic growth at $s=0,1$, so both lengths are finite even for zero endpoint leaves. Orient the leaf edges toward the leaves and the bridge toward $h_1$. Incidence gives the leaf currents $\dot p_a,\dot p_b$ and the bridge current $\dot S$ by summing the equations on the $a,h_1$ side. Theorem 16.1 gives the exact finite-critical squared distance
+
+$$
+ E(c)=D_c(X,Y)^2=
+ \min\int_0^1\left[\frac{\dot p_a^2}{z_1}+\frac{\dot p_b^2}{z_2}+
+ \frac{\dot S^2}{c\Lambda(z_1,z_2)}\right]dt .
+ \tag{18.1}
+$$
+

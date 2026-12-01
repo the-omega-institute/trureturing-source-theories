@@ -1,0 +1,21 @@
+**Theorem 18.1 (Strict interpolation and exact endpoints).** For the stated endpoints the following hold.
+
+$$
+\begin{aligned}
+ 16d+\frac{I^2}{c}&\le E(c)
+ \le\min\left\{(4+I/\sqrt c)^2,\;(4\sqrt d+\sqrt{d/c}\,J_*)^2\right\},\\
+ E(c_1)-E(c_2)&\ge I^2(1/c_1-1/c_2)>0\qquad(0<c_1<c_2),\\
+ \lim_{c\downarrow0}cE(c)&=I^2,\qquad
+ \lim_{c\to\infty}E(c)=16d .
+\end{aligned}
+\tag{18.2}
+$$
+
+The function $E$ is a continuous decreasing bijection onto $(16d,\infty)$. At the pair $u=d=1/3$ of Theorem 14.1, the fast squared distance is $16/3$ and exactly one finite critical coefficient gives $E(c)=8\pi/3$, the prescribed equal-allocation value of Theorem 14.2.
+
+**Proof.** The leaf cost dominates $\int (|\dot p_a|+|\dot p_b|)^2/Z$, which minimizes to $16d$ by Theorem 14.1. Since $z_1\le S$ and $z_2\le1-S$, the bridge mobility without $c$ is at most $\Lambda(S,1-S)$. Time Cauchy–Schwarz bounds the unweighted bridge action below by the square of the length of its $S$ projection. The chain rule for primitives of $\min(n,\Lambda(s,1-s)^{-1/2})$, followed by monotone convergence, bounds that length below by $I$. Here $\dot S=0$ almost everywhere on the two endpoint levels of $S$. In particular $I\ge\sqrt{2}d$ by the arithmetic-mean bound. Test a $c_1$ minimizer at $c_2$ to get the strict comparison. As a function of $q=1/c$, the value is a finite concave function of $q>0$ by the affine dependence of each finite path cost on $q$.
+
+For the first upper bound empty both leaves into their adjacent hubs, keeping $S$ fixed. If the masses are $m$ and $1-m$, set $(z_1,z_2)=(m,1-m)t^2$ on this leg to get constant speed $2$. Transfer on the hub edge alone at length $I/\sqrt c$ and refill the leaves by reversing the first construction with the final masses, at length $2$. For the second bound, move only $d$ from $b$ to $h_2$, across the bridge, then to $a$. The leaf legs have length $2\sqrt d$ each and the bridge leg has length $\sqrt{d/c}\,J_*$. For either concatenation, a path of speed $f$ and length $\ell$ can be reparametrized with the time map $(\ell+\delta)^{-1}\int_0^t(f+\delta)$ for $\delta>0$, giving energy at most $(\ell+\delta)\ell$. Let $\delta\downarrow0$. This gives the two bounds and the endpoints in (18.2). The rate theorem below quantifies the obstruction from the one-sided essential allocation limits of Theorem 14.1.
+
+For the equal split, use the cycloid $z_i=Z/2$, $Z=(d/\pi)(1-\cos(2\pi t))$ and $\xi-\xi(0)=(d/\pi)(2\pi t-\sin(2\pi t))$. The precise feasibility condition for this path is $\min(u,1-u-d)\ge(d/\pi)(1-\pi/4)$, by evaluating the minimum of each leaf at angle $\pi/2$ or its reflection. Its leaf action is $8\pi d$. The identities $\dot S=\dot\xi/2$, $\Lambda(z_1,z_2)=Z/2$ and $\dot\xi=2\pi Z$ give extra bridge action $2\pi d/c$. Hence $E(c)\le 8\pi d+2\pi d/c$ whenever this cycloid is feasible.
+

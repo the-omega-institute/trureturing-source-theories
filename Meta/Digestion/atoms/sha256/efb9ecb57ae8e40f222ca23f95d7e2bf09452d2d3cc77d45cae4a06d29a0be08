@@ -1,0 +1,24 @@
+**Proposition 20.1 (Matched harmonic densities at a critical bridge).** On the unit chain of §18 let the physical bridge be $\gamma=c_{h_1h_2}^\varepsilon$ with $L\gamma\to c\in(0,\infty)$. Put $K_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ and $H_\gamma=(I_2+\gamma K_2)^{-1}$. For $s=u,u+d$, use leaf densities $U=(s,1-s)/(1+\varepsilon)$ and physical endpoints $(U,\varepsilon H_\gamma U)$. For the electrical Kron distance with matched endpoint leaf densities and the physical distance constrained to harmonic hub densities throughout, respectively, one has
+
+$$
+ d_{\rm Kron}^2=\frac{(1+\varepsilon)I^2}{g_{\rm DC}}
+ \sim \frac{L I^2}{c},\qquad
+ d_{\rm harm}^2\sim\frac{L I^2}{c},
+ \qquad g_{\rm DC}=\frac{\gamma}{1+2\gamma}.
+ \tag{20.1}
+$$
+
+At the same physical endpoints the unrestricted distance satisfies $d_\varepsilon^2\sim\varepsilon L E(c)$. Both squared ratios of the unrestricted distance to the comparison distances are asymptotic to $\varepsilon cE(c)/I^2$.
+
+**Proof.** Since $\mathbf 1^\top H_\gamma=\mathbf 1^\top$, the harmonic lift normalizes with effective diagonal probability masses $1+\varepsilon$ at both leaves. These masses match the leaf densities, and the reduced probabilities are $(s,1-s)$. The dynamic response derivative at zero Laplace frequency is the matrix $I_2+\varepsilon H_\gamma^2$. The Kron squared speed is $(1+\varepsilon)\dot s^2/[g_{\rm DC}\Lambda(s,1-s)]$, giving (20.1) by the one-dimensional length formula. Under the harmonic constraint write $A_\gamma(s)=(s+\gamma)/(1+2\gamma)$. The two hub densities are $(A_\gamma(s),1-A_\gamma(s))/(1+\varepsilon)$. The leaf currents have magnitude $|\dot s|/(1+\varepsilon)$ and the bridge current is $\dot s[1+\varepsilon/(1+2\gamma)]/(1+\varepsilon)$ by the cut equation. Thus the harmonic-constrained squared speed is $\dot s^2$ times
+
+$$
+ \frac{1}{1+\varepsilon}\left[
+ \frac1{\Lambda(s,A_\gamma(s))}
+ +\frac1{\Lambda(1-s,1-A_\gamma(s))}
+ +\frac{(1+\varepsilon/(1+2\gamma))^2}{\gamma\Lambda(A_\gamma(s),1-A_\gamma(s))}
+ \right].
+$$
+
+Multiplying this coefficient by $\gamma$ gives the pointwise limit $1/\Lambda(s,1-s)$ on $(0,1)$. For $\gamma\le1/2$, $A_\gamma(s)\ge s/2$ and $1-A_\gamma(s)\ge(1-s)/2$. Monotonicity and homogeneity bound the square root of the scaled coefficient by a constant times $s^{-1/2}+(1-s)^{-1/2}+\Lambda(s,1-s)^{-1/2}$, which is integrable. The length formula and dominated convergence prove the harmonic asymptotic including $s=0,1$. The exact physical endpoints converge to $X,Y$ of §18. Theorem 16.1 then gives the unrestricted asymptotic.
+
