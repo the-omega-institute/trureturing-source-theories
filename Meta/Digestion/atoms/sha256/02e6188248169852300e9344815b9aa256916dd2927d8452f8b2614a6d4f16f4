@@ -1,0 +1,51 @@
+**Theorem 3.1 (Repeated identical two-edge measurements).** Use the full $O(2)$ null and fixed-contrast alternative of §1. For each $h$, apply one finite-outcome POVM identically to every independent stationary two-edge block. The effects and outcome count can depend on $h$. A classical decision may use the entire outcome sequence. For a fixed measurement and $h$, the risk is the minimum, over decisions, of the maximum of the two worst classwise errors. Let $E_{\mathrm{rep}}(h)$ be the supremum of the achievable exponents $\liminf_{n\to\infty}-(2n)^{-1}\log R_n$ over such measurements, where $n$ is the block count and $R_n$ is the risk. Then
+
+$$
+\lim_{h\downarrow0}\frac{E_{\mathrm{rep}}(h)}{h^2}=b_E,qquad
+b_E=\min_{W,K}\frac18 I_{M(W,0)}\bigl(r(E_W+[K,N_W])\bigr),
+\qquad I_A(V)=\frac13\sum_{i,j}\frac{V_{ij}^2}{A_{ij}}.
+$$
+
+Here $K$ runs over real skew operators on $\mathbf1^\perp$, extended by zero on constants, and $[K,N_W]=KN_W-N_WK$. The coefficient $b_E$ is also the sharp leading coefficient for the complete physical edge measurement in this composite problem. To eliminate the rotation rate explicitly, put $A_W=M(W,0)$, $T_W=u_2u_2^T-u_1u_1^T$, and $\langle X,Y\rangle_W=\sum_{i,j}X_{ij}Y_{ij}/(A_W)_{ij}$. The plane rotation generator $E_W-N_W$ has commutator $T_W$ with $N_W$. Minimizing the scalar quadratic along this direction gives
+
+$$
+b_E=\frac{r^2}{24}\min_W\left(
+\langle E_W,E_W\rangle_W-
+\frac{\langle E_W,T_W\rangle_W^2}{\langle T_W,T_W\rangle_W}
+\right).
+$$
+
+**Proof.** First, the ranges of the two-edge null densities jointly span the 27-dimensional legal path space on each orientation circle. In the reference frame $w_1=(1,-1,0)^T/\sqrt2$, $w_2=(1,1,-2)^T/\sqrt6$, take $u_1=cw_1+sw_2$, $u_2=-sw_1+cw_2$. Use $(c,s)=(1,0),(3/5,4/5),(8/17,-15/17)$ in this order. For each $i,j$ form the three rows $(\sqrt{(A_\theta)_{ik}(A_\theta)_{kj}})_{k=1}^3$ with $A_\theta=M(W(\theta),0)$. All nine determinants are in $(10^{-5},5\cdot10^{-5})$. The factor $1/\sqrt3$ common to the physical coordinates is omitted from these rows. Swapping physical vertices 1 and 2 negates $w_1$ and fixes $w_2$, transporting the span to the other circle while permuting sectors and their path coordinates.
+
+The determinant certificate uses rational intervals enclosing the algebraic entries. Starting from singleton intervals for rationals, use endpoint addition, subtraction and product extrema. For a nonnegative interval $[l,u]$ use the square-root enclosure
+
+$$
+\left[\frac{\operatorname{isqrt}(\lfloor S^2l\rfloor)}{S},
+\frac{1+\operatorname{isqrt}(\lfloor S^2u\rfloor)}{S}\right],
+\qquad S=10^{24}.
+$$
+
+Compute $w_1,w_2$ using the roots of $1/2,1/6$, then form each rotated null matrix and the rows above using these same interval rules. Summing the six signed Leibniz products gives the following strict outward bounds in units of $10^{-6}$, with rows and columns indexed by $i,j$.
+
+$$
+\begin{pmatrix}
+(43,44)&(10,11)&(10,11)\\
+(10,11)&(43,44)&(10,11)\\
+(10,11)&(10,11)&(43,44)
+\end{pmatrix}.
+$$
+
+Compress each POVM to the common legal support. Write its nonzero effects as $t_y e_y$, where $t_y=\operatorname{Tr}(t_y e_y)>0$ and $e_y$ has trace one. On the compact space of trace-one positive effects associate the measure $\mu=\sum_y t_y\delta_{e_y}$. It has mass 27 and moment $\int e\,d\mu(e)=I$. Along any sequence $h_l\downarrow0$ and measurements, take a weakly converging subsequence $\mu_l\to\mu_*$ with this same mass and moment. For any $e$ the probability per unit trace $a(\theta,e)=\operatorname{Tr}(e\rho_{A_\theta}^{(2)})$ is nonnegative and analytic on each angle circle, also for complex Hermitian effects. By the span certificate it cannot vanish identically on either circle, since zero expectation forces $e^{1/2}$ to kill every endpoint vector at that angle. Its zero set has angle measure zero. Fubini gives, for almost every $\theta$ on each circle, $\mu_*\{e:a(\theta,e)=0\}=0$.
+
+Fix such a null angle and any fixed rotation rate, represented by $K$. Use the actual alternative $M(\exp(hK)W,h)$, with matrix derivative $V=r(E_W+[K,N_W])$. Write $a(e)=a(\theta,e)$, let $b_h(e)$ be the alternative probability per unit trace, and put $v(e)=\partial_h b_h(e)|_{h=0}$. The square roots of $a$ and $b_h$ are norms of concatenated endpoint vectors after applying $e^{1/2}$. The positive band bounds the derivatives of the amplitudes, so $|\sqrt{b_h}-\sqrt a|\le C|h|$ uniformly in $e$.
+
+The classical Chernoff deficit at tilt $s$ is $\int\psi_s(a,b_h)\,d\mu_l$, where $\psi_s(a,b)=sa+(1-s)b-a^s b^{1-s}$ with zeroth powers taken on their supports. For $0\le s\le1$ this is nonnegative and at most $C'(\sqrt a-\sqrt b)^2$. For ratios between $1/2$ and $2$ this follows by a uniform second-order Taylor bound on the power function. Outside this range the squared difference of square roots is at least a fixed fraction of $a+b$. On $a\ge\eta>0$ the deficit per $h^2$ is $s(1-s)v(e)^2/(2a(e))+O_\eta(|h|)$ uniformly. On $a<\eta$ the scaled deficit is bounded, and $\limsup_l\mu_l\{a<\eta\}\le\mu_*\{a\le\eta\}$ tends to zero as $\eta\downarrow0$.
+
+Writing $w_z,w'_z$ for the two-edge physical endpoint vectors and their directional derivatives at the null, Cauchy–Schwarz gives $v(e)^2\le4a(e)\sum_z\|e^{1/2}w'_z\|^2$. The first-moment identity for $\mu_l$ therefore bounds $\int_{a>0}v^2/a\,d\mu_l$ by $4\sum_z\|w'_z\|^2=2 I_A(V)$. The equality uses the path log likelihood derivative, whose two Markov increments are orthogonal since the columns of $V$ sum to zero. The stationary vertex law is uniform. Taking the maximizing deficit tilt, then $l\to\infty$ followed by $\eta\downarrow0$, bounds the block Chernoff information divided by $h_l^2$ above by $2 I_A(V)/8$ in the limit superior. The deficit is uniformly $O(h_l^2)$, so taking minus log of the coefficient preserves this bound.
+
+For each measurement at fixed $h$, the composite risk is at least the equal-prior Bayes error of this particular pair. Its outcome laws are finite and i.i.d. over blocks, so its exponent is their classical Chernoff information, divided by two per physical edge. Thus the preceding upper bound applies to any sequence of POVMs along the weak subsequence, at every generic angle and every fixed $K$. The generic angles are dense on each circle and the quadratic cost is continuous in angle for every $K$. Infimizing therefore gives the full $b_E$ bound. Choosing a sequence of measurements approaching any putatively larger limit superior of $E_{\mathrm{rep}}(h)/h^2$ and applying the subsequence argument rules out that larger value. [Chernoff, classical i.i.d. exponent](https://doi.org/10.1214/aoms/1177729330)
+
+For the matching lower bound, the complete edge readout is one eligible POVM. On $n$ blocks choose an entrywise $n^{-2}$-net inside each compact matrix class. Both nets have polynomial size in $n$, and each true log likelihood differs from its nearest net likelihood by $O(1/n)$ uniformly over all legal paths, by the positive entry band. The generalized likelihood-ratio rule compares the two net maxima. Under either true matrix an error requires some opposing net point to have log likelihood at least the true one minus $O(1/n)$. The exponential-moment bound at that pair's optimizing tilt and the union bound give an exponent at least the least pairwise full-edge Chernoff information per edge. The converse follows by testing any one pair.
+
+For two stationary edges, the full-edge information per edge for $A,B=A+D$ is $I_A(D)/8+O(\|D\|_F^3)$ uniformly, by the positive-band Taylor expansion and the variance of the two score increments. A minimizing pair has $\|D\|_F=O(h)$. Indeed the same-frame trial costs $O(h^2)$, and the one-edge marginal affinity loses at least $\|D\|_F^2/(8b)$, by writing its deficit as half the sum of squared root differences of the one-edge probabilities. The two-edge affinity is no greater by Cauchy–Schwarz. Consequently the alternative null-frame orbit point lies $O(h)$ from the null point. The stabilizer of $N_W$ on the plane is $\{I,-I\}$, since its image and the image of its transpose are the two frame lines and preserving $N_W$ requires equal signs on them. It fixes $E_W$. By compactness the relative frame transformation is close to this stabilizer, and its residual angle is $O(h)$, since the commutator with the plane rotation generator has nonzero norm. The pair difference thus has the form $D=hr(E_W+[K,N_W])+O(h^2)$ for bounded $K$. Conversely, each such tangent is realized by $\exp(hK)W$ at contrast $h$. The weighted quadratic is coercive in the rotation rate since $E_W$ is Frobenius orthogonal to $[K,N_W]$ and the latter has norm proportional to the absolute rotation rate. Taking the minima using the uniform remainder gives the edge coefficient $b_E$, completing the lower bound.
+
