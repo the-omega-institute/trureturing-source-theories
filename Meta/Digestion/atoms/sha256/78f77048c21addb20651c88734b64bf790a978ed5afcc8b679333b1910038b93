@@ -1,0 +1,44 @@
+**Proposition 84.1 (Entropy matching by reflection).** Fix real $0<a<1$ and $0<h<\min(a,1-a)$. With the reference of §83, take
+
+$$
+\rho_\eta=\tfrac14(I\otimes I+aX\otimes I+\eta h X\otimes Z),
+\qquad \eta\in\{+1,-1\}.
+$$
+
+Both sources are faithful and nonproduct. They have the same spectrum, retained and environment marginals, $D(\rho_\eta\Vert\sigma)$, $\Delta>0$, $G$, binary loss $\Delta+G$, measured laws $p,q$ and ordinary returns $R,R_b$. Their errors satisfy $T(\rho_+)>T(\rho_-)$ and $\mathcal S(\rho_+)>\mathcal S(\rho_-)$ throughout the stated range. For fixed $a$ and $h\downarrow0$,
+
+$$
+\begin{aligned}
+T(\rho_+)^2/\Delta&\longrightarrow1,&
+T(\rho_-)^2/\Delta&\longrightarrow(2a^2-1)^2,\\
+\mathcal S(\rho_+)&\longrightarrow2,&
+\mathcal S(\rho_-)&\longrightarrow1+(2a^2-1)^2 .
+\end{aligned}
+\tag{84.2}
+$$
+
+Proof. The conditional source lengths in the environment $Z$ blocks are $x_e=a+\eta eh$, and the conditional reference lengths are $y_e=a+eh$, for $e=\pm1$. The lists agree as multisets and lie in $(0,1)$. The two states in each block have orthogonal Pauli axes. For
+
+$$
+f(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)]\qquad (|x|<1),
+$$
+
+the conditional source entropy trace is $f(x_e)-\log 2$. The source expectation of the conditional reference logarithm is $\tfrac12\log(1-y_e^2)-\log 2$. Since $f(y)-\tfrac12\log(1-y^2)=F(y)$, the joint entropy and loss are independent of $\eta$, with $\Delta$ as in (83.2). The common marginal pair and reference fix the likelihood, the lifted projections $\Pi_i\otimes I$, and both returns. The nonzero correlation term rules out a product for either source.
+
+In the notation of (83.4), set $z_{\eta,e}=a(1-c_e)+\eta eh$. The ordinary residual in block $e$ is $(eab I-eb Z+z_{\eta,e}X)/4$. Its eigenvalues have opposite signs because $ab<b$. Thus
+
+$$
+\|\rho_\eta-R\|_1=\tfrac12\sum_e\sqrt{b^2+z_{\eta,e}^2},
+\qquad T(\rho_\eta)=\tfrac12\sum_e|z_{\eta,e}|.
+\tag{84.3}
+$$
+
+Since $h<2a$, the factors obey $c_+<1<c_-$. Hence $a(1-c_e)$ and $eh$ have the same strict sign and $|z_{+,e}|>|z_{-,e}|$. At fixed $a$, (83.2) gives $\Delta=b^2+O(b^4)$ and the expansion in §83 gives
+
+$$
+z_{+,e}=eb+\tfrac a2b^2+O(b^3),\qquad
+z_{-,e}=e(2a^2-1)b+\tfrac a2b^2+O(b^3).
+$$
+
+These imply (84.2). At $a=1/\sqrt2$ one has $\Delta\sim4h^2$, $T(\rho_+)\sim2h$ and $T(\rho_-)\sim\sqrt2\,h^2$. The gap $G$ is fixed and positive at each fixed $a>0$, so $G/\Delta\to+\infty$.
+

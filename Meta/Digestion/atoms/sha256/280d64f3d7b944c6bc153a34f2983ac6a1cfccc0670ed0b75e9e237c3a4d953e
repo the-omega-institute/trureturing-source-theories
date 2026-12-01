@@ -1,0 +1,13 @@
+**Corollary 85.2 (Pointwise lower bound on any scalar majorant).** If $M(g)$ upper bounds $T(\rho)^2/\Delta$ on the noncommuting physical data at finite $g=G/\Delta>0$, then $M(g)\ge2$ for every real $g>0$. If the domain also includes commuting retained pairs with simple $Q$, then $M(0)\ge2$. Within the family (85.2) the pointwise supremum at each positive finite $g$ is exactly $2$.
+
+Proof. At each fixed $g=\gamma>0$, use the exact equality at finite $\varepsilon$ in Theorem 85.1, take $\varepsilon\downarrow0$ at fixed $a$, and take the supremum over $0<a<1$. For $g=0$ take the same ordered limits in (85.10) with a fixed $b>0$ and $a\downarrow0$ through $a<b$, so $2a/\operatorname{arctanh}a\to2$.
+
+For the upper bound within (85.2), concavity of the square root gives $0<m<1$ and (85.3) gives $2\Delta_0=-\log(c_+c_-)=-\log(m^2-j^2)$. The inequality $-\log x\ge1-x$ then bounds both $j^2$ and $(1-m)^2$ by $2\Delta_0$. By (85.6),
+
+$$
+T(\rho_X)^2\le\varepsilon^2+2a^2\Delta_0,\qquad
+T(\rho_Z)^2=a^2\max\{(1-m)^2,j^2\}\le 2a^2\Delta_0.
+$$
+
+The central difference of $f$ in (85.3) is at least $\varepsilon^2/2$ since $f''(x)=1/(1-x^2)\ge1$. Thus $T^2\le2\Delta$ for both sources in this family, which gives the stated supremum together with exact calibration.
+

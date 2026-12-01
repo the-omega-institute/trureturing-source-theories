@@ -2261,3 +2261,403 @@ The finite matched estimate and sharp family are from *petz-binary-commuting-fin
 The global six comparison comes from *petz-binary-commuting-output-ordinary-six-proof.txt* (SHA-256 `fef41fbbf67a3b32c44dd356f08fafd470f97a23d91b58a71c0e279b5a48490d`) and the 2026-11-30 independent secant review. The sources for §§71–74 cite the same overlap. The deterministic estimate and its sharp example are from *petz-rank-one-support-opening/binary-deterministic-endpoint-and-pinching.txt*, with related support results in §49 of this continuation. The eigenspace extension in Proposition 80.2 follows from the fidelity argument in the independent audit. [Fuchs and van de Graaf, Cryptographic Distinguishability Measures for Quantum Mechanical States](https://arxiv.org/abs/quant-ph/9712042)
 
 ## 追加锚（本行以下为增补区）
+
+## 81. The actual binary readout of a retained qubit
+
+Let $\Phi$ be a finite CPTP map, let $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and write $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$. Suppose $\operatorname{rank}Q=2$. Work on the original reference supports and use the full trace norm and natural logarithms. Let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and, for $\Delta>0$, let $\mathcal S=\|\rho-R\|_1^2/\Delta$ be the ordinary Petz score. The ordinary Petz map on $\operatorname{supp}Q$ is
+$$
+\mathcal R(Y)=\sqrt{\sigma}\,\Phi^*(Q^{-1/2}YQ^{-1/2})\,\sqrt{\sigma},
+\qquad R=\mathcal R(P).
+$$
+It preserves trace there and $\mathcal R(Q)=\sigma$. The spectral likelihood $K=Q^{-1/2}PQ^{-1/2}$ is scalar exactly when $P=Q$. In that case $R=\sigma$ and Pinsker yields $\mathcal S\le2$.
+
+For a nonscalar $K$, write $K=k_0\Pi_0+k_1\Pi_1$ with $0\le k_0<k_1$ and let $|i\rangle$ be unit vectors in the ranges of $\Pi_i$. Define
+$$
+q_i=\operatorname{Tr}Q\Pi_i,\qquad
+p_i=\operatorname{Tr}P\Pi_i,\qquad t_i=k_iq_i,\qquad
+s=|\langle0|\sqrt Q|1\rangle|^2,\qquad r=\frac{s}{q_0q_1}.
+$$
+
+**Proposition 81.1 (Radial contraction).** The actual binary channel measures $\Pi_0,\Pi_1$ after $\Phi$. If $R_b$ is its ordinary Petz return to the original input, then
+$$
+p-q=(1-r)(t-q),\qquad t_1-p_1=(k_1-k_0)s,\qquad
+R_b=\sigma+(1-r)(R-\sigma).                                      \tag{81.1}
+$$
+In particular, writing $\omega_i=\sqrt Q\,\Pi_i\sqrt Q/q_i$ and $\tau_i=\mathcal R(\omega_i)$, one has
+$$
+\begin{aligned}
+\|R-R_b\|_1 &=(k_1-k_0)s\,\|\tau_1-\tau_0\|_1\\
+ &\le r\|P-Q\|_1
+ =2(k_1-k_0)s\sqrt{1-\frac{|Q_{01}|^2}{q_0q_1}} .
+\end{aligned}                                                   \tag{81.2}
+$$
+The displacement bound is sharp at fixed $P,Q$, even among realizations with positive loss.
+
+Proof. Each $\omega_i$ is pure and $Q=\sum_i q_i\omega_i$, $P=\sum_i t_i\omega_i$. The column-stochastic matrix of the readout on these preparations is
+$$
+T=\begin{pmatrix}1-s/q_0&s/q_1\\ s/q_0&1-s/q_1\end{pmatrix}.
+$$
+It fixes $q$, sends $t$ to $p$, and acts on zero-sum vectors by $1-r$. Since $q_0+q_1=1$, $k_0q_0+k_1q_1=1$ gives $t_1-q_1=(k_1-k_0)q_0q_1$. Cayley–Hamilton gives $\sqrt Q=(Q+\sqrt{\det Q}\,I)/\sqrt{1+2\sqrt{\det Q}}$. Hence $s=|Q_{01}|^2/(1+2\sqrt{\det Q})$ and $0\le r<1$ on the rank-two support.
+
+The ordinary retained return of the readout is $\widehat P=\sum_i p_i\omega_i=Q+(1-r)(P-Q)$. The cancellations in $\mathcal R(\omega_i)$ give $\tau_i=\sqrt{\sigma}\,\Phi^*(\Pi_i)\sqrt{\sigma}/q_i$, so $R=\sum_i t_i\tau_i$ and $R_b=\sum_i p_i\tau_i=\mathcal R(\widehat P)$. This proves the radial identity and the exact displacement. Trace-norm contractivity gives $\|\tau_1-\tau_0\|_1\le\|\omega_1-\omega_0\|_1$. The squared overlap of the pure vectors defining the $\omega_i$ is $|Q_{01}|^2/(q_0q_1)$. Also $P-Q=(t_1-q_1)(\omega_1-\omega_0)$. These facts give the bound. To attain it, take a partial trace over a qubit and use $\sigma=Q\otimes\xi$, $\rho=P\otimes\xi'$ with distinct faithful environment densities. Then $\tau_i=\omega_i\otimes\xi$ and $\Delta=D(\xi'\Vert\xi)>0$.
+
+The true loss of the binary channel is $\Delta+G$. The measurement gap $G$ satisfies
+$$
+0\le G=D(P\Vert Q)-d(p\Vert q)\le B=d(t\Vert q)-d(p\Vert q).
+                                                                    \tag{81.3}
+$$
+The two inequalities are data processing for the measurement and for the preparation $i\mapsto\omega_i$, respectively. Since $q_1\le p_1\le t_1$, the derivative of $d(\,\cdot\,\Vert q)$ at $t_1$ gives $B\le(k_1-k_0)s\log(k_1/k_0)$ when $k_0>0$. At $k_0=0$ the exact formula (81.3) is finite with the convention $0\log0=0$.
+
+The same output pair can also be realized by the preparation channel $i\mapsto\omega_i$ with diagonal input laws $t,q$. Its $\tau_j$ are the posteriors with entries $q_i T_{ji}/q_j$. Stationarity and the two-state detailed balance identity give $\|\tau_1-\tau_0\|_1=2(1-r)$ in this realization.
+
+## 82. The measured gap bounds the ordinary displacement
+
+Let $\nu_0,\nu_1>0$ be the eigenvalues of $Q$ and put $L=\log(\nu_1/\nu_0)$. Decompose $W=P-Q$ into its diagonal and off-diagonal parts $W_\parallel,W_\perp$ in a $Q$ eigenbasis. For degenerate $Q$ the formula below is independent of the basis.
+
+**Theorem 82.1 (Retained measurement gap).** With $c(L)=(L/2)/\sinh(L/2)$ and $c(0)=1$, one has
+$$
+\|R-R_b\|_1^2\le r^2\|W\|_1^2
+\le r^2\|W_\parallel\|_1^2+
+    [1-(1-r)c(L)]^2\|W_\perp\|_1^2
+\le 2G.                                                         \tag{82.1}
+$$
+These inequalities hold on each supported pair, including a singular $P$ and sequences of collapsing eigenvalues.
+
+Proof. Apply Sutter–Berta–Tomamichel, Corollary 4.2, to the measurement of $\Pi_i$ on $P,Q$. The classical output densities commute, so the rotated Petz state at parameter $u$ is $Q^{iu/2}\widehat P Q^{-iu/2}$. With $\beta_0(u)=\pi/[2(\cosh(\pi u)+1)]$, the average is $\widetilde P=Q+(1-r)\mathcal U_Q(W)$, where $\mathcal U_Q(Y)=\int_{\mathbb R}\beta_0(u)Q^{iu/2}YQ^{-iu/2}\,du$. The corollary gives $G\ge D_{\mathbb M}(P\Vert\widetilde P)$. Measure the positive spectral projection of $P-\widetilde P$ and its complement. The resulting classical $\ell^1$ distance equals $\|P-\widetilde P\|_1$, so classical Pinsker gives $2G\ge\|P-\widetilde P\|_1^2$.
+
+The off-diagonal phases are $e^{\pm iLu/2}$ and have the same integral by symmetry. Changing variables first to $y=\pi u/2$ and then to $x=e^{2y}$ gives
+$$
+\begin{aligned}
+\int_{\mathbb R}\beta_0(u)e^{iLu/2}\,du
+ &=\tfrac12\int_{\mathbb R}\operatorname{sech}^2 y\,e^{iLy/\pi}\,dy\\
+ &=\int_0^\infty\frac{x^{iL/(2\pi)}}{(1+x)^2}\,dx
+ =\Gamma(1+iL/(2\pi))\Gamma(1-iL/(2\pi))
+ =c(L).
+\end{aligned}
+$$
+Thus $\mathcal U_Q$ fixes $W_\parallel$ and multiplies $W_\perp$ by $c(L)$. A traceless Hermitian qubit matrix with diagonal entries $d,-d$ and upper entry $z$ has squared trace norm $4(d^2+|z|^2)$. Apply this to $P-\widetilde P=rW_\parallel+[1-(1-r)c(L)]W_\perp$. Since $0<c(L)\le1$, (81.2) and Pinsker give (82.1). The modular average enters the entropy bound for the readout. Both $R$ and $R_b$ are ordinary Petz returns.
+
+**Corollary 82.2 (Necessary relative gap for score excess).** Let $C_b>0$ be any valid coefficient for the actual binary return, so $\|\rho-R_b\|_1^2\le C_b(\Delta+G)$. For $\Delta>0$ and $g=G/\Delta$,
+$$
+\mathcal S\le
+\left(\sqrt{C_b(1+g)}+\frac{\|R-R_b\|_1}{\sqrt\Delta}\right)^2
+\le\left(\sqrt{C_b(1+g)}+\sqrt{2g}\right)^2 .                      \tag{82.2}
+$$
+Here the effect of §§79–80 is the compression of $\Phi^*(\Pi_1)$ to $\operatorname{supp}\sigma$. At a finite interior match one can take $C_b=\min(6,2+2e^{w|\lambda|})$ with the exact mean-matching field $\lambda$ and effect diameter $w$. Proposition 80.2 gives $C_b=4$ at either feasible endpoint.
+
+For $\mathcal S>C_b$ the necessary condition is
+$$
+g\ \ge\
+\frac{(\mathcal S-C_b)^2}{
+ \big(\sqrt{C_b(\mathcal S-C_b+2)}+\sqrt{2\mathcal S}\big)^2}.
+                                                                    \tag{82.3}
+$$
+Indeed (82.2) is the triangle inequality with the binary loss $\Delta+G$. The last bound in (82.2) is strictly increasing in $g$. The value $z=\sqrt g$ at equality solves $\sqrt{\mathcal S}-\sqrt{2}\,z=\sqrt{C_b}\sqrt{1+z^2}$. Squaring and rationalizing the first positive root gives (82.3), including $C_b=2$ by continuity or the linear equation for $z$. In particular, for $\eta>0$ the global binary coefficient $6$ gives
+$$
+\mathcal S>6+\eta\quad\Longrightarrow\quad
+g>\frac{\eta^2}{(\sqrt{12+6\eta}+\sqrt{12+2\eta})^2}
+ \ \ge\ \frac{\eta^2}{16(3+\eta)}.                                \tag{82.4}
+$$
+Therefore $G=o(\Delta)$ yields $\limsup\mathcal S\le6$. An interior finite-tilt family with $\limsup w|\lambda|<\log2$ and $G=o(\Delta)$ has $\limsup\mathcal S<6$. The stronger condition $B=o(\Delta)$ suffices in each case by (81.3).
+
+## 83. Correlated two-qubit data with collapsing supports
+
+**Proposition 83.1.** There are faithful nonproduct two-qubit sources and references for an actual partial trace with $\Delta\to0$, $\lambda_{\min}(Q)\to0$ and $\lambda_{\min}(\sigma)\to0$ for which
+$$
+G\longrightarrow \tfrac32\log2,\qquad
+\frac{G}{\Delta}\longrightarrow+\infty,\qquad
+\|R-R_b\|_1\longrightarrow \frac1{\sqrt2},\qquad
+\mathcal S\longrightarrow 2.                                      \tag{83.1}
+$$
+
+Proof. Use the Pauli matrices $X,Z$. Take $0<a<1$ and $0<h<\min(a,1-a)$ and trace out the second qubit in
+$$
+\sigma=\tfrac14(I\otimes I+a Z\otimes I+h Z\otimes Z),\qquad
+\rho=\tfrac14(I\otimes I+a X\otimes I+h X\otimes Z).
+$$
+The second marginal is $I/2$ and the retained pair is $Q=(I+aZ)/2$, $P=(I+aX)/2$. The nonzero $h$ terms give correlations in both states. In the second qubit's $Z$ eigenspaces $e=\pm1$, the conditional amplitudes are $a+eh$. Each block has weight $1/2$ and the two Bloch axes are orthogonal. The logarithm of a qubit density with Pauli axis $V$ and amplitude $x$ is a scalar multiple of $I$ plus $\operatorname{arctanh}(x)V$. Thus the conditional relative entropy is $F(x)=x\operatorname{arctanh}(x)$, and
+$$
+\Delta=\tfrac12[F(a+h)+F(a-h)]-F(a),\qquad F''(x)=\frac{2}{(1-x^2)^2}.
+                                                                    \tag{83.2}
+$$
+This loss is positive by strict convexity.
+
+Set $U=1-a^2$, $H=\sqrt{1+U}$, $b=h/U$ and
+$c_e=\sqrt{(1+eh/(1+a))(1-eh/(1-a))}$. Directly $K=(I+a\sqrt U\,X-aZ)/U$, with its larger eigenspace on the Bloch axis $(\sqrt U,0,-1)/H$. Taking the expectations of its projection and using $t_1=k_1q_1$ gives
+$$
+q_1=\tfrac12(1-a/H),\qquad
+p_1=\tfrac12(1+a\sqrt U/H),\qquad
+t_1=\tfrac12(1+a/H),\qquad r=\tfrac12(1-\sqrt U).                  \tag{83.3}
+$$
+In block $e$, the original Petz return is $\sigma_e^{1/2}K\sigma_e^{1/2}$, with $\sigma_e=(I+(a+eh)Z)/4$. Its diagonal entries are $(1+eh/(1+a))/4$ and $(1-eh/(1-a))/4$, and its off-diagonal entry is $a c_e/4$. Subtracting it from $\rho_e$ gives
+$$
+(\rho-R)_e=\tfrac14[eab\,I-eb\,Z+(a+eh-a c_e)X],\qquad
+\|\rho-R\|_1=\tfrac12\sum_{e=\pm1}\sqrt{b^2+(a+eh-a c_e)^2}.         \tag{83.4}
+$$
+The eigenvalues of each error block have opposite signs since $a<1$. The measured gap is $G=F(a)-d(p\Vert q)$ and is independent of $h$. It is positive for fixed $a>0$ by (82.1), since $r>0$ and $P\ne Q$. At fixed $a$, (83.2) and (83.4) give $\Delta\sim h^2/U^2$ and $\mathcal S\to2$ as $h\downarrow0$. Since $\|\rho-\sigma\|_1=a\sqrt2$ and $\|\rho-R\|_1\to0$, (81.1) gives $\|R-R_b\|_1\to r a\sqrt2$.
+
+Now take $a=1-\varepsilon$ and $h=\varepsilon^2$ for sufficiently small positive $\varepsilon$. The smallest retained eigenvalue of either marginal is $\varepsilon/2$ and the smallest joint eigenvalue of either state is $(\varepsilon-\varepsilon^2)/4$. The central difference in (83.2) is
+$\tfrac12\int_{-h}^h(h-|u|)F''(a+u)\,du$.
+Since $h/(1-a)\to0$, $F''(a+u)/F''(a)\to1$ uniformly in this interval. Therefore $\Delta\sim b^2\sim\varepsilon^2/4$. The expansion
+$$
+c_e=\sqrt{1-2eab-U b^2}=1-eab-b^2/2+O(b^3)
+$$
+is uniform along the collapse. It gives $a+eh-a c_e=eb+O(b^2)$ and $\|\rho-R\|_1\sim\sqrt2\,b\sim\varepsilon/\sqrt2$. From (83.3), $q_1\sim\varepsilon$ and $p_1=1/2+O(\sqrt\varepsilon)$. It follows that $d(p\Vert q)=\tfrac12\log(1/\varepsilon)-\log2+o(1)$ and $F(a)=\tfrac12\log(1/\varepsilon)+\tfrac12\log2+o(1)$. Finally $r\to1/2$ and $\|R-\sigma\|_1\to\sqrt2$, proving (83.1).
+
+The family obstructs a uniform deduction of a small measured gap or a small ordinary displacement from small true loss. The unrestricted retained-reference-rank-two constant $C(2)$ remains open.
+
+## Sources for §§81–83
+
+Sections 81–83 follow §§79–80. The spectral comparison is from *petz-retained-qubit-binary-comparison-20261201/proof.txt*. The gap argument, score inversion and correlated family are from the companion *gap-proof.txt*, which credits the focused GPT-6 Pro review for those steps and records the Fourier evaluation as a subsequent calculation. The finite identities, asymptotics and threshold were independently re-derived. The retained measurement bound uses (32) and Corollary 4.2, (60)–(61), in the published arXiv version of David Sutter, Mario Berta and Marco Tomamichel, *Multivariate Trace Inequalities*, Communications in Mathematical Physics 352 (2017), 37–58. [Corollary 4.2, arXiv:1604.03023v3](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2) · [DOI](https://doi.org/10.1007/s00220-016-2778-5)
+
+## 追加锚（本行以下为增补区）
+
+## 84. Reflected correlations with identical entropy losses
+
+Let $X,Z$ denote the Pauli matrices in the computational basis. In §§84–86 the channel is the actual partial trace over the second qubit and the first qubit is retained, so $R=\sqrt{\sigma}(K\otimes I)\sqrt{\sigma}$. In all the examples $Q$ has simple spectrum and is diagonal in the $Z$ basis. On a joint Hermitian matrix $W$, use the transverse projection and the corresponding ordinary Petz error
+
+$$
+\mathcal O_Q(W)=\tfrac12[W-(Z\otimes I)W(Z\otimes I)],
+\qquad T(\rho)=\|\mathcal O_Q(\rho-R)\|_1.
+\tag{84.1}
+$$
+
+For a retained matrix the same projection uses $Z$ alone. All states below are real symmetric in the joint computational basis.
+
+**Proposition 84.1 (Entropy matching by reflection).** Fix real $0<a<1$ and $0<h<\min(a,1-a)$. With the reference of §83, take
+
+$$
+\rho_\eta=\tfrac14(I\otimes I+aX\otimes I+\eta h X\otimes Z),
+\qquad \eta\in\{+1,-1\}.
+$$
+
+Both sources are faithful and nonproduct. They have the same spectrum, retained and environment marginals, $D(\rho_\eta\Vert\sigma)$, $\Delta>0$, $G$, binary loss $\Delta+G$, measured laws $p,q$ and ordinary returns $R,R_b$. Their errors satisfy $T(\rho_+)>T(\rho_-)$ and $\mathcal S(\rho_+)>\mathcal S(\rho_-)$ throughout the stated range. For fixed $a$ and $h\downarrow0$,
+
+$$
+\begin{aligned}
+T(\rho_+)^2/\Delta&\longrightarrow1,&
+T(\rho_-)^2/\Delta&\longrightarrow(2a^2-1)^2,\\
+\mathcal S(\rho_+)&\longrightarrow2,&
+\mathcal S(\rho_-)&\longrightarrow1+(2a^2-1)^2 .
+\end{aligned}
+\tag{84.2}
+$$
+
+Proof. The conditional source lengths in the environment $Z$ blocks are $x_e=a+\eta eh$, and the conditional reference lengths are $y_e=a+eh$, for $e=\pm1$. The lists agree as multisets and lie in $(0,1)$. The two states in each block have orthogonal Pauli axes. For
+
+$$
+f(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)]\qquad (|x|<1),
+$$
+
+the conditional source entropy trace is $f(x_e)-\log 2$. The source expectation of the conditional reference logarithm is $\tfrac12\log(1-y_e^2)-\log 2$. Since $f(y)-\tfrac12\log(1-y^2)=F(y)$, the joint entropy and loss are independent of $\eta$, with $\Delta$ as in (83.2). The common marginal pair and reference fix the likelihood, the lifted projections $\Pi_i\otimes I$, and both returns. The nonzero correlation term rules out a product for either source.
+
+In the notation of (83.4), set $z_{\eta,e}=a(1-c_e)+\eta eh$. The ordinary residual in block $e$ is $(eab I-eb Z+z_{\eta,e}X)/4$. Its eigenvalues have opposite signs because $ab<b$. Thus
+
+$$
+\|\rho_\eta-R\|_1=\tfrac12\sum_e\sqrt{b^2+z_{\eta,e}^2},
+\qquad T(\rho_\eta)=\tfrac12\sum_e|z_{\eta,e}|.
+\tag{84.3}
+$$
+
+Since $h<2a$, the factors obey $c_+<1<c_-$. Hence $a(1-c_e)$ and $eh$ have the same strict sign and $|z_{+,e}|>|z_{-,e}|$. At fixed $a$, (83.2) gives $\Delta=b^2+O(b^4)$ and the expansion in §83 gives
+
+$$
+z_{+,e}=eb+\tfrac a2b^2+O(b^3),\qquad
+z_{-,e}=e(2a^2-1)b+\tfrac a2b^2+O(b^3).
+$$
+
+These imply (84.2). At $a=1/\sqrt2$ one has $\Delta\sim4h^2$, $T(\rho_+)\sim2h$ and $T(\rho_-)\sim\sqrt2\,h^2$. The gap $G$ is fixed and positive at each fixed $a>0$, so $G/\Delta\to+\infty$.
+
+## 85. Exact relative-gap calibration with unequal transverse errors
+
+**Theorem 85.1 (Exact calibration of matched scalar data).** For each real $a\in(0,1)$ and $\gamma\in[0,\infty)$, there are, for every sufficiently small real $\varepsilon>0$, a faithful nonproduct two-qubit reference and two faithful nonproduct two-qubit sources for the physical partial trace. The two sources have common marginals $P$ and $I/2$, with retained reference $Q$ of simple spectrum and environment reference $I/2$. They have the same von Neumann entropy and the same $D(\rho\Vert\sigma)$, $D(P\Vert Q)$, $p,q$, $\Delta>0$, $G$, $\Delta+G$, $R$ and $R_b$. The common ratio $G/\Delta=\gamma$ holds exactly at finite $\varepsilon$. For $\gamma>0$ the retained pair is noncommuting and the two values of $T^2/\Delta$ tend respectively to $2(1-a^2)$ and $0$ as $\varepsilon\downarrow0$. For $\gamma=0$ there is a commuting retained pair with distinct likelihood eigenvalues for which the two values tend respectively to $0$ and $2a/\operatorname{arctanh}a$. In both cases the transverse errors are different for all sufficiently small $\varepsilon$.
+
+Proof for positive gaps. Use real parameters
+
+$$
+0<a<1,\qquad 0<\varepsilon<\min\{a/2,(1-a)/4,1/4\},
+\qquad h=\varepsilon^2,\qquad 0<b\le\tfrac12.
+\tag{85.1}
+$$
+
+In the following construction $b$ is the reference Bloch amplitude. Define
+
+$$
+\begin{aligned}
+\sigma&=\tfrac14(I\otimes I+bZ\otimes I+hZ\otimes Z),\\
+\rho_X&=\tfrac14(I\otimes I+aX\otimes I+\varepsilon X\otimes X),\\
+\rho_Z&=\tfrac14(I\otimes I+aX\otimes I+\lambda Z\otimes X),\\
+f(u)&=\tfrac12[f(a+\varepsilon)+f(a-\varepsilon)],\qquad
+a<u<a+\varepsilon,\qquad \lambda=\sqrt{u^2-a^2}.
+\end{aligned}
+\tag{85.2}
+$$
+
+Here $f$ is from §84. Its strict convexity and its strict increase on $(0,1)$ give the unique real $u$ in the indicated interval and $\lambda>0$. In the environment $X$ basis the two conditional source lengths are $a\pm\varepsilon$ for $\rho_X$ and $u,u$ for $\rho_Z$. The least source eigenvalue is at least $(1-a-\varepsilon)/4$ and the least reference eigenvalue is at least $7/64$, using $b\le1/2$ and $h<1/16$. The partial traces give $P=(I+aX)/2$, $Q=(I+bZ)/2$ and the common environment marginal $I/2$. The correlation coefficients $h,\varepsilon,\lambda$ are all nonzero. For $b>0$, $[P,Q]\ne0$.
+
+The conditional lengths and (85.2) give equal joint entropies. The perturbations in the sources are off-diagonal in the environment $Z$ basis, so each has the same expectation of $\log\sigma$ as $\rho_0=P\otimes I/2$. The weights of $\rho_0$ in the joint $Z$ basis are all $1/4$. Writing $\Delta_0=D(\rho_0\Vert\sigma)-D(P\Vert Q)$ gives
+
+$$
+\begin{aligned}
+\Delta_0&=-\tfrac14\sum_{s=\pm1}\log\left(1-\frac{h^2}{(1+s b)^2}\right),\\
+\Delta&=\Delta_0+\tfrac12[f(a+\varepsilon)+f(a-\varepsilon)]-f(a)>0.
+\end{aligned}
+\tag{85.3}
+$$
+
+The strict inequality follows from strict convexity. Matching $P$ and $\sigma$ fixes the measurement and the two Petz returns. At fixed $a$, uniformly for $0\le b\le 1/2$,
+
+$$
+d_a=\frac{1}{2(1-a^2)},\qquad
+\Delta=d_a\varepsilon^2+O(\varepsilon^4),\qquad
+\lambda^2=\frac{a}{(1-a^2)\operatorname{arctanh}a}\,\varepsilon^2+O(\varepsilon^4).
+\tag{85.4}
+$$
+
+Indeed $\Delta_0=O(h^2)$ and the central difference of $f$ is $d_a\varepsilon^2+O(\varepsilon^4)$. Inversion at $f'(a)=\operatorname{arctanh}a>0$ yields $u-a=d_a\varepsilon^2/f'(a)+O(\varepsilon^4)$.
+
+Put $U=1-b^2$ and $c_e=(1-2ebh/U-h^2/U)^{1/2}$, for $e=\pm1$. The physical ordinary return in environment block $e$ is
+
+$$
+R_e=\tfrac14[(1-ebh/U)I+(eh/U)Z+a c_e X].
+\tag{85.5}
+$$
+
+The $Z$-diagonal entries of the reference in this block are $(1+s b+s e h)/4$. In the sandwich with $K$, their factors are $1/(1+s b)$ and the off-diagonal of $K$ is $a/\sqrt U$. This gives (85.5) and $\|\rho_0-R\|_1=O(h)$. Write $m=(c_++c_-)/2$ and $j=(c_+-c_-)/2$. With $C=\operatorname{diag}(c_+,c_-)$ on the environment, the transverse residuals are $X\otimes[\varepsilon X+a(I-C)]/4$ and $aX\otimes(I-C)/4$, respectively. The first environment matrix has opposite-sign eigenvalues, since
+
+$$
+a\max_e|1-c_e|
+ \le \max_e\frac{|2ebh+h^2|}{U(1+c_e)}
+ \le \tfrac{17}{12}h<\varepsilon .
+$$
+
+Consequently the exact transverse norms over the full range (85.1) are
+
+$$
+T(\rho_X)=\sqrt{\varepsilon^2+a^2j^2},\qquad
+T(\rho_Z)=\tfrac a2(|1-c_+|+|1-c_-|).
+\tag{85.6}
+$$
+
+The full norms are $\varepsilon+O(h)$ and $\lambda+O(h)$ by the tensor Pauli norms and (85.5). Uniformly for admissible $b$ at fixed $a$, (85.4)–(85.6) give
+
+$$
+\begin{aligned}
+T(\rho_X)^2/\Delta&\longrightarrow 2(1-a^2),&
+T(\rho_Z)^2/\Delta&\longrightarrow 0,\\
+\mathcal S(\rho_X)&\longrightarrow 2(1-a^2),&
+\mathcal S(\rho_Z)&\longrightarrow 2a/\operatorname{arctanh}a .
+\end{aligned}
+\tag{85.7}
+$$
+
+The full-score limits differ strictly since $\operatorname{arctanh}a<a/(1-a^2)$.
+
+For the actual gap let $H=\sqrt{a^2U+b^2}$. The likelihood and its exact probabilities, labeling the larger eigenvalue by $1$, are
+
+$$
+K=\frac{I+a\sqrt U\, X-bZ}{U},\qquad
+p_1=\tfrac12(1+a^2\sqrt U/H),\qquad q_1=\tfrac12(1-b^2/H),
+\qquad
+G=f(a)-\tfrac12\log U-d(p\Vert q).
+\tag{85.8}
+$$
+
+The Bloch axis of the larger eigenvalue is $(a\sqrt U,0,-b)/H$, which gives the probabilities by taking expectations. For $b>0$, $[K,Q]\ne0$, so $r>0$ by the formula for $s$ in §81. Thus $G>0$ by Theorem 82.1. As $b\downarrow0$ at fixed $a$, the biases $x=2p_1-1$ and $y=2q_1-1$ are $a-b^2/(2a)+O(b^4)$ and $-b^2/a+O(b^4)$. Substitution into $d(p\Vert q)=f(x)-\tfrac12\log(1-y^2)-x\operatorname{arctanh}y$ gives
+
+$$
+G=c_a b^2+O(b^4),\qquad
+c_a=\tfrac12(\operatorname{arctanh}a/a-1)>0,\qquad
+A(a)=c_a/d_a=(1-a^2)(\operatorname{arctanh}a/a-1).
+\tag{85.9}
+$$
+
+Combining (85.4) and (85.9) gives $G/\Delta=A(a)(b/\varepsilon)^2[1+O(b^2+\varepsilon^2)]$. For real $\gamma>0$ set $b_*=\varepsilon\sqrt{\gamma/A(a)}$. For every sufficiently small $\varepsilon$ the points $b_*/2$ and $2b_*$ lie in $(0,1/2]$. The exact ratio at the first is below $\gamma$, and at the second is above $\gamma$, by the relative error just proved. The function is continuous in $b$ by (85.3) and (85.8). An interior point of the bracket realizes $G/\Delta=\gamma$ exactly and satisfies $b=b_*[1+O(\varepsilon^2)]$ for fixed $\gamma$. The same bracketing works for a positive target $\gamma(\varepsilon)$ with $\varepsilon^2\gamma(\varepsilon)\to0$, since the relative errors at the bracket endpoints are $O(\varepsilon^2(1+\gamma(\varepsilon)))$.
+
+The root is unique in a fixed sufficiently small interval of $b$ at fixed $a$ and sufficiently small $\varepsilon$. In $y=b^2$, the analytic gap has $\partial_y G(0)=c_a>0$, and (85.3) gives $\partial_y\Delta=O(\varepsilon^4)$ uniformly near $y=0$ because the two logarithmic terms sum to an even analytic function of $b$ with a factor $h^2$. Thus $\Delta\,\partial_yG-G\,\partial_y\Delta>0$ on a sufficiently small fixed interval by (85.4). At each fixed $\varepsilon$, the ratio extends continuously to $b=0$ and is bounded on $[0,1/2]$. Taking $b>0$ fixed while $\varepsilon\downarrow0$ gives $G/\Delta\to+\infty$. Taking $b=\varepsilon^5$ gives $G/\Delta\sim A(a)\varepsilon^8$ through noncommuting pairs.
+
+Proof at zero. Keep the parameter range (85.1), fix $b$ with $0<b\le1/2$ and $b\ne a$, and keep the reference and the defining equation for $\lambda$ in (85.2). Use
+
+$$
+\rho_\parallel=\tfrac14(I\otimes I+aZ\otimes I+\varepsilon Z\otimes X),\qquad
+\rho_\perp=\tfrac14(I\otimes I+aZ\otimes I+\lambda X\otimes X).
+\tag{85.10}
+$$
+
+The conditional lengths and the support bounds persist. The two sources give $P=(I+aZ)/2$, and $K$ is diagonal with distinct entries $(1\pm a)/(1\pm b)$. The actual spectral readout preserves $D(P\Vert Q)$, so $G=0$. Conversely, on the nonscalar likelihood data of §81, a noncommuting pair gives $r>0$ and therefore $G>0$ by Theorem 82.1. The joint entropies match by the conditional lengths and the expectations of $\log\sigma$ agree by the same block argument. The common loss is
+
+$$
+\Delta=
+\tfrac12[f(a+\varepsilon)+f(a-\varepsilon)]-f(a)
+-\tfrac14\sum_{s=\pm1}(1+s a)
+ \log\left(1-\frac{h^2}{(1+s b)^2}\right)
+=d_a\varepsilon^2+O(\varepsilon^4)>0.
+\tag{85.11}
+$$
+
+Here $(1+s a)/4$ is the weight of $P\otimes I/2$ at either environment label with retained $Z$ sign $s$. The ordinary return is diagonal in the joint $Z$ basis, so $T(\rho_\parallel)=0$ and $T(\rho_\perp)=\lambda$. Equation (85.4) for $\lambda$ proves the asserted limits.
+
+**Corollary 85.2 (Pointwise lower bound on any scalar majorant).** If $M(g)$ upper bounds $T(\rho)^2/\Delta$ on the noncommuting physical data at finite $g=G/\Delta>0$, then $M(g)\ge2$ for every real $g>0$. If the domain also includes commuting retained pairs with simple $Q$, then $M(0)\ge2$. Within the family (85.2) the pointwise supremum at each positive finite $g$ is exactly $2$.
+
+Proof. At each fixed $g=\gamma>0$, use the exact equality at finite $\varepsilon$ in Theorem 85.1, take $\varepsilon\downarrow0$ at fixed $a$, and take the supremum over $0<a<1$. For $g=0$ take the same ordered limits in (85.10) with a fixed $b>0$ and $a\downarrow0$ through $a<b$, so $2a/\operatorname{arctanh}a\to2$.
+
+For the upper bound within (85.2), concavity of the square root gives $0<m<1$ and (85.3) gives $2\Delta_0=-\log(c_+c_-)=-\log(m^2-j^2)$. The inequality $-\log x\ge1-x$ then bounds both $j^2$ and $(1-m)^2$ by $2\Delta_0$. By (85.6),
+
+$$
+T(\rho_X)^2\le\varepsilon^2+2a^2\Delta_0,\qquad
+T(\rho_Z)^2=a^2\max\{(1-m)^2,j^2\}\le 2a^2\Delta_0.
+$$
+
+The central difference of $f$ in (85.3) is at least $\varepsilon^2/2$ since $f''(x)=1/(1-x^2)\ge1$. Thus $T^2\le2\Delta$ for both sources in this family, which gives the stated supremum together with exact calibration.
+
+**Proposition 85.3 (Approach to zero at fixed simple reference).** For the permitted parameters of (85.10) with fixed $a,b$ and $a\ne b$, there are noncommuting retained pairs with this same $Q$ and the same scalar matching between their two sources, for which $G/\Delta>0$ tends to zero. Their normalized transverse limits are $0$ and $2a/\operatorname{arctanh}a$.
+
+Proof. Put $\theta=\varepsilon^2$. In (85.10) replace the common retained axis and the parallel correlation axis by $\cos(\theta)Z+\sin(\theta)X$, and the perpendicular correlation axis by $\cos(\theta)X-\sin(\theta)Z$. The conditional lengths stay fixed and (85.11) holds with weights $1+s a\cos(\theta)$, so $\Delta=d_a\varepsilon^2+O(\varepsilon^4)$. The likelihood is simple near $\theta=0$, and $G$ is analytic and even there by conjugation by $Z$ on the retained qubit. As $G(0)=0$, it follows that $G=O(\theta^2)$. For small $\theta>0$, $[K,Q]\ne0$ and Theorem 82.1 gives strict positivity. In the transverse ordinary residual, the contribution from $\rho_0-R$ is $a\sin(\theta)X\otimes(I-C)/4$ with norm $O(h|\sin\theta|)$. The projected correlations are $\varepsilon\sin(\theta)X\otimes X/4$ and $\lambda\cos(\theta)X\otimes X/4$. These identities give the normalized limits.
+
+## 86. Small scalar surpluses and the retained round trip
+
+**Proposition 86.1 (Separation from measurement and Gibbs surpluses).** In (85.2) take $b=\varepsilon^5$ with fixed $a\in(0,1)$ and the range (85.1). Let $\ell(P)$ be the infimum of the original loss at the specified retained $P$ as in §75. Let $\ell_b$ be the infimum of the binary loss $D(\xi\Vert\sigma)-d(p\Vert q)$ over densities $\xi$ with $\operatorname{Tr}[\xi(\Pi_1\otimes I)]=p_1$. Then $G,B,\ell(P),\ell_b$ are all $o(\Delta)$, while $T(\rho_X)^2/\Delta\to2(1-a^2)$. The common transverse error after tracing the ordinary return back to the retained qubit obeys
+
+$$
+\|\mathcal O_Q(P-\Phi R)\|_1
+ = a\left(1-\frac{c_++c_-}{2}\right)
+ = \frac{a h^2}{2(1-b^2)^2}+O(h^4).
+\tag{86.1}
+$$
+
+Along this path $G/\|\mathcal O_Q(P-\Phi R)\|_1^2\to0$ and $\|R-R_b\|_1\sim a b^2/2$.
+
+Proof. Equations (85.4) and (85.9) give $G/\Delta\sim A(a)\varepsilon^8$. In the $K$ basis the square root of $Q$ differs from $I/\sqrt2$ by $O(b)$ in operator norm, so $s=O(b^2)$. The two eigenvalues of $K$ tend to $1\pm a$, hence (81.3) and its tangent bound give $B=O(b^2)$. Data processing and the admissible trial $\rho_0=P\otimes I/2$ in the two minimizations give
+
+$$
+0\le\ell(P)\le\Delta_0,\qquad 0\le\ell_b\le\Delta_0+G .
+$$
+
+Both upper bounds are $O(\varepsilon^4)$ by (85.3) and (85.9). Equation (85.7) supplies the transverse limit.
+
+Summing (85.5) over environment blocks gives $\Phi R=(I+a m X)/2$. The mean of the two square-root arguments is $1-h^2/U$, so $m<1$. Its even Taylor expansion in $h$ gives $m=1-h^2/(2U^2)+O(h^4)$, uniformly for $0\le b\le 1/2$. This yields (86.1) and
+
+$$
+\frac{G}{\|\mathcal O_Q(P-\Phi R)\|_1^2}
+ \sim \frac{2(\operatorname{arctanh}a/a-1)}{a^2}\,\varepsilon^2.
+$$
+
+In the $K$ basis $|Q_{01}|^2=a^2b^2U/(4H^2)$ and $q_0q_1=U(a^2+b^2)/(4H^2)$, by (85.8). With the square-root formula in §81 this gives
+
+$$
+r=\frac{a^2b^2}{(1+\sqrt U)(a^2+b^2)}\sim b^2/2 .
+$$
+
+Since $\|R-\sigma\|_1\to a$, (81.1) gives the claimed ordinary-to-binary displacement. Theorem 82.1 bounds this displacement by the true gap. Equations (85.7) and (86.1) concern the separate errors from the source to its ordinary return and from the retained source to the marginal of that return.
+
+## Sources and scope for §§81–86
+
+This batch follows §§79–80 of the pinned Continuation I. The binary estimates in Corollary 82.2 use the compressed physical effect of §§79–80, including Proposition 80.2 for either feasible endpoint. The marginal optimizer in §86 uses the setting of Theorem 75.1. [Theory #154](https://github.com/the-omega-institute/trureturing-source-theories/pull/154) · [Pinned continuation at be1c4914c1a413a50195adbbd5c0a5f7cee726c0](https://github.com/the-omega-institute/trureturing-source-theories/blob/be1c4914c1a413a50195adbbd5c0a5f7cee726c0/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md)
+
+Sections 81–83 use *petz-retained-qubit-binary-comparison-20261201/proof.txt* (SHA-256 `367ce2d9d307a19696e8205ec920b34fef196c3c33a2f50b5b74aab089118d07`) and its companion *gap-proof.txt* (SHA-256 `df8d8913a22caca916430a99f799b51126a4b66542ee774256a3194f6d4c3a26`). Both were independently re-derived in *petz-retained-qubit-gap-audit-20261201/audit.txt* (SHA-256 `3f1458adc6bcaebdb7ca2ac8cb72f86a39751e8748a47ca07ed617b9287886ef`). The focused GPT-6 Pro broker review recorded in *oracle-review.txt*, task `8c7a065a-84f6-4e97-bb19-0b36668433d1`, proposed the relative-gap argument, score inversion and correlated collapse example. The evaluation of the modular Fourier weight and its longitudinal and transverse bound were subsequent calculations in *gap-proof.txt*. The external bound is David Sutter, Mario Berta and Marco Tomamichel, *Multivariate Trace Inequalities*, Communications in Mathematical Physics 352 (2017), 37–58, published arXiv v3, equation (32) and Corollary 4.2, equations (60)–(61). [Kernel, equation (32)](https://arxiv.org/html/1604.03023v3#S3.E32) · [Corollary 4.2](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2) · [DOI](https://doi.org/10.1007/s00220-016-2778-5)
+
+Sections 84–86 use *petz-retained-qubit-binary-comparison-20261201/next-proof.txt* (SHA-256 `574e01aeabc5a6cbf2abbbbf1d99538e3122586b781c392716c8a99b3f4e7145`) and its independent *next-audit.txt* (SHA-256 `716c642ffcbc5fc0fad35f526453e3a767edcb337e482443bba2a18231292f35`). The audit supplies the uniform opposite-sign estimate in (85.6), the exact-zero construction and fixed-reference approach, and the family upper bound in Corollary 85.2. The analytic proofs give exact matching and calibration. The independent matrix replays check the examples numerically. The later calculations use the existing gap comparison as an antecedent, with the broker contribution confined to the results credited above.
+
+**Outstanding.** The unrestricted retained-reference-rank-two constant $C(2)$ remains open, including the proposed bound $C(2)\le6$ for the full source-to-ordinary-return score. Corollary 82.2 controls the small relative-gap regime, and the collapsing family of §83 can have $G/\Delta\to+\infty$ with score tending to $2$. The coefficient $2$ in the pointwise supremum of Corollary 85.2 is for the transverse error within (85.2). On the unrestricted class the construction gives the necessary lower bound on a proposed scalar majorant.
+
+## 追加锚（本行以下为增补区）

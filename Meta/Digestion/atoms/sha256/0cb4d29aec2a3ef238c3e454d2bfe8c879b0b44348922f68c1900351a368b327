@@ -1,0 +1,4 @@
+## 82. The measured gap bounds the ordinary displacement
+
+Let $\nu_0,\nu_1>0$ be the eigenvalues of $Q$ and put $L=\log(\nu_1/\nu_0)$. Decompose $W=P-Q$ into its diagonal and off-diagonal parts $W_\parallel,W_\perp$ in a $Q$ eigenbasis. For degenerate $Q$ the formula below is independent of the basis.
+

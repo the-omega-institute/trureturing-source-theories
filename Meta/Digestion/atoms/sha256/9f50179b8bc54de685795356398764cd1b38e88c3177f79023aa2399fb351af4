@@ -1,0 +1,44 @@
+**Proposition 83.1.** There are faithful nonproduct two-qubit sources and references for an actual partial trace with $\Delta\to0$, $\lambda_{\min}(Q)\to0$ and $\lambda_{\min}(\sigma)\to0$ for which
+$$
+G\longrightarrow \tfrac32\log2,\qquad
+\frac{G}{\Delta}\longrightarrow+\infty,\qquad
+\|R-R_b\|_1\longrightarrow \frac1{\sqrt2},\qquad
+\mathcal S\longrightarrow 2.                                      \tag{83.1}
+$$
+
+Proof. Use the Pauli matrices $X,Z$. Take $0<a<1$ and $0<h<\min(a,1-a)$ and trace out the second qubit in
+$$
+\sigma=\tfrac14(I\otimes I+a Z\otimes I+h Z\otimes Z),\qquad
+\rho=\tfrac14(I\otimes I+a X\otimes I+h X\otimes Z).
+$$
+The second marginal is $I/2$ and the retained pair is $Q=(I+aZ)/2$, $P=(I+aX)/2$. The nonzero $h$ terms give correlations in both states. In the second qubit's $Z$ eigenspaces $e=\pm1$, the conditional amplitudes are $a+eh$. Each block has weight $1/2$ and the two Bloch axes are orthogonal. The logarithm of a qubit density with Pauli axis $V$ and amplitude $x$ is a scalar multiple of $I$ plus $\operatorname{arctanh}(x)V$. Thus the conditional relative entropy is $F(x)=x\operatorname{arctanh}(x)$, and
+$$
+\Delta=\tfrac12[F(a+h)+F(a-h)]-F(a),\qquad F''(x)=\frac{2}{(1-x^2)^2}.
+                                                                    \tag{83.2}
+$$
+This loss is positive by strict convexity.
+
+Set $U=1-a^2$, $H=\sqrt{1+U}$, $b=h/U$ and
+$c_e=\sqrt{(1+eh/(1+a))(1-eh/(1-a))}$. Directly $K=(I+a\sqrt U\,X-aZ)/U$, with its larger eigenspace on the Bloch axis $(\sqrt U,0,-1)/H$. Taking the expectations of its projection and using $t_1=k_1q_1$ gives
+$$
+q_1=\tfrac12(1-a/H),\qquad
+p_1=\tfrac12(1+a\sqrt U/H),\qquad
+t_1=\tfrac12(1+a/H),\qquad r=\tfrac12(1-\sqrt U).                  \tag{83.3}
+$$
+In block $e$, the original Petz return is $\sigma_e^{1/2}K\sigma_e^{1/2}$, with $\sigma_e=(I+(a+eh)Z)/4$. Its diagonal entries are $(1+eh/(1+a))/4$ and $(1-eh/(1-a))/4$, and its off-diagonal entry is $a c_e/4$. Subtracting it from $\rho_e$ gives
+$$
+(\rho-R)_e=\tfrac14[eab\,I-eb\,Z+(a+eh-a c_e)X],\qquad
+\|\rho-R\|_1=\tfrac12\sum_{e=\pm1}\sqrt{b^2+(a+eh-a c_e)^2}.         \tag{83.4}
+$$
+The eigenvalues of each error block have opposite signs since $a<1$. The measured gap is $G=F(a)-d(p\Vert q)$ and is independent of $h$. It is positive for fixed $a>0$ by (82.1), since $r>0$ and $P\ne Q$. At fixed $a$, (83.2) and (83.4) give $\Delta\sim h^2/U^2$ and $\mathcal S\to2$ as $h\downarrow0$. Since $\|\rho-\sigma\|_1=a\sqrt2$ and $\|\rho-R\|_1\to0$, (81.1) gives $\|R-R_b\|_1\to r a\sqrt2$.
+
+Now take $a=1-\varepsilon$ and $h=\varepsilon^2$ for sufficiently small positive $\varepsilon$. The smallest retained eigenvalue of either marginal is $\varepsilon/2$ and the smallest joint eigenvalue of either state is $(\varepsilon-\varepsilon^2)/4$. The central difference in (83.2) is
+$\tfrac12\int_{-h}^h(h-|u|)F''(a+u)\,du$.
+Since $h/(1-a)\to0$, $F''(a+u)/F''(a)\to1$ uniformly in this interval. Therefore $\Delta\sim b^2\sim\varepsilon^2/4$. The expansion
+$$
+c_e=\sqrt{1-2eab-U b^2}=1-eab-b^2/2+O(b^3)
+$$
+is uniform along the collapse. It gives $a+eh-a c_e=eb+O(b^2)$ and $\|\rho-R\|_1\sim\sqrt2\,b\sim\varepsilon/\sqrt2$. From (83.3), $q_1\sim\varepsilon$ and $p_1=1/2+O(\sqrt\varepsilon)$. It follows that $d(p\Vert q)=\tfrac12\log(1/\varepsilon)-\log2+o(1)$ and $F(a)=\tfrac12\log(1/\varepsilon)+\tfrac12\log2+o(1)$. Finally $r\to1/2$ and $\|R-\sigma\|_1\to\sqrt2$, proving (83.1).
+
+The family obstructs a uniform deduction of a small measured gap or a small ordinary displacement from small true loss. The unrestricted retained-reference-rank-two constant $C(2)$ remains open.
+

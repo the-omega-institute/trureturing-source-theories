@@ -1,0 +1,4 @@
+## Sources for §§81–83
+
+Sections 81–83 follow §§79–80. The spectral comparison is from *petz-retained-qubit-binary-comparison-20261201/proof.txt*. The gap argument, score inversion and correlated family are from the companion *gap-proof.txt*, which credits the focused GPT-6 Pro review for those steps and records the Fourier evaluation as a subsequent calculation. The finite identities, asymptotics and threshold were independently re-derived. The retained measurement bound uses (32) and Corollary 4.2, (60)–(61), in the published arXiv version of David Sutter, Mario Berta and Marco Tomamichel, *Multivariate Trace Inequalities*, Communications in Mathematical Physics 352 (2017), 37–58. [Corollary 4.2, arXiv:1604.03023v3](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2) · [DOI](https://doi.org/10.1007/s00220-016-2778-5)
+

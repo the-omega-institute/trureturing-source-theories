@@ -1,0 +1,23 @@
+**Corollary 82.2 (Necessary relative gap for score excess).** Let $C_b>0$ be any valid coefficient for the actual binary return, so $\|\rho-R_b\|_1^2\le C_b(\Delta+G)$. For $\Delta>0$ and $g=G/\Delta$,
+$$
+\mathcal S\le
+\left(\sqrt{C_b(1+g)}+\frac{\|R-R_b\|_1}{\sqrt\Delta}\right)^2
+\le\left(\sqrt{C_b(1+g)}+\sqrt{2g}\right)^2 .                      \tag{82.2}
+$$
+Here the effect of §§79–80 is the compression of $\Phi^*(\Pi_1)$ to $\operatorname{supp}\sigma$. At a finite interior match one can take $C_b=\min(6,2+2e^{w|\lambda|})$ with the exact mean-matching field $\lambda$ and effect diameter $w$. Proposition 80.2 gives $C_b=4$ at either feasible endpoint.
+
+For $\mathcal S>C_b$ the necessary condition is
+$$
+g\ \ge\
+\frac{(\mathcal S-C_b)^2}{
+ \big(\sqrt{C_b(\mathcal S-C_b+2)}+\sqrt{2\mathcal S}\big)^2}.
+                                                                    \tag{82.3}
+$$
+Indeed (82.2) is the triangle inequality with the binary loss $\Delta+G$. The last bound in (82.2) is strictly increasing in $g$. The value $z=\sqrt g$ at equality solves $\sqrt{\mathcal S}-\sqrt{2}\,z=\sqrt{C_b}\sqrt{1+z^2}$. Squaring and rationalizing the first positive root gives (82.3), including $C_b=2$ by continuity or the linear equation for $z$. In particular, for $\eta>0$ the global binary coefficient $6$ gives
+$$
+\mathcal S>6+\eta\quad\Longrightarrow\quad
+g>\frac{\eta^2}{(\sqrt{12+6\eta}+\sqrt{12+2\eta})^2}
+ \ \ge\ \frac{\eta^2}{16(3+\eta)}.                                \tag{82.4}
+$$
+Therefore $G=o(\Delta)$ yields $\limsup\mathcal S\le6$. An interior finite-tilt family with $\limsup w|\lambda|<\log2$ and $G=o(\Delta)$ has $\limsup\mathcal S<6$. The stronger condition $B=o(\Delta)$ suffices in each case by (81.3).
+
