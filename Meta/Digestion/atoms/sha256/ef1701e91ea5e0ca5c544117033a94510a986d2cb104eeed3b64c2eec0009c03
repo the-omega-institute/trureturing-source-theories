@@ -1,0 +1,57 @@
+**Theorem 11.1 (Singleton exponent and finite-sample converse).** For either choice of $\mathcal B_h$, define the one-edge composite Chernoff cost
+
+$$
+c_1(h)=\min_{A\in\mathcal A,\ B\in\mathcal B_h}
+  \left[-\min_{0\le s\le1}\log\sum_{i,j}
+       (A_{ij}/3)^s(B_{ij}/3)^{1-s}\right].
+$$
+
+There is a constant $C$ uniform over all schedules and $0<h\le1$ such that
+
+$$
+\frac{n}{T}c_1(h)-C\frac{\log(n+2)}{T}
+\le E_E(T,h)\le E_Q(T,h)
+\le\frac{n}{T}c_1(h)+C\frac{h^2L+h\sqrt n+1}{T}. \tag{11.1}
+$$
+
+In particular,
+
+$$
+0\le E_Q(T,h)-E_E(T,h)
+\le C'\left(h^2\frac{W_2}{T}+\frac{h}{\sqrt T}+\frac{\log(T+1)}{T}\right). \tag{11.2}
+$$
+
+If $W_2/T\to0$ and $h$ is fixed, both exponents converge to $c_1(h)$ for every $0<h\le1$. Also $c_1(h)=b_Eh^2+O(h^3)$ as $h\downarrow0$. In a joint limit with $W_2/T\to0$, $h\downarrow0$ and $\log(T+1)=o(Th^2)$, both exponents divided by $h^2$ converge to $b_E$. When $W_2=0$ the exact identity $R_Q(T,h)=R_E(T,h)$ holds for every $T$ and contrast.
+
+**Proof.** The one-edge density in §1 is diagonal with probabilities $M_{ij}/3$. The $n$ true singleton blocks give independent identical draws of this law and are independent of the remaining physical blocks under each parameter. When all blocks are true singletons, every collective POVM outcome law is the stochastic postprocessing of the common edge-basis record given by the diagonal entries of the effects. These entries are nonnegative and sum to one at each basis record. This proves exact equality of the risks.
+
+For a general schedule fix a pair and write $p_x,q_x$ for its singleton product probabilities. Let $e_1(n)$ be the pair's optimal equal-prior error on that product, and $e_L$ its optimal equal-prior collective error on the remaining blocks. Pinch any binary effect in the singleton basis. This preserves both testing probabilities because the supplied densities are block diagonal in that basis. Given singleton record $x$, write $u_x,v_x$ for the two errors of the resulting effect on the remaining states. Then $p_xu_x+q_xv_x\ge\min(p_x,q_x)(u_x+v_x)\ge2\min(p_x,q_x)e_L$. Dividing by two and summing shows that
+
+$$
+e_Q(A,B;T)\ge 2e_1(n)e_L . \tag{11.3}
+$$
+
+This comparison allows the collective effect on the other blocks to depend on the entire singleton record.
+
+Compactness and strict positivity give a minimizing pair for $c_1(h)$ at each $h$. This pair has $\|A-B\|_F\le Ch$ uniformly for $0<h\le1$. Indeed its one-edge half-tilt cost is at least $\|A-B\|_F^2/(24b)$ by the column deficit at input $\pi$ and $-\log t\ge1-t$. A same-frame trial $B=M(\alpha,h)$ has optimized cost at most $Ch^2$ by Taylor's formula on the positive band uniformly in $s$. The trial's linear term in the affinity sums to zero since $B-A=hV_\alpha$ has zero column sums. The affinity is at least $3a$, which gives the same quadratic upper bound for the negative log throughout $0<h\le1$. For the minimizing pair the singleton log likelihood increments are bounded by $Ch$. Their tilted law is a product and the variance of the sum is at most $Cnh^2$. Apply (9.3) with optimized cost $n c_1(h)$ to obtain
+
+$$
+e_1(n)\ge\tfrac38\exp[-n c_1(h)-Ch\sqrt n].
+$$
+
+This includes $n=0$ with $e_1(0)=1/2$.
+
+For the remaining physical states, the root fidelity in a true block is the sum of the overlaps of the unnormalized endpoint amplitudes. Indeed the common endpoint sectors are orthogonal, and in a rank-one sector with amplitudes $v_A,v_B$ the trace of $\sqrt{\sqrt{\rho_A}\rho_B\sqrt{\rho_A}}$ is $|\langle v_A,v_B\rangle|$. The coordinates are positive on legal paths. By §1 the sum in a block of length $\ell$ is $\mathbf1^TK_{1/2}^{\ell}\pi$. Multiplicativity gives root fidelity
+
+$$
+F=\prod_{b:\ell_b\ge2}\mathbf1^TK_{1/2}^{\ell_b}\pi .
+$$
+
+The Fuchs–van de Graaf bound on trace distance gives equal-prior error $e_L\ge(1-\sqrt{1-F^2})/2\ge F^2/4$, including $F=1$.
+
+Each column of $K_{1/2}$ loses at most $\|A-B\|_F^2/(8a)$ by the squared-root difference formula and the lower entry bound. Each column sum lies in $[3a,1]$, as does every normalized mass multiplier, which is a convex combination of these column sums. On this interval $-\log t\le(1-t)/(3a)$. Summing over the $L$ physical edges gives $-\log F\le CL\|A-B\|_F^2$. For the minimizing pair, $e_L\ge\frac14\exp[-CLh^2]$, also valid for the empty remainder. Equation (11.3) and the composite risk's lower bound by the equal-prior error of this pair give the upper bound on $E_Q$ in (11.1).
+
+For the lower bound on $E_E$ use only the true singleton observations. Their likelihood is positive with log derivatives bounded by $Cn$. Apply the likelihood comparison of §9 with $N=n$ and use each pair's optimizing tilt in its Markov bound. Its cost on $n$ draws is at least $n c_1(h)$. This gives the lower bound, which is valid for $n=0$ by random guessing. The middle inequality holds because edge readout is an allowed collective protocol. Equation (11.2) follows from $L\le3W_2$ and $n\le T$.
+
+For the expansion of $c_1$, its minimizing pair is in the bounded local range of §9 as $h\downarrow0$. The $T=1$ case of (9.2) at half tilt and $I_A(U)\ge8b_E$ give $c_1(h)\ge b_Eh^2-O(h^3)$. The minimizing tangent pair of Theorem 9.1 with $\delta=h$ gives $c_1(h)\le b_Eh^2+O(h^3)$ by (9.2) uniformly in $s$ and $\max_s c_s=1/8$. At fixed $h$, (11.1) gives the full limit since $L/T\to0$ and $n/T\to1$. In the joint regime, the remainder terms in (11.1) divided by $h^2$ vanish by $L/T\to0$, $h\sqrt T\to\infty$ and $\log(T+1)=o(Th^2)$.
+

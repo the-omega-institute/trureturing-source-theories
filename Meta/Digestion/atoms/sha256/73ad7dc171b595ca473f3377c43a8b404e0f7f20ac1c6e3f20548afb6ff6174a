@@ -1,0 +1,13 @@
+## 9. Complete edge readout under deterministic segmentation
+
+Use the stationary physical states of §1 and the two orientation circles of §5. The null is $\mathcal A=\{A_\alpha\}$ with $A_\alpha=M(\alpha,0)$. Write $\mathcal B_h$ for either $\{M(\beta,h)\}$ or $\{M(\beta,\delta):h\le\delta\le1\}$, with the frame ranging over both circles. Each hypothesis selects one frame for the entire experiment. The two frames in a testing pair are independent choices. The contrast or lower threshold $h$ is known to the test.
+
+The deterministic schedule supplies a tensor product of independent stationary blocks of positive integer lengths $\ell_b$, all with the same transition matrix. Define
+
+$$
+T=\sum_b\ell_b,\qquad W_2=\sum_b\lfloor\ell_b/2\rfloor,\qquad
+L=\sum_{b:\ell_b\ge2}\ell_b,\qquad n=T-L .
+$$
+
+Here $n$ counts the true length-one blocks. The integer inequalities $2\lfloor\ell/2\rfloor\le\ell\le3\lfloor\ell/2\rfloor$ for $\ell\ge2$ give $2W_2\le L\le3W_2$. Write $R_E(T,h)$ and $R_Q(T,h)$ for the minimax risks with complete physical edge readout and unrestricted collective measurement. As in §5, the risk minimizes the maximum of the two worst classwise errors, with randomized decisions allowed. Write $E_X(T,h)=-T^{-1}\log R_X(T,h)$. All logarithms are natural. For two laws $p_A,p_B$ use affinity $H(s)=\sum_x p_A(x)^s p_B(x)^{1-s}$, with the null to power $s$.
+
