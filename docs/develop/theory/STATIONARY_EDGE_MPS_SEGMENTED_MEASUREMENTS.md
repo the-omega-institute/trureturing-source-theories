@@ -106,3 +106,206 @@ The unrestricted continuous-frame collective minimax exponent, including whether
 Theorems 2.1 and 3.1 are ordinary research proofs drawn from the 1 December 2026 notes *A uniform coherent testing gain on arbitrary deterministic segmentations* (SHA-256 `410f6afa1eaa3958920bdf3f9322f840bc5d2267f4a03cb781a70c786e199736`) and *A sharp obstruction to repeating the same two-edge MPS measurement* (SHA-256 `e703b412fbb9d3d8bd60d3cde92da75a1512f455804b7edb3cae7d22ab5a8ac5`). The 24 November 2026 edge-MPS research supplies the gapped parent construction, tilted path concentration and the weighted classical minimax calculation. Separate consensus-rnd sshx reviews approved the finite bound (receipt `6b0e64c041ddad3ea009b3f4`) and confirmed the repeated-measurement result with clarifications to the determinant certificate and null-range span (receipt `crossdomain-mps-memoryless-20261201`). The rational-interval replay of SHA-256 `268889fb08468fcb419a93145edcdd29d8ed23235a0fb4552b315decfeeadcf2` passed all nine strict endpoint tests for this publication.
 
 ## 追加锚（本行以下为增补区）
+
+## 5. The benchmark for predetermined single-block measurements
+
+For the fixed supply of independent stationary two-edge blocks, use the reference basis $w_1,w_2$ of §3 and put
+
+$$
+\begin{aligned}
+p_\theta&=\cos\theta\,w_1+\sin\theta\,w_2,&
+q_\theta&=-\sin\theta\,w_1+\cos\theta\,w_2,\\
+N_\theta&=p_\theta q_\theta^T,&
+M(\alpha,\delta)&=P+rQ+r\sigma(N_\theta+\delta N_\theta^T),
+\qquad \alpha=(\sigma,\theta)\in\{\pm1\}\times(\mathbb R/\pi\mathbb Z).
+\end{aligned}
+$$
+
+The corresponding frame is $(p_\theta,\sigma q_\theta)$. Write $A_\alpha=M(\alpha,0)$, $X_\alpha=\partial_\theta A_\alpha$ and $V_\alpha=r\sigma N_\theta^T$. The null has $\delta=0$. The alternative has either fixed contrast $\delta=h$ or one-sided contrast $h\le\delta\le1$. Each class selects its own frame once before sampling. The minimax risk is the infimum over the allowed protocols of the maximum of the two worst classwise errors.
+
+**Theorem 5.1 (Predetermined single-block benchmark).** Let $R_{\rm prod}(n,h)$ be the minimax risk over protocols that measure the $n$ supplied blocks individually. Each block POVM is predetermined conditional on a private seed whose law is common to all parameters. It can vary with the seed, block index, $n$ and $h$, and may use an arbitrary measurable outcome space. The decision uses the seed and the entire classical record. Let $R_E(n,h)$ be the minimax risk for complete physical edge readout. For both alternatives,
+
+$$
+\begin{aligned}
+E_E(h)&=\lim_{n\to\infty}\frac{-\log R_E(n,h)}{2n}
+       =h^2 b_E+O(h^3),\\
+\lim_{h\downarrow0}\frac{1}{h^2}\limsup_{n\to\infty}
+       \frac{-\log R_{\rm prod}(n,h)}{2n}&=b_E,\qquad
+b_E=\min_{\alpha,\ \kappa\in\mathbb R}\frac{I_{A_\alpha}(V_\alpha+\kappa X_\alpha)}8 .
+\end{aligned}
+$$
+
+The minimum ranges over both orientation circles for $\alpha$ and over real slopes $\kappa$. The coefficient agrees with §3. Indeed $X_\alpha=r\sigma(q_\theta q_\theta^T-p_\theta p_\theta^T)$ is Frobenius orthogonal to $V_\alpha$, and $\|V_\alpha+\kappa X_\alpha\|_F^2=r^2(1+2\kappa^2)$. The positive entry band gives uniform coercivity, so the minimum is attained.
+
+**Proof of the edge benchmark.** The classical positive path law gives a per-edge pair cost $I_A(B-A)/8+O(\|B-A\|_F^3)$ uniformly near the null by §3. A same-frame trial at $\delta=h$ costs $O(h^2)$. A pair of comparable cost satisfies $\|B-A\|_F=O(h)$ by Hellinger contraction to the first-transition marginal $M_{ij}/3$. In the centered plane the skew part of $N_\theta$ is the constant $J/2$, where $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Thus for $B=M((\sigma',\phi),\delta)$ and $A=A_{(\sigma,\theta)}$ the skew difference has norm $r|\sigma'(1-\delta)-\sigma|/\sqrt2\ge r\delta/\sqrt2$. This forces $\delta=O(h)$, including for the one-sided alternative. Also $\|B-A_{(\sigma',\phi)}\|_F=r\delta$.
+
+For a fixed orientation, $\langle N_\theta,N_\phi\rangle_F=\cos^2(\theta-\phi)$. Thus null matrices in the same circle have distance $r\sqrt2|\sin(\theta-\phi)|$, while opposite null orientations are separated by at least $r\sqrt2$ by their skew parts. The derivative has constant nonzero norm $r\sqrt2$. This gives a smooth embedded union of two disjoint circles, with no further null frame identifications. For the shortest angular displacement $t$ modulo $\pi$, $|\sin t|\ge2|t|/\pi$. A low-cost pair therefore has the same orientation and a unique shortest signed displacement $\kappa\delta=O(h)$ with bounded $\kappa$, since $\delta\ge h$. Hence $B-A=\delta(V_\alpha+\kappa X_\alpha)+O(\delta^2)$ uniformly on such pairs. This gives a lower bound $h^2 b_E-O(h^3)$ on the minimum pair cost per edge. A minimizing tangent realized at $\delta=h$ gives the matching upper bound. At fixed $h$ the net likelihood proof in §3 works for either compact alternative because the log path likelihood is uniformly Lipschitz and a matrix net has polynomial size. The binary Chernoff converse for any fixed pair gives equality of the edge minimax exponent with the minimum pair cost. [Chernoff, classical i.i.d. exponent](https://doi.org/10.1214/aoms/1177729330)
+
+**Proof of the product converse.** Compress the effects to the 27-dimensional legal path space $\mathcal H$ and let $\mathcal K$ be the compact space of positive trace-one operators on $\mathcal H$. The POVM of block $i$ at seed $u$ has a trace measure $\tau_i^u$ and a density $e_i(u,y)\in\mathcal K$. For general measurable kernels take matrix-entry Radon–Nikodym derivatives of the joint operator measure $\nu(du)E_i^u(dy)$ relative to $\nu(du)\tau_i^u(dy)$, with $\nu$ the seed law. A countable dense set of quadratic forms gives positivity almost everywhere, and the trace identity gives trace one. Testing against seed events gives the identity first moment for almost every seed. Exceptional seeds can use the constant density $I_{\mathcal H}/27$. For each outcome event the resulting probability kernel agrees with the original for almost every seed by the same seed-event test. Products with the seed law then agree on rectangles and on the generated sigma algebra. Let $\mu_i^u$ be the pushforward of $\tau_i^u$ under $e_i$, so $\mu_i^u(\mathcal K)=27$ and $\int e\,d\mu_i^u(e)=I_{\mathcal H}$.
+
+Fix $\alpha,\kappa$ and use the actual local pair $A=A_\alpha$, $B_h=M((\sigma,\theta+\kappa h),h)$. Put $D=V_\alpha+\kappa X_\alpha$, $a(e)=\mathrm{Tr}(e\rho_A^{(2)})$, $b(e)=\mathrm{Tr}(e\rho_{B_h}^{(2)})$ and $v(e)=\partial_h b(e)|_{h=0}$. The square roots of $a,b$ are norms of concatenated endpoint vectors after applying $e^{1/2}$. The positive entry band gives $\Delta=(\sqrt a-\sqrt b)^2=O(h^2)$ uniformly on $\mathcal K$. Differentiation and Cauchy–Schwarz give $v^2\le4a\sum_z\|e^{1/2}w'_z\|^2$. The identity first moment gives
+
+$$
+\int_{a>0}\frac{v^2}{a}\,d\mu_i^u\le4\sum_z\|w'_z\|^2=2I_A(D).
+$$
+
+The last identity is the path score variance. The two increments $D_{ij}/A_{ij}$ have conditional mean zero by the column sums of $D$. Each source is stationary uniform, so the increments have second moment $I_A(D)$ and are orthogonal. The single-block conditional affinity is $H_i(u)=\int\sqrt{ab}\,d\mu_i^u=1-\frac12\int\Delta\,d\mu_i^u$. Its negative log is $\frac12\int\Delta\,d\mu_i^u+O(h^4)$ uniformly. On $a\ge\varepsilon>0$, $\Delta/2=h^2v^2/(8a)+O_\varepsilon(h^3)$. On $a<\varepsilon$ use $\Delta=O(h^2)$. With $\overline\mu_{n,h}=n^{-1}\mathbb E_U\sum_i\mu_i^U$ this gives
+
+$$
+\frac{\mathbb E_U\sum_i(-\log H_i(U))}{nh^2}
+\le \frac{2I_A(D)}8+O_\varepsilon(h)
+   +O(\overline\mu_{n,h}\{a\le\varepsilon\})+O(h^2).
+$$
+
+Given the seed, tilt each coordinate to the probability density $\sqrt{ab}/H_i$ relative to $\tau_i^u$ and write $L=\sum_i\log(a/b)$ under the product tilt, on its common support. The conditional equal-prior binary error is $\frac12(\prod_i H_i)\mathbb E_*\exp(-|L|/2)$. Define $\sqrt{ab}\log^j(a/b)$ as zero on the axes for $j=1,2$. Uniformly for $a,b\ge0$,
+
+$$
+|\sqrt{ab}\log(a/b)-(a-b)|\le C\Delta,\qquad
+\sqrt{ab}\log^2(a/b)\le C\Delta.
+$$
+
+For positive $a,b$, divide by $a$ and set $t=\sqrt{b/a}$. The numerators are $t^2-1-2t\log t$ and $4t(\log t)^2$, and dividing by $(1-t)^2$ gives bounded ratios at zero, one and infinity. The first numerator vanishes to order three at one, so the first bound improves to $O_\varepsilon(h^3)$ on $a\ge\varepsilon$. Normalization cancels the integral of $a-b$. For small $h$, the $H_i$ are uniformly bounded below, and tilted independence gives $\mathrm{Var}_* L=O(nh^2)$. Averaging the absolute conditional mean gives $\mathbb E_U|\mathbb E_* L|/(nh^2)\le O_\varepsilon(h)+O(\overline\mu_{n,h}\{a\le\varepsilon\})$. Without a cutoff the absolute conditional mean is uniformly $O(nh^2)$. The risk $R_\Pi$ of any protocol dominates the seed average of the conditional binary error for this fixed pair. Jensen's inequality, first in the tilt and then over the seed, gives
+
+$$
+-\log R_\Pi\le\log 2+\mathbb E_U\sum_i(-\log H_i(U))
+                  +\tfrac12\mathbb E_U|\mathbb E_* L|+O(h\sqrt n).
+$$
+
+For a fixed common-frame pair this is $O(nh^2+h\sqrt n+1)$ uniformly in the protocols. For the fixed-contrast converse, choose $h_l\downarrow0$ approaching the outer upper limit and $n_l$ approaching the respective fixed-$h_l$ exponents to accuracy $o(h_l^2)$ with $n_l h_l^2\to\infty$. Choose protocols within a factor two of optimal risk. Along a subsequence their $\overline\mu_{n_l,h_l}$ converge weakly to a measure $\mu$ on $\mathcal K$. On each orientation circle the null span from §3 makes $a_\alpha(e)$ a nonzero analytic function for every $e$. Fubini gives $\mu\{a_\alpha=0\}=0$ on a dense full-measure set of angles on each circle. Fix such an angle and any slope. The chosen pair is fixed at each $h_l$ independently of its realized seed. The closed sets $\{a_\alpha\le\varepsilon\}$ have limiting upper masses at most $\mu\{a_\alpha\le\varepsilon\}$, which tend to zero. Apply the bounds at fixed $\varepsilon$ and then let $\varepsilon\downarrow0$. After division by $2n_l h_l^2$ the upper limit is at most $I_{A_\alpha}(D)/8$. Continuity at a minimizing angle with the slope held fixed gives $b_E$. The one-sided product risk dominates the fixed-contrast product risk by inclusion of $\delta=h$. Complete edge readout supplies the matching lower exponent for both classes.
+
+## 6. A fixed projection with zero probability on the entire null
+
+**Theorem 6.1 (A null-dark physical projection on sixteen blocks).** On one group of sixteen independently supplied stationary two-edge blocks, there is a fixed real rank-one projection $P_\eta$ supported in the endpoint tuple in which each block starts and ends at vertex 3. Its probability is zero at every null frame. On both orientation circles and for every $0<\delta\le1$, its probability is at least $c\delta^2$ for a constant $c>0$ independent of the frame and contrast.
+
+**Proof.** Let $z=g_3=M_{33}$ and $g_j=\sqrt{M_{3j}M_{j3}}$, the positive physical return-path weights. Put $a=(1+2r)/3$ and
+
+$$
+u=\frac{r\sigma(1+\delta)\sin(2\theta)}{3},
+\qquad v=\frac{r\sigma(1+\delta)\cos(2\theta)}{2\sqrt3},
+\qquad b=\frac{r\sigma(1-\delta)}{2\sqrt3}.
+$$
+
+Expanding the two plane basis vectors gives $z=a+u$. The entries $M_{31},M_{13}$ are $(1-z)/2-v+b,(1-z)/2-v-b$, and $M_{32},M_{23}$ are $(1-z)/2+v-b,(1-z)/2+v+b$, respectively. Therefore
+
+$$
+g_1^2=((1-z)/2-v)^2-b^2,\quad
+g_2^2=((1-z)/2+v)^2-b^2,\quad
+v^2+\tfrac34u^2=\frac{r^2(1+\delta)^2}{12}.
+$$
+
+For $x=g_1^2/z^2$ and $y=g_2^2/z^2$, use the polynomials in the indeterminate $Z$
+
+$$
+\begin{aligned}
+F(Z)&=(x+y+1)Z^2+(1-3a)Z+(3a^2-1)/2,\\
+G(Z)&=3(Z-a)^2(1-Z)^2+(y-x)^2Z^4-(r^2/3)(1-Z)^2 .
+\end{aligned}
+$$
+
+Here $(y-x)z^2=2(1-z)v$ and $(x+y)z^2=(1-z)^2/2+2(v^2-b^2)$. It follows that
+
+$$
+F(z)=\tfrac32 u^2+2(v^2-b^2)=2r^2\delta/3,\qquad
+G(z)=\tfrac{r^2}{3}\big((1+\delta)^2-1\big)(1-z)^2.
+$$
+
+At $\delta=0$ the physical $z$ is a common root. In the whole band, $A_F=x+y+1>1$ and the constant term of $F$ is negative. Its roots satisfy $z_-<0<z_+$ and $F'(z_+)=\sqrt{4r^2+2A_F(1-3a^2)}>1$. By convexity, $0\le z-z_+\le2r^2\delta/3$. The bounds $|u|\le2r/3$, $|v|\le r/\sqrt3$ and $1/3\le z\le79/225$ imply $8/25\le Z\le9/25$, $|Z-a|\le3r/4$ and $|y-x|\le7r$ on $[z_+,z]$. Differentiating $G$ gives the uniform bound
+
+$$
+|G'(Z)|\le 6(3r/4)(7/10)^2+6(3r/4)^2(7/10)
+             +4(7r)^2(9/25)^3+2r^2(7/10)/3<3r.
+$$
+
+It follows that $G(z_+)\ge r^2\delta[(2/3)(16/25)^2-2r]\ge r^2\delta/5$. At the negative root, $G(z_-)\ge(3a^2-r^2/3)(1-z_-)^2>1/4$. Use the Sylvester determinant $R(x,y)=\mathrm{Res}_Z(F,G)$, with four shifted descending coefficient rows of $F$ followed by two of $G$. Its root formula is $R=A_F^4G(z_+)G(z_-)$. Thus $R$ is zero on the null and at least $r^2\delta/20$ on the alternative. The determinant's four rows of degree at most one and two rows of degree at most two give total degree at most eight in $x,y$.
+
+Homogenize by setting $\mathcal B(g_1,g_2,g_3)=g_3^{16}R(g_1^2/g_3^2,g_2^2/g_3^2)$. For each monomial $g_1^{2i}g_2^{2j}g_3^{16-2i-2j}$ take the word of sixteen successive intermediate vertices with these counts in the order $1,2,3$. Each symbol represents the legal block path $3\to j'\to3$ for that intermediate vertex $j'$. Put the monomial's real coefficient on that word to define $\eta$ in the fixed endpoint sector $z_*$. Different monomials give orthogonal physical words. The unnormalized group amplitude $w_{z_*}(M)$ is a tensor product of the block amplitudes, so
+
+$$
+\langle\eta,w_{z_*}(M)\rangle=3^{-8}\mathcal B(g_1,g_2,g_3).
+$$
+
+The lower bound for $R$ implies $\eta\ne0$. The group density is the orthogonal sum of the outer products of its endpoint vectors, so the projection $P_\eta=|\eta\rangle\langle\eta|/\|\eta\|^2$ has probability
+
+$$
+\pi(M)=\frac{3^{-16}|\mathcal B(g_1,g_2,g_3)|^2}{\|\eta\|^2}
+\ \ge\ c\delta^2,\qquad c=\frac{3^{-48}r^4}{400\|\eta\|^2}.
+$$
+
+This uses $g_3\ge1/3$. On the null the overlap is exactly zero. The amplitude is real analytic in the parameters. Its squared overlap has the uniform expansion $\pi(M(\alpha,\delta))=\delta^2\lambda(\alpha)+O(\delta^3)$, with $\lambda(\alpha)\ge c$, by the exact zero and the quadratic lower bound.
+
+## 7. A strict continuous-frame minimax gain from the group POVM
+
+**Theorem 7.1 (Strict coherent gain over the complete edge and single-block benchmarks).** Use the full two-circle null and either alternative of §5 on independent, stationary, supplied length-two blocks. Set $m=16$. On each group of $m$ blocks apply the same physical POVM with effects $P_\eta$, $(I-P_\eta)|x\rangle\langle x|(I-P_\eta)$ for each legal group path word $x$, and the projector onto the illegal subspace. Let $R_{\rm coh}(n,h)$ be the minimax risk of the classical decision on $n$ such outcomes and $E_{\rm coh}(h)=\liminf_{n\to\infty}[-\log R_{\rm coh}(n,h)]/(2mn)$. There is an $\varepsilon_*>0$ for which
+
+$$
+E_{\rm coh}(h)\ge (b_E+\varepsilon_*)h^2-O(h^3),\qquad
+\liminf_{h\downarrow0}\frac{E_{\rm coh}(h)}{h^2}>b_E.
+$$
+
+The projection, the group size and the readout are fixed independently of $h$ and of either frame. The comparison takes the sample size to infinity at specified $h$ before taking $h\downarrow0$. In the interval experiment $h$ is the known lower contrast threshold.
+
+**Proof of the physical POVM and uniform support.** The sum of the legal path effects is $\Pi_{\rm legal}-P_\eta$. Adding the projection and $I-\Pi_{\rm legal}$ makes a POVM on the whole physical Hilbert space. It can be implemented by the projective measurement of $P_\eta$ followed on its complement by ordinary edge readout. Illegal words have zero probability. For a legal $x$ in sector $z'$ the good outcome, comprising no click and readout $x$, has unnormalized probability
+
+$$
+q_x(M)=|[(I-P_\eta)w_{z'}(M)]_x|^2,\qquad
+\sum_x q_x(M)=1-\pi(M).
+$$
+
+On the null this is exactly the ordinary path law $p_M^E(x)$. To bound it across the whole band let $m_0=24/75$ and $m_1=79/225$ as in §1. All $g_j$ belong to $[m_0,m_1]$ and $A_F\le1+2(3m_1)^2<4$. The sum of the two roots is $2r/A_F$, so $|z_-|\le z_+\le9/25$. The derivative bound and the value at $z$ give $G(z_+)\le r^2(4/9+2r)$, since $(1+\delta)^2-1\le3$ and $1-z\le2/3$. Also
+
+$$
+G(z_-)\le 3(9/25+a)^2(1+9/25)^2+(7r)^2(9/25)^4<3.
+$$
+
+Consequently $0\le R\le4^4\cdot3r^2(4/9+2r)<1/15$. The $xy$ coefficient of the same Sylvester determinant is $-43234981123755226/27030487060546875$, which gives $\|\eta\|>1$. For a direct coefficient replay, work in $\mathbb Q[x,y]/(x^2,y^2)$, take the descending coefficient lists $f,g$ of $F,G$, and form the six rows $[0]^k+f+[0]^{3-k}$ for $k=0,\ldots,3$ and $[0]^k+g+[0]^{1-k}$ for $k=0,1$, where $[0]^k$ means a list of $k$ zeros and $+$ concatenates lists. In the signed determinant expansion sum the terms with exactly one $x$ and one $y$. This yields the stated coefficient. Each $3^8 w_{z_*}(x)$ is a product of sixteen $g_j$. Since every coordinate of $\eta$ is bounded by $\|\eta\|$, the relative amplitude correction in the selected sector satisfies
+
+$$
+\frac{|(P_\eta w_{z_*})_x|}{w_{z_*}(x)}
+ \le (m_1/m_0)^{16}\frac{|R|}{\|\eta\|}
+ < (9/2)(1/15)=3/10 .
+$$
+
+The projection has zero action in the other sectors. Thus $q_x(M)\ge(49/100)p_M^E(x)>0$ for every legal word across the full parameter band, even on the one-sided alternative far from its lower threshold. The finite alphabet and positive entry band give a common positive lower bound. The probabilities are analytic finite products and sums with the fixed projection. Their parameter derivatives and the derivatives of the good log probabilities are uniformly bounded by compactness.
+
+**Proof of the local Chernoff gain.** For $A=A_\alpha$ and $B=M((\sigma,\theta+\kappa\delta),\delta)$ put $D=V_\alpha+\kappa X_\alpha$. Write $w'_{z'}$ for the group amplitude tangent at zero. The identity $P_\eta w_{z_*}(M(\alpha,0))=0$ for every $\theta$ kills the angular part of $w'_{z_*}$. Thus $\lambda=\|P_\eta w'_{z_*}\|^2=\lambda(\alpha)$ for every slope. For each good word the null probability is $p_x=w_{z'}(A)_x^2$ and the good tangent is $q'_x=2w_{z'}(A)_x[(I-P_\eta)w'_{z'}]_x$. The ordinary group score sums $2m$ martingale differences as in §5, yielding
+
+$$
+J_{\rm red}=\sum_x\frac{(q'_x)^2}{p_x}=J-4\lambda,\qquad
+J=4\sum_{z'}\|w'_{z'}\|^2=2m I_A(D).
+$$
+
+For $0<s<1$ let $H_s(A,B)=\sum_x p_x^s q_x(B)^{1-s}$ on the good support. The special outcome has zero null probability. Extend continuously to $H_0=1-\pi(B)$ and $H_1=1$. In the expansion $q_x=p_x+\delta a_x+\delta^2 b_x+O(\delta^3)$ the coefficient sums are $\sum_x a_x=0$ and $\sum_x b_x=-\lambda$. Hence
+
+$$
+-\log H_s
+=\delta^2\left[(1-s)\lambda+\tfrac12s(1-s)J_{\rm red}\right]+O(\delta^3).
+$$
+
+The remainder is uniform on the circles, $s\in[0,1]$ and bounded $\kappa$, by the positive good support and bounded derivatives. In particular the good likelihoods carry their original missing mass. The quadratic coefficient at $s=1/2-u$ is $J/8+u\lambda-u^2(J-4\lambda)/2$. On any fixed bounded slope set choose $\lambda_{\min}=\min_\alpha\lambda(\alpha)>0$, an upper bound $J_{\max}$ on $J$ and $u=\min(1/4,\lambda_{\min}/J_{\max})$. The positive increment over $J/8$ is at least $u\lambda_{\min}/2$, uniformly on that set.
+
+**Proof of localization and minimax achievability.** Define $C(A,B)=\sup_{0<s<1}(-\log H_s(A,B))$. A same-frame trial at $\delta=h$ costs $O(h^2)$, by the local expansion uniform in $s$. Consider pairs in $C(A,B)\le C_0h^2$ for a fixed $C_0$ larger than the trial's upper coefficient. The squared Hellinger distance of the normalized laws including the special outcome is $2(1-H_{1/2})\le2C(A,B)$. Its special contribution alone is $\pi(B)\ge c\delta^2$, so $\delta=O(h)$. The good lists differ in Euclidean norm by $O(h)$, using $|p_x-q_x|\le2|\sqrt{p_x}-\sqrt{q_x}|$. The good list of $B$ differs from its own ordinary edge law by $O(\delta)$, by the bounded derivatives and equality at its null frame. The null good list is its ordinary edge law. Marginalization to the first physical edge of the group recovers $M_{ij}/3$ from the ordinary path law and is a fixed linear map. Thus $\|B-A\|_F=O(h)$ and the corresponding two null matrices are $O(h)$ apart. The exact orbit distances of §5 match the orientations and give a bounded slope by $\delta\ge h$. Applying the common tilt on this fixed slope set gives
+
+$$
+C(A,B)\ge \delta^2(2m b_E+u\lambda_{\min}/2)-O(\delta^3)
+        \ge h^2(2m b_E+u\lambda_{\min}/2)-O(h^3).
+$$
+
+The infimum of all pair costs can be taken over the localized range since that range contains the trial pair.
+
+For $n$ independent group outcomes, decide alternative on a special click. On all-good records compare the two maximal likelihoods on nets of mesh $n^{-2}$ in the angular parameters, and also in the alternative contrast for the interval experiment. The centers are in their hypothesis classes. A true parameter's nearest point changes every all-good log likelihood by at most $\epsilon_n=O(n^{-1})$ uniformly. Under a true null, an error requires the likelihood ratio $Q^n/P^n$ of some opposite net law against the truth to be at least $e^{-\epsilon_n}$. Markov's inequality at power $1-s$ gives $e^{(1-s)\epsilon_n}H_s^n$. Under a true alternative, the corresponding bound uses $(P^n/Q^n)^s$ on all-good records and integrates against their actual subprobability law, giving $e^{s\epsilon_n}H_s^n$. Optimizing each pair's tilt and summing over the opposing net gives a worst-case risk at most
+
+$$
+\max(|\mathcal N_0|,|\mathcal N_1|)\exp\{\epsilon_n-n\inf_{A,B}C(A,B)\}.
+$$
+
+There are $O(n^2)$ points per fixed-contrast class and $O(n^4)$ for the interval alternative. The net overhead divided by $2mn$ tends to zero. The resulting per-edge gain in the theorem holds with $\varepsilon_*=u\lambda_{\min}/(4m)>0$. The same bound gives the comparison along joint local limits with $\log n=o(nh^2)$.
+
+## 8. Scope and provenance of the continuous-frame release
+
+Theorem 7.1 resolves the question in §4 of whether an unrestricted collective test can strictly exceed the complete edge leading coefficient for the fixed supply of independent two-edge blocks. The exact unrestricted minimax exponent at fixed contrast, existence of its full limit, equality to the least-favorable pairwise quantum Chernoff exponent, and the exact optimal small-contrast coefficient remain open. The continuous-frame Gram approach for a contiguous stationary block still leaves an intermediate spectral estimate open. With within-class Gram eigenvalues $\lambda_i,\mu_j$ and cross-Gram coordinates $C'_{ij}$ in their eigenbases, the estimate asks whether the cumulative cross-energy $\sum_{\lambda_i+\mu_j\le e^{-sT}}|C'_{ij}|^2$ decays at rate at least $E_{\rm pair}(h)+s$ per edge for each $0<s<E_{\rm pair}(h)$. Here $T$ is the path length and $E_{\rm pair}(h)$ is the least-favorable pairwise collective exponent in that experiment. The small-$s$ range outside the available spectral bounds remains unresolved. The asymmetric error tradeoff also remains open. The arbitrary-segmentation extension of the continuous-frame gain is ongoing. The fixed-pair segmentation bound of Theorem 2.1 and the fixed supplied length-two result of Theorem 7.1 address different experiments.
+
+Theorem 5.1 uses the 1 December 2026 proof *The sharp small-contrast exponent for predetermined measurements on two-edge MPS blocks* (SHA-256 `cce7b3e4b9b053a2071f00a14198f7b6d7c7fe3518f61ed533b9a57e6e927760`) and its independent audit (`45575c5a25993b89ac2b49617d8ad53b1507d93de6a7953c0d0cca2540390364`). The proof extends the repeated single-block result of [the preceding release](https://github.com/the-omega-institute/trureturing-source-theories/pull/135).
+
+Theorems 6.1 and 7.1 use the 1 December 2026 proofs *An explicit fixed-group effect annihilating the entire MPS null orbit* (SHA-256 `e24c31cf1091c8b91410f74fb430836862950369d10836913fbac5de345e8b03`) and *An exact null-dark effect strictly improves the continuous-frame MPS testing exponent* (`8ae55370b7bf75d3dbe65846c5cb135861583cb47d8b67af00c3a92960747b99`). The Pro review (`2acb0af9c3cf3a8a207cd08609e1064548b34058eec5d6ddb0b23c60ecbebec1`) verified the polynomial effect and local gain and called for explicit orbit embedding and uniform likelihood regularity for the composite claim. The proof adds the exact null orbit distances and the bounded log derivatives. The independent Codex audit (`14feff056339d22b3924187b5a3466348239049125e6f2dd9ab2f71c6de864e7`) verified the resulting argument and proved the full-band good support estimate used for the interval alternative.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,16 @@
+## 5. The benchmark for predetermined single-block measurements
+
+For the fixed supply of independent stationary two-edge blocks, use the reference basis $w_1,w_2$ of §3 and put
+
+$$
+\begin{aligned}
+p_\theta&=\cos\theta\,w_1+\sin\theta\,w_2,&
+q_\theta&=-\sin\theta\,w_1+\cos\theta\,w_2,\\
+N_\theta&=p_\theta q_\theta^T,&
+M(\alpha,\delta)&=P+rQ+r\sigma(N_\theta+\delta N_\theta^T),
+\qquad \alpha=(\sigma,\theta)\in\{\pm1\}\times(\mathbb R/\pi\mathbb Z).
+\end{aligned}
+$$
+
+The corresponding frame is $(p_\theta,\sigma q_\theta)$. Write $A_\alpha=M(\alpha,0)$, $X_\alpha=\partial_\theta A_\alpha$ and $V_\alpha=r\sigma N_\theta^T$. The null has $\delta=0$. The alternative has either fixed contrast $\delta=h$ or one-sided contrast $h\le\delta\le1$. Each class selects its own frame once before sampling. The minimax risk is the infimum over the allowed protocols of the maximum of the two worst classwise errors.
+
