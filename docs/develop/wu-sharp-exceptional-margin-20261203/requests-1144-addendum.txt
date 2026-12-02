@@ -1,0 +1,151 @@
+Requests #1144 — additive finite two-CAR formalization request
+https://github.com/the-omega-institute/Requests/issues/1144
+Local publication draft, 2026-12-03; this text has not been posted.
+
+The independently accepted exceptional repeated-middle theorem now has
+a sharp attained margin for every real s>1, all finite 0<=b<c, and every
+complex U(4). The independent audit also proves a sufficient four-root
+radius linear in delta=c-b, matching the order of the exact physical
+Gibbs obstruction. Please add these finite two-CAR formalization targets
+to the existing request. Keep its unrestricted original target open.
+
+Exact source baseline:
+  Theory dev dfddc95a854ba8c743b7511ba319d58bf58fefc8
+  docs/develop/theory/ContextualSpacetimeQuantum/
+    WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+  Pre-append bytes: 32755
+  Pre-append SHA256:
+    8a8cf84984a71aa4822f7f9ada8e9ae692eba99c2913399f2e5007d733955ff1
+  Main comparison pin: a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388
+
+The draft adds §§11–14 after the existing final anchor, preserving all
+earlier bytes, numbers and open records. Its new native formalizable
+claim leads are 引理, 定理, 推论, 命题. No atom/source IDs are invented.
+The source-claim-pins.json beside this file binds the source statements,
+Git blob IDs and exact proof companions; the local delivery receipt also
+hashes the assembled volume and this additive request. This local draft
+has no publication commit and no formalization/coverage receipt.
+
+Complete author companion: author/proof.txt, 27540 bytes, SHA256
+  c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff
+Complete audit companion: audit/proof.txt, 27046 bytes, SHA256
+  26b91d9a6d01da2631d71061bbf23e0ecebc5e05718e2c3e7bc84ef5a55e1136
+The audit accepts precisely those author bytes; its §8 adds the linear
+radius. Their complete original text is supplied without abridgment.
+
+Required physical statement (shared by all targets):
+  s is any real >1; s'=s/(s-1); all caps are finite.
+  Occupation order 00,01,10,11; Jw=E02+E13, Jc=E01-E23.
+  av=(1+exp(v))^-1, dv=diag(av,1-av), D=db tensor dc,
+  G=D^(1/(2s)), M=GXG, X>=0, f(t)=t log t, f(0)=0.
+  KJ(X)={J*J,X}/2-J*XJ;
+  L=sum_j[2a_beta_j KJj+2(1-a_beta_j) KJj*].
+  A_s(v)=ss' sinh(v/(2s))sinh(v/(2s'))/[v sinh(v/2)],
+  A_s(0)=1/2, alpha=A_s(c), with the ACTUAL colder cap c.
+  Phi(M)=ss'/4 Tr[M^(s-1)G L(G^-1 M G^-1)G]
+     -alpha[Tr f(M^s)-f(Tr M^s)-Tr(M^s log D)].
+  Trace is ordinary. All positive-exponent powers at zero are continuous.
+  Phi(h0 M)=h0^s Phi(M), h0>0. Both entropy mass and Gibbs terms remain.
+
+Requested exact additions, with no cubic or aligned-frame weakening:
+
+1. Qubit equality and constrained minimum (引理 11.1).
+   For every beta>=0, F_beta(B)=0 iff B^s=lambda d_beta, lambda>=0,
+   including zero and singular B. At contrast 0<=u<=h=beta/2, the
+   constrained complex-frame minimum is the physical Gibbs direction.
+   Retain the explicit (h-u)^2/[(2+h^2/4)^2 cosh(kh)cosh(h)^3]
+   lower bound, k=|1-2/s|, and the separate beta=0 argument.
+
+2. Sharp exceptional minimum and minimizer (定理 11.2).
+   For every 0<=b<c, q=exp(-b), n=exp(-b/s), and h0>0:
+     min_{U in U(4)} Phi(h0 U diag(n^2,n,n,1) U*)
+       =h0^s mu_s(b,c)>0,
+     mu=(1+q)[C_c(n,1)-A_s(c)h_c(n,1)],
+     C_c(v,w)=ss'/[2(1+exp(c))]
+                (exp(c/s)v-w)((exp(c/s)v)^(s-1)-w^(s-1)),
+     h_c(v,w)=f(v^s)+f(w^s)-f(v^s+w^s)
+                 -v^s log a_c-w^s log(1-a_c).
+   At b>0 the unique minimizing MATRIX is the physical diagonal anchor;
+   an arbitrary middle complex U(2) basis is allowed. At b=0 the orbit
+   is {h0 I}, so every frame attains it.
+   Include (11.6)'s explicit lower bound and
+     mu_s(b,b+delta)=q(1-A_s(b))delta^2/2+O(delta^3),
+   uniformly on compact (s,b) subsets of (1,infinity) x [0,infinity).
+
+3. All-real repeated-middle equality scopes (推论 11.3).
+   For every sorted 0<=m<=n<=1, every complex U(4), and h0>0,
+   strict b<c implies Phi(h0 U diag(m,n,n,1) U*)>0, including
+   all singular and tied faces. Zero is still equality. At b=c>=0,
+   equality within this family is exactly X=lambda I, lambda>=0.
+   Keep this classification scoped to the repeated-middle family.
+
+4. Complex frame control and linear radius (引理 12.1, 定理 12.2).
+   Use the occupation-defect eta and squared directed-table bound
+   <=128 eta, plus the b eta Gibbs-field bound, rather than losing
+   a square root by estimating only unitary norm distance.
+   For every fixed s>1,b>=0 and every 0<delta<=1, prove with the
+   exact explicit positive K_{s,b},m0 of (12.3)–(12.5), independent
+   of delta, that EVERY complex U(4) and 0<=m<=y<=x<=1 obey
+     eps=|m^s-q^2|+|y^s-q|+|x^s-q| <= K_{s,b} delta
+     ==> Phi(h0 U diag(m,y,x,1) U*)>=h0^s m0 delta^2/2>0.
+   Preserve the separate b=0 proof. Positive-b compact uniformity is
+   for 1<s_-<=s<=s_+<infinity and 0<b_-<=b<=b_+<infinity.
+   The b=0 compact-s statement is separate; do not infer a uniform
+   positive K as b approaches zero through the positive-b formula.
+
+5. Genuine neighborhood (推论 12.3).
+   Prove the strict spectral ball has an open matrix inverse image
+   after normalization by lambda_max, containing the exceptional
+   orbit and positive scales. Include the explicit four-distinct
+   perturbations for b>0 and b=0 and openness around them. Congruence
+   by G^-1 gives actual neighborhoods of physical observables X.
+   For every finite b<c, including c-b>1, also retain the explicit
+   general-gap radius R_all of (12.9), from author §7 and audit §5,
+   and the bound Phi>h0^s mu/2. The linear bound applies to 0<delta<=1.
+
+6. Physical Gibbs curve and matching order (命题 13.1, 推论 13.2).
+   M_G=diag(n^2 exp(-delta/s), n, n exp(-delta/s), 1)
+      =D^(1/s)/[(1-a_b)(1-a_c)]^(1/s),
+   X_G=[(1-a_b)(1-a_c)]^(-1/s) I, so the literal physical deficit
+   is zero. A fixed middle-column swap sorts its roots. For b>0 all
+   four roots are distinct; for b=0 they are (t,t,1,1).
+   Its exact eps distance is (q^2+q)(1-exp(-delta)).
+   For balls allowing ALL spectra, including ties, prove
+     K_{s,b}delta <= R_{s,b}(delta) <= (q^2+q)(1-exp(-delta)),
+   hence sharp ORDER Theta(delta), not an exact optimal coefficient,
+   a four-distinct upper obstruction at b=0, or a negative example.
+
+Reuse before new proof work, at the exact main pin:
+  D5/S3/Quantum/Semigroups/WuRepeatedMiddleCubic.lean:
+    repeated_middle_decomposition, repeated_middle_lower_bound;
+    the latter retains OneModeBound and is cubic.
+  WuTwoTemperatureCubicPhysicalBridge.lean:
+    mode_energy_eq_operator, energy_eq_operator.
+  WuTwoTemperatureCubicDeficit.lean:
+    operatorEntropy, operatorDeficit, deficit_eq_operator.
+  WuCubicRankTwoCut.lean: complex cut, not an all-real global proof.
+  WuAlignedRealPowerOrbit.lean: restricted aligned orbit.
+  Library/SpinModels/wu2026sharp.md: source anchor, not a certificate
+    for the new sharp all-real theorem.
+The ordinary-trace physical bridge must be retained at general real s.
+Do not import a cubic premise as if it proved the all-real assertion.
+Do not replace the two literal CAR jumps by independently optimized
+auxiliary frames. Use the existing exact real-power decomposition from
+this volume §§3–4 and its full original proof companions.
+
+Dependency order: real-power physical bridge and exact decomposition;
+qubit strict equality/constrained angular lemma; sharp exceptional
+minimum; repeated-middle equality scopes; frame lemma and retained
+angular remainder; root/temperature derivative bounds; linear radius;
+neighborhood and literal Gibbs obstruction. Independent declarations
+may be delivered incrementally once their complete hypotheses are proved.
+New claim IDs and coverage must be obtained later through canonical
+ingestion and actual frozen declarations. No such operation occurred here.
+
+Status: independently accepted prose mathematics with exact companions;
+no new Lean/kernel acceptance, build, ingestion, settlement or publication.
+The supplied recorded replays are consistency evidence, not universal
+certificates and not executions by this editorial session. Keep the
+original Requests #1144 open: general four-root nonnegativity outside
+the proved neighborhoods, arbitrary mode count, and arbitrary signs
+in Wu v1 Remark 3.15 (3.54) remain outstanding.

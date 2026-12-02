@@ -1,0 +1,27 @@
+## 14. Append provenance, exact companions, and formalization boundary
+
+The new results are `repo-derived`, as established in the two complete proof companions. Wu v1 [Theorem 3.1][wu-qubit], [Lemma 2.2 and (3.6)–(3.14)](https://arxiv.org/html/2610.33686v1#S2.Thmtheorem2) are `literature-attested` inputs for the qubit argument. Remark 3.15 still leaves arbitrary-mode, arbitrary-sign (3.54) conditional. Neither the present finite two-CAR theorem nor its local four-root consequence settles that target or the unrestricted all-real four-root problem. Earlier open records and their ledger dispositions are preserved; this append supplies subsequent information without manually declaring any old atom settled.
+
+Proof attribution belongs to the author task `next-wu-exceptional-gibbs-four-root-20261203`; acceptance and the additional linear-width theorem belong to the independent audit task `next-wu-exceptional-gibbs-margin-audit-20261203`. The [audit verdict][sharp-verdict] records acceptance of the exact author bytes. These artifact labels identify the supplied roles, not independently verified model identities or a blind multi-model consensus. This editorial delivery uses `theory-volume-template`, reads its pinned canonical claim-disposition code, and combines the supplied arguments sequentially; it creates no additional worker or referee verdict. The native numbered leads in this append are `引理`, `定理`, `推论`, and `命题`, all canonical formalizable genres at the pinned Theory revision. Earlier leads remain unchanged.
+
+| Complete companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Author proof][sharp-author] | 27540 | `c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff` |
+| [Independent audit proof][sharp-audit] | 27046 | `26b91d9a6d01da2631d71061bbf23e0ecebc5e05718e2c3e7bc84ef5a55e1136` |
+
+The author proof's quadratic sufficient width remains in its original bytes. Audit §8 proves the stronger linear sufficient width recorded here; there is no retroactive edit to the author's claim. The author and audit's recorded 75-digit and 65-digit consistency results are retained as [author evidence][sharp-author-result] and [audit evidence][sharp-audit-result]. They are numerical consistency evidence, not universal proofs or kernel certificates, and were not rerun by this editor. The proofs include their source checks and limitations. The [source excerpt record][sharp-source] and [audit input manifest][sharp-audit-inputs] retain the supplied primary-source provenance; this editor did not make a new web retrieval or claim exhaustive literature novelty.
+
+Theory base: `dfddc95a854ba8c743b7511ba319d58bf58fefc8`; exact pre-append volume SHA-256: `8a8cf84984a71aa4822f7f9ada8e9ae692eba99c2913399f2e5007d733955ff1` (32755 bytes). Main comparison pin: `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`. [Source and claim pins][sharp-pins] contain Git blob IDs and SHA-256 values for that volume, the named main modules, the complete new proofs, and the existing real-exponent proof dependencies. The pinned main `WuRepeatedMiddleCubic.repeated_middle_lower_bound` is cubic with a `OneModeBound` premise; the physical bridge and deficit modules fix the normalization; the complex rank-two cut and aligned real-power orbit do not supply the unrestricted theorem. These comparisons use exact `git show` blobs, with `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+
+The [additive formalization request][sharp-request] specifies the new targets for Requests #1144 and their exact hypotheses. It leaves the original request open and distinguishes these prose proofs from future Lean declarations and frozen coverage. No build, canonical ingestion, atom creation, cover, settlement, repository mutation, remote write, or publication is performed by this draft. Source and atom IDs for new claims must come from a future canonical writer, not invented identifiers. The original volume's bytes and older open records remain intact.
+
+[sharp-author]: ../../wu-sharp-exceptional-margin-20261203/author/proof.txt
+[sharp-audit]: ../../wu-sharp-exceptional-margin-20261203/audit/proof.txt
+[sharp-verdict]: ../../wu-sharp-exceptional-margin-20261203/audit/verdict.txt
+[sharp-author-result]: ../../wu-sharp-exceptional-margin-20261203/author/replay-result.txt
+[sharp-audit-result]: ../../wu-sharp-exceptional-margin-20261203/audit/replay-result.json
+[sharp-source]: ../../wu-sharp-exceptional-margin-20261203/author/source-evidence.txt
+[sharp-audit-inputs]: ../../wu-sharp-exceptional-margin-20261203/audit/input-manifest.json
+[sharp-pins]: ../../wu-sharp-exceptional-margin-20261203/source-claim-pins.json
+[sharp-request]: ../../wu-sharp-exceptional-margin-20261203/requests-1144-addendum.txt
+

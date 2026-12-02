@@ -1,0 +1,553 @@
+Wu v1 (3.54): sharp exceptional repeated-middle margin, its complex
+physical minimizers, and a genuine four-root opening for every real s>1
+2026-12-03
+
+0. Result, scope, and source separation
+
+Fix EVERY real 1<s<infinity and EVERY finite 0<=b<c. Write
+  q=exp(-b), n=exp(-b/s), alpha=A_s(c),
+  A_s(v)=ss' sinh(v/(2s))sinh(v/(2s'))/[v sinh(v/2)],
+  s'=s/(s-1), A_s(0)=1/2.
+Use exactly the physical setting in Section 1 below. For any complex
+U in U(4) and h0>0 let M=h0 U diag(n^2,n,n,1)U*. Then
+
+  Delta_s(X) >= h0^s mu_s(b,c) >0,                         (0.1)
+
+where the SHARP, ATTAINED minimum over U is
+
+  mu_s(b,c)=(1+q){ gamma_c(t_c n-1)
+                           [(t_c n)^(s-1)-1]-A_s(c) h_c(n,1)},
+  t_c=exp(c/s), gamma_c=ss'/[2(1+exp(c))],
+  h_c(v,w)=f(v^s)+f(w^s)-f(v^s+w^s)
+                         -v^s log a_c-w^s log b_c,
+  f(z)=z log z, f(0)=0,
+  a_c=(1+exp(c))^(-1), b_c=1-a_c.                          (0.2)
+
+At b>0 the unique matrix attaining this is
+  M/h0=diag(n^2,n,n,1)                                     (0.3)
+in physical occupation order; its middle eigenbasis is arbitrary.
+At b=0 the orbit is just M/h0=I, so every U gives the same matrix.
+There is NO nonzero zero-deficit input in this spectral orbit at b<c.
+Indeed on the ENTIRE repeated-middle family at strict unequal caps,
+Delta_s>0 for every nonzero input, including all singular faces.
+On the equal-cap repeated-middle family equality is precisely X=kI,
+k>=0. These statements do not assert equality classification for all
+four-root spectra; the global all-real four-root inequality is open.
+
+An explicit uniform lower bound for (0.2), with H=c/2 and
+k=|1-2/s|, is
+
+  mu_s(b,c) >= (1+q)^2 (c-b)^2 /
+             [4(2+H^2/4)^2 cosh(kH) cosh(H)^3] >0.         (0.4)
+
+For fixed b>=0, as delta=c-b decreases to zero, the SHARP minimum is
+
+  mu_s(b,b+delta)=q(1-A_s(b)) delta^2/2+O(delta^3).          (0.5)
+
+The error is uniform when b and s range over compact subsets of
+[0,infinity) and (1,infinity), respectively. Thus this is genuinely
+quadratic, not just a compactness lower margin.
+
+Section 7 gives a fully explicit positive region of four distinct
+roots around this exceptional spectral point in EVERY complex frame,
+for all real s>1 and arbitrary finite b<c. Section 8 gives the exact
+physical Gibbs curve of four distinct roots with zero deficit. It
+approaches this exceptional point transversely at first order in delta
+for b>0, ruling out a uniformly positive neighborhood of fixed spectral
+radius as the cap gap closes. Our sufficient width is of order delta^2;
+we do not claim that width is optimal.
+
+Source and novelty boundaries. The all-real repeated-middle
+nonnegativity and its directed-cell/decomposition identities are reused
+from ../next-wu-unequal-middle-extension-20261203/proof.txt, Sections
+1-4, independently audited in
+../next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt.
+Those files explicitly left the all-real exceptional strictness open.
+The older unequal repeated-middle result at s=3 already proves its
+cubic strictness. The equal-cap full cubic theorem and near-equal-cap
+full-input/nearby-exponent theorem are also existing work:
+  ../wu-cubic-join-cold-band/all-temperature-proof.txt,
+  ../wu-cubic-nearby-exponents-and-caps/proof.txt,
+  ../wu-unequal-odds-parity-global-20261201/proof.txt.
+They are not new claims here and are not prerequisites for the proof
+below. The new ingredients are the constrained angular lemma and
+quantified all-real equality replay, the exact sharp exceptional
+minimum and its quadratic asymptotics, and their four-root consequences.
+
+The requested repository review was read-only at EXACT commit
+  a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388
+in /Users/macstudio/omega/trureturing, using GIT_NO_LAZY_FETCH=1
+GIT_OPTIONAL_LOCKS=0. Library/SpinModels/wu2026sharp.md is the anchor.
+Reviewed modules in D5/S3/Quantum/Semigroups included
+WuRepeatedMiddleCubic, WuCubicRankTwoCut, WuAlignedRealPowerOrbit,
+WuTwoTemperatureCubicPhysicalBridge and WuTwoTemperatureCubicDeficit
+(their declaration inventories and physical normalization).
+The first is cubic with a one-mode premise; the second retains the
+actual complex rank-two directed cut; the aligned real-power theorem
+has a restricted orbit. These are not the unrestricted all-real
+exceptional theorem claimed here. No history traversal or fetch was
+used. The pinned lake-manifest has Mathlib revision
+56a005855ea17e0b0958f73ec801ae140b0a1679 (v4.35.0). Relevant local
+Mathlib searches found strictConvexOn_mul_log, strictConvexOn_exp,
+Matrix.PosDef and unitary foundations, not a turnkey sharp nontracial
+all-real CAR equality theorem. No Lean formalization/acceptance is
+claimed and no build was run.
+
+Primary version checked directly on 2026-12-03:
+  https://arxiv.org/abs/2610.33686
+  https://arxiv.org/html/2610.33686v1
+The official submission history lists only v1, 24 October 2026.
+The downloaded official HTML and exact theorem/formula excerpts are
+retained in wu-v1.html and source-evidence.txt. Theorem 3.1, Lemma 2.2,
+and (3.6)-(3.14) are used below, with strict signs and constants proved
+explicitly. Remark 3.15 is still conditional and warns that one qubit
+alone is insufficient for arbitrary signs.
+
+Current related primary abstract/history checks: arXiv:2610.28902v1
+(Beigi--Mehrabi) proves sharp 2-LSI tensorization for bosonic OU;
+2606.17729v3 (Dong--Gao--Ou--Yao--Zhou) gives PODS/qubit tensorization
+and (q,2) estimates; 2609.20753v2 gives entropy-contraction/factorization
+bounds; 2610.06201v1 studies Gaussian QMS. Their verified abstracts
+supply no all-real sharp signed-CAR four-root theorem. Broader exact-ID
+web searches returned no useful new result (Google returned an access
+shell and Bing no exact-ID hits); this is a bounded literature check,
+not a claim of exhaustive worldwide novelty.
+
+1. Literal physical deficit and the reused exact decomposition
+
+Work in occupation order 00,01,10,11. Set
+  J_w=E_02+E_13=e tensor I,
+  J_c=E_01-E_23=Z tensor e,
+  e=|0><1|, Z=diag(1,-1), N_j=J_j*J_j.
+These are the actual anticommuting signed lowering jumps; in particular
+J_c has its minus sign. Let beta_w=b, beta_c=c,
+  a_j=(1+exp(beta_j))^(-1), b_j=1-a_j, d_j=diag(a_j,b_j),
+  D=d_w tensor d_c, G=D^(1/(2s)), M=GXG, T=Tr M^s,
+  K_J(X)={J*J,X}/2-J*XJ,
+  L(X)=sum_j[2a_j K_(J_j)(X)+2b_j K_(J_j*)(X)].
+The exact physical deficit is
+  Delta_s(X)=(ss'/4)Tr[M^(s-1)G L(X)G]-alpha H_D(M),
+  H_D(M)=Tr f(M^s)-f(T)-Tr(M^s log D), alpha=A_s(c).          (1.1)
+All traces are ordinary. The cap is ALWAYS the actual colder c.
+The scalar notation b_j for a Gibbs weight is distinguished from the
+warm inverse temperature b. Powers at zero have their continuous
+values. Delta scales by h0^s under M->h0 M. The two log-mass terms
+cancel the spurious log h0 exactly.
+
+In any one complex eigenframe M=U diag(x_i)U*, put
+  t_j=exp(beta_j/s), gamma_j=ss'/[2(1+exp(beta_j))],
+  w_ik^(j)=|(U*J_j U)_ik|^2,
+  C_j(u,v)=gamma_j(t_j u-v)[(t_j u)^(s-1)-v^(s-1)].
+The exact mode energy is
+  E_j(M)=sum_ik C_j(x_i,x_k) w_ik^(j).                      (1.2)
+The first slot is the TARGET, the second the SOURCE. This follows by
+sandwiching the literal generator, using GJG^(-1)=t_j^(-1/2)J.
+
+For repeated-middle roots (m,n,n,1), write
+  M=nI+(m-n)P+(1-n)Q, P Q=0, rank P=rank Q=1,
+  z_-=m,z_+=1, nu_i^(j)=Tr(N_j P_i),
+  B_(j,i)=nI_2+(z_i-n)a_i a_i*,
+  a_i=(sqrt(1-nu_i^(j)),sqrt(nu_i^(j)))^T,
+  F_j(B)=E_j(B;e)-A_s(beta_j)H_j(B),
+  H_j(B)=Tr f(B^s)-f(Tr B^s)-Tr(B^s log d_j).
+Let
+  K_ik^(j)=gamma_j[t_j^(s-1)(z_i^(s-1)-n^(s-1))(z_k-n)
+                  +t_j(z_i-n)(z_k^(s-1)-n^(s-1))],
+  L_j=sum_i K_ii^(j)[nu_i^(j)(1-nu_i^(j))-w_ii^(j)]
+                               -sum_(i!=k)K_ik^(j)w_ik^(j).
+Here K_ii>=0, K_ik<=0 if i!=k, and
+w_ii<=nu_i(1-nu_i) by Cauchy--Schwarz between the occupied and empty
+parts of the original complex endpoint vector. Thus L_j>=0.
+Subtracting C(u,n)+C(n,v)-C(n,n) from (1.2) gives EXACTLY -K_ik
+on the endpoint labels. This proves the exact identity
+  E_j(M)=E_j(B_(j,-);e)+E_j(B_(j,+);e)+L_j.                 (1.3)
+Different modes can use different auxiliary planes. This is an
+identity for each ORIGINAL signed energy; it is not a replacement
+by two commuting site jumps or an independently attainable joint
+frame optimization.
+
+For p=m^s,q0=n^s,T=p+2q0+1 put
+  I_s=f(p)+2f(q0)+f(T)-2f(p+q0)-2f(q0+1)>=0.
+This is T times the mutual information of [[p,q0],[q0,1]]/T,
+so I_s=0 iff m=n^2. Retained occupations give
+  sum_(j,i) H_j(B_(j,i))=H_D(M)+I_s.
+Consequently
+
+  Delta_s=alpha I_s+sum_j L_j
+        +sum_(j,i)[F_j(B_(j,i))+(A_s(beta_j)-alpha)H_j(B_(j,i))].
+                                                                  (1.4)
+Wu's qubit theorem gives F_j>=0, relative entropy gives H_j>=0,
+and A_s decreases strictly on [0,infinity). For the latter use
+  1/A_s(v)=v[coth(v/(2s))+coth(v/(2s'))]/(ss').
+Each v coth(v/k0) is strictly increasing for v>0.
+The frame-independent lower bound is
+  Delta_s>=alpha I_s+(A_s(b)-A_s(c))[h_w(m,n)+h_w(n,1)].     (1.5)
+For b<c its only zero in the normalized spectral triangle is
+  n=exp(-b/s), m=n^2.
+The present argument repairs exactly the missing strictness there.
+
+2. All-real qubit equality and quantitative radial remainder
+
+Normalize a nonzero qubit by its mass T2=Tr B^s. Write its density
+  rho=B^s/T2=(I+tanh(u) evec.sigma)/2, u>=0, |evec|=1.
+Orient sigma_z so that the physical Gibbs density has contrast h>0
+and z=evec_z=1. Thus h=beta/2. Set
+  k=|1-2/s|<1, r=1-k^2=4/(ss'),
+  ell=(cosh h-cosh(kh))/(h sinh h)=4 A_s(2h)/(ss').
+Wu's exact (3.6)-(3.10) give
+  r F_beta(B)/T2 = F(u,z)=A(u)+B0(u)z+C(u)z^2,             (2.1)
+  A=1-cosh(kh)/(2 cosh h)[1+cosh(ku)/cosh u]
+                       -ell[u tanh u-log cosh u+log cosh h],
+  B0=(h ell-tanh h)tanh u+sinh(kh)sinh(ku)/(cosh h cosh u),
+  C=cosh(kh)/(2 cosh h)[1-cosh(ku)/cosh u].
+For u>0, C>0. Put z0=-B0/(2C), G0=A-B0^2/(4C). Then
+  F(u,z)=G0(u)+C(u)(z-z0(u))^2.                            (2.2)
+In particular G0(h)=0 and z0(h)=1.
+
+For clarity the exact strictness hidden in the primary proof is
+quantified here. Put
+  f0(u)=sinh((1-k)u/2)/sinh((1+k)u/2), g0=1/f0,
+  A2=2sinh((1+k)h/2)^4/sinh(h)^2,
+  B2=2sinh((1-k)h/2)^4/sinh(h)^2,
+  J_f(u)=sinh(u)f(u)-cosh(u)f'(u),
+  R(u)=cosh(ku)sinh u-k sinh(ku)cosh u,
+  V=R+A2 J_f0+B2 J_g0,
+  K0=2 cosh h cosh(kh).
+The functions extend smoothly to u=0, V(0)=0. Wu Lemma 2.2 gives
+J_f0''>=0 and J_g0''>=0 for u>0. Directly,
+  R''(u)=r[k sinh(ku)cosh u+cosh(ku)sinh u]>=r u.
+Thus V''(u)>=r u, strictly for u>0, and
+  d/du[V(u)/u]=u^(-2) integral_0^u t V''(t)dt>=r u/3.       (2.3)
+Wu's differentiated identity (3.13), together with G0'(h)=0, is
+  G0'(u)=sech(u)^2 u [V(u)/u-V(h)/h]/K0.                  (2.4)
+It follows for u,h>0 that
+  G0(u)>=r sech(max(u,h))^2 (u^2-h^2)^2/(24K0).            (2.5)
+Indeed (2.3) bounds the secant difference by r|u^2-h^2|/6,
+and integration of u|u^2-h^2| contributes |u^2-h^2|^2/4.
+This works on either side of h. Dividing by r in (2.2) proves
+  F_beta(B)/T2 >= sech(max(u,h))^2 (u^2-h^2)^2/(24K0).     (2.6)
+It also supplies strictness at u=0 by continuity. At u=infinity,
+use the strictly positive finite value G0(h+1) and monotonicity
+of G0 above h; the rank-one limit is strictly positive. At u=h,
+(2.2) vanishes iff z=1. Therefore for beta>0,
+  F_beta(B)=0 iff B^s is a nonnegative multiple of d_beta. (2.7)
+This includes the zero qubit and all singular qubits.
+
+At beta=0, h=0, the separate direct formula is
+  F(u,z)=1-[1+cosh(ku)/cosh u]/2
+                 -(r/2)[u tanh u-log cosh u]
+                 +[1-cosh(ku)/cosh u]z^2/2.                (2.8)
+Here r=1-k^2 and ell=r/2. Its minimum over z is at z=0 for u>0.
+Let g(u) be that minimum. Direct differentiation gives
+  g'(u)=sech(u)^2[R(u)-r u]/2.
+Since R'(u)=r cosh(ku)cosh u and R(0)=0,
+  R(u)-r u>=r u^3/6.
+Consequently
+  F_0(B)/T2 >= sech(u)^2 u^4/48>0 for 0<u<infinity.        (2.9)
+At rank one monotonicity of g supplies the same strict limit;
+u=0 is the scalar density. Thus (2.7) holds at beta=0 also.
+
+3. Constrained angular minimum below the physical contrast
+
+A stronger radial bound, INCLUDING h near zero, is needed for the
+sharp exceptional result. Suppose 0<=u<=h, h>0, and write
+  K=cosh(kh), L=sinh(kh),
+  R0=(cosh h cosh(kh)-1)/sinh h,
+  D0(u)=R0 sinh u-K cosh u+cosh(k(h-u)).
+Direct substitution in (2.1) gives
+  B0(u)+2C(u)=-D0(u)/(cosh h cosh u).                      (3.1)
+Also D0(0)=D0(h)=0 and
+  (-d^2/du^2+1)D0(u)=r cosh(k(h-u))>=r.                   (3.2)
+The elementary Dirichlet maximum principle proves
+
+  D0(u)>= r u(h-u)/(2+h^2/4), 0<=u<=h.                    (3.3)
+
+Indeed the right side l(u) vanishes at the endpoints and
+(-d^2+1)l=r[2+u(h-u)]/(2+h^2/4)<=r. If D0-l had a negative
+interior minimum, (-d^2+1)(D0-l)<0 there, a contradiction.
+Thus B0+2C<0 for 0<u<h. The unconstrained vertex z0 is >1,
+and the minimum over the PHYSICAL interval -1<=z<=1 is EXACTLY
+z=1. It is unique for u>0, including u=h where z0=1.
+At u=0 the density is scalar and z has no meaning. Therefore
+
+  F_beta(B) >= F_beta(diag(v,w))                           (3.4)
+
+for sorted qubit roots 0<v<=w satisfying (s/2)log(w/v)<=beta/2,
+where the larger root occupies the larger Gibbs weight. In particular
+this is true when the spectral odds are smaller than physical odds.
+The minimum is not obtained by an unphysical value z>1.
+
+Here is a usable quantitative bound for (3.4). From (3.1), for u>0,
+  z0-1=D0(u)/[K(cosh u-cosh(ku))].
+Since cosh u-cosh(ku)<=r u^2 cosh h/2 (by the integral estimate
+below), (3.3)
+gives, using (2.2), G0>=0 and C=K(cosh u-cosh(ku))/(2 cosh h cosh u),
+  F(u,1)>=D0(u)^2/[2K cosh h cosh u(cosh u-cosh(ku))]
+          >=r(h-u)^2/[(2+h^2/4)^2 K cosh(h)^3].
+Hence
+
+  F_beta(B)/T2 >= (h-u)^2 /
+                   [(2+h^2/4)^2 cosh(kh)cosh(h)^3].        (3.5)
+
+The limit u=0 follows by continuity (the density is scalar).
+For a justification of the elementary denominator estimate, write
+cosh u-cosh(ku)=integral_k^1 u sinh(au) da
+<=integral_k^1 a u^2 cosh u da=(r/2)u^2 cosh u.
+No analytic inequality above assumes an integer s.
+
+4. Exact sharp exceptional minimum and all repeated-middle equalities
+
+At the exceptional roots let q=n^s=exp(-b), m=n^2. The mass-table
+I_s is zero, and the qubit spectra in (1.4) are (n^2,n) and (n,1).
+Each has density contrast u=b/2 (the lower block is n times the upper).
+For the cold mode h=c/2>u, (3.4) and homogeneity give
+  F_c(B_(c,-))+F_c(B_(c,+))
+      >=(1+n^s) F_c(diag(n,1))=mu_s(b,c).                  (4.1)
+Every other term in (1.4) is nonnegative. The diagonal value on the
+right is exactly (0.2), since (1.2) for a diagonal qubit has its only
+nonzero jump cell C_c(n,1). Positivity and (0.4) follow from (3.5)
+with total auxiliary mass (1+q)^2 and h-u=(c-b)/2.
+
+The bound is attained in the SAME actual physical frame, not just
+separately mode by mode: choose
+  P=|00><00|, Q=|11><11|,
+  M=diag(n^2,n,n,1)=diag(n,1) tensor diag(n,1).
+The signed diagonal self overlaps and cross-endpoint overlaps vanish,
+so both L_j=0. The warm auxiliary qubits have B^s proportional to
+d_w, so both their F_w and H_w vanish. The cold qubits are the
+aligned pair used in (4.1). This proves the exact infimum (0.2).
+
+If b>0 and Delta_s=mu_s(b,c), strict
+angular minimality forces nu_-^(c)=0, nu_+^(c)=1. The positive
+coefficient A_s(b)-A_s(c) forces warm H_w=0 for BOTH blocks, hence
+nu_-^(w)=0, nu_+^(w)=1. The simultaneous empty occupation space is
+precisely |00>, and the simultaneous full space is |11>. Thus (0.3)
+is the unique minimizing matrix. Arbitrary phases on endpoint vectors
+and any complex U(2) change of middle basis leave that matrix fixed.
+At b=0, n=m=1, the orbit has just M=I; the same conclusion in matrix
+terms holds. The physical zero matrix has zero deficit by homogeneity.
+
+For arbitrary repeated-middle roots, (1.5) is strict off the
+exceptional pair at b<c. At that pair (0.4) is strict. Therefore ALL
+nonzero repeated-middle inputs have Delta_s>0 at strict unequal caps.
+
+At equal caps beta_w=beta_c=beta, (1.4), (2.7) force I_s=0 and
+B_(j,+)^s proportional to d_beta. For beta>0 this gives
+  n=exp(-beta/s), m=n^2, nu_+^(j)=1,
+and the lower blocks give nu_-^(j)=0. The endpoint spaces again
+force M to be the normalized D^(1/s), so X is scalar. At beta=0,
+the upper qubits have equal roots only if n=1; then I_s=0 gives
+m=1 and M=I. Conversely X=kI has exactly zero energy and entropy
+in (1.1) for every cap pair. At strict unequal caps its nonzero
+weighted spectrum has FOUR distinct roots (when b>0), so it does
+not contradict the repeated-middle strictness.
+
+5. Sharp cap-gap asymptotics, uniformly including b=0
+
+Let c=b+delta, q=exp(-b), and use the exact formula (0.2).
+For the diagonal qubit, the energy is
+  E_c(diag(n,1))=gamma_c(e^(delta/s)-1)
+                                         (e^((s-1)delta/s)-1).
+Since ss'=s^2/(s-1), its Taylor expansion is
+  E_c=q delta^2/[2(1+q)]+O(delta^3).
+The entropy is the mass 1+q times the Bernoulli relative entropy
+of warm Gibbs probabilities to cold Gibbs probabilities. Equivalently
+  h_c(n,1)=(1+q)log[(1+exp(c))/(1+exp(b))]-delta.
+Its constant and linear terms vanish, and
+  h_c=q delta^2/[2(1+q)]+O(delta^3).
+As A_s(b+delta)=A_s(b)+O(delta), multiplication by 1+q gives
+  mu_s(b,b+delta)=q(1-A_s(b))delta^2/2+O(delta^3).
+The functions are jointly real analytic for finite b and s>1,
+including the removable value A_s(0), so Taylor remainders are
+uniform on compact parameter slabs. In particular at b=0 the
+coefficient is 1/4, for every s>1. The explicit lower bound (0.4)
+has that same leading constant at b=0, and always proves the
+correct quadratic order.
+
+6. A global all-real strict repeated-middle floor before compactness
+
+The proof also supplies a uniform positive lower bound over ALL
+normalized repeated-middle spectra at each fixed strict cap pair.
+Let g_s(beta,u) be the minimum over z in [-1,1] of the normalized
+qubit deficit F_beta(B)/Tr B^s at density contrast u. Formula (2.1)
+computes it exactly: for u>0 choose
+  z=clip(-B0(u)/(2C(u)),-1,1),
+  g_s(beta,u)=[A(u)+B0(u)z+C(u)z^2]/r.
+Use its continuous values at u=0 and u=infinity. Section 2 proves
+  g_s(beta,u)>=0, with equality iff u=beta/2.
+This includes beta=0 and the singular limit at infinity. Discarding
+other nonnegative terms in (1.4) and retaining the upper qubits gives
+
+  Delta_s >= (1+n^s)[g_s(b,u_n)+g_s(c,u_n)],
+  u_n=-(s/2)log n, u_0=infinity.                          (6.1)
+
+This is an explicit one-variable floor, independent of m and U,
+strict at every u_n because b!=c. At n=1, the upper blocks are
+scalar; the formula is interpreted by continuity. At n=0 the
+upper blocks are rank one. Only AFTER proving the exact equality
+classification and quantified strictness above, compactify
+u in [0,infinity] via x=tanh u to get
+  nu_s(b,c)=min_(u in [0,infinity]) [g_s(b,u)+g_s(c,u)]>0,
+where the endpoint infinity is included.
+Then Delta_s>=nu_s(b,c) for every normalized repeated-middle input.
+Joint continuity at u=infinity is uniform on compact s,beta sets:
+k stays below one, so cosh(ku)/cosh u and sinh(ku)/cosh u decay
+uniformly, and u tanh u-log cosh u tends uniformly to log 2.
+Hence uniformity on compact separated parameter sets follows from
+this continuous exact formula. This extends the prior cubic-to-nearby-s
+argument to arbitrary compact real-exponent slabs separated from 1.
+There is also a conservative COMPLETELY EXPLICIT replacement for
+nu_s(b,c), avoiding numerical minimization. Put delta=c-b>0, H=c/2,
+  D_H=(2+H^2/4)^2 cosh(kH)cosh(H)^3,
+  sigma_s(b,c)=min{ delta^2/(16D_H),
+       sech(H+1)^2 delta^2(c+3b)^2 /
+                              [12288 cosh(H)cosh(kH)] }>0. (6.2)
+Then
+  g_s(b,u)+g_s(c,u)>=sigma_s(b,c) for ALL u in [0,infinity],
+  Delta_s>=sigma_s(b,c) on ALL normalized repeated-middle inputs.
+To prove this, set h=b/2 and a0=(h+H)/2. If u<=a0, (3.5) on
+the cold mode gives g_s(c,u)>=(H-a0)^2/D_H=delta^2/(16D_H).
+If a0<=u<=H+1, use (2.6) on the warm mode:
+  u^2-h^2 >= a0^2-h^2 = delta(c+3b)/16.
+Its sech factor is at least sech(H+1)^2 and its denominator
+48 cosh(h)cosh(kh)<=48 cosh(H)cosh(kH). This is the second
+term of (6.2). At b=0 the direct bound (2.9) gives exactly the
+same estimate. If u>=H+1, the unconstrained residual G0(u) is
+increasing above h, so retain its value at H+1 and use the same
+bound. At b=0 use the monotone tracial g instead. The singular
+limit u=infinity follows identically. This proves every quantifier
+in (6.2) BEFORE compactness is invoked. It is quadratic in delta
+for fixed b>0, and conservatively quartic when b=0. No optimality
+for this all-spectrum floor is claimed. The exceptional sharp
+floor (0.2) is stronger at its particular spectrum.
+
+7. Explicit genuine four-root region missed by the scalar anchor
+
+Take arbitrary roots (m,y,x,1) with 0<=m<=y<=x<=1 and arbitrary
+complex U. Let the same-frame exceptional anchor have roots
+(n^2,n,n,1). Define power-coordinate distance
+  eps=|m^s-q^2|+|y^s-q|+|x^s-q|, q=exp(-b).
+Assume eps<=q^2/2 and set
+  ell0=(q^2/2)^(1/s),
+  L0=max(1,ell0^(s-2)),
+  Croot=2ss'*s*L0
+       +alpha*s[2log(1+exp(c))+b+c]
+       +alpha*s[log 4+s*|log ell0|],
+  Cstar=Croot/ell0^(s-1).
+Then the exact physical deficit obeys
+
+  Delta_s(U diag(m,y,x,1)U*)
+                   >=mu_s(b,c)-Cstar*eps/s.               (7.1)
+
+Thus a fully explicit sufficient region is
+  eps < min(q^2/2, s*mu_s(b,c)/(2Cstar)),                 (7.2)
+where Delta_s>mu_s(b,c)/2 in EVERY complex frame. Multiplying all
+roots by h0 gives the factor h0^s. For b>0 the anchor has strict
+endpoint separations n^2<n<1; (7.2) contains roots with all four
+levels distinct, for example (n^2,n-eta,n+eta,1) at sufficiently
+small eta>0. At b=0 the anchor is (1,1,1,1), and (7.2) contains
+(1-3eta,1-2eta,1-eta,1) for sufficiently small eta>0. Every
+strict b<c therefore has a genuine four-distinct-positive-root cone.
+This includes the exact exceptional anchor where prior scalar (1.5)
+is zero, so the new positive region is not a restatement of that test.
+
+Proof of (7.1). Interpolate the three moving POWER coordinates
+linearly to the anchor, keeping the same U. Every root stays in
+[ell0,1]. If r_i denotes an interpolated root, the total variation
+sum_i |dr_i|<=eps/[s ell0^(s-1)]. The energy
+partial derivative of one directed cell satisfies
+  |partial_u C_j|<=gamma_j[s t_j^s
+                         +(s-1)t_j^(s-1)L0+t_j],
+  |partial_v C_j|<=gamma_j[s+t_j^(s-1)+(s-1)t_j L0].
+Using actual row and column sums <=1 and exp(beta_j)=t_j^s,
+(t_j^(s-1)+t_j)/(1+t_j^s)<=1 (since t_j>=1), bounds the derivative
+of E_j with respect to a single root by ss'*s*L0. The looser
+bound ss'*s*L0 is sufficient, so both modes give 2ss'*s*L0.
+The Gibbs term alpha Tr M^s log D has each derivative bounded by
+alpha*s[2log(1+exp(c))+b+c]. The mass entropy term
+alpha[f(T)-sum f(r_i^s)] has derivative
+alpha*s*r_i^(s-1)log(T/r_i^s), bounded by
+alpha*s[log 4+s*|log ell0|].
+The sum of these bounds is Croot. Integrating along the fixed-frame
+root path therefore proves exactly (7.1)-(7.2).
+The log-Gibbs bound retains the true two-mode field rather than an unspecified
+reference coefficient. The derivative proof uses fixed scalar roots
+in one complex eigenframe and never operator monotonicity of
+M^(s-1). One may replace log(1+exp(c)) by c+log 2 for a simpler
+slightly larger constant. The resulting explicit opening is uniform
+on compact s,b,c slabs and, at fixed b,s as delta decreases, has
+power-coordinate width at least a positive constant times delta^2.
+
+A second opening around the ENTIRE repeated-middle family follows
+from (6.1) and the prior exact signed middle-gap transfer. If
+M_+ has roots (m,x,x,1) in the same arbitrary U and d=x^s-y^s,
+then, including all singular faces,
+  Delta_s(M)>=Delta_s(M_+)-d[ss'+alpha log(4e/d)].           (7.4)
+The loss is zero at d=0. Its proof expands (1.2), uses the exact
+nonnegative field coefficients
+  gamma_j(exp(beta_j)-1)-alpha beta_j>=0,
+and integrates log((S+v)/v) for the scalar entropy change. It is
+reproved in the predecessor and its audit. Equations (6.1),(7.4)
+give strict positivity whenever
+  d[ss'+alpha log(4e/d)]<sigma_s(b,c).                    (7.5)
+One may replace sigma by the stronger exact minimum nu if desired.
+Thus the complete all-real middle-gap criterion is explicitly
+computable from s,b,c,d, with no unresolved compactness constant.
+This is valid for every real s>1, not only a neighborhood of s=3.
+It does not cover arbitrary large middle gaps.
+
+8. Exact transverse Gibbs obstruction as caps coalesce
+
+For every strict b<c the physical scalar observable X=kI has
+Delta_s=0 in the full physical deficit, since L(I)=0 and its normalized
+power density is D. Normalize the top root of M to one. Its exact
+ordered roots for c=b+delta and b>0 are
+  ( n^2 exp(-delta/s), n exp(-delta/s), n, 1 ).             (8.1)
+In physical occupation order the middle two entries are reversed:
+  diag(n^2 exp(-delta/s), n, n exp(-delta/s), 1).
+Thus the sorted spectrum (8.1) is attained by the fixed unitary swapping
+the 01 and 10 columns. The sorted roots are ALL DISTINCT and positive.
+They converge to the exceptional anchor as delta decreases to zero and have first-order displacement
+  -(delta/s)(n^2,n,0,0)+O(delta^2).                        (8.2)
+Their power-coordinate distance in Section 7 is exactly
+  eps_Gibbs=(q^2+q)(1-exp(-delta))
+            =(q^2+q)delta+O(delta^2).                     (8.3)
+Thus no positive-deficit ball about the exceptional spectrum can
+have radius independent of delta. More sharply, in this metric any
+claim that the deficit is strictly positive for every frame and all
+spectra at distance <=R_delta fails when R_delta>=eps_Gibbs.
+This is an exact attained transverse zero, with exact speed, rather
+than a numerical direction or an auxiliary-generator obstruction.
+At b=0 the Gibbs roots have endpoint ties
+(exp(-delta/s),exp(-delta/s),1,1); the same distance (8.3) and
+zero-deficit obstruction hold, though they are not four distinct.
+
+This also identifies the danger in indiscriminate continuation from
+repeated-middle strictness: at b=c the only repeated-middle zero is
+the Gibbs spectrum, and its actual detuned four-root continuation
+continues to be an equality. A large-gap theorem must accommodate
+this equality curve. The current proof supplies a rigorous positive
+cone of width order delta^2, with a sharp center margin and an exact
+order-delta transverse obstruction; it does NOT assert optimal
+intermediate widths, all-gap nonnegativity, more than two modes,
+arbitrary commutation signs, or all of Remark 3.15.
+
+9. Verification and retained artifacts
+
+The analytic argument is independent of numerics. replay.py checks
+literal source-generator energies, directed cell energies, the exact
+exceptional attained minimum, the angular identity and maximum-
+principle bound, explicit lower margins, and the exact Gibbs zero in
+complex rational-phase frames at high precision. It also checks the
+closed-cap quadratic limit. Its results are in replay-result.txt.
+These are algebra/numerical consistency checks, not substitutes for
+universal proof or a Lean/kernel certificate.
+
+All persistent task artifacts are in this assigned research directory.
+No build, remote write, repository mutation, new worktree, Pro call, or
+additional worker was used. One initial regenerable PDF download was
+briefly placed in /tmp before the HTML route succeeded; it has been
+removed. Subsequent artifacts were written only here. The primary HTML
+and selected excerpts are retained as source evidence; proof and replay
+are persistent deliverables. No worktree or download/extraction cleanup
+remains outstanding.

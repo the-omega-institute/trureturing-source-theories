@@ -1,0 +1,25 @@
+**推论 12.3 (a genuine open neighborhood containing four distinct roots).** For each fixed $s>1$, $b\ge0$ and $0<\delta\le1$, the strict condition $\varepsilon<K_{s,b}\delta$ defines a relative open neighborhood of the entire exceptional orbit in the normalized sorted spectral chamber. Its inverse image under normalization by the largest eigenvalue is an open neighborhood of that orbit and its positive scales in the space of positive definite Hermitian matrices. Every matrix in it satisfies (12.2), in every complex frame. This neighborhood contains an open set of matrices with four distinct positive eigenvalues.
+
+For an arbitrary finite strict pair $0\le b<c$, with no restriction on $c-b$, an explicit alternative radius is
+
+$$
+\begin{aligned}
+\ell_0&=(q^2/2)^{1/s},&L_0&=\max(1,\ell_0^{s-2}),\\
+C_{\rm root}&=2ss'sL_0+A_s(c)s\left[2\log(1+e^c)+b+c+\log4+s|\log\ell_0|\right],\\
+C_{\rm star}&=C_{\rm root}/\ell_0^{s-1},&
+R_{\rm all}&=\min\{q^2/2,s\mu_s(b,c)/(2C_{\rm star})\}>0.
+\end{aligned} \tag{12.9}
+$$
+
+For $\varepsilon<R_{\rm all}$ the deficit is strictly greater than $h_0^s\mu_s(b,c)/2$. This gives the same genuine-neighborhood conclusion for every finite strict pair; (12.2) supplies the stronger linear radius as the gap closes.
+
+Proof. Ordered eigenvalues and the positive largest eigenvalue are continuous. Hence the strict spectral condition has an open inverse image; the cutoff proved above makes every member positive definite. For $b>0$, choose
+
+$$
+0<\tau<\min\{(n-n^2)/2,(1-n)/2,K_{s,b}\delta/(4s)\}.
+$$
+
+The four roots $(n^2,n-\tau,n+\tau,1)$ are strictly ordered and have $\varepsilon\le2s\tau<K_{s,b}\delta/2$, since the derivative of $t^s$ on $[0,1]$ is at most $s$. For $b=0$, choose $0<\tau<\min\{1/6,K_{s,0}\delta/(12s)\}$; the strictly ordered roots $(1-3\tau,1-2\tau,1-\tau,1)$ have $\varepsilon\le6s\tau<K_{s,0}\delta/2$. Strict spectral gaps and strict radius inequality persist in an open neighborhood of either example. Congruence by the fixed $G^{-1}$ transfers these open neighborhoods to physical positive observables $X$.
+
+For (12.9), [author §7][sharp-author] and [audit §5][sharp-audit] bound each root derivative of the physical deficit by $C_{\rm root}$ on $[\ell_0,1]$, using the actual directed row and column sums. A straight power-coordinate path from the anchor remains in this box and has total root variation at most $\varepsilon/(s\ell_0^{s-1})$. Hence $\Phi\ge\mu_s(b,c)-C_{\rm star}\varepsilon/s>\mu_s(b,c)/2$ at unit scale. The same continuity and splitting proof applies with $R_{\rm all}$ replacing $K_{s,b}\delta$. This proves an actual neighborhood for every finite strict pair. $\square$
+

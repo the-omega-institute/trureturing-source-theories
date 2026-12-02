@@ -1,0 +1,21 @@
+PASS: analytic proof consistency replay
+mpmath precision: 75 decimal digits
+Exact symbolic CAR identities and 3 exact complex unitary frames: PASS
+Constrained-angle grids: 140
+Exceptional physical matrix cases: 54
+Genuine four-distinct-root physical matrix cases: 54
+Closed-cap quadratic asymptotic cases: 12
+Qubit physical/Bloch equality consistency cases: 240
+Explicit uniform all-spectrum floor cases: 84
+12 strict rank-one qubit angular-minimum limits: PASS
+18 exact physical Gibbs-zero/transverse checks: PASS
+Residual maxima (high precision, not interval/kernel certificates):
+  angular-identity: 4.2317226e-76
+  attained-sharp-minimum: 1.2436083e-75
+  exact-transverse-distance: 1.381787e-76
+  physical-Gibbs-zero: 2.720141e-76
+  qubit-Bloch-vs-physical: 1.3126976e-75
+  real-deficit: 4.191641e-77
+  source-vs-directed-energy: 1.9345018e-75
+SHA256 proof.txt: c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff
+No numerical sampling is used as a universal proof.

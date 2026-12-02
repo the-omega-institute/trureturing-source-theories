@@ -1,0 +1,125 @@
+[
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "Library/SpinModels/wu2026sharp.md",
+    "snapshot": "pinned-inputs/wu2026sharp.md",
+    "bytes": 1207,
+    "sha256": "6c83dea26b3395713d2ab3617023ba37ffc3ba6bc150f1e2b1f24980f7b587f9"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "lake-manifest.json",
+    "snapshot": "pinned-inputs/lake-manifest.json",
+    "bytes": 3573,
+    "sha256": "7195531ee8b74c6bc0de837e98b848be01b6de88b44901b1e0eadaa93737f21c"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "D5/S3/Quantum/Semigroups/WuRepeatedMiddleCubic.lean",
+    "snapshot": "pinned-inputs/WuRepeatedMiddleCubic.lean",
+    "bytes": 25965,
+    "sha256": "06d875607a0f96309a71c8b165e4a647bc25dce6d5d6b15fbcbaff3bdb1c6de2"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "D5/S3/Quantum/Semigroups/WuCubicRankTwoCut.lean",
+    "snapshot": "pinned-inputs/WuCubicRankTwoCut.lean",
+    "bytes": 15815,
+    "sha256": "9b2368f5df00bab9ee9824f90f4445464c885c829a4c5557a4d8fd64a1f38a38"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "D5/S3/Quantum/Semigroups/WuAlignedRealPowerOrbit.lean",
+    "snapshot": "pinned-inputs/WuAlignedRealPowerOrbit.lean",
+    "bytes": 14605,
+    "sha256": "aefbd709dcb6f20965c05c4c26281315b3db51a258435e4c128921762e5a5485"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.lean",
+    "snapshot": "pinned-inputs/WuTwoTemperatureCubicPhysicalBridge.lean",
+    "bytes": 18236,
+    "sha256": "583ab6887616d4fa3d5b76dcf2b71b0b7822ed7fde593bb9ea7f3aec901164bb"
+  },
+  {
+    "kind": "git-blob",
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+    "path": "D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicDeficit.lean",
+    "snapshot": "pinned-inputs/WuTwoTemperatureCubicDeficit.lean",
+    "bytes": 9334,
+    "sha256": "c2e5d815d631b93cfa50ff0c8caf64adf867442fa43cb3130ac9b77bc6b55e33"
+  },
+  {
+    "kind": "local-proof",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-exceptional-gibbs-margin-audit-20261203/reviewed-proof.txt",
+    "snapshot": "reviewed-proof.txt",
+    "bytes": 27540,
+    "sha256": "c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff"
+  },
+  {
+    "kind": "local-proof",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-exceptional-gibbs-four-root-20261203/proof.txt",
+    "snapshot": "pinned-inputs/next-wu-exceptional-gibbs-four-root-20261203-proof.txt",
+    "bytes": 27540,
+    "sha256": "c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff"
+  },
+  {
+    "kind": "local-proof",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-unequal-middle-extension-20261203/proof.txt",
+    "snapshot": "pinned-inputs/next-wu-unequal-middle-extension-20261203-proof.txt",
+    "bytes": 19304,
+    "sha256": "c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468"
+  },
+  {
+    "kind": "local-proof",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt",
+    "snapshot": "pinned-inputs/next-wu-unequal-real-repeated-middle-audit-20261203-proof.txt",
+    "bytes": 19719,
+    "sha256": "97151d1e281300a7fc173d0906c65af6d357e4d7566655dbe6652db347e05711"
+  },
+  {
+    "kind": "official-http",
+    "url": "https://arxiv.org/html/2610.33686v1",
+    "retrieved": "2026-12-03",
+    "snapshot": "wu-current-v1.html",
+    "bytes": 1000582,
+    "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+  },
+  {
+    "kind": "official-http",
+    "url": "https://arxiv.org/abs/2610.33686",
+    "retrieved": "2026-12-03",
+    "snapshot": "wu-current-abs.html",
+    "bytes": 38313,
+    "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1"
+  },
+  {
+    "kind": "official-http",
+    "url": "https://arxiv.org/abs/2606.17729",
+    "retrieved": "2026-12-03",
+    "snapshot": "dong-current-abs.html",
+    "bytes": 41680,
+    "sha256": "e1e379125adde5bbada37d366717f21078012999de0b704bf268753b9bf18be2"
+  },
+  {
+    "kind": "official-http",
+    "url": "https://arxiv.org/abs/2610.28902",
+    "retrieved": "2026-12-03",
+    "snapshot": "beigi-current-abs.html",
+    "bytes": 40035,
+    "sha256": "fc250bbd1719dcdf88a954f0b02886f9468e0edf637a0d3eb9bf1ccd48e38f60"
+  }
+]

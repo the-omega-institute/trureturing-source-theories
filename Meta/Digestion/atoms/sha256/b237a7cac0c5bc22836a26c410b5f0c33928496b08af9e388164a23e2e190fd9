@@ -1,0 +1,16 @@
+**引理 12.1 (occupation defect controls the complex directed tables).** Fix $s>1$, $b>0$ and $M_0(U)=U\operatorname{diag}(n^2,n,n,1)U^\ast$. If $p_-,p_+$ are its endpoint unit vectors, set
+
+$$
+\eta=\langle p_-,(N_w+N_c)p_-\rangle+\langle p_+,(2I-N_w-N_c)p_+\rangle.
+$$
+
+There is a frame $U_0$ with endpoint columns $|00\rangle,|11\rangle$ and paired orthonormal middle columns in $\operatorname{span}\{|01\rangle,|10\rangle\}$ such that, for each literal jump,
+
+$$
+\sum_{i,k}\left|\,|(U^\ast J_jU)_{ik}|^2-|(U_0^\ast J_jU_0)_{ik}|^2\,\right|\le128\eta,
+\quad
+\left|\langle u_i,\log(d_b\otimes d_b)u_i\rangle-\langle u_{0i},\log(d_b\otimes d_b)u_{0i}\rangle\right|\le b\eta. \tag{12.1}
+$$
+
+Proof. This is [audit §7][sharp-audit], including complex phases. For $\eta\ge1/8$, both directed tables have total mass two, so their distance is at most $4\le32\eta$. For $\eta<1/8$, split physical rows into even endpoints and odd middle states and write $U=\left(\begin{smallmatrix}A&C\\B&D\end{smallmatrix}\right)$. Choose endpoint phases with nonnegative diagonal in $A$. Then $\|B\|_F^2=\|C\|_F^2\le\eta$, the diagonal errors of $A$ are at most $\eta$, and the polar unitary $V$ of $D$ satisfies $\|D-V\|\le\eta$. Take $U_0=\operatorname{diag}(I,V)$ in these reordered coordinates. Each literal jump has blocks $\left(\begin{smallmatrix}0&R\\S&0\end{smallmatrix}\right)$, with $R=|00\rangle r^\ast$ and $S=t|11\rangle^\ast$ for unit vectors $r,t$. The two diagonal blocks of $U^\ast J_jU$ have total squared norm at most $8\eta$. In each off-diagonal block its supported row or column differs from that of $U_0$ by at most $3\eta$ in Euclidean norm, and the unsupported row or column has norm at most $2\sqrt\eta$. Their weight-table costs are at most $12\eta$ each, hence at most $32\eta$ in total, within (12.1). The field bound follows because $N_w+N_c$ has eigenvalues $0,1,1,2$; the total endpoint mass of the middle columns is at most $\eta$. These are bounds on squared matrix entries, avoiding a square-root loss in the perturbation argument. $\square$
+

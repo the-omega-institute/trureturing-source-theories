@@ -1,0 +1,29 @@
+ACCEPTED: no proof-level error found in the pinned candidate.
+
+Verified for every real s>1, finite 0<=b<c, and every complex U(4):
+the exact attained exceptional minimum and its unique minimizing MATRIX
+(with arbitrary middle basis; at b=0 the orbit is {I}), positive lower
+margin, q(1-A_s(b))(c-b)^2/2 asymptotics, strict nonzero repeated-middle
+inequality including singular faces, equal-cap equality X=lambda I,
+and both stated four-root openings. Literal CAR signs, ordinary trace,
+source/target ordering and the Wick-jump conjugation were checked.
+
+NEW: proof.txt §8 proves a genuinely linear sufficient radius. It gives
+closed elementary constants K_{s,b}>0 and m0>0, independent of delta,
+such that for 0<delta=c-b<=1 and q=exp(-b),
+  |m^s-q^2|+|y^s-q|+|x^s-q| <= K_{s,b} delta
+implies Delta(U diag(m,y,x,1)U*) >= m0 delta^2/2 >0 for EVERY U(4).
+The case b=0 is proved separately. The exact Gibbs zero is at distance
+(q^2+q)(1-exp(-delta)); hence the possible uniform-frame ball radius
+has sharp ORDER Theta(delta), without an asserted optimal coefficient.
+
+The unrestricted all-real four-root and arbitrary-mode/sign statements
+in Wu (3.54) remain open here. No Lean/kernel acceptance is claimed.
+
+Official current Wu history/HTML and directly relevant cited abstracts
+were checked on 2026-12-03. input-manifest.json pins exact bytes; main
+sources were read only with git show at a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388.
+The 65-digit independent replay passes; results are replay-result.json.
+No builds, workers, worktrees, remote mutations or heavy jobs were used.
+All persistent writes are proof/evidence in this assigned directory;
+no temporary tree or outside artifact remains to clean.

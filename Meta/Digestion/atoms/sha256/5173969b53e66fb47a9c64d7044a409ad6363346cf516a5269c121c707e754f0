@@ -1,0 +1,35 @@
+**引理 11.1 (qubit equality and constrained angular minimum).** For every finite $\beta\ge0$, let $F_\beta(B)=E_\beta(B;e)-A_s(\beta)H_\beta(B)$ be the physical qubit deficit from §4. For every positive semidefinite $B$,
+
+$$
+F_\beta(B)=0\quad\Longleftrightarrow\quad B^s=\lambda d_\beta\text{ for some }\lambda\ge0. \tag{11.2}
+$$
+
+If its positive sorted roots are $v\le w$ and $u=(s/2)\log(w/v)\le h=\beta/2$, the minimum over the qubit's complex eigenframes is attained with the larger root on the larger Gibbs weight. For $h>0$ put $k=|1-2/s|$, $r=1-k^2=4/(ss')$. Then
+
+$$
+\frac{F_\beta(B)}{\operatorname{Tr}B^s}\ge
+\frac{(h-u)^2}{(2+h^2/4)^2\cosh(kh)\cosh(h)^3},\qquad 0\le u\le h. \tag{11.3}
+$$
+
+Proof. The complete Bloch calculation is [author §§2–3][sharp-author] and [audit §3][sharp-audit]. Write $rF_\beta/\operatorname{Tr}B^s=A(u)+B_0(u)z+C(u)z^2=G_0(u)+C(u)(z-z_0(u))^2$, where $-1\le z\le1$, the Gibbs direction is $z=1$, and
+
+$$
+C(u)=\frac{\cosh(kh)}{2\cosh h}\left(1-\frac{\cosh(ku)}{\cosh u}\right).
+$$
+
+For $h>0$, differentiation using Wu v1 Lemma 2.2 gives
+
+$$
+G_0(u)\ge\frac{r\operatorname{sech}^2(\max(u,h))(u^2-h^2)^2}{48\cosh h\cosh(kh)}.
+$$
+
+It is strict off $u=h$; at $u=h>0$ the angular square vanishes only at $z=1$. The rank-one limit is strict by monotonicity of $G_0$ above $h$, retaining its positive value at $h+1$. At $u=0$ take continuity. At $h=0$ the separate angular minimum $g$ of the normalized polynomial satisfies $g'(u)=\operatorname{sech}^2u\,[R(u)-ru]/2$, where $R'(u)=r\cosh(ku)\cosh u$ and $R(0)=0$. Thus $R(u)-ru\ge ru^3/6$ and $F_0/\operatorname{Tr}B^s\ge\operatorname{sech}^2u\,u^4/48>0$ for $0<u<\infty$; monotonicity also handles rank one. This proves (11.2), including zero and singular qubits.
+
+For the constrained minimum define
+
+$$
+D_0(u)=\frac{\cosh h\cosh(kh)-1}{\sinh h}\sinh u-\cosh(kh)\cosh u+\cosh(k(h-u)).
+$$
+
+It satisfies $D_0(0)=D_0(h)=0$, $(-\partial_u^2+1)D_0=r\cosh(k(h-u))\ge r$, and $B_0+2C=-D_0/(\cosh h\cosh u)$. Comparison with $ru(h-u)/(2+h^2/4)$ by the Dirichlet maximum principle gives $D_0\ge ru(h-u)/(2+h^2/4)$. Hence $B_0+2C<0$ for $0<u<h$: the constrained minimum is $z=1$, uniquely for $u>0$, also at $u=h$. Finally $\cosh u-\cosh(ku)\le ru^2\cosh h/2$ in the angular square proves (11.3); $u=0$ follows by continuity. The vertex beyond $z=1$ is never treated as a physical frame. $\square$
+

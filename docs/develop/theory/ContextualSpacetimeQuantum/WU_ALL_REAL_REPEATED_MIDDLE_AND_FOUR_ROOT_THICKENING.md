@@ -532,3 +532,278 @@ The full inherited proof bytes and all supplied review companions are linked bel
 [claim-pins]: ../../wu-real-exponents-20261203/source-claim-pins.json
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Sharp exceptional margin and repeated-middle equalities
+
+This append extends §§5 and 9 at Theory `dev` commit `dfddc95a854ba8c743b7511ba319d58bf58fefc8`. Their statements that exceptional strictness was not then supplied remain historical records, with every earlier byte and number preserved. The additional information is proved below and in the complete [author proof][sharp-author] and [independent audit proof][sharp-audit]. The audit accepts the author theorem and additionally proves the linear opening in §12. Requests [#1144][request1144] receives this finite two-CAR advancement; its unrestricted original target remains open.
+
+Throughout this append, $b=\beta_w$, $c=\beta_c$, and $\Phi_{s;b,c}(M)$ denotes exactly the physical deficit of §2. Thus $M=GXG$, $D=d_b\otimes d_c$, $G=D^{1/(2s)}$, $d_v=\operatorname{diag}(a_v,1-a_v)$, $a_v=(1+e^v)^{-1}$, and the coefficient is always $A_s(c)$. In occupation order $00,01,10,11$, the jumps are literally $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$. Traces are ordinary, and $f(t)=t\log t$, $f(0)=0$. In particular,
+
+$$
+\Phi_{s;b,c}(M)=\frac{ss'}4\operatorname{Tr}\!\left[M^{s-1}G L(G^{-1}MG^{-1})G\right]
+-A_s(c)\left[\operatorname{Tr}f(M^s)-f(\operatorname{Tr}M^s)-\operatorname{Tr}(M^s\log D)\right],
+\quad s'=\frac{s}{s-1}. \tag{11.1}
+$$
+
+All frames below are arbitrary complex unitaries, and all exponents are real $1<s<\infty$. No diagonal-input or real-frame restriction is imposed. Homogeneity gives $\Phi(h_0M)=h_0^s\Phi(M)$ for $h_0>0$.
+
+**引理 11.1 (qubit equality and constrained angular minimum).** For every finite $\beta\ge0$, let $F_\beta(B)=E_\beta(B;e)-A_s(\beta)H_\beta(B)$ be the physical qubit deficit from §4. For every positive semidefinite $B$,
+
+$$
+F_\beta(B)=0\quad\Longleftrightarrow\quad B^s=\lambda d_\beta\text{ for some }\lambda\ge0. \tag{11.2}
+$$
+
+If its positive sorted roots are $v\le w$ and $u=(s/2)\log(w/v)\le h=\beta/2$, the minimum over the qubit's complex eigenframes is attained with the larger root on the larger Gibbs weight. For $h>0$ put $k=|1-2/s|$, $r=1-k^2=4/(ss')$. Then
+
+$$
+\frac{F_\beta(B)}{\operatorname{Tr}B^s}\ge
+\frac{(h-u)^2}{(2+h^2/4)^2\cosh(kh)\cosh(h)^3},\qquad 0\le u\le h. \tag{11.3}
+$$
+
+Proof. The complete Bloch calculation is [author §§2–3][sharp-author] and [audit §3][sharp-audit]. Write $rF_\beta/\operatorname{Tr}B^s=A(u)+B_0(u)z+C(u)z^2=G_0(u)+C(u)(z-z_0(u))^2$, where $-1\le z\le1$, the Gibbs direction is $z=1$, and
+
+$$
+C(u)=\frac{\cosh(kh)}{2\cosh h}\left(1-\frac{\cosh(ku)}{\cosh u}\right).
+$$
+
+For $h>0$, differentiation using Wu v1 Lemma 2.2 gives
+
+$$
+G_0(u)\ge\frac{r\operatorname{sech}^2(\max(u,h))(u^2-h^2)^2}{48\cosh h\cosh(kh)}.
+$$
+
+It is strict off $u=h$; at $u=h>0$ the angular square vanishes only at $z=1$. The rank-one limit is strict by monotonicity of $G_0$ above $h$, retaining its positive value at $h+1$. At $u=0$ take continuity. At $h=0$ the separate angular minimum $g$ of the normalized polynomial satisfies $g'(u)=\operatorname{sech}^2u\,[R(u)-ru]/2$, where $R'(u)=r\cosh(ku)\cosh u$ and $R(0)=0$. Thus $R(u)-ru\ge ru^3/6$ and $F_0/\operatorname{Tr}B^s\ge\operatorname{sech}^2u\,u^4/48>0$ for $0<u<\infty$; monotonicity also handles rank one. This proves (11.2), including zero and singular qubits.
+
+For the constrained minimum define
+
+$$
+D_0(u)=\frac{\cosh h\cosh(kh)-1}{\sinh h}\sinh u-\cosh(kh)\cosh u+\cosh(k(h-u)).
+$$
+
+It satisfies $D_0(0)=D_0(h)=0$, $(-\partial_u^2+1)D_0=r\cosh(k(h-u))\ge r$, and $B_0+2C=-D_0/(\cosh h\cosh u)$. Comparison with $ru(h-u)/(2+h^2/4)$ by the Dirichlet maximum principle gives $D_0\ge ru(h-u)/(2+h^2/4)$. Hence $B_0+2C<0$ for $0<u<h$: the constrained minimum is $z=1$, uniquely for $u>0$, also at $u=h$. Finally $\cosh u-\cosh(ku)\le ru^2\cosh h/2$ in the angular square proves (11.3); $u=0$ follows by continuity. The vertex beyond $z=1$ is never treated as a physical frame. $\square$
+
+**定理 11.2 (sharp exceptional repeated-middle minimum).** For every finite $0\le b<c$, every real $s>1$, and $h_0>0$, put $q=e^{-b}$, $n=e^{-b/s}$ and
+
+$$
+\begin{aligned}
+C_c(v,w)&=\frac{ss'}{2(1+e^c)}(e^{c/s}v-w)\bigl((e^{c/s}v)^{s-1}-w^{s-1}\bigr),\\
+h_c(v,w)&=f(v^s)+f(w^s)-f(v^s+w^s)-v^s\log a_c-w^s\log(1-a_c),\\
+\mu_s(b,c)&=(1+q)\left[C_c(n,1)-A_s(c)h_c(n,1)\right].
+\end{aligned} \tag{11.4}
+$$
+
+Then the exact attained minimum over all complex $U\in U(4)$ is
+
+$$
+\min_U\Phi_{s;b,c}\!\left(h_0U\operatorname{diag}(n^2,n,n,1)U^\ast\right)=h_0^s\mu_s(b,c)>0. \tag{11.5}
+$$
+
+For $b>0$ the unique minimizing matrix is $h_0\operatorname{diag}(n^2,n,n,1)$ in physical occupation order. Endpoint phases and an arbitrary complex middle $U(2)$ basis do not change that matrix. For $b=0$ the orbit is the singleton $\{h_0I\}$, attained by every frame. With $H_c=c/2$,
+
+$$
+\mu_s(b,c)\ge\frac{(1+q)^2(c-b)^2}{4(2+H_c^2/4)^2\cosh(kH_c)\cosh(H_c)^3}>0. \tag{11.6}
+$$
+
+For fixed $b\ge0$ and $\delta=c-b\downarrow0$,
+
+$$
+\mu_s(b,b+\delta)=\frac q2(1-A_s(b))\delta^2+O(\delta^3). \tag{11.7}
+$$
+
+The remainder is uniform for $(s,b)$ in compact subsets of $(1,\infty)\times[0,\infty)$; at $b=0$ its quadratic coefficient is $1/4$ for every $s>1$.
+
+Proof. In (4.11), $I_s=0$ and the two cold auxiliary spectra are $(n^2,n)$ and $(n,1)$, each with contrast $u=b/2<c/2$. Lemma 11.1 and homogeneity show that their sum is at least $(1+q)F_c(\operatorname{diag}(n,1))=\mu_s(b,c)$. All other summands are nonnegative. The physical diagonal anchor attains this bound simultaneously: both $L_j$ vanish, the warm $F$ and $H$ vanish, and the cold qubits attain their constrained minima. For $b>0$, equality forces cold endpoint occupations $\nu_-^c=0$, $\nu_+^c=1$; the positive warm-surplus coefficient forces $\nu_-^w=0$, $\nu_+^w=1$. Their common empty/full lines are precisely $|00\rangle,|11\rangle$, proving matrix uniqueness. For $b=0$ every root is one. Summing (11.3) with total auxiliary mass $(1+q)^2$ proves (11.6).
+
+Directly,
+
+$$
+\begin{aligned}
+C_c(n,1)&=\frac{ss'}{2(1+e^c)}(e^{\delta/s}-1)(e^{(s-1)\delta/s}-1),\\
+h_c(n,1)&=(1+q)\log\frac{1+e^{b+\delta}}{1+e^b}-\delta.
+\end{aligned}
+$$
+
+Both have expansion $q\delta^2/[2(1+q)]+O(\delta^3)$. Substitution gives (11.7); joint analyticity, with the removable value $A_s(0)=1/2$, gives the stated uniformity. Full attainment and constant calculations are [author §§4–5][sharp-author] and [audit §§4–5][sharp-audit]. $\square$
+
+**推论 11.3 (strict and equal-cap repeated-middle scopes).** For every real $s>1$, every finite $0\le b<c$, every $h_0>0$, every $U\in U(4)$, and every $0\le m\le n\le1$, the nonzero repeated-middle matrix $M=h_0U\operatorname{diag}(m,n,n,1)U^\ast$ has $\Phi_{s;b,c}(M)>0$. All singular and tied faces are included. At equal finite caps $b=c=\beta\ge0$, equality in this family is exactly $X=\lambda I$, $\lambda\ge0$. The zero input always has zero deficit.
+
+Proof. Proposition 5.1 is strict except at its exceptional pair, where Theorem 11.2 is strict. For equal caps, (4.11) forces $I_s=0$ and every qubit deficit to vanish. By (11.2), for $\beta>0$ this forces $n=e^{-\beta/s}$, $m=n^2$, and the simultaneous physical empty/full endpoint lines, so $M$ is proportional to $D^{1/s}$ and $X$ is scalar. For $\beta=0$ the upper qubits force $n=1$, then $I_s=0$ forces $m=1$. Conversely scalar $X$ has zero energy and entropy. Continuity and (11.2) include all singular faces. $\square$
+
+## 12. A linear opening and an actual matrix neighborhood
+
+**引理 12.1 (occupation defect controls the complex directed tables).** Fix $s>1$, $b>0$ and $M_0(U)=U\operatorname{diag}(n^2,n,n,1)U^\ast$. If $p_-,p_+$ are its endpoint unit vectors, set
+
+$$
+\eta=\langle p_-,(N_w+N_c)p_-\rangle+\langle p_+,(2I-N_w-N_c)p_+\rangle.
+$$
+
+There is a frame $U_0$ with endpoint columns $|00\rangle,|11\rangle$ and paired orthonormal middle columns in $\operatorname{span}\{|01\rangle,|10\rangle\}$ such that, for each literal jump,
+
+$$
+\sum_{i,k}\left|\,|(U^\ast J_jU)_{ik}|^2-|(U_0^\ast J_jU_0)_{ik}|^2\,\right|\le128\eta,
+\quad
+\left|\langle u_i,\log(d_b\otimes d_b)u_i\rangle-\langle u_{0i},\log(d_b\otimes d_b)u_{0i}\rangle\right|\le b\eta. \tag{12.1}
+$$
+
+Proof. This is [audit §7][sharp-audit], including complex phases. For $\eta\ge1/8$, both directed tables have total mass two, so their distance is at most $4\le32\eta$. For $\eta<1/8$, split physical rows into even endpoints and odd middle states and write $U=\left(\begin{smallmatrix}A&C\\B&D\end{smallmatrix}\right)$. Choose endpoint phases with nonnegative diagonal in $A$. Then $\|B\|_F^2=\|C\|_F^2\le\eta$, the diagonal errors of $A$ are at most $\eta$, and the polar unitary $V$ of $D$ satisfies $\|D-V\|\le\eta$. Take $U_0=\operatorname{diag}(I,V)$ in these reordered coordinates. Each literal jump has blocks $\left(\begin{smallmatrix}0&R\\S&0\end{smallmatrix}\right)$, with $R=|00\rangle r^\ast$ and $S=t|11\rangle^\ast$ for unit vectors $r,t$. The two diagonal blocks of $U^\ast J_jU$ have total squared norm at most $8\eta$. In each off-diagonal block its supported row or column differs from that of $U_0$ by at most $3\eta$ in Euclidean norm, and the unsupported row or column has norm at most $2\sqrt\eta$. Their weight-table costs are at most $12\eta$ each, hence at most $32\eta$ in total, within (12.1). The field bound follows because $N_w+N_c$ has eigenvalues $0,1,1,2$; the total endpoint mass of the middle columns is at most $\eta$. These are bounds on squared matrix entries, avoiding a square-root loss in the perturbation argument. $\square$
+
+**定理 12.2 (linear sufficient radius, including a separate tracial-warm case).** Fix $s>1$ and finite $b\ge0$. There are the following explicit constants $K_{s,b}>0$, $m_0>0$, independent of $\delta$, such that for every $0<\delta=c-b\le1$, every complex $U\in U(4)$, every $h_0>0$, and every sorted $0\le m\le y\le x\le1$,
+
+$$
+\varepsilon:=|m^s-q^2|+|y^s-q|+|x^s-q|\le K_{s,b}\delta
+\quad\Longrightarrow\quad
+\Phi_{s;b,b+\delta}\!\left(h_0U\operatorname{diag}(m,y,x,1)U^\ast\right)\ge\frac{h_0^s m_0\delta^2}{2}>0. \tag{12.2}
+$$
+
+Here $q=e^{-b}$, $n=e^{-b/s}$, $k=|1-2/s|$, $r=1-k^2$, $Q_s=ss'$, and all common constants are
+
+$$
+\begin{aligned}
+B&=b+1,& H_*&=B/2,& \ell&=n^2/2,\\
+m_0&=\frac{(1+q)^2}{4(2+H_*^2/4)^2\cosh(kH_*)\cosh(H_*)^3},\\
+\mathcal L&=\log4+s|\log\ell|+2\log(1+e^B),& L_2&=\max(1,\ell^{s-2}),& L_3&=\max(1,\ell^{s-3}),\\
+R_2&=s(s-1)L_2,& K_1&=Q_s[s+1+(s-1)L_2]/2,&K_\beta&=K_1,\\
+K_2&=Q_s[(s-1)(s+2)L_2+(s-1)|s-2|L_3]/2,& A_1&=1/(2Q_s),\\
+\mathcal H&=8K_2+(R_2\mathcal L+s^2+s^2/\ell)/2,\\
+P_*&=2K_\beta+A_1s\mathcal L+s/2,&G_*&=512K_1+sb/2,&\mathcal C&=\max(1,\mathcal H,P_*,G_*).
+\end{aligned} \tag{12.3}
+$$
+
+For $b>0$ define
+
+$$
+\begin{aligned}
+a_*&=\frac{q(1+q)[1-\cosh(kb/2)/\cosh(b/2)]}{8r\cosh H_*}>0,&
+\mathcal J&=\mathcal C+\mathcal C^2/(4a_*),\\
+\kappa&=\min\{\ell,1,m_0/(4\mathcal C),\sqrt{m_0/(4\mathcal J)}\},&
+K_{s,b}&=\min\{q^2(1-2^{-s}),s\ell^{s-1}\kappa\}.
+\end{aligned} \tag{12.4}
+$$
+
+For $b=0$ use the common constants evaluated at $b=0$, but instead set
+
+$$
+\mathcal C_0=\max(1,\mathcal H,P_*),\qquad
+\kappa_0=\min\{\ell,1,m_0/(4\mathcal C_0),\sqrt{m_0/(4\mathcal C_0)}\},\qquad
+K_{s,0}=\min\{1-2^{-s},s\ell^{s-1}\kappa_0\}. \tag{12.5}
+$$
+
+The constants have positive lower bounds on each compact slab $1<s_-\le s\le s_+<\infty$, $0<b_-\le b\le b_+<\infty$. The $b=0$ constants separately have positive lower bounds on compact $s$ intervals. No uniform positive radius constant as $b\downarrow0$ through the positive-$b$ formula is asserted.
+
+Proof. We give the perturbation argument, with every derivative estimate supplied by [audit §8][sharp-audit]. For $b>0$, retain the angular squares in Lemma 11.1 for both modes at the anchor. With occupation defect $\eta$ as in Lemma 12.1, the four block defects sum to $\eta$, their squared sum is at least $\eta^2/4$, and their masses are at least $q(1+q)$. This gives
+
+$$
+\Phi_{s;b,c}(M_0(U))\ge\mu_s(b,c)+a_*\eta^2\ge m_0\delta^2+a_*\eta^2. \tag{12.6}
+$$
+
+For roots $x_i\in[\ell,1]$, $x_4=1$, let $T=\sum_i x_i^s$, $\ell_i(c,U)=\langle u_i,\log(d_b\otimes d_c)u_i\rangle$, and $w_{ik}^j=|(U^\ast J_jU)_{ik}|^2$. The exact root gradient is
+
+$$
+g_i=\sum_{j,k}\left[\partial_1C_{\beta_j}(x_i,x_k)w_{ik}^j+\partial_2C_{\beta_j}(x_k,x_i)w_{ki}^j\right]
++A_s(c)s x_i^{s-1}\left[\log(T/x_i^s)+\ell_i(c,U)\right]. \tag{12.7}
+$$
+
+Expanding $C_\beta=\gamma[t^su^s+v^s-t^{s-1}u^{s-1}v-tu v^{s-1}]$, each coefficient $\gamma t^a$ for $a\in\{0,1,s-1,s\}$ is at most $Q_s/2$, and its $\beta$ derivative has magnitude no greater than itself. Thus $K_1,K_\beta,K_2$ bound its first root, mixed temperature/root, and second root derivatives. Also $|A_s'|\le A_1$, using $(1/A_s)'\le2/Q_s$ and $A_s\le1/2$. The actual directed row and column sums are at most one. With $1\le T\le4$, (12.3) therefore yields $|\partial_{x_k}g_i|\le\mathcal H$ and $|\partial_\delta g_i|\le P_*$. At $\delta=0$ every aligned anchor is Gibbs, so each $g_i(x_0,U_0,0)=0$, including both middle labels for arbitrary complex middle basis. Lemma 12.1 in (12.7) gives $|g_i(x_0,U,0)|\le G_*\eta$.
+
+Write $\rho=|m-n^2|+|y-n|+|x-n|$. Integrating along the straight root segment in the fixed frame gives
+
+$$
+\begin{aligned}
+\Phi_{s;b,c}(U\operatorname{diag}(m,y,x,1)U^\ast)
+&\ge m_0\delta^2+a_*\eta^2-\mathcal C(\delta+\eta)\rho-\mathcal C\rho^2\\
+&\ge m_0\delta^2-\mathcal C\delta\rho-\mathcal J\rho^2.
+\end{aligned} \tag{12.8}
+$$
+
+The second line completes the scalar square in $\eta$. For $\rho\le\kappa\delta$, each loss is at most $m_0\delta^2/4$. For $b=0$, $x_0=(1,1,1,1)$ is $I$ in every frame and every root differential vanishes at $\delta=0$. The separate estimate is $\Phi\ge m_0\delta^2-\mathcal C_0\delta\rho-\mathcal C_0\rho^2$, giving the conclusion with $\kappa_0$ without division by $a_*$.
+
+Finally $\varepsilon\le K_{s,b}\delta\le q^2(1-2^{-s})$ puts all moving roots in $[\ell,1]$. The mean value theorem gives $\rho\le\varepsilon/(s\ell^{s-1})$. The second term in the definition of $K$ therefore puts the entire segment in the proved regime. Scaling gives (12.2). Every factor is explicit and positive in its stated scope; continuity proves the compact uniformities. $\square$
+
+**推论 12.3 (a genuine open neighborhood containing four distinct roots).** For each fixed $s>1$, $b\ge0$ and $0<\delta\le1$, the strict condition $\varepsilon<K_{s,b}\delta$ defines a relative open neighborhood of the entire exceptional orbit in the normalized sorted spectral chamber. Its inverse image under normalization by the largest eigenvalue is an open neighborhood of that orbit and its positive scales in the space of positive definite Hermitian matrices. Every matrix in it satisfies (12.2), in every complex frame. This neighborhood contains an open set of matrices with four distinct positive eigenvalues.
+
+For an arbitrary finite strict pair $0\le b<c$, with no restriction on $c-b$, an explicit alternative radius is
+
+$$
+\begin{aligned}
+\ell_0&=(q^2/2)^{1/s},&L_0&=\max(1,\ell_0^{s-2}),\\
+C_{\rm root}&=2ss'sL_0+A_s(c)s\left[2\log(1+e^c)+b+c+\log4+s|\log\ell_0|\right],\\
+C_{\rm star}&=C_{\rm root}/\ell_0^{s-1},&
+R_{\rm all}&=\min\{q^2/2,s\mu_s(b,c)/(2C_{\rm star})\}>0.
+\end{aligned} \tag{12.9}
+$$
+
+For $\varepsilon<R_{\rm all}$ the deficit is strictly greater than $h_0^s\mu_s(b,c)/2$. This gives the same genuine-neighborhood conclusion for every finite strict pair; (12.2) supplies the stronger linear radius as the gap closes.
+
+Proof. Ordered eigenvalues and the positive largest eigenvalue are continuous. Hence the strict spectral condition has an open inverse image; the cutoff proved above makes every member positive definite. For $b>0$, choose
+
+$$
+0<\tau<\min\{(n-n^2)/2,(1-n)/2,K_{s,b}\delta/(4s)\}.
+$$
+
+The four roots $(n^2,n-\tau,n+\tau,1)$ are strictly ordered and have $\varepsilon\le2s\tau<K_{s,b}\delta/2$, since the derivative of $t^s$ on $[0,1]$ is at most $s$. For $b=0$, choose $0<\tau<\min\{1/6,K_{s,0}\delta/(12s)\}$; the strictly ordered roots $(1-3\tau,1-2\tau,1-\tau,1)$ have $\varepsilon\le6s\tau<K_{s,0}\delta/2$. Strict spectral gaps and strict radius inequality persist in an open neighborhood of either example. Congruence by the fixed $G^{-1}$ transfers these open neighborhoods to physical positive observables $X$.
+
+For (12.9), [author §7][sharp-author] and [audit §5][sharp-audit] bound each root derivative of the physical deficit by $C_{\rm root}$ on $[\ell_0,1]$, using the actual directed row and column sums. A straight power-coordinate path from the anchor remains in this box and has total root variation at most $\varepsilon/(s\ell_0^{s-1})$. Hence $\Phi\ge\mu_s(b,c)-C_{\rm star}\varepsilon/s>\mu_s(b,c)/2$ at unit scale. The same continuity and splitting proof applies with $R_{\rm all}$ replacing $K_{s,b}\delta$. This proves an actual neighborhood for every finite strict pair. $\square$
+
+## 13. Literal physical Gibbs curve and the matching radius order
+
+**命题 13.1 (attained Gibbs zero and linear upper order).** For every real $s>1$, finite $b\ge0$ and $\delta>0$, put $c=b+\delta$. The literal physical matrix
+
+$$
+M_G(\delta)=\operatorname{diag}(n^2e^{-\delta/s},n,ne^{-\delta/s},1)
+=\frac{D^{1/s}}{[(1-a_b)(1-a_c)]^{1/s}} \tag{13.1}
+$$
+
+has $X_G=G^{-1}M_GG^{-1}=[(1-a_b)(1-a_c)]^{-1/s}I$ and exactly zero physical deficit. For $b>0$ its sorted roots are four distinct positive numbers,
+
+$$
+(n^2e^{-\delta/s},ne^{-\delta/s},n,1)
+=(n^2,n,n,1)-\frac\delta s(n^2,n,0,0)+O(\delta^2). \tag{13.2}
+$$
+
+A fixed swap of the $01,10$ columns realizes this sorted spectrum in (13.1). In the exact power-coordinate metric of (12.2),
+
+$$
+\varepsilon_G=(q^2+q)(1-e^{-\delta})=(q^2+q)\delta+O(\delta^2). \tag{13.3}
+$$
+
+At $b=0$ the same physical curve has sorted roots $(e^{-\delta/s},e^{-\delta/s},1,1)$ and (13.3) still holds; its roots have ties.
+
+Proof. Directly $L(X_G)=0$ and $M_G^s/\operatorname{Tr}M_G^s=D$, so both energy and entropy in (11.1) vanish. Sorting the literal diagonal and subtracting $(q^2,q,q,1)$ in power coordinates gives (13.2)–(13.3). Thus a ball asserting strict positivity for every spectrum and every frame cannot include this attained zero. $\square$
+
+**推论 13.2 (sharp order of the uniform positive radius).** Let $R_{s,b}(\delta)$ be the supremum of radii $R$ such that the normalized physical deficit is strictly positive for every complex frame and every sorted spectrum with $\varepsilon<R$. For each fixed $s>1$, $b\ge0$, and $0<\delta\le1$,
+
+$$
+K_{s,b}\delta\le R_{s,b}(\delta)\le(q^2+q)(1-e^{-\delta}),
+\qquad R_{s,b}(\delta)=\Theta(\delta)\quad(\delta\downarrow0). \tag{13.4}
+$$
+
+Proof. The lower bound is Theorem 12.2 and the upper bound is the exact zero in Proposition 13.1: every larger radius contains it. This concerns balls allowing all spectra, including ties; at $b=0$ it does not provide a four-distinct zero. No exact optimal coefficient or nearby negative input is inferred. $\square$
+
+## 14. Append provenance, exact companions, and formalization boundary
+
+The new results are `repo-derived`, as established in the two complete proof companions. Wu v1 [Theorem 3.1][wu-qubit], [Lemma 2.2 and (3.6)–(3.14)](https://arxiv.org/html/2610.33686v1#S2.Thmtheorem2) are `literature-attested` inputs for the qubit argument. Remark 3.15 still leaves arbitrary-mode, arbitrary-sign (3.54) conditional. Neither the present finite two-CAR theorem nor its local four-root consequence settles that target or the unrestricted all-real four-root problem. Earlier open records and their ledger dispositions are preserved; this append supplies subsequent information without manually declaring any old atom settled.
+
+Proof attribution belongs to the author task `next-wu-exceptional-gibbs-four-root-20261203`; acceptance and the additional linear-width theorem belong to the independent audit task `next-wu-exceptional-gibbs-margin-audit-20261203`. The [audit verdict][sharp-verdict] records acceptance of the exact author bytes. These artifact labels identify the supplied roles, not independently verified model identities or a blind multi-model consensus. This editorial delivery uses `theory-volume-template`, reads its pinned canonical claim-disposition code, and combines the supplied arguments sequentially; it creates no additional worker or referee verdict. The native numbered leads in this append are `引理`, `定理`, `推论`, and `命题`, all canonical formalizable genres at the pinned Theory revision. Earlier leads remain unchanged.
+
+| Complete companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Author proof][sharp-author] | 27540 | `c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff` |
+| [Independent audit proof][sharp-audit] | 27046 | `26b91d9a6d01da2631d71061bbf23e0ecebc5e05718e2c3e7bc84ef5a55e1136` |
+
+The author proof's quadratic sufficient width remains in its original bytes. Audit §8 proves the stronger linear sufficient width recorded here; there is no retroactive edit to the author's claim. The author and audit's recorded 75-digit and 65-digit consistency results are retained as [author evidence][sharp-author-result] and [audit evidence][sharp-audit-result]. They are numerical consistency evidence, not universal proofs or kernel certificates, and were not rerun by this editor. The proofs include their source checks and limitations. The [source excerpt record][sharp-source] and [audit input manifest][sharp-audit-inputs] retain the supplied primary-source provenance; this editor did not make a new web retrieval or claim exhaustive literature novelty.
+
+Theory base: `dfddc95a854ba8c743b7511ba319d58bf58fefc8`; exact pre-append volume SHA-256: `8a8cf84984a71aa4822f7f9ada8e9ae692eba99c2913399f2e5007d733955ff1` (32755 bytes). Main comparison pin: `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`. [Source and claim pins][sharp-pins] contain Git blob IDs and SHA-256 values for that volume, the named main modules, the complete new proofs, and the existing real-exponent proof dependencies. The pinned main `WuRepeatedMiddleCubic.repeated_middle_lower_bound` is cubic with a `OneModeBound` premise; the physical bridge and deficit modules fix the normalization; the complex rank-two cut and aligned real-power orbit do not supply the unrestricted theorem. These comparisons use exact `git show` blobs, with `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0`.
+
+The [additive formalization request][sharp-request] specifies the new targets for Requests #1144 and their exact hypotheses. It leaves the original request open and distinguishes these prose proofs from future Lean declarations and frozen coverage. No build, canonical ingestion, atom creation, cover, settlement, repository mutation, remote write, or publication is performed by this draft. Source and atom IDs for new claims must come from a future canonical writer, not invented identifiers. The original volume's bytes and older open records remain intact.
+
+[sharp-author]: ../../wu-sharp-exceptional-margin-20261203/author/proof.txt
+[sharp-audit]: ../../wu-sharp-exceptional-margin-20261203/audit/proof.txt
+[sharp-verdict]: ../../wu-sharp-exceptional-margin-20261203/audit/verdict.txt
+[sharp-author-result]: ../../wu-sharp-exceptional-margin-20261203/author/replay-result.txt
+[sharp-audit-result]: ../../wu-sharp-exceptional-margin-20261203/audit/replay-result.json
+[sharp-source]: ../../wu-sharp-exceptional-margin-20261203/author/source-evidence.txt
+[sharp-audit-inputs]: ../../wu-sharp-exceptional-margin-20261203/audit/input-manifest.json
+[sharp-pins]: ../../wu-sharp-exceptional-margin-20261203/source-claim-pins.json
+[sharp-request]: ../../wu-sharp-exceptional-margin-20261203/requests-1144-addendum.txt
+
+## 追加锚（本行以下为增补区）
