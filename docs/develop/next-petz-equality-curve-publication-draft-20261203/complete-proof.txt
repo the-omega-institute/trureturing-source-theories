@@ -1,0 +1,608 @@
+PHYSICAL PETZ PAIR FLOOR: COMPLETE PUBLICATION PROOF
+3 December 2026. Ordinary analytic mathematics; no formal acceptance claim.
+
+Scope and notation.
+This proves the appended claims 140.1--142.1 at every fixed KNOWN
+0<q<1, m>0. Constants may be chosen uniformly on compact subsets of
+that open parameter domain. There is no assertion at q=0,1, m=0,
+unbounded m, or a joint singular limit, nor one decoder for unknown m.
+All state errors are FULL trace norms. A half pair distance is a lower
+bound on these full errors. A vector v and its density P(v)=vv* are
+always distinguished. Symmetric powers use the normalized weight basis.
+
+The two supplied independent derivations are preserved verbatim in
+companions/next-petz-equality-curve-attainment-audit-20261203/proof.txt
+and companions/next-petz-pair-floor-correction-audit-20261203/verdict.txt.
+The separate proposed sharp-scale note is preserved verbatim in
+companions/next-petz-finite-schur-boundary-20261203/matched-source-improvement.txt.
+Sections 1--6 below give a self-contained synthesis of the physical,
+finite-dimensional and constructive proofs. Section 7 rederives that
+note's lower bound for ALL pair-floor centers, and accepts its compact
+sharp-scale claim on precisely that basis. It is an additional editorial
+mathematical verification, not a third independent worker or a kernel run.
+
+1. Physical realization and exact classical inputs (claim 140.1).
+
+Put a=-log q, c=exp(-2a/N), alpha=sqrt(1-c^2), b=1-2m/N-1/N^2.
+Use a retained qubit and two environmental flags. The source has both
+flag blocks (I+bX)/4. Reference sigma+ has blocks (I+alpha Z)/4 and
+(I-alpha Z)/4; sigma- interchanges those SAME blocks. Their retained
+marginals are I/2. For all sufficiently large N, b is in (0,1),
+alpha is in (0,1), and all these states are faithful. Ordinary Petz
+for partial trace has blocks
+
+  2 sqrt(sigma_j) [(I+bX)/2] sqrt(sigma_j)
+                  = (I+cbX +/- alpha Z)/4.
+
+Indeed the off-diagonal product of the two diagonal square roots is
+sqrt(1-alpha^2)/4=c/4. This is the ordinary map with the actual
+reference, not an optimized recovery or a freely chosen target triple.
+It agrees with partialTracePetz_joint in the main pin
+ a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388,
+ D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean,
+ SHA256 e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9.
+
+Conjugate the second flag by X and interchange the retained X,Z axes.
+The three states become P, R+, R- tensored with a common fair flag:
+
+  P=(I+bZ)/2, R+=(I+cbZ+alpha X)/2, R-=Z R+ Z.
+
+Removing/appending the independent flag and undoing the common unitary
+are physical channels. Appending it preserves Hermitian trace norm.
+The retained states have eigenvalue defects p_s=(1-b)/2,
+p_r=(1-cb)/2, hence their exact count laws are
+
+  s_k=Bin(N,p_s)(k), r_k=Bin(N,p_r)(k), 0<=k<=N.
+
+The two recovered labels have the same input r. Conditional on the
+count, all ordered strings are uniform, independently of the label.
+Counting and reverse uniform-string preparation are common sufficient
+channels. Thus EVERY decoder on these commuting inputs is equivalent
+on the targets to positive trace-one preparation rows A_k; conversely
+any such rows give a physical measure-and-prepare decoder.
+
+For the original source tau, S(tau)=S((I+bX)/2)+log 2. The scalar
+part of each log sigma_j is -log 4+log c; its Z part has zero source
+expectation. Therefore
+ D(tau||sigma+)-D(Tr_E tau||I/2)=-log c=2a/N,
+and the same identity holds for sigma-. Additivity gives total loss
+2a at N copies. No loss evaluated at a recovered source is substituted.
+
+2. Exact Schur reduction, finite optimization and parity face
+   (claims 140.1--140.2).
+
+For L=0,...,floor(N/2), put n=N-2L and
+nu_L=binom(N,L)-binom(N,L-1), binom(N,-1)=0. Schur--Weyl decomposes
+the tensor power as det^L Sym^n with multiplicity nu_L. The multiplicity
+follows by comparing consecutive Z-weight dimensions: at weight L,
+binom(N,L)=sum_{J<=L}nu_J for L<=N/2. The GL(2) action is
+
+  H^tensorN = direct sum_L (det H)^L Sym^n(H) tensor I_(nu_L)
+
+in one common unitary decomposition. The determinant and symmetric
+power actions give the formula for invertible H; polynomial continuity
+extends it to singular positive H. Reading L and tracing multiplicity
+is CPTP and gives T_L(H)=nu_L(det H)^L Sym^n(H). The reverse channel
+attaches I_(nu_L)/nu_L and inverts Schur. It exactly restores each
+label and preserves the full trace norm of every Hermitian block array.
+This proves equality of the physical and block-array optimization,
+including correlated outputs. The total array dimension is
+sum_L(n+1)=floor((N+2)^2/4); no physical spin is deleted.
+
+For an explicit finite formula, if H=[[x,y],[y,z]], then
+
+ [Sym^n(H)]_ij = sum_h binom(n,i) binom(i,h) binom(n-i,j-h)
+                  x^(n-i-j+h) y^(i+j-2h) z^h
+                  /sqrt(binom(n,i)binom(n,j)),
+
+where max(0,i+j-n)<=h<=min(i,j). Fix a weight-i string and count the
+weight-j strings with h common ones to obtain it. Sym^0(H)=1.
+
+Let J_L=diag((-1)^j) in the source-axis normalized weights. The extra
+(-1)^L in the representation of Z cancels under conjugation, so
+T(R-)=J T(R+) J and JT(P)J=T(P). Average each row with its J conjugate
+and then with its complex conjugate. These are positive normalized
+preparation rows on the classical input, and convexity does not increase
+the largest error, or the source error of a pair-floor decoder. Thus
+real symmetric parity-invariant block rows suffice. This does not
+assert that complex conjugation is a channel on arbitrary quantum inputs.
+
+Write T_L(R+)=[[D_L,B_L],[B_L^t,C_L]] in even,odd order and
+M_L=diag(D_L,C_L). Then
+
+ d_N := ||T(R+)-T(R-)||_1/2 = 2 sum_L ||B_L||_*.
+
+Indeed the pair difference is [[0,2B],[2B^t,0]], whose eigenvalues
+are +/-2 times the singular values of B. Both recovered inputs are r,
+so the triangle inequality gives e_N>=d_N for every decoder. Compactness
+of the finitely many row state spaces gives attainment of all minima.
+
+More explicitly, e_N is the minimum e over normalized positive
+parity-invariant rows A_(k,L), S_L=sum_k s_k A_(k,L),
+W_L=sum_k r_k A_(k,L), with real symmetric epigraphs Z_(i,L) satisfying
+ Z_(0,L)>= +/-[T_L(P)-S_L], Z_(1,L)>= +/-[T_L(R+)-W_L],
+ sum_L Tr Z_(0,L)<=e, sum_L Tr Z_(1,L)<=e.
+For Hermitian H, min_{Z>=+/-H}Tr Z=||H||_1: test the positive and
+negative spectral subspaces, and use Z=|H| for equality. Hence this
+SDP is exact, with all centers allowed and PSD orders at most N+1.
+There are O(N^4) scalar variables; no computational complexity bound
+for exact real feasibility is asserted.
+
+For completeness the attained spectral dual is
+ max {sum_L Tr[U_L T_L(P)+V_L T_L(R+)]
+       -sum_k max_L lambda_max(E_L(s_k U_L+r_k V_L))},
+where 0<=z<=1, -zI<=U_L<=zI, -(1-z)I<=V_L<=(1-z)I,
+and E_L(H)=(H+J_L H J_L)/2. Trace duality and
+max(h0,h1)=max_{0<=z<=1}(z h0+(1-z)h1) express the primal as a
+compact convex bilinear minimax. Interchange the extrema. Each row
+then minimizes a linear functional over block states, giving the
+negative largest eigenvalue displayed above. Compactness gives dual
+attainment. The V_L may have even--odd entries. Choosing z=0,U=0,
+V=sign(T(R+)-T(R-)), zero on its kernel, certifies exactly d_N.
+
+To prove the full polar face, first B_L has full column rank whenever
+the odd sector is nonempty. For faithful H=R+ with H01>0, log H=a0 I+b0 H
+with b0=(log lambda+ -log lambda-)/(lambda+ -lambda-)>0. The generator
+of Sym^n(exp(log H)) in normalized weights is a real symmetric Jacobi
+matrix with positive adjacent entries K01 sqrt((j+1)(n-j)). Its k-th
+additive compound in increasing-subset coordinates has positive adjacent
+moves to vacant sites and no negative off-diagonal entries. That graph
+is connected: move indices successively left to the first k-subset.
+After a scalar diagonal shift it is nonnegative, and a positive path
+in its exponential series gives strict positivity of every entry.
+Exponentiating an additive compound gives the corresponding compound
+of the exponential. Thus EVERY ordered minor of Sym^n(H), and of
+T_L(H), is positive. The one-dimensional compounds are included.
+Selecting the even rows and odd columns proves total positivity of B_L
+and full column rank. Cauchy--Binet makes B_L^t B_L strictly totally
+positive. Its positive definite compounds have simple Perron roots;
+a tie between consecutive eigenvalues would make the appropriate top
+compound eigenvalue multiple. Thus the positive singular values are
+also distinct. Empty odd sectors require no polar factor.
+
+Write B_L=V_L G_L, G_L=(B_L^t B_L)^(1/2)>0, V_L^t V_L=I. For a
+positive normalized parity-invariant center W, both recovered errors
+are <=d_N if and only if
+
+ W_L=M_L+diag(V_L Y_L V_L^t,Y_L),
+ -G_L<=Y_L<=G_L, sum_L Tr Y_L=0.                         (F)
+
+Proof: let D=T(R+)-T(R-), H=T(R+)-W. Duality against sign D gives
+ ||H||_1+||D-H||_1 >= Tr sign(D)D=2d_N.
+At the floor both bounds saturate. If ||H||_1=Tr K H for a Hermitian
+contraction K, the positive/negative parts of H are supported on the
++1/-1 eigenspaces of K: the nonnegative traces with I-K and I+K vanish,
+forcing those supports. Thus H and D-H commute with sign D and vanish
+on its kernel. In block L, sign D=[[0,V],[V^t,0]], zero on the unused
+even space. The parity-diagonal perturbation W-M must therefore equal
+diag(VYV^t,Y). On the positive and negative sign spaces, H acts as
+G-Y and -G-Y, respectively. Correct signs are equivalent to
+-G<=Y<=G. Trace one gives sum Tr Y=0. Conversely those conditions give
+||H||_1=sum Tr(G-Y)+Tr(G+Y)=2sum Tr G=d_N; reflection gives the
+other distance. At n=0 there is no odd sector and (F) forces W_L=M_L.
+Positivity of W, and positivity of the preparing rows, remain required.
+
+Define Gamma_N as the least source error over decoders with BOTH
+recovered errors <=d_N. Midpoint constant rows show that this domain
+is nonempty, and compactness gives a minimum. Then
+
+             e_N=d_N  iff  Gamma_N<=d_N.                (D)
+
+This is an all-decoder equivalence, since reflection/real averaging
+can only help the source while preserving recovered feasibility.
+
+3. Controlled comparison with the Poisson/highest-vector experiment.
+
+The recovered length and direction are the ACTUAL values
+ R=sqrt(1-c^2(1-b^2)), r=cb/R, s=alpha/R, r^2+s^2=1.
+For h=b or R, let lambda+/-=(1+/-h)/2, w_h=lambda-/lambda+,
+Z_n(w)=sum_{j=0}^n w^j. Exactly,
+ p_L(h)=nu_L lambda+^(N-L) lambda-^L Z_n(w_h),
+ Pr(j=i|L)=w_h^i/Z_n(w_h), 0<=i<=n.                     (S)
+These follow by listing the det^L Sym^n eigenvalues. They include
+n=0,1 and retain the separate source and recovered masses.
+Measuring the eigenframe count couples K=L+j to Bin(N,lambda-):
+for a count K the sum of multiplicities over
+L<=min(K,N-K) is binom(N,K). Also Pr(j>0|L)<=w_h,
+E(j|L)<=w_h/(1-w_h)^2. Replacing each conditional state by its top
+projector costs at most 2w_h in FULL norm, by its positive spectral
+mixture. There is no gentle-measurement square root here.
+
+Taylor expansion of the explicitly displayed scalar functions gives,
+uniformly on compact positive a,m sets,
+ R-b=8am/N^2+O(N^-3), w_R=m/N+O(N^-2), w_b=m/N+O(N^-2),
+ log r=-2a/N-8am/N^2+O(N^-3).
+Thus both eigenframe count means are m+O(1/N), while the retained
+means are m+O(1/N) and m+a+O(1/N). The elementary couplings
+ ||Bin(N,p)-Poi(Np)||_1<=2Np^2,
+ ||Poi(x)-Poi(y)||_1<=2|x-y|
+follow by independent Bernoulli/Poisson couplings and Poisson increments.
+Together with Pr(j>0)<=w_h they prove
+ ||p_L(b)-pi||_1+||p_L(R)-pi||_1+||s-pi||_1+||r_input-rho||_1=O(1/N),
+where pi=Poi(m), rho=Poi(m+a) and finite laws are extended by zero.
+Here and below r_input denotes the law r_k, to distinguish the direction r.
+All fixed moments of L are bounded because L<=K and K has bounded
+factorial moments. For each fixed p, Pr(L>N/4)=O(N^-p), by
+E binom(K,p) and Markov. Poisson tails have the same property.
+
+On good blocks L<=N/4 write C=sqrt((1+r)/2), S=sqrt((1-r)/2),
+u+=(C,S), u-=(C,-S), A+=u+^tensor n, A-=u-^tensor n,
+chi_L=|0>^tensor n, T_L=r^n, u_L=(1+T_L)/2, and
+ E_L=(A++A-)/sqrt(2+2T_L), O_L=(A+-A-)/sqrt(2-2T_L).
+These are unit even/odd vectors and
+ eta_L=|<chi_L,E_L>|^2=((1+r)/2)^n/u_L.
+Put t=q^2, u=(1+t)/2, v=(1-t)/2, eta=q/u, d=sqrt(1-t^2).
+Then
+ u_L=u+O((L+1)/N), eta_L=eta+O((L+1)/N).               (G)
+For good blocks eta_L and 1-eta_L stay bounded away from zero for
+large N. Indeed for n/N in [1/2,1] its limiting form is
+2y/(1+y^2), q<=y<=sqrt(q), which lies strictly between zero and one;
+compact q-ranges keep this separation uniform. The same bounded-range
+Taylor argument gives (G), including L of order N with a larger
+constant. This justifies all square-root smoothness used below.
+
+Let M=(T(R+)+T(R-))/2, Pi_e/o=(I+/-J)/2,
+M_e/o=Pi_e/o M Pi_e/o, u_N=Tr M_e, U=M_e/u_N, V=M_o/(1-u_N).
+These are the ACTUAL full arrays; M=u_N U+(1-u_N)V exactly.
+Compress the positive highest-projector approximation of M by parity.
+Its even and odd blocks are p_L(R)u_L P(E_L) and
+p_L(R)(1-u_L)P(O_L). Compression is trace-norm contractive on
+Hermitian differences. Equations (S),(G), the law comparison and
+bounded E L now prove
+
+ ||T(P)-P^i||_1+||U-U^i||_1+||V-V^i||_1=O(1/N),
+ u_N=u+O(1/N), d_N=d+O(1/N),                            (A)
+
+where P^i=direct sum_good pi_L P(chi_L),
+U^i=direct sum_good pi_L P(E_L), V^i=direct sum_good pi_L P(O_L).
+These ideal arrays omit only O(N^-p) trace; no physical row does.
+For d_N, the conditional pure half distance is sqrt(1-r^(2n));
+use its Lipschitz bound on good blocks and the same tail estimate.
+
+4. Poisson optimization and exact midpoint baseline.
+
+Define x_* = max{sum pi_k f_k: 0<=f_k<=1, sum rho_k f_k=u}.
+The ratio pi_k/rho_k=e^a(m/(m+a))^k strictly decreases. Let j be
+minimal with sum_{k<=j}rho_k>=u; choose f_k=1 below j,
+f_j=(u-sum_{k<j}rho_k)/rho_j, and f_k=0 above j. For any other
+level-u g, subtract the boundary likelihood lambda=pi_j/rho_j:
+ sum pi(f-g)=sum (pi-lambda rho)(f-g)>=0 term by term.
+Thus this test attains the maximum, including cumulative-atom equality
+(f_j=1). The constant test gives x_*>=u; also x_*<1 since pi has full
+support and level u<1. Since rho_0=q exp(-m)<q<u, f_0=1 and
+f_1=min(1,(u-rho_0)/rho_1)>0. These have uniform positive lower bounds
+on fixed compact parameter sets; there is no assumption of an interior
+randomization or of a smooth cutoff.
+
+Restrict f to 0,...,N and set z=sum r_k f_k. Make its level exactly
+u_N by f_N=(u_N/z)f if z>=u_N, and
+f_N=f+(u_N-z)(1-f)/(1-z) otherwise. For large N, z=u+O(1/N), so
+||f_N-f||_infinity=O(1/N), including when the Poisson threshold is
+at a cumulative atom. Then x_N=sum s_k f_N(k)=x_*+O(1/N), with
+f_N(0),f_N(1) bounded below. The actual positive normalized rows
+
+                 A_k^0=f_N(k) U+(1-f_N(k)) V
+
+have recovered average exactly M and source average x_N U+(1-x_N)V.
+Both recovered errors are exactly d_N. Their source error is
+
+ F_q(x_*)+O(1/N), F_q(x)=1-x+sqrt((1+x)^2-4eta x).       (B)
+
+Indeed on each ideal even block the difference is
+pi_L[P(chi_L)-x_*P(E_L)]. Its two eigenvalues have opposite signs
+and its norm is pi_L sqrt((1+x_*)^2-4eta_L x_*).
+The odd block contributes pi_L(1-x_*). Apply (G),(A) and Lipschitz
+continuity on the separated overlap range. No sign of the O(1/N)
+baseline error is assumed.
+
+5. Two-row coherence, exact positivity and equality attainment
+   (claim 141.1).
+
+Change only block L=0 (n=N). Set v+=(-S,C), v-=(S,C), and let B+/-
+be the normalized sum of the N tensors with one u+/- replaced by v+/-.
+Here J B+=-B-. Put E=E_0, chi=chi_0, W=(B+-B-)/2 (an even vector).
+With T=r^N, k=sqrt(N)r^(N-1)s, z=r^N-(N-1)r^(N-2)s^2,
+direct single-slot contractions give EXACTLY
+ <A+,B->=k, <B+,A->=-k, <B+,B->=z,
+ <E,W>=-k/sqrt(2+2T), <chi,E>=2C^N/sqrt(2+2T),
+ <chi,W>=-sqrt(N) S C^(N-1), ||W||^2=(1-z)/2.           (C)
+In particular the opposite cross signs are fixed before any limit.
+For W_perp=W-E<E,W>,
+ ||W_perp||^2 -> g=v+at/u>0,
+ <chi,W_perp> -> -sqrt(aq)v/u<0.
+Define F=-W_perp/||W_perp||, Q=|E><F|+|F><E|, extended by zero
+to every other block. E,F are orthonormal and even, Tr Q=0, ||Q||_1=2,
+ <chi,E>->sqrt(eta), <chi,F>->beta=sqrt(aq)v/(u sqrt(g))>0.
+
+The FIRST TWO positive spectral contributions to the full M_e block
+are exactly
+ p_0(R)[a_0 u_0 P(E)+a_1 W W*],
+where a_j=w_R^j/Z_N(w_R), p_0(R)->exp(-m), a_0->1, N a_1->m.
+Pi_e B+=W and Pi_e B-=-W, so there is no extra factor 1/2 in the
+second term. All higher terms are positive on the entire array.
+In coordinates E,F, W=w_E E-beta_N F with beta_N bounded below.
+The elementary inequality
+ |f|^2 <= (2/beta_N^2)(|w_E e-beta_N f|^2+|w_E|^2|e|^2)
+for every vector's coordinates e,f proves, after dividing by u_N,
+
+                 U >= C [P(E)+N^-1 P(F)]              (L)
+
+for some fixed C>0. To see both coefficients explicitly, the preceding
+positive terms dominate c|e|^2+(c/N)|w_E e-beta_N f|^2;
+the displayed inequality bounds |e|^2+|f|^2/N by a constant times
+that form. This is a GLOBAL Loewner bound: the selected positive
+summands are supported on span(E,F) and their remaining spectral
+summands are positive. It is not merely a bound on a principal minor.
+
+Choose a sufficiently small fixed epsilon>0, h=epsilon/sqrt(N), and
+ A_0=A_0^0+hQ, A_1=A_1^0-(r_0/r_1)hQ, A_k=A_k^0 for k>=2.     (R)
+Both f_N(0),f_N(1) stay positive, and r_0/r_1 stays finite positive.
+By (L) each changed row is a positive residual plus a 2-by-2 matrix
+with diagonal entries >=C',C'/N and off-diagonal change of magnitude
+at most a fixed multiple of epsilon/sqrt(N). Small epsilon makes its
+determinant nonnegative. Hence ALL rows are positive on the whole
+physical support. Their traces remain exactly one. The recovered
+changes cancel EXACTLY, so their recovered average is the literal M.
+Their source output gains gamma Q, with
+ gamma=h Delta_N,
+ Delta_N=s_0-s_1 r_0/r_1
+        =s_0(p_r-p_s)/(p_r(1-p_s))
+        -> exp(-m)a/(m+a)>0.                            (I)
+The identity follows from the ratios of the k=1 and k=0 binomial
+probabilities; p_r-p_s=b(1-c)/2>0. Thus gamma is comparable to N^-1/2.
+
+For precision about the trace-norm kernel, compare the actual source
+difference with its ideal difference using the SAME -gamma Q. The
+O(1/N) comparison in (A),(B) is unchanged by that subtraction. Only
+ideal block zero changes. Its even part is
+ H=pi_0[P(chi)-x_*P(E)] with active span span(chi,E).
+Its two nonzero eigenvalues have opposite signs and a fixed gap from
+zero (uniform on compacts). The kernel compression of Q is zero,
+since E belongs to the active span. This remains true when F has a
+component outside that span. There is therefore no linear kernel-norm
+penalty in this calculation.
+
+Here is a complete quadratic-remainder argument. Restrict to
+span(chi,E,F), dimension at most three. For a general active/kernel
+split H=diag(H_a,0), K=-Q=[[K_aa,K_ab],[K_ab*,0]], choose skew-adjoint
+S with upper off-block -H_a^(-1)K_ab and lower its negative adjoint.
+In exp(-gamma S)(H+gamma K)exp(gamma S), [H,S] cancels both linear
+off-blocks. Bounded active inverse, bounded K and bounded dimension
+give O(gamma^2) trace-norm remainder by the exponential series.
+The kernel has no linear term. The active block keeps one positive
+and one negative eigenvalue; its norm is the square root of a
+quadratic discriminant with fixed positive value at zero. Its Taylor
+remainder is O(gamma^2). Unitary invariance and norm Lipschitz continuity
+thus give
+ ||H-gamma Q||_1=||H||_1-gamma Tr[sign(H)Q]+O(gamma^2).
+Writing e=<chi,E>, f=<chi,F>, D_x=sqrt((1+x_*)^2-4x_*e^2),
+ sign(H)=[2(P(chi)-x_*P(E))-(1-x_*)Pi_active]/D_x.
+Since <E,F>=0, Tr Pi_active Q=Tr P(E)Q=0, and
+Tr P(chi)Q=2ef. Therefore Tr sign(H)Q=4ef/D_x>c>0.
+The odd part is unchanged. Consequently the physical rows (R) give
+
+ ||T(P)-sum s_k A_k||_1 <= F_q(x_*)-c_1/sqrt(N)+C_1/N,
+ ||T(R+/-)-sum r_k A_k||_1=d_N EXACTLY.                  (U)
+
+Constants are strictly positive where indicated. All inputs k=0,...,N
+and all physical L remain in the preparations. The construction does
+not discard high weights, replace R by b, or solve only an approximate
+midpoint problem. Compact parameter sets keep each displayed positive
+lower bound, including f_1 and the active gap, uniformly positive.
+
+If F_q(x_*)<=d, then (U) and d_N=d+O(1/N) imply a source error <d_N
+for every sufficiently large N, including equality. The pair triangle
+inequality gives exact e_N=d_N. The strict-failure converse follows
+from Section 7. Together they prove the inclusive criterion:
+
+ exists N0 for all N>=N0, e_N=d_N   iff   F_q(x_*)<=d;
+ if F_q(x_*)>d then e_N>d_N for all sufficiently large N.
+
+The quantifiers fix known q,m first. A decoder is allowed to depend on
+q,m,N. The same decoder serves the three labels and, by convexity,
+all mixtures of those labels at that SAME parameter value. This is
+not an interval-of-unknown-support assertion and changes no strict
+reference hypothesis of the predecessor's continuum coefficient theorem.
+
+6. Signed physical pair coefficient (claim 140.3).
+
+In a good block keep the same A+/-, B+/- and n=N-2L. Write
+T=r^n, D=sqrt(1-T^2), k=sqrt(n)r^(n-1)s,
+z=r^n-(n-1)r^(n-2)s^2. When n=1 the second term is zero;
+n=0 is handled by its exact one-dimensional block, not this formula.
+The conditional recovered difference is
+ H0+w_R(H1-H0)+O_trace(w_R^2),
+ H0=P(A+)-P(A-), H1=P(B+)-P(B-),
+because its geometric spectral tail above j=1 is O(w_R^2) uniformly.
+The cross Gram matrix is [[T,k],[-k,z]]. If Pi projects onto
+span(A+,A-), solving the two Gram systems gives
+ Pi B+=-k(A--T A+)/D^2, Pi B-=k(A+-T A-)/D^2.
+Thus
+ Tr sign(H0)H1=-2k^2/D,
+ M0=||(I-Pi)B+/-||^2=1-k^2/D^2,
+ V0=<(I-Pi)B+,(I-Pi)B->=z-k^2 T/D^2.
+The residual difference of rank-one operators has norm
+2sqrt(M0^2-V0^2), including singular residual Gram matrices.
+The active/kernel conjugation from Section 5, now with a possibly
+nonzero K_bb, gives the conditional HALF distance
+
+ D+w_R[-D-k^2/D+sqrt(M0^2-V0^2)]+O(w_R^2).               (P)
+
+The kernel contributes w_R||K_bb||_1/2, exactly to first order for
+w_R>=0. The active gap D stays positive on good blocks, so the same
+bounded-rank argument gives O(w_R^2) without a kernel spectral gap.
+
+Using the ACTUAL length R, the angular expansions are
+ T=t+t(4aL-8am)/N+O((L+1)^2/N^2),
+ D=d-(t^2/d)(4aL-8am)/N+O((L+1)^2/N^2),
+ k=2sqrt(a)t+O((L+1)/N), z=t(1-4a)+O((L+1)/N).
+Their limiting residual discriminant equals
+ d^2[1-(4at/d^2)^2]=d^2[1-(2a/sinh(2a))^2]>0.
+For L<=epsilon N, the square root is Lipschitz near this strictly
+positive value. For epsilon N<L<=N/4, all relevant conditional
+quantities are bounded, which gives the same O((L+1)/N) error after
+enlarging its constant. E_R L=m+O(1/N) follows from K=L+j and
+E j=O(w_R); all second moments are bounded. The bad-block mass is
+O(N^-3), or any prescribed fixed power, by Section 3.
+Averaging (P) with the exact p_L(R), not with p_L(b), the pure term is
+ d+4am t^2/(dN)+O(N^-2),
+and the descendant term is
+ (m/N)[-d-4at^2/d+d sqrt(1-(2a/sinh(2a))^2)]+O(N^-2).
+The angular terms cancel. Hence
+
+ d_N=d+(md/N)[sqrt(1-(2a/sinh(2a))^2)-1]+O(N^-2).        (C1)
+
+Because sinh(2a)>2a for a>0, the displayed 1/N coefficient is strictly
+negative. All remainders are uniform on compact positive parameter
+sets. The n=0,1 endpoints have been retained in exact arrays and
+bounded by their true tail masses where a good-block expansion is used.
+The negative pair coefficient alone says nothing about the sign of
+Gamma_N-d_N; that sign on equality follows instead from (U).
+
+7. Independent acceptance proof of the sharp scale over ALL centers
+   (claim 142.1; also the strict-failure part of claim 141.1).
+
+Fix a compact K subset of 0<q<1, 0<m<infinity. Every constant below
+is independent of the decoder and uniform on K. Take any pair-floor
+decoder; symmetrize as in Section 2, improving its source error. Denote
+its positive normalized rows by A_k and set S=sum s_k A_k,
+W=sum r_k A_k. It has the FULL face representation (F), including
+arbitrary nonzero Y_L satisfying its conditions.
+
+First S<=C0 W in Loewner order. Indeed p_s<p_r for all sufficiently
+large N and the exact binomial likelihood s_k/r_k decreases with k.
+Its largest value is
+ s_0/r_0=[(1+b)/(1+cb)]^N
+         =[1+b(1-c)/(1+cb)]^N <=C0,
+since N(1-c) is bounded on K. Thus the inequality follows row by row.
+No small lower bound on r_k for rare k is required.
+
+Let K_N project onto span(E_L,O_L) on good blocks and be zero on bad
+blocks; let Q_e,Q_o be its omitted even and odd projections, respectively.
+The positive highest-vector approximation of M gives
+ Tr[(I-K_N)M]=O(1/N).
+The corresponding off-diagonal approximation is
+ B_L^0=p_L(R)sqrt(u_L(1-u_L))|E_L><O_L|
+on good blocks, zero on bad blocks. The full highest-vector trace-norm
+estimate gives sum_L||B_L-B_L^0||_1=O(1/N), because left/right
+multiplication by projections contracts trace norm. Consequently
+ ||Q_e B||_1+||B Q_o||_1=O(1/N).                         (T)
+Here direct sums over every spin are understood.
+
+By Y<=G in (F),
+ W<=M+diag(V G V^t,G).
+Since B=VG and ||V||<=1, trace duality gives
+ 0<=Tr Q_e VGV^t=Tr Q_e B V^t<=||Q_e B||_1,
+ 0<=Tr Q_o G=Tr V^t B Q_o<=||B Q_o||_1.
+Empty odd sectors contribute zero. Together with (T) these prove
+ Tr[(I-K_N)W]=O(1/N), Tr[(I-K_N)S]=O(1/N).              (Tail)
+Also the zero total Y trace in the FULL face yields EXACTLY
+ Tr Pi_e W=Tr M_e+sum_L Tr Y_L=u_N.                     (Level)
+This step is valid for every nonmidpoint center; fixing Y=0 would not
+prove the claimed lower bound.
+
+Construct one CPTP comparison map Phi_N to a qutrit with orthonormal
+E,F,O. In a good block let D_L=span(chi_L,E_L,O_L); map isometrically
+ E_L -> E, O_L -> O,
+ chi_L -> sqrt(eta_L)E+sqrt(1-eta_L)F.
+The overlap bounds in Section 3 ensure this is an isometry. First
+project onto D_L and its orthogonal complement. On the success part
+apply this isometry; on failure measure parity and prepare E or O.
+On bad blocks measure parity and prepare E or O directly. Read and
+then discard the classical L. This defines a trace-preserving CP map,
+preserves total parity probabilities and acts isometrically on each
+highest triple. It is only a comparison map; it need not be part of
+the decoder under test. Section 3 implies
+
+ Phi_N(T(P)) = P(P_lim)+O_trace(1/N),
+ P_lim=sqrt(eta)E+sqrt(1-eta)F.                          (Target)
+
+In detail, descendants contribute O(1/N); bad spins have negligible
+mass; (G) and uniform square-root smoothness bound the highest-vector
+coordinate change by C(L+1)/N, whose expectation is O(1/N). The
+source spin law may be its actual p_L(b), since all these vectors map
+to the same limiting P_lim and those masses sum to one up to the tail.
+
+Let delta=Tr[(I-K_N)S]=O(1/N). Factoring S^(1/2) and using the
+Hilbert--Schmidt Cauchy--Schwarz inequality gives
+ ||K_N S(I-K_N)||_1<=sqrt(Tr K_N S * Tr (I-K_N)S)<=sqrt(delta).
+The discarded positive diagonal block has norm delta, so
+ ||S-K_N S K_N||_1<=2sqrt(delta)+delta.
+Since S is parity diagonal, Phi_N(K_N S K_N) is exactly an E,O
+diagonal mixture. Its missing even and odd weights have total delta.
+With x=Tr Pi_e S, trace-norm contraction therefore gives
+
+ ||Phi_N(S)-[xP(E)+(1-x)P(O)]||_1=O(N^-1/2).            (Output)
+
+For each row set f_k=Tr Pi_e A_k in [0,1]. Equation (Level) gives
+sum r_k f_k=u_N. Extend f by zero for k>N. Input law comparison gives
+sum rho_k f_k=u+O(1/N), uniformly over ALL decoders. Scale this test
+toward zero or mix it with one, using the exact formula in Section 4,
+to get level u with sup-norm change O(1/N). Its denominators are
+bounded below because u is separated from 0,1 on K. The definition
+of x_* and ||s-pi||_1=O(1/N) then imply
+
+                    x=sum s_k f_k<=x_*+O(1/N).         (NP)
+
+By (Target),(Output), contraction of the ACTUAL source error gives
+ ||T(P)-S||_1 >= F_q(x)-C/sqrt(N).
+The function F_q is strictly decreasing and 2-Lipschitz on [0,1]:
+ F_q'(x)=-1+(1+x-2eta)/sqrt((1+x)^2-4eta x),
+and the square of the denominator minus (1+x-2eta)^2 is
+4eta(1-eta)>0, so -2<F_q'<0. Insert (NP) to obtain
+
+                  Gamma_N>=F_q(x_*)-C/sqrt(N).         (LB)
+
+Every original decoder has source error at least that of its
+symmetrization, so (LB) holds without the real/parity restriction.
+It covers every physical center and every physical support. The
+constructive (U), after enlarging N and reducing its positive constant,
+gives the other bound
+
+ F_q(x_*)-C/sqrt(N)<=Gamma_N<=F_q(x_*)-c/sqrt(N), c,C>0. (Scale)
+
+All estimates were uniform on the arbitrary fixed compact K, including
+Neyman--Pearson cutoff changes. This accepts the separate proposed
+matched-source note in its stated compact scope. It is not attributed
+to either supplied equality audit as an already reviewed extra result.
+
+If F_q(x_*)>d is fixed, (LB) eventually exceeds d_N=d+O(1/N).
+Then (D) gives e_N>d_N, proving the strict-failure part of 141.1.
+For the window assertion, choose c1=c/2 and any C1>C. Uniformly on K,
+F_q(x_*)-d<=c1/sqrt(N) implies Gamma_N<d_N eventually; while
+F_q(x_*)-d>=C1/sqrt(N) implies Gamma_N>d_N eventually, after absorbing
+the O(1/N) pair difference. Increasing C1 if needed makes 0<c1<C1.
+These implications apply to known parameter sequences remaining in K.
+They do not decide the intermediate scaled window.
+
+8. Provenance and precise remaining questions.
+
+The actual source predecessor is Continuation II at Theory commit
+bc63161a8e7d867ec2f295b5c197951ac4fa5808, SHA256
+a95c103ab470e7b30871d373b698d5bf352c517de1b05e97b3a1b4dcb313acfe.
+The append leaves all its bytes, existing atom IDs and source metadata
+untouched. Its historical open 139.1 is advanced ONLY for this known
+single-base three-label finite-copy question. The earlier unknown
+interval/strict-reference coefficient theorems keep their hypotheses.
+Old notes saying that equality was open remain intact as dated sources;
+the new theorem records the later resolution.
+
+The two separate supplied derivations establish equality by different
+positive midpoint row constructions: the first uses the global Loewner
+corner and two normalized rows, the second actual spectral eigenvectors
+and subnormalized row variables. This proof uses the former mechanism;
+its exact Gram signs and pair-floor coefficient are also independently
+checked in the latter. They are ordinary analytic derivations, not
+claims of different model families or formal verification. The original
+author's equality-curve-attainment.txt and the Schur/parity/coefficient
+notes are preserved and attributed in input-manifest.json.
+
+The external unrestricted ordinary Petz finite-loss conjecture C(2)=6
+REMAINS UNRESOLVED. The exact optimal leading source coefficient,
+such as existence/value of lim sqrt(N)[F_q(x_*)-Gamma_N], is OPEN;
+a positive coefficient in a feasible construction is not that optimum.
+The statements do not identify the smallest attaining N or classify
+unknown-support intervals, singular endpoints, or moving parameters
+escaping compacts. Exact finite Schur formulas apply on their faithful
+finite-N domain; the asymptotic classification and scale have the
+explicit fixed/compact quantifiers above.

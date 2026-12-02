@@ -1,0 +1,20 @@
+**theorem 142.1 (Compact sharp scale, all centers).** For every compact $K\subset(0,1)\times(0,\infty)$ there are $c,C>0$ such that, uniformly for known $(q,m)\in K$ and sufficiently large $N$,
+
+$$
+F_q(x_*)-\frac C{\sqrt N}\le\Gamma_N
+\le F_q(x_*)-\frac c{\sqrt N}.
+$$
+
+Consequently there are $0<c_{\rm in}<C_{\rm out}$ such that sequences remaining in $K$ attain $e_N=d_N$ eventually whenever $F_q(x_*)-d\le c_{\rm in}/\sqrt N$, and satisfy $e_N>d_N$ eventually whenever $F_q(x_*)-d\ge C_{\rm out}/\sqrt N$. The intermediate scaled window and the exact optimal leading source coefficient are undetermined.
+
+Proof. The upper bound follows from Theorem 141.1 uniformly on $K$. For the lower bound take any pair-floor decoder, symmetrize, and write $S=\sum s_kA_k$, $W=\sum r_kA_k$. The decreasing exact likelihood ratio gives $S\le C_0W$ uniformly. Let $K_N$ project onto the highest even/odd vectors on good spins, zero on bad spins. The actual positive spectral tail and off-diagonal tail obey
+
+$$
+\operatorname{Tr}(I-K_N)M=O(N^{-1}),\qquad
+\|Q_eB\|_1+\|BQ_o\|_1=O(N^{-1}).
+$$
+
+For every center from Proposition 140.2, $W\le M+\operatorname{diag}(VGV^{\mathsf T},G)$. Trace duality bounds its two excess tails by the two norms above. Thus $\operatorname{Tr}(I-K_N)S=O(N^{-1})$. The total trace constraint on $Y$ gives the exact level $\operatorname{Tr}\Pi_eW=u_N$ for every center, not just the midpoint.
+
+A common qutrit channel maps the source highest vector to $\sqrt\eta E+\sqrt{1-\eta}F$ with $O(N^{-1})$ full-norm error. The positive-output tail estimate makes its image of $S$ within $O(N^{-1/2})$ of $xP(E)+(1-x)P(O)$, with $x=\operatorname{Tr}\Pi_eS$. Applying the same Poisson level correction to $f_k=\operatorname{Tr}\Pi_eA_k$ gives $x\le x_*+O(N^{-1})$. Contractivity and $-2<F_q'<0$ prove the lower bound. This argument permits all nonzero $Y_L$ and hence all nonmidpoint centers. Section 7 of the proof companion supplies the full channel, tail inequalities, uniform constants and window implications. It independently rederives and accepts the separate matched-source note in precisely this compact scope.
+

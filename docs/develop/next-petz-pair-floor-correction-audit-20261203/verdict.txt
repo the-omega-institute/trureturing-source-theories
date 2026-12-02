@@ -1,0 +1,510 @@
+INDEPENDENT MATHEMATICS REVIEW -- 3 December 2026
+
+VERDICT: ACCEPT the three frozen submissions, with their stated physical
+and compact-uniformity hypotheses. The negative pair-floor correction,
+the exact parity face, and the high-weight approximation are correct.
+No equality-boundary conclusion follows from the pair correction alone.
+
+ADDITIONAL RESULT: the Poisson equality curve DOES eventually attain the
+exact physical pair floor. An explicit positive midpoint preparation
+has source error
+
+    d - c(a,m)/sqrt(N) + O(1/N),             c(a,m)>0,              (V)
+
+at every fixed a,m>0 on that curve. Its recovered output is the ACTUAL
+midpoint, exactly, for every N in the construction. Thus
+
+    Gamma_N-d_N <= -c(a,m)/sqrt(N)+O(1/N),
+    e_N=d_N for all sufficiently large N.
+
+This is a feasible-primal bound for the full constrained support
+function, including all nonmidpoint centers. It is not a midpoint-only
+negative test, nor a claim that c is the optimal coefficient of Gamma_N.
+The first descendant creates an even eigenvalue of order 1/N; coherent
+redistribution between two count rows produces the larger, favorable
+order 1/sqrt(N) source term. An assumed integer-power expansion of
+Gamma_N would miss this mechanism. The full proof follows below.
+
+This is an analytic review and proof, not a Lean/kernel or official
+acceptance receipt. All computations were small, single-threaded
+floating point diagnostics. No build, worker, extra tree, remote write,
+or change outside this directory was made. Existing harness logs and
+the reviewed files were left unchanged. There are no task-created
+temporary files to clean; replay.py, replay-results.json, this verdict,
+and input-hashes.json are the retained review deliverables here.
+
+
+1. EXACT INPUTS AND READ-ONLY PIN
+
+Primary SHA-256 values (ordinary files in this directory):
+
+ reviewed-correction.txt  (6802 bytes)
+ d511f93aa08babc65eeecfc59221cbfc92827c3e8bcdf34a332e8c85d4cec280
+ reviewed-parity-face.txt (6771 bytes)
+ b7a6280468f13c1904d726f045d18bf6dd70139f61258749691d8edaf5a9a565
+ reviewed-accuracy.txt    (4621 bytes)
+ 57f9a35cc908f71fec4039c3e0b2063c7bd51cadb328157a742c95ef2d0d8a39
+
+The support-function input in the adjacent finite-Schur directory is
+oracle-answer.txt (9914 bytes), SHA-256
+b298a135410498d035d6074a7779e479870843fc6a99ff7fc25d4d689223ff24.
+Its accompanying frozen Schur proof has SHA-256
+d127aa14dea2446ed37981244ef5549669b3fb1cd6a7c65d0d54fea5003c84e2.
+
+The requested main pin was read as the exact commit
+a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388, without switching a checkout,
+fetching, building, or writing the repository. In particular:
+
+ D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean
+ e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9
+ D5/S3/Quantum/Schatten/CompoundMatrices.lean
+ 4230a8981cc7b56ad9073e2e599c1a3124a54442f0199ab8deec8a6cfd136145
+
+The former's partialTracePetz_joint gives the actual ordinary-Petz
+block formula. The latter contains Cauchy--Binet, compound multiplication,
+conjugate transpose, unitarity and compound singular-value statements.
+Those are reusable ingredients, not proofs of the new Jacobi positivity
+or the asymptotic optimization. Pinned first-variation, marginal-mismatch
+and tangent-trace-norm statements were also inspected; their physical
+paths/bounds do not assert this N-copy boundary result. Existing Schur
+and Poisson theory in the two adjacent proofs was checked against the
+derivations below. Exact paths, sizes and hashes are in input-hashes.json.
+
+
+2. PHYSICAL PARAMETERS, ANGLES AND ALL SPIN MASSES
+
+All state errors use FULL trace norm; the pair floor is HALF the pair
+distance. Put q=exp(-a), t=q^2, d=sqrt(1-t^2), and use exactly
+
+ c=exp(-2a/N), b=1-2m/N-1/N^2, alpha=sqrt(1-c^2),
+ P=(I+bZ)/2, R_+=(I+cbZ+alpha X)/2, R_-=ZR_+Z.
+
+The recovered length R=sqrt(1-c^2(1-b^2)) is not b. Uniformly on any
+fixed compact subset of a,m>0,
+
+ R-b=8am/N^2+O(N^-3),
+ lambda_-(R)=m/N+(1/2-4am)/N^2+O(N^-3),
+ lambda_-(P)=m/N+1/(2N^2),
+ r=cb/R, s=alpha/R,
+ log r=-2a/N-8am/N^2+O(N^-3),
+ s^2=4a/N+(16am-8a^2)/N^2+O(N^-3),
+ w_R=m/N+(m^2+1/2-4am)/N^2+O(N^-3),
+ w_P=m/N+(m^2+1/2)/N^2+O(N^-3).
+
+For spin L, n=N-2L. The actual source/recovered highest-weight squared
+overlap is ((1+r)/2)^n, not the expression with r replaced by c. On
+L<=N/4, Taylor remainders are bounded by C(L+1)^2/N^2, and
+
+ r^n=t[1+(4aL-8am)/N]+O((L+1)^2/N^2),
+ ((1+r)/2)^n=q[1+(2aL+a^2/2-4am)/N]+O((L+1)^2/N^2).
+
+Here is an explicit multiplicity check, beyond just the leading mean.
+If lambda_-=m/N+beta/N^2+O(N^-3), w=lambda_-/(1-lambda_-), then the
+EXACT spin probability is
+
+ p_N(L)=Bin(N,lambda_-)(L) * (N-2L+1)/(N-L+1)
+                         * (1-w^(N-2L+1))/(1-w).              (2.1)
+
+Consequently, with pi_L=exp(-m)m^L/L!,
+
+ p_N(L)=pi_L[1+A_beta(L)/N]+O_weighted-l1(N^-2),
+ A_beta(L)=beta(L/m-1)-L(L-1)/2+(m-1)L+m-m^2/2.                (2.2)
+
+The notation means that the remainder summed in absolute value, with
+any fixed polynomial weight in L, is O(N^-2), extending p_N by zero
+past floor(N/2). One justification: expand the products in (2.1) on
+L<=N^(1/8), with relative error C(1+L)^K/N^2; the binomial and Poisson
+factorial tails outside that range are smaller than any fixed inverse
+power. Constants are uniform on positive compact parameter sets.
+The two values of beta are 1/2 and 1/2-4am, respectively. Thus the
+source and recovered spin laws differ at first order and both remain
+present. In particular E_R L=m+(1/2-4am-m)/N+O(N^-2).
+
+The exact coupling is K=L+j, where K~Bin(N,lambda_-) and, conditional
+on L, Pr(j=i) is proportional to w^i, 0<=i<=N-2L. Hence L<=K,
+E j=O(1/N), all fixed moments of L are bounded, and
+
+ Pr(L>=M)<=Pr(K>=M)<=E binom(K,M)<=C^M/M!.
+
+This is a coupling of the actual eigenframe counts for EACH length,
+not an identification of the recovered and source spin distributions.
+The retained input laws are separately the exact binomials with
+success probabilities
+
+ p_s=m/N+1/(2N^2),
+ p_r=(m+a)/N+(1/2-2am-a^2)/N^2+O(N^-3).
+
+
+3. INDEPENDENT CHECK OF THE SIGNED PAIR CORRECTION
+
+Use the submission's normalized A_+,A_-,B_+,B_- and put
+T=r^n, D=sqrt(1-T^2), k=sqrt(n)r^(n-1)s,
+z=r^n-(n-1)r^(n-2)s^2, with the second term absent at n=1.
+The cross Gram matrix, in this order of the two weights, is
+
+               [[T,k],[-k,z]].
+
+The negative cross sign is essential. Orthogonal projection onto
+span(A_+,A_-) gives exactly
+
+ Tr sign(H0)H1=-2k^2/D,
+ M=1-k^2/D^2, V=z-k^2 T/D^2,
+ ||P_kernel H1 P_kernel||_1=2sqrt(M^2-V^2).
+
+The conditional half distance is therefore
+
+ D+w_R[-D-k^2/D+sqrt(M^2-V^2)]+O(w_R^2).                     (3.1)
+
+The stated O(w_R^2) remainder is valid even if the residual Gram
+matrix is singular. The active eigenvalues are +/-D with a uniform
+gap on L<=N/4. A bounded skew-adjoint conjugation eliminates the
+active/kernel off-diagonal block to first order. In dimension at most
+four the resulting error is O(w_R^2) in trace norm. The kernel block
+has exactly linear norm for w_R>=0. Thus no residual spectral-gap
+assumption was silently used.
+
+In the limit k^2=4at^2 and
+
+ M0=1-4at^2/d^2, V0=t(1-4a/d^2),
+ M0^2-V0^2=d^2[1-(2a/sinh(2a))^2]>0.
+
+The square root is locally Lipschitz, uniformly on positive compact
+a-sets. For L<=epsilon N use this gap; for epsilon N<L<=N/4,
+bounded conditional quantities absorb the claimed C(L+1)/N error.
+The bad spin tail has arbitrarily high polynomial decay by Section 2.
+Averaging (3.1) over the EXACT p_N^R gives the pure contribution
+
+             d+4am t^2/(dN)+O(N^-2)
+
+and the descendant contribution
+
+       (m/N)[-d-4at^2/d+d sqrt(1-(2a/sinh(2a))^2)]+O(N^-2).
+
+Their angular terms cancel, proving
+
+ d_N=d+(md/N)[sqrt(1-(2a/sinh(2a))^2)-1]+O(N^-2).             (3.2)
+
+The coefficient is strictly negative because 0<2a/sinh(2a)<1.
+Replacing R by b before this computation would destroy a necessary
+first-order term. No masses or multiplicity corrections were discarded.
+
+
+4. TOTAL POSITIVITY AND THE COMPLETE PARITY FACE
+
+For H=R_+ faithful with H01>0, log H=a0 I+b0 H with b0>0.
+Its symmetric-power generator in normalized weights is a symmetric
+Jacobi matrix with positive adjacent entries. In each exterior power,
+the increasing-subset basis gives positive signs for adjacent moves
+to vacant sites; the exclusion graph is connected. After a scalar
+diagonal shift this generator is entrywise nonnegative. Paths in its
+exponential series give strict positivity of every compound entry,
+including the one-vertex cases. Hence every ordered minor of Sym^n(H)
+is strictly positive. This also holds after the positive scalar
+m_L(det H)^L is included.
+
+The even-row/odd-column block B has at least as many rows as columns;
+all its minors are positive. It has full column rank. Cauchy--Binet
+makes every minor of B^T B positive. Its compounds are positive
+definite and entrywise positive. Perron--Frobenius applied to the k-th
+compound rules out a tie between its k-th and (k+1)-st eigenvalues,
+so its positive singular values are distinct. Empty odd sectors have
+no such values. These deductions check the endpoint and rank claims.
+
+Write B=UG, G>0, U^T U=I. The sign of the pair difference is
+[[0,U],[U^T,0]], zero on the unused even subspace. Saturation of
+both norm dual inequalities forces the positive/negative parts of
+each difference to be supported on its corresponding +/-1 subspace
+and to vanish on the kernel. Commutation then forces the diagonal
+center perturbation to have the form diag(UYU^T,Y). On the two sign
+subspaces the remaining inequalities are precisely -G<=Y<=G.
+Trace-one normalization is precisely sum_L Tr Y_L=0. Thus, for a
+positive parity-invariant center, the submitted formula is necessary
+AND sufficient, including unequal blocks and size-one blocks.
+
+Positivity of W remains an explicit hypothesis (or follows from the
+positive row variables in the SDP); the formula is not a replacement
+for the row positivity conditions. This is how the submission uses it.
+The analytic square-root/polar and derivative formulas follow from
+the invertible Sylvester map at G>0 and have the stated fixed-N domain.
+
+
+5. OPTIONAL HIGH-WEIGHT REDUCTION
+
+For each actual target length, the conditional spectral mass of j>=p
+is at most w_H^p/(1-w_H)=O(N^-p), uniformly in L. The common span of
+the three sets of highest p weights is real, parity invariant, and
+has dimension at most 3p per retained block. Rank changes do not
+affect the CPTP compression/embedding argument.
+
+The factorial bound in Section 2, with
+M=ceil(2(p+1)log N/log log N), makes the omitted spin mass O(N^-p-1).
+For each label the chosen kept spectral part is POSITIVE, is passed
+exactly by the common projection, and has omitted positive trace
+O(N^-p). Replacing that trace by one common flag, either before or
+after encoding, costs at most twice the trace. This proves two-way
+O(N^-p) target comparison WITHOUT a gentle-measurement square root.
+Contraction then gives the risk and pair-floor bounds with unchanged
+exact retained inputs. The warning about instability of an EXACT
+face-constrained quantity under approximation is correct. The next
+section therefore constructs rows for the actual midpoint instead
+of transferring feasibility from a truncation.
+
+
+6. NEW BOUNDARY THEOREM: COHERENT REDISTRIBUTION OF A DESCENDANT
+
+Fix a,m>0. Let pi=p_m, rho=p_mu, mu=m+a, and set
+
+ t=q^2, u=(1+t)/2, v=(1-t)/2, eta=q/u,
+ x=x_* = max{sum pi_k f_k: 0<=f<=1, sum rho_k f_k=u},
+ Delta=sqrt((1+x)^2-4eta x).
+
+Take the maximizing lower-tail Poisson test f. Since
+
+                rho_0=exp(-(m+a))<q<u,
+
+it ALWAYS has f_0=1 and f_1>0, with
+f_1=min(1,(u-rho_0)/rho_1). Also 0<x<1 and Delta>0.
+No strict interior randomization hypothesis is needed. Define
+
+ h=(1/2)min{rho_0/sqrt(u), rho_1 sqrt(f_1/u)}>0,
+ C(a,m)=4h exp(-m) a v sqrt(am) / [(m+a)u Delta]>0.             (6.1)
+
+We prove the existence of an exact physical midpoint decoder with
+
+    source error F_q(x)-C(a,m)/sqrt(N)+O(N^-1).                (6.2)
+
+All bounds are uniform on fixed compact subsets of a,m>0. In
+particular they are uniform on compact portions of the equality
+curve. At equality, (6.2) and (3.2) prove (V).
+
+6.1 Exact midpoint spectral split and a baseline with O(1/N) error.
+
+Let M_N=(T(R_+)+T(R_-))/2, with EVERY actual spin block included.
+In each block retain its largest even eigenprojector and, if present,
+its largest odd eigenprojector, WITH their actual eigenvalues. Their
+direct sums are E_N and O_N; put
+
+ T_N=M_N-E_N-O_N>=0,
+ u_N=Tr E_N, v_N=Tr O_N, tau_N=Tr T_N,
+ U_N=E_N/u_N, V_N=O_N/v_N, bar_u_N=u_N/(u_N+v_N).
+
+For good spins the conditional midpoint is the parity average of
+P(A_+)+O(w_R). Its two principal parity eigenvectors are the
+normalized even/odd sums of A_+,A_- up to O(w_R). Their eigenvalues
+are u_L=(1+r^n)/2 and v_L=(1-r^n)/2 up to O(w_R). The gaps are
+uniformly positive on L<=N/4. Consequently
+
+ tau_N=O(1/N), u_N=u+O(1/N), v_N=v+O(1/N).
+
+The angular expansions and weighted spin-law estimates in Section 2
+give common block embeddings under which the source differs from
+pi tensor P0 by O(1/N), U_N from pi tensor E by O(1/N), and V_N
+from pi tensor O by O(1/N). Here
+
+ P0=P(sqrt(eta) E+sqrt(1-eta) F),  E,F,O orthonormal.
+
+For example in a good block the source highest vector chi=|0^n>
+is even, has squared overlap ((1+r)/2)^n/u_L with the normalized
+even sum, and differs in its canonical coordinates by
+O((L+1)/N). Source descendants contribute O(w_P). Recovered principal
+eigenvector perturbations contribute O(w_R). The actual two spin
+laws are both pi+O_weighted-l1(1/N); bad spins contribute smaller
+errors. These facts prove the claimed O(1/N) comparisons rather than
+only a square-root estimate.
+
+Restrict the fixed test f to 0,...,N. Change it by O(1/N) uniformly
+to a test f_N with EXACT level sum r_k f_N(k)=bar_u_N, using a scalar
+rescaling toward zero if its level is too high or a scalar mixture
+with one if too low. Exact binomial/Poisson l1 comparison and
+bar_u_N=u+O(1/N) justify that bound. Thus
+
+ x_N=sum s_k f_N(k)=x+O(1/N), f_N(0),f_N(1)>0.
+
+Use subnormalized row variables X_k=r_k A_k and set
+
+ X_k^0=r_k[(1-tau_N)(f_N(k)U_N+(1-f_N(k))V_N)+T_N].           (6.3)
+
+Every row is positive, Tr X_k^0=r_k, and sum_k X_k^0=M_N
+EXACTLY. All rows commute with parity. Their source output is
+
+ S_N^0=(1-tau_N)[x_N U_N+(1-x_N)V_N]+T_N.
+
+The comparisons above imply
+||T(P)-S_N^0||_1=F_q(x)+O(1/N). In particular the baseline error
+has no uncontrolled term of order N^-1/2.
+
+6.2 The small EVEN eigenvalue and its nonzero source overlap.
+
+Only the L=0 block will be changed. Use its actual n=N vectors
+A_+,A_-,B_+,B_- from the two highest weights. Define
+
+ E=(A_++A_-)/sqrt(2(1+r^N)),
+ C_e=(B_+-B_-)/2,
+ h_e(N)=||C_e||^2-|<E,C_e>|^2
+       =(1-z)/2-k^2/(4u_L).
+
+Parity sends B_+ to -B_-, so C_e is even. Directly from the checked
+Gram matrix,
+
+ <E,C_e>=-k/(2sqrt(u_L)),
+ h_e(N)=h_e+O(1/N),       h_e=v+a t/u>0.
+
+The even part of the normalized physical midpoint in this block is
+
+ (1-w_R)u_L P(E)+w_R P(C_e)+O_trace(N^-2).                    (6.4)
+
+P(C_e) here means C_e C_e^T for this unnormalized vector. Let e_N,g_N
+be its ACTUAL first and second even unit eigenvectors, with g_N
+oriented to have positive overlap with the source highest vector
+chi=|0^N>. The omitted descendants in (6.4) have trace O(w_R^2).
+The rank-two matrix has eigenvalues u+O(1/N) and w_R h_e+O(N^-2).
+Its small eigenvalue has a gap of order 1/N to the rest; an
+O(N^-2) perturbation changes the associated vector by O(1/N).
+The top vector has a fixed positive gap. Restoring the actual L=0
+spin mass gives their midpoint eigenvalues
+
+ lambda_e=exp(-m)u+O(1/N),
+ lambda_g=exp(-m)m h_e/N+O(N^-2).                            (6.5)
+
+Moreover e_N=E+O(1/N) and
+g_N=-(C_e-<E,C_e>E)/sqrt(h_e(N))+O(1/N).
+These norm estimates follow, for example, by projecting the
+eigenvector equations onto the separated spectral subspaces; the
+constants are uniform on positive compact parameter sets.
+
+The source overlap and its SIGN can be computed independently:
+
+ <chi,B_+>=-sqrt(N) cos(theta/2)^(N-1) sin(theta/2)
+          =-sqrt(aq)+O(1/N),
+ <chi,E>=sqrt(eta)+O(1/N),
+ <chi,g_N>=beta+O(1/N),
+ beta=sqrt(aq) v/(u sqrt(h_e))>0.                            (6.6)
+
+The last formula uses 1-t/u=v/u. Thus the first descendant has a
+strictly positive component in the source's coherent F direction.
+It is not an irrelevant spin tail.
+
+6.3 Exact positive row perturbation, with zero recovered change.
+
+In block L=0 put
+
+ H_N=sqrt(lambda_e lambda_g)(|e_N><g_N|+|g_N><e_N|).
+
+It is real, even, and trace zero. Set
+
+ h_N=(1/2)min_{k=0,1}{r_k sqrt(f_N(k)/bar_u_N)}=h+O(1/N),
+ X_0=X_0^0+h_N H_N,
+ X_1=X_1^0-h_N H_N,
+ X_k=X_k^0 for all other k.                                  (6.7)
+
+All k=0,...,N and all L are retained. Since M_N is faithful,
+congruence by its inverse square root tests positivity without
+changing it. In that metric X_k^0 is diagonal on the E_N, O_N and
+T_N spectral subspaces. Its e_N coefficient is
+a_k=r_k f_N(k)/bar_u_N and its g_N coefficient is r_k.
+The changed 2-by-2 metric block is [[a_k,+/-h_N],[+/-h_N,r_k]].
+Its determinant is a_k r_k-h_N^2>=3a_k r_k/4>0 for k=0,1.
+Every other metric block remains nonnegative. Thus every X_k is
+positive. Trace zero of H_N keeps Tr X_k=r_k; the opposite changes
+keep sum X_k=M_N exactly. Hence A_k=X_k/r_k are actual normalized
+preparation rows at the physical pair floor, with Y_L=0 in the
+submitted full polar-face parametrization.
+
+For the source their changes do NOT cancel:
+
+ S_N=S_N^0+h_N(ell_0-ell_1)H_N,
+ ell_k=s_k/r_k,
+ ell_0-ell_1=a/[q(m+a)]+O(1/N)>0.                            (6.8)
+
+This likelihood difference uses the actual distinct retained laws;
+it would be lost by identifying source and recovered lengths/laws.
+
+6.4 Signed norm expansion and its uniform remainder.
+
+In the limiting L=0 source block the difference is
+exp(-m)[P0-xP(E)-(1-x)P(O)]. The E,F block has determinant
+-x(1-eta)<0 and eigenvalue separation Delta. The odd eigenvalue
+is -(1-x). For an even unit G orthogonal to E with
+<sqrt(eta)E+sqrt(1-eta)F,G>=beta, one obtains
+
+ Tr sign(P0-xP(E)-(1-x)P(O)) (|E><G|+|G><E|)
+                  =4sqrt(eta) beta/Delta>0.                 (6.9)
+
+The perturbation has ZERO compression to the kernel, even when G
+has a component outside span(E,F,O). Therefore the trace-norm
+expansion has this linear derivative and an O(epsilon^2) remainder,
+by the same active/kernel block argument as in Section 3. The active
+gap is uniform on compact parameter sets. Its dimension is at most
+four. The exact source and baseline differ from the displayed ideal
+block by O(1/N) in trace norm, so Lipschitz continuity absorbs that
+error without differentiating its tiny eigenvalues.
+
+Equations (6.5)--(6.9), with epsilon=N^-1/2, give a decrease
+
+ [4h exp(-m)(ell_0-ell_1) sqrt(u m h_e) sqrt(eta) beta/Delta]
+                         /sqrt(N)+O(1/N)
+                  = C(a,m)/sqrt(N)+O(1/N).
+
+This proves (6.2), including the sign, coefficient, actual spin mass
+exp(-m), and uniform remainder. Positive compact sets have f_1
+uniformly away from zero because rho_0<q<u, so the argument also
+covers Neyman--Pearson cell boundaries. No change of integer
+threshold requires an additional randomization assumption.
+
+
+7. CONSEQUENCE FOR THE CONSTRAINED SUPPORT FUNCTION
+
+The X_k/r_k of (6.7), with Y=0, belong to the exact C_N in the
+oracle's equations (2)--(7). For EVERY admissible dual Z,
+
+ Tr Z T(P)-h_C_N(Z;s)
+       <=Tr Z[T(P)-S_N]
+       <=||T(P)-S_N||_1.
+
+Taking the supremum proves the claimed bound on the FULL Gamma_N,
+not a replacement optimization with centers excluded. If F_q(x)=d,
+
+ Gamma_N-d_N<=-C(a,m)/sqrt(N)+O(1/N)<0
+
+eventually. The exact pair-face decision theorem then gives
+e_N=d_N for all sufficiently large N. The recovered errors equal
+d_N exactly at every N at which this channel is constructed; only
+the source comparison uses an asymptotic estimate.
+
+Combining this equality result with the existing strict-criterion
+and strict-failure transfer gives the fixed-parameter eventual
+classification by F_q(x)<=d versus F_q(x)>d. This does not determine
+the smallest finite N, a full asymptotic expansion of Gamma_N, or
+an optimal negative coefficient for its source slack.
+
+
+8. INDEPENDENT SMALL REPLAY AND LIMITS OF ITS EVIDENCE
+
+replay.py diagonalizes the actual directional spin Jacobi matrix
+to construct every conditional weight, uses the exact multiplicity
+formula (2.1) for BOTH lengths, and retains every L. It forms the
+physical midpoint and its true parity eigenvectors, evaluates the
+source channel (6.7), and checks the two positivity determinants.
+It does not reuse the adjacent replay's cross-Gram implementation.
+The largest matrix is 321 by 321; numerical-library threads are one.
+
+At q=1/2, the numerical equality point is
+m=0.4448450634460808, with threshold 1, randomization
+0.8350764708554907 and x=0.8790136318161539.
+Predicted pair coefficient: -0.1407101531241320.
+Predicted source gain C:      0.1244544916618710.
+
+    N      N(d_N-d)      sqrt(N)(d_N-source_error)
+    40    -0.1391007253       0.1687657023
+    80    -0.1399083334       0.1572483600
+   160    -0.1403100036       0.1483003156
+   320    -0.1405102737       0.1416191738
+
+The last column approaches C with the allowed O(N^-1/2) scaled
+remainder. Both total spin masses agree with one within 2e-12.
+Other small physical pairs are included in replay-results.json.
+These are floating point corroborations, NOT exact SDP feasibility,
+interval certificates or formal verification. The sign and eventual
+claim rest on Sections 6--7, not on rounding a numerical equality.
+
+All input hashes were rechecked at completion. No input was changed.

@@ -1,0 +1,207 @@
+Exact eventual physical pair-floor attainment on the Poisson equality curve
+3 December 2026
+
+Theorem. Fix 0<q<1 and m>0 in the genuine faithful ordinary Petz
+experiment of proof.txt. Use the same c_N, b_N, physical recovered
+length, exact binomial input laws and all output spin counts. Write
+a=-log q, t=q², u=(1+t)/2, v=(1-t)/2, eta=q/u, d=sqrt(1-t²).
+Let pi be Poi(m), rho be Poi(m+a), and x_* be the maximum of
+sum pi_k f_k over 0<=f<=1 with sum rho_k f_k=u. Let
+F_q(x)=1-x+sqrt((1+x)²-4 eta x). If F_q(x_*)=d, the actual
+physical three-label minimax error equals its exact physical recovered
+pair floor d_N for every sufficiently large N. The decoder is explicit:
+use two count-dependent off-diagonal changes that cancel at the
+recovered law. Their source improvement is of order N^(-1/2),
+whereas the unperturbed source-to-floor margin is O(N^(-1)).
+
+The result uses a midpoint construction to prove attainment. It places
+no restriction on the converse in the strict opposite region. Together
+with the strict cases already proved in
+../next-petz-physical-floor-and-degree-transfer-audit-20261203/proof.txt,
+it decides eventual exact physical floor attainment at every fixed
+(q,m) by the inclusive limiting test F_q(x_*)<=d. This input statement
+allows every source and recovered mixture of the three fixed labels
+through the same common decoder. No uniform N across the full parameter
+plane is claimed.
+
+1. Exact midpoint, parity, and the O(1/N) baseline
+
+Use the real Schur blocks T_L(H) of proof.txt. The intrinsic parity
+operator J_L has diagonal (-1)^j in the physical spin weight basis.
+It fixes the source and exchanges recovered labels. Let Pi_E, Pi_O
+be the direct sums of even and odd projections, and put
+M_N=(T(R_+)+T(R_-))/2,
+M_E=Pi_E M_N Pi_E, M_O=Pi_O M_N Pi_O,
+u_N=Tr M_E, U_N=M_E/u_N, V_N=M_O/(1-u_N).
+Since reflection removes the off-diagonal parity blocks,
+M_N=u_N U_N+(1-u_N)V_N exactly. These states include every physical
+spin block and their exact masses.
+
+Here are uniform-at-fixed-(q,m) bounds used in the construction.
+Let n_L=N-2L and let A_± be the highest vectors in the actual
+recovered eigenframes. Write r=cb/R as in pair-floor-first-correction.txt.
+For L<=N/4 the even and odd normalized vectors E_L,O_L proportional to
+A_++A_-, A_+-A_- exist, with respective masses
+u_{N,L}=(1+r^(n_L))/2, 1-u_{N,L} in the even–odd decomposition of
+the pure midpoint. Write P_L for the source highest vector in that
+spin block. It is even. The positive overlap obeys
+|<P_L,E_L>|² = ((1+r)/2)^(n_L)/u_{N,L}.
+The physical expansions r=1-2a/N+O(N^(-2)) give
+u_{N,L}=u+O((L+1)/N) and |<P_L,E_L>|²=eta+O((L+1)/N).
+On each of the two actual spin mass distributions, the total
+mass above the highest conditional weight is O(1/N). The spin
+mass distributions are both O(1/N) in full l1 from pi: the
+eigenframe count K=L+j is exactly binomial with success probability
+m/N+O(N^(-2)), Pr(j>0)=O(1/N), and the binomial-to-Poisson
+bound follows by independent Bernoulli/Poisson couplings and the
+O(1/N) mean difference. Also E L is bounded. The mass L>N/4 is
+O(N^(-2)) by the binomial factorial-moment bound. These facts prove
+u_N=u+O(1/N).
+
+For clarity define ideal block arrays on the retained good L by putting
+pi(L)P(P_L), pi(L)P(E_L) and pi(L)P(O_L), respectively. The omitted
+pi tail can be dropped in this comparison because its trace is
+O(N^(-2)). Here P(v) is the rank-one projector of a unit vector.
+The physical source and U_N,V_N differ from their corresponding
+ideal arrays in full trace norm by O(1/N). For the source use the
+positive upper-weight tail and spin mass convergence. For M_E and
+M_O first replace the physical recovered targets by their highest
+vectors with their actual spin masses, then compress by the exact
+parity projections. This is trace-norm contractive and gives the
+weights u_{N,L},1-u_{N,L}. Their l1 discrepancy from u times pi
+and v times pi is O(1/N) by the displayed estimates and bounded
+E L. Dividing by u_N and 1-u_N preserves the result. No square-root
+error in trace norm arises in these comparisons.
+
+Choose a limiting lower-tail maximizing f. The strictly decreasing
+Poisson likelihood ratio pi_k/rho_k=e^a(m/(m+a))^k proves this
+choice optimal by comparison to its boundary likelihood ratio.
+Because rho_0=q exp(-m)<q<u, this choice has f_0=1 and f_1>0,
+including the case where the exact cumulative level is attained at
+an integer. Restrict f to k=0,...,N. Let a_N=sum r_k f_k, with
+r_k the actual recovered binomial mass. Correct to level u_N as follows:
+use f_N=(u_N/a_N)f if a_N>=u_N, and use
+f_N=f+(u_N-a_N)(1-f)/(1-a_N) otherwise. Both cases keep f_N in [0,1],
+enforce sum r_k f_N(k)=u_N, and change f by O(1/N) in uniform norm.
+Indeed both exact input laws s_k,r_k are O(1/N) from pi,rho in full
+l1, and u_N=u+O(1/N), while u is interior. In particular f_N(0),f_N(1)
+are bounded below by a positive constant. Also
+x_N=sum s_k f_N(k)=x_*+O(1/N).
+
+The base row is A_k^0=f_N(k)U_N+(1-f_N(k))V_N. Its recovered output
+is exactly M_N and its source output is x_N U_N+(1-x_N)V_N.
+By the ideal-array comparison, the physical base source error is
+F_q(x_*)+O(1/N). Indeed each ideal block has even difference
+P(P_L)-x_*P(E_L), with negative determinant
+-x_*(1-|<P_L,E_L>|²), and the odd contribution is 1-x_*.
+Its exact norm is F_q with eta replaced by |<P_L,E_L>|². The
+result follows by summing the pi(L) masses. The square root is
+Lipschitz in a neighbourhood of eta∈(0,1) at fixed x_*>0. For
+L away from this neighbourhood, L>=epsilon N and the same averaged
+bound follows by bounded norms and bounded E L. We have x_*>=u>0
+by the constant feasible test. The same comparison will apply when
+the same perturbation is added to both the physical and ideal arrays.
+
+2. A positive two-dimensional corner of the physical midpoint
+
+Work in spin block L=0 of order N+1. Use A_±,B_± from the
+two highest weights in pair-floor-first-correction.txt, and set
+E=E_0, P=P_0, W=(B_+-B_-)/2. The latter is even because
+J_0 B_+=-B_-. Put T=r^N and k=sqrt(N) r^(N-1) alpha/R.
+The exact weight inner products imply
+<P,E>=(2/sqrt(2+2T)) cos(theta/2)^N,
+<E,W>=-k/sqrt(2+2T),
+<P,W>=-sqrt(N) sin(theta/2) cos(theta/2)^(N-1).
+Here cos(theta)=r and sin(theta)=alpha/R. Consequently
+<P,E> -> sqrt(q/u),
+<E,W> -> -sqrt(a)t/sqrt(u),
+<P,W> -> -sqrt(a q).
+Let W_perp=W-E<E,W>. Its source overlap converges to
+-sqrt(a q)(1-t/u)=-sqrt(a q)v/u<0. Thus W_perp is nonzero with
+norm uniformly bounded below. Let F=-W_perp/||W_perp||. It is
+even, orthogonal to E, and <P,F> has a strictly positive lower
+bound for large N. Denote by Q_N=|E><F|+|F><E| the real Hermitian
+trace-zero matrix in block zero only, extended by zero elsewhere.
+
+The physical midpoint supplies an order-one positive eigenvalue in
+this span and an order-1/N transverse eigenvalue. To see this in
+the correct Löwner sense, the L=0 block of M_E is the even
+compression of the actual recovered spin state. Its first two
+positive contributions are the exact L=0 mass times
+a_0 u_{N,0}P(E)+a_1 |W><W|, where a_j are the normalized
+geometric probabilities with ratio w=(1-R)/(1+R).
+The L=0 mass tends to exp(-m)>0, a_0->1, and N a_1->m>0.
+For any test vector z put e=<E,z>, f=<F,z>.
+The unnormalized second term measures
+|<W,E>e-||W_perp|| f|². With |<W,E>| bounded and
+||W_perp|| bounded below, the elementary inequality
+|f|² <= C(|e|²+|<W,z>|²)
+shows that for some c_*>0 and all large N,
+U_N >= c_* (P(E)+N^(-1)P(F)),
+on the entire block sum. Upper levels only contribute positive
+terms. This is a lower bound by an operator supported in this
+two-dimensional corner, not merely a positivity statement for
+the compression to that corner.
+
+3. Two exact positive rows with an improving source direction
+
+For small fixed epsilon>0 replace just the two rows
+A_0=A_0^0+(epsilon/sqrt(N))Q_N,
+A_1=A_1^0-(r_0/r_1)(epsilon/sqrt(N))Q_N.
+All other rows are unchanged. These changes are trace zero. Since
+r_0,r_1 tend to strictly positive rho_0,rho_1 and f_N(0),f_N(1)
+are bounded below, choose epsilon so both rows remain positive.
+Explicitly the preceding lower bound reduces positivity to that
+of diag(C,C/N) ± h Q_N in that two-dimensional span, for a
+fixed C>0 and |h|<=C/sqrt(N). The 2-by-2 determinant criterion
+establishes it. Each row is a normalized physical Schur output
+and lifts through the exact common decoder channel of proof.txt.
+The recovered law changes by exactly zero, so both recovered
+errors still equal d_N. The source change is gamma_N Q_N with
+gamma_N=(epsilon/sqrt(N)) [s_0-s_1 r_0/r_1].
+The bracket tends to rho_0(pi_0/rho_0-pi_1/rho_1)>0.
+Thus gamma_N lies between two positive constants times N^(-1/2).
+
+4. A strictly negative first variation of source error
+
+Compare the new source error to the ideal arrays of Section 1
+with exactly the same perturbation gamma_N Q_N; the full-norm
+difference is O(1/N). Only ideal block L=0 changes. Its even
+part before the perturbation is pi(0)(P(P)-x_*P(E)).
+Its two nonzero eigenvalues have opposite signs, and their
+magnitudes have a positive lower bound at fixed q,m for large N:
+the projected rank-two determinant is
+-pi(0)^2 x_*(1-|<P,E>|²), with |<P,E>|²->eta in (0,1).
+The derivative of its trace norm in direction -Q_N is
+-Tr sign(P(P)-x_*P(E)) Q_N. The kernel-compressed direction
+vanishes, because E is in the active span. The remainder is
+O(gamma_N²), uniformly for large N by the rank-four
+block-diagonalization argument in pair-floor-first-correction.txt
+(only three vectors are needed here). The odd block is unaffected.
+Within the active even span the sign is
+[2(P(P)-x_*P(E))-(1-x_*)I]/sqrt((1+x_*)²-4x_*|<P,E>|²).
+Since F is perpendicular to E,
+Tr sign(P(P)-x_*P(E)) Q_N
+   = 4<P,E><P,F>/sqrt((1+x_*)²-4x_*|<P,E>|²),
+which has a strictly positive lower bound. This proves that the
+modified physical source error is at most
+F_q(x_*)-C'/sqrt(N)+O(1/N) with some C'>0. At equality
+F_q(x_*)=d and d_N=d+O(1/N), so it is strictly below d_N for all
+large N. The physical recovered errors are both exactly d_N,
+and the triangle bound proves optimality.
+
+The full equality curve is nonempty. At q=1/2, for example,
+x_* tends to 1 as m decreases to zero because rho_0< u and the
+source count 0 carries probability tending to one. Then F_q(1)<d.
+As m grows, the l1 distance of the two shifted Poisson laws tends
+to zero, giving x_*->u and F_q(u)>d. These strict inequalities
+follow directly with u=5/8 and eta=4/5. Continuity of x_* on
+positive m follows from l1 continuity of both laws and the same
+level correction used in Section 1. The intermediate value theorem
+gives an interior equality point.
+
+Scope. This solves the exact eventual physical three-label floor
+question at each fixed known support m on the limiting equality
+curve, using the same faithful ordinary Petz states. It does not
+assert uniformity for m varying with N, or settle the general
+ordinary Petz stability constants. It is an ordinary analytic proof.

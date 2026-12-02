@@ -1,0 +1,112 @@
+Sharp N^(-1/2) scale of the source improvement on the exact physical pair face
+
+Let Gamma_N be the least physical source error among common decoders
+whose two recovered errors are at most the exact pair floor d_N.
+Use the same physical states, exact binomial laws and limiting Poisson
+quantity F_q(x_*) as in equality-curve-attainment.txt. For every compact
+set K in 0<q<1, 0<m<infinity there are constants c,C>0 such that,
+uniformly on K for large N,
+
+  F_q(x_*) - C / sqrt(N) <= Gamma_N <= F_q(x_*) - c / sqrt(N).   (1)
+
+In particular the improved source error on the limiting equality curve
+is of precisely this order. Since |d_N-d|=O(1/N) uniformly, there are
+positive constants c_1,C_1 such that along any parameter sequence in K
+the floor is attained whenever F_q(x_*)-d<=c_1/sqrt(N), and is strictly
+exceeded whenever F_q(x_*)-d>=C_1/sqrt(N). The intermediate scaled
+window may require the sharp coefficient, which (1) does not identify.
+
+Proof.
+
+The upper bound is the two-count coherent perturbation in
+equality-curve-attainment.txt, which establishes the source improvement
+even if F_q(x_*) differs from d. Its constants can be chosen uniformly
+on K. The compacts keep a=-log q, m, u, v, eta, and pi(0) away from the
+relevant degeneracies. The lower-tail test always has f_0=1 and
+f_1 >= min(1,(u-rho_0)/rho_1)>0, uniformly, since rho_0=q exp(-m)<u.
+Also rho_0,rho_1 and the two-count likelihood gap have uniformly
+positive lower bounds. The exact level correction needs no continuity
+of the cutoff itself, and all derivative remainders are controlled
+on the indicated compact ranges. The same perturbation therefore
+takes the source error below F_q(x_*) by c/sqrt(N) after reducing c.
+
+For the lower bound, take any pair-floor decoder. Reflection and real
+averaging in proof.txt preserve the floor and can only improve source
+error, so restrict to normalized positive parity-diagonal rows A_k.
+Write S=sum s_k A_k, W=sum r_k A_k and adopt the notation B_L=U_L G_L,
+M_L and Y_L of parity-face.txt. In the order of positive operators,
+S<=C_0 W with C_0 independent of N on K. Indeed the exact ratio
+s_k/r_k decreases in k for large N: the source binomial success
+probability is smaller than the recovered one because b>0 and c<1.
+The maximal ratio at k=0 is
+[(1+b)/(1+cb)]^N, which is bounded uniformly since
+(1-c)b/(1+cb)=O(1/N). Every r_k is positive.
+
+Let Pi_keep project in each good spin block L<=N/4 onto the span of
+the top even E_L and odd O_L vectors from equality-curve-attainment.txt.
+Use the zero projector in bad blocks. Write Q_E and Q_O for the even
+and odd blocks of I-Pi_keep, including the whole parity spaces of bad
+blocks. The actual recovered targets and their midpoint are within
+O(1/N) in trace norm of their highest-weight parts on the good blocks
+with the actual masses. Hence
+Tr[(I-Pi_keep) M_N]=O(1/N).
+The even–odd block array B has a leading part supported from O_L to E_L
+with trace-norm tail O(1/N): multiplying an operator by projections
+on its two sides contracts the trace norm, so this follows from the
+same highest-weight estimate. In particular
+||Q_E B||_1+||B Q_O||_1=O(1/N).
+
+The exact pair face gives
+W<=M_N+diag(U G U^t,G)
+with the direct sums of the polar factors, since Y<=G. The isometries
+U act on the odd spaces. The two excess tails obey
+Tr Q_E U G U^t = Tr Q_E B U^t <= ||Q_E B||_1,
+Tr Q_O G = Tr U^t B Q_O <= ||B Q_O||_1
+by trace duality and ||U||<=1. Empty odd spaces cause no contribution.
+Thus Tr[(I-Pi_keep) W]=O(1/N), and S<=C_0 W gives the same for S.
+The exact pair face additionally implies
+Tr Pi_E W = Tr M_E + sum_L Tr Y_L = u_N,
+where Pi_E is the full even projection and the total Y trace vanishes.
+
+For each good spin block choose a real isometry on span(E_L,P_L,O_L)
+sending E_L to E, O_L to O and P_L to a vector P^(L) with
+positive E overlap sqrt(eta_L) and positive F overlap sqrt(1-eta_L);
+if a zero residual ever occurs use the obvious smaller domain.
+Turn this into a common CPTP channel: measure L, compress onto that
+span, embed the success part and send failure to E or O according
+to parity; for bad blocks send each parity to E or O directly.
+The channel preserves the total parity probabilities. It maps
+every matrix supported on Pi_keep to a mixture of P(E) and P(O)
+when that matrix is parity-diagonal. The source maps to
+P(P_lim)+O(1/N) in full trace norm, by the highest-weight comparisons,
+eta_L=eta+O((L+1)/N), bounded spin moment and sqrt smoothness near
+eta in (0,1). Here P_lim=sqrt(eta) E+sqrt(1-eta) F.
+
+For the source output let x=Tr Pi_E S. Its image is within
+O(N^(-1/2)) of x P(E)+(1-x)P(O). To see this, the trace norm
+between S and Pi_keep S Pi_keep is at most
+2 sqrt(Tr[(I-Pi_keep)S])+Tr[(I-Pi_keep)S]. This follows by bounding
+the two off-blocks using Hilbert–Schmidt Cauchy–Schwarz on the factors
+of S^(1/2), and bounding the positive discarded diagonal block
+by its trace. The missing even and odd masses total O(1/N), so their
+replacement by parity projections preserves the claimed bound.
+
+Let f_k=Tr Pi_E A_k, so that f_k in [0,1] and sum r_k f_k=u_N.
+Extend f by zero beyond N. Then sum rho f=u+O(1/N) uniformly
+over all decoders, from ||r-rho||_1 and |u_N-u|. Scaling or
+adding a multiple of 1-f as in equality-curve-attainment.txt
+leaves [0,1] invariant and makes the limiting level exactly u,
+changing f by O(1/N) in sup norm. The Poisson optimum thus gives
+x=sum s_k f_k<=x_*+O(1/N). Contracting the actual source error
+to the qutrit output of the specified map yields at least
+F_q(x)-C_2/sqrt(N). The function F_q is decreasing with derivative
+between -2 and 0 on [0,1] (its exact derivative is in the
+predecessor audit). This yields the first inequality of (1).
+Uniformity follows from the fixed compact a,m bounds throughout.
+
+The transfer to the window uses Gamma_N<=d_N if and only if the
+pair floor is physically attained, from compactness of the rows and
+the pair triangle inequality. Insert the uniform O(1/N) bound for
+d_N and shrink c_1 or enlarge C_1 as needed. In particular (1)
+does not turn a midpoint-only failure into a converse. The lower
+bound holds for all the nonmidpoint centers.

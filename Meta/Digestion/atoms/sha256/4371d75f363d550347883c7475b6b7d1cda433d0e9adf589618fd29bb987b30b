@@ -1,0 +1,15 @@
+## 140. Exact finite physical Petz reduction and signed pair floor
+
+This batch appends to Continuation II after §139 at Theory commit `bc63161a8e7d867ec2f295b5c197951ac4fa5808` (Theory #249, merged and verified; its worktree was removed). The exact predecessor manuscript is `docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md`, Git blob `fcb8b724702e80df17a64f33b61b7c610127b5e8`, 44,334 bytes, SHA-256 `a95c103ab470e7b30871d373b698d5bf352c517de1b05e97b3a1b4dcb313acfe`. All predecessor bytes, numbering and historical statements remain intact. The new theorem advances the known-single-base equality question recorded in open 139.1; it does not remove any strict-reference hypothesis from the unknown-interval coefficient theorems. The main-repository reference pin is `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`.
+
+Throughout this batch, fix known $0<q<1$, $m>0$, and put
+
+$$
+a=-\log q,\quad t=q^2,\quad u=\frac{1+t}{2},\quad
+v=\frac{1-t}{2},\quad \eta=\frac qu,\quad d=\sqrt{1-t^2},
+\qquad c=e^{-2a/N},\quad b=1-\frac{2m}{N}-\frac1{N^2},\quad
+\alpha=\sqrt{1-c^2}.
+$$
+
+All errors use the **full trace norm**; $P(z)=|z\rangle\langle z|$ denotes a rank-one operator. The pair floor is half the distance of the two recovered targets. Asymptotic statements fix $q,m$ first; constants may be chosen uniformly on compact subsets of $(0,1)\times(0,\infty)$.
+

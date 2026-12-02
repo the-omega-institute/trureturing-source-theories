@@ -1,0 +1,35 @@
+**theorem 141.1 (Equality is included, with an exact physical decoder).** For every fixed known $(q,m)\in(0,1)\times(0,\infty)$ there is $N_0(q,m)$ such that for all $N\ge N_0(q,m)$,
+
+$$
+e_N=d_N\quad\Longleftrightarrow\quad F_q(x_*)\le d.
+$$
+
+In particular, equality $F_q(x_*)=d$ eventually attains the **exact physical** pair floor. There are actual normalized positive rows, including all counts and spins, whose recovered average is exactly $M=(T(R_+)+T(R_-))/2$ and whose source error is
+
+$$
+\left\|T(P)-\sum_k s_k A_k\right\|_1
+\le F_q(x_*)-\frac{c_1(q,m)}{\sqrt N}+\frac{C_1(q,m)}N,
+\qquad c_1(q,m)>0.
+$$
+
+The same decoder serves the three fixed labels and their convex mixtures at this base. It may depend on $q,m,N$.
+
+Proof. The monotone likelihood ratio $\pi_k/\rho_k=e^a(m/(m+a))^k$ gives the optimal lower-tail test. Since $\rho_0=q e^{-m}<q<u$, it always has $f_0=1$, $f_1>0$, including at cumulative atoms. Set $M_e=\Pi_eM\Pi_e$, $u_N=\operatorname{Tr}M_e$, $U=M_e/u_N$, $V=M_o/(1-u_N)$. Correct the test by scaling toward zero or mixing with one to make $\sum r_kf_N(k)=u_N$ exactly. Exact geometric spin spectra and binomial–Poisson coupling give $u_N=u+O(N^{-1})$, $\|f_N-f\|_\infty=O(N^{-1})$, and a baseline $A_k^0=f_N(k)U+(1-f_N(k))V$ with source error $F_q(x_*)+O(N^{-1})$.
+
+In block $L=0$, let $E$ be the even sum of the two highest vectors, and let $F$ be the normalized negative residual of the even first-descendant difference orthogonal to $E$. Its source overlap tends to $\sqrt{aq}\,v/(u\sqrt{v+at/u})>0$. The first two positive spectral terms give the global order bound $U\ge C(P(E)+N^{-1}P(F))$. With $Q=|E\rangle\langle F|+|F\rangle\langle E|$ and sufficiently small fixed $\epsilon>0$, change only
+
+$$
+A_0=A_0^0+\frac\epsilon{\sqrt N}Q,\qquad
+A_1=A_1^0-\frac{r_0}{r_1}\frac\epsilon{\sqrt N}Q.
+$$
+
+Their two-by-two determinants are nonnegative, all remaining supports stay positive, and $\operatorname{Tr}Q=0$. Recovered changes cancel exactly. The source gain is $\gamma Q$, where
+
+$$
+\gamma=\frac\epsilon{\sqrt N}\left(s_0-s_1\frac{r_0}{r_1}\right),\qquad
+s_0-s_1\frac{r_0}{r_1}
+=s_0\frac{p_r-p_s}{p_r(1-p_s)}\longrightarrow e^{-m}\frac a{m+a}>0.
+$$
+
+The source trace-norm derivative is strictly favorable. Its active even block is $\pi_0(P(\chi)-x_*P(E))$; the kernel compression of $Q$ is zero, and its derivative is $4\langle\chi,E\rangle\langle\chi,F\rangle/\sqrt{(1+x_*)^2-4x_*|\langle\chi,E\rangle|^2}>0$. A bounded three-dimensional active/kernel conjugation gives an $O(\gamma^2)$ remainder. This proves the source bound. It is below $d_N=d+O(N^{-1})$ when $F_q(x_*)\le d$. The pair triangle inequality gives exact optimality. The all-center lower bound in Theorem 142.1 excludes the floor eventually when $F_q(x_*)>d$. The complete exact positivity, Gram-sign, norm-kernel and remainder derivations are in §§3–7 of the proof companion and in both separately authored derivations cited in §143.
+
