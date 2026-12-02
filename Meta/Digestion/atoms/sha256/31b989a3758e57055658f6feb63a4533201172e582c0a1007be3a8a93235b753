@@ -1,0 +1,32 @@
+**Proposition 35.1 (Half-lead coordinates).** Fix $\ell=1/2$, $\eta=\kappa/D$ and $c_0=(1+\eta)^{-1}$. The coefficient change
+
+$$
+\widehat P=P,\qquad \widehat Q=\frac{Q+\eta hP}{1+\eta},\qquad
+\widehat m=\frac{(1+\eta)m}{1+\eta hm}
+=\sum_{i=1}^2\frac{w_i}{h+\mu_i}                \tag{35.1}
+$$
+
+is analytic and invertible onto an open part of the ordinary positive two-atom probability chart $0<\mu_1<\mu_2$, $w_i>0$, $w_1+w_2=1$. On that image,
+
+$$
+B_{1/2}(s)=b_{1/2}(s)+c_0\frac{2\tanh(z/2)}z\widehat m(h),
+\qquad \rho=c_0\sum_i\frac{w_i}{\mu_i}.        \tag{35.2}
+$$
+
+After subtracting known common data and dividing by $c_0$, the heat is $M_{\phi_t}=\sum_iw_i\phi_t(\mu_i)$, where
+
+$$
+\mathcal L[\phi_t(x)](s)=\frac{2\tanh(z/2)}{z(h(s)+x)}.        \tag{35.3}
+$$
+
+Every new order in a positive frequency prefix converts triangularly to $M_{(x+\zeta)^{-k}}$, $\zeta=h(s)>0$, $k=1,2,\ldots$.
+
+*Proof.* Use $\sinh z\tanh(z/2)=\cosh z-1$ and $\operatorname{sech}^2(z/2)\sinh z=2\tanh(z/2)$ in (34.4). The inverse coefficient change is $Q=(1+\eta)\widehat Q-\eta h\widehat P$, with monicity preserved. For positivity let $T=\operatorname{diag}(\lambda_1,\lambda_2)$, $e=(\sqrt\alpha,\sqrt{1-\alpha})^\top$ and $A=I+\eta ee^\top$. Sherman–Morrison gives
+
+$$
+\frac m{1+\eta hm}=e^\top(T+hA)^{-1}e
+=c_0e^\top(A^{-1/2}TA^{-1/2}+hI)^{-1}e.
+$$
+
+The middle matrix is positive definite. Also $\gcd(P,Q+\eta hP)=1$, and its denominator has degree two. Its scalar spectral measure therefore has two distinct visible positive nodes, positive residues and mass one after multiplication by $1+\eta$. Simple nodes and residues are analytic coordinates with analytic inverse to coefficients. This proves openness and preserves absolute continuity of chart priors. Inverting (35.2) in time gives (35.3). The positive scalar multiplier and $h'(s)>0$ make derivative conversion triangular with nonzero diagonal. $\square$
+

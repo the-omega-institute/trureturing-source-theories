@@ -1,0 +1,6 @@
+Proved for the actual positive family at admissible lead length \(\ell=\tfrac12\):
+
+- **\(q=2\):** no informative exceptional second heat age, including arbitrary Borel feedback. The sharp observation count is **3**.
+- **All \(q\):** unrestricted lower bound **\(q+1\)**. Other lead lengths and higher subthreshold budgets remain open.
+
+Saved the full [proof](proof.txt) and separate [final status](final-status.json). Exact symbolic and 65-digit numerical checks passed. Repositories remained read-only; no worktrees or temporary downloads were created.

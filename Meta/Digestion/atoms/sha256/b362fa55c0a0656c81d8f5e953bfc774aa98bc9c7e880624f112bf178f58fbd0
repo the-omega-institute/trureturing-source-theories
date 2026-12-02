@@ -1,0 +1,29 @@
+**Lemma 37.1 (Strict sign at every finite positive age).** The entire function $\Phi_t$ in (36.3) satisfies $(-1)^k\Phi_t^{(k)}(x)>0$ for every integer $k\ge0$, every finite $t>0$ and every real $x<2D$. In particular $\Phi_t'''<0$ on $J=(0,2D)$, with no early-time restriction.
+
+*Proof.* The Chebyshev series converges locally normally in complex $x$. Put $u=\tau/(4t)>0$ and $q_0=e^{-u}\in(0,1)$. The normally convergent Laurent product
+
+$$
+P_{q_0}(w)=\prod_{n\ge1}(1+q_0^{2n-1}w)(1+q_0^{2n-1}/w)
+$$
+
+satisfies $P_{q_0}(q_0^2w)=q_0^{-1}w^{-1}P_{q_0}(w)$. Its Laurent coefficients therefore satisfy $c_{n+1}=q_0^{2n+1}c_n$, giving $P_{q_0}=c_0\sum_{n\in\mathbb Z}q_0^{n^2}w^n$ with $c_0>0$ by evaluation at $w=1$. Substitute $w+w^{-1}=2(1-x/D)$. Each factor pair becomes $(1+q_0^{2n-1})^2(1-x/\zeta_n)$, where
+
+$$
+\zeta_n=D\big[1+\cosh((2n-1)u)\big]>2D.
+$$
+
+Thus, first on the trigonometric interval and then by entire continuation,
+
+$$
+\Phi_t(x)=K_t\prod_{n\ge1}(1-x/\zeta_n),\qquad K_t>0.
+$$
+
+Since $\sum_n1/\zeta_n<\infty$, the products and their derivatives converge locally normally. For $x<2D$ all factors are positive and the product is nonzero. Differentiating gives
+
+$$
+(-1)^k\Phi_t^{(k)}(x)
+=k!\Phi_t(x)\sum_{i_1<\cdots<i_k}\prod_{j=1}^k(\zeta_{i_j}-x)^{-1}>0
+$$
+
+for $k\ge1$; the sum converges and has positive terms. The case $k=0$ is product positivity. $\square$
+

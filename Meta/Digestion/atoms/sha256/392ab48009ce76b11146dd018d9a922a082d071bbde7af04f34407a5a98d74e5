@@ -1,0 +1,4 @@
+**Corollary 40.2 (Sharp unrestricted mixed count at both specified leads).** On the fixed positive $q=2$ family, for each $\ell\in\{1/2,1\}$ with $D_\ell>4\Lambda$, the minimum informative-order budget for exact fixed-current DC reconstruction is three. Three values recover DC at every model; every policy with budget at most two has exact success probability zero under every absolutely continuous chart prior, even with arbitrary Borel adaptation, mixed full heat/response/admittance prefixes and an independent seed.
+
+*Proof.* Combine Theorem 39.1 with Proposition 40.1. The upper bound is deterministic and holds pointwise. The lower bound is the stated prior-and-seed exact-risk assertion, not an assertion about singular priors or every individual model. $\square$
+

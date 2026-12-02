@@ -1,0 +1,552 @@
+Exceptional two-heat identities at a positive half-edge lead
+3 December 2026
+
+RESULT AND EXACT BOUNDARY
+
+On the actual Householder metric-graph family of Theory #203/#233,
+take the common lead length ell=1/2, in units of the unit core edges,
+and require its usual admissibility D=D_ell>4 Lambda. This is a
+positive lead, not the zero-lead experiment. For q=2, no second
+distinct finite positive heat age is exceptional on any connected
+regular first-heat history component. In particular no nonconstant
+exceptional analytic identity, with any analytic cofactor, can occur
+there. Arbitrary Borel adaptation of that age to its first answer
+cannot give positive exact-DC success under an absolutely continuous
+prior. More generally, any mixed policy using at most two informative
+orders has zero exact success. Three positive frequency values suffice.
+Thus the unrestricted mixed sample count is exactly three at this lead.
+
+For every q>=2 at the same lead, the argument proves zero exact-DC
+success for every Borel policy of total cost at most q, with arbitrary
+finite positive ages and shifts and an independent private seed. It
+allows any number of distinct heat ages within that cost. Consequently
+the unrestricted minimum lies between q+1 and 2q-1. It also excludes
+exceptional second-heat actions after a heat-only first observation
+for every q, and excludes every fresh action on every regular prefix
+with at most q-1 retained independent rows.
+
+For q>=3 this does not settle the remaining budgets q+1,...,2q-2.
+For other admissible lead lengths the linearization used below is
+unavailable; their unrestricted two-age question remains open here.
+These are ordinary mathematical proofs, without Lean verification or
+an independent reviewer. Numerical checks are supplementary only.
+
+1. THE SAME PHYSICAL FAMILY AND AN EXACT COORDINATE CHANGE
+
+Keep the design masses M, the balanced nonzero physical current j,
+tau, kappa, D_0, the Householder interval I, and the common lead fixed.
+Use exactly the positive family in the two supplied companion proofs.
+Write
+
+  m(h)=P(h)/Q(h)=sum_i alpha_i/(h+lambda_i),
+  alpha_i>0, sum alpha_i=1, lambda_1<...<lambda_q in I,
+  deg P=q-1, deg Q=q, P,Q monic, rho=m(0).
+
+Its scalar full-tip resolvent is
+
+  B(s)=b_ell+a_ell^2 f^{-1} m(h)/(1+K m(h)),
+  z=sqrt(tau s), h=D(cosh z-1), f=z/sinh z,
+  a_ell=sech(ell z), b_ell=tanh(ell z)/(kappa z),
+  K=kappa sinh z tanh(ell z).
+
+All other normalized matrix blocks are common. Ordinary dissipation is
+
+  D_j=ell sum_(i in B) j_i^2/(kappa m_i)+Gamma rho,
+  Gamma=||M^{-1/2}Jj||^2>0.
+
+Total heat capacity is C_*=tau D_0 sum_v m_v/2, independent of the law.
+These are the physical endpoint and capacity identities, not changes
+to the observation model.
+
+Set ell=1/2, eta=kappa/D, c=1/(1+eta). The elementary identities
+
+  sinh z tanh(z/2)=cosh z-1,
+  sech^2(z/2) sinh z=2 tanh(z/2)
+
+give K=eta h and
+
+  P_hat=P, Q_hat=(Q+eta h P)/(1+eta),
+  m_hat=P_hat/Q_hat=(1+eta)m/(1+eta h m),
+  B(s)=b_(1/2)(s)+c [2 tanh(z/2)/z] m_hat(h),
+  rho=c m_hat(0).                                             (1)
+
+The monic coefficient change is affine and invertible:
+Q=(1+eta)Q_hat-eta h P_hat. It therefore sends the original open
+physical chart to an open coefficient chart; it is not a restriction
+to a smaller-dimensional model.
+
+It also preserves positivity and the number of atoms in the following
+precise sense. Let T=diag(lambda_i), e=(sqrt(alpha_i)) and
+A=I+eta ee^T. Sherman--Morrison gives
+
+  m/(1+eta h m)=e^T(T+hA)^{-1}e
+    =c e^T(A^{-1/2}TA^{-1/2}+hI)^{-1}e.
+
+The matrix A^{-1/2}TA^{-1/2} is positive definite. Moreover
+gcd(P,Q+eta hP)=gcd(P,Q)=1, and Q+eta hP has degree q with leading
+coefficient 1+eta. Thus its spectral measure at e has exactly q
+distinct positive atoms with strictly positive weights of sum one:
+
+  m_hat(h)=sum_i w_i/(h+mu_i),
+  0<mu_1<...<mu_q, w_i>0, sum_i w_i=1.                         (2)
+
+Indeed a positive symmetric matrix has simple poles in any scalar
+spectral resolvent; reduced denominator degree q in dimension q
+forces q different visible eigenvalues. Spectral poles and residues
+are analytic local coordinates, with analytic inverse to coefficients.
+Consequently the physical image is an open subset of this standard
+(2q-1)-dimensional positive atomic chart. Every sufficiently small
+variation in that image is still an original strictly positive graph,
+with the same lead, load, topology and common capacity.
+
+Positive full resolvent/admittance prefixes are equivalent to prefixes
+of m_hat at the positive core shift zeta=h(s). In (1) the scalar
+factor is positive and h'(s)>0, so the derivative conversion is
+triangular and invertible. Each unseen frequency order is therefore
+one linear moment of (mu+zeta)^{-b}, b=1,2,... . The inversion of the
+full positive response matrix is the same reversible operation used
+in Theory #203. No additional scalar data have been supplied.
+
+Define the heat kernel phi_t(mu) by the Laplace transform
+
+  L_t[phi_t(mu)](s)=2 tanh(z/2)/[z(h(s)+mu)].                   (3)
+
+The actual variable heat scalar, with its known additive part removed
+and divided by c, is exactly
+
+  H_t=sum_i w_i phi_t(mu_i).                                  (4)
+
+This follows either by inverting (1), or from the convergent series
+in the next section and uniqueness of the Laplace transform. The
+physical DC target after the known affine conversion is
+
+  R=sum_i w_i/mu_i, rho=cR.                                   (5)
+
+2. ENTIRE HEAT KERNELS AND THE REQUIRED LINEAR INDEPENDENCE
+
+Let a=D/2 and xi=exp(-z). Since h=a xi^{-1}(1-xi)^2, expansion of
+(3) in mu at zero gives, for n>=0,
+
+  [mu^n] L[phi_t(mu)]
+    =2(-1)^n a^{-n-1} z^{-1} xi^{n+1} W_n(xi),
+  W_n(xi)=(1-xi)^{-2n-1}/(1+xi), W_n(0)=1.                   (6)
+
+Write W_n=sum_k d_(n,k) xi^k. Gaussian Laplace inversion yields
+
+  a_n(t):=[mu^n]phi_t(mu)
+    =2(-1)^n a^{-n-1}/sqrt(pi tau t)
+       sum_(k>=0) d_(n,k) exp[-tau(n+1+k)^2/(4t)].             (7)
+
+Here L^{-1}[z^{-1}exp(-Lz)](t)
+=(pi tau t)^{-1/2} exp[-tau L^2/(4t)].
+
+For fixed n the series converges normally on positive compact age
+sets, also for nearby complex ages with Re(1/t)>0. For all large n,
+Cauchy on |xi|=delta/(n+1), with a fixed small delta>0, gives
+
+  |d_(n,k)| <= C ((n+1)/delta)^k.
+
+The constant is uniform in n because W_n is bounded by a fixed
+constant on that circle. Dividing (7) by its k=0 term bounds the
+absolute relative tail by
+
+  C sum_(k>=1) [((n+1)/delta) exp(-tau(n+1)/(2t))]^k
+                  exp(-tau k^2/(4t)),
+
+which tends to zero for every fixed t>0. Hence
+
+  a_n(t)=2(-1)^n a^{-n-1}/sqrt(pi tau t)
+              exp[-tau(n+1)^2/(4t)] (1+o(1)).                (8)
+
+This also proves an infinite radius of convergence in mu. To identify
+this entire function directly with (3), fix a bounded complex mu-disk
+and choose a small xi-disk on which
+1+mu xi/[a(1-xi)^2] is a unit. Expand the exact rational transform
+there in xi. Its coefficients have a geometric bound on that mu-disk;
+the inverted Gaussian series converges normally by its quadratic
+length exponent. Its termwise Laplace integrals converge absolutely
+for large real s and give (3). These diskwise functions agree at mu=0
+by (6)-(7) and glue. This is the same inversion justification as the
+normally convergent physical series of Theory #203, Section 4.
+
+For any distinct finite positive ages t_1,...,t_k, the functions
+
+  1, phi_(t_1),...,phi_(t_k)
+
+are linearly independent on every positive open mu-interval. In a
+constant-coefficient linear relation, the largest age with nonzero
+coefficient dominates the large-n Taylor coefficient by (8): smaller
+ages have ratio exp(-gamma n^2+O(n)) for gamma>0. The constant has
+no large-n coefficient. This is a contradiction.
+
+It follows that the complete scalar family
+
+  1; (mu+zeta_l)^{-b} for the specified positive-shift prefixes;
+  phi_(t_i) for distinct ages; 1/mu                            (9)
+
+is linearly independent, for every finite list. In fact any such
+relation extends meromorphically from its interval. The principal
+parts at each -zeta_l remove all frequency coefficients; the pole
+at zero removes 1/mu. The remaining entire relation is excluded by
+(8). This is ordinary linear independence, not a claim of a global
+Chebyshev zero bound. The latter cannot be inferred from (9).
+
+For an independent numerical expression, put x=1-mu/D, theta=acos x
+when 0<mu<2D, and define
+
+  Phi_t(mu)=2/(D tau) sum_(k in Z)
+                   exp[-(t/tau)(theta+2pi k)^2].
+
+The equilateral spectral/Poisson formula in the source gives
+L[Phi_t(mu)]=sinh z/[Dz(cosh z-x)]. Thus
+
+  phi_t(mu)=2[Phi_t(mu)-Phi_t(2D)]/(1+x).                     (10)
+
+The apparent singularity at mu=2D is removable. Formula (10) agrees
+with (3) algebraically. It is used in replay.py, not as a premise of
+the conditional proof.
+
+3. q=2: THE CONCRETE EXCEPTIONAL IDENTITY IS IMPOSSIBLE
+
+First consider the elementary two-atom moment chart
+
+  nu=w delta_u+(1-w)delta_v, 0<w<1, 0<u<v.
+
+For scalar functions f,g,r let C(x)=(f(x),g(x),r(x)). Direct
+differentiation, in coordinates (w,u,v), gives
+
+  det D(M_f,M_g,M_r)
+    =w(1-w) Delta(u,v),
+  Delta(u,v)=det[C(u)-C(v), C'(u), C'(v)],
+  M_k=w k(u)+(1-w)k(v).                                      (11)
+
+In particular the zero condition is independent of w.
+
+Suppose 1,f,g,r are linearly independent analytic functions on a
+connected interval. Then Delta cannot vanish identically. To prove
+this, expanding v=u+epsilon in (11) gives
+
+  Delta(u,u+epsilon)
+    =(epsilon^4/12) det[C'(u),C''(u),C'''(u)]+O(epsilon^5).
+
+If Delta were identically zero, the Wronskian of the three analytic
+functions f',g',r' would be identically zero. Analytic functions with
+identically zero Wronskian are linearly dependent: take a basis of
+their germs at a point, eliminate their Taylor coefficients to obtain
+distinct finite vanishing orders, and compute the leading Wronskian
+coefficient, which is a nonzero Vandermonde in those orders. This
+contradicts an identically zero Wronskian for independent germs.
+Integration of a dependence among the derivatives gives a dependence
+among 1,f,g,r, the required contradiction. Analytic continuation
+therefore prevents Delta from vanishing on any open node set.
+
+Now freeze a first scalar observation M_f=c_1 and take a connected
+regular two-dimensional component C_1 in the physical image, possibly
+restricted to the open locus where (M_f,M_r) is a submersion. Every
+nonempty relatively open part of C_1 has a point with f(u)!=f(v).
+Otherwise f(u)=f(v)=c_1 there. A nonconstant analytic function has
+isolated solutions of f(x)=c_1, so locally u,v would be fixed and
+only w could vary. That gives dimension at most one, a contradiction.
+
+At a point where f(u)!=f(v), its neighborhood in C_1 is the graph
+
+  w=(c_1-f(v))/(f(u)-f(v))                                   (12)
+
+over a positive open set of node pairs (u,v). If the new action g
+were exceptional, then d(M_g|C_1) wedge d(M_r|C_1)=0 everywhere,
+so (11) would vanish on this open set. The preceding paragraph
+excludes that. Analyticity then makes the actual rank-defect subset
+intrinsic-volume null on every such component.
+
+Apply this with f=phi_a, g=phi_b, r=1/mu and a!=b. Independence is
+exactly (9). Through (1)-(5) this proves on the original physical
+graphs that neither
+
+  A_b=psi(rho) on an open part of A_a=c_1,
+
+nor its equivalent analytic division
+
+  A_b-psi(rho)=(A_a-c_1) R_analytic                           (13)
+
+can hold on a regular first-heat component. There is no rationality
+assumption on R_analytic, and no measure argument in the joint space
+of actions and models. The assertion holds for every frozen a,b,c_1
+and each component. The only excluded distinctness case b=a is a
+cached redundant answer.
+
+This also works with either f or g replaced by any genuinely new
+positive-frequency scalar order, since (9) still supplies independence.
+Thus it directly proves the q=2 mixed two-order statement, as well as
+the particular two-heat identity required here.
+
+For clarity about the prescribed physical pencil, write at a q=2 base
+
+  P=h+p, Q=h^2+s h+t, delta=sp-p^2-t>0.
+
+The strict inequality follows because p lies strictly between the two
+positive roots lambda_1,lambda_2 of Q(-lambda)=0. The actual tangent
+direction for H=h is
+
+  U=p/delta, V=(p h+t)/delta, UQ-PV=h.
+
+The real affine pencil (P+epsilon U,Q+epsilon V) fixes rho=p/t
+exactly; sufficiently small real epsilon stays in the original open
+positive physical chart. Under (1) it is the affine pencil
+(P_hat+epsilon U,Q_hat+epsilon(V+eta hU)/(1+eta)). Hence the above
+argument concerns the same positive physical pencil and its surrounding
+history fiber. It excludes the entire shared-level identity that
+Theory #233 left possible, rather than merely excluding a rational
+cofactor along this line.
+
+4. A GENERAL LOW-COST MOMENT-FIBER LEMMA
+
+This section records how far the mechanism extends beyond q=2.
+
+Let J be a connected open interval, F_1,...,F_m,g,r analytic on J,
+and suppose 1,F_1,...,F_m,g,r are linearly independent. On the
+positive q-atom mass-one chart, or any open subset of it, put
+
+  F(nu)=(M_(F_1),...,M_(F_m)), G=M_g, R=M_r.
+
+Assume 0<=m<=q-1. On every connected component C of
+
+  {F=y, rank D(F,R)=m+1},
+
+the map (F,G,R) has rank m+2 at intrinsic almost every point.
+In particular G is neither constant nor a function of R on any
+relatively open part of C.
+
+Proof, first the exceptional weight-Jacobian set. For m=0 there
+is no such set and the node projection is open. Suppose m>=1 and
+write F(x) for the column (F_1(x),...,F_m(x)). For a law on F=y,
+let e be the rank of the m-by-q matrix with columns F(mu_i)-y.
+Because sum w_i(F(mu_i)-y)=0 with all w_i>0, its span is the
+same as the span of the differences F(mu_i)-F(mu_q). Thus e is
+precisely the rank in the q-1 independent weight coordinates.
+
+We show that the part of F=y with e<m is covered by countably
+many smooth images of dimension at most q-1. Select e independent
+columns F(mu_i)-y. Their nodes are e anchor parameters. On a
+neighborhood with a fixed nonzero minor, choose a nonzero analytic
+normal n(t) to their span, depending only on those anchor nodes t.
+For e=0 choose any fixed nonzero normal. Every other node in the
+rank-e set obeys
+
+  n(t) dot (F(mu)-y)=0.                                      (14)
+
+For every t this is a nontrivial analytic equation in mu, because
+1,F_1,...,F_m are independent and n(t)!=0. Each zero has finite
+multiplicity k. Stratify by that multiplicity. On the stratum,
+the (k-1)st mu derivative of (14) is zero with nonzero first mu
+derivative, so the implicit function theorem covers that stratum
+locally by a graph mu=theta(t). Use a countable subcover for each
+k and normal chart. Doing this simultaneously for the finitely
+many nonanchor nodes covers the allowed node vectors by countably
+many smooth graphs over at most e parameters. The graphs may
+contain extra points; that does not affect the dimension bound.
+
+At a rank-e point, mass together with the F equations has weight
+rank e+1. Choose e+1 independent weight columns and corresponding
+equations. On a neighborhood their nonzero minor solves those
+weights analytically from the other q-e-1 weights and the nodes.
+Combined with the node graph this covers the original bad set
+by images of dimension at most e+(q-e-1)=q-1. These local smooth
+images have zero (2q-1-m)-dimensional Hausdorff measure, because
+2q-1-m>=q. Consequently no relatively open part of the regular
+fiber C can be contained in the bad set.
+
+At a point of C outside that set, the weight Jacobian of F has
+rank m. All q node coordinates can therefore be varied locally
+on F=y by solving for m weights. The node projection of C is
+open near this point.
+
+Next, augment by mass and set
+
+  V(x)=(1,F_1(x),...,F_m(x),g(x),r(x)), N=m+3<=q+2<=2q.
+
+In the unconstrained q weights and q nodes the derivative matrix
+of these moments is
+
+  [V(mu_1),w_1 V'(mu_1),...,V(mu_q),w_q V'(mu_q)].             (15)
+
+Since all w_i>0, its rank depends only on the nodes. Restricting
+to mass one, full rank N in (15) is equivalent to rank m+2 for
+(F,G,R).
+
+The analytic functions in V are independent. Their Wronskian
+is nonzero at some point, by the Taylor argument used in Section 3.
+Choose q distinct nearby nodes and N columns with at most one
+value and one first-derivative column per node, retaining a value
+whenever its derivative is retained. Taylor expansion at that
+point has as its leading determinant the nonzero Wronskian times
+the corresponding confluent Vandermonde and a nonzero power of
+the node spacing. This proves that at least one N-by-N minor of
+the node matrix [V(mu_i),V'(mu_i)] is a nontrivial analytic function
+on the connected ordered node chamber J^q. Thus its rank-defect
+locus contains no open node set.
+
+If rank D(F,G,R) were deficient on all C, (15) would be deficient
+on the open node projection just constructed, a contradiction.
+The same reasoning applies to every nonempty relatively open part
+of C. Finally the rank-defect condition is analytic on C; one
+nonzero minor locally suffices, and analytic continuation on the
+connected manifold makes its zero set intrinsic-volume null.
+Equivalently apply the analytic zero-set theorem to the tensor
+d(G|C) wedge d(R|C). This proves the lemma.                  QED
+
+All dimension statements in this proof were justified by explicit
+countable implicit-function graph covers. No assumption about a
+generic history, a generic action, or a parameter-space density
+has entered.
+
+5. CAUSAL CONSEQUENCES AT THE HALF-EDGE LEAD
+
+Freeze any seed and actual numerical history. Previous scalar
+observations become fixed linear moments from (9), with the ages,
+shifts and jet orders held fixed. Unroll a jet batch into its unseen
+orders while retaining the batch's chosen shift, and replay repeated
+data from cache. All genuinely new rows and the DC row are independent
+as scalar functions by Section 2.
+
+Suppose m previous independent informative rows have been retained,
+m<=q-1. On every connected regular prefix component the lemma gives
+full rank after adding the next row and DC intrinsically almost
+everywhere. It also gives a nonzero restricted gradient for that
+next row. This is the fiberwise statement needed for arbitrary
+Borel actions, including a second age b(history,seed).
+
+For completeness, start with the absolutely continuous prior in
+the open physical coefficient chart and transport it under (1)-(2).
+The law remains absolutely continuous. At a fixed numerical history
+apply scalar coarea on its regular fiber to the frozen next row.
+The previous row Gram Jacobian multiplied by that row's restricted
+gradient norm is the new row Gram Jacobian. Local parametric implicit
+charts and a countable partition make these kernels measurable for
+Borel action parameters, exactly as in Theory #203, Section 2.
+The lemma removes each intrinsic null rank-defect set before the
+next conditioning. Induction therefore gives conditional densities
+on regular fibers and a DC submersion after each of at most q rows.
+At a stopped history every Borel estimate is constant, whereas the
+true DC has nonatomic conditional law by coarea for that submersion.
+Its exact-success probability is zero. Integrate over the independent
+seed. Cached repetitions and stopping decisions do not change this.
+
+For a fixed Borel deterministic policy, at prior-almost every reached
+model the frozen final augmented map is a submersion. Its level set
+has nearby physical points with varying rho and the same frozen
+observations. Replaying equal replies inductively gives the same
+chosen ages, shifts, prefixes and stopping decision. These are actual
+positive-graph siblings, with the same fixed current and capacity.
+
+For q=2 the cap q=2 is exactly the entire unresolved subthreshold
+budget 2q-2. Three fixed distinct positive resolvent values identify
+P,Q: the cross numerator of two monic laws has degree at most two,
+so three zeros force it to vanish. Coprimality and monicity identify
+the law. Thus the exact unrestricted mixed minimum is three, at
+ell=1/2. This statement includes full DC admittance and equilibrium
+normalization, because either exact recovery would recover D_j.
+
+For general q, the same polynomial argument gives the familiar
+upper bound 2q-1. The present lemma gives the unrestricted lower
+bound q+1. Its precise stopping point is m=q: the weight Jacobian
+cannot have rank m, since only q-1 weights are free. The node
+projection need no longer contain an open set. Neither linear
+independence nor the weight-independent ambient critical locus then
+excludes an entire lower-dimensional conditional fiber inside it.
+For q=3, the first unsettled total cost is four.
+
+6. EXPLICIT ADMISSIBLE POSITIVE q=2 DESIGN
+
+Here is one concrete setting within the actual family, to remove
+any admissibility qualification from the existence of this result.
+Take p=2 ports and q=2 hidden design vertices, M=I_4, lambda_0=1,
+I=(0.9,1.1), Lambda=2, tau=kappa=1, ell=1/2 and D_0=33/2.
+The normalized stationary vector has all entries 1/2, so the
+Householder interval radius 0.1 is strictly below 1/4. Hence the
+complete core has strictly positive conductivities throughout the
+chart. Here
+
+  D_ell=33/2-2(1)(1/2)(2/4)=16>8=4 Lambda.
+
+Every core loop conductivity is (16-L_vv)/2>0, every lead
+conductivity is one, and the only degree-one vertices are the two
+tips. All densities are their conductivities. The total capacity
+is (33/2)*4/2=33 for every model. Fix j=(1,-1), once and for all.
+Then Gamma=2, the fixed lead dissipation is one, and
+
+  D_j=1+2 rho, equilibrium-normalized dissipation=33(1+2 rho).
+
+Thus all conclusions above apply with a specified positive physical
+lead, a fixed balanced load, and exactly common capacity. This does
+not require changing the graph family after seeing any data.
+
+7. SOURCE COMPARISON, VERIFICATION AND UNRESOLVED QUANTIFIERS
+
+The requested research inputs were read:
+  metric-restricted-rank-to-adaptive-20261202/proof.txt (Theory #233),
+  metric-mixed-adaptive-unrestricted-20261202/proof.txt (Theory #203),
+  port-adaptive-coalescent-moment-fibre/proof.txt,
+  and the metric/frontier entries in the parent goal.json.
+
+The physical construction and scalar elimination are reused, with
+their fixed-current and common-capacity quantifiers. The finite
+exponential moment continuation in the port companion concerns a
+different heat kernel; it is not assumed valid for phi_t. Here it
+is replaced by the exact half-lead reparameterization and the
+weight/node geometry above.
+
+The shared trureturing repository was accessed read-only at
+137db6d9cc50a50152ef3e5f97259746f9dd7d2f. Source comparators opened:
+  D5/S3/Analytic/Interpolation/ConfluentPositiveSampling.lean,
+  D5/S3/Quantum/Dynamics/FiniteCausalScheduleProtocol.lean.
+They provide polynomial nodal-divisibility and outcome-controlled
+finite-protocol interfaces respectively; neither is cited as a
+formal proof of this analytic conditional theorem. No Lean ran.
+
+The actual passive-diffusion theory source was also checked read-only
+in trureturing-source-theories at observed revision
+5861013697a04fc19d0a3caa45e5bcdac5de9037:
+  docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md,
+  Sections 6, 8, 18, 21, 23-25 and the subsequent lift headings.
+Sections 23-25 explicitly retain the nonlinear exceptional identity
+as open. They supply no half-lead linearization or its conditional
+exclusion. The present extension is relative to that source boundary;
+no global literature-priority claim is made.
+
+Primary related inverse-problem records checked online on 3 December:
+  Post, Equilateral quantum graphs and boundary triples,
+  https://arxiv.org/abs/0712.1501 .
+  Dörfler--Bullo, Kron Reduction of Graphs with Applications to
+  Electrical Networks, https://arxiv.org/abs/1102.2950 .
+  Avdonin--Mikhaylov--Nurtazina, On inverse dynamical and spectral
+  problems for the wave and Schrodinger equations on finite trees.
+  The leaf peeling method, https://arxiv.org/abs/2505.07466 .
+  Avdonin--Kurasov, Inverse problems for quantum trees,
+  https://doi.org/10.3934/ipi.2008.2.1 .
+
+The arXiv abstracts, the finite-tree primary HTML introduction and
+response-function definition, and the previously archived primary-source
+audit metric-diffusion-audit-20261201/audit.txt were inspected. The
+publisher record for the 2008 tree paper was reached; its abstract
+comparison uses the archived audit. The original
+equilateral reduction and steady Schur complement are antecedents.
+The tree inverse results use Weyl/dynamical boundary data and concern
+trees; they do not by their stated data settle finite Borel-adaptive
+samples on these cyclic positive metric graphs. These checks are not
+an exhaustive novelty search. The argument uses standard finite
+atomic moment, analytic Wronskian and coarea methods.
+
+replay.py and replay-results.json check the exact half-lead algebra,
+the q=2 determinant factor and physical pencil, a positive four-core
+graph and its capacity, and high-precision agreement of two kernel
+representations. They also exhibit a nonzero two-heat/DC determinant
+on the example and check the coefficient asymptotic numerically.
+The finite computations neither certify the universal statements
+nor replace their proofs above.
+
+OPEN: arbitrary ell different from 1/2; for q>=3, unrestricted
+budgets q+1,...,2q-2, including frequency actions after two heat
+ages when the old retained-row count is already q or larger.
+No informative exceptional policy is constructed in those cases,
+and their impossibility is not claimed. The stronger all-lead,
+all-q unrestricted 2q-1 lower bound remains unresolved by this work.

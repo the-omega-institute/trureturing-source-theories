@@ -1,0 +1,25 @@
+## 34. Two-atom adaptive inference at the half and unit leads
+
+This continuation settles the unrestricted mixed exact count for the positive $q=2$ Householder family of §§6, 8 and 21 at the two specified ratios $\ell=1/2$ and $\ell=1$ of lead length to unit core-edge length. It supplements the open question in §25 at these two ratios and this atom count. Sections 26–33 and all earlier statements retain their original numbering and bytes. The half-integer extension beyond these two leads is outside this continuation.
+
+Fix the design masses $M=\operatorname{diag}(m_v)>0$, the old ports $B$, their inclusion $J$, a nonzero balanced physical tip current $j$ with $\sum_{i\in B}j_i=0$, and positive $\tau,\kappa,D_0$. Set
+
+$$
+D=D_\ell=D_0-2\kappa\ell\frac{\sum_{i\in B}m_i}{\sum_v m_v}>4\Lambda,
+\qquad C_*=\frac{\tau D_0}{2}\sum_v m_v,
+\qquad \Gamma=\|M^{-1/2}Jj\|^2>0.                 \tag{34.1}
+$$
+
+Each lead ratio is treated as a fixed experiment; $D_{1/2}$ and $D_1$ need not agree. All comparisons within either experiment keep every parameter in (34.1), the topology, the physical load and the complete-core positivity interval fixed before sampling.
+
+The open three-dimensional law chart is
+
+$$
+m(h)=\frac{P(h)}{Q(h)}
+=\frac{\alpha}{h+\lambda_1}+\frac{1-\alpha}{h+\lambda_2},
+\quad 0<\alpha<1,\quad \lambda_1<\lambda_2\text{ in }I\Subset(0,\Lambda),
+\quad P=h+p,\quad Q=h^2+bh+c.                    \tag{34.2}
+$$
+
+Here $P,Q$ are monic and coprime. The Householder realization puts this law at the unit vector $v=M^{-1/2}Jj/\sqrt\Gamma$ in a reducing subspace of $w^\perp$, where $w=M^{1/2}\mathbf1/\|M^{1/2}\mathbf1\|$. The other eigenvalues and normalized port blocks are fixed. Choose $I$ about a fixed spectator rate $\lambda_0$ with radius less than $\lambda_0\min_{u\ne v}w_uw_v$, as in §8. The perturbation of $\lambda_0(I-ww^\top)$ then has norm smaller than each reference off-diagonal margin. Thus $L=M^{1/2}SM^{1/2}$ has $L_{uv}<0$ for every pair of distinct core vertices throughout the chart.
+

@@ -1255,3 +1255,390 @@ Olaf Post's original *Equilateral quantum graphs and boundary triples*, arXiv:07
 The supplied research proof and independent audit are archived byte for byte. The audit identifies an earlier draft by SHA-256 `9ae4d0c708218b845f6d8ec70c38ea7125605a0a86cb4a59c4e096191403e6c4`. The supplied corrected proof has SHA-256 `ab4e583383c6519af3c70fc775dcd3832e671029a6835802797c868eabbdb251`; it explicitly uses derivatives into the edges and unit masses in the path example. The audit file has SHA-256 `0880d439e751c9ed3a9a9c05dc05582e1c56568000cd90bcb76f0b4ab9ce34af`. Its reported source comparison is limited to the versions it checked. The present mathematical proofs are source claims for formalization; no Lean proof or frozen declaration is claimed. Exact experiment equality is limited to the invariant lifted states and corresponding observation, noise and calibration rules of Theorem 32.1. [Supplied proof](../reversible-positive-metric-lift-20261202/proof.txt) · [Independent audit](../reversible-positive-metric-lift-20261202/audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Two-atom adaptive inference at the half and unit leads
+
+This continuation settles the unrestricted mixed exact count for the positive $q=2$ Householder family of §§6, 8 and 21 at the two specified ratios $\ell=1/2$ and $\ell=1$ of lead length to unit core-edge length. It supplements the open question in §25 at these two ratios and this atom count. Sections 26–33 and all earlier statements retain their original numbering and bytes. The half-integer extension beyond these two leads is outside this continuation.
+
+Fix the design masses $M=\operatorname{diag}(m_v)>0$, the old ports $B$, their inclusion $J$, a nonzero balanced physical tip current $j$ with $\sum_{i\in B}j_i=0$, and positive $\tau,\kappa,D_0$. Set
+
+$$
+D=D_\ell=D_0-2\kappa\ell\frac{\sum_{i\in B}m_i}{\sum_v m_v}>4\Lambda,
+\qquad C_*=\frac{\tau D_0}{2}\sum_v m_v,
+\qquad \Gamma=\|M^{-1/2}Jj\|^2>0.                 \tag{34.1}
+$$
+
+Each lead ratio is treated as a fixed experiment; $D_{1/2}$ and $D_1$ need not agree. All comparisons within either experiment keep every parameter in (34.1), the topology, the physical load and the complete-core positivity interval fixed before sampling.
+
+The open three-dimensional law chart is
+
+$$
+m(h)=\frac{P(h)}{Q(h)}
+=\frac{\alpha}{h+\lambda_1}+\frac{1-\alpha}{h+\lambda_2},
+\quad 0<\alpha<1,\quad \lambda_1<\lambda_2\text{ in }I\Subset(0,\Lambda),
+\quad P=h+p,\quad Q=h^2+bh+c.                    \tag{34.2}
+$$
+
+Here $P,Q$ are monic and coprime. The Householder realization puts this law at the unit vector $v=M^{-1/2}Jj/\sqrt\Gamma$ in a reducing subspace of $w^\perp$, where $w=M^{1/2}\mathbf1/\|M^{1/2}\mathbf1\|$. The other eigenvalues and normalized port blocks are fixed. Choose $I$ about a fixed spectator rate $\lambda_0$ with radius less than $\lambda_0\min_{u\ne v}w_uw_v$, as in §8. The perturbation of $\lambda_0(I-ww^\top)$ then has norm smaller than each reference off-diagonal margin. Thus $L=M^{1/2}SM^{1/2}$ has $L_{uv}<0$ for every pair of distinct core vertices throughout the chart.
+
+**Proposition 34.1 (Exact physical capacity, load and scalar observations).** For either fixed admissible $\ell\in\{1/2,1\}$, realize the complete core by unit intervals of conductivity $-L_{uv}$ and unit loops of conductivity $(Dm_v-L_{vv})/2$, and attach a length-$\ell$ lead of conductivity $\kappa m_i$ at every old port. Every interval has capacity density $\tau$ times its conductivity. All coefficients are strictly positive; the tips are precisely the degree-one vertices. Every law has exactly the common total capacity $C_*$ in (34.1). With $\rho=m(0)$, ordinary and equilibrium-normalized fixed-current dissipation are
+
+$$
+\mathcal D_j=\ell\sum_{i\in B}\frac{j_i^2}{\kappa m_i}+\Gamma\rho,
+\qquad \mathcal E_j=C_*\mathcal D_j.             \tag{34.3}
+$$
+
+For $s>0$, put $z=\sqrt{\tau s}$, $h=D(\cosh z-1)$ and $f_0=z/\sinh z$. In the fixed normalized variable direction, the full tip resolvent has scalar block
+
+$$
+B_\ell(s)=b_\ell+a_\ell^2 f_0^{-1}\frac{m(h)}{1+K_\ell m(h)},
+\quad a_\ell=\operatorname{sech}(\ell z),\quad
+b_\ell=\frac{\tanh(\ell z)}{\kappa z},\quad
+K_\ell=\kappa\sinh z\tanh(\ell z).              \tag{34.4}
+$$
+
+The other blocks are common, so one full heat matrix or one new matrix frequency order contains exactly one variable scalar order. Response and admittance prefixes are reversibly equivalent at every positive shift.
+
+*Proof.* The interval conormal matrix is $cz\left(\begin{smallmatrix}\coth z&-\operatorname{csch}z\\-\operatorname{csch}z&\coth z\end{smallmatrix}\right)$ for a unit edge. The loops make the core vertex matrix exactly $f_0(L+hM)$. Since $L_{vv}\le\Lambda m_v$ and $D>4\Lambda$, each loop conductivity is positive. Summing the core conductivities gives core capacity $\tau D\sum_v m_v/2$; the leads add $\tau\kappa\ell\sum_{i\in B}m_i$. Their sum is exactly $C_*$. Lead elimination in each reducing block gives (34.4). It preserves all common blocks and the fixed variable direction. Heat follows by inverse Laplace transform in the same direction. At DC the loops carry no current, each lead contributes resistance $\ell/(\kappa m_i)$, and balancedness removes the stationary mode of $S$. The core energy is $\Gamma m(0)$, proving (34.3). Equilibrium normalization multiplies by $C_*$. At $s>0$ the response is positive definite, so matrix Taylor inversion exchanges its jets and those of its inverse triangularly and invertibly. The chain rule with $h'(s)>0$ preserves prefix length. These are identities of the physical full matrices, rather than a scalar observation added to them. $\square$
+
+The informative-order convention is exactly §21: a distinct positive finite heat age costs one; a frequency prefix through derivative order $k-1$ at a positive finite shift costs $k$, counting only orders not already acquired there. The same data returned as response or admittance are cached. The policy may choose type, ages, shifts, prefix lengths and stopping by arbitrary Borel functions of the actual full transcript and an independent private seed. A two-order batch may be unrolled while its chosen shift remains fixed. There is no compact age or shift window, no separation requirement and no restriction to a countable parameter menu.
+
+## 35. The half lead: a positive moment chart and intrinsic rank
+
+**Proposition 35.1 (Half-lead coordinates).** Fix $\ell=1/2$, $\eta=\kappa/D$ and $c_0=(1+\eta)^{-1}$. The coefficient change
+
+$$
+\widehat P=P,\qquad \widehat Q=\frac{Q+\eta hP}{1+\eta},\qquad
+\widehat m=\frac{(1+\eta)m}{1+\eta hm}
+=\sum_{i=1}^2\frac{w_i}{h+\mu_i}                \tag{35.1}
+$$
+
+is analytic and invertible onto an open part of the ordinary positive two-atom probability chart $0<\mu_1<\mu_2$, $w_i>0$, $w_1+w_2=1$. On that image,
+
+$$
+B_{1/2}(s)=b_{1/2}(s)+c_0\frac{2\tanh(z/2)}z\widehat m(h),
+\qquad \rho=c_0\sum_i\frac{w_i}{\mu_i}.        \tag{35.2}
+$$
+
+After subtracting known common data and dividing by $c_0$, the heat is $M_{\phi_t}=\sum_iw_i\phi_t(\mu_i)$, where
+
+$$
+\mathcal L[\phi_t(x)](s)=\frac{2\tanh(z/2)}{z(h(s)+x)}.        \tag{35.3}
+$$
+
+Every new order in a positive frequency prefix converts triangularly to $M_{(x+\zeta)^{-k}}$, $\zeta=h(s)>0$, $k=1,2,\ldots$.
+
+*Proof.* Use $\sinh z\tanh(z/2)=\cosh z-1$ and $\operatorname{sech}^2(z/2)\sinh z=2\tanh(z/2)$ in (34.4). The inverse coefficient change is $Q=(1+\eta)\widehat Q-\eta h\widehat P$, with monicity preserved. For positivity let $T=\operatorname{diag}(\lambda_1,\lambda_2)$, $e=(\sqrt\alpha,\sqrt{1-\alpha})^\top$ and $A=I+\eta ee^\top$. Sherman–Morrison gives
+
+$$
+\frac m{1+\eta hm}=e^\top(T+hA)^{-1}e
+=c_0e^\top(A^{-1/2}TA^{-1/2}+hI)^{-1}e.
+$$
+
+The middle matrix is positive definite. Also $\gcd(P,Q+\eta hP)=1$, and its denominator has degree two. Its scalar spectral measure therefore has two distinct visible positive nodes, positive residues and mass one after multiplication by $1+\eta$. Simple nodes and residues are analytic coordinates with analytic inverse to coefficients. This proves openness and preserves absolute continuity of chart priors. Inverting (35.2) in time gives (35.3). The positive scalar multiplier and $h'(s)>0$ make derivative conversion triangular with nonzero diagonal. $\square$
+
+**Lemma 35.2 (Half-lead heat and rational independence).** For every finite $t>0$, $\phi_t$ is entire in its node variable. Any finite family consisting of $1$, heat kernels at distinct positive finite ages, distinct positive-shift rational prefixes and $1/x$ is linearly independent on every positive open interval.
+
+*Proof.* Put $a_0=D/2$ and $\xi=e^{-z}$, so $h=a_0(1-\xi)^2/\xi$. Expanding (35.3) at $x=0$ gives
+
+$$
+[x^n]\mathcal L[\phi_t(x)]
+=2(-1)^na_0^{-n-1}z^{-1}\xi^{n+1}W_n(\xi),\qquad
+W_n(\xi)=\frac{(1-\xi)^{-2n-1}}{1+\xi}=\sum_{k\ge0}d_{nk}\xi^k,
+\quad d_{n0}=1.
+$$
+
+Since $\mathcal L^{-1}[e^{-Lz}/z](t)=(\pi\tau t)^{-1/2}e^{-\tau L^2/(4t)}$,
+
+$$
+[x^n]\phi_t(x)=\frac{2(-1)^na_0^{-n-1}}{\sqrt{\pi\tau t}}
+\sum_{k\ge0}d_{nk}e^{-\tau(n+1+k)^2/(4t)}
+=\frac{2(-1)^na_0^{-n-1}}{\sqrt{\pi\tau t}}
+e^{-\tau(n+1)^2/(4t)}(1+o(1)).                  \tag{35.4}
+$$
+
+For completeness, on $|\xi|=\delta/(n+1)$ with fixed small $\delta>0$, $W_n$ is uniformly bounded, hence $|d_{nk}|\le C((n+1)/\delta)^k$. Relative to $k=0$, its tail is bounded by
+
+$$
+C\sum_{k\ge1}\left(\frac{n+1}{\delta}e^{-\tau(n+1)/(2t)}\right)^k
+e^{-\tau k^2/(4t)}\longrightarrow0.
+$$
+
+The coefficient bound gives infinite radius of convergence. Identification with the actual inverse transform is also valid on every bounded complex $x$-disk: choose a small $\xi$-disk on which $1+x\xi/[a_0(1-\xi)^2]$ is a unit. The exact transform has an exponentially bounded $\xi$-series there. Its Gaussian inverse series converges locally normally in $x$ and positive $t$, and also for nearby complex $t$ with $\operatorname{Re}(1/t)>0$. For sufficiently large real $s$ its termwise Laplace integrals converge absolutely and give (35.3). These diskwise functions agree near zero and glue.
+
+In a constant-coefficient relation among $1$ and distinct heat kernels, the largest age with nonzero coefficient dominates the large-$n$ coefficient in (35.4); each smaller-age ratio decays as $e^{-\gamma n^2+O(n)}$, $\gamma>0$. This is impossible. In a relation also containing rational prefixes and $1/x$, meromorphic continuation first removes the principal parts at every negative shift and then the pole at zero. The remaining entire relation is the one just excluded. This proves linear independence, without asserting a Chebyshev zero bound. $\square$
+
+**Lemma 35.3 (Every regular first level in the two-atom chart).** Let $f,g,r$ be real analytic on a connected positive interval and suppose $1,f,g,r$ are independent. On the positive two-atom chart, or any open part of it, set $F=M_f$, $G=M_g$, $R=M_r$. For every numerical $y$, on every connected component of the regular part of $F=y$, the map $(G,R)$ has tangent rank two at intrinsic area-almost every point. In particular, adjoining $F,G,R$ gives ambient rank three there.
+
+*Proof.* Write the law as $w\delta_u+(1-w)\delta_v$, $0<w<1$, $u<v$, and put $C(x)=(f(x),g(x),r(x))^\top$. Direct differentiation gives
+
+$$
+\det D(F,G,R)=w(1-w)\Delta(u,v),\quad
+\Delta(u,v)=\det[C(u)-C(v),C'(u),C'(v)].          \tag{35.5}
+$$
+
+The zero condition is independent of $w$. Moreover
+
+$$
+\Delta(u,u+\varepsilon)
+=\frac{\varepsilon^4}{12}\det[C'(u),C''(u),C'''(u)]+O(\varepsilon^5).
+$$
+
+If $\Delta$ vanished identically, the analytic Wronskian of $f',g',r'$ would vanish identically. Independent analytic germs can be put by Taylor elimination into distinct finite vanishing orders; their leading Wronskian coefficient is a nonzero Vandermonde in these orders. Thus identically zero Wronskian forces derivative dependence, which integrates to a dependence among $1,f,g,r$, a contradiction. Analytic continuation rules out vanishing on any open ordered node set.
+
+Every nonempty relatively open patch of a regular first level contains a point with $f(u)\ne f(v)$. Otherwise $f(u)=f(v)=y$ there; a nonconstant analytic function has isolated solutions to $f(x)=y$, so locally both nodes would be fixed and only $w$ could vary. This cannot contain an open patch of a regular two-dimensional level. Near a point with unequal values the level is the graph
+
+$$
+w=\frac{y-f(v)}{f(u)-f(v)}
+$$
+
+over an open set of node pairs. Rank failure throughout such a patch would make $\Delta$ vanish on that open set. It follows that the analytic tangent two-form $dG\wedge dR$ is nontrivial on every connected regular level component. A nontrivial real analytic tensor has an intrinsic null zero set in a countable atlas, proving the assertion. The same determinant argument also gives ambient full rank almost everywhere and hence regularity and rank two of $(F,R)$ almost everywhere before conditioning. $\square$
+
+Apply these lemmas with $r=1/x$ and the actual half-lead kernels. They apply to two distinct heat ages, either order of heat and frequency, two distinct positive frequencies, and a first frequency value followed by its next prefix order. They exclude identities $M_g=\psi(R)$ on any open regular first-history patch. In particular no exceptional two-heat identity with an arbitrary analytic division cofactor survives; no restriction to rational cofactors or to a single physical pencil has entered the argument.
+
+## 36. The unit lead: three nodes with both physical moment constraints
+
+**Proposition 36.1 (Exact constrained unit-lead chart).** Fix $\ell=1$ and $\gamma=\kappa/D>0$. Put
+
+$$
+\mathcal Q(h)=(h+D)Q(h)+\gamma h(h+2D)P(h),\qquad
+\nu(h)=\frac{(1+\gamma)(h+D)P(h)}{\mathcal Q(h)}.
+$$
+
+Then $\nu=\sum_{i=1}^3w_i/(h+x_i)$ is a positive three-atom probability Stieltjes law satisfying
+
+$$
+0<x_1<p<x_2<D<x_3<2D,\qquad
+\sum_i\frac{w_i}{x_i-D}=0,\quad
+\sum_i\frac{w_i}{(x_i-D)^2}=C=\frac{1+\gamma}{\gamma D^2}.       \tag{36.1}
+$$
+
+Set $V=C^{-1}=\gamma D^2/(1+\gamma)$ and $\sigma_i=w_i/[C(x_i-D)^2]$. These constraints and probability mass one are equivalent to
+
+$$
+\sum_i\sigma_i=1,\qquad \sum_i\sigma_ix_i=D,\qquad
+\sum_i\sigma_i(x_i-D)^2=V.                     \tag{36.2}
+$$
+
+Writing $S(h)=\sum_i\sigma_i/(h+x_i)$, the exact actual response, heat and DC conversions are
+
+$$
+\begin{aligned}
+S(h)&=\frac{Q(h)+\gamma(h+D)P(h)}{\mathcal Q(h)},\\
+B_1(s)&=\frac D\kappa f_0(s)^{-1}S(h(s)),\\
+H_t^{\rm variable}&=\frac D\kappa M_{\Phi_t},\qquad
+\rho=\frac D\kappa M_{1/x}-\frac1\kappa,\\
+\Phi_t(x)&=\frac1{D\sqrt{\pi\tau t}}
+\left[1+2\sum_{n\ge1}e^{-\tau n^2/(4t)}T_n(1-x/D)\right].
+\end{aligned}                                                    \tag{36.3}
+$$
+
+The physical image is open in the three-node chart with weights
+
+$$
+\sigma_i=\frac{(D-x_j)(D-x_k)+V}{(x_i-x_j)(x_i-x_k)},\qquad
+\{i,j,k\}=\{1,2,3\}.                              \tag{36.4}
+$$
+
+*Proof.* In (34.4), $K_1=\gamma h(h+2D)/(h+D)$. For $T=\operatorname{diag}(\lambda_1,\lambda_2)$ and $e=(\sqrt\alpha,\sqrt{1-\alpha})^\top$, the matrices
+
+$$
+A=\operatorname{diag}(I+\gamma ee^\top,1),\qquad
+K=\begin{pmatrix}T+\gamma Dee^\top&D\sqrt\gamma e\\D\sqrt\gamma e^\top&D\end{pmatrix}
+$$
+
+are positive definite: the bottom-entry Schur complement of $K$ is $T$. The scalar resolvent of $K+hA$ at $(e,0)$ is $(h+D)P/\mathcal Q$ and its mass is $1/(1+\gamma)$. Coprimality and $P(-D)\ne0$ exclude cancellation, since $\mathcal Q(-D)=-\gamma D^2P(-D)\ne0$. Its reduced cubic denominator therefore has three distinct visible positive poles, with strictly positive residues. Stieltjes interlacing gives $0<x_1<p<x_2<D<x_3$. Since
+
+$$
+\mathcal Q(-2D)=-DQ(-2D)<0,\qquad \mathcal Q(-D)>0,
+$$
+
+and there is only one node above $D$, it lies below $2D$. Evaluation of $\nu$ and $\nu'$ at $-D$ gives both equations in (36.1); the derivative has the negative Stieltjes sign.
+
+Reweighting gives (36.2) exactly. Conversely $w_i=C(x_i-D)^2\sigma_i$ recovers normalization and both rational constraints. Polynomial division yields
+
+$$
+\nu(h)=C\big((h+D)^2S(h)-(h+D)\big).
+$$
+
+Substitution in (34.4), using $h+D=D\cosh z$, cancels its known additive term and gives (36.3). Thus the heat there includes the actual contribution of that cancellation; it is not obtained by discarding a time-dependent common term without accounting for it. Formula (36.4) solves the nonsingular Vandermonde system for mass, mean and second moment. Finally the three nonleading cubic coefficients of $\mathcal Q$ have Jacobian matrix
+
+$$
+\begin{pmatrix}\gamma&1&0\\2\gamma D&D&1\\0&0&D\end{pmatrix}
+$$
+
+in $(p,b,c)$, of determinant $-\gamma D^2\ne0$. Simple ordered-root coordinates are locally analytic and invertible. Hence the physical image is open, and all coordinate changes preserve absolute continuity. Both physical moment constraints remain imposed. $\square$
+
+## 37. The unit-lead heat sign and the mixed scalar families
+
+**Lemma 37.1 (Strict sign at every finite positive age).** The entire function $\Phi_t$ in (36.3) satisfies $(-1)^k\Phi_t^{(k)}(x)>0$ for every integer $k\ge0$, every finite $t>0$ and every real $x<2D$. In particular $\Phi_t'''<0$ on $J=(0,2D)$, with no early-time restriction.
+
+*Proof.* The Chebyshev series converges locally normally in complex $x$. Put $u=\tau/(4t)>0$ and $q_0=e^{-u}\in(0,1)$. The normally convergent Laurent product
+
+$$
+P_{q_0}(w)=\prod_{n\ge1}(1+q_0^{2n-1}w)(1+q_0^{2n-1}/w)
+$$
+
+satisfies $P_{q_0}(q_0^2w)=q_0^{-1}w^{-1}P_{q_0}(w)$. Its Laurent coefficients therefore satisfy $c_{n+1}=q_0^{2n+1}c_n$, giving $P_{q_0}=c_0\sum_{n\in\mathbb Z}q_0^{n^2}w^n$ with $c_0>0$ by evaluation at $w=1$. Substitute $w+w^{-1}=2(1-x/D)$. Each factor pair becomes $(1+q_0^{2n-1})^2(1-x/\zeta_n)$, where
+
+$$
+\zeta_n=D\big[1+\cosh((2n-1)u)\big]>2D.
+$$
+
+Thus, first on the trigonometric interval and then by entire continuation,
+
+$$
+\Phi_t(x)=K_t\prod_{n\ge1}(1-x/\zeta_n),\qquad K_t>0.
+$$
+
+Since $\sum_n1/\zeta_n<\infty$, the products and their derivatives converge locally normally. For $x<2D$ all factors are positive and the product is nonzero. Differentiating gives
+
+$$
+(-1)^k\Phi_t^{(k)}(x)
+=k!\Phi_t(x)\sum_{i_1<\cdots<i_k}\prod_{j=1}^k(\zeta_{i_j}-x)^{-1}>0
+$$
+
+for $k\ge1$; the sum converges and has positive terms. The case $k=0$ is product positivity. $\square$
+
+**Lemma 37.2 (Independence for every fresh two-order mixed pair).** Let $f$ be either $\Phi_a$ at any $a>0$ or $(x+\zeta)^{-1}$ at any $\zeta>0$. A fresh second row $g$ may be a distinct heat age, a value at a different positive shift, or $(x+\zeta)^{-2}$ extending the first frequency value. For every such pair, $f'''<0$ on $J$ and $1,x,x^2,f,g,1/x$ are linearly independent on every open subinterval of $J$.
+
+*Proof.* The heat sign is Lemma 37.1; the rational first row has third derivative $-6(x+\zeta)^{-4}<0$. In a relation, meromorphic continuation removes the coefficient of $1/x$ at zero and the rational coefficients by principal parts at the negative shifts, including the order-two part at a repeated shift. The remaining functions are entire. Substitute $x=D(1-\cos\theta)$: the polynomial of degree at most two has no Fourier orders $n\ge3$. At these orders two distinct heat ages give coefficients proportional to $a^{-1/2}e^{-\tau n^2/(4a)}$ and $b^{-1/2}e^{-\tau n^2/(4b)}$. The larger age dominates as $n\to\infty$, removing both coefficients successively. With one heat the same argument removes its coefficient directly. The remaining polynomial is zero. $\square$
+
+## 38. Intrinsic conditional rank in the unit-lead constrained chart
+
+**Theorem 38.1 (Every first level with both moments fixed).** Fix $D,V>0$ and the positive node domain
+
+$$
+\Omega=\left\{0<l<z<D<h<2D:\quad
+\frac V{D-l}<h-D<\frac V{D-z}\right\},           \tag{38.1}
+$$
+
+with weights (36.4). Let $f,g,r$ be analytic on $J=(0,2D)$, with $f'''<0$ and $1,x,x^2,f,g,r$ independent. Put $F=M_f$, $G=M_g$, $R=M_r$, retaining mass, mean $D$ and variance $V$ exactly. Then $F$ is a submersion. On every connected component of every nonempty $F=y$ level, including after restriction to any open physical subchart, $(G,R)$ has tangent rank two at intrinsic area-almost every point. Equivalently $D(F,G,R)$ has rank three there.
+
+*Proof.* The inequalities (38.1) are exactly positivity of (36.4) when two nodes lie below $D$. Let $p_f$ be the quadratic interpolant to $f$ at the three nodes. Differentiating the three fixed polynomial moments gives
+
+$$
+\partial_{x_i}M_f=\sigma_i\big(f'(x_i)-p_f'(x_i)\big)
+=\sigma_i\prod_{j\ne i}(x_i-x_j)f[x_1,x_2,x_3,x_i].       \tag{38.2}
+$$
+
+The order-three repeated-node divided difference is negative by the mean-value formula and $f'''<0$. Thus $(F_l,F_z,F_h)$ has signs $(-,+,-)$; in particular $F_h<0$ and every first level is a regular analytic surface.
+
+All two-node probability laws with mean $D$ and variance $V$, one node on either side of $D$, have the form
+
+$$
+u(s)=D-s,\quad v(s)=D+V/s,\quad
+\alpha(s)=\frac V{s^2+V},\quad \beta(s)=\frac{s^2}{s^2+V},\quad
+T_f(s)=\alpha(s)f(u(s))+\beta(s)f(v(s)).           \tag{38.3}
+$$
+
+For nodes in $J$,
+
+$$
+T_f'(s)=-V(1+V/s^2)f[u,u,v,v]>0.                \tag{38.4}
+$$
+
+Indeed the derivative functional is supported on the two values and first derivatives and annihilates every quadratic, so it is a multiple of this divided difference. Its value on $x^3$, whose moment is $D^3+3DV+V(V/s-s)$, fixes the displayed coefficient.
+
+Start at any $(l_0,z_0,h_0)\in\Omega$ with $F=y$. Put $s_-=V/(h_0-D)$ and $s_+=D-l_0$. Positivity gives $D-z_0<s_-<s_+$, and
+
+$$
+T_f(s_-)<y<T_f(s_+).                            \tag{38.5}
+$$
+
+Here are the signs, including the exterior interpolation points. At $s_-$ the lower node $D-s_-$ lies between $l_0,z_0$ and the upper node is $h_0$. The quadratic Hermite interpolant with a double node at $D-s_-$ and simple node at $h_0$ has error $f'''(\xi)(x-(D-s_-))^2(x-h_0)/6$, positive at $l_0,z_0$. Equality of the first two polynomial moments gives the first strict inequality. At $s_+$, interpolate simply at $l_0$ and doubly at $D+V/(D-l_0)\in(D,h_0)$. The error $f'''(\xi)(x-l_0)(x-v)^2/6$ is negative at $z_0,h_0$, giving the second inequality. The repeated-node Rolle remainder holds on the full hull including exterior evaluation points, and every hull used here lies in $J$.
+
+Equations (38.4)–(38.5) give a unique $s_0\in(s_-,s_+)$ with $T_f(s_0)=y$. Its two nodes satisfy
+
+$$
+l_0<u=D-s_0<D-s_-<z_0<D<v=D+V/s_0<h_0<2D.       \tag{38.6}
+$$
+
+The same connected first level reaches this two-node boundary law. Hold $z=z_0$ and increase $l$ from $l_0$ to $u$. Put $H_{\min}(l)=D+V/(D-l)$. For $l<u$, $F(l,z_0,h_0)\le y$, while at $h=H_{\min}(l)$ the middle weight is zero and the first moment is $T_f(D-l)>y$. Strict decrease in $h$ gives a unique analytic $h(l)$ with
+
+$$
+H_{\min}(l)<h(l)\le h_0,\qquad F(l,z_0,h(l))=y.
+$$
+
+By (38.2), $h'(l)<0$. Its limit is $v$: a larger limit $h_*>v$ would imply $F(u,z_0,h_*)<F(u,z_0,v)=y$, contradicting continuity along the level. The middle weight tends to zero and the outer weights tend to $\alpha(s_0),\beta(s_0)>0$. The path stays in $\Omega$ until its endpoint. This is an auxiliary analytic continuation, not a claim that the boundary law itself is an original physical $q=2$ graph.
+
+Suppose now that $\det D(F,G,R)$ vanished on a nonempty relatively open first-level patch in a physical open subchart. The analytic identity theorem extends the vanishing along its connected regular level in $\Omega$, including the path just constructed. Near the limiting law, allow a small signed middle weight $\varepsilon$ at $z$ near $z_0$ and write
+
+$$
+\mu_{\varepsilon,z}=\varepsilon\delta_z
++A(\varepsilon,z)\delta_{U(\varepsilon,z)}
++B(\varepsilon,z)\delta_{W(\varepsilon,z)}.
+$$
+
+Impose all four equations $M_1=1$, $M_x=D$, $M_{x^2}=D^2+V$, $M_f=y$. At $\varepsilon=0$ take $(A,B,U,W)=(\alpha,\beta,u,v)$. Their derivative matrix in these four variables is the value and weighted-derivative Hermite matrix of $1,x,x^2,f$ at $u,v$. It is invertible: a left null vector would give $p_2+\lambda f$ with double zeros at both nodes; repeated Rolle forces $\lambda f'''$ to vanish between them, hence $\lambda=0$, and then the quadratic is zero. The analytic implicit function theorem solves the four equations. For small $\varepsilon>0$ and $z$ in an interval about $z_0$ inside $(u,D)$ the three weights are positive and the nodes are in $\Omega$. The parameters $(\varepsilon,z)$ are level coordinates: extraction of the middle weight and middle node is a local inverse. This connected rectangle meets the previous path by uniqueness of the endpoint solution, so it lies on the same connected level component. No global connectedness of all first levels is assumed.
+
+Let $V_f=\operatorname{span}(1,x,x^2,f)$. For analytic $k$ let $I_k\in V_f$ match $k,k'$ at both $u,v$, and set $A_k(z)=k(z)-I_k(z)$. The same invertible Hermite matrix proves existence and uniqueness. Differentiating the four exact moment equations yields
+
+$$
+M_k(\mu_{\varepsilon,z})=M_k(\mu_0)+\varepsilon A_k(z)+O(\varepsilon^2).       \tag{38.7}
+$$
+
+To see the coefficient, the first variation is $k(z)$ plus a linear combination of the four endpoint jets; it annihilates $V_f$. Subtracting $I_k$ therefore leaves precisely $k(z)-I_k(z)$. The remainder and its $z$ derivatives are locally analytic. Consequently
+
+$$
+\det D_{\varepsilon,z}(G,R)
+=\varepsilon\big(A_gA_r'-A_g'A_r\big)+O(\varepsilon^2).       \tag{38.8}
+$$
+
+Its vanishing for all small positive $\varepsilon$ forces $A_gA_r'-A_g'A_r=0$ on that interval. The residual $A_r$ is not identically zero, by the assumed six-function independence. On a smaller interval with $A_r\ne0$, $(A_g/A_r)'=0$, so $g-kr=I_g-kI_r\in V_f$ for a constant $k$. Analytic continuation contradicts independence. Hence the determinant cannot vanish on any open first-level patch. Its analytic zero set is area-null in a countable atlas on each connected surface. Restriction back to every physical open subchart proves the result. Both fixed polynomial moments were retained along the path and the boundary perturbation. $\square$
+
+Lemmas 37.1–37.2 apply this theorem to every numerical first heat or frequency choice and every genuinely fresh allowed second row, with $r=1/x$. In particular it holds for every positive pair $a\ne b$ and every nonempty first-heat level, not just almost every pair or generic first answers. Individual rank-defect points and curves remain allowed. The physical mixed-rank defects noted in the half-and-unit audit therefore do not contradict this intrinsic assertion. A nonconstant exceptional identity on an open history component would contradict (38.8), even with an arbitrary analytic division cofactor.
+
+## 39. All Borel choices, mixed sampling and conditional atomlessness
+
+**Theorem 39.1 (Universal two-order lower bound).** In either fixed admissible physical experiment $\ell=1/2$ or $\ell=1$, let the prior be absolutely continuous in the original three-dimensional law chart. Every Borel mixed policy of total informative cost at most two, with an arbitrary independent private seed and any Borel real estimate, has probability zero of exact recovery of $\mathcal D_j$ or $\mathcal E_j$. DC has an atomless conditional law at almost every reached terminal transcript. For each deterministic policy, at coefficient-Lebesgue-almost every model there are arbitrarily close original positive graphs with different DC and the identical full transcript, including actions and stopping information.
+
+*Proof.* Fix a seed value, so the policy is deterministic. Both coordinate changes are analytic diffeomorphisms onto physical open subcharts and preserve prior absolute continuity. After the known physical conversions, write $F=M_f$ for the first informative row, $G=M_g$ for a fresh second row and $R=M_{1/x}$ for the DC coordinate. At half lead, Lemmas 35.2–35.3 show ambient rank two of $(F,R)$ almost everywhere and tangent rank two of $(G,R)$ almost everywhere on every regular first level for every frozen fresh choice. At unit lead, $F$ is a submersion everywhere by Theorem 38.1, and Lemma 37.2 supplies its hypotheses for each mixed pair. The ambient full-rank locus is nonempty in every open physical chart, so its analytic complement is null. The initial DC coordinate itself is a submersion at unit lead by (38.2) applied to $1/x$, whose third derivative is $-6/x^4<0$; at half lead $\partial_w R=1/u-1/v\ne0$.
+
+Scalar coarea/disintegration now gives, for almost every first answer $y$, a conditional model law $K_y$ with an intrinsic area density on the regular part of $F=y$. No positivity assumption on the prior density is required. At this numerical answer and fixed seed, the Borel policy selects one numerical type and parameter for its next informative action. Thus $g=g_y$ is a fixed analytic scalar function on this fiber. The preceding intrinsic statements hold for this very choice on every regular connected component, for every $y$ and every fresh allowed parameter. No uncountable union of fixed-schedule null sets is used.
+
+On the first level the map $T_y=(G,R)$ has nonzero two-dimensional Jacobian at $K_y$-almost every point. The regular locus has countably many local inverse charts; smooth change of variables on these charts shows that $(T_y)_*K_y$ is absolutely continuous in the plane. The discarded rank-defect set has $K_y$ mass zero. For any Borel estimate $\widehat R(y,G)$, its graph has planar Lebesgue measure zero by Fubini, because every vertical section is a singleton. Its conditional exact-success probability is therefore zero. Equivalently, after the second answer the conditional DC law is atomless almost surely. Integrating over $y$ proves the fixed-seed conclusion.
+
+If the policy stops after one informative row, choose any auxiliary fresh second row in the same lemmas. Their tangent rank assertion makes $dR$ nonzero almost everywhere on the first level; scalar coarea on that level makes $R$ atomless already. With no informative row the initial DC submersion gives the same result. Repeated heat ages, old frequency orders and equivalent response/admittance data are cached; stopping decisions add no model information once the answers and seed are fixed. A countable cache-only tail is Borel-replayable from the finite informative history. The finite index of a second actual acquisition, if present, is handled by a countable partition. This covers estimates based on such tails as well as finite stopping.
+
+All mixed possibilities at cost two are exhausted: heat then distinct heat, heat then frequency value, frequency value then heat, two values at distinct shifts, or a frequency value and its first derivative at the same shift. A two-order frequency batch is unrolled with its chosen shift frozen; allowing extra feedback between its rows only enlarges the policy class already bounded. Prefix conversion follows by differentiating (35.2) or (36.3). Its diagonal coefficients are nonzero because the scalar prefactors and $h'(s)$ are nonzero. Full matrix Taylor inversion permits mixing response and admittance without changing the information or cost.
+
+Measurability requires no derivative of the policy. The kernels and node derivatives are jointly continuous in finite positive ages and shifts. Composition with the selected Borel parameters gives Borel success and defect events. Regular conditional kernels integrate these parameterized Borel events measurably. One can equivalently use countable parametric implicit charts and a Borel partition for the coarea construction. The seed is independent of the model, so conditioning on it leaves the physical prior unchanged; joint measurability and Tonelli integrate the zero success probabilities. No claim is made about a chosen version of a conditional law at a null or unreached transcript.
+
+At almost every reached model with two fresh rows, $(F,G,R)$ is locally invertible. Varying $R$ while fixing $F,G$ gives arbitrarily close points in the original physical open image with different dissipation. With one or no informative row, use the corresponding submersion. Equal earlier full answers replay exactly the same Borel actions, cached replies and stopping decisions, giving full transcript siblings. Applying this argument with a strictly positive chart density, or countably many bounded such densities covering the chart, gives the stated coefficient-Lebesgue-almost-everywhere deterministic conclusion. $\square$
+
+## 40. Three values, a Borel decoder and the exact count
+
+**Proposition 40.1 (Three fixed positive frequencies reconstruct every physical law).** In either experiment, any three fixed distinct positive shifts suffice to reconstruct $P,Q$, $\rho$ and both dissipations at every model, by a Borel decoder.
+
+*Proof.* At each shift (34.4) is an invertible known fractional linear transform of $m(h)$, with positive physical denominator and nonzero derivative. Thus the full response gives $y_i=m(\zeta_i)$ at three distinct positive transformed shifts. Two monic laws agreeing there have cross numerator $P_1Q_0-P_0Q_1$ of degree at most two, since their cubic leading terms cancel. Three distinct zeros force it to be zero; coprimality and monicity identify both polynomials.
+
+Explicitly solve for $(b,c,p)$ in
+
+$$
+y_i\zeta_i b+y_ic-p=\zeta_i-y_i\zeta_i^2,\qquad i=1,2,3.       \tag{40.1}
+$$
+
+A homogeneous solution would make $\delta p\,Q-P(\delta b\,h+\delta c)$ a quadratic with those three zeros, hence the zero polynomial. Coprimality forces $\delta p=\delta b=\delta c=0$. The system is nonsingular on valid physical data and its inverse is rational, hence Borel. It returns $\rho=p/c$ and (34.3). Set the decoder to any value where this solve or its physical admissibility check fails; nonsingularity and the recovered chart conditions define a Borel valid-data set. $\square$
+
+**Corollary 40.2 (Sharp unrestricted mixed count at both specified leads).** On the fixed positive $q=2$ family, for each $\ell\in\{1/2,1\}$ with $D_\ell>4\Lambda$, the minimum informative-order budget for exact fixed-current DC reconstruction is three. Three values recover DC at every model; every policy with budget at most two has exact success probability zero under every absolutely continuous chart prior, even with arbitrary Borel adaptation, mixed full heat/response/admittance prefixes and an independent seed.
+
+*Proof.* Combine Theorem 39.1 with Proposition 40.1. The upper bound is deterministic and holds pointwise. The lower bound is the stated prior-and-seed exact-risk assertion, not an assertion about singular priors or every individual model. $\square$
+
+**Proposition 40.3 (One design realizing both admissible ratios with the same capacity and current).** Take two ports and two hidden vertices, $M=I_4$, $\lambda_0=1$, $I=(0.9,1.1)$, $\Lambda=2$, $\tau=\kappa=1$, $D_0=33/2$ and the fixed physical tip current $j=(1,-1)$. Both ratios are admissible and every graph in either family has capacity $33$. The two ordinary dissipation formulas are $1+2\rho$ at the half lead and $2+2\rho$ at the unit lead; equilibrium normalization multiplies each by $33$.
+
+*Proof.* The stationary vector has entries $1/2$, so the radius $0.1$ of $I$ is below the reference off-diagonal margin $1/4$. Thus all complete-core conductivities remain positive. Here $D_\ell=33/2-\ell$, giving $D_{1/2}=16$ and $D_1=31/2$, both greater than $4\Lambda=8$. Loops are strictly positive, each lead has conductivity one, $C_*=(33/2)4/2=33$ and $\Gamma=2$. The lead contribution is $2\ell$, proving the formulas by (34.3). All parameters are chosen before observation; no data-dependent physical design or unit rescaling is used. $\square$
+
+## 41. Sources, independent review and the remaining boundary
+
+This continuation was prepared by Codex as an ordinary mathematical manuscript from the following complete companions, preserving the separate author and referee contributions. The half-lead construction and conditional argument are in [the exceptional-pencil proof](../next-metric-two-heat-exceptional-pencil-20261203/proof.txt), SHA-256 `ac0c03605ae3612c5db87ad00fcb59243fe7414f76e344d45764df449de32826`. The independent [half-and-unit-lead audit](../next-metric-half-and-unit-lead-audit-20261203/proof.txt), SHA-256 `9196429a3e75d715398b008b1b1f2bad42a25a75f4bb08854568f5591a4724f6`, accepts the half-lead result, checks both unit-lead constraints and records physical pointwise rank defects; it explicitly did not settle unit-lead conditional feedback. The later [unit-lead conditional proof](../next-metric-unit-two-heat-conditional-20261203/proof.txt), SHA-256 `fc5df5583d3a50f61c8f1d17218a4aec0c69ff370dd415075fc24816436866f2`, supplies the boundary continuation and transverse residual argument. Its [independent audit](../next-metric-unit-two-heat-independent-audit-20261203/proof.txt), SHA-256 `7c19db5a3e10c946bbb3aaf94ea41889226e4a1a19ec2e5c435db42c8f35966b`, explicitly identifies that submitted hash and accepts the ordinary proof, with conditional atomlessness qualified almost surely. That audit is not a fresh independent review of the editorial continuation itself.
+
+The physical antecedents are §§1, 6, 8, 21 and 23–25 of this volume. The current published volume was compared at source commit `fa590e38427577aeea2ae4d2a08a907beea5c1c7`, file SHA-256 `b20caf913a84223aa7068d18399c75a15cdda3c1282987f1e1a3a253f07d261d`, with its existing 1,257 lines and final append anchor preserved. [Immutable predecessor](https://github.com/the-omega-institute/trureturing-source-theories/blob/fa590e38427577aeea2ae4d2a08a907beea5c1c7/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md) · [Theory #203](https://github.com/the-omega-institute/trureturing-source-theories/pull/203) · [Theory #233](https://github.com/the-omega-institute/trureturing-source-theories/pull/233).
+
+The equilateral reduction has the primary antecedent Olaf Post, *Equilateral quantum graphs and boundary triples*, arXiv:0712.1501v2, Lemmas 5.4–5.5 and Theorem 5.7, as documented in §33. The fixed-load Schur complement, positive spectral realization and observation-cost experiment are reused from this volume. The additional two special lead transformations, constrained level continuation, and Borel mixed count are derived above from the supplied proofs and audits using analytic moment geometry, Hermite interpolation, the theta product and coarea. No claim that these adaptive results already occur in Post, no new exhaustive literature search and no global priority claim is made. [Post primary source](https://arxiv.org/pdf/0712.1501v2).
+
+Only the main trureturing pin `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388` was used for shared main-repository reads. No theorem here is presented as Lean-verified, kernel-accepted or frozen, and no new formal-library consequence is attributed to a source read. The source proofs and their independent ordinary audits support the mathematical claims; numerical examples in the companions are supplementary and do not establish the universal quantifiers.
+
+The general open question in §25 is narrowed here only for $q=2$ at $\ell=1/2,1$. Arbitrary other lead ratios, larger-atom unrestricted thresholds, noise stability and singular priors are not settled by this continuation. Broader half-integer-lead material awaiting independent review is excluded even if a companion discusses related general directions. The conclusion is intrinsic almost-everywhere rank on each frozen regular first level and almost-sure conditional atomlessness at reached transcripts; it is not everywhere rank, nor a statement about conditional-law versions at null histories.
+
+## 追加锚（本行以下为增补区）

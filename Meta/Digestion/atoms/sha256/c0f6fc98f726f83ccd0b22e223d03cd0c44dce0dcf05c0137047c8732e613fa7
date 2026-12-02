@@ -1,0 +1,71 @@
+**Proposition 36.1 (Exact constrained unit-lead chart).** Fix $\ell=1$ and $\gamma=\kappa/D>0$. Put
+
+$$
+\mathcal Q(h)=(h+D)Q(h)+\gamma h(h+2D)P(h),\qquad
+\nu(h)=\frac{(1+\gamma)(h+D)P(h)}{\mathcal Q(h)}.
+$$
+
+Then $\nu=\sum_{i=1}^3w_i/(h+x_i)$ is a positive three-atom probability Stieltjes law satisfying
+
+$$
+0<x_1<p<x_2<D<x_3<2D,\qquad
+\sum_i\frac{w_i}{x_i-D}=0,\quad
+\sum_i\frac{w_i}{(x_i-D)^2}=C=\frac{1+\gamma}{\gamma D^2}.       \tag{36.1}
+$$
+
+Set $V=C^{-1}=\gamma D^2/(1+\gamma)$ and $\sigma_i=w_i/[C(x_i-D)^2]$. These constraints and probability mass one are equivalent to
+
+$$
+\sum_i\sigma_i=1,\qquad \sum_i\sigma_ix_i=D,\qquad
+\sum_i\sigma_i(x_i-D)^2=V.                     \tag{36.2}
+$$
+
+Writing $S(h)=\sum_i\sigma_i/(h+x_i)$, the exact actual response, heat and DC conversions are
+
+$$
+\begin{aligned}
+S(h)&=\frac{Q(h)+\gamma(h+D)P(h)}{\mathcal Q(h)},\\
+B_1(s)&=\frac D\kappa f_0(s)^{-1}S(h(s)),\\
+H_t^{\rm variable}&=\frac D\kappa M_{\Phi_t},\qquad
+\rho=\frac D\kappa M_{1/x}-\frac1\kappa,\\
+\Phi_t(x)&=\frac1{D\sqrt{\pi\tau t}}
+\left[1+2\sum_{n\ge1}e^{-\tau n^2/(4t)}T_n(1-x/D)\right].
+\end{aligned}                                                    \tag{36.3}
+$$
+
+The physical image is open in the three-node chart with weights
+
+$$
+\sigma_i=\frac{(D-x_j)(D-x_k)+V}{(x_i-x_j)(x_i-x_k)},\qquad
+\{i,j,k\}=\{1,2,3\}.                              \tag{36.4}
+$$
+
+*Proof.* In (34.4), $K_1=\gamma h(h+2D)/(h+D)$. For $T=\operatorname{diag}(\lambda_1,\lambda_2)$ and $e=(\sqrt\alpha,\sqrt{1-\alpha})^\top$, the matrices
+
+$$
+A=\operatorname{diag}(I+\gamma ee^\top,1),\qquad
+K=\begin{pmatrix}T+\gamma Dee^\top&D\sqrt\gamma e\\D\sqrt\gamma e^\top&D\end{pmatrix}
+$$
+
+are positive definite: the bottom-entry Schur complement of $K$ is $T$. The scalar resolvent of $K+hA$ at $(e,0)$ is $(h+D)P/\mathcal Q$ and its mass is $1/(1+\gamma)$. Coprimality and $P(-D)\ne0$ exclude cancellation, since $\mathcal Q(-D)=-\gamma D^2P(-D)\ne0$. Its reduced cubic denominator therefore has three distinct visible positive poles, with strictly positive residues. Stieltjes interlacing gives $0<x_1<p<x_2<D<x_3$. Since
+
+$$
+\mathcal Q(-2D)=-DQ(-2D)<0,\qquad \mathcal Q(-D)>0,
+$$
+
+and there is only one node above $D$, it lies below $2D$. Evaluation of $\nu$ and $\nu'$ at $-D$ gives both equations in (36.1); the derivative has the negative Stieltjes sign.
+
+Reweighting gives (36.2) exactly. Conversely $w_i=C(x_i-D)^2\sigma_i$ recovers normalization and both rational constraints. Polynomial division yields
+
+$$
+\nu(h)=C\big((h+D)^2S(h)-(h+D)\big).
+$$
+
+Substitution in (34.4), using $h+D=D\cosh z$, cancels its known additive term and gives (36.3). Thus the heat there includes the actual contribution of that cancellation; it is not obtained by discarding a time-dependent common term without accounting for it. Formula (36.4) solves the nonsingular Vandermonde system for mass, mean and second moment. Finally the three nonleading cubic coefficients of $\mathcal Q$ have Jacobian matrix
+
+$$
+\begin{pmatrix}\gamma&1&0\\2\gamma D&D&1\\0&0&D\end{pmatrix}
+$$
+
+in $(p,b,c)$, of determinant $-\gamma D^2\ne0$. Simple ordered-root coordinates are locally analytic and invertible. Hence the physical image is open, and all coordinate changes preserve absolute continuity. Both physical moment constraints remain imposed. $\square$
+

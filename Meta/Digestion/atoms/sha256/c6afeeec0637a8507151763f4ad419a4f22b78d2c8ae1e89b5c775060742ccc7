@@ -1,0 +1,22 @@
+**Proposition 34.1 (Exact physical capacity, load and scalar observations).** For either fixed admissible $\ell\in\{1/2,1\}$, realize the complete core by unit intervals of conductivity $-L_{uv}$ and unit loops of conductivity $(Dm_v-L_{vv})/2$, and attach a length-$\ell$ lead of conductivity $\kappa m_i$ at every old port. Every interval has capacity density $\tau$ times its conductivity. All coefficients are strictly positive; the tips are precisely the degree-one vertices. Every law has exactly the common total capacity $C_*$ in (34.1). With $\rho=m(0)$, ordinary and equilibrium-normalized fixed-current dissipation are
+
+$$
+\mathcal D_j=\ell\sum_{i\in B}\frac{j_i^2}{\kappa m_i}+\Gamma\rho,
+\qquad \mathcal E_j=C_*\mathcal D_j.             \tag{34.3}
+$$
+
+For $s>0$, put $z=\sqrt{\tau s}$, $h=D(\cosh z-1)$ and $f_0=z/\sinh z$. In the fixed normalized variable direction, the full tip resolvent has scalar block
+
+$$
+B_\ell(s)=b_\ell+a_\ell^2 f_0^{-1}\frac{m(h)}{1+K_\ell m(h)},
+\quad a_\ell=\operatorname{sech}(\ell z),\quad
+b_\ell=\frac{\tanh(\ell z)}{\kappa z},\quad
+K_\ell=\kappa\sinh z\tanh(\ell z).              \tag{34.4}
+$$
+
+The other blocks are common, so one full heat matrix or one new matrix frequency order contains exactly one variable scalar order. Response and admittance prefixes are reversibly equivalent at every positive shift.
+
+*Proof.* The interval conormal matrix is $cz\left(\begin{smallmatrix}\coth z&-\operatorname{csch}z\\-\operatorname{csch}z&\coth z\end{smallmatrix}\right)$ for a unit edge. The loops make the core vertex matrix exactly $f_0(L+hM)$. Since $L_{vv}\le\Lambda m_v$ and $D>4\Lambda$, each loop conductivity is positive. Summing the core conductivities gives core capacity $\tau D\sum_v m_v/2$; the leads add $\tau\kappa\ell\sum_{i\in B}m_i$. Their sum is exactly $C_*$. Lead elimination in each reducing block gives (34.4). It preserves all common blocks and the fixed variable direction. Heat follows by inverse Laplace transform in the same direction. At DC the loops carry no current, each lead contributes resistance $\ell/(\kappa m_i)$, and balancedness removes the stationary mode of $S$. The core energy is $\Gamma m(0)$, proving (34.3). Equilibrium normalization multiplies by $C_*$. At $s>0$ the response is positive definite, so matrix Taylor inversion exchanges its jets and those of its inverse triangularly and invertibly. The chain rule with $h'(s)>0$ preserves prefix length. These are identities of the physical full matrices, rather than a scalar observation added to them. $\square$
+
+The informative-order convention is exactly §21: a distinct positive finite heat age costs one; a frequency prefix through derivative order $k-1$ at a positive finite shift costs $k$, counting only orders not already acquired there. The same data returned as response or admittance are cached. The policy may choose type, ages, shifts, prefix lengths and stopping by arbitrary Borel functions of the actual full transcript and an independent private seed. A two-order batch may be unrolled while its chosen shift remains fixed. There is no compact age or shift window, no separation requirement and no restriction to a countable parameter menu.
+

@@ -1,0 +1,763 @@
+INDEPENDENT REFEREE: q=2, ADMISSIBLE UNIT LEAD, EXACT ADAPTIVE COUNT
+3 December 2026
+
+Input audited:
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+    next-metric-unit-two-heat-conditional-20261203/proof.txt
+SHA-256 of that input at audit completion:
+  fc5df5583d3a50f61c8f1d17218a4aec0c69ff370dd415075fc24816436866f2
+
+VERDICT
+
+ACCEPT as an ordinary mathematical proof on the stated fixed positive
+q=2 Householder family, with ell=1 and D=D_1>4 Lambda. I found no
+substantive gap or counterexample. In particular, the conclusion is
+fiberwise for every first-heat value and every distinct positive second
+age, not merely generic rank for each fixed pair of ages. This is enough
+for arbitrary Borel feedback with an independent seed.
+
+The unrestricted mixed exact informative-order minimum on this family
+is three: at most two orders give exact DC success probability zero under
+every absolutely continuous chart prior, whereas three fixed distinct
+positive frequency values reconstruct the law and DC at every model.
+
+The probabilistic statement about an atomless conditional DC law is an
+almost-sure statement about reached transcripts. Regular conditional
+laws at null histories have no canonical value. The submitted Section 7
+already makes this qualification; it is not a missing proof step.
+
+This audit includes a complete independent derivation below. Neither
+the submitted proof nor this audit has been Lean-verified here. No
+workers, builds, repository changes, publication or remote operations
+were used.
+
+1. PHYSICAL MODEL AND THE EXACT THREE-NODE CHART
+
+Fix the design masses M=diag(m_v), port set, nonzero balanced physical
+tip current j, tau>0, kappa>0, D_0, the Householder rate interval, and
+ell=1. Put
+
+  D=D_0-2 kappa (sum_ports m_i)/(sum_all m_v)>4 Lambda,
+  gamma=kappa/D,
+  m(h)=alpha_1/(h+lambda_1)+alpha_2/(h+lambda_2)=P(h)/Q(h),
+  P(h)=h+p, Q(h)=h^2+B h+c,
+  alpha_i>0, alpha_1+alpha_2=1,
+  0<lambda_1<lambda_2<Lambda.
+
+The physical Householder chart is open in these three law parameters.
+It has strictly positive complete-core conductances. The loops have
+conductivity (D m_v-L_vv)/2>0, and the unit leads have conductivity
+kappa m_i and capacity density tau kappa m_i. Consequently all these
+graphs have the same total capacity
+
+  C_*=tau D_0 (sum_all m_v)/2.
+
+No variation of D, tau, kappa, design masses or lead length is used.
+
+For a Laplace shift s>0, write z=sqrt(tau s), h=D(cosh z-1) and
+f_0(s)=z/sinh z. The normalized full tip matrix has a fixed one-dimensional
+variable reducing block and otherwise common blocks. Core and lead
+elimination gives that block as
+
+  B_tip(s)=tanh z/(kappa z)
+    +sinh z/(z cosh^2 z) * (h+D)P(h)/R(h),
+  R(h)=(h+D)Q(h)+gamma h(h+2D)P(h).                  (1.1)
+
+For example the scalar core value is f_0^{-1}m(h), the lead self-coupling
+in the scalar denominator is kappa sinh z tanh z, and this coupling
+equals gamma h(h+2D)/(h+D). This verifies (1.1) directly.
+
+Here is why no artificial positive law has replaced the physical
+response. Let T=diag(lambda_1,lambda_2), e=(sqrt(alpha_1),sqrt(alpha_2)),
+and consider the positive definite matrices
+
+  A=diag(I+gamma ee^T,1),
+  K=[[T+gamma D ee^T, D sqrt(gamma)e],
+     [D sqrt(gamma)e^T, D]].
+
+The Schur complement of the bottom entry D of K is T>0. The scalar
+resolvent of K+hA at (e,0) is (h+D)P/R. Its mass is 1/(1+gamma).
+Thus
+
+  nu(h)=(1+gamma)(h+D)P(h)/R(h)
+
+is the Stieltjes transform of a positive probability measure. P,Q are
+coprime, p lies strictly between lambda_1 and lambda_2, and P(-D)!=0.
+A root of P is not a root of R, while R(-D)=-gamma D^2 P(-D)!=0.
+There are no numerator-denominator cancellations. A scalar resolvent
+of a symmetric positive pencil has only simple visible poles, so the
+reduced cubic denominator gives exactly three distinct positive nodes
+and positive weights w_i. Strict Stieltjes interlacing gives
+
+  0<x_1<p<x_2<D<x_3.
+
+Moreover Q(-2D)>0 and
+
+  R(-2D)=-D Q(-2D)<0,   R(-D)=-gamma D^2 P(-D)>0.
+
+There is exactly one pole above D. The displayed signs put it below
+2D. Hence every physical node lies in J=(0,2D). This upper bound is
+essential to the sign argument below and is correctly proved in the
+submission.
+
+At h=-D, direct evaluation of nu and nu' yields
+
+  sum_i w_i/(x_i-D)=0,
+  sum_i w_i/(x_i-D)^2=C=(1+gamma)/(gamma D^2).        (1.2)
+
+The second sign is positive because nu'=-sum_i w_i/(h+x_i)^2.
+Put V=1/C and sigma_i=w_i/[C(x_i-D)^2]. Then (1.2) and sum w_i=1
+are exactly equivalent to
+
+  sum sigma_i=1,
+  sum sigma_i x_i=D,
+  sum sigma_i(x_i-D)^2=V.                            (1.3)
+
+Conversely w_i=C(x_i-D)^2 sigma_i recovers all three original
+equations, including normalization. Neither known moment is lost.
+
+Let S(h)=sum sigma_i/(h+x_i). Polynomial division, using (1.3), gives
+
+  nu(h)=C[(h+D)^2 S(h)-(h+D)],
+  S(h)=[Q(h)+gamma(h+D)P(h)]/R(h),
+  B_tip(s)=(D/kappa) f_0(s)^{-1} S(h(s)),
+  rho=m(0)=(D/kappa)S(0)-1/kappa.                    (1.4)
+
+In particular the known additive term in (1.1) has been accounted for,
+not discarded when converting the measured heat. The kernel with
+Laplace transform f_0^{-1}/(h+x) is
+
+  Phi_t(x)=[D sqrt(pi tau t)]^{-1}
+    [1+2 sum_{n>=1} exp(-tau n^2/(4t)) T_n(1-x/D)].   (1.5)
+
+Indeed sinh z/[cosh z-y]=1+2 sum_{n>=1}e^{-nz}T_n(y), and the inverse
+transform of e^{-nz}/z is exp(-tau n^2/(4t))/sqrt(pi tau t).
+The series is locally normally convergent in complex x by the
+geometric compact-set bounds for Chebyshev polynomials and Gaussian
+decay in n. It is entire. For x in J the same kernel is
+
+  Phi_t(x)=2/(D tau) sum_{k in Z}
+    exp[-(t/tau)(acos(1-x/D)+2 pi k)^2].              (1.6)
+
+Consequently the actual scalar heat is (D/kappa) M_{Phi_t}, where
+M_k=sum sigma_i k(x_i). The actual DC dissipation is
+
+  D_j=sum_ports j_i^2/(kappa m_i)+Gamma rho,
+  Gamma=||M^{-1/2}Jj||^2>0.
+
+It is a known affine function of R_*=M_{1/x} with strictly positive
+slope. Equilibrium normalization only multiplies this by C_*.
+The full matrices add only common blocks to the scalar variable data.
+
+For distinct nodes the three weights in (1.3) are uniquely
+
+  sigma_i=[(D-x_j)(D-x_k)+V]/[(x_i-x_j)(x_i-x_k)],
+  {i,j,k}={1,2,3}.                                   (1.7)
+
+The physical node image is open. The three nonleading coefficients
+of R have derivative matrix, in (p,B,c) coordinates,
+
+  [[gamma,1,0],[2 gamma D,D,1],[0,0,D]],
+
+whose determinant is -gamma D^2!=0. Simple ordered-root coordinates
+are locally analytic and invertible. The passage from the original
+positive two-atom parameters to (p,B,c) is also locally invertible
+when the rates are distinct. All coordinate changes preserve absolute
+continuity of chart priors.
+
+2. THETA PRODUCT: STRICT THIRD-DERIVATIVE SIGN AT EVERY POSITIVE AGE
+
+Fix any finite t>0. Write u=tau/(4t)>0 and q=exp(-u) in (0,1).
+There is an entirely elementary proof of the required product, so
+no unverified choice of theta argument or exponential convention is
+needed. On C\{0} define the normally convergent Laurent product
+
+  P_q(w)=product_{n>=1}(1+q^{2n-1}w)(1+q^{2n-1}/w).
+
+Shifting the index gives
+
+  P_q(q^2 w)=q^{-1}w^{-1}P_q(w).
+
+For its Laurent coefficients c_n this is
+c_{n+1}=q^{2n+1}c_n. Thus
+
+  P_q(w)=c_0 sum_{n in Z}q^{n^2}w^n.
+
+Evaluation at w=1 shows c_0>0. Substitute
+w+w^{-1}=2(1-x/D). Each factor pair equals
+
+  (1+q^{2n-1})^2(1-x/zeta_n),
+  zeta_n=D[1+cosh((2n-1)u)]>2D.
+
+It follows first on the trigonometric interval, and then by entire
+continuation, that
+
+  Phi_t(x)=K_t product_{n>=1}(1-x/zeta_n), K_t>0.     (2.1)
+
+The sum of 1/zeta_n is finite. Hence this product converges locally
+normally in x, as do its derivatives. For real x<2D every factor is
+positive, and the product is nonzero. For every integer k>=1,
+
+  (-1)^k Phi_t^{(k)}(x)
+    =k! Phi_t(x) sum_{i_1<...<i_k}
+        product_{j=1}^k (zeta_{i_j}-x)^{-1}>0.        (2.2)
+
+Convergence of the sum follows from summability of the positive
+reciprocals. Strictness follows because there are infinitely many
+factors, so there is a positive summand for every finite k.
+The case k=0 is positivity of (2.1). In particular
+
+  Phi_t'''(x)<0 on J for every finite t>0.            (2.3)
+
+There is no small-age assumption, and no numerical approximation is
+used for this universal sign. At very large finite ages the constants
+can be small; their strict signs do not change. The assertion is not
+being extended past the first positive zero beyond 2D.
+
+3. THE SIX FUNCTIONS ARE INDEPENDENT
+
+For a!=b positive, consider a linear relation among
+
+  1,x,x^2,Phi_a,Phi_b,1/x                             (3.1)
+
+on any open subinterval of J. The relation extends analytically on
+J. Multiplication by x and passage to zero removes the coefficient
+of 1/x, because the remaining functions are entire. The remaining
+entire relation can be evaluated at x=D(1-cos theta). The quadratic
+polynomial contributes no Fourier modes above two. For n>=3 the
+coefficient is a linear combination of
+
+  exp(-tau n^2/(4a))/sqrt(a),
+  exp(-tau n^2/(4b))/sqrt(b).
+
+The term for the larger age decays strictly more slowly. Divide by
+it and send n to infinity; its coefficient is zero. Then the other
+coefficient is zero, and finally the polynomial is zero. This proves
+independence on every open subinterval.
+
+This fact by itself only supports generic ambient rank. The next
+sections supply the stronger every-first-level conclusion needed
+for feedback; they are not optional additions to a generic argument.
+
+4. CONSTRAINED-FIBER LEMMA AND REGULARITY
+
+Fix D,V>0. On the open domain
+
+  Omega={0<l<z<D<h<2D,
+         V/(D-l)<h-D<V/(D-z)}                        (4.1)
+
+use (1.7) at nodes (l,z,h). These inequalities are precisely positivity
+of the three weights. The outer-node weight at h is automatically
+positive; the other two numerator signs give the upper and lower
+inequalities in (4.1). Every physical triple belongs to this domain.
+
+Let f,g,r be real analytic on J, suppose f'''<0 throughout J, and
+suppose 1,x,x^2,f,g,r are independent. Write F=M_f, G=M_g, R_*=M_r.
+I prove the following precise claim:
+
+  F is a submersion on Omega. On every connected component of
+  every nonempty F=c level, det D(F,G,R_*) is nonzero at intrinsic
+  almost every point. This remains true in any open subchart.
+
+Let p_f be the quadratic interpolant at the three nodes. Differentiating
+the fixed mass, mean and second moment gives
+
+  partial_{x_i} M_f=sigma_i[f'(x_i)-p_f'(x_i)]
+    =sigma_i product_{j!=i}(x_i-x_j) f[x_1,x_2,x_3,x_i]. (4.2)
+
+For example, when evaluating the derivative at a fixed triple one can
+subtract this fixed quadratic p_f from f; the derivative of its moment
+is zero. The values of f-p_f vanish at the three nodes, leaving the
+displayed derivative. The last equality is the repeated-node divided
+difference formula. The order-three mean-value theorem makes its last
+factor strictly negative. Thus the signs of (F_l,F_z,F_h) are (-,+,-).
+In particular F_h<0, so every F=c level is a regular real analytic
+surface in Omega, including at every physical point.
+
+5. A POSITIVE TWO-NODE LAW MATCHING THE FIRST LEVEL AND BOTH MOMENTS
+
+Every two-node probability law with mean D, variance V, one lower
+node and one upper node is parameterized by
+
+  u(s)=D-s, v(s)=D+V/s,
+  alpha(s)=V/(s^2+V), beta(s)=s^2/(s^2+V),
+  T_f(s)=alpha(s)f(u(s))+beta(s)f(v(s)).              (5.1)
+
+The parameters with both nodes in J form the interval (V/D,D), when
+nonempty. On this interval
+
+  T_f'(s)=-V(1+V/s^2) f[u,u,v,v]>0.                 (5.2)
+
+For a verification, the derivative functional is supported on the
+two values and two first derivatives, and annihilates every quadratic
+because the first two moments and mass remain fixed. The space of
+such functionals is one-dimensional and spanned by f[u,u,v,v].
+Its coefficient is found by applying it to x^3:
+
+  M_{x^3}=D^3+3DV+V(V/s-s),
+  dM_{x^3}/ds=-V(1+V/s^2).
+
+This proves (5.2) with its correct sign and factor.
+
+Now start at any (l_0,z_0,h_0) in Omega with F=c. Put
+
+  s_-=V/(h_0-D), s_+=D-l_0.
+
+The positivity inequalities give
+D-z_0<s_-<s_+ and both endpoint two-node laws lie in J. I check
+the strict bracket, including the exterior Hermite evaluations:
+
+  T_f(s_-)<c<T_f(s_+).                              (5.3)
+
+At s_- the upper node is h_0 and the lower node u_-=D-s_- lies
+strictly between l_0 and z_0. Interpolate f by a quadratic matching
+f,f' at u_- and f at h_0. Its error at a point x not equal to these
+nodes has the form
+
+  f(x)-q_-(x)=f'''(xi)(x-u_-)^2(x-h_0)/6.
+
+The point xi lies in the full hull of x,u_-,h_0. This form remains
+valid for x outside the interpolation interval: subtract the displayed
+cubic multiple from f-q_- and apply repeated Rolle on the full hull.
+At l_0 and z_0 the error is strictly positive. The three-node law
+and the two-node law have identical expectations of q_- by their
+mass, mean and second moment. This proves the first inequality.
+
+At s_+ the lower node is l_0 and the upper node v_+=D+V/(D-l_0)
+lies strictly between D and h_0. Interpolate simply at l_0 and
+doubly at v_+. The error has sign f'''(xi)(x-l_0)(x-v_+)^2.
+It is strictly negative at z_0 and h_0. The identical polynomial
+moments give the second inequality in (5.3). All relevant hulls
+are inside J, so the assumed third-derivative sign applies.
+
+By strict monotonicity and (5.3) there is a unique s_0 in (s_-,s_+)
+with T_f(s_0)=c. Define u=D-s_0, v=D+V/s_0. The useful strict order is
+
+  l_0<u<D-s_-<z_0<D<v<h_0<2D.                       (5.4)
+
+The positive two-node law at u,v has exactly the same mass, mean,
+variance and first f-moment c. Matching just one polynomial moment
+would not prove this result; both have explicitly been retained.
+
+6. THE SAME CONNECTED FIRST LEVEL REACHES THAT BOUNDARY
+
+Hold z=z_0 and increase l from l_0 towards u. Set
+
+  H_min(l)=D+V/(D-l).
+
+For l_0<=l<u, the triple (l,z_0,h_0) is in Omega and
+F(l,z_0,h_0)<=c by F_l<0. At h=H_min(l) the middle weight is zero,
+and the remaining two-node law has f-moment
+
+  T_f(D-l)>T_f(s_0)=c.
+
+For H_min(l)<h<=h_0, all the positivity inequalities still hold,
+and F is strictly decreasing in h. There is a unique h(l) satisfying
+
+  H_min(l)<h(l)<=h_0,
+  F(l,z_0,h(l))=c.                                  (6.1)
+
+The implicit function theorem makes this analytic, including locally
+at l_0, and h'(l)=-F_l/F_h<0. Thus it has a limit h_*>=v as l tends
+to u from below. If h_*>v, the limiting triple would have
+
+  F(u,z_0,h_*)<F(u,z_0,v)=T_f(s_0)=c,
+
+by strict decrease in h, a contradiction to (6.1). It follows that
+h(l) tends to v. The middle weight tends to zero and the two outer
+weights tend to alpha(s_0),beta(s_0)>0.
+
+Every point of this path before the endpoint is in the positive
+fixed-moment domain Omega, with the same F=c. It therefore lies on
+the same connected regular level as its starting point. The endpoint
+is an auxiliary two-node law, not asserted to be a physical q=2
+graph. Leaving the physical subchart along this analytic extension
+causes no problem: the later identity theorem is applied to functions
+already analytically defined throughout Omega.
+
+7. BOUNDARY HERMITE MATRIX AND TRANSVERSE WRONSKIAN
+
+Suppose Delta=det D(F,G,R_*) vanished on a nonempty relatively open
+part of some F=c level in an open physical subchart. Delta is real
+analytic on Omega. Since F is a submersion, its level is a regular
+analytic surface. The real analytic identity theorem on the connected
+component containing that patch makes Delta vanish on that entire
+component. In particular it vanishes along the path in Section 6.
+
+At the boundary law mu_0=alpha delta_u+beta delta_v just constructed,
+allow a small signed middle weight epsilon at z near z_0. Write
+
+  mu_{epsilon,z}=epsilon delta_z
+    +A(epsilon,z)delta_{U(epsilon,z)}
+    +B(epsilon,z)delta_{W(epsilon,z)}.
+
+Impose all four equations
+
+  M_1=1, M_x=D, M_{x^2}=D^2+V, M_f=c.               (7.1)
+
+At epsilon=0 the proposed solution is (A,B,U,W)=(alpha,beta,u,v).
+The derivative matrix of these equations in (A,B,U,W) consists of
+the value columns and alpha,beta times the derivative columns of
+1,x,x^2,f at u,v. It is invertible. Indeed a left null vector would
+give p_2+lambda f with double zeros at both u and v. Three applications
+of Rolle force its third derivative to vanish between u and v.
+Since f'''<0, lambda=0; the remaining quadratic with four zeros
+counted with multiplicity is zero. This also proves unique Hermite
+interpolation in V_f=span(1,x,x^2,f).
+
+The analytic implicit function theorem solves (7.1) near epsilon=0.
+Choose an interval I about z_0 with closure inside (u,D). For small
+positive epsilon and z in I, A,B>0 and 0<U<z<D<W<2D. These laws
+belong to Omega, because the fixed moment equations uniquely give
+their weights by (1.7). The parameters (epsilon,z) are regular
+coordinates on F=c: epsilon is exactly the middle weight, z is the
+middle node, and extraction of these two quantities gives a local
+inverse to the parameterization. The Jacobian consequently has rank
+two. One may also use F_h!=0 and the nonzero derivative of the middle
+weight along the fixed-z level to see this directly.
+
+The positive epsilon rectangle is connected. It meets the path of
+Section 6: near its endpoint the path supplies small positive middle
+weights and endpoint parameters close to (alpha,beta,u,v), so uniqueness
+in the implicit function theorem identifies the two descriptions.
+The rectangle therefore belongs to the same connected F=c component.
+This establishes the component-continuation step without assuming
+global connectedness of Omega or of a whole first level.
+
+For any analytic k on J let I_k in V_f match its value and derivative
+at both u and v. Define the analytic residual A_k(z)=k(z)-I_k(z).
+Differentiating (7.1) gives the exact first variation
+
+  M_k(mu_{epsilon,z})=M_k(mu_0)+epsilon A_k(z)
+                       +epsilon^2 B_k(epsilon,z),    (7.2)
+
+where B_k is locally analytic, including in z. To check it, the
+derivative consists of k(z) plus a linear functional of the four
+endpoint jets. It annihilates V_f because all four moments in (7.1)
+are fixed. Subtracting I_k cancels all four endpoint jets, leaving
+k(z)-I_k(z). At epsilon=0 the base law is independent of z.
+
+For G=M_g and R_*=M_r, (7.2) yields
+
+  det D_{epsilon,z}(G,R_*)
+   =epsilon[A_g(z)A_r'(z)-A_g'(z)A_r(z)]+O(epsilon^2). (7.3)
+
+Vanishing of Delta is equivalent to vanishing of this tangent
+determinant because dF is nonzero and (epsilon,z) are coordinates
+on its level. Thus (7.3) vanishes for all small positive epsilon
+and all z in I. Its analytic coefficient of epsilon must vanish:
+
+  A_g A_r'-A_g' A_r=0 on I.                          (7.4)
+
+The residual A_r cannot vanish identically on any interval: analytic
+continuation would put r in V_f, contradicting the six-function
+independence. On a smaller interval with A_r!=0, (7.4) says that
+(A_g/A_r)'=0. Hence for a constant k,
+
+  A_g=k A_r,
+  g-k r=I_g-k I_r in V_f.
+
+Analytic continuation on connected J gives the resulting dependence
+of 1,x,x^2,f,g,r throughout J, a contradiction.
+
+Therefore Delta cannot vanish on an open patch of any first level,
+even after restriction to an arbitrary open physical subchart.
+On each connected regular analytic surface its restriction is a
+nonzero analytic function. Its zero set has area zero by the analytic
+zero-set theorem in local coordinates. A countable atlas proves
+intrinsic almost-everywhere rank three on every level component.
+This completes the constrained-fiber lemma.
+
+8. APPLICATION TO TWO HEAT AGES
+
+Take f=Phi_a, g=Phi_b and r=1/x. Section 2 verifies f'''<0 throughout
+J for every finite a>0, and Section 3 verifies independence for every
+b>0 different from a. Section 1 puts the physical image in Omega.
+The lemma proves, for EVERY such a,b and EVERY numerical c,
+
+  det D(M_{Phi_a},M_{Phi_b},M_{1/x})!=0
+  at intrinsic almost every point of each nonempty physical
+  first-heat level M_{Phi_a}=c.                       (8.1)
+
+There is no exceptional set of ages or first answers hidden in (8.1).
+All physical factors and affine target changes are known and
+nonzero, so this is the claimed rank statement for actual heat
+matrices and physical DC. The result permits pointwise or curve-like
+rank defects. It does not claim everywhere rank, which would conflict
+with the known physical mixed-rank defects in the predecessor audit.
+
+An exceptional identity H_b=psi(DC) on an open regular first level
+would contradict (8.1): where differentiable it forces tangent rank
+at most one, and for a Borel identity the local inverse theorem and
+the area-null graph argument below give the same contradiction.
+No restriction on a putative analytic division cofactor was used.
+
+9. EXACT BOREL FEEDBACK: THE CONDITIONAL STATEMENT AND ITS MEASURABILITY
+
+Here is a direct formulation that does not require differentiating
+the policy or taking an uncountable union of fixed-age null sets.
+
+First fix any value of the independent seed. The first positive age
+a is now fixed. Transport the absolutely continuous physical prior
+to the open node chart. F=M_{Phi_a} is a submersion everywhere.
+Coarea/disintegration gives, for the first-answer law's almost every
+c, a conditional model law K_c supported on F=c and absolutely
+continuous with respect to its intrinsic area. This holds for any
+prior density, without assuming that density is positive everywhere.
+
+The Borel policy chooses one numerical b=b(c) at this frozen answer.
+If b!=a, apply (8.1) to THIS numerical pair and THIS c. It holds on
+all components, and the K_c probability of its rank-defect set is
+zero. No selection of b(c) can turn an exceptional ambient null set
+into positive conditional mass, because the result is fiberwise for
+all b,c in the first place.
+
+On the two-dimensional first level define
+
+  T_c(x)=(M_{Phi_{b(c)}}(x),M_{1/x}(x))=(G(x),R_*(x)).
+
+This map has nonzero two-dimensional Jacobian K_c-almost everywhere.
+The regular set has a countable cover by local inverse charts. In
+each chart a planar Lebesgue-null set pulls back to an area-null
+set, by the smooth change-of-variables theorem, using compact local
+restrictions if necessary. The remaining rank-defect set has K_c
+mass zero. Thus (T_c)_*K_c is absolutely continuous with respect to
+two-dimensional Lebesgue measure.
+
+For any Borel estimator R_hat(c,G,seed), its graph at fixed c,seed
+has two-dimensional Lebesgue measure zero: every vertical section
+is a singleton and Fubini applies. Its conditional exact-success
+probability is zero. Equivalently R_* has a conditional density,
+hence an atomless conditional law, for almost every second answer.
+Integrating in c proves success probability zero for the fixed seed.
+
+The events just used are measurable. The kernels and node derivatives
+are jointly continuous in positive age and nodes; b(c) is Borel;
+the success event is Borel under the assumed Borel estimator. For a
+regular conditional kernel K_c, integration of these parameterized
+Borel indicators is measurable. It is unnecessary to make the
+local inverse charts a differentiable function of b(c). Alternatively
+one may work with parameterized coarea charts, as in the submission.
+
+If b=a, the second readout is cached. On each first level use any
+auxiliary fixed age different from a in (8.1). The rank conclusion
+implies dR_* restricted to that first level is nonzero almost
+everywhere. Coarea on the level makes its conditional law atomless
+already after the first answer. This handles stopping after one
+acquisition. With no acquisition, R_*=M_{1/x} itself is a submersion
+by (4.2), since (1/x)'''=-6/x^4<0, so its marginal is atomless.
+
+Stopping decisions and cached repeats are functions of the known
+history and seed. Conditioning on them adds no observation beyond
+that history. A countable cache-only tail can be replayed by Borel
+recursion from the at-most-two informative answers, so a measurable
+estimate based on such a tail is covered as well. The second actual
+acquisition, if there is one, occurs at a finite index; its Borel
+choice is obtained by the countable partition according to that index.
+
+Finally the fixed-seed success probability is zero for every valid
+seed value. Independence supplies the product model/seed law, and
+joint measurability plus Tonelli integrates these zero probabilities.
+This avoids any additional uniform-in-seed null-set assertion.
+
+This proves the claimed exact conditional Borel interpretation.
+Nothing is asserted about a chosen version of a conditional law at
+an unreached or null transcript. Absolute continuity of the prior
+and independence of the seed are material hypotheses.
+
+At almost every reached model with two fresh readings, the frozen
+map (F,G,R_*) is locally invertible. Varying its last coordinate
+with F,G fixed produces nearby different-DC physical graphs in the
+open physical image. Equal first answers replay the same choice of
+b, so these are actual adaptive transcript siblings. This is also
+consistent with, and stronger than needed for, the exact-risk claim.
+
+10. ALL MIXED POLICIES OF COST AT MOST TWO
+
+The cost here is exactly the physical experiment's informative-order
+cost: one distinct heat age costs one, and a frequency prefix through
+order k-1 costs k, with previously acquired orders and repeated ages
+cached. It is not the number of matrix entries returned.
+
+From (1.4), a frequency value at transformed shift zeta=h(s)>0 is
+equivalent to the moment of (x+zeta)^{-1}. Its first derivative,
+after subtracting the known multiple of the value, is a nonzero
+multiple of the moment of (x+zeta)^{-2}; its coefficient is
+
+  -(D/kappa) f_0(s)^{-1} h'(s)!=0.
+
+The same triangular conversion works for longer prefixes. Full
+response/admittance prefixes are interchanged by matrix Taylor
+inversion at the positive definite value, and this is reversible.
+Thus it also handles mixing response and admittance observations.
+
+With total cost at most two, the first informative row is either
+Phi_a or (x+zeta)^{-1}. Both have strictly negative third derivative
+on J. Every fresh possible second row is one of:
+
+  a distinct heat age;
+  a value at a new positive shift;
+  the power (x+zeta)^{-2} extending the first frequency value.
+
+For each case 1,x,x^2,f,g,1/x are independent. For rational rows,
+meromorphic continuation and the principal parts at the negative
+shift poles remove their coefficients, including the order-two
+principal part at a repeated shift. The pole at zero removes the
+DC coefficient. If one heat remains, its nonzero Fourier coefficients
+above degree two remove it; if two remain, Section 3 applies.
+The remaining polynomial must be zero.
+
+Apply the same constrained-fiber lemma with these f,g and r=1/x.
+Section 9 now applies on the Borel partition according to the type
+and parameter of the selected second row. A two-order frequency
+batch can be unrolled into its value and derivative with its chosen
+shift frozen; giving the policy more intermediate feedback cannot
+invalidate the lower bound. Stopping, repetition, finite cache cost,
+and an independent seed have already been dealt with.
+
+It follows that every Borel mixed policy of total informative cost
+at most two has exact-DC success probability zero under every
+absolutely continuous physical chart prior.
+
+11. THREE FREQUENCY VALUES SUFFICE, WITH A BOREL DECODER
+
+Choose any three fixed distinct positive transformed shifts zeta_i,
+or equivalently their physical positive Laplace shifts. The scalar
+lead formula (1.1) is invertible at a positive shift on the physical
+image: it is a known fractional linear transform of m(zeta_i) with
+nonzero derivative and positive physical denominator. The full
+matrix therefore recovers each m(zeta_i).
+
+If two monic q=2 laws P_0/Q_0 and P_1/Q_1 agree at these shifts,
+then P_1 Q_0-P_0 Q_1 has degree at most two, because the cubic
+leading terms cancel, and has three distinct zeros. It is zero.
+Coprimality and monicity then give P_0=P_1 and Q_0=Q_1.
+
+For completeness the decoder is a nonsingular linear solve. Given
+y_i=m(zeta_i), solve
+
+  y_i zeta_i B+y_i c-p=zeta_i-y_i zeta_i^2,
+  i=1,2,3.
+
+A homogeneous solution would make delta_p Q-P(delta_B h+delta_c)
+a quadratic with these three zeros, hence identically zero. Since
+P,Q are coprime and have degrees one and two, all three variations
+are zero. The solve is nonsingular on every valid physical dataset
+and is Borel there. It recovers rho=p/c and then D_j by (1.4).
+The decoder may be defined arbitrarily outside the valid-data set.
+
+Combining Sections 10 and 11 gives the exact informative-order
+threshold three on the stated q=2 unit-lead family. No all-q,
+arbitrary-lead, noise-stability or singular-prior theorem follows
+from this audit.
+
+12. INDEPENDENT ALGEBRA AND PHYSICAL NUMERICAL CHECKS
+
+These checks support transcription and sign checking; the universal
+arguments above do not depend on a numerical rank certificate.
+
+Inline SymPy computations independently returned:
+
+  cubic coefficient Jacobian = -gamma D^2;
+  (h+D)^2[Q+gamma(h+D)P]-(h+D)R
+       -gamma D^2(h+D)P = 0;
+  the three residuals for mass, mean and second moment in (1.7) = 0;
+  the derivative residual in (5.2), evaluated on x^3, = 0.
+
+I also used a different physical example from the submission, at
+85-decimal working precision:
+
+  M=I_4, two ports, j=(1,-1), tau=kappa=1,
+  D_0=10.5, D=9.5, Lambda=1.5, ell=1,
+  lambda_1=.91, lambda_2=1.07, alpha_1=.37, alpha_2=.63.
+
+Using spectator rate 1, the Householder rate deviations are below
+the I_4 positivity margin 1/4. Direct matrix construction gave
+
+  minimum complete-core conductivity = .21137565534536540515156,
+  minimum loop conductivity = 4.3723,
+  common total capacity = 21.
+
+The augmented nodes and reweighted probabilities were
+
+  x=(.7995602639989516118697739737,
+     .9977134361961451344873382554,
+     10.49122153790014134888098301),
+  sigma=(.0872659940148290767311317,
+         .0153230061658681299819519,
+         .897410999819302793286916).
+
+At first age a=1.3,
+
+  F=.0220744490291772545409500940359,
+  T_f(s_-)-F=-.0000013206935600338155183,
+  T_f(s_+)-F= .000047062804024696646858,
+  u=.827845737103421606283543015666,
+  v=10.4911306734951008060020012623.
+
+The boundary first-heat residual was about 5.00e-78. Four fixed-z
+continuation samples at fractions 1/4,1/2,3/4,.99 of the l interval
+had positive weights and strictly decreasing upper nodes; their
+largest polynomial-moment residual was about 1.03e-84 and their
+largest first-heat residual about 5.59e-72.
+
+The unweighted value/derivative Hermite matrix with rows at
+u,u',v,v' and columns 1,x,x^2,Phi_a had determinant
+
+  -1.512563251379913227645907.
+
+For second age b=4.7 and r=1/x, the residual Wronskian at the old
+middle node was
+
+  A_g A_r'-A_g' A_r=-.00001667829275889167231801441.
+
+The three values of Phi_a''' were approximately
+(-.002453419160793364632,-.0023677224332076376168,
+ -.00031190965939922201355).
+
+All calculations were inline. No numerical script, temporary test
+project, extra copy of the repository or build cache was created.
+
+13. SOURCES, PINNING, LIMITS AND SIDE EFFECTS
+
+I read the submitted proof and its named predecessor,
+  ../next-metric-half-and-unit-lead-audit-20261203/proof.txt,
+and compared the physical model and measurement-cost conventions
+with PASSIVE_METRIC_GRAPH_DIFFUSION.md in the separate local source
+theories repository. That source checkout was observed at
+  c4b3d418930cf31e10d6b5b990d2214fa0870c2e,
+and the cited source file had no working-tree difference. Its
+Sections 23--25 still leave the general nonlinear exceptional-age
+question open. They are context, not a prior proof of this special
+unit-lead result.
+
+Main-repository mathematical library and instruction reads used
+the exact requested object
+  a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388
+through git show, with lazy fetch and optional locks disabled.
+The physical theory document is not present in that main-repository
+tree; I did not pretend otherwise or substitute current main-tree
+contents for the pinned library. The shared checkout was already
+at 218df67bce5ca4001c2b6e4253b89e7025a4b398 and was not switched.
+
+The pinned HermiteTwoPointRemainder.lean theorem supplies the
+positive-third-derivative, interior-point version of the repeated
+node remainder. I checked its actual statement. Exterior points,
+negative sign, the fixed-moment continuation and the boundary
+residual argument used here are proved explicitly above; they are
+not attributed to that narrower theorem. The pinned confluent
+sampling file is polynomial interpolation context, not a formal
+certificate of this adaptive theorem.
+
+The repository's pinned formal-thinking-and-answer skill was read
+for evidence and claim fidelity. The user's express no-Lean,
+no-repository-edit, no-publication and no-worker scope governed the
+task. This is an independent ordinary mathematical referee judgment,
+not a compiled theorem or a literature-priority determination.
+
+Agent-authored writes were only the requested proof.txt and separate
+worker-result.txt in this output directory. There was no pull,
+checkout, commit, push, PR, network operation, Lean run or extra
+worker. No worktree, download, temporary script or disposable
+intermediate artifact was created, so none remains to clean up.
+The two requested persistent deliverables are intentionally retained.

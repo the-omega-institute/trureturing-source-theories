@@ -1,0 +1,31 @@
+**Lemma 35.2 (Half-lead heat and rational independence).** For every finite $t>0$, $\phi_t$ is entire in its node variable. Any finite family consisting of $1$, heat kernels at distinct positive finite ages, distinct positive-shift rational prefixes and $1/x$ is linearly independent on every positive open interval.
+
+*Proof.* Put $a_0=D/2$ and $\xi=e^{-z}$, so $h=a_0(1-\xi)^2/\xi$. Expanding (35.3) at $x=0$ gives
+
+$$
+[x^n]\mathcal L[\phi_t(x)]
+=2(-1)^na_0^{-n-1}z^{-1}\xi^{n+1}W_n(\xi),\qquad
+W_n(\xi)=\frac{(1-\xi)^{-2n-1}}{1+\xi}=\sum_{k\ge0}d_{nk}\xi^k,
+\quad d_{n0}=1.
+$$
+
+Since $\mathcal L^{-1}[e^{-Lz}/z](t)=(\pi\tau t)^{-1/2}e^{-\tau L^2/(4t)}$,
+
+$$
+[x^n]\phi_t(x)=\frac{2(-1)^na_0^{-n-1}}{\sqrt{\pi\tau t}}
+\sum_{k\ge0}d_{nk}e^{-\tau(n+1+k)^2/(4t)}
+=\frac{2(-1)^na_0^{-n-1}}{\sqrt{\pi\tau t}}
+e^{-\tau(n+1)^2/(4t)}(1+o(1)).                  \tag{35.4}
+$$
+
+For completeness, on $|\xi|=\delta/(n+1)$ with fixed small $\delta>0$, $W_n$ is uniformly bounded, hence $|d_{nk}|\le C((n+1)/\delta)^k$. Relative to $k=0$, its tail is bounded by
+
+$$
+C\sum_{k\ge1}\left(\frac{n+1}{\delta}e^{-\tau(n+1)/(2t)}\right)^k
+e^{-\tau k^2/(4t)}\longrightarrow0.
+$$
+
+The coefficient bound gives infinite radius of convergence. Identification with the actual inverse transform is also valid on every bounded complex $x$-disk: choose a small $\xi$-disk on which $1+x\xi/[a_0(1-\xi)^2]$ is a unit. The exact transform has an exponentially bounded $\xi$-series there. Its Gaussian inverse series converges locally normally in $x$ and positive $t$, and also for nearby complex $t$ with $\operatorname{Re}(1/t)>0$. For sufficiently large real $s$ its termwise Laplace integrals converge absolutely and give (35.3). These diskwise functions agree near zero and glue.
+
+In a constant-coefficient relation among $1$ and distinct heat kernels, the largest age with nonzero coefficient dominates the large-$n$ coefficient in (35.4); each smaller-age ratio decays as $e^{-\gamma n^2+O(n)}$, $\gamma>0$. This is impossible. In a relation also containing rational prefixes and $1/x$, meromorphic continuation first removes the principal parts at every negative shift and then the pole at zero. The remaining entire relation is the one just excluded. This proves linear independence, without asserting a Chebyshev zero bound. $\square$
+

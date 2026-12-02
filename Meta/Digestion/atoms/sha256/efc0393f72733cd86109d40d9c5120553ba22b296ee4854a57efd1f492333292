@@ -1,0 +1,28 @@
+**Lemma 35.3 (Every regular first level in the two-atom chart).** Let $f,g,r$ be real analytic on a connected positive interval and suppose $1,f,g,r$ are independent. On the positive two-atom chart, or any open part of it, set $F=M_f$, $G=M_g$, $R=M_r$. For every numerical $y$, on every connected component of the regular part of $F=y$, the map $(G,R)$ has tangent rank two at intrinsic area-almost every point. In particular, adjoining $F,G,R$ gives ambient rank three there.
+
+*Proof.* Write the law as $w\delta_u+(1-w)\delta_v$, $0<w<1$, $u<v$, and put $C(x)=(f(x),g(x),r(x))^\top$. Direct differentiation gives
+
+$$
+\det D(F,G,R)=w(1-w)\Delta(u,v),\quad
+\Delta(u,v)=\det[C(u)-C(v),C'(u),C'(v)].          \tag{35.5}
+$$
+
+The zero condition is independent of $w$. Moreover
+
+$$
+\Delta(u,u+\varepsilon)
+=\frac{\varepsilon^4}{12}\det[C'(u),C''(u),C'''(u)]+O(\varepsilon^5).
+$$
+
+If $\Delta$ vanished identically, the analytic Wronskian of $f',g',r'$ would vanish identically. Independent analytic germs can be put by Taylor elimination into distinct finite vanishing orders; their leading Wronskian coefficient is a nonzero Vandermonde in these orders. Thus identically zero Wronskian forces derivative dependence, which integrates to a dependence among $1,f,g,r$, a contradiction. Analytic continuation rules out vanishing on any open ordered node set.
+
+Every nonempty relatively open patch of a regular first level contains a point with $f(u)\ne f(v)$. Otherwise $f(u)=f(v)=y$ there; a nonconstant analytic function has isolated solutions to $f(x)=y$, so locally both nodes would be fixed and only $w$ could vary. This cannot contain an open patch of a regular two-dimensional level. Near a point with unequal values the level is the graph
+
+$$
+w=\frac{y-f(v)}{f(u)-f(v)}
+$$
+
+over an open set of node pairs. Rank failure throughout such a patch would make $\Delta$ vanish on that open set. It follows that the analytic tangent two-form $dG\wedge dR$ is nontrivial on every connected regular level component. A nontrivial real analytic tensor has an intrinsic null zero set in a countable atlas, proving the assertion. The same determinant argument also gives ambient full rank almost everywhere and hence regularity and rank two of $(F,R)$ almost everywhere before conditioning. $\square$
+
+Apply these lemmas with $r=1/x$ and the actual half-lead kernels. They apply to two distinct heat ages, either order of heat and frequency, two distinct positive frequencies, and a first frequency value followed by its next prefix order. They exclude identities $M_g=\psi(R)$ on any open regular first-history patch. In particular no exceptional two-heat identity with an arbitrary analytic division cofactor survives; no restriction to rational cofactors or to a single physical pencil has entered the argument.
+
