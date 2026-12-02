@@ -1,0 +1,4 @@
+## 23. Conditional incidence with two heat ages at the lead tips
+
+Use the physical chart $\Omega$, the dissipation coordinate $\rho=P(0)/Q(0)$ and the informative-order convention of §21. Fix $q\ge2$, $d=2q-1$ and any admissible $\ell>0$ with $D_\ell>4\Lambda$. Write $A_t$ for the scalar variable block of the full tip heat matrix, $\zeta=h_\ell(s)$ for the transformed shift, and $\Pi(h)=\prod_i(h-\zeta_i)^{k_i}$ for a frequency prefix of total order $r=\sum_i k_i$. For an empty prefix take $\Pi=1$. The scalar DC dissipation at the fixed nonzero balanced load is an affine function of $\rho$ with positive slope.
+

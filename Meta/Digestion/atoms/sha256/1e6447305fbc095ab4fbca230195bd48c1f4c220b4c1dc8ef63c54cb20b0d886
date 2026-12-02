@@ -1,0 +1,17 @@
+**Theorem 24.1 (Distinct heat ages on the prescribed physical pencil).** Fix a frozen positive-frequency prefix of order $r\le d-2$ and a physical base $(P,Q)\in\Omega$. Use the affine pencil $x(u)=(P+uU,Q+uV)$ with the unique monic-coefficient variation satisfying
+
+$$
+UQ-PV=H,\qquad H(h)=h\Pi(h).
+$$
+
+This pencil fixes the prefix and $\rho$ on its local physical segment. For every finite positive age $t$, $A_t(x(u))$ extends to an entire function of the complex pencil parameter $u$. For every finite list of distinct positive ages $t_1,\ldots,t_n$, the germs $1,A_{t_1}(x(u)),\ldots,A_{t_n}(x(u))$ are linearly independent over $\mathbb C(u)$. For distinct $a,b>0$ and constants $c_1,c_2\in\mathbb C$, the meromorphic quotient $(A_b(x(u))-c_2)/(A_a(x(u))-c_1)$ is transcendental over $\mathbb C(u)$.
+
+*Proof.* The rational difference has numerator $uH$ and preserves the old jets and DC. The interpolation formula for the top coefficient of $V$, with weighted Cauchy–Schwarz at top degree, makes the normalized leading pencil denominator coefficient nonzero. Write $b_H=\deg H$. The unique shortest length of the $j$th heat Taylor coefficient is $L_j=2\ell+d-b_H+j-1$. The coefficient is asymptotic at fixed $t$ to
+
+$$
+\frac{C_0\gamma^{j-1}}{\sqrt{\pi\tau t}}\,e^{-\tau L_j^2/(4t)},
+\qquad C_0>0,\quad \gamma\ne0 .
+$$
+
+Cauchy estimates on a bidisk of radii proportional to $1/j$ control the relative Gaussian tail. For any bounded complex $u$-disk the normalized denominator is a unit on a sufficiently small fixed bidisk in the two exponential variables. The inverted series converges there uniformly in $u$ by quadratic Gaussian decay and agrees with physical heat differences by Laplace uniqueness. The resulting functions on the $u$-disks glue. After clearing denominators in a putative linear relation, the largest age and its highest multiplier degree dominate all other terms in the high Taylor coefficients. The resulting contradiction proves independence even at base points where first derivatives vanish. An algebraic meromorphic function on the plane has finitely many possible finite poles and polynomial growth outside a disk by the polynomial root bound. Clearing those poles and using Cauchy estimates would make the quotient rational, contradicting independence. [Proof §5](../metric-restricted-rank-to-adaptive-20261202/proof.txt) · [Audit §4](../metric-restricted-rank-to-adaptive-20261202/audit.txt)
+

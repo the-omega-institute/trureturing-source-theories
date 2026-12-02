@@ -1,0 +1,12 @@
+**Theorem 23.2 (Analytic incidence along numerical histories).** Fix a coincidence and order pattern of frozen prefixes as in Theorem 23.1. In countably many analytic product charts $x=X(p,u,v)$ of the regular history relation, $p$ consists of the parameters and replies of the prefix and $u=\rho$. Exceptional actions have the exact test
+
+$$
+I(p,a)=\int_S \sum_j \bigl(\partial_{v_j} f_a(X(p,u,v))\bigr)^2\,du\,dv=0
+$$
+
+on each chart, where $S$ is a fixed compact interior rectangle with nonempty interior. On this zero set, the integral using the squared $u$-derivative characterizes a constant answer. For a variable age or a fresh frequency location the exceptional locus is covered by countably many local real-analytic graphs of the action over $p$, with membership on a graph still given by $I=0$. An old-shift extension uses the direct test at its prescribed location and order. For Borel feedback the exceptional event on the reached component is Borel after substituting the actual history and seed. At a fixed history the union of exceptional actions across regular components is countable.
+
+If the earlier parameters are analytic functions of a numerical history on an open domain where the history law has a density, a positive-probability exceptional age or fresh frequency action there agrees with one analytic branch on a set of positive measure. The pulled-back identity $I=0$ holds on a connected open portion of that branch. In particular, this applies to $q=2$ with a fixed first age and a second age chosen from its single scalar answer.
+
+*Proof.* The implicit function theorem gives the charts from a nonzero model minor of $D(F,\rho)$. Compactness of $S$ gives local holomorphic bounds for the integrand in the parameters, and nonnegativity plus analytic identity makes the integral test exact. For each $p$, the age and fresh-frequency witness arguments in Theorem 23.1 make the integral nontrivial as a function of the action. At a zero of order $j$, apply the implicit function theorem to $\partial_a^{j-1}I$. The graphs obtained in this way give a countable cover by second countability. Substituting Borel histories needs only evaluation on these charts. In the analytic-history case one graph meets the policy on a set of positive measure. Analytic identity then extends the vanishing of the pulled-back $I$ on a connected open domain, while the policy's agreement is asserted on the measured subset. [Proof §3](../metric-restricted-rank-to-adaptive-20261202/proof.txt)
+
