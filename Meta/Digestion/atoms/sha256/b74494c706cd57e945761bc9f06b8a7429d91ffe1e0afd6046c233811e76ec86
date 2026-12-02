@@ -1,0 +1,19 @@
+**Proposition 122.2 (Exact lower-tail randomization).** For $\nu>0$, choose an integer $k\ge0$ with $P_1(K<k)\le u\le P_1(K\le k)$ for $P_1=\operatorname{Poi}((\nu+\lambda)/2)$. A maximizing test in (122.2) is
+
+$$
+f_l=1\ (l<k),\quad f_l=0\ (l>k),\quad
+f_k=\frac{u-P_1(K<k)}{p_1(k)}.
+\tag{122.5}
+$$
+
+At $\nu=0$, $x_0(u)=1$.
+
+*Proof.* The likelihood ratio
+
+$$
+\frac{p_0(k)}{p_1(k)}=e^{\lambda/2}
+ \left(\frac{\nu}{\nu+\lambda}\right)^k
+$$
+
+strictly decreases. Exchanging level from a larger count to a smaller one strictly increases the objective until the lower-tail rule is reached; equivalently subtract the cutoff likelihood times the level constraint to prove its optimality. At $\nu=0$, $p_0=\delta_0$, $p_1(0)=q<u$; setting $f_0=1$ and using the remaining level on positive counts is feasible. $\square$
+

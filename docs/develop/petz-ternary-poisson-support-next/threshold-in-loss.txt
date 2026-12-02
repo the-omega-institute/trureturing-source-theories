@@ -1,0 +1,21 @@
+Two exact loss thresholds for the Poisson support opening
+
+Use the notation of proof.txt. The condition f(x)<=d requires x>=1-d and is then equivalent to
+
+  [2d-4(1-h)] x >= d(2-d).
+
+This follows by squaring the positive-sided inequality sqrt((1+x)^2-4hx)<=x+d-1. For q>=q_*, where q_* is the unique unperturbed crossing 4(1-q)=(1+q)(1+q²)^2, the coefficient on the left is positive and the exact threshold is
+
+  x_* = d(2-d)/[2d-4(1-h)].
+
+Here x_*>=1-d/2>=1-d, so no additional condition remains. At q=q_* one has x_*=1. A finite support-opening threshold solves x_nu(u)=x_* with the Poisson lower-tail test from proof.txt.
+
+There is a second unique q_all in (q_*,1) characterized by
+
+  q_all²+3-4/(1+q_all) = sqrt(1-q_all^4).
+
+For q>=q_all the pairwise floor is attained at every finite nu. To see this, f(u)<=d is equivalent to q>=u²+d v/2, by squaring and using d>v and d²=4uv. With u=(1+q²)/2 and v=(1-q²)/2, factoring 1-q yields
+
+  q²+3-4/(1+q) >= sqrt(1-q^4).
+
+The left side is strictly increasing from -1 to 2 and the right side is strictly decreasing from 1 to 0, so the equality is unique. At q=q_* we have f(u)>f(1)=d since u<1, hence q_all>q_*. Thus for every q in (q_*,q_all), attainment occurs precisely below a unique finite positive nu_*; for q=q_* only nu=0 attains; for q<q_* no nu attains; for q>=q_all every finite nu attains. These are thresholds in the original loss parameter through q=exp(-lambda/2).

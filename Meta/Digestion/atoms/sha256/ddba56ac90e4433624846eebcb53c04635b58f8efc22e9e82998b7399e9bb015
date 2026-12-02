@@ -1,0 +1,42 @@
+**Proposition 124.1 (Loss-scale classification).** Let $q_*$ be the unique root in $(0,1)$ of
+
+$$
+4(1-q_*)=(1+q_*)(1+q_*^2)^2,
+\tag{124.1}
+$$
+
+the unperturbed threshold of the main volume Theorem 28.4. There is a second unique $q_{\rm all}\in(q_*,1)$ satisfying
+
+$$
+q_{\rm all}^2+3-\frac4{1+q_{\rm all}}=\sqrt{1-q_{\rm all}^4}.
+\tag{124.2}
+$$
+
+For $q\ge q_*$ define
+
+$$
+x_* =\frac{d(2-d)}{2d-4(1-h)}.
+\tag{124.3}
+$$
+
+Its denominator is positive, and (122.3) is exactly $x_\nu(u)\ge x_*$. For $q<q_*$ no finite $\nu$ attains the limiting floor; for $q=q_*$ only $\nu=0$ does; for $q_*<q<q_{\rm all}$ attainment is precisely $0\le\nu\le\nu_*$, where the unique positive solution is $x_{\nu_*}(u)=x_*$ evaluated by (122.5); for $q\ge q_{\rm all}$ every finite $\nu$ attains it. These are thresholds in the prescribed ordinary loss through $q=e^{-\lambda/2}$.
+
+*Proof.* The inequality $f(x)\le d$ first requires $x\ge1-d$; squaring its nonnegative right side then gives
+
+$$
+[2d-4(1-h)]x\ge d(2-d).
+\tag{124.4}
+$$
+
+For $q\ge q_*$, Theorem 28.4 gives $d\ge2\sqrt{1-h}>2(1-h)$, so the coefficient is positive. Also (124.3) gives $x_*\ge1-d/2\ge1-d$, so no further condition is lost. At $q=q_*$, $x_*=1$. The unique root in (124.1) follows because its left side strictly decreases from four to zero and its right side strictly increases from one to eight.
+
+Since $d>v$, squaring $f(u)\le d$ is valid and gives $q\ge u^2+dv/2$. Substitute $u=(1+q^2)/2$, $v=(1-q^2)/2$ and factor $1-q>0$ to obtain
+
+$$
+f(u)\le d\quad\Longleftrightarrow\quad
+q^2+3-\frac4{1+q}\ge\sqrt{1-q^4}.
+\tag{124.5}
+$$
+
+The left side strictly increases from $-1$ to $2$ on $[0,1]$, while the right side strictly decreases from one to zero. There is exactly one crossing. At $q=q_*$, $u<1$ and strict decrease of $f$ give $f(u)>f(1)=d$, so the crossing is strictly above $q_*$. Theorem 123.1 completes the classification. $\square$
+

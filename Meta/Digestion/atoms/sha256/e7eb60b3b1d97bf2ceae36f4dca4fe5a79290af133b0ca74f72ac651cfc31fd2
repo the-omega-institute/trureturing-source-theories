@@ -1,0 +1,7 @@
+**Theorem 123.1 (Continuity, strictness and all boundary cases).** At fixed $\lambda\in(0,\infty)$, $x_\nu(u)$ is continuous and strictly decreasing on $[0,\infty)$, with $x_0(u)=1$ and $x_\nu(u)\to u$ as $\nu\to\infty$. Consequently $f(x_\nu(u))$ strictly increases from $f(1)=2\sqrt{1-h}$ to $f(u)$, and the limiting pair floor is attained as follows:
+
+- If $d<f(1)$, no $\nu\ge0$ attains it.
+- If $d=f(1)$, only $\nu=0$ attains it.
+- If $f(1)<d<f(u)$, a unique finite positive $\nu_*$ solves $f(x_{\nu_*}(u))=d$, and attainment holds exactly for $0\le\nu\le\nu_*$.
+- If $d\ge f(u)$, every finite $\nu\ge0$ attains it.
+

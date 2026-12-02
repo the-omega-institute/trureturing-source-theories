@@ -1,0 +1,42 @@
+## 121. Positive-support-opening limit of the physical ternary Petz experiment
+
+This append continues §120 and extends the three-label experiment of the main volume, Theorem 28.4, from $N(1-b)\to0$ to $N(1-b)\to\nu$ with fixed finite $\nu\ge0$. The source label and the two ordinary recoveries use the same physical encoder. The recoveries use two different, flag-swapped references. All deficiencies below use the full trace norm.
+
+Let $E=\mathbb C^2$ be the flag with basis $|j\rangle$, $j\in\{+1,-1\}$, let $R=\mathbb C^2$ carry Pauli matrices $X,Z$, and fix $T=\operatorname{Tr}_E$. For $0<a,b<1$, $c=\sqrt{1-a^2}$, and recovery label $s\in\{+1,-1\}$, the actual inputs and recovered outputs are
+
+$$
+\begin{aligned}
+\rho&=\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+bX}{4},\\
+\sigma^{(s)}&=\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+sj aZ}{4},
+& T\sigma^{(s)}&=I/2,\\
+Y^{(s)}&=\mathcal R_{\sigma^{(s)},T}(T\rho)
+ =\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+cbX+sj aZ}{4},\\
+T\rho&=(I+bX)/2,
+& TY^{(+)}&=TY^{(-)}=(I+cbX)/2.
+\end{aligned}
+\tag{121.1}
+$$
+
+Here $\mathcal R_{\sigma,T}(A)=\sqrt\sigma\,(I_E\otimes (T\sigma)^{-1/2}A(T\sigma)^{-1/2})\sqrt\sigma$. Each flag has probability $1/2$. The inputs to the partial trace are precisely $\rho,\sigma^{(+)},\sigma^{(-)}$; the ternary reconstruction targets are $\rho,Y^{(+)},Y^{(-)}$. In Stinespring notation the encoder has the identity isometry from the input $E\otimes R$ to environment $E$ and output $R$, followed by tracing that same $E$. Thus (121.1) does not replace an input by an arbitrary density in a larger dilation. More generally a dilation of another encoder represents this experiment only when its actual input source and references have these exact isometric images. The references and all three targets here are faithful. Direct evaluation, as in the main volume §28, gives the same prescribed-reference loss for both recoveries:
+
+$$
+\Delta=D(\rho\Vert\sigma^{(s)})-D(T\rho\Vert T\sigma^{(s)})=-\log c.
+\tag{121.2}
+$$
+
+Take $N$ copies with one common label $i\in\{0,+,-\}$, where $A_{N,0}=\rho^{\otimes N}$ and $A_{N,\pm}=(Y^{(\pm)})^{\otimes N}$. Their retained states are $B_{N,i}=T^{\otimes N}(A_{N,i})$. Along faithful sequences assume
+
+$$
+N\Delta\longrightarrow\lambda\in(0,\infty),\qquad
+N(1-b)\longrightarrow\nu\in[0,\infty).
+\tag{121.3}
+$$
+
+For each comparison $\lambda,\nu$ are fixed and known; the channel constructions can depend on them and on the known sequence, but never on the label. Set
+
+$$
+q=e^{-\lambda/2},\quad t=q^2,\quad u=(1+t)/2,\quad v=(1-t)/2,\quad
+h=q/u,\quad d=2\sqrt{uv}=\sqrt{1-q^4}.
+\tag{121.4}
+$$
+

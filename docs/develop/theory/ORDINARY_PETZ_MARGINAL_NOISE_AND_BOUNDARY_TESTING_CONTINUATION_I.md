@@ -4348,3 +4348,263 @@ The two concise final proofs and both independent reviews are preserved as compa
 The unrestricted assertion $C(2)=6$ in Open Problem 8.1 remains open over all supported finite-dimensional CPTP data with rank-two retained reference and positive true loss. These are sufficient exclusion criteria in the nearly aligned scaling $p_t/t^2\to\kappa>0$, $q_t/t^2\to\lambda>0$. They allow growing environments and arbitrary collapse rates under their respective witness conditions. They do not establish the existence of either witness, or of a suitable bounded-output compression, for every possible sequence of scores above $6+\delta$. Simultaneous bright and rare collapse outside these conditions, other scaling regimes and general finite loss remain within the full open problem. The direct-sum counterexample of Proposition 113.1 still prevents deleting all bright-witness requirements. No Lean formalization or freezing is asserted. [Open Problem 8.1, immutable source](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
 
 ## 追加锚（本行以下为增补区）
+
+## 121. Positive-support-opening limit of the physical ternary Petz experiment
+
+This append continues §120 and extends the three-label experiment of the main volume, Theorem 28.4, from $N(1-b)\to0$ to $N(1-b)\to\nu$ with fixed finite $\nu\ge0$. The source label and the two ordinary recoveries use the same physical encoder. The recoveries use two different, flag-swapped references. All deficiencies below use the full trace norm.
+
+Let $E=\mathbb C^2$ be the flag with basis $|j\rangle$, $j\in\{+1,-1\}$, let $R=\mathbb C^2$ carry Pauli matrices $X,Z$, and fix $T=\operatorname{Tr}_E$. For $0<a,b<1$, $c=\sqrt{1-a^2}$, and recovery label $s\in\{+1,-1\}$, the actual inputs and recovered outputs are
+
+$$
+\begin{aligned}
+\rho&=\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+bX}{4},\\
+\sigma^{(s)}&=\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+sj aZ}{4},
+& T\sigma^{(s)}&=I/2,\\
+Y^{(s)}&=\mathcal R_{\sigma^{(s)},T}(T\rho)
+ =\sum_{j=\pm1}|j\rangle\langle j|\otimes\frac{I+cbX+sj aZ}{4},\\
+T\rho&=(I+bX)/2,
+& TY^{(+)}&=TY^{(-)}=(I+cbX)/2.
+\end{aligned}
+\tag{121.1}
+$$
+
+Here $\mathcal R_{\sigma,T}(A)=\sqrt\sigma\,(I_E\otimes (T\sigma)^{-1/2}A(T\sigma)^{-1/2})\sqrt\sigma$. Each flag has probability $1/2$. The inputs to the partial trace are precisely $\rho,\sigma^{(+)},\sigma^{(-)}$; the ternary reconstruction targets are $\rho,Y^{(+)},Y^{(-)}$. In Stinespring notation the encoder has the identity isometry from the input $E\otimes R$ to environment $E$ and output $R$, followed by tracing that same $E$. Thus (121.1) does not replace an input by an arbitrary density in a larger dilation. More generally a dilation of another encoder represents this experiment only when its actual input source and references have these exact isometric images. The references and all three targets here are faithful. Direct evaluation, as in the main volume §28, gives the same prescribed-reference loss for both recoveries:
+
+$$
+\Delta=D(\rho\Vert\sigma^{(s)})-D(T\rho\Vert T\sigma^{(s)})=-\log c.
+\tag{121.2}
+$$
+
+Take $N$ copies with one common label $i\in\{0,+,-\}$, where $A_{N,0}=\rho^{\otimes N}$ and $A_{N,\pm}=(Y^{(\pm)})^{\otimes N}$. Their retained states are $B_{N,i}=T^{\otimes N}(A_{N,i})$. Along faithful sequences assume
+
+$$
+N\Delta\longrightarrow\lambda\in(0,\infty),\qquad
+N(1-b)\longrightarrow\nu\in[0,\infty).
+\tag{121.3}
+$$
+
+For each comparison $\lambda,\nu$ are fixed and known; the channel constructions can depend on them and on the known sequence, but never on the label. Set
+
+$$
+q=e^{-\lambda/2},\quad t=q^2,\quad u=(1+t)/2,\quad v=(1-t)/2,\quad
+h=q/u,\quad d=2\sqrt{uv}=\sqrt{1-q^4}.
+\tag{121.4}
+$$
+
+**Theorem 121.1 (Two-way joint and retained limits).** In an orthonormal triple $E,F,O$, the joint limiting experiment has pure vectors
+
+$$
+P=\sqrt h\,E+\sqrt{1-h}\,F,\qquad Q_\pm=\sqrt u\,E\pm\sqrt v\,O.
+\tag{121.5}
+$$
+
+Write $\Pi_z=|z\rangle\langle z|$ for a unit vector $z$. The retained limiting experiment is the count register $\mathbb N_0$ with laws
+
+$$
+p_0=\operatorname{Poi}(\nu/2),\qquad
+p_+=p_-=p_1=\operatorname{Poi}((\nu+\lambda)/2).
+\tag{121.6}
+$$
+
+There are label-independent CPTP channels in both directions between the physical joint experiment and $(\Pi_P,\Pi_{Q_+},\Pi_{Q_-})$, and between the retained experiment and (121.6), whose maximum full trace-norm errors over the three labels tend to zero. This is a comparison at fixed $\lambda,\nu$, not a universal simulator with unknown nuisance parameters.
+
+*Proof.* The common unitary $U=|+1\rangle\langle+1|\otimes I+|-1\rangle\langle-1|\otimes X$ fixes $\rho$ and makes $UY^{(s)}U^*$ the product of a fair flag and $(I+cbX+saZ)/2$. Discarding and independently reinserting the fair flags are exact channels. Put
+
+$$
+r=\sqrt{1-c^2(1-b^2)},\qquad
+\cos\theta=cb/r,\qquad \sin\theta=a/r.
+$$
+
+The source qubit has length $b$ and direction $X$, while the recovered qubits have length $r$ and directions at angles $\pm\theta$ from $X$. Replace $r$ by $b$ while keeping these directions. The tensor-power trace-norm cost is at most $N(r-b)$, and
+
+$$
+r-b=\frac{a^2(1-b^2)}{r+b}=O(N^{-2}),\qquad N\theta^2\longrightarrow2\lambda.
+\tag{121.7}
+$$
+
+Only after this replacement do the three spectra, and hence the three spin laws, agree exactly. Write $m=(1-b)/2$. In the total-spin decomposition put $J=N/2-L$. For a diagonal qubit tensor power, the conditional spin state has magnetic weights proportional to $(m/(1-m))^k$, $0\le k\le2J$, with maximally mixed multiplicity. This follows by evaluating the product eigenvalue at a fixed total magnetic component; the operator is scalar on each multiplicity space. The conditional weight away from the highest-weight vector is at most $m/(1-m)$, uniformly in $J$. Replacing each conditional state by the corresponding rotated highest-weight projector costs at most $2m/(1-m)$ in full trace norm after averaging over the common spin law.
+
+This law is tight in $L$. Measuring magnetization together with $J$, the number $K$ of spins down obeys $K\ge L$ and $\mathbb E K=Nm$. Consequently $\Pr(L>M)\le Nm/(M+1)$. In a bounded set of $L$ the highest-weight vectors identify with pure symmetric products of $n=N-2L$ qubits. Choose their phases on a common real meridian. If $q_L$ is the source-to-recovery squared overlap and $t_L$ the recovery-to-recovery inner product, then
+
+$$
+q_L=(\cos(\theta/2))^{2n}\longrightarrow q,\qquad
+t_L=(\cos\theta)^n\longrightarrow t,
+\tag{121.8}
+$$
+
+uniformly on that bounded set. Normalize the sum and difference of the recovered vectors to obtain $E_L,O_L$, and normalize the remaining component of the source to obtain $F_L$. Its squared $E_L$ coordinate is $h_L=q_L/((1+t_L)/2)$. Since $0<q<1$ and $u-q=(1-q)^2/2>0$, the limiting span is three-dimensional, and the three coordinate vectors converge to (121.5).
+
+For the forward channel, measure $J$, discard multiplicity, compress onto the common span of the three highest-weight vectors and map $E_L,F_L,O_L$ to $E,F,O$; on its orthogonal complement prepare a fixed state. For the reverse channel, sample $J$ from the common spin law, use the inverse isometry into that block, restore maximally mixed multiplicity, undo the Schur basis, restore fair flags and undo $U^{\otimes N}$. In exceptional small-spin blocks use a fixed state. Each map is CPTP and label-independent. First bound the tail in $L$, then use uniform convergence on the remaining finite set and (121.7) to make both approximation errors vanish. The spin/highest-weight mechanism is that of the main volume §17; its original central label has a different radial law, so the common law needed here is established by (121.7), rather than inferred directly from that earlier theorem.
+
+For retained data, measure in the $X$ basis. The two minus probabilities are $m$ and $m'=(1-cb)/2$, with $Nm\to\nu/2$ and $Nm'\to(\nu+\lambda)/2$. The count is an exact sufficient statistic: conditional on the count, both ordered string laws are uniform, and that uniform preparation is a reverse channel. Each binomial law converges in total variation to its Poisson law by pointwise convergence on finite sets and tightness. Identify counts $0,\ldots,N$ in both registers and send larger Poisson counts to zero for the reverse encoding. The discarded Poisson tail vanishes. Dephasing is exact on these commuting retained states, and the two-way classical channels also give the asserted full trace-norm approximation. $\square$
+
+**Corollary 121.2 (Strict binary decision gap).** Uniformly over prior $\pi\in[0,1]$ on the source against either recovery, the limiting joint and retained Bayes risks are
+
+$$
+e_{\rm joint}(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)q}}2,\qquad
+e_{\rm ret}(\pi)=\sum_{k\ge0}\min\{\pi p_0(k),(1-\pi)p_1(k)\}.
+\tag{121.9}
+$$
+
+For every finite $\nu$ and $0<\pi<1$, $e_{\rm ret}(\pi)>e_{\rm joint}(\pi)$.
+
+*Proof.* The two-way approximation bounds apply to every test uniformly in the prior. The joint overlap squared is $q$, giving the pure-state Helstrom formula; the retained formula is the classical minimum. Adding an independent $\operatorname{Poi}(\nu/2)$ count to the $\nu=0$ laws produces (121.6), so the retained risk cannot decrease with $\nu$. At $\nu=0$ it is $\min\{\pi,(1-\pi)q\}$, strictly greater than the joint expression for every interior prior by the main volume Theorem 28.1 (or its two-dimensional Helstrom calculation). $\square$
+
+## 122. Exact Poisson criterion for attaining the largest pairwise floor
+
+Define the finite physical reverse deficiency and the limiting preparation problem by
+
+$$
+\begin{aligned}
+\delta_N&=\inf_{\mathcal R\ {\rm CPTP}}\max_{i\in\{0,+,-\}}
+ \|\mathcal R(B_{N,i})-A_{N,i}\|_1,\\
+\delta_3(\lambda,\nu)&=\inf_{(A_k)_{k\ge0}}\max\left\{
+ \left\|\sum_kp_0(k)A_k-\Pi_P\right\|_1,
+ \left\|\sum_kp_1(k)A_k-\Pi_{Q_+}\right\|_1,
+ \left\|\sum_kp_1(k)A_k-\Pi_{Q_-}\right\|_1\right\},
+\end{aligned}
+\tag{122.1}
+$$
+
+where each $A_k$ is a density matrix. The count law is classical, so every decoder is exactly such a preparation family on its diagonal inputs. Put
+
+$$
+\begin{aligned}
+f(x)&=1-x+\sqrt{(1+x)^2-4hx},\qquad 0\le x\le1,\\
+x_\nu(u)&=\max\left\{\sum_kp_0(k)f_k:
+       0\le f_k\le1,\quad \sum_kp_1(k)f_k=u\right\}.
+\end{aligned}
+\tag{122.2}
+$$
+
+**Theorem 122.1 (Attained limiting criterion).** The infimum in (122.1) is attained, $\delta_N\to\delta_3(\lambda,\nu)$, and the largest reverse deficiency of its two-label restrictions is $d$. Precisely,
+
+$$
+\delta_3(\lambda,\nu)=d
+ \quad\Longleftrightarrow\quad f(x_\nu(u))\le d.
+\tag{122.3}
+$$
+
+If the inequality fails, $\delta_3(\lambda,\nu)>d$. The claim is exact attainment in the limiting experiment; it does not assert exact finite-$N$ attainment of a physical pair floor.
+
+*Proof.* Compose a limiting decoder with the retained forward and joint reverse channels of Theorem 121.1. Contractivity and the triangle inequality bound its physical error by its limiting error plus the two approximation errors. Conversely compose a physical decoder with the retained reverse and joint forward channels. Taking infima in both directions proves convergence of deficiencies.
+
+Compressing output onto $\operatorname{span}\{E,F,O\}$ and filling the complement with a fixed state there fixes all targets and cannot increase any error. The density matrices on this span form a compact space. For a sequence of preparation families, take a diagonal subsequence converging at each $k$. Both Poisson tails vanish uniformly in the preparations, so both decoded mixtures converge in trace norm. The objective is continuous along that subsequence, proving attainment. The same argument for scalar tests proves the maximum in (122.2) exists.
+
+The two recovered targets have identical retained laws and full separation $2d$. Thus any common decoded state has maximum error at least $d$, and their midpoint
+
+$$
+W=u\Pi_E+v\Pi_O
+\tag{122.4}
+$$
+
+attains that pair floor. For a source–recovery restriction, ignoring the count and preparing the midpoint of those two pure targets gives error $\sqrt{1-q}<d$, because $q^4<q$. Hence $d$ is the largest pairwise deficiency.
+
+The midpoint rigidity is the one proved in the main volume Theorem 28.4. For completeness, let $K=|E\rangle\langle O|+|O\rangle\langle E|$, zero on $F$. Its expectations on the recovered targets are $+d,-d$. If a state $W'$ is within $d$ of both, the two norm tests force $\operatorname{Tr}KW'=0$ and saturation for both signed contrasts. For a saturated Hermitian contrast $H=H_+-H_-$ the nonnegative quantities $\operatorname{Tr}((I-K)H_+)$ and $\operatorname{Tr}((I+K)H_-)$ sum to zero. Thus its positive and negative parts are supported in the corresponding $\pm1$ eigenspaces of $K$. The contrasts, and therefore $W'$, are supported on $E,O$. In that qubit, trace distance is Bloch-vector Euclidean distance. The two radius-$d$ balls are tangent at (122.4), so $W'=W$.
+
+Since $p_1(k)>0$ for every $k$, positivity and $\sum_kp_1(k)A_k=W$ force every preparation into $\operatorname{span}\{E,O\}$. Average the decoder under the unitary fixing $E,F$ and reversing the sign of $O$. It fixes the source target and exchanges the recovery targets, so convexity cannot increase the maximum error. We may therefore take
+
+$$
+A_k=f_k\Pi_E+(1-f_k)\Pi_O,\qquad 0\le f_k\le1.
+$$
+
+The recovered mixture is $W$ exactly when the constraint in (122.2) holds. The source mixture is $x\Pi_E+(1-x)\Pi_O$ with $x=\sum_kp_0(k)f_k$. Its difference from $\Pi_P$ has odd eigenvalue $1-x$ and an $E,F$ block of trace $x-1$ and determinant $-x(1-h)$, giving exactly $f(x)$. Also $0<h<1$ and
+
+$$
+f'(x)=-1+\frac{1+x-2h}{\sqrt{(1+x)^2-4hx}}<0,
+$$
+
+because the radicand minus $(1+x-2h)^2$ is $4h(1-h)>0$. Thus the least source error compatible with both recovered errors at most $d$ is $f(x_\nu(u))$. A maximizing test supplies the attaining decoder whenever (122.3) holds. Conversely rigidity forces that inequality. Attainment of (122.1) makes its failure strict excess over $d$. The two-way channels lift the construction to asymptotically attaining physical decoders. $\square$
+
+**Proposition 122.2 (Exact lower-tail randomization).** For $\nu>0$, choose an integer $k\ge0$ with $P_1(K<k)\le u\le P_1(K\le k)$ for $P_1=\operatorname{Poi}((\nu+\lambda)/2)$. A maximizing test in (122.2) is
+
+$$
+f_l=1\ (l<k),\quad f_l=0\ (l>k),\quad
+f_k=\frac{u-P_1(K<k)}{p_1(k)}.
+\tag{122.5}
+$$
+
+At $\nu=0$, $x_0(u)=1$.
+
+*Proof.* The likelihood ratio
+
+$$
+\frac{p_0(k)}{p_1(k)}=e^{\lambda/2}
+ \left(\frac{\nu}{\nu+\lambda}\right)^k
+$$
+
+strictly decreases. Exchanging level from a larger count to a smaller one strictly increases the objective until the lower-tail rule is reached; equivalently subtract the cutoff likelihood times the level constraint to prove its optimality. At $\nu=0$, $p_0=\delta_0$, $p_1(0)=q<u$; setting $f_0=1$ and using the remaining level on positive counts is feasible. $\square$
+
+## 123. Strict support-opening transition at fixed loss scale
+
+**Theorem 123.1 (Continuity, strictness and all boundary cases).** At fixed $\lambda\in(0,\infty)$, $x_\nu(u)$ is continuous and strictly decreasing on $[0,\infty)$, with $x_0(u)=1$ and $x_\nu(u)\to u$ as $\nu\to\infty$. Consequently $f(x_\nu(u))$ strictly increases from $f(1)=2\sqrt{1-h}$ to $f(u)$, and the limiting pair floor is attained as follows:
+
+- If $d<f(1)$, no $\nu\ge0$ attains it.
+- If $d=f(1)$, only $\nu=0$ attains it.
+- If $f(1)<d<f(u)$, a unique finite positive $\nu_*$ solves $f(x_{\nu_*}(u))=d$, and attainment holds exactly for $0\le\nu\le\nu_*$.
+- If $d\ge f(u)$, every finite $\nu\ge0$ attains it.
+
+*Proof.* Increasing $\nu$ adds independent Poisson noise to both laws, so it cannot increase the constrained testing maximum. For any $\nu>0$, $p_0$ has full support. An objective value one would force every $f_k=1$, contrary to the level $u<1$, proving strict decrease from zero. For $0<\nu_1<\nu_2$, pull back an optimal lower-tail test at $\nu_2$ through the added Poisson noise. It has finite cutoff, so the pulled-back value at count zero is strictly less than one. Every optimizer at $\nu_1$ must instead have $f_0=1$, by strict likelihood ordering and $u>q\ge p_{1,\nu_1}(0)$. Thus equality of the two optimal objectives is impossible.
+
+The Poisson laws vary continuously in total variation. A test whose level has changed from $u$ to $u+\eta$ can be rescaled towards zero, or mixed with the constant test one when $\eta<0$, to restore level $u$. For small $\eta$ the objective changes by at most $|\eta|/\min(u,1-u)$. Apply this in both directions to optimal tests to obtain continuity, including at zero. Finally their Hellinger affinity is
+
+$$
+\sum_k\sqrt{p_0(k)p_1(k)}
+ =\exp\left[-\frac12\left(\sqrt{(\nu+\lambda)/2}-\sqrt{\nu/2}\right)^2\right]\longrightarrow1.
+$$
+
+Hence their total variation tends to zero, so every level-$u$ objective tends to $u$. Strict monotonicity of $f$ and Theorem 122.1 now give all four cases, including equality boundaries. The parameter limit $\nu\to\infty$ here is taken after the fixed-$\nu$ experiment limit; this does not establish a simultaneous physical unbounded-$\nu$ limit. $\square$
+
+## 124. Two exact thresholds in the original loss parameter
+
+**Proposition 124.1 (Loss-scale classification).** Let $q_*$ be the unique root in $(0,1)$ of
+
+$$
+4(1-q_*)=(1+q_*)(1+q_*^2)^2,
+\tag{124.1}
+$$
+
+the unperturbed threshold of the main volume Theorem 28.4. There is a second unique $q_{\rm all}\in(q_*,1)$ satisfying
+
+$$
+q_{\rm all}^2+3-\frac4{1+q_{\rm all}}=\sqrt{1-q_{\rm all}^4}.
+\tag{124.2}
+$$
+
+For $q\ge q_*$ define
+
+$$
+x_* =\frac{d(2-d)}{2d-4(1-h)}.
+\tag{124.3}
+$$
+
+Its denominator is positive, and (122.3) is exactly $x_\nu(u)\ge x_*$. For $q<q_*$ no finite $\nu$ attains the limiting floor; for $q=q_*$ only $\nu=0$ does; for $q_*<q<q_{\rm all}$ attainment is precisely $0\le\nu\le\nu_*$, where the unique positive solution is $x_{\nu_*}(u)=x_*$ evaluated by (122.5); for $q\ge q_{\rm all}$ every finite $\nu$ attains it. These are thresholds in the prescribed ordinary loss through $q=e^{-\lambda/2}$.
+
+*Proof.* The inequality $f(x)\le d$ first requires $x\ge1-d$; squaring its nonnegative right side then gives
+
+$$
+[2d-4(1-h)]x\ge d(2-d).
+\tag{124.4}
+$$
+
+For $q\ge q_*$, Theorem 28.4 gives $d\ge2\sqrt{1-h}>2(1-h)$, so the coefficient is positive. Also (124.3) gives $x_*\ge1-d/2\ge1-d$, so no further condition is lost. At $q=q_*$, $x_*=1$. The unique root in (124.1) follows because its left side strictly decreases from four to zero and its right side strictly increases from one to eight.
+
+Since $d>v$, squaring $f(u)\le d$ is valid and gives $q\ge u^2+dv/2$. Substitute $u=(1+q^2)/2$, $v=(1-q^2)/2$ and factor $1-q>0$ to obtain
+
+$$
+f(u)\le d\quad\Longleftrightarrow\quad
+q^2+3-\frac4{1+q}\ge\sqrt{1-q^4}.
+\tag{124.5}
+$$
+
+The left side strictly increases from $-1$ to $2$ on $[0,1]$, while the right side strictly decreases from one to zero. There is exactly one crossing. At $q=q_*$, $u<1$ and strict decrease of $f$ give $f(u)>f(1)=d$, so the crossing is strictly above $q_*$. Theorem 123.1 completes the classification. $\square$
+
+## 125. Sources, independent review and remaining ternary scope
+
+The repo-derived ordinary proof is *Exact collective experiment and ternary recovery threshold when the support opens* (2 December 2026), preserved byte for byte as [proof.txt](../petz-ternary-poisson-support-next/proof.txt), SHA-256 `bf661bbcdd1ef0e4dd2c7a6c7352864239d4c8c476bb120b825bd35a52c63575`. The supplied independent read-only mathematical review is [audit.txt](../petz-ternary-poisson-support-next/audit.txt), SHA-256 `529b607e4de77196d3d9baf0f977c0990bbfac1c80cc722037a8695cc2bcdd12`. It approves the two-way quantum and count comparisons, rigidity, exact criterion and strict transition, and requests the fixed-parameter and limiting-attainment qualifications used here. It also reports separate finite linear-program checks and a numerical threshold at $\lambda=1.2$; those reports are review provenance, not additional formal verification. The exact algebraic loss-threshold supplement is preserved as [threshold-in-loss.txt](../petz-ternary-poisson-support-next/threshold-in-loss.txt), SHA-256 `95a8fce85829b2e429ec2b8343c4bdd6a19d8f945746348e35536e5b415b3019`; its calculation is proved explicitly in §124 and is not represented as independently reviewed by the earlier audit.
+
+The pinned predecessor is *Ordinary Petz recovery under marginal-preserving noise and boundary testing*, Theory commit `d38506c66bd9024c652d56d80fed87c0929cc068`: [Theorem 28.4, actual three-label experiment and pure-endpoint threshold](https://github.com/the-omega-institute/trureturing-source-theories/blob/d38506c66bd9024c652d56d80fed87c0929cc068/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#L3839) and [§17, spin/highest-weight mechanism](https://github.com/the-omega-institute/trureturing-source-theories/blob/d38506c66bd9024c652d56d80fed87c0929cc068/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#L1883). Its §28 records the original proof and independent review attribution, which remain unchanged. The present extension establishes the positive-$\nu$ retained count experiment, its exact Poisson criterion and the strict transition; the $\nu=0$ threshold belongs to Theorem 28.4. The direct reference calculation uses ordinary Petz recovery, and the binary risk formula uses Holevo–Helstrom as cited there.
+
+This is a mathematical source publication. Lean formalization and freezing remain outstanding. Exact finite-$N$ physical floor attainment, the optimal ternary value above $d$, a simulator uniform over unknown $\lambda,\nu$, and a simultaneous physical unbounded-$\nu$ limit are not established. The unrestricted ordinary finite-loss assertion $C(2)=6$ remains open. No endpoint-rate assertions are included in this append.
+
+## 追加锚（本行以下为增补区）

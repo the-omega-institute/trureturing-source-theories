@@ -1,0 +1,39 @@
+**Theorem 122.1 (Attained limiting criterion).** The infimum in (122.1) is attained, $\delta_N\to\delta_3(\lambda,\nu)$, and the largest reverse deficiency of its two-label restrictions is $d$. Precisely,
+
+$$
+\delta_3(\lambda,\nu)=d
+ \quad\Longleftrightarrow\quad f(x_\nu(u))\le d.
+\tag{122.3}
+$$
+
+If the inequality fails, $\delta_3(\lambda,\nu)>d$. The claim is exact attainment in the limiting experiment; it does not assert exact finite-$N$ attainment of a physical pair floor.
+
+*Proof.* Compose a limiting decoder with the retained forward and joint reverse channels of Theorem 121.1. Contractivity and the triangle inequality bound its physical error by its limiting error plus the two approximation errors. Conversely compose a physical decoder with the retained reverse and joint forward channels. Taking infima in both directions proves convergence of deficiencies.
+
+Compressing output onto $\operatorname{span}\{E,F,O\}$ and filling the complement with a fixed state there fixes all targets and cannot increase any error. The density matrices on this span form a compact space. For a sequence of preparation families, take a diagonal subsequence converging at each $k$. Both Poisson tails vanish uniformly in the preparations, so both decoded mixtures converge in trace norm. The objective is continuous along that subsequence, proving attainment. The same argument for scalar tests proves the maximum in (122.2) exists.
+
+The two recovered targets have identical retained laws and full separation $2d$. Thus any common decoded state has maximum error at least $d$, and their midpoint
+
+$$
+W=u\Pi_E+v\Pi_O
+\tag{122.4}
+$$
+
+attains that pair floor. For a source–recovery restriction, ignoring the count and preparing the midpoint of those two pure targets gives error $\sqrt{1-q}<d$, because $q^4<q$. Hence $d$ is the largest pairwise deficiency.
+
+The midpoint rigidity is the one proved in the main volume Theorem 28.4. For completeness, let $K=|E\rangle\langle O|+|O\rangle\langle E|$, zero on $F$. Its expectations on the recovered targets are $+d,-d$. If a state $W'$ is within $d$ of both, the two norm tests force $\operatorname{Tr}KW'=0$ and saturation for both signed contrasts. For a saturated Hermitian contrast $H=H_+-H_-$ the nonnegative quantities $\operatorname{Tr}((I-K)H_+)$ and $\operatorname{Tr}((I+K)H_-)$ sum to zero. Thus its positive and negative parts are supported in the corresponding $\pm1$ eigenspaces of $K$. The contrasts, and therefore $W'$, are supported on $E,O$. In that qubit, trace distance is Bloch-vector Euclidean distance. The two radius-$d$ balls are tangent at (122.4), so $W'=W$.
+
+Since $p_1(k)>0$ for every $k$, positivity and $\sum_kp_1(k)A_k=W$ force every preparation into $\operatorname{span}\{E,O\}$. Average the decoder under the unitary fixing $E,F$ and reversing the sign of $O$. It fixes the source target and exchanges the recovery targets, so convexity cannot increase the maximum error. We may therefore take
+
+$$
+A_k=f_k\Pi_E+(1-f_k)\Pi_O,\qquad 0\le f_k\le1.
+$$
+
+The recovered mixture is $W$ exactly when the constraint in (122.2) holds. The source mixture is $x\Pi_E+(1-x)\Pi_O$ with $x=\sum_kp_0(k)f_k$. Its difference from $\Pi_P$ has odd eigenvalue $1-x$ and an $E,F$ block of trace $x-1$ and determinant $-x(1-h)$, giving exactly $f(x)$. Also $0<h<1$ and
+
+$$
+f'(x)=-1+\frac{1+x-2h}{\sqrt{(1+x)^2-4hx}}<0,
+$$
+
+because the radicand minus $(1+x-2h)^2$ is $4h(1-h)>0$. Thus the least source error compatible with both recovered errors at most $d$ is $f(x_\nu(u))$. A maximizing test supplies the attaining decoder whenever (122.3) holds. Conversely rigidity forces that inequality. Attainment of (122.1) makes its failure strict excess over $d$. The two-way channels lift the construction to asymptotically attaining physical decoders. $\square$
+

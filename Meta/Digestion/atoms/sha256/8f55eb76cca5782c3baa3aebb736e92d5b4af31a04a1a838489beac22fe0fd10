@@ -1,0 +1,12 @@
+**Corollary 121.2 (Strict binary decision gap).** Uniformly over prior $\pi\in[0,1]$ on the source against either recovery, the limiting joint and retained Bayes risks are
+
+$$
+e_{\rm joint}(\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)q}}2,\qquad
+e_{\rm ret}(\pi)=\sum_{k\ge0}\min\{\pi p_0(k),(1-\pi)p_1(k)\}.
+\tag{121.9}
+$$
+
+For every finite $\nu$ and $0<\pi<1$, $e_{\rm ret}(\pi)>e_{\rm joint}(\pi)$.
+
+*Proof.* The two-way approximation bounds apply to every test uniformly in the prior. The joint overlap squared is $q$, giving the pure-state Helstrom formula; the retained formula is the classical minimum. Adding an independent $\operatorname{Poi}(\nu/2)$ count to the $\nu=0$ laws produces (121.6), so the retained risk cannot decrease with $\nu$. At $\nu=0$ it is $\min\{\pi,(1-\pi)q\}$, strictly greater than the joint expression for every interior prior by the main volume Theorem 28.1 (or its two-dimensional Helstrom calculation). $\square$
+
