@@ -1,0 +1,722 @@
+Independent audit and extensions: physical hybrid edge-MPS local experiment
+3 December 2026 (Asia/Singapore)
+
+Verdict. The frozen input's compact-local minimax theorem, including its
+wide-enough-angle condition, is correct as an ordinary mathematical proof.
+No mathematical fault was found in that theorem. Below are independent
+derivations, an exact variational characterization and stricter bounds for
+narrow angle intervals, and an exact global-unknown-frame LOCAL-contrast
+limit. These results do not settle the original fixed-positive-contrast
+continuum exponent. Nothing here is a new Lean/kernel verification.
+
+0. Frozen objects, authorization, and risk convention
+
+The audited input is input-proof.frozen.txt, copied byte-for-byte from
+../next-mps-local-hybrid-gaussian-20261203/proof.txt before analysis:
+SHA-256 2ee1bff9a5c1c8be1d2066f6be53e17936559c5b8a83e267d3146658eecb562b.
+
+The main repository was read through explicit objects at commit
+a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388, root tree
+d157fdb5bc6f5d73191c6bd57d99c5fd1fea3350. Its live HEAD when first observed
+was 3176857fe8d59b9cc0fbe70e7e76aa250a04cd8c; that HEAD was not used as the
+mathematical source revision and was not changed. Every read-only Git
+invocation set GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0.
+
+The input's abbreviated theory pin resolves in the existing theory repo to
+f5de4a574ca8dfba86c7a0c50278a23d3d891e58. Its exact file is
+docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md, saved as
+source-stationary-edge-theory.frozen.txt, SHA-256
+4d0fda61417a924e68030717cf9a7d298d9ff573178cea4dd947a77d2ff53690.
+We checked its physical model in section 1 and its sections 22--25. The
+older frozen append supplied through the mixture-denominator directory has
+SHA-256 cf3695546cb2dea7a90e51c7609af5416c4cec569417f68e27fc4c6d7859531b.
+Its differences from the pinned theory's section 22 onward are an initial
+blank line and heading-label capitalization/wording, not mathematical
+changes; the complete diff is retained. The separate mixture proof was
+frozen with SHA-256
+3f4338998f810cec9dceeca7ca728c0d3e2250f4ae44540ce51f0d3e47c34a22.
+
+pins.json, theory-pin.json, source-pins.json, bounded-search.json and
+literature-pins.json give exact source addresses and byte hashes. In the
+main revision, Mathlib is pinned to
+56a005855ea17e0b0958f73ec801ae140b0a1679 and OmegaMath to
+c64650600c048fead65474535c97ea3586d63c28. No compilation was performed.
+
+We use precisely the theory's maximum conditional-error risk. If D is the
+effect deciding null, set
+ R_T(D)=max{sup_s Tr rho_T(s,0)(I-D),
+                sup_s Tr rho_T(s,d0)D}.
+The two suprema independently range over their allowed frames. This is
+not the different loss sup_s (alpha(s)+beta(s))/2 with a coupled nuisance
+value. The same unknown frame is shared by all actual preparations within
+one hypothesis; no frame is independently resampled from block to block.
+
+No builds, checkout changes, GitHub writes, new worktrees, or other workers
+were used. All writes for this audit are inside this research directory.
+The pinned formal-thinking skill was used for source/evidence discipline;
+the user's explicit no-build/no-worker scope governs this paper audit.
+
+1. Recovering the physical state, not an auxiliary overlap model
+
+Write K_ij(M)=sqrt(M_ij)|i><j|. For positive doubly stochastic M,
+sum_ij K_ij^*K_ij=I, and the stationary system state is I/3. Products of
+these matrix units vanish unless adjacent labels form a legal path.
+Tracing the final system after starting at I/3 leaves coherence exactly
+between paths with the same initial and final vertices. Consequently
+ rho_M^(ell) = direct-sum_z |v_M,z><v_M,z|,
+ v_M,(i,j)(x_0,...,x_ell)
+     = 3^(-1/2) product_{t=1}^ell sqrt(M_(x_t,x_(t-1))),
+on legal paths with x_0=j, x_ell=i, and zero on other physical words.
+These are nine pure, generally unnormalized endpoint blocks. In particular
+ w_M,z=||v_M,z||^2=(M^ell)_ij/3,
+ <v_M,z,v_N,z>=(G(M,N)^ell)_ij/3,
+ G(M,N)_ij=sqrt(M_ij N_ij).                              (1.1)
+
+Neither expression conditions or restarts the long block. Its stationary
+factor is 1/3 once. Each independent singleton is diagonal with nine-symbol
+law p_M(i,j)=M_ij/3. The actual hybrid state is therefore
+ diag(p_M)^(tensor n) tensor direct-sum_z |v_M,z><v_M,z|. (1.2)
+
+Reading the singleton labels loses no information, even for a final complex
+collective POVM: all states are already diagonal on that factor. Its full
+count vector k in N^9, sum k_e=n, has law
+ q_k(M)=n!/product_e(k_e!) product_e (M_e/3)^(k_e).
+Conditional order given k is uniform independently of M, so counts and
+ordered singleton records are exactly statistically equivalent. We never
+replace the nine counts by a selected edge statistic. Similarly the long
+block is not pinched by transition counts: its distinct count amplitudes
+remain coherent inside each endpoint sector.
+
+The unconditional quantum ROOT fidelity between the two long blocks is
+ sum_z |<v_M,z,v_N,z>| = (1/3)1^t G(M,N)^ell 1.           (1.3)
+This follows from the rank-one fidelity in each direct-sum block and
+positivity of all amplitudes. It is the ordinary Markov-path Hellinger
+affinity, although the physical long-block state has not been measured.
+This equality is essential to the uniform trace-distance argument below.
+
+2. Tangents and the exact score metric
+
+Take an oriented orthonormal frame u_phi,v_phi in 1-perp, with
+ u'_phi=v_phi, v'_phi=-u_phi, and r=1/75. Put
+ M(phi,delta)=P+rQ+r(u_phi v_phi^t+delta v_phi u_phi^t),
+ P=11^t/3, Q=I-P.
+At phi=phi0, delta=0, write
+ M0=M(phi0,0), A=r(vv^t-uu^t), B=r vu^t.
+Both row and column sums of A and B vanish. They are nonzero and linearly
+independent: in the u,v basis A/r is diag(-1,1), while B/r is an off-diagonal
+matrix unit. For bounded (s,d),
+ M_T(s,d)=M(phi0+s/sqrt(T),d/sqrt(T))
+         =M0+(sA+dB)/sqrt(T)+O(T^-1),                    (2.1)
+with uniform derivatives on every fixed compact parameter set. For all
+sufficiently large T these are actual frames with 0<=delta<=1 when
+d is 0 or d0. Uniform positivity is inherited from the pinned physical
+model, not merely assumed for an invented Gaussian family.
+
+For column-sum-zero H,K define
+ I(H,K)=(1/3)sum_ij H_ij K_ij/(M0)_ij.                  (2.2)
+The nine-symbol singleton score is H_ij/(M0)_ij and its covariance with
+the K-score is exactly (2.2). For a stationary path at M0, write
+ Z_t(H)=H_(X_t,X_(t-1))/(M0)_(X_t,X_(t-1)).
+Then E[Z_t(H)|F_(t-1)]=sum_i H_(i,X_(t-1))=0. Hence for t<q,
+ E Z_t(H)Z_q(K)=0,
+and each time has covariance I(H,K), since the stationary vertex law is
+uniform. Thus the path's score information is exactly ell I per ell
+edges. It is not a generic additive-observable variance with a nonzero
+Green--Kubo correction. The conditional score martingale is the specific
+reason off-time covariances disappear. The stationary law is parameter
+independent here; there is no initial-stationary-score contribution.
+
+Let a=||A||_I>0, b=I(A,B), and
+ B_perp=B-A b/a^2, beta=||B_perp||_I>0, Delta=d0 beta.
+The Fisher metric is strictly positive on span(A,B), so beta>0. In its
+orthonormal coordinates, h=sA+dB has components
+ (a s+d b/a, d beta).                                  (2.3)
+The same metric will arise independently from the transfer calculation.
+
+3. The coherent limit from the SAME positive transfer
+
+Fix h=sA+dB and k=tA+eB on a compact set and use the actual nonlinear
+M_T(s,d), M_T(t,e) in (1.1). Let barM_T be their arithmetic average.
+It is exactly doubly stochastic. The exact scalar identity
+ sqrt(xy)=(x+y)/2-(x-y)^2/[2(sqrt(x)+sqrt(y))^2]
+and (2.1) give
+ G_T=barM_T-D(h,k)/T+O(T^-3/2),
+ D(h,k)_ij=(h_ij-k_ij)^2/[8(M0)_ij].                    (3.1)
+All remainders are uniform on the chosen compact set.
+
+Every barM_T has Perron eigenvalue 1, right vector 1/3, left vector 1,
+and Perron projector P. Uniform positivity bounds the rest of its spectrum
+strictly inside the unit disk. Simplicity at 1 suffices: diagonalizability
+of the other two eigenvalues is not required. In fact M0 has a nontrivial
+Jordan form on 1-perp, so one should not silently use normal-matrix power
+estimates. An isolating contour and resolvent give uniform exponential
+decay of the complementary powers. The same holds for nearby G_T.
+
+Finite-dimensional isolated-eigenvalue perturbation in (3.1) yields
+ rho(G_T)=1-(1^t D(h,k)1/3)/T+O(T^-3/2)
+         =1-I(h-k,h-k)/(8T)+O(T^-3/2).                  (3.2)
+The derivative at a stochastic barM_T is exactly E -> 1^t E1/3; its
+left/right Perron vectors are exact, so no O(T^-1/2) first-order nuisance
+term was dropped. The quadratic perturbation in E=O(T^-1) is O(T^-2).
+The Perron projector of G_T converges uniformly to P.
+
+Let ell/T -> eta>0. Then
+ (G_T^ell)_ij -> (1/3)exp[-eta||h-k||_I^2/8],
+ (M_T(s,d)^ell)_ij -> 1/3,
+uniformly in all nine i,j and compact h,k. Dividing (1.1) by the two
+physical norms gives
+ <u_T,h,z,u_T,k,z> -> exp[-eta||h-k||_I^2/8].            (3.3)
+Here u_T,h,z=v_T,h,z/sqrt(w_T,h,z) and w_T,h,z ->1/9.
+In the supplied experiment eta=1-theta. The squared normalized coherent
+overlap is exp[-(1-theta)||h-k||_I^2/4], with the factor 1/4 rather than
+1/8. No angular surrogate or count-diagonal state enters this calculation.
+The positive real amplitudes also exclude any unaccounted phase/Berry term.
+
+A realization is the positive Gaussian wavefunction on L2(R^2)
+ psi_h(q)=(2pi)^(-1/2)exp[-||q-sqrt(1-theta)h||^2/4].
+Its squared amplitude has covariance I_2, and its Gram is exactly (3.3).
+Orthogonal Fisher coordinates factor the wavefunction into two pure modes.
+The endpoint label becomes a uniform ancillary nine-valued variable.
+
+4. Finite likelihood vectors: LAN AND joint uniform integrability
+
+The classical limit is Y~N(sqrt(theta)h,I_2), independently of psi_h.
+Here is a direct proof sufficient for decision risks, not an appeal to a
+one-parameter quantum LAN theorem for the whole hybrid experiment.
+
+For a finite list h_1,...,h_m, use the actual singleton probabilities
+ p_T,j=p0+H_j/(3sqrt(T))+O(T^-1), H_j=h_j, p0=M0/3,
+and their exact ratios Lambda_T,j over n independent singleton draws.
+Writing r_T,j=(p_T,j-p0)/p0, we have
+ sum_e p0(e)r_T,j(e)=0 exactly and max_e|r_T,j(e)|=O(T^-1/2).
+Expand log Lambda_T,j as sum r_T,j - (1/2)sum r_T,j^2 plus a remainder
+bounded by n O(T^-3/2)=O(T^-1/2). The nonlinear O(T^-1) probability
+term, after its exact normalization cancellation, has centered sum with
+variance O(T^-1). The law of large numbers gives the quadratic term
+theta||h_j||_I^2/2. The finite-dimensional bounded-symbol CLT gives
+ (log Lambda_T,j)_j -> (sqrt(theta)h_j dot Z
+                         -theta||h_j||_I^2/2)_j, Z~N(0,I_2). (4.1)
+These are precisely the joint likelihoods of the Gaussian experiment
+relative to h=0. Scores in the other multinomial directions are ancillary
+for this finite local experiment; no singleton count was discarded in
+establishing (4.1).
+
+Distributional convergence alone is insufficient for Bayes errors. Here
+the missing integrability premise is available exactly:
+ E_0 Lambda_T,j^2
+  =[sum_e p_T,j(e)^2/p0(e)]^n
+  =[1+sum_e (p_T,j(e)-p0(e))^2/p0(e)]^n <= exp(C).        (4.2)
+Uniformly on compact local parameters, C is finite independent of T.
+For the entire finite vector W_T=(Lambda_T,1,...,Lambda_T,m),
+ E ||W_T||_1^2 <= m sum_j E Lambda_T,j^2 <= m^2 exp(C).
+Consequently every continuous function of the vector with uniform at-most-
+linear growth is uniformly integrable. This is joint uniform integrability,
+not a tacit assumption that scalar weak convergence permits expectations.
+If desired, the exact cross moments are
+ E_0 Lambda_T,j Lambda_T,k
+  =[1+sum_e (p_T,j-p0)(p_T,k-p0)/p0]^n
+  -> exp[theta I(h_j,h_k)].                             (4.3)
+
+5. Bayes convergence, priors, minimax, and compact nets
+
+For a fixed finite list of LABELLED parameters, let G_T,z be the Gram of
+its normalized pure long-block vectors. Replace the vector list by the
+columns of G_T,z^(1/2) in C^m; equality of Grams gives an isometry on
+the spans and therefore exact statistical equivalence for this list.
+Continuity of the positive square root gives norm convergence to the
+corresponding columns of the limiting Gram square root. Rank stability is
+unnecessary and generally false for converging Grams. This is also why
+coincident listed parameters cause no problem.
+
+For a prior pi_j on these labelled parameters, sum pi_j=1, define endpoint
+operator fields relative to the base singleton law by
+ X_T,l(z)=sum_{j:label(j)=l} pi_j Lambda_T,j
+                          w_T,j,z |u_T,j,z><u_T,j,z|.
+Their exact Bayesian testing error, with arbitrary conditional quantum
+effects, is
+ B_T(pi)=[1-E_0 sum_z ||X_T,0(z)-X_T,1(z)||_1]/2.         (5.1)
+The two mixed operators' integrated traces sum to one. Thus (5.1) uses
+actual unnormalized endpoint and singleton weights, without imposing
+equal class prior masses or replacing endpoints by a favorable sector.
+
+After the common finite Gram representations, the trace-norm expression
+is continuous in the finite likelihood vector and converging projectors,
+with growth bounded by a constant times sum_j Lambda_T,j. Equations
+(4.1)--(4.2) therefore imply B_T(pi)->B(pi). The nine limits w=1/9 sum to
+one and give exactly the Bayes error of the independent Gaussian/pure
+hybrid experiment. Correlations between likelihoods for different h are
+retained throughout; replacing them by independent likelihoods would be
+incorrect.
+
+This convergence is uniform in pi on the finite simplex. Indeed an optimal
+Bayes value changes by at most ||pi-pi'||_1 when its prior changes, since
+every conditional error lies in [0,1]. This bound is uniform in T and in
+the limit. A finite simplex net plus pointwise convergence proves uniform
+convergence. The finite-parameter minimax value is max_pi B_T(pi), by
+convex minimax for effects and priors, so the finite minimax values converge.
+In the Gaussian limit the effects form a weak-* compact interval in the
+von Neumann algebra L-infinity(R^2) tensor B(L2(R^2)); all parameter states
+define normal functionals. This supplies the same minimax identity.
+
+It remains to justify finite parameter nets uniformly over ALL tests.
+For nearby parameters h,k in a fixed compact set, positivity and bounded
+derivatives in (2.1) give for every column j
+ sum_i sqrt(M_T(h)_ij M_T(k)_ij) >=1-C||h-k||_I^2/T.
+The singleton root affinity obeys the same bound. Iterating this column
+bound through the nonnegative transfer in (1.3), starting at the uniform
+law, gives long-path affinity >=(1-C||h-k||_I^2/T)^ell. The n singleton
+affinities multiply. Thus the root fidelity of the FULL physical product
+state is at least 1-C'||h-k||_I^2 for nearby h,k. The fidelity/trace-distance
+inequality gives
+ ||rho_T(h)-rho_T(k)||_1 <= C''||h-k||_I.                (5.2)
+Constants are uniform in T sufficiently large and over the compact set.
+The same bound follows directly from the Gaussian/pure formulas in the
+limit. This argument handles the true endpoint mixtures through (1.3),
+rather than assuming a trace-distance bound for selected normalized blocks.
+
+A mesh-epsilon net inside each of the two compact classes approximates
+every test's worst conditional error to at most C epsilon. Applying this
+to the physical and limiting minimax values sandwiches each between its
+finite-net value and that value plus C epsilon. First let T tend to infinity
+for a fixed net, then epsilon decrease to zero. This proves convergence
+of the compact-local minimax risks. It also proves existence of attaining
+physical sequences: use finite-net minimax effects, lift through the actual
+singleton/endpoint/Gram representations, and take a diagonal mesh sequence.
+The argument asserts existence, not efficient synthesis of these effects.
+
+All these statements hold uniformly as the base angle varies around either
+orientation circle. To verify uniformity, take any sequence of base angles
+and then a converging subsequence. Positivity, derivatives, transfer
+resolvents and (5.2) are uniform; the bounded-symbol triangular-array CLT
+and (4.2) give the corresponding finite-prior limit along that subsequence.
+The Fisher matrices also converge. The finite-net sandwich then gives
+the same compact-local limit along every such subsequence, which proves
+uniform convergence. It is not legitimate to assume uniform convergence
+on a growing local set without the further diagonal argument in section 9.
+
+6. Exact nuisance elimination when projected intervals overlap
+
+In (2.3), put c=d0 b/a and L=Sa. The null's parallel coordinate ranges
+over [-L,L], and the alternative's over [c-L,c+L]. Their perpendicular
+coordinates are 0 and Delta. They overlap in the parallel coordinate iff
+ |c|<=2L, equivalently d0|I(A,B)|/||A||_I^2<=2S.          (6.1)
+
+For an upper bound, discard both parallel observations. What remains is
+ Y_perp~N(0,1) or N(sqrt(theta)Delta,1),
+ with pure states |psi_0>,|psi_Delta>,
+ gamma=|<psi_0,psi_Delta>|^2=exp[-(1-theta)Delta^2/4].    (6.2)
+Every s gives exactly the same reduced pair. The reflection of the
+classical coordinate about its midpoint and the unitary reflection of the
+coherent coordinate about its midpoint exchange the hypotheses. Reflecting
+and averaging an equal-prior optimal effect equalizes its two errors.
+Hence this Bayes risk is also the maximum conditional-error risk.
+
+For the lower bound choose actual s0,s1 in [-S,S] with
+ s1-s0=-d0 b/a^2. Then the two parallel coordinates coincide. The parallel
+classical and pure factors are a common independent state. Partial
+expectation over it sends any joint effect to a legitimate effect on the
+perpendicular factors, so it cannot improve pair discrimination. This
+pair's equal-prior Bayes risk lower-bounds the composite max-error risk.
+Thus the upper and lower bounds agree exactly. Section 5 transfers the
+result to the actual physical T-limit. This is a common nuisance-independent
+test, not a pair-dependent effect surreptitiously applied to every frame.
+
+7. Gaussian-conditioned Helstrom formula, affinity, and a stronger comparison
+
+For a>=0, 0<gamma<=1, define f0(x)=phi(x), f1(x)=phi(x-a), where phi is
+the standard normal density, and put
+ J(a,gamma)=(1/4)integral [f0+f1
+                 -sqrt((f0+f1)^2-4 gamma f0 f1)] dx.      (7.1)
+The norm of alpha|u><u|-beta|v><v| is exactly
+ sqrt((alpha+beta)^2-4alpha beta |<u,v>|^2).
+For example, its trace is alpha-beta and its determinant on span(u,v)
+is -alpha beta(1-|<u,v>|^2); its two nonzero eigenvalues have opposite
+sign unless the span is one-dimensional. This proves (7.1) including all
+degenerate cases by continuity. The overlap in this formula is SQUARED;
+using the unsquared root affinity would give the wrong risk.
+
+The audited theorem's answer is
+ H_theta(Delta)=J(sqrt(theta)Delta,
+                         exp[-(1-theta)Delta^2/4]).       (7.2)
+An equivalent stable formula, with Z~N(0,1), is
+ J(a,gamma)=gamma exp(-a^2/8)/2
+       E[1/{cosh(aZ/2)+sqrt(cosh(aZ/2)^2-gamma)}].        (7.3)
+It follows by centering x at a/2 and rationalizing the integrand. At
+theta=0 and theta=1, respectively, the continuous extensions are
+ H_0(Delta)=(1-sqrt(1-exp(-Delta^2/4)))/2,
+ H_1(Delta)=Phi(-Delta/2).                               (7.4)
+
+The hybrid pair's ROOT fidelity is
+ F_root=integral sqrt(f0 f1) dx times sqrt(gamma)
+       =exp(-theta Delta^2/8)exp(-(1-theta)Delta^2/8)
+       =exp(-Delta^2/8).                                (7.5)
+Its squared fidelity is exp(-Delta^2/4). It is independent of theta,
+although (7.2) is not. The long block itself is pure in each endpoint,
+but the full Gaussian/pure hybrid is not a pure pair. Applying a pure-pair
+Helstrom formula to (7.5) would therefore be a fault; the input correctly
+does not do that. For 0<theta<1 and Delta>0 one has the strict bounds
+ H_0(Delta)<H_theta(Delta)<Phi(-Delta/2)
+                                      <Phi(-sqrt(theta)Delta/2). (7.6)
+The input states only the last comparison to singleton scores; the middle
+comparison is stronger: the hybrid beats reading ALL physical edges in
+the local Gaussian experiment.
+
+Here are strictness justifications. A coherent displacement can be split
+into two independent coherent factors by an orthogonal change of its
+coordinate together with an ancillary zero-displacement Gaussian mode.
+Measuring position on a part gives a Gaussian observation. Thus increasing
+theta converts some quantum displacement information to classical Gaussian
+information, preserving total metric; it cannot improve discrimination.
+For the comparison with reading all edges, condition on the singleton
+Gaussian and then measure the remaining coherent position. For every
+finite positive posterior odds, that last measurement is strictly lossy.
+Indeed the positive and negative
+eigenvectors of the weighted difference of two distinct Gaussian pure
+states are nonzero analytic linear combinations of their wavefunctions.
+Each is nonzero almost everywhere. A position-threshold measurement has
+both decision sets of positive measure and cannot equal the optimal
+spectral effect on that two-dimensional span. This proves strictness
+pointwise in the singleton Gaussian record and hence after integration.
+For the first strict inequality in (7.6), let w(x)=(f0(x)+f1(x))/2 and
+ t(x)=2sqrt(gamma f0(x)f1(x))/(f0(x)+f1(x)).
+The hybrid trace distance is E_w sqrt(1-t(x)^2), while E_w t=F_root.
+When theta>0, t is nonconstant. Strict concavity gives
+ E_w sqrt(1-t^2)<sqrt(1-(E_w t)^2),
+so the hybrid risk strictly exceeds the pure-pair value H_0(Delta)
+with the same root fidelity. This proves the first inequality directly.
+
+For later use J(a,gamma) is strictly decreasing in a when 0<gamma<1.
+Given posterior null probability p before an additional classical
+observation, the conditional optimal quantum error is
+ e_gamma(p)=[1-sqrt(1-4gamma p(1-p))]/2,
+ e_gamma''(p)=-2gamma(1-gamma)/[1-4gamma p(1-p)]^(3/2)<0.
+An extra informative independent Gaussian changes the posterior
+nontrivially, so strict Jensen proves the assertion. Gaussian shifts with
+a2^2=a1^2+t^2 are equivalent to the old shift plus that extra observation.
+
+8. Narrow angle intervals: an exact characterization and a strict sharpening
+
+No claim that (7.2) remains exact when (6.1) fails is justified by nuisance
+projection. The following gives more information in that case.
+
+Define the residual parallel gap and closest-set distance
+ g=(|c|-2L)_+, D=sqrt(Delta^2+g^2),
+ c=d0 I(A,B)/a, L=Sa.                                  (8.1)
+Selecting the closest pair of endpoints of the parallel segments gives
+the rigorous lower bound
+ H_theta(D)<=R_infinity(S).                             (8.2)
+For g=0 it is the exact theorem above. At S=0 the hypotheses are simple,
+so R_infinity(0)=H_theta(d0||B||_I)=H_theta(D) exactly.
+
+There is an explicit improved upper bound for every S:
+ R_infinity(S)<=U_S
+  :=J(sqrt(g^2+theta Delta^2),exp[-(1-theta)Delta^2/4]).   (8.3)
+To prove it when g>0, reverse the parallel coordinate if necessary so c>0.
+Measure position ONLY in the parallel coherent mode. Combine it with
+the parallel singleton Gaussian as
+ Z=sqrt(theta)Y_parallel+sqrt(1-theta)Q_parallel.
+Then Z~N(h_parallel,1). Retain Y_perp and the perpendicular coherent state
+unchanged. The null and alternative parallel means lie respectively in
+[-L,L] and [c-L,c+L]. Use the optimal conditional quantum test for the two
+endpoint means L and c-L, with perpendicular means 0 and Delta. Its
+classical mean-difference vector is (g,sqrt(theta)Delta), so its Bayes
+error is exactly (8.3).
+
+This endpoint test controls ALL intermediate nuisance values. Conditional
+on the two Gaussian observations, let lambda be the endpoint likelihood
+ratio and let E(lambda) decide alternative optimally for lambda rho1-rho0,
+where rho0,rho1 are the fixed perpendicular pure states. If lambda2>lambda1,
+write u_j=Tr rho0 E(lambda_j), v_j=Tr rho1 E(lambda_j). Optimality gives
+ lambda2(v2-v1)>=u2-u1>=lambda1(v2-v1),
+so v2>=v1 and u2>=u1. Thus alternative acceptance under either quantum
+state is nondecreasing in the log likelihood ratio. That ratio is
+increasing in Z because its coefficient is g>0. Null error is maximized
+at Z-mean L and alternative error at Z-mean c-L. A reflection-symmetric
+choice of the endpoint test equalizes those endpoint errors. This proves
+(8.3), not just an average-risk assertion. For g=0 discard the parallel
+coordinate and recover (7.2).
+
+Since 0<gamma<1, section 7's strict posterior-concavity argument shows
+ U_S<H_theta(Delta) whenever g>0.                        (8.4)
+Thus the projection-only bound really can be sharpened on a narrow
+interval. Also U_S<Phi(-D/2), even when g=0: subsequently measuring the
+perpendicular coherent position gives a fully classical Gaussian pair
+with total squared distance g^2+Delta^2, and that measurement is strictly
+suboptimal for the retained nonzero pure displacement. The exact full-edge
+classical local minimax value for these two segments is Phi(-D/2).
+One can see the last statement in the full normal shift N(h,I_2): the
+hyperplane normal to their shortest connecting vector has worst errors
+at the closest endpoints, and that pair supplies the lower bound.
+
+For completeness, all S have the following exact variational formula,
+not merely the bounds (8.2)--(8.3). Let
+ f_h(y)=(2pi)^(-1)exp(-||y-sqrt(theta)h||^2/2),
+ P_h=|psi_h><psi_h|, with the Gram in section 3. For a probability
+measure mu on [-S,S], set
+ T0,mu(y)=integral f_(sA)(y)P_(sA) mu(ds),
+ T1,mu(y)=integral f_(d0B-sA)(y)P_(d0B-sA) mu(ds).
+Then
+ R_infinity(S)=1/2-(1/4) inf_mu integral
+                              ||T0,mu(y)-T1,mu(y)||_1 dy. (8.5)
+The infimum is attained. The affine reflection h -> d0B-h exchanges the
+classes and is implemented by Gaussian reflection and coherent reflection.
+Concavity of Bayes risk in the prior permits symmetrizing any least-
+favorable prior with its reflected version. Its class masses are then
+1/2, and the two conditional nuisance laws have exactly the reflected
+form in (8.5). Convex minimax and Helstrom give (8.5). Continuity of h ->
+f_h P_h in L1(trace class), uniform on the compact set, implies continuity
+of mixtures for weak convergence of mu: approximate this continuous
+Banach-valued function uniformly by finite continuous partitions of
+unity. Probability measures on the interval are compact, so the minimum
+exists. Finite symmetric nuisance nets approximate (8.5) with the same
+O(mesh) error from section 5. This is an exact characterization, but no
+closed scalar integral for general 0<S<|c|/(2a) is claimed here.
+
+To connect the full-edge benchmark to the original measured experiment,
+the long-path classical LAN is also available directly. Its score is the
+bounded martingale in section 2; ergodicity gives convergence of the
+predictable quadratic variation to (1-theta)I. The martingale CLT, the
+finite-symbol Taylor expansion and normalization of each transition
+column give path LAN. Singleton and path scores are independent and
+their informations add to I. Joint likelihood UI follows from the bound
+sum_i M_T(h)_ij^2/(M0)_ij<=1+C/T in every column, iterated ell times.
+The same compact-net argument therefore gives the full-edge normal shift
+N(h,I_2). This justifies the benchmark without presuming that quantum
+minimax convergence alone proves classical minimax convergence.
+
+9. Exact global-unknown-frame result at contrast d0/sqrt(T)
+
+This is a further substantive sharpening using precisely the same supply.
+Let the null and alternative each range over ALL ordered O(2) frames W,
+modulo (u,v)~(-u,-v), with delta=0 and d0/sqrt(T) respectively. Define
+ M_W=M(W,0), A_W=r(vv^t-uu^t), B_W=r vu^t,
+ beta_W^2=I_W(B_W,B_W)-I_W(A_W,B_W)^2/I_W(A_W,A_W),
+ beta_* = min_W beta_W >0.                              (9.1)
+Here I_W(H,K)=(1/3)sum H_ij K_ij/(M_W)_ij. These are explicit finite
+weighted sums in genuine physical entries. The minimum is over a compact
+pair of circles and is an exact number. Positivity follows from compactness,
+continuity and linear independence of A_W,B_W at every W.
+
+The exact global local-contrast limit is
+ lim_T R_T,global^* = H_theta(d0 beta_*).                 (9.2)
+The limiting full-edge classical value is Phi(-d0 beta_*/2), so (9.2)
+also establishes a strict GLOBAL composite coherence advantage in this
+local-contrast regime for 0<theta<1 and d0>0.
+
+Lower bound. Pick W_* minimizing beta_W. Restrict the global classes to
+the compact local angle intervals W(phi_*+s/sqrt(T)), |s|<=S, choosing a
+fixed S large enough for (6.1) at W_*. This is a genuine subexperiment of
+the global problem for all sufficiently large T. Sections 5--7 give
+ liminf R_T,global^* >= H_theta(d0 beta_*).                (9.3)
+
+Upper bound. The needed localization is paid for from the existing
+singletons, not an extra preparation or a restart of the long block.
+Here is a diagonal construction which does not assume expanding-domain
+LAN or ignore the information spent in the pilot.
+
+For a fixed large integer j take m=floor(T/j) singleton observations as
+a pilot, with j>2/theta. The empirical matrix 3 times the nine-symbol
+frequencies estimates the actual M uniformly. Fit it to the compact null
+manifold {M(W,0)}. That manifold has two separated smooth embedded circles:
+the skew part distinguishes the orientation, and the symmetric part
+determines the angle modulo pi. The derivative of M along the circle has
+constant nonzero Frobenius norm sqrt(2)r. In fact for two nearby same-
+orientation frames the exact chord distance is sqrt(2)r|sin(phi-psi)|.
+Thus, within a fixed neighborhood, the inverse angle map is uniformly
+Lipschitz. The alternative matrix differs from its null-frame counterpart
+by O(d0/sqrt(T)) uniformly. A wrong orientation therefore has probability
+exponentially small in m, and Hoeffding bounds on all nine frequencies give
+ P{sqrt(T) dist_angle(W_hat,W)>j/2}
+          <=C exp(-c j)+C exp(-c T/j)                    (9.4)
+for j larger than a fixed constant depending on d0 and r, and T large
+relative to j. For example the main concentration exponent is
+m (j/sqrt(T))^2, of order j. The O(1/sqrt(T)) model-fitting bias is
+absorbed for large j. Finite global separation handles estimates outside
+the local inverse chart.
+
+Round the fitted center to a finite angle grid with mesh <=1/sqrt(T) on
+its estimated orientation circle. On the good pilot event the true
+remaining model is exactly M(phi_center+s/sqrt(T),d/sqrt(T)) for some
+|s|<=j and d=0 or d0. Rounding changes |s| by at most a fixed constant,
+absorbed by using j rather than j/2 for the local test. The remaining
+singletons and the whole unmeasured long block are independent of the
+pilot under each fixed true parameter.
+
+For this fixed j, the remaining classical information fraction is
+ a_j=theta-1/j, while the coherent fraction is STILL b_j=1-theta.
+Their sum is 1-1/j. It would be an error to replace b_j by 1-a_j:
+discarding pilot singletons does not lengthen the long block. The proof
+in sections 3--6 works verbatim for general n'/T->a_j and ell/T->b_j.
+At every center, for |s|<=j and j sufficiently large to satisfy (6.1)
+uniformly over W, the local minimax limit is therefore
+ V_j(W)=J(sqrt(a_j)d0 beta_W,exp[-b_j d0^2 beta_W^2/4]).  (9.5)
+The convergence is uniform in W by the last paragraph of section 5.
+Consequently, for all sufficiently large T (depending on fixed j),
+choose a minimax effect for each of the finitely many possible rounded
+centers with conditional errors <=sup_W V_j(W)+1/j. This defines a
+single physically allowed pilot-adaptive POVM independent of the true
+frame and label. Its risk is bounded by
+ sup_W V_j(W)+1/j+C exp(-c j)+C exp(-cT/j).               (9.6)
+There is no union bound over the angle grid: the bound already holds
+uniformly for whichever center the pilot selects.
+
+Finally choose increasing thresholds N_j so that the fixed-j local tests
+and (9.4)--(9.6) hold for all T>=N_j, and also N_j/j->infinity. Set j(T)
+to increase to infinity through these thresholds. The pilot then uses
+m/T~1/j(T)->0, while the localization radius j(T) increases slowly enough
+for the established fixed-compact convergence. This is a valid diagonal
+sequence, not an unsupported claim of a particular polynomial LAN rate.
+Continuity on compact W and a_j->theta give
+ sup_W V_j(W) -> sup_W H_theta(d0 beta_W)
+              = H_theta(d0 beta_*).                     (9.7)
+The last equality uses monotonicity of simple-pair risk in displacement;
+one may attenuate coherent displacement and add classical Gaussian noise
+to simulate a smaller displacement from a larger one. Equations
+(9.3), (9.6)--(9.7) prove (9.2).
+
+The full-edge classical global assertion follows by exactly the same
+pilot construction and the classical compact LAN described at the end of
+section 8, with its efficient one-dimensional limit N(0,1) versus
+N(d0 beta_W,1). Its lower bound again uses the local aligned pair.
+
+Both orientations are genuinely included. Transposing M transports a
+frame (u,v) to (v,u), sends A to -A^t and B to B^t, and preserves beta.
+Therefore either orientation circle suffices to evaluate the minimum in
+(9.1), although the pilot and the physical test allow both circles.
+
+This efficient metric agrees algebraically with eight times the b_E
+coefficient in the pinned theory's section 3: beta_*^2=8b_E. This is a
+consistency identity, not an interchange of the fixed-contrast and local
+limits. A numerical search in certificate.json suggests beta_* approximately
+0.0133575712260882 and a candidate angle pi/4 in the reference frame
+e=(1,-1,0)/sqrt(2), f=(1,1,-2)/sqrt(6). That search is NOT a proof of an
+algebraic minimizer or a certified numerical value. Formula (9.1), with
+an exact compact minimum, is the rigorous constant used in (9.2).
+
+10. Primary literature actually read and exact theorem scope
+
+Live arXiv access succeeded in this session. PDFs were fetched from exact
+versioned URLs; hashes and text extractions are in literature-pins.json.
+No reliance on the earlier proof chain's failed DNS attempts was needed.
+The following are relevant primary sources, not claims of exhaustive
+coverage or a literature novelty certificate.
+
+(a) Madalin Guta, Fisher information and asymptotic normality in system
+identification for quantum Markov chains, Phys. Rev. A 83, 062324 (2011),
+DOI 10.1103/PhysRevA.83.062324; arXiv:1007.0434v4.
+Theorem 4 (PDF pp. 6--7) gives a one-parameter coherent Gram limit with
+exp[-F(u-v)^2/8], up to a removable phase, for a mixing repeated-interaction
+model. The paper explicitly distinguishes weak Gram convergence from
+strong operational convergence. It is not by itself a theorem for the
+two-parameter singleton/long-block hybrid or for composite fixed-contrast
+exponents. Our positive transfer computation supplies the actual metric
+and phase-free multi-parameter overlap directly.
+
+(b) Madalin Guta and Jukka Kiukas, Equivalence classes and local asymptotic
+normality in system identification for quantum Markov chains, Commun.
+Math. Phys. 335, 1397--1428 (2015), DOI 10.1007/s00220-014-2253-0;
+arXiv:1402.3535v1. Sections 4--5 were read. Lemma 4 treats finite pure-state
+models by Gram square roots; Lemma 5 upgrades uniform compact Gram limits
+to strong convergence. Theorem 3 gives the uniform bounded-local-parameter
+transfer expansion, Theorems 4--6 treat pure/joint/conditional output
+models, and Theorem 7 treats the stationary mixed output. Section 5
+explicitly restricts its LAN development to a scalar parameter; it says
+that multidimensional parameters are not discussed there. Thus citing
+Theorem 7 as a ready-made two-parameter hybrid minimax theorem would
+overstate its written scope. Sections 3--5 above prove what is needed.
+
+The present quantum channel is primitive: its Heisenberg map sends X to
+the diagonal matrix with jth entry sum_i M_ij X_ii, so any nonzero positive
+X is sent to a strictly positive diagonal matrix. It is within the
+mixing finite-system setting, and its stationary state is full rank I/3.
+But this model check does not remove the need to include the singleton
+likelihood experiment and its joint uniform integrability.
+
+A minor caution in the version of Lemma 4's proof just read: the sentence
+that convergence of Gram matrices implies eventual equality of their
+ranks is false in general. The subsequent square-root argument does not
+need that sentence. The audited input correctly invokes continuity even
+at rank loss, so it does not inherit this unnecessary rank assertion.
+
+(c) Madalin Guta and Jukka Kiukas, Information geometry and local asymptotic
+normality for multi-parameter estimation of quantum Markov dynamics,
+J. Math. Phys. 58, 052201 (2017), DOI 10.1063/1.4982958;
+arXiv:1601.04355v2. The abstract, overview and Theorem 2 were read.
+This develops multi-parameter coherent LAN and information geometry for
+CONTINUOUS-TIME open quantum dynamics. It is relevant precedent for the
+general architecture, not a direct discrete-edge theorem or an exact
+unknown-angle testing-risk calculation for this supply. The elementary
+real positive model here has an isotropic real Fisher metric and no
+incompatible complex displacement components to be silently omitted.
+
+(d) Christopher A. Fuchs and Jeroen van de Graaf, Cryptographic
+Distinguishability Measures for Quantum Mechanical States, IEEE Trans.
+Inform. Theory 45, 1216--1227 (1999), DOI 10.1109/18.761271;
+arXiv:quant-ph/9712042v2. Proposition 1 / equations (13)--(17) give
+equal-prior optimal error 1/2-||rho0-rho1||_1/4 and attribute the optimal
+spectral test to C. W. Helstrom, Quantum Detection and Estimation Theory
+(Academic Press, 1976), pp. 106--108. Theorem 1 / equation (46) gives
+1-F_root<=||rho0-rho1||_1/2<=sqrt(1-F_root^2). Those are the normalization
+conventions used in (5.2), (7.1) and (7.5). The weighted rank-two identity
+needed after conditioning was derived explicitly above; no affinity bound
+is substituted for an exact Helstrom formula. The Helstrom book itself
+was not newly fetched or represented as newly read.
+
+The general coherent-LAN mechanism and Gram-to-operational technique are
+therefore established literature, not new general discoveries asserted
+by this audit. The model-specific derivations and extensions above are
+ordinary research arguments. No source read here claims that the original
+fixed-positive-contrast continuum composite exponent is solved.
+
+11. Repository reuse scope, numerical corroboration, and remaining boundary
+
+The bounded pinned-main searches and opened source snapshots are retained.
+MarkovAdditiveGlobal.Stationary.perronVector_spec supplies a normalized
+Perron vector, and globalDoob_stochastic supplies a ROW-stochastic Doob
+transform, not this column-transition multi-parameter hybrid limit.
+ConditionalBornFisher.normalizer_eq_power and endpoint_power_formula
+refer to their Boolean legal-word model; its conditional_fisher_rate_tendsto
+is not the present three-state endpoint calculation. LeCamTight gives
+finite classical total-variation attainment; it is not a quantum LAN or
+compact nuisance theorem. ChernoffInformationZeroCriterion and
+QuantumChannels.Pinching also do not assert the theorem audited here.
+The searches do not justify an exhaustive no-result claim about all
+repository declarations. No fresh build or Lean acceptance is inferred
+from source reading.
+
+certificate.py is a small, single-threaded numerical corroboration using
+the ACTUAL M(phi,delta), with no repository imports. Its successful run
+enumerated all 3^5=243 paths at ell=4 and all 9^3=729 singleton words
+(165 complete nine-symbol count vectors at n=3). It checked every endpoint
+mass and transfer overlap, weighted rank-two trace norms with unequal
+masses, exact count/word equivalence, the Markov score covariance, local
+Gram convergence for all nine endpoints, and exact finite likelihood
+second/cross moments. It also evaluated the risk/affinity formulas.
+Observed maximum discrepancies in the finite physical identities were
+below 1.1e-16; peak process RSS was about 59 MB on this macOS run.
+
+For theta=0.4, phi0=0, d0=60, S=0.02, the new narrow-interval bound gives
+ Delta=0.802776649115576, g=0.00302034297208534,
+ H_theta(D) approximately 0.312308742064708,
+ U_S approximately       0.312308943052422,
+ H_theta(Delta) approx.  0.312309969094101,
+ Phi(-D/2) approximately 0.344066076375021.
+This corroborates a genuine, though small in this example, strict
+improvement over the projection-only bound. These floating-point results
+are not interval arithmetic, a proof of the all-T limits, or a kernel
+certificate. The proofs of those statements are sections 1--9.
+
+The original open boundary remains unchanged: the full continuum
+unpinched minimax EXPONENT at FIXED positive contrast has no achievability
+proof here. All new exact asymptotic values concern contrast d0/sqrt(T).
+Local uniform approximation on slowly growing neighborhoods, with a
+pilot, cannot be extrapolated to exponentially small errors at fixed
+contrast. It controls ordinary testing risk, not exponential relative
+accuracy. No finite-grid inverse-Gram condition or fixed-pair Chernoff
+result is promoted into a common fixed-contrast continuum detector.
+
+All evidence, frozen inputs, proof, verdict and modest checker are retained
+intentionally in this persistent research directory. No worktree, build
+cache, external temporary tree, or disposable download staging was created.
+The retained primary-source PDFs are the pinned literature evidence used
+above, not unused temporary bundles. No other owner's work was touched.

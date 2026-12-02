@@ -1,0 +1,50 @@
+**theorem 27.1 (Compact-chart limit with the original labels).** On either orientation circle fix a center $W$, use the angular convention $u'=v$, $v'=-u$, and restrict label $i$ to angle $\phi_W+s/\sqrt T$, $|s|\le S$, and contrast $d_i/\sqrt T$. More generally allow supplied singleton and coherent fractions $n_T/T\to\alpha\ge0$, $\ell_T/T\to\zeta>0$, without requiring their sum to be one. If
+
+$$
+\bigcap_i[d_i b_W/a_W-Sa_W,\ d_i b_W/a_W+Sa_W]\ne\varnothing,
+\tag{27.1}
+$$
+
+then the physical minimax maximum conditional error tends to $V_k(\alpha,\zeta;\beta_W)$. Reading all those physical edges instead has limit $C_k(\sqrt{\alpha+\zeta}\,\beta_W)$. For every fixed $S$ the convergence to the full two-coordinate local experiments, and hence this value convergence wherever (27.1) holds, is uniform in the chart center over both circles. Attaining sequences use actual physical $k$-outcome POVMs.
+
+Proof. The needed input is a calculation in the current three-state model. In endpoint sector $z=(a,b)$ the unnormalized coherent vector has coordinate $3^{-1/2}\prod_t\sqrt{M_{x_t x_{t-1}}}$ on legal paths. Exactly,
+
+$$
+\rho_M^{(\ell)}=\bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,\quad
+\|v_{M,z}\|^2=(M^\ell)_{ab}/3,\quad
+\langle v_{M,z},v_{N,z}\rangle=(G^\ell)_{ab}/3,\quad
+G_{ab}=\sqrt{M_{ab}N_{ab}}.
+\tag{27.2}
+$$
+
+Singletons have the full nine-symbol law $M_{ab}/3$; their count vector is sufficient. Endpoint recording is lossless because these sectors are common orthogonal blocks. Long-block transition counts remain coherent. No independent long-path samples, artificial restart, or normalized favorable endpoint replaces (27.2).
+
+For $h=sA_W+dB_W$, the actual nonlinear physical matrix is $M_T(h)=M_W+h/\sqrt T+O(T^{-1})$. For two such parameters, the root identity gives
+
+$$
+G_T=\overline M_T-D/T+O(T^{-3/2}),\qquad
+D_{ab}=\frac{(h_{ab}-h'_{ab})^2}{8(M_W)_{ab}},\qquad
+\rho(G_T)=1-\frac{\|h-h'\|_{I_W}^2}{8T}+O(T^{-3/2}).
+\tag{27.3}
+$$
+
+The arithmetic mean $\overline M_T$ is exactly doubly stochastic, with Perron projector $P$. The physical positive band supplies irreducibility and a uniform spectral gap. An isolating resolvent contour controls complementary powers, including at the null's nontrivial Jordan block. Thus endpoint masses tend uniformly to $1/9$ and normalized joint Gram entries tend to $e^{-\zeta\|h-h'\|_{I_W}^2/8}$.
+
+For a finite list of labeled local parameters use one common reference singleton law $p_0=M_W/3$. The joint likelihood vector has the Gaussian shift limit with information $\alpha I_W$. Nonlinear second-order terms have zero normalization mean and vanishing centered fluctuation. Its exact bound
+
+$$
+\mathbb E_0\Lambda_{T,h}^{,2}
+=\left[1+\sum_e\frac{(p_{T,h}(e)-p_0(e))^2}{p_0(e)}\right]^{n_T}\le e^C
+\tag{27.4}
+$$
+
+gives joint uniform integrability. Represent every endpoint's entire finite vector list by the columns of the positive square root of its joint Gram matrix. Matrix-square-root continuity suffices even when the limit loses rank. If several entries have label $i$, group all their prior-weighted likelihood/state matrices into $H_i$. The conditional success functional $\max_{F_i\ge0,\sum_iF_i=I}\sum_i\operatorname{Tr}H_iF_i$ is continuous and bounded by $\sum_i\operatorname{Tr}H_i$. Equations (27.3)–(27.4) therefore give Bayesian convergence with the original label assignments. The uniform $\ell^1$ Lipschitz bound in the finite-list prior upgrades it to finite-list minimax convergence.
+
+For each fixed chart the physical root fidelity is exactly $(1/3)\mathbf1^TG_T^{\ell_T}\mathbf1$ times the singleton affinities. The positive-band Hellinger estimate and the trace-distance/fidelity inequality give a common Lipschitz trace-distance modulus in local parameters. This bounds the change of any assigned outcome probability, uniformly over all receivers. First take $T\to\infty$ on a fixed finite net in each label, and only then refine the net. This proves compact minimax convergence and lifts finite-net effects to physical POVMs; no strong experiment-equivalence assertion on an arbitrarily growing domain is needed.
+
+Uniformity in the center is also proved at this fixed-net stage. From any sequence of centers allegedly violating it, take a convergent subsequence on one of the two compact circles. The entry bounds, derivatives, Fisher inverses, resolvent bounds and fidelity modulus are uniform there. The same triangular-array bounded-symbol CLT, second-moment bound and finite Gram argument along that subsequence give its limiting center's experiment. Finite-net convergence followed by net refinement contradicts the violation; the limiting risk is continuous in the center by its common trace-distance modulus.
+
+For the full-edge record, the long-path score $H_{X_t X_{t-1}}/(M_W)_{X_t X_{t-1}}$ is a bounded martingale difference because the columns of $H$ sum to zero. Stationarity gives same-time covariance $I_W$ and zero off-time covariance. Uniform mixing gives convergence of predictable quadratic variations; the martingale CLT and columnwise log expansion give information $\zeta I_W$. Iterating the column bound $\sum_a(M_T(h)_{ab})^2/(M_W)_{ab}\le1+C/T$ supplies the likelihood second moment. The singleton information adds independently. The same finite-list and net proof therefore applies to the actual classical path record.
+
+In Fisher-orthonormal coordinates the signal is $(a_Ws+d_i b_W/a_W,\beta_Wd_i)$. The classical factors separate by coordinates, and the coherent kernel factors by the same coordinates. Equality of all Gram kernels gives one common isometry on their closed spans. Discarding both parallel factors yields (26.3). For the reverse bound choose one $c$ in (27.1) and, in label $i$, the actual local nuisance $s_i=(c-d_i b_W/a_W)/a_W$. Both parallel means are then common to every label. Attaching or discarding their common ancillary state preserves every label's error. This proves equality of the reduced values; the full-edge argument uses the same common $c$. The complete argument is retained in [the compact proof](../next-mps-multilabel-physical-local-20261203/proof.txt) and [its independent audit, §§2–4](../next-mps-multilabel-physical-local-20261203/audit.txt). $\square$
+

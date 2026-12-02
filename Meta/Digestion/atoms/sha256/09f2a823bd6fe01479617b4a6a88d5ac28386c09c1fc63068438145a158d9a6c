@@ -1,0 +1,11 @@
+**lemma 28.1 (A common attenuation channel and the least Fisher frame).** For $\beta_2\ge\beta_1>0$, a channel independent of the label maps every state of (26.3) at $\beta_2$ exactly to its state at $\beta_1$. Consequently $V_k$ and $C_k$ are nonincreasing in $\beta$, and
+
+$$
+\sup_W V_k(\alpha,\zeta;\beta_W)=V_k(\alpha,\zeta;\beta_*).
+\tag{28.1}
+$$
+
+These risks are continuous in their displayed parameters on compact sets with $\beta,\zeta>0$, including $\alpha=0$.
+
+Proof. Set $c=\beta_1/\beta_2$. Send the classical coordinate to $cX+\sqrt{1-c^2}Z$ with independent standard normal $Z$. Add a zero-mean coherent Gaussian mode and apply the orthogonal coordinate rotation sending the mean $(t,0)$ to $(ct,-\sqrt{1-c^2}t)$. Isotropic covariance makes the output wavefunction a product of the two corresponding Gaussian translates. Tracing out its second mode gives exactly $|\psi_{ct}\rangle\langle\psi_{ct}|$. The same channel works for all $t=\sqrt\zeta\,\beta_2d_i$, hence for every label simultaneously; at $c=1$ use the identity. Pulling a target POVM back through the channel preserves each label's risk. The extra mode and classical noise are receiver ancillas, not informative preparations. Continuity follows from $L^1$ continuity of Gaussian densities and trace-norm continuity of the pure translates, uniformly over the fixed finite list. $\square$
+

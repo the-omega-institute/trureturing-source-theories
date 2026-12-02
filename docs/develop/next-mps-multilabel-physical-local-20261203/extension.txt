@@ -1,0 +1,223 @@
+All-O(2) extension with the original finite-label misclassification loss
+3 December 2026
+
+This is an ordinary analytic extension after the independent decision in
+audit.txt that the compact-chart input is correct. It uses that audit's
+physical convergence argument, not a new preparation, a binary surrogate
+loss, or a presumed growing-domain LAN theorem. No Lean, priority, or
+fixed-positive-contrast exponent claim is made.
+
+1. STATEMENT AND EXACT VALUES
+
+Fix k>=2, distinct fixed 0<=d_1<...<d_k, 0<theta<1. Supply n_T independent
+stationary singleton blocks and one independent coherent stationary
+block of ell_T edges, with n_T/T->theta and ell_T/T->eta=1-theta. In
+label i all preparations share the same unknown ordered frame W in
+O(2), and delta=d_i/sqrt(T). Define
+  R_Q,T^global = inf_{k-outcome POVM} max_i sup_W P_(i,W){output != i}.
+Let R_E,T^global be the same loss after reading ALL physical edges.
+Frames W and -W give the same physical matrices and can be identified.
+Both orientation components are included.
+
+For each W put
+  M_W=P+rQ+r u v^t, A_W=r(vv^t-uu^t), B_W=r vu^t,
+  I_W(H,K)=(1/3)sum_ij H_ij K_ij/(M_W)_ij,
+  beta_W^2=I_W(B_W,B_W)-I_W(A_W,B_W)^2/I_W(A_W,A_W),
+  beta_*=min_W beta_W.
+The uniform positive entry band makes this continuous. The independent
+tangents A_W,B_W make beta_W>0, and compactness makes beta_*>0.
+This compact minimum, rather than an uncertified numerical minimizer,
+is the exact constant used below.
+
+For alpha>=0, zeta>0 and beta>0 define the k-label experiment
+  X_i~N(sqrt(alpha) beta d_i,1),
+  psi_i(y)=(2pi)^(-1/4)exp[-(y-sqrt(zeta) beta d_i)^2/4],
+independently, and let V_k(alpha,zeta;beta) be its minimum maximum
+conditional misclassification probability. Write C_k(beta) for the
+same minimax loss in {N(beta d_i,1)}. Then
+
+  lim_T R_Q,T^global = V_k(theta,eta;beta_*),
+  lim_T R_E,T^global = C_k(beta_*),
+  V_k(theta,eta;beta_*) < C_k(beta_*).
+
+These are exact variational values for arbitrary fixed finite k. For
+example, if V=span{psi_1,...,psi_k},
+  V_k(alpha,zeta;beta)
+   =max_{pi in simplex} [1-integral dx
+      max_{E_i>=0, sum E_i=I_V}
+        sum_i pi_i phi(x-sqrt(alpha) beta d_i)
+                         <psi_i,E_i psi_i>],
+  C_k(beta)=max_pi [1-integral dz max_i pi_i phi(z-beta d_i)].
+The first integral is a finite-dimensional conditional SDP, and both
+maxima exist. The strict inequality is audit.txt sections 5--7.
+
+2. A SINGLE ATTENUATION CHANNEL FOR ALL LABELS
+
+If beta_2>=beta_1>0, put c=beta_1/beta_2. For the classical coordinate,
+  X'=cX+sqrt(1-c^2)Z, Z~N(0,1) independent,
+maps every label's N(sqrt(alpha)beta_2 d_i,1) exactly to
+N(sqrt(alpha)beta_1 d_i,1). No label is used by the map.
+
+For the coherent mode use an ancillary zero-mean Gaussian wavefunction
+psi_0 and the orthogonal two-coordinate rotation
+  (y,z) -> (c y+sqrt(1-c^2)z, -sqrt(1-c^2)y+c z).
+This is a unitary on L2(R^2). It sends the product wavefunction with
+mean (t,0) to the product with mean (ct,-sqrt(1-c^2)t). Tracing the
+second factor therefore maps |psi_t><psi_t| exactly to
+|psi_(ct)><psi_(ct)|. Taking t=sqrt(zeta)beta_2 d_i gives the desired
+channel simultaneously for ALL i. At c=1 use the identity.
+
+The classical noise and quantum ancillary mode are receiver operations,
+not extra informative physical samples. Equivalently pull the target
+POVM back through this fixed channel to obtain a POVM on the supplied
+experiment. This preserves every individual label's decision risk.
+Consequently V_k(alpha,zeta;beta) and C_k(beta) are nonincreasing in beta,
+and
+  sup_W V_k(alpha,zeta;beta_W)=V_k(alpha,zeta;beta_*).
+This argument does not rely on a binary Helstrom monotonicity formula
+or on combining separately optimal pairwise tests.
+
+For use in taking limits, these values are continuous in positive beta,
+nonnegative alpha and positive zeta on compact parameter sets. Indeed,
+Gaussian densities are L1-continuous in their means, pure states are
+trace-norm-continuous by their explicit overlaps, and the difference of
+any receiver's risk is bounded by the maximum state-distance difference
+over the finite labels. Taking infima preserves this uniform bound.
+
+3. GLOBAL LOWER BOUNDS
+
+Choose a frame W_* attaining beta_*. Write a_W=||A_W||_(I_W),
+b_W=I_W(A_W,B_W). Continuity and positivity of a_W imply
+  S0 = sup_W [(d_k-d_1)|b_W|/(2a_W^2)] < infinity.
+Choose fixed S>S0 and restrict each global class to
+  W(phi_*+s/sqrt(T)), |s|<=S, delta=d_i/sqrt(T),
+on W_*'s orientation circle. The k projected intervals have a common
+point by the displayed S bound. This is an actual subexperiment of the
+global problem for all sufficiently large T. The audited compact theorem
+therefore gives
+  liminf_T R_Q,T^global >= V_k(theta,eta;beta_*),
+  liminf_T R_E,T^global >= C_k(beta_*).
+All k labels and their original 0--1 losses remain in this restriction.
+
+4. UNIFORM PHYSICAL LOCALIZATION USING EXISTING SINGLETONS
+
+The null-frame manifold {M(W,0)} consists of two disjoint smooth embedded
+circles after W~-W. Its skew part distinguishes the orientation. Within
+one orientation write u_phi'=v_phi, v_phi'=-u_phi. Its exact chord is
+  ||M(phi,0)-M(psi,0)||_F
+     =sqrt(2)r |sin(phi-psi)|,
+where angle distance is modulo pi. Thus the inverse angle map is
+uniformly Lipschitz in a fixed neighborhood, and distinct components
+have a fixed positive matrix separation. These statements follow
+directly from uv^t's symmetric and skew parts. They are global physical
+identifiability statements, not assumptions about an estimator.
+
+For each fixed sufficiently large integer j>2/theta, spend
+  m_T,j=floor(T/j)
+of the supplied singletons as a pilot. Read their nine symbols and let
+Mhat be 3 times the empirical frequencies. Under every label it estimates
+the TRUE M(W,d_i/sqrt(T)); bounded-symbol concentration is uniform in W
+and i. Its difference from M(W,0) has deterministic norm at most
+  r d_k/sqrt(T).
+
+To avoid any measurable nearest-point selection issue, fit Mhat to a
+finite grid on BOTH null circles of angular mesh at most T^-1, minimizing
+Frobenius distance and breaking ties by a fixed order. The nearest grid
+point to the true W has matrix error O(T^-1), uniformly. The fit therefore
+satisfies
+  ||M(W_hat,0)-M(W,0)||_F
+    <=2||Mhat-M(W,d_i/sqrt(T))||_F
+         +2r d_k/sqrt(T)+O(T^-1).
+The component separation and local inverse bound, combined with
+Hoeffding's inequality on nine frequencies, imply constants C,c>0 with
+  sup_(i,W) P{wrong orientation OR
+        sqrt(T) dist_angle(W_hat,W)>j/2}
+       <= C exp(-cj)+C exp(-cT/j).                  (L)
+This holds for j above a fixed constant and all T sufficiently large
+for that fixed j. The main exponent is
+  m_T,j (j/sqrt(T))^2 of order j.
+The bounded d_k bias is absorbed by large fixed j. Concentration at a
+fixed nonlocal matrix distance gives the second term. No assertion of
+a particular uniform rate for a rapidly growing j is needed.
+
+Round W_hat to a coarser finite grid of angular mesh <=1/sqrt(T) on its
+estimated component. On the good pilot event, and for j large, the true
+frame is EXACTLY
+  W(phi_center+s/sqrt(T)), |s|<=j,
+on that component. Rounding adds at most a fixed constant to the local
+coordinate and the preceding j/2 margin absorbs it. The residual frame
+parameter is shared by all remaining singleton and long-block states.
+
+5. REMAINING RESOURCES, LOCAL TESTS AND THE DIAGONAL LIMIT
+
+Conditional on any pilot outcome, the remaining supplied states have
+their original product distribution at the true fixed W,i. The pilot
+is independent of these states. Their fractions, relative to ORIGINAL T,
+are
+  alpha_j=theta-1/j, zeta=eta=1-theta.
+In particular alpha_j+zeta=1-1/j. The coherent fraction is not
+1-alpha_j: the pilot did not lengthen the coherent block.
+
+The proof of audit.txt sections 2--4 applies with general singleton
+fraction alpha_j and coherent fraction zeta. For each fixed j>S0 the
+compact local k-label value at center W is
+  V_k(alpha_j,zeta;beta_W).
+This convergence is uniform in center W over both compact circles:
+entry bounds, derivatives, inverse Fisher norms, transfer resolvents,
+and the trace-distance modulus are uniform. To check uniformity without
+assuming it, take any sequence of centers violating it, extract a
+convergent subsequence, and run the same finite-list triangular-array
+CLT, uniform second-moment bound, Gram limit and fixed-net argument
+along that subsequence. They give convergence to the limiting center's
+experiment, contradicting the supposed violation. Continuity of the
+finite-label risk in the center supplies the comparison of values.
+
+For every possible rounded center choose an actual physical compact
+local k-outcome test with maximum conditional error at most
+  V_k(alpha_j,zeta;beta_*)+1/j
+for all sufficiently large T depending on fixed j. One way to obtain
+this bound is to discard the parallel coordinates in the limiting
+experiment, attenuate beta_W to beta_*, and use a single minimax
+k-label receiver there. Finite nets and Gram square roots lift the
+resulting limiting risk to actual physical POVMs. Equivalently choose
+an approximate local minimax test and use attenuation to bound its value.
+
+There are only finitely many possible centers at each T. Selection of
+their tests after the pilot defines one legitimate k-outcome physical
+POVM independent of true W and i. On the good event its conditional
+error is bounded as above; on the bad event it is at most one. Thus
+  R_Q,T^global <= V_k(alpha_j,zeta;beta_*)+1/j
+                           +C exp(-cj)+C exp(-cT/j).   (U)
+There is no union bound over all possible center choices: the local
+bound is uniform for whichever center the pilot actually selects.
+
+Choose increasing deterministic thresholds N_j so that (L), the uniform
+fixed-j local test bounds and (U) all hold for every T>=N_j; increase
+them further so N_j>=j^3. Set j(T) to be the largest eligible j through
+these thresholds (starting at a fixed sufficiently large integer).
+Then j(T)->infinity, m_T,j(T)/T->0 and T/j(T)->infinity. Formula (U)
+and continuity give
+  limsup_T R_Q,T^global <= V_k(theta,eta;beta_*).
+This proves the first stated limit together with the lower bound.
+
+For the full-edge classical experiment, use the same pilot. The
+remaining local efficient perpendicular score has information
+alpha_j+eta=1-1/j and hence means sqrt(1-1/j)beta_W d_i with unit
+variance. Discarding the nuisance and applying the same classical
+attenuation gives the upper bound
+  C_k(sqrt(1-1/j)beta_*)+1/j+C exp(-cj)+C exp(-cT/j).
+Its diagonal limit is C_k(beta_*). The preceding classical lower bound
+proves the second limit. Strict separation follows from the reduced
+finite-label theorem, and holds for the physical global risks for every
+sufficiently large T.
+
+This construction uses the originally supplied data and arbitrary
+collective POVMs, with a completely finite-valued measurable pilot and
+center selection. It asserts existence, not efficient implementation.
+It preserves every label, each conditional error, both orientation
+components, and the order d_i/sqrt(T). Neither an exponentially accurate
+fixed-contrast approximation nor a continuum error exponent follows.
+
+Only this directory was written. No worktree or disposable build tree
+was created. The arguments and source evidence are intentional retained
+deliverables, and all neighboring source artifacts remain untouched.
