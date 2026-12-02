@@ -1,0 +1,40 @@
+### 9.1. Exact boundary comparison and deterministic prefix limit
+
+The two leading sign pairs at the Pell tie have reset amplitude $A_j$. The inverse frequency formulas of §2 give limiting arm-1 attenuations $1/2,\eta$ and phases $\theta,L\theta$. The square-lattice identity of §7.1 bounds the other Fourier terms by $O(A_j^2)$ uniformly. The rate $I$ has a deficit of more than $0.1427$ against $I(\pi)$ on $[0,2\pi/L]$, is strictly increasing on $(2\pi/L,\pi)$ and satisfies $I''<-1.57$ on $[\pi,B]$. The derivative has opposite signs at the two stated endpoints for $\theta_*$. The interval replay also encloses $T$ and the support difference $S_B-S_{\theta_*}\in(0.00060,0.00061)$, where $S_\theta=2(a_0(\theta)+a_1(\theta))$. The exact row rates converge uniformly to $I$. In the $U=1/2$ design the audit bounds the finite-row gap $T_j-M_jw_j$ below by $0.4679$ for $j\geq11$.
+
+Let $\ell$ be the prefix log likelihood and $p=e^\ell/(1+e^\ell)$. The current first-window marginal $m_j(t)$ is common to both arms and leaves $p$ unchanged. Given a frozen action $x$, the exact conditional second-window density is $p_h^x(y\mid t)=f_h^x(t,y)/m_j(t)$, with the wrapped joint density $f_h^x$ of §8. Denote the conditional error after observing $y$ by $B_j(\ell,t,x)=\int\min\{(1-p)p_0^x,p p_1^x\}\,dy$. The conditional error at the boundary before observing $y$ is $B^-(\ell)=\min(1-p,p)$. For the posterior law $\rho_h$ of prefix work, the last action has exact conditional chance cost
+
+$
+H_h(\rho_h,t,x)
+=\int\rho_h(dv)\int\nu(dz)\frac{k_{\rm first}(t\mid z)}{m_j(t)}
+   \mathbf 1_{\{v+x^2+2xz>0\}},
+$
+
+where $\nu$ is the standard normal law and $k_{\rm first}$ is the first-window kernel. At fixed nonnegative prices the conditional objective adds $2(1-p)\lambda_0H_0+2p\lambda_1H_1$ to $B_j$ before minimizing over the last menu. Mixture averaging gives the two separate arm prices. At $x=0$ this recursion tests the prefix work and still uses the passive second window.
+
+Write $A=A_j,w=w_j,M=M_j$. Fixed nonzero integer combinations of the two leading frequencies eventually have nonzero second frequency. Thus Haar integration in $y$ at fixed $t$ converges to integration over independent phases, uniformly in translations and in continuous test families on compact parameter sets. The exact positive-part form of $B^--B_j$ and the uniform two-pair expansion then give
+
+$
+(B^--B_j)(As,t,x)=\frac A2 r_\theta(s)+o(A)
+$
+
+uniformly in $t,x$ and bounded $s$. The gain vanishes exactly for $|\ell|>C_XA$ since the last log likelihood increment has modulus at most $C_XA$. Each radius is at least its value at zero. Convexity in the scale of each centered symmetric cosine gives $r_\theta\geq r_0$. Symmetry and integration of the positive part give $\int_{\mathbb R}r_\theta(s)\,ds=I(\theta)/2$.
+
+For the deterministic prefix put $S_j=w\sum_{i<M}F_j(x_i^2)$, using the exact rate $F_j$ from §8.1. Under arm 0 the independent increments have mean $-wF_j/2+O(w^2)$, second moment $wF_j+O(w^2)$ and size $O(A)$. For every continuous compactly supported $k$, uniformly over prefixes,
+
+$
+A^{-1}\mathbb E_0[k(\ell/A)]=f(S_j)\int_{\mathbb R}k(s)\,ds+o(1).
+$
+
+The characteristic function of $\ell$ approaches that of $N(-S_j/2,S_j)$ on bounded frequencies. For the scaled increments the modulus has a uniform quadratic deficit near zero. On every compact frequency band away from zero the deficit is bounded below because the leading phases are exactly independent under joint Haar on the two windows and $D_\theta$ has interval support. Fourier inversion for tests with compact Fourier support gives a Gaussian majorant near zero after rescaling and an $O(A^{-1}\rho^{M-1})$ remainder with $\rho<1$. Translating a nonnegative band-limited majorant of a unit interval yields $\sup_z\mathbb P_0(|\ell/A-z|\leq1)=O(A)$. Smoothing compactly supported tests and applying this mass bound gives the stated limit. The mixture tilt $(1+e^\ell)/2$ equals $1+O(A)$ throughout the decision band.
+
+Consequently, for an actual nonempty compact phase menu $E_j$ and an actual fixed reference phase $\theta_{0,j}$ after the same prefix, optimization of the observation error gains
+
+$
+\frac{wf(S_j)}2\int_{\mathbb R}
+  \left[\max_{\theta\in E_j}r_\theta(s)-r_{\theta_{0,j}}(s)\right]\,ds+o(w).
+\tag{9.1}
+$
+
+The error is uniform because the conditional expansion is uniform in $t$, the band has mass $O(A)$ and the integrands belong to an equicontinuous family on a common compact support. Passage to a limiting menu uses Hausdorff convergence and convergence of the reference phase. For a scheduled phase versus zero, the integral relative to keeping the scheduled kick is zero.
+

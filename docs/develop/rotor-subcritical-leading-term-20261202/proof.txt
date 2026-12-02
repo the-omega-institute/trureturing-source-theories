@@ -1,0 +1,635 @@
+A sharp last-boundary separation below the signed-work Pell threshold
+
+1. Statement
+
+Use the exact two-arm experiment of Theory #200, §8, with the uniform
+prior and fresh runs. The controller sees the current first wrapped window
+before selecting its kick. It does not observe the momentum or work.
+The risk is the Bayes error of the full wrapped record and revealed
+independent seed. In each arm the constraint is P_h(W_tot>0)<=alpha_j
+for the same 0<alpha_j<=1/2, fixed before any randomization. Work is the
+sum of the signed pre-reset increments in both arms.
+
+Take the exact Pell tie r_j=L, where L=1+sqrt(2), L'=1-sqrt(2),
+D=L-L', g=4 pi^2, mu=2 sqrt(2), A_j=exp(-g mu j/2) and w_j=A_j^2.
+Choose the physical parameters
+
+  kappa=D^2 log(2)/(g L),   B=3.27,   b=B^2/(L log(2)),
+  M_j=floor(U/w_j),        U=1/2.
+
+These correspond to the covariance and position-error design in Theory
+#200 §1 (one may take P=0, beta=2 and c_0=1 there). The limiting phase
+of an impulse of magnitude |x| is theta=sqrt(L log(2)) |x| in [0,B].
+Set eta=2^(-L^2) and define
+
+  a_0(theta)=sqrt(5/4-cos(theta)),
+  a_1(theta)=sqrt(1+eta^2-2 eta cos(L theta)),
+  I(theta)=2[a_0(theta)^2+a_1(theta)^2].
+
+Let theta_* maximize I on [0,B], and let c=I(0), d=I(theta_*). Section 2
+proves uniqueness, theta_* in (3.22648,3.22650), and
+
+  T=4 log(d/c)/(d-c) in (0.9679,0.9680).
+
+Thus T-U>.4679, and the finite-row threshold T_j of Theory #200 tends
+to T. The subcritical gap persists as j tends to infinity.
+The class comparison below also holds for any other fixed U in (0,T)
+with this same physical design and M_j w_j tending to U.
+
+In the two classes below, the initial seed fixes the entire first M_j-1
+kicks. It may also fix a scheduled final kick a. The final controller
+can use the whole completed prefix, the last first-window observation
+and independent randomization. Every run, including a final run with
+zero kick, supplies its readouts to the decoder.
+
+  * R_j^keep is the optimum when the final decision is to keep a or
+    omit it (use zero). The schedule and a are free at the initial draw.
+  * R_j^last is the optimum when the final controller may choose any
+    kick in [-sqrt(b),sqrt(b)].
+
+A stop in the first class ends kicking at the last boundary. Both classes
+include the passive row and all observation-independent schedules,
+whose optimum is R_j^ind. The unrestricted causal optimum is R_j^fb.
+All statements use the chance inequalities, with positive work as the
+strict exceedance event.
+
+For independent Haar u,v on the circle, define
+
+  D_theta=2 a_0(theta) cos(2 pi u)+2 a_1(theta) cos(2 pi v),
+  r_theta(s)=E[(D_theta-|s|)_+],
+  f(S)=exp(-S/8)/sqrt(2 pi S),
+  K=f(dU)/2 * integral_R [max_(0<=theta<=B) r_theta(s)
+                                           -r_(theta_*)(s)] ds.       (1)
+
+Then K>0. Uniformly over all the common budgets above, as j tends to
+infinity,
+
+  R_j^ind  - R_j^keep = o(alpha_j w_j),
+  R_j^ind  - R_j^last = alpha_j w_j [K+o(1)],
+  R_j^keep - R_j^last = alpha_j w_j [K+o(1)].                          (2)
+
+The smaller keep-or-omit gain has the logarithmic equivalent
+
+  lim_j (1/M_j) log[(R_j^ind-R_j^keep)/alpha_j] = -q_*/8,
+  q_*=theta_*^2/(L log(2)).                                          (2a)
+
+In particular R_j^ind-R_j^fb >= alpha_j w_j [K+o(1)] on this fixed
+subcritical design. The leading term for the unrestricted optimum
+remains open. Even a two-action choice between the scheduled final kick
+of an exact optimum independent schedule and the cap kick gives a
+strictly positive coefficient on this scale. The exact risk, all work
+before the decision, and the cost of using a nonzero final kick are
+included in the comparison.
+
+2. Rate and likelihood support for the chosen cap
+
+The two leading reset amplitudes are A_j at the exact tie. In the units
+of §1 the limiting arm-1 attenuations are 1/2 and eta, and the limiting
+absolute phases are theta and L theta. This follows from the two
+frequency inverse formulas in Theory #200 §§2 and 7, with z=1 and
+z=L^(-1). Hence the limiting absolute coefficients of the density
+difference divided by A_j are a_0(theta) and a_1(theta). Their squares
+give I(theta), the same limiting two-mode rate as F in Theory #200.
+
+For theta in [0,2 pi/L], I(pi)-I(theta) is at least
+2(1+cos(2 pi/L))-8 eta > .1427. On (2 pi/L,pi) both sines in
+
+  I'(theta)=2 sin(theta)+4 eta L sin(L theta)
+
+are positive. On [pi,B], I''<=2 cos(B)+4 eta L^2<-1.57.
+The derivative is positive at 3.22648 and negative at 3.22650.
+Thus the unique global maximum is the indicated interior point.
+The upper support endpoint of D_theta is S_theta=2(a_0(theta)+
+a_1(theta)). At the cap it satisfies
+
+  .00060 < S_B-S_(theta_*) < .00061.                                   (3)
+
+The interval replay in replay.py bounds (3) over the entire enclosed
+root interval and encloses T using I(0) and I(theta_*). The inequalities
+involve only elementary functions of the two exact limiting characters.
+They may also be checked with Taylor series and directed remainders.
+
+For |s| between S_(theta_*) and S_B we have r_(theta_*)(s)=0 and
+r_B(s)>0. The latter uses an open neighborhood of u=v=0 with
+D_B>|s| and positive Haar measure. This proves K>0 from (1). The rate
+measures a second moment. The support comparison supplies a range of
+near-decision posteriors where the cap kick has strictly greater value.
+
+For an explicit lower bound, let |s| range between S_(theta_*)+.0001
+and S_(theta_*)+.0002. For u,v within circle distance .0005 of zero,
+the bound 1-cos(t)<=t^2/2 gives S_B-D_B<.000025. Indeed the upper
+bound is (a_0(B)+a_1(B))(2 pi*.0005)^2. This event has probability
+10^(-6). By (3) we have D_B-|s|>.000375 there, so
+
+  integral_R [r_B(s)-r_(theta_*)(s)]_+ ds > 7.5 * 10^(-14).         (3a)
+
+The interval replay checks the cosine loss bound and f(d/2)>.14.
+Thus the two-action coefficient at U=1/2 exceeds 5 * 10^(-15).
+
+3. Finite-row kernels and the last-boundary recursion
+
+Write A=A_j, w=w_j and M=M_j in the remaining proof. Define
+K_j=kappa L^(-2j) as in the physical source, and let J exchange the
+coordinates. The exact unforced covariance is C_h=Sigma_j+h K_j J with
+
+  (m,n) Sigma_j (m,n)^T
+     =j[r_j L^(2j)(n-mL)^2 + r_j^(-1)L^(-2j)(n-mL')^2].
+
+Conditional on the fresh momentum Z=z, the joint density k_h(t,y|z,x)
+is the periodization of the Gaussian with covariance C_h-v_h v_h^T
+and mean v_h z+h sqrt(K_j) x e_2, where v_h=sqrt(K_j)(1,h)^T. Here t
+is the first wrapped observation and y is the second. The independent
+Haar starts can be included in the seed or history. Use nu for the
+standard normal law of z. Let f_h^x(t,y)=integral k_h(t,y|z,x) nu(dz).
+The first marginal f_1(t) in the notation of Theory #200 is common
+to the two arms and all kicks. To distinguish it from the arm-1
+joint density, denote it here by m_j(t). The observation kernel at
+the actual boundary decision is p_h^x(y|t)=f_h^x(t,y)/m_j(t).
+All these formulae use the full finite-row wrapped densities.
+
+For a completed prefix let ell be its exact log likelihood and let
+p=e^ell/(1+e^ell). The current t has common marginal and leaves p
+unchanged. With an action x, the conditional Bayes errors after the
+second window and at the last boundary before that window, with the
+current first readout already available, are respectively
+
+  B_j(ell,t,x) = integral_0^1 min((1-p)p_0^x(y|t),
+                                      p p_1^x(y|t)) dy,
+  B^-(ell) = min(1-p,p).
+
+Define D_j(ell,t,x)=B^-(ell)-B_j(ell,t,x). In particular zero kick has
+its own continuation value D_j(ell,t,0). It supplies actual passive
+information, and stopping kicks never discards this window.
+
+For the signed-work term let rho_h be the conditional law of the
+prefix work in arm h given its observations and seed. It is obtained
+by the iterated updates of Theory #200 §8.3, which multiply by
+k_h(t,y|z,x) and translate the work variable by x^2+2xz before
+normalizing. At the final boundary the exact conditional hazard is
+
+  H_h(rho_h,t,x)
+   = integral rho_h(dv) integral nu(dz) [k_first(t|z)/m_j(t)]
+                                    1_{v+x^2+2xz>0},                (4)
+
+where k_first(t|z)=integral k_h(t,y|z,x) dy is common and independent
+of x. The new momentum is independent of the prefix before t. The
+integral retains the dependence of the boundary momentum on t.
+When x=0 the tested work in (4) is exactly the prefix work.
+
+For fixed nonnegative prices lambda_h, the terminal Bellman objective
+before averaging over the completed prefix and t is
+
+  inf_(x in menu) [ B_j(ell,t,x)
+       +2(1-p) lambda_0 H_0(rho_0,t,x)+2p lambda_1 H_1(rho_1,t,x) ].   (5)
+
+Averaging under the equal mixture converts the two weighted terms into
+the separate arm prices. Conditional on deterministic prefix actions,
+one integrates (5) over the exact prefix laws and the last first window.
+At fixed prices the initial optimization is the infimum over
+deterministic prefixes and scheduled kicks for the class in question. For the finite menu
+the minimum is measurable. For the full interval use a countable
+dense menu containing zero. Away from zero (4) is continuous in x
+since the current conditional momentum has a density and the
+strict threshold has conditional probability zero at fixed x there.
+Zero is included outright. B_j is continuous in x. The infimum over
+the dense menu is therefore exact, with measurable epsilon-optimal
+choices by enumeration. This also proves the recursion for policies
+using the entire observed history and supplementary seed. For the
+constrained value, the initial mixtures give a bounded concave,
+nondecreasing gain as a function of the two interior budgets. The
+supporting-price argument of Theory #200 §8.3 applies to (5), giving
+the constrained gain as the infimum of the priced gain plus
+lambda_0 alpha_j+lambda_1 alpha_j. The estimates below work directly
+with the two costs and need no bound on the supporting prices.
+
+Here are bounds for these exact costs. Conditional on a full transcript
+and seed, the momentum law relative to the product of standard
+normals has density prod_i d_i(z_i). Each factor integrates to one
+and is 1+O(A) uniformly, from the wrapped kernels and the product
+factorization in Theory #200. The integrals of its square and its
+reciprocal are bounded by (1+Cw)^M. On that product reference,
+the actions on the transcript are fixed, and W_tot has law N(Q,4Q)
+if Q=sum_i x_i^2>0. Cauchy-Schwarz and the normal tail bound give,
+uniformly in the transcript and arm,
+
+  P_h(W_tot>0 | transcript,seed)>=c_work>0  on Q>0,
+  P_h(W_tot<=0 | transcript,seed)<=C exp(-Q/16)  on Q>0.              (6)
+
+These bounds are for the actual conditional work. In particular a
+deterministic prefix of charge Q_p>=epsilon M forces both hazards
+of any final rule into [1-C exp(-epsilon M/16),1]. This use of (6)
+retains the signed accumulated work even if the controller later
+chooses zero. For a deterministic whole-row schedule of charge
+Q>0 the unconditional hazard is exactly p_work(Q)=Phi(sqrt(Q)/2)
+in each arm, since its momenta are independent standard normals.
+As proved in Theory #200 §8.3,
+
+  gamma_j=max_(deterministic Q>0) [R_j^pass-R_j(schedule)]/p_work(Q),
+  R_j^ind=R_j^pass-alpha_j gamma_j.                                   (7)
+
+The maximum is attained for large j, gamma_j is bounded below by a
+positive constant, and every maximizer has Q>=rho M for a constant
+rho>0. The joint threshold result, or the deterministic weak limit
+below, gives gamma_j -> R(cU)-R(dU) with R(S)=Phi(-sqrt(S)/2).
+
+4. The conditional Bayes gain on the last run
+
+The square-lattice identity of Theory #200 gives an O(A^2) uniform
+Fourier remainder after the two leading sign pairs. This applies to
+both joint observation densities and, after division by m_j(t),
+the two conditional densities. With theta=sqrt(L log(2)) |x|,
+write
+
+  p_1^x(y|t)-p_0^x(y|t)= A d_{j,t,x}(y)+O(A^2),
+
+where d_{j,t,x}(y) is the real sum of the two pairs at frequencies
+n_{j,0},n_{j,-1}. Its positive-frequency coefficients, using either
+signed representative of each pair, are
+[eta_(j,k) exp(-2 pi i n_(j,k) sqrt(K_j)x)-1] exp(2 pi i m_(j,k)t)
+up to a common factor 1/m_j(t)=1+O(A^2). Their moduli converge to
+a_0(theta),a_1(theta) uniformly over the whole kick interval.
+Also |log(p_1^x/p_0^x)|<=C_X A for a row-independent C_X.
+
+At a fixed t, Haar integration in y of any continuous function of
+the two character phases converges to integration against two
+independent Haar phases. In fact any fixed nonzero integer
+combination of the two lattice basis vectors has nonzero n
+for large j, by the inverse formula in Theory #200. Thus each
+fixed nonconstant trigonometric monomial in the two phases has
+zero integral for large j, uniformly in translations of the phases.
+Approximation by trigonometric polynomials gives the claim.
+It holds uniformly for compact families of continuous integrands,
+by a finite uniform net. This includes the positive-part functions
+below with bounded s and coefficients in the compact kick range.
+
+For ell=A s>=0 the exact expression for D_j is
+
+  D_j(A s,t,x)=(1+e^(A s))^(-1)
+                  integral (p_0^x-e^(A s)p_1^x)_+ dy.
+
+For s<0 the positive part is (e^(A s)p_1^x-p_0^x)_+ with the same
+prefactor. Use p_h^x=1+O(A), the displayed Fourier expansion, and
+the 1-Lipschitz positive part. The resulting two limits agree for
+s and -s because D_theta in (1) is symmetric in sign. Uniformly
+in t, x and s in any bounded interval,
+
+  D_j(A s,t,x)=(A/2) r_theta(s)+o(A).                                  (8)
+
+For |ell|>C_X A all actions have D_j=0 exactly, since the posterior
+decision cannot change. In using (8) fix C_X sufficiently large to
+also contain the supports of all limiting r_theta.
+
+For each fixed theta both a_k(theta)>=a_k(0). For any convex function
+phi of the sum of two independent centered symmetric variables, its
+expectation weakly increases when either nonnegative scale increases.
+Indeed the expectation as a function of that scale, conditional on
+the other variable, is even and convex. With the positive-part payoff
+this yields r_theta(s)>=r_0(s). For all theta,
+
+  integral_R r_theta(s) ds = E(D_theta^2)/2 = I(theta)/2.              (9)
+
+To see this, integrate E[(D_theta-s)_+] over s>=0 to get
+E[(D_theta)_+^2]/2, double by evenness in s, then use symmetry of
+D_theta. The factor 1/2 in (8) comes from the equal posterior weights
+at the crossing. The integral in (9) governs the average value of
+a fixed kick. The pointwise maximum in (1) can improve this average
+because it can respond to the posterior before the last boundary.
+
+5. A local limit for exact deterministic prefixes
+
+Consider any deterministic prefix of n=M-1 kicks. Let
+X_{j,i} be its individual exact log likelihood increments and
+ell=sum_i X_{j,i}. Under arm 0 the increments are independent.
+Define S_j=w sum_(i<=n) F_j(x_i^2), with F_j the finite-row
+rate of Theory #200. The values S_j stay in a fixed compact
+subinterval of (0,infinity) because F_j is uniformly positive,
+bounded, and n w tends to U. We prove, uniformly in the prefix,
+for every continuous compactly supported test function k,
+
+  A^(-1) E_0[k(ell/A)] = f(S_j) integral_R k(s) ds+o(1).              (10)
+
+We also prove sup_z P_0(|ell/A-z|<=1)<=C A. At any bounded ell/A
+the change of measure to the equal mixture is (1+e^ell)/2=1+O(A),
+so (10) and the local mass bound there hold for the mixture too.
+
+The finite-row moment estimates of Theory #200 §8.1 give
+E_0 X_{j,i}=-w F_j(x_i^2)/2+O(w^2),
+E_0 X_{j,i}^2=w F_j(x_i^2)+O(w^2), and |X_{j,i}|<=C_X A.
+For bounded real t, the product characteristic function of ell is
+
+  E_0 exp(i t ell) = exp(-i t S_j/2-t^2 S_j/2)+o(1)                  (11)
+
+uniformly in the prefix and on each bounded t-domain. Expand each
+factor to second order with O_t(A^3) error, and sum the logarithms.
+In particular along any sequence S_j->S the actual log likelihood
+converges in distribution to N(-S/2,S). The density of this law
+at zero is f(S).
+
+For local control put phi_{j,x}(t)=E_0 exp(i t X_{j,x}/A).
+For small |t|<=t_0 we have |phi_{j,x}(t)|<=exp(-c_1 t^2),
+uniformly in x and j. Indeed X_{j,x}/A is bounded with variance
+bounded below. For an independent copy the identity
+1-|phi|^2=E[1-cos(t(X-X')/A)] and the quadratic lower bound on
+1-cos prove the claim. On any fixed range t_0<=|t|<=D_0
+we have |phi_{j,x}(t)|<=rho(D_0)<1 for all large j. To see this,
+under arm 0 the wrapped pair density is 1+O(A), and the
+scaled log likelihood is its leading character difference plus
+O(A). For joint Haar (t_first,y) the two character phases are
+independent Haar exactly. The vectors associated with 1 and
+L^(-1) form an integral basis under the frequency change
+z=(-L)^j(n-mL), of determinant of absolute value one. Thus
+phi_{j,x}(t) converges uniformly on such compact ranges to
+E exp(i t D_theta), by uniform convergence of the leading
+coefficients in modulus. This characteristic function has
+modulus strictly below one for every nonzero t because D_theta
+has a full interval as its support. Continuity and compactness
+give the bound also uniformly in theta.
+
+First let k be Schwartz with a compactly supported Fourier
+transform. With the Fourier convention k(s)=(2 pi)^(-1)
+integral exp(i v s) hat k(v) dv, the left side of (10) is
+
+  (2 pi)^(-1) integral hat k(A t)
+                              prod_(i<=n) phi_{j,x_i}(A t) dt.
+
+For |A t|<=t_0 the product is bounded by exp(-c_1 n w t^2).
+On the remaining bounded Fourier band in A t the integral is
+O(A^(-1) rho^n). Equation (11) and dominated convergence,
+uniformly in S_j on its compact interval, prove (10)
+for these tests by Gaussian Fourier inversion at zero.
+
+For the mass bound choose a nonnegative Schwartz function with
+compactly supported Fourier transform that exceeds one on [-1,1].
+For instance square and rescale the inverse transform of a real
+even nonnegative smooth function supported sufficiently near zero.
+For its translations the same Fourier bounds, taking absolute
+values, give the O(A) bound uniformly in the center. To extend (10)
+to a continuous compactly supported k, convolve k with dilates
+of a normalized such Schwartz function forming an approximate
+identity. The approximants are Schwartz with compact Fourier
+support. They converge uniformly on bounded intervals. Outside
+an interval larger than the support of k their errors have
+summable suprema on unit intervals, with that sum tending to
+zero by rapid decay of the dilated kernel. The mass bound controls
+the integral of the error against A^(-1) times the law. This proves
+(10). A finite uniform net on a common compact support extends it
+uniformly to compact families of continuous tests, using the same
+mass bound. This argument provides information at scale A even
+when a weak limit for ell alone does not estimate such intervals.
+
+For later use, the Bayes risk of any deterministic prefix with a
+fixed last kick is R(S_j)+o(1), uniformly in the prefix and final
+kick. This follows from (11) and the continuous bounded risk
+payoff min(1,exp(ell))/2 under arm 0. The last increment is
+uniformly O(A). The deterministic passive risk tends to R(cU).
+This establishes the deterministic weak limits with the exact
+terminal decision and yields the limit for gamma_j in (7):
+small-charge schedules have gain at most C sqrt(wQ) by the
+entropy bound of Theory #200 §8.2 and have hazard at least 1/2.
+For Q>=epsilon M the work hazard tends to one. Their S_j is
+at most dU+o(1), with equality asymptotically for a fixed
+maximizing kick on every run. Let epsilon tend to zero in
+the small-charge bound.
+
+6. Asymptotic last-boundary optimization
+
+For a deterministic prefix, its exact law up through the last
+first window is common to all final rules. For an actual nonempty
+compact phase menu E_j and actual fixed reference phase theta_0,j
+after the same prefix, the optimized observational gain is
+
+  w f(S_j)/2 * integral_R [max_(theta in E_j) r_theta(s)
+                                        -r_(theta_0,j)(s)] ds+o(w),  (12)
+
+uniformly over the menus, reference phases and prefixes. Replacing E_j
+and theta_0,j by their limits uses Hausdorff convergence of E_j and
+convergence of theta_0,j. To prove (12), take the conditional maximum
+of D_j, subtract the reference D_j, and apply (8).
+The error is supported on |ell|<=C_X A and is uniformly o(A)
+there. The mass bound of §5 makes its integrated size o(w).
+Use (10) for the integrated leading term. The test functions
+in (12) are uniformly Lipschitz in s with a common compact
+support, giving the needed uniformity. Conditioning on the
+last first window causes no additional term since (8) holds
+uniformly in t and the readout has common marginal.
+
+For the keep-or-omit menu compare to its scheduled kick a.
+The integral in (12) is zero by r_theta>=r_0.
+For the full interval compare to the fixed kick of phase
+theta_*. Write I_* for the integral in (1) without its
+factor f(dU)/2. The full menu's optimal observational gain
+relative to that fixed final action is w f(S_j) I_*/2+o(w).
+
+Here is the budget argument accounting for every initially
+randomized branch. Condition on the initial choice of prefix
+and on any independent ancillary seed fixed in advance.
+Let G be this branch's gain from the exact passive row, and
+let H=(H_0+H_1)/2 denote its unconditional mixture hazard,
+with H_h here the branch's arm-specific event probability.
+We bound G/H whenever H>0, as this integrates using
+E H<=alpha_j even when the branch-specific costs differ
+across the arms.
+
+For a large-charge prefix Q_p>=epsilon M, (6) gives
+H=1+O(exp(-epsilon M/16)). In the keep-or-omit class the
+reference schedule's gain is at most gamma_j by (7), and
+(12) gives G/H<=gamma_j+o(w) uniformly. In the full menu
+class denote the fixed theta_* reference gain by G_*.
+It satisfies G_*<=gamma_j by (7), and
+
+  G/H <= G_*+w f(S_j) I_*/2+o(w).                                     (13)
+
+For any sequence of such branches with G/H>=gamma_j-o(1),
+the deterministic weak limits in §5 imply S_j->dU.
+Indeed S_j<=dU+o(1), and if it stays below dU by a fixed
+amount along a subsequence, strict decrease of R on
+positive information times gives G_*<gamma_j by a fixed
+amount there. Consequently the uniform limsup of
+(G/H-gamma_j)/w is at most K over large-charge prefixes.
+This last implication follows by applying (13) to any
+sequence that would exceed K by a positive constant.
+
+If 0<Q_p<epsilon M, then Q>0 always, so H>=c_work by (6).
+The KL chain rule and the frozen-kernel entropy bound of
+Theory #200 §8.1 give G<=C sqrt(w(Q_p+b)). Namely compare the
+active observation law to the passive one along the same
+observed coordinates. The first-window kernels and seed agree,
+and the conditional second-window entropy is bounded by Cw x_i^2.
+Pinsker and the variational Bayes risk bound give the claim
+after averaging over the arms. Choose epsilon fixed small enough
+that G/H stays strictly below the positive limit of gamma_j.
+
+If Q_p=0, the observations up through the last first window
+are entirely passive. On the event of a nonzero final kick
+the conditional gain over the passive final action is at
+most C A, by the uniform kernel bound, and elsewhere it is
+zero. Using (6) yields H>=c_work P_mix(x_M!=0), so G/H<=C A
+when H>0. If H=0 the branch is passive by (6) and has zero
+gain. Thus arbitrary initial mixtures, including branch
+activation at rates much smaller than w, are covered. The
+upper bounds for gains are alpha_j[gamma_j+o(w)] and
+alpha_j[gamma_j+K w+o(w)], respectively.
+
+For attainment take a maximizing independent deterministic
+schedule in (7) as the active branch. Its Q_p>=rho M-b.
+Its risk and (7) force S_j->dU by the deterministic weak
+limits. In addition its scheduled last phase theta_j
+tends to theta_*. In fact, replacing the final phase by
+theta_* changes either hazard of this deterministic
+schedule by at most O(exp(-c M)) for some c>0.
+By (12) for two singleton menus and (9), the reduction in
+error from this replacement is
+
+  w f(S_j) [I(theta_*)-I(theta_j)]/4+o(w).
+
+The defining optimality of the schedule in (7) and the
+exponentially small difference in hazard imply
+I(theta_j)->d. Uniqueness gives theta_j->theta_*.
+Permuting runs preserves both product decision risk and
+the exact work law, so this argument also gives uniform
+convergence of the phases of all actions of any maximizing
+deterministic schedule to theta_*.
+
+Now replace its final action by a measurable optimizer of
+the exact observation part of (5) in the full interval,
+or a measurable choice within w^2 of its infimum. By
+(12) with theta_0=theta_j, the exact active risk improves
+by w [K+o(1)]. Activate this branch on an independent
+alpha_j-coin and otherwise run the passive schedule.
+Each arm's exact chance cost is at most alpha_j, with
+zero work on the passive branch. The deterministic active
+gain was gamma_j p_work(Q)=gamma_j+O(exp(-c M)), so the
+resulting gain is at least alpha_j[gamma_j+w(K+o(1))].
+The independent construction already attains alpha_j gamma_j
+in the keep-or-omit class. Subtracting (7) proves (2).
+All exponential errors are o(w), and the budget only
+multiplies the active branch and branchwise upper bounds.
+
+For the two-action implementation take the same maximizing
+schedule and compare its scheduled last kick with the positive
+cap kick using B_j(ell,t,x). The same proof gives its gain
+over R_j^ind as alpha_j w [K_2+o(1)], where
+
+  K_2 = f(dU)/2 * integral_R [r_B(s)-r_(theta_*)(s)]_+ ds > 0.
+
+The last passive opportunity cost is included in both full-row
+risks. The new branch changes the decision error itself on
+near-indifferent prefixes.
+
+7. Logarithmic rate for keeping or omitting the final kick
+
+We first show that, in a fixed neighborhood of theta_*, the exact
+last-run decision gain from a scheduled kick is always at least
+the gain from omitting it, for all sufficiently large j. Both
+a_k(theta_*) are strictly greater than a_k(0). Indeed theta_*
+and L theta_* lie in (pi,3 pi/2) and (2 pi,3 pi), respectively.
+In a neighborhood N of theta_* there is a constant lambda>1 with
+a_k(theta)>=lambda a_k(0) for k=0,1. The convex comparison of §4
+shows that r_theta(s)>=E[(lambda D_0-|s|)_+] on N. Choose a fixed
+delta_0>0 with S_0+delta_0<lambda S_0. For |s|<=S_0+delta_0,
+the latter expectation exceeds r_0(s) strictly, since the event
+D_0>|s|/lambda has positive probability. The difference has a
+positive minimum on this compact s-interval by continuity. Thus
+by (8), D_j(ell,t,a)>=D_j(ell,t,0) uniformly for phases in N
+and |ell|<=A(S_0+delta_0). The passive scaled log increment has
+modulus at most S_0+o(1), uniformly in t,y, by the leading Fourier
+expansion in §4. Outside that interval D_j(ell,t,0)=0 exactly,
+proving the comparison at all posteriors.
+
+For a branch with deterministic prefix and a causal last kick,
+the actual normalized work satisfies W_tot>=W_p-2 sqrt(b)|Z_M|,
+where W_p is its accumulated prefix work. The fresh Z_M is
+independent of W_p in each arm before the final run. This bound is
+pathwise, including when x_M uses t. Markov's inequality yields
+
+  P_h(W_tot<=0) <= E_h exp(-W_tot/4)
+               <= E_h exp(-W_p/4) E exp(sqrt(b)|Z_M|/2)
+                = C_b exp(-Q_p/8),                                  (14)
+
+using W_p~N(Q_p,4Q_p) for a positive deterministic prefix charge
+Q_p. Thus the exponential rate here retains the actual momentum
+and signed work even for the selected final kick.
+
+Consider any branch in the keep-or-omit class with positive H
+and G/H>gamma_j. Section 6 excludes small-charge prefixes
+uniformly. For the other prefixes, (12), (9) and the weak risk
+limits imply S_j->dU along any sequence of such branches. It
+follows that Q_p/M->q_* uniformly on those branches. Indeed F_j
+converges uniformly to the rate with a unique maximum at q_*.
+For every fixed charge distance from q_* there is a positive
+rate deficit on the compact complement. Since the normalized
+sum of deficits tends to zero, the fraction of prefix kicks
+in that complement tends to zero. Bounded charges give the
+claim for their average.
+
+The scheduled final phase must belong to N for all sufficiently
+large j on these branches. Otherwise uniqueness gives a uniform
+rate deficit in the final action on a subsequence. Equation (12),
+now compared to the fixed final kick theta_* in the same prefix,
+and (9) would give an observational gain at most a strictly
+negative constant times w on that subsequence. Here we used
+max(r_theta,r_0)=r_theta. The reference schedule has gain at
+most gamma_j and (14) makes the division by H change the branch
+gain by o(w), contradicting G/H>gamma_j.
+
+With phase in N the exact decision comparison bounds the branch
+gain by the gain from keeping a regardless of the prefix. That
+fixed schedule has gain at most gamma_j p_work(Q_p+a^2)<=gamma_j.
+For every 0<epsilon<q_* and all sufficiently large j, the
+high-ratio branches therefore satisfy
+
+  G/H-gamma_j <= C exp(-(q_*-epsilon) M/8),
+
+by (14) and Q_p/M->q_*. This also bounds every other branch
+with positive H, since its ratio is at most gamma_j. Integrate
+with E H<=alpha_j for the upper logarithmic bound in (2a).
+
+For its lower bound use the single omitted kick of Theory #200
+§8.5 on a sorted maximizing deterministic schedule in (7).
+This is a member of the keep-or-omit class. With q_s the largest
+scheduled charge and Q the full charge, that result gives a
+gain over R_j^ind of
+
+  alpha_j gamma_j Phi(-sqrt(Q)/2) [exp(q_s/8)-1] [1+O(A)].
+
+In §6 we showed that every scheduled charge of any maximizing
+schedule tends uniformly to q_*. Thus q_s->q_*>0 and Q/M->q_*.
+The normal tail has log Phi(-sqrt(Q)/2)=-Q/8+O(log Q).
+This gives the lower logarithmic rate and proves (2a), uniformly
+over the budgets. In particular, the signed-work tail and the
+change in decision risk occur on distinct scales in the two
+last-boundary policy classes.
+
+8. Source and novelty
+
+Physical normalization, covariance and feedback timing come from
+ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK in trureturing-source-theories,
+Theory #165 (dc61a2ac7b6d79a7e3f4f996fc6a88294216475c) and Theory #200
+(281aeaea497f89110f21e6481b0a0f3a51e4c6a9). The local proof
+../rotor-subcritical-feedback-20261202/proof.txt and its audit supply
+the moment estimates, exact work disintegration, and independent
+optimum. Theory #200 §8.5 deletes one scheduled kick on decisive
+prefixes, preserving the active risk exactly and saving signed-work
+chance in both arms. Its risk correction is of order
+alpha_j Phi(-sqrt(Q)/2) for the schedules here. The present
+last-boundary choice among nonzero kicks gives the correction of
+order alpha_j w_j=alpha_j exp(-g mu j), using the two-cosine
+likelihood law on prefixes near zero log odds.
+
+The joint-limit proof ../theory-rotor-jacobi-20261201/rotor-joint-rare-work-proof.txt
+establishes first-order equality below threshold. The later
+../rotor-threshold-second-order-20261201/proof-revised.txt works near
+the moving threshold. The switch and stopping theorems in
+../rotor-unrestricted-pell-chance-feedback/proof.txt and
+../rotor-pell-rare-chance-sharp/proof.txt optimize a limiting
+activation event, with a Gaussian information clock. The finite
+menus in ../rotor-chance-work-sharp-stopping/proof.txt and work
+estimates in ../rotor-actual-work-feedback/proof.txt address larger
+information transfers or decisions at other budget regimes. None
+of those results yields (12), where rank by variance is separated
+from rank by the support of a finite-row likelihood at the exact
+decision boundary. Gaussian laws in this proof enter the local
+limit for deterministic prefix density and the true law of work
+for fixed schedules. The risk comparison uses the original
+finite-row kernels, and the last-boundary payoff in (1) retains
+both physical Pell characters.

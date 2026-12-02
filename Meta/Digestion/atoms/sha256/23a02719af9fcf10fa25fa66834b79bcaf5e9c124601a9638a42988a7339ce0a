@@ -1,0 +1,10 @@
+### 9.4. Attribution and reproduction
+
+Theory #200 §8.5 credits the single-kick policy with preserving active risk on decisive prefixes and saving signed-work chance in both arms. Its gain over the independent optimum is of order $\alpha_j\Phi(-\sqrt Q/2)$ for the schedules here. Theorem 9.1 obtains the order-$\alpha_j w_j$ gain from the exact posterior decision near zero log odds with a choice among nonzero final kicks. Theorem 9.2 establishes optimality of the logarithmic rate within the keep-or-omit class.
+[Theory #200](https://github.com/the-omega-institute/trureturing-source-theories/pull/200)
+
+The proof companion gives the finite-row kernels, probability disintegration, local limit and uniform budget arguments. The independent audit records the adjudicated scope and a separate interval certification. Run the supplied interval replay with Python 3 and mpmath.
+[Proof](../rotor-subcritical-leading-term-20261202/proof.txt) ·
+[Interval replay](../rotor-subcritical-leading-term-20261202/replay.py) ·
+[Independent audit](../rotor-subcritical-leading-audit-20261202/audit.txt)
+

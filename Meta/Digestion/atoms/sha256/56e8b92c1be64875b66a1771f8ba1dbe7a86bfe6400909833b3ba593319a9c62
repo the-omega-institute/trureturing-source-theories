@@ -1,0 +1,38 @@
+## 9. Sharp last-boundary separation at a fixed subcritical horizon
+
+Use the exact experiment of §8 with the equally likely arms and fresh runs. Before any randomization, fix a common $0<\alpha_j\leq1/2$ and impose both inequalities
+
+$
+\mathbb P_0(W_{\rm tot}>0)\leq\alpha_j,\qquad
+\mathbb P_1(W_{\rm tot}>0)\leq\alpha_j.
+$
+
+Here $W_{\rm tot}$ is the sum of the signed pre-reset increments in either arm. The controller sees the current first wrapped window before selecting a kick. The decoder uses the full wrapped record and revealed independent seed, including the second window of a zero-kick run.
+
+At the exact Pell tie $r_j=L$, put $\mu=2\sqrt2$, $A_j=e^{-g\mu j/2}$ and $w_j=A_j^2$ in the notation of §1. Choose $\kappa=\Delta^2\log(2)/(gL)$, $B=3.27$ and $b=B^2/(L\log(2))$. A normalized kick $x\in[-\sqrt b,\sqrt b]$ has limiting phase $\theta=\sqrt{L\log(2)}|x|$. Put $\eta=2^{-L^2}$ and define
+
+$
+\begin{aligned}
+a_0(\theta)&=\sqrt{5/4-\cos\theta},&
+a_1(\theta)&=\sqrt{1+\eta^2-2\eta\cos(L\theta)},\\
+I(\theta)&=2\bigl(a_0(\theta)^2+a_1(\theta)^2\bigr),&
+c&=I(0),\qquad d=I(\theta_*),
+\end{aligned}
+$
+
+where $\theta_*$ is the unique maximizer of $I$ on $[0,B]$. One has $\theta_*\in(3.22648,3.22650)$ and $T=4\log(d/c)/(d-c)\in(0.9679,0.9680)$. In particular $M_j=\lfloor(1/2)/w_j\rfloor$ gives a fixed subcritical horizon $U=1/2$ with $T-U>0.4679$. The results below hold for this design at any fixed $U\in(0,T)$ and $M_j w_j\to U$.
+
+In both last-boundary classes the initial seed fixes the $M_j-1$ prefix kicks. The controller can use the completed prefix, the current first window and independent randomization to select the last kick. In the keep-or-omit class the seed also fixes a free scheduled last kick $a$ and the final menu is $\{0,a\}$. In the interval class the final menu is $[-\sqrt b,\sqrt b]$. Write $R_j^{\rm keep}$ and $R_j^{\rm last}$ for their respective optimal Bayes risks. Each class optimizes its own prefix and initial mixture. Write $R_j^{\rm ind}$ for the optimum over observation-independent schedules and $R_j^{\rm fb}$ for the unrestricted causal optimum, all with the same two budgets.
+
+For independent Haar phases $u,v$ on the circle, let
+
+$
+\begin{aligned}
+D_\theta&=2a_0(\theta)\cos(2\pi u)+2a_1(\theta)\cos(2\pi v),\\
+r_\theta(s)&=\mathbb E[(D_\theta-|s|)_+],\qquad
+f(S)=\frac{e^{-S/8}}{\sqrt{2\pi S}},\\
+K&=\frac{f(dU)}2\int_{\mathbb R}
+\left[\max_{0\leq\theta\leq B}r_\theta(s)-r_{\theta_*}(s)\right]\,ds .
+\end{aligned}
+$
+
