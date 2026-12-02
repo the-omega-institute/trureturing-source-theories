@@ -1,0 +1,10 @@
+### 4.5. Scope, attribution and replay
+
+For $0<\varepsilon\le10^{-8}$ the unrestricted minimum established by the audited arguments remains unresolved in $[10,13]$. The lower bound of ten comes from Theorem 1.1 and §B.1, and the upper bound of thirteen from Appendix A and §B.5. At arbitrary total effect rank Theorem 4.1 requires the stated maximal term. The endpoint statements in Proposition 4.2 apply at zero, and the positive-interval results include $10^{-8}$. The exact interval replay encloses zero for the numerical inequalities, while the strict-positive coordinate and input-ray arguments divide by $\varepsilon$.
+
+The support exclusions and the short-case conditions of this appendix are repository-derived results for the original witness, extending the merged results of Theory #148, #152 and #168. The archived full proof and exact replay are the revisions identified by SHA-256 in the independent audit. The endpoint support classification and the all-outcome-count scope of the input-span exclusion follow the independent audit’s refinements. Run the command below with Python 3.9.6 and SymPy 1.14.0 from the repository root. The replay uses the archived sibling dependency for the original witness and outward dyadic arithmetic. [Pinned predecessor](https://github.com/the-omega-institute/trureturing-source-theories/blob/43f6aabb333d6efb38c2e47013c46abf15275aaf/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md) · [Full proof](../ppt-preparation-complex-lower-20261202/proof.txt) · [Independent audit](../ppt-preparation-complex-audit-20261202/audit.txt) · [Exact replay](../ppt-preparation-complex-lower-20261202/replay.py) · [Original-witness replay dependency](../theory-ppt-rank14-length-20261201/replay.py)
+
+~~~sh
+python3 -B docs/develop/ppt-preparation-complex-lower-20261202/replay.py
+~~~
+

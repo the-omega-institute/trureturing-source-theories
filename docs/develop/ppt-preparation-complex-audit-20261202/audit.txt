@@ -1,0 +1,402 @@
+Independent audit of the original complex 3 × 5 PPT Choi witness
+2026-12-02
+
+The six residual restrictions and the ten- and eleven-outcome
+consequences in proof.txt are sound for 0 < ε ≤ 10^(-8). All six
+conditions fix the maximal rank-two term on its specified preparation
+line. The consequent minimum of thirteen holds with arbitrary total
+effect rank. The count is attained at z and f_0. The unrestricted
+positive-interval minimum remains in [10,13]. At ε=0 the maximal-z
+minimum is still thirteen. All five coordinate residuals there support
+rank-two products, and a twelve-outcome realization actually contains
+the maximal f_0 term. The upper endpoint 10^(-8) is included in every
+positive-interval conclusion.
+
+1. Identity of the witness and merged sources
+
+The local committed Theory file at merge
+43f6aabb333d6efb38c2e47013c46abf15275aaf (PR #168), the current local
+Theory file, and the archived append-ready.txt were byte-identical
+(109015 bytes, SHA-256
+b329114868f92e67443ce3de62bf1306bc1aa0da871f908d03c6361f30cc4948).
+I read the blob at that exact merge and confirmed ancestry in the
+local origin/dev. The PR #148 merge 39c5d8c4219a91834133dca8b35e326bc36abb6b
+and PR #152 merge 7b858aead0f832cb8ddef847304d99b3230597fd contain
+exact prefixes of 40571 and 53182 bytes.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/43f6aabb333d6efb38c2e47013c46abf15275aaf/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md
+
+Theorem 1.1 and §1.5 (#148) give the witness, the closed-interval PPT
+ranks (14,14), pure-product length fourteen, the lower bound of ten
+with arbitrary effects, and the classification of input-span effects
+away from h. Appendix A (#152) gives the thirteen-outcome construction
+at f_0. In #168, B.1 gives the unique full-support 5+5 relation for ten
+outcomes at every total rank and the uniform span obstruction used
+below. B.2 gives the supported subtraction formula and the restrictions
+at h. B.3 identifies the paired-maximal last-plane effect at z for
+positive ε and the rank-twelve residual on the closed interval. B.4
+gives the twelve-outcome retained-tail endpoint theorem, including its
+weighted-subterm hypothesis. B.5 gives thirteen outcomes with maximal
+z on the closed interval. Thus the two attainment results are
+inherited. The six residual exclusions, the X_k-ray pairing
+calculation, and the short-case consequences audited here go beyond
+those sources.
+
+I rebuilt F_full(t)=I+t² A/100+t B in the physical input basis and
+inverted it over Q(i). With E having columns e_1, 2e_2, its compressed
+inverse E*F_full(t)^(-1)E equals G(t), and the exact sums give the M
+and Λ in proof.txt. The expression ((−1+i)/2)(h−iTh/2) gives
+z/Δ=(-1,3−i,−3+3i,1−3i,i) componentwise, the original perturbation.
+Both z and conjugate z have vanishing moments through degree two
+after division by Δ. The two PPT sides in the proof are H and the
+entrywise conjugate of its input partial transpose. Its positive
+product with (X,b) therefore gives (X,conjugate b) on the second
+side. Whitening P gives the simple null direction with slices
+F_full(t)^(-1)E(r,1)^T, common to both sides and independent of ε.
+The exact moment map has complex rank three on those slices and real
+kernel Rh. Input filtering by N^(-1/2), trace convention 1/3, and
+transposing the filtered input factor give exactly the POVM convention
+of the merged theorem. The filter preserves positivity, maximality on
+the preparation fiber, effect ranks and outcome count. The physical
+span L_in=span_R{I,A,B} is carried to its filtered, transposed span in
+POVM coordinates.
+
+2. The maximal subtractions and their residuals
+
+For an embedding J into a rank-n support, write D=J*P^+J. Whitening
+shows that subtracting J D^(-1) J* removes exactly dim(dom J) ranks
+and tests the residual range by J*P^+ on supported vectors. More
+generally the residual rank is n−dim(dom J)+rank(X^(-1)−D).
+Thus rank sum fourteen forces simultaneous maximality on each
+individual effect range, on both PPT sides. At arbitrary rank sum,
+the six lower bounds apply when the specified term itself is maximal.
+
+At z the paired kernel gives exactly the last two physical input
+coordinates. The update metric is U=(I+εΛ)^(-1) on both sides.
+Consequently the maximal effect in the E coordinates is
+Λ^(-1)+ε I. The perturbation cancels from each residual, so all
+remaining tests are independent of ε. For a hypothetical supported
+input plane, the two residual constraints are R(d)|plane=0 and
+R(conjugate d)|plane=0, with d=conjugate(z) b. This tests the real
+and imaginary parts of the weighted preparation, as required for
+arbitrary complex b.
+
+For real x, the full 2 × 3 matrix R(x) has rank at most one only
+in the following cases. If p_0=0, the last two columns force
+p_1=p_2=0. A nonzero p_3 gives the first coordinate normal and
+p_3=0 gives R(x)=0. Otherwise normalize p_0=1. Rebuilding and
+eliminating all three minors over Q gives p_3−p_1 p_2,
+p_1²−p_2, p_2²+p_2−2500. Hence the nonzero normals in this case
+are ker X_k with k=±sqrt((sqrt(10001)−1)/2). Their moment preimages
+are span_C{h,h/(k−t)}. The paired G_full test gives the same
+preimages because the real-coordinate functional u_0 is nonzero
+on either normal. The paired preimage for the first coordinate
+normal is span_C{h,Th/2}. If either weighted real part has nonzero
+R, both b and d belong to one of these spaces. Dividing by h_t, and
+multiplying by k−t when appropriate, gives a dependence among
+1,t,conjugate z_t,t conjugate z_t. The exact four-row determinant
+is (−1165689−4285691i)/625000. If both weighted parts have zero R,
+then b is proportional to h/conjugate z, and the last-two-row
+paired normal determinant is
+−(4877283725 r²+609005000 r+19509134900)/5996643844.
+It is strictly negative because r>0. Both cases exclude every
+supported plane and hence all product effects of rank at least two.
+The rank-twelve residual needs at least twelve terms. B.5 attains
+this for the original operator with the added maximal z term.
+
+For each coordinate c, the available plane is g(c)^perp. The two
+inverse compressions agree since the update couplings differ by
+scalar factors z_c and conjugate z_c of equal modulus. The column
+H(e_0⊗f_c)=(1,c/10,c/5)^T⊗f_c supplies one support test, b_c a_0=0.
+A second test input can be chosen with v_c*F_full(c)^(-1)E a nonzero
+multiple of (1,−r). This yields (7) and its conjugate-preparation
+counterpart. If b_c≠0, the plane would have to be the last physical
+plane and b∈span_C{h,w}. Subtracting the conjugated second equation
+on that plane gives the skew part of S(z,b). It is proportional to
+d conjugate(c_w)−a conjugate(c_h) for b=a h+d w. For ε>0 this fixes
+b proportional to z, and the remaining equation reduces to
+z_c (1,−r)U=0, which is impossible.
+
+If b_c=0, the real image of G_full has u_0 and ell real. A normal
+line with either functional nonzero has a real preimage of dimension
+at most two, including h. Since h_c≠0, imposing b_c=0 then makes b
+a complex multiple of a real vector. The mean and the scaled
+difference of the two second support tests, together with the
+kernel test, give exactly (8). In particular
+Im(z_c conjugate z_t)=h_c h_t(t−c)/4. A two-dimensional common
+kernel would force all complex 2 × 2 minors of those three rows
+to vanish. Invertibility on the ten monomials would force
+b_t²=0 on all four free coordinates. In the exceptional normal
+u_0=ell=0, both parts of b lie in the preimage of
+(i κ,1,−r/2)^T. The plane contains the real vector (0,r/2,1)^T.
+Testing on that vector makes the two equations complex linear
+in (p_1,p_2). Their determinant is nonzero throughout the interval.
+This exhausts the complex cases and also excludes rank three.
+
+The rank drop at f_0 in Appendix A is the maximal rank-two
+subtraction of §4. The plane is spanned by e_0 and the physical
+lift of v=(1,−r/4) through E. The supported inverse compression in
+those columns is diag(1,d_ε). Indeed H(e_0⊗f_0)=e_0⊗f_0, and the
+other quadratic is invariant under the first Schur congruence
+with the corresponding transformed column. The grouped effect is
+therefore e_0 e_0*+d_ε^(-1)(Ev)(Ev)*. This also identifies the
+maximal f_0 term grouped in the twelve-outcome B.4 construction at
+zero.
+
+At ε=0, (7) reduces on b_c=0 to (1,−r)R(b)|plane=0 on each side.
+The other row, (r,1)R(b), comes from the paired kernels. For example,
+at every c take b=(T−cI)h and the last physical input plane. The
+first three moments vanish, b_c=0, and R(b)E=0. This is a rank-two
+fiber in both residual supports, so a small positive rank-two
+product on it is dominated on both sides. The rank-one-only support
+claim fails at this endpoint. In fact the endpoint rank-two support
+lines for fixed c are precisely
+    C(w−c h/2),  C(x_k−h/(k−c)) for the two signs of k,
+with input planes the last physical plane and ran X_k, respectively.
+The test with b_c≠0 would give b_c(1,−r)=0 on the last plane.
+For b_c=0 the two rows reduce to R(b) and R(conjugate b); the
+rank-one classification above and h_c≠0 give exactly the three
+lines. This support statement concerns product ranges. B.4 separately
+supplies actual attainment with the rank-two w term at c=0.
+The unrestricted endpoint bound inherited from B.4 is [10,12].
+The retained-tail exact minimum of twelve requires all four
+prescribed weighted subterms.
+
+3. Input span and outcome constraints
+
+At h the difference of the two inverse compressions is −ε P_ε,
+where P_ε has two positive and one negative eigenvalue. This
+precludes zero compression to a two-plane. A rank-two term at h
+therefore forces total effect rank at least fifteen, and the
+inherited rank-three bound is sixteen. Away from h the classified
+rays in L_in are A and X_k for the two signs of k. The only paired
+maximal term on the last physical plane for ε>0 is at z, by B.3.
+Its physical lower off-diagonal entry is real and nonzero, so it
+cannot be proportional to A. In fact this excludes A at total
+rank fourteen at every outcome count. The stronger short-case
+exclusion of every rank-two effect on that plane follows by the
+thirteen-outcome bound at z.
+
+For X_k, R(b) vanishes on ran X_k for b∈span_C{h,x_k}. The
+unperturbed inverse compressions agree on the two factor columns
+of X_k. Outside h, take b=x_k+d h. For ε>0 equality of the updated
+compressions reduces to (9). The verified 3 × 3 minor in columns
+(|d|²,Im d,1) makes the selected homogeneous linear system in
+(|d|²,Re d,Im d,1) have a one-dimensional kernel. Fixing the last
+coordinate to one leaves at most one solution. It is
+d=−1/(k+2i), giving the line z/(k−t), and the paired matrices
+coincide on this line. The first inverse diagonal exceeds the
+second by more than 0.07 in the columns factoring X_k, excluding
+a scalar compression and hence maximality of any effect on that
+ray. Together these arguments exclude any effect in L_in at
+total rank fourteen for ε>0. No count bound is needed for this
+input-span exclusion. The separate exclusions of rank-two effects
+at z and the five coordinates use at most twelve outcomes.
+
+For eleven outcomes of total rank fourteen there are eight
+rank-one and three rank-two effects. For ten there are six
+rank-one and four rank-two effects. Rank-three effects are
+excluded by B.2. Any projector index missing from every real
+relation would have input in L_in by contraction with its
+annihilator. The full-support relation follows by avoiding
+the finitely many coordinate hyperplanes in the relation space.
+This argument also works on indexed projectors with repetitions.
+The usual outcome convention groups common preparation lines.
+If a rank-fourteen decomposition is grouped, its rank sum stays
+fourteen by rank subadditivity and the rank of H. The rank checks
+and full-support eleven-outcome argument also apply to an
+ungrouped list counted by terms.
+
+For eleven outcomes, whitening the two sides of a full-support
+relation gives a basis against a six-column Parseval frame. Real
+diagonal lifts of two further relations commute, while their
+five-dimensional compressions are both diagonal in that basis.
+The unitary completion identity gives ν ν'* = ν' ν*. If either
+vector is nonzero, this implies real proportionality. In the
+kernel ν=0 all eleven columns lie in eigenspaces of the
+compressed diagonal. A nontrivial split would give complementary
+subspaces in physical coordinates already orthogonal because I
+belongs to the real projector span. Since T has distinct
+eigenvalues and C has all off-diagonal entries nonzero, no such
+split reduces both. The kernel therefore consists of scalars, so
+the dimension of the relation space is at most two. Annihilating
+L_in maps to that relation space, giving input-effect span of
+dimension at most five.
+
+Every nonzero real combination of I,T,C has rank at least four.
+For the case containing C, use the diagonal D_t=a+b t+t²/100
+and the two rank-one updates. Three entries cannot lie within
+10^(-3) of zero by quadratic interpolation. If D has zero
+entries, a single zero row gives a nonzero equation on the two
+contractions, and two zero rows give independent equations
+because the z_t differ. The contractions are injective on the
+kernel in the one-zero case. For invertible D, nullity two
+would give the three reciprocal equations displayed on line 465
+of proof.txt. If there are two near
+reciprocals, solving their sum and their z-weighted sum bounds
+each by 3(4800+(8/5)3025)=28920. With zero or one near reciprocal
+the bounds are at most 4025. Multiplying the uniform bound of
+30000 by ||z||²<5/2 gives the claimed bound of 75000, which
+contradicts 1/ε≥10^8. The norm and pair distances reproduced
+exactly as ||z||²=3120011/1250000 and
+min_{t≠u}|z_t−z_u|²=1922/15625.
+
+In either short case the rank-one input vectors span C³. An
+orthogonal input would compress H to a strictly positive
+five-dimensional output operator since its sole kernel has
+Schmidt rank three. The remaining rank-two preparation terms
+give at most four output lines, which is impossible. With
+eleven outcomes the rank-four bound forces the real rank-one
+effect span to contain L_in. Dimension three is impossible
+because L_in contains no positive rank-one effect. Dimension
+four would give a spanning four-vector input frame. Whitening
+and rephasing its one-dimensional defect makes its Gram real,
+so a unitary realifies the frame projectors. Realifying L_in by
+congruence would then realify it by a unitary and contradict
+the input triangle i/2500 after diagonalizing A. Therefore the
+rank-one effects span exactly five dimensions, as do all effects,
+and the projector relation space has dimension exactly two.
+
+With ten outcomes B.1 gives just one full-support relation of
+signs 5+5 and one nonzero real effect class modulo L_in up to
+scale. The input span has dimension at most four. It contains
+the three-dimensional L_in, and the same four-vector argument
+bounds its rank-one span by three. Since those input vectors span
+C³, three independent ones become coordinate rays by congruence.
+Any other rank-one effect in their real span is on one of those
+three rays. Each ray occurs on only one relation sign. In these
+coordinates some off-diagonal input entry of H is nonzero by
+the obstruction to realification. Its real or imaginary Hermitian
+output coefficient is a nonzero real combination of I,T,C
+supported on the four rank-two preparation lines. Rank at least
+four makes those lines linearly independent.
+
+For the separate eleven-outcome statement at arbitrary total
+rank, let S be the union of relation supports and K its preparation
+span. The negative contraction D=C−k² I/100 gives dim K≥4.
+For dim K=5, |S| is ten or eleven. For dim K=4 the sign counts give
+|S|≥8. Size ten would split K and one outside line, contradicting
+irreducibility, and size nine forces h outside and puts
+h,ξ,Tξ,Cξ in the span of the two outside lines for 0≠ξ∈K^perp.
+B.1 rules this out uniformly. Size eight leaves h and two outside
+lines whose effects lie in L_in. In the coefficient basis
+(A,X_k,X_(-k)), the output matrices are D,P_+,P_- with
+P_±=(I±T/k)/2. Two outside effects on the same ray would make
+two of these matrices map ξ into Ch, again contradicting B.1.
+The two patterns from this split initially give normals
+proportional to h/(k−t) for A and X_k, or to D^(-1)h for X_k and
+X_(-k). The revised proof excludes the second pattern for ε>0.
+Put η=D_0^(-1)h. Factoring 10000 Δ(t)=(k²−t²)(k²+t²+1)
+gives η_t=−100h_t/(k²−t²) and e*η=0. The admissible preparation
+spaces for the two X rays give the conditions
+ξ∈P_+^(-1)D_k and ξ∈P_-^(-1)D_(-k). These spaces are spanned by
+{η,x_(-k)} and {η,x_k}, respectively. Their intersection is Cη
+by independence of h,x_k,x_(-k) and the nonzero coefficients
+of both x rays in η. Since η is even and h*η<0, z*η is nonzero.
+Then Dη=h+ε(z*η)z is outside Ch for ε>0, contradicting the
+absence of the A ray outside S. This exclusion uses strict
+positivity of ε.
+
+In the remaining A and X_k pattern, take ξ=x_k and ρ=h*ξ≠0.
+For a present ray, the required weighted projector is vv*/(ξ*v)
+with v=Mξ−a_M ρ h and ξ*v>0. The missing direction fixes its
+coefficient in the h effect. Writing Π=I−hξ*/ρ gives
+v=ρ(v_M+δ_M h) in the notation of (10). Therefore (10) is the same
+projector. On quotienting along h, Dξ becomes a multiple of w
+and P_+ξ projects to x_k, since e*x_k=0 and the image of z is
+a multiple of the image of w. The inside operator is congruent
+to (11) on the output h^perp, with b>0 and a real. The kernel
+of H_0 belongs to the compressed space, so W has rank eleven.
+The rank-two embeddings of w and x_k have four independent
+columns in its support. The three-column embedding J_h lies
+in the support of H_0. The inverse quadratic on the quotient is
+obtained by solving the full support inverse equation with a
+J_h multiplier that makes the solution orthogonal to ran J_h.
+This gives the operator displayed on line 620 of proof.txt and
+its compressed Gram blocks F_A,Q,F_X. The three embeddings
+annihilate the correction in (2), so their uncompressed Gram
+uses the physical P^(-1) throughout.
+
+I verified invertibility of Q and real independence of
+I_2,F_A,QQ*,Q F_X Q* for both signs. For a>0, rank at most nine
+would force rank at most two of the positive 4 × 4 compression
+in the proof. Its last diagonal block must be positive definite
+because Q is invertible. The Schur equality would make
+a^(-1)I−F_A belong to span_R{QQ*,Q F_X Q*}, a contradiction.
+For a=0, a rank-two drop would force F_X scalar. For a<0,
+Woodbury gives the X compression after adding |a| J_A J_A*.
+A rank-two drop would require
+Q(F_X−b^(-1)I)^(-1)Q*=|a|^(-1)I+F_A, the same independence
+contradiction. Thus the inside operator, if positive, has rank
+at least ten. Its eight preparations account for at least ten
+effect ranks. Each of the three outside effects lies in L_in
+and has rank at least two. This gives total effect rank at least
+sixteen in the four-dimensional relation-support branch at
+positive ε. Whether that branch has a realization, and whether
+the dim K=5 branch with |S|=10 does, remains open here.
+
+4. Replay and scope checks
+
+The supplied replay ran successfully with Python 3.9.6 and
+SymPy 1.14.0. I ran the four fenced Python replays directly
+from the #168 merge blob. All exited zero. The sibling original
+witness and endpoint replays also exited zero. The source files
+were revised during the audit. The audited revisions include
+the four-dimensional relation-support refinement. SHA-256 of
+proof.txt is
+8fff8fcde48703ae694962764e6981bce1d3f4882c9744cd2ef1093a6fe2a2ce.
+SHA-256 of replay.py is
+45b48a5cf349bae847ea3340f04a5c51e5a9af1423152e394279cf672051663f.
+
+I independently rebuilt the exact physical inverse blocks, the
+maximal-z minors, and the coordinate moment tests. I reproduced
+the h-inertia data directly from R_t, including
+det P_0 = −24381322716429436579478485347/14901161193847656250000000000.
+The exact Hermitian row-sum bounds and the rectangular Frobenius
+bounds give ||Λ||<11, ||P_0||<6, ||V_±||<8. Hence the inherited
+gap and uniform perturbation argument apply.
+
+The independent interval calculation used mpmath.iv at 50 decimal
+digits, with exact rational matrix inverses for the physical
+blocks and midpoint matrices. For (8), I recovered monomial
+coefficients by evaluating its minors on e_j and e_j+e_l and
+subtracting the diagonal evaluations. Independent row selection
+by rational midpoint row reduction picked real rows 0–8 and
+imaginary row 0 at every coordinate. For the exceptional plane
+I inverted the four-coordinate moment matrix and tested (7) and
+the conjugate of its paired equation. Numeric bounds below are
+rounded outward. The ε box covers the complete closed interval.
+
+  c     Upper bound for ||I−mid(M)^(-1) M||∞     Im exceptional determinant
+ −2                 0.0000882241                 [−0.0000500538, −0.0000500534]
+ −1                 0.0000799849                 [−0.0000500538, −0.0000500533]
+  0                 0.0000541402                 [−0.0000500540, −0.0000500535]
+  1                 0.0000799849                 [−0.0000500538, −0.0000500533]
+  2                 0.0000882241                 [−0.0000500538, −0.0000500534]
+
+For (9) I used the difference at d=0, ±1, ±i to extract the
+three selected columns, using I and the linear coefficient of
+adj(I+εΛ) as the metrics. Row multilinearity gives a cubic
+determinant, evaluated in the entire interval. For negative k
+its enclosure was [−1.58,−1.57]×10^(-8), and for positive k it
+was [1.57,1.58]×10^(-8). Direct physical inverse pairings at
+z/(k−t) gave the diagonal difference in
+[0.0751358912,0.0751359084] for either sign. The supplied replay
+uses outward dyadic rounding at 2^(-100) and its epsilon box
+includes zero. The difference equations used for the coordinate
+exclusions and for (9) require strict ε>0. The six lower bounds
+at arbitrary total rank require the specified maximal term.
+The unrestricted ten, eleven, and twelve-outcome possibilities
+at positive ε remain open under the audited arguments.
+
+For the added quotient calculation I formed the physical Gram
+blocks over Q(i)[k] modulo k^4+k²−2500, inverted the h Gram
+over Q(i), and evaluated the projected Gram at both interval
+roots. The real parts of det Q at k<0 and k>0 were enclosed in
+[0.002708473580,0.002708473581] and its negative, respectively.
+The real four-column determinant in coordinates
+(00,11,Re 01,Im 01) was in [4.28,4.29]×10^(-10) at k<0 and
+in [−4.29,−4.28]×10^(-10) at k>0. This quotient computation
+uses H_0 throughout and controls every ε in the claimed branch.
+
+The audit used local read-only source inspection and Python
+replay. The temporary independent checker was removed.
