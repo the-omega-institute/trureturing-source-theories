@@ -1,0 +1,11 @@
+**Corollary 98.1 (Coefficient two).** Consider any sequence as in Theorem 97.1 with $\Delta>0$ and $p,q,\Delta\to0$. If $\limsup\delta/\sqrt\Delta\le c<\infty$, then
+
+$$
+\limsup\frac{e^2}{\Delta}\le(\sqrt2+4c)^2.
+\tag{98.1}
+$$
+
+In particular $\delta=o(\sqrt\Delta)$ gives coefficient two, and $c\le(\sqrt6-\sqrt2)/4$ suffices for six. Source ranks and finite dimensions may vary along the sequence, and the conclusion holds for arbitrary $p/q$, $\Delta/q$ and $\alpha/\Delta$.
+
+*Proof.* Here $h_0=(1-p)/(1-q)$ stays bounded, $\sqrt p+\sqrt{h_0q}\to0$ and (97.3) gives $D_0=O(\sqrt\Delta)$ since $\mathcal L\le\Delta$. Divide (97.3) by $\sqrt\Delta$ and take the limsup. $\square$
+

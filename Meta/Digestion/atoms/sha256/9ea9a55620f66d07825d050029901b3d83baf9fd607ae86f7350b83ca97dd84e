@@ -1,0 +1,21 @@
+**Proposition 100.1 (Optimal equal-prior quantum risk).** Take any profile of (99.1), its actual ordinary Petz return $R$ and integer $N=N(t)$ with $N\Delta\to\lambda\in(0,\infty)$. For testing $A^{\otimes N}$ against $R^{\otimes N}$ with equal priors, the optimal risk over all quantum measurements satisfies
+
+$$
+\lim_{t\downarrow0}\left(\frac12-\frac14\|A^{\otimes N}-R^{\otimes N}\|_1\right)
+=\Phi_{\rm N}(-\sqrt{\lambda/2}),
+\tag{100.1}
+$$
+
+where $\Phi_{\rm N}$ is the standard normal distribution function. The product channel has ordinary return $R^{\otimes N}$, true loss $N\Delta$ and retained reference rank $2^N$.
+
+*Proof.* The product identities follow from the tensor factors of the channel adjoint, support inverse, roots and relative entropies. Set $A'=P\otimes(I/2+tW)$ and $R'=P\otimes I/2$. The estimates in §99 give $\|A-A'\|_1+\|R-R'\|_1=O(t^3)$. Telescoping tensor powers costs at most $N$ times this difference, which tends to zero since $Nt^2\to\lambda/2$. Thus the two Helstrom risks differ by a quantity tending to zero.
+
+The common retained tensor factor cancels in the trace norm. The commuting environment hypotheses are Bernoulli with probabilities $1/2+t$ and $1/2$ for the $W=+1$ observation. At plus count $K$, the log likelihood ratio is $K\log(1+2t)+(N-K)\log(1-2t)$. Its real zero divided by $N$ is
+
+$$
+\frac{-\log(1-2t)}{\log(1+2t)-\log(1-2t)}
+=\frac12+\frac t2+O(t^2).
+$$
+
+It is increasing in $K$ as a likelihood test. The standardized thresholds tend to $-\sqrt{\lambda/2}$ under $A'$ and $+\sqrt{\lambda/2}$ under $R'$ since their binomial deviations are asymptotic to $\sqrt N/2$. The triangular-array central limit theorem gives the two limiting error probabilities, with either tie rule by continuity of the Gaussian law. This proves (100.1) for the original noncommuting quantum hypotheses. $\square$
+

@@ -1,0 +1,587 @@
+Independent audit of the nearly aligned ordinary Petz theorem
+2 December 2026
+
+Verdict. Equations (1)–(7) of proof.txt hold with the stated hypotheses and
+normalizations. The finite bounds survive singular supports and varying
+input and environment dimensions. The two-qubit partial-trace examples
+are faithful, correlated and have noncommuting retained marginals. Their
+critical-copy limit is the optimum over collective quantum measurements.
+I found two material provenance corrections. The exact unrestricted
+faithful four-cell spectral formula already appears in the local dyadic
+archive. Also, the full slack-sensitive inequality of #197 gives six on
+each of the proposed finite-population witnesses. The new coefficient-two
+upper bound and quantitative angle estimate are distinct from the archived
+results I checked. The witness attains an old product-reference Pinsker
+mechanism by a correlated perturbation that is negligible at leading order.
+
+1. Physical conventions and the true loss
+
+Let K=supp Q, let V be the Stinespring isometry after compressing the
+input to supp sigma, and put A=V rho V*, B=V sigma V*. Any positive
+operator on the compressed input is bounded above by a multiple of sigma,
+so its output is supported on K. The compressed channel is CPTP. Its
+adjoint after dilation is Z -> V*(Z tensor I_E)V. Hereafter retained
+operators are lifted by I_E. Isometric invariance gives the same true
+loss Delta=D(A||B)-D(P||Q) and full trace error e. The return of P is
+V R V* since the supported powers of B intertwine with V. A minimal
+Stinespring environment has dimension equal to the Choi rank, at most
+2 rank(sigma), and rank(sigma) <= 2 dim E follows from the isometry.
+The proof works in any finite dilation.
+
+The physical map and its average are
+
+  R_s(Z)=B^(1/2+is) Q^(-1/2-is) Z Q^(-1/2+is) B^(1/2-is),
+  R_bar(P)=integral_R w(s) R_s(P) ds,
+  w(s)=pi/[cosh(2 pi s)+1],  w_0(s)=pi/[cosh(2 pi s)-1].
+
+Cycling under the trace yields Tr Z because Tr_E B=Q and
+Q^(-1/2+is) Q Q^(-1/2-is)=I_K. The maps are CP by the lifted sandwich.
+For the conventional parameter v the exponents are +/-iv/2 and the
+measure is beta_0(v)dv=pi dv/[2(cosh(pi v)+1)]. Set v=2s. Powers of Q
+act on K and B^(1/2+/-is) is zero on ker B. In a B eigenbasis with
+positive eigenvalues b_a, the (a,b) entry of R_bar(P) is exactly
+
+  sqrt(b_a b_b) sum_(j,l) (q_j q_l)^(-1/2)
+     k(log(b_a/b_b)-log(q_j/q_l)) (F_j P F_l)_(a,b).
+
+Entries meeting ker B are zero. This follows by expanding the phases
+in R_s. The substitution u=exp(2 pi s) gives w(s)ds=du/(1+u)^2.
+Its Fourier transform is Gamma(1+i x/(2 pi)) Gamma(1-i x/(2 pi))
+=k(x)=(x/2)/sinh(x/2), by the beta integral and gamma reflection.
+In particular w has mass one and is even. For s>=0 its upper tail is
+1/(1+exp(2 pi s)), giving integral w(s)|s| ds=log(2)/pi.
+
+For faithful joint matrices set X=sqrt A, Y=sqrt B and
+Gamma(z)=B^z Q^(-z) P^z A^(1/2-z). The trace adjoint of the partial
+trace is a unital *-homomorphism, so both Schwarz defects in Yang
+(II.5) vanish. More directly, for Omega>0 use the bounded harmonic
+function 1-Re Tr[X* Omega^z Gamma(z)] on 0<=Re z<=1/2. Its normal
+derivative at zero is Delta-Tr A log Omega. In differentiating Gamma,
+the four terms trace to Tr A log B, -Tr P log Q, Tr P log P and
+-Tr A log A. Twice the harmonic function is the squared distance from
+X to Omega^z Gamma(z) plus 1-||Omega^z Gamma(z)||_2^2. The latter
+correction vanishes on the lower boundary by unitarity. On the upper
+boundary it is 1-Tr Omega R_s(P) since Gamma(1/2+is) has left Gram
+R_s(P). The derivative of the strip Poisson kernels at zero is 2w_0
+and 2w, respectively. The lower integrand is O(s^2) at zero, so the
+singular density is integrable there. Consequently
+
+  Delta = Tr A log Omega + 1 - Tr Omega R_bar(P)
+          + integral w_0(s)||X-Omega^(is)Gamma(is)||_2^2 ds
+          + integral w(s)||X-Omega^(1/2+is)Gamma(1/2+is)||_2^2 ds.
+
+This reproduces Yang (II.9) on the dilation and fixes the angle sign.
+With Omega=I and f(z)=X-A^(1/2-z)P^z Q^(-z)B^z, taking adjoints
+reflects s. Evenness gives Delta=integral w_0||f(is)||_2^2 + integral
+w||f(1/2+is)||_2^2. For the averaged-return estimate, restrict Omega
+to positive scalar values on the sign projection of A-R_bar(P) and
+its complement. Optimizing the two scalars gives the classical relative
+entropy of this binary measurement, using limits for zero probabilities.
+Its full l1 difference is ||A-R_bar(P)||_1. Natural-log Pinsker gives
+||A-R_bar(P)||_1 <= sqrt(2 Delta). The variational optimum over all
+Omega is Yang's measured relative entropy in (II.11).
+Sources checked directly in the SHA-matched Yang v2 HTML (II.1),
+(II.2), (II.5), (II.9), (II.11) and Remark III.2.
+https://arxiv.org/html/2609.33815v2#S2.E1
+https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2
+https://arxiv.org/html/2609.33815v2#S3.Thmtheorem2
+
+2. Signed energy and exact slack
+
+For c=(i,j) with p_i>0 write h_c=p_i/q_j, S_c=XJ_iF_j,
+T_c=sqrt(h_c)J_iF_jY and d_c=S_c-T_c. For S_c, cyclicity pairs the
+F projections first and the reduced trace contains J_i P J_k.
+For T_c the J projections meet first and the reduced trace contains
+F_l Q F_j. Each family is orthogonal separately and its squared
+cell norms equal m_c=p_i Tr_ret(J_iF_j). If p_i=0 then XJ_i=0 by
+positivity. There is no assertion of orthogonality between the two
+families. Thus H(s)=sum_c h_c^(is)d_c has logistic energy L equal to
+the signed Gram sum in (3), and subtracting the squared mean after a
+common frequency shift gives the stated covariance. In the faithful
+case A^(is)[f(1/2+is)-f(is)]B^(-is)=H(s). At zero the amplitude
+T=sum_c T_c=sqrt P Q^(-1/2)Y satisfies T*T=R_0(P).
+
+Here is an independent scalar evaluation of both strip energies.
+At a joint spectral entry with left A eigenvalue mu and right B
+eigenvalue b, write z_c=sqrt(mu)(J_iF_j)_(mu,b) and u_c=log(h_c b/mu).
+Then f(z) has entry sum_c z_c(1-exp(z u_c)). Put
+coth_0(x)=(x/2)coth(x/2), continuously equal to 1 at zero.
+With a=x/(2 pi), expansion of w_0 on the two half-lines gives
+
+  integral_R w_0(s)(1-cos(xs)) ds
+    = 2 sum_(n>=1) a^2/(n^2+a^2) = coth_0(x)-1.
+
+The equality follows from the partial fractions of coth or the
+logarithmic derivative of Euler's product for sinh. Expanding the
+lower Gram of 1-exp(z u), the result is coth_0(u)+coth_0(v)
+-coth_0(u-v)-1. The upper Gram is 1-exp(u/2)k(u)-exp(v/2)k(v)
++exp((u+v)/2)k(u-v). Since exp(u/2)k(u)=coth_0(u)+u/2, their sum is
+
+  G(u,v)=-(u+v)/2 + exp((u+v)/2)k(u-v) - coth_0(u-v).
+
+Its diagonal limit is exp(u)-1-u. In the joint sum the last two terms
+cancel, since u_c-u_d is fixed across each pair of cells and the two
+families have the same orthogonal mass matrix. The linear part gives
+D(A||B) from the common term -log(b/mu)|X_(mu,b)|^2, and
+-sum_c m_c log h_c=-D(P||Q) from the retained terms. This also gives
+Delta directly without inferring its value from a logistic surrogate.
+
+Elementary hyperbolic identities give
+
+  G(u,v)-(1-exp(u/2))(1-exp(v/2))k(u-v)=2 G(u/2,v/2).
+
+The logistic term is exactly the entry of L after factoring out the
+common imaginary phase. Hence Delta-L is twice the two-boundary energy
+of z -> f(z/2). Substituting s=2y in those two integrals gives precisely
+2 pi csch^2(2 pi y) on f(iy) and 2 pi sech^2(2 pi y) on f(1/4+iy).
+This verifies (4) independently of the reflected-strip contour step.
+
+For a=exp u, b=exp v, the divided difference of f_1(a)=a log(a)/(a-1)
+satisfies (1-sqrt a)(1-sqrt b)K(a,b)=G(u,v) by expanding the numerator.
+Equivalently f_1(a)=integral_0^infty a/[(1+z)(a+z)] dz. Substitute the
+half logarithms in the preceding identity and take the divided
+difference under the integral. The result is
+
+  K(a,b)-k(log(a/b)) = 2 integral_0^infty z dz /
+                                    [(1+z)(sqrt a+z)(sqrt b+z)].
+
+All positive coincident values and values of one follow by continuity.
+This gives the resolvent Gram at proof.txt lines 159–160. Section 6 identifies the
+local antecedent that already proves this same physical kernel.
+
+3. Arbitrary supports, finite estimates and uniformity
+
+Mix A,B with the same epsilon fraction of I/(2 dim E) and take the
+actual marginals. Joint convexity and lower semicontinuity give both
+relative-entropy limits. The marginals are scalar shifts, preserving
+the chosen spectral lines even at degeneracy. The surviving cells
+converge at each s. Vanishing source cells have norm at most twice the
+square root of their mass and vanish regardless of phase. For every s
+the two summed families have norm one. This gives dominated convergence
+of L and preserves Delta-L>=0. For each s the return converges in trace
+norm, since the complex square-root powers extend continuously to zero
+and Q remains invertible on the fixed K. All returns have trace one,
+so their average converges in trace norm. This justifies the supported
+Pinsker estimate and all finite inequalities by taking epsilon to zero
+for each given pair. Equations (4) and (161) as stated use faithful
+spectral formulas. For singular data the manuscript uses Delta-L itself.
+
+For clarity, an exact spectral extension of (161) under this particular
+smoothing needs the following prescription. When mu,b>0 use (161).
+When mu=0 the summed slack at that joint entry is zero. For active
+retained cells x_c=sqrt(h_c b/mu) then tends to infinity if b>0, and
+the diagonal of the remainder kernel tends to zero as O(1/x_c).
+Cells whose p_i vanishes have d_c=O(sqrt epsilon), and at worst their
+kernel diagonals grow as O(1+|log epsilon|). The same diagonal bounds
+cover mu=b=0, where all d_c tend to zero. Cauchy-Schwarz for the
+positive remainder Gram controls the cross terms. If mu>0 and b=0,
+then z_c=sqrt(mu)(J_iF_j)_(mu,0) satisfies sum_c z_c=0 by support
+inclusion. Put a_c=sqrt(h_c) for active cells. The limiting entry is
+
+   2 integral_0^infty u |sum_c z_c/(u+a_c)|^2 du.
+
+Indeed use z=sqrt(b_epsilon/mu_epsilon) u in the smoothed integrand.
+With kappa=sqrt(b_epsilon/mu_epsilon) the resulting weight is
+2u(1+kappa u), since sum_c z_c=0 exactly in the fixed eigenbases.
+The sum of fractions decays as O(u^(-2)) at infinity by this same
+cancellation and stays bounded at zero. Dominated convergence applies
+for the fixed datum. This entry can be positive even though the joint
+reference eigenvalue is zero. For example A=|psi+><psi+|,
+B=(|00><00|+A)/2, psi+=(|01>+|10>)/sqrt(2), with right eigenvector
+psi-=(|01>-|10>)/sqrt(2). Choosing J_i=F_i in the computational basis
+gives two nonzero z_c=+/-1/2 with h_c=2/3,2. Integration at that entry
+gives (2+sqrt 3) log(3)/4-1 > 0. A zero-eigenvalue term
+must therefore be handled by a limit if the faithful identity is
+advertised for singular matrices.
+
+For the two-mode approximation put P^d=sum_i p_i F_i,
+L_d=sum_i h_i F_i with h_i=p_i/q_i, and
+D_0=||X-sqrt(L_d)Y||_2. The total off-diagonal mass is delta^2,
+so dropping the off-diagonal cells costs at most 2delta pointwise.
+Put J_0-F_0=D, so J_1-F_1=-D and D^2=delta^2 I on the retained
+qubit, including complex eigenlines. The source replacements
+X(J_i-F_i)F_i have orthogonal columns and total squared norm delta^2.
+The reference replacements sqrt(h_i)(J_i-F_i)F_iY have orthogonal
+ranges since F_0 D^2 F_1=0. Their total squared norm is
+sum_i h_i delta^2 q_i=delta^2. Phases do not change these costs.
+For p>0 this is the 4delta pointwise comparison to coefficients
+v_i=XF_i-sqrt(h_i)F_iY with frequencies log h_i. The exact energy of
+these two coefficients is
+
+  (1+g)||v_0+v_1||_2^2/2 + (1-g)||v_0-v_1||_2^2/2,
+  g=k(log(h_1/h_0)).
+
+This gives D_0<=sqrt(2/(1+g))(sqrt(L)+4delta), also at coincident
+frequencies. If p=0, XJ_1=0, but XF_1 can be nonzero. Assign all of X
+to the single comparison frequency log h_0. The difference of source
+terms costs at most 2||XJ_0F_1||_2=2delta, and the two reference
+differences cost at most delta each. Thus D_0<=sqrt(L)+4delta.
+
+The second bound uses the exact Gram of rank-one projectors onto the
+functions u^(i omega/(2 pi)) in L^2((0,infty),e^(-u)du). Their
+Hilbert-Schmidt pairing is the modulus squared of the gamma integral,
+k(omega-omega'). Cauchy-Schwarz against the projection onto their span
+bounds squared trace evaluation by the dimension of that span times
+the Gram energy. There are at most four vectors. Apply this on each
+Hilbert-Schmidt coordinate of H to obtain ||H(0)||_2<=2sqrt(L).
+The squared difference from the P^d amplitude is exactly
+Tr_ret(sqrt P-sqrt P^d)^2=2(sqrt(1-p)-sqrt p)^2 delta^2, because
+Tr_E B=Q removes both inverse roots. This proves the other D_0 bound.
+
+The output of R_s on the auxiliary input P^d is
+
+  R_s(P^d)=h_0 B+(h_1-h_0)U_s Y F_1 Y U_s*,   U_s=B^(is).
+
+One may extend U_s by the identity on ker B. This preserves the return
+formula and gives a unitary for the following calculation. The left
+Grams of U_s Y F_1 and Y F_1 U_s differ by at most
+2sqrt(q)||Y[U_s,F_1]||_2 in trace norm by Schatten Holder, because both
+factors have Hilbert-Schmidt norm sqrt(Tr B F_1)=sqrt q. If x,y are
+positive eigenvalues of Y, then
+
+  x|x^(2is)-y^(2is)| <= 4(1+|s|)|x-y|.
+
+For y/x in [1/2,2] integrate the derivative of r^(2is), whose modulus
+is 2|s|/r. Outside that interval use |x-y|>=x/2. For a zero eigenvalue
+use the assigned unitary phase 1, giving the same bound. Entrywise
+squaring proves ||Y[U_s,F_1]||_2<=4(1+|s|)||[Y,F_1]||_2.
+Self-adjointness of X gives
+
+  |sqrt(h_1)-sqrt(h_0)| ||[Y,F_1]||_2
+    = ||(X-sqrt(L_d)Y)-(X-sqrt(L_d)Y)*||_2 <= 2D_0.
+
+Use |h_1-h_0|=|sqrt(h_1)-sqrt(h_0)|(sqrt(h_1)+sqrt(h_0))
+without dividing, so equal likelihoods are included. The combined
+rotation bound on P^d is exactly the stated upper bound
+16(1+|s|)(sqrt p+sqrt(h_0 q))D_0. CPTP contraction on either end
+adds 2||P-P^d||_1=4(1-2p)delta. Averaging and applying the trace
+bound in section 1 yields (2). The auxiliary input and maps are physical,
+and Delta still uses the original A,B and P,Q.
+
+All constants depend on scalar probabilities, line overlaps and the
+number of retained cells. They are independent of the size of the
+joint matrix and any joint spectral floor. Every displayed bound is
+pointwise in the original singular or faithful datum. There is no
+simultaneous smoothing limit to justify as dimensions vary. In
+particular sqrt(h_0 q)=sqrt((1-p)q/(1-q)) tends to zero whether p/q tends
+to zero, to a positive finite value, to infinity, or oscillates.
+For limsup delta/sqrt(Delta)<=c<infty the D_0 bound implies uniformly
+D_0=O(sqrt(Delta)), so (2) yields limsup e^2/Delta<=(sqrt(2)+4c)^2.
+Coefficient six follows for c<=(sqrt(6)-sqrt(2))/4, including equality
+as a limsup. At positive finite Delta, replacing D_0 in (2) by either
+proven upper bound and requiring the resulting right side to be at
+most sqrt(6 Delta) gives the stated sufficient finite test. At c=0
+the upper coefficient is two. These arguments need no p/q or Delta/q
+restriction. A scalar retained degeneracy can use any resolving lines.
+
+4. Physical witnesses and their limiting expressions
+
+Write l=log(1/t), q=exp(-1/t^2), delta=t/sqrt(l). For each fixed r>0
+set p=2rt^2 and for r=infinity set p=t. Restrict to t sufficiently
+small for the named profile. All Pauli perturbations have vanishing
+partial traces on either factor, so the exact marginals remain
+P,Q,eta,tau. In particular A and B differ from the products of their
+own marginals by the displayed nonzero matrices. The least joint
+spectral values are bounded above and below by positive multiples of
+p and q, respectively, by Weyl's estimate and the environmental
+spectra tending to 1/2. The partial trace has fixed Choi rank two.
+The source, reference and ordinary return all have joint rank four.
+An environment-only reducing projection for A must commute with eta
+by the bright diagonal block and with Z by the imaginary part of the
+01 block. Since eta contains t W, the commutant is scalar. For B the
+same conclusion follows from its tau and W blocks. The retained
+commutator is nonzero since P_01=(1-2p)delta sqrt(1-delta^2)>0 and Q
+has unequal eigenvalues. The source and its ordinary return also
+fail to commute for small t. Their product comparators have commutator
+P^2 tensor [eta,tau]=t^4 P^2 tensor [W,Z], of order t^4 in norm.
+The O(t^8) perturbation of each comparison state, proved below,
+changes this commutator by only O(t^8).
+
+For the products the true loss is D(eta||tau), since the retained
+term cancels by additivity at the actual, noncommuting marginals.
+Writing s=sqrt(t^2+t^6) and phi(x)=(1/2+x)log(1/2+x)
++(1/2-x)log(1/2-x), the loss is exactly phi(s)-phi(t^3). The cross
+entropy against tau has no off-diagonal contribution. Integrating
+phi'(x)=2 artanh(2x) gives the convergent series
+
+  phi(x)=-log 2 + sum_(j>=1) (2x)^(2j)/[(2j)(2j-1)], |x|<1/2.
+
+The t^6 pieces of the quadratic term cancel. It follows that
+
+  Delta_0 = 2t^2 + (4/3)t^4 + (32/15)t^6 + O(t^8).
+
+The manuscript's joint error O(t^6) is valid by its order bound
+and the crude size of log B_0. The actual perturbations allow a
+sharper error. Let E_A=A-A_0 and E_B=B-B_0. The first derivative
+of Tr C log C at A_0 in direction E_A vanishes since log A_0 is a
+sum of marginal logarithms and both partial traces of E_A vanish.
+For the same reason Tr E_A log B_0=0. The entropy second-order
+error is O(t^16/p), by the derivative of log from its resolvent
+integral and the uniform lower bound c p on the segment. The first
+order reference term Dlog_(B_0)[E_B] has entries only between bright
+and rare coordinates in the product basis that diagonalizes Q,tau.
+Their eigenvalue differences stay bounded away from zero and the log
+differences are O(|log q|), so its norm is O(q t^8 |log q|).
+The reference log remainder is O(t^16). Indeed its resolvent expansion
+with two perturbation factors bounds it by a constant times
+||E_B||^2 integral_0^infty (c q+z)^(-3) dz. The constants are scalar
+because these matrices have fixed size. Pair with A, whose trace is
+one. Thus Delta-Delta_0=O(t^16/p+t^16+q t^8 |log q|)=O(t^16/p) on
+all listed profiles, including p=t^3 at r=0. In particular the three
+coefficients in the displayed expansion also hold for the true loss.
+
+The ordinary return at B_0 is exactly R_prod=P tensor tau. The
+Sylvester equation for the difference of positive roots, read in
+the left and right eigenbases of the two roots, gives
+||sqrt B-sqrt B_0||_2=O(sqrt q t^8). Indeed its right side has
+Hilbert-Schmidt norm 2 q t^8 and the eigenvalue sums are at least
+c sqrt q. Multiplication by the inverse root of Q thus costs at most
+q^(-1/2) and leaves O(t^8). After multiplication by sqrt P the two
+factors have Hilbert-Schmidt norm one by Tr_E B=Tr_E B_0=Q. Taking
+their left Gram difference gives ||R-R_prod||_1=O(t^8). Also
+||A-A_0||_1=4t^8 and ||A_0-R_prod||_1=2t. Therefore e=2t+O(t^8),
+e^2/Delta=2-(4/3)t^2+O(t^4), delta/sqrt(Delta)~1/sqrt(2l), and
+
+  alpha/Delta = r + 1/(2l) + O_r(t^2)        (p=2rt^2),
+  alpha/Delta = 1/(2t) + 1/(2l) + O(t)        (p=t).
+
+For p=t^3 it tends to zero. These follow directly from
+alpha=p+(1-2p)t^2/l. All lower bound profiles use p/q -> infinity.
+The upper theorem covers arbitrary ratios, and the sharpness statement
+requires the specified alpha/Delta limits only.
+
+The pinching comparisons in proof.txt §4 hold. Since alpha-p~t^2/l
+and alpha/p -> 1 for the positive finite and infinite profiles, the
+mean value theorem for binary entropy gives j_P/Delta -> 1 and 1/2,
+respectively. The bright Jensen gap has term -delta^2 log q=1/l
+and the other logarithms differ by O(delta^2+q). The rare gap is
+nonnegative, so j_Q/Delta -> infinity. This verifies failure of the
+sufficient entropy-pinching thresholds in Theory Corollary 13.2.
+
+The logistic slack of these witnesses can be computed separately.
+For the product pair, at every s,
+
+  H_prod(s)= P^(1/2+is) Q^(-is) tensor (sqrt eta-sqrt tau),
+  L_prod   = ||sqrt eta-sqrt tau||_2^2 = t^2+O(t^4).
+
+The retained factor has Hilbert-Schmidt norm one. The matrix root
+series at I/2 gives sqrt eta-sqrt tau=(t/sqrt 2)W
+-(t^2/(2 sqrt 2))I+O(t^3). The first two terms are orthogonal.
+The source root perturbation has norm O(t^8/sqrt p) by the same
+Sylvester estimate used for B. With the marginals fixed, the other
+perturbation in H is at most q^(-1/2)||sqrt B-sqrt B_0||_2=O(t^8),
+uniformly in s. The triangle inequality in logistic L^2 therefore
+gives L=t^2+O(t^4) and L/Delta -> 1/2. In particular the true
+loss and logistic denominator have different sharpness scores here,
+respectively 2 and 4. This slack value matters when comparing #197.
+
+5. Critical-copy risk over all quantum measurements
+
+For the actual N-fold channel, product logarithms give loss N Delta
+and product recovery sandwiches give return R^(tensor N). The
+retained support of this channel on the product reference has rank
+2^N. Set A'=P tensor (I/2+t W) and R'=P tensor I/2. Then
+
+  ||A-A'||_1 + ||R-R'||_1 <= 4 t^3 + O(t^8),
+
+using the product root estimate and ||t^3 Z||_1=2 t^3 on each side.
+For states the tensor-power trace difference is bounded by N times
+the one-copy trace difference by telescoping and trace-norm
+multiplicativity. Thus the change in the optimal equal-prior Helstrom
+error is at most N t^3+O(Nt^8), tending to zero when N Delta -> lambda
+with 0<lambda<infinity. This is a comparison of both full hypotheses
+and controls arbitrary effects on the whole tensor product. No
+quantum local asymptotic normality theorem is needed.
+
+The common retained tensor factor cancels exactly in the trace norm
+for A' and R'. On each remaining qubit, measuring W gives Bernoulli
+parameters 1/2+t and 1/2. Both matrices are diagonal in this basis,
+so this classical likelihood test is optimal for the comparator.
+The likelihood log at plus count K is K log(1+2t)+(N-K)log(1-2t).
+The exact real threshold divided by N is
+
+  b(t) = 1/2 - log(1-4t^2)/[2 log((1+2t)/(1-2t))]
+       = 1/2 + t/2 + t^3/3 + O(t^5).
+
+An integer rounding changes the standardized threshold by O(N^(-1/2)).
+Since Nt^2 -> lambda/2, the standardized thresholds under A' and R'
+converge to -sqrt(lambda/2) and +sqrt(lambda/2), respectively. The
+binomial triangular-array CLT applies, because variances per copy
+stay bounded below and the summands are bounded. The continuous
+limits remove the dependence on the tie rule. The original pair has
+optimal equal-prior risk tending to Phi_normal(-sqrt(lambda/2)).
+The limit holds for the section 4 family. It relies on the same
+one-copy state perturbations that make the physical hypotheses
+noncommuting for every sufficiently small t.
+
+6. Pinned sources, overlap and precise corrections
+
+The read-only Theory objects reproduced the three cited manuscript
+hashes. The Continuation I SHA-256 at #189 merge dbfac7e52b72d5fcd54409afabeaf10616399897
+is bfd2ddca95d864c24f48c2421f7b9e7eb76e3a7781f9b85bc38037f91a38dd04.
+At #197 merge df8d41fb35bf298e00e1e05ae9d6658d11c04b4d it is
+9502a1c3f2b09cc02871d030539fac1a41e67773fac0e2deaf6a8e34fa60d428.
+The main manuscript at df462fbae8bc45c8bb70eba0e85239bc1c46d8c8 has
+SHA-256 62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8.
+The Yang HTML and three earlier local proof/audit hashes also matched.
+The contemporaneous local trureturing HEAD and origin/dev resolved
+to a97a46e09e7e1e0ffc371bbec44708af4b5a0191 during this audit. The
+recorded 980ee82d7f57aa0b6f909244464af66d339b4245 exists as a local
+commit and describes the older lookup. Read-only source inspection
+confirmed the named physical strip and qubit pairing files.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/189
+https://github.com/the-omega-institute/trureturing-source-theories/pull/197
+https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#L845
+
+Exact prior overlap. #197 §93 already contains the signed physical
+cells, the logistic covariance, the projective Gram evaluation and
+the exact reflected-strip remainder including both weights. Main
+Theory §13.1 contains the commuting retained kernel. More directly,
+../petz-dyadic-mixed-20261122/proof.txt at lines 1–40 already proves
+the exact G and divided-difference formula, the positive resolvent
+remainder, and the ordered J_i F_j amplitudes for arbitrary faithful
+mixed marginals in any finite retained dimension. Changing its
+compact variable u to z=u/(1-u) gives proof.txt lines 151–152,
+including the factor two. Its supported dyadic decomposition
+continues past that point. The antecedent's SHA-256 is
+0c5bd86e3959e47c098987982a6655113415bd3b36db1dbfcb1b116721dbe79a.
+The attribution at proof.txt lines 162–168 and 469–474 and
+provenance.txt lines 47–56 and 82–91 should directly credit this local
+antecedent. An accurate replacement is “The faithful four-cell
+spectral identity and positive remainder specialize the full
+mixed-retained formula of petz-dyadic-mixed-20261122/proof.txt,
+lines 1–40, which also recovers the commuting kernel of Main Theory
+§13.1.”
+
+Population comparison. #197 §94 assumes alpha=O(Delta) and keeps
+ell=limsup L/Delta in its complete formula (94.1). Its simple
+sufficient bound limsup alpha/Delta <= (3-2sqrt 2)/12 uses only
+ell<=1 and M<=alpha. On each new finite-r witness M/Delta -> r,
+by b=log((1-q)/q) -> infinity, b-a -> infinity and delta^2=o(Delta).
+The full #197 expression is at most 12 ell, by Cauchy-Schwarz on
+sqrt(ell-v^2/2)+v, and equals 12 ell if the cap on v admits the
+unconstrained optimizer v=2 sqrt(ell/3). Here ell=1/2 exactly in
+the limit, so the right side of (94.1) equals
+4(sqrt(1/2-2r)+2sqrt(r))^2 for 0<=r<=1/6 and six for r>=1/6.
+Thus #197 already certifies six for every new finite-r witness, even
+though its population-only threshold can fail. For p=t the
+hypothesis of §94 fails. Its elementary §93 truncation still gives
+six on this specific witness. Drop cell 10 at cost
+2 sqrt(p) delta=o(sqrt(Delta)), use the three-frequency trace
+estimate and L/Delta -> 1/2. More generally #197 Thm 93.1's
+projector estimate gives six whenever that three-cell deletion
+is negligible and the remaining logistic fraction is at most 1/2.
+Replace the last paragraph of proof.txt §4 with a distinction
+between the population-only corollary and the full slack criterion.
+The mathematical advance is coefficient two and the angle/slack
+bound for all pairs in its stated regime, with no required upper
+bound on the ratio alpha/Delta or logistic fraction. Exceeding a
+population-only sufficient threshold is insufficient evidence of
+being outside the reach of the full #197 method.
+
+Sharpness and testing overlap. #197 §95 uses a related source-side
+Pauli perturbation with a retained rotation, but its angle has
+positive limit after division by sqrt(Delta), its reference
+coupling is of order sqrt(q), and it has a different ordinary
+score and different limiting likelihoods. Its §96 proves limits
+for specific measured Gaussian, Poisson and joint experiments,
+with separate lower and upper bounds for collective risk. The
+underlying product-reference Pinsker model already appears in
+../ordinary-petz-output-rank-modulus.txt §2, which has
+Delta=D(A||P tensor tau) and R=P tensor tau for arbitrary supported
+A and noncommuting P,Q. In particular the leading coefficient two
+and the commuting Bernoulli experiment are inherited from this
+model. Explicitly credit that source, and describe the witness
+contribution as stability of its sharpness and exact testing limit
+under a faithful, flag-free, coherent perturbation with prescribed
+alpha/Delta. The Gaussian risk functional itself already appears
+in related archived experiments, for example
+../petz-binary-round-trip-gaussian-window.txt for a different
+round-trip model at a rare baseline, and
+../petz-local-helstrom-gaussian-limit.txt for recovered flag
+experiments and their encoded observables. Neither gives this
+source-versus-ordinary-reconstruction witness or its perturbation
+argument. Theory §96 concerns its own substantially different pair.
+
+Other archived comparisons. The binary commuting estimates in Main
+Theory §13 and ../petz-binary-commuting-finite-displacement-20261201/proof.txt
+use commuting retained outputs or a binary reported mean. The
+commuting retained modular argument in
+../ordinary-petz-commuting-retained-global-20261120/modular-commutator-proof.txt,
+including its channel-modular derivative comparison, uses
+||[log Q,sqrt P]||_2 or a channel covariance defect. It gives a
+related rotation comparison, with different commutator and bounds.
+The root commutator here is weighted by sqrt p+sqrt(h_0 q) and
+controlled by the actual physical boundary amplitude. The archived
+retained-diagonal coherence fiber and exact conditional split in
+../petz-rank-one-support-opening/retained-diagonal-coherence-finite-bound.txt
+use a block-diagonal reference. The related archive
+../petz-relative-retained-coherence-sylvester-proof.txt controls
+the normalized root and Gibbs field under a relative-coherence
+order assumption on the joint reference. The new upper bound uses
+no joint-reference order restriction. The conditional Gibbs hierarchy in
+../petz-marginal-matched-gibbs-hierarchical-sharp-two.txt has a
+constant two for a leading squared Bures-distance ratio at fixed
+P and conditional effect, a different quantity and regime. The
+noncommuting conditional Gibbs obstruction in
+../petz-noncommuting-retained-qubit-conditional-gibbs-obstruction.txt
+concerns a normalized proxy. The conditional exhaustion archive
+reduces to D(source||return) and treats dyadic entropy tails and
+heavy-tail Stein testing. The critical-copy compression audit of
+2026-12-01 treats supported shared-reference flag experiments,
+fidelity gaps and reverse deficiency. Those findings remain
+applicable in their stated scopes. The searched earlier pure
+retained, fixed-floor, growing-environment and bounded-log-gap
+proofs have different hypotheses. Within these pinned and local
+sources I found no duplicate of the universal weighted root
+commutator conversion in (2) or its coefficient-two conclusion on
+the full nearly aligned regime. The overlap finding is scoped to
+these sources.
+
+Additional precision for proof.txt. Lines 124–128 should say “In
+chosen eigenbases of A and B, fix left/right indices a,b with
+eigenvalues mu_a,lambda_b and write (d_c)_(a,b)=(1-x_c)z_c.” This
+resolves the collision between the matrix d_c and an entry, and
+automatically handles joint spectral multiplicity. At line 249 note that
+R_s(P^d) is an auxiliary evaluation of the same supported CPTP
+map. In (4) and at lines 159–160 keep the faithful hypothesis explicit.
+I found no fatal mathematical issue. The required changes concern
+attribution and the scope of the stated comparison with #197.
+
+7. Replay and verification record
+
+Ran python3 -B ../petz-ordinary-critical-two-frequency-20261202/replay.py
+from this workspace, with mpmath 1.3.0. It exited 0. The generic
+complex example gives e^2/Delta=1.07246822. At t=1/12 the finite-r
+example gives e^2/Delta=1.99067904 and alpha/Delta=5.14915838,
+and the p=t example gives alpha/Delta=6.13893465. The former ratio
+contains a logarithmically slow angular correction as derived above.
+The replay checks its direct loss against the divided-difference
+kernel and samples the rotated bounds at three angles. Its binomial
+risk is a calculation on the commuting comparator. The analytic
+tensor estimate transfers that limit to the original quantum pair.
+
+Independently summed the exact binomial probabilities as rationals,
+with t=1/d and N=d^2. The greatest counts assigned to the fair
+hypothesis were 55, 210 and 820 at N=100,400,1600. The corresponding
+risks were 0.157264072380, 0.158331537649 and 0.158577054116,
+matching the replay. Phi_normal(-1)=0.158655253931. Independent
+symbolic expansions agreed with the coefficients of Delta_0 and
+of the threshold above. Also evaluated the exact Fourier formula
+for R_bar directly in separate numerical calculations. These
+included rank-one source and rank-three reference pairs with
+singular joint carriers, rotating retained lines, environment
+sizes 2, 5 and 17, and complex faithful examples with p/q<1,
+p/q=1, p/q much greater than one, and both retained states scalar.
+The checked inequalities included L<=Delta, both D_0 bounds,
+the averaged-return Pinsker bound, and the averaged rotation error
+bound. The adjacent analytic proofs establish uniformity.
+
+Input SHA-256 values for the reviewed snapshot
+  proof.txt      018d4d819e84ac6066ef46afd44fd79dd2a388d80187fc354d128efe5880cc85
+  replay.py      4a71f16a19d27bbe59488e396bdd1871e2076d144e52c0c4349e8451d1697b1c
+  provenance.txt 4eb673cea81c9b376f65206ac8ac3cb6c541a6e8b10bed2d43162d14865b9572
+  Yang HTML      0f168c7fb0180e349f5ab1583ed07c7596f8f517dc216f5ea0709081e2e99a5d
+
+The audit used read-only author and repository access. The only
+created deliverable is audit.txt. Replay ran with bytecode disabled.

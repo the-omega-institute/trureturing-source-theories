@@ -1,0 +1,37 @@
+**Proposition 99.1 (Sharpness at prescribed population).** For every $r\in[0,\infty]$ there is a faithful correlated two-qubit family for the physical partial trace with $p,q,\Delta\to0$, $\Delta>0$, $\delta=o(\sqrt\Delta)$, $\alpha/\Delta\to r$ and $e^2/\Delta\to2$. Both joint states have off-diagonal retained blocks and no nontrivial environment-only reducing projection. Their retained marginals are noncommuting. The source and its actual ordinary return are also noncommuting for sufficiently small parameters.
+
+*Proof.* Let $t>0$ be sufficiently small, $q=e^{-1/t^2}$ and $\delta=t/\sqrt{\log(1/t)}$. Take $p=2rt^2$ for $0<r<\infty$, $p=t^3$ for $r=0$ and $p=t$ for $r=\infty$. Write $W=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Z=\operatorname{diag}(1,-1)$ on the environment, and $W_{\rm r}=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Y_{\rm r}=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$ on the retained qubit. Let $U$ be the real rotation with first column $(\sqrt{1-\delta^2},\delta)^{\mathsf T}$ and second column $(-\delta,\sqrt{1-\delta^2})^{\mathsf T}$. Set
+
+$$
+\begin{aligned}
+P&=U\operatorname{diag}(1-p,p)U^*, & Q&=\operatorname{diag}(1-q,q),\\
+\tau&=I/2+t^3 Z, & \eta&=\tau+t W,\\
+A_0&=P\otimes\eta, & B_0&=Q\otimes\tau,\\
+A&=A_0+t^8Y_{\rm r}\otimes Z, & B&=B_0+qt^8W_{\rm r}\otimes W.
+\end{aligned}
+\tag{99.1}
+$$
+
+Both perturbations have zero partial traces, so the product marginals stay exact. The joint minima are bounded above and below by positive multiples of $p,q$ respectively, by the product eigenvalues and the perturbation norms. The actual source, reference and ordinary return have rank four, and the actual partial trace has Choi rank two. An environment-only reducing projection for $A$ commutes with $\eta$ by the $00$ block and with $Z$ by the imaginary part of the $01$ block. Only scalar projections have both properties since $\eta$ contains $tW$. For $B$ use its blocks proportional to $\tau$ and $W$. The retained commutator is nonzero since $P_{01}=(1-2p)\delta\sqrt{1-\delta^2}>0$ and the eigenvalues of $Q$ differ.
+
+For the underlying product-reference model the partial trace sends $B_0$ to $Q$ and its ordinary return on $P$ is $R_{\rm prod}=P\otimes\tau$. The product-reference loss identity $\Delta=D(A\Vert P\otimes\tau)$ for an arbitrary supported $A$ with marginal $P$ is the earlier model in the archived *The ordinary Petz recovery modulus at fixed output support rank*, §2. In particular the loss for $(A_0,B_0)$ equals $D(\eta\Vert\tau)$. Since $\eta,\tau$ have the same diagonal and their spectral shifts about $1/2$ are $\sqrt{t^2+t^6}$ and $t^3$, binary entropy expansion gives $\Delta_0=2t^2+O(t^4)$.
+
+Along the source interpolation the joint minimum is at least a positive multiple of $p$. Differentiating trace entropy bounds its change by $O(t^8(1+|\log p|))$. Since $B_0\ge c q I$ for a constant $c>0$, the order $(1-Ct^8)B_0\le B\le(1+Ct^8)B_0$ holds for some $C>0$. Operator monotonicity yields $\|\log B-\log B_0\|_\infty=O(t^8)$. Together with $\|\log B_0\|_\infty=O(t^{-2})$ this bounds the joint cross-entropy change by $O(t^6)$. The retained divergence is the same for both pairs. Hence $\Delta=2t^2+O(t^4)$, and the formulas for $\delta$ and $\alpha$ give $\delta/\sqrt\Delta\to0$ and the claimed population limits.
+
+The difference $D_B=\sqrt B-\sqrt{B_0}$ solves $\sqrt B D_B+D_B\sqrt{B_0}=B-B_0$. In the left and right eigenbases of the roots the eigenvalue sums are bounded below by a positive multiple of $\sqrt q$. Consequently $\|D_B\|_2=O(\sqrt q\,t^8)$ and $\|D_B Q^{-1/2}\|_2=O(t^8)$. The factors $\sqrt B Q^{-1/2}\sqrt P$ and $\sqrt{B_0}Q^{-1/2}\sqrt P$ have Hilbert–Schmidt norm one by the common reference marginal. Their left Grams differ by $O(t^8)$ in trace norm, giving $\|R-R_{\rm prod}\|_1=O(t^8)$. Here $R$ is the original ordinary return on the joint space of (99.1). Since $\|A-A_0\|_1=4t^8$ and $\|A_0-R_{\rm prod}\|_1=\|P\otimes tW\|_1=2t$, we have $e=2t+O(t^8)$ and $e^2/\Delta\to2$. Also $[A_0,R_{\rm prod}]=t^4P^2\otimes[W,Z]$ has norm of order $t^4$ and the perturbation changes the commutator by $O(t^8)$. $\square$
+
+The logistic fraction of these witnesses is $\mathcal L/\Delta\to1/2$. In fact the product amplitude is $P^{1/2+is}Q^{-is}\otimes(\sqrt\eta-\sqrt\tau)$ with a retained factor of Hilbert–Schmidt norm one. The environment root expansion gives $\sqrt\eta-\sqrt\tau=(t/\sqrt2)W-(t^2/(2\sqrt2))I+O(t^3)$, and the first two terms are orthogonal. Thus $\mathcal L_{\rm prod}=t^2+O(t^4)$. The source root changes by $O(t^8/\sqrt p)$ by the same Sylvester estimate, and the reference amplitude changes by $O(t^8)$ uniformly in $s$ from $\|D_B\|_2$ and the $q^{-1/2}$ bound. The logistic $L^2$ triangle inequality gives $\mathcal L=t^2+O(t^4)$ on every profile.
+
+The full slack-sensitive comparison in (94.1) already gives at most six on every finite-$r$ witness, even when the simpler population-only threshold $(3-2\sqrt2)/12$ fails. In the notation of §94, $M/\Delta\to r$ because $b\to\infty$, $b-a\to\infty$ and $\delta^2=o(\Delta)$. With $\ell=1/2$, the right side of (94.1) equals
+
+$$
+\begin{cases}
+4(\sqrt{1/2-2r}+2\sqrt r)^2, & 0\le r\le1/6,\\
+6, & r\ge1/6.
+\end{cases}
+$$
+
+Indeed the unconstrained maximizing argument is $v=2\sqrt{\ell/3}$, admitted when $r\ge1/6$. For $p=t$, the population hypothesis of §94 fails. Theorem 93.1 still certifies six on this witness. Drop cell $10$, whose norm and logistic $L^2$ contribution are at most $2\sqrt p\,\delta=o(\sqrt\Delta)$. The remaining three-frequency evaluation bound gives $e\le2\sqrt{3\mathcal L}+o(\sqrt\Delta)$ and hence a limsup at most six. The new upper bound gives two throughout the nearly aligned collapse regime without a cap on $\mathcal L/\Delta$ or $\alpha/\Delta$ beyond the physical inequality $\mathcal L\le\Delta$.
+
+For the physical pinching comparisons of Main Theory §13.2, $j_P=H_{\rm bin}(\alpha)-H_{\rm bin}(p)$, where $H_{\rm bin}$ is binary entropy. At each finite positive $r$ the increment $\alpha-p\sim t^2/\log(1/t)$ and $\alpha/p\to1$, so $j_P/\Delta\to1$ by the mean value theorem. On the $p=t$ profile the limit is $1/2$. The bright Jensen gap in $j_Q=D(P\Vert Q)-D(P\Vert\operatorname{diag}_P Q)$ contributes asymptotically $-\delta^2\log q=1/\log(1/t)$ since its other logarithmic terms differ by $O(\delta^2+q)$. The rare gap is nonnegative. Hence $j_Q/\Delta\to\infty$, and neither sufficient small pinching-cost test in Main Theory Corollary 13.2 certifies six on these positive and infinite population profiles.
+
