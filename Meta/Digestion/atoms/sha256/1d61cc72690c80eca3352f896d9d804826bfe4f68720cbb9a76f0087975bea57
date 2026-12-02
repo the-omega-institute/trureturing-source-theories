@@ -1,0 +1,41 @@
+**theorem 23.1 (A specified common detector and its spectral denominator).** In each complete compressed class $i\in\{0,h\}$ choose a maximum-volume simplex in its affine span, with $p_i$ genuine class states as vertices, and let $A_i$ be their equal-weight average. Compact successive coordinate minimization of the orientation labels and $(\cos\phi,\sin\phi)$ fixes ties. In affine dimension zero use its single state. Write $A=A_0$, $B=A_h$, $C=A+B$ and define, using the inverse on the support of $C$,
+
+$$
+ D_T=C^{-1/2}AC^{-1/2},\qquad I-D_T=C^{-1/2}BC^{-1/2}.
+$$
+
+Complete the first effect on the orthogonal complement and lift through (22.5). For the positive eigenpairs $(\lambda_i,a_i)$ of $A$ and $(\mu_j,b_j)$ of $B$, define
+
+$$
+ K_T=\sum_{i,j}\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}
+ |\langle a_i,b_j\rangle|^2.
+ \qquad
+ \frac{K_T}{2}\le R_T^\star\le R_T(D_T)\le4Q_TK_T
+ \le8Q_TR_T^\star.
+ \tag{23.1}
+$$
+
+The sum may be taken blockwise over $k,z$; the eigenvalues retain singleton probabilities, path multiplicities and endpoint masses. Zero modes contribute zero. This common real physical POVM matches both the liminf and limsup minimax rates without assuming either rate is a limit.
+
+Proof. Trace one and Theorem 22.2 give $p_i\le L_T\le Q_T$. If $R=\sum_jc_jR_j$, $\sum_jc_j=1$, are its affine coordinates in the maximizing simplex, replacing vertex $j$ by $R$ multiplies oriented volume by $c_j$. Maximality gives $|c_j|\le1$. Hence $p_iA_i-R=\sum_j(1-c_j)R_j\ge0$, establishing exact relative domination $R\le Q_TA_i$ throughout each class.
+
+For any effect $F$, split $\langle a_i,b_j\rangle$ through $F$ and $I-F$. Weighted Cauchy gives
+
+$$
+ \frac{\lambda_i\mu_j}{\lambda_i+\mu_j}|\langle a_i,b_j\rangle|^2
+ \le\mu_j|\langle a_i,Fb_j\rangle|^2
+ +\lambda_i|\langle a_i,(I-F)b_j\rangle|^2.
+$$
+
+Bessel and $F^2\le F$ give $K_T\le\operatorname{Tr}BF+\operatorname{Tr}A(I-F)$. Thus the mixture Bayes error is at least $K_T/2$, and it lower-bounds the composite risk.
+
+For the upper bound let $U,V$ have columns $\sqrt{\lambda_i}a_i,\sqrt{\mu_j}b_j$, set $W=[U,V]$, $H=W^TW$, and $J=\operatorname{diag}(U^TU,V^TV)$. The polar identity $W^T(WW^T)^{-1/2}W=\sqrt H$ makes each mixture conditional error of $D_T$ equal to $\|(\sqrt H)_{01}\|_{\rm HS}^2$. For $H_s=(1-s)J+sH$, $s<1$, differentiating the square root by its Sylvester equation gives
+
+$$
+ \left\|\frac{d}{ds}\sqrt{H_s}\right\|_{\rm HS}^2
+ \le\langle H-J,(\operatorname{Left}_{H_s}+\operatorname{Right}_{H_s})^{-1}(H-J)\rangle_{\rm HS}
+ \le\frac{2K_T}{1-s}.
+$$
+
+The first inequality uses $(\sqrt x+\sqrt y)^2\ge x+y$; the second uses $H_s\ge(1-s)J$ and inverse order. Positive eigenmodes make $J$ positive definite even if $H$ is singular. Integration and continuity give $\|\sqrt H-\sqrt J\|_{\rm HS}^2\le8K_T$. Its two off-diagonal blocks have equal norm, so each conditional error is at most $4K_T$. Domination transfers this to every genuine state and proves (23.1). This construction uses the known classes, not the unknown true frames. It gives no lower bound on the small eigenvalues or evaluation of $K_T$ as $e^{-TB_\theta+o(T)}$. $\square$
+

@@ -1,0 +1,6 @@
+Exact rational certificate: PASS
+kappa = 9706003200/15478848017 = 0.6270494541544797
+risk-loss coefficient > 1/12: 0.084976073736954
+floor-loss coefficient > 1/60: 0.018492541669447592
+Finite physical fixed-pair bound checks: PASS (96 cases)
+Both orientations and h=1 included; no global-frame optimization claimed.

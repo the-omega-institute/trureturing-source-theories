@@ -1,0 +1,12 @@
+## 24. Fine count cells have a strictly smaller fixed-pair exponent
+
+Put $H_t(M,N)_{ij}=M_{ij}^tN_{ij}^{1-t}$ and define
+
+$$
+ A_\eta(M,N)=\max_{0\le t\le1}\left[-(1-\eta)\log\rho(H_t)-\eta\log Z_t(p_M,p_N)\right],
+ \qquad A_\eta^\star=\min_{M\in\mathcal M_0,N\in\mathcal M_h}A_\eta(M,N).
+ \tag{24.1}
+$$
+
+The same tilt occurs in both terms; their separate maxima are used only for an upper bound below.
+

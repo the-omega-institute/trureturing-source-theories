@@ -1,0 +1,820 @@
+INDEPENDENT AUDIT: COHERENT COMPRESSION, A COMMON POVM, AND COUNT PINCHING
+3 December 2026. Ordinary finite-dimensional proof, not a Lean certificate.
+
+AUDIT TARGET AND VERDICT
+
+Target: ../next-mps-hybrid-composite-risk-20261203/proof.txt
+Initially read SHA256:
+ d333fdb8b61274b43b7b793f31bf5eacf0c6694069477631da45ad1290ff24d7
+Frozen final input snapshot: audited-input.txt, SHA256:
+ 59982a6ebf961cfa7300e20bcce159108c06ae345869582c7fab13c158fca039
+
+The input changed externally during this read-only audit. The initial
+version used determinant-maximizing mixtures; the frozen later version
+uses maximal-volume-simplex mixtures. Sections 1--10 below prove the
+determinant version requested by the user. Section 5A additionally proves
+the changed construction, including its stronger factor. The two spectral
+quantities belong to different mixtures and are explicitly distinguished.
+The verdict covers these identified versions, not any subsequent live edit.
+
+VERDICT: The three scoped mathematical results are correct. The arguments
+below independently supply their finite-dimensional reductions and all
+exponent comparisons. No falsifier to those results was found. Two scope
+qualifications are essential:
+
+* The cell condition is maximum l1 DIAMETER d_T=o(T), not a statement
+  that the NUMBER of cells is o(T). One cell containing all counts is the
+  identity channel and is an immediate falsifier to the latter reading.
+* Equality of the unpinched full-composite exponent and the worst coherent
+  fixed-pair exponent is neither established nor certified. Existence of
+  an unpinched limiting exponent is also not certified.
+
+The main repository was consulted ONLY at the requested immutable pin
+9fa67256b1c255c58d0297ff05490ea22b119070, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. The live main checkout's HEAD was not used as the
+mathematical source and was not moved. Source details appear at the end.
+There were no builds, worktrees, other workers, or remote actions.
+
+1. EXACT EXPERIMENT AND PARAMETERS
+
+Fix 0<h<=1 and 0<theta<1. Let T>=1 be an integer, n=floor(theta T),
+ell=T-n>=1. All logarithms are natural. Put
+
+ r=1/75, a=24/25, b=79/75, P=11^t/3, Q=I-P,
+ M(W,delta)=P+rQ+r(U+delta V), U=uv^t, V=vu^t, delta=0 or h,
+
+where W=(u,v) ranges over ALL ordered orthonormal frames of 1-perp.
+Call the two complete matrix classes M_0 and M_h. Their frames are
+independent between hypotheses. Within a hypothesis one frame is shared
+by all the supplied blocks; no averaging or resetting of that frame is
+implicit in the preparation.
+
+On 1-perp the matrix U+delta V has singular values 1 and delta, hence
+operator norm 1. Its (i,j) entry has absolute value at most
+||Qe_i|| ||Qe_j||=2/3. Together with -1/3<=Q_ij<=2/3, this gives
+
+                  a/3 <= M_ij <= b/3.                         (1)
+
+Both row and column sums are one, since U,V kill constants on both sides.
+The physical tensors are exactly sqrt(M_ij)|i><j|. Their positive
+coefficients make the nine tensors span all matrix units; length-one
+injectivity is genuine.
+
+For a true stationary block with ell edges, let z=(i,j) denote its final
+and initial vertices. On the legal path basis x_0=j,...,x_ell=i define
+
+ v_M,z(path)=3^(-1/2) product_{s=1}^ell sqrt(M_{x_s,x_{s-1}}).
+
+Then
+
+ rho_M^(ell)=direct_sum_z |v_M,z><v_M,z|,
+ w_M,z:=||v_M,z||^2=(M^ell)_ij/3,
+ rho_M^S=diag(p_M)^tensor n tensor rho_M^(ell), p_M(i,j)=M_ij/3. (2)
+
+Illegal paths have zero amplitude. Distinct endpoints are orthogonal
+physical sectors. In particular BOTH endpoint weights w_M,z,w_N,z enter
+testing. Neither is normalized away. There is one stationary factor 1/3
+for the long block and one factor 1/3 per independently prepared singleton.
+
+For a null effect D, the two conditional errors are
+alpha_M=Tr rho_M^S(I-D) and beta_N=Tr rho_N^S D. Let
+
+ R_T^*=inf_{0<=D<=I} max{sup_{M in M_0}alpha_M,sup_{N in M_h}beta_N}.
+
+An arbitrary collective complex POVM with any randomized binary decision
+is included, because it induces such an effect. For a fixed pair its
+optimal equal-prior Bayes error e_pair is always <=R_T^*. Fixed-pair
+minimax error differs from e_pair by at most a factor two.
+
+The parent Hamiltonian remains the original sum of internal adjacent-edge
+support-complement projections; singletons have no terms. A valid local
+seam has support vector sqrt(M_ik M_kj), indexed by its shared vertex k.
+Local projections preserve all seam-validity statuses and outer vertices.
+An invalid seam therefore contributes the identity on that sector and
+costs at least one. In a legal endpoint sector conjugation by the square
+root of the strictly positive path law identifies the parent with minus
+the rate-one single-vertex heat-bath generator. The band (1) is contained
+in [0.9/3,1.1/3]. Changing one neighbor gives normalized conditional
+likelihood ratios in [(9/11)^2,(11/9)^2]; total variation is at most
+((11/9)^2-1)/2=20/81. A single disagreement disappears at rate one and
+creates at most two disagreements at total rate 40/81. Maximal coupling
+and the Hamming path metric give contraction exp[-(41/81)t]. For a
+nonconstant eigenfunction f of the finite reversible generator, the
+Lipschitz seminorm of P_t f=e^(-lambda t)f consequently forces
+lambda>=41/81. This is the original gap certificate on nontrivial legal
+sectors, with invalid sectors costing >=1. None of the channels or
+representations below changes this parent or the physical preparation.
+
+2. TRANSFERS, ENDPOINTS, AND THE COHERENT FIXED-PAIR EXPONENT
+
+For a cross pair define
+
+ G_ij=sqrt(M_ij N_ij), E(M,N)=-2 log rho(G),
+ H_t,ij=M_ij^t N_ij^(1-t), Z_t=sum_e p_M(e)^t p_N(e)^(1-t),
+ C(p,q)=-log min_{0<=t<=1}Z_t(p,q).
+
+G and every H_t are positive and row/column substochastic by Holder.
+Their entries lie in [a/3,b/3], so their Perron roots lie in [a,1].
+The following elementary uniform comparison applies to either X=G or X=H_t:
+
+ g_- rho(X)^ell/3 <= (X^ell)_ij <= g_+ rho(X)^ell/3,
+             g_-=(a/b)^3=(72/79)^3, g_+=(b/a)^3.               (3)
+
+Indeed a positive left Perron vector u has u_i/u_j in [a/b,b/a], by
+comparing its coordinate equations. The matrix
+S_ij=u_i X_ij/(rho(X)u_j) is column stochastic and has entries between
+(a/b)^2/3 and (b/a)^2/3, using a<=rho(X)<=b. Every positive power
+of a column-stochastic matrix in an entry band stays in that band:
+S^(k+1)_ij=sum_l S_il (S^k)_lj is a convex combination of row i's
+entries. Undo the diagonal similarity to obtain (3). The same argument
+without similarity gives
+
+                       a/9<=w_M,z,w_N,z<=b/9.                 (4)
+
+Direct path summation, without conditioning away any mass, yields
+
+                <v_M,z,v_N,z>=(G^ell)_ij/3.                  (5)
+
+Fix a singleton word x, with probabilities P_x,Q_x. In sector x,z the
+two unnormalized rank-one states have masses A=P_x w_M,z and B=Q_x w_N,z.
+Write gamma=|<v_M,z,v_N,z>|^2/(w_M,z w_N,z). Diagonalizing their
+rank-two difference gives the exact equal-prior contribution
+
+ f(A,B,gamma)=(A+B-sqrt((A+B)^2-4AB gamma))/4
+            =AB gamma/(A+B+sqrt((A+B)^2-4AB gamma)).           (6)
+
+It satisfies
+
+ gamma min(A,B)/4 <= f(A,B,gamma) <= gamma min(A,B)/2.         (7)
+
+For the upper bound, if A<=B the square root is >=B-A, so the denominator
+is >=2B. For the lower bound it is <=2(A+B)<=4B. This also proves the
+claims at coincident directions, gamma=1, and unequal masses.
+
+Equations (3)--(5) give
+
+ gamma_- e^(-ell E)<=gamma<=gamma_+ e^(-ell E),
+                   gamma_-=g_-^2/b^2, gamma_+=g_+^2/a^2.
+
+Let e_cl(n;p,q)=(1/2)sum_x min(P_x,Q_x). Summing (7) over x and all
+NINE endpoint sectors, and using both bounds in (4), proves the explicit
+finite-size bounds
+
+ (a gamma_-/2)e^(-ell E)e_cl(n) <= e_pair(T)
+                      <= b gamma_+ e^(-ell E)e_cl(n).         (8)
+
+These constants are independent of the pair, n, ell, and orientations.
+There is no hidden endpoint normalization in (8).
+
+For clarity, a uniform elementary singleton estimate is
+
+ c_0(n+1)^(-9)e^(-nC) <= e_cl(n) <= (1/2)e^(-nC).             (9)
+
+Here one possible explicit constant is
+
+ g=1+max{log(9/a),log(2b/a)},
+ c_0=(1/2)min{exp(-9g),(a/9)^18}>0.
+
+To verify (9), at an optimizing tilt take
+nu_e=p_e^t q_e^(1-t)/Z_t. For distinct positive laws the optimizer is
+interior and sum nu log(p/q)=0, so D(nu||p)=D(nu||q)=C. For identical
+laws take nu=p. Always nu_e>=a/9. For n>=19 round n nu to integer counts
+k summing to n with |k_e-n nu_e|<=1. The line segment from nu to k/n
+has coordinates >=a/18. Each derivative log(mu_e/p_e)+1, or its q
+counterpart, has absolute value <=g there. Thus each nD(k/n||p) and
+nD(k/n||q) is <=nC+9g. The elementary multinomial type lower bound
+|type(k)|>=(n+1)^(-9)exp[nH(k/n)] now proves the lower bound. This type
+bound follows, for example, by sequential binomial type bounds, or by
+the multinomial coefficient inequalities. For n<19 a single word has
+both probabilities >=(a/9)^n, which is covered by c_0. The upper bound
+follows from min(P,Q)<=P^t Q^(1-t), summed at the optimizing tilt.
+
+Consequently the exact coherent fixed-pair exponent is
+
+ F_theta(M,N)=(1-theta)E(M,N)+theta C(p_M,p_N),
+ B_theta=min_{M in M_0,N in M_h}F_theta(M,N).                  (10)
+
+All minima here and below exist by compactness and continuity. The
+rank-two Helstrom effect in every x,z sector attains the pair error;
+it depends on the pair. The full-composite converse is only
+
+                   limsup_T -log R_T^*/T <= B_theta.         (11)
+
+No common composite measurement attaining B_theta has been inferred.
+
+3. EXACT COHERENT COMPRESSION WITH A FINITE PHYSICAL SPAN
+
+For singleton counts k, sum k_e=n, let
+
+ q_k(M)=n!/(product_e k_e!) product_e (M_e/3)^k_e,
+ N_n=binom(n+8,8).
+
+Conditional on k, singleton orders are uniform and independent of M.
+Discarding the order and recovering it by uniform randomization are
+channels inverse on this family. This preserves every testing risk.
+
+For a long-block endpoint z and edge counts m, sum m_e=ell, let L_z(m)
+be the integer number of legal paths of that type. Where L_z(m)>0,
+let |z,m> be the normalized uniform sum of those physical path words.
+These are orthonormal, independent of M and of its class. Exactly,
+
+ v_M,z=sum_m sqrt(L_z(m)/3) product_e M_e^(m_e/2) |z,m>.
+
+Thus the state after singleton compression is
+
+ R_M=direct_sum_k q_k(M) direct_sum_z |wvec_M,z><wvec_M,z|,     (12)
+
+where wvec has the displayed coefficients. It still contains every
+off-diagonal |z,m><z,m'| amplitude. It is not a count measurement.
+The isometry |z,m> back to its uniform path vector recovers the long
+block exactly. Singleton uniform recovery then recovers (2). Conversely
+a physical effect can be restricted to these supports and averaged over
+singleton orders without changing any family decision probability.
+Off-diagonal effects between already classical sectors contribute zero.
+These two constructions prove statistical equivalence for ALL effects,
+including complex effects entangling singleton and long-block systems.
+
+The crude Hilbert dimension is 9 N_n binom(ell+8,8). A much sharper
+long-block support bound is exact. Choose any fixed orthonormal frame
+(e,f) in 1-perp. The charts
+
+ u(t)=cos(t)e+sin(t)f,
+ v(t)=sigma[-sin(t)e+cos(t)f], sigma=+1 or -1,
+
+exhaust O(2). At fixed delta and sigma, with phi=2t, each entry of M is
+c_e+A_e cos(phi)+B_e sin(phi), and is strictly positive. Write each
+count m=2j+s, s in {0,1}^9, and define the genuine positive-branch function
+
+                       f_s(phi)=product_e sqrt(M_e(phi))^s_e.
+
+Every coordinate of wvec_M,z is f_s times a trigonometric polynomial
+of degree sum j_e<=floor(ell/2). All coordinate functions therefore lie
+in one real function space of dimension <=512(2floor(ell/2)+1), hence
+<=512(ell+1). Choose a basis of this function space and expand all
+coordinates in it. Collecting their coefficients gives at most that many
+FIXED physical vectors whose linear span contains every wvec_M,z on
+the chart. This constructs a finite-dimensional physical spanning witness;
+no measurement or angular discretization is involved. Dependences among
+the functions or vectors can only decrease the span.
+
+There are two orientations and two closures, so for each endpoint
+
+ dim span{wvec_M,z:M in M_0 union M_h}<=2048(ell+1).            (13)
+
+The duplicate charts at h=1 are harmless. An actual common support
+dimension D_T for both full classes in (12) satisfies
+
+ D_T<=9 binom(n+8,8) min{binom(ell+8,8),2048(ell+1)}=O(T^9).   (14)
+
+Taking a real orthonormal basis of that common support gives matrices
+of this order and an exact common isometric recovery. No polynomial
+circuit-size or gate-count assertion follows from (14). L_z(m) can be
+computed by extending one edge at a time in an endpoint/count recurrence;
+the number of such coordinates is polynomial and L_z(m)<=3^(ell-1).
+
+4. EXACT POSITIVE QUADRATURE FOR ANY CLASS MIXTURE
+
+Fix a chart (closure, orientation). Every nonzero matrix entry of (12),
+before the last span restriction, is a fixed real constant times
+
+                   product_e M_e^[k_e+(m_e+m'_e)/2].          (15)
+
+Put m+m'=2j+s. Factoring out f_s leaves a polynomial in entries M_e
+of total degree n+sum j_e=T-|s|/2<=T, hence a trigonometric polynomial
+of degree <=T. All entries simultaneously belong to a real continuous
+function space of dimension <=512(2T+1). Adjoin 1 if needed and choose
+a basis F_1,...,F_q, q<=512(2T+1)+1.
+
+The evaluation curve phi |-> (F_1(phi),...,F_q(phi)) is compact. Its
+convex hull is compact in R^q, and the average under any probability
+prior belongs to that hull (approximate the integral by finite averages,
+then use compactness). Caratheodory's finite-dimensional theorem writes
+the mean as a convex combination of <=q+1 actual evaluations. Its
+nonnegative weights sum to one, since the constant function was included.
+Each function in (15), and thus the WHOLE mixture matrix, is identical
+under this finite quadrature. This is an equality, not an approximation.
+
+Split a prior into its two orientation masses and apply the argument
+to each nonzero part. Therefore every mixture on either entire class,
+including a T-dependent prior, has an exact representation using at most
+
+                         1024(2T+1)+4                       (16)
+
+actual frames. A prior over the union of both classes is covered by
+splitting its class masses, with at most twice this bound. Final
+common-support restriction is linear and preserves
+the equality. The radical branches and physical matrices have not changed.
+This argument supplies a finite positive witness for arbitrary mixtures;
+it promises neither a uniform-grid rule nor well-conditioned eigenvalues.
+
+5. DETERMINANT MIXTURES AND A TRUE COMMON BINARY SQUARE-ROOT POVM
+
+Let S_i be the joint range of all R_M in class i, d_i=dim S_i. There is
+a positive definite state on S_i in their convex hull: greedily choose
+finitely many actual states whose ranges span S_i and average them with
+positive weights. At most d_i choices suffice, since each nonredundant
+choice adds at least one range direction. The convex hull is compact in
+finite dimension. Maximize its determinant restricted to S_i. The maximum
+is positive and attained, and strict concavity of log det on positive
+definite matrices makes its matrix value A_i unique.
+
+Every actual R_M in class i obeys
+
+                 Tr(A_i^(-1)R_M)<=d_i,    R_M<=d_i A_i.       (17)
+
+Indeed differentiate log det[(1-s)A_i+sR_M] at s=0+. Its derivative is
+Tr(A_i^(-1)R_M)-d_i<=0. The positive matrix
+A_i^(-1/2)R_M A_i^(-1/2) has norm at most its trace, proving domination.
+This uses the inverse only on S_i, where it exists. By (16), each A_i
+also has an O(T)-atom positive witness using genuine frames.
+
+Write A=A_0, B=A_h, C=A+B and on S_0+S_h define
+
+            D=C^(-1/2) A C^(-1/2),
+          I-D=C^(-1/2) B C^(-1/2).                             (18)
+
+The inverse is on the support of C. Assign its orthogonal complement
+to D. These are positive effects summing to the identity. All states and
+operations can be chosen real. Lifting by the exact common compression
+gives a genuine physical POVM independent of the unknown frame, coherent
+across long transition counts. The prescription is a compact global
+optimization, not a claim of a polynomial-time optimizer.
+
+For positive eigenpairs (lambda_i,a_i) of A and (mu_j,b_j) of B define
+
+ K_T=sum_ij [lambda_i mu_j/(lambda_i+mu_j)] |<a_i,b_j>|^2.      (19)
+
+The eigenvalues are those of the ACTUAL trace-one states (12). They
+retain singleton probabilities, L_z(m), and both endpoint weights.
+No inverse or term is needed for zero eigenvalues. Degenerate eigenbases
+do not affect the sum. A,B are block diagonal in k,z, so (19) can also
+be evaluated blockwise, with their actual unnormalized block eigenvalues.
+
+We next prove BOTH finite-matrix inequalities rather than assume a
+pinching, conditioning, or spectral-regularity result.
+
+For any effect F, split <a_i,b_j>=<a_i,Fb_j>+<a_i,(I-F)b_j>.
+Weighted Cauchy--Schwarz gives
+
+ lambda_i mu_j/(lambda_i+mu_j) |<a_i,b_j>|^2
+ <=mu_j |<a_i,Fb_j>|^2+lambda_i |<a_i,(I-F)b_j>|^2.
+
+Sum over i,j. Bessel's inequality followed by F^2<=F and
+(I-F)^2<=I-F yields
+
+                  K_T<=Tr BF+Tr A(I-F).                       (20)
+
+In particular the equal-prior Bayes error for A,B is >=K_T/2.
+
+For the upper bound let U have columns sqrt(lambda_i)a_i and V columns
+sqrt(mu_j)b_j. Set W=[U,V], H=W^*W, L=diag(U^*U,V^*V). L is positive
+definite in this coefficient space even when H is singular. The polar
+decomposition gives
+
+                  W^*(WW^*)^(-1/2)W=sqrt(H),
+
+with the inverse on the range. Thus the two individual mixture errors
+of (18) are equal to the same number
+
+ epsilon=Tr A(I-D)=Tr BD
+        =||U^* C^(-1/2)V||_HS^2=||(sqrt H)_01||_HS^2.          (21)
+
+Let X=H-L and H_s=L+sX for 0<=s<1. The derivative Y_s of sqrt(H_s)
+solves sqrt(H_s)Y_s+Y_s sqrt(H_s)=X. In an H_s eigenbasis,
+
+ ||Y_s||_HS^2
+ =sum_pq |X_pq|^2/(sqrt(h_p)+sqrt(h_q))^2
+ <=<X,(Left_{H_s}+Right_{H_s})^(-1)X>_HS
+ <=(1-s)^(-1)<X,(Left_L+Right_L)^(-1)X>_HS
+ =2K_T/(1-s).                                                 (22)
+
+The second inequality follows from H_s>=(1-s)L, inducing the same
+order for the positive left-plus-right operators on Hilbert--Schmidt
+space, and inverse order. X consists of the two cross blocks U^*V and
+V^*U; in the eigenbases of A,B their weighted squared entries are exactly
+the terms in (19), explaining the final factor two.
+
+Integrating the norm bound to s=1 and using continuity of the matrix
+square root proves
+
+ ||sqrt H-sqrt L||_HS <=sqrt(2K_T) integral_0^1(1-s)^(-1/2)ds
+                    =2sqrt(2K_T).
+
+The two off-diagonal blocks of sqrt H-sqrt L have equal squared norm
+epsilon, so 2epsilon<=8K_T and epsilon<=4K_T. Equation (20), the fact
+that A,B are actual class mixtures, and (17) now give exactly
+
+                  K_T/2 <= R_T^* <= R_T(D) <=4D_T K_T.         (23)
+
+Because D_T is polynomial, both liminf and limsup of -log R_T^*/T
+and of the specified common POVM's -log risk/T agree with those of
+-log K_T/T. In this physical family K_T>0: actual vectors in a shared
+endpoint sector have strictly positive mutual inner products, so the
+supports of A and B cannot be orthogonal. Formula (23) is a spectral
+characterization of the actual minimax risk to O(log T) in its logarithm.
+It does not evaluate K_T as exp[-TB_theta+o(T)].
+
+In particular (23) also gives the explicit multiplicative approximation
+R_T(D)<=8D_T R_T^*. No claim about a finite limiting rate is needed.
+
+5A. CHECK OF THE EXTERNALLY UPDATED MAXIMAL-SIMPLEX VARIANT
+
+The frozen later input, audited-input.txt, replaces the determinant
+choice by the following construction. It is also valid, but its mixtures
+and spectral K must not be identified with the determinant choices above.
+
+The function-space calculation behind (15) gives a stronger bound on the
+LINEAR span of the density matrices, as opposed to their physical vector
+supports. On one orientation chart, expand
+R_M(phi)=sum_{nu=1}^{q} F_nu(phi) C_nu in the function space of dimension
+q<=512(2T+1), without needing to adjoin 1. There are at most that many
+fixed coefficient matrices. For the two orientations the linear span of
+all class-i states has dimension <=L_T=1024(2T+1). Since every state
+has trace one, their affine dimension a_i is <=L_T-1. This reasoning
+is unchanged by final common-support compression.
+
+Put p_i=a_i+1. Choose p_i actual class states R_1,...,R_{p_i} forming
+a maximum-volume a_i-simplex in this affine span. Its volume is the
+square root of the Gram determinant of R_2-R_1,...,R_{p_i}-R_1, up to
+the fixed a_i! factor, in the real Hilbert--Schmidt metric. A positive
+maximum exists by the definition of affine dimension and compactness of
+the class. If a_i=0 choose its single state. Compact successive coordinate
+minimization among maximizing frame tuples supplies the target's tie rule.
+
+Let A_i^s=(1/p_i)sum_j R_j. Any other genuine class state has unique
+affine coordinates R=sum_j c_j R_j, sum_j c_j=1. Replacing vertex j
+by R multiplies oriented simplex volume by c_j. The replaced tuple still
+consists of actual class states, so maximality gives |c_j|<=1. Therefore
+
+ p_i A_i^s-R=sum_j(1-c_j)R_j>=0,
+ R<=p_i A_i^s, p_i<=L_T<=Q_T:=1024(2T+1)+4.                 (23s)
+
+This also implies full rank of A_i^s on the class's joint support: every
+actual state's range is contained in it by domination. All p_i weights
+are positive and equal. No spectral lower bound or angular-net estimate
+has been used.
+
+Apply (18)--(22) to A_0^s,A_h^s and define K_T^s by THEIR eigenvalues
+and overlaps. Denoting the resulting common effect by D^s, one obtains
+
+ K_T^s/2<=R_T^*<=R_T(D^s)<=4Q_T K_T^s,
+ R_T(D^s)<=8Q_T R_T^*.                                     (23t)
+
+Thus the frozen update's Section 5, as well as the user-requested
+determinant construction, is correct. Its claimed O(T) factor is even
+slightly conservative, because p_i<=L_T. Both constructions leave the
+unpinched composite-versus-fixed-pair equality unresolved.
+
+6. CLASSICAL EDGE EXPONENT, UNIFORMLY ON THE TWO WHOLE CLASSES
+
+Read all physical edge labels. For a fixed pair their exact classical
+Chernoff coefficient is
+
+ c_T(t)=Z_t(p_M,p_N)^n (1/3)1^t H_t(M,N)^ell 1.                (24)
+
+The factor 1/3 is the actual stationary long-block weight. Using (3),
+
+ g_- Z_t^n rho(H_t)^ell <=c_T(t)<=g_+ Z_t^n rho(H_t)^ell.
+
+For eta=n/T put
+
+ A_eta(M,N)=max_t[-(1-eta)log rho(H_t)-eta log Z_t],
+ A_eta^*=min_{M in M_0,N in M_h}A_eta(M,N).                    (25)
+
+In particular min_t c_T(t) is between g_- and g_+ times
+exp[-T A_eta(M,N)]. The same tilt t occurs in both terms; separate
+optimizers would generally give a different and incorrect exponent.
+
+Here is a uniform converse for the classical Bayes error. Let P(y),Q(y)
+be the complete record laws, L(y)=log(P(y)/Q(y)), and tilt them by
+P^t Q^(1-t)/c_T(t) at a coefficient-minimizing t. Distinct strictly
+positive laws on the common legal support have an interior minimizer,
+and the tilted mean of L is zero. Singleton and long-block pieces are
+independent in this tilted law. Each edge increment is bounded by
+
+                         L_0=log(b/a)=log(79/72).
+
+For the long path let b_s(j) be the positive suffix partition weight.
+The tilted transition is H_t,ij b_{s+1}(i)/b_s(j). Every column contains
+the common probability component of mass a/b proportional to
+b_{s+1}(i). Its oscillation contraction factor is at most delta=1-a/b.
+For two edge increments separated by k positions, condition on the
+earlier destination and use this contraction on the expected later
+increment. The absolute covariance is at most
+4L_0^2 delta^(k-1). Thus, including singletons,
+
+ Var_t(L)<=v_0 T, v_0=L_0^2(1+8b/a).                         (26)
+
+Chebyshev puts tilted probability >=3/4 on |L|<=2sqrt(v_0 T).
+Pointwise min(P,Q)>=P^t Q^(1-t) exp(-|L|). Hence the exact finite
+bounds for the classical pair error e_edge,pair are
+
+ (3g_-/8)exp[-T A_eta(M,N)-2sqrt(v_0 T)]
+       <=e_edge,pair(T)<=(g_+/2)exp[-T A_eta(M,N)].            (27)
+
+If identical laws occur in the general argument, take L=0 and the same
+inequality remains valid. In the cross classes here they cannot occur,
+as is also proved quantitatively in Section 7.
+
+For a UNIFORM composite attaining rule, discretize each original frame
+circle t in [0,2pi) by K=ceil(2pi T^2) equally spaced points, in each
+orientation of each class. The derivative of r(U+delta V) along t has
+plane norm <=2r, so each physical entry derivative is <=4r/3. Thus
+
+                   |partial_t log M_e|<=4r/a=1/18.
+
+Every complete record has log likelihood Lipschitz constant T/18. A
+nearest same-class grid frame is at angular distance <=pi/K<=1/(2T^2),
+so its log likelihood differs by at most epsilon_T=1/(36T), uniformly
+over EVERY legal record. This is a multiplicative likelihood approximation
+and is not an additive approximation of a coherent density matrix.
+
+Decide null exactly when the maximum null-grid likelihood is at least
+the maximum alternative-grid likelihood. If a true null frame is
+misclassified, one opposing grid likelihood is >=exp(-epsilon_T) times
+its true likelihood. Markov's inequality at that pair's optimizing
+power bounds the probability by exp(epsilon_T) min_t c_T(t).
+The alternative error is treated with the reciprocal likelihood ratio;
+the fixed tie rule causes no difficulty. Union over at most 2K opposing
+nodes proves
+
+ R_edge(T)<=2K g_+ exp(epsilon_T) exp[-T A_eta^*].              (28)
+
+Each record likelihood is a product determined by its singleton counts
+and long transition counts, so this is an actual common count-based
+physical measurement. No path multiplicity or stationary mass was lost.
+The functions -log rho(H_t) and -log Z_t lie in [0,-log a]. Therefore
+A_eta and A_eta^* are uniformly Lipschitz in eta, with constant -log a.
+As eta->theta, (27) at a fixed minimizing pair and (28) give
+
+              lim_T -log R_edge(T)/T=A_theta^*.              (29)
+
+This establishes the exact FULL-COMPOSITE edge exponent, not merely a
+collection of fixed-pair exponents.
+
+7. EXACT STRICT-GAP CONSTANTS FOR THE ACTUAL TWO O(2) CLASSES
+
+Write d=||M-N||_F. After subtracting P+rQ, the symmetric and skew parts
+have respective Frobenius radii r(1+delta)/sqrt(2) and
+r(1-delta)/sqrt(2). For arbitrary INDEPENDENT frames in the two classes,
+reverse triangle inequalities in those orthogonal matrix subspaces give
+
+                              d^2>=r^2 h^2.                 (30)
+
+For G let v>0 be a sum-one right Perron vector. Its eigenequation and
+a<=rho(G)<=1 give v_j>=a/3. Entrywise,
+
+ (M_ij+N_ij)/2-G_ij
+ =(M_ij-N_ij)^2/[2(sqrt(M_ij)+sqrt(N_ij))^2]
+ >=3(M_ij-N_ij)^2/(8b).
+
+Weight the column deficits by v to get
+
+ 1-rho(G)>=a d^2/(8b),
+ E(M,N)>=a d^2/(4b)=(18/79)d^2,
+ E_*(h):=min E(M,N)>=(18/79)r^2h^2>0.                         (31)
+
+For every x,y>0 and 0<=t<=1 the scalar all-tilt inequality is
+
+ tx+(1-t)y-x^t y^(1-t)<=(x-y)^2/[8 min(x,y)].                 (32)
+
+For x>=y, the left side is the integral Taylor remainder
+t(1-t)y^(1-t) integral_y^x (x-s)s^(t-2)ds. Bound s^(t-2) by y^(t-2)
+and t(1-t) by 1/4. For x<y interchange x,y and t,1-t. Endpoints are
+immediate. This proves (32) at every tilt without a half-tilt assumption.
+
+For H_t let lambda=rho(H_t), and choose its sum-one right Perron vector.
+Now v_j<=b/(3a). The column deficits of tM+(1-t)N-H_t, using (32),
+give the UNIFORM upper estimate
+
+                       1-lambda<=b d^2/(8a^2)=u(d).         (33)
+
+The shifted null matrix has Frobenius norm r and the shifted alternative
+has norm r sqrt(1+h^2). Consequently
+
+ d^2<=r^2(1+sqrt(1+h^2))^2<6r^2,
+ u(d)<=u_max=3br^2/(4a^2)=79/518400<1.                       (34)
+
+Let D_markov(M,N)=max_t[-log rho(H_t)]. From
+-log(1-u)<=u/(1-u), (31), and (33)--(34),
+
+ D_markov<=b d^2/[8a^2(1-u_max)]<=kappa E(M,N),
+ kappa=b^2/[2a^3(1-u_max)]=3900625/6219852<2/3,
+ 2/3-kappa=81981/2073284>0.                                 (35)
+
+Maximizing the two terms of (25) separately only for an UPPER bound gives
+
+ A_theta(M,N)<=(1-theta)kappa E(M,N)+theta C(p_M,p_N)
+             =F_theta(M,N)-(1-theta)(1-kappa)E(M,N).          (36)
+
+Choose a pair attaining B_theta in (10). It need not minimize E or
+A_theta. Using E>=E_*(h) at THAT pair gives
+
+ A_theta^*<=B_theta-(1-theta)(1-kappa)E_*(h)
+          <B_theta-(1-theta)E_*(h)/3 < B_theta.                (37)
+
+The strict gap exceeds (1-theta)(6/79)r^2h^2. Thus both the constants
+and the minimization order are as asserted in the target. The individual
+pair gap (36) holds for EVERY cross pair and both orientations.
+
+8. ARBITRARY SMALL-DIAMETER CELLS WITH ALL RESIDUAL COHERENCE
+
+Consider any parameter-independent partition of long count coordinates
+within each endpoint sector into cells c. Physical projectors can include
+the entire path-type degeneracy, rather than only the uniform support
+vector; their action on all supplied states is identical. Set
+
+ d_T=max_{z,c} max_{m,m' in c}sum_e |m_e-m'_e|.
+
+Pinch by these cell projectors and then allow ANY collective complex
+effect on the singletons and remaining long-block quantum state. No
+measurement of the fine count inside a cell is imposed on that effect.
+Cells that join several endpoint sectors are covered by intersecting
+them with each endpoint: the input states already have no inter-endpoint
+coherence, so this refinement changes no input or pinched state.
+
+For a fixed pair in any nonempty cell the ratio of squared physical
+amplitudes is
+
+ R_m=product_e(M_e/N_e)^m_e,
+             |log R_m-log R_m'|<=L_0 d_T.                    (38)
+
+Path multiplicities L_z(m) and the stationary factor cancel. Under the
+normalized N cell law the M cell mass ratio is the mean of R_m. Thus the
+ratio of the two NORMALIZED coordinate probabilities lies in
+[exp(-L_0 d_T),exp(L_0 d_T)]. Their positive amplitude vectors have
+inner product >=exp(-L_0 d_T/2), hence squared overlap
+
+                         gamma_c>=exp(-L_0 d_T).             (39)
+
+Only this overlap calculation uses normalized cell laws. Actual cell
+and endpoint masses remain in the states used for testing.
+
+For a singleton word x let A_xc and B_xc be its two ACTUAL joint masses
+with this cell and endpoint. Each pinched x,z,c block is still rank one
+under each hypothesis. Applying the LOWER bound of (7), valid against
+every possible final POVM, and summing gives
+
+ e_pair,pinch(T)>=(1/4)e^(-L_0 d_T)sum_{x,z,c}min(A_xc,B_xc)
+                =(1/2)e^(-L_0 d_T)e_pair,cell-record(T)
+                >=(1/2)e^(-L_0 d_T)e_edge,pair(T).            (40)
+
+The last inequality is classical data processing: forgetting the fine
+record cannot reduce Bayes error. There is no number-of-cells factor.
+The proof has explicitly optimized over all residual within-cell
+coherence through the exact rank-two formula, rather than discarded it.
+
+Conversely, reading all fine edge labels after this pinching has exactly
+the original classical distribution. One can implement (28), so
+R_pinch^*(T)<=R_edge(T). Choose a fixed cross pair minimizing A_theta
+for the composite converse in (40); combine (27)--(29). If d_T=o(T),
+
+                  lim_T -log R_pinch^*(T)/T=A_theta^*.        (41)
+
+The same two-sided reasoning for any fixed pair gives its pinched
+exponent A_theta(M,N). Its unpinched exponent is F_theta(M,N), from
+(8)--(10), so (36) is a strict loss in the actual physical experiment.
+
+For EXACT count sectors d_T=0. Their normalized vectors |z,m> are then
+independent of M; the pinched family is commuting and is statistically
+equivalent to the classical fine-count record. In that case equality of
+the two testing experiments holds at every finite T, including their
+composite risks. There are at most 9 binom(ell+8,8) such projectors.
+For boxes of side width w_T=o(T), d_T<=9w_T=o(T), and (41) still holds.
+Neither an upper bound on the number of projectors nor the inequality
+rho<=number_of_projectors*Pinch(rho) implies preservation of symmetric
+error exponents: that order inequality has the wrong direction for
+such a conclusion. A single cell has d_T=Theta(T) in general and is
+outside (41); its cardinality alone supplies no obstruction.
+
+9. EXACT FINITE PHYSICAL WITNESS AND ARITHMETIC REPLAY
+
+To make the claims visibly nonvacuous, take h=1 and the SAME actual frame
+u=(1,-1,0)/sqrt(2), v=(1,1,-2)/sqrt(6). With s=sqrt(3), the two matrices
+are exactly
+
+ M=(1/450)[[154+s, 148+s, 148-2s],
+           [148-s, 154-s, 148+2s],
+           [148,   148,   154]],
+
+ N=(1/450)[[154+2s,148,   148-2s],
+           [148,   154-2s,148+2s],
+           [148-2s,148+2s,154]].                              (42)
+
+They are genuine class members, not auxiliary overlap matrices, and
+||M-N||_F^2=r^2. With U=uv^t,V=vu^t, their powers for every ell>=1 are
+
+ M^ell=P+r^ell(Q+ell U),
+ N^ell=P+(2r)^ell(Q+U+V)/2.                                 (43)
+
+For M use U^2=0 on 1-perp. For N use (U+V)^2=Q and
+(Q+U+V)^ell=2^(ell-1)(Q+U+V). These formulas specify ALL NINE actual
+endpoint weights under BOTH hypotheses by division by 3.
+
+At ell=2, endpoint z=(1,1) has a three-dimensional physical sector,
+indexed by the intermediate vertex k. Its vectors have coordinates
+sqrt(M_1k M_k1)/sqrt(3) and sqrt(N_1k N_k1)/sqrt(3). Their actual masses are
+
+ w_M,(1,1)=1/9+(2+s)/50625,
+ w_N,(1,1)=1/9+2(2+s)/50625.                                 (44)
+
+They differ; replacing them both by one, or by a common endpoint mass,
+would change the experiment. The three intermediate paths have distinct
+transition counts. Their M/N probability ratios include
+
+ R_{k=1}=((154+s)/(154+2s))^2<1,
+ R_{k=3}=148/(148-2s)>1.                                    (45)
+
+Thus the positive vectors are nonparallel and carry genuine count
+coherence already in a finite three-dimensional physical sector. At this
+endpoint the diagonal signs of their rank-two difference differ, and
+the off-diagonal coupling between k=1 and k=3 is nonzero: its ratio
+relative to the N product equals sqrt(R_1 R_3), and
+
+ R_1 R_3=148(154+s)^2/[(148-2s)(154+2s)^2] !=1.
+
+In fact the difference between its numerator and denominator is exactly
+2364+1872 sqrt(3)>0. Therefore the optimal diagonal decision cannot be a spectral
+decision of this difference; exact count readout strictly loses some
+finite-size distinguishability too. The exponent assertion does not rely
+on this last finite-size observation: it follows uniformly from (36),(40).
+
+With theta=1/2, the fixed-pair exponent loss is
+
+ F_{1/2}(M,N)-A_{1/2}(M,N)>E(M,N)/6
+                   >=3r^2/79=1/148125.                      (46)
+
+For the two ENTIRE classes, (37) gives
+B_{1/2}-A_{1/2}^*>E_*(1)/6>=1/148125. This is a comparison against
+the hardest coherent pair benchmark, not against an evaluated unpinched
+composite exponent.
+
+The accompanying replay.py uses only Python >=3.12's standard library
+and exact arithmetic in Q(sqrt(3)). It checks (42), stochasticity, entry
+bands, d^2=r^2, all nine endpoint weights by direct path enumeration
+AND count grouping for ell=1,...,5, the power formulas (43), (44)--(45),
+and the exact rational constants in (31),(34)--(35),(46). It ran with
+/opt/homebrew/bin/python3.12 replay.py and exit code 0. These finite
+checks corroborate explicit witnesses; the proofs of all-T statements
+are the analytic arguments above, not numerical extrapolation.
+
+10. UNRESOLVED BOUNDARY AND PINNED SOURCE ACCOUNTING
+
+Reading all edges is an allowed unpinched POVM. Together with (11),(29),
+the established unpinched sandwich is exactly
+
+ A_theta^*<=liminf_T -log R_T^*/T
+          <=limsup_T -log R_T^*/T<=B_theta.                    (47)
+
+Equation (23) gives a specified common coherent POVM with the same two
+asymptotic rates as the unknown minimax risk. Equations (37),(41) compute
+and strictly separate the fine-count-pinched problem from B_theta. None
+of (23),(37),(41),(47) proves equality or strict inequality of the
+UNPINCHED composite rate and B_theta, or equality of its liminf and
+limsup. Exact finite quadrature does not bound small mixture eigenvalues;
+polynomial support dimension is not an exponential-risk spectral bound.
+
+Pinned main source repository: /Users/macstudio/omega/trureturing.
+Every main-source content read used git show at
+9fa67256b1c255c58d0297ff05490ea22b119070 with
+GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0. In particular:
+
+ D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean
+ SHA256 b0bc53d2ba4f00e5130632c6d0f4ceaa40d74616ccfc9a763b9fe3ccdd7f4ad4
+ Stationary.perronVector_spec gives a normalized positive Perron vector;
+ Stationary.globalDoob_stochastic uses a ROW-stochastic Doob transform.
+ The column-convention comparison actually needed here is proved in (3).
+
+ D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean
+ SHA256 e689dc09474fe27efe0974fa00429bdf8684af10739dd3f626c590f3cf5030ee
+ normalizer_eq_power and endpoint_power_formula concern its Boolean
+ legal-word model. They are not a theorem about these three-state classes;
+ the exact endpoint and overlap identities here are (2),(5).
+
+ D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean
+ SHA256 4f93c544f43649f9f6288ecd82bf3d89cb250131d0e1f138edfc8a0172b46322
+ same_law_iff_chernoff_information_zero is a finite-law zero criterion,
+ not a classical or composite asymptotic-error theorem. Proofs (9) and
+ (24)--(29) supply the required inference independently.
+
+ D5/S3/QuantumChannels/Pinching.lean
+ SHA256 3e10b7589ba340c6eb6fa176a818f7f62b0e05fa169c864605894eec7964665b
+ pinching_apply/idempotent/annihilates_offdiagonal describe standard-basis
+ qubit dephasing. They do not assert preservation of symmetric testing
+ exponents. The physical count-channel analysis is (38)--(41).
+
+The repository-required formal-thinking-and-answer skill was read for
+source and claim discipline; this audit obeys the user's explicit ordinary
+proof/no-build scope. No fresh Lean or kernel validation is asserted.
+The model convention was also checked against the existing local saved
+source-original-4118a25.txt in ../next-mps-gap-matched-povm-20261203.
+The theory prose path is NOT present in the pinned main repository;
+it was not misrepresented as part of the 9fa67256 snapshot. No negative
+claim about the entirety of the library follows from this bounded review.
+
+Only this assigned audit directory was written. No shared checkout or
+input proof was modified, no worktree or disposable build directory was
+created, and there are no downloaded or temporary materials to clean.
+proof.txt, verdict.txt, the small exact replay.py, and audited-input.txt
+(the immutable input-version evidence) are intentional persistent
+deliverables. No claim is made about later changes to the live input.

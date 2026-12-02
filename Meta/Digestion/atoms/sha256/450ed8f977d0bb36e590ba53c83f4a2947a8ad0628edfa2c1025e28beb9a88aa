@@ -1,0 +1,35 @@
+**proposition 24.3 (A uniform strict loss for the actual physical classes).** With $E_*(h)=\min_{M,N}E(M,N)$ and $\kappa=3900625/6219852<2/3$,
+
+$$
+\begin{aligned}
+ E_*(h)&\ge\frac{18}{79}r^2h^2>0,\\
+ A_\theta(M,N)&\le F_\theta(M,N)-(1-\theta)(1-\kappa)E(M,N),\\
+ A_\theta^\star&\le B_\theta-(1-\theta)(1-\kappa)E_*(h)
+ <B_\theta-\frac{1-\theta}{3}E_*(h)<B_\theta.
+\end{aligned}
+ \tag{24.5}
+$$
+
+Proof. Let $d=\|M-N\|_F$. After subtracting $P+rQ$, symmetric and skew parts have radii $r(1+\delta)/\sqrt2$ and $r(1-\delta)/\sqrt2$. Reverse triangle inequalities in these orthogonal subspaces give $d^2\ge r^2h^2$ for all independent frames. For $G$, a sum-one right Perron vector has each coordinate at least $a/3$. The exact deficit
+
+$$
+ \frac{M_{ij}+N_{ij}}2-G_{ij}
+ =\frac{(M_{ij}-N_{ij})^2}{2(\sqrt{M_{ij}}+\sqrt{N_{ij}})^2}
+ \ge\frac{3(M_{ij}-N_{ij})^2}{8b}
+$$
+
+therefore gives $1-\rho(G)\ge ad^2/(8b)$ and $E\ge ad^2/(4b)=(18/79)d^2$. For all positive $x,y$ and all $t\in[0,1]$, Taylor's integral remainder gives $tx+(1-t)y-x^ty^{1-t}\le(x-y)^2/[8\min(x,y)]$. For example when $x\ge y$, bound $t(1-t)y^{1-t}\int_y^x(x-s)s^{t-2}\,ds$ by $(x-y)^2/(8y)$; interchange $x,y$ for the other case.
+
+A sum-one right Perron vector of $H_t$ has coordinates at most $b/(3a)$. Weighting its column deficits gives $1-\rho(H_t)\le bd^2/(8a^2)$. Also $d^2\le r^2(1+\sqrt{1+h^2})^2<6r^2$. Thus $u_{\max}=3br^2/(4a^2)=79/518400$, and
+
+$$
+ \max_t[-\log\rho(H_t)]\le\frac{bd^2}{8a^2(1-u_{\max})}
+ \le\frac{b^2}{2a^3(1-u_{\max})}E(M,N)=\kappa E(M,N).
+$$
+
+Bounding the two terms of (24.1) separately proves the pair inequality. Apply it to a pair attaining $B_\theta$, not to an unrelated $E$-minimizer, to obtain (24.5). The gap exceeds $(1-\theta)(6/79)r^2h^2$. This is a true loss of optimal fixed-pair exponent from $F_\theta$ to $A_\theta$ for the supplied tensors; the full pinched-composite comparison is against $B_\theta$. $\square$
+
+For a finite physical check, take $h=1$ and the common frame $u=(1,-1,0)/\sqrt2$, $v=(1,1,-2)/\sqrt6$. At $\ell=2$, endpoint $(1,1)$ has actual masses $1/9+(2+\sqrt3)/50625$ and $1/9+2(2+\sqrt3)/50625$. Its three intermediate paths have distinct counts, with probability ratios including $((154+\sqrt3)/(154+2\sqrt3))^2<1$ and $148/(148-2\sqrt3)>1$. Thus the sector carries genuine count coherence and unequal endpoint masses. At $\theta=1/2$ the asymptotic fixed-pair loss, and separately $B_{1/2}-A_{1/2}^\star$, exceed $1/148125$ by (24.5).
+
+Count diameter is essential. A bound only on the number of cells is insufficient: one cell containing all counts is the identity channel within each endpoint. Polynomially many exact-count projectors nevertheless produce the strict fixed-pair exponent loss above. The inequality $\rho\le(\#\text{cells})\operatorname{Pinch}(\rho)$ has the wrong direction to prevent this symmetric-error loss. Coherent compression (22.5) retains macroscopic count differences and performs no such pinching.
+

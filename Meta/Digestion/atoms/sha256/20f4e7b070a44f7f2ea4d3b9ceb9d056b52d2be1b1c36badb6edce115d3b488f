@@ -1,0 +1,28 @@
+**lemma 24.1 (The complete edge experiment and an attaining common rule).** Reading the physical edge labels of (22.1) has full-composite minimax exponent $A_\theta^\star$. A fixed cross pair has edge exponent $A_\theta(M,N)$.
+
+Proof. Its exact Chernoff coefficient is
+
+$$
+ c_T(t)=Z_t^n\frac13\mathbf1^TH_t^\ell\mathbf1,
+ \qquad g_-Z_t^n\rho(H_t)^\ell\le c_T(t)\le g_+Z_t^n\rho(H_t)^\ell.
+$$
+
+Keep the long block's single stationary factor $1/3$ and the $n$ factors already in $p_M$. Set $\eta=n/T$, $L_0=\log(b/a)$, $v_0=L_0^2(1+8b/a)$. Under the optimizing normalized tilt, the log likelihood ratio $L$ has mean zero. A tilted long-path transition is $H_{t,ij}b_{s+1}(i)/b_s(j)$, with positive suffix weights $b_s$. Every column dominates the same probability vector with mass $a/b$. Thus oscillations contract by $1-a/b$; edge increments are bounded by $L_0$, and their distance-$k$ covariances by $4L_0^2(1-a/b)^{k-1}$. Including the independent tilted singletons gives $\operatorname{Var}L\le v_0T$. Chebyshev and $\min(P,Q)\ge P^tQ^{1-t}e^{-|L|}$ yield the uniform finite bounds
+
+$$
+ \frac{3g_-}{8}e^{-TA_\eta(M,N)-2\sqrt{v_0T}}
+ \le e_{\rm edge,pair}(T)\le\frac{g_+}{2}e^{-TA_\eta(M,N)}.
+ \tag{24.2}
+$$
+
+Identical laws have $L=0$ and satisfy the same estimate. For distinct positive laws the minimizing tilt is interior, justifying the zero mean.
+
+For the composite upper bound use $J_T=\lceil2\pi T^2\rceil$ equally spaced original frame angles on each orientation circle of each class. The physical entry derivative satisfies $|\partial_t\log M_e|\le4r/a=1/18$. Every record log likelihood is $T/18$-Lipschitz, so its nearest grid likelihood differs multiplicatively by at most $e^{\epsilon_T}$, $\epsilon_T=1/(36T)$. Decide null when the largest null-grid likelihood is at least the largest alternative-grid likelihood. A wrong decision implies that an opposing grid likelihood is at least $e^{-\epsilon_T}$ times the true likelihood. Markov's inequality at the pair's optimizing power, followed by a union over $2J_T$ opposing nodes, gives
+
+$$
+ R_{\rm edge}^{\rm grid}(T)\le2J_Tg_+e^{\epsilon_T}e^{-TA_\eta^\star}.
+ \tag{24.3}
+$$
+
+Record likelihoods depend only on singleton counts and long transition counts, so this is a common physical count detector. The likelihood grid approximates classical probabilities multiplicatively; it is not an approximation to coherent density matrices. The costs are uniformly continuous in $\eta$ (indeed Lipschitz with constant $-\log a$). A fixed pair minimizing $A_\theta$ and (24.2) supply the converse. $\square$
+

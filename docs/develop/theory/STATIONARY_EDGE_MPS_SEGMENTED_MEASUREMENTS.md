@@ -1102,3 +1102,234 @@ With both Haar priors, (15.3) still gives $F_{\mathcal S}(e^{-sT})\ge \exp[-(E+2
 The proof extends the same physical experiment in Theory #198 §17. Its new steps are the disjoint loop-profile witnesses, the column-sum moment bound under the actual cut-vertex law and the explicit plane angles. The independent audit verifies the argument, includes a separate enumeration of the nine sectors and identifies the probability in each projection scheme explicitly. The exact replay checks the finite path counts, witness weights at a physical transition, the angle identity at rational contrasts and the rational threshold. The symbolic proof treats all fixed $0<h\le1$ and both orientations. [Theory #198 §17](https://github.com/the-omega-institute/trureturing-source-theories/blob/91f44f92ddff6aedcd52d2590c7f338009b2119a/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L939) · [Proof](../mps-intermediate-denominator-band-20261202/proof.txt) · [Independent audit](../mps-intermediate-denominator-band-20261202/audit.txt) · [Exact replay](../mps-intermediate-denominator-band-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Exact coherent compression at a fixed singleton density
+
+**Batch navigation.** This append starts from Theory dev `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`. Sections 22–24 treat the particular true supply consisting of $n=\lfloor\theta T\rfloor$ stationary singleton preparations and one stationary block of $\ell=T-n$ edges, for every fixed $0<h\le1$ and $0<\theta<1$. They add an exact coherent representation, a common physical test within a polynomial factor of minimax risk, and the exact exponent after count pinching of sublinear diameter. They do not change earlier entries or resolve the unpinched rate formula. In particular, the $9^B$ factors and $O_h(B)$ errors in §§19–20 are not treated as subexponential for this supply, where $B=n+1=\Theta(T)$.
+
+Use precisely the column-transition matrices, nine physical tensors, both complete $O(2)$ frame classes $\mathcal M_0,\mathcal M_h$, and internal adjacent-edge parent of §1. Each hypothesis selects one frame shared across all its true blocks; the frames of the two hypotheses are independent. Write $a=24/25$, $b=79/75$, $r=1/75$ and $p_M(i,j)=M_{ij}/3$, so $a/3\le M_{ij}\le b/3$. No true block is restarted or endpoint-conditioned in the preparation. In endpoint sector $z=(i,j)$,
+
+$$
+\rho_M^{\mathcal S}=\operatorname{diag}(p_M)^{\otimes n}\otimes
+ \bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,\qquad
+ v_{M,z}(x)=\frac1{\sqrt3}\prod_{s=1}^{\ell}\sqrt{M_{x_sx_{s-1}}},\qquad
+ w_{M,z}=\|v_{M,z}\|^2=\frac{(M^\ell)_{ij}}3\in[a/9,b/9].
+ \tag{22.1}
+$$
+
+For a null effect $0\le D\le I$, let $R_T(D)$ be the maximum of the two worst classwise conditional errors, and let $R_T^\star=\inf_D R_T(D)$. This includes complex collective effects and randomized decisions. Logarithms are natural.
+
+**proposition 22.1 (The coherent fixed-pair benchmark, with actual masses).** Put
+
+$$
+\begin{aligned}
+ G_{ij}&=\sqrt{M_{ij}N_{ij}},& E(M,N)&=-2\log\rho(G),\\
+ Z_t(p,q)&=\sum_e p_e^tq_e^{1-t},& C(p,q)&=-\log\min_{0\le t\le1}Z_t(p,q),\\
+ F_\theta(M,N)&=(1-\theta)E(M,N)+\theta C(p_M,p_N),&
+ B_\theta&=\min_{M\in\mathcal M_0,N\in\mathcal M_h}F_\theta(M,N).
+\end{aligned}
+$$
+
+Every fixed cross pair has unrestricted exponent $F_\theta(M,N)$, uniformly up to polynomial prefactors over both classes; consequently $\limsup_T(-\log R_T^\star)/T\le B_\theta$.
+
+Proof. For $X=G$, or $X_{ij}=M_{ij}^tN_{ij}^{1-t}$ at any $t\in[0,1]$, positivity and Hölder give $a\le\rho(X)\le1$. A positive left Perron vector has coordinate ratios in $[a/b,b/a]$. Conjugating $X/\rho(X)$ by that vector gives a column-stochastic matrix with entries in $[(a/b)^2/3,(b/a)^2/3]$. Powers retain this entry band by convex combinations. Undoing the conjugation gives, uniformly in the pair and tilt,
+
+$$
+ \frac{g_-}{3}\rho(X)^\ell\le(X^\ell)_{ij}\le
+ \frac{g_+}{3}\rho(X)^\ell,\qquad g_-=(a/b)^3,\quad g_+=(b/a)^3.
+ \tag{22.2}
+$$
+
+The exact unnormalized overlap is $\langle v_{M,z},v_{N,z}\rangle=(G^\ell)_{ij}/3$. For a singleton word $x$ of probabilities $P_x,Q_x$, retain $A=P_xw_{M,z}$ and $B=Q_xw_{N,z}$ and set $\gamma=|\langle v_{M,z},v_{N,z}\rangle|^2/(w_{M,z}w_{N,z})$. The exact equal-prior error in this sector is
+
+$$
+ f(A,B,\gamma)=\frac{A+B-\sqrt{(A+B)^2-4AB\gamma}}4
+ =\frac{AB\gamma}{A+B+\sqrt{(A+B)^2-4AB\gamma}},\qquad
+ \frac{\gamma\min(A,B)}4\le f\le\frac{\gamma\min(A,B)}2.
+ \tag{22.3}
+$$
+
+Here $\gamma$ is between uniform positive constants times $e^{-\ell E(M,N)}$. Summing over singleton words and all nine endpoints compares the pair error, by two uniform constants, to $e^{-\ell E}e_{\rm cl}(n;p_M,p_N)$, where $e_{\rm cl}=\frac12\sum_x\min(P_x,Q_x)$. Uniformly on $p_e,q_e\in[a/9,b/9]$, the usual tilted-type argument gives $c(n+1)^{-9}e^{-nC}\le e_{\rm cl}\le\frac12e^{-nC}$: the Chernoff-tilted law has both divergences equal to $C$, rounding its counts changes $nD$ by a bounded amount, and a type has at least $(n+1)^{-9}e^{nH}$ words. The tilt probabilities have a uniform positive lower bound, so rounding and small $n$ are covered by one $c>0$. The positive spectral projector of $P_x|v_{M,z}\rangle\langle v_{M,z}|-Q_x|v_{N,z}\rangle\langle v_{N,z}|$ attains (22.3). It is a pair-dependent test. Compactness supplies a minimizing pair for $B_\theta$, whose Bayes error lower-bounds $R_T^\star$. $\square$
+
+**theorem 22.2 (Exact compression and positive quadrature).** The two complete families in (22.1) are statistically equivalent for every testing risk to real matrices on a common support of dimension
+
+$$
+ D_T\le9\binom{n+8}{8}\min\left\{\binom{\ell+8}{8},2048(\ell+1)\right\}=O(T^9).
+ \tag{22.4}
+$$
+
+Every mixture on either full class, including a $T$-dependent mixture, has an exact positive quadrature with at most $Q_T=1024(2T+1)+4$ genuine frame atoms. The linear span of that class's density matrices has dimension at most $L_T=1024(2T+1)$.
+
+Proof. For singleton counts $k$, set $q_k(M)=n!\prod_e(M_e/3)^{k_e}/\prod_e k_e!$. Singleton order conditional on $k$ is uniform independently of $M$, so discarding it and recovering it by uniform randomization are inverse channels on this family. Let $L_z(m)$ count legal long paths with endpoint $z$ and transition counts $m$. Their normalized uniform sums $|z,m\rangle$ are orthonormal and independent of the frame. Exactly,
+
+$$
+ v_{M,z}=\sum_{m:L_z(m)>0}\sqrt{L_z(m)/3}\prod_e M_e^{m_e/2}|z,m\rangle,
+ \qquad R_M=\bigoplus_{k,z}q_k(M)|v_{M,z}\rangle\langle v_{M,z}|.
+ \tag{22.5}
+$$
+
+The isometry back to path words recovers the original long block. Restricting physical effects to this support and averaging over singleton orders proves equivalence in the other direction, including arbitrary complex effects. In particular (22.5) retains every off-diagonal count amplitude.
+
+On one orientation and closure chart, $\phi=2t$ gives $M_e=c_e+A_e\cos\phi+B_e\sin\phi$. Write $m=2j+s$, $s\in\{0,1\}^9$, and $f_s=\prod_e\sqrt{M_e}^{\,s_e}$ on the positive branches. Each coordinate in (22.5) is $f_s$ times a trigonometric polynomial of degree at most $\lfloor\ell/2\rfloor$. The common function space has dimension at most $512(\ell+1)$. Expanding coordinates in a function basis gives that many fixed physical spanning vectors. Two orientations and two closures give $2048(\ell+1)$ per endpoint, proving (22.4).
+
+Every nonzero density entry is a constant times $\prod_e M_e^{k_e+(m_e+m'_e)/2}$. The same parity factorization puts these entries in a function space of dimension at most $512(2T+1)$ per orientation. This bounds the density-matrix linear span by $L_T$. Adjoin the constant function if needed and apply the finite-dimensional convex-hull theorem to the mean evaluation vector on the compact circle. At most $512(2T+1)+2$ evaluations reproduce every entry exactly; treating both orientation masses separately gives $Q_T$. This is exact quadrature with freely chosen nodes and positive weights, not an angular-grid approximation. Polynomial matrix order asserts neither polynomial circuit size nor efficient global optimization. $\square$
+
+## 23. A common coherent POVM with polynomial risk comparison
+
+**theorem 23.1 (A specified common detector and its spectral denominator).** In each complete compressed class $i\in\{0,h\}$ choose a maximum-volume simplex in its affine span, with $p_i$ genuine class states as vertices, and let $A_i$ be their equal-weight average. Compact successive coordinate minimization of the orientation labels and $(\cos\phi,\sin\phi)$ fixes ties. In affine dimension zero use its single state. Write $A=A_0$, $B=A_h$, $C=A+B$ and define, using the inverse on the support of $C$,
+
+$$
+ D_T=C^{-1/2}AC^{-1/2},\qquad I-D_T=C^{-1/2}BC^{-1/2}.
+$$
+
+Complete the first effect on the orthogonal complement and lift through (22.5). For the positive eigenpairs $(\lambda_i,a_i)$ of $A$ and $(\mu_j,b_j)$ of $B$, define
+
+$$
+ K_T=\sum_{i,j}\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}
+ |\langle a_i,b_j\rangle|^2.
+ \qquad
+ \frac{K_T}{2}\le R_T^\star\le R_T(D_T)\le4Q_TK_T
+ \le8Q_TR_T^\star.
+ \tag{23.1}
+$$
+
+The sum may be taken blockwise over $k,z$; the eigenvalues retain singleton probabilities, path multiplicities and endpoint masses. Zero modes contribute zero. This common real physical POVM matches both the liminf and limsup minimax rates without assuming either rate is a limit.
+
+Proof. Trace one and Theorem 22.2 give $p_i\le L_T\le Q_T$. If $R=\sum_jc_jR_j$, $\sum_jc_j=1$, are its affine coordinates in the maximizing simplex, replacing vertex $j$ by $R$ multiplies oriented volume by $c_j$. Maximality gives $|c_j|\le1$. Hence $p_iA_i-R=\sum_j(1-c_j)R_j\ge0$, establishing exact relative domination $R\le Q_TA_i$ throughout each class.
+
+For any effect $F$, split $\langle a_i,b_j\rangle$ through $F$ and $I-F$. Weighted Cauchy gives
+
+$$
+ \frac{\lambda_i\mu_j}{\lambda_i+\mu_j}|\langle a_i,b_j\rangle|^2
+ \le\mu_j|\langle a_i,Fb_j\rangle|^2
+ +\lambda_i|\langle a_i,(I-F)b_j\rangle|^2.
+$$
+
+Bessel and $F^2\le F$ give $K_T\le\operatorname{Tr}BF+\operatorname{Tr}A(I-F)$. Thus the mixture Bayes error is at least $K_T/2$, and it lower-bounds the composite risk.
+
+For the upper bound let $U,V$ have columns $\sqrt{\lambda_i}a_i,\sqrt{\mu_j}b_j$, set $W=[U,V]$, $H=W^TW$, and $J=\operatorname{diag}(U^TU,V^TV)$. The polar identity $W^T(WW^T)^{-1/2}W=\sqrt H$ makes each mixture conditional error of $D_T$ equal to $\|(\sqrt H)_{01}\|_{\rm HS}^2$. For $H_s=(1-s)J+sH$, $s<1$, differentiating the square root by its Sylvester equation gives
+
+$$
+ \left\|\frac{d}{ds}\sqrt{H_s}\right\|_{\rm HS}^2
+ \le\langle H-J,(\operatorname{Left}_{H_s}+\operatorname{Right}_{H_s})^{-1}(H-J)\rangle_{\rm HS}
+ \le\frac{2K_T}{1-s}.
+$$
+
+The first inequality uses $(\sqrt x+\sqrt y)^2\ge x+y$; the second uses $H_s\ge(1-s)J$ and inverse order. Positive eigenmodes make $J$ positive definite even if $H$ is singular. Integration and continuity give $\|\sqrt H-\sqrt J\|_{\rm HS}^2\le8K_T$. Its two off-diagonal blocks have equal norm, so each conditional error is at most $4K_T$. Domination transfers this to every genuine state and proves (23.1). This construction uses the known classes, not the unknown true frames. It gives no lower bound on the small eigenvalues or evaluation of $K_T$ as $e^{-TB_\theta+o(T)}$. $\square$
+
+## 24. Fine count cells have a strictly smaller fixed-pair exponent
+
+Put $H_t(M,N)_{ij}=M_{ij}^tN_{ij}^{1-t}$ and define
+
+$$
+ A_\eta(M,N)=\max_{0\le t\le1}\left[-(1-\eta)\log\rho(H_t)-\eta\log Z_t(p_M,p_N)\right],
+ \qquad A_\eta^\star=\min_{M\in\mathcal M_0,N\in\mathcal M_h}A_\eta(M,N).
+ \tag{24.1}
+$$
+
+The same tilt occurs in both terms; their separate maxima are used only for an upper bound below.
+
+**lemma 24.1 (The complete edge experiment and an attaining common rule).** Reading the physical edge labels of (22.1) has full-composite minimax exponent $A_\theta^\star$. A fixed cross pair has edge exponent $A_\theta(M,N)$.
+
+Proof. Its exact Chernoff coefficient is
+
+$$
+ c_T(t)=Z_t^n\frac13\mathbf1^TH_t^\ell\mathbf1,
+ \qquad g_-Z_t^n\rho(H_t)^\ell\le c_T(t)\le g_+Z_t^n\rho(H_t)^\ell.
+$$
+
+Keep the long block's single stationary factor $1/3$ and the $n$ factors already in $p_M$. Set $\eta=n/T$, $L_0=\log(b/a)$, $v_0=L_0^2(1+8b/a)$. Under the optimizing normalized tilt, the log likelihood ratio $L$ has mean zero. A tilted long-path transition is $H_{t,ij}b_{s+1}(i)/b_s(j)$, with positive suffix weights $b_s$. Every column dominates the same probability vector with mass $a/b$. Thus oscillations contract by $1-a/b$; edge increments are bounded by $L_0$, and their distance-$k$ covariances by $4L_0^2(1-a/b)^{k-1}$. Including the independent tilted singletons gives $\operatorname{Var}L\le v_0T$. Chebyshev and $\min(P,Q)\ge P^tQ^{1-t}e^{-|L|}$ yield the uniform finite bounds
+
+$$
+ \frac{3g_-}{8}e^{-TA_\eta(M,N)-2\sqrt{v_0T}}
+ \le e_{\rm edge,pair}(T)\le\frac{g_+}{2}e^{-TA_\eta(M,N)}.
+ \tag{24.2}
+$$
+
+Identical laws have $L=0$ and satisfy the same estimate. For distinct positive laws the minimizing tilt is interior, justifying the zero mean.
+
+For the composite upper bound use $J_T=\lceil2\pi T^2\rceil$ equally spaced original frame angles on each orientation circle of each class. The physical entry derivative satisfies $|\partial_t\log M_e|\le4r/a=1/18$. Every record log likelihood is $T/18$-Lipschitz, so its nearest grid likelihood differs multiplicatively by at most $e^{\epsilon_T}$, $\epsilon_T=1/(36T)$. Decide null when the largest null-grid likelihood is at least the largest alternative-grid likelihood. A wrong decision implies that an opposing grid likelihood is at least $e^{-\epsilon_T}$ times the true likelihood. Markov's inequality at the pair's optimizing power, followed by a union over $2J_T$ opposing nodes, gives
+
+$$
+ R_{\rm edge}^{\rm grid}(T)\le2J_Tg_+e^{\epsilon_T}e^{-TA_\eta^\star}.
+ \tag{24.3}
+$$
+
+Record likelihoods depend only on singleton counts and long transition counts, so this is a common physical count detector. The likelihood grid approximates classical probabilities multiplicatively; it is not an approximation to coherent density matrices. The costs are uniformly continuous in $\eta$ (indeed Lipschitz with constant $-\log a$). A fixed pair minimizing $A_\theta$ and (24.2) supply the converse. $\square$
+
+**theorem 24.2 (Sublinear count diameter, including residual coherence).** In each true long-block endpoint sector, partition the transition counts into parameter-independent cells. Pinch by the physical projectors onto these cells, including their path degeneracies, and then allow every collective complex final effect. Suppose
+
+$$
+ d_T=\max_{z,c}\max_{m,m'\in c}\|m-m'\|_1=o(T).
+$$
+
+Then the resulting full-composite minimax risk satisfies $\lim_T(-\log R_{T,\rm pinch}^\star)/T=A_\theta^\star$. Each fixed cross pair has pinched exponent $A_\theta(M,N)$.
+
+Proof. For a fixed pair the squared-amplitude ratio within a cell is $R_m=\prod_e(M_e/N_e)^{m_e}$, with $|\log R_m-\log R_{m'}|\le L_0d_T$. Multiplicities and stationary factors cancel in this ratio. Dividing $R_m$ by its mean under the normalized $N$ cell law puts the ratio of normalized coordinate probabilities in $[e^{-L_0d_T},e^{L_0d_T}]$. Positivity of the amplitudes gives squared normalized overlap $\gamma_c\ge e^{-L_0d_T}$. Only this overlap calculation normalizes a cell. The actual joint masses $A_{xzc},B_{xzc}$, including the singleton word and both endpoint weights, remain in (22.3). Consequently, even after optimizing all remaining coherence,
+
+$$
+ e_{\rm pair,pinch}(T)\ge\frac14e^{-L_0d_T}\sum_{x,z,c}\min(A_{xzc},B_{xzc})
+ =\frac12e^{-L_0d_T}e_{\rm pair,cell\ record}(T)
+ \ge\frac12e^{-L_0d_T}e_{\rm edge,pair}(T).
+ \tag{24.4}
+$$
+
+The last step is classical data processing. A fixed pair minimizing $A_\theta$ gives the composite converse by (24.2). Conversely fine edge labels can be read after pinching without changing their probabilities, so (24.3) attains the exponent. Cells joining endpoints can be intersected with the endpoints without changing any input state, since (22.1) already has no inter-endpoint coherence. For exact count sectors $d_T=0$; the normalized vectors $|z,m\rangle$ are parameter-independent, and the pinched experiment is exactly equivalent at finite $T$ to the classical count record. There are at most $9\binom{\ell+8}{8}$ projectors. Boxes of side $w_T=o(T)$ have $d_T\le9w_T$ and obey the same result. $\square$
+
+**proposition 24.3 (A uniform strict loss for the actual physical classes).** With $E_*(h)=\min_{M,N}E(M,N)$ and $\kappa=3900625/6219852<2/3$,
+
+$$
+\begin{aligned}
+ E_*(h)&\ge\frac{18}{79}r^2h^2>0,\\
+ A_\theta(M,N)&\le F_\theta(M,N)-(1-\theta)(1-\kappa)E(M,N),\\
+ A_\theta^\star&\le B_\theta-(1-\theta)(1-\kappa)E_*(h)
+ <B_\theta-\frac{1-\theta}{3}E_*(h)<B_\theta.
+\end{aligned}
+ \tag{24.5}
+$$
+
+Proof. Let $d=\|M-N\|_F$. After subtracting $P+rQ$, symmetric and skew parts have radii $r(1+\delta)/\sqrt2$ and $r(1-\delta)/\sqrt2$. Reverse triangle inequalities in these orthogonal subspaces give $d^2\ge r^2h^2$ for all independent frames. For $G$, a sum-one right Perron vector has each coordinate at least $a/3$. The exact deficit
+
+$$
+ \frac{M_{ij}+N_{ij}}2-G_{ij}
+ =\frac{(M_{ij}-N_{ij})^2}{2(\sqrt{M_{ij}}+\sqrt{N_{ij}})^2}
+ \ge\frac{3(M_{ij}-N_{ij})^2}{8b}
+$$
+
+therefore gives $1-\rho(G)\ge ad^2/(8b)$ and $E\ge ad^2/(4b)=(18/79)d^2$. For all positive $x,y$ and all $t\in[0,1]$, Taylor's integral remainder gives $tx+(1-t)y-x^ty^{1-t}\le(x-y)^2/[8\min(x,y)]$. For example when $x\ge y$, bound $t(1-t)y^{1-t}\int_y^x(x-s)s^{t-2}\,ds$ by $(x-y)^2/(8y)$; interchange $x,y$ for the other case.
+
+A sum-one right Perron vector of $H_t$ has coordinates at most $b/(3a)$. Weighting its column deficits gives $1-\rho(H_t)\le bd^2/(8a^2)$. Also $d^2\le r^2(1+\sqrt{1+h^2})^2<6r^2$. Thus $u_{\max}=3br^2/(4a^2)=79/518400$, and
+
+$$
+ \max_t[-\log\rho(H_t)]\le\frac{bd^2}{8a^2(1-u_{\max})}
+ \le\frac{b^2}{2a^3(1-u_{\max})}E(M,N)=\kappa E(M,N).
+$$
+
+Bounding the two terms of (24.1) separately proves the pair inequality. Apply it to a pair attaining $B_\theta$, not to an unrelated $E$-minimizer, to obtain (24.5). The gap exceeds $(1-\theta)(6/79)r^2h^2$. This is a true loss of optimal fixed-pair exponent from $F_\theta$ to $A_\theta$ for the supplied tensors; the full pinched-composite comparison is against $B_\theta$. $\square$
+
+For a finite physical check, take $h=1$ and the common frame $u=(1,-1,0)/\sqrt2$, $v=(1,1,-2)/\sqrt6$. At $\ell=2$, endpoint $(1,1)$ has actual masses $1/9+(2+\sqrt3)/50625$ and $1/9+2(2+\sqrt3)/50625$. Its three intermediate paths have distinct counts, with probability ratios including $((154+\sqrt3)/(154+2\sqrt3))^2<1$ and $148/(148-2\sqrt3)>1$. Thus the sector carries genuine count coherence and unequal endpoint masses. At $\theta=1/2$ the asymptotic fixed-pair loss, and separately $B_{1/2}-A_{1/2}^\star$, exceed $1/148125$ by (24.5).
+
+Count diameter is essential. A bound only on the number of cells is insufficient: one cell containing all counts is the identity channel within each endpoint. Polynomially many exact-count projectors nevertheless produce the strict fixed-pair exponent loss above. The inequality $\rho\le(\#\text{cells})\operatorname{Pinch}(\rho)$ has the wrong direction to prevent this symmetric-error loss. Coherent compression (22.5) retains macroscopic count differences and performs no such pinching.
+
+**open 24.4 (The unpinched composite formula).** The established conclusions are precisely
+
+$$
+ A_\theta^\star\le\liminf_T\frac{-\log R_T^\star}{T}
+ \le\limsup_T\frac{-\log R_T^\star}{T}\le B_\theta,
+$$
+
+together with (23.1). Existence of the unpinched limiting rate, its equality to $B_\theta$, and strict inequality from $B_\theta$ all remain unresolved. In particular a strict separation between the pinched and unpinched full-composite rates has not been proved. The missing step is control of the actual mixture denominators $\lambda_i+\mu_j$, for example $K_T\le e^{-TB_\theta+o(T)}$, or an unpinched adversarial mixture proving a smaller exponent. Polynomial support or quadrature size alone does not give this control.
+
+## 25. Hybrid-compression provenance and verification boundary
+
+The mathematical author is the Codex research run `next-mps-hybrid-composite-risk-20261203`, *Direction 7: Exact coherent compression and a strict actual count-pinching obstruction*, complete proof SHA-256 `59982a6ebf961cfa7300e20bcce159108c06ae345869582c7fab13c158fca039`. The separate Codex run `next-mps-hybrid-composite-audit-20261203` supplies the independent re-derivation, SHA-256 `ae5e77267f5507ebd8008a3f466933c7a7733dd42242a80c78c8f0cf205be4ab`, and its version-specific verdict. That audit treats both the earlier determinant construction and, in §5A, the maximal-simplex construction used here; their mixture spectral quantities are not identified. Its frozen `audited-input.txt` is byte-identical to the author proof identified above. [Complete author proof](../next-mps-hybrid-composite-risk-20261203/proof.txt) · [Author finite checks](../next-mps-hybrid-composite-risk-20261203/check.py) · [Independent audit](../next-mps-hybrid-composite-audit-20261203/proof.txt) · [Audit verdict](../next-mps-hybrid-composite-audit-20261203/verdict.txt) · [Audited input](../next-mps-hybrid-composite-audit-20261203/audited-input.txt) · [Exact audit replay](../next-mps-hybrid-composite-audit-20261203/replay.py)
+
+The fixed-pair hybrid calculation and earlier density obstruction originate in the separate Codex author run `next-mps-gap-matched-povm-20261203`, complete proof SHA-256 `be7a4d3b95f0c9f91d23283bb3cbde139d8a1acc8083e25d7d3c6150d1c8ba1f`; its `audit.txt` is that author's self-audit. The separate Codex run `next-mps-restart-risk-audit-20261203` independently checks the preparation and risk calculation, complete proof SHA-256 `b1e78d51e16ae7774925c6fffdfe1a83b9a2f131943ee0e21a651c7cd05037e6`. [Earlier author proof](../next-mps-gap-matched-povm-20261203/proof.txt) · [Earlier author self-audit](../next-mps-gap-matched-povm-20261203/audit.txt) · [Earlier independent audit](../next-mps-restart-risk-audit-20261203/proof.txt)
+
+Literature status: these appended physical-family results are `repo-derived`, with ordinary proofs in the attributed research artifacts and the arguments above; no new literature search or novelty certification is claimed. The finite-dimensional convex-hull, Perron and rank-two identities are used explicitly. The author and independent audit record their bounded main-library review at `9fa67256b1c255c58d0297ff05490ea22b119070`; it is background, not a Lean certificate for these results. The physical source baseline is separately pinned to Theory dev `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`.
+
+Production: the original mathematical author and the independent audit ran separately; the supplied record documents an input-version change during the audit, not a blind concurrent consensus. This editorial sibling `next-mps-hybrid-composite-publication-draft-20261203` condensed their existing proofs under `theory-volume-template` and `codex-theory-ingest`, checked the frozen-input identity and replayed their finite checks. It claims editorial responsibility only, with no additional independent mathematical authorship, new review seat or Pro consensus. The preserved companions retain their original wording and provenance.
+
+Verification: the author checker covers exact rational constants, 36 finite physical compression/pinching cases, 108 endpoint-mixture spectral comparisons and 492 sampled transfer comparisons. The independent Python 3.12 standard-library replay uses exact arithmetic in $\mathbb Q(\sqrt3)$ for the physical witness, all nine endpoint masses and count grouping at $\ell=1,\ldots,5$. These support normalization and constants; all-$T$ and continuum assertions rest on the attributed analytic proofs. No Lean build, kernel acceptance, frozen declaration, ingestion receipt or remote required-check result is asserted for this append. Scoped ingestion and its resulting records belong to the eventual publication step.
+
+## 追加锚（本行以下为增补区）

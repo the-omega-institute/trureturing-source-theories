@@ -1,0 +1,9 @@
+**open 24.4 (The unpinched composite formula).** The established conclusions are precisely
+
+$$
+ A_\theta^\star\le\liminf_T\frac{-\log R_T^\star}{T}
+ \le\limsup_T\frac{-\log R_T^\star}{T}\le B_\theta,
+$$
+
+together with (23.1). Existence of the unpinched limiting rate, its equality to $B_\theta$, and strict inequality from $B_\theta$ all remain unresolved. In particular a strict separation between the pinched and unpinched full-composite rates has not been proved. The missing step is control of the actual mixture denominators $\lambda_i+\mu_j$, for example $K_T\le e^{-TB_\theta+o(T)}$, or an unpinched adversarial mixture proving a smaller exponent. Polynomial support or quadrature size alone does not give this control.
+

@@ -1,0 +1,42 @@
+Independent audit completed, 3 December 2026.
+
+R1--R3 survive for every fixed 0<h<=1, both full O(2) frame classes,
+the actual physical stationary block states, and the same internal
+parent-gap certificate. The hybrid pure/classical lower bound preserves
+all endpoint masses and the long block's coherence. The parent gap is
+at least 41/81; the sharp family with a two-edge remainder has exact
+numerical positive gap 1.
+
+The fixed positive-density result is a strict upper bound on the optimal
+composite exponent, not an exact intermediate-density solution. The exact
+composite exponent C_*(h), attained by one frame-independent singleton
+likelihood POVM, is proved when the coherent remainder is sublinear.
+The same statements hold for the actual Haar priors. The contiguous and
+B=o(T) residual floor problem remains open.
+
+Rigorous refinements in proof.txt:
+1. C_E/E <=122860800/214984607=0.5714864971704695..., improving the
+   audited 0.6270494541544797...; hence E-C_E>r^2h^2/11.
+2. An explicit finite O(n^2) angular grid per orientation yields a physical
+   binary POVM with worst-case risk <=(n+1)^8 exp[-n C_*+1/(36n)].
+3. C_* remains the exact composite exponent for any legal splitting of
+   a remainder of total length o(T).
+
+No substantive error was found. The audit makes the Haar prefactor
+explicit and separate from the fixed-pair minimax prefactor.
+
+Version checks: all three saved original-source snapshots match exact
+local Git objects. Library statements were read at the requested
+f6f0beb1b0de8950b47af44c9a172afcff280a07 pin. The live shared checkout
+was already at a different HEAD; it was left untouched.
+
+Validation: audit_check.py exited 0, including exact rational constants,
+54 dense physical Helstrom checks, 4725 scalar checks, and 72 relative
+frame-grid checks. The original checker also passed all 96 finite checks.
+These computations support the independent analytic proof; no global
+numerical optimization or Lean/kernel verification is claimed.
+
+Artifacts: proof.txt; audit_check.py; audit_check.out.txt; this summary.
+No repository edits, branch changes, worktrees, Lean builds, workers,
+Pro calls, or external messages. No disposable build/download artifacts
+were created; the research proof and reproducibility evidence remain here.

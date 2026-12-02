@@ -1,0 +1,8 @@
+Exact rational constants: PASS
+old kappa: 9706003200/15478848017 0.6270494541544797
+new kappa: 122860800/214984607 0.5714864971704695
+risk-loss coefficient: 1658228526/16983783953 0.0976359879864753
+Enumerated physical bridges, dense Helstrom, and hybrid bound: PASS 54
+All-tilt scalar bound finite diagnostics: PASS 4725
+Relative frame-grid log-likelihood diagnostics: PASS 72
+No numerical full-frame optimum, asymptotic, or Lean certificate is asserted.

@@ -1,0 +1,23 @@
+**theorem 22.2 (Exact compression and positive quadrature).** The two complete families in (22.1) are statistically equivalent for every testing risk to real matrices on a common support of dimension
+
+$$
+ D_T\le9\binom{n+8}{8}\min\left\{\binom{\ell+8}{8},2048(\ell+1)\right\}=O(T^9).
+ \tag{22.4}
+$$
+
+Every mixture on either full class, including a $T$-dependent mixture, has an exact positive quadrature with at most $Q_T=1024(2T+1)+4$ genuine frame atoms. The linear span of that class's density matrices has dimension at most $L_T=1024(2T+1)$.
+
+Proof. For singleton counts $k$, set $q_k(M)=n!\prod_e(M_e/3)^{k_e}/\prod_e k_e!$. Singleton order conditional on $k$ is uniform independently of $M$, so discarding it and recovering it by uniform randomization are inverse channels on this family. Let $L_z(m)$ count legal long paths with endpoint $z$ and transition counts $m$. Their normalized uniform sums $|z,m\rangle$ are orthonormal and independent of the frame. Exactly,
+
+$$
+ v_{M,z}=\sum_{m:L_z(m)>0}\sqrt{L_z(m)/3}\prod_e M_e^{m_e/2}|z,m\rangle,
+ \qquad R_M=\bigoplus_{k,z}q_k(M)|v_{M,z}\rangle\langle v_{M,z}|.
+ \tag{22.5}
+$$
+
+The isometry back to path words recovers the original long block. Restricting physical effects to this support and averaging over singleton orders proves equivalence in the other direction, including arbitrary complex effects. In particular (22.5) retains every off-diagonal count amplitude.
+
+On one orientation and closure chart, $\phi=2t$ gives $M_e=c_e+A_e\cos\phi+B_e\sin\phi$. Write $m=2j+s$, $s\in\{0,1\}^9$, and $f_s=\prod_e\sqrt{M_e}^{\,s_e}$ on the positive branches. Each coordinate in (22.5) is $f_s$ times a trigonometric polynomial of degree at most $\lfloor\ell/2\rfloor$. The common function space has dimension at most $512(\ell+1)$. Expanding coordinates in a function basis gives that many fixed physical spanning vectors. Two orientations and two closures give $2048(\ell+1)$ per endpoint, proving (22.4).
+
+Every nonzero density entry is a constant times $\prod_e M_e^{k_e+(m_e+m'_e)/2}$. The same parity factorization puts these entries in a function space of dimension at most $512(2T+1)$ per orientation. This bounds the density-matrix linear span by $L_T$. Adjoin the constant function if needed and apply the finite-dimensional convex-hull theorem to the mean evaluation vector on the compact circle. At most $512(2T+1)+2$ evaluations reproduce every entry exactly; treating both orientation masses separately gives $Q_T$. This is exact quadrature with freely chosen nodes and positive weights, not an angular-grid approximation. Polynomial matrix order asserts neither polynomial circuit size nor efficient global optimization. $\square$
+
