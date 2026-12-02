@@ -1025,3 +1025,96 @@ The conditional classification builds on the physical chart, lead elimination an
 The companion proof and independent audit are archived verbatim. The audit of 2 December 2026 identifies the proof by SHA-256 0321f69ae74b4a438d317da90b36f6e075d4fb56ed39c188039bf49e9802a0b5. The fresh-location qualification in Corollary 23.4 and the prescribed pencil in Theorem 24.1 and Proposition 24.2 apply the audit's two clarifications. Whether unrestricted arbitrary Borel feedback with two distinct heat ages can reach a nonconstant exceptional action with positive probability below $d$ informative orders remains open. The incidence identities and pencil separation allow the possibility of a common nonlinear analytic level. [Audited proof](../metric-restricted-rank-to-adaptive-20261202/proof.txt) · [Independent audit](../metric-restricted-rank-to-adaptive-20261202/audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Exact positive spectral lift to four degree-one tips
+
+Use the four-vertex graph sector of *Zero-net control and heat spectral inversion* §27. Thus $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, $\lambda=M/8$ and $a=\sqrt2\gamma$. The symmetric Laplacians $L_+$ and $L_-=UL_+U^\top$ kill constants and have strictly negative off-diagonals. Write $P=I-\mathbf1\mathbf1^\top/4$, $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$ and use the centered basis
+$\zeta=(3,-1,-1,-1)/\sqrt{12}$, $u_*=(0,1,-2,1)/\sqrt6$, $h_0=(0,-1,0,1)/\sqrt2$. The matrix and reflection are
+
+$$
+J=L_+|_{\mathbf1^\perp}=
+\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix},\qquad U=I-2u_*u_*^\top .
+$$
+
+The reflection fixes $\mathbf1,b,x$. [Four-vertex source §27](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#27-exact-four-age-minimax-recovery-with-mass-proportional-calibration)
+
+**Theorem 26.1 (Positive exact tip realization).** For both labels $i\in\{+,-\}$ there are connected metric graphs $\Gamma_i$ of common topology with four degree-one tips and strictly positive edge conductivities and heat-capacity densities. The capacities are purely edgewise and sum to four on each graph. Their passive self-adjoint heat operators $A_i$ admit linear maps $E_i$ into the operator domains with $E_ip\ge0$ pointwise for every $p\ge0$, including the boundary of the nonnegative cone. For all $p\in\mathbb R^4$ and $t\ge0$,
+
+$$
+\begin{gathered}
+A_iE_i=E_iL_i,\qquad \operatorname{Tr}_{\rm tips}E_i=I,\qquad E_i\mathbf1=1,\\
+\int_{\Gamma_i}E_ip\,d\mu_i=\mathbf1^\top p,\qquad
+\operatorname{Tr}_{\rm tips}(e^{-tA_i}E_ip)=e^{-tL_i}p.
+\end{gathered}
+$$
+
+*Proof.* Fix a common spectral bound $\Lambda$ and a sufficiently small $\tau>0$ for this graph pair, with $\sqrt{\tau\Lambda}<\pi/2$. Set $d_*=\tau^{-1}$ and $c_*=(2\tau)^{-1}$. For $z=\sqrt{\tau\nu}$ put
+
+$$
+h_\tau(\nu)=d_*(1-\cos z)+c_*\sin z\tan z,\qquad B_i=h_\tau(L_i).
+$$
+
+Since $h_\tau(0)=0$ and $h_\tau(\nu)=\nu+O(\tau\nu^2)$ uniformly for $0\le\nu\le\Lambda$, $B_i$ kills constants, has strictly negative off-diagonals and has diagonal entries less than $d_*$ for small $\tau$. Use unit intervals for the core edges of conductivity $-(B_i)_{vw}$, a loop of conductivity $(d_*-(B_i)_{vv})/2$ at each core vertex $v$, and a lead of conductivity $c_*$ at each vertex. The free ends of the leads are the tips. A loop may be subdivided at degree-two vertices. With $d\mu_i=\tau c_e\,dr$ on edge $e$, the total capacity is $\tau(2d_*+4c_*)=4$. The form $\mathfrak a_i(u,v)=\sum_e c_e\int_e u'_e v'_e$ on continuous edgewise $H^1$ functions is dense and closed by the trace inequality and has the Markov truncation property. Its operator is $-\tau^{-1}\partial_r^2$ with weighted Kirchhoff balance and zero tip flux.
+
+For an eigenvector $f$ of eigenvalue $\nu>0$ set $w=f\cos z$. On the interval from core $v$ to $w'$ use
+$[w_v\sin((1-r)z)+w_{w'}\sin(rz)]/\sin z$, and on the lead from $v$ use $f_v\cos((1-r)z)$. The lead gives tip trace $f_v$ and zero tip derivative. The total core incidence conductivity, with the loop counted twice, is $d_*$. The outgoing derivative sum at each core vertex is the corresponding entry of $(z/\sin z)[-B_iw+h_\tau(\nu)w]=0$. Extend the zero mode constantly. Linear extension gives the eigenvalue and trace identities.
+
+The endpoint matrix on a core interval, with interpolation parameter $s\in[0,1]$, is the function of $\tau L_i$ obtained from $s\cos\sqrt v\,\operatorname{sinc}(s\sqrt v)/\operatorname{sinc}(\sqrt v)$. It equals
+$s[I-(2+s^2)\tau L_i/6+O_{\rm op}(\tau^2\Lambda^2)]$, uniformly after factoring out $s$. On a lead at distance $u=1-r$ from its tip the matrix is $I-u^2\tau L_i/2+O_{\rm op}(u^4\tau^2\Lambda^2)$. The strictly negative off-diagonals of both $L_i$ give positive off-diagonal entries in the core bracket and for $u>0$ on the lead, uniformly for a single small $\tau$. The diagonals are positive by the same estimates. At $s=0$ the endpoint matrix is zero and at $u=0$ the lead matrix is the identity. These matrices preserve the entire nonnegative cone. Testing lifted positive modes against $1$ gives zero heat integral. The constant mode and capacity four give the mass identity, and finite spectral expansion gives the full trace identity including $t=0$. [Proof §1](../four-vertex-dc-pde-transfer-next/proof.txt)
+
+## 27. Mass-coupled one-tip observation and causal risk
+
+**Theorem 27.1 (Exact equality of calibrated experiments).** On $\Gamma_i$ start from $E_ip$ with $p\ge0$ and $m=\int E_ip\,d\mu_i$. Require $m\in[m_0,H]$, $0\le m_0\le H$, $H>0$, and fixed $\epsilon_0,\epsilon_1,\rho>0$, with
+$0\le\alpha_0\le\epsilon_0 m$, $0\le\alpha_1\le\epsilon_1m$ and $|\alpha_2|\le\rho m$.
+The single sensor at tip $0$ reads its temperature plus $\alpha_0+\alpha_1t+\alpha_2t^2+e(t)$ on $[0,T]$, for one Borel error curve with $\|e\|_\infty\le\delta$. The physical input, label and curve are fixed before the independent private seed. For the target $x^\top p$, the finite and metric-graph experiments have equal minimax expected absolute risk for every $T,\delta$, for every pathwise hard cap and for whole-record access. This holds with either label convention and also for varying mass windows. Policies may use arbitrary Borel ages, repeated ages and early stopping.
+
+For a fixed mass window let $\mathcal A$ be the native set above and set $\mathcal A_+=\mathcal A$, $\mathcal A_-=\{(Up,\alpha):(p,\alpha)\in\mathcal A\}$. Use $\mathcal C=\mathcal A_i-\mathcal A_i$ for known label $i$ and the union of the four ordered-pair chord sets for unknown label. For a chord $(d,D)$ let $\ell_j$ be the order-$j$ coefficient of $b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2$ and set
+$D_N=\tfrac12\max\{x^\top d:(d,D)\in\mathcal C,\ \ell_j=0\ (j<N)\}$.
+For $1\le N\le6$ and $\delta=o(T^{N-1})$ the risk tends to $D_N$ as $T\downarrow0$. Write $\kappa=x^\top v>0$, where $v\in\mathbf1^\perp$ has centered heat jets of orders $3,4,5$ equal to $0,0,1$. Then $D_5>0$. For $\delta/T^5\to c\in[0,\infty)$ as $T\downarrow0$, the five-query limit is $D_5$ and the whole-record limit is $\min(D_5,512\kappa c)$. The six shifted degree-five Chebyshev extrema attain the latter limit, and six queries are necessary below $c=D_5/(512\kappa)$. The complete all-scale and finer-noise results of source §§28–29 and the finite-time four-age result under the reserve and compact positive cubic ratio interval of source Theorem 27.1 also transfer.
+
+*Proof.* Theorem 26.1 preserves the entire record pointwise and recovers $p$ by tip trace. With the seed frozen, equality of replies gives equality of the next age, all repeats, stopping and estimation by induction. Repeated ages return the same error value. The same input bijection applies to full-record Borel estimation with the uniform norm. The minus chart retains the native constraint $Up'\ge0$ for its plus-coordinate state $p'=Up$. Thus taking expectation and then supremum preserves the risks. The finite experiment lower bound uses physical priors chosen before the seed. Its mass-zero jet perturbations preserve each endpoint's own mass, and its uniform divided-difference and conditional Gaussian comparison permits arbitrarily clustered ages. Pushing forward those priors preserves all transcript laws. The cited finite results supply the risk constants, positivity of $\kappa$ and the fixed-mass extension. A small chord in the mass-zero right-inverse direction of jet five is feasible about a positive state with relative interior gain slack, which gives $D_5>0$. [All scales and causal caps](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#28-all-noise-scales-and-causal-query-budgets-for-the-mass-coupled-four-vertex-port) · [Fixed mass and finer noise](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#29-fixed-mass-calibration-and-the-sharp-finer-noise-coefficient) · [Proof §2](../four-vertex-dc-pde-transfer-next/proof.txt)
+
+## 28. Polarized DC target and indistinguishable full histories
+
+**Proposition 28.1 (Physical DC target on the lifted graph).** Let $v_p$ be the steady field with balanced tip currents $Pp$ and $w_x$ the harmonic field with prescribed tip temperatures $x$. With $\mathcal D_i(v)=\mathfrak a_i(v,v)$,
+
+$$
+x^\top p=\mathfrak a_i(v_p,w_x)
+=\frac{\mathcal D_i(v_p+w_x)-\mathcal D_i(v_p-w_x)}4 .
+$$
+
+Both harmonic fields in the difference have balanced terminal currents. In the probability-normalized equilibrium convention the polarized energy is multiplied by four when those applied currents are held fixed.
+
+*Proof.* The steady equation is $\mathfrak a_i(v_p,\phi)=(Pp)^\top\operatorname{Tr}_{\rm tips}\phi$. Test with the Dirichlet energy minimizer $w_x$ and use polarization. For the normalized heat measure the equilibrium mobility on edge $e$ is $c_e/4$. Minimizing dissipation over edge currents with the same imposed loads multiplies the energy by four. [Proof §3](../four-vertex-dc-pde-transfer-next/proof.txt)
+
+**Theorem 28.2 (Identical full one-tip histories and different fixed-current DC).** The two graphs can be chosen with equal total capacity and the same native initial vector $p=m\mathbf1/4+\varepsilon x$ at any admissible $m>0$ and sufficiently small $\varepsilon>0$. With common admissible calibration and zero error they have identical tip-$0$ histories for every $t\ge0$. For the same applied current $j=\zeta+u_*$, their steady dissipations $\mathcal D_i(j)$ differ strictly. The unknown-label minimax expected absolute error for this fixed-current observable is at least half their gap, even with the whole one-tip record.
+
+*Proof.* The loops are constant at DC and the four leads contribute $\|j\|^2/c_*$. The core equation is $B_iw=j$, giving $\mathcal D_i(j)=j^\top(B_i^\dagger+c_*^{-1}I)j$. By reflection the plus-minus gap is $4\zeta^\top B_+^\dagger u_*$. Its limit as $\tau\downarrow0$ is $4a(\lambda+\gamma/2)/\det J>0$ by the inverse cofactor. Choose the fixed $\tau$ in Theorem 26.1 small enough for this separation. Since $Up=p$ and $Ub=b$, the complete raw readings agree by the trace identity. The inputs are fixed before the seed. The triangle inequality for the two targets therefore gives the half-gap bound. [Proof §3](../four-vertex-dc-pde-transfer-next/proof.txt)
+
+## 29. Sharp fresh Gaussian coefficient at one tip
+
+**Theorem 29.1 (Gaussian minimax mean-square coefficient).** Keep the graph pair, fixed mass window and fixed positive calibration widths of Theorem 27.1. Replace the deterministic curve by independent $N(0,\sigma_T^2)$ innovations at every query, including repeated ages. Allow Borel causal policies with an independent private seed, early stopping and a pathwise cap $N$. For either label convention, for the polarized target of Proposition 28.1 in the joint limit $T\downarrow0$, $N\to\infty$ and $0<\sigma_T^2/(NT^{10})\to0$,
+
+$$
+R_N^{\rm Gauss}(T)=\bigl((512\kappa)^2+o(1)\bigr)\frac{\sigma_T^2}{NT^{10}} .
+$$
+
+The six fixed shifted Chebyshev extrema with replication fractions proportional to the absolute values of the highest-degree interpolation weights attain the coefficient.
+
+*Proof.* Cyclicity of $Pb$ and invertibility of $J$ make centered heat jet rows $3,4,5$ independent. Solving these and then setting jets $0,1,2$ by the three gain directions gives a fixed mass-zero right inverse $\mathcal R$ of all six jets. For a parameter direction $v$ denote its mean response by $G_v$ and its target by $X(v)$. The normalized features $F_j(T,s)=T^{-j}G_{\mathcal R e_j}(Ts)$ equal $s^j+O(T^{6-j})$ uniformly on $[0,1]$. The full response and target factor through the six jets. The target is a linear combination of jets $3,4,5$ with coefficient $\kappa$ at degree five.
+
+Write the monic shifted Chebyshev polynomial $C_5(2s-1)/512=\sum_{j=0}^5 a_j s^j$ and use $v_T=\mathcal R((T^{5-j}a_j)_j)$. It satisfies $X(v_T)=\kappa+O(T)$ and $\sup_s|G_{v_T}(Ts)|\le T^5(1/512+O(T))$. The unit-target direction $v_T/X(v_T)$ is bounded and has zero mass. About a positive relative interior point with gain slack in one native polytope, it gives a fixed physical target interval $[-a_0,a_0]$ of shifts. At each selected age the conditional Gaussian score has variance at most $T^{10}((512\kappa)^{-2}+O(T))/\sigma_T^2$. Scores are martingale differences and padded slots after stopping have score zero. Total information under the hard cap is bounded by $N$ times the per-slot bound. Draw the shift before the seed with density $a_0^{-1}\cos^2(\pi\theta/(2a_0))$. Clipping the estimator to the target interval, integrating by parts and applying Cauchy–Schwarz give a Bayes risk lower bound of $(I_T+\pi^2/a_0^2)^{-1}$, where $I_T$ is the total information bound. Prior information is negligible in the stated limit. A single-label lower bound also applies to the unknown-label risk. [Measured Gaussian design §12](https://github.com/the-omega-institute/trureturing-source-theories/blob/7fe76ac0ffa00f260e00d9964f6f761d6cb2eccc/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#12-gaussian-calibration-and-optimal-acquisition-on-disjoint-calder%C3%B3n-patches)
+
+For the upper bound take $s_i=(1-\cos(i\pi/5))/2$, $0\le i\le5$. Inverting the normalized feature matrix, an $O(T)$ perturbation of the Vandermonde matrix, gives exact target weights $w_i(T)=T^{-5}(\kappa\omega_i+O(T))$, where $\omega_i=1/\prod_{k\ne i}(s_i-s_k)$. Their limiting signs match $C_5(2s_i-1)$, and interpolation of its leading coefficient gives $\sum_i|\omega_i|=512$. Round $N|\omega_i|/512$ to integers $n_i$ summing to $N$ with $n_i/N=|\omega_i|/512+O(N^{-1})$. The weighted sample means are unbiased on both labels by the common-coordinate signal and target identities. Their variance $\sigma_T^2\sum_i w_i(T)^2/n_i$ attains the claimed limit. [Proof §4](../four-vertex-dc-pde-transfer-next/proof.txt) · [Independent audit](../four-vertex-dc-pde-transfer-next/audit.txt)
+
+## 30. Sources and audit of the four-vertex lift
+
+The spectral construction uses the equilateral interval reduction and the weighted Kirchhoff form of §1. Adjusting the core conductances and adding the leads realizes the prescribed finite eigenvalues exactly. The uniform endpoint estimates give positivity on the full physical cone. The causal bounds use the finite four-vertex results in source §§27–29, and the fresh Gaussian result uses the selected-score argument from the measured Calderón design together with the physical six-jet direction above. [Post, *Equilateral quantum graphs and boundary triples*, v2, Theorem 5.7](https://arxiv.org/pdf/0712.1501v2) · [Weighted interval source and equilibrium convention](https://github.com/the-omega-institute/trureturing-source-theories/blob/663154457f73b17f77fffbc6dac1b58be0711377/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L31-L47)
+
+The independent audit identifies the earlier research draft by SHA-256 and records two qualifications. The corrected proof and the present statements use the joint short-horizon Gaussian limit and hold applied currents fixed in the equilibrium normalization. The experiment uses the lifted initial states $E_ip$ and exact real-valued readings at the chosen ages. [Corrected proof](../four-vertex-dc-pde-transfer-next/proof.txt) · [Independent audit](../four-vertex-dc-pde-transfer-next/audit.txt)
+
+## 追加锚（本行以下为增补区）

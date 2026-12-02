@@ -1,0 +1,84 @@
+# audit.txt
+
+**Verdict.** The positive spectral lift, mass and calibration identities, bounded-error causal transfer, and both DC claims pass. The Gaussian coefficient \((512\kappa)^2\) passes in the joint short-horizon limit \(T\downarrow0\), \(N\to\infty\), and \(0<\sigma_T^2/(NT^{10})\to0\). Equation (6) omits \(T\downarrow0\) and is false without that hypothesis. The DC normalization also needs to specify that the imposed currents are held fixed.
+
+**Audited input.** SHA-256 `e2b478b2b1f899b94a484654c9ecdfeaf9fa5a00c476dbfdb068c972ce982219`. This is a read-only mathematical audit of the specified proof and pinned sources. Research citation: four-vertex-dc-pde-transfer-next, proof.txt (draft before the audit corrections).
+
+## Positive spectral lift and calibration
+
+The pinned Lean definitions agree with the Theory graph. In the centered basis \((\zeta,u_*,h_0)\), the plus matrix is
+\[
+J=\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix},
+\qquad \lambda=M/8,\quad a=\sqrt2\gamma.
+\]
+The reflection changes the sign of \(u_*\) and fixes \(\mathbf1,b,x\). In the sector \(M>0,\ 0<\gamma\le M/256,\ 0<q\le\gamma^2/M\), both Laplacians have strictly negative off-diagonals and are positive definite on \(\mathbf1^\perp\). The centered port has coordinates \(c_b e_1\), where \(c_b=\sqrt3/2\). Its first two Krylov steps introduce nonzero coordinates proportional to \(-a\) and \(-aq\), giving cyclicity. [Pinned Lean source](https://github.com/the-omega-institute/trureturing/blob/53063ab23f55f7fbfd8237bc3742aa01d4723fa8/D5/S3/Observer/Linear/FourVertexPortPulses.lean) · [Pinned heat Theory, §27](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#27-exact-four-age-minimax-recovery-with-mass-proportional-calibration)
+
+Take \(\sqrt{\tau\Lambda}<\pi/2\). Expanding \(1-\cos z\) and \(\sin z\tan z\) gives \(h_\tau(\nu)=\nu+O(\tau\nu^2)\) uniformly on \([0,\Lambda]\). Thus \(B_i=h_\tau(L_i)\) kills constants, tends to \(L_i\), and has strictly negative off-diagonals for small \(\tau\). Its diagonals are bounded while \(d_*=\tau^{-1}\) diverges, so all loop conductivities are positive.
+
+The closed energy form on continuous edgewise \(H^1\) functions gives the operator \(-\tau^{-1}\partial_r^2\), with weighted Kirchhoff balance and zero tip flux. For a finite eigenvector \(q_\nu\) with eigenvalue \(\nu>0\), put \(z=\sqrt{\tau\nu}\) and \(w=q_\nu\cos z\). On a core edge the derivative into the interval at \(v\) is \(z(w_w-w_v\cos z)/\sin z\). A loop contributes this term at both ends. The total core incidence conductivity at \(v\), counting the loop twice, is \(d_*\). The lead adds \(c_*zw_v\tan z\). The resulting flux is
+\[
+\frac{z}{\sin z}\bigl[-B_iw+h_\tau(\nu)w\bigr]_v=0.
+\]
+The lead field \(q_{\nu,v}\cos((1-r)z)\) has tip value \(q_{\nu,v}\) and zero tip derivative. The zero mode extends constantly. Linear extension therefore gives \(A_iE_i=E_iL_i\), \(\operatorname{Tr}_{\rm tips}E_i=I\), and \(E_i\mathbf1=1\). Subdivision of a loop preserves the form under gluing and gives the same flux matching at the added degree-two vertices. [Weighted interval source](https://github.com/the-omega-institute/trureturing-source-theories/blob/663154457f73b17f77fffbc6dac1b58be0711377/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L39-L43)
+
+For each core interpolation parameter \(s\in[0,1]\), the endpoint matrix expands as
+\[
+f_s(\tau L_i)
+=s\left[I-\frac{2+s^2}{6}\tau L_i+O_{\rm op}(\tau^2\Lambda^2)\right].
+\]
+The remainder after factoring \(s\) is uniform because the sinc quotient extends smoothly across \(s=0\) and spectral argument zero. Each off-diagonal in the brackets is at least \(\tau m_*/3-C\tau^2\Lambda^2>0\), and every diagonal is positive for small \(\tau\). The \(s=0\) term is exactly zero and the other term at a core endpoint is \(f_1(\tau L_i)=\cos\sqrt{\tau L_i}\). On a lead, with \(u=1-r\), the off-diagonal lower bound is \(u^2\tau m_*/2-Cu^4\tau^2\Lambda^2>0\) for \(u>0\), and at the tip the matrix is exactly \(I\). One choice of \(\tau\) works uniformly for both graphs and all intervals. This proves nonnegativity for the full cone \(p\ge0\), including vanishing native coordinates, without altering any temperature.
+
+The ordinary core edges sum to \(\tfrac12\operatorname{tr}B_i\) in conductivity. The loops sum to \(2d_*-\tfrac12\operatorname{tr}B_i\) and the leads to \(4c_*\). The total heat capacity is therefore \(4\). Each lifted positive mode has zero integral against \(d\mu_i=\tau c_e\,dr\) by the weak eigenvalue equation tested against \(1\). The constant component of \(p\) is \((\mathbf1^\top p)\mathbf1/4\), giving
+\[
+\int E_i p\,d\mu_i=\mathbf1^\top p,\qquad
+\operatorname{Tr}_{\rm tips}(e^{-tA_i}E_i p)=e^{-tL_i}p\quad(t\ge0).
+\]
+The finite eigenfunction expansion gives the trace also at \(t=0\). All three mass-proportional calibration intervals transfer exactly, including at zero mass.
+
+## Causal transfer and seed order
+
+The parameter map \((i,p,\alpha,e)\mapsto(i,E_i p,\alpha,e)\) is a bijection onto the stated lifted family because tip trace recovers \(p\). It preserves the complete calibrated record and the target. For a fixed seed, induction on slots gives identical Borel age choices, replies, repeats, stopping and estimates. Taking expectation in the independent seed and then the supremum over fixed inputs preserves the risk. In common plus coordinates the minus input \(z=Up\) retains the constraint \(Uz\ge0\).
+
+For the zero-error causal lower bound, contract the two maximizing endpoints toward the **same** uniform-temperature point with strict gain slack. Use an interior mass when the window has width, and mass \(H\) in the fixed-mass slice. The contracted contrast has vanishing first \(N\) jets. Cyclicity and invertibility of \(J\) make \(b_3,b_4,b_5\) independent on the centered space. After solving these three rows, the three gain directions set the lower jets. This supplies a mass-zero right inverse. Each contracted endpoint admits a fixed ball of coefficient perturbations in these directions, even if the two endpoint masses differ.
+
+For an arbitrary queried list of at most \(N\) ages, remove repeats and complete it to \(N\) distinct normalized nodes. Newton divided differences of orders \(0,\ldots,N-1\) transform the rescaled nuisance columns into a uniformly invertible perturbation of a unit-diagonal triangular monomial matrix. The base contrast is \(O(T^N)\) in \(C^{N-1}\) in normalized time. Undoing the column scalings gives an interpolating shift of size \(O(T)\), uniformly for clustered ages. With perturbations of covariance \(TI\), successive Gaussian innovations after conditioning on the common prefix give conditional KL contributions equal to squared orthogonal shift components divided by \(2T\). The prefix minimum-norm shifts are projections of the terminal shift. A dependent row gives coincident conditional point masses. The chain rule thus gives \(O(T)\) KL for the untruncated transcripts, including the seed. Conditioning the input perturbation on the fixed admissible ball costs \(o(1)\) in total variation and preserves its target mean by symmetry.
+
+The two prior laws are fixed independently of the seed. The interpolation shift depends on the queried list solely to bound the distance between their transcript laws. Clipping the estimate to the physical target interval \([-3H/\sqrt{14},2H/\sqrt{14}]\) decreases absolute loss and bounds the difference of estimate means by the interval length times transcript total variation. The resulting half-gap lower bound transfers by pushforward. Fixed-node interpolation gives the matching upper bound \(D_N\) for \(\delta=o(T^{N-1})\) and \(1\le N\le6\). [Pinned heat Theory, §§28–29](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#282-causal-policies-with-a-hard-cap)
+
+## Exact DC interpretation
+
+With current injection defined by the weak load \(\mathfrak a_i(v,\phi)=j^\top\operatorname{Tr}_{\rm tips}\phi\), the balanced current \(Pp\) gives \(v_p\) up to a constant. The harmonic field \(w_x\) with prescribed tip temperatures \(x\) exists by the Dirichlet energy minimum. Testing against it gives
+\[
+\mathfrak a_i(v_p,w_x)=(Pp)^\top x=x^\top p.
+\]
+Writing \(\mathcal D(v)=\mathfrak a_i(v,v)\), the right-hand side equals \([\mathcal D(v_p+w_x)-\mathcal D(v_p-w_x)]/4\). Each field is harmonic and has balanced terminal currents. At equilibrium relative to the probability-normalized heat measure, the mobility is \(c_e/4\). Holding the two current vectors fixed multiplies each minimum dissipation and their polarized difference by four. Holding the potentials fixed would instead divide the form value by four. This is the qualification needed at line 111. [Weighted interval source, equilibrium dissipation](https://github.com/the-omega-institute/trureturing-source-theories/blob/663154457f73b17f77fffbc6dac1b58be0711377/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L31-L47)
+
+For the separate structural pair, the leads contribute \(\|j\|^2/c_*\), the loops contribute zero at DC, and the core solves \(B_iw=j\). For \(j=\zeta+u_*\), the plus-minus dissipation gap is \(4\zeta^\top B_+^\dagger u_*\). Its limit at small \(\tau\) is \(4a(\lambda+\gamma/2)/\det J>0\), by the inverse cofactor. For any admissible positive mass, the common native input \(p=m\mathbf1/4+\varepsilon x\) is strictly positive for small \(\varepsilon>0\). Since \(Up=p\) and \(Ub=b\), the whole leaf records agree with common calibration and zero error. This gives an unknown-label lower bound of half the dissipation gap under absolute loss for the fixed-current observable, independently of the polarized target above.
+
+## Gaussian minimax coefficient, rounding and clipping
+
+Let \(v\) be the centered direction with jets \(3,4,5\) equal to \(0,0,1\). The first two equations force \(J^3v\) to have zero first and second coordinates. The third gives \((J^3v)_3=120/(c_b a q)\). Conjugating \(J\) by \(\operatorname{diag}(1,1,-1)\) gives an inverse with strictly positive entries by cofactors. Its inverse cube has the same property. Undoing the conjugation gives \(v_1<0<v_3\). Since \(x_1<0,\ x_2=0,\ x_3>0\) in this basis, \(\kappa=x^\top v>0\). In particular \(X=\kappa\ell_5\) on the first-five-jet kernel, and a small feasible mass-zero chord in this direction gives \(D_5>0\). Equal six jets give the same centered state, slope, quadratic coefficient, and sum of stationary mass term and offset. They therefore give identical signals and targets. [Pinned heat Theory, §29](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#29-fixed-mass-calibration-and-the-sharp-finer-noise-coefficient)
+
+For the Gaussian lower bound, prescribe the jets of a mass-zero direction so that its scaled contrast is the monic shifted Chebyshev polynomial \(C_5(2s-1)/512\), up to \(O(T)\) after dividing the response by \(T^5\). Its target change is \(\kappa+O(T)\). Dividing by that change gives a unit-target direction with response derivative bounded in absolute value by \(T^5(1/(512\kappa)+O(T))\). The directions are uniformly bounded, so both signs fit in a fixed interval \([-a_0,a_0]\) about a physical point with strict gain and temperature slack.
+
+At positive variance, conditional scores are martingale differences for arbitrary Borel ages and stopping, with a zero score after stopping. The selected action kernel is parameter-independent at the observed history. The pathwise cap gives information at most
+\[
+\frac{NT^{10}}{\sigma_T^2}\left((512\kappa)^{-2}+O(T)\right).
+\]
+Draw the scalar shift before the seed with density \(a_0^{-1}\cos^2(\pi\theta/(2a_0))\). Its prior information is \(\pi^2/a_0^2\). Clip the estimated shift to this interval for the lower bound, which decreases squared loss. For each positive \(T\) and finite cap, the finite product of conditional Gaussian likelihood ratios is differentiable in the shift. The bounded clipped estimate and the uniform score second-moment bound justify integration by parts. The prior vanishes at the endpoints and its score is orthogonal to the data score. Cauchy–Schwarz gives the inverse of the sum of the data-information bound and prior information. The prior term is negligible in the stated joint limit. This lower bound uses one label and therefore also applies when the label is unknown. [Pinned Calderón Theory, §12](https://github.com/the-omega-institute/trureturing-source-theories/blob/7fe76ac0ffa00f260e00d9964f6f761d6cb2eccc/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#12-gaussian-calibration-and-optimal-acquisition-on-disjoint-calder%C3%B3n-patches)
+
+For attainment, the rescaled six-jet feature matrix at the six shifted extrema is the Vandermonde matrix plus \(O(T)\). Solving the exact matrix gives weights \(T^{-5}(\kappa\omega_i+O(T))\), where \(\omega_i=1/\prod_{k\ne i}(s_i-s_k)\). Interpolation of \(C_5(2s-1)\) gives \(\sum_i|\omega_i|=512\) because its values at the nodes match the signs of the weights and its leading coefficient is \(512\). Set \(p_i=|\omega_i|/512\), take \(\lfloor Np_i\rfloor\) replicates at each node and distribute the at most five leftover queries. Each count is positive for sufficiently large \(N\), with \(n_i/N=p_i+O(N^{-1})\). This proves integer rounding under the exact cap. The exact weighted sample means are unbiased for both label conventions and have variance \(\sigma_T^2\sum_i w_i(T)^2/n_i\). Thus
+\[
+R_N^{\rm Gauss}(T)=\bigl((512\kappa)^2+o(1)\bigr)\frac{\sigma_T^2}{NT^{10}}.
+\]
+The upper estimator needs no clipping. At exactly zero variance, six exact readings recover the target for sufficiently small \(T>0\). Rounding the ages, edge coefficients or exact reconstruction weights at finite precision has no error bound in the proof.
+
+The missing horizon hypothesis is material. On a physical line \(p=m\mathbf1/4+\theta x\) with fixed gains, the target derivative is one while \(|b^\top e^{-tL_i}x|\le1\) for all \(t\ge0\). The same prior argument gives risk at least \((N/\sigma_T^2+\pi^2/a_0^2)^{-1}\). Taking \(\sigma_T=1\) and \(T,N\to\infty\) satisfies the two conditions printed in (6) but gives a lower bound of order \(1/N\), whereas (6) would give \(o(1/N)\).
+
+## Accepted scope
+
+Exact experiment equality holds at every horizon and cap, including whole-record access, for the two constructed metric graphs on the states \(E_i p\), under either label convention. The equality allows varying mass windows. The cited short-horizon deterministic limits and the Gaussian coefficient use fixed graph parameters, a fixed window \(0\le m_0\le H\) with \(H>0\), and fixed positive calibration widths. At \(\delta/T^5\to c<\infty\), the five-query limit is \(D_5\) and the whole-record limit is \(\min(D_5,512\kappa c)\). Six queries are necessary and sufficient below the stated crossover. The finite-time four-query cubic result retains the compact positive ratio interval and strict reserve of Theorem 27.1. These results use exact real-valued readings at ages in \([0,T]\), including age zero. The metric-graph claims and Gaussian coefficient are accepted as mathematical derivations from the pinned sources, with the two qualifications above.

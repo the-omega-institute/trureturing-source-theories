@@ -1,0 +1,16 @@
+## 26. Exact positive spectral lift to four degree-one tips
+
+Use the four-vertex graph sector of *Zero-net control and heat spectral inversion* §27. Thus $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, $\lambda=M/8$ and $a=\sqrt2\gamma$. The symmetric Laplacians $L_+$ and $L_-=UL_+U^\top$ kill constants and have strictly negative off-diagonals. Write $P=I-\mathbf1\mathbf1^\top/4$, $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$ and use the centered basis
+$\zeta=(3,-1,-1,-1)/\sqrt{12}$, $u_*=(0,1,-2,1)/\sqrt6$, $h_0=(0,-1,0,1)/\sqrt2$. The matrix and reflection are
+
+$$
+J=L_+|_{\mathbf1^\perp}=
+\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix},\qquad U=I-2u_*u_*^\top .
+$$
+
+The reflection fixes $\mathbf1,b,x$. [Four-vertex source §27](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#27-exact-four-age-minimax-recovery-with-mass-proportional-calibration)
+

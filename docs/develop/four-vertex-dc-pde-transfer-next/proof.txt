@@ -1,0 +1,167 @@
+# Exact metric-graph transfer of the mass-coupled four-vertex experiment
+
+There is a positive metric-graph realization of the entire four-vertex heat record. It uses a single degree-one temperature sensor, preserves the total heat and all three mass-dependent calibration bounds, and works for both graph labels. The realization is exact at a fixed choice of edge coefficients, for every observation horizon and every hard query cap.
+
+Consequently, the five-query minimax absolute risk still tends to \(D_5>0\) when \(\delta/T^5\to c<\infty\), while the whole-record risk tends to \(\min(D_5,512\kappa c)\), with \(\kappa>0\). Six queries are necessary and sufficient to attain that leading value when \(0\le c<D_5/(512\kappa)\). The target has an exact interpretation as polarized DC dissipation on the same graph. With fresh Gaussian sensor noise, the same construction also gives the sharp minimax mean-square coefficient \((512\kappa)^2\).
+
+## 1. Positive realization at degree-one terminals
+
+Use the two Laplacians \(L_+\) and \(L_-=UL_+U^\top\) of the four-vertex experiment. They are symmetric, kill \(\mathbf1\), and have strictly negative off-diagonal entries. The reflection \(U\) fixes \(\mathbf1\), \(b=e_0\), and \(x=(-3,0,1,2)/\sqrt{14}\). Write \(P=I-\mathbf1\mathbf1^\top/4\), and fix a common spectral bound \(\Lambda\) for the two Laplacians. All the constructions below use the same sufficiently small \(\tau>0\) for both labels. Its choice depends only on the two Laplacians. [Four-vertex source, §§27–29](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#27-exact-four-age-minimax-recovery-with-mass-proportional-calibration)
+
+Put \(d_*=1/\tau\), \(c_*=1/(2\tau)\), and define
+\[
+ h_\tau(\nu)=d_*(1-\cos z)+c_*\sin z\,\tan z,
+ \qquad z=\sqrt{\tau\nu}.
+\]
+For each label \(i\), let \(B_i=h_\tau(L_i)\) by symmetric matrix functional calculus. Uniformly on \(0\le\nu\le\Lambda\),
+\[
+ h_\tau(\nu)=\nu+O(\tau\nu^2),\qquad h_\tau(0)=0.
+\]
+Thus \(B_i\mathbf1=0\) and \(B_i\to L_i\) in operator norm. For small enough \(\tau\), all its off-diagonal entries are strictly negative and \((B_i)_{vv}<d_*\).
+
+For each label build the following metric graph. All intervals have length one.
+
+- Join each pair of core vertices \(v,w\) by an edge of conductivity \(-(B_i)_{vw}\).
+- At each core vertex \(v\), put a loop of conductivity \((d_*-(B_i)_{vv})/2\).
+- Attach one lead of conductivity \(c_*\) to each core vertex. Its free tip is the terminal \(v\).
+
+Every interval of conductivity \(c_e\) has heat-capacity density \(\tau c_e\). A loop can be subdivided into three edges without changing its length, coefficients, or diffusion. The four tips are exactly the degree-one vertices. The ordinary core edges have total conductivity \(\sum_v(B_i)_{vv}/2\), so the sum including the loops is \(2d_*\). Including the leads, the total heat capacity is \(\tau(2d_*+4c_*)=4\) for either label.
+
+The heat operator \(A_i\) is associated with the form
+\[
+ \mathfrak a_i(u,v)=\sum_e c_e\int_e u'_e v'_e
+\]
+on continuous edgewise \(H^1\) functions in \(L^2(\tau c_e\,dr)\). The form is dense and closed by the interval trace inequality and positivity of the finitely many coefficients. Integration by parts gives the operator \(-\tau^{-1}u''\) on the intervals, with weighted Kirchhoff balance at the vertices and zero flux at the tips.
+
+Take an eigenvector \(q\) of \(L_i\) of eigenvalue \(\nu>0\). Set the core temperatures to \(w_v=q_v\cos z\). On an ordinary edge or loop from \(v\) to \(w\), at coordinate \(r\in[0,1]\) extend them by
+\[
+ u(r)=\frac{w_v\sin((1-r)z)+w_w\sin(rz)}{\sin z}.
+\]
+On the lead from core vertex \(v\) to its tip, use \(u(r)=q_v\cos((1-r)z)\). Its tip value is \(q_v\) and its tip derivative is zero. Each function solves \(-\tau^{-1}u''=\nu u\). The sum of the weighted derivatives from a core vertex into its edges, loops, and lead is
+\[
+ \frac{z}{\sin z}\left(-B_iw+
+             [d_*(1-\cos z)+c_*\sin z\tan z]w\right)_v=0.
+\]
+The zero eigenvector extends as a constant. Extending linearly across the finite eigenspaces gives a map \(E_i\) with
+\[
+ A_i E_i=E_i L_i,\qquad
+ \operatorname{Tr}_{\rm tips}E_i=I,\qquad E_i\mathbf1=1.
+ \tag{1}
+\]
+
+The needed estimate is positivity of \(E_i\) on the **entire** finite nonnegative cone. On a core interval, the matrix multiplying the data at one endpoint is the function of \(\tau L_i\) given by
+\[
+ f_a(v)=a\cos\sqrt v\,
+          \frac{\operatorname{sinc}(a\sqrt v)}{\operatorname{sinc}(\sqrt v)},
+ \qquad 0\le a\le1.
+\]
+The two endpoint parameters are \(a=1-r\) and \(a=r\). The expression after removing the factor \(a\) is smooth at \(a=0,v=0\). Taylor’s theorem on a common compact rectangle gives, uniformly in \(a\),
+\[
+ f_a(\tau L_i)
+ =a\left[I-\frac{2+a^2}{6}\tau L_i+
+                    O_{\rm op}(\tau^2\Lambda^2)\right].
+ \tag{2}
+\]
+Let \(m_*=\min_{i,v\ne w}-(L_i)_{vw}>0\). For \(a>0\) every off-diagonal entry in the brackets is at least \(\tau m_*/3-C\tau^2\Lambda^2>0\), and every diagonal entry is positive for small \(\tau\). At \(a=0\) the matrix is zero. On a lead the matrix is \(\cos(u\sqrt{\tau L_i})\) with \(u=1-r\). Its expansion is \(I-\frac12u^2\tau L_i+O_{\rm op}(u^4\tau^2\Lambda^2)\), so the same argument applies uniformly down to \(u=0\). This proves positivity with one fixed \(\tau\) on the entire graph. In particular, temperatures with some \(p_v=0\) remain admissible initial data.
+
+Every positive-eigenvalue extension has integral zero against heat capacity, by testing its eigenvalue equation against the constant function. Since the total capacity is four, (1) therefore gives
+\[
+ \int_{\Gamma_i} E_i p\,d\mu_i=\mathbf1^\top p,\qquad
+ \operatorname{Tr}_{\rm tips}(e^{-tA_i}E_i p)=e^{-tL_i}p
+ \quad(t\ge0).
+ \tag{3}
+\]
+The heat mass is distributed on intervals. The semigroup identity holds at \(t=0\) as well, since the initial temperature is a finite sum of continuous eigenfunctions.
+
+## 2. The causal lower bound transfers with the original quantifiers
+
+On \(\Gamma_i\) use the physical initial temperatures \(E_i p\) for \(p\ge0\). Let \(m=\int E_i p\,d\mu_i\) and impose
+\[
+ m_0\le m\le H,\qquad
+ 0\le\alpha_0\le\epsilon_0 m,\quad
+ 0\le\alpha_1\le\epsilon_1 m,\quad
+ |\alpha_2|\le\rho m ,
+\]
+where \(0\le m_0\le H\), \(H>0\), and the three calibration widths are positive. The device reads the temperature at tip \(0\), adds \(\alpha_0+\alpha_1t+\alpha_2t^2\), and adds one Borel error curve \(e(t)\) with \(\|e\|_\infty\le\delta\). The label, initial temperature, calibration, and curve are chosen before the independent seed.
+
+By (3), each such record is exactly \(b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t)\). Conversely, \(E_i p\) is a physical state for every admissible finite input. For a fixed seed, the policies in the two experiments therefore have identical histories, including repeated ages and stopping. They also have identical losses for \(x^\top p\). This proves equality of the finite and metric-graph minimax risks for every \(T,\delta,N\), and for the whole record. The equality applies to fixed, wide, or \(T\)-dependent mass windows. The numerical limits below use the fixed-window assumptions of the source.
+
+For clarity, in common plus coordinates let \(\mathcal C\) be the union of the physical chord sets for the ordered label pairs, or the single chord set for a known label. In the minus polytope the native \(p\) is mapped to \(Up\), with its native positivity constraint retained. For a chord \(z=(d,D)\), define \(X(z)=x^\top d\) and let \(\ell_j(z)\) be the order-\(j\) Taylor coefficient of
+\[
+ G_z(t)=b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2.
+\]
+The named causal input is Theorem 28.2, with its fixed-mass extension in Theorem 29.1. It gives
+\[
+ R_N(T,\delta)\longrightarrow
+ D_N=\tfrac12\max\{X(z):z\in\mathcal C,\ \ell_j(z)=0\ (0\le j<N)\}
+ \quad\text{if }1\le N\le6,\quad \delta=o(T^{N-1}).
+ \tag{4}
+\]
+The lower bound uses two physical priors, obtained by contracting maximizing chord endpoints into the relative interiors of their own polytopes and adding a truncated Gaussian perturbation in mass-zero jet directions. A uniform divided-difference interpolation bound controls the shift between the priors on any queried list, including arbitrarily clustered lists. Conditional Gaussian regression and the relative entropy chain rule then give transcript total variation tending to zero uniformly over Borel policies. Both priors are chosen before the independent seed. Pushing them forward by \(E_i\) preserves their physical supports, target means, and transcript laws. This also covers a chord whose endpoints have different masses, since the perturbations preserve each endpoint’s own mass. [Causal lower bound and fixed-mass extension](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#282-causal-policies-with-a-hard-cap)
+
+In the first-five-jet kernel, \(X=\kappa\ell_5\). Theorem 29.1 gives \(\kappa>0\) on the whole specified graph sector. Six jets can be prescribed in a mass-zero direction, so a relative interior point gives a nonzero feasible chord in this kernel and \(D_5>0\). Equations (3)–(4) give the five-query lower bound even at zero error. The whole-record limit and its attainment at the six shifted Chebyshev extrema follow from Theorems 28.1 and 29.1. The same equality transfers the cubic-scale formulas, including the finite-time four-query result under the reserve in §27. [All-scale and quintic results](https://github.com/the-omega-institute/trureturing-source-theories/blob/c0a66ecbd9982d70f18c6fef43026de502e6e835/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md#29-fixed-mass-calibration-and-the-sharp-finer-noise-coefficient)
+
+## 3. DC dissipation on the same graph
+
+Let \(v_p\) be the steady solution on \(\Gamma_i\) with the balanced current \(Pp\) applied at the four tips. It exists up to an additive constant. Let \(w_x\) be the harmonic solution with tip temperatures \(x\). The weak equation for \(v_p\) gives
+\[
+ \mathfrak a_i(v_p,w_x)=(Pp)^\top x=x^\top p.
+ \tag{5}
+\]
+Equivalently, the target is one quarter of the difference between the steady dissipations of \(v_p+w_x\) and \(v_p-w_x\). Both are actual harmonic fields with balanced terminal currents. With those imposed currents held fixed, the equilibrium normalization by the graph’s total heat capacity multiplies this polarized energy by the common factor four. Thus (4) is also a minimax lower bound for a DC energy observable on the same diffusion used to acquire the data.
+
+There is also a fixed-current structural pair when the label is unknown. Write \(\zeta=(3,-1,-1,-1)/\sqrt{12}\) and \(u_*=(0,1,-2,1)/\sqrt6\), and apply the same current \(j=\zeta+u_*\) at the tips of either graph. Each lead incurs the voltage drop \(j_v/c_*\), the loops are constant at DC, and the core solves \(B_iw=j\). The dissipations are
+\[
+ \mathcal D_i(j)=j^\top(B_i^\dagger+c_*^{-1}I)j .
+\]
+Since \(B_-=UB_+U^\top\), their difference is \(4\zeta^\top B_+^\dagger u_*\). Its limit as \(\tau\downarrow0\) is strictly positive. In the source’s centered basis the \((1,2)\) entry of \(L_+|_{\mathbf1^\perp}^{-1}\) is \(\sqrt2\gamma(\lambda+\gamma/2)/\det(L_+|_{\mathbf1^\perp})>0\). Choose the fixed \(\tau\) small enough for strict separation as well as (2).
+
+For the two experiments take the same native state \(p=m\mathbf1/4+\varepsilon x\) at any admissible positive mass, with \(\varepsilon>0\) small, and the same admissible calibration and zero error. Since \(Up=p\) and \(Ub=b\), the entire raw leaf records agree for both labels. These two positive metric graphs have the same capacity and a strict DC dissipation gap for the same \(j\). Both alternatives are fixed before the seed. The permitted observations here are the time readings of the one raw leaf under the specified initial state.
+
+## 4. Sharp coefficient with fresh Gaussian readings
+
+Consider a separate measurement model on the same graph family. Each query adds an independent \(N(0,\sigma_T^2)\) innovation to the calibrated leaf temperature, including at repeated ages. There is no deterministic error curve in this model. Allow arbitrary Borel age choices, private randomization, and early stopping with a pathwise cap \(N\). For either label convention, in the joint limit \(T\downarrow0\), \(N\to\infty\), and \(0<\sigma_T^2/(NT^{10})\to0\), the minimax squared risk for (5) satisfies
+\[
+ \boxed{\displaystyle
+ R_N^{\rm Gauss}(T)
+  =\bigl((512\kappa)^2+o(1)\bigr)
+      \frac{\sigma_T^2}{NT^{10}}.}
+ \tag{6}
+\]
+
+To prove this, let \(\mathcal R\) be a fixed linear right inverse for the six jets that takes values in mass-zero directions. It exists because the centered port is cyclic, which makes the rows for degrees \(3,4,5\) independent on \(\mathbf1^\perp\), and the three calibration changes then set degrees \(0,1,2\). Let \(G_v\) denote the response to a parameter direction \(v\). The normalized functions
+\[
+ F_j(T,s)=T^{-j}G_{\mathcal R e_j}(Ts)
+             =s^j+O(T^{6-j}),\qquad 0\le s\le1,
+\]
+have uniform remainders by Taylor’s theorem. Identical six jets imply identical responses and targets. Also \(X\) is a linear combination of \(\ell_3,\ell_4,\ell_5\) with last coefficient \(\kappa\).
+
+For the lower bound write \(C_5(2s-1)/512=\sum_{j=0}^5 a_j s^j\) for the monic shifted Chebyshev polynomial. Set \(v_T=\mathcal R((T^{5-j}a_j)_{j=0}^5)\). Then
+\[
+ X(v_T)=\kappa+O(T),\qquad
+ \sup_{0\le s\le1}|G_{v_T}(Ts)|
+       \le T^5(1/512+O(T)).
+ \tag{7}
+\]
+Choose a relative interior base point \(z_*\) in one native physical polytope. The submodel \(z_*+q\,v_T/X(v_T)\), \(|q|\le a\), is physical for some \(a>0\) independent of small \(T\). This follows from boundedness of the directions, their zero mass, and strict calibration slack at \(z_*\). Its target shift is \(q\).
+
+The scalar conditional-score argument from the Calderón Gaussian design applies to this submodel. Given the past and the seed, the next selected age contributes Fisher information equal to the square of its conditional mean derivative divided by \(\sigma_T^2\). Scores are martingale differences, and a dummy action after stopping contributes zero. By (7) the transcript information is bounded by
+\[
+ I_T\le \frac{NT^{10}}{\sigma_T^2}
+                 \left(\frac1{(512\kappa)^2}+O(T)\right).
+\]
+Draw \(q\) before the seed with density \(a^{-1}\cos^2(\pi q/(2a))\) on \([-a,a]\). Integration by parts in \(q\), followed by Cauchy–Schwarz, bounds Bayes squared risk below by \((I_T+\pi^2/a^2)^{-1}\). The density vanishes at the endpoints, and clipping the estimator on this submodel justifies the integration with the finite Gaussian conditional scores. The scaling assumption makes the prior information negligible. This proves the lower coefficient in (6), also for the unknown-label problem, whose supremum includes the chosen label. [Selected Gaussian scores and scalar van Trees bound](https://github.com/the-omega-institute/trureturing-source-theories/blob/7fe76ac0ffa00f260e00d9964f6f761d6cb2eccc/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#12-gaussian-calibration-and-optimal-acquisition-on-disjoint-calder%C3%B3n-patches)
+
+For the upper bound use \(s_i=(1-\cos(i\pi/5))/2\), \(0\le i\le5\). The feature matrix \(F_j(T,s_i)\) is \(O(T)\) from the Vandermonde matrix. Inverting it gives exact linear weights for recovering the target from the six noiseless means. The weights have the form
+\[
+ w_i(T)=T^{-5}\bigl(\kappa\omega_i+O(T)\bigr),
+ \qquad
+ \omega_i=\frac{1}{\prod_{k\ne i}(s_i-s_k)} .
+\]
+The lower jet coefficients contribute \(O(T)\) after multiplication by \(T^5\). The alternating signs of \(\omega_i\) agree with \(C_5(2s_i-1)\), so \(\sum_i|\omega_i|=512\) by interpolation of that polynomial’s leading coefficient. Take fixed counts \(n_i\) with \(\sum_i n_i=N\) and \(n_i/N\to|\omega_i|/512\), and apply the weights to the six sample means. This estimator is unbiased throughout the physical family, since the weights use the common plus response and reflection preserves the target. Its variance is \(\sigma_T^2\sum_i w_i(T)^2/n_i\), which gives the upper coefficient in (6).
+
+## Inputs and contribution
+
+The spectral supplier is the equilateral interval solution and Kirchhoff reduction, as in Post’s *Equilateral quantum graphs and boundary triples*, arXiv:0712.1501v2, Theorem 5.7, and the weighted version in `boundary-pde-theory-20261201`. The construction here adjusts the core conductance matrix and adds the terminal leads so that the finite eigenvalues are exact diffusion eigenvalues. Estimate (2) supplies the additional positivity needed to transfer the full physical calibration polytope. The existing four-vertex theorem consumes this identity to give the bounded-error causal result. [Post, original v2](https://arxiv.org/pdf/0712.1501v2) · [Weighted interval construction](https://github.com/the-omega-institute/trureturing-source-theories/blob/663154457f73b17f77fffbc6dac1b58be0711377/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#L39-L43) · [Pinned four-vertex repository input](https://github.com/the-omega-institute/trureturing/blob/53063ab23f55f7fbfd8237bc3742aa01d4723fa8/D5/S3/Observer/Linear/FourVertexPortPulses.lean)
+
+The Gaussian supplier is the conditional-information argument in `calderon-gaussian-design-20261202`. Equation (7) provides the physical direction it needs, and the six-age estimator gives the matching constant. The original Calderón source, Daudé–Kamran–Nicoleau arXiv:1701.09056v2, concerns disjoint DtN blocks on smooth manifolds. The metric-graph result here concerns calibrated temperature observations of an initial-value diffusion on a cyclic graph. The versioned metric-graph and Calderón source comparisons used the archived primary-text excerpts. The claimed additions are the positive exact realization and its consequences for these two boundary experiments. [Calderón Gaussian input](https://github.com/the-omega-institute/trureturing-source-theories/blob/7fe76ac0ffa00f260e00d9964f6f761d6cb2eccc/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#12-gaussian-calibration-and-optimal-acquisition-on-disjoint-calder%C3%B3n-patches) · [Daudé–Kamran–Nicoleau, original v2](https://arxiv.org/pdf/1701.09056v2)
