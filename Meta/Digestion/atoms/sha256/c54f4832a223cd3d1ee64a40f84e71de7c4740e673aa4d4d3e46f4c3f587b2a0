@@ -1,0 +1,30 @@
+**定理 12.1（Fixed-schedule Gaussian minimax variance）。** For a fixed nonadaptive schedule with counts $N_e(B)$ and $k_eN_e(B)/B\to p_e$, put $I=\sum_e p_e\alpha_e\alpha_e^\top/(k_e\sigma_e^2)$. The local asymptotic minimax variance in that schedule is
+$$
+V(p,\ell)=
+\begin{cases}
+\ell^\top I^\dagger\ell &\text{if }\ell\in\operatorname{ran}I,\\
++\infty &\text{otherwise}.
+\end{cases}
+$$
+For an estimable target a linear estimator of the sample mean logs has exact centered Gaussian error and attains the limit. For $\ell\ne0$ the inverse variance is the information after fitting the nuisance scales. With $q=\ell/\|\ell\|^2$ and $Q$ having orthonormal columns spanning $\ker(\ell^\top|_X)$, it is
+$$
+\frac{1}{V(p,\ell)}
+=\min_{\substack{u\in X\\\ell^\top u=1}}u^\top Iu
+=q^\top Iq-q^\top IQ(Q^\top IQ)^\dagger Q^\top Iq .
+$$
+Here $1/(+\infty)=0$ and the pseudoinverses act on the indicated spaces.
+
+*Proof.* For $p_e>0$, write $\bar y_e$ for the sample mean. If $\ell=\sum_{p_e>0}v_e\alpha_e$, the estimator $\sum_e v_e\bar y_e$ is unbiased, with exact centered Gaussian error of variance $\sum_e \sigma_e^2v_e^2/N_e(B)$. Its budget-normalized variance tends to $\sum_e k_e\sigma_e^2v_e^2/p_e$. For $\ell\in\operatorname{ran}I$, set $v_e=p_e\alpha_e^\top I^\dagger\ell/(k_e\sigma_e^2)$ on these readings. These coefficients represent $\ell$ by $II^\dagger\ell=\ell$. In the limiting quadratic objective the cross term with any feasible coefficient difference vanishes because that difference represents zero. Substitution gives the minimum $\ell^\top I^\dagger\ell$.
+
+For a nonzero $\ell$ in $\operatorname{ran}I$, Cauchy–Schwarz gives $(\ell^\top u)^2\le (\ell^\top I^\dagger\ell)(u^\top Iu)$ and equality holds at $u=I^\dagger\ell/V(p,\ell)$. If $\ell$ is outside the range, a vector in $\ker I$ can be normalized to $\ell^\top u=1$ and yields zero information. With $u=q+Qz$, the linear term of the quadratic in $z$ belongs to $\operatorname{ran}(Q^\top IQ)$ because $Q$ maps $\ker(Q^\top IQ)$ into $\ker I$. Minimizing the quadratic therefore gives the displayed Schur complement.
+
+For the lower bound, fix any $u\in X$ with $\ell^\top u=1$ and restrict to $x=x_*+tu/\sqrt B$ for $|t|\le T$. These alternatives are in the risk set for $H\ge T\|u\|$. The scaled target shift is $t$. This scalar submodel also gives a bound for adaptive policies. Pad a stopped transcript with a null action to $\lfloor B/\min_e k_e\rfloor$ slots. Its likelihood factors into parameter-independent action kernels and the conditional Gaussian likelihoods of the acquired readings. An action kernel is held fixed at the observed history, including private randomization if it is revealed. A slot with selected $e$ has data score in $t$ with conditional mean zero and conditional second moment $(\alpha_e^\top u)^2/(B\sigma_e^2)$, given the past and that selection. A null slot contributes zero. The score sum $S_B$ has orthogonal increments by conditioning, so the information $J_B(t)=\mathbb E_t S_B^2$ is the expected sum of those second moments.
+
+On $[-T,T]$ take the density $\pi_T(t)=T^{-1}\cos^2(\pi t/(2T))$. Its boundary values are zero and its Fisher information is $\pi^2/T^2$. Clip the estimator $\widehat t$ of the scaled target shift to $[-T,T]$ for the lower bound. For fixed $B$, the conditional Gaussian likelihood ratios relative to $t=0$ differentiate in the finite transcript product. On the compact prior interval the score has uniformly bounded second moment, using the finite slot count and menu. Thus the likelihood derivative is integrable against the reference law and the prior, and integration by parts gives
+$$
+\mathbb E[(\widehat t-t)(S_B+\pi_T'/\pi_T)]=1 .
+$$
+The data score has mean zero given $t$, so it is orthogonal to the prior score. Cauchy–Schwarz bounds the worst scaled loss below by $(\mathbb E_{\pi_T}J_B(t)+\pi^2/T^2)^{-1}$. In a fixed schedule $J_B(t)=\sum_e N_e(B)(\alpha_e^\top u)^2/(B\sigma_e^2)\to u^\top Iu$. Choose a minimizing $u$ and send $T$ to infinity after $B$. This also proves the infinite value when distinguishing rows are read sublinearly and supply zero limiting information in that direction. The zero target has risk zero.
+
+On a balanced component of the positive-fraction block graph there is an ordinary electrical interpretation. For a levelled scalar component set $d_i=r^{\ell_G(i)}$ using the integer level function of Theorem 9.1. For a bipartite density component use $d_i=+1$ and $-1$ on opposite parts. With $x_i=d_i z_i$, the block mean is $a d_i(z_i-z_j)$ on $i\to j$. The information energy in $z$ is the graph energy with conductance $p_e(a d_i)^2/(k_e\sigma_e^2)$ on $e$. A positive-fraction point row is an edge to ground of conductance $p_e(4d_i)^2/(k_e\sigma_e^2)$, and exact pins hold the corresponding $z_i$ at ground. Minimizing this energy with $z_s-z_t=1$ gives the inverse effective resistance for an estimable contrast. The same rule covers an estimable voltage relative to ground. Each ungrounded balanced component has the constant $z$ kernel. An inconsistent scalar cycle or odd density cycle instead forces every log scale in the homogeneous kernel to vanish on its component by the propagation in Theorem 9.1. The information and nuisance formulas apply directly in the original coordinates on those components.
+

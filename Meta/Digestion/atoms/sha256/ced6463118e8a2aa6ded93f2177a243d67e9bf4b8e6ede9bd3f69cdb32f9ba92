@@ -1,0 +1,23 @@
+**定理 12.2（Optimal cost-weighted allocation with adaptive acquisition）。** With any allowed acquisition policy the local asymptotic minimax variance over the menu is
+$$
+V_*(\ell)=S(\ell)^2,\qquad
+S(\ell)=\min_{\sum_e v_e\alpha_e=\ell}\ \sum_e \sigma_e\sqrt{k_e}\,|v_e| .
+$$
+The value is infinite if the constraint is infeasible. For nonzero estimable $\ell$, some minimizing coefficients have linearly independent support, hence use at most $\dim X$ distinct readings. A nonadaptive schedule attains the bound with limiting fractions $p_e=\sigma_e\sqrt{k_e}|v_e|/S(\ell)$. Any prescribed finite set of other readings can also be acquired at vanishing budget fraction.
+
+*Proof.* Put $w_e=\sigma_e\sqrt{k_e}$. For feasible $\ell$ the minimum exists by compactness of objective sublevels on the coefficient space. Splitting each coefficient into its positive and negative parts gives the finite linear programming dual
+$$
+S(\ell)=\max_{\substack{h\in X\\|\alpha_e^\top h|\le w_e\ \forall e}}\ell^\top h .
+$$
+The maximum is attained since on the span of the rows the feasible set is compact, and if $\ell$ is in their span the objective depends only on the projection to it. For nonzero estimable $\ell$, take a maximizing $h$ and set $u=h/S(\ell)$. The scalar lower bound in Theorem 12.1 applies because $\ell^\top u=1$. On every transcript the sum of the conditional score second moments is at most
+$$
+\sum_{\mathrm{acquisitions}}\frac{(\alpha_e^\top u)^2}{B\sigma_e^2}
+\le\frac{\sum_{\mathrm{acquisitions}} k_e}{B\,S(\ell)^2}
+\le \frac{1}{S(\ell)^2}.
+$$
+The scalar lower bound with $T\to\infty$ proves $V_*(\ell)\ge S(\ell)^2$ uniformly over all policies. If $\ell$ is outside the row span, use a direction $u$ annihilated by every row with $\ell^\top u=1$. It gives $J_B(t)=0$ and an infinite local limit. Any two nearby fixed parameters differing by a kernel direction also give equal transcript laws, by conditional equality at every decision and reading. Their larger squared-error risk is at least one quarter of their squared target separation. The zero target again has risk zero.
+
+For attainment take a minimizing representation $v$ and use $\lfloor Bp_e/k_e\rfloor$ acquisitions on its support. The estimator’s variance times $B$ tends to $\sum_e w_e^2v_e^2/p_e=S(\ell)^2$. Subtracting a fixed cost from $B$ before rounding pays for any specified finite additional acquisitions. To get independent support, choose a minimizer with the fewest nonzero coefficients. A row dependence there would permit a nonzero feasible perturbation confined to the support. For sufficiently small steps in both directions all coefficient signs are fixed. Optimality forces the linear derivative of the objective along that segment to vanish. Move in a direction reaching a first zero coefficient. The objective stays constant and the support shrinks, which contradicts the choice.
+
+The same lower bounds and attainment apply at every relative interior $x_*$ on the fixed-volume branch. The invisible conformal freedom on the unmeasured boundary from Theorem 9.2 gives the same laws at fixed patch scales under either convention. Diffeomorphisms fixing the measured patches pointwise preserve their induced metrics. Kernel variation of $x$ describes additional ambiguity in those induced-metric scales.
+

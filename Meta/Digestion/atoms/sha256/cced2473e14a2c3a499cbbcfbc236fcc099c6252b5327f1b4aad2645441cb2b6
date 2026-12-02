@@ -1,0 +1,16 @@
+## 12. Gaussian calibration and optimal acquisition on disjoint Calderón patches
+
+Use the manifold, frequency and separated patch closures in Theorems 6.1 and 9.2. Set $a=n-2$, $b=n$, and $r=a/b$. Assume that both $\lambda$ and $-4\lambda/a$ lie outside the Dirichlet spectrum of $-\Delta_g$. The parameter is the vector of constant patch log scales $x_i=\log(c|_{U_i})$ for $\widehat g=c^4g$ in the semilinear conformal class of Theorem 6.1. Theorem 9.2 realizes a full open ball of these vectors around zero. Under $\lambda_1(-\Delta_g)>\max\{\lambda,-4\lambda/a,0\}$ it realizes the same local parameter space within a fixed-total-volume family. A point on $U_i$ where the induced metric is required to agree exactly with that of $g$ imposes $x_i=0$. Let $X$ be the resulting coordinate subspace and use the ball relative to $X$. All acquisition rows below are projected onto $X$.
+
+For each reading $e$ in a finite nonempty menu $E$, let $L_e$ be its known baseline full operator or tensor. For the scalar normal derivative block $i\to j$ use the common reference density $dS_g$ and the coefficient vector $\alpha_e=a\mathbf e_i-b\mathbf e_j$. For the flux-density block use the actual flux density and $\alpha_e=a(\mathbf e_i+\mathbf e_j)$. A noisy point reading of the induced metric on $U_i$ uses $\alpha_e=4\mathbf e_i$. By Theorem 6.1 the corresponding object is $e^{\alpha_e^\top x}L_e$. Indeed, the conjugation by $w=c^a$ multiplies the input by $w|_{U_i}$ and the scalar output by $c^{-n}|_{U_j}$ or the density output by $w|_{U_j}$. The input trace vanishes on the output patch, so the term involving its product with $\partial_{\nu_g}w$ vanishes there. This identity is on the full block in the fixed partial Sobolev spaces. Each block $L_e$ is nonzero by boundary unique continuation for a solution with a nonzero source bump. Each tensor $L_e$ is positive definite.
+
+A reading of $e$ costs $k_e>0$ and reports $Y=\exp(y)L_e$. Conditional on the past and the selected reading $e$, the next log multiplier is $y=\alpha_e^\top x+\sigma_e\xi$ with $\xi$ standard normal and $\sigma_e>0$ known. The selection and stopping kernels depend on the observed history and independent private randomness. The total cost is at most $B$ on every transcript. The error model specifies a positive operator ray with a known baseline and noise centered in logs. Since $y=\log(\|Y\|/\|L_e\|)$, reading the full object and reading $y$ give equivalent experiments under any such policy. Reciprocal density arrows have the same vector $\alpha_e$ and can be offered as separate readings with different costs or variances.
+
+Fix a relative interior point $x_*$. For the target $\theta(x)=\ell^\top x$, $\ell\in X$, define
+$$
+R(B,H)=\inf_{\widehat\theta,\;\mathrm{design}}
+\sup_{\substack{u\in X\\\|u\|\le H}}
+B\,\mathbb E_{x_*+u/\sqrt B}\!\left[(\widehat\theta-\theta(x_*+u/\sqrt B))^2\right].
+$$
+Both deterministic and randomized estimators are permitted. For each fixed $H$ the local alternatives are physical for sufficiently large $B$. The local asymptotic minimax variance is the common value of the two limits formed by taking the inner $\liminf$ or $\limsup$ as $B\to\infty$ and then sending $H\to\infty$.
+

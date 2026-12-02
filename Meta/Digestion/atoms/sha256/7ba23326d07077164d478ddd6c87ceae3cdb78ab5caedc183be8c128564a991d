@@ -1,0 +1,22 @@
+**定理 13.1（Exact variance for a single addition to a directed chain）。** In the scalar convention take $0\to1\to\cdots\to L$ with $L\ge1$, all $L+1$ scales unknown, and no point readings. One additional block is necessary and sufficient for exact identification of the patch scales. For any fixed unused arrow $e=i\to j$ between distinct patches, let $s=a r^i-b r^j$. The augmented menu has the following unique row representation of the target $x_0$:
+$$
+v_e=\frac1s,\qquad
+v_{t\to t+1}=\frac{1-(a r^i\mathbf 1_{i\le t}-b r^j\mathbf 1_{j\le t})/s}{a r^t},
+\qquad 0\le t<L .
+$$
+Its optimal budget-normalized variance is $(\sum_e \sigma_e\sqrt{k_e}|v_e|)^2$, with the sum over the augmented menu. Minimizing over all unused arrows optimizes a single fixed addition under the given costs and log variances.
+
+With unit costs and a common log standard deviation $\sigma$, adding the reverse $(k+1)\to k$ gives the variance
+$$
+V_k=\frac{\sigma^2}{4}\left(2r^{-k}-1\right)^2,\qquad 0\le k<L .
+$$
+The first reverse attains the optimum even over the full directed scalar menu, with repetitions and adaptive acquisition. It allocates limiting budget fractions $b/(a+b)$ to $1\to0$ and $a/(a+b)$ to $0\to1$. All remaining chain arrows can be read at vanishing budget fraction. The last reverse, also a one-block completion on the same patches, requires $(2r^{-(L-1)}-1)^2$ times the leading budget for the same local mean squared error at $x_0$. The ratio grows exponentially at fixed $n$ as $L$ grows. All statements hold on the fixed-volume branch under the hypothesis in §12.
+
+*Proof.* The chain rows have a one-dimensional kernel spanned by $d=(1,r,\ldots,r^L)$ since each homogeneous equation gives $x_{t+1}=r x_t$. The additional row paired with $d$ gives $s$. It vanishes only for $j=i+1$, an old arrow, because $0<r<1$. Thus every unused arrow completes a basis, while the original chain leaves $x_0$ free along $d$ in the physical ball. Pairing the representation of $\mathbf e_0$ with $d$ gives $v_e=1/s$. Pair $\mathbf e_0-\alpha_e/s$ with the first $t+1$ entries of $d$ extended by zeros. The interior chain terms cancel by $b r^{i+1}=a r^i$. The sole remaining term from the old chain is $a r^t v_{t\to t+1}$. This gives the displayed coefficients and Theorem 12.2 then gives the weighted variance.
+
+For the reverse at $k$, the two opposite rows on the pair $\{k,k+1\}$ represent $\mathbf e_k$ with coefficients $-a/(b^2-a^2)$ on the forward row and $-b/(b^2-a^2)$ on the reverse. Their absolute sum is $1/(b-a)$. If $m_i=a x_i-bx_{i+1}$ are the chain means, iterating the recurrence gives
+$$
+x_0=r^{-k}x_k+\sum_{i=0}^{k-1}\frac{m_i}{a r^i}.
+$$
+Thus the coefficient norm in the representation of $\mathbf e_0$ is $(r^{-k}-1)/(b-a)+r^{-k}/(b-a)=(2r^{-k}-1)/(b-a)$. Since $b-a=2$, squaring after multiplication by $\sigma$ gives $V_k$. On the full loopless scalar menu, $h=(\sigma/2)(1,\ldots,1)$ is dual feasible in Theorem 12.2 because every row pairs to $-\sigma$. It certifies $S(\mathbf e_0)\ge\sigma/2$. The first reverse attains equality and the magnitudes of its two coefficients give the stated fractions. The variance quotient gives the budget factor. At any prescribed $n$ and $\lambda$, a sufficiently small Euclidean ball has the required first eigenvalue and admits any prescribed finite number of separated patches. The local variance limit is taken for each fixed chain.
+
