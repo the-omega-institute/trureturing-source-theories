@@ -1,0 +1,16 @@
+**Theorem 42.1 (Measured occupation bound for the signed deficit).** Let $1\le r\le R<\infty$ be the cube-root warm and cold Gibbs odds. Use cold-first order $00,01,10,11$, with physical jumps $J_R=e\otimes I$ and $J_r=Z\otimes e$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. Let $\rho$ be any complex trace-one PSD two-mode density, $P$ its cold occupation pinch, and $0<q=\operatorname{Tr}P_{00}<1$ its cold empty occupation. Write $b=1-q$, $v=\|(\sqrt{\rho})_{01}\|_{\rm HS}^2$ for the off-diagonal cold block, and $I_q(v)$ for the mutual information of the binary table $\left(\begin{smallmatrix}q-v&v\\v&b-v\end{smallmatrix}\right)$. Use the normalized physical deficit of §41 at Wu's exact coefficient $\alpha=\alpha(R)=\alpha_3^\ast(3\log R)$, where $\alpha(t)=3(t^2-1)/(4(t^2+t+1)\log t)$ for $t>1$ and $\alpha(1)=1/2$. Put $\gamma_t=9/[4(1+t^3)]$, $F_R(q)=\log(1+R^{-3})+3q\log R$, and
+
+$$
+M_1=[q(q-v)(b-v)]^{1/3},\qquad M_2=[b(q-v)(b-v)]^{1/3}.
+$$
+
+With the actual conditional deficit $C_r(P)$ and signed warm gain $J_r^{\rm gain}$ of §41 (2), one has
+
+$$
+\Delta(\rho)\ge
+\gamma_R[R^3q+b-R^2 M_1-R M_2]-\alpha F_R(q)+\alpha I_q(v)
++C_r(P)+J_r^{\rm gain}. \qquad (42.1)
+$$
+
+The right side dominates the first signed right side of §41 (7). Replacing $I_q(v)$ by $2(v-qb)^2/(qb)$ also gives a lower bound in (42.1).
+

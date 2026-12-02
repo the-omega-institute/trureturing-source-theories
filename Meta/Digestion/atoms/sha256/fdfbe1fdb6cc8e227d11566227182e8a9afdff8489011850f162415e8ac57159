@@ -1,0 +1,11 @@
+### 42.4. Source and remaining occupation window
+
+The primary normalization and coefficient are from Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, (2.1), (2.4), Theorem 3.1, (3.20)–(3.27), and (3.54)–(3.55). The audited v1 source archive SHA-256 is `c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0`. The author proof was independently audited on 2 December 2026. The corrected companion incorporates the audit's exact comparisons and leaves the audit itself byte-identical. [Wu v1][wu42-wu] · [Corrected proof](../../wu-interior-low-warm-occupation-20261202/proof.txt) · [Independent audit](../../wu-interior-low-warm-occupation-20261202/audit.txt)
+
+In the bracket $2\le r\le4$, $R\ge16$, the newly covered full occupation fibers relative to Theorems 40.1 and 41.1 are $1/5\le q<7/20$ and $0\le w<1/5$. Combining the uniform occupation cuts leaves the necessary window $9/(50R^3)<q<1/5$ and $0\le w<1/5$ for a possible violation. At $(r,R)=(2,16)$ the window is $9/204800<q<1/5$ and $1/32<w<1/5$. The §40.4 lower threshold here exceeds $1/23000$ from §39 by $11/23552000$. Any negative state must have negative right side in (42.1) and survive the applicable prior statewise signed, ray, matched, rank-one, marginal and spectral tests. The unrestricted two-mode inequality remains open. [Theory #194 and §39][wu42-39] · [Theory #202 and §40][wu42-40] · [Theory #206 and §41][wu42-41]
+
+[wu42-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu42-39]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2b45645e96503a2d410bb344a002299d3464c7c3/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md
+[wu42-40]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2f04aebdd633f4f84484057b2577535e31a973ad/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+[wu42-41]: https://github.com/the-omega-institute/trureturing-source-theories/blob/16ce4982cb046a7366732a51a814ba6409bfecea/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#41-interior-occupation-sector-for-wus-two-mode-cubic-car-inequality
+
