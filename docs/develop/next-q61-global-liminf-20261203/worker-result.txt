@@ -1,0 +1,19 @@
+Proved the exact global liminf:
+
+\[
+\liminf_{e\to0^+,\,e\in\mathbb Q(\sqrt2)}
+\frac{\rho(e)}{e^2}
+=
+\frac{10-7\sqrt2}{4}
+=
+\frac{2-\sqrt2}{4}(3-2\sqrt2).
+\]
+
+The same holds over all real \(e>0\). The proof includes the uniform lower bound, exact three-reset/Farey argument, marker paths, endpoint ties, physical durations, and free-endpoint initialization.
+
+Files saved:
+
+- [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-global-liminf-20261203/proof.txt)
+- [worker-result.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-global-liminf-20261203/worker-result.txt)
+
+Exact replays passed for \(n=2,3,4\), including 62,576 return-arc checks and 8,664 literal matrix updates. No Lean, repository edits, workers, or external posts were used.

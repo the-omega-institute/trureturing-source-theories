@@ -1,0 +1,744 @@
+INDEPENDENT FINAL REFEREE: GLOBAL PELL UPPER ENVELOPE
+3 December 2026
+
+Target:
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+  next-q61-global-pell-envelope-20261203/proof.txt
+
+VERDICT AND EXACT STATEMENT
+
+Endorse the target's global bound and limsup. Both added bridge cycles
+are executable in the original physical game, with exactly the stated
+losses and physical durations. The cutoff proofs apply to all indices,
+and the three parameter intervals cover every sufficiently small REAL
+e, not merely the chosen Pell sequence. No substantive mathematical
+correction is required. At e=sqrt(2)*delta_n only the third construction
+is needed; the second construction and the approved lower-bound sector
+retain their stated strict upper and lower endpoints respectively.
+
+Put
+
+  t=sqrt(2), a=t-1, b=1-t/2, L=t/2=a+b,
+  h=t/4, lambda=a/8, c_-=(2-t)/4, c_+=(2+t)/4,
+  tau=a^2=3-2t, rho(e)=lambda-V(e).
+
+Here V(e) is the original free-endpoint offline maximin rate of the
+literal primitive graph game specified below. For every real parameter
+
+  0<e<=a^3=5t-7,
+
+one has the exact uniform inequality
+
+  0<rho(e)<=c_- e^2/(1-e^2/a^2).                         (U)
+
+In particular,
+
+  limsup_{e->0+, e in Q(t)} rho(e)/e^2=c_-=(2-t)/4.        (T)
+
+The same equality holds with e ranging over all positive reals.
+An explicit attaining sequence is
+
+  e_n=(t+1/n)L tau^n, n>=2.                              (S)
+
+This is a sharp asymptotic coefficient for a uniform upper bound.
+Neither (U) nor the three competing cycle bounds are asserted to be
+pointwise equalities for V(e). The global liminf is not determined.
+This fixed one-parameter family does not resolve unrestricted
+Meyerovitch-Young Question 6.1 or 6.2.
+
+This is a complete ordinary mathematical proof and independent exact
+arithmetic referee check. It is not a new Lean/kernel acceptance claim.
+
+1. INPUTS, ATTRIBUTION, AND THE UNCHANGED ORIGINAL LIBRARY PIN
+
+The target's new contributions are its two bridge cycles and their
+whole-annulus envelope. The all-cycle lower estimate is the already
+approved all-n argument, independently re-derived in Section 8 below.
+The predecessor inputs read for this audit are:
+
+  [A] ../next-q61-positive-clipping-family-audit-20261203/proof.txt
+      Sections 1-4 and 8, including the all-n Farey/Pell proof.
+  [B] ../next-q61-pell-and-bit-complexity-referee-20261203/proof.txt
+      Sections 1-3, independently approving that proof.
+  [C] ../next-q61-perturbed-exact-anchor-20261203/
+          positive-clipping-parameter-family.txt
+      Sections 1-3, the physical reset reduction for every positive e.
+  [D] ../next-q61-perturbed-exact-anchor-20261203/proof.txt
+      The actual matrices, clipping losses and endpoint conventions.
+
+SHA-256 identities of the supplied inputs, read in this run:
+
+  target proof.txt:
+    18ae39ebffbaa2cd7cd3ebacc36e2d3077cd2725241161fe2de545aa8fc3433e
+  [A]:
+    0162cc8b590d6a23c87e304b7175973fdfb20b402707e41bf656fa5530361ec9
+  [B]:
+    f54168491642794a8ba8a09b5958b0f0b82972e83b38425b15a1ae665a178a87
+  [C]:
+    f6c69ff5fc95fa74b42d26a4a02d70c930d2fa5447618fb76ab36802cd711984
+  [D]:
+    c8de81239d7a0d88804e7332c47b48c46bd33a6f05c9546a7a55df26f172ed16
+
+Every trureturing source read in THIS audit used exactly
+
+  a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388
+
+in the existing shared /Users/macstudio/omega/trureturing repository,
+whose common Git directory is /Users/macstudio/omega/trureturing/.git.
+Reads used git show at that explicit commit, GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No HEAD substitution, historical-pin substitution,
+checkout, pull, fetch, build, repository edit or worktree was used.
+The older pin recorded inside predecessor documents was not adopted.
+
+At the originally pinned revision I opened the following declarations:
+
+  D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean
+    Legal, line 51; matrixMinimum_spec, 650;
+    finite_horizon_reduction, 925.
+  D5/S3/Combinatorics/Graph/Walks/Q61EndpointEnvelope.lean
+    endpointScores_eq_envelope, 134; pareto_prune, 451.
+  D5/S3/Combinatorics/Graph/Walks/Q61CriticalPotential.lean
+    step_gain, 69; virtual_start_error, 178.
+  D5/S3/Combinatorics/Graph/Pressure/MeyerovitchYoungQ61FrequencyGap.lean
+    matrixMinimum_eq_centered, 207; frequency_threshold_gap, 772.
+
+These confirm the relevant distinctions: legal walks have free ends;
+Bob minimizes over complete physical walks; finite-horizon reduction
+has explicit boundary corrections; phase gains include real clipping
+penalties; and translation frequencies do not themselves prove physical
+execution. The endpoint-envelope module has a different three-coordinate
+carrier and is not identified with the present two-score phase system.
+None of these library statements is claimed to prove the new global
+Pell envelope. The proof below supplies that mathematical inference.
+
+The pinned CLAUDE.md and formal-thinking-and-answer skill were consulted
+for evidence and claim fidelity. The user's explicit no-Lean, no-extra-
+workers, no-repository-writes scope governs this symbolic referee task.
+No fresh formalization or external publication is claimed or required
+for the verdict given here.
+
+2. THE LITERAL PHYSICAL GAME AND ITS OFFLINE BOB MINIMUM
+
+For any 0<e<b set u=a+e and
+
+  k_A=0, k_B=1/7, k_C=-1/11.
+
+Alice has vertices A,B,C and exactly these unit-duration edges:
+
+  edge  source target    d       g                       [l,U]
+  p1      A      B       a       lambda+h*a+1/7           [0,1]
+  p2      B      A       0       lambda-1/7               [u,L]
+  q1      A      C      -b       lambda-h*b-1/11          [0,1]
+  q2      C      A       0       lambda+1/11              [0,a]
+  r       A      A       0       lambda-1                 [0,0].
+
+Bob has both vertices 0,1 and all four directed ordered-pair edges.
+For each Alice edge use the literal matrix
+
+  M=[[g+d/2,          g+d/2+1/2-l],
+     [g-d/2+U-1/2,   g-d/2        ]],                    (2.1)
+
+with Bob sources indexing rows and destinations indexing columns.
+In particular only M_p2[0,1] changes with e, by subtraction of e.
+For field inputs all payoffs are in Q(t). Alice's adjacency matrix is
+[[1,1,1],[1,0,0],[1,0,0]], with square
+[[3,1,1],[1,1,1],[1,1,1]]. Bob's adjacency matrix is already positive.
+Both actual graphs therefore remain primitive throughout 0<e<b.
+
+For a fixed legal Alice word, the exact offline Bob recurrence is
+
+  v'_j=min_i(v_i+M_ij), v_initial=(0,0),
+  B(word)=min_j v_final,j.                               (2.2)
+
+Induction on the complete word, splitting at its last physical edge,
+proves (2.2). Both Bob endpoints are free. This recurrence imposes no
+online-response restriction on Bob.
+
+Write z=v_0-v_1+1/2 and m=(v_0+v_1)/2. For y=z+d the two columns give
+
+  v'_0=m+g-1/4+y/2-(y-U)_+,
+  v'_1=m+g+1/4-y/2-(l-y)_+.
+
+Since l<=U at most one positive part is nonzero, so
+
+  z'=clip_[l,U](z+d), R=z+d-z', m'=m+g-|R|/2.
+
+Set ell=|R|/2-hR+1_{edge=r}. Then ell>=0, and direct substitution
+of the five g's shows
+
+  m'-m=lambda+h(z'-z)+k_target-k_source-ell.
+
+Every genuine initial condition, at any of A,B,C, has z=1/2,m=0.
+Every physical output phase lies in [0,1]. Thus for N physical edges
+
+  B(word)=N lambda-C(word)+k_end-k_start
+            +h(z_final-1/2)-|z_final-1/2|/2,              (2.3)
+
+where C is the sum of the executed physical losses. The last terms
+are uniformly bounded: |k_end-k_start|<=18/77 and the phase term has
+absolute value at most c_+/2. In particular they vanish after division
+by N. This keeps the real initialization and terminal Bob minimum.
+
+3. MACROS, PHYSICAL DURATIONS, AND EVERY CLIPPING ENDPOINT
+
+At visits to A put P=p1 p2 and Q=q1 q2. The phase x belongs to [0,L],
+including the initial x=1/2. Literal composition of the physical edges
+in (2.1)-(2.2) gives
+
+  P(x)=clip_[a+e,L](x+a), physical duration 2,
+    ell_P(x)=c_+(e-x), x<e;
+             0,       e<=x<=b;
+             c_-(x-b),x>b;
+
+  Q(x)=max(0,x-b), physical duration 2,
+    ell_Q(x)=c_+(b-x)_+;
+
+  r(x)=0, physical duration 1,
+    ell_r(x)=1+c_-x.                                    (3.1)
+
+For P with upper clipping, any p1 overshoot above 1 and p2 overshoot
+above L are both nonnegative, and sum to x+a-L=x-b. Thus their total
+physical loss really is c_-(x-b), even when both physical edges clip.
+For low P, p1 does not clip and p2 has residual x-e<0. For Q only
+the lower q1 clip can contribute; q2 is uncut on the resulting range.
+These observations prove the losses as well as the final phase maps.
+
+The endpoint rules are closed and one-sided exactly as follows:
+
+  x=e: P is uncut, has zero loss, and lands at u=a+e.
+  x=b: P and Q both have zero loss, landing at L and 0 respectively.
+  x=0: P costs c_+e, while Q costs c_+b.
+  x=L: Q is uncut and lands at a; P costs c_-a and stays at L.
+  x=1-a: p1 reaches 1 exactly, so its own loss is zero; upper p2
+         contributes the remaining upper P loss.
+
+In particular 0 and L are DISTINCT physical phases. They agree only
+after projection to the circle of circumference L. Every strictly
+clipped P or Q and every r ends in the reset set {0,L,u}. Every
+zero-loss P or Q projects to rotation by a modulo L. There is no
+zero-loss macro in the half-open hole [0,e), while x=e is admissible.
+
+4. WHY THE CYCLE REDUCTION COVERS ALL REAL PARAMETERS AND ALL WORDS
+
+For completeness, finiteness of the reset construction is justified,
+not inferred from the number of affine pieces. Put omega=a/L=2-t.
+For q>=1 and p nearest to q omega, the nonzero integer
+
+  (p-2q)^2-2q^2
+
+has magnitude at least 1. Factoring it and using |p-q omega|<=1/2 gives
+
+  ||q omega||>=1/(2tq+1/2)>=1/(4q).                       (4.1)
+
+Dirichlet pigeonholing with integer H>=2 gives a rational p/q,
+1<=q<=H, with |q omega-p|<=1/H. After reducing the fraction, the
+new denominator q' is still at most H, and the new error is at most
+1/H<=1/2. Applying (4.1) gives q'>=H/4. Also
+
+  |omega-p'/q'|<=1/(H q').
+
+The first q' orbit points are within 1/H of a permutation of the
+uniform q'-grid. Their cover radius is at most
+
+  1/H+1/(2q')<=3/H,
+
+uniformly after any initial shift. Take H=ceil(24L/e). In physical
+units an incoming ideal phase, with index less than H, then belongs
+to [3e/8,5e/8]. It is strictly inside [0,e). A continuing zero-loss
+chain must therefore stop at a hole or reach a reset sooner. The
+circle argument remains valid at a b tie because both choices project
+to the same point; physically both exits enter reset origins.
+
+Follow zero chains from 0,L,u and the actual A start 1/2, stopping at
+reset origins, the hole, or b and retaining both b exits. Keep every
+other macro exit at each retained phase. All other exits are resets,
+so this constructs a finite invariant graph containing every A phase
+of every legal physical word. From B the compulsory p2 sends the
+true starting phase to max(1/2,u), which is 1/2 or u. From C the
+compulsory q2 sends it to a, the zero Q successor of L. Thus no actual
+Alice start is omitted.
+
+All reset origins are reachable from the genuine A start: P sends
+1/2 to L, r sends it to 0, and rP sends it to u. From B or C one
+may first take the compulsory edge and then P to L; its incoming
+phase exceeds b. In particular every L-based cycle below has the
+literal physical prelude P from v=(0,0).
+
+A phase cycle with no reset has only zero-loss rotation arcs. A cycle
+of J>0 such arcs would force J omega to be an integer, impossible.
+Consequently every phase cycle meets a reset and lies in the closure
+of the three reset origins. All cycles have positive loss.
+
+Give arcs their ACTUAL durations 2,2,1. Let r_* be the minimum of
+loss/physical-duration over reachable simple cycles. This is a minimum
+of a finite, nonempty family and is strictly positive. Removal of
+cycles from a long path leaves a bounded simple remainder, so its
+loss is at least r_* times its duration minus a constant. A physical
+word starting at B or C has one initial compulsory edge; a word ending
+halfway through P or Q has one unfinished last edge. Removing these
+at most two edges discards nonnegative losses and changes the duration
+by a bounded amount. Formula (2.3) therefore bounds every physical
+word's payoff rate above by lambda-r_*.
+
+Conversely, follow a legal prelude to a minimizing phase cycle and
+repeat its actual word. Return of the phase and Alice vertex makes
+both Bob score coordinates increase by the same amount
+
+  T lambda-C
+
+over each period of physical duration T and loss C. Prefixes of this
+one infinite legal continuation give the same limiting rate at every
+physical horizon, including odd horizons. Hence the true limit exists
+and
+
+  rho(e)=lambda-V(e)=r_*
+        =min_C loss(C)/physical_duration(C)>0.             (4.2)
+
+This is a finite mathematical reduction for each real 0<e<b. It does
+not promise an algorithm for arbitrary unrepresented real inputs.
+Any single reachable executed cycle supplies an upper bound on rho;
+all competing simple cycles must be bounded for a lower bound.
+
+5. INDEPENDENT ALL-n PELL IDENTITIES AND THREE EXACT CUTOFFS
+
+Write eta=a=t-1, beta=t+1=1/eta, kappa=2-t=1-eta, S=2+t.
+Useful exact identities are
+
+  S tau=kappa, kappa^2=2tau, S kappa=2, kappa L=a,
+  c_-=kappa/4, c_++c_-=1, c_+/c_-=beta^2,
+  c_++c_-eta=t-1/2.                                    (5.1)
+
+Define integer sequences
+
+  q_0=0, q_1=2, q_{n+1}=6q_n-q_{n-1},
+  p_0=-1,p_1=1, p_{n+1}=6p_n-p_{n-1}.
+
+For n>=2 set
+
+  q=q_n, p=p_n, m=(q_{n+1}-q_n)/2,
+  k=(p_{n+1}-p_n)/2, delta=L tau^n, d=eta delta,
+  R_0=m/q, N=q+m.
+
+The parities of q_n,p_n make m,k integers. Solving the recurrence,
+or checking the initial values and recurrence for the expressions,
+yields
+
+  q=(tau^(-n)-tau^n)/(2t), q a-pL=delta,
+  kL-ma=d, qk-pm=1,
+  q delta=(1-tau^(2n))/4,
+  L=qd+m delta,
+  R_0+eta=2t/(1-tau^(2n)), beta<R_0<=5/2,
+  N delta=S(1-tau^(2n+1))/4.                            (5.2)
+
+For clarity, q_n p_{n+1}-p_n q_{n+1}=2 is recurrence-invariant and
+gives the determinant. Subtracting the two positive-error identities
+gives d=(delta_n-delta_{n+1})/2=eta delta. The determinant gives
+L=qd+m delta. The expression for R_0 is decreasing in n and has
+R_0=5/2 at n=1, proving its bound. Finally
+
+  N delta=L+kappa q delta
+          =(S-kappa tau^(2n))/4
+          =S(1-tau^(2n+1))/4.
+
+For i>0 let r_i be the representative of ia modulo L in (0,L).
+It is never 0, because a/L is irrational. The exact one-sided minima
+needed for ALL intermediate phases are
+
+  min_{1<=i<q} r_i=S delta, attained at i=3q-m;            (5.3)
+  min_{1<=i<q+m} r_i=delta, attained at i=q;               (5.4)
+  min_{1<=i<m} (L-r_i)=t delta, attained at i=m-q.         (5.5)
+
+Here is a proof of all three, including their strict index cutoffs.
+Unimodularity gives, for all integers i,j, unique integers A,B with
+
+  (i,j)=A(q,p)+B(m,k), A=ki-mj, B=qj-pi.
+
+With v=(ia-jL)/delta, one has
+
+  i/q=A+B R_0, v=A-eta B,
+  B=(i/q-v)/(R_0+eta).                                  (5.6)
+
+For (5.3), take j=floor(ia/L) and suppose 0<i<q, 0<v<S.
+Since R_0+eta>2t, formula (5.6) forces -2<B<1, so B=-1 or 0.
+B=0 makes i/q an integer in (0,1), impossible. B=-1 makes
+R_0<A<R_0+1; since 2<R_0<=5/2, A=3. Then v=3+eta=S,
+contradicting the strict inequality. At i=3q-m, the signed residue
+is 3delta+d=S delta. The ratio bound gives 0<3q-m<q.
+Also S delta<=S delta_2=a^3<L, so this is the actual residue.
+
+For (5.4), suppose 0<i<q+m and 0<v<1. Then
+
+  -1<B<(1+R_0)/(R_0+eta)<2.
+
+The final strict comparison follows from 1<R_0+2eta. Thus B=0 or 1.
+For B=0, v=A cannot lie in (0,1). For B=1, eta<A<1+eta,
+so A=1, implying i=q+m, the excluded endpoint. Equality delta
+is attained at i=q, which is strictly below q+m. This proves (5.4).
+In particular it does NOT claim the same minimum with i=q+m included:
+that next residue is kappa delta<delta.
+
+For (5.5), take j=ceil(ia/L) and suppose 0<i<m and -t<v<0.
+Then
+
+  0<B<(R_0+t)/(R_0+eta)<2.
+
+The final comparison follows from t<R_0+2eta. Hence B=1, and
+eta-t=-1<A<eta<1 forces A=0, implying i=m, excluded. Equality
+v=-t occurs for (i,j)=(m,k)-(q,p); its signed error is
+-d-delta=-t delta. Since 0<m-q<m and 0<t delta<L, this is
+the negative residue and proves (5.5). The strict cutoff i<m is
+essential: at i=m the distance below L is only d=eta delta.
+
+These are exact integer-basis arguments for every n>=2. No finite
+numerical table or presumed pattern is used to establish them.
+
+6. BOTH NEW BRIDGE CYCLES AND THE EXISTING UPPER CYCLE
+
+Fix n>=2 and the FULL closed annulus
+
+  kappa delta<=e<=S delta.                              (6.1)
+
+Its parameters lie in (0,b), since S delta<=a^3<b. All cycles start
+and end at the physical phase L at A. Each has the actual prelude P
+from v=(0,0), and every macro expands as the legal physical word
+p1 p2 or q1 q2. A zero rotation means P at e<=x<=b and Q at x>b;
+at L it means Q. No unshifted r_i equals b, since that would make
+(i+1)a/L an integer.
+
+Cycle I: kappa delta<=e<=delta, BOTH endpoints included.
+
+Run N-1=q+m-1 zero rotations from L, then choose upper P for macro N.
+Every positive-index phase before that final macro is an r_i with
+1<=i<N. By (5.4), all are at least delta>=e. Thus every prescribed
+zero P is legal, including equality x=e at e=delta. From
+
+  Na-(p+k)L=delta-d=kappa delta
+
+we get r_N=kappa delta. Since 0<r_N<a, its predecessor is
+
+  r_{N-1}=b+kappa delta in (b,L).
+
+The final P returns to L with exactly the positive residual
+kappa delta. There are no other losses. Therefore
+
+  physical duration=2N,
+  total loss=c_-kappa delta,
+  rho(e)<=c_-kappa delta/(2N).                           (6.2)
+
+This cycle may pass through u at a zero-cost endpoint; a reset-origin
+visit does not prohibit continuing a legal cycle. At e=delta the
+closed lower guard is necessary and is satisfied.
+
+Cycle II: delta<=e<t delta, lower endpoint INCLUDED, upper EXCLUDED.
+
+Run q zero rotations from L. The earlier phases are bounded below
+by S delta>e using (5.3). After the q-th rotation the phase is delta.
+Choose P there. For e>delta it is a low clip with loss c_+(e-delta);
+for e=delta it is uncut with loss zero. In both cases it reaches
+u=a+e. This first leg has q+1 macros.
+
+For the continuation from u, write
+
+  y_i=e+r_i, 1<=i<m.
+
+By (5.5), e+r_i<=e+L-t delta<L. Also e+r_i>e. The first such
+phase is y_1=e+a=u, and these are the actual successive circle
+representatives without an overflow above L. They follow zero
+rotations: a b tie before the last phase would give the next y_i=L,
+contradicting the strict inequality. Thus m-2 further zero rotations
+from u are legal, ending at y_{m-1}. Since r_m=L-d and d<b,
+its predecessor is r_{m-1}=b-d; consequently
+
+  y_{m-1}=b+e-d in (b,L).
+
+It is above b because e>=delta>d; it is below L by (5.5).
+Choose upper P there, returning to L with loss c_-(e-d).
+This continuation has m-1 macros. Hence
+
+  physical duration=2[(q+1)+(m-1)]=2N,
+  total loss=c_+(e-delta)+c_-(e-d)
+            =e-(t-1/2)delta,
+  rho(e)<=[e-(t-1/2)delta]/(2N).                         (6.3)
+
+At e=delta, (6.3) agrees exactly with (6.2). There is no negative
+or missing loss at this join. At e=t delta the shifted representatives
+satisfy y_{m-q}=L and y_{m-q-1}=b. Choosing Q at that tie reaches the
+physical phase 0; P instead reaches L. Thus the strict no-endpoint
+argument just used does not apply at that parameter. The construction
+is intentionally restricted to e<t delta. No conclusion at equality
+is needed from it, and 0 is never silently substituted for L.
+
+Cycle III: t delta<=e<=S delta, BOTH endpoints included.
+
+Run q-1 zero rotations from L, then choose upper P for macro q.
+Cutoff (5.3) makes every earlier incoming phase at least S delta>=e.
+Since qa-pL=delta and delta<a, the final incoming phase is
+
+  r_{q-1}=b+delta in (b,L).
+
+The final P returns to L with loss c_-delta. Thus
+
+  physical duration=2q,
+  total loss=c_-delta,
+  rho(e)<=c_-delta/(2q).                                (6.4)
+
+At e=S delta an intermediate x=e is a legal, zero-loss P endpoint.
+At e=t delta this cycle is legal and directly covers the endpoint
+excluded from Cycle II. A cycle need not be simple to supply any of
+these upper bounds. Their proof uses physical losses and durations,
+not just rotation displacements or balanced frequencies.
+
+7. THE WHOLE-ANNULUS ENVELOPE AND EVERY SMALL REAL e
+
+Write e=s delta. Substituting (5.1)-(5.2) into (6.2)-(6.4) gives
+
+  rho(e)/e^2 <= 2c_-tau/[(1-tau^(2n+1))s^2],
+                                  kappa<=s<=1;
+  rho(e)/e^2 <= kappa(s-t+1/2)/[(1-tau^(2n+1))s^2],
+                                  1<=s<t;
+  rho(e)/e^2 <= 2c_-/[(1-tau^(2n))s^2],
+                                  t<=s<=S.              (7.1)
+
+In the first interval s^2>=kappa^2=2tau, so its right side is at most
+c_-/(1-tau^(2n+1)). In the middle interval c_-=kappa/4 and
+
+  s^2-4s+4t-2=(t-s)(4-t-s)>=0, 1<=s<=t.
+
+The second factor is positive because t+s<=2t<4. This proves
+kappa(s-t+1/2)/s^2<=c_- throughout that REAL interval. In the last
+interval s^2>=t^2=2, giving c_-/(1-tau^(2n)). Since 0<tau<1,
+all three bounds imply
+
+  rho(e)/e^2<=c_-/(1-tau^(2n))
+  whenever kappa delta_n<=e<=S delta_n, n>=2.             (7.2)
+
+This has not restricted e to Q(t). Every inequality so far applies
+to all real parameters in its interval.
+
+The annuli abut with exact shared endpoints:
+
+  S delta_{n+1}=S tau delta_n=kappa delta_n,
+  S delta_2=S L tau^2=a^3.
+
+Their union over n>=2 is therefore precisely (0,a^3]. Given any
+real e in this interval, select an annulus containing it. At a shared
+endpoint either allowed construction suffices. Moreover,
+
+  e>=kappa L tau^n=a tau^n
+  implies tau^(2n)<=e^2/a^2.
+
+Since 0<e<=a^3<a, both denominators below are positive, and
+
+  rho(e)/e^2<=c_-/(1-tau^(2n))
+             <=c_-/(1-e^2/a^2).
+
+Together with (4.2), this proves (U) for EVERY small real e. It also
+gives the uniform asymptotic estimate
+
+  rho(e)<=c_-e^2+O(e^4), e->0+,
+
+and in particular a limsup at most c_- for all reals and for Q(t).
+This conclusion does not depend only on the Pell sequence: the
+closed annulus covering and its middle bridge are indispensable.
+
+8. THE APPROVED ALL-CYCLE LOWER BOUND, RE-DERIVED FOR SHARPNESS
+
+Fix n>=2 and the original strict/weak sector
+
+  t delta<e<=S delta.                                  (8.1)
+
+Write rho_+=c_-delta/(2q); Cycle III gives rho(e)<=rho_+.
+We now bound EVERY competing cycle, following the already approved
+all-n argument of [A, Section 8] and [B, Section 2].
+
+Count the phases of reset-origin zero chains, including their terminal
+phase if it first lies in the hole. The root 0 has at most one phase.
+From L the ideal phase at index q is delta<e, so its chain has at
+most q+1 phases. From u=e+a, the ideal phase at index m-q-1 is
+
+  e+(m-q)a mod L=e-(delta+d)=e-t delta in (0,e).
+
+Thus its chain has at most m-q phases. If a reset or b tie occurs
+earlier, it only shortens the chain; both b exits lead to counted
+roots. Therefore the entire reset-origin closure has at most
+
+  1+(q+1)+(m-q)=m+2                                    (8.2)
+
+physical phase vertices. Every phase cycle meets a reset, by Section 4,
+so every simple cycle lies in this closure and has at most m+2 macros.
+The extra chain from the actual start cannot hide a further cycle.
+
+A simple cycle containing r has loss at least 1 and physical duration
+at most 2(m+2), so its quotient is at least 1/[2(m+2)]>rho_+.
+Indeed, q>=12 and m/q<=5/2 imply m+2<3q; since delta<1/2 and
+c_-<1/2, c_-delta(m+2)<3q/4<q. This comparison uses r's real
+one-edge duration; assigning it a two-edge duration is unnecessary.
+
+For a simple cycle without r let J be its number of macros and K
+its number of Q's. Its physical duration is exactly 2J. Use signed
+macro residuals x+a-P(x) and x-b-Q(x), and let R_+,R_- be their
+positive and absolute negative sums. Actual phase return gives
+
+  Delta=Ja-KL=R_+-R_-,
+  C=c_-R_++c_+R_-.
+
+The physical residuals within a P have the same sign, as verified
+in Section 3, so this C is the full executed loss. Thus
+
+  C>=c_-Delta if Delta>0;
+  C>=c_+(-Delta) if Delta<0.
+
+Delta=0 is impossible by irrationality. By (8.2),
+
+  J<=m+2<q+m.
+
+Since qk-pm=1, a fraction K/J strictly between p/q and k/m would
+have the unimodular expansion
+
+  (J,K)=A(q,p)+B(m,k),
+  A=kJ-mK>0, B=qK-pJ>0.
+
+These are positive INTEGERS, so J=Aq+Bm>=q+m, a contradiction.
+This Farey obstruction does not require K/J to be reduced. Hence
+K/J<=p/q or K/J>=k/m. Since p/q<a/L<k/m, respectively
+
+  C/(2J)>=c_-delta/(2q), or
+  C/(2J)>=c_+d/(2m).
+
+Finally
+
+  [c_+d/(2m)]/[c_-delta/(2q)]=beta q/m<1,
+
+because m/q>beta. Marker cycles already exceed rho_+, and all longer
+closed walks decompose into simple cycles with their positive actual
+durations. It follows from (4.2) that
+
+  c_+eta delta_n/(2m_n)<=rho(e)<=c_-delta_n/(2q_n),
+       t delta_n<e<=S delta_n, n>=2.                    (8.3)
+
+This bounds every physical competitor, not only the constructed upper
+cycles or a greedy hole-repair orbit. The lower endpoint in (8.3)
+remains strict. No extension to e=t delta is used.
+
+For a direct exact form of the normalized lower bound, (5.2) gives
+
+  m delta=L-eta q delta=(beta+eta tau^(2n))/4.
+
+Consequently, for t<s<=S and e=s delta_n, (8.3) is exactly
+
+  2c_-/[s^2(1+tau^(2n+1))]
+       <=rho(e)/e^2
+       <=2c_-/[s^2(1-tau^(2n))].                        (8.4)
+
+Here we used eta/beta=tau and c_+eta/beta=c_-.
+Take s=s_n=t+1/n. For n>=2 it is strictly above t and at most S,
+so e_n=s_n L tau^n is a legal field input in the strict lower-bound
+sector. It tends to zero. Both bounds in (8.4) tend to
+
+  2c_-/t^2=c_-.
+
+Thus rho(e_n)/e_n^2 tends to c_-. This proves the matching lower
+limsup. Combined with the uniform all-real upper bound, it proves
+(T), and also the identical limsup over all positive real parameters.
+
+9. INDEPENDENT EXACT REPLAY AND RATIONAL SIGN WITNESSES
+
+The finite replay is a supplemental implementation check. The symbolic
+proof of the infinite statements is Sections 2-8. No all-n assertion
+is inferred from finitely many runs. I wrote fresh inline Python with
+standard-library Fraction arithmetic; no predecessor code was imported.
+It represented each field element as a pair (p,r) for p+r sqrt(2).
+Products and inverses used t^2=2. To decide the sign when p,r have
+opposite signs, it compared the RATIONAL numbers p^2 and 2r^2,
+with the orientation determined by the sign of p. Irrationality
+excludes a zero comparison in that case. Floors used the rational
+bounds 1<t<2 and exact integer bisection. There were no floating-point
+comparisons or tolerance decisions in the successful replay.
+
+Some explicit rational sign witnesses used or re-derived are
+
+  2*5^2-7^2=1>0, so t>7/5 and a^3=5t-7>0;
+  10^2-2*7^2=2>0, so t<10/7;
+  16^2-2*11^2=14>0, so t<16/11 and a^3<b;
+  3^2-2*2^2=1>0, so t<3/2 and a^3<a.
+
+The strict comparison a^3<b is exactly 11t<16. The one-sided B
+bounds in Section 5 reduce to R_0+eta>2t, S<4t,
+1<R_0+2eta and t<R_0+2eta; R_0>beta>2 and the displayed t bounds
+suffice. The middle envelope comparison is the exact polynomial
+factorization in Section 7, valid for the whole real interval.
+
+The replay used these exact Pell data:
+
+  n   q    p    m    k    N     delta
+  2   12   7    29   17   41    -12+(17/2)t
+  3   70   41   169  99   239   -70+(99/2)t
+  4   408  239  985  577  1393  -408+(577/2)t.
+
+For each n it checked all three cutoff minima over their entire finite
+index ranges, their stated equality indices, (5.1)-(5.2), adjacent
+annulus equality, positivity of denominators, the marker comparison,
+and the Farey exclusion for every 1<=J<=m+2. It followed the actual
+reset chains for e=(t+1/n)delta and checked their individual phase
+counts and total closure bound.
+
+It then executed 10 cycle instances for each n:
+
+  Cycle I:   s=kappa, 3/4, 1;
+  Cycle II:  s=1, 6/5, t-1/100;
+  Cycle III:s=t, t+1/100, 2, S.
+
+Each run checked every incoming guard, the actual total physical
+loss, return to L, exact physical duration, and both inequalities
+leading to (U). A real v=(0,0) run then executed the literal physical
+P prelude and TWO full periods using the original matrices, checking
+that both Bob endpoint coordinates increased by exactly T lambda-C
+over each period. All Alice edge joins were checked. On every physical
+update the literal column minima independently agreed with the phase,
+mean and loss formula. This covers possible intermediate p1 clipping,
+not just the final macro phase.
+
+At n=2 the exact cycle losses and durations at the boundary tests were
+
+  Cycle I, s=kappa or 1: loss=-35+(99/4)t, duration 82;
+  Cycle II, s=1:         loss=-35+(99/4)t, duration 82;
+  Cycle III, s=t or S:   loss=(-41+29t)/4, duration 24.
+
+Their positivity includes the close integer witnesses
+
+  2*99^2-140^2=2>0,
+  2*29^2-41^2=1>0.
+
+Additionally, at each n all P,Q,r choices were checked at the exact
+phases x=0,e,b,L,1-a. Both b exits were retained as physically distinct
+outputs. The shifted equality event at e=t delta was checked exactly:
+
+  e+r_{m-q}=L, e+r_{m-q-1}=b.
+
+The successful inline replay returned exit code 0 and these counts:
+
+  30 executed cycle instances;
+  74,483 literal physical matrix updates;
+  37,249 macro formula checks;
+  1,670 positive-index residues checked across the three n values;
+  45 separate macro endpoint checks;
+  9 reset-origin chains;
+  1,189 Farey denominator checks.
+
+An initial inline harness invocation stopped before executing cycles
+because of a mistyped list-valued divisor in a redundant assertion.
+That harness typo was removed; the successful fresh invocation used
+only exact arithmetic as described above. It disclosed no mathematical
+failure and supplies the counts just reported.
+
+10. DELIVERY AND SIDE EFFECTS
+
+The two authored outputs are exactly this full proof.txt and the
+separate worker-result.txt in the user-designated persistent audit
+directory. No input document, shared repository, remote state, or other
+worker's directory was edited. No Lean, build, extra worker, worktree,
+download package, bytecode cache or temporary report was created.
+The exact arithmetic ran inline with python3 -B. There is no created
+worktree or temporary artifact to clean up; only the two requested
+persistent deliverables are retained. The original shared read-only
+trureturing pin remains a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388.

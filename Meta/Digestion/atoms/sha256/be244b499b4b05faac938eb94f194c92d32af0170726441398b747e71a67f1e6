@@ -1,0 +1,28 @@
+**Theorem 53.1 (Exact value at the tied parameter).** For every $n\ge2$,
+
+$$
+\rho(\delta_n)=A_n:=\frac{c_-\kappa\delta_n}{2(q_n+m_n)},
+\qquad
+\frac{A_n}{\delta_n^2}=\frac{2c_0}{1-\tau^{2n+1}}.
+\tag{53.1}
+$$
+
+*Proof.* At $e=\delta$, the $L$ zero chain is $L,r_1,\ldots,r_N$, with $r_N=\kappa\delta<e$. Every earlier positive-index phase is at least $e$. At index $q$ the incoming phase is exactly $e$, so uncut $P$ reaches $u=a+\delta=r_{q+1}$. The $u$ chain is a suffix of the same $L$ chain. The full reset closure is therefore contained in the invariant set $\{0,L,r_1,\ldots,r_N\}$, of size $N+2$. All other exits return to its roots; the terminal hole has no zero continuation. Every cycle meets a root, so actual-start transients add no competing cycles.
+
+A simple cycle with a marker has loss at least one and duration at most $2(N+2)$, hence quotient greater than $A_n$. Indeed $N\ge41$, $N+2<2N$, $\delta<1/2$, $c_-<1/2$, $\kappa<1$ give $c_-\kappa\delta(N+2)<N$. This comparison retains the marker's actual one-edge duration.
+
+For a marker-free simple cycle let $J$ count macros and $K$ count $Q$'s. Its physical duration is $2J$ and $J\le N+2$. Summing positive and absolute negative signed residuals gives
+
+$$
+\Delta=Ja-KL=R_+-R_-,\qquad C=c_-R_++c_+R_-,\qquad \Delta\ne0.
+\tag{53.2}
+$$
+
+The last assertion is irrationality of $a/L$. Thus $C\ge c_-\Delta$ for positive $\Delta$, and $C\ge c_+(-\Delta)$ for negative $\Delta$. The relevant neighbors are
+
+$$
+\frac{p+k}{N}<\frac aL<\frac km,\qquad Nk-(p+k)m=1.
+$$
+
+If $K/J$ lay strictly between them, the integer coordinates $A=kJ-mK>0$, $B=NK-(p+k)J>0$ would force $(J,K)=A(N,p+k)+B(m,k)$ and $J\ge N+m>N+2$, a contradiction. No reduced-fraction assumption is needed. On the lower side (53.2) gives $C/(2J)\ge A_n$; on the upper side it gives $C/(2J)\ge c_+d/(2m)>A_n$, since the ratio is $\beta N/(\kappa m)>1$. All simple cycles, markers included, obey the claimed lower bound. Weighted decomposition extends it to every closed walk. The first cycle of Theorem 52.1 attains $A_n$ at $e=\delta$ with exactly $2N$ physical edges. Finally (51.2) proves the normalization. $\square$
+

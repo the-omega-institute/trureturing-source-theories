@@ -1,0 +1,25 @@
+**Lemma 51.1 (Three strict-index cutoffs).** Let $r_i$ be the representative of $ia$ modulo $L$ in $(0,L)$ for $i>0$. For every $n\ge2$,
+
+$$
+\begin{aligned}
+\min_{1\le i<q}r_i&=S\delta &&\text{at }i=3q-m,\\
+\min_{1\le i<N}r_i&=\delta &&\text{at }i=q,\\
+\min_{1\le i<m}(L-r_i)&=t\delta &&\text{at }i=m-q.
+\end{aligned}\tag{51.3}
+$$
+
+Also $r_N=\kappa\delta$, $r_{N-1}=b+\kappa\delta$, and $r_{m-1}=b-d$. The index endpoints $N$ and $m$ are excluded from their respective minima.
+
+*Proof.* For integers $i,j$, the determinant-one basis gives unique integers $A,B$ with $(i,j)=A(q,p)+B(m,k)$. If $v=(ia-jL)/\delta$, then
+
+$$
+i/q=A+BR,\qquad v=A-aB,\qquad B=(i/q-v)/(R+a).
+\tag{51.4}
+$$
+
+For $0<i<q$, $0<v<S$, take $j=\lfloor ia/L\rfloor$. Since $R+a>2t$ and $S<4t$, (51.4) gives $-2<B<1$. If $B=0$, $i/q=A$ is an integer in $(0,1)$, impossible. If $B=-1$, then $R<A<R+1$, so $A=3$ and $v=3+a=S$, also impossible. Equality has index $3q-m\in(0,q)$ and residue $3\delta+d=S\delta<L$. This also recovers (49.3).
+
+For $0<i<N$ and $0<v<1$, (51.4) gives $-1<B<(1+R)/(R+a)<2$. Thus $B=0$ or $1$. The first gives the impossible integer $v=A\in(0,1)$; the second forces $a<A<1+a$, hence $A=1$ and $i=N$, excluded. Equality is attained at $q$.
+
+For $0<i<m$, take $j=\lceil ia/L\rceil$ and suppose $-t<v<0$. Then $0<B<(R+t)/(R+a)<2$, so $B=1$. Now $-1=a-t<A<a<1$, hence $A=0$ and $i=m$, excluded. Equality comes from $(i,j)=(m-q,k-p)$, with signed error $-d-\delta=-t\delta$. All equality residues lie in their stated ranges because $n\ge2$ and $S\delta\le S\delta_2=a^3<L$. Finally $Na-(p+k)L=\delta-d=\kappa\delta$, and $ma-kL=-d$; taking the predecessors gives the remaining formulas. In particular at index $N$ the positive residue is smaller than $\delta$, and at index $m$ the distance below $L$ is $d<t\delta$. $\square$
+

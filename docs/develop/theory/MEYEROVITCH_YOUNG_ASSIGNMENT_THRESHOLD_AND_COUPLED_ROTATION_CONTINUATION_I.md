@@ -769,3 +769,324 @@ Production context: the supplied sources and independent reviews identify Theory
 The terminating polynomial algorithm concerns this fixed one-parameter, two-state-Bob family. At $e=0$, the separately proved unperturbed value is $\lambda$ and every ultimately periodic Alice word is strictly suboptimal; no positive-hole stopping bound extends to zero. The present work gives neither a finite-profile theorem nor an algorithm for arbitrary primitive quadratic-payoff games. The earlier volume's Theorem 22.1 already rules out universally terminating exact output with decidable zero comparison on its hard family, even under the promise $V\in K$, and gives strict-positivity and zero-equality hardness; those results remain in force. Universal $K$-membership remains open in this analysis. The interval in Corollary 49.2 is only a subset of the possible normalized-loss limit set. No general claim about the non-improvable-strategy shift or Q6.2 follows from the periodic witnesses here. The earlier finite-horizon formulas are not asserted for the altered input, no coordinatewise mixture of different Alice score vectors is used, and all new formalization and kernel acceptance remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 51. Global small-parameter envelope on the same physical family
+
+This append follows §50 of [Theory #244](https://github.com/the-omega-institute/trureturing-source-theories/pull/244), merge `fa590e38427577aeea2ae4d2a08a907beea5c1c7`, in Theory `dev` revision `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`. Sections 51–56 determine the exact global limiting envelope and the entire accumulation interval left undetermined by Corollary 49.2. Section 57 identifies the new proofs and independent reviews. All earlier manuscript bytes, attributions and theorem scopes remain as published. In particular the final limitation in §50 describes that earlier batch; the new classification below concerns only its fixed positive clipping family.
+
+Use exactly the five physical Alice edges and literal Bob matrices in §44, with $t=\sqrt2$, $a=t-1$, $b=1-t/2$, $L=t/2=a+b$, $\lambda=a/8$, $h=t/4$, $c_\pm=(2\pm t)/4$, $u=a+e$ and $0<e<b$. Only $M_{p_2}(0,1)$ varies, by $-e$. The graphs remain primitive. Bob's source indexes matrix rows and destination indexes columns; his minimum ranges over whole compatible walks with both endpoints free, initialized at $(0,0)$. Alice's terminal vertex is free, and her initial vertex may be free or any prescribed $A,B,C$. Theorem 45.1 gives the same rate $V(e)$ in all four cases. Put $\rho(e)=\lambda-V(e)$.
+
+Every cycle quotient below uses the executed physical losses of Lemma 44.1 and physical durations $d_P=d_Q=2$, $d_r=1$, for $P=p_1p_2$, $Q=q_1q_2$. In particular both constituent $P$ clips, when present, have the same residual sign. The exact readout is still
+
+$$
+B_e(w)=|w|\lambda-C_e(w)+k_{\rm end}-k_{\rm start}
++h(z_{\rm end}-1/2)-|z_{\rm end}-1/2|/2.
+\tag{51.1}
+$$
+
+The endpoint term is bounded, and $\rho(e)>0$ is the minimum reachable cycle loss per physical edge, by Theorem 45.1. Every cycle meets $\{0,L,u\}$. The actual $A$ prelude $P$ reaches $L$; from $B,C$ use respectively $p_2P,q_2P$. Periodic continuation and its prefixes include every physical horizon. Physical phases $0$ and $L$ stay distinct. At $x=e$, $P$ is uncut and reaches $u$; at $x=b$, zero-loss $P,Q$ reach $L,0$ respectively. These endpoint rules also govern every return graph used here.
+
+Retain $q_n,p_n,m_n,k_n,\delta_n$ from Theorem 49.1. For $n\ge2$ suppress the subscript and put
+
+$$
+\begin{gathered}
+\tau=a^2=3-2t,\quad \beta=t+1=1/a,\quad
+\kappa=2-t,\quad S=2+t,\quad c_0=c_-\tau=(10-7t)/4,\\
+q=q_n,\ p=p_n,\ m=m_n,\ k=k_n,\quad
+\delta=L\tau^n,\quad d=a\delta,\quad N=q+m,\quad R=m/q.
+\end{gathered}
+$$
+
+Here $c_0$ is new notation for the limiting lower coefficient, unrelated to the start correction denoted $c_0$ in Theorem 42.1. The recurrence and determinant identities (49.2) imply
+
+$$
+\begin{gathered}
+S\tau=\kappa,\quad \kappa^2=2\tau,\quad S\kappa=2,\quad \kappa L=a,\\
+L=qd+m\delta,\qquad
+m\delta=(\beta+a\tau^{2n})/4,\qquad
+N\delta=S(1-\tau^{2n+1})/4,\\
+\beta<R\le5/2,\qquad R+a=2t/(1-\tau^{2n}),\qquad
+c_+/c_-=\beta^2,\quad c_++c_-a=t-1/2.
+\end{gathered}\tag{51.2}
+$$
+
+For example $L=qd+m\delta$ follows from $qk-pm=1$ and the two signed errors; then $N\delta=L+\kappa q\delta$ gives its displayed product. These are exact all-$n$ identities.
+
+**Lemma 51.1 (Three strict-index cutoffs).** Let $r_i$ be the representative of $ia$ modulo $L$ in $(0,L)$ for $i>0$. For every $n\ge2$,
+
+$$
+\begin{aligned}
+\min_{1\le i<q}r_i&=S\delta &&\text{at }i=3q-m,\\
+\min_{1\le i<N}r_i&=\delta &&\text{at }i=q,\\
+\min_{1\le i<m}(L-r_i)&=t\delta &&\text{at }i=m-q.
+\end{aligned}\tag{51.3}
+$$
+
+Also $r_N=\kappa\delta$, $r_{N-1}=b+\kappa\delta$, and $r_{m-1}=b-d$. The index endpoints $N$ and $m$ are excluded from their respective minima.
+
+*Proof.* For integers $i,j$, the determinant-one basis gives unique integers $A,B$ with $(i,j)=A(q,p)+B(m,k)$. If $v=(ia-jL)/\delta$, then
+
+$$
+i/q=A+BR,\qquad v=A-aB,\qquad B=(i/q-v)/(R+a).
+\tag{51.4}
+$$
+
+For $0<i<q$, $0<v<S$, take $j=\lfloor ia/L\rfloor$. Since $R+a>2t$ and $S<4t$, (51.4) gives $-2<B<1$. If $B=0$, $i/q=A$ is an integer in $(0,1)$, impossible. If $B=-1$, then $R<A<R+1$, so $A=3$ and $v=3+a=S$, also impossible. Equality has index $3q-m\in(0,q)$ and residue $3\delta+d=S\delta<L$. This also recovers (49.3).
+
+For $0<i<N$ and $0<v<1$, (51.4) gives $-1<B<(1+R)/(R+a)<2$. Thus $B=0$ or $1$. The first gives the impossible integer $v=A\in(0,1)$; the second forces $a<A<1+a$, hence $A=1$ and $i=N$, excluded. Equality is attained at $q$.
+
+For $0<i<m$, take $j=\lceil ia/L\rceil$ and suppose $-t<v<0$. Then $0<B<(R+t)/(R+a)<2$, so $B=1$. Now $-1=a-t<A<a<1$, hence $A=0$ and $i=m$, excluded. Equality comes from $(i,j)=(m-q,k-p)$, with signed error $-d-\delta=-t\delta$. All equality residues lie in their stated ranges because $n\ge2$ and $S\delta\le S\delta_2=a^3<L$. Finally $Na-(p+k)L=\delta-d=\kappa\delta$, and $ma-kL=-d$; taking the predecessors gives the remaining formulas. In particular at index $N$ the positive residue is smaller than $\delta$, and at index $m$ the distance below $L$ is $d<t\delta$. $\square$
+
+## 52. Three physical cycles give a global upper envelope
+
+**Theorem 52.1 (Uniform upper bound over every small real parameter).** For every real $0<e\le a^3=5t-7$,
+
+$$
+0<\rho(e)\le\frac{c_-e^2}{1-e^2/a^2}.
+\tag{52.1}
+$$
+
+More precisely, on the closed annulus $\kappa\delta_n\le e\le S\delta_n$, writing $e=s\delta_n$, one has
+
+$$
+\frac{\rho(e)}{e^2}\le
+\begin{cases}
+\displaystyle\frac{2c_-\tau}{(1-\tau^{2n+1})s^2},&\kappa\le s\le1,\\[4pt]
+\displaystyle\frac{\kappa(s-t+1/2)}{(1-\tau^{2n+1})s^2},&1\le s<t,\\[4pt]
+\displaystyle\frac{2c_-}{(1-\tau^{2n})s^2},&t\le s\le S.
+\end{cases}\tag{52.2}
+$$
+
+These are upper bounds supplied by legal competing cycles; pointwise optimality of the three cycles is not asserted.
+
+*Proof.* All annulus parameters lie below $b$, since $S\delta_2=a^3<b$. Each following cycle starts at physical $L$ at $A$, reached by the actual prelude specified in §51. A zero rotation chooses $P$ for $e\le x<b$ and $Q$ for $x\ge b$, retaining both physical alternatives at a tie. No unshifted $r_i$ equals $b$, since that would make $(i+1)a/L$ integral.
+
+For $\kappa\delta\le e\le\delta$, execute $N-1$ zero rotations from $L$, then upper $P$ from $r_{N-1}=b+\kappa\delta$ back to $L$. By (51.3) all intermediate positive-index phases are at least $\delta\ge e$. This cycle has loss $c_-\kappa\delta$ and physical duration $2N$. At $e=\delta$ the intermediate $x=e$ contact and the zero return to $u$ are legal.
+
+For $\delta\le e<t\delta$, execute $q$ zero rotations from $L$, reaching $\delta$, then low $P$ to $u$, at loss $c_+(e-\delta)$. All earlier phases are at least $S\delta>e$. From $u$, the phases indexed by $1\le i<m$ are $y_i=e+r_i$: (51.3) gives $e<y_i<L$. Thus $m-2$ further zero rotations end at $y_{m-1}=b+e-d\in(b,L)$. Upper $P$ returns to $L$ at loss $c_-(e-d)$. The total duration is $2[(q+1)+(m-1)]=2N$, and total loss is $e-(t-1/2)\delta$. At $e=\delta$ it agrees with the first cycle. The strict endpoint $e<t\delta$ is essential for this shifted execution: at equality $y_{m-q}=L$ and $y_{m-q-1}=b$, where $Q$ reaches physical $0$ and $P$ reaches physical $L$.
+
+For $t\delta\le e\le S\delta$, execute $q-1$ zero rotations then upper $P$ from $b+\delta$ back to $L$. This is the upper itinerary of Theorem 49.1, whose legality also holds at $e=t\delta$. Its loss is $c_-\delta$ and physical duration $2q$. The $x=e$ contact at $e=S\delta$ is uncut. This cycle covers the endpoint excluded from the second construction.
+
+The minimum-cycle formula of Theorem 45.1 turns each executed loss/time quotient into an upper bound on $\rho$. Substituting (51.2) gives (52.2). The first branch is at most $c_-/(1-\tau^{2n+1})$ because $s^2\ge\kappa^2=2\tau$. The middle branch has the same bound because $c_-=\kappa/4$ and
+
+$$
+s^2-4s+4t-2=(t-s)(4-t-s)\ge0,\qquad 1\le s\le t.
+$$
+
+The last branch is at most $c_-/(1-\tau^{2n})$, since $s^2\ge t^2=2$. Consequently throughout the closed annulus,
+
+$$
+\rho(e)/e^2\le c_-/(1-\tau^{2n}).\tag{52.3}
+$$
+
+The annuli cover every small positive real parameter:
+
+$$
+S\delta_{n+1}=\kappa\delta_n,\qquad S\delta_2=a^3,\qquad
+\bigcup_{n\ge2}[\kappa\delta_n,S\delta_n]=(0,a^3].
+\tag{52.4}
+$$
+
+On a chosen annulus, $e\ge\kappa L\tau^n=a\tau^n$, so $\tau^{2n}\le e^2/a^2$. Since $a^3<a$, the denominators are positive. Equation (52.3) proves (52.1) for every real parameter in the union. $\square$
+
+## 53. An exact tied anchor and the sector endpoint lower bounds
+
+**Theorem 53.1 (Exact value at the tied parameter).** For every $n\ge2$,
+
+$$
+\rho(\delta_n)=A_n:=\frac{c_-\kappa\delta_n}{2(q_n+m_n)},
+\qquad
+\frac{A_n}{\delta_n^2}=\frac{2c_0}{1-\tau^{2n+1}}.
+\tag{53.1}
+$$
+
+*Proof.* At $e=\delta$, the $L$ zero chain is $L,r_1,\ldots,r_N$, with $r_N=\kappa\delta<e$. Every earlier positive-index phase is at least $e$. At index $q$ the incoming phase is exactly $e$, so uncut $P$ reaches $u=a+\delta=r_{q+1}$. The $u$ chain is a suffix of the same $L$ chain. The full reset closure is therefore contained in the invariant set $\{0,L,r_1,\ldots,r_N\}$, of size $N+2$. All other exits return to its roots; the terminal hole has no zero continuation. Every cycle meets a root, so actual-start transients add no competing cycles.
+
+A simple cycle with a marker has loss at least one and duration at most $2(N+2)$, hence quotient greater than $A_n$. Indeed $N\ge41$, $N+2<2N$, $\delta<1/2$, $c_-<1/2$, $\kappa<1$ give $c_-\kappa\delta(N+2)<N$. This comparison retains the marker's actual one-edge duration.
+
+For a marker-free simple cycle let $J$ count macros and $K$ count $Q$'s. Its physical duration is $2J$ and $J\le N+2$. Summing positive and absolute negative signed residuals gives
+
+$$
+\Delta=Ja-KL=R_+-R_-,\qquad C=c_-R_++c_+R_-,\qquad \Delta\ne0.
+\tag{53.2}
+$$
+
+The last assertion is irrationality of $a/L$. Thus $C\ge c_-\Delta$ for positive $\Delta$, and $C\ge c_+(-\Delta)$ for negative $\Delta$. The relevant neighbors are
+
+$$
+\frac{p+k}{N}<\frac aL<\frac km,\qquad Nk-(p+k)m=1.
+$$
+
+If $K/J$ lay strictly between them, the integer coordinates $A=kJ-mK>0$, $B=NK-(p+k)J>0$ would force $(J,K)=A(N,p+k)+B(m,k)$ and $J\ge N+m>N+2$, a contradiction. No reduced-fraction assumption is needed. On the lower side (53.2) gives $C/(2J)\ge A_n$; on the upper side it gives $C/(2J)\ge c_+d/(2m)>A_n$, since the ratio is $\beta N/(\kappa m)>1$. All simple cycles, markers included, obey the claimed lower bound. Weighted decomposition extends it to every closed walk. The first cycle of Theorem 52.1 attains $A_n$ at $e=\delta$ with exactly $2N$ physical edges. Finally (51.2) proves the normalization. $\square$
+
+**Lemma 53.2 (Sector bounds with the continuous left endpoint).** Put
+
+$$
+B_n=\frac{c_+a\delta_n}{2m_n}
+=\frac{2c_-\delta_n^2}{1+\tau^{2n+1}}.
+$$
+
+For every $n\ge2$ and every real $t\delta_n\le e\le S\delta_n$,
+
+$$
+B_n\le\rho(e)\le\frac{c_-\delta_n}{2q_n}.
+\tag{53.3}
+$$
+
+Also $\rho(\kappa\delta_n)\ge B_{n+1}$.
+
+*Proof.* For the strict sector $t\delta<e\le S\delta$, (53.3) is exactly Theorem 49.1. Its all-cycle lower proof counts at most $m+2$ root-closure phases; marker cycles exceed the upper quotient, and marker-free cycles have $J\le m+2<q+m$. The Farey obstruction $qk-pm=1$ and the signed residual identity exclude every smaller quotient. In that count, an earlier shifted overflow above $L$ lands in $[0,e)$, so it shortens the chain; both exits at a $b$ tie already enter roots. Thus the estimate concerns all competitors, rather than a selected repair orbit. We use the published proof without repeating its plateau arguments.
+
+Proposition 45.2 gives $|\rho(e)-\rho(e')|\le|e-e'|/2$. Letting $e\downarrow t\delta$ from within the strict sector proves the lower bound at equality. The upper cycle is directly legal there by Theorem 52.1. We do not extend the strict-sector phase count to equality: at that parameter a shifted orbit has a $b$ tie with two different zero successors. The actual game's continuity includes both. The displayed normalization follows from $m\delta=(\beta+a\tau^{2n})/4$, $a/\beta=\tau$ and $c_+a/\beta=c_-$.
+
+Finally $\kappa\delta_n=S\delta_{n+1}$ is the weak right endpoint of the next sector. Apply its bound to get $B_{n+1}$. At this endpoint $r_N=e$ is not in the hole $[0,e)$: the $L$ chain continues to $q_{n+1}=q+2m$, where its phase is $\delta_{n+1}<e$. No first-hole assertion from the adjacent open interval is imposed at this endpoint. $\square$
+
+## 54. Complete return arcs and concavity across both missing intervals
+
+**Lemma 54.1 (Fixed complete return lists on the two open gaps).** For each $n\ge2$, on each of
+
+$$
+I_n=(\kappa\delta_n,\delta_n),\qquad
+II_n=(\delta_n,t\delta_n),
+$$
+
+separately, $\rho$ is the minimum of a fixed finite collection of affine functions of $e$. In particular it is concave on each open interval, and its actual continuous extension satisfies the chord lower inequality on each corresponding closed interval. The collection retains every marker and every early clipping exit.
+
+*Proof of the complete return representation.* From each physical root $s\in\{0,L,u\}$ follow the canonical zero rule $P$ for $e\le x<b$, $Q$ for $x\ge b$, until its first incoming phase $x_{J_s}\in[0,e)$. Use actual $L$ at time zero and allow earlier root visits. Theorem 45.1 makes the stopping times finite. At every $0\le j\le J_s$ keep all arcs
+
+$$
+\begin{array}{c|c|c|c}
+\text{guard and exit}&\text{target}&\text{cost}&\text{physical time}\\\hline
+x_j\le e:\ P&u&c_+(e-x_j)&2j+2\\
+x_j\ge b:\ P&L&c_-(x_j-b)&2j+2\\
+x_j\le b:\ Q&0&c_+(b-x_j)&2j+2\\
+\text{every }x_j:\ r&0&1+c_-x_j&2j+1
+\end{array}\tag{54.1}
+$$
+
+Each prelude is an executed zero-loss physical path; passing an earlier root creates a valid redundant arc. Conversely cut a phase cycle at successive root visits. Between them all moves are canonical until a strict clip, marker or noncanonical $b$ exit returns to a root and appears in (54.1). Canonical zero returns at $e$ and $b$ are retained by the weak guards as well. Every cycle segment is thus represented. Every return-graph cycle expands to a legal physical closed walk. Positive-duration cycle decomposition shows that its minimum quotient equals $\rho(e)$, and simple cycles on these three roots suffice. No marker arc is pruned.
+
+*Proof that the entire lists are fixed.* The $L$ phases are $L,r_1,r_2,\ldots$. Lemma 51.1 makes their first-hole times $N$ on $I_n$, and $q$ on $II_n$. All earlier positive-index phases are respectively at least $\delta$ or $S\delta$, strictly above the parameter throughout the open interval. There are no unshifted $b$ ties. Every exit guard in (54.1) is therefore fixed, and the corresponding costs are affine.
+
+For the $u$ chain, throughout the combined interval $(\kappa\delta,t\delta)$ its phase at time $i-1$ is $e+r_i$ for $1\le i<m$. The third cutoff gives $e<e+r_i<L$. Its next phase at time $m-1$ is $e-d\in(0,e)$, because $\kappa>a$ and $e>\kappa\delta>d$. Thus $J_u=m-1$ on both gaps. For $1\le i\le m-2$, a positive value of $b-r_i$ equals $L-r_{i+1}\ge t\delta$, so a tie $e+r_i=b$ cannot occur inside these intervals. At $i=m-1$ the phase is $b+e-d>b$; the terminal phase is below $e<b$. No earlier phase equals $e$. This checks every low-$P$, upper-$P$, low-$Q$ and marker guard. All their phases and costs are affine, with fixed times $2j+2$ or $2j+1$. The $0$ chain stops immediately. The roots remain distinct since $0<u<L$.
+
+On either open gap, all simple cycles of this fixed finite multigraph therefore have affine total cost and fixed positive physical duration. Their quotients are affine. For any convex combination of parameters, each affine function is at least the same convex combination of their pointwise minima. Taking the minimum proves concavity. The actual Lipschitz continuity of $\rho$ from Proposition 45.2 extends the chord inequalities to both closed intervals. Endpoint arc lists and first-hole times may change abruptly; their constancy at an endpoint is neither assumed nor needed. $\square$
+
+## 55. A global lower bound against every physical competitor
+
+**Theorem 55.1 (Uniform lower envelope over all seasons).** For every real $0<e\le a^3$,
+
+$$
+\rho(e)\ge\frac{c_0e^2}{1+e^2}.
+\tag{55.1}
+$$
+
+More precisely, for every $n\ge2$,
+
+$$
+\frac{\rho(e)}{e^2}\ge\frac{c_0}{1+\tau^{2n+1}},
+\qquad \kappa\delta_n\le e\le S\delta_n.
+\tag{55.2}
+$$
+
+*Proof.* Write $D_n=1+\tau^{2n+1}$. At the four consecutive parameters $\kappa\delta,\delta,t\delta,S\delta$, Theorem 53.1 and Lemma 53.2 give
+
+$$
+\begin{aligned}
+\rho(\kappa\delta)&\ge
+\frac{c_0(\kappa\delta)^2}{1+\tau^{2n+3}}
+\ge\frac{c_0(\kappa\delta)^2}{D_n},\\
+\rho(\delta)&=\frac{2c_0\delta^2}{1-\tau^{2n+1}}
+\ge\frac{c_0\delta^2}{D_n},\\
+\rho(t\delta)&\ge B_n=\frac{2c_-\delta^2}{D_n}
+\ge\frac{c_0(t\delta)^2}{D_n},\\
+\rho(S\delta)&\ge B_n=\frac{c_0(S\delta)^2}{D_n}.
+\end{aligned}\tag{55.3}
+$$
+
+The first line is $B_{n+1}$ normalized at $S\delta_{n+1}=\kappa\delta_n$; the last uses $2/S^2=\tau$. All denominators are positive.
+
+On each of the first two closed intervals, Lemma 54.1 bounds $\rho$ below by the chord joining its actual endpoint values. Those values dominate the endpoint values of $c_0e^2/D_n$, whose chord dominates the quadratic itself. Explicitly, for $e=(1-\theta)l+\theta r$, $0\le\theta\le1$,
+
+$$
+(1-\theta)l^2+\theta r^2-e^2
+=\theta(1-\theta)(r-l)^2\ge0.
+$$
+
+On $[t\delta,S\delta]$, the constant all-cycle lower bound $B_n$ dominates the same quadratic because $e\le S\delta$. This proves (55.2) on the entire closed annulus. Its proof includes every cycle through the anchor's Farey and marker bounds, the sector's all-cycle bounds, and the complete return graph's concavity; it does not optimize only over the upper witnesses.
+
+The annuli cover $(0,a^3]$ by (52.4). In the $n$th annulus,
+
+$$
+\tau^{2n+1}=\tau(\delta_n/L)^2
+\le\frac{\tau e^2}{\kappa^2L^2}=e^2,
+$$
+
+since $\kappa^2=2\tau$ and $L^2=1/2$. Substitution into (55.2) proves (55.1) for every real parameter in the union. $\square$
+
+## 56. Exact limiting envelope and full accumulation interval
+
+**Theorem 56.1 (Matched global constants and every accumulation value).** On this same literal physical family, for every real $0<e\le a^3$,
+
+$$
+\frac{c_-\tau e^2}{1+e^2}\le\lambda-V(e)
+\le\frac{c_-e^2}{1-e^2/a^2}.
+\tag{56.1}
+$$
+
+For either parameter domain $D=\mathbb R$ or $D=K=\mathbb Q(\sqrt2)$,
+
+$$
+\begin{aligned}
+\liminf_{\substack{e\downarrow0\\e\in D}}\frac{\lambda-V(e)}{e^2}
+&=c_-\tau=\frac{10-7\sqrt2}{4},\\
+\limsup_{\substack{e\downarrow0\\e\in D}}\frac{\lambda-V(e)}{e^2}
+&=c_-=\frac{2-\sqrt2}{4},\\
+\operatorname{Acc}_{\substack{e\downarrow0\\e\in D}}
+\frac{\lambda-V(e)}{e^2}
+&=[c_-\tau,c_-].
+\end{aligned}\tag{56.2}
+$$
+
+There are no infinite accumulation values. Explicit field sequences attaining the lower and upper endpoints are respectively $e_n^-=S L\tau^n=a^{2n-1}$ and $e_n^+=(t+1/n)L\tau^n$, $n\ge2$.
+
+*Proof.* The uniform inequalities are Theorems 52.1 and 55.1. They exclude every accumulation value outside the indicated interval and exclude divergence. Normalize (53.3) at $e=s\delta_n$ in the original strict sector $t<s\le S$. By (49.2) and (51.2), the exact bounds are
+
+$$
+\frac{2c_-}{s^2(1+\tau^{2n+1})}
+\le\frac{\rho(s\delta_n)}{(s\delta_n)^2}
+\le\frac{2c_-}{s^2(1-\tau^{2n})}.
+\tag{56.3}
+$$
+
+At $s=S$, both sides tend to $2c_-/S^2=c_-\tau$. The weak right endpoint is legal, including its intermediate $x=e$ contact, and $S\delta_n=a^{2n-1}\in K$. For the upper endpoint take $s_n=t+1/n$, strictly in the sector for every $n\ge2$. Both normalized bounds tend to $2c_-/t^2=c_-$. Thus both global constants are matched within $K$ and hence within the reals.
+
+For any desired value $v\in[c_-\tau,c_-]$, choose the real $s\in[t,S]$ with $v=2c_-/s^2$. Define
+
+$$
+s_n=\min\!\left(S,\max\!\left(t+1/n,\frac{\lfloor ns\rfloor}{n}\right)\right),
+\qquad e_n=s_n\delta_n,\qquad n\ge2.
+\tag{56.4}
+$$
+
+Then $s_n\in K$, $t<s_n\le S$, and $s_n\to s$. The two errors in (56.3) tend uniformly to zero on these choices, so $e_n\in K$ tends to zero and its normalized loss tends to $v$. This explicitly attains the entire interval without inferring a computational procedure for unrepresented real inputs from field density. No pointwise identity $\rho(e)=c_-\tau e^2$ or $\rho(e)=c_-e^2$ is asserted. $\square$
+
+## 57. Sources, independent review and formalization boundary for the envelope
+
+The original offline game and Question 6.1 are due to Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, §§4 and 6.1. Their displayed objective places Bob in $\mathcal W_N(G)$ and Alice in $\mathcal W_N(H)$, with all endpoints free. The equation defines a limiting normalized value; it does not identify each finite horizon with horizon times the limit. [Original game](https://arxiv.org/html/2603.21449v1#S4.E6) · [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+
+Literature status is `literature-attested` for that definition and question, and `repo-derived` for §§51–56. No literature originality claim is made. The primitive fixture, its physical score gauge and the unperturbed formulas retain the attribution in §§38–43. The positive-hole finite reduction, regularity, earlier plateaux and sector theorem retain the attribution in §§44–50. This append uses Theorem 49.1 rather than republishing the earlier plateau proofs.
+
+The complete [upper-envelope source](../next-q61-global-pell-envelope-20261203/proof.txt), SHA-256 `18ae39ebffbaa2cd7cd3ebacc36e2d3077cd2725241161fe2de545aa8fc3433e`, supplies the two bridge cycles, their strict-index cutoffs and the uniform upper envelope. Its separate [independent upper referee](../next-q61-global-pell-upper-audit-20261203/proof.txt), SHA-256 `1b435b5abadb599d040a47c3a231bb1bf889d1e140d49dbd88f86852203ea717`, endorses the complete real-parameter covering and independently rederives the lower-sector sharpness. It reports 30 exact executed cycle tests, 74,483 literal physical matrix updates, 37,249 macro-formula checks, 45 endpoint checks and 1,189 Farey denominator checks. Its successful replay was inline; no standalone upper replay file is asserted to exist.
+
+The complete [global-liminf source](../next-q61-global-liminf-20261203/proof.txt), SHA-256 `e6e3c088b21384ffedc38b0b6af0b9b7a813e1283af570aeb6607ebfbbeb25dd`, supplies the exact tied anchor, fixed complete return lists, concave interpolation and matching lower sequence. Its independent [liminf referee](../next-q61-global-liminf-audit-20261203/proof.txt), SHA-256 `7d2ac17f4369aa01aedc6b020db543405bfa331a4a5ec42397a78eda0085a6e5`, explicitly audited that exact 30,079-byte version, retained verbatim as [input-proof.txt](../next-q61-global-liminf-audit-20261203/input-proof.txt). An earlier live-input hash mentioned in its historical narrative is not substituted for the audited version. The referee independently checks the new Farey anchor, all markers, both changing endpoint chains and the full accumulation interval. Source and audit are distinct contributions, without additional authorship attributed to the paper's authors.
+
+The independent [replay.py](../next-q61-global-liminf-audit-20261203/replay.py) and retained [replay-output.txt](../next-q61-global-liminf-audit-20261203/replay-output.txt) use standard-library exact rational pairs for $\mathbb Q(\sqrt2)$ and rational squaring for signs. The replay has no predecessor-checker dependency and reads its adjacent exact input snapshot. At $n=2,3,4$, it checks 60 all-arc certificates, 84,008 inequalities including 41,896 marker inequalities, 2,388 physical macro/matrix checks, 12 gap-signature comparisons and 8,664 direct matrix updates over 12 repeated physical periods from genuine zero Bob scores. At $e=\kappa\delta_n$ it verifies that the $L$ hole time is $q_{n+1}$, rather than $N$; at $e=\delta_n$ it checks the $N+2$-phase closure; at $e=t\delta_n$ it checks distinct zero outputs $L,0$. These are finite arithmetic checks. The all-$n$, all-real claims rest on the symbolic proofs, not extrapolation of the samples.
+
+The new sources report read-only inspection of main-library revision `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`, particularly `MeyerovitchYoungQ61Complete.Legal`, `matrixMinimum_spec`, `finite_horizon_reduction` and `Q61CriticalPotential.step_gain`, `virtual_start_error`. The liminf referee also checks `wordCost`, `IsMinimum`, `freeMinimum` and the source-to-destination offline recurrence in `MeyerovitchYoungQ61Subcritical`. Those definitions fix interpretation and boundary corrections; they do not already prove the new envelope. The historical main-library pins in §50 retain their original meaning. No carrier identification or new compilation is inferred from these source inspections.
+
+Production context: the four supplied mathematical sources were produced in their separate Theory-first research and referee sessions, with ordinary symbolic proofs and exact Python evidence. This append is a direct editorial synthesis using `theory-volume-template` and `codex-theory-ingest`, with no new workers, Pro consultation or multi-seat consensus. The companion sources are preserved byte for byte with their attributions and existing licenses; historical production and cleanup statements remain statements about those sessions. Draft preparation, native intake, remote publication and Lean acceptance are separate outcomes.
+
+The classification concerns only the literal family in §44. It neither supplies a general finite-profile theorem nor resolves unrestricted primitive-input Question 6.1 or Q6.2. The prior hardness results of Theorem 22.1 and the remaining universal field-membership question are unaffected. Earlier unperturbed finite-horizon formulas do not acquire a perturbed scope. The sharp constants are asymptotic bounds with the explicit finite-parameter denominators in (56.1). New Lean proofs and kernel acceptance remain outstanding; ordinary independent referee endorsement is the verification status of the supplied mathematics.
+
+## 追加锚（本行以下为增补区）
