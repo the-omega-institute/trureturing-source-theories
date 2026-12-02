@@ -1,0 +1,416 @@
+Independent audit of fixed-frequency disjoint Calderón rescaling
+2 December 2026
+
+Both theorems in proof.txt pass. The scalar example disproves the
+literal Q5(1) in arXiv:1701.09056v2 in every dimension n ≥ 3 and at
+each prescribed real λ. For each λ the examples lie on a fixed
+smooth ball with connected boundary, and the conformally changed
+metric tends to the background metric in C∞. Below are the full
+Sobolev argument, the scope of the refutation, and line-specific
+corrections to the manuscript and its attribution.
+Audited proof.txt SHA-256
+f58790af9ebb9bee55085c01c22ea1230008d119fe2b16b8ca718411ad989484
+
+1. Exact source, normalization, and signs
+
+I checked the PDF and TeX of 1701.09056v2. Definition 2.2, p. 13,
+uses disjoint open patches and overline(Γ_D ∪ Γ_N) ≠ ∂M. Its (2.21)
+requires a smooth positive c and reads
+
+  ĝ = c⁴g,
+  Δ_g(c^(n−2)) + λ(c^(n−2) − c^(n+2)) = 0 on M,
+  c = 1 on Γ_D ∪ Γ_N,
+  c ≠ 1 on ∂M outside Γ_D ∪ Γ_N.
+
+The overline in the hypothesis is explicit in TeX. The last line
+expresses nontrivial boundary departure, which by continuity must
+occur outside the measured closures. The same PDE is (2.1), (2.5)
+in w notation, and (2.20) as a Dirichlet problem. In arXiv v1 the
+gauge system is numbered (2.20). Its (2.21) is the n = 2 reduction.
+The v2 PDF SHA-256 is
+4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/src/1701.09056v2
+https://arxiv.org/pdf/1701.09056v1
+
+Equations (1.1) and (1.4) use −Δ_g u = λu, with Δ_g = div_g grad_g.
+Equations (1.2)–(1.5) define the scalar derivative along the outward
+unit normal. The data are a global H^(1/2)(∂M) trace supported in
+Γ_D, with zero trace elsewhere. The energy-only weak pairing printed
+after (1.2) on p. 3 is missing −λ∫_M uV dV_g when λ ≠ 0. With a
+zero-trace lift V the energy alone equals λ∫_M uV dV_g, so it can
+depend on the choice of lift. The corrected pairing against the
+metric's own surface measure realizes the derivative in (1.2) and
+(1.5). Comparing the pairings directly, with the same boundary test
+and each metric's own measure, compares flux densities.
+https://arxiv.org/pdf/1701.09056v2
+
+Q5(1), §5, p. 22, assumes smooth metrics, a smooth connected
+boundary, disjoint open sets, and λ outside both Dirichlet spectra.
+It compares a single Γ_D→Γ_N block. It lists (1.6), (1.7) only
+in dimension two at zero frequency, and (2.21) in n ≥ 3 under
+the closure condition. The statement imposes no equality of induced
+boundary metrics. Proposition 1.1 assumes c = 1 on the measured
+patches for its conformal identity. Proposition 1.2 invokes local
+boundary determination for coincident input and output patches.
+Neither passage supplies a boundary-metric hypothesis for Q5(1).
+The journal landing page confirms the closure condition in the
+abstract. I retrieved the HAL manuscript deposited 12 June 2017.
+The body pages carrying (1.5), (2.21), and Q5(1) match the v2
+extracted text. The publisher's typeset body was inaccessible, so
+the precise refutation here is attributed to the arXiv formulation.
+https://arxiv.org/pdf/1701.09056v2
+https://hal.science/hal-01450001v2/file/GaugeInvarianceCorrected.pdf
+https://doi.org/10.1007/s00023-018-00755-2
+
+2. Conjugation, spectral transfer, and Sobolev operators
+
+Put p = (n+2)/(n−2) and w = c^(n−2). The PDE gives
+Δ_g w = λ(w^p − w) and w^p = c⁴w. In DKN's notation in
+(1.12)–(1.15), q_g,c = w^(−1)Δ_g w = λ(c⁴−1) and
+V_g,c,λ = q_g,c + λ(1−c⁴) = 0. With v = wu the exact identity is
+
+  c^(n+2)(−Δ_ĝ−λ)u
+    = (−Δ_g + w^(−1)Δ_g w − λc⁴)v
+    = (−Δ_g−λ)v.
+
+Equivalently, dV_ĝ = c^(2n)dV_g and the coefficient of the
+Dirichlet energy relative to g is c^(2n−4) = w². Thus
+c^(2n)(−Δ_ĝ−λ)u = −div_g(w²∇_g u) − λc^(2n)u.
+Expanding the divergence gives wΔ_g v − vΔ_g w, which yields
+the same identity because c^(2n)/w = c^(n+2) = c⁴w. These
+equalities hold distributionally for H¹ functions. Strict positivity
+on compact M makes multiplication by w an isomorphism of H¹ and
+H¹_0, commuting with trace. The two weak zero-trace kernels at λ
+are in bijection, including multiplicity if λ is an eigenvalue.
+The Dirichlet realizations are self-adjoint with compact resolvent,
+so this transfers the spectral condition at the chosen λ. The
+transfer concerns that λ alone.
+https://arxiv.org/pdf/1701.09056v2
+
+Write Σ = ∂M and work over the reals, with complex operators obtained
+by complexification. For h = g or ĝ let P_h be the solution map
+H^(1/2)(Σ) → H¹(M). It is bounded. Take a bounded H¹ lift of the
+trace, then solve for an H¹_0 correction. On H¹_0 the Helmholtz form
+is a compact perturbation of the coercive Dirichlet form by Rellich
+compactness, and the spectral condition gives invertibility by
+Fredholm. The trace theorem identifies all boundary trace spaces on
+Σ using equivalent Sobolev norms. In particular
+
+  P_ĝ f = w^(−1)P_g(w f)   for all f ∈ H^(1/2)(Σ).
+
+Let B_h(z,V) = ∫_M [⟨∇z,∇V⟩_h − λzV] dV_h.
+Define the flux density F_h f in the continuous dual of
+H^(1/2)(Σ) by ⟨F_h f,φ⟩ = B_h(P_h f,V), with V any H¹ lift of φ.
+Weak solvability makes this independent of the lift and bounded in
+f and φ. The scalar S_h f is F_h f divided by the smooth positive
+density dS_h. One fixed reference density can represent scalar
+distributions in H^(−1/2)(Σ) for both metrics.
+
+For smooth φ, use a smooth lift V. With v = P_g(w f), the
+coefficient and product rules give
+
+  B_ĝ(v/w,V)
+   = B_g(v,wV) − ∫_M [⟨∇w,∇(vV)⟩_g + (Δ_g w)vV] dV_g
+   = ⟨F_g(w f),wφ⟩ − ∫_Σ wf φ (∂_(ν_g)w) dS_g.
+
+In the first line the energy expands as E_g(v,wV) − E_g(w,vV)
+and the extra mass term is −λ(c⁴−1)w vV = −(Δ_g w)vV.
+The trace of vV is wf φ, so the second line follows from
+Green's identity with smooth w and H¹ test vV. Continuity extends
+the identity to every H^(1/2) test, with multiplication on the
+dual defined by transposition. Globally this gives
+
+  F_ĝ f = w F_g(w f) − wf (∂_(ν_g)w)dS_g,
+  S_ĝ f = c^(−n)[S_g(w f) − f ∂_(ν_g)w].
+
+Here dS_ĝ = c^(2n−2)dS_g, and ν_ĝ = c^(−2)ν_g with the same
+outward orientation. The last term vanishes on N for any f
+having zero trace there. Thus the factor on the output is c^(−n)
+for scalars and w = c^(n−2) for densities compared on the same Σ.
+Local homogeneous Dirichlet regularity makes both normal
+derivatives smooth on N, even for general H^(1/2) data vanishing
+there.
+
+These global identities restrict directly to DKN's support domain.
+They also give bounded maps from the ambient H^(1/2)(Σ) closure
+of C_c∞(D) to the dual of the analogous observation-test closure
+on N. To see the input completion, a trace with support contained
+in D has compact support in D, so it can be smoothed in charts
+within D. The identities also apply to ambient H^(1/2) traces
+vanishing almost everywhere off D, with restriction understood
+distributionally. No edge regularity assumption or identification
+of these two possible support spaces at exponent 1/2 is needed.
+
+3. Converse by boundary unique continuation
+
+Equality of the scalar operators gives, for every f ∈ C_c∞(D),
+the following pointwise identity on N by local smoothness.
+
+  S_g((w−c(x)^n) f)(x) = 0.
+
+If w(y₀) − c(x₀)^n ≠ 0, continuity gives neighborhoods U of x₀
+and V of y₀ in their respective patches on which the denominator
+w(y) − c(x)^n is nonzero for every (x,y) ∈ U×V. Fix a nonzero
+ψ ∈ C_c∞(V). For each x the quotient ψ/(w−c(x)^n), extended by
+zero, is smooth and compactly supported in D. The equality is
+available for every input at every observation point, so it can be
+applied to that input and evaluated at the chosen x. This yields
+S_g ψ(x) = 0 for every x ∈ U. The solution with zero Cauchy data
+on U is the single solution P_g ψ, independent of x.
+
+Flatten a boundary chart in U, extend the metric smoothly across it,
+and shrink to keep the extension positive definite. The solution
+has zero trace there, hence its extension by zero belongs locally
+to H¹. Testing the extended equation against any smooth function
+compactly supported in the full chart gives, by Green's identity
+on the original side, only the normal flux term on U. It vanishes,
+so the extension solves (−Δ−λ)z = 0 weakly across the interface.
+The exterior open set consists of zeros. Interior unique
+continuation for smooth elliptic operators with a smooth zeroth
+order term, first in the chart and then in the connected interior
+of M, gives P_g ψ = 0, contradicting its trace. This is a
+linear unique continuation argument for the g-solution at fixed λ.
+For a standard reference, DKN v2 uses Hörmander, The Analysis of
+Linear Partial Differential Operators IV, §28, and Tataru,
+Unique continuation for PDE's, Theorem 4, in its Proposition 1.2.
+https://arxiv.org/pdf/1701.09056v2
+
+It follows that w(y) = c(x)^n for all (x,y) ∈ N×D. Fixing one
+point in each patch gives constancy across all components of either
+patch, with c|D = a, c|N = b and a^(n−2) = b^n. For densities
+the same proof uses w(y) − w(x)^(−1), so w(x)w(y) = 1 and ab = 1.
+Both equations are sufficient by substitution into the full
+operator identities. The reverse scalar block imposes
+b^(n−2) = a^n, so both scalar blocks coincide exactly when
+a = b = 1. The density criterion is invariant under reversal.
+The symmetry of B_h also gives transposition of the density
+blocks, whereas scalar reciprocity uses dS_h. Equality of the
+induced metrics at a point of either patch forces the corresponding
+constant to be 1 and hence the other constant to be 1. Likewise,
+if the patch closures meet, continuity gives a = b and the
+rescaling conditions force both to be 1.
+
+4. Dirichlet implicit function theorem and the gauge obstruction
+
+For 0 < α < 1, write w = 1 + H_b + z, where H_b is a smooth fixed
+lift of the boundary perturbation and z belongs to the closed
+subspace of C^(2,α)(M) with zero trace. For disjoint patch closures
+and an open unmeasured set, take disjoint smooth cutoff supports
+away from a smaller open unmeasured patch and 0 ≤ χ_D,χ_N ≤ 1,
+each cutoff equal to 1 near its patch closure. For a > 0 and b > 0
+use the boundary trace
+
+  η_b = 1 + (a^(n−2)−1)χ_D + (b^(n−2)−1)χ_N,
+  a = b^(n/(n−2)) for scalars or a = b^(−1) for densities.
+
+It is positive and smooth, and a fixed smooth lift for each cutoff
+gives H_b depending smoothly on b with H_1 = 0. The map into
+C^(0,α)(M) is Δ_g w − λ(w^p−w), smooth on the open set where
+w is positive. At (b,z) = (1,0) its derivative in z is
+Δ_g − λ(p−1) = Δ_g − 4λ/(n−2). The Dirichlet eigenvalue
+to exclude for this isomorphism is −4λ/(n−2) for −Δ_g.
+The shifted Dirichlet Fredholm alternative and Schauder regularity
+give the isomorphism. Hence the IFT gives a unique nearby branch,
+positive by uniform closeness to 1. Bootstrapping the Dirichlet
+equation gives smoothness up to the boundary. The same isomorphism
+holds C^(k+2,α) with zero trace → C^(k,α), and local uniqueness
+in C^(2,α) identifies each higher-regularity branch on a possibly
+smaller parameter interval. This proves convergence in every
+C^k norm and hence C∞ convergence as b → 1.
+
+For the Euclidean ball the first Dirichlet eigenvalue is
+λ₁(B_1)/r². Choose r so it exceeds max{λ,−4λ/(n−2),0}.
+For λ ≥ 0 the linearized exclusion is automatic because the
+Dirichlet spectrum is positive. For λ < 0 the Helmholtz exclusion
+is automatic and the radius controls the linearized exclusion.
+With r fixed for the given λ, separated patches on S^(n−1)
+leave an open complement. For every nontrivial sufficiently small
+parameter b−1, Theorem 1 ensures both spectral admissibility and
+equality of the chosen cross block. The metric is c⁴g with
+c = w^(1/(n−2)) and tends to g in C∞. Each λ is prescribed
+before choosing the geometry and the branch. Within this PDE
+mechanism, if the same positive w solves the equation at two
+distinct frequencies, subtraction gives w^p = w and hence w ≡ 1.
+
+Write i for inclusion of either measured patch in ∂M. If Φ
+fixes that patch pointwise, Φ∘i = i, so i*Φ*g = i*g.
+Every conformal move (2.21) also preserves i*g, since its factor
+is 1 there. This invariant survives inverses and finite
+compositions, even with the identity admitted and the nontrivial
+departure clause relaxed. In the constructed pairs the restrictions
+are multiplied by a⁴ and b⁴, with both distinct from 1. This
+excludes all the listed n ≥ 3 gauges for the scalar pair under
+the literal hypotheses of Q5(1). The density pair belongs to the
+separate flux-density convention. In that convention both cross
+directions coincide for the density example.
+https://arxiv.org/pdf/1701.09056v2
+
+5. Prior treatment and scope
+
+DKN v2 Proposition 2.1 and Theorem 2.1 already treat the
+semilinear mechanism at arbitrary fixed real frequency on
+general smooth compact connected backgrounds, with c = 1 on
+both patches. Proposition 2.2 supplies positive solutions for
+arbitrary positive nontrivial smooth boundary η when λ ≥ 0
+and one-sided data η ≤ 1 when λ < 0. Although the application
+in Theorem 2.1 prescribes η = 1 on the measured patches, the
+barrier proof of Proposition 2.2 applies to the scalar example's
+traces at λ ≥ 0. At λ < 0 choose b < 1 so both scalar endpoint
+values of w are below 1 and interpolate with an outside value
+strictly between 0 and 1. The same proposition applies. Once
+the elementary endpoint weights and the boundary-metric invariant
+are supplied, this gives scalar existence on any smooth background
+with separated closures and λ outside its Dirichlet spectrum,
+including at a negative-frequency linearized resonance. This is
+a deduction from DKN's existence theorem. The nonresonant IFT
+provides the separate near-identity C∞ branch and treats both
+conventions at either sign. In particular the negative-frequency
+nontrivial density traces straddle 1.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/pdf/1803.00910v1
+
+The fixed-frequency endpoint rescaling predates the manuscript.
+In 1510.06559v1 Theorem 4.4 and in the published AIF Theorem 4.8,
+DKN take g = f(x)dx² + f(x)dy² + h(x)dz² on a toric cylinder
+and ĝ = c⁴g. For input at 0 and output at 1 the criterion
+used is c(0) = c(1)³. Formula (4.42) in v1, (4.35) in AIF,
+chooses h so that
+
+  c″ + (log h)′c′/2 + λ_DKN² f(c − c⁵) = 0.
+
+Since Δ_g c = [c″ + (log h)′c′/2]/f for x-dependent c, this
+is exactly the audited PDE in n = 3 with spectral parameter
+λ = λ_DKN². Thus Theorem 4.4 is already a general-frequency
+special case of the scalar sufficiency, with the background
+constructed along with c. Theorem 4.5 in v1, AIF Theorem 4.9,
+keeps an arbitrary background of that cylinder form at zero
+frequency and integrates (√h c′)′ = 0 with the same endpoints.
+The same-end antecedents in v1 Theorems 4.2–4.3 (AIF Theorems
+4.5 and 4.7) set c = 1 at the common measured end. Use the
+detailed AIF §§4.2–4.3 for the c⁴ convention. The
+warped-cylinder formula (3.16) in 1701.09056v2 and Lemma 3.3
+in the survey retain f(0)^(n−2)/f(1)^n in all n ≥ 3. If
+ĝ = (cf)⁴(dx²+g_K) and the effective one-dimensional
+potential is preserved, the ratio of the endpoint factors is
+c(0)^(n−2)/c(1)^n.
+https://arxiv.org/pdf/1510.06559v1
+https://www.numdam.org/item/10.5802/aif.3240.pdf
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/pdf/1803.00910v1
+
+DKN v2 §4, Theorem 4.1, and survey §3.2, Theorem 3.3, already
+give nonuniqueness modulo the normalized gauge at arbitrary fixed
+λ on smooth two-ended cylinders. Those examples use distinct
+isospectral effective potentials. Survey §3.3 extends that
+mechanism to a connected boundary with corners. The same-end
+conclusion invoked before v2 Q5 is based on the special
+Schrödinger models and partial-data hypotheses in Remark 3.4
+and its references. It cannot be transferred to arbitrary metrics
+by applying Proposition 1.1 without retaining the boundary
+multipliers. The present example has V_g,c,λ = 0, so its
+ambiguity occurs with the very same transformed interior equation.
+Theorem 1 classifies equality within that PDE class. For a general
+positive c, DKN's conjugation gives a weighted cross map for
+−Δ_g + V_g,c,λ at λ, with boundary weights c^(−n) and w.
+The UCP proof compares two copies of the same operator and gives
+no classification when the effective potential changes.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/pdf/1803.00910v1
+https://arxiv.org/pdf/1510.06559v1
+
+The follow-up search covered the DKN survey, relevant DKN papers
+and recent coauthored work, two Crossref bibliographic searches,
+and the 20 forward records from Semantic Scholar for the AHP DOI
+(the response had no next page). OpenAlex reports 24 citations
+for the DOI, but its forward list and search returned HTTP 429.
+The publisher exposed the AHP abstract and metadata. In the sources
+checked, I found no explicit classification by UCP for arbitrary
+disjoint patches or explicit smooth connected-boundary refutation
+of the unrestricted Q5(1) at every fixed λ. The provenance above
+establishes the earlier ingredients and special cases, with
+literature priority for the combined statement unresolved.
+The Crossref queries were “anisotropic Calderon disjoint data
+connected boundary non-uniqueness” and “conformal invariance
+Calderon Dirichlet Neumann disjoint boundary data.”
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00023-018-00755-2/citations?limit=40&fields=title,year,externalIds
+https://openalex.org/W2584652825
+
+In particular, 1805.05627v1 recalls the normalized conformal
+mechanism in (1.9) and later treats singular warped metrics.
+1901.10467v2 Theorem 1.1 concerns same-end data and a metric
+Hölder at that end. Daudé–Helffer–Kamran–Nicoleau 2406.14063v3
+§1.3 cites the earlier disjoint-data results, while its own
+nonzero-frequency construction is for the anisotropic conductivity
+equation with a fixed Euclidean mass term. The 2605.21705v2
+record is withdrawn and describes different inverse problems.
+2602.13703v1 Theorems 1.1–1.2 address full or same-end data
+within the Painlevé–Liouville class. 2606.29233v2 Theorems 1.1–1.2
+propagate harmonic same-patch equality with a common collar or
+under a common induced boundary metric and a spectral hypothesis.
+These settings leave the literal single-block smooth-ball
+comparison of Q5(1) as a separate statement.
+https://arxiv.org/pdf/1805.05627v1
+https://arxiv.org/pdf/1901.10467v2
+https://arxiv.org/pdf/2406.14063v3
+https://arxiv.org/abs/2605.21705v2
+https://arxiv.org/pdf/2602.13703v1
+https://arxiv.org/pdf/2606.29233v2
+
+At λ = 0 the present theorem recovers the adjacent audited
+harmonic classification and ball example, including the scalar,
+density, reverse, and one-point criteria. The adjacent necessity
+proof uses a signed bump and Hopf's lemma. The present UCP
+argument handles sign-changing Helmholtz solutions and supplies a
+method valid at every admissible frequency. For the zero-frequency
+existence statement the adjacent proof takes the harmonic extension
+of arbitrary positive interpolated endpoint values. In the separate
+common-collar construction on D²×T^(n−2), the induced boundary
+metric is shared and the cross discrepancy is nonzero and
+exponentially small. The exact ball examples change the metric on
+both measured patches. Within the present PDE class a one-point
+normalization restores c = 1 on D∪N. General uniqueness with a
+prescribed measured boundary metric is outside this classification.
+../calderon-harmonic-boundary-rescaling-20261202/proof.txt
+../calderon-harmonic-boundary-rescaling-20261202/audit.txt
+../external-pde-identifiability-anchor-20261202/proof-revised.txt
+
+6. Specific manuscript corrections
+
+- Lines 5–7. Write the closure condition as
+  overline(D∪N) ⊊ ∂M. Theorem 1 needs only nonempty disjoint
+  open patches. State the connected-boundary Q5(1) hypothesis
+  for the example and use the closure condition there.
+
+- Lines 25–48. Insert the signed operator identity and the ambient
+  Green formulas in §2. Replace “the opposite normal scaling”
+  with ν_ĝ = c^(−2)ν_g and dS_ĝ = c^(2n−2)dS_g. The
+  multiplier c^(n−2) is relative to F_g for the cross density,
+  while dS_ĝ/dS_g = c^(2n−2). Specify which density is used in
+  the scalar dual pairing and include the mass term omitted in
+  the source's weak display.
+
+- Lines 51–69. Say explicitly that equality of outputs gives
+  pointwise equality on N by homogeneous Dirichlet regularity.
+  Choose U×V with nonvanishing denominator, then state that the
+  trial input depends on x while P_g ψ is fixed. Cite the weak
+  Green calculation for extension by zero and apply interior
+  UCP on the connected interior.
+
+- Lines 77–111. Use “ĝ tends to g in C∞ as b → 1” and explicitly
+  describe the fixed-background assertion as an equal-data and
+  gauge-inequivalence construction. To invoke Q5(1) on that
+  background also require connected boundary. Exhibit the cutoff
+  trace and the zero-trace Hölder spaces from §4. Give the tangent
+  pullback identity for (1.6), which also verifies the assertion
+  about inverse moves and compositions.
+
+- Lines 121–132. Replace “reused verbatim” with “the PDE is the
+  w-form of the differential equation in (2.21), and the
+  conjugation is (1.12)–(1.15).” Credit Proposition 2.2 for
+  positive solutions with the relevant boundary values and
+  1510.06559v1 Theorem 4.4 for the fixed-frequency n = 3 example.
+  Reserve the scope advance for the arbitrary-patch converse,
+  the C∞-small branched construction and its application to
+  the literal smooth connected-boundary question at prescribed
+  frequencies beyond the adjacent zero-frequency result.

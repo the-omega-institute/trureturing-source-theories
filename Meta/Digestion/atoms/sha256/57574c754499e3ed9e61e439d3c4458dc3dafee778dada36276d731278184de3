@@ -1,0 +1,13 @@
+**推论 7.2（Equal total volume at fixed frequency）。** In the ball construction of Theorem 7.1, each convention admits a branch with $\operatorname{Vol}_{\widehat g_b}(M)=\operatorname{Vol}_g(M)$, retaining the asserted equal data, gauge inequivalence for $b\ne1$, and $C^\infty$ convergence.
+
+**Proof.** Keep the ball with $\lambda_1>\max\{\lambda,-4\lambda/(n-2),0\}$ and add $t\chi$ to $\eta_b$, where $\chi\ge0$ is smooth, nonzero, and compactly supported in the unmeasured boundary region. The first implicit function theorem, now with parameters $(b,t)$, gives $w(b,t)$ with $w(1,0)=1$. Positivity, smoothness, and convergence follow as above. The patch values are independent of $t$. Write $\kappa=4\lambda/(n-2)$ and $Z=\partial_t w(1,0)$. Differentiation gives $(-\Delta_g+\kappa)Z=0$ with trace $\chi$. For $v\in H^1_0(M)$, the first-eigenvalue inequality gives
+$$
+\int_M\left(|\nabla_g v|^2+\kappa v^2\right)dV_g
+\ \ge\ \min\{1,1+\kappa/\lambda_1\}\int_M|\nabla_g v|^2\,dV_g .
+$$
+The coefficient is positive, and Poincaré gives coercivity in $H_0^1$. The negative part $Z_-=\max\{-Z,0\}$ belongs to $H^1_0$ because $\chi\ge0$. Testing gives zero equal to the negative of this quadratic form at $Z_-$, so $Z_-=0$. The strictly positive trace somewhere and continuity imply $Z>0$ on a set of positive interior volume. The smooth function $V(b,t)=\int_M w(b,t)^{2n/(n-2)}\,dV_g$ therefore satisfies
+$$
+\partial_t V(1,0)=\frac{2n}{n-2}\int_M Z\,dV_g>0.
+$$
+The ordinary implicit function theorem applied to $V(b,t)-\operatorname{Vol}_g(M)$ gives a smooth $t=t(b)$ with $t(1)=0$. Along this branch the unchanged measured traces and Theorem 6.1 give the spectral transfer and exact data equality. The same induced-metric invariant gives gauge inequivalence. [Equal-volume derivation](../calderon-fixed-frequency-20261202/equal-volume-extension.txt)
+
