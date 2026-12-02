@@ -1,0 +1,221 @@
+Independent audit of the exact calibrated Yang Poisson copy clock exponent
+2 December 2026
+
+PASS. For every fixed lambda > 0 and integer j >= 0, the exponent under the
+literal unconditional type-I budget is r_* + H(r_*), where H(r_*) = G(r_*)
+at the unique r_* in (D + jc/lambda, D + (j+1)c/lambda). Equations (1)–(9)
+give the claimed limit for arbitrary collective effects. One phrase about
+the direction of a rate bound needs clarification, as detailed below.
+
+SHA-256 of the audited proof.txt
+effeff8402526ac52decf22baaa5703a11edad052057152c5de5ff7496e0774c
+
+1. Primary sources and the physical experiment
+
+I read both pinned versions of
+docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md from local Git
+objects. The #228 revision appends §14 and retains the #222 formulas.
+
+Theory #222, merge 5f4325f6aa87dbe33a87adc41ee6d9b919e45665, §§9–12.
+SHA-256 34699cd5e1a5d987aeec437c7ab40b5275534bb88b94e7e558b4a9ae7f6eb548
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222
+
+Theory #228, merge dd68e0e2a06653b7244d60253cc4d518273c0d46, §14.
+SHA-256 b17b753e81937d95ba77e885d3b3debeb5457dc5a7eb79a4ee2595cb9fb0665c
+https://github.com/the-omega-institute/trureturing-source-theories/pull/228
+
+#222 Proposition 9.1 gives the ordinary return's actual bit-zero tail
+mass q_A p_{>m}/(2q_{>m}) against p_A/2 under the source. The coherent
+head, bit-one tail and spin prefixes have the same conditional states.
+Compression to the full central record and a slice by each common
+conditional state preserve both errors and realize every conditional Bell
+effect (§12). This applies at each observed N and hence to the whole
+direct sum. The count probability cancels in each transcript ratio.
+
+On the Bell factor, K_theta = I_4/16 + (3/4)|B_theta><B_theta|, with
+B_theta = (|00> + exp(i theta)|11>)/sqrt(2). The return is the null
+tau = K_0 and the source is the alternative rho = K_{pi/2}. The top
+projectors have overlap 1/2 and do not commute. Their log densities are
+-(log 16) I + (log 13)|B_theta><B_theta|. Thus D = (3/8) log 13 and
+the Petz trace and its endpoint derivatives are
+
+  C(t) = (18 + 13^(1-t) + 13^t)/32,
+  C(0) = C(1) = 1,  C'(0) = -D,  C'(1) = D.
+
+For an independent check of the sandwiched trace, in a rho eigenbasis
+on span{|00>,|11>} the tau block has diagonal entries 7/16 and
+off-diagonal magnitude 6/16. With a=t/(1+t), y=13^(-a), let l_+ and
+l_- be the eigenvalues of the matrix with diagonals 7y, 7 and
+off-diagonal entries 6 sqrt(y) after a phase change. The two other
+eigenvalues of the conjugated density are 16^(a-1). Consequently
+Q(t) = (l_+^(1+t) + l_-^(1+t) + 2)/16. In particular
+Q(1) = (49(1+1/13) + 72/sqrt(13) + 2)/16. Differentiating the
+matrix trace at zero gives Q'(0) = Tr tau(log tau - log rho) = D.
+
+The high stay in #222 Corollary 10.2 and #228 §14 has all resolved
+splits (3/5,2/5) in the return and (delta_{K+i},1-delta_{K+i}) in
+the source, with delta_k = exp(-ck)/2. The differing bit-zero tail has
+mass 1/[2(K+1)] under either law. Formula (21) gives its conditional
+return pair and merged masses 2^(-i) and 2^(-h). Writing
+L_i = log((K+i)(K+i+1)/(K+1)) - i log 2, the log likelihood of
+return divided by source on the rare, common and merged sites is
+
+  rare    L_i + c(K+i) + log(6/5)
+  common  L_i + log((2/5)/(1-delta_{K+i}))
+  merged  -h log 2 + log(1+h/(K+1)).
+
+The likelihood is one outside that bit-zero tail. This gives exactly
+p_K = (3/10)(1-2^(-h))/(K+1), in agreement with #228 Lemma 14.1.
+Poisson thinning gives J ~ Pois((3/10) lambda) at every K and
+Lambda/M -> 1. #228 treats deterministic copy counts. The sibling
+calibration proof treats nonzero subexponential offsets and its
+exact-calibration.txt treats strict interior bounds. The argument
+audited here derives the exact limit directly from the pinned formulas.
+
+2. Weighted quantum testing and localization
+
+For T accepting the null, the weighted minimum is
+1 - Tr(tau^N - exp(x) rho^N)_+, with a spectral projection of the
+positive difference attaining the minimum. The Chernoff trace
+inequality with powers 1-t,t gives h_N(x) <= exp(tx) C(t)^N.
+For the reverse estimate, the overlap inequality with the optimal
+projection gives 2 h_N(Nb) >= sum_{i,l} min(p_i,exp(Nb)q_l)
+|<e_i,f_l>|^2. The two sums over squares evaluate to the respective
+null rejection and weighted alternative acceptance. Tensor eigenbases
+turn the overlap sum into E_tau exp[-(Z_N-Nb)_+] for independent
+single-copy scores with E_tau exp(-tZ) = C(t). In the tilted window
+Z_N/N near z_t = -(log C)'(t), returning to the original law yields
+a limsup bound on the negative log per copy of
+-log C(t) - t z_t + (z_t-b)_+. The signs at t=0 and t=1 are
+z_0 <= b and z_1 >= b, respectively, when those endpoints maximize
+(3). The bound then equals -log C(t)-t b at either endpoint and
+at an interior maximizer. Monotonicity in b and the Lipschitz bound
+on the rate justify b_N -> b.
+
+Precise wording correction for proof.txt lines 67–70. Replace
+"the classical Bayesian cost has lower exponential rate bound" with
+"on the window of half-width eta, the classical Bayesian cost is
+bounded below by exp(-N[R_t+(1+t)eta+o_N(1)]), where R_t is the
+expression below." Equivalently the expression bounds the limsup of
+the negative log rate after shrinking the window.
+
+At order 1+t, binary sandwiched Rényi data processing and tensor
+additivity give A^(1+t) B^(-t) <= Q(t)^N for the conditional null and
+alternative acceptances of the optimizing projection. On positive
+payoff B <= exp(-x) A. Hence g_N(x) <= A <= exp(-tx) Q(t)^N.
+Faithfulness handles B=0, and the bounds with the empty tensor
+also hold at N=0. The trace inequality is Audenaert et al.,
+arXiv:quant-ph/0610027. For the other input, see Beigi, arXiv:1306.5920.
+https://arxiv.org/abs/quant-ph/0610027
+https://arxiv.org/abs/1306.5920
+
+There are exactly N+1 distinct eigenvalues of rho^N. Pinching tau^N
+commutes with the rho^N conjugating powers. The resulting trace
+moment under bar_tau_N is between (N+1)^(-(1+s)) Q(s)^N and Q(s)^N,
+by the pinching order inequality and Schatten-norm contractivity.
+Thus q=log Q is the limiting normalized log moment and is convex
+and differentiable. For the score W_N of the pinched pair, tilt by
+exp(t W_N) divided by its expectation. For fixed small s>0 the
+upper and lower tails away from z=q'(t) have normalized log bounds
+q(t+s)-q(t)-s(z+eta) and q(t-s)-q(t)+s(z-eta). Both are strictly
+negative for small enough s, with t-s>0. This also applies at t=1
+since the Bell trace is smooth on both sides of one. Returning to
+the original measure costs at most t(z+eta)-q(t) per copy on the
+window. Its projection has the same tau^N and bar_tau_N mass. If
+x/N <= z-2eta, the weighted rho^N probability is at most
+exp(-N eta) times that mass, proving (5) along any such sequence.
+
+3. Poisson moments, count selection and endpoint stationarity
+
+Subtracting cK at the marked sites leaves a resolved residual of
+absolute value at most log K + i log 2 + O(1), uniformly for i<=h,
+since 0<c<log 2. The merged residual is negative and its conditional
+mass is 2^(-h). Both signs of the exponential tilt have total
+unconditional tail contribution O(K^(|t|-1)) for |t|<1, using the
+geometric ratio 2^(-(1-|t|)). By splitting, the nonmarked process
+is independent of the mark counts. The nonmarked log moment at
+weight B^N exp(tU) is
+Lambda [B sum_nonmark p_x exp(tU_x) - sum_nonmark p_x], where p_x
+denotes the one-copy null record probability. Dividing by M yields
+B-1. This uses the full state-independent count clock, including
+the probability of having no copies.
+
+For A_K the Chernoff factor is exp(t r M) exp(-t S) C(t)^N.
+The sum of the marked factors over J>=j+1 has rate t a_1, since
+each mark contributes exp(-t cK + O(h+log K)) times a fixed
+constant and Pr(J=j+1)>0. For B_K the bound is
+exp(-t r M) exp(t S) Q(t)^N. The sum over J<=j has growth
+rate t a_0, from the analogous factor with +t cK and Pr(J=j)>0,
+also for j=0. These signs produce (1) as lower bounds on the
+negative log rates. First fix 0<t<1 and take K to infinity, then
+use continuity to include t=1. In fact at t=1 with positive
+residual weight, the nonmarked moment's normalized log tends
+to B(1+2/75)-1. Its additional term comes from the resolved
+common sites, whose sum of p_x exp(U_x) tends to
+((2/5)^2/2) sum_{i>=1} 4^(-i) = 2/75. The proof uses precisely
+the left limit from t<1.
+
+For the matching cylinder, the first rare and first common counts
+have means tending to 3 lambda/20 and lambda/10, respectively.
+Prescribing l first rare visits and suppressing the tail categories
+outside the first pair costs O(1) on the log scale. Prescribing
+k=floor(u M/log K) first common visits gives k log k+O(k)
+= u M+o(M) for u>0 and bounded cost for u=0. Their residual
+is log K+O(1) each. Taking floor(n M)-l-k visits off the tail
+gives cost M I(n)+o(M) by Stirling and leaves N=floor(n M).
+Every transcript in this event has J=l and S/M -> l c/lambda+u.
+
+For H take n=C(t), l=j+1, u=0 at a maximizing t. Its interior
+stationarity is r-a_1=-C'(t). At t=1 its left derivative condition
+is r-a_1<=-C'(1). Dividing by n gives the same stationarity or
+endpoint inequality for the fixed-count maximum (3) by convexity
+of log C. Combining the matched quantum cost with I(n) yields H.
+
+For G take n=Q(t), l=j, z=q'(t). Then u_*=r-a_0-Q'(t) is zero
+at an interior maximizer and nonnegative at one, because the left
+derivative of the concave objective is r-a_0-Q'(1)>=0. Use the
+cylinder with u=u_*+3n eta to have x/N -> z-3eta and apply (5).
+The rate as eta decreases to zero is
+
+  I(n)+u_*+n(tz-q(t)) = 1-Q(t)+t(r-a_0)+(1-t)u_* = G(r).
+
+This checks both the slope and unit cost of the common-site
+fluctuation at t=1. For example, writing Delta=c/lambda and
+x=r_*-a_0, both endpoints are active whenever
+Delta >= max(2D+Q(1)-1, 2Q'(1)-Q(1)+1). The root is then
+x=(Delta+Q(1)-1)/2 and the final exponent simplifies to a_1.
+As a numerical check of the Bell formulas, Q(1) is about 4.67115236
+and Q'(1) is about 8.60272739. At lambda=0.01 both endpoints are
+active, x is about 12.25224285 and u_* is strictly positive.
+
+4. Threshold and optimal exponent
+
+For each K the attainable error set is convex and compact by
+blockwise subsequences and dominated convergence under both laws.
+Strict feasibility follows from T=I and epsilon>0. Rescaling the
+positive multiplier eta of alpha by eta=exp(-rM) gives
+beta_K=sup_r exp(-rM)(L_K(r)-epsilon). The zero multiplier
+contributes zero. Blockwise minimization uses x=rM-S. Since
+h_N=1-g_N and the probability of J<=j equals epsilon exactly,
+L_K(r)-epsilon=A_K(r)-B_K(r).
+
+At E_0 the G rate is zero and H is positive, with the reverse
+at E_1. Supporting slopes at t=0 follow from C'(0)=-D and
+Q'(0)=D. In the open interval positive maximizing t gives strict
+decrease of H and strict increase of G by evaluation at the
+respective optimizers. Their unique crossing is therefore interior.
+For r above the crossing, A_K-B_K is eventually positive and has
+rate H(r), which gives limsup(-log beta_K)/M <= r+H(r).
+For r_0 below the crossing, L_K(r_0)-epsilon<0 eventually, and
+monotonicity excludes all r<=r_0 from improving the dual value.
+For r>=r_0, exp(-rM)A_K(r) is nonincreasing because each
+term is the infimum of a nonnegative null error times exp(-rM)
+plus an alternative term independent of r. Dropping B_K yields
+liminf(-log beta_K)/M >= r_0+H(r_0). Continuity gives the claimed
+transform. The proof avoids estimating the difference precisely at
+the crossing, where its two terms have identical exponential rates.
+
+The strict upper bound follows from 1-C(t)<=tD. For t<1 the
+objective is strictly below E_1-r_* and at t=1 it equals
+E_1-r_*-D. The lower bound is strict because r_*>E_0 and H>=0.
+Normalizing by Lambda gives the same exponent.

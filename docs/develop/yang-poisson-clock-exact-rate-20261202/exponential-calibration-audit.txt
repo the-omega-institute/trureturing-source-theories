@@ -1,0 +1,268 @@
+Independent audit of exponential Poisson-clock calibration
+2 December 2026
+
+SHA-256
+  225068d29c7abc8ac9db10163bf4f669366345830e3d0b691c8fd24c58d89c02  exponential-calibration.txt
+  24911ee7a86fce8c36274039d129e57f2b032e5d6e23f6f53b17584316d0f6fd  proof.txt
+
+The current proof.txt spells out the tilted-window lower bound in
+§2. The annealed rate formulas and their use in this audit agree
+with this revision.
+
+Verdict. The signed exponent formulas, the endpoint and critical-rate
+cases, the large-gap plateau, and both Bell formulas are correct
+conditional on the annealed rates of proof.txt §3. The audit proves
+the b=0 limits directly. In the strict large-gap regime g>g_c, the
+positive-offset exponent already equals the exactly calibrated value
+for b>=D. The negative-offset equality threshold is always d_*.
+Thus d_* is a sufficient threshold for both signs and is the sharp
+common threshold.
+
+1. Physical clock and transfer of the rates (source lines 4–10, 23–31)
+
+Fix lambda>0 and the integer j>=0, set M=lambda K and mu=nu lambda,
+and hold epsilon=Pr(Pois(mu)<=j) fixed. The one-copy laws and the
+ordered Bell pair remain those of proof.txt. The experiment supplies
+N~Pois(Lambda_K) under both hypotheses, with the draw independent
+of copy preparation. Its common weight cancels in the classical
+likelihood ratio S. The error-preserving record reduction includes
+the central number record and leaves a collective Bell effect
+conditional on that record and N. There is one unconditional type I
+budget across all N. J is the count of marked sites in that record.
+
+The null mark probability p_K=nu(1-2^(-h))/(K+1) is fixed by the
+physical states. Given N, J is binomial with parameters N,p_K.
+Poisson thinning gives J~Pois(Lambda_K p_K) and independence of
+counts of disjoint site classes. In particular the marked and
+unmarked counts are independent before conditioning on N, and
+N is their sum. A prescribed offset zeta_K is realized with the
+single common intensity
+
+  Lambda_K = (mu+zeta_K)/p_K
+           = (lambda+zeta_K/nu)(K+1)/(1-2^(-h)).
+
+This is positive eventually and Lambda_K/M tends to 1. The ratios
+of all perturbed null site intensities to their exactly calibrated
+values equal 1+zeta_K/mu. Thus each fixed site retains its own limit,
+the total tail intensity stays bounded, and the bulk intensity
+remains M(1+o(1)). These are the intensity properties used in
+proof.txt (6)–(7), including the positive limits for the first
+marked and first-pair common sites.
+
+The rate transfer also follows directly from a change of intensity.
+With Lambda_K^0 the exactly calibrated mean, the density ratio of
+the perturbed null record law to the exactly calibrated one is
+exp(-(Lambda_K-Lambda_K^0)) (Lambda_K/Lambda_K^0)^N. Its log is o(M)
+uniformly on N<=LM for each fixed L>1. For both Poisson laws the
+probability of N>LM is at most exp(-M[I(L)+o(1)]), where
+I(L)=L log L-L+1 tends to infinity. The integrands in A_K and B_K
+are in [0,1] and depend on the record through functions common to
+both intensities. For a finite exact rate choose I(L) above that
+rate. Removing the count tail preserves the rate, and the uniform
+density ratio preserves it on the remaining records. In particular
+the rates of A_K(r) and B_K(r) are H(r) and G(r) at each fixed
+r in (E_0,E_1). The same comparison preserves the one-sided rate
+bounds wherever they are used. Normalization by Lambda_K gives
+the same limits because Lambda_K/M tends to 1.
+
+2. Dual identity, signs, and crossing (source lines 27–56)
+
+Write F_j(v)=exp(-v) sum_(m=0)^j v^m/m!. Differentiation and
+telescoping give F'_j(v)=-exp(-v)v^j/j!, including j=0. Therefore
+
+  delta_K = F_j(mu+zeta_K)-F_j(mu)
+          = -pi_j(mu) zeta_K (1+o(1)),    pi_j(mu)>0.
+
+The sign reverses and |delta_K| has rate b, including b=0 and
+b=+infinity, with rate defined as the limit of -log|delta_K|/M.
+Since h_N=1-g_N, the dual identity for
+D_K(r)=L_K(r)-epsilon is D_K(r)=A_K(r)-B_K(r)+delta_K.
+The optimal beta_K is sup_r exp(-rM)D_K(r) by proof.txt (8).
+
+The t=0 slopes of the objectives for H and G are E_1-r and
+r-E_0, respectively. Convexity of C and Q gives H(E_1)=0 and
+G(E_0)=0 by their supporting lines at t=0. The maxima are
+continuous in r, and are positive throughout (E_0,E_1). Their
+maximizers there have t>0. Evaluating the maximizer of H at the
+larger r on the smaller r proves strict decrease. Evaluating the
+maximizer of G at the smaller r on the larger r proves strict
+increase. At E_0, H>0, and at E_1, G>0. Hence the crossing r_*
+is unique and d_*=H(r_*)=G(r_*)>0.
+
+For zeta_K>0, D_K=A_K-(B_K+|delta_K|). The two competing rates
+are H and min(G,b). If H<min(G,b), D_K is eventually positive
+with rate H. If H>min(G,b), D_K is eventually negative with
+absolute rate min(G,b). For 0<b<d_*, the unique H(r_b)=b occurs
+at r_b>r_*, where G(r_b)>d_*>b. Below r_b, H>b, so H>min(G,b).
+Above r_b, H<b and H<G. For b>=d_*, below r_* one has H>G,
+so H>min(G,b). Above r_* one has H<d_*<=b and H<G.
+
+For zeta_K<0, D_K=(A_K+delta_K)-B_K. The competing rates
+are min(H,b) and G. If min(H,b)<G, D_K is eventually positive
+with rate min(H,b). If min(H,b)>G, D_K is eventually negative
+with absolute rate G. For 0<b<d_*, the unique G(r_b)=b occurs
+at r_b<r_*, where H(r_b)>d_*>b. Below r_b one has G<b and G<H.
+Above r_b, G>b, so G>min(H,b). For b>=d_*, below r_* one has
+G<d_*<=b and G<H. Above r_* one has H<G, so G>min(H,b).
+
+For either sign, strictly unequal rates give the stated dominance
+by taking the ratio of the faster-decaying term to the other one.
+The rate of a sum of nonnegative terms is the minimum of their
+rates. At b=d_* the comparisons on the two open sides still hold.
+At b=+infinity, min(H,b)=H and min(G,b)=G at fixed interior r.
+The argument uses only strict comparisons on the two sides
+and allows arbitrary cancellation at the crossing itself.
+
+For a fixed r_0 below the crossing in (E_0,E_1), monotonicity of
+L_K in r gives D_K(r)<=D_K(r_0)<0 for r<=r_0 and large K. For
+r>=r_0, the dual objective is bounded above by exp(-r_0 M)A_K(r_0)
+when delta_K<0, and by exp(-r_0 M)[A_K(r_0)+delta_K] when
+delta_K>0. Indeed exp(-rM)h_N(rM-S) is the minimum over effects
+of exp(-rM) times the null error plus exp(-S) times the alternative
+error. It is nonincreasing in r, as is exp(-rM)delta_K for
+delta_K>0. Thus the bounds on beta_K give a liminf of its negative
+log exponent at least r_0+H(r_0) or r_0+min(H(r_0),b), respectively.
+For a fixed r above the crossing, the positive objective there
+gives the corresponding limsup bound with r in place of r_0.
+By continuity the limit is r_b+b for 0<b<d_* and r_*+d_* for
+b>=d_*. At exact zero offset D_K=A_K-B_K, and the same bracketing
+at r_* gives r_*+d_*. Every comparison applies on any subsequence
+with the stated sign and magnitude limit.
+
+3. Subexponential offset b=0 (source lines 19–21, 54–56)
+
+At each fixed interior r, H(r),G(r)>0. For delta_K<0 this gives
+D_K(r)<0 eventually and the same weighted A_K(r) bound on beta_K.
+Letting r increase to E_1 gives liminf -log(beta_K)/M>=E_1.
+For delta_K>0, D_K(r)>0 eventually with rate zero, so using that
+r in the dual gives limsup -log(beta_K)/M<=r. Letting r decrease
+to E_0 gives the bound by E_0. Use fixed thresholds outside
+the interval for the two opposite bounds.
+
+For fixed l>=0, use the null event with exactly l visits to the
+first marked site, zero visits to all other tail sites, and bulk
+count within o(M) of M. Poisson concentration permits such a
+window with probability tending to one for the bulk count.
+The tail specification has probability bounded below, by thinning,
+the positive first-mark intensity limit, and bounded total tail
+intensity. On this event J=l, N/M tends uniformly to 1 and
+S/M tends uniformly to lc/lambda, using the remainder bound per
+marked visit in proof.txt.
+
+For r>E_1 use l=j+1. Then (rM-S)/N tends to r-a_1>D.
+Since (log Q)'(0)=D, a fixed small t>0 in proof.txt (4) makes
+g_N(rM-S)<=exp(-eta M) on this event for some eta>0. This bounds
+A_K(r) below by a positive constant via h_N=1-g_N. The quantity
+B_K(r) tends to zero by its monotonic decrease and its positive
+rate at an interior point. Since delta_K tends to zero, the dual
+at r bounds limsup -log(beta_K)/M by r. Taking r down to E_1
+completes the positive-offset limit.
+
+For r_0<E_0 use l=j. Now (r_0 M-S)/N tends to r_0-a_0<D.
+Since (log C)'(0)=-D, the Chernoff bound in proof.txt §2
+makes h_N(r_0 M-S)<=exp(-eta M) on the event for some eta>0.
+It follows that B_K(r_0) is bounded below. The quantity A_K(r_0)
+tends to zero by its monotonic increase and its positive rate at
+an interior point. With delta_K tending to zero, D_K(r_0)<0
+eventually. Terms at r<=r_0 are then nonpositive. At r>=r_0
+the dual objective is at most exp(-r_0 M), because L_K(r)<=1
+by the always-reject effect. Thus liminf -log(beta_K)/M>=r_0.
+Taking r_0 up to E_0 completes the negative-offset limit.
+
+4. Exact Bell matrices (source lines 65, 77–84)
+
+The physical pair has K_theta=I_4/16+(3/4)|B_theta><B_theta|,
+where B_theta=(|00>+exp(i theta)|11>)/sqrt(2). For tau=K_0
+and rho=K_(pi/2), the top projections have trace overlap 1/2.
+Their complements give the ordered top-top, top-low, low-top,
+low-low overlaps 1/2, 1/2, 1/2, 5/2. The eigenvalues are
+13/16 and 1/16. The four terms give exactly
+
+  C(t)=9/16+(13^t+13^(1-t))/32.
+
+In particular C(0)=C(1)=1, C is strictly convex, and
+C'(1)=-C'(0)=(3/8)log 13. The relative entropy in either order
+equals D=(3/8)log 13, since the mass of one density on its own
+top projection is 13/16 and on the other's is 7/16.
+
+In a rho eigenbasis of the Bell-vector span, tau has both diagonals
+7/16 and off-diagonal modulus 6/16. The densities are I/16 on
+the two-dimensional common complement. For v=t/(1+t), put
+w=13^(-v). Conjugation by rho^(-v/2) gives an active matrix
+16^(v-1) times the matrix with diagonals 7w,7 and off-diagonal
+modulus 6 sqrt(w). With m_+,m_- its eigenvalues before the
+16^(v-1) factor, the full formula is
+
+  m_± = [7(1+w) ± sqrt(49(1-w)^2+144w)]/2,
+  Q(t) = [m_+^(1+t)+m_-^(1+t)+2]/16.
+
+For t=1 the active trace of the square before the factor is
+49(1+w^2)+72w, giving
+
+  Q(1) = [49(1+1/13)+72/sqrt(13)+2]/16.
+
+This checks the complement contribution 2/16 and the orientation
+of the sandwich. At t=0, Q(0)=1. Differentiating the trace of
+the power at zero gives Tr(tau log tau)-Tr(tau log rho)=D,
+from the exponent derivative and the two sandwich derivatives.
+Hence Q'(0)=(log Q)'(0)=D as used above.
+
+Bell and clock provenance. Theory #222 §12 and the clock statement
+in Theory §15 were read in the local YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md
+(SHA-256 2661aa31f6a325ead3b8bc58098251a7a05fe05ae908734d2edc021770d2594b).
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222
+https://github.com/the-omega-institute/trureturing-source-theories/pull/228
+
+5. Exact plateau and monotonicity (source lines 58–75)
+
+Write x=r-a_0 and g=a_1-a_0=c/lambda>0. Then
+H(a_0+x)=max_t [1-C(t)+t(g-x)] and G(a_0+x)=G_0(x).
+By the supporting-line inequality for Q, G_0(D)=0. Its
+t=0 objective slope is x-D, so the value is positive for x>D.
+The positive maximizer proves strict increase on (D,infinity)
+and the t=1 value x+1-Q(1) proves unboundedness. Continuity
+therefore gives unique x_c>D with G_0(x_c)=D and g_c=x_c+D>2D.
+
+The concave H objective has derivative g-x-C'(1)=g-x-D
+at t=1. Its maximum is at t=1 exactly when g-x>=D, including
+equality. In that case H(a_0+x)=g-x. For g>=g_c, the strictly
+increasing x+G_0(x) on [x_c,infinity) takes the value g at a
+unique x>=x_c. There G_0(x)>=D implies g-x>=D. Also
+D<x<g<D+g, so this is the interior H=G_0 crossing. Its
+exponent is a_0+x+g-x=a_1=(j+1)c/lambda. Conversely, if t=1
+maximizes H at the crossing, then g-x=G_0(x)>=D and x>=x_c,
+so g>=g_c. For g<g_c, the H maximum is strictly above the
+t=1 value, giving an exponent strictly above a_1. This uses
+the dual optimum over all collective effects.
+
+For 0<b<d_*, the negative-offset root increases with b, so its
+exponent r_b+b is strictly increasing from E_0 up to the exact
+value. The positive-offset root decreases with b. The sum r+H(r)
+is nondecreasing in r, since it maximizes affine functions with
+slopes 1-t. It is constant at a_1 for r<=a_1-D. It increases
+strictly whenever the larger of two thresholds exceeds a_1-D.
+To see strictness, take a maximizer at the smaller threshold.
+If t<1, its affine contribution strictly increases. If t=1,
+its value is a_1, which the maximum at the larger threshold
+strictly exceeds by the endpoint derivative test.
+
+Consequently the positive-offset exponent is nonincreasing
+from E_1, with first equality to the exact value at b=d_* for
+g<=g_c. For g<g_c the crossing satisfies r_*>a_1-D, so d_*<D.
+At g=g_c one has d_*=D. For g>g_c, the plateau
+calculation gives d_*>D, and H(a_1-D)=D with strict decrease
+where H is positive. Thus for D<=b<d_* the positive-offset
+root is r_b=a_1-b and already gives a_1. For all 0<b<d_* the
+negative-offset exponent is strictly below the exact value.
+The positive-offset exponent is strictly below E_1 for b>0.
+Indeed at any interior r, the t<1 objective values in H(r)
+are bounded by t(E_1-r)<E_1-r using the tangent at zero,
+and the t=1 value is E_1-r-D. The maximum is attained, so
+r+H(r)<E_1. Since r_*>E_0 and d_*>0, the exact value is
+strictly inside (E_0,E_1).
+
+Numerical illustration. Evaluating the two-eigenvalue formula
+for Q, maximizing on [0,1], and bisecting G_0(x)=D gives
+Q(1)≈4.67115236, x_c≈3.76890008, g_c≈4.73075609, and
+c/g_c≈0.04403806. At g=5, the exact crossing has
+x≈3.93726679 and d_*≈1.06273321, whereas D≈0.96185601.
