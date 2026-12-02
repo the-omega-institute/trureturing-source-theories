@@ -1,0 +1,11 @@
+**lemma 27.2 (Strict hybrid advantage for finite labels).** For the fixed contrasts above and $0<\theta<1$,
+
+$$
+V_k(\theta,1-\theta;\beta)<C_k(\beta)\qquad(\beta>0).
+\tag{27.5}
+$$
+
+Proof. Measuring coherent position yields independent normals with means $(\sqrt\theta\,\beta d_i,\sqrt{1-\theta}\,\beta d_i)$. Their orthogonal rotation gives $N(\beta d_i,1)$ and a common independent standard normal. Fix a prior supported on at least two labels and a finite classical coordinate $x$. The positive conditional weights are $a_i=\pi_i f_i(x)$. The extreme shifted wavefunctions own opposite tails in the position MAP rule; their decision regions $D_i,D_j$ contain intervals of positive length. Put $P_i=1_{D_i}$ and $A_i=a_i|\psi_i\rangle\langle\psi_i|$. If this receiver were optimal, conjugating all its effects by finite-rank unitaries rotating any $f\in\operatorname{ran}P_i$ and $g\in\operatorname{ran}P_j$ would force $P_i(A_i-A_j)P_j=0$. The derivative is $2\operatorname{Re}\langle f,(A_i-A_j)g\rangle$; phase choices test its imaginary part. Vanishing would imply $a_i\psi_i(y)\psi_i(z)=a_j\psi_j(y)\psi_j(z)$ almost everywhere on $D_i\times D_j$. The ratio $\psi_i(y)/\psi_j(y)$ is an exponential with nonzero linear slope, so this is impossible on an interval. A valid quantum receiver strictly improves conditional success for every finite $x$.
+
+On the finite coherent span, a countable dense family of POVMs gives a measurable conditional optimum. Finite Borel selections approach its integral under the integrable bound $\sum_i a_i(x)$. Its positive pointwise gap has positive integral, so some finite selection already strictly improves the Bayes risk. At a prior maximizing the hybrid Bayes risk, this strict improvement proves (27.5) if its support has at least two labels. If it has one label, that hybrid value is zero while the classical minimax value is positive by any two-supported equal prior and positive Gaussian overlap. This proves the minimax gap without binary symmetry or a uniform gap over all nondegenerate priors. See [the exact audit, §§5–7](../next-mps-multilabel-physical-local-20261203/audit.txt). $\square$
+

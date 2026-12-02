@@ -1,0 +1,203 @@
+An exact local minimax limit for the physical hybrid MPS experiment
+3 December 2026
+
+This proof concerns the same positive stationary-edge tensors and
+hybrid singleton/long-block supply as the merged MPS Theory §§22–25.
+It identifies the nontrivial local-contrast regime with a genuine
+Gaussian/coherent hybrid observation, and gives an exact minimax risk
+after eliminating an unknown local frame angle. The fixed positive
+contrast continuum exponent remains a separate problem.
+
+1. Same physical frame and local alternatives
+
+In an oriented orthonormal plane perpendicular to 1=(1,1,1)^t,
+write (u_phi,v_phi) for the frame rotated by phi. Let
+ M(phi,delta)=P+rQ+r(u_phi v_phi^t+delta v_phi u_phi^t),
+where P=11^t/3, Q=I−P and r=1/75. All entries in a neighbourhood
+of delta=0 are bounded below and both row and column sums are one.
+At a fixed frame angle phi_0 put M_0=M(phi_0,0) and write the two
+matrix tangents
+ A=r(v v^t−u u^t), B=r v u^t
+with u=u_phi0,v=v_phi0. Thus
+ M_T(s,d)=M(phi_0+s/sqrt(T),d/sqrt(T))
+        =M_0+(s A+d B)/sqrt(T)+O(T^(-1)),
+uniformly on compact (s,d) sets. The actual tensors are
+sqrt(M_ij)|i><j|. With n=floor(theta T), 0<theta<1, the supply is
+n stationary singletons and one independent stationary long block of
+ell=T−n edges, with the same hidden frame in all preparations.
+The unknown local angle s ranges in [-S,S] in both classes. The null
+has d=0 and the alternative has d=d_0>0 fixed. For large T these
+are actual genuine positive frames of the paper's model.
+
+For real column-sum-zero tangent matrices H,K, set
+ <H,K>_I=(1/3) sum_ij H_ij K_ij / (M_0)_ij.
+This is positive definite on their linear span. The singleton law
+p_M(i,j)=M_ij/3 has this Fisher metric. A stationary Markov path has
+the same metric per edge: its conditional score for the next edge
+has zero conditional mean, so all off-time score covariances
+vanish and every edge scores under the same uniform stationary law.
+Write h=sA+dB in this Euclidean plane and put
+ B_perp=B−A <A,B>_I/||A||_I²,   Delta=d_0 ||B_perp||_I>0.
+Here B_perp is nonzero since A and B are real linearly independent.
+
+2. Coherent Markov path overlaps and endpoints
+
+In each endpoint block z=(i,j) the long-block state is pure of squared
+norm w_(M,z)=(M^ell)_ij/3. Its unnormalized overlap between M,N is
+(G(M,N)^ell)_ij/3, where G_ij=sqrt(M_ij N_ij). These are exact physical
+equalities from Theory §22 or directly the product of amplitudes along
+legal paths. Uniform positive entries imply w_(M,z)->1/9 uniformly
+on the local sets. One way is the contraction of a column-stochastic
+matrix with a common positive minorization. The same uniform mixing
+holds for the normalized Perron component in the expansion below.
+
+For two local parameters h,k, set ar M=(M_T(h)+M_T(k))/2.
+The scalar identity sqrt(ab)=(a+b)/2−(a-b)^2/[2(sqrt a+sqrt b)^2]
+gives, uniformly on compact parameter sets,
+ G = ar M − [entrywise (h−k)^2/(8 M_0)]/T + O(T^(-3/2)).
+The stochastic ar M has simple eigenvalue one with left and right
+vectors 1,1/3 and its other eigenvalues have uniformly smaller
+modulus. Analytic finite-dimensional perturbation at this isolated
+simple eigenvalue gives
+ rho(G)=1−||h−k||_I²/(8 T)+O(T^(-3/2)).
+For precision, the simple root and normalized right/left vectors are
+analytic by the implicit function theorem applied to the eigenvector
+equation with 1^t r=1, because the restriction of I−ar M to
+1^perp is invertible uniformly. The derivative in E is 1^t E 1/3.
+The perturbed Perron projector converges to 11^t/3 uniformly, and
+the powers of the complementary matrix tend to zero uniformly
+exponentially. This follows for example from a fixed contour
+resolvent around the rest of the spectrum separated from one.
+Raising the Perron root to ell and normalizing by each endpoint
+mass therefore gives the uniform real Gram limit
+  <v_(T,h,z)/||v_(T,h,z)||, v_(T,k,z)/||v_(T,k,z)||>
+      -> exp[−(1−theta)||h−k||_I²/8]                   (1)
+for all nine endpoints, along any finite or compact local sets.
+In particular squared coherent overlap is exp[−(1−theta)||h−k||²/4].
+No count pinching of the long path has been used.
+
+3. Hybrid limiting experiment in the operational sense used here
+
+Choose I-orthonormal coordinates for the tangent plane. Define the
+limit for parameter h by an independent pair:
+ (i) Y has law N(sqrt(theta) h,I) in these coordinates;
+ (ii) a real coherent pure state |xi_h> with inner products in (1).
+For instance on L²(R²) one may use normalized positive Gaussian
+wavefunctions with means sqrt(1−theta) h and common covariance
+identity for their squared amplitudes. Their Gram is exactly (1).
+Orthogonal coordinates factor this coherent pure state into two
+independent pure factors. The physical endpoint is ancillary in the
+limit. We prove convergence of minimax risk for the compact two-class
+parameter sets specified above, preserving joint classical/quantum
+tests. No claim about arbitrary larger local parameter spaces is needed.
+
+For a finite set of h, the singleton counts are sufficient for the
+ordered singleton labels. Use the n independent samples under
+the base law p_0 and let Lambda_(T,h) be their likelihood ratio.
+The vector of ratios converges in distribution under p_0 to the vector
+of Gaussian likelihood ratios for (i). Here is the elementary LAN
+argument. For a single symbol e, p_(T,h)(e)=p_0(e)+h_e/(3 sqrt T)
++O(T^-1). The sum of deviations is zero. Expand the logarithm to
+second order, keeping the exact linear term. Its centered random
+remainder from the O(T^-1) probability perturbation has variance
+O(1/T); its expectation is zero by normalization. The quadratic
+term converges in probability to theta||h||_I²/2 by the law of large
+numbers, and the cubic sum is O(T^-1/2). The joint multivariate
+CLT gives the centered score covariance theta <h,k>_I and the
+Gaussian log likelihoods. Each Lambda_(T,h) is uniformly integrable:
+its second moment is [1+sum_e(p_(T,h)-p_0)^2/p_0]^n, bounded uniformly
+on the finite set and on compact h.
+
+For each endpoint independently, the finitely many normalized
+physical pure vectors can be represented exactly on a common Euclidean
+space using their Gram matrix square root: put each vector equal to
+one column of that root and use the induced isometry on its span.
+Convergence in (1) gives norm convergence of the finite vector lists,
+by continuity of the positive matrix square root even at rank loss.
+Thus for every prior on a finite set of labelled h, its optimal joint
+Bayesian error converges to that in (i)–(ii). To see this use direct
+sums indexed by the observable singleton record and endpoint. Under
+p_0 the likelihood-weighted class mixtures are finite nonnegative
+linear combinations of the corresponding endpoint-weighted pure
+states. Their integrated binary Bayes error is
+ (1− E_(p_0) sum_z ||LambdaMix_0(z)−LambdaMix_1(z)||_1)/2.
+The expression is a continuous Lipschitz function of the finitely
+many likelihood ratios and converging pure-state projectors, of at
+most linear growth. The above uniform integrability allows taking
+expectations in the distributional limit. Uniformity over priors
+follows from the simple global l1 Lipschitz bound on Bayes errors
+as functions of prior weights and compactness of the simplex.
+Finite minimax risk is the maximum of these Bayes errors by convex
+minimax over effects and priors. For the limit experiment, compactness
+of its effect set in the weak-* topology of the von Neumann algebra
+L^infty(Y) tensor B(L²) yields the same identity, or one may use
+the closure of the finite-dimensional vector of attainable testing
+errors, which leaves its infimum unchanged.
+
+To pass from finite parameter grids to the fixed compact sets,
+the physical state families are uniformly Lipschitz in h in full
+trace norm up to constants uniform in T. A direct bound avoids
+need for any LAN uniformity theorem. For nearby h,k in these compact
+sets, per-edge conditional probability Hellinger squared and
+per-singleton Hellinger squared are O(||h-k||²/T) by positivity
+and bounded derivatives. The classical singleton affinity and
+the Markov path affinity are therefore >=1−C||h-k||² after n or ell
+steps. For Markov paths, multiply the nonnegative transfer G:
+every column sum is at least 1−C||h-k||²/T, and start in the same
+uniform law. The unconditional long-block quantum root fidelity
+equals the same total path affinity, because the endpoint blocks
+are pure, their amplitudes nonnegative and both endpoints are kept.
+The trace-norm/fidelity bound then gives O(||h-k||) for the full
+product state. The limiting hybrid families satisfy the same
+Lipschitz bound by the exact Gaussian affinity and (1).
+A finite net of mesh epsilon in each class approximates its worst
+error uniformly over all tests within C epsilon. Finite-minimax
+convergence followed by epsilon decreasing to zero proves the
+operational compact-minimax convergence claimed in this section.
+
+4. Exact local nuisance removal and attained risk
+
+Assume the actual permitted angle interval is wide enough that
+  d_0 |<A,B>_I|/||A||_I² <= 2S.                         (2)
+In orthogonal tangent coordinates along A and along B_perp, take
+only the latter coordinate of the classical Gaussian, and discard
+the coherent tensor factor parallel to A. Under null and alternative
+these reduced states are exactly the two simple states
+ (N(0,1), |xi_0>),  (N(sqrt(theta) Delta,1), |xi_Delta>),
+where the squared coherent overlap is
+   gamma=|<xi_0,xi_Delta>|²=exp(−(1−theta)Delta²/4).
+The simple-state conditional Helstrom test based on the observed
+Gaussian coordinate is available for all s. Its equal-prior Bayes
+error equals its worst-label error: reflection of the Gaussian
+coordinate about the midpoint and of the coherent coordinate about
+the corresponding midpoint swaps the two hypotheses. Average any
+Bayes-optimal decision with the swapped one to equalize the errors.
+The lower bound follows by selecting a concrete physical local
+null s_0 and alternative s_1 in [-S,S] with
+s_1−s_0=−d_0 <A,B>_I/||A||_I², possible by (2).
+Their nuisance coordinates in the limiting experiment coincide.
+An independent common factor cannot help binary discrimination,
+since any effect on it contracts to an effect on the two varying
+factors by partial expectation. Thus the lower bound equals this
+achievable risk, and the argument in Section 3 shows it is the
+actual physical T-limit with arbitrary common collective POVMs.
+
+More explicitly, for f_0 and f_1 the scalar Gaussian densities with
+means 0 and sqrt(theta) Delta and variance one, the exact limit is
+ (1/4) integral_R [ f_0(x)+f_1(x)
+       − sqrt((f_0(x)+f_1(x))²−4 gamma f_0(x)f_1(x)) ] dx.
+This follows by computing the norm of the difference of the two
+weighted pure states in their two-dimensional span. The same
+Fisher projection simultaneously removes the nuisance from the
+classical score and the coherent transfer overlap. Any strictly
+positive Delta and 0<theta<1 give a strict improvement over the
+classical Gaussian coordinate alone, since gamma<1 and both
+Gaussian densities are positive everywhere. The proof supplies
+an actual limiting risk and attaining physical tests via finite
+nets and finite-state instruments, with no assumption about the
+fixed-contrast continuum rate.
+
+Primary theory inputs: trureturing-source-theories dev f5de4a574c,
+STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS §§22–25 and the pinned
+physical proof in ../next-mps-mixture-denominator-20261203/proof.txt.
+No fresh Lean compilation or literature novelty assertion is made.

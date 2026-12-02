@@ -1,0 +1,161 @@
+Finite-label local MPS testing with one unknown physical frame
+
+Fix the stationary-edge physical experiment in the audited two-label
+proof at ../next-mps-local-hybrid-gaussian-audit-20261203/proof.txt.
+Keep one coherent block of length ell and the actual n singleton
+observations, where n/T→theta and ell/T→1−theta with 0<theta<1. Fix a
+physical chart around an ordered orthonormal frame and its audited
+Fisher directions A,B. Let d_1<...<d_k be any fixed distinct nonnegative
+contrasts, k≥2, and have each class range over |s|≤S, with physical
+parameters angle=angle_0+s/sqrt(T), delta=d_i/sqrt(T). These are all
+admissible for large T and share the same underlying physical model.
+Use maximum conditional misclassification probability over every label
+and allowed angle and allow one receiver for all labels and angles.
+
+Put a=||A||_I, b=I(A,B), beta=||B−(b/a²)A||_I>0. Suppose the parallel
+intervals [d_i b/a−Sa,d_i b/a+Sa] have a common point (equivalently the
+maximum minus minimum of d_i b/a is at most 2Sa). Then the exact limit
+of this physical minimax risk is the minimax risk of the following
+single classical–quantum experiment indexed by i:
+
+  X~N(sqrt(theta) beta d_i,1),
+  psi_i(y)=phi(y−sqrt(1−theta) beta d_i)^{1/2} in L²(R,dy),
+
+with independent X and pure coherent factor. Here phi is the standard
+normal density, and the state means |psi_i><psi_i|. This limiting risk
+is strictly smaller than the minimax risk of the actual full-edge
+classical experiment, whose limit is the experiment N(beta d_i,1).
+It gives a strict genuine three-or-more-label advantage with one common
+receiver. The contrasts and interval are fixed in the local scaling.
+
+1. Physical experiment convergence for finite k.
+
+Use the exact endpoint and singleton-type compression, the linear
+Fisher tangents and the uniform finite-list Gram/likelihood convergence
+from §§1–5 of the cited independent proof. Here is how the latter gives
+finite-label decisions, with no extra physical preparations. For any
+finite list of label-angle pairs and any prior over them, use the
+weighted average misclassification loss over the list. After type and
+endpoint conditioning, the conditional correct-decision expression is
+linear in the k physical effects. The coherent factors, compressed to
+the span of the finite list of pure vectors, can all be put into one
+finite-dimensional space by the square roots of their joint Gram
+matrices, completing effects off the span. Gram convergence in every
+endpoint block holds on the full finite list, since it is the same
+uniform pairwise transfer calculation. Simultaneously the finite vector
+of singleton likelihoods has joint LAN and uniform integrability with
+the same reference, from §4. The conditional optimal Bayesian value is
+continuous in Gram matrices and likelihood vectors in finite dimension,
+and has growth bounded by the sum of the likelihoods. Thus it converges
+in expectation. The convergence is uniform in the prior because Bayes
+risk at finite and limiting T is 1-Lipschitz in prior l1 distance, by
+taking the infimum of bounded linear decision risks. Minimax follows
+by optimizing over the finite prior simplex. This argument also covers
+prior lists that include several angles at each label, by the same
+assignment of a correct decision effect to all those list entries.
+
+For the compact angle intervals take fixed finite nets, then refine.
+The physical trace distance modulus between adjacent parameters on each
+label and the limiting trace distance modulus are uniform by the
+Hellinger/Perron Gram and singleton estimates in §§3–5 of the audit.
+The number of cases k is fixed. The worst-case risk of any receiver
+changes by at most this modulus between a parameter and its net point,
+with no dependence on the chosen receiver. This proves compact minimax
+convergence to the full two-coordinate hybrid limit. The same proof
+with the path likelihood score, included in the audit §9, gives the
+classical full-edge Gaussian limit with one unit-variance coordinate
+per Fisher direction. No restriction to an artificial independent
+sampling law for the long coherent block enters either convergence.
+
+2. Exact elimination of the angle nuisance.
+
+In the two Fisher coordinates the signal vector is
+(as+d_i b/a, beta d_i). The corresponding classical pair of Gaussian
+coordinates separates, and the coherent Gram kernel factors as the
+product of one-dimensional translations of the wavefunctions above.
+That factorization is a common isometry on the closed span via equality
+of its Gram kernels. Discarding the parallel factors is a common
+operation, yielding the displayed experiment independently of s.
+For the reverse inequality choose a single point common to all the
+parallel intervals and in each label fix the angle parameter realizing
+it. The discarded parallel state is then exactly common and independent
+of the label on this actual subexperiment. Attaching it is a fixed
+channel, so this subexperiment has exactly the reduced minimax risk.
+For the full-edge classical limit use the same parallel argument.
+
+3. Strict Bayesian improvement for every nondegenerate prior.
+
+The physical hybrid Gaussian experiment has the full classical Gaussian
+experiment as a readout. Measure coherent position to get Y; then X,Y
+are independent standard-variance normals with means respectively
+sqrt(theta) beta d_i and sqrt(1−theta) beta d_i. Their linear combination
+sqrt(theta) X+sqrt(1−theta) Y is N(beta d_i,1), and the perpendicular
+combination is a common independent standard normal. Thus the optimum
+classical Bayes risk equals the risk from measuring position and then
+using maximum posterior density for i at (X,Y).
+
+For a fixed prior with at least two positive weights and any fixed
+classical coordinate X=x, write a_i>0 for the positive unnormalized
+posterior weights (ignore zero-weight labels). Let P_i be the position
+projections of the maximum-posterior decision regions E_i in y. They
+act by multiplication by their indicator functions. The labels with
+smallest and largest shifts among the positive weights have regions
+that contain opposite tails: omitting the common −y²/2, the log scores
+are affine functions of y with different slopes. Thus for at least two
+labels i≠j the sets E_i,E_j contain intervals of positive length.
+
+Put A_i=a_i |psi_i><psi_i| in this conditional problem. If the position
+receiver {P_i} were optimal even among its unitary conjugates, then
+
+   P_i (A_i−A_j) P_j = 0
+
+for all i≠j. To see this, test the first derivative of Bayesian
+success under the unitaries rotating the span of any unit vectors
+f∈ran P_i and g∈ran P_j and fixing its orthogonal complement. The
+first derivatives are proportional to the real and imaginary parts of
+the displayed cross element between f,g, by allowing both phase choices
+in the rotation. An optimum requires both derivatives to vanish.
+
+For the two tail labels the condition is impossible. It would make
+ a_i psi_i(y)psi_i(z)=a_j psi_j(y)psi_j(z)
+for almost every (y,z) in E_i×E_j. These wavefunctions are strictly
+positive, and their ratio is an exponential of a linear function with
+NONZERO slope. At almost every fixed z in E_j the equality would force
+a constant ratio over E_i, contradicting its interval of positive length.
+Thus a legitimate joint receiver conditional on x obtains strictly
+better Bayesian success than the classical position rule for every x.
+
+The conditional Bayesian optimum is measurable, without choosing
+pathological effects. Restrict to the finite-dimensional span of the
+k coherent states, use a countable dense set of POVMs there, and take
+the pointwise supremum of their continuous success expressions at x.
+Finite selections on the corresponding measurable sets approach its
+integral by dominated convergence, with integrable bound Σ_i a_i(x).
+The strict pointwise improvement yields a strictly better integrated
+Bayes risk at the fixed prior.
+
+4. Minimax and the exact scope of the separation.
+
+The compact prior simplex and the convex compact achievable risk set
+for the limiting experiment give the minimax identity. For compactness
+one may restrict effects to the finite coherent span and use the weak*
+unit ball of essentially bounded matrix entries in x, with positivity
+and POVM constraints weak* closed. The state density integrals pair
+against integrable matrices. Equivalently the finite-parameter minimax
+argument of the audit §5 applies directly. The classical Bayes error
+has the same identity. Both Bayes risks are continuous in the prior.
+At a prior maximizing the hybrid Bayes risk, if its support is one
+label that risk is zero while the classical minimax risk is positive.
+The latter follows since a two-label equal prior gives strictly
+positive overlap between the two everywhere-positive densities. If
+the maximizing hybrid prior has at least two labels, the strict Bayes
+improvement from §3 bounds its hybrid risk strictly below its classical
+risk, which is bounded above by classical minimax. This proves the strict
+minimax separation. In the physical experiments, both risks converge,
+so the positive separation also holds at all sufficiently large T.
+
+This result is a classical–quantum decision comparison generated by the
+actual MPS coherence and original labels, including genuine k≥3. It
+uses compact local angles with a common parallel coordinate. It does
+not exchange the local contrast scaling with fixed positive contrast,
+settle the fixed-contrast continuum exponent or claim a Lean check.

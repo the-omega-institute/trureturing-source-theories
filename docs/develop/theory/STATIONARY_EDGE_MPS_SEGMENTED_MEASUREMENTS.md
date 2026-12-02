@@ -1333,3 +1333,224 @@ Production: the original mathematical author and the independent audit ran separ
 Verification: the author checker covers exact rational constants, 36 finite physical compression/pinching cases, 108 endpoint-mixture spectral comparisons and 492 sampled transfer comparisons. The independent Python 3.12 standard-library replay uses exact arithmetic in $\mathbb Q(\sqrt3)$ for the physical witness, all nine endpoint masses and count grouping at $\ell=1,\ldots,5$. These support normalization and constants; all-$T$ and continuum assertions rest on the attributed analytic proofs. No Lean build, kernel acceptance, frozen declaration, ingestion receipt or remote required-check result is asserted for this append. Scoped ingestion and its resulting records belong to the eventual publication step.
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Finite labels at local contrast and the hybrid decision problem
+
+This append starts from Theory dev `93b23f889cbbf1abd081fb8786daabbef4d114a2`, manuscript blob `8a493d7a814a1c147e7d45abf5cfed9fef6cd844`. [Theory #248](https://github.com/the-omega-institute/trureturing-source-theories/pull/248), merged as `f5de4a574ca8dfba86c7a0c50278a23d3d891e58`, supplied §§22–25. The present result uses its physical preparation and coherent compression, with contrast tending to zero. All earlier bytes and append anchors are retained.
+
+Fix an integer $k\ge2$, distinct fixed $0\le d_1<\cdots<d_k$, and $0<\theta<1$. Supply $n_T$ independent stationary singletons and one independent stationary coherent block of $\ell_T$ edges, with $n_T/T\to\theta$ and $\ell_T/T\to\eta=1-\theta$. Under label $i$ every supplied block uses the same frame $W=(u,v)\in O(2)$ in $\mathbf1^\perp$ and the same contrast $\delta=d_i/\sqrt T$. Both orientations are allowed. The frame may differ between hypotheses; it is never resampled between preparations within a hypothesis. Write
+
+$$
+\begin{aligned}
+M_W&=P+rQ+ruv^T, & A_W&=r(vv^T-uu^T), & B_W&=rvu^T,\\
+I_W(H,K)&=\frac13\sum_{a,b}\frac{H_{ab}K_{ab}}{(M_W)_{ab}}, &
+a_W^2&=I_W(A_W,A_W), & b_W&=I_W(A_W,B_W),\\
+\beta_W^2&=I_W(B_W,B_W)-\frac{b_W^2}{a_W^2}, &&
+\beta_*&=\min_{W\in O(2)}\beta_W>0.
+\end{aligned}
+\tag{26.1}
+$$
+
+Here $P,Q,r=1/75$ and the physical tensors are exactly those of §1. The entry band $[24/75,79/225]$ makes the Fisher metric positive and continuous. In the $u,v$ basis, $A_W/r=\operatorname{diag}(-1,1)$ and $B_W/r$ is an off-diagonal matrix unit. Thus $a_W>0$, $\beta_W>0$, and compactness gives the attained positive minimum in (26.1). This compact minimum is the exact constant; no numerical angle is asserted to minimize it. Its normalization agrees with §3: $\beta_*^2=8b_E$.
+
+The physical risk is the original maximum conditional misclassification probability
+
+$$
+R_{Q,T}^{\mathrm{global}}=
+\inf_{\substack{E_i\ge0\\\sum_{i=1}^kE_i=I}}
+\max_{1\le i\le k}\sup_{W\in O(2)}
+\left[1-\operatorname{Tr}\!\left[\left(\rho_{M(W,d_i/\sqrt T)}^{(1)\,\otimes n_T}
+\otimes\rho_{M(W,d_i/\sqrt T)}^{(\ell_T)}\right)E_i\right]\right].
+\tag{26.2}
+$$
+
+Let $R_{E,T}^{\mathrm{global}}$ be the same minimax loss for a randomized decision after reading every supplied physical edge. The supremum is classwise; it is not an average over labels or a loss that couples the nuisance choices in different hypotheses.
+
+For $\alpha\ge0$, $\zeta>0$, $\beta>0$, define $V_k(\alpha,\zeta;\beta)$ as this same $k$-label minimax loss in the independent classical–quantum experiment
+
+$$
+f_i(x)=\varphi(x-\sqrt\alpha\,\beta d_i),\qquad
+\psi_i(y)=(2\pi)^{-1/4}e^{-(y-\sqrt\zeta\,\beta d_i)^2/4},\qquad
+f_i(x)\,dx\otimes|\psi_i\rangle\langle\psi_i|,
+\tag{26.3}
+$$
+
+where $\varphi$ is the standard normal density. Let $C_k(\beta)$ be the minimax loss in $N(\beta d_i,1)$.
+
+**proposition 26.1 (Exact finite-label optimizers).** Put $V=\operatorname{span}\{\psi_1,\ldots,\psi_k\}$. The following variational values are attained:
+
+$$
+\begin{aligned}
+V_k(\alpha,\zeta;\beta)
+&=\min_{E(\cdot)}\max_i\left[1-\int f_i(x)
+\langle\psi_i,E_i(x)\psi_i\rangle\,dx\right]\\
+&=\max_{\pi\in\Delta_k}\left[1-\int
+\max_{\substack{F_i\ge0\\\sum_iF_i=I_V}}
+\sum_i\pi_i f_i(x)\langle\psi_i,F_i\psi_i\rangle\,dx\right],\\
+C_k(\beta)&=\max_{\pi\in\Delta_k}
+\left[1-\int\max_i\{\pi_i\varphi(z-\beta d_i)\}\,dz\right].
+\end{aligned}
+\tag{26.4}
+$$
+
+In the first minimum, $E(x)$ is a measurable $k$-outcome POVM on $V$. A minimizing field and a maximizing prior can be chosen as a saddle point. In particular every label's error is at most $V_k$, and it equals $V_k$ on the support of the saddle prior. Conditional Bayesian effects solve the genuine finite-dimensional quantum detection SDP on $V$, whose coherent Gram matrix is $[e^{-\zeta\beta^2(d_i-d_j)^2/8}]_{ij}$.
+
+Proof. Every measurement compresses to $V$ and every compressed POVM extends to the original coherent Hilbert space. The bounded matrix-valued POVM fields form a weak-* compact convex set in $L^\infty(\mathbb R;\operatorname{Herm}(V)^k)$: positivity and the sum constraint are weak-* closed. Each error is a continuous pairing with an $L^1$ matrix density. Convex minimax against the compact finite prior simplex gives attainment and a saddle point. For a fixed prior the pointwise SDP value is measurable: take the supremum over a countable dense set of finite-dimensional POVMs. Borel finite selections approach its integral under the bound $\sum_i\pi_i f_i(x)$. The integral equals the attained field optimum. A primal minimizer together with a dual maximizing prior gives the stated saddle point and support condition; an arbitrary Bayesian optimizer at that prior need not by itself be minimax. The classical formula follows in the same way. This is one common $k$-outcome receiver, including $k\ge3$, rather than a collection of pairwise tests. $\square$
+
+## 27. Compact physical charts and strict finite-label separation
+
+**theorem 27.1 (Compact-chart limit with the original labels).** On either orientation circle fix a center $W$, use the angular convention $u'=v$, $v'=-u$, and restrict label $i$ to angle $\phi_W+s/\sqrt T$, $|s|\le S$, and contrast $d_i/\sqrt T$. More generally allow supplied singleton and coherent fractions $n_T/T\to\alpha\ge0$, $\ell_T/T\to\zeta>0$, without requiring their sum to be one. If
+
+$$
+\bigcap_i[d_i b_W/a_W-Sa_W,\ d_i b_W/a_W+Sa_W]\ne\varnothing,
+\tag{27.1}
+$$
+
+then the physical minimax maximum conditional error tends to $V_k(\alpha,\zeta;\beta_W)$. Reading all those physical edges instead has limit $C_k(\sqrt{\alpha+\zeta}\,\beta_W)$. For every fixed $S$ the convergence to the full two-coordinate local experiments, and hence this value convergence wherever (27.1) holds, is uniform in the chart center over both circles. Attaining sequences use actual physical $k$-outcome POVMs.
+
+Proof. The needed input is a calculation in the current three-state model. In endpoint sector $z=(a,b)$ the unnormalized coherent vector has coordinate $3^{-1/2}\prod_t\sqrt{M_{x_t x_{t-1}}}$ on legal paths. Exactly,
+
+$$
+\rho_M^{(\ell)}=\bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,\quad
+\|v_{M,z}\|^2=(M^\ell)_{ab}/3,\quad
+\langle v_{M,z},v_{N,z}\rangle=(G^\ell)_{ab}/3,\quad
+G_{ab}=\sqrt{M_{ab}N_{ab}}.
+\tag{27.2}
+$$
+
+Singletons have the full nine-symbol law $M_{ab}/3$; their count vector is sufficient. Endpoint recording is lossless because these sectors are common orthogonal blocks. Long-block transition counts remain coherent. No independent long-path samples, artificial restart, or normalized favorable endpoint replaces (27.2).
+
+For $h=sA_W+dB_W$, the actual nonlinear physical matrix is $M_T(h)=M_W+h/\sqrt T+O(T^{-1})$. For two such parameters, the root identity gives
+
+$$
+G_T=\overline M_T-D/T+O(T^{-3/2}),\qquad
+D_{ab}=\frac{(h_{ab}-h'_{ab})^2}{8(M_W)_{ab}},\qquad
+\rho(G_T)=1-\frac{\|h-h'\|_{I_W}^2}{8T}+O(T^{-3/2}).
+\tag{27.3}
+$$
+
+The arithmetic mean $\overline M_T$ is exactly doubly stochastic, with Perron projector $P$. The physical positive band supplies irreducibility and a uniform spectral gap. An isolating resolvent contour controls complementary powers, including at the null's nontrivial Jordan block. Thus endpoint masses tend uniformly to $1/9$ and normalized joint Gram entries tend to $e^{-\zeta\|h-h'\|_{I_W}^2/8}$.
+
+For a finite list of labeled local parameters use one common reference singleton law $p_0=M_W/3$. The joint likelihood vector has the Gaussian shift limit with information $\alpha I_W$. Nonlinear second-order terms have zero normalization mean and vanishing centered fluctuation. Its exact bound
+
+$$
+\mathbb E_0\Lambda_{T,h}^{,2}
+=\left[1+\sum_e\frac{(p_{T,h}(e)-p_0(e))^2}{p_0(e)}\right]^{n_T}\le e^C
+\tag{27.4}
+$$
+
+gives joint uniform integrability. Represent every endpoint's entire finite vector list by the columns of the positive square root of its joint Gram matrix. Matrix-square-root continuity suffices even when the limit loses rank. If several entries have label $i$, group all their prior-weighted likelihood/state matrices into $H_i$. The conditional success functional $\max_{F_i\ge0,\sum_iF_i=I}\sum_i\operatorname{Tr}H_iF_i$ is continuous and bounded by $\sum_i\operatorname{Tr}H_i$. Equations (27.3)–(27.4) therefore give Bayesian convergence with the original label assignments. The uniform $\ell^1$ Lipschitz bound in the finite-list prior upgrades it to finite-list minimax convergence.
+
+For each fixed chart the physical root fidelity is exactly $(1/3)\mathbf1^TG_T^{\ell_T}\mathbf1$ times the singleton affinities. The positive-band Hellinger estimate and the trace-distance/fidelity inequality give a common Lipschitz trace-distance modulus in local parameters. This bounds the change of any assigned outcome probability, uniformly over all receivers. First take $T\to\infty$ on a fixed finite net in each label, and only then refine the net. This proves compact minimax convergence and lifts finite-net effects to physical POVMs; no strong experiment-equivalence assertion on an arbitrarily growing domain is needed.
+
+Uniformity in the center is also proved at this fixed-net stage. From any sequence of centers allegedly violating it, take a convergent subsequence on one of the two compact circles. The entry bounds, derivatives, Fisher inverses, resolvent bounds and fidelity modulus are uniform there. The same triangular-array bounded-symbol CLT, second-moment bound and finite Gram argument along that subsequence give its limiting center's experiment. Finite-net convergence followed by net refinement contradicts the violation; the limiting risk is continuous in the center by its common trace-distance modulus.
+
+For the full-edge record, the long-path score $H_{X_t X_{t-1}}/(M_W)_{X_t X_{t-1}}$ is a bounded martingale difference because the columns of $H$ sum to zero. Stationarity gives same-time covariance $I_W$ and zero off-time covariance. Uniform mixing gives convergence of predictable quadratic variations; the martingale CLT and columnwise log expansion give information $\zeta I_W$. Iterating the column bound $\sum_a(M_T(h)_{ab})^2/(M_W)_{ab}\le1+C/T$ supplies the likelihood second moment. The singleton information adds independently. The same finite-list and net proof therefore applies to the actual classical path record.
+
+In Fisher-orthonormal coordinates the signal is $(a_Ws+d_i b_W/a_W,\beta_Wd_i)$. The classical factors separate by coordinates, and the coherent kernel factors by the same coordinates. Equality of all Gram kernels gives one common isometry on their closed spans. Discarding both parallel factors yields (26.3). For the reverse bound choose one $c$ in (27.1) and, in label $i$, the actual local nuisance $s_i=(c-d_i b_W/a_W)/a_W$. Both parallel means are then common to every label. Attaching or discarding their common ancillary state preserves every label's error. This proves equality of the reduced values; the full-edge argument uses the same common $c$. The complete argument is retained in [the compact proof](../next-mps-multilabel-physical-local-20261203/proof.txt) and [its independent audit, §§2–4](../next-mps-multilabel-physical-local-20261203/audit.txt). $\square$
+
+**lemma 27.2 (Strict hybrid advantage for finite labels).** For the fixed contrasts above and $0<\theta<1$,
+
+$$
+V_k(\theta,1-\theta;\beta)<C_k(\beta)\qquad(\beta>0).
+\tag{27.5}
+$$
+
+Proof. Measuring coherent position yields independent normals with means $(\sqrt\theta\,\beta d_i,\sqrt{1-\theta}\,\beta d_i)$. Their orthogonal rotation gives $N(\beta d_i,1)$ and a common independent standard normal. Fix a prior supported on at least two labels and a finite classical coordinate $x$. The positive conditional weights are $a_i=\pi_i f_i(x)$. The extreme shifted wavefunctions own opposite tails in the position MAP rule; their decision regions $D_i,D_j$ contain intervals of positive length. Put $P_i=1_{D_i}$ and $A_i=a_i|\psi_i\rangle\langle\psi_i|$. If this receiver were optimal, conjugating all its effects by finite-rank unitaries rotating any $f\in\operatorname{ran}P_i$ and $g\in\operatorname{ran}P_j$ would force $P_i(A_i-A_j)P_j=0$. The derivative is $2\operatorname{Re}\langle f,(A_i-A_j)g\rangle$; phase choices test its imaginary part. Vanishing would imply $a_i\psi_i(y)\psi_i(z)=a_j\psi_j(y)\psi_j(z)$ almost everywhere on $D_i\times D_j$. The ratio $\psi_i(y)/\psi_j(y)$ is an exponential with nonzero linear slope, so this is impossible on an interval. A valid quantum receiver strictly improves conditional success for every finite $x$.
+
+On the finite coherent span, a countable dense family of POVMs gives a measurable conditional optimum. Finite Borel selections approach its integral under the integrable bound $\sum_i a_i(x)$. Its positive pointwise gap has positive integral, so some finite selection already strictly improves the Bayes risk. At a prior maximizing the hybrid Bayes risk, this strict improvement proves (27.5) if its support has at least two labels. If it has one label, that hybrid value is zero while the classical minimax value is positive by any two-supported equal prior and positive Gaussian overlap. This proves the minimax gap without binary symmetry or a uniform gap over all nondegenerate priors. See [the exact audit, §§5–7](../next-mps-multilabel-physical-local-20261203/audit.txt). $\square$
+
+## 28. Full O(2) nuisance with a paid singleton pilot
+
+**lemma 28.1 (A common attenuation channel and the least Fisher frame).** For $\beta_2\ge\beta_1>0$, a channel independent of the label maps every state of (26.3) at $\beta_2$ exactly to its state at $\beta_1$. Consequently $V_k$ and $C_k$ are nonincreasing in $\beta$, and
+
+$$
+\sup_W V_k(\alpha,\zeta;\beta_W)=V_k(\alpha,\zeta;\beta_*).
+\tag{28.1}
+$$
+
+These risks are continuous in their displayed parameters on compact sets with $\beta,\zeta>0$, including $\alpha=0$.
+
+Proof. Set $c=\beta_1/\beta_2$. Send the classical coordinate to $cX+\sqrt{1-c^2}Z$ with independent standard normal $Z$. Add a zero-mean coherent Gaussian mode and apply the orthogonal coordinate rotation sending the mean $(t,0)$ to $(ct,-\sqrt{1-c^2}t)$. Isotropic covariance makes the output wavefunction a product of the two corresponding Gaussian translates. Tracing out its second mode gives exactly $|\psi_{ct}\rangle\langle\psi_{ct}|$. The same channel works for all $t=\sqrt\zeta\,\beta_2d_i$, hence for every label simultaneously; at $c=1$ use the identity. Pulling a target POVM back through the channel preserves each label's risk. The extra mode and classical noise are receiver ancillas, not informative preparations. Continuity follows from $L^1$ continuity of Gaussian densities and trace-norm continuity of the pure translates, uniformly over the fixed finite list. $\square$
+
+**lemma 28.2 (Uniform physical localization and fixed-chart tests).** For every sufficiently large fixed integer $j>2/\theta$, reading $m_{T,j}=\lfloor T/j\rfloor$ of the supplied singletons gives a finite-valued frame estimate and rounded center such that
+
+$$
+\sup_{i,W}\Pr_{i,W}\!\left\{\text{wrong orientation or }
+\sqrt T\,\operatorname{dist}_{\pi}(\widehat W,W)>j/2\right\}
+\le Ce^{-cj}+Ce^{-cT/j}.
+\tag{28.2}
+$$
+
+Here $\widehat W$ is the fine-grid estimate, distance on each frame circle is modulo $\pi$, and the constants are independent of $i,W,j,T$ in the fixed-$j$, sufficiently-large-$T$ sense. A further rounding with angular mesh at most $T^{-1/2}$ places the true frame in the selected chart $|s|\le j$ on the good event. The remaining singleton fraction is $\alpha_j=\theta-1/j$; the remaining coherent fraction is still $\eta=1-\theta$.
+
+Proof. The physical null map identifies only $W\sim-W$. In one orientation its exact chord is
+
+$$
+\|M(\phi,0)-M(\psi,0)\|_F=\sqrt2\,r|\sin(\phi-\psi)|.
+\tag{28.3}
+$$
+
+Its skew part is constant on each orientation circle, with opposite signs; the two null components have matrix separation at least $\sqrt2\,r$. These facts follow by splitting $uv^T$ into its symmetric and skew parts. Thus the inverse angular map is uniformly Lipschitz locally, and the orientation is identifiable. Set $\widehat M$ to three times the empirical nine-symbol frequencies. Under every label it estimates the true $M(W,d_i/\sqrt T)$, whose distance from $M(W,0)$ is at most $rd_k/\sqrt T$. Fit $\widehat M$ to an angular grid of mesh at most $T^{-1}$ on both null circles, using a fixed tie order. The chosen null matrix differs from the true null matrix by at most
+
+$$
+2\|\widehat M-M(W,d_i/\sqrt T)\|_F+2rd_k/\sqrt T+O(T^{-1}).
+\tag{28.4}
+$$
+
+Hoeffding bounds for the nine frequencies, (28.3), and component separation give (28.2). The local tail exponent is of order $(T/j)(j/\sqrt T)^2=j$; the fixed contrast bias is absorbed by large fixed $j$. The nonlocal failure probability is $O(e^{-cT/j})$. Coarse rounding costs a bounded local displacement, absorbed by the $j/2$ margin. All choices are finite and measurable.
+
+The pilot and the remaining states are independent under each fixed label and frame. The pilot removes $T/j+O(1)$ singletons and no coherent edges: $\alpha_j+\eta=1-1/j$. Define
+
+$$
+S_0=\sup_W\frac{(d_k-d_1)|b_W|}{2a_W^2}<\infty.
+\tag{28.5}
+$$
+
+For fixed $j>S_0$ all centers satisfy (27.1) with $S=j$. Theorem 27.1 applies uniformly in the center with fractions $\alpha_j,\eta$. For all sufficiently large $T$ depending on this fixed $j$, choose an actual compact-chart physical POVM at each possible rounded center with maximum error at most $V_k(\alpha_j,\eta;\beta_*)+1/j$, using (28.1). There are finitely many centers at each $T$; their conditional selection defines one physical $k$-outcome POVM. The uniform center bound applies to whichever center the pilot selects, without a union bound over centers. $\square$
+
+**theorem 28.3 (All-O(2) finite-label local minimax values and strict full-edge gap).** For the actual physical experiment and loss (26.2),
+
+$$
+\lim_{T\to\infty}R_{Q,T}^{\mathrm{global}}
+=V_k(\theta,\eta;\beta_*)
+<C_k(\beta_*)
+=\lim_{T\to\infty}R_{E,T}^{\mathrm{global}}.
+\tag{28.6}
+$$
+
+In particular $R_{Q,T}^{\mathrm{global}}<R_{E,T}^{\mathrm{global}}$ for every sufficiently large $T$, with one receiver common to all labels and both orientation components.
+
+Proof. Choose a frame attaining $\beta_*$ and restrict each global class to its actual local chart with one fixed $S>S_0$. The common-parallel-coordinate subexperiment in Theorem 27.1 gives the quantum and classical lower limits in (28.6), preserving all $k$ labels and their individual losses.
+
+For the upper limit, Lemma 28.2 gives, for every sufficiently large fixed $j$ and then all sufficiently large $T$,
+
+$$
+R_{Q,T}^{\mathrm{global}}
+\le V_k(\theta-1/j,\eta;\beta_*)+1/j+Ce^{-cj}+Ce^{-cT/j}.
+\tag{28.7}
+$$
+
+Choose strictly increasing deterministic thresholds $N_j\ge j^3$ so all the fixed-$j$ localization and uniform local-test bounds hold for every $T\ge N_j$. Let $j(T)$ be the largest eligible index. Then $j(T)\to\infty$, $m_{T,j(T)}/T\to0$ and $T/j(T)\to\infty$. Equation (28.7) and continuity prove the matching quantum upper limit. This is a diagonal use of fixed compact theorems, with no asserted rate for LAN on rapidly growing charts.
+
+For the full-edge decision use the same paid pilot. The remaining local efficient score has total information $(\alpha_j+\eta)I_W=(1-1/j)I_W$. Its perpendicular mean is $\sqrt{1-1/j}\,\beta_Wd_i$. Classical attenuation and Theorem 27.1 give the upper bound $C_k(\sqrt{1-1/j}\,\beta_*)+1/j+Ce^{-cj}+Ce^{-cT/j}$. The same diagonal limit proves the classical equality. Lemma 27.2 supplies the strictly positive limiting gap and hence the eventual physical gap. The proof asserts existence of physical POVMs, not an efficient synthesis algorithm. $\square$
+
+## 29. Sources, native reuse and the remaining measurement questions
+
+The compact finite-label mathematical author is the Codex run `next-mps-multilabel-physical-local-20261203`, [proof](../next-mps-multilabel-physical-local-20261203/proof.txt), SHA-256 `fe29e1cf629d79f4c105013e9ddb5d24c6606ba54753272ad667f9320d237abf`. The supplied [independent compact-proof audit](../next-mps-multilabel-physical-local-20261203/audit.txt), SHA-256 `b52dc91a9601094bb4e10e1fd6c3a593f91f7408d59185ef8beda5fc5d5777a0`, also supplies the separately stated [all-O(2) extension](../next-mps-multilabel-physical-local-20261203/extension.txt), SHA-256 `6e4ea6793bec9ed3e1990a351c6714fb3a27fb14ff88af501ee1bfff6d77642b`. That audit's verdict on the compact proof is not described as an independent verdict on its own extension. This publication-draft run independently checked the extension's physical geometry, uniform finite-net argument, paid pilot, diagonal limit and common attenuation before including it; it used no other agents or Pro review. The earlier [two-label physical audit](../next-mps-local-hybrid-gaussian-audit-20261203/proof.txt), [two-label author proof](../next-mps-local-hybrid-gaussian-20261203/proof.txt), and [mixture-denominator proof](../next-mps-mixture-denominator-20261203/proof.txt) are retained as exact proof-chain companions. The present finite-label argument is explicitly supplied above and in the current audit.
+
+Native main-project source was read at `90d8466173547e793adedfead10f9ae2b7375399`, the exact revision recorded by the compact audit. With prefix `D5.S3.`, the following declarations have these precise roles. They are source-level reuse context, not formal acceptance of this append.
+
+| Native pinned declaration | Scope used or distinguished here |
+| --- | --- |
+| [`Combinatorics.Graph.Pressure.MarkovAdditive.Stationary.perronVector_spec` and `globalDoob_stochastic`](https://github.com/the-omega-institute/trureturing/blob/90d8466173547e793adedfead10f9ae2b7375399/D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean) | For an irreducible finite matrix and a `Stationary` datum: a positive normalized Perron eigenvector and a row-stochastic Doob transform with the original positive support. The present column-transition Perron expansion is proved in (27.3), with the physical band's uniform estimates. |
+| [`Combinatorics.Graph.LegalWords.ConditionalBornFisher.normalizer_eq_power`, `endpoint_power_formula`, `conditional_fisher_rate_tendsto`](https://github.com/the-omega-institute/trureturing/blob/90d8466173547e793adedfead10f9ae2b7375399/D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean) | Endpoint normalization/powers and conditional Fisher rate for that declaration's Boolean legal-word chain (the Fisher limit assumes $0<q<1$). These do not instantiate the current three-state MPS, whose exact endpoint formula is (27.2). |
+| [`Estimation.LeCamTight.le_cam_two_point_sum_tight`](https://github.com/the-omega-institute/trureturing/blob/90d8466173547e793adedfead10f9ae2b7375399/D5/S3/Estimation/LeCamTight.lean) | For finite equal-mass functions with unit mass, the event $p\le q$ attains total error $1-\operatorname{TV}(p,q)$. This is a finite classical two-point sum-error identity, not the $k$-label maximum-error optimization (26.4). |
+| [`Estimation.ErrorExponents.ChernoffInformationZeroCriterion.same_law_iff_chernoff_information_zero`](https://github.com/the-omega-institute/trureturing/blob/90d8466173547e793adedfead10f9ae2b7375399/D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean) | Equality of finite normalized nonnegative laws iff Chernoff information is zero; it supplies no local composite convergence or continuum exponent. |
+| [`QuantumChannels.Pinching.pinching_apply` and `pinching_idempotent`](https://github.com/the-omega-institute/trureturing/blob/90d8466173547e793adedfead10f9ae2b7375399/D5/S3/QuantumChannels/Pinching.lean) | Standard-basis qubit pinching, which kills off-diagonal entries. The Gaussian attenuation in Lemma 28.1 is explicitly constructed and is not this operation. |
+
+The claims here are `repo-derived` ordinary analytic results. The current audit records bounded primary-source reads of Guţă, arXiv:1007.0434v4, Theorem 4; Guţă–Kiukas, arXiv:1402.3535v1, Lemmas 4–5 and the opening of §5; Guţă–Kiukas, arXiv:1601.04355v2, Theorem 2; Fuchs–van de Graaf, arXiv:quant-ph/9712042v2, Proposition 1 and equation (46); and Eldar–Megretski–Verghese, arXiv:quant-ph/0205178v1, equations (20)–(23) and Theorem 1. Those supply precedents and distance/detection tools, not the present discrete two-parameter hybrid theorem. In particular no general eventual-rank-equality statement is used in the Gram-square-root step. This publication run read the retained mathematical arguments and pinned native sources; it did not perform a fresh literature search or claim priority. The exact [finite checker](../next-mps-multilabel-physical-local-20261203/check.py), [recorded results](../next-mps-multilabel-physical-local-20261203/check-results.json), [evidence](../next-mps-multilabel-physical-local-20261203/evidence.json), and [native source pins](../next-mps-multilabel-physical-local-20261203/canonical-source-pins.json) retain their original bytes. The numerical checks corroborate finite identities and a strict homodyne rotation; they are not proofs of the quantified limits.
+
+**open 29.1 (Fixed contrast and arbitrary segmentation remain open).** Equation (28.6) concerns only fixed finite labels at $d_i/\sqrt T$ in the specified singleton-plus-long-block supply. It does not give exponentially accurate approximation at a fixed positive contrast, settle the unpinched continuum exponent or mixture-denominator question of open 24.4, or resolve the original measurement problem over all deterministic segmentations. The earlier open statements and their scopes are retained. Narrow charts without a common parallel coordinate, coalescing or growing label lists, and efficient receiver implementation are not asserted by these theorems. No Lean build, kernel check, frozen declaration, coverage receipt, native ingestion result, or remote required-check acceptance is claimed by this draft. Existing source metadata, authorship and licensing are preserved; scoped native ingestion is an eventual publication operation.
+
+## 追加锚（本行以下为增补区）

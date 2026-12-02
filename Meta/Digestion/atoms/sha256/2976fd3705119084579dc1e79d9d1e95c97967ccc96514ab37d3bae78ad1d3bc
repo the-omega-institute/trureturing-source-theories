@@ -1,0 +1,43 @@
+## 26. Finite labels at local contrast and the hybrid decision problem
+
+This append starts from Theory dev `93b23f889cbbf1abd081fb8786daabbef4d114a2`, manuscript blob `8a493d7a814a1c147e7d45abf5cfed9fef6cd844`. [Theory #248](https://github.com/the-omega-institute/trureturing-source-theories/pull/248), merged as `f5de4a574ca8dfba86c7a0c50278a23d3d891e58`, supplied §§22–25. The present result uses its physical preparation and coherent compression, with contrast tending to zero. All earlier bytes and append anchors are retained.
+
+Fix an integer $k\ge2$, distinct fixed $0\le d_1<\cdots<d_k$, and $0<\theta<1$. Supply $n_T$ independent stationary singletons and one independent stationary coherent block of $\ell_T$ edges, with $n_T/T\to\theta$ and $\ell_T/T\to\eta=1-\theta$. Under label $i$ every supplied block uses the same frame $W=(u,v)\in O(2)$ in $\mathbf1^\perp$ and the same contrast $\delta=d_i/\sqrt T$. Both orientations are allowed. The frame may differ between hypotheses; it is never resampled between preparations within a hypothesis. Write
+
+$$
+\begin{aligned}
+M_W&=P+rQ+ruv^T, & A_W&=r(vv^T-uu^T), & B_W&=rvu^T,\\
+I_W(H,K)&=\frac13\sum_{a,b}\frac{H_{ab}K_{ab}}{(M_W)_{ab}}, &
+a_W^2&=I_W(A_W,A_W), & b_W&=I_W(A_W,B_W),\\
+\beta_W^2&=I_W(B_W,B_W)-\frac{b_W^2}{a_W^2}, &&
+\beta_*&=\min_{W\in O(2)}\beta_W>0.
+\end{aligned}
+\tag{26.1}
+$$
+
+Here $P,Q,r=1/75$ and the physical tensors are exactly those of §1. The entry band $[24/75,79/225]$ makes the Fisher metric positive and continuous. In the $u,v$ basis, $A_W/r=\operatorname{diag}(-1,1)$ and $B_W/r$ is an off-diagonal matrix unit. Thus $a_W>0$, $\beta_W>0$, and compactness gives the attained positive minimum in (26.1). This compact minimum is the exact constant; no numerical angle is asserted to minimize it. Its normalization agrees with §3: $\beta_*^2=8b_E$.
+
+The physical risk is the original maximum conditional misclassification probability
+
+$$
+R_{Q,T}^{\mathrm{global}}=
+\inf_{\substack{E_i\ge0\\\sum_{i=1}^kE_i=I}}
+\max_{1\le i\le k}\sup_{W\in O(2)}
+\left[1-\operatorname{Tr}\!\left[\left(\rho_{M(W,d_i/\sqrt T)}^{(1)\,\otimes n_T}
+\otimes\rho_{M(W,d_i/\sqrt T)}^{(\ell_T)}\right)E_i\right]\right].
+\tag{26.2}
+$$
+
+Let $R_{E,T}^{\mathrm{global}}$ be the same minimax loss for a randomized decision after reading every supplied physical edge. The supremum is classwise; it is not an average over labels or a loss that couples the nuisance choices in different hypotheses.
+
+For $\alpha\ge0$, $\zeta>0$, $\beta>0$, define $V_k(\alpha,\zeta;\beta)$ as this same $k$-label minimax loss in the independent classical–quantum experiment
+
+$$
+f_i(x)=\varphi(x-\sqrt\alpha\,\beta d_i),\qquad
+\psi_i(y)=(2\pi)^{-1/4}e^{-(y-\sqrt\zeta\,\beta d_i)^2/4},\qquad
+f_i(x)\,dx\otimes|\psi_i\rangle\langle\psi_i|,
+\tag{26.3}
+$$
+
+where $\varphi$ is the standard normal density. Let $C_k(\beta)$ be the minimax loss in $N(\beta d_i,1)$.
+

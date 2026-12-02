@@ -1,0 +1,416 @@
+Independent audit of the finite-label physical local MPS proof
+3 December 2026, Asia/Singapore
+
+VERDICT AND EXACT SCOPE
+
+The theorem in proof.txt is correct as an ordinary analytic theorem, with
+the stated fixed finite k, distinct fixed nonnegative d_i, 0<theta<1,
+compact local angle set, and common-parallel-coordinate hypothesis.
+The requested input SHA256 is exactly
+fe29e1cf629d79f4c105013e9ddb5d24c6606ba54753272ad667f9320d237abf.
+The input is left unchanged. There is no Lean or kernel verification.
+
+In particular, the comparison is with reading ALL supplied physical
+edges, whose local efficient experiment is N(beta d_i,1), and not just
+with the singleton experiment. The improvement holds for every prior on
+the reduced k-label experiment supported on at least two labels. It then
+implies strict minimax separation. Neither statement asserts a uniform
+positive gap over all such priors: the gap can tend to zero at a vertex
+of the prior simplex. No strict comparison is asserted at theta=1,
+beta=0, coincident contrasts, or a prior supported on one label.
+
+No substantive repair is needed. The details below make explicit the
+multi-label optimization, the variational derivative, and the measurable
+receiver that are abbreviated in the input. The separate extension.txt
+proves the all-O(2), local-contrast version with the SAME k-label loss.
+It does not settle a fixed-positive-contrast error exponent.
+
+1. SOURCES READ AND WHAT IS ACTUALLY USED
+
+The following non-Git proofs were read directly, rather than accepting
+the earlier verdict as a premise:
+  ../next-mps-local-hybrid-gaussian-audit-20261203/proof.txt
+  ../next-mps-local-hybrid-gaussian-20261203/proof.txt
+  ../next-mps-mixture-denominator-20261203/proof.txt
+The exact physical model and compression were also read in the retained
+source-stationary-edge-theory.frozen.txt in the first directory, section 1
+and sections 22--25. That snapshot identifies theory revision
+f5de4a574ca8dfba86c7a0c50278a23d3d891e58. The fixed-contrast mixture and
+Fourier results are background; they are not premises for local minimax
+convergence. I independently check the physical equalities and local
+estimates actually used below. The claim is not an independent re-audit
+of every unrelated fixed-contrast result in that proof chain.
+
+Canonical main sources were read with explicit git show at
+90d8466173547e793adedfead10f9ae2b7375399 in
+/Users/macstudio/omega/trureturing, setting GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No fetch, checkout, pull, build, or repository write
+was performed. canonical-source-pins.json records exact source hashes.
+The inspected declarations have these precise scopes:
+  MarkovAdditiveGlobal.Stationary.perronVector_spec gives a positive
+  normalized eigenvector, and globalDoob_stochastic gives a ROW-stochastic
+  Doob transform. They are compatible finite-matrix background, not a
+  ready-made column-transition hybrid LAN theorem.
+  ConditionalBornFisher.normalizer_eq_power, endpoint_power_formula and
+  conditional_fisher_rate_tendsto concern its Boolean legal-word model.
+  They do not identify the present three-state coherent experiment.
+  LeCamTight.le_cam_two_point_sum_tight is finite classical two-point
+  total-error attainment. Its Blueprint exposition was also consulted.
+  ChernoffInformationZeroCriterion.same_law_iff_chernoff_information_zero
+  is a finite-law equality criterion, not composite local convergence.
+  QuantumChannels.Pinching concerns standard-basis qubit pinching.
+These source reads supply no fresh compilation or formal acceptance of
+the theorem under audit. The bounded filename search described in the
+evidence does not certify absence of a theorem everywhere in the library.
+
+2. THE ACTUAL PHYSICAL EXPERIMENT AND THE JOINT LIMIT
+
+Use column transitions and r=1/75. At an ordered frame (u,v),
+  M(phi,delta)=P+rQ+r(u_phi v_phi^t+delta v_phi u_phi^t),
+  A=r(vv^t-uu^t), B=r vu^t,
+  I(H,K)=(1/3) sum_ij H_ij K_ij/(M0)_ij.
+The entries have a fixed positive band. A and B have zero column and row
+sums and are linearly independent, so the Fisher metric on their span is
+positive definite and beta>0. The true nonlinear physical parameters give
+  M_T(s,d)=M0+(sA+dB)/sqrt(T)+O(T^-1)
+with uniform derivatives on fixed compact local sets.
+
+Multiplication of sqrt(M_ij)|i><j| leaves precisely the legal paths.
+Starting the system at I/3 and tracing it out leaves, in endpoint sector
+z=(i,j), the UNNORMALIZED vector
+  v_M,z(path)=3^(-1/2) product_t sqrt(M_(x_t,x_(t-1))).
+Thus exactly
+  rho_M^(ell)=direct_sum_z |v_M,z><v_M,z|,
+  w_M,z=(M^ell)_ij/3,
+  <v_M,z,v_N,z>=(G(M,N)^ell)_ij/3,
+  G(M,N)_ij=sqrt(M_ij N_ij).
+Each independent singleton is diagonal with probability M_ij/3. Its full
+nine-symbol count vector is sufficient, because order conditional on that
+count is parameter independent. None of the coherent long-path counts is
+measured. Endpoint recording is lossless because all density matrices
+are already block diagonal in these common sectors.
+
+For h=sA+dB and h'=tA+eB the scalar root identity gives
+  G_T=barM_T-D/T+O(T^-3/2),
+  D_ij=(h_ij-h'_ij)^2/(8(M0)_ij).
+barM_T is EXACTLY doubly stochastic. Its Perron right/left vectors are
+1/3 and 1, and its projector is P. Perturbing its isolated simple root,
+  rho(G_T)=1-||h-h'||_I^2/(8T)+O(T^-3/2).
+Uniform positivity gives a uniform spectral gap. A resolvent contour
+bounds complementary powers even when the complementary part has a
+Jordan block. Consequently, if ell/T -> eta=1-theta,
+  w_T,h,z -> 1/9,
+  <u_T,h,z,u_T,h',z> -> exp[-eta||h-h'||_I^2/8]
+uniformly in endpoints and compact h,h', with u=v/sqrt(w).
+This proves convergence of every finite JOINT Gram matrix, not only
+separate binary overlaps. Positive amplitudes fix all phases consistently.
+
+For a list h_1,...,h_m, use the SAME reference singleton law p0=M0/3.
+Put Lambda_T,j=product p_T,j(e)/p0(e). Normalization makes the linear
+mean term vanish exactly, including the nonlinear O(T^-1) correction.
+The centered sum of that correction has variance O(T^-1). The joint
+bounded-symbol CLT and the quadratic log expansion therefore give
+  (log Lambda_T,j)_j ->
+  (sqrt(theta) h_j dot Z-theta||h_j||_I^2/2)_j,
+where Z is one common standard two-dimensional Gaussian. In particular,
+the limiting likelihoods are correlated with covariance determined by
+I(h_j,h_l); they are not independently generated coordinates.
+
+Expectation convergence is justified by the EXACT second-moment bound
+  E0 Lambda_T,j^2
+   = [1+sum_e (p_T,j(e)-p0(e))^2/p0(e)]^n <= exp(C).
+It implies E0(sum_j Lambda_T,j)^2 <= m sum_j E0 Lambda_T,j^2.
+The joint likelihood vector is uniformly integrable for every fixed
+finite list. The exact cross moment tends to exp(theta I(h_j,h_l)).
+The endpoint weights are deterministic functions of h and converge
+uniformly. Physical independence of the supplied singletons and long
+block is retained throughout. These facts establish precisely the joint
+likelihood/Gram input needed for finite-label decisions.
+
+3. ARBITRARY k-LABEL BAYES AND COMPACT MINIMAX CONVERGENCE
+
+Assign each list entry j its original decision label L(j) in {1,...,k}.
+Several entries can have the same label, and duplicate parameters cause
+no problem. In each endpoint sector replace the m vectors by the columns
+c_T,j,z of the positive square root of their m by m Gram matrix. This is
+an EXACT common isometry on their span. Complements can be assigned any
+POVM completion. Matrix-square-root continuity gives convergence even
+if the limiting Gram rank drops; eventual equality of ranks is NOT used.
+
+For prior pi on list entries, let
+  H_T,l(z)=sum_(j:L(j)=l) pi_j Lambda_T,j w_T,j,z
+                                      |c_T,j,z><c_T,j,z|.
+Define the finite-dimensional success functional
+  F(H_1,...,H_k)=max_{E_l>=0, sum E_l=I} sum_l Tr H_l E_l.
+The set optimized over is compact, and
+  |F(H)-F(K)| <= sum_l ||H_l-K_l||_1,
+  0<=F(H)<=sum_l Tr H_l  for positive H_l.
+The physical Bayes success is exactly E0 sum_z F(H_T,1(z),...,H_T,k(z)).
+The joint weak limit above, continuity of F and the Gram square root,
+and the second-moment bound prove convergence of this expectation.
+The nine limiting weights 1/9 sum to one, giving the stated independent
+Gaussian/pure experiment on the full tangent plane.
+
+All error coordinates lie in [0,1], so Bayes error is 1-Lipschitz in the
+l1 norm of pi, uniformly in T and in the limit. A finite prior-simplex
+net upgrades pointwise convergence to uniform convergence. Finite-model
+minimax is the maximum Bayes error over this simplex. For the continuous
+Gaussian record and finite coherent span, use weak-* compactness of
+the bounded matrix-valued POVM fields; their integrals are continuous
+pairings with L1 matrix-valued state densities. This proves the needed
+finite-model minimax identity and convergence for every fixed k.
+
+To pass to all s in [-S,S], nearby parameters satisfy, in each transition
+column, sum_i sqrt(M_T(h)_ij M_T(h')_ij)
+  >=1-C||h-h'||_I^2/T.
+Iterating the nonnegative transfer gives the corresponding full-path
+affinity bound. Exactly, the unconditioned long-block ROOT fidelity is
+  sum_z |<v_T,h,z,v_T,h',z>|=(1/3)1^t G_T^ell 1.
+Multiply by the singleton affinities. The trace-norm/fidelity inequality
+therefore gives ||rho_T(h)-rho_T(h')||_1 <= C'||h-h'||_I uniformly in T
+large and in the chosen compact set. The limit satisfies the same bound.
+For ANY k-outcome receiver, changing a parameter changes its probability
+of the assigned correct outcome by at most half that trace norm.
+
+Thus a fixed mesh-epsilon net in EACH label changes the maximum
+conditional error, uniformly over all receivers, by at most C''epsilon.
+Apply finite-list minimax convergence first and only then refine the
+net. This proves the compact-neighborhood assertion with its original
+multi-label loss and one receiver. It also supplies an attaining sequence
+of physical POVMs via finite-net effects and a diagonal choice of mesh.
+It promises neither efficient circuits nor a uniform approximation on
+arbitrarily fast growing local sets.
+
+For the full-edge benchmark the long-path score is a bounded martingale:
+  Z_t(H)=H_(X_t,X_(t-1))/(M0)_(X_t,X_(t-1)),
+  E[Z_t(H)|F_(t-1)]=0.
+Stationarity gives same-time covariance I(H,K) and off-time covariance
+zero. Ergodicity gives convergence of predictable quadratic variations.
+The joint martingale CLT and the same log expansion give path LAN with
+information eta I. Its likelihood second moment is bounded by iterating
+sum_i M_T(h)_ij^2/(M0)_ij <=1+C/T in every column.
+The independent singleton information theta I adds to give I. The
+likelihood and net proof therefore gives the full normal shift N(h,I_2)
+for the actual full-edge minimax risk. A two-dimensional path score has
+not been replaced by an artificial iid long-block preparation.
+
+4. EXACT ELIMINATION BY ONE COMMON PARALLEL COORDINATE
+
+In Fisher-orthonormal coordinates,
+  h=(a s+d_i b/a, beta d_i),
+  a=||A||_I, b=I(A,B), beta=||B-(b/a^2)A||_I.
+The classical normal factors by coordinates. The real coherent kernel
+factors by coordinates too, and equality of all Gram kernels defines
+one isometry on the closed spans, by linear extension and completion.
+Equivalently it is realized directly by the two-coordinate positive
+Gaussian wavefunction. Both operations are independent of i and s.
+
+Let J_i=[d_i b/a-Sa,d_i b/a+Sa]. If c lies in EVERY J_i, take
+  s_i=(c-d_i b/a)/a in [-S,S].
+At these actual parameter choices the two parallel factors have exactly
+the same means, sqrt(theta)c and sqrt(eta)c, for ALL k labels. The
+subexperiment is therefore a common ancillary state tensor the reduced
+k-label experiment. Attaching that state and tracing it out are channels
+in both directions; all k risks, not merely pairwise errors, are equal.
+This supplies the lower bound. Discarding both parallel factors supplies
+one nuisance-independent receiver with the reduced minimax value and
+supplies the upper bound. The same proof applies classically.
+
+Common intersection is equivalent to
+  max_i(d_i b/a)-min_i(d_i b/a)<=2Sa.
+It includes equality, where c can be a boundary point. If b=0 it holds
+even for S=0. For intervals, pairwise overlap already implies common
+overlap, but the proof explicitly fixes ONE c; different pairwise choices
+would not establish the multi-label lower bound. This is a subexperiment
+only of the classwise maximum-error convention in the input, where each
+label may have its own worst-case s. It does not resample the frame
+within any actual physical preparation.
+
+5. HOMODYNE IS STRICTLY SUBOPTIMAL AT EVERY NONDEGENERATE PRIOR
+
+Write t_i=beta d_i, eta=1-theta,
+  f_i(x)=phi(x-sqrt(theta)t_i),
+  psi_i(y)=(2pi)^(-1/4) exp[-(y-sqrt(eta)t_i)^2/4].
+The actual reduced quantum state is f_i(x)dx tensor |psi_i><psi_i|.
+Position measurement yields independent X,Y with means
+(sqrt(theta)t_i,sqrt(eta)t_i) and identity covariance. The orthogonal
+combination Z=sqrt(theta)X+sqrt(eta)Y has law N(t_i,1); the perpendicular
+combination is independent N(0,1) under EVERY label. Thus the complete
+position record is statistically equivalent to the full-edge limit.
+
+Fix any prior pi with at least two positive entries and any finite x.
+Set a_i=pi_i f_i(x)>0 on its support; no normalization is necessary.
+Put m_i=sqrt(eta)t_i. The position rule maximizes
+  log a_i + m_i y - m_i^2/2
+after dropping a common term. Distinct m_i give only finitely many tie
+points. The least and greatest m_i in the support own, respectively,
+an entire left and right tail. Therefore their regions E_i,E_j contain
+bounded intervals of positive length. Interior labels may be inactive.
+That does not affect the argument. Null-prior labels can be deleted,
+and the remaining regions still partition R up to null sets.
+
+Let P_l be multiplication by 1_(E_l), and A_l=a_l|psi_l><psi_l|.
+For unit f in ran P_i and g in ran P_j, rotate their span by
+  U(t)f=cos(t)f+sin(t)g,
+  U(t)g=-sin(t)f+cos(t)g,
+fixing its orthogonal complement, and conjugate ALL P_l by U(t).
+This is a legitimate k-outcome PVM. Only P_i,P_j change. Differentiating
+the trace-class success expression gives
+  S'(0)=2 Re <f,(A_i-A_j)g>.
+Replacing g by exp(i alpha)g tests the imaginary part as well. Because
+both signs of t are allowed, optimality even on this small family would
+force
+  P_i(A_i-A_j)P_j=0.
+No optimization over moving decision boundaries is being assumed; this
+is variation of the quantum effects themselves. The generator is finite
+rank, so there is no unbounded-operator differentiation issue. This is a
+NECESSARY stationarity condition only, which is sufficient to refute
+optimality when violated.
+
+For the two extreme labels its vanishing would force the Hilbert-Schmidt
+kernel equality
+  a_i psi_i(y)psi_i(z)=a_j psi_j(y)psi_j(z)
+for almost every (y,z) in E_i cross E_j. But
+  psi_i(y)/psi_j(y)
+   = exp[(m_i-m_j)y/2-(m_i^2-m_j^2)/4]
+is strictly monotone. Fubini fixes an almost-everywhere admissible z,
+and the equality would make this ratio constant on a positive-length
+interval in E_i, a contradiction. Hence there is an f,g,phase and sign
+of sufficiently small t giving STRICT improvement at this x. This holds
+for every finite x and every nondegenerate fixed prior. Very small prior
+weights merely move the tail intervals farther out. In symmetric cases
+some particular chosen f,g can give zero derivative: the condition must
+hold for ALL such pairs, which is exactly why that does not obstruct the
+proof. The argument also works over real effects here, since the kernel
+is real; allowing complex effects causes no gap.
+
+6. MEASURABILITY AND A SINGLE INTEGRATED RECEIVER
+
+Let V=span{psi_1,...,psi_k}. Every full-space POVM compresses to a POVM
+on V, and every POVM on V extends to L2(R), so the conditional optimum
+is unchanged by this restriction. In particular the improving rotated
+homodyne measurement also compresses legitimately. A compressed homodyne
+POVM need not be projection-valued; the variation above was correctly
+performed BEFORE compression on the full space.
+
+Choose a countable norm-dense collection M^(r) of k-outcome POVMs on V.
+For a fixed pi each
+  s_r(x)=sum_i pi_i f_i(x)<psi_i,M_i^(r) psi_i>
+is continuous. Thus s*(x)=sup_r s_r(x) is measurable, is the conditional
+optimal success by continuity in the effects, and satisfies
+  0<=s*(x)<=w(x)=sum_i pi_i f_i(x), integral w=1.
+The homodyne success
+  h(x)=integral max_i {pi_i f_i(x) phi(y-m_i)} dy
+is measurable by Tonelli and obeys the same bound. Section 5 proves
+  g(x)=s*(x)-h(x)>0 for EVERY finite x.
+The integral of g is strictly positive: a nonnegative measurable function
+with zero integral vanishes almost everywhere, contrary to this result.
+No uniform positive pointwise gap or unproved integral lower bound is
+being presumed.
+
+For a completely explicit selection, let r_N(x) be the smallest maximizer
+of s_r(x) for 1<=r<=N. Its finitely many selection sets are Borel. The
+conditional measurement M^(r_N(x)) has integrated success
+  integral max_(r<=N) s_r(x) dx -> integral s*(x) dx
+by dominated convergence. Some FINITE N already beats integral h(x),
+since the limiting gap is positive. Hence one measurable finite-selection
+joint receiver achieves strict integrated improvement. It is unnecessary
+to invoke an unverified measurable optimal-POVM selection theorem.
+
+7. MINIMAX SEPARATION AND THE QUANTIFIERS IT DOES NOT CHANGE
+
+Define reduced Bayes errors Q(pi) for the hybrid and C(pi) for N(t_i,1).
+They are continuous on the full compact prior simplex by the common l1
+bound. The weak-* compact POVM field set gives
+  R_Q=max_pi Q(pi), R_C=max_pi C(pi).
+If pi* maximizes Q and has at least two support labels, sections 5--6 give
+  R_Q=Q(pi*)<C(pi*)<=R_C.
+If it has one support label, R_Q=0<R_C: an equal prior on any distinct
+two labels has strictly positive Gaussian overlap and hence positive
+Bayes error, also when k possible output labels are allowed. Extra
+outputs cannot help a two-supported prior. This proves R_Q<R_C without
+binary symmetry, equal priors, or pairwise detector choices.
+
+Sections 3--4 give convergence of the two ACTUAL physical minimax risks
+to these values, so their positive gap holds for all sufficiently large
+T. The receiver is common to all labels and permitted angles. There is
+no assertion of a finite-sample threshold, a scalar closed-form solution
+of every k-state SDP, or computationally efficient receiver synthesis.
+
+The every-prior assertion concerns the reduced simple k-state limit. It
+does not state strict improvement for every prior on arbitrary pairs
+(label,angle) in the unreduced composite experiment. The original proof
+does not require that stronger assertion.
+
+8. EXTERNAL SCOPE AND VALIDATION
+
+The prior audit's retained versioned PDFs and their text were accessed
+directly; evidence.json verifies their bytes against its literature pins.
+Relevant primary sources actually read are:
+
+  Guta, arXiv:1007.0434v4, Theorem 4, PDF pp.6--7: one-parameter coherent
+  Gram convergence with exponent -F(u-v)^2/8 and a removable phase.
+  The text distinguishes weak and strong convergence. It is precedent
+  for the mechanism, not the present finite-label hybrid theorem.
+
+  Guta--Kiukas, arXiv:1402.3535v1, section 4.2 and opening of section 5:
+  Lemma 4 gives the finite-Gram square-root route; Lemma 5 treats uniform
+  compact limits. The proof's unnecessary sentence claiming eventual
+  equality of Gram ranks is false in general (a positive matrix can
+  converge to a lower-rank matrix). Its square-root construction works
+  without that sentence. Section 5 explicitly leaves multidimensional
+  parameters undiscussed. No two-parameter hybrid theorem is quoted from
+  it. Our finite-label SDP/likelihood argument is given explicitly above.
+
+  Guta--Kiukas, arXiv:1601.04355v2, overview and Theorem 2: multiparameter
+  coherent LAN in continuous-time Markov dynamics. It does not itself
+  establish this discrete stationary-edge local minimax calculation.
+
+  Fuchs--van de Graaf, arXiv:quant-ph/9712042v2, Proposition 1 and
+  Theorem 1, equation (46): trace-distance error convention and
+  1-F_root <= ||rho-sigma||_1/2 <= sqrt(1-F_root^2).
+
+  Eldar--Megretski--Verghese, Designing Optimal Quantum Detectors Via
+  Semidefinite Programming, arXiv:quant-ph/0205178v1, newly retrieved
+  from its exact versioned URL. PDF pp.5 and 10--12 were read, including
+  (20)--(23) and Theorem 1. Equations (21)--(22) give Hermiticity and
+  positivity conditions for optimal finite-dimensional discrimination;
+  the off-block stationarity obstruction above is consistent with their
+  Hermiticity condition. Their setup explicitly reduces to the span of
+  the ensemble. Their discussion attributes earlier optimality conditions
+  to Holevo (1973) and Yuen--Kennedy--Lax (1975). Those older papers were
+  not separately retrieved here and are not represented as newly read.
+  A typesetting caution: the displayed definition of Gamma in their
+  Theorem 1 drops the prior prime, whereas preceding (16) correctly has
+  X>=rho'_i=pi_i rho_i. Our weighted formulation uses (16).
+
+Thus coherent LAN, finite-Gram representations, and quantum detection
+optimality are established methods. These bounded primary-source reads
+do not amount to an exhaustive modern literature search and support no
+priority or novelty claim for this model-specific theorem or extension.
+
+check.py / check-results.json provide modest independent floating-point
+checks of actual path amplitudes, a joint list of physical Gram and
+likelihood moments, and a homodyne rotation with three positive prior
+weights and an inactive middle region. They corroborate constants and
+the derivative; the proofs above, not those computations, establish the
+quantified statements. No fixed-contrast continuum rate is inferred.
+
+The Python 3.12 run exited successfully. It enumerated 243 legal paths
+and 729 singleton words. Maximum endpoint mass/overlap discrepancies
+were 2.78e-17 / 4.17e-17, and the likelihood word identity discrepancy
+was 4.45e-16 or less. On a four-entry list including a duplicate, the
+maximum Gram error decreased from 1.21e-4 at T=10^4 to 3.10e-6 at
+T=10^7; the corresponding log-cross-moment errors decreased from
+5.35e-5 to 2.19e-6. The explicit three-positive-weight homodyne example
+had cross element 0.00300061652, predicted derivative 0.00600123304,
+and success gain 1.32334428e-5 under a finite rotation. Direct rotated
+amplitudes and a centered finite-difference derivative agreed with the
+formulas. These are floating-point corroborations, not certified bounds.
+
+All writes are in this assigned directory. No worker, new worktree,
+Lean process, GitHub write, or external temporary tree was used. The new
+PDF and text are retained primary-source evidence; no disposable staging
+or build material needs cleanup. Existing neighboring artifacts were
+read only. Hashes and exact reproducible check output are in evidence.json
+and check-results.json.

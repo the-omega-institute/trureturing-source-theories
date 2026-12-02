@@ -1,0 +1,225 @@
+{
+  "utc": "2026-12-02T22:10:08.469944+00:00",
+  "input_preserved": true,
+  "physical_sources": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-multilabel-physical-local-20261203/proof.txt",
+      "bytes": 9521,
+      "sha256": "fe29e1cf629d79f4c105013e9ddb5d24c6606ba54753272ad667f9320d237abf"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/proof.txt",
+      "bytes": 41368,
+      "sha256": "13dda595f246183c550923f64abd4a29a6dacdb5270e49134b6c75bbda4ca06b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-20261203/proof.txt",
+      "bytes": 11572,
+      "sha256": "2ee1bff9a5c1c8be1d2066f6be53e17936559c5b8a83e267d3146658eecb562b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-mixture-denominator-20261203/proof.txt",
+      "bytes": 23218,
+      "sha256": "3f4338998f810cec9dceeca7ca728c0d3e2250f4ae44540ce51f0d3e47c34a22"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/source-stationary-edge-theory.frozen.txt",
+      "bytes": 152513,
+      "sha256": "4d0fda61417a924e68030717cf9a7d298d9ff573178cea4dd947a77d2ff53690"
+    }
+  ],
+  "canonical_main": {
+    "repository": "/Users/macstudio/omega/trureturing",
+    "commit": "90d8466173547e793adedfead10f9ae2b7375399",
+    "no_lazy_fetch": true,
+    "sources": [
+      {
+        "path": "D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean",
+        "sha256": "b0bc53d2ba4f00e5130632c6d0f4ceaa40d74616ccfc9a763b9fe3ccdd7f4ad4",
+        "bytes": 18663
+      },
+      {
+        "path": "D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean",
+        "sha256": "e689dc09474fe27efe0974fa00429bdf8684af10739dd3f626c590f3cf5030ee",
+        "bytes": 46102
+      },
+      {
+        "path": "D5/S3/Estimation/LeCamTight.lean",
+        "sha256": "fad97f8e8f53fd454f5e5ce8e0faae4d1fac1461e290fe3d0a36ee4c8fd2bde8",
+        "bytes": 5811
+      },
+      {
+        "path": "D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean",
+        "sha256": "4f93c544f43649f9f6288ecd82bf3d89cb250131d0e1f138edfc8a0172b46322",
+        "bytes": 5840
+      },
+      {
+        "path": "D5/S3/QuantumChannels/Pinching.lean",
+        "sha256": "3e10b7589ba340c6eb6fa176a818f7f62b0e05fa169c864605894eec7964665b",
+        "bytes": 2614
+      },
+      {
+        "path": "skills/formal-thinking-and-answer/SKILL.md",
+        "sha256": "b8829bf37e01e60ebec7eaa30002c68a4076e25595b26ee835cc5522e18578eb",
+        "bytes": 52712
+      },
+      {
+        "path": "Blueprint/D5/S3/Estimation/LeCamTight.scribe.cs",
+        "sha256": "7fb1e26803edcc5b62ec00fd1187470ac860af4c4a4d820fe40edace9b0b41a2",
+        "bytes": 10137
+      }
+    ]
+  },
+  "bounded_filename_search": {
+    "scope": [
+      "D5/S3/Quantum",
+      "D5/S3/Estimation",
+      "Library"
+    ],
+    "terms": [
+      "helstrom",
+      "kiukas",
+      "guta",
+      "localasymptotic",
+      "statediscrimination",
+      "quantumhypothesis",
+      "quantumgaussian"
+    ],
+    "matches": [
+      "D5/S3/Quantum/Recovery/DefectMoments/PetzCompactHelstromLaw.lean",
+      "D5/S3/Quantum/Recovery/DefectMoments/PetzHelstromInteriorTrajectory.lean",
+      "D5/S3/Quantum/Recovery/DefectMoments/PetzPhysicalHelstromDensity.lean",
+      "Library/Estimation/acharyakypraiosguta2016lowranktomography.md"
+    ],
+    "limitation": "filename search only; these four additional hits were not asserted as reuse results; no exhaustive absence claim"
+  },
+  "external_primary_sources": [
+    {
+      "version": "1007.0434v4",
+      "url": "https://arxiv.org/pdf/1007.0434v4",
+      "access": "read retained primary PDF/text; no duplicate download",
+      "pdf": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-1007.0434.pdf",
+        "sha256": "52bcfa9e279294b11d962c1fb36d0633ef7c63a85a8d99facf76d3220801ef31",
+        "matches_retained_pin": true
+      },
+      "text": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-1007.0434.txt",
+        "sha256": "368b150c6dab9cfddda12c1ab3817ecd69a12db7bcc710a6972d03a0591770cb",
+        "matches_retained_pin": true
+      }
+    },
+    {
+      "version": "1402.3535v1",
+      "url": "https://arxiv.org/pdf/1402.3535v1",
+      "access": "read retained primary PDF/text; no duplicate download",
+      "pdf": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-kiukas-1402.3535.pdf",
+        "sha256": "3075af9c853af389e930aa22d4166d42b1c7e2ef2f5075d9fb0f87641831260d",
+        "matches_retained_pin": true
+      },
+      "text": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-kiukas-1402.3535.txt",
+        "sha256": "75f4f5616af561f6b9ece331edc76d536c66269c0695bdf72bba20d67403c54e",
+        "matches_retained_pin": true
+      }
+    },
+    {
+      "version": "quant-ph/9712042v2",
+      "url": "https://arxiv.org/pdf/quant-ph/9712042v2",
+      "access": "read retained primary PDF/text; no duplicate download",
+      "pdf": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-fuchs-vandegraaf.pdf",
+        "sha256": "ab8a0efa881ef98eacbb347158254bfb96b85ec099914b1aec8ff10a715f4a21",
+        "matches_retained_pin": true
+      },
+      "text": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-fuchs-vandegraaf.txt",
+        "sha256": "7e986c67208e83f57eb04033d5767a32ae74b2b250ea9b2fa2db63c8113dc467",
+        "matches_retained_pin": true
+      }
+    },
+    {
+      "version": "1601.04355v2",
+      "url": "https://arxiv.org/pdf/1601.04355v2",
+      "access": "read retained primary PDF/text; no duplicate download",
+      "pdf": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-kiukas-1601.04355v2.pdf",
+        "sha256": "1891a0bddc59e7d2e7d034f05e0ce886be0502bb9366dd32d05973a07029578a",
+        "matches_retained_pin": true
+      },
+      "text": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-local-hybrid-gaussian-audit-20261203/literature-guta-kiukas-1601.04355v2.txt",
+        "sha256": "8b7ef92afb13babab883cc5457dded2c4156ff4747a413ed9cca147bfd5d2cd6",
+        "matches_retained_pin": true
+      }
+    },
+    {
+      "version": "quant-ph/0205178v1",
+      "url": "https://arxiv.org/pdf/quant-ph/0205178v1",
+      "access": "downloaded exact versioned PDF URL during this audit; extracted with pypdf; PDF pages 1,2,5,10,11,12 and optimality discussion read",
+      "pdf": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-multilabel-physical-local-20261203/literature-eldar-megretski-verghese-0205178v1.pdf",
+        "sha256": "f8f78a1c0a9ef276891241fbc3a1bde1c6728db7396d9b269e3b31092efd6baa"
+      },
+      "text": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-multilabel-physical-local-20261203/literature-eldar-megretski-verghese-0205178v1.txt",
+        "sha256": "58463557d33fd60950eb499a8a37fd182ded9387def8716446d887288250cf6b"
+      }
+    }
+  ],
+  "check": {
+    "command": "/opt/homebrew/bin/python3.12 check.py",
+    "exit_code": 0,
+    "results_file": "check-results.json",
+    "interpretation": "floating-point corroboration; not interval arithmetic or a proof"
+  },
+  "artifacts": [
+    {
+      "path": "audit.txt",
+      "sha256": "b52dc91a9601094bb4e10e1fd6c3a593f91f7408d59185ef8beda5fc5d5777a0",
+      "bytes": 22820
+    },
+    {
+      "path": "extension.txt",
+      "sha256": "6e4ea6793bec9ed3e1990a351c6714fb3a27fb14ff88af501ee1bfff6d77642b",
+      "bytes": 11319
+    },
+    {
+      "path": "check.py",
+      "sha256": "3b1466371518368a8124ea79c3ce05584241d0919c520c3da2a178493cb08af2",
+      "bytes": 7846
+    },
+    {
+      "path": "check-results.json",
+      "sha256": "dcee1a47c84fd4adaab74da9d83e2a1e1309a2a85fcc0687552e25c2790b80d6",
+      "bytes": 1849
+    },
+    {
+      "path": "canonical-source-pins.json",
+      "sha256": "665a435c2b7185f1abc87ae326c2917af4f9b079d564b9e3fa98e8b4471c5af7",
+      "bytes": 1454
+    },
+    {
+      "path": "literature-eldar-megretski-verghese-0205178v1.pdf",
+      "sha256": "f8f78a1c0a9ef276891241fbc3a1bde1c6728db7396d9b269e3b31092efd6baa",
+      "bytes": 188697
+    },
+    {
+      "path": "literature-eldar-megretski-verghese-0205178v1.txt",
+      "sha256": "58463557d33fd60950eb499a8a37fd182ded9387def8716446d887288250cf6b",
+      "bytes": 33217
+    }
+  ],
+  "side_effects": {
+    "write_root": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-multilabel-physical-local-20261203",
+    "new_workers": 0,
+    "new_worktrees": 0,
+    "lean_invocations": 0,
+    "github_writes": 0,
+    "git_fetches": 0,
+    "neighbor_writes": 0,
+    "temporary_material": "redundant check stdout removed; primary-source evidence retained"
+  },
+  "priority_claim": false
+}

@@ -1,0 +1,26 @@
+**theorem 28.3 (All-O(2) finite-label local minimax values and strict full-edge gap).** For the actual physical experiment and loss (26.2),
+
+$$
+\lim_{T\to\infty}R_{Q,T}^{\mathrm{global}}
+=V_k(\theta,\eta;\beta_*)
+<C_k(\beta_*)
+=\lim_{T\to\infty}R_{E,T}^{\mathrm{global}}.
+\tag{28.6}
+$$
+
+In particular $R_{Q,T}^{\mathrm{global}}<R_{E,T}^{\mathrm{global}}$ for every sufficiently large $T$, with one receiver common to all labels and both orientation components.
+
+Proof. Choose a frame attaining $\beta_*$ and restrict each global class to its actual local chart with one fixed $S>S_0$. The common-parallel-coordinate subexperiment in Theorem 27.1 gives the quantum and classical lower limits in (28.6), preserving all $k$ labels and their individual losses.
+
+For the upper limit, Lemma 28.2 gives, for every sufficiently large fixed $j$ and then all sufficiently large $T$,
+
+$$
+R_{Q,T}^{\mathrm{global}}
+\le V_k(\theta-1/j,\eta;\beta_*)+1/j+Ce^{-cj}+Ce^{-cT/j}.
+\tag{28.7}
+$$
+
+Choose strictly increasing deterministic thresholds $N_j\ge j^3$ so all the fixed-$j$ localization and uniform local-test bounds hold for every $T\ge N_j$. Let $j(T)$ be the largest eligible index. Then $j(T)\to\infty$, $m_{T,j(T)}/T\to0$ and $T/j(T)\to\infty$. Equation (28.7) and continuity prove the matching quantum upper limit. This is a diagonal use of fixed compact theorems, with no asserted rate for LAN on rapidly growing charts.
+
+For the full-edge decision use the same paid pilot. The remaining local efficient score has total information $(\alpha_j+\eta)I_W=(1-1/j)I_W$. Its perpendicular mean is $\sqrt{1-1/j}\,\beta_Wd_i$. Classical attenuation and Theorem 27.1 give the upper bound $C_k(\sqrt{1-1/j}\,\beta_*)+1/j+Ce^{-cj}+Ce^{-cT/j}$. The same diagonal limit proves the classical equality. Lemma 27.2 supplies the strictly positive limiting gap and hence the eventual physical gap. The proof asserts existence of physical POVMs, not an efficient synthesis algorithm. $\square$
+

@@ -1,0 +1,526 @@
+DIRECTION 7: A HARMONIC GRAM BOUND, MATCHING DENSE SUBEXPERIMENTS,
+AND AN ACTUAL ANGULAR CONDITIONING OBSTRUCTION
+3 December 2026. Ordinary analytic proof; no Lean or external review claim.
+
+RESULT AND ORIGINAL QUANTIFIERS
+
+The continuum problem in Open problem 24.4 is not resolved here. In
+particular, this work does not evaluate the maximal-simplex K_T of
+Theorem 23.1, establish existence of the continuum rate, or show either
+equality or strict inequality of that rate and B_theta.
+
+What is proved is a blockwise harmonic-denominator inequality and its
+application to substantial subexperiments of the EXACT physical model:
+
+* Every fixed finite frame subexperiment has exponent equal to its
+  worst coherent fixed-pair exponent. Same-class close pairs do not
+  enter the answer.
+* Fix h in (0,1], theta in (0,1), and any alpha in (0,1/2). On each
+  orientation circle keep the J_T equally spaced actual frames, where
+  J_T is even and J_T ~ T^alpha. The composite minimax exponent on
+  these T-dependent, increasingly dense subexperiments exists and is
+  exactly the FULL continuum fixed-pair benchmark B_theta.
+  On these SAME restricted composite problems, fine count pinching has
+  rate A_theta^star<B_theta: a genuine composite coherence advantage.
+* Nevertheless these grids cannot approximate arbitrary continuum
+  long-block vectors in norm: appropriate midpoint vectors become
+  asymptotically orthogonal to their same-class grid spans.
+* On a fine even J-point angular grid, the actual normalized long-block
+  Gram matrix has
+
+    lambda_min <= (12J/a)(1+3/3500)^ell e^(-J)/(1-e^(-J))^2.    (0)
+
+  Taking J to be the least even integer >=ell gives an exponentially
+  small upper bound, or exact singularity. This is an analytic physical
+  obstruction to an inverse-Gram bound based just on polynomial
+  cardinality. It is not a counterexample to the continuum exponent.
+
+All mixtures and detectors used below are different from the particular
+maximal-simplex mixtures specified in Theorem 23.1. They are identified
+explicitly, and their K is never identified with that theorem's K_T.
+
+1. IMMUTABLE INPUTS AND EXACT EXPERIMENT
+
+input-append.txt is a byte snapshot of the requested append, SHA256
+cf3695546cb2dea7a90e51c7609af5416c4cec569417f68e27fc4c6d7859531b.
+input-audit-proof.txt is a byte snapshot of the requested objections,
+SHA256 ae5e77267f5507ebd8008a3f466933c7a7733dd42242a80c78c8f0cf205be4ab.
+input-manifest.json records original paths and byte lengths. No claim
+is made about later changes in those live directories.
+
+Use P=11^t/3, Q=I-P, r=1/75, a=24/25, b=79/75. For an ordered
+orthonormal frame (u,v) of 1-perp, and delta=0 or h, set
+
+ M=P+rQ+r(uv^t+delta vu^t).
+
+These are exactly the positive column-transition matrices in the inputs;
+the physical tensors remain sqrt(M_ij)|i><j|. In particular all entries
+lie in [a/3,b/3], both row and column sums are 1, and no change of
+amplitudes, parent, or preparation is made.
+
+Let n=floor(theta T), ell=T-n. In endpoint sector z=(i,j), a legal path
+x_0=j,...,x_ell=i has amplitude
+
+ v_M,z(x)=3^(-1/2) product_s sqrt(M_{x_s,x_{s-1}}),
+ w_M,z=||v_M,z||^2=(M^ell)_ij/3 in [a/9,b/9].                 (1)
+
+The n independent stationary singletons have p_M(e)=M_e/3. Keeping
+their counts k, rather than orders, loses no information:
+
+ q_k(M)=n!/(product_e k_e!) product_e p_M(e)^k_e,
+ R_M=direct_sum_{k,z} q_k(M)|v_M,z><v_M,z|.                   (2)
+
+Here long vectors are still coherent on all legal paths. Equivalently,
+on the exact common count span their coordinates are
+
+ v_M,z(m)=sqrt(L_z(m)/3) product_e M_e^(m_e/2).                (3)
+
+No long count is measured, and none of the nine endpoint weights is
+discarded or replaced by 1. Defining u_M,z=v_M,z/sqrt(w_M,z) is only
+notation for normalized directions; every block mass below retains w.
+
+For a binary effect D accepting class 0, R_T(D) is the larger of the
+two worst conditional errors over the specified subexperiment, and
+R_T^* is its infimum. The continuum counterpart uses the entire two
+O(2) classes, with independent unknown frames between hypotheses and
+one fixed unknown frame shared by all blocks within a hypothesis.
+
+For any two admissible physical matrices put
+
+ G(M,N)_ij=sqrt(M_ij N_ij), E(M,N)=-2 log rho(G(M,N)),
+ C(p,q)=-log min_{0<=t<=1} sum_e p_e^t q_e^(1-t),
+ F_eta(M,N)=(1-eta)E(M,N)+eta C(p_M,p_N).
+
+B_theta is the minimum of F_theta over the two full continuum classes.
+
+2. A GENERAL WEIGHTED HARMONIC GRAM LEMMA
+
+Let u_1,...,u_m and v_1,...,v_s be unit vectors in a finite-dimensional
+complex Hilbert space, and suppose their WITHIN-CLASS Gram matrices
+G_u and G_v obey G_u>=cI and G_v>=cI, with c>0. Let arbitrary a_i,b_j>0
+be given, and put
+
+ A=sum_i a_i|u_i><u_i|, B=sum_j b_j|v_j><v_j|.
+
+For their positive eigenpairs define
+
+ K(A,B)=sum_{p,q} lambda_p mu_q/(lambda_p+mu_q)
+                           |<a_p,b_q>|^2.
+
+Then
+
+ K(A,B) <= c^(-1) sum_{i,j} a_i b_j/(a_i+b_j)
+                                      |<u_i,v_j>|^2.        (4)
+
+No lower bound on the individual weights is required. They may vary
+exponentially, as the singleton probabilities do. Zero weights can
+be deleted.
+
+Proof. Let U have columns sqrt(a_i)u_i and V have columns sqrt(b_j)v_j,
+and write H=U^*U, J=V^*V, X=U^*V. These coefficient matrices are
+positive definite. Diagonalizing H and J, or using the polar isometries
+of U and V, gives the EXACT identity
+
+ K(A,B)=<X,(Left_H+Right_J)^(-1)X>_HS.                       (5)
+
+Indeed the transformed (p,q) entry of X is
+sqrt(lambda_p mu_q)<a_p,b_q>. Since
+
+ H>=c diag(a), J>=c diag(b),
+
+the positive self-adjoint Sylvester operators on rectangular matrices
+satisfy
+
+ Left_H+Right_J >= c(Left_diag(a)+Right_diag(b)).
+
+Inverse order now proves (4), entry by entry. To see inverse order
+without any commutativity assumption, S>=cD>0 implies
+D^(-1/2)SD^(-1/2)>=cI, and its inverse is <=c^(-1)I.
+Conjugate back. This completes the proof.
+
+It is important that (4) assumes actual Gram control. Polynomially many
+vectors, or exact positive quadrature, is not this assumption.
+
+3. THE COMMON PHYSICAL DETECTOR AND ACTUAL BLOCK MASSES
+
+For finite sets C_0={M_1,...,M_m} and C_h={N_1,...,N_s}, possibly
+depending on T, use their explicit uniform mixtures
+
+ A^g=(1/m)sum_i R_Mi, B^g=(1/s)sum_j R_Nj.
+
+They dominate their respective genuine states by factors m and s.
+Define the single common physical effect
+
+ D^g=(A^g+B^g)^(-1/2) A^g (A^g+B^g)^(-1/2),                (6)
+
+with inverse on the support and any completion on its complement.
+It acts separately in k,z but coherently on all long paths/counts.
+It is independent of the unknown frame. This is a collective effect,
+not a claim about efficient circuit synthesis.
+
+The finite-matrix argument underlying Theorem 23.1, applicable to
+arbitrary positive mixtures, gives
+
+ K(A^g,B^g)/2 <= R_T^*(C_0,C_h)
+              <=R_T(D^g)<=4 max(m,s) K(A^g,B^g).             (7)
+
+For completeness: splitting each eigenvector overlap through an effect
+F and I-F, weighted Cauchy and Bessel give
+K(A,B)<=Tr BF+Tr A(I-F). For the upper bound write W=[U,V] using
+positive spectral columns, L=diag(U^*U,V^*V), H=W^*W. Each mixture
+conditional error of (6) is ||(sqrt H)_01||_HS^2. Along
+H_t=(1-t)L+tH, differentiation of the square root by its Sylvester
+equation gives
+
+ ||d sqrt(H_t)/dt||_HS^2 <= 2K(A,B)/(1-t).
+
+Here H_t>=(1-t)L and (sqrt x+sqrt y)^2>=x+y. Integration to t=1 gives
+||sqrt H-sqrt L||_HS^2<=8K. The two off-diagonal blocks have equal
+squared norm, so each error is <=4K. Class domination proves the last
+inequality in (7). The mixture Bayes converse proves the first.
+This reproduces an input argument; it is not claimed as new here.
+
+Assume, for EVERY endpoint z, that the normalized long vectors from
+each finite class have Gram matrix >=c_T I. Apply (4) in block k,z with
+
+ a_i(k,z)=q_k(M_i)w_Mi,z/m,
+ b_j(k,z)=q_k(N_j)w_Nj,z/s.                                 (8)
+
+Thus these are actual unnormalized eigen-coefficient weights, including
+both endpoint masses and all singleton probabilities. Summing (4)
+over k,z is legitimate because the mixtures are block diagonal there.
+
+Let g_+=(b/a)^3 and C_amp=g_+/a. The uniform positive-transfer estimate
+in the frozen inputs gives
+
+ |<u_M,z,u_N,z>| <= C_amp exp[-ell E(M,N)/2].                  (9)
+
+Consequently, using a_i b_j/(a_i+b_j)<=min(a_i,b_j), w<=b/9,
+and m,s>=1,
+
+ sum_{k,z} a_i b_j/(a_i+b_j) |<u_Mi,z,u_Nj,z>|^2
+ <= b C_amp^2 exp[-ell E(M_i,N_j)] sum_k min(q_k(M_i),q_k(N_j))
+ <= b C_amp^2 exp[-ell E(M_i,N_j)-n C(p_Mi,p_Nj)].             (10)
+
+For the last inequality, min(P,Q)<=P^tQ^(1-t) on singleton words;
+summing and minimizing t gives exp(-nC). Count compression preserves
+the sum of minima exactly, because conditional singleton order is
+uniform under both parameters. All NINE endpoints were summed.
+
+Write eta=n/T and B_eta^g=min_{i,j} F_eta(M_i,N_j). Equations (4),(7),
+and (10) prove the explicit upper risk bound
+
+ R_T(D^g) <= (4b C_amp^2/c_T) max(m,s) m s exp[-T B_eta^g].     (11)
+
+For the converse, the uniform fixed-pair bound in Proposition 22.1
+and its audit gives a constant c_*>0, independent of the frames, with
+
+ R_T^*(C_0,C_h) >= c_*(n+1)^(-9) exp[-T B_eta^g].            (12)
+
+One may select a different minimizing pair at each T, precisely because
+the pair bound is uniform. The bound itself follows by the exact
+rank-two formula in every singleton/endpoint sector: its Bayes error
+is between gamma min(A,B)/4 and gamma min(A,B)/2. Endpoint weights
+are in [a/9,b/9], gamma is comparable to exp(-ell E), and a rounded
+Chernoff-tilted singleton type gives the uniform polynomial lower
+bound. This uses a fixed-pair converse only, not an unproved common
+continuum measurement.
+
+In particular, if log(ms max(m,s))=o(T), log(1/c_T)=o(T), and B_eta^g
+has a limit, the restricted composite rate exists and equals that limit.
+This is the precise sufficient condition supplied by this work.
+
+4. UNIFORM PHYSICAL SEPARATION AND THE EXACT ANGULAR GRIDS
+
+The transfer estimates needed here apply to SAME-CLASS as well as
+cross-class matrices. For any two physical matrices in the entry band,
+
+ E(M,N) >= (18/79)||M-N||_F^2.                              (13)
+
+Here is a direct check. If x>0 is a right Perron vector of G with
+sum x_j=1, then rho(G)<=1 and x_j>=a/3. The entry deficit satisfies
+
+ (M_ij+N_ij)/2-sqrt(M_ij N_ij)
+ >= 3(M_ij-N_ij)^2/(8b).
+
+Weight the column deficits by x_j to get
+1-rho(G)>=a||M-N||_F^2/(8b), and use -log rho>=1-rho.
+Equation (9) follows by the same Perron comparison as in the input:
+(G^ell)_ij <=(g_+/3)rho(G)^ell and
+<v_M,z,v_N,z>=(G^ell)_ij/3, with each w>=a/9.
+
+Choose a fixed oriented orthonormal basis (e,f) of 1-perp, and set
+
+ J=ef^t-fe^t,
+ S(phi)=-sin(phi)ee^t+cos(phi)(ef^t+fe^t)+sin(phi)ff^t.
+
+The full class at delta has the exact charts
+
+ M_delta,sigma(phi)=P+rQ+(r sigma/2)
+                         [(1+delta)S(phi)+(1-delta)J],       (14)
+
+where sigma=+1 or -1 and phi is modulo 2pi. Indeed take
+u=cos(phi/2)e+sin(phi/2)f and
+v=sigma[-sin(phi/2)e+cos(phi/2)f]. Conversely every ordered frame
+has this form. At delta=1 the minus chart duplicates the plus chart
+after phi -> phi+pi, and is deleted.
+
+For the same sigma,
+
+ ||M(phi)-M(psi)||_F^2
+       =2r^2(1+delta)^2 sin^2((phi-psi)/2).                  (15)
+
+For opposite sigmas, if delta<1, orthogonality of symmetric and skew
+parts gives distance squared >=2r^2(1-delta)^2. At delta=1 we use just
+one chart, avoiding exact duplicates.
+
+For even J_T use angles 2pi j/J_T, j=0,...,J_T-1, on each retained
+chart. There are at most 2J_T matrices per class. Define
+
+ d_T^2=min over the two classes of their minimum distinct
+                         squared Frobenius matrix distance.
+
+For delta<1 the within-class distance is at least
+
+ min{2r^2(1+delta)^2 sin^2(pi/J_T), 2r^2(1-delta)^2};         (16)
+
+for delta=1 omit the second term. For fixed h, eventually
+d_T^2>=8r^2/J_T^2, since sin(pi/J_T)>=2/J_T.
+
+Equations (9),(13) and the Gram row-sum bound give, for every endpoint,
+
+ G_class,z >= c_T I,
+ c_T=1-(2J_T-1)C_amp exp[-(9/79)ell d_T^2],                  (17)
+
+whenever the displayed c_T is positive. A proof of the row-sum bound
+is 2|x_i x_j|<=|x_i|^2+|x_j|^2 in the off-diagonal quadratic form.
+It requires no independent-state or singleton approximation.
+
+Take J_T even, J_T~T^alpha, 0<alpha<1/2. Then
+ell/J_T^2 is of order T^(1-2alpha), so c_T ->1; in particular c_T>=1/2
+eventually. Applying (11),(12), the rate differs from B_eta^g by
+O(log T/T). By compactness, continuity of E and C, and density of
+these actual frame grids,
+
+ B_eta^g -> B_theta,
+ lim_T -log R_T^*(grid_0(T),grid_h(T))/T=B_theta.             (18)
+
+This holds for every fixed h in (0,1] and theta in (0,1). The threshold
+in T may depend strongly on h,theta,r; no practical small-T estimate
+is claimed. More generally J_T^2 log J_T=o(T) suffices when J_T->infty.
+
+For a FIXED finite set of distinct matrices in each class, the same
+proof has a fixed positive within-class separation. Thus c_T->1
+exponentially, and the rate is min_{M,N} F_theta(M,N) over those finite
+sets. A class with a single member has Gram matrix [1]. Exact duplicates
+are deleted. This rules out a rate gap for fixed finite subexperiments;
+it does not rule out a T-dependent adversarial finite mixture with
+coalescing or sufficiently numerous frames.
+
+4A. STRICT COMPOSITE COHERENCE ADVANTAGE ON THE SAME DENSE GRIDS
+
+Let A_eta(M,N) and A_theta^star have exactly the meanings of (24.1)
+in the frozen append. On the SAME J_T grids of Section 4, apply any
+parameter-independent long-count cell pinching with maximum l1 count
+diameter d_T=o(T), retaining arbitrary remaining collective effects.
+Then the restricted composite pinched rate is exactly A_theta^star.
+
+Proof. The common full-continuum edge detector of Lemma 24.1 is also
+allowed on the subexperiment, and can be implemented after pinching.
+It gives liminf of the restricted pinched rate >=A_theta^star.
+Conversely, the audited uniform fixed-pair cell bound, including both
+endpoint masses, is
+
+ e_pair,pinch >= (3g_-/16) exp[-T A_eta(M,N)
+                            -2sqrt(v_0 T)-log(b/a)d_T],
+
+where g_-=(a/b)^3 and v_0=log(b/a)^2(1+8b/a). Select the pair on the
+grids minimizing A_eta. This is an admissible minimax converse for
+each T. Uniform continuity and density of the grids give
+min_grid A_eta -> A_theta^star, establishing the reverse limsup.
+
+Thus for these restricted composite experiments, not just for a
+fixed pair, the unpinched and fine-pinched exponents are respectively
+
+                         B_theta and A_theta^star.           (18a)
+
+Their strict gap, by the independently audited Proposition 24.3, obeys
+
+ B_theta-A_theta^star > ((1-theta)/3)E_*(h)
+                    >= (1-theta)(6/79)r^2h^2 >0.            (18b)
+
+There is no transfer of this restricted COMPOSITE separation to the
+original continuum composite experiment: its unpinched achievability
+is still missing. Section 5 explains the quantifier obstruction.
+
+5. WHY DENSE SUBEXPERIMENTS DO NOT SETTLE THE ORIGINAL QUANTIFIERS
+
+Fix a retained orientation of either class and let phi_T=pi/J_T be
+the midpoint between adjacent plus-chart grid angles. Its same-chart
+distance to every grid matrix is at least
+
+ 2r^2(1+delta)^2 sin^2(pi/(2J_T)) >=2r^2/J_T^2               (19)
+
+in squared Frobenius norm. The other chart, when present, has the
+fixed positive skew separation. Thus (19) is the minimum lower bound
+for all class-grid matrices eventually. Let U_z have the normalized
+grid columns. Its range projection is U_z G_z^(-1) U_z^*. For the true
+normalized midpoint vector u_mid,z, (9),(13),(17),(19) give
+
+ ||P_range(U_z) u_mid,z||^2
+ <= c_T^(-1) sum_j |<u_grid_j,z,u_mid,z>|^2
+ <= (2J_T C_amp^2/c_T)
+                         exp[-(36r^2/79)ell/J_T^2] ->0.    (20)
+
+The physical matrices approach the midpoint matrix as J_T->infty,
+but the length-ell coherent vectors resolve that angular gap. This
+is an explicit failure of norm approximation in the actual model,
+not just a lack of a proof. It explains why (18) supplies no uniform
+continuum risk upper bound. A subexperiment converse cannot replace
+the missing continuum achievability argument.
+
+6. ANALYTIC EXPONENTIAL ILL-CONDITIONING ON ACTUAL FINE GRIDS
+
+Now fix ANY delta in [0,1], ANY chart sigma, ANY endpoint z, ANY ell>=1,
+and any even J>=2. Let H be the Gram matrix of the J ACTUAL normalized
+long-block vectors u_M(phi_j),z, phi_j=2pi j/J. We prove (0), uniformly
+over these choices.
+
+This argument uses the actual square-root amplitudes on their positive
+branches, with their single stationary factor, not a Gaussian surrogate
+or auxiliary overlap family.
+
+Write each entry in (14) as c_e+A_e cos(phi)+B_e sin(phi). Its oscillatory
+amplitude is at most
+
+ sqrt(A_e^2+B_e^2)<=r(1+delta)/3<=2r/3.                     (21)
+
+Indeed S(phi) is a norm-one reflection on 1-perp and |Qe_i|=sqrt(2/3).
+For complex phi=x+iy, |y|<=1, use cosh(1)<2, sinh(1)<3/2. Then
+
+ Re M_e(x+iy)>=a/3-(2r/3)(cosh(1)-1)>14/45=:d,
+ |Im M_e(x+iy)|<r.                                         (22)
+
+Column sums remain exactly 1 throughout the complex strip. As
+|s+it|<=s+t^2/(2s) for s>0, each column satisfies
+
+ sum_i |M_ij(x+iy)| <=1+3r^2/(2d)=1+3/3500.                 (23)
+
+The principal square root is holomorphic on the open right half-plane,
+so the path-amplitude vector v_z(phi) is holomorphic and periodic on
+a neighborhood of the closed strip. Summing squared complex absolute
+values over its actual legal paths gives
+
+ ||v_z(x+iy)||^2 <= (1/3)(1+3/3500)^ell =: L_ell^2.          (24)
+
+This simply bounds one endpoint's path sum by the full sum for its
+fixed initial vertex, using the column-sum estimate (23) at every step.
+It retains, rather than normalizes away, the factor 1/3.
+
+For vector-valued Fourier coefficients, contour shift within this strip
+now gives
+
+ ||vhat_z(k)|| <= L_ell e^(-|k|).                            (25)
+
+The series converges absolutely. The alternating discrete Fourier sum
+therefore obeys
+
+ ||sum_{j=0}^{J-1} (-1)^j v_z(phi_j)||
+ <= J sum_{q in Z} ||vhat_z((q+1/2)J)||
+ <= 2J L_ell e^(-J/2)/(1-e^(-J)).                           (26)
+
+To pass to the NORMALIZED physical Gram matrix H, use its specific
+Rayleigh vector x_j=(-1)^j sqrt(w_M(phi_j),z). By (1),
+
+ x^*H x=||sum_j (-1)^j v_z(phi_j)||^2,
+ ||x||^2=sum_j w_M(phi_j),z >= Ja/9.
+
+Combining with (24),(26) proves exactly
+
+ lambda_min(H) <= (12J/a)(1+3/3500)^ell
+                                      e^(-J)/(1-e^(-J))^2. (27)
+
+Set J=2ceil(ell/2), so ell<=J<=ell+1. Since log(1+3/3500)<=3/3500,
+
+ lambda_min(H) <= [12(ell+1)/(a(1-e^(-2))^2)]
+                                      exp[-(3497/3500)ell]. (28)
+
+The Gram matrix may be singular; we claim an upper bound on its least
+eigenvalue, not positive definiteness or a lower bound on a positive
+eigenvalue. This distinction matters when representing an overcomplete
+mixture. Nor does (28) show that the maximal-simplex mixtures in the
+input have these particular modes. It does establish on the exact
+physical matrices that O(ell) genuine angular atoms can fail any
+subexponential inverse-Gram condition. It is therefore invalid to
+invoke (4) with a polynomial loss on the sole basis of atom count.
+
+The proof is per endpoint, hence is unaffected by retaining singleton
+counts and endpoint sectors. For example, conditional singleton type
+weights can be restored exactly by (8); no claimed bound drops them.
+
+7. SEARCH, REUSE, NOVELTY, AND VALIDATION LIMITS
+
+Pinned source review used only /Users/macstudio/omega/trureturing at
+a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0 on every Git review command. There was no checkout,
+pull, clone, build, or repository mutation. source-search.json records
+the exact searches, result paths, source hashes and Mathlib pin.
+
+The inspected source declarations include:
+
+* MarkovAdditiveGlobal.Stationary.perronVector_spec and
+  globalDoob_stochastic: positive Perron normalization and a ROW
+  stochastic Doob transform. They do not supply (4) or composite
+  Chernoff achievability. The column estimates used here are explicit.
+* ChernoffInformationZeroCriterion.same_law_iff_chernoff_information_zero:
+  finite-law vanishing criterion, not the asymptotic composite theorem.
+* ConditionalBornFisher.normalizer_eq_power and endpoint_power_formula:
+  its Boolean legal-word model, not the present three-state matrices.
+* QuantumChannels.Pinching: qubit standard-basis dephasing, not an
+  exponent-preservation theorem for count pinching.
+
+Mathlib was searched without building, including Analysis/Matrix/PosDef,
+Analysis/Matrix/Spectrum, LinearAlgebra/Matrix/PosDef and Trace. The
+spectral theorem, eigenvalue positivity and positive inverse declarations
+are relevant finite-matrix infrastructure; no inspected declaration
+supplied the harmonic frame inequality or the continuum conclusion.
+The broad Gram search has many hits, not all opened. This is bounded
+source review, not an exhaustive assertion about everything in the repo.
+
+Live primary-literature access was genuinely attempted: arxiv.org,
+doi.org, and the export.arxiv.org API query
+  all:"composite" AND all:"quantum" AND all:"Chernoff"
+sorted by newest submission. All failed with curl exit 6 (DNS resolution).
+There is no web/search connector exposed in this session. Consequently
+an up-to-date literature search has NOT been completed. This limitation
+does not establish anything about the mathematics or terminate the work.
+
+Known primary-literature leads for subsequent checking, NOT represented
+as newly read or used as proof premises here, are Ke Li, "Discriminating
+quantum states: the multiple Chernoff distance" (2016), and Mosonyi,
+Szilagyi and Weiner, "On the error exponents of binary state
+discrimination with composite hypotheses" (2022). An iid fixed finite
+multiple-state result cannot simply be applied to the present changing
+long-block experiment or to grouped continuum hypotheses. The standard
+fixed-pair quantum Chernoff bound likewise does not supply the requested
+common detector with the sum E+C. No particular theorem from either
+unread lead is invoked. No literature novelty claim is made.
+
+The new analytic contribution relative to the frozen append/audit is
+(4), its physical block application (11), the dense-grid rate (18),
+the midpoint non-approximation (20), and the exact strip/Fourier bound
+(27). The detector comparison (7) and fixed-pair premise (12) are
+explicitly attributed to the supplied proof chain.
+
+certificate.py is a modest reproducible check on actual matrices,
+path amplitudes, singleton counts, harmonic/PGM finite-matrix bounds,
+and high-precision alternating Fourier sums. certificate.json records
+its observed finite results. These checks corroborate the construction;
+the all-T and continuum-parameter statements rest on the analytic proof
+above. They are not interval arithmetic or a Lean/kernel certificate.
+
+No other worker, Pro consultation, remote write, GitHub operation, or
+Lean process was used. Only this dedicated research directory was
+written. No worktree, download bundle or disposable build tree was
+created. The source snapshots, proof, search evidence and small checker
+are intentional persistent deliverables; no temporary material remains.

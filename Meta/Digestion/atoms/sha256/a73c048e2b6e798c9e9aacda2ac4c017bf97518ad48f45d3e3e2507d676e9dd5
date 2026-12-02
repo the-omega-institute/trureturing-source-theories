@@ -1,0 +1,36 @@
+**lemma 28.2 (Uniform physical localization and fixed-chart tests).** For every sufficiently large fixed integer $j>2/\theta$, reading $m_{T,j}=\lfloor T/j\rfloor$ of the supplied singletons gives a finite-valued frame estimate and rounded center such that
+
+$$
+\sup_{i,W}\Pr_{i,W}\!\left\{\text{wrong orientation or }
+\sqrt T\,\operatorname{dist}_{\pi}(\widehat W,W)>j/2\right\}
+\le Ce^{-cj}+Ce^{-cT/j}.
+\tag{28.2}
+$$
+
+Here $\widehat W$ is the fine-grid estimate, distance on each frame circle is modulo $\pi$, and the constants are independent of $i,W,j,T$ in the fixed-$j$, sufficiently-large-$T$ sense. A further rounding with angular mesh at most $T^{-1/2}$ places the true frame in the selected chart $|s|\le j$ on the good event. The remaining singleton fraction is $\alpha_j=\theta-1/j$; the remaining coherent fraction is still $\eta=1-\theta$.
+
+Proof. The physical null map identifies only $W\sim-W$. In one orientation its exact chord is
+
+$$
+\|M(\phi,0)-M(\psi,0)\|_F=\sqrt2\,r|\sin(\phi-\psi)|.
+\tag{28.3}
+$$
+
+Its skew part is constant on each orientation circle, with opposite signs; the two null components have matrix separation at least $\sqrt2\,r$. These facts follow by splitting $uv^T$ into its symmetric and skew parts. Thus the inverse angular map is uniformly Lipschitz locally, and the orientation is identifiable. Set $\widehat M$ to three times the empirical nine-symbol frequencies. Under every label it estimates the true $M(W,d_i/\sqrt T)$, whose distance from $M(W,0)$ is at most $rd_k/\sqrt T$. Fit $\widehat M$ to an angular grid of mesh at most $T^{-1}$ on both null circles, using a fixed tie order. The chosen null matrix differs from the true null matrix by at most
+
+$$
+2\|\widehat M-M(W,d_i/\sqrt T)\|_F+2rd_k/\sqrt T+O(T^{-1}).
+\tag{28.4}
+$$
+
+Hoeffding bounds for the nine frequencies, (28.3), and component separation give (28.2). The local tail exponent is of order $(T/j)(j/\sqrt T)^2=j$; the fixed contrast bias is absorbed by large fixed $j$. The nonlocal failure probability is $O(e^{-cT/j})$. Coarse rounding costs a bounded local displacement, absorbed by the $j/2$ margin. All choices are finite and measurable.
+
+The pilot and the remaining states are independent under each fixed label and frame. The pilot removes $T/j+O(1)$ singletons and no coherent edges: $\alpha_j+\eta=1-1/j$. Define
+
+$$
+S_0=\sup_W\frac{(d_k-d_1)|b_W|}{2a_W^2}<\infty.
+\tag{28.5}
+$$
+
+For fixed $j>S_0$ all centers satisfy (27.1) with $S=j$. Theorem 27.1 applies uniformly in the center with fractions $\alpha_j,\eta$. For all sufficiently large $T$ depending on this fixed $j$, choose an actual compact-chart physical POVM at each possible rounded center with maximum error at most $V_k(\alpha_j,\eta;\beta_*)+1/j$, using (28.1). There are finitely many centers at each $T$; their conditional selection defines one physical $k$-outcome POVM. The uniform center bound applies to whichever center the pilot selects, without a union bound over centers. $\square$
+

@@ -1,0 +1,20 @@
+**proposition 26.1 (Exact finite-label optimizers).** Put $V=\operatorname{span}\{\psi_1,\ldots,\psi_k\}$. The following variational values are attained:
+
+$$
+\begin{aligned}
+V_k(\alpha,\zeta;\beta)
+&=\min_{E(\cdot)}\max_i\left[1-\int f_i(x)
+\langle\psi_i,E_i(x)\psi_i\rangle\,dx\right]\\
+&=\max_{\pi\in\Delta_k}\left[1-\int
+\max_{\substack{F_i\ge0\\\sum_iF_i=I_V}}
+\sum_i\pi_i f_i(x)\langle\psi_i,F_i\psi_i\rangle\,dx\right],\\
+C_k(\beta)&=\max_{\pi\in\Delta_k}
+\left[1-\int\max_i\{\pi_i\varphi(z-\beta d_i)\}\,dz\right].
+\end{aligned}
+\tag{26.4}
+$$
+
+In the first minimum, $E(x)$ is a measurable $k$-outcome POVM on $V$. A minimizing field and a maximizing prior can be chosen as a saddle point. In particular every label's error is at most $V_k$, and it equals $V_k$ on the support of the saddle prior. Conditional Bayesian effects solve the genuine finite-dimensional quantum detection SDP on $V$, whose coherent Gram matrix is $[e^{-\zeta\beta^2(d_i-d_j)^2/8}]_{ij}$.
+
+Proof. Every measurement compresses to $V$ and every compressed POVM extends to the original coherent Hilbert space. The bounded matrix-valued POVM fields form a weak-* compact convex set in $L^\infty(\mathbb R;\operatorname{Herm}(V)^k)$: positivity and the sum constraint are weak-* closed. Each error is a continuous pairing with an $L^1$ matrix density. Convex minimax against the compact finite prior simplex gives attainment and a saddle point. For a fixed prior the pointwise SDP value is measurable: take the supremum over a countable dense set of finite-dimensional POVMs. Borel finite selections approach its integral under the bound $\sum_i\pi_i f_i(x)$. The integral equals the attained field optimum. A primal minimizer together with a dual maximizing prior gives the stated saddle point and support condition; an arbitrary Bayesian optimizer at that prior need not by itself be minimax. The classical formula follows in the same way. This is one common $k$-outcome receiver, including $k\ge3$, rather than a collection of pairwise tests. $\square$
+

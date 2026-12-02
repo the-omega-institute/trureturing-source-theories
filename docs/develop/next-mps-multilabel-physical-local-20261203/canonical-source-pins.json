@@ -1,0 +1,42 @@
+{
+  "repository": "/Users/macstudio/omega/trureturing",
+  "commit": "90d8466173547e793adedfead10f9ae2b7375399",
+  "no_lazy_fetch": true,
+  "sources": [
+    {
+      "path": "D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean",
+      "sha256": "b0bc53d2ba4f00e5130632c6d0f4ceaa40d74616ccfc9a763b9fe3ccdd7f4ad4",
+      "bytes": 18663
+    },
+    {
+      "path": "D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean",
+      "sha256": "e689dc09474fe27efe0974fa00429bdf8684af10739dd3f626c590f3cf5030ee",
+      "bytes": 46102
+    },
+    {
+      "path": "D5/S3/Estimation/LeCamTight.lean",
+      "sha256": "fad97f8e8f53fd454f5e5ce8e0faae4d1fac1461e290fe3d0a36ee4c8fd2bde8",
+      "bytes": 5811
+    },
+    {
+      "path": "D5/S3/Estimation/ErrorExponents/ChernoffInformationZeroCriterion.lean",
+      "sha256": "4f93c544f43649f9f6288ecd82bf3d89cb250131d0e1f138edfc8a0172b46322",
+      "bytes": 5840
+    },
+    {
+      "path": "D5/S3/QuantumChannels/Pinching.lean",
+      "sha256": "3e10b7589ba340c6eb6fa176a818f7f62b0e05fa169c864605894eec7964665b",
+      "bytes": 2614
+    },
+    {
+      "path": "skills/formal-thinking-and-answer/SKILL.md",
+      "sha256": "b8829bf37e01e60ebec7eaa30002c68a4076e25595b26ee835cc5522e18578eb",
+      "bytes": 52712
+    },
+    {
+      "path": "Blueprint/D5/S3/Estimation/LeCamTight.scribe.cs",
+      "sha256": "7fb1e26803edcc5b62ec00fd1187470ac860af4c4a4d820fe40edace9b0b41a2",
+      "bytes": 10137
+    }
+  ]
+}
