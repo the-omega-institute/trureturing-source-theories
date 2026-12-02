@@ -1,0 +1,119 @@
+Poisson copy clocks for the lagged split Ising experiment
+
+Use the same null (ordinary Petz return) and alternative (source), high
+cutoffs K=4^k and h=floor(sqrt(K)), and the exact commuting number blocks
+of Theory #222 and #228. The remaining factors are the fixed faithful
+qubits of relative entropy D=(3/8)log 13 in this testing orientation. Let
+nu=3/10, c=5/24, lambda>0, M=lambda K, and mu=nu lambda. Fix an integer
+j>=0 and the literal type I budget epsilon=Pr(Pois(mu)<=j).
+
+Theorem. Draw N independently of the state from Pois(Lambda_K) under
+both hypotheses and supply its observed value together with the N copies.
+Allow any collective effect on the direct sum over N and impose the type
+I budget unconditionally. Suppose Lambda_K/M -> 1 and write
+zeta_K=Lambda_K nu(1-2^(-h))/(K+1)-mu. If zeta_K is eventually strictly
+negative, tends to zero and -log|zeta_K|=o(K),
+then -log beta_opt/M tends to D+jc/lambda. Under the same assumptions
+with positive zeta_K the limit is D+(j+1)c/lambda. The same conclusions
+hold on the respective subsequences.
+
+In particular, take Lambda_K=lambda(K+1)(1+b 2^(-h)) with a fixed real b.
+The lower endpoint is selected for b<=1 and the upper endpoint for b>1.
+At b=1 the selection comes from the term -mu 2^(-2h); for b other than
+1 it comes from the coefficient mu(b-1) of 2^(-h). This random clock
+creates an experiment on the same physical cutoff states with no
+polynomial correction to the rare-count mean.
+
+Proof. Write p=nu(1-2^(-h))/(K+1) for the null probability of a resolved
+rare site in one copy. The exact count J of such sites across the
+supplied copies is Pois(Lambda_K p). In fact its conditional generating
+function is (1+p(z-1))^N, whose expectation is
+exp(Lambda_K p(z-1)). The N label has likelihood ratio one. The exact
+number log likelihood S satisfies S=cK J+U_total, where the contribution
+to U_total vanishes outside the bit-zero tail and each tail visit
+contributes at most C_0(h+log(K+1)) in absolute value. These are the
+physical block estimates of #228 §14.1. We need the sharper
+exponential estimate, using the signs and the exact null tail weights.
+At resolved offset i the label log likelihood is
+  -i log 2 + log((K+i)(K+i+1)/(K+1)).
+The remaining log term on a common site is bounded. On a marked
+site the remaining log term after subtracting cK is ci+log(6/5).
+Since 0<c<log 2 and i<=h, both imply |U|<=log K+i log 2+C_1.
+The merged site has U=-h log 2+log(1+h/(K+1)). The null
+probabilities in the bit-zero tail are 2^(-i) for each pair and
+2^(-h) for the merged site, conditional on visiting that tail.
+For every fixed 0<t<1, the conditional exponential moment of |U|
+is bounded by C_t K^t using the convergent geometric sum
+sum_i 2^(-(1-t)i). The compound Poisson generating function then
+gives log E exp(t sum |U|)<=C'_t K^t, since the mean number of
+visits is Lambda_K/[2(K+1)]=O(1). Consequently, for any fixed u>0,
+  Pr(|U_total|>u M) <= exp(-t u M+O(K^t)).
+The estimate uses the real cutoff probabilities and also applies
+when the rare count and the remainder are dependent.
+
+For any a strictly between jc/lambda and (j+1)c/lambda, the null
+event B_a={S/M<a} differs from {J<=j} only with the above probability,
+using u smaller than the distance to either endpoint. The same holds
+for a nonstrict cutoff. For thresholds in an adjacent gap below or above,
+replace j by j-1 or j+1. For j=0 a negative cutoff gives null mass o(1).
+Since the Poisson CDF derivative at mu>0 is -pi_j(mu)<0, the sign of
+Pr(B_a)-epsilon is minus the sign of zeta_K and the absolute gap is of
+order |zeta_K|. In particular it dominates exp(-delta M) for every
+fixed delta>0. The truncation A_delta={|N/M-1|<=delta} costs at most
+exp(-c_delta M) in null probability for any fixed delta in (0,1), by
+the Poisson Chernoff inequality and Lambda_K/M -> 1. It preserves the
+sign and magnitude of the gap after intersection with B_a.
+
+For achievability at any a with Pr(B_a)<epsilon by such a margin,
+reject outside A_delta and on B_a. For each other classical
+transcript apply a qubit test on the N copies with null rejection
+at most exp(-c_eta N) and alternative acceptance at most
+exp(-N(D-eta)) for any small eta>0. The fixed faithful qubit pair
+has these tests by the quantum Hoeffding bound below D. Null rejection
+is at most Pr(B_a)+exp(-c_delta M)+exp(-c_eta(1-delta)M), hence at most
+epsilon eventually. On S/M>=a the alternative number mass is bounded
+by exp(-aM) times the null mass. The full alternative acceptance is
+therefore at most exp(-M[a+(1-delta)(D-eta)]). This argument permits a
+threshold below jc/lambda, up to a neighboring gap with limiting mass
+Pr(Pois(mu)<=j-1)<epsilon, regardless of the sign. If the actual
+gap is negative in the critical interval, a may approach its upper
+endpoint instead. Let delta and eta tend to zero.
+
+For the converse, use any a with Pr(B_a)>epsilon by the stated
+margin. Pinch an arbitrary direct-sum test in the observed number
+blocks, an operation that preserves both errors. Feasibility forces
+its null acceptance on B_a intersect A_delta to be at least
+Pr(B_a intersect A_delta)-epsilon. For a qubit effect E conditional
+on N and the number data, sandwiched Renyi data processing, with
+parameter alpha>1, gives
+Tr(tau_qubit^N E) <= exp((alpha-1)N D_alpha/alpha)
+                      [Tr(rho_qubit^N E)]^((alpha-1)/alpha).
+Here the tau factor is the null and rho is the alternative. This is
+the binary test consequence of the definition of D_alpha and holds
+also when the alternative acceptance vanishes. On the selected
+transcripts let r=(alpha-1)/alpha. Integrating and using Holder with
+the null classical law gives
+null acceptance on B_a intersect A_delta
+ <= exp(r (1+delta) M D_alpha) [exp(aM) beta]^r.
+Indeed on B_a the null classical likelihood is bounded above by
+exp(aM), and the integrating null mass in Holder is at most one.
+If -log(beta)/M exceeds a+D+eta, choose alpha close enough to 1
+and delta small enough that (1+delta)D_alpha<D+eta/2.
+The right hand side is exponentially small in M and contradicts
+the null acceptance lower bound. Thus limsup -log beta_opt/M<=a+D.
+The argument works with a just above the upper endpoint in all
+cases, because the corresponding limiting mass exceeds epsilon.
+A positive gap in the critical interval allows a to approach its
+lower endpoint. Together with the achievable bounds this proves
+both selections. Normalizing by the mean Lambda_K gives the same
+limits since Lambda_K/M -> 1.
+
+Source and open boundary. The deterministic result is Theory #228 §14,
+https://github.com/the-omega-institute/trureturing-source-theories/pull/228,
+which uses the actual number law and fixed qubit factors in #222,
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222.
+The random clock here is common and observed and the type I budget is
+for the resulting joint experiment. If Lambda_K=lambda(K+1)/(1-2^(-h)),
+the leading count CDF equals epsilon exactly for every K and the above
+sign method leaves the limiting exponent open. No claim concerns a
+different protocol imposing a conditional type I budget at each N.

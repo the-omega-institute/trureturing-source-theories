@@ -1,0 +1,119 @@
+Exact Poisson clock calibration gives strict interior Stein bounds
+
+Use the experiment, notation and collective testing reduction in proof.txt.
+Assume the common observed Poisson clock is exactly calibrated:
+Lambda_K=lambda(K+1)/(1-2^(-h)). Its null mark count is exactly Pois(mu)
+and epsilon=Pr(J<=j) for each K. Write a_0=jc/lambda, a_1=(j+1)c/lambda,
+E_i=D+a_i, M=lambda K. Let beta_K be the optimum type II error with the
+unconditional type I budget epsilon.
+
+Theorem. For each fixed lambda>0 and integer j>=0 there are k_-,k_+>0
+depending on the chosen experiment such that
+
+  E_0+k_- <= liminf_K -log(beta_K)/M
+           <= limsup_K -log(beta_K)/M <= E_1-k_+.
+
+This is a separation of exact calibration from both endpoint regimes in
+proof.txt. It applies to all collective effects in the upper bound and
+uses actual physical tests in the lower bound. It does not require
+existence of the exactly calibrated limit.
+
+1. Complete record and controllable events.
+
+Put G_-={J<=j}, G_+={J>=j+1}. For any effect, its null rejection is
+exactly epsilon + (null rejection on G_+) - (null acceptance on G_-).
+Thus feasibility means that the latter contribution compensates the
+former. The exact beta is a sum of nonnegative conditional costs.
+
+For every eta>0, the event {|U_total|>eta M} has exponentially small
+null probability by the signed weight exponential moment in proof.txt.
+The same is true of {|N/M-1|>d} for every fixed 0<d<1 by Poisson
+concentration. For future lower bounds on the probability of a
+specific event, Poisson splitting provides a sharper statement.
+Fix l>=0 and |d|<1. Declare exactly l visits to the first marked
+site, no other visits to the entire bit-zero tail, and exactly
+floor((1+d)M)-l visits outside that tail. Call this event B_{l,d}.
+The independent Poisson counts for the first marked site and all
+other tail sites have bounded means, and the first mean tends to a
+strictly positive constant. The non-tail count has mean M(1+o(1)).
+Stirling's formula therefore gives
+
+  Pr_null(B_{l,d})=exp(-M I(1+d)+o(M)),
+  I(z)=z log z-z+1.
+
+Every transcript in B_{l,d} has J=l and N=floor((1+d)M).
+Its number log likelihood is the deterministic l(cK+O(log K)),
+because i=1 at each marked visit and outside-tail visits have
+likelihood ratio one. In particular S/M=l c/lambda+o(1).
+Here I(1+d)=O(d^2) as d tends to zero.
+
+2. A test strictly above the lower endpoint.
+
+Set g=a_1-a_0>0. Choose d_0 in (0,1/2) and eta_0>0 sufficiently
+small that
+  (1-d_0)(D-eta_0)+a_1-eta_0 >= E_0+g/2.
+On G_+, reject outside {|N/M-1|<=d_0, S/M>=a_1-eta_0}; elsewhere
+on G_+ apply the fixed qubit Hoeffding tests with alt acceptance
+<=exp(-N(D-eta_0)) and null rejection <=exp(-c N) eventually.
+The rejected part of G_+ due to the classical restrictions has
+probability at most exp(-c' M) for some c'>0, decreasing c'
+to absorb the sum if needed. Indeed J>=j+1 gives cKJ>=a_1 M so
+the restriction on S fails only if U_total< -eta_0 M. This
+defines a physical accepting effect on G_+ with null rejection
+<=exp(-b M) for some b>0 and alt acceptance
+<=exp(-(E_0+g/2)M) using change of number measure.
+
+Take small d>0 with I(1+d)<b and dD/2<g/2. On G_- use only
+B_{j,d}, apply a qubit Hoeffding test there at per-copy exponent
+D-eta_1, and reject everywhere else on G_-. Take
+eta_1=dD/[4(1+d)], so (1+d)(D-eta_1)=D+3dD/4.
+Its null acceptance is >=(1-o(1))Pr_null(B_{j,d}), larger than
+the total null rejection on G_+ for all large K. This respects
+the literal type I constraint without adjusting epsilon. The
+alternative cost on B_{j,d} is at most
+exp(-M[a_0+(1+d)(D-eta_1)+o(1)]) by the constant number
+likelihood on that event and its null mass <=1. Combining the
+two regions, the achieved liminf is >=E_0+dD/2.
+
+3. A converse strictly below the upper endpoint.
+
+Consider arbitrary collective effects of beta <=exp(-RM) for
+R>=E_0+g/2. As in proof.txt the observation record can be read
+without loss and each conditional effect acts on the N qubit pairs.
+Fix eta>0, d_1 in (0,1/2), and alpha>1 sufficiently close to one
+that
+  eta+(1+d_1)D_alpha <= D+g/4
+for the sandwiched Renyi divergence of the ordered Bell pair.
+On G_- the event S/M>a_0+eta is exponentially unlikely, as is
+N/M>1+d_1. For the other transcripts in G_- apply the integrated
+binary Renyi bound from proof.txt with a=a_0+eta and N<=(1+d_1)M.
+Writing r=(alpha-1)/alpha gives null acceptance there
+<=exp(-r g M/4). Consequently there is a constant b'>0, independent
+of R in the stated range and of the effect, so total null
+acceptance on G_- is <=exp(-b'M) for all sufficiently large K.
+
+Choose d>0 small with dD/2<g/2, I(1-d)<b', and I(1-d)<dD/8.
+Set R=E_1-dD/2. On B_{j+1,-d}, write p_K for its null probability.
+There S/M=a_1+o(1) constantly, and N/M=1-d+o(1). Apply the
+binary Renyi bound conditional on this event and integrate against
+the normalized null record distribution. For any alpha'>1, with
+r'=(alpha'-1)/alpha', conditional null acceptance is at most
+
+  exp(r' N D_{alpha'}) [ exp(M(a_1+o(1))) beta/p_K ]^r'
+   <= exp(r'M[(1-d)D_{alpha'}+a_1-R+I(1-d)+o(1)]).
+
+Choose alpha' close to one with
+(1-d)(D_{alpha'}-D)<dD/8. The exponent in brackets is less than
+-dD/4 for all sufficiently large K. Thus conditional null rejection
+tends to one. Since B_{j+1,-d} lies in G_+, the unconditional
+rejection on G_+ is at least (1-o(1))p_K. This outweighs the
+upper bound exp(-b'M) for null acceptance on G_-, contradicting
+feasibility. Hence the optimal limsup is at most E_1-dD/2.
+
+The argument uses the finite-dimensional Bell pair from Theory #222
+and its actual conditional number law. A fixed nonzero gap above the
+lower endpoint is obtained by accepting a small set of longer
+transcripts with j marks. Shorter transcripts with j+1 marks
+give the converse gap below the upper endpoint. Both subsets have
+Poisson clock cost O(d^2) against a Bell divergence change of
+order d. The exact exponent inside the interval remains open here.

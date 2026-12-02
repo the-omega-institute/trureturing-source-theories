@@ -1,0 +1,8 @@
+**Corollary 15.3 (Exact signed law for the fixed-parameter clock).** Let $x_K=2^{-h}$ and $\Lambda_K=\lambda(K+1)(1+b x_K)$ for fixed $b\in\mathbb R$, using the clock for sufficiently large $K$ so its mean is positive. Then the exact calibration gap is
+$$
+\zeta_K=\mu\big[(b-1)x_K-bx_K^2\big].
+$$
+The limit of $e_K$ is $E_0$ for $b\le1$ and $E_1$ for $b>1$. At $b=1$ the gap is exactly $-\mu\,2^{-2h}$.
+
+Proof. The product $(1+b x_K)(1-x_K)$ in $\Lambda_Kp_K/\mu$ gives the identity. For $b\ne1$ the linear term determines the eventual sign. In every case $-\log|\zeta_K|=O(\sqrt K)$, so Theorem 15.2 applies.
+

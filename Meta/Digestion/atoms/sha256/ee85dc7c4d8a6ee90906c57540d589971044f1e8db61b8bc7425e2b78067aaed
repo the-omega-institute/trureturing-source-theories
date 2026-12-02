@@ -1,0 +1,20 @@
+**Theorem 15.2 (Endpoint selection for nonzero subexponential calibration gaps).** Suppose $\Lambda_K/M\to1$ and put $\zeta_K=\Lambda_K p_K-\mu$. If $\zeta_K\to0$, is eventually strictly negative, and $-\log|\zeta_K|=o(K)$, then $e_K\to E_0$. Under the same convergence and rate assumptions with eventually strictly positive $\zeta_K$, one has $e_K\to E_1$. Each conclusion also holds on any subsequence meeting the corresponding assumptions.
+
+Proof. For a fixed $a\in(a_0,a_1)$ put $B_a=\{S/M<a\}$. With $\pi_j(v)=e^{-v}v^j/j!$, differentiation gives $F_j'(v)=-\pi_j(v)$. Lemma 15.1 therefore gives
+$$
+P(B_a)-\varepsilon=-\pi_j(\mu)\zeta_K(1+o(1)).
+$$
+Its magnitude dominates $\exp(-qM)$ for every fixed $q>0$. For each fixed $0<\delta<1$, Poisson Chernoff bounds give exponentially small $P(A_\delta^c)$ for $A_\delta=\{|N/M-1|\le\delta\}$. Intersecting $B_a$ with $A_\delta$ preserves the signed asymptotic. With thresholds in the adjacent gaps below $a_0$ or above $a_1$, classification gives a deficit or surplus with a strictly positive limiting magnitude. At $j=0$ the negative threshold below $a_0$ uses the last observation of Lemma 15.1.
+
+For any effect, pinching in $N$ and the central block strings and slicing with the common conditional number and prefix densities preserve both errors, as in §12. The resulting effect for each record $x$ acts on the $N$ copies of the faithful Bell pair $\omega=K_0$, $\sigma=K_{\pi/2}$, with $D(\omega\|\sigma)=D$. Conversely, a family of such effects lifts to a physical effect by taking the block sum with identities on the sliced factors. The zero-copy sector is scalar. Write $f(x),g(x)$ for the conditional null and alternative acceptances on record $x$, $A(H)=\int_H f\,dP$ for an event $H$, and $\beta=\int g\,dQ$. The optimum is attained because the record set is countable with compact effect sets, and a diagonal subsequence of a minimizing sequence converges record by record. Bounded convergence preserves both errors. Faithfulness and $\varepsilon<1$ imply $\beta_K>0$.
+
+For $0<\eta<D$ the fixed Bell pair admits tests at every sufficiently large $N$ with null rejection at most $\exp(-\gamma_\eta N)$ for some $\gamma_\eta>0$ and alternative acceptance at most $\exp[-N(D-\eta)]$ by the quantum Hoeffding bound. If $P(B_a)$ has a deficit of the above size, reject on $B_a\cup A_\delta^c$ and use those tests on the other records. Their null rejection together with $P(A_\delta^c)$ fits within the deficit for large $K$. Since $dQ=e^{-S}dP$, the type II error is at most $\exp[-M(a+(1-\delta)(D-\eta))]$. Taking $\delta,\eta\downarrow0$ gives a liminf of at least $D+a$.
+
+For the converse let $D_\alpha$ be the sandwiched Rényi divergence of $\omega$ relative to $\sigma$ at order $\alpha>1$, and put $r=(\alpha-1)/\alpha$. Additivity and binary data processing give $f(x)\le e^{rND_\alpha}g(x)^r$. This includes $g(x)=0$ by faithfulness. On any event $H$ with $N\le n_*$ and $S\le s_*$, Hölder's inequality and $dP=e^S dQ$ give
+$$
+A(H)\le e^{r n_*D_\alpha}P(H)^{1-r}[e^{s_*}\beta]^r .
+$$
+If $P(B_a\cap A_\delta)$ has the stated surplus, the type I constraint forces $A(B_a\cap A_\delta)\ge P(B_a\cap A_\delta)-\varepsilon$. For any fixed $\eta>0$, choose $\delta$ small and $\alpha$ close enough to one that $(1+\delta)D_\alpha<D+\eta/2$. If $\beta\le e^{-M(D+a+\eta)}$, the bound with $n_*=(1+\delta)M$ and $s_*=aM$ makes that acceptance exponentially small, contradicting the surplus. Thus the limsup is at most $D+a$.
+
+The neighboring gaps give the outer bounds $E_0$ and $E_1$. In the critical interval, $\zeta_K>0$ gives a deficit so the direct threshold can approach $a_1$, and $\zeta_K<0$ gives a surplus so the converse threshold can approach $a_0$. The same limits hold with normalization by $\Lambda_K$ because $\Lambda_K/M\to1$.
+
