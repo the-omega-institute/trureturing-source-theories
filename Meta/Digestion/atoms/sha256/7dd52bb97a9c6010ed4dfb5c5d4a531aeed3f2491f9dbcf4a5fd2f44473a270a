@@ -1,0 +1,4 @@
+## 6. Exact classification at fixed real frequency
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold of dimension $n\ge3$ with nonempty smooth boundary $\Sigma$. Write $D,N\subset\Sigma$ for nonempty disjoint relatively open patches. Use $\Delta_g=\operatorname{div}_g\nabla_g$ and solve $(-\Delta_g-\lambda)u=0$ with a global $H^{1/2}(\Sigma)$ Dirichlet trace supported in the input patch. The scalar output is the outward unit-normal derivative in DKN (1.2)–(1.5). The flux-density output incorporates each metric's induced surface density. The source question Q5(1) considers the scalar block from $D$ to $N$. In dimension $n\ge3$ its normalized conformal gauge (2.21) applies when $\overline{D\cup N}\subsetneq\Sigma$. [Daudé–Kamran–Nicoleau, arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2)
+

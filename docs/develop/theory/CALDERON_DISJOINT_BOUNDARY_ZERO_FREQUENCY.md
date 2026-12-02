@@ -144,3 +144,89 @@ The literature check through 2 December 2026 covered primary texts, version reco
 The common-collar proof and source search were prepared in the 2 December research session and examined in a separate Codex CLI audit. The audit derived the exact ball example in §1, and a separate Pro seat confirmed the full cross-map calculation and gauge inequivalence. The harmonic rescaling proof was then checked in a separate Codex CLI audit. The proofs in this volume are mathematical prose. The ledger records their scoped claims for future formalization. [Source proof](../calderon-disjoint-boundary-20261202/proof.txt) · [Audit and source pins](../calderon-disjoint-boundary-20261202/source-provenance.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 6. Exact classification at fixed real frequency
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold of dimension $n\ge3$ with nonempty smooth boundary $\Sigma$. Write $D,N\subset\Sigma$ for nonempty disjoint relatively open patches. Use $\Delta_g=\operatorname{div}_g\nabla_g$ and solve $(-\Delta_g-\lambda)u=0$ with a global $H^{1/2}(\Sigma)$ Dirichlet trace supported in the input patch. The scalar output is the outward unit-normal derivative in DKN (1.2)–(1.5). The flux-density output incorporates each metric's induced surface density. The source question Q5(1) considers the scalar block from $D$ to $N$. In dimension $n\ge3$ its normalized conformal gauge (2.21) applies when $\overline{D\cup N}\subsetneq\Sigma$. [Daudé–Kamran–Nicoleau, arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2)
+
+**定理 6.1（Exact cross-map equality in the fixed-frequency semilinear conformal class）。** Fix $\lambda\in\mathbb R$ outside the Dirichlet spectrum of $-\Delta_g$. Suppose $w>0$ is smooth on $M$ with $\Delta_g w=\lambda(w^{(n+2)/(n-2)}-w)$, and put $c=w^{1/(n-2)}$ and $\widehat g=c^4g$. Then $\lambda$ is outside the Dirichlet spectrum of $-\Delta_{\widehat g}$ as well. The scalar blocks from $D$ to $N$ agree exactly when $c|_D=a$ and $c|_N=b$ are constant with $a^{n-2}=b^n$. Both scalar blocks agree exactly when $a=b=1$. With flux-density outputs, equality in one direction and equality in both directions are each equivalent to constant patch values $a,b$ with $ab=1$. Under either convention, directed equality and agreement of the induced metrics at a single point of either patch force $a=b=1$. If the patch closures meet, directed equality also forces $a=b=1$ by continuity.
+
+**Proof.** Set $p=(n+2)/(n-2)$, so $w^p=c^4w$. The energy and volume coefficients of $\widehat g$ relative to $g$ are $w^2$ and $c^{2n}$, respectively. For $v=wu$ the distributional product rule gives $\operatorname{div}_g(w^2\nabla_g u)=w\Delta_g v-v\Delta_g w$. Consequently
+$$
+c^{n+2}(-\Delta_{\widehat g}-\lambda)u
+=\bigl(-\Delta_g+w^{-1}\Delta_g w-\lambda c^4\bigr)v
+=(-\Delta_g-\lambda)v .
+$$
+Multiplication by $w$ is an isomorphism on $H^1(M)$ and $H_0^1(M)$ and commutes with the trace via multiplication by $w|_\Sigma$. Thus the weak zero-trace kernels at $\lambda$ correspond bijectively. The Dirichlet realizations are self-adjoint with compact resolvent, so nonresonance at this $\lambda$ transfers to $\widehat g$. For $h=g$ or $\widehat g$ the bounded solution operator $P_h:H^{1/2}(\Sigma)\to H^1(M)$ follows from a bounded trace lift and the Dirichlet Fredholm alternative. In fact the Helmholtz form on $H_0^1(M)$ is a compact perturbation of the coercive Dirichlet form by Rellich compactness, and the zero-trace kernel is trivial. The identity gives $P_{\widehat g} f=w^{-1}P_g(wf)$ for all ambient $H^{1/2}$ traces.
+
+For real traces $f,\varphi$ and any $H^1$ lift $V$ of $\varphi$, define the flux density $F_h f$ by
+$$
+\langle F_h f,\varphi\rangle
+=B_h(P_h f,V),\qquad
+B_h(u,V)=\int_M\left(\langle\nabla_h u,\nabla_h V\rangle_h-\lambda uV\right)\,dV_h .
+$$
+The weak equation makes the pairing independent of the lift. The mass term supplies lift independence at nonzero frequency and is missing from the energy-only display after DKN (1.2). The scalar output $S_h f$ is $F_h f/dS_h$. Use the same reference density $dS_g$ to represent both scalar outputs as distributions, so the scalar pairing is $\langle F_h f,(dS_g/dS_h)\varphi\rangle$. All the smooth boundary multipliers act boundedly on the ambient trace space and its dual.
+
+For a smooth lift $V$ and $v=P_g(wf)$, the product rule and $\Delta_g w=\lambda(c^4-1)w$ yield
+$$
+\begin{aligned}
+B_{\widehat g}(v/w,V)
+&=B_g(v,wV)-\int_M\left(\langle\nabla_g w,\nabla_g(vV)\rangle_g+(\Delta_g w)vV\right)\,dV_g\\
+&=\langle F_g(wf),w\varphi\rangle-\int_\Sigma wf\varphi\,\partial_{\nu_g}w\,dS_g.
+\end{aligned}
+$$
+The second line uses Green's formula for smooth $w$ and the $H^1$ test $vV$. By continuity the boundary identity holds for all $H^{1/2}$ tests, with dual multiplication defined by transposition. With $\nu_{\widehat g}=c^{-2}\nu_g$ and $dS_{\widehat g}=c^{2n-2}dS_g$, it gives
+$$
+F_{\widehat g} f=w F_g(wf)-wf\,\partial_{\nu_g}w\,dS_g,\qquad
+S_{\widehat g} f=c^{-n}\bigl(S_g(wf)-f\,\partial_{\nu_g}w\bigr).
+$$
+For traces vanishing on $N$, the last term of each formula vanishes there. These identities restrict to traces with support contained in $D$ and to the ambient $H^{1/2}(\Sigma)$ completion of $C_c^\infty(D)$, with output in the dual of the corresponding test completion on $N$. A trace supported in $D$ can be smoothed in charts inside $D$ because its support is compactly contained there. The same identities apply to ambient traces vanishing almost everywhere off $D$, by distributional restriction on $N$. The argument needs only openness and disjointness, with no regularity of the patch edges.
+
+Suppose the scalar blocks agree. For each $f\in C_c^\infty(D)$ the outputs are smooth on $N$ by local homogeneous Dirichlet regularity, so equality gives
+$$
+S_g\big((w-c(x)^n)f\big)(x)=0\qquad (x\in N).
+$$
+If $w(y_0)\ne c(x_0)^n$ at some $(x_0,y_0)\in N\times D$, choose a product neighborhood $U\times V\subset N\times D$ on which $w(y)-c(x)^n$ is nonzero. Choose a fixed nonzero $\psi\in C_c^\infty(V)$. For each $x\in U$ apply the equality to the input $\psi/(w-c(x)^n)$ on $V$, extended by zero. The trial input depends on $x$, and its substitution gives the same solution $P_g\psi$ with $S_g\psi(x)=0$ at every $x\in U$. This solution already has zero Dirichlet trace there. Flatten a smaller boundary chart and extend the metric smoothly and positively across it. The zero trace gives a local $H^1$ extension by zero. Testing against smooth functions supported in the full chart, the weak Green pairing above leaves only the flux term on the interface, which vanishes. The extension thus solves the same elliptic equation weakly across the interface. Interior unique continuation first gives vanishing in the chart from the exterior open set of zeros, then in the connected interior of $M$. This contradicts the nonzero trace $\psi$. Therefore $w(y)=c(x)^n$ for every $(x,y)\in N\times D$. This gives the asserted constants across all components of both patches. [DKN v2 and its unique continuation references](https://arxiv.org/pdf/1701.09056v2)
+
+For the density blocks the output multiplier relative to $F_g$ is $w|_N$. Identify $F_g$ with $S_g\,dS_g$ and run the same proof with denominator $w(y)-w(x)^{-1}$, obtaining $w(x)w(y)=1$. Substitution in the operator formulas gives sufficiency of both relations. Reversal adds $b^{n-2}=a^n$ for the scalar blocks, so both constants must be one. The density relation is symmetric, also consistent with transposition of $F_h$ by symmetry of $B_h$. Scalar reciprocity pairs with the metric's own $dS_h$. At a point where the induced metrics agree, $c^4=1$, and either relation then forces both constants to be one. If the closures meet, continuity gives $a=b$, with the same consequence from either relation.
+
+## 7. Smooth connected-boundary examples at every prescribed frequency
+
+**定理 7.1（Fixed-frequency counterexample to literal Q5(1)）。** For every $n\ge3$ and every prescribed $\lambda\in\mathbb R$, there is a fixed Euclidean ball with smooth connected boundary, a background metric $g$ and fixed nonempty open patches $D,N$ with disjoint closures and $\overline{D\cup N}\subsetneq\partial M$. There are smooth metrics $\widehat g_b$ tending to $g$ in $C^\infty$ as $b\to1$ for which $\lambda$ is outside both Dirichlet spectra. For every sufficiently small nonzero $b-1$ the scalar block from $D$ to $N$ agrees exactly, and the two metrics are inequivalent under the relation generated by DKN (1.6) and (2.21). A separate choice of patch constants gives exact flux-density equality in both directions with the same gauge obstruction. More generally on any smooth compact connected $n$-dimensional background with smooth boundary, the corresponding equal-data and gauge-inequivalence construction holds for separated patch closures with an open unmeasured region if both $\lambda$ and $-4\lambda/(n-2)$ are outside the background Dirichlet spectrum. A connected boundary is required for this fixed-background example to satisfy Q5(1).
+
+**Proof.** Use disjoint smooth boundary cutoffs $0\le\chi_D,\chi_N\le1$, each equal to one near the corresponding patch closure and with support away from a smaller open unmeasured patch. For positive $b$ close to one set $a=b^{n/(n-2)}$ for scalar equality and $a=b^{-1}$ for density equality. Use the trace
+$$
+\eta_b=1+(a^{n-2}-1)\chi_D+(b^{n-2}-1)\chi_N.
+$$
+It is positive, smooth, and equals one outside the supports. Fix smooth lifts of both cutoffs to $M$. Write $w=1+H_b+z$ with $H_b$ the resulting lift of $\eta_b-1$ and $z\in C^{2,\alpha}(M)$ of zero trace, for $0<\alpha<1$. On the open set where $w>0$, the map $(b,z)\mapsto \Delta_g w-\lambda(w^p-w)$ into $C^{0,\alpha}(M)$ is smooth. Its $z$-derivative at $(1,0)$ is $L=\Delta_g-4\lambda/(n-2)$. The shifted Dirichlet Fredholm alternative and Schauder theory give an isomorphism by the second spectral exclusion. The implicit function theorem gives a local branch $w_b$ near one, positive by uniform closeness. Dirichlet regularity bootstraps to smoothness. For each $k\ge0$ one also has the isomorphism from the zero-trace subspace of $C^{k+2,\alpha}$ to $C^{k,\alpha}$. Local uniqueness in $C^{2,\alpha}$ identifies the higher-regularity branches on possibly smaller intervals, giving $w_b\to1$ in every $C^k$ norm. Thus $\widehat g_b=w_b^{4/(n-2)}g\to g$ in $C^\infty$.
+
+Theorem 6.1 gives equality in the asserted convention and the spectral condition for $\widehat g_b$. For the inclusion $i$ of either measured patch, a diffeomorphism $\Phi$ as in (1.6) has $\Phi\circ i=i$, hence $i^*(\Phi^*g)=(\Phi\circ i)^*g=i^*g$. Every gauge move (2.21) has $c=1$ on the measured patches and also preserves $i^*g$. The invariant holds for inverses and finite compositions of these moves. The constructed metrics scale the two induced metrics by $a^4$ and $b^4$, each different from one for $b\ne1$, so they are gauge-inequivalent.
+
+For the universal example choose the radius $r$ with first Dirichlet eigenvalue $\lambda_1(B_r)=r^{-2}\lambda_1(B_1)>\max\{\lambda,-4\lambda/(n-2),0\}$. Fix the ball and choose separated patches on its sphere with a nonempty open complement to their closures. This satisfies the smooth connected boundary, closure, and two-metric spectral hypotheses of Q5(1) for the scalar pair. On any of the stated backgrounds, the second spectral exclusion is automatic for $\lambda\ge0$ by positivity of the Dirichlet spectrum. Each frequency is prescribed before the geometry and branch are chosen. A single positive $w$ solving the displayed semilinear equation at two distinct frequencies would satisfy $w^p=w$, hence $w=1$.
+
+**推论 7.2（Equal total volume at fixed frequency）。** In the ball construction of Theorem 7.1, each convention admits a branch with $\operatorname{Vol}_{\widehat g_b}(M)=\operatorname{Vol}_g(M)$, retaining the asserted equal data, gauge inequivalence for $b\ne1$, and $C^\infty$ convergence.
+
+**Proof.** Keep the ball with $\lambda_1>\max\{\lambda,-4\lambda/(n-2),0\}$ and add $t\chi$ to $\eta_b$, where $\chi\ge0$ is smooth, nonzero, and compactly supported in the unmeasured boundary region. The first implicit function theorem, now with parameters $(b,t)$, gives $w(b,t)$ with $w(1,0)=1$. Positivity, smoothness, and convergence follow as above. The patch values are independent of $t$. Write $\kappa=4\lambda/(n-2)$ and $Z=\partial_t w(1,0)$. Differentiation gives $(-\Delta_g+\kappa)Z=0$ with trace $\chi$. For $v\in H^1_0(M)$, the first-eigenvalue inequality gives
+$$
+\int_M\left(|\nabla_g v|^2+\kappa v^2\right)dV_g
+\ \ge\ \min\{1,1+\kappa/\lambda_1\}\int_M|\nabla_g v|^2\,dV_g .
+$$
+The coefficient is positive, and Poincaré gives coercivity in $H_0^1$. The negative part $Z_-=\max\{-Z,0\}$ belongs to $H^1_0$ because $\chi\ge0$. Testing gives zero equal to the negative of this quadratic form at $Z_-$, so $Z_-=0$. The strictly positive trace somewhere and continuity imply $Z>0$ on a set of positive interior volume. The smooth function $V(b,t)=\int_M w(b,t)^{2n/(n-2)}\,dV_g$ therefore satisfies
+$$
+\partial_t V(1,0)=\frac{2n}{n-2}\int_M Z\,dV_g>0.
+$$
+The ordinary implicit function theorem applied to $V(b,t)-\operatorname{Vol}_g(M)$ gives a smooth $t=t(b)$ with $t(1)=0$. Along this branch the unchanged measured traces and Theorem 6.1 give the spectral transfer and exact data equality. The same induced-metric invariant gives gauge inequivalence. [Equal-volume derivation](../calderon-fixed-frequency-20261202/equal-volume-extension.txt)
+
+## 8. Fixed-frequency source comparisons and proof record
+
+The semilinear equation in Theorem 6.1 is the $w$-form of the differential equation in DKN (2.21). The conjugation is (1.12)–(1.15). For general positive $c$ it yields the effective potential $w^{-1}\Delta_g w+\lambda(1-c^4)$. The classification here applies when that potential vanishes and the transformed interior equations coincide. DKN v2 Theorem 4.1 and survey Theorem 3.3 already produce fixed-frequency nonuniqueness modulo the normalized gauge on smooth two-ended cylinders by changing the effective potentials. The survey's connected-boundary construction in §3.3 uses a boundary with corners. [DKN v2](https://arxiv.org/pdf/1701.09056v2) · [DKN survey](https://arxiv.org/pdf/1803.00910v1)
+
+DKN's arXiv:1510.06559v1 Theorem 4.4, published as AIF Theorem 4.8, already uses $c(0)=c(1)^3$ on a toric cylinder in dimension three for fixed-frequency scalar equality from 0 to 1. In their metric $g=f(x)dx^2+f(x)dy^2+h(x)dz^2$ the equation for $c(x)$ in v1 (4.42), AIF (4.35), is $c''+(\log h)'c'/2+\lambda_{\rm DKN}^2 f(c-c^5)=0$. Dividing by $f$ gives the present semilinear equation with $w=c$ and $\lambda=\lambda_{\rm DKN}^2$. This construction chooses the background together with the conformal factor. V1 Theorem 4.5 and AIF Theorem 4.9 give its zero-frequency version for arbitrary backgrounds of the stated toric-cylinder form by solving $(\sqrt h\,c')'=0$ with the same endpoint relation. DKN v2 (3.16) and survey Lemma 3.3 retain the factor $f(0)^{n-2}/f(1)^n$ on warped cylinders. For a change from warp factor $f$ to $cf$ with the same effective potential, the ratio of these endpoint factors is $c(0)^{n-2}/c(1)^n$. [DKN toric cylinders, v1](https://arxiv.org/pdf/1510.06559v1) · [AIF article](https://www.numdam.org/item/10.5802/aif.3240.pdf) · [DKN v2](https://arxiv.org/pdf/1701.09056v2) · [DKN survey](https://arxiv.org/pdf/1803.00910v1)
+
+DKN v2 Proposition 2.2 supplies positive solutions for relevant scalar boundary traces on general smooth backgrounds with separated patch closures. For $\lambda\ge0$ its positive boundary data apply directly. For $\lambda<0$, choose $b<1$ so both scalar patch values of $w$ lie below one and interpolate with an outside value strictly between zero and one, using the one-sided data of the proposition. Together with the boundary multipliers and induced-metric invariant, this gives scalar examples where $\lambda$ is outside the background Dirichlet spectrum, including at a negative-frequency resonance of the linearization. The nonresonant construction in §7 gives the separate $C^\infty$ branch near the original metric and covers both conventions. The density traces for $b\ne1$ straddle one. [DKN v2, Proposition 2.2](https://arxiv.org/pdf/1701.09056v2)
+
+At zero frequency Theorems 6.1 and 7.1 recover the harmonic criteria and ball counterexample of Theorems 2.1–2.2, published in Theory PR #209. The earlier proof uses Hopf's lemma for necessity. The fixed-frequency converse uses linear unique continuation, which applies also to sign-changing Helmholtz solutions. The exact ball examples change the induced metrics on both measured patches. The independent common-collar family in §§3–4 shares the induced boundary metric and a full collar, and has a strictly positive, exponentially small cross discrepancy. Even with the equal-total-volume condition in Corollary 7.2, the exact ball examples retain their measured boundary metric changes. [Theory PR #209](https://github.com/the-omega-institute/trureturing-source-theories/pull/209)
+
+The 2 December 2026 fixed-frequency proof was examined in a separate Codex audit. Sections 6–8 incorporate its corrections, and the volume corollary was rederived during publication. The archived proof and audit preserve the submitted texts, with the corrections carried by these sections. The documented scope advance is the arbitrary-disjoint-patch converse within the same transformed equation and the $C^\infty$-small construction for the literal arXiv v2 smooth connected-boundary question at prescribed frequencies. The search documented in the audit leaves literature priority for the combined statement unresolved. [Submitted proof](../calderon-fixed-frequency-20261202/proof.txt) · [Independent audit](../calderon-fixed-frequency-20261202/audit.txt)
+
+## 追加锚（本行以下为增补区）

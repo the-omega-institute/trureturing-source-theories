@@ -1,0 +1,134 @@
+Exact disjoint Calderón rescaling at each fixed real frequency
+
+Daudé–Kamran–Nicoleau, arXiv:1701.09056v2, (1.4)–(1.5),
+(1.12)–(1.21), Definition 2.2 and Q5(1), use the scalar outward
+unit-normal derivative and a fixed real frequency λ. The gauge clause
+for n>=3 applies when the closure of the two measured patches has
+proper union in the boundary. Here D and N are disjoint nonempty open
+patches on a fixed smooth compact connected Riemannian n-manifold M,
+n>=3, with smooth boundary. Use Δ=div grad.
+
+Theorem 1. Assume λ is outside the Dirichlet spectrum of −Δ_g.
+Suppose w>0 is smooth on M and solves
+
+    Δ_g w = λ(w^((n+2)/(n−2)) − w).
+
+Put c=w^(1/(n−2)) and g̃=c⁴g. Then λ is outside the Dirichlet
+spectrum of −Δ_g̃. The two scalar maps from D to N of (1.5)
+agree if and only if c|D=a, c|N=b and a^(n−2)=b^n for positive
+constants a,b. For the boundary flux density the condition is
+instead ab=1, with the same constancy. Simultaneous equality
+in both directions in the scalar convention forces a=b=1.
+Under either convention equality of the induced metrics at one
+point of either patch forces a=b=1.
+
+Proof. Write v=w u. The weak energy and mass coefficients for g̃
+relative to g are w² and c^(2n), respectively. The identity
+
+    div_g(w² grad_g(u))=w Δ_g v−v Δ_g w
+
+shows that (−Δ_g̃−λ)u=0 is equivalent to (−Δ_g−λ)v=0. It holds
+distributionally for H¹ solutions. The trace of v is w times the
+trace of u. In particular the zero-trace kernels are in bijection
+by multiplication by w. Both Dirichlet realizations have compact
+resolvent, so λ outside the spectrum for g implies the stated
+spectral condition for g̃. The same substitution gives the unique
+solution for any H^(1/2) trace. On N the trace vanishes, so the
+product-rule term proportional to v drops out. The unit normal
+scales by c^(−2), and the scalar identity is
+
+    Λ^(D,N)_g̃(λ) f(x) = c(x)^(−n) Λ^(D,N)_g(λ)(w f)(x).
+
+This holds locally on N by boundary regularity, beginning with smooth
+supported data, or with the weak Green formula using
+E_g(v,V)−λ∫_M vV dV_g and the opposite normal scaling. Multiplication
+by positive smooth boundary functions is bounded on H^(±1/2), so the
+same identity holds for the full supported trace experiment. To
+obtain flux density the output is multiplied by dS_g̃, producing
+the ratio c(x)^(n−2) relative to dS_g.
+
+Here is the converse without positivity of the Helmholtz solution.
+Equality in the scalar convention implies for all smooth supported f
+
+    Λ^(D,N)_g(λ)((w−c(x)^n) f)(x)=0       for x∈N.
+
+If some pair x₀∈N,y₀∈D violates w(y₀)=c(x₀)^n, choose open
+rectangles U×V around it in N×D where the multiplier is nowhere
+zero. Fix a nonzero smooth ψ compactly supported in V. For each
+x∈U substitute f_x=ψ/(w−c(x)^n) on V, extended by zero on the
+boundary elsewhere. Each f_x is an allowed smooth input. The
+display gives Λ^(D,N)_g(λ)ψ=0 throughout U. The g-solution with
+trace ψ has zero Dirichlet and zero conormal data on U. Extend it
+by zero across a smaller boundary neighborhood and smoothly extend
+the metric there. The zero trace gives an H¹ extension, and the
+zero flux yields the same elliptic equation distributionally
+across the boundary. Interior unique continuation for smooth
+second-order elliptic equations then makes the extension vanish
+near U. Applying unique continuation in connected M gives ψ=0
+on the boundary, a contradiction. Therefore w(y)=c(x)^n for all
+x,y. This is equivalent to the stated constancy and relation.
+The flux-density converse uses w−c(x)^(−(n−2)) in the identical
+test argument, yielding ab=1. Sufficiency in both cases follows
+from the forward identities. Reversing the scalar direction adds
+b^(n−2)=a^n, whose only positive joint solution is a=b=1.
+At a point where the induced metrics agree one has c=1. The
+appropriate relation forces the other constant to equal one.
+
+Theorem 2. For each prescribed λ∈R and every n>=3 there is a smooth
+ball with smooth connected boundary, and two arbitrarily smoothly
+close smooth metrics for which the literal Q5(1) has equal scalar
+cross data but inequivalent listed gauges. The same conclusion
+holds for flux density with its distinct scaling relation. For a
+given smooth g it suffices that the closure of D∪N leave an open
+unmeasured region, that the patch closures be disjoint, that λ
+be outside the Dirichlet spectrum of −Δ_g, and that
+−4λ/(n−2) be outside the same spectrum.
+
+Proof. Under the stated spectral hypotheses, the derivative in
+the unknown w of the semilinear Dirichlet equation at w=1 is
+
+    L = Δ_g − 4λ/(n−2).
+
+On the zero-boundary C^{2,α} space it is an isomorphism to C^{0,α},
+by the nonresonance, the Fredholm alternative and Dirichlet Schauder
+theory. Choose smooth disjoint boundary cutoff functions equal to
+one on neighborhoods of the two patch closures. Take them
+supported away from some remaining open patch. For positive b near
+1 set a=b^(n/(n−2)) in the scalar case, or a=b^(−1) for density.
+Use positive boundary values equal to a^(n−2) on D and b^(n−2)
+on N, and equal to 1 outside the cutoff supports. They depend
+smoothly on b and tend smoothly to 1. Extend the boundary
+perturbations by fixed smooth lifts. In the decomposition into
+the lift and a zero-boundary unknown, the Banach implicit function
+theorem gives a solution near 1, hence positive. Standard elliptic
+regularity bootstraps it to smoothness. For each finite smooth norm
+the solution converges to 1 as b→1 by the implicit function theorem
+in the higher Hölder spaces and uniqueness in the initial space.
+Now take b≠1 arbitrarily close to 1 and apply Theorem 1. The
+boundary induced metrics are scaled by a⁴ and b⁴ on the measured
+patches. This violates an invariant of the listed diffeomorphism
+and normalized conformal gauges, including their finite
+compositions and inverses.
+
+For unrestricted prescribed λ choose a Euclidean ball of sufficiently
+small radius that its first Dirichlet eigenvalue exceeds
+max(λ,−4λ/(n−2),0). This is possible by the r^(−2) scaling of
+Dirichlet eigenvalues. The spectrum conditions then hold, and
+two separated small patches leave an open complement. This proves
+the universal existence in the theorem. For any prescribed g,
+nonnegative λ automatically satisfies the second nonresonance.
+
+Provenance. The source's semilinear equation (2.21) and conformal
+conjugation are reused verbatim as mathematical ingredients. Its
+gauge takes c=1 on both measured patches. DKN 1510.06559v1,
+Theorems 4.4–4.5, previously used the unit-normal endpoint relation
+in dimension three on a cylinder with two boundary components.
+The adjacent audited zero-frequency sector on connected boundary
+used the same relation and established the reverse and density
+criteria via the maximum principle. The present argument uses
+boundary unique continuation at a general nonresonant frequency
+and small smooth semilinear solutions to construct examples at
+every prescribed frequency. Priority outside these checked papers
+has not been asserted.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/pdf/1510.06559v1

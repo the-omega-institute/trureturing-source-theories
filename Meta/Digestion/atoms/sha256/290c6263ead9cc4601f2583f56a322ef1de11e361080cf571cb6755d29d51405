@@ -1,0 +1,41 @@
+**定理 6.1（Exact cross-map equality in the fixed-frequency semilinear conformal class）。** Fix $\lambda\in\mathbb R$ outside the Dirichlet spectrum of $-\Delta_g$. Suppose $w>0$ is smooth on $M$ with $\Delta_g w=\lambda(w^{(n+2)/(n-2)}-w)$, and put $c=w^{1/(n-2)}$ and $\widehat g=c^4g$. Then $\lambda$ is outside the Dirichlet spectrum of $-\Delta_{\widehat g}$ as well. The scalar blocks from $D$ to $N$ agree exactly when $c|_D=a$ and $c|_N=b$ are constant with $a^{n-2}=b^n$. Both scalar blocks agree exactly when $a=b=1$. With flux-density outputs, equality in one direction and equality in both directions are each equivalent to constant patch values $a,b$ with $ab=1$. Under either convention, directed equality and agreement of the induced metrics at a single point of either patch force $a=b=1$. If the patch closures meet, directed equality also forces $a=b=1$ by continuity.
+
+**Proof.** Set $p=(n+2)/(n-2)$, so $w^p=c^4w$. The energy and volume coefficients of $\widehat g$ relative to $g$ are $w^2$ and $c^{2n}$, respectively. For $v=wu$ the distributional product rule gives $\operatorname{div}_g(w^2\nabla_g u)=w\Delta_g v-v\Delta_g w$. Consequently
+$$
+c^{n+2}(-\Delta_{\widehat g}-\lambda)u
+=\bigl(-\Delta_g+w^{-1}\Delta_g w-\lambda c^4\bigr)v
+=(-\Delta_g-\lambda)v .
+$$
+Multiplication by $w$ is an isomorphism on $H^1(M)$ and $H_0^1(M)$ and commutes with the trace via multiplication by $w|_\Sigma$. Thus the weak zero-trace kernels at $\lambda$ correspond bijectively. The Dirichlet realizations are self-adjoint with compact resolvent, so nonresonance at this $\lambda$ transfers to $\widehat g$. For $h=g$ or $\widehat g$ the bounded solution operator $P_h:H^{1/2}(\Sigma)\to H^1(M)$ follows from a bounded trace lift and the Dirichlet Fredholm alternative. In fact the Helmholtz form on $H_0^1(M)$ is a compact perturbation of the coercive Dirichlet form by Rellich compactness, and the zero-trace kernel is trivial. The identity gives $P_{\widehat g} f=w^{-1}P_g(wf)$ for all ambient $H^{1/2}$ traces.
+
+For real traces $f,\varphi$ and any $H^1$ lift $V$ of $\varphi$, define the flux density $F_h f$ by
+$$
+\langle F_h f,\varphi\rangle
+=B_h(P_h f,V),\qquad
+B_h(u,V)=\int_M\left(\langle\nabla_h u,\nabla_h V\rangle_h-\lambda uV\right)\,dV_h .
+$$
+The weak equation makes the pairing independent of the lift. The mass term supplies lift independence at nonzero frequency and is missing from the energy-only display after DKN (1.2). The scalar output $S_h f$ is $F_h f/dS_h$. Use the same reference density $dS_g$ to represent both scalar outputs as distributions, so the scalar pairing is $\langle F_h f,(dS_g/dS_h)\varphi\rangle$. All the smooth boundary multipliers act boundedly on the ambient trace space and its dual.
+
+For a smooth lift $V$ and $v=P_g(wf)$, the product rule and $\Delta_g w=\lambda(c^4-1)w$ yield
+$$
+\begin{aligned}
+B_{\widehat g}(v/w,V)
+&=B_g(v,wV)-\int_M\left(\langle\nabla_g w,\nabla_g(vV)\rangle_g+(\Delta_g w)vV\right)\,dV_g\\
+&=\langle F_g(wf),w\varphi\rangle-\int_\Sigma wf\varphi\,\partial_{\nu_g}w\,dS_g.
+\end{aligned}
+$$
+The second line uses Green's formula for smooth $w$ and the $H^1$ test $vV$. By continuity the boundary identity holds for all $H^{1/2}$ tests, with dual multiplication defined by transposition. With $\nu_{\widehat g}=c^{-2}\nu_g$ and $dS_{\widehat g}=c^{2n-2}dS_g$, it gives
+$$
+F_{\widehat g} f=w F_g(wf)-wf\,\partial_{\nu_g}w\,dS_g,\qquad
+S_{\widehat g} f=c^{-n}\bigl(S_g(wf)-f\,\partial_{\nu_g}w\bigr).
+$$
+For traces vanishing on $N$, the last term of each formula vanishes there. These identities restrict to traces with support contained in $D$ and to the ambient $H^{1/2}(\Sigma)$ completion of $C_c^\infty(D)$, with output in the dual of the corresponding test completion on $N$. A trace supported in $D$ can be smoothed in charts inside $D$ because its support is compactly contained there. The same identities apply to ambient traces vanishing almost everywhere off $D$, by distributional restriction on $N$. The argument needs only openness and disjointness, with no regularity of the patch edges.
+
+Suppose the scalar blocks agree. For each $f\in C_c^\infty(D)$ the outputs are smooth on $N$ by local homogeneous Dirichlet regularity, so equality gives
+$$
+S_g\big((w-c(x)^n)f\big)(x)=0\qquad (x\in N).
+$$
+If $w(y_0)\ne c(x_0)^n$ at some $(x_0,y_0)\in N\times D$, choose a product neighborhood $U\times V\subset N\times D$ on which $w(y)-c(x)^n$ is nonzero. Choose a fixed nonzero $\psi\in C_c^\infty(V)$. For each $x\in U$ apply the equality to the input $\psi/(w-c(x)^n)$ on $V$, extended by zero. The trial input depends on $x$, and its substitution gives the same solution $P_g\psi$ with $S_g\psi(x)=0$ at every $x\in U$. This solution already has zero Dirichlet trace there. Flatten a smaller boundary chart and extend the metric smoothly and positively across it. The zero trace gives a local $H^1$ extension by zero. Testing against smooth functions supported in the full chart, the weak Green pairing above leaves only the flux term on the interface, which vanishes. The extension thus solves the same elliptic equation weakly across the interface. Interior unique continuation first gives vanishing in the chart from the exterior open set of zeros, then in the connected interior of $M$. This contradicts the nonzero trace $\psi$. Therefore $w(y)=c(x)^n$ for every $(x,y)\in N\times D$. This gives the asserted constants across all components of both patches. [DKN v2 and its unique continuation references](https://arxiv.org/pdf/1701.09056v2)
+
+For the density blocks the output multiplier relative to $F_g$ is $w|_N$. Identify $F_g$ with $S_g\,dS_g$ and run the same proof with denominator $w(y)-w(x)^{-1}$, obtaining $w(x)w(y)=1$. Substitution in the operator formulas gives sufficiency of both relations. Reversal adds $b^{n-2}=a^n$ for the scalar blocks, so both constants must be one. The density relation is symmetric, also consistent with transposition of $F_h$ by symmetry of $B_h$. Scalar reciprocity pairs with the metric's own $dS_h$. At a point where the induced metrics agree, $c^4=1$, and either relation then forces both constants to be one. If the closures meet, continuity gives $a=b$, with the same consequence from either relation.
+

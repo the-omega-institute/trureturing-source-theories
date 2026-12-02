@@ -1,0 +1,34 @@
+Equal total volume in the fixed-frequency counterexample
+
+For every fixed real λ choose the Euclidean ball as in Theorem 2
+of proof.txt, with λ_1(−Δ_g)>max(λ,−4λ/(n−2),0). Pick patches with
+disjoint closures and a nonempty open unmeasured boundary region.
+The exact scalar and flux-density counterexamples can each be chosen
+to have Vol_{g̃}(M)=Vol_g(M).
+
+To see this, retain the two prescribed boundary constants a,b and
+introduce a second boundary variable t: add t χ to the boundary
+values of w, where χ is a smooth nonzero nonnegative bump supported
+in the unmeasured region. The Dirichlet implicit function theorem
+gives w=w(b,t)>0 near (1,0), with w(1,0)=1. The scale relation
+between a and b and both measured boundary values are independent
+of t. Write z=∂_t w(1,0). Differentiation yields
+
+    (−Δ_g + 4λ/(n−2)) z=0,    z|∂M=χ.
+
+The Dirichlet quadratic form of this operator is positive definite
+on H¹_0 by the strict spectral inequality. Testing the weak equation
+with the negative part of z, which is in H¹_0, gives that this part
+vanishes, by this positive definiteness. Thus z≥0. Its nonzero
+boundary values and continuity show it is positive on a set of
+positive volume. The total volume of c⁴g, with c=w^(1/(n−2)), is
+
+    V(b,t)=∫_M w(b,t)^(2n/(n−2)) dV_g.
+
+Its t-derivative at (1,0) is (2n/(n−2))∫_M z dV_g>0. The ordinary
+implicit function theorem gives t=t(b), tending to zero as b→1,
+with V(b,t(b))=Vol_g(M). Take b≠1 close to one. Positivity, smoothness,
+both spectral conditions and both prescribed patch factors persist.
+The same gauge-invariant induced boundary metrics still distinguish
+the two metrics. This construction thus preserves the total volume
+as well as the entire directed cross observation.
