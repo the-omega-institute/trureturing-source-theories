@@ -1,0 +1,29 @@
+**proposition 144.1 (Exact support-independent reduction and pointwise floor).** In the flag-swapped ordinary Petz family of Proposition 140.1, the source blocks are $(I+bX)/4$ and the two references interchange $(I+\alpha Z)/4,(I-\alpha Z)/4$. Ordinary Petz returns $(I+cbX\pm\alpha Z)/4$. Common flag removal and a fixed basis change identify the joint targets with tensor powers of
+
+$$
+P(m)=\frac{I+b(m)Z}{2},\qquad
+H_+(p)=\begin{bmatrix}1-p&y\\y&p\end{bmatrix},\qquad
+H_-(p)=ZH_+(p)Z.
+$$
+
+The recovered retained inputs for both signs are exactly $\operatorname{Bin}(N,p)$; the source retained law is $\operatorname{Bin}(N,(1-b)/2)$. On the whole support set, every physical decoder reduces, without increasing the maximum of its two recovered errors at any support, to positive real parity-invariant Schur-array rows $A_0,\ldots,A_N$ with $\operatorname{Tr}A_k=1$ and
+
+$$
+W(p)=\sum_{k=0}^N\binom Nk p^k(1-p)^{N-k}A_k,\qquad
+T_L(H)=\nu_L(\det H)^L\operatorname{Sym}^{n_L}(H),\quad
+n_L=N-2L,\quad \nu_L=\binom NL-\binom N{L-1}.
+$$
+
+Here $0\le L\le\lfloor N/2\rfloor$ and $\binom N{-1}=0$. Every entry of $W$ and $T(H_+(p))$ is a polynomial of degree at most $N$, and $W(0)=A_0\ge0$ has trace one. All errors are full trace norms. The true pointwise recovered pair floor is
+
+$$
+d_N(m)=\frac12\|H_+(p(m))^{\otimes N}-H_-(p(m))^{\otimes N}\|_1
+=\frac12\|T(H_+)-T(H_-)\|_1=2\sum_L\|B_L(p(m))\|_*.
+$$
+
+In the last expression $B_L$ is the even-to-odd corner of $T_L(H_+)$. The exact floor depends on the support; the limiting $d=\sqrt{1-q^4}$ from the predecessor is not substituted for it.
+
+Proof. The retained reference is $I/2$, so the ordinary Petz block is $2\sqrt{\sigma_j}((I+bX)/2)\sqrt{\sigma_j}$, giving the displayed returned blocks. Conjugating the second flag by $X$ leaves the source fixed and makes each target a qubit with an independent fair flag. The subsequent fixed Hadamard basis change gives $P,H_\pm$. Their determinant is $c^2(1-b^2)/4>0$. The same faithful relative-entropy calculation as in §138 gives loss $-\log c=2a/N$ per copy, hence $2a$ at $N$ copies, also at small $N$ on the stated faithful domain.
+
+Conditional on a retained count $k$, all ordered strings are uniform, independently of the parameter and label. Counting and uniform-string preparation are common exact channels. A decoder's image of the uniform count-$k$ state is its row $A_k$; any positive normalized rows conversely define a channel. The common Schur transform traces multiplicity, while its inverse attaches $I_{\nu_L}/\nu_L$ and restores every target exactly. It preserves Hermitian block-array norms. Conjugation by $J_L=\operatorname{diag}((-1)^j)$ swaps the two recovered targets. Averaging rows with this conjugation and then with their entrywise conjugates contracts their maximum error at every support. Preparing conjugate rows preserves positivity and does not require complex conjugation to be an output quantum channel. The target degree is $2L+n_L=N$. Finally the pair difference has corners $2B_L,2B_L^{\mathsf T}$, which proves the floor formula and agrees with Proposition 140.2. The same reduction works simultaneously for every support.
+

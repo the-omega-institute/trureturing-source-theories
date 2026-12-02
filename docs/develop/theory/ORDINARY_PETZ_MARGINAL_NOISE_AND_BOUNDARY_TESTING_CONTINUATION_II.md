@@ -863,3 +863,213 @@ These are repo-derived ordinary analytic proofs. Exact finite Schur representati
 The external unrestricted ordinary Petz finite-loss conjecture $C(2)=6$ remains unresolved, as recorded in open 139.2. The exact optimal leading source coefficient, including existence and value of $\lim\sqrt N(F_q(x_*)-\Gamma_N)$, remains open. The smallest attaining $N$ is not determined. No uniformity is asserted as $q\to0,1$, $m\to0$ or $m\to\infty$; no moving sequence escaping compact subsets is covered by the compact scale theorem. The single known-base inclusive criterion leaves the earlier unknown-support interval problems and their strict-reference conditions intact.
 
 ## 追加锚（本行以下为增补区）
+## 144. Unknown-support physical experiment and the one-copy boundary
+
+This batch follows §143 at exact Theory dev commit `dfddc95a854ba8c743b7511ba319d58bf58fefc8`, the merge of [Theory #250](https://github.com/the-omega-institute/trureturing-source-theories/pull/250). The predecessor manuscript has Git blob `d166b78324b636a0e6522e1f62352e72bf444bef`, 60,694 bytes and SHA-256 `4137b0c929caf453b789365708a1dac72bbfb036b92797af6c9d4b845e99da3a`. Every earlier byte and claim is retained. In particular Theorem 141.1 includes equality for each fixed known support, with a decoder allowed to depend on that support; Theorem 142.1 retains its compact known-base scope. Here one decoder must work for several unknown supports at fixed known $q,N$. The new obstruction places no restriction on its source error.
+
+Fix $0<q<1$ and an integer $N\ge1$. Put
+
+$$
+a=-\log q,\qquad c=e^{-2a/N},\qquad
+\alpha=\sqrt{1-c^2},\qquad y=\alpha/2\in(0,1/2),\qquad
+b(m)=1-\frac{2m}{N}-\frac1{N^2},\qquad
+p(m)=\frac{1-cb(m)}2.
+$$
+
+A faithful support means $m>0$ and $|b(m)|<1$. Thus $p'(m)=c/N>0$, and its allowed image is contained in $((1-c)/2,(1+c)/2)$. Each interval below is a positive-width closed interval of these actual supports, or its image under $p$.
+
+**proposition 144.1 (Exact support-independent reduction and pointwise floor).** In the flag-swapped ordinary Petz family of Proposition 140.1, the source blocks are $(I+bX)/4$ and the two references interchange $(I+\alpha Z)/4,(I-\alpha Z)/4$. Ordinary Petz returns $(I+cbX\pm\alpha Z)/4$. Common flag removal and a fixed basis change identify the joint targets with tensor powers of
+
+$$
+P(m)=\frac{I+b(m)Z}{2},\qquad
+H_+(p)=\begin{bmatrix}1-p&y\\y&p\end{bmatrix},\qquad
+H_-(p)=ZH_+(p)Z.
+$$
+
+The recovered retained inputs for both signs are exactly $\operatorname{Bin}(N,p)$; the source retained law is $\operatorname{Bin}(N,(1-b)/2)$. On the whole support set, every physical decoder reduces, without increasing the maximum of its two recovered errors at any support, to positive real parity-invariant Schur-array rows $A_0,\ldots,A_N$ with $\operatorname{Tr}A_k=1$ and
+
+$$
+W(p)=\sum_{k=0}^N\binom Nk p^k(1-p)^{N-k}A_k,\qquad
+T_L(H)=\nu_L(\det H)^L\operatorname{Sym}^{n_L}(H),\quad
+n_L=N-2L,\quad \nu_L=\binom NL-\binom N{L-1}.
+$$
+
+Here $0\le L\le\lfloor N/2\rfloor$ and $\binom N{-1}=0$. Every entry of $W$ and $T(H_+(p))$ is a polynomial of degree at most $N$, and $W(0)=A_0\ge0$ has trace one. All errors are full trace norms. The true pointwise recovered pair floor is
+
+$$
+d_N(m)=\frac12\|H_+(p(m))^{\otimes N}-H_-(p(m))^{\otimes N}\|_1
+=\frac12\|T(H_+)-T(H_-)\|_1=2\sum_L\|B_L(p(m))\|_*.
+$$
+
+In the last expression $B_L$ is the even-to-odd corner of $T_L(H_+)$. The exact floor depends on the support; the limiting $d=\sqrt{1-q^4}$ from the predecessor is not substituted for it.
+
+Proof. The retained reference is $I/2$, so the ordinary Petz block is $2\sqrt{\sigma_j}((I+bX)/2)\sqrt{\sigma_j}$, giving the displayed returned blocks. Conjugating the second flag by $X$ leaves the source fixed and makes each target a qubit with an independent fair flag. The subsequent fixed Hadamard basis change gives $P,H_\pm$. Their determinant is $c^2(1-b^2)/4>0$. The same faithful relative-entropy calculation as in §138 gives loss $-\log c=2a/N$ per copy, hence $2a$ at $N$ copies, also at small $N$ on the stated faithful domain.
+
+Conditional on a retained count $k$, all ordered strings are uniform, independently of the parameter and label. Counting and uniform-string preparation are common exact channels. A decoder's image of the uniform count-$k$ state is its row $A_k$; any positive normalized rows conversely define a channel. The common Schur transform traces multiplicity, while its inverse attaches $I_{\nu_L}/\nu_L$ and restores every target exactly. It preserves Hermitian block-array norms. Conjugation by $J_L=\operatorname{diag}((-1)^j)$ swaps the two recovered targets. Averaging rows with this conjugation and then with their entrywise conjugates contracts their maximum error at every support. Preparing conjugate rows preserves positivity and does not require complex conjugation to be an output quantum channel. The target degree is $2L+n_L=N$. Finally the pair difference has corners $2B_L,2B_L^{\mathsf T}$, which proves the floor formula and agrees with Proposition 140.2. The same reduction works simultaneously for every support.
+
+**proposition 144.2 (One-copy common witness).** At $N=1$, the rows $A_0=|e_0\rangle\langle e_0|$, $A_1=|e_1\rangle\langle e_1|$ give one physical decoder attaining both recovered pair floors at every faithful support.
+
+Proof. Their output is $W(p)=\operatorname{diag}(1-p,p)$. Each difference from $H_\pm$ has eigenvalues $\pm y$, so each full-norm error is $2y=\|H_+-H_-\|_1/2$. Reattaching the fair flag gives the physical decoder. This witness asserts recovered-floor attainment, without a source-error bound.
+
+## 145. Explicit finite support caps for every copy number at least two
+
+**theorem 145.1 (All-center unknown-support cardinality bounds).** Fix $q,N$ as above and one physical decoder independent of $m$. The number of distinct faithful supports at which both recovered errors attain the true pointwise floor $d_N(m)$ is at most $3N/2$ for even $N\ge2$, and at most $2N$ for odd $N\ge3$. These are upper bounds; matching constructions are not asserted. Source error is unrestricted.
+
+Proof. Reduce and average by Proposition 144.1. Attainment by the original decoder implies attainment by the same averaged rows, since the pair triangle inequality still bounds their maximum error below by $d_N(m)$. Write $T=T(H_+)$, $T'=T(H_-)$, $D=T-T'$, $S=\operatorname{sign}D$ (zero on its kernel), and $F=T-W$. At an attained support the nonnegative dual defects of $F$ and $D-F$ sum to zero. In fact
+
+$$
+\|F\|_1-\operatorname{Tr}(SF)
+=\operatorname{Tr}((I-S)F_+)+\operatorname{Tr}((I+S)F_-).
+$$
+
+Thus $F_+,F_-$ are supported on the $+1,-1$ eigenspaces of $S$, respectively. In particular $F$ commutes with $S$ and vanishes on $\ker D$. This necessary condition holds for every center, including nonmidpoints.
+
+For even $N=2\ell$, in the highest spin block use orthogonal symmetric products in the tensor inner product and set
+
+$$
+x=1-p,\quad z=p,\quad \delta=xz-y^2,\qquad
+v(p)=(z e_0^2-x e_1^2)^\ell.
+$$
+
+Direct multiplication gives $\operatorname{Sym}^2(H_\pm)(z e_0^2-x e_1^2)=\delta(x e_0^2-z e_1^2)$. Multiplicativity on symmetric products therefore gives
+
+$$
+\operatorname{Sym}^N(H_\pm)v(p)=\delta^\ell(x e_0^2-z e_1^2)^\ell.
+$$
+
+Consequently $v(p)\in\ker D$, it has degree at most $\ell$, $v(0)=(-1)^\ell e_1^N$ has norm one, and $\|v(p)\|\le(z+x)^\ell=1$ on $[0,1]$ by norm contraction of symmetrization. Each attained support is a zero of the vector polynomial
+
+$$
+G(p)=W_{E,0}(p)v(p)-\delta^\ell(x e_0^2-z e_1^2)^\ell,
+\qquad \deg G\le3\ell.
+$$
+
+Here $W_{E,0}$ is the even corner of the highest spin block. At $p=0$, the polynomial target has zero $e_1^N$ diagonal and sends $e_1^N$ to $y^N e_0^N$. If $G(0)=0$, positivity of $W_{E,0}(0)$ with that zero diagonal forces its entire $e_1^N$ column to vanish, contradicting the nonzero $e_0^N$ component. Hence a nonzero scalar component of $G$ has at most $3\ell$ roots. Injectivity of $p(m)$ gives the even cap.
+
+For odd $N$, write in each block
+
+$$
+T_L=\begin{bmatrix}E_L&B_L\\B_L^{\mathsf T}&O_L\end{bmatrix},\qquad
+W_L=\operatorname{diag}(W_{E,L},W_{O,L}),\qquad
+X_L=W_{E,L}-E_L,\quad Y_L=W_{O,L}-O_L.
+$$
+
+At faithful $p$, every ordered minor of $\operatorname{Sym}^n(H_+)$ is strictly positive. Indeed $\log H_+=a_0I+b_0H_+$ with $b_0>0$. Its infinitesimal symmetric-power generator is tridiagonal with positive adjacent entries. In each increasing-subset exterior basis, its infinitesimal compound moves one occupied index one step into a vacancy with positive sign. The move graph is connected. After a scalar diagonal shift the generator is entrywise nonnegative, so its exponential is strictly positive. The exponential compound entries are exactly the ordered minors; the one-dimensional exterior cases are positive as well. The physical spin scalar $\nu_L(\det H_+)^L$ is positive. Since all $n_L$ are odd, their parity corners have equal sizes; the even-row/odd-column minor proves that every $B_L$ is square invertible. Write its polar decomposition $B_L=U_LG_L$ with $U_L$ orthogonal. Commutation with $S$ now implies $X_L=U_LY_LU_L^{\mathsf T}$, as in Proposition 140.2. In particular, at every attained support,
+
+$$
+h_L(p):=\operatorname{Tr}X_L-\operatorname{Tr}Y_L=0\quad(\text{all }L),\qquad
+h_2(p):=\operatorname{Tr}X_{L_0}^2-\operatorname{Tr}Y_{L_0}^2=0,
+\quad L_0=(N-3)/2.
+$$
+
+Their degrees are at most $N,2N$. More than $2N$ distinct supports make all these polynomial identities hold also at $p=0$. Only polynomials are evaluated there: no physical positivity of $H_+(0)$ or continuation of $U_L,S$ is assumed.
+
+At this endpoint put $H=\left[\begin{smallmatrix}1&y\\y&0\end{smallmatrix}\right]$, $s_L=\operatorname{Tr}(E_L+O_L)$, $a_L=\operatorname{Tr}(E_L-O_L)$. The polynomial Schur identity gives $\sum_Ls_L=1$. Also
+
+$$
+a_L=\nu_L(-y^2)^L\operatorname{Tr}\operatorname{Sym}^{n_L}(ZH),\qquad
+\operatorname{spec}(ZH)=\left\{\frac{1\pm\sqrt{1-4y^2}}2\right\}\subset(0,\infty).
+$$
+
+Thus $\operatorname{sign}a_L=(-1)^L$. The actual $Z^{\otimes N}$ acts as $(-1)^LJ_L$, so $\sum_L|a_L|=\sum_L(-1)^La_L=(\operatorname{Tr}ZH)^N=1$. This includes the determinant sign in every spin. With $t_L=\operatorname{Tr}X_L=\operatorname{Tr}Y_L$, endpoint row positivity forces
+
+$$
+t_L\ge\beta_L:=\max(-\operatorname{Tr}E_L,-\operatorname{Tr}O_L)=(-s_L+|a_L|)/2.
+$$
+
+Both sums $\sum t_L$ and $\sum\beta_L$ are zero, so equality holds in every block. In the symmetric-degree-three block $L_0$, tensor counting in weights $(0,2)$ and $(1,3)$ gives
+
+$$
+E=g\begin{bmatrix}1&\sqrt3y^2\\\sqrt3y^2&0\end{bmatrix},\qquad
+O=g\begin{bmatrix}2y^2&0\\0&0\end{bmatrix},\qquad
+g=\nu_{L_0}(-y^2)^{L_0}\ne0.
+$$
+
+Here $E$ is indefinite. If $g>0$, equality of the trace bound forces $W_O=0$, whence $Y=-O\le0$, while $X\ge-E$ has a positive eigenvalue. If $g<0$, it forces $W_E=0$, whence $X=-E$ has a negative eigenvalue, while $Y\ge-O\ge0$. But $h_{L_0}(0)=h_2(0)=0$ imply equal eigenvalue multisets of the two $2\times2$ matrices, since trace and squared trace determine their characteristic polynomials. Both cases contradict this. This proves the odd cap. The decisive block has spin $3/2$ and dimension four; no rank-three hypothesis is used.
+
+## 146. Positive physical interval bounds and both Chebyshev arguments
+
+For a common physical decoder $\mathcal D$ and a faithful interval $J=[m_-,m_+]$, define its recovered excess by
+
+$$
+\varepsilon_J(\mathcal D)=\sup_{m\in J}\left\{
+\max_{\sigma\in\{+,-\}}\|\mathcal D(\rho_{r,m}^{(N)})-\Omega_{\sigma,m}^{(N)}\|_1-d_N(m)\right\}.
+$$
+
+Here $\rho_{r,m}^{(N)}$ and $\Omega_{\sigma,m}^{(N)}$ are the original retained recovered input and original joint returned targets. Proposition 144.1 identifies them exactly with the count and tensor experiments. Put $I=p(J)=[p_-,p_+]$, $Z_I=(p_-+p_+)/(p_+-p_-)>1$ and $C_j=T_j(Z_I)$, where $T_j(\cos\theta)=\cos(j\theta)$ is the Chebyshev polynomial. These finite positive constants may depend on $q,N,J$.
+
+**lemma 146.1 (Exterior Chebyshev extrapolation).** Every real polynomial $f$ of degree at most $j$ satisfies $|f(0)|\le C_j\sup_I|f|$. The same inequality holds for the Euclidean norm of a real vector polynomial.
+
+Proof. Affinely map $I$ to $[-1,1]$ and reflect its exterior point to $Z_I$. For $j\ge1$, normalize the supremum to one. If the endpoint value exceeded $T_j(Z_I)$ in modulus, adjust its sign and choose $0<\theta<1$ such that $\theta f(Z_I)=T_j(Z_I)$. Then $T_j-\theta f$ has alternating strict signs at the $j+1$ Chebyshev extrema, hence $j$ distinct roots in $(-1,1)$ and a further root at $Z_I$, impossible for degree at most $j$. Zero polynomials and $j=0$ are immediate. For vectors project onto the fixed unit direction of their value at zero and apply the scalar result.
+
+**theorem 146.2 (Even-copy physical positive lower bound).** For even $N\ge2$, every common physical decoder satisfies
+
+$$
+\varepsilon_J(\mathcal D)\ge\frac{y^{4N}}{64C_{3N/2}^2}>0.
+$$
+
+Proof. Write $\varepsilon=\varepsilon_J(\mathcal D)$ and reduce/average, which keeps both errors at most $d_N(m)+\varepsilon$. With $F,D,S$ as in §145, the two dual defects now sum to at most $2\varepsilon$. For unit $w\in\ker D$, the defect of $F$ bounds $\langle w,|F|w\rangle$ by $2\varepsilon$. As a difference of density operators, $\|F\|_{\rm op}\le1$, so $F^2\le|F|$ and $\|Fw\|\le\sqrt{2\varepsilon}$. The explicit kernel in §145 therefore obeys $\sup_I\|G(p)\|\le\sqrt{2\varepsilon}\le2\sqrt\varepsilon$. Its degree is at most $3N/2$, so Lemma 146.1 gives $\|G(0)\|\le2C_{3N/2}\sqrt\varepsilon$.
+
+Let $E_0=\|(W_{E,0}(0)-T_{E,0}(0))e_1^N\|=\|G(0)\|$. The target diagonal there is zero and the opposite corner is $y^N$. Positivity and trace at most one give $0\le W_{NN}(0)\le E_0$ and $|W_{0N}(0)|\le\sqrt{E_0}$. Thus $y^N\le E_0+\sqrt{E_0}$ and $E_0\ge y^{2N}/4$: for $E_0\le1$ use $E_0+\sqrt{E_0}\le2\sqrt{E_0}$, and for $E_0>1$ the claim is immediate. Combining these bounds proves the stated constant. This is the even Chebyshev proof with degree $3N/2$ in the physical tensor norm.
+
+**theorem 146.3 (Odd-copy physical positive lower bound).** For odd $N\ge3$, take the endpoint matrices $E,O,g$ of §145 and put
+
+$$
+M_0=1+\|E\|_1+\|O\|_1
+=1+|g|(\sqrt{1+12y^4}+2y^2),\qquad
+\lambda=\frac{|g|}{2}(\sqrt{1+12y^4}-1)>0.
+$$
+
+Then every common physical decoder satisfies
+
+$$
+\varepsilon_J(\mathcal D)\ge
+\min\left\{\frac{\lambda}{16\sqrt2 C_N},
+\frac{\lambda^2}{8\sqrt2(8C_{2N}+2M_0C_N)}\right\}^{\!2}>0.
+$$
+
+Proof. Again reduce and average using the original $\varepsilon$. At each physical $p$, square invertibility from §145 makes $S^2=I$. Put $P_\pm=(I\pm S)/2$. The defect inequality gives
+
+$$
+\operatorname{Tr}(P_-F_+)+\operatorname{Tr}(P_+F_-)\le\varepsilon,
+\qquad \|P_+FP_-\|_1\le\sqrt{2\varepsilon}.
+$$
+
+For the second inequality apply Hilbert--Schmidt Cauchy--Schwarz separately to the two positive parts, then scalar Cauchy--Schwarz to add them, using $\operatorname{Tr}|F|\le2$. In sign coordinates $\|[S,F]\|_1=4\|P_+FP_-\|_1$; in parity coordinates it is twice $\sum_L\|X_LU_L-U_LY_L\|_1$. Consequently
+
+$$
+\sum_L\|X_L-U_LY_LU_L^{\mathsf T}\|_1\le2\sqrt{2\varepsilon},\quad
+\sum_L|h_L(p)|\le2\sqrt{2\varepsilon},\quad
+|h_2(p)|\le4\sqrt{2\varepsilon}.
+$$
+
+The last estimate uses $\|X_L\|_{\rm op},\|Y_L\|_{\rm op}\le1$ at physical $p$ and trace duality applied to $(X-UYU^{\mathsf T})(X+UYU^{\mathsf T})$. Lemma 146.1 at degrees $N,2N$ gives, with endpoint signs $\sigma_L=\operatorname{sign}h_L(0)$ fixed independently of $p$,
+
+$$
+S_0:=\sum_L|h_L(0)|\le2\sqrt{2\varepsilon}C_N,\qquad
+H_2:=|h_2(0)|\le4\sqrt{2\varepsilon}C_{2N}.
+$$
+
+For the first application use the single polynomial $\sum_L\sigma_Lh_L$, avoiding any factor for the number of spins. This is the odd Chebyshev extrapolation; only these scalar polynomials are extrapolated.
+
+At zero set $t_L=(\operatorname{Tr}X_L+\operatorname{Tr}Y_L)/2$. The endpoint trace sums in §145 give $\sum t_L=\sum\beta_L=0$. Positivity implies $t_L\ge\beta_L-|h_L(0)|/2$, hence also $t_L\le\beta_L+S_0/2$. In block $L_0$ the parity state forced to be zero in the exact proof now has trace at most $S_0$. If $g>0$, $\lambda_{\max}(X)\ge\lambda$ and $\lambda_{\max}(Y)\le S_0$. If $g<0$, $\lambda_{\min}(X)\le-\lambda+S_0$ and $Y\ge0$. Thus the relevant ordered eigenvalues differ by at least $\lambda-S_0$ in either sign case.
+
+For two $2\times2$ Hermitian matrices with traces $u,v$ and squared traces $r,s$, their eigenvalues are $(u\pm\sqrt{2r-u^2})/2$ and $(v\pm\sqrt{2s-v^2})/2$. Since $|u-v|\le S_0$, $|r-s|=H_2$ and $|u|+|v|\le M_0$, the inequality $|\sqrt A-\sqrt B|\le\sqrt{|A-B|}$ bounds either ordered eigenvalue discrepancy above by
+
+$$
+\frac{S_0+\sqrt{2H_2+M_0S_0}}2.
+$$
+
+If $\sqrt\varepsilon$ were below both displayed thresholds, then $S_0<\lambda/8$ and $2H_2+M_0S_0<\lambda^2/8$. The positivity lower bound would exceed $7\lambda/8$, while this spectral upper bound would be below $\lambda/2$, a contradiction. This proves the stated bound for the entire physical decoder class.
+
+Both bounds also hold after taking the infimum over physical decoders. For each fixed $N\ge2$ and each stated interval this infimum is strictly positive. No source-error constraint, midpoint assumption, Poisson approximation, or interval width uniform in $N$ enters either proof.
+
+## 147. Complete proof companions, acceptance and outstanding scope
+
+The exact [even quadratic-kernel proof](../next-petz-finite-schur-boundary-20261203/quadratic-kernel-obstruction.txt) has 3,551 bytes, SHA-256 `0672d053a34364672687d2971538a32b6ed0ec68d7acf277fd2ac38caac9f2c3`. The exact [odd spectral proof](../next-petz-finite-schur-boundary-20261203/odd-support-spectral-obstruction.txt) has 9,802 bytes, SHA-256 `867b242f1902db4cab882aa194bab72b3fe3c4614e5b040afb819928766ed884`. The supplied independent [complete derivation and acceptance verdict](../next-petz-all-n-unknown-support-audit-20261203/audit-result.txt) has 21,679 bytes, SHA-256 `aad1f181d6249f725e752383980228d6f7b4ecfa9c934ddf99d3ed1575080d71`. That audit accepts both exact snapshots as ordinary mathematical results on their faithful domains: §§1–2 give the arbitrary-decoder physical reduction, §§3–5 the even and odd cardinality proofs including both determinant signs, §§6–8 both positive quantitative bounds with Chebyshev proofs, and §9 the one-copy witness. Its full proof and verdict are retained without extracting only the favorable conclusion.
+
+The constructions and constants are attributed to those submitted proof notes; independent acceptance is attributed to the supplied audit. These are repo-derived analytic results, with no new literature-priority claim. The ordinary Petz definitions `partialTracePetz`, `petzBlocks` and `partialTracePetz_joint` in `D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean` were read at exact main commit `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`; they supply the faithful block convention, not a new formal verification of these results. Existing compound-matrix algebra is background; the ordered-minor argument needed here is proved above. The [input manifest](../next-petz-all-n-unknown-support-publication-draft-20261203/input-manifest.json) and [source/claim/byte handoff](../next-petz-all-n-unknown-support-publication-draft-20261203/source-claim-byte.json) preserve immutable identities and exact claim spans. No fresh worker, model-family diversity, Pro review, native intake, Lean/kernel acceptance, frozen coverage or official formal acceptance is asserted by this source delivery.
+
+The known-support inclusive criterion of #250 and its true finite pair floors remain valid. A decoder chosen separately at each known support is distinct from the single unknown-support decoder quantified here. Sharp attainable support cardinalities, sharp interval-excess constants and rates as $N$ or interval width varies remain open. No singular-limit uniformity or exact optimal leading source coefficient is established. The unrestricted ordinary Petz finite-loss conjecture $C(2)=6$ remains open as in open 139.2. Historical unresolved remarks in the immutable proof notes and predecessor remain at their original bytes; this append advances precisely the all-$N\ge2$ recovered unknown-support obstruction stated here.
+
+## 追加锚（本行以下为增补区）

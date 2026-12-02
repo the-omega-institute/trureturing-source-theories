@@ -1,0 +1,526 @@
+Independent audit of the frozen all-N physical Petz unknown-support result
+3 December 2026
+
+VERDICT: ACCEPT both frozen snapshots as ordinary mathematical results,
+with their stated faithful-domain and positive-width interval assumptions.
+I found no genuine gap in the physical reduction, coverage of nonmidpoint
+centers, cardinality arguments, or the two quantitative lower bounds.
+The independent derivation follows. This is an analytic proof audit,
+not a new Lean compilation or an official formal-verification receipt.
+It makes no original C(2)=6 claim and no literature-priority claim.
+
+The precise conclusion is the following. Fix 0<q<1 and N, with the
+actual physical family and common decoder specified below. A single
+decoder can attain both recovered pair floors at at most 3N/2 distinct
+faithful supports when N is even and at most 2N when N>=3 is odd.
+These are upper bounds, with no matching construction asserted. At
+N=1 one decoder attains every recovered pair floor. For every N>=2
+and every positive-width closed interval of faithful supports, every
+common decoder has a strictly positive maximal recovered excess; the
+explicit bounds in the two snapshots are valid. The source error is
+unrestricted throughout the obstruction.
+
+1. Exact physical reduction, including the conditional experiment.
+
+Put a=-log q, c=exp(-2a/N), alpha=sqrt(1-c^2), y=alpha/2,
+and b=1-2m/N-1/N^2. Use only actual supports m>0 with |b|<1.
+Thus 0<c<1 and 0<y<1/2, even at small N whenever the indicated
+faithful support range is used.
+
+The source has the two flag blocks (I+bX)/4. For the first reference
+the blocks are (I+alpha Z)/4 and (I-alpha Z)/4; the second reference
+swaps them. Their retained reference is I/2. If T is one of these
+reference blocks and rho_b=(I+bX)/2, ordinary Petz gives the block
+2 sqrt(T) rho_b sqrt(T). Direct multiplication of the diagonal square
+roots gives (I+cbX +/- alpha Z)/4. This also agrees with the pinned
+partialTracePetz_joint and petzBlocks definitions cited below.
+
+Conjugate the second flag by X. This common unitary fixes the source
+and turns each label into a qubit tensored with an independent fair
+flag. Discarding and reattaching this flag are common channels fixing
+all targets. A fixed Hadamard change of qubit basis gives the actual
+single-copy targets
+
+ P=(I+bZ)/2,
+ H_+(p)=[[1-p,y],[y,p]],  H_-(p)=Z H_+(p) Z,
+ p=(1-cb)/2,  dp/dm=c/N>0.
+
+Their N-copy targets are literal tensor powers. In particular
+det H_+=c^2(1-b^2)/4>0. The qubit faithful region has
+(1-c)/2<p<(1+c)/2; the allowed physical m may restrict this further.
+All intervals below lie in the allowed physical region.
+
+Before recovery, the retained recovered states for the two signs
+are identical. They are diagonal product states with ordered-string
+probabilities p^k(1-p)^(N-k). Conditional on k ones, every string
+has probability 1/binom(N,k), independent of p and the sign. The
+source retained states have the same conditional law, with parameter
+(1-b)/2 in place of p. Counting strings and preparing a uniform
+string conditional on the count are common exact channels, independent
+of m. Thus the retained experiment is exactly the two binomial laws,
+not a Poisson approximation or a parameter-dependent statistic.
+
+For an arbitrary quantum decoder D, restricting it to the diagonal
+retained states gives rows
+ A_k=D[(1/binom(N,k)) sum_{|s|=k} |s><s|].
+Each row is positive of trace one and independent of m. Conversely
+any such rows give a count measurement followed by preparation.
+This proves exact sufficiency for arbitrary physical decoders, not
+just a chosen classical subclass.
+
+2. Common spin reduction and all possible centers.
+
+For L=0,...,floor(N/2), put n_L=N-2L and
+m_L=binom(N,L)-binom(N,L-1), with binom(N,-1)=0.
+The common Schur transform, recording L and tracing multiplicity,
+sends the target H^tensor N to
+
+ T_L(H)=m_L (det H)^L Sym^(n_L)(H).
+
+The inverse channel attaches I_(m_L)/m_L and undoes the Schur
+transform. It recovers all the tensor-power targets exactly and
+preserves the trace norm of every Hermitian block array. Consequently
+compression contracts arbitrary decoder errors and preserves the
+pair distance exactly. This suffices for a converse against all
+physical decoders.
+
+Write J_L=diag((-1)^j) in the ordered normalized weight basis of
+Sym^(n_L). The actual Z^tensor N is (-1)^L J_L in this block;
+its scalar sign cancels under conjugation. Conjugation by J fixes
+the source and swaps the two recovered targets. Average the same
+rows with this conjugation and then with their entrywise conjugates.
+These operations cannot increase the maximum of the two recovered
+errors at any p. The latter operation is valid preparation of
+conjugate positive rows; it does not require conjugation to be a
+quantum channel on arbitrary output inputs.
+
+Hence it suffices for every claimed converse and lower bound to use
+real positive trace-one block rows commuting with parity, with
+
+ W(p)=sum_{k=0}^N binom(N,k)p^k(1-p)^(N-k) A_k.
+
+These same rows work across the whole support set under discussion.
+Every entry of W and T_L(H_+(p)) is a real polynomial of degree at
+most N: the spin factor has degree 2L and the symmetric power has
+degree n_L. In particular W(0)=A_0 is a positive trace-one array.
+This is an algebraic endpoint evaluation, not a faithful physical
+state assertion about H_+(0).
+
+Let T=T(H_+), T'=T(H_-), D=T-T', and d=||D||_1/2. For any
+center W whose two recovered errors are at most d, put F=T-W
+and S=sign D, with sign zero on the kernel. The nonnegative dual
+defects of F and D-F add up to
+
+ ||F||_1+||D-F||_1-Tr(SD) <= 0.
+
+Both defects therefore vanish. For a Hermitian F=F_+-F_-, its
+defect is
+
+ Tr[(I-S)F_+]+Tr[(I+S)F_-].
+
+Vanishing forces F_+ and F_- onto the +1 and -1 eigenspaces of S.
+Thus F commutes with S and vanishes on ker D. This conclusion is
+about all pair-floor centers; it does not require the midpoint.
+After averaging, the pair floor remains a lower bound by the
+triangle inequality, so exact attainment by any original decoder
+still implies exact attainment by the averaged rows at that p.
+
+For completeness, in a block write
+
+ T_L=[[E_L,B_L],[B_L^t,O_L]],  W_L=diag(W_E,L,W_O,L),
+ X_L=W_E,L-E_L,  Y_L=W_O,L-O_L.
+
+If B_L has full column rank and B_L=U_L G_L is its polar
+decomposition, exact saturation requires
+
+ X_L=U_L Y_L U_L^t,  -G_L<=Y_L<=G_L,
+ sum_L Tr Y_L=0,
+
+and X_L vanishes on the unused even directions. Together with
+positivity of W these conditions are also sufficient: on the
+positive and negative sign sectors F is G_L-Y_L and -G_L-Y_L.
+This independently recovers the full parity-invariant face used
+upstream, including its nonmidpoint centers.
+
+3. Even N: the explicit kernel and its exact degree.
+
+Let N=2ell. All symmetric products here are the orthogonal
+symmetrizations of tensor products, with the induced tensor norm.
+In the highest spin block define
+
+ v(p)=(p e_0^2-(1-p)e_1^2)^ell.
+
+Its coordinates have degree at most ell; it is in the even sector,
+and v(0)=(-1)^ell e_1^N has norm one. Set x=1-p,z=p and
+delta=xz-y^2. A direct multiplication on Sym^2 gives
+
+ Sym^2(H_+)(z e_0^2-x e_1^2)
+ =delta(x e_0^2-z e_1^2)
+ =Sym^2(H_-)(z e_0^2-x e_1^2).
+
+The mixed term cancels for each sign. Multiplicativity on symmetric
+products gives
+
+ Sym^N(H_+)v=Sym^N(H_-)v
+ =delta^ell(x e_0^2-z e_1^2)^ell.
+
+Thus v is in the exact pair-difference kernel. Each exact support
+forces the vector polynomial
+
+ G(p)=W_E(p)v(p)-delta^ell(x e_0^2-z e_1^2)^ell
+
+to vanish. Its degree is at most N+ell=3ell; the second expression
+has the same degree bound 2ell+ell.
+
+At p=0, the highest spin target has
+<e_N,T e_N>=0 and T e_N=y^N e_0. If G(0)=0, positivity of
+W_E(0) with its forced zero e_N diagonal implies W_E(0)e_N=0,
+contradicting its required e_0 component y^N. Hence G has a
+nonzero scalar component of degree at most 3ell. It cannot vanish
+at more than 3ell distinct p. Injectivity of p(m) proves the
+same cap for support values.
+
+The norm estimate used in the robust bound also has the correct
+normalization. Every symmetrized monomial e_0^(N-2j)e_1^(2j)
+has norm at most one, so for 0<=p<=1,
+
+ ||v(p)|| <= sum_j binom(ell,j) z^(ell-j)x^j=1.
+
+4. Odd N: ordered strict positivity and the polynomial identities.
+
+At a faithful p, H=H_+(p) is real positive definite with a
+positive off-diagonal. Its eigenvalues are distinct and positive,
+and log H=aI+bH with
+b=(log lambda_+-log lambda_-)/(lambda_+-lambda_-)>0.
+Therefore K=log H has a positive off-diagonal.
+
+The infinitesimal symmetric-power generator Q on normalized
+weights has adjacent entries
+Q_(j+1,j)=K_01 sqrt((j+1)(n-j))>0 and their transposes,
+with all other off-diagonal entries zero. Moreover Sym^n(H)=exp Q.
+In the increasing-subset basis, the infinitesimal k-th exterior
+power moves an occupied index one step into an unoccupied adjacent
+position. It causes no reordering and hence has positive sign.
+The graph of such moves is connected. After adding a scalar
+diagonal, this generator is entrywise nonnegative; between every
+two vertices some power has a positive entry. Its exponential is
+strictly positive, including the one-vertex cases.
+
+The exterior power of exp Q is the exponential of this generator.
+Its entries are precisely the ordered minors of exp Q. Thus all
+ordered minors of Sym^n(H) are strictly positive. Multiplication
+by m_L(det H)^L>0 preserves their signs. For odd N every n_L
+is odd, so the even and odd sectors have equal size, and selecting
+all even rows and odd columns gives det B_L>0. In particular the
+polar factor U_L is square orthogonal and S is an involution on
+the full spin sum. This verifies the needed square invertibility
+without assuming any minor of H_+(0) has a positive sign.
+
+At any exactly attained support, the face condition from paragraph 2
+implies X_L=U_L Y_L U_L^t. Consequently
+
+ h_L(p)=Tr X_L-Tr Y_L=0 for every L,
+ h_2(p)=Tr X_(L0)^2-Tr Y_(L0)^2=0,
+ L0=(N-3)/2.
+
+Their degrees are at most N and 2N, respectively. More than 2N
+distinct exact supports make all these polynomials identically
+zero. Only these scalar polynomial identities are evaluated at
+p=0. No polar factor, sign, or physical-state property is being
+continued to this indefinite endpoint.
+
+5. Odd endpoint trace sums, including both determinant signs.
+
+Put H=H_+(0)=[[1,y],[y,0]]. For each endpoint block define
+s_L=Tr(E_L+O_L) and a_L=Tr(E_L-O_L). The Schur identity is a
+polynomial operator identity, so it also holds for this indefinite
+H. In particular
+
+ sum_L s_L=(Tr H)^N=1.
+
+By representation multiplicativity,
+
+ a_L=m_L(-y^2)^L Tr Sym^(n_L)(ZH).
+
+The two eigenvalues of ZH are
+(1+sqrt(1-4y^2))/2 and (1-sqrt(1-4y^2))/2.
+They are both strictly positive. ZH itself need not be Hermitian;
+only its eigenvalues are used. The trace of each of its symmetric
+powers is the positive sum of the corresponding eigenvalue
+monomials. Hence sign(a_L)=(-1)^L. Crucially, Z^tensor N acts
+as (-1)^L J_L in block L. Therefore
+
+ sum_L |a_L|=sum_L (-1)^L a_L
+ =Tr[Z^tensor N H^tensor N]=(Tr ZH)^N=1.
+
+This checks the potentially delicate det(Z)^L sign explicitly.
+
+The continued identities give t_L=Tr X_L=Tr Y_L. Positivity of
+W(0) implies
+
+ t_L>=b_L:=max(-Tr E_L,-Tr O_L)=(-s_L+|a_L|)/2.
+
+Both sums are zero: sum b_L=0 by the two trace sums, and sum
+t_L=0 by trace normalization of W(0) and T(0). Every block
+must therefore attain its own lower bound t_L=b_L.
+
+At L0, n_L0=3, and in weights (0,2) and (1,3), direct tensor
+counting gives
+
+ E=g[[1,sqrt(3)y^2],[sqrt(3)y^2,0]],
+ O=g[[2y^2,0],[0,0]],
+ g=m_L0(-y^2)^L0 != 0.
+
+The matrix E is indefinite, with determinant -3g^2 y^4.
+Since 2y^2<1, if g>0 the trace lower bound forces W_O=0.
+Then Y=-O<=0, whereas X>=-E has a strictly positive eigenvalue.
+If g<0 it instead forces W_E=0. Then X=-E has a strictly
+negative eigenvalue, whereas Y>=-O>=0.
+
+But h_L0(0)=h_2(0)=0 force X and Y to have the same two
+eigenvalues: their traces and squared traces determine their
+determinants and hence their characteristic polynomials. Both
+sign cases contradict this. Thus more than 2N exact supports
+are impossible.
+
+The decisive block is symmetric degree n=3, that is spin 3/2
+of dimension four with two 2-by-2 parity corners. It is not a
+literal rank-three matrix assumption; at the endpoint O has rank
+one and E has rank two. This terminology clarification does not
+alter the proof.
+
+6. A common approximate-saturation estimate.
+
+Let epsilon be the maximal excess over d(p) across the two
+recovered labels and a fixed interval. Reduce and average as above;
+then both errors are at most d(p)+epsilon. The two nonnegative
+dual defects from paragraph 2 have sum at most 2epsilon.
+
+For a unit w in ker D, this implies
+<w,|F|w><=2epsilon. Since F is a difference of density operators,
+||F||_op<=1, hence F^2<=|F| and
+
+ ||F w||<=sqrt(2epsilon).
+
+For odd N, S^2=I. Write P_+=(I+S)/2 and P_-=(I-S)/2.
+The defect of F is twice
+
+ l=Tr(P_- F_+)+Tr(P_+ F_-),
+
+so l<=epsilon. Applying Hilbert--Schmidt Cauchy--Schwarz to
+P_+ F_+ P_- and P_+ F_- P_-, and then scalar Cauchy--Schwarz,
+gives
+
+ ||P_+ F P_-||_1<=sqrt(Tr|F| l)<=sqrt(2epsilon).
+
+In sign coordinates ||[S,F]||_1=4||P_+ F P_-||_1.
+In parity coordinates the same commutator has the two off-diagonal
+corners X_L U_L-U_L Y_L and their signed transposes. Consequently
+
+ sum_L ||X_L-U_L Y_L U_L^t||_1<=2sqrt(2epsilon).
+
+Thus sum_L |h_L(p)|<=2sqrt(2epsilon). At L0, X and Y are
+differences of positive compressions of trace-one states, so their
+operator norms are at most one. Trace duality applied to
+(X-UYU^t)(X+UYU^t) yields
+
+ |h_2(p)|<=4sqrt(2epsilon).
+
+No assumption on the source error enters any estimate.
+
+7. Chebyshev extrapolation and the even quantitative bound.
+
+Let I=[p_-,p_+] be a positive-width closed faithful physical
+interval, Z_I=(p_-+p_+)/(p_+-p_-)>1, and C_j=T_j(Z_I)>0.
+For a real polynomial f of degree at most j,
+
+ |f(0)|<=C_j sup_I |f|.
+
+To verify this, map I to [-1,1] and reflect its exterior point
+to Z_I. If a polynomial of supremum at most one exceeded
+T_j(Z_I), choose 0<c<1 making c f(Z_I)=T_j(Z_I), with the
+sign adjusted first. The polynomial T_j-cf has alternating
+strict signs at the j+1 Chebyshev extrema, hence j roots inside
+the interval and a further root at Z_I, a contradiction.
+Projection onto the fixed direction of a vector polynomial's
+endpoint value gives the same bound for its endpoint norm.
+
+For the even kernel in paragraph 3, paragraph 6 implies
+||G(p)||<=sqrt(2epsilon)||v(p)||<=2sqrt(epsilon).
+Write E0=||(W_E(0)-T_E(0))e_N||. Positivity and trace at
+most one imply
+
+ 0<=W_NN<=E0,  |W_0N|<=sqrt(E0).
+
+The target corner is T_0N=y^N. Therefore
+y^N<=E0+sqrt(E0), which implies E0>=y^(2N)/4.
+For E0<=1 use E0+sqrt(E0)<=2sqrt(E0); for E0>1 the
+conclusion is immediate since 0<y<1/2.
+As v(0) is a unit multiple of e_N, ||G(0)||=E0.
+Extrapolation at degree 3N/2 now gives exactly
+
+ epsilon >= y^(4N)/(64 C_(3N/2)^2) > 0.
+
+This proves the frozen even constant, including its exponent and
+degree. The intermediate sqrt(2epsilon) estimate actually allows
+a modest constant improvement, which the snapshot does not need.
+
+8. Odd quantitative endpoint stability and constants.
+
+For the endpoint E,O,g in paragraph 5, set
+
+ M0=1+||E||_1+||O||_1,
+ lambda=|g|(sqrt(1+12y^4)-1)/2 > 0.
+
+This lambda equals -lambda_min(E) when g>0 and
+-lambda_min(-E) when g<0, exactly as in the snapshot.
+An optional explicit formula is
+M0=1+|g|(sqrt(1+12y^4)+2y^2).
+
+Put S0=sum_L |h_L(0)| and H2=|h_2(0)|. For the first
+Chebyshev application choose the single polynomial sum_L sigma_L
+h_L with sigma_L the endpoint signs, fixed independently of p.
+Paragraphs 6--7 give
+
+ S0<=2sqrt(2epsilon) C_N,
+ H2<=4sqrt(2epsilon) C_(2N).
+
+At the endpoint let t_L=(Tr X_L+Tr Y_L)/2. Trace normalization
+still gives sum t_L=0, and positivity gives
+t_L>=b_L-|h_L(0)|/2. Since sum b_L=0, it also gives
+t_L<=b_L+S0/2. Thus the parity corner that had zero trace in
+the exact argument now has trace at most S0.
+
+If g>0, X has a largest eigenvalue at least lambda, whereas
+the largest eigenvalue of Y=W_O-O is at most S0.
+If g<0, the smallest eigenvalue of X=W_E-E is at most
+-lambda+S0, whereas Y>=-O>=0. The corresponding ordered
+extreme eigenvalues of X,Y differ by at least lambda-S0.
+
+For any two 2-by-2 Hermitian matrices with traces u,v and squared
+traces r,s, their ordered eigenvalues are
+(u +/- sqrt(2r-u^2))/2 and (v +/- sqrt(2s-v^2))/2.
+Using |sqrt(A)-sqrt(B)|<=sqrt(|A-B|), the relevant eigenvalue
+discrepancy here is at most
+
+ [S0+sqrt(2H2+M0 S0)]/2.
+
+Indeed |u|+|v|<=Tr(W_E+W_O)+||E||_1+||O||_1<=M0,
+so |u^2-v^2|<=M0 S0. This establishes the endpoint stability
+estimate without continuing the polar factor outside the faithful
+region.
+
+Write r0=sqrt(epsilon). If r0 is smaller than both
+
+ lambda/(16sqrt(2) C_N),
+ lambda^2/[8sqrt(2)(8 C_(2N)+2 M0 C_N)],
+
+then S0<lambda/8 and 2H2+M0 S0<lambda^2/8.
+The eigenvalue discrepancy is then greater than 7lambda/8 by
+the endpoint positivity argument and less than lambda/2 by the
+quadratic formula, a contradiction. Therefore exactly the frozen
+bound follows:
+
+ epsilon >= min{
+   lambda/(16sqrt(2) C_N),
+   lambda^2/[8sqrt(2)(8 C_(2N)+2 M0 C_N)]
+ }^2 > 0.
+
+The constants are conservative. Neither quantitative proof claims
+a sharp rate as N or the interval width varies. Both retain the
+actual physical full trace-norm recovered error.
+
+9. N=1, scope, and independent checks.
+
+At N=1, the common count rows A_0=|e_0><e_0| and
+A_1=|e_1><e_1| give W(p)=diag(1-p,p). The difference from
+either H sign has only the off-diagonal +/- y and trace norm
+2y. Since ||H_+-H_-||_1/2=2y, this one decoder attains
+every faithful recovered pair floor. In particular the n=3
+argument is not being applied at N=1.
+
+For N>=2 the strictly positive bounds apply to every original
+common decoder by the common contraction and averaging argument.
+They immediately imply the interval obstruction. Alternatively,
+the finite product of positive trace-one row sets is compact, and
+the maximal excess on a compact interval is continuous, so the
+optimal excess is attained and cannot be zero. Neither conclusion
+requires a source-error constraint, a midpoint hypothesis, nor a
+uniform-in-N interval width.
+
+Ancillary exact rational checks, performed with a small inline
+Python calculation, agreed with the derivation: 997 ordered spin
+minors for n=1,3,5 at p=1/3,y=1/5 were strictly positive;
+the explicit even kernel identity held for N=2,4,6,8,10 at
+p=0,1/3,2/5; and both endpoint trace sums held for
+N=1,3,5,7,9,11 at y=1/5. Rational matrices diagonally similar
+by positive diagonal scalings to the normalized spin matrices
+were used, preserving all minor signs and traces. These finite
+checks are ancillary; the general proofs are paragraphs 1--8.
+
+10. Exact input identities and attribution.
+
+The two constructions and the stated constants are those of the
+frozen submitted snapshots. The derivation and checks above are
+this audit's independent verification, not an originality claim.
+
+Repository reads used only the requested commit
+a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388 in the existing main
+checkout. Local prior research supplied the physical construction,
+Schur reduction and earlier even arguments. No remote source was
+queried. SHA-256 values below are byte hashes.
+
+Frozen reviewed-odd.txt, 9802 bytes:
+867b242f1902db4cab882aa194bab72b3fe3c4614e5b040afb819928766ed884
+
+Frozen reviewed-even.txt, 3551 bytes:
+0672d053a34364672687d2971538a32b6ed0ec68d7acf277fd2ac38caac9f2c3
+
+Local prior research, relative to the parent research directory:
+
+next-petz-finite-schur-boundary-20261203/proof.txt, 8701 bytes:
+d127aa14dea2446ed37981244ef5549669b3fb1cd6a7c65d0d54fea5003c84e2
+
+next-petz-finite-schur-boundary-20261203/parity-face.txt, 6771 bytes:
+b7a6280468f13c1904d726f045d18bf6dd70139f61258749691d8edaf5a9a565
+
+next-petz-finite-schur-boundary-20261203/unknown-support-polynomial-obstruction.txt,
+6459 bytes:
+868d02c411bf407c4731f6692edebf6185ab0eeeb76b8c0a49e963eb88de34c3
+
+next-petz-finite-schur-boundary-20261203/unknown-support-quantitative-obstruction.txt,
+3090 bytes:
+9a0cff564a39600594fcb95637616e2de29c479ae9cbe42c37c1fac0f2ce2945
+
+next-petz-physical-floor-and-degree-transfer-audit-20261203/proof.txt,
+37787 bytes; the physical construction in paragraph 2 was used:
+e492131331ac664a42684fd6d251718f0bb844cf3d959cbb8b76cd5ff326e5a6
+
+Pinned repository files:
+
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean, 10370 bytes,
+git blob d1f3e8d2e309557e6ddf87588d8c2799a372f423,
+SHA-256 e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9.
+The partialTracePetz, petzBlocks, partialTracePetz_joint definitions
+and statement agree with the ordinary Petz block formula above.
+
+D5/S3/Quantum/Recovery/ReferencePetzChannel.lean, 9848 bytes,
+git blob ecee47df105cf30d9562b0b122e6e203397e3f37,
+SHA-256 4234b51641421985a60effc013cafe40496303efac95fa43476be24a37d100aa.
+This is background for the completed physical Petz-channel convention;
+the faithful block calculation here does not require a singular
+completion or a new invocation of that theorem.
+
+D5/S3/Quantum/Schatten/CompoundMatrices.lean, 41216 bytes,
+git blob 93c79f2bd378132e971d01ba74ff8ba141bb4b2b,
+SHA-256 4230a8981cc7b56ad9073e2e599c1a3124a54442f0199ab8deec8a6cfd136145.
+Existing compound-matrix algebra is relevant background; the
+Jacobi-generator ordered-sign argument was supplied independently
+in paragraph 4. Reading this source is not a compiled verification
+of that new strict-positivity claim.
+
+Execution scope: one agent, no workers, no builds, no extra tree,
+no repository writes, and no remote writes. The only authored file
+is this audit-result.txt in the authorized research directory.
+No temporary computation files were created and no worktree needs
+cleanup; the frozen inputs and this delivered proof are retained.

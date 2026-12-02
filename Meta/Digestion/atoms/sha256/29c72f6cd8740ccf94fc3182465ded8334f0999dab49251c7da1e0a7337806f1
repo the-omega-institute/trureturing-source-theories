@@ -1,0 +1,15 @@
+## 144. Unknown-support physical experiment and the one-copy boundary
+
+This batch follows §143 at exact Theory dev commit `dfddc95a854ba8c743b7511ba319d58bf58fefc8`, the merge of [Theory #250](https://github.com/the-omega-institute/trureturing-source-theories/pull/250). The predecessor manuscript has Git blob `d166b78324b636a0e6522e1f62352e72bf444bef`, 60,694 bytes and SHA-256 `4137b0c929caf453b789365708a1dac72bbfb036b92797af6c9d4b845e99da3a`. Every earlier byte and claim is retained. In particular Theorem 141.1 includes equality for each fixed known support, with a decoder allowed to depend on that support; Theorem 142.1 retains its compact known-base scope. Here one decoder must work for several unknown supports at fixed known $q,N$. The new obstruction places no restriction on its source error.
+
+Fix $0<q<1$ and an integer $N\ge1$. Put
+
+$$
+a=-\log q,\qquad c=e^{-2a/N},\qquad
+\alpha=\sqrt{1-c^2},\qquad y=\alpha/2\in(0,1/2),\qquad
+b(m)=1-\frac{2m}{N}-\frac1{N^2},\qquad
+p(m)=\frac{1-cb(m)}2.
+$$
+
+A faithful support means $m>0$ and $|b(m)|<1$. Thus $p'(m)=c/N>0$, and its allowed image is contained in $((1-c)/2,(1+c)/2)$. Each interval below is a positive-width closed interval of these actual supports, or its image under $p$.
+

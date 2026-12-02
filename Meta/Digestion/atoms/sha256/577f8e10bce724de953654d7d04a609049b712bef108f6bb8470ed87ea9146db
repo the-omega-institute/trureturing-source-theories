@@ -1,0 +1,10 @@
+**theorem 146.2 (Even-copy physical positive lower bound).** For even $N\ge2$, every common physical decoder satisfies
+
+$$
+\varepsilon_J(\mathcal D)\ge\frac{y^{4N}}{64C_{3N/2}^2}>0.
+$$
+
+Proof. Write $\varepsilon=\varepsilon_J(\mathcal D)$ and reduce/average, which keeps both errors at most $d_N(m)+\varepsilon$. With $F,D,S$ as in §145, the two dual defects now sum to at most $2\varepsilon$. For unit $w\in\ker D$, the defect of $F$ bounds $\langle w,|F|w\rangle$ by $2\varepsilon$. As a difference of density operators, $\|F\|_{\rm op}\le1$, so $F^2\le|F|$ and $\|Fw\|\le\sqrt{2\varepsilon}$. The explicit kernel in §145 therefore obeys $\sup_I\|G(p)\|\le\sqrt{2\varepsilon}\le2\sqrt\varepsilon$. Its degree is at most $3N/2$, so Lemma 146.1 gives $\|G(0)\|\le2C_{3N/2}\sqrt\varepsilon$.
+
+Let $E_0=\|(W_{E,0}(0)-T_{E,0}(0))e_1^N\|=\|G(0)\|$. The target diagonal there is zero and the opposite corner is $y^N$. Positivity and trace at most one give $0\le W_{NN}(0)\le E_0$ and $|W_{0N}(0)|\le\sqrt{E_0}$. Thus $y^N\le E_0+\sqrt{E_0}$ and $E_0\ge y^{2N}/4$: for $E_0\le1$ use $E_0+\sqrt{E_0}\le2\sqrt{E_0}$, and for $E_0>1$ the claim is immediate. Combining these bounds proves the stated constant. This is the even Chebyshev proof with degree $3N/2$ in the physical tensor norm.
+

@@ -1,0 +1,4 @@
+**lemma 146.1 (Exterior Chebyshev extrapolation).** Every real polynomial $f$ of degree at most $j$ satisfies $|f(0)|\le C_j\sup_I|f|$. The same inequality holds for the Euclidean norm of a real vector polynomial.
+
+Proof. Affinely map $I$ to $[-1,1]$ and reflect its exterior point to $Z_I$. For $j\ge1$, normalize the supremum to one. If the endpoint value exceeded $T_j(Z_I)$ in modulus, adjust its sign and choose $0<\theta<1$ such that $\theta f(Z_I)=T_j(Z_I)$. Then $T_j-\theta f$ has alternating strict signs at the $j+1$ Chebyshev extrema, hence $j$ distinct roots in $(-1,1)$ and a further root at $Z_I$, impossible for degree at most $j$. Zero polynomials and $j=0$ are immediate. For vectors project onto the fixed unit direction of their value at zero and apply the scalar result.
+
