@@ -1,0 +1,28 @@
+## 17. Attribution, preserved inputs, and the open formalization boundary
+
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], is the original source. Its (2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55), and Theorem 3.1 are `literature-attested` inputs for the entropy, energy, signed-Wick structure, coefficient, and one-qubit calculation. The time in §16 is the finite-model local form of v1 (3.53), Conjecture 3.14. Remark 3.15 proposes the general inequality as a sufficient hypothesis and does not prove arbitrary-sign tensorization. Wu retains credit for these definitions, the original conjecture, the candidate time and the one-mode theorem. The compact local argument and its application to exact local time here are `repo-derived`; no exhaustive literature novelty claim is made.
+
+Proof credit for the two frozen inputs belongs to the supplied author task `next-wu-uniform-saturation-crossing-20261203`. Independent checking credit belongs to its supplied `source-recheck` task. That review records `APPROVE`, verifies the three underlying physical proof inputs and their audits, and closes the physical-source obligation left by the preliminary review. Its approval includes the original-frame clarification now made explicit in (16.8)–(16.10). The sharp-time author's original shorthand is preserved in the exact companion; the recheck and this append explain its intended frame without editing it. These are the supplied author/reviewer roles, not a new referee verdict, a verified model-identity claim, or a claim of blind consensus.
+
+The following complete companions are preserved byte for byte:
+
+| Companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Uniform-neighborhood proof][crossing-proof] | 7756 | `4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd` |
+| [Sharp local-time proof][crossing-time] | 3934 | `c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4` |
+| [Independent physical-source recheck][crossing-review] | 11599 | `b837843723da93f694e2b45d414f90dd850c38c4ffa29afe605973dce585d7aa` |
+
+The relative input names in the frozen proofs are historical research-artifact references. The recheck records its direct examination of `local-all-powers-gibbs.txt`, `signed-spin-local-quartic-factorization.txt`, `uniform-near-tracial-all-powers.txt`, their available audits, and `signed-wick-conjugation.txt`; those dependencies are not represented as newly included files. The recheck also records reading the existing Wu v1 HTML with SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`. This editorial staging makes no new retrieval or independent hash claim about that HTML. Its main-repository comparison at `90d8466173547e793adedfead10f9ae2b7375399` supplies normalization context, not formal acceptance of these local results; that comparison is reviewer-reported and was not rerun here.
+
+The editorial worker read Theory `AGENTS.md`, `theory-volume-template`, `codex-theory-ingest`, the append template, and the canonical claim-disposition code at merge `93b23f889cbbf1abd081fb8786daabbef4d114a2`. It assembled the approved statements and proofs sequentially within the user-owned scope, without another agent or an additional research extension. The exact predecessor had 809 lines, 56,347 bytes and SHA-256 `1dbaf28af9f8172c02e7257bfbe20bed5cd729857d1edd7a2bb9533a7f6fb268`; the whole predecessor, including its tail anchor, is an unchanged prefix. The [source and claim pins][crossing-pins] retain these identities. This append adds numbered formalizable statements using the pinned canonical `定理` genre and leaves all existing atom and source records untouched.
+
+The [additive formalization request][crossing-request] gives the two targets for existing Requests #1144, with their exact physical model and hypotheses. A later integrator can use the canonical writer on this volume and inspect the resulting new claim text and write set. Any source or atom identity and any subsequent frozen coverage must come from that actual operation; none is invented here. No ingestion, cover, settlement, compiler run, Lean/kernel acceptance, official acceptance, Git write, remote mutation, or publication has been performed by this research staging. Caller-owned integration and any later publication remain separate from the ordinary mathematical approval recorded in the companion.
+
+Wu's global $q$-Araki-Woods Conjecture 3.14, the all-state inequality outside the stated neighborhoods, and a radius uniform as $n$ grows remain open here. The new local-time theorem covers positive inputs, not arbitrary non-Hermitian inputs. No explicit radius, unbounded-cap uniformity, exponent endpoint $1$, unbounded exponent interval, exact optimal radius coefficient, or dimension-uniform strictness is claimed. The reviewed quartic sphere minimum can decay as $1/n$ for commuting signs. Earlier outstanding records retain their dispositions until a later authorized canonical operation supplies its own evidence.
+
+[crossing-proof]: ../../wu-uniform-saturation-crossing-20261203/author/proof.txt
+[crossing-time]: ../../wu-uniform-saturation-crossing-20261203/author/sharp-local-time.txt
+[crossing-review]: ../../wu-uniform-saturation-crossing-20261203/audit/review.txt
+[crossing-pins]: ../../wu-uniform-saturation-crossing-20261203/source-claim-pins.json
+[crossing-request]: ../../wu-uniform-saturation-crossing-20261203/requests-1144-addendum.txt
+

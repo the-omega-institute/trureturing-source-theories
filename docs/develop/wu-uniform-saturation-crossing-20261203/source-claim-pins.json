@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "purpose": "Research staging of two supplied, independently approved local Wu results; no integration or acceptance receipt.",
+  "theory_repository": "https://github.com/the-omega-institute/trureturing-source-theories",
+  "theory_predecessor": {
+    "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+    "pr": 253,
+    "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+    "git_blob_sha1": "8665de3e118907c3758e00407cbb2f89fa2b483e",
+    "bytes": 56347,
+    "lines": 809,
+    "sha256": "1dbaf28af9f8172c02e7257bfbe20bed5cd729857d1edd7a2bb9533a7f6fb268",
+    "tail_anchor": "## 追加锚（本行以下为增补区）",
+    "read_method": "exact git show; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0; no fetch"
+  },
+  "inputs": [
+    {
+      "supplied_path": "../proof.txt",
+      "final_companion_path": "docs/develop/wu-uniform-saturation-crossing-20261203/author/proof.txt",
+      "bytes": 7756,
+      "lines": 132,
+      "sha256": "4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd",
+      "preservation": "byte-for-byte"
+    },
+    {
+      "supplied_path": "../sharp-local-time.txt",
+      "final_companion_path": "docs/develop/wu-uniform-saturation-crossing-20261203/author/sharp-local-time.txt",
+      "bytes": 3934,
+      "lines": 73,
+      "sha256": "c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4",
+      "preservation": "byte-for-byte"
+    },
+    {
+      "supplied_path": "../source-recheck/review.txt",
+      "final_companion_path": "docs/develop/wu-uniform-saturation-crossing-20261203/audit/review.txt",
+      "bytes": 11599,
+      "lines": 210,
+      "sha256": "b837843723da93f694e2b45d414f90dd850c38c4ffa29afe605973dce585d7aa",
+      "preservation": "byte-for-byte"
+    }
+  ],
+  "guidance_read_at_predecessor": [
+    {
+      "repository_path": "AGENTS.md",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "79ccfcddb460b4be4beb49a3689730bec66de40d",
+      "bytes": 566,
+      "lines": 5,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    },
+    {
+      "repository_path": "README.md",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "a3e3d4ff8c9af75cd356243090a65170fc6d1e58",
+      "bytes": 6880,
+      "lines": 68,
+      "sha256": "6b3c9fd803cfe1701379d2c0d045cce126c9cf85faa4dd506848bca9705d6d5a"
+    },
+    {
+      "repository_path": "skills/theory-volume-template/SKILL.md",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+      "bytes": 11083,
+      "lines": 177,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "repository_path": "skills/theory-volume-template/APPEND.md",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+      "bytes": 2810,
+      "lines": 59,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "repository_path": "skills/codex-theory-ingest/SKILL.md",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "2bdb3e83d420d7cf5468c06617ccf31a9c808aa2",
+      "bytes": 1224,
+      "lines": 14,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    },
+    {
+      "repository_path": "src/TheoryDigestion/Engine/Digestion/DigestionContentDisposition.cs",
+      "commit": "93b23f889cbbf1abd081fb8786daabbef4d114a2",
+      "git_blob_sha1": "7cf9ef13e4363bc41f2d1e9aa16135c3f1b00e93",
+      "bytes": 4028,
+      "lines": 132,
+      "sha256": "fcd4b0232e1043c91b694d42b240f2486999a48c914842ef20184884e5b6ea33"
+    }
+  ],
+  "original_source": {
+    "author": "Jinsong Wu",
+    "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+    "version": "arXiv:2610.33686v1",
+    "url": "https://arxiv.org/abs/2610.33686v1",
+    "use": "Source definitions, coefficient, qubit theorem and candidate sharp time; global Conjecture 3.14 remains open here.",
+    "html_sha256_reported_by_supplied_review": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "editor_retrieved_or_hashed_html": false
+  },
+  "review_reported_main_comparison": {
+    "commit": "90d8466173547e793adedfead10f9ae2b7375399",
+    "scope": [
+      "WuModularEdgeSpectral.lean",
+      "WuConjugateExponentEnergy.lean",
+      "WuAlignedRealPowerOrbit Blueprint"
+    ],
+    "editor_reran_comparison": false,
+    "formal_acceptance_evidence": false
+  },
+  "claims": [
+    {
+      "manuscript_label": "定理 15.1",
+      "classification": "repo-derived",
+      "target": "Fixed finite n, all signs, compact cap and real exponents: strict local physical deficit uniform through saturation changes and cap zero.",
+      "proof_companion": "docs/develop/wu-uniform-saturation-crossing-20261203/author/proof.txt",
+      "audit_companion": "docs/develop/wu-uniform-saturation-crossing-20261203/audit/review.txt"
+    },
+    {
+      "manuscript_label": "定理 16.1",
+      "classification": "repo-derived",
+      "target": "Exact local positive-input (s,r) time at maximum actual bias, strict at and above threshold, actual faithful signed witnesses below.",
+      "proof_companion": "docs/develop/wu-uniform-saturation-crossing-20261203/author/sharp-local-time.txt",
+      "audit_companion": "docs/develop/wu-uniform-saturation-crossing-20261203/audit/review.txt"
+    }
+  ],
+  "attribution": {
+    "proof": "Supplied author task next-wu-uniform-saturation-crossing-20261203",
+    "independent_review": "Supplied source-recheck task; APPROVE as recorded in exact audit companion",
+    "editor": "Sequential publication packaging only; no additional independent adjudication or model identity claim"
+  },
+  "request": {
+    "repository": "the-omega-institute/Requests",
+    "issue": 1144,
+    "action_prepared": "Additive formalization comment; preserve original open target",
+    "posted": false
+  },
+  "preservation": {
+    "predecessor_bytes": "unchanged prefix; append starts after existing tail anchor",
+    "existing_numbering": "unchanged; new sections 15-17",
+    "existing_authorship_and_licenses": "unchanged; supplied inputs copied without edits; no new license assertion",
+    "source_and_atom_ids": "not invented; future canonical writer owns identities",
+    "earlier_ledger_dispositions": "untouched"
+  },
+  "open_boundaries": [
+    "Global q-Araki-Woods Conjecture 3.14",
+    "All-state inequality outside the stated neighborhoods",
+    "Dimension-uniform radius",
+    "Arbitrary non-Hermitian input norm inequality",
+    "Explicit radius, unbounded cap/exponent ranges, exponent endpoint 1"
+  ],
+  "operations_not_performed": [
+    "Git write",
+    "worktree creation",
+    "compiler run",
+    "canonical ingestion",
+    "atom creation",
+    "cover",
+    "settlement",
+    "Lean/kernel or official acceptance",
+    "remote mutation",
+    "nested agent"
+  ]
+}

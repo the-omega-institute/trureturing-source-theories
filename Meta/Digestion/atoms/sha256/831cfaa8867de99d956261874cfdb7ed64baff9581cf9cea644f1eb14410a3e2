@@ -1,0 +1,74 @@
+**定理 15.1 (uniform local deficit at fixed finite dimension).** Fix $n\ge1$, $0\le B<\infty$, and $1<s_-\le s_+<\infty$. There exists $\rho=\rho(n,B,s_-,s_+)>0$, which can be chosen below $1$, such that for every exchange-sign matrix, every $s\in[s_-,s_+]$, every $0\le\beta\le B$, every $\beta_j\in[0,\beta]$, and every Hermitian $X$ satisfying
+
+$$
+\operatorname{Tr}(DX)=1,\qquad \|X-I\|_{\rm op}<\rho,
+\tag{15.4}
+$$
+
+one has $\Delta_{s,\beta}(X)\ge0$, with equality exactly at $X=I$. In particular these inputs are positive definite. The same radius works through every tie, gain or loss of saturation, including $\beta=0$, and requires no lower bound on any unsaturated gap $\beta-\beta_j$. Equivalently, for $X>0$ apply (15.4) to $\widehat X=X/\operatorname{Tr}(DX)$; the deficit is strictly positive off $X=\lambda I$, $\lambda>0$. In sandwiched coordinates this is the ray $M_s=\lambda D^{1/s}$.
+
+Proof. We give the reduction from the complete physical inputs checked in [recheck §§2–4][crossing-review]. On the Gibbs-centered section $\operatorname{Tr}(D(X-I))=0$, the quadratic form splits orthogonally by actual signed-Wick degree $d$ and modular frequency $\omega$. Each nonzero sector has a strictly positive divided-difference factor, and its sign is that of
+
+$$
+dA_s(|\omega|)-A_s(\beta),\qquad |\omega|\le d\beta.
+\tag{15.5}
+$$
+
+The coefficient decreases, and $vA_s(v)$ strictly increases for $v>0$. Hence every $d\ge2$ sector is strictly positive, also directly at cap zero. Degree one consists of the full complex coherence plane of each physical mode. Its quadratic form is nonnegative and vanishes exactly at the saturated modes $\beta_j=\beta$. Degree zero is removed by the section. Both quadratures and all signs are included.
+
+Fix one allowed parameter tuple $\theta_0$ and sign matrix. Let $z$ be the true Hessian-kernel coordinates at that tuple and $w$ its Hilbert–Schmidt orthogonal complement in the centered section. Transport the fixed section to nearby Gibbs-centered sections by
+
+$$
+Y\longmapsto Y-\operatorname{Tr}(D_\theta Y)I.
+\tag{15.6}
+$$
+
+The inverse centers using $D_{\theta_0}$. This analytic isomorphism commutes with total occupation parity. Retain these coordinate blocks even when some of their initially saturated modes become unsaturated; no basis for the changing kernel is required. If $z$ is empty, positive definiteness immediately gives a common local ball near $\theta_0$.
+
+Otherwise the analytic implicit function theorem solves $\partial_w\Delta(z,w;\theta)=0$ as $w=w_\theta(z)$ on uniform small balls near $\theta_0$. Its transverse Hessian stays uniformly positive. Stationarity gives $w_\theta(0)=0$, and $D_zw_{\theta_0}(0)=0$. The integral second-derivative formula yields
+
+$$
+\Delta(z,w;\theta)\ge g_\theta(z)+c\|w-w_\theta(z)\|^2,
+\qquad g_\theta(z)=\Delta(z,w_\theta(z);\theta),\qquad c>0.
+\tag{15.7}
+$$
+
+Parity is minus identity on $z$ and preserves the complement, even when that complement has odd directions. Uniqueness makes the solution equivariant, so $g_\theta(-z)=g_\theta(z)$. Analyticity gives, uniformly on smaller balls,
+
+$$
+g_\theta(z)=Q_\theta(z)+P_\theta(z)+O(\|z\|^6),
+\tag{15.8}
+$$
+
+where $Q_\theta$ and $P_\theta$ are the quadratic and quartic terms. The full Hessian is semidefinite at every allowed tuple. Its quadratic restriction to the tangent graph of $w_\theta$ is $Q_\theta$, so $Q_\theta\ge0$, including at nearby tuples with mixed blocks.
+
+At $\theta_0$ the quartic is exactly the complete minimized quartic of the physical deficit. For $\beta_0>0$, in the source coherence normalization it is
+
+$$
+c_s(\beta_0)\left[\sum_j|z_j|^4
++2\sum_{\substack{i<j\\\varepsilon_{ij}=-1}}|z_i|^2|z_j|^2\right],
+\qquad c_s(\beta_0)>0,
+\tag{15.9}
+$$
+
+where the sums are over the saturated modes. This is the minimum over all transverse Hermitian variations, including spectator directions, as checked by the signed permutation and full-gradient calculation in recheck §3. At cap zero recheck §4 separately verifies the strictly positive optimized tracial quartic: writing $v=\tau K^2$, its factor $3v^2-\tau K^4$ is at least $2v^2/n$. Thus the zero-cap input does not rely on continuing a singular positive-bias chart.
+
+The analytic change from source coordinates preserves strict positivity of this optimized quartic on the true kernel. Its minimum on the unit sphere is positive at fixed $n$. Continuity of the quartic coefficients preserves a lower bound $c'\|z\|^4$ near $\theta_0$. Absorb the uniform sixth-order remainder in half this bound to get
+
+$$
+\Delta(z,w;\theta)\ge Q_\theta(z)+\tfrac12c'\|z\|^4
++c\|w-w_\theta(z)\|^2.
+\tag{15.10}
+$$
+
+This is strict unless $z=w=0$, including when initially saturated modes lose saturation. Analytic coordinate maps and their inverses have bounded norms on smaller parameter neighborhoods. Transfer each local ball to an operator-norm ball. The allowed set
+
+$$
+s\in[s_-,s_+],\qquad 0\le\beta\le B,\qquad 0\le\beta_j\le\beta
+\tag{15.11}
+$$
+
+is compact, and at fixed $n$ there are only finitely many sign matrices. A finite subcover and then a finite minimum give $\rho>0$ for the full family. Shrink it below one for faithfulness. Positive homogeneity gives the scale-free assertion. This is the argument of [the preserved proof][crossing-proof], with its physical inputs verified in the preserved recheck. $\square$
+
+For two CAR modes the theorem and (15.2) give a genuine physical neighborhood of the true Gibbs ray with unrestricted complex Hermitian perturbations, including four distinct positive roots as the biases approach equality within any compact finite positive-temperature range. The conclusion is strict off the actual Gibbs ray; the Gibbs ray itself remains a zero. This local statement does not replace the different, strictly positive exceptional-orbit neighborhoods of §§12–13 or their radius estimates.
+

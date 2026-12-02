@@ -1,0 +1,210 @@
+Independent mathematical review — APPROVE
+
+Both frozen inputs match their requested SHA256 values:
+  proof.txt: 4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd
+  sharp-local-time.txt: c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4
+
+The remaining physical-source check in independent-review/audit.txt is
+closed. I directly read the three ordinary proofs named in Inputs, their
+available independent audits, and signed-wick-conjugation.txt. I checked
+the arguments below rather than treating the earlier verdicts as proofs.
+The local-time theorem also checks out for positive inputs, with the
+representation clarification in paragraph 6. No blocking mathematical
+defect was found in the stated finite-dimensional local conclusions.
+
+1. Original source and its use.
+
+I directly read the existing local Wu v1 HTML at
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-exceptional-gibbs-four-root-20261203/wu-v1.html
+(SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892).
+Its title and versioned abstract/PDF links identify arXiv:2610.33686v1.
+Sections 2.1, 3.1 and 3.3,
+Theorem 3.1, Conjecture 3.14 and Remark 3.15 supply the definitions and
+formulas used here: ordinary trace and the symmetric Gibbs sandwich,
+entropy (2.1), energy factor ss'/4 in (2.4), the qubit completed square
+(3.8)–(3.14), norm variation (3.15)–(3.18), signed Wick degrees and
+thermal weights (3.20)–(3.27), and (3.54)–(3.55).
+
+The use is legitimate and not circular. Remark 3.15 proposes the general
+inequality as a sufficient hypothesis; it does not prove that hypothesis.
+The present proofs establish a local portion using the source's actual
+finite generator and one-mode calculation. They do not infer arbitrary
+signed tensorization from the one-qubit theorem. Their time is the local
+finite-model version of (3.53), not a proof of the global q-Araki-Woods
+conjecture. The canonical repository reads were exclusively git show at
+90d8466173547e793adedfead10f9ae2b7375399, for WuModularEdgeSpectral.lean,
+WuConjugateExponentEnergy.lean and the WuAlignedRealPowerOrbit Blueprint.
+These provide compatible normalizations, not formal acceptance of the
+new local theorem.
+
+2. General signed-Wick identification and Hessian.
+
+Write ell_j=|0><1|, Z_j=I-2N_j, and let W_j carry the negative-exchange
+strings through earlier sites. Put
+  C(n)=(-1)^(sum_{i<j, epsilon_ij=-1} n_i n_j),
+  V_j=C W_j C=(product_{k>j, epsilon_jk=-1} Z_k) ell_j.
+The flip of bit j verifies this identity entry by entry for arbitrary
+sign matrices. V_j and its adjoint commute with every other site's Wick
+letters: the two relevant exchange signs cancel. Consequently
+  L_W=sum_j [2a_j K_{V_j}+2b_j K_{V_j*}],
+  K_V(Y)={V*V,Y}/2-V*YV,
+acts on the local W letters I,W_j,W_j*,N_j-b_j I with eigenvalues
+0,1,1,2. The triangular ordered products span all matrices, so this is
+the original degree generator on the whole algebra. Here
+a_j+b_j=1, b_j/a_j=exp(beta_j), exactly as in (3.21), (3.26).
+Also L_W=Ad_C L_bare Ad_C, with L_bare using jumps W_j. Since CD=DC,
+this conjugation preserves both original energy and entropy, all
+sandwiched norms, positivity, and distance from the identity.
+
+The product Gibbs state makes the centered Wick words orthogonal;
+within a fixed modular frequency the divided-difference quadratic
+weights are a positive scalar multiple of their Gibbs inner product.
+Thus both physical quadratic forms diagonalize by degree d and charge
+omega. Their ratio is d alpha_s(|omega|), with the source's alpha and
+|omega|<=d beta. The entropy weight is strictly positive on the centered
+space. The coth formula proves alpha_s decreasing and x alpha_s(x)
+strictly increasing. Hence d>=2 is strictly transverse; exactly the
+saturated degree-one complex planes form the kernel. This includes
+both quadratures, zero modular frequency and cap zero. An uncorrected
+bare jump is not silently identified with an original Wick eigenletter.
+
+3. Positive-temperature quartic, signed pairs and spectators.
+
+The one-mode strictness follows from the source's actual completed
+square, not merely from global nonnegativity. With h=beta/2>0 and
+k=|1-2/s|<1, its C(h)>0. In (3.13), V''>=R''>0 for u>0, so
+V'(h)>V(h)/h and G''(h)>0. A nonzero coherence perturbation changes
+the Bloch direction at order t^2 by a fixed negative multiple of its
+squared magnitude. Its order-t^2 spectral parameter is freely adjusted
+by the population correction. The resulting quartic is the sum of
+two positive squares whose zeros cannot coincide. Its full one-mode
+minimum c_s(beta) is therefore strictly positive for every real s>1.
+
+For arbitrary spectators, first use the signed occupation reordering
+(the permutation times the negative-inversion occupation phase), together
+with the preceding Wick-to-bare transport. With active modes last,
+M=S tensor B and Tr S^s=1, spectator jumps act on the spectator alone,
+while active jumps carry spectator diagonal signs commuting with S.
+Both T and T* have the claimed product identities. Self-adjointness of
+the divided-difference derivative and the normalized entropy logarithm
+then give, against ALL Hermitian variations,
+  grad F(S tensor B)=S^(s-1) tensor grad F_A(B).
+The map R(Y)=Tr_S[(S^(s-1) tensor I)Y] satisfies R(S tensor Z)=Z.
+Differentiating the identity shows zero Hessian cross term on ker R;
+the quadratic gradient forcing there also vanishes. Positive transverse
+curvature therefore prevents any extra quartic reduction by spectators,
+including spectators with additional kernel directions. This is the
+complete transverse minimum, not a slice-only test.
+
+Independent occupation phases leave only |z_j|^4 and |z_i|^2|z_j|^2
+in the reduced quartic. For an anticommuting equal-bias pair, invariance
+of the paired dissipator sum under U(2) gives the radial square and
+mixed coefficient 2c_s(beta). The CAR conjugation C is a function of
+total occupation and commutes with these rotations. For a commuting
+pair, the exact product gradient identity makes the product of the
+one-mode minimizing curves have full gradient O(t^3). It solves the
+second-order transverse equation; no further fourth-order lowering is
+possible. Its mixed coefficient is zero. Thus, in the common source
+coherence normalization, the complete minimum is exactly
+  c_s(beta)[sum_j |z_j|^4
+       +2 sum_{anticommuting i<j}|z_i|^2|z_j|^2].
+The signed-pair and spectator obligations left open by the earlier
+audit are thereby verified.
+
+4. Tracial limit and saturation changes.
+
+At trace, for M=I+tK+t^2 Z with K of degree one, q=tau K^2 and
+K_2=K^2-qI, expansion of the actual energy and normalized entropy
+gives the Z terms (s^2/4)tau[Z(L-I)Z-K_2 Z]. Their minimum is at
+Z=K_2/2. The resulting quartic is
+  s^2(s^2-2s+2)(3q^2-tau K^4)/48.
+Writing K_j^2=u_j I and using orthogonality of distinct Wick pairs,
+  3q^2-tau K^4=2 sum_j u_j^2
+                    +4 sum_{anticommuting i<j}u_i u_j >= 2q^2/n.
+In trace-one density coordinates the prefactor is
+(1-2p+2p^2)/48, p=1/s, so it is again strictly positive. This verifies
+the needed zero-cap input without continuing the singular positive-bias
+Bloch chart through zero.
+
+The fixed-kernel-coordinate argument in proof.txt is sound. Its moving
+section has the stated exact inverse; parity makes the reduced function
+even even when the complement contains odd directions. The reduced
+quadratic is the nonnegative Schur complement of the full Hessian.
+The quartic at the base point is the complete minimum checked above;
+analytic coordinate and scale normalization preserve it on the kernel.
+Its strict sphere minimum persists by continuity, and the uniform
+O(||z||^6) remainder is absorbable. Empty kernel uses positive Hessian.
+Compact parameter coverage and finitely many sign matrices then give
+one operator-norm radius at fixed n, with no unsaturated-gap assumption.
+
+5. Exact semigroup time and uniform sufficiency.
+
+For S=Tr M^q, direct real-power differentiation yields
+  d_t log||P_t X||_(q,D)
+    =q' H_D(M^q)/(q^2 S)-Tr(M^(q-1)G_q L(P_t X)G_q)/S.
+Setting q'=4(q-1)alpha_q(b_*) gives
+  -4(q-1)Delta_q/(q^2 S).
+There is no integer-exponent restriction or normalization change.
+Unital positivity gives ||P_tX-I||_op<=||X-I||_op, and Gibbs preservation
+keeps the normalized section. Thus the common radius from proof.txt
+works throughout interpolation, even as r-s tends to zero. The original
+semigroup is linearly invertible at every finite time, so a nonscalar
+input remains nonscalar and integration is strict when s<r.
+
+For h=b/2, differentiation gives
+  (1/2)partial_q log R_b(q)
+   =h[coth((1-1/q)h)+coth(h/q)]/(2q^2)
+   =[4(q-1)alpha_q(b)]^(-1).
+The zero-bias limit is R_0(q)=q-1. Integration proves exactly the
+stated T(s,r,b_*). Additional nonnegative time preserves the same
+neighborhood and strictness. The uniform cap theorem applies with
+beta=b_*; no differentiability of the maximum-bias function is needed.
+
+6. Necessity using actual signed eigenvectors; wording clarification.
+
+In original Wick coordinates take U=W_j+W_j* at a maximal-bias mode.
+Then L_W U=U, Tr(DU)=0 and U^2=I. In an order with j last it has a
+spectator Z-string, not necessarily the literal unsigned flip. Each
+spectator occupation block gives the same one-qubit norm, since the
+string only changes the off-diagonal sign. Equivalently apply Ad_C:
+the corresponding eigenvector for L_bare is then the literal last-mode
+flip. The density and norms are unchanged by this transport.
+
+This makes precise the local-time text's sentence calling the flip
+literal: it must be read in the conjugate frame established by its
+cited source audit. A signed permutation alone is not the full
+Wick-to-bare transport. This is a nonblocking representation shorthand;
+the actual signed eigenvector above proves necessity directly in the
+original frame, without altering the input or the theorem.
+
+The two-by-two divided difference gives
+  log||I+epsilon U||_(q,D)
+     =sqrt(d_0 d_1) R_b(q) epsilon^2+O(epsilon^4),
+including (q-1)/2 at b=0. Spectators contribute mass one. Since P_t
+multiplies U by exp(-t), the output-minus-input coefficient is
+sqrt(d_0d_1)[exp(-2t)R_b(r)-R_b(s)], strictly positive for t<T.
+The inputs are faithful for |epsilon|<1 and approach the Gibbs ray.
+This verifies sharpness using physical signed eigenvectors, rather
+than an assumed eigenvector of an unrelated Lindblad generator.
+
+7. Appraisal and limitations.
+
+The mathematical gain is a uniform local result across loss or gain of
+saturation, followed by the exact local real-exponent time for every
+finite signed model. It uses the original source with the necessary
+representation bridge and an additional complete quartic calculation.
+Neither proof establishes the unrestricted all-state inequality or
+global Conjecture 3.14. The neighborhood concerns positive, hence nearby
+faithful Hermitian inputs after Gibbs-mean scale normalization. General
+non-Hermitian inputs, an explicit radius, dimension-uniform radii,
+unbounded cap and exponent endpoints are not established here. The
+quartic sphere minimum can decay as 1/n for commuting signs. Uniform
+neighborhood does not mean a uniform positive strictness margin as
+r-s tends to zero. The time statement presumes n>=1 and finite t>=0.
+This is an ordinary mathematical review, with no new Lean/kernel or
+official acceptance claim.
+
+Only this review and the requested attempt envelope/sentinel were
+written. No source input was modified; no build, fetch, worktree,
+additional agent or GitHub write occurred. No temporary research tree,
+download or build artifact was created, so none remains to clean up.

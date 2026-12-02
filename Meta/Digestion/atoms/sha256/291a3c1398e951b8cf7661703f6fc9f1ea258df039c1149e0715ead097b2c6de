@@ -1,0 +1,13 @@
+## 17. Attribution, preserved inputs, and the open formalization boundary
+
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], is the original source. Its (2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55), and Theorem 3.1 are `literature-attested` inputs for the entropy, energy, signed-Wick structure, coefficient, and one-qubit calculation. The time in §16 is the finite-model local form of v1 (3.53), Conjecture 3.14. Remark 3.15 proposes the general inequality as a sufficient hypothesis and does not prove arbitrary-sign tensorization. Wu retains credit for these definitions, the original conjecture, the candidate time and the one-mode theorem. The compact local argument and its application to exact local time here are `repo-derived`; no exhaustive literature novelty claim is made.
+
+Proof credit for the two frozen inputs belongs to the supplied author task `next-wu-uniform-saturation-crossing-20261203`. Independent checking credit belongs to its supplied `source-recheck` task. That review records `APPROVE`, verifies the three underlying physical proof inputs and their audits, and closes the physical-source obligation left by the preliminary review. Its approval includes the original-frame clarification now made explicit in (16.8)–(16.10). The sharp-time author's original shorthand is preserved in the exact companion; the recheck and this append explain its intended frame without editing it. These are the supplied author/reviewer roles, not a new referee verdict, a verified model-identity claim, or a claim of blind consensus.
+
+The following complete companions are preserved byte for byte:
+
+| Companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Uniform-neighborhood proof][crossing-proof] | 7756 | `4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd` |
+| [Sharp local-time proof][crossing-time] | 3934 | `c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4` |
+| [Independent physical-source recheck][crossing-review] | 11599 | `b837843723da93f694e2b45d414f90dd850c38c4ffa29afe605973dce585d7aa` |
