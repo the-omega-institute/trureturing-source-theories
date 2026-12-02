@@ -1,0 +1,21 @@
+### 43.2. Antecedents and scope
+
+Theory #171, §§35.1–35.3 and Theorem 35.4, covers the complex two-mode rank-one endpoint, including equal odds. The pure comparison above uses the same overlap, also observed by GPT Pro in the original proof development. Theory #194, Theorem 39.2 and (16), supplies the rank-at-most-one occupation-block result and pure conditional quadratic. Its Corollary 39.3 also covers a quantitative mixed neighborhood at $(2,16)$ via an occupation-block tail. The rank-one specialization and conditional iteration of Theory #202, Theorem 40.2 and §§40.5, 40.7, reduced the finite-mode pure endpoint to a strict pure qubit. The independent audit §3 gives the corresponding direct pure calculation, including equal odds. [Theory #171][wu43-171] · [Theory #194][wu43-194] · [Theory #202][wu43-202] · [Independent audit](../../wu-uniform-pure-neighborhood-20261202/audit.txt)
+
+The repeated-middle anchor and cube-gap estimates (35.10) and (36.4) in Theory #180 already imply $\Delta>1/1000$ for $\varepsilon\le1/1000001$ in the same odds bracket. In audit §6 the largest root is scaled to one, the upper middle root satisfies $x^3\le B=10^{-6}$, and the warm anchor entropy, middle-gap cost and root-scaled mass give the lower estimate
+$$
+\frac{(17/224)(1/65-19B)-15B}{1+3B}
+=\frac{3352121}{2912008736}>\frac1{1000}.
+$$
+Here $x^3\le \varepsilon/(1-\varepsilon)$. This exceeds the radius and margin in the original direct proof. The improvement in Theorem 43.1 is the stronger uniform mixed-state certificate from the audit's weighted cross-trace bound and warm pure floor. [Theory #180][wu43-180] · [Original proof](../../wu-uniform-pure-neighborhood-20261202/proof.txt) · [Independent audit, §§5–6](../../wu-uniform-pure-neighborhood-20261202/audit.txt)
+
+The radius is sufficient for the stated two-mode margin. Combining it with the occupation cuts through Theory #221, a negative deficit in the stated odds bracket must have $\varepsilon>10^{-6}$, $9/(50R^3)<q<1/5$ and $0\le w<1/5$, with $q,w$ the cold and warm empty occupations. The unrestricted two-mode problem and Wu's full conjecture remain open. [Theory #221 and §42][wu43-221]
+
+[wu43-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu43-qubit]: https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+[wu43-171]: https://github.com/the-omega-institute/trureturing-source-theories/pull/171
+[wu43-180]: https://github.com/the-omega-institute/trureturing-source-theories/pull/180
+[wu43-194]: https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+[wu43-202]: https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+[wu43-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+

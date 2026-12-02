@@ -1,0 +1,111 @@
+A uniform high-purity exclusion for the two-mode cubic inequality
+
+Use the two CAR jumps, trace-normalized deficit Δ, reference D and
+exact α(R) from ../wu-interior-low-warm-occupation-20261202/proof.txt.
+For all 2≤r≤4 and finite R≥16, if a physical two-mode PSD trace-one
+matrix has largest eigenvalue at least 1−(1/20000)^3, then
+
+    Δ(ρ) > 1/2000.
+
+This is uniform in occupation, complex phases, rank and unbounded R.
+The same calculation on finitely many CAR modes proves positivity
+for every pure state at the maximum-odds coefficient. Its explicit
+margin is provided by any warmer mode separated from the maximum odds.
+
+Pure input
+
+For a rank-one projection π, π^(1/3)=π^(2/3)=π. For either CAR
+annihilation jump J, the two mixed energy traces are therefore equal
+to |Tr(πJ)|². If u=Tr(πJJ*) is its empty occupation, then
+|Tr(πJ)|²≤u(1−u). This follows by writing the vector for π as the
+sum of its two occupancy components, since J=JJ* J J*J is a
+norm-one isometry on its initial space, and Cauchy–Schwarz applies.
+The bound is attained in the single-mode pure state with populations
+(u,1−u). The signed warm jump still satisfies the same partial-isometry
+identity, including for complex vectors and entangled physical states.
+
+The pure entropy decomposes exactly as a sum over mode occupations,
+because the reference log is a sum of mode log densities and π has
+entropy zero. The mode contribution is
+
+    d_t^pure(u)=log(1+t^(−3))+3u log t.
+
+The actual mode energy is at least the one-mode energy of the pure
+state with that occupation, hence at least α(t)d_t^pure(u) by the
+sharp one-mode cubic inequality in Wu Theorem 3.1. Summing over CAR
+modes at a maximum-odds coefficient is valid for any finite number of
+modes: the Jordan–Wigner parity factors preserve the partial-isometry
+identities, and each mode has its own one-mode lower bound. In the
+two-mode range of interest, the warm-mode surplus is strictly greater
+than
+
+    (5/14 − 9/32)/65 = 17/14560 > 1/1000.
+
+Indeed α(r)≥α(4)>5/14 since log 4<3/2, and
+α(R)≤α(16)<9/32 since log 16>8/3. The second bound also uses
+(t²−1)/(t²+t+1)<1. The warm entropy contribution is at least
+log(1+1/64)≥1/65 by integration. The cold pure contribution is
+nonnegative by the same one-mode theorem. This lower bound applies
+to the full signed energy and includes every pair of marginal
+occupations.
+
+Uniform extension to mixed states
+
+Let 1−e be the top eigenvalue and π a corresponding pure eigenstate.
+For e>0 write ρ=(1−e)π+eη with η another density matrix supported on
+the perpendicular space. The case e=0 follows already. Spectral
+powers split as ρ^a=(1−e)^aπ+e^aη^a. The mixed traces at exponents
+1/3 and 2/3 therefore split into their π and η terms at coefficients
+1−e and e and two nonnegative cross terms. Their sum is at most
+(1−e)^(2/3)e^(1/3)+(1−e)^(1/3)e^(2/3), by Schatten Hölder and
+||J||≤1. In detail the Schatten 3/2 norm of any density to the 2/3
+power and the Schatten 3 norm of its 1/3 power each equal one.
+Left and right multiplication by J or J* are contractions in
+these norms. The common spectator and complex signs do not affect
+the estimate. The upper bound is at most 2e^(1/3).
+
+The diagonal jump energies are affine in the density. Direct sum
+entropy gives D_rel(ρ||D)=(1−e)D_rel(π||D)+eD_rel(η||D)−h(e).
+The Schatten Hölder occupation estimate below gives nonnegativity
+of every physical mode energy. Also
+
+    α(R)D_rel(η||D) ≤ α(R)log(||D^(−1)||)
+                    ≤ α(R)·2 log(1+R³) < 6.
+
+To verify the last inequality, α(R)<3/(4 log R),
+log(1+R³)<3 log R+log 2, and R≥16. For nonnegativity
+without a generator citation, denote a given mode's occupations by
+u and v=1−u. The normalized trace powers of a compression obey Tr[(P ρ^(a) P)^(1/a)]≤Tr(PρP). One direct proof chooses an
+eigenbasis for the compressed power. The scalar Jensen inequality
+then bounds each compressed eigenvalue to power 1/a by the
+corresponding diagonal of ρ. Hölder on the two transported blocks
+bounds the first mixed trace by u^(2/3)v^(1/3) and the second
+by u^(1/3)v^(2/3). The energy bracket is nonnegative because it
+equals x³+y³−x²y−xy²=(x−y)²(x+y) at x=t u^(1/3) and y=v^(1/3),
+when the mixed traces take those upper bounds.
+
+For each t, γ_t(t²+t)≤9/4 since t/(t²−t+1)≤1 for t≥1.
+The difference between the full two-mode Δ and the affine
+combination of deficits is thus bounded below by −9 e^(1/3),
+after discarding the nonnegative binary entropy correction.
+Using the pure lower bound yields
+
+    Δ(ρ) > (1−e)/1000 − 6e − 9 e^(1/3) > 1/2000
+
+for e≤(1/20000)^3, by direct rational arithmetic.
+All constants stay uniform as the cold reference eigenvalue
+vanishes. The argument uses the actual signed CAR energy expression.
+
+Scope
+
+The pure computation incorporates the GPT Pro observation of the
+rank-one exact overlap, then derives a uniform high-purity
+neighborhood and extends the pure criterion to any finite number
+of modes. The sharper ordinary theorem on all complex inputs in
+the interior occupation interval arises from the distinct
+measurement and mixed-power compression method. The rank-two and
+rank-one block reductions in Theory #194 are overlapping partial
+cases at the fixed odds (2,16). Verified no matching uniform
+high-purity radius in the inspected Wu Theory volumes.
+https://arxiv.org/html/2610.33686v1#S3.E54
+https://github.com/the-omega-institute/trureturing-source-theories/pull/194

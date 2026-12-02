@@ -1,0 +1,58 @@
+### Proof of Theorem 43.1
+
+The cold-first normalization is the one in §42.1. For a nonzero PSD observable $X$, set $Y=D^{1/6}XD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$. Wu's observable deficit at $s=3$ is then $(\operatorname{Tr}Y^3)\Delta(\rho)$. The coefficient above is (3.55) with $s=3$ and cap $3\log R$. The reference is faithful at every finite pair of odds, so every density in the statement is obtained by taking $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. [Wu v1, (2.4) and (3.54)–(3.55)][wu43-wu] · [Normalization audit, §1](../../wu-uniform-pure-neighborhood-20261202/audit.txt)
+
+For a rank-one projection $\pi=|\psi\rangle\langle\psi|$ and one mode $t$, suppress the subscript on $J,P,Q$. We have $P+Q=I$, $J=PJQ$, and $J$ is isometric on $\operatorname{ran} Q$. With $u=\operatorname{Tr}(\pi P)$ both mixed traces equal $|\langle\psi,J\psi\rangle|^2\le u(1-u)$ by Cauchy–Schwarz on $P\psi$ and $JQ\psi$. The single-qubit pure state $\sqrt u|0\rangle+\sqrt{1-u}|1\rangle$ attains this overlap bound. The pure relative entropy is the sum over the two modes of $d_t^{\rm pure}(u)=\log(1+t^{-3})+3u\log t$, by the product reference and the zero entropy of $\pi$. Wu's one-qubit bound gives $E_t(\pi)\ge\alpha(t)d_t^{\rm pure}(u)$ by comparison with that qubit. In particular the cold contribution at $\alpha(R)$ is nonnegative. [Wu v1, Theorem 3.1][wu43-qubit] · [Theory #171][wu43-171]
+
+For the warm mode $t=r$, insert the overlap bound into $E_r$ and keep the exact coefficient in the entropy. Using $3\alpha(r)\log r/\gamma_r=(1+r^3)(r^2-1)/(r^2+r+1)$, we get
+$$
+\frac{E_r(\pi)-\alpha(R)d_r^{\rm pure}(u)}{\gamma_r}
+\ \ge\ 1-\frac{\alpha(R)}{\gamma_r}\log(1+r^{-3})
+-\frac{r(4r+2)}{r^2+r+1}u+r(r+1)u^2
++\frac{3(\alpha(r)-\alpha(R))}{\gamma_r}u\log r.
+$$
+The final term is nonnegative because $\alpha$ decreases. Indeed, its reciprocal is $(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ for $\beta=3\log t$, and $x\coth x$ is increasing for positive $x$ since $\sinh(2x)>2x$. Also $\log 2=\int_0^{1/3}2/(1-x^2)\,dx>2/3$, so $\alpha(R)<3/(4\log R)<9/32$. Since $\log(1+r^{-3})<r^{-3}$ and $r\ge2$, the constant term is greater than $55/64$, using
+$$
+\frac49\frac9{32}(1+r^{-3})\le\frac9{64}.
+$$
+The positive linear coefficient magnitude $r(4r+2)/(r^2+r+1)$ is at most $24/7$, since $(24/7)(r^2+r+1)-r(4r+2)=(4-r)(4r+6)/7$. Completing the square, the quadratic and linear terms cost at most $(24/7)^2/24=24/49<1/2$ on $[2,3]$, and at most $(24/7)^2/48=12/49<1/4$ on $[3,4]$. On these two intervals respectively $\gamma_r\ge9/112$ and $\gamma_r\ge9/260$. The two resulting warm floors are
+$$
+\frac{9}{112}\left(\frac{55}{64}-\frac12\right)=\frac{207}{7168}>\frac1{50},
+\qquad
+\frac{9}{260}\left(\frac{55}{64}-\frac14\right)=\frac{27}{1280}>\frac1{50}.
+$$
+Together with the cold bound this gives $\Delta(\pi)>1/50$.
+
+For $\varepsilon>0$ put $a=1-\varepsilon$ and split $\rho=a\pi+\varepsilon\eta$ at a normalized eigenvector for the top eigenvalue. The density $\eta$ is supported orthogonally to $\pi$, so $\rho^p=a^p\pi+\varepsilon^p\eta^p$ for $p>0$. For a physical jump $J$ write $M_p(S)=\operatorname{Tr}(S^pJS^{1-p}J^\ast)$. For $p=1/3,2/3$ the split gives
+$$
+\begin{aligned}
+M_p(\rho)-aM_p(\pi)-\varepsilon M_p(\eta)
+={}&a^p\varepsilon^{1-p}\langle J^\ast\psi,\eta^{1-p}J^\ast\psi\rangle\\
+&+a^{1-p}\varepsilon^p\langle J\psi,\eta^pJ\psi\rangle.
+\end{aligned}
+$$
+Since $0\le\eta^s\le I$ for $s>0$, the expectations are bounded by $u$ and $1-u$, the squared norms of $J^\ast\psi$ and $J\psi$. Both scalar coefficients are at most $\varepsilon^{1/3}$. Thus the excess in each mixed trace is at most $\varepsilon^{1/3}$, independent of occupations or phases. The diagonal energy terms are affine. As $t/(t^2-t+1)$ decreases for $t\ge1$, the energy loss relative to the affine combination is at most
+$$
+\left[\gamma_r(r^2+r)+\gamma_R(R^2+R)\right]\varepsilon^{1/3}
+\ \le\ \left(\frac32+\frac{36}{241}\right)\varepsilon^{1/3}
+\ <\ \frac53\varepsilon^{1/3}.
+$$
+
+For the tail, each $E_t(\eta)\ge0$. In an orthonormal eigenbasis of $\eta^{1/3}$ with eigenvalues $x_i$, expand the energy as $\gamma_t\sum_{i,j}(t x_i-x_j)^2(t x_i+x_j)|J_{ij}|^2$, with $i$ the target. The entropy split is exact,
+$$
+D_{\rm rel}(\rho\Vert D)=aD_{\rm rel}(\pi\Vert D)
++\varepsilon D_{\rm rel}(\eta\Vert D)-h(\varepsilon),\qquad
+h(\varepsilon)=-\varepsilon\log\varepsilon-a\log a.
+$$
+Indeed the $\log D$ term is affine, and the supports are orthogonal for the $\operatorname{Tr}\rho\log\rho$ term. The binary entropy contributes positively to the deficit. Also $D_{\rm rel}(\eta\Vert D)\le\log\|D^{-1}\|$, since $\operatorname{Tr}\eta\log\eta\le0$. Using $\|D^{-1}\|=(1+r^3)(1+R^3)\le(1+R^3)^2$ and $\log(1+R^3)<3\log R+\log 2$ gives
+$$
+\alpha(R)D_{\rm rel}(\eta\Vert D)
+<\frac92+\frac32\frac{\log 2}{\log R}\le\frac{39}{8}<6.
+$$
+Adding these estimates and using monotonicity in $\varepsilon$ of the resulting lower bound,
+$$
+\Delta(\rho)>\frac{1-\varepsilon}{50}-6\varepsilon-\frac53\varepsilon^{1/3}
+\ \ge\ \frac{499097}{150000000}>\frac{3}{1000}.
+$$
+The middle value is attained by the lower-bound expression at $\varepsilon=10^{-6}=(1/100)^3$. For $\varepsilon=0$ the pure floor applies directly. [Exact arithmetic replay](../../wu-uniform-pure-neighborhood-20261202/replay.py)
+

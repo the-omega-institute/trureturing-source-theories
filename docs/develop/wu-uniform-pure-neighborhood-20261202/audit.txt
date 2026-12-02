@@ -1,0 +1,314 @@
+Independent audit of proof.txt
+2 December 2026
+
+The two-mode statement is correct at Wu's exact cubic coefficient.
+For every complex trace-one PSD CAR density with 2 <= r <= 4 and
+16 <= R < infinity, it gives Delta(rho) > 1/2000 when
+1 - lambda_max(rho) <= 1/20000^3. The finite-mode pure claim is also
+strict, including equal odds. The passage in proof.txt that uses only
+Wu's non-strict inequality supplies strictness when a warmer mode is
+present. Section 3 below supplies the missing equal-odds argument and
+identifies the finite-mode jumps from Wu's recursion.
+
+The original two-mode result also follows from published estimates in
+Theory #171 and #180. Section 6 derives that implication explicitly.
+A tighter direct bound from the same mixed traces gives Delta(rho)
+> 3/1000 for 1 - lambda_max(rho) <= 1/100^3 in the same odds range.
+
+1. Wu normalization and sharp coefficient
+
+I checked the cached arXiv v1 HTML against (2.1), (2.4), Theorem 3.1,
+(3.20)-(3.27) and (3.54)-(3.55). Its SHA-256 is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Live arXiv DNS resolution was unavailable. The literature comparison
+uses this cached primary source and the locally available published
+Theory texts. https://arxiv.org/html/2610.33686v1#S3.E54
+
+Write a_t=1/(1+t^3), b_t=t^3 a_t, and d_t=diag(a_t,b_t). In cold-first
+order the physical jumps are J_R=e_01 tensor I and J_r=Z tensor e_01,
+where e_01=|0><1| and Z=diag(1,-1). The entries of J_R in occupation
+order 00,01,10,11 are (00,10)=(01,11)=1. The entries of J_r are
+(00,01)=1 and (10,11)=-1. The reference is D=d_R tensor d_r. Wu's
+(3.26) gives population relaxation at rate 2 and coherence relaxation
+at rate 1. Differentiating yields the positive generator part
+L_t=2 a_t K_J+2 b_t K_(J*), where K_J(X)={J*J,X}/2-J*XJ.
+The conjugation in (3.24) implements the spectator parity sign.
+
+Put P=JJ*, Q=J*J, G=D^(1/6), Y=GXG, T=Tr Y^3 and rho=Y^3/T.
+The projections P,Q commute with G and GJG^(-1)=t^(-1/2)J. Hence
+
+  G L_t(X) G = a_t {Q,Y} + b_t {P,Y}
+                - 2 a_t t J*YJ - 2 b_t/t JYJ*.
+
+Write M_p(S)=Tr(S^p J S^(1-p) J*) and gamma_t=9/[4(1+t^3)].
+The factor pp'/4 in (2.4), at p=3 and p'=3/2, is 9/8. Cyclicity
+against Y^2 and division by T give exactly
+
+  E_t(rho) = gamma_t [Tr rho(t^3 P+Q)
+                        - t^2 M_(2/3)(rho) - t M_(1/3)(rho)].
+
+The t^2 term comes from b_t/t and the t term from cyclically moving
+the J*YJ trace. This preserves the physical sign in the jump entries.
+With f(x)=x log x and f(0)=0, the numerator of the entropy is
+Tr f(Y^3)-f(T)-Tr Y^3 log D. The T log T contributions cancel to give
+T D_rel(rho||D). Thus the observable deficit is T Delta(rho). Every
+complex PSD density has a physical observable preimage
+X=G^(-1)rho^(1/3)G^(-1). This uses finite odds, so D is faithful.
+The positive-definite calculation extends by continuity to PSD inputs.
+
+Substitute s=3, s'=3/2 and beta=3 log t into (3.55). For t>1 the
+hyperbolic factors have arguments (log t)/2, log t and (3 log t)/2.
+Their ratio is (t^2-1)/[2(t^2+t+1)]. Consequently
+
+  alpha(t)=3(t^2-1)/[4(t^2+t+1)log t],  alpha(1)=1/2.
+
+The reciprocal is (2 beta/9)[coth(beta/6)+coth(beta/3)].
+The derivative of x coth x is (sinh(2x)/2-x)/sinh^2(x)>0 for x>0.
+It follows that alpha(t) strictly decreases and is positive for all
+finite t>=1. Wu's qubit reference is unitarily equivalent to d_t with
+parameter magnitude |h|=(3/2)log t, and Theorem 3.1 has this same
+coefficient. Its sharpness is witnessed by the off-diagonal
+perturbations in (3.15)-(3.18). For the multimode sharp upper limit,
+put a maximum-odds mode last in tensor order in the preceding-parity
+jump realization, and use X=I_spectator tensor X_last. Every other
+generator term vanishes on X. The last jump's spectator parity squares
+to I in both gain terms, yielding precisely the qubit energy. The
+product reference also gives precisely the normalized qubit entropy.
+Thus alpha(R) is the sharp upper limit on a coefficient for all states
+at that actual cap. Wu's Eq. (3.54) is the target inequality.
+https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+
+2. Rank one and the submitted pure constant
+
+Let pi=|psi><psi| with ||psi||=1. Every positive power of pi equals pi,
+and M_(2/3)(pi)=M_(1/3)(pi)=|<psi,J psi>|^2. The CAR identities give
+P+Q=I, PQ=0, J=PJQ and J*J=Q. Thus J preserves the norm on ran Q and
+|<P psi,J Q psi>|^2 <= u(1-u) for u=Tr(pi P). The single qubit
+sqrt(u)|0>+sqrt(1-u)|1> attains this bound. This is a modewise energy
+comparison and requires only the one partial isometry on the actual
+state. All phases and CAR signs are retained in the overlap.
+
+Since log D is the sum of the lifted log d_t and Tr pi log pi=0,
+D_rel(pi||D) is the sum of the quantities
+
+  d_t^pure(u) = -u log a_t - (1-u) log b_t
+              = log(1+t^(-3)) + 3u log t.
+
+The sign of the mixed coefficients now gives
+E_t(pi)>=alpha(t) d_t^pure(u) by the qubit theorem. In the two-mode
+range monotonicity gives alpha(r)>=alpha(4)>5/14 and
+alpha(R)<=alpha(16)<9/32. In detail, exp(3/4)>1+3/4+9/32>2 gives
+log 4<3/2. Integration of 2/(1-x^2) from 0 to 1/3 gives log 2>2/3,
+so log 16>8/3. Substitution in alpha(4) gives 5/14, and
+alpha(16)<3/(4 log 16)<9/32. Also
+log(1+r^(-3)) >= log(1+1/64)>1/65 by integrating 1/(1+x).
+The warm surplus therefore exceeds
+(5/14-9/32)/65 = 17/14560 > 1/1000. The cold contribution is
+nonnegative at its own coefficient. These comparisons cover u=0
+and u=1 and any phases.
+
+3. Finite-mode pure strictness
+
+In Wu's recursion the added mode is the front tensor factor with
+jump e_01 tensor I by (3.26). For the other modes (3.24) conjugates
+their extended jumps by W=diag(I,U), where U is the product of the
+previous occupation parities for CAR. Each previous jump V flips
+one occupation, so UVU=-V and the conjugated jump is Z tensor V.
+Differentiating (3.27) at zero adds these generator terms. Induction
+gives J_j=(product of Z_k for k<j) e_01,j in this tensor order. They
+have the same P_j,Q_j and modular identity as above. The product
+reference and the individual energy normalization therefore give
+Delta(pi) as the sum of the mode energies minus the common coefficient
+times the exact sum of pure entropy contributions. This proves the
+argument in every positive finite number of active CAR modes with
+finite odds, including all-tracial systems.
+
+For strictness even without separated odds, let
+L_t=t(4t+2)/(t^2+t+1). Expanding the pure comparison energy at its own
+coefficient gives
+
+  E_t(pi)-alpha(t)d_t^pure(u)
+    >= gamma_t [1-alpha(t)log(1+t^(-3))/gamma_t
+                   - L_t u + t(t+1)u^2].
+
+The coefficient -L_t follows by substituting the exact alpha(t)
+into t^3-1-t^2-t-3 alpha(t)log(t)/gamma_t. At t=1 it is -2.
+The constant inside the brackets is greater than
+1-(2/9)(1+t^(-3)) >= 5/9, using alpha(t)<=1/2 and log(1+x)<x.
+The square-completion loss is
+
+  L_t^2/[4t(t+1)] = t(2t+1)^2/[(t+1)(t^2+t+1)^2] <= 1/2.
+
+For the last inequality, write z=t-1. The denominator minus twice
+the numerator is 3z+16z^2+19z^3+8z^4+z^5 >= 0. Each mode has
+strict pure surplus greater than gamma_t/18 at its own coefficient.
+For R=max_j t_j, the extra common-cap contribution
+(alpha(t_j)-alpha(R))d_tj^pure(u_j) is nonnegative. In particular
+Delta(pi) > sum_j gamma_tj/18. A separated warmer mode also gives
+the additional surplus in Section 2, with its own ratio in place
+of r. All claims here concern the physical unital matrix algebra on
+the given active CAR modes.
+
+4. Orthogonal spectral split, entropy and strict radius
+
+Let a=1-e=lambda_max(rho), choose a unit eigenvector for a, and use
+rho=a pi+e eta for e>0. The supports of pi and eta are orthogonal,
+including if the top eigenvalue has multiplicity. Spectral calculus
+gives rho^p=a^p pi+e^p eta^p for p>0. For p in {1/3,2/3}, the exact
+expansion is
+
+  M_p(rho) = a M_p(pi) + e M_p(eta)
+       + a^p e^(1-p) Tr(pi J eta^(1-p) J*)
+       + a^(1-p) e^p Tr(eta^p J pi J*).
+
+Both cross traces are nonnegative as traces of products of PSD
+matrices. Each is at most one by Schatten Holder with exponents
+3/2 and 3, the norm-one jump, and ||S^p||_(1/p)=1 for a density S.
+For each M_p the sum of the two weighted cross contributions is
+at most a^(2/3)e^(1/3)+a^(1/3)e^(2/3)<=2e^(1/3).
+
+With natural logarithms and h(e)=-e log e-a log a, the exact entropy
+identity is D_rel(rho||D)=a D_rel(pi||D)+e D_rel(eta||D)-h(e).
+Indeed, Tr rho log rho equals a log a+e log e+e Tr eta log eta.
+The log D term is affine regardless of its commutator with rho.
+Thus alpha(R)h(e) enters the deficit with a plus sign. Moreover,
+D_rel(eta||D)<=log ||D^(-1)|| by Tr eta log eta<=0. Here
+||D^(-1)||=(1+r^3)(1+R^3) <= (1+R^3)^2. Since
+alpha(R)<3/(4 log R) and log(1+R^3)<3 log R+log 2,
+
+  alpha(R) D_rel(eta||D) < 9/2 + (3/2) log 2/log R <= 39/8 < 6.
+
+The proof's compression argument for E_t(eta)>=0 is valid. For
+0<p<1 diagonalize P eta^p P on ran P and use scalar Jensen on the
+spectral measures of eta in these basis vectors. It gives
+Tr[(P eta^p P)^(1/p)]<=Tr(P eta P), with the same inequality for Q.
+Only these compressed blocks contribute to M_p, since J=PJQ.
+Transport the Q block to ran P by J and use Schatten Holder.
+This yields M_(2/3)<=u^(2/3)v^(1/3) and M_(1/3)<=u^(1/3)v^(2/3)
+with u=Tr(eta P), v=Tr(eta Q). Inserting the upper bounds decreases
+the energy bracket to (x-y)^2(x+y) where x=t u^(1/3), y=v^(1/3).
+Equivalently, diagonalizing eta gives the exact nonnegative sum
+E_t(eta)=gamma_t sum_(i,j) (t x_i-x_j)^2(t x_i+x_j)|J_ij|^2,
+where x_i are the eigenvalues of eta^(1/3), and i is the target.
+Both routes hold at singular states and zero occupations.
+
+Because gamma_t(t^2+t)=(9/4)t/(t^2-t+1)<=9/4 at t>=1, both jumps
+cost at most 9 e^(1/3) relative to the affine combination of energies.
+Discarding the favorable h(e) and using the pure bound proves
+
+  Delta(rho) > (1-e)/1000 - 6e - 9 e^(1/3).
+
+The right side decreases with e. At e=1/20000^3 it equals
+4399999993999/8000000000000000 > 1/2000, as checked using exact
+rational arithmetic. At e=0 the pure bound is already stronger.
+The estimate is uniform in finite R because the weighted reference
+log was bounded together with alpha(R).
+
+5. Larger radius and margin from the same mixed traces
+
+For each p the two unweighted cross terms in Section 4 are at most
+u and v, respectively, for u=Tr(pi P) and v=Tr(pi Q). This follows
+from 0<=eta^s<=I for any s>0, using ||J*psi||^2=u and
+||J psi||^2=v. Both weighted coefficients are at most e^(1/3),
+so their sum after multiplication by the cross traces is at most
+(u+v)e^(1/3)=e^(1/3). Also t/(t^2-t+1) decreases for t>=1 by
+differentiation. The combined mixed loss is now bounded by
+
+  [gamma_r(r^2+r)+gamma_R(R^2+R)]e^(1/3)
+    <= (3/2+36/241)e^(1/3) < (5/3)e^(1/3)   for e>0.
+
+For a larger pure floor keep the warm constant at the common cap.
+The quadratic estimate from Section 3 survives with 1-alpha(R)
+log(1+r^(-3))/gamma_r as the constant. The linear term gains
+3(alpha(r)-alpha(R))u log r/gamma_r, which is nonnegative.
+Using alpha(R)<9/32 gives the warm constant > 55/64 because
+(4/9)(9/32)(1+r^(-3)) <= 9/64. For 2<=r<=4 we have L_r<=24/7
+since (24/7)(r^2+r+1)-r(4r+2)=(4-r)(4r+6)/7. On [2,3] the
+square-completion loss is at most (24/7)^2/24 < 1/2, and on [3,4]
+it is at most (24/7)^2/48 < 1/4. The warm deficit accordingly
+exceeds (9/112)(55/64-1/2) on [2,3] and (9/260)(55/64-1/4)
+on [3,4]. Both are greater than 1/50. The cold deficit is
+nonnegative at the common cap. The same eta and entropy estimates
+therefore give
+
+  Delta(rho) > (1-e)/50 - 6e - (5/3)e^(1/3)
+             >= 499097/150000000 > 3/1000  for 0<=e<=1/100^3.
+
+The rational bounds and endpoint comparisons in Sections 2-6 were
+checked with Python Fraction. This is a sufficient radius at the
+sharp Wu coefficient, with no optimality assertion for the radius.
+
+6. Published overlap and attribution
+
+Theory #171, §§35.1-35.3, Lemmas 35.1-35.3 and Theorem 35.4
+already cover the entire two-mode pure endpoint in every complex
+frame by m=n=0 in the weighted spectrum (m,n,n,1), at all finite
+unequal odds and also equal odds. They use the same occupied/empty
+Cauchy-Schwarz overlap, modewise qubit comparison and signed energy.
+The submitted argument writes these comparisons directly in trace-one
+rank-one coordinates. The author credits the GPT Pro observation.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/171
+
+Theory #194, Theorem 39.2, includes all finite odds when
+both diagonal blocks of either occupation pinch have rank at most one.
+Every pure state has this property. The result covers mixed logical
+qubits on two spectator lines as well. Its Eq. (16) already gives
+the pure conditional quadratic used here. Corollary 39.3 is instead
+the quantitative near-rank-one-block result at the benchmark (2,16),
+where it uses the sum of the two block minimum eigenvalues <= 2^(-128).
+At this benchmark that sum is at most e under the spectral split, by
+testing each block on a unit vector orthogonal to its compressed
+pi vector. The assumption of Corollary 39.3 is stated in terms of
+the occupation blocks, whereas the submitted radius is stated for
+the total spectral tail of the full density.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+
+Theory #202, Theorem 40.2 and §§40.5, 40.7, provides the arbitrary
+auxiliary-dimension matched-block comparison, its automatic
+rank-at-most-one specialization, and the iteration over actual
+conditional states. For a pure input each occupied diagonal block
+is pure, so applying that reduction recursively down to a strict
+pure qubit (Lemma 35.3 of #171) also proves the finite-mode pure
+claim. Its occupation cuts and the later interior/warm sector in
+#206 apply to arbitrary ranks in their occupation ranges. The
+submitted bound is formulated in the full spectrum independently of
+occupation. https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+https://github.com/the-omega-institute/trureturing-source-theories/pull/206
+
+Theory #180, Theorem 36.1, is a particularly close mixed precedent.
+Its general middle cube-gap estimate already covers a compact-odds
+mixed neighborhood of rank one, including rank-two openings. The
+stated unbounded-R cone in that theorem has upper middle root x>=3/4.
+The proof's published estimates (35.10) and (36.4) also give a
+uniform neighborhood at small x, by retaining the same warm-block
+coefficient gap used in the large-x cone. Here is an explicit
+consequence that supersedes the submitted radius and margin.
+
+Scale the largest weighted root to 1 and write the roots (m,y,x,1).
+Set B0=1/10^6. For x^3<=B0, the upper anchor (m,x,x,1) has a warm
+comparison qubit of mass 1+x^3 and smaller eigenvalue fraction
+p=x^3/(1+x^3)<=B0. At fixed eigenvalues its entropy to d_r is
+minimized by Gibbs alignment. This follows by bounding its empty
+occupation below by p, since the negative log reference contribution
+increases with the empty occupation. Its relative entropy is at least
+log(1+r^(-3))+3p log r-h(p) > 1/65-19 B0. Here
+h(p)<=p(1-log p), the latter increases on [0,B0], and log 10<3.
+Equation (35.10) keeps that warm entropy multiplied by the mass
+and by alpha(r)-alpha(R)>17/224. By (36.4) opening the middle
+cube gap d=x^3-y^3 costs at most
+d[9/2+alpha(R)log(4 exp(1)/d)] <= 15 B0. The function with
+alpha replaced by 1/2 increases on [0,B0], with the zero value
+defined by continuity. The constant 15 follows from log 4<3/2
+and log 10<3. The root-scaled mass is at most 1+3 B0. Dividing
+the lower bound by this mass gives
+
+  Delta(rho) > [(17/224)(1/65-19 B0)-15 B0]/(1+3 B0)
+              = 3352121/2912008736 > 1/1000.
+
+Finally x^3<=e/(1-e). Thus e<=1/1000001 implies this bound,
+uniformly up to arbitrarily large finite R. This explicit corollary
+uses the published estimates and the rational bounds above. The
+submitted result should be credited as a direct proof of the
+high-purity exclusion. Section 5 gives a stronger certificate with
+essentially the same purity threshold as this prior implication.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/180
