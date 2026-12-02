@@ -1,0 +1,14 @@
+**Corollary 107.2 (A strict gap for each fixed limiting profile with $a>0$).** In (106.1), with $\Delta>0$ and $\Delta\to0$, the limsup of $e^2/\Delta$ is strictly below six if $a>0$. If $d=\lim\Delta/t^2>0$ is finite, a pointwise ceiling is
+$$
+\limsup\frac{e^2}{\Delta}\le
+ \frac{(\sqrt{2(d-a-r_{\min})}+2\sqrt f)^2+4g}{d}.
+\tag{107.3}
+$$
+At $a=0$ the bound is two when $\Delta>0$, $\Delta\to0$ and $\liminf\Delta/t^2>0$, including diverging scaled loss.
+
+*Proof.* Jensen's inequality in the $T,S$ eigenbases with weights $T_i|\langle i,j\rangle|^2$ gives $a\ge-2\log\operatorname{Tr}\sqrt T\sqrt S\ge f+g$. At $a>0$ one has $g>0$, since $g=0$ forces $S=T$. Equations (106.2)–(106.3) give (107.3), as well as the ceiling $6-[6(a-f-g)+2g+6r_{\min}]/d$ for positive finite $d$. Take subsequences on which $\Delta/t^2$ converges in $[0,\infty]$. In the finite case Theorem 106.1 forces $m\ge0$. For $a>0$ define $b=a+r_{\min}>0$ in this case. The scaled loss limit is at least $B_H+b$, and dividing the joint bound by $B_H+b$ gives the Rayleigh quotient at $(\sqrt{B_H},\sqrt b)$ for
+$$
+\begin{pmatrix}2&2\sqrt{2f/b}\\2\sqrt{2f/b}&4(f+g)/b\end{pmatrix}.
+$$
+The largest eigenvalue of this matrix is at least two. Subtracting the matrix from $6I$ gives leading minor $4$ and determinant $8[3(b-f-g)+g]/b>0$, so the same profile-dependent ceiling is strictly below six on every finite scaled-loss subsequence. Along $\Delta/t^2\to\infty$ the nearly aligned limit in §103 gives a ceiling of two, since $\Delta\to0$ and $t/\sqrt\Delta\to0$. If $m<0$, all scaled loss escapes to infinity by Theorem 106.1 and the same coefficient-two bound applies. At $a=0$ one has $f=g=0$, and the finite positive $d$ claim follows from $\|F(H)\|_1^2\le2B_H\le2d$. The case $a=0,\ d=0$ remains undecided by these leading expansions. $\square$
+

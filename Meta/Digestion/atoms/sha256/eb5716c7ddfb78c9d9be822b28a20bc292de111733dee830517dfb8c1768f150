@@ -1,0 +1,31 @@
+## 106. True Umegaki loss at joint squared-angle scaling
+
+Use natural logarithms, the full trace norm and the supported finite CPTP data of §102. Thus $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, $\operatorname{rank}Q=2$, and the score is $e^2/\Delta$ with
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+e=\|\rho-R_{\sigma,\Phi}(P)\|_1 .
+$$
+In the formulas below use a supported Stinespring dilation into $\mathbb C^2\otimes E$ with source $A$ and reference $B$, so $\operatorname{Tr}_E A=P$ and $\operatorname{Tr}_E B=Q$. Write $t=\sin\theta\downarrow0$ and choose the $Q$ eigenbasis and phase so that the dominant $P$ eigenvector is $(\sqrt{1-t^2},t)$. Assume the environment $E$ has fixed finite dimension and
+$$
+\begin{gathered}
+p=\kappa_t t^2,\quad q=\lambda_t t^2,\qquad
+\kappa_t\to\kappa>0,\quad\lambda_t\to\lambda>0,\\
+ B=\begin{pmatrix}(1-q)T_t&\sqrt{q(1-q)}C_t\\
+             \sqrt{q(1-q)}C_t^\dagger&qD_t\end{pmatrix},
+ \quad \operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\quad\operatorname{Tr}C_t=0,\\
+ T_t\to T>0,\qquad C_t\to C,\qquad D_t\to D,\qquad
+ S_t=D_t-C_t^\dagger T_t^{-1}C_t\to S=D-C^\dagger T^{-1}C>0 .
+\tag{106.1}
+\end{gathered}
+$$
+
+In normalized units $T_t$ and the rare reference Schur complement $S_t$ have fixed positive lower floors for all sufficiently small $t$. The chosen frames and profile coefficients may vary, with no rate assumption. The source may be singular.
+
+Set $V=T^{-1/2}C$, $f=\operatorname{Tr}V^\dagger V$, $s=\operatorname{Tr}S=1-f$, $g=\|\sqrt T-\sqrt S\|_2^2$, $a=\operatorname{Tr}T(\log T-\log S)$, and $m=\kappa-\lambda f$. For traceless Hermitian $H$ define $B_H=\tfrac12\operatorname{Tr}H\,D\log_T[H]$, where $D\log_T$ is the Fréchet derivative. Define
+$$
+ F(H)=\begin{pmatrix}
+ H-V\sqrt T-\sqrt T V^\dagger&T-\sqrt T\sqrt S\\
+ T-\sqrt S\sqrt T&0
+ \end{pmatrix}.
+$$
+

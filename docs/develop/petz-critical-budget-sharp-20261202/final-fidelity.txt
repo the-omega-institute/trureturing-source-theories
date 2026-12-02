@@ -1,0 +1,113 @@
+Final fidelity audit of the critical-budget Petz proof
+2 December 2026
+
+Verified SHA-256 digests
+
+  proof.txt (578 lines)
+  66e125fc3390eea62a080b84980710007c7b5ab10664fcb3eb8aceb7da2c0c18
+  exact_replay.py (123 lines)
+  9423c4bcb3225f8716f8124b4c001178db2f974297589ad2de2b0e90b1bb8e1e
+  audit.txt
+  694f1681a719907ca9db96ffb3d67a84e7da06a271c937e744d793981a46d72e
+
+The audit's acceptance carries over to the mathematical results with
+the statement clarifications below. The moving-boundary construction
+and the constant-profile envelope require no repair.
+
+I reconstructed the audited inputs in memory from the recorded
+patches. The reconstructed 568-line proof hashes to
+d4b4430e517dcfba626c41608c76ac3661282d67e0d3ac1acf4864e991ee847b
+and the 113-line replay hashes to
+6ef22e07d39cf4fdd447143fce2fc69a24a6a0ec141237a7ce9bce4e7cb76f30.
+The proof diff consists of the rephrased angular-threshold sentence
+in section 1 and the Rayleigh-quotient paragraph in section 3. The
+replay diff adds the rational positivity checks for the faithful
+witness whose matrix bounds were already in the audited proof.
+
+Strict gap and sector qualifiers (proof.txt lines 63–76, 260–269, 550–557)
+
+For m>=0 and a>0 put b=a+r_min. The new matrix is the one
+derived in audit.txt lines 240–255. On each finite scaled-loss
+subsequence, lim Delta/t^2 >= B_H+b. Expanding (4) and dividing by
+B_H+b gives the stated Rayleigh quotient at (sqrt(B_H),sqrt(b)).
+The top eigenvalue is at least 2. The leading minor and determinant
+of 6I minus the matrix are 4 and 8[3(b-f-g)+g]/b. They are positive
+because b>=f+g and g>0. The coefficient-two antecedent covers
+Delta/t^2 -> infinity under Delta -> 0.
+
+In the subsequence argument at lines 68–72, take limits first in
+[0,infinity]. Invoke the lower bound a+r_min only in the finite case,
+where (2)–(3) force m>=0. In the added Rayleigh paragraph, state
+Delta>0, Delta -> 0 and m>=0 where b is defined. If m<0, bounded
+scaled-loss subsequences are impossible by (2), so Delta/t^2 ->
+infinity and the antecedent gives limsup e^2/Delta<=2. This supplies
+the strict gap for those profiles as well. At a=0 the coefficient-two
+claim for liminf Delta/t^2>0 also uses Delta -> 0 when it includes
+unbounded scaled loss.
+
+For the closing scope sentence, use the fixed-dimensional sector
+(1) with Delta>0, Delta -> 0 and a>0 for the strict gap. State the
+sharp envelope separately for feasible finite positive target
+scaled loss at fixed limiting profiles in (1), with dim E>=2.
+It includes a=0 at positive target loss, and the prescribed
+moving-boundary case has the feasibility condition below. The stated
+limitations on arbitrary dimension growth, collapsing normalized
+floors, disparate rates, a=0 with loss=o(t^2), and general finite
+loss still apply. Open Problem 8.1 remains open.
+
+Prescribed moving m=0 (proof.txt lines 368–386 and 428–435)
+
+These lines match the audited snapshot. For a finite limit
+d_move=lim sqrt(l)(-m_t)_+, the trace identity and Cauchy–Schwarz
+give d_move<=2 sqrt(kappa nu) along each convergent budget
+subsequence. The negative part is essential. Indeed, positivity
+gives (-m_t)_+ <= 2 ||L N^(1/2)||_2 ||N^(-1/2) J_t||_2 + O(t),
+where the remainder can be bounded above by a constant times t.
+Multiplication by sqrt(l) yields the claim because
+||L N^(1/2)||_2 -> sqrt(kappa). An unbounded scaled negative part
+rules out bounded scaled loss along the corresponding subsequence.
+
+For the converse set eta_t=1-sqrt(min(1,kappa_t/(lambda_t f_t))).
+When m_t<0, rationalizing gives
+
+  eta_t = (-m_t)/[lambda_t f_t (1+sqrt(kappa_t/(lambda_t f_t)))].
+
+When m_t>=0, eta_t=0. Hence sqrt(l)(eta_t+L_0 t) tends to
+d_move/(2 kappa), including for paths that cross zero. At eta_t,
+kappa_t-(1-eta_t)^2 lambda_t f_t=(m_t)_+. Increasing eta_t by
+L_0 t creates a uniform positive margin of order at least t after
+the O(t) error, since the derivative near eta_t tends to 2 kappa>0.
+The maximum in the construction preserves that margin for all
+small t. The exact marginal identities give
+J_t=-epsilon_t sqrt(lambda_t) C_t+O(t), and therefore
+nu_t=l epsilon_t^2 lambda_t f_t+o(1) -> nu for every
+nu>=d_move^2/(4 kappa), including equality. The Schur trace tends
+to zero and U=0.
+
+Replace the ambiguous “Its product” at line 383 with “The product
+of the second expression in the maximum with sqrt(l) tends to
+d_move/(2 kappa).” In section 5 explicitly require
+w=D_*-a-r_min-d_move^2/(4 kappa)>=0 for the prescribed path.
+If w<0 the target loss is infeasible. At w=0 use H=0 and the
+minimum nu. At w>0 take B_H=w and the minimum nu to attain (12)
+by the same contraction maximization. Here the assumed limit of
+sqrt(l)(-m_t)_+ is along the path or along the subsequence on
+which the envelope is stated. The publication draft repeats the
+ambiguous pronoun in the proof of Theorem 107.1 and can use the
+same explicit antecedent.
+
+Rational replay
+
+python3 -I -B exact_replay.py exited 0. All positivity assertions
+passed. The rational estimates give b_t>=1/15, W>=I/30 and the
+reference Schur complement q S=t^2 I/200 for 0<t<=1/16. The inverse
+triangular factors have norm at most 2, so the joint floors in the
+proof are A>=t^2 I/120 and B>=t^2 I/800. The run reported
+
+  ordinary score in (4.870, 4.871)
+  ordinary score with logistic denominator in (6.559, 6.560)
+  direct endpoint ceiling in (5.148, 5.150)
+  centered Gram ceiling in (6.380, 6.382)
+  angle and cell ceiling in (7.740, 7.745)
+  normalized angle in (1.081, 1.083)
+  normalized rare population in (1.462, 1.464)

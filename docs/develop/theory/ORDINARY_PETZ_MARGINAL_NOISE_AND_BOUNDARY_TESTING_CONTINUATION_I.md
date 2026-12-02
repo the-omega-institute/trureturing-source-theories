@@ -3690,3 +3690,262 @@ The proof companion contains the support and witness calculations, the explicit 
 The sharp coefficient at general fixed positive angle $c$, the existence of a strict above-six sequence at vanishing loss, and unrestricted $C(2)=6$ remain open. Here $C(2)$ is the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$.
 
 ## 追加锚（本行以下为增补区）
+
+## 106. True Umegaki loss at joint squared-angle scaling
+
+Use natural logarithms, the full trace norm and the supported finite CPTP data of §102. Thus $P=\Phi(\rho)$, $Q=\Phi(\sigma)$, $\operatorname{rank}Q=2$, and the score is $e^2/\Delta$ with
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+e=\|\rho-R_{\sigma,\Phi}(P)\|_1 .
+$$
+In the formulas below use a supported Stinespring dilation into $\mathbb C^2\otimes E$ with source $A$ and reference $B$, so $\operatorname{Tr}_E A=P$ and $\operatorname{Tr}_E B=Q$. Write $t=\sin\theta\downarrow0$ and choose the $Q$ eigenbasis and phase so that the dominant $P$ eigenvector is $(\sqrt{1-t^2},t)$. Assume the environment $E$ has fixed finite dimension and
+$$
+\begin{gathered}
+p=\kappa_t t^2,\quad q=\lambda_t t^2,\qquad
+\kappa_t\to\kappa>0,\quad\lambda_t\to\lambda>0,\\
+ B=\begin{pmatrix}(1-q)T_t&\sqrt{q(1-q)}C_t\\
+             \sqrt{q(1-q)}C_t^\dagger&qD_t\end{pmatrix},
+ \quad \operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\quad\operatorname{Tr}C_t=0,\\
+ T_t\to T>0,\qquad C_t\to C,\qquad D_t\to D,\qquad
+ S_t=D_t-C_t^\dagger T_t^{-1}C_t\to S=D-C^\dagger T^{-1}C>0 .
+\tag{106.1}
+\end{gathered}
+$$
+
+In normalized units $T_t$ and the rare reference Schur complement $S_t$ have fixed positive lower floors for all sufficiently small $t$. The chosen frames and profile coefficients may vary, with no rate assumption. The source may be singular.
+
+Set $V=T^{-1/2}C$, $f=\operatorname{Tr}V^\dagger V$, $s=\operatorname{Tr}S=1-f$, $g=\|\sqrt T-\sqrt S\|_2^2$, $a=\operatorname{Tr}T(\log T-\log S)$, and $m=\kappa-\lambda f$. For traceless Hermitian $H$ define $B_H=\tfrac12\operatorname{Tr}H\,D\log_T[H]$, where $D\log_T$ is the Fréchet derivative. Define
+$$
+ F(H)=\begin{pmatrix}
+ H-V\sqrt T-\sqrt T V^\dagger&T-\sqrt T\sqrt S\\
+ T-\sqrt S\sqrt T&0
+ \end{pmatrix}.
+$$
+
+**Theorem 106.1 (Loss and ordinary return in the physical fibre).** Under (106.1), suppose $\Delta>0$ and $\Delta=O(t^2)$. Then $m\ge0$. Along every subsequence there is a further subsequence with some traceless Hermitian $H$, $U\ge0$ of trace $m$, and $\nu\ge0$, such that
+$$
+\begin{aligned}
+\frac{\Delta}{t^2}&\longrightarrow B_H+a+r(U)+\nu,\qquad
+\frac{e}{t}\longrightarrow\|F(H)\|_1,\\
+r(U)&=\operatorname{Tr}U(\log U-\log S)-\kappa\log\kappa+(\kappa-m)\log\lambda\\
+    &=r_{\min}+mD(U/m\Vert S/s),\\
+r_{\min}&=m\log\!\frac{m}{\kappa s}+\lambda f\log\!\frac{\lambda}{\kappa}\ \ge0 .
+\end{aligned}
+\tag{106.2}
+$$
+Use $0\log 0=0$, with the conditional term zero at $m=0$. The squared leading error satisfies
+$$
+\|F(H)\|_1^2\le(\sqrt{2B_H}+2\sqrt f)^2+4g .
+\tag{106.3}
+$$
+
+*Proof.* Restrict the input to $\operatorname{supp}\sigma$. Each positive input on this support is bounded by a multiple of $\sigma$, so the channel lands on $\operatorname{supp}Q$. The Stinespring isometry preserves both entropy terms, and the adjoint formula identifies the lifted ordinary return with
+$$
+R_{\mathrm{joint}}=\sqrt B\,(Q^{-1/2}PQ^{-1/2}\otimes I_E)\,\sqrt B .
+$$
+Thus $\Delta=D(A\Vert B)-D(P\Vert Q)$ and $e=\|A-R_{\mathrm{joint}}\|_1$. The floors in (106.1) give faithful $B$ for small $t$. Its support is the range of the supported isometry, so the isometry is onto and every positive source above $P$ in this dilation is physical.
+
+Write $\alpha=p+(1-2p)t^2$ and $A=\begin{pmatrix}N&tK\\ tK^\dagger&t^2M\end{pmatrix}$. The exact marginal imposes $\operatorname{Tr}N=1-\alpha$, $\operatorname{Tr}K=(1-2p)\sqrt{1-t^2}$, and $\operatorname{Tr}M=\alpha/t^2$. Positivity bounds $M$ and $K$. In the finite-$t$ calculation write $T,C,S,\kappa,\lambda$ for the current coefficients. For a Hermitian block matrix with entries $F+t^2E_0+O(t^4),\,tG+O(t^3),\,t^2J_0+O(t^4)$ and uniformly positive $F$, the high spectral space is the graph of $tL_F+O(t^3)$ with $L_F=G^\dagger F^{-1}$. A separated resolvent contour gives the analytic projection at frozen coefficients, its graph is odd under $t\mapsto-t$, and graph invariance gives the linear term. The polar unitary has diagonal blocks $I-\tfrac12t^2 L_F^\dagger L_F$ and $I-\tfrac12t^2 L_F L_F^\dagger$ up to $O(t^4)$, and off-diagonal blocks $-tL_F^\dagger,tL_F$ up to $O(t^3)$. Multiplication gives the high block $F+t^2(E_0+\{L_F^\dagger L_F,F\}/2)+O(t^4)$ and low block $t^2(J_0-G^\dagger F^{-1}G)+O(t^4)$. The common contour and floors give uniform remainders.
+
+For $B$, set $L=\sqrt\lambda C^\dagger T^{-1}$ and $E_B=-\lambda T+\{L^\dagger L,T\}/2$. The spectral blocks are $T+t^2E_B+O(t^4)$ and $t^2\lambda S+O(t^4)$. With $\ell=\log(1/t^2)$,
+$$
+\log B-(\log Q)\otimes I_E
+=\operatorname{diag}(\log T,\log S)+O(t\ell).
+$$
+By continuity of the entropy in fixed dimension $A$ and $N\oplus0$ have entropies differing by $o(1)$. Consequently $\Delta=D(N/(1-\alpha)\Vert T)+o(1)$, so Pinsker gives $N=T+o(1)$. In particular the high block of $A$ has a positive floor as well.
+
+Put $W=M-K^\dagger N^{-1}K$, $V_0=M-LK-K^\dagger L^\dagger+LNL^\dagger$, and $E_A'=KL+L^\dagger K^\dagger-\{L^\dagger L,N\}/2$. In its own spectral coordinates $A$ has low block $t^2W+O(t^4)$, with $W\ge0$ by the Schur complement. In $B$'s spectral coordinates $A$ has blocks $N+t^2E_A'+O(t^4)$ and $t^2V_0+O(t^4)$ on the diagonal. The quadratic form of $A$ on $(-tL^\dagger,I)^{\mathsf T}$ gives $V_0\ge0$.
+
+The exact marginal entropy is
+$$
+D(P\Vert Q)=(1-p)\log(1-p)+p\log p-(1-\alpha)\log(1-q)-\alpha\log q .
+$$
+Its coefficient of $\ell$ after division by $t^2$ is $1-2p$. The low joint entropy is $t^2[\operatorname{Tr}W\log W-\ell\operatorname{Tr}W]+O(t^4(1+\ell))$, by Weyl's bound and the $O(h(1+|\log h|))$ modulus for $x\log x$ on bounded nonnegative arguments. This includes a singular $W$. The high joint entropy correction in $t^2$ units is $\operatorname{Tr}K^\dagger(\log N+I)N^{-1}K$, by the graph formula and cyclicity. The cross entropy in $B$'s coordinates has corrections $\operatorname{Tr}N D\log_T[E_B]$, $\operatorname{Tr}E_A'\log T$ and $\operatorname{Tr}V_0\log(\lambda S)-\ell\operatorname{Tr}V_0$. In particular $\operatorname{Tr}(V_0-W)=\|N^{-1/2}(K-NL^\dagger)\|_2^2$. Subtracting the marginal term yields
+$$
+\begin{aligned}
+\frac{\Delta}{t^2}
+&=\frac{1-\alpha}{t^2}D\big(N/(1-\alpha)\Vert T\big)
+ +\ell\big(\|N^{-1/2}(K-NL^\dagger)\|_2^2-(1-2p)\big)
+ +F_t+O(t^2(1+\ell)),\\
+F_t
+&=\frac{(1-\alpha)\log(1-\alpha)}{t^2}
+ +\operatorname{Tr}K^\dagger(\log N+I)N^{-1}K
+ -\operatorname{Tr}N D\log_T[E_B]-\operatorname{Tr}E_A'\log T\\
+&\quad +\operatorname{Tr}W\log W-\operatorname{Tr}V_0\log(\lambda S)
+ +\kappa-\kappa\log\kappa-\lambda+(\kappa+1)\log\lambda .
+\end{aligned}
+\tag{106.4}
+$$
+
+Set $J_t=K-NL^\dagger-N$ and $d_N=\|N-T\|_1$. In the logarithmic bracket the difference from $\|N^{-1/2}J_t\|_2^2$ is $2\operatorname{Re}\operatorname{Tr}(K-NL^\dagger)-\operatorname{Tr}N-(1-2p)=O(t^2+d_N)$, by the exact traces and $\operatorname{Tr}TL^\dagger=0$. The first term is bounded below by $c_0d_N^2/t^2-O(t^2)$ for a constant $c_0>0$ by Pinsker. Completing the square absorbs $O(\ell d_N)$ into half that quadratic at cost $O(t^2\ell^2)$. Since $F_t$ is bounded, $\Delta=O(t^2)$ forces
+$$
+N=T+O(t),\qquad K=T+\sqrt\lambda C+O(\ell^{-1/2}),\qquad
+\nu_t=\ell\|N^{-1/2}J_t\|_2^2=O(1).
+\tag{106.5}
+$$
+
+Restore subscripts for the moving reference. Put $H_t=(N/(1-\alpha)-T_t)/t$. Then $V_0=W+T_t+O(\ell^{-1/2})$ and $\operatorname{Tr}W=\kappa_t-\lambda_t f_t+O(\ell^{-1/2})$, where $f_t=\operatorname{Tr}C_t^\dagger T_t^{-1}C_t$. The normalized high entropy gives the BKM quadratic $B_{H_t}^{(T_t)}=\tfrac12\operatorname{Tr}H_t D\log_{T_t}[H_t]$ up to $O(t)$. In the smooth high terms of $F_t$, substitute $N=T_t$ and $K=T_t+\sqrt{\lambda_t}C_t$. The log terms combine into $\operatorname{Tr}T_t\log T_t$ because $K-T_tL^\dagger=T_t$. The other terms there give $1+\lambda_t$ using $\operatorname{Tr}T_t D\log_{T_t}[E_B]=\operatorname{Tr}E_B$ and $\operatorname{Tr}K^\dagger T_t^{-1}K=1+\lambda_t f_t$. Thus
+$$
+\frac{\Delta}{t^2}= B_{H_t}^{(T_t)}+a_t+\operatorname{Tr}W(\log W-\log S_t)
+ -\kappa_t\log\kappa_t+(\kappa_t-\operatorname{Tr}W)\log\lambda_t
+ +\nu_t+O(\ell^{-1/2}+t\ell),
+\tag{106.6}
+$$
+where $a_t=\operatorname{Tr}T_t(\log T_t-\log S_t)$. Passing to a common subsequential limit of $H_t,W,\nu_t$ gives the stated budget. The conditional decomposition follows by normalizing $U$ and $S$. The log-sum inequality for the two weights $(m,\lambda f)$ relative to $(\kappa s,\kappa f)$, each of total $\kappa$, gives $r_{\min}\ge0$.
+
+For the ordinary return let $E_j$ insert the environment in $Q$-coordinate $j$, and again use current coefficients. The spectral blocks of $B$ give the normalized columns
+$$
+\frac{\sqrt B E_0}{\sqrt{1-q}}=
+ \begin{pmatrix}\sqrt T\\t\sqrt\lambda C^\dagger T^{-1/2}\end{pmatrix}+O(t^2),
+\qquad
+\frac{\sqrt B E_1}{\sqrt q}=
+ \begin{pmatrix}T^{-1/2}C\\\sqrt S\end{pmatrix}+O(t).
+$$
+Weighting their products by the entries of $P$ gives the recovered bright block $T+t(V\sqrt T+\sqrt T V^\dagger)+O(t^2)$, upper cross block $t(\sqrt\lambda C+\sqrt T\sqrt S)+O(t^2)$, and an $O(t^2)$ rare block. The two factors in each bright product occur in the displayed order, including when $T$ and $C$ do not commute. Subtracting the return from $A$ and using (106.5) proves the error limit in (106.2).
+
+For the joint bound let $Z$ be a Hermitian contraction with bright and upper cross blocks $Z_0,Z_1$. Put $\mu=\operatorname{Tr}TZ_0$ and $v=\operatorname{Tr}T(Z_0-\mu I)^2$. Since $Z^2\le I$, $\operatorname{Tr}T Z_1 Z_1^\dagger\le1-v$. In an eigenbasis of $T$ the inverse log derivative has the logarithmic-mean multiplier, bounded by the arithmetic mean. Weighted Cauchy–Schwarz after centering gives $|\operatorname{Tr}HZ_0|\le\sqrt{2B_Hv}$. The bright coupling is traceless since $\operatorname{Tr}\sqrt T V=\operatorname{Tr}C=0$. Its pairing with $Z_0-\mu I$ costs at most $2\sqrt{fv}$ by Hilbert–Schmidt Cauchy–Schwarz. The cross pairing costs at most $2\sqrt{g(1-v)}$ by factoring $T-\sqrt T\sqrt S=\sqrt T(\sqrt T-\sqrt S)$. Maximizing the sum over $v\in[0,1]$ and using trace-norm duality proves (106.3). $\square$
+
+## 107. Exact variational envelope and attainment
+
+**Theorem 107.1 (Sharp fixed-profile envelope).** Fix a limiting reference profile in (106.1) with $m\ge0$ and $2\le\dim E<\infty$. At a target true scaled loss $d=\lim\Delta/t^2=c^{-2}>0$ with $c=\lim t/\sqrt\Delta\in(0,\infty)$, feasibility requires $d\ge a+r_{\min}$. Put $w=d-a-r_{\min}$, $F_0=F(0)$, and for the bright compression $Z_0$ of a Hermitian contraction $Z$ on $\mathbb C^2\otimes E$ use
+$$
+\mathcal K_T(Z_0)=\int_0^1 T^u(Z_0-\operatorname{Tr}(TZ_0)I)T^{1-u}\,du,
+\qquad v_T(Z_0)=\operatorname{Tr}Z_0\mathcal K_T(Z_0).
+$$
+For every $w\ge0$ the exact supremum of $\limsup e/t$ over physical sources and reference paths with this limit and scaled loss is attained and equals
+$$
+\mathcal E(w)=\max_{Z=Z^\dagger,\,\|Z\|\le1}
+ \left[\operatorname{Tr}ZF_0+\sqrt{2w\,v_T(Z_0)}\right].
+\tag{107.1}
+$$
+The exact squared-score envelope is $\mathcal E(w)^2/d$. For a prescribed moving path with $m>0$ the same formula holds. On a prescribed moving path with $m=0$, set $m_t=\kappa_t-\lambda_t f_t$ and suppose $\sqrt\ell\,(-m_t)_+\to d_{\rm mov}<\infty$. On that path the target loss is feasible exactly when the reduced budget $w=d-a-r_{\min}-d_{\rm mov}^2/(4\kappa)$ is nonnegative. In that case (107.1) uses this reduced budget. These conditions apply along the prescribed path or the subsequence on which the scaled negative part converges to $d_{\rm mov}$. If the scaled negative part diverges along a subsequence, bounded scaled loss is impossible there. In environment dimension one the joint marginal equals the joint state up to the trivial environment and $\Delta=0$.
+
+*Proof.* Equation (106.2) bounds $B_H$ by $d-a-r_{\min}$. The inverse log derivative applied to $Z_0-\operatorname{Tr}(TZ_0)I$ is $\mathcal K_T(Z_0)$ by the spectral formula for the logarithmic mean, including repeated eigenvalues. Its trace is zero and $v_T(Z_0)\ge0$. Thus the largest pairing of $Z_0$ with traceless $H$ subject to $B_H\le w$ is $\sqrt{2w\,v_T(Z_0)}$. Trace-norm duality and compactness give (107.1) as an upper bound. For a maximizing $Z$ of positive variance take $H=\sqrt{2w/v_T(Z_0)}\,\mathcal K_T(Z_0)$. If the variance vanishes then $Z_0$ is scalar and every $H$ with $B_H=w$ has zero pairing with it. At $w=0$ use $H=0$.
+
+To realize these choices, first use $m>0$. With current coefficients put
+$$
+\begin{aligned}
+N&=(1-\alpha)(T_t+tH),\\
+K&=(1-2p)\sqrt{1-t^2}\,T_t+\sqrt{\lambda_t}C_t+Z'/\sqrt\ell,\qquad
+b_t=\alpha/t^2-\operatorname{Tr}K^\dagger N^{-1}K,\\
+M&=K^\dagger N^{-1}K+(b_t/m)U .
+\end{aligned}
+\tag{107.2}
+$$
+Here $U\ge0$ has trace $m$ and $Z'$ is traceless with $\|T^{-1/2}Z'\|_2^2=\nu$. Such a perturbation exists for any $\nu\ge0$ in dimension at least two. The traces are the prescribed ones, $b_t\to m>0$, and the source Schur complement is $t^2 b_t U/m$. Direct substitution gives $J_t=Z'/\sqrt\ell+O(t)$ and hence $\nu_t\to\nu$. These estimates let us simplify (106.4) to (106.6) directly on the constructed pair. With $U>0$ the source is faithful with least eigenvalue bounded below at order $t^2$ by the Schur congruence. Singular $U$ is allowed directly. For equality take $Z'=0$ and $U=mS/s$, or take $Z'=0$ and $W=b_t S_t/\operatorname{Tr}S_t$ at the current coefficients. This realizes the required loss and the error in (107.1).
+
+At $m=0$ one has $\kappa=\lambda f>0$ and $U=0$. Expanding the trace with $K=N+NL^\dagger+J_t$ and using $\operatorname{Tr}J_t=O(t)$ gives
+$$
+\operatorname{Tr}W=m_t-2\operatorname{Re}\operatorname{Tr}LJ_t-\|N^{-1/2}J_t\|_2^2+O(t).
+$$
+Here $\|L N^{1/2}\|_2\to\sqrt\kappa$. Since $\operatorname{Tr}W\ge0$, Cauchy–Schwarz gives $(-m_t)_+\le2\|L N^{1/2}\|_2\|N^{-1/2}J_t\|_2+O(t)$, where the remainder is bounded above by a constant times $t$. Multiplying by $\sqrt\ell$ shows that $\nu\ge d_{\rm mov}^2/(4\kappa)$ along each convergent budget subsequence. For the converse keep $N$ as in (107.2), replace the reference coupling term in $K$ by $(1-\varepsilon_t)\sqrt{\lambda_t}C_t$, set $Z'=0$, and use $W=b_t S_t/\operatorname{Tr}S_t$. The exact marginal traces still hold and
+$$
+b_t=\kappa_t-(1-\varepsilon_t)^2\lambda_t f_t+O(t).
+$$
+Take
+$$
+\varepsilon_t=\max\left\{\sqrt{\nu/(\lambda_t f_t\ell)},\
+ 1-\sqrt{\min(1,\kappa_t/(\lambda_t f_t))}+L_0t\right\}.
+$$
+Write $\eta_t=1-\sqrt{\min(1,\kappa_t/(\lambda_t f_t))}$. Then $\kappa_t-(1-\eta_t)^2\lambda_t f_t=(m_t)_+$. The derivative of $\kappa_t-(1-\varepsilon)^2\lambda_t f_t$ with respect to $\varepsilon$ tends to $2\kappa>0$ near $\eta_t$. Thus the increment $L_0t$, with $L_0$ fixed sufficiently large, ensures $b_t$ is at least a positive constant times $t$ after the $O(t)$ error. Rationalizing the square root gives $\eta_t=(-m_t)_+/[\lambda_t f_t(1+\sqrt{\kappa_t/(\lambda_t f_t)})]$, including when $m_t$ changes sign. The product of the second expression in the maximum with $\sqrt\ell$ tends to $d_{\rm mov}/(2\kappa)$. Since $J_t=-\varepsilon_t\sqrt{\lambda_t}C_t+O(t)$ and $\lambda_t f_t\to\kappa$, one has $\nu_t\to\nu$ for every $\nu\ge d_{\rm mov}^2/(4\kappa)$, including equality. As in the interior construction, the estimates of the current blocks give (106.6) directly. On the prescribed path choose $\nu=d_{\rm mov}^2/(4\kappa)$ and use $H=0$ at $w=0$ or a maximizing $H$ with $B_H=w$ at $w>0$. This realizes (107.1) with the reduced budget. On the constant profile $d_{\rm mov}=0$, so taking $\nu=0$ gives the original budget. On the constant boundary profile the latter choice gives a source least eigenvalue of order $t^3$. All these attainments use actual partial trace with the exact marginals and the reference floor of (106.1). Positive $d$ yields $\Delta>0$ eventually. $\square$
+
+**Corollary 107.2 (A strict gap for each fixed limiting profile with $a>0$).** In (106.1), with $\Delta>0$ and $\Delta\to0$, the limsup of $e^2/\Delta$ is strictly below six if $a>0$. If $d=\lim\Delta/t^2>0$ is finite, a pointwise ceiling is
+$$
+\limsup\frac{e^2}{\Delta}\le
+ \frac{(\sqrt{2(d-a-r_{\min})}+2\sqrt f)^2+4g}{d}.
+\tag{107.3}
+$$
+At $a=0$ the bound is two when $\Delta>0$, $\Delta\to0$ and $\liminf\Delta/t^2>0$, including diverging scaled loss.
+
+*Proof.* Jensen's inequality in the $T,S$ eigenbases with weights $T_i|\langle i,j\rangle|^2$ gives $a\ge-2\log\operatorname{Tr}\sqrt T\sqrt S\ge f+g$. At $a>0$ one has $g>0$, since $g=0$ forces $S=T$. Equations (106.2)–(106.3) give (107.3), as well as the ceiling $6-[6(a-f-g)+2g+6r_{\min}]/d$ for positive finite $d$. Take subsequences on which $\Delta/t^2$ converges in $[0,\infty]$. In the finite case Theorem 106.1 forces $m\ge0$. For $a>0$ define $b=a+r_{\min}>0$ in this case. The scaled loss limit is at least $B_H+b$, and dividing the joint bound by $B_H+b$ gives the Rayleigh quotient at $(\sqrt{B_H},\sqrt b)$ for
+$$
+\begin{pmatrix}2&2\sqrt{2f/b}\\2\sqrt{2f/b}&4(f+g)/b\end{pmatrix}.
+$$
+The largest eigenvalue of this matrix is at least two. Subtracting the matrix from $6I$ gives leading minor $4$ and determinant $8[3(b-f-g)+g]/b>0$, so the same profile-dependent ceiling is strictly below six on every finite scaled-loss subsequence. Along $\Delta/t^2\to\infty$ the nearly aligned limit in §103 gives a ceiling of two, since $\Delta\to0$ and $t/\sqrt\Delta\to0$. If $m<0$, all scaled loss escapes to infinity by Theorem 106.1 and the same coefficient-two bound applies. At $a=0$ one has $f=g=0$, and the finite positive $d$ claim follows from $\|F(H)\|_1^2\le2B_H\le2d$. The case $a=0,\ d=0$ remains undecided by these leading expansions. $\square$
+
+## 108. Signed amplitudes at the same scaling
+
+**Proposition 108.1 (The surviving signed interference).** On the subsequences of Theorem 106.1 take the physical $d_{ij}$ and $\mathcal L$ of §102. With $J=\mathrm D(\sqrt{\cdot})_T[H]$ the Fréchet derivative of the square root at $T$, and $G=\sqrt T-\sqrt S$, the limits of $d_{ij}^\dagger/t$ are
+$$
+\begin{aligned}
+ D_{00}&=\begin{pmatrix}J&\sqrt\lambda V\\-\sqrt\lambda V^\dagger&0\end{pmatrix},&
+ D_{01}&=\begin{pmatrix}-V&0\\G&0\end{pmatrix},\\
+ D_{11}&=\begin{pmatrix}0&-\sqrt\kappa V\\
+    \sqrt\lambda V^\dagger&\sqrt U-\sqrt\kappa\sqrt S\end{pmatrix},&
+ D_{10}&=0 .
+\end{aligned}
+\tag{108.1}
+$$
+In particular
+$$
+\begin{aligned}
+L_*=\lim\frac{\mathcal L}{t^2}
+ &=\|J\|_2^2+(3\lambda+\kappa)f+f+g+\|\sqrt U-\sqrt\kappa\sqrt S\|_2^2\\
+ &\quad-2k(\log(\kappa/\lambda))(\lambda+\sqrt{\lambda\kappa})f,\qquad
+ B_H+a+r(U)+\nu-L_*\ge0.
+\end{aligned}
+\tag{108.2}
+$$
+
+*Proof.* Let $M_0=\sqrt{1-t^2}E_0+tE_1$, $M_1=-tE_0+\sqrt{1-t^2}E_1$, and let $u_{ji}$ be the scalar in $E_j^\dagger M_i=u_{ji}I_E$. For $X=\sqrt A$ and $Y=\sqrt B$,
+$$
+ d_{ij}^\dagger=u_{ji}\left[E_jM_i^\dagger X-\sqrt{p_i}\,(Y E_j/\sqrt{q_j})M_i^\dagger\right].
+$$
+The source graph expansion gives the bright, upper cross and rare blocks of $X$ as $\sqrt N+O(t^2)$, $tN^{-1/2}K+O(t^2)$ and $t\sqrt W+O(t^2)$, respectively. The last estimate uses the $1/2$-Hölder bound for the square root on the scaled positive low block $W+O(t^2)$. Insert (106.5) and the normalized columns of $Y$ into the exact identity. This gives (108.1), with $\|d_{10}\|_2\le2\sqrt p\,t$ also following from the cell mass. The surviving mixed pairing is $\operatorname{Re}\langle D_{00},D_{11}\rangle=-(\lambda+\sqrt{\lambda\kappa})f$, with frequency difference tending in absolute value to $|\log(\kappa/\lambda)|$ and $k(0)=1$. The $01$ pairings have multipliers $O(t\ell)$. The signed inequality $\mathcal L\le\Delta$ of §§93 and 102 on the same pair gives the slack in (108.2). $\square$
+
+## 109. A faithful scalar Schur profile attaining the ceiling
+
+**Proposition 109.1 (Saturation and exact comparison on a faithful family).** On $E=\mathbb C^2$ let $X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and take
+$$
+ T=D=I/2,\quad C=-yX_0/2,\quad S=x^2I/2,\quad
+ y=\sqrt{1-x^2},\quad 0<x<1,\quad H=hX_0,\quad h\ge0 .
+$$
+For fixed $\kappa,\lambda>0$ with $m=\kappa-\lambda y^2>0$, the constant-profile construction (107.2) with $U=mI/2$, $\nu=0$ saturates (107.3) at every feasible positive finite $d$ by taking $h=\sqrt{(d-a-r_{\min})/2}$.
+
+For $x=4/5,\ y=3/5,\ \lambda=1/64,\ \kappa=1/4,\ h=2/5$, the actual faithful pair has $p=t^2/4,\ q=t^2/64,\ m=391/1600$ and noncommuting $P,Q$. It satisfies $A\ge t^2 I/120$, $B\ge t^2 I/800$ for $0<t\le1/16$, and
+$$
+D_*=\lim\frac{\Delta}{t^2}=
+ \frac8{25}+2\log(5/4)+\frac{391}{1600}\log(391/256)-\frac9{1600}\log16,
+\qquad
+N_*=\lim\frac{e^2}{t^2}=\frac{104}{25}.
+\tag{109.1}
+$$
+The ordinary score tends to $N_*/D_*\in(4.870,4.871)$. The direct endpoint inequality of §93 already certifies $e^2\le6\Delta$ for small $t$ on this pair, with limiting squared ceiling in $(5.148,5.150)$. The centered expression (93.4) on $\{00,01,11\}$ at the actual centered norm has limiting squared ceiling in $(6.380,6.382)$, and the actual-cell ceiling (103.1) lies in $(7.740,7.745)$. The quotient with the logistic denominator on this same pair has limit $N_*/L_*\in(6.559,6.560)$.
+
+*Proof.* Here $f=y^2,\ g=(1-x)^2,\ a=-2\log x,\ B_H=2h^2$, and $U/m=S/s$, so $d=2h^2+a+r_{\min}$. Diagonalizing $X_0$ splits $F(H)$ into two Hermitian matrices with diagonal $(\pm(h+y),0)$ and off-diagonal $(1-x)/2$. Their total trace norm is $2\sqrt{(h+y)^2+(1-x)^2}$, yielding (109.1) and equality in (107.3).
+
+For the stated rational profile, $N\ge9I/20$ and $(1-q)T\ge9I/20$ for $0<t\le1/16$. The source cross coefficient obeys $\|K\|\le43/80$, $\operatorname{Tr}K^\dagger K\le51/100$, by $\sqrt\lambda C=-3X_0/80$ and $\operatorname{Tr}C=0$. Also $\alpha/t^2\ge6/5$. Hence $b_t\ge6/5-17/15=1/15$ and the source Schur complement is $t^2 b_t I/2\ge t^2 I/30$. The reference Schur complement is $qS=t^2 I/200$. Each inverse Schur triangular factor has norm at most two, by $t\le1/16$, the bright floor $9/20$ and cross-coefficient bounds $43/80$ and $3/80$. This gives the stated joint floors.
+
+Write $k_*=k(\log16)$ and $b_*=(\sqrt m-\sqrt\kappa\,x)^2$. From (108.1)–(108.2),
+$$
+\begin{aligned}
+ L_* &= h^2+2\lambda y^2+2(1-x)+(\lambda+\kappa)y^2+b_*
+             -2k_*(\lambda+\sqrt{\lambda\kappa})y^2,\\
+ C_* &= 2(1-x)+(1-k_*)^2[(\lambda+\kappa)y^2+b_*],\qquad
+ \beta=\frac{2}{1+k_*}.
+\end{aligned}
+$$
+Here $D_{01}$ is Hilbert–Schmidt orthogonal to $D_{11}$. The $00,11$ kernel block has off-diagonal $k_*$ and $01$ supplies a separate unit entry. Centering at frequency $00$ gives squared norm $C_*$ and endpoint evaluation constant $\beta$ for the centered part. The (93.4) ceiling is $4(\sqrt{L_*-C_*/\beta}+\sqrt{C_*})^2/D_*$, since the omitted cell is $o(t)$. The (103.1) ceiling is $(\sqrt2+2\sqrt{2(1-x)/D_*})^2$. By summing the actual cells at the endpoint, the direct ceiling is
+$$
+\frac{4[(h+y)^2+(1-x)^2+(\sqrt\lambda-\sqrt\kappa)^2y^2+b_*]}{D_*}.
+$$
+It strictly exceeds the attained (107.3) value on the same true Umegaki denominator. The rational replay encloses these expressions, checks $0<L_*<D_*$, and verifies the stated positivity margins. With constant coefficients, $Z'=0$ and faithful $U$, (106.4)–(106.6) give scaled loss error $O(t(1+\ell))$ and the root formulas give the corresponding error for the scaled return and signed energy. Hence the strict comparisons persist for all sufficiently small $t$ on this single path. $\square$
+
+The strict gap of Corollary 107.2 can tend to zero as the limiting profile varies. In the scalar construction take $\kappa=\lambda=1$, $h=y/2$ and $x=\sqrt{1-y^2}$. Then $r_{\min}=0$, and after taking $t\downarrow0$ within each profile the attained ratio $[9y^2+4(1-x)^2]/[y^2/2-\log(1-y^2)]$ tends to six as $y\downarrow0$.
+
+## 110. Predecessor, audit and remaining scope
+
+This append follows the exact Theory #224 predecessor, merge `ed446436ec93f5e0ae932bd843d9a2a42ce918ef`. The dimension-uniform statement (103.1) and its arbitrary relative rates remain applicable. Proposition 104.1 uses $q=t^8$ and reuses Proposition 95.1. In (106.1) the two rare eigenvalues are both of squared-angle order and the $00,11$ frequency difference can have a finite limit. Equations (106.4)–(106.6) charge the forced source-coherence mismatch and rare population to the actual Umegaki loss. The joint trace estimate then gives the attained profile-dependent envelope and the strict improvement over the older direct endpoint ceiling in §109. [Theory #224](https://github.com/the-omega-institute/trureturing-source-theories/pull/224) · [Pinned predecessor](https://github.com/the-omega-institute/trureturing-source-theories/blob/ed446436ec93f5e0ae932bd843d9a2a42ce918ef/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#102-finite-critical-angle-bound-for-ordinary-petz-recovery)
+
+The direct endpoint combined with the new loss budget also yields a strict gap on this fixed-profile sector when $a>0$. Indeed, summing (108.1) bounds the endpoint numerator in $t^2$ units by
+$$
+4\left[\|J-V\|_2^2+g+(\sqrt\lambda-\sqrt\kappa)^2 f
+       +\|\sqrt U-\sqrt\kappa\sqrt S\|_2^2\right].
+$$
+The logarithmic divided difference bounds $\|J\|_2^2$ by $B_H/2$, using $(r+1)\log r\ge2(r-1)$ for $r\ge1$ on ratios of square roots of eigenvalues of $T$. The last two terms inside the bracket sum to at most $r(U)$ by the affinity bound applied to $U\oplus(\lambda f)$ and $\kappa S\oplus(\kappa f)$, both of trace $\kappa$. This gives at most $6(B_H+f)+4g+4r(U)$. Dividing by the true budget in (106.2) gives a strict gap for bounded scaled loss, and §103 treats diverging scaled loss. The joint trace bound removes the rare-amplitude terms and attains (107.3) on the scalar profiles of §109.
+
+The physical cells and endpoint inequality come from Theory #197. The nearly aligned limit uses Theory #215 and #224, with Yang v2 supplying the antecedent measured-entropy bound on the logistic average of rotated returns. The ordinary return in §106 is the canonical $s=0$ return. The proof and audit companions document the prior block projection and Schur calculations, the corrected noncommuting bright term and the endpoint comparison. The final author proof includes the Rayleigh-quotient ceiling derived in the audit. The final fidelity audit records the scope qualifications for the attained envelope and verifies the boundary construction and the final replay. The replay adds rational checks of the explicit finite positivity margins in §109. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #215](https://github.com/the-omega-institute/trureturing-source-theories/pull/215) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2) · [Proof](../petz-critical-budget-sharp-20261202/proof.txt) · [Independent audit](../petz-critical-budget-sharp-20261202/audit.txt) · [Final fidelity audit](../petz-critical-budget-sharp-20261202/final-fidelity.txt) · [Exact rational replay](../petz-critical-budget-sharp-20261202/exact_replay.py)
+
+The strict gap uses the fixed-dimensional sector (106.1), including its fixed positive normalized floors for $T_t$ and $S_t$, with $\Delta>0$, $\Delta\to0$ and $a>0$. The envelope uses the same reference floors and a fixed limiting profile with $\dim E\ge2$ at a feasible finite positive scaled loss. It includes $a=0$ at positive scaled loss and uses the reduced-budget condition of Theorem 107.1 for a prescribed moving $m=0$ path. An erased maximally mixed spectator preserves the marginals, the true loss, the ordinary error and the signed Gram of the constructed examples. For unrestricted data, growing environments, collapsing normalized floors, disparate rates beyond this scaling, $a=0$ with $\Delta=o(t^2)$, and general finite loss remain open for this analysis. Open Problem 8.1 still asks whether $C(2)=6$ over all supported finite rank-two-output data with positive true loss. [Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
+
+## 追加锚（本行以下为增补区）

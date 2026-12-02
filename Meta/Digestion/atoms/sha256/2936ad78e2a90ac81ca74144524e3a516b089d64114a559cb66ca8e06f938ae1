@@ -1,0 +1,28 @@
+**Proposition 108.1 (The surviving signed interference).** On the subsequences of Theorem 106.1 take the physical $d_{ij}$ and $\mathcal L$ of §102. With $J=\mathrm D(\sqrt{\cdot})_T[H]$ the Fréchet derivative of the square root at $T$, and $G=\sqrt T-\sqrt S$, the limits of $d_{ij}^\dagger/t$ are
+$$
+\begin{aligned}
+ D_{00}&=\begin{pmatrix}J&\sqrt\lambda V\\-\sqrt\lambda V^\dagger&0\end{pmatrix},&
+ D_{01}&=\begin{pmatrix}-V&0\\G&0\end{pmatrix},\\
+ D_{11}&=\begin{pmatrix}0&-\sqrt\kappa V\\
+    \sqrt\lambda V^\dagger&\sqrt U-\sqrt\kappa\sqrt S\end{pmatrix},&
+ D_{10}&=0 .
+\end{aligned}
+\tag{108.1}
+$$
+In particular
+$$
+\begin{aligned}
+L_*=\lim\frac{\mathcal L}{t^2}
+ &=\|J\|_2^2+(3\lambda+\kappa)f+f+g+\|\sqrt U-\sqrt\kappa\sqrt S\|_2^2\\
+ &\quad-2k(\log(\kappa/\lambda))(\lambda+\sqrt{\lambda\kappa})f,\qquad
+ B_H+a+r(U)+\nu-L_*\ge0.
+\end{aligned}
+\tag{108.2}
+$$
+
+*Proof.* Let $M_0=\sqrt{1-t^2}E_0+tE_1$, $M_1=-tE_0+\sqrt{1-t^2}E_1$, and let $u_{ji}$ be the scalar in $E_j^\dagger M_i=u_{ji}I_E$. For $X=\sqrt A$ and $Y=\sqrt B$,
+$$
+ d_{ij}^\dagger=u_{ji}\left[E_jM_i^\dagger X-\sqrt{p_i}\,(Y E_j/\sqrt{q_j})M_i^\dagger\right].
+$$
+The source graph expansion gives the bright, upper cross and rare blocks of $X$ as $\sqrt N+O(t^2)$, $tN^{-1/2}K+O(t^2)$ and $t\sqrt W+O(t^2)$, respectively. The last estimate uses the $1/2$-Hölder bound for the square root on the scaled positive low block $W+O(t^2)$. Insert (106.5) and the normalized columns of $Y$ into the exact identity. This gives (108.1), with $\|d_{10}\|_2\le2\sqrt p\,t$ also following from the cell mass. The surviving mixed pairing is $\operatorname{Re}\langle D_{00},D_{11}\rangle=-(\lambda+\sqrt{\lambda\kappa})f$, with frequency difference tending in absolute value to $|\log(\kappa/\lambda)|$ and $k(0)=1$. The $01$ pairings have multipliers $O(t\ell)$. The signed inequality $\mathcal L\le\Delta$ of §§93 and 102 on the same pair gives the slack in (108.2). $\square$
+
