@@ -1,0 +1,15 @@
+**Lemma 15.1 (Exact mark law and exponential likelihood classification).** Let $P,Q$ be the null and alternative laws of the full classical record formed by $N$ and the string of central number-bit blocks. Write $S=\log(dP/dQ)$ and let $J$ count the resolved rare sites in the bit-zero tail. Under $P$,
+$$
+J\sim\operatorname{Pois}(\Lambda_K p_K),\qquad
+p_K=\frac{\nu(1-2^{-h})}{K+1}.
+$$
+If $\Lambda_K/M\to1$, then for every fixed $u>0$ and $0<t<1$,
+$$
+P(|S-cKJ|>uM)\le \exp[-tuM+O_t(K^t)].
+$$
+For every fixed integer $l\ge0$ and fixed $a$ strictly between $lc/\lambda$ and $(l+1)c/\lambda$, the null probabilities of the symmetric differences of $\{J\le l\}$ with $\{S/M<a\}$ and with $\{S/M\le a\}$ are exponentially small in $M$.
+
+Proof. Keep the coherent head as one block. The common Poisson weight for $N$ cancels in the likelihood ratio, so $S$ is the sum of the one-copy number log likelihoods. The null bit-zero tail has mass $1/[2(K+1)]$. Its conditional pair weights are $2^{-i}$ for $1\le i\le h$, with resolved rare share $3/5$, and its merged weight is $2^{-h}$. The probability of a mark is therefore $p_K$. Conditional on $N$, the count is binomial with parameters $N,p_K$. Averaging its generating function $(1+p_K(z-1))^N$ over the clock gives $\exp(\Lambda_K p_K(z-1))$.
+
+Write the one-copy log likelihood as $cK$ times the mark indicator plus $U$. At resolved offset $i$ the label contributes $-i\log 2+\log((K+i)(K+i+1)/(K+1))$. The residual within-pair term is uniformly bounded at a common site and equals $ci+\log(6/5)$ at a marked site. Since $0<c<\log 2$, the resolved remainders obey $|U|\le\log K+i\log 2+C$ for a constant $C$ independent of $K,i$. At the merged site $U=-h\log 2+\log(1+h/(K+1))$, and off the bit-zero tail $U=0$. For fixed $0<t<1$ the conditional moment of $\exp(t|U|)$ given a tail visit is $O_t(K^t)$, using the sum of $2^{-(1-t)i}$ and the merged contribution. The visit count is Poisson with mean $\Lambda_K/[2(K+1)]=O(1)$. The compound Poisson moment then gives $\log\mathbb E_P\exp(t\sum|U|)=O_t(K^t)$. Markov's inequality yields the bound, and choosing $u$ below both distances to the endpoints of the gap proves the classification. At a fixed negative threshold the same estimate gives exponentially small null mass because $J\ge0$.
+

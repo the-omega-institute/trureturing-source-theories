@@ -1,0 +1,287 @@
+Independent audit of Poisson copy clocks for the lagged split Ising experiment
+2026-12-02
+
+Verdict
+
+The signed subexponential calibration theorem in proof.txt is correct for
+the stated high cutoffs, hypothesis orientation, and unconditional type I
+constraint on the common observed direct sum. Both endpoint selections and
+the fixed-b example pass. The proof uses the actual finite number laws and
+accounts for every collective effect. The exact mean case is outside the
+signed theorem. Section 6 below proves strict interior bounds for that case.
+
+Audited proof.txt SHA-256
+f1695ad358e146213966775fec8141792c1fc2d18a653872eec68dda547e61fb
+
+I read the primary manuscript YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md
+from the following local merge objects. The hashes below identify the
+manuscript bytes at each pin.
+
+Theory #222, §§9–12, merge 5f4325f6aa87dbe33a87adc41ee6d9b919e45665
+SHA-256 34699cd5e1a5d987aeec437c7ab40b5275534bb88b94e7e558b4a9ae7f6eb548
+https://github.com/the-omega-institute/trureturing-source-theories/blob/5f4325f6aa87dbe33a87adc41ee6d9b919e45665/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md#9-a-fixed-noncentralizer-experiment-on-split-ising-intervals
+
+Theory #228, §14, merge dd68e0e2a06653b7244d60253cc4d518273c0d46
+SHA-256 b17b753e81937d95ba77e885d3b3debeb5457dc5a7eb79a4ee2595cb9fb0665c
+https://github.com/the-omega-institute/trureturing-source-theories/blob/dd68e0e2a06653b7244d60253cc4d518273c0d46/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md#14-synchronized-copy-counts-at-a-poisson-boundary
+
+1. Exact finite number laws and observed copy count (proof.txt 3–12, 27–44)
+
+Use natural logs, m=2K, n=2(K+h), K=4^k and h=floor(sqrt(K)). All
+resolved pairs K+i, 1<=i<=h, lie in the high stay of #222 Corollary 10.2
+for k>=1. Under both hypotheses the bit-zero tail mass is 1/[2(K+1)].
+Conditional on that tail, the returned (null) resolved pair masses are
+2^(-i), and the source (alternative) masses are (K+1)/[(K+i)(K+i+1)].
+The respective within-pair rare shares are 3/5 and exp[-c(K+i)]/2,
+with c=5/24. The respective merged masses are 2^(-h) and (K+1)/(K+h+1).
+These are normalized conditional probabilities. The common head includes
+its coherences and has exactly the same conditional density under the two
+hypotheses. The bit-one tail and common prefix factors agree as well.
+
+In a copy-count sector, take the central block record of every copy, with
+the coherent head as a single block. Conditioning an effect on the record
+and slicing the common normalized densities preserves both expectations.
+Each resulting effect is collective on N copies of the two-qubit factor.
+Conversely all such record-dependent effects lift by tensoring identities
+and summing blocks. The two remaining densities are K_0 (return) and
+K_(pi/2) (source). They have eigenvalues (13,1,1,1)/16 and their distinguished
+rank-one projectors have overlap 1/2, so the ordered relative entropy is
+(log 13)(13/16 - 7/16)=(3/8)log 13=D, as used in the proof.
+
+Let P and Q be the null and alternative classical laws of the complete
+record x=(N, block string). They contain the identical factor
+exp(-Lambda_K)Lambda_K^N/N!. The joint states are block diagonal also in N,
+so pinching preserves both errors even if effects are represented on a
+Hilbert space allowing off-diagonal entries between sectors. Thus
+S(x)=log(P(x)/Q(x)) is the sum of the one-copy number log likelihoods.
+The N=0 sector is a scalar with S=0. The clock remains relevant to the
+number of qubit pairs and to which records the test accepts. In particular,
+J|N is binomial with p=(3/10)(1-2^(-h))/(K+1). Poisson thinning makes
+J exactly Pois(Lambda_K p) under P. The likelihood ratio identity uses
+the exact source masses regardless of its much smaller rare-site law.
+
+2. Uniform exponential control (proof.txt 32–58)
+
+Write g_{K,i}=(K+i)(K+i+1)/(K+1), d_{K,i}=exp[-c(K+i)]/2.
+For a resolved rare site, the residual after subtracting cK is
+log g_{K,i} - i(log 2-c) + log(6/5). For a resolved common site it is
+log g_{K,i} - i log 2 + log[(2/5)/(1-d_{K,i})]. The merged residual is
+-h log 2+log(1+h/(K+1)), and the residual is zero off the bit-zero tail.
+Since g_{K,i} is between K and a fixed multiple of K, 0<c<log 2, and the
+common-site term is bounded, each resolved |U| is at most log K+i log 2+C
+for a constant independent of K and i. The merged |U| is at most h log 2+C.
+
+For fixed 0<t<1, summing with the exact null pair and merged masses gives
+
+  E_P[exp(t|U|) | bit-zero tail]
+    <= C_t K^t sum_{i=1}^h 2^(-(1-t)i) + C_t 2^(-(1-t)h)
+    <= C'_t K^t.
+
+Let V be the sum of the absolute residuals across the copies. The total
+tail-visit count is Poisson of mean m_K=Lambda_K/[2(K+1)]=O(1), and its
+conditional marks have the exact conditional null tail law. Therefore
+
+  log E_P exp(tV) = m_K (E_P[exp(t|U|) | bit-zero tail]-1) = O_t(K^t).
+
+As |U_total|<=V and M=lambda K, for every fixed u>0,
+
+  P(|U_total|>uM) <= exp[-tuM+O_t(K^t)].
+
+This is uniform in sufficiently large K with bounded Lambda_K/M, and
+is unconditional over the direct sum. Dependence between J and U_total
+is allowed. For fixed a in the gap (lc/lambda,(l+1)c/lambda), choose u
+less than both distances to its endpoints. Either strict or non-strict
+thresholding on S/M then agrees with J<=l on |U_total|<=uM. A negative
+fixed threshold has exponentially small mass since J>=0. These bounds
+are for fixed distances, with constants that can shrink as a approaches
+a support point. They give exponential control at scale M.
+
+3. Calibration sign (proof.txt 14–25, 59–65)
+
+Writing F_j(v)=Pr(Pois(v)<=j) and pi_j(v)=exp(-v)v^j/j!, direct
+differentiation yields F'_j(v)=-pi_j(v). For fixed lambda>0 and fixed
+j>=0, mu=(3/10)lambda>0 and epsilon=F_j(mu) lies strictly between 0 and
+1. On an allowed sequence, or an allowed subsequence, any fixed critical
+threshold B_a={S/M<a} therefore has
+
+  P(B_a)-epsilon = -pi_j(mu) zeta_K + O(zeta_K^2) + O(exp(-gamma_a M))
+                 = -pi_j(mu) zeta_K(1+o(1))
+
+for some gamma_a>0. The second equality follows from -log|zeta_K|=o(K).
+For A_delta={|N/M-1|<=delta}, fixed 0<delta<1, the common Poisson mean
+is M(1+o(1)). Two Chernoff bounds, with the constant prefactor absorbed
+by reducing the rate, give P(A_delta^c)<=exp(-gamma_delta M) eventually.
+The same signed asymptotic holds for P(B_a intersect A_delta)-epsilon.
+This is the intersection meant in line 65. In either neighboring gap the
+margin tends to a strict nonzero constant, using F_{-1}=0 for a negative
+threshold at j=0. The sign convention is consistent with the larger
+clock mean producing a smaller probability of at most j marks.
+
+For x=2^(-h) and Lambda_K=lambda(K+1)(1+b x), one has
+zeta_K=mu[(b-1)x-bx^2]. For b<1 it is eventually negative, for b>1
+eventually positive, and for b=1 exactly -mu x^2. In all three cases
+-log|zeta_K|=O(sqrt(K)). For arbitrary fixed negative b the clock formula
+is understood from a sufficiently large cutoff, where it is positive.
+There are no inverse-power terms in the deviation for this fixed-b family.
+
+4. Type I and type II quantifiers (proof.txt 67–109)
+
+For a fixed threshold with a deficit, fix delta and 0<eta<D. For the
+fixed faithful Bell pair there exist c_eta>0 and tests for every
+sufficiently large integer N with null rejection <=exp(-c_eta N) and
+alternative acceptance <=exp[-N(D-eta)]. For example the test at log
+threshold N(D-eta) has the latter bound and a null rejection bound
+exp[-N(1-s)(D_s^P-D+eta)] for fixed s<1 sufficiently close to one.
+Since N>=(1-delta)M on A_delta, these estimates apply simultaneously to
+all retained records for large K. The type I error of the lifted gated
+test is at most P(B_a)+P(A_delta^c)+exp[-c_eta(1-delta)M]. Its budget
+holds eventually at the literal epsilon. With Q(x)=exp[-S(x)]P(x), its
+type II error is at most exp[-M(a+(1-delta)(D-eta))]. For the lower
+endpoint, take a in the gap just below jc/lambda, using a<0 for j=0.
+For the upper endpoint under positive zeta_K, take a in the critical gap
+and approach (j+1)c/lambda from below. Fix the parameters before taking
+K to infinity, then take the threshold to the desired endpoint and
+send delta and eta to zero. This is a liminf for the optimal exponent.
+https://arxiv.org/abs/0708.4282
+
+For the converse take any feasible effect. Write u_x and v_x for its
+conditional null and alternative Bell acceptance. With alpha>1 fixed
+and r=(alpha-1)/alpha, binary sandwiched Renyi data processing and tensor
+additivity give u_x <= exp(r N D_alpha) v_x^r, with D_alpha for the
+ordered Bell pair. At v_x=0, faithfulness forces u_x=0. For any record
+set C on which S<=aM and N<=n_*, Holder gives the uniform inequality
+
+  Acc_P(C) <= P(C)^(1-r) exp(r n_* D_alpha) [exp(aM) beta]^r.       (1)
+
+Indeed, sum first against P and use sum_C P(x)v_x <= exp(aM) beta. This
+handles varying N without trying to average operators from different
+tensor powers. Take C=B_a intersect A_delta, n_*=(1+delta)M. Every
+feasible test has Acc_P(C)>=P(C)-epsilon. For any target slack eta>0
+choose alpha>1 and delta>0 fixed with (1+delta)D_alpha<D+eta/2. A beta
+<=exp[-M(a+D+eta)] would force Acc_P(C)<=exp[-r eta M/2], impossible
+eventually whenever the surplus is constant or of the stated
+subexponential size. The exclusion holds for all effects at each
+sufficiently large K, including any proposed counterexample subsequence.
+Take a just above (j+1)c/lambda for the general upper bound, or in the
+critical gap approaching jc/lambda from above when zeta_K<0. Sending
+eta to zero gives the matching limsup in each regime.
+
+At fixed K, the infimum over effects is also attained. Each classical
+record admits a compact finite-dimensional effect interval. A diagonal
+subsequence across the countable records and dominated convergence for
+the two probability sums give attainment. Since P and Q have common
+support and the Bell densities are faithful, positive null acceptance
+forces positive type II at the optimum. The quantitative converse works
+directly with the infimum as well. Normalizing by Lambda_K instead of M
+leaves the limits unchanged as Lambda_K/M tends to one.
+
+5. Prior results and scope
+
+Theory #222 Theorem 12.1 already gives the all-collective deterministic
+reduction and the adjacent bounds at a Poisson CDF boundary. It already
+attains both endpoints on the same physical high chain, with explicit
+integer schedules in Proposition 12.2. Its exponential Bell estimates
+also supply the direct and converse ingredients used here. Theory #228
+Lemma 14.1 supplies the exact physical log increments and proves
+superpolynomial classification for deterministic bounded offsets.
+Proposition 14.2 and Theorem 14.3 settle deterministic floor rounding,
+bounded offsets separated from their critical value, and exact alignment
+in the stated integer sense via binomial CDF corrections. The sharpened
+geometric moment argument in section 2 would also give an exponential
+classification bound for deterministic N=O(K), since the log moment
+there is N log(1+m_1(E_tail exp(t|U|)-1)) with m_1=1/[2(K+1)]. The
+part specific to the Poisson clock is the exact thinned mean and the
+removal of binomial CDF corrections for the calibrated family.
+
+Theory #179 §§10–12 already give exact all-copy decisions and rare Poisson
+scales for a different split Ising experiment with deterministic copy
+counts. Theory #125 §69 already uses observed marked-Poisson direct sums
+in a limit of a different actual Petz pair, and #197 §96 gives Poisson
+testing limits for another pair. Theory #166 supplies fixed-error
+information-spectrum antecedents in a different compound problem. #179
+§11 also cites Tsang's Poisson Quantum Information. Among the checked
+local sources I found no prior derivation of the signed subexponential
+clock calibration theorem on this physical fixture. The literature
+check is limited to local pins and their references. External arXiv
+retrieval was unavailable because DNS resolution failed.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/179
+https://github.com/the-omega-institute/trureturing-source-theories/pull/125
+https://github.com/the-omega-institute/trureturing-source-theories/pull/197
+https://github.com/the-omega-institute/trureturing-source-theories/pull/166
+https://doi.org/10.22331/q-2021-08-19-527
+
+The checked endpoint rule uses fixed lambda>0, fixed integer j>=0, the
+high-stay states, the actual ordinary-return null, and the common
+state-independent observed clock with a joint type I budget. Conditional
+budgets at each N, hidden copy counts, state-dependent clocks, and
+regimes with j or lambda varying in K are outside its scope. An eventual
+sign alone gives no endpoint conclusion at an exponential calibration
+scale. Subsequences require the same sign and logarithmic rate conditions
+along the subsequence. Thresholds on Poisson support points require a
+separate analysis, and the signed theorem gives asymptotic limits.
+
+6. Exact mean calibration, independent clock-slice argument
+
+Set Lambda_K=lambda(K+1)/(1-2^(-h)), so J is exactly Pois(mu). Write
+d=c/lambda, E_0=D+jd, E_1=D+(j+1)d, L={J<=j}, H={J>=j+1}.
+For any test the null error equals epsilon + Rej_P(H) - Acc_P(L).
+Feasibility is therefore exactly Rej_P(H)<=Acc_P(L).
+
+For fixed ell>=0, x>0 and u>0 let G(ell,x,u) consist of the records
+with J=ell, N=floor(xM) and |U_total|<=uM. Poisson splitting gives N-J
+independent of J with mean Lambda_K-mu=M(1+o(1)). Stirling's formula at
+floor(xM)-ell gives P(J=ell,N=floor(xM))=exp[-M(I(x)+o(1))], where
+I(x)=x log x-x+1. Conditional on this slice, the ell marked values have
+the one-copy mark-conditional law, and the N-ell other values have the
+unmarked-conditional law, with order given by the mark positions. The
+geometric bounds of section 2 give expected |U| of order at most log K
+on a mark and log K/K off a mark. For the latter, the unmarked bit-zero
+tail has probability O(1/K) and the remaining labels contribute zero.
+Hence the slice expectation of |U_total| is O((ell+N/K)log K)=o(M).
+By Markov's inequality G retains 1-o(1) of the slice. Consequently
+
+  P(G(ell,x,u))=exp[-M(I(x)+o(1))],   I(1+s)=O(s^2) as s tends to 0.
+
+For achievability, use on H the Bell Hoeffding test with fixed slack
+eta_0>0 on A_delta0 intersect {|U_total|<=u_0 M}, and reject the rest
+of H. Choose u_0, delta_0 and eta_0 small so the achieved alternative
+exponent on H is at least E_0+d/2. This is possible because the actual
+lower exponent bound there is (j+1)d-u_0+(1-delta_0)(D-eta_0). The null
+rejection on H is at most exp(-b_H M) for some b_H>0 by sections 2–4.
+Pick a fixed small s>0 with I(1+s)<b_H. On L accept only through a Bell
+Hoeffding test on G(j,1+s,u_+) using u_+=sD/8 and slack
+eta_+=sD/[8(1+s)]. This contributes null acceptance
+exp[-M(I(1+s)+o(1))], more than the rejection on H eventually. The
+alternative exponent of this added acceptance is at least
+jd-u_+ + (1+s)(D-eta_+) = E_0+3sD/4 in the liminf. Summing the two
+alternative probabilities gives liminf -log(beta_opt)/M >= E_0+k_-
+for some fixed k_->0, for example min(d/2,sD/2).
+
+For the converse, first consider any test with beta<=exp[-M(E_1-Delta)]
+and 0<Delta<=d/4. Choose fixed u_0, delta_0 and alpha_0>1 so that
+u_0+(1+delta_0)D_alpha0<=D+d/4. Apply (1) to
+L intersect A_delta0 intersect {|U_total|<=u_0 M}, where S/M<=jd+u_0.
+The acceptance there is at most exp(-r_0 dM/2), r_0=(alpha_0-1)/alpha_0.
+The null mass of the remainder of L is exponentially small. Thus
+Acc_P(L)<=exp(-b_L M) for some b_L>0 uniform over these tests and Delta.
+
+Pick a fixed small 0<s<1/2 with I(1-s)<min(b_L,sD/8) and
+Delta=sD/4<=d/4. Set x=1-s and u_-=sD/8. On G=G(j+1,x,u_-),
+apply (1) divided by P(G), with N=floor(xM) and a=(j+1)d+u_-.
+The conditional null acceptance is at most
+
+  exp{r_1 M[-sD+u_-+x(D_alpha1-D)+Delta+I(x)+o(1)]}.
+
+Choose alpha_1>1 so close to one that x(D_alpha1-D)<sD/8. The bracket
+is eventually strictly negative, since its limsup is <=-3sD/8. Thus
+the rejection on H is at least (1-o(1))P(G) and eventually exceeds
+exp(-b_L M), contradicting feasibility. With k_+=Delta this proves
+
+  E_0+k_- <= liminf -log(beta_opt)/M
+           <= limsup -log(beta_opt)/M <= E_1-k_+.
+
+The separate contemporaneous exact-calibration.txt reaches the same
+strict bounds using slices with all marks at a single site. The proof
+above uses the full fixed-(J,N) slice and checks its residual directly.
+These bounds exclude both endpoints at exact mean calibration. Existence
+and value of an exact-calibration limit remain open in this audit.

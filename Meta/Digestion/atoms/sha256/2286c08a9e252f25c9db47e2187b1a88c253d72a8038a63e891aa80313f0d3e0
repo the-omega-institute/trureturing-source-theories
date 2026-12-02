@@ -1,0 +1,30 @@
+**Theorem 15.4 (Strict interior bounds at exact calibration).** Use $\Lambda_K=\lambda(K+1)/(1-2^{-h})$, so $\zeta_K=0$ and $P(J\le j)=\varepsilon$ for every $K$. For every fixed $\lambda>0$ and integer $j\ge0$ there are constants $\kappa_-,\kappa_+>0$ such that
+$$
+E_0+\kappa_-\le\liminf_{K\to\infty}e_K
+\le\limsup_{K\to\infty}e_K\le E_1-\kappa_+ .
+$$
+
+Proof. Put $G_-=\{J\le j\}$, $G_+=\{J\ge j+1\}$ and $\Delta=a_1-a_0$. The type I error is exactly $\varepsilon+\int_{G_+}(1-f)\,dP-A(G_-)$. Thus feasibility is equivalent to rejection on $G_+$ being at most acceptance on $G_-$.
+
+For a fixed integer $l\ge0$ and $|d|<1$ define $C_{l,d}$ by requiring $l$ visits to the first marked cell, no other visits to the bit-zero tail, and $m_K=\lfloor(1+d)M\rfloor-l$ visits outside that tail. Here $m_K\ge0$ for all sufficiently large $K$. The three independent Poisson counts have means $u_K=3\lambda/[20(1-2^{-h})]$, $\theta_K-u_K$ and $v_K=\lambda(K+1/2)/(1-2^{-h})$, where $\theta_K=\lambda/[2(1-2^{-h})]$. On this event $N=\lfloor(1+d)M\rfloor$, $J=l$ and $S=l[c(K+1)+\log((3/5)(K+2))]$. The term for outside-tail visits vanishes. The null mass is $e^{-\theta_K}u_K^l/l!\,\cdot e^{-v_K}v_K^{m_K}/m_K!$. Since the first factor tends to a positive constant and $v_K=M+O(1)$, Stirling's formula gives
+$$
+P(C_{l,d})=\exp[-M I(1+d)+O(\log M)],\qquad
+I(z)=z\log z-z+1.
+$$
+In particular $I(1+d)=O(d^2)$ as $d\to0$.
+
+For the lower bound choose $0<d_0<1/2$ and $0<\eta_0<D$ small enough that $(1-d_0)(D-\eta_0)+a_1-\eta_0\ge E_0+\Delta/2$. On $G_+$ reject unless $|N/M-1|\le d_0$ and $S/M\ge a_1-\eta_0$, and use the Bell test at exponent $D-\eta_0$ on the retained records. The two restrictions and the Bell test cost total null rejection at most $e^{-b_0M}$ on $G_+$ for some $b_0>0$, by Poisson concentration and Lemma 15.1. The alternative acceptance on $G_+$ is at most $e^{-M(E_0+\Delta/2)}$ by change of measure.
+
+Choose a fixed $d_+>0$ small enough that $I(1+d_+)<b_0$ and $d_+D/2<\Delta/2$. On $G_-$ accept only through the Bell test on $C_{j,d_+}$ with per-copy exponent $D-\eta_1$, where $\eta_1=d_+D/[4(1+d_+)]$. Its null acceptance is at least $(1-o(1))P(C_{j,d_+})$, which exceeds $e^{-b_0M}$ eventually. Hence the exact type I budget holds. Its alternative cost is at most $\exp[-M(a_0+(1+d_+)(D-\eta_1)+o(1))]$. Since $(1+d_+)(D-\eta_1)=D+3d_+D/4$, the combined test gives $\kappa_-=d_+D/2$.
+
+For the upper bound consider effects with $\beta\le e^{-RM}$ for $R\ge E_0+\Delta/2$. Choose $\eta>0$, $0<d_1<1/2$ and $\alpha>1$ so that $\eta+(1+d_1)D_\alpha\le D+\Delta/4$. On $G_-$ the records with $S/M>a_0+\eta$ or $N/M>1+d_1$ have exponentially small null mass. The integrated Rényi inequality on the other records bounds their null acceptance by $e^{-r\Delta M/4}$. Consequently $A(G_-)\le e^{-b_1M}$ for some $b_1>0$ uniformly over these effects for large $K$.
+
+Take $d_->0$ small with $d_-D/2<\Delta/2$, $I(1-d_-)<b_1$ and $I(1-d_-)<d_-D/8$. Set $R=E_1-d_-D/2$ and $H=C_{j+1,-d_-}\subseteq G_+$. Dividing the integrated Rényi bound by $P(H)$ and using constant $S,N$ on $H$ gives, for $\alpha'>1$ and $r'=(\alpha'-1)/\alpha'$,
+$$
+\frac{A(H)}{P(H)}
+\le \exp\!\left(r'M\big[(1-d_-)D_{\alpha'}+a_1-R+I(1-d_-)+o(1)\big]\right).
+$$
+Take $\alpha'$ close enough to one that $(1-d_-)(D_{\alpha'}-D)<d_-D/8$. The bracket is eventually less than $-d_-D/4$. Rejection on $G_+$ is therefore at least $(1-o(1))P(H)$, which exceeds $e^{-b_1M}$ eventually. This contradicts feasibility and yields $\kappa_+=d_-D/2$.
+
+The existence and value of the exactly calibrated limit remain open. The signed endpoint theorem requires a subexponential gap and the strict interior theorem assumes exact equality of the null mark mean to $\mu$. [Signed audit](../yang-poisson-clock-calibration-20261202/audit.txt) · [Exact-calibration audit](../yang-poisson-clock-calibration-20261202/exact-calibration-audit.txt)
+

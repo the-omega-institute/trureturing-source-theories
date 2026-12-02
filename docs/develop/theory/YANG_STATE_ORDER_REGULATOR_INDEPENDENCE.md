@@ -493,3 +493,84 @@ Proof. Lemma 14.1 transfers the sign and leading size of the CDF gap in (28) or 
 For a positive gap, let $E=\{\ell_{N_{\!c}}/N_{\!c}\le a\}$. If a collective test had type II probability at most $e^{-N_{\!c}(D+a+\zeta)}$, the null-weighted sum of its conditional Bell effects over $E$ would have Bell alternative acceptance at most $e^{-N_{\!c}(D+\zeta)}$. Binary data processing at a sandwiched Rényi order slightly above one gives exponentially small Bell null acceptance for this sum, as in Proposition 12.2. Its contribution cannot compensate the polynomial surplus $\Pr_{\rm null}(E)-\varepsilon$, so the test would exceed the type I budget. Let $a$ tend to the upper point for the direct bound or the lower point for the converse, and let $\zeta\downarrow0$. The opposite inequalities follow from (26). Finally, rounding down gives $-1<s_K\le0<s_*$, so (28) has positive sign uniformly.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Observed Poisson copy clocks at the Stein boundary
+
+Use the high stays of §§9–12 and §14, with $K=4^k$ for integers $k\ge1$, $h=\lfloor\sqrt K\rfloor$, $m=2K$ and $n=2(K+h)$. The ordinary Petz return $\tau_{nm}$ is the null and the source $\rho_{nm}$ is the alternative. Under both hypotheses the same state-independent clock draws $N\sim\operatorname{Pois}(\Lambda_K)$, and the test receives $N$ together with the $N$ copies. The budget is a single unconditional type I bound over the direct sum of copy-count sectors. Fix $\lambda>0$ and an integer $j\ge0$. Set $M=\lambda K$, $\nu=3/10$, $c=5/24$, $\mu=\nu\lambda$, and $\varepsilon=F_j(\mu)$, where $F_j(v)=\Pr(\operatorname{Pois}(v)\le j)$. Write $D=(3/8)\log 13$, $a_0=jc/\lambda$, $a_1=(j+1)c/\lambda$, $E_i=D+a_i$, and $e_K=-M^{-1}\log\beta_K$, where $\beta_K$ is the optimal type II error at this budget.
+
+The signed calibration proof uses the finite states of Theory #222 and the number law of Theory #228. The exactly calibrated clock has a separate proof and independent audit. [Theory #222](https://github.com/the-omega-institute/trureturing-source-theories/pull/222) · [Theory #228](https://github.com/the-omega-institute/trureturing-source-theories/pull/228) · [Signed proof](../yang-poisson-clock-calibration-20261202/proof.txt) · [Signed audit](../yang-poisson-clock-calibration-20261202/audit.txt) · [Exact-calibration proof](../yang-poisson-clock-calibration-20261202/exact-calibration.txt) · [Exact-calibration audit](../yang-poisson-clock-calibration-20261202/exact-calibration-audit.txt)
+
+**Lemma 15.1 (Exact mark law and exponential likelihood classification).** Let $P,Q$ be the null and alternative laws of the full classical record formed by $N$ and the string of central number-bit blocks. Write $S=\log(dP/dQ)$ and let $J$ count the resolved rare sites in the bit-zero tail. Under $P$,
+$$
+J\sim\operatorname{Pois}(\Lambda_K p_K),\qquad
+p_K=\frac{\nu(1-2^{-h})}{K+1}.
+$$
+If $\Lambda_K/M\to1$, then for every fixed $u>0$ and $0<t<1$,
+$$
+P(|S-cKJ|>uM)\le \exp[-tuM+O_t(K^t)].
+$$
+For every fixed integer $l\ge0$ and fixed $a$ strictly between $lc/\lambda$ and $(l+1)c/\lambda$, the null probabilities of the symmetric differences of $\{J\le l\}$ with $\{S/M<a\}$ and with $\{S/M\le a\}$ are exponentially small in $M$.
+
+Proof. Keep the coherent head as one block. The common Poisson weight for $N$ cancels in the likelihood ratio, so $S$ is the sum of the one-copy number log likelihoods. The null bit-zero tail has mass $1/[2(K+1)]$. Its conditional pair weights are $2^{-i}$ for $1\le i\le h$, with resolved rare share $3/5$, and its merged weight is $2^{-h}$. The probability of a mark is therefore $p_K$. Conditional on $N$, the count is binomial with parameters $N,p_K$. Averaging its generating function $(1+p_K(z-1))^N$ over the clock gives $\exp(\Lambda_K p_K(z-1))$.
+
+Write the one-copy log likelihood as $cK$ times the mark indicator plus $U$. At resolved offset $i$ the label contributes $-i\log 2+\log((K+i)(K+i+1)/(K+1))$. The residual within-pair term is uniformly bounded at a common site and equals $ci+\log(6/5)$ at a marked site. Since $0<c<\log 2$, the resolved remainders obey $|U|\le\log K+i\log 2+C$ for a constant $C$ independent of $K,i$. At the merged site $U=-h\log 2+\log(1+h/(K+1))$, and off the bit-zero tail $U=0$. For fixed $0<t<1$ the conditional moment of $\exp(t|U|)$ given a tail visit is $O_t(K^t)$, using the sum of $2^{-(1-t)i}$ and the merged contribution. The visit count is Poisson with mean $\Lambda_K/[2(K+1)]=O(1)$. The compound Poisson moment then gives $\log\mathbb E_P\exp(t\sum|U|)=O_t(K^t)$. Markov's inequality yields the bound, and choosing $u$ below both distances to the endpoints of the gap proves the classification. At a fixed negative threshold the same estimate gives exponentially small null mass because $J\ge0$.
+
+**Theorem 15.2 (Endpoint selection for nonzero subexponential calibration gaps).** Suppose $\Lambda_K/M\to1$ and put $\zeta_K=\Lambda_K p_K-\mu$. If $\zeta_K\to0$, is eventually strictly negative, and $-\log|\zeta_K|=o(K)$, then $e_K\to E_0$. Under the same convergence and rate assumptions with eventually strictly positive $\zeta_K$, one has $e_K\to E_1$. Each conclusion also holds on any subsequence meeting the corresponding assumptions.
+
+Proof. For a fixed $a\in(a_0,a_1)$ put $B_a=\{S/M<a\}$. With $\pi_j(v)=e^{-v}v^j/j!$, differentiation gives $F_j'(v)=-\pi_j(v)$. Lemma 15.1 therefore gives
+$$
+P(B_a)-\varepsilon=-\pi_j(\mu)\zeta_K(1+o(1)).
+$$
+Its magnitude dominates $\exp(-qM)$ for every fixed $q>0$. For each fixed $0<\delta<1$, Poisson Chernoff bounds give exponentially small $P(A_\delta^c)$ for $A_\delta=\{|N/M-1|\le\delta\}$. Intersecting $B_a$ with $A_\delta$ preserves the signed asymptotic. With thresholds in the adjacent gaps below $a_0$ or above $a_1$, classification gives a deficit or surplus with a strictly positive limiting magnitude. At $j=0$ the negative threshold below $a_0$ uses the last observation of Lemma 15.1.
+
+For any effect, pinching in $N$ and the central block strings and slicing with the common conditional number and prefix densities preserve both errors, as in §12. The resulting effect for each record $x$ acts on the $N$ copies of the faithful Bell pair $\omega=K_0$, $\sigma=K_{\pi/2}$, with $D(\omega\|\sigma)=D$. Conversely, a family of such effects lifts to a physical effect by taking the block sum with identities on the sliced factors. The zero-copy sector is scalar. Write $f(x),g(x)$ for the conditional null and alternative acceptances on record $x$, $A(H)=\int_H f\,dP$ for an event $H$, and $\beta=\int g\,dQ$. The optimum is attained because the record set is countable with compact effect sets, and a diagonal subsequence of a minimizing sequence converges record by record. Bounded convergence preserves both errors. Faithfulness and $\varepsilon<1$ imply $\beta_K>0$.
+
+For $0<\eta<D$ the fixed Bell pair admits tests at every sufficiently large $N$ with null rejection at most $\exp(-\gamma_\eta N)$ for some $\gamma_\eta>0$ and alternative acceptance at most $\exp[-N(D-\eta)]$ by the quantum Hoeffding bound. If $P(B_a)$ has a deficit of the above size, reject on $B_a\cup A_\delta^c$ and use those tests on the other records. Their null rejection together with $P(A_\delta^c)$ fits within the deficit for large $K$. Since $dQ=e^{-S}dP$, the type II error is at most $\exp[-M(a+(1-\delta)(D-\eta))]$. Taking $\delta,\eta\downarrow0$ gives a liminf of at least $D+a$.
+
+For the converse let $D_\alpha$ be the sandwiched Rényi divergence of $\omega$ relative to $\sigma$ at order $\alpha>1$, and put $r=(\alpha-1)/\alpha$. Additivity and binary data processing give $f(x)\le e^{rND_\alpha}g(x)^r$. This includes $g(x)=0$ by faithfulness. On any event $H$ with $N\le n_*$ and $S\le s_*$, Hölder's inequality and $dP=e^S dQ$ give
+$$
+A(H)\le e^{r n_*D_\alpha}P(H)^{1-r}[e^{s_*}\beta]^r .
+$$
+If $P(B_a\cap A_\delta)$ has the stated surplus, the type I constraint forces $A(B_a\cap A_\delta)\ge P(B_a\cap A_\delta)-\varepsilon$. For any fixed $\eta>0$, choose $\delta$ small and $\alpha$ close enough to one that $(1+\delta)D_\alpha<D+\eta/2$. If $\beta\le e^{-M(D+a+\eta)}$, the bound with $n_*=(1+\delta)M$ and $s_*=aM$ makes that acceptance exponentially small, contradicting the surplus. Thus the limsup is at most $D+a$.
+
+The neighboring gaps give the outer bounds $E_0$ and $E_1$. In the critical interval, $\zeta_K>0$ gives a deficit so the direct threshold can approach $a_1$, and $\zeta_K<0$ gives a surplus so the converse threshold can approach $a_0$. The same limits hold with normalization by $\Lambda_K$ because $\Lambda_K/M\to1$.
+
+**Corollary 15.3 (Exact signed law for the fixed-parameter clock).** Let $x_K=2^{-h}$ and $\Lambda_K=\lambda(K+1)(1+b x_K)$ for fixed $b\in\mathbb R$, using the clock for sufficiently large $K$ so its mean is positive. Then the exact calibration gap is
+$$
+\zeta_K=\mu\big[(b-1)x_K-bx_K^2\big].
+$$
+The limit of $e_K$ is $E_0$ for $b\le1$ and $E_1$ for $b>1$. At $b=1$ the gap is exactly $-\mu\,2^{-2h}$.
+
+Proof. The product $(1+b x_K)(1-x_K)$ in $\Lambda_Kp_K/\mu$ gives the identity. For $b\ne1$ the linear term determines the eventual sign. In every case $-\log|\zeta_K|=O(\sqrt K)$, so Theorem 15.2 applies.
+
+**Theorem 15.4 (Strict interior bounds at exact calibration).** Use $\Lambda_K=\lambda(K+1)/(1-2^{-h})$, so $\zeta_K=0$ and $P(J\le j)=\varepsilon$ for every $K$. For every fixed $\lambda>0$ and integer $j\ge0$ there are constants $\kappa_-,\kappa_+>0$ such that
+$$
+E_0+\kappa_-\le\liminf_{K\to\infty}e_K
+\le\limsup_{K\to\infty}e_K\le E_1-\kappa_+ .
+$$
+
+Proof. Put $G_-=\{J\le j\}$, $G_+=\{J\ge j+1\}$ and $\Delta=a_1-a_0$. The type I error is exactly $\varepsilon+\int_{G_+}(1-f)\,dP-A(G_-)$. Thus feasibility is equivalent to rejection on $G_+$ being at most acceptance on $G_-$.
+
+For a fixed integer $l\ge0$ and $|d|<1$ define $C_{l,d}$ by requiring $l$ visits to the first marked cell, no other visits to the bit-zero tail, and $m_K=\lfloor(1+d)M\rfloor-l$ visits outside that tail. Here $m_K\ge0$ for all sufficiently large $K$. The three independent Poisson counts have means $u_K=3\lambda/[20(1-2^{-h})]$, $\theta_K-u_K$ and $v_K=\lambda(K+1/2)/(1-2^{-h})$, where $\theta_K=\lambda/[2(1-2^{-h})]$. On this event $N=\lfloor(1+d)M\rfloor$, $J=l$ and $S=l[c(K+1)+\log((3/5)(K+2))]$. The term for outside-tail visits vanishes. The null mass is $e^{-\theta_K}u_K^l/l!\,\cdot e^{-v_K}v_K^{m_K}/m_K!$. Since the first factor tends to a positive constant and $v_K=M+O(1)$, Stirling's formula gives
+$$
+P(C_{l,d})=\exp[-M I(1+d)+O(\log M)],\qquad
+I(z)=z\log z-z+1.
+$$
+In particular $I(1+d)=O(d^2)$ as $d\to0$.
+
+For the lower bound choose $0<d_0<1/2$ and $0<\eta_0<D$ small enough that $(1-d_0)(D-\eta_0)+a_1-\eta_0\ge E_0+\Delta/2$. On $G_+$ reject unless $|N/M-1|\le d_0$ and $S/M\ge a_1-\eta_0$, and use the Bell test at exponent $D-\eta_0$ on the retained records. The two restrictions and the Bell test cost total null rejection at most $e^{-b_0M}$ on $G_+$ for some $b_0>0$, by Poisson concentration and Lemma 15.1. The alternative acceptance on $G_+$ is at most $e^{-M(E_0+\Delta/2)}$ by change of measure.
+
+Choose a fixed $d_+>0$ small enough that $I(1+d_+)<b_0$ and $d_+D/2<\Delta/2$. On $G_-$ accept only through the Bell test on $C_{j,d_+}$ with per-copy exponent $D-\eta_1$, where $\eta_1=d_+D/[4(1+d_+)]$. Its null acceptance is at least $(1-o(1))P(C_{j,d_+})$, which exceeds $e^{-b_0M}$ eventually. Hence the exact type I budget holds. Its alternative cost is at most $\exp[-M(a_0+(1+d_+)(D-\eta_1)+o(1))]$. Since $(1+d_+)(D-\eta_1)=D+3d_+D/4$, the combined test gives $\kappa_-=d_+D/2$.
+
+For the upper bound consider effects with $\beta\le e^{-RM}$ for $R\ge E_0+\Delta/2$. Choose $\eta>0$, $0<d_1<1/2$ and $\alpha>1$ so that $\eta+(1+d_1)D_\alpha\le D+\Delta/4$. On $G_-$ the records with $S/M>a_0+\eta$ or $N/M>1+d_1$ have exponentially small null mass. The integrated Rényi inequality on the other records bounds their null acceptance by $e^{-r\Delta M/4}$. Consequently $A(G_-)\le e^{-b_1M}$ for some $b_1>0$ uniformly over these effects for large $K$.
+
+Take $d_->0$ small with $d_-D/2<\Delta/2$, $I(1-d_-)<b_1$ and $I(1-d_-)<d_-D/8$. Set $R=E_1-d_-D/2$ and $H=C_{j+1,-d_-}\subseteq G_+$. Dividing the integrated Rényi bound by $P(H)$ and using constant $S,N$ on $H$ gives, for $\alpha'>1$ and $r'=(\alpha'-1)/\alpha'$,
+$$
+\frac{A(H)}{P(H)}
+\le \exp\!\left(r'M\big[(1-d_-)D_{\alpha'}+a_1-R+I(1-d_-)+o(1)\big]\right).
+$$
+Take $\alpha'$ close enough to one that $(1-d_-)(D_{\alpha'}-D)<d_-D/8$. The bracket is eventually less than $-d_-D/4$. Rejection on $G_+$ is therefore at least $(1-o(1))P(H)$, which exceeds $e^{-b_1M}$ eventually. This contradicts feasibility and yields $\kappa_+=d_-D/2$.
+
+The existence and value of the exactly calibrated limit remain open. The signed endpoint theorem requires a subexponential gap and the strict interior theorem assumes exact equality of the null mark mean to $\mu$. [Signed audit](../yang-poisson-clock-calibration-20261202/audit.txt) · [Exact-calibration audit](../yang-poisson-clock-calibration-20261202/exact-calibration-audit.txt)
+
+## 追加锚（本行以下为增补区）

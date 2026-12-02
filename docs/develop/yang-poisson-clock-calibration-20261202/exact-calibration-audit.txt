@@ -1,0 +1,205 @@
+Independent audit of the exact Poisson clock calibration theorem
+
+Verdict. Both strict inequalities follow for every fixed lambda > 0 and
+integer j >= 0 on the actual high-cutoff ordinary Petz return versus source
+pair. The proof covers the optimum over all collective effects with the
+unconditional type I budget. It gives strict liminf and limsup bounds.
+Existence and identification of the exact-calibration limit remain open
+in the audited result.
+
+Frozen inputs
+
+SHA-256 of exact-calibration.txt
+4960901a492b03c217d42a08f5cc2eea1ff55888ad384c34bc5a09f97a96f25f
+
+SHA-256 of proof.txt, the sibling for nonzero subexponential calibrations
+f1695ad358e146213966775fec8141792c1fc2d18a653872eec68dda547e61fb
+
+Pinned primary evidence read from local Git objects
+docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md
+Theory #222, merge 5f4325f6aa87dbe33a87adc41ee6d9b919e45665, §§9–12
+34699cd5e1a5d987aeec437c7ab40b5275534bb88b94e7e558b4a9ae7f6eb548
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222
+Theory #228, merge dd68e0e2a06653b7244d60253cc4d518273c0d46, §14
+b17b753e81937d95ba77e885d3b3debeb5457dc5a7eb79a4ee2595cb9fb0665c
+https://github.com/the-omega-institute/trureturing-source-theories/pull/228
+
+1. Physical states and complete observed record
+
+By #222 Proposition 9.1, the finite cutoff states agree on the coherent
+number-bit head and the bit-one tail in their number-bit factor. Each
+bit-zero tail cell A has probability p_{>m} q_A/(2 q_{>m}) under the null
+and p_A/2 under the alternative. The common total mass of this tail is
+t_K = 1/[2(K+1)]. The resolved null pair weights within the tail are 2^(-i),
+with rare share 3/5 throughout the high window K < K+i <= K+h < 2K,
+where K = 4^k, k >= 1, and h = floor(sqrt(K)). The merged weight is
+2^(-h). The one-copy null mark probability is therefore exactly
+nu(1-2^(-h))/(K+1), with nu = 3/10, as in #228 Lemma 14.1.
+
+The two-qubit states are omega = K_0 under the null and sigma = K_{pi/2}
+under the alternative, independent of the number-bit cell. They have
+eigenvalues 13/16 and 1/16, with squared overlap 1/2 between the top
+eigenvectors. Subtracting the two log densities gives
+D(omega || sigma) = (13/16 - (13/16+1/16)/2) log 13 = (3/8) log 13 > 0.
+Both densities are faithful. This is the orientation needed for the
+sandwiched Rényi bounds.
+
+For each supplied N, compress any effect to the string of central
+number-bit blocks, leaving the head as a single coherent block. Slice
+with the common conditional number-bit and prefix states on each block
+string. This is the error-preserving reduction of #222 §12. An arbitrary
+collective effect is thereby represented by an effect F_x on the N
+two-qubit factors for each record x. Each such family gives a physical
+effect by tensoring with identities and taking the block sum.
+
+Let P and Q be the respective laws of x = (N, cell string). The Poisson
+weight for N cancels in dP/dQ. Consequently S(x) = log(dP/dQ)(x) is the
+sum of the number-bit log likelihoods. The quantum states conditional
+on x are the N-fold tensor powers of omega and sigma. Write a(x), b(x)
+for the respective conditional acceptances, beta = integral b dQ, and
+A(H) = integral_H a dP for an event H. The joint experiment imposes a
+single type I budget, and N is available to select the effect. The joint
+record retains the dependence between N and the mark count J.
+
+Poisson thinning gives J ~ Pois(mu) under P exactly, with mu = nu lambda,
+since Lambda_K = lambda(K+1)/(1-2^(-h)). Thus P(G_-) = epsilon with
+G_- = {J <= j} and G_+ = {J >= j+1}. Type I error is
+epsilon + integral_{G_+}(1-a) dP - A(G_-). Feasibility is equivalent to
+integral_{G_+}(1-a) dP <= A(G_-).
+
+2. Remainder and probability of the prescribed events
+
+The actual one-copy log likelihood is cK times the mark indicator plus
+U, with c = 5/24. On a resolved pair i the label log ratio is
+-i log 2 + log((K+i)(K+i+1)/(K+1)). On the rare site the within-pair
+log ratio adds c(K+i) + log(6/5). On the common site the within-pair
+term is uniformly bounded. At the merged site U equals
+-h log 2 + log(1+h/(K+1)), and off this tail U = 0. Since c < log 2,
+the resolved cell remainders obey |U| <= log K + i log 2 + C with a
+constant uniform in the high chain. For fixed 0 < t < 1 summing
+2^(-i) exp(t|U|) over pairs, with the merged contribution included,
+gives E[exp(t|U|) | tail] = O(K^t). The tail count has Poisson mean
+theta_K = Lambda_K t_K = lambda/[2(1-2^(-h))]. The compound Poisson
+moment gives log E exp(t sum |U|) = O(K^t), also when U and the mark
+indicator are dependent on a visit. Thus, for every fixed eta > 0,
+P(|S-cKJ| > eta M) <= exp(-t eta M + O(K^t)), with M = lambda K.
+The clock has Lambda_K/M -> 1, so each fixed relative deviation of N
+used in the proof has exponentially small probability by Poisson
+Chernoff bounds.
+
+For a fixed integer l >= 0 and |d| < 1, take the three disjoint classes
+first marked cell, rest of the bit-zero tail (including the merged
+cell), and outside that tail. Their independent null Poisson counts have
+means u_K = 3 lambda/[20(1-2^(-h))], theta_K-u_K, and
+v_K = lambda(K+1/2)/(1-2^(-h)) = M + O(1). This uses the unconditional
+first marked cell mass 3/[20(K+1)]. With m_K = floor((1+d)M)-l,
+B_{l,d} is exactly the count triple (l,0,m_K), with m_K >= 0 for large K.
+Its null probability is exactly
+
+  exp(-theta_K) u_K^l/l! * exp(-v_K) v_K^m_K/m_K!.
+
+The first factor has a strictly positive limit, including when l = 0.
+For z = 1+d > 0, Stirling gives log P(B_{l,d}) = -M I(z) + O(log M)
+for fixed l,d, where I(z) = z log z-z+1 and I(1 +/- d) = d^2/2+O(d^3).
+On this event J = l and N = floor(zM) exactly. The first marked cell
+has log likelihood c(K+1) + log((3/5)(K+2)), from offset i = 1.
+Since every outside-tail visit contributes zero, the whole event has
+S equal to l times that log likelihood and S/M = lc/lambda + o(1).
+
+3. Rényi integration for observed and varying N
+
+For alpha > 1 put r = (alpha-1)/alpha and let D_alpha be the sandwiched
+Rényi divergence of omega relative to sigma. Additivity and binary data
+processing give a(x)^alpha b(x)^(1-alpha) <= exp((alpha-1) N D_alpha)
+by retaining the acceptance term in the binary Rényi moment. Thus
+a(x) <= exp(r N D_alpha)b(x)^r. If b(x) = 0, faithfulness gives a(x) = 0.
+The bound includes the zero-copy block. For faithful finite densities
+D_alpha -> D as alpha decreases to 1.
+
+If N <= n_* and S <= s_* on H, Hölder with respect to P gives
+
+  A(H) <= exp(r n_* D_alpha) P(H)^(1-r) [exp(s_*) beta]^r.
+
+Indeed integral_H b dP = integral_H exp(S)b dQ <= exp(s_*) beta.
+Dividing by P(H) > 0 gives the conditional bound
+
+  A(H)/P(H) <= exp(r n_* D_alpha) [exp(s_*) beta/P(H)]^r.
+
+The unnormalized bound gives exact-calibration.txt lines 87–93 after
+dropping P(H)^(1-r) <= 1. The normalized bound gives line 102 with both
+N and S constant on B_{j+1,-d}. Each use acts on the Bell factors in its
+own record. Integrating their scalar acceptances covers all observed
+copy counts and arbitrary conditional collective effects.
+
+4. Strict lower gap
+
+For each fixed 0 < eta < D, the faithful Bell pair admits tests at all
+sufficiently large N with alternative acceptance <= exp[-N(D-eta)]
+and null rejection <= exp[-gamma_eta N], gamma_eta > 0. For example,
+the positive spectral projection of omega^{tensor N} minus
+exp[N(D-eta)] sigma^{tensor N} has the asserted alternative bound by
+positivity on that projection.
+The quantum trace bound at a fixed 0 < s < 1 bounds its null rejection
+by exp[-N(1-s)(D_s^P(omega || sigma)-D+eta)]. The Petz Rényi divergence
+converges to D as s tends to 1 from below, making the rate positive.
+This is the direct bound used in #222 Proposition 12.2.
+https://arxiv.org/abs/0708.4282
+
+Write g = c/lambda, a_0 = jg, a_1 = (j+1)g and E_i = D+a_i.
+Choose d_0, eta_0 > 0 small enough for
+(1-d_0)(D-eta_0)+a_1-eta_0 >= E_0+g/2. On G_+, reject whenever
+|N/M-1| > d_0 or S/M < a_1-eta_0, and use the Bell test otherwise.
+On G_+ the likelihood condition fails only if S-cKJ < -eta_0 M.
+The two classical errors and the Bell null rejection together are at
+most exp(-bM) for a fixed b > 0, uniformly for large K. The change of
+record measure and the Bell bound give alternative cost from G_+
+at most exp[-M(E_0+g/2)].
+
+Choose a fixed d_+ > 0 small enough that I(1+d_+) < b and d_+ D/2 < g/2.
+On G_- use the Bell test only on B_{j,d_+}, with
+eta_1 = d_+ D/[4(1+d_+)]. Its null acceptance is at least
+(1-o(1)) P(B_{j,d_+}), so it exceeds exp(-bM) eventually and the literal
+type I budget holds. The B_{j,d_+} alternative cost is at most
+exp[-M(a_0+(1+d_+)(D-eta_1)+o(1))]. Here
+(1+d_+)(D-eta_1) = D+3d_+ D/4, so the sum of both costs has liminf
+exponent at least E_0+d_+ D/2. This establishes k_- = d_+ D/2 > 0.
+
+5. Strict upper gap
+
+Uniformly over all effects with beta <= exp(-RM), R >= E_0+g/2,
+choose a fixed eta > 0, d_1 > 0 and alpha > 1 close enough to their
+respective limiting values that eta+(1+d_1)D_alpha <= D+g/4.
+Outside a set with exponentially small probability under the null, the
+records in G_- satisfy S <= M(a_0+eta) and N <= (1+d_1)M. The
+unnormalized bound in section 3 gives acceptance there at most
+exp[-r g M/4]. Including the exceptional mass gives A(G_-) <=
+exp(-b'M) eventually, with b' > 0 independent of R and the effect.
+
+Choose a fixed d_- > 0 small enough that d_- D/2 < g/2,
+I(1-d_-) < b', and I(1-d_-) < d_- D/8. Set R = E_1-d_- D/2.
+Its margin above E_0+g/2 is positive. On B_{j+1,-d_-} the normalized
+bound with r' = (alpha'-1)/alpha' gives conditional null acceptance
+at most
+
+  exp(r'M[(1-d_-)D_alpha' + a_1 - R + I(1-d_-) + o(1)]).
+
+The I term comes from dividing beta by P(B_{j+1,-d_-}) before taking
+the power r'. Take alpha' > 1 with (1-d_-)(D_alpha'-D) < d_- D/8.
+The bracket equals -d_- D/2 plus those two corrections and o(1), hence
+is eventually less than -d_- D/4. The unconditional rejection on G_+
+is therefore at least (1-o(1))P(B_{j+1,-d_-}), strictly exceeding
+exp(-b'M) eventually. This contradicts the exact feasibility identity.
+
+At each K the optimum is attained. There are countably many records
+with a compact finite-dimensional effect set at each, so a diagonal
+subsequence of an optimizing sequence converges record by record.
+Bounded convergence under P and Q preserves the two errors. Faithfulness
+and epsilon < 1 give positive optimal beta. The contradiction therefore
+gives the claimed limsup bound with k_+ = d_- D/2 > 0.
+
+The choices of d_+ and d_- exist because I(1 +/- d) = O(d^2), D > 0,
+and g > 0 for each fixed lambda > 0. At j = 0 the direct event has zero
+tail visits and S = 0, and the converse uses one first-site visit. The
+same inequalities apply. Line 33 of exact-calibration.txt can make its
+implicit integer restriction on l and eventual nonnegativity of m_K
+explicit. Neither changes the stated theorem.
