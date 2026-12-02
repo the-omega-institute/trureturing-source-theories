@@ -1,0 +1,72 @@
+**定理 12.2 (linear sufficient radius, including a separate tracial-warm case).** Fix $s>1$ and finite $b\ge0$. There are the following explicit constants $K_{s,b}>0$, $m_0>0$, independent of $\delta$, such that for every $0<\delta=c-b\le1$, every complex $U\in U(4)$, every $h_0>0$, and every sorted $0\le m\le y\le x\le1$,
+
+$$
+\varepsilon:=|m^s-q^2|+|y^s-q|+|x^s-q|\le K_{s,b}\delta
+\quad\Longrightarrow\quad
+\Phi_{s;b,b+\delta}\!\left(h_0U\operatorname{diag}(m,y,x,1)U^\ast\right)\ge\frac{h_0^s m_0\delta^2}{2}>0. \tag{12.2}
+$$
+
+Here $q=e^{-b}$, $n=e^{-b/s}$, $k=|1-2/s|$, $r=1-k^2$, $Q_s=ss'$, and all common constants are
+
+$$
+\begin{aligned}
+B&=b+1,& H_*&=B/2,& \ell&=n^2/2,\\
+m_0&=\frac{(1+q)^2}{4(2+H_*^2/4)^2\cosh(kH_*)\cosh(H_*)^3},\\
+\mathcal L&=\log4+s|\log\ell|+2\log(1+e^B),& L_2&=\max(1,\ell^{s-2}),& L_3&=\max(1,\ell^{s-3}),\\
+R_2&=s(s-1)L_2,& K_1&=Q_s[s+1+(s-1)L_2]/2,&K_\beta&=K_1,\\
+K_2&=Q_s[(s-1)(s+2)L_2+(s-1)|s-2|L_3]/2,& A_1&=1/(2Q_s),\\
+\mathcal H&=8K_2+(R_2\mathcal L+s^2+s^2/\ell)/2,\\
+P_*&=2K_\beta+A_1s\mathcal L+s/2,&G_*&=512K_1+sb/2,&\mathcal C&=\max(1,\mathcal H,P_*,G_*).
+\end{aligned} \tag{12.3}
+$$
+
+For $b>0$ define
+
+$$
+\begin{aligned}
+a_*&=\frac{q(1+q)[1-\cosh(kb/2)/\cosh(b/2)]}{8r\cosh H_*}>0,&
+\mathcal J&=\mathcal C+\mathcal C^2/(4a_*),\\
+\kappa&=\min\{\ell,1,m_0/(4\mathcal C),\sqrt{m_0/(4\mathcal J)}\},&
+K_{s,b}&=\min\{q^2(1-2^{-s}),s\ell^{s-1}\kappa\}.
+\end{aligned} \tag{12.4}
+$$
+
+For $b=0$ use the common constants evaluated at $b=0$, but instead set
+
+$$
+\mathcal C_0=\max(1,\mathcal H,P_*),\qquad
+\kappa_0=\min\{\ell,1,m_0/(4\mathcal C_0),\sqrt{m_0/(4\mathcal C_0)}\},\qquad
+K_{s,0}=\min\{1-2^{-s},s\ell^{s-1}\kappa_0\}. \tag{12.5}
+$$
+
+The constants have positive lower bounds on each compact slab $1<s_-\le s\le s_+<\infty$, $0<b_-\le b\le b_+<\infty$. The $b=0$ constants separately have positive lower bounds on compact $s$ intervals. No uniform positive radius constant as $b\downarrow0$ through the positive-$b$ formula is asserted.
+
+Proof. We give the perturbation argument, with every derivative estimate supplied by [audit §8][sharp-audit]. For $b>0$, retain the angular squares in Lemma 11.1 for both modes at the anchor. With occupation defect $\eta$ as in Lemma 12.1, the four block defects sum to $\eta$, their squared sum is at least $\eta^2/4$, and their masses are at least $q(1+q)$. This gives
+
+$$
+\Phi_{s;b,c}(M_0(U))\ge\mu_s(b,c)+a_*\eta^2\ge m_0\delta^2+a_*\eta^2. \tag{12.6}
+$$
+
+For roots $x_i\in[\ell,1]$, $x_4=1$, let $T=\sum_i x_i^s$, $\ell_i(c,U)=\langle u_i,\log(d_b\otimes d_c)u_i\rangle$, and $w_{ik}^j=|(U^\ast J_jU)_{ik}|^2$. The exact root gradient is
+
+$$
+g_i=\sum_{j,k}\left[\partial_1C_{\beta_j}(x_i,x_k)w_{ik}^j+\partial_2C_{\beta_j}(x_k,x_i)w_{ki}^j\right]
++A_s(c)s x_i^{s-1}\left[\log(T/x_i^s)+\ell_i(c,U)\right]. \tag{12.7}
+$$
+
+Expanding $C_\beta=\gamma[t^su^s+v^s-t^{s-1}u^{s-1}v-tu v^{s-1}]$, each coefficient $\gamma t^a$ for $a\in\{0,1,s-1,s\}$ is at most $Q_s/2$, and its $\beta$ derivative has magnitude no greater than itself. Thus $K_1,K_\beta,K_2$ bound its first root, mixed temperature/root, and second root derivatives. Also $|A_s'|\le A_1$, using $(1/A_s)'\le2/Q_s$ and $A_s\le1/2$. The actual directed row and column sums are at most one. With $1\le T\le4$, (12.3) therefore yields $|\partial_{x_k}g_i|\le\mathcal H$ and $|\partial_\delta g_i|\le P_*$. At $\delta=0$ every aligned anchor is Gibbs, so each $g_i(x_0,U_0,0)=0$, including both middle labels for arbitrary complex middle basis. Lemma 12.1 in (12.7) gives $|g_i(x_0,U,0)|\le G_*\eta$.
+
+Write $\rho=|m-n^2|+|y-n|+|x-n|$. Integrating along the straight root segment in the fixed frame gives
+
+$$
+\begin{aligned}
+\Phi_{s;b,c}(U\operatorname{diag}(m,y,x,1)U^\ast)
+&\ge m_0\delta^2+a_*\eta^2-\mathcal C(\delta+\eta)\rho-\mathcal C\rho^2\\
+&\ge m_0\delta^2-\mathcal C\delta\rho-\mathcal J\rho^2.
+\end{aligned} \tag{12.8}
+$$
+
+The second line completes the scalar square in $\eta$. For $\rho\le\kappa\delta$, each loss is at most $m_0\delta^2/4$. For $b=0$, $x_0=(1,1,1,1)$ is $I$ in every frame and every root differential vanishes at $\delta=0$. The separate estimate is $\Phi\ge m_0\delta^2-\mathcal C_0\delta\rho-\mathcal C_0\rho^2$, giving the conclusion with $\kappa_0$ without division by $a_*$.
+
+Finally $\varepsilon\le K_{s,b}\delta\le q^2(1-2^{-s})$ puts all moving roots in $[\ell,1]$. The mean value theorem gives $\rho\le\varepsilon/(s\ell^{s-1})$. The second term in the definition of $K$ therefore puts the entire segment in the proved regime. Scaling gives (12.2). Every factor is explicit and positive in its stated scope; continuity proves the compact uniformities. $\square$
+

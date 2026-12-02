@@ -1,0 +1,320 @@
+{
+  "delivery_date": "2026-12-03",
+  "status": "local append-only public Theory draft; not published or ingested",
+  "theory_base": {
+    "repository": "trureturing-source-theories",
+    "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+    "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+    "git_blob_oid": "a4c0b6b2bd68bfe8695642586f8aa5b39c741350",
+    "bytes": 32755,
+    "sha256": "8a8cf84984a71aa4822f7f9ada8e9ae692eba99c2913399f2e5007d733955ff1"
+  },
+  "assembled_volume": {
+    "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+    "bytes": 56347,
+    "sha256": "1dbaf28af9f8172c02e7257bfbe20bed5cd729857d1edd7a2bb9533a7f6fb268"
+  },
+  "exact_append": {
+    "bytes": 23592,
+    "sha256": "a9dafbb626f68d19ab5ebbc4199a8c63a2a7405cc3dcf97b32364823f89ccd2f"
+  },
+  "main_comparison_commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+  "proof_companions": [
+    {
+      "role": "author",
+      "task": "next-wu-exceptional-gibbs-four-root-20261203",
+      "original_name": "proof.txt",
+      "delivery_path": "docs/develop/wu-sharp-exceptional-margin-20261203/author/proof.txt",
+      "bytes": 27540,
+      "sha256": "c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff"
+    },
+    {
+      "role": "audit",
+      "task": "next-wu-exceptional-gibbs-margin-audit-20261203",
+      "original_name": "proof.txt",
+      "delivery_path": "docs/develop/wu-sharp-exceptional-margin-20261203/audit/proof.txt",
+      "bytes": 27046,
+      "sha256": "26b91d9a6d01da2631d71061bbf23e0ecebc5e05718e2c3e7bc84ef5a55e1136"
+    }
+  ],
+  "author_matches_auditor_reviewed_proof": true,
+  "source_instructions_and_canonical_genres": [
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "AGENTS.md",
+      "git_blob_oid": "79ccfcddb460b4be4beb49a3689730bec66de40d",
+      "bytes": 566,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "README.md",
+      "git_blob_oid": "a3e3d4ff8c9af75cd356243090a65170fc6d1e58",
+      "bytes": 6880,
+      "sha256": "6b3c9fd803cfe1701379d2c0d045cce126c9cf85faa4dd506848bca9705d6d5a"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "skills/theory-volume-template/SKILL.md",
+      "git_blob_oid": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+      "bytes": 11083,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "skills/theory-volume-template/APPEND.md",
+      "git_blob_oid": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+      "bytes": 2810,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "skills/codex-theory-ingest/SKILL.md",
+      "git_blob_oid": "2bdb3e83d420d7cf5468c06617ccf31a9c808aa2",
+      "bytes": 1224,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "src/TheoryDigestion/Engine/Digestion/DigestionContentDisposition.cs",
+      "git_blob_oid": "7cf9ef13e4363bc41f2d1e9aa16135c3f1b00e93",
+      "bytes": 4028,
+      "sha256": "fcd4b0232e1043c91b694d42b240f2486999a48c914842ef20184884e5b6ea33"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "src/TheoryDigestion/Engine/Digestion/Atomizers/MarkdownAstAtomizer.cs",
+      "git_blob_oid": "1820282e8c90ae8be2d967c171cf57a511ccb671",
+      "bytes": 13204,
+      "sha256": "c52b7e38acccdb7128e43c2fb6b1872dad26287a71248815238c9c2f0dd24b82"
+    }
+  ],
+  "main_sources": [
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "Library/SpinModels/wu2026sharp.md",
+      "git_blob_oid": "e1cdbde5e1d816f00f2bcaaed838a56c00cac0cc",
+      "bytes": 1207,
+      "sha256": "6c83dea26b3395713d2ab3617023ba37ffc3ba6bc150f1e2b1f24980f7b587f9"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "lake-manifest.json",
+      "git_blob_oid": "2e13f1662714b755e7c627c83de3cd852d6d06a6",
+      "bytes": 3573,
+      "sha256": "7195531ee8b74c6bc0de837e98b848be01b6de88b44901b1e0eadaa93737f21c"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "lean-toolchain",
+      "git_blob_oid": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "D5/S3/Quantum/Semigroups/WuRepeatedMiddleCubic.lean",
+      "git_blob_oid": "578fd28e4e7e5f62f695c95174d2be53aeabd515",
+      "bytes": 25965,
+      "sha256": "06d875607a0f96309a71c8b165e4a647bc25dce6d5d6b15fbcbaff3bdb1c6de2"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "D5/S3/Quantum/Semigroups/WuCubicRankTwoCut.lean",
+      "git_blob_oid": "4f16e17dcba937cc702ade8b405fbf27a49bda01",
+      "bytes": 15815,
+      "sha256": "9b2368f5df00bab9ee9824f90f4445464c885c829a4c5557a4d8fd64a1f38a38"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "D5/S3/Quantum/Semigroups/WuAlignedRealPowerOrbit.lean",
+      "git_blob_oid": "7082f55be5435535226ba9f6971c2859fa808f30",
+      "bytes": 14605,
+      "sha256": "aefbd709dcb6f20965c05c4c26281315b3db51a258435e4c128921762e5a5485"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.lean",
+      "git_blob_oid": "f054aa1d7dcbe1d196921a914cb82f12156ea11a",
+      "bytes": 18236,
+      "sha256": "583ab6887616d4fa3d5b76dcf2b71b0b7822ed7fde593bb9ea7f3aec901164bb"
+    },
+    {
+      "repository": "trureturing",
+      "commit": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+      "path": "D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicDeficit.lean",
+      "git_blob_oid": "7136b18bea020e319d832c1d732f2b4f6c109fd2",
+      "bytes": 9334,
+      "sha256": "c2e5d815d631b93cfa50ff0c8caf64adf867442fa43cb3130ac9b77bc6b55e33"
+    }
+  ],
+  "existing_theory_proof_dependencies": [
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-middle-extension-20261203/proof.txt",
+      "git_blob_oid": "9aa817b7279160bc9994aa76722dc9806ff161af",
+      "bytes": 19304,
+      "sha256": "c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468"
+    },
+    {
+      "repository": "trureturing-source-theories",
+      "commit": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+      "path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt",
+      "git_blob_oid": "058554dd79a632339856125a3d86cd1a21b86eb5",
+      "bytes": 19719,
+      "sha256": "97151d1e281300a7fc173d0906c65af6d357e4d7566655dbe6652db347e05711"
+    }
+  ],
+  "claim_leads": [
+    {
+      "expected_locator": "引理/11.1",
+      "native_genre": "引理",
+      "number": "11.1",
+      "title": "qubit equality and constrained angular minimum",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "定理/11.2",
+      "native_genre": "定理",
+      "number": "11.2",
+      "title": "sharp exceptional repeated-middle minimum",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "推论/11.3",
+      "native_genre": "推论",
+      "number": "11.3",
+      "title": "strict and equal-cap repeated-middle scopes",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "引理/12.1",
+      "native_genre": "引理",
+      "number": "12.1",
+      "title": "occupation defect controls the complex directed tables",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "定理/12.2",
+      "native_genre": "定理",
+      "number": "12.2",
+      "title": "linear sufficient radius, including a separate tracial-warm case",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "推论/12.3",
+      "native_genre": "推论",
+      "number": "12.3",
+      "title": "a genuine open neighborhood containing four distinct roots",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "命题/13.1",
+      "native_genre": "命题",
+      "number": "13.1",
+      "title": "attained Gibbs zero and linear upper order",
+      "locator_status": "lexically expected, not canonical-writer output"
+    },
+    {
+      "expected_locator": "推论/13.2",
+      "native_genre": "推论",
+      "number": "13.2",
+      "title": "sharp order of the uniform positive radius",
+      "locator_status": "lexically expected, not canonical-writer output"
+    }
+  ],
+  "claim_dependencies": {
+    "11.1": {
+      "author_sections": [
+        "2",
+        "3"
+      ],
+      "audit_sections": [
+        "3"
+      ]
+    },
+    "11.2": {
+      "author_sections": [
+        "4",
+        "5"
+      ],
+      "audit_sections": [
+        "4",
+        "5"
+      ]
+    },
+    "11.3": {
+      "author_sections": [
+        "4"
+      ],
+      "audit_sections": [
+        "4"
+      ]
+    },
+    "12.1": {
+      "author_sections": [],
+      "audit_sections": [
+        "7"
+      ]
+    },
+    "12.2": {
+      "author_sections": [],
+      "audit_sections": [
+        "8"
+      ]
+    },
+    "12.3": {
+      "author_sections": [
+        "7"
+      ],
+      "audit_sections": [
+        "5",
+        "8"
+      ],
+      "editorial_derivation": "Continuity of ordered eigenvalues and explicit strictly ordered perturbations, proved in append."
+    },
+    "13.1": {
+      "author_sections": [
+        "8"
+      ],
+      "audit_sections": [
+        "6"
+      ]
+    },
+    "13.2": {
+      "author_sections": [],
+      "audit_sections": [
+        "6",
+        "8"
+      ]
+    }
+  },
+  "source_atom_ids": "No new source IDs or atom IDs generated; canonical intake was not run.",
+  "primary_source_evidence": {
+    "wu_version": "2610.33686v1",
+    "official_html_sha256_recorded_by_author_and_audit": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "editor_retrieved_primary_sources": false,
+    "archive_note": "The copied audit input manifest describes its original archive. Full HTTP snapshots and numerical rerun programs are not duplicated in this compact proof delivery."
+  },
+  "verification_boundary": {
+    "proofs": "Independently accepted prose mathematics, not Lean/kernel acceptance.",
+    "recorded_replays": "Author 75-digit and audit 65-digit existing consistency results; editor did not rerun them.",
+    "genre_check": "Exact pinned canonical disposition allowlist plus lexical lead inspection; not an execution of the canonical atomizer.",
+    "original_request": "Requests #1144 remains open for the unrestricted original."
+  }
+}

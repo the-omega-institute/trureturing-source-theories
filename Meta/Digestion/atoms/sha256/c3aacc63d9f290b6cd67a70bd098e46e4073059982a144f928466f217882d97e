@@ -1,0 +1,24 @@
+**命题 13.1 (attained Gibbs zero and linear upper order).** For every real $s>1$, finite $b\ge0$ and $\delta>0$, put $c=b+\delta$. The literal physical matrix
+
+$$
+M_G(\delta)=\operatorname{diag}(n^2e^{-\delta/s},n,ne^{-\delta/s},1)
+=\frac{D^{1/s}}{[(1-a_b)(1-a_c)]^{1/s}} \tag{13.1}
+$$
+
+has $X_G=G^{-1}M_GG^{-1}=[(1-a_b)(1-a_c)]^{-1/s}I$ and exactly zero physical deficit. For $b>0$ its sorted roots are four distinct positive numbers,
+
+$$
+(n^2e^{-\delta/s},ne^{-\delta/s},n,1)
+=(n^2,n,n,1)-\frac\delta s(n^2,n,0,0)+O(\delta^2). \tag{13.2}
+$$
+
+A fixed swap of the $01,10$ columns realizes this sorted spectrum in (13.1). In the exact power-coordinate metric of (12.2),
+
+$$
+\varepsilon_G=(q^2+q)(1-e^{-\delta})=(q^2+q)\delta+O(\delta^2). \tag{13.3}
+$$
+
+At $b=0$ the same physical curve has sorted roots $(e^{-\delta/s},e^{-\delta/s},1,1)$ and (13.3) still holds; its roots have ties.
+
+Proof. Directly $L(X_G)=0$ and $M_G^s/\operatorname{Tr}M_G^s=D$, so both energy and entropy in (11.1) vanish. Sorting the literal diagonal and subtracting $(q^2,q,q,1)$ in power coordinates gives (13.2)–(13.3). Thus a ball asserting strict positivity for every spectrum and every frame cannot include this attained zero. $\square$
+

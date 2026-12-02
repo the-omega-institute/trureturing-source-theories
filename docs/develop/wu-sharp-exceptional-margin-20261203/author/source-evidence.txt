@@ -1,0 +1,61 @@
+Official-source evidence retrieved 2026-12-03
+https://arxiv.org/html/2610.33686v1
+HTML SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892
+https://arxiv.org/abs/2610.33686
+Submission history From: Jinsong Wu [ view email ] [v1] Sat, 24 Oct 2026 14:09:15 UTC (39 KB)
+
+S2.Thmtheorem2
+Lemma 2.2 . Suppose that 0 < a < 1 0<a<1 .
+Let f ⁡ ( u ) = sinh ⁡ ( ( 1 − a ) ​ u ) sinh ⁡ ( a ​ u ) , J f ​ ( u ) = ( sinh ⁡ u ) ​ f ​ ( u ) − ( cosh ⁡ u ) ​ f ′ ​ ( u ) . f(u)=\frac{\sinh((1-a)u)}{\sinh(au)},\qquad J_{f}(u)=(\sinh u)\,f(u)-(\cosh u)\,f^{\prime}(u). The function J f J_{f} extends smoothly and oddly through u = 0 u=0 , vanishes there, and is convex on u > 0 u>0 .
+
+S3.Thmtheorem1
+Theorem 3.1 (Sharp p p -LSI on Qubits) . For every 1 < p < ∞ 1<p<\infty , we have that (3.4) α p ​ ( ℒ h ( 2 ) ) = p ​ p ′ ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) 2 ​ h ​ sinh ⁡ h . \alpha_{p}(\mathcal{L}_{h}^{(2)})=\frac{pp^{\prime}\,\sinh(h/p)\sinh(h/p^{\prime})}{2h\sinh h}. In particular, α 2 ​ ( ℒ h ( 2 ) ) = tanh ⁡ ( h / 2 ) h \displaystyle\alpha_{2}(\mathcal{L}_{h}^{(2)})=\frac{\tanh(h/2)}{h} and α 2 ​ ( ℒ 0 ( 2 ) ) = 1 2 \displaystyle\alpha_{2}(\mathcal{L}_{0}^{(2)})=\frac{1}{2} .
+
+S3.E7
+(3.7) 4 p ​ p ′ ​ ℰ p , σ ​ ( X ) = \displaystyle\frac{4}{pp^{\prime}}\mathcal{E}_{p,\sigma}(X)={} 1 − cosh ⁡ ( k ​ h ) 2 ​ cosh ⁡ h ​ ( ( 1 − z 2 ) + ( 1 + z 2 ) ​ cosh ⁡ ( k ​ u ) cosh ⁡ u ) − ( tanh ⁡ h ) ​ ( tanh ⁡ u ) ​ z \displaystyle 1-\frac{\cosh(kh)}{2\cosh h}\left((1-z^{2})+(1+z^{2})\frac{\cosh(ku)}{\cosh u}\right)-(\tanh h)\,(\tanh u)\,z
+
+S3.E8
+(3.8) − 2 ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) h ​ sinh ⁡ h ​ ( u ​ tanh ⁡ u − log ⁡ cosh ⁡ u + log ⁡ cosh ⁡ h ) , \displaystyle-\frac{2\sinh(h/p)\sinh(h/p^{\prime})}{h\sinh h}\big(u\tanh u-\log\cosh u+\log\cosh h\big),
+
+S3.E9
+(3.9) B ⁡ ( u ) \displaystyle B(u) = ( h ​ 2 ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) h ​ sinh ⁡ h − tanh ⁡ h ) ​ ( tanh ⁡ u ) + sinh ⁡ ( k ​ h ) ​ sinh ⁡ ( k ​ u ) cosh ⁡ h ​ cosh ⁡ u , \displaystyle=\left(h\frac{2\sinh(h/p)\sinh(h/p^{\prime})}{h\sinh h}-\tanh h\right)(\tanh u)+\frac{\sinh(kh)\sinh(ku)}{\cosh h\cosh u},
+
+S3.E10
+(3.10) C ⁡ ( u ) \displaystyle C(u) = cosh ⁡ ( k ​ h ) 2 ​ cosh ⁡ h ​ ( 1 − cosh ⁡ ( k ​ u ) cosh ⁡ u ) . \displaystyle=\frac{\cosh(kh)}{2\cosh h}\left(1-\frac{\cosh(ku)}{\cosh u}\right).
+
+S3.E11
+(3.11) f ⁡ ( u ) = sinh ⁡ ( ( 1 − k ) ​ u / 2 ) sinh ⁡ ( ( 1 + k ) ​ u / 2 ) , g ⁡ ( u ) = sinh ⁡ ( ( 1 + k ) ​ u / 2 ) sinh ⁡ ( ( 1 − k ) ​ u / 2 ) . f(u)=\frac{\sinh((1-k)u/2)}{\sinh((1+k)u/2)},\qquad g(u)=\frac{\sinh((1+k)u/2)}{\sinh((1-k)u/2)}.
+
+S3.E12
+(3.12) G ⁡ ( u ) = \displaystyle G(u)={} 1 − cosh 2 ⁡ ( k ​ h ) + ( ( c ​ o ​ s ​ h ​ h ) ​ ( cosh ⁡ ( k ​ h ) ) − 1 ) 2 sinh 2 ⁡ h 2 ​ ( cosh ⁡ h ) ​ ( cosh ⁡ ( k ​ h ) ) − cosh ⁡ ( k ​ u ) + A 2 ​ f ​ ( u ) + B 2 ​ g ​ ( u ) 2 ​ ( cosh ⁡ h ) ​ ( cosh ⁡ ( k ​ h ) ) ​ cosh ⁡ u \displaystyle 1-\frac{\cosh^{2}(kh)+\frac{((coshh)(\cosh(kh))-1)^{2}}{\sinh^{2}h}}{2(\cosh h)(\cosh(kh))}-\frac{\cosh(ku)+A_{2}f(u)+B_{2}g(u)}{2(\cosh h)(\cosh(kh))\cosh u}
+
+S3.E13
+(3.13) G ′ ​ ( u ) = ( sech 2 ⁡ u ) ​ ( V ⁡ ( u ) 2 ​ ( cosh ⁡ h ) ​ ( cosh ⁡ ( k ​ h ) ) − u ​ 2 ​ sinh ⁡ ( h / p ) ​ sinh ⁡ ( h / p ′ ) h ​ sinh ⁡ h ) . G^{\prime}(u)=(\operatorname{sech}^{2}u)\left(\frac{V(u)}{2(\cosh h)(\cosh(kh))}-u\frac{2\sinh(h/p)\sinh(h/p^{\prime})}{h\sinh h}\right).
+
+S3.E14
+(3.14) u ⟼ V ⁡ ( u ) u is nondecreasing on ​ ( 0 , ∞ ) . u\longmapsto\frac{V(u)}{u}\quad\text{is nondecreasing on }(0,\infty).
+
+S3.E54
+(3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+S3.E55
+(3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+
+Remark 3.15
+Remark 3.15 . The conjecture is proved here when p ≤ 2 ≤ r p\leq 2\leq r , and in the tracial case by the sharp Gross curve.
+Suppose that for every finite signed-spin system with 1 ≤ μ j 4 ≤ e β 1\leq\mu_{j}^{4}\leq e^{\beta} as above, every choice of its commutation signs, every 1 < s < ∞ 1<s<\infty , and every positive invertible x ∈ Γ ⟨ 1 , … , n ⟩ x\in\Gamma_{\langle 1,\ldots,n\rangle} , (3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x), where (3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}. Then Conjecture 3.14 holds.
+However, a proof for one qubit is insufficient to establish ( 3.54 ) for arbitrary signs.
+
+Reused-source provenance (read-only local files):
+../next-wu-unequal-middle-extension-20261203/proof.txt
+SHA256 c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468
+../next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt
+SHA256 97151d1e281300a7fc173d0906c65af6d357e4d7566655dbe6652db347e05711
+../wu-cubic-join-cold-band/all-temperature-proof.txt
+SHA256 53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb
+../wu-cubic-nearby-exponents-and-caps/proof.txt
+SHA256 b7f2025f1c14e7d26bf493cbb74c2b868340985b3cec6dd9ae87d3d771498476
+../wu-unequal-odds-parity-global-20261201/proof.txt
+SHA256 b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed
+../wu-unequal-repeated-middle-20261201/proof.txt
+SHA256 230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835

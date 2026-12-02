@@ -1,0 +1,14 @@
+## 11. Sharp exceptional margin and repeated-middle equalities
+
+This append extends §§5 and 9 at Theory `dev` commit `dfddc95a854ba8c743b7511ba319d58bf58fefc8`. Their statements that exceptional strictness was not then supplied remain historical records, with every earlier byte and number preserved. The additional information is proved below and in the complete [author proof][sharp-author] and [independent audit proof][sharp-audit]. The audit accepts the author theorem and additionally proves the linear opening in §12. Requests [#1144][request1144] receives this finite two-CAR advancement; its unrestricted original target remains open.
+
+Throughout this append, $b=\beta_w$, $c=\beta_c$, and $\Phi_{s;b,c}(M)$ denotes exactly the physical deficit of §2. Thus $M=GXG$, $D=d_b\otimes d_c$, $G=D^{1/(2s)}$, $d_v=\operatorname{diag}(a_v,1-a_v)$, $a_v=(1+e^v)^{-1}$, and the coefficient is always $A_s(c)$. In occupation order $00,01,10,11$, the jumps are literally $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$. Traces are ordinary, and $f(t)=t\log t$, $f(0)=0$. In particular,
+
+$$
+\Phi_{s;b,c}(M)=\frac{ss'}4\operatorname{Tr}\!\left[M^{s-1}G L(G^{-1}MG^{-1})G\right]
+-A_s(c)\left[\operatorname{Tr}f(M^s)-f(\operatorname{Tr}M^s)-\operatorname{Tr}(M^s\log D)\right],
+\quad s'=\frac{s}{s-1}. \tag{11.1}
+$$
+
+All frames below are arbitrary complex unitaries, and all exponents are real $1<s<\infty$. No diagonal-input or real-frame restriction is imposed. Homogeneity gives $\Phi(h_0M)=h_0^s\Phi(M)$ for $h_0>0$.
+

@@ -1,0 +1,43 @@
+**定理 11.2 (sharp exceptional repeated-middle minimum).** For every finite $0\le b<c$, every real $s>1$, and $h_0>0$, put $q=e^{-b}$, $n=e^{-b/s}$ and
+
+$$
+\begin{aligned}
+C_c(v,w)&=\frac{ss'}{2(1+e^c)}(e^{c/s}v-w)\bigl((e^{c/s}v)^{s-1}-w^{s-1}\bigr),\\
+h_c(v,w)&=f(v^s)+f(w^s)-f(v^s+w^s)-v^s\log a_c-w^s\log(1-a_c),\\
+\mu_s(b,c)&=(1+q)\left[C_c(n,1)-A_s(c)h_c(n,1)\right].
+\end{aligned} \tag{11.4}
+$$
+
+Then the exact attained minimum over all complex $U\in U(4)$ is
+
+$$
+\min_U\Phi_{s;b,c}\!\left(h_0U\operatorname{diag}(n^2,n,n,1)U^\ast\right)=h_0^s\mu_s(b,c)>0. \tag{11.5}
+$$
+
+For $b>0$ the unique minimizing matrix is $h_0\operatorname{diag}(n^2,n,n,1)$ in physical occupation order. Endpoint phases and an arbitrary complex middle $U(2)$ basis do not change that matrix. For $b=0$ the orbit is the singleton $\{h_0I\}$, attained by every frame. With $H_c=c/2$,
+
+$$
+\mu_s(b,c)\ge\frac{(1+q)^2(c-b)^2}{4(2+H_c^2/4)^2\cosh(kH_c)\cosh(H_c)^3}>0. \tag{11.6}
+$$
+
+For fixed $b\ge0$ and $\delta=c-b\downarrow0$,
+
+$$
+\mu_s(b,b+\delta)=\frac q2(1-A_s(b))\delta^2+O(\delta^3). \tag{11.7}
+$$
+
+The remainder is uniform for $(s,b)$ in compact subsets of $(1,\infty)\times[0,\infty)$; at $b=0$ its quadratic coefficient is $1/4$ for every $s>1$.
+
+Proof. In (4.11), $I_s=0$ and the two cold auxiliary spectra are $(n^2,n)$ and $(n,1)$, each with contrast $u=b/2<c/2$. Lemma 11.1 and homogeneity show that their sum is at least $(1+q)F_c(\operatorname{diag}(n,1))=\mu_s(b,c)$. All other summands are nonnegative. The physical diagonal anchor attains this bound simultaneously: both $L_j$ vanish, the warm $F$ and $H$ vanish, and the cold qubits attain their constrained minima. For $b>0$, equality forces cold endpoint occupations $\nu_-^c=0$, $\nu_+^c=1$; the positive warm-surplus coefficient forces $\nu_-^w=0$, $\nu_+^w=1$. Their common empty/full lines are precisely $|00\rangle,|11\rangle$, proving matrix uniqueness. For $b=0$ every root is one. Summing (11.3) with total auxiliary mass $(1+q)^2$ proves (11.6).
+
+Directly,
+
+$$
+\begin{aligned}
+C_c(n,1)&=\frac{ss'}{2(1+e^c)}(e^{\delta/s}-1)(e^{(s-1)\delta/s}-1),\\
+h_c(n,1)&=(1+q)\log\frac{1+e^{b+\delta}}{1+e^b}-\delta.
+\end{aligned}
+$$
+
+Both have expansion $q\delta^2/[2(1+q)]+O(\delta^3)$. Substitution gives (11.7); joint analyticity, with the removable value $A_s(0)=1/2$, gives the stated uniformity. Full attainment and constant calculations are [author §§4–5][sharp-author] and [audit §§4–5][sharp-audit]. $\square$
+

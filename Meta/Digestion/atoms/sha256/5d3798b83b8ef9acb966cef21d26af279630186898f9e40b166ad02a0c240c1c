@@ -1,0 +1,10 @@
+## 14. Append provenance, exact companions, and formalization boundary
+
+The new results are `repo-derived`, as established in the two complete proof companions. Wu v1 [Theorem 3.1][wu-qubit], [Lemma 2.2 and (3.6)–(3.14)](https://arxiv.org/html/2610.33686v1#S2.Thmtheorem2) are `literature-attested` inputs for the qubit argument. Remark 3.15 still leaves arbitrary-mode, arbitrary-sign (3.54) conditional. Neither the present finite two-CAR theorem nor its local four-root consequence settles that target or the unrestricted all-real four-root problem. Earlier open records and their ledger dispositions are preserved; this append supplies subsequent information without manually declaring any old atom settled.
+
+Proof attribution belongs to the author task `next-wu-exceptional-gibbs-four-root-20261203`; acceptance and the additional linear-width theorem belong to the independent audit task `next-wu-exceptional-gibbs-margin-audit-20261203`. The [audit verdict][sharp-verdict] records acceptance of the exact author bytes. These artifact labels identify the supplied roles, not independently verified model identities or a blind multi-model consensus. This editorial delivery uses `theory-volume-template`, reads its pinned canonical claim-disposition code, and combines the supplied arguments sequentially; it creates no additional worker or referee verdict. The native numbered leads in this append are `引理`, `定理`, `推论`, and `命题`, all canonical formalizable genres at the pinned Theory revision. Earlier leads remain unchanged.
+
+| Complete companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Author proof][sharp-author] | 27540 | `c38f10e4607051069207a414cb196a56712f20ee4a62cab2ce9c5d081959acff` |
+| [Independent audit proof][sharp-audit] | 27046 | `26b91d9a6d01da2631d71061bbf23e0ecebc5e05718e2c3e7bc84ef5a55e1136` |

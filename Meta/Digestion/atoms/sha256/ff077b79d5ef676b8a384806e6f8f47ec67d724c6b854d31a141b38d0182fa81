@@ -1,0 +1,9 @@
+**推论 13.2 (sharp order of the uniform positive radius).** Let $R_{s,b}(\delta)$ be the supremum of radii $R$ such that the normalized physical deficit is strictly positive for every complex frame and every sorted spectrum with $\varepsilon<R$. For each fixed $s>1$, $b\ge0$, and $0<\delta\le1$,
+
+$$
+K_{s,b}\delta\le R_{s,b}(\delta)\le(q^2+q)(1-e^{-\delta}),
+\qquad R_{s,b}(\delta)=\Theta(\delta)\quad(\delta\downarrow0). \tag{13.4}
+$$
+
+Proof. The lower bound is Theorem 12.2 and the upper bound is the exact zero in Proposition 13.1: every larger radius contains it. This concerns balls allowing all spectra, including ties; at $b=0$ it does not provide a four-distinct zero. No exact optimal coefficient or nearby negative input is inferred. $\square$
+
