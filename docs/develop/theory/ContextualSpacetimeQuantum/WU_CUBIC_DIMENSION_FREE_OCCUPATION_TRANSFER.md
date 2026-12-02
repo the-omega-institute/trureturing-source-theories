@@ -1072,3 +1072,129 @@ The radius is sufficient for the stated two-mode margin. Combining it with the o
 [wu43-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
 
 ## 追加锚（本行以下为增补区）
+
+## 44. Cold and warm occupation cuts for Wu's cubic CAR deficit
+
+Use the physical normalization of §§42–43. The cube-root Gibbs odds are $1\le r\le R<\infty$, with $r$ warm and $R$ cold. In cold-first order $00,01,10,11$ the jumps are $J_R=e\otimes I$ and $J_r=Z\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Write $\Delta=E_R+E_r-\alpha(R)D_{\rm rel}(\rho\Vert D)$ for the normalized physical deficit of a complex trace-one PSD density $\rho$, with $D=d_R\otimes d_r$, $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$ and $E_t$ as in §43. At $s=3$ the exact coefficient and rates are
+$$
+\alpha(R)=\alpha_3^\ast(3\log R),\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\quad
+\alpha(1)=\frac12,\qquad
+\gamma_t=\frac9{4(1+t^3)}.
+$$
+Let $q=\rho_{00,00}+\rho_{01,01}$ and $w=\rho_{00,00}+\rho_{10,10}$ be the actual cold and warm empty occupations. Let $P$ be the cold occupation pinch of $\rho$, and use the conditional warm deficit $C_r(P)$ and signed gain $J_r^{\rm gain}=E_r(\rho)-E_r(P)$ of §42. Both terms are nonnegative. Blocks of mass zero contribute zero to $C_r(P)$. The signed split is $\Delta=F+C_r(P)+J_r^{\rm gain}$, where $F=E_R(\rho)-\alpha(R)\bigl[D_{\rm KL}((q,1-q)\Vert\operatorname{diag}d_R)+D_{\rm rel}(\rho\Vert P)\bigr]$. [Theory #194, §39.1][wu44-194]
+
+### 44.1. Cold bounds
+
+**Theorem 44.1 (Strict cold cuts and uniform bulk bound).** In the physical conventions above, take any finite $1\le r\le R$ with $R\ge16$. For every complex trace-one PSD state on the two modes, at every warm occupation and including all ranks, the cold remainder $F=\Delta-C_r(P)-J_r^{\rm gain}$ satisfies
+$$
+\begin{aligned}
+F &> \frac7{1000}\gamma_R
+&&\text{if }0\le q\le \frac2{5R^3},\\
+F &> \frac{q\gamma_R R^2}{1000}
+&&\text{if }\frac{91}{500}\le q\le\frac15,\\
+F &> -\frac{27}{1000}\gamma_R R^2
+&&\text{if }0\le q\le\frac15.
+\end{aligned}
+$$
+At $(r,R)=(2,16)$ the first two comparison margins exceed $38/10^7$ and $25/10^6$, respectively.
+
+### Proof of Theorem 44.1
+
+Set $b=1-q$, $v=\|(\sqrt{\rho})_{01}\|_{\rm HS}^2$ for the off-diagonal cold block, and let $I_q(v)$ be the mutual information of the measured table with rows $(q-v,v)$ and $(v,b-v)$. Theorem 42.1 supplies this table, the compressed powers, and the signed lower bound (42.1). In the cold remainder notation it gives
+$$
+\begin{aligned}
+F/\gamma_R &\ge c_R-\lambda_R q+R^2(q-M_1)+R(q-M_2)
+                  +(\alpha(R)/\gamma_R)I_q(v),\\
+c_R &= 1-(\alpha(R)/\gamma_R)\log(1+R^{-3}),\qquad
+\lambda_R=\frac{R(4R+2)}{R^2+R+1},\\
+M_1&=[q(q-v)(b-v)]^{1/3},\qquad M_2=[b(q-v)(b-v)]^{1/3}.
+\end{aligned}
+$$
+The estimate extends to $q=0$ and singular states by the continuous physical formulas. For $R\ge16$, $\lambda_R<4$, $c_R>887/1000$ and $\alpha(R)/(\gamma_R R^2)>179/100$. With $\mu=\alpha(R)/(\gamma_R R^3)$ one has $\mu<113/1000$, $c_R\ge1-\mu$, and $3\mu\log R\ge85/91$. These bounds follow from the monotonic coefficient and its formula at $R=16$, as detailed in proof §2. [Theory #221, §§42.1–42.4][wu44-221] · [Proof](../../wu-cold-small-occupation-20261202/proof.txt)
+
+For $0<q\le2/(5R^3)$ put $a=R^3q$ and $y=R^3(q-v)$. The first measured row alone gives $I_q(v)\ge(q-v)\log(1/q)-q h(y/a)$, where $h$ is the binary entropy. Using $R^2M_1\le(ay)^{1/3}$ and $R M_2\le y^{1/3}$ gives
+$$
+F/\gamma_R\ge 1-(1+a^{1/3})y^{1/3}+(85/91)y+\mu[-1-y\log a-a h(y/a)].
+$$
+The bracket is negative since $-y\log a\le-a\log a\le 1/e$. For fixed $y$, $-y\log a-a h(y/a)$ is decreasing for $y\le a\le2/5$, by its derivative and continuity. Replacing $a$ by $2/5$ and $\mu$ by $113/1000$ yields a convex function of $y$ on $[0,2/5]$. The tangent at $33/100$ has both endpoint values strictly above $7/1000$ by rational enclosures. This uniform lower bound extends to $q=0$. [Proof, §3](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py)
+
+For $0<q\le1/5$, the lower bound can replace $v>qb$ by $qb$ since the $M_i$ decrease and $I_q(qb)=0$. For the resulting $v\le qb$ set $d=b-v/q\in[0,b]$, and write $U_q(d)=I_q(v)/q$. Then $U_q(0)=U_q'(0)=0$ and
+$$
+U_q''(s)=\frac1{q+s}+\frac2{b-s}+\frac{q}{b^2+qs}.
+$$
+On $q\in[l,u]\subset(0,1/5]$ put $b_l=1-l$. Each term has the respective lower bound $1/(u+s)$, $2/(b_l-s)$, $l/(b_l^2+us)$. Twice integrating and applying Jensen to each reciprocal under weight $(d-s)\,ds$ gives
+$$
+U_q(d)\ge\frac{d^2}{2}\left(\frac1{u+d/3}+\frac2{b_l-d/3}+\frac{l}{b_l^2+ud/3}\right).
+$$
+Continuity gives the bound also at $d=b$. The two mixed traces divided by $q$ are bounded by $A_l(d)=[(1+d/l)(b_l^2+ld)]^{1/3}$ and $(b_l/l)^{1/3}A_l(d)$, using monotonicity in $q$ at fixed $d$. The latter bound exceeds one even at $d=0$, so the cold remainder divided by $q\gamma_R R^2$ is bounded below by the convex function
+$$
+V_{l,u}(d)=\frac{17}{16}-\left(1+\frac{(b_l/l)^{1/3}}{16}\right)A_l(d)
+ +\frac{179}{200}d^2\left(\frac1{u+d/3}+\frac2{b_l-d/3}+\frac{l}{b_l^2+ud/3}\right)
+$$
+on the depth interval $[0,b_l]$. Here $A_l$ is concave by the weighted geometric mean, and $d^2/(c+ed)$ is convex for the indicated affine denominators. The endpoint values of a tangent bound $V_{l,u}$ from below on the whole interval. The exact replay checks the margin $1/1000$ on $[91/500,37/200]$ and $[37/200,1/5]$ using tangents at $223/2000$ and $227/2000$. For the bulk it checks a tangent on each of the 198 closed cells $[k/1000,(k+1)/1000]$, $2\le k\le199$, whose endpoint minimum, truncated above at zero, times $u$ is strictly above $-27/1000$. The smaller interval $0<q\le1/500$ uses $F/(\gamma_R R^2)\ge -q^{2/3}-q^{1/3}/16>-27/1000$ from the measured bound. The case $q=0$ follows from the first cut. All margins are strict at the stated closed endpoints. [Proof, §4](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py) · [Independent audit, §§2–3](../../wu-cold-small-occupation-20261202/audit.txt)
+
+### 44.2. Warm bounds and the remaining window
+
+**Theorem 44.2 (Warm cuts with the physical CAR gain).** Suppose $2\le r\le4$, $16\le R<\infty$, and $0\le q\le1/5$. For every complex trace-one PSD state on the two modes, of any rank, either condition $0\le w\le1/500$ or $4/25\le w\le1$ implies
+$$
+\Delta(\rho)>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}+\frac1{2000}.
+$$
+At $r=2$, the same bound holds throughout $0\le w\le1/14$ for every finite $R\ge16$.
+
+### Proof of Theorem 44.2
+
+Set $\theta=1-\alpha(R)/\alpha(r)$. The conditional one-qubit bound in §41 gives $C_r(P)+J_r^{\rm gain}\ge\theta E_r(\rho)+(1-\theta)J_r^{\rm gain}$. After the fermionic swap that puts the warm mode first, the mixed-trace comparison gives $E_r(\rho)\ge e_r(w)$, where
+$$
+e_t(w)=\gamma_t\bigl(t w^{1/3}-(1-w)^{1/3}\bigr)^2
+                    \bigl(t w^{1/3}+(1-w)^{1/3}\bigr).
+$$
+For fixed $t$, this convex function decreases up to the Gibbs occupation $(1+t^3)^{-1}$ and increases thereafter. For fixed $w$ it decreases in $t$ on the side $t w^{1/3}\le(1-w)^{1/3}$ and increases in $t$ on the other side, by the factored formula. Continuity includes $w=0,1$. Theorem 44.1 and $\gamma_R R^2\le9/64$ give $\Delta>(1-\theta)J_r^{\rm gain}+\theta e_r(w)-243/64000$. On $[2,9/4]$ one has $\theta>11/25$, on $[9/4,4]$ one has $\theta\ge9/26$, and at $r=2$ one has $\theta\ge71/156$. For the upper cut the endpoint comparisons use $(11/25)e_2(4/25)$ and $(9/26)e_{9/4}(4/25)$. For the lower cuts use $(9/26)e_4(1/500)$ and $(71/156)e_2(1/14)$. All four exceed $243/64000+1/2000$ by rational enclosures. [Theory #206, §41][wu44-206] · [Proof, §5](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py)
+
+**Corollary 44.3 (Necessary conditions for a negative state).** In the odds bracket $2\le r\le4$, $16\le R<\infty$, a complex trace-one PSD state with $\Delta<0$ must satisfy
+$$
+\begin{gathered}
+\frac2{5R^3}<q<\frac{91}{500},\qquad \frac1{500}<w<\frac4{25},\\
+C_r(P)+J_r^{\rm gain}<\frac{27}{1000}\gamma_R R^2,\qquad
+1-\lambda_{\max}(\rho)>10^{-6}.
+\end{gathered}
+$$
+At $r=2$ the warm lower endpoint is $1/14$ for every finite $R\ge16$. At $(2,16)$ the cold lower endpoint is $1/10240$.
+
+### Proof of Corollary 44.3
+
+The cold cuts close the stated low interval and $[91/500,1/5]$. Theorem 42.2 already covers $[1/5,7/20]$ with the same margin and the full signed split, and Theorem 40.1 covers $[7/20,1]$. The bulk inequality bounds the signed sum and Theorem 44.2 excludes the warm edges. Theorem 43.1 gives $\Delta>3/1000$ for $1-\lambda_{\max}(\rho)\le10^{-6}$ at every occupation and rank in this odds bracket. The preceding marginal and matched-basis exclusions apply on their respective domains. [Theory #221][wu44-221] · [Theory #202][wu44-202] · [Theory #223][wu44-223]
+
+### 44.3. Obstruction to omitting the warm gain
+
+**Proposition 44.4 (Negative cold remainder on the Gibbs pinch).** At $(r,R)=(2,16)$, in the above cold-first CAR order, the faithful state
+$$
+\rho=\frac1{9\cdot4097}
+\begin{pmatrix}
+1&0&0&64\\
+0&8&0&0\\
+0&0&4096&0\\
+64&0&0&32768
+\end{pmatrix}
+$$
+has $P=D$, $C_2(P)=0$, $-14/10^7<F<-13/10^7$, $75/10^7<J_2^{\rm gain}<77/10^7$, and $\Delta>6/10^6$. Its occupations lie strictly inside the window in Corollary 44.3 and its signed sum is below that corollary's cap. At every finite pair $2\le r\le4$, $R\ge16$, sufficiently small nonzero real $\varepsilon$ gives the same sign comparison $F<0<\Delta$ and $C_r(P)=0$ for the faithful state $\rho_\varepsilon=D+\varepsilon K$, where $K=|00\rangle\langle11|+|11\rangle\langle00|$.
+
+### Proof of Proposition 44.4
+
+For the displayed state, $32768>64^2$ guarantees faithfulness and its diagonal is $D$. Its only coherence is between $00$ and $11$, so the mixed traces for both physical jumps use diagonal entries of the powers. The exact replay encloses the two corner eigenvalues, computes the diagonals by affine interpolation of $x^{1/3}$ and $x^{2/3}$ on these eigenvalues, and encloses the logarithmic entropy term. Here $E_r(P)=0$ and the calculated warm energy is exactly the gain. Its upper bound $77/10^7$ is below $(27/1000)\gamma_{16}16^2=1944/512125$. The cold Gibbs marginal slice for this benchmark was already certified in Theory #187. [Theory #187][wu44-187] · [Proof, §6](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py)
+
+For the perturbation, let $u>0$ and $v=(rR)^3u$ be the corner entries of $D$. Then $H=D_{\rm rel}(\rho_\varepsilon\Vert D)=\varepsilon^2\log[u,v]+O(\varepsilon^3)$, where $f[u,v]$ denotes the divided difference. The two physical mode generators each fix $K$. The quadratic term in either energy is $(9/4)\varepsilon^2 x^{1/3}[u,v]x^{2/3}[u,v]$. Thus $E_t/H\to\alpha(rR)$ for $t=r,R$. The cold remainder ratio tends to $\alpha(rR)-\alpha(R)<0$. The full ratio tends to $2\alpha(rR)-\alpha(R)>\alpha(R)/3$, by $\log(rR)\le(3/2)\log R$ and strict increase of $(t^2-1)/(t^2+t+1)$. The warm term is again exactly the gain. This is the divided-difference argument used for the local fixed-marginal inert-ancilla obstruction, here with both actual CAR mode energies. [Proof, §6](../../wu-cold-small-occupation-20261202/proof.txt) · [Independent audit, §5](../../wu-cold-small-occupation-20261202/audit.txt)
+
+### 44.4. Sources and verification
+
+Wu v1 supplies the cubic coefficient, physical normalization and sharp one-qubit bound. This appendix continues Theorem 42.1 in Theory #221 (merge 92f31b66f66141a5270ad09ee79ee00036f11835) and the high-purity exclusion of Theory #223 (merge 9309155a3be46973bb0d06b6e1dd4d12055738a9). The new cold upper interval is $[91/500,1/5)$, adjoining the closed interval of Theorem 42.2. The low cold extension, full-row Jensen bulk bound, tightened warm cuts, and explicit sign comparison are relative to these preceding results. The complete proof and dependency-free exact replay accompany the independent audit, which also checked the 198 closed bulk cells by a separate rational computation. The sign of the deficit on the full residual sector remains open. [Wu v1, (3.54)–(3.55)][wu44-wu] · [Proof](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py) · [Independent audit](../../wu-cold-small-occupation-20261202/audit.txt)
+
+[wu44-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu44-187]: https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+[wu44-194]: https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+[wu44-202]: https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+[wu44-206]: https://github.com/the-omega-institute/trureturing-source-theories/pull/206
+[wu44-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+[wu44-223]: https://github.com/the-omega-institute/trureturing-source-theories/pull/223
+
+## 追加锚（本行以下为增补区）

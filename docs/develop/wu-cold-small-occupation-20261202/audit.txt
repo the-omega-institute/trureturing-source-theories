@@ -1,0 +1,327 @@
+Independent audit of the Wu cubic occupation bounds
+2 December 2026
+
+Verdict
+
+The mathematical claims (A)–(D), the necessary conditions (E), and both
+Gibbs-pinch sign comparisons check out. The audit covers all complex PSD
+trace-one two-mode CAR states at the stated finite odds, including the
+zero occupation and rank endpoints. The supplied replay passed, and a
+separate rational interval computation verified all 198 bulk cells.
+The attribution corrections in §7 below make the links to the merged
+preceding results explicit.
+
+Audited SHA-256 fingerprints
+
+  proof.txt  2bf08965ea67e5e5ea651655f36f41667e2514c45462b5ba3c5dd6718a1dc4c2
+  replay.py  e5d85bd5828d645572c6adc9bd0a9c323bd76b0c79f9224e3f0d715d986f10b3
+
+Publication note (2 December 2026). The fingerprints above identify
+the inputs to the independent audit. The published proof applies the
+attribution and inherited-scope clarifications in §7. Its SHA-256 is
+c0d2c6565d7e8fdd5a68f5643b49c5c14f6d92aaa8131faeebeb87f7ccfebc59.
+The replay retains its audited bytes.
+
+1. Wu normalization, CAR jumps and the measured bound
+
+I read the cached Wu HTML whose header identifies arXiv:2610.33686v1
+and checked it against the versioned TeX excerpts in the preceding
+audit log. The HTML SHA-256 is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Equations (2.1) and (2.4) supply the entropy and Dirichlet conventions.
+The sharp one-qubit inequality is Theorem 3.1. Equations (3.20)–(3.27)
+supply the signed-spin recursion and its one-mode rates. Equation
+(3.54) is the sufficient finite signed-spin inequality posed by Wu.
+In (3.55), s=3, s'=3/2 and beta=3 log t give the alpha(t) in proof.txt,
+with alpha(1)=1/2. https://arxiv.org/html/2610.33686v1#S3.E54
+
+The fermionic mode exchange sends |ij> to (-1)^(ij)|ji>. In cold-first
+order the nonzero entries of J_R are (0,2)=1 and (1,3)=1, and those of
+J_r are (0,1)=1 and (2,3)=-1. For a mode of odds t^3 let a_t=1/(1+t^3)
+and b_t=t^3 a_t. Differentiation of (3.26) with the twist in
+(3.24) gives L_t=2a_t K_J+2b_t K_(J*), with
+K_J(X)={J*J,X}/2-J*XJ. With G=D^(1/6), GJG^(-1)=t^(-1/2)J.
+The two mixed terms in G L_t(X) G are -2a_t t J*YJ and
+-2b_t t^(-1) JYJ*, where Y=GXG. Tracing against (9/8)Y^2 and
+dividing by Tr Y^3 gives the coefficients gamma_t t and gamma_t t^2
+on the two mixed traces in (1), with the correct directions.
+Wu's entropy divided by Tr Y^3 is D_rel(rho||D). Finite odds make D
+faithful, so every density is realized by the stated inverse sandwich.
+The observable X=0 separately has zero deficit.
+
+The support inclusion rho<=2P justifies the entropy identity
+H=S(P)-S(rho) and the conditional split (2). The warm jump restricts
+to e and -e on the two cold blocks. On P either restriction yields
+the same one-qubit energy. On rho the signed J_r is used throughout.
+Lieb trace concavity makes E_r convex. The cold parity Z tensor I
+commutes with the warm jump, so its averaging gives J_r^gain>=0.
+Applying Wu's one-qubit inequality at alpha(r) to the actual
+conditionals gives C_r(P)>=theta E_r(P). Substitution of
+E_r(P)=E_r(rho)-J_r^gain yields (3), with the coefficient of the
+unchanged physical gain equal to 1-theta=alpha(R)/alpha(r)>0.
+
+For V=sqrt(rho), vectorization gives environment marginal rho^T.
+The conditional joint vectors after measuring the system cold block
+are pure, with entropies of their subsystem marginals equal to
+S(sigma_i). The classical-quantum mutual information is therefore
+S(rho)-sum_i m_i S(sigma_i). Measuring the environment block gives
+the table of squared block norms of V, with entries
+(q-v,v,v,b-v). Data processing gives H<=h(q)-I_q(v).
+
+For a block basis u_j write x_j=<u_j,rho u_j> and y_j=<u_j,V u_j>.
+The component of V u_j outside the block is orthogonal to u_j,
+so sum_j y_j^2<=sum_j x_j-v=m-v. In a compression eigenbasis,
+scalar Hölder for the spectral measure of V gives
+<V^(4/3)>^(3/2)<=sqrt(<V^2>)<V>, and scalar Jensen gives
+<V^(2/3)>^3<=<V>^2. Summation and Cauchy–Schwarz give the two
+compressed-power bounds. Schatten Hölder with exponents 3/2 and 3
+then gives M_1 and M_2 in the displayed order. Since
+k_R(q)+h(q)=log(1+R^(-3))+3q log R, the resulting expression is
+exactly (4) as a lower bound for F/gamma_R. These arguments use
+complex Hermitian functional calculus and include zero eigenvalues
+of rho and P. Zero-mass blocks contribute zero.
+
+2. Constants and the low cold cut
+
+Put B(R)=(R^2-1)/(R^2+R+1). Its derivative is
+(R^2+4R+1)/(R^2+R+1)^2>0 and B(16)=85/91. The reciprocal
+of alpha(t) in §2 of the proof increases because x coth x
+increases, including the continuous limit at t=1. Thus
+mu=(4/9)(1+R^(-3))alpha(R) decreases for R>=16 and
+mu(16)<113/1000. Also 3 mu log R=(1+R^(-3))B(R)>=85/91.
+Using the increasing R/log R, dropping the factor 1+R^(-3)
+and using log 2<25/36 gives alpha/(gamma_R R^2)>179/100.
+The bound c_R>=1-mu follows from log(1+x)<=x and yields
+c_R>887/1000. Since lambda_R<4, the field c_R-lambda_R q
+is positive throughout q<=1/5. These comparisons apply for
+every finite R>=16.
+
+For a=R^3 q in (0,2/5] and y=R^3(q-v) in [0,a], the empty
+row of the measured table yields
+I_q(v)>=(q-v)log(1/q)-q h(y/a). The discarded summands are
+the other row's weighted KL divergence and v log(1/b).
+The trace bounds use R^2 M_1<=(a y)^(1/3) and
+R M_2<=y^(1/3). This gives (6) after dropping the positive
+q term in (4). In that reduction the coefficient of mu in
+proof.txt line 160 is strictly negative because
+-y log a<=-a log a<=1/e. At fixed y the derivative of
+-y log a-a h(y/a) is -y/a+log(1-y/a)<=0 for a>y, with a
+continuous endpoint at a=y. Both substitutions a=2/5 and
+mu=113/1000 thus lower the bound.
+
+The convex function f of (6) dominates its tangent at 33/100.
+Independent outward enclosures, in units of 10^(-12), are
+
+  f(33/100)              [8243144586, 8243144587]
+  f'(33/100)             [ 494334807,  494334808]
+  tangent at 0          [8080014099, 8080014100]
+  tangent at 2/5        [8277748022, 8277748023]
+
+The endpoints give a single uniform scalar floor strictly greater
+than 7/1000. At q=0, PSD forces the empty block and its coherence
+to vanish. Directly F/gamma_R=c_R>887/1000. This also makes
+strictness at q=0 independent of taking a limit of strict
+inequalities. The positive-q proof includes q=2/(5R^3) itself.
+
+3. The high cold edge and all 198 bulk cells
+
+If v>qb, substituting qb in the scalar right side of (4) can
+only lower it since both M_i increase and the information becomes
+zero. Set d=b-v/q for the resulting v. For a cell [l,u] with
+0<l<=u<=1/5 we have d<=b<=1-l. At fixed d the derivative
+of b^2+qd with respect to q is d-2b<0 throughout the cell even
+at the largest admitted extension d=1-l, since d<1 and
+b>=4/5. The remaining factors in A_q and T_q also decrease
+weakly with q. Since T_l(0)^3=(1-l)^3/l>=64/25>1, the
+comparison at proof.txt line 192 is valid for either sign of
+1-T_q(d) when R>=16.
+
+Differentiation of each conditional KL row in (7) yields
+U_q''(s)=1/(q+s)+2/(b-s)+q/(b^2+qs), with zero initial
+value and slope. Lower-bound the three reciprocals by using
+u, 1-l and (l,1-l,u), respectively, as in (8). The positive
+weight (d-s) ds has mass d^2/2 and barycenter d/3. Each
+reciprocal lower bound is convex on the integration interval,
+so the Jensen direction and factor 179/200 in (9) are correct.
+For d=b the KL expression is continuous and the right-hand
+side of (8) has positive denominators. The estimate at d=0 is
+direct. The weakened V_(l,u) is convex on [0,1-l] because
+A_l is a concave geometric mean and each d^2/(c+e d) has
+second derivative 2c^2/(c+e d)^3. Thus one tangent for each
+cell controls the entire closed depth interval.
+
+The two high-q cells give the following outward enclosures
+for the tangent endpoints, in units of 10^(-12).
+
+  q cell                  at d=0                     at d=1-l
+  [91/500,37/200]         [1099082487,1099082488]      [2395728937,2395728938]
+  [37/200,1/5]            [3631937890,3631937891]      [5167271953,5167271954]
+
+Both cells strictly clear 1/1000. In particular q=91/500,
+37/200 and 1/5 are included. The A and B guaranteed margins
+at (2,16) use the exact lower floors 63/16388000 and
+1638/64015625, exceeding 38/10^7 and 25/10^6, respectively.
+The second comparison is the one in the final proof and replay.
+
+For (C), the crude loss at q<=1/500 is at most
+(1/500)^(2/3)+(1/500)^(1/3)/16, enclosed by
+[23748517081,23748517082]/10^12. The other branch covers
+[1/500,1/5] by the 198 closed, gap-free cells
+[k/1000,(k+1)/1000], k=2 through 199. On each cell take
+L=min(0, lower bound at d=0, lower bound at d=1-l).
+Then F/(gamma_R R^2)>=q L>=u L>-27/1000. In particular the
+code clamps at zero before multiplying by u, so the sign of
+the multiplication step is justified. Both branch endpoints
+have strict slack. At q=0 the direct low-cut calculation applies.
+
+The supplied replay ran under Python 3.9.6 with assertions enabled
+using python3 -I -B replay.py and exited zero in 0.64 s. Its root
+enclosures use monotone bisection and its log enclosures use 18
+positive terms of 2 arctanh(z) with the stated geometric tail.
+Negative binary shifts correctly reverse the log 2 interval.
+Every division uses a positive denominator bound. The bisection
+on d selects the tangent evaluation point. Each successful
+endpoint comparison applies to the whole cell regardless of the
+choice of point. Failure would raise an exception.
+
+The separate computation used integer comparison of powers on a
+grid of denominator 10^25 for
+roots, and the first 80 terms of -log(1-z) with z=1-1/x after
+rescaling to 1<=x<=2. The log tail is at most
+z^81/[81(1-z)], with outward rounding. It differentiated A_l
+by its logarithmic derivative and the Jensen part by the product
+rule. It covered all 198 cells in 785 tangent evaluations, at most
+six evaluations per cell. The weakest accepted u L was in the
+k=17 cell, in [-26998052771,-26998052770]/10^12, leaving more than
+1947228/10^12 of slack. The computation took 0.45 s.
+The 198-cell certificate covers the real q and d intervals.
+The proof supplies the R comparison, the physical matrix bounds
+and the separate small-q and high-q cuts.
+
+4. Signed warm cuts and endpoints
+
+The fermionic swap transports the physical signed warm jump to
+e tensor I. Applying the compressed trace bound to that mode
+with v>=0 gives E_r(rho)>=e_r(w). Setting w=0 or w=1 in
+the continuous expression is allowed. The function e_t(w) is
+convex in w with zero minimum at 1/(1+t^3). At fixed w it
+decreases in t up to t(w/(1-w))^(1/3)=1 and increases after
+that point by the two factorizations in §5. The upper endpoints
+w>=4/25 stay on the increasing branch for r>=2, and w<=1/500
+stays on the lower branch for r<=4. At r=2, w<=1/14 also
+stays on the lower branch. These comparisons extend to the
+closed w endpoints and r=9/4 can be used in either subinterval.
+
+Monotonicity gives theta>11/25 on [2,9/4] from the exact
+enclosure [440997373571,440997373572]/10^12 for theta at
+(r,R)=(9/4,16). The bounds 9/26 and 71/156 are attained at
+(4,16) and (2,16), respectively, on their stated domains.
+I recomputed the energies using the affine term and separately
+enclosed cube roots of w^2(1-w) and w(1-w)^2. The four
+products in the order of §5, in units of 10^(-12), are
+
+  (11/25)e_2(4/25)       [ 4515563223,  4515563224]
+  (9/26)e_(9/4)(4/25)    [10513622275, 10513622276]
+  (9/26)e_4(1/500)       [ 4420120029,  4420120030]
+  (71/156)e_2(1/14)      [ 4365261577,  4365261578]
+
+All exceed 243/64000+1/2000=11/2560. Including (3) and (C)
+leaves the actual gain multiplied by alpha(R)/alpha(r), as
+required in (D). In (A)–(C) it has coefficient one. The
+cold bounds require only 1<=r<=R with finite R>=16, and
+(D) uses the stated narrower odds bracket.
+
+5. Benchmark and local sign comparison
+
+For the benchmark, the unnormalized corner determinant is
+32768-64^2>0, and each singleton diagonal is positive.
+The pinch is D and both marginals are Gibbs, with q=1/4097
+and w=1/9. Thus k_R(q)=C_2(P)=E_2(P)=0 and the split
+reads Delta=F+J_2^gain. I formed the full 4-by-4 powers by
+spectral interpolation and contracted both against the explicit
+sparse signed jumps from §1. In Tr(A J B J*), a pair of jump
+entries (a,c,s) and (b,d,t) contributes st A_ab B_dc.
+Here the cross terms vanish because the sole off-diagonal
+support is the 00,11 pair, which is neither a pair of sources
+nor a pair of targets of either jump. The warm signed jump
+still enters the contraction with its -1 matrix entry.
+
+Independent outward enclosures in units of 10^(-12) are
+
+  H                       [35468944,35468945]
+  E_R(rho)                [ 7608571, 7608572]
+  F                       [-1353360,-1353359]
+  J_2^gain=E_2(rho)       [ 7584700, 7584701]
+  Delta                   [ 6231340, 6231341]
+
+These give every strict bound in §6. The signed sum at the
+benchmark also lies strictly below the cap in (E), which there
+is 1944/512125. The benchmark's cold marginal is on Theory
+#187's already certified slice at (2,16). The negative F
+exhibits a strict obstruction to dropping the physical warm
+gain even with zero conditional warm deficit.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+
+For the local result, adding epsilon K preserves the two
+marginals and the pinch and is faithful for |epsilon|<sqrt(u v_0).
+The entropy coefficient is log[u,v_0] by the derivative of the
+matrix log. Each physical generator sends K to K since both
+jump sandwiches of K vanish and each pair of complementary
+occupation projections gives rate one. Stationarity and
+L_t(I)=0 remove the two single second-derivative terms.
+With p=1/3 and q'=2/3 the product of the modular factors
+contributes (uv_0)^(-(p+q')/2), which cancels sqrt(uv_0)
+from the trace, and Tr K^2=2. This recovers the coefficient
+(9/4) x^(1/3)[u,v_0] x^(2/3)[u,v_0] for each energy.
+Since v_0/u=(rR)^3, its ratio to log[u,v_0] is alpha(rR).
+This gives F/H tending to alpha(rR)-alpha(R)<0 and
+Delta/H tending to 2 alpha(rR)-alpha(R)>alpha(R)/3. The
+second strict sign uses B(rR)>B(R) and
+log(rR)<=3 log R/2. The occupation comparisons in the updated
+proof put the entire small perturbation inside (E), since the
+gain tends to zero for each fixed finite odds pair.
+
+6. Consequences for the residual window
+
+The strict edges, combined with the preceding high-q cuts,
+force any negative state to obey
+
+  2/(5R^3)<q<91/500,   1/500<w<4/25,
+  C_r(P)+J_r^gain<27 gamma_R R^2/1000.
+
+The warm lower condition strengthens to w>1/14 at r=2
+for every finite R>=16. At (2,16) the cold lower endpoint
+is 1/10240. All applicable prior state-dependent cuts also
+apply. In particular #223 imposes the additional necessary
+condition 1-lambda_max(rho)>10^(-6) in the same odds bracket.
+Gibbs satisfies the scalar conditions in (E) and has Delta=0.
+
+7. Source attribution corrections
+
+In proof.txt §7, explicitly cite Theory #221, merge
+92f31b66f66141a5270ad09ee79ee00036f11835, §§42.1–42.4.
+Theorem 42.1 supplies the measured table, compressed powers
+and signed lower bound (42.1), which becomes (4) here.
+Theorem 42.2 already covers [1/5,7/20] with the same B
+margin and the full signed split. Theorem 40.1 of #202 covers
+[7/20,1]. Cite both in the passage deriving (E) for all
+negative states. The present B cut adds [91/500,1/5), and
+the low-q extension, full-row Jensen bound for the bulk,
+and tightened warm cuts are the present additions.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+
+Name Theory #223, merge 9309155a3be46973bb0d06b6e1dd4d12055738a9,
+§43 and Theorem 43.1 when carrying forward the prior spectral
+exclusions in §1. It gives Delta>3/1000 for
+1-lambda_max(rho)<=10^(-6), at every occupation and rank
+in the requested odds bracket. Its role here is the additional
+state-dependent exclusion in §6 above. I checked the merged
+manuscript at both exact revisions using read-only Git.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/223
+
+The existing credits to #194 for the signed split, #206 §41
+for (3), and the inert-ancilla calculation for the divided
+differences are consistent with these additions. The updated
+benchmark attribution to #187 is correct. Wu v1 is the source
+of the coefficient, normalization and qubit input.

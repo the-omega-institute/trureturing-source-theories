@@ -1,0 +1,10 @@
+**Corollary 44.3 (Necessary conditions for a negative state).** In the odds bracket $2\le r\le4$, $16\le R<\infty$, a complex trace-one PSD state with $\Delta<0$ must satisfy
+$$
+\begin{gathered}
+\frac2{5R^3}<q<\frac{91}{500},\qquad \frac1{500}<w<\frac4{25},\\
+C_r(P)+J_r^{\rm gain}<\frac{27}{1000}\gamma_R R^2,\qquad
+1-\lambda_{\max}(\rho)>10^{-6}.
+\end{gathered}
+$$
+At $r=2$ the warm lower endpoint is $1/14$ for every finite $R\ge16$. At $(2,16)$ the cold lower endpoint is $1/10240$.
+

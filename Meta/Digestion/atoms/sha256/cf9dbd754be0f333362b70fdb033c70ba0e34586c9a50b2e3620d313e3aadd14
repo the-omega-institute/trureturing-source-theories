@@ -1,0 +1,35 @@
+### Proof of Theorem 44.1
+
+Set $b=1-q$, $v=\|(\sqrt{\rho})_{01}\|_{\rm HS}^2$ for the off-diagonal cold block, and let $I_q(v)$ be the mutual information of the measured table with rows $(q-v,v)$ and $(v,b-v)$. Theorem 42.1 supplies this table, the compressed powers, and the signed lower bound (42.1). In the cold remainder notation it gives
+$$
+\begin{aligned}
+F/\gamma_R &\ge c_R-\lambda_R q+R^2(q-M_1)+R(q-M_2)
+                  +(\alpha(R)/\gamma_R)I_q(v),\\
+c_R &= 1-(\alpha(R)/\gamma_R)\log(1+R^{-3}),\qquad
+\lambda_R=\frac{R(4R+2)}{R^2+R+1},\\
+M_1&=[q(q-v)(b-v)]^{1/3},\qquad M_2=[b(q-v)(b-v)]^{1/3}.
+\end{aligned}
+$$
+The estimate extends to $q=0$ and singular states by the continuous physical formulas. For $R\ge16$, $\lambda_R<4$, $c_R>887/1000$ and $\alpha(R)/(\gamma_R R^2)>179/100$. With $\mu=\alpha(R)/(\gamma_R R^3)$ one has $\mu<113/1000$, $c_R\ge1-\mu$, and $3\mu\log R\ge85/91$. These bounds follow from the monotonic coefficient and its formula at $R=16$, as detailed in proof §2. [Theory #221, §§42.1–42.4][wu44-221] · [Proof](../../wu-cold-small-occupation-20261202/proof.txt)
+
+For $0<q\le2/(5R^3)$ put $a=R^3q$ and $y=R^3(q-v)$. The first measured row alone gives $I_q(v)\ge(q-v)\log(1/q)-q h(y/a)$, where $h$ is the binary entropy. Using $R^2M_1\le(ay)^{1/3}$ and $R M_2\le y^{1/3}$ gives
+$$
+F/\gamma_R\ge 1-(1+a^{1/3})y^{1/3}+(85/91)y+\mu[-1-y\log a-a h(y/a)].
+$$
+The bracket is negative since $-y\log a\le-a\log a\le 1/e$. For fixed $y$, $-y\log a-a h(y/a)$ is decreasing for $y\le a\le2/5$, by its derivative and continuity. Replacing $a$ by $2/5$ and $\mu$ by $113/1000$ yields a convex function of $y$ on $[0,2/5]$. The tangent at $33/100$ has both endpoint values strictly above $7/1000$ by rational enclosures. This uniform lower bound extends to $q=0$. [Proof, §3](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py)
+
+For $0<q\le1/5$, the lower bound can replace $v>qb$ by $qb$ since the $M_i$ decrease and $I_q(qb)=0$. For the resulting $v\le qb$ set $d=b-v/q\in[0,b]$, and write $U_q(d)=I_q(v)/q$. Then $U_q(0)=U_q'(0)=0$ and
+$$
+U_q''(s)=\frac1{q+s}+\frac2{b-s}+\frac{q}{b^2+qs}.
+$$
+On $q\in[l,u]\subset(0,1/5]$ put $b_l=1-l$. Each term has the respective lower bound $1/(u+s)$, $2/(b_l-s)$, $l/(b_l^2+us)$. Twice integrating and applying Jensen to each reciprocal under weight $(d-s)\,ds$ gives
+$$
+U_q(d)\ge\frac{d^2}{2}\left(\frac1{u+d/3}+\frac2{b_l-d/3}+\frac{l}{b_l^2+ud/3}\right).
+$$
+Continuity gives the bound also at $d=b$. The two mixed traces divided by $q$ are bounded by $A_l(d)=[(1+d/l)(b_l^2+ld)]^{1/3}$ and $(b_l/l)^{1/3}A_l(d)$, using monotonicity in $q$ at fixed $d$. The latter bound exceeds one even at $d=0$, so the cold remainder divided by $q\gamma_R R^2$ is bounded below by the convex function
+$$
+V_{l,u}(d)=\frac{17}{16}-\left(1+\frac{(b_l/l)^{1/3}}{16}\right)A_l(d)
+ +\frac{179}{200}d^2\left(\frac1{u+d/3}+\frac2{b_l-d/3}+\frac{l}{b_l^2+ud/3}\right)
+$$
+on the depth interval $[0,b_l]$. Here $A_l$ is concave by the weighted geometric mean, and $d^2/(c+ed)$ is convex for the indicated affine denominators. The endpoint values of a tangent bound $V_{l,u}$ from below on the whole interval. The exact replay checks the margin $1/1000$ on $[91/500,37/200]$ and $[37/200,1/5]$ using tangents at $223/2000$ and $227/2000$. For the bulk it checks a tangent on each of the 198 closed cells $[k/1000,(k+1)/1000]$, $2\le k\le199$, whose endpoint minimum, truncated above at zero, times $u$ is strictly above $-27/1000$. The smaller interval $0<q\le1/500$ uses $F/(\gamma_R R^2)\ge -q^{2/3}-q^{1/3}/16>-27/1000$ from the measured bound. The case $q=0$ follows from the first cut. All margins are strict at the stated closed endpoints. [Proof, §4](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py) · [Independent audit, §§2–3](../../wu-cold-small-occupation-20261202/audit.txt)
+
