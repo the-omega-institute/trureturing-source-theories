@@ -1,0 +1,6 @@
+Use ten preparations $b_j=O(v_j+i\varepsilon\gamma_j e_4)$ with real $v_j$, each with one of its first four coordinates fixed at one, and effects $X_j=\sum_a c_{ja}L_a$. With four entries of $v_j$, four coefficients $c_{ja}$ and one $\gamma_j$ per block, followed by five $q_k$, there are 95 real coordinates. Fixing coordinates 11, 35, 50 and 53 gives a square system of 91 equations in 91 variables, with zero-based chart indices.
+
+- Select five of the six real components of each $y_j=X_jG_cv_j$ to vanish. For $n_j=G_cv_j$, Hermiticity gives $\operatorname{Im}(n_j^\dagger y_j)=0$. The omitted coefficient of this identity stays nonzero, so all six components vanish and $n_j\ne0$.
+- Select 31 of the 60 real upper-triangular output entries in the four input directions. Equate $\sum_j c_{ja}(v_{ji}v_{j\ell}+\mathbf1_{i=\ell=4}\varepsilon^2\gamma_j^2)$ to the corresponding entries of $(I_3\otimes O^{\mathsf T})H_\varepsilon(I_3\otimes O)$.
+- Select ten of the sixteen scaled imaginary entries at $(i,4)$ with $i<4$. Put $Z_c=O^{\mathsf T}z$ and let $r_a$ be the coordinates of $A$. The equations are $\sum_j c_{ja}v_{ji}\gamma_j+r_a\operatorname{Im}((Z_c)_i\overline{(Z_c)_4})=0$. These auxiliary equations are imposed also at zero. Multiplication by $\varepsilon$ recovers the physical equality.
+
