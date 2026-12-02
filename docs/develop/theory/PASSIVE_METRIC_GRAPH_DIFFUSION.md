@@ -1118,3 +1118,140 @@ The spectral construction uses the equilateral interval reduction and the weight
 The independent audit identifies the earlier research draft by SHA-256 and records two qualifications. The corrected proof and the present statements use the joint short-horizon Gaussian limit and hold applied currents fixed in the equilibrium normalization. The experiment uses the lifted initial states $E_ip$ and exact real-valued readings at the chosen ages. [Corrected proof](../four-vertex-dc-pde-transfer-next/proof.txt) · [Independent audit](../four-vertex-dc-pde-transfer-next/audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 31. Exact positive realization for finite reversible sparse heat lists
+
+This append extends the complete, unit-mass four-vertex construction of §§26–30 to an arbitrary finite list with missing conductances and common positive reversible masses. It preserves the earlier statements and numbering. The construction is fixed before the initial state, horizon and observation policy. [Theory #237](https://github.com/the-omega-institute/trureturing-source-theories/pull/237) · [Proof](../reversible-positive-metric-lift-20261202/proof.txt) · [Audit](../reversible-positive-metric-lift-20261202/audit.txt)
+
+**Theorem 31.1 (Common-mass positive metric realization).** Let $V$ be a finite nonempty vertex set, $m_v>0$, $M=\operatorname{diag}(m_v)$, and $L_1,\ldots,L_s$, $s\ge1$, a finite list of connected weighted graph Laplacians acting on temperatures. Thus $L_i\mathbf1=0$, $(L_i)_{vw}\le0$ for $v\ne w$, and $ML_i$ is symmetric. The positive-conductance supports may differ and be sparse. There are connected metric graphs $\Gamma_i$ with common interval topology and lengths, one labelled degree-one Neumann tip per $v$, and strictly positive edge conductivities and heat-capacity densities. Their edge diffusion ratio, labelled lead conductivities and total capacity are common across the list. Each has total capacity $\sum_v m_v$, with an edge-capacity allocation of $m_v$ to vertex $v$ as specified below. For their passive self-adjoint heat operators $A_i$ there are positive unital linear maps $E_i:\mathbb R^V\to\operatorname{Dom}(A_i)$ such that, for every signed $p$ and $t\ge0$,
+
+$$
+\begin{gathered}
+A_iE_i=E_iL_i,\qquad \operatorname{Tr}_{\rm tips}E_i=I,\qquad E_i\mathbf1=1,\\
+\int_{\Gamma_i}E_ip\,d\mu_i=m^\top p,\qquad
+e^{-tA_i}E_i=E_ie^{-tL_i},\qquad
+\operatorname{Tr}_{\rm tips}(e^{-tA_i}E_ip)=e^{-tL_i}p.
+\end{gathered}
+$$
+
+Positivity holds on the entire closed cone $p\ge0$. The assertion concerns the invariant initial-state family $E_i\mathbb R^V$.
+
+*Proof.* Let $D$ be the largest diameter of the positive-conductance supports, with $D=0$ for a singleton, and let $\Lambda$ bound all spectra in the $m$ inner product. We choose a lead length $\ell$, then $\varepsilon\in(0,1)$, then $\tau>0$. Put
+
+$$
+\begin{aligned}
+d&=\frac{2(1-\varepsilon)}\tau,& c&=\frac{\varepsilon}{\ell\tau},& z&=\sqrt{\tau\nu},\\
+h_\tau(\nu)&=d(1-\cos z)+c\sin z\tan(\ell z),& B_i&=h_\tau(L_i).
+\end{aligned}
+$$
+
+Choose $\sqrt{\tau\Lambda}<\min(\pi,\pi/(2\ell))$. The functional calculus is analytic at zero; $h_\tau(0)=0$ and $h_\tau(\nu)=\nu+O(\tau\nu^2)$ on the common spectral interval. Detailed balance gives $m_v(B_i)_{vw}=m_w(B_i)_{wv}$.
+
+For distinct $v,w$ at support distance $k$, $(L_i^r)_{vw}=0$ for $r<k$, while
+
+$$
+\beta_{ivw}:=(-1)^k(L_i^k)_{vw}>0.
+$$
+
+Indeed a product contributing to the $k$th power must use $k$ off-diagonal steps; a diagonal step would leave too few steps to connect $v$ to $w$. Every such product has sign $(-1)^k$, and at least one shortest path contributes. Unequal positive masses do not change these signs.
+
+The first simultaneous sign choice controls the physical core. Set
+
+$$
+H(y)=\tau h_\tau(y/\tau)=2(1-\varepsilon)(1-\cos\sqrt y)
++\frac{\varepsilon}{\ell}\sin\sqrt y\tan(\ell\sqrt y).
+$$
+
+For fixed $\ell$, at $\varepsilon=0$ its coefficient $H_k=[y^k]H$ is $2(-1)^{k+1}/(2k)!$. One sufficiently small positive $\varepsilon$ preserves $(-1)^{k+1}H_k>0$ for every $1\le k\le D$ simultaneously; $H_1=1$ for every $\varepsilon$. The shortest-path calculation and analytic remainder give
+
+$$
+(B_i)_{vw}=-|H_k|\beta_{ivw}\tau^{k-1}+O(\tau^k)<0
+$$
+
+for one sufficiently small $\tau$ across all models and pairs. Also $(B_i)_{vv}<d$ since $B_i\to L_i$ and $d\to\infty$.
+
+Join every pair of core vertices by a unit interval of conductivity $-m_v(B_i)_{vw}$. At $v$ add a unit-length loop of conductivity $m_v(d-(B_i)_{vv})/2$, and a lead of length $\ell$ and conductivity $cm_v$. Give each edge capacity density $\tau$ times its conductivity. A loop can be subdivided into three positive-length edges of total length one and the same conductivity. The total core incidence conductivity at $v$, counting its loop twice, is $dm_v$. Allocating half of each ordinary core edge's capacity to each endpoint, and the whole loop and lead capacities to their host, gives
+
+$$
+\left(\frac{\tau d}{2}+\tau c\ell\right)m_v=m_v.
+$$
+
+This is an allocation of distributed edge capacity, with no vertex point masses. Summing proves the stated total capacity. All diffusion ratios equal $1/\tau$.
+
+The energy form $\mathfrak a_i(u,v)=\sum_e c_e\int_e u'_ev'_e$ on continuous edgewise $H^1$ functions in $L^2(\mu_i)$ is dense, nonnegative and closed: the finite-edge trace estimates preserve the continuity constraints under the form norm. Normal contractions preserve the domain and decrease the energy. Its self-adjoint operator is $-\tau^{-1}\partial_r^2$, with weighted Kirchhoff balance and zero tip derivative.
+
+For an eigenvector $q$ of $L_i$ with eigenvalue $\nu>0$, prescribe core values $w_v=q_v\cos(\ell z)$. On the unit edge from $v$ to $w'$ put
+
+$$
+\frac{w_v\sin((1-r)z)+w_{w'}\sin(rz)}{\sin z},\qquad 0\le r\le1,
+$$
+
+including $w'=v$ for a loop. On its lead put $q_v\cos((\ell-r)z)$, $0\le r\le\ell$. Extend the zero mode constantly. The sum of conductivity-weighted derivatives directed from core vertex $v$ into its unit edges and loop is
+
+$$
+m_v\frac z{\sin z}\big[-B_iw+d(1-\cos z)w\big]_v.
+$$
+
+The lead adds $cm_vz\tan(\ell z)w_v$, so the sum is zero by $B_iw=h_\tau(\nu)w$. These are derivatives into the edges; Fourier flux has the opposite sign, leaving the zero-balance equation unchanged. The tip derivative vanishes. Integration by parts puts each lift in the operator domain and proves its eigenvalue equation. Spectral extension defines $E_i$, independent of eigenbasis, with tip trace $q$ and constant lift $1$.
+
+The second simultaneous sign choice controls positivity of the whole lift, independently of the first. For $a\in[0,1]$ the endpoint multiplier on a core interval is
+
+$$
+f_a(y)=a g_a(y),\qquad
+g_a(y)=\cos(\ell\sqrt y)\frac{\operatorname{sinc}(a\sqrt y)}{\operatorname{sinc}(\sqrt y)},
+\qquad \operatorname{sinc}z=\frac{\sin z}{z},\quad \operatorname{sinc}0=1.
+$$
+
+For $1\le k\le D$,
+
+$$
+[y^k]g_a(y)=\frac{(-1)^k\ell^{2k}}{(2k)!}+P_{k,a}(\ell),
+\qquad \deg P_{k,a}\le2k-2.
+$$
+
+The coefficients of $P_{k,a}$ are bounded uniformly on $[0,1]$, because the sinc quotient has coefficients continuous in $a$. Choose one sufficiently large $\ell$ so $(-1)^k[y^k]g_a>0$ with a uniform positive margin for every $a$ and $1\le k\le D$. Choose $\varepsilon$ by the first sign argument only after fixing this $\ell$. Then choose $\tau$ small enough for both arguments. At distance $k$, the first nonzero off-diagonal entry of $g_a(\tau L_i)$ is $([y^k]g_a)(-1)^k\beta_{ivw}\tau^k>0$. The remainder is $O(\tau^{k+1})$ uniformly in $a$: a common complex disk below the first sinc zero bounds the analytic functions, and finite spectral calculus and Cauchy estimates control the tail. Operator norms in the fixed $m$ inner product control each entry. The diagonals tend uniformly to $1$. Thus $f_a(\tau L_i)$ is entrywise nonnegative, including the exactly zero matrix at $a=0$. Summing the two endpoint contributions proves positivity on each core edge and loop.
+
+At distance $u$ from a tip, $0\le u\le\ell$, the lead multiplier is $\cos(u\sqrt{\tau L_i})$. With $s=u^2\tau$, its distance-$k$ entry is $\beta_{ivw}s^k/(2k)!+O(s^{k+1})$, uniformly for $0<s\le\ell^2\tau$. Its diagonals tend to $1$, and at $u=0$ it is the identity. This proves positivity everywhere, even at the boundary of the input cone. Finiteness makes all choices common across the list. For $D=0$ use any $\ell,\varepsilon$ and lift the sole constant mode.
+
+Finally, testing a lifted positive-eigenvalue mode against $1$ gives zero integral; its discrete eigenvector has zero $m$ mean. The constant mode and total capacity give $\int E_ip\,d\mu_i=m^\top p$ for every signed $p$. Finite spectral expansion proves invariance, semigroup intertwining and the exact terminal records, including $t=0$. [Proof §§1–3](../reversible-positive-metric-lift-20261202/proof.txt)
+
+## 32. Physical observation transfer and fixed-current DC
+
+**Theorem 32.1 (Equality of the corresponding observation experiments).** On the invariant families in Theorem 31.1, identify $(i,p)$ with $(i,E_ip)$, restrict to $p\ge0$, and impose the same parameter restrictions, targets and losses on corresponding inputs. Observe any common labelled subset of tips through the same Borel observation rule applied to their temperature records. Use the same admissible calibration parameters and their dependence on the preserved mass $m^\top p$, and the same noise rules, including their dependence on histories and corresponding physical inputs. Physical unknowns and nuisance parameters are chosen before an independent private seed. Then causal Borel policies have identical transcript laws, stopping decisions and risks, with arbitrary ages, repeated ages, early stopping and any pathwise hard query cap. The same holds for whole-record observation under a common measurable record rule. Consequently the corresponding minimax risks agree, for known or unknown labels; label identifiability is not required.
+
+*Proof.* The terminal record identity is pointwise for all $t\ge0$. Tip trace inverts $E_i$ on its range and the mass identity preserves all mass-dependent admissibility and calibration constraints. Couple the private seeds and the complete noise mechanism. At each common history the next action agrees, its underlying temperature and calibration agree, and its conditional reply law agrees. Induction, including stopping, gives the same finite transcripts and their consistent full histories. A fixed Borel error curve returns the same error at repeated ages; independent innovations remain fresh at repeated queries. These are two distinct common noise rules, each transferred as specified. The whole-record map is likewise identical. Applying corresponding estimators and losses, then expectations, suprema and infima proves equality of risks. This scope is passive temperature observation from $E_ip$ under the common rules. Interior measurements, graph inspection, loads applied during observation or additional metric-graph preparations enlarge the experiment and are outside this equivalence. [Proof §3](../reversible-positive-metric-lift-20261202/proof.txt) · [Audit, decision equivalence](../reversible-positive-metric-lift-20261202/audit.txt)
+
+**Proposition 32.2 (Fixed physical load and exact DC formula).** For a specified balanced tip current $j\in\mathbb R^V$, $\mathbf1^\top j=0$, the steady dissipation on the same graph is
+
+$$
+\mathcal D_i(j)=j^\top(MB_i)^\dagger j+\frac\ell c\sum_v\frac{j_v^2}{m_v}.
+$$
+
+Here the dagger is the Euclidean inverse on $\mathbf1^\perp$, extended by zero on constants. A unit dipole gives effective resistance. For two labels and the same fixed $j$, a strict discrete gap between $j^\top(ML_i)^\dagger j$ survives in $\mathcal D_i(j)$ at sufficiently small common $\tau$.
+
+*Proof.* The loops have constant DC temperature. The core equation is $MB_iw=j$ modulo constants, while the tip-to-core drop on lead $v$ is $\ell j_v/(cm_v)$. Pairing the injected currents with tip temperatures gives the formula and agrees with the conductivity energy. The symmetric core Laplacian $MB_i$ is connected and tends to $ML_i$, so its inverse on $\mathbf1^\perp$ converges. The common lead term cancels in a difference with $j$ held fixed. If corresponding inputs for the two labels have identical allowed observed records but different values of this DC target, Theorem 32.1 preserves that pair of transcript laws; the triangle inequality gives a whole-record expected absolute-error lower bound of half their DC gap. This includes the fixed-current pair of Theorem 28.2. [Proof §3](../reversible-positive-metric-lift-20261202/proof.txt)
+
+**Proposition 32.3 (Obstruction to the specified unit-lead choice).** The choice $\ell=1$, $\varepsilon=1/2$ from the complete four-vertex construction does not give the above positive core construction for every sparse graph. On the three-vertex path with unit conductances and unit masses it gives $(B_i)_{13}>0$ for all sufficiently small positive $\tau$.
+
+*Proof.* Expansion gives
+
+$$
+H_2=\frac{\varepsilon(4\ell^2-1)-1}{12}=\frac1{24},\qquad
+L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},\qquad (L^2)_{13}=1.
+$$
+
+Since $L_{13}=0$, $B_{13}=\tau/24+O(\tau^2)>0$, forcing the assigned conductivity $-B_{13}$ to be negative. The interpolation also fails positivity for these parameters: at the midpoint of the loop at vertex $1$ its multiplier is
+
+$$
+\frac{\cos\sqrt y}{\cos(\sqrt y/2)}=1-\frac{3y}{8}-\frac{y^2}{128}+O(y^3).
+$$
+
+Applied to $e_3$, its vertex-$1$ value is $-\tau^2/128+O(\tau^3)<0$. These are failures of this specified small-$\tau$ parameter choice. The independent choices of $\ell$ and $\varepsilon$ in Theorem 31.1 handle both signs at arbitrary fixed finite diameter. [Proof §3](../reversible-positive-metric-lift-20261202/proof.txt) · [Audit, three-vertex obstruction](../reversible-positive-metric-lift-20261202/audit.txt)
+
+## 33. Sources, audit and scope of the reversible extension
+
+Olaf Post's original *Equilateral quantum graphs and boundary triples*, arXiv:0712.1501v2, supplies sine interpolation, the boundary-triple reduction and the equilateral $1-\cos\sqrt\lambda$ spectral parameter in Lemmas 5.4–5.5 and Theorem 5.7. Sections 1, 6 and 8 of this volume supply the weighted interval and DC framework. Theory #237, merged at `502f2eb7b3ecefb3d096a8fbe1ae6016de309cc0`, supplies the direct exact positive four-vertex lift and causal experiment transfer in §§26–30. The present extension uses two separate simultaneous shortest-path Taylor sign choices to allow arbitrary common positive masses, missing conductances and any fixed finite list. No bound on a single geometry uniform over unbounded lists or diameters is asserted. [Post v2, original primary source](https://arxiv.org/pdf/0712.1501v2) · [Theory #237](https://github.com/the-omega-institute/trureturing-source-theories/pull/237) · [Immutable predecessor](https://github.com/the-omega-institute/trureturing-source-theories/blob/502f2eb7b3ecefb3d096a8fbe1ae6016de309cc0/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md#26-exact-positive-spectral-lift-to-four-degree-one-tips)
+
+The supplied research proof and independent audit are archived byte for byte. The audit identifies an earlier draft by SHA-256 `9ae4d0c708218b845f6d8ec70c38ea7125605a0a86cb4a59c4e096191403e6c4`. The supplied corrected proof has SHA-256 `ab4e583383c6519af3c70fc775dcd3832e671029a6835802797c868eabbdb251`; it explicitly uses derivatives into the edges and unit masses in the path example. The audit file has SHA-256 `0880d439e751c9ed3a9a9c05dc05582e1c56568000cd90bcb76f0b4ab9ce34af`. Its reported source comparison is limited to the versions it checked. The present mathematical proofs are source claims for formalization; no Lean proof or frozen declaration is claimed. Exact experiment equality is limited to the invariant lifted states and corresponding observation, noise and calibration rules of Theorem 32.1. [Supplied proof](../reversible-positive-metric-lift-20261202/proof.txt) · [Independent audit](../reversible-positive-metric-lift-20261202/audit.txt)
+
+## 追加锚（本行以下为增补区）

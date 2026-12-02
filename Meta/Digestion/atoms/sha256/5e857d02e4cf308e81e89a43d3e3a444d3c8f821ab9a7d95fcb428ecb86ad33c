@@ -1,0 +1,10 @@
+**Proposition 32.2 (Fixed physical load and exact DC formula).** For a specified balanced tip current $j\in\mathbb R^V$, $\mathbf1^\top j=0$, the steady dissipation on the same graph is
+
+$$
+\mathcal D_i(j)=j^\top(MB_i)^\dagger j+\frac\ell c\sum_v\frac{j_v^2}{m_v}.
+$$
+
+Here the dagger is the Euclidean inverse on $\mathbf1^\perp$, extended by zero on constants. A unit dipole gives effective resistance. For two labels and the same fixed $j$, a strict discrete gap between $j^\top(ML_i)^\dagger j$ survives in $\mathcal D_i(j)$ at sufficiently small common $\tau$.
+
+*Proof.* The loops have constant DC temperature. The core equation is $MB_iw=j$ modulo constants, while the tip-to-core drop on lead $v$ is $\ell j_v/(cm_v)$. Pairing the injected currents with tip temperatures gives the formula and agrees with the conductivity energy. The symmetric core Laplacian $MB_i$ is connected and tends to $ML_i$, so its inverse on $\mathbf1^\perp$ converges. The common lead term cancels in a difference with $j$ held fixed. If corresponding inputs for the two labels have identical allowed observed records but different values of this DC target, Theorem 32.1 preserves that pair of transcript laws; the triangle inequality gives a whole-record expected absolute-error lower bound of half their DC gap. This includes the fixed-current pair of Theorem 28.2. [Proof §3](../reversible-positive-metric-lift-20261202/proof.txt)
+

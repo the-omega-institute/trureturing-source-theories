@@ -1,0 +1,181 @@
+Exact positive metric-graph realization of finite reversible heat experiments
+2 December 2026
+
+Theorem. Let V be a finite nonempty set, m_v>0, and let L_1,...,L_s
+be a finite list of connected, reversible weighted graph Laplacians on
+V, acting on temperatures. Thus each L_i kills constants, is symmetric
+in <x,y>_m=sum_v m_v x_v y_v, and has nonpositive off-diagonals. Some
+of the conductances may vanish. There are connected positive metric
+graphs Gamma_i, one common geometry and capacity per vertex, and one
+labelled Neumann terminal v for each v in V. Each graph has a positive
+unital linear map E_i from all temperatures on V to continuous
+temperatures on Gamma_i. If A_i is the metric heat operator, then
+
+  A_i E_i = E_i L_i,
+  Tr_tips E_i = I,
+  int_{Gamma_i} E_i p dmu_i = sum_v m_v p_v.
+
+All maps and graphs are fixed independently of the horizon and policy.
+The terminal heat records on the lifted states E_i p equal those of the
+discrete experiment, for all t>=0 and all p. In particular every
+observation protocol based on such records, with any labelled subset of
+terminals and any output calibration depending on m dot p, preserves
+the exact decision experiment. This includes choices based on earlier
+answers and private randomization drawn after the physical unknown.
+The underlying metric topology may be complete even when the discrete
+graph is sparse. All diffusion ratios, terminal lengths, total
+capacity and labelled lead conductances are common across the list.
+
+1. Parameters and conductances.
+
+Let D be the largest unweighted graph diameter in the list, using the
+graph of nonzero original conductances. For one vertex let D=0.
+Let z=sqrt(tau nu), and choose a common lead length ell>0 as specified
+below. For a number eps in (0,1) put
+
+  d=2(1-eps)/tau,       c=eps/(ell tau),
+  h_tau(nu)=d(1-cos z)+c sin z tan(ell z).
+
+Then h_tau(0)=0 and h_tau(nu)=nu+O(tau nu^2) on the bounded common
+spectral interval for fixed ell,eps and small tau. Choose tau so the
+positive spectrum is below the first zero of sin z and the first pole
+of tan(ell z). Set B_i=h_tau(L_i) by finite-dimensional symmetric
+functional calculus in the m inner product.
+
+Detailed balance gives m_v (B_i)_{vw}=m_w (B_i)_{wv}. For sufficiently
+small positive tau, all the off-diagonal entries of B_i are strictly
+negative. To see this, for v!=w let k be their distance in the graph
+of L_i. For l<k, (L_i^l)_{vw}=0. In (L_i^k)_{vw} every contributing
+walk uses k different-vertex steps, so (-1)^k (L_i^k)_{vw}>0.
+In terms of y=z^2, the coefficient of y^k in tau h_tau is the
+coefficient of
+
+  2(1-eps)(1-cos sqrt(y))+(eps/ell) sin sqrt(y) tan(ell sqrt(y)).
+
+At eps=0 its sign is (-1)^(k+1) and its magnitude is 2/(2k)!.
+Choosing eps sufficiently small preserves that sign for all 1<=k<=D
+simultaneously. Thus the first nonzero term of (B_i)_{vw} in tau
+is negative. The analytic remainder is O(tau^k), while this term is
+of order tau^(k-1). Finiteness of the list and of V gives the same
+tau for all pairs. In this argument ell is chosen first. Also
+(B_i)_{vv}<d eventually since B_i converges to L_i and d diverges.
+
+Join every distinct pair of core vertices v,w with a unit interval of
+conductivity -m_v (B_i)_{vw}. At v add a length-one loop of conductivity
+m_v(d-(B_i)_{vv})/2. Attach a lead of length ell and conductivity c m_v
+to a terminal labelled v. The loop can be replaced by three edges
+of the same conductivity and total length one, with no change in the
+operators. Use heat capacity density tau times conductivity on each
+edge. The total core incidence conductivity at v, counting the loop
+twice, is d m_v because B_i kills constants. It follows that total
+core capacity is tau d sum_v m_v/2 and total lead capacity is
+tau c ell sum_v m_v. Their sum is sum_v m_v by construction.
+
+2. Exact eigenfunction lift and positivity.
+
+For an L_i eigenvector q with eigenvalue nu, prescribe the core values
+w_v=q_v cos(ell z). At distance r from v on a unit core edge from
+v to w, assign
+
+  (w_v sin((1-r)z)+w_w sin(r z))/sin z.
+
+The formula includes loops when w=v. On a lead at distance r from
+its core vertex v assign q_v cos((ell-r)z). Define the value at nu=0
+by the continuous limit. Each such function solves
+-tau^(-1) u'' = nu u on the intervals and has zero derivative at
+each terminal. The sum of conductivity-weighted derivatives directed from the core vertex into its unit edges and loops
+equals m_v z/sin z times [-B_i w+d(1-cos z)w]_v. The lead contributes
+c m_v z tan(ell z) w_v. It sums to zero since B_i w=h_tau(nu)w.
+The finite real spectral decomposition defines E_i by linear
+extension, independently of the basis within each eigenspace.
+These continuous piecewise smooth functions belong to the domain
+of the nonnegative self-adjoint operator A_i associated with the
+usual conductivity energy form on continuous edgewise H^1 functions
+in L^2(mu_i). Integration by parts proves the eigenfunction equation
+with the flux conditions. The terminal trace is precisely q, and
+the constant function lifts to the constant function.
+
+To check positivity of E_i even for inputs with zero coordinates,
+let a in [0,1]. The multiplier of the data from the endpoint appearing
+with sin(a z) on a core interval is the matrix function f_a(tau L_i),
+where
+
+  f_a(y)=a cos(ell sqrt(y)) sinc(a sqrt(y))/sinc(sqrt(y)).
+
+For a=0 it is zero. For a>0 write f_a(y)=a g_a(y) after extracting the
+displayed factor, with the same analytic g_a for a=0. The coefficients
+of y^k in g_a, for 1<=k<=D, have the form
+
+  (-1)^k ell^(2k)/(2k)! + polynomial of degree <=2k-2 in ell.
+
+The latter coefficients are uniformly bounded functions of a in
+[0,1], since sinc(a sqrt(y))/sinc(sqrt(y)) is analytic near y=0
+with constant term 1 and coefficients continuous in a. Choose ell
+so large that (-1)^k times each of these coefficients is uniformly
+strictly positive for all a and 1<=k<=D. Then choose eps in §1.
+Finally choose tau small enough for both sections. For a pair of
+vertices at distance k, the same first-nonzero-power computation
+shows that the off-diagonal entry of g_a(tau L_i) is strictly positive
+uniformly in a after dividing by tau^k. The remainder is
+O(tau^(k+1)) uniformly in a. Operator-norm estimates in the m inner
+product control entries because the positive finite masses are fixed.
+The diagonal entries tend uniformly to 1. On a lead the multiplier
+is cos(u sqrt(tau L_i)) for 0<=u<=ell. Use the same distance argument
+with the parameter y=u^2 tau, now with coefficient (-1)^k/(2k)!.
+It is valid uniformly for y in (0,ell^2 tau] and gives the identity
+at u=0. Hence every point on every interval has nonnegative
+coefficients as a linear functional of p. The trivial D=0 case
+lifts constants directly. This proves positivity for the full cone.
+
+3. Mass, risk and DC.
+
+Every positive-eigenvalue lift integrates to zero, by self-adjointness
+and orthogonality to the constant. Its discrete eigenvector also
+has zero m mean. The total capacities agree on the zero mode.
+This proves the mass identity for all p without a calibration factor.
+The eigenfunction relation gives exp(-tA_i)E_i=E_i exp(-tL_i), and
+evaluation at the labelled terminals gives exact simultaneous
+heat records, including at t=0. Trace recovers p, so the lifted
+family with p>=0 and any mass-dependent restrictions is in bijection
+with its discrete parameters. Coupling private seeds and the entire
+noise mechanism proves equality of the allowed calibrated transcripts.
+There is no assumption that the labels are identifiable.
+
+For an externally imposed balanced terminal current j, each lead
+contributes ell j_v^2/(c m_v). The core solves
+diag(m) B_i w=j with solutions modulo constants, since loops have
+constant DC temperature. The total dissipation is therefore
+
+  j^T (diag(m) B_i)^dagger j + (ell/c) sum_v j_v^2/m_v.
+
+Keeping applied currents fixed, this gives a physical DC observable
+on the same graph as the heat measurements. In particular if two
+labelled Laplacians have the same calibrated terminal record on a
+tested family but different discrete fixed-current resistances, the
+lift has a strict difference for the same current at small tau:
+B_i tends to L_i, pseudoinverse is continuous on the fixed
+constant-orthogonal hyperplane, and the common lead term cancels
+in the difference. This conclusion includes the blinded four-vertex
+one-tip family and avoids having to infer a complete heat operator
+from a single tip.
+
+A restriction of the geometry is material. The unit-lead choice
+ell=1 with eps=1/2 from the four-vertex construction need not work
+for sparse graphs. Then the y^2 coefficient of tau h_tau is 1/24.
+For a three-vertex path of unit conductances and unit masses the
+distance-two entry of L^2 is 1, so (B_i)_{13}=tau/24+O(tau^2)>0.
+The core entry cannot then be realized by a positive conductivity.
+The longer common leads and the separately chosen smaller lead
+conductance above meet both sign conditions for arbitrary finite
+diameter.
+
+Predecessors. The weighted interval equation and Kirchhoff calculation
+use the same equilateral functional calculus mechanism as the four-
+vertex proof in ../four-vertex-dc-pde-transfer-next/proof.txt and
+Post, Equilateral quantum graphs and boundary triples,
+arXiv:0712.1501v2. The new step is a simultaneous finite Taylor sign
+choice for potentially missing discrete conductances and independently
+for all coefficients of the positive lift. This preserves arbitrary
+reversible masses and a finite list of labelled experiments. The
+result concerns the invariant lifted states E_i p and their full
+terminal data, not all initial functions on the metric graphs.
