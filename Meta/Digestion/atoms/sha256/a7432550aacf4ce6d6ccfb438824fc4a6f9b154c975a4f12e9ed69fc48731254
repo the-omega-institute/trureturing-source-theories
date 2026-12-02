@@ -1,0 +1,38 @@
+**Proposition 109.1 (Saturation and exact comparison on a faithful family).** On $E=\mathbb C^2$ let $X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and take
+$$
+ T=D=I/2,\quad C=-yX_0/2,\quad S=x^2I/2,\quad
+ y=\sqrt{1-x^2},\quad 0<x<1,\quad H=hX_0,\quad h\ge0 .
+$$
+For fixed $\kappa,\lambda>0$ with $m=\kappa-\lambda y^2>0$, the constant-profile construction (107.2) with $U=mI/2$, $\nu=0$ saturates (107.3) at every feasible positive finite $d$ by taking $h=\sqrt{(d-a-r_{\min})/2}$.
+
+For $x=4/5,\ y=3/5,\ \lambda=1/64,\ \kappa=1/4,\ h=2/5$, the actual faithful pair has $p=t^2/4,\ q=t^2/64,\ m=391/1600$ and noncommuting $P,Q$. It satisfies $A\ge t^2 I/120$, $B\ge t^2 I/800$ for $0<t\le1/16$, and
+$$
+D_*=\lim\frac{\Delta}{t^2}=
+ \frac8{25}+2\log(5/4)+\frac{391}{1600}\log(391/256)-\frac9{1600}\log16,
+\qquad
+N_*=\lim\frac{e^2}{t^2}=\frac{104}{25}.
+\tag{109.1}
+$$
+The ordinary score tends to $N_*/D_*\in(4.870,4.871)$. The direct endpoint inequality of §93 already certifies $e^2\le6\Delta$ for small $t$ on this pair, with limiting squared ceiling in $(5.148,5.150)$. The centered expression (93.4) on $\{00,01,11\}$ at the actual centered norm has limiting squared ceiling in $(6.380,6.382)$, and the actual-cell ceiling (103.1) lies in $(7.740,7.745)$. The quotient with the logistic denominator on this same pair has limit $N_*/L_*\in(6.559,6.560)$.
+
+*Proof.* Here $f=y^2,\ g=(1-x)^2,\ a=-2\log x,\ B_H=2h^2$, and $U/m=S/s$, so $d=2h^2+a+r_{\min}$. Diagonalizing $X_0$ splits $F(H)$ into two Hermitian matrices with diagonal $(\pm(h+y),0)$ and off-diagonal $(1-x)/2$. Their total trace norm is $2\sqrt{(h+y)^2+(1-x)^2}$, yielding (109.1) and equality in (107.3).
+
+For the stated rational profile, $N\ge9I/20$ and $(1-q)T\ge9I/20$ for $0<t\le1/16$. The source cross coefficient obeys $\|K\|\le43/80$, $\operatorname{Tr}K^\dagger K\le51/100$, by $\sqrt\lambda C=-3X_0/80$ and $\operatorname{Tr}C=0$. Also $\alpha/t^2\ge6/5$. Hence $b_t\ge6/5-17/15=1/15$ and the source Schur complement is $t^2 b_t I/2\ge t^2 I/30$. The reference Schur complement is $qS=t^2 I/200$. Each inverse Schur triangular factor has norm at most two, by $t\le1/16$, the bright floor $9/20$ and cross-coefficient bounds $43/80$ and $3/80$. This gives the stated joint floors.
+
+Write $k_*=k(\log16)$ and $b_*=(\sqrt m-\sqrt\kappa\,x)^2$. From (108.1)–(108.2),
+$$
+\begin{aligned}
+ L_* &= h^2+2\lambda y^2+2(1-x)+(\lambda+\kappa)y^2+b_*
+             -2k_*(\lambda+\sqrt{\lambda\kappa})y^2,\\
+ C_* &= 2(1-x)+(1-k_*)^2[(\lambda+\kappa)y^2+b_*],\qquad
+ \beta=\frac{2}{1+k_*}.
+\end{aligned}
+$$
+Here $D_{01}$ is Hilbert–Schmidt orthogonal to $D_{11}$. The $00,11$ kernel block has off-diagonal $k_*$ and $01$ supplies a separate unit entry. Centering at frequency $00$ gives squared norm $C_*$ and endpoint evaluation constant $\beta$ for the centered part. The (93.4) ceiling is $4(\sqrt{L_*-C_*/\beta}+\sqrt{C_*})^2/D_*$, since the omitted cell is $o(t)$. The (103.1) ceiling is $(\sqrt2+2\sqrt{2(1-x)/D_*})^2$. By summing the actual cells at the endpoint, the direct ceiling is
+$$
+\frac{4[(h+y)^2+(1-x)^2+(\sqrt\lambda-\sqrt\kappa)^2y^2+b_*]}{D_*}.
+$$
+It strictly exceeds the attained (107.3) value on the same true Umegaki denominator. The rational replay encloses these expressions, checks $0<L_*<D_*$, and verifies the stated positivity margins. With constant coefficients, $Z'=0$ and faithful $U$, (106.4)–(106.6) give scaled loss error $O(t(1+\ell))$ and the root formulas give the corresponding error for the scaled return and signed energy. Hence the strict comparisons persist for all sufficiently small $t$ on this single path. $\square$
+
+The strict gap of Corollary 107.2 can tend to zero as the limiting profile varies. In the scalar construction take $\kappa=\lambda=1$, $h=y/2$ and $x=\sqrt{1-y^2}$. Then $r_{\min}=0$, and after taking $t\downarrow0$ within each profile the attained ratio $[9y^2+4(1-x)^2]/[y^2/2-\log(1-y^2)]$ tends to six as $y\downarrow0$.
+

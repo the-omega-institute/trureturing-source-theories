@@ -1,0 +1,557 @@
+Independent audit of ordinary Petz recovery at p,q of order sin²(theta)
+2 December 2026
+
+Input proof.txt, 27,911 bytes and 568 lines
+SHA-256 d4b4430e517dcfba626c41608c76ac3661282d67e0d3ac1acf4864e991ee847b
+Initial snapshot SHA-256
+7a47e34355fc21ccc49d913d414455de82a3315b0f37066fa8d7eb8a6b9f714e
+
+The initial snapshot's bright block C+C* fails for noncommuting
+references. The 568-line input has the correct factor order
+V sqrt(T)+sqrt(T) V*, where V=T^(-1/2)C. Direct evaluation on the
+physical pair in §3 confirmed that order and corrected my initial
+reading of the revision. Equations (2)–(12) hold on the 568-line
+input under (1), with the stated scope for feasibility and the
+envelope. This includes singular sources and moving references.
+The original companion replay used lambda*f in the error bound.
+The revised rational replay uses f and verifies the current
+scalar example and its comparator enclosures.
+
+1. Actual dilation and two Schur expansions
+
+On supp sigma a positive input is dominated by a multiple of sigma.
+The corresponding output is supported on supp Q, since the channel is
+positive. Let V be the isometry for this restriction into supp Q tensor
+E. With A=V rho V* and B=V sigma V*, the adjoint of the restricted
+channel is Z -> V*(Z tensor I)V. Isometric invariance gives the exact
+loss, and V sqrt(sigma)=sqrt(B)V gives the exact lifted return
+sqrt(B)(Q^(-1/2) P Q^(-1/2) tensor I)sqrt(B). The lifted error has
+the same full trace norm. All block manipulations use tensor-product
+frames, with a common environment identification for the two retained
+coordinates.
+
+The reference is a congruence of [[T_t,C_t],[C_t*,D_t]] by
+diag(sqrt(1-q),sqrt(q)) tensor I. Its Schur complement is q S_t.
+Consequently B is positive definite on the joint space for small t,
+which forces V(supp sigma) to equal that space. This is a genuine
+restriction on the supported channel and its reference. The
+Stinespring reduction itself works for arbitrary finite channels.
+Within (1), the entire positive fibre above P is physical because V
+is onto after compression. No lower spectral floor for A is needed.
+
+In finite-t formulas below suppress the profile subscripts on T,C,S,
+kappa,lambda,f. Put alpha=p+(1-2p)t² and
+A=[[N,tK],[tK*,t²M]]. The exact marginal gives Tr N=1-alpha,
+Tr K=(1-2p)sqrt(1-t²), and Tr M=alpha/t². The diagonal blocks are
+positive and bounded, and |<u,Kv>|² <= <u,Nu><v,Mv> bounds K.
+
+For a block matrix with upper block F+t²E+O(t⁴), off-diagonal
+tG+O(t³), lower block t²J+O(t⁴), and F uniformly positive, the high
+spectral graph has coordinate Gamma=t L_F+O(t³), L_F=G*F^(-1).
+The spectral projection gives Gamma=O(t). Its invariance equation
+then reads Gamma F=tG*+O(t³). The normalized columns of the two
+graphs give high compression F+t²(E+{L_F*L_F,F}/2)+O(t⁴)
+and low compression t²(J-G*F^(-1)G)+O(t⁴). Here { , } is the
+anticommutator. The calculation is at fixed current coefficients
+and its constants are uniform on bounded coefficients with a fixed
+floor for F. Arbitrary rates of motion of the coefficients are allowed.
+
+For B these blocks are T+t²E_B+O(t⁴) and t² lambda S+O(t⁴),
+where L=sqrt(lambda) C* T^(-1) and E_B=-lambda T+{L*L,T}/2.
+The log of the low block is log(t²) I+log(lambda S)+O(t²).
+Conjugating back and subtracting log Q tensor I gives
+diag(log T,log S)+O(t log(1/t)). The order-t angle of the graph
+multiplies the logarithmic separation of the two clusters.
+
+First use this formula at zeroth order. The source entropy trace
+differs from Tr N log N by o(1), since A differs from N direct-sum
+zero by O(t) and x log x is continuous at zero. The entropy trace of
+P tends to zero. Thus Delta=D(N/(1-alpha)||T)+o(1), which, by
+Pinsker, gives N-T=o(1) for Delta=O(t²). All subsequent inverses of
+N have a common positive floor. This preliminary step avoids assuming
+a prior rate for N or a floor for the source's rare block.
+
+2. Entropy at the singular boundary and exact loss
+
+Set l=log(1/t²), W=M-K*N^(-1)K, and
+V_0=M-LK-K*L*+LNL*. The low block of A in its own spectral
+coordinates is t²W+O(t⁴), with W>=0 by the Schur complement. In
+B's spectral coordinates the low block of A is t²V_0+O(t⁴)
+and the bright block is N+t²E_A'+O(t⁴), where
+E_A'=KL+L*K*-{L*L,N}/2. Evaluating A on the column (-tL*,I)
+gives V_0>=0 directly.
+
+For the low entropy, write the exact scaled positive block as
+W+O(t²). Weyl's bound and the scalar modulus
+|x log x-y log y|=O(h(1+|log h|)) when |x-y|<=h on bounded
+nonnegative arguments give
+
+  Tr A_low log A_low
+    = t²[Tr W log W-l Tr W]+O(t⁴(1+l)).
+
+For the high entropy the derivative of Tr X log X is
+Tr (log X+I) dX. With the graph coefficient K*N^(-1), its
+linear correction is t² Tr K*(log N+I)N^(-1)K by cyclicity.
+The cross-entropy in B's coordinates has the correction
+
+  t²[Tr N Dlog_T[E_B]+Tr E_A' log T
+     +Tr V_0 log(lambda S)-l Tr V_0]+O(t⁴(1+l)).
+
+The marginal contribution is exactly
+(1-p)log(1-p)+p log p-(1-alpha)log(1-q)-alpha log q.
+After division by t² its l coefficient is (alpha-p)/t²=1-2p
+and its bounded part is
+-kappa+kappa log kappa+lambda-(kappa+1)log lambda+O(t²).
+Finally Tr N(log N-log T) equals
+(1-alpha)[D(N/(1-alpha)||T)+log(1-alpha)]. These identities
+give (7), including its stated regular terms and remainder.
+
+The exact logarithmic cost is
+
+  Tr(V_0-W)=||N^(-1/2)(K-NL*)||_2².
+
+For J_t=K-NL*-N, the bracket in (7) equals
+||N^(-1/2)J_t||_2²+2 Re Tr(K-NL*)-Tr N-(1-2p).
+By the marginal identities and Tr TL*=0 the last three terms
+are O(t²+d_N), d_N=||N-T||_1. The normalized relative entropy
+in (7) is bounded below by c_0 d_N²/t²-O(t²) for a fixed c_0>0.
+Absorbing O(l d_N) into half of this quadratic costs O(t²l²).
+The regular part is bounded, so bounded Delta/t² implies
+d_N=O(t) and l||N^(-1/2)J_t||_2²=O(1). In particular
+K=T+sqrt(lambda) C+O(l^(-1/2)). An order-one mismatch with this
+physical cross block is incompatible with loss O(t²).
+
+Write H_t=(N/(1-alpha)-T)/t and nu_t=l||N^(-1/2)J_t||_2².
+The high entropy relative to current T expands to
+B_{H_t}=(1/2) Tr H_t Dlog_T[H_t] in scaled units, up to O(t).
+Indeed the first derivative on traceless perturbations vanishes and
+the second derivative is the BKM form. The nonsquare part of the
+logarithmic bracket costs O(tl). Also V_0-W=T+O(l^(-1/2)) and
+Tr W=kappa-lambda f+O(l^(-1/2)). To evaluate the bounded part of
+(7), insert N=T and K=T+sqrt(lambda)C only in the smooth high
+terms. Their log T part is
+Tr (K-TL*)*(log T)T^(-1)(K-TL*)=Tr T log T. The remaining
+part is Tr K*T^(-1)K-Tr E_B=1+lambda, because the two
+lambda f contributions cancel and Tr T Dlog_T[E_B]=Tr E_B.
+Combining with Tr V_0 log(lambda S), the normalization and the
+retained entropy yields
+
+  Delta/t² = B_{H_t}+a_t+Tr W(log W-log S_t)
+             -kappa_t log kappa_t+(kappa_t-Tr W)log lambda_t
+             +nu_t+O(l^(-1/2)+tl).
+
+Here W log W is kept exact. This proves (9) with moving profiles
+and even with W singular. Replacing the current reference by its
+limit inside the earlier l-weighted square would require rate
+information that (1) does not supply.
+
+Pass to a common subsequence for bounded H_t,W,nu_t. Their limits
+are H,U,nu with H traceless Hermitian, U>=0, Tr U=m=kappa-lambda f,
+and nu>=0. This proves m>=0 and the loss limit d=B_H+a+r(U)+nu.
+Factoring S=s(S/s) in the bounded low entropy gives
+
+  r(U)=r_min + m D(U/m||S/s),
+  r_min=m log(m/(kappa s))+lambda f log(lambda/kappa).
+
+The conditional term is zero when m=0. The two entries
+(m,lambda f) and (kappa s,kappa f) have the same total kappa,
+and the log-sum inequality proves r_min>=0. If f=0 then m=kappa
+and the second entry on both sides vanishes. These conventions
+also give the continuous limiting formula at m=0.
+
+3. Ordinary return and the trace-norm bound
+
+Use E_j for the retained coordinate inclusions. The spectral
+graphs give the normalized square-root columns
+
+  sqrt(B) E_0/sqrt(1-q)
+      = [sqrt(T), t sqrt(lambda) C* T^(-1/2)]^T+O(t²),
+  sqrt(B) E_1/sqrt(q)
+      = [T^(-1/2) C, sqrt(S)]^T+O(t).
+
+The rare normalized column retains its bright component. Weighting
+column products by the entries of P gives a recovered bright block
+T+t(V sqrt(T)+sqrt(T) V*)+O(t²), V=T^(-1/2) C, upper cross block
+t(sqrt(lambda) C+sqrt(T)sqrt(S))+O(t²) and a rare block of
+order t². Subtracting from A proves (2) for the ordinary error,
+with current-profile residual error O(t+l^(-1/2)) in trace norm
+after division by t. Write the resulting Hermitian limit as
+
+  F = [[H-V sqrt(T)-sqrt(T) V*, sqrt(T) G],[G sqrt(T),0]],
+  G = sqrt(T)-sqrt(S).
+
+For a Hermitian contraction with upper blocks Z_0,Z_1, set
+mu=Tr T Z_0 and v=Tr T(Z_0-mu I)². Its square is <=I, so
+0<=v<=1 and Tr T Z_1 Z_1*<=1-v. The inverse of Dlog_T is
+the logarithmic-mean multiplier in a T eigenbasis and is bounded
+as a quadratic form by the arithmetic-mean multiplier. Centering
+Z_0 and applying weighted Cauchy–Schwarz therefore gives
+|Tr H Z_0|<=sqrt(2B_H v). Centering also preserves its pairing
+with V sqrt(T)+sqrt(T) V* since Tr V sqrt(T)=Tr C=0. For
+the centered Z_0, the first half of this pairing is
+Tr sqrt(T)(Z_0-mu I)V, bounded by sqrt(vf) by Hilbert–Schmidt
+Cauchy–Schwarz. The conjugate term gives the same bound.
+The cross pairing satisfies
+2|Re Tr G Z_1* sqrt(T)|<=2 sqrt(g(1-v)). Duality and maximization
+over v yield
+
+  ||F||_1² <= (sqrt(2B_H)+2 sqrt(f))²+4g.
+
+This uses the same contraction for the diagonal and cross terms.
+Taking the trace norm of each block term independently would lose
+this shared constraint.
+
+The order in the recovery block follows directly from the bright
+parts sqrt(T), V of the normalized columns. The two cross-products
+in R are sqrt(T) V* and V sqrt(T). To distinguish this from the
+initial snapshot's C+C*, take T=diag(3/4,1/4), C=(1/4)E_12,
+S=(11/12)T, D=S+C*T^(-1)C, and kappa=lambda=1. Then f=1/12,
+m=s=11/12, r_min=0, and w=0 at target loss d=a=log(12/11)>0.
+Use the block construction of §5 below with H=0 and W=b_t S/s,
+using the T,C,S just specified. The resulting bright residual has
+off-diagonal magnitude 1/(4 sqrt(3)). The initial snapshot would
+give 1/4. Put x=sqrt(11/12). In either case the cross block
+is (1-x)T. After reordering the four coordinates the residual is a
+path with three edges. Its trace norm is twice the sum of the
+singular values of a 2-by-2 block with entries r, (1-x)T_11,
+(1-x)T_22, and zero, where r is the bright off-diagonal magnitude.
+This is 2 sqrt(r²+(1-x)²). On the actual partial-trace pair at
+t=2^(-36), the numerical e/t is 0.300970327355. The corrected
+prediction is 0.300970327357 and the initial prediction is
+0.507197993505. The scalar examples have T proportional to I,
+so they are insensitive to the order.
+
+4. Gap from six and the cases of vanishing scaled loss
+
+With A_f=Tr sqrt(T)sqrt(S), Jensen in the two eigenbases using
+the probability weights T_i |<i,j>|² gives a>=-2 log A_f.
+The second inequality is -2 log A_f>=2-2A_f=f+g. Consequently
+a>0 implies g>0, since g=0 would give S=T. For d finite the
+bound in §3 implies
+
+  lim e²/Delta <= 6-[6(a-f-g)+2g+6r_min]/d   when a>0.
+
+Indeed the square of the two diagonal contributions is at most
+6(B_H+f), and d>=B_H+a+r_min. The gap is uniform for d<=M
+by replacing d with M. At fixed positive c=t/sqrt(Delta) in
+the limit, d=c^(-2)>=a+r_min and substituting
+B_H<=d-a-r_min in §3 proves (6).
+
+There is also a profile-dependent uniform gap across all decay
+rates with Delta->0. Let b=a+r_min>0 and define the symmetric
+matrix N_2 by
+
+  N_2 = [[2, 2 sqrt(2f/b)], [2 sqrt(2f/b), 4(f+g)/b]].
+
+For d finite the ratio is at most the Rayleigh quotient of N_2
+at (sqrt(B_H),sqrt(b)), by the lower bound d>=B_H+b.
+The leading minor of 6I-N_2 is 4 and its determinant is
+24-(24f+16g)/b>0 because b>=f+g and g>0. Thus the largest
+eigenvalue is strictly below six. For d->infinity,
+Corollary 98.1 of #215 (also the c=0 case of #224) gives at
+most two, which is at most the largest eigenvalue of N_2.
+Every sequence admits a further subsequence with d in the
+extended half-line, and a finite d is >=b. This gives the
+claimed profile-uniform limsup throughout vanishing loss.
+
+If a=0 then f=g=0 and S=T. For positive finite d, the bound is
+two by ||F||_1²<=2B_H<=2d. This applies to bounded scaled loss
+with a positive lower bound, and the nearly aligned antecedent
+also covers d->infinity. At d=0 both leading limits vanish and
+these leading expansions leave the quotient undecided.
+
+5. Repaired exact envelope, scalar saturation and replay
+
+Let d=D_*>0, w=d-a-r_min>=0, and F_0=F at H=0 with the
+corrected bright block -V sqrt(T)-sqrt(T) V*. For a Hermitian contraction Z
+write Z_0 for its bright compression and put
+
+  K_T(Z_0)=integral_0^1 T^u (Z_0-Tr(T Z_0)I) T^(1-u) du,
+  v_T(Z_0)=Tr Z_0 K_T(Z_0).
+
+The integral multiplier is the logarithmic mean, so K_T(Z_0)
+is the inverse of Dlog_T applied to centered Z_0. Its trace
+vanishes and v_T(Z_0)>=0. For fixed Z the largest pairing
+Tr H Z_0 subject to B_H<=w is sqrt(2w v_T(Z_0)).
+Trace-norm duality and maximization over the two compact sets give
+the exact upper envelope of e/t as
+
+  max_{Z=Z*, ||Z||<=1} [Tr Z F_0 + sqrt(2w v_T(Z_0))].
+
+For a maximizing Z of positive variance choose
+H=sqrt(2w/v_T(Z_0)) K_T(Z_0). At zero variance its bright
+compression is scalar, so any traceless H with B_H=w suffices.
+Use H=0 when w=0. Realize the chosen H with U=m S/s and nu=0
+by the interior construction or the m=0 construction in §6.
+Thus the repaired (12) attains the upper envelope for each
+fixed limiting profile, with dim E>=2. It applies to prescribed
+moving sequences in the interior m>0 by running the construction
+at current coefficients. For a prescribed moving profile at m=0
+with sqrt(l)(-m_t)_+ -> d_move, the exact envelope on that path
+has w=d-a-r_min-d_move²/(4 kappa), as stated in the latest revision.
+Here the additional loss is forced by the rate condition in §6.
+The target loss is feasible precisely when this w is nonnegative.
+
+Take E=C², T=I/2, Z=diag(1,-1), 0<x<1, y=sqrt(1-x²),
+C=yTZ, D=T and S=x²T. On actual partial trace set q=lambda t²,
+p=kappa t², with m=kappa-lambda y²>0. Choose H=-h Z for h>=0
+and set U=mT, nu=0. To realize these data use
+
+  N=(1-alpha)(T+tH),
+  K=(1-2p)sqrt(1-t²) T+sqrt(lambda) C,
+  b_t=alpha/t²-Tr K*N^(-1)K,
+  M=K*N^(-1)K+b_t T.
+
+The trace constraints give the exact P and Q. The source Schur
+complement is t² b_t T with b_t->m>0. Both joint states are
+faithful for small t. The example has nonzero coupling and mixed
+P, with [P,Q] nonzero. Here f=y², g=(1-x)², a=-2 log x,
+B_H=2h², and U/m=S/s. Thus d=2h²+a+r_min. In the two
+eigenspaces of Z the residual consists of the two scalar matrices
+
+  [[-(h+y), (1-x)/2], [(1-x)/2,0]]
+  and [[h+y, (1-x)/2], [(1-x)/2,0]].
+
+Each has trace norm sqrt((h+y)²+(1-x)²), so
+lim e²/t²=4[(h+y)²+(1-x)²]. This is equality in (4) and (6).
+For the fixed scalar profile, any d>=a+r_min is realized by
+h=sqrt((d-a-r_min)/2). The profile includes both retained rare
+eigenvalues at order t² and the reference Schur floor required in
+(1). A numerical witness is x=4/5, lambda=1/4, kappa=1, h=3/10.
+
+A uniform gap independent of the profile would fail. Fix
+lambda=kappa=1 and set h=y/2, then take the profile parameter
+y down to zero after taking t down to zero within each profile.
+Here r_min=0 and the saturated ratio is
+ [9 y²+4(1-x)²]/[y²/2-log(1-y²)] -> 6.
+
+The original companion exact_replay.py sets f=lambda*y² but its joint
+bound calls sqrt(f) where (4)–(6) require sqrt(y²). The same
+assignment happens to give the correct m=kappa-lambda*y² in its
+loss expression. Use separate names for f=y² and rare coupled
+weight lambda*f, with g=(1-x)². The replay's unused g variable
+currently stores a logistic coefficient. Its “angle-only ceiling”
+is actually the actual-cell ceiling from #224, since it includes
+the factor 2(1-x) inside the square root. For the displayed
+witness the correct joint ceiling equals the actual limit,
+4.13716324143, whereas the replay prints 3.69911066293. The
+displayed loss, signed energy and direct endpoint values agree
+after distinguishing these quantities. The current replay uses
+the corrected definitions and the later example in the proof.
+
+6. Signed amplitudes, feasibility and checks
+
+With M_0=sqrt(1-t²)E_0+tE_1 and M_1=-tE_0+sqrt(1-t²)E_1,
+u_ji=E_j*M_i is a real scalar times I. The exact adjoint identity
+is d_ij*=u_ji[E_j M_i* sqrt(A)-sqrt(p_i)(sqrt(B)E_j/sqrt(q_j))M_i*].
+The blocks of sqrt(A) are sqrt(N)+O(t²),
+t N^(-1/2)K+O(t²), and t sqrt(W)+O(t²).
+The last remainder follows from the square-root Hölder estimate
+of exponent 1/2 on the scaled positive low block W+O(t²),
+including singular W. Hence with J=Dsqrt_T[H] and
+V=T^(-1/2)C the limits are
+
+  D00=[[J,sqrt(lambda)V],[-sqrt(lambda)V*,0]],
+  D01=[[-V,0],[G,0]],
+  D11=[[0,-sqrt(kappa)V],
+       [sqrt(lambda)V*,sqrt(U)-sqrt(kappa)sqrt(S)]],
+  D10=0.
+
+The discarded cell has norm <=2 sqrt(p)t, by its actual mass.
+The interference Re<D00,D11>=-(lambda+sqrt(lambda kappa))f
+survives with multiplier k(log(kappa/lambda)), including
+coincident frequencies. The 01 interferences have multipliers
+O(tl). At the endpoint, Re<D00,D01> includes both
+-Re Tr JV and -sqrt(lambda) Re Tr VG, while Re<D01,D11>
+includes +sqrt(lambda) Re Tr G V*. The terms with G cancel
+when summed. The scaled logistic energy is therefore
+
+  L_* = ||J||_2²+(3lambda+kappa)f+f+g
+        +||sqrt(U)-sqrt(kappa)sqrt(S)||_2²
+        -2 k(log(kappa/lambda))(lambda+sqrt(lambda kappa))f.
+
+This is (11). The signed energy inequality of Theory #197 and
+#224 holds at each t, including singular A by continuity on the
+fixed supported pair at that t. It gives d-L_*>=0.
+
+The interior construction in §4 of the input realizes all prescribed
+H,U,nu with m>0 and dim E>=2. The traceless Z/sqrt(l) perturbation
+there has norm chosen so l||N^(-1/2)J_t||_2²->nu. More precisely
+N=T+O(t) and J_t=Z/sqrt(l)+O(t), which gives
+nu_t=nu+O(t sqrt(l)). For nu=0 the source coherence differs from
+the target by O(t), and the fixed faithful profile and U>0 give
+the claimed O(t(1+l)) error in scaled units. Singular U of
+positive trace can be used directly in the same construction,
+since W=b_t U/m>=0. Positive regularization is useful if faithful
+approximants are desired. The added fixed-rate m=0 construction
+also works. Attenuating sqrt(lambda) C by 1-epsilon_t gives
+b_t=kappa(2 epsilon_t-epsilon_t²)+O(t). For nu=0, choose
+epsilon_t=L_0 t with L_0 large enough to absorb the O(t) term.
+For nu>0, epsilon_t=sqrt(nu/kappa)/sqrt(l) gives nu_t->nu because
+||T^(-1/2)sqrt(lambda) C||_2²=kappa at the boundary. The stated
+source eigenvalue floors follow by the Schur congruence.
+For prescribed moving profiles at m=0, write K=N+NL*+J_t.
+Expansion of the trace of K*N^(-1)K gives
+
+  Tr W=m_t-2 Re Tr L J_t-||N^(-1/2)J_t||_2²+O(t).
+
+The cross term is bounded in magnitude by
+||L N^(1/2)||_2 ||N^(-1/2)J_t||_2, with first factor tending
+to sqrt(kappa). Therefore if sqrt(l)(-m_t)_+ -> d_move, then
+nu>=d_move²/(4 kappa). An unbounded scaled deficit precludes
+bounded loss along that subsequence. For instance the path
+kappa_t=kappa-l^(-1/4) at fixed T,C,S,lambda and m=0 has this
+obstruction. The current proof's converse attenuates the
+reference contribution by an epsilon_t at least
+1-sqrt(min(1,kappa_t/(lambda_t f_t)))+L_0 t. This lower
+threshold leaves a positive Schur trace of order at least t,
+and its product with sqrt(l) tends to d_move/(2 kappa).
+Taking the maximum with sqrt(nu/(lambda_t f_t l)) consequently
+realizes every nu above the threshold, including equality.
+All current profile floors and trace constraints are retained.
+
+In environmental dimension one, the lifted channel is the identity
+on the retained pair, so Delta=0 and the positive-loss hypothesis
+is vacuous. In higher dimension the finite-t construction directly
+ensures Delta>0 when d>0. At the zero limiting budget a product
+reference Q tensor T with source P tensor (T+t²H') for nonzero
+traceless Hermitian H' gives Delta=D(T+t²H'||T)>0 and the
+same zero limiting data. Spectator tensoring gives the exact
+preservation claimed in §4 of the input, by entropy additivity,
+trace-norm multiplicativity and the unit Hilbert–Schmidt norm
+of I/sqrt(dim spectator). The necessity proof uses a fixed
+environment dimension and fixed positive floors in the profile.
+
+I evaluated the actual four-dimensional states, their entropies,
+ordinary return, and signed energy by 100-digit diagonalization.
+The scalar witness at t=2^(-36) gave Delta/t²=0.821819155457,
+e²/Delta=4.137163240106, and L/t²=0.644631307851.
+A separate run on moving noncommuting reference matrices with a
+rank-one source Schur complement and a nonzero logarithmic
+coherence perturbation also gave nonnegative signed energy slack
+at t=2^(-12), 2^(-22), 2^(-36). The singular expansion is
+justified by the modulus bound in §2.
+
+7. Attribution and comparator scope
+
+I read the merged Theory continuation §§93–95, 97–98, 102–105,
+and its earlier Schur hierarchy in §77. The physical dilation,
+signed amplitudes, logistic kernel, endpoint evaluation and
+singular extension of the energy inequality are antecedents.
+The graph reduction, normalized reference square-root columns
+and BKM expansion also have antecedents, including §§77 and 95.
+The joint critical scaling here adds the forced coherence square
+at logarithmic order, the Schur population m, the conditional
+entropy budget plus nu, and the signed Gram with finite 00–11
+frequency gap. The direct trace-norm estimate using this budget,
+the strict profile gap, the repaired fixed-profile envelope and
+the equality at scalar profiles treat
+a different regime than Proposition 95.1 and its reuse by #224
+Proposition 104.1. Those examples have q=t^8, hence lambda=0.
+The earlier pure retained hierarchy in §77 uses exact Gibbs
+minimizers and a different order of degenerations. The local
+coherent-environment singular-reference transfer already has the
+analytic block projection, the Schur-pivot log and the normalized
+root argument. It sends the reference coherence field to zero
+in a separate limit. I also located the cited qubit-output
+ordinary bound 8+2 sqrt(2) in trureturing's
+PetzRetainedQubitPairing.lean, theorem
+ordinary_petz_traceNorm_sq_le_of_qubit_output.
+
+Theory #224 Theorem 102.1 and Corollary 103.1 give general
+dimension-uniform bounds. On the present profile the latter's
+actual-cell bound specializes to
+(sqrt(2)+2 sqrt(min(1,f+g)/d))², by the already-defined cell
+and its new limit. The threshold on c alone is (sqrt(6)-sqrt(2))/2.
+Neither the sharp positive-c scalar result here nor the
+profile-dependent bound changes that dimension-uniform theorem.
+
+For the scalar witness above the following are limiting squared
+ceilings, in units of e²/Delta.
+
+  Joint bound (6), attained                     4.13716
+  #197 direct endpoint inequality              4.69056
+  #197 (93.4), minimum of its eight maxima      6.28898
+  #197 (94.1), population                       9.41275
+  #215 (97.3) and (98.1), leading angle         33.94907
+  #224 (103.1), angle alone                    13.10728
+  #224 (103.1), logistic energy substitution   10.14764
+  #224 (102.1)–(103.1), actual rare cell        7.89344
+  #224 with the refined A_coh in its proof      7.49667
+
+For the last row the normalized reference low root on either
+scalar coordinate tends to x times the source bright root. The
+bright part of the rare column tends to V and its modular
+multiplier tends to one in the difference defining A_coh.
+The low part has multiplier 1-k(2 log x). Thus
+A_coh²->f+x²(1-k(2 log x))². The other contributions beyond
+sqrt(2 Delta) and the rare column are o(t).
+
+For (93.4), put k_*=k(log 4), let n be the number of cells in a
+selected subset beyond 00, and let L_U be its limiting scaled
+energy. The centered evaluation coefficient is n if 11 is
+absent, and n-2k_* /(1+k_*) if 11 is present, because every
+other gap separates. Insert the actual omitted limiting cell
+norms and maximize the displayed expression at
+min(z_U,beta_U sqrt(L_U/(1+beta_U))) in t units.
+This yields the lowest ceiling on {00,11}. Evaluating the
+expression at the actual centered norm instead of maximizing
+gives 5.92798 on this subset, so the separation concerns the
+displayed maxima. In (94.1) the cap admits the unconstrained
+optimum, giving 12 L_*/d. For the numeric comparisons I used
+45 terms of the atanh log series with a rational geometric
+tail bound and square-root intervals on a 10^(-20) grid.
+These give 0.82181<d<0.82183, 0.64462<L_*<0.64464,
+and 6.28895<the smallest (93.4) maximum<6.28901.
+The older direct endpoint already certifies six on this witness.
+
+The current proof uses a second scalar witness with
+x=4/5, lambda=1/64, kappa=1/4, h=2/5. I independently obtain
+m=391/1600, D_*=0.854191463043, L_*=0.634186770501, N_*=104/25,
+c=1.0819878567 and alpha/Delta->1.4633721526. For this witness
+(93.4) at the actual centered norm on {00,01,11} gives
+6.3810159163, (103.1) with the actual cell gives 7.7441537928,
+the direct endpoint gives 5.1488484674, and the sharp (6) gives
+4.8701025238. The quotient with the logistic denominator is
+6.5595818038. These confirm the bounds in §5. The current
+exact_replay.py verifies these enclosures with rational
+arithmetic. I inspected and ran it successfully. It encloses
+logarithms using the atanh series with a geometric tail bound,
+and encloses square roots by integer square roots.
+
+In fact the endpoint combined with the new loss budget also
+certifies a strict gap on the whole fixed-profile sector a>0.
+From the cell sum its numerator in t units is bounded by
+
+  4[||J-V||_2²+g+(sqrt(lambda)-sqrt(kappa))² f
+    +||sqrt(U)-sqrt(kappa)sqrt(S)||_2²].
+
+The logarithmic divided difference gives ||J||_2²<=B_H/2
+using (r+1)log r>=2(r-1) for r>=1, applied to the ratio
+of two square roots of eigenvalues of T. Also r(U) is the
+unnormalized relative entropy of U direct-sum (lambda f)
+from kappa S direct-sum (kappa f), both of trace kappa.
+The same affinity bound as in §4 bounds from above the sum
+of the two last terms inside the bracket by r(U). Therefore
+the endpoint gives at most 6(B_H+f)+4g+4r(U), proving a
+positive gap when a>0. The joint trace estimate removes the
+rare-amplitude terms entirely, yields (6), and is attained
+on the scalar profiles above.
+
+Sources used
+
+- Theory #224, merge ed446436ec93f5e0ae932bd843d9a2a42ce918ef.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/224
+- Theory #197, merge df8d41fb35bf298e00e1e05ae9d6658d11c04b4d.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/197
+- Theory #215, merge 11b07c1342971e769236d08b8ca0db9d56bd770b.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/215
+- Local merged manuscript docs/develop/theory/
+  ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md
+  SHA-256 4f13093f66bb65b336f4c4361a402833df7f4a6835ddd236df284114c9c1c8.
+- Current companion exact_replay.py
+  SHA-256 6ef22e07d39cf4fdd447143fce2fc69a24a6a0ec141237a7ce9bce4e7cb76f30.
+- Original companion exact_replay.py
+  SHA-256 51a7ca50945b7628fc8c5165b10d1f5db0292f08b82e20f4c192fc1978a2e91c.
+- Local antecedent ../petz-rank-two-interior-stationarity-20261122/
+  coherent-environment-singular-reference-transfer.txt, §§1–3.

@@ -1,0 +1,42 @@
+**Theorem 107.1 (Sharp fixed-profile envelope).** Fix a limiting reference profile in (106.1) with $m\ge0$ and $2\le\dim E<\infty$. At a target true scaled loss $d=\lim\Delta/t^2=c^{-2}>0$ with $c=\lim t/\sqrt\Delta\in(0,\infty)$, feasibility requires $d\ge a+r_{\min}$. Put $w=d-a-r_{\min}$, $F_0=F(0)$, and for the bright compression $Z_0$ of a Hermitian contraction $Z$ on $\mathbb C^2\otimes E$ use
+$$
+\mathcal K_T(Z_0)=\int_0^1 T^u(Z_0-\operatorname{Tr}(TZ_0)I)T^{1-u}\,du,
+\qquad v_T(Z_0)=\operatorname{Tr}Z_0\mathcal K_T(Z_0).
+$$
+For every $w\ge0$ the exact supremum of $\limsup e/t$ over physical sources and reference paths with this limit and scaled loss is attained and equals
+$$
+\mathcal E(w)=\max_{Z=Z^\dagger,\,\|Z\|\le1}
+ \left[\operatorname{Tr}ZF_0+\sqrt{2w\,v_T(Z_0)}\right].
+\tag{107.1}
+$$
+The exact squared-score envelope is $\mathcal E(w)^2/d$. For a prescribed moving path with $m>0$ the same formula holds. On a prescribed moving path with $m=0$, set $m_t=\kappa_t-\lambda_t f_t$ and suppose $\sqrt\ell\,(-m_t)_+\to d_{\rm mov}<\infty$. On that path the target loss is feasible exactly when the reduced budget $w=d-a-r_{\min}-d_{\rm mov}^2/(4\kappa)$ is nonnegative. In that case (107.1) uses this reduced budget. These conditions apply along the prescribed path or the subsequence on which the scaled negative part converges to $d_{\rm mov}$. If the scaled negative part diverges along a subsequence, bounded scaled loss is impossible there. In environment dimension one the joint marginal equals the joint state up to the trivial environment and $\Delta=0$.
+
+*Proof.* Equation (106.2) bounds $B_H$ by $d-a-r_{\min}$. The inverse log derivative applied to $Z_0-\operatorname{Tr}(TZ_0)I$ is $\mathcal K_T(Z_0)$ by the spectral formula for the logarithmic mean, including repeated eigenvalues. Its trace is zero and $v_T(Z_0)\ge0$. Thus the largest pairing of $Z_0$ with traceless $H$ subject to $B_H\le w$ is $\sqrt{2w\,v_T(Z_0)}$. Trace-norm duality and compactness give (107.1) as an upper bound. For a maximizing $Z$ of positive variance take $H=\sqrt{2w/v_T(Z_0)}\,\mathcal K_T(Z_0)$. If the variance vanishes then $Z_0$ is scalar and every $H$ with $B_H=w$ has zero pairing with it. At $w=0$ use $H=0$.
+
+To realize these choices, first use $m>0$. With current coefficients put
+$$
+\begin{aligned}
+N&=(1-\alpha)(T_t+tH),\\
+K&=(1-2p)\sqrt{1-t^2}\,T_t+\sqrt{\lambda_t}C_t+Z'/\sqrt\ell,\qquad
+b_t=\alpha/t^2-\operatorname{Tr}K^\dagger N^{-1}K,\\
+M&=K^\dagger N^{-1}K+(b_t/m)U .
+\end{aligned}
+\tag{107.2}
+$$
+Here $U\ge0$ has trace $m$ and $Z'$ is traceless with $\|T^{-1/2}Z'\|_2^2=\nu$. Such a perturbation exists for any $\nu\ge0$ in dimension at least two. The traces are the prescribed ones, $b_t\to m>0$, and the source Schur complement is $t^2 b_t U/m$. Direct substitution gives $J_t=Z'/\sqrt\ell+O(t)$ and hence $\nu_t\to\nu$. These estimates let us simplify (106.4) to (106.6) directly on the constructed pair. With $U>0$ the source is faithful with least eigenvalue bounded below at order $t^2$ by the Schur congruence. Singular $U$ is allowed directly. For equality take $Z'=0$ and $U=mS/s$, or take $Z'=0$ and $W=b_t S_t/\operatorname{Tr}S_t$ at the current coefficients. This realizes the required loss and the error in (107.1).
+
+At $m=0$ one has $\kappa=\lambda f>0$ and $U=0$. Expanding the trace with $K=N+NL^\dagger+J_t$ and using $\operatorname{Tr}J_t=O(t)$ gives
+$$
+\operatorname{Tr}W=m_t-2\operatorname{Re}\operatorname{Tr}LJ_t-\|N^{-1/2}J_t\|_2^2+O(t).
+$$
+Here $\|L N^{1/2}\|_2\to\sqrt\kappa$. Since $\operatorname{Tr}W\ge0$, Cauchy–Schwarz gives $(-m_t)_+\le2\|L N^{1/2}\|_2\|N^{-1/2}J_t\|_2+O(t)$, where the remainder is bounded above by a constant times $t$. Multiplying by $\sqrt\ell$ shows that $\nu\ge d_{\rm mov}^2/(4\kappa)$ along each convergent budget subsequence. For the converse keep $N$ as in (107.2), replace the reference coupling term in $K$ by $(1-\varepsilon_t)\sqrt{\lambda_t}C_t$, set $Z'=0$, and use $W=b_t S_t/\operatorname{Tr}S_t$. The exact marginal traces still hold and
+$$
+b_t=\kappa_t-(1-\varepsilon_t)^2\lambda_t f_t+O(t).
+$$
+Take
+$$
+\varepsilon_t=\max\left\{\sqrt{\nu/(\lambda_t f_t\ell)},\
+ 1-\sqrt{\min(1,\kappa_t/(\lambda_t f_t))}+L_0t\right\}.
+$$
+Write $\eta_t=1-\sqrt{\min(1,\kappa_t/(\lambda_t f_t))}$. Then $\kappa_t-(1-\eta_t)^2\lambda_t f_t=(m_t)_+$. The derivative of $\kappa_t-(1-\varepsilon)^2\lambda_t f_t$ with respect to $\varepsilon$ tends to $2\kappa>0$ near $\eta_t$. Thus the increment $L_0t$, with $L_0$ fixed sufficiently large, ensures $b_t$ is at least a positive constant times $t$ after the $O(t)$ error. Rationalizing the square root gives $\eta_t=(-m_t)_+/[\lambda_t f_t(1+\sqrt{\kappa_t/(\lambda_t f_t)})]$, including when $m_t$ changes sign. The product of the second expression in the maximum with $\sqrt\ell$ tends to $d_{\rm mov}/(2\kappa)$. Since $J_t=-\varepsilon_t\sqrt{\lambda_t}C_t+O(t)$ and $\lambda_t f_t\to\kappa$, one has $\nu_t\to\nu$ for every $\nu\ge d_{\rm mov}^2/(4\kappa)$, including equality. As in the interior construction, the estimates of the current blocks give (106.6) directly. On the prescribed path choose $\nu=d_{\rm mov}^2/(4\kappa)$ and use $H=0$ at $w=0$ or a maximizing $H$ with $B_H=w$ at $w>0$. This realizes (107.1) with the reduced budget. On the constant profile $d_{\rm mov}=0$, so taking $\nu=0$ gives the original budget. On the constant boundary profile the latter choice gives a source least eigenvalue of order $t^3$. All these attainments use actual partial trace with the exact marginals and the reference floor of (106.1). Positive $d$ yields $\Delta>0$ eventually. $\square$
+
