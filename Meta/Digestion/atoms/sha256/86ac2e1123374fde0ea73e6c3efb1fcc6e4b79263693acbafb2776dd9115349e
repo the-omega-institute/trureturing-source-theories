@@ -1,0 +1,10 @@
+**Theorem 45.3 (Cold marginal floors at larger odds).** For every complex trace-one PSD two-mode CAR state with $2\le r\le4$, $0\le q\le1/5$, and finite $R$, the deficit is strictly positive whenever $(R,s)$ meets one of the following closed bounds.
+
+| Minimum $R$ | Minimum $s$ |
+| ---: | ---: |
+| 96 | $7/500$ |
+| 128 | $9/1000$ |
+| 256 | $1/250$ |
+| 512 | $1/800$ |
+| 1024 | $1/1800$ |
+| 2048 | $1/4000$ |

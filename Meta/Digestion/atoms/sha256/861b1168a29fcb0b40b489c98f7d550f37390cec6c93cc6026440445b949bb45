@@ -1,0 +1,7 @@
+**Corollary 45.4 (Unrestricted cold occupation ranges at large odds).** For every complex trace-one PSD two-mode CAR state with $2\le r\le4$ and finite $R$, the deficit is strictly positive at every warm occupation if any of the following holds.
+
+- $R\ge512$ and $q\ge3/20$.
+- $R\ge1024$ and $q\ge11/100$.
+- $R\ge2048$ and $q\ge17/200$.
+- $R\ge4096$ and $q\ge7/(6R^{1/3})$.
+

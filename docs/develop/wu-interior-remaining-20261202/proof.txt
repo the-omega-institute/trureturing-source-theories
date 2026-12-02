@@ -1,0 +1,555 @@
+Two cold-marginal sectors for Wu v1 (3.54) at exponent three
+2 December 2026
+
+1. Statements and conventions
+
+Let 2 <= r <= 4 and 16 <= R < infinity be the warm and cold
+cube-root Gibbs odds. Define
+
+  d_t = diag(1,t^3)/(1+t^3),   gamma_t = 9/[4(1+t^3)],
+  alpha(t) = 3(t^2-1)/[4(t^2+t+1) log t],
+  alpha = alpha(R),   theta = 1-alpha(R)/alpha(r).
+
+Work in warm-first order 00,01,10,11, where the physical CAR jumps
+are J_r=e tensor I and J_R=Z tensor e, with e=|0><1| and
+Z=diag(1,-1). Put D=d_r tensor d_R. For any complex trace-one PSD
+density rho let sigma=Tr_warm rho in this order, s=lambda_min(sigma),
+and q=sigma_00. Let w be the physical warm empty occupation. The
+choice of reduced density matters for coherent states. In cold-first
+CAR order it has off-diagonal entry rho_(00,10)-rho_(01,11).
+The fermionic swap between the orders is |ij> -> (-1)^(ij)|ji>.
+It leaves both physical occupations unchanged.
+
+The trace-one physical deficit is
+
+  Delta(rho) = E_R(rho)+E_r(rho)-alpha D_rel(rho||D),
+  E_t(S) = gamma_t [Tr S(t^3 J_t J_t*+J_t* J_t)
+          -t^2 Tr(S^(2/3) J_t S^(1/3) J_t*)
+          -t Tr(S^(1/3) J_t S^(2/3) J_t*)].                 (1)
+
+For the one-qubit energy write E_t(S;e). If X is the PSD observable in
+Wu v1, put G=D^(1/6), Y=GXG and rho=Y^3/Tr Y^3 for X nonzero.
+Its deficit at the exact coefficient alpha_3^*(3 log R)=alpha(R) is
+(Tr Y^3) Delta(rho). Conversely X=G^(-1)rho^(1/3)G^(-1) realizes every
+density. The zero observable has zero deficit. All logarithms are
+natural, with x log x extended at zero. Throughout, P_c is the
+physical cold occupation pinch, and J_r^gain=E_r(rho)-E_r(P_c)
+is the signed gain of Theory #221/#225. In this order the cold
+occupation pinch is the pinch of the second bit.
+
+Theorem A. Suppose 0 <= q <= 1/5. If either
+
+  s <= 1/(8 R^3)      or      s <= (3q/4)^3,                 (2)
+
+then, at every warm occupation and for every complex rank,
+
+  Delta(rho) > gamma_R/100 + theta J_r^gain.                (3)
+
+The first condition alone gives gamma_R/10 in place of gamma_R/100.
+The proof uses no parameter certificate.
+
+Theorem B. Suppose 0 <= q <= 1/5. Uniformly over 2 <= r <= 4 and
+finite R >= 16, at every warm occupation and every complex rank,
+
+  s >= 23/1000   implies
+  Delta(rho) > (1-theta) J_r^gain + gamma_R R^2/1000.        (B)
+
+At larger cold odds, Delta(rho)>0 also holds when (r,R,s) meets
+any row of the following table. All boundaries are included.
+
+  Minimum R   Closed r interval   Minimum s       eta upper, in 10^-6
+       96      [2,4]               7/500                   975206
+      128      [2,4]               9/1000                  977425
+      256      [2,4]               1/250                   952629
+      512      [2,4]               1/800                   978708
+     1024      [2,4]               1/1800                  963792
+     2048      [2,4]               1/4000                  951683
+
+An analytic version valid at all finite R>=256 and 2<=r<=4 is
+
+  s >= 3/(32R) + 9/R^(4/3)    implies    Delta(rho)>0.      (4)
+
+These are whole density fibers over the specified reduced densities,
+including their coherent marginals. The estimates retain the original
+physical signed warm energy. Any negative state in the remaining window
+of Theory #225 additionally requires
+max{1/(8R^3),(3q/4)^3}<s<23/1000, with the further upper restrictions
+on s from the table and (4) at their stated odds.
+
+Corollary. The union of Theorems A and B proves strict positivity at
+every warm occupation and without a marginal spectral restriction
+for each of the following conditions within q<=1/5.
+
+    R >=  512 and q >= 3/20
+    R >= 1024 and q >= 11/100
+    R >= 2048 and q >= 17/200
+    R >= 4096 and q >= 7/(6 R^(1/3)).
+
+The exact sufficient cold endpoint from a given row with floor s_0
+is (4/3) s_0^(1/3). The inherited upper occupation bounds in
+Theory #221 and #202 extend each interval to q=1. The sign on the
+whole residual window of Theory #225 remains open. The two marginal
+sectors above apply without the prior high-purity restriction.
+Section 7 gives a faithful state strictly inside the remaining
+occupation window for which (3) decides the sign and the measured
+signed test of #221 is negative.
+
+2. Physical entropy chain and the cold energy
+
+We use the normalization and directions in Wu v1 (2.1), (2.4),
+(3.20)–(3.27), and (3.54)–(3.55). In particular the positive
+generator of mode t is 2a_t K_J+2b_t K_(J*), with
+a_t=1/(1+t^3), b_t=t^3 a_t and K_J(X)={J*J,X}/2-J*XJ.
+The projections commute with G and GJG^(-1)=t^(-1/2)J.
+Tracing (9/8) Y^2 G L_t(X) G gives (1) with the indicated two mixed
+coefficients. Equivalently in any spectral frame of S^(1/3) the
+energy is the sum of the nonnegative directed cells
+
+  gamma_t (t x_i-x_j)^2(t x_i+x_j) |<i,J_t j>|^2,           (5)
+
+where i is the target and the x_i are the cubic roots of the masses.
+
+Let P_w be the physical warm occupation pinch. Each E_t is convex
+by Lieb joint concavity of the mixed traces. It is invariant under
+conjugation by Z tensor I and by I tensor Z because either conjugation
+sends each physical jump to itself or its negative. The signs in
+J_R cancel within each of the two warm diagonal blocks. If A_w,B_w
+are the blocks of P_w, then A_w+B_w=sigma and
+
+  E_R(rho) >= E_R(P_w) = E_R(A_w;e)+E_R(B_w;e)
+                        >= E_R(sigma;e).                   (6)
+
+The last step is convexity and positive homogeneity of the one-qubit
+energy. Write G_R=E_R(rho)-E_R(sigma;e)>=0 and
+delta_R(sigma)=E_R(sigma;e)-alpha D_rel(sigma||d_R)>=0.
+Wu v1 Theorem 3.1 gives the latter inequality. Its strict cubic
+equality condition on densities is sigma=d_R, as shown by the
+completed square and radial comparison in Theory Lemma 35.3.
+
+The product logarithm gives the exact chain
+
+  Delta = delta_R(sigma)+G_R+E_r(rho)
+                             -alpha D_rel(rho||d_r tensor sigma).     (7)
+
+For a singular sigma the support of rho is contained in
+C^2 tensor supp(sigma). This follows because its expectation on
+I tensor projection onto ker(sigma) vanishes, and rho is PSD.
+All logarithms in (7) can therefore be evaluated on the support.
+
+3. Small least eigenvalue of the cold reduction
+
+Pinch the cold coordinate in any eigenbasis of sigma and denote the
+pinch by P_sigma. The unsigned warm-first expression J_r=e tensor I
+is the actual physical warm jump in these coordinates and commutes
+with the cold conjugation in this pinch. Thus
+J_sigma=E_r(rho)-E_r(P_sigma)>=0 by convexity. With
+K=D_rel(rho||P_sigma), the conditional entropy identity gives
+
+  D_rel(rho||d_r tensor sigma) = K
+                  + sum_i s_i D_rel(tau_i||d_r),
+
+where s_0=s, s_1=1-s and tau_i are the normalized actual warm
+conditionals. A zero-mass summand is zero. The two pinched warm energies
+add to E_r(P_sigma). Wu's warm qubit bound at alpha(r) and alpha<=alpha(r)
+give
+
+  E_r(rho)-alpha D_rel(rho||d_r tensor sigma)
+    >= theta E_r(rho)+(1-theta) J_sigma-alpha K
+    >= theta E_r(rho)+(1-theta) J_sigma-alpha h(s).          (8)
+
+Here h(s)=-s log s-(1-s) log(1-s). For the entropy bound, copy the cold
+basis index to an orthogonal register by an isometry. The joint entropy
+is S(rho), and the marginal entropies are S(P_sigma) and h(s).
+The Araki–Lieb inequality yields K=S(P_sigma)-S(rho)<=h(s).
+Substituting (8) into (7) exactly cancels the alpha h(s) term from the
+cold qubit relative entropy. With
+
+  c_R=1-(alpha/gamma_R) log(1+R^(-3)),
+  lambda_R=R(4R+2)/(R^2+R+1),
+
+we obtain
+
+  Delta >= G_R + theta E_r(rho)+(1-theta)J_sigma
+          + gamma_R[c_R-lambda_R q+R^2(q-M_1)+R(q-M_2)].    (9)
+
+Here M_1=(sigma^(2/3))_00 (sigma^(1/3))_11 and
+M_2=(sigma^(1/3))_00 (sigma^(2/3))_11 are the two exact cold-qubit
+mixed traces. The field identity uses
+(R^3-1)-3 alpha log R/gamma_R=R^2+R-lambda_R. The audited
+Theory #225 constants give c_R>887/1000 and lambda_R<4.
+
+Put x=s^(1/3), y=(1-s)^(1/3), and let xi be the empty occupation of
+a normalized eigenvector of sigma with eigenvalue 1-s. As s<=q<=1/5,
+the eigenvalues are distinct and xi=(q-s)/(1-2s) is between 0 and q.
+For the diagonal entries of sigma^p, use the weights xi and 1-xi
+on the two eigenvalues. Since y<=1, the products are bounded by
+(x^2(1-xi)+xi)((1-xi)+x xi) and
+(x(1-xi)+xi)((1-xi)+x^2 xi), respectively. Expanding yields
+
+  M_1 <= xi-(1-x)xi^2+x^2 <= q-(1-x)q^2+x^2,
+  M_2 <= xi-(1-x^2)xi^2+x <= q-(1-x^2)q^2+x.                (10)
+
+The last steps use monotonicity on 0<=xi<=q<=1/5. In (9) the
+bracket is therefore at least
+
+  c_R-lambda_R q + [R^2(1-x)+R(1-x^2)]q^2
+                 - (R^2 x^2+R x).                         (11)
+
+When x<=1/(2R), the last parentheses are at most 3/4 and
+the quadratic coefficient is at least R^2-R/2>=248. Completing
+the square shows that (11) is greater than 887/1000-3/4-1/62>1/10.
+When x<=3q/4, the R^2 quadratic coefficient after subtracting
+R^2 x^2 is at least (23/80)R^2, and the magnitude of the
+negative linear coefficient is at most 4+3R/4<=R. Completing
+the square gives (11)>887/1000-20/23>1/100. At s=0 the
+formulas use the support convention in (7). Since E_r(P_c)>=0
+by (5), E_r(rho)>=J_r^gain. This proves Theorem A with the
+original physical CAR gain and the separate cold term G_R.
+
+4. A conditional entropy bound from the signed warm energy
+
+Use warm-first blocks of the positive square root,
+
+  V=sqrt(rho) = [[A,C],[C*,B]],   a=1/(1+r^3),   b=1-a,
+  T=sqrt(a) A+sqrt(b) B,          W=sqrt(b) A-sqrt(a) B,
+  v=||C||_HS^2,                 z=||W||_HS^2.
+
+In particular T is PSD. The exact cold reduction and trace relations
+are
+
+  sigma=T^2+W^2+CC*+C*C,          Tr T^2=1-z-2v.            (12)
+
+These follow by squaring V and cancelling the two anti-commutator
+terms from T^2+W^2. From (5),
+
+  E_r(rho) >= 2(v+z).                                      (13)
+
+To prove (13), Cauchy–Schwarz applied to the integral of (3/2)sqrt(x)
+between two nonnegative numbers u,t gives
+(u^(3/2)-t^(3/2))^2 <= (9/8)(u-t)^2(u+t).
+Apply this to each directed cell (5), giving the lower bound
+(8/9) gamma_r ||r^(3/2) V J_r-J_r V||_HS^2. The block form of that
+commutator with weights is
+
+  [[-C*, r^(3/2) A-B], [0, r^(3/2) C*]],
+
+and r^(3/2) A-B=sqrt(1+r^3) W. Its squared norm is
+(1+r^3)(v+z). In particular p=z+2v<=E_r(rho), and
+sigma-T^2 is PSD with trace p. Formula (13) uses the physical signed
+warm trace. In cold-first coordinates the same form contains a
+minus sign on the second warm link.
+
+For PSD matrix S and positive definite Q write
+
+  D^+(S||Q)=Tr S(log S-log Q)-Tr S+Tr Q.
+  f(k)=k log k-k+1,
+  c(k)=f(k)/(sqrt(k)-1)^2,   c(1)=2,   c(0)=1.
+
+The function c is increasing on [0,infinity). For u=sqrt(k)>0,
+Taylor's formula applied to g(u)=f(u^2), with g(1)=g'(1)=0
+and g''(u)=4(1+log u), gives
+c(k)=4 integral_0^1 (1-h)[1+log(1+h(u-1))] dh.
+The integrand increases with u. Continuity gives the endpoints.
+In eigenbases of S and Q, with eigenvalues l_i,m_j, the expression
+D^+ is sum_ij m_j f(l_i/m_j) times squared overlaps. It is
+nonnegative since f>=0 and this identity is valid for l_i=0.
+
+Assume T>0 and put L=lambda_max(rho), m=lambda_min(T^2). Define
+K_0=L/(a m), K_1=L/(b m), c_i=c(K_i), and
+eta=alpha(c_0+c_1)/2. Use the unnormalized reference Q=d_r tensor T^2.
+For either warm reference block i, compare each summand of D^+ to
+c_i times m_j (sqrt(l_i/m_j)-1)^2. Summing in that block yields
+c_i ||(V-sqrt(Q)) Pi_i||_HS^2, where Pi_i is its column projection.
+Indeed the matrix coefficient in the two eigenbases is
+(sqrt(l_i)-sqrt(m_j)) times the overlap. Here
+
+  V-sqrt(Q) = [[sqrt(b) W, C], [C*, -sqrt(a) W]].
+
+The two column norms squared are v+b z and v+a z. It follows that
+
+  D^+(rho||d_r tensor T^2) <= (c_0+c_1) v+(b c_0+a c_1) z.  (14)
+
+The use of the unnormalized product removes a normalization error
+from both columns. The exact identity
+D_rel(rho||d_r tensor sigma)
+ = D^+(rho||d_r tensor T^2)-D^+(sigma||T^2)
+follows by the product logarithm and partial trace. Hence (7),
+(13) and (14) give both of the bounds
+
+  Delta >= delta_R(sigma)+G_R+alpha D^+(sigma||T^2)
+        + [E_r(rho)-2(v+z)]
+        + [2-alpha(c_0+c_1)]v+[2-alpha(b c_0+a c_1)]z,
+
+  Delta >= delta_R(sigma)+G_R+alpha D^+(sigma||T^2)
+                         +(1-eta) E_r(rho).                 (15)
+
+For the second bound use b c_0+a c_1<=c_0+c_1 and (13).
+The statewise inequalities retain the exact physical energy and
+extend through every rank of rho whenever T>0. For eta<1 one
+can also retain (1-eta)J_r^gain. If T is singular the argument
+for (15) is only used below after bounding T from zero.
+
+5. Uniform sectors with the reduced eigenvalue bounded below
+
+Use the bulk lower bound in Theory #225 Theorem 44.1 for q<=1/5.
+Together with the actual conditional qubit deficits at alpha(r),
+it gives
+
+  Delta > theta E_r(rho)+(1-theta)J_r^gain-L_R,
+  L_R=(27/1000) gamma_R R^2.                               (16)
+
+In detail, theta in (16) comes from
+C_r(P_c)>=theta E_r(P_c), since each actual warm conditional at
+alpha has energy deficit at least theta times its energy. Thus the
+warm gap and gain contribute at least
+theta E_r(rho)+(1-theta)J_r^gain. The strict loss L_R is the
+audited bound for the cold remainder in #225. If theta E_r(rho)>=L_R,
+(16) already gives strict positivity. In the other branch,
+
+  p <= E_r(rho)<L_R/theta,
+  T^2 >= sigma-p I,    ||T||_op <= sqrt(1-s).                (17)
+
+The matrix lower bound follows from (12), since the PSD difference
+has trace p. The upper bound follows from T^2<=sigma.
+
+For a row of the table with cold lower odds R_0 and marginal floor
+s_0, split the indicated warm interval into closed cells [l,u] of
+length 1/64. The positive function gamma_R R^2 decreases for R>=16.
+Also alpha(t) decreases (equivalently its reciprocal is
+(2 beta/9)(coth(beta/6)+coth(beta/3)) with beta=3 log t).
+Consequently the second branch of (16) has
+E_r(rho)<epsilon=L_(R_0)/(1-alpha(R_0)/alpha(u)).
+We may use an outward rational upper bound for epsilon.
+In these cells epsilon<s_0. By (17), m>=s_0-epsilon.
+Let a_+=1/(1+l^3), b_+=u^3/(1+u^3), and o=sqrt(epsilon/2).
+By (13) and the inverse relations A=sqrt(a)T+sqrt(b)W and
+B=sqrt(b)T-sqrt(a)W,
+
+  ||A||_op <= X=sqrt(a_+ (1-s_0))+sqrt(b_+) o,
+  ||B||_op <= Y=sqrt(b_+ (1-s_0))+sqrt(a_+) o,
+  ||C||_op <= o.
+
+For a unit vector in the two-block space the quadratic form of V
+is bounded by that of the real matrix [[X,o],[o,Y]] evaluated on
+the two component norms. Its maximum is
+n=(X+Y+sqrt((X-Y)^2+4o^2))/2. Thus L<=min(1,n^2)=L_+.
+The scalar monotonicity proved in §4 gives
+
+  eta <= alpha(R_0)/2 *
+     [c(L_+ (1+u^3)/(s_0-epsilon))
+         +c(L_+ (1+l^(-3))/(s_0-epsilon))] < 999/1000.      (18)
+
+The exact replay verifies the last comparison on all 768 closed
+cells of the table and reports the per-row upper bounds. It uses a
+rational upper bound for L_+, positive denominators, and outward
+arithmetic. The estimates cover all real R>=R_0 by the two
+monotonicities, with no finite truncation of the R axis. In this
+branch (15) gives
+Delta >= delta_R(sigma)+G_R+alpha D^+(sigma||T^2)
+                         + E_r(rho)/1000.
+The qubit equality condition makes delta_R(sigma)>0, since every
+table floor exceeds the cold Gibbs weight at its R_0, hence for
+all R>=R_0. In the first branch (16) directly retains
+(1-theta)J_r^gain. This proves the tabulated claim.
+
+For the analytic version, at R>=256 the ratio alpha(R)/alpha(r)
+is at most alpha(256)/alpha(4)<7/20. Indeed the log ratio is
+log(256)/log(4)=4 and B(t)=(t^2-1)/(t^2+t+1) has B(4)=5/7
+and B(256)<1. Thus theta>13/20, and the second branch of (16)
+has E_r(rho)<243/(2600R)<3/(32R). Under (4), m>=9/R^(4/3).
+With L<=1, the two ratios K_0,K_1 are at most
+(1+r^3) R^(4/3)/9 and (1+r^(-3)) R^(4/3)/9. Both of these
+upper bounds exceed 64 because R>=256.
+
+For k>=64, c(k)<=log k. To see this put u=sqrt k>=8.
+The inequality is equivalent to u^2-1>=2(2u-1)log u.
+The difference is positive at 8 since log 8<21/10, and its first
+derivative there is 16-4 log 8-4+1/4>0. Its second derivative
+2-4/u-2/u^2 is positive on [8,infinity). Now use monotonicity
+of c at the two upper bounds, and r^(3/2)+r^(-3/2)<=65/8, to
+obtain
+
+  eta <= alpha(R) [(4/3) log R + log((r^(3/2)+r^(-3/2))/9)]
+      <= 1 - [3/(4 log R)] log(72/65) < 1.
+
+The bracket is positive on the given odds, and
+alpha(R)<3/(4 log R). The strict cold qubit deficit again follows
+because (4) forces s above the cold Gibbs weight. This proves the
+analytic claim with (15). For the stated unrestricted occupation
+corollary, if (3q/4)^3>=s_0, every value of s falls in at least one
+of Theorems A and B. The replay checks the three table comparisons.
+For R>=4096 the floor in (4) is at most 21/(32R), and
+q>=7/(6 R^(1/3)) gives (3q/4)^3>21/(32R) by (7/8)^3>21/32.
+
+6. Joint estimate for s >= 23/1000 at every odds pair
+
+Use the square-root blocks and variables T,W,p of §4. Let v_c be
+the cold squared off-block norm of V used in Theory #221. Conjugating
+by the fermionic swap preserves that norm, since the swap transports
+the two physical cold projections to the corresponding projections
+in the other order. In warm-first order the entries of the cold
+off-block give
+
+  v_c = |A_01|^2+|B_01|^2+|C_01|^2+|C_10|^2
+      = |T_01|^2+|W_01|^2+|C_01|^2+|C_10|^2
+      <= |T_01|^2 + p/2.                                   (19)
+
+The equality uses the orthogonal two-by-two real coefficient
+matrix transforming (A,B) to (T,W), so it holds for complex
+entries. The inequality uses 2|W_01|^2<=Tr W^2 and
+|C_01|^2+|C_10|^2<=v. Thus the same warm energy that carries
+a positive term in (16) also bounds the error in the measured
+cold coherence.
+
+Set s_0=23/1000. Throughout this section s>=s_0 and q<=1/5.
+The ratio theta/(gamma_R R^2) is at least
+(9/26)/(9/64)=32/13, since theta>=1-alpha(16)/alpha(4)=9/26
+and gamma_R R^2<=9/64. If p>=23/2000, (13) and (16)
+immediately give (B), because
+(32/13)(23/2000)-27/1000>1/1000.
+
+Consider 0<=p<=23/2000. Put m_T=Tr T^2=1-p,
+d_T=(T^2)_00 and s_T=lambda_min(T^2). From (12),
+
+  s_T>=s_0-p,     s_T<=d_T<=q.
+
+The identity for the square root of a two-by-two PSD matrix,
+or interpolation on the two eigenvalues, gives
+
+  |T_01|^2 = (d_T-s_T)(m_T-d_T-s_T)
+                       /[m_T+2 sqrt(s_T(m_T-s_T))].
+
+For fixed m_T,s_T the fraction increases in d_T up to m_T/2,
+so we can replace d_T by q. For fixed q,m_T it decreases in s_T
+on 0<=s_T<=q since both numerator factors decrease and the
+denominator increases. At fixed q and retained eigenvalue S,
+it increases in m_T up to 1. Indeed with h=m_T-S the derivative
+of (h-q)/(h+S+2 sqrt(h S)) has numerator
+S+q+sqrt(h S)+q sqrt(S/h)>0. These replacements are allowed
+because q<=1/5<m_T/2 and 0<s_0-p<=s_T<=q.
+With S=s_0-p, (19) yields
+
+  v_c <= (q-S)(1-q-S)/(1+2 sqrt(S(1-S)))+p/2.             (20)
+
+Use the cold remainder F=Delta-C_r(P_c)-J_r^gain and the convex
+scalar bound from §4 of the audited proof of Theory #225,
+included in its merged Theorem 44.1 proof. For an occupation
+cell [l,u] inside (0,1/5], let b_l=1-l and
+d=max(0,1-q-v_c/q). The clipping at v_c=q(1-q) used in
+that proof is exactly the maximum with zero in d. The bound
+F/(gamma_R R^2)>=q V_(l,u)(d) uses
+
+  A_l(d) = [(1+d/l)(b_l^2+l d)]^(1/3),
+  V_(l,u)(d) = 17/16 -(1+(b_l/l)^(1/3)/16) A_l(d)
+    +(179/200) d^2 [1/(u+d/3)+2/(b_l-d/3)+l/(b_l^2+u d/3)].
+
+The function V_(l,u) is convex on [0,b_l] by the weighted
+geometric mean bound for A_l and the convexity of each
+d^2/(c+e d) for the stated denominators. The warm bound from
+the proof of (16), retaining the measured cold remainder
+instead of the uniform loss, gives
+
+  Delta-(1-theta) J_r^gain
+       >= gamma_R R^2 [q V_(l,u)(d)+(32/13)p].               (21)
+
+To check (21) use the 177 cold cells with l=i/1000, u=(i+1)/1000,
+i=23,...,199, and the 23 cells p in [p_-,p_+] with p_-=j/2000
+and p_+=(j+1)/2000, j=0,...,22. Write S_-=s_0-p_+>0.
+The right side of (20) increases with p and its first term
+decreases with S, as in the preceding monotonicity argument
+with m_T=1. Dividing by q and enclosing the positive factors
+over [l,u] gives
+
+  d >= max(0, 1-u -(1-S_-/u)(1-l-S_-)/(1+2 sqrt(S_-(1-S_-)))
+                       -p_+/(2l)).
+
+The replay rounds this endpoint down to d_-. The complementary
+upper endpoint is b_l. A supporting tangent of V_(l,u) evaluated
+at the two endpoints of [d_-,b_l] supplies a scalar floor Y for
+the whole depth interval. Then q V_(l,u)(d)>=(min(l Y,u Y)).
+The sum of this bound and (32/13)p_- strictly exceeds 1/1000
+in every one of the 4071 closed cells. The choice of tangent
+point affects the size of the floor. Validity of the floor
+uses only convexity and the two endpoint evaluations. Together
+with the case p>=23/2000, this proves (B) with the same signed
+warm gain as in #225.
+
+7. Faithful benchmark in the residual window
+
+At (r,R)=(2,16) use warm-first order. Set
+M=diag(1/25,1,2/25,2) and
+O=(1/37)[[35,-12],[12,35]]. Set U=W_0 (I tensor O), where W_0
+rotates the ordered 00,11 plane by cosine (1-t^2)/(1+t^2)
+and sine 2t/(1+t^2), t=1/2000, with the block
+[[cos,-sin],[sin,cos]], and fixes the two other basis vectors.
+The density is rho=U M^3 U*/Tr M^3. All eigenvalues are positive
+and distinct. The exact replay checks
+
+  1/10 < q < 11/100,     1/14 < w < 4/25,     s < (3q/4)^3,
+  1-lambda_max(rho) > 10^(-6),
+  76/10^8 < J_2^gain < 77/10^8,
+  157/10^5 < Delta(rho) < 158/10^5.
+
+The sum C_2(P_c)+J_2^gain is at most E_2(rho)<10^(-5), so the
+old signed-sum cap is satisfied. Both pinches fail the necessary
+condition [A,CC*]=0 for matched block eigenbases, where A and C
+are the respective upper diagonal and upper-right blocks of rho.
+The four full mixed traces are evaluated with the two actual sparse
+jumps in cold-first order. Flipping the second sign of the warm
+jump would raise its energy by more than 1/20 on this fixture.
+For the pinched warm energy, each two-by-two block is evaluated
+by spectral interpolation of the two powers on its two eigenvalues.
+
+Let B_221 be the cold part of the measured lower bound (42.1) of
+Theory #221, using the actual q and the actual squared block norm
+of sqrt(rho). The replay verifies B_221+E_2(rho)<-17/10^5.
+This upper bounds B_221+C_2(P_c)+J_2^gain, so the full signed
+measured test is negative even though (3) gives a strict physical
+deficit. The strict signs persist under sufficiently small changes
+in the density and odds with the odds still in the stated bracket.
+
+8. Reproducibility and sources
+
+Run python3 -I -B replay.py. The table, joint bound and benchmark use
+Fraction arithmetic rounded outwards to a dyadic lattice of spacing
+2^(-56). Square roots use integer square-root bounds and cube roots
+use rational bisection. Logs use binary rescaling to [1,2], then the
+first 20 terms of the positive series for 2 atanh(z), where
+z=(x-1)/(x+1), with upper tail 2 z^41/[41(1-z^2)]. All matrix data
+in the benchmark apart from roots and logs are rational. The replay
+checks the constants and interval inequalities. The proof supplies
+the operator bounds and the continuous parameter coverage.
+
+The original source is Wu, arXiv:2610.33686v1, Theorem 3.1 and
+(2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55). The local cached
+HTML inspected for the original statement has SHA-256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+https://arxiv.org/html/2610.33686v1#S3.E54
+
+Read the prior proof and independent audit in
+../wu-cold-small-occupation-20261202, and the merged manuscript
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md at the exact
+revisions for #221 (92f31b66f66141a5270ad09ee79ee00036f11835,
+Theorems 42.1–42.2), #223 (9309155a3be46973bb0d06b6e1dd4d12055738a9,
+Theorem 43.1), and #225 (7ac7e1e0568c53fb87f3df097996a2257e5d272e,
+Theorems 44.1–44.2 and Corollary 44.3). Theorem 44.1 supplies (16)
+and the two field bounds, and Theorem 42.1 is evaluated in §7.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+https://github.com/the-omega-institute/trureturing-source-theories/pull/223
+https://github.com/the-omega-institute/trureturing-source-theories/pull/225
+
+Read the native WuCubicConditionalTensorization, WuCubicMatchedOccupation,
+WuCubicDirectedOccupationCap, WuColdPinchingLocalization and
+WuCubicOccupationEntropyObstruction. The conditional block energy
+and compressed trace arguments were compared with the native
+conditional tensorization identity and Theory #194 §39.1.
+The square-root scalar comparison used in (13) appears in the
+tracial spectator argument in §18 following (18.2) of
+WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md. Here we use its
+warm Gibbs-weighted commutator with both physical modes present.
+The same manuscript gives the cold qubit strict equality condition
+(Lemma 35.3) and the benchmark fixed cold Gibbs marginal result
+(Theorem 37.1). The complementary choices in §§3–4 are to pinch the
+eigenbasis of the reduced density or use the product reference
+built from T^2 with two different column weights. No independence
+assumptions on the complex matrix entries are used.

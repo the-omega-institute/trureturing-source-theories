@@ -1,0 +1,9 @@
+### 45.5. Remaining sector and verification
+
+Corollary 45.4 extends the strict occupation range below the $91/500$ edge of Theorem 44.1 at the stated larger odds. Within the occupation window of Corollary 44.3, a negative state must also satisfy $\max\{1/(8R^3),(3q/4)^3\}<s<23/1000$ and lie strictly below each applicable floor of Theorem 45.3. The sign on the resulting intermediate sector remains open. The companion replay uses outward rational intervals for the joint cells, the warm-odds cells and the faithful state. [Proof](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py) · [Independent audit](../../wu-interior-remaining-20261202/audit.txt)
+
+[wu45-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu45-202]: https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+[wu45-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+[wu45-225]: https://github.com/the-omega-institute/trureturing-source-theories/pull/225
+

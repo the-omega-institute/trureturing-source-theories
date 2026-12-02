@@ -1,0 +1,6 @@
+**Theorem 45.2 (Uniform signed bound above a cold marginal floor).** Suppose $2\le r\le4$, $16\le R<\infty$ and $0\le q\le1/5$. For every complex trace-one PSD two-mode CAR state with $s\ge23/1000$,
+
+$$
+\Delta>(1-\theta)J_r^{\rm gain}+\gamma_R R^2/1000.
+$$
+

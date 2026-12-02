@@ -1,0 +1,14 @@
+**Proposition 45.5 (Positive deficit with a negative measured certificate).** At $(r,R)=(2,16)$ in warm-first order, set $M=\operatorname{diag}(1/25,1,2/25,2)$ and $O=\frac1{37}\left(\begin{smallmatrix}35&-12\\12&35\end{smallmatrix}\right)$. Let $U=W_0(I\otimes O)$, where $W_0$ fixes $01,10$ and rotates the ordered $00,11$ plane by $\left(\begin{smallmatrix}c&-h\\h&c\end{smallmatrix}\right)$, where $c=(1-t^2)/(1+t^2)$ and $h=2t/(1+t^2)$ for $t=1/2000$. The faithful state $\rho=UM^3U^\ast/\operatorname{Tr}M^3$ satisfies
+
+$$
+1/10<q<11/100,\qquad 1/14<w<4/25,\qquad
+0<s<(3q/4)^3,\qquad 1-\lambda_{\max}(\rho)>10^{-6},
+$$
+
+$$
+76/10^8<J_2^{\rm gain}<77/10^8,\qquad
+157/10^5<\Delta<158/10^5 .
+$$
+
+It satisfies the signed-sum cap of Corollary 44.3. Its full measured lower bound (42.1), including the actual conditional warm deficit and the physical warm gain, is below $-17/10^5$.
+
