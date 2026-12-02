@@ -1,0 +1,27 @@
+**lemma 130.1 (Uniform sufficient condition with both margins).** Fix $q,m,r$. Suppose diagonal normalized positive rows satisfy (129.3) through $r$, $S(A)<d$, and, for one $\kappa>0$,
+
+$$
+|w_l(0)-\pi_l|\le(d-\kappa)\pi_l\quad\text{for every }l.
+\tag{130.3}
+$$
+
+The same decoder then has maximum error $d+O(h^{2r+2})$ uniformly over $[m,m+h]$.
+
+Proof. Cancel its signed jets in (130.1)–(130.2) and the corresponding target expansion. The residual $z(x)-tp_{m+x}$ has squared weighted norm $O(x^{2r+2})$. Since $p_{m+x}(l)\ge e^{-h}\pi_l$, it also has this bound with denominator $p_{m+x}(l)$. The square-root excess is at most its squared norm divided by $2d$.
+
+To justify that branch, fix $A_0>2r+2$, put $\tau=h^{2A_0}$ and $K=\lceil\log(1/h)\rceil$. Under both input means the tail $k>K$ is $o(h^D)$ for every fixed $D$, by the Poisson Chernoff bound. On $k\le K$ the input likelihood is $1+O(hK)$ uniformly in $x$. Positivity and the trace cap therefore give, when $\pi_l\ge\tau$,
+
+$$
+\frac{|w_l(x)-w_l(0)|}{\pi_l}
+\le O(hK)+\frac{o(h^D)}{\tau}.
+\tag{130.4}
+$$
+
+Those retained $l$ are $O(\log(1/h))$, so $p_{m+x}(l)/\pi_l=1+O(h\log(1/h))$ there. The uniform margin (130.3) forces $|p-w|<dp$ for all these blocks at small $h$.
+
+For small $\tau$, the omitted set $\{l:\pi_l<\tau\}$ is a single upper tail and has total base mass $O(\tau)$, because successive Poisson ratios eventually are at most $1/2$. Splitting input counts at $K$ bounds its entire recovered trace mass by $O(\tau)+o(h^D)$. Splitting the target counts at $K$ gives the same target-mass bound. The actual error on that whole set is at most the sum of these two masses, hence $o(h^{2r+2})$. No square-root-branch assertion on the omitted tail is required.
+
+Finally, Poisson coupling gives $\|p_{s+x}-p_s\|_1\le2x$. Contractivity for the changed source input and the changed source target increases its error by at most $4h$. Thus its strict margin persists. This proves the full three-label bound.
+
+Strict margins cannot be inferred just from base equality and signed jets. The independent continuum audit, §7, gives a normalized channel at $q=4/5,m=20$ with strict source slack and exact first jet, but a saturated count-zero trace cap. Its trace escape has derivative $e^{-20}(1+d-t)>0$ and produces a linear error for that fixed channel. This does not bound the optimal $\Delta$ from below; it explains why (130.3) must be checked in the transfer of a chosen channel.
+

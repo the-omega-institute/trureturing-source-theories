@@ -4608,3 +4608,9 @@ The pinned predecessor is *Ordinary Petz recovery under marginal-preserving nois
 This is a mathematical source publication. Lean formalization and freezing remain outstanding. Exact finite-$N$ physical floor attainment, the optimal ternary value above $d$, a simulator uniform over unknown $\lambda,\nu$, and a simultaneous physical unbounded-$\nu$ limit are not established. The unrestricted ordinary finite-loss assertion $C(2)=6$ remains open. No endpoint-rate assertions are included in this append.
 
 ## 追加锚（本行以下为增补区）
+
+## 126. Continuation II: continuous unknown support with the full spin record
+
+The linked [Continuation II, §§127–139](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md#127-scope-and-fixed-parameter-conventions) develops the continuous unknown-support problem for the same physical ternary ordinary Petz family. It proves exact even-order variational coefficients on strictly feasible signed-jet faces, an all-decoder large-output-count Chebyshev obstruction, fixed-$q$ growing-base power indices of order $\sqrt m$, and explicit sharp quadratic, quartic and sextic examples. The actual source component, interchanged faithful references, full spin record and additive finite-copy comparison are retained. This navigation append does not revise §§38–125 or settle the unrestricted $C(2)=6$ conjecture.
+
+## 追加锚（本行以下为增补区）

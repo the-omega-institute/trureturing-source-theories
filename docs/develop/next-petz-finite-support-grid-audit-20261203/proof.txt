@@ -1,0 +1,744 @@
+INDEPENDENT AUDIT: FINITELY MANY NEARBY PETZ SUPPORT MEANS
+3 December 2026
+
+VERDICT
+
+ACCEPT the submitted fixed-parameter theorem. For every fixed integer
+r>=2, fixed distinct offsets 0=c_0<...<c_(r-1)<=1, fixed
+q in (q_all,1), and sufficiently large FIXED base m, its full-spin
+three-label minimax excess is
+
+  M_q({m+c_j h})-d = exp[-Theta(log(1/h)/h)], h->0+,
+  d=sqrt(1-q^4).
+
+The threshold for m depends on r. The small-h threshold and the
+exponential constants depend on the parameters and offsets. This is
+not a uniform assertion for r->infinity, moving offsets, or m->infinity.
+The physical assertion also requires its additive O(1/N) comparison
+and the stated moving-h condition. The actual two ordinary references
+are flag-swapped; they are not replaced by freely chosen target states.
+
+Sections 2--8 give a complete independent check of the finite-grid
+claim. Section 9 gives exact growth constraints for the submitted
+preparation method. Section 10 gives a separate obstruction valid for
+ALL decoders: at every fixed m, a sufficiently large but finite grid
+has a polynomial lower bound. Thus an arbitrarily dense-grid extension
+at the same fixed base cannot inherit this superpolynomial theorem.
+No continuum decoder or sharp continuum rate is asserted.
+
+All norms are FULL trace norms. This is an analytic proof, not a Lean
+compilation or an official formal-verification receipt.
+
+
+0. INPUT, ATTRIBUTION, AND READ-ONLY REPOSITORY BOUNDARY
+
+Audited submission:
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+ next-petz-high-support-lower-order-20261203/finite-support-grid-excess.txt
+ SHA256 2aa7597908b2ad157438fc0fc52b10bce5c6d1843d054a7a7c955ce041a3b9a7
+
+Independently audited two-support comparison:
+ ../next-petz-superpolynomial-two-support-audit-20261203/proof.txt
+ SHA256 1cb689999d1ace5bfb338e1da6e8969e78c9c248fdce2c25ff15a0ed9168790e
+
+Also read the original high-support two-support proof and the independent
+positive-support tail audit, including their actual finite-copy maps.
+The grid construction is due to the submitted file; the two-support
+lower-bound mechanism and physical comparison are the audited prior
+theory. They are checked below rather than inferred from an acceptance
+label. The finite-jet obstruction in Section 10 is derived in this audit.
+
+The main trureturing checkout was used read-only, with source inspection
+through exactly a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388. No checkout
+switch or synchronization was performed. The mathematical source opened
+at that pin was D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean.
+Its definitions partialTracePetz and petzBlocks and theorem
+partialTracePetz_joint give the ordinary positive-reference block
+identity. They do not certify the new minimax claims. Read-only git
+source reads used GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0.
+The current checkout HEAD was not used as a substitute mathematical pin.
+
+
+1. EXPERIMENT, BASE MARGIN, AND THE PRECISE LARGE-m CONDITION
+
+Put
+ a=-log q, t=q^2, u=(1+t)/2, v=(1-t)/2, d=sqrt(1-t^2), eta=q/u.
+For orthonormal E,F,O use the pure vectors
+ P=sqrt(eta)E+sqrt(1-eta)F,
+ Q_+=sqrt(u)E+sqrt(v)O, Q_-=sqrt(u)E-sqrt(v)O.
+A vector in an operator expression denotes its rank-one projector.
+Let p_s(l)=exp(-s)s^l/l!. At each possible support s, the inputs and
+targets are respectively
+
+ p_s       -> p_s tensor P,
+ p_(s+a)   -> p_s tensor Q_+,
+ p_(s+a)   -> p_s tensor Q_-.
+
+The output count is observed spin data and is part of the target.
+A preparation is A_(k,l)>=0 with sum_l Tr A_(k,l)=1 for every k>=0.
+One preparation must serve every possible support and all three labels.
+Since the recovered inputs coincide and ||Q_+-Q_-||_1=2d, every
+decoder has largest error at least d. Write its minimax excess as Delta.
+
+The E,F block and the O block give
+ f_q(u)=||uE+vO-P||_1=v+sqrt((1+u)^2-4q).
+The determinant of the E,F block is -u(1-eta), and its trace is -v;
+this verifies the square root and the full-norm convention. Let
+ sigma=d-f_q(u)>0.
+The condition sigma>0 is exactly q>q_all. Equivalently the threshold is
+the unique crossing in (0,1) of
+ q^2+3-4/(1+q)=sqrt(1-q^4).
+The left side increases strictly and the right side decreases strictly.
+The endpoints q=q_all and q=1 are not included.
+
+Set n=r-1, mu=m+a, B=m/mu, b_i=B i/n, and w_i=t L_i(1),
+where L_i are the Lagrange polynomials for b_0,...,b_n. Then
+
+ sum_i w_i b_i^s=t, 0<=s<=n.                              (1)
+
+Define V=sum_i |w_i|. The exact sufficient base requirements are
+
+ m>=4a^2/sigma^2,             V<1.                        (2)
+
+For each fixed r, V->t<1 as m->infinity, so these requirements hold
+for every sufficiently large fixed m. Section 9 makes the r-dependence
+precise. Define epsilon=(1-V)/(2r)>0 and
+ w_E,i=max(w_i,0)+epsilon,
+ w_O,i=max(-w_i,0)+epsilon.
+Their totals are u,v, their differences are w_i, and every entry is
+at least epsilon. In particular their combined total is one.
+
+
+2. THE BASE IS A PHYSICAL PREPARATION ON EVERY INPUT COUNT
+
+Let K_b(k,l) be the probability that Bin(k,b)+Poi(m-b mu)=l.
+For 0<=b<=B the added mean is nonnegative, including zero at B.
+Each K_b is a stochastic kernel on all k>=0, and K_0(k,l)=p_m(l).
+Poisson thinning and addition give, exactly,
+
+ K_b p_(mu+x)=p_(m+b x),
+ K_b p_(m+x)=p_(m-ba+b x).                                (3)
+
+The base preparation is
+ A^0_(k,l)=sum_i K_(b_i)(k,l)(w_E,i E+w_O,i O).
+Both its diagonal entries are >=epsilon sum_i K_(b_i)(k,l).
+Its trace kernel is sum_i lambda_i K_(b_i), where
+lambda_i=w_E,i+w_O,i>=0 and sum lambda_i=1. Its rows have trace one.
+
+Under a recovered input p_(mu+x), its trace and E-minus-O imbalance are
+ w_l(x)=sum_i lambda_i p_(m+b_i x)(l),
+ z^0_l(x)=sum_i w_i p_(m+b_i x)(l).
+At x=0 it is exactly p_m tensor(uE+vO), and both recovered errors
+are d. Under source p_m, each positive component has mean m-b_i a.
+The Poisson affinity identity and Cauchy--Schwarz imply
+
+ ||p_alpha-p_beta||_1 <=2|sqrt(alpha)-sqrt(beta)|.
+
+Because m-b_i a>=m-Ba=m^2/(m+a), the source output differs from
+p_m tensor(uE+vO) in norm by at most
+
+ 2(sqrt(m)-m/sqrt(m+a)) <= a/sqrt(m).
+
+The last inequality follows from (1+x)^(-1/2)>=1-x/2. By (2),
+the base source error at m is <=d-sigma/2. This uses the actual
+source vector P, including its F component.
+
+
+3. UNIFORM MATRIX INVERSION FOR L_0<=l<=floor(kappa/h)
+
+Write
+ F_l(x)=p_(m+x)(l)/p_m(l)=e^(-x)(1+x/m)^l,
+ R_j(l,h)=t F_l(c_j h)-sum_i w_i F_l(b_i c_j h).
+By (1), the Taylor terms of degrees 0,...,n cancel.
+
+Here is a uniform estimate, not an appeal to fixed-l Taylor notation.
+For integer l>=0 and x>=0,
+
+ |F_l^(r)(x)| <= F_l(x)(1+l/m)^r,
+ F_l(x)<=exp(hl/m), 0<=x<=h.                              (4)
+
+Indeed differentiate e^(-x)(1+x/m)^l r times. Each falling factorial
+(l)_s is nonnegative and <=l^s; it is zero for s>l. Taking absolute
+values of the Leibniz sum proves (4), also when l<r.
+
+Let f_s(l)=[x^s]F_l(x). Explicitly,
+
+ f_s(l)=sum_(j=0)^s (-1)^(s-j)(l)_j/[j!(s-j)!m^j].         (5)
+
+For each s<=n this is a polynomial in l of degree s with positive
+leading coefficient 1/(m^s s!). Choose an integer L_0>=1 and
+constants beta_s>0 such that
+
+ |f_s(l)|>=beta_s l^s, l>=L_0, 0<=s<=n.                  (6)
+
+This can be made completely explicit: take beta_0=1 and, for s>0,
+beta_s=1/(2m^s s!), and choose L_0 large enough that the sum of the
+absolute lower coefficients in (5), divided by l, is at most half
+its leading coefficient. Finitely many polynomials are involved.
+Zeros of low-order derivatives at moderate counts are thereby excluded
+only from this high-count part, not from the decoder.
+
+Use the induced infinity norm and the fixed invertible matrices
+ C_(j,s)=c_j^s,      W_(s,i)=b_i^s, 0<=i,j,s<=n.
+Put
+ A=||W^(-1)|| ||C^(-1)|| max_s beta_s^(-1),
+ T=exp(1/m)(1+1/m)^r/r!, M=rT, R=(t+V)T, G=2AR.
+
+For y=hl<=1 and l>=L_0, the first r Taylor terms of
+ A_l(h)_(j,i)=F_l(b_i c_j h)
+form the matrix
+
+ A_l^0(h)=C diag(f_s(l)h^s) W.
+
+It follows from (6), including s=0, that
+ ||(A_l^0)^(-1)||<=A y^(-n).
+Taylor's remainder (4) gives
+
+ ||A_l-A_l^0||<=M y^r,       ||R(l,h)||_infinity<=R y^r.
+
+Choose
+
+ 0<kappa<=min{1, 1/(2AM), epsilon/G, md/2}.               (7)
+
+Then for EVERY integer l with L_0<=l<=floor(kappa/h),
+ ||(A_l^0)^(-1)(A_l-A_l^0)||<=AM hl<=1/2.
+The Neumann inverse therefore exists and satisfies
+
+ ||A_l^(-1)||<=2A(hl)^(-n),
+ gamma(l,h)=A_l^(-1)R(l,h),
+ max_i |gamma_i(l,h)|<=G hl<=epsilon.                    (8)
+
+All constants here are independent of l and h in the stated range.
+There is no exchange of a fixed-count limit with the moving cutoff.
+The row j=0 is exactly the row of ones and R_0=0, so
+sum_i gamma_i=0, not merely an asymptotic equality.
+
+
+4. LOW COUNTS, INCLUDING EVERY DERIVATIVE ZERO
+
+For each 0<=l<L_0, solve
+
+ sum_(i=0)^n p_(mu+c_j h)(i) alpha_i(l,h)=R_j(l,h).         (9)
+
+This Poisson interpolation matrix is invertible for every h>0.
+To verify its quantitative bound, let
+ T_mu(s,i)=binom(i,s)mu^(i-s) for s<=i, and zero otherwise.
+Its exact factorization is
+
+ diag(e^(-mu-c_j h)) C diag(h^s) T_mu diag(1/i!).
+
+The translation matrix T_mu is unit upper triangular and invertible.
+For 0<h<=1 its inverse norm is bounded by
+
+ A_low h^(-n),
+ A_low=n! ||T_mu^(-1)|| ||C^(-1)|| exp(mu+1).
+
+For l<L_0, (4) and the moment cancellation give
+ ||R(l,h)||<=R_low h^r,
+ R_low=(t+V)exp(L_0/m)(1+L_0/m)^r/r!.
+Thus, with D=A_low R_low,
+
+ max_i |alpha_i(l,h)|<=D h, uniformly over l<L_0.         (10)
+
+In particular the method does not divide by f_s(l) in these blocks.
+Counts near m, where a derivative can vanish, are fully covered.
+The constants in (10) can be large; the submission asserts sufficiently
+small h, not a parameter-independent practical threshold.
+
+
+5. ASSEMBLY, ALL-k POSITIVITY, AND TRACE PRESERVATION
+
+Let L=floor(kappa/h)>=L_0. Set
+
+ H_(k,l)=p_m(l)sum_(i=0)^n alpha_i(l,h)1_(k=i), l<L_0;
+ H_(k,l)=sum_i gamma_i(l,h)K_(b_i)(k,l), L_0<=l<=L;
+ H_(k,l)=0, l>L.
+
+Define the corrected preparation
+
+ A^h_(k,l)=A^0_(k,l)+(H_(k,l)/2)(E-O).                    (11)
+
+For high corrected blocks, (11) has coefficients
+w_E,i+gamma_i/2 and w_O,i-gamma_i/2 at K_(b_i). By (8) each
+is >=epsilon/2. This holds for every input k, even when some
+K_(b_i)(k,l) vanish, as happens at the endpoint b=B for k<l.
+There is no division by a kernel entry.
+
+For low blocks, at most one indicator 1_(k=i) is nonzero.
+Equation (10) implies |H_(k,l)|<=D h p_m(l). The base E and O
+entries each contain at least epsilon K_0=epsilon p_m(l).
+Take h<=epsilon/D. Their changes have magnitude <=epsilon p_m(l)/2.
+Thus the low blocks too remain positive uniformly for every k>=0,
+including all k outside {0,...,n}, where this correction is zero.
+Tail blocks are the positive base preparation.
+
+Every correction has trace zero. Consequently
+sum_l Tr A^h_(k,l)=1 for all k. Positivity and this normalization
+make the countable output sums converge in trace norm. Equation (11)
+defines a CPTP count preparation; it does not ask a device to sample
+a signed distribution. This checks the all-input physical requirement.
+
+At recovered input p_(mu+c_j h), equations (8) and (9) imply
+
+ E H_(K,l)=p_m(l) R_j(l,h), l<=L.
+
+The factor 1/2 in (11) changes the signed imbalance by E H, because
+Tr[(E-O)^2]=2. Therefore its output obeys exactly
+
+ z_l(c_j h)=t p_(m+c_j h)(l), l<=L,                       (12)
+ w_l(c_j h)=sum_i lambda_i p_(m+b_i c_j h)(l), every l.    (13)
+
+At c_0=0, the matching also holds on the unmodified tail. Hence the
+recovered error at m is exactly d on the entire output space.
+
+
+6. THE TRACE-NORM BRANCH AND ALL SOURCE ERRORS
+
+For a diagonal positive E,O block of trace w and imbalance z, direct
+diagonalization of pQ_+/- minus that block gives
+
+ ||pQ_+/- -W||_1
+   =max{|p-w|, sqrt(d^2 p^2+(tp-z)^2)}.                  (14)
+
+For 0<=x<=h and any b in [0,1],
+
+ exp(-hl/m)<=p_(m+bx)(l)/p_(m+x)(l)<=exp(h).              (15)
+
+The upper bound drops the decreasing power ratio. The lower bound
+uses log(1+x/m)-log(1+bx/m)<=x/m. The same bounds hold for the
+convex trace mixture (13). By (7) and h<=log(1+d/2), every l<=L has
+
+ 1-d/2 <= exp(-kappa/m) <= w_l/p_(m+x)(l) <=1+d/2.
+
+Thus |p-w_l|<=dp/2. Together with (12), (14) contributes exactly dp
+in each corrected recovered block, at every possible support.
+Matching the signed imbalance alone would not have justified this.
+
+Let T_h=Pr[Poi(m+h)>L]. On the remaining blocks the norm is at most
+p+w. Every trace component has mean <=m+h, so all recovered errors
+are bounded by
+
+ d+2T_h.                                                 (16)
+
+This includes the entire count tail; nothing is postselected away.
+
+For a source input p_m, the full norm of the output correction is
+bounded by E sum_l |H_(K,l)|, since ||(E-O)/2||_1=1. Its low part
+is <=D h. Using (8) before taking hl<=kappa, its high part is
+
+ <=G h sum_i sum_l l (K_(b_i)p_m)(l) <=G h r(m+1).
+
+Let S=D+G r(m+1). The error at the base source is <=d-sigma/2+S h.
+For the SAME channel D_h and any 0<=x<=h, Poisson coupling gives
+||p_(m+x)-p_m||_1<=2x. Contractivity on the input and variation of
+the source target add at most 4h. Thus every source support in
+the whole window, in particular all grid points, has error
+
+ <=d-sigma/2+(S+4)h <=d-sigma/4                          (17)
+
+when h<=sigma/[4(S+4)]. No source label is discarded and no hidden
+label-dependent decoder is used.
+
+An explicit sufficient small-h recipe for the proof is (7) and
+
+ 0<h<=min{1, kappa/(L_0+1), epsilon/D,
+           log(1+d/2), sigma/[4(S+4)]}.                  (18)
+
+These formulas also give a quantitative admissibility test if finite
+r,m or offsets are changed. They do not license ignoring their
+parameter dependence in a joint asymptotic limit.
+
+For fixed parameters, Chernoff at the real threshold kappa/h gives
+
+ Delta(h)<=2T_h
+ <=2 exp[-(kappa/h)log(kappa/[e(m+1)h])]                  (19)
+
+for sufficiently small h. Indeed integer counts exceeding L are exactly
+those exceeding kappa/h. Formula (19) proves the asserted upper scale.
+
+
+7. ENDPOINT LOWER BOUND FOR ALL DECODERS
+
+For completeness, the independently audited two-support lower bound
+has the following all-channel proof. Let H=c_n h>0 be the actual
+endpoint separation and write s_0=m, s_1=m+H, p_i=p_(s_i).
+Dephase the output count; targets are fixed and errors contract.
+For recovered input p_(s_i+a) let W_(i,l) be its arbitrary positive
+output block, with w_i(l)=Tr W_(i,l), z_i(l)=Tr ZW_(i,l), Z=E-O.
+Let X=|E><O|+|O><E|, extended by zero on F and any complement.
+Suppose all recovered errors are <=d+delta.
+
+Triangle inequality on the other blocks and the absolute trace on
+block l imply
+
+ w_i(l)<=(1+d)p_i(l)+delta.                               (20)
+
+For a sharper bound, use the dual tests X on other blocks,
+(X+sZ)/sqrt(1+s^2) on block l for target_+-W_i, and
+(X-sZ)/sqrt(1+s^2) for W_i-target_-. These are contractions.
+Half their summed pairing is
+
+ d(1-p)+(dp+s(tp-z))/sqrt(1+s^2).
+
+Optimizing over real s gives
+
+ delta>=sqrt(d^2 p_i(l)^2+(t p_i(l)-z_i(l))^2)-dp_i(l).   (21)
+
+Set k_0=sqrt(d^2+t^2/4)-d>0. Positivity gives z_i<=w_i, so
+delta<k_0 p_i(l) implies w_i(l)>t p_i(l)/2.
+
+The probability g_l(k) of output count l given input k lies in [0,1].
+The exact input likelihood ratio is e^(-H)((mu+H)/mu)^k. For any
+integer K, with B_K=e^(-H)((mu+H)/mu)^K,
+
+ w_1(l)<=B_K w_0(l)+Pr[Poi(mu+H)>K].                     (22)
+
+Choose gamma=1+a/(2m)>1 and c_1=a/(4m mu). For all small H,
+
+ log(1+H/m)-gamma log(1+H/mu)>=c_1 H.
+
+Fix D_0 so c_1 D_0>=log(8(1+d)/t), and put
+l=ceil(D_0/H), K=floor(gamma l). Then
+
+ B_K(1+d)p_0(l)<=t p_1(l)/8.
+
+Uniformly for small H, the input tail in (22) is o(p_1(l)):
+its logarithm is <=-gamma l log l+O(l), whereas
+log p_1(l)=-l log l+O(l). Hence that tail is <=t p_1(l)/8
+eventually. Combining with (20) yields
+w_1(l)<=t p_1(l)/4+B_K delta. Equation (21) now forces
+
+ delta>=min{k_0,t/(4B_K)}p_1(l).                          (23)
+
+Here B_K is uniformly bounded, since log B_K<=H gamma l/mu.
+Also l!<=l^l yields
+p_1(l)>=exp[-(m+1)-l log(l/m)]. Consequently (23), uniformly
+over ALL decoders, implies
+
+ Delta_grid(h)>=Delta_pair(H)
+   >=exp[-C log(1/H)/H].                                (24)
+
+No compactness, minimizer, diagonal-output assumption, or mixture
+restriction is used in this lower bound. Since c_n>0 is fixed,
+log(1/H)/H is Theta(log(1/h)/h). Equations (19) and (24)
+prove the claimed strictly positive minimax order.
+
+
+8. ACTUAL SWAPPED REFERENCES AND FINITE-COPY TRANSFER
+
+The original physical source has two flag blocks (I+bX)/4. The first
+reference has blocks (I+alpha Z)/4,(I-alpha Z)/4; the second reference
+interchanges those actual blocks. Both retained references are I/2.
+The pinned ordinary Petz block identity therefore gives, literally,
+
+ 2 sqrt(sigma_j)(T rho)sqrt(sigma_j)
+       =(I+c bX +/- alpha Z)/4, c=sqrt(1-alpha^2).
+
+Controlled conjugation I,X on the flags changes the source and the
+two recoveries into the Bloch vectors
+(b,0,0),(cb,0,alpha),(cb,0,-alpha), with a common independent fair flag.
+The source has uniform Z diagonals. Its averaged reference log trace
+is -log 4+log c, whereas the retained reference is I/2. Cancelling
+the source entropy gives actual original relative-entropy loss
+-log c for BOTH physical references, independently of b.
+
+Use precisely lambda=2a and the faithful family
+
+ c_N=exp(-lambda/N), alpha_N=sqrt(1-c_N^2),
+ b_N(s)=1-2s/N-1/N^2.
+
+For all sufficiently large N, the states and both references are
+faithful and the original loss is exactly lambda/N at every support.
+The same q=exp(-lambda/2) is used throughout.
+
+Here is why the audited uniform O(1/N) comparison applies to this grid.
+All estimates are uniform for s in the fixed compact interval [m,m+1].
+
+(a) The recovered length r_N satisfies
+r_N-b_N=(1-c_N^2)(1-b_N^2)/(r_N+b_N)=O(N^-2).
+Replacing it by b_N on N copies costs O(1/N). The angle differs from
+the common angle with sine alpha_N and cosine c_N by O(N^-3/2).
+For equal-length qubits with angular difference theta, squared fidelity
+is 1-b_N^2 sin^2(theta/2). Tensorization makes this replacement cost
+at most 2sqrt(N)b_N|sin(theta/2)|=O(1/N).
+
+(b) In the fixed Schur basis retain L=N/2-J. Conditional distance D
+below highest weight has truncated geometric ratio
+(1-b_N)/(1+b_N)=O(1/N). Highest-weight replacement costs O(1/N).
+The joint spin/magnetic count obeys K=L+D with
+K~Bin(N,(1-b_N)/2), E L<=s+1/(2N). Coupling and the
+binomial--Poisson bound give ||law(L)-p_s||_1=O(1/N).
+
+(c) In good blocks L<=N/4, the squared source/recovery overlap and
+recovery/recovery overlap are
+((1+c_N)/2)^(N-2L) and c_N^(N-2L), within O((L+1)/N) of q,t.
+Their canonical qutrit coordinates are uniformly regular there.
+In particular the residual-source component is separated from zero
+because (1+e^(-z))/2-e^(-z/2)=(1-e^(-z/2))^2/2>0 for
+z in [lambda/2,lambda]. Averaging uses E L=O(1); bad spin blocks
+cost O(1/N) by Markov. This proves both joint-state comparisons.
+
+(d) Forward, remove fair flags, perform the fixed Schur transform,
+record L, discard multiplicity and compress by the canonical qutrit
+isometry. Reverse, READ the supplied count L, embed into its spin
+block, restore maximally mixed multiplicity, invert Schur, restore
+fair flags and undo the controlled conjugation. Exceptional counts
+have a fixed fallback. These maps depend on N,q,L, not on s or label.
+They retain the full spin record. The retained input states commute
+in the same X basis; their count laws have means s+O(1/N) and
+s+a+O(1/N). Counting and the reverse uniform-string preparation give
+the corresponding O(1/N) input comparisons, also parameter independent.
+
+Compose the physical retained count map, (11), and the reverse FULL
+joint map. In the opposite direction compose the reverse input map,
+an arbitrary physical decoder, and the forward joint map. Contractivity
+in both directions proves
+
+ |M_(N,q)(grid_h)-M_q(grid_h)|<=C_phys/N.                 (25)
+
+The constant is uniform over h in a fixed small window and all decoders.
+There is no factor involving an inverse interpolation matrix or a
+derivative of D_h: D_h itself is CPTP. The parameter-interval comparison
+also does not multiply its constant by the number of grid points.
+However the accepted limit theorem still has fixed r,m and offsets.
+
+For fixed h, (25) transfers the limiting value as N->infinity.
+For h=h_N->0, it always gives the upper d+2T_h+C_phys/N.
+To transfer a positive physical excess above the LIMITING d and its
+two-sided scale, it suffices that
+
+ h_N log N/log log N -> infinity.                       (26)
+
+This implies log(1/h_N)/h_N=o(log N), so 1/N is negligible
+relative to every fixed exp[-C log(1/h_N)/h_N], in particular (24).
+Subtracting C_phys/N from the lower bound and adding it to the upper
+preserves their orders. No such positive-excess assertion follows
+from (25) alone on smaller h_N scales. No unanalysed finite-N floor
+is substituted for d.
+
+
+9. GRID GROWTH, BASE GROWTH, AND SMALL GAPS
+
+The submitted equally spaced nodes admit an exact, useful obstruction.
+Put delta=n a/m. For j=1,...,n their extrapolation weights satisfy
+
+ |L_n(1)|=P_n(delta)=product_(k=1)^n(1+delta/k),
+ |L_(n-j)(1)|=P_n(delta) delta binom(n,j)/(delta+j).
+
+Hence
+
+ V=t P_n(delta)[1+delta sum_(j=1)^n binom(n,j)/(delta+j)]. (27)
+
+This is an exact joint r,m feasibility condition: this construction
+has strict common preparation slack if and only if V<1. Each factor
+in the bracket/product increases strictly in delta. Therefore there
+is a unique threshold m_eq(q,r), given by equality in (27), and
+the submitted baseline has the required strict slack exactly for
+m>m_eq. Source condition
+(2) is still required separately.
+
+For fixed q and n->infinity, this threshold satisfies
+
+ m_eq(q,n+1) ~ [2ta/(1-t)] 2^n.                          (28)
+
+Here is a proof, not a heuristic conditioning argument. From (27),
+V/t>=1+delta(2^n-1)/(delta+n). At the threshold this forces
+delta=O(n 2^(-n)). Thus P_n(delta)=1+o(1). The binomial identity
+sum_(j>=1)binom(n,j)/j=(1+o(1))2^(n+1)/n follows by concentration
+of Bin(n,1/2); deleting the exponentially small tails also proves it
+uniformly with j replaced by delta+j in this range. Equality V=1
+then gives delta 2^(n+1)/n ->(1-t)/t, which is (28).
+In particular r much larger than log_2(m/a) cannot use this baseline,
+regardless of how small h is. Close-to-threshold slack also shrinks
+kappa in (7). A positive V<1 is not a uniform positive margin.
+
+Optimal node placement improves this preparation constraint, but does
+not eliminate it. For ANY signed node measure nu on [0,B] satisfying
+the moments (1) through degree n, test against
+C_n(b)=T_n(2b/B-1), bounded by one on [0,B]. Then
+
+ ||nu||_TV >= t T_n(1+2a/m).                             (29)
+
+Equality is attained by the Lagrange weights at Chebyshev extrema:
+their alternating signs agree with the alternating values of C_n.
+Thus the sharp condition for a degree-n signed thinning/addition
+mixture with strict common positive slack is
+
+ t T_n(1+2a/m)<1
+ iff m>a/sinh^2(arcosh(1/t)/(2n)).                       (30)
+
+The right threshold is asymptotic to 4a n^2/arcosh(1/t)^2.
+Equality allows a positive mixture but has no strict slack for the
+present perturbative proof. Equations (27)--(30) are constraints on
+moment-matching preparations, NOT unrestricted minimax bounds.
+The two-support theory already shows why that distinction matters.
+Section 10 supplies an unrestricted obstruction separately.
+
+The h-dependence is also explicit in (7),(18),(19). When parameters
+move, at a minimum those inequalities must still hold; the actual
+upper exponent is (kappa/h)log(kappa/[e(m+1)h]). One must also
+compare the appropriate endpoint lower bound and physical error.
+It is unjustified to replace these by fixed constants when r,m move.
+The proof does not identify a sharp joint r,m,h minimax growth law.
+It supplies exact preparation thresholds and a finite quantitative
+admissibility test, together with the all-decoder obstruction below.
+
+For fixed offsets arbitrarily small nonzero internal gaps cause no
+logical defect: C remains invertible and the constants are finite.
+The raw norm estimate contains ||C^(-1)||, which becomes unbounded
+as offsets collide. This is a limitation of these particular estimates,
+not a proof that the structured exact corrections must diverge;
+divided-difference estimates can be better. No uniform internal-gap
+claim is needed for acceptance.
+
+The endpoint span cannot be silently omitted. If c_n is fixed but
+tiny, (24) has constants depending on it and (26) is still sufficient.
+If c_n=c_n(h)->0, the actual lower-bound scale involves H=c_n(h)h.
+There is an exact counterexample to uniformity in such offsets:
+take r=2 and c_1(h)=h. The audited two-support theorem at separation
+H=h^2 gives excess exp[-Theta(h^(-2)log(1/h))], not the scale
+claimed with h. For physical transfer use the true H scale as well.
+This does not contradict the submitted fixed-offset theorem.
+
+
+10. AN ALL-DECODER FINITE-GRID OBSTRUCTION AT EVERY FIXED BASE
+
+This section is independent of the thinning-mixture subclass. It
+explains rigorously why simply taking arbitrarily many grid points at
+the same base cannot extend the accepted result to a continuum.
+
+Fix any q in (0,1) and m>0, with a,t,d as before. Choose an integer
+ell such that
+
+ p_(m+2a)(ell)>(1+d)p_m(ell),
+ g=p_(m+2a)(ell)-(1+d)p_m(ell)>0.                         (31)
+
+For example take
+ ell=floor([2a+log(1+d)]/log(1+2a/m))+1.
+Such an ell always exists. With mu=m+a, choose an integer n_*>=ell
+large enough that
+
+ E_n=sum_(k=0)^ell p_mu(k) exp(mu)
+          sum_(j=n-k+1)^infinity mu^j/j! <=g/4,
+ n=n_*.                                                 (32)
+
+This is an explicit finite criterion using convergent exponential
+tails. For fixed q,m it is eventually satisfied, so n_* is finite.
+
+CLAIM. For any fixed grid of at least n_*+1 distinct offsets containing
+0, there are c,h_0>0, depending on that grid and q,m, such that
+
+ M_q(grid_h)-d >= c h^(2n_*), 0<h<h_0.                   (33)
+
+Proof. Select n_*+1 offsets and write n=n_*. Consider any channel
+with all recovered errors <=d+delta. For its output block ell, let
+ A_(k,ell) be the positive count-block preparation, and put
+ H_k=Tr Z A_(k,ell), g_k=Tr A_(k,ell).
+Then |H_k|<=g_k<=1. The entire function
+
+ G_h(lambda)=sum_(k>=0) H_k lambda^k/k!
+
+has |G_h^(j)(lambda)|<=exp(lambda) for every j>=0 and lambda>=0.
+The signed output at input p_lambda is e^(-lambda)G_h(lambda).
+Its desired value at lambda=mu+x is t p_(m+x)(ell), so define
+
+ G_0(lambda)=t exp(a)(lambda-a)^ell/ell!
+            =q(lambda-a)^ell/ell!.                      (34)
+
+Assume delta<=1 and h<=1. The universal norm witness (21) gives at
+each selected grid point
+
+ |G_h(mu+c_j h)-G_0(mu+c_j h)|
+       <=exp(mu+1)sqrt(2d+1)sqrt(delta).                 (35)
+
+Taylor expand through order n at mu. Since G_0 is a polynomial of
+degree ell<=n, the remainder is bounded by exp(mu+1)h^(n+1)/(n+1)!
+uniformly over channels. Inverting the fixed grid Vandermonde C gives
+a constant K>0, independent of delta,h and the channel, such that
+
+ |G_h^(s)(mu)-G_0^(s)(mu)|
+       <=K(sqrt(delta)h^(-n)+h), 0<=s<=n.                (36)
+
+For example choose K to bound s!||C^(-1)|| times both constants in
+(35) and the Taylor remainder. The factors h^(-s) are bounded by
+h^(-n), and h^(n+1-s)<=h, which proves (36).
+
+Expand G_h^(k) at mu back to zero for each 0<=k<=ell. The omitted
+Taylor terms have total magnitude at most
+ exp(mu)sum_(j=n-k+1)^infinity mu^j/j!,
+because all derivatives at mu are bounded by exp(mu). For G_0
+there is no remainder. Its coefficients at zero are
+
+ H_k^0=G_0^(k)(0)=q(-a)^(ell-k)/(ell-k)!, 0<=k<=ell.
+
+Using (36) and sum_j mu^j/j!<=exp(mu),
+
+ |H_k-H_k^0|
+ <=exp(mu)K(sqrt(delta)h^(-n)+h)
+   +exp(mu)sum_(j=n-k+1)^infinity mu^j/j!.
+
+But
+ sum_(k=0)^ell p_mu(k)|H_k^0|=p_(m+2a)(ell).
+Thus positivity, (32), and (20) at the base support imply
+
+ (1+d)p_m(ell)+delta >= sum_k p_mu(k)g_k
+ >=p_(m+2a)(ell)-exp(mu)K(sqrt(delta)h^(-n)+h)-g/4.
+
+Equivalently,
+
+ g<=delta+exp(mu)K(sqrt(delta)h^(-n)+h)+g/4.              (37)
+
+Take h small enough that exp(mu)K h<=g/4. If delta>=g/4, a
+bound of the form (33) is immediate. Otherwise (37) forces
+exp(mu)K sqrt(delta)h^(-n)>=g/4, whence
+delta>=[g/(4exp(mu)K)]^2 h^(2n). The case delta>1 is also immediate.
+Taking the infimum proves (33), with no attainment assumption.
+
+This is a genuine obstruction for all coherent, count-dependent,
+h-dependent decoders. It uses only the recovered labels. It proves:
+at fixed m, grids with sufficiently many points cannot all have the
+superpolynomial excess in the accepted theorem. It also gives a
+polynomial lower bound for a continuum window, because such a window
+contains a selected finite subgrid. It does NOT determine its sharp
+polynomial exponent, give the optimal growth of n_*(m,q), or construct
+a continuum decoder. Neither (29) nor (30) was used in this argument.
+
+For intuition only, imposing all derivatives in (34) would force the
+signed coefficients H_k^0 above. Their absolute expectation is
+p_(m+2a)(ell), violating the trace branch (31). Equations (32)--(37)
+turn that infinite-derivative observation into a finite-grid lower bound.
+
+
+11. CHECKS, LIMITS, AND DISPOSITION
+
+The analytic estimates, not numerical samples, prove the uniform
+claims. Small in-memory high-precision checks used Python 3.12 and
+mpmath, with no generated test files. At q=0.8,m=20, equally spaced
+node variation for r=2,...,7 was respectively approximately
+0.654281,0.697762,0.787146,0.961966,1.304094,1.981328.
+This illustrates that fixed m does not provide unlimited grid size.
+
+For r=4, h=10^-8, the high-block solves at l=100,1000,100000 gave
+max |gamma_i| about 4.29e-10,5.50e-9,5.63e-7 with slack 0.02661.
+A grid with internal gap 10^-12 also gave small residuals. These
+samples do not certify a whole cutoff. At h=10^-14, low-block solves
+at l=0,20,40,99 had max |alpha_i| about
+6.74e-6,4.55e-8,3.16e-6,1.49e-3, below the same slack; residuals
+were below 1e-134 at 120-digit precision. The l=20 test deliberately
+includes a first-derivative zero. Low-block inverse constants are
+large at m=20, reinforcing the need for the actual small-h conditions.
+No positivity or theorem is inferred from a finite sampling of k or l.
+
+Acceptance has no uniform endpoint-q, growing-r, growing-m, or moving
+grid-spacing qualification beyond what is explicitly proved above.
+The physical copy conclusion is for the faithful family in Section 8
+and includes C_phys/N. The only accepted exponential order at fixed
+parameters is a logarithmic order, not an exact leading coefficient.
+
+The authored deliverables are this proof.txt and the distinct
+worker-result.txt in the assigned persistent audit directory. The
+submission was not modified. No Lean, build, repository edit, worktree,
+extra worker, download, external service call, or remote mutation was
+performed. No task-created temporary files or test trees remain to
+clean. Existing harness logs were left alone; the two requested outputs
+are retained as the audit evidence.

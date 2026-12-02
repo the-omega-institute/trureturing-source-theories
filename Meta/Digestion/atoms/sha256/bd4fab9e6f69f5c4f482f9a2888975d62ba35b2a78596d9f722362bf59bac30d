@@ -1,0 +1,55 @@
+**theorem 136.1 (Sextic order at $q=2/3,m=3$).** At these fixed parameters,
+
+$$
+\Delta(h)=C_3 h^6+o(h^6),\qquad
+C_3=\frac1{2048d}\min_{A\in\mathcal F_2}\|b_3(A)\|_\pi^2>0.
+\tag{136.1}
+$$
+
+Proof. Now $t=4/9$, $d=\sqrt{65}/9$, $u=13/18$, $v=5/18$, $\eta=12/13$. The logarithm series at $1/5$ gives
+
+$$
+\frac25<a<\frac25+\frac1{180}<\frac{41}{100}.
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+tT_2(1+2a/3)&<\frac49T_2(191/150)=\frac{50462}{50625}<1,\\
+tT_3(1+2a/3)&>\frac49T_3(19/15)=\frac{58444}{30375}>\frac{19}{10}>1+d.
+\end{aligned}
+$$
+
+Here $d<9/10$. The second inequality excludes $\mathcal F_3$ for every decoder.
+
+For an explicit reference put $B=3/(3+a)$, $r_*=1/B$ and give the nodes $0,B/2,B$ signed weights
+
+$$
+\nu_0=t(2r_*^2-3r_*+1)>0,\quad
+\nu_M=-4tr_*(r_*-1)<0,\quad
+\nu_B=tr_*(2r_*-1)>0.
+$$
+
+Their mass, first moment and second moment are all $t$. Their variation is $V=tT_2(1+2a/3)<1$. Put $s_*=1-V>0$ and define
+
+$$
+a_E=(\nu_0+s_*/2)K_0+\nu_B K_B,\qquad
+a_O=(-\nu_M)K_{B/2}+(s_*/2)K_0.
+\tag{136.2}
+$$
+
+All rows are normalized; the positive $K_0$ terms make both cells strictly positive at every pair. Their respective total row masses are $u,v$. At base $w=\pi,z=t\pi$ and the first two signed jets match.
+
+Under the actual source, the $E$ output is $w_Bp_{m-aB}+(u-w_B)\pi$ with $w_B=\nu_B<u<3/4$. The $O$ output may involve two means, but its total mass is $v$ and it is orthogonal to $P$. The exact source norm is therefore $v+\mathbb E_\pi f(u-w_B+w_Be^{aB}(1-aB/m)^L)$, with the same function $f$ as §135 and current $\eta=12/13$.
+
+The variance bound just proved applies. Here $(aB)^2/m<1681/30000<1/16$, $1/(4\sqrt{\eta(1-\eta)})=13/(4\sqrt{12})<1$, and $v+f(u)=(5+\sqrt{97})/18<5/6$. Hence
+
+$$
+S_6<\frac56+\frac{(3/4)^2}{15}=\frac{209}{240},
+\qquad d-S_6>\frac{13}{720}>0,
+\tag{136.3}
+$$
+
+using $d>8/9$. These are bounds on the whole source law, not finite-count numerical estimates. The strict reference on $\mathcal F_2$ and the empty $\mathcal F_3$ prove (136.1) by Theorem 131.1. Neither the positivity proof nor the coefficient minimization restricts arbitrary competing decoders to this mixture class.
+

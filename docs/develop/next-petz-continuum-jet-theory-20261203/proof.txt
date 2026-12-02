@@ -1,0 +1,70 @@
+CONTINUOUS SUPPORT IN THE FULL-SPIN PETZ EXPERIMENT
+
+Take the full-spin Poisson/qutrit experiment of the independently verified finite-grid note, Sections 1 and 8 of ../next-petz-finite-support-grid-audit-20261203/proof.txt. Put a=-log q, t=q^2, d=sqrt(1-t^2), mu=m+a and p_lambda(l)=exp(-lambda)lambda^l/l!. The three inputs are p_(m+x), p_(mu+x), p_(mu+x). The respective targets are p_(m+x) tensored with the original P, Q_+, Q_-. A common decoder must serve all x in [0,h]. Write Delta(h) for its optimal full trace-norm error minus d. The underlying states have the physical, interchanged ordinary references of the finite-grid note.
+
+1. Explicit constructive continuum upper bound
+
+Fix an integer n>=0 and q>q_all. Let sigma=d-||uE+vO-P||_1>0, with u=(1+t)/2, v=(1-t)/2. Assume m>=4a^2/sigma^2 and, if n>=1, t T_n(1+2a/m)<=1. At n=0 choose just b=0. Then
+
+    Delta(h)=O(h^(2n+2)).
+
+Use the Chebyshev extrema on [0,m/mu] and their signed extrapolation weights multiplied by t. Denote the signed node measure by nu. Its mass and first n moments match t times evaluation at 1. The previous note proves ||nu||_TV=t T_n(1+2a/m). For degree zero use nu=t delta_0. Choose a probability measure Lambda on the same interval with Lambda>=|nu|, by adding the remaining probability at 0. The two nonnegative preparations in E and O use node weights (Lambda+nu)/2 and (Lambda-nu)/2 and the physical thinning-plus-Poisson kernel
+
+    Bin(k,b)+Poi(m-b mu).
+
+Their combined row masses are 1. At x=0 the recovered output is p_m tensored with uE+vO. The actual source input p_m is sent to a mixture of Poisson means m-ba with the same diagonal weights. As in the finite-grid note, its source norm is <= d-sigma+a/sqrt(m) <= d-sigma/2. On the whole window, varying both the input and the target raises this by at most 4h, by Poisson coupling.
+
+At x let lambda=m+x, p=p_lambda. The recovered block trace and signed imbalance are w_l=int p_(m+bx)(l)dLambda(b) and z_l=int p_(m+bx)(l)dnu(b). The exact recovered norm on the l block is
+
+    max(|p(l)-w_l|, sqrt(d^2 p(l)^2+(t p(l)-z_l)^2)).
+
+Take kappa>0 with exp(-kappa/m)>=1-d/2. For l<=kappa/h and h<=log(1+d/2) the ratios p_(m+bx)(l)/p(l) lie in [1-d/2,1+d/2], since they are bounded below by exp(-hl/m) and above by exp(h). The square root branch applies on these blocks. Beyond the cutoff both p and w have total tail bounded by Pr(Poi(m+1)>floor(kappa/h)) for h<=1, and the norm is <=p+w. This tail is o(h^A) for every fixed A by the Poisson Chernoff bound.
+
+Let xi=nu-t delta_1. The full squared imbalance error, normalized by p, has the exact identity
+
+    sum_l (z_l-t p(l))^2/p(l)
+      = sum_(j>=0) x^(2j)/(j! (m+x)^j) [int (b-1)^j dxi(b)]^2.   (1)
+
+Indeed sum_l p_alpha(l)p_beta(l)/p_lambda(l)=exp((alpha-lambda)(beta-lambda)/lambda). Apply this identity at each pair of nodes, then expand the exponent. The finitely many signed weights and absolute convergence justify the sum. The bracket vanishes for j<=n and has modulus <=1+t for every j. Equation (1) is at most (1+t)^2 exp(h^2/m) (h^2/m)^(n+1)/(n+1)!. On the square root branch, use sqrt(d^2 p^2+r^2)<=dp+r^2/(2dp). Adding the Poisson tail proves the claimed uniform bound. The displayed positive CPTP decoder is independent of x and h. Equality in the Chebyshev condition is included. The finite-grid interpolation proof required strict slack for its signed corrections, which are absent here.
+
+2. A necessary condition for faster order, with arbitrary decoders
+
+Fix q in (0,1), m>0 and integer n>=0. If liminf_(h->0+) Delta(h)/h^(2n)=0, there exists a row-stochastic positive matrix-valued preparation A_(k,l) satisfying all of the following.
+
+(i) At x=0 each of the three full trace-norm errors is <=d.
+(ii) For every output count l and 0<=j<=n, the jth derivative at x=0 of sum_k p_(mu+x)(k) Tr[(E-O) A_(k,l)] equals that of t p_(m+x)(l).
+
+Thus when this particular feasibility problem is empty, Delta(h)>=c h^(2n) for all sufficiently small h, with c>0. The positivity and probability constraints include all k,l.
+
+Proof. Choose h_i->0 and near-minimizing channels of excess delta_i=o(h_i^(2n)). Count dephasing contracts error, and the canonical output is qutrit-valued. A diagonal subsequence of their 3x3 operator blocks has a positive coordinatewise limit. To exclude escape of row mass, at x=0 write w_l for the recovered trace and p_l=p_m(l). On l<=L apply the norm-one witness X=|E><O|+|O><E| to Q_+-output and -X to Q_--output, then average. The pair of contributions gives d sum_(l<=L) p_l. On the complementary counts the absolute trace gives at least sum_(l>L)(w_l-p_l). Consequently
+
+    sum_(l>L) w_l <= (1+d) sum_(l>L) p_l + delta_i.              (2)
+
+For each fixed k, the output row tail is at most the right hand side divided by p_mu(k)>0. Hence the limit has row sum one. The limiting outputs at the base inputs converge in trace norm, by row convergence in trace norm and summing with the fixed input probabilities, which proves (i).
+
+For fixed l set G_i(y)=sum_k Tr[(E-O)A^(i)_(k,l)] y^k/k!. Its coefficients are uniformly bounded by 1. The signed witness in equation (21) of the finite-grid audit gives
+
+    |G_i(mu+x)-q (mu+x-a)^l/l!| <= C sqrt(delta_i), 0<=x<=h_i,
+
+with C independent of i and x. All derivatives on [mu,mu+1] of G_i are bounded by exp(mu+1), and the fixed comparison polynomial has bounded derivatives of the requisite orders there. Evaluate the degree-n Taylor expansion at any fixed n+1 distinct scaled offsets in [0,1], with offset 0 also allowed for n=0. Vandermonde inversion bounds the jth derivative of the difference at mu by C'(sqrt(delta_i) h_i^(-j) + h_i^(n+1-j)). This tends to zero for j<=n. Dominated convergence on the coefficients passes each derivative to the channel limit. Multiplication by exp(-mu-x) gives (ii).
+
+3. A sufficient condition using general positive, diagonal preparations
+
+At the same q,m, suppose a diagonal E,O preparation satisfies (ii) up to n, with base source error strictly below d. Suppose its base recovered trace w_l(0) satisfies, for some epsilon>0,
+
+    |w_l(0)-p_m(l)| <= (d-epsilon) p_m(l) for all l.             (3)
+
+Then this preparation alone yields Delta(h)=O(h^(2n+2)). This gives a positivity-constrained moment criterion for the upper bound and singles out the relative trace slack as an extra condition beyond Section 2.
+
+Proof. Write g(k,l)=Tr A_(k,l) and H(k,l)=Tr[(E-O)A_(k,l)]. Then |H|<=g and rows of g sum to 1. For f in L^2(p_mu) the Cauchy--Schwarz inequality for each l, followed by summation, gives
+
+    sum_l |sum_k p_mu(k) H(k,l) f(k)|^2/p_m(l)
+      <= (1+d) sum_k p_mu(k)|f(k)|^2.                           (4)
+
+The estimate uses w_l(0)<= (1+d)p_m(l) and also holds with H replaced by g. In L^2(p_mu) the likelihood ratio R_x(k)=p_(mu+x)(k)/p_mu(k) has Taylor remainder of norm O(x^(n+1)). One direct proof expands the identity <R_x,R_y>=exp(xy/mu): the derivatives at zero divided by their factorials are orthogonal with squared norms 1/(j!mu^j). The remainder has squared norm sum_(j>n) x^(2j)/(j!mu^j), by differentiating the explicit kernel and computing the norm after subtracting the Taylor polynomial. Differentiation is justified by the Poisson exponential moments in an open real neighborhood of zero. The same argument for mean m bounds the corresponding target remainder. The equalities in (ii), together with (4), now give sum_l |z_l(x)-t p_(m+x)(l)|^2/p_m(l)=O(x^(2n+2)). Since p_(m+x)(l)>=exp(-h)p_m(l), this also bounds the excess calculated using the square root branch.
+
+It remains to control the trace branch. Fix an arbitrarily large A>2n+2. Put rho=h^(2A) and K=ceil(log(1/h)). For k<=K the ratio R_x(k) lies in [1-O(hK),1+O(hK)], uniformly for x in the window. The sum of p_mu(k) and of p_(mu+x)(k) over k>K is o(h^B) for every fixed B, by Chernoff. For any l with p_m(l)>=rho, this bounds |w_l(x)-w_l(0)|/p_m(l) by O(hK) plus o(h^B)/rho. For p_m(l)>=rho their indices l are O(log(1/h)), again by the Poisson Chernoff bound. Thus p_(m+x)(l)/p_m(l)=1+O(h log(1/h)) there. By (3), the square root branch applies to all these blocks when h is small. For p_m(l)<rho, their total base mass is O(rho) since the Poisson ratios of successive sufficiently large indices are <=1/2, and these are exactly a tail of the count distribution for small h. The total recovered mass on that set at x is at most (1+O(hK))(1+d)O(rho)+o(h^B), by splitting the input at K. For the target p_(m+x) the same argument with ratio to p_m and output count cut at K gives total O(rho)+o(h^B). Triangle inequality bounds the entire trace branch on this set by o(h^(2n+2)). Finally, the strict source margin persists on [0,h] by the coupling bound 4h.
+
+4. Consequences and limits
+
+The continuum lower bound in Section 10 of the finite-grid audit gives Delta(h)>=c h^(2n_*) at every fixed q,m. Section 1 gives a matching type of polynomial upper bound with degree n reaching a constant times sqrt(m) for fixed q and large m. Section 2 shows that successively matching all the signed derivative data is necessary for a better-than-even-power excess. Section 3 attains the next even power under a uniform relative trace margin and a strict source margin. Sharp necessity for those two margins, and closing the exponent gap at a specified m,q where neither criterion meets the other, remain open. An equality-case decoder for the Chebyshev construction is covered by Section 1. The finite-copy comparison retains its uniform O(1/N) additive term on [m,m+1] and the verified polynomial excess lower bound transfers when N h^(2n_*) tends to infinity.

@@ -1,0 +1,34 @@
+**lemma 128.1 (Positive preparations and exact block norms).** Any decoder can be reduced, without increasing its maximum error, to positive qutrit blocks $A_{k,l}$ with $\sum_l\operatorname{Tr}A_{k,l}=1$ for every $k\ge0$. Every such array is a CPTP preparation. For diagonal $E,O$ blocks write $a_E,a_O\ge0$, $g=a_E+a_O$, $H=a_E-a_O$, and
+
+$$
+w_l(x)=\sum_kp_{\mu+x}(k)g(k,l),\qquad
+z_l(x)=\sum_kp_{\mu+x}(k)H(k,l).
+$$
+
+With $p=p_{m+x}(l)$, the error at recovered block $l$ is exactly
+
+$$
+\max\left\{|p-w_l(x)|,
+\sqrt{d^2p^2+(z_l(x)-tp)^2}\right\}.
+\tag{128.1}
+$$
+
+At the base write $\pi_l=p_m(l)$ and $s_B(l)=\sum_k\pi_k a_B(k,l)$. The actual source error is exactly
+
+$$
+S(A)=\sum_{l\ge0}\left[s_O(l)+
+\sqrt{(\pi_l+s_E(l))^2-4\eta\pi_l s_E(l)}\right].
+\tag{128.2}
+$$
+
+Proof. The input laws commute, so their count can be measured exactly. Dephase output count and compress output onto the target qutrit with a fixed fallback on its orthogonal complement. Both maps fix every target and contract error. Conversely the diagonal case has Kraus operators $\sqrt{a_B(k,l)}|l,B\rangle\langle k|$; row normalization gives strong completeness, and the countable sums converge in trace norm on states. General positive blocks use their spectral decompositions.
+
+The eigenvalues of a recovered difference are $(p-w\pm\sqrt{d^2p^2+(z-tp)^2})/2$, proving (128.1). The source difference on $E,F$ has determinant $-(1-\eta)\pi_l s_E(l)$; its trace norm is the square root in (128.2), and the orthogonal $O$ mass adds $s_O(l)$. Thus (128.2) retains the nonzero $F$ component of the physical source. In particular
+
+$$
+f_q(u):=\|u\Pi_E+v\Pi_O-\Pi_P\|_1
+=v+\sqrt{(1+u)^2-4q}.
+$$
+
+The two branches in (128.1) and the entire sum in (128.2) will both be used.
+

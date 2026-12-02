@@ -1,0 +1,27 @@
+**corollary 133.2 (Order-$\sqrt m$ bracket for power indices).** For fixed $q\in(q_{\rm all},1)$ set $\alpha_m=\operatorname{arcosh}(1+2a/m)$ and
+
+$$
+r_{\rm suff}=\left\lfloor\frac{\operatorname{arcosh}(1/t)}{\alpha_m}\right\rfloor,
+\qquad
+n_{\rm fail}=\left\lfloor\frac{\operatorname{arcosh}((1+d)/t)}{\alpha_m}\right\rfloor+1.
+$$
+
+For each sufficiently large fixed $m$, positive constants give
+
+$$
+c_m h^{2n_{\rm fail}}\le\Delta(h)\le C_m h^{2(r_{\rm suff}+1)}
+\quad\text{for all sufficiently small }h.
+\tag{133.3}
+$$
+
+As $m\to\infty$ at that fixed $q$,
+
+$$
+\begin{aligned}
+r_{\rm suff}+1&\sim\frac{\operatorname{arcosh}(1/t)}{2\sqrt a}\sqrt m,\\
+n_{\rm fail}&\sim\frac{\operatorname{arcosh}((1+d)/t)}{2\sqrt a}\sqrt m.
+\end{aligned}
+$$
+
+Proof. Use $T_r(\cosh z)=\cosh(rz)$ in Proposition 133.1 and Theorem 132.1, and $\alpha_m\sim2\sqrt{a/m}$. The strict failure requires the $+1$ in $n_{\rm fail}$, including integer equality cases. These are a constructive upper bound and an all-decoder lower bound. Their leading constants can differ. A sharp power at every base, an exact general exponent, and joint moving-base uniformity are not consequences of this bracket.
+

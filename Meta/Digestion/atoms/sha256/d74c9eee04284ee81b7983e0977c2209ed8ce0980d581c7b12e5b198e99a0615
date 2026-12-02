@@ -1,0 +1,6 @@
+# Ordinary Petz recovery under marginal-preserving noise and boundary testing, continuation II
+
+This volume continues [Continuation I, through §126](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#126-continuation-ii-continuous-unknown-support-with-the-full-spin-record). Its mathematical baseline is Theory #242, read at Theory `dev` drafting pin `f699cc9037508dccd71a21197616436d13265b17`, where the predecessor ends at §125. The original [volume](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) and its existing attributions remain in force.
+
+The source format is `generic-v1`. Once published, these bytes and claim numbers are stable; corrections and further results belong after the final append anchor. This is a mathematical reference input. Formal truth and frozen coverage belong to the main repository's verified declarations, rather than to manuscript self-description.
+

@@ -1,0 +1,74 @@
+A SHARP FOURTH-ORDER PHYSICAL EXAMPLE AND A CHEBYSHEV OBSTRUCTION FOR EVERY DECODER
+
+Use the exact positive-support full-spin Petz experiment from proof.txt with a=-log q, t=q^2, d=sqrt(1-t^2), mu=m+a, pi_l=p_m(l), rho_k=p_mu(k). In the notation of higher-order-coefficient.txt, suppose a base-optimal positive operator-valued preparation matches the signed output jets through order n, with arbitrary coherent row outputs before symmetrization. Then necessarily
+
+    t T_n(1+2a/m) <= 1+d.                                (1)
+
+For every fixed q>q_all and sufficiently large m this cuts the growth in the possible continuum exponent to order sqrt(m). The constructive thinning upper bound from proof.txt already attains exponents of order sqrt(m) for the actual continuum excess. The leading constants in the two growth bounds can differ. In particular, the explicit fixed q=4/5, m=11/10 example has the sharp order
+
+    Delta(h)=Theta(h^4).                                (2)
+
+It also meets the strict-reference hypothesis for n=2 in higher-order-coefficient.txt, which specifies its positive coefficient by an attained variational problem.
+
+1. All-decoder obstruction from large output counts
+
+Write H(k,l)=Tr[(E-O) A_(k,l)] and g(k,l)=Tr A_(k,l) for the limiting preparation. Then |H|<=g<=1. The recovered base cap w_l<= (1+d) pi_l follows from the recovered trace-norm witness. For each l>=1 form the signed measure
+
+   nu_l= sum_k rho_k H(k,l)/pi_l delta_(k/l).
+
+It has bounded total variation <=1+d. Multiply the signed jet identity by exp(mu+x), so the sought signed generating function through order n matches t exp(a) (m+x)^l/l!. Differentiating through order j<=n and dividing out its base factor gives exactly
+
+    sum_k rho_k H(k,l) (k)_j / pi_l = t (mu/m)^j (l)_j,
+
+where (k)_j is the falling factorial. Exponential Poisson moments justify exchange of derivatives. Expanding k^j in falling factorials therefore yields
+
+    int y^j dnu_l(y) -> t (mu/m)^j  as l -> infinity.
+
+For each fixed eps>0 and j<=n, the absolute tail moment over k>(1+eps)l is negligible. Indeed |H|<=1, and Stirling bounds give log(pi_l)=-l log l+O(l) and log(rho_k)=-k log k+O(k). Starting at K=floor((1+eps)l)+1, the sum of rho_k (k/l)^j for k>=K is at most twice its first term for all sufficiently large l, because the consecutive ratio is (mu/(k+1))(1+1/k)^j. Its log after division by pi_l is at most -eps l log l+O(l). This proves vanishing tail for every polynomial of degree at most n.
+
+Apply these conclusions to C(y)=T_n(2y/(1+eps)-1), which has absolute value <=1 on [0,1+eps]. The moment limit satisfies
+
+    |t T_n(2mu/(m(1+eps))-1)| <= 1+d.
+
+Let eps decrease to zero to prove (1). In particular, if (1) fails, no such nonnegative kernel exists. The arbitrary-channel compactness lower bound of proof.txt then gives Delta(h)>=c h^(2n). This proof allows correlated count-dependent and quantum rows and uses the entire tail as a positivity constraint. It is stronger than applying a single normalized Charlier score in the large-m order regime. For fixed q, the first n failing (1) is asymptotic to [arcosh((1+d)/t)/(2 sqrt(a))] sqrt(m), while t T_(n-1)(1+2a/m)<1 holds up to n asymptotic to [arcosh(1/t)/(2 sqrt(a))] sqrt(m). These formulas follow from T_n(cosh u)=cosh(nu) and arcosh(1+2a/m) ~ 2 sqrt(a/m).
+
+2. Explicit fourth-order example with a strict positive reference
+
+Set q=4/5 and m=11/10. Then t=16/25, d=sqrt(369)/25, u=41/50, v=9/50 and eta=40/41. The logarithm bounds 2/9<a<1/4 follow from the positive series log((1+s)/(1-s)) at s=1/9 and from integrating 1/x between 1 and 5/4. Thus
+
+    t T_2(1+2a/m) > (16/25) T_2(139/99) = 461456/245025 > 177/100 > 1+d.
+
+By Section 1 this supplies the lower bound in (2).
+
+For the upper bound, put B=m/(m+a) and w=t/B. Set the E preparation equal to w times the actual stochastic thinning kernel K_B plus (u-w) times K_0, and the O preparation equal to v times K_0. Here K_b sends count k to Bin(k,b)+Poi(m-b mu); K_0 outputs p_m for every k. All entries are strictly positive because 0<w<(16/25)(1+5/22)<4/5<u and v>0. The trace of each input row is one. At recovered base its trace is pi_l and the signed imbalance is t pi_l. The signed derivative matches exactly because wB=t and the derivative of K_0 output is zero.
+
+At the source base (input p_m), the diagonal weights sent to output count l are s_E(l)=w p_(m-aB)(l)+(u-w)pi_l and s_O(l)=v pi_l. Let Y_l=s_E(l)/pi_l under l~p_m, so E Y_l=u. The actual source error is
+
+    v + E f(Y_l),     f(y)=sqrt((1+y)^2-4 eta y).
+
+The identity comes from the E,F block determinant -(1-eta)*s_E(l)*pi_l and its trace, with the O mass separate. By differentiation,
+
+    f''(y) <= 1/(2 sqrt(eta(1-eta)))
+
+for all real y. Taylor's inequality at u and E Y=u imply error at most
+
+    v+f(u) + Var(Y_l)/(4 sqrt(eta(1-eta))).
+
+The Poisson chi-square identity yields Var(Y_l)=w^2 (exp((aB)^2/m)-1). Here (aB)^2/m<1/16, so exp((aB)^2/m)-1<1/15 by comparison with the geometric series. Also 1/(4 sqrt(eta(1-eta)))=41/(4 sqrt(40))<2 and w<4/5. Finally v+f(u)=(9+sqrt(281))/50<26/50. Thus the exact source error is <26/50+32/375<19/25<d. The channel also has strict trace margin at the base and full positive row entries. Section 3 of proof.txt gives Delta(h)=O(h^4) for this same channel, uniformly on the interval. Strict inequality in (1) at n=2 and compactness prove a matching positive lower bound for all channels. The actual physical finite-copy reference swap and true loss 2a/N are unchanged from the verified full-spin comparison; the sharp order transfers when N h_N^4 tends to infinity.
+
+3. An explicit sixth-order physical example
+
+Set q=2/3 and m=3. Then t=4/9, d=sqrt(65)/9, u=13/18, v=5/18 and eta=12/13. Since a=log(3/2)=2 sum_(j>=0) (1/5)^(2j+1)/(2j+1),
+
+    2/5 < a <= 2/5 + (2/3)(1/5)^3/(1-(1/5)^2) < 41/100.
+
+Consequently t T_2(1+2a/m) < (4/9) T_2(191/150) < 1. On the other hand,
+
+    t T_3(1+2a/m) > (4/9) T_3(19/15)
+        = 58444/30375 > 19/10 > 1+d.
+
+Use the degree-two signed weights at 0,B/2,B with B=m/(m+a). Their signs are +,-,+, since the evaluation point 1 is beyond B. Split total slack 1-||nu||_TV positively between E and O at K_0. Then all entries are positive, the trace equals pi at the base, and the first two signed derivatives match. The source E weights are only at K_0 and K_B. If w_B is the E weight at K_B, then w_B<=u<3/4. The source O weights may include K_(B/2), but the sum of their masses is v. Thus for the exact trace-norm source error the same computation gives
+
+    v + E f(Y_l) <= v+f(u) + w_B^2[exp((aB)^2/m)-1]/(4 sqrt(eta(1-eta))).
+
+Here (aB)^2/m < 1/16, 1/(4 sqrt(eta(1-eta)))=13/(4 sqrt(12))<1, and v+f(u)=(5+sqrt(97))/18<5/6. The source error is strictly less than 5/6+3/80<8/9<d. Thus a strictly feasible base channel matches through order two, and the continuum upper bound is O(h^6). By (1) no base-optimal channel can match through order three. The matching all-decoder bound is Delta(h)>=c h^6 for all small h. Formula (1) in higher-order-coefficient.txt supplies an exact positive variational coefficient at n=3. The finite-copy result holds under N h_N^6 tending to infinity, with per-copy entropy loss precisely 2a/N.

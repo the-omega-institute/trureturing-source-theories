@@ -1,0 +1,54 @@
+**theorem 138.1 (Uniform physical transfer with the full spin count).** Fix $0<q<1$ and $m>0$. There are actual faithful flag-swapped ordinary Petz experiments with exact one-copy loss $2a/N$ for each reference and $N$-copy loss $2a$, such that, for one constant depending on the fixed $q,m$,
+
+$$
+\left|M_{N,q}([m,m+h])-M_q([m,m+h])\right|
+\le\frac{C_{\rm phys}}N,\qquad 0<h\le1,
+\tag{138.1}
+$$
+
+for all sufficiently large $N$. Here $M_{N,q}$ is the optimal full trace-norm error for reconstructing all three physical joint $N$-copy targets from their retained states, by a single channel over the entire interval. Consequently, under the hypotheses of Theorem 131.1, every $h_N\downarrow0$ with $Nh_N^{2k}\to\infty$ satisfies
+
+$$
+\frac{M_{N,q}([m,m+h_N])-d}{h_N^{2k}}\longrightarrow C_k(q,m).
+\tag{138.2}
+$$
+
+In particular the examples in §§134–137 transfer with positive quadratic, quartic or sextic excess when respectively $Nh_N^2$, $Nh_N^4$ or $Nh_N^6$ tends to infinity. The baseline subtracted is the limiting $d$.
+
+Proof. With Pauli matrices $X,Z$, the physical source has two flag blocks $(I+bX)/4$. The first reference has blocks $(I+\alpha Z)/4,(I-\alpha Z)/4$, and the second interchanges these actual blocks. Both retained references are $I/2$. Put $c=\sqrt{1-\alpha^2}$. Direct square-root multiplication in the ordinary Petz map gives
+
+$$
+2\sqrt{\sigma_j}\,\frac{I+bX}{2}\,\sqrt{\sigma_j}
+=\frac{I+cbX\pm\alpha Z}{4}.
+\tag{138.3}
+$$
+
+Controlled conjugation $I,X$ on the flags turns the source and two recoveries into Bloch vectors $(b,0,0),(cb,0,\alpha),(cb,0,-\alpha)$ with a common independent fair flag. The source has uniform $Z$ diagonals. Its reference-log expectation is $-\log4+\log c$; its entropy equals its retained entropy plus $\log2$. Subtracting the retained divergence against $I/2$ cancels the entropy terms and leaves exactly $-\log c$ for both references.
+
+Use the faithful family
+
+$$
+c_N=e^{-2a/N},\quad \alpha_N=\sqrt{1-c_N^2},\quad
+b_N(s)=1-2s/N-1/N^2,\quad s\in[m,m+1].
+$$
+
+For large $N$, $|b_N|<1$, $\alpha_N<1$, and source, references and recoveries are faithful. The per-copy loss is exactly $2a/N$; additivity gives $2a$ for the tensorized experiment. No freely chosen qutrit target replaces these references.
+
+The two-way comparison is uniform on this compact support interval. First, the recovered radius satisfies
+
+$$
+r_N-b_N=\frac{(1-c_N^2)(1-b_N^2)}{r_N+b_N}=O(N^{-2}).
+$$
+
+Replacing it by $b_N$ costs $O(1/N)$ on $N$ copies by telescoping. Its direction differs from $(c_N,0,\pm\alpha_N)$ by angle $O(N^{-3/2})$. Equal-radius qubits at angle $\theta$ have squared fidelity $1-b_N^2\sin^2(\theta/2)$, so tensorization bounds this angular correction by $2\sqrt N b_N|\sin(\theta/2)|=O(1/N)$ in full norm.
+
+In the fixed Schur basis retain $L=N/2-J$. Conditional magnetic defect $D$ below highest weight has truncated geometric ratio $(1-b_N)/(1+b_N)=O(1/N)$, so highest-weight replacement costs $O(1/N)$. The joint spin/magnetic record obeys $K=L+D$ with $K\sim\operatorname{Bin}(N,(1-b_N)/2)$. Coupling and binomial–Poisson comparison give $\|\operatorname{law}(L)-p_s\|_1=O(1/N)$ and $\mathbb EL=O(1)$ uniformly in $s$.
+
+On $L\le N/4$, the squared source/recovery overlap and recovery/recovery amplitude of the highest-weight vectors are respectively $((1+c_N)/2)^{N-2L}$ and $c_N^{N-2L}$. They approach $q,t$ with error $O((L+1)/N)$. Their canonical qutrit Gram coordinates are regular at fixed $q$: the residual source component is separated from zero, since $((1+e^{-z})/2)-e^{-z/2}=(1-e^{-z/2})^2/2>0$ for $z\in[a,2a]$. Thus the coordinate errors have the same bound. Average with $\mathbb EL=O(1)$; $L>N/4$ costs $O(1/N)$ by Markov.
+
+The forward joint map removes flags, performs the Schur transform, records and keeps $L$, discards multiplicity and compresses into the canonical qutrit. Its reverse **reads the supplied count $L$**, embeds into that spin block, restores maximally mixed multiplicity, inverts Schur and restores flags. Exceptional counts use a fixed fallback. The maps depend on $N,q,L$, never on $s$ or the label. Their limiting targets are exactly those of §128, including $F$.
+
+The retained states commute in the common $X$ basis. Their count laws have means $s+O(1/N)$ and $s+a+O(1/N)$. Counting and reverse uniform-string preparation give parameter-independent two-way input maps with uniform $O(1/N)$ error. Compose any decoder with these input and joint maps in either direction; contractivity gives (138.1) after taking the continuum supremum and the infimum over decoders. There is no multiplication by a number of support points, differentiation of an $h$-dependent decoder, or collapse of the spin record to a single support flag.
+
+Finally $1/N=o(h_N^{2k})$ gives (138.2) from (131.1). If that scale separation is absent, (138.1) remains valid but by itself does not imply positive excess of that order above the limiting $d$.
+

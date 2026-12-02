@@ -1,0 +1,4 @@
+## 126. Continuation II: continuous unknown support with the full spin record
+
+The linked [Continuation II, §§127–139](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md#127-scope-and-fixed-parameter-conventions) develops the continuous unknown-support problem for the same physical ternary ordinary Petz family. It proves exact even-order variational coefficients on strictly feasible signed-jet faces, an all-decoder large-output-count Chebyshev obstruction, fixed-$q$ growing-base power indices of order $\sqrt m$, and explicit sharp quadratic, quartic and sextic examples. The actual source component, interchanged faithful references, full spin record and additive finite-copy comparison are retained. This navigation append does not revise §§38–125 or settle the unrestricted $C(2)=6$ conjecture.
+

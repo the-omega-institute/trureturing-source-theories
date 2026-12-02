@@ -1,0 +1,48 @@
+Exact higher-order continuum coefficients by signed Poisson moments
+
+Use the exact full-spin count and qutrit experiment in proof.txt, with q>q_all, m>0, a=-log q, t=q^2, d=sqrt(1-t^2), mu=m+a, pi_l=p_m(l), and rho_k=p_mu(k). The base feasible set F is the set of diagonal E,O channels with all three actual errors at most d at support m. Each row is positive with trace one. Its signed coefficients are H(k,l)=a_E(k,l)-a_O(k,l), with trace coefficients g(k,l)=a_E(k,l)+a_O(k,l). Base optimality gives z_l(0)=t pi_l and (1-d)pi_l <= w_l(0) <= (1+d)pi_l. The source constraint is the full qutrit trace norm, including the F component of P. Define the signed Taylor coefficients
+
+  b_j(A)_l = [d^j/dx^j (sum_k p_(mu+x)(k) H(k,l)-t p_(m+x)(l))]_(x=0)/j!.
+
+Put F_(n-1)={A in F : b_j(A)=0 for 0<=j<n}. Assume there exists A_ref in F_(n-1) with strict base source margin, a uniform relative trace margin, and entries a_E(k,l)>0,a_O(k,l)>0 for every k,l. Then for every fixed integer n>=1,
+
+  lim_(h->0+) Delta(h)/h^(2n)
+    = 2^(1-4n)/d * min_(A in F_(n-1)) sum_l b_n(A)_l^2/pi_l.       (1)
+
+The coefficient is attained in the optimization over base channels. It is positive exactly when F_n is empty. A diagonal family of bona fide CPTP preparations attains the coefficient on [m,m+h]. The optimizer in the base problem may have saturated trace bounds. The proof uses the strictly feasible reference to approximate it. If the coefficient vanishes, (1) gives o(h^(2n)). A sharper order requires additional information.
+
+The reference condition holds, for example, if m>=4a^2/sigma^2 and t T_(n-1)(1+2a/m)<1, by the degree-(n-1) Chebyshev construction in proof.txt. Give each of E and O a positive part of the remaining probability at b=0, whose output law p_m has full support. The trace then equals pi at the base. For n=1 the input-ignoring preparation with diagonals u*pi and v*pi is a strict reference for every m>0. Formula (1) recovers the first-score coefficient independently derived in ../next-petz-sharp-small-base-audit-20261203/proof.txt.
+
+1. Compactness and the weighted norm. Since w_l(0)<=(1+d)pi_l, every row-tail mass over l>L is at most (1+d) sum_(l>L) pi_l / rho_k. Coordinate compactness and this tail estimate retain trace-one rows and pass all three base errors to the limit. Derivative constraints for each fixed l pass by domination against the absolute Poisson Taylor coefficient. The signed-derivative objective is lower semicontinuous by its finite partial sums. It is finite because the same trace cap gives the bounded linear operator estimate
+
+  sum_l |sum_k rho_k H(k,l) f(k)|^2/pi_l <= (1+d) sum_k rho_k |f(k)|^2.
+
+Indeed Cauchy–Schwarz in each l with weights rho_k g(k,l), and summation in l using row trace one, prove it. The Poisson likelihood kernel for mean mu is exp(x y/mu), so the normalized jth Taylor score has squared norm 1/(j! mu^j), and the remainder after degree n is O(x^(n+1)) in L^2(rho). These identities follow by differentiating that kernel and evaluating the norm of the remainder. Mean m gives the analogous target statement. This proves objective attainment. Applying the Taylor and tail estimates of proof.txt to A_ref gives the preliminary upper bound O(h^(2n)).
+
+2. Lower bound. Take any sequence h_i decreasing to zero attaining the lower limit of Delta(h_i)/h_i^(2n) and near-optimal arbitrary channels. Dephase their output count and use the same saturated-base compactness argument from proof.txt and sharp-small-base.txt. The limiting channel can be averaged with the sign flip on O and is in F. The witness for both recovered labels gives at fixed output count l a signed mismatch of order O(h_i^n), uniformly in x in the window. Given finitely many output counts J, Taylor expand the mismatches through order n and divide by h_i^n, with x=h_i s. All remainders are O(h_i) uniformly in s because the input signed coefficients are bounded by one and the Poisson derivatives of fixed order are l1-summable on compact windows. Evaluating at n+1 distinct fixed s gives bounded coefficients by Vandermonde inversion. Taking a subsequence gives a vector polynomial R(s) with leading coefficient b_n(A) restricted to J, since the Taylor coefficient of order n passes to the limit. Also the unscaled coefficients for j<n tend to zero, so A lies in F_(n-1). This last condition holds for every l, directly from the bounded coefficient argument before taking the vector subsequence.
+
+Pair the two recovered errors with the blockwise optimizing Hermitian contractions in the proof of the signed witness. At each support, the resulting bound adds over all l in J. Divide by h_i^(2n) and expand the square root on this fixed finite count set. The lower bound is (1/(2d)) sup_(0<=s<=1) ||R(s)||^2_(1/pi,J). In the Hilbert norm with weights 1/pi_l, every degree-n polynomial with top coefficient v has sup norm at least 2^(1-2n)||v||. To see this project onto v/||v|| and apply the monic Chebyshev minimax property on [0,1]. The bound is attained by v L_n(s), where L_n(s)=2^(1-2n) T_n(2s-1) is monic. Its alternation also proves the scalar lower bound: subtract a competitor with smaller sup norm at the n+1 alternating extrema, which forces at least n sign changes in a polynomial of degree at most n-1. Thus the vector lower bound is (2^(1-4n)/d) sum_(l in J) b_n(A)_l^2/pi_l. Let J increase to all counts. The coordinatewise limiting channel A was fixed before choosing J, so the full inequality follows.
+
+3. Upper bound. Take a minimizing A in F_(n-1). Mix it with A_ref with a fixed weight epsilon>0 to obtain A_eps. The mixture stays in F_(n-1), gives strict margins and has positive diagonal cells. Write v=b_n(A_eps) and L_n(s)=s^n+sum_(j<n) c_j s^j. Fix J={0,...,L}. For every j<n choose a real function f_j supported on k=0,...,n-1 such that
+
+  sum_k p_mu^(i)(k) f_j(k)/i! = 1 if i=j and 0 otherwise,
+  for 0<=i<n.                                                     (2)
+
+Existence follows because p_mu^(i)(k)/(i!rho_k) is a polynomial in k of degree i with nonzero leading coefficient 1/(i!mu^i), and the k's are distinct. Replace the signed array H by H+deltaH where
+
+  deltaH(k,l) = 1_(l in J) v_l sum_(j<n) h^(n-j) c_j f_j(k).
+
+Add half of deltaH to E and subtract half from O. The trace array is unchanged. Only a fixed finite set of cells changes, so all entries stay nonnegative at sufficiently small h. The source error changes by at most the sum of the weighted absolute cell perturbations, which is O(h), and its variation over [m,m+h] is O(h) by contraction and Poisson coupling. It therefore keeps strict slack. The trace margin and tails are controlled exactly as in proof.txt: at pi_l>=h^(4n+4) use the input likelihood ratio on k<=ceil(log(1/h)), and the remaining target and recovered trace mass is o(h^(2n)). This ensures the square-root branch on the retained count set and controls the full norm on the complement.
+
+By (2) and the uniform Hilbert Taylor expansion, the signed residual divided by h^n at x=hs is
+
+  v 1_J L_n(s) + v 1_(J^c) s^n + O_(1/pi)(h),
+
+uniformly for 0<=s<=1. The perturbative terms each have order at least h^(n+1) after the first n coefficients in (2). On the square-root branch use sqrt(d^2 p^2+r^2)<=dp+r^2/(2dp) and p_(m+x)>=exp(-h)pi. Consequently
+
+  limsup Delta(h)/h^(2n)
+    <= (1/(2d)) [2^(2-4n)||v 1_J||^2_(1/pi)+||v 1_(J^c)||^2_(1/pi)].
+
+Take L to infinity, then epsilon to zero. The mismatch b_n is affine in A and is square summable, so the norm converges to the minimizing value in (1). For every tolerance the upper-bound channel is explicit after fixing epsilon and L; choosing a sequence of such tolerances with shrinking admissible h intervals gives a family attaining the coefficient. At positive coefficient, the independently verified physical swap-reference approximation transfers (1) to the N-copy experiment whenever N h_N^(2n) tends to infinity.
+
+The exact source and trace branch are used throughout. In particular, feasibility of jets through order n-1 without any strict reference on that face is not enough for this proof. The finite interpolation in (2) shapes the continuum residual while preserving all row traces. It has no reliance on thinning as a restriction on the optimizing channel.

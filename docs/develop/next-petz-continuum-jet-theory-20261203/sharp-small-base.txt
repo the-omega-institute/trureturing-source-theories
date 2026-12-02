@@ -1,0 +1,59 @@
+SHARP CONTINUUM EXPONENT AT SMALL POSITIVE BASE SUPPORT
+
+Use the exact three-label experiment and notation in proof.txt. Fix q in (q_all,1). For every m in (0,1) satisfying
+
+    t^2 exp(-m) (1-m)^2 > (1+d) m/(m+a),                       (1)
+
+the full-spin minimax excess for the whole interval [m,m+h] is Theta(h^2) as h decreases to zero. The admissible set contains an interval of strictly positive m for every such q because the sides of (1) tend to t^2>0 and 0 respectively as m decreases to zero. All constants may depend on q and m.
+
+Upper bound. The channel ignores its input and outputs p_m tensor (uE+vO). It is a positive normalized preparation on every row. The actual source error at x=0 equals d-sigma with sigma>0, and varying that target over the window costs at most 2h by Poisson coupling. For either recovered label, the output trace is p_m and the signed imbalance is t p_m. For l<=kappa/h with kappa sufficiently small, the ratio p_m(l)/p_(m+x)(l) lies between 1-d/2 and 1+d/2, so the square root branch controls the norm. Both omitted tails have total mass o(h^A) for every fixed A by the Poisson Chernoff estimate. The exact Poisson chi-square identity gives
+
+    sum_l [t p_m(l)-t p_(m+x)(l)]^2 / p_(m+x)(l)
+       = t^2 (exp(x^2/(m+x))-1) = O(h^2).
+
+The square-root inequality in proof.txt now gives uniform excess O(h^2). This constant channel needs no lower bound on m from the nonconstant thinning construction.
+
+Lower bound. If Delta(h)/h^2 had liminf zero, Section 2 of proof.txt would supply a row-stochastic positive operator-valued kernel A with exact signed derivative matching at the base for output count l=1. At base the actual recovered trace budget at this block obeys
+
+    w_1(0) = sum_k p_mu(k) g(k,1) <= (1+d) p_m(1),
+
+where g(k,1)=Tr A_(k,1). This follows by the same dual test used for (2) of proof.txt, now separating the single block. Let H(k,1)=Tr[(E-O)A_(k,1)] and K~Poi(mu). Then |H(k,1)|<=g(k,1)<=1. The actual Poisson score at the base is S(K)=K/mu-1, with E[S^2]=1/mu. Differentiating the output signed imbalance and applying Cauchy--Schwarz gives
+
+    |z'_1(0)|^2 = |E[H(K,1) S(K)]|^2
+       <= E[H(K,1)^2]/mu <= w_1(0)/mu <= (1+d) p_m(1)/mu.
+
+Derivative matching requires z'_1(0)=t exp(-m)(1-m). The strict condition (1) contradicts this. Thus Delta(h)>=c h^2 for all sufficiently small h. This applies to arbitrary h-dependent decoders, including coherent count-block preparations. The upper decoder is a single actual channel for all three labels. This gives a sharp exponent on an explicit parameter sector. Larger fixed m and the equality boundary of (1) remain outside this determination.
+
+For the physical finite-copy flag-swapped references, the uniform bidirectional approximation of the independently reviewed finite-grid note holds on every compact [m,m+1] with m>0. It gives the same Theta(h_N^2) excess over d in the regime N h_N^2 -> infinity, with exact input relative-entropy loss 2a/N for both references. The derivative obstruction uses the same Poisson score that supplies Fisher information 1/(m+a) for the recovered counts, linking the rare output constraint directly to the attainable statistical rate.
+
+An all-count obstruction from higher Poisson scores
+
+For any q in (0,1), m>0, and integer n>=1, the explicit inequality
+
+    t^2 ((m+a)/m)^n > 1+d                                      (2)
+
+precludes the n-th signed derivative feasibility problem and yields Delta(h)>=c h^(2n). In particular (2) with n=1 is a second explicit sector for the sharp Theta(h^2) result when q>q_all. For fixed q and large m, the first n satisfying (2) is asymptotic to (m/a) log((1+d)/t^2).
+
+To prove it, suppose the feasibility problem admits a kernel. The base recovered trace budget w_l(0)<= (1+d)p_m(l) holds on every l by the dual witness above. Set f_n(k)=(d/dx)^n [p_(mu+x)(k)/p_mu(k)] at x=0. The Poisson likelihood kernel gives ||f_n||^2_{L^2(p_mu)}=n!/mu^n, by taking n derivatives in each variable in exp(x y/mu). The output of the signed kernel H on f_n is the derivative of z_l at zero. The weighted contraction (4) of proof.txt applies to general positive matrix-valued kernels as it uses only |H|<=g. Its norm bound and exact derivative equality imply
+
+    t^2 n!/m^n = sum_l |z_l^(n)(0)|^2 / p_m(l)
+              <= (1+d) n!/mu^n,
+
+contradicting (2). This uses the entire target count law without fitting any tail tolerances or selecting an anomalous single output count. In the first-derivative case the two L^2 scores are precisely the Fisher scores of the source and recovered Poisson families. For higher derivatives the same identity gives the squared norms of the Charlier scores. The lower bound is for every positive quantum preparation, whereas the Chebyshev upper bound in proof.txt uses physical thinning on counts. The resulting large-m exponent bracket still has a gap.
+
+One exact rational choice in the first-score sector is q=4/5, m=1/100. Here t=16/25 and d^2=369/625. The source baseline is f_q(u)=9/50+sqrt(281)/50 < 26/50, whereas d>19/25, so sigma>0. Also a=log(5/4)>1/5 by integrating 1/s on [1,5/4]. Thus t^2(mu/m)>(256/625)21>2>1+d, and (2) applies with n=1.
+
+At exact base optimality the jet feasibility problem is entirely classical on the two output preparations
+
+For necessity in Section 2 of proof.txt, no F-coherence needs to be included in the limiting feasibility problem. Write W_l for its recovered base output and p=p_m(l). With X=|E><O|+|O><E|, both norm inequalities
+
+    ||p Q_+-W_l||_1 >= Tr[X(p Q_+-W_l)],
+    ||W_l-p Q_-||_1 >= Tr[X(W_l-p Q_-)]
+
+are equalities at every l. Their nonnegative gaps sum to zero, since the total signed witness is 2d and both base norm errors are at most d. If a Hermitian A saturates ||A||_1>=Tr(XA), each of its positive-eigenvalue vectors lies in the +1 eigenspace of X and each negative-eigenvalue vector lies in its -1 eigenspace. This follows term by term from the spectral formula for the trace pairing. Thus p Q_+-W_l, and hence W_l, is supported on span{E,O}. Since p_mu(k)>0 for every k and A_(k,l)>=0, each A_(k,l) is supported there as well. Average the channel with conjugation by U=E+F-O: U fixes P, interchanges Q_+ and Q_-, and preserves Tr[(E-O)A_(k,l)], so this preserves all the base errors and signed derivative equalities. Every resulting A_(k,l) is diagonal in E,O.
+
+Consequently the exact necessary base-and-derivative problem can be written using two arrays a_E,a_O>=0 with sum_l(a_E+a_O)(k,l)=1. Impose the signed derivatives in Section 2 of proof.txt, recovered base traces between (1-d)p_m(l) and (1+d)p_m(l), and the source inequality
+
+    sum_l [s_O(l)+sqrt((p_m(l)+s_E(l))^2-4 eta p_m(l)s_E(l))] <=d,
+
+where s_B(l)=sum_k p_m(k) a_B(k,l) and eta=q/u. The source formula is the two-by-two E,F trace norm plus the orthogonal O mass. The recovered base formula is the maximum of the trace and square root branches in proof.txt. Conversely these constraints give exactly the base errors and signed moments claimed in Section 2. They apply to the limiting kernel carried by sequences of arbitrary CPTP decoders. Away from the base, Section 3 additionally requires strict relative trace margin and strict source margin, and the independent review exhibits a boundary channel for which the trace error grows linearly.

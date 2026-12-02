@@ -1,0 +1,41 @@
+**proposition 133.1 (Uniform continuum construction, including equality).** Fix $q\in(q_{\rm all},1)$, put $\sigma=d-f_q(u)>0$, and fix $m\ge4a^2/\sigma^2$. For any fixed integer $r\ge0$ such that $tT_r(1+2a/m)\le1$, there is a single positive normalized preparation, independent of $h$ and $x$, with $\Delta(h)=O(h^{2r+2})$. For $r=0$ use $T_0=1$.
+
+Proof. Put $B=m/\mu$. For $r\ge1$ use the $r+1$ Chebyshev extrema on $[0,B]$, with signed weights $t$ times the evaluation-at-$1$ Lagrange weights. Their moments through $r$ are $t$, and their total variation is $V=tT_r(2/B-1)$. To see the last identity, the extrapolation weights have alternating signs agreeing with the Chebyshev values on the extrema; evaluate that interpolating polynomial at $1$. For $r=0$ take $\nu=t\delta_0$.
+
+Let $\Lambda=|\nu|+(1-V)\delta_0$. Prepare $E,O$ with node measures $(\Lambda+\nu)/2,(\Lambda-\nu)/2$ and stochastic kernels
+
+$$
+K_b(k,l)=\Pr\{\operatorname{Bin}(k,b)+\operatorname{Poi}(m-b\mu)=l\},
+\quad 0\le b\le B.
+\tag{133.1}
+$$
+
+Every row is positive and has trace one, including $b=B$ with zero added mean. Exactly,
+
+$$
+K_b p_{\mu+x}=p_{m+bx},\qquad
+K_b p_{m+x}=p_{m-ba+bx}.
+$$
+
+At the recovered base, $w=\pi$, $z=t\pi$. The actual source error is at most $f_q(u)+a/\sqrt m\le d-\sigma/2$: Poisson affinity gives $\|p_\alpha-p_\beta\|_1\le2|\sqrt\alpha-\sqrt\beta|$, and all source component means are at least $m^2/(m+a)$. Varying the source over the interval costs at most $4h$.
+
+For the recovered labels put $\lambda=m+x$ and $\xi=\nu-t\delta_1$. The identity
+
+$$
+\sum_l\frac{p_\alpha(l)p_\beta(l)}{p_\lambda(l)}
+=\exp\left(\frac{(\alpha-\lambda)(\beta-\lambda)}\lambda\right)
+$$
+
+and finite signed summation give exactly
+
+$$
+\sum_l\frac{(z_l(x)-tp_{m+x}(l))^2}{p_{m+x}(l)}
+=\sum_{j\ge0}\frac{x^{2j}}{j!(m+x)^j}
+\left[\int(b-1)^j\,d\xi(b)\right]^2.
+\tag{133.2}
+$$
+
+The first $r+1$ terms vanish; the remaining brackets have modulus at most $1+t$. The sum is bounded by $(1+t)^2e^{h^2/m}(h^2/m)^{r+1}/(r+1)!$. For $l\le\kappa/h$, component likelihood ratios to $p_{m+x}$ lie between $e^{-hl/m}$ and $e^h$. Choose $\kappa>0$ and then small $h$ so these ratios lie in $[1-d/2,1+d/2]$. The square-root branch applies there. Both omitted trace and target tails are bounded by $\Pr\{\operatorname{Poi}(m+1)>\lfloor\kappa/h\rfloor\}=o(h^A)$ for every fixed $A$. The full block norm is at most their combined mass there. The square-root inequality then proves the uniform bound. This proof permits $V=1$; it makes no finite-cell correction at potentially zero entries.
+
+If $V<1$, split the unused mass positively between $E$ and $O$ at $b=0$. This gives strictly positive $E,O$ cells at every count pair and is a strict reference on $\mathcal F_r$ for Theorem 131.1. Equality $V=1$ alone does not give that reference qualification.
+

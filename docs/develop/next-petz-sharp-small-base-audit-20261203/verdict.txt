@@ -1,0 +1,43 @@
+ACCEPT, as ordinary mathematics, the submitted sharp-small-base claims
+with their exact hypotheses. Both displayed sectors give Theta(h^2).
+The single-count sector is contained in the all-count first-score
+sector. The higher Charlier obstruction and the exact base reduction
+to E,O arrays are valid for arbitrary quantum preparations.
+
+The certificate q=4/5,m=1/100 is exact: sigma>0 follows from
+(9+sqrt(281))/50<26/50<38/50<sqrt(369)/25, and
+log(5/4)>1/5 implies t^2(mu/m)>5376/625>2>1+d.
+It also satisfies the single-count sector.
+
+SHARPENING PROVED HERE: for fixed q>q_all,m>0,
+
+ Delta(h)=C(q,m)h^2+o(h^2),
+ C(q,m)=(1/(8d)) min_A sum_l [sum_k p_mu(k)(k/mu-1)
+                   (a_E-a_O)(k,l)-t p'_m(l)]^2/p_m(l).
+
+The minimum is attained over all nonnegative row-stochastic E,O arrays
+with exact base signed outputs, recovered trace caps, and the exact
+source-norm constraint. These are precisely the base feasibility
+constraints, not a thinning-mixture restriction. Sections 7--9 of
+proof.txt prove the formula, attainability, and convergent finite
+SOCP lower/upper brackets. No closed-form or certified numerical
+minimum is claimed. At the rational example the exact bracketing
+formulas evaluate to approximately 2.162483 <= C <= 6.663414.
+
+The factor 1/8 requires h-dependent midpoint centering. Strict trace
+and source slack are supplied by mixing with the constant preparation;
+a finite signed correction preserves every row trace. The prior
+audit's boundary-channel counterexample remains valid. Its unmodified
+fixed channel does not acquire a quadratic error merely from its jets.
+
+For the actual flag-swapped physical references, retain the full spin
+record and the additive C_phys/N comparison. If h_N->0 and
+N h_N^2->infinity, the physical excess divided by h_N^2 tends to the
+same positive C in either sector. The exact relative-entropy loss
+2a/N is per copy; the tensorized N-copy loss is 2a.
+
+KERNEL ACCEPTANCE: NOT RUN, NOT CLAIMED. This is an ordinary proof,
+not Lean or official formal acceptance. No repository edits, Lean,
+Pro, extra workers, network calls, or remote mutations were used.
+Only proof.txt and verdict.txt were created in this persistent audit
+directory. No task-created worktree or temporary artifact remains.

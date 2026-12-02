@@ -1,0 +1,42 @@
+**theorem 132.1 (All-decoder tail inequality).** Fix $0<q<1$, $m>0$ and an integer $r\ge1$. Every base-optimal positive normalized preparation matching signed jets through $r$ necessarily satisfies
+
+$$
+tT_r(1+2a/m)\le1+d.
+\tag{132.1}
+$$
+
+If this inequality fails, $\Delta(h)\ge c h^{2r}$ for all sufficiently small $h$, for some $c>0$, over all quantum decoders.
+
+Proof. By §129 reduce the limiting base problem to diagonal rows while preserving $H$. Multiply the signed generating identity through order $r$ by $e^{\mu+x}$ and differentiate. With $(k)_j$ denoting the falling factorial, exact matching gives
+
+$$
+\frac{\sum_k\rho_k H(k,l)(k)_j}{\pi_l}
+=t(\mu/m)^j(l)_j,\qquad 0\le j\le r.
+\tag{132.2}
+$$
+
+For $l\ge1$ set $\nu_l=\sum_k\rho_kH(k,l)\delta_{k/l}/\pi_l$. Its total variation is at most $w_l(0)/\pi_l\le1+d$. Expand $k^j$ into falling factorials in (132.2) to get
+
+$$
+\int y^j\,d\nu_l(y)\longrightarrow t(\mu/m)^j,
+\qquad 0\le j\le r.
+\tag{132.3}
+$$
+
+The absolute tail beyond $k>(1+\varepsilon)l$ is negligible in every such moment, for each fixed $\varepsilon>0$. Indeed $|H(k,l)|\le1$. Starting at $K=\lfloor(1+\varepsilon)l\rfloor+1$, the consecutive ratio of $\rho_k(k/l)^j$ is $\mu(1+1/k)^j/(k+1)\le1/2$ for large $l$. Its tail sum is at most twice the first term. Stirling's estimate gives
+
+$$
+\log\frac{\rho_K(K/l)^j}{\pi_l}
+=-\varepsilon l\log l+O(l),
+$$
+
+which tends to minus infinity. This controls the whole tail for every fixed polynomial of degree at most $r$; it does not presume compact support of $\nu_l$.
+
+Test (132.3) against $T_r(2y/(1+\varepsilon)-1)$, bounded by one on $[0,1+\varepsilon]$. The head contributes at most $1+d$, and its omitted absolute polynomial tail tends to zero. Hence
+
+$$
+\left|tT_r\left(\frac{2\mu}{m(1+\varepsilon)}-1\right)\right|\le1+d.
+$$
+
+Let $\varepsilon\downarrow0$ to prove (132.1). Failure excludes the jet-feasibility problem; Proposition 129.2 supplies the power lower bound. The proof uses actual row capacity on every input count and the entire large-output-count tail, so it includes correlated count-dependent rows and arbitrary coherent decoders before base reduction.
+
