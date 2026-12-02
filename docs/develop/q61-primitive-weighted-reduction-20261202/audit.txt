@@ -1,0 +1,244 @@
+Q6.1 proof audit
+
+The threshold family, the two arithmetic obstructions, the fixed-controller
+language obstruction, and the finite-horizon closure are correct in the
+stated model. The rank-four conclusion concerns reachable displacements
+along closed Alice control walks. The extra branches are strictly dominated
+in the finite-horizon maximization. The #68 application is valid, and its
+rank-only restriction already follows directly from the original compiler.
+
+Reviewed inputs
+
+proof.txt SHA-256
+50da6faa1be485e49a7c09585cf9aa7f5ed9616403a441e315b11b9873384188
+replay.py SHA-256
+0ff87d4e38182aa591c2a3790b2c941bdbd594dd9b488ac3e39148c760cdb1c8
+The archived primary HTML at
+../q61-nondiscrete-two-coordinate-next/independent-review/primary.html
+matches the hash in proof.txt. I checked §2.2, the displayed formula
+preceding (6), (6) itself, and Question 6.1 in that copy. The publication
+comparisons use the local objects at the cited merge commits. The arXiv
+version check uses the archived v1 and the adjacent publication evidence.
+https://arxiv.org/html/2603.21449v1#S4.E6
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+
+1. Literal objective and matrix guards (proof.txt lines 44–156)
+
+The paper allows directed parallel edges and loops. The displayed maximin
+chooses a whole legal H-walk, then minimizes over whole legal G-walks with
+both Bob endpoints free. The nearby prose prints H for the Bob walk.
+The recurrence conditions on Bob's last edge, so A_j is the minimum over
+compatible paths with terminal vertex j. Starting with every A_i = 0 and
+minimizing the last vector implements both free endpoints. Constraining
+Alice to start at P is a restriction of the outer maximum. All prefixes,
+including those with a wrap outside its guard, are legal Alice walks.
+
+For each matrix the coordinatewise diagonal upper bounds sum to the input
+mean because the column increments sum to zero. Mean equality forces
+each bound individually to be attained. The four inequalities with state 0
+give exactly the stated rectangle, and the remaining two inequalities
+follow from the unit-square bounds. On the weak guard the update adds d
+to the two actual score differences. The test makes A_2 - A_1 <= 0 one of
+these inequalities. On the square the test changes only score 2, by
+-max(0,y-x). The reset outputs min(A) in every coordinate, and its mean
+equals the input mean exactly for a constant vector.
+
+The closed wrap overlaps cause no ambiguity on physical forward
+preparations from zero. Positive r forces the unique representative
+{r alpha} in (0,1), since r alpha is irrational. The initial coordinate
+is exactly zero, inverse guards contain the literal shifted endpoints,
+and holds give each finite grid at a common horizon. For an exact return,
+mean telescoping forces the forward guards, the joint test and the reset
+all to be tight. Conversely, after a passing test, reversing the tight
+forward letters uses each inverse on its image guard and reaches zero.
+After a failed test, the canonical inverse suffix has final scores in
+[-(y-x),0] by monotonicity and translation equivariance. The state-2
+diagonal path realizes the lower bound in its terminal coordinate, so
+the final reset reads -(y-x). Other words may have a better negative
+payoff, hence the finite maximum in (4) is needed.
+
+2. Forced counts and the asymptotic threshold (proof.txt lines 158–217)
+
+Every complete circuit has exactly n and m forward slots of the respective
+types and the matching reverse slots, including when either count is zero.
+The only extra edge is the -3 loop at P. It cannot alter the counts or
+change a constant incoming vector except by its scalar decrement.
+The reset gives scalar gains for each completed circuit. If G is the
+largest full-circuit gain and theta=G/L, then -2<=theta<=0. At P all
+completed blocks earn at most theta times their lengths. If the terminal
+fragment has r<L edges, its gain is at most 2r, giving an upper error at
+most (2-theta)r. Repeating the maximizing circuit and padding at P with
+the -3 loop gives lower error at most 3(L-1). From any other Alice start
+the initial path to P ends in the reset after fewer than L edges. Its
+payoff and length change the bounds by constants at fixed n,m. This proves
+the same value from every prescribed vertex and for the free Alice start.
+
+Each full-circuit gain is in K and is at most zero. Zero forces every
+edge to be tight, including C at the physically forced forward phases.
+A passing C permits the inverse return in exactly the forced slots.
+On failure the finite set of full-circuit gains has strictly negative
+maximum. Consequently V=G/L in K and V>=0 exactly when the n-phase is
+at least the m-phase. Equality of the two phases occurs exactly at n=m,
+including n=m=0. The graph has L vertices, a fixed complete three-state
+Bob, and one fixed finite alphabet of payoff entries. The locally
+repeated matrix templates are also fixed, while the number of physical
+Alice edges grows with n+m. If Bob's start is prescribed, the first-step
+spread bounds the difference from free-start endpoint scores uniformly
+over words. The bound propagates by monotonicity and shift equivariance,
+which suffices for the limiting value.
+
+3. Presburger, independent summaries and actual wrap words (lines 219–286)
+
+For m=1, every arithmetic progression of n has dense phases and contains
+both strict outcomes arbitrarily late. Unary Presburger sets are
+ultimately periodic, proving the two-count nonsemilinearity by slicing.
+On the four-integer floor promise, specialize m=1,l=0 and eliminate
+quantifiers over integer inequalities and congruences. In a nonconstant
+affine atom, u n+v floor(n alpha)-w has the nonzero slope u+v alpha
+and a bounded remainder. All inequality and equality atoms eventually
+stabilize. With common congruence modulus h, only the two residues
+(n mod h,k mod h) remain. For any first residue s, n=s+hq makes
+t={n alpha/h} dense. The interval r/h <= t < (r+1)/h is exactly
+k mod h = r, and the phase there is ht-r. Both strict outcomes
+occur arbitrarily late in each such residue cell. This also covers
+the exact coefficient presentation since n alpha-k has coefficients
+(-k,n) in (1,alpha), related to (1,sqrt(2)) by an integral basis change.
+
+Every attainable x and y can be paired with each other. Identifying two
+distinct x values in a finite summary is contradicted by a reachable y
+strictly between them. Swapping the roles gives the other direction.
+The argument permits the other coordinate to be supplied exactly.
+The restricted return
+syntax in §3 is regular over the physical wrap letters. Counting both
+forward types by Parikh projection gives precisely the nonsemilinear
+threshold set if one retains only zero-payoff returns, which proves
+nonregularity for the full zero-return language as well. These
+obstructions concern the stated encodings and recognizers. Exact
+quadratic arithmetic decides the predicate for this family.
+
+4. Rank and closure (proof.txt lines 288–374)
+
+For an arbitrary old nonempty closed walk, the new cycle phases are
+distinct even if the old walk repeats vertices. Entry uses e_0, body
+edges use e_j, and exit uses e_(b-1) under projection. This holds for
+b=1, where entry, body and exit all project to the same old self-loop.
+The new vertices are reachable from s and reach s. The old graph
+retains its closed walks and hence period one. Projection fixes every
+old Alice start and maps a new free-start walk to a legal old
+free-start walk of the same length.
+
+For a given input choose T so delta=p_min-(2-T)>0. For every fixed
+Bob walk, the projected payoff exceeds the augmented payoff by at
+least delta times the number of new Alice edges used. Taking the
+minimum on the same Bob walk set preserves the inequality. Old words
+give equality of optimized payoffs at each horizon, and strictness
+excludes any positive-horizon word using a new edge from the set of
+finite-horizon maximizers. The argument works also with a prescribed
+Bob start. The same bound shows that an asymptotically optimal sequence
+uses new edges with density tending to zero. An instance-dependent T
+is computable over K, and a fixed input payoff alphabet permits one T
+for the whole class. Thus the threshold and membership status transfer
+exactly, including for a value outside K if such an input exists.
+
+For every d>=3 and any surjection onto three classes, the entry sends
+all Bob scores to a constant and the body keeps each class constant.
+Minimizing over the d sources gives the three-class recurrence because
+each class is nonempty and all ordered pairs are present. The tight
+potential is the unweighted mean of the three class scores, which is
+the relevant mean even with unequal class sizes. The common charge
+-T leaves differences intact. Any reachable phase pair can be prepared
+at any chosen U_j by holds. At that phase, one forward edge and b-1
+holds close in Alice's control and realize one of
+  (alpha,0), (alpha-1,0), (0,alpha), (0,alpha-1).
+Each has a physically reachable interior guard witness. Their integer
+span is Z[alpha]^2 and has rank four over Q. Its Q-span is K^2, so a
+nonzero K-linear form maps the span onto K and cannot give a discrete
+real subgroup on the generators. The body also has the literal test C
+at price -T. The walks return to the same Alice control vertex and can
+move the Bob scores projectively. For H_(n,m), use the -3 loop and T=6
+uniformly. The actual threshold computation occurs in the forced cycle.
+
+Section 6 writes the complete Bob model with one edge per ordered
+pair including loops. The same proof covers parallel Bob edges with
+complete support. Keep every old physical payoff and put the same
+lifted fee on all Bob edges having the same endpoints on each new
+Alice edge. Domination compares against each actual old fee, and the
+class recurrence on the new edges follows because copies give the same
+candidate. The diagonal proof uses loops.
+
+5. Attribution and literal Q6.1 scope
+
+At its pinned merge, Theory #68 Theorem 22.1 already gives the
+negative answer to finite exact output in a representation with
+decidable zero comparison, with complete nine-state Bob, constant
+payoff alphabet and every reduced value in K. Halting gives V>0 and
+nonhalting gives V=0. Thus V>=0 is true on the whole reduced class.
+The closure transfers the equality test and exact-output result.
+The new three-state weak threshold is decidable. General field
+membership remains open in the sources audited.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/52f0aed1800aac5ecf528ddf19a28383fea76410/docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#L3098
+
+The same pinned manuscript already contains the general diagonal
+realization (§2), coupled order guards and a scalar-parameter closed
+threshold (§3), the independent quadrant rotation and a distinct
+finite-track presentation obstruction (§4), and independent dense
+two-coordinate physical preparation with a fixed alphabet (§8).
+There is further overlap in the rank claim for the original #68 hard
+family. Its §22 keeps the §8 preparation loops at P with all wrap
+branches. From physical zero the simulation and clock scores factor.
+The two differences among simulation states with a common clock state
+cancel the clock scores exactly. The four single-step preparation loops
+therefore already realize the four rank generators, scaled by three,
+on reachable scores. The new claims here are the forced count-indexed
+threshold with an explicit evaluator, its promised-floor and
+finite-summary obstructions, the actual-wrap return-language result,
+and the uniform closure adjoining an explicit order comparison and
+rank-four dynamics to any input in the stated complete-Bob class.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/52f0aed1800aac5ecf528ddf19a28383fea76410/docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#L365
+
+Corollary 23.8 supplies the same rectangular matrix template. The
+domination argument is the length-preserving projection of later
+Theorem 29.2, whose new branch has uniform reset payoffs. The extension
+here uses that argument with a recurrent, state-dependent gadget.
+The relevant rank is global reachability in the original control
+graph. Strict domination keeps the new edges out of finite maximizing
+words, and the theorem gives no rank claim for the optimal part or
+for every possible finite-history refinement.
+
+Theory #216 Theorems 22.1 and 23.1 concern complete two-state Bob with
+a one-coordinate clipping recurrence, certificate hypotheses, and a
+particular exact-value family. Its finite automata use a substitution
+encoding of an irrational word and arithmetic of phases. The present
+obstructions target a Presburger predicate in the given counts, two
+independent finite summaries, and regular recognition over physical
+wrap words. They are compatible with the #216 results. Earlier #196
+supplies the marked strip calculations reused in #216.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/37fcbfb62f454c498c912e60e63eef783b68d3d1/docs/develop/theory/MEYEROVITCH_YOUNG_VARIABLE_POSITIVE_ADVANCES.md#L2488
+
+6. Replay
+
+python3 -B replay.py exited 0. The integer pairs encode three times
+each score in (1,sqrt(2)). The mixed-sign comparison uses the norm,
+and isqrt(2*n*n) is exactly floor(n sqrt(2)) for n>=0.
+The compatible-walk oracle independently enumerates each Bob start
+and sequence of destinations, accumulating the edge costs and taking
+terminal minima. The run reported 289 preparation/test/return pairs,
+21 period games with 7,737 full words and 106,947 brute-force Bob
+walks, both strict outcomes in 385 sampled residue cells, and 3,959
+projection words with 581,952 brute-force Bob walks, including 2,616
+word and prescribed-start comparisons. The four-state lift had 49
+preparations and eight phase/shift witnesses. The CLI returned
+V(0,1)=-1/12 and V(4,4)=0. The former illustrates why the negative
+canonical return -(sqrt(2)-1) is distinct from the optimal complete
+circuit gain -1/3. Density, the infinite Presburger obstruction and
+uniform closure follow from the mathematical arguments above.
+
+I also ran an in-memory graph check using the replay's exact arithmetic.
+It rebuilt the forced graph with the -3 loop for 0<=n,m<=3 and verified
+2,496 finite-horizon bounds over all prescribed Alice starts, through
+horizon 2L+1 for each game. The sampled instances used 19 payoff entries
+in total. Additional closure fixtures covered a length-one old walk
+with three Bob states and a length-three old walk with five Bob states
+and a repeated old vertex. They checked 2,405 and 5,481 words
+respectively, including exact old-start and free-start optima, four
+and twelve phase/shift witnesses, and the test on both sides of the cut.

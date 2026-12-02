@@ -1,0 +1,279 @@
+Independent audit of the complete simple graph reduction for Q6.1
+
+Audited proof.txt, SHA-256
+dc9f8a32d089b3fa20f2c6207154f596315bbe54a06bab66407f92a828c0b992.
+
+Verdict. The literal free-endpoint finite-horizon reduction is correct,
+including the full optimizing-word correspondence and the polynomial-size
+construction. The finite-horizon result also holds with a prescribed
+Alice start. The current proof gives the correct periodicity scope at
+lines 114–119. A two-loop example below shows why the prescribed-start
+lift may need one transient arc.
+
+1. Game convention and the line graph (proof lines 3–42)
+
+Section 2.2 of Meyerovitch–Young v1 defines walks as words in actual
+edges, with parallel edges and loops allowed. In displayed (6), Alice
+maximizes over W_n(H), Bob minimizes over W_n(G), and both sets use free
+endpoints. The nearby game description prints W_n(H) for Bob. Equation
+(7), the definition of M(p,v→w), and §5 confirm the convention in (6).
+Question 6.1 uses that value with K = Q(sqrt(2)) payoffs. Prescribing
+Alice's initial vertex is an extension of the displayed game.
+https://arxiv.org/html/2603.21449v1#S2.SS2
+https://arxiv.org/html/2603.21449v1#S4.E6
+https://arxiv.org/html/2603.21449v1#S4.E7
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+
+Each line walk has n arcs between n+1 vertices e_0,...,e_n. Dropping
+e_0 gives precisely the n paid original edges. Consecutive original
+edges are compatible because every retained line arc encodes head-to-tail
+adjacency. A legal nonempty word has a lift from any predecessor
+entering its first edge's tail. Such a predecessor exists at every
+vertex because a positive common connector length exists. When Alice
+starts at u, any fixed e_0 entering u lifts every word from u, and the
+first retained arc forces the emitted first edge to leave u. The free
+line endpoint is the last original edge e_n and hence leaves its head
+free. Parallel edges remain distinct labels. At n=0 the empty word
+has score 0 and all permitted starting labels represent it. If m is
+an original common length, connecting head(e) to tail(f) in m steps
+and then taking f gives a line walk from e to f of length m+1.
+
+For any legal Alice word and any of its lifts, target-pair payoffs
+agree step by step on every legal Bob lift. Thus the free-endpoint
+minima agree, and the projection of the full Bob argmin is exactly
+the original argmin. Every legal lift of any original minimizer is a
+minimizer. The same projection and lifting assertions apply to the
+Alice argmax under the stated start convention.
+
+2. Completion, short horizons and the count margin (lines 44–111)
+
+Write A=C and m=m_G for Bob, and A=C'=M_G and m=m_H for Alice.
+The single completed payoff table charges -M_H whenever Alice's arc
+was added, +M_G when Alice's arc is original and Bob's was added,
+and the inherited target-pair payoff otherwise. In particular, a pair
+of added arcs has payoff -M_H. This follows from Step 3 applying its
+charge against every Bob arc. C'=M_G bounds all Bob arcs on every
+original Alice arc because M_G ≥ C+1.
+
+For n≥m a length-m interval containing any indicated arc can be
+selected inside the horizon. Its endpoints have an original length-m
+connector. For an interval of length ℓ≤m with k≥1 added arcs, Bob's
+old cost against an original Alice word is at least kM_G−(ℓ−k)A and
+his replacement costs at most ℓA. For Alice the old block is at most
+−kM_H+(ℓ−k)A against each completed Bob walk, and the new block is at
+least −ℓA against each of those same walks. In either direction the
+improvement is bounded below by
+
+  k(M_X+A)−2ℓA = k+2A(mk−ℓ) ≥ k.
+
+For 0<n<m a legal walk can be grown from the given initial vertex
+using positive outdegree and free terminal vertex. The whole-word
+improvement is at least 1+2(m−n)A. This also allows Bob's initial
+line vertex to be kept. For the general count claim, use the disjoint
+full blocks of length m and the final short suffix. Every replaced
+full block keeps both boundary vertices, and the suffix keeps its
+initial vertex and may change the terminal vertex. Thus the repaired
+walk has the same length and prescribed start, and all block margins
+add. A short suffix can genuinely lack a legal replacement with the
+old terminal vertex, as the replay also checks.
+
+For Alice, the repaired word is chosen without reference to Bob. The
+completed admissible set of Bob walks is exactly the same before and
+after repair. If P(q,p')≥P(q,p)+k for each q in that set, then taking
+the minima yields W(p')≥W(p)+k, even if the minimizing q changes.
+For Bob, the decrease applies against each original Alice word. It
+implies W_completed(p)=W_original(p) on those words with exactly the
+original minimizing responses after projection. For Alice, strict
+improvement excludes every completed maximizing walk using an added
+arc. For near optimization, the number of added Alice arcs is bounded
+by the deficit from the length-n maximum. The number of added Bob
+arcs is bounded by the excess above the inner minimum against the
+original Alice word. The stated o(n) consequences follow for o(n)
+deficits, and Alice's normalized deficit tends to zero when her
+prefix rate tends to the limiting value.
+
+3. Period claim (lines 112–119)
+
+Use prefix scores W(p[1,n])/n to define attainment. Any purely
+periodic completed Alice arc word with an added arc has k_n/n tending
+to a positive period frequency d. Its normalized prefix scores have
+limsup at most V−d by the deficit bound. A purely periodic attaining
+completed word therefore uses only original arcs, and its emission
+is a purely periodic attaining original word. For an eventually
+periodic attaining word the same argument excludes added arcs in
+the recurring tail, and allows a finite number in the transient.
+Conversely, in the free-start game, for an original legal period
+e_1,...,e_r choose
+e_0=e_r. The line arcs then repeat with the same period. The emission
+and this lift preserve the least period, since the targets recover
+the original word and the preceding symbols determine the sources.
+
+With a prescribed line start e_0, pure periodicity for this sequence
+requires e_0=e_r. Otherwise the lift is periodic from its second arc
+with the original period, and each prefix still has its original
+payoff. For a counterexample take Bob to be one loop and Alice one
+vertex with distinct loops a,b paying 1,0 respectively. The original
+a^∞ is legal, purely periodic and attains V=1 from the sole vertex.
+Prescribe b as the line start. The lift starts b→a and continues on
+a→a. Every purely periodic line walk starting at b returns to b
+in every period r and earns at most (r−1)/r. Alice's line graph in
+this example is already complete.
+
+The current §4 states the correct distinction between arc words and
+emitted words. Pure periodicity of the emitted word is preserved in
+both start conventions. The finite-horizon theorem and the limiting
+value are unaffected by the choice of predecessor.
+
+4. Bit complexity and limiting scope (lines 121–155)
+
+With explicit input, the two line vertex counts are N_G=|E(G)| and
+N_H=|E(H)|. Each output graph has N_X^2 arcs, including loops. The
+payoff table has N_G^2 N_H^2 entries. All existing values can be
+copied in the rational basis 1,sqrt(2). For binary rational numerators
+and denominators, computing max(1,ceil(max(|a|+2|b|))) uses rational
+arithmetic of polynomial bit length without comparing irrational
+numbers. No common denominator over the table is required. Starting
+from the Boolean adjacency matrix, successive powers up to
+(N_X−1)^2+1 find the least common positive length by Wielandt's bound
+for N_X≥2 (naive Boolean multiplication gives O(N_X^5) operations).
+A primitive singleton has a loop and common length 1. The chosen
+integers have bit length O(1+log C+log m_G+log m_H), since
+M_H=O(m_G m_H C). At most two new payoff values appear. No horizon
+enumeration enters the reduction.
+
+For completeness, the real limit exists over K with either Alice
+start convention. Write A_n for the original free-start maximum.
+For a legal concatenation uv, W(uv)≥W(u)+W(v) by restricting any Bob
+walk to the two blocks. Fix an optimal length-n Alice word, repeat it
+with length-h primitive connectors, and use an initial length-h
+connector for a prescribed start and bounded terminal padding at each
+horizon. If original payoffs have absolute bound C, the liminf of
+the normalized maxima from either start convention is at least
+(A_n−hC)/(n+h). Let n tend to infinity along a free-start limsup
+subsequence. The prescribed maxima are bounded above by the free
+maxima, so both limits exist and agree. The reduction preserves all
+A_n exactly, and also each prescribed-start maximum with its matched
+predecessor. Thus all threshold comparisons and field membership
+transfer both ways, since complete simple digraphs with loops already
+form a subclass of the original free-start inputs.
+
+The reduction leaves general field membership open and supplies a
+polynomial construction of an instance. The claim is about the
+offline minimum over free Bob endpoints. For example, a missing
+one-step Bob transition has endpoint-conditioned score +∞ before
+completion and a finite score after completion. Therefore equality
+of the complete endpoint matrices M(p), or of the non-improvable
+walks and paired shifts defined using those matrices in §5, is
+outside the asserted correspondence. Period transfer in §3 of this
+audit concerns attainment of V by a given Alice sequence. Existence
+of such a sequence for all quadratic inputs and the Q6.2 shifts or
+periodic points remain separate assertions.
+https://arxiv.org/html/2603.21449v1#S5
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma2
+
+5. Source overlap and attribution
+
+Meyerovitch–Young v1 supplies the edge-word model (§2.2), max-min
+order and normalization ((6)–(7)), and the exact-length connector
+fact (Lemma 4.3). Lemmas 4.6–4.7 use these connectors and bounded
+prefix/suffix costs to control endpoint-dependent matrices for
+non-improvable words. The proof of Theorems A and B uses a one-vertex
+Alice graph with parallel loops for the covering-radius instance.
+Corollary 5.4 proves periodic equilibrium strategies in the integer
+payoff setting. The line graph uses the same pairwise adjacency as
+the edge shift in §5. The inspected statements give the model and
+connector ingredients. The all-horizon, two-sided completion with
+constant finite penalties and its argmin/argmax description are the
+conclusions established by the submitted argument.
+https://arxiv.org/html/2603.21449v1#S4.Thmlemma3
+https://arxiv.org/html/2603.21449v1#S4.Thmlemma7
+https://arxiv.org/html/2603.21449v1#S5.p2
+https://arxiv.org/html/2603.21449v1#S5.Thmlemma4
+
+Merged Theory #68 is §22, Theorem 22.1, of
+MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md.
+The read-only local origin/dev contains merge 52f0aed1800aac5ecf528ddf19a28383fea76410.
+The §22 bytes at lines 3098–3260 agree with the merge (SHA-256
+6ae5516a5d97924673c833315f29ecc622ff6f86435f0085357b5ca49791164f).
+Theorem 22.1 gives r.e.-completeness of V>0 and co-r.e.-completeness
+of V=0 for primitive Alice and complete nine-state Bob under
+computable many-one reductions. Its halting compiler uses a fixed
+finite payoff alphabet and promises V∈K on every output. It rules
+out a total exact output with decidable zero comparison, including
+under that promise. Section 2 already uses primitive connectors
+to handle a prescribed Alice start. The compiler keeps the all-pairs
+Alice connectors of §8, but its distinct and clock-decorated parallel
+Alice edges remain present. Bob's nine-state product is already
+complete simple with loops. The existing source therefore overlaps
+on the game, the connector method, and this particular hardness
+family. The general all-horizon claim and preservation of optimizing
+edge identities under joint simplification come from the audit target.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/68
+https://github.com/the-omega-institute/trureturing-source-theories/blob/52f0aed1800aac5ecf528ddf19a28383fea76410/docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#L3098-L3260
+
+For the transferred hardness, keep that Bob graph as is and apply
+the line graph and completion only to Alice. The original Alice
+adjacency, including the decorated connectors, has an edge for every
+ordered pair. Its line graph therefore always connects at length 2.
+Using a single integer C_0 bounding the entire compiler alphabet,
+take one new Alice penalty −(3C_0+1) for the whole family. This keeps
+nine Bob vertices and a fixed finite alphabet for both-complete
+hardness, as well as the V∈K promise. The semidecision bounds in
+§22 restrict to this subclass, giving the same completeness results.
+The hard family has V=0 or V>0, so the weak comparison V≥0 is always
+true on these witnesses. The equality and strict-comparison hardness
+give no instance with V outside K.
+
+There is a closer prior finite-horizon reduction in trureturing
+dev 7195c927c96a211004d2b74dc3ff5635aa2ead0b, in the blueprint and
+Lean theorem MeyerovitchYoungQ61Complete.finite_horizon_reduction.
+Its Theorem 1.1 uses a Bob register to enforce Alice joins, replaces
+bad joins with fixed-length connectors and a short-suffix repair,
+and completes Bob with a large positive cost. Its Bob completion
+is the same local comparison used in Step 2 here, with a cost-range
+bound and after taking minima over parallel Bob edges. It already
+obtains exact finite scores after an explicit free-start boundary
+correction and preserves the maximizing original Alice words. A
+complete matrix family can be presented by one Alice vertex with
+one loop per matrix and then by the complete line graph on those
+loops. Consequently the earlier reduction already implies the
+free-start limiting equivalence to the two-complete-simple class.
+The submitted construction directly preserves the unshifted
+finite-horizon values, keeps both players' edge identities, treats
+a prescribed Alice start, and supplies the two-sided count margin.
+The current proof.txt credits this prior reduction at lines 140–148.
+The earlier theorem's Lean status belongs to that theorem.
+https://github.com/the-omega-institute/trureturing/blob/7195c927c96a211004d2b74dc3ff5635aa2ead0b/Blueprint/D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.md#L9-L25
+
+6. Independent exact-arithmetic replay
+
+I used Bob edges ((0,0),(0,1),(1,0)) and Alice edges
+((0,0),(0,1),(0,1),(1,0)), indexed in the displayed order from zero.
+For Bob edge i and Alice edge j, use payoff (a+b sqrt(2))/6 with
+a=((3i+5j) mod 13)−6 and b=((7i+2j) mod 9)−4. Compare pairs by
+subtracting and using the common sign when the coefficients have the
+same sign or either is zero. For opposite signs, the sign is
+sgn(a) sgn(a²−2b²). Both line graphs have least common length 3.
+The resulting C, M_G, M_H are 3, 16, 81.
+
+I enumerated original edge tuples, filtering by adjacency and the
+requested start, and independently enumerated completed line vertex
+tuples. I used direct sums for the original Bob minimum and argmin,
+all-zero initial scores and unrestricted terminal minima for the
+completed Bob dynamic program, and direct sums over completed Bob
+walks for its projected argmin. For the block checks I chose the
+first legal connector in lexicographic order, fixed the initial
+vertex for the short suffix, and used direct Bob sums or the sum of
+the per-position minimum difference over all completed Bob arcs for
+Alice's uniform margin.
+
+The replay passed every horizon n=0,...,5 with Alice free and with
+each of the four prescribed predecessor edges (30 cases). It passed
+504 original Alice lift score/argmin checks, 10,416 Alice uniform
+count-margin checks, and 105,680 Bob count-margin checks against
+original Alice lifts. All 32 simultaneous-added-arc entries took
+the Alice penalty. The repair cases included 2,080 Alice and 196 Bob
+short suffixes with no legal replacement at the original endpoint,
+counted across the enumerated player words and starts. The periodic
+counterexample was also enumerated for periods 1 through 9, with
+the all-period obstruction proved in §3 of this audit.
