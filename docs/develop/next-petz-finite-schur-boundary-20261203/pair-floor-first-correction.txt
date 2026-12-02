@@ -1,0 +1,137 @@
+Strict negative first finite-copy correction to the physical recovered pair floor
+3 December 2026
+
+In the actual faithful ordinary Petz three-label experiment of proof.txt,
+let a=-log q>0, t=exp(-2a)=q², d=sqrt(1-t²), and fix m>0. For the
+physical recovered pair distance d_N=||R_+^⊗N−R_-^⊗N||_1/2,
+
+ d_N = d + (m d/N) [sqrt(1-(2a/sinh(2a))²)-1] + O(N^(-2)).       (1)
+
+The remainder is uniform on compact subsets of a,m>0. The coefficient
+is strictly negative. This statement retains the recovered state
+lengths and the full spin-block masses. It supplies the signed
+pair-floor correction, while the deciding source optimum on the exact
+pair face remains separate.
+
+1. Exact conditional spin states and their two leading levels
+
+The actual R_± have Bloch length R=sqrt(1-c²(1-b²)), with
+c=exp(-2a/N), b=1-2m/N-1/N² and alpha=sqrt(1-c²).
+Put r=cb/R and s=alpha/R, so r²+s²=1 and r,s>0 for large N.
+The real single-spin upper eigenvectors can be written
+u_+=(cos(theta/2),sin(theta/2)), u_-=(cos(theta/2),−sin(theta/2))
+for cos(theta)=r, sin(theta)=s. Use the orthogonal lower eigenvectors
+v_+=(−sin(theta/2),cos(theta/2)), v_-=(sin(theta/2),cos(theta/2)).
+Then <u_+,u_->=<v_+,v_->=r, <u_+,v_->=s and <v_+,u_->=−s.
+
+The Schur decomposition of proof.txt gives exactly the same block
+masses p_(N,L) for the two recovered tensor powers, since their
+single-copy eigenvalues are the same. Conditional on L put n=N−2L.
+The two conditional states are diagonal in their own spin
+eigenframes, with masses proportional to w^j, j=0,...,n, and
+w=(1-R)/(1+R). For n>=1 their top vectors, normalized in the
+tensor inner product, are
+A_±=u_±^⊗n,
+B_±=(1/sqrt(n)) sum over slots l of u_±⊗...⊗v_± at l⊗...⊗u_±.
+Here and below P(v) denotes the projector of a unit vector v.
+
+The total conditional mass above j=1 is O(w²), uniformly in n.
+For n>=1 the j=0 mass is 1−w+O(w²) and the j=1 mass is
+w+O(w²); these follow directly from the finite geometric sum,
+including n=1. Hence the conditional pair difference in full
+trace norm is
+ H0 + w(H1−H0) + O(w²),   H0=P(A_+)−P(A_-), H1=P(B_+)−P(B_-).
+
+2. The exact derivative in a spin block
+
+Let T=r^n, D=sqrt(1-T²), k=sqrt(n) r^(n−1)s, and
+z=r^n − (n−1) r^(n−2)s², with the second term zero at n=1.
+Expanding the slot sums gives
+ <A_+,A_->=T, <A_+,B_->=k, <B_+,A_->=−k, <B_+,B_->=z,
+while each <A_±,B_±>=0. In the last inner product the n same-slot
+terms give r^n and the n(n−1) distinct-slot terms give
+−(n−1)r^(n−2)s². This includes all endpoint conventions.
+
+The two nonzero eigenvalues of H0 are ±D, and sign(H0)=H0/D.
+Let Pi project onto span(A_+,A_-). Solving the two Gram systems
+gives Pi B_+=−k(A_−−T A_+)/D² and
+Pi B_−=k(A_+−T A_−)/D².
+Consequently
+ Tr sign(H0) H1=−2k²/D,
+ ||(I−Pi)B_±||²=M:=1−k²/D²,
+ <(I−Pi)B_+,(I−Pi)B_->=V:=z−k²T/D².
+The norm of the difference of the two residual rank-one operators
+is exactly 2 sqrt(M²−V²). The formula follows by the rank-two
+quadratic eigenvalue equation and includes linear dependence.
+
+For any Hermitian perturbation K on these vectors, the first
+directional derivative of the half trace norm at H0 is
+ (1/2)Tr sign(H0) K + (1/2)|| (I−Pi)K(I−Pi) ||_1.
+For clarity this also has O(w²) remainder for our perturbation
+with uniformly bounded norm when D has a fixed positive lower
+bound. Restrict H0,K to the span of the four vectors, of dimension
+at most four. In the block decomposition Pi⊕(I−Pi) write
+H0=diag(Ha,0), with ||Ha^(-1)||≤1/D. Conjugate H0+wK by
+exp(w S) where S is real skew symmetric and its upper off-block
+is −Ha^(-1)K_ab, choosing the conjugation exp(−w S)(H0+wK)exp(w S).
+The linear term from the commutator [H0,S] cancels both off-blocks.
+The remainder has trace norm at most C w² by the uniform bounds
+and dimension four. The small block has first norm w||K_bb||_1
+exactly for w≥0. The 2-by-2 active block retains one positive and
+one negative eigenvalue. Its norm is the square root of the
+quadratic discriminant, which expands linearly with derivative
+Tr sign(Ha)K_aa and bounded quadratic remainder for D bounded
+below. Thus the asserted expansion is uniform and does not require
+a gap in the residual block.
+
+Apply this to K=H1−H0 and absorb the conditional O(w²) tail by
+trace-norm Lipschitz continuity. The conditional half distance is
+ D + w[−D−k²/D+sqrt(M²−V²)] + O(w²).                          (2)
+
+3. Averaging the signed corrections
+
+Uniformly on compact subsets of a,m>0 the physical parameters satisfy
+ R−b=8am/N²+O(N^(-3)),
+ log r=−2a/N−8am/N²+O(N^(-3)),    s²=4a/N+O(N^(-2)),
+ w=m/N+O(N^(-2)).
+The first identity comes from
+R²−b²=(1-c²)(1-b²), and the others follow by expansion at b=1.
+For L≤N/4, D has a fixed positive lower bound on each compact set.
+Taylor expansion of r^n with its argument bounded gives
+ T=t+t(4aL−8am)/N+O((L+1)²/N²),
+ D=d−(t²/d)(4aL−8am)/N+O((L+1)²/N²).
+Also k=2sqrt(a)t+O((L+1)/N) and
+z=t(1−4a)+O((L+1)/N).
+The corresponding limits of M,V obey
+ M_0=1−4a t²/d²,     V_0=t(1−4a/d²),
+ M_0²−V_0²=d²[1−(4a t/d²)²].
+Since 4a t/d²=2a/sinh(2a)<1, the discriminant at the limit is
+strictly positive, uniformly on positive compact a-sets. The map
+sqrt(M²−V²) is therefore Lipschitz in a fixed neighbourhood of
+the limiting pair. For L≤epsilon N with sufficiently small fixed
+epsilon the changes are O((L+1)/N) in this neighbourhood. For
+epsilon N<L≤N/4 the conditional norms and k,z,M,V are uniformly
+bounded, so the same O((L+1)/N) bound follows by enlarging the
+constant. Thus (2) has the expansion with its bracket evaluated
+at the limit and remainder O((L+1)²/N²).
+
+The spin distribution p_(N,L) has E L=m+O(1/N), uniformly, and
+bounded second moment. Indeed the recovered eigenframe count
+K has Bin(N,(1-R)/2) law. Within spin L it is L+j, and its
+conditional mean j is O(w)=O(1/N); the exact spectrum above
+bounds that expectation by sum j w^j. Also L≤K and K has
+bounded moments, so L>N/4 has probability O(N^(-3)) from
+the factorial moment bound (or any higher fixed power).
+The direct-sum trace norm averages the conditional distances
+against the exact p_(N,L). The averaged pure part contributes
+ d+4am t²/(dN)+O(N^(-2)).
+The averaged descendant part contributes
+ (m/N)[−d−4a t²/d+d sqrt(1-(2a/sinh(2a))²)]+O(N^(-2)).
+The two terms 4am t²/(dN) cancel, giving (1).
+
+Connection to the limiting Poisson decision boundary. This correction
+is in the actual half norm, with exact ordinary Petz references,
+and the sign is strict already for every fixed positive (a,m).
+At a Poisson equality point the exact source optimization Gamma_N
+on the parity face must be compared to (1). Formula (1) alone
+gives no sign for Gamma_N−d_N or the minimax excess e_N−d_N.

@@ -1,0 +1,147 @@
+Exact Schur reduction and a spectral dual for the physical three-label Petz experiment
+3 December 2026
+
+The finite-N floor test in ../next-petz-physical-floor-and-degree-transfer-audit-20261203/proof.txt, §§2 and 5, uses positive output rows on a 2^N-dimensional space. Here the very same experiment is equivalent by explicit physical channels to a block-diagonal experiment with total dimension floor((N+2)^2/4). A smaller SDP and an attained spectral dual then test the physical floor at each N, including on the Poisson equality curve. This is an analytic proof. The sign of the eventual correction on the entire equality curve remains open.
+
+1. Operators and data
+
+Take a>0, m>0, N sufficiently large for |b|<1, and put
+c=exp(-2a/N), b=1-2m/N-1/N^2, alpha=sqrt(1-c^2).
+Remove the independent output flags by the common unitary and rename the X eigenbasis as the Z basis. The exact three single-copy qubits are
+P=(I+bZ)/2,     R_+=(I+cbZ+alpha X)/2,     R_- = Z R_+ Z.
+The target states are their tensor powers. The inputs on retained counts are the two exact laws
+s_k=Bin(N,(1-b)/2)(k),     r_k=Bin(N,(1-cb)/2)(k).
+Both recovered labels have input r. Retained ordered strings conditional on k are uniform for both laws. Thus the same count sufficiency and the same physical ordinary Petz recovery as in the audited predecessor apply. The following reduction also holds for every pair of real qubits P,R_+ with P diagonal in Z and R_-=ZR_+Z, with any finite laws s,r common to the corresponding labels.
+
+2. An exact equivalence on output states
+
+In the Schur–Weyl decomposition of (C^2)^⊗N, let L=0,...,floor(N/2),
+n_L=N-2L, and m_L=binom(N,L)-binom(N,L-1), with binom(N,-1)=0.
+The irreducible GL(2) representation of highest weight (N-L,L) is
+det^L Sym^(n_L). Its multiplicity is m_L. One way to obtain the
+multiplicity is to compare the dimensions of successive Z-weight
+spaces at weights L-1 and L: each summand with lower index J≤L has one
+weight-(N-L,L) line, so binom(N,L)=sum_{J≤L}m_J. The decomposition is
+unitary in the induced tensor inner product. For any 2-by-2 positive
+operator H, the corresponding block of H^⊗N is
+(det H)^L Sym^(n_L)(H) tensor I_(m_L).
+The formula follows from the defining symmetric power and top exterior
+power actions of GL(2) and extends to singular H by polynomial continuity.
+Use the same decomposition for all labels.
+
+After the Schur transform, read L and trace out the multiplicity
+system. This trace-preserving channel sends H^⊗N to the subnormalized
+block array
+T_L(H)=m_L (det H)^L Sym^(n_L)(H).
+The inverse channel on block arrays attaches I_(m_L)/m_L and applies the
+inverse Schur transform. It recovers each tensor-power target exactly.
+These are common physical channels. The second channel also preserves
+trace norms of Hermitian block arrays. Applying the first to any
+preparation is contractive and applying the second to a block-valued
+preparation lifts it without changing its errors. In particular the
+attained minimax risk and every exact floor test are preserved.
+
+A real realization of all spin matrices uses the normalized uniform
+vectors of weight j, j=0,...,n, in (R^2)^⊗n. If
+H has entries H00=x, H11=z, H01=H10=y, the (i,j) entry of Sym^n(H) is
+
+ sum_h [binom(n,i) binom(i,h) binom(n-i,j-h)
+             / sqrt(binom(n,i) binom(n,j))]
+          x^(n-i-j+h) y^(i+j-2h) z^h,
+
+where max(0,i+j-n)≤h≤min(i,j). To derive this formula, fix the first
+string of weight i and count the second string of weight j with exactly
+h common ones. Normalization contributes the displayed square roots.
+At n=0 the lone entry is one. Hence the model contains explicit
+polynomially many entries without manipulating the tensor power.
+
+3. Reflection reduction and the exact finite pair floor
+
+Inside block L let J_L be the diagonal reflection with entries (-1)^j
+in the weight basis. The scalar (-1)^L from det(Z)^L cancels in
+conjugation. Therefore T_L(R_-)=J_L T_L(R_+) J_L, and T_L(P) commutes
+with J_L. A decoder can be averaged with conjugation by direct sum J_L
+on its outputs. The source is fixed, and the recovered labels exchange
+with the same input law. Convexity bounds the averaged maximal error by
+the old one. All rows can further be averaged with their entrywise
+conjugates, since all three targets are real. The conjugate of a
+positive output state is positive with the same trace, so this averaging
+is a valid choice of preparation for the classical inputs. It suffices
+to use real symmetric positive row blocks X_(k,L) commuting with J_L.
+
+Write the even/odd block matrix of T_L(R_+) as [[A_L,B_L],[B_L^t,C_L]].
+Its difference from T_L(R_-) is [[0,2B_L],[2B_L^t,0]].
+The nonzero eigenvalues of [[0,B],[B^t,0]] are ± the nonzero singular
+values of B, with multiplicities, by the singular decomposition. Thus
+the physical pair floor is exactly
+d_N = 2 sum_L ||B_L||_*.
+Here ||B||_* denotes the sum of singular values, and all state errors
+below use full trace norm. This handles rank and parity degeneracies
+including a block of size one. It involves only matrices of order ≤N+1.
+
+For real symmetric positive X_(k,L) with sum_L Tr X_(k,L)=1 for every
+k and X_(k,L) commuting with J_L, put
+S_L=sum_k s_k X_(k,L), W_L=sum_k r_k X_(k,L).
+The two recovered errors coincide by reflection. The exact minimax
+risk e_N is the minimum e subject to two families of real symmetric
+operators Y_(0,L), Y_(1,L),
+Y_(0,L) ≥ ±(T_L(P)-S_L),          Y_(1,L) ≥ ±(T_L(R_+)-W_L),
+sum_L Tr Y_(0,L)≤e,               sum_L Tr Y_(1,L)≤e.
+Indeed for Hermitian H the smallest Tr Y with Y≥±H is Tr |H|,
+by testing the positive and negative spectral subspaces. Since the
+same common channels and averaging preserve the minimum, the SDP has
+floor attainment precisely when it is feasible with e=d_N. It does
+not fix the center W. A failure at e=d_N is consequently a converse
+for all physical decoders. The individual PSD orders are ≤N+1, the
+sum of block dimensions is floor((N+2)^2/4), and there are O(N^4)
+real scalar variables when there are N+1 counts. This is a statement
+about problem size, separate from exact real feasibility complexity.
+
+4. Attained spectral dual and exact witnesses
+
+Let U_L,V_L be real symmetric matrices of order n_L+1, and let
+0≤t≤1, -t I≤U_L≤t I, -(1-t)I≤V_L≤(1-t)I for every L. Write
+E_L(M)=(M+J_L M J_L)/2. The exact dual is
+
+e_N = max_(t,U,V) {
+    sum_L Tr[U_L T_L(P) + V_L T_L(R_+)]
+    - sum_k max_L lambda_max(E_L(s_k U_L+r_k V_L))
+}.
+
+Indeed max(a,b)=max_t(ta+(1-t)b), and full trace norm is the
+support function of the operator-norm unit ball. Applying these facts
+to the two errors gives the minimum over the positive row variables
+of the maximum of a bilinear expression in the rows and in U,V
+(with t only in the constraints). Both parameter sets are convex
+compact and nonempty, so finite-dimensional minimax interchanges
+them. For row k, commuting with J_L replaces the dual coefficient by
+E_L(s_k U_L+r_k V_L). The maximal expectation among positive row
+arrays of total trace one is the largest eigenvalue across the blocks.
+An eigenvector can be chosen in a single parity sector and its
+projector attains the row maximum. Continuity on the compact dual
+domain gives attainment. U_L may be parity averaged without changing
+the objective, whereas V_L may have nonzero even–odd entries.
+Discarding those entries would remove the exact witness for the pair
+floor.
+
+For example, t=0, U_L=0 and V_L=sign(T_L(R_+)-T_L(R_-)) certifies
+d_N. The sign uses zero on the kernel. It is odd under J_L, so the
+eigenvalue penalties vanish. On the target trace, conjugation gives
+Tr V_L T_L(R_-)=-Tr V_L T_L(R_+). Subtracting recovers
+2 Tr V_L T_L(R_+)=||T_L(R_+)-T_L(R_-)||_1. Any candidate dual
+value above d_N gives a strict separation using just these small
+physical spin blocks, even when the limiting Poisson criterion is
+at equality. An exactly feasible primal at e=d_N provides the
+matching witness in the other direction.
+
+Source and reuse. See the exact physical reduction and full SDP in
+../next-petz-physical-floor-and-degree-transfer-audit-20261203/proof.txt.
+The Schur–Weyl input and spin construction are standard; a primary
+reference for the physical Schur transform is Bacon, Chuang and Harrow,
+Efficient quantum circuits for Schur and Clebsch–Gordan transforms,
+arXiv:quant-ph/0407082, doi:10.1103/PhysRevLett.97.170502. The enhancement
+here is the explicit symmetry-reduced boundary optimization and the
+attained decision dual on this same Petz experiment. The ordinary
+Petz block formula used upstream is already in trureturing
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean. Neither its presence
+nor an analytic argument certifies the new optimization in Lean.

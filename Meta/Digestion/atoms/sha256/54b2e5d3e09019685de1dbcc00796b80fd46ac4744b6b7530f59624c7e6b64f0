@@ -1,0 +1,19 @@
+**proposition 140.3 (Strict negative signed pair coefficient).** At each fixed $q,m$ above,
+
+$$
+d_N=d+\frac{md}{N}\left[\sqrt{1-\left(\frac{2a}{\sinh(2a)}\right)^2}-1\right]+O(N^{-2}).
+$$
+
+The coefficient is strictly negative. The recovered length is $R=\sqrt{1-c^2(1-b^2)}$, not $b$; both actual spin laws are retained.
+
+Proof. Put $r=cb/R$, $s=\alpha/R$. In a good spin block the two highest eigenvectors and their first descendants have cross Gram matrix $\left[\begin{smallmatrix}T&k\\-k&z\end{smallmatrix}\right]$, with $T=r^n$, $k=\sqrt n r^{n-1}s$, $z=r^n-(n-1)r^{n-2}s^2$. The half-norm derivative includes the kernel term and equals
+
+$$
+D+w_R\left[-D-\frac{k^2}{D}
++\sqrt{\left(1-\frac{k^2}{D^2}\right)^2-
+\left(z-\frac{k^2T}{D^2}\right)^2}\right]+O(w_R^2),\qquad
+D=\sqrt{1-T^2},\quad w_R=\frac{1-R}{1+R}.
+$$
+
+Averaging with the exact masses gives pure and descendant angular terms $+4amt^2/(dN)$ and $-4amt^2/(dN)$, respectively. Their cancellation gives the formula; $\sinh(2a)>2a$ fixes its sign. The complete bounded-rank kernel expansion, endpoint conventions and remainder proof are in §6 of the proof companion. This coefficient alone does not decide source feasibility.
+

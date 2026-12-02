@@ -683,3 +683,183 @@ The predecessor's §125 and earlier source attributions are preserved. The prese
 **open 139.2 (Unrestricted finite-loss equality).** The unrestricted ordinary finite-loss conjecture $C(2)=6$ remains open; these local ternary minimax statements do not resolve it.
 
 ## 追加锚（本行以下为增补区）
+
+## 140. Exact finite physical Petz reduction and signed pair floor
+
+This batch appends to Continuation II after §139 at Theory commit `bc63161a8e7d867ec2f295b5c197951ac4fa5808` (Theory #249, merged and verified; its worktree was removed). The exact predecessor manuscript is `docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md`, Git blob `fcb8b724702e80df17a64f33b61b7c610127b5e8`, 44,334 bytes, SHA-256 `a95c103ab470e7b30871d373b698d5bf352c517de1b05e97b3a1b4dcb313acfe`. All predecessor bytes, numbering and historical statements remain intact. The new theorem advances the known-single-base equality question recorded in open 139.1; it does not remove any strict-reference hypothesis from the unknown-interval coefficient theorems. The main-repository reference pin is `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388`.
+
+Throughout this batch, fix known $0<q<1$, $m>0$, and put
+
+$$
+a=-\log q,\quad t=q^2,\quad u=\frac{1+t}{2},\quad
+v=\frac{1-t}{2},\quad \eta=\frac qu,\quad d=\sqrt{1-t^2},
+\qquad c=e^{-2a/N},\quad b=1-\frac{2m}{N}-\frac1{N^2},\quad
+\alpha=\sqrt{1-c^2}.
+$$
+
+All errors use the **full trace norm**; $P(z)=|z\rangle\langle z|$ denotes a rank-one operator. The pair floor is half the distance of the two recovered targets. Asymptotic statements fix $q,m$ first; constants may be chosen uniformly on compact subsets of $(0,1)\times(0,\infty)$.
+
+**proposition 140.1 (Physical law and exact finite Schur experiment).** The source has flag blocks $(I+bX)/4$; the two actual references have blocks $(I+\alpha Z)/4,(I-\alpha Z)/4$ in opposite orders. Ordinary Petz for the same partial trace has returned blocks $(I+cbX\pm\alpha Z)/4$. Both references have retained marginal $I/2$. The original relative-entropy loss is exactly $2a/N$ per copy and $2a$ at $N$ copies. These states are faithful for sufficiently large $N$.
+
+Common flag removal and a basis change identify the targets with the tensor powers of
+
+$$
+P=\frac{I+bZ}{2},\qquad R_+=\frac{I+cbZ+\alpha X}{2},\qquad R_-=ZR_+Z.
+$$
+
+Their retained inputs are exactly the count laws
+
+$$
+s_k=\operatorname{Bin}\!\left(N,\frac{1-b}{2}\right)(k),\qquad
+r_k=\operatorname{Bin}\!\left(N,\frac{1-cb}{2}\right)(k),\qquad 0\le k\le N,
+$$
+
+with input $r$ for both recovered labels. Every decoder is equivalent on these inputs to normalized positive preparation rows. For every physical spin
+
+$$
+0\le L\le\lfloor N/2\rfloor,\quad n_L=N-2L,\quad
+\nu_L=\binom NL-\binom N{L-1},\quad
+T_L(H)=\nu_L(\det H)^L\operatorname{Sym}^{n_L}(H),
+$$
+
+where $\binom N{-1}=0$. Schur transformation followed by tracing multiplicity gives $T(H)$; attaching $I_{\nu_L}/\nu_L$ and inverting Schur restores each tensor-power target exactly and preserves Hermitian block-array trace norms. The total array dimension is $\lfloor(N+2)^2/4\rfloor$. In particular the physical minimax value $e_N$ is the attained finite SDP over real parity-invariant rows $A_{k,L}\ge0$, $\sum_L\operatorname{Tr}A_{k,L}=1$, with
+
+$$
+\begin{aligned}
+S_L&=\sum_k s_kA_{k,L},&W_L&=\sum_k r_kA_{k,L},\\
+Z_{0,L}&\ge\pm(T_L(P)-S_L),&Z_{1,L}&\ge\pm(T_L(R_+)-W_L),\\
+\sum_L\operatorname{Tr}Z_{0,L}&\le e,&\sum_L\operatorname{Tr}Z_{1,L}&\le e.
+\end{aligned}
+$$
+
+Every physical spin, including $n_L=0,1$, remains in this exact optimization.
+
+Proof. The ordinary map multiplies each flag block by $2\sqrt{\sigma_j}$ on the two sides. Its off-diagonal factor is $c$; the scalar reference-log expectation is $-\log4+\log c$, giving loss $-\log c$. Conditional on a retained count, all ordered strings are uniform. In the Schur representation the tensor action is $(\det H)^L\operatorname{Sym}^{n_L}(H)\otimes I_{\nu_L}$, with $\nu_L$ obtained by subtracting consecutive weight dimensions. The stated channels therefore give exact equivalence. Reflection by $J_L=\operatorname{diag}((-1)^j)$ and real averaging reduce the preparation rows without increasing risk. The variational identity $\min_{Z\ge\pm H}\operatorname{Tr}Z=\|H\|_1$ proves the SDP. The complete calculation, explicit symmetric-power entries and attained spectral dual are in the [complete proof](../next-petz-equality-curve-publication-draft-20261203/complete-proof.txt), §§1–2.
+
+**proposition 140.2 (Entire physical parity face).** In even/odd order write
+
+$$
+T_L(R_+)=\begin{bmatrix}D_L&B_L\\B_L^{\mathsf T}&C_L\end{bmatrix},
+\qquad M_L=\operatorname{diag}(D_L,C_L),\qquad
+B_L=V_LG_L,\quad G_L=(B_L^{\mathsf T}B_L)^{1/2}.
+$$
+
+Each nonempty odd sector has $G_L>0$, $V_L^{\mathsf T}V_L=I$, with distinct positive singular values. The exact pair floor is
+
+$$
+d_N=\frac12\|R_+^{\otimes N}-R_-^{\otimes N}\|_1
+=2\sum_L\|B_L\|_*.
+$$
+
+A positive trace-one parity-invariant center $W$ has both recovered errors at most $d_N$ if and only if
+
+$$
+W_L=M_L+\operatorname{diag}(V_LY_LV_L^{\mathsf T},Y_L),\qquad
+-G_L\le Y_L\le G_L,\qquad\sum_L\operatorname{Tr}Y_L=0.
+$$
+
+Both errors then equal $d_N$. Empty odd sectors have empty $Y_L$ and require $W_L=M_L$. Row positivity remains required. Let $\Gamma_N$ be the minimum source error over all pair-floor decoders, allowing every such center. Then $e_N=d_N$ if and only if $\Gamma_N\le d_N$.
+
+Proof. The logarithm of a faithful $R_+$ has positive off-diagonal entry. Its symmetric-power generator is a Jacobi matrix with positive adjacent entries. All additive compounds have connected positive adjacent-move graphs; their exponentials have positive entries. Thus every ordered spin minor is positive. Cauchy–Binet and Perron–Frobenius give full column rank and simple positive singular values of $B_L$. The sign of the pair difference is $\left[\begin{smallmatrix}0&V_L\\V_L^{\mathsf T}&0\end{smallmatrix}\right]$, zero on its kernel. Equality in both trace-duality bounds forces the two differences to vanish on that kernel and have the corresponding sign supports. Commutation forces the displayed diagonal perturbation; its two sign restrictions are $G_L-Y_L\ge0$, $G_L+Y_L\ge0$. Trace normalization gives the total trace condition. The converse follows by summing these two positive traces. Compactness of finite row spaces proves the final minimum criterion. The complete proof, including the unused even space, is in §2 of the proof companion.
+
+**proposition 140.3 (Strict negative signed pair coefficient).** At each fixed $q,m$ above,
+
+$$
+d_N=d+\frac{md}{N}\left[\sqrt{1-\left(\frac{2a}{\sinh(2a)}\right)^2}-1\right]+O(N^{-2}).
+$$
+
+The coefficient is strictly negative. The recovered length is $R=\sqrt{1-c^2(1-b^2)}$, not $b$; both actual spin laws are retained.
+
+Proof. Put $r=cb/R$, $s=\alpha/R$. In a good spin block the two highest eigenvectors and their first descendants have cross Gram matrix $\left[\begin{smallmatrix}T&k\\-k&z\end{smallmatrix}\right]$, with $T=r^n$, $k=\sqrt n r^{n-1}s$, $z=r^n-(n-1)r^{n-2}s^2$. The half-norm derivative includes the kernel term and equals
+
+$$
+D+w_R\left[-D-\frac{k^2}{D}
++\sqrt{\left(1-\frac{k^2}{D^2}\right)^2-
+\left(z-\frac{k^2T}{D^2}\right)^2}\right]+O(w_R^2),\qquad
+D=\sqrt{1-T^2},\quad w_R=\frac{1-R}{1+R}.
+$$
+
+Averaging with the exact masses gives pure and descendant angular terms $+4amt^2/(dN)$ and $-4amt^2/(dN)$, respectively. Their cancellation gives the formula; $\sinh(2a)>2a$ fixes its sign. The complete bounded-rank kernel expansion, endpoint conventions and remainder proof are in §6 of the proof companion. This coefficient alone does not decide source feasibility.
+
+## 141. Inclusive eventual finite-copy criterion at a known base
+
+Write $\pi=\operatorname{Poi}(m)$, $\rho=\operatorname{Poi}(m+a)$ and
+
+$$
+x_*=\max\left\{\sum_{k\ge0}\pi_k f_k:0\le f_k\le1,\ 
+\sum_{k\ge0}\rho_k f_k=u\right\},\qquad
+F_q(x)=1-x+\sqrt{(1+x)^2-4\eta x}.
+$$
+
+The maximizing test fills the lower tail, randomizing only at its minimal cutoff; cumulative-atom cutoffs are included.
+
+**theorem 141.1 (Equality is included, with an exact physical decoder).** For every fixed known $(q,m)\in(0,1)\times(0,\infty)$ there is $N_0(q,m)$ such that for all $N\ge N_0(q,m)$,
+
+$$
+e_N=d_N\quad\Longleftrightarrow\quad F_q(x_*)\le d.
+$$
+
+In particular, equality $F_q(x_*)=d$ eventually attains the **exact physical** pair floor. There are actual normalized positive rows, including all counts and spins, whose recovered average is exactly $M=(T(R_+)+T(R_-))/2$ and whose source error is
+
+$$
+\left\|T(P)-\sum_k s_k A_k\right\|_1
+\le F_q(x_*)-\frac{c_1(q,m)}{\sqrt N}+\frac{C_1(q,m)}N,
+\qquad c_1(q,m)>0.
+$$
+
+The same decoder serves the three fixed labels and their convex mixtures at this base. It may depend on $q,m,N$.
+
+Proof. The monotone likelihood ratio $\pi_k/\rho_k=e^a(m/(m+a))^k$ gives the optimal lower-tail test. Since $\rho_0=q e^{-m}<q<u$, it always has $f_0=1$, $f_1>0$, including at cumulative atoms. Set $M_e=\Pi_eM\Pi_e$, $u_N=\operatorname{Tr}M_e$, $U=M_e/u_N$, $V=M_o/(1-u_N)$. Correct the test by scaling toward zero or mixing with one to make $\sum r_kf_N(k)=u_N$ exactly. Exact geometric spin spectra and binomial–Poisson coupling give $u_N=u+O(N^{-1})$, $\|f_N-f\|_\infty=O(N^{-1})$, and a baseline $A_k^0=f_N(k)U+(1-f_N(k))V$ with source error $F_q(x_*)+O(N^{-1})$.
+
+In block $L=0$, let $E$ be the even sum of the two highest vectors, and let $F$ be the normalized negative residual of the even first-descendant difference orthogonal to $E$. Its source overlap tends to $\sqrt{aq}\,v/(u\sqrt{v+at/u})>0$. The first two positive spectral terms give the global order bound $U\ge C(P(E)+N^{-1}P(F))$. With $Q=|E\rangle\langle F|+|F\rangle\langle E|$ and sufficiently small fixed $\epsilon>0$, change only
+
+$$
+A_0=A_0^0+\frac\epsilon{\sqrt N}Q,\qquad
+A_1=A_1^0-\frac{r_0}{r_1}\frac\epsilon{\sqrt N}Q.
+$$
+
+Their two-by-two determinants are nonnegative, all remaining supports stay positive, and $\operatorname{Tr}Q=0$. Recovered changes cancel exactly. The source gain is $\gamma Q$, where
+
+$$
+\gamma=\frac\epsilon{\sqrt N}\left(s_0-s_1\frac{r_0}{r_1}\right),\qquad
+s_0-s_1\frac{r_0}{r_1}
+=s_0\frac{p_r-p_s}{p_r(1-p_s)}\longrightarrow e^{-m}\frac a{m+a}>0.
+$$
+
+The source trace-norm derivative is strictly favorable. Its active even block is $\pi_0(P(\chi)-x_*P(E))$; the kernel compression of $Q$ is zero, and its derivative is $4\langle\chi,E\rangle\langle\chi,F\rangle/\sqrt{(1+x_*)^2-4x_*|\langle\chi,E\rangle|^2}>0$. A bounded three-dimensional active/kernel conjugation gives an $O(\gamma^2)$ remainder. This proves the source bound. It is below $d_N=d+O(N^{-1})$ when $F_q(x_*)\le d$. The pair triangle inequality gives exact optimality. The all-center lower bound in Theorem 142.1 excludes the floor eventually when $F_q(x_*)>d$. The complete exact positivity, Gram-sign, norm-kernel and remainder derivations are in §§3–7 of the proof companion and in both separately authored derivations cited in §143.
+
+## 142. Sharp source-improvement scale over the entire pair face
+
+**theorem 142.1 (Compact sharp scale, all centers).** For every compact $K\subset(0,1)\times(0,\infty)$ there are $c,C>0$ such that, uniformly for known $(q,m)\in K$ and sufficiently large $N$,
+
+$$
+F_q(x_*)-\frac C{\sqrt N}\le\Gamma_N
+\le F_q(x_*)-\frac c{\sqrt N}.
+$$
+
+Consequently there are $0<c_{\rm in}<C_{\rm out}$ such that sequences remaining in $K$ attain $e_N=d_N$ eventually whenever $F_q(x_*)-d\le c_{\rm in}/\sqrt N$, and satisfy $e_N>d_N$ eventually whenever $F_q(x_*)-d\ge C_{\rm out}/\sqrt N$. The intermediate scaled window and the exact optimal leading source coefficient are undetermined.
+
+Proof. The upper bound follows from Theorem 141.1 uniformly on $K$. For the lower bound take any pair-floor decoder, symmetrize, and write $S=\sum s_kA_k$, $W=\sum r_kA_k$. The decreasing exact likelihood ratio gives $S\le C_0W$ uniformly. Let $K_N$ project onto the highest even/odd vectors on good spins, zero on bad spins. The actual positive spectral tail and off-diagonal tail obey
+
+$$
+\operatorname{Tr}(I-K_N)M=O(N^{-1}),\qquad
+\|Q_eB\|_1+\|BQ_o\|_1=O(N^{-1}).
+$$
+
+For every center from Proposition 140.2, $W\le M+\operatorname{diag}(VGV^{\mathsf T},G)$. Trace duality bounds its two excess tails by the two norms above. Thus $\operatorname{Tr}(I-K_N)S=O(N^{-1})$. The total trace constraint on $Y$ gives the exact level $\operatorname{Tr}\Pi_eW=u_N$ for every center, not just the midpoint.
+
+A common qutrit channel maps the source highest vector to $\sqrt\eta E+\sqrt{1-\eta}F$ with $O(N^{-1})$ full-norm error. The positive-output tail estimate makes its image of $S$ within $O(N^{-1/2})$ of $xP(E)+(1-x)P(O)$, with $x=\operatorname{Tr}\Pi_eS$. Applying the same Poisson level correction to $f_k=\operatorname{Tr}\Pi_eA_k$ gives $x\le x_*+O(N^{-1})$. Contractivity and $-2<F_q'<0$ prove the lower bound. This argument permits all nonzero $Y_L$ and hence all nonmidpoint centers. Section 7 of the proof companion supplies the full channel, tail inequalities, uniform constants and window implications. It independently rederives and accepts the separate matched-source note in precisely this compact scope.
+
+## 143. Exact proof companions, attribution and remaining scope
+
+The [complete publication proof](../next-petz-equality-curve-publication-draft-20261203/complete-proof.txt) has SHA-256 `d8a5b77306306738815c4884a45c5706cd718d58fc3d5b15058fe571a77381b6`. Its §§1–2 prove the physical law, exact finite Schur reduction, finite spectral dual and complete parity face; §§3–5 prove the physical coherent construction; §6 proves the signed coefficient; §7 supplies the all-center lower bound and sharp scale.
+
+The independently supplied derivations are [equality-curve attainment audit, proof.txt](../next-petz-equality-curve-attainment-audit-20261203/proof.txt), SHA-256 `7f6120b637ceb463143a3d93e859bb6c8e863ada8a1ae18046a0f6d051e1bf6a`, and [pair-floor correction audit, verdict.txt](../next-petz-pair-floor-correction-audit-20261203/verdict.txt), SHA-256 `0c031e87a8bf6b50eb0e49cbe96bb9144bf8cca28a52a9310a91c20d9bff4712`. Both establish equality attainment, separately, with actual positive midpoint rows; the latter also independently derives the parity face and signed coefficient. This batch's synthesis uses the first audit's global positive-corner construction. The original [equality-curve construction](../next-petz-finite-schur-boundary-20261203/equality-curve-attainment.txt) is attributed to its author, and is preserved unchanged with the [finite Schur proof](../next-petz-finite-schur-boundary-20261203/proof.txt), [parity-face proof](../next-petz-finite-schur-boundary-20261203/parity-face.txt) and [pair-coefficient proof](../next-petz-finite-schur-boundary-20261203/pair-floor-first-correction.txt).
+
+The [matched-source-improvement note](../next-petz-finite-schur-boundary-20261203/matched-source-improvement.txt), SHA-256 `556e5ed6d158b72bafa6a9ba9d55be8bdff1ac5c6d32c69385e91f61d4e1436b`, is a separate scope: Theorem 142.1 is included after the all-center proof in §7 of this batch's companion. That extra lower bound is not represented as having been certified by the two supplied equality audits. Every preserved source byte, size, hash and destination is listed in [input-manifest.json](../next-petz-equality-curve-publication-draft-20261203/input-manifest.json). Historical unresolved remarks in those immutable notes describe their writing time.
+
+These are repo-derived ordinary analytic proofs. Exact finite Schur representation formulas are standard representation theory; no fixed-interior LAN theorem is invoked at this moving physical boundary. The main-pin ordinary-Petz block identity supplies an existing implementation reference, not formal verification of the new optimization. No new literature priority or model-family diversity is claimed. Native intake, Lean/kernel acceptance, frozen coverage and official formal acceptance are not asserted by this local source delivery.
+
+The external unrestricted ordinary Petz finite-loss conjecture $C(2)=6$ remains unresolved, as recorded in open 139.2. The exact optimal leading source coefficient, including existence and value of $\lim\sqrt N(F_q(x_*)-\Gamma_N)$, remains open. The smallest attaining $N$ is not determined. No uniformity is asserted as $q\to0,1$, $m\to0$ or $m\to\infty$; no moving sequence escaping compact subsets is covered by the compact scale theorem. The single known-base inclusive criterion leaves the earlier unknown-support interval problems and their strict-reference conditions intact.
+
+## 追加锚（本行以下为增补区）

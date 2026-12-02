@@ -1,0 +1,12 @@
+## 141. Inclusive eventual finite-copy criterion at a known base
+
+Write $\pi=\operatorname{Poi}(m)$, $\rho=\operatorname{Poi}(m+a)$ and
+
+$$
+x_*=\max\left\{\sum_{k\ge0}\pi_k f_k:0\le f_k\le1,\ 
+\sum_{k\ge0}\rho_k f_k=u\right\},\qquad
+F_q(x)=1-x+\sqrt{(1+x)^2-4\eta x}.
+$$
+
+The maximizing test fills the lower tail, randomizing only at its minimal cutoff; cumulative-atom cutoffs are included.
+

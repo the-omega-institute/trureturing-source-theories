@@ -1,0 +1,26 @@
+**proposition 140.2 (Entire physical parity face).** In even/odd order write
+
+$$
+T_L(R_+)=\begin{bmatrix}D_L&B_L\\B_L^{\mathsf T}&C_L\end{bmatrix},
+\qquad M_L=\operatorname{diag}(D_L,C_L),\qquad
+B_L=V_LG_L,\quad G_L=(B_L^{\mathsf T}B_L)^{1/2}.
+$$
+
+Each nonempty odd sector has $G_L>0$, $V_L^{\mathsf T}V_L=I$, with distinct positive singular values. The exact pair floor is
+
+$$
+d_N=\frac12\|R_+^{\otimes N}-R_-^{\otimes N}\|_1
+=2\sum_L\|B_L\|_*.
+$$
+
+A positive trace-one parity-invariant center $W$ has both recovered errors at most $d_N$ if and only if
+
+$$
+W_L=M_L+\operatorname{diag}(V_LY_LV_L^{\mathsf T},Y_L),\qquad
+-G_L\le Y_L\le G_L,\qquad\sum_L\operatorname{Tr}Y_L=0.
+$$
+
+Both errors then equal $d_N$. Empty odd sectors have empty $Y_L$ and require $W_L=M_L$. Row positivity remains required. Let $\Gamma_N$ be the minimum source error over all pair-floor decoders, allowing every such center. Then $e_N=d_N$ if and only if $\Gamma_N\le d_N$.
+
+Proof. The logarithm of a faithful $R_+$ has positive off-diagonal entry. Its symmetric-power generator is a Jacobi matrix with positive adjacent entries. All additive compounds have connected positive adjacent-move graphs; their exponentials have positive entries. Thus every ordered spin minor is positive. Cauchy–Binet and Perron–Frobenius give full column rank and simple positive singular values of $B_L$. The sign of the pair difference is $\left[\begin{smallmatrix}0&V_L\\V_L^{\mathsf T}&0\end{smallmatrix}\right]$, zero on its kernel. Equality in both trace-duality bounds forces the two differences to vanish on that kernel and have the corresponding sign supports. Commutation forces the displayed diagonal perturbation; its two sign restrictions are $G_L-Y_L\ge0$, $G_L+Y_L\ge0$. Trace normalization gives the total trace condition. The converse follows by summing these two positive traces. Compactness of finite row spaces proves the final minimum criterion. The complete proof, including the unused even space, is in §2 of the proof companion.
+

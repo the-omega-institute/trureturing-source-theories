@@ -1,0 +1,119 @@
+Exact physical pair face from total positivity of the spin matrices
+
+This continues proof.txt with the same full trace norm and the same exact
+physical retained count laws. Assume the qubits are faithful and alpha>0.
+For every spin block with a nonempty odd sector the even–odd block B_L
+has full column rank and distinct positive singular values. The full
+set of attainable equal-error centers can then be tested with a smaller
+SDP using an explicit polar-factor parameter and no recovered-error
+epigraph. The calculation connects the recovery problem to the exterior
+powers of a Jacobi matrix.
+
+1. Strict total positivity in every spin block
+
+Let H=R_+ in the Z basis of proof.txt. It is positive definite with
+H01>0. Its two eigenvalues are distinct, and the spectral formula
+log H = a I + b H has b=(log lambda_+ - log lambda_-)/(lambda_+ - lambda_-)>0.
+Hence the real symmetric matrix K=log H has K01>0. On Sym^n, the
+derivative G of the representation at I applied to K is the restriction
+of the sum of K over the n tensor slots. In the normalized weight basis
+its off-diagonal entries are G_(j+1,j)=K01 sqrt((j+1)(n-j))>0 and the
+transpose. All other off-diagonal entries vanish. This follows by
+counting the transitions between adjacent weights. The representation
+satisfies Sym^n(H)=exp(G) by exponentiating the sum over tensor slots.
+
+On the exterior power of dimension index k, the derivative G^[k] is
+the sum of G on the k factors restricted to alternating tensors. In
+the increasing-subset basis, a nonzero off-diagonal entry corresponds
+to moving one index by one position to a vacant index. This move
+preserves the order and has positive sign. There are no other
+off-diagonal entries. The graph of these moves is connected. Move each
+index in increasing order left until it reaches its position in the
+leftmost k-subset, then reverse paths as needed. After adding a scalar
+to the diagonal, G^[k] is nonnegative. On each ordered pair of vertices
+some power has a positive entry because a connecting path has positive
+weight. The exponential series proves exp(G^[k]) is entrywise strictly
+positive. The one-vertex cases satisfy the same conclusion directly.
+
+Since exp(G^[k]) is the k-th compound of exp(G), every ordered minor
+of Sym^n(H) of positive order is positive. Multiplication by
+m_L(det H)^L>0 retains it. Selecting the even rows and odd columns
+in increasing order gives strict positivity of every minor of B_L.
+There are at least as many even rows as odd columns, so B_L has full
+column rank. Every ordered minor of B_L^t B_L is positive by
+Cauchy–Binet. For k smaller than the number of columns, its k-th
+compound has positive entries, is positive definite, and has simple
+largest eigenvalue by Perron–Frobenius. If the k-th and (k+1)-st largest
+eigenvalues of B_L^t B_L were equal, their two distinct choices of the
+top k factors would make the compound's largest eigenvalue multiple.
+This proves strict simplicity. The case of zero odd columns has no
+positive singular values.
+
+The pinned repository already has multiplicativity, transpose and
+unitary lemmas for complex compound matrices in
+D5/S3/Quantum/Schatten/CompoundMatrices.lean. Section 1 uses a stronger
+sign claim for this specific Jacobi generator.
+
+2. Exactly which parity-invariant centers attain the floor
+
+Keep the even/odd split T_L(R_+)=[[A_L,B_L],[B_L^t,C_L]]. Write the
+unique full-column polar decomposition B_L=U_L G_L with
+G_L=(B_L^t B_L)^(1/2)>0 and U_L^t U_L=I on the odd sector.
+Let M_L=diag(A_L,C_L). For a parity-invariant physical center W,
+the two recovered distances both equal d_N if and only if there
+exist real symmetric Y_L on the odd sectors with
+
+ W_L=M_L+diag(U_L Y_L U_L^t,Y_L),
+ -G_L <= Y_L <= G_L,               sum_L Tr Y_L = 0.          (1)
+
+For a spin block of size one use the empty Y_L and require W_L=M_L.
+
+To prove this, let D be the direct sum of R_+−R_- blocks and put
+H=T(R_+)−W. The sign of D in block L is [[0,U_L],[U_L^t,0]]
+with kernel the perpendicular complement of ran U_L in the even
+sector. The condition ||H||_1≤d_N and ||D−H||_1≤d_N gives equality
+in both norm dual bounds against sign(D), since Tr sign(D)D=2d_N.
+A Hermitian operator Z giving equality ||Z||_1=Tr sign(D)Z has its
+positive and negative parts supported on the +1 and −1 subspaces.
+Indeed the difference of the two sides is a sum of nonnegative traces
+with I−sign(D) and I+sign(D), and each vanishing trace forces the
+corresponding support. Therefore H and D−H are block diagonal for
+the sign decomposition and vanish on the kernel. The off-diagonal
+part H0=[[0,B_L],[B_L^t,0]] already commutes with the sign and
+vanishes on the kernel. The parity-diagonal part W−M must commute
+with sign and vanish on its kernel. Its diagonal blocks X,Y satisfy
+X U_L=U_L Y and X vanishes off ran U_L. Thus X=U_L Y U_L^t.
+
+On the active even and odd sectors, identify the even sector with
+the odd one via U_L. In these coordinates H is [[−Y,G],[G,−Y]].
+On the positive sign sector it equals G−Y, and on the negative sector
+it equals −G−Y. For H and D−H to have the specified supports and
+signs is equivalent to −G≤Y≤G. The normalization Tr W=Tr M=1 is
+equivalent to the trace condition in (1). Conversely (1) gives the
+same sign support and
+||H||_1=sum_L (Tr(G_L−Y_L)+Tr(G_L+Y_L))=2 sum_L Tr G_L=d_N,
+and reflection gives the same recovered error for R_-. This proves
+the exact characterization, including centers other than the midpoint.
+
+3. Source test and smoothness of the floor
+
+For fixed physical N, substitute (1) for the recovered epigraph
+inequalities in proof.txt. Require W_L=sum_k r_k X_(k,L), positive
+parity-invariant normalized rows X_(k,L), and the source inequality
+||T(P)−sum_k s_k X_k||_1≤d_N with its usual SDP epigraph. This
+smaller SDP decides the full physical floor question. A positive
+verdict produces actual common measure-and-prepare rows. A negative
+verdict rules out all row preparations by the necessary and
+sufficient face condition and the exact reversible Schur channel.
+
+For fixed N all matrix entries depend real-analytically on (a,m) in
+the open faithful region with a>0. Positive definiteness of B_L^t B_L
+gives a locally real-analytic square root by the implicit function
+theorem, since its derivative is the invertible Sylvester operator
+Y -> G_L Y+Y G_L. Therefore d_N=2 sum Tr G_L and U_L=B_L G_L^(-1)
+are real-analytic there, with the empty sectors omitted. Along any
+differentiable parameter path inside that region,
+d'_N=2 sum_L Tr(U_L^t B'_L). To obtain the formula differentiate
+G_L^2=B_L^t B_L and take the trace after left-multiplying by G_L^(-1).
+This isolates a signed contribution to the finite floor derivative.
+The active constraints of the source optimization can still change.

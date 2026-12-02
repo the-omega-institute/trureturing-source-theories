@@ -1,0 +1,85 @@
+{
+  "theory_repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "theory_pin": "bc63161a8e7d867ec2f295b5c197951ac4fa5808",
+  "main_repository": "/Users/macstudio/omega/trureturing",
+  "main_pin": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md",
+  "predecessor": {
+    "commit": "bc63161a8e7d867ec2f295b5c197951ac4fa5808",
+    "git_blob": "fcb8b724702e80df17a64f33b61b7c610127b5e8",
+    "bytes": 44334,
+    "lines": 685,
+    "sha256": "a95c103ab470e7b30871d373b698d5bf352c517de1b05e97b3a1b4dcb313acfe",
+    "source_metadata_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/source.toml",
+    "source_metadata_sha256": "29a2ea5d533a2cba934b81874d8317bca71c329012587bb307b18be7a7416755",
+    "last_section": 139,
+    "open_frontier_atom": "c68c50cc788563101991b9561ff80f217eddff05a96964e0d3f57db8163abacb",
+    "external_conjecture_atom": "5b57b947ea350835b9a22d71ed1e20373d5334fe26e3b74a52b0c3e6c32f9cc6"
+  },
+  "main_inputs": [
+    {
+      "path": "D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean",
+      "bytes": 10370,
+      "sha256": "e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9"
+    },
+    {
+      "path": "D5/S3/Quantum/Schatten/CompoundMatrices.lean",
+      "bytes": 41216,
+      "sha256": "4230a8981cc7b56ad9073e2e599c1a3124a54442f0199ab8deec8a6cfd136145"
+    }
+  ],
+  "companions": [
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-equality-curve-attainment-audit-20261203/proof.txt",
+      "snapshot": "companions/next-petz-equality-curve-attainment-audit-20261203/proof.txt",
+      "repository_destination": "docs/develop/next-petz-equality-curve-attainment-audit-20261203/proof.txt",
+      "bytes": 26915,
+      "sha256": "7f6120b637ceb463143a3d93e859bb6c8e863ada8a1ae18046a0f6d051e1bf6a"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-pair-floor-correction-audit-20261203/verdict.txt",
+      "snapshot": "companions/next-petz-pair-floor-correction-audit-20261203/verdict.txt",
+      "repository_destination": "docs/develop/next-petz-pair-floor-correction-audit-20261203/verdict.txt",
+      "bytes": 21580,
+      "sha256": "0c031e87a8bf6b50eb0e49cbe96bb9144bf8cca28a52a9310a91c20d9bff4712"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/proof.txt",
+      "snapshot": "companions/next-petz-finite-schur-boundary-20261203/proof.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/proof.txt",
+      "bytes": 8701,
+      "sha256": "d127aa14dea2446ed37981244ef5549669b3fb1cd6a7c65d0d54fea5003c84e2"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/parity-face.txt",
+      "snapshot": "companions/next-petz-finite-schur-boundary-20261203/parity-face.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/parity-face.txt",
+      "bytes": 6771,
+      "sha256": "b7a6280468f13c1904d726f045d18bf6dd70139f61258749691d8edaf5a9a565"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/pair-floor-first-correction.txt",
+      "snapshot": "companions/next-petz-finite-schur-boundary-20261203/pair-floor-first-correction.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/pair-floor-first-correction.txt",
+      "bytes": 6802,
+      "sha256": "d511f93aa08babc65eeecfc59221cbfc92827c3e8bcdf34a332e8c85d4cec280"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/equality-curve-attainment.txt",
+      "snapshot": "companions/next-petz-finite-schur-boundary-20261203/equality-curve-attainment.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/equality-curve-attainment.txt",
+      "bytes": 10910,
+      "sha256": "6d3395d4de263b3dde14f60da8af0bc39c681c4a28601ed199eac9d36320e844"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/matched-source-improvement.txt",
+      "snapshot": "companions/next-petz-finite-schur-boundary-20261203/matched-source-improvement.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/matched-source-improvement.txt",
+      "bytes": 6120,
+      "sha256": "556e5ed6d158b72bafa6a9ba9d55be8bdff1ac5c6d32c69385e91f61d4e1436b"
+    }
+  ],
+  "independent_review_scope": "Two supplied separate derivations; no new worker, model diversity or kernel acceptance claimed.",
+  "status": "local source delivery; native intake and publication not run"
+}

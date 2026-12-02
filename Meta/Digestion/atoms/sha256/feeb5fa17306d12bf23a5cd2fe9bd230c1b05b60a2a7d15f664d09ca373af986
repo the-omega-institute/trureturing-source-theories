@@ -1,0 +1,37 @@
+**proposition 140.1 (Physical law and exact finite Schur experiment).** The source has flag blocks $(I+bX)/4$; the two actual references have blocks $(I+\alpha Z)/4,(I-\alpha Z)/4$ in opposite orders. Ordinary Petz for the same partial trace has returned blocks $(I+cbX\pm\alpha Z)/4$. Both references have retained marginal $I/2$. The original relative-entropy loss is exactly $2a/N$ per copy and $2a$ at $N$ copies. These states are faithful for sufficiently large $N$.
+
+Common flag removal and a basis change identify the targets with the tensor powers of
+
+$$
+P=\frac{I+bZ}{2},\qquad R_+=\frac{I+cbZ+\alpha X}{2},\qquad R_-=ZR_+Z.
+$$
+
+Their retained inputs are exactly the count laws
+
+$$
+s_k=\operatorname{Bin}\!\left(N,\frac{1-b}{2}\right)(k),\qquad
+r_k=\operatorname{Bin}\!\left(N,\frac{1-cb}{2}\right)(k),\qquad 0\le k\le N,
+$$
+
+with input $r$ for both recovered labels. Every decoder is equivalent on these inputs to normalized positive preparation rows. For every physical spin
+
+$$
+0\le L\le\lfloor N/2\rfloor,\quad n_L=N-2L,\quad
+\nu_L=\binom NL-\binom N{L-1},\quad
+T_L(H)=\nu_L(\det H)^L\operatorname{Sym}^{n_L}(H),
+$$
+
+where $\binom N{-1}=0$. Schur transformation followed by tracing multiplicity gives $T(H)$; attaching $I_{\nu_L}/\nu_L$ and inverting Schur restores each tensor-power target exactly and preserves Hermitian block-array trace norms. The total array dimension is $\lfloor(N+2)^2/4\rfloor$. In particular the physical minimax value $e_N$ is the attained finite SDP over real parity-invariant rows $A_{k,L}\ge0$, $\sum_L\operatorname{Tr}A_{k,L}=1$, with
+
+$$
+\begin{aligned}
+S_L&=\sum_k s_kA_{k,L},&W_L&=\sum_k r_kA_{k,L},\\
+Z_{0,L}&\ge\pm(T_L(P)-S_L),&Z_{1,L}&\ge\pm(T_L(R_+)-W_L),\\
+\sum_L\operatorname{Tr}Z_{0,L}&\le e,&\sum_L\operatorname{Tr}Z_{1,L}&\le e.
+\end{aligned}
+$$
+
+Every physical spin, including $n_L=0,1$, remains in this exact optimization.
+
+Proof. The ordinary map multiplies each flag block by $2\sqrt{\sigma_j}$ on the two sides. Its off-diagonal factor is $c$; the scalar reference-log expectation is $-\log4+\log c$, giving loss $-\log c$. Conditional on a retained count, all ordered strings are uniform. In the Schur representation the tensor action is $(\det H)^L\operatorname{Sym}^{n_L}(H)\otimes I_{\nu_L}$, with $\nu_L$ obtained by subtracting consecutive weight dimensions. The stated channels therefore give exact equivalence. Reflection by $J_L=\operatorname{diag}((-1)^j)$ and real averaging reduce the preparation rows without increasing risk. The variational identity $\min_{Z\ge\pm H}\operatorname{Tr}Z=\|H\|_1$ proves the SDP. The complete calculation, explicit symmetric-power entries and attained spectral dual are in the [complete proof](../next-petz-equality-curve-publication-draft-20261203/complete-proof.txt), §§1–2.
+

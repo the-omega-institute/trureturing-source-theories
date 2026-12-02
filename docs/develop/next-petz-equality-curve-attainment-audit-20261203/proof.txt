@@ -1,0 +1,596 @@
+INDEPENDENT REVIEW: EVENTUAL EXACT PHYSICAL PETZ PAIR-FLOOR ATTAINMENT
+3 December 2026
+
+Verdict: ACCEPT reviewed-proof.txt, SHA-256
+6d3395d4de263b3dde14f60da8af0bc39c681c4a28601ed199eac9d36320e844.
+No mathematical blocker was found. The original fixed-(q,m), m>0
+claim is correct, including cumulative-atom cutoffs, every physical
+spin support, and the trace-norm kernel. Below is an independent
+proof. Section 9 gives a stronger quantitative sufficient condition,
+including known varying m approaching zero or growing logarithmically.
+This is an analytic proof, not a Lean or official compilation receipt.
+
+1. ACTUAL ORDINARY PETZ STATES AND EXACT CLASSICAL INPUTS
+
+Write a=-log(q)>0, c=exp(-2a/N), alpha=sqrt(1-c^2),
+b=1-2m/N-1/N^2. For fixed m>0 all states below are faithful for
+sufficiently large N, and b>0. The source has flag blocks
+(I+bX)/4. The two references have blocks (I+alpha Z)/4 and
+(I-alpha Z)/4, in the two possible orders. Both reference marginals
+are I/2. Ordinary Petz, applied to the source marginal (I+bX)/2,
+therefore has blocks
+
+  2 sqrt(sigma_j) [(I+bX)/2] sqrt(sigma_j)
+                        = (I+cbX +/- alpha Z)/4.
+
+The two references here really are swapped references of the same
+source and encoder. Diagonal square roots give the displayed formula
+directly. It also agrees with partialTracePetz_joint in the user's
+exact trureturing pin a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388,
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean, lines 138-155.
+Its byte hash is e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9.
+
+Conjugate the second flag by X and then change the retained X basis
+to the Z basis. The source and recovered states become, respectively,
+
+  P=(I+bZ)/2, R_+=(I+cbZ+alpha X)/2, R_-=ZR_+Z,
+
+each tensored with the same fair flag. Appending/removing those flags
+and undoing the common unitary are exact physical channels; appending
+the flags preserves Hermitian trace norms. Thus it suffices to work
+with the three tensor powers of these qubits. Their retained states
+are diagonal and give the exact input count laws
+
+  s_k=Bin(N,p_s)(k), p_s=(1-b)/2,
+  r_k=Bin(N,p_r)(k), p_r=(1-cb)/2.                         (1)
+
+Conditional on the count, the ordered string is uniform for every
+label. Measuring the count and preparing a uniform string are common
+channels giving exact sufficiency. An arbitrary positive trace-one
+output row for each k=0,...,N defines a valid physical decoder.
+
+For completeness, the original Umegaki loss per copy is -log c=2a/N.
+Indeed log sigma_j has scalar part -log 4+log c and an opposite Z
+part in the two flags. The source has zero Z expectation; subtracting
+the retained relative entropy cancels the source entropy and flag
+normalization. No recovered-reference entropy loss is substituted.
+
+2. EXACT SCHUR WEIGHTS, ALL SUPPORTS, AND CONTROLLED APPROXIMATION
+
+Let L=0,...,floor(N/2), n=N-2L and
+nu_L=binom(N,L)-binom(N,L-1), with binom(N,-1)=0.
+In a fixed Schur transform, tracing the multiplicity gives the array
+
+  T_L(H)=nu_L (det H)^L Sym^n(H).                         (2)
+
+The reverse channel attaches I_(nu_L)/nu_L and inverts the transform.
+It exactly restores H^tensorN and preserves Hermitian trace norms of
+block arrays. Thus array positivity and normalization lift exactly.
+
+Here is the explicit spectral version of (2), without any asymptotic
+LAN assumption. For a qubit of length h in (0,1), put
+lambda_+=(1+h)/2, lambda_-=(1-h)/2, w_h=lambda_-/lambda_+,
+Z_n(w)=sum_(j=0)^n w^j. Its actual spin mass and conditional weights are
+
+  p_L(h)=nu_L lambda_+^(N-L) lambda_-^L Z_n(w_h),
+  a_j(h,L)=w_h^j/Z_n(w_h), j=0,...,n.                    (3)
+
+These formulas include n=0 and n=1. They follow by multiplying the
+eigenvalues in det^L Sym^n and agree with Guţă--Kahn, primary paper
+arXiv:quant-ph/0512075v3, Eqs. (4.6)-(4.7) and the geometric state
+immediately preceding Eq. (4.11). Its coherent coefficients are
+Eq. (4.12). Only these exact finite-dimensional formulas are used.
+
+Measuring spin and eigenframe magnetization simultaneously couples
+K=L+j to K~Bin(N,lambda_-). To verify the binomial law directly, the
+sum of nu_L over L<=min(K,N-K) is binom(N,K). Also
+Pr(j>0 | L)<=w_h and E(j | L)<=w_h/(1-w_h)^2.
+Replacing each conditional state by its highest vector therefore
+costs at most 2w_h in FULL trace norm. This is a positive spectral
+tail estimate, not a pure-vector square-root estimate.
+
+The recovered physical length and direction are
+
+  R=sqrt(1-c^2(1-b^2)), r=cb/R, s=alpha/R,
+  r^2+s^2=1, r,s>0.                                    (4)
+
+For fixed q,m,
+R-b=8am/N^2+O(N^-3), w_R=m/N+O(N^-2),
+log r=-2a/N-8am/N^2+O(N^-3).
+Thus both source and recovered eigenframe binomial means equal
+m+O(1/N), whereas the retained means in (1) are m+O(1/N) and
+m+a+O(1/N). Bernoulli/Poisson coupling gives
+
+  ||Bin(N,p)-Poi(Np)||_1 <= 2Np^2,
+  ||Poi(x)-Poi(y)||_1 <= 2|x-y|.
+
+Together with K=L+j this proves that both actual OUTPUT spin laws
+p_L(b),p_L(R) are O(1/N) in full l1 from pi=Poi(m), and that the
+INPUT laws s,r are O(1/N) from pi,rho=Poi(m+a). Furthermore
+E L<=E K=O(1), and Pr(L>N/4)=O(N^-2), by the binomial second
+factorial moment. The same tail estimate holds for pi. All physical
+spin masses in (3) are retained in the decoder; tails are omitted
+only in norm comparisons.
+
+Let J_L be diagonal (-1)^j in the source-axis spin weight basis.
+The factor (-1)^L in the physical Z^tensorN representation cancels
+under conjugation. Thus J=direct sum J_L fixes T(P) and exchanges
+T(R_+),T(R_-). Define the actual midpoint and parity states by
+
+  M=(T(R_+)+T(R_-))/2,
+  M_E=Pi_E M Pi_E, M_O=Pi_O M Pi_O,
+  u_N=Tr M_E, U=M_E/u_N, V=M_O/(1-u_N).                 (5)
+
+Parity averaging makes M exactly block diagonal, so
+M=u_N U+(1-u_N)V EXACTLY on the entire physical array. All original
+qubits are faithful; M is positive definite on each physical block,
+and its restrictions to nonzero parity subspaces are positive
+definite. There is no support discarded in (5).
+
+There is also a useful exact parity check. The eigenvalues of ZR_+
+are c(1+b)/2 and -c(1-b)/2, and det R_+=c^2 det P. Applying (2)
+therefore gives Tr[J_L T_L(R_+)]=c^N Tr[J_L T_L(P)] in every
+block, including n=0. If omega_N is the actual source probability
+of intrinsic odd spin weight, then
+
+  u_N=(1+c^N(1-2omega_N))/2=u-t omega_N.                 (5a)
+
+Here 0<=omega_N<=w_b=O(1/N), so the parity baseline has a direct
+exact check as well as the norm proof below. Intrinsic weight j
+and retained count K=L+j must not be confused in this identity.
+
+In a good block L<=N/4 let A_+,A_- be the actual recovered highest
+vectors, and P_L the source highest vector. With theta determined by
+cos theta=r, sin theta=s, use u_+=(C,S), u_-=(C,-S),
+C=cos(theta/2), S=sin(theta/2). Then
+
+  A_+=u_+^tensor n, A_-=u_-^tensor n,
+  T_L=r^n, u_L=(1+T_L)/2,
+  E_L=(A_++A_-)/sqrt(2+2T_L),
+  O_L=(A_+-A_-)/sqrt(2-2T_L),
+  |<P_L,E_L>|^2 = ((1+r)/2)^n/u_L.                      (6)
+
+The phases make <P_L,E_L> positive. Put t=q^2,
+u=(1+t)/2, v=(1-t)/2, eta=q/u, d=sqrt(1-t^2).
+For good L, u_L=u+O((L+1)/N) and
+|<P_L,E_L>|^2=eta+O((L+1)/N).
+The source/recovery SQUARED highest overlap tends to q; the
+recovery/recovery VECTOR inner product tends to t=q^2, whose square
+is q^4. Confusing these conventions would change both eta and d.
+
+Define subnormalized ideal arrays on good blocks by
+
+  P^i=direct sum pi_L P(P_L),
+  U^i=direct sum pi_L P(E_L), V^i=direct sum pi_L P(O_L).
+
+Here P(z)=|z><z|, and omitted tails have trace O(N^-2). Then
+
+  ||T(P)-P^i||_1+||U-U^i||_1+||V-V^i||_1=O(1/N),
+  u_N=u+O(1/N).                                        (7)
+
+To prove (7), first replace source and recovered conditional states
+by their highest projectors using their ACTUAL masses (3), costing
+O(1/N). Compress the recovered pure midpoint by Pi_E,Pi_O. These
+maps are trace-norm contractive on Hermitian operators and give
+exactly p_L(R)u_L P(E_L) and p_L(R)(1-u_L)P(O_L).
+Their l1 differences from u pi_L and v pi_L are O(1/N), by (6),
+spin-law convergence and bounded E L. Normalize by u_N,1-u_N,
+which stay away from zero. No square root is taken of an
+approximation to M, so no O(N^-1/2) comparison loss occurs.
+
+Likewise, replacing the recovered targets by their highest vectors
+and summing their block distances sqrt(1-r^(2n)) proves
+
+  d_N=||T(R_+)-T(R_-)||_1/2=d+O(1/N).                   (8)
+
+3. POISSON TEST AND THE EXACT MIDPOINT BASELINE
+
+For pi=Poi(m), rho=Poi(m+a), the likelihood ratio is
+pi_k/rho_k=e^a(m/(m+a))^k, strictly decreasing. The level-u lower-tail
+test maximizes x=sum pi_k f_k. Choose the minimal j with
+sum_(k<=j) rho_k>=u, take f=1 below j, randomize at j, and set f=0
+above j. Subtracting the boundary likelihood ratio proves optimality
+term by term against every other level-u test. Denote its value x_*.
+The constant test u is feasible, so u<=x_*<=1.
+
+Crucially rho_0=q exp(-m)<q<u. Therefore f_0=1 and f_1>0.
+If j=1, f_1=(u-rho_0)/rho_1>0; if j>=2, f_1=1.
+At a cumulative atom, the minimal-cutoff convention gives f_j=1.
+The alternative next-cutoff convention has its new randomization
+zero but still has f_1>0. No exception is needed at such an atom.
+
+Restrict this test to 0,...,N and put z_N=sum r_k f_k. Correct its
+recovered level exactly:
+
+  f_N=(u_N/z_N)f,                         if z_N>=u_N;
+  f_N=f+(u_N-z_N)(1-f)/(1-z_N),            if z_N<u_N.  (9)
+
+This gives 0<=f_N<=1, sum r_k f_N(k)=u_N and
+||f_N-f||_infinity=O(1/N), since u is interior, (7) holds and the
+input laws converge at that rate. In particular f_N(0),f_N(1)
+stay bounded below. Write x_N=sum s_k f_N(k)=x_*+O(1/N).
+
+Prepare A_k^0=f_N(k)U+(1-f_N(k))V. Each physical array row is
+positive of trace one. Its recovered average is exactly M, and its
+source average is x_N U+(1-x_N)V. Both recovered errors are exactly
+d_N. By (7), its source error equals
+
+  F_q(x_*)+O(1/N),
+  F_q(x)=1-x+sqrt((1+x)^2-4 eta x).                     (10)
+
+Indeed the ideal even difference in block L is
+pi_L(P(P_L)-x_*P(E_L)); its rank-two determinant is
+-pi_L^2 x_*(1-|<P_L,E_L>|^2). Its trace norm is pi_L times the
+square root in (10) with the actual squared overlap; the odd part
+contributes pi_L(1-x_*). Average (6). For good blocks the overlaps
+are bounded away from 1 for large N: with n/N in [1/2,1], their
+limiting values are 2y/(1+y^2) with y in [q,sqrt(q)]. Thus the
+square-root formula is uniformly Lipschitz there. The omitted tails
+have smaller order. This also proves the O(1/N) source-to-floor
+baseline on the equality curve, without asserting its sign.
+
+4. THE FIRST EXCITATION: EXACT SIGN AND A GLOBAL POSITIVE CORNER
+
+Work only in the actual L=0 block, so n=N. Use lower eigenvectors
+v_+=(-S,C), v_-=(S,C) and normalized first-excitation vectors
+
+  B_+ = N^(-1/2) sum_slots u_+ ... v_+ ... u_+,
+  B_- = N^(-1/2) sum_slots u_- ... v_- ... u_-.
+
+Since Z u_+=u_- and Z v_+=-v_-, J_0 B_+=-B_-.
+Put E=E_0, P_0=P, W=(B_+-B_-)/2. Then W is even. The
+single-spin inner products give, EXACTLY,
+
+  T=r^N, k=sqrt(N) r^(N-1)s,
+  z=<B_+,B_->=r^N-(N-1)r^(N-2)s^2,
+  <E,W>=-k/sqrt(2+2T),
+  <P,E>=2 C^N/sqrt(2+2T),
+  <P,W>=-sqrt(N) S C^(N-1).                             (11)
+
+Here the symbol P in inner products is the unit source highest
+vector, not its density. For example <A_+,B_->=k,
+<B_+,A_->=-k; these opposite signs are essential. Consequently
+
+  <P,E> -> sqrt(q/u),
+  <E,W> -> -sqrt(a)t/sqrt(u),
+  <P,W> -> -sqrt(aq).
+
+For W_perp=W-E<E,W>,
+
+  <P,W_perp> -> -sqrt(aq) v/u <0,
+  ||W_perp||^2 -> g:=v+a t/u >0.                        (12)
+
+The norm formula follows from ||W||^2=(1-z)/2 and (11).
+Define F=-W_perp/||W_perp|| and Q=|E><F|+|F><E|, extended
+by zero on all other blocks. Then F is even, F perpendicular E,
+
+  <P,F> -> sqrt(aq) v/(u sqrt(g))>0, Tr Q=0, ||Q||_1=2. (13)
+
+The first two contributions to the even physical midpoint block are
+exactly
+
+  p_0(R) [a_0(R,0)u_0 P(E)+a_1(R,0)|W><W|].           (14)
+
+To check the coefficient, Pi_E B_+=W and Pi_E B_-=-W, so their
+averaged compressions are |W><W|, without an additional 1/2.
+Both summands in (14) are on the FULL physical space; every higher
+spectral contribution is positive. Also p_0(R)->exp(-m), a_0->1,
+N a_1->m. In coordinates E,F, W=w_E E-beta F with bounded w_E
+and beta=||W_perp|| bounded below. For every test vector z, writing
+e=<E,z>, f=<F,z>,
+
+  |f|^2 <= (2/beta^2)(|w_E e-beta f|^2+|w_E|^2 |e|^2).
+
+Combining this with (14), dividing by u_N, and reducing the constant
+if necessary proves the GLOBAL Loewner bound
+
+  U >= C [P(E)+N^(-1)P(F)]                             (15)
+
+for some C>0 at fixed q,m. It is not merely a bound on a principal
+compression: (14) itself is a positive operator supported on span(E,F),
+and the remainder of U is positive on the entire block array.
+
+5. TWO POSITIVE TRACE-ONE ROWS AND EXACT RECOVERED CANCELLATION
+
+Take a sufficiently small fixed epsilon>0, h=epsilon/sqrt(N), and set
+
+  A_0=A_0^0+hQ,
+  A_1=A_1^0-(r_0/r_1)hQ,
+  A_k=A_k^0 for k>=2.                                  (16)
+
+The ratio r_0/r_1 stays finite and positive, and f_N(0),f_N(1)
+have positive lower bounds. By (15), each changed row dominates
+diag(C',C'/N) plus its signed off-diagonal perturbation on E,F,
+with a positive residual outside that corner. Choosing epsilon so
+the off-diagonal magnitude is <=C'/sqrt(N) makes both 2-by-2
+determinants nonnegative. This proves positivity on EVERY physical
+support. Tr Q=0 proves exact row normalization.
+
+The recovered average change is exactly r_0 hQ-r_1(r_0/r_1)hQ=0.
+Its source average change is gamma Q, where
+
+  gamma=h Delta_N, Delta_N=s_0-s_1 r_0/r_1,
+  Delta_N=s_0 (p_r-p_s)/(p_r(1-p_s))
+          -> exp(-m) a/(m+a)>0.                        (17)
+
+The exact identity follows by dividing the binomial probabilities
+at k=1 and k=0. It also shows strict positivity directly since
+p_r-p_s=b(1-c)/2>0. Thus gamma is bounded above and below by positive
+constants times N^-1/2. The recovered output remains the literal
+physical midpoint M, not an approximation or a different pair center.
+
+6. TRACE-NORM DERIVATIVE, KERNEL, AND QUADRATIC REMAINDER
+
+Compare the modified physical source difference with the ideal
+array difference having the VERY SAME -gamma Q. Their trace-norm
+distance is O(1/N), by (7), (9); adding the same perturbation cancels
+in this comparison. Only ideal block zero changes. Its even part is
+
+  H=pi_0 (P(P)-x_*P(E)).
+
+Its active span A=span(P,E) has two eigenvalues of opposite signs.
+Their absolute values are bounded below by a positive constant at
+fixed q,m, since pi_0>0, x_*>=u and |<P,E>|^2->eta<1.
+The kernel compression of Q is ZERO:
+
+  (I-Pi_A) Q (I-Pi_A)=0,
+
+because E belongs to A, even when F has a nonzero kernel component.
+Thus there is no linear absolute-value contribution from the kernel.
+
+Here is a uniform justification of the remainder. Restrict to the
+space span(P,E,F), of dimension at most three. In A plus its kernel
+write H=diag(H_a,0), K=-Q=[[K_aa,K_ab],[K_ab*,0]]. Choose a skew
+adjoint S with upper off-block -H_a^(-1)K_ab and lower off-block
+its negative adjoint. In exp(-gamma S)(H+gamma K)exp(gamma S),
+the commutator [H,S] cancels the linear off-blocks. The remainder
+is O(gamma^2) in trace norm when the active gap is fixed. The
+remaining kernel block is zero to first order. The active block
+keeps one positive and one negative eigenvalue, and its norm has
+Taylor remainder O(gamma^2). Unitary invariance and trace-norm
+Lipschitz continuity therefore give
+
+  ||H-gamma Q||_1=||H||_1
+                    -gamma Tr[sign(H)Q]+O(gamma^2).     (18)
+
+This proof includes possible zero eigenvalues and uses a fixed
+dimension, not the growing physical dimension N+1.
+
+Put e=<P,E>, f=<P,F>, D_x=sqrt((1+x_*)^2-4x_*e^2).
+On A, with Pi_A denoting its identity,
+
+  sign(H)=[2(P(P)-x_*P(E))-(1-x_*)Pi_A]/D_x.
+
+Since <E,F>=0, Tr Pi_A Q=0 and Tr P(E)Q=0, whereas
+Tr P(P)Q=2ef. Therefore
+
+  Tr sign(H)Q=4ef/D_x,
+
+which is bounded below by a positive constant by (13). The odd
+block is unaffected. Equations (7), (10), (17), (18) yield
+
+  modified physical source error
+          <=F_q(x_*)-C_1/sqrt(N)+C_2/N, C_1>0.          (19)
+
+At F_q(x_*)=d, (8) and (19) put the source error strictly below
+d_N for all sufficiently large N. Both recovered errors equal d_N
+exactly. Any decoder has one common output for their identical
+input law, so their triangle inequality forces worst error >=d_N.
+The constructed decoder therefore proves the exact claimed optimum.
+Convexity extends the same error bound to every mixture of these
+three fixed labels through this same decoder.
+
+7. CHECK ON THE SIGNED PHYSICAL PAIR-FLOOR CORRECTION
+
+Although (8) suffices, the two-level calculation also independently
+confirms the claimed predecessor correction, with all spin masses:
+
+  d_N=d+(m d/N)[sqrt(1-(2a/sinh(2a))^2)-1]+O(N^-2).     (20)
+
+Here is the calculation to fix signs and kernel conventions. In a
+good block let D=sqrt(1-T^2), with T=r^n, k=sqrt(n)r^(n-1)s,
+z=r^n-(n-1)r^(n-2)s^2, and use H_0=P(A_+)-P(A_-),
+H_1=P(B_+)-P(B_-). The conditional difference is
+H_0+w_R(H_1-H_0)+O(w_R^2). Its active eigenvalues are +/-D,
+and Tr sign(H_0)H_1=-2k^2/D. On the orthogonal complement of
+span(A_+,A_-), the two residual B vectors have equal squared norm
+M=1-k^2/D^2 and mutual inner product V=z-k^2 T/D^2.
+The kernel contribution to the HALF norm derivative is
+sqrt(M^2-V^2), which MUST be retained here. The same bounded-rank
+block argument as in section 6, now allowing a nonzero kernel
+compression, gives the conditional half distance
+
+  D+w_R[-D-k^2/D+sqrt(M^2-V^2)]+O(w_R^2).
+
+Using log r from section 2,
+T=t+t(4aL-8am)/N+O((L+1)^2/N^2),
+D=d-(t^2/d)(4aL-8am)/N+O((L+1)^2/N^2).
+Also k->2sqrt(a)t, z->t(1-4a) and
+M^2-V^2->d^2[1-(4at/d^2)^2]>0.
+The last strict inequality is 2a/sinh(2a)<1. Exact weights (3)
+give E L=m+O(1/N) and bounded second moments; a higher binomial
+factorial-moment bound makes the bad tail O(N^-3).
+The averaged pure contribution is d+4am t^2/(dN)+O(N^-2).
+The descendant contribution is
+(m/N)[-d-4a t^2/d+d sqrt(1-(2a/sinh(2a))^2)]+O(N^-2).
+The opposite terms cancel, proving (20). Its coefficient is strictly
+negative. It is of smaller order than (19), so does not obstruct
+the equality-curve construction.
+
+8. CLASSIFICATION AND NONEMPTY EQUALITY CURVE
+
+If F_q(x_*)<d, the unmodified baseline already attains the exact
+floor for large N. If F_q(x_*)>d, exact floor attainment is
+eventually impossible. For clarity, the latter has an independent
+limit argument: on good spin blocks choose canonical E,F,O
+coordinates for the highest triple. Formula (6) and the spectral
+tail estimates give a common physical-to-qutrit channel taking
+the targets to within O(1/N) of
+
+  P_q=sqrt(eta)E+sqrt(1-eta)F,
+  Q_+=sqrt(u)E+sqrt(v)O, Q_-=sqrt(u)E-sqrt(v)O,
+
+where vectors stand for their projectors. The channel reads L,
+compresses the highest triple, fills its complement by a fixed
+density, and traces out L; the omitted tail costs O(N^-2).
+Together with (1), any infinite sequence of physical floor decoders
+would yield, by a diagonal compact subsequence of their qutrit rows
+and Poisson tail domination, a limiting count decoder with errors
+at most d for (pi,P_q),(rho,Q_+),(rho,Q_-).
+
+Such a decoder must have recovered output W=uP(E)+vP(O). Indeed the
+Hermitian contraction |E><O|+|O><E| has target expectations +/-d.
+Both norm inequalities must saturate, forcing each signed difference
+onto its +/-1 eigenspaces and hence W onto span(E,O). The two
+radius-d Bloch balls there are tangent at this midpoint. Positivity
+and rho_k>0 force every row into span(E,O). Parity averaging fixes
+P_q and makes each row f_k P(E)+(1-f_k)P(O). Its recovered constraint
+is sum rho_k f_k=u; its source error is F_q(sum pi_k f_k).
+F_q is strictly decreasing because
+((1+x)^2-4eta x)-(1+x-2eta)^2=4eta(1-eta)>0.
+Thus a limiting floor decoder requires F_q(x_*)<=d, a contradiction.
+This proves the inclusive eventual classification at each fixed
+q in (0,1), m>0 without needing unique finite-N pair centers.
+
+At q=1/2, m down to zero gives x_*->1 and
+F_q(1)=2/sqrt(5)<sqrt(15)/4=d.
+As m increases without bound, ||Poi(m+a)-Poi(m)||_1->0 and x_*->u.
+For example, the Poisson relative entropy between these two laws
+is O(1/m), so Pinsker gives that convergence. Here
+F_q(u)=(3+sqrt(41))/8>sqrt(15)/4.
+The maximizing value x_* is continuous in m>0: l1 continuity of
+the laws and the level correction (9) bound its changes uniformly
+over tests. Hence there is an interior equality point. Numerical
+root finding is unnecessary to prove nonemptiness.
+
+9. QUANTITATIVE EXTENSION TO KNOWN VARYING m (AND q)
+
+An easy extension is stronger than merely compact uniformity.
+Fix a compact Q_0 subset of (0,1). There are constants c_0,C_0>0
+and N_0, depending only on Q_0, such that for N>=N_0, q in Q_0,
+and 0<m<=log N the construction can be scaled to satisfy
+
+  source error <= F_q(x_*(q,m))
+       -c_0 exp(-2m)/(m+1) sqrt(m/N)+C_0(m+1)^2/N,       (21)
+  recovered output = actual physical midpoint exactly,
+  |d_N-d(q)| <= C_0(m+1)^2/N.                           (22)
+
+Details ensuring uniformity, including m down to zero:
+
+(i) In this range b>0 uniformly, the eigenframe means are
+m+O((m+1)/N), and the retained recovered mean is
+m+a+O((m+1)/N). The coupling estimates in section 2, highest tails,
+and spin second-moment tails give all input and ideal-array errors
+bounded by C(m+1)^2/N. In (6) the geometric errors are bounded by
+C(L+m+1)/N. Since E_pi L=m, the baseline and floor estimates have
+the same uniform bound. The good-block Gram parameters remain
+uniformly away from their degeneracies because q stays in Q_0.
+
+(ii) u-q=(1-q)^2/2 has a positive minimum on Q_0. The argument in
+section 3 gives f_0=1 and f_1>=min(1,u-q), uniformly over ALL m>0.
+The level correction costs at most C(m+1)^2/N, hence f_N(0),f_N(1)
+have a common positive lower bound. Also
+r_0/r_1=(1-p_r)/(Np_r)<=C/(m+1).
+
+(iii) The exact L=0 mass in (3) is
+p_0(R)=lambda_+^N Z_N(w_R). Here
+lambda_+^N=exp(-m)(1+O((m+1)^2/N)), Z_N(w_R)=1+O((m+1)/N).
+Thus p_0(R) is bounded above and below by constant multiples of
+exp(-m). Moreover a_0>=c, a_1>=c m/N. This last LOWER bound remains
+true when m is tiny: the additional 1/N^2 in 1-b only adds positive
+thermal mass. The geometry (12)-(13) is uniform on Q_0. The global
+bound (15) consequently strengthens to
+
+  U >= c exp(-m)[P(E)+(m/N)P(F)].                       (23)
+
+Choose h=epsilon exp(-m)sqrt(m/N) in (16), with a fixed sufficiently
+small epsilon depending only on Q_0. Both changed rows remain
+positive by the same determinant proof. By the EXACT binomial
+identity (17), uniformly in this range,
+
+  c exp(-m)/(m+1) <= Delta_N <= C exp(-m)/(m+1).
+
+Thus gamma is comparable to exp(-2m)sqrt(m/N)/(m+1).
+
+(iv) The ideal active eigenvalue gap is now at least c exp(-m).
+The block proof of (18) gives remainder at most C gamma^2 exp(m).
+Indeed rescale H by exp(m) before applying that proof. Its norm
+and active inverse are then uniformly bounded, and
+gamma exp(m)<=C/sqrt(N). The remainder is at most C/N, since
+gamma^2 exp(m)<=C exp(-3m)m/((m+1)^2 N). The derivative 4ef/D_x
+has a positive uniform lower bound, because x_* is in [u,1].
+This proves (21)-(22), including the kernel, without presuming a
+fixed lower bound on pi_0 itself.
+
+In particular exact physical floor attainment is guaranteed whenever
+
+  F_q(x_*)-d(q) <= c_0 exp(-2m)/(m+1)sqrt(m/N)
+                                      -2C_0(m+1)^2/N. (24)
+
+Constants can be reduced to make the inequality strict on the
+source if desired; equality at the upper source bound still gives
+floor attainment. This supplies a finite-N sufficient tube on the
+limiting STRICTLY OPPOSITE side as well, rather than only the curve.
+
+For a convenient qualitative statement, let q_N stay in Q_0, m_N>0,
+and suppose
+
+  exp(4m_N)(m_N+1)^6/(N m_N) -> 0.                      (25)
+
+Then eventually m_N<=log N, and the error term in (21) is little-o
+of its improvement. If F_(q_N)(x_*(q_N,m_N))<=d(q_N), exact floor
+attainment follows for all sufficiently large N. The same holds
+if the positive gap is little-o of
+exp(-2m_N)sqrt(m_N/N)/(m_N+1). Condition (25) includes:
+
+  * any m_N in a fixed compact subinterval of (0,infinity);
+  * bounded m_N approaching zero with N m_N -> infinity;
+  * m_N -> infinity with m_N<=(1/4-delta)log N for fixed delta>0.
+
+For m in a positive compact interval this is a uniform O(N^-1/2)
+sufficient tube. No smoothness of the maximizing cutoff or of an
+equality-curve parametrization is required; cumulative atoms are
+covered by the uniform correction argument. The growth and decay
+conditions are SUFFICIENT, not necessary or optimal. The estimates
+alone do not decide the endpoint scale m_N=O(1/N), q approaching
+0 or 1, or faster unbounded m_N.
+
+Interpretation: q_N,m_N are known design parameters for each N, and
+each decoder may depend on them. This does NOT construct one decoder
+that simultaneously works for unknown m in an interval. Mixtures in
+section 6 mix the three labels at the SAME parameter value; mixing
+different supports is a different experiment.
+
+10. PRIMARY SOURCES, SNAPSHOTS, AND DELIVERY
+
+Primary theory source was independently read via a read-only GitHub
+contents request at commit d38506c66bd9024c652d56d80fed87c0929cc068:
+https://github.com/the-omega-institute/trureturing-source-theories/blob/d38506c66bd9024c652d56d80fed87c0929cc068/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md
+Git blob 6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec, 481627 bytes,
+SHA-256 62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8.
+Lines 1906-1969 give the spin mechanism and lines 3839-3863 give
+the swapped-reference endpoint triple and its full-norm convention.
+Their o(1) statements do not themselves prove the new equality-curve
+claim; the required quantitative estimates were derived above.
+
+Guţă and Kahn, Local asymptotic normality for qubit states,
+Phys. Rev. A 73, 052108 (2006), DOI 10.1103/PhysRevA.73.052108:
+https://arxiv.org/html/quant-ph/0512075v3
+Independently retrieved fixed-v3 HTML: 634600 bytes, SHA-256
+7eda666284ccda330ac7b116ec269f39e4d22da3574107b0ca04879bfd12b799.
+Equations (4.6), (4.7), (4.12), (5.1) were checked. The paper's
+fixed-interior LAN theorem is not invoked for this moving boundary.
+
+The new construction is attributed to reviewed-proof.txt, identical
+at audit start to its author's equality-curve-attainment.txt.
+The exact Schur model and pair-floor-first-correction.txt supplied
+the local context; all identities needed here were rederived.
+input-hashes.json records the exact local and pinned inputs and
+their final recheck. Lightweight three-dimensional and scalar
+checks in exact-checks.py corroborate, and do not replace, the proof.
+
+No workers, Lean, heavy tensor/spin runs, worktrees, cache changes,
+or remote mutations were used. All created files are in this research
+directory. Primary-source responses were read in memory; no downloads
+or staging remain to clean. The proof, checks, and hash evidence are
+the intended persistent deliverables.
