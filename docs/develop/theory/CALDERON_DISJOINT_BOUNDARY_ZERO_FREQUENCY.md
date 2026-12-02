@@ -302,3 +302,106 @@ The Calderón extension derives the acquisition rows from full cross operators, 
 The two 2 December 2026 research proofs were examined in separate Codex audits. The published statements incorporate the graph audit's smallness correction and the sharp density count for cross-component additions, and the noise proof uses the common full report from the calibration audit. The archived submissions retain their exact bytes. The exact replay tests rational ranks and point normalizations on all 3,918 loopless labeled directed graphs without isolated vertices on two through four vertices, using $r=1/3$ for the scalar test. The graph audit separately reports exhaustive small-graph density augmentation. The general dimension, realizability and minimax claims are proved above. [Graph proof](../calderon-directed-measurement-graph-20261202/proof.txt) · [Density count](../calderon-directed-measurement-graph-20261202/density-block-count.txt) · [Exact replay](../calderon-directed-measurement-graph-20261202/replay.py) · [Calibration proof](../calderon-directed-measurement-graph-20261202/noisy-log-calibration.txt) · [Calibration audit](../calderon-directed-measurement-graph-20261202/noisy-calibration-audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Gaussian calibration and optimal acquisition on disjoint Calderón patches
+
+Use the manifold, frequency and separated patch closures in Theorems 6.1 and 9.2. Set $a=n-2$, $b=n$, and $r=a/b$. Assume that both $\lambda$ and $-4\lambda/a$ lie outside the Dirichlet spectrum of $-\Delta_g$. The parameter is the vector of constant patch log scales $x_i=\log(c|_{U_i})$ for $\widehat g=c^4g$ in the semilinear conformal class of Theorem 6.1. Theorem 9.2 realizes a full open ball of these vectors around zero. Under $\lambda_1(-\Delta_g)>\max\{\lambda,-4\lambda/a,0\}$ it realizes the same local parameter space within a fixed-total-volume family. A point on $U_i$ where the induced metric is required to agree exactly with that of $g$ imposes $x_i=0$. Let $X$ be the resulting coordinate subspace and use the ball relative to $X$. All acquisition rows below are projected onto $X$.
+
+For each reading $e$ in a finite nonempty menu $E$, let $L_e$ be its known baseline full operator or tensor. For the scalar normal derivative block $i\to j$ use the common reference density $dS_g$ and the coefficient vector $\alpha_e=a\mathbf e_i-b\mathbf e_j$. For the flux-density block use the actual flux density and $\alpha_e=a(\mathbf e_i+\mathbf e_j)$. A noisy point reading of the induced metric on $U_i$ uses $\alpha_e=4\mathbf e_i$. By Theorem 6.1 the corresponding object is $e^{\alpha_e^\top x}L_e$. Indeed, the conjugation by $w=c^a$ multiplies the input by $w|_{U_i}$ and the scalar output by $c^{-n}|_{U_j}$ or the density output by $w|_{U_j}$. The input trace vanishes on the output patch, so the term involving its product with $\partial_{\nu_g}w$ vanishes there. This identity is on the full block in the fixed partial Sobolev spaces. Each block $L_e$ is nonzero by boundary unique continuation for a solution with a nonzero source bump. Each tensor $L_e$ is positive definite.
+
+A reading of $e$ costs $k_e>0$ and reports $Y=\exp(y)L_e$. Conditional on the past and the selected reading $e$, the next log multiplier is $y=\alpha_e^\top x+\sigma_e\xi$ with $\xi$ standard normal and $\sigma_e>0$ known. The selection and stopping kernels depend on the observed history and independent private randomness. The total cost is at most $B$ on every transcript. The error model specifies a positive operator ray with a known baseline and noise centered in logs. Since $y=\log(\|Y\|/\|L_e\|)$, reading the full object and reading $y$ give equivalent experiments under any such policy. Reciprocal density arrows have the same vector $\alpha_e$ and can be offered as separate readings with different costs or variances.
+
+Fix a relative interior point $x_*$. For the target $\theta(x)=\ell^\top x$, $\ell\in X$, define
+$$
+R(B,H)=\inf_{\widehat\theta,\;\mathrm{design}}
+\sup_{\substack{u\in X\\\|u\|\le H}}
+B\,\mathbb E_{x_*+u/\sqrt B}\!\left[(\widehat\theta-\theta(x_*+u/\sqrt B))^2\right].
+$$
+Both deterministic and randomized estimators are permitted. For each fixed $H$ the local alternatives are physical for sufficiently large $B$. The local asymptotic minimax variance is the common value of the two limits formed by taking the inner $\liminf$ or $\limsup$ as $B\to\infty$ and then sending $H\to\infty$.
+
+**定理 12.1（Fixed-schedule Gaussian minimax variance）。** For a fixed nonadaptive schedule with counts $N_e(B)$ and $k_eN_e(B)/B\to p_e$, put $I=\sum_e p_e\alpha_e\alpha_e^\top/(k_e\sigma_e^2)$. The local asymptotic minimax variance in that schedule is
+$$
+V(p,\ell)=
+\begin{cases}
+\ell^\top I^\dagger\ell &\text{if }\ell\in\operatorname{ran}I,\\
++\infty &\text{otherwise}.
+\end{cases}
+$$
+For an estimable target a linear estimator of the sample mean logs has exact centered Gaussian error and attains the limit. For $\ell\ne0$ the inverse variance is the information after fitting the nuisance scales. With $q=\ell/\|\ell\|^2$ and $Q$ having orthonormal columns spanning $\ker(\ell^\top|_X)$, it is
+$$
+\frac{1}{V(p,\ell)}
+=\min_{\substack{u\in X\\\ell^\top u=1}}u^\top Iu
+=q^\top Iq-q^\top IQ(Q^\top IQ)^\dagger Q^\top Iq .
+$$
+Here $1/(+\infty)=0$ and the pseudoinverses act on the indicated spaces.
+
+*Proof.* For $p_e>0$, write $\bar y_e$ for the sample mean. If $\ell=\sum_{p_e>0}v_e\alpha_e$, the estimator $\sum_e v_e\bar y_e$ is unbiased, with exact centered Gaussian error of variance $\sum_e \sigma_e^2v_e^2/N_e(B)$. Its budget-normalized variance tends to $\sum_e k_e\sigma_e^2v_e^2/p_e$. For $\ell\in\operatorname{ran}I$, set $v_e=p_e\alpha_e^\top I^\dagger\ell/(k_e\sigma_e^2)$ on these readings. These coefficients represent $\ell$ by $II^\dagger\ell=\ell$. In the limiting quadratic objective the cross term with any feasible coefficient difference vanishes because that difference represents zero. Substitution gives the minimum $\ell^\top I^\dagger\ell$.
+
+For a nonzero $\ell$ in $\operatorname{ran}I$, Cauchy–Schwarz gives $(\ell^\top u)^2\le (\ell^\top I^\dagger\ell)(u^\top Iu)$ and equality holds at $u=I^\dagger\ell/V(p,\ell)$. If $\ell$ is outside the range, a vector in $\ker I$ can be normalized to $\ell^\top u=1$ and yields zero information. With $u=q+Qz$, the linear term of the quadratic in $z$ belongs to $\operatorname{ran}(Q^\top IQ)$ because $Q$ maps $\ker(Q^\top IQ)$ into $\ker I$. Minimizing the quadratic therefore gives the displayed Schur complement.
+
+For the lower bound, fix any $u\in X$ with $\ell^\top u=1$ and restrict to $x=x_*+tu/\sqrt B$ for $|t|\le T$. These alternatives are in the risk set for $H\ge T\|u\|$. The scaled target shift is $t$. This scalar submodel also gives a bound for adaptive policies. Pad a stopped transcript with a null action to $\lfloor B/\min_e k_e\rfloor$ slots. Its likelihood factors into parameter-independent action kernels and the conditional Gaussian likelihoods of the acquired readings. An action kernel is held fixed at the observed history, including private randomization if it is revealed. A slot with selected $e$ has data score in $t$ with conditional mean zero and conditional second moment $(\alpha_e^\top u)^2/(B\sigma_e^2)$, given the past and that selection. A null slot contributes zero. The score sum $S_B$ has orthogonal increments by conditioning, so the information $J_B(t)=\mathbb E_t S_B^2$ is the expected sum of those second moments.
+
+On $[-T,T]$ take the density $\pi_T(t)=T^{-1}\cos^2(\pi t/(2T))$. Its boundary values are zero and its Fisher information is $\pi^2/T^2$. Clip the estimator $\widehat t$ of the scaled target shift to $[-T,T]$ for the lower bound. For fixed $B$, the conditional Gaussian likelihood ratios relative to $t=0$ differentiate in the finite transcript product. On the compact prior interval the score has uniformly bounded second moment, using the finite slot count and menu. Thus the likelihood derivative is integrable against the reference law and the prior, and integration by parts gives
+$$
+\mathbb E[(\widehat t-t)(S_B+\pi_T'/\pi_T)]=1 .
+$$
+The data score has mean zero given $t$, so it is orthogonal to the prior score. Cauchy–Schwarz bounds the worst scaled loss below by $(\mathbb E_{\pi_T}J_B(t)+\pi^2/T^2)^{-1}$. In a fixed schedule $J_B(t)=\sum_e N_e(B)(\alpha_e^\top u)^2/(B\sigma_e^2)\to u^\top Iu$. Choose a minimizing $u$ and send $T$ to infinity after $B$. This also proves the infinite value when distinguishing rows are read sublinearly and supply zero limiting information in that direction. The zero target has risk zero.
+
+On a balanced component of the positive-fraction block graph there is an ordinary electrical interpretation. For a levelled scalar component set $d_i=r^{\ell_G(i)}$ using the integer level function of Theorem 9.1. For a bipartite density component use $d_i=+1$ and $-1$ on opposite parts. With $x_i=d_i z_i$, the block mean is $a d_i(z_i-z_j)$ on $i\to j$. The information energy in $z$ is the graph energy with conductance $p_e(a d_i)^2/(k_e\sigma_e^2)$ on $e$. A positive-fraction point row is an edge to ground of conductance $p_e(4d_i)^2/(k_e\sigma_e^2)$, and exact pins hold the corresponding $z_i$ at ground. Minimizing this energy with $z_s-z_t=1$ gives the inverse effective resistance for an estimable contrast. The same rule covers an estimable voltage relative to ground. Each ungrounded balanced component has the constant $z$ kernel. An inconsistent scalar cycle or odd density cycle instead forces every log scale in the homogeneous kernel to vanish on its component by the propagation in Theorem 9.1. The information and nuisance formulas apply directly in the original coordinates on those components.
+
+**定理 12.2（Optimal cost-weighted allocation with adaptive acquisition）。** With any allowed acquisition policy the local asymptotic minimax variance over the menu is
+$$
+V_*(\ell)=S(\ell)^2,\qquad
+S(\ell)=\min_{\sum_e v_e\alpha_e=\ell}\ \sum_e \sigma_e\sqrt{k_e}\,|v_e| .
+$$
+The value is infinite if the constraint is infeasible. For nonzero estimable $\ell$, some minimizing coefficients have linearly independent support, hence use at most $\dim X$ distinct readings. A nonadaptive schedule attains the bound with limiting fractions $p_e=\sigma_e\sqrt{k_e}|v_e|/S(\ell)$. Any prescribed finite set of other readings can also be acquired at vanishing budget fraction.
+
+*Proof.* Put $w_e=\sigma_e\sqrt{k_e}$. For feasible $\ell$ the minimum exists by compactness of objective sublevels on the coefficient space. Splitting each coefficient into its positive and negative parts gives the finite linear programming dual
+$$
+S(\ell)=\max_{\substack{h\in X\\|\alpha_e^\top h|\le w_e\ \forall e}}\ell^\top h .
+$$
+The maximum is attained since on the span of the rows the feasible set is compact, and if $\ell$ is in their span the objective depends only on the projection to it. For nonzero estimable $\ell$, take a maximizing $h$ and set $u=h/S(\ell)$. The scalar lower bound in Theorem 12.1 applies because $\ell^\top u=1$. On every transcript the sum of the conditional score second moments is at most
+$$
+\sum_{\mathrm{acquisitions}}\frac{(\alpha_e^\top u)^2}{B\sigma_e^2}
+\le\frac{\sum_{\mathrm{acquisitions}} k_e}{B\,S(\ell)^2}
+\le \frac{1}{S(\ell)^2}.
+$$
+The scalar lower bound with $T\to\infty$ proves $V_*(\ell)\ge S(\ell)^2$ uniformly over all policies. If $\ell$ is outside the row span, use a direction $u$ annihilated by every row with $\ell^\top u=1$. It gives $J_B(t)=0$ and an infinite local limit. Any two nearby fixed parameters differing by a kernel direction also give equal transcript laws, by conditional equality at every decision and reading. Their larger squared-error risk is at least one quarter of their squared target separation. The zero target again has risk zero.
+
+For attainment take a minimizing representation $v$ and use $\lfloor Bp_e/k_e\rfloor$ acquisitions on its support. The estimator’s variance times $B$ tends to $\sum_e w_e^2v_e^2/p_e=S(\ell)^2$. Subtracting a fixed cost from $B$ before rounding pays for any specified finite additional acquisitions. To get independent support, choose a minimizer with the fewest nonzero coefficients. A row dependence there would permit a nonzero feasible perturbation confined to the support. For sufficiently small steps in both directions all coefficient signs are fixed. Optimality forces the linear derivative of the objective along that segment to vanish. Move in a direction reaching a first zero coefficient. The objective stays constant and the support shrinks, which contradicts the choice.
+
+The same lower bounds and attainment apply at every relative interior $x_*$ on the fixed-volume branch. The invisible conformal freedom on the unmeasured boundary from Theorem 9.2 gives the same laws at fixed patch scales under either convention. Diffeomorphisms fixing the measured patches pointwise preserve their induced metrics. Kernel variation of $x$ describes additional ambiguity in those induced-metric scales.
+
+## 13. Budget separation on a scalar chain
+
+**定理 13.1（Exact variance for a single addition to a directed chain）。** In the scalar convention take $0\to1\to\cdots\to L$ with $L\ge1$, all $L+1$ scales unknown, and no point readings. One additional block is necessary and sufficient for exact identification of the patch scales. For any fixed unused arrow $e=i\to j$ between distinct patches, let $s=a r^i-b r^j$. The augmented menu has the following unique row representation of the target $x_0$:
+$$
+v_e=\frac1s,\qquad
+v_{t\to t+1}=\frac{1-(a r^i\mathbf 1_{i\le t}-b r^j\mathbf 1_{j\le t})/s}{a r^t},
+\qquad 0\le t<L .
+$$
+Its optimal budget-normalized variance is $(\sum_e \sigma_e\sqrt{k_e}|v_e|)^2$, with the sum over the augmented menu. Minimizing over all unused arrows optimizes a single fixed addition under the given costs and log variances.
+
+With unit costs and a common log standard deviation $\sigma$, adding the reverse $(k+1)\to k$ gives the variance
+$$
+V_k=\frac{\sigma^2}{4}\left(2r^{-k}-1\right)^2,\qquad 0\le k<L .
+$$
+The first reverse attains the optimum even over the full directed scalar menu, with repetitions and adaptive acquisition. It allocates limiting budget fractions $b/(a+b)$ to $1\to0$ and $a/(a+b)$ to $0\to1$. All remaining chain arrows can be read at vanishing budget fraction. The last reverse, also a one-block completion on the same patches, requires $(2r^{-(L-1)}-1)^2$ times the leading budget for the same local mean squared error at $x_0$. The ratio grows exponentially at fixed $n$ as $L$ grows. All statements hold on the fixed-volume branch under the hypothesis in §12.
+
+*Proof.* The chain rows have a one-dimensional kernel spanned by $d=(1,r,\ldots,r^L)$ since each homogeneous equation gives $x_{t+1}=r x_t$. The additional row paired with $d$ gives $s$. It vanishes only for $j=i+1$, an old arrow, because $0<r<1$. Thus every unused arrow completes a basis, while the original chain leaves $x_0$ free along $d$ in the physical ball. Pairing the representation of $\mathbf e_0$ with $d$ gives $v_e=1/s$. Pair $\mathbf e_0-\alpha_e/s$ with the first $t+1$ entries of $d$ extended by zeros. The interior chain terms cancel by $b r^{i+1}=a r^i$. The sole remaining term from the old chain is $a r^t v_{t\to t+1}$. This gives the displayed coefficients and Theorem 12.2 then gives the weighted variance.
+
+For the reverse at $k$, the two opposite rows on the pair $\{k,k+1\}$ represent $\mathbf e_k$ with coefficients $-a/(b^2-a^2)$ on the forward row and $-b/(b^2-a^2)$ on the reverse. Their absolute sum is $1/(b-a)$. If $m_i=a x_i-bx_{i+1}$ are the chain means, iterating the recurrence gives
+$$
+x_0=r^{-k}x_k+\sum_{i=0}^{k-1}\frac{m_i}{a r^i}.
+$$
+Thus the coefficient norm in the representation of $\mathbf e_0$ is $(r^{-k}-1)/(b-a)+r^{-k}/(b-a)=(2r^{-k}-1)/(b-a)$. Since $b-a=2$, squaring after multiplication by $\sigma$ gives $V_k$. On the full loopless scalar menu, $h=(\sigma/2)(1,\ldots,1)$ is dual feasible in Theorem 12.2 because every row pairs to $-\sigma$. It certifies $S(\mathbf e_0)\ge\sigma/2$. The first reverse attains equality and the magnitudes of its two coefficients give the stated fractions. The variance quotient gives the budget factor. At any prescribed $n$ and $\lambda$, a sufficiently small Euclidean ball has the required first eigenvalue and admits any prescribed finite number of separated patches. The local variance limit is taken for each fixed chain.
+
+## 14. Gaussian design sources and exact replay
+
+The Calderón identities and the open physical ball used in §§12–13 are Theorems 6.1 and 9.2. The normalized gauge and conformal conjugation trace to Daudé, Kamran and Nicoleau, Proposition 2.1 and §2.2. The gain-graph rank results and the amplitude calibration antecedents are compared in §11. The manuscript pinned at Theory PR #214 proves in §10 a fixed-row minimax theorem for bounded relative error under absolute loss. Here a prescribed allocation has quadratic Gaussian variance, and the weighted absolute coefficient norm arises by optimizing replication under squared loss. [DKN v2](https://arxiv.org/html/1701.09056v2) · [Theory PR #214 manuscript](https://github.com/the-omega-institute/trureturing-source-theories/blob/42b0ab8323aa15edb685da2fa20888a0255f8f4f/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#10-sharp-relative-noise-calibration-of-log-scales)
+
+The allocation formula uses Elfving's classical finite-design $c$-optimality geometry with design vectors $\alpha_e/(\sigma_e\sqrt{k_e})$. Theory's Fibonacci steering manuscript already uses Elfving geometry for a different observation model in §§75 and 78. Dette and Holland-Letz study the geometry of $c$-optimality with general heteroskedastic Fisher information. The balanced resistance calculation is an instance of weighted relative-measurement estimation as studied by Barooah and Hespanha. [Elfving](https://doi.org/10.1214/aoms/1177729442) · [Fibonacci steering, §§75 and 78](FIB_NATIVE_LONG_TIME_PHASE_STEERING_ACTION.md) · [Dette and Holland-Letz](https://arxiv.org/abs/0911.3801) · [Barooah and Hespanha](https://doi.org/10.1109/MCS.2007.384133)
+
+The addition to the cited Calderón sources is the physical Gaussian experiment with its pathwise-budget adaptive risk bound and the exact location-dependent chain penalty, including the fixed-total-volume family. Literature priority for the combined claim remains open. An independent audit of the 2 December 2026 research proof checked the operator reduction, scalar Bayesian information bound, cost-weighted design duality and chain calculation. The exact replay independently solves rational chain systems, checks the closed forms and uses exhaustive rational basis enumeration for small full menus. [Exact replay](../calderon-gaussian-design-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）
