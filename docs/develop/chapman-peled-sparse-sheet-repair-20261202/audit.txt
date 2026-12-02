@@ -1,0 +1,248 @@
+Independent audit of weighted sparse-sheet repair
+2 December 2026
+
+Verdict. PASS for the two sector estimates, the exact flexible distance,
+and the examples, at the stated Bernoulli density. The conclusion is
+simultaneous over all finite source degrees. Its domain is the class
+specified by the hypotheses of each estimate. Sections below record
+clarifications for publication and the extent of the source check.
+
+Inputs (SHA-256)
+proof.txt  a682647e95050b75adc0f18f3762ff8e1ee57676fbdbc65d2632484d7b2ad8e9
+replay.py  93f3da26097ed9380a59616c41353364a4c72069ce9e7d68b5e3e9cd7c4040bd
+
+1. Metric and the exact example
+
+Chapman–Peled Definition 2.2, (2.1)–(2.3), and (2.10) give the
+weights used here. A uniform sampled face followed by a uniform edge
+gives deg_X(e)/(3F). Orientations may be discarded because inversion
+exchanges the input-output coordinates of an agreement pair, and a
+permutation's movement count is preserved by inversion and
+conjugation. Under the right-to-left convention a_ij has domain at j.
+The reverse direction reads the inverse. Same-degree gauges carry
+frames to frames and preserve distance to the chosen frame. Every
+such frame is an admissible flat target in the disjoint union over all
+degrees N >= 2.
+
+The reverse inequality delta_X <= 3D_X holds for any sampled face set
+with F > 0 and the descending measure. For N < m, fixed-sheet padding
+of a flat target to m gives a flat target and retains every agreement
+with denominator m. For N >= m, fix an oriented face circuit. For each
+source input whose source circuit does not return to itself, at least
+one of the three comparisons made along its source transport fails.
+If every comparison along the source transport agrees, the target
+follows the entire path and returns to the source input by flatness.
+The source prefix transports are bijections, so the failed inputs
+at each step have cardinality equal to the number of disagreements
+on that oriented edge among the m source inputs. Average over faces.
+Write x for the descending edge average of those disagreement
+fractions, with denominator m. Then delta_X <= 3x, and the precise
+cost of this target is 1-m/N+(m/N)x >= x. This proves the bound
+before taking the infimum and includes non-frame flat targets.
+It makes no assumption that larger-degree targets preserve [m].
+
+Put one bottom transposition on e and identity elsewhere. Every
+incident present face moves exactly two sheets and every other face
+moves zero. For degree m=2^L, L>=1, the discrete bad-face frequency
+divided by the Hamming defect is exactly m/2 for deg_X(e)>0.
+The identity cost is 2 deg_X(e)/(3mF), so the preceding lower bound
+gives exactly D_X=delta_X/3. This does not require any randomness or
+simple connectivity. Independently enumerated all potentially
+improving target degrees for m=2,3,4 on the three-face cone on four
+vertices. Flat targets here are all frames by the star normalization.
+For marked edges of degree 2 and 1 respectively, exact minima were
+(2/9,1/9), (4/27,2/27), and (1/9,1/18). For larger N the floor
+1-m/N alone exceeds the candidate costs in these six cases.
+The analytic transport bound covers every complex and every N.
+
+2. Uniform moved-triangle sampling
+
+The star gauge g_i=a_oi makes all edges through o identity. Each
+other label is the holonomy around one complete triangle through o.
+The sum of anchored moved counts over o is 3H. A minimizing root
+gives nk/3<=H, with k<=E b. If H=0 all anchored labels are identity.
+A subgroup containing the input labels also contains the gauges
+and hence the vertex labels of the resulting frame in those
+coordinates.
+
+For k>0 the active alphabet is one common union over the anchored
+edges. Its size is <=k, all the other sheets are fixed by each edge,
+and every edge preserves the union. Relabeling and padding to [k]
+preserves every complete-face moved count and the total k exactly.
+This step is for the deterministic candidate family. No dimension
+change occurs in the repaired cochain. A fixed orientation and an
+ordered list of k triples (edge, input, image) suffice to encode
+each candidate, with at most (E k^2)^k <= n^(8k) encodings since
+k<=E B_n<=n^3 eventually. The trivial family for k=1 is empty.
+No factor depending on the original degree, gauges or subgroup
+appears.
+
+For fixed weights y_t=h_t/b in [0,1] and Bernoulli indicators xi_t,
+E exp(-u sum y_t xi_t) <= exp(mu(exp(-u)-1)), with mu=pH/b.
+The chord inequality and log(1+x)<=x give this directly. At
+u=-log(1-eta_b), the tail exponent is at most -eta_b^2 mu/2.
+Since eta_b<=1/2 and mu>=dk/(3b), it is <= -(64/6)k log n.
+Union over b (at most n choices eventually) and k gives at most
+n sum_{k>=1} n^(-8k/3)=O(n^(-5/3)). Candidates and weights are
+fixed before the one Bernoulli draw. This proves the relative
+lower tail even for cochains and gauges selected using the draw.
+
+The simultaneous degree event follows from Chernoff for Bin(n-2,p).
+With epsilon=d^(-1/4), the 2/n shift in the mean is o(epsilon),
+and the union failure is O(n^2 exp(-c sqrt(d))) for an absolute c>0.
+For large n this gives positive degrees and F>0. The frame cost
+is <=(1+epsilon)dk/(3Fm)<=(1+epsilon)pH/(Fm). Applying the relative
+lower tail proves (2). The coefficient is <=2(1+epsilon) and tends
+to 1 along any b=o(d/log n) sequence. Complete-simplex normalization
+gives 3|T|/(n E)=(n-2)/n. There is no auxiliary face law or conditioning
+on a modified complex.
+
+3. Per-sheet link estimate
+
+For any one v and fixed nonempty subset U of its link vertices,
+the link edges in U count independent candidate faces containing v.
+Their binomial mean is p binom(|U|,2). Since
+exp(epsilon)-1 <= epsilon+epsilon^2 for 0<=epsilon<=1,
+exponential Markov at epsilon gives failure <=n^(-4|U|) for (5).
+There are at most n^(|U|+1) vertex-subset pairs at this size.
+The union failure is O(n^-2). Empty U is exact. There is no use
+of independence between different links or between this event and
+the sampling or degree events.
+
+For arbitrary S, I=A_1+2A_2+3A_3 and W=A_2+3A_3, since each
+pair of present support edges has one center in its triangle.
+Thus A_1=I-2W+3A_3. Apply the link bound to all neighbor sets of
+S and use sum_v deg_S(v)=2|S|. If exactly one of the three factors
+moves a sheet x, factors on either side fixing x cannot undo that
+movement. Changing an edge orientation leaves its fixed set
+invariant. Using the same chosen orientation of each face for
+all sheets, sum the separate nonnegative lower bounds on the
+counts. This gives the positive part inside the sum in (3).
+
+Dropping the positive parts costs at most dk C, where
+C=2(1+epsilon)rho+4J_n/d. For k>0, I>=(1-epsilon)dk and
+therefore Z_X>=[1-C/(1-epsilon)]I. When the bracket is positive
+this yields (4) from the identity-frame cost I/(3Fm). The case
+k=0 has exactly zero defect and cost. For 0<=alpha<1/2,
+J_n/d=4 log n/d^(3/4)=o(1), so the bound has coefficient at most
+1/[3(1-2alpha)]+o(1) uniformly in m. The degree condition implies
+rho<=alpha from binom(r,2)<=alpha n r/2. Since every link subset
+is covered in advance, no union over source degrees or gauges
+is necessary. A union bound intersects these three events and
+any fixed finite list of earlier probability-one-in-the-limit
+events defined on the same face law.
+
+4. Examples and quantifier clarifications
+
+For common invariant parts, the constructed same-degree frame
+cost and the face defect average with weights given by the part
+sizes. The flexible distance is bounded above by the resulting
+cost. This statement does not require equality with the average
+of separately optimized flexible distances. Singleton parts have
+zero cost and defect.
+
+For positive binary depths with 2^L<=B_n, the entire action is
+inside the first sector and the asserted floor has the stated
+asymptotic scale. This ambient degree scale already occurred in
+the bounded-sheet work. The support of a product lies in the
+union of the three supports on the common alphabet, because a
+point fixed by all three factors is fixed by their product.
+Large degree can thus satisfy the small-movement condition after
+a gauge.
+
+For every 1<=L<=binom(n-1,2), choose distinct off-star edges for
+the L prefix flips. Short root loops give those generators,
+and conjugation by the depth-j group supplies all local flips
+at level j. The root flip moves all sheets, so its apex triangle
+witnesses b=m among complete triangles whether or not it is
+present. The exact nesting count gives sum_x binom(|S_x|,2)
+<=2m. Each distinct edge pair shares at most one endpoint and
+k>=m, proving rho<=2/n.
+
+For every n>=4 and each prime m, the color rule uses g-1>=2
+colors apart from the marked transposition. Within each color
+the adjacent pairs are disjoint. Each sheet occurs on at most
+two support edges, and the wedge sum is <=k/2, in particular
+giving the claimed rho<=2/n. The adjacent chain gives
+transitivity. The conjugates of (1,2) form an edge graph whose
+components have equal size dividing the prime m and which
+contains a nontrivial edge. It is connected, hence generates
+Sym(m). The prime hypothesis is used only for this component
+argument. A based holonomy group changes by a single
+conjugation under a gauge, which preserves primitivity and
+precludes a finer invariant sheet decomposition. The
+construction and group statements hold at fixed n>=4. The
+coefficient 1/3+o(1) for both families is as n tends to infinity
+on the common event, uniformly in their choices and degrees.
+Where the defect is positive, the ratio is squeezed between
+1/3 and 1/3+o(1). Positive defect follows on that event for
+large n from (4), k>0 and positive edge degrees. Small n with
+B_n=0 simply has an empty nonzero-b window.
+
+5. Source overlap and scope
+
+Read the Chapman–Peled v2 primary text, including Definition 2.2,
+equation (2.10), the conditional Theorem 1.1 (the sufficient rate
+at this density is omega(n^(-9/4))), Theorem 1.3 in the denser
+range, and Remark 1.5. Read Chapman–Lubotzky v3 Proposition 3.2
+and Section 6.3 and Meshulam Proposition 3.1. The weighted
+complete-simplex anchor is the known estimate, with a discrete
+support counterpart in Meshulam. The November 18 bounded-sheet
+proof and independent audit already use deterministic candidates,
+weighted Bernoulli tails and moved-position entropy. The
+differences here are compression of the anchored active alphabet
+and concentration scaled by maximum complete-triangle movement,
+which removes the ambient degree cap within that sector.
+https://arxiv.org/html/2509.21566v2
+https://arxiv.org/html/2311.06706v3
+https://arxiv.org/html/1308.3769v1
+../robust-gluing-hodge-open-anchor-20261118/mathematical-proof.txt
+../robust-gluing-hodge-independent-check-20261118/audit-findings.txt
+
+Checked the locally available merged Theory manuscript against
+the published Smith/random-gluing text (PR #193, Sections 9–14)
+and the audited nonabelian text (PR #205, Sections 15–18). The
+nonabelian work described as pending in the request has already
+merged. The Smith small-support proof already counts singleton
+faces for whole-edge support, and its Hamming repair averages
+translation blocks. The normal-closure detector estimates
+address actual punctures and use different hypotheses. The
+nonabelian proof has root anchoring, simultaneous discrete
+sampling, and the quotient reset recursion with factor 1+3c
+per quotient step. Its uniform abelian and solvable-gap sectors,
+all-field matrix repair, bounded-dimension representation
+exclusion, and same-complex CSS transfer supply complementary
+results. The present link estimate uses the same singleton
+mechanism per sheet, controls its wedge term through a uniform
+link-subset tail and keeps each sheet's positive contribution.
+This applies to selected primitive and transitive cochains of
+unbounded degree. The flexible transport lower bound also has
+a local antecedent. The exact-scope library comparison uses
+the existing frame criterion and simplex estimates for descent
+and anchoring. The middle-range problem for arbitrary
+cochains, including unrestricted growing-depth wreath cochains,
+remains open in this work. Literature-wide priority was not
+established.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/193
+https://github.com/the-omega-institute/trureturing-source-theories/pull/205
+../chapman-peled-nonabelian-audit-20261202/audit.txt
+../robust-gluing-unrestricted-sheet-research-20261118/structural-reductions.txt
+
+The external papers were read from the saved primary-source
+snapshots (arXiv v2, v3 and v1 respectively). A fresh external
+version check could not be made in this session at audit time.
+The local manuscript path history places the last matching
+append at #205 and contains its published correction.
+
+6. Replay
+
+Ran python3 -B replay.py, exit 0. It exhausts 216 S_3 triangle
+triples, 216 initially star-normalized cochains on a common
+three-element alphabet embedded in seven sheets and all four
+roots, and 1,024 support/face pairs on four vertices. It tests
+the support distribution at depths 1 through 6, the generated
+binary group orders through depth 3, and the degree-seven
+symmetric-group example. It does not compute flexible distances
+itself. Section 1 reports an independent exact finite check.
+Uniformity, all probability bounds and the mixed-degree lower
+bound are established analytically.

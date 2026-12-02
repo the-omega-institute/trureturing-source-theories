@@ -1,0 +1,6 @@
+## 19. Repair when complete triangles move few sheets
+
+Let $X\sim Y(n,n^{-3/4})$ have its original Bernoulli face set and the complete graph on $[n]$. Write $p=n^{-3/4}$, $d=np$, $F=|X(2)|$, and let $\mathcal T=\binom{[n]}3$ denote all complete-graph triples. Use the uniform present-face distribution and its descending edge distribution $w_X(e)=\deg_X(e)/(3F)$. For an inverse-compatible cochain $a$ on $m\ge2$ sheets, $a_{ij}$ maps the fibre at $j$ to the fibre at $i$. Let $h_t$ be the number of sheets moved by $a_{ij}a_{jk}a_{ki}$, which is invariant under reordering by conjugation or inversion. Set $H=\sum_{t\in\mathcal T}h_t$, $b=\max_{t\in\mathcal T}h_t$ and $Z_X=\sum_{t\in X(2)}h_t$, so $\delta_X=Z_X/(mF)$. The flexible distance $D_X$ compares with all flat cochains of all degrees $N\ge2$ as in Section 12. A frame is a cochain with labels $g_i^{-1}g_j$.
+
+Put $\varepsilon=d^{-1/4}$, $B_n=\lfloor d/(256\log n)\rfloor$ and $J_n=4\log(n)/\varepsilon$. Throughout Sections 19–21 the logarithm is natural unless its base is indicated.
+

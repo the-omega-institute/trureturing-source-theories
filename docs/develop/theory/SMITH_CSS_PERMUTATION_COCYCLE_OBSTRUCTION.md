@@ -457,3 +457,86 @@ The complete support argument comes from Meshulam and the polynomial count from 
 The corrected proof incorporates the independent audit of 2 December 2026, including its Section 7 patches. The Python replay checks finite signed lattices, projective actions and word reconstruction, wreath Hamming edits, rational constants and the joint two-face law by enumerating the products of independent layer indicators. For its exact example the four probabilities are $9/16,3/16,3/16,1/16$. The proof supplies the higher-dimensional and asymptotic arguments. [Corrected full proof](../chapman-peled-nonabelian-20261202/proof.txt) · [Independent audit](../chapman-peled-nonabelian-20261202/audit.txt) · [Finite replay](../chapman-peled-nonabelian-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+
+## 19. Repair when complete triangles move few sheets
+
+Let $X\sim Y(n,n^{-3/4})$ have its original Bernoulli face set and the complete graph on $[n]$. Write $p=n^{-3/4}$, $d=np$, $F=|X(2)|$, and let $\mathcal T=\binom{[n]}3$ denote all complete-graph triples. Use the uniform present-face distribution and its descending edge distribution $w_X(e)=\deg_X(e)/(3F)$. For an inverse-compatible cochain $a$ on $m\ge2$ sheets, $a_{ij}$ maps the fibre at $j$ to the fibre at $i$. Let $h_t$ be the number of sheets moved by $a_{ij}a_{jk}a_{ki}$, which is invariant under reordering by conjugation or inversion. Set $H=\sum_{t\in\mathcal T}h_t$, $b=\max_{t\in\mathcal T}h_t$ and $Z_X=\sum_{t\in X(2)}h_t$, so $\delta_X=Z_X/(mF)$. The flexible distance $D_X$ compares with all flat cochains of all degrees $N\ge2$ as in Section 12. A frame is a cochain with labels $g_i^{-1}g_j$.
+
+Put $\varepsilon=d^{-1/4}$, $B_n=\lfloor d/(256\log n)\rfloor$ and $J_n=4\log(n)/\varepsilon$. Throughout Sections 19–21 the logarithm is natural unless its base is indicated.
+
+**Theorem 19.1 (Repair from small complete-triangle movement).** With probability $1-o(1)$ as $n\to\infty$, every edge has positive degree, and simultaneously for every $m\ge2$ and every $a$ with $0<b\le B_n$, writing $\eta_b=8\sqrt{b\log(n)/d}$, one has
+
+$$
+Z_X\ge (1-\eta_b)pH,\qquad
+D_X(a)\le \frac{1+\varepsilon}{1-\eta_b}\,\delta_X(a).
+$$
+
+A frame on the original $m$ sheets has cost at most the displayed repair bound. If $b=0$, $a$ is a frame. The coefficient is at most $2+o(1)$ throughout the window and is $1+o(1)$ along every sequence with $b=o(d/\log n)$. If a vertex gauge puts all labels in a subgroup, the repairing frame in those coordinates can use vertex labels from the subgroup.
+
+**Proof.** At a root $o$, choose $g_o=1$ and $g_i=a_{oi}$ and replace $a_{ij}$ by $g_i a_{ij}g_j^{-1}$. The star becomes identity and each other edge label is the holonomy of its triangle through $o$. Thus the sum of the moved counts of the anchored labels, averaged over $o$, is $3H/n$. Choose a root with moved count $k\le3H/n$. Each anchored edge moves at most $b$ sheets, so $k\le Eb$ for $E=\binom n2$. For $k=0$, undo the gauge on the identity to obtain the frame. If the labels already lie in a subgroup the chosen gauge lies in it as well.
+
+For $k>0$, the union of the moved sheets of the anchored edges is a common invariant alphabet of at most $k$ elements. Relabel it once and pad it to $[k]$ by fixed sheets. This preserves $k$ and all the unnormalized counts $h_t$. For fixed $b,k$ count all cochains on $[k]$ with moved total $k$, $H\ge nk/3$ and $h_t\le b$ for every $t$. A cochain is encoded by its $k$ triples (edge, moved input, image) in fixed edge orientations. There are at most $(E k^2)^k\le n^{8k}$ encodings since $k\le E B_n\le n^3$ for large $n$.
+
+For a fixed encoded cochain and $0<\eta<1$, $Z_X/b$ is the sum of independent Bernoulli indicators weighted by $h_t/b\in[0,1]$. Its mean is $\mu=pH/b$. The chord bound $e^{-uy}\le1+y(e^{-u}-1)$ for $y\in[0,1]$ gives $\mathbb E[e^{-u Z_X/b}]\le\exp(\mu(e^{-u}-1))$ for $u>0$. Exponential Markov at $u=-\log(1-\eta)$ gives a lower-tail bound $\exp(-\eta^2\mu/2)$, since $\eta+(1-\eta)\log(1-\eta)\ge\eta^2/2$. At $\eta=\eta_b\le1/2$ and $\mu\ge dk/(3b)$, the failure probability is at most $n^{-64k/6}$. The union bound over all candidates and $b,k$ is bounded by $n\sum_{k\ge1} n^{-8k/3}=o(1)$. Every candidate was defined before sampling. The anchoring and compression apply this one event to arbitrary input, including labels chosen after seeing $X$.
+
+Each $\deg_X(e)$ is $\mathrm{Bin}(n-2,p)$. The relative shift $2/n=o(\varepsilon)$ and the usual Chernoff bounds give $(1-\varepsilon)d\le\deg_X(e)\le (1+\varepsilon)d$ simultaneously outside a set of probability $O(n^2\exp(-c\varepsilon^2d))=o(1)$ for an absolute $c>0$. Intersect these two events. In the anchored coordinates the cost of the original-degree identity frame is bounded by $(1+\varepsilon)dk/(3Fm)\le(1+\varepsilon)pH/(Fm)$. Undoing the gauge preserves this cost. The sampled lower bound and $Z_X=mF\delta_X$ give the result.
+
+## 20. Repair from sparse support within each sheet
+
+**Theorem 20.1 (Per-sheet link bound).** With probability $1-o(1)$, simultaneously for every $m\ge2$, every $a$ and every vertex gauge, let $S_x$ be the set of edges whose label in the chosen gauge moves sheet $x$. Write $r_x(v)=\deg_{S_x}(v)$, $I_x=\sum_{e\in S_x}\deg_X(e)$ and $k=\sum_x|S_x|$. Then
+
+$$
+Z_X \ge
+\sum_x\left[
+ I_x-2(1+\varepsilon)p\sum_v\binom{r_x(v)}2-4J_n|S_x|
+\right]_+,\qquad [u]_+=\max(u,0).
+$$
+
+For $k>0$ put $\rho=(\sum_{x,v}\binom{r_x(v)}2)/(nk)$ and $C=2(1+\varepsilon)\rho+4J_n/d$. When $C<1-\varepsilon$, the identity frame in that gauge gives
+
+$$
+ D_X(a)\le \frac{\delta_X(a)}{3(1-C/(1-\varepsilon))}.
+$$
+
+When $k=0$, the cost and defect are zero. For $\rho\le\alpha$ with fixed $0\le\alpha<1/2$, the coefficient is at most $1/[3(1-2\alpha)]+o(1)$ uniformly in $m$. The bound $\max_{x,v} r_x(v)\le\alpha n$ suffices for $\rho\le\alpha$. The positive-part estimate can still give contributions from sparse sheets when other sheets are concentrated. Both theorems hold on a common event.
+
+**Proof.** Fix a vertex $v$ and a nonempty subset $U$ of its link vertices. The link edge count on $U$ is binomial with mean $\mu=p\binom{|U|}{2}$. At exponential parameter $\varepsilon$ its moment is bounded by $\exp(\mu(e^\varepsilon-1))$. Since $e^\varepsilon-1\le\varepsilon+\varepsilon^2$ for $0\le\varepsilon\le1$, the probability of exceeding $(1+\varepsilon)\mu+J_n|U|$ is at most $\exp(-\varepsilon J_n|U|)=n^{-4|U|}$. At size $u$ there are at most $n^{u+1}$ choices. The union bound over all positive sizes fails with probability $O(n^{-2})$. The empty set satisfies the estimate exactly. This and the events in Section 19 depend only on the same original Bernoulli draw.
+
+For any edge set $S$, let $A_j$ be the number of present faces with $j$ edges in $S$. The incidence count $I(S)=A_1+2A_2+3A_3$ and the pair count $W(S)=A_2+3A_3$ satisfy $A_1=I(S)-2W(S)+3A_3$. Each pair in $W(S)$ has a center $v$ and contributes one edge to the link of $v$ induced on the $S$-neighbors of $v$. Therefore
+
+$$
+W(S)\le (1+\varepsilon)p\sum_v \binom{\deg_S(v)}2+2J_n|S|.
+$$
+
+Choose one ordering of each face. If exactly one of its edge labels moves $x$, the product moves $x$ because the other factors fix $x$ and have no other preimage of $x$. Each edge and its inverse have the same fixed sheets. For every $x$ the number of moved-sheet face tests is at least $A_1(S_x)$, so summing their nonnegative lower bounds gives the positive-part estimate. The link event was quantified over arbitrary subsets, which allows all gauges and all finite $m$.
+
+Write $I=\sum_x I_x$. Dropping the positive parts gives $Z_X\ge I-dkC$. The degree event gives $I\ge (1-\varepsilon)dk$, hence $Z_X\ge [1-C/(1-\varepsilon)]I$. The identity comparison costs $I/(3Fm)$. The asymptotic bound uses $J_n/d=4\log(n)/d^{3/4}=o(1)$. If $r_x(v)\le\alpha n$, then $\binom{r_x(v)}2\le\alpha n r_x(v)/2$ and $\sum_v r_x(v)=2|S_x|$. This gives the sufficient condition.
+
+In a gauge preserving a common partition, either theorem may be used on each invariant part that meets its hypotheses. For each part take the same-degree frame given there and assemble them as a disjoint union before undoing the gauge. Their comparison costs and defects average with weights given by the fractions of sheets in the parts. Singletons contribute zero.
+
+## 21. Exact flexible sharpness and transitive sparse examples
+
+**Proposition 21.1 (Exact flexible cost of a single transposition).** For every $X$ with $F>0$ and the descending measure, every inverse-compatible cochain satisfies $\delta_X(a)\le 3D_X(a)$. If exactly one edge $e$ of positive degree has a transposition label and every other edge has the identity label, then $D_X(a)=\delta_X(a)/3=2\deg_X(e)/(3mF)$. A bottom flip in the depth-$L$ tree action realizes this example for $m=2^L$, $L\ge1$. Its unsigned bad-face frequency is exactly $2^{L-1}\delta_X(a)$.
+
+**Proof.** For a flat comparison of degree $N<m$, pad to $m$ with fixed sheets. This preserves flatness and can only increase agreement counts at the same denominator $m$. Now take $N\ge m$. On each oriented edge let $x_e$ be the fraction of the $m$ source inputs with a comparison disagreement. Reversing the edge interchanges the two coordinates of each agreement pair and preserves $x_e$. On any face, if all three comparisons along the source path are agreements, the flat target follows that path and returns its input. The source prefixes are bijections, so the fraction of moved source inputs is at most the sum of the three $x_e$. Thus $\delta_X\le3x$, where $x$ is the descending average of $x_e$. The exact target cost is $1-m/N+(m/N)x\ge x$. Taking the infimum over all flat targets proves the inequality. For the transposition, every present face through $e$ moves exactly two sheets and the identity comparison costs $\delta_X/3$. This realizes equality, and dividing the bad-face frequency $\deg_X(e)/F$ by the defect gives $m/2$.
+
+**Corollary 21.2 (Transitive cochains with sparse sheets).** On the common event, Theorem 19.1 applies to the entire depth-$L$ binary tree action when $2^L\le B_n$, a depth cutoff $(1/4)\log_2 n-\log_2\log n+O(1)$. For each $1\le L\le\binom{n-1}{2}$ there is a cochain with full depth-$L$ tree automorphism group as based graph holonomy and $\rho\le2/n$. For every $n\ge4$ and prime $m$ there is a cochain with based graph holonomy $\mathrm{Sym}(m)$ in its natural action and $\rho\le2/n$. For the latter two families $D_X/\delta_X=1/3+o(1)$ as $n\to\infty$ uniformly over these choices.
+
+**Proof.** The first claim is immediate from $h_t\le2^L$. More generally, if a gauge makes every edge move at most $B_n/3$ sheets, a product of three edge permutations can move at most $B_n$ sheets, since a sheet fixed by all three is fixed by the product. This permits much larger ambient degrees in the same sector.
+
+For the tree construction, keep a root star trivial and assign the depth-$L$ flips at the prefixes $0^j$, $0\le j<L$, on distinct edges outside the star. A flip interchanges the children of the prefix while preserving their suffix coordinates. Rooted graph loops realize those generators. By induction, the earlier flips generate the depth-$j$ group, which acts transitively on length-$j$ prefixes and preserves suffixes. It conjugates the level-$j$ flip at $0^j$ to every such flip at level $j$. These generate the full depth-$L$ group. The root flip moves $m=2^L$ sheets and has a complete triangle with the star apex witnessing $b=m$. The number of sheets moved on at least $q$ edges is $m/2^{q-1}$ for $1\le q\le L$. Since distinct support edges share at most one endpoint, the wedge sum is at most $\sum_x\binom{|S_x|}{2}=m\sum_{q=2}^L(q-1)/2^{q-1}\le 2m$. As $k\ge m$, this gives $\rho\le2/n$.
+
+For the symmetric construction, let $g=\binom{n-1}{2}$. Put $(1,2)$ on one off-star edge. Assign the remaining adjacent transpositions consecutively and cyclically among the other $g-1$ off-star edges, multiplying within each color. Each color consists of disjoint pairs because $g-1\ge2$. Each sheet moves on at most two edges and the wedge sum is at most $k/2$, so $\rho\le2/n$ as claimed. Every edge moves a fraction at most $2\max(1,\lceil(m-2)/(g-1)\rceil)/m$. The adjacent chain gives transitivity of the generated group. In the graph whose edges are the conjugates of $(1,2)$ by that group, transitivity makes the component sizes equal. They divide the prime $m$, and the graph has a nontrivial edge, so it is connected. Transpositions along edges of a connected graph generate the symmetric group. The based graph holonomy changes by a single conjugation under a vertex gauge, and its natural action is primitive, so there is no finer invariant partition of the sheets. This gives transitive cochains of unbounded degree at fixed $n$, with nonidentity holonomy moving as few as two sheets. For both constructions, the degree event and the positive coefficient in Theorem 20.1 give positive defect for large $n$. Apply its upper bound and Proposition 21.1 for the asymptotic ratio.
+
+## 22. Scope and sources for the sparse-sheet estimates
+
+Theorem 19.1 uses the complete-simplex anchoring estimate of Chapman–Lubotzky, Proposition 3.2, and the finite-family concentration and moved-position entropy of the bounded-sheet antecedent in Section 8. Meshulam's Proposition 3.1 is its discrete support counterpart. The two additions here are compression of the common active alphabet after anchoring and a weighted tail scaled by maximum complete-triangle movement. The full-group degree scale for the binary tree was already available from bounded-sheet repair. [Chapman–Lubotzky v3](https://arxiv.org/html/2311.06706v3) · [Meshulam](https://arxiv.org/html/1308.3769v1)
+
+The singleton-face mechanism in Theorem 20.1 is shared with the small-support Smith and nonabelian arguments in Sections 10 and 16. Here it is applied sheet by sheet and the uniform link-subset bound controls the number of incident support pairs. The translation-block and wreath arguments in Sections 11 and 15 already use the disjoint-union average. This bound provides a separate sufficient condition for a single transitive action, with no ambient degree cutoff. The quotient reset in Section 15 instead has a factor $1+3c$ per successive stage. The integral, matrix and finite-image statements of the earlier sections use their own hypotheses. [Smith/random-gluing append](https://github.com/the-omega-institute/trureturing-source-theories/pull/193) · [Nonabelian append](https://github.com/the-omega-institute/trureturing-source-theories/pull/205)
+
+The distance and sampling law are those of Chapman–Peled, Definition 2.2 and equation (2.10). The estimates cover the specified sectors of the middle range in their Remark 1.5. The typical stability rate for arbitrary cochains in that range, including unrestricted growing-depth wreath cochains, remains open here. Theorem 1.1 of Chapman–Peled concerns the unrestricted rate and has sufficient lower scale $\omega(n^{-9/4})$ at this density. [Chapman–Peled v2](https://arxiv.org/html/2509.21566v2)
+
+The authored proof, independent audit and finite replay are provided with this append. The replay checks finite orientation, anchoring, incidence and example identities. The probability estimates and the comparison across all target degrees are proved in the text. [Proof](../chapman-peled-sparse-sheet-repair-20261202/proof.txt) · [Audit](../chapman-peled-sparse-sheet-repair-20261202/audit.txt) · [Replay](../chapman-peled-sparse-sheet-repair-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）
