@@ -1,0 +1,39 @@
+**Theorem 6.1 (exact preparation length on the closed interval).** For every real $0\le\varepsilon\le10^{-8}$, the minimum number of distinct pure preparation lines with nonzero PSD effects for the original physical witness and its normalized CPTP channel is ten, allowing complex preparations and arbitrary effect ranks. An exact realization has ten rank-two effects and total effect rank twenty, including at both endpoints.
+
+Theorem 1.1 gives the lower bound. Let $G=G_{\mathrm{full}}$ be the matrix of physical kernel slices. The two PPT sides require $XGb=XG\bar b=0$ on each physical pair $(X,b)$. For real $v$ write $p_j=\sum_t t^jv_t/\Delta(t)$. The lower two entries of $Gv$ are $rp_0/4+(p_2-ip_1)/100$ and $(p_0+r(p_2+ip_1)/100)/2$. Their vanishing gives $p_1=0$, and the remaining two-by-two real system in $p_0,p_2$ is invertible since $0<r<1$. The first entry then forces $p_3=0$. The rank-four Vandermonde moment matrix has real kernel $\mathbb R h$. The lower two entries vanish for $w$, so $AGw=0$, and $Gw\ne0$ since $w$ is independent of $h$.
+
+Let $O$ have first four columns the last four columns of $I-vv^{\mathsf T}/(1+u_0)$, where $u=h/\|h\|$ and $v=u+f_{-2}$, and let its last column be $u$. It is real orthogonal and $G_c=GO$ has last column zero. On the input use the real Hilbert–Schmidt Gram–Schmidt basis from $I,A,B,Q_{\mathrm{in}}$, the first coordinate projector, and the real and imaginary Hermitian matrices at $01$ and $02$. The eleven-outcome data specify the rational $Q_{\mathrm{in}}$. Permute the final six by the permutation in the positive data, giving $D_0,\ldots,D_8$. Use $L_a=D_a$ for $a<3$ and $L_3=D_3+\sum_{k=4}^8 q_kD_k$. Its unit $D_3$ coefficient gives independence from $L_{\mathrm{in}}=\operatorname{span}_{\mathbb R}\{I,A,B\}$.
+
+Use ten preparations $b_j=O(v_j+i\varepsilon\gamma_j e_4)$ with real $v_j$, each with one of its first four coordinates fixed at one, and effects $X_j=\sum_a c_{ja}L_a$. With four entries of $v_j$, four coefficients $c_{ja}$ and one $\gamma_j$ per block, followed by five $q_k$, there are 95 real coordinates. Fixing coordinates 11, 35, 50 and 53 gives a square system of 91 equations in 91 variables, with zero-based chart indices.
+
+- Select five of the six real components of each $y_j=X_jG_cv_j$ to vanish. For $n_j=G_cv_j$, Hermiticity gives $\operatorname{Im}(n_j^\dagger y_j)=0$. The omitted coefficient of this identity stays nonzero, so all six components vanish and $n_j\ne0$.
+- Select 31 of the 60 real upper-triangular output entries in the four input directions. Equate $\sum_j c_{ja}(v_{ji}v_{j\ell}+\mathbf1_{i=\ell=4}\varepsilon^2\gamma_j^2)$ to the corresponding entries of $(I_3\otimes O^{\mathsf T})H_\varepsilon(I_3\otimes O)$.
+- Select ten of the sixteen scaled imaginary entries at $(i,4)$ with $i<4$. Put $Z_c=O^{\mathsf T}z$ and let $r_a$ be the coordinates of $A$. The equations are $\sum_j c_{ja}v_{ji}\gamma_j+r_a\operatorname{Im}((Z_c)_i\overline{(Z_c)_4})=0$. These auxiliary equations are imposed also at zero. Multiplication by $\varepsilon$ recovers the physical equality.
+
+The sliced-kernel action of $\sum_a L_a\otimes R_a$ is $\sum_a L_aG_cR_a^{\mathsf T}$. Symmetry removes the transpose for real symmetric outputs, and skew symmetry gives one common minus sign. Both sides kill the kernel in the real and scaled imaginary parts separately, using $G_ce_4=0$ for the atom tensors and $AGh=AGw=0$ for the target perturbation. An invertible complementary $29\times29$ minor forces equality of the omitted real entries. For the skew entries only the last column of the action survives, and an invertible $6\times6$ minor of real and imaginary components of $L_aG_ce_i$ forces the six omitted coordinates. Both minors are certified uniformly on the box.
+
+Write $s=(\varepsilon-1/(2\cdot10^8))/(1/10^8)$ and use the rational quadratic predictor $p(s)$ in the positive data, with closed sup-norm box of radius $R=10^{-11}$ on the stated slice. Invert exactly the rational midpoint of the outward enclosure of the Jacobian at $p(0)$, then round the inverse to the dyadic point matrix $L$. The residual along the predictor has degree at most eight, and its free-variable Jacobian degree at most six. Evaluate at nine and seven integer nodes and enclose coefficients using exact inverse Vandermonde matrices. The weighted absolute coefficient sums with weights $2^{-j}$ bound the polynomials on $|s|\le1/2$. For movement off the curve use the product change $x\,\delta y+\delta x\,y+\delta x\,\delta y$. Outward dyadic arithmetic on the grid $2^{-100}$ gives
+
+$$
+\sup_{|s|\le1/2}\frac{\|Lf(p(s),\varepsilon(s))\|_\infty}{R}<\frac1{10},
+\qquad
+\sup_{\substack{|s|\le1/2\\\|p-p(s)\|_\infty\le R}}
+\|I-LD_pf(p,\varepsilon(s))\|_\infty<\frac25 .
+$$
+
+The second bound makes $L$ invertible. The map $p\mapsto p-Lf(p,\varepsilon(s))$ is a contraction into the interior of the box. For each real parameter the root is unique in the prescribed slice and box. The interval replay proves positive definite principal two-by-two blocks and nonzero pairwise wedges. At the root the nonzero normals give ten PSD effects of rank exactly two by interlacing. The fourth coefficients give the full projector relation with five of each sign. All preparation pivots lie off the last axis, so the construction omits $\mathbb C h$ even at zero. [Complete proof, §§1–2](../ppt-ten-exact-preparations-20261202/proof.txt) · [Positive audit, §§1–3](../ppt-ten-exact-preparations-20261202/positive-audit.txt)
+
+For the physical normalization put $N=\operatorname{Tr}_{\mathrm{out}}H_\varepsilon=5I_3+(1/10-5q+\varepsilon\|z\|^2)A\succ(22/5)I_3$. In the trace-one Choi convention,
+
+$$
+\begin{aligned}
+E_j&=\|b_j\|^2(N^{-1/2}X_jN^{-1/2})^{\mathsf T},&
+\sigma_j&=\frac{b_jb_j^\dagger}{\|b_j\|^2},\\
+J_\varepsilon&=\frac{(N^{-1/2}\otimes I_5)H_\varepsilon(N^{-1/2}\otimes I_5)}3
+=\frac13\sum_j E_j^{\mathsf T}\otimes\sigma_j,&
+\sum_jE_j&=I_3 .
+\end{aligned}
+$$
+
+The channel is $R\mapsto\sum_j\operatorname{tr}(E_jR)\sigma_j$. The normalization is reversible and preserves ranks and preparation lines, so the physical lower bound transfers to the channel. The construction attains total effect rank twenty. The minimum total effect rank is a separate quantity.
+

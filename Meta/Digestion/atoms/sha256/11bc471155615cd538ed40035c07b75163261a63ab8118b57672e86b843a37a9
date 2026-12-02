@@ -1,0 +1,4 @@
+## 6. Appendix E. Exact minimum of ten preparations
+
+The physical witness is the $3\times5$ operator $H_\varepsilon=I_3\otimes I_5+A\otimes C_\varepsilon+B\otimes T$ of Theorem 1.1, with $C_\varepsilon=T^2/100-qee^\dagger+\varepsilon zz^\dagger$. Both PPT sides have rank fourteen. Theory #204 established the lower bound of ten and the full-support geometry at equality. Theory #208 supplied the eleven-outcome realization of Theorem 5.1. The construction here settles the exact minimum left open in §5.3. [Theory #204](https://github.com/the-omega-institute/trureturing-source-theories/pull/204) · [Theory #208](https://github.com/the-omega-institute/trureturing-source-theories/pull/208)
+
