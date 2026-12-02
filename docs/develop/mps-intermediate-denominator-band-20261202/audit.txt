@@ -1,0 +1,438 @@
+Independent audit of the stationary edge-MPS intermediate denominator band
+2026-12-02
+
+Verdict
+
+The finite inequalities (3) and (4), the E_pair(h)+s bound at the literal
+common floor q=exp(-sT), and the full-mixture real collective POVM bound
+are valid. The strict comparison g_new(h)>(2000/29)g(h) uses exactly
+the angle constant and window fraction in Theory #198 §17. For a fixed
+c_h from #198 (15.1), the residual floor interval is
+c_h<s<E_pair(h)-g_new(h) if c_h<E_pair(h)-g_new(h). The matching Haar
+upper exponent E_pair(h)+2s on the newly covered interval is unresolved
+by these estimates.
+
+The audited proof SHA-256 is
+06e402e1d983391c923e99b565afe69e3d2b0a8328a81a2b6e1b09f527746bff.
+Its replay SHA-256 is
+df36e9622899d85af3b59bc364554d961826a7cc789689f7f969b501bb311a4f.
+The local Theory text, raw dev and the pinned raw text at
+91f44f92ddff6aedcd52d2590c7f338009b2119a all had SHA-256
+5ea0de956e91e3985ce8858119d1b936f42b2c6830360830723744ea3393ea63.
+Section and equation numbers below for the published result refer to
+that pin.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/91f44f92ddff6aedcd52d2590c7f338009b2119a/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L765
+
+1. Physical model, pair benchmark, and dimension
+
+Write E=E_pair(h), fix 0<h<=1, and let the positive integer true block
+lengths sum to T. An unnormalized path vector has coordinate
+3^(-1/2) product_e sqrt(M_e) in its physical endpoint sector. Its squared
+norm is (M^ell)_(i,j)/3. The tensor product sector vectors for fixed M
+use this factor once in each of the B true blocks. Integrating their
+outer products over the shared frame under each hypothesis gives the
+two trace-one mixtures A_S and B_S. The two cross-kernel integrations
+use independent frame priors. Both orientations are present, and the
+duplicate alternative orientation labels at h=1 push forward to the
+same physical circle. This is exactly #198 §§1, 13, and 15. The family
+and its two-site parent are the published ones with gap bound 41/81.
+
+For G_ij=sqrt(M_ij M'_ij), the overlap of the two unnormalized vectors
+in an endpoint tuple is product_b (G^ell_b)_(i_b,j_b)/3. Each of G's
+column and row sums is at most one by Cauchy-Schwarz. With a=24/25 and
+b=79/75, all entries of G belong to [a/3,b/3]. Its positive right Perron
+vector v, normalized to sum one, satisfies a/3<=v_j<=b/(3a) since
+a<=rho(G)<=1. The entrywise deficit D=(M+M')/2-G satisfies
+D_ij=(M_ij-M'_ij)^2/[2(sqrt(M_ij)+sqrt(M'_ij))^2] and
+1-rho(G)=sum_ij D_ij v_j. Multiplying the entry bounds gives
+
+    (a/(8b)) ||M-M'||_F^2 <= 1-rho(G) <= (b/(8a^2)) ||M-M'||_F^2.
+
+The symmetric and skew parts of the frame shift have separate
+Frobenius radii r(1+delta)/sqrt(2) and r(1-delta)/sqrt(2). At delta=0,h,
+the reverse triangle inequality in each of the two orthogonal
+subspaces gives cross-class squared distance at least r^2 h^2.
+A common frame attains equality since the difference is rh u_2 u_1^T.
+Thus E=-2 log max rho(G) lies between (a/(4b))r^2 h^2 and
+2 d_0 h^2/(1-d_0 h^2), with d_0=79/3110400. In particular
+0<E<=158/3110321, as in proof (5).
+
+The positive left Perron coordinates have ratios between a/b and b/a.
+Their diagonal similarity makes G/rho column stochastic with entry
+band [(a/b)^2/3,(b/a)^2/3]. The same band holds for its powers since
+each column of a positive power is a convex combination of columns
+of the matrix. Undoing the similarity gives
+
+    (a/b)^3/3 <= (G^ell)_ij/rho(G)^ell <= (b/a)^3/3 < 1/2.
+
+Hence summing the squared overlaps over all true tuples and integrating
+gives Tr(A_S B_S)<=4^(-B) exp(-ET) for every supply. The same transfer
+bounds and the mass interval [a/9,b/9] give
+(a/b)^6 rho^(2ell)/b <= Z_ell(tau) <= (b/a)^6 rho^(2ell)/a for the
+schedule cost in #198 §13. Evaluating at a maximizing Perron pair
+gives 0<=E_ref-E<=L_ref B/T, where L_ref=log b+6 log(b/a). The bound
+F_S(q)<=exp(-T E_ref-d_* B) follows with d_*=log 4-L_ref>log 2.
+
+For each true tuple, every frame vector is constant on the physical
+word classes with a fixed aggregate tuple of nine directed-edge
+counts. At fixed T their number is at most binom(T+8,8). The two
+mixture ranges are in the spans of these class sums. The total rank
+bound for either mixture is D_T=9^B binom(T+8,8). Each eigenvalue used
+in the proof includes its original physical mass, as in (13.1) and
+§15. The rank argument uses the word classes as spanning vectors.
+
+2. Independent enumeration and geometry in the nine sectors
+
+In the frame chart, diag(S)=(1,-1,0)/sqrt(3) and
+diag(L_0)=(-1,-1,2)/3. They have zero sum, squared norm 2/3 and dot
+product zero. The skew part has zero diagonal. With L=1+2r=77/75 and
+r=1/75 this gives
+
+    sum_i M_ii=L,        sum_i M_ii^2=C_delta L^2,
+    C_delta=1/3+(1+delta)^2/(6*77^2).
+
+The shift on the zero-sum plane has norm one. Its diagonal entry at
+i has absolute value at most ||(I-P)e_i||^2=2/3, which gives
+M_ii>=1/3 after adding r(I-P). Also all entries are at least m=8/25.
+For h>0, 0<C_0<C_h<1. These facts hold throughout both orientations.
+
+For start j and end i with j=i, a loopless three-edge backbone visiting
+all vertices must go once around the triangle in either direction.
+For i!=j and third vertex k, the only such backbones are j,k,j,i and
+j,i,k,i. A length-three word of this kind has four vertex slots, with
+exactly one vertex repeated. Four loops at the repeated vertex can
+be split between its two slots in five ways, and four loops at either
+of the other vertices have one allocation. Inserting two loops at
+each of a vertex pair gives three allocations if the pair contains the
+repeated vertex and one otherwise. Thus the pure profile sizes are
+(5,1,1) and the mixed profile sizes are (3,3,1). Removing all loops
+recovers the backbone. For a fixed backbone the loop counts recover
+the profile, and loop positions within the word recover its allocation.
+
+For i!=j the additional backbone j,k,i visits each vertex once.
+Inserting one padding loop at any of the three vertices and applying
+the six four-loop profiles gives six singleton profiles for each
+padding choice. The unique odd loop count determines the padding
+vertex. This construction has two nonloop edges per word. The other
+two backbones have three, so all witness supports are disjoint. This
+accounts for 28 words in each of the three diagonal sectors and 46
+in each of the six off-diagonal sectors. The independent enumeration
+generated loop allocations in each sector directly from backbone
+slots, whereas the supplied replay classifies complete paths.
+
+For a profile P let [P]=sum_(word in P) e_word/|P|. In a witness, let
+u be the sum of the three pure averages and v the sum of the three
+mixed averages with coefficient 2. Orthogonality of distinct profile
+supports gives (||u||^2,||v||^2)=(11/5,20/3) for a three-edge backbone
+and (3,12) for a padded one. With w=u+v and psi the normalized real
+bridge at length seven, each pure overlap contributes M_ii^2 f and
+each mixed overlap with coefficient 2 contributes 2M_ii M_jj f.
+Here f^2 is the product of the three backbone entries (or two entries
+and the padding diagonal entry) divided by (M^7)_(i,j).
+Consequently <u,psi>=C_delta L^2 f and <w,psi>=L^2 f. The vector
+u-C_delta w annihilates the entire closure-delta span. Subtraction
+for delta=0,h gives w perpendicular to the intersection of those spans.
+
+The normalized witnesses are orthogonal. Their squared overlaps with
+psi therefore lower-bound the projection probability onto the
+intersection complement. They give the same lower bound for the
+projection onto the sum of the planes span(u,v). In either scheme
+write p_ij(M) for its own projection probability. Multiplication by
+the true bridge mass (M^7)_(i,j) cancels the normalization and yields
+
+    (M^7)_ij p_ij(M) >= L^4 [(30/133) m^3 + 1_{i!=j} m^2/15].
+
+The diagonal lower bound is 5142387712/626220703125 and the
+off-diagonal one is 89027587264/5635986328125. Summing the diagonal
+and two off-diagonal terms for each start vertex yields
+
+    p_* = L^4[(90/133)m^3+(2/15)m^2]
+        = 224336663936/5635986328125.
+
+For the plane scheme the class-delta image in each plane lies in the
+line perpendicular to n_delta=(1-C_delta)u-C_delta v. In orthonormal
+coordinates the normals are ((1-C_delta)sqrt(S),-C_delta sqrt(V))
+for S=||u||^2 and V=||v||^2. Their inner product is positive and their
+squared determinant is S V (C_h-C_0)^2. The identity
+dot^2+det^2=||n_0||^2 ||n_h||^2 yields exactly (11). The two plane
+types give 0<k_plane(h)<1 for every allowed h. In the other scheme
+the two orthogonal differences from the intersection have zero
+intersection and finite dimension, so their projector product
+norms are strictly below one. Their maximum with 1/2 is exactly the
+published k(h). Either projection scheme is real and depends on h
+and the known supply only. Resolving the planes gives orthogonal
+local patterns with the specified angle bound.
+
+3. Count and physical contraction
+
+Let N=sum_b floor(ell_b/7). Split each true block at the seven-edge cut
+vertices and keep the terminal remainder. The decomposition by cut
+vertices and true endpoints is orthogonal in the original physical
+word basis. For a fixed frame, conditional on the cuts, every sector
+is a tensor product of normalized bridges with the corresponding
+endpoints. The probability of a cut tuple has a single uniform start
+factor per true block and successive factors (M^7)_ij, followed by the
+remainder transition when present. The final endpoint summation
+eliminates that remainder by column stochasticity.
+
+Put X equal to the number of informative factors for the chosen
+scheme. For 0<xi<1 the conditional moment gives the nonnegative
+transfer H_xi(i,j)=(M^7)_ij[1-(1-xi)p_ij(M)]. Its column sums are
+bounded by 1-(1-xi)p_* at every start vertex, so repeated contraction
+between the genuine initial law and the all-ones terminal row gives
+E_M xi^X <= [1-(1-xi)p_*]^N even when neighboring windows share a cut
+vertex. Markov's inequality gives Pr_M(X<tN) <=
+xi^(-tN)[1-(1-xi)p_*]^N. At xi=t(1-p_*)/[p_*(1-t)] this is
+exp[-N d(t||p_*)] for 0<t<p_*. This is a bound after summing the
+physical vertex law. It also bounds the trace on the low-count
+projector in either mixture for arbitrary Borel priors.
+
+Let Q_-,Q_+ be the physical orthogonal projections for X<tN and its
+complement. On each cut tuple and high-count pattern the projected
+fixed-frame states lie in product spaces generated by the projected
+local class spans. Shared frame labels across windows give a
+subspace of these product spaces. The product of the two class
+projections has norm at most kappa^(tN) on each retained pattern,
+where kappa=min(k,k_plane) and the corresponding scheme is chosen.
+Distinct cut tuples and patterns are orthogonal for both classes, so
+the same operator bound holds on their orthogonal sum. Contraction
+of Q_+ then gives ||P_U Q_+ P_V||<=kappa^(tN) for the original
+mixture ranges U,V in each true tuple. Summing the squared
+Hilbert-Schmidt norms of these compressed operators costs at most
+D_T kappa^(2tN). Q_+ includes the coherent sum of the retained
+summands in the original Hilbert space. The trace bound and norm
+bound also hold at N=0, with Q_-=0 on the legal space.
+
+4. Floor, rational threshold, and segmentation
+
+For the actual positive eigenpairs put x=lambda_i+mu_j and
+w_ij=lambda_i mu_j |<a_i,b_j>|^2, with the true tuple implicit.
+Split the overlap through Q_++Q_- and use
+|alpha+beta|^2<=2|alpha|^2+2|beta|^2. The good part of the floor uses
+q^2 lambda_i mu_j/(x+q)^2<=q^2/4 by arithmetic-geometric mean.
+The low-count part uses q^2 lambda_i mu_j/(x+q)^2<=q lambda_i/4
+since (mu_j+q)^2>=4 mu_j q. Bessel in the b_j, summed with
+lambda_i weights, bounds the low-count term by (q/2)Tr(A_S Q_-).
+This proves for every q>0 and every finite supply
+
+    F_S(q) <= (D_T/2) q^2 kappa^(2tN) + (q/2) exp[-N d(t||p_*)].
+
+For K_S on the pairs with min(lambda_i,mu_j)<=q_0, the same split
+uses lambda_i mu_j/x<=q_0 on the good branch and <=lambda_i on the
+low-count branch. It gives
+2D_T q_0 kappa^(2tN)+2 exp[-N d(t||p_*)], as asserted. On x<=q,
+the floor multiplier squared is at least 1/4, so W_S(q)<=4F_S(q).
+Without the split, the same q^2/4 weight and Bessel give
+F_S(q)<=D_T q^2/4.
+
+Independently, the Bernoulli variational expression gives
+d(t||p_*) >= t log(xi)-log(1-(1-xi)p_*) for every xi>0.
+Take t=1/29 and xi=7/8. The inequalities
+-log(1-p_*/8)>=p_*/8 and
+log(8/7)<=1/7-(1/7)^2/2+(1/7)^3/3=275/2058 follow by integrating
+the reciprocal bounds for the logarithms. Exact fraction arithmetic
+gives
+
+    p_*/8 - 275/(2058*29)
+      = 41237118964723/112122312011718750
+      > 73/200000 > 7*(158/3110321) >= 7E.
+
+The two strict margins in that order are
+9999202574261/3587913984375000000 and 5853433/622064200000.
+Also 0<1/29<p_*<1. The derivative
+log[t(1-p_*)/(p_*(1-t))] is negative on (0,p_*), and the relative
+entropy vanishes at p_*. Hence there is one t_h in (1/29,p_*) with
+d(t_h||p_*)=7E. Exactly with tau=1/2000 from #198,
+
+    g_new/g = (t_h/tau) [(-log kappa)/(-log k)]
+             >= 2000 t_h > 2000/29.
+
+In particular using k alone suffices. Both constants are positive.
+At t=t_h, put g_new=-2t_h log(kappa)/7 and
+s_new=max(0,E-g_new). Since T-6B<=7N<=T, an explicit bound is
+
+    F_S(q) <= (1/2) binom(T+8,8) exp[(log 9+6g_new)B]
+                       q^2 exp[-g_new T]
+              + (1/2) exp[6EB] q exp[-ET].
+
+At the exact q=exp(-sT) the two rates are 2s+g_new and E+s.
+For s>=s_new they give the claimed bound
+exp[-(E+s)T+O_h(B+log(T+1))] with the same q in all true tuples.
+The overhead has coefficients depending on fixed h, uniformly
+over s, T, the lengths and the two priors. The rank and remainder
+costs depend on B and log(T+1). In particular B=o(T) gives an
+exponent bound, and (4) at q_0=exp(-s_new T) bounds the weighted
+small-eigenvalue contribution at rate E. The replacement with
+E_ref in the sparse bound costs at most L_ref B.
+
+For arbitrary finite segmentation the preceding exact estimate
+retains N and D_T. Conditions d(t||p_*)N>=ET and
+sT>=ET+log D_T+2tN log kappa make its two terms sum to at most
+exp[-(E+s)T]. The independent boundary sufficient condition
+sT<=d_*B applies at E_ref. For t<t_h, set d_t=d(t||p_*)/7>E and
+g_t=-2t log(kappa)/7. If B/T<=beta<=(d_t-E)/(6d_t), the tail rate is
+at least E+s. If s>=max(0,E-g_t+beta(log 9+6g_t)), the other rate
+is at least E+s after absorbing only the degree-eight polynomial.
+Any fixed s>s_new admits such a positive beta by taking t close
+enough to t_h and then decreasing beta. The B=o(T) exponent, the
+positive-density sufficient conditions, and the exact finite bound
+are distinct statements. The proof treats h as fixed.
+
+5. Full real collective POVM and risk
+
+Termwise integration gives K_S=sum w_ij/x=int_0^infty F_S(q)dq/q^2.
+Let c=c_h in #198 (15.1). For B=o(T) the parent small-floor bound
+applies for all sufficiently large T, with constants uniform in the
+supply and the priors. On q<=1 it gives A_0 q+A_1, where A_0 has
+rate E and A_1 has rate E+c. The displayed new bound gives
+L_0 q^2+L_1 q, where L_0 has rate g_new and L_1 rate E, all up to the
+same order of overhead. Taking the minimum bounds F_S(q) above by
+(A_0+L_1)q+min(A_1,L_0 q^2). Integrate on [exp(-ET),1]. The linear
+term costs a factor ET, and the integral of the minimum over
+(0,infty) is 2 sqrt(A_1 L_0), by splitting at sqrt(A_1/L_0).
+Below exp(-ET) use D_T q^2/4. Above 1 use Tr(A_S B_S). Hence
+
+    K_S <= exp[-T min{E,(E+c_h+g_new)/2}+O_h(B+log(T+1))].
+
+Integrating only up to q_0=exp(-s_new T) gives rate E directly
+from the new bound and the same estimate below exp(-ET).
+The polynomial costs of integration depend on T even for a single
+true block. The exponential segmentation costs are O_h(B).
+
+Set C=A_S+B_S. The effects C^(-1/2) A_S C^(-1/2) and
+C^(-1/2) B_S C^(-1/2) on its support are real, positive, and sum to
+the support projector. Assigning the complementary projector to
+one effect completes a binary POVM. Spectral decomposition into
+real rank-one effects and grouping recovers the same error.
+This measurement uses the full mixtures. For the equal-weight
+error constant, take finite factor matrices U,V with columns the
+physical eigenvectors times the square roots of their positive
+eigenvalues, with all sectors included. Let J=[U,V]^*[U,V] and
+D=diag(U^*U,V^*V). The polar decomposition identifies the off-diagonal
+block of sqrt(J) with U^* C^(-1/2) V. Its squared Hilbert-Schmidt
+norm is the error of the two effects with equal weights. Along
+J_t=(1-t)D+tJ for t<1 the square-root differential satisfies the
+Sylvester equation. In the J_t eigenbasis,
+(sqrt(x)+sqrt(y))^2>=x+y. The operator inequality J_t>=(1-t)D
+and inverse order for the positive Sylvester operator give
+
+    ||d sqrt(J_t)/dt||_HS^2 <= 2 K_S/(1-t).
+
+Indeed in the D eigenbasis the right-hand inner product sums
+lambda_i mu_j |<a_i,b_j>|^2/(lambda_i+mu_j) over the two
+off-diagonal blocks. Integration up to t=1 gives
+||sqrt(J)-sqrt(D)||_HS^2<=8K_S, so either off-diagonal block has
+squared norm at most 4K_S. This verifies the constant in the
+physical Bayes consequence.
+
+For worst conditional error use the published §14 Haar Loewner
+comparison. It applies with a coefficient C_h(T+1) uniformly in
+the segmentation. In its proof, for one angle chart the square
+roots of the finitely many Laurent-polynomial transitions lift
+to meromorphic functions on their finite algebraic cover. The
+positive branch lifts the real circle, and each sector amplitude
+against a fixed vector has pole orders bounded by constants
+times T. On the cover cut along that circle, the Dirichlet Green
+function bound in the collar gives at most exp(C_h T |Im t|)
+relative growth from the real maximum. Cauchy's estimate on
+scale 1/(T+1) gives a derivative bound C_h(T+1) times that
+maximum. The real squared amplitude therefore stays above one
+quarter of its maximum on an arc of length at least c'_h/(T+1).
+Summing the sector estimates and including the orientation
+weights gives the stated domination by the Haar mixture.
+This transfers the Bayes error into an upper bound of
+C'_h(T+1)K_S on the two worst conditional errors. The Bayes bound
+alone applies to arbitrary priors. If c_h+g_new>=E, the Haar test
+has rate at least E. A maximizing fixed pair gives a converse
+with a single true tuple: its squared unnormalized overlap is
+at least exp[-ET-O_h(B)] and its equal-weight Helstrom contribution
+is the squared overlap divided by
+p+p'+sqrt((p+p')^2-4w^2)<=4, where p,p' are its two tuple masses
+and w the unnormalized overlap. Thus the sparse full-family
+minimax exponent is E under the stated meeting condition.
+
+6. Exact comparison and residual band
+
+Theory #198 (15.1) has the arbitrary-prior power m=1 and the
+alternative-Haar or Haar-dominated power m=2. Its stated interval
+(15.2) ends at s_0=min(E/3,c_h/2). The stronger direct reading of
+(15.1), used in its own §17, gives the arbitrary-prior linear
+target on 0<=s<=c_h. For both Haar priors the upper bound with
+E+2s follows from (15.1) whenever 2s<=c_h and the published
+Haar lower bound yields equality at that scale. Proposition
+16.1 concerns a retained-spectrum test with a discarded trace
+term for its error on the full mixtures. The test in this
+audit uses the full-mixture energy of Proposition 14.1.
+
+The old upper interval in §17 is s>=E-g(h) with
+g(h)=-(2/(7*2000))log k(h) and q_lo=exp[-(E-g)T].
+Its low-count rate gamma=1/3500 is above E. The historical
+g<E/3 check follows by projecting and renormalizing a common-frame
+bridge pair. The original single witness gives probability at
+least (81/15)m^7/(b/3)=509607936/96435546875>1/200 in each sector.
+For the common frame, the coefficient of r^2 h^2 in the squared
+bridge distance is bounded by
+(3/a)[(21/2)(2r)^5+2(2b/3+5(b/3)^2)3/(8a)]
+=26076175459/8100000000<4. The first term comes from the second
+derivative of the seventh power on the zero-sum plane along
+the common-frame segment. It has at most 42 product terms, each
+with five factors of norm at most 2r and two factors of norm
+rh/2. The Taylor coefficients of the two endpoints sum to one
+in their unnormalized squared bridge difference.
+For the second term, telescoping the seventh powers of the
+arithmetic mean transition and G yields two end terms with
+coefficient b/3 and five interior terms with coefficient (b/3)^2,
+times the summed deficit at most 3r^2h^2/(8a). Dividing the
+unnormalized squared bridge difference by the product of bridge
+norms, at least a/3, bounds the normalized distance.
+The second normalization costs at most 200 in squared distance.
+Thus k>=1-400r^2h^2. Using -log(1-u)<=u/(1-u), the resulting
+upper coefficient of r^2h^2 in g is 90/1463<6/79=a/(12b),
+which is strictly smaller than the published lower bound for
+E/(3r^2h^2).
+
+In particular s_new<E-g. When the original band c_h<s<E-g is
+nonempty, its intersection with the new upper interval is
+exactly {s | c_h<s<E-g and s>=s_new}. This includes the open
+interval max(c_h,s_new)<s<E-g of positive width and includes
+s=s_new if c_h<s_new. The new low-q integral is controlled up
+to q_0=exp(-s_new T), and the actual weighted sum on x<=q_0 is
+controlled by the small-eigenvalue estimate from §4 above.
+The old high-q integral starts at q_hi=exp(-c_h T) and controls
+x>=q_hi since 1/(x+q_hi)>=1/(2x) there. If q_0<q_hi the remaining
+weighted task is on q_0<x<q_hi, equivalently c_h<s<E-g_new.
+If q_0>=q_hi these intervals meet, equivalently c_h+g_new>=E.
+The published existence proof of c_h supplies no required
+comparison with E-g_new. A nonempty residual band for a
+particular h depends on that choice of c_h and the angle bound.
+
+For both Haar priors, restrict the double integral for Tr(A_SB_S)
+to arcs of radius 1/(T+1) about a maximizing pair in the attaining
+physical orientations. Their joint mass is at least a constant
+times (T+1)^(-2). The Lipschitz Perron log and the lower normalized
+transfer bound from §1 give a lower bound exp[-ET-O_h(B+log(T+1))]
+using even one true tuple. For 0<q<=1 we have x+q<=3, so
+F_S(exp(-sT))>=exp[-(E+2s)T-O_h(B+log(T+1))] uniformly for s>=0.
+On the newly covered interval this lower bound and the E+s
+upper estimate bracket the Haar rate. The E+2s upper estimate
+there remains unresolved. The earlier pilot exponent E/2+eta(h)
+is separately available for K_S on B=o(T) supplies through its
+real risk bound and K_S<=2 times the optimal Bayes error.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/91f44f92ddff6aedcd52d2590c7f338009b2119a/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L939
+
+Verification
+
+The supplied replay ran under Python 3 with bytecode disabled and
+exited successfully. An independent exact calculation generated
+paths from loop placements, checked disjointness and witness norms
+and weights in each of the nine physical sectors, and verified the
+listed fractions and the plane Gram determinant at rational
+contrasts 1/3 and 1. The symbolic calculations above cover both
+orientations and all 0<h<=1, as well as prior and supply quantifiers.
+The replay samples a single physical transition for the witness
+weights and finitely many contrasts for the angles. No mathematical
+correction is required. In proof §4, p_ij(M) can be specified
+explicitly as the probability for the chosen projection scheme,
+since the two schemes share its lower bound. All checks used the
+original files as read-only inputs. There were no Git writes, Lean
+runs, worktrees or retained temporary files.

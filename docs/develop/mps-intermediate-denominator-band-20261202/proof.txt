@@ -1,0 +1,486 @@
+An enlarged upper interval for the stationary O(2) MPS denominator band
+2026-12-02
+
+1. Result
+
+Fix 0<h<=1. Use the physical frame families at closures 0 and h,
+arbitrary independent Borel frame priors, and an arbitrary deterministic
+supply of positive-length stationary blocks of lengths ell_b. One frame
+is shared across all supplied blocks within each hypothesis. Put
+T=sum_b ell_b, B=#blocks, N=sum_b floor(ell_b/7), and
+D_T=9^B binom(T+8,8). Use E=E_pair(h) and k(h) from Theory #198 §17, so the
+published upper interval starts at E-g(h), where
+g(h)=-2 log k(h)/(7*2000) and 0<g(h)<E/3 by §17.
+Write c for the exponential remainder constant in #198 (15.1).
+
+An exact constant and a window fraction used here are
+
+    p_* = 224336663936 / 5635986328125,
+    d(t || p) = t log(t/p) + (1-t) log((1-t)/(1-p)),
+    d(t_h || p_*) = 7 E,  with 1/29 < t_h < p_*.
+
+The root is unique in that interval. Section 3 gives an explicit
+principal-angle bound k_plane(h)<1 using only two two-dimensional
+calculations. Either take kappa(h)=min{k(h), k_plane(h)}, or use k(h)
+alone. Define
+
+    g_new(h) = -2 t_h log(kappa(h))/7  >  (2000/29) g(h),
+    s_new(h) = max{0, E-g_new(h)}.                              (1)
+
+For every deterministic supply with B=o(T), uniformly over the priors
+and all s>=s_new(h),
+
+    F_S(exp(-sT)) <= exp[-(E+s)T + O_h(B+log(T+1))].             (2)
+
+The actual cumulative cross energy W_S(q), with cutoff
+lambda_i+mu_j<=q, satisfies the same bound. If the published band
+c<s<E-g(h) is nonempty, this settles its nonempty subinterval
+max{c,s_new(h)}<s<E-g(h) for all the allowed priors. In particular it
+reduces the unresolved weighted sum on the same physical experiment,
+with the same common floor and the same parent gap certificate 41/81.
+
+For a finite supply, every 0<t<p_* and q>0 satisfy
+
+    F_S(q) <= (D_T/2) q^2 kappa(h)^(2 t N)
+                  + (q/2) exp[-N d(t || p_*)].                  (3)
+
+The part of the actual weighted energy K_S on pairs with at least one
+positive eigenvalue <=q_0 satisfies
+
+    K_S{min(lambda_i,mu_j)<=q_0}
+        <= 2 D_T q_0 kappa(h)^(2 t N)
+                    + 2 exp[-N d(t || p_*)].                    (4)
+
+In particular, on sparse supplies this weighted sum is at most
+exp[-ET+O_h(B+log(T+1))] at q_0=exp(-s_new(h)T). The full-mixture real
+collective POVM and its risk consequence are in Section 6.
+
+2. Exact physical states and the pair scale
+
+Use the column convention of Theory #198 §1. Put r=1/75, a=24/25,
+b=79/75 and m=a/3=8/25. A legal length-ell path x_0=j,...,x_ell=i in its
+endpoint sector has amplitude 3^(-1/2) prod_{u=1}^ell sqrt(M_{x_u x_{u-1}}).
+Here M=P+rQ+r W [[0,1],[delta,0]] W^transpose. The entries are in
+[m,b/3] and M is doubly stochastic. Write psi_{M,z,ell} for the normalized
+bridge at z=(i,j), whose amplitudes divide the bare path products by
+sqrt((M^ell)_{ij}). Tensoring the stationary sector vectors across the
+true blocks gives the physical supply. Under each prior, mix those
+tensor products over the frame. At h=1 coincident alternative orientation
+labels have the same physical state and can be pushed forward.
+
+For a cross pair M,M' write G_{ij}=sqrt(M_{ij} M'_{ij}). The mixed overlap
+in a true tuple is prod_b (G^ell_b)_{z_b}/3. This gives E=-2 log max rho(G),
+where the maximum ranges over the two physical classes independently.
+To check the auxiliary upper bound on E, let v be the right Perron
+vector of G normalized to sum one. Row and column substochasticity
+and the entry band give a<=rho(G)<=1 and
+a/3<=v_j<=b/(3a). With the entrywise deficit
+D=(M+M')/2-G, summation gives 1-rho(G)=sum_{ij} D_{ij} v_j. Since
+
+    D_{ij} = (M_{ij}-M'_{ij})^2 /
+              [2(sqrt(M_{ij})+sqrt(M'_{ij}))^2],
+
+    (a/(8b)) ||M-M'||_F^2 <= 1-rho(G)
+                         <= (b/(8a^2)) ||M-M'||_F^2.
+
+The orthogonal symmetric and skew parts in the angular chart give
+cross-class distance at least rh, with equality at a common frame.
+Evaluating there yields
+
+    0<E <= 2 d_0/(1-d_0) = 158/3110321,   d_0=79/3110400.       (5)
+
+Here -log(1-x)<=x/(1-x) for 0<=x<1 and h<=1. The positive Perron
+entry estimates in Theory #174 §13 give the literal finite-supply
+bound Tr(A_S B_S)<=4^(-B) exp(-ET), where A_S,B_S are the physical
+trace-one mixtures. They also bound the schedule reference exponent
+E_ref-E by a constant times B/T. Thus (2) can use E_ref in its
+exponential rate on sparse supplies with the same order of overhead.
+The exact finite estimate (3) holds independently of the reference
+cost convention.
+
+For each true endpoint tuple z use positive sector eigenpairs
+(lambda_i,a_i) and (mu_j,b_j) of A_S and B_S, respectively. With
+x=lambda_i+mu_j and w=lambda_i mu_j |<a_i,b_j>|^2 the quantities are
+
+    F_S(q) = sum w q^2/(x+q)^2,
+    W_S(q) = sum_{x<=q} w,
+    K_S = sum w/x = integral_0^infinity F_S(q) dq/q^2.          (6)
+
+All sums range over the true tuples and their positive spectra. The
+tuple eigenvalues include their actual masses. In particular the q in
+(6) is one scalar for the entire trace-one experiment. The range of
+either sector mixture has dimension at most binom(T+8,8). At fixed
+tuple all path amplitudes with the same aggregate nine directed
+edge counts agree, with one stationary factor per true block. The
+uniform sums over these count classes give the exact dimension bound
+on the span. No count measurement is used.
+
+3. Independent seven-edge witnesses
+
+In either orientation, write M_{ii}=b_0+v_i, where b_0=(1+2r)/3,
+sum_i v_i=0 and sum_i v_i^2=r^2(1+delta)^2/6. These identities follow
+from the diagonal of the orthogonal symmetric angular matrices of
+Theory #174 §13. The two diagonal vectors have squared norm 2/3 and
+are perpendicular, and the skew matrix has zero diagonal. Thus
+
+    sum_i M_{ii}=L=1+2r,   M_{ii}>=1/3,
+    sum_i M_{ii}^2=C_delta L^2,
+    C_delta=[3 b_0^2+r^2(1+delta)^2/6]/L^2.                    (7)
+
+The diagonal lower bound also follows directly from the entry bound
+2/3 on the norm-one frame shift and Q_{ii}=2/3. In particular
+0<C_0<C_h<1 in (7).
+
+In a fixed endpoint sector z, first choose a loopless three-edge
+backbone visiting all three vertices. Its four vertex slots include
+one vertex v that appears twice. For each vertex i form the set P_i
+of words obtained by inserting four loops at i into the backbone,
+allowing all allocations between its occurrences. For each unordered
+pair {i,j} form P_{ij} by inserting two loops at each of i,j and
+allowing all allocations. These sets are disjoint. They have sizes
+(5,1,1) for the pure profiles and (3,3,1) for the mixed profiles
+with the indexing arranged using v. The words are in the actual
+orthonormal physical edge-word basis. For a set P let [P] denote
+the sum of its basis vectors divided by |P|. Define
+
+    u = sum_i [P_i],   v' = 2 sum_{i<j} [P_{ij}],   w = u+v'.
+
+The vectors u and v' are orthogonal with squared norms 11/5 and
+20/3. Hence ||w||^2=133/15. Every word in one profile has the
+same amplitude, so the averages give
+< u,psi_{M,z,7} > = C_delta L^2 f
+and < w,psi_{M,z,7} > = L^2 f by (7), where
+
+    f^2 = (product of the three backbone transition entries)
+                    / (M^7)_{ij}.                             (8)
+
+Consequently u-C_delta w is orthogonal to the entire closure
+delta span. For the intersection I_z(h) of the full null and
+alternative spans, subtract the two annihilators to see that
+w is orthogonal to I_z(h).
+
+There are exactly two such loopless backbones for every ordered
+endpoint. When i=j they are the two three-cycles. When i differs
+from j and k is the third vertex they are (j,k,j,i) and (j,i,k,i).
+Deleting all loops from any resulting word recovers its backbone.
+The two witnesses therefore use disjoint word sets. Their two
+normalized vectors give an additive lower bound for the probability
+of the projection onto I_z(h)^perp.
+
+When i differs from j, also use the two-edge backbone (j,k,i).
+Insert one fixed loop at a selected vertex and then use the six
+four-loop profiles as above. Each backbone vertex occurs once,
+and for each selection of the fixed loop the profile sizes are
+all one. The squared norms of u and v' are now 3 and 12, so
+||w||^2=15. Formula (8) acquires the extra loop factor in the
+numerator, with the other two factors coming from the two-edge
+backbone. The three selections of the fixed loop have odd loop
+count at different vertices. Their word sets are disjoint from
+one another and from the three-edge backbones, having two nonloop
+edges. The same annihilator argument applies. For either class
+and every frame, the probability p_{ij}(M) of I_z(h)^perp obeys
+
+    (M^7)_{ij} p_{ij}(M) >= L^4 [
+       (30/133) m^3 + 1_{i!=j} (1/5) m^2/3 ].                  (9)
+
+This uses the exact stationary conditional bridge weight and
+M_{ii}>=1/3 for the fixed loop. Summing (9) over i gives
+
+    sum_i (M^7)_{ij} p_{ij}(M)
+      >= L^4 [(90/133) m^3 + (2/5) m^2/3] = p_*               (10)
+
+for every start j. The bridge normalization cancels in (9).
+
+There is a second choice of local physical projections that uses
+only these explicit vectors. For each witness take the plane
+span{u,v'}. The planes are mutually orthogonal. The projection of
+an entire closure-delta span onto a plane lies in the line
+perpendicular to its normal (1-C_delta)u-C_delta v'. The outcome
+given by the sum of the planes has probability at least the sum
+of the squared witness overlaps. It therefore obeys (9) and (10)
+as well. Write C_0, C_h for the two ratios in (7), and
+put S=||u||^2, V=||v'||^2. The norm of the product of the projections
+onto the two lines is the absolute cosine of their normals. Its
+square equals
+
+    1 - S V (C_h-C_0)^2 /
+        ([(1-C_0)^2 S + (C_0)^2 V]
+         [(1-C_h)^2 S + (C_h)^2 V]).                           (11)
+
+The maximum of the two cosines for (S,V)=(11/5,20/3) and (3,12)
+defines k_plane(h). Their normals have positive inner product
+and a nonzero determinant, so 0<k_plane(h)<1. If using this choice
+of projections, the complementary local space can be the entire
+orthogonal complement of the planes.
+
+4. The count of informative windows on the supplied paths
+
+Cut each supplied block into consecutive seven-edge pieces and
+a final remainder. The inner cuts define an orthogonal direct
+sum of legal-word spaces and a tensor factorization inside each
+summand. They are all inside their true blocks. Conditional on
+the cut vertices, the physical state of a fixed frame is a
+product of the actual normalized bridges. Its cut-vertex law
+is the actual Markov law with seven-step transfer M^7 within
+the seven-edge pieces and a fresh stationary initial factor
+only at a true block boundary. The final remainder can be
+summed out for the following probability calculation.
+
+Choose either the intersection-complement projections yielding
+the original k(h) or the sums of planes yielding k_plane(h).
+Call a window informative if it gives an outcome of the chosen
+local projection scheme. In this section p_{ij}(M) is the conditional
+probability of that outcome for the chosen scheme, either the projection onto
+I_z(h)^perp or onto the sum of the witness planes, respectively. Both
+probabilities satisfy (9) and (10). In the plane case one may resolve
+which plane, retaining the same total probability.
+The chosen projection scheme is common to the two hypotheses
+and depends on h and the known supply.
+
+Let X count the number of informative windows, and let 0<xi<1.
+For a fixed frame the moment E_M[xi^X] is the contraction of
+the nonnegative transfers
+
+    H_xi(i,j)=(M^7)_{ij} [1-(1-xi) p_{ij}(M)]
+
+over the seven-edge pieces. The formula follows by conditioning
+on the cut vertices and multiplying the conditional moments.
+Each column sum is <=1-(1-xi)p_* by (10). Contracting against the
+true initial probability column and the all-ones terminal row
+gives
+
+    E_M[xi^X] <= [1-(1-xi)p_*]^N.
+
+This controls the count directly under its correlated cut law.
+Markov's inequality at X<tN and the choice
+xi=t(1-p_*)/[p_*(1-t)] yield, for 0<t<p_*,
+
+    Pr_M(X<tN) <= exp[-N d(t || p_*)].                          (12)
+
+This uniform frame bound averages over either prior.
+
+Let Q_- be the projector for X<tN, and let Q_+ be its complement
+on the legal space. They are defined by direct sums over the
+cut tuples and the tensor-product projection patterns. The
+two effects of this projective measurement are positive and
+are completed on the illegal space. In computing overlaps
+with Q_+ the patterns and cut tuples enter as orthogonal
+summands of a single projector. Its coherence is kept in
+the original state space.
+
+On an informative intersection-complement local factor the
+images of the two class spans lie in their orthogonal
+differences from I_z(h), so their projector product norm is
+at most k(h). With the plane projections, the corresponding
+bound holds with k_plane(h) in every resolved plane by (11).
+Every complementary factor, including each remainder, has
+projector product norm at most one. The image of each global
+class span under Q_+ lies in the orthogonal sum of the resulting
+product subspaces. Distinct tuples and patterns are orthogonal
+for both classes. Tensor-product operator norms multiply,
+and each retained pattern has at least tN informative factors.
+Choose the projection scheme with the smaller angle bound.
+Writing U_z,V_z for the physical mixture ranges in each true
+tuple, we have
+
+    ||P_{U_z} Q_+ P_{V_z}|| <= kappa(h)^(tN),                  (13)
+    Tr(A_S Q_-), Tr(B_S Q_-) <= exp[-N d(t || p_*)].
+
+For (13), the cross inner product through Q_+ is the inner
+product of the projected vectors in the two product subspaces.
+The norm bound on those subspaces and contraction of Q_+
+give (13). The squared Hilbert-Schmidt norms in (13), summed
+over true tuples, are bounded by D_T kappa(h)^(2tN) by the
+dimension estimate in Section 2. This argument uses positive
+local projections in the actual path spaces even when adjacent
+windows have a shared cut vertex. For N=0, Q_- is zero and
+(13) uses the contraction bound one.
+
+5. Floor and denominator bounds
+
+Split each overlap <a_i,b_j> through Q_+ and Q_-, using
+|u+v|^2<=2|u|^2+2|v|^2. On the first branch use
+
+    q^2 lambda_i mu_j/(lambda_i+mu_j+q)^2 <= q^2/4.
+
+Summing with (13) gives the first term of (3). On the second
+branch use
+
+    q^2 lambda_i mu_j/(lambda_i+mu_j+q)^2 <= q lambda_i/4
+
+and sum over j by Bessel, then over i and z with weights
+lambda_i. This gives the second term of (3). For (4), the
+weight lambda_i mu_j/x is at most q_0 when either eigenvalue
+is <=q_0. It is always at most lambda_i. Apply the two
+bounds to the same two branches. Also W_S(q)<=4 F_S(q)
+since q/(x+q)>=1/2 on x<=q. This proves the literal
+threshold statements on the actual spectra.
+
+For the existence and strict improvement in (1), use the
+upper estimate log(1+u)<=u-u^2/2+u^3/3 at u=1/7, which
+follows by integrating 1/(1+u)<=1-u+u^2. At t=1/29 and
+xi=7/8, the elementary bound -log(1-p_*/8)>=p_*/8 gives
+
+    d(1/29 || p_*) >= p_*/8-(275/2058)/29
+         = 41237118964723/112122312011718750
+         > 73/200000 > 7*(158/3110321) >= 7E.                 (14)
+
+The entropy is continuous and strictly decreasing from t=1/29
+to t=p_*, where it vanishes. This gives t_h>1/29. The strict
+gain in (1) uses kappa(h)<=k(h)<1 and the exact published
+window fraction 1/2000. The fixed choice 1/29 already gives
+the multiplier 2000/29 on the gain and a strict margin in
+the probability exponent.
+
+Since 7N >= T-6B, (3) with t_h gives
+
+    F_S(q) <= exp[O_h(B+log(T+1))]
+                    (q^2 e^(-g_new(h)T) + q e^(-ET)).         (15)
+
+At q=exp(-sT), s>=s_new(h) makes the first term have exponent
+at least E+s. The same substitution in (4) gives its asserted
+weighted bound. In particular the weighted sum on the part
+of the old band
+
+    exp[-(E-g(h))T] < x <= exp[-s_new(h)T],  x<exp(-c T)
+
+is at most exp[-ET+O_h(B+log(T+1))]. The inequality follows
+since x<=q_0 implies each eigenvalue <=q_0.
+The lower-q risk integral ending at q_0
+also obeys that rate. Integrate (15) from e^(-ET) to q_0
+and use F_S(q)<=D_T q^2/4 below e^(-ET), from Bessel and
+the first floor weight bound. This argument applies also at
+s_new=0.
+
+For a finite schedule, (3) keeps the actual N and D_T.
+For example the two conditions d(t||p_*) N>=ET and
+sT>=ET+log D_T+2tN log kappa(h) suffice for the linear
+target by (3) at q=e^(-sT). The independent boundary
+condition d_* B>=sT from Theory #174 also suffices at
+E_ref, hence at E, uniformly in all schedules. The
+subexponential overhead in (2) uses B=o(T).
+
+The finite bound also allows a positive density of genuine
+boundaries away from the new threshold. Fix 0<t<t_h, put
+g_t=-2t log(kappa(h))/7 and d_t=d(t||p_*)/7>E. If
+
+    0<=B/T<=beta <= (d_t-E)/(6d_t),
+    s>=max{0, E-g_t+beta(log 9+6g_t)},
+
+then (3) gives F_S(e^(-sT))<=exp[-(E+s)T+O(log(T+1))].
+Indeed 7N>=T-6B and D_T=9^B binom(T+8,8). For any fixed
+s>s_new(h), first take t close enough to t_h, then
+choose a sufficiently small beta>0. These estimates
+allow arbitrary lengths and positions of the true blocks
+under the resulting density bound.
+
+6. Consequence for the full physical POVM
+
+For sparse supplies Theory #198 (15.1) gives, for q<=1,
+F_S(q)<=A_0 q+A_1 with A_0=exp[-ET+O_h(B+log(T+1))]
+and A_1=exp[-(E+c)T+O_h(B+log(T+1))]. This uses the m=1
+bound so applies to every pair of priors. Our estimate (15)
+gives F_S(q)<=L_0 q^2+L_1 q with
+L_0=exp[-g_new(h)T+O_h(B+log(T+1))] and
+L_1=exp[-ET+O_h(B+log(T+1))]. Together these imply
+
+    F_S(q) <= (A_0+L_1) q + min{A_1,L_0 q^2}.
+
+Use F_S(q)<=D_T q^2/4 on q<e^(-ET) and the unweighted
+overlap bound on q>1. On the middle range integrate the
+linear term against dq/q^2 and use
+integral_0^infinity min{A_1,L_0 q^2} dq/q^2=2 sqrt(A_1 L_0).
+This yields
+
+    K_S <= exp[-T min{E,(E+c+g_new(h))/2}
+                    +O_h(B+log(T+1))].                        (16)
+
+In addition, the previous pilot bound in
+mps-weighted-gram-intermediate/proof.txt §6 remains available
+at its own exponent E/2+eta(h).
+
+For the two full trace-one physical mixtures, the real
+collective binary POVM with effects on their joint support
+
+    (A_S+B_S)^(-1/2) A_S (A_S+B_S)^(-1/2),
+    (A_S+B_S)^(-1/2) B_S (A_S+B_S)^(-1/2)
+
+is positive and sums to the identity there. Complete it on
+the orthogonal complement, for instance by assigning that
+projector to the first effect. This is the grouped square-root
+POVM of Theory #174 Proposition 14.1. Its equal-weight Bayes
+error is at most 4K_S, hence satisfies (16) with a constant
+factor. A refinement into real rank-one positive effects
+can be made by the spectral decomposition of each effect and
+classical grouping of its outcomes. The estimate is for the
+full mixtures. For both Haar priors the same test has worst
+conditional error at most C_h(T+1) K_S by the published
+Loewner comparison. When c+g_new(h)>=E, this yields the pair
+exponent on sparse supplies, since a maximizing fixed pair
+gives the matching converse. Equivalently the two floor
+intervals meet. The current estimates do not establish that
+condition for every h.
+
+For both Haar priors, the established lower bound
+F_S(e^(-sT))>=exp[-(E+2s)T-O_h(B+log(T+1))] also applies
+on the new interval. It follows by restricting the two
+independent Haar integrals for Tr(A_S B_S) to arcs of size
+1/(T+1) around a maximizing pair, with the correct attaining
+orientations, and using x+q<=3. The corresponding matching
+Haar upper rate E+2s on the new part of the band is open,
+as is the residual band c<s<E-g_new(h) when nonempty.
+
+7. Sources and verification
+
+The exact parent is STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS,
+Theory merge 91f44f92ddff6aedcd52d2590c7f338009b2119a (#198).
+The canonical checkout, raw dev and the pinned raw GitHub bytes agreed
+at SHA-256 5ea0de956e91e3985ce8858119d1b936f42b2c6830360830723744ea3393ea63.
+The GitHub dev path history returned #198 as the latest source edit.
+Sections 1, 13–17 specify the stationary endpoint experiment, the
+pair and schedule costs, the real square-root test, the remainder
+constant, and the exact open band. The pinned band is at
+https://github.com/the-omega-institute/trureturing-source-theories/blob/91f44f92ddff6aedcd52d2590c7f338009b2119a/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L939
+
+The formalization follow-ups #1178 and #1136 use the same actual
+trace-one sector eigenvalues and common floor. #1106 is the
+segmented window-density risk result, a separate question.
+https://github.com/the-omega-institute/trureturing-requests/issues/1178
+https://github.com/the-omega-institute/trureturing-requests/issues/1136
+https://github.com/the-omega-institute/trureturing-requests/issues/1106
+
+Local dependencies read include the following.
+
+  ../mps-sparse-small-tilt-linear-20261202/proof.txt
+  SHA-256 635ad5f5e845be4cb2bd6fc87dfaf3f9eeec64403baa8e7e657062b5269bb1d2
+  Supplies the small-floor reconstruction, Haar lower bound and
+  previously unresolved band, with the independent audit alongside it.
+
+  ../mps-weighted-gram-intermediate/proof.txt
+  SHA-256 71697491c81b53a3f0786e53536664e1483526d0c66920ba18ae3cc542c2a27b
+  Supplies the fixed-contrast pilot/bridge risk bound and its relation
+  to the weighted Gram on sparse supplies.
+
+  ../mps-continuous-gram-exponent-frontier/proof.txt
+  SHA-256 f3cba891981fefc0fa8caa414058bb13492cedc2a4db55e0ee24aed5d4b4fa60
+  Supplies the single-backbone loop constraint, class intersection,
+  principal-angle threshold and its original physical amplification.
+
+  ../mps-small-tilt-physical-overlap-20261201/proof.txt
+  SHA-256 d2c4ca13977caa2e34410bc1db3f8166b97ccf7f7f0611618eeef02a124100ee
+  Supplies the finite-schedule reference, all-q boundary estimate
+  and collective Bayes comparison, published in #174.
+
+  ../mps-minimax-cross-gram-full-exponent/proof.txt
+  SHA-256 4862263ef1197e3b222a102b3253f7eb3aa4bb561d4f0994d507d1cb555d67c7
+  Supplies the literal regularized Sylvester quantity, grouped test
+  and earlier one-length Haar spectral certificate.
+
+Relative to these sources, the new steps are the disjoint witnesses
+with loop multiplicities and padded backbones, the column-sum
+estimate of their physical probabilities and resulting entropy
+threshold, and the explicit plane alternative. The cutoff comparison
+uses the same k(h) and the same fixed physical length seven.
+The exact replay checks path counts and disjointness in all nine
+endpoint sectors, the rational bounds, and the plane-angle formula
+at a rational contrast. The result is an ordinary mathematical proof.
