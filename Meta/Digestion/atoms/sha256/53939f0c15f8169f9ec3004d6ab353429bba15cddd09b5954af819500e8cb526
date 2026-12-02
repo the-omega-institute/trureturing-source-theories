@@ -1,0 +1,21 @@
+**Lemma 3.1 (cold-cap ordering).** For every $s>1$, $A_s$ decreases strictly on $[0,\infty)$, with
+
+$$
+\frac1{2+v/2}\le A_s(v)\le\tfrac12\qquad(v\ge0). \tag{3.1}
+$$
+
+Proof. For $v>0$ the hyperbolic addition formula gives
+
+$$
+\frac1{A_s(v)}=
+\frac{v}{ss'}\left(\coth\frac{v}{2s}+\coth\frac{v}{2s'}\right).
+$$
+
+The derivative of $v\coth(v/k)$ is positive: after multiplication by $\sinh^2(v/k)$ its sign is that of $\sinh(v/k)\cosh(v/k)-v/k>0$. The limit of the displayed reciprocal at zero is $2$. Since $\coth z\le1+1/z$ for $z>0$,
+
+$$
+2\le\frac1{A_s(v)}\le2+\frac{2v}{ss'}\le2+\frac v2,
+$$
+
+using $ss'=s^2/(s-1)\ge4$. This proves the bounds and strict order. In particular $A_s(\beta_w)\ge A_s(\beta_c)=\alpha$. $\square$
+

@@ -1,0 +1,37 @@
+PASS: no mathematical gap or counterexample found in the new results.
+
+The literal signed CAR jumps, target/source order, ordinary-trace
+normalization and actual colder-cap coefficient are correct. The exact
+repeated-middle decomposition is valid for every real s>1, all finite
+0<=beta_w<=beta_c, singular endpoints and every complex eigenframe.
+The middle-gap inequality and explicit independently varying slab
+beta_w in [1,2], beta_c in [3,4], s in [2,4] are correct. Its strict
+uniform bound is 2668129/200000000>1/100 after largest-root scaling.
+Section 6 correctly uses the inherited strict CUBIC result, rather
+than claiming an all-real equality classification. Section 0 is an
+accurate specialization of the cited existing cap/exponent theorem;
+its global coercivity theorem remains an explicitly inherited premise.
+
+Correction: update the reviewed proof's source-status paragraph with
+the host's confirmation that official arXiv v1 is the sole version and
+HTML SHA-256 is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+This is host-supplied verification, not a new remote check by this audit.
+
+Independent checks: 36 exact rational cubic matrix cases, 384 Arb/Acb
+repeated-middle cases and 256 middle-gap comparisons at 256-bit precision.
+Every checked identity residual contains zero with absolute enclosure
+<2^-190. Inherited cubic strictness derivative/stationarity identities
+and final slab constants were checked symbolically/exactly. These
+finite replays supplement the universal analytic derivation in proof.txt.
+
+Reviewed source SHA-256:
+c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468
+Main source read-only pin:
+9fa67256b1c255c58d0297ff05490ea22b119070
+
+Files: proof.txt, reviewed-source.txt, replay.py, replay-result.json.
+No builds, other workers, remote actions, worktrees, Git writes or
+shared-checkout changes. All writes are inside this assigned directory.
+Requested proof and evidence retained; no disposable temporary material
+or worktree remains to clean up.

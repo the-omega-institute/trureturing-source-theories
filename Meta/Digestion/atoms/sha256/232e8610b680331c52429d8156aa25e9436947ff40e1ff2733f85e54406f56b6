@@ -1,0 +1,15 @@
+## 10. Sources, attribution, and verification boundary
+
+Jinsong Wu’s *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], supplies the one-qubit theorem and the source conventions. The commissioning user independently verified on 3 December 2026 that v1 was the sole arXiv version and supplied the official HTML SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`. This is user-supplied verification, not a new retrieval or a recomputed HTML hash by the editorial session. The retained [primary-source record][primary-record] contains normalized verbatim excerpts and records the official source member `Arakiv2_copy.tex`, SHA-256 `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. The HTML and full TeX bytes are not represented as included by that excerpt record.
+
+The author proof’s earlier failed-DNS paragraph is preserved in its original bytes as historical provenance. The present source-status paragraph incorporates the later user verification, as recommended by the independent review. No coefficient, quantifier, or mathematical argument changes as a result.
+
+| Source | Exact use and classification |
+| --- | --- |
+| Wu v1, (2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55) | `literature-attested`: ordinary-trace embedding, entropy, energy, signed-spin convention, and target coefficient. Remark 3.15 proposes the general inequality; it does not prove this volume’s unrestricted-frame repeated-middle result. |
+| [Wu v1, Theorem 3.1][wu-qubit] | `literature-attested`: one-qubit inequality for every real $s>1$, giving $F_j\ge0$ in Lemma 4.3, after parameter substitution and basis interchange. |
+| Scalar functional calculus, relative-entropy positivity, and classical Pinsker | Standard inputs. The table, its discrepancies, and all constants used here are explicitly calculated in §§4–7. |
+| [Predecessor §§35–36][predecessor35]; [earlier repeated-middle proof][cubic-middle]; [earlier middle-gap proof][cubic-gap] | `repo-derived` inherited inputs: endpoint-occupation comparison and mass-table bookkeeping at $s=3$, cubic strictness, and same-frame root opening. The new proof derives their real-power extension explicitly. |
+| [Author proof][author], §§1–5; [independent derivation][audit], §§2–6 | `repo-derived`: Lemmas 3.1–4.3, Theorem 4.4, Proposition 5.1, Theorem 6.1, Theorem 7.1, and Corollary 7.2, as restated here. Proof credit remains with the author session; independent verification credit remains with the reviewer session. |
+| Author §6, independent derivation §7, and inherited cubic strictness | `repo-derived`: Corollary 8.1, conditional only on the explicitly cited, already proved cubic theorem. |
+| [Equal-cap all-temperature proof][equal-cap], [nearby-exponent proof][nearby], [unequal-odds proof][unequal-odds] | Inherited context for §8’s already available all-input continuation, not premises of Theorems 4.4, 6.1, or 7.1 and Corollary 7.2. |

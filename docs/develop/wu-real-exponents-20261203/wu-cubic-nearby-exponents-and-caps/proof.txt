@@ -1,0 +1,139 @@
+Open exponent and cap neighborhood of the full two-CAR cubic theorem
+
+For every finite B>0 there is epsilon_B>0 such that Wu v1 (3.54)
+holds for two anticommuting modes, all 0<=beta<=B, every real
+s with |s-3|<epsilon_B, and every pair of physical temperatures
+0<=beta_j<=beta with max_j(beta-beta_j)<epsilon_B. In Wu's notation
+mu_j^4=exp(beta_j). The input is arbitrary complex Hermitian PSD.
+Equality holds exactly at X=cI, c>=0. This extends the newly closed
+cubic equal-cap line both in exponent and in the two mode parameters.
+The claim gives a neighborhood for every fixed compact cap interval.
+
+1. Deficit and variable coordinates
+
+Use occupation order 00,01,10,11 and the two literal signed CAR
+lowering matrices as in ../wu-cubic-join-cold-band/all-temperature-proof.txt.
+For d_j=diag(a_j,b_j) with a_j=1/(1+exp(beta_j)), b_j=1-a_j, let
+D=d_2 tensor d_1, with the old mode on the right in Wu's recursion.
+Write e=E_01 in dimension two and Z=diag(1,-1). The jumps are
+J_1=Z tensor e and J_2=e tensor I. Use ordinary trace and attach
+rates 2a_j and 2b_j to K_(J_j) and K_(J_j*) respectively.
+The parameter cap in the target log-Sobolev coefficient is beta.
+For X>0 let M=D^(1/(2s)) X D^(1/(2s)). Formula (7) of
+../wu-spectral-jump-comparison-20261124/proof.txt is the local identity
+
+  Delta_s(X)=s^2 alpha_s^*(beta) Tr(M^s) G_s(H),
+  X=I+H, Tr(DH)=0,
+  G_s(H)=d/dh [g_s(I+H)-g_(s+h)(Phi_(t(h))(I+H))] at h=0,
+  t(h)=(1/2) log(B_(s+h)(beta)/B_s(beta)),
+  B_s(v)=sinh(v/(2s'))/sinh(v/(2s)), B_s(0)=s-1,
+  g_q(X)=log ||D^(1/(2q)) X D^(1/(2q))||_q.
+
+Its differentiation uses each generator at its actual rate and the
+cap only in t(h), so it holds as written for unequal beta_j. This
+can also be seen by differentiating the positive power trace:
+G_s(H)=t'(0) Tr(M^(s-1)D^(1/(2s)) L(X)D^(1/(2s)))/Tr(M^s)
+       - entropy(M^s || D)/(s^2 Tr(M^s)),
+Here entropy is Tr(M^s log M^s)-Tr(M^s)log Tr(M^s)
+minus Tr(M^s log D), and s^2 alpha_s^* t'(0)=ss'/4. For the latter identity use
+alpha_s^*=s'/(2s*l_s(beta)) where l_s=partial_s log B_s.
+Thus the exact source prefactor and coefficient persist.
+
+2. Quadratic stability at unequal mode parameters
+
+Keep the symmetric D Hilbert norm. The signed two-mode Wick basis
+uses on each mode the four letters I,c_j,c_j*, and its centered
+occupation. It has degrees 0,1,1,2 and each letter's modular log
+contrast 0,+beta_j,-beta_j,0. The signs in the products preserve
+orthogonality and the degree eigenvalue of the generator, as in
+Section 6 of the same proof and the physical two-mode recursion.
+A direct check applies the bimodular one-mode factor after the
+parity conjugation. Each letter's factor eigenvalue is 0,1,1,2
+for the generator, irrespective of beta_j. The product modular
+contrast on degree j is the sum of its single letters' contrasts,
+so its absolute value v satisfies v<=j beta. Centering removes the
+constant and gives a real Hermitian splitting H=K+V. K consists
+of the four Hermitian degree-one letters and V has degrees 2,3,4.
+The two spaces vary continuously with the parameters and have
+continuous D-orthonormal coordinates obtained from the Wick basis.
+
+The exact quadratic multiplier on a Hermitian degree-j modular pair is
+
+    Q_multiplier = B_s(v) [j l_s(beta)-l_s(v)]/2,
+    l_s(v)=v[coth(v/(2s)) + coth(v/(2s'))]/(2s^2).
+
+It follows by varying the output exponent at zero in the quadratic
+log-norm formula and using exp(-jt) on degree j. The function l_s is
+increasing on v>=0, since x coth x is increasing, and is positive
+and continuous at zero. For beta>0, j>=2, strict decrease of coth
+gives l_s(j beta)<j l_s(beta). At beta=0 the difference is
+(j-1)/(s-1)>0. Consequently Q_V is positive definite and Q_K is
+nonnegative, including when the two mode temperatures tie or cross.
+The quadratic form has no K-V coupling. On degree one equality at
+an individual mode occurs when its physical beta_j reaches the cap.
+
+3. Persistent fourth-order coercivity
+
+The true signed parity conjugation fixes D and the generator for
+all these parameters. It sends K to -K. Hence the pure-K cubic of
+G_s vanishes identically, including at unequal parameters. Express
+G_s on the moving centered slice using the continuous Wick frame.
+The Taylor coefficients and the fifth-order remainder vary smoothly
+in all parameters near the compact cubic equal-cap segment. The
+matrix input stays positive definite in a uniform operator ball
+near I since all D are positive definite with a uniform minimum
+eigenvalue on this segment and its finite parameter neighborhood.
+
+For parameter theta, denote the pure-K quartic by P_theta(K) and the
+part of the cubic with two K and one V by C_theta(K,K,V). Complete
+the V square in Q_V(V)+C_theta(K,K,V)+P_theta(K). This gives
+Q_V(V-V_*(K))+P_reduced,theta(K) with V_*(K)=O(||K||^2)
+uniformly. The reduced quartic is continuous in theta because Q_V
+remains positive definite. At every cubic equal-cap point beta>0 it
+is strictly positive on the K unit sphere by Section 6 of the
+signed local characterization cited above, using its actual weighted
+partial-trace reduction and the strict one-qubit quartic. At beta=0
+Section 3 of ../wu-cubic-hot-window/proof.txt gives the pure-K
+coefficient 15/8 for Delta_3 and zero mixed cubic. The positive
+normalization in the local identity above gives strict positivity
+of the reduced G_3 quartic at zero too.
+
+Compactness of the base segment and of the unit K spheres now gives
+uniformly positive constants for Q_V and P_reduced on a parameter
+neighborhood. Q_K remains nonnegative there whenever beta_j<=beta.
+The remaining cubic terms have a bound C(k+v)v^2 and the remaining
+quartic terms a bound C(k^3 v+(k+v)^2 v^2), where k=||K|| and v=||V||.
+The fifth-order remainder has size C(k+v)^5 with a uniform C.
+Substitute v<=||V-V_*(K)||+C k^2 and absorb in the positive square
+and k^4 in a uniform small H ball. For example k^3 v<=k(k^4+v^2)/2
+and the fifth-order terms are o(k^4+v^2). This proves
+
+    G_s(H) >= c_B (||V||^2 + ||K||^4)
+
+for the stated parameter neighborhood and a uniform centered radius.
+The omitted degree-one quadratic can only increase the bound. The
+deficit identity yields that same strict local conclusion for Delta.
+
+4. Global positive cone with the moving Gibbs gauge
+
+Normalize each nonzero PSD X by Tr X=4. This slice is compact.
+The local estimate applies uniformly near I after replacing X by
+X/Tr(DX), since Tr(DX)=1+Tr(D(X-I)), the latter correction is uniformly
+small near I and the deficit is homogeneous of degree s under positive
+scaling. On the remaining fixed compact X region at a positive distance
+from I, the all-temperature cubic equal-cap result gives a uniformly
+strictly positive deficit along the compact base segment. The source
+deficit is jointly continuous on this region and all its singular
+faces. Indeed M^(s-1) is continuous jointly for s in a compact subset
+of (1,infinity), and x^s log(x^s) extends jointly continuously to x=0.
+The entropy, energy and alpha_s^*(beta) have the same extensions.
+A sufficiently small uniform parameter neighborhood preserves a
+strictly positive minimum on that compact complement. Combining with
+the local estimate proves the theorem and scalar equality, and X=0
+is handled directly by homogeneity.
+
+The two roles of the cap are distinct in the proof. It fixes the
+external coefficient and controls every physical Bohr contrast.
+The degree-one quadratic can open at different rates in the two
+modes, while the fourth-order bound survives by continuity of the
+actual reduced quartic.

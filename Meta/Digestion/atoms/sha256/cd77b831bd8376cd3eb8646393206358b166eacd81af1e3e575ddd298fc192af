@@ -1,0 +1,35 @@
+**Definition 2.2 (source deficit and coefficient).** Let $f(u)=u\log u$ for $u>0$, with $f(0)=0$, and use spectral functional calculus for matrices. Define
+
+$$
+\begin{aligned}
+H_D(M)&=\operatorname{Tr}f(M^s)-f(T)-\operatorname{Tr}(M^s\log D),\\
+E_j(M)&=\frac{ss'}4\operatorname{Tr}\bigl(M^{s-1}G L_j(G^{-1}MG^{-1})G\bigr),\\
+\alpha&=A_s(\beta_c),\\
+A_s(v)&=\frac{ss'\sinh(v/(2s))\sinh(v/(2s'))}{v\sinh(v/2)}\quad(v>0),
+\qquad A_s(0)=\tfrac12,\\
+\Delta_s(X)&=\sum_{j=w,c}E_j(M)-\alpha H_D(M).
+\end{aligned} \tag{2.3}
+$$
+
+Here $L_j$ denotes the corresponding summand of (2.2). We also write $\Phi_s(M)=\Delta_s(G^{-1}MG^{-1})$. In all statements the coefficient uses the actual colder parameter $\beta_c$, even when both caps vary independently.
+
+For $M\ne0$, writing $D_{\rm rel}$ for quantum relative entropy gives
+
+$$
+H_D(M)=T D_{\rm rel}(M^s/T\,\|\,D). \tag{2.4}
+$$
+
+In particular, the mass term $-f(T)$ and the Gibbs field $-\operatorname{Tr}(M^s\log D)$ are both present. Under $M\mapsto hM$, $h>0$, the terms involving $\log(h^s)$ cancel, so
+
+$$
+\Phi_s(hM)=h^s\Phi_s(M). \tag{2.5}
+$$
+
+At zero the deficit is zero. Matrix powers with positive exponent and $f$ extend continuously to zero roots. These facts also give joint continuity on compact exponent intervals contained in $(1,\infty)$, with finite caps.
+
+The conventions (2.1)–(2.3) are those of Wu v1 (2.1), (2.4), and (3.54)–(3.55), in the displayed occupation realization of the signed-spin generator. At $s=3$ the energy prefactor is $9/8$, and
+
+$$
+A_3(3\log R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad A_3(0)=\tfrac12. \tag{2.6}
+$$
+

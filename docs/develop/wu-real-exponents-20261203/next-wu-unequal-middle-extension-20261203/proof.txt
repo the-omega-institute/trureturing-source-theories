@@ -1,0 +1,417 @@
+Wu (3.54): the already available unequal-cap continuation, and an
+all-real-exponent repeated-middle reduction with a quantitative opening
+2026-12-03
+
+0. Status of the assigned target and of the sources
+
+The requested all-input intermediate-temperature continuation already
+exists locally. It is Section 5 of
+  ../wu-unequal-odds-parity-global-20261201/proof.txt
+and, with an additional real-exponent neighborhood, the theorem of
+  ../wu-cubic-nearby-exponents-and-caps/proof.txt.
+In particular, for every 0<b0<b1<infinity there is eta>0 such that
+Wu v1 (3.54), at exponent 3 and its actual colder-cap coefficient,
+holds for EVERY complex PSD input when
+
+  b0<=beta_w<=beta_c<=b1,  beta_c-beta_w<eta.                 (0.1)
+
+These are independently varying real parameters, not a prescribed
+one-parameter detuning. Equality is precisely X=cI, c>=0. This is
+inherited work, not a new theorem of this file. The equal-cap
+all-temperature proof is reused, not reproduced.
+
+The compactness argument in those files uses a uniform local bound
+on the moving slice Tr(DH)=0 of the form
+  Delta_3(I+H)>=c (||V||^2+||K||^4),
+where K is first chaos and V is its higher-degree complement.
+This local input is essential: strict positivity away from I on a
+compact slice alone does not justify continuation at the equality
+ray. After the local bound, the complement of a fixed small ball on
+{X>=0,Tr X=4} is compact and has a positive minimum at equal caps.
+Joint continuity, including singular inputs, preserves that minimum.
+The change from Tr X=4 to Tr(DX)=1 is uniform since, for ||X-I||<=u<1,
+  ||X/Tr(DX)-I||<=2u/(1-u).
+The existing nearby-exponent proof controls the reduced quartic after
+completing the higher-degree square; positivity of only the unreduced
+first-chaos quartic would not suffice. Taking its external beta to
+be max(beta_w,beta_c) gives exactly (0.1).
+
+Accordingly the new work below addresses a remaining real-exponent
+obstruction away from the near-equal-cap region. It proves (3.54)
+for ALL real s>1 on the entire repeated-middle spectral family, at
+arbitrary finite unequal caps, in every complex eigenframe. It also
+gives a sufficient bound for four distinct roots. One explicit new
+consequence is
+
+  1<=beta_w<=2,  3<=beta_c<=4,  2<=s<=4,
+  roots(M)/h=(m,y,x,1),
+  0<=m<=1/2,  9999/10000<=y<=x<=1
+       ==> Delta_s(X) > h^s/100.                            (0.2)
+
+The conclusion includes arbitrary complex mixing of both physical
+parity sectors. It does not impose a common eigenframe with D.
+This is a spectral region, not a claim that the entire separated
+temperature rectangle is now proved for every PSD input.
+
+Primary-version check: an attempted GET of
+https://arxiv.org/abs/2610.33686 on this date failed before HTTP,
+with curl exit 6, 'Could not resolve host: arxiv.org'. Thus today's
+latest version cannot be certified here. The retained primary-source
+record ../nontracial-ou-primary-source-check-20261117/source-evidence.json
+contains the v1 abstract/submission history and verbatim passages of
+Theorem 3.1, (2.1), (2.4), (3.20)-(3.27), and Remark 3.15. Its
+official-source member Arakiv2_copy.tex has recorded SHA-256
+  c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+The 2026-12-01 unequal-odds proof also records a successful v1 check.
+All statements here refer precisely to that verified v1 target,
+not to an unobserved revision.
+
+Main-repository source review used ONLY
+  /Users/macstudio/omega/trureturing
+  9fa67256b1c255c58d0297ff05490ea22b119070
+with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The pinned library
+entry is Library/SpinModels/wu2026sharp.md. The reviewed pinned modules
+are WuRepeatedMiddleCubic, WuTwoTemperatureCubicPhysicalBridge,
+WuTwoTemperatureCubicDeficit, WuUniformGibbsWeightedCubic, and
+WuAlignedRealPowerOrbit in D5/S3/Quantum/Semigroups. The last proves
+real-power interpolation in an aligned physical orbit; it does not
+state the unrestricted-eigenframe theorem below. The pinned
+WuRepeatedMiddleCubic statement is cubic. No absence claim is made
+about unsearched sources or subsequent commits.
+
+1. Exact physical setting
+
+Let 0<=beta_w<=beta_c<infinity and 1<s<infinity. Put s'=s/(s-1),
+  a_j=1/(1+exp(beta_j)), b_j=1-a_j, d_j=diag(a_j,b_j),
+  D=d_w tensor d_c, G=D^(1/(2s)), M=GXG, T=Tr M^s.
+All traces are ordinary unnormalized matrix traces. In occupation
+order 00,01,10,11 use the LITERAL signed jumps
+  J_c=E_01-E_23=Z tensor e,   J_w=E_02+E_13=e tensor I,
+  e=|0><1|, Z=diag(1,-1), N_j=J_j*J_j,
+  K_J(X)={J*J,X}/2-J*XJ,
+  L(X)=sum_j[2a_j K_(J_j)(X)+2b_j K_(J_j*)(X)].
+Here * is adjoint. The two jumps anticommute and their number
+projections give the two factors of the specified D. Let f(u)=u log u,
+f(0)=0, and define
+
+  H_D(M)=Tr f(M^s)-f(T)-Tr(M^s log D),
+  Delta_s(X)=(ss'/4)Tr[M^(s-1)G L(X)G]-alpha H_D(M),          (1.1)
+  alpha=A_s(beta_c),
+  A_s(v)=ss' sinh(v/(2s))sinh(v/(2s'))/[v sinh(v/2)],
+  A_s(0)=1/2.
+
+These are exactly v1 (2.1), (2.4), (3.54), (3.55). In particular,
+at s=3 the prefactor is 9/8 and
+  A_3(3 log R)=3(R^2-1)/[4(R^2+R+1)log R].
+The cap in (1.1) is always the ACTUAL colder beta_c. For nonzero M,
+H_D(M)=T D_rel(M^s/T || D). Thus both the mass normalization and
+the Gibbs field are retained. Scaling X and M by h multiplies
+Delta_s by h^s. The two scalar mass-logarithm terms cancel the
+extra log h exactly. Matrix powers at zero are understood by
+continuity; s-1>0 makes the energy continuous there as well.
+
+Useful coefficient facts, valid for every s>1, are
+
+  1/(2+v/2)<=A_s(v)<=1/2,   A_s(v) strictly decreases in v>=0.
+                                                                  (1.2)
+Indeed 1/A_s(v)=v[coth(v/(2s))+coth(v/(2s'))]/(ss'). Each
+v coth(v/k) is strictly increasing for v>0. Its continuous value
+at zero gives 2, whereas coth z<=1+1/z gives the upper bound
+1/A_s(v)<=2+2v/(ss')<=2+v/2, since ss'>=4.
+
+2. Directed real-power energy
+
+For one physical mode with beta=beta_j put
+  t=exp(beta/s), gamma=ss'/[2(1+t^s)].
+If M=U diag(x_i)U* and w_ik=|(U*JU)_ik|^2, then
+
+  E_j(M)=sum_(i,k) C_j(x_i,x_k) w_ik,
+  C_j(u,v)=gamma(tu-v)[(tu)^(s-1)-v^(s-1)].                 (2.1)
+
+The order is TARGET i, SOURCE k of the lowering jump. To check the
+normalization directly, GJG^(-1)=t^(-1/2)J, so the sandwiched mode
+generator is
+  a{N,M}+b{I-N,M}-2at J*MJ-2at^(s-1) JMJ*.
+Multiplying by (ss'/4)M^(s-1) and tracing gives each cell
+  gamma[t^s u^s+v^s-t^(s-1)u^(s-1)v-tu v^(s-1)],
+which is (2.1). Its row sums use I-N and its column sums use N.
+No commutation of M and D has been used. At s=3 this is exactly
+gamma(tu-v)^2(tu+v), with the original two directed rates.
+
+3. An exact repeated-middle decomposition for every real s>1
+
+Normalize the largest root to one. Let
+  M=nI+(m-n)P+(1-n)Q,   0<=m<=n<=1,
+where P,Q are ANY complex orthogonal rank-one projections. Choose
+unit vectors v_-,v_+ for P,Q, write z_-=m,z_+=1, and for each mode
+let
+  nu_i=<v_i,N_j v_i>,  w_ik=|<v_i,J_j v_k>|^2,
+  K_ik=gamma_j[ t_j^(s-1)(z_i^(s-1)-n^(s-1))(z_k-n)
+               +t_j(z_i-n)(z_k^(s-1)-n^(s-1)) ].            (3.1)
+Then K_ii>=0 and K_ik<=0 for i!=k. This uses only monotonicity
+of u^(s-1), not an integer-power expansion.
+
+The partial isometry J maps its occupied plane isometrically onto
+its empty plane. Consequently
+  w_ii<=nu_i(1-nu_i)                                       (3.2)
+by Cauchy-Schwarz applied to these two components of v_i.
+For this one mode take any orthonormal f_-,f_+ in its empty plane.
+The planes span(f_i,J*f_i) are orthogonal reducing planes for J.
+On plane i define a weighted qubit
+  B_(j,i)=nI_2+(z_i-n)a_i a_i*,
+  a_i=(sqrt(1-nu_i),sqrt(nu_i))^T.
+In these coordinates J=e. The two qubit spectra are (m,n) and
+(n,1). Their endpoint self weights are nu_i(1-nu_i); the weights
+between different endpoints vanish. All endpoint occupations
+are the original nu_i.
+
+Subtract C(u,n)+C(n,v)-C(n,n) from the cell cost (2.1).
+The remainder is precisely -K_ik on the two endpoint labels and
+zero on a label with root n. The subtracted terms depend only
+on the retained occupations and the spectrum. Therefore EXACTLY
+
+  E_j(M)=E_j(B_(j,-);e)+E_j(B_(j,+);e)+L_j,
+  L_j=sum_i K_ii[nu_i(1-nu_i)-w_ii]
+                     -sum_(i!=k) K_ik w_ik >=0.             (3.3)
+
+There is a different auxiliary pair for each mode. They are not
+asserted to be simultaneous physical replacements of M. Each
+identity is an estimate of its ORIGINAL signed jump energy, so
+the two identities may be added on the same M. This avoids the
+invalid replacement by two commuting tensor-site generators.
+
+For any weighted qubit B define
+  H_j(B)=Tr f(B^s)-f(Tr B^s)-Tr(B^s log d_j),
+  F_j(B)=E_j(B;e)-A_s(beta_j)H_j(B).
+Here E_j(B;e) is the one-qubit energy (2.1), equivalently the
+source energy of the observable d_j^(-1/(2s))B d_j^(-1/(2s))
+with rates 2a_j,2b_j and prefactor ss'/4.
+Wu v1 Theorem 3.1 gives F_j(B)>=0; its continuous extension
+includes singular B. Also H_j(B)>=0, since it is mass times
+quantum relative entropy. These are the only external qubit
+inequalities required; no extra equality assertion is assumed.
+
+Put p=m^s, q=n^s, T=p+2q+1 and
+  I_s(m,n)=f(p)+2f(q)+f(T)-2f(p+q)-2f(q+1).                 (3.4)
+This is T times the classical mutual information of
+  [[p,q],[q,1]]/T,
+and hence is nonnegative. Its two marginal masses are
+(p+q,q+1)/T. In particular I_s=0 iff p=q^2, equivalently m=n^2,
+including zero marginal cases. The auxiliary local log-Gibbs
+expectations add to Tr(M^s log D), since
+  sum_i Tr(N B_(j,i)^s)
+    =2n^s+(m^s-n^s)nu_-+(1-n^s)nu_+=Tr(N_j M^s).
+Expanding the scalar mass terms now gives
+  sum_(j,i) H_j(B_(j,i))=H_D(M)+I_s(m,n).
+Combining with (3.3) yields the exact identity
+
+  Delta_s=alpha I_s+sum_j L_j
+    +sum_(j,i)[F_j(B_(j,i))+(A_s(beta_j)-alpha)H_j(B_(j,i))].
+                                                                  (3.5)
+
+Every term displayed is nonnegative, by (1.2). Thus (3.54) holds
+on the WHOLE repeated-middle family for ALL real s>1, all finite
+beta_w<=beta_c, and every complex frame. Ties at either endpoint,
+the rank-one and rank-three faces present in this spectral family,
+and the physical zero matrix are included by the same formulas
+and continuity. The general-gap bound below also applies to rank two.
+
+Here is a useful frame-independent lower bound. For 0<=v<=w set
+  h_j(v,w)=f(v^s)+f(w^s)-f(v^s+w^s)
+                        -v^s log a_j-w^s log b_j,
+with zero for a zero-mass pair. Aligning the larger eigenvalue
+with b_j maximizes the log-Gibbs expectation, so H_j(B)>=h_j(v,w).
+Consequently
+
+  Delta_s >= M_s(m,n),
+  M_s(m,n)=alpha I_s(m,n)
+    +(A_s(beta_w)-alpha)[h_w(m,n)+h_w(n,1)] >=0.             (3.6)
+
+For strictly unequal caps this explicit lower bound is positive
+except at the single spectral pair
+  n=exp(-beta_w/s), m=n^2.
+Indeed h_w(n,1)=0 forces that n, and h_w(m,n)=0 then forces
+that m. At this exceptional pair the full identity (3.5) still
+proves nonnegativity. No unproved strictness claim at that pair
+is needed below.
+
+For later estimates, classical Pinsker also gives
+
+  I_s(m,n)>=8(m^s-n^(2s))^2/(m^s+2n^s+1)^3.               (3.7)
+
+Each of the four discrepancies of the normalized table from the
+product of its marginals has absolute value |p-q^2|/T^2.
+Its l1 distance is therefore 4|p-q^2|/T^2. Pinsker in natural
+logarithms is D_rel>=||.||_1^2/2, proving (3.7).
+
+4. Opening the middle gap without changing the eigenframe
+
+Let an arbitrary normalized spectrum be (m,y,x,1),
+0<=m<=y<=x<=1, and keep its arbitrary complex U FIXED. Let
+M_+ have roots (m,x,x,1) in this same U. Define
+  d=x^s-y^s, S=1+m^s+x^s,
+  J_+=f(S+x^s)-f(S+y^s)-f(x^s)+f(y^s)
+     =integral_(y^s)^(x^s) log((S+v)/v) dv.                 (4.1)
+The integral is finite at y=0. Put
+  k_j=gamma_j exp(beta_j)+alpha log a_j.
+Then
+
+  Delta_s(M)>=M_s(m,x)-d sum_j k_j-alpha J_+                (4.2)
+             >=M_s(m,x)-d[ss'+alpha log(4e/d)].             (4.3)
+
+Here and below Delta_s(M) means (1.1) at X=G^(-1)MG^(-1).
+The last loss is set to zero at d=0. This is a lower bound
+for the physical deficit, not an auxiliary generator comparison.
+
+To prove it, expand (2.1) and the exact Gibbs field as
+  Delta_s=sum_j[k_j Tr M^s-q_j Tr(N_j M^s)
+     -gamma_j t_j^(s-1)Tr(M^(s-1)J_j M J_j*)
+     -gamma_j t_j Tr(M J_j M^(s-1) J_j*)]
+       +alpha[f(Tr M^s)-Tr f(M^s)],
+  q_j=gamma_j(exp(beta_j)-1)-alpha beta_j >=0.              (4.4)
+For the sign, first replace alpha by A_s(beta_j), which can
+only decrease q_j. If A=beta_j/(2s), B=beta_j/(2s'),
+S0=A+B=beta_j/2, the resulting q_j equals
+  ss'[cosh(S0)cosh(A-B)-1]/[2sinh(S0)cosh(S0)] >=0.
+The value at beta_j=0 is its continuous limit zero.
+
+Reducing just the selected root x to y decreases Tr M^s by d.
+The field term -q_j Tr(N_j M^s) increases by q_j nu_j d>=0.
+Both mixed traces in (4.4) are sums of nonnegative weights
+times increasing products of roots and their s-1 powers;
+therefore their negatives also increase. This costs at most
+d sum_j k_j in the cubic/power part, with its true signed field.
+The scalar entropy change is exactly -alpha J_+, proving (4.2).
+Also k_j<=gamma_j exp(beta_j)<=ss'/2. In (4.1), write
+v=y^s+u, 0<=u<=d. Its numerator is at most 4 and its denominator
+at least u. Hence
+  0<=J_+<=integral_0^d log(4/u)du=d log(4e/d),
+which proves (4.3), including zero and repeated roots.
+
+5. Uniform bounded-exponent slabs and the explicit intermediate band
+
+The preceding bounds yield a uniform region on any bounded
+exponent interval, not just a perturbation of s=3. Fix
+  1<s_-<=s_+<infinity, B<infinity, 0<=a<1,
+  0<epsilon<=1/s_+,
+and put Q=max{s_-^2/(s_--1),s_+^2/(s_+-1)}. For
+  0<=beta_w<=beta_c<=B, s_-<=s<=s_+,
+  0<=m<=a, 1-epsilon<=y<=x<=1,
+every complex eigenframe satisfies
+
+  Delta_s/h^s >= [max(0,1-2s_+epsilon-a^(s_-))]^2
+                                  /[8(2+B/2)]
+    -s_+epsilon[Q+(1/2)log(4e/(s_+epsilon))].               (5.1)
+
+Indeed x^(2s)>=1-2s_+epsilon by Bernoulli, m^s<=a^(s_-),
+and the anchor mass in (3.7) is at most 4. Use (1.2), discard
+the nonnegative warm surplus, and note
+  d<=1-y^s<=s_+epsilon, ss'<=Q.
+The latter follows from convexity of s^2/(s-1)=s+1+1/(s-1).
+The loss u[Q+(1/2)log(4e/u)] is increasing for 0<u<=1.
+These facts prove (5.1). As epsilon tends to zero its right
+side tends to (1-a^(s_-))^2/[8(2+B/2)]>0. Thus it gives a
+uniform positive width for every such exponent and temperature
+band. Both mode parameters can vary independently throughout
+any unequal-cap rectangle contained in the band.
+
+For the explicit claim (0.2), take B=4, s_-=2, s_+=4,
+a=1/2 and epsilon=1/10000. We have ss'<=16/3 and alpha>=1/4.
+More precisely,
+  x^(2s)>=x^8>=1-8/10000=1249/1250,
+  m^s<=1/4,
+  alpha I_s(m,x)>=(1873/2500)^2/32.
+Also d<=1/2500, so the loss in (4.3) is at most
+  (1/2500)[16/3+(1/2)log(10000e)] <21/5000,
+because log 10<7/3. Consequently
+
+  Delta_s/h^s > (1873/2500)^2/32-21/5000
+              =2668129/200000000 >1/100.                  (5.2)
+
+The elementary logarithm bound can be checked with no numerical
+logarithms: sum_(k=0)^6 (7/3)^k/k! =1071641/104976>10, so
+exp(7/3)>10. All final comparisons in (5.2) are rational.
+For example roots (1/2,9999/10000,19999/20000,1) have four
+distinct positive levels and satisfy the bound in every frame.
+The face m=0 includes rank three with distinct positive levels.
+
+6. Additional consequence near s=3 at every compact detuned cap set
+
+Let C be any compact subset of
+  {0<=beta_w<beta_c<infinity}.
+The already proved cubic repeated-middle theorem in
+../wu-unequal-repeated-middle-20261201/proof.txt is STRICT over
+all normalized repeated-middle inputs on C. Its positive minimum
+mu_C over C, 0<=m<=n<=1, and the compact complex frame space
+is therefore nonzero. Joint continuity of the exact physical
+Delta_s in s, roots, parameters and U, including zero roots,
+gives eta_C>0 with
+  |s-3|<eta_C ==> Delta_s(m,n,n,1)>=mu_C/2
+uniformly over these sets. Shrink eta_C so s stays in [2,4].
+Equation (4.3) then supplies one common d_C>0 such that
+
+  beta in C, |s-3|<eta_C,
+  0<=m<=y<=x<=1, x^s-y^s<=d_C
+      ==> Delta_s(m,y,x,1)>=mu_C/4.                        (6.1)
+
+Thus a real-exponent interval and a full middle-gap opening
+exist uniformly around the ENTIRE repeated-middle family at
+each compact separated unequal-cap set, including the exceptional
+pair at which the simpler bound (3.6) vanishes. This continuation
+uses the existing strict CUBIC theorem, not an unproved all-real
+qubit equality characterization. It is distinct from the
+near-equal-cap all-input result in (0.1).
+
+7. Reuse, verification, and limits of the result
+
+The ordinary proof above depends on Wu v1 Theorem 3.1 for the
+one-qubit inequality at every s>1. The source reference is
+https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1;
+the target is https://arxiv.org/html/2610.33686v1#S3.E54.
+It reuses the endpoint-occupation comparison and exact mass-table
+entropy bookkeeping of the cubic unequal repeated-middle and
+middle-gap proofs, and explicitly derives their noninteger-power
+extension rather than assuming a polynomial identity survives.
+The older parity-orbit formula is not maximized independently
+mode by mode. Actual signed mixed traces remain on one U in
+every original-energy expression.
+
+As supplementary algebra checks, 55-digit direct matrix arithmetic
+was run for 144 repeated-middle cases. Exponents were
+1.25,1.5,2,2.5,3,3.25,4,6; the cap pairs were (1.3,3.7),
+(0,4),(.8,.8); and six spectra included rank-one, rank-three,
+endpoint-tied and faithful cases. The complex unitary was a product
+of rational Givens rotations on coordinate pairs (0,2),(1,3),(0,1)
+with (cos,sin)=(3/5,4/5),(5/13,12/13),(8/17,15/17) and phases
+i,1,i. The maximum source-energy versus directed-cell discrepancy
+was 2.86e-55; the maximum discrepancy in (3.5) was 3.27e-55.
+Thirty-two nonzero-middle-gap cases also satisfied the stronger
+comparison to the EXACT anchor deficit used to prove (4.2).
+The final rational constants in (5.2) were checked with exact
+fractions. These checks supplement, and do not replace, the
+ordinary proof; no sampling is used to establish any quantifier.
+
+Reused local files and SHA-256:
+  all-temperature-proof.txt (wu-cubic-join-cold-band):
+    53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb
+  proof.txt (wu-cubic-nearby-exponents-and-caps):
+    b7f2025f1c14e7d26bf493cbb74c2b868340985b3cec6dd9ae87d3d771498476
+  proof.txt (wu-unequal-odds-parity-global-20261201):
+    b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed
+  proof.txt (wu-unequal-repeated-middle-20261201):
+    230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835
+  proof.txt (wu-unequal-middle-gap-transfer-20261201):
+    dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41
+
+No Lean acceptance, full conjecture, all-exponent all-matrix
+temperature rectangle, or strict equality classification for the
+new all-real repeated-middle theorem is claimed. Equations
+(3.5), (4.2), (5.1) and the rational calculation (5.2) are the
+checkable new proof. The remaining general obstruction is the
+four-level spectral region not controlled by (4.3), away from
+the already verified all-input temperature neighborhoods.
+
+No builds, worktrees, additional workers, Pro calls, Git writes,
+or external mutations were used. Only this assigned directory
+was written. No downloaded or extracted temporary material was
+created; no worktree cleanup is needed.

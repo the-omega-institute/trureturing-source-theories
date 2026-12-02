@@ -1,0 +1,40 @@
+**Lemma 4.3 (mass-table entropy identity).** For the auxiliary qubits define
+
+$$
+\begin{aligned}
+H_j(B)&=\operatorname{Tr}f(B^s)-f(\operatorname{Tr}B^s)
+-\operatorname{Tr}(B^s\log d_j),\\
+F_j(B)&=E_j(B;e)-A_s(\beta_j)H_j(B),\\
+p&=m^s,\qquad q=n^s,\qquad T=p+2q+1,\\
+I_s(m,n)&=f(p)+2f(q)+f(T)-2f(p+q)-2f(q+1).
+\end{aligned} \tag{4.7}
+$$
+
+Then $F_j(B)\ge0$, $H_j(B)\ge0$, $I_s(m,n)\ge0$, and
+
+$$
+\sum_{j=w,c}\sum_{i=-,+}H_j(B_{j,i})=H_D(M)+I_s(m,n). \tag{4.8}
+$$
+
+Moreover $I_s(m,n)=0$ exactly when $m=n^2$.
+
+Proof. Wu v1 Theorem 3.1, with its qubit parameter equal to $\beta_j/2$ and with the two basis states interchanged, gives exactly $E_j(B;e)\ge A_s(\beta_j)H_j(B)$. The theorem is applied to the positive observable $d_j^{-1/(2s)}Bd_j^{-1/(2s)}$; continuity supplies singular $B$. No equality characterization of that theorem is required. Also $H_j(B)$ is its mass times relative entropy to $d_j$, so it is nonnegative.
+
+The table
+
+$$
+\frac1T\begin{pmatrix}p&q\\q&1\end{pmatrix} \tag{4.9}
+$$
+
+is a probability distribution, and $I_s$ is $T$ times its mutual information. Its two marginal masses are $(p+q,q+1)/T$. Independence is equivalent to $p=q^2$, including the case $p=q=0$. This proves the assertion about $I_s$ and its zeros.
+
+For a fixed physical mode the two qubit masses are $p+q$ and $q+1$, and
+
+$$
+\sum_{i=-,+}\operatorname{Tr}(N B_{j,i}^s)
+=2q+(p-q)\nu_-+(1-q)\nu_+
+=\operatorname{Tr}(N_jM^s), \tag{4.10}
+$$
+
+where $N=e^\ast e$ on each qubit. Since $\log d_j=(\log a_j)I+\beta_jN$, the auxiliary Gibbs fields sum to the original field $\operatorname{Tr}(M^s\log D)$. Their spectral terms sum to $2[f(p)+2f(q)]$, and their scalar mass terms to $2[f(p+q)+f(q+1)]$. Subtracting $H_D(M)$ gives exactly (4.7). This proves (4.8). $\square$
+

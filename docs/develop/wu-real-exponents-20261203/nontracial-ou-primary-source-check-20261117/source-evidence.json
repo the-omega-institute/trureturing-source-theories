@@ -1,0 +1,580 @@
+{
+  "as_of_utc": "2026-11-17T13:40:15.267044+00:00",
+  "status": "substantive source excerpts and source-level supplier types only; no compiled validity",
+  "source_metadata": {
+    "wu": {
+      "citation_metadata": {
+        "citation_title": [
+          "Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups"
+        ],
+        "citation_author": [
+          "Wu, Jinsong"
+        ],
+        "citation_date": [
+          "2026/10/24"
+        ],
+        "citation_doi": []
+      },
+      "submission_history": "Submission history From: Jinsong Wu [ view email ] [v1] Sat, 24 Oct 2026 14:09:15 UTC (39 KB)"
+    },
+    "lee_ricard": {
+      "citation_metadata": {
+        "citation_title": [
+          "Hypercontractivity on the $q$-Araki-Woods algebras"
+        ],
+        "citation_author": [
+          "Lee, Hun Hee",
+          "Ricard, Éric"
+        ],
+        "citation_date": [
+          "2010/08/31"
+        ],
+        "citation_doi": [
+          "10.1007/s00220-011-1221-1"
+        ]
+      },
+      "submission_history": "Submission history From: Hun Hee Lee [ view email ] [v1] Tue, 31 Aug 2010 11:32:10 UTC (19 KB)"
+    }
+  },
+  "retrievals": [
+    {
+      "url": "https://arxiv.org/abs/2610.33686",
+      "http_status": 200,
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "headers": {
+        "last-modified": "Tue, 27 Oct 2026 00:38:41 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 17 Nov 2026 13:21:42 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.33686v1",
+      "http_status": 200,
+      "bytes": 607606,
+      "sha256": "f4615b8f8336c4d1262924801074627ea30e5980cc0b21942b3c3b0fbaf6a235",
+      "headers": {
+        "last-modified": "Tue, 27 Oct 2026 00:42:51 GMT",
+        "link": "<https://arxiv.org/pdf/2610.33686>; rel='canonical'",
+        "content-disposition": "inline; filename=\"2610.33686v1.pdf\"",
+        "etag": "COPXnM/72JcDEAI=",
+        "content-type": "application/pdf",
+        "date": "Tue, 17 Nov 2026 13:21:43 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/src/2610.33686v1",
+      "http_status": 200,
+      "bytes": 40219,
+      "sha256": "c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0",
+      "headers": {
+        "content-type": "application/gzip",
+        "etag": "CNe99M772JcDEAM=",
+        "content-disposition": "attachment; filename=\"arXiv-2610.33686v1.tar.gz\"",
+        "last-modified": "Sat, 07 Nov 2026 22:59:51 GMT",
+        "date": "Tue, 17 Nov 2026 13:23:28 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/abs/1008.5286",
+      "http_status": 200,
+      "bytes": 39442,
+      "sha256": "9e3a50284d7bbe7b51ab4c5ca988bbea57b19ccd62f273997c1432a3c93cd6d0",
+      "headers": {
+        "last-modified": "Mon, 24 Aug 2026 21:30:13 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 17 Nov 2026 13:21:42 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/pdf/1008.5286v1",
+      "http_status": 200,
+      "bytes": 256729,
+      "sha256": "3726b7d32d83cf8c9a7e54bcaac643575f332ef96c0756838f13fadcbacfb06a",
+      "headers": {
+        "link": "<https://arxiv.org/pdf/1008.5286>; rel='canonical'",
+        "content-type": "application/pdf",
+        "etag": "COy3sJqL0vwCEAE=",
+        "last-modified": "Wed, 18 Jan 2023 21:43:00 GMT",
+        "content-disposition": "inline; filename=\"1008.5286v1.pdf\"",
+        "date": "Tue, 17 Nov 2026 13:21:43 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/src/1008.5286v1",
+      "http_status": 200,
+      "bytes": 19766,
+      "sha256": "06c935b0166b20316160844bb6d0a4ff296c8ddc574ee28b603e504652d91f15",
+      "headers": {
+        "content-type": "application/gzip",
+        "etag": "COyO/riMp/ICEAE=",
+        "content-disposition": "attachment; filename=\"arXiv-1008.5286v1.gz\"",
+        "last-modified": "Tue, 10 Aug 2021 18:36:19 GMT",
+        "date": "Tue, 17 Nov 2026 13:35:15 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/html/1008.5286v1",
+      "http_status": 200,
+      "bytes": 627665,
+      "sha256": "7140d0b9c83d211e0525447a0b8db3a7cedd0615a83a6ae4b1a2c32e3e083800",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"CP7si4ibupYDEAE=\"",
+        "link": "<https://arxiv.org/html/1008.5286>; rel='canonical'",
+        "last-modified": "Mon, 24 Aug 2026 21:30:13 GMT",
+        "date": "Tue, 17 Nov 2026 13:23:27 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://borowiecki.dev/abs/2610.33686",
+      "http_status": 200,
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 17 Nov 2026 13:31:48 GMT",
+        "last-modified": "Tue, 27 Oct 2026 00:38:41 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://borowiecki.dev/pdf/2610.33686v1",
+      "http_status": 200,
+      "bytes": 607606,
+      "sha256": "f4615b8f8336c4d1262924801074627ea30e5980cc0b21942b3c3b0fbaf6a235",
+      "headers": {
+        "content-disposition": "inline; filename=\"2610.33686v1.pdf\"",
+        "content-type": "application/pdf",
+        "date": "Tue, 17 Nov 2026 13:32:48 GMT",
+        "etag": "COPXnM/72JcDEAI=",
+        "last-modified": "Tue, 27 Oct 2026 00:42:51 GMT",
+        "link": "<https://arxiv.org/pdf/2610.33686>; rel='canonical'"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://arxiv.org/search/?query=Araki-Woods&searchtype=title&abstracts=show&order=-announced_date_first&size=50",
+      "http_status": 200,
+      "bytes": 152266,
+      "sha256": "84725bb8c432c44a26194cc390dc038c3dc50ee6ce477c1135a7b531607b527e",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "date": "Tue, 17 Nov 2026 13:29:33 GMT"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2610.33686",
+      "http_status": 200,
+      "bytes": 11254,
+      "sha256": "a8934a7bdb3574fbcea5ca06948b0f354b6dbb79762d7ac631f382622189b72e",
+      "headers": {
+        "date": "Tue, 17 Nov 2026 13:31:48 GMT",
+        "content-type": "application/json"
+      },
+      "download_retained": false
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites:W7223794579&per-page=10",
+      "http_status": 200,
+      "bytes": 968,
+      "sha256": "bd1a2201b9b2b69f79d56f8efe77cbb6dfbb0f989624823db27ed8d895f60dfd",
+      "headers": {
+        "date": "Tue, 17 Nov 2026 13:33:35 GMT",
+        "content-type": "application/json"
+      },
+      "download_retained": false
+    }
+  ],
+  "official_source_members": [
+    {
+      "archive_url": "https://arxiv.org/src/2610.33686v1",
+      "member": "Arakiv2_copy.tex",
+      "uncompressed_bytes": 119020,
+      "uncompressed_sha256": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c"
+    },
+    {
+      "archive_url": "https://arxiv.org/src/1008.5286v1",
+      "format": "single gzip-compressed TeX",
+      "uncompressed_bytes": 65891,
+      "uncompressed_sha256": "b62355624eb265db18cd7cf19eb92e75f6ddab26480482d2c50f2e97b9c74f04"
+    }
+  ],
+  "excerpts_newlines_normalized": true,
+  "primary_source_passages": {
+    "Wu Theorem 3.1 (PDF p6)": "\\begin{theorem}[Sharp \\(p\\)-LSI on Qubits]\n\\label{qubit:main-theorem}\nFor every \\(1<p<\\infty\\), we have that\n\\begin{equation}\\label{qubit:alpha}\n \\alpha_p(\\cL_{h}^{(2)})=\\frac{pp'\\,\\sinh(h/p)\\sinh(h/p')}{2h\\sinh h}.\n\\end{equation} \nIn particular, $\\displaystyle \\alpha_2(\\cL_{h}^{(2)})=\\frac{\\tanh(h/2)}{h}$ and $\\displaystyle \\alpha_2(\\cL_{0}^{(2)})=\\frac{1}{2}$.\n\\end{theorem}",
+    "Wu Proposition 3.8 (PDF pp16-17)": "\\begin{proposition}\\label{prop:necessary}\n Suppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a $q$-Araki-Woods Ornstein-Uhlenbeck Semigroup with $\\beta=\\log\\|A\\|$.\n For $1< p< r< \\infty$, \n \\begin{itemize}\n \\item if $\\beta<\\infty$, then\n \\begin{align*}\n     \\tau(p, r) \\geq \\frac{1}{2}\\log\\frac{B_r(\\beta)}{B_p(\\beta)},\n \\end{align*}\n\\item if $\\beta=\\infty$, no finite hypercontractive time exists for any such pair.\n\\end{itemize}\n\\end{proposition}",
+    "Wu Theorem 3.10 (PDF p18)": "\\begin{theorem}[Sharp \\(2\\)-LSI]\\label{main:sharp-lsi2}\nSuppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a $q$-Araki-Woods Ornstein-Uhlenbeck Semigroup with $\\beta=\\log \\|A\\|$ and $\\cH_{\\RR}\\neq 0$.\nWe have that\n\\begin{equation}\\label{main:sharp-alpha2}\n \\alpha_2(\\cL)=\\left\\{\\begin{array}{ll}\n \\frac{1}{2}, & \\beta=0 \\\\\n \\frac{2\\tanh(\\beta/4)}{\\beta},  & 0<\\beta< \\infty \\\\\n 0 , & \\beta=\\infty.\n \\end{array}\\right.\n\\end{equation}\n\\end{theorem}",
+    "Wu Corollary 3.11 (PDF p19)": "\\begin{corollary}[Hypercontractivity along Gross Curve]\\label{cor:HC}\nSuppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a $q$-Araki-Woods Ornstein-Uhlenbeck semigroup and $\\beta=\\log \\|A\\|<\\infty$.\nLet $\\displaystyle \\left.\\frac{\\beta}{8\\tanh(\\beta/4)}\\right|_{\\beta=0}:=\\frac{1}{2}$.\nFor every \\(1<p<r<\\infty\\),\n\\begin{equation}\\label{main:gross-curve}\n \\|\\Phi_t(x)\\|_{r,\\ph}\\le\\|x\\|_{p,\\ph}\n \\quad\\text{whenever}\\quad\n t\\ge \\frac{\\beta}{8\\tanh(\\beta/4)}\\log\\frac{r-1}{p-1}.\n\\end{equation}\nThe coefficient is optimal among the Gross curves.\n\\end{corollary}",
+    "Wu Theorem 3.12 (PDF p19)": "\\begin{theorem}\nSuppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a $q$-Araki-Woods Ornstein-Uhlenbeck semigroup with $\\beta=\\log \\|A\\|<\\infty$.\nFor $ 1<p\\leq2\\leq r<\\infty,$\n\\begin{equation}\n \\|\\Phi_t\\|_{p\\to r}\\leq1\n \\quad\\text{ if and only if }\\quad\n e^{-2t}\\leq\\frac{B_p(\\beta)}{B_r(\\beta)}.\n \\qquad\n \\label{spin:crossing}\n\\end{equation}\n\\end{theorem}",
+    "Wu Conjecture 3.14 (PDF p20)": "\\begin{conjecture}\\label{con:hyper}\nSuppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a $q$-Araki-Woods Ornstein-Uhlenbeck semigroup with $\\|A\\|<\\infty$.\nFor $ 1<p\\leq r<\\infty,$\n    \\begin{equation}\n \\|\\Phi_t\\|_{p\\to r}\\leq1\n \\quad\\text{ if and only if }\\quad\n e^{-2t}\\leq \\frac{B_p(\\beta)}{B_r(\\beta)}.\n \\qquad\n \\label{spin:crossing0}\n\\end{equation}\n\\end{conjecture}",
+    "Wu Remark 3.15 (PDF p20)": "\\begin{remark}\nThe conjecture is proved here when $p\\le2\\le r$, and in the tracial case by the sharp Gross curve.\nSuppose that for every finite signed-spin system with $1\\leq \\mu_j^4 \\leq e^\\beta$ as above, every choice of its commutation signs, every \\(1<s<\\infty\\), and every positive invertible \\(x\\in \\Gamma_{\\langle 1, \\ldots, n\\rangle}\\),\n\\begin{equation}\\label{same:spin-lsi}\n \\Energ_{s,\\tau_n^{\\varepsilon}}(x)\n \\geq \\alpha_s^*(\\beta)\\Ent_{s,\\tau_n^{\\varepsilon}}(x),\n\\end{equation}\nwhere\n\\begin{equation}\\label{same:alpha}\n \\alpha_s^*(\\beta)=\n \\frac{s s'\\sinh(\\beta/(2s))\\sinh(\\beta/(2s'))}\n      {\\beta\\sinh(\\beta/2)},\n \\qquad \\alpha_s^*(0)=\\frac12.\n\\end{equation} \nThen Conjecture \\ref{con:hyper} holds.\nHowever, a proof for one qubit is insufficient to establish~\\eqref{same:spin-lsi} for arbitrary signs.\n\\end{remark}",
+    "Wu finite entropy and symmetric embedding (PDF p2)": "\n\\subsection{$L^p$ spaces and quantum Markov semigroups}\nSuppose that $\\cM$ is a matrix algebra with a faithful normal state $\\varphi$ and $\\Tr$ is an ordinary unnormalized trace on $\\cM$.\nWe denote by $D_\\varphi$ the density operator associated to $\\varphi$.\nFor each $X\\in \\cM$ and $a\\in \\RR$, we define\n\\[\n \\bj_\\varphi^a(X)=D_\\varphi^{a/2} X D_\\varphi^{a/2}.\n\\]\nThen the norm $\\norm{\\cdot}_{p, \\varphi}$ is given by $\\|X\\|_{p,\\varphi}=\\left\\|\\bj_\\varphi^{1/p}(X)\\right\\|_p$.\nDifferentiating the weights gives\n\\[\n \\frac{d}{dp} \\bj_\\varphi^{1/p}(X)\n =-\\frac{1}{2p^2}\\big((\\log D_\\varphi)\\bj_\\varphi^{1/p}(X)+\\bj_\\varphi^{1/p}(X)(\\log D_\\varphi)\\big).\n\\]\nThe trace differentiation rule for a positive matrix then implies\n\\[\n \\frac{d}{dp}\\left\\|\\bj_\\varphi^{1/p}(X)\\right\\|_p^p\n =\\Tr\\left(\\bj_\\varphi^{1/p}(X)^p\\log \\bj_\\varphi^{1/p}(X)\\right)-\\frac1p\\Tr\\left(\\bj_\\varphi^{1/p}(X)^p\\log D_\\varphi\\right).\n\\]\nThe entropy is \n\\begin{align}\\label{qubit:entropy}\n \\Ent_{p,\\varphi}(X)=\\Tr\\!\\left(\\bj_\\varphi^{1/p}(X)^p(\\log \\bj_\\varphi^{1/p}(X)^p-\\log D_\\varphi)\\right)-\\left\\|\\bj_\\varphi^{1/p}(X)\\right\\|_p^p\\log \\left\\|\\bj_\\varphi^{1/p}(X)\\right\\|_p^p.\n\\end{align}",
+    "Wu Dirichlet and LSI conventions (PDF p3)": "\nA quantum Markov semigroup $\\{\\Phi_t\\}_{t\\geq 0}$ on a von Neumann algebra $\\cM$ is a weak-$^*$ continuous semigroup of unital normal completely positive maps on $\\cM$.\nLet $\\cL$ be its generator and $\\Phi_t=e^{-t\\cL}$.\nSuppose that $\\{\\Phi_t\\}_{t\\geq 0}$ is a quantum Markov semigroup on a finite dimensional von Neumann algebra with an invariant state $\\varphi$.\nThe Dirichlet form is \n\\begin{align}\\label{qubit:energy}\n \\mathcal E_{p,\\varphi}(X)\n &=\n \\frac{pp'}{4}\n \\Tr\\!\\left((\\bj_\\varphi^{1/p}(X))^{p-1}\\bj_\\varphi^{1/p}(\\cL(X))\\right).\n\\end{align}\nThus a \\(p\\)-logarithmic Sobolev constant \\(\\alpha_p\\) is the optimal constant in the following inequality:\n\\begin{equation}\n\\label{qubit:lsi-convention}\n \\alpha_p\\Ent_{p,\\varphi}(X)\\leq \\mathcal E_{p,\\varphi}(X)\n \\qquad (X>0).\n\\end{equation}\nThese conventions agree with the Dirichlet-form normalization used in \\cite{BDR}.\nBoth sides of \\eqref{qubit:lsi-convention} are homogeneous of degree \\(p\\) in \\(X\\). \nMoreover, we have that \n\\begin{equation}\\label{qubit:time-norm-derivative}\n \\frac{d}{dt}\\log\\|\\Phi_t(X)\\|_{p,\\varphi}\n =\n -\\frac{4(p-1)}{p^2\\|\\Phi_t(X)\\|_{p,\\varphi}^p}\n       \\mathcal E_{p,\\varphi}(\\Phi_t(X)).\n\\end{equation}",
+    "Wu general symmetric norm (PDF p3)": "If $\\cM$ is a von Neumann algebra with a faithful normal state $\\varphi$, we shall use the Haagerup $L^p$ space $L^p(\\cM)$ for $0< p <\\infty$ and Haagerup reduction for this space. \nFor a faithful normal state $\\varphi$ on $\\cM$, let $D_\\varphi$ be its Haagerup density, i.e. $tr(D_\\varphi)=\\varphi(1)$, where $tr$ is the $tr$-functional on $L^1(\\cM)$.\nDenote by $\\Delta_\\varphi$ the modular operator associated to $\\varphi$ and $\\sigma_t^{\\varphi}$ the modular automorphism and $\\Omega_\\varphi$ the separating and cyclic vector.\n% It is not assumed to belong to $\\cM$ or to be a trace-class operator in a representation of $\\cM$.\nSee \\cite{HJX} for more details on this material.\nWe shall use similar notations as in the matrix-algebra case:\n\\begin{equation}\\label{main:norm}\n \\bj_{\\varphi}^{1/p}(x)=D_\\varphi^{1/(2p)}xD_\\varphi^{1/(2p)},\\qquad\n \\norm x_{p,\\varphi}=\\norm{\\bj_{\\varphi}^{1/p}(x)}_{L^p(\\cM)}.\n\\end{equation}\nThis is a norm for $p\\ge1$ and a quasi-norm for $0<p<1$, which is called symmetric (quasi-) norm of $x$ in the following.\nThe notation $\\norm{\\Phi_t}_{p\\to r}\\le1$ in this paper means $\\norm{\\Phi_t (x)}_{r,\\varphi}\\le\\norm x_{p,\\varphi}$ on bounded inputs $x\\in \\cM$.",
+    "Wu B_p and beta (PDF p5)": "Let \\(\\beta \\ge0\\) and define\n\\begin{equation}\\label{main:B}\n B_p(\\beta)\n =\\frac{\\sinh(\\beta/(2p'))}{\\sinh(\\beta/(2p))},\n \\qquad B_p(0):=p-1.\n\\end{equation}\nThus $B_2=1$ and $B_{p'}=B_p^{-1}$.\nThroughout, we set $\\beta=\\log \\|A\\|$.",
+    "Wu thermal qubit generator (PDF p6)": "\\begin{equation}\n\\label{qubit:sigma}\n s_+=\\frac{e^h}{2\\cosh h},\\qquad\n s_-=\\frac{e^{-h}}{2\\cosh h},\\qquad\n \\sigma=\\begin{pmatrix}s_+&0\\\\0&s_-\\end{pmatrix}.\n\\end{equation}\nWe identify $\\sigma$ with the state \\( \\Tr(\\sigma \\cdot )\\) on the matrix algebra $M_2(\\CC)$.  \nThe semigroup generator \\(\\cL_{h}^{(2)}\\) is\n\\begin{equation}\n\\label{qubit:generator}\n\\cL_{h}^{(2)}\\begin{pmatrix}x_{11}&x_{12}\\\\x_{21}&x_{22}\\end{pmatrix}\n =\n \\begin{pmatrix}\n 2s_-(x_{11}-x_{22})&x_{12}\\\\\n x_{21}&2s_+(x_{22}-x_{11})\n \\end{pmatrix}.\n\\end{equation}\nConsequently, the semigroup \\(\\Theta_t=e^{-t \\cL_{h}^{(2)}}\\) has the explicit form",
+    "Wu signed state, parity twist and semigroup factorization (PDF pp9-10; equations 3.20-3.27)": "Fix $n$ modes and signs $\\varepsilon_{ij}=\\varepsilon_{ji}\\in\\{-1,1\\}$ for $i\\ne j$.  \nThe signed-spin generators satisfy\n\\begin{align}\n\\gamma_j^2&=0,&\\gamma_j\\gamma_j^*+\\gamma_j^*\\gamma_j&=(\\mu_j^2+\\mu_j^{-2})\\Id, \\notag \\\\\n \\gamma_i\\gamma_j&=\\varepsilon_{ij}\\gamma_j\\gamma_i,&\n \\gamma_i^*\\gamma_j&=\\varepsilon_{ij}\\gamma_j\\gamma_i^*,\\qquad i\\ne j.\n \\label{spin:relations}\n\\end{align}\nLet $\\Gamma_{\\langle 1, \\ldots ,n \\rangle}$ be the algebra generated by $\\gamma_1, \\ldots, \\gamma_n$.\nIn an occupation-number realization its reference state is the product of the thermal states\n\\begin{equation}\n \\sigma_j=\\begin{pmatrix}a_j&0\\\\0&b_j\\end{pmatrix},\\qquad\n a_j=\\frac{1}{1+\\mu_j^4},\\quad\n b_j=\\frac{\\mu_j^4}{1+\\mu_j^4}.\n \\label{spin:state}\n\\end{equation}\nIts Ornstein--Uhlenbeck semigroup $\\Phi_t^{(n)}$ multiplies a Wick word of\ndegree $k$ by $e^{-kt}$, where the basis for the Wick words is the ordered products $w_1\\cdots w_n$,  $w_i\\in \\{1, \\gamma_i, \\gamma_i^*, y_i=\\gamma_i^*\\gamma_i-\\mu_i^{-2}\\Id: 1\\leq i\\leq n\\}$ and the four local choices have degrees $0, 1,1,2$ respectively.\nThe degree of a product is the sum of its local degrees.\nDenote by $\\cL_n^{\\varepsilon}$ the generator of the semigroup.\nBy \\cite[Proposition 3.3]{LR}, there exists a $*$-isomorphism between $ \\Gamma_{\\langle 1, \\ldots, n\\rangle}$ and $M_2(\\CC)\\otimes \\Gamma_{\\langle 1, \\ldots, n-1\\rangle}$ and a self-adjoint unitary \n\\begin{equation}\\label{eq:signunitary}\n u_n=\\prod_{\\substack{i<n\\\\\\varepsilon_{in}=-1}}\\left(1-2(\\mu_i^2+\\mu_i^{-2})^{-1}\\gamma_i^*\\gamma_i\\right) \\in \\Gamma_{\\langle 1, \\ldots, n-1\\rangle}\n\\end{equation}\nsuch that $\\gamma_n$ is identified as $(\\mu_n^2+\\mu_n^{-2})^{1/2}e_{21}\\otimes u_n$.\nIn particular, $u_n$ belongs to the centralizer of the previous product state $\\tau_{n-1}^\\varepsilon$.\nConjugation by $u_n$ changes the signs of a specified set of generators;\ntherefore it commutes with the semigroup $\\Phi_t^{(n-1)}$:\n\\begin{equation}\n \\Phi_t^{(n-1)}(u_nxu_n)=u_n\\Phi_t^{(n-1)}(x)u_n.\n \\label{spin:parity}\n\\end{equation}\nThe state on the baby Fock model is $\\sigma_n\\otimes\\tau_{n-1}^{\\varepsilon}$.\n\nLet $W=\\operatorname{diag}(1,u_n)$ and define the completely positive unital\nmap\n\\begin{equation}\n S_t=\\operatorname{Ad}_W\\circ(\\Id_{M_2(\\CC)}\\otimes \\Phi_t^{(n-1)})\n             \\circ\\operatorname{Ad}_W.\n \\label{spin:Sdef}\n\\end{equation}\nWe have that $S_t$ preserves $\\sigma_n\\otimes \\tau_{n-1}^{\\varepsilon}$.  \nFor $X=\\begin{pmatrix}X_0 &B\\\\C&D\\end{pmatrix}\\in \\Gamma_{\\langle 1, \\ldots, n\\rangle }$,\nEquation \\eqref{spin:parity} implies the concrete formula\n\\begin{equation}\n S_t(X)=\n \\begin{pmatrix}\n  \\Phi_t^{(n-1)}(X_0)&\\Phi_t^{(n-1)}(Bu_n)u_n\\\\\n  u_n \\Phi_t^{(n-1)}(u_n C)&\\Phi_t^{(n-1)}(D)\n \\end{pmatrix}.\n \\label{spin:Sblocks}\n\\end{equation}\n\nThe last-mode semigroup is $T_t=\\Theta_{t,\\sigma_n}\\otimes\\Id_{\\Gamma_{\\langle 1, \\ldots, n-1\\rangle}}$, given by\n\\begin{align}\n & \\Theta_{t,\\sigma_n}\n \\begin{pmatrix}x_{11}&x_{12}\\\\x_{21}&x_{22}\\end{pmatrix}\\notag \\\\\n =& \\begin{pmatrix}\n (a_n+e^{-2t} b_n)x_{11}+b_n(1-e^{-2t})x_{22} &e^{-t} x_{12}\\\\\n e^{-t} x_{21} & a_n(1-e^{-2t})x_{11}+(b_n+e^{-2t} a_n)x_{22}\n \\end{pmatrix}.\n \\label{spin:T}\n\\end{align}\nThis is unitarily conjugate to a qubit semigroup in \\eqref{qubit:semigroup} with parameter $h_n=2\\log \\mu_n$, i.e.\n\\begin{align*}\n \\sigma_n= U \\sigma_{h_n} U, \\quad \\Theta_{t, \\sigma_n}= \\operatorname{Ad}_U \\Theta_{t, \\sigma_{h_n}} \\operatorname{Ad}_U, \n\\end{align*}\nwhere $U=\\begin{pmatrix}\n    0 & 1 \\\\ 1& 0\n\\end{pmatrix}$.\nFormula \\eqref{spin:Sblocks} shows directly that $S_tT_s=T_sS_t$ for all $s,t\\geq0$: \nthe diagonal blocks are acted on by the same $\\Phi_t^{(n-1)}$, and the off-diagonal blocks are merely multiplied by $e^{-s}$. \nMoreover,\n\\begin{equation}\n \\Phi_t^{(n)}=S_tT_t.\n \\label{spin:factor}\n\\end{equation}",
+    "Wu variable-exponent derivative in Corollary 3.2 proof (PDF p9)": "\n\\begin{proof}\nWe first prove sufficiency for \\(X>0\\).  Let \\(s(t)\\) increase from\n\\(p\\) according to\n\\[\n \\dot s(t)=4(s(t)-1)\\alpha_{s(t)}(\\cL_h^{(2)}).\n\\]\nFor \\(Z(t)=\\|\\Theta_t(X)\\|_{s(t),\\sigma}^{s(t)}\\), the two differentiation identities above give\n\\[\n \\frac{d}{dt}\\log\\|\\Theta_t(X)\\|_{s(t),\\sigma}\n =\n \\frac{\\dot s(t)\\Ent_{s(t),\\sigma}(\\Theta_t(X))\n       -4(s(t)-1)\\mathcal E_{s(t),\\sigma}(\\Theta_t(X))}\n      {s(t)^2 Z(t)}\n \\leq0.\n\\]\nTheorem \\ref{qubit:main-theorem} proves the final inequality.  \nThe time required to move from \\(p\\) to \\(r\\) is\n\\[\n \\int_p^r\\frac{ds}{4(s-1)\\alpha_s(\\cL_h^{(2)})}.\n\\]\nEquations \\eqref{qubit:alpha} and \\eqref{qubit:log-B-derivative} imply\n\\[\n \\frac1{4(s-1)\\alpha_s(\\cL_h^{(2)})}\n =\\frac12\\frac{d}{ds}\\log B_s(2h),\n\\]\nso the integral is exactly \\eqref{qubit:HC-time}.  ",
+    "Wu general bounded spectrum approximation (PDF p13)": "For general bounded $\\widetilde{A}=\\log A$, choose real odd finite-valued step functions $f_m$ such that $|f_m|\\le\\beta$ and $f_m\\to\\id$ uniformly on $[-\\beta,\\beta]$. \nThen $\\widetilde{A}_m=f_m(\\widetilde{A})$ has sign symmetry; $A_m$ has reciprocal spectral symmetry, $A_m=e^{\\widetilde{A}_m}$ is almost-periodic, and $\\norm{A_m}\\le e^\\beta$. \nThe covariance forms converge, and the real field representatives and their imaginary modular translates have uniform operator bounds. \nThese are the hypotheses in Nou's discretization and embedding argument~\\cite[Sections 6.1--6.2]{Nou06}.\nIts state-preserving embedding is compatible with number second quantization:\nthe Wick expansion coefficients of a fixed polynomial are finite expressions in the converging covariances, so damping each Wick degree before or after passage to the ultraproduct gives representatives whose difference tends to zero in operator norm.\nRaynaud's product-compatible $L^s$ embeddings then transfer the uniform estimate to the symmetric norms. \n\n\\end{proof}\n\nSuppose that $\\cM$ is a von Neumann algebra with a normal faithful state $\\varphi$.",
+    "Lee-Ricard Theorem 1.3 (PDF p2)": "\\begin{thm}\\label{thm-general}\n\t\tLet $-1\\le q < 1$. For $1< p <2$ we have\n\t\t\t$$\\norm{P^q_t}_{L^p \\rightarrow L^2} \\le 1\\;\\; \\text{if}\\;\\; e^{-2t} \\le C\\norm{A}^{1-\\frac{2}{p}}(p-1),$$\n\t\twhere $C$ is a universal constant.\n\t\t\n\t\tIf $A$ is unbounded, then ${P^q_t}$ is not bounded from $L^p$ to $L^2$.\n\t\\end{thm}",
+    "Lee-Ricard right cross-exponent extension (PDF p4; equation 2.3)": "\\begin{equation}\\label{eq-OU-Lp-Lr}\n\t\tP^{q,p,r}_t : \\Gamma_q D^{\\frac{1}{p}}_q \\rightarrow \\Gamma_q D^{\\frac{1}{r}}_q, \\;\\;\n\t\txD^{\\frac{1}{p}}_q \\mapsto (P^q_t x)D^{\\frac{1}{r}}_q\n\t\\end{equation}",
+    "Lee-Ricard Proposition 3.3 (PDF p6)": "\\begin{prop}\\label{form}\n\tThere are a $*$-isomorphism $\\Phi : \\Gamma_{\\la 1,\\cdots,n \\ra}\\to \\mathbb M_2\\otimes \\Gamma_{\\la 1,...,n-1\\ra}$\n\tand a unitary $u_n\\in \\Gamma_{\\la 1,...,n-1\\ra}$ satisfying the following.\n\t\t\\begin{enumerate}\n\t\t\t\\item For $a \\in \\Gamma_{\\la 1,...,n-1\\ra}$ we have\n\t\t\t$\\Phi(a)=\\left[\\begin{array}{cc} a & 0\\\\ 0& a \\end{array}\\right].$\n\t\t\t\\item $\\Phi(\\gamma_n)=(\\mu_n^2+\\mu_n^{-2})^{\\frac{1}{2}}\\left[\\begin{array}{cc} 0 & 0\\\\ u_n& 0 \\end{array}\\right]$.\n\t\t\t\\item $\\tau^\\eps_n=(\\psi\\otimes\\tau^{\\eps}_{n-1})\\Phi$, where \n\t\t\t$\\psi \\left(\\left[\\begin{array}{cc} x_{11} & x_{12}\\\\ x_{21}& x_{22}\n\t\t\t\\end{array}\\right]\\right)=\\lambda x_{11} +(1-\\lambda)x_{22}$ with $\\lambda=\\frac 1{1+\\mu_n^4}$.\n\t\t\\end{enumerate}\n\t\\end{prop}",
+    "Lee-Ricard finite algebra dimension (PDF p7)": "The above $*$-isomorphisms enable us to conclude that $\\Gamma_{\\la 1,\\cdots,k \\ra} \\cong \\mathbb M_{2^k}$, $k\\ge 1$ by a simple induction.\nThus, any automorphism on $\\Gamma_{\\la 1,\\cdots,n-1 \\ra}$ is inner, so that there is a unitary $u_n \\in \\Gamma_{\\la 1,\\cdots,n-1 \\ra}$\nsuch that $\\rho^{-1}_1\\circ \\rho_2(a) = u^*_n a u_n$, $a\\in \\Gamma_{\\la 1,\\cdots,n-1 \\ra}$.\nFinally we define $\\Phi : \\Gamma_{\\la 1,\\cdots,n \\ra}\\to \\mathbb M_2\\otimes \\Gamma_{\\la 1,...,n-1\\ra}$ by"
+  },
+  "mirror_comparison": {
+    "abs_identical": true,
+    "pdf_identical": true,
+    "original_pro_mirror_url": "not supplied; the independently retrieved matching endpoint is not proved to be the endpoint used by Pro"
+  },
+  "later_status_check": {
+    "official_history": "Wu and Lee-Ricard current official pages each list v1 only",
+    "arxiv_title_search": "37 Araki-Woods titles returned; retained assessment restricted to entries mentioning hypercontractivity or Sobolev: Wu 2610.33686 and Lee-Ricard 1008.5286; no later resolution identified in this search",
+    "openalex": {
+      "id": "https://openalex.org/W7223794579",
+      "doi": "https://doi.org/10.48550/arxiv.2610.33686",
+      "publication_date": "2026-10-24",
+      "cited_by_count": 0,
+      "updated_date": "2026-11-16T12:05:36.265796"
+    },
+    "openalex_citers_count": 0,
+    "openalex_citers_results": [],
+    "additional_discovery_boundaries": [
+      "Semantic Scholar exact ARXIV lookup returned HTTP 429",
+      "Google exact-id queries returned script/redirect shells without readable results",
+      "Bing exact-id query returned unrelated results and supplies no negative literature evidence",
+      "An initial boolean arXiv query returned no results; it is not used as absence evidence"
+    ],
+    "limit": "No literature-completeness or global-current-openness claim."
+  },
+  "repository_snapshot": {
+    "path": "/Users/macstudio/omega/trureturing",
+    "HEAD_at_initial_and_final_read": "08b9b5837934d0788a827f9a89fc902a6d652e16",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "git_reads": "metadata only; no lazy-fetched history",
+    "compile_executed": false,
+    "source_excerpts": [
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Schatten/Holder.lean",
+        "sha256": "1b433f22a6cbdc08a29c1c28c39cc6bc57e504362c245e14396e96c4e45ec972",
+        "bytes": 7735,
+        "excerpts": [
+          {
+            "first_line": 24,
+            "last_line": 31,
+            "text": "@[expose] public section\n\nvariable {d : Type*} [Fintype d] [DecidableEq d]\nnoncomputable section\n\nnoncomputable def schattenNorm (A : Matrix d d ℂ) (p : ℝ) : ℝ :=\n  RCLike.re ((Matrix.isHermitian_mul_conjTranspose_self A.conjTranspose).cfc (· ^ (p/2))).trace ^ (1/p)\n"
+          },
+          {
+            "first_line": 56,
+            "last_line": 57,
+            "text": "lemma schattenNorm_rpow_eq_sum_singularValues (A : Matrix d d ℂ) {p : ℝ} (hp : 0 < p) :\n    schattenNorm A p ^ p = ∑ i : d, singularValues A i ^ p := by"
+          },
+          {
+            "first_line": 85,
+            "last_line": 88,
+            "text": "lemma schattenNorm_mul_le (A B : Matrix d d ℂ) {r p q : ℝ}\n    (hr : 0 < r) (hp : 0 < p) (hq : 0 < q) (hpqr : 1 / r = 1 / p + 1 / q) :\n    schattenNorm (A * B) r ≤ schattenNorm A p * schattenNorm B q := by\n  -- It suffices to show the inequality for r-th powers, since x ↦ x^{1/r} is monotone."
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Hiai/ReverseTraceYoung.lean",
+        "sha256": "d941026ae4967c2ab9b147e3f8c55509ce544e28cd3e98be79b8633780859efd",
+        "bytes": 6837,
+        "excerpts": [
+          {
+            "first_line": 33,
+            "last_line": 40,
+            "text": "\nprivate lemma holder_trace {M W : Matrix d d ℂ} (hM : M.PosDef) (hW : W.PosDef)\n    {a : ℝ} (ha : 1 < a) :\n    tracePower (1 / a) M ≤\n      (Matrix.trace (M * (W ^ (1 - a)))).re ^ (1 / a) *\n        (Matrix.trace W).re ^ ((a - 1) / a) ∧\n      0 ≤ (Matrix.trace (M * (W ^ (1 - a)))).re ∧ 0 ≤ (Matrix.trace W).re := by\n  have ha0 : 0 < a := by linarith"
+          },
+          {
+            "first_line": 92,
+            "last_line": 95,
+            "text": "  have hh := schattenNorm_mul_le U V hr (by norm_num : 0 < (2 : ℝ)) hq\n    (by dsimp [r, q]; field_simp; ring : 1 / r = 1 / 2 + 1 / q)\n  have hh' := Real.rpow_le_rpow (schattenNorm_nonneg (U * V) _) hh hr.le\n  rw [hnormH, Real.mul_rpow (schattenNorm_nonneg U _) (schattenNorm_nonneg V _)] at hh'"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/NormCompression/UpperBranchReduction.lean",
+        "sha256": "c96c76849e08cc5b2fbb232fc40d6baac2a9457b7770285260d595b07000ba65",
+        "bytes": 52241,
+        "excerpts": [
+          {
+            "first_line": 83,
+            "last_line": 101,
+            "text": "/-- The sum of powers of the eigenvalues of a Hermitian matrix. -/\ndef eigenPow {n : Type*} [Fintype n] [DecidableEq n]\n    (q : ℝ) (A : Matrix n n ℂ) : ℝ :=\n  if hA : A.IsHermitian then ∑ i : n, (hA.eigenvalues i) ^ q else 0\nsection LinearMap\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n  [FiniteDimensional ℂ E]\n/-- A spectral expansion of the quadratic expectation. -/\nlemma expectation_eq_eigenvalue_sum {T : E →ₗ[ℂ] E} (hT : T.IsSymmetric)\n    {n : ℕ} (hn : Module.finrank ℂ E = n) (x : E) :\n    (⟪x, T x⟫_ℂ).re =\n      ∑ j : Fin n, ‖⟪hT.eigenvectorBasis hn j, x⟫_ℂ‖ ^ 2 * hT.eigenvalues hn j := by\n  let b := hT.eigenvectorBasis hn\n  have hexp : T x = ∑ j : Fin n,\n      (⟪b j, x⟫_ℂ * (hT.eigenvalues hn j : ℂ)) • b j := by\n    conv_lhs => rw [← b.sum_repr' x]\n    simp only [map_sum, map_smul, b, hT.apply_eigenvectorBasis, smul_smul]\n    rfl\n  rw [hexp, inner_sum, Complex.re_sum]"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/NormCompression/SchattenContinuity.lean",
+        "sha256": "bb12b69f543286216a26e6f4d0b618cb0c9eba8d03f08e10b90eec52029c2628",
+        "bytes": 1954,
+        "excerpts": [
+          {
+            "first_line": 14,
+            "last_line": 24,
+            "text": "namespace D5.S3.Quantum.NormCompression.SchattenContinuity\nopen scoped BigOperators Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator\nopen D5.S3.Quantum.NormCompression.UpperBranchReduction\n\ntheorem schattenPow_trace {n : ℕ} {p : ℝ} (hp : 0 < p) (A : Matrix (Fin n) (Fin n) ℂ) :\n    schattenPow p A = (cfc (fun x : ℝ => x ^ (p / 2)) (Aᴴ * A)).trace.re := by\n  rw [schattenPow_eq_columnGram p hp A, D5.S3.Resource.LogDet.PathSpectralClassical.trace_cfc_eq_sum _ (Matrix.isHermitian_conjTranspose_mul_self A)]\n\ntheorem continuous_schattenPow {n : ℕ} {p : ℝ} (hp : 0 < p) :\n    Continuous (schattenPow p : Matrix (Fin n) (Fin n) ℂ → ℝ) := by\n  have hfun : Continuous (fun x : ℝ => x ^ (p / 2)) :="
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/NormCompression/FinitePowerTrace.lean",
+        "sha256": "2194452151bad0049876bf03e7214ab0d54e1112befebef5a30b0ee80c72d5dc",
+        "bytes": 6288,
+        "excerpts": [
+          {
+            "first_line": 92,
+            "last_line": 104,
+            "text": "/-- Continuity of the actual trace power on the entire matrix space, hence the full cone. -/\ntheorem continuous_Fq {q : ℝ} (hq : 0 < q) :\n    Continuous (Fq q : Matrix (Fin 2) m ℝ → ℝ) := by\n  have hgram : Continuous (fun W : Matrix (Fin 2) m ℝ =>\n      Aq q W * (Aq q W)ᴴ) :=\n    (continuous_Aq hq).matrix_mul (continuous_Aq hq).matrix_conjTranspose\n  have hcont :=\n    (D5.S3.Quantum.NormCompression.SchattenContinuity.continuous_schattenPow\n      (n := 2) hq).comp hgram\n  convert hcont using 1\n  funext W\n  exact Fq_eq_schattenPow_rowGram hq W\n"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Divergence/TraceEntropyCalculus.lean",
+        "sha256": "10d59023a9697676a560f4df506b87daf6874c2c606992f0cf815478cbe6dff5",
+        "bytes": 9246,
+        "excerpts": [
+          {
+            "first_line": 29,
+            "last_line": 35,
+            "text": "namespace D5.S3.Quantum.Divergence.TraceEntropyCalculus\n\nvariable {i : Type*} [Fintype i] [DecidableEq i]\n\nprivate lemma eventually_posDef {X : ℝ → Matrix i i ℂ} {t₀ : ℝ}\n    (hX : ContinuousAt X t₀) (hH : ∀ᶠ t in 𝓝 t₀, (X t).IsHermitian)\n    (h₀ : (X t₀).PosDef) : ∀ᶠ t in 𝓝 t₀, (X t).PosDef := by"
+          },
+          {
+            "first_line": 65,
+            "last_line": 74,
+            "text": "private lemma klein_remainder_bounds (A B : Matrix i i ℂ)\n    (hA : A.PosDef) (hB : B.PosDef) (M : ℝ) (hM : 0 < M)\n    (hAM : A ≤ (M : ℂ) • 1) (hBM : B ≤ (M : ℂ) • 1) :\n    0 ≤ (B * cfc Real.log B).trace.re - (A * cfc Real.log A).trace.re -\n        ((B - A) * (cfc Real.log A + 1)).trace.re ∧\n    (B * cfc Real.log B).trace.re - (A * cfc Real.log A).trace.re -\n        ((B - A) * (cfc Real.log A + 1)).trace.re ≤\n      ((B - A) * (cfc Real.log B - cfc Real.log A)).trace.re := by\n  have supportA : ∀ v, A *ᵥ v = 0 → B *ᵥ v = 0 := by\n    intro v hv"
+          },
+          {
+            "first_line": 94,
+            "last_line": 101,
+            "text": "/-- The real chain rule for trace entropy, with no trace or commutation restriction.\nThe derivative and all continuity statements use the L2 operator norm. -/\ntheorem hasDerivAt_trace_mul_log (X : ℝ → Matrix i i ℂ) (V : Matrix i i ℂ) (t₀ : ℝ)\n    (hX : HasDerivAt X V t₀) (hH : ∀ᶠ t in 𝓝 t₀, (X t).IsHermitian)\n    (h₀ : (X t₀).PosDef) :\n    HasDerivAt (fun t => (X t * cfc Real.log (X t)).trace.re)\n      (V * (cfc Real.log (X t₀) + 1)).trace.re t₀ := by\n  let A := X t₀"
+          },
+          {
+            "first_line": 106,
+            "last_line": 109,
+            "text": "      T ((X t - A) * (cfc Real.log A + 1))\n  let Q : ℝ → Matrix i i ℂ := fun t => (t - t₀)⁻¹ • (X t - A)\n  have hpd := eventually_posDef hX.continuousAt hH h₀\n  have hlog : Tendsto (fun t => cfc Real.log (X t)) (𝓝 t₀)"
+          },
+          {
+            "first_line": 141,
+            "last_line": 145,
+            "text": "      rw [← hcast]\n      exact (CStarAlgebra.norm_le_iff_le_algebraMap (X t) (by positivity)\n        ht.posSemidef.nonneg).mp hnorm.le\n    exact klein_remainder_bounds A (X t) h₀ ht (‖A‖ + 1) (by positivity) hAM hBM\n  have hR : Tendsto (fun t => (t - t₀)⁻¹ * R t) (𝓝[≠] t₀) (𝓝 0) := by"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Divergence/UmegakiBKMPath.lean",
+        "sha256": "2fa771f1d9d5d2b094f6f9551e437331fdef38c14a8031d780590134de380d2e",
+        "bytes": 13309,
+        "excerpts": [
+          {
+            "first_line": 102,
+            "last_line": 117,
+            "text": "theorem relativeEntropy_eq_integral_bkm {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ)\n    (hA : A.PosDef) (hB : B.PosDef) :\n    (A * (CFC.log A - CFC.log B)).trace.re - (A - B).trace.re =\n      ∫ t in (0 : ℝ)..1, (1 - t) *\n        ((A - B) * logDeriv (B + t • (A - B)) (A - B)).trace.re := by\n  let H := A - B\n  let Z : ℝ → Matrix (Fin n) (Fin n) ℂ := fun t => B + t • H\n  let T : Matrix (Fin n) (Fin n) ℂ →L[ℝ] ℝ :=\n    Complex.reCLM.comp (Matrix.traceLinearMap (Fin n) ℝ ℂ).toContinuousLinearMap\n  let L : Matrix (Fin n) (Fin n) ℂ →L[ℝ] ℝ :=\n    T.comp (mulLeftLinearMap (Fin n) ℝ H).toContinuousLinearMap\n  let F : ℝ → ℝ := fun t => (Z t * CFC.log (Z t)).trace.re\n  let G : ℝ → ℝ := fun t => (H * (CFC.log (Z t) + 1)).trace.re\n  let Q : ℝ → ℝ := fun t => (H * logDeriv (Z t) H).trace.re\n  obtain ⟨c, hc, hcA, hcB⟩ := common_floor A B hA hB\n  have hZeq (t : ℝ) : Z t = t • A + (1 - t) • B := by dsimp [Z, H]; module"
+          },
+          {
+            "first_line": 135,
+            "last_line": 141,
+            "text": "  have hFd (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) : HasDerivAt F (G t) t := by\n    have hd : HasDerivAt Z H t := by\n      simpa [Z] using ((hasDerivAt_id t).smul_const H).const_add B\n    exact hasDerivAt_trace_mul_log Z H t hd\n      (Eventually.of_forall fun u => hB.isHermitian.add\n        ((hA.isHermitian.sub hB.isHermitian).smul (isSelfAdjoint_iff.mpr (by simp))))\n      (hp t ⟨ht.1.le, ht.2.le⟩)"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Dynamics/AmplifiedPauliEntropyFlow.lean",
+        "sha256": "371eafdb4a84e779a1b43b9f81fec8008a52faa494d9d97946d5e198a42ffd12",
+        "bytes": 29357,
+        "excerpts": [
+          {
+            "first_line": 366,
+            "last_line": 380,
+            "text": "private lemma relativeEntropyCurve_derivative (a b : Fin 3 → ℝ)\n    (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1) (hab : a ⬝ᵥ b = 0)\n    {X : Matrix (Fin 2 × R) (Fin 2 × R) ℂ} (hX : X.PosSemidef)\n    (hR : (partialTraceLeft X).PosDef) (t : ℝ) (ht : 0 < t) :\n    HasDerivAt (relativeEntropyCurve a b X)\n      (-(generator a b (flow a b X t) *\n        (cfc Real.log (flow a b X t) - cfc Real.log (equilibrium X))).trace.re) t ∧\n    HasDerivAt (relativeEntropyCurve a b X)\n      (-(generator a b (flow a b X t) * cfc Real.log (flow a b X t)).trace.re) t := by\n  have hflow := hasDerivAt_flow a b ha hb hab X t\n  have hherm : ∀ᶠ u in 𝓝 t, (flow a b X u).IsHermitian := by\n    filter_upwards [eventually_ge_nhds ht] with u hu\n    exact (flow_posSemidef a b hX u hu).isHermitian\n  have hent := hasDerivAt_trace_mul_log (flow a b X)\n    (-generator a b (flow a b X t)) t hflow hherm (flow_posDef a b hX hR t ht)"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/NormCompression/FinitePowerSpectral.lean",
+        "sha256": "9ad35cdbf5f832236d9ea234e5037e3fd0afb5f65e2f48f35326a2ab0a4af7da",
+        "bytes": 27081,
+        "excerpts": [
+          {
+            "first_line": 240,
+            "last_line": 257,
+            "text": "private def sym2 (a b c : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![a, b; b, c]\n\nprivate def spectralTrace (q a b c : ℝ) : ℝ :=\n  ((a + c + Real.sqrt ((a - c) ^ 2 + 4 * b ^ 2)) / 2) ^ q +\n    ((a + c - Real.sqrt ((a - c) ^ 2 + 4 * b ^ 2)) / 2) ^ q\n\nprivate theorem spectralTrace_hasDerivAt {q : ℝ} {a b c : ℝ → ℝ}\n    {da db dc t : ℝ} (ha : HasDerivAt a da t) (hb : HasDerivAt b db t)\n    (hc : HasDerivAt c dc t)\n    (hdisc : 0 < (a t - c t) ^ 2 + 4 * b t ^ 2)\n    (hlo : 0 < (a t + c t - Real.sqrt ((a t - c t) ^ 2 + 4 * b t ^ 2)) / 2) :\n    let δ := Real.sqrt ((a t - c t) ^ 2 + 4 * b t ^ 2)\n    let dδ := (2 * (a t - c t) * (da - dc) + 8 * b t * db) / (2 * δ)\n    HasDerivAt (fun t : ℝ => spectralTrace q (a t) (b t) (c t))\n      (((da + dc + dδ) / 2) * q * ((a t + c t + δ) / 2) ^ (q - 1) +\n        ((da + dc - dδ) / 2) * q * ((a t + c t - δ) / 2) ^ (q - 1)) t := by\n  dsimp only\n  have hd : HasDerivAt (fun t : ℝ => (a t - c t) ^ 2 + 4 * b t ^ 2)"
+          },
+          {
+            "first_line": 482,
+            "last_line": 504,
+            "text": "private theorem Fq_affine_hasDerivAt {q t : ℝ} (hq : 0 < q)\n    (W V : Matrix (Fin 2) m ℝ) (hW : ∀ b j, 0 < (W + t • V) b j)\n    (hdisc : 0 < (gramDiagonal q (W + t • V) 0 - gramDiagonal q (W + t • V) 1) ^ 2 +\n      4 * gramOffDiagonal q (W + t • V) ^ 2)\n    (hlo : 0 < (gramDiagonal q (W + t • V) 0 + gramDiagonal q (W + t • V) 1 -\n      Real.sqrt ((gramDiagonal q (W + t • V) 0 - gramDiagonal q (W + t • V) 1) ^ 2 +\n        4 * gramOffDiagonal q (W + t • V) ^ 2)) / 2) :\n    let a := gramDiagonal q (W + t • V) 0\n    let b := gramOffDiagonal q (W + t • V)\n    let c := gramDiagonal q (W + t • V) 1\n    let da := gramDiagonalVelocity q (W + t • V) V 0\n    let db := gramOffDiagonalVelocity q (W + t • V) V\n    let dc := gramDiagonalVelocity q (W + t • V) V 1\n    let δ := Real.sqrt ((a - c) ^ 2 + 4 * b ^ 2)\n    let dδ := (2 * (a - c) * (da - dc) + 8 * b * db) / (2 * δ)\n    HasDerivAt (fun u : ℝ => Fq q (W + u • V))\n      (((da + dc + dδ) / 2) * q * ((a + c + δ) / 2) ^ (q - 1) +\n        ((da + dc - dδ) / 2) * q * ((a + c - δ) / 2) ^ (q - 1)) t := by\n  have hpos : ∀ᶠ u : ℝ in nhds t, ∀ b j, 0 < (W + u • V) b j := by\n    apply Filter.eventually_all.mpr\n    intro b\n    apply Filter.eventually_all.mpr\n    intro j"
+          },
+          {
+            "first_line": 510,
+            "last_line": 514,
+            "text": "    filter_upwards [hpos] with u hu\n    exact Fq_eq_two_eigenvalue_formula hq _ (fun b j => (hu b j).le)\n  exact (spectralTrace_hasDerivAt (gramDiagonal_hasDerivAt W V hW 0)\n    (gramOffDiagonal_hasDerivAt W V hW) (gramDiagonal_hasDerivAt W V hW 1)\n    hdisc hlo).congr_of_eventuallyEq heq"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/NormCompression/FinitePowerConcavity.lean",
+        "sha256": "33e007efe2c577b7e2c8dcd01b43c50c2ff455bae65e4ea4f79f52bde87be11a",
+        "bytes": 30885,
+        "excerpts": [
+          {
+            "first_line": 456,
+            "last_line": 460,
+            "text": "private theorem Fq_affine_concave {q : ℝ} (hq1 : 1 < q) (hq2 : q < 2)\n    (W V : Matrix (Fin 2) m ℝ)\n    (hpos : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ b j, 0 < (W + t • V) b j)\n    (hoverlap : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 < gramOffDiagonal q (W + t • V))\n    (hR : ∀ t ∈ Set.Icc (0 : ℝ) 1,"
+          },
+          {
+            "first_line": 474,
+            "last_line": 480,
+            "text": "    rw [← rowGram_sym2 hq _ (fun b j => (hpos t ht b j).le)]\n    exact hR t ht\n  refine concaveOn_of_deriv2_nonpos (convex_Icc 0 1) hcont.continuousOn ?_ ?_ ?_\n  · intro t ht\n    have hc := hchart t (interior_subset ht)\n    exact (Fq_affine_hasDerivAt hq W V (hpos t (interior_subset ht)) hc.1 hc.2).differentiableAt.differentiableWithinAt\n  · intro t ht"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Divergence/SupportAwareRelativeEntropy.lean",
+        "sha256": "a234aed2990c15762809ce00629278df3b11595f5ea149075f510ef59518f80b",
+        "bytes": 5307,
+        "excerpts": [
+          {
+            "first_line": 27,
+            "last_line": 31,
+            "text": "namespace D5.S3.Quantum.Divergence.SupportAwareRelativeEntropy\n\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\nopen D5.S3.Quantum.Foundation.FiniteStateChannel\n"
+          },
+          {
+            "first_line": 61,
+            "last_line": 79,
+            "text": "/-- The finite scalar trace-log branch. It is mathematically appropriate only\nwhen the first state is supported inside the second. -/\nnoncomputable def finiteTraceLogRelativeEntropy\n    {n : Type*} [Fintype n] [DecidableEq n]\n    (rho sigma : DensityState n) : ℝ :=\n  (Matrix.trace\n    (rho.1 * (CFC.log rho.1 - CFC.log sigma.1))).re\n\nopen scoped Classical in\n/-- Support-aware extended quantum relative entropy. The unsupported branch is\n`top`; the supported branch retains the finite trace-log expression. -/\nnoncomputable def extendedQuantumRelativeEntropy\n    {n : Type*} [Fintype n] [DecidableEq n]\n    (rho sigma : DensityState n) : WithTop ℝ :=\n  if SupportContained rho sigma then\n    (finiteTraceLogRelativeEntropy rho sigma : WithTop ℝ)\n  else\n    ⊤\n"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Divergence/CanonicalRelativeModularModel.lean",
+        "sha256": "132fc1027fada31465b7272e3c92e2a746824584b501c1313ee2128f98f7f441",
+        "bytes": 77972,
+        "excerpts": [
+          {
+            "first_line": 118,
+            "last_line": 128,
+            "text": "#print axioms actual_kraus_representation\n\n/-- The actual Kraus family and density spectral witnesses used by the supported DPI proof. -/\nstructure SupportedRelativeModularData (Φ : QuantumChannel a b) (ρ σ : DensityState a) where\n  kraus : Fin (Fintype.card b) × Fin (Fintype.card a) → Matrix b a ℂ\n  hR : (CStarMatrix.ofMatrix.symm ρ.1).PosSemidef\n  hS : (CStarMatrix.ofMatrix.symm σ.1).PosSemidef\n  hT : (CStarMatrix.ofMatrix.symm (Φ.mapState ρ).1).PosSemidef\n  hQ : (CStarMatrix.ofMatrix.symm (Φ.mapState σ).1).PosSemidef\n\nnamespace SupportedRelativeModularData"
+          },
+          {
+            "first_line": 178,
+            "last_line": 191,
+            "text": "structure SupportedRelativeModularModel (Φ : QuantumChannel a b) (ρ σ : DensityState a) where\n  data : SupportedRelativeModularData Φ ρ σ\n  kraus_eq : data.kraus = (actual_kraus_representation Φ).kraus\n  inputSupport : SupportContained ρ σ\n  hkraus : (∑ c, (data.kraus c)ᴴ * data.kraus c) = 1\n  haction : ∀ X : Matrix a a ℂ,\n    CStarMatrix.ofMatrix.symm (Φ.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) =\n      ∑ c, data.kraus c * X * (data.kraus c)ᴴ\n  outputSupport : SupportContained (Φ.mapState ρ) (Φ.mapState σ)\n  adjointStar : ∀ Y : Matrix b b ℂ, data.Ψ Yᴴ = (data.Ψ Y)ᴴ\n  schwarzRight : ∀ Y : Matrix b b ℂ, (data.Ψ Y)ᴴ * data.Ψ Y ≤ data.Ψ (Yᴴ * Y)\n  schwarzLeft : ∀ Y : Matrix b b ℂ, data.Ψ Y * (data.Ψ Y)ᴴ ≤ data.Ψ (Y * Yᴴ)\n  tracePair : ∀ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n    Matrix.trace (X * data.Ψ Y) ="
+          },
+          {
+            "first_line": 834,
+            "last_line": 837,
+            "text": "  have canonicalTraceR : finiteTraceLogRelativeEntropy ρ σ = -(star ξ ⬝ᵥ (cfc Real.log A *ᵥ ξ)).re := by\n    unfold finiteTraceLogRelativeEntropy; rw [← hlogR, ← hlogS]; exact traceR\n  have canonicalTraceT : finiteTraceLogRelativeEntropy (Φ.mapState ρ) (Φ.mapState σ) = -(star η ⬝ᵥ (cfc Real.log B *ᵥ η)).re := by\n    unfold finiteTraceLogRelativeEntropy; rw [← hlogT, ← hlogQ]; exact traceT"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Information/QubitEntropyContraction.lean",
+        "sha256": "87e84e6e2bd2d2bf9a79f0cdd0ea9dc39f1410e58395cc1e2ee25b83cffeb5e3",
+        "bytes": 7382,
+        "excerpts": [
+          {
+            "first_line": 144,
+            "last_line": 154,
+            "text": "theorem qubit_holevo_contraction {x z t : ℝ} (hdisk : x ^ 2 + z ^ 2 ≤ 1)\n    (ht : t ∈ Icc (0 : ℝ) 1) :\n    let hscaled : x ^ 2 + (t * z) ^ 2 ≤ 1 := by\n      nlinarith [mul_nonneg (show 0 ≤ 1 - t ^ 2 by nlinarith [ht.1, ht.2]) (sq_nonneg z)]\n    0 ≤ QubitNormalFormState.qubitHolevo x (t * z) hscaled ∧\n      QubitNormalFormState.qubitHolevo x (t * z) hscaled ≤\n        t ^ 2 * QubitNormalFormState.qubitHolevo x z hdisk := by\n  dsimp only\n  simp only [QubitNormalFormState.qubitHolevo, QubitNormalFormState.qubit_state_entropy,\n    neg_sq, zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero, mul_pow]\n  have h := radial_contraction hdisk ht"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean",
+        "sha256": "b22e8811575caa18f8ccac955bf8c2434b830128df0d0f48a15a9c70135b5ab5",
+        "bytes": 36261,
+        "excerpts": [
+          {
+            "first_line": 390,
+            "last_line": 397,
+            "text": "variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]\n  [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]\n  [NonnegSpectrumClass ℝ A]\n\n/- ## `rpow` -/\n\n/-- Real powers of operators, based on the unital continuous functional calculus. -/\nnoncomputable def rpow (a : A) (y : ℝ) : A := cfc (fun x : ℝ≥0 => x ^ y) a"
+          },
+          {
+            "first_line": 414,
+            "last_line": 417,
+            "text": "lemma rpow_eq_cfc_real [IsSemitopologicalRing A] [T2Space A] {a : A} {y : ℝ}\n    (ha : 0 ≤ a := by cfc_tac) : a ^ y = cfc (fun x : ℝ => x ^ y) a := by\n  rw [CFC.rpow_def, cfc_nnreal_eq_real ..]\n  congr! 1 with x hx"
+          },
+          {
+            "first_line": 454,
+            "last_line": 466,
+            "text": "lemma rpow_add {a : A} {x y : ℝ} (ha : IsUnit a) :\n    a ^ (x + y) = a ^ x * a ^ y := by\n  have ha' : 0 ∉ spectrum ℝ≥0 a := spectrum.zero_notMem _ ha\n  simp only [rpow_def]\n  rw [← cfc_mul _ _ a]\n  congr! 1 with z hz\n  have : z ≠ 0 := by aesop\n  simp [NNReal.rpow_add this _ _]\n\nlemma rpow_rpow [IsSemitopologicalRing A] [T2Space A]\n    (a : A) (x y : ℝ) (hx : x ≠ 0) (ha : IsStrictlyPositive a := by cfc_tac) :\n    (a ^ x) ^ y = a ^ (x * y) := by\n  have ha₁' : 0 ∉ spectrum ℝ≥0 a := spectrum.zero_notMem _ ha.isUnit"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/ExpLog/Basic.lean",
+        "sha256": "400db7aba29242bd0e8d19c6d1b1eff8bf3fa321815e281e2e39a530c3c03e91",
+        "bytes": 7281,
+        "excerpts": [
+          {
+            "first_line": 118,
+            "last_line": 120,
+            "text": "/-- The real logarithm, defined via the continuous functional calculus. This can be used on\nmatrices, operators on a Hilbert space, elements of a C⋆-algebra, etc. -/\nnoncomputable def log (a : A) : A := cfc Real.log a"
+          },
+          {
+            "first_line": 178,
+            "last_line": 183,
+            "text": "lemma continuousOn_log {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]\n    [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [ContinuousStar A] [CompleteSpace A] :\n    ContinuousOn log {a : A | IsSelfAdjoint a ∧ IsUnit a} :=\n  continuousOn_id.cfc_of_mem_nhdsSet _ (s := {0}ᶜ) <| by\n    simpa using fun _ _ ↦ spectrum.zero_notMem ℝ\n"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/lpSpace.lean",
+        "sha256": "70712a782c5a810dcce9afef8581ca4f45a91cddb58639ea1cb0874fac213b4a",
+        "bytes": 1227,
+        "excerpts": [
+          {
+            "first_line": 11,
+            "last_line": 14,
+            "text": "/-! # `lp ∞ A` as a C⋆-algebra\n\nWe place these here because, for reasons related to the import hierarchy, they should not be placed\nin earlier files."
+          },
+          {
+            "first_line": 22,
+            "last_line": 29,
+            "text": "variable {I : Type*} {A : I → Type*}\n\ninstance [∀ i, NonUnitalCStarAlgebra (A i)] : NonUnitalCStarAlgebra (lp A ∞) where\n\ninstance [∀ i, NonUnitalCommCStarAlgebra (A i)] : NonUnitalCommCStarAlgebra (lp A ∞) where\n\n-- it's slightly weird that we need the `Nontrivial` instance here\n-- it's because we have no way to say that `‖(1 : A i)‖` is uniformly bounded as a type class"
+          }
+        ],
+        "verification": "source-read only; no Lean invocation"
+      }
+    ]
+  },
+  "scope_limits": [
+    "Single CLI worker, repo-prior-exposed; no model-diversity claim",
+    "Only supplied answer.txt and terminal-evidence.json were read from the Pro stage; no Pro call, stream or log was opened",
+    "No live Choi/Markov implementation or peer-review artifact was deliberately opened; recovery paths were excluded from source searches",
+    "Negative supplier statements concern only the named finite-matrix/semigroup/functional-calculus scopes; no whole-repository absence or novelty claim",
+    "Wirth and other adjacent papers were not retrieved or used as suppliers",
+    "No independent full analytic proof audit, Lean build, or Lean acceptance"
+  ],
+  "cleanup": {
+    "completed": true,
+    "regenerable_files_retired": 42,
+    "retained": "Only minimal substantive source/supplier excerpts, retrieval hashes and evidence boundaries in this JSON; pre-existing brief.txt, flight.json and manifest.json left intact. No worktree or build created.",
+    "scope": "Only files created by this checker in the assigned research directory were removed."
+  }
+}

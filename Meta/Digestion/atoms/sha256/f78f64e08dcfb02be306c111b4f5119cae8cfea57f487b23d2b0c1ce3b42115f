@@ -1,0 +1,44 @@
+**Corollary 7.2 (explicit four-root thickening).** For every independently chosen $\beta_w\in[1,2]$, $\beta_c\in[3,4]$, $s\in[2,4]$, every $h>0$, every complex $U\in U(4)$, and every
+
+$$
+0\le m\le\tfrac12,\qquad \tfrac{9999}{10000}\le y\le x\le1,
+$$
+
+the physical input $X=G^{-1}hU\operatorname{diag}(m,y,x,1)U^\ast G^{-1}$ satisfies
+
+$$
+\frac{\Delta_s(X)}{h^s}>
+\frac{2668129}{200000000}>\frac1{100},
+\qquad \alpha=A_s(\beta_c). \tag{7.2}
+$$
+
+This includes four distinct positive roots, ties, and the rank-three face $m=0$.
+
+Proof. Take $B=4$, $s_-=2$, $s_+=4$, $a=1/2$, and $\varepsilon=1/10000$. Then
+
+$$
+\alpha\ge\tfrac14,\quad ss'\le\tfrac{16}3,\quad d\le\tfrac1{2500},\quad
+x^{2s}\ge x^8\ge\tfrac{1249}{1250},\quad m^s\le\tfrac14.
+$$
+
+The anchor term in (5.2) is at least $(1873/2500)^2/32$. The loss in (6.2) is at most
+
+$$
+\frac1{2500}\left[\frac{16}3+\frac12\log(10000e)\right]<\frac{21}{5000}.
+$$
+
+The strict logarithm bound needs no decimal evaluation: the first seven exponential-series terms satisfy
+
+$$
+\sum_{k=0}^6\frac{(7/3)^k}{k!}=\frac{1071641}{104976}>10,
+$$
+
+so $\log10<7/3$, and the bracket above is strictly below $21/2$. Therefore
+
+$$
+\frac{(1873/2500)^2}{32}-\frac{21}{5000}
+=\frac{2668129}{200000000}>\frac1{100}.
+$$
+
+The spectrum $(1/2,9999/10000,19999/20000,1)$ gives an explicit four-distinct-positive-root member in every complex frame. $\square$
+

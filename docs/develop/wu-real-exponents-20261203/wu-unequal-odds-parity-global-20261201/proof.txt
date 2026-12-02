@@ -1,0 +1,504 @@
+Wu's cubic inequality at unequal two-CAR odds
+
+1. Results and normalization
+
+Let 1 <= r <= R < infinity, let t_1=R and t_2=r, and put
+a_t=1/(1+t^3), b_t=t^3 a_t, d_t=diag(a_t,b_t). In occupation order
+00,01,10,11 take D=d_r tensor d_R, G=D^(1/6), and M=GXG, where X is
+any complex Hermitian PSD matrix. Use ordinary trace and natural logs.
+The signed jumps are J_1=E_01-E_23 and J_2=E_02+E_13. Write
+K_J(X)={J*J,X}/2-J*XJ and L=sum_j(2a_(t_j) K_(J_j)+2b_(t_j) K_(J_j*)).
+Define T=Tr M^3 and the physical deficit
+
+  Delta_(r,R)(X)=(9/8)Tr(M^2 G L(X)G)
+     -alpha(R)[Tr(M^3 log M^3)-T log T-Tr(M^3 log D)],
+  alpha(R)=3(R^2-1)/[4(R^2+R+1)log R],   alpha(1)=1/2.          (1)
+
+Continuity sets 0 log 0=0. The cap is the colder actual inverse
+temperature 3 log R. In particular alpha(R) never changes when r
+varies at fixed R. These are Wu v1 (2.1), (2.4), (3.21)-(3.27),
+(3.54)-(3.55). A fermionic swap |ij> -> (-1)^(ij)|ji> exchanges
+the modes and their parameters.
+
+The following regions and reductions are proved here.
+
+* Separated full-matrix strip. Let R_0=exp(10^21). For every finite
+  B>R_0 there is an epsilon_B>0 such that (1) is nonnegative for
+  every complex PSD X whenever R_0<=R<=B and 1<=r<=exp(epsilon_B).
+  One can choose exp(epsilon_B)<2. The only equalities are X=cI,
+  c>=0. The strip has positive uniform width on each such cold band.
+  Section 5 also records the equal-odds continuation and its scope.
+
+* Explicit all-frame spectral region at arbitrary finite odds.
+  Normalize the ordered roots of M by their largest root h>0 and
+  write (u,y,x,1). Define p=u^3, f(v)=v log v and
+
+    I(p)=f(p)+f(3+p)-2f(1+p)-4 log 2,
+    d=(1-y^3)+(1-x^3).
+
+  For y>0 the deficit has the following exact sufficient bound
+
+    Delta_(r,R)(X)/h^3
+      >= alpha(R) I(p) - [9/2+alpha(R) log((3+p)/y^3)] d.       (2)
+
+  In particular, if 3/2 <= r <= 5/2, 12 <= R <= 20,
+  0 <= u <= 1/2, and 999/1000 <= y <= x <= 1, then
+  Delta_(r,R)(X)>h^3/40. This is an explicit independently varying
+  finite-detuning region for every complex eigenframe. It includes
+  rank three with three distinct levels, every opening of the zero
+  level through the stated slab, and faithful four-distinct-level
+  matrices. At r=2,R=16 it includes roots (1/2,999/1000,1999/2000,1),
+  whose normalized density has trace-norm distance greater
+  than 1/2 from the actual Gibbs density, in every eigenframe.
+  It also includes inputs that fail the earlier sufficient marginal
+  floor test on the entire box, as shown in Section 3.
+
+* Exact complex parity-orbit minimum at arbitrary finite r,R.
+  The even-basis maximization stays a 2 by 2 eigenvalue. Besides the
+  determinant phase one optimizes a rank-one odd projection.
+  The formula holds at ties and at zero roots. Section 2 gives the
+  exact formula and a sign certificate for a nonreal parity cut at
+  r=2,R=16 with condition number 256, using the colder-mode
+  compensation from the earlier fixed-marginal obstruction.
+
+* At any finite r,R the whole kernel opens in a strictly decreasing
+  direction for the trace-normalized deficit at every nonzero
+  singular input. An opening confined to part of the kernel can
+  instead have positive leading change. Section 4 gives both signs
+  and an explicit positive smallest-root floor for all hypothetical
+  nonpositive global minimizers. In any all-matrix temperature
+  region, the only singular equality is the physical zero matrix.
+
+For all calculations the maximal-root normalization divides Delta by
+h^3. Equivalently, for nonzero X the normalized density rho=M^3/T
+ranges over the entire density simplex and Delta/T is the normalized
+deficit. The directed spectral identity for roots x_i of M and
+U* M U=diag(x_i) is
+
+  E_t(J)=sum_(i,k) gamma_t(t x_i-x_k)^2(t x_i+x_k) w_(ik),
+  gamma_t=9/[4(1+t^3)],  w_(ik)=|(U* J U)_(ik)|^2.              (3)
+
+The column sums are n_i=(U*J*J U)_ii and the row sums are 1-n_i.
+To see (3), use G J G^(-1)=t^(-1/2)J and the adjoint relation.
+The traced loss contributes gamma_t(t^3 x_i^3+x_k^3) per cell.
+The two gains have coefficients -gamma_t t^2 x_i^2 x_k and
+-gamma_t t x_i x_k^2. This also derives (3) at repeated or zero levels
+and verifies target-source order.
+
+2. Exact unequal parity-orbit reduction
+
+For a fixed spectral diagonal Lambda and rank-two even projection P
+in spectral coordinates, choose orthonormal rows E and O in P and
+I-P respectively. Order the physical even rows as (00,11) and the odd
+rows as (01,10). Define E_j=E Lambda^j E*, O_j=O Lambda^j O*,
+C_j=O Lambda^j E*. Put p_i=x_i^3,
+
+  A_t=gamma_t t^2,   B_t=gamma_t t,
+  q_t=gamma_t(t^3-1)-3 alpha(R) log t,
+  F=[gamma_R R^3+gamma_r r^3+alpha(R)log(a_R a_r)] T
+       +alpha(R) sum_(p_i>0) p_i log(T/p_i).                    (4)
+
+The deficit equals F minus a reward with cells
+(A_t x_i^2 x_k+B_t x_i x_k^2+q_t p_k)w_(ik) for each jump.
+The pure terms follow from the row and column sums of (3).
+The entropy's orientation-dependent field is exactly the local
+3 log t times the corresponding n_i, giving q_t in (4).
+
+For a rank-one orthogonal Q on the reference odd plane use
+D_A=A_r I+(A_R-A_r)Q, and likewise D_B,D_q. Write
+D_A^op=(A_R+A_r)I-D_A and analogously D_B^op. Define
+
+  K(Q)=Tr E_1 Tr(D_A^op O_2)+Tr E_2 Tr(D_B^op O_1)
+                +Tr(D_q O_3)+(q_R+q_r)Tr E_3,
+  L(Q)=[Tr(D_B O_2)-Tr(D_A^op O_2)] E_1
+      +[Tr(D_A O_1)-Tr(D_B^op O_1)] E_2-(q_R+q_r)E_3,
+  H_B(Q)=adj(C_1)D_B C_2,
+  V(Q)=adj(D_A C_1) C_2+Tr(H_B(Q))I-H_B(Q).
+
+The claimed minimum over all physical complex orientations at P is
+
+  F - max_(Q rank-one projection, |z|=1)
+      [K(Q)+lambda_max(L(Q)+z V(Q)+conj(z)V(Q)*)].             (5)
+
+For the derivation, let f,g be the physical even rows and h,k the
+physical odd rows (the symbol h in this paragraph is a row). In
+these row coordinates, the signed complex jump entries are
+conj(f_i)h_l-conj(k_i)g_l and conj(f_i)k_l+conj(h_i)g_l. For the
+noninterference terms, the weight on odd rows for a target f and
+source odd row is diag(A_R,A_r) in the A part, and diag(B_R,B_r)
+in the B part. For a target odd row and source g the odd weights
+switch places. The A part therefore uses (E_2)_ff times the
+weighted O_1 trace, and (E_1)_gg times the switched O_2 trace.
+The B part uses (E_1)_ff times the weighted O_2 trace, and (E_2)_gg
+times the switched O_1 trace. The q part is
+q_R(O_3)_hh+q_r(O_3)_kk+(q_R+q_r)(E_3)_gg. Replacing the gg
+entries by trace minus ff gives K and L.
+
+For the interference in the A part one takes twice the real part of
+the determinant with columns C_2[:,0] and diag(A_R,A_r) C_1[:,1].
+Its two terms are A_r(C_2)_00(C_1)_11 and -A_R(C_2)_10(C_1)_01.
+The B determinant uses first column C_1[:,0] and second column
+diag(B_R,B_r) C_2[:,1]. Change the even and odd row bases by
+unitaries W,S, respectively, so C_j becomes S C_j W*. Then
+Q=S*e_0 e_0* S and z=det(S)det(W*) factor out of both determinants.
+In the resulting conjugated even matrices the first determinant is
+the 00 entry of W adj(D_A C_1) C_2 W*. The second is the 11 entry
+of W H_B W*. This uses the algebraic 2 by 2 adjugate and its
+multiplication law, valid also at singular C_1. Replacing the 11
+entry by trace minus 00 gives interference 2 Re(z w*V(Q)w),
+where w=W*e_0. The odd projector, unit vector w, and phase z
+are independent. After fixing Q, multiplying S on the left by a
+diagonal unitary adjusts its determinant without changing Q.
+Every unit w is obtainable. Rayleigh maximization now proves (5)
+with physical attainment, also when the eigenvalue is multiple.
+
+At equal odds, the Q dependence drops out. Formula (5) reduces to
+the earlier parity minimum with H=adj(C_1) C_2,
+V=B_R Tr(H)I+(A_R-B_R)H. The same trace and quartic determinant
+test for the circle applies at every fixed Q in the unequal case.
+In addition K,L,V are affine in Q since the 2 by 2 adjugate is
+linear. At fixed w,z one can equivalently maximize the resulting
+affine function over Q by a second 2 by 2 largest eigenvalue.
+This retains the shared w,z,Q and the two actual directed jump
+rates. The equal-odds replay gives a negative independent-orientation
+bound and a strictly positive joint margin, and its determinant
+phase alone can miss the optimizer.
+
+Separated finite witness. Fix r=2,R=16 with spectral labels
+(1/256,1/2,1/128,1). For the coordinate cut P_0 onto labels 0,3,
+C_1=C_2=0, and E_j,O_j are diagonal. Hence the reward in (5)
+is bilinear in Q_00 and |w_0|^2 on [0,1]^2. Its maximum occurs at
+one of the four corners. Each corner is the occupation assignment
+obtained by allowing the even and odd swaps independently. Exact
+logarithm enclosures in replay.py give Delta>46/100000 for all four.
+
+A complex cut follows by taking P=V*P_0 V, where V is a complex
+rational Givens rotation on columns 0,2 with half-angle tangent
+1/10^7 and imaginary off-diagonals. Its distance ||V-I|| is at most
+2/10^7. Every orientation for P is U_0 V for an orientation U_0
+of P_0. For a jump with Hilbert-Schmidt norm sqrt(2), writing J'
+for U_0* J U_0 and using V*J'V-J' gives
+
+  sum_(i,k) ||(V*J'V)_(ik)|^2-|(J')_(ik)|^2|
+    <= 2 sqrt(2) ||V*J'V-J'||_HS <= 8 ||V-I||.
+
+In the representation with energy plus alpha times the Gibbs
+occupation field, each cell coefficient is in [0,9/2]. Indeed
+the directed energy coefficient in (3) is at most 9/4 by
+(a-b)^2(a+b)<=max(a,b)^3, and 3 alpha(R) log t<=9/4.
+The spectral entropy and scalar Gibbs field stay fixed. Thus
+both jumps together change the deficit by at most 72||V-I||.
+The entire nonreal orbit has Delta>44/100000. The margin gives
+an open neighborhood in both odds, the four roots, and the cut,
+by continuity and compactness of the orientation parameters.
+Any ordering convention for the spectral labels gives the same
+result after the corresponding permutation of the cut.
+
+At P_0 put a=a_16, p_i=x_i^3 and
+m=(aT-p_0-p_2)/(p_3-p_0). Use the even plane rotation with diagonal
+sqrt(1-m) and off-diagonal i sqrt(m). The cold marginal of rho is
+exactly d_16 since the moved mass is m(p_3-p_0)=aT-p_0-p_2.
+For unnormalized M the additional occupation entropy over the
+unrotated assignment is m(p_3-p_0) log(D_33/D_00).
+Each jump energy is the (1-m),m mixture of the unrotated
+and even-swapped assignment energies by the coordinate-cut formula.
+The replay checks, in the same h=1 normalization,
+
+  E_r < alpha(R) H_D(M) < E_r+E_R.
+
+Here H_D(M)/T is also the exact conditional entropy against
+d_r tensor the cold marginal. The first strict sign persists at the
+above nonreal cut even after including the cold marginal entropy.
+For the latter claim take the frame U=F_0 V with F_0 the displayed
+even rotation. Its density changes in trace norm by at most
+2||V-I||. Its cold marginal stays within this distance of d_16
+and has smallest eigenvalue at least a_16/2. On the segment of
+these marginals, the derivative of relative entropy to d_16
+has operator norm at most 2 log(2/a_16)+1<25. The normalized
+conditional entropy is H_D(M)/T minus the cold marginal relative
+entropy. The change in E_r-alpha H_D(M) is at most 72||V-I||
+by the same cell argument with either sign on E_r. The correction
+to that comparison from the cold marginal is at most
+alpha T 25 (2||V-I||) <=100||V-I||.
+The replay bounds the original shortfall from below by 1/10000,
+which exceeds 172(2/10^7). Thus the certified cut neighborhood
+reaches the separated fixed-marginal compensation gap, including
+a genuinely nonreal cut where the warm comparison still falls
+short. This calculation uses the physical colder energy.
+
+3. All-frame certificate using the one-distinguished spectrum
+
+Consider the anchor roots (u,1,1,1) and mass T_0=3+p, p=u^3.
+The density is (I+(p-1) vv*)/T_0 with any complex unit v.
+For one mode j write n=<v,J_j*J_j v> and c=<v,J_j v>. At
+fixed n both overlap terms in the energy depend on c through
+the common positive coefficient of |c|^2, the product of the
+differences of the one-third and two-thirds powers of the
+two density levels. To verify this, expand both powers as scalar
+identity plus a scalar multiple of vv*. The trace terms with one
+copy of vv* are the row and column expectations 1-n and n.
+The term with two copies is |c|^2. Since J_j maps its occupied
+plane isometrically to the complementary plane,
+|c|^2<=n(1-n). In the representation for this individual mode
+that removes its controlled sign by diagonal conjugation, replace
+v by a product qubit of the same n with a pure spectator.
+This attains n(1-n), decreases the mode energy, and preserves
+its Gibbs occupation field. The actual two-mode density has
+one exceptional spectral mass p/T_0 and three masses 1/T_0.
+The auxiliary spectrum is identical. Its spectator is classical
+with masses (1+p)/T_0 and 2/T_0 and its mode energy is the sum
+of the two one-qubit energies weighted by the spectator masses.
+
+Apply Wu's one-qubit inequality to both conditional states for
+this mode. The coefficient at the actual mode t is at least
+alpha(R) because the reciprocal in (3.55) is a positive sum of
+terms b coth(cb) with c>0, which increase in b>=0. Relative
+entropy is nonnegative. The conditional entropy, apart from
+the preserved expectation of minus the mode Gibbs log, equals
+minus the joint spectral entropy plus the spectator entropy.
+Do this separately for both modes and sum the two lower bounds.
+In the full deficit the Gibbs log terms cancel. The result is at
+least alpha(R) times T_0 times the classical mutual information
+of the 2 by 2 mass table
+
+  [p,1; 1,1]/T_0.
+
+Its unnormalized value is exactly I(p) in (2). In particular,
+I(0)=log(27/16). This proof is the two-mode specialization of
+the published-source qubit comparison and the earlier
+one-distinguished-level argument with its mutual information
+term retained. At p=0 the auxiliary blocks still have positive
+spectator masses, and one can apply the continuous qubit formula
+to a singular conditional state.
+
+Keep the physical eigenframe and the smallest root u fixed,
+and decrease two unit roots to y,x. The two pure energy parts
+for each diminished cubed root have total coefficient per jump
+gamma_t[t^3(1-n_i)+n_i]<=9/4. All mixed terms have negative
+sign and improve the lower bound when any root decreases.
+Thus the energy loss is at most (9/2)d. For the unnormalized
+entropy its partial derivative in the mass p_i of a lowered
+root equals log(p_i/T)-<v_i,log D v_i>, which is at least
+-log((3+p)/y^3) along the path because T<=3+p and log D<=0.
+Decreasing the high masses can therefore increase the entropy
+by at most log((3+p)/y^3)d. This proves (2). The low root can
+be any u in the stated box. In particular (2) follows without
+an entropy estimate that becomes infinite on opening its support.
+
+For the numerical box, I'(p)=log(p(3+p)/(1+p)^2)<0 for 0<p<1,
+and I(1/8)>13/50 by exact logarithm enclosures. Since log20<3
+and (R^2-1)/(R^2+R+1)>=143/157>9/10 on [12,20], alpha>9/40.
+Also alpha<=1/2, log((3+p)/y^3)<3/2 and d<=6/1000.
+The right side of (2) is thus greater than
+(9/40)(13/50)-(9/2+3/4)(6/1000)=27/1000>1/40.
+All nonrational comparisons in these constants are replayed.
+
+At r=2,R=16 the example in Section 1 is well away from equilibrium.
+For (2) in that box the largest density eigenvalue is at most
+1/(1+2(999/1000)^3)<1/2, whereas b_r b_R>7/8 at (2,16).
+The measurement onto |11> then gives trace-norm distance
+at least twice the difference, greater than 1/2. To see how this
+closes a concrete gap of the earlier marginal-floor test, let tau
+be the cold marginal. That sufficient criterion requires
+2 alpha(R) c(1/m)<=1, where m=a_r lambda_min(tau) and
+c(v)=(v log v-v+1)/(sqrt(v)-1)^2, c(1)=2.
+On the whole box of (2), m<=a_r/2<=4/35, so 1/m>=35/4.
+The increasing function c satisfies c(35/4)>5/2, yielding
+2 alpha c>9/8. When m=0 the floor hypothesis fails directly.
+The proof of that older criterion and monotonicity of c are in
+the cited unequal-temperature result. The replay verifies
+c(35/4)>5/2 directly. The tracial-spectator small-root slabs also exclude
+the stated odds box by their bounds on log r. Thus (2) provides
+an explicit all-frame sector at separated finite odds, including
+nonzero singular and faithful four-level inputs.
+
+4. Support opening, singular equality and a minimizer floor
+
+Keep the eigenframe and open any nonempty set A of zero roots
+by replacing each of them by a common epsilon>0. Let S be the
+original positive-root labels, x_i their original roots, and put
+
+  c_1=sum_j sum_(i in S,k in A) A_(t_j) x_i^2 w_(ik)^j
+       +sum_j sum_(i in A,k in S) B_(t_j) x_k^2 w_(ik)^j.
+
+Formula (3) gives a change -c_1 epsilon+O(epsilon^2) in the
+deficit if c_1>0. The entire entropy change is
+|A| epsilon^3 log(epsilon^3)+O(epsilon^3). If c_1=0, all the
+cross weights between S and A vanish in both directions, so
+each changed energy term is O(epsilon^3). In that case the
+deficit instead changes by
+-alpha(R)|A|epsilon^3 log(epsilon^3)+O(epsilon^3)>0.
+The same leading signs apply after dividing by T, since T changes
+by |A|epsilon^3. An example of the second branch is the single
+opened |00> in the original support |11>. Each physical jump and
+its adjoint changes only one bit. Opening the whole kernel there
+also opens its one-jump neighbors, and yields the first branch.
+
+If A is the whole kernel then c_1>0. Otherwise the support
+projection commutes with both J_j and their adjoints since
+all off-block entries vanish. These operators generate M_4:
+J_2,J_2* generate the left qubit algebra, and (Z tensor I)J_1
+and its adjoint generate the right. Their commutant is scalar.
+Thus every nonzero singular density can be improved in the
+full normalized problem. In particular whenever the faithful
+inequality holds at given finite odds, continuity and this
+opening exclude any nonzero singular zero of (1). This is
+consistent with (2) and applies to all ranks in the cold strip.
+At the physical zero observable both terms of (1) vanish.
+
+For completeness the same crossing argument yields an explicit
+floor on any nonpositive global minimum of Delta/T at fixed
+finite odds. Compactness on trace-one densities gives a minimizer.
+The opening argument puts it in the faithful interior, even
+when the minimum equals zero. Normalize its largest root to one
+and order x_0<=x_1<=x_2<=x_3=1. Holding its eigenframe fixed, vary
+the positive roots freely in the homogeneous ratio. Thus
+partial_i Delta=3 x_i^2 Delta/T<=0. In the partial derivative
+of Delta, the pure energies and positive entropy terms contribute
+at most
+
+  3x_i^2[9/2+(1/2) log(4/x_i^3)] <= 21 x_i.                  (6)
+
+Use the row/column identity, T<=4, log D<=0, alpha<=1/2 and
+x log(1/x)<=1 for x in (0,1]. The mixed derivatives are all
+nonpositive. For a cut of the k smallest roots, k=1,2,3, these
+derivatives summed on the small side subtract at least
+B_min x_k^2 times the sum of the two directed crossing weights
+over both jumps, where B_min=min(B_R,B_r)>0 and A_t>=B_t.
+
+That sum is Tr(P L^0(P)) for the rank-k cut projection P and
+two-mode tracial generator L^0=sum_j(K_(J_j)+K_(J_j*)), since
+each jump contributes k-2 Tr(P J_j P J_j*).
+The tracial generator has gap one on traceless matrices. Directly,
+write J_j=(m_(2j-1)-i m_(2j))/2 with four pairwise
+anticommuting Hermitian Majoranas squaring to I. Then
+L^0=2 Id-(1/2)sum_a Ad_(m_a). On a nonidentity Majorana word
+of length d the eigenvalue is d if d is even and 4-d if d is odd.
+These words and I form an orthogonal basis for trace. Therefore
+the crossing sum is at least Tr(P-kI/4)^2=k(4-k)/4.
+Summing (6) on the cut and using stationarity gives
+21 k x_(k-1) >= B_min x_k^2 k(4-k)/4. Since
+B_min>=9/(8R^2), each x_(k-1)>=(3/(224R^2))x_k^2, and hence
+
+  x_0 >= (3/(224R^2))^7.                                      (7)
+
+Ties and rotations within tied eigenspaces require no
+differentiability of a selected eigenbasis as a function of the
+state. Each of the fixed-frame root variations is admissible.
+Equation (7) restricts a global minimization to a faithful
+compact spectral domain. It does not imply positivity throughout
+the omitted spectra in isolation.
+
+5. Compact continuation from the two verified full-matrix edges
+
+Theorem 32.8 of WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES gives
+a strict relative neighborhood of I on Tr(DX)=1, uniform over
+every compact cap range, with independently varying actual odds
+and the original cap coefficient. Its first-chaos norm-ratio
+hypothesis holds with K=1 for two CAR modes. Indeed a Hermitian
+linear combination V of the four physical degree-one Majoranas
+satisfies V^2=(sum of squares of the real coefficients)I, so
+||V||^2=Tr(DV^2). The zero first-chaos case is included. Here
+the physical Majoranas are, up to signs, the Hermitian components
+of I tensor e and e tensor Z (e=E_01 in dimension 2).
+Thus the local theorem is uniform for every 1<=r<=R<=B, for
+each fixed finite B.
+
+In this local theorem the first-chaos coefficient for a mode of
+log odds b=3 log t, relative to its squared Gibbs KMS norm, is
+(9/4) cosh(b/6)[1-g(b)/g(3 log R)], with
+g(v)=v[coth(v/3)+coth(v/6)]/18 and g(0)=1/2.
+It is zero for the colder mode and strictly positive for the warmer
+mode at strict detuning. The coercive quartic in Theorem 32.8
+also controls superpositions with either first-chaos amplitude
+vanishing. This keeps the local estimate valid as the warmer
+quadratic penalty tends to zero and as its first-chaos support
+changes. Section 4 concerns the distinct question of opening
+spectral support of M at singular inputs.
+
+To transfer the cold edge, use the compact physical slice
+S={X>=0, Tr X=4}. The scalar is I. The physical centered
+normalization X/Tr(DX) is continuous jointly in X and odds on
+this slice and equals I at X=I. In fact if ||X-I||<=s<1 then
+|Tr(DX)-1|<=s and
+||X/Tr(DX)-I||<=2s/(1-s). Choose s>0 so that this is inside the
+uniform local radius. The local theorem treats all nonscalars
+in this ball with strict sign. On the compact complement
+||X-I||>=s in S and on R in [R_0,B], the published cold theorem
+(Corollary 23.2 and Theorem 21.1) gives strict positivity at r=1
+including every nonzero singular X. Its minimum m_B is positive.
+Joint continuity of (1) on all of S and on the compact odds
+range follows from continuous functional calculus, including
+x^3 log(x^3) at zero. Uniform continuity gives an epsilon_B>0
+such that the change from r=1 in this set is less than m_B/2
+when 0<=log r<=epsilon_B. Shrink to epsilon_B<log 2. This
+proves the separated, genuine unequal-odds strip in Section 1.
+It uses the cold full-matrix result at the same actual R
+throughout; no coefficient can be lost in the transfer.
+By homogeneity this proves scalar-only equality on the cone.
+The width here is an existence width on finite bands, with no
+numerical lower bound uniform as B grows.
+
+Exactly the same compact argument, now on 1<=R<=B and comparing
+r to R, uses the independently audited all-temperature equal-
+odds result with scalar-only equality. It yields a uniform
+one-sided strip 0<=log(R/r)<=eta_B, eta_B>0, on each finite
+cap interval. The prior nearby-cap proofs already give this
+type of near-diagonal continuation. The cold-edge theorem above
+is a separated strip and the explicit region (2) is independent
+of either perturbative width.
+
+6. Source and verification record
+
+Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1. The live abstract
+lists v1 and the live HTML gives the original source quantifiers,
+two-mode semigroup, and max-cap coefficient.
+https://arxiv.org/abs/2610.33686
+https://arxiv.org/html/2610.33686v1#S3.E54
+
+Equal odds, including scalar equality and all singular inputs:
+../wu-cubic-join-cold-band/all-temperature-proof.txt.
+The independent audit of the exact orientations and prior sign
+replays is ../wu-full-four-spectrum-hot-middle-20261201/audit.txt.
+Its companion proof.txt and replay.py supply the equal-odds
+parity minimization, the failure of separate orientation
+optimization, and the determinant-phase derivative. The
+original replay was rerun read-only with all assertions passing.
+The earlier large all-temperature covers are used through the
+audited result.
+
+Published cold and actual-odds neighborhoods, Theorem 21.1,
+Corollary 23.2 and Theorem 32.8, and the prior support-opening
+slabs, Theorems 4.1 and 11.1:
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2c95b12a079b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+Theorem 32.8 publication receipt:
+../wu-unequal-active-odds-theory-preparation-20261201/theory-result.txt.
+
+Prior nearby-cap theorem and real-exponent continuation:
+../wu-cubic-unequal-near-diagonal/proof.txt and real-exponent-followup.txt.
+Prior spectral one-distinguished argument:
+../wu-signed-one-distinguished-level.txt. Prior conditional failure,
+colder compensation and marginal floor:
+../wu-cubic-unequal-near-diagonal/full-temperature-decisive-result.txt.
+The normalized support descent at a minimizer specializes the
+mixed-power mechanism in
+../wu-cubic-degree-translation-20261127/wu-graded-cold-continuation.txt
+to the full complex physical two-CAR matrix, using the CAR gap
+for a quantitative cut bound.
+
+Run python3 -B replay.py in this directory. It checks the explicit
+box constants and finite separated witness using rational logarithm
+intervals. It also verifies the unequal parity reward on an exact
+complex unitary and after independent odd/even orientation changes,
+its specialization to the equal-odds matrix formula, and the
+two support-opening energy orders against the physical generator. The
+interval series is 2 sum_(j=0)^23 z^(2j+1)/(2j+1), with
+z=(w-1)/(w+1) on 1<=w<=2 and upper omitted tail
+2 z^49/[49(1-z^2)]. Arguments are shifted by powers of two.
+The replay compares the directed cells directly with the original
+Gibbs-sandwiched generator on a complex singular input with both
+modes nontracial. All exact assertions passed.
+Equations (2) and (7), the neighborhoods in Section 5 and exact
+formula (5) have ordinary proofs. General separated odds with
+arbitrary full-rank spectra outside the proved regions remain open.

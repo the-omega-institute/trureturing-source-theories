@@ -1,0 +1,18 @@
+**Corollary 8.1 (uniform opening around the full cubic repeated-middle family).** Let $C$ be a nonempty compact subset of $\{(\beta_w,\beta_c):0\le\beta_w<\beta_c<\infty\}$. Use as an inherited premise the strict cubic repeated-middle theorem in [the predecessor, Theorem 35.4][predecessor35]. There exist $\mu_C>0$, $\eta_C>0$, and $d_C>0$ such that for all caps in $C$, all $|s-3|<\eta_C$, all $U\in U(4)$, all $h>0$, and all $0\le m\le y\le x\le1$ satisfying $x^s-y^s\le d_C$,
+
+$$
+\Delta_s(G^{-1}hU\operatorname{diag}(m,y,x,1)U^\ast G^{-1})\ge h^s\mu_C/4. \tag{8.1}
+$$
+
+Proof. Apply the inherited theorem with $r=e^{\beta_w/3}$ and $R=e^{\beta_c/3}$. Its displayed jumps $e\otimes Z,I\otimes e$ are conjugate to (2.2) by $W=\operatorname{diag}(1,1,1,-1)$, which commutes with $D$ and preserves the unrestricted complex frame family. The inherited strict cubic deficit is continuous on the compact product of $C$, the normalized repeated-middle triangle, and $U(4)$. Its positive minimum is $\mu_C$. Joint continuity in $s$, including zero roots, gives a single neighborhood of $3$ where each anchor deficit is at least $\mu_C/2$. Shrink it to lie in $[2,4]$. On that interval $ss'\le16/3$ and $\alpha\le1/2$. Choose $0<d_C\le1$ sufficiently small that
+
+$$
+d_C\left[\tfrac{16}3+\tfrac12\log(4e/d_C)\right]\le\mu_C/4.
+$$
+
+The first line of (6.2), with the loss estimate from its last line, proves (8.1). For empty $C$ the assertion is vacuous. This argument uses the inherited cubic strictness at every anchor, including (5.3); it does not supply an all-real equality classification. $\square$
+
+An all-input near-equal-cap neighborhood was already established in the author’s [nearby-exponent proof][nearby] and [unequal-odds continuation][unequal-odds]. In particular, for each $0<b_0<b_1<\infty$, some $\eta>0$ gives the cubic inequality for every complex PSD input whenever $b_0\le\beta_w\le\beta_c\le b_1$ and $\beta_c-\beta_w<\eta$, with equality precisely on the scalar ray. Those are inherited results, not new all-input consequences of Theorem 4.4.
+
+Their continuation uses quantitative control at the equality ray, including completion of the higher-chaos square and positivity of the reduced quartic. Compact positivity away from the ray alone is insufficient for such a conclusion. This volume’s all-real repeated-middle proof instead uses the exact identity (4.11). The full author and audit files retain the earlier continuation’s dependency and specialization details.
+

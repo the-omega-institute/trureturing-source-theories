@@ -1,0 +1,360 @@
+Wu Eq. (3.54) at exponent three for two CAR modes with unequal caps
+
+Theorem. Let 1 <= r < R < infinity be the cube roots of the two
+Gibbs odds, and use the cap beta = 3 log R. In the occupation basis
+00,01,10,11 set
+
+  a_t = 1/(1+t^3),   b_t = t^3 a_t,   d_t = diag(a_t,b_t),
+  D = d_r tensor d_R,   G = D^(1/6).
+
+For any pair of complex orthogonal rank-one projections P,Q and
+any 0 <= m <= n <= 1, put
+
+  Y = nI + (m-n)P + (1-n)Q,   X = G^(-1) Y G^(-1).
+
+The original physical deficit E_D(X) - alpha(R) H_D(X) is strictly
+positive on this entire normalized family. This includes all the
+faces with vanishing or coinciding roots. The bound is uniform over
+the frames and roots on every compact subset of the strictly unequal
+odds domain. At r=R>=1 the inequality also holds, with equality
+exactly at X proportional to I (fixed by the normalization).
+
+1. Physical form and normalization
+
+Use the conventions of the authenticated target. Let e=|0><1|,
+Z=diag(1,-1), W=diag(1,1,1,-1). The physical lowering jumps are
+J_r=W(e tensor I)W=e tensor Z and J_R=I tensor e. Write N_t=J_t*J_t
+and K_J(X)={J*J,X}/2-J*XJ, where * denotes adjoint. The positive
+Dirichlet-sign generator is
+
+  L(X) = sum over modes t of [2 a_t K_(J_t)(X)+2 b_t K_(J_t*)(X)].
+
+The sum is over the two modes even if their odds coincide. These
+jumps are CAR and implement the original controlled sign. The common
+conjugation by W changes to the convention J_r=e tensor I,
+J_R=Z tensor e of Theory sections 32D and 34 and commutes with D.
+
+All traces are ordinary. Write T=Tr Y^3 and f(s)=s log s, f(0)=0.
+The source terms are
+
+  E_D(X) = (9/8) Tr Y^2 G L(X) G,
+  H_D(X) = Tr f(Y^3) - f(T) - Tr Y^3 log D,
+  alpha(t) = 3(t^2-1)/[4(t^2+t+1)log t]  (t>1),
+  alpha(1) = 1/2.
+
+This is (3.54)-(3.55) with beta=3 log R. The reciprocal of the
+coefficient at beta is (2 beta/9)[coth(beta/3)+coth(beta/6)]. Since
+x coth x is strictly increasing for x>0 and tends to 1 at zero,
+alpha(t) is strictly decreasing on [1,infinity). For instance the
+sign of the derivative of x coth x is the sign of sinh(2x)/2-x.
+
+Write E_t(Y;J_t) for the mode contribution to E_D(X). The modular
+identity G J_t G^(-1)=t^(-1/2) J_t and its adjoint relation give
+
+  E_t(Y;J_t) = gamma_t Tr [(t^3(I-N_t)+N_t)Y^3]
+       - gamma_t [t^2 Tr(Y^2 J_t Y J_t*)+t Tr(Y J_t Y^2 J_t*)],
+  gamma_t = 9/[4(1+t^3)].                                      (1)
+
+Indeed, the anticommutator terms have coefficients a_t,b_t and
+commute with G in their projection factors. After the sandwich the
+gain J_t*YJ_t has coefficient -2a_t t and J_tYJ_t* has coefficient
+-2b_t/t=-2a_t t^2. Cyclicity gives (1). Equivalently in an eigenbasis
+with roots x_i the mode energy is the sum of
+
+  C_t(x_i,x_k) |<v_i,J_t v_k>|^2,
+  C_t(x,y)=gamma_t(tx-y)^2(tx+y),
+
+with first argument the target of the lowering jump. The row and
+column sums of the weights are the expectations of I-N_t and N_t,
+respectively. This also applies to a single qubit with J=e.
+
+2. Joint comparison on the two endpoint projectors
+
+For one mode temporarily write J=J_t and N=N_t. Let P_- = P,
+P_+ = Q and x_-=m, x_+=1. For i,k in {-,+} set
+
+  nu_i = Tr(P_i N),   w_ik = Tr(P_i J P_k J*),
+  d_i = x_i-n,   u_i=x_i^2-n^2,
+  K_ik = gamma_t(t^2 u_i d_k + t d_i u_k).
+
+These are the overlaps from the same pair of physical endpoint
+lines. In particular w_ik=|<v_i,J v_k>|^2. Since J is an isometry
+from the occupied plane onto the empty plane and vanishes on the
+empty plane, Cauchy-Schwarz on the two components of v_i gives
+
+  0 <= w_ii <= nu_i(1-nu_i).
+
+The physical signs are retained in the w_ik. For example, for a
+unit endpoint vector (a,b,c,d), the diagonal amplitudes of J_r,J_R
+are conj(a)c-conj(b)d and conj(a)b+conj(c)d. Their squared moduli
+sum to p(1-p), where p=|b|^2+|c|^2, by cancellation of the two
+interference terms.
+
+The whole frame dependence of (1) at fixed nu_-,nu_+ is
+-sum_(i,k) K_ik w_ik. To see it, expand
+
+  Y^j = n^j I + (m^j-n^j)P + (1-n^j)Q,   j=1,2,3.
+
+The pure term uses only the occupations. The constant and terms
+linear in an endpoint in the mixed traces use Tr(JJ*)=2,
+Tr(P_i JJ*)=1-nu_i, or Tr(P_i J*J)=nu_i. The two-endpoint terms
+give precisely K_ik. We have K_ii>=0 and K_ik<=0 for i!=k,
+since d_-<=0<=d_+ and u_i=d_i(x_i+n).
+
+Both diagonal overlap upper bounds and both off-diagonal lower
+bounds are attained together at the specified occupations for
+this mode. Choose an orthonormal pair f_-,f_+ in the empty plane.
+The two planes span(f_i,J*f_i) are orthogonal and J acts as e
+on each, with the displayed order. Put
+
+  v'_i = sqrt(1-nu_i) f_i + sqrt(nu_i) J*f_i.
+
+The two endpoint lines of the comparison are orthogonal. On the
+plane for i use the weighted qubit matrix
+
+  B_(t,i) = n I_2 + (x_i-n) |a_(nu_i)><a_(nu_i)|,
+  a_s = (sqrt(1-s),sqrt(s))^T.
+
+Thus the block spectra are (m,n) and (n,1), and the combined
+spectrum has the requisite middle multiplicity. The comparison
+overlaps are w'_ii=nu_i(1-nu_i), w'_ik=0 for i!=k. The mode
+expression splits over the two planes. Subtracting its value
+from the original mode energy gives an exact difference
+
+  E_t(Y;J_t) = E_t(B_(t,-);e) + E_t(B_(t,+);e) + L_t,
+  L_t = sum_i K_ii [nu_i(1-nu_i)-w_ii]
+                     - sum_(i!=k) K_ik w_ik >= 0.              (2)
+
+In particular this minimizes each mode energy at fixed endpoint
+occupations of that mode. Each comparison uses that mode's own
+two orthogonal planes and the same physical J_t on them. Formula
+(2) adds two valid inequalities on the same original Y, without
+requiring the two comparisons to have identical endpoint lines.
+All changes of basis and weights are exact for complex inputs.
+
+3. Entropy matching and the deficit
+
+For a weighted qubit B write
+
+  H_t(B)=Tr f(B^3)-f(Tr B^3)-Tr B^3 log d_t,
+  F_t(B)=E_t(B;e)-alpha(t) H_t(B).
+
+Here H_t(B) is the mass Tr B^3 times the relative entropy of
+B^3/Tr B^3 to d_t, with value zero at B=0. In particular it is
+nonnegative. Wu v1, Theorem 3.1, gives F_t(B)>=0. Section 5
+below also derives the qubit bound and its equality condition.
+
+The two qubit masses are T_-=m^3+n^3 and T_+=n^3+1, common to
+both comparisons, with T=T_-+T_+. Let S_0=f(m^3)+2f(n^3)+f(1).
+The sum of the two qubit expectations of the local log Gibbs
+matrix is exactly Tr(Y^3[log a_t I+3 log t N_t]). This follows
+from the retained nu_i, since the endpoint expansion of the
+cubed matrix keeps the spectrum and these two occupations.
+The two local log Gibbs matrices sum to log D. It follows that
+
+  H_r(B_(r,-))+H_r(B_(r,+))+H_R(B_(R,-))+H_R(B_(R,+))
+                = H_D(X)+I_*,
+  I_* = S_0+f(T)-2f(T_-)-2f(T_+).                              (3)
+
+Let pi=[m^3,n^3;n^3,1]/T be a classical 2 by 2 mass table. Both
+marginals are (T_-,T_+)/T. By expansion, I_* is T times the
+relative entropy of pi to the product of its marginals. It is
+nonnegative and zero exactly when m=n^2. This criterion also
+holds if T_-=0, in which case the table is a single unit mass.
+
+Combining (2) and (3) gives the following exact decomposition.
+
+  E_D(X)-alpha(R)H_D(X)
+    = alpha(R) I_* + sum over modes t of
+        { L_t + sum over i in {-,+} of
+            [F_t(B_(t,i))+(alpha(t)-alpha(R)) H_t(B_(t,i))] }. (4)
+
+All terms on the right are nonnegative. In particular the uniform
+lower bound alpha(R) I_* is independent of the frame. A second
+frame-independent term that can be added to that bound is
+
+  (alpha(r)-alpha(R))[h_r(m,n)+h_r(n,1)],
+  h_t(x,y)=x^3 log[x^3/(a_t(x^3+y^3))]
+             + y^3 log[y^3/(b_t(x^3+y^3))],   0<=x<=y,
+
+with the zero-mass conventions above. For given roots x,y the
+expectation of log d_t is largest when the larger root occupies
+the higher weight, so the corresponding qubit entropy is at
+least h_t(x,y).
+
+4. Strictness, ties and homogeneity
+
+Let g_t be the scalar function g at odds t from Section 5, with
+its continuous extensions at 1 and infinity. Equations (4)-(6)
+give the explicit frame-independent bound
+
+  E_D(X)-alpha(R)H_D(X) >= alpha(R) I_*
+                        +(1+n^3)[g_r(1/n)+g_R(1/n)],
+
+where 1/n is infinity at n=0. The factor 1+n^3 is the upper
+block mass. The lower bound for this block persists at n=1
+because h/2>=g_t(1), and at n=0 by continuity. The two g terms
+are nonnegative and can vanish simultaneously only if 1/n=r=R.
+The deficit is therefore positive throughout the unequal domain.
+
+For any PSD qubit B, F_t(B)=0 exactly when B^3 is a nonnegative
+multiple of d_t, as proved in Section 5. At equal odds t, (3)-(4)
+force m=n^2 and the upper block forces n=1/t in the zero-deficit
+case. If t>1 the lower block then has
+positive distinct roots as well. Equality forces occupations 0
+for the lower endpoint P and 1 for the upper endpoint Q in both
+modes, since both qubit spectra must align with d_t. Thus P,Q
+are the 00,11 lines and Y=diag(t^(-2),t^(-1),t^(-1),1), the
+normalized root of D. At t=1 equality implies m=n=1, so Y=I.
+Conversely a scalar physical X has zero deficit.
+
+For fixed finite odds the formulas are continuous at all singular
+Y, including rank one at m=n=0 and rank three at m=0<n. The
+entropy uses f(0)=0 and the reference stays faithful. Continuity
+in the odds and compactness of the orthogonal projector space and
+normalized root region give a positive common minimum on compact
+subsets of 1<=r<R<infinity. Multiplying Y and X by a positive
+scalar h multiplies both E_D and H_D by h^3. In the entropy the
+two terms containing T log(h^3) cancel after factoring h^3.
+This extends the assertion to all spectra (hm,hn,hn,h), with zero
+input giving equality. Dividing the displayed terms by T instead
+yields the deficit in trace-one density normalization.
+
+5. Qubit bound and strictness from the scalar formula
+
+This is the scalar argument in the repository's WuOneModeCubic
+proof, with its strict derivative signs retained. Fix t>=1 and
+let a=a_t, b=b_t, gamma=gamma_t, alpha=alpha(t). Define
+
+  c = gamma*t*(t+1)/2,   e_0 = gamma*t*(t-1)/6,
+  d = 2*gamma*t*(t-1)*(t^2+4*t+1)/[3*(t^2+t+1)],
+  h = gamma*(t-1)^2*(t+1)+alpha log(4ab).
+
+For qubit roots v,w with 0<=v<=w let z be 1 minus twice the
+occupation of the upper line. The two diagonal jump weights are
+(1-z^2)/4 and the low/high and high/low weights are (1-z)^2/4
+and (1+z)^2/4 respectively. Substituting into (1) and the Gibbs
+log field gives the exact qubit deficit
+
+  F_t = h (v^3+w^3)/2
+        + alpha [(v^3+w^3)log((v^3+w^3)/2)-f(v^3)-f(w^3)]
+        + [c(w-v)^2(w+v)(1+z^2)
+           + (d(w^3-v^3)+2 e_0(w-v)^3)z]/2.                  (5)
+
+For the linear term one uses d+2 e_0=gamma(t^3-1)-3 alpha log t.
+If 0<v<w, let s=w/v and put
+
+  A(s)=c(s-1)^2(s+1),
+  N(s)=(d+2e_0)(s^2+1)+(d-4e_0)s,
+  Q(s)=log((1+s^3)/2)-3s^3 log s/(1+s^3),
+  g(s)=h/2+alpha Q(s)+A(s)/[2(1+s^3)]
+                     -N(s)^2/[8c(s+1)(1+s^3)].
+
+Completing the square in (5) gives
+
+  F_t/(v^3+w^3)=g(s)+A(s)/[2(1+s^3)]
+                           * [z+N(s)/(2c(s-1)(s+1))]^2.      (6)
+
+The function g is continuous at s=1. For s>1 its derivative is
+
+  g'(s)=s^2/(1+s^3)^2 [D_0(log s)-9 alpha log s],
+  D_0(x)=2p_0 sinh(2x)+2q_0 sinh(x)-k_0 tanh(x/2),
+  p_0=[(d-4e_0)^2+4(c-3e_0)(c+3e_0)]/(8c),
+  q_0=[d^2+4d e_0+2c^2+22e_0^2]/(2c),
+  k_0=3(d+8e_0)^2/(8c).
+
+These identities follow by differentiating g and collecting
+the terms s^2-s^(-2), s-s^(-1), and (s-1)/(s+1). Since
+c-3e_0=gamma*t>0, p_0,q_0>0 and k_0>=0. Thus D_0 is strictly
+convex on [0,infinity), because its second derivative is
+positive on (0,infinity), and D_0(0)=0. For t>1 direct
+substitution of alpha log t=3(t^2-1)/[4(t^2+t+1)] gives
+
+  D_0(log t)=9 alpha log t,
+  N(t)=2c(t-1)(t+1).
+
+Consequently the strict increase of the secant slope D_0(x)/x
+shows that g decreases strictly from 1 to t and increases
+strictly above t. At s=t and z=-1 the qubit weighted matrix has
+B^3 proportional to d_t and both entropy and energy vanish.
+The square in (6) is then zero, so g(t)=0. At t=1 we have
+D_0'(0)=9 alpha and g(1)=0 by substitution. Strict convexity
+gives g'(s)>0 for s>1 in that case. Formula (6) now gives the
+claimed inequality and equality condition for 0<v<w.
+
+When v=w>0 formula (5) gives h v^3. For t>1, h/2>=g(1)>0 by
+the explicit formula for g at 1 and the strict decrease to t.
+At t=1 the equal-root qubit is the reference up to scale. For
+v=0<w take v down to zero with w fixed. The spectral logarithm
+Q(s) tends to -log 2 and the rational terms in g converge as
+s tends to infinity. Since g is increasing above t, its limit
+g(infinity) is strictly positive. Continuity of (5) gives a
+deficit at least w^3 g(infinity), uniformly in z. The zero
+matrix has zero deficit. This proves the full qubit claim.
+
+6. Exact independent replay of the two untwisting obstructions
+
+At (r,R)=(2,4), the physical odds are (8,64) and
+D=diag(1,64,8,512)/585. With u=(1,1,1,0)^T/sqrt(3) and
+v=(0,-1,1,1)^T/sqrt(3), take P=uu*, Q=vv*, m=1/4, n=1/2.
+They are orthogonal and the weighted input is
+
+  Y = (1/12) [ 5 -1 -1  0
+              -1  7 -3 -2
+              -1 -3  7  2
+               0 -2  2  8 ].
+
+For the ungraded mode of ratio t, the Gibbs sandwich of the
+local generator sends blocks (Z_00,Z_01,Z_10,Z_11) to
+(2b_t(Z_00-Z_11/t), Z_01, Z_10, 2a_t(Z_11-t Z_00)). The two
+bit positions give the two local maps. Recompute the physical
+energy by conjugating the first local map with W, and compute
+the ungraded energy on Y and WYW with the same D and trace factor.
+The exact results, verified also by (1) for the physical case, are
+
+                                       first         second           total
+  physical on Y                     117/256     12663/16640       5067/4160
+  untwisted on Y                     415/768     12663/16640      16241/12480
+  untwisted on WYW                   117/256     13239/16640       5211/4160
+
+The two differences from the physical energy are -1/12 and
+-9/260, respectively, in the order E_phys minus comparison.
+Conjugating Y by W preserves H_D. This refutes even the minimum
+of these two commuting-site energies as a lower bound for the
+physical energy at the input. The witness is positive definite
+and has nonzero entries between the two physical parity sectors.
+
+The exact weighted mass is 81/64 and the diagonal of Y^3 is
+(17,73,73,80)/192. The spectral and diagonal traces give
+H_D=(81/64)log(65/9)-(27/64)log 2, and
+alpha(4)=15/(56 log 2). Since 65/9<8, alpha(4)H_D<405/448, so
+the original physical deficit is strictly greater than
+5067/4160-405/448=1143/3640. The replay uses exact rational
+arithmetic, with log identities checked by prime factorization.
+It also checks (2) on rational frames with complex coherences.
+Run python3 -B replay.py with SymPy.
+
+Sources consulted before the derivation
+
+* Authenticated target and rational witness in
+  ../theory-breadth-anchor-20261201/oracle-answer.txt, sections 2-5.
+  Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1 and Remark 3.15.
+  https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+  https://arxiv.org/html/2610.33686v1#S3.E54
+* Theory section 32D, Theorem 32.7 and Corollary 32.8, in
+  017_032_REFERENCE_AND_CONTROL.md, read from the local Theory
+  repository at 4252488fa33ee1f90f52840b6747deb99696ad17.
+  The tracial-spectator proof obtains the exact common-frame
+  minimum. Its repeated-level expansion is used in (2).
+* D5/S3/Quantum/Semigroups/WuRepeatedMiddleCubic.lean and
+  WuCubicOperatorBridge.lean, and their Blueprint statements in
+  trureturing. The equal-cap proof combines signed singleton
+  cut bounds with modular Holder gaps. WuOneModeCubic.lean gives
+  the scalar calculation used in Section 5.
+* Theory #171, section 34, same local merge commit, in
+  WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md. Theorem 34.3
+  uses a one-distinguished-line qubit comparison at the
+  (m,1,1,1) spectrum and a perturbation lower bound when the
+  two unit roots decrease. Equations (2)-(4) extend the qubit
+  comparison directly to the two orthogonal endpoint lines.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/171

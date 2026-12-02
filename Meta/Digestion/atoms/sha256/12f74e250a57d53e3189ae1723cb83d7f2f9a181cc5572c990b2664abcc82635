@@ -1,0 +1,29 @@
+**Lemma 3.2 (directed cell identity).** Fix either of the literal jumps in (2.2). Set $t=e^{\beta_j/s}$ and $\gamma=ss'/[2(1+t^s)]$. For every complex unitary $U$ and roots $x_i\ge0$, let
+
+$$
+M=U\operatorname{diag}(x_i)U^\ast,\qquad
+w_{ik}=|(U^\ast J_jU)_{ik}|^2.
+$$
+
+Then
+
+$$
+\begin{aligned}
+E_j(M)&=\sum_{i,k}C_j(x_i,x_k)w_{ik},\\
+C_j(u,v)&=\gamma(tu-v)\bigl((tu)^{s-1}-v^{s-1}\bigr)\\
+&=\gamma\bigl(t^su^s+v^s-t^{s-1}u^{s-1}v-tu v^{s-1}\bigr).
+\end{aligned} \tag{3.2}
+$$
+
+The first slot is the target of the lowering jump and the second its source.
+
+Proof. Since $GJ_jG^{-1}=t^{-1/2}J_j$ and $b_j=a_jt^s$, direct sandwiching gives
+
+$$
+G L_j(G^{-1}MG^{-1})G
+=a_j\{N_j,M\}+b_j\{I-N_j,M\}
+-2a_jtJ_j^\ast MJ_j-2a_jt^{s-1}J_jMJ_j^\ast.
+$$
+
+Let $v_i$ be the columns of $U$ and $\nu_i=\langle v_i,N_jv_i\rangle$. The column sums of $w$ are $\nu_k$ and its row sums are $1-\nu_i$. Contracting with $(ss'/4)M^{s-1}$ therefore gives (3.2). This derivation uses no commutation of $M$ with $D$. It remains valid at zero roots because $s-1>0$. At $s=3$ the cell is $\gamma(tu-v)^2(tu+v)$. $\square$
+

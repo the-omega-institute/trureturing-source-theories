@@ -1,0 +1,43 @@
+## 10. Sources, attribution, and verification boundary
+
+Jinsong Wu’s *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], supplies the one-qubit theorem and the source conventions. The commissioning user independently verified on 3 December 2026 that v1 was the sole arXiv version and supplied the official HTML SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`. This is user-supplied verification, not a new retrieval or a recomputed HTML hash by the editorial session. The retained [primary-source record][primary-record] contains normalized verbatim excerpts and records the official source member `Arakiv2_copy.tex`, SHA-256 `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. The HTML and full TeX bytes are not represented as included by that excerpt record.
+
+The author proof’s earlier failed-DNS paragraph is preserved in its original bytes as historical provenance. The present source-status paragraph incorporates the later user verification, as recommended by the independent review. No coefficient, quantifier, or mathematical argument changes as a result.
+
+| Source | Exact use and classification |
+| --- | --- |
+| Wu v1, (2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55) | `literature-attested`: ordinary-trace embedding, entropy, energy, signed-spin convention, and target coefficient. Remark 3.15 proposes the general inequality; it does not prove this volume’s unrestricted-frame repeated-middle result. |
+| [Wu v1, Theorem 3.1][wu-qubit] | `literature-attested`: one-qubit inequality for every real $s>1$, giving $F_j\ge0$ in Lemma 4.3, after parameter substitution and basis interchange. |
+| Scalar functional calculus, relative-entropy positivity, and classical Pinsker | Standard inputs. The table, its discrepancies, and all constants used here are explicitly calculated in §§4–7. |
+| [Predecessor §§35–36][predecessor35]; [earlier repeated-middle proof][cubic-middle]; [earlier middle-gap proof][cubic-gap] | `repo-derived` inherited inputs: endpoint-occupation comparison and mass-table bookkeeping at $s=3$, cubic strictness, and same-frame root opening. The new proof derives their real-power extension explicitly. |
+| [Author proof][author], §§1–5; [independent derivation][audit], §§2–6 | `repo-derived`: Lemmas 3.1–4.3, Theorem 4.4, Proposition 5.1, Theorem 6.1, Theorem 7.1, and Corollary 7.2, as restated here. Proof credit remains with the author session; independent verification credit remains with the reviewer session. |
+| Author §6, independent derivation §7, and inherited cubic strictness | `repo-derived`: Corollary 8.1, conditional only on the explicitly cited, already proved cubic theorem. |
+| [Equal-cap all-temperature proof][equal-cap], [nearby-exponent proof][nearby], [unequal-odds proof][unequal-odds] | Inherited context for §8’s already available all-input continuation, not premises of Theorems 4.4, 6.1, or 7.1 and Corollary 7.2. |
+
+No broad literature novelty claim is inferred from a bounded repository search. The author and reviewer compared the main-repository library and named Wu modules at `9fa67256b1c255c58d0297ff05490ea22b119070`: the repeated-middle module there is cubic, and the aligned real-power orbit has restricted frame data. Their reviewed scope is stated in full in the companions; neither unsearched sources nor later revisions are covered by that comparison. The new results are classified here as `repo-derived`.
+
+The author proof has SHA-256 `c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468`; the reviewer’s `reviewed-source.txt` is byte-identical. The author reports 144 high-precision repeated-middle checks and 32 gap comparisons; the supplied author folder has no replay program for those checks. The independent reviewer supplies an executable program and recorded PASS for 36 exact rational cubic cases, 384 Arb/Acb repeated-middle cases, and 256 middle-gap comparisons at 256-bit precision. Its identity residuals contain zero and have absolute enclosure below $2^{-190}$. It also checks the inherited cubic strictness algebra and the final constants exactly.
+
+The retained replay uses two explicit rational complex frames and tests singular and tied roots. It uses Python 3.12 or later, SymPy, and python-flint. Run `python3.12 -B replay.py` from the retained audit directory; the original author-proof sibling directory is preserved so its relative input resolves without editing the program. `replay-result.json` is the reviewer’s recorded execution, not a new editorial rerun. Finite checks supplement the universal proofs and do not establish their quantifiers. No build, kernel verification, intake, coverage receipt, or external publication was performed by the editorial session.
+
+The full inherited proof bytes and all supplied review companions are linked below. The accompanying [source and claim pins][claim-pins] bind the draft to these exact inputs. A future source intake must be limited to this new volume, use the canonical writer, and inspect its resulting claim wording and write set; no source IDs or atom IDs are predeclared by this manuscript.
+
+[predecessor]: WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+[predecessor35]: https://github.com/the-omega-institute/trureturing-source-theories/blob/c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#35-wus-cubic-inequality-for-two-car-modes-with-a-repeated-middle-weighted-root
+[wu]: https://arxiv.org/abs/2610.33686v1
+[wu-qubit]: https://arxiv.org/html/2610.33686v1#S3.Thmtheorem1
+[request1144]: https://github.com/the-omega-institute/Requests/issues/1144
+[request1148]: https://github.com/the-omega-institute/Requests/issues/1148
+[author]: ../../wu-real-exponents-20261203/next-wu-unequal-middle-extension-20261203/proof.txt
+[audit]: ../../wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt
+[verdict]: ../../wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/verdict.txt
+[replay]: ../../wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/replay.py
+[replay-result]: ../../wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/replay-result.json
+[primary-record]: ../../wu-real-exponents-20261203/nontracial-ou-primary-source-check-20261117/source-evidence.json
+[cubic-middle]: ../../wu-real-exponents-20261203/wu-unequal-repeated-middle-20261201/proof.txt
+[cubic-gap]: ../../wu-real-exponents-20261203/wu-unequal-middle-gap-transfer-20261201/proof.txt
+[equal-cap]: ../../wu-real-exponents-20261203/wu-cubic-join-cold-band/all-temperature-proof.txt
+[nearby]: ../../wu-real-exponents-20261203/wu-cubic-nearby-exponents-and-caps/proof.txt
+[unequal-odds]: ../../wu-real-exponents-20261203/wu-unequal-odds-parity-global-20261201/proof.txt
+[claim-pins]: ../../wu-real-exponents-20261203/source-claim-pins.json
+

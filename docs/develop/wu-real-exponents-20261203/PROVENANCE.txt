@@ -1,0 +1,73 @@
+Publication companions: Wu all-real repeated-middle and four-root opening
+
+These are verbatim source and evidence copies, except this provenance
+file and source-status.txt, which are editorial additions. Existing
+source notices and attributions have not been rewritten. The destination
+repository LICENSE is preserved separately in the publication-evidence
+snapshot; this packet does not invent new source-specific license grants.
+
+Proof author:
+  Codex CLI session 01a23819-ef98-74a1-a318-a6a20563e019
+  model gpt-6.1-sol, 2026-12-03
+  next-wu-unequal-middle-extension-20261203/proof.txt
+  SHA-256 c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468
+
+Independent mathematical reviewer:
+  Codex CLI session 01a23828-a2e4-72f3-932d-3560e5304e13
+  model gpt-6.1-sol, 2026-12-03
+  next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt
+  verdict.txt, reviewed-source.txt, replay.py, replay-result.json
+
+The roles are separate sessions in the SAME model family. The audit
+reviews the fixed author proof; this is not a concurrent blind vote.
+reviewed-source.txt is byte-identical to the author proof. Carrier header
+excerpts supporting the session/model attribution are retained outside
+the proposed repository tree, in publication-evidence/.
+
+Editorial sibling:
+  next-wu-real-exponents-publication-draft-20261203
+  Exposition, claim/source pins, links, and publication/request drafts.
+  No independent mathematical authorship, referee vote, or Lean acceptance.
+
+External mathematical input:
+  Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1; physical conventions and
+  proposed target in (2.1), (2.4), (3.20)-(3.27), (3.54)-(3.55).
+  Current source check: see source-status.txt (user-supplied verification).
+
+Inherited work:
+  The cubic repeated-middle and middle-gap proofs supply the antecedent
+  comparison and bookkeeping. Their exact proof bytes are retained in
+  wu-unequal-repeated-middle-20261201/ and
+  wu-unequal-middle-gap-transfer-20261201/.
+  The inherited strict cubic theorem is used only in manuscript §8.
+  The equal-cap, nearby-exponent, and unequal-odds continuation proofs
+  are retained as context; they are not premises of the new core results.
+  Earlier contributors and independent review credit remain as recorded
+  in those proof bytes and the pinned predecessor volume. This editorial
+  sibling does not reassign that work to itself.
+
+Reproduce the independent review's finite replay:
+  From next-wu-unequal-real-repeated-middle-audit-20261203/ run
+    python3.12 -B replay.py
+  Requires Python >=3.12, SymPy, and python-flint (Arb/Acb at 256 bits).
+  Keep the original author-proof sibling name: replay.py reads
+    ../next-wu-unequal-middle-extension-20261203/proof.txt
+  The script writes reviewed-source.txt and replay-result.json in its
+  current directory. The copies provided here are the ORIGINAL review's
+  results. Replay in a disposable COPY of these two sibling directories
+  if preservation of those recorded output bytes is desired.
+
+Recorded review PASS: 36 exact cubic cases, 384 repeated-middle ball
+cases, 256 middle-gap ball comparisons; identity residuals contain zero
+and are bounded absolutely by 2^-190. Exact symbolic strictness checks
+and rational slab constants also pass. These checks supplement, and
+do not replace, the analytic proof of universal statements.
+No fresh replay or build was run by the editorial sibling.
+
+Distinct pins:
+  Theory drafting baseline: c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f
+  Author/auditor main-source read pin: 9fa67256b1c255c58d0297ff05490ea22b119070
+  Author proof SHA-256: c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468
+  Exact source hashes and draft claim excerpts: source-claim-pins.json.
+  Additional read-only input evidence is in publication-evidence/ in
+  the surrounding publication packet. No intake or atom ID is claimed.
