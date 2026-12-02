@@ -1,0 +1,30 @@
+### Proof of Theorem 45.2
+
+In the warm-first blocks of $V=\sqrt{\rho}=\left(\begin{smallmatrix}A&C\\ C^\ast&B\end{smallmatrix}\right)$ write $a=1/(1+r^3)$, $b=1-a$, $T=\sqrt a\,A+\sqrt b\,B$, $W=\sqrt b\,A-\sqrt a\,B$, $v=\|C\|_{\rm HS}^2$, $z=\|W\|_{\rm HS}^2$, and $p=z+2v$. Then
+
+$$
+\sigma=T^2+W^2+CC^\ast+C^\ast C,\qquad \operatorname{Tr}T^2=1-p,\qquad E_r(\rho)\ge2(v+z)\ge p.
+$$
+
+For the energy comparison, Cauchy–Schwarz gives $(u^{3/2}-t^{3/2})^2\le(9/8)(u-t)^2(u+t)$ for $u,t\ge0$. Apply it to the directed cubic spectral cells of $E_r$ to lower-bound $E_r(\rho)$ by $(8/9)\gamma_r\|r^{3/2}VJ_r-J_rV\|_{\rm HS}^2=2(v+z)$. The physical cold off-block norm $v_c$ of $V$ is invariant under the fermionic swap. Orthogonality of the real coefficient transformation $(A,B)\mapsto(T,W)$ gives
+
+$$
+v_c=|T_{01}|^2+|W_{01}|^2+|C_{01}|^2+|C_{10}|^2\le |T_{01}|^2+p/2 .
+$$
+
+The conditional warm lower bound in §44 gives $\Delta-(1-\theta)J_r^{\rm gain}\ge F+\theta E_r(\rho)$, where $F=\Delta-C_r(P_c)-J_r^{\rm gain}$. Since $\theta/(\gamma_R R^2)\ge32/13$, the uniform loss in Theorem 44.1 gives the desired bound for $p\ge23/2000$.
+
+For $p\le23/2000$, set $S=23/1000-p$. Then $\lambda_{\min}(T^2)\ge S>0$, $(T^2)_{00}\le q$ and $\operatorname{Tr}T^2=1-p$. For a PSD two-by-two matrix of trace $m_T$, upper left entry $d_T$ and least eigenvalue $s_T$, its square root has off-diagonal squared modulus $(d_T-s_T)(m_T-d_T-s_T)/(m_T+2\sqrt{s_T(m_T-s_T)})$. Apply this with the matrix $T^2$. The fraction increases in $d_T$ up to $m_T/2$, decreases in $s_T$ on $[0,d_T]$ for $d_T\le m_T/2$, and increases in $m_T$ for fixed $d_T,s_T$. Replacing these variables by $q,S,1$ yields
+
+$$
+v_c\le \frac{(q-S)(1-q-S)}{1+2\sqrt{S(1-S)}}+\frac p2.
+$$
+
+On a closed occupation cell $[l,u]$ the proof of Theorem 44.1 gives $F/(\gamma_R R^2)\ge qV_{l,u}(d)$ with the same convex $V_{l,u}$ and $d=\max(0,1-q-v_c/q)$. For a cell $[p_-,p_+]$, put $S_-=23/1000-p_+$. The coherence estimate gives the closed range $d_-\le d\le1-l$, where
+
+$$
+d_-=\max\left(0,\,1-u-\frac{(1-S_-/u)(1-l-S_-)}{1+2\sqrt{S_-(1-S_-)}}-\frac{p_+}{2l}\right).
+$$
+
+A tangent to $V_{l,u}$ gives a floor $Y$ from its two endpoint values on this range. Hence $\min(lY,uY)+(32/13)p_-$ bounds $(\Delta-(1-\theta)J_r^{\rm gain})/(\gamma_R R^2)$ below. Exact rational enclosures give a floor of at least $2017/10^6$ on the $177\cdot23=4071$ closed cells of widths $1/1000$ and $1/2000$ covering $[23/1000,1/5]\times[0,23/2000]$. [Theory #225][wu45-225] · [Proof, §§4 and 6](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py)
+

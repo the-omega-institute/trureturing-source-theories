@@ -1,0 +1,25 @@
+### Proof of Theorem 45.1
+
+Write $G_R=E_R(\rho)-E_R(\sigma;e)$, where $E_R(\cdot;e)$ is the one-qubit energy with jump $e$. Lieb concavity of the mixed traces gives convexity of the energies. Pinching the warm occupation averages parity conjugations that preserve $E_R$. The two signed cold jumps on the resulting warm blocks have the same one-qubit energy, and convexity and homogeneity bound their sum below by $E_R(\sigma;e)$. Thus $G_R\ge0$. The entropy chain is
+
+$$
+\Delta=\delta_R(\sigma)+G_R+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma),
+\qquad
+\delta_R(\sigma)=E_R(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_R).
+$$
+
+For singular $\sigma$, PSD gives $\operatorname{supp}\rho\subseteq\mathbb C^2\otimes\operatorname{supp}\sigma$. Pinch in a cold eigenbasis of $\sigma$ to obtain $P_\sigma$. The jump $J_r$ commutes with the cold basis conjugations, so $J_\sigma=E_r(\rho)-E_r(P_\sigma)\ge0$. The entropy chain for $P_\sigma$ splits the conditional entropy into the weighted relative entropies of the actual warm conditionals and the cost $K=S(P_\sigma)-S(\rho)$. An isometry copying the cold basis index gives marginal entropies $S(P_\sigma),h(s)$ and joint entropy $S(\rho)$. Araki–Lieb yields $K\le h(s)$. Applying Wu's one-qubit bound at $\alpha(r)$ to the two warm conditionals gives
+
+$$
+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma)
+\ge \theta E_r(\rho)+(1-\theta)J_\sigma-\alpha h(s).
+$$
+
+This cancels the $+\alpha h(s)$ in $\delta_R(\sigma)$. Set $x=s^{1/3}$ and let $\xi=(q-s)/(1-2s)$ be the empty weight of the larger eigenvector of $\sigma$. Then $0\le\xi\le q$. The mixed traces $M_1=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}$ and $M_2=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}$ satisfy $M_1\le q-(1-x)q^2+x^2$ and $M_2\le q-(1-x^2)q^2+x$. These follow by bounding $(1-s)^{1/3}\le1$ in each product, expanding in $\xi$, and using monotonicity up to $q\le1/5$. The resulting lower bound for $\Delta-G_R-\theta E_r(\rho)-(1-\theta)J_\sigma$, divided by $\gamma_R$, is
+
+$$
+c_R-\lambda_R q+[R^2(1-x)+R(1-x^2)]q^2-R^2x^2-Rx ,
+$$
+
+where §44 gives $c_R>887/1000$ and $\lambda_R<4$. If $x\le 1/(2R)$, the subtracted constant is at most $3/4$ and the quadratic coefficient is at least $248$. Completing the square gives a floor strictly above $887/1000-3/4-1/62>1/10$. If $x\le3q/4$, after accounting for $R^2x^2$ and $Rx$ the quadratic coefficient is at least $(23/80)R^2$ and the magnitude of the negative linear coefficient is at most $R$. The floor is strictly above $887/1000-20/23>1/100$. Finally $E_r(\rho)\ge J_r^{\rm gain}$ since the pinched energy is nonnegative. [Theory #225][wu45-225] · [Proof, §§2–3](../../wu-interior-remaining-20261202/proof.txt)
+

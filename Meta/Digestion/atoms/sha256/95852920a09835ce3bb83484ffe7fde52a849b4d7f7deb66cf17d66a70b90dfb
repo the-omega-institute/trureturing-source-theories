@@ -1,0 +1,19 @@
+## 45. Cold marginal spectral sectors for Wu's cubic CAR deficit
+
+Work in warm-first CAR order $00,01,10,11$ with $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_r=e\otimes I$ and $J_R=Z\otimes e$. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ transports these jumps to the cold-first conventions of §44. Let $D=d_r\otimes d_R$, with $d_t,\gamma_t,\alpha(t)$ as in §40.1, and put $\alpha=\alpha(R)=\alpha_3^\ast(3\log R)$ and $\theta=1-\alpha(R)/\alpha(r)$. For a complex trace-one PSD two-mode state $\rho$, use the ordinary tensor partial trace in this warm-first representation and define
+
+$$
+\sigma=\operatorname{Tr}_{\rm warm}\rho,\qquad s=\lambda_{\min}(\sigma),\qquad q=\sigma_{00},\qquad
+\Delta=E_R(\rho)+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+$$
+
+In cold-first coordinates the physical cold reduction has off-diagonal entry $\rho_{00,10}-\rho_{01,11}$. In warm-first coordinates the cold occupation pinch $P_c$ acts on the second bit. Use the physical gain $J_r^{\rm gain}=E_r(\rho)-E_r(P_c)\ge0$, with $P_c$ also denoting the pinched state. The positive mode energies have the normalization
+
+$$
+E_t(S)=\gamma_t\bigl[\operatorname{Tr}S(t^3 J_tJ_t^\ast+J_t^\ast J_t)
+-t^2\operatorname{Tr}(S^{2/3}J_t S^{1/3}J_t^\ast)
+-t\operatorname{Tr}(S^{1/3}J_t S^{2/3}J_t^\ast)\bigr],\qquad t\in\{r,R\}.
+$$
+
+For a nonzero PSD observable $X$, the substitution $G=D^{1/6}$, $Y=GXG$ and $\rho=Y^3/\operatorname{Tr}Y^3$ gives the original Wu deficit $(\operatorname{Tr}Y^3)\Delta$. Every such density arises from this substitution. The zero observable has zero deficit. Theorem 40.1 gives dimension-free occupation transfer for the active remainder, with the full physical deficit also carrying the environment terms. Here the spectral hypotheses concern two active modes and cover each entire fiber, including coherent marginals and all ranks. [Wu v1, (3.54)–(3.55)][wu45-wu] · [Proof, §§1–2](../../wu-interior-remaining-20261202/proof.txt)
+

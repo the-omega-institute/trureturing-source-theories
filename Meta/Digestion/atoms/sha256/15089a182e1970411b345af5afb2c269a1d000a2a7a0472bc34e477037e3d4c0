@@ -1,0 +1,4 @@
+### Proof of Proposition 45.5
+
+The rational orthogonal frame and the eigenvalues give the occupations and the physical reduced spectrum. The replay computes the mixed traces using the fermionic swap and both signed jumps, the pinched warm energy by two-by-two spectral interpolation, and the entropy from the eigenvalues and occupations. It bounds $C_2(P_c)+J_2^{\rm gain}\le E_2(\rho)<10^{-5}$. Even adding $E_2(\rho)$ to the measured cold bound of Theorem 42.1 leaves a value below $-17/10^5$. [Theory #221][wu45-221] · [Proof, §7](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py)
+

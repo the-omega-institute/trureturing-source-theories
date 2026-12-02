@@ -1198,3 +1198,168 @@ Wu v1 supplies the cubic coefficient, physical normalization and sharp one-qubit
 [wu44-223]: https://github.com/the-omega-institute/trureturing-source-theories/pull/223
 
 ## 追加锚（本行以下为增补区）
+
+## 45. Cold marginal spectral sectors for Wu's cubic CAR deficit
+
+Work in warm-first CAR order $00,01,10,11$ with $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_r=e\otimes I$ and $J_R=Z\otimes e$. The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ transports these jumps to the cold-first conventions of §44. Let $D=d_r\otimes d_R$, with $d_t,\gamma_t,\alpha(t)$ as in §40.1, and put $\alpha=\alpha(R)=\alpha_3^\ast(3\log R)$ and $\theta=1-\alpha(R)/\alpha(r)$. For a complex trace-one PSD two-mode state $\rho$, use the ordinary tensor partial trace in this warm-first representation and define
+
+$$
+\sigma=\operatorname{Tr}_{\rm warm}\rho,\qquad s=\lambda_{\min}(\sigma),\qquad q=\sigma_{00},\qquad
+\Delta=E_R(\rho)+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+$$
+
+In cold-first coordinates the physical cold reduction has off-diagonal entry $\rho_{00,10}-\rho_{01,11}$. In warm-first coordinates the cold occupation pinch $P_c$ acts on the second bit. Use the physical gain $J_r^{\rm gain}=E_r(\rho)-E_r(P_c)\ge0$, with $P_c$ also denoting the pinched state. The positive mode energies have the normalization
+
+$$
+E_t(S)=\gamma_t\bigl[\operatorname{Tr}S(t^3 J_tJ_t^\ast+J_t^\ast J_t)
+-t^2\operatorname{Tr}(S^{2/3}J_t S^{1/3}J_t^\ast)
+-t\operatorname{Tr}(S^{1/3}J_t S^{2/3}J_t^\ast)\bigr],\qquad t\in\{r,R\}.
+$$
+
+For a nonzero PSD observable $X$, the substitution $G=D^{1/6}$, $Y=GXG$ and $\rho=Y^3/\operatorname{Tr}Y^3$ gives the original Wu deficit $(\operatorname{Tr}Y^3)\Delta$. Every such density arises from this substitution. The zero observable has zero deficit. Theorem 40.1 gives dimension-free occupation transfer for the active remainder, with the full physical deficit also carrying the environment terms. Here the spectral hypotheses concern two active modes and cover each entire fiber, including coherent marginals and all ranks. [Wu v1, (3.54)–(3.55)][wu45-wu] · [Proof, §§1–2](../../wu-interior-remaining-20261202/proof.txt)
+
+### 45.1. Small least eigenvalue
+
+**Theorem 45.1 (Analytic small cold marginal bound).** Suppose $2\le r\le4$, $16\le R<\infty$ and $0\le q\le1/5$. For every complex trace-one PSD two-mode CAR state with $s\le\max\{1/(8R^3),(3q/4)^3\}$,
+
+$$
+\Delta>\theta J_r^{\rm gain}+\gamma_R/100 .
+$$
+
+If $s\le1/(8R^3)$ the same estimate holds with $\gamma_R/10$.
+
+### Proof of Theorem 45.1
+
+Write $G_R=E_R(\rho)-E_R(\sigma;e)$, where $E_R(\cdot;e)$ is the one-qubit energy with jump $e$. Lieb concavity of the mixed traces gives convexity of the energies. Pinching the warm occupation averages parity conjugations that preserve $E_R$. The two signed cold jumps on the resulting warm blocks have the same one-qubit energy, and convexity and homogeneity bound their sum below by $E_R(\sigma;e)$. Thus $G_R\ge0$. The entropy chain is
+
+$$
+\Delta=\delta_R(\sigma)+G_R+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma),
+\qquad
+\delta_R(\sigma)=E_R(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_R).
+$$
+
+For singular $\sigma$, PSD gives $\operatorname{supp}\rho\subseteq\mathbb C^2\otimes\operatorname{supp}\sigma$. Pinch in a cold eigenbasis of $\sigma$ to obtain $P_\sigma$. The jump $J_r$ commutes with the cold basis conjugations, so $J_\sigma=E_r(\rho)-E_r(P_\sigma)\ge0$. The entropy chain for $P_\sigma$ splits the conditional entropy into the weighted relative entropies of the actual warm conditionals and the cost $K=S(P_\sigma)-S(\rho)$. An isometry copying the cold basis index gives marginal entropies $S(P_\sigma),h(s)$ and joint entropy $S(\rho)$. Araki–Lieb yields $K\le h(s)$. Applying Wu's one-qubit bound at $\alpha(r)$ to the two warm conditionals gives
+
+$$
+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert d_r\otimes\sigma)
+\ge \theta E_r(\rho)+(1-\theta)J_\sigma-\alpha h(s).
+$$
+
+This cancels the $+\alpha h(s)$ in $\delta_R(\sigma)$. Set $x=s^{1/3}$ and let $\xi=(q-s)/(1-2s)$ be the empty weight of the larger eigenvector of $\sigma$. Then $0\le\xi\le q$. The mixed traces $M_1=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}$ and $M_2=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}$ satisfy $M_1\le q-(1-x)q^2+x^2$ and $M_2\le q-(1-x^2)q^2+x$. These follow by bounding $(1-s)^{1/3}\le1$ in each product, expanding in $\xi$, and using monotonicity up to $q\le1/5$. The resulting lower bound for $\Delta-G_R-\theta E_r(\rho)-(1-\theta)J_\sigma$, divided by $\gamma_R$, is
+
+$$
+c_R-\lambda_R q+[R^2(1-x)+R(1-x^2)]q^2-R^2x^2-Rx ,
+$$
+
+where §44 gives $c_R>887/1000$ and $\lambda_R<4$. If $x\le 1/(2R)$, the subtracted constant is at most $3/4$ and the quadratic coefficient is at least $248$. Completing the square gives a floor strictly above $887/1000-3/4-1/62>1/10$. If $x\le3q/4$, after accounting for $R^2x^2$ and $Rx$ the quadratic coefficient is at least $(23/80)R^2$ and the magnitude of the negative linear coefficient is at most $R$. The floor is strictly above $887/1000-20/23>1/100$. Finally $E_r(\rho)\ge J_r^{\rm gain}$ since the pinched energy is nonnegative. [Theory #225][wu45-225] · [Proof, §§2–3](../../wu-interior-remaining-20261202/proof.txt)
+
+### 45.2. Joint bound with the physical warm gain
+
+**Theorem 45.2 (Uniform signed bound above a cold marginal floor).** Suppose $2\le r\le4$, $16\le R<\infty$ and $0\le q\le1/5$. For every complex trace-one PSD two-mode CAR state with $s\ge23/1000$,
+
+$$
+\Delta>(1-\theta)J_r^{\rm gain}+\gamma_R R^2/1000.
+$$
+
+### Proof of Theorem 45.2
+
+In the warm-first blocks of $V=\sqrt{\rho}=\left(\begin{smallmatrix}A&C\\ C^\ast&B\end{smallmatrix}\right)$ write $a=1/(1+r^3)$, $b=1-a$, $T=\sqrt a\,A+\sqrt b\,B$, $W=\sqrt b\,A-\sqrt a\,B$, $v=\|C\|_{\rm HS}^2$, $z=\|W\|_{\rm HS}^2$, and $p=z+2v$. Then
+
+$$
+\sigma=T^2+W^2+CC^\ast+C^\ast C,\qquad \operatorname{Tr}T^2=1-p,\qquad E_r(\rho)\ge2(v+z)\ge p.
+$$
+
+For the energy comparison, Cauchy–Schwarz gives $(u^{3/2}-t^{3/2})^2\le(9/8)(u-t)^2(u+t)$ for $u,t\ge0$. Apply it to the directed cubic spectral cells of $E_r$ to lower-bound $E_r(\rho)$ by $(8/9)\gamma_r\|r^{3/2}VJ_r-J_rV\|_{\rm HS}^2=2(v+z)$. The physical cold off-block norm $v_c$ of $V$ is invariant under the fermionic swap. Orthogonality of the real coefficient transformation $(A,B)\mapsto(T,W)$ gives
+
+$$
+v_c=|T_{01}|^2+|W_{01}|^2+|C_{01}|^2+|C_{10}|^2\le |T_{01}|^2+p/2 .
+$$
+
+The conditional warm lower bound in §44 gives $\Delta-(1-\theta)J_r^{\rm gain}\ge F+\theta E_r(\rho)$, where $F=\Delta-C_r(P_c)-J_r^{\rm gain}$. Since $\theta/(\gamma_R R^2)\ge32/13$, the uniform loss in Theorem 44.1 gives the desired bound for $p\ge23/2000$.
+
+For $p\le23/2000$, set $S=23/1000-p$. Then $\lambda_{\min}(T^2)\ge S>0$, $(T^2)_{00}\le q$ and $\operatorname{Tr}T^2=1-p$. For a PSD two-by-two matrix of trace $m_T$, upper left entry $d_T$ and least eigenvalue $s_T$, its square root has off-diagonal squared modulus $(d_T-s_T)(m_T-d_T-s_T)/(m_T+2\sqrt{s_T(m_T-s_T)})$. Apply this with the matrix $T^2$. The fraction increases in $d_T$ up to $m_T/2$, decreases in $s_T$ on $[0,d_T]$ for $d_T\le m_T/2$, and increases in $m_T$ for fixed $d_T,s_T$. Replacing these variables by $q,S,1$ yields
+
+$$
+v_c\le \frac{(q-S)(1-q-S)}{1+2\sqrt{S(1-S)}}+\frac p2.
+$$
+
+On a closed occupation cell $[l,u]$ the proof of Theorem 44.1 gives $F/(\gamma_R R^2)\ge qV_{l,u}(d)$ with the same convex $V_{l,u}$ and $d=\max(0,1-q-v_c/q)$. For a cell $[p_-,p_+]$, put $S_-=23/1000-p_+$. The coherence estimate gives the closed range $d_-\le d\le1-l$, where
+
+$$
+d_-=\max\left(0,\,1-u-\frac{(1-S_-/u)(1-l-S_-)}{1+2\sqrt{S_-(1-S_-)}}-\frac{p_+}{2l}\right).
+$$
+
+A tangent to $V_{l,u}$ gives a floor $Y$ from its two endpoint values on this range. Hence $\min(lY,uY)+(32/13)p_-$ bounds $(\Delta-(1-\theta)J_r^{\rm gain})/(\gamma_R R^2)$ below. Exact rational enclosures give a floor of at least $2017/10^6$ on the $177\cdot23=4071$ closed cells of widths $1/1000$ and $1/2000$ covering $[23/1000,1/5]\times[0,23/2000]$. [Theory #225][wu45-225] · [Proof, §§4 and 6](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py)
+
+### 45.3. Lower marginal floors at larger cold odds
+
+**Theorem 45.3 (Cold marginal floors at larger odds).** For every complex trace-one PSD two-mode CAR state with $2\le r\le4$, $0\le q\le1/5$, and finite $R$, the deficit is strictly positive whenever $(R,s)$ meets one of the following closed bounds.
+
+| Minimum $R$ | Minimum $s$ |
+| ---: | ---: |
+| 96 | $7/500$ |
+| 128 | $9/1000$ |
+| 256 | $1/250$ |
+| 512 | $1/800$ |
+| 1024 | $1/1800$ |
+| 2048 | $1/4000$ |
+
+Strict positivity also holds when $R\ge256$ and $s\ge3/(32R)+9/R^{4/3}$.
+
+### Proof of Theorem 45.3
+
+Use the square-root blocks of Theorem 45.2. Theorem 44.1 and the conditional warm bound give strict positivity if $\theta E_r(\rho)\ge(27/1000)\gamma_R R^2$. In the other branch $p\le E_r(\rho)<(27/1000)\gamma_R R^2/\theta$. The identity for $\sigma$ gives $T^2\ge\sigma-pI$ and $T^2\le\sigma$.
+
+When $T>0$, let $m=\lambda_{\min}(T^2)$, $L=\lambda_{\max}(\rho)$ and $c(k)=(k\log k-k+1)/(\sqrt{k}-1)^2$ with the continuous values at $0,1$. The function $c$ is increasing by the integral Taylor formula for $u^2\log u^2-u^2+1$ at $u=1$. For $\eta=\tfrac{\alpha}2[c(L/(am))+c(L/(bm))]$,
+
+$$
+\Delta\ge \delta_R(\sigma)+G_R+\alpha D^+(\sigma\Vert T^2)+(1-\eta)E_r(\rho),
+$$
+
+where $D^+(S\Vert Q)=\operatorname{Tr}S(\log S-\log Q)-\operatorname{Tr}S+\operatorname{Tr}Q\ge0$. In the eigenbases of $\rho$ and $Q=d_r\otimes T^2$, compare the scalar summands of $D^+(\rho\Vert Q)$ to squared differences of roots using $c(L/(am))$ and $c(L/(bm))$ on the two reference columns. The column norms squared of $\sqrt{\rho}-\sqrt Q$ are $v+bz$ and $v+az$, so the resulting entropy cost is at most $\eta E_r(\rho)/\alpha$. The exact entropy difference $D^+(\rho\Vert Q)-D^+(\sigma\Vert T^2)=D_{\rm rel}(\rho\Vert d_r\otimes\sigma)$ gives the displayed inequality. All sums admit zero state eigenvalues.
+
+For a table row $(R_0,s_0)$ split $r$ into 128 closed cells $[l,u]$ of width $1/64$. Monotonicity of $\alpha(R)$ and $\gamma_R R^2$ gives the upper bound $\epsilon=(27/1000)\gamma_{R_0}R_0^2/(1-\alpha(R_0)/\alpha(u))$ for $p$ and $E_r(\rho)$ in this branch. The replay encloses $\epsilon<s_0$, so $m\ge s_0-\epsilon>0$. Using $\|T\|_{\rm op}\le\sqrt{1-s_0}$ and $\|W\|_{\rm op},\|C\|_{\rm op}\le\sqrt{\epsilon/2}$, bound $\|A\|_{\rm op}$ and $\|B\|_{\rm op}$ by the inverse relations for $T,W$. These bounds and the off-block bound form a scalar two-by-two matrix giving an upper bound for $\|V\|_{\rm op}$. Its square, capped at one, gives the upper bound for $L$. Monotonicity of $c$ then yields $\eta<999/1000$ in all 768 closed cells and for the full half-lines $R\ge R_0$.
+
+For the analytic floor, $R\ge256$ implies $\alpha(R)/\alpha(r)<7/20$ and $p<243/(2600R)<3/(32R)$ in the second branch. Thus $m\ge9/R^{4/3}$. Use $L\le1$ and the resulting upper bounds $(1+r^3)R^{4/3}/9$ and $(1+r^{-3})R^{4/3}/9$ for the two ratios. Both upper bounds exceed $64$. The estimate $c(k)\le\log k$ for $k\ge64$ follows from $u^2-1\ge2(2u-1)\log u$ for $u=\sqrt k\ge8$ by two differentiations. With $r^{3/2}+r^{-3/2}\le65/8$ this gives $\eta\le 1-(3/(4\log R))\log(72/65)<1$. Each table or analytic floor exceeds the least eigenvalue of $d_R$, so $\delta_R(\sigma)>0$ by the strict cubic qubit Lemma 35.3. [Proof, §§4–5](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py) · [Strict cubic qubit bound](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+
+**Corollary 45.4 (Unrestricted cold occupation ranges at large odds).** For every complex trace-one PSD two-mode CAR state with $2\le r\le4$ and finite $R$, the deficit is strictly positive at every warm occupation if any of the following holds.
+
+- $R\ge512$ and $q\ge3/20$.
+- $R\ge1024$ and $q\ge11/100$.
+- $R\ge2048$ and $q\ge17/200$.
+- $R\ge4096$ and $q\ge7/(6R^{1/3})$.
+
+### Proof of Corollary 45.4
+
+For $q\le1/5$, a floor $s_0$ of Theorem 45.3 gives full coverage once $(3q/4)^3\ge s_0$. The exact sufficient endpoint from a table floor is $q=(4/3)s_0^{1/3}$. The three listed tabular thresholds satisfy this comparison by rational arithmetic. For $R\ge4096$ the analytic floor is at most $21/(32R)$, and the fourth occupation bound gives $(3q/4)^3\ge(7/8)^3/R>21/(32R)$. Theorem 42.2 covers $q\in[1/5,7/20]$ and Theorem 40.1 covers $q\in[7/20,1]$ with nonnegative actual warm conditional deficits. [Theory #221][wu45-221] · [Theory #202][wu45-202] · [Proof, §5](../../wu-interior-remaining-20261202/proof.txt)
+
+### 45.4. Faithful state within the previously open occupation window
+
+**Proposition 45.5 (Positive deficit with a negative measured certificate).** At $(r,R)=(2,16)$ in warm-first order, set $M=\operatorname{diag}(1/25,1,2/25,2)$ and $O=\frac1{37}\left(\begin{smallmatrix}35&-12\\12&35\end{smallmatrix}\right)$. Let $U=W_0(I\otimes O)$, where $W_0$ fixes $01,10$ and rotates the ordered $00,11$ plane by $\left(\begin{smallmatrix}c&-h\\h&c\end{smallmatrix}\right)$, where $c=(1-t^2)/(1+t^2)$ and $h=2t/(1+t^2)$ for $t=1/2000$. The faithful state $\rho=UM^3U^\ast/\operatorname{Tr}M^3$ satisfies
+
+$$
+1/10<q<11/100,\qquad 1/14<w<4/25,\qquad
+0<s<(3q/4)^3,\qquad 1-\lambda_{\max}(\rho)>10^{-6},
+$$
+
+$$
+76/10^8<J_2^{\rm gain}<77/10^8,\qquad
+157/10^5<\Delta<158/10^5 .
+$$
+
+It satisfies the signed-sum cap of Corollary 44.3. Its full measured lower bound (42.1), including the actual conditional warm deficit and the physical warm gain, is below $-17/10^5$.
+
+### Proof of Proposition 45.5
+
+The rational orthogonal frame and the eigenvalues give the occupations and the physical reduced spectrum. The replay computes the mixed traces using the fermionic swap and both signed jumps, the pinched warm energy by two-by-two spectral interpolation, and the entropy from the eigenvalues and occupations. It bounds $C_2(P_c)+J_2^{\rm gain}\le E_2(\rho)<10^{-5}$. Even adding $E_2(\rho)$ to the measured cold bound of Theorem 42.1 leaves a value below $-17/10^5$. [Theory #221][wu45-221] · [Proof, §7](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py)
+
+### 45.5. Remaining sector and verification
+
+Corollary 45.4 extends the strict occupation range below the $91/500$ edge of Theorem 44.1 at the stated larger odds. Within the occupation window of Corollary 44.3, a negative state must also satisfy $\max\{1/(8R^3),(3q/4)^3\}<s<23/1000$ and lie strictly below each applicable floor of Theorem 45.3. The sign on the resulting intermediate sector remains open. The companion replay uses outward rational intervals for the joint cells, the warm-odds cells and the faithful state. [Proof](../../wu-interior-remaining-20261202/proof.txt) · [Replay](../../wu-interior-remaining-20261202/replay.py) · [Independent audit](../../wu-interior-remaining-20261202/audit.txt)
+
+[wu45-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu45-202]: https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+[wu45-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+[wu45-225]: https://github.com/the-omega-institute/trureturing-source-theories/pull/225
+
+## 追加锚（本行以下为增补区）
