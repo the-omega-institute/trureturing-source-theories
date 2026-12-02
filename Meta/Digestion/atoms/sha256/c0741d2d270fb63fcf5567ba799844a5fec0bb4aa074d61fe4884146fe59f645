@@ -1,0 +1,15 @@
+## 45. A squared-coherence mismatch in each null row
+
+For a rotation through $h\lambda$, define the limits of the squared one-particle coherences divided by $h^2$ for the null and its diagonally tilted alternative, respectively, by
+
+$$
+\begin{aligned}
+c_j&=\sqrt{\frac{\alpha\beta}{\alpha_j\beta_j}},&
+r_j&=\frac{c_j\Delta_j}{\Delta}=\frac{\sinh u_j}{\sinh u},\\
+G_{R i}(\lambda)&=\Delta^2(A_i-\lambda)^2,&
+G_{S j}(\lambda)&=\Delta^2r_j^2(B_j-\lambda)^2 .
+\end{aligned} \tag{140}
+$$
+
+The rotation changes the signed coherence limits to $\Delta(A_i-\lambda)$ and $\Delta_j(B_j-\lambda)$. Congruence matching the actual rotated diagonals multiplies the latter limit by $c_j$. The formula for $r_j$ follows by expressing each gap as twice the geometric mean of its two masses times the hyperbolic sine of its half-log gap.
+

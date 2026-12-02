@@ -1,0 +1,13 @@
+**Corollary 48.2 (First-null reduction of the repeated coefficient).** For sufficiently small fixed $a$ in the same prescription, the formula in (135) reduces for every $0<\epsilon<1$ to
+
+$$
+X_{\rm rep}(\epsilon)=\max_{\lambda\in\mathbb R}
+        x_\epsilon((f_{11}(\lambda),f_{12}(\lambda))). \tag{149}
+$$
+
+In the Gaussian formula with drifts and positive marginals fixed, the optimized crossing increases strictly with correlation on $(-1,1)$.
+
+**Proof.** By (136) the coefficient of $-\lambda^2$ equals the integral of the segment second derivative of $F$. The squared numerator $(x'y-xy')^2$ is of order $a^2$ with a positive leading coefficient since $g-g_j=\pm a+O(a^2)$, and the denominator stays uniformly positive and bounded. The linear coefficient in (134) is $O(\chi a^2)$ by (123) and $g-g_j,E_j=O(a)$. All four vertices belong to $[-C\chi,C\chi]$ for a constant independent of $a,\gamma$. Moving from outside the interval spanned by the four vertices to the nearest endpoint increases all four quadratics. Both maximizations in (135) and (149) can be restricted to this interval.
+
+There $|f_{2j}-f_{1j}|=|2\Delta(g-g_j)(A_2-A_1)\lambda|=O(\chi^2 a^3)$. On the other hand, (129) gives $L_{1j}/\chi^2=\Delta g(K_G-K_R)^2a^2+O(a^3)$, with a positive leading coefficient. For all sufficiently small $a$ the difference of the $f_{ij}$ is therefore bounded by $\max_j L_{1j}<M$. The second row strictly dominates the first in both drifts on the interval, independently of $\epsilon$. This proves (149). For two different correlations, evaluate at a maximizing $\lambda$ for the smaller correlation and apply the strict Gaussian comparison of §47. That comparison varies only the correlation in the Gaussian formula.
+

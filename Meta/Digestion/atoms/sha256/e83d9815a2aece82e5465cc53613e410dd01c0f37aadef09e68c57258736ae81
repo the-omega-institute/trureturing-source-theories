@@ -1,0 +1,36 @@
+**Proposition 48.1 (Comparison with the first-null exponent).** Write $H_m^1$ for the unrestricted exponent with only null 1 and both alternatives. For each fixed $0<\epsilon<1$ there are $C_\epsilon<\infty$, a positive null-2 rejection margin and an eventual even-cut index such that
+
+$$
+0\le H_m^1(\epsilon)-H_m(\epsilon)\le C_\epsilon \tag{147}
+$$
+
+at every prescribed copy count beyond that index. Any null-1 optimizer can be enlarged in Loewner order to an effect that keeps null 1 feasible, has null-2 rejection at most $\epsilon$ minus the margin and has both actual costs at most $\exp(-H_m^1(\epsilon)+C_\epsilon)$. The normalized exponents have the same liminf, limsup and sets of subsequential limits.
+
+**Proof.** The fixed-row block converse in (62)–(66) of §19, with the two current score limits of §40, uses only the cost bounds and gives $\limsup_m(H_m^1-mI)/n\le x_\epsilon(D_1)$ for $D_1=(L_{11},L_{12})$. Let $x_0=x_\epsilon((0,0))$. The fixed-orbital crossing for the second null is $x_0+M$ by (128) and §41, and the strict choice of $M$ gives
+
+$$
+x_\epsilon(D_1)\le x_0+\max_j L_{1j}<x_0+M.
+$$
+
+Choose $y\in(x_\epsilon(D_1),x_0+M)$ and put $L=H_m^1(\epsilon)$. Then $L\le mI+ny$ for all sufficiently large even cuts. Let $P_2$ project onto the fixed-orbital outcomes whose two null-2 score sums are at least $L$. Under either actual alternative its cost is at most $e^{-L}$ by change of measure. The null-2 Gaussian crossing gives $\operatorname{Tr}(\rho_2^{\otimes m}P_2)\ge1-\epsilon+\delta$ for some $\delta>0$ at all sufficiently large cuts.
+
+The finite-dimensional feasible set of effects is compact. Choose any null-1 optimizer $T_1$, put $A=I-T_1$, and for a fixed $s>(1-\epsilon)/\delta$ define
+
+$$
+T=I-A^{1/2}(I+sA^{1/2}P_2A^{1/2})^{-1}A^{1/2}. \tag{148}
+$$
+
+Functional calculus gives $0\le T_1\le T\le I$ and $T-T_1\le sAP_2A$. When $A$ is invertible, $I-T=(A^{-1}+sP_2)^{-1}\le(I+sP_2)^{-1}$ by order reversal of inversion. For singular $A$ use $(1-r)A+r I$ and let $r\downarrow0$. Since $P_2$ is a projection, $T\ge sP_2/(1+s)$. Null 1 stays feasible and the acceptance under null 2 exceeds $1-\epsilon$ by at least $s(1-\epsilon+\delta)/(1+s)-(1-\epsilon)>0$.
+
+For $Q=\sigma_j^{\otimes m}$, apply the Hilbert–Schmidt triangle inequality to $P_2 A Q^{1/2}=P_2 Q^{1/2}-P_2T_1Q^{1/2}$. Using $T_1P_2T_1\le T_1^2\le T_1$ gives
+
+$$
+\begin{aligned}
+\operatorname{Tr}(Q(T-T_1))
+&\le s\big(\sqrt{\operatorname{Tr}(QP_2)}+\sqrt{\operatorname{Tr}(QT_1)}\big)^2
+\le 4s e^{-L}.
+\end{aligned}
+$$
+
+Each actual cost of $T$ is at most $(1+4s)e^{-L}$. Thus $L-C_\epsilon$ is feasible for $C_\epsilon=\log(1+4s)$, giving the upper bound in (147). Dropping the null-2 constraint gives the lower bound. The exact two-null optimizer's null-2 slack and the full-sequence unrestricted coefficient remain open.
+

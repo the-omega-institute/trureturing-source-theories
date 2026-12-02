@@ -1,0 +1,43 @@
+**Corollary 47.1 (Binary ranking and activity of both costs).** For the same fixed parameters and all $0<\epsilon<1$, write $H_m^{(j)}$ for the exponent retaining alternative $j$ and both nulls. With $s_1=\sqrt V a$ and $s_2=\sqrt V\sqrt{b(a)^2+k^2a^4}$, the exact coefficients from (132) are
+
+$$
+H_m^{(j)}(\epsilon)=mI+n x_\epsilon^{(j,\mathrm{bin})}+o(n),
+\qquad x_\epsilon^{(j,\mathrm{bin})}=L_{1j}+s_j\Phi^{-1}(\epsilon).
+$$
+
+They agree at exactly one level,
+
+$$
+\epsilon_c=\Phi\!\left(\frac{L_{11}-L_{12}}{s_2-s_1}\right)\in(0,1/2). \tag{145}
+$$
+
+Alternative 2 has the smaller binary coefficient below $\epsilon_c$ and alternative 1 has the smaller coefficient above it. For each fixed $\epsilon$ away from that crossing the same strict order holds for the finite-copy exponents eventually. At each fixed $\epsilon$, every optimal compound effect has both alternative costs equal to its optimal worst cost for all sufficiently large even cuts.
+
+**Proof.** Equations (132) and (137) give
+$\liminf_m (H_m^{(j)}-H_m)/n\ge x_\epsilon^{(j,\mathrm{bin})}-x_\epsilon^{(3)}>0$ for both $j$. If one cost of a compound optimum were strictly below the worst cost, mix that effect with an optimizer retaining just the other alternative. Convexity preserves both null constraints. The retained cost decreases and, at a sufficiently small positive mixing weight, the formerly slack cost stays below the old worst cost, contradicting optimality.
+
+Equation (122) gives $s_2^2-s_1^2=(2/3)V\Delta a^3+O(a^4)>0$. Set $E_j=\Delta_j(\beta/\beta_j-\alpha/\alpha_j)$ in this section. The derivatives at zero of $(\alpha_j,\beta_j)$ are $(-p_-V,p_+V)$ for $j=1$ and $(p_-V,-p_+V)$ for $j=2$. Hence the derivatives of the ratio difference are $-1,+1$ and $E_1=-\Delta a+O(a^2)$, $E_2=\Delta a+O(a^2)$. With $A=A_1^0$, (129) becomes
+
+$$
+\frac{L_{1j}}{\chi^2}=\Delta g A^2-2\Delta g_j A B_j^0
+                           +(\Delta g_j+E_j)(B_j^0)^2.
+$$
+
+Subtract using $g_2-g_1=2a+O(a^2)$, $B_2^0-B_1^0=\tau a^2+O(a^3)$, $A=K_G a+O(a^2)$ and $B_1^0=K_R a+O(a^2)$. The result is
+
+$$
+\frac{L_{12}-L_{11}}{\chi^2}
+=\Delta(K_R-K_G)(4K_R+2g\tau)a^3+O(a^4)>0. \tag{146}
+$$
+
+Indeed $0<K_G-K_R<|K_R|$ and the larger allowed $\tau$ satisfies
+
+$$
+g\tau\le 2(K_G-K_R)\frac{u(u\coth u-1)}{\sinh u\cosh u-u}
+    < 2(K_G-K_R).
+$$
+
+The last inequality reduces to $u^2<\sinh^2u$. Both factors $K_R-K_G$ and $4K_R+2g\tau$ are negative. The difference of the binary coefficients is therefore affine in $\Phi^{-1}(\epsilon)$ with positive slope and positive intercept, giving (145) and the asserted ordering.
+
+For the Gaussian crossing with fixed drifts $c_j$ and fixed positive marginal variances, put $t_j(x)=(x-c_j)/\sqrt{\Sigma_{jj}}$. At correlation $\rho\in(-1,1)$ the rejection CDF is $\Phi(t_1(x))+\Phi(t_2(x))-\Phi_2(t_1(x),t_2(x);\rho)$. The $\rho$ derivative of the bivariate normal density equals its mixed derivative in the two coordinates. Gaussian tails justify differentiating under the integral locally in $\rho$. Integration over the lower rectangle gives $\partial_\rho\Phi_2(t_1,t_2;\rho)=\phi_2(t_1,t_2;\rho)>0$. Thus this Gaussian crossing increases strictly with correlation at fixed drifts and marginals.
+

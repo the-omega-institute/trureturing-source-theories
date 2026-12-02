@@ -1,0 +1,36 @@
+**Proposition 44.1 (One rotation parameter bounds all four measured offsets).** Refine repeated one-copy POVMs by particle sector and then by one-particle rank. Let $w$ be the rank-one effect weight measure in the one-particle sector, let $r,s$ be the high and low squared coordinates with $r+s=1$, and put $E_m=\int rs\,dw$. Along any subsequence with $E_m/h^2\to\infty$, all four normalized entropy offsets tend to minus infinity. Along any subsequence with $E_m=O(h^2)$, a further subsequence and a real $\lambda$ give, simultaneously for every pair,
+
+$$
+\limsup_m n(\mu_{ij}^{\rm POVM}-\mu_{ij})\le f_{ij}(\lambda). \tag{138}
+$$
+
+On that further subsequence the centered normalized score pair converges under either null to $Z$.
+
+**Proof.** The tested densities are block diagonal in particle sector. Forgetting the sector and the rank index in each slot recovers the original outcome law and preserves any original randomized decision. For a general outcome space, the sector trace measure dominates the one-particle effect measure. Its entrywise Radon–Nikodym derivative is a positive trace-one matrix almost everywhere. A measurable spectral decomposition in dimension two (with a fixed basis on a scalar eigenspace) gives the rank-one refinement. Within either scalar sector the conditional outcome randomization is label independent, so those sectors may be retained directly. The one-particle measure has mass $2$. For a vector $v$ defining a normalized rank-one effect, let $r=|v_H|^2$, $s=|v_L|^2$, and $z=\operatorname{Re}(\overline{v_H}v_L)$. The POVM identity gives $\int r\,dw=\int s,dw=1$ and $\int z\,dw=0$, with $|z|^2\le rs$.
+
+For a pair $(i,j)$ let $P_m=(x_i,c_j)$ and $Q_m=(y_i,e_j)$ collect the actual high and low null and alternative diagonals, respectively. Use $w_i,w'_j$ for the actual real off-diagonals. The two probabilities per unit weight are the coordinates of $rP_m+sQ_m+2z(w_i,w'_j)$. They lie in a fixed compact positive rectangle by the faithful gap, which also uniformly bounds every one-copy log likelihood ratio. Put $J_m(r)=rF(P_m)+(1-r)F(Q_m)-F(rP_m+(1-r)Q_m)$. The change in measured entropy from the original pinching is
+
+$$
+-\int J_m(r)\,dw+
+2\int z\nabla F(rP_m+sQ_m)\cdot(w_i,w'_j)\,dw+O(h^2E_m). \tag{139}
+$$
+
+The Hessian is bounded on the relevant rectangle and the off-diagonals are $O(h)$, which gives the uniform remainder. Along the segment $P_mQ_m$ the second derivative of $F$ is $(x'y-xy')^2/(xy^2)$. The numerator is constant there and is bounded away from zero by the limiting ratio separation. Comparison with a quadratic of the same endpoints gives $J_m(r)\ge C r(1-r)$ for a pairwise $C>0$. The linear term in (139) has magnitude at most $C'h\sqrt{E_m}$. On an unbounded-loss subsequence, division by $h^2$ proves the first assertion.
+
+Now partition the outcomes into $H=\{r\ge1/2\}$ and $L=\{r<1/2\}$. Their opposite-coordinate masses satisfy $\int_H s\,dw+\int_L r\,dw\le2E_m$ and their weight masses are $1+O(E_m)$. By Cauchy–Schwarz, $\lambda_m=h^{-1}\int_H z\,dw$ is bounded, and $\int_L z\,dw=-h\lambda_m$. Pass to a subsequence with $\lambda_m\to\lambda$. Replacing the gradients by $\nabla F(P_m)$ on $H$ and $\nabla F(Q_m)$ on $L$ costs $O(hE_m)$. The normalized linear term tends to $2\lambda(\nabla F(P)-\nabla F(Q))\cdot(\Delta A_i,\Delta_j B_j)$. The gradient difference is $(g-g_j,\beta/\beta_j-\alpha/\alpha_j)$.
+
+For fixed $0<\delta<1/2$, restrict to $H_\delta=\{s\le\delta\}$ and $L_\delta=\{r\le\delta\}$. Taylor expansion at the respective endpoints gives lower bounds $(D_H-o_m(1)-C\delta)s$ and $(D_L-o_m(1)-C\delta)r$ for $J_m$. The omitted parts of $H,L$ have $w$-mass $O(E_m/\delta)$, so omitting them changes each coherence integral by $o(h)$ at fixed $\delta$. On $H_\delta$ Cauchy–Schwarz gives
+
+$$
+\int_{H_\delta}s\,dw\ge
+   \frac{\left|\int_{H_\delta}z\,dw\right|^2}{w(H_\delta)}
+$$
+
+when the denominator is positive, and zero mass gives the required bound for $\lambda=0$. Since $w(H_\delta)\le1+O(E_m)$, the liminf of $h^{-2}\int_{H_\delta}s\,dw$ is at least $\lambda^2$. The same estimate holds for $r$ on $L_\delta$. Jensen's gap is nonnegative elsewhere. Take the subsequential liminf for fixed sufficiently small $\delta$, then let $\delta\downarrow0$. This bounds the normalized integrated loss below by $(D_H+D_L)\lambda^2$. Equations (136) and (139) now give (138).
+
+The coarse outcomes $H,L$ and the two scalar sectors converge in law to the original orbital outcomes. On $H$ the two log ratios differ from their high endpoint values by $O(s+h|z|)$, and on $L$ they differ from their low endpoint values by $O(r+h|z|)$. The squared differences integrate to $o(1)$ using the opposite-coordinate masses and the uniform gap. The joint covariance under either null therefore tends to $\Sigma$. For a fixed Fourier variable $t$, a centered bounded score pair divided by $\sqrt m$ has characteristic function $1-t^T\Sigma_m t/(2m)+O_t(m^{-3/2})$. Raising it to the $m$th power proves the claimed triangular-array CLT even when the outcome spaces vary.
+
+For the converse to the repeated equality, any feasible rule at threshold $L$ accepts null mass at most $e^{-zn}$ on words where a specified log likelihood $S_{ij}\le L-zn$, by its actual cost under alternative $j$. The union over the two scores costs accepted null mass at most $2e^{-zn}$. On an unbounded-loss subsequence the centered normalized scores are tight by the uniform variance bound, so no finite normalized threshold is feasible for fixed $\epsilon<1$. In the bounded case, take $x>X_{\rm rep}(\epsilon)$ and choose a row with $x>x_\epsilon((d_i+f_{ij}(\lambda))_j)$. For sufficiently small fixed $z>0$ the low-score union at $mI+n(x-z)$ forces limiting rejection strictly above $\epsilon$. Apply the joint CLT with the coordinatewise upper bounds (138), allowing an arbitrarily small positive margin. If some POVMs attained the threshold on infinitely many cuts, the two subsequence cases would each contradict feasibility. This argument also bounds the supremum over POVMs.
+
+For achievability use the rotated PVM at $\lambda_*$, whose actual normalized offsets have the limits $d_i+f_{ij}(\lambda_*)$ of (134). The same joint covariance applies. Accept the union of the two null branches, each requiring both likelihoods to be at least $L+\log 2$. Each branch costs at most $e^{-L}/2$ under either actual alternative. For every $x<X(\lambda_*)$ at $L=mI+nx$, the limiting rejection is strictly below $\epsilon$ under both nulls. This proves the repeated equality in (137).
+

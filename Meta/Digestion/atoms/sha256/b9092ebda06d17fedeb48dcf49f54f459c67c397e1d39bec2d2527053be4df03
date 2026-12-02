@@ -1,0 +1,57 @@
+**Proposition 46.1 (Strict gain from the rotated spin refinement).** Fix $0<\epsilon<1$ and an optimizer $\lambda_*$ in (135). There are positive constants $\eta_i$ and columns $j(i)$ such that at each fixed normalized threshold $x$ below the following crossing, the common projection (144) is eventually feasible
+
+$$
+X_{\rm coll}^{\rm test}=
+\min_i x_\epsilon\big((d_i+f_{ij}(\lambda_*)+\eta_i\mathbf 1_{j=j(i)})_j\big)
+> X_{\rm rep}(\epsilon). \tag{142}
+$$
+
+**Proof.** On the actual Fock tensor power, measure the vacuum, single and double pattern, the Schur–Weyl spin on the single slots, and the low-orbital excitation $K$ within each spin in the basis rotated through $h\lambda_*$. This is one label-independent PVM, extending (52)–(54) of §18. For $l$ single slots and twice-spin $d=l-2r$, the number of low singles is $r+K$. Thus the PVM determines the four occupation counts of the rotated orbital PVM. Under either null, the spin marginal is unchanged by a basis rotation. Its null-eigenbasis coupling gives high-minus-low count $d-2k_i$, with $k_i$ the uniformly tight geometric null excitation. The law of large numbers for the eigenbasis counts gives $d/m\to\Delta$.
+
+Let $S_{ij}$ be the exact rotated orbital log likelihood sum on the four counts. Let $F_{ij}$ be the positive diagonal square root of the ratio of the actual rotated null and alternative diagonals. The tilted state $F_{ij}\sigma_jF_{ij}$ has trace one and the rotated null diagonal. Its squared coherence divided by $h^2$ tends to $G_{S j}(\lambda_*)$. Because the PVM determines the occupation counts, $F_{ij}^{\otimes m}$ is scalar on each outcome including its spin multiplicity space. The probability of that outcome under $\sigma_j^{\otimes m}$ is exactly its tilted probability times $e^{-S_{ij}}$.
+
+For a one-particle block with diagonals $(a_m,b_m)\to(\alpha,\beta)$ and squared off-diagonal $|w_m|^2/h^2\to G$, twist by $\operatorname{diag}(1,e^{v/2})$ on both sides. For $v$ in a fixed small interval about zero, the larger eigenvalue is
+
+$$
+a_m+\frac{e^v|w_m|^2}{a_m-e^v b_m}+O(h^4).
+$$
+
+The smaller-to-larger eigenvalue ratio stays bounded away from one. The symmetric-power trace is the larger eigenvalue to power $d$ times a uniformly bounded geometric factor. Under the conditional excitation moment, the determinant and scalar factors of the original spin block cancel. Trace cyclicity and tensor multiplicativity then give
+
+$$
+\begin{aligned}
+\frac1n\log\mathbb E[e^{vK}\mid\mathrm{pattern},\mathrm{spin}]
+ &=\frac dm G\psi(v)+o(1),\\
+\psi(v)&=\frac{e^v}{\alpha(\alpha-e^v\beta)}-\frac1{\alpha\Delta},&
+\psi(0)&=0,& \psi'(0)&=\frac1{\Delta^2},
+\end{aligned} \tag{143}
+$$
+
+uniformly for $d\le m$. This applies to the null with $G=G_{R i}(\lambda_*)$ and to the tilted alternative with $G=G_{S j}(\lambda_*)$.
+
+For each $i$ choose a mismatching $j(i)$ by Proposition 45.1 and put $k_i^{\rm lim}=G_{R i}(\lambda_*)/\Delta$. A sufficiently small fixed $v_i$ of the sign of $G_{R i}(\lambda_*)-G_{S j(i)}(\lambda_*)$ gives $v_i k_i^{\rm lim}-\Delta G_{S j(i)}(\lambda_*)\psi(v_i)>0$. Choose sufficiently small fixed positive tolerances $\delta_d,\delta_K$ and define
+
+$$
+E_i=\{|d/m-\Delta|\le\delta_d,\ |K/n-k_i^{\rm lim}|\le\delta_K\}.
+$$
+
+For the null, (143) with two small opposite tilts bounds both conditional tails exponentially on the allowed $d/m$ range, and the complementary spin blocks have null mass $o(1)$. For the tilted alternative apply exponential Markov with $v_i$ on the same blocks, using $v_i K/n\ge v_i k_i^{\rm lim}-|v_i|\delta_K$. The tolerances preserve a positive exponent uniformly, and averaging gives $\Pr_{\rm tilt}(E_i)\le e^{-2\eta_i n}$ for some fixed $\eta_i>0$ and all sufficiently large cuts. This argument also covers a zero squared-coherence limit. Under null $i$, $\Pr_i(E_i)\to1$.
+
+At threshold $L=mI+nx$, accept the union of the PVM outcomes in the two branches
+
+$$
+E_i\quad\text{and}\quad
+S_{ij}\ge L+\log 2-n\eta_i\mathbf 1_{j=j(i)}
+\quad\text{for both }j. \tag{144}
+$$
+
+By the exact tilt identity, the cost of branch $i$ under actual alternative $j$ is at most $e^{-L-\log 2+n\eta_i\mathbf 1_{j=j(i)}}$ times the probability of $E_i$ under that pair's tilted state. The estimate on $E_i$ following (143) bounds this product by $e^{-L}/2$ for the mismatching column, and the upper bound $1$ on the probability gives the same cost for the other column. The union is a common accepting projection with both actual costs at most $e^{-L}$.
+
+Under null $i$ its own branch suffices. The coarse counts have exactly the rotated multinomial law. By the joint CLT and $\Pr_i(E_i)\to1$, the limiting rejection is bounded above by
+
+$$
+\Pr\{\min_j(Z_j+d_i+f_{ij}(\lambda_*)+\eta_i\mathbf 1_{j=j(i)})<x\}.
+$$
+
+At the unshifted crossing the positive shift in one coordinate removes an open rectangle of positive Gaussian probability from the rejection event. Both row crossings therefore increase strictly, and so does their finite minimum, including at a tied minimum. For every $x<X_{\rm coll}^{\rm test}$ the limiting rejection bound under either null is strictly below $\epsilon$. Equations (142)–(144) give the strict separation in Theorem 43.1.
+

@@ -1,0 +1,15 @@
+**Theorem 43.1 (Exact repeated-POVM coefficient and strict collective advantage).** In the above physical deletion experiment, for every fixed $0<\epsilon<1$, along the full even-cut sequence,
+
+$$
+\begin{aligned}
+H_m^{\rm rep}(\epsilon)&=mI+nX_{\rm rep}(\epsilon)+o(n),\\
+X_{\rm rep}(\epsilon)&<
+\liminf_m\frac{H_m(\epsilon)-mI}{n}
+\le \limsup_m\frac{H_m(\epsilon)-mI}{n}\le x_\epsilon^{(3)} .
+\end{aligned} \tag{137}
+$$
+
+The orbital PVM rotated through $h\lambda_*$ attains the repeated coefficient for any maximizer $\lambda_*$ in (135). For each fixed $\epsilon$, the strict lower separation is witnessed by one common accepting projection on the actual Fock tensor power, at a threshold feasible under both actual costs for all sufficiently large cuts. The parameters and cut sequence are fixed independently of $\epsilon$.
+
+The repeated equality is proved in §44. Sections 45–46 give the common projection and its strict advantage. The unrestricted upper bound is from Proposition 40.1 and §41. Both alternatives remain operationally active by (132) and $x_\epsilon^{(3)}<x_\epsilon^{(2)}<\min_j x_\epsilon^{(j,\mathrm{bin})}$. Dropping either actual cost strictly improves the exponent at order $n$.
+
