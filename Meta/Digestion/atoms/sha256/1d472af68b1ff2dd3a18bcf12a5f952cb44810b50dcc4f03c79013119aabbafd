@@ -1,0 +1,12 @@
+**Theorem 9.1 (Leading last-boundary Bayes-risk separation).** For the exact subcritical Pell rows and policy classes above, $K>0$ and, uniformly over the common budgets,
+
+$
+\begin{aligned}
+R_j^{\rm ind}-R_j^{\rm keep}&=o(\alpha_j w_j),\\
+R_j^{\rm ind}-R_j^{\rm last}&=\alpha_j w_j[K+o(1)],\\
+R_j^{\rm keep}-R_j^{\rm last}&=\alpha_j w_j[K+o(1)].
+\end{aligned}
+$
+
+A final menu containing the scheduled last kick of a maximizing independent schedule and the cap kick $+\sqrt b$ attains a positive coefficient $K_2$. At $U=1/2$ the interval replay certifies $K_2>5\times10^{-15}$. In the unrestricted causal class the comparison gives $R_j^{\rm ind}-R_j^{\rm fb}\geq\alpha_j w_j[K+o(1)]$. The matching leading order for that class remains open.
+

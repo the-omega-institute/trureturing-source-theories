@@ -1630,3 +1630,135 @@ interior-budget endpoint in Proposition 8.2.
 [Second-order audit](../rotor-threshold-second-order-20261201/audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Sharp last-boundary separation at a fixed subcritical horizon
+
+Use the exact experiment of §8 with the equally likely arms and fresh runs. Before any randomization, fix a common $0<\alpha_j\leq1/2$ and impose both inequalities
+
+$
+\mathbb P_0(W_{\rm tot}>0)\leq\alpha_j,\qquad
+\mathbb P_1(W_{\rm tot}>0)\leq\alpha_j.
+$
+
+Here $W_{\rm tot}$ is the sum of the signed pre-reset increments in either arm. The controller sees the current first wrapped window before selecting a kick. The decoder uses the full wrapped record and revealed independent seed, including the second window of a zero-kick run.
+
+At the exact Pell tie $r_j=L$, put $\mu=2\sqrt2$, $A_j=e^{-g\mu j/2}$ and $w_j=A_j^2$ in the notation of §1. Choose $\kappa=\Delta^2\log(2)/(gL)$, $B=3.27$ and $b=B^2/(L\log(2))$. A normalized kick $x\in[-\sqrt b,\sqrt b]$ has limiting phase $\theta=\sqrt{L\log(2)}|x|$. Put $\eta=2^{-L^2}$ and define
+
+$
+\begin{aligned}
+a_0(\theta)&=\sqrt{5/4-\cos\theta},&
+a_1(\theta)&=\sqrt{1+\eta^2-2\eta\cos(L\theta)},\\
+I(\theta)&=2\bigl(a_0(\theta)^2+a_1(\theta)^2\bigr),&
+c&=I(0),\qquad d=I(\theta_*),
+\end{aligned}
+$
+
+where $\theta_*$ is the unique maximizer of $I$ on $[0,B]$. One has $\theta_*\in(3.22648,3.22650)$ and $T=4\log(d/c)/(d-c)\in(0.9679,0.9680)$. In particular $M_j=\lfloor(1/2)/w_j\rfloor$ gives a fixed subcritical horizon $U=1/2$ with $T-U>0.4679$. The results below hold for this design at any fixed $U\in(0,T)$ and $M_j w_j\to U$.
+
+In both last-boundary classes the initial seed fixes the $M_j-1$ prefix kicks. The controller can use the completed prefix, the current first window and independent randomization to select the last kick. In the keep-or-omit class the seed also fixes a free scheduled last kick $a$ and the final menu is $\{0,a\}$. In the interval class the final menu is $[-\sqrt b,\sqrt b]$. Write $R_j^{\rm keep}$ and $R_j^{\rm last}$ for their respective optimal Bayes risks. Each class optimizes its own prefix and initial mixture. Write $R_j^{\rm ind}$ for the optimum over observation-independent schedules and $R_j^{\rm fb}$ for the unrestricted causal optimum, all with the same two budgets.
+
+For independent Haar phases $u,v$ on the circle, let
+
+$
+\begin{aligned}
+D_\theta&=2a_0(\theta)\cos(2\pi u)+2a_1(\theta)\cos(2\pi v),\\
+r_\theta(s)&=\mathbb E[(D_\theta-|s|)_+],\qquad
+f(S)=\frac{e^{-S/8}}{\sqrt{2\pi S}},\\
+K&=\frac{f(dU)}2\int_{\mathbb R}
+\left[\max_{0\leq\theta\leq B}r_\theta(s)-r_{\theta_*}(s)\right]\,ds .
+\end{aligned}
+$
+
+**Theorem 9.1 (Leading last-boundary Bayes-risk separation).** For the exact subcritical Pell rows and policy classes above, $K>0$ and, uniformly over the common budgets,
+
+$
+\begin{aligned}
+R_j^{\rm ind}-R_j^{\rm keep}&=o(\alpha_j w_j),\\
+R_j^{\rm ind}-R_j^{\rm last}&=\alpha_j w_j[K+o(1)],\\
+R_j^{\rm keep}-R_j^{\rm last}&=\alpha_j w_j[K+o(1)].
+\end{aligned}
+$
+
+A final menu containing the scheduled last kick of a maximizing independent schedule and the cap kick $+\sqrt b$ attains a positive coefficient $K_2$. At $U=1/2$ the interval replay certifies $K_2>5\times10^{-15}$. In the unrestricted causal class the comparison gives $R_j^{\rm ind}-R_j^{\rm fb}\geq\alpha_j w_j[K+o(1)]$. The matching leading order for that class remains open.
+
+### 9.1. Exact boundary comparison and deterministic prefix limit
+
+The two leading sign pairs at the Pell tie have reset amplitude $A_j$. The inverse frequency formulas of §2 give limiting arm-1 attenuations $1/2,\eta$ and phases $\theta,L\theta$. The square-lattice identity of §7.1 bounds the other Fourier terms by $O(A_j^2)$ uniformly. The rate $I$ has a deficit of more than $0.1427$ against $I(\pi)$ on $[0,2\pi/L]$, is strictly increasing on $(2\pi/L,\pi)$ and satisfies $I''<-1.57$ on $[\pi,B]$. The derivative has opposite signs at the two stated endpoints for $\theta_*$. The interval replay also encloses $T$ and the support difference $S_B-S_{\theta_*}\in(0.00060,0.00061)$, where $S_\theta=2(a_0(\theta)+a_1(\theta))$. The exact row rates converge uniformly to $I$. In the $U=1/2$ design the audit bounds the finite-row gap $T_j-M_jw_j$ below by $0.4679$ for $j\geq11$.
+
+Let $\ell$ be the prefix log likelihood and $p=e^\ell/(1+e^\ell)$. The current first-window marginal $m_j(t)$ is common to both arms and leaves $p$ unchanged. Given a frozen action $x$, the exact conditional second-window density is $p_h^x(y\mid t)=f_h^x(t,y)/m_j(t)$, with the wrapped joint density $f_h^x$ of §8. Denote the conditional error after observing $y$ by $B_j(\ell,t,x)=\int\min\{(1-p)p_0^x,p p_1^x\}\,dy$. The conditional error at the boundary before observing $y$ is $B^-(\ell)=\min(1-p,p)$. For the posterior law $\rho_h$ of prefix work, the last action has exact conditional chance cost
+
+$
+H_h(\rho_h,t,x)
+=\int\rho_h(dv)\int\nu(dz)\frac{k_{\rm first}(t\mid z)}{m_j(t)}
+   \mathbf 1_{\{v+x^2+2xz>0\}},
+$
+
+where $\nu$ is the standard normal law and $k_{\rm first}$ is the first-window kernel. At fixed nonnegative prices the conditional objective adds $2(1-p)\lambda_0H_0+2p\lambda_1H_1$ to $B_j$ before minimizing over the last menu. Mixture averaging gives the two separate arm prices. At $x=0$ this recursion tests the prefix work and still uses the passive second window.
+
+Write $A=A_j,w=w_j,M=M_j$. Fixed nonzero integer combinations of the two leading frequencies eventually have nonzero second frequency. Thus Haar integration in $y$ at fixed $t$ converges to integration over independent phases, uniformly in translations and in continuous test families on compact parameter sets. The exact positive-part form of $B^--B_j$ and the uniform two-pair expansion then give
+
+$
+(B^--B_j)(As,t,x)=\frac A2 r_\theta(s)+o(A)
+$
+
+uniformly in $t,x$ and bounded $s$. The gain vanishes exactly for $|\ell|>C_XA$ since the last log likelihood increment has modulus at most $C_XA$. Each radius is at least its value at zero. Convexity in the scale of each centered symmetric cosine gives $r_\theta\geq r_0$. Symmetry and integration of the positive part give $\int_{\mathbb R}r_\theta(s)\,ds=I(\theta)/2$.
+
+For the deterministic prefix put $S_j=w\sum_{i<M}F_j(x_i^2)$, using the exact rate $F_j$ from §8.1. Under arm 0 the independent increments have mean $-wF_j/2+O(w^2)$, second moment $wF_j+O(w^2)$ and size $O(A)$. For every continuous compactly supported $k$, uniformly over prefixes,
+
+$
+A^{-1}\mathbb E_0[k(\ell/A)]=f(S_j)\int_{\mathbb R}k(s)\,ds+o(1).
+$
+
+The characteristic function of $\ell$ approaches that of $N(-S_j/2,S_j)$ on bounded frequencies. For the scaled increments the modulus has a uniform quadratic deficit near zero. On every compact frequency band away from zero the deficit is bounded below because the leading phases are exactly independent under joint Haar on the two windows and $D_\theta$ has interval support. Fourier inversion for tests with compact Fourier support gives a Gaussian majorant near zero after rescaling and an $O(A^{-1}\rho^{M-1})$ remainder with $\rho<1$. Translating a nonnegative band-limited majorant of a unit interval yields $\sup_z\mathbb P_0(|\ell/A-z|\leq1)=O(A)$. Smoothing compactly supported tests and applying this mass bound gives the stated limit. The mixture tilt $(1+e^\ell)/2$ equals $1+O(A)$ throughout the decision band.
+
+Consequently, for an actual nonempty compact phase menu $E_j$ and an actual fixed reference phase $\theta_{0,j}$ after the same prefix, optimization of the observation error gains
+
+$
+\frac{wf(S_j)}2\int_{\mathbb R}
+  \left[\max_{\theta\in E_j}r_\theta(s)-r_{\theta_{0,j}}(s)\right]\,ds+o(w).
+\tag{9.1}
+$
+
+The error is uniform because the conditional expansion is uniform in $t$, the band has mass $O(A)$ and the integrands belong to an equicontinuous family on a common compact support. Passage to a limiting menu uses Hausdorff convergence and convergence of the reference phase. For a scheduled phase versus zero, the integral relative to keeping the scheduled kick is zero.
+
+### 9.2. Both budgets and attainment of the leading coefficient
+
+Write $G$ for the Bayes gain over the passive row on a branch with its initial seed fixed, and $H$ for the average of its two unconditional positive-work probabilities. Initial mixing averages each arm's cost and gives $\mathbb E H\leq\alpha_j$. Given a complete transcript, the momentum law is a product tilt of independent standard normals with factors $1+O(A)$ of mean one. Its density and reciprocal have the moment bounds used in §8. Conditional on the transcript the product reference work is $N(Q,4Q)$ for total charge $Q>0$. Cauchy–Schwarz gives a uniform positive lower bound on the actual chance for $Q>0$ and an upper bound $Ce^{-Q/16}$ on its complement. For a deterministic whole-row schedule the unconditional chance in each arm is exactly $p_{\rm work}(Q)=\Phi(\sqrt Q/2)$. The gain of the independent optimum is $\alpha_j\gamma_j$, where $\gamma_j=\max_{Q>0}G/p_{\rm work}(Q)$ over deterministic schedules.
+
+The entropy estimate in §8.1 and the chain rule bound $G$ by $C\sqrt{w(Q_p+b)}$ for prefix charge $0<Q_p<\epsilon M$. The positive hazard lower bound then excludes these branches from near-optimal ratios for small fixed $\epsilon$. At $Q_p=0$ the prefix and last first window are passive, and the branch gain is at most $CA$ times the mixture probability of a nonzero last action. The same probability times a positive constant bounds $H$ from below. Branches with $H=0$ have zero gain. At $Q_p\geq\epsilon M$, $H=1+O(e^{-\epsilon M/16})$ for every last rule. Equation (9.1) bounds the keep-or-omit ratio by $\gamma_j+o(w)$. For the interval menu the reference uses $\theta_*$ after the branch's own prefix and has gain at most $\gamma_j$. Its risk is $\Phi(-\sqrt{S_j}/2)+o(1)$ by the deterministic weak limit. Strict decrease of that risk and $\gamma_j\to\Phi(-\sqrt{cU}/2)-\Phi(-\sqrt{dU}/2)$ force $S_j\to dU$ on any sequence competing for the best ratio. Equation (9.1) bounds the interval ratio by $\gamma_j+wK+o(w)$. Integrating these bounds uses the original two costs through $\mathbb E H\leq\alpha_j$.
+
+Every maximizing independent schedule has charge of order $M$ and $S_j\to dU$. Replacing its last kick by phase $\theta_*$ changes its work probability by an exponentially small amount, whereas (9.1) gives a gain of $wf(S_j)[d-I(\theta)]/4+o(w)$ for a scheduled phase $\theta$. Optimality and uniqueness force all phases to converge uniformly to $\theta_*$, using permutation invariance of the independent schedule. After such a prefix, a measurable last rule optimizing the exact second-window error realizes $w[K+o(1)]$ of active gain by (9.1). Activating this branch with probability $\alpha_j$ and running the passive row otherwise is feasible separately in both arms. The independent policy lies in the keep-or-omit class, giving the lower comparison for that risk.
+
+For the two-action menu, (9.1) gives $K_2=\tfrac12 f(dU)\int_{\mathbb R}(r_B-r_{\theta_*})_+\,ds$ and $K\geq K_2$. In the range $S_{\theta_*}+0.0001<|s|<S_{\theta_*}+0.0002$ the reference payoff vanishes. On the Haar box of circle radius $0.0005$ about zero in each phase, $D_B$ is within $0.000025$ of $S_B$ and the cap payoff exceeds $0.000375$. The interval length and box probability give an integral greater than $7.5\times10^{-14}$. At $U=1/2$ the replay gives $f(d/2)>0.14$ and the independent audit certifies the sharper bound $K_2>5.5365\times10^{-15}$.
+
+**Theorem 9.2 (Keep-or-omit signed-work logarithmic rate).** For the same exact rows, keep-or-omit class and separate common chance budgets as in Theorem 9.1, let $q_*=\theta_*^2/(L\log(2))$. The gain $R_j^{\rm ind}-R_j^{\rm keep}$ is strictly positive for sufficiently large $j$, and uniformly over the budgets
+
+$
+\lim_{j\to\infty}\frac1{M_j}
+  \log\left(\frac{R_j^{\rm ind}-R_j^{\rm keep}}{\alpha_j}\right)
+=-\frac{q_*}{8}.
+$
+
+The audit encloses $q_*/8$ in $(0.77762342933433452,0.77762342933433453)$.
+
+### 9.3. Matching work-tail bounds
+
+Near $\theta_*$ both limiting radii exceed the passive radii by a common factor $\lambda>1$. The positive-part payoff of $\lambda D_0$ exceeds $r_0$ by a uniform positive amount on a compact interval $|s|\leq S_0+\delta<\lambda S_0$. There the exact boundary comparison favors keeping the kick for large $j$. Outside that interval omission gives zero decision gain because the exact passive log likelihood increment has modulus at most $A(S_0+o(1))$. This proves weak dominance in conditional decision risk throughout the neighborhood of scheduled phases.
+
+For any keep-or-omit branch with $G/H>\gamma_j$, the ratio bounds and weak limits force $S_j\to dU$ and hence $Q_p/M\to q_*$ by uniform rate convergence and the strict unique maximum. The scheduled last phase must approach $\theta_*$ on these branches. A fixed phase deficit loses order $w$ in (9.1) against the fixed reference $\theta_*$, whereas division by $H$ at large prefix charge changes the gain by an exponentially small amount. Thus the branch's risk gain is bounded by the gain from always keeping its scheduled kick, at most $\gamma_j$.
+
+Pathwise the normalized signed work satisfies $W_{\rm tot}\geq W_p-2\sqrt b\,|Z_M|$ even when the last kick uses the current first window. Before that window $Z_M$ is independent of the deterministic prefix work $W_p\sim N(Q_p,4Q_p)$. Markov's inequality applied to $e^{-W_{\rm tot}/4}$ gives $1-H\leq C_b e^{-Q_p/8}$. For any fixed $\epsilon\in(0,q_*)$, integrating the branch ratio bound gives an upper gain of $C\alpha_j e^{-(q_*-\epsilon)M/8}$ for large $j$.
+
+For the lower rate use the single-kick deletion policy of Theory #200 §8.5 on a maximizing independent schedule, with full charge $Q$ and final scheduled charge $q_s$. It omits the kick on $|\ell|>C_XA$ and preserves active Bayes risk exactly. The two actual arm-wise chance savings have equivalent $\Phi(-\sqrt Q/2)(e^{q_s/8}-1)[1+O(A)]$. Activating at $\alpha_j/[p_{\rm work}(Q)-\min_h\Delta_h]$, where $\Delta_h$ is that arm's chance saving, keeps both inequalities feasible. Since $Q/M\to q_*$ and $q_s\to q_*>0$, the Gaussian work tail yields the matching lower logarithmic rate.
+
+### 9.4. Attribution and reproduction
+
+Theory #200 §8.5 credits the single-kick policy with preserving active risk on decisive prefixes and saving signed-work chance in both arms. Its gain over the independent optimum is of order $\alpha_j\Phi(-\sqrt Q/2)$ for the schedules here. Theorem 9.1 obtains the order-$\alpha_j w_j$ gain from the exact posterior decision near zero log odds with a choice among nonzero final kicks. Theorem 9.2 establishes optimality of the logarithmic rate within the keep-or-omit class.
+[Theory #200](https://github.com/the-omega-institute/trureturing-source-theories/pull/200)
+
+The proof companion gives the finite-row kernels, probability disintegration, local limit and uniform budget arguments. The independent audit records the adjudicated scope and a separate interval certification. Run the supplied interval replay with Python 3 and mpmath.
+[Proof](../rotor-subcritical-leading-term-20261202/proof.txt) ·
+[Interval replay](../rotor-subcritical-leading-term-20261202/replay.py) ·
+[Independent audit](../rotor-subcritical-leading-audit-20261202/audit.txt)
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,10 @@
+**Theorem 9.2 (Keep-or-omit signed-work logarithmic rate).** For the same exact rows, keep-or-omit class and separate common chance budgets as in Theorem 9.1, let $q_*=\theta_*^2/(L\log(2))$. The gain $R_j^{\rm ind}-R_j^{\rm keep}$ is strictly positive for sufficiently large $j$, and uniformly over the budgets
+
+$
+\lim_{j\to\infty}\frac1{M_j}
+  \log\left(\frac{R_j^{\rm ind}-R_j^{\rm keep}}{\alpha_j}\right)
+=-\frac{q_*}{8}.
+$
+
+The audit encloses $q_*/8$ in $(0.77762342933433452,0.77762342933433453)$.
+
