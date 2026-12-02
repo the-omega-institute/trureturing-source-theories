@@ -1,0 +1,346 @@
+Independent audit of conditional incidence in physical metric-graph DC inference
+2 December 2026
+
+Audited proof.txt, 569 lines
+SHA-256 0321f69ae74b4a438d317da90b36f6e075d4fb56ed39c188039bf49e9802a0b5
+This report uses the revision that added the greatest-common-divisor
+test and condensed the redundancy paragraph during the audit.
+
+Verdict
+
+The componentwise conditional-incidence theorem, the measurable
+classification for Borel policies, and the physical-pencil separation
+are sound with the stated subthreshold budget. The sharp count d is
+established for avoidance designs, with d fixed positive resolvent
+values as an upper bound. The unrestricted two-age recovery question
+remains open. The avoidance sentence at lines 365–372 needs an explicit
+old-shift qualification. Fresh randomization covers the second distinct
+age and later fresh locations. A subsequent extension at an already
+chosen location still needs its own avoidance check. Lines 490–492
+should identify the prescribed pencil H=hΠ explicitly. The proof of
+(7) applies to that pencil through every base point.
+
+1. Chart, histories and rank (lines 20–113 and 127–152)
+
+The chart and the reduction are physical at each fixed admissible lead
+length with D_ℓ>4Λ. The fixed Householder complement makes the variable
+heat and response block scalar under the mass congruence. Eliminating
+the old port uses the scalar core response n=f⁻¹m(h) and gives
+b_ℓ+a_ℓ² n/(1+κz tanh(ℓz)n), exactly (1). At positive s, the response
+value is positive definite and matrix inversion exchanges full response
+and admittance prefixes. The scalar fractional transformation and the
+shift h(s) have nonzero derivative, giving a reversible triangular
+change of jets. The target is a fixed affine function of ρ with
+positive slope, and total capacity is common. Interior coefficient
+perturbations preserve simple ordered negative roots, positive
+normalized residues, and the conductance and capacity margins.
+
+For each frozen prefix with r orders, coprimality and the degree bounds
+give the tangent-polynomial isomorphism (2). A frequency kernel is
+Π|H and the augmented kernel is hΠ|H. The jet equations P−QY_i=0
+through the prescribed order, and P(0)−ρQ(0)=0 at a specified ρ, are
+affine in the coefficients. On the old augmented kernel the next
+frequency row evaluates H/(hΠ) at its transformed location up to a
+nonzero scalar. At an old location ζ_i the canceled factor
+(h−ζ_i)^k_i leaves the first available Taylor coefficient. Holding the
+lower jets fixed also gives affine level equations for that extension.
+
+For every frozen numerical prefix with m≤d−2 and every nonempty
+component C of its augmented regular level, D F has rank m, C has
+dimension d−m, and ρ is a submersion there. The frozen augmented
+rank-drop test for the next scalar row is exactly (3). A nontrivial
+analytic wedge has intrinsic-volume-null zero set on a connected
+component. If the wedge vanishes on a relatively open patch it
+vanishes on C. In product charts with u=ρ an exceptional answer is
+ψ(u). If the answer is nonconstant on C, its additional critical set
+is intrinsically null and ψ has a local inverse elsewhere. Connected
+components and local charts suffice. A global inverse across distinct
+sheets or components would be an additional claim.
+
+The countable-reply claim is valid on the regular answer levels of a
+nonexceptional action. In each product chart with answer coordinate b,
+fix a free-coordinate point at which a tangential derivative of ρ is
+nonzero for some b. Constancy on an open piece of a slice forces this
+derivative to vanish at that same free-coordinate point by analyticity
+in the slice. The resulting nontrivial analytic function of b has
+discrete zeros. Countably many such charts cover the regular answer
+levels, and scalar coarea makes their exceptional replies null under
+an intrinsic density. At full augmented rank the submersion theorem
+gives nearby physical models on the same level with varying DC.
+
+2. Exceptional ages and frequency locations (lines 115–190)
+
+At a single x∈C choose any nonzero W in T_xC∩ker dρ. With b=deg H,
+ξ=e^(−z), ν=e^(−2ℓz) and c=D_ℓ/2, the response derivative (4) has
+leading term (2c^b H_b/F_*²) z⁻¹νξ^(d−b), where
+F_*=c^q+(κ/2)c^(q−1). Its uniquely shortest length is 2ℓ+d−b>0.
+Every other bidisk term adds m+2ℓn>0. The Gaussian inversion and a
+geometric majorant for the relative tail give exactly (5), including
+its nonzero sign for sufficiently small t at this witness. The same
+series is analytic at each t>0 by normal convergence for Re(1/t)>0.
+For the absolute heat scalar, add the heat of one fixed baseline.
+Its trace spectral representation is holomorphic for Re(t)>0 by
+exponential damping of the spectral measure.
+The zero set of this one tangent test contains all exceptional ages on
+C. It is discrete, finite on compact positive intervals and bounded
+away from zero for this C. Coincident longer lengths when 2ℓ is
+rational cause no cancellation of the shortest term. Taking the
+countable union over components of one history gives countability.
+Discreteness or a cutoff for that union does not follow.
+
+At any single x the quotient-polynomial image of T_xC∩ker dρ has
+dimension d−r−k−1 in the d−r−1 dimensional polynomial space.
+Every augmented-rank-defective location is a common root of that
+image. k+1 distinct roots impose k+1 independent divisibility
+conditions, contradicting its dimension. The bound is therefore
+k at a point and also on C, and it covers extensions and fresh values
+in one count. After two heat readings it is at most two transformed
+locations per component whenever the budget permits a further order.
+Since h is bijective on the positive axis, the count also applies to
+positive Laplace locations. For q=2 there is no subsequent order under
+the budget. The greatest-common-divisor test at lines 187–191
+is exact for pointwise failure because a location is a common root
+of a basis precisely when every polynomial in the image vanishes
+there. Testing its positive roots with (6) yields the componentwise
+list. With retained rows after a redundant reply, the same
+argument gives m_ret−r≤k because all actual frequency rows annihilate
+the retained tangent and its DC kernel has dimension d−m_ret−1.
+
+3. Incidence regularity and causal quantifiers (lines 193–396)
+
+Within each coincidence/order pattern, the parametric implicit charts
+use a nonzero model minor of D(F_p,ρ). They have product domains in
+(p,u,v), with u=ρ. The integral I over a compact interior rectangle is
+analytic in (p,a). Compactness gives a common local complex parameter
+neighborhood and bounded holomorphic integrands there. Nonnegativity
+on real parameters and analytic continuation on the chart fiber and
+then on C make I=0 an exact test. The corresponding u-derivative
+integral tests redundancy on I=0. The heat tangent witness and the
+frequency root bound give nontriviality in a for each p for the
+variable-action families. At any zero of finite order h in a, apply the
+implicit function theorem to ∂_a^(h−1)I, whose a derivative is nonzero.
+Per order the resulting neighborhoods admit a countable subcover.
+These analytic graphs cover the incidence locus, with membership
+tested by I=0 on the graph. A graph may leave the incidence locus
+as p varies. An old-shift extension has the location coordinate
+already fixed by p and uses its own test for the prescribed order.
+
+For arbitrary Borel feedback, freeze all previous queries, replies
+and the seed information that fixes the next row. No derivative of the
+policy enters the charts. The event at the reached component is Borel
+by taking a countable union of tests on charts containing the model.
+The exceptional sets at a given history and its regular components
+are countable unions. An ambient null graph may carry positive mass
+under an adaptive history law. If the old parameter map is analytic on
+an open history domain and the history law has a density, agreement
+with one graph on a positive-measure subset forces its pulled-back
+I=0 on a connected open portion. This conclusion gives an analytic
+exceptional branch there. The actual Borel policy can agree only on
+the measured subset. The first-age-fixed q=2 example satisfies the
+one-answer density hypothesis by one-age coarea.
+
+With an absolutely continuous prior and independent seed, the
+conditional density assertion is for almost every reached history of
+each fixed policy. Through the first distinct heat and until the
+second, companion Theorem A supplies full augmented rank. At a
+regular step scalar coarea conditions the current intrinsic density
+on the fixed new row. Orthogonal projection gives
+J_new = J_old |grad_fiber f_a| for the row Gram Jacobians. Free
+coordinates and the pivot determinants give Borel versions of these
+kernels after history substitution. This avoids a derivative of the
+history-dependent schedule and permits stopping and finite unrolling
+of jet prefixes with the shift held fixed throughout the batch.
+The pathwise statement at a regular point is valid for any frozen
+prefix. The probability assertion varies with the policy and prior.
+
+For a redundant reply, the countable-chart refinement preserves the
+induction. A chosen new chart lies inside the preceding labelled
+chart in the enlarged relation, so omitted replies stay fixed on
+the actual local fiber. Assigning labels multiplies the density by
+indicators. Conditioning further on a constant answer in a labelled
+chart leaves an intrinsic density there. A nonexceptional answer
+adds one retained row by coarea. At a nonconstant exceptional answer,
+the local inverse argument applies off an intrinsically null critical
+set. A positive-probability set of correct inversions lies in one
+fixed acquisition index, chart path and inverse chart from the
+countable cover. With that path fixed, its frozen parameters are
+functions of the actual recorded actions and replies, so the branch
+gives a Borel estimator without observing the label. Without a hit
+the terminal conditional submersion of ρ makes exact agreement with a
+fixed guess null. The equivalence concerns existence of a Borel
+estimator with positive exact success for the fixed policy and prior.
+It does not imply pointwise unique DC on an entire transcript.
+The finite budget bounds the number of informative rows. Cache-only
+tails, if allowed, are measurable replays from the finite informative
+record and seed as in the predecessor.
+
+For the avoidance corollary, atomless draws conditional on the full
+past give zero probability to the countable forbidden set for each
+fresh action. Conditional model independence preserves the fiber law
+when fixing that draw. At an old-shift extension the conditional
+location is an atom and its direct incidence condition still has to
+be avoided. Random selection of that shift at an earlier history
+does not supply atomlessness when it is extended. The Borel interval
+selector is valid for fresh actions. The forbidden graphs provide
+countably many Borel partial values and nested rational closed
+subintervals give a measurable limit avoiding all of them within the
+window. Conditional non-recovery follows for the qualified class.
+The upper bound follows because two monic laws agreeing at d fixed
+distinct shifts have a cross numerator of degree ≤d−1 with d roots.
+
+4. Shortest Gaussian, high pencil coefficients and analytic division
+   (lines 398–517)
+
+With H=hΠ monic of degree b=r+1 the pencil has rational difference
+uH/[Q(Q+uV)], which fixes frequency and DC exactly. Lagrange
+interpolation at −λ_i gives
+v_* = −Σ H(−λ_i)/(α_i Q'(−λ_i)²).
+All summands before the minus sign have the same sign. Comparing the
+top coefficient of UQ−PV gives w_*=v_* below top degree and
+w_*=v_*+1 at the top. At the top b=2q−2, r≥1 and H(−λ_i)>λ_i^b
+by strict positivity of the shifts. Weighted Cauchy–Schwarz and
+Σ(−λ_i)^(q−1)/Q'(−λ_i)=1 give v_*<−1. Hence the leading term of
+D_1=V+KU has nonzero normalized coefficient
+F_1(0,0)=c^(q−1)(v_*+(κ/D_ℓ)w_*), so γ=−F_1(0,0)/F_*≠0.
+
+Indeed h=cξ⁻¹(1−ξ)², K=(κ/2)ξ⁻¹(1−ξ²)(1−ν)/(1+ν), and
+a_ℓ² f⁻¹=2z⁻¹νξ⁻¹(1−ξ²)/(1+ν)². The [u^j] coefficient at line 416
+comes from (−D_1/D)^(j−1) times a_ℓ² f⁻¹ H/D². This gives shortest
+length L_j=2ℓ+d−b+j−1 with coefficient C_0γ^(j−1),
+C_0=2c^b/F_*², as in (7). On a bidisk of radius δ/j the holomorphic
+unit G satisfies |G−1|≤Cδ/j, so W G^(j−1) stays bounded independently
+of j. Cauchy and the Gaussian gaps bound the relative tail by the
+geometric sum on line 432. Both ratios tend to zero for every fixed finite
+t>0 and ℓ>0. The leading term therefore persists even if the first
+pencil derivative is zero. Ordinary derivatives are j! times the
+Taylor coefficients.
+
+For any bounded complex u-disk, F_0+uξF_1 is nonzero on a sufficiently
+small fixed bidisk. Cauchy coefficients on that bidisk grow at most
+geometrically in m+n, while the inverted Gaussians decay quadratically
+in m+n in the exponent. The inverse series glues to an entire function
+of u at fixed t. For a local real physical segment, termwise Laplace
+integration for large s and continuity give equality with the
+physical heat difference by Laplace uniqueness. The continuation is
+in the pencil parameter in coefficient space.
+
+For a polynomial relation among distinct ages and the constant,
+choose the largest age T with nonzero multiplier and its highest
+degree H_0. In coefficient n its term uses j=n−H_0. Terms for the
+same T with smaller multiplier degree lose an exponential in n
+because their Gaussian lengths increase by a positive integer.
+Terms at smaller ages lose exp(−c n²+O(n)), with c>0. The ratios of γ
+powers for fixed shifts are bounded constants. The dominant term
+survives, proving linear independence over C(u) after clearing
+denominators. This is an extension of the one-age high-coefficient
+argument, with a separate entire-continuation step.
+
+The quotient of heat deficits at two distinct ages is meromorphic on
+the complex u-plane. Its denominator is a nonconstant entire function.
+An algebraic germ would yield an algebraic identity globally by
+clearing denominators and analytic continuation. The leading
+coefficient of that equation bounds the possible finite poles and
+the polynomial root bound gives polynomial growth outside a disk.
+Removing the finite poles then gives a polynomial by Cauchy estimates.
+Rationality contradicts the just-proved independence. This proves
+transcendence of the local quotient even at a removable zero at the
+base point.
+
+For a second-age collapse, the first heat and DC are regular
+coordinates on the old affine frequency slice. Integrating in the
+first-heat coordinate proves (8). Fixing DC makes the level locally
+a regular common heat level in that affine frequency-and-DC slice,
+and restriction of the cofactor to the prescribed pencil gives the
+transcendental quotient above. For a frequency collapse after two
+heat readings, dg−ψ'(ρ)dρ is a nonzero combination of the independent
+heat rows modulo dρ on E. After imposing g and DC their restricted
+rank is exactly one. The old both-heat-and-DC level and the regular
+hypersurface of the surviving heat in E' both have dimension dim E−3.
+Their inclusion is locally open by equal dimension and the inverse
+function theorem. Division and the pencil for the enlarged frequency
+prefix follow, including when g was redundant. This rules out a
+rational cofactor on that pencil. The required shared nonlinear
+analytic heat level is still possible within the logic of the proof.
+
+5. Exact predecessor references and matched causal data
+
+The local metric-mixed-adaptive-unrestricted-20261202/proof.txt
+has SHA-256 092f555ad6b537d36ef7ff889134303a15b5ed941928df87bac197239fc78392,
+matching Theory §22. Its §1, lines 6–55, gives the chart, physical DC
+and scalar response. Its §2, lines 98–155, gives the affine frequency
+fibers and sequential coarea. Its Theorem A and §3, lines 166–242,
+give the one-heat theorem in arbitrary position, including subsequent
+jet extensions. Its §4, lines 246–287, gives the Gaussian
+normalization, inversion and joint local analyticity. Its §7,
+lines 618–629, already notes discrete witness ages at a point.
+The componentwise and parametric claims here add the fiber identity
+test. The companion's independent audit at
+../metric-mixed-adaptive-audit-20261202/audit.txt agrees on the
+physical, one-heat and coarea inputs.
+
+The local Theory path docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md
+at commit 0077dccc307b9958f6857da5b584f915b93929ef has Git blob
+a7df66751d8b73e930f2547e9ba31d01eb943130. Sections 6 and 8 give
+the lead elimination, physical family and frequency sampler. Theorem
+18.1 is the terminal one-age version, and (18.1)–(18.4) already give
+the prescribed signed high coefficients and shortest-Gaussian tail.
+Theorem 21.1 is the unrestricted one-age result in any position.
+Theorem 19.1 and Proposition 19.2 use fixed early schedules. Theorem
+20.1 treats the deterministic noise modulus and uses those estimates.
+Theorem 21.2 gives the early exponential band and Proposition 21.3
+the fold at its boundary. Theorem 10.1 gives a single conull model set
+for a predeclared countable menu, outside a countable set of admissible
+short lead lengths. It cannot replace conditional incidence for
+arbitrary real-valued feedback at a specified length.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/0077dccc307b9958f6857da5b584f915b93929ef/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md
+
+The two trureturing file paths at a8de6612b929851e908d292daf99c532853574ef
+were verified against the local Git blobs. The interpolation file
+contains multiset_nodal_dvd_iff_jets and weightedNewtonTail_injective
+as private lemmas, with weightedNewtonTail_uniform_lower public.
+The finite causal file defines Program.node with child indexed by the
+observed outcome and proves program_graph_correspondence and
+causal_schedule_realization. These are the comparators described in
+§6. The continuous-fiber argument is an ordinary proof. The Mathlib
+files at 56a005855ea17e0b0958f73ec801ae140b0a1679 contain the two
+AnalyticOnNhd identity theorems under the names and paths given at
+lines 543–548.
+
+The primary-paper checks use archived extracts and the local source
+audit, with Avdonin–Kurasov verified at publisher-abstract level.
+Post Lemma 5.5 and Theorem 5.7 give the Weyl and resolvent comparison
+at the equilateral parameter 1−cos√z. Dörfler–Bullo §2.1 and Lemma
+2.1 give the finite Kron Schur complement. Avdonin–Mikhaylov–Nurtazina
+§§1–4 concern wave/Schrödinger inverse data on trees and leaf peeling.
+The tree uniqueness comparator uses a reduced matrix function or
+time-interval response. The cyclic physical experiment here uses
+finitely many values or prefix orders.
+https://arxiv.org/pdf/0712.1501v2
+https://arxiv.org/pdf/1102.2950v1
+https://arxiv.org/pdf/2505.07466v1
+https://doi.org/10.3934/ipi.2008.2.1
+
+The matched-data law statement is Theory §2, line 69, and the archived
+original manuscript lines 296–304, preserved at lines 325–333 of
+../metric-diffusion-audit-20261201/codex.log and qualified at lines
+112–120 of its audit.txt. For one pair matching every allowable query
+in a menu, the same conditional noise and probe laws give the same
+next-reply kernel at a shared history and action. The common policy
+and seed law give the same action and stop kernels there. Induction
+therefore gives identical transcript laws. Half the target gap is the
+two-model lower bound in expected absolute or norm loss by the
+triangle inequality, attained by the midpoint in the target space.
+Theory §6 gives prescribed mixed tip aliases for sufficiently small
+lead lengths, with the length threshold allowed to depend on the
+prescribed schedule. These fixed-menu claims do not handle arbitrary
+new noisy queries after a matched path.
+
+The present manuscript's matching assertion at lines 359–363 is
+pathwise and noiseless. At a reached augmented-regular point, the
+local physical siblings agree on the frozen observations. They replay
+the same actions, replies and stopping decision with the same fixed
+seed by causal induction. With redundant rows the same reasoning
+works on a retained local chart that fixes the omitted replies.
+A sibling can depend on the actual history and seed. A single
+different-DC pair with identical laws under every seed or under
+arbitrary new transcript-dependent actions is outside this conclusion.
