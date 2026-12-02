@@ -1,0 +1,12 @@
+### 44.4. Sources and verification
+
+Wu v1 supplies the cubic coefficient, physical normalization and sharp one-qubit bound. This appendix continues Theorem 42.1 in Theory #221 (merge 92f31b66f66141a5270ad09ee79ee00036f11835) and the high-purity exclusion of Theory #223 (merge 9309155a3be46973bb0d06b6e1dd4d12055738a9). The new cold upper interval is $[91/500,1/5)$, adjoining the closed interval of Theorem 42.2. The low cold extension, full-row Jensen bulk bound, tightened warm cuts, and explicit sign comparison are relative to these preceding results. The complete proof and dependency-free exact replay accompany the independent audit, which also checked the 198 closed bulk cells by a separate rational computation. The sign of the deficit on the full residual sector remains open. [Wu v1, (3.54)–(3.55)][wu44-wu] · [Proof](../../wu-cold-small-occupation-20261202/proof.txt) · [Replay](../../wu-cold-small-occupation-20261202/replay.py) · [Independent audit](../../wu-cold-small-occupation-20261202/audit.txt)
+
+[wu44-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu44-187]: https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+[wu44-194]: https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+[wu44-202]: https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+[wu44-206]: https://github.com/the-omega-institute/trureturing-source-theories/pull/206
+[wu44-221]: https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+[wu44-223]: https://github.com/the-omega-institute/trureturing-source-theories/pull/223
+

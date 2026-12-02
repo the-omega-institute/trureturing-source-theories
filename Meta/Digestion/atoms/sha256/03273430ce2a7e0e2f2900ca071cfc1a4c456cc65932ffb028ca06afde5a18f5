@@ -1,0 +1,6 @@
+**Theorem 44.2 (Warm cuts with the physical CAR gain).** Suppose $2\le r\le4$, $16\le R<\infty$, and $0\le q\le1/5$. For every complex trace-one PSD state on the two modes, of any rank, either condition $0\le w\le1/500$ or $4/25\le w\le1$ implies
+$$
+\Delta(\rho)>\frac{\alpha(R)}{\alpha(r)}J_r^{\rm gain}+\frac1{2000}.
+$$
+At $r=2$, the same bound holds throughout $0\le w\le1/14$ for every finite $R\ge16$.
+

@@ -1,0 +1,12 @@
+**Proposition 44.4 (Negative cold remainder on the Gibbs pinch).** At $(r,R)=(2,16)$, in the above cold-first CAR order, the faithful state
+$$
+\rho=\frac1{9\cdot4097}
+\begin{pmatrix}
+1&0&0&64\\
+0&8&0&0\\
+0&0&4096&0\\
+64&0&0&32768
+\end{pmatrix}
+$$
+has $P=D$, $C_2(P)=0$, $-14/10^7<F<-13/10^7$, $75/10^7<J_2^{\rm gain}<77/10^7$, and $\Delta>6/10^6$. Its occupations lie strictly inside the window in Corollary 44.3 and its signed sum is below that corollary's cap. At every finite pair $2\le r\le4$, $R\ge16$, sufficiently small nonzero real $\varepsilon$ gives the same sign comparison $F<0<\Delta$ and $C_r(P)=0$ for the faithful state $\rho_\varepsilon=D+\varepsilon K$, where $K=|00\rangle\langle11|+|11\rangle\langle00|$.
+

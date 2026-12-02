@@ -1,0 +1,13 @@
+**Theorem 44.1 (Strict cold cuts and uniform bulk bound).** In the physical conventions above, take any finite $1\le r\le R$ with $R\ge16$. For every complex trace-one PSD state on the two modes, at every warm occupation and including all ranks, the cold remainder $F=\Delta-C_r(P)-J_r^{\rm gain}$ satisfies
+$$
+\begin{aligned}
+F &> \frac7{1000}\gamma_R
+&&\text{if }0\le q\le \frac2{5R^3},\\
+F &> \frac{q\gamma_R R^2}{1000}
+&&\text{if }\frac{91}{500}\le q\le\frac15,\\
+F &> -\frac{27}{1000}\gamma_R R^2
+&&\text{if }0\le q\le\frac15.
+\end{aligned}
+$$
+At $(r,R)=(2,16)$ the first two comparison margins exceed $38/10^7$ and $25/10^6$, respectively.
+

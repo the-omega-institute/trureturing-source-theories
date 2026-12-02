@@ -1,0 +1,11 @@
+## 44. Cold and warm occupation cuts for Wu's cubic CAR deficit
+
+Use the physical normalization of §§42–43. The cube-root Gibbs odds are $1\le r\le R<\infty$, with $r$ warm and $R$ cold. In cold-first order $00,01,10,11$ the jumps are $J_R=e\otimes I$ and $J_r=Z\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Write $\Delta=E_R+E_r-\alpha(R)D_{\rm rel}(\rho\Vert D)$ for the normalized physical deficit of a complex trace-one PSD density $\rho$, with $D=d_R\otimes d_r$, $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$ and $E_t$ as in §43. At $s=3$ the exact coefficient and rates are
+$$
+\alpha(R)=\alpha_3^\ast(3\log R),\qquad
+\alpha(t)=\frac{3(t^2-1)}{4(t^2+t+1)\log t},\quad
+\alpha(1)=\frac12,\qquad
+\gamma_t=\frac9{4(1+t^3)}.
+$$
+Let $q=\rho_{00,00}+\rho_{01,01}$ and $w=\rho_{00,00}+\rho_{10,10}$ be the actual cold and warm empty occupations. Let $P$ be the cold occupation pinch of $\rho$, and use the conditional warm deficit $C_r(P)$ and signed gain $J_r^{\rm gain}=E_r(\rho)-E_r(P)$ of §42. Both terms are nonnegative. Blocks of mass zero contribute zero to $C_r(P)$. The signed split is $\Delta=F+C_r(P)+J_r^{\rm gain}$, where $F=E_R(\rho)-\alpha(R)\bigl[D_{\rm KL}((q,1-q)\Vert\operatorname{diag}d_R)+D_{\rm rel}(\rho\Vert P)\bigr]$. [Theory #194, §39.1][wu44-194]
+

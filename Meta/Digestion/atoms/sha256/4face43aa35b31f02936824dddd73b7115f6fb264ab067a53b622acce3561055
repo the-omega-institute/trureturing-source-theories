@@ -1,0 +1,4 @@
+### Proof of Corollary 44.3
+
+The cold cuts close the stated low interval and $[91/500,1/5]$. Theorem 42.2 already covers $[1/5,7/20]$ with the same margin and the full signed split, and Theorem 40.1 covers $[7/20,1]$. The bulk inequality bounds the signed sum and Theorem 44.2 excludes the warm edges. Theorem 43.1 gives $\Delta>3/1000$ for $1-\lambda_{\max}(\rho)\le10^{-6}$ at every occupation and rank in this odds bracket. The preceding marginal and matched-basis exclusions apply on their respective domains. [Theory #221][wu44-221] · [Theory #202][wu44-202] · [Theory #223][wu44-223]
+

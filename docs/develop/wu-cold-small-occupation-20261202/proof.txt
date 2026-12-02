@@ -1,0 +1,455 @@
+Wu (3.54) at the exact cubic coefficient in the low-occupation sector
+2 December 2026
+
+1. Results
+
+Let 2 <= r <= 4 and 16 <= R < infinity. Use cold-first CAR order
+00,01,10,11, with q and w the actual cold and warm empty occupations.
+Let P be the cold occupation pinch of an arbitrary complex PSD
+trace-one state rho. Write C_r(P) for the sum of the two actual warm
+conditional deficits and J_r^gain for the signed warm energy increase
+from P to rho. Both are measured at the original physical jumps.
+Set gamma_R = 9/[4(1+R^3)] and alpha = alpha_3^*(3 log R).
+
+At this exact coefficient the normalized physical deficit satisfies
+
+  Delta(rho) > C_r(P)+J_r^gain + (7/1000) gamma_R
+      for 0 <= q <= 2/(5R^3),                               (A)
+
+  Delta(rho) > C_r(P)+J_r^gain + q gamma_R R^2/1000
+      for 91/500 <= q <= 1/5,                               (B)
+
+  Delta(rho) > C_r(P)+J_r^gain - (27/1000) gamma_R R^2
+      for 0 <= q <= 1/5.                                    (C)
+
+The cold estimates (A)–(C) also hold for all finite 1 <= r <= R
+with R >= 16. In the requested odds bracket, put
+theta = 1-alpha(R)/alpha(r). With the same q restriction as (C),
+
+  Delta(rho) > (1-theta) J_r^gain + 1/2000
+      if w <= 1/500 or w >= 4/25.                           (D)
+
+At r=2 the conclusion (D) also holds for w <= 1/14, at every R>=16.
+All the estimates allow complex coherences and all ranks. Both
+endpoints of every closed occupation cut are included.
+
+At (2,16) the margins above C_r(P)+J_r^gain in (A) and (B) exceed
+38/10^7 and 25/10^6, respectively. Any negative state surviving the
+occupation cuts in the requested odds bracket must satisfy
+
+  2/(5R^3) < q < 91/500,    1/500 < w < 4/25,
+  C_r(P)+J_r^gain < (27/1000) gamma_R R^2.                   (E)
+
+At r=2 the warm lower endpoint strengthens to 1/14 for every R>=16.
+At (2,16) the cold lower endpoint is 1/10240. The prior marginal,
+spectral and matched-basis exclusions still apply. In particular,
+Theory #223 §43, Theorem 43.1 (merge
+9309155a3be46973bb0d06b6e1dd4d12055738a9) gives Delta>3/1000
+when 1-lambda_max(rho)<=10^(-6), at every occupation and rank in
+this odds bracket. Any negative state must also satisfy
+1-lambda_max(rho)>10^(-6).
+
+The cold remainder itself can be negative inside (E). Section 6
+gives an exact benchmark state with C_2(P)=0, a cold remainder below
+-13/10^7, and a full physical deficit above 6/10^6. A perturbation
+of Gibbs gives the same strict sign pattern at each pair of odds
+in the requested bracket.
+
+2. Physical normalization and audited inequality
+
+Use e=|0><1| and Z=diag(1,-1), with J_R=e tensor I and J_r=Z tensor e.
+These follow from the fermionic swap of warm-first coordinates.
+Put d_t=diag(1,t^3)/(1+t^3), D=d_R tensor d_r, G=D^(1/6), and
+
+  gamma_t = 9/[4(1+t^3)],
+  alpha(t) = 3(t^2-1)/[4(t^2+t+1) log t],   alpha(1)=1/2.
+
+For nonzero X>=0 put Y=GXG and rho=Y^3/Tr Y^3. The deficit in Wu v1
+(3.54) at s=3 is Tr Y^3 times
+
+  Delta(rho) = E_R(rho)+E_r(rho)-alpha D_rel(rho||D),
+  E_t(S) = gamma_t [Tr S(t^3 J_t J_t*+J_t* J_t)
+          -t^2 Tr(S^(2/3) J_t S^(1/3) J_t*)
+          -t Tr(S^(1/3) J_t S^(2/3) J_t*)].                 (1)
+
+Every density is realized by X=G^(-1)rho^(1/3)G^(-1). Here and below
+logs are natural and x log x has value zero at x=0. The signed split
+of Theory #194 §39.1, also audited on Dec 2, is
+
+  Delta = F + C_r(P)+J_r^gain,
+  F=E_R(rho)-alpha[k_R(q)+H],
+  H=D_rel(rho||P),  k_t(u)=D_KL((u,1-u)||diag d_t),          (2)
+  C_r(P)=sum_i m_i [E_r(sigma_i;e)-alpha D_rel(sigma_i||d_r)],
+  J_r^gain=E_r(rho)-E_r(P).
+
+Here rho=[[A,C],[C*,B]], P=diag(A,B), m=(q,b), b=1-q, and sigma_i
+is the normalized block of mass m_i. Terms of mass zero are omitted.
+The warm energy on a block uses e in (1), since the overall negative
+sign on the other block cancels in the two mixed traces. The entropy
+split is valid on the support of P, which contains that of rho since
+rho<=(rho+(Z tensor I)rho(Z tensor I))=2P. Lieb trace concavity gives
+convexity of E_r. Conjugation by Z tensor I preserves E_r, so pinching
+gives J_r^gain>=0. Wu's one-qubit theorem and monotonicity of alpha(t)
+give C_r(P)>=0. More precisely, as in Theory #206 §41,
+
+  C_r(P)+J_r^gain >= theta E_r(rho)+(1-theta)J_r^gain.        (3)
+
+Indeed each summand of C_r(P) is at least theta times its pinched
+energy by the one-qubit inequality at alpha(r), and the pinched
+energies add to E_r(P). The reciprocal of alpha(t) is
+(2 beta/9)(coth(beta/6)+coth(beta/3)) with beta=3 log t. Its increase
+follows from that of x coth x on x>0.
+
+Let v=||(sqrt rho)_01||_HS^2 for the cold pinch, and h the binary
+entropy. In Theorem 42.1 of Theory #221, measuring both cold
+occupations in the canonical purification vec(sqrt rho) gives the
+table [(q-v,v),(v,b-v)], whose two marginals are (q,b). Write I_q(v)
+for its classical mutual information. The audited entropy bound is
+H <= h(q)-I_q(v). In either cold block of mass m the audited estimates
+for the two compressed powers are
+
+  Tr[((rho^(2/3))_ii)^(3/2)] <= sqrt(m(m-v)),
+  Tr[((rho^(1/3))_ii)^3] <= m-v.
+
+Schatten Hölder then bounds the two cold mixed traces by
+M_1=[q(q-v)(b-v)]^(1/3) and M_2=[b(q-v)(b-v)]^(1/3).
+Theorem 42.1's signed lower bound (42.1), in the notation of (2), gives
+
+  F/gamma_R >= c_R-lambda_R q
+          +R^2(q-M_1)+R(q-M_2)+(alpha/gamma_R) I_q(v),        (4)
+  c_R=1-(alpha/gamma_R) log(1+R^(-3)),
+  lambda_R=R(4R+2)/(R^2+R+1).
+
+Thus all subsequent scalar inequalities apply before adding either
+actual warm term. The normalized formulas extend by continuity,
+including singular states, and require no inverse of a state or block.
+
+We use the constants
+
+  lambda_R<4,  c_R>887/1000,  alpha/(gamma_R R^2)>179/100,
+  mu=alpha/(gamma_R R^3)<113/1000,
+  3 mu log R >= 85/91.                                      (5)
+
+For mu use (4/9)(1+R^(-3))alpha(R) and monotonicity of both
+positive factors, reducing to R=16. At 16, alpha=255/(1456 log 2)
+and 56/81<log 2<25/36, by the logarithm series at z=1/3.
+The bound for c_R uses log(1+x)<=x. For the ratio with R^2,
+write it as [(R^2-1)/(R^2+R+1)](1+R^(-3)) R/(3 log R).
+The square-bracketed factor increases and equals 85/91 at 16.
+Since R/log R increases on R>=16, the expression is greater
+than (85/91)16/(12*(25/36))>179/100. The same bracketed factor
+gives the last bound of (5). In particular c_R-lambda_R q>0
+throughout 0<=q<=1/5.
+
+3. Small cold occupation
+
+Put a=R^3 q<=2/5 and y=R^3(q-v), so 0<=y<=a. Consider a>0
+first. In the mutual information of the two measured occupations
+keep just the row for the cold empty system occupation. Its
+conditional probability of the environment being empty is
+s=(q-v)/q=y/a. The KL divergence in this row gives
+
+  I_q(v) >= q D_KL((s,1-s)||(q,b))
+           >= (q-v) log(1/q)-q h(s).
+
+This drops the nonnegative term (v log(1/b)) in that row and
+the nonnegative divergence of the other row. Multiplying by
+alpha/gamma_R supplies 3 mu log R times y plus
+mu[-y log a-a h(y/a)]. Meanwhile
+
+  R^2 M_1 <= (a y)^(1/3),   R M_2 <= y^(1/3).
+
+This uses b-v<=1 and b<=1. In (4), keep c_R>=1-mu and drop
+(R^2+R-lambda_R)q>=0. The result is
+
+  F/gamma_R >= 1-(1+a^(1/3)) y^(1/3) + (85/91)y
+                   + mu[-1-y log a-a h(y/a)].
+
+The bracket is negative since -y log a <= -a log a <= 1/e.
+For fixed y the expression -y log a-a h(y/a) decreases in a
+on y<=a<=2/5. Its derivative on a>y is
+-y/a+log(1-y/a)<=0, and the endpoint is continuous. Thus replacing
+a by A_*=2/5 and mu by m_*=113/1000 produces the lower bound
+
+  f(y)=1-m_*-(1+A_*^(1/3)) y^(1/3)+(85/91)y
+               +m_*[-y log A_*-A_* h(y/A_*)]                (6)
+
+on 0<=y<=A_*. This function is convex because -y^(1/3) and
+-h(y/A_*) are convex. Its tangent at 33/100 is strictly above
+7/1000 at both endpoints. One can use
+f(33/100)>824/100000 and 0<f'(33/100)<1/2000 to obtain the
+margin directly. The replay checks both endpoint comparisons.
+The bound extends to q=0 by continuity. This proves (A).
+
+4. Bounds for intermediate and larger q
+
+In (4), if v>qb, replace it by qb for the numerical lower bound.
+Each M_i decreases with v and I_q(v)>=I_q(qb)=0. With the
+resulting v<=qb, write d=b-v/q in [0,b]. Set
+
+  A_q(d)=[(1+d/q)(b^2+qd)]^(1/3),
+  T_q(d)=(b/q)^(1/3) A_q(d).
+
+They equal M_1/q and M_2/q. For any q-interval [l,u] contained
+in (0,1/5], both decrease at fixed d in [0,1-l], since 1+d/q,
+b/q and b^2+qd decrease. For the last factor its derivative is
+d-2b<0. Also T_l(0)^3=(1-l)^3/l>1. Consequently
+
+  (1-T_q(d))/R >= (1-T_l(d))/16.
+
+If the numerator on the left is nonnegative this follows from
+T_l(d)>1. Otherwise use R>=16 and then the comparison of T_q
+and T_l.
+
+The full measured mutual information, divided by q, is
+
+  U_q(d)=D_KL((q+d,b-d)||(q,b))
+       +(b/q) D_KL((q-qd/b,b+qd/b)||(q,b)).                  (7)
+
+The first row is written in terms of the probability of the
+environment being empty, and the second row in the same order.
+We have U_q(0)=U_q'(0)=0. Twice differentiating gives
+
+  U_q''(s)=1/(q+s)+2/(b-s)+q/(b^2+qs).
+
+For l<=q<=u put b_l=1-l. On 0<=s<d<=b, the terms are bounded
+below, in order, by
+
+  1/(u+s),   2/(b_l-s),   l/(b_l^2+us).
+
+Integrate against (d-s)ds. This positive weight has total mass
+d^2/2 and mean s=d/3. Each reciprocal on the right is convex on
+the integration interval, so Jensen gives
+
+  U_q(d) >= d^2/2 [1/(u+d/3)+2/(b_l-d/3)
+                                +l/(b_l^2+u d/3)].          (8)
+
+Continuity covers d=b. This step preserves the small-occupation
+curvature in each row of the relative entropy, in place of
+replacing U_q by a global Pinsker constant.
+
+After dropping the positive field in (4) and dividing by q R^2,
+(5) and (8) give F/(q gamma_R R^2) >= V_(l,u)(d), where
+
+  V_(l,u)(d) = 17/16 -(1+((1-l)/l)^(1/3)/16) A_l(d)
+       +(179/200) d^2 [1/(u+d/3)+2/(b_l-d/3)
+                                    +l/(b_l^2+u d/3)].      (9)
+
+The function is convex throughout 0<=d<=b_l. The factor A_l is a
+weighted geometric mean of two positive affine functions and a
+constant with weights 1/3, hence concave. Each term d^2/(c+e d)
+has positive second derivative 2c^2/(c+e d)^3 there. If t is any
+interior test value, the smaller of
+
+  V(t)-t V'(t),   V(t)+(b_l-t) V'(t)                         (10)
+
+is a lower bound on the entire interval of d.
+
+For (B) use [l,u]=[91/500,37/200] with t=223/2000, and
+[l,u]=[37/200,1/5] with t=227/2000. Both endpoints in (10) exceed
+1/1000 with outward rational cube-root enclosures. The lower
+endpoints of the resulting values are greater than 0.00109
+and 0.00363, respectively.
+
+For (C) first consider 0<q<=1/500. Use the nonnegative entropy
+and field terms in (4), M_1<=q^(2/3), and M_2<=q^(1/3). This gives
+
+  F/(gamma_R R^2) >= -q^(2/3)-q^(1/3)/16 > -27/1000.
+
+For 1/500<=q<=1/5 use the 198 closed intervals
+[l,u]=[k/1000,(k+1)/1000], k=2,...,199. On each one the Fraction
+replay certifies (10), with the smaller endpoint replaced by
+zero if positive, to be strictly greater than -27/(1000 u).
+It tests a supporting line and bisects the depth interval by
+the certified sign of its slope if the current line is too low.
+The bound is on the entire depth interval, including its ends.
+Multiplying by q<=u proves (C). This finite check only uses
+rational cube-root bounds and covers the real parameter cells,
+including their boundaries. It uses neither sampling of physical
+states nor a cutoff in R. Use continuity at q=0.
+
+5. Including the signed warm terms
+
+For the actual signed warm jump, move the warm mode first by
+the fermionic swap. Schatten Hölder on the two compressed powers
+in (1) gives E_r(rho)>=e_r(w), with
+
+  e_t(w)=gamma_t (t w^(1/3)-(1-w)^(1/3))^2
+                         (t w^(1/3)+(1-w)^(1/3)).
+
+For example the mixed trace bound in (4) with v>=0 implies
+this at t=r, independently of the entropy estimate. It holds at
+w=0 and w=1 by continuity. The function e_t is convex in w since
+it is affine minus positive multiples of the two concave weighted
+geometric means. Its minimum is zero at (1+t^3)^(-1), so it
+decreases to this point and increases from it. For fixed w put
+x=(w/(1-w))^(1/3), so for w<1
+
+  e_t(w)=(9/4)(1-w)(t x-1)^2(t x+1)/(1+t^3).
+
+When t x<=1, the numerator decreases with t since
+the derivative of (z-1)^2(z+1) is (z-1)(3z+1).
+The denominator increases, so e_t(w) decreases there.
+On the other branch use e_t(w)=(9/4)w (1-z)^2(1+z)/(1+t^(-3))
+with z=1/(t x)<=1. The numerator increases with t and the
+denominator decreases. The endpoint statements follow by continuity.
+
+The monotonicity of alpha gives theta>11/25 for 2<=r<=9/4
+and theta>=9/26 for 9/4<=r<=4. To see the first comparison,
+evaluate 1-alpha(16)/alpha(9/4). The second uses
+1-alpha(16)/alpha(4)=9/26. Also theta>=71/156 at r=2.
+Combine (3) and (C) with gamma_R R^2<=9/(4R)<=9/64 to get
+
+  Delta > (1-theta) J_r^gain + theta e_r(w) - 243/64000.
+
+For w>=4/25 use e_r(w)>=e_2(4/25) on 2<=r<=9/4 and
+e_r(w)>=e_(9/4)(4/25) on 9/4<=r<=4, by the upper-branch
+monotonicities. For w<=1/500 use e_r(w)>=e_4(1/500) and
+theta>=9/26 on the lower branch. At r=2 and w<=1/14 use
+e_2(w)>=e_2(1/14) and theta>=71/156. In each case the indicated
+rational multiple of the endpoint energy exceeds
+243/64000+1/2000. These four strict comparisons are replayed.
+This proves (D) with a positive fraction of the actual CAR gain
+still explicit. Theorem 42.2 of Theory #221 covers q in [1/5,7/20]
+with the margin in (B) and the full signed split. Theorem 40.1 of
+Theory #202 covers q in [7/20,1]. Combining these results with
+(A) and (B) confines a negative state to 2/(5R^3)<q<91/500.
+In this range (C) and (D) give the signed-sum cap and warm
+occupation bounds in (E).
+
+6. Strict obstruction to dropping the warm energy
+
+At (r,R)=(2,16) put
+
+    rho = [[1,0,0,64],[0,8,0,0],[0,0,4096,0],[64,0,0,32768]]
+                                                   /(9*4097).
+
+The 00,11 submatrix has positive determinant before normalization
+since 32768>64^2, and the other two diagonal entries are positive.
+The pinch is exactly D, so q=1/4097, w=1/9, k_R(q)=0, C_2(P)=0
+and E_r(P)=0. These occupations satisfy (E)'s strict occupation
+inequalities, including the improved warm cut at the benchmark.
+The separate exact quantities have bounds
+
+  -14/10^7 < F < -13/10^7,
+   75/10^7 < J_2^gain < 77/10^7,
+   Delta > 6/10^6.
+
+For replay, write p,b_0,c_0,d_0,z for the normalized entries
+1,8,4096,32768,64. The two eigenvalues of the 00,11 block are
+lambda_±=(p+d_0±sqrt((p-d_0)^2+4z^2))/2. To evaluate diagonals
+of that block at power f, use the affine interpolation of f
+at its two eigenvalues. In (1) this state's two mixed traces
+only use diagonal entries of the powers. For the cold jump
+the products are between 00 and 10, and between 01 and 11.
+For the signed warm jump they are between 00 and 01, and
+between 10 and 11. The cross terms vanish because the sole
+coherence is between 00 and 11, so (1) applies directly
+with the physical sign. The entropy H is the sum of
+lambda_± log(lambda_±) less p log p+d_0 log d_0. The replay
+checks the energies of this finite faithful state and both signs
+of the asserted strict comparison between F and Delta. This
+fixture is on the already certified cold Gibbs marginal slice
+of Theory #187. It demonstrates the failure of the isolated
+cold remainder, including when its conditional warm deficit
+vanishes.
+
+There is a local version at every finite pair in the requested
+bracket. Let rho_epsilon=D+epsilon K for
+K=|00><11|+|11><00|, with epsilon real and sufficiently small.
+Its pinch is D and its cold and warm occupations are the Gibbs
+ones. These occupations lie in the new open occupation window
+(E), because R^3/(1+R^3)>2/5, q<=1/4097<91/500 and
+1/500<1/65<=w<=1/9<4/25. At r=2 we also have w>1/14.
+The warm energy tends to zero, so (E)'s upper bound on the
+signed sum holds for all sufficiently small epsilon.
+Its two corner Gibbs entries are u>0 and v_0=(rR)^3 u.
+For any scalar f, write f[u,v_0]=(f(v_0)-f(u))/(v_0-u).
+On this two-dimensional block the derivative of the matrix
+function f at D in direction K is f[u,v_0] K. This follows by
+interpolating on the two distinct moving eigenvalues, which
+change only at order epsilon^2. Differentiating the entropy
+gives H=epsilon^2 log[u,v_0]+O(epsilon^3).
+
+For the energy expansion, let p_0=1/3 and p_1=2/3 and use
+X_j=D^(-p_j/2) rho_epsilon^(p_j) D^(-p_j/2). Formula (1) is
+(9/8)Tr(D^(1/2) X_1 D^(1/2) L_t(X_0)), where L_t is the
+original positive mode generator. At epsilon=0 both X_j=I.
+Since L_t(I)=0 and Tr D L_t(A)=0, the only quadratic term
+uses one derivative of each X_j. Both L_R and L_r fix K.
+Their two jump sandwiches vanish on K, and the projected
+anticommutators give rate one. In the product of derivatives
+the factors (uv_0)^(-(p_0+p_1)/2) cancel the (uv_0)^(1/2)
+from the two D half-powers. Tr K^2=2. For either mode this yields
+
+  E_t(rho_epsilon)=(9/4) epsilon^2 x^(1/3)[u,v_0]
+                                         x^(2/3)[u,v_0]
+                       + O(epsilon^3).
+
+Here x^j[u,v_0] denotes the divided difference of x -> x^j.
+Dividing by the leading entropy coefficient gives alpha(rR),
+as follows by substituting v_0/u=(rR)^3 in the divided
+differences. Therefore F/H tends to alpha(rR)-alpha(R)<0,
+and Delta/H tends to 2 alpha(rR)-alpha(R)>alpha(R)/3.
+For the last inequality use strict increase of
+(t^2-1)/(t^2+t+1), and log(rR)<=3 log(R)/2 since R>=16 and
+r<=4. Thus C_r(P) is identically zero along this perturbation,
+and the strictly positive warm term exactly equals J_r^gain.
+The argument uses the same divided-difference Hessian as the
+local fixed-marginal inert-ancilla obstruction, now evaluated in
+the actual two-mode model with both physical energies.
+
+7. Replay and sources
+
+Run python3 -B replay.py. It verifies (5) and the supporting
+line in (6) by Fraction intervals. For (9) it verifies (10)
+on the two upper cells and every one of the 198 cells in (C).
+It also verifies the four rational warm cuts in (D), the
+benchmark margins in (A) and (B), and the finite-state
+obstruction. The replay uses ordinary rational bisection for
+roots and the first 18 terms of 2 arctanh(z) after binary
+rescaling to [1,2]. For z=(x-1)/(x+1) the upper remainder
+is 2 z^37/[37(1-z^2)]. There are no third-party dependencies.
+
+Wu v1 (2.1), (2.4), Theorem 3.1, (3.20)–(3.27), and
+(3.54)–(3.55) fix the physical coefficient and signed energy.
+https://arxiv.org/html/2610.33686v1#S3.E54
+
+Theory #221 (merge 92f31b66f66141a5270ad09ee79ee00036f11835,
+§§42.1–42.4) is the source of the measured table, compressed powers
+and signed lower bound (42.1) in Theorem 42.1, written here as (4).
+Its Theorem 42.2 gives the closed interval [1/5,7/20] with the
+same margin as (B) and the full signed split. The new interval in
+(B) is [91/500,1/5). The low-q extension (A), full-row Jensen
+bound (8), bulk estimate (C) and tightened warm cuts (D) are
+proved here.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/221
+
+Theory #223 (merge 9309155a3be46973bb0d06b6e1dd4d12055738a9,
+§43, Theorem 43.1) gives the high-purity exclusion in §1.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/223
+
+Compared merged Theory #194 at 2b45645e96503a2d410bb344a002299d3464c7c3
+(§39.1, signed split), #202 at 2f04aebdd633f4f84484057b2577535e31a973ad
+(Theorem 40.1 on [7/20,1]), and #206 at
+16ce4982cb046a7366732a51a814ba6409bfecea (§41, signed warm bound).
+Theory #187 supplies the certified benchmark slice in §6.
+The prior uniform low cold endpoint was
+9/(50R^3), and the uniform warm upper cut started at 1/5.
+Theory #194 cites the benchmark warm lower endpoint 1/32.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+https://github.com/the-omega-institute/trureturing-source-theories/pull/206
+
+Read the repository's WuCubicConditionalTensorization,
+WuCubicDirectedOccupationCap, WuCubicMatchedOccupation,
+WuColdPinchingLocalization and WuCubicOccupationEntropyObstruction
+for adjacent block and local arguments. The local fixed-marginal
+calculation was compared with
+../wu-parity-orbit/complete-interior-power-counterexample.txt
+and ../wu-classical-spectator-lifting/pinching-obstruction.txt.
+Here (6) and (8) use the audited table in two different occupation
+scalings. The uniform bulk loss and the warm cuts use (8)–(10).
+The sector in (E) still contains the product Gibbs equality, and
+the sign of the full deficit on all of (E) remains open.
