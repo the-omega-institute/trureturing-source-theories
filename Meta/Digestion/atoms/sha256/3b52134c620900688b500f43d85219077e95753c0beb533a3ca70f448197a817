@@ -1,0 +1,8 @@
+## 49. Sources and verification for the repeated and collective tests
+
+The physical sequence, ordinary Petz map and calibrated offsets are those of §§36–42. The spin formulation uses the fixed-count refinement of §§18–19. [Theory #227 at 5903f9abc8a2dbfd7da83819062a5d37a9595cc6](https://github.com/the-omega-institute/trureturing-source-theories/blob/5903f9abc8a2dbfd7da83819062a5d37a9595cc6/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md)
+
+The core proof is §§1–4 of the independently reviewed source snapshot, SHA-256 `d51b9a97dacf94f61cb989af8231ef162fb079924e1cf76d8fbb333fc9ae3f46`. The independent core audit has SHA-256 `b04a7ac9d9c09bb3ca18093b11d0374026b7b6cc51c198c11a846fe1e5e38b2f`. The supplemental audit has SHA-256 `57ba5d6ba1200d22fca259fa248d4f5ec3ab0702542734b04fd5ad297bc21468`. It independently verified the corrected §§5–6 snapshot with SHA-256 `57f028d8dc8b2cbd34a220c178525e143409152f3335cf73cd3728a0d4a33ccb`, including the binary ordering and second-null comparison.
+
+The Python 3 and SymPy 1.14.0 replay checks the entropy envelope and rotation algebra, the mismatch roots, the binary-switch coefficients, the excitation tilt and the common-effect identity on a rational matrix example. The physical calibration, asymptotic tests and operator inequality are established by the analytic arguments. [Exact algebra replay](../jacobi-deletion-collective-20261202/replay.py)
+

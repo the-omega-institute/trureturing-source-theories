@@ -1,0 +1,45 @@
+## 43. Repeated one-copy POVMs and a common collective projection
+
+Use the unbracketed experiment of Theorem 36.1 and §§37–39 at inverse temperature $1$. At each prescribed rounded copy count $m=m_N$, both Gibbs inputs and their reference lose the same bond $(N,N+1)$, and the ordinary Petz map uses the cut reference in (115). The frozen diagonal tie (121), the positive hoppings, and the moving diagonal calibration of Proposition 39.1 are as in #227. All uncut targets stay diagonal in the original orbitals. Choose $a>0$ sufficiently small at the original tie prescription to meet the strict inequalities of §45 as well. The experiment includes every sufficiently large even cut at this fixed choice. Write $n=\sqrt m$, $h=m^{-1/4}$, and retain the fixed $M$ of Theorem 36.1. The calibrated physical angles, $n\kappa_m^2\to\gamma$ for the original orbital pinching, and the four Umegaki offsets $D_{ij}$ are those of (127)–(129). The eventual null noncommutation and the nonzero hopping covariances before and after the cut follow from §39.
+
+Let $H_m(\epsilon)$ be the common-effect exponent of §36 and $H_m^{\rm rep}(\epsilon)$ its restriction to one arbitrary one-copy POVM, measured separately and identically on the $m$ copies, with arbitrary classical processing of the full word. The POVM can depend on $m$ and $\epsilon$, may have a general outcome space, and serves all four labels.
+
+In high, low order, the limiting null one-particle masses are $\alpha=p_-^2$ and $\beta=p_+^2$, with $\Delta=\alpha-\beta>0$. Here $\beta$ is a probability. The recovered one-particle masses are $\alpha_j,\beta_j$ with $\Delta_j=\alpha_j-\beta_j>0$. Write $g=2u$ and $g_j=2u_j$ for the log gaps, with $g_1=g-a$ and $g_2=g+b(a)-ka^2$. The high angles divided by $h$ tend to $A_i$ and $B_j$ as in (127). Thus the off-diagonals divided by $h$ tend to $\Delta A_i$ and $\Delta_j B_j$. Put $d_1=0$ and $d_2=M$. The original orbital PVM has exact measured entropies $\mu_{ij}=I+d_i/n$. All four Fock densities have a uniform faithful gap.
+
+On the limiting orbital outcomes the centered log likelihood for column $j$ is $-\xi_j\cdot(X-p)$, where $X$ has independent Bernoulli coordinates of means $p$. The joint centered score limit under either null is $Z\sim N(0,\Sigma)$, with $\Sigma=V\Xi\Xi^T$, $V=p_+(1-p_+)$, and rows $(a,0),(ka^2,b(a))$ for $\Xi$ in $(+,-)$ order. In particular $\det\Sigma=V^2a^2b(a)^2>0$.
+
+For $\lambda\in\mathbb R$, rotate the one-particle orbital PVM by $h\lambda$ from the original basis, keeping the vacuum and double sectors. Define the limiting corrections
+
+$$
+\begin{aligned}
+f_{ij}(\lambda)
+={}&(g-g_j)\Delta(2A_i\lambda-\lambda^2)\\
+&+\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right)
+        \Delta_j(2B_j\lambda-\lambda^2).
+\end{aligned} \tag{134}
+$$
+
+For a real one-particle matrix with actual diagonal gap $\Delta_m$ and off-diagonal $w$, the high diagonal changes by $2w\sin(h\lambda)\cos(h\lambda)-\Delta_m\sin^2(h\lambda)$, and the low diagonal changes by its negative. Taylor expansion of scalar relative entropy at the actual moving diagonals shows that the limits of the actual normalized offsets are $d_i+f_{ij}(\lambda)$.
+
+For $c=(c_1,c_2)$ let $x_\epsilon(c)$ be the unique $\epsilon$ crossing of $\Pr\{\min_j(Z_j+c_j)<x\}$. Positive Gaussian density gives strict coordinate monotonicity, continuity and translation equivariance of this crossing. Set
+
+$$
+X(\lambda)=\min_i x_\epsilon\big((d_i+f_{ij}(\lambda))_{j=1}^2\big),
+\qquad X_{\rm rep}(\epsilon)=\max_{\lambda\in\mathbb R}X(\lambda). \tag{135}
+$$
+
+For each pair put $F(x,y)=x\log(x/y)$, $P=(\alpha,\alpha_j)$ and $Q=(\beta,\beta_j)$. Define the endpoint slopes
+
+$$
+D_H=F(Q)-F(P)-\nabla F(P)\cdot(Q-P),\qquad
+D_L=F(P)-F(Q)-\nabla F(Q)\cdot(P-Q).
+$$
+
+Both are positive by the strict convexity of $s\log s$ in the perspective formula for $F$, since $\alpha/\alpha_j\ne\beta/\beta_j$. Direct differentiation gives
+
+$$
+D_H+D_L=\Delta(g-g_j)+\Delta_j\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right). \tag{136}
+$$
+
+This is the negative of the quadratic coefficient in (134). Consequently $X$ is continuous and tends to minus infinity at both ends, and its maximum is attained.
+

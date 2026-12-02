@@ -2027,3 +2027,317 @@ The analytic inputs are Proposition 2.1, §13 and §§16–20 of Theory #173, in
 The source proof, *A strict geometric-mean converse from physical Jacobi bond deletion*, has SHA-256 `e0e0d60c90613914bb3dc1b3c44bc38fe3e0f4806863d1b6885c66e309e9a2b2`. The separate *Independent audit of the deletion-only unbracketed Jacobi construction* has SHA-256 `522cd6a7561aa2f05aff8594f19a6eebe1d318a61394cf17ae6cd3e95f1037ae`. The audit checked the pinned source bytes, reconstructed the four-site transfer and rescaled inverse coefficients, and reviewed the uniform analytic expansion, moving calibration, four offsets, common-effect inequalities and every-error-level subsequence. The algebra replay uses Python 3 and SymPy 1.14.0. It checks the small-hopping expansion from the transfer and inverse coefficients, the cubic tie, mean weights and tuned quartic sign, covariance determinant and Umegaki correction in exact arithmetic. The physical inverse, cutoff and testing claims follow from the analytic proof. [Exact algebra replay](../jacobi-deletion-only-unbracketed-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 43. Repeated one-copy POVMs and a common collective projection
+
+Use the unbracketed experiment of Theorem 36.1 and §§37–39 at inverse temperature $1$. At each prescribed rounded copy count $m=m_N$, both Gibbs inputs and their reference lose the same bond $(N,N+1)$, and the ordinary Petz map uses the cut reference in (115). The frozen diagonal tie (121), the positive hoppings, and the moving diagonal calibration of Proposition 39.1 are as in #227. All uncut targets stay diagonal in the original orbitals. Choose $a>0$ sufficiently small at the original tie prescription to meet the strict inequalities of §45 as well. The experiment includes every sufficiently large even cut at this fixed choice. Write $n=\sqrt m$, $h=m^{-1/4}$, and retain the fixed $M$ of Theorem 36.1. The calibrated physical angles, $n\kappa_m^2\to\gamma$ for the original orbital pinching, and the four Umegaki offsets $D_{ij}$ are those of (127)–(129). The eventual null noncommutation and the nonzero hopping covariances before and after the cut follow from §39.
+
+Let $H_m(\epsilon)$ be the common-effect exponent of §36 and $H_m^{\rm rep}(\epsilon)$ its restriction to one arbitrary one-copy POVM, measured separately and identically on the $m$ copies, with arbitrary classical processing of the full word. The POVM can depend on $m$ and $\epsilon$, may have a general outcome space, and serves all four labels.
+
+In high, low order, the limiting null one-particle masses are $\alpha=p_-^2$ and $\beta=p_+^2$, with $\Delta=\alpha-\beta>0$. Here $\beta$ is a probability. The recovered one-particle masses are $\alpha_j,\beta_j$ with $\Delta_j=\alpha_j-\beta_j>0$. Write $g=2u$ and $g_j=2u_j$ for the log gaps, with $g_1=g-a$ and $g_2=g+b(a)-ka^2$. The high angles divided by $h$ tend to $A_i$ and $B_j$ as in (127). Thus the off-diagonals divided by $h$ tend to $\Delta A_i$ and $\Delta_j B_j$. Put $d_1=0$ and $d_2=M$. The original orbital PVM has exact measured entropies $\mu_{ij}=I+d_i/n$. All four Fock densities have a uniform faithful gap.
+
+On the limiting orbital outcomes the centered log likelihood for column $j$ is $-\xi_j\cdot(X-p)$, where $X$ has independent Bernoulli coordinates of means $p$. The joint centered score limit under either null is $Z\sim N(0,\Sigma)$, with $\Sigma=V\Xi\Xi^T$, $V=p_+(1-p_+)$, and rows $(a,0),(ka^2,b(a))$ for $\Xi$ in $(+,-)$ order. In particular $\det\Sigma=V^2a^2b(a)^2>0$.
+
+For $\lambda\in\mathbb R$, rotate the one-particle orbital PVM by $h\lambda$ from the original basis, keeping the vacuum and double sectors. Define the limiting corrections
+
+$$
+\begin{aligned}
+f_{ij}(\lambda)
+={}&(g-g_j)\Delta(2A_i\lambda-\lambda^2)\\
+&+\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right)
+        \Delta_j(2B_j\lambda-\lambda^2).
+\end{aligned} \tag{134}
+$$
+
+For a real one-particle matrix with actual diagonal gap $\Delta_m$ and off-diagonal $w$, the high diagonal changes by $2w\sin(h\lambda)\cos(h\lambda)-\Delta_m\sin^2(h\lambda)$, and the low diagonal changes by its negative. Taylor expansion of scalar relative entropy at the actual moving diagonals shows that the limits of the actual normalized offsets are $d_i+f_{ij}(\lambda)$.
+
+For $c=(c_1,c_2)$ let $x_\epsilon(c)$ be the unique $\epsilon$ crossing of $\Pr\{\min_j(Z_j+c_j)<x\}$. Positive Gaussian density gives strict coordinate monotonicity, continuity and translation equivariance of this crossing. Set
+
+$$
+X(\lambda)=\min_i x_\epsilon\big((d_i+f_{ij}(\lambda))_{j=1}^2\big),
+\qquad X_{\rm rep}(\epsilon)=\max_{\lambda\in\mathbb R}X(\lambda). \tag{135}
+$$
+
+For each pair put $F(x,y)=x\log(x/y)$, $P=(\alpha,\alpha_j)$ and $Q=(\beta,\beta_j)$. Define the endpoint slopes
+
+$$
+D_H=F(Q)-F(P)-\nabla F(P)\cdot(Q-P),\qquad
+D_L=F(P)-F(Q)-\nabla F(Q)\cdot(P-Q).
+$$
+
+Both are positive by the strict convexity of $s\log s$ in the perspective formula for $F$, since $\alpha/\alpha_j\ne\beta/\beta_j$. Direct differentiation gives
+
+$$
+D_H+D_L=\Delta(g-g_j)+\Delta_j\left(\frac{\beta}{\beta_j}-\frac{\alpha}{\alpha_j}\right). \tag{136}
+$$
+
+This is the negative of the quadratic coefficient in (134). Consequently $X$ is continuous and tends to minus infinity at both ends, and its maximum is attained.
+
+**Theorem 43.1 (Exact repeated-POVM coefficient and strict collective advantage).** In the above physical deletion experiment, for every fixed $0<\epsilon<1$, along the full even-cut sequence,
+
+$$
+\begin{aligned}
+H_m^{\rm rep}(\epsilon)&=mI+nX_{\rm rep}(\epsilon)+o(n),\\
+X_{\rm rep}(\epsilon)&<
+\liminf_m\frac{H_m(\epsilon)-mI}{n}
+\le \limsup_m\frac{H_m(\epsilon)-mI}{n}\le x_\epsilon^{(3)} .
+\end{aligned} \tag{137}
+$$
+
+The orbital PVM rotated through $h\lambda_*$ attains the repeated coefficient for any maximizer $\lambda_*$ in (135). For each fixed $\epsilon$, the strict lower separation is witnessed by one common accepting projection on the actual Fock tensor power, at a threshold feasible under both actual costs for all sufficiently large cuts. The parameters and cut sequence are fixed independently of $\epsilon$.
+
+The repeated equality is proved in §44. Sections 45–46 give the common projection and its strict advantage. The unrestricted upper bound is from Proposition 40.1 and §41. Both alternatives remain operationally active by (132) and $x_\epsilon^{(3)}<x_\epsilon^{(2)}<\min_j x_\epsilon^{(j,\mathrm{bin})}$. Dropping either actual cost strictly improves the exponent at order $n$.
+
+## 44. A uniform reduction of arbitrary repeated measurements
+
+**Proposition 44.1 (One rotation parameter bounds all four measured offsets).** Refine repeated one-copy POVMs by particle sector and then by one-particle rank. Let $w$ be the rank-one effect weight measure in the one-particle sector, let $r,s$ be the high and low squared coordinates with $r+s=1$, and put $E_m=\int rs\,dw$. Along any subsequence with $E_m/h^2\to\infty$, all four normalized entropy offsets tend to minus infinity. Along any subsequence with $E_m=O(h^2)$, a further subsequence and a real $\lambda$ give, simultaneously for every pair,
+
+$$
+\limsup_m n(\mu_{ij}^{\rm POVM}-\mu_{ij})\le f_{ij}(\lambda). \tag{138}
+$$
+
+On that further subsequence the centered normalized score pair converges under either null to $Z$.
+
+**Proof.** The tested densities are block diagonal in particle sector. Forgetting the sector and the rank index in each slot recovers the original outcome law and preserves any original randomized decision. For a general outcome space, the sector trace measure dominates the one-particle effect measure. Its entrywise Radon–Nikodym derivative is a positive trace-one matrix almost everywhere. A measurable spectral decomposition in dimension two (with a fixed basis on a scalar eigenspace) gives the rank-one refinement. Within either scalar sector the conditional outcome randomization is label independent, so those sectors may be retained directly. The one-particle measure has mass $2$. For a vector $v$ defining a normalized rank-one effect, let $r=|v_H|^2$, $s=|v_L|^2$, and $z=\operatorname{Re}(\overline{v_H}v_L)$. The POVM identity gives $\int r\,dw=\int s,dw=1$ and $\int z\,dw=0$, with $|z|^2\le rs$.
+
+For a pair $(i,j)$ let $P_m=(x_i,c_j)$ and $Q_m=(y_i,e_j)$ collect the actual high and low null and alternative diagonals, respectively. Use $w_i,w'_j$ for the actual real off-diagonals. The two probabilities per unit weight are the coordinates of $rP_m+sQ_m+2z(w_i,w'_j)$. They lie in a fixed compact positive rectangle by the faithful gap, which also uniformly bounds every one-copy log likelihood ratio. Put $J_m(r)=rF(P_m)+(1-r)F(Q_m)-F(rP_m+(1-r)Q_m)$. The change in measured entropy from the original pinching is
+
+$$
+-\int J_m(r)\,dw+
+2\int z\nabla F(rP_m+sQ_m)\cdot(w_i,w'_j)\,dw+O(h^2E_m). \tag{139}
+$$
+
+The Hessian is bounded on the relevant rectangle and the off-diagonals are $O(h)$, which gives the uniform remainder. Along the segment $P_mQ_m$ the second derivative of $F$ is $(x'y-xy')^2/(xy^2)$. The numerator is constant there and is bounded away from zero by the limiting ratio separation. Comparison with a quadratic of the same endpoints gives $J_m(r)\ge C r(1-r)$ for a pairwise $C>0$. The linear term in (139) has magnitude at most $C'h\sqrt{E_m}$. On an unbounded-loss subsequence, division by $h^2$ proves the first assertion.
+
+Now partition the outcomes into $H=\{r\ge1/2\}$ and $L=\{r<1/2\}$. Their opposite-coordinate masses satisfy $\int_H s\,dw+\int_L r\,dw\le2E_m$ and their weight masses are $1+O(E_m)$. By Cauchy–Schwarz, $\lambda_m=h^{-1}\int_H z\,dw$ is bounded, and $\int_L z\,dw=-h\lambda_m$. Pass to a subsequence with $\lambda_m\to\lambda$. Replacing the gradients by $\nabla F(P_m)$ on $H$ and $\nabla F(Q_m)$ on $L$ costs $O(hE_m)$. The normalized linear term tends to $2\lambda(\nabla F(P)-\nabla F(Q))\cdot(\Delta A_i,\Delta_j B_j)$. The gradient difference is $(g-g_j,\beta/\beta_j-\alpha/\alpha_j)$.
+
+For fixed $0<\delta<1/2$, restrict to $H_\delta=\{s\le\delta\}$ and $L_\delta=\{r\le\delta\}$. Taylor expansion at the respective endpoints gives lower bounds $(D_H-o_m(1)-C\delta)s$ and $(D_L-o_m(1)-C\delta)r$ for $J_m$. The omitted parts of $H,L$ have $w$-mass $O(E_m/\delta)$, so omitting them changes each coherence integral by $o(h)$ at fixed $\delta$. On $H_\delta$ Cauchy–Schwarz gives
+
+$$
+\int_{H_\delta}s\,dw\ge
+   \frac{\left|\int_{H_\delta}z\,dw\right|^2}{w(H_\delta)}
+$$
+
+when the denominator is positive, and zero mass gives the required bound for $\lambda=0$. Since $w(H_\delta)\le1+O(E_m)$, the liminf of $h^{-2}\int_{H_\delta}s\,dw$ is at least $\lambda^2$. The same estimate holds for $r$ on $L_\delta$. Jensen's gap is nonnegative elsewhere. Take the subsequential liminf for fixed sufficiently small $\delta$, then let $\delta\downarrow0$. This bounds the normalized integrated loss below by $(D_H+D_L)\lambda^2$. Equations (136) and (139) now give (138).
+
+The coarse outcomes $H,L$ and the two scalar sectors converge in law to the original orbital outcomes. On $H$ the two log ratios differ from their high endpoint values by $O(s+h|z|)$, and on $L$ they differ from their low endpoint values by $O(r+h|z|)$. The squared differences integrate to $o(1)$ using the opposite-coordinate masses and the uniform gap. The joint covariance under either null therefore tends to $\Sigma$. For a fixed Fourier variable $t$, a centered bounded score pair divided by $\sqrt m$ has characteristic function $1-t^T\Sigma_m t/(2m)+O_t(m^{-3/2})$. Raising it to the $m$th power proves the claimed triangular-array CLT even when the outcome spaces vary.
+
+For the converse to the repeated equality, any feasible rule at threshold $L$ accepts null mass at most $e^{-zn}$ on words where a specified log likelihood $S_{ij}\le L-zn$, by its actual cost under alternative $j$. The union over the two scores costs accepted null mass at most $2e^{-zn}$. On an unbounded-loss subsequence the centered normalized scores are tight by the uniform variance bound, so no finite normalized threshold is feasible for fixed $\epsilon<1$. In the bounded case, take $x>X_{\rm rep}(\epsilon)$ and choose a row with $x>x_\epsilon((d_i+f_{ij}(\lambda))_j)$. For sufficiently small fixed $z>0$ the low-score union at $mI+n(x-z)$ forces limiting rejection strictly above $\epsilon$. Apply the joint CLT with the coordinatewise upper bounds (138), allowing an arbitrarily small positive margin. If some POVMs attained the threshold on infinitely many cuts, the two subsequence cases would each contradict feasibility. This argument also bounds the supremum over POVMs.
+
+For achievability use the rotated PVM at $\lambda_*$, whose actual normalized offsets have the limits $d_i+f_{ij}(\lambda_*)$ of (134). The same joint covariance applies. Accept the union of the two null branches, each requiring both likelihoods to be at least $L+\log 2$. Each branch costs at most $e^{-L}/2$ under either actual alternative. For every $x<X(\lambda_*)$ at $L=mI+nx$, the limiting rejection is strictly below $\epsilon$ under both nulls. This proves the repeated equality in (137).
+
+## 45. A squared-coherence mismatch in each null row
+
+For a rotation through $h\lambda$, define the limits of the squared one-particle coherences divided by $h^2$ for the null and its diagonally tilted alternative, respectively, by
+
+$$
+\begin{aligned}
+c_j&=\sqrt{\frac{\alpha\beta}{\alpha_j\beta_j}},&
+r_j&=\frac{c_j\Delta_j}{\Delta}=\frac{\sinh u_j}{\sinh u},\\
+G_{R i}(\lambda)&=\Delta^2(A_i-\lambda)^2,&
+G_{S j}(\lambda)&=\Delta^2r_j^2(B_j-\lambda)^2 .
+\end{aligned} \tag{140}
+$$
+
+The rotation changes the signed coherence limits to $\Delta(A_i-\lambda)$ and $\Delta_j(B_j-\lambda)$. Congruence matching the actual rotated diagonals multiplies the latter limit by $c_j$. The formula for $r_j$ follows by expressing each gap as twice the geometric mean of its two masses times the hyperbolic sine of its half-log gap.
+
+**Proposition 45.1 (Simultaneous obstruction to coherence matching).** At every real $\lambda$, each null row has at least one $j$ with $G_{R i}(\lambda)\ne G_{S j}(\lambda)$.
+
+**Proof.** Use the common scale $\chi$ of (127), and put $\lambda^0=\lambda/\chi$ so that $A_i^0=A_i/\chi$ and $B_j^0=B_j/\chi$. The roots of coherence matching in column $j$ are
+
+$$
+\lambda_j^+=\frac{A_i^0-r_j B_j^0}{1-r_j},\qquad
+\lambda_j^-=\frac{A_i^0+r_j B_j^0}{1+r_j}.
+$$
+
+The exact gaps of §38 and (122)–(123) give
+
+$$
+\begin{aligned}
+r_1&=1-\tfrac a2\coth u+O(a^2),&
+r_2&=1+\tfrac a2\coth u+O(a^2),\\
+A_i^0-B_1^0&=(K_G-K_R)a+O(a^2),&
+B_2^0-B_1^0&=\tau a^2+O(a^3).
+\end{aligned}
+$$
+
+The plus roots tend to $2(K_G-K_R)/\coth u$ and its negative. Both minus roots tend to zero. Write each minus root as $A_i^0+\frac{r_j}{1+r_j}(B_j^0-A_i^0)$. The difference between the two weights is $a\coth(u)/4+O(a^2)$, so
+
+$$
+\lambda_2^--\lambda_1^-=
+\left(\frac{\tau}{2}-\frac{(K_G-K_R)\coth u}{4}\right)a^2+O(a^3). \tag{141}
+$$
+
+The two choices of $\tau$ in §38 satisfy
+
+$$
+\tau\le (K_G-K_R)\frac{u\coth u-1}{\sinh u\cosh u-u}
+       < \frac{(K_G-K_R)\coth u}{2}.
+$$
+
+The strict inequality is equivalent to $\sinh u\cosh u+2\tanh u-3u>0$. Its left side vanishes at zero and has derivative $2(\cosh^2u+\operatorname{sech}^2u-2)>0$ for $u>0$. Thus the minus roots are distinct and the two sets of roots are disjoint for each $i$ at all sufficiently small fixed positive $a$.
+
+## 46. A common projection that improves both Gaussian row crossings
+
+**Proposition 46.1 (Strict gain from the rotated spin refinement).** Fix $0<\epsilon<1$ and an optimizer $\lambda_*$ in (135). There are positive constants $\eta_i$ and columns $j(i)$ such that at each fixed normalized threshold $x$ below the following crossing, the common projection (144) is eventually feasible
+
+$$
+X_{\rm coll}^{\rm test}=
+\min_i x_\epsilon\big((d_i+f_{ij}(\lambda_*)+\eta_i\mathbf 1_{j=j(i)})_j\big)
+> X_{\rm rep}(\epsilon). \tag{142}
+$$
+
+**Proof.** On the actual Fock tensor power, measure the vacuum, single and double pattern, the Schur–Weyl spin on the single slots, and the low-orbital excitation $K$ within each spin in the basis rotated through $h\lambda_*$. This is one label-independent PVM, extending (52)–(54) of §18. For $l$ single slots and twice-spin $d=l-2r$, the number of low singles is $r+K$. Thus the PVM determines the four occupation counts of the rotated orbital PVM. Under either null, the spin marginal is unchanged by a basis rotation. Its null-eigenbasis coupling gives high-minus-low count $d-2k_i$, with $k_i$ the uniformly tight geometric null excitation. The law of large numbers for the eigenbasis counts gives $d/m\to\Delta$.
+
+Let $S_{ij}$ be the exact rotated orbital log likelihood sum on the four counts. Let $F_{ij}$ be the positive diagonal square root of the ratio of the actual rotated null and alternative diagonals. The tilted state $F_{ij}\sigma_jF_{ij}$ has trace one and the rotated null diagonal. Its squared coherence divided by $h^2$ tends to $G_{S j}(\lambda_*)$. Because the PVM determines the occupation counts, $F_{ij}^{\otimes m}$ is scalar on each outcome including its spin multiplicity space. The probability of that outcome under $\sigma_j^{\otimes m}$ is exactly its tilted probability times $e^{-S_{ij}}$.
+
+For a one-particle block with diagonals $(a_m,b_m)\to(\alpha,\beta)$ and squared off-diagonal $|w_m|^2/h^2\to G$, twist by $\operatorname{diag}(1,e^{v/2})$ on both sides. For $v$ in a fixed small interval about zero, the larger eigenvalue is
+
+$$
+a_m+\frac{e^v|w_m|^2}{a_m-e^v b_m}+O(h^4).
+$$
+
+The smaller-to-larger eigenvalue ratio stays bounded away from one. The symmetric-power trace is the larger eigenvalue to power $d$ times a uniformly bounded geometric factor. Under the conditional excitation moment, the determinant and scalar factors of the original spin block cancel. Trace cyclicity and tensor multiplicativity then give
+
+$$
+\begin{aligned}
+\frac1n\log\mathbb E[e^{vK}\mid\mathrm{pattern},\mathrm{spin}]
+ &=\frac dm G\psi(v)+o(1),\\
+\psi(v)&=\frac{e^v}{\alpha(\alpha-e^v\beta)}-\frac1{\alpha\Delta},&
+\psi(0)&=0,& \psi'(0)&=\frac1{\Delta^2},
+\end{aligned} \tag{143}
+$$
+
+uniformly for $d\le m$. This applies to the null with $G=G_{R i}(\lambda_*)$ and to the tilted alternative with $G=G_{S j}(\lambda_*)$.
+
+For each $i$ choose a mismatching $j(i)$ by Proposition 45.1 and put $k_i^{\rm lim}=G_{R i}(\lambda_*)/\Delta$. A sufficiently small fixed $v_i$ of the sign of $G_{R i}(\lambda_*)-G_{S j(i)}(\lambda_*)$ gives $v_i k_i^{\rm lim}-\Delta G_{S j(i)}(\lambda_*)\psi(v_i)>0$. Choose sufficiently small fixed positive tolerances $\delta_d,\delta_K$ and define
+
+$$
+E_i=\{|d/m-\Delta|\le\delta_d,\ |K/n-k_i^{\rm lim}|\le\delta_K\}.
+$$
+
+For the null, (143) with two small opposite tilts bounds both conditional tails exponentially on the allowed $d/m$ range, and the complementary spin blocks have null mass $o(1)$. For the tilted alternative apply exponential Markov with $v_i$ on the same blocks, using $v_i K/n\ge v_i k_i^{\rm lim}-|v_i|\delta_K$. The tolerances preserve a positive exponent uniformly, and averaging gives $\Pr_{\rm tilt}(E_i)\le e^{-2\eta_i n}$ for some fixed $\eta_i>0$ and all sufficiently large cuts. This argument also covers a zero squared-coherence limit. Under null $i$, $\Pr_i(E_i)\to1$.
+
+At threshold $L=mI+nx$, accept the union of the PVM outcomes in the two branches
+
+$$
+E_i\quad\text{and}\quad
+S_{ij}\ge L+\log 2-n\eta_i\mathbf 1_{j=j(i)}
+\quad\text{for both }j. \tag{144}
+$$
+
+By the exact tilt identity, the cost of branch $i$ under actual alternative $j$ is at most $e^{-L-\log 2+n\eta_i\mathbf 1_{j=j(i)}}$ times the probability of $E_i$ under that pair's tilted state. The estimate on $E_i$ following (143) bounds this product by $e^{-L}/2$ for the mismatching column, and the upper bound $1$ on the probability gives the same cost for the other column. The union is a common accepting projection with both actual costs at most $e^{-L}$.
+
+Under null $i$ its own branch suffices. The coarse counts have exactly the rotated multinomial law. By the joint CLT and $\Pr_i(E_i)\to1$, the limiting rejection is bounded above by
+
+$$
+\Pr\{\min_j(Z_j+d_i+f_{ij}(\lambda_*)+\eta_i\mathbf 1_{j=j(i)})<x\}.
+$$
+
+At the unshifted crossing the positive shift in one coordinate removes an open rectangle of positive Gaussian probability from the rejection event. Both row crossings therefore increase strictly, and so does their finite minimum, including at a tied minimum. For every $x<X_{\rm coll}^{\rm test}$ the limiting rejection bound under either null is strictly below $\epsilon$. Equations (142)–(144) give the strict separation in Theorem 43.1.
+
+## 47. The switch in single-alternative coefficients
+
+**Corollary 47.1 (Binary ranking and activity of both costs).** For the same fixed parameters and all $0<\epsilon<1$, write $H_m^{(j)}$ for the exponent retaining alternative $j$ and both nulls. With $s_1=\sqrt V a$ and $s_2=\sqrt V\sqrt{b(a)^2+k^2a^4}$, the exact coefficients from (132) are
+
+$$
+H_m^{(j)}(\epsilon)=mI+n x_\epsilon^{(j,\mathrm{bin})}+o(n),
+\qquad x_\epsilon^{(j,\mathrm{bin})}=L_{1j}+s_j\Phi^{-1}(\epsilon).
+$$
+
+They agree at exactly one level,
+
+$$
+\epsilon_c=\Phi\!\left(\frac{L_{11}-L_{12}}{s_2-s_1}\right)\in(0,1/2). \tag{145}
+$$
+
+Alternative 2 has the smaller binary coefficient below $\epsilon_c$ and alternative 1 has the smaller coefficient above it. For each fixed $\epsilon$ away from that crossing the same strict order holds for the finite-copy exponents eventually. At each fixed $\epsilon$, every optimal compound effect has both alternative costs equal to its optimal worst cost for all sufficiently large even cuts.
+
+**Proof.** Equations (132) and (137) give
+$\liminf_m (H_m^{(j)}-H_m)/n\ge x_\epsilon^{(j,\mathrm{bin})}-x_\epsilon^{(3)}>0$ for both $j$. If one cost of a compound optimum were strictly below the worst cost, mix that effect with an optimizer retaining just the other alternative. Convexity preserves both null constraints. The retained cost decreases and, at a sufficiently small positive mixing weight, the formerly slack cost stays below the old worst cost, contradicting optimality.
+
+Equation (122) gives $s_2^2-s_1^2=(2/3)V\Delta a^3+O(a^4)>0$. Set $E_j=\Delta_j(\beta/\beta_j-\alpha/\alpha_j)$ in this section. The derivatives at zero of $(\alpha_j,\beta_j)$ are $(-p_-V,p_+V)$ for $j=1$ and $(p_-V,-p_+V)$ for $j=2$. Hence the derivatives of the ratio difference are $-1,+1$ and $E_1=-\Delta a+O(a^2)$, $E_2=\Delta a+O(a^2)$. With $A=A_1^0$, (129) becomes
+
+$$
+\frac{L_{1j}}{\chi^2}=\Delta g A^2-2\Delta g_j A B_j^0
+                           +(\Delta g_j+E_j)(B_j^0)^2.
+$$
+
+Subtract using $g_2-g_1=2a+O(a^2)$, $B_2^0-B_1^0=\tau a^2+O(a^3)$, $A=K_G a+O(a^2)$ and $B_1^0=K_R a+O(a^2)$. The result is
+
+$$
+\frac{L_{12}-L_{11}}{\chi^2}
+=\Delta(K_R-K_G)(4K_R+2g\tau)a^3+O(a^4)>0. \tag{146}
+$$
+
+Indeed $0<K_G-K_R<|K_R|$ and the larger allowed $\tau$ satisfies
+
+$$
+g\tau\le 2(K_G-K_R)\frac{u(u\coth u-1)}{\sinh u\cosh u-u}
+    < 2(K_G-K_R).
+$$
+
+The last inequality reduces to $u^2<\sinh^2u$. Both factors $K_R-K_G$ and $4K_R+2g\tau$ are negative. The difference of the binary coefficients is therefore affine in $\Phi^{-1}(\epsilon)$ with positive slope and positive intercept, giving (145) and the asserted ordering.
+
+For the Gaussian crossing with fixed drifts $c_j$ and fixed positive marginal variances, put $t_j(x)=(x-c_j)/\sqrt{\Sigma_{jj}}$. At correlation $\rho\in(-1,1)$ the rejection CDF is $\Phi(t_1(x))+\Phi(t_2(x))-\Phi_2(t_1(x),t_2(x);\rho)$. The $\rho$ derivative of the bivariate normal density equals its mixed derivative in the two coordinates. Gaussian tails justify differentiating under the integral locally in $\rho$. Integration over the lower rectangle gives $\partial_\rho\Phi_2(t_1,t_2;\rho)=\phi_2(t_1,t_2;\rho)>0$. Thus this Gaussian crossing increases strictly with correlation at fixed drifts and marginals.
+
+## 48. A bounded exponent cost for imposing the second null
+
+**Proposition 48.1 (Comparison with the first-null exponent).** Write $H_m^1$ for the unrestricted exponent with only null 1 and both alternatives. For each fixed $0<\epsilon<1$ there are $C_\epsilon<\infty$, a positive null-2 rejection margin and an eventual even-cut index such that
+
+$$
+0\le H_m^1(\epsilon)-H_m(\epsilon)\le C_\epsilon \tag{147}
+$$
+
+at every prescribed copy count beyond that index. Any null-1 optimizer can be enlarged in Loewner order to an effect that keeps null 1 feasible, has null-2 rejection at most $\epsilon$ minus the margin and has both actual costs at most $\exp(-H_m^1(\epsilon)+C_\epsilon)$. The normalized exponents have the same liminf, limsup and sets of subsequential limits.
+
+**Proof.** The fixed-row block converse in (62)–(66) of §19, with the two current score limits of §40, uses only the cost bounds and gives $\limsup_m(H_m^1-mI)/n\le x_\epsilon(D_1)$ for $D_1=(L_{11},L_{12})$. Let $x_0=x_\epsilon((0,0))$. The fixed-orbital crossing for the second null is $x_0+M$ by (128) and §41, and the strict choice of $M$ gives
+
+$$
+x_\epsilon(D_1)\le x_0+\max_j L_{1j}<x_0+M.
+$$
+
+Choose $y\in(x_\epsilon(D_1),x_0+M)$ and put $L=H_m^1(\epsilon)$. Then $L\le mI+ny$ for all sufficiently large even cuts. Let $P_2$ project onto the fixed-orbital outcomes whose two null-2 score sums are at least $L$. Under either actual alternative its cost is at most $e^{-L}$ by change of measure. The null-2 Gaussian crossing gives $\operatorname{Tr}(\rho_2^{\otimes m}P_2)\ge1-\epsilon+\delta$ for some $\delta>0$ at all sufficiently large cuts.
+
+The finite-dimensional feasible set of effects is compact. Choose any null-1 optimizer $T_1$, put $A=I-T_1$, and for a fixed $s>(1-\epsilon)/\delta$ define
+
+$$
+T=I-A^{1/2}(I+sA^{1/2}P_2A^{1/2})^{-1}A^{1/2}. \tag{148}
+$$
+
+Functional calculus gives $0\le T_1\le T\le I$ and $T-T_1\le sAP_2A$. When $A$ is invertible, $I-T=(A^{-1}+sP_2)^{-1}\le(I+sP_2)^{-1}$ by order reversal of inversion. For singular $A$ use $(1-r)A+r I$ and let $r\downarrow0$. Since $P_2$ is a projection, $T\ge sP_2/(1+s)$. Null 1 stays feasible and the acceptance under null 2 exceeds $1-\epsilon$ by at least $s(1-\epsilon+\delta)/(1+s)-(1-\epsilon)>0$.
+
+For $Q=\sigma_j^{\otimes m}$, apply the Hilbert–Schmidt triangle inequality to $P_2 A Q^{1/2}=P_2 Q^{1/2}-P_2T_1Q^{1/2}$. Using $T_1P_2T_1\le T_1^2\le T_1$ gives
+
+$$
+\begin{aligned}
+\operatorname{Tr}(Q(T-T_1))
+&\le s\big(\sqrt{\operatorname{Tr}(QP_2)}+\sqrt{\operatorname{Tr}(QT_1)}\big)^2
+\le 4s e^{-L}.
+\end{aligned}
+$$
+
+Each actual cost of $T$ is at most $(1+4s)e^{-L}$. Thus $L-C_\epsilon$ is feasible for $C_\epsilon=\log(1+4s)$, giving the upper bound in (147). Dropping the null-2 constraint gives the lower bound. The exact two-null optimizer's null-2 slack and the full-sequence unrestricted coefficient remain open.
+
+**Corollary 48.2 (First-null reduction of the repeated coefficient).** For sufficiently small fixed $a$ in the same prescription, the formula in (135) reduces for every $0<\epsilon<1$ to
+
+$$
+X_{\rm rep}(\epsilon)=\max_{\lambda\in\mathbb R}
+        x_\epsilon((f_{11}(\lambda),f_{12}(\lambda))). \tag{149}
+$$
+
+In the Gaussian formula with drifts and positive marginals fixed, the optimized crossing increases strictly with correlation on $(-1,1)$.
+
+**Proof.** By (136) the coefficient of $-\lambda^2$ equals the integral of the segment second derivative of $F$. The squared numerator $(x'y-xy')^2$ is of order $a^2$ with a positive leading coefficient since $g-g_j=\pm a+O(a^2)$, and the denominator stays uniformly positive and bounded. The linear coefficient in (134) is $O(\chi a^2)$ by (123) and $g-g_j,E_j=O(a)$. All four vertices belong to $[-C\chi,C\chi]$ for a constant independent of $a,\gamma$. Moving from outside the interval spanned by the four vertices to the nearest endpoint increases all four quadratics. Both maximizations in (135) and (149) can be restricted to this interval.
+
+There $|f_{2j}-f_{1j}|=|2\Delta(g-g_j)(A_2-A_1)\lambda|=O(\chi^2 a^3)$. On the other hand, (129) gives $L_{1j}/\chi^2=\Delta g(K_G-K_R)^2a^2+O(a^3)$, with a positive leading coefficient. For all sufficiently small $a$ the difference of the $f_{ij}$ is therefore bounded by $\max_j L_{1j}<M$. The second row strictly dominates the first in both drifts on the interval, independently of $\epsilon$. This proves (149). For two different correlations, evaluate at a maximizing $\lambda$ for the smaller correlation and apply the strict Gaussian comparison of §47. That comparison varies only the correlation in the Gaussian formula.
+
+## 49. Sources and verification for the repeated and collective tests
+
+The physical sequence, ordinary Petz map and calibrated offsets are those of §§36–42. The spin formulation uses the fixed-count refinement of §§18–19. [Theory #227 at 5903f9abc8a2dbfd7da83819062a5d37a9595cc6](https://github.com/the-omega-institute/trureturing-source-theories/blob/5903f9abc8a2dbfd7da83819062a5d37a9595cc6/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md)
+
+The core proof is §§1–4 of the independently reviewed source snapshot, SHA-256 `d51b9a97dacf94f61cb989af8231ef162fb079924e1cf76d8fbb333fc9ae3f46`. The independent core audit has SHA-256 `b04a7ac9d9c09bb3ca18093b11d0374026b7b6cc51c198c11a846fe1e5e38b2f`. The supplemental audit has SHA-256 `57ba5d6ba1200d22fca259fa248d4f5ec3ab0702542734b04fd5ad297bc21468`. It independently verified the corrected §§5–6 snapshot with SHA-256 `57f028d8dc8b2cbd34a220c178525e143409152f3335cf73cd3728a0d4a33ccb`, including the binary ordering and second-null comparison.
+
+The Python 3 and SymPy 1.14.0 replay checks the entropy envelope and rotation algebra, the mismatch roots, the binary-switch coefficients, the excitation tilt and the common-effect identity on a rational matrix example. The physical calibration, asymptotic tests and operator inequality are established by the analytic arguments. [Exact algebra replay](../jacobi-deletion-collective-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）

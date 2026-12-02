@@ -1,0 +1,36 @@
+**Proposition 45.1 (Simultaneous obstruction to coherence matching).** At every real $\lambda$, each null row has at least one $j$ with $G_{R i}(\lambda)\ne G_{S j}(\lambda)$.
+
+**Proof.** Use the common scale $\chi$ of (127), and put $\lambda^0=\lambda/\chi$ so that $A_i^0=A_i/\chi$ and $B_j^0=B_j/\chi$. The roots of coherence matching in column $j$ are
+
+$$
+\lambda_j^+=\frac{A_i^0-r_j B_j^0}{1-r_j},\qquad
+\lambda_j^-=\frac{A_i^0+r_j B_j^0}{1+r_j}.
+$$
+
+The exact gaps of §38 and (122)–(123) give
+
+$$
+\begin{aligned}
+r_1&=1-\tfrac a2\coth u+O(a^2),&
+r_2&=1+\tfrac a2\coth u+O(a^2),\\
+A_i^0-B_1^0&=(K_G-K_R)a+O(a^2),&
+B_2^0-B_1^0&=\tau a^2+O(a^3).
+\end{aligned}
+$$
+
+The plus roots tend to $2(K_G-K_R)/\coth u$ and its negative. Both minus roots tend to zero. Write each minus root as $A_i^0+\frac{r_j}{1+r_j}(B_j^0-A_i^0)$. The difference between the two weights is $a\coth(u)/4+O(a^2)$, so
+
+$$
+\lambda_2^--\lambda_1^-=
+\left(\frac{\tau}{2}-\frac{(K_G-K_R)\coth u}{4}\right)a^2+O(a^3). \tag{141}
+$$
+
+The two choices of $\tau$ in §38 satisfy
+
+$$
+\tau\le (K_G-K_R)\frac{u\coth u-1}{\sinh u\cosh u-u}
+       < \frac{(K_G-K_R)\coth u}{2}.
+$$
+
+The strict inequality is equivalent to $\sinh u\cosh u+2\tanh u-3u>0$. Its left side vanishes at zero and has derivative $2(\cosh^2u+\operatorname{sech}^2u-2)>0$ for $u>0$. Thus the minus roots are distinct and the two sets of roots are disjoint for each $i$ at all sufficiently small fixed positive $a$.
+
