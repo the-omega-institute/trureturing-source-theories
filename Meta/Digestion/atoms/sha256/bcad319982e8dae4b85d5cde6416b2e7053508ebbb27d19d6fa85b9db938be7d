@@ -1,0 +1,45 @@
+## 101. Exact loss kernel, provenance and open scope
+
+For faithful $A,B$, the four-cell spectral identity specializes the archived *Exact dyadic deficit decomposition for an actual mixed retained state*, `petz-dyadic-mixed-20261122/proof.txt`, lines 1–40, SHA-256 `0c5bd86e3959e47c098987982a6655113415bd3b36db1dbfcb1b116721dbe79a`. The earlier proof treats arbitrary faithful mixed retained marginals in every finite retained dimension and uses precisely the ordered products $J_iF_j$. It also recovers the commuting kernel of Main Theory §13.1. [Main Theory §13.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#L845)
+
+Choose left and right joint eigenbases with indices $a,b$ and eigenvalues $\mu_a,\lambda_b$ for $A,B$, respectively. At each entry let $z_c=\sqrt{\mu_a}(J_iF_j)_{ab}$ and $x_c=\sqrt{h_c\lambda_b/\mu_a}$. Then $(d_c)_{ab}=(1-x_c)z_c$. Define $f_1(u)=u\log u/(u-1)$, continuously at $1$, and the kernel
+
+$$
+K_1(u,v)=(1+\sqrt u)(1+\sqrt v)\frac{f_1(u)-f_1(v)}{u-v}
+$$
+
+using continuous divided differences. The exact faithful loss and slack are
+
+$$
+\begin{aligned}
+\Delta &=\sum_{a,b}\sum_{c,d}\overline{(d_c)_{ab}}\,(d_d)_{ab}\,K_1(x_c^2,x_d^2),\\
+\mathcal R &=2\sum_{a,b}\int_0^\infty\frac{z}{1+z}
+\left|\sum_c\frac{(d_c)_{ab}}{x_c+z}\right|^2\,dz.
+\end{aligned}
+\tag{101.1}
+$$
+
+For the first formula set $U=\log u$, $V=\log v$. Direct substitution gives
+
+$$
+(1-\sqrt u)(1-\sqrt v)K_1(u,v)
+=-\tfrac12(U+V)+e^{(U+V)/2} k(U-V)
+-\tfrac12(U-V)\coth\bigl(\tfrac12(U-V)\bigr).
+$$
+
+With $u=x_c^2$, $v=x_d^2$, the gap $U-V$ depends only on the cells. Separate orthogonality of the $S_c,T_c$ and their equal masses cancel the $k$ and $\coth$ terms after summation. The linear term gives the joint relative entropy from $\sum_c S_c=X$ and subtracts $\sum_c m_c\log h_c=D(P\Vert Q)$. The dyadic scalar identity, obtained by applying the displayed formula at $U/2,V/2$ and using the double-angle identities, yields
+
+$$
+K_1(u,v)-k(\log(u/v))=2\int_0^\infty\frac{z}{(1+z)(\sqrt u+z)(\sqrt v+z)}\,dz.
+$$
+
+This is the archived compact resolvent representation after changing its variable to $z$ by $\xi=z/(1+z)$. The factor two comes from the dyadic identity. Equivalently the resolvent kernel follows by taking divided differences of $f_1(u)=\int_0^\infty u\,dz/[(1+z)(u+z)]$ at $\sqrt u,\sqrt v$. Subtracting the logistic Gram in (97.2) gives the second formula in (101.1). The faithful formulas specify the kernel with the actual cell coefficients, including multiplicities through the basis indices. The supported theorem uses $\mathcal R=\Delta-\mathcal L$ and the pointwise support limit in §97.
+
+The signed cell energy, projective evaluation bound and reflected-strip slack come from Theory #197, §§93–94. Theory #189 gives the earlier population estimate and comparison family. The rotated recovery inequality uses the convention of Yang v2 Eq. (II.1) and Theorem II.2. Sutter, Berta and Tomamichel give the earlier universal-recovery inequality. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #189](https://github.com/the-omega-institute/trureturing-source-theories/pull/189) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2) · [Sutter–Berta–Tomamichel](https://arxiv.org/html/1604.03023v3)
+
+The product-reference Pinsker model and its leading coefficient two are from the archived `ordinary-petz-output-rank-modulus.txt`, §2, SHA-256 `6fc02eac877c56f708e58a4a9cf7ca6a696af26c2d9dd5d861f72198b770bbb0`. The contribution of §§99–100 is stability of the sharpness and the exact optimal testing limit under the displayed faithful coherent perturbations without reducing environmental flags and with prescribed population limits. The Gaussian risk law also appears in earlier archived experiments, including `petz-binary-round-trip-gaussian-window.txt` and `petz-local-helstrom-gaussian-limit.txt`. Theory #197 §96 studies measured Gaussian, Poisson and joint limits for its different witness. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197)
+
+The linked research proof incorporates the independent audit's precedence and slack corrections. The Python replay uses mpmath 1.3.0 at 140 decimal digits to cross-check the kernel and inequalities on sample matrices and evaluate the comparison binomial risks. At $\lambda=2$ it gives $0.158577054$ at $N=1600$, with Gaussian limit $0.158655254$. The proof of the bound and the actual quantum risk limit is analytic. [Research proof](../petz-nearly-aligned-collapse-20261202/proof.txt) · [Independent audit](../petz-nearly-aligned-collapse-20261202/audit.txt) · [Numerical replay](../petz-nearly-aligned-collapse-20261202/replay.py)
+
+The sharp envelope for positive $c$ in (98.1), the bound six throughout the full critical-population regime and the existence of a strict above-six small-loss sequence remain open. In particular $C(2)=6$ remains open for the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$. The risk identity in §100 concerns the stated witnesses.
+

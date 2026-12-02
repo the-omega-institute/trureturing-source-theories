@@ -3348,3 +3348,229 @@ Section 93 uses Yang's faithful boundary identity. The logistic comparison, exac
 **Outstanding.** The unrestricted rank-two equality $C(2)=6$, the upper bound six throughout the whole critical regime, and the existence of a fixed positive true-score margin above six along a sequence of vanishing positive loss remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 97. Finite angle and slack bound at retained rank two
+
+Let $\Phi$ be a finite CPTP map and $\rho,\sigma$ be density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Let $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$, with $\operatorname{rank}Q=2$. Use natural logarithms, support inverses and the full trace norm. The ordinary Petz return, loss and error are
+
+$$
+R=\sqrt\sigma\,\Phi^*(Q^{-1/2}P Q^{-1/2})\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-R\|_1.
+\tag{97.1}
+$$
+
+Restrict the source to $\operatorname{supp}\sigma$ and the retained space to $K=\operatorname{supp}Q$. For positive $C$ on the restricted source, $C\le c\sigma$ for some finite $c$, so $\Phi(C)$ is supported on $K$. The restricted map is CPTP. Let $V$ be a Stinespring isometry into $K\otimes E$, and put $A=V\rho V^*$, $B=V\sigma V^*$, $X=\sqrt A$ and $Y=\sqrt B$. The partial traces of $A,B$ are exactly $P,Q$. Isometric invariance preserves the loss and the error. For example the lifted return on $P$ is $VRV^*$ since the restricted channel adjoint is $Z\mapsto V^*(Z\otimes I_E)V$ and $\sqrt B=V\sqrt\sigma V^*$. This intertwining also holds for the rotated returns with supported powers. Writing $r_\sigma=\operatorname{rank}\sigma$, a minimal $E$ has dimension equal to the restricted Choi rank, at most $2r_\sigma$. Any such isometry requires $r_\sigma\le2\dim E$. The ranks of $A,B$ are those of $\rho,\sigma$. Retained operators in joint expressions are lifted by $I_E$.
+
+On $K$, write $(p_0,p_1)=(1-p,p)$ and $(q_0,q_1)=(1-q,q)$ in decreasing order, with respective eigenlines $J_i,F_i$. Choose resolving lines at degeneracy. Write $\delta=\sin\theta=\sqrt{\operatorname{Tr}_{\rm ret}(J_0F_1)}$, $h_i=p_i/q_i$ and $\alpha=\operatorname{Tr}_{\rm ret}(PF_1)=p+(1-2p)\delta^2$. Let
+
+$$
+L=\sum_i h_iF_i,\qquad D_0=\|X-\sqrt L\,Y\|_2,\qquad M_*=1+\frac{\log 2}{\pi}.
+$$
+
+For cells $c=(i,j)$ with $p_i>0$ set $h_c=p_i/q_j$ and $d_c=XJ_iF_j-\sqrt{h_c}J_iF_jY$. As in §93, the physical logistic energy and true slack are
+
+$$
+\mathcal L=\int_{\mathbb R}w(s)\left\|\sum_c h_c^{is}d_c\right\|_2^2\,ds,\qquad
+w(s)=\frac{\pi}{\cosh(2\pi s)+1},\qquad
+\mathcal R=\Delta-\mathcal L\ge0.
+\tag{97.2}
+$$
+
+**Theorem 97.1 (Finite angle and slack bound).** For any of these supported inputs and finite dilations,
+
+$$
+\begin{aligned}
+e&\le \sqrt{2\Delta}+4(1-2p)\delta
+       +16 M_*(\sqrt p+\sqrt{h_0q})D_0,\\
+D_0&\le 2\sqrt{\Delta-\mathcal R}
+       +\sqrt2(\sqrt{1-p}-\sqrt p)\delta.
+\end{aligned}
+\tag{97.3}
+$$
+
+With $k(t)=(t/2)/\sinh(t/2)$ and $k(0)=1$, a second bound is
+
+$$
+D_0\le
+\begin{cases}
+\sqrt{2/(1+k(\log(h_1/h_0)))}\bigl(\sqrt{\Delta-\mathcal R}+4\delta\bigr),&p>0,\\
+\sqrt{\Delta-\mathcal R}+4\delta,&p=0.
+\end{cases}
+\tag{97.4}
+$$
+
+For $\Delta>0$, substituting either upper bound for $D_0$ into (97.3) gives a sufficient finite test for $e^2\le6\Delta$ by comparing the resulting right side to $\sqrt{6\Delta}$.
+
+*Proof.* Write $S_c=XJ_iF_j$, $T_c=\sqrt{h_c}J_iF_jY$ and $m_c=p_i\operatorname{Tr}_{\rm ret}(J_iF_j)$. Each family is separately orthogonal in the complex Hilbert–Schmidt inner product $\langle S,T\rangle=\operatorname{Tr}(S^*T)$. For $S_c$, cycle the trace to use $F_jF_l=0$ for distinct $j,l$, then use $J_iPJ_k=p_i\mathbf 1_{i=k}J_i$. For $T_c$, first use $J_iJ_k=0$ for distinct $i,k$, then $F_jQF_l=q_j\mathbf 1_{j=l}F_j$. Both squared cell norms equal $m_c$. Zero-source cells have zero amplitudes since $XJ_i=0$ there. With $H(s)=\sum_c h_c^{is}d_c$, the logistic Fourier transform gives
+
+$$
+\mathcal L=\sum_{c,d}k(\log h_c-\log h_d)\operatorname{Re}\langle d_c,d_d\rangle.
+$$
+
+Off the diagonal these real pairings are the negatives of the real mixed pairings $\langle S_c,T_d\rangle+\langle T_c,S_d\rangle$. Shifting frequencies by $\log h_{00}$ gives the mean $\sum_c k_c d_c$, where $k_c=k(\log(h_c/h_{00}))$. Subtracting its squared norm from $\mathcal L$ gives the centered form with coefficients $k(\log(h_c/h_d))-k_c k_d$. For faithful $A,B$, the exact slack is (93.5) with $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. Yang's two Schwarz defects vanish for the homomorphic adjoint of the partial trace. Section 101 records the prior exact spectral representation of this same physical loss.
+
+Put $P^{\rm d}=\sum_i p_i F_i$ and $\widetilde d_i=XF_i-\sqrt{h_i}F_iY$. The off-diagonal cells of $H(s)$ contribute at most $2\delta$ in norm by the separate orthogonalities and their total mass $\delta^2$. Set $D=J_0-F_0$. Then $J_1-F_1=-D$ and $D^2=\delta^2I_K$. Replacing $J_iF_i$ by $F_i$ in the two diagonal cells costs at most $\delta$ for each amplitude family. For the source the column spaces on the right are separated by $F_i$, and the sum of squared errors is $\operatorname{Tr}(AD(F_0+F_1)D)=\delta^2$. For the reference the left ranges $DF_0$ and $DF_1$ are orthogonal, giving the sum $\sum_i h_i\delta^2 q_i=\delta^2$. Thus for $p>0$ the difference from $\sum_i h_i^{is}\widetilde d_i$ has norm at most $4\delta$. Its two-frequency Gram has diagonal one and off-diagonal $g=k(\log(h_1/h_0))$. The coefficient directions given by the sum and difference show that squared evaluation at zero is bounded by $2/(1+g)$ times the energy, with the coincident-frequency case given by the sum alone. The logistic $L^2$ triangle inequality proves (97.4). At $p=0$, compare directly to $h_0^{is}(X-\sqrt{h_0}F_0Y)$. The changed source term at cell $00$ has error $XJ_0F_1$ of norm $\delta$ since $XJ_0=X$. The reference error has norm $\delta$. The off-diagonal cell contributes at most $2\delta$. This gives the one-frequency bound in (97.4).
+
+For (97.3), (93.4)'s projector Gram argument gives $\|H(0)\|_2\le2\sqrt{\mathcal L}$ from at most four frequencies. Explicitly, the rank-one projectors onto $u^{i\omega/(2\pi)}$ in $L^2(e^{-u}du)$ have Hilbert–Schmidt Gram $k(\omega-\omega')$ by the gamma integral. The sum of the coefficients of any projector combination is its trace. Cauchy–Schwarz bounds its squared trace by its squared Hilbert–Schmidt norm times the dimension of the vectors' span. Apply entrywise to $H$. Since $\operatorname{Tr}_E B=Q$,
+
+$$
+\|(\sqrt P-\sqrt{P^{\rm d}})Q^{-1/2}Y\|_2^2
+=\operatorname{Tr}_{\rm ret}(\sqrt P-\sqrt{P^{\rm d}})^2
+=2(\sqrt{1-p}-\sqrt p)^2\delta^2.
+$$
+
+Adding this square root to the bound on $H(0)=X-\sqrt P Q^{-1/2}Y$ proves the estimate on $D_0$ in (97.3).
+
+For $s\in\mathbb R$ use the actual rotated partial-trace Petz maps
+
+$$
+R_s(Z)=B^{1/2+is}Q^{-1/2-is}ZQ^{-1/2+is}B^{1/2-is}.
+\tag{97.5}
+$$
+
+They are CPTP on $K$ by the sandwich and the identity $\operatorname{Tr}_E B=Q$. In particular $R_0(P)=VRV^*$. At the auxiliary diagonal input of the same map,
+
+$$
+R_s(P^{\rm d})=h_0 B+(h_1-h_0) B^{is}YF_1Y B^{-is}.
+$$
+
+For faithful $B$, $B^{is}YF_1$ and $YF_1 B^{is}$ have Hilbert–Schmidt norm $\sqrt q$. The trace norm of their left Gram difference is bounded by $2\sqrt q\|Y[B^{is},F_1]\|_2$. For $x,y>0$,
+
+$$
+x|x^{2is}-y^{2is}|\le4(1+|s|)|x-y|.
+$$
+
+When $y/x\in[1/2,2]$ integrate the derivative of the power along the real segment, where the modulus of the derivative is at most $4|s|/x$. Otherwise use $|x-y|\ge x/2$ and the difference bound of two. In an eigenbasis of $Y$ this gives $\|Y[B^{is},F_1]\|_2\le4(1+|s|)\|[Y,F_1]\|_2$. Self-adjointness of $X$ gives
+
+$$
+|\sqrt{h_1}-\sqrt{h_0}|\,\|[Y,F_1]\|_2
+=\|(X-\sqrt L Y)-(X-\sqrt L Y)^*\|_2\le2D_0.
+$$
+
+Multiplying by the remaining factor $(\sqrt{h_1}+\sqrt{h_0})\sqrt q$ bounds the diagonal-input return difference by $16(1+|s|)(\sqrt p+\sqrt{h_0q})D_0$. This holds also when $h_1=h_0$, since the returns at $P^{\rm d}$ then coincide. Trace-norm contraction of both maps adds at most $2\|P-P^{\rm d}\|_1=4(1-2p)\delta$ on the actual input $P$. The first absolute moment of $w$ is $(\log 2)/\pi$, obtained by integrating its positive-side survival function $1/(1+e^{2\pi s})$ and doubling.
+
+The universal recovery inequality in Yang v2 Theorem II.2, Eq. (II.11), gives $D_{\rm M}(A\Vert\int w(s)R_s(P)\,ds)\le\Delta$ for the weight and rotation in Eq. (II.1). Measuring the sign projection of the state difference and applying classical Pinsker gives $\|A-\int w(s)R_s(P)\,ds\|_1\le\sqrt{2\Delta}$. Adding the averaged rotation error proves the first estimate in (97.3). [Yang v2, Theorem II.2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+For supported singular data, mix both joint states with $I/(2\dim E)$ at a common weight tending to zero and take their actual marginals. Joint convexity and lower semicontinuity give convergence of the two relative entropies separately. Retained lines can stay fixed for these scalar mixtures. The reference marginal remains invertible on $K$ in the limit. The missing source cells tend to zero by their masses, and surviving cells converge at each $s$. Each full phased amplitude family has squared norm one, so dominated convergence gives convergence of $\mathcal L$ and $\mathcal R\ge0$. The powers $B^{1/2\pm is}$ are continuous at zero with value zero and the rotated returns are densities. Their averages converge by dominated convergence in trace norm. These pointwise approximations extend the estimates to the given supported datum, with the same constants for every dimension and rank. $\square$
+
+## 98. The limiting coefficient at nearly aligned collapse
+
+**Corollary 98.1 (Coefficient two).** Consider any sequence as in Theorem 97.1 with $\Delta>0$ and $p,q,\Delta\to0$. If $\limsup\delta/\sqrt\Delta\le c<\infty$, then
+
+$$
+\limsup\frac{e^2}{\Delta}\le(\sqrt2+4c)^2.
+\tag{98.1}
+$$
+
+In particular $\delta=o(\sqrt\Delta)$ gives coefficient two, and $c\le(\sqrt6-\sqrt2)/4$ suffices for six. Source ranks and finite dimensions may vary along the sequence, and the conclusion holds for arbitrary $p/q$, $\Delta/q$ and $\alpha/\Delta$.
+
+*Proof.* Here $h_0=(1-p)/(1-q)$ stays bounded, $\sqrt p+\sqrt{h_0q}\to0$ and (97.3) gives $D_0=O(\sqrt\Delta)$ since $\mathcal L\le\Delta$. Divide (97.3) by $\sqrt\Delta$ and take the limsup. $\square$
+
+## 99. Sharpness with faithful correlated inputs
+
+**Proposition 99.1 (Sharpness at prescribed population).** For every $r\in[0,\infty]$ there is a faithful correlated two-qubit family for the physical partial trace with $p,q,\Delta\to0$, $\Delta>0$, $\delta=o(\sqrt\Delta)$, $\alpha/\Delta\to r$ and $e^2/\Delta\to2$. Both joint states have off-diagonal retained blocks and no nontrivial environment-only reducing projection. Their retained marginals are noncommuting. The source and its actual ordinary return are also noncommuting for sufficiently small parameters.
+
+*Proof.* Let $t>0$ be sufficiently small, $q=e^{-1/t^2}$ and $\delta=t/\sqrt{\log(1/t)}$. Take $p=2rt^2$ for $0<r<\infty$, $p=t^3$ for $r=0$ and $p=t$ for $r=\infty$. Write $W=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Z=\operatorname{diag}(1,-1)$ on the environment, and $W_{\rm r}=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Y_{\rm r}=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$ on the retained qubit. Let $U$ be the real rotation with first column $(\sqrt{1-\delta^2},\delta)^{\mathsf T}$ and second column $(-\delta,\sqrt{1-\delta^2})^{\mathsf T}$. Set
+
+$$
+\begin{aligned}
+P&=U\operatorname{diag}(1-p,p)U^*, & Q&=\operatorname{diag}(1-q,q),\\
+\tau&=I/2+t^3 Z, & \eta&=\tau+t W,\\
+A_0&=P\otimes\eta, & B_0&=Q\otimes\tau,\\
+A&=A_0+t^8Y_{\rm r}\otimes Z, & B&=B_0+qt^8W_{\rm r}\otimes W.
+\end{aligned}
+\tag{99.1}
+$$
+
+Both perturbations have zero partial traces, so the product marginals stay exact. The joint minima are bounded above and below by positive multiples of $p,q$ respectively, by the product eigenvalues and the perturbation norms. The actual source, reference and ordinary return have rank four, and the actual partial trace has Choi rank two. An environment-only reducing projection for $A$ commutes with $\eta$ by the $00$ block and with $Z$ by the imaginary part of the $01$ block. Only scalar projections have both properties since $\eta$ contains $tW$. For $B$ use its blocks proportional to $\tau$ and $W$. The retained commutator is nonzero since $P_{01}=(1-2p)\delta\sqrt{1-\delta^2}>0$ and the eigenvalues of $Q$ differ.
+
+For the underlying product-reference model the partial trace sends $B_0$ to $Q$ and its ordinary return on $P$ is $R_{\rm prod}=P\otimes\tau$. The product-reference loss identity $\Delta=D(A\Vert P\otimes\tau)$ for an arbitrary supported $A$ with marginal $P$ is the earlier model in the archived *The ordinary Petz recovery modulus at fixed output support rank*, §2. In particular the loss for $(A_0,B_0)$ equals $D(\eta\Vert\tau)$. Since $\eta,\tau$ have the same diagonal and their spectral shifts about $1/2$ are $\sqrt{t^2+t^6}$ and $t^3$, binary entropy expansion gives $\Delta_0=2t^2+O(t^4)$.
+
+Along the source interpolation the joint minimum is at least a positive multiple of $p$. Differentiating trace entropy bounds its change by $O(t^8(1+|\log p|))$. Since $B_0\ge c q I$ for a constant $c>0$, the order $(1-Ct^8)B_0\le B\le(1+Ct^8)B_0$ holds for some $C>0$. Operator monotonicity yields $\|\log B-\log B_0\|_\infty=O(t^8)$. Together with $\|\log B_0\|_\infty=O(t^{-2})$ this bounds the joint cross-entropy change by $O(t^6)$. The retained divergence is the same for both pairs. Hence $\Delta=2t^2+O(t^4)$, and the formulas for $\delta$ and $\alpha$ give $\delta/\sqrt\Delta\to0$ and the claimed population limits.
+
+The difference $D_B=\sqrt B-\sqrt{B_0}$ solves $\sqrt B D_B+D_B\sqrt{B_0}=B-B_0$. In the left and right eigenbases of the roots the eigenvalue sums are bounded below by a positive multiple of $\sqrt q$. Consequently $\|D_B\|_2=O(\sqrt q\,t^8)$ and $\|D_B Q^{-1/2}\|_2=O(t^8)$. The factors $\sqrt B Q^{-1/2}\sqrt P$ and $\sqrt{B_0}Q^{-1/2}\sqrt P$ have Hilbert–Schmidt norm one by the common reference marginal. Their left Grams differ by $O(t^8)$ in trace norm, giving $\|R-R_{\rm prod}\|_1=O(t^8)$. Here $R$ is the original ordinary return on the joint space of (99.1). Since $\|A-A_0\|_1=4t^8$ and $\|A_0-R_{\rm prod}\|_1=\|P\otimes tW\|_1=2t$, we have $e=2t+O(t^8)$ and $e^2/\Delta\to2$. Also $[A_0,R_{\rm prod}]=t^4P^2\otimes[W,Z]$ has norm of order $t^4$ and the perturbation changes the commutator by $O(t^8)$. $\square$
+
+The logistic fraction of these witnesses is $\mathcal L/\Delta\to1/2$. In fact the product amplitude is $P^{1/2+is}Q^{-is}\otimes(\sqrt\eta-\sqrt\tau)$ with a retained factor of Hilbert–Schmidt norm one. The environment root expansion gives $\sqrt\eta-\sqrt\tau=(t/\sqrt2)W-(t^2/(2\sqrt2))I+O(t^3)$, and the first two terms are orthogonal. Thus $\mathcal L_{\rm prod}=t^2+O(t^4)$. The source root changes by $O(t^8/\sqrt p)$ by the same Sylvester estimate, and the reference amplitude changes by $O(t^8)$ uniformly in $s$ from $\|D_B\|_2$ and the $q^{-1/2}$ bound. The logistic $L^2$ triangle inequality gives $\mathcal L=t^2+O(t^4)$ on every profile.
+
+The full slack-sensitive comparison in (94.1) already gives at most six on every finite-$r$ witness, even when the simpler population-only threshold $(3-2\sqrt2)/12$ fails. In the notation of §94, $M/\Delta\to r$ because $b\to\infty$, $b-a\to\infty$ and $\delta^2=o(\Delta)$. With $\ell=1/2$, the right side of (94.1) equals
+
+$$
+\begin{cases}
+4(\sqrt{1/2-2r}+2\sqrt r)^2, & 0\le r\le1/6,\\
+6, & r\ge1/6.
+\end{cases}
+$$
+
+Indeed the unconstrained maximizing argument is $v=2\sqrt{\ell/3}$, admitted when $r\ge1/6$. For $p=t$, the population hypothesis of §94 fails. Theorem 93.1 still certifies six on this witness. Drop cell $10$, whose norm and logistic $L^2$ contribution are at most $2\sqrt p\,\delta=o(\sqrt\Delta)$. The remaining three-frequency evaluation bound gives $e\le2\sqrt{3\mathcal L}+o(\sqrt\Delta)$ and hence a limsup at most six. The new upper bound gives two throughout the nearly aligned collapse regime without a cap on $\mathcal L/\Delta$ or $\alpha/\Delta$ beyond the physical inequality $\mathcal L\le\Delta$.
+
+For the physical pinching comparisons of Main Theory §13.2, $j_P=H_{\rm bin}(\alpha)-H_{\rm bin}(p)$, where $H_{\rm bin}$ is binary entropy. At each finite positive $r$ the increment $\alpha-p\sim t^2/\log(1/t)$ and $\alpha/p\to1$, so $j_P/\Delta\to1$ by the mean value theorem. On the $p=t$ profile the limit is $1/2$. The bright Jensen gap in $j_Q=D(P\Vert Q)-D(P\Vert\operatorname{diag}_P Q)$ contributes asymptotically $-\delta^2\log q=1/\log(1/t)$ since its other logarithmic terms differ by $O(\delta^2+q)$. The rare gap is nonnegative. Hence $j_Q/\Delta\to\infty$, and neither sufficient small pinching-cost test in Main Theory Corollary 13.2 certifies six on these positive and infinite population profiles.
+
+## 100. Optimal critical-copy testing for the sharpness witnesses
+
+**Proposition 100.1 (Optimal equal-prior quantum risk).** Take any profile of (99.1), its actual ordinary Petz return $R$ and integer $N=N(t)$ with $N\Delta\to\lambda\in(0,\infty)$. For testing $A^{\otimes N}$ against $R^{\otimes N}$ with equal priors, the optimal risk over all quantum measurements satisfies
+
+$$
+\lim_{t\downarrow0}\left(\frac12-\frac14\|A^{\otimes N}-R^{\otimes N}\|_1\right)
+=\Phi_{\rm N}(-\sqrt{\lambda/2}),
+\tag{100.1}
+$$
+
+where $\Phi_{\rm N}$ is the standard normal distribution function. The product channel has ordinary return $R^{\otimes N}$, true loss $N\Delta$ and retained reference rank $2^N$.
+
+*Proof.* The product identities follow from the tensor factors of the channel adjoint, support inverse, roots and relative entropies. Set $A'=P\otimes(I/2+tW)$ and $R'=P\otimes I/2$. The estimates in §99 give $\|A-A'\|_1+\|R-R'\|_1=O(t^3)$. Telescoping tensor powers costs at most $N$ times this difference, which tends to zero since $Nt^2\to\lambda/2$. Thus the two Helstrom risks differ by a quantity tending to zero.
+
+The common retained tensor factor cancels in the trace norm. The commuting environment hypotheses are Bernoulli with probabilities $1/2+t$ and $1/2$ for the $W=+1$ observation. At plus count $K$, the log likelihood ratio is $K\log(1+2t)+(N-K)\log(1-2t)$. Its real zero divided by $N$ is
+
+$$
+\frac{-\log(1-2t)}{\log(1+2t)-\log(1-2t)}
+=\frac12+\frac t2+O(t^2).
+$$
+
+It is increasing in $K$ as a likelihood test. The standardized thresholds tend to $-\sqrt{\lambda/2}$ under $A'$ and $+\sqrt{\lambda/2}$ under $R'$ since their binomial deviations are asymptotic to $\sqrt N/2$. The triangular-array central limit theorem gives the two limiting error probabilities, with either tie rule by continuity of the Gaussian law. This proves (100.1) for the original noncommuting quantum hypotheses. $\square$
+
+## 101. Exact loss kernel, provenance and open scope
+
+For faithful $A,B$, the four-cell spectral identity specializes the archived *Exact dyadic deficit decomposition for an actual mixed retained state*, `petz-dyadic-mixed-20261122/proof.txt`, lines 1–40, SHA-256 `0c5bd86e3959e47c098987982a6655113415bd3b36db1dbfcb1b116721dbe79a`. The earlier proof treats arbitrary faithful mixed retained marginals in every finite retained dimension and uses precisely the ordered products $J_iF_j$. It also recovers the commuting kernel of Main Theory §13.1. [Main Theory §13.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#L845)
+
+Choose left and right joint eigenbases with indices $a,b$ and eigenvalues $\mu_a,\lambda_b$ for $A,B$, respectively. At each entry let $z_c=\sqrt{\mu_a}(J_iF_j)_{ab}$ and $x_c=\sqrt{h_c\lambda_b/\mu_a}$. Then $(d_c)_{ab}=(1-x_c)z_c$. Define $f_1(u)=u\log u/(u-1)$, continuously at $1$, and the kernel
+
+$$
+K_1(u,v)=(1+\sqrt u)(1+\sqrt v)\frac{f_1(u)-f_1(v)}{u-v}
+$$
+
+using continuous divided differences. The exact faithful loss and slack are
+
+$$
+\begin{aligned}
+\Delta &=\sum_{a,b}\sum_{c,d}\overline{(d_c)_{ab}}\,(d_d)_{ab}\,K_1(x_c^2,x_d^2),\\
+\mathcal R &=2\sum_{a,b}\int_0^\infty\frac{z}{1+z}
+\left|\sum_c\frac{(d_c)_{ab}}{x_c+z}\right|^2\,dz.
+\end{aligned}
+\tag{101.1}
+$$
+
+For the first formula set $U=\log u$, $V=\log v$. Direct substitution gives
+
+$$
+(1-\sqrt u)(1-\sqrt v)K_1(u,v)
+=-\tfrac12(U+V)+e^{(U+V)/2} k(U-V)
+-\tfrac12(U-V)\coth\bigl(\tfrac12(U-V)\bigr).
+$$
+
+With $u=x_c^2$, $v=x_d^2$, the gap $U-V$ depends only on the cells. Separate orthogonality of the $S_c,T_c$ and their equal masses cancel the $k$ and $\coth$ terms after summation. The linear term gives the joint relative entropy from $\sum_c S_c=X$ and subtracts $\sum_c m_c\log h_c=D(P\Vert Q)$. The dyadic scalar identity, obtained by applying the displayed formula at $U/2,V/2$ and using the double-angle identities, yields
+
+$$
+K_1(u,v)-k(\log(u/v))=2\int_0^\infty\frac{z}{(1+z)(\sqrt u+z)(\sqrt v+z)}\,dz.
+$$
+
+This is the archived compact resolvent representation after changing its variable to $z$ by $\xi=z/(1+z)$. The factor two comes from the dyadic identity. Equivalently the resolvent kernel follows by taking divided differences of $f_1(u)=\int_0^\infty u\,dz/[(1+z)(u+z)]$ at $\sqrt u,\sqrt v$. Subtracting the logistic Gram in (97.2) gives the second formula in (101.1). The faithful formulas specify the kernel with the actual cell coefficients, including multiplicities through the basis indices. The supported theorem uses $\mathcal R=\Delta-\mathcal L$ and the pointwise support limit in §97.
+
+The signed cell energy, projective evaluation bound and reflected-strip slack come from Theory #197, §§93–94. Theory #189 gives the earlier population estimate and comparison family. The rotated recovery inequality uses the convention of Yang v2 Eq. (II.1) and Theorem II.2. Sutter, Berta and Tomamichel give the earlier universal-recovery inequality. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #189](https://github.com/the-omega-institute/trureturing-source-theories/pull/189) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2) · [Sutter–Berta–Tomamichel](https://arxiv.org/html/1604.03023v3)
+
+The product-reference Pinsker model and its leading coefficient two are from the archived `ordinary-petz-output-rank-modulus.txt`, §2, SHA-256 `6fc02eac877c56f708e58a4a9cf7ca6a696af26c2d9dd5d861f72198b770bbb0`. The contribution of §§99–100 is stability of the sharpness and the exact optimal testing limit under the displayed faithful coherent perturbations without reducing environmental flags and with prescribed population limits. The Gaussian risk law also appears in earlier archived experiments, including `petz-binary-round-trip-gaussian-window.txt` and `petz-local-helstrom-gaussian-limit.txt`. Theory #197 §96 studies measured Gaussian, Poisson and joint limits for its different witness. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197)
+
+The linked research proof incorporates the independent audit's precedence and slack corrections. The Python replay uses mpmath 1.3.0 at 140 decimal digits to cross-check the kernel and inequalities on sample matrices and evaluate the comparison binomial risks. At $\lambda=2$ it gives $0.158577054$ at $N=1600$, with Gaussian limit $0.158655254$. The proof of the bound and the actual quantum risk limit is analytic. [Research proof](../petz-nearly-aligned-collapse-20261202/proof.txt) · [Independent audit](../petz-nearly-aligned-collapse-20261202/audit.txt) · [Numerical replay](../petz-nearly-aligned-collapse-20261202/replay.py)
+
+The sharp envelope for positive $c$ in (98.1), the bound six throughout the full critical-population regime and the existence of a strict above-six small-loss sequence remain open. In particular $C(2)=6$ remains open for the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$. The risk identity in §100 concerns the stated witnesses.
+
+## 追加锚（本行以下为增补区）

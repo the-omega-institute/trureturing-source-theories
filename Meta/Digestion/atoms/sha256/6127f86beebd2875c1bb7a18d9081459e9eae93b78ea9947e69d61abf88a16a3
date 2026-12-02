@@ -1,0 +1,27 @@
+## 97. Finite angle and slack bound at retained rank two
+
+Let $\Phi$ be a finite CPTP map and $\rho,\sigma$ be density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Let $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$, with $\operatorname{rank}Q=2$. Use natural logarithms, support inverses and the full trace norm. The ordinary Petz return, loss and error are
+
+$$
+R=\sqrt\sigma\,\Phi^*(Q^{-1/2}P Q^{-1/2})\sqrt\sigma,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad e=\|\rho-R\|_1.
+\tag{97.1}
+$$
+
+Restrict the source to $\operatorname{supp}\sigma$ and the retained space to $K=\operatorname{supp}Q$. For positive $C$ on the restricted source, $C\le c\sigma$ for some finite $c$, so $\Phi(C)$ is supported on $K$. The restricted map is CPTP. Let $V$ be a Stinespring isometry into $K\otimes E$, and put $A=V\rho V^*$, $B=V\sigma V^*$, $X=\sqrt A$ and $Y=\sqrt B$. The partial traces of $A,B$ are exactly $P,Q$. Isometric invariance preserves the loss and the error. For example the lifted return on $P$ is $VRV^*$ since the restricted channel adjoint is $Z\mapsto V^*(Z\otimes I_E)V$ and $\sqrt B=V\sqrt\sigma V^*$. This intertwining also holds for the rotated returns with supported powers. Writing $r_\sigma=\operatorname{rank}\sigma$, a minimal $E$ has dimension equal to the restricted Choi rank, at most $2r_\sigma$. Any such isometry requires $r_\sigma\le2\dim E$. The ranks of $A,B$ are those of $\rho,\sigma$. Retained operators in joint expressions are lifted by $I_E$.
+
+On $K$, write $(p_0,p_1)=(1-p,p)$ and $(q_0,q_1)=(1-q,q)$ in decreasing order, with respective eigenlines $J_i,F_i$. Choose resolving lines at degeneracy. Write $\delta=\sin\theta=\sqrt{\operatorname{Tr}_{\rm ret}(J_0F_1)}$, $h_i=p_i/q_i$ and $\alpha=\operatorname{Tr}_{\rm ret}(PF_1)=p+(1-2p)\delta^2$. Let
+
+$$
+L=\sum_i h_iF_i,\qquad D_0=\|X-\sqrt L\,Y\|_2,\qquad M_*=1+\frac{\log 2}{\pi}.
+$$
+
+For cells $c=(i,j)$ with $p_i>0$ set $h_c=p_i/q_j$ and $d_c=XJ_iF_j-\sqrt{h_c}J_iF_jY$. As in §93, the physical logistic energy and true slack are
+
+$$
+\mathcal L=\int_{\mathbb R}w(s)\left\|\sum_c h_c^{is}d_c\right\|_2^2\,ds,\qquad
+w(s)=\frac{\pi}{\cosh(2\pi s)+1},\qquad
+\mathcal R=\Delta-\mathcal L\ge0.
+\tag{97.2}
+$$
+

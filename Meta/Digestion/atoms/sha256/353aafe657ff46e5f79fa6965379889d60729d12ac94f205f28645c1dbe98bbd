@@ -1,0 +1,77 @@
+**Theorem 97.1 (Finite angle and slack bound).** For any of these supported inputs and finite dilations,
+
+$$
+\begin{aligned}
+e&\le \sqrt{2\Delta}+4(1-2p)\delta
+       +16 M_*(\sqrt p+\sqrt{h_0q})D_0,\\
+D_0&\le 2\sqrt{\Delta-\mathcal R}
+       +\sqrt2(\sqrt{1-p}-\sqrt p)\delta.
+\end{aligned}
+\tag{97.3}
+$$
+
+With $k(t)=(t/2)/\sinh(t/2)$ and $k(0)=1$, a second bound is
+
+$$
+D_0\le
+\begin{cases}
+\sqrt{2/(1+k(\log(h_1/h_0)))}\bigl(\sqrt{\Delta-\mathcal R}+4\delta\bigr),&p>0,\\
+\sqrt{\Delta-\mathcal R}+4\delta,&p=0.
+\end{cases}
+\tag{97.4}
+$$
+
+For $\Delta>0$, substituting either upper bound for $D_0$ into (97.3) gives a sufficient finite test for $e^2\le6\Delta$ by comparing the resulting right side to $\sqrt{6\Delta}$.
+
+*Proof.* Write $S_c=XJ_iF_j$, $T_c=\sqrt{h_c}J_iF_jY$ and $m_c=p_i\operatorname{Tr}_{\rm ret}(J_iF_j)$. Each family is separately orthogonal in the complex Hilbert–Schmidt inner product $\langle S,T\rangle=\operatorname{Tr}(S^*T)$. For $S_c$, cycle the trace to use $F_jF_l=0$ for distinct $j,l$, then use $J_iPJ_k=p_i\mathbf 1_{i=k}J_i$. For $T_c$, first use $J_iJ_k=0$ for distinct $i,k$, then $F_jQF_l=q_j\mathbf 1_{j=l}F_j$. Both squared cell norms equal $m_c$. Zero-source cells have zero amplitudes since $XJ_i=0$ there. With $H(s)=\sum_c h_c^{is}d_c$, the logistic Fourier transform gives
+
+$$
+\mathcal L=\sum_{c,d}k(\log h_c-\log h_d)\operatorname{Re}\langle d_c,d_d\rangle.
+$$
+
+Off the diagonal these real pairings are the negatives of the real mixed pairings $\langle S_c,T_d\rangle+\langle T_c,S_d\rangle$. Shifting frequencies by $\log h_{00}$ gives the mean $\sum_c k_c d_c$, where $k_c=k(\log(h_c/h_{00}))$. Subtracting its squared norm from $\mathcal L$ gives the centered form with coefficients $k(\log(h_c/h_d))-k_c k_d$. For faithful $A,B$, the exact slack is (93.5) with $f(z)=X-A^{1/2-z}P^zQ^{-z}B^z$. Yang's two Schwarz defects vanish for the homomorphic adjoint of the partial trace. Section 101 records the prior exact spectral representation of this same physical loss.
+
+Put $P^{\rm d}=\sum_i p_i F_i$ and $\widetilde d_i=XF_i-\sqrt{h_i}F_iY$. The off-diagonal cells of $H(s)$ contribute at most $2\delta$ in norm by the separate orthogonalities and their total mass $\delta^2$. Set $D=J_0-F_0$. Then $J_1-F_1=-D$ and $D^2=\delta^2I_K$. Replacing $J_iF_i$ by $F_i$ in the two diagonal cells costs at most $\delta$ for each amplitude family. For the source the column spaces on the right are separated by $F_i$, and the sum of squared errors is $\operatorname{Tr}(AD(F_0+F_1)D)=\delta^2$. For the reference the left ranges $DF_0$ and $DF_1$ are orthogonal, giving the sum $\sum_i h_i\delta^2 q_i=\delta^2$. Thus for $p>0$ the difference from $\sum_i h_i^{is}\widetilde d_i$ has norm at most $4\delta$. Its two-frequency Gram has diagonal one and off-diagonal $g=k(\log(h_1/h_0))$. The coefficient directions given by the sum and difference show that squared evaluation at zero is bounded by $2/(1+g)$ times the energy, with the coincident-frequency case given by the sum alone. The logistic $L^2$ triangle inequality proves (97.4). At $p=0$, compare directly to $h_0^{is}(X-\sqrt{h_0}F_0Y)$. The changed source term at cell $00$ has error $XJ_0F_1$ of norm $\delta$ since $XJ_0=X$. The reference error has norm $\delta$. The off-diagonal cell contributes at most $2\delta$. This gives the one-frequency bound in (97.4).
+
+For (97.3), (93.4)'s projector Gram argument gives $\|H(0)\|_2\le2\sqrt{\mathcal L}$ from at most four frequencies. Explicitly, the rank-one projectors onto $u^{i\omega/(2\pi)}$ in $L^2(e^{-u}du)$ have Hilbert–Schmidt Gram $k(\omega-\omega')$ by the gamma integral. The sum of the coefficients of any projector combination is its trace. Cauchy–Schwarz bounds its squared trace by its squared Hilbert–Schmidt norm times the dimension of the vectors' span. Apply entrywise to $H$. Since $\operatorname{Tr}_E B=Q$,
+
+$$
+\|(\sqrt P-\sqrt{P^{\rm d}})Q^{-1/2}Y\|_2^2
+=\operatorname{Tr}_{\rm ret}(\sqrt P-\sqrt{P^{\rm d}})^2
+=2(\sqrt{1-p}-\sqrt p)^2\delta^2.
+$$
+
+Adding this square root to the bound on $H(0)=X-\sqrt P Q^{-1/2}Y$ proves the estimate on $D_0$ in (97.3).
+
+For $s\in\mathbb R$ use the actual rotated partial-trace Petz maps
+
+$$
+R_s(Z)=B^{1/2+is}Q^{-1/2-is}ZQ^{-1/2+is}B^{1/2-is}.
+\tag{97.5}
+$$
+
+They are CPTP on $K$ by the sandwich and the identity $\operatorname{Tr}_E B=Q$. In particular $R_0(P)=VRV^*$. At the auxiliary diagonal input of the same map,
+
+$$
+R_s(P^{\rm d})=h_0 B+(h_1-h_0) B^{is}YF_1Y B^{-is}.
+$$
+
+For faithful $B$, $B^{is}YF_1$ and $YF_1 B^{is}$ have Hilbert–Schmidt norm $\sqrt q$. The trace norm of their left Gram difference is bounded by $2\sqrt q\|Y[B^{is},F_1]\|_2$. For $x,y>0$,
+
+$$
+x|x^{2is}-y^{2is}|\le4(1+|s|)|x-y|.
+$$
+
+When $y/x\in[1/2,2]$ integrate the derivative of the power along the real segment, where the modulus of the derivative is at most $4|s|/x$. Otherwise use $|x-y|\ge x/2$ and the difference bound of two. In an eigenbasis of $Y$ this gives $\|Y[B^{is},F_1]\|_2\le4(1+|s|)\|[Y,F_1]\|_2$. Self-adjointness of $X$ gives
+
+$$
+|\sqrt{h_1}-\sqrt{h_0}|\,\|[Y,F_1]\|_2
+=\|(X-\sqrt L Y)-(X-\sqrt L Y)^*\|_2\le2D_0.
+$$
+
+Multiplying by the remaining factor $(\sqrt{h_1}+\sqrt{h_0})\sqrt q$ bounds the diagonal-input return difference by $16(1+|s|)(\sqrt p+\sqrt{h_0q})D_0$. This holds also when $h_1=h_0$, since the returns at $P^{\rm d}$ then coincide. Trace-norm contraction of both maps adds at most $2\|P-P^{\rm d}\|_1=4(1-2p)\delta$ on the actual input $P$. The first absolute moment of $w$ is $(\log 2)/\pi$, obtained by integrating its positive-side survival function $1/(1+e^{2\pi s})$ and doubling.
+
+The universal recovery inequality in Yang v2 Theorem II.2, Eq. (II.11), gives $D_{\rm M}(A\Vert\int w(s)R_s(P)\,ds)\le\Delta$ for the weight and rotation in Eq. (II.1). Measuring the sign projection of the state difference and applying classical Pinsker gives $\|A-\int w(s)R_s(P)\,ds\|_1\le\sqrt{2\Delta}$. Adding the averaged rotation error proves the first estimate in (97.3). [Yang v2, Theorem II.2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+For supported singular data, mix both joint states with $I/(2\dim E)$ at a common weight tending to zero and take their actual marginals. Joint convexity and lower semicontinuity give convergence of the two relative entropies separately. Retained lines can stay fixed for these scalar mixtures. The reference marginal remains invertible on $K$ in the limit. The missing source cells tend to zero by their masses, and surviving cells converge at each $s$. Each full phased amplitude family has squared norm one, so dominated convergence gives convergence of $\mathcal L$ and $\mathcal R\ge0$. The powers $B^{1/2\pm is}$ are continuous at zero with value zero and the rotated returns are densities. Their averages converge by dominated convergence in trace norm. These pointwise approximations extend the estimates to the given supported datum, with the same constants for every dimension and rank. $\square$
+
