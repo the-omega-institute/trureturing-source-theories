@@ -1,0 +1,656 @@
+Yang v2 §V.3 on split Ising intervals
+Sharp lag conditions and a reverse ordinary-Petz entropy obstruction
+
+All logarithms are natural. Relative entropy is Araki's, with Umegaki's
+normalization on finite algebras. The reference used in every Petz map
+is the restriction of one fixed faithful normal state. Predual norms
+are unhalved.
+
+1. Result
+
+On a split Ising inclusion T:N→M, the construction gives a fixed
+faithful normal pair (ρ,σ) on M. Each state is entangled across the
+two intervals. Both reference entropies
+D_M(ρ||σ) and D_N(ρ∘T||σ∘T) are infinite. The common-shift loss is
+Λ=(3/8)log 13. Its actual ordinary Petz return τ has
+
+    D_M(ρ||τ)=D_M(τ||ρ)=Λ,       ||ρ−τ||=3/(2√2).
+
+There is a two-parameter family of increasing, dense, expected finite
+exhaustions with actual inclusion N_m=M_nm∩N, for even 2≤m≤n.
+The nested expectations compose to the coarser expectation on
+each side. The input resolves some retained number observables before
+the retained algebra does. The number state of the source has coherent matrix entries across every
+number cut. Every matched partition at a lagged stage has a block
+whose normalized comparison constants diverge as the head grows.
+
+Write ℓ=n−m, and let m→∞ with n,m nondecreasing. Denote the genuine
+cutoff Petz return by τ_nm.
+
+• The finite reference entropies increase to infinity separately.
+  The lifted Petz returns converge in predual norm to τ for every lag.
+• The finite loss converges to Λ exactly when ℓ/m→0. This is also the
+  exact condition for D(ρ_nm||τ_nm)→D_M(ρ||τ), for L¹ convergence of
+  the resolvent gap, and for L¹ convergence of both Yang boundary
+  densities and their four nonnegative terms taken individually.
+• D(τ_nm||ρ_nm)→D_M(τ||ρ) exactly when ℓ=0 eventually. For every
+  sequence with ℓ→∞ and ℓ/m→0, its limit is D_M(τ||ρ)+1/16.
+  With fixed positive half-lag h=ℓ/2, the excess is
+  (1−2^(−h))/16. All the forward conclusions hold in both cases.
+
+For a second fixed reference spectrum, sublinear lag is necessary
+and sufficient for all the convergence assertions together. A third
+fixed reference spectrum gives both convergence of every quantity
+and a strict reverse-only excess along different genuinely lagged
+exhaustions with exactly the same sublinear rule, as shown in §6.3.
+
+2. Physical algebras and the finite intersection
+
+Fix two intervals with disjoint closures in the vacuum Ising net. Its
+local interval factors are injective of type III₁, and the split
+multiplication map identifies their join with the spatial tensor
+product. Use a copy of the unique injective III₁ factor in ITPFI form
+on each side, with faithful product states ω_A,ω_B and their actual
+matrix prefixes A_j,B_j. The existence of the III₁ ITPFI model is part
+of the Araki–Woods classification. Haagerup's uniqueness identifies
+the model, and its type I amplifications, with each interval factor.
+Equivalently the type I coordinates can be split off by internal
+matrix units and the ITPFI models put on the remaining corners.
+Transport the prefix algebras and normal tail slices through these
+normal isomorphisms. In these coordinates the retained and discarded
+interval algebras and their join are
+
+    N = B(H) ⊗ M₂ᵃ ⊗ A₀,          H=ℓ²({1,2,…}),
+    B_loc = M₂ᵇ' ⊗ M₂ᵇ ⊗ B₀,
+    M = N ⊗ B_loc,                 T(b)=b⊗1.
+
+These are local algebras in the vacuum representation. The states
+constructed below are faithful normal states on them. The finite
+algebras come from the chosen internal matrix coordinates.
+
+For H let P_j be the projection onto e₁,…,e_j and set
+L_j=P_j B(H) P_j ⊕ ℂ(1−P_j). For even 2≤m≤n, partition
+H⊗ℂ²_b' as follows. Use the full matrix algebra on the head
+H_m⊗ℂ²_b', where H_m=P_mH. On bit zero outside H_m retain the individual singleton
+lines through n and the single remaining tail. On bit one outside
+H_m retain a single tail. Call the resulting unital algebra C_nm.
+With the tensor factors reordered in the evident way, put
+
+    M_nm=C_nm ⊗ M₂ᵃ ⊗ M₂ᵇ ⊗ A_m ⊗ B_m,
+    N_m=L_m ⊗ M₂ᵃ ⊗ A_m.
+
+Here A₀,B₀ are full ITPFI factors and A_m,B_m for m≥1 are their
+finite matrix prefixes. Given an element x⊗1_b' in C_nm, the entire bit-one tail
+forces x to have scalar restriction on H_{>m}, with zero
+head-to-tail entries. Conversely each x∈L_m acts in C_nm. Applying
+finite matrix coordinate slices on the other factors now proves
+M_nm∩N=N_m. The inclusion is always the restriction of the same T.
+For n>m the number projection onto site m+1 tensored with
+1_b' lies outside C_nm. Its bit-zero compression lies in C_nm.
+As both indices increase, old full heads embed into new
+heads and old scalar cells become unions of scalar cells and pieces
+of the new head. This proves nesting. The increasing heads
+eventually contain all finite matrix units on H⊗ℂ²_b' and the
+prefixes generate their factors. Both unions are ultraweakly dense.
+
+Kawahigashi–Longo, Classification of local conformal nets.
+https://arxiv.org/abs/math-ph/0201015v3
+Kawahigashi–Longo–Müger, the split multiplication and injectivity.
+https://arxiv.org/abs/math/9903104v2
+Araki–Woods, ITPFI classification, and Haagerup, uniqueness of the
+injective III₁ factor. Hiai's §§1.6 and 1.8 summarize both inputs.
+https://doi.org/10.2977/prims/1195195263
+https://doi.org/10.1007/BF02392257
+https://arxiv.org/html/2004.02383#S1.SS6
+
+3. States, expectations and their actual ordinary transpose
+
+Let p_i,q_i>0 each sum to one. Set Q=diag(q_i) and
+p_{>m}=Σ_{i>m}p_i, q_{>m}=Σ_{i>m}q_i. The explicit laws in
+§6 have distinct q_i. Define
+
+    u=Σ_i √p_i e_i,
+    P=(1−ε) diag(p_i)+ε |u⟩⟨u|,       ε=1/2.
+
+Let B_θ=(|00⟩+exp(iθ)|11⟩)/√2, and use the two-qubit density
+
+    K_θ= I₄/16 + (3/4)|B_θ⟩⟨B_θ|.
+
+Write αᵃ=I₂/2 and θ=π/2. Let ϱ_X denote the state with density X
+and let tr_b' denote the state with density I₂/2 on the lag bit.
+The fixed ambient states are
+
+    ρ=ϱ_P ⊗ tr_b' ⊗ ϱ_{K_θ} ⊗ ω_A ⊗ ω_B,
+    σ=ϱ_Q ⊗ tr_b' ⊗ ϱ_{K_0} ⊗ ω_A ⊗ ω_B.
+
+Both are faithful, since P has a strictly positive diagonal
+component, Q has full support, the qubit densities are positive
+definite and the product states are faithful. Both K_θ and K_0
+have a partial transpose eigenvalue −5/16. Restriction to the
+internal qubits a,b certifies entanglement across the two
+intervals. The retained states have qubit density αᵃ and product
+state ω_A. The separate bit b' lets the entangled reference on
+a,b remain an unchanged matrix state even on the lag cells.
+
+For x∈B(H), let E_j^Q keep the full head and replace the tail by
+the q-normalized tail mean, removing the off-block entries.
+The map is a Q-preserving normal conditional expectation onto L_j.
+The expectation onto C_nm is explicit. Compress to its full
+head, and for each scalar cell take the normalized σ_H,b'
+mean against Q⊗I₂/2. The cell projections commute with this
+reference density, so bimodularity and reference preservation
+hold. Tensor this map with the identities on a,b and the two
+product tail slices to obtain E_nm. Tensor E_m^Q with the
+identity on a and the A_m tail slice to obtain F_m. Each map
+preserves its respective fixed reference. Along any nested chain
+they compose to the coarser expectation by uniqueness of the
+reference-preserving expectation. Also E_nm(T(y))=T(y) for y∈N_m.
+When n>m, the two cutoff operations differ on a retained
+number projection at site m+1. Applying E_nm keeps its bit-zero
+singleton, and applying T F_m makes the retained tail scalar. A reference-preserving expectation onto the
+retained cutoff exists on the number and b' coordinates. The full reference is entangled
+across a,b, so the full ordinary transpose uses the symmetric
+KMS pairing on that factor.
+
+For clarity, for a faithful ω with standard-form natural vector
+ξ_ω the ordinary Petz map R satisfies
+
+    K_{σ̂}(y,R(x))=K_σ(T(y),x),
+    K_ω(y,x)=⟨ξ_ω, y J x* J ξ_ω⟩,       σ̂=σ∘T.            (1)
+
+The pairing factors on products. Its restriction to an expected
+subalgebra uses the ambient pairing. This follows from the
+expectation projection onto the closure of the cutoff algebra
+acting on ξ_ω, which commutes with J and implements the
+expectation on that vector. Consequently for these actual
+cutoffs R_nm=F_m R|M_nm. On a,b the unchanged retained source
+marginal is the retained reference, so its ordinary Petz return
+has density K_0. The same pairing returns ω_B on B₀ and the
+tracial state on b' in the ambient product. On the
+number and b' factor the reference is Q⊗I₂/2. The transpose of
+the ambient inclusion there is the b' slice. At finite stages it
+is followed by E_m^Q on L_m. In particular
+
+    τ=ϱ_P ⊗ tr_b' ⊗ ϱ_{K_0} ⊗ ω_A ⊗ ω_B,
+    τ_nm=[(ϱ_P∘E_m^Q) ⊗ tr_b']|C_nm
+             ⊗ ϱ_{K_0} ⊗ ω_A|A_m ⊗ ω_B|B_m.               (2)
+
+Thus the source and return have identical full matrix heads
+on H_m⊗ℂ²_b', and an identical bit-one tail with mass p_{>m}/2.
+On bit zero, each resolved tail cell A∈{{i}:m<i≤n}∪{>n}
+has source mass p_A/2 and returned mass p_{>m}q_A/(2q_{>m}).
+This determines the finite ordinary return including its
+off-diagonal head entries. In particular τ_nm=τ|M_nm precisely
+when the two conditional bit-zero tail laws agree.
+
+The lift τ_nm∘E_nm equals
+
+    ϱ_{P_m P P_m+(p_{>m}/q_{>m})(1−P_m)Q}
+      ⊗ ϱ_{I₂/2 on b'} ⊗ ϱ_{K_0} ⊗ ω_A ⊗ ω_B.            (3)
+
+In (3) the cut projection P_m is distinguished from the
+density P. Indeed the lifted number density is block diagonal
+across the retained head and tail, and proportional to Q on
+the latter, so it is fixed by the finer input expectation.
+The cutoff maps themselves approximate the original
+ordinary map. For any normal functional ν on N,
+the norm of ν∘F_m∘R∘E_nm−ν∘R is bounded by
+||ν∘F_m−ν||+||(ν∘R)∘E_nm−ν∘R||. Both terms tend to zero.
+Indeed a reference-preserving expectation is implemented
+by compression on its standard-form subspace, and vector
+functionals from the union of those subspaces are norm
+dense and fixed from their stage onward.
+
+The lifted number density has distance to P in trace norm at most
+2√p_{>m}+2p_{>m}. The off-diagonal part comes only from the
+rank-one component of P, and the two positive tail blocks
+have the same trace p_{>m}. The analogous source lift keeps
+the same head and differs in positive tails of total mass
+p_{>m}, so it also tends in norm to ρ. The isometry of the
+expected lift on preduals gives convergence of the actual
+finite residual norms. The ambient residual equals
+||K_θ−K_0||₁=(3/2)|sin(θ/2)|.
+
+4. Finite identities and sharp tail integrability
+
+Define two probability laws on the bit-zero tail cells used
+in (2) by
+
+    a_A=p_A/p_{>m},    b_A=q_A/q_{>m}.
+    F_nm=p_{>m} D(a||b),    G_nm=p_{>m} D(b||a).
+
+The two laws each have one member for n=m. Let
+L=D(K_θ||K_0)=D(K_0||K_θ)=(3/8)log 13. Indeed log K_θ
+is −log(16) times the identity plus log(13) times the Bell
+projection, and the two Bell vectors have squared overlap
+1/2 at θ=π/2.
+
+There are three exact finite identities:
+
+    loss_nm = L + F_nm/2,
+    D(ρ_nm||τ_nm) = L + F_nm/2,
+    D(τ_nm||ρ_nm) = L + G_nm/2.                              (4)
+
+For recovered entropies, use additivity over tensor factors
+and the equal masses and identical density operators on
+the head and bit-one tail. The bit-zero block entropy is the
+ordinary finite relative entropy of the displayed cell laws.
+For the reference loss, let
+U=P_m P P_m and V=P_m Q P_m, both considered on the full
+m-dimensional head. In the number relative entropy,
+the head term Tr U(log U−log V) appears unchanged
+upstream and downstream, also after taking two copies of
+weight 1/2 on b'. The bit-one tail term and the part of the
+bit-zero tail with the shared total masses combine to
+p_{>m}log(p_{>m}/q_{>m}), the same term as on N_m.
+The remaining term is F_nm/2. The only qubit contribution
+is L because the retained marginal is unchanged. This
+also proves the lag computation with a noncommuting head.
+
+There is an exact integrability test for both losses in
+this class, with no normalized state order assumption:
+
+    F_nm→0  ⇔  Σ_A p_A [log(a_A/b_A)]₊ →0,
+    G_nm→0  ⇔  Σ_A p_{>m} b_A [log(b_A/a_A)]₊ →0.           (5)
+
+Here [x]₊=max(x,0), and both sums run over the actual tail
+cells. For probability vectors x,y the negative part of
+Σ x_i log(x_i/y_i) is at most Σ y_i/e=1/e. Multiplication
+by p_{>m} proves both equivalences, uniformly in the
+cutoff. Equation (5) allows arbitrary ratios on cells whose weighted
+logarithms vanish in the limit. These are distinct
+integrability conditions, with their own source measures.
+Section 6 evaluates them directly from p, q and the lag,
+including explicit necessary and sufficient growth laws.
+
+5. Intrinsic loss and convergence of both physical boundary measures
+
+For this step take any of the number laws specified explicitly
+below. Their reference entropies diverge already after
+number measurement, by the finite monotone DPI and the
+classical entropy formula. For the number pair in standard
+form put A_H=Δ_(ϱ_Q,ϱ_P) and let μ be its probability law
+at ξ_{ϱ_P}. This law is the same on both sides. The product
+rule for relative modular operators follows on the tensor
+Tomita cores and by closure. For the b', A₀ and B₀
+coordinates the relative operators at their cyclic vectors
+have unit-atom laws. Thus, if d_K is the resolvent gap for
+the two qubits and their retained marginal, the actual
+ambient gap is
+
+    d(s)=∫ λ⁻¹ d_K(s/λ) dμ(λ).                            (6)
+
+Indeed the full modular law is the law of λ times the
+qubit relative eigenvalue, whereas the retained one is
+the law of λ. The qubit gap is nonnegative by Jensen,
+since its retained law is δ₁ and the full law has mean 1.
+Faithfulness gives no atom at zero. Tonelli and a change
+of variable yield ∫d(s)ds=∫d_K(s)ds=L. This common-shift
+calculation cancels the shared spectral variable before
+integrating the logarithm, including when the separate
+Araki entropies are infinite. 
+For the recovered pair only the qubit factor differs,
+so the same tensor rule gives Araki entropy L in both
+orientations.
+
+Here is the connection of (4) to the boundary identity.
+For an inclusion with faithful expected finite restrictions,
+the scalar resolvent can be written on the actual algebra as
+
+    R_ρ,σ(s)=sup_x [2 Re ρ(x)−sρ(x*x)−σ(xx*)].
+
+It is obtained by completing the square on the relative
+Tomita form core, xξ_ρ. Kaplansky density and normality
+give pointwise convergence of the two scalar resolvents
+on the increasing unions, and hence d_nm(s)→d(s). The
+same formula and monotone integration of the difference
+from (1+s)⁻¹ give the separate entropy limits. In the
+finite and faithful ambient forms put
+
+    A=Δ_(σ,ρ), B=Δ_(σ̂,ρ̂),  ρ̂=ρ∘T, σ̂=σ∘T,
+    ξ=ξ_ρ, η=ξ_ρ̂, C₀(bη)=T(b)ξ, C₁=J_M V_σ J_N,
+    V_σ(bξ_σ̂)=T(b)ξ_σ,     U_j y=(C_j y,(1−C_j*C_j)¹ᐟ² y),
+    H_j(t)=||(A^(−it)ξ,0)−U_j B^(−it)η||², j=0,1.
+
+For a general UCP channel these maps are contractions
+by Schwarz. For the inclusions here they are isometries,
+since the input and retained state norms agree on each
+retained algebra. The two Schwarz defect terms therefore
+vanish in this example. The faithful standard-form identity,
+pinned in #153 §1 and #201 §2, is
+
+    ∫ d(s) ds = ∫ w₀ H₀ dt + ∫ w₁ H₁ dt,
+    w₀=π/(cosh(2πt)−1),  w₁=π/(cosh(2πt)+1).              (7)
+
+For the normalization, if v=(A+s)⁻¹ξ, z=(B+s)⁻¹η, the gap is
+s||(v,0)−U₀z||²+||(A¹ᐟ²v,0)−U₁B¹ᐟ²z||². This follows by
+expansion and A¹ᐟ² C₀=C₁ B¹ᐟ² on the form domain. Mellin
+Plancherel in log s gives the two factors π/(i sinh πt)
+and π/cosh πt, with the first applied after the
+cancellation U₀η=(ξ,0). The extended version at a finite
+common-shift loss is exactly the faithful instance of
+#153, Theorem 1.1. In matrix standard form the strip
+vector is Γ(z)=A^z C₀ B^(−z)η. Multiplying by A^(it) gives the lower squared mismatch
+||ξ−Γ(it)||² and the defect 1−||Γ(it)||². Yang writes
+Γ(−it) there, so change the sign of t in the even weight.
+At the upper edge the
+form relation gives Γ(1/2+it)=A^(it)C₁ B^(−it)η.
+The recovered state throughout this proof uses rotation
+zero in (1).
+
+The lifted source states converge in norm and the lifted
+references are fixed. The expected standard forms embed
+in the ambient spaces by the projection at the reference
+vector. Their operators restrict from the corresponding
+lifted pairs. In a fixed standard form, norm convergence
+of faithful pairs gives strong resolvent convergence of
+their relative operators. The relative Tomita graphs have
+the converging core vectors (xξ_ρ,x*ξ_σ). The adjoint
+graphs have the same property by conjugation with J. This
+yields strong convergence of the graph projections of the
+Tomita maps scaled by s⁻¹ᐟ², whose first coordinates on
+(v,0) give (1+A/s)⁻¹v. Spectral cutoffs away from zero
+and infinity then give strong convergence of the imaginary
+powers. Test the cutoff comparison maps, extended by zero,
+on the embedded vectors bη_nm for b in any fixed retained
+stage. Their images are T(b)ξ_nm. Both vectors converge by
+the natural-vector norm bound, and contractivity gives
+strong convergence on the whole space. The same argument applies
+to V_σ and conjugation restricts. Thus the physical boundary
+mismatches and Schwarz defects converge pointwise for
+each t≠0.
+
+If F_nm→0, equation (4) yields convergence of the gap
+integrals. Scheffé's lemma for the nonnegative resolvent
+densities now gives L¹ convergence. Apply the same lemma
+to the combined nonnegative boundary density on the
+disjoint union of two real lines, using (7). Its four
+terms also converge separately in L¹, since they are
+nonnegative, converge pointwise and their total integrals
+converge. For example apply the lemma directly on the
+union of four lines. Conversely L¹ convergence of the
+gap, or of both boundary densities, implies convergence
+of their integrals and hence F_nm→0. Both ambient reference entropies can be infinite throughout
+this conclusion.
+
+6. Explicit schedules and a reverse-only obstruction
+
+6.1 A common forward law
+
+Write m=2K and n=2J=2(K+h). On the pair of sites 2k−1,2k
+use source pair mass w_k=1/[k(k+1)] and reference mass r_k=2^(−k).
+Let δ_k=(1/2)exp(−ck), c=5/24. Set
+
+    (p_(2k−1),p_(2k)) = w_k(δ_k,1−δ_k),
+    (q_(2k−1),q_(2k)) = r_k(β_k,1−β_k).
+
+The obstruction uses β_k=3/5. The convergence example uses
+β_k=2^(−k−1/2). We also allow a fixed sequence with either
+choice at each k. All q_i are distinct for any such sequence.
+The constant choice gives rational numbers (3/5)2^(−k) and
+(2/5)2^(−k). Equality across the two sequences would require
+3/2 to be an integer power of two. The
+geometric choice gives a nonzero rational multiple of 1/√2
+on the rare site and a positive rational minus such a multiple
+on the common site. Each of its two separate subsequences has
+distinct values (the common values strictly decrease for k≥1).
+Equality between them would express a positive rational as a
+nonzero rational multiple of 1/√2. Their values are irrational
+and hence differ from every constant-choice value. All weights
+are strictly positive. Measurement of the pair labels yields
+D(w||r)=∞, since the entropy of w is finite but
+Σ_k w_k k=∞. Both full reference entropies therefore diverge.
+
+Let a^pair,b^pair be the conditional pair-label tail laws:
+for offsets 1≤i≤h their masses are respectively
+(K+1)/[(K+i)(K+i+1)] and 2^(−i). The merged tail has
+masses (K+1)/(K+h+1) and 2^(−h). At h=0 both laws have just
+one cell. The classical entropy chain rule gives the exact
+two decompositions
+
+    F_nm= [D(a^pair||b^pair)/(K+1)]
+          + Σ_(k=K+1)^J w_k D(Ber δ_k||Ber β_k),
+    G_nm= [D(b^pair||a^pair)/(K+1)]
+          + (1/(K+1)) Σ_(i=1)^h 2^(−i)
+                    D(Ber β_(K+i)||Ber δ_(K+i)).            (8)
+
+The sums in (8) concern precisely the resolved pairs.
+The weight of a pair after recovery comes from r on its
+tail, which accounts for the reverse weighting.
+
+The first pair-label cross entropy in (8), divided by K+1,
+is exactly log(2) times Σ_(i=1)^h 1/(K+i). One way to see this
+is to sum the tails of the nonnegative integer variable
+min(k−K,h) under w restricted to k>K. Its entropy correction is
+bounded by Σ_(k>K) w_k log(1/w_k)=O(log(K+1)/(K+1)),
+using entropy decrease under merging. In both reference
+choices the forward Bernoulli entropies are uniformly bounded.
+For β_k=3/5 this follows from its two positive constant masses.
+For β_k=2^(−k−1/2), the term δ_k log(1/β_k) is bounded by a
+constant times (k+1)exp(−ck), and log(1/(1−β_k)) is bounded.
+Thus, uniformly for h≥0,
+
+    F_nm = log(2) log(J/K) + O(log(K+1)/(K+1)).               (9)
+
+The replacement of the harmonic sum by the logarithm has
+error at most 1/K by the integral bounds for the harmonic
+sum. In particular the forward criterion is h/K→0. When
+J/K→∞ the finite loss diverges, and for any limit 1≤R<∞ of
+J/K the loss tends to L+(log 2)log(R)/2.
+
+6.2 Reverse limits
+
+The reverse pair-label term in (8) is always
+O(log(K+1)/(K+1)). Indeed the log inverse source weight for
+offset i is at most log(K+1)+2log(1+i), and for the merged
+tail it is log(1+h/(K+1)). Average the first bound against
+2^(−i) and the second against 2^(−h). The reverse
+cross-entropy gives an upper bound on the divergence.
+
+For β_k=3/5, the reverse Bernoulli divergence equals
+(3/5)ck+O(1) uniformly in k. The first contribution is
+β_k log(1/δ_k), and the remaining summands are bounded.
+Using (8) and Σ_(i≥1) i 2^(−i)=2, uniformly in h the result is
+
+    G_nm/2 = (1−2^(−h))/16 + O(log(K+1)/(K+1)).              (10)
+
+Here (3/5)c/2=1/16. In particular (10) is bounded away
+from zero along any sequence with h≥1. For n=2(K+1)
+it tends to 1/32. For n=2(K+floor(√K)) it tends to
+1/16 and (9) goes to zero. The aligned schedule has both
+penalties exactly zero. All these schedules satisfy the
+exact finite intersection and strong density properties.
+
+For β_k=2^(−k−1/2), the reverse Bernoulli entropies are
+uniformly bounded, since β_k log(1/δ_k) is bounded and
+log(1/(1−δ_k)) is bounded. Hence (8) gives
+G_nm=O(log(K+1)/(K+1)) uniformly in h. Hence on this second
+fixed experiment h/K→0 is necessary and sufficient for
+all the convergence assertions together. Arbitrarily many
+new cells can be resolved in one algebra while the other
+algebra still sees one tail. The same subclass has failure
+of forward convergence when the lag is proportional to K.
+
+6.3 A single fixed pair with successful and unsuccessful unmatched removal
+
+In fact the two choices of β may be combined in one fixed
+reference. For all 0<β<1 the binary identity is
+
+    D(Ber β||Ber δ_k)
+      = β(ck+log 2) + (1−β)log(1/(1−δ_k)) − H(Ber β).
+
+The entropy H of a binary law lies in [0,log 2] and
+δ_k≤1/2. Thus this expression is c k β+O(1) with a
+constant uniform in both k and β. Combining this with (8)
+and the reverse pair-label bound gives the more general
+uniform asymptotic
+
+    G_nm/2 = (c/2) Σ_(i=1)^h 2^(−i) β_(K+i)
+                            + O(log(K+1)/(K+1)).           (11)
+
+For any fixed sequence of the two choices of β, equations
+(9) and (11) prove that full regulator removal, including
+the two recovered entropy orientations, is equivalent to
+
+    h/K → 0   and   Σ_(i=1)^h 2^(−i) β_(K+i) → 0.          (12)
+
+These are conditions on the physical number weights and
+the lag, independent of any choice of matching projections.
+
+For a concrete mixed spectrum put β_k=3/5 on
+[2^(2j),2^(2j+1)) for j=0,1,2,…, and β_k=2^(−k−1/2) on
+[2^(2j+1),2^(2j+2)). Take two chains of finite algebras
+from §2 with K chosen successively from 2^(2j) and from
+2^(2j+1), respectively, for j≥1. In both chains use
+h=floor(√K). The resolved pairs K+1,…,K+h remain inside
+the corresponding interval. Both chains are nested,
+ultraweakly dense and genuinely lagged at every stage.
+Both give the same fixed ambient faithful state pair,
+ordinary Petz map, intrinsic loss, recovered predual norm
+and forward entropy limit. In the second chain the sum in
+(12) is at most 2^(−K−1/2) and both entropy orientations
+converge. In the first chain that sum tends to 3/5, so the
+reverse entropy converges to L+1/16. This supplies different
+reverse limits for a single fixed local experiment and
+two unmatched regulator removals with vanishing forward
+defect. Both chains use h=floor(√K).
+
+The missing uniform integrability can also be located in
+the actual relative modular law of the reverse recovered
+pair at the natural vector of τ_nm. On the rare resolved
+site in pair K+i, the law for Δ_(ρ_nm,τ_nm) is a dilation
+of the qubit law by a_A/b_A and has mass
+p_{>m} b_A/2 = 2^(−i)β_(K+i)/[2(K+1)]. The qubit log
+spectrum is bounded. For each fixed i on the constant
+β stretch, −log(a_A/b_A)=cK+O(log(K+1)). That cell's
+mass tends to zero but its contribution to the reverse
+log moment tends to (c/2) 2^(−i)(3/5). Equations (8) and
+(11) sum these contributions and bound all other terms.
+The reference-pair resolvent and boundary measures have
+their ordinary L¹ limits along the same chain. The
+reverse recovered log moment is the first failed limit.
+
+7. Failure of the uniform normalized order in Theory #201
+
+Let n>m be even. Any purported matched projection partition
+of the stage units must be of the form e_j=T(f_j), since T
+is the actual inclusion. The sum of the components of the
+f_j in the central retained tail is its unit. For at least
+one j the retained tail component g of f_j is nonzero.
+It acts on a and A_m and is the same operator in every
+bit-zero tail singleton of the source. The projections
+onto those cells are central in M_nm. Compress e_j to the
+cells at the two sites of the first resolved pair, k=K+1.
+The resulting positive contractions belong to the corner
+e_j M_nm e_j and have nonzero σ and ρ masses. Their masses
+within each state are the cell weight (q_i/2 or p_i/2)
+times the same strictly positive number
+(αᵃ⊗ω_A|A_m)(g), by the common retained marginal on a,A_m.
+Therefore the two ratios of source to reference masses
+before normalizing the corner are p_i/q_i. Normalization
+multiplies both by a common number, so a two-sided
+normalized comparison of constant C requires
+
+    C² ≥ max{Z_k,Z_k⁻¹},    Z_k=(δ_k/(1−δ_k)) /
+                                     (β_k/(1−β_k)).          (13)
+
+Along the indices where β_k=3/5, Z_k→0. Along those where
+β_k=2^(−k−1/2), Z_k→∞ since c<log 2. This argument even
+allows matching projections outside the state centralizers.
+It rules out all choices of a uniform L as in #201 for
+every genuinely lagged exhaustion in any of the three experiments.
+In the ambient number factor itself the common centralizer
+is scalar: a bounded operator commuting with Q must be
+diagonal, and commuting with P then forces all diagonal
+entries equal because P has nonzero off-diagonal entries
+between every pair of distinct sites. The finite scalar
+tail cells arise from the actual regulators. The ambient
+source is coherent across these cuts.
+
+8. Source pin, overlap and scope
+
+On 2 December 2026 the arXiv record of Tai-Hsuan Yang's
+Quantum data processing equality gave v2, revised 4 October
+2026, as the latest version. I streamed the v2 submission
+archive and verified revised_main.tex SHA-256 as
+6b65764733b3836e0ae74c8ccddb35eed533b848be89355e0994d79e4e071b20.
+Lines 1529–1548 state the open extension to faithful normal
+states and its QFT scope. The theorem used here is the
+weighted two-boundary formula of II.1 with the two Schwarz
+terms. The accompanying recovery limits use the actual
+ordinary zero-rotation transpose and its relative entropies. The
+scope is the weighted identity and its expected-exhaustion
+limits. The remaining Yang extensions concern the Green surface
+formula and the test-operator identity of II.2.
+https://arxiv.org/abs/2609.33815v2
+https://arxiv.org/src/2609.33815v2
+https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1
+https://arxiv.org/html/2609.33815v2#S5.SS3
+
+I read the precursor proof
+../yang-typeiii-regularization-20261202/proof.txt
+(SHA-256 b1dcce34bf596632eb937ff1e7aeac668a014d80a029b1c187825c1473fbb8f9)
+and ../yang-typeiii-regularization-audit-20261202/audit.txt
+(SHA-256 afb2327f12a92980bc0ee04b4c48dc26cdfad70ae90eb04025e512327f8d7016).
+Official Theory #201 gives common-support regulator removal
+with a uniform normalized state order on matched partitions,
+and the expected-embedding convergence and Petz compression
+in its §3 apply here. Equation (13) proves failure of that
+order on every matched partition of the examples.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/cf1da2945df9b79f7970d08e3993f59bc3938fa9/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md
+
+Theory #153, at merge 8bcd87bb597ed2aad9a8bbe16631e9114f83bb83,
+gives the extended Mellin identity, endpoint tightness,
+centered common-label bounds, and the Ising split geometry.
+Its co-infinite example has a moving reference perturbation
+and regulator-dependent excesses at the lower edge and
+resolvent endpoint. The #179 appendix at merge
+62a65e625261eca5cd86272b853c66e516b3e8f6 treats exact collective
+decisions on those local algebras.
+Here a single faithful pair has forward endpoint tightness
+but a positive excess exclusively in the reverse recovered
+entropy under the stated lag. Theory #143 at merge 3dbec1037b60c3e78a5d758de0f9e5920e9c9616
+studies invariant reference replacement, including a finite positive
+co-infinite loss. Theory #189 at merge
+dbfac7e52b72d5fcd54409afabeaf10616399897 gives a finite
+ordinary-recovery bound at retained rank two. The ordinary
+transpose in (1) is the symmetric normal transpose of Petz, as in
+Faulkner–Hollands §2.3.
+https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md
+https://github.com/the-omega-institute/trureturing-source-theories/blob/62a65e625261eca5cd86272b853c66e516b3e8f6/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md
+https://github.com/the-omega-institute/trureturing-source-theories/blob/3dbec1037b60c3e78a5d758de0f9e5920e9c9616/docs/develop/theory/PETZ_REFERENCE_REPLACEMENT_ON_EXPECTED_SUBALGEBRAS.md
+https://github.com/the-omega-institute/trureturing-source-theories/blob/dbfac7e52b72d5fcd54409afabeaf10616399897/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md
+https://arxiv.org/html/2010.05513v1#S2.SS3
+
+The two-speed bit construction and its exact-intersection
+proof are adapted from the locally archived
+type-iii-factor-coinfinite-exhaustion/proof.txt
+(SHA-256 4513bbb2ecab4a590d805a24d6043dbb3747897cfaf42e3a4daa9004067bef52),
+and the forward lag term is also anticipated by
+../yang-lagged-expectation-exhaustion-decomposition.txt.
+In that archive the global expectation preserves both
+states, the global loss is zero, and the proved cutoff
+failure concerns the forward loss during lag. Here the
+pair-weight chain rule keeps the forward lag small while a
+per-pair rare source probability produces the independent
+reverse charge in (10). The entangled reference and
+coherent head, reverse criterion (12), different reverse limits
+for the same fixed pair in §6.3, partition-independent violation
+(13), and realization on the Ising interval inclusion distinguish
+the present result from the checked adjacent material. Searches of the official
+Theory PR index for Yang, regulator and co-infinite, and of
+the adjacent local research artifacts, gave the antecedents
+above. This is a comparison against those sources and the
+versioned primary papers. Both states are prepared faithful
+normal states on the vacuum net's local algebras.
+
+The command python3 replay.py checks the finite Petz
+predual formula, the Bell partial transpose, equations (4)
+and (8), and numerical instances of the tail asymptotics.
+There are 48 finite matrix cases across the three spectra.
+Sections 4–6 prove the infinite limits and sharp equivalences.
+
+Araki, Relative Entropy of States of von Neumann Algebras.
+Hiai, §§12.1–12.3, relative modular and standard-form facts.
+https://doi.org/10.2977/prims/1195191148
+https://arxiv.org/html/2004.02383#S12.SS1

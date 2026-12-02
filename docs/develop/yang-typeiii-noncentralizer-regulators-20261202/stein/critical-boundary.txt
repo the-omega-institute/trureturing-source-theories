@@ -1,0 +1,62 @@
+Attainment of both adjacent exponents at a critical Poisson boundary
+
+Use the high-spectrum cutoff chain of §6.3, with h=floor(sqrt(K)),
+b=3/5 and c=5/24. Let λ>0 and consider any fixed j≥0. Set
+ε=Pr(Pois(3λ/10)≤j). For the first sequence of copy counts
+N_+(K)=floor(K(λ+K^(-1/8))), the limiting reverse testing exponent
+is D+(j+1)c/λ. For the second sequence
+N_-(K)=floor(K(λ−K^(-1/8))), it is D+jc/λ. Both copy counts have
+the same first-order ratio N/K→λ and use the same physical cutoffs.
+Thus the exact limit at the boundary can depend on the copy schedule.
+
+Let J_N be the sum of the high rare-site indicators from proof.txt.
+For these cutoffs its success probability in one copy is
+p_K=(3/10)(1−2^(-h))/(K+1). In the two sequences its mean is
+3λ/10 ± (3/10)K^(-1/8)+O(K^(-1)). Le Cam's binomial approximation
+bounds its total variation distance to a Poisson law of this mean
+by O(N p_K²)=O(K^(-1)). The derivative in μ of
+Pr(Pois(μ)≤j) is −exp(−μ) μ^j/j!, strictly negative. Hence
+Pr(J_N≤j)=ε∓a K^(-1/8)+o(K^(-1/8)) on the two schedules, for a>0.
+
+The residual term in the average classical log likelihood from
+proof.txt has expectation of its absolute value O(K^(-1/2)).
+For any fixed a_0 strictly between jc/λ and (j+1)c/λ, the classification
+of J_N≤j agrees with L_N/N≤a_0 except with probability O(K^(-1/2)).
+Indeed cK/N tends to c/λ so the two relevant neighboring points
+remain strictly separated from a_0. The error estimate then follows
+from Markov's inequality applied to the residual. Thus the previous
+Poisson probability comparison holds for L_N/N≤a_0 as well.
+
+On N_+, threshold at a_0 and use a quantum Stein direct test with
+alternative exponent D−ζ and a null rejection probability
+exponentially small in N, for any fixed ζ>0. This direct exponential
+statement follows from quantum Hoeffding for the two fixed faithful
+qubit states. In particular the deficit of the classical rejection
+probability below ε dominates the qubit rejection for large K.
+This gives exponent at least D+a_0−ζ. Take a_0 to (j+1)c/λ from
+below and ζ→0. The upper already follows from the adjacent-support
+bound in proof.txt.
+
+On N_-, suppose the overall exponent exceeds D+a_0+ζ. The averaged
+qubit effect over L_N/N≤a_0 has alternative acceptance at most
+exp[-N(D+ζ)]. Its null acceptance decays exponentially in N, by the
+exponential strong converse for the fixed faithful qubit states.
+This is strictly smaller than the surplus probability of that
+classical event above ε. Therefore the combined type I error exceeds
+ε for all sufficiently large K, which rules out the proposed
+overall exponent. Taking a_0 down to jc/λ and ζ→0 gives the upper
+bound. The lower again follows from proof.txt.
+
+The needed exponential estimates can also be obtained from the
+standard quantum Hoeffding bound and the sandwiched Rényi data
+processing inequality. For the latter, at any order α>1 sufficiently
+close to one the qubit Rényi divergence is less than D+ζ/2.
+Binary data processing then bounds null acceptance by
+exp[-N(α−1)ζ/(2α)] whenever the alternative acceptance is
+at most exp[-N(D+ζ)].
+
+Le Cam, An approximation theorem for the Poisson binomial distribution.
+https://doi.org/10.2140/pjm.1960.10.1181
+Audenaert, Nussbaum, Szkoła and Verstraete, Asymptotic error rates in
+quantum hypothesis testing.
+https://arxiv.org/abs/0708.4282

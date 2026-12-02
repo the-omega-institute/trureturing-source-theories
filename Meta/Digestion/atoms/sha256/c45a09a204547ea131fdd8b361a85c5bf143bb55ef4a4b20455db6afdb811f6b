@@ -1,0 +1,14 @@
+## 10. Sharp entropy and two-boundary criteria
+
+For $m=2K$ and $n=2(K+h)$ with $h\ge0$, choose the fixed site laws
+$$
+\begin{aligned}
+w_k&=\frac{1}{k(k+1)}, & r_k&=2^{-k}, & c&=\frac5{24}, & \delta_k&=\frac{e^{-ck}}{2},\\
+(p_{2k-1},p_{2k})&=w_k(\delta_k,1-\delta_k),&
+(q_{2k-1},q_{2k})&=r_k(\beta_k,1-\beta_k),
+\end{aligned}
+$$
+where each $\beta_k$ is chosen once from $\{3/5,2^{-k-1/2}\}$. In every fixed choice the $q_i$ are distinct. The two rational constant-choice subsequences are individually injective and compare across sites by $3/2$, which is no power of two. The geometric rare site masses are distinct irrational multiples of $1/\sqrt2$ with rational coefficients, and the geometric common sites have distinct rational parts $2^{-k}$ plus an irrational part of the opposite sign. Thus the common centralizer on the number factor $B(H)$ is scalar. Commuting with $Q$ fixes a diagonal operator, and commuting with $P$ forces its diagonal entries to agree.
+
+Write $a_A=p_A/p_{>m}$ and $b_A=q_A/q_{>m}$ for the conditional laws on the actual bit-zero tail cells. Let $F=p_{>m}D(a\|b)$ and $G=p_{>m}D(b\|a)$, with $D$ denoting Araki entropy or classical KL as appropriate. All logarithms are natural. Set $L=(3/8)\log 13$.
+

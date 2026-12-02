@@ -1,0 +1,149 @@
+Stein testing under simultaneous regulator removal on the same split Ising experiment
+
+Use the fixed faithful entangled experiment ρ,σ,τ of
+../yang-typeiii-noncentralizer-regulators-20261202/proof.txt, with the
+mixed number spectrum of §6.3, the actual finite input and retained
+intersection, and the same ordinary finite Petz return τ_nm. Let the
+cutoff indices be m=2K, n=2(K+h) with h=o(K), K→∞. Let N→∞ be the
+number of fresh copies of the same finite experiment. Write D=Λ for
+the common intrinsic recovered entropy (3/8)log 13. Put c=5/24 and
+
+    b_K = Σ_(1≤i≤h) 2^(-i) β_(K+i) 1_{β_(K+i)=3/5}.
+
+Suppose b_K→b. For null τ_nm and alternative ρ_nm, let
+β_ε(N,K,h) be the minimum type II probability among all binary
+quantum tests with type I probability at most ε, for fixed
+0<ε<1. The following limits hold.
+
+1. If N/K→0, then -(1/N)log β_ε→D.
+2. If N/K→∞, then -(1/N)log β_ε→D+cb/2.
+3. If N/K→λ∈(0,∞), put Z=(c/λ) Pois(λb/2). At every ε satisfying
+   Pr(Z<z)<ε<Pr(Z≤z) at a point z of its support, the limit is D+z.
+   For b=0 this gives D at every 0<ε<1. At cumulative probability
+   boundaries the same proof bounds the liminf and limsup by D
+   plus the two consecutive support points adjacent to the boundary,
+   respectively.
+
+With the null and alternative interchanged the limit is always D,
+for every joint sequence N,K→∞ with h=o(K). The two genuinely lagged
+schedules of §6.3, both with h=floor(sqrt(K)), give b=3/5 and b=0.
+Thus the reverse regulator discrepancy is operationally absent when
+N=o(K), produces a Poisson testing threshold when N is proportional
+to K, and appears as the full 1/16 exponent difference when K=o(N).
+
+Finite experiment and collective measurements
+
+By the exact ordinary return in §3 of the preceding proof, the
+finite number and lag-bit states are block diagonal and have identical
+full matrix head densities and identical bit-one tail masses. They
+commute, and optimizing a binary effect over all quantum measurements
+is equivalent to first reading their common number decomposition,
+then choosing a collective test of the unchanged qubits conditioned
+on the classical record. To see this, replace any effect by its block
+diagonal compression. Both states have the same conditional head
+number density. Taking its positive normalized slice on each
+classical block preserves both error probabilities. The unchanged
+ITPFI prefixes have the same state under both hypotheses, so taking
+that state slice removes them as well. On all N copies this gives
+exactly the product classical experiment times quantum testing of
+K_0^(⊗N) against K_θ^(⊗N). It includes every collective POVM.
+In particular no cutoff-dimension growth enters the quantum part.
+
+Classical log-likelihood law
+
+Write B_K and A_K for the exact returned and source number laws,
+respectively. Their common blocks give zero log likelihood
+L=log(B_K/A_K). The only differing part is bit-zero tail of equal
+mass p=1/(2(K+1)). Its conditional pair labels through h have
+source mass a_i=(K+1)/[(K+i)(K+i+1)] and returned mass r_i=2^(-i).
+The merged cell has a_*=(K+1)/(K+h+1), r_*=2^(-h).
+Within resolved pair i, write k=K+i. The returned rare site
+probability is β_k and source rare site probability δ_k=(1/2)e^(-ck).
+The common-site probabilities are their respective complements.
+
+Uniformly on i≤h=o(K),
+
+    log(r_i/a_i) = -i log 2 + O(log(K+1)),
+    log(r_*/a_*) = -h log 2 + O(h/K).
+
+The common-site conditional log likelihood is uniformly bounded
+because 1-β_k≥2/5 and 1-δ_k≥1/2. On a rare site with β_k=3/5 the
+conditional contribution is ck+log(6/5). Thus its full L is
+cK+O(h+log(K+1)), uniformly on these sites. Under B_K the probability
+of this event is exactly p b_K. If β_k=2^(-k-1/2), the rare site log
+likelihood has size O(K+h+log(K+1)), and its total probability is
+at most p 2^(-K-1/2). For common sites and the merged cell the
+expected absolute log likelihood under B_K is O(log(K+1)/K).
+Indeed Σ_i i 2^(-i)≤2 and h 2^(-h) is uniformly bounded. It follows
+that we can write L=cK I+U with I the indicator of a constant-β
+rare site and E_(B_K)|U|→0. The contribution to that expectation
+from I=1 is O((h+log(K+1))/K). These estimates also cover h=0.
+
+Under the reverse null, the average of the U terms in N copies
+vanishes in L¹ uniformly in N. The sum of the I terms is binomial
+with N trials and success probability p b_K. For 0<λ<∞ the binomial
+law tends to Poisson with mean λb/2, and cK/N tends to c/λ. If N/K→0,
+the probability of even one success is at most N p b_K→0. If
+N/K→∞, the expectation of cK/N times the binomial tends to cb/2
+and its variance is bounded by C K/N→0. This proves the three
+claimed classical spectral limits, including b=0.
+
+For the forward null A_K, the one-copy relative entropy is F_nm/2,
+which tends to zero when h/K→0 by the forward law of §6. The negative
+part of log(A_K/B_K) has A_K expectation at most p, since
+a log(b/a)≤b-a when 0<a≤b and the differing cells have total B_K
+mass p. Therefore the absolute log likelihood has A_K expectation
+at most F_nm/2+2p→0. The forward averaged number log likelihood
+vanishes in L¹ for every N.
+
+Passage to the optimal quantum hypothesis test
+
+Write L_N for the classical total log likelihood under the chosen
+null. The qubit experiment is fixed and faithful. Its null-to-alt
+entropy is D in each orientation, by the exact common-qubit
+calculation of the preceding work. For any ζ>0, the achievability
+part of quantum Stein's lemma gives qubit tests accepted under the
+null with probability approaching one and alternative acceptance
+at most exp[-N(D-ζ)]. Accept only on records with L_N/N≥a and
+when the qubit test accepts. Its type II error is at most
+exp[-N(a+D-ζ)], and its type I error is bounded above by the null
+probability Pr(L_N/N<a)+o(1).
+
+For the converse, for any test condition on the entire classical
+record j, with qubit effect Q_j. If β≤exp[-N(a+D+ζ)], the qubit
+effect Q_E=Σ_(j:L_N(j)/N≤a) P_null(j) Q_j has alternative acceptance
+at most exp[-N(D+ζ)], by multiplying the classical alternative
+density by exp[L_N(j)] on that event. This averaged effect lies
+between 0 and 1. The strong converse to quantum Stein's lemma
+forces its null acceptance to tend to zero. The entire test can
+thus have null acceptance at most Pr(L_N/N>a)+o(1). This argument
+permits the test to depend arbitrarily on the number and qubit
+record and uses no restriction to product measurements.
+
+For a deterministic classical limit z, take a below and above z
+and let ζ tend to zero. For a discrete limit and ε strictly between
+the cumulative masses at z, choose continuity points immediately
+below and above z. The first has cumulative mass below ε and the
+second above ε. The two estimates squeeze the limiting exponent
+to D+z. At equality with a cumulative mass they give the stated
+adjacent support bounds. This derives the operational limits
+directly with fixed type I probability and an arbitrary collective
+test. The two different lag sequences use the same faithful
+experiment and entropy loss, and preserve the actual finite
+retained intersection.
+
+Source dependencies
+
+The physical split inclusion, nested σ-preserving expectations,
+computed τ_nm and regulator-removal law are in the preceding
+noncentralizer proof. Quantum Stein's lemma with strong converse
+is the fixed, finite-dimensional theorem of Hiai–Petz and
+Ogawa–Nagaoka. The Poisson limit used here is for known independent
+Bernoulli trials with exact probabilities p b_K. The new quantity
+is the joint copy/cutoff limit on the actual regulator family.
+It specifically traces the rare resolved number sites that create
+the reverse entropy anomaly into the optimal testing risk. No
+general uniform Stein statement for arbitrary type III cutoffs is
+needed.
+https://doi.org/10.1007/BF02630087
+https://arxiv.org/abs/quant-ph/9906090

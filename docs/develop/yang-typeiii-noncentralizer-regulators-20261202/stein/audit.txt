@@ -1,0 +1,271 @@
+Independent audit of the joint copy/cutoff Stein exponent
+
+The theorem in proof.txt passes the mathematical audit. The exact finite
+experiment, the two likelihood orientations, the Poisson mean and jump
+size, and the converse for arbitrary collective effects all agree with
+the source construction. At an internal Poisson CDF boundary the two
+stated bounds are sharp under the given hypotheses. The incoming
+replay passed as a scalar check with a schedule-coverage discrepancy.
+The revised replay fixed that discrepancy and passed on rerun. The
+source discussion should credit the nearby Theory results explicitly
+and keep the novelty claim specific to this exponent.
+
+1. Actual finite experiment and lossless reduction
+
+I read ../yang-typeiii-noncentralizer-regulators-20261202/proof.txt,
+including §§2–4 and §§6–7. In §2, C_nm has a full matrix head on
+H_m ⊗ C²_b', scalar bit-zero singletons through n, the merged bit-zero
+tail, and the bit-one tail. For a retained operator x ⊗ 1_b', the
+bit-one tail forces x to be scalar beyond m and the head decomposition
+forces its cross terms to vanish. Matrix slices in the other factors
+then give M_nm ∩ N = N_m. The measured projections for this audit are
+the central projections of C_nm, with the coherent head a single block.
+
+Recomputing (2) on the finite algebras gives the same result. In the
+head write U=P_m P P_m and V=P_m Q P_m. The finite Petz sandwich on
+the retained multiplier V^(-1/2) U V^(-1/2) gives U ⊗ I₂/2 after
+including the lag bit. The equalities use the two adjacent inverse
+factors and allow U and V to be noncommuting. In each scalar tail cell
+the multiplier is p_{>m}/q_{>m}. The bit-one mass is p_{>m}/2 under
+both hypotheses. For each bit-zero cell A the masses are p_A/2 under
+rho_nm and p_{>m} q_A/(2 q_{>m}) under tau_nm. The retained qubit
+marginals coincide, so the Petz sandwich returns K_0 on the two
+qubits. The source carries K_theta there. The ITPFI prefixes supply
+the same factors under both hypotheses.
+
+For an arbitrary N-copy effect, compress to each product string of
+central blocks and take the positive unital slice by the conditional
+number density and common prefix densities. This gives a qubit effect
+Q_j for each string j, on the N-copy algebra of the two qubits. Both
+expectations are exactly the respective classical averages of the
+qubit expectations. Conversely, embed any family Q_j with identity
+on the sliced coordinates in each block and take the direct sum. The
+same maps take a POVM to a POVM, so they preserve optimal errors over
+all collective measurements. The head can be discarded because its
+conditional density is common even with its coherent entries. Common
+classical blocks can also be merged, since the conditional law within
+their union is the same. For clarity, name the central block record
+at proof.txt:39–44 and replace “number and qubit record” at 120–121
+with “an arbitrary collective qubit effect for each number record.”
+
+The two-qubit factors are faithful with eigenvalues 13/16 and 1/16
+(the latter with multiplicity three). If Pi_theta denotes the Bell
+projection, log K_theta = −log(16) I + log(13) Pi_theta. The squared
+overlap of the two Bell vectors is 1/2. Either orientation gives
+D = (3/4)(1−1/2) log 13 = (3/8) log 13 with natural logarithms.
+
+2. Signs and normalization of the likelihood
+
+The unconditioned bit-zero tail mass is p = 1/[2(K+1)]. The factor
+1/2 comes from the bit and p_{>m}=1/(K+1) comes from telescoping the
+source pair weights. The reference tail weight is q_{>m}=2^(−K).
+Consequently the conditional weights a_i, r_i, a_*, r_* at proof.txt:
+57–62 follow from source §6.1, and each conditional law sums to one.
+For the returned null, L=log(B_K/A_K) vanishes on the common blocks.
+In a resolved pair with k=K+i it is
+
+    log(r_i/a_i) + log(beta_k/delta_k) on the rare site,
+    log(r_i/a_i) + log((1−beta_k)/(1−delta_k)) on the common site.
+
+The label term is −i log 2 + log(k(k+1)/(K+1)). The merged term is
+−h log 2 + log((K+h+1)/(K+1)). The constant-beta rare mark adds
++ck+log(6/5). The geometric-beta rare contribution instead adds
+(c−log 2)k+(log 2)/2. This term has a negative leading coefficient
+and absolute size O(K+h). The common-site conditional term is bounded.
+
+Precisely q_K=p b_K under B_K marks the constant-beta rare sites.
+For U=L−cK I, where I indicates those sites, the B_K expectation of
+|U| is bounded by a constant times
+
+    p [1+log(K+1) + b_K(h+log(K+1))
+       + 2^(−K−1/2)(K+h+log(K+1))].
+
+The common-site bound uses Σ i 2^(−i)≤2. The merged bound uses
+h 2^(−h)≤1 and h=o(K). The displayed bound tends to zero, so the
+average of U over any N copies goes to zero in L¹ by the triangle
+inequality. For h=0 both number laws agree exactly.
+
+For the source null the likelihood is log(A_K/B_K). Its expectation
+is p D(a||b)=F_nm/2 by source (4) and (8). It tends to zero by (9)
+when h=o(K). Its negative part has expectation at most p from
+a log(b/a)≤b−a on cells with b≥a, using the unconditional masses.
+The absolute expectation is therefore at most F_nm/2+2p. This
+checks the reverse/forward labeling and the L¹ claim for every N.
+
+3. Critical law and the two cutoff chains
+
+In a row of N fresh copies the mark count M is Bin(N,q_K). When
+N/K→lambda∈(0,∞), q_K→0 and N q_K→lambda b/2, so M converges to
+Pois(lambda b/2). The contribution to the likelihood per copy is
+(cK/N)M, which converges to (c/lambda) Pois(lambda b/2). For N/K→0,
+Pr(M>0)≤N q_K→0. For N/K→∞ the mean of (cK/N)M tends to cb/2
+and its variance is at most c²K² q_K/N=O(K/N). These arguments
+include b=0. The constant-beta chain in source §6.3 has K=2^(2j)
+with b_K=(3/5)(1−2^(−h)). The other chain has K=2^(2j+1) with
+b_K=0. On both, h=floor(sqrt K) keeps every resolved pair inside
+the corresponding spectrum interval. The supercritical exponent
+difference is c(3/5)/2=1/16. At finite lambda the two exponents
+can agree, for example when epsilon<exp(−3 lambda/10).
+
+4. Strong converse and the epsilon boundaries
+
+For either orientation let P_N and S_N denote the classical null
+and alternative record laws. Write L_N=log(P_N/S_N), and let omega
+and nu denote the fixed qubit null and alternative. The test accepts
+the null when its effect fires. Achievability uses a qubit test of
+type I error o(1) and type II error at most exp[−N(D−zeta)], gated
+on L_N≥Na. On the gate S_N(j)≤exp(−Na)P_N(j). Multiplying gives
+the claimed bound on type II and type I at most Pr(L_N/N<a)+o(1).
+
+For the converse, if the joint test has type II beta≤exp[−N(a+D+zeta)],
+put E={j:L_N(j)≤Na} and Q_E=Σ_{j∈E}P_N(j)Q_j. The weights sum
+to at most one, hence 0≤Q_E≤1. Its qubit alternative acceptance is
+
+    nu^⊗N(Q_E) = Σ_{j∈E} S_N(j) exp(L_N(j)) nu^⊗N(Q_j)
+                ≤ exp(Na) beta ≤ exp[−N(D+zeta)].
+
+This is an unnormalized average of effects, so its qubit null
+acceptance equals the original test's contribution from E. For a
+fixed zeta>0 the ordinary finite-dimensional i.i.d. Stein strong
+converse forces that acceptance to zero on any subsequence with
+the displayed bound. Every remaining contribution is at most
+P_N(E^c). A sequence of feasible optimal effects can thus violate
+the upper exponent bound only if it contradicts the strong converse
+on a subsequence. Finite-algebra compactness gives an optimum and
+faithfulness gives positive type II for 0<epsilon<1. This use of
+Stein concerns the fixed qubit pair in either orientation. The
+classical alphabet and its dimension can vary with the cutoff.
+https://doi.org/10.1007/BF02630087
+https://arxiv.org/abs/quant-ph/9906090
+
+With a deterministic limiting classical likelihood rate z, thresholds
+strictly below and above z give exponent D+z. In the Poisson case
+with b>0, write s_j=cj/lambda and F_j(lambda)=Pr(Pois(lambda b/2)≤j),
+with F_{−1}=0. If F_{j−1}<epsilon<F_j, place continuity thresholds
+just below and above s_j. The strict inequalities absorb the o(1)
+type I terms. If epsilon=F_j, use continuity thresholds below s_j
+and above s_{j+1}, obtaining
+
+    D+s_j ≤ liminf exponent ≤ limsup exponent ≤ D+s_{j+1}.
+
+Both outer bounds are attainable for the same limiting lambda and
+b>0. F_j is strictly decreasing in lambda, with derivative −(b/2)
+times the probability of count j. For fixed ratios lambda' sufficiently
+close to lambda from below, epsilon lies strictly inside the atom j
+interval. For ratios from above it lies strictly inside the atom j+1
+interval. Choose ratios on either side tending to lambda and, for
+each ratio, take a sufficiently large cutoff from the original chain
+so the exponent with N=floor(lambda'K) is within a vanishing error
+of the interior formula. The two diagonal sequences attain the lower
+and upper endpoints. They can be interleaved with successively larger
+cutoffs. Thus the limiting ratio and limiting mark intensity alone can
+leave the exponent without a limit at equality. For b=0, every
+interior epsilon is covered by the deterministic limit. At epsilon=0
+faithfulness forces the identity effect and beta_0=1. At epsilon=1 the
+zero effect gives beta_1=0.
+
+The companion critical-boundary.txt also supplies explicit schedules
+on the high chain. For N=floor(K(lambda ± K^(−1/8))), the Poisson CDF
+surplus or deficit is of order K^(−1/8). The binomial approximation
+has error O(K^(−1)), and Markov applied to the classical remainder
+costs O(K^(−1/2)) for a fixed threshold between the neighboring
+atoms. Both errors are smaller than the CDF shift. The exponential
+direct and converse estimates for the fixed qubit pair are valid at
+any fixed positive exponent slack. For example, the direct quantum
+threshold effect with rate D−zeta has type I at most
+exp[−N(1−s)(D_s(omega||nu)−D+zeta)] for 0<s<1 by the quantum
+Hoeffding trace bound. Take s close enough to one. The companion's
+converse bound follows from binary sandwiched Rényi data processing
+for an order above one close enough to one. These estimates justify
+the companion's explicit schedules and agree with the preceding
+diagonal argument.
+
+5. Replay and independent numeric check
+
+The incoming `python3 -B replay.py` passed. The last rows of its branches
+give errors in order (reverse target, forward entropy, L¹ remainder,
+zero-count probability) as follows.
+
+    False   7.404E−5   1.351E−3   7.404E−5   0.000E+3
+    True    7.303E−5   1.351E−3   7.398E−5   2.882E−6
+
+Incoming lines 15 and 45–48 forced homogeneous branches at the same cutoffs
+256, 4096 and 65536. Each cutoff is 2^(2j), so on the fixed mixed
+spectrum all these resolved windows have beta=3/5. The original False
+output used a homogeneous geometric override at high-chain indices.
+
+The revision present at audit close derives the spectrum from the
+dyadic exponent of each k, uses 512, 8192 and 131072 for the low chain,
+and checks two crossing windows at K=510 and 1022. Its exact fraction
+check gives the predicted marked probability on both kinds of window.
+The rerun passed. Its final low-chain errors were 3.966E−5, 9.557E−4,
+3.966E−5 and 0.000E+3 in the same order as above. The high-chain errors
+were the same as above. The revised replay checks classical cells and
+zero counts at N=K. The mathematical proof gives the rest of the
+Poisson law and the quantum optimum.
+
+I separately streamed actual site masses p_A/2 and p_{>m}q_A/(2q_{>m})
+at 96-digit precision, with the dyadic parity determined for each k.
+The row sums and the marked mass matched to within 1e−86, with
+b_K and the predicted marked mass computed independently as fractions.
+The aligned row (K,h)=(256,0) gave exact zero for both likelihood
+moments and the remainder. The straddling rows (254,15) and (510,22)
+gave b_K=(3/5)(1/2−2^(−15)) and 3/10. The high-chain row (65536,256)
+gave reverse entropy 0.0625730274, forward entropy 0.00135082375 and
+E_B|U|=7.39814383e−5. The low-chain row (131072,362) gave 3.96620136e−5,
+0.000955723762 and 3.96620943e−5, respectively. For the high-chain
+row I recurred through binomial and Poisson masses at counts 0–5.
+For N/K=1/2, 1 and 2 the maximum absolute errors on those counts
+were 1.6745e−6, 2.8825e−6 and 4.2708e−6, respectively. Both checks
+used scalar arithmetic. The original and revised replay each peaked
+below 13 MB RSS in the local Python runs.
+
+6. Nearby Theory overlap and attribution
+
+- The noncentralizer source §§3–4 and 6.3 already supplies the entire
+  cutoff fixture, both entropy orientations, the two dyadic chains
+  and the exact masses and O(K) log-likelihood of the reverse rare
+  sites. The additional result is their joint N,K fixed-type-I Stein
+  exponent, including the critical staircase and the orientation
+  asymmetry. Credit the precursor for the rare-site mechanism itself.
+- Theory #153 supplies the split Ising setting, intrinsic loss and
+  one-copy local testing. Theory #179 §§10–12 already proves exact
+  all-copy statistical reduction and sharp Poisson and Gaussian
+  cutoff/copy scales for a different moving-reference Bell experiment.
+  Its Poisson limit controls equal-prior Bayes risk. Here the fixed
+  faithful source and ordinary return have a noncommuting qubit
+  factor, and the Poisson count controls a fixed-type-I exponent.
+  Cite both explicitly and reserve the claim for this fixture and
+  decision criterion. The locally read #179 manuscript SHA-256
+  matches the publication receipt.
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/62a65e625261eca5cd86272b853c66e516b3e8f6/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md
+- Theory #201 §§3, 5 and 8 supplies the expected-cutoff ordinary
+  transpose and two-way entropy convergence under a uniform relative
+  order, with a lagged counterexample discussed in §8. The present
+  fixture violates that uniform order. #201 gives neither the
+  N/K-dependent exponent nor its reverse Poisson thresholds.
+  https://github.com/the-omega-institute/trureturing-source-theories/blob/cf1da2945df9b79f7970d08e3993f59bc3938fa9/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md
+- Theory #125 §69 already proves a two-way marked Poisson limit for
+  testing an actual ordinary Petz return against a marginal-matched
+  optimizer, including Bayes risk and fidelity. Theory #197 §96 gives
+  Poisson and joint Gaussian–Poisson measured limits for another actual
+  Petz product pair. These antecedents concern finite critical risks.
+  Cite them if discussing Poisson testing of actual Petz returns.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/125
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/197
+- Theory #166 §§3–9 already uses fixed-error collective testing and
+  information-spectrum thresholds in a different compound Jacobi KMS
+  problem with active labels and Gaussian windows. The local precursor
+  ../yang-coinfinite-ordinary-petz-repeated-testing.txt §2 also has an
+  N/(n+1) critical equal-prior law for diagonal clipping under actual
+  Petz recovery. These are decision-theoretic antecedents. The
+  comparison is scoped to the checked manuscripts and local sources.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/166
+
+Input SHA-256
+
+    proof.txt   0775ef761eca7e35a1fe55324a0b13d810b5e07bb4be375b775689d7ae381d16
+    incoming replay.py   b6a09c2e42709e6451bfc7d929ed6567a741c7187cfbbd1a62cc4b2c5d5e1ccc
+    revised replay.py    d748a00fa2ff2903418639e37ab0a19330e670adaa632835a25f4a926832f734
+    source      471ca5885e583c918199dd8ad85f0cb4c0d7cbff9bf10916232c4d1ebacbd516

@@ -1,0 +1,8 @@
+**Proposition 10.3 (Failure of uniform normalized state order in all matched partitions).** The two-sided comparison of Theorem 1.1 fails uniformly on any exhaustion of this family with infinitely many positive half-lags.
+
+**Proof.** In any matched partition with $e=T(f)$, some retained block $f$ has a nonzero component $g$ on the coarse number tail with retained qubits and prefix. At a positive lag the images in the two central singleton cells of the first resolved pair $k=K+1$ have positive masses proportional to $p_{2k-1}/2,p_{2k}/2$ under the source and $q_{2k-1}/2,q_{2k}/2$ under the reference. The proportionality factor $(\alpha^a\otimes\omega_A|_{A_m})(g)>0$ is shared. Normalization within the matched corner multiplies both likelihood ratios by the same factor. A two-sided order constant $C$ would require
+$$
+C^2\ge\max\{Z_k,Z_k^{-1}\},\qquad Z_k=\frac{\delta_k/(1-\delta_k)}{\beta_k/(1-\beta_k)}.
+$$
+Here $Z_k$ tends exponentially to zero on constant-spectrum stages and to infinity on geometric-spectrum stages, since $c<\log 2$. This argument bounds the order constant even if the matching projections are allowed outside the common centralizer.
+
