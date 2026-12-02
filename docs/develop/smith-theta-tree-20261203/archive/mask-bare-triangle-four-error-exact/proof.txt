@@ -1,0 +1,342 @@
+Exact cap 35 for the four-substitution physical triangle
+
+1. Statement and conservation
+
+For every odd prime p and k >= 2, the exact worst-case physical query
+cap under at most four static substitutions is 35 on the bare triangle.
+The statement holds separately for full gain in Z/p^k, the marked integral
+class, and the marked-class zero test. The upper strategy is deterministic.
+The lower bound also holds for hard-cap zero-error randomized strategies.
+
+Use the length-(4,5,4,5) paths (U,P,L,Q) on each source edge, and the three
+actual lower-to-upper vertex verticals. Index the triangle edges by a
+cyclic traversal with edge e joining e to e+1 (indices modulo 3). Let s_e
+be +1 or -1 according to agreement with the original edge orientation.
+Multiply each horizontal reply by s_e and by the segment's sign relative
+to the original path direction when needed. Below all horizontal
+coefficients and comparisons use cyclic coordinates. Write S_e=U_e+P_e
+and g_e=U_e+Q_e in those coordinates. The two conserved layer equations
+are exactly
+
+    U_e+P_e+L_e+Q_e = t for every e,
+    V_v = S_v-S_(v-1).
+
+The target in original orientation is H = sum_e s_e g_e. In particular the
+proof recovers every g_e even if the original source orientation is mixed.
+Changing coordinates by a sign preserves discrepancy counts.
+
+Every residue word satisfying these equations lifts to an integral
+circulation. Choose integer representatives of t and of U_e,P_e,L_e,
+set Q_e using that same integer t on all rows, and define V_v by the
+integer difference of the two upper sums. Restore original edge and
+segment orientations. The integral incidence cancels at subdivision
+vertices and in both layers at the source vertices. Apply a prefix's
+observed residues to its differing physical coordinates and answer
+truthfully elsewhere. This extends any compatible prefix to a static
+substitution word using precisely its prefix discrepancies. Unit
+coefficients give the same argument when t and any reply differences
+are nonunits. Off-mask positions have honest value zero and are never
+needed by the upper strategy.
+
+2. Screens and isolation
+
+Read U,P,L,Q once on each row. Denote the sum of a row's initial readings
+by F_e. A screen compares the later copies to their first readings and
+stops that row at its first disagreement, called a flag. The orders are
+
+    standard     U P L Q U L Q U P Q
+    balanced     U P L Q U L Q P U Q
+    extended     U P L Q U L Q U P Q P L
+
+On an initial pattern of three equal sums or three distinct sums screen
+all rows by the standard order. With a unique outlier, take the other two
+rows in a fixed order as the short and long peers. Screen the short peer
+to eight by the balanced order. If it flags, screen the long peer by the
+standard order. If the short peer reaches eight unanimously, screen the
+long peer by the extended order. When the long peer is also unanimous,
+use the isolation exit below. If it flags, resume the short peer's
+balanced screen through ten or its first flag. In the two situations
+with a peer flag, screen the outlier by the standard order.
+
+On the isolation exit the two peers have two and three copies per
+path. A total other than the common first sum costs at least five on
+the two peers. The outlier costs at least one. A correct-sum row whose
+second copies unanimously equal its first readings costs at least four
+to change, because a different row with the same sum must change at
+least two coefficients. This fixes both peers in every compatible word.
+At an endpoint of the outlier, the known other upper sum normalizes the
+physical V reply to the outlier's upper sum S by an affine map with
+coefficient +1 or -1. The two distinct endpoint verticals each supply
+one such probe. The known-total cap-15 certificate in Section 5 starts
+at the outlier's initial sum flag. The total cap is 8+12+15=35.
+
+At every other screen exit each clean row has counts (3,2,2,3). Every
+flagged row contains exactly one first disagreement. At most one flag
+may be late, meaning at length 11 or 12. Such a flag is the third
+copy of P or L, and every other path on that row has at least two
+copies. Without flags the three sums are either all equal or all
+different. In the equal case an alternate total would cost at least six.
+A change of gain in a correct-sum row needs a changed gain path and
+another path, costing at least five. In the distinct case t must
+match one F_e, and it costs exactly two on each of the other two
+rows, where only P or L can change. The first gains are therefore
+correct at the flag-free exit, using 30 probes.
+
+3. Confirming a flag
+
+If the disagreement is on the second copy of a path, read that path
+once more. If it is already on the third copy, use the three readings
+already in hand. The flagged path now either has a majority of two
+or three distinct readings. If there is a majority, form the majority
+row by replacing the first reading of the flagged path with its
+majority value. Its mismatch cost is one. Every row of cost one
+is exactly this row. At cost at most two one can change at most one
+path from the majority row. Changing the flagged path can only use
+its minority value, since a value outside the triple costs three.
+Changing another path spends at least one additional discrepancy.
+In particular at a late flag neither gain path can change with
+cost at most two. In the three-distinct case every row costs at
+least two, and a row of cost two agrees with all nonflagged paths
+and uses one of the three replies on the flagged path.
+
+A normal flag costs at most ten probes including its confirmation.
+Indeed the latest possible second-copy flag is at nine. A late
+flag uses at most twelve and already has three readings on the
+flagged path. The entire screen and confirmation therefore cost
+at most 30, or 32 with a late flag.
+
+4. All exits with flags
+
+4.1. Exactly one flag, equal clean sums
+
+The two clean rows have a common sum. Every other total costs at
+least four on them plus one on the flagged row. Their rows are
+fixed since the flag costs one and a correct-sum change costs four.
+This occurs only on the all-equal initial pattern. An outlier
+screen continuing beyond its peers has at least one peer flag,
+so its two clean rows in the one-flag case would have different
+sums. Consequently the flag here is a standard repeat flag with
+correct first sum. Do not confirm the flag before entering the
+local cap-15 continuation of Section 5. Use the two real endpoint
+verticals with the clean rows' upper sums. The cap is 10+10+15=35.
+
+4.2. Exactly one flag, different clean sums
+
+Call the clean rows A and B with sums a and b. Let X be the flagged
+row and confirm its flag. Since X costs at least one and a wrong
+clean sum costs at least two, t is a or b. The clean row whose sum
+equals t is exactly its first row. A change with that same sum
+already costs four on the row alone. The other clean row spends at
+least two and can differ from its first row in only one path.
+
+If X has three distinct readings on the flagged path, or its
+majority sum is neither a nor b, X costs at least two. Both clean
+gains are then fixed, because the wrong clean row can spend only
+two. Four discrepancies have already occurred, so one fresh read
+of each gain path of X yields its gain. This costs at most 34.
+
+Otherwise relabel A and B so the majority row of X has sum a.
+At t=a the row X equals its majority row. A different X of that
+sum needs two changes from the majority and hence costs at least
+three, exceeding the budget after B spends two. The row A is
+exact, while B changes exactly one path. If B changes U or Q the
+three copies on that path are false and all four discrepancies
+have occurred. If B changes P or L, at most one substitution
+remains anywhere. At t=b the row X differs from its majority in
+one path and costs exactly two. The row B is exact and A changes
+P or L at cost two. All future reads under t=b are truthful.
+
+Read U on B once. If it differs from the first U, t=a because B
+would otherwise be exact and the new read truthful. In this case
+Q is correct. To tell a changed U from a corrupt new read, read P
+and L on B once each, stopping at a disagreement. A disagreement
+excludes changed U because that change would have spent the full
+budget. If both agree, a change on P or L would require an
+additional error on its extra copy as well as the old two copies,
+the flag, and the new U mismatch. Thus U is changed, and its new
+reply is true.
+
+If U on B agrees, then it is correct. Read Q on B once. If it
+differs, t=a. Read Q again. With two disagreements Q is changed
+and its first new reply is true. An unchanged Q with two new
+disagreements would cost two more than the old minimum of three.
+With agreement on the second new Q, the first reported Q was
+correct because a changed Q leaves no future error. These two
+disagreement exits take at most three extra probes. Therefore
+they fit even with a late flag, at 32+3.
+
+If both U and Q on B agree, its gain is known and it remains to
+check X. Consider each of U and Q of X for which changing that
+single coefficient by b-a gives a row of cost at most two. These
+are all possible gain deviations from the majority under t=b.
+At a late flag there are none. With a normal flag, probe each
+such path once until its reply differs from the majority value.
+If all agree, the majority gain is exact. After the first
+different reply the prefix has exhausted the error budget for
+every surviving word. Under t=a the different reply just used
+the sole remaining substitution. Under t=b the budget was
+already exhausted. If another copy of the disagreeing path is
+available, it is truthful. Use it to correct the majority gain
+and keep the other gain path at its majority value. Under t=b
+there is only one change and it was detected at the differing
+read. Under t=a both gain paths have their majority values.
+This uses at most five extra probes including the two on B.
+
+If another copy of the disagreeing path is unavailable, that path
+must be U. Before this read each gain path had at most three readings
+and Q has length five. A possible change of this three-read U with cost
+two requires U itself to be flagged. Its third reading occurred
+either as a confirmation of a flag at five, or as a first flag at
+position eight or nine. Thus the screen with confirmation used
+at most 29 queries. Use two fresh probes of A, one each on P and
+L. The now-truthful replies show whether A differs from its first
+row. A difference means t=b and the new U reply of X was true.
+Both agreeing means t=a and the majority U of X was true. Even
+counting both gain probes on X this costs at most 29+2+2+2=35.
+
+4.3. Exactly two flags
+
+Confirm both flags. Write f for the clean row's sum. Under
+t != f there are at least two discrepancies on the clean row
+and at least one on each flagged row. Hence both flagged rows
+must have majority rows, and those majority rows must have the
+same sum different from f. If this test fails, t=f. At t=f the
+clean row has its first coefficients, and each flagged row has
+local budget at most three. Apply the known-total horizontal
+cap-12 continuation of Section 5 to each flagged row with the
+confirmation already included. This costs at most 10+12+12=34.
+
+If the test succeeds, under t=f each flagged row costs at least
+two since its majority has a different sum. Thus in all cases the
+full budget of four has been spent. The clean gain is its first
+gain whether it costs zero or two. Read U and Q on each flagged
+row. At a late flag the flagged row costs at most two and its
+gain is already the majority gain, so skip the two extra reads
+there. The caps are 30+4=34 or 32+2=34.
+
+4.4. Exactly three flags
+
+Confirm all three. At least two rows must have cost one, so t
+is the unique sum appearing on at least two majority rows.
+Every majority row of that sum is exact. Indeed its local
+budget is at most two, and a single changed coefficient cannot
+leave the sum fixed. If a row has no majority or has a different
+majority sum, it spends two and all errors have occurred. Read
+U and Q on that row once each. The cap is at most 32+2=34.
+
+5. Finite local certificate and residue audit
+
+The executable policy is decode.py. The proof above reduces
+all decisions depending on a full unknown total to comparisons
+of observed sums and the number of residual discrepancies. It
+uses local search only after fixing a row total K. The earlier
+symbolic replay in ../mask-adaptive-four-errors/symbolic_replay.py
+uses row potentials (0,x,y,w), where U=x, P=w-x, L=y-w, Q=K-y,
+and an available normalized vertical equals w. The row's gain is
+K+x-y. Translating by the first U,P,L normalizes their readings
+to zero. The first signed -Q reading, after adding K, normalizes
+to K-F, which is either zero or an arbitrary nonzero symbol.
+Unanimous Q readings give the same symbol, and other unanimous
+horizontal readings are zero.
+
+The recurrence stores families of solutions to retained matching
+equations, with a count of skipped equations. Its representation
+by potential offsets uses only addition and negation. A query
+whose endpoints are in separate components connects them with
+an arbitrary reply if retained. Within a component the reply
+is forced by the offsets. Skipping a query that disagrees uses
+one unit of budget. Allowing a free-query skip regardless of
+whether it matches leaves a valid upper bound on discrepancies.
+Conversely every assignment satisfying the budget survives by
+retaining precisely its matches. If the recurrence cannot show
+that different forced forms are distinct using known inequalities,
+it declines that query. For an accepted query all forced values
+and the branch for an arbitrary value distinct from each forced
+value cover the entire residue alphabet. A terminal family must
+give a common formal x-y, or feasibility must be empty. These
+rules prove soundness over Z/p^k including nonunits, without
+excluding collisions in the actual alphabet.
+
+local_check.py verifies 105 symbolic starting states. Seven
+have cap 15 with two verticals, consisting of one nonzero first
+sum flag and the six correct-sum standard repeat flags. Another
+98 have cap 12 using horizontals alone, including every possible
+third-copy confirmation outcome on the listed flag prefixes.
+The standard and balanced orders each have 14 such starting
+states with correct first sums and 32 with wrong first sums.
+The extended order contributes another two and four respectively
+for flags at 11 and 12. The cap-12 check gives each row a full
+local budget of three. Every accepted search subtree checks all
+symbolic reply classes within the actual remaining physical
+capacities. The recurrence may compute the same certified
+continuation on demand as the decoder reads its replies.
+
+The inherited finite residue replay computes exact-cost bitsets
+on one known-total edge. Its two vertical types are copies of w
+only after normalizing at endpoints with known outside upper sums.
+Its translation reduction is valid because translating connected
+potential components preserves previously queried differences,
+and identifying the two gain-potential vertices also preserves
+the zero-test partition. A gain-recovery translation can shift
+the gain uniformly without changing the property that it is
+determined. Its q=3 and q=9 forced-prefix obstructions establish
+only those constrained one-edge claims. In particular the
+q=9 cases with target modulus 3 use the entire reply ring and
+project the objective alone. The triangle replay uses all three
+interdependent vertical differences and enforces a common t.
+It never treats two verticals as copies for an unisolated row.
+The analytic residual argument uses equality and ordinary error
+counts over the full ring. For example the two rows with all
+zero coefficients or with U=p, P=-p, L=Q=0 on one edge have
+identical reductions of all physical coefficients modulo p,
+yet differ in full gain modulo p^k. Such a projection would lose
+information needed here.
+
+replay.py runs the symbolic checks and an independent signed
+physical oracle over six modulus/increment pairs, plus random
+integral words. The oracle assigns every segment its own physical
+orientation, computes verticals in integers, verifies conservation
+at all physical vertices, and chooses the substitutions before
+any query. Its separate exact residue checker enumerates three
+coordinates of each row at every possible t, joins the resulting
+costs with the transcript's actual vertical replies, and verifies
+the output gain is unique. The finite ring tests supplement the
+universal proof.
+
+6. Sharpness and transfer
+
+The connector and rectangle argument in
+../mask-adaptive-four-errors/proof.txt Section 3, independently
+reviewed in ../mask-four-short-cycle-decision/independent-review,
+applies to this exact physical triangle. On the zero transcript
+each designated gain-one connector and rectangle must acquire
+five hits. The disjoint connector obligations take at least 30
+queries. If the last fifth hit first occurs at B >= 31, the
+zero word and that integral circuit can share a prefix through
+B+3, requiring at least 35. If B=30 the connector and rectangle
+equalities force local counts (a,b,b,a) with a+b=5. Answer on the
+last path j by 1. Two integral row cycles supported on j and each
+of the opposite-gain paths have four prior discrepancies and
+opposite status to zero. Over the next four queries, the first
+query off j selects a cycle that is zero there and lets it and
+the zero word share a transcript through B+4. If all four new
+queries stay on j, its physical length is five and its initial
+count was one. The same-gain partner has one initial copy as
+well. The cycle supported on j and that partner has zero gain
+and can share the transcript through B+4 with the nonzero
+alternative. Each witness has a full static extension. The gain
+distinction is zero versus a unit, so it holds also for the marked
+integral class and zero test. The finite set of residue inputs
+and static words at each p,k gives a deterministic seed of any
+hard-cap zero-error randomized strategy by finite intersection.
+
+The marked class is p^(k-1) H [x_0] in Z/p^k and its zero test
+uses H mod p. Full gain recovery implies both upper bounds.
+The approved bridge simulation in
+../mask-four-short-cycle-decision/proof.txt Section 6 now gives
+exact cap 10m+5 on every simple source with exactly one cycle
+which is a triangle, also with attached trees or forest
+components. Combining with its length-r >= 4 theorem gives the
+same exact cap on every unicyclic simple source. All these
+statements concern the physical integral mask and the same
+marked class.

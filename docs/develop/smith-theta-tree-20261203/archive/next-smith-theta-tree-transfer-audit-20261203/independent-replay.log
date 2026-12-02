@@ -1,0 +1,17 @@
+Uniform 15-probe policy after the prescribed six physical probes.
+All seven first-disagreement prefixes: errors=4, cap=15, endpoint verticals=2
+All seven first-disagreement prefixes: errors=3, cap=12, endpoint verticals=1
+All seven first-disagreement prefixes: errors=2, cap=11, endpoint verticals=0
+All seven first-disagreement prefixes: errors=1, cap=11, endpoint verticals=0
+CacheInfo(hits=16448, misses=18726, maxsize=12000, currsize=12000)
+37 symbolic horizontal completions, including every equality branch after a wrong sum.
+10440 unanimous wrong-sum finish cases and exhaustive ternary row-cost tables checked.
+Isolated edge, two verticals and cap 15: 1 sum flag and 6 repeat flags.
+Two flags, known total: cap 12 using horizontals only. Branch counts {'standard': [14, 32], 'balanced': [14, 32], 'extended': [2, 4]}.
+Independent lower-adversary continuations: 19560
+Additional transfer cases: 510 ; independent full-residue terminal joins: 102 ; maxima: {1: 63, 2: 73, 4: 93}
+Additional branches: {'tree flag / unique h=1 r=0': 280, 'tree flag / ambiguous saturated': 120, 'tree flag / unique h=2 r=0': 35, 'tree flag / unique h=1 r=1': 20, 'tree flag / unique h=3 r=0': 20, 'tree flag / unique h=4 r=0': 20, 'tree flag / unique h=2 r=1': 15}
+Actual scalar complex p=3,k=1,t=1: V/E/F=2922/10067/7146, integer H1=Z/3, 20 marked mask generators and s=1..3 checked.
+Actual scalar complex p=3,k=2,t=1: V/E/F=3152/10895/7744, integer H1=Z/9, 20 marked mask generators and s=1..4 checked.
+Actual scalar complex p=5,k=2,t=2: V/E/F=4460/15420/10961, integer H1=Z/25, 23 marked mask generators and s=1..4 checked.
+ALL INDEPENDENT AUDIT CHECKS PASSED

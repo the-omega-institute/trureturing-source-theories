@@ -1,0 +1,384 @@
+Exact adaptive cap 55 for the bare shared-edge pair of triangles
+
+1. Statement and physical model
+
+For every odd prime p and k >= 2, the bare shared-edge theta of
+Theory PR #136 has exact worst-case adaptive cap 55 under four static
+substitutions. This is the exact cap separately for the scalar gain H in
+R = Z/(p^k), the marked integral class p^(k-1) H[u], and its zero test.
+The upper strategy is deterministic. The lower bound includes hard-cap
+zero-error randomized strategies.
+
+Name the source rows (0,1,2,3,4). Row 0 goes from a to b, rows (1,2)
+form one a-to-b detour and rows (3,4) form the other. Use these path
+directions as the working orientation. For an original source orientation
+different from this convention, multiply that row's readings by its
+orientation sign eps_e. Also normalize each physical segment by its sign
+relative to its path. All per-row calculations below use the normalized
+coefficients. The actual gain is H = sum_e eps_e (U_e+Q_e). In PR #136
+the source is oriented along the three a-to-b branches, so eps_e = +1
+everywhere.
+
+The four horizontal paths have respective physical lengths (4,5,4,5).
+Every honest path has constant normalized coefficient. Put
+S_e = U_e+P_e and T_e = U_e+P_e+L_e+Q_e. For the head-positive
+source incidence D and actual lower-to-upper vertex replies V, conservation
+is DT=0 and V=-DS. In working coordinates the only possible total vectors
+are
+
+    T = (-x-y, x, x, y, y),    x,y in R.
+
+Every residue solution lifts to an integral circulation on the actual
+mask. Lift x,y and U,P,L on each row arbitrarily, set Q by the lifted
+total, and compute V=-DS over Z. The resulting signed physical word
+satisfies both layer equations and all internal vertex equations.
+A prefix compatible with such a word has a full static extension by
+replacing its differing queried coordinates and using honest replies on
+every other coordinate. All costs below count discrepancies on distinct
+physical segments or verticals. An affine normalization with linear
+coefficient +1 or -1 preserves them.
+
+Two distinct total vectors differ on at least three rows. If just one of
+x,y changes, their support is the corresponding triangle. If both change,
+their support contains both detours. Thus prescribing all but at most two
+row totals gives at most one extension to a source circulation. This
+extension is computed by comparing the values prescribed on each detour
+and using the signed sum of the three branch totals. Any extension test
+below has at least three prescribed rows, so at least two branch totals
+are prescribed. This uses no divisions or assumptions about nonzero
+residues being units.
+
+2. Why the four-cycle continuation fails
+
+Write d for a residue such that 0,d,2d are distinct. Use either detour
+(a',b') in its working orientation, with the other detour zero. Here
+a',b' are row indices. Consider these three integral inputs, omitting
+zero coefficients and taking the verticals from V=-DS.
+
+    A   U_b'=d, P_b'=-d
+    B   P_0=d, P_a'=P_b'=-d
+    C   all zero
+
+Use integer representatives as displayed, so their total vectors are
+circulations over Z. On shared row 0 the first four readings are
+(2d,0,0,0), the second U is zero (a flag), and its confirmation is
+zero. The clean screen on row b' has P=-d, and all other clean
+readings are zero. The first sums on the triangle in cyclic coordinates
+are 2d,0,d. No single-row change can make these first sums a source
+circulation, since the other detour is fixed at zero by at least one of
+its rows.
+
+The confirmed prefix has costs 4,4,3 for A,B,C respectively. In A
+the three observed U copies on b' and the first U on row 0 are false.
+In B the first U and first P on row 0 and the two P copies on a' are
+false. In C the first U on row 0 and the two P copies on b' are false.
+For the working source orientation the gains of A,B,C are d,0,0.
+In particular unit d separates the marked class and zero test as well.
+The two total vectors differ on the triangle, while C shows that the
+budget need not be exhausted even after flag confirmation. Taking d=p
+also gives a full-gain example with nonunit differences. These are
+legal static transcripts on both triangles and use the same full
+horizontal screens as the proposed four-cycle continuation.
+
+3. Screening and a reduction to the exact triangle strategy
+
+First read U,P,L,Q once on every row. Denote the resulting first rows
+by r_e and their sums by F_e. A repeat screen stops on the first
+disagreement with the corresponding first value. Call this a flag. The
+orders, including the first four reads, are the orders of the bare
+triangle proof.
+
+    standard   U P L Q U L Q U P Q
+    balanced   U P L Q U L Q P U Q
+    extended   U P L Q U L Q U P Q P L
+
+There is at most one row e such that DF is a nonzero scalar multiple of
+D e. If it exists, the two nonzero entries of DF specify its endpoints.
+The entries are opposite because incidence sums to zero. In particular,
+if the first sum on one row is wrong and every first read outside that
+row is honest, this row is e.
+
+If there is no such e, screen every row by the standard order. Otherwise
+select a detour disjoint from e as a set of rows. Such a detour always
+exists. Since F can be corrected at e alone, the selected detour has
+equal first sums. Screen one of its rows through eight by the balanced
+order. If it flags, screen its partner by the standard order. If it
+reaches eight unanimously, screen its partner through twelve by the
+extended order. If the partner flags, resume the first row through ten
+by the balanced order. In either event with a flag in the detour, use
+standard screens on the remaining three rows.
+
+If instead both detour rows are unanimous through eight and twelve, their
+common total is forced. A different total would incur at least two
+discrepancies on the short row and three on the long row. At least one
+discrepancy has occurred outside the detour because DF is nonzero
+and the true detour totals equal the observed ones. At fixed total,
+changing any detour row requires changing at least two paths, costing
+at least four. Therefore both detour rows are exact.
+
+Subtract a known residue circulation B supported on the frozen detour
+and shared row. On the detour take its two exact rows. On the shared
+row put the negative frozen total on P and zero on U,L,Q. Complete B
+by V_B=-DS_B. The remaining horizontal input is on the other triangle.
+After subtracting B, the three actual verticals at its vertices are
+exactly its own lower-to-upper verticals, up to the original static
+substitutions. Apply the cap-35 triangle policy of
+../mask-bare-triangle-four-error-exact/proof.txt to those signed and
+translated physical coordinates. Supply the already observed first four
+per remaining row from memory, with the same translations and signs.
+Its output plus the gain of B is H. The P adjustment has zero gain.
+The two frozen rows used 20 reads, for a cap of 20+35=55. The
+translation is fixed once the initial physical record is fixed. The
+triangle has only its own three verticals and never reuses a physical
+query.
+
+On all other exits every clean row has counts (3,2,2,3), in U,P,L,Q
+order. There is at most one late flag (at position 11 or 12), on a
+third copy of P or L. Whenever a candidate has wrong first sum on a
+row, there is at least one discrepancy elsewhere. This follows from
+DF unless the row is the one specified by the nonzero one-row syndrome.
+In that case the attempted detour screen found a flag outside that row.
+The property applies to every extension of the screen record.
+
+4. Costs and local continuations
+
+A clean row at its first sum requires at least four discrepancies to
+change any coefficient, and at least five to change the gain. A clean
+row with wrong sum costs at least two, and can change gain only at cost
+at least three. At local budget three exactly one path is changed on a
+wrong-sum clean row. Its cost is three on U or Q, and two on P or L.
+
+For a flag on the second copy of its path, confirm with a third copy.
+A third-copy flag already has all three. Each normal flagged row now
+costs at most ten queries including confirmation, since the last possible
+second-copy flag is at position nine. On the conflicting path there are
+either three distinct replies or a majority. In the first case every
+row costs at least two. In the second case replace the first value
+on that path by the majority to define the majority row M. This is the
+unique row of cost one. A row of cost at most two can differ from M
+on at most one path. On the flagged path this can only be the minority.
+On a nonflagged path a change is possible at this budget only if just
+one copy was queried. In particular a budget-two late flag has both
+gain path values fixed to their first readings. Every flag always
+costs at least one discrepancy, including before confirmation.
+
+Two certified local continuations from Sections 2, 4 and 5 of the
+bare triangle proof are used. An ordinary standard repeat flag at
+known correct first sum has cap 15 with local budget four and two
+normalized endpoint verticals, starting before confirmation. A
+confirmed repeat flag at known sum has cap 12 using horizontals
+alone at budget three. The latter covers standard and balanced normal
+flags and extended late flags, with either correct or wrong first
+sum. In each cap the reads already made on the row are included.
+
+These continuations use the inherited all-residue potential certificate.
+For fixed total K take U=x, P=w-x, L=y-w, Q=K-y and the normalized
+vertical w. The target is K+x-y. Matching observations are difference
+equations, represented by components of potential offsets, with costs
+for skipped observations. A query either joins components by a reply
+or has a forced value in a component. The symbolic branching covers
+each forced reply and all replies unequal to them. It declines a
+query if the forced forms might coincide without a certified equality
+or inequality. A terminal certificate fixes x-y in all feasible
+families or proves the branch empty. The coefficients and comparisons
+used in these certificates preserve nonunits and cover every residue
+reply. The inherited replay verifies the 105 starting states, including
+the original triangle's isolation case. The new global decisions below
+use only row costs and the source extension test of Section 1.
+
+5. Continuation after regular screening
+
+5.1. No flags
+
+No one-row nonzero syndrome is possible here, since that screen would
+have exited through a detour or produced a flag. A changed clean gain
+requires a wrong sum on its row and at least three discrepancies
+there. Other wrong clean sums each require two, so there could be just
+one wrong first sum. That would give the excluded syndrome. Return the
+sum of first gains, with 50 queries.
+
+5.2. One flag X
+
+Before confirming X, test whether the four clean first sums extend
+to a circulation T0. If they do, any candidate differs from these
+prescribed sums on at most one clean row, because X already spends one
+and two wrong clean sums would cost four more. Its total vector differs
+from T0 on at most two rows, including X, so equals T0. The clean rows
+are exact, since any coefficient change on one would cost four on
+top of the flag. The wrong-first-sum property of Section 3 now implies
+F_X=T0_X, and thus DF=0. This flag used the standard order. Its two
+physical endpoint verticals can be normalized to its upper sum S_X.
+At a vertex v, write sigma=D[v,X] and let O_v denote the known outside
+upper incidence. Apply -sigma*(V_v+O_v) to the physical reply.
+The cap-15 local continuation gives 40+15=55.
+
+Otherwise every candidate has exactly one wrong clean sum. Confirm X.
+Its local budget is now at most two. A candidate with at most three
+discrepancies so far must use M on X, if a majority row exists, and
+have one wrong clean row spending two. To locate all possibilities for
+such a candidate, substitute the sum of M at X and test the source
+extension omitting each clean row in turn. If the extension exists it
+changes the omitted sum, by the assumption of this case. It is achievable
+at cost three by using M and adjusting a two-copy path on the omitted
+row. There is at most one choice e because two extensions would
+differ on at most two rows, and each must change its own omitted sum.
+
+If this test yields no e, every candidate has already spent four
+discrepancies. The clean gains are fixed. Indeed a changed clean gain
+would spend three there and one on X, giving a possible cost-three
+candidate by putting the required change on P instead of a gain path.
+Take one fresh U and Q on X, or keep its first gain if it is late.
+This fits even with a late flag.
+
+Suppose the test gives e. Every other clean gain is fixed by the same
+cost argument. Probe U on e, and if it agrees probe Q on e. Whenever
+one of these probes disagrees, every surviving candidate has its
+wrong clean sum on e and uses M on X. To see this, a changed gain on
+e requires at least three old discrepancies on e and hence cost one
+and row M on X. If the new reply is false, at most three discrepancies
+could have occurred before it, which again gives the identified e and
+M. The two alternatives exhaust the ways the new reply can disagree.
+
+On a U disagreement, check P and L on e, stopping at a disagreement.
+A disagreement there excludes changed U because its three old copies
+and the flag would already have exhausted the budget. If both agree,
+an actual change on P or L would spend three on that path, one on the
+new U, and one on X. Thus U changed and the new U is true. On a Q
+disagreement after U agreed, probe Q again. Two new Q disagreements
+cannot both be false because a wrong sum needs two old discrepancies
+in addition to the flag. If either Q agrees then Q is unchanged, since
+a changed Q would already have exhausted the budget with the flag.
+In all these exits use M for X. They take at most three extra probes.
+
+If both fresh gain reads on e agree, its gain equals its first gain.
+An actual change would already have exhausted the budget with the
+flag and would have produced a disagreement. If X is late its gain is
+fixed at budget two, and the entire cap is at most 52+2. Otherwise
+check each gain path of X that could differ from M at budget two
+as classified in Section 4. One probe per such path suffices to
+check for a disagreement. When all agree the majority gain is exact,
+since any X different from M would have spent two on X and two on
+a wrong clean sum, leaving no substitutions for these checks.
+
+At the first disagreement on X all surviving candidates have spent
+four discrepancies. Those using M on X spent their last one on the
+new read. The others had already spent four and their new reply is
+true. In either case the other gain path of X has its majority value,
+because a cost-two change from M changes just one path. If another
+copy of the disagreeing path is available, it is now truthful and
+gives the actual value. This costs at most 50+2+2+1=55.
+
+If another copy is unavailable, the path is U and was itself flagged.
+Its confirmed prefix used at most nine probes (the third U appears at
+position eight in the standard order and nine in the balanced order,
+or is the confirmation of the position-five flag). Thus the full
+confirmed screen used at most 49. Read P and L on e, now truthfully.
+If X uses M, the old cost was three before the disagreeing X reply,
+so e is its wrong clean row with a changed P or L. If X differs from
+M, its cost-two row differs in one path and has a different total.
+Its wrong clean row cannot be e, since all the other clean rows fixed
+determine the unique extension leaving just X and e unspecified. Thus
+e is exact in this alternative. A disagreement on either P or L
+means use M on X. Two agreements mean use the new U from X. The cap
+is 49+2+2+2=55. A late flag in the earlier three-probe exits uses
+at most 52+3=55. All checks on a clean row use its fourth U, at most
+two further Q copies, or its third P and L. Those copies all exist.
+
+5.3. Two flags
+
+Confirm both flags. A candidate with a wrong clean sum has exactly
+one, has a majority row on each flag, and has cost four. Such a
+candidate exists exactly when both majority rows exist and their
+sums together with all but one clean first sum extend to a source
+circulation T1 that changes the omitted sum. This is achievable by
+changing P on the omitted row. There is at most one T1 by the
+minimum support property.
+
+If this test fails, all clean sums are correct and uniquely determine
+T0. Both flagged rows have local budget at most three, so the inherited
+confirmed cap-12 continuation on each suffices. The clean gains are
+fixed, with total cap 30+12+12=54.
+
+If T1 exists, consider also candidates with all clean sums correct.
+Their totals T0 differ from T1 on at most three rows, namely the
+omitted clean row and the two flags. A difference occurs on all three,
+so each flagged row at T0 costs at least two since its majority
+has the sum from T1. Hence all candidates in this case spend four,
+and all clean gains equal their first gains. Read one fresh U and
+Q on each flagged row except a late flag, which has its gains fixed
+at budget two. This costs at most 50+4 or 52+2.
+
+5.4. Three or four flags
+
+Every clean sum is correct since three flags and a wrong clean sum
+would exceed four. After confirmation every flag has budget at most
+two. With three flags every candidate agrees with all but at most one
+of the three majority rows. A missing majority counts as the one
+exception because it costs two. With four flags all must be majority
+rows. Thus any two candidates have totals differing on at most two
+rows and the total vector is unique. Compute it by testing extensions
+with each single flag omitted in turn, using the majority sums and
+clean sums elsewhere. A majority row with the correct total is
+exact, since one change at budget two would change its total. If
+one flag lacks a majority or has a different majority sum, it
+costs two and exhausts the budget together with the other two flags.
+Read its fresh gain paths, or keep its first gain if it is late.
+The cap is at most 52+2. Five flags exceed the substitution budget.
+
+6. Sharpness and marking
+
+Use the generic 10m+5 lower bound from Section 5A of
+../theory-smith-gluing-20261201/shared-edge-smith-proof.txt. For
+completeness, on the zero transcript the gain-one layer connectors and
+the direct/direct and alternate/alternate row rectangles each need five
+hits. A connector is the difference of the upper paths or the lower
+paths on one row. A rectangle traverses a chosen upper horizontal and
+the opposite-gain lower horizontal in opposite directions and uses the
+two actual endpoint verticals. All these witnesses have unit gain up
+to sign. Let B be the query at which the last of these circuits gets a
+fifth hit. The ten disjoint layer connectors require B>=50.
+
+If B>=51, take the witness getting its fifth hit at B. Follow zero
+before B and that witness from B through B+3. The witness has just
+four prior discrepancies and zero has at most four new ones. This
+forces a further query and hence cap at least 55. If B=50, every
+connector received exactly five hits and no vertical was queried.
+The two rectangle obligations give counts (a,b,b,a) on every row with
+a+b=5. At query B respond with normalized value 1 on its path j.
+Each circuit obtained from j and one of the two opposite-gain paths
+has exactly four prior discrepancies. For the next four queries answer
+1 in path coordinates on j until the first query off j. At that query
+choose the opposite-gain circuit that is zero there and follow it.
+Such a choice exists because the two opposite paths are disjoint, and
+the circuit using the opposite path in the same layer has no vertical.
+The record through 54 then also fits zero, with at most four nonzero
+responses. If all four new queries stay on j, its length is five and
+its count through B was one. The other path on the same row with the
+same gain also has count one. The zero-gain circuit comparing those
+two paths fits with one discrepancy, and either opposite-gain circuit
+still fits with four. These prefixes have full static extensions.
+
+Every lower witness compares zero marked class with a class represented
+by a unit gain. In R the mark p^(k-1) H[u] vanishes exactly when H
+vanishes modulo p. Full gain recovery gives the class and zero test
+with the same reads. For each fixed p,k the residue input words and
+full static substitution words on the finite mask and ambient complex
+form a finite set. A hard-cap zero-error randomized scheme has a
+deterministic seed correct within its cap on this whole set by finite
+intersection. The lower bound thus applies to it as well.
+
+7. Physical replay
+
+Run python3 -B -u replay.py from this directory. It reuses the signed
+physical constructor of the established verifier and the 180 earlier
+four-error transcripts from the shared-edge theory replay. It also
+replays the triangle's 105 symbolic starting states. New targeted
+transcripts include both three-row ambiguity witnesses, a late flag
+reaching 55, the exhausted fourth U in both continuations, genuine
+static vertical replacements, mixed orientations, and unit and nonunit
+increments. The constructor verifies integer incidence at every
+physical vertex before the decoder runs. Each physical response comes
+from a full preassigned corrupted word. An independent full-residue
+join on selected terminals checks the unique gain, retaining the
+actual vertical observations and the two-dimensional source total
+constraint.

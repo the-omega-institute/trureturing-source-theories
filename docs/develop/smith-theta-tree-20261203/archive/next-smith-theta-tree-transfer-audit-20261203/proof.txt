@@ -1,0 +1,644 @@
+Independent verification of the shared-edge theta with attached rooted trees
+3 December 2026
+
+1. Verdict, model, and provenance
+
+The proposed theorem is correct in its stated physical, once-per-coordinate,
+four-static-substitution model. For every odd prime p, every k>=1, and every
+finite forest of rooted trees attached to the five-edge shared-edge theta,
+with t added source edges, the exact adaptive hard cap is
+
+                         55+10t = 10(5+t)+5.
+
+This is separately the exact cap for H in Z/(p^k), its zero test, the marked
+integral class p^(k-1)H[u], and the zero test of that class. The upper policy
+is deterministic. The lower bound applies also to almost-sure zero-error
+private randomization with an almost-sure hard cap, with the input and full
+substitution word chosen before the seed. It is a query bound; unrestricted
+finite candidate computation is permitted.
+
+An attached forest here meets the core only at its specified roots and has
+no identifications outside the core that create further source cycles.
+Different roots, any finite depths and degrees, and multiple branches at a
+root are allowed. There is no assertion for adding an extra source cycle,
+or for recovering the entire physical current or both detour totals.
+
+The same actual enlarged simplicial realization has a correctable erasure
+of all its physical mask edges for p-level CSS qudits exactly when k>=2.
+For p^s-level qudits, s>=1, the threshold is exactly s<=k-1. In particular
+the scalar theorem at k=1 does not imply CSS correctability there.
+
+Audited original:
+  ../next-smith-theta-tree-transfer-20261203/proof.txt
+  SHA-256 a790e61cdbc1de52a574f13fb4ebe54fa197bb484b5f849daa8483042dec9fba
+Bare-theta input:
+  ../smith-bare-theta-four-adaptive-20261201/proof.txt
+  SHA-256 6c8b96be10297c6f96df6fa3740f8c1bf9e5dbda5c8c57bf0ad7f3ba5b67096f
+Supplied finite checker:
+  ../next-smith-theta-tree-transfer-20261203/check_transfer.py
+  SHA-256 5377b88e3984e42e89a9de4d2dd367363b3b9ea7256557a4c5b7565aa2e2126e
+
+I read the bare-theta proof's complete screening/continuation argument,
+including the exhausted-U case and full endpoint translations, its replay,
+the earlier independent shared-triangle audit, the known-total certificate
+source, and the short-cycle source. The proof below gives the new transfer
+argument independently, with the inherited finite local lemmas stated and
+their certificate semantics checked explicitly.
+
+Repository inspection used the exact main revision
+137db6d9cc50a50152ef3e5f97259746f9dd7d2f, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. In particular I opened the complete statements and
+proofs in D5/S3/Observer/Budget/AdaptiveSeparationDepthUpperBound.lean and
+D5/S3/Observer/Budget/PrimePowerNonadaptiveResolution.lean using git show.
+The first is a noiseless separating-tree bound by finite state cardinality;
+the second is a fixed p-adic-valuation readout theorem. Neither supplies
+this four-substitution physical cap. A pinned search in the Budget subtree
+found no Smith/static-substitution theorem; the other hits for 'theta' were
+scalar variables in ProjectiveStrongDuality. This is a bounded search,
+not an assertion that every repository file was searched or formalized.
+The shared checkout moved independently during the audit; no mathematical
+claim here is based on its later unpinned HEAD.
+
+I also read the published source at
+fd4722366d4e3e493c8d5f871b81bc42c405f810, especially Theorems 3, 5 and 7.1
+and their verifiers, and Theory #240 at its exact merge
+e8d570db54ecc3c5b2cfdbe4649c7d3981ec5830, Sections 23--26. Both were read
+from existing local source-theory objects, without fetching or mutation.
+No Lean compilation or formal acceptance is claimed.
+
+2. Actual coordinates, conservation, and lifts
+
+Put m=5+t. A source edge has four private horizontal paths U,P,L,Q of
+lengths 4,5,4,5. The upper paths are U,P; the lower paths are L,Q.
+Every source vertex has exactly one actual lower-to-upper vertical.
+An honest current is constant in normalized path coordinates. Normalize
+independently oriented segments by their signs. Work along the three
+core a-to-b branches; an originally reversed source row contributes its
+original orientation sign eps_e to the final gain. All these changes of
+coordinates have linear coefficient +/-1 and preserve discrepancies.
+
+Let D be head-positive source incidence and define
+
+       T_e=U_e+P_e+L_e+Q_e,   S_e=U_e+P_e,
+       DT=0,                 V=-DS,
+       H=sum_e eps_e(U_e+Q_e).
+
+The two layer equations imply these identities, and conversely these
+identities and constant subdivision currents give exact conservation at
+every physical mask vertex. In particular a source bridge does not force
+its four path currents or its mask cycles to vanish.
+
+Leaf elimination forces every attached-edge total to be zero, over any
+abelian coefficient group. On the five core rows 0,1,2,3,4 the total
+vectors, in the working directions, are exactly
+
+                         (-x-y,x,x,y,y).
+
+Every such residue assignment lifts to an INTEGRAL cycle on this mask:
+choose integer representatives for x,y, impose those exact integer totals,
+choose integer U,P,L on each row, put Q=T-U-P-L, and V=-D(U+P) over Z.
+All off-mask coordinates are zero. This verifies that the residue
+candidate model has neither spurious inputs nor missing lift conditions.
+
+Before vertical queries, a total vector is feasible iff the sum of its
+per-row minimum horizontal discrepancy costs is <=4. The row choices
+are independent once the total is prescribed. After vertical queries,
+include their actual V=-DS equations and their discrepancy costs too.
+Any feasible prefix extends to a full static word: keep the observed
+replies on its distinct queried coordinates and reply honestly elsewhere.
+This extension is used below for lower bounds; it is not an online
+adversary allowed to alter a pre-existing randomized word.
+
+Two different total vectors differ on at least three core rows. Indeed
+a nonzero circulation support in a simple graph has no degree-one
+vertex; a support of three edges must be a triangle. No nonzero-unit
+assumption occurs: +/-a=0 implies a=0 even for a nonunit a in Z/(p^k).
+All attached rows have total zero in both vectors.
+
+3. Screen costs and certified local completions
+
+The standard screen is
+
+                         U P L Q U L Q U P Q.
+
+A repeat flag stops it at the first reading unequal to that path's first
+value. A tree row is additionally sum-flagged at four if its first sum is
+not its known total zero. Core screens in the tree-flag branch compare
+repeats only, and can therefore have wrong-first-sum repeat flags.
+
+A clean row has counts (3,2,2,3). If its total is its first sum, changing
+any coefficient requires changing at least two paths and costs >=4;
+changing its gain costs >=5. If the total is wrong, the cost is >=2.
+At local budget three exactly one path can have changed: U or Q costs
+three and P or L costs two. Any repeat flag costs >=1, and a sum flag
+against a known total also costs >=1.
+
+The inherited known-total local decision trees give the following TOTAL
+caps, including the entire screen prefix and every local vertical query:
+
+  prefix                            budget   endpoint verticals   cap
+  ordinary sum/repeat flag              4             2            15
+  ordinary sum/repeat flag              3             1            12
+  ordinary sum/repeat flag              2             0            10
+  wrong-sum first repeat flag           3             0            12
+  wrong-sum first repeat flag           2             0            10
+
+An ordinary repeat flag has the correct first sum. These are unconfirmed
+prefixes: the caps already include any later confirmation. A budget-one
+case may use the budget-two tree.
+
+For completeness, the mathematical meaning of the finite certificates
+is as follows. With known total K parameterize
+
+       (U,P,L,Q,W)=(x,w-x,y-w,K-y,w),
+       U+Q=K+x-y.
+
+W denotes a genuine normalized endpoint vertical, not an extra freely
+available sample. Matching readings are difference equations on four
+potentials (0,x,y,w). A certificate family records components with
+relative offsets and the cost of skipped equations. Keeping a matching
+equation joins components by addition/subtraction; skipping it charges
+one. Within a component a query value is forced. Every actual tuple of
+cost at most the budget is represented, by skipping its true mismatches.
+Conversely every represented assignment has at most its charged cost.
+
+The branch construction covers every forced reply and the complement.
+It accepts a split only when formally different forced forms are already
+known unequal by earlier actual disequalities; otherwise it declines the
+query. It therefore never assumes generic values or divides by a nonzero
+residue. Its terminal condition is one common formal x-y in all remaining
+families, or no family. Induction on the certified finite tree proves
+soundness for EVERY evaluation in the additive coefficient group. Torsion
+or small characteristics can remove realizable branches but cannot add
+an uncovered actual reply. Physical capacities are (4,5,4,5,v).
+
+This is why the local lemmas and bare-theta scalar policy apply also at
+k=1. The wording k>=2 in the pinned bare theorem is not alone evidence
+for the extension: the additive certificate semantics and the global
+support/cost proof supply it. I reran all seven ordinary flag lengths for
+each relevant ordinary budget, all 37 horizontal extensions, and all
+105 bare-triangle ordinary/confirmed starting states. The latter include
+balanced and extended screens needed inside the reused bare cap-55
+policy. These are finite strategy certificates, not random samples.
+
+A wrong-sum clean row at budget three also has an elementary cap 13.
+Read its fourth U. If it agrees, U is correct. Read a fourth Q and, if
+that differs from the old Q, a fifth Q. An agreement proves the old Q;
+two disagreements prove the new Q. Otherwise two false new Q readings
+plus the >=2 cost of the genuinely changed path would exceed three.
+If the fourth U disagrees, Q cannot have changed, since that would have
+already spent three old errors. Read P and L, stopping on disagreement.
+A disagreement excludes changed U, whose three old errors would leave
+no further error. If both agree, neither P nor L could have changed:
+that would cost three on that path plus the false fourth U. Hence U
+changed and its new reply is true. All copies exist and there are at
+most three extra queries. At budget two no extra query is needed for
+the gain of a wrong-sum clean row.
+
+4. The all-tree screen and the no-flag transfer
+
+Screen EVERY attached row first, sum-flagging at four or repeat-flagging
+as above. No core edge or vertical has yet been queried.
+
+Suppose no tree row flags. Its reported row has total zero, as does its
+true row. A gain error would require a changed gain path and another
+changed path, costing at least 3+2=5. Thus every reported tree gain is
+exact, and their signed sum H_F is known.
+
+The reported upper sum S_hat on a tree row need not be correct. Do not
+treat the whole root vertical as an isolated-core vertical. Instead
+simulate the bare-theta policy using direct core horizontal queries
+and, on its query of core vertex v, one query to the actual whole-mask
+vertical followed by
+
+                 simulated(v)=raw(v)+sum_tree D[v,e]S_hat_e.
+
+The honest isolated-core value is -sum_core D[v,e]S_e. Let d_F be the
+number of discrepancies on the screened tree horizontals. A wrong S_hat
+requires an inaccurate same-total clean row, costing at least four
+there. Every attached source edge touches at most one core vertex.
+Consequently the number of inaccurate core offsets is at most the
+number of such tree rows, and in particular at most d_F. Actual
+substitutions on core horizontals and core verticals together number
+at most 4-d_F. The union of induced and actual simulated discrepancies
+therefore has size <=4. Cancellation can only improve this bound.
+
+Fixing the whole original word fixes the deterministic tree screen and
+ALL simulated replies at once, including replies at as-yet-unqueried
+core vertices. Thus this is a full static simulated word before any
+private core seed, not an adaptive injection of new errors. The honest
+core circulation is obtained by deleting tree horizontals and computing
+its own verticals; its existence follows from zero tree totals and the
+integral lift above.
+
+Apply the established deterministic bare-theta cap-55 decoder to this
+simulated input and return H_F+H_K. It uses each actual core vertical
+at most once. The tree phase used no vertical. The cap is 10t+55.
+
+In particular, a clean tree row can hide a root upper contribution:
+take true P=d,L=-d,U=Q=0 and change both screened P and both L copies
+to zero. This is a legal four-error clean screen with wrong S_hat and
+correct gain. The simulation charges its induced root discrepancy to
+those four spent errors. This example explicitly rules out the false
+shortcut 'all clean tree coefficients are exact'.
+
+5. At least one tree flag: unique total vector
+
+Screen all five core rows in standard order, stopping on repeat flags.
+Compute the feasible total vectors exactly using Section 2. At least
+one candidate exists, namely the actual input. Suppose its vector T
+is unique. Let h be the number of all flags, and r the number of clean
+rows with first sum different from T_e. Such wrong clean rows are core
+rows, since a wrong tree sum flags immediately. Disjoint horizontal
+evidence gives
+
+                             h+2r<=4,  h>=1.
+
+Every correct-total clean row is fully exact: a same-total coefficient
+change costs four in addition to the outside tree flag. Hence its S
+is known for any later endpoint normalization.
+
+If r>=1, then r=1. Each flagged row has budget at most
+4-2r-(h-1)<=2, including any further queried coordinates, so use its
+horizontal cap 10. The one wrong clean row has budget <=4-h<=3;
+use cap 13 at budget three and its old gain at budget two. The global
+cap is <=10m+3. No vertical is used in this branch. This includes
+h=2,r=1 and wrong-first-sum core repeat flags.
+
+Now suppose r=0. The following list exhausts h.
+
+If h=1, the flag is a tree flag, hence ordinary. Every outside row
+is fully exact. For either of its two endpoints v, put sigma=D[v,e]
+and O_v=sum_(i!=e)D[v,i]S_i. One real raw vertical normalizes to
+
+                           -sigma*(raw(v)+O_v),
+
+whose honest value is S_e. This is an affine unit transformation and
+preserves substitutions. The two endpoints are distinct physical
+coordinates, including the single true shared-root vertical when
+applicable. Cap 15 on this row gives 10(m-1)+15=10m+5.
+
+If h=2, each flag has budget at most three. Simplicity ensures that
+each flagged source edge has an endpoint not incident to the other
+flagged edge; choose one. The chosen endpoints are distinct, even
+when the two rows share a root or are adjacent in a tree. All outside
+contributions at these endpoints are from exact clean rows. Ordinary
+flags use one actual normalized vertical and cap 12. A wrong-first-
+sum core repeat flag instead uses the horizontal cap 12 and needs
+no vertical. The total is <=10(m-2)+12+12=10m+4.
+
+If h>=3, each flag has budget <=4-(h-1)<=2. Use horizontal cap 10
+on each, for a total <=10m. There can never be more than four flags.
+
+The local budgets above charge errors on any actual verticals used,
+as well as row horizontals. The subtracted evidence consists of
+horizontal errors on OTHER rows, disjoint from these verticals. We
+never assign independent four-error budgets to tree and core or
+assume that a previous local decoder consumed the other row's
+allowance. Every local calculation is an upper bound on the same
+original set of four physical substitutions.
+
+6. At least one tree flag: ambiguous totals and complete saturation
+
+Take any compatible inputs A,B with different total vectors. Let C
+be the support of their total difference. C is in the core and
+|C|>=3. On a clean row of C their coefficients differ on some path
+with at least two readings, so their combined discrepancy cost is
+at least two. On a flagged core row each has cost at least one,
+again giving two. Each tree flag costs one in EACH input and is
+outside C. Therefore
+
+  8 >= cost(A)+cost(B) >= 2|C|+2(number of tree flags) >= 8.
+
+Equality is forced throughout. C is one of the two core triangles;
+there is exactly one tree flag; A and B each have horizontal cost
+four already. The changed rows each contribute two combined costs,
+the flagged tree row contributes one per input, and there are no
+other discrepancies. Every additional core flag must lie on C.
+
+Fix ANY compatible candidate A. Since total vectors are ambiguous,
+there is a compatible B of different total. Applying the same argument
+to that pair shows that A too is already saturated. Thus EVERY
+compatible candidate has used all four errors on the observed prefix.
+All future horizontal and actual vertical replies are truthful.
+This argument neither chooses a unique triangle globally nor treats
+the two shared-edge triangles as disjoint resources.
+
+For a clean changed row the two costs cannot both be positive:
+two wrong sums would cost at least four, and a nontrivial change at
+the correct first sum would itself cost four. The costs are 0 and 2.
+The cost-two candidate changes one P or L, leaving the first gain
+unchanged. Clean rows outside C have cost zero. Pairing each candidate
+with an opposite-total candidate proves that EVERY clean first gain
+is correct across the entire feasible set, even if more than two
+total vectors survived.
+
+Every repeat-flagged row has cost one in each candidate. All paths
+other than its disagreeing path equal their first values. A third-copy
+flag has two agreeing older copies, giving the true value by majority.
+A second-copy flag has a fresh third copy available, now truthful.
+Second-copy standard flags occur at positions 5,6,7,9, so the row,
+including confirmation, uses at most ten queries. This handles every
+flagged core row and a repeat-flagged tree row.
+
+If the tree flag is a sum flag at four, read one fresh U and Q there.
+Both are truthful; their sum gives its gain, with six queries on
+that row. No tree or core vertical is needed. Sum the signed exact
+gains. Every row used at most ten queries, giving cap <=10m.
+
+The saturation proof covers every compatible pair and every possible
+provider/flag completion, rather than only a pair found by a numerical
+search. For example the original sum-tree-flag ambiguity has all-zero
+true input, a second U on core row 0 changed to -d, two screened P
+copies on core row 1 changed to d, and a first tree P changed to d.
+Another compatible integral input has U_0=-d and P_1=P_2=d, with
+actual verticals computed by -DS. Each costs four. A truthful third
+U distinguishes their gains. Replacing the tree sum flag by an error
+on its second or third U, or third Q, produces further saturated
+tree-repeat examples. Three core repeat flags on either triangle
+with one tree sum flag are also possible and were explicitly replayed.
+All these examples work for nonzero nonunit d as well as unit d.
+
+Sections 4--6 prove the deterministic upper bound 10m+5 for every
+attached rooted forest. The t=0 case is precisely the reused bare
+theorem; no new tree-flag branch is needed there.
+
+7. Matching lower bound, including shared verticals
+
+For each source row use its two horizontal layer connectors U-P and
+L-Q, and the rectangles U-L and P-Q closed with the TWO ACTUAL
+endpoint verticals. These are integral circulations even when that
+source edge is a bridge. Their gains are +/-1, hence are nonzero
+both in R and after multiplication by c=p^(k-1). The two horizontal
+connectors for each row, over all rows, have pairwise disjoint support.
+
+Follow the zero reply path of a deterministic correct policy. Before
+stopping it must have queried each witness support at least five times;
+otherwise that witness input can imitate zero using at most four
+static substitutions. Let B be the first query at which all connector
+and rectangle obligations have five hits. There are 2m disjoint
+connector supports, so B>=10m.
+
+If B>=10m+1, choose a witness getting its fifth hit at B. Keep the
+zero replies through B-1, then reply according to that witness through
+B+3. The witness has exactly four old discrepancies; zero has at
+most four new discrepancies. Their targets differ. No correct policy
+can stop on this prefix, so it needs >=B+4>=10m+5 queries.
+
+If B=10m, the entire prefix through B is horizontal, and each
+connector has exactly five hits. On every row, if its path counts
+are (u,p,l,q), the connector equations are u+p=5,l+q=5. Rectangle
+obligations give u+l>=5,p+q>=5, hence u+l=p+q=5. Therefore
+
+                       (u,p,l,q)=(a,b,b,a),
+                       a+b=5, 1<=a,b<=4.
+
+The bounds use the actual capacities of U and L, each four. Let j
+be the path queried at B, and answer +1 there in normalized path
+coordinates. The two circuits with coefficient +1 on j and -1 on
+each of its opposite-gain paths each had exactly four nonzero
+queried coordinates before B. One is a layer connector, with no
+vertical support; one is a rectangle. Their supports away from j
+are disjoint, INCLUDING the actual vertical coordinates.
+
+During the next four queries, answer +1 on j up to the first query
+off j. At that first off-j coordinate, at least one of the two
+witnesses is zero; choose it and answer according to it thereafter.
+It has just its four old discrepancies. Among the five responses
+from B through B+4, at least one is zero, so the zero input also
+has <=4 discrepancies. Their targets differ, requiring B+5.
+
+If all four new queries are on j, its length must be five and its
+count through B must have been one. Its same-gain partner likewise
+had count one. The circuit with +1 on j and -1 on that partner,
+with its actual closing verticals, has gain zero and only one
+old discrepancy. It fits all five new j replies. Either previous
+opposite-gain witness still fits with four old discrepancies and
+has unit gain. Thus this case also requires B+5=10m+5.
+
+Queries on shared verticals, other rows, and off-mask coordinates are
+included: in the critical case they either lie on a real witness
+support or are zero for it. There is no independent copy of a shared
+vertical. The all-j alternative uses a different zero-gain INPUT,
+not an uncorrupted all-zero word, which is essential for the two
+zero-test objectives. The independent finite check enumerated all
+19,560 physically possible four-query type continuations for these
+path/count cases, including both endpoint verticals and other edges.
+
+Every ambiguous finite prefix above has the static extensions of
+Section 2 for BOTH inputs. To pass from deterministic policies to
+private randomized hard caps, fix the finite mask, ambient complex,
+and finite R. There are finitely many residue inputs and full static
+words. Intersect their probability-one correctness and hard-cap
+events to obtain one seed good for every pair. The deterministic
+lower bound applied to that seed contradicts a smaller cap. This
+does not let an adversary observe a private seed and then corrupt
+the word. Conditioning on any pre-seed sampled instance is valid.
+
+Combining both bounds proves 55+10t for all four objectives. Unit
+lower witnesses suffice at k=1 as well as k>=2; no cancellation
+by a nonunit is used anywhere in the proof.
+
+8. Integral marked realization on the enlarged mask
+
+The enlarged physical graph G_t, not the old 94-edge mask, has
+
+  edges=18(5+t)+(4+t)=94+19t,
+  vertices=14(5+t)+2(4+t)=78+16t,
+  integral cycle rank=edges-vertices+1=17+3t.
+
+Assign gain one to one marked segment on each U and Q path and zero
+to other segments and verticals, with the orientation signs as needed.
+The zero-gain subgraph is connected: P and L together with the
+verticals connect all source endpoints, and the pieces of each cut
+U and Q path attach at those endpoints. Choose a spanning tree in
+this zero-gain subgraph. Its fundamental mask circuits gamma_a form
+an integral basis; orient each nonzero-gain chord so that
+a_a=H(gamma_a) belongs to {0,1}.
+
+Add off-mask three-edge circles along a private anchor path. Start
+with u=x_0 and compute successive stage ends x_i=p^i u by a binary
+program for multiplication by p. Reading each binary digit b after
+the leading one, a fresh output z has relation y^2 x^b z^(-1),
+whose unit output coefficient eliminates it with z=2y+bx in
+abelianization. Kill the terminal x_k, leaving p^k u=0. Impose
+gamma_a x_(k-1)^(-a_a) on ALL 17+3t mask basis circuits. Each has
+a unit gamma coefficient, so integer elimination gives precisely
+
+       H_1(X_t;Z)=Z/(p^k)[u],
+       [z]=p^(k-1)H(z)[u] for every integral cycle z on G_t.
+
+In particular the extra 3t mask generators are not omitted.
+
+The optional A5 presentation can be retained by choosing two gain-one
+core chords s,v and replacing their individual relations by
+
+       (sv)^2 s^(-3) x_(k-1)^(-1),
+       s^3 v^(-5) x_(k-1)^2.
+
+The exponent block (-1,2;3,-5) has determinant -1 and uniquely gives
+s=v=x_(k-1) in abelianization. Thus it preserves exactly the same
+Smith quotient and inclusion. With all auxiliary circles mapped to
+identity, choose S=(135), V=S^(-1)(12)(34) in A5. They have orders
+3 and 5, their product has order 2, and they generate A5. Their two
+mixed relators close. This option imposes no additional prime or
+exponent restriction and is not used to derive the decoder cap.
+
+These presentations are realized as ACTUAL finite simplicial complexes.
+Use the graph cylinder Gamma times integer levels, with consistently
+triangulated squares, and place each word at its own positive height.
+For its cyclic rim v_0,...,v_(ell-1), add private vertices z_i and
+triangles {v_i,v_(i+1),z_(i+1)} and {v_i,z_(i+1),z_i}; fill the private
+z polygon by alternating ears. Consecutive rim vertices differ and
+ell>=3. Even repeated rim edges do not identify private vertices or
+collapse/duplicate triangles. Relative to the cylinder each attached
+word disc has relative H_1 zero and one relative H_2 generator whose
+boundary is exactly that signed word. The cylinder retracts to Gamma.
+Hence the integral and modular homology presentations above are those
+of the actual triangle boundary operators. The bottom G_t remains
+at height zero with EVERY original physical edge intact.
+
+The same construction realizes the optional A5 representation by
+spanning-tree transports on actual edges. Unbounded attachment degree
+is harmless for existence and query complexity; it does not imply
+uniformly bounded vertex-check weight. The old fixed-94-edge numerical
+degree/face/distance constants are not asserted for this enlarged mask.
+
+9. Same-object CSS erasure and every claimed exponent regime
+
+Put one p-level qudit on EACH actual edge of this X_t, take vertex
+coboundaries as X checks and signed triangle boundaries as Z checks.
+Their commutation is the actual chain identity d_1 d_2=0. The unit
+eliminations modulo p give H_1(X_t;F_p)=F_p[u], so the code encodes
+one p-level logical qudit.
+
+Both halves of the erased Pauli centralizer must be checked.
+
+A G_t-supported centralizing Z Pauli is an F_p cycle on the mask.
+Every modular graph cycle lifts to an integral graph cycle, for
+example by a fundamental-cycle basis, or by Section 2's explicit
+lift. For k>=2 its ambient class is p^(k-1)H(z)[u]=0 modulo p.
+It is therefore an ACTUAL triangle boundary, hence a Z stabilizer.
+
+A G_t-supported centralizing X Pauli is an ambient cocycle. Its
+evaluation on the actual off-mask circle u is zero by disjoint
+support. That circle generates ambient homology. The field pairing
+therefore makes the cocycle a coboundary, hence an X stabilizer.
+
+Every supported noncentralizing Pauli has zero compression to the
+code, since some stabilizer has a nontrivial commutation phase.
+Every supported centralizing Pauli has scalar compression by the
+two conclusions above. Supported Paulis span the full erased
+operator algebra, giving the scalar-compression/Knill--Laflamme
+criterion for erasure of the WHOLE actual G_t on this same X_t.
+
+At k=1, a unit-gain mask connector maps to [u] in field homology.
+It supports a nontrivial logical Z, so that erasure is uncorrectable.
+The query cap remains 55+10t. No implication from query difficulty
+to field erasure difficulty was used.
+
+For local qudit modulus p^s with s>=1, the same unit eliminations,
+or integral homology and torsion-free H_0, give
+
+       H_1(X_t;Z/(p^s))=Z/(p^min(k,s)).
+
+The mask image is generated by p^(k-1)[u], and a gain-one connector
+realizes this generator. It vanishes iff s<=k-1; otherwise it has
+exact order p and supplies a supported nontrivial logical Z. For
+the X half, integral universal coefficients give
+
+       H^1(X_t;Z/(p^s))=Hom_Z(H_1(X_t;Z),Z/(p^s)),
+
+because H_0 is free. A mask-supported cocycle evaluates to zero
+on the disjoint u circle, hence on all homology, so is a coboundary
+over this ring too. Equivalently a cochain with zero evaluations
+on all graph cycles is a vertex coboundary by tree integration.
+Generalized p^s-level Paulis form an operator basis, with the same
+compression argument. Thus erasure is correctable EXACTLY for
+s<=k-1. No vector-space-rank argument is used over a composite ring.
+The composite code dimension is |H_1|=p^min(k,s), as follows either
+from the finite chain pairing or counting the stabilizer quotient.
+
+One wording in the proposed Section 11 should be read more precisely:
+'its supported Z centralizer is trivial' means its logical quotient
+by supported stabilizers is trivial. The centralizer itself contains
+nonzero stabilizers. With that standard correction, the stated CSS
+threshold and its proof are valid; this is not a change of theorem.
+
+If an additional filling face kills the mask class, that MODIFIED
+ambient-class target is constant zero and has cap zero. Physical H
+on the same bottom mask still has cap 55+10t. The present marked cap
+is for X_t before that additional killing relation. Theory #240
+correctly distinguishes these tasks; none of its extra numerical
+metric or fixed-bottom constants proves a tree decoder or transfers
+unchanged to G_t.
+
+10. Executed evidence and its limits
+
+The supplied checker was executed read-only with Python 3.12, isolated
+mode and bytecode writes disabled. It exited zero on 850 literal static
+words, with maxima 65 at t=1 and 85 at t=3. It enumerated entire residue
+total sets on tested tree-flag exits and detected no physical query
+reuse. See transfer-replay.log. Its test coefficients include units
+and nonunits in moduli 3,9,25,27, roots at all four core vertices,
+chains, stars, mixed roots, and actual vertical errors.
+
+The separate audit_checks.py challenges the claims in four ways:
+
+  * Reruns ordinary and horizontal local certificates, the 105 confirmed
+    bare-triangle states, 10,440 wrong-clean continuation cases, and
+    exhaustive ternary row-cost comparisons.
+  * Checks all 19,560 critical lower-adversary four-query continuations,
+    respecting path capacities and the two real endpoint verticals.
+  * Adds 510 static transfer cases at moduli 3,5,7,9,27, with actually
+    reversed attached-edge orientations, signed physical segments,
+    every sum/repeat flag position, adjacent flags, h=2,r=1, and one-
+    and three-core-flag saturated triangles. For 102 ternary terminals
+    it independently enumerates row coefficient tuples and joins them
+    with the source totals and ACTUAL queried vertical equations,
+    obtaining exactly the returned gain. These joins do not call the
+    decoder's total-cost routine. Maxima in these added cases were
+    63,73,93 for t=1,2,4, respectively, within their caps 65,75,95.
+  * Builds actual scalar simplices with the mixed A5 relator words and
+    enlarged mask, then eliminates the INTEGER triangle columns using
+    only unit pivots and a final gcd. It checks all mask basis images,
+    a primitive off-mask u generator, and modular mask thresholds at
+    s=1 through k+2, including k=1 and s>k. Parameters are (p,k,t)=
+    (3,1,1),(3,2,1),(5,2,2); the last is a root of degree four with a
+    two-edge attached chain, outside the old degree-three helper.
+
+The first audit replay passed the local/lower/transfer checks and its
+first two simplicial checks, then stopped at an inherited assertion
+limiting the old mask constructor to source degree three. That was a
+limitation of the audit helper, not a counterexample. The final script
+constructs the literal mask independently, permitting the claimed
+degree-four example. The initial log is retained separately so that
+the failed initial invocation is not represented as a successful run.
+The final invocations were:
+
+  /opt/homebrew/bin/python3.12 -I -B \
+    ../next-smith-theta-tree-transfer-20261203/check_transfer.py
+      exit 0; output in transfer-replay.log
+  /opt/homebrew/bin/python3.12 -I -B -u audit_checks.py
+      exit 0; output in independent-replay.log
+
+The actual scalar complexes had vertex/edge/triangle counts
+2922/10067/7146 at (3,1,1), 3152/10895/7744 at (3,2,1), and
+4460/15420/10961 at (5,2,2). Their integer H_1 orders were respectively
+3,9,25. All 20,20,23 mask basis classes, respectively, had the exact
+required marked images. The last test includes a source degree four
+and therefore checks the claimed scope beyond the old helper.
+
+These finite checks substantiate the algorithms and realization; they
+are not substitutes for the quantified proofs in Sections 2--9. In
+particular the forest-arrangement quantifier is proved by leaf
+elimination, one-core-endpoint error charging, simple-edge endpoint
+selection, and saturation, not by enumerating shapes. The all-prime
+and all-exponent claims follow from additive identities, unit pivots,
+and integral coefficient control, not from a finite modulus list.
+
+No repository was edited, built, switched or synchronized; no workers,
+network publications, external mutations, worktrees, or downloads were
+created. All new files belong to this persistent audit directory.
+The audit script and logs are retained as reproducible verification
+evidence. There are no disposable build or download artifacts to clean.

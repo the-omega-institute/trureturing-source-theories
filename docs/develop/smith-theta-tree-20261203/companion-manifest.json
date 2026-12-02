@@ -1,0 +1,322 @@
+{
+  "schema": "theta-tree-companions-v1",
+  "status": "local-draft-not-published",
+  "theory_baseline": "fce69ad359d686205f2e856feddbe8c19b608f9f",
+  "planned_repository": "the-omega-institute/trureturing-source-theories",
+  "planned_root": "docs/develop/smith-theta-tree-20261203",
+  "files": [
+    {
+      "path": "archive/next-smith-theta-tree-transfer-20261203/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-20261203/proof.txt",
+      "bytes": 37071,
+      "sha256": "a790e61cdbc1de52a574f13fb4ebe54fa197bb484b5f849daa8483042dec9fba",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-20261203/check_transfer.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-20261203/check_transfer.py",
+      "bytes": 12177,
+      "sha256": "5377b88e3984e42e89a9de4d2dd367363b3b9ea7256557a4c5b7565aa2e2126e",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/check_transfer.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-20261203/worker-result.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-20261203/worker-result.txt",
+      "bytes": 710,
+      "sha256": "ac254c9858edab2d5bf8d005f3b8c8592eb26c8dd91cd4ff70c3bca3931ddf82",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/worker-result.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/proof.txt",
+      "bytes": 34128,
+      "sha256": "a31590913cfd46fd0213b925f4f45ae47d4b13dbf90f6f897233c5bfe9098b1f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/audit_checks.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/audit_checks.py",
+      "bytes": 14198,
+      "sha256": "370e0fdefb9a4e38afa1408c66e48797868ed8bce1e4a0388276eb53244b0379",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/audit_checks.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/worker-result.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/worker-result.txt",
+      "bytes": 591,
+      "sha256": "1d9b69e454a508d602732b7a515e4ff5012945dad31535ebb162d2ea374097a1",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/worker-result.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/independent-replay-initial.log",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/independent-replay-initial.log",
+      "bytes": 2310,
+      "sha256": "efdd967eecd25ae1ff891c49279f446f45cf0784d41370835c202e8f14ad158e",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/independent-replay-initial.log",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/independent-replay.log",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/independent-replay.log",
+      "bytes": 1650,
+      "sha256": "2a31099a003d8b3dead14b81113235cd4fa69a0dd9c3dafcba688a8657473e77",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/independent-replay.log",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/next-smith-theta-tree-transfer-audit-20261203/transfer-replay.log",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/next-smith-theta-tree-transfer-audit-20261203/transfer-replay.log",
+      "bytes": 1037,
+      "sha256": "f4fe96508d36f561482b909e375fb263594b03e8dcb00143f342601f576c4b3f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/transfer-replay.log",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/smith-bare-theta-four-adaptive-20261201/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/smith-bare-theta-four-adaptive-20261201/proof.txt",
+      "bytes": 21495,
+      "sha256": "6c8b96be10297c6f96df6fa3740f8c1bf9e5dbda5c8c57bf0ad7f3ba5b67096f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-bare-theta-four-adaptive-20261201/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/smith-bare-theta-four-adaptive-20261201/replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/smith-bare-theta-four-adaptive-20261201/replay.py",
+      "bytes": 20112,
+      "sha256": "fd539ba372f247a1be92ea4f157b302e1d4e68c2e0627703b3146abfe96dab64",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-bare-theta-four-adaptive-20261201/replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/smith-double-triangle-screen-audit-20261201/audit.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/smith-double-triangle-screen-audit-20261201/audit.txt",
+      "bytes": 14668,
+      "sha256": "8304b2ff819540f8f9bd26bc89afab8b80119047ceeefc1689e11548de720efd",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-double-triangle-screen-audit-20261201/audit.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/smith-css-robust-gluing-transfer-20261201/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/smith-css-robust-gluing-transfer-20261201/proof.txt",
+      "bytes": 20075,
+      "sha256": "8596b8e63d9e75c99446041ecb4845dd0c56ad104b196d1777d17fe2c8620097",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-css-robust-gluing-transfer-20261201/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/theory-smith-gluing-20261201/shared-edge-smith-proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/theory-smith-gluing-20261201/shared-edge-smith-proof.txt",
+      "bytes": 44847,
+      "sha256": "bd0eae8469b154059cd7e0f9796bb7fdda16616a29dbcfd4c30d9993d7d4b3d9",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/theory-smith-gluing-20261201/shared-edge-smith-proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/theory-smith-gluing-20261201/shared-edge-replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/theory-smith-gluing-20261201/shared-edge-replay.py",
+      "bytes": 22095,
+      "sha256": "c20546a3577d9d727bf87b87a645fd5a3a971ddf71965394d272fd3b90242a76",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/theory-smith-gluing-20261201/shared-edge-replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-adaptive-four-errors/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-adaptive-four-errors/proof.txt",
+      "bytes": 21588,
+      "sha256": "eb00951e751fe017408a44df6c3127596abadb36cf9ebe5e7341640254be5d55",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-adaptive-four-errors/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-adaptive-four-errors/symbolic_replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-adaptive-four-errors/symbolic_replay.py",
+      "bytes": 7910,
+      "sha256": "a83b198c40056b61d7ae246c76f48b9db49466d5b5a42fdd8fad7eb19f8a189d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-adaptive-four-errors/symbolic_replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-adaptive-four-errors/verify.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-adaptive-four-errors/verify.py",
+      "bytes": 12076,
+      "sha256": "0a673d45208d21363c17877d1d8e4232e97de2a6eb93f9acc9301fd1c4115383",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-adaptive-four-errors/verify.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-four-short-cycle-decision/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-four-short-cycle-decision/proof.txt",
+      "bytes": 19710,
+      "sha256": "c0998de74dabfea38db7d122e1a21641f96f91962b49d2d66b948b1b601a75f9",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-four-short-cycle-decision/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-four-short-cycle-decision/replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-four-short-cycle-decision/replay.py",
+      "bytes": 21865,
+      "sha256": "a02b3fb39d4fd39b72363b15f437d3d64c3dc722c5ce725f149a6fbe5749b75d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-four-short-cycle-decision/replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-bare-triangle-four-error-exact/proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-bare-triangle-four-error-exact/proof.txt",
+      "bytes": 18596,
+      "sha256": "350c4f16a10639b0dc435a0d1ec845499c708ae4b905d9fb301207e8f248dcb2",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-bare-triangle-four-error-exact/proof.txt",
+      "origin_kind": "research-file",
+      "role": "proof-or-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-bare-triangle-four-error-exact/decode.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-bare-triangle-four-error-exact/decode.py",
+      "bytes": 8800,
+      "sha256": "d0661fd7838f057eb6e03c1e4b0111460658fd48719cc391296428d5ea4f034a",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-bare-triangle-four-error-exact/decode.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-bare-triangle-four-error-exact/local_check.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-bare-triangle-four-error-exact/local_check.py",
+      "bytes": 2763,
+      "sha256": "b54988b4a8d0b933e225e71f3b02389070d0ba3661eea71ee3d327499ff81adf",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-bare-triangle-four-error-exact/local_check.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/mask-vertex-cover-arbitrary-errors/replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/mask-vertex-cover-arbitrary-errors/replay.py",
+      "bytes": 9757,
+      "sha256": "1fc8f0542059d6eea93914cba3f41b0c0689dba40a66893343d1e8d661c8c2e7",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/mask-vertex-cover-arbitrary-errors/replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "archive/masked-integral-css-holonomy-20261123/prime-power-odd-gain-complexity/bounded-degree-uniform-maxcut/robust-optimization-20261125/replay.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/archive/masked-integral-css-holonomy-20261123/prime-power-odd-gain-complexity/bounded-degree-uniform-maxcut/robust-optimization-20261125/replay.py",
+      "bytes": 10585,
+      "sha256": "e23f0682f9c6a2d64ef810abae39af7c1bf6ea584ba7ae9444c99770338799db",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/masked-integral-css-holonomy-20261123/prime-power-odd-gain-complexity/bounded-degree-uniform-maxcut/robust-optimization-20261125/replay.py",
+      "origin_kind": "research-file",
+      "role": "executable-dependency",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "proof.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/proof.txt",
+      "bytes": 37071,
+      "sha256": "a790e61cdbc1de52a574f13fb4ebe54fa197bb484b5f849daa8483042dec9fba",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/proof.txt",
+      "origin_kind": "research-file",
+      "role": "linked-primary-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "audit.txt",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/audit.txt",
+      "bytes": 34128,
+      "sha256": "a31590913cfd46fd0213b925f4f45ae47d4b13dbf90f6f897233c5bfe9098b1f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-audit-20261203/proof.txt",
+      "origin_kind": "research-file",
+      "role": "linked-primary-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "transfer-verification.log",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/transfer-verification.log",
+      "bytes": 1037,
+      "sha256": "f4fe96508d36f561482b909e375fb263594b03e8dcb00143f342601f576c4b3f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-publication-draft-20261203/transfer-verification.log",
+      "origin_kind": "research-file",
+      "role": "linked-primary-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "audit-verification.log",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/audit-verification.log",
+      "bytes": 1650,
+      "sha256": "2a31099a003d8b3dead14b81113235cd4fa69a0dd9c3dafcba688a8657473e77",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-publication-draft-20261203/audit-verification.log",
+      "origin_kind": "research-file",
+      "role": "linked-primary-evidence",
+      "exact_byte_copy": true
+    },
+    {
+      "path": "run_replays.py",
+      "publish_path": "docs/develop/smith-theta-tree-20261203/run_replays.py",
+      "bytes": 1481,
+      "sha256": "d91d85885729eae1d326bdd07970963eba92809ae78b24fa294ef3c44f09f64e",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-publication-draft-20261203/package_companions.py",
+      "origin_kind": "generated-from-this-package-script",
+      "role": "generated-portable-runner",
+      "exact_byte_copy": false
+    }
+  ],
+  "source_integrity": "Every archived source is copied byte for byte; hashes include failed initial evidence.",
+  "absolute_import_remap": {
+    "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/masked-integral-css-holonomy-20261123/prime-power-odd-gain-complexity/bounded-degree-uniform-maxcut/robust-optimization-20261125/replay.py",
+    "archived": "archive/masked-integral-css-holonomy-20261123/prime-power-odd-gain-complexity/bounded-degree-uniform-maxcut/robust-optimization-20261125/replay.py",
+    "reason": "An inherited replay.py hardcodes this host source path. Only the exact import location is redirected by the runner; source bytes and semantics are unchanged."
+  },
+  "replay_commands": [
+    "/opt/homebrew/bin/python3.12 -I -B -u run_replays.py transfer",
+    "/opt/homebrew/bin/python3.12 -I -B -u run_replays.py audit"
+  ],
+  "replay_working_directory": "docs/develop/smith-theta-tree-20261203",
+  "dependency_scope": "Both commands, all non-stdlib executable imports, and their attributed ordinary proof suppliers. No compiler/toolchain, network, or external local file is required by the portable runner.",
+  "evidence_limit": "Finite certificates and test examples support the complete ordinary proofs; not Lean/kernel acceptance or native ingestion."
+}

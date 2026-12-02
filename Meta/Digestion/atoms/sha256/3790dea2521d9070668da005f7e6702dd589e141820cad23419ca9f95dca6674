@@ -1,0 +1,4 @@
+## 11. Exact scalar cap for the five-edge theta with attached trees
+
+This batch extends Theorem 7.1 to every finite rooted forest attached to its five-edge source and includes the scalar case $k=1$. Here $t\ge0$ counts attached **source edges**, $m=5+t$, and the substitution budget is always four; $t$ does not denote the error parameter used earlier in this volume. Section 12 treats erasure on the corresponding enlarged simplicial complex. No earlier manuscript bytes or claims are replaced.
+
