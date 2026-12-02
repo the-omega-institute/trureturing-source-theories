@@ -1,0 +1,4 @@
+## 154. Sources and scope of the sharp bound
+
+The preceding proof uses physical preparation rather than imposing a midpoint. It retains the common decoder quantifier and the same Schur multiplicities as §151. The upper bound holds for every fixed $q$ in the faithful family. The attaining example fixes the $q$ stated in Theorem 153.1. The independent check re-derived the corner matrices, the integer certificate and the physical $8\times8$ example. Higher-copy sharp caps and unrestricted ordinary Petz $C(2)=6$ remain open. The proofs are ordinary mathematical and exact algebraic evidence. Lean formalization remains open.
+

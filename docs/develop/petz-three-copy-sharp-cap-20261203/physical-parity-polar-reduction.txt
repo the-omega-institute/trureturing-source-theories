@@ -1,0 +1,86 @@
+At most four exact recovered supports for any physical three-copy decoder
+
+In the fixed-q faithful experiment of Theory #251, N=3, one arbitrary
+physical decoder can attain both pointwise recovered pair floors at
+at most four distinct supports. The source error is unrestricted.
+The actual strict-source-slack decoder in replay-three-support.py
+attains three for its specified q. This leaves the sharp upper cap
+between three and four.
+
+In the count/Schur reduction and parity symmetrization of the all-N
+audit, also average the rows with their conjugates in the real spin
+basis. The true pair floor is unchanged and exact attainment survives.
+Write x=1−p, z=p, t=xz, Y=y²>0, q_k=binom(3,k)x^(3−k)z^k.
+Use the spin-3/2 weight order (0,2,1,3), grouping the even and odd
+corners, followed by the two spin-1/2 weighted diagonal masses.
+These latter masses are total multiplicity masses, as in review.txt §5.
+
+If there are four or more exact supports, the degree-three trace
+identity Tr X_L=Tr Y_L in each spin holds as a polynomial. The physical
+parity expectation of the decoder then equals (1−2p)^3 everywhere.
+Taking Bernstein coefficients shows that each individual row A_k
+has physical parity (−1)^k. In detail, the four q_k are linearly
+independent and (1−2p)^3=Σ_k q_k (−1)^k, while Tr(J A_k) lies in [−1,1].
+Saturation of that trace in a positive trace-one row forces support
+in the corresponding physical parity sector. The same spin-1/2 trace
+identity fixes its four row masses from the Bernstein expansion of
+2(xz−Y)(x−z). In that block ordinal weights zero and one correspond
+to physical weights one and two. Thus the masses there are 2Y in rows
+k=0,3 and 2(1−Y)/3 in rows k=1,2. This uses the coefficient values
+(−2Y, 2(1−Y)/3, −2(1−Y)/3, 2Y) of the difference between the two masses.
+The complementary spin-3/2 row traces are 1−2Y and (1+2Y)/3 respectively.
+
+Encode the traceless part of a real 2-by-2 symmetric corner H by
+u=(H_00−H_11)/2+i H_01. If the corner is positive with trace m,
+then |u|≤m/2. Let u_k be this number for the sole nonzero spin-3/2
+corner of row k, using each corner's increasing weight order. Set
+R=1/2−Y and S=(1+2Y)/6. Hence |u_0|,|u_3|≤R and |u_1|,|u_2|≤S.
+The center's two traceless coordinates are
+w_E=q_0 u_0+q_2 u_2 and w_O=q_1 u_1+q_3 u_3.
+The target corners from the literal symmetric cube have coordinates
+
+ e=(x³−xz²−2zY)/2+i sqrt(3)xY,
+ o=(x²z+2xY−z³)/2+i sqrt(3)zY.
+
+The off-diagonal block B has entries
+B_00=sqrt(3)x² y, B_01=y³, B_10=2xzy+y³, B_11=sqrt(3)z² y.
+Its positive determinant on a faithful support gives right polar
+rotation U=[[a,−b],[b,a]]/sqrt(a²+b²), with
+a=sqrt(3)(x²+z²), b=2xz. This follows by multiplying U^t B: the
+off-diagonals agree, its determinant is positive and its trace is
+positive. The angle of U acts on the traceless coordinate by
+multiplication with (a+i b)/(a−i b). Therefore exact floor attainment
+forces the following degree-at-most-five complex polynomial to vanish:
+
+ P(p)=(a−i b)(w_E−e)−(a+i b)(w_O−o).
+
+This is exactly the traceless part of the full parity face equality.
+It uses only the physical common polar factor of the actual block.
+The evaluations at p=0,1 are algebraic and impose no physical-state
+condition on the targets there. With a=sqrt(3) and b=0 at the endpoints,
+
+ P(0)=sqrt(3)[u_0−R−i sqrt(3)Y],
+ P(1)=sqrt(3)[−R−u_3+i sqrt(3)Y].
+
+Their real parts are nonpositive. Also P is not identically zero:
+if Re P(0)=0 then the disk constraint forces u_0=R real, where
+Im P(0)=−3Y≠0. If P has five distinct faithful roots it is a constant
+complex multiple of the monic real polynomial at those five roots,
+so P(0) and P(1) are strictly oppositely directed real multiples of
+one another. The two nonpositive real parts must then be zero, and
+Re P is identically zero. The disk constraints force u_0=R,u_3=−R.
+
+Write r_k=Re u_k and i_k=Im u_k. For these endpoint values direct
+expansion at arbitrary p gives, with t=xz,
+
+ Re P/t = sqrt(3)(x²+z²)(1/2+3Y−3x r_1+3z r_2)
+              +2(3x²z i_1+3xz² i_2−sqrt(3)Y).
+
+The right side extends polynomially to both endpoints. If it were
+zero, at p=0 it would force r_1=(1/2+Y)/3=S, and at p=1 it would
+force r_2=−S. The disk constraints then force i_1=i_2=0. Substitution
+reduces the right side to −4 sqrt(3)Y t, nonzero in the interior. This
+contradicts the existence of five distinct faithful supports. All
+restrictions followed from exact attainment and common channels, so
+the cap applies to the original physical decoder. No Lean check is
+asserted here.

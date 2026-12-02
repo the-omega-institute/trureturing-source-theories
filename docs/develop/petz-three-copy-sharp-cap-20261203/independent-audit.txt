@@ -1,0 +1,424 @@
+Independent audit of the sharp three-copy ordinary Petz support cap
+3 December 2026
+
+VERDICT: APPROVE.
+
+The new upper bound and the existing attainable lower bound prove that the
+universal cap is exactly THREE. More precisely, for every fixed 0<q<1,
+one physical decoder, independent of the unknown support, can attain both
+true recovered pointwise pair floors at at most three distinct faithful
+supports in this N=3 experiment. At q=(sqrt(15)/4)^(3/2), the certified
+common decoder attains three, with strict source slack. This is a universal
+upper bound over fixed-q experiments plus existence of one sharp fixed-q
+example. It does not assert that three are attainable for every q.
+
+I found no blocking mathematical error, false displayed formula, missing
+positive-odds chart, multiplicity error, or unphysical restriction on the
+original decoder. This review is ordinary mathematical and exact symbolic/
+integer verification. It is not Lean/kernel verification, official formal
+acceptance, or a literature novelty claim.
+
+1. Inputs, independence and permitted execution
+
+Primary frozen inputs, byte SHA-256:
+
+ ../three-copy-sharp-cap.txt (5,402 bytes)
+ 6718128d4d70496e9a54ce824bed360e646f66ce951759b8b203c5b3ac6423c2
+ ../replay-three-copy-cap.py (5,619 bytes)
+ 2dc06787903dfc069bd5b6716ba351508ab01c66605e09779ae8a524f37a35b9
+ ../three-copy-upper-four.txt (4,597 bytes)
+ 47d8494a36166c04a1f53f2ccbc46468c7c3177de13aa6ea654863781bb0e372
+
+I read the earlier ordinary all-N audit in full:
+ ../../next-petz-all-n-unknown-support-audit-20261203/audit-result.txt
+ (21,679 bytes)
+ aad1f181d6249f725e752383980228d6f7b4ecfa9c934ddf99d3ed1575080d71.
+I also read its odd-N frozen proof, the relevant physical-reference
+calculation in next-petz-physical-floor-and-degree-transfer-audit, the
+full pair-face proof in next-petz-finite-schur-boundary, the parent
+proof.txt/review.txt, and the exact three-support proof, literal table,
+and verifier under publication-draft/draft. The latter remained read-only.
+The older bounds and their statements that the sharp cap was still open
+are historical inputs, superseded for N=3 by the new proof.
+
+Canonical repository reads were exclusively git show at
+90d8466173547e793adedfead10f9ae2b7375399, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. I opened BKMFlagRefinementPetz.lean and
+BKMFlagRefinement.lean. Their partialTracePetz, petzBlocks,
+partialTracePetz_joint, marginal and lift definitions agree with the
+physical block calculation below. No other canonical ref was read.
+No build, checkout/worktree, remote access/write, dependency installation,
+other agent, or edit of an input/publication file was used.
+
+Independence of the main certificate check: independent-cap-check.py
+implements elementary-coordinate polynomials over Z[j], j^2=-3, using
+integer dictionaries, a Leibniz determinant, and a separate integer
+polynomial substitution/shear implementation. It imports neither SymPy
+nor the supplied replay. Its entire F coefficient dictionary was then
+compared with the supplied SymPy construction, with exact equality.
+independent-physical-check.py independently multiplies the literal 8x8
+tensor cube, checks the normalization symbolically, and verifies the
+literal lower-bound table without importing any supplied replay.
+
+2. Physical model and reduction against arbitrary complex decoders
+
+At N=3 put c=q^(2/3), alpha=sqrt(1-c^2), y=alpha/2 and Y=y^2.
+Thus 0<Y<1/4. For the actual support m,
+
+ b=1-2m/3-1/9,    p=(1-cb)/2,    dp/dm=c/3>0.
+
+The exact faithful physical domain is
+
+ 0<m<17/6,
+ (1-c+c/9)/2 < p < (1+c)/2.
+
+The source flag blocks are (I+bX)/4 and the two references have the
+positive blocks (I+alpha Z)/4,(I-alpha Z)/4 in opposite orders. Since
+the retained reference is I/2, ordinary Petz gives
+
+ 2 sqrt(sigma_j) [(I+bX)/2] sqrt(sigma_j)
+   = (I+cbX +/- alpha Z)/4.
+
+Controlled X on the second flag and a fixed Hadamard therefore yield the
+source P_b=diag((1+b)/2,(1-b)/2) and recovered qubits
+
+ H_+(p)=[[1-p,y],[y,p]],    H_-=Z H_+ Z,
+ delta=det H_+=p(1-p)-Y=c^2(1-b^2)/4>0,
+
+with a common independent fair flag. Tracing this flag contracts every
+original decoder error, including correlated outputs, while preserving
+the target pair distance. Reattaching the fair flag and undoing the fixed
+unitaries preserve the constructed distances exactly.
+
+The recovered retained inputs coincide. Their conditional ordered-string
+state given Hamming weight k is uniform and independent of p. Hence any
+original decoder produces, after this reduction,
+
+ W(p)=sum_(k=0)^3 q_k(p) A_k,
+ q_k=binom(3,k)(1-p)^(3-k)p^k,
+
+with arbitrary positive trace-one complex rows A_k independent of p.
+Conversely these rows define a CPTP count/preparation decoder. The source
+uses instead binomial parameter (1-b)/2; it is not identified with p.
+
+Common Schur compression sends the targets to
+Sym^3(H) direct-sum 2 delta H. The factor two in the last block is TOTAL
+multiplicity mass. Restoring I_2/2 on its multiplicity space reverses the
+compression on every target and preserves the norm of Hermitian block
+arrays. This contraction therefore suffices for the converse even for
+arbitrary original output rows. Parity averaging and rowwise conjugate
+averaging preserve feasible positive trace-one rows simultaneously at
+all supports. The targets are real, and parity exchanges the signs, so
+these operations cannot increase the maximum sign error. Exact floor
+attainment survives: the pair triangle inequality still gives the same
+lower floor. No transposition channel on arbitrary quantum inputs is
+being assumed; conjugate rows are simply another preparation channel.
+
+All errors are the FULL trace norm. The true recovered pair floor is
+||T_+-T_-||_1/2, with T_+=H_+^tensor3 and T_-=H_-^tensor3.
+
+3. Pair face, physical parity support and forced masses
+
+For a parity-invariant center, write in each spin block
+
+ T=[[E,B],[B^t,O]],   W=diag(W_E,W_O),
+ X=W_E-E,           Zeta=W_O-O.
+
+The two dual norm defects against sign(T-T') are nonnegative and have
+zero sum at simultaneous floor attainment. Each residual's positive and
+negative parts must thus occupy the appropriate sign subspaces. When
+B=UG is square invertible, this forces X=U Zeta U^t, as well as
+-G<=Zeta<=G and global trace normalization. In particular Tr X=Tr Zeta
+in EACH spin block. These trace equations have degree at most three.
+Four distinct exact supports force them to hold identically. This step
+uses four roots for degree three, not a continuation of polar factors
+or positivity of the target outside the faithful domain.
+
+I directly multiplied the literal cube in an orthonormal basis consisting
+of the four Dicke vectors and two spin-1/2 pairs. Its blocks are exactly
+
+ E=[[x^3,sqrt(3)xY],[sqrt(3)xY,xz^2+2zY]],
+ O=[[x^2z+2xY,sqrt(3)zY],[sqrt(3)zY,z^3]],
+ B=[[sqrt(3)x^2y,y^3],[2xzy+y^3,sqrt(3)z^2y]],
+
+and delta H twice, where x=1-p,z=p. In the order
+(e0,e2,e1,e3,f1,g1,f2,g2), physical parity is
+
+ diag(+1,+1,-1,-1,-1,+1,-1,+1).
+
+In particular physical parity on spin 1/2 is the NEGATIVE of its ordinal
+parity. Keeping this sign, the target total physical parity expectation is
+
+ (Tr E-Tr O)-2 delta(x-z)=(x-z)^3.
+
+The identical trace equations give this same polynomial for W. Uniqueness
+of the degree-three Bernstein coefficients then forces
+Tr(J A_k)=(-1)^k. A positive trace-one row with parity expectation +1 or
+-1 has zero mass in the other parity sector; positivity also removes all
+cross terms to that sector. Thus the physical parity support assertion
+in the new proof follows against arbitrary original rows.
+
+In spin 1/2, use the local diagonal-mass difference (ordinal 0 minus 1).
+Its target is 2(xz-Y)(x-z), whose four Bernstein coefficients are
+
+ -2Y,  2(1-Y)/3,  -2(1-Y)/3,  2Y.
+
+Because even k occupies ordinal 1 and odd k occupies ordinal 0, the
+positive total spin-1/2 masses are respectively
+
+ 2Y,  2(1-Y)/3,  2(1-Y)/3,  2Y.
+
+Consequently the spin-3/2 trace masses are 1-2Y in the endpoint rows
+and (1+2Y)/3 in the middle rows, exactly as claimed.
+
+For a real symmetric positive 2x2 corner of trace m encode its traceless
+part by u=(H00-H11)/2+i H01. Positivity is |u|<=m/2. With the increasing
+weight order within each corner this gives
+
+ |u0|,|u3|<=1/2-Y,    |u1|,|u2|<=(1+2Y)/6.
+
+The algebraic Y=0 baseline is (1/2,1/6,-1/6,-1/2); it reproduces the
+unperturbed target coordinates identically. Thus for
+v_k=(u_k-u_k^0)/Y, the two necessary middle-row bounds have precisely
+these signs and constants:
+
+ Re v1<=1/3,    Re v2>=-1/3.
+
+No assumption about source error, a midpoint center, or a decoder with
+only computational-weight-diagonal outputs was introduced here.
+
+4. Polar rotation, polynomial normalization and Cramer inequalities
+
+The literal B has
+
+ det B=Y(xz-Y)(3xz+Y)>0.
+
+Its right polar rotation is
+U=[[a,-b],[b,a]]/sqrt(a^2+b^2),
+ a=sqrt(3)(x^2+z^2), b=2xz.
+
+Indeed U^t B is symmetric, has positive determinant, and has trace
+ y sqrt(a^2+b^2)>0, so it is positive definite. This proves the needed
+invertibility directly for N=3; no general all-N total-positivity lemma
+is needed beyond the audited reductions. Rotation sends a traceless
+coordinate to (a+ib)/(a-ib) times itself. Thus the necessary coordinate
+face equation is exactly
+
+ P=(a-ib)(w_E-e)-(a+ib)(w_O-o)=0,
+ w_E=q0 u0+q2 u2, w_O=q1 u1+q3 u3,
+ e=(x^3-xz^2-2zY)/2+i sqrt(3)xY,
+ o=(x^2z+2xY-z^3)/2+i sqrt(3)zY.
+
+I checked these coordinates and the rotation symbolically from the
+literal tensor, including the sign of both imaginary target terms.
+As ancillary falsification checks on the earlier upper-four proof, its
+endpoint evaluations P(0),P(1), its displayed Re P/(xz) identity, and
+its final -4 sqrt(3)Y xz expression also agree with direct expansion.
+Its five-root argument is sound, but the sharp proof only needs its
+reduction through P.
+
+Set t=z/x>0 and j=i sqrt(3). Subtract the baseline, and divide P by
+Y sqrt(3)x^5, which is nonzero at every faithful support. The equation is
+
+ h_-(v0+3t^2 v2)-h_+(3t v1+t^3 v3)
+   =h_- E_t-h_+ O_t,
+ h_-=1+t^2-(2j/3)t, h_+=1+t^2+(2j/3)t,
+ E_t=(-t+j)(1+t)^2, O_t=(1+jt)(1+t)^2.
+
+In particular the exponent x^5, the middle binomial factors three, and
+the factors (1+t)^2 all check. Four distinct faithful p give four
+distinct positive odds. Vanishing at them is equivalent to vanishing
+of the remainder modulo their monic quartic Q. The stated C columns
+and right-hand side are exactly that remainder system, over C.
+
+Write D=det C. With the stated replaced-column D1,D2, the real
+polynomial expressions N1,N2 satisfy, whenever D is nonzero,
+
+ N1/|D|^2=Re v1-1/3,
+ N2/|D|^2=Re v2+1/3.
+
+Thus F=e1 N1-e3 N2 must be nonpositive for any physical solution because
+e1,e3>0. The unconditional polynomial certificate F>0 also proves
+D!=0: if D=0 then both real products defining N1,N2 vanish and F=0.
+There is no circular use of Cramer's rule at a possibly singular C.
+
+Exact Gaussian elimination at original distinct nodes, independently
+of the remainder system, matched all four complex Cramer values for
+(1,2,3,4), (1/5,1/2,2,7), and (97/103,99/101,101/99,103/97). These
+finite tests check signs and normalization; the all-odds certificate
+below supplies the universal assertion.
+
+5. Independent integer certificate and complete orthant coverage
+
+The supplied replay completed successfully. I separately built 3C and
+3 times its right-hand side over Z[j], j^2=-3, and used permutation
+expansion for determinants. If d=det(3C)=81D and d_r=81D_r, then
+
+ Re[(3d1-d) conjugate(d)]=19683 N1,
+ Re[(3d2+d) conjugate(d)]=19683 N2.
+
+Every coefficient of the resulting e1/e3 weighted expression is
+exactly divisible by 19683. After division I obtained 93 nonzero terms
+in elementary coordinates and 1,122 nonzero terms in the four odds.
+The latter dictionary agrees ENTRY BY ENTRY with the supplied SymPy
+weighted_cramer_polynomial output. Its canonical serialized digest
+(JSON sorted coefficient pairs, compact separators) is
+
+ f614ea5358a8b4196900d08b11fd8229beee6a8135ca45e7d2285d5795b76802.
+
+The raw root polynomial has coefficients from -22784 to 18016. Thus
+its positivity is not being inferred from raw coefficient signs.
+Every per-variable degree is at most five. I verified permutation
+invariance under all 24 permutations, and the coefficient reversal
+k_i -> 5-k_i, which is precisely
+
+ F(1/t1,...,1/t4)=F(t1,...,t4)/(t1 t2 t3 t4)^5.
+
+For t_i>=1 use t_i=1+a_i, and for t_i<=1 use t_i=1/(1+a_i), a_i>=0.
+Clear (1+a_i)^5 for each reciprocal index; all such denominators are
+strictly positive. The supplied chart algorithm is this binomial
+expansion exactly. It does not discard negative terms or sample odds.
+
+The supplied three representative ordered charts have the correct
+combinatorial coverage. After global inversion there are at most two
+odds below one. In the two/two case, order deviations within each pair.
+There are six interleavings. Global inversion exchanges the two groups
+while keeping EACH numerical deviation a_i unchanged; permutation
+returns reciprocal indices to 0,1. Pair exchange pairs the six orders
+into the three represented by (0,1,2,3), (0,2,1,3), (0,2,3,1).
+Ties allow a compatible ordering; a_i=0 is included. Successive prefix
+sums of four nonnegative gaps parametrize each entire closed ordered
+chamber. No chamber or positive boundary t_i=1 is omitted.
+
+For an additional check without relying on that reduction of cases,
+my integer program checks ALL 16 reciprocal subsets. For each of the
+six two-element subsets it checks ALL six interleavings, using a
+separate descending shear substitution for the cumulative gaps.
+Every resulting polynomial has strictly positive nonzero coefficients,
+minimum nonzero coefficient 54, and constant 458752. Counts are:
+
+  no reciprocal indices, or all four:          1295 positive terms;
+  any one reciprocal index, or any three:     1287 positive terms;
+  two/two, both groups consecutive:           4975 positive terms;
+  two/two, each other interleaving:           4957 positive terms.
+
+For every nonnegative deviation/gap tuple the chart polynomial is at
+least 458752. Dividing back by positive denominators proves strict
+F>0 on the ENTIRE positive orthant. Distinctness of nodes is needed
+only for the earlier roots-to-remainder equivalence, not for this
+positivity result. This finishes the contradiction with the two row
+inequalities. Any larger exact support set contains a four-element
+subset, so the upper bound is at most three without an additional
+finiteness assumption.
+
+6. Fixed-q attainment and true physical errors
+
+I read the construction in ../replay-three-support.py, successfully ran
+it, read and ran the separate literal 8x8 verifier, and independently
+checked that same literal table with independent-physical-check.py.
+The lower-bound input identities are:
+
+ replay-three-support.py:
+ 00edcb7c3816c67c383178762f9bb96305b321421033ec118f5057ec71866024
+ publication-draft/draft/.../three-support-proof.txt:
+ aa9e735edb4ef32b5aff84c112230efd37682f321071a142463d9c9b54cf725e
+ publication-draft/draft/.../three-support-certificate.json:
+ 35233fd07eb529da7a78fde82084c09f46e35d70ba99aba56836b1fde6cb7787
+ publication-draft/draft/.../verify-certificate.py:
+ b0191c12001e9371432853348433284edf43499c5fdf3dd266e94e4e81090f84.
+
+Take y=1/8, c=sqrt(15)/4, q=c^(3/2), and
+
+ p=(97/200,1/2,103/200),
+ m=(4/3-9/(50sqrt(15)),4/3,4/3+9/(50sqrt(15))).
+
+All three supports have m>0, |b|<1 and lie in the exact physical domain.
+The determinants delta are 4683/20000,15/64,4683/20000, strictly positive.
+The same four rational rows, with denominator 199819838145800000, are
+used at all supports. In their six-mass convention the four Dicke
+projections have rank one and R1,R2 rank two, with masses multiplying
+Rj/2. Every mass is >1/200 and each row sums to one. Consequently each
+literal row is >I_8/400 and is a physical positive trace-one state.
+
+My literal orthonormal-basis computation gives the target as the E,B,O
+block displayed above plus delta H twice, with no cross couplings.
+For the averaged literal row table, set Zeta=W_O-O and let s be the
+common weighted spin-1/2 diagonal shift. At every one of the three
+supports, exact arithmetic verifies
+
+ W_E-E=U Zeta U^t,    G=U^t B>0,
+ G+Zeta>0,           G-Zeta>0,
+ |s|<2 delta y.
+
+The last shifts, in order, are exactly
+
+ 8490974433/400000000000, 2121/100000,
+ 8488264767/400000000000.
+
+All 2x2 positivity tests used strict leading-minor and determinant
+inequalities, with rational enclosures 769<sqrt(592249)<770 for any
+radicals, not floating eigensolver tolerances. After the polar rotation
+and sum/difference transform the highest-spin residual has blocks
+G-Zeta and -G-Zeta; each spectator residual has eigenvalues
+ delta y-s/2 and -delta y-s/2.
+Thus the full eight-dimensional norm of either sign residual is
+2 Tr G+4 delta y, exactly the half norm of the literal target pair
+difference. The three true floors are
+
+ d3(97/200)=d3(103/200)=(4683+13sqrt(592249))/40000,
+ d3(1/2)=47/128.
+
+For source slack I independently obtained the four full-norm row
+errors against the actual uniform weight-k source rows:
+
+ 115277457/1000900000,
+ 4040592333203499/99909919072900000,
+ 201783907597/4991004050000,
+ 5743/50000.
+
+Their maximum is 115277457/1000900000<3/25. Averaging with the ACTUAL
+source count law of parameter (1-b)/2 bounds source error uniformly by
+this maximum. All three floors exceed 367/1000, hence source slack is
+strict, with margin >247/1000. Flag restoration transfers these exact
+statements back to the original physical experiment. The rows are not
+midpoint preparations, consistent with the earlier midpoint cap one.
+
+7. Exact accepted scope, execution results and retained evidence
+
+Accepted: universal support-cardinality cap three for N=3 in this
+faithful ordinary flag experiment; arbitrary support-independent
+physical decoders; simultaneous attainment of both actual recovered
+pointwise floors; source error unrestricted for the upper bound;
+attainment at the specified fixed q, even with strict source slack.
+
+Not established: attainment of three for every q, classification of
+all fixed q or all triples, nonfaithful/boundary or q=0,1 extensions,
+a sharp higher-copy cap, an optimal quantitative excess constant,
+unrestricted ordinary Petz C(2)=6, or new formal acceptance/novelty.
+The all-N audit is used for its actual physical experiment, fixed
+reduction and general pair-face logic. Its unrelated quantitative
+all-N constants are not prerequisites or new claims of this review.
+
+All executed mathematical checks exited 0:
+
+ python3 -B ../replay-three-copy-cap.py
+   -> supplied-cap-replay.log
+ python3 -B independent-cap-check.py
+   -> independent-cap-check.log
+ independent full-polynomial comparison and original-node Gaussian check
+   -> independent-polynomial-comparison.log
+ python3 -B independent-physical-check.py
+   -> independent-physical-check.log
+ python3 -B ../replay-three-support.py
+   -> supplied-lower-replay.log
+ python3 -B ../publication-draft/draft/docs/develop/
+   next-petz-two-support-rigidity-20261203/verify-certificate.py
+   -> literal-lower-replay.log
+
+The two independent Python sources and these short logs are retained in
+the assigned audit directory as reproducible review evidence, together
+with review.txt. No worktree or temporary download/test copy was created,
+no input/publication file was changed, and no audit process remains
+running. There is no worktree or disposable temporary material to remove.
+The required runner envelope and sentinel are published separately in
+its specified attempt directory, by temporary-file atomic rename.
