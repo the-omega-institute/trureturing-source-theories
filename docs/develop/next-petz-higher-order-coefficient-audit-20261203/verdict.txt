@@ -1,0 +1,41 @@
+ACCEPT, with the exact strict-reference hypothesis on F_(n-1).
+
+Input SHA256 verified:
+a80020ce6c90d5193da7193600b8572c1f0452158eb87e49b23924affbfd7ac0
+
+The coefficient 2^(1-4n)/d is correct for full trace norm. The
+independent proof covers arbitrary h-dependent quantum channels,
+base saturation, probability-preserving compactness, all counts,
+Chebyshev alternation, and finite-cell signed corrections that keep
+positivity, every row trace, source slack and the actual trace branch.
+
+ADDITIONAL EXPLICIT SHARP EXAMPLE:
+
+ q=2/3, m=13/20, n=2, d=sqrt(65)/9,
+ Delta(h)=C_2 h^4+o(h^4), 0<C_2<infinity,
+ C_2=(1/(128d)) min_(A in F_1) sum_l b_2(A)_l^2/p_m(l).
+
+An explicit first-jet reference has source slack >29/58320,
+base trace exactly p_m, and strictly positive E,O cells. A new
+all-count necessary condition for r signed jets is
+
+ t((m+a)/m)^r<=(1+d+t)/2.
+
+It rules out every second-jet channel at these parameters. Proof.txt
+also supplies an explicit finite positive coefficient bound. The
+minimum is attained; its closed-form numerical value is not claimed.
+
+The actual faithful, flag-swapped ordinary Petz states have the
+uniform two-way full-spin comparison error O(1/N). Thus the same
+positive quartic coefficient transfers when h_N->0 and
+N h_N^4->infinity. The per-copy entropy loss is 2a/N and the
+tensorized N-copy loss is 2a.
+
+The strict-reference hypothesis is not removed for other faces or
+parameters. A zero coefficient by itself gives only o(h^(2n)).
+
+All arguments and exact inequalities are in proof.txt. No build,
+formal/kernel acceptance, worktree, extra seat, remote action or
+external write was used. Only proof.txt and verdict.txt were saved
+in the assigned directory; no task-created temporary artifacts need
+cleanup. Neighboring sources and existing harness logs are untouched.

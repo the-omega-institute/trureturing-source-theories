@@ -1,0 +1,15 @@
+**lemma 129.1 (Whole-output-tail witness).** Let an arbitrary, possibly coherent preparation have both recovered errors at most $d+\delta$ at a support $m+x$. Write $W_l=\sum_kp_{\mu+x}(k)A_{k,l}$, $w_l=\operatorname{Tr}W_l$, $z_l=\operatorname{Tr}(\Pi_E-\Pi_O)W_l$ and $p_l=p_{m+x}(l)$. For every output set $S$ and every finite output set $J$,
+
+$$
+\begin{aligned}
+\sum_{l\in S}w_l&\le(1+d)\sum_{l\in S}p_l+\delta,\\
+\delta&\ge\sum_{l\in J}
+\left[\sqrt{d^2p_l^2+(z_l-tp_l)^2}-dp_l\right].
+\end{aligned}
+\tag{129.1}
+$$
+
+Proof. Put $X=|E\rangle\langle O|+|O\rangle\langle E|$ and $Z=\Pi_E-\Pi_O$, zero on $F$. Use $X$ on the plus target minus output and on output minus the minus target, then average: the unknown $X$ expectations cancel and give $dp_l$. On $S$ use instead the trace lower bound $w_l-p_l$. Summing and using normalization gives the first inequality. Approximation by finite sets justifies arbitrary $S$.
+
+The contractions $(X+sZ)/\sqrt{1+s^2}$ for the plus difference and $(X-sZ)/\sqrt{1+s^2}$ for the oppositely oriented minus difference give $[dp_l+s(tp_l-z_l)]/\sqrt{1+s^2}$ after averaging. Optimize $s$ separately on $J$ and use $X$ elsewhere. This gives the second inequality without diagonalizing the unknown outputs.
+

@@ -1,0 +1,69 @@
+**theorem 131.1 (Attained kth coefficient).** Fix $q\in(q_{\rm all},1)$, $m>0$ and an integer $k\ge1$. Suppose there exists $A_{\rm ref}\in\mathcal F_{k-1}$ with $S(A_{\rm ref})<d$, a uniform relative trace margin (130.3), and $a_{{\rm ref},E}(i,l)>0$, $a_{{\rm ref},O}(i,l)>0$ for every $i,l\ge0$. Then
+
+$$
+\Delta(h)=C_k(q,m)h^{2k}+o(h^{2k}),\qquad
+C_k(q,m)=\frac{2^{1-4k}}d
+\min_{A\in\mathcal F_{k-1}}\sum_{l\ge0}\frac{b_k(A)_l^2}{\pi_l}.
+\tag{131.1}
+$$
+
+The minimum is finite and attained, and $C_k>0$ exactly when $\mathcal F_k$ is empty. A family of actual positive CPTP preparations, one channel for the whole interval at each $h$, attains this asymptotic coefficient. The reference must lie on the stated jet face. The minimizing base array itself may saturate trace bounds or the source inequality. If $C_k=0$, the conclusion is $o(h^{2k})$; a next even power requires further information.
+
+Proof. The tail estimate (129.4) at exact base equality makes $\mathcal F$ compact in the coordinate topology with no lost row mass. The source error passes by trace-norm convergence. Each fixed derivative passes by domination by the summable absolute Poisson derivative weights, so $\mathcal F_{k-1}$ is compact. The objective is lower semicontinuous as an increasing limit of its finite partial sums. It is finite by (130.1) applied to the kth score and the target score in (130.2). Hence it attains its minimum. A zero minimum is equivalent to an array in $\mathcal F_k$.
+
+The reference and Lemma 130.1 first give $\Delta(h)=O(h^{2k})$. Choose arbitrary near-optimal quantum channels on a liminf sequence $h_i\downarrow0$, with errors differing from $\Delta(h_i)$ by $o(h_i^{2k})$. The compactness and saturation proof of §129 gives a base-optimal limit, symmetrizable without changing its signed data.
+
+For each fixed output count, (129.1) bounds its signed residual by $O(h_i^k)$ uniformly in $x=h_i s$, $0\le s\le1$. Taylor-expand through $k$; remainders are uniformly $O(h_i^{k+1})$, since input coefficients have modulus at most one and Poisson derivative norms are locally summable. Fixed Vandermonde inversion bounds every scaled Taylor coefficient $h_i^{j-k}b_j(A_i)_l$. For $j<k$ the unscaled coefficient tends to zero. Domination passes this to the limit, so the same limiting array $A$ lies in $\mathcal F_{k-1}$ at every count.
+
+On a fixed finite output set $J$, a further subsequence gives a vector polynomial $R_J(s)$ for the residual divided by $h_i^k$, with leading coefficient $b_k(A)|_J$. Expanding the second inequality in (129.1) on this fixed set yields
+
+$$
+\liminf_i\frac{\Delta(h_i)}{h_i^{2k}}
+\ge\frac1{2d}\sup_{s\in[0,1]}\|R_J(s)\|_{\pi,J}^2.
+\tag{131.2}
+$$
+
+The monic polynomial of degree $k$ of smallest uniform norm on $[0,1]$ is
+
+$$
+L_k(s)=2^{1-2k}T_k(2s-1),\qquad \sup|L_k|=2^{1-2k}.
+$$
+
+At its $k+1$ alternating extrema a strictly smaller monic competitor would give at least $k$ sign changes in their degree-at-most-$(k-1)$ difference. This proves scalar minimality. Project a Hilbert-valued polynomial onto its leading vector to obtain the same bound multiplied by that vector's norm. Thus (131.2) is at least $2^{1-4k}\|b_k(A)|_J\|_\pi^2/d$. Increase $J$ to all counts for the same limiting $A$. This proves the lower coefficient for all decoders, including coherent and $h$-dependent ones.
+
+For the upper coefficient, mix a minimizing $A$ with fixed $0<\epsilon<1$ of $A_{\rm ref}$. The mixture $A_\epsilon$ stays on $\mathcal F_{k-1}$ and has both strict margins and positive $E,O$ cells. Put $v_*=b_k(A_\epsilon)$ and write $L_k(s)=s^k+\sum_{j<k}c_js^j$. Fix $J=\{0,\ldots,L\}$. Choose real functions $f_j$ supported on input counts $0,\ldots,k-1$ solving
+
+$$
+\sum_i\frac{p_\mu^{(r)}(i)}{r!}f_j(i)=\mathbf1_{r=j},
+\qquad 0\le r,j<k.
+\tag{131.3}
+$$
+
+This finite matrix is invertible: $p_\mu^{(r)}(i)/(r!\rho_i)$ is a degree-$r$ polynomial in $i$ with leading coefficient $1/(r!\mu^r)$, evaluated at $k$ distinct integers. Change only the signed array by
+
+$$
+\delta H(i,l)=\mathbf1_J(l)(v_*)_l
+\sum_{j<k}h^{k-j}c_jf_j(i).
+\tag{131.4}
+$$
+
+Add half this amount to $a_E$ and subtract half from $a_O$. Only finitely many positive cells change, so positivity holds for sufficiently small $h$; no uniform lower bound on all cells is needed. The trace array is unchanged cell by cell, hence every row remains trace one. The source error changes by $O(h)$ and its strict margin persists uniformly over the interval.
+
+Using (131.3), the Hilbert Taylor expansions give uniformly in $s\in[0,1]$
+
+$$
+\frac{z_h(hs)-tp_{m+hs}}{h^k}
+=v_*\mathbf1_J L_k(s)+v_*\mathbf1_{J^c}s^k+O_\pi(h).
+\tag{131.5}
+$$
+
+Each unused perturbation term has normalized order at least $h$, since its first $k$ Taylor coefficients are prescribed by (131.3). The trace kernel is fixed. Apply the full-tail argument of §130 with cutoff $\pi_l\ge h^{4k+4}$: the square-root branch holds on all retained blocks; the entire omitted target and recovered mass is $o(h^{2k})$. There use $\sqrt{d^2p^2+r^2}\le dp+r^2/(2dp)$ and $p_{m+x}\ge e^{-h}\pi$. Formula (131.5) gives
+
+$$
+\limsup_{h\downarrow0}\frac{\Delta(h)}{h^{2k}}
+\le\frac1{2d}\left[2^{2-4k}\|v_*\mathbf1_J\|_\pi^2+
+\|v_*\mathbf1_{J^c}\|_\pi^2\right].
+$$
+
+First let $L\to\infty$, then $\epsilon\to0$. The affine coefficient $b_k(A_\epsilon)$ converges strongly to $b_k(A)$. For each tolerance fix these choices before taking $h$ small; a diagonal choice gives an attaining family of genuine channels. This proves (131.1), with no restriction of the minimization to thinning mixtures.
+

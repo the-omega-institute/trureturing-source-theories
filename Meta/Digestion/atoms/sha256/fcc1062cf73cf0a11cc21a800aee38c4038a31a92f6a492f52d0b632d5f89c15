@@ -1,0 +1,22 @@
+## 130. Weighted Poisson control and strict-margin sufficiency
+
+Define $\|b\|_\pi^2=\sum_l b_l^2/\pi_l$. For a base-feasible diagonal array, weighted Cauchy–Schwarz and the upper trace cap give
+
+$$
+\left\|\left(\sum_k\rho_k H(k,l)f(k)\right)_l\right\|_\pi^2
+\le(1+d)\sum_k\rho_k|f(k)|^2.
+\tag{130.1}
+$$
+
+Indeed the squared numerator at $l$ is at most $w_l(0)\sum_k\rho_k g(k,l)|f(k)|^2$; divide by $\pi_l$ and sum normalized rows. The same estimate holds with $g$ in place of $H$.
+
+For $R_x(k)=p_{\mu+x}(k)/\rho_k$, direct summation gives $\langle R_x,R_y\rangle_\rho=e^{xy/\mu}$. Its normalized Taylor coefficients are orthogonal, with squared norms $1/(j!\mu^j)$, and
+
+$$
+\left\|R_x-\sum_{j=0}^r\frac{x^j}{j!}R_0^{(j)}\right\|_\rho^2
+=\sum_{j>r}\frac{x^{2j}}{j!\mu^j}.
+\tag{130.2}
+$$
+
+Differentiate the explicit kernel and compute the remainder norm; exponential Poisson moments justify differentiation on an open neighborhood of zero. The target mean $m$ has the same identities.
+

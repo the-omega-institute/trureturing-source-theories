@@ -1,0 +1,27 @@
+ACCEPT the continuum proof with its exact hypotheses. The Chebyshev
+equality construction, all-input positive CPTP rows, Poisson chi-square
+identity, h^(2n+2) upper bound, all-channel tightness at x=0, and
+signed-jet sufficiency WITH the stated trace and source margins check.
+The actual two physical references are interchanged flag blocks; the
+full spin record and additive O(1/N) comparison remain essential.
+
+The sharp exponent gap is NOT closed. An explicit CPTP example at
+q=4/5,m=20 matches signed jets through order one, attains base error d,
+and has strict source slack, but has continuum excess at least
+exp(-20)(1+d-t)h/2 for small h. Its trace branch causes this linear
+excess despite a square-root-only O(h^4) estimate. An o(h) output
+repair cannot remove it. This refutes a margin-free transfer of an
+arbitrary equality-case channel, not an existential optimal-rate claim.
+
+Separately, the all-channel finite-jet obstruction is proved directly.
+At the same parameters ell=47,n=200 suffice for Delta(h)>=c h^400;
+the Chebyshev construction gives Delta(h)<=C h^10. These bounds do
+not determine the optimal exponent. No external Petz conjecture or
+formal verification is claimed.
+
+Full derivations and explicit channel rows are in proof.txt, Sections
+1--8. Source reads were pinned to a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388
+with GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0. No Lean, builds,
+checkout mutations, additional workers, Oracle, or external writes.
+Only proof.txt and this verdict were authored in the assigned cwd.
+No task-created temporary artifacts or worktrees require cleanup.

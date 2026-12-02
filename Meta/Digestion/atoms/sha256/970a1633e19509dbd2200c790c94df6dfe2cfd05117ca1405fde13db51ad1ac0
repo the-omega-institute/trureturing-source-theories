@@ -1,0 +1,12 @@
+## 131. Exact uniform continuum coefficients on strict feasible faces
+
+Let $\mathcal F$ be precisely the diagonal positive row-normalized arrays satisfying (129.2), including (128.2). Define
+
+$$
+b_j(A)_l=\frac1{j!}\left[\sum_k p_\mu^{(j)}(k)H(k,l)-t p_m^{(j)}(l)\right],
+\qquad
+\mathcal F_r=\{A\in\mathcal F:b_j(A)=0\text{ for }0\le j\le r\}.
+$$
+
+Thus $b_0=0$ already holds in $\mathcal F$. The infimum defining $\Delta$ still ranges over all quantum decoders; the arrays here describe the saturated base problem.
+

@@ -1,0 +1,16 @@
+## 127. Scope and fixed-parameter conventions
+
+The question here is recovery by one decoder when the positive support parameter is unknown in a whole interval. The source and both recovered labels must be served by the same channel, including at every rare input and output count. All distances use the **full** trace norm. The constants and small-window thresholds below may depend on the fixed parameters and indicated integer order.
+
+The primary continuum, small-base and coefficient arguments are the supplied theory notes; the corresponding independent audit records are linked in §139. The large-count audit independently proves the two physical even-order examples and contributes the single separation example in §137. This draft assembles those completed proofs. No new independent reviewer, Pro call, formal verification or official acceptance is represented by this editorial step.
+
+For the results requiring $q>q_{\rm all}$, $q_{\rm all}$ is the unique root in $(0,1)$ of
+
+$$
+q^2+3-\frac4{1+q}=\sqrt{1-q^4}.
+$$
+
+Its left side increases strictly and its right side decreases strictly. In the notation below, $q>q_{\rm all}$ is exactly the strict inequality $f_q(u)<d$. Endpoint equality is excluded from statements using this strict source margin. Necessary jet and tail inequalities explicitly stated for $0<q<1$ do not require this additional restriction.
+
+Every small-$h$ assertion is first made at fixed $q,m$ and fixed order. The subsequent $m\to\infty$ comparison in §133 concerns these fixed-base power indices. It is not a joint uniform theorem for moving $q,m,h$.
+

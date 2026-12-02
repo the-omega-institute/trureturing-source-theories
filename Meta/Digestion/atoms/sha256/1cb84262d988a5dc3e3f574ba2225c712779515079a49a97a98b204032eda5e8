@@ -1,0 +1,45 @@
+**proposition 129.2 (Exact base reduction and necessary jets).** At exact base error at most $d$ for all three labels, a preparation can be symmetrized into diagonal $E,O$ arrays satisfying
+
+$$
+z_l(0)=t\pi_l,\quad
+t\pi_l\le w_l(0)\le(1+d)\pi_l,\quad S(A)\le d.
+\tag{129.2}
+$$
+
+Conversely these constraints and positive normalized rows give all three base errors at most $d$. For every fixed $0<q<1$, $m>0$ and integer $r\ge0$, if
+
+$$
+\liminf_{h\downarrow0}\frac{\Delta(h)}{h^{2r}}=0,
+$$
+
+there exists such a base preparation with
+
+$$
+z_l^{(j)}(0)=t p_m^{(j)}(l)
+\quad\text{for every }l\ge0,\quad 0\le j\le r.
+\tag{129.3}
+$$
+
+Consequently infeasibility of (129.2)–(129.3) implies $\Delta(h)\ge c h^{2r}$ for all sufficiently small $h$, with $c>0$.
+
+Proof. At base equality the averaged $X$ witnesses sum to $d$, so every nonnegative blockwise norm/witness gap is zero. If a Hermitian $D$ satisfies $\|D\|_1=\operatorname{Tr}XD$, its positive eigenvectors lie in the $+1$ eigenspace of $X$ and its negative eigenvectors in the $-1$ eigenspace: this follows termwise from its spectral trace. Apply this to $\pi_l\Pi_{Q_+}-W_l$ and $W_l-\pi_l\Pi_{Q_-}$. Neither has an $F$ component. Hence $W_l$ has none, and positivity with $p_\mu(k)>0$ forces every $A_{k,l}$ to have none. Average under $U=\Pi_E+\Pi_F-\Pi_O$. This fixes $P$, interchanges $Q_+,Q_-$, preserves $H$ and its jets, and makes all rows diagonal. Formula (128.1) gives $z=t\pi$ and $|w-\pi|\le d\pi$; positivity strengthens the lower endpoint to $t\pi$. Conversely (128.1) and (128.2) prove the stated errors.
+
+For necessity choose near-minimizers on $h_i\downarrow0$ with excess $\delta_i=o(h_i^{2r})$. Coordinate compactness of the bounded positive blocks gives a subsequential limit. The first inequality of (129.1) at $x=0$ implies, for each fixed input $k$,
+
+$$
+\sum_{l>L}\operatorname{Tr}A^i_{k,l}
+\le\frac{(1+d)\sum_{l>L}\pi_l+\delta_i}{\rho_k},
+\qquad \rho_k=p_\mu(k)>0.
+\tag{129.4}
+$$
+
+This is a bound on the whole rare-output tail. Finite-row convergence followed by $L\to\infty$ retains row trace one. It also gives trace-norm row convergence. Dominated summation against either base input $\pi$ or $\rho$ passes all three base errors to the limit, including the true source constraint.
+
+For fixed $l$ put $G_i(y)=\sum_k H_i(k,l)y^k/k!$ and $G_*(y)=q(y-a)^l/l!$. Since $|H_i|\le1$, all derivatives of $G_i$ on the positive compact interval are bounded by $e^{\mu+1}$. The second inequality in (129.1) gives $|G_i(\mu+x)-G_*(\mu+x)|\le C_l\sqrt{\delta_i}$ uniformly on $[0,h_i]$. Taylor-expand through $r$ at $\mu$ and evaluate at $r+1$ fixed distinct scaled offsets. Fixed Vandermonde inversion bounds derivative $j\le r$ by
+
+$$
+C_{l,j}\left(\sqrt{\delta_i}h_i^{-j}+h_i^{r+1-j}\right)\longrightarrow0.
+$$
+
+Poisson domination passes each derivative to the same limiting channel. Multiply by $e^{-\mu-x}$ to get (129.3). Symmetrization preserves them. If the feasibility set were empty but no positive eventual lower constant existed, nonnegativity would give the excluded zero liminf. This proves the all-decoder assertion, including $h$-dependent channels.
+

@@ -1,0 +1,749 @@
+INDEPENDENT AUDIT: EXACT HIGHER-ORDER PETZ COEFFICIENTS
+3 December 2026
+
+VERDICT: ACCEPT the coefficient theorem WITH its stated strict-reference
+hypothesis. The factor is exactly 2^(1-4n)/d for FULL trace norm.
+The hypothesis must hold ON the face F_(n-1), and includes strict
+source slack, a uniform relative trace margin, and positive E,O cells.
+Base feasibility or jet feasibility alone does not replace it.
+
+ADDITIONAL RESULT: an explicit sharp higher-degree example exists:
+
+ q=2/3, m=13/20, n=2,
+ Delta(h)=C_2 h^4+o(h^4), 0<C_2<infinity,
+ C_2=(1/(128d)) min_(A in F_1) sum_l b_2(A)_l^2/p_m(l),
+ d=sqrt(65)/9.
+
+Sections 7--9 give an explicit strict reference and an obstruction to
+ALL second-jet channels, including coherent and h-dependent channels.
+The positive coefficient is an attained variational constant; no
+closed-form numerical value of its minimum is claimed. Section 10
+transfers this actual example to faithful flag-swapped ordinary Petz
+experiments when N h_N^4 tends to infinity, with full spin counts.
+
+This is an ordinary mathematical proof. No builds, kernel checks,
+official acceptance, other seats, repository operations, network
+actions, or remote writes were used. Only proof.txt and verdict.txt
+in the assigned persistent directory are authored by this audit.
+
+
+0. INPUTS AND ATTRIBUTION
+
+The requested input was read and its SHA256 matched exactly:
+ ../next-petz-continuum-jet-theory-20261203/higher-order-coefficient.txt
+ a80020ce6c90d5193da7193600b8572c1f0452158eb87e49b23924affbfd7ac0
+
+Supporting experiment and audit, also read without modification:
+ ../next-petz-continuum-jet-theory-20261203/proof.txt
+ d3790b769c4ef04e047ba31247ee211155d5aecafb8fd6e394fdc06481e3f8ba
+ ../next-petz-sharp-small-base-audit-20261203/proof.txt
+ 1e4410ab4d93498d5b8c429c9fb53091023fbc06170f01fa73dc1abbf8b6eac0
+
+For the physical comparison and exact boundary issues I also read:
+ ../next-petz-finite-support-grid-audit-20261203/proof.txt
+ e85351b1f184e56a6a8e7c6150741d143ec67706d77ae68818b1b6753e19e252
+ ../next-petz-continuum-jet-independent-audit-20261203/proof.txt
+ a119222e704d8a2a4b8d3675b121cd2bd3a8f898fa1517780aa8cf1575d36fb4
+
+The conditional coefficient statement, finite-cell construction and
+Chebyshev idea belong to the requested input. The exact experiment,
+one-score theorem, saturation reduction and physical comparison are
+prior results in these supporting files. The proof below rederives
+the needed facts. The stronger tail moment obstruction and the explicit
+q=2/3,m=13/20 quartic example are additional derivations of this audit.
+Small local Python rational arithmetic checks confirmed the displayed
+rational inequalities; the proofs of the inequalities are given here.
+Floating-point exploration was not used as acceptance evidence.
+
+
+1. EXACT THREE-LABEL PROBLEM AND BOTH TRACE-NORM BRANCHES
+
+Fix 0<q<1 and m>0. Write
+ a=-log q, mu=m+a, t=q^2, d=sqrt(1-t^2),
+ u=(1+t)/2, v=(1-t)/2, eta=q/u,
+ pi_l=p_m(l), rho_k=p_mu(k), p_s(l)=exp(-s)s^l/l!.
+For orthonormal E,F,O use the rank-one projectors of the vectors
+ P=sqrt(eta)E+sqrt(1-eta)F,
+ Q_+=sqrt(u)E+sqrt(v)O, Q_-=sqrt(u)E-sqrt(v)O.
+At x in [0,h] the input/target pairs are
+
+ p_(m+x)  -> p_(m+x) tensor P,
+ p_(mu+x) -> p_(m+x) tensor Q_+,
+ p_(mu+x) -> p_(m+x) tensor Q_-.
+
+One channel serves the entire window and all labels. M(h) is the
+infimum of the largest FULL trace-norm error; Delta(h)=M(h)-d.
+The last two inputs coincide and ||Q_+-Q_-||_1=2d, so Delta>=0.
+
+The inputs commute. Measuring their count loses nothing, output-count
+dephasing contracts all errors, and projection onto the target qutrit
+with a fixed fallback is CPTP. Thus any decoder may be represented by
+positive 3 by 3 arrays A_(k,l), sum_l Tr A_(k,l)=1 for every k.
+Conversely every such array is an actual measure-and-prepare channel.
+For diagonal E,O arrays put g=a_E+a_O and H=a_E-a_O. Then
+ |H|<=g, sum_l g(k,l)=1, and both entries are nonnegative.
+
+At an output count with target weight p, trace w and signed imbalance
+z, direct diagonalization of p Q_+-W (or p Q_--W) gives
+
+ error_l=max(|p-w|, sqrt(d^2 p^2+(z-tp)^2)).              (1.1)
+
+The two eigenvalues are (p-w +/- sqrt(d^2p^2+(z-tp)^2))/2.
+This is the FULL trace norm; the trace branch |p-w| is necessary.
+
+For a diagonal source output with masses s_E(l),s_O(l), its exact
+source error is
+
+ sum_l [s_O(l)+sqrt((pi_l+s_E(l))^2
+                                  -4 eta pi_l s_E(l))]. (1.2)
+
+Indeed the E,F difference has determinant -(1-eta)*pi_l*s_E
+and trace pi_l-s_E; the separate O mass adds s_O. In particular,
+the constant centered preparation uE+vO has source distance
+ f_q(u)=v+sqrt((1+u)^2-4q).
+The conventional q>q_all condition is precisely
+ sigma=d-f_q(u)>0.
+Its endpoint q=q_all and q=1 are not included. This condition alone
+does not imply the higher-jet strict-reference condition below.
+
+
+2. ALL-CHANNEL WITNESSES, SATURATION AND COMPACTNESS
+
+Let X=|E><O|+|O><E| and Z=E-O, both zero on F. Suppose a
+possibly coherent channel has all errors <=d+delta. With recovered
+block W_l(x), write w_l=Tr W_l and z_l=Tr ZW_l.
+
+At any fixed x, put p_l=p_(m+x)(l). On a finite count set J use
+X on p_l Q_+-W_l and on W_l-p_l Q_-. Their W terms cancel
+after averaging, giving d sum_J p_l. Off J use the trace lower
+bound w_l-p_l. Therefore
+
+ sum_(l outside J) w_l <=(1+d)sum_(l outside J)p_l+delta. (2.1)
+
+In particular w_l<=(1+d)p_l+delta. Next, X and Z anticommute
+on E,O, so (X+sZ)/sqrt(1+s^2) is a contraction. Use it on the
+plus difference and (X-sZ)/sqrt(1+s^2) on W_l-p_l Q_-.
+Optimizing s separately for l in J and using X elsewhere gives
+
+ delta >=sum_(l in J)[sqrt(d^2 p_l^2+r_l^2)-d p_l],
+ r_l=z_l-tp_l.                                         (2.2)
+
+For each l this implies r_l^2<=2d p_l delta+delta^2.
+These statements need neither diagonality nor an h-independent channel.
+
+If delta_i->0 at x=0, coordinate compactness of the bounded positive
+blocks gives a subsequential limit. Formula (2.1), divided by rho_k>0,
+bounds every fixed input row's output tail by
+ [(1+d)sum_(l>L)pi_l+delta_i]/rho_k.
+Thus its limiting row still has trace ONE. Finite-coordinate convergence
+and these tails imply trace-norm row convergence. Dominated summation
+against either rho or p_m gives base-output trace-norm convergence,
+so all three limiting base errors are <=d. This excludes escaped
+probability, including in the source constraint.
+
+At exact base optimality the sum of the two recovered X-dual bounds
+is 2d, while their norm sum is <=2d. Every individual block norm/dual
+gap is nonnegative and consequently zero. Equality ||B||_1=Tr XB
+forces each positive eigenvector of B into the +1 eigenspace of X
+and each negative one into the -1 eigenspace. The F component and
+all F coherences of B vanish. Hence W_l has no F component. Since
+rho_k>0 and all A_(k,l)>=0, each individual A_(k,l) also has support
+in E,O. Averaging with U=E+F-O fixes P, interchanges Q_+,Q_-, and
+preserves every Z derivative. This cannot increase the relevant
+maximum errors and makes the arrays diagonal in E,O.
+
+For these diagonal base-optimal arrays, (1.1) is equivalent to
+
+ z_l(0)=t pi_l,  |w_l(0)-pi_l|<=d pi_l.                 (2.3)
+
+Positivity improves the lower trace bound to w_l>=t pi_l, since
+t>1-d. Neither equality nor saturation supplies strict trace slack.
+The source constraint remains exactly (1.2)<=d.
+
+Let F denote precisely these diagonal row-normalized base-optimal
+arrays, including the exact source constraint. It is compact in the
+coordinate topology by the row-tail argument. For any integer j,
+the derivatives sum_k p_mu^(j)(k)H(k,l) pass to a coordinate limit:
+the absolute derivative weights are summable, and |H|<=1. Thus the
+faces F_r obtained by imposing b_j=0 for 0<=j<=r are closed and
+compact, where
+
+ b_j(A)_l=(sum_k p_mu^(j)(k)H(k,l)-t p_m^(j)(l))/j!.
+
+The equality b_0=0 is already part of F. Write F_(-1)=F when needed.
+
+
+3. WEIGHTED HILBERT CONTROL AND PRECISE REFERENCE QUALIFICATION
+
+Use ||y||_pi^2=sum_l y_l^2/pi_l. For every A in F and
+f in L^2(rho), Cauchy--Schwarz at each l gives
+
+ |sum_k rho_k H(k,l)f(k)|^2
+ <= w_l(0) sum_k rho_k g(k,l)|f(k)|^2.
+
+Divide by pi_l, use w_l(0)<=(1+d)pi_l, and sum the rows:
+
+ ||T_H f||_pi^2 <=(1+d)||f||_rho^2.                    (3.1)
+
+The same holds for g. For R_x(k)=p_(mu+x)(k)/rho_k,
+direct Poisson summation yields <R_x,R_y>_rho=exp(xy/mu).
+Its normalized Taylor coefficients R_0^(j)/j! are orthogonal
+with squared norms 1/(j!mu^j), and
+
+ ||R_x-sum_(j=0)^n x^j R_0^(j)/j!||_rho^2
+       =sum_(j>n) x^(2j)/(j!mu^j).                     (3.2)
+
+Poisson exponential moments on a neighborhood of zero justify the
+differentiation. The target at mean m has the analogous identities.
+Equations (3.1)--(3.2) show b_n(A) belongs to the weighted Hilbert
+space for every A in F, and for A in F_(n-1), uniformly on [0,h],
+
+ z(x)-t p_(m+x)=x^n b_n(A)+O_pi(x^(n+1)).              (3.3)
+
+Here and below constants are for fixed q,m,n and fixed channel.
+The functional J_n(A)=||b_n(A)||_pi^2 is lower semicontinuous by
+finite partial sums. If F_(n-1) is nonempty, it therefore has a finite
+attained minimum. This minimum is zero exactly when F_n is nonempty.
+
+The hypothesis needed for the COEFFICIENT theorem is a channel
+A_ref IN F_(n-1) with all three properties:
+
+ (a) its actual base source error (1.2) is strictly less than d;
+ (b) |w_ref,l(0)-pi_l|<=(d-kappa)pi_l for all l, with one kappa>0;
+ (c) a_ref,E(k,l)>0 and a_ref,O(k,l)>0 for EVERY k,l.
+
+Pointwise strict inequalities in (b) without one uniform kappa do
+not suffice for the tail proof. A reference outside F_(n-1) cannot
+regularize a minimizer while retaining the vanishing lower jets.
+Property (c) needs no uniform all-cell lower bound, because the
+construction below changes only finitely many cells at a time.
+
+The submitted sufficient certificate is correct: for r=n-1>=1,
+let B=m/(m+a), put signed weights t times evaluation-at-1 Lagrange
+weights on the degree-r Chebyshev extrema of [0,B]. Their moments
+through r equal t, and their total variation is
+
+ V=t T_r(2/B-1)=t T_r(1+2a/m).
+
+To verify the variation, evaluation to the right of the interval gives
+alternating Lagrange signs, agreeing with the alternating values of
+T_r(2b/B-1); interpolation evaluates their signed sum at b=1.
+If V<1, add half the unused mass to EACH of E and O at b=0.
+Use the positive stochastic kernel
+
+ K_b(k,l)=Pr[Bin(k,b)+Poi(m-b mu)=l], 0<=b<=B.           (3.4)
+
+Then both entries have a positive multiple of K_0(k,l)=pi_l,
+all rows have trace one, the base trace is pi, and the signed jets
+through r match. Under source p_m the means are m-ba. The elementary
+Poisson affinity bound gives source error at most
+
+ f_q(u)+2(sqrt(m)-m/sqrt(m+a))<=f_q(u)+a/sqrt(m).
+
+Thus m>=4a^2/sigma^2 gives strict source error <=d-sigma/2.
+For r=0 simply use a_E=u pi_l,a_O=v pi_l, giving a strict
+reference at every m whenever sigma>0. Equality V=1 still proves
+the unperturbed continuum upper bound, but this particular recipe
+no longer proves positive cells on the jet face. It does not by
+itself qualify for the coefficient theorem. Other references may.
+
+
+4. LOWER COEFFICIENT FOR ARBITRARY h-DEPENDENT CHANNELS
+
+Assume the reference in Section 3 exists. Equations (3.3) and the
+trace argument of Section 6 give Delta(h)=O(h^(2n)), initially with
+no centering. Choose h_i->0 realizing the liminf, and near-minimizing
+arbitrary channels with largest excess delta_i=Delta(h_i)+o(h_i^(2n)).
+Their scaled excesses are bounded. Section 2 gives a base-optimal
+coordinatewise limit and, after base saturation and U averaging,
+a diagonal A in F. Its signed quantities agree with those of the
+unsymmetrized limit.
+
+For each fixed l, (2.2) gives r_i,l(h_i s)=O(h_i^n) uniformly
+for 0<=s<=1. Taylor expansion through n has remainder O(h_i^(n+1))
+uniformly in i and s: |Tr ZA_i(k,l)|<=1 and the locally uniform
+l1 norms of Poisson derivatives of order n+1 are finite. Evaluate at
+n+1 distinct fixed s values. Inverting their fixed Vandermonde gives
+bounded coefficients h_i^(j-n)b_j(A_i)_l for 0<=j<=n.
+For j<n the unscaled coefficients tend to zero. Derivative domination
+passes them to A, so A belongs to F_(n-1), FOR EVERY l.
+
+On any finite output set J take a further finite-dimensional
+subsequence so these scaled coefficients converge. Then
+r_i,J(h_i s)/h_i^n tends uniformly to a degree-n vector polynomial
+R_J(s) whose leading coefficient is b_n(A) restricted to J.
+The original limit A has already been fixed; it does not depend on J.
+Expanding (2.2) on this fixed finite J, where pi_l>0, yields
+
+ liminf delta_i/h_i^(2n)
+      >=(1/(2d)) sup_(s in [0,1])||R_J(s)||_pi,J^2.     (4.1)
+
+For any Hilbert-valued degree-n polynomial with leading coefficient
+v, projection onto v/||v|| reduces minimization of its uniform norm
+to the scalar monic problem. On [0,1] the monic Chebyshev polynomial
+is
+
+ L_n(s)=2^(1-2n)T_n(2s-1), sup|L_n|=2^(1-2n).         (4.2)
+
+Its leading coefficient is 1. At its n+1 alternating extrema, a
+monic competitor with strictly smaller norm would differ from L_n
+with alternating signs, forcing at least n roots in a degree <=n-1
+polynomial. Thus the minimal scalar norm is exactly (4.2), and
+R=v L_n attains the corresponding vector bound. Consequently (4.1)
+is at least
+
+ [2^(1-4n)/d] sum_(l in J)b_n(A)_l^2/pi_l.
+
+Increase J to all counts (finite-J subsequences do not change A or
+the already fixed limiting scalar excess). This proves the lower
+bound by [2^(1-4n)/d] min_(F_(n-1))J_n. It allows coherent rows,
+arbitrary h-dependent channels, source-boundary perturbations and
+saturated base trace bounds. No existence of a minimax channel at
+positive h has been assumed.
+
+
+5. PHYSICAL FINITE-CELL SIGNED CORRECTION
+
+Let A minimize J_n on F_(n-1). For fixed 0<epsilon<1 mix
+A_epsilon=(1-epsilon)A+epsilon A_ref. This preserves all signed
+jets of orders <n, has strict source margin, uniform relative trace
+margin, and positive E,O entries everywhere. Put v=b_n(A_epsilon).
+Write L_n(s)=s^n+sum_(j<n)c_j s^j.
+
+Fix J={0,...,L}. On the n input rows k=0,...,n-1 choose real
+functions f_j, supported on those rows, solving
+
+ sum_k p_mu^(i)(k) f_j(k)/i! =1_(i=j), 0<=i,j<n.        (5.1)
+
+The matrix is invertible: p_mu^(i)(k)/(i!rho_k) is a degree-i
+polynomial in k with nonzero leading coefficient 1/(i!mu^i),
+evaluated at n distinct integers, and rho_k>0. Define
+
+ deltaH(k,l)=1_(l in J) v_l sum_(j<n)h^(n-j)c_j f_j(k).
+
+Replace a_E by a_E+deltaH/2 and a_O by a_O-deltaH/2.
+Only n(L+1) cells change. For all sufficiently small h their finite
+positive minimum makes both entries nonnegative. EVERY row trace
+is unchanged exactly, cell by cell; no constraint on sum_l deltaH
+is needed. Hence this is an actual single CPTP preparation for the
+entire window, not a signed state or an x-dependent decoder.
+
+The source output changes in full norm by at most
+sum_(k,l)p_m(k)|deltaH(k,l)|=O(h). Its target/input variation on
+[0,h] costs at most 4h by contraction and Poisson coupling. Thus
+the fixed strict source margin persists. The trace kernel g is
+unchanged at every x, so all trace estimates of Section 6 apply.
+
+By (5.1) its first n Taylor coefficients give precisely the desired
+lower-degree Chebyshev terms. Higher coefficients contribute O(h)
+after division by h^n: a term with prefactor h^(n-j) has unmatched
+Taylor remainder O(h^n), hence normalized size O(h^(n-j))=O(h).
+All these perturbations have finite output support. Equations
+(3.1)--(3.3) therefore prove, uniformly for s in [0,1],
+
+ r_h(hs)/h^n = v 1_J L_n(s)+v 1_(J^c) s^n+O_pi(h).    (5.2)
+
+This verifies the finite-cell correction independently of any
+restriction of the optimizing channel to thinning kernels.
+
+
+6. FULL TRACE BRANCH, ALL-COUNT UPPER BOUND AND EXACT CONSTANT
+
+Here the trace kernel g of A_epsilon is fixed. Suppose its base
+margin is |w_l(0)-pi_l|<=(d-kappa)pi_l with kappa>0.
+Set tau=h^(4n+4) and K=ceil(log(1/h)). For k<=K, uniformly
+on 0<=x<=h,
+
+ p_(mu+x)(k)/rho_k=1+O(hK).
+
+The input tails beyond K under both means are o(h^B) for EVERY
+fixed B, by the Poisson Chernoff bound. Since g>=0, g<=1 and
+w_l(0)<=(1+d)pi_l, on pi_l>=tau one obtains
+
+ |w_l(x)-w_l(0)|/pi_l <=O(hK)+o(h^B)/tau.               (6.1)
+
+All such l are O(log(1/h)), again by the Poisson tail bound. Thus
+p_(m+x)(l)/pi_l=1+O(h log(1/h)) there. Taking B>4n+4 and h
+small, the strict relative margin and (6.1) give |p-w|<dp on
+ALL retained counts, uniformly in x. Formula (1.1) is therefore
+on its square-root branch there, regardless of the signed correction.
+
+For sufficiently small tau the complement {l:pi_l<tau} is a single
+upper tail whose base mass is O(tau), because successive Poisson
+tail ratios are eventually <=1/2. Splitting input counts at K bounds
+the recovered mass there by O(tau)+o(h^B). Splitting target counts
+at K gives the same bound for target mass. The full actual norm
+on the omitted blocks is at most their recovered plus target mass,
+hence o(h^(2n)). No assertion of branch domination on that tail is
+made or needed. This proves the all-count transfer from (5.2) to
+the ACTUAL recovered norm.
+
+On retained counts use sqrt(d^2 p^2+r^2)<=dp+r^2/(2dp), and
+p_(m+x)(l)>=exp(-h)pi_l. Consequently
+
+ limsup Delta(h)/h^(2n)
+ <=(1/(2d))[2^(2-4n)||v 1_J||_pi^2+||v 1_(J^c)||_pi^2]. (6.2)
+
+The two parts have disjoint support, |L_n(s)|<=2^(1-2n), and
+|s^n|<=1, which gives the stated bound on the supremum.
+Take L->infinity, using v in the Hilbert space. Then epsilon->0;
+b_n is affine and b_n(A_epsilon) converges strongly to b_n(A).
+Together with Section 4 this proves exactly
+
+ lim_(h->0+) Delta(h)/h^(2n)
+    =[2^(1-4n)/d] min_(A in F_(n-1))||b_n(A)||_pi^2.   (6.3)
+
+Its minimum is attained and positive exactly when F_n is empty.
+For each tolerance, epsilon,L and an admissible small-h threshold
+give the actual positive CPTP channels above. A diagonal selection
+of these choices supplies an asymptotically attaining family. The
+order of limits creates no gap. If the minimum vanishes, (6.3) says
+o(h^(2n)); it does NOT alone give O(h^(2n+2)) or a next coefficient.
+
+For n=1, L_1(s)=s-1/2, and (6.3) reduces to 1/(8d) times the
+one-score minimum in the supporting small-base audit. For n=2,
+L_2(s)=s^2-s+1/8, giving 1/(128d), as opposed to 1/(2d) for
+uncentered left-end matching. The improvement is the square of
+the monic Chebyshev amplitude 1/8.
+
+
+7. A STRONGER ALL-COUNT JET OBSTRUCTION
+
+The elementary Charlier Hilbert bound from (3.1) says an rth-jet
+channel must satisfy t^2(mu/m)^r<=1+d. This is valid but too weak
+to certify the example below. There is a sharper bound from the
+POSITIVE E subchannel and high output counts:
+
+ Exact signed jets through r>=1 REQUIRE
+       t(mu/m)^r <= C_E,  C_E=(1+d+t)/2.                (7.1)
+
+This is a necessary condition for all positive arrays, not merely
+for mixtures of thinning kernels. To prove it, base optimality gives
+
+ e_l=sum_k rho_k a_E(k,l)=(w_l+t pi_l)/2<=C_E pi_l.      (7.2)
+
+For R_x(k)=exp(-x)(1+x/mu)^k,
+ (D+1)^j R_x(k) at 0=(k)_j/mu^j.
+Thus matching signed derivatives through r implies, at every l,
+
+ sum_k rho_k (k)_j H(k,l)
+       =t(mu/m)^j(l)_j pi_l, 0<=j<=r.                 (7.3)
+
+Here (k)_j is nonnegative on all nonnegative integer k. Since
+H=a_E-a_O<=a_E, and 0<=a_E(k,l)<=1 by row normalization,
+for any integer M>=r,
+
+ t(mu/m)^r(l)_r pi_l
+ <= sum_k rho_k (k)_r a_E(k,l)
+ <= (M)_r C_E pi_l+sum_(k>M)rho_k(k)_r.                (7.4)
+
+Fix epsilon>0 and take M=floor((1+epsilon)l). The last term is
+mu^r Pr[Poi(mu)>M-r]. After division by (l)_r pi_l it tends to
+zero as l->infinity. An explicit bound using the eventual geometric
+Poisson tail and l!/(M-r)!<=l^(-(M-r-l)) has logarithm
+
+ -epsilon*l*log(l)+O(l+log(l)),
+
+which tends to minus infinity. In particular the extra factor
+(mu/m)^l is controlled by the negative epsilon*l*log(l) term.
+Meanwhile (M)_r/(l)_r tends to (1+epsilon)^r. Divide (7.4), take
+l->infinity, and then epsilon->0 to obtain (7.1).
+
+The slight separation M=(1+epsilon)l is essential: taking M=l
+and ignoring its Poisson tail would not prove the result. This
+argument includes every input count and preserves its actual row
+capacity. It does not assume a bounded conditional input count.
+
+If (7.1) is violated, F_r is empty. The necessary-jet compactness
+argument also gives Delta(h)>=c h^(2r) at sufficiently small h:
+otherwise channels with excess o(h^(2r)) would have a base-optimal
+limit matching the signed jets through r, contradicting (7.1).
+The next two sections give an explicit r=2 instance together with
+a strict reference on F_1 and even a finite positive lower bound.
+
+
+8. EXPLICIT STRICT FIRST-JET REFERENCE AT q=2/3,m=13/20
+
+Set q=2/3, a=log(3/2), m=13/20. Then
+ t=4/9, d=sqrt(65)/9, u=13/18, v=5/18, eta=12/13.
+The elementary series log((1+x)/(1-x))=2sum_(j>=0)x^(2j+1)/(2j+1)
+at x=1/5 gives
+
+ 81/200 <152/375<a<2/5+1/180=73/180<13/32.            (8.1)
+
+The upper tail bound used here is 2x^3/[3(1-x^2)]=1/180.
+Put B=m/(m+a) and r=t a/m. The degree-one signed measure is
+nu=(t+r)delta_B-r delta_0. Its mass is t and first moment t.
+Since a<13/32, r<5/18=v. Put the E and O node weights
+
+ at B: E weight t+r, O weight 0;
+ at 0: E weight v-r, O weight v.
+
+They are nonnegative, total one, and v-r>0. Use K_B and K_0
+from (3.4). Equivalently
+
+ a_E(k,l)=(t+r)K_B(k,l)+(v-r)pi_l,
+ a_O(k,l)=v pi_l.                                      (8.2)
+
+Thus EVERY E,O cell is strictly positive; the base trace is pi,
+and the signed jets of orders 0 and 1 match. The reference has
+the uniform relative trace margin d. It remains to check actual
+source error, since the conservative m>=4a^2/sigma^2 certificate
+does not hold at these parameters.
+
+Under the source input p_m, K_B gives p_s with s=m-Ba=m^2/(m+a).
+Let R_l=p_s(l)/pi_l and beta=t+r=t/B. The source E mass is
+pi_l e_l, e_l=beta R_l+v-r=u+beta(R_l-1), and its O mass is
+v pi_l. Thus E_pi e_l=u and e_l>=v-r>0. Define
+
+ F(e)=sqrt((1+e)^2-4 eta e).
+
+Then the exact source norm is v+E_pi F(e_l), by (1.2).
+For e>=0,
+ F''(e)=4 eta(1-eta)/F(e)^3.
+Since eta=12/13, F(e)^2=(e-11/13)^2+48/169, whence
+
+ 0<F''(e)<=13/(4sqrt(3))<19/10.                       (8.3)
+
+The last inequality follows from (65/38)^2<3. Taylor's theorem
+with the global second-derivative bound, and E(e_l-u)=0, gives
+
+ source norm <=f_q(u)+(19/20) beta^2 Var_pi(R).
+
+The exact Poisson identity yields Var_pi(R)=exp(y)-1 with
+ y=(m-s)^2/m=m a^2/(m+a)^2.
+By (8.1), m+a>211/200 and a<13/32, so
+
+ y<274625/2849344<1/10,
+ exp(y)-1<1/9,
+ beta<t+v=u=13/18.
+
+Here exp(1/10)<=1/(1-1/10)=10/9 follows from its positive
+series; strictness is enough. Also
+
+ f_q(u)=(5+sqrt(97))/18,
+ d-f_q(u)=(2sqrt(65)-5-sqrt(97))/18>1/18,              (8.4)
+
+because sqrt(65)>8 and sqrt(97)<10. Thus the actual source slack
+is at least
+
+ 1/18-(19/20)(13/18)^2/9=29/58320>0.                  (8.5)
+
+This proves every strict-reference qualification on F_1 with exact
+rational bounds. In particular q>q_all, and F_1 is nonempty.
+The resulting positive CPTP channel already proves Delta(h)=O(h^4).
+
+
+9. EXPLICIT SECOND-JET OBSTRUCTION AND SHARP QUARTIC EXAMPLE
+
+At the parameters of Section 8, the necessary r=2 condition (7.1)
+fails strictly. Indeed sqrt(65)<129/16 implies C_E<337/288,
+and a>81/200 implies mu/m>211/130. Therefore
+
+ t(mu/m)^2>(4/9)(211/130)^2
+              =337/288+847/1216800>C_E.              (9.1)
+
+Consequently F_2 is empty, although (8.2) is a strict reference on
+F_1. The conditional theorem (6.3) now applies at n=2 with a
+strictly POSITIVE attained coefficient:
+
+ Delta(h)=C_2 h^4+o(h^4),
+ C_2=(1/(128d))min_(A in F_1)||b_2(A)||_pi^2>0.       (9.2)
+
+Thus q=2/3,m=13/20 is an explicit sharp higher-degree example.
+Its source has the original F component, its decoder is a positive
+CPTP preparation, and its lower bound includes arbitrary coherent
+h-dependent decoders. No thinning restriction is imposed on the
+minimization in (9.2).
+
+For a finite, entirely explicit positive certificate, take the very
+conservative integers
+
+ L=10000*2^200000, M=10001*2^200000, epsilon=1/10000,
+ gamma=1/5000.
+
+No numerical evaluation of these integers' Poisson probabilities is
+needed. The exact rational calculation
+
+ (4/9)(211/130)^2-(337/288)(10001/10000)^2
+          =2248883047/4867200000000>1/2500             (9.3)
+
+leaves a fixed gap. The head moment ratio is
+
+ (M)_2/(L)_2=(1+epsilon)^2
+                       +(1+epsilon)epsilon/(L-1).
+
+Since C_E<2 and L>100, its extra term after multiplication by C_E
+is <1/100000. The input tail T=sum_(k>M)rho_k(k)_2 satisfies
+
+ T=mu^2 Pr[Poi(mu)>=M-1],
+ T/[(L)_2 pi_L]
+ <=8*4^L*(2/L)^(epsilon L-1)/[L(L-1)]<1/100000.       (9.4)
+
+To verify (9.4), use mu<2, mu/m<4, the eventual ratio <=1/2
+Poisson tail bound at M-1, and
+L!/(M-1)!<=L^(-(M-1-L)). Also log(L/2)>100000 since
+log 2>1/2, and epsilon L-1>=epsilon L/2. Hence its power of
+2/L is <exp(-5L), whereas 4^L<exp(2L). The resulting bound
+8exp(-3L)/[L(L-1)]<1/100000 is immediate already for L>=10.
+Together (9.3)--(9.4) give
+
+ t(mu/m)^2-C_E (M)_2/(L)_2-T/[(L)_2 pi_L]>gamma.       (9.5)
+
+Now take ANY A in F_1. Although its second jet need not match,
+its first two (zeroth and first) do. Applying (D+1)^2 therefore
+expresses its second-factorial signed moment as
+
+ sum_k rho_k(k)_2 H(k,L)
+       =t(mu/m)^2(L)_2 pi_L+2mu^2 b_2(A)_L.
+
+The E-subchannel upper estimate in (7.4) remains valid without
+second-jet matching. By (9.5),
+
+ b_2(A)_L<=-gamma (L)_2 pi_L/(2mu^2).
+
+It follows uniformly for the WHOLE feasible face that
+
+ J_2(A)>=gamma^2 (L)_2^2 pi_L/(4mu^4),
+ C_2>=gamma^2 (L)_2^2 pi_L/(512 d mu^4)>0.             (9.6)
+
+This extremely small lower certificate is explicit, valid, and
+independent of a compactness-only positivity argument. It is not
+claimed to approximate the actual minimum well.
+
+The reference (8.2) gives an explicit finite upper certificate.
+Its second signed node moment is tB, so
+b_2(A_ref)=-t(1-B)p_m''/2. By Poisson score orthogonality,
+||p_m''/2||_pi^2=1/(2m^2). Consequently
+
+ 0<C_2<=t^2(1-B)^2/(256 d m^2)<infinity.              (9.7)
+
+The exact coefficient is the attained variational number (9.2),
+not a claimed closed-form solution of its infinite convex problem.
+For this example the finite-cell Chebyshev correction in Section 5
+has L_2(s)=s^2-s+1/8 and can be written especially simply: on
+input rows k=0,1,
+
+ f_0(0)=(1-mu)/rho_0, f_0(1)=mu/rho_1,
+ f_1(0)=-mu/rho_0,   f_1(1)=mu/rho_1.
+
+For a finite output set J and the vector v=b_2(A_epsilon), set
+
+ deltaH(k,l)=1_J(l) v_l[(h^2/8)f_0(k)-h f_1(k)].
+
+Equations (5.1) can be checked directly. Opposite half corrections
+to E,O keep all traces unchanged; their finite support and the
+reference's strict positive cells preserve positivity at small h.
+Equations (8.5), (6.1) and the tail estimates prove actual source
+slack and both recovered trace-norm branches for this family.
+
+
+10. ACTUAL PHYSICS AND UNIFORM ALL-COUNT FINITE-COPY TRANSFER
+
+The finite-copy source has two flag blocks (I+bX)/4. The first
+ordinary reference has blocks (I+alpha Z)/4,(I-alpha Z)/4; the
+second interchanges those actual blocks. Both retained references
+are I/2. The partial-trace Petz map therefore gives literally
+
+ 2sqrt(sigma_j)((I+bX)/2)sqrt(sigma_j)
+             =(I+cbX +/- alpha Z)/4,
+ c=sqrt(1-alpha^2).
+
+After controlled conjugation I,X on the flags, the source and
+recoveries have Bloch vectors (b,0,0),(cb,0,alpha),(cb,0,-alpha),
+with a common fair independent flag. The reference log expectation
+in the source is -log 4+log c, since its Z diagonals are uniform;
+the retained reference log is -log 2. The source entropy is the
+retained entropy plus log 2. Cancelling these terms proves the
+exact original relative-entropy loss -log c for BOTH references.
+Thus the references are not freely chosen target qutrits.
+
+Use c_N=exp(-2a/N), alpha_N=sqrt(1-c_N^2),
+b_N(s)=1-2s/N-1/N^2, s in [m,m+1]. These are faithful for all
+sufficiently large N; the one-copy loss is exactly 2a/N, while
+the N-copy loss is 2a. Controlled flags and discarded maximally
+mixed Schur multiplicities are restored by actual CPTP maps.
+
+For completeness the uniform comparison estimates follow directly:
+the recovered Bloch radius r_N obeys
+ r_N-b_N=(1-c_N^2)(1-b_N^2)/(r_N+b_N)=O(N^-2).
+Replacing it by b_N in the N-copy state costs O(1/N) by the
+telescoping trace-norm bound. Its direction differs from the
+direction (c_N,0,+/-alpha_N) by O(N^-3/2). Equal-radius qubits
+at angular separation theta have squared fidelity
+1-b_N^2 sin^2(theta/2), so tensorizing the angular correction
+costs at most 2sqrt(N)b_N|sin(theta/2)|=O(1/N).
+
+In each Schur spin J sector the magnetic defect D below highest
+weight has a truncated geometric distribution with ratio
+(1-b_N)/(1+b_N)=O(1/N). Its expected value and nonzero probability
+are O(1/N). Hence highest-weight replacement costs O(1/N).
+The FULL spin count L=N/2-J satisfies K=L+D with
+K~Bin(N,(1-b_N)/2). Binomial--Poisson comparison and this coupling
+give law(L)=p_s+O(1/N) in full norm, uniformly in s. Also E L=O(1).
+
+For spin length N-2L, the squared source/recovery overlap and the
+recovery/recovery amplitude of highest-weight vectors are
+
+ ((1+c_N)/2)^(N-2L), c_N^(N-2L),
+
+approaching q and t with error O((L+1)/N) on L<=N/4. Their
+canonical qutrit Gram coordinates are uniformly regular for fixed
+0<q<1: u-q=(1-q)^2/2>0, so the residual F amplitude is separated
+from zero on these good blocks. Their average coordinate error is
+O(1/N); L>N/4 costs O(1/N) by Markov. These calculations give
+the precise P,Q_+,Q_- in Section 1, including the physical F part.
+
+Forward and reverse output comparison maps read and KEEP L, use
+the label-independent canonical qutrit embedding in its spin block,
+discard/restore multiplicity, and remove/restore flags. They depend
+on N,q,L, never on s or the label; exceptional counts use a fixed
+fallback. The retained source and retained recovered states commute
+in the common X basis. Their rare-eigenvalue counts have means
+s+O(1/N) and s+a+O(1/N), since the recovered retained radius is
+c_N b_N. Counting and reverse uniform-string preparation give
+uniform O(1/N) comparisons of the inputs as well.
+
+Composition and contractivity in BOTH directions, for arbitrary
+decoders, prove
+
+ |M_N([m,m+h])-M([m,m+h])|<=C_phys/N, 0<h<=1.          (10.1)
+
+The estimates are uniform on [m,m+1], so a continuum supremum
+adds no count of points or inverse interpolation factor. Nor does
+one differentiate an h-dependent decoder. Thus for every instance
+of (6.3), and h_N->0 with N h_N^(2n)->infinity,
+
+ [M_N([m,m+h_N])-d]/h_N^(2n)
+   ->[2^(1-4n)/d] min_(F_(n-1))||b_n||_pi^2.         (10.2)
+
+This holds also if the constant is zero in a general instance. For
+the explicit quartic example (9.2), it gives the positive physical
+coefficient C_2 whenever N h_N^4->infinity. In particular the actual
+finite-copy excess over the LIMITING d is Theta(h_N^4) on this
+scale. Without 1/N=o(h_N^4), (10.1) alone does not imply that
+positive excess. The full spin count must not be collapsed into a
+single support flag in any of these arguments.
+
+
+11. FINAL DISPOSITION AND CLEANUP
+
+The requested higher-order coefficient theorem is correct with its
+exact strict-reference hypotheses. Its prefactor, Chebyshev lower
+bound, arbitrary-channel compactness, all-count Hilbert passage,
+finite-cell positivity and normalization, source slack and trace
+branch all survive independent derivation. The physical claim is
+correct with its additive O(1/N) error and N h_N^(2n)->infinity.
+
+The explicit strict reference (8.2), the all-channel tail moment
+obstruction (7.1), and the rational gap (9.1) prove an actual sharp
+quartic example at q=2/3,m=13/20. Equation (9.6) even provides a
+finite explicit positive coefficient bound. This does not remove
+the strict-face hypothesis for other n or parameter pairs, and it
+does not compute the exact minimum in closed form.
+
+No builds, worktrees, seats, network or remote actions were taken.
+All neighboring files were read only. No task-created worktree,
+download, test copy or temporary artifact needs cleanup. Only this
+proof and the final verdict are retained in the assigned directory;
+existing harness logs are untouched. No formal acceptance is claimed.

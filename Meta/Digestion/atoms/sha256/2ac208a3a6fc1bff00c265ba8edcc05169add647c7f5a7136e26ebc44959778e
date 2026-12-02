@@ -1,0 +1,31 @@
+## 128. The exact continuum experiment and the true source constraint
+
+Put
+
+$$
+a=-\log q,\quad t=q^2,\quad d=\sqrt{1-t^2},\quad
+u=\frac{1+t}{2},\quad v=\frac{1-t}{2},\quad
+\eta=\frac q u,\quad \mu=m+a,
+\qquad p_s(l)=e^{-s}\frac{s^l}{l!}.
+$$
+
+For $0<q<1$ and $m>0$, let $E,F,O$ be orthonormal vectors and use the rank-one states of
+
+$$
+|P\rangle=\sqrt\eta\,|E\rangle+\sqrt{1-\eta}\,|F\rangle,
+\qquad
+|Q_\pm\rangle=\sqrt u\,|E\rangle\pm\sqrt v\,|O\rangle.
+$$
+
+We write $\Pi_B=|B\rangle\langle B|$ for all these vectors. At support $s=m+x$, $0\le x\le h$, the three input/target pairs are
+
+$$
+\begin{aligned}
+p_{m+x}&\longmapsto p_{m+x}\otimes\Pi_P,\\
+p_{\mu+x}&\longmapsto p_{m+x}\otimes\Pi_{Q_+},\\
+p_{\mu+x}&\longmapsto p_{m+x}\otimes\Pi_{Q_-}.
+\end{aligned}
+$$
+
+The output count is part of each target. Define $M_q([m,m+h])$ as the infimum over CPTP decoders of the supremum of their errors over all three labels and every $x\in[0,h]$, and put $\Delta(h)=M_q([m,m+h])-d$. A decoder may depend on $q,m,h$, but not on $x$ or the label. Since the last two inputs coincide and $\|\Pi_{Q_+}-\Pi_{Q_-}\|_1=2d$, $\Delta(h)\ge0$.
+

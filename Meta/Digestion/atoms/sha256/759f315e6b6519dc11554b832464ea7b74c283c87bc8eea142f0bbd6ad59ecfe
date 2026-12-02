@@ -1,0 +1,16 @@
+**corollary 134.1 (Exact first coefficient and explicit positivity).** For every fixed $q\in(q_{\rm all},1)$ and $m>0$, Theorem 131.1 applies at $k=1$, so
+
+$$
+C_1(q,m)=\frac1{8d}\min_{A\in\mathcal F}
+\sum_l\frac{\left[\sum_i\rho_i(i/\mu-1)H(i,l)-tp_m'(l)\right]^2}{\pi_l}.
+\tag{134.1}
+$$
+
+The minimum is attained. If $t^2(\mu/m)>1+d$, then $C_1>0$ and $\Delta(h)=\Theta(h^2)$. In particular this holds at $q=4/5,m=1/100$.
+
+Proof. The input-ignoring preparation $a_E(i,l)=u\pi_l$, $a_O(i,l)=v\pi_l$ has exact base trace $\pi$, imbalance $t\pi$, strict source margin $\sigma$, and positive cells. It is a strict reference for $k=1$ for every $m>0$.
+
+More generally exact signed jets through an integer $r\ge1$ require $t^2(\mu/m)^r\le1+d$. Apply (130.1) to the unnormalized rth Poisson likelihood derivative, whose squared norm is $r!/\mu^r$; its matched target has squared norm $t^2r!/m^r$. Thus the displayed strict first-score inequality excludes $\mathcal F_1$ and makes (134.1) positive. The factor $1/(8d)$ comes from $L_1(s)=s-1/2$, so $h$-dependent centering is included.
+
+At the stated example, $t=16/25$, $d=\sqrt{369}/25>19/25$, and $f_q(u)=(9+\sqrt{281})/50<26/50$, proving $q>q_{\rm all}$. Integration gives $a=\log(5/4)>1/5$, hence $\mu/m>21$ and $t^2\mu/m>5376/625>2>1+d$. All inequalities are exact.
+

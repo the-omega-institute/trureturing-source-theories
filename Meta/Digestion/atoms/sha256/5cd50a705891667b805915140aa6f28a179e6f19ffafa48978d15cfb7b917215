@@ -1,0 +1,84 @@
+**theorem 137.1 (Strict feasible first jet beyond variation one).** At $q=4/5,m=7/10$ there is an explicit positive normalized count-dependent preparation in $\mathcal F_1$ with strictly positive $E,O$ cells, uniform relative trace slack and true source slack, although $tT_1(1+2a/m)>1$. At these parameters $\Delta(h)=C_2h^4+o(h^4)$ with the positive attained coefficient of Theorem 131.1. Thus the variation threshold one of the signed-thinning construction is not necessary for all-decoder feasibility.
+
+Proof. Put $c=a/m$, $B=m/(m+a)$, with $t,d,\eta$ as in §135. Define a sparse signed array, all unlisted entries being zero, by
+
+$$
+\begin{aligned}
+H(0,0)&=q,&H(0,1)&=-qa,&H(1,1)&=q,\\
+H(1,l)&=-tc\frac{l}{l-1}\frac{\pi_l}{\rho_1},&&l\ge2,\\
+H(l,l)&=t\left(1+c\frac{l}{l-1}\right)\frac{\pi_l}{\rho_l},&&l\ge2.
+\end{aligned}
+\tag{137.1}
+$$
+
+In each column the signed $\rho$-mass is $t\pi_l$ and its first input-count moment is $t(1+c)l\pi_l$. These are exactly (132.2) for orders zero and one, so both required signed jets match.
+
+Every row has absolute signed mass strictly below one. Row zero has mass $q(1+a)<1$. For row one,
+
+$$
+\sum_l|H(1,l)|\le q+\frac{2qa}{m(m+a)}(e^m-1-m)
+<\frac45+\frac{26}{133}=\frac{662}{665}<1.
+\tag{137.2}
+$$
+
+Here $a<1/4$, $a/(m+a)<5/19$, and $2<e^{7/10}<81/40$; the degree-three lower Taylor sum and degree-five upper sum with geometric remainder prove these bounds. For $k\ge2$, its sole signed entry is
+
+$$
+\alpha_k=qB^k\left(1+c\frac{k}{k-1}\right)
+\le qB^2(1+2c)=q(2B-B^2)<q<1.
+$$
+
+Set $r_k=1-\sum_l|H(k,l)|>0$ and complete the trace array by
+
+$$
+g(k,l)=|H(k,l)|+r_k\pi_l,\qquad
+a_E=(g+H)/2,\quad a_O=(g-H)/2.
+\tag{137.3}
+$$
+
+Every row sums to one and both cells are at least $r_k\pi_l/2>0$ on the entire infinite array. The completion leaves both signed jets unchanged.
+
+For the base recovered trace define $V_l=\sum_k\rho_k|H(k,l)|/\pi_l$. Exactly, $V_0=t$, $V_1=t(1+2c)$ and $V_l=t(1+2cl/(l-1))$ for $l\ge2$. Set $M=\sum_l\pi_lV_l$, $C=1-M=\sum_k\rho_kr_k>0$. Since $\pi_0<1/2$, $M>t+tc$, while $\max V_l=t(1+4c)$. Thus
+
+$$
+t\le\frac{w_l(0)}{\pi_l}=V_l+C<1+3tc<1+\frac{24}{35},
+\qquad |w_l(0)-\pi_l|\le\frac{24}{35}\pi_l<d\pi_l.
+\tag{137.4}
+$$
+
+The lower side uses $1-t=9/25<24/35$, and $24/35<19/25<d$. This is one uniform relative margin at every count.
+
+For the source put $\alpha_0=\alpha_1=q$, with $\alpha_l=H(l,l)$ for $l\ge2$, and $A_*=\sum_l\pi_l\alpha_l$, $R=\sum_k\pi_kr_k$. The positive signed cells occur only on this diagonal. The source $E$ ratio is exactly $Y_l=\alpha_l+R/2$, and its total $E$ mass is $S_E=A_*+R/2$.
+
+For $l\ge2$, $\alpha_l\ge qB^{l-1}$. Bernoulli's inequality and $\pi_0<1/2$ give
+
+$$
+A_*\ge q[1-(1-B)\mathbb E_\pi(L-1)_+]
+=q[1-(1-B)(m-1+\pi_0)]>\frac{72}{95}.
+$$
+
+Every row's absolute signed mass dominates $\alpha_k$, so $R\le1-A_*<23/95$. Also $\alpha_l\le q$, whence $0\le Y_l<35/38<1$. Formula (128.2) now gives the exact source norm
+
+$$
+S_P=1-S_E+\mathbb E_\pi f(Y),\quad
+f(y)=\sqrt{(1+y)^2-4\eta y},\quad \eta=40/41.
+$$
+
+The total $O$ mass here is $1-S_E$; it is not assumed to equal $v$. Convexity of $f$ on $[0,1]$ gives the chord bound $f(y)\le1-y+(2/\sqrt{41})y$. Since $1/\sqrt{41}<1/6$,
+
+$$
+S_P\le2[1-(1-1/\sqrt{41})S_E]
+<2[1-(5/6)(72/95)]=\frac{14}{19}<d.
+\tag{137.5}
+$$
+
+Its strict source margin exceeds $11/475$. Thus this is a strict reference on $\mathcal F_1$. Yet $a>2/9$ gives
+
+$$
+tT_1(1+2a/m)>\frac{1648}{1575}>1,
+\qquad
+tT_2(1+2a/m)>\frac{275984}{99225}>2>1+d.
+$$
+
+The latter excludes $\mathcal F_2$. The coefficient theorem supplies the claimed sharp quartic result. The example disproves replacing $1+d$ by one as an all-decoder necessary bound. It does not prove $1+d$ is the optimal universal constant or classify every feasible jet face.
+
