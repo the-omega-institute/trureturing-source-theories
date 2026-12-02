@@ -1,0 +1,484 @@
+Four-vertex heat-port recovery with mass-proportional quadratic calibration
+2 December 2026
+
+1. Experiment and physical differences
+
+Use the four unit-capacity vertices of FourVertexPortPulses, with
+M>0, 0<gamma<=M/256 and 0<q<=gamma^2/M. Write b=e_0,
+x=(-3,0,1,2)/sqrt(14), E=1^perp, P=I-11^T/4,
+k(t)=exp(-tL)b and f(t)=Pk(t). In the centered orthonormal basis
+(zeta,u_*,h_*)=((3,-1,-1,-1)/sqrt(12),(0,1,-2,1)/sqrt(6),
+(0,-1,0,1)/sqrt(2)), the plus operator has matrix
+
+     [ lambda     -a           0          ]
+     [ -a          lambda-g/2  q          ],   lambda=M/8,
+     [  0          q           lambda+g/2 ]    g=gamma, a=sqrt(2)g.
+
+Both operators kill 1. The minus operator is its conjugate by
+U=I-2u_*u_*^T, which fixes x,b,1. The perturbation of lambda P has
+norm at most 4g+q<M/32, so all off-diagonal entries are strictly
+negative and the centered rates are positive. Consequently the
+heat flow preserves nonnegativity and total mass. The two nonzero
+off-diagonal entries in the centered matrix make Pb cyclic.
+
+Fix 0<m0<H, w=H-m0, and positive eps0, eps1, rho. The model chosen
+here is a gain interval for each coefficient of the calibration
+polynomial. The full set of parameters is the polytope
+
+    A = { (p,alpha) : p_i>=0, m0<=m=1^T p<=H,
+            0<=alpha_0<=eps0 m, 0<=alpha_1<=eps1 m,
+            -rho m<=alpha_2<=rho m }.
+
+Thus all three coefficients are unknown and their feasible
+intervals change with the same unknown physical mass. The reading is
+
+    Y(t)=k(t)^T p+alpha_0+alpha_1 t+alpha_2 t^2+e(t),
+    |e(t)|<=delta,   0<=t<=T.                                     (1)
+
+In particular the stationary contribution of the raw port is m/4.
+The parameter, label and a single Borel e are fixed before the
+independent seed. A policy may choose arbitrary Borel ages from
+the seed and past answers, repeat ages or stop. Repeats return the
+same reading. Loss is worst-case expected absolute error for x^T p.
+Write R_N for the risk at hard cap N and R_infty for the risk even
+with the full record. The results below are for bounded deterministic
+errors, with no additional per-query noise.
+
+For d=p^+-p^- let s=1^T d and J(d)=max(sum(d_i)_+,sum(-d_i)_+).
+Retain the exact raw slab chord constraints
+
+    J(d)<=H,  |s|<=w.                                             (2)
+
+For drift differences D_j=alpha_j^+-alpha_j^- write
+(l_0,l_1,l_2)=(0,0,-rho) and (u_0,u_1,u_2)=(eps0,eps1,rho). The exact
+further inequalities are
+
+    l_j M_+-u_j M_- <= D_j <= u_j M_+-l_j M_-,
+    M_+=H-(-s)_+,   M_-=H-(s)_+.                                  (3)
+
+Indeed all possible pairs of masses at difference s are obtained
+from (M_+,M_-) by lowering both by a common amount. Each difference
+interval expands with common mass, since u_j>l_j. For sufficiency
+take p^+=d^+ + r and p^-=d^- + r with r=(H-J(d))1/4. These have the
+maximal masses and permit every D in (3) by independent choices of
+the three gains at those masses. If J(d)<H, both endpoints are
+strictly positive. If also |D_2|<rho(M_++M_-), the choice
+alpha_2^+=M_+ D_2/(M_++M_-), alpha_2^-=-M_- D_2/(M_++M_-)
+is strict at both endpoints.
+
+For a known label put X=(x,0) and B nu=integral (k(t),1,t,t^2) d nu(t).
+A finite signed measure gives an affine estimate by integrating
+Y against nu and adding the midpoint of the range of
+(X-B nu)·(p,alpha) on A. Its error is at most
+
+    delta ||nu||_TV + h_(A-A)(X-B nu)/2.                          (4)
+
+For a general residual (r,eta) the support function h_A is
+max over m in [m0,H] of m[max_i r_i+sum_j max(l_j eta_j,u_j eta_j)].
+This follows by maximizing at fixed mass and using the conditional
+calibration box. The support h_(A-A) is h_A at the two signs added.
+At any finite set S of ages (4), minimized over measures on S,
+equals half the maximum of X·(d,D) subject to (2), (3) and
+|(k(t),1,t,t^2)·(d,D)|<=2delta on S. The maximum is attained by
+compactness. Finite linear programming duality on the compact
+polytope A-A gives an attained dual. The difference of the two
+multipliers for each age is its signed weight. Cancellation
+can only decrease the objective for delta>=0. Every feasible chord
+gives the matching data lower bound on S using opposite errors of
+half its separation on S, and zero elsewhere. The whole-interval
+attainment in the sector below will follow by an explicit certificate.
+
+2. A sector with two active calibration bounds and unequal masses
+
+For the chosen label set b_j=(-L)^j Pb/j! and let c_b=sqrt(3)/2.
+For (y,d_2) in E x R define F_(y,d_2)(t)=f(t)^T y+d_2 t^2.
+Its first four Taylor coefficients at zero are
+
+    C(y,d_2)=(b_0·y, b_1·y, b_2·y+d_2, b_3·y).
+
+The row map is invertible. In the plus basis, b_0=c_b zeta, b_1
+has u_* coordinate c_b a and vanishing h_* coordinate, while b_3
+has h_* coordinate c_b lambda a q/2. Let V_j=(y_j,d_j) for j=0,1,2,3
+be the exact inverse columns of this map. Under reflection y_j is
+reflected and d_j is unchanged. In particular x^T y_j=beta_j, with
+
+    x = beta_0 b_0+beta_1 b_1+beta_3 b_3,    beta_2=0,
+    beta_3=2/(sqrt(7) c_b lambda a q)>0,
+    K_1=lambda^2+a^2+(lambda-g/2)(2lambda-g/2)+q^2,
+    Q=lambda^2-lambda g/2-a^2>0,
+    beta_1=-beta_3 K_1/6<0,
+    beta_0=(x·zeta)/c_b-beta_3[(2lambda-g/2)Q+lambda q^2]/6<0.     (5)
+
+For (5), the zeta, u_*, h_* coordinates of L^3 zeta are
+lambda^3+a^2(3lambda-g/2), -a K_1, -3lambda a q. Use x·u_*=0 and
+x·h_*=1/sqrt(7). This also proves (5) for the reflected label in the
+reflected basis. All estimates below fix the graph and slab
+parameters and can depend on them.
+
+Define A_0=w/4+H eps0 and A_1=H eps1. For c>=0 define
+
+    (y(c),d_2(c))=-A_0 V_0-A_1 V_1+64 c V_3.                      (6)
+
+Fix a reserve c_bar>0 so that for 0<=c<=c_bar, on both labels,
+
+    J(y(c)+(w/4)1)<H,    |d_2(c)|<rho(H+m0).                     (7)
+
+These conditions specify a nonempty open parameter sector. For
+example set L_*=1+max over j=0,1,3 and the two labels of
+(||y_j||_1+|d_j|/rho). Choose 0<w<H/(1024 L_*),
+0<eps0,eps1<1/(1024 L_*) and 0<c_bar<H/(1024 L_*). Then
+(A_0+A_1+64 c_bar)L_*+w < H/8. This bounds both J in (7) and
+|d_2(c)|/rho, so both inequalities have strict reserve.
+In what follows let c_T=delta/T^3 range in any compact interval
+[c_-,c_+] inside (0,c_bar). There is a common T_0>0 for that interval.
+
+For 0<T<T_0 the exact risk at every budget N>=4 and for the whole
+record is
+
+    R_N = R_infty
+        = delta ||nu||_TV - (A_0 mu_0 + A_1 mu_1)/2,             (8)
+
+where mu_j=integral t^j d nu and nu is the four-atom measure
+constructed below. Uniformly in c_T on the stated interval,
+
+    R_infty = -(A_0 beta_0+A_1 beta_1)/2 + 32 beta_3 c_T + O(T).  (9)
+
+The formula holds with either known label or the label unknown.
+The exact four ages are unique among fixed designs of size four.
+A causal policy with hard cap three has strictly larger risk for
+all sufficiently small T. In particular four is the exact minimum
+budget allowing attainment of the whole-record value in this sector.
+
+3. Exact contacts, signed measure and attaining pair
+
+Use normalized age s=t/T, and put
+G_j(s)=T^(-j) F_(V_j)(Ts) for 0<=j<=3. Taylor expansion gives
+G_j=s^j+O(T^(4-j)) in C^k[0,1] for each fixed k. Define the known
+translation G(t)=A_0+A_1 t and V_G=A_0 V_0+A_1 V_1. The function
+
+    Q_T(s)=[G(Ts)-F_(V_G)(Ts)]/(2delta)
+
+extends smoothly through T=0 as a function of (T,c_T) with
+c_T>0, and is O(T) in C^k. Find coefficients q_0,...,q_3 and
+interior ages s_1,s_2 so that
+
+    r(s)=Q_T(s)+sum_j q_j G_j(s)
+
+has values -1,+1,-1,+1 at s_0=0,s_1,s_2,s_3=1 and r'=0 at the
+two interior ages. At T=0 the solution is
+
+    r(s)=C_3(2s-1)=32s^3-48s^2+18s-1,
+    (s_0,s_1,s_2,s_3)=(0,1/4,3/4,1).
+
+Here C_3(cos theta)=cos(3 theta). The Jacobian of these six equations
+is block triangular there. The value block in the coefficients is
+Vandermonde, the value block in the ages vanishes, and the
+derivative block in the ages is diagonal with nonzero second
+derivatives. The implicit function theorem gives an O(T)
+perturbation, uniform on the compact c_T interval. By C^2
+convergence the derivative is bounded away from zero off small
+neighborhoods of the two interior roots and is strictly monotone
+within each neighborhood. There are precisely these two critical
+points. Thus ||r||_infty=1 and the four indicated ages are its
+entire contact set.
+
+Set V_T=-V_G+2delta sum_j q_j T^(-j) V_j and write V_T=(y_T,d_{2,T}).
+The noiseless separation is exactly 2delta r(t/T) for the difference
+
+    d=y_T+(w/4)1,   (D_0,D_1,D_2)=(H eps0,H eps1,d_{2,T}).
+
+In fact the stationary and first two calibration differences
+contribute G(t), and the remaining feature is F_(V_T)(t).
+The limit of V_T at fixed c_T is (6), with O(T) error. The strict
+bounds (7) give positive physical endpoints by (2)-(3) with
+m^+=H, m^-=m0, alpha_0^+=H eps0, alpha_1^+=H eps1 and
+alpha_0^-=alpha_1^-=0. Both quadratic coefficients can be strict.
+The two active offset and slope bounds and both mass faces
+are attained in the physical parameter polytope. Assign the
+two endpoints the errors -delta r(t/T) and
++delta r(t/T). The entire records agree. These continuous errors
+and both alternatives are fixed before the seed. Using the same
+seed produces identical replies, ages and stopping decisions, so
+the triangle inequality gives the lower bound x^T y_T/2 at every
+budget, including full readout.
+
+On the four ages t_i=T s_i choose the unique weights of nu with
+
+    integral f(t) d nu(t)=x,       mu_2=0.                        (10)
+
+Equivalently they represent the target on each test function
+F_(V_j), with values beta_j. The G-evaluation matrix is invertible
+for small T. The weights scaled by T^3 tend to
+beta_3/prod_(k!=i)(s_i(0)-s_k(0)), in particular to
+beta_3(-16/3,32/3,-32/3,16/3). They have the contact signs
+and satisfy T^3||nu||_TV=32 beta_3+O(T).
+Expanding the vector identity in (10) through order three gives
+x=b_0 mu_0+b_1 mu_1+b_3 mu_3+O(T), since mu_2=0 and the
+integrated Taylor tail is O(T^4||nu||_TV). Hence
+mu_j=beta_j+O(T) for j=0,1,3 by invertibility on E.
+In particular mu_0 and mu_1 are strictly negative.
+
+The residual target after integrating the noiseless record
+against nu is -m mu_0/4-alpha_0 mu_0-alpha_1 mu_1. Its minimum is
+-m0 mu_0/4 and its maximum is -H[(1/4+eps0)mu_0+eps1 mu_1].
+The former occurs at the low-mass lower-gain endpoint, and the
+latter at the high-mass upper-gain endpoint. Adding their midpoint
+to the measured integral bounds the error by (8) through (4).
+The contact signs of nu give the identity
+
+    x^T y_T=2delta ||nu||_TV-A_0 mu_0-A_1 mu_1.
+
+This proves attainment and (9). Under reflection the test
+functions in the inverse-jet basis are the same, so the measure
+and estimator are label independent. Both labels admit the
+physical within-label pair above, and either pair is a valid
+lower bound for the unknown-label problem as well.
+
+For uniqueness of the dual, evaluate any minimizing measure
+against the constructed chord. Equality in the error term
+forces its support on the four contacts with the contact signs.
+Equality of the support term forces both endpoints to maximize
+the corresponding signed residuals. Because the endpoints are
+strictly positive, variations in p in E at fixed mass and
+calibration force its centered residual to vanish. Because the
+quadratic coefficients are strict, varying one such coefficient
+forces mu_2=0. These are (10), which fix all four weights
+uniquely. All four weights are nonzero. The finite-design duality
+in section 1 now gives strictly larger risk for every fixed
+design omitting a contact. This implication also holds in the
+unknown-label experiment by restricting to a known label.
+On strictly positive ages the four-query risk has the same
+infimum, by shifting age zero slightly and solving (10)
+continuously. The fixed-age equality requires age zero.
+
+4. Three causal queries with arbitrary private seed
+
+A Gaussian prior on perturbation coefficients will be used only
+as a lower-bound device. The experiment itself is still (1).
+Here is the adaptive comparison used twice below.
+
+Suppose two base inputs have noiseless difference bounded by
+C T^3 in C^2 in normalized age. Perturb either by an independent
+copy of the same centered Gaussian Z of covariance b_*^2 I_3
+in the directions V_0,V_1,V_2. A direction V_j changes p by y_j
+at fixed mass and changes alpha_2 by d_j at fixed alpha_0,alpha_1.
+The common nuisance features on normalized age are T^j G_j
+for j=0,1,2. The common features apply to either label using
+the reflected inverse columns. Assume that truncation to
+||Z||<=b_* makes each perturbed base admissible. Take e=0.
+
+On any list of at most three distinct normalized ages, the
+noiseless difference can be interpolated by a nuisance shift
+of norm <=C' T. To see this, extend the list to three distinct
+ages and replace rows by Newton divided differences on
+successive prefixes. The matrix for (1,s,s^2) is triangular
+with unit diagonal and bounded entries. The C^2 remainder
+in the G_j gives a small uniform perturbation, even when
+ages coalesce. The contrast divided differences are O(T^3).
+Undoing the feature scalings loses at most T^(-2).
+The minimum-norm shift on any queried list is therefore
+O(T), with repetitions imposing no extra condition.
+
+For each frozen seed and history, condition the untruncated
+Gaussian on the rows revealed so far. The conditional covariance
+is b_*^2 times projection onto the null space of those rows.
+This follows by successive one-row Gaussian conditioning, since
+the next row is fixed by that history. At a new row let rho be
+its projection off the old row span. The predictive variance
+is b_*^2||rho||^2. At any full transcript let d_* be the
+minimum-norm shift interpolating the base difference there.
+The prefix minimum-norm shifts are the orthogonal projections
+of d_* on the prefix row spans. Thus the difference in predictive
+means at a common prefix is rho·d_*. If rho=0 the conditional
+point masses agree by interpolation. The normalized nonzero
+innovation rows are orthonormal along a path. The chain rule
+for Gaussian relative entropy, including the independent seed
+and padding stopped paths with dummy replies, bounds the
+transcript KL by C'^2 T^2/(2 b_*^2). This uses the pathwise sum
+of squares bounded by ||d_*||^2, then expectation under one
+untruncated law. Pinsker gives total variation O(T/b_*).
+
+To restrict the laws to the physical prior, append a common
+independent standard Gaussian vector to the transcripts and
+use its orthogonal projection onto the terminal null space
+to reconstruct each posterior nuisance with its own mean and
+scale b_*. On a common transcript the two reconstructed vectors
+differ by d_*. Their cutoff events can differ only within a
+shell of width C'T about radius b_* for the first reconstructed
+vector. Its unconditional law is the original Gaussian, so
+the shell probability is O(T/b_*). Both cutoff events have the
+same fixed positive probability. Restricting the two augmented
+laws to their respective events, normalizing, and dropping the
+appended vector gives transcript TV O(T/b_*) for the truncated
+priors. For instance the restricted-law difference on any event
+is bounded by the augmented TV plus the cutoff mismatch
+probability before division by the common cutoff probability.
+The cutoff priors remain symmetric about their respective
+base inputs in coefficient coordinates.
+
+Clip estimates to the exact global target interval
+[-3H/sqrt(14),2H/sqrt(14)]. The average Bayes risk of the two
+truncated priors is bounded below by half their base target
+gap minus O(H T/b_*). Indeed bound the absolute loss below
+by the signed target-minus-estimate loss on the high sign
+and estimate-minus-target on the low sign. Symmetry preserves
+the two target means, while the difference of expected estimates
+is bounded by the interval length times transcript TV. Each
+prior chooses the entire adversary input before the seed.
+
+For the strict budget gap take any c' with c_+<c'<c_bar and
+the exact chord at c'T^3 from section 3, now with e=0. Its
+noiseless difference is O(T^3) in C^2, and (7) gives positive
+margin in p and alpha_2 at the two endpoints. A fixed radius
+b_*>0 suffices for the perturbations uniformly as T decreases.
+Mass and the active offset and slope bounds remain exact under
+these perturbations. For every actual delta with c_T in
+[c_-,c_+] this yields
+
+    R_3(T,delta) >= R_infty(T,c'T^3)-O(T)
+                 = R_infty(T,delta)+32 beta_3(c'-c_T)-O(T).      (11)
+
+Thus the budget separation is uniform and applies to arbitrary
+causal policies with repeats, arbitrary stopping, and private
+randomization.
+
+There is also a sharp leading value at budget three. For a known
+label define D_* as half the maximum of x^T(p^+-p^-) over pairs
+in A whose noiseless differences have zero Taylor coefficients
+of orders 0,1,2. This is a finite linear program on the difference
+polytope in (2)-(3), with equations
+
+    b_0·P d+(1^T d)/4+D_0=0,  b_1·P d+D_1=0,  b_2·P d+D_2=0.
+
+With the label unknown, take the maximum among the four
+ordered label pairs in common plus coordinates, using U on the
+minus temperatures and their corresponding physical feasibility
+constraints. These maxima exist by compactness. For bounded c_T
+and T tending to zero,
+
+    D_*-O(sqrt(T)) <= R_3(T,delta) <= D_*+O(T).                  (12)
+
+For the lower bound shrink both endpoints of a maximizing pair
+towards the same strictly interior, uniform-temperature parameter
+at midpoint mass with midpoint calibration coefficients. Shrink
+by a fraction sqrt(T). The Taylor equations persist and each
+endpoint now permits perturbations of radius b_*=constant times
+sqrt(T). The noiseless difference is O(T^3) in C^2 in normalized
+age. Apply the prior bound above to the shrunk gap. The argument
+allows different labels for the two bases because the nuisance
+features coincide in common plus coordinates. For the upper bound
+take fixed ages 0,T/2,T and output the midpoint of the compatible
+target interval. Compactness and closed constraints give Borel
+extrema on the closed set of feasible readings. Define the
+estimate arbitrarily outside that set. Any compatible chord has
+its first three Taylor coefficients bounded by O(T^3), O(T^2)
+and O(T), found by interpolating at those ages
+and bounding the third-order remainder using compactness.
+Mix the two endpoints toward the same interior parameter by
+a fraction C T and repair the resulting three defects by a
+perturbation in V_0,V_1,V_2 at one endpoint. The repair has norm
+O(T) with a constant independent of C when C T<=1. Taking C
+large enough gives enough slack for the repair in every affine
+parameter inequality. The repaired pair is feasible in its own
+labels and its target gap changes by O(T). This bounds half
+the compatible diameter by D_*+O(T), proving (12).
+
+The lower bounds also apply if each query has a fresh independent
+N(0,sigma^2) error, even at repeats, as in Theory sections 25–26.
+A controller for the bounded-error experiment can simulate the
+additional noise using independent random numbers. For N>=4,
+repeat the four certificate ages n_i>=1 times each with sum n_i<=N
+and integrate the four sample means against the same weights nu_i.
+Its risk is at most the right-hand side of (8) plus
+sqrt(2/pi) sigma (sum_i nu_i^2/n_i)^(1/2). In particular when
+sigma=o(T^3), four queries retain the exact leading value (9)
+and the strict gap (11) persists. Equation (8) gives finite-time
+equality in the bounded-error experiment.
+
+5. Obstruction to the independent quadratic allocation
+
+Exact moment cancellation of 1,t,t^2 is suboptimal here. The
+unique attained dual has mu_0<0, mu_1<0 and mu_2=0. The old
+subcritical six-age allocation also fails as a set of observations
+with any estimator. In the independent quadratic problem its normalized
+short-time ages tend to the degree-five Chebyshev extrema
+s_i^5=(1-cos(i pi/5))/2, i=0,...,5. The interior cubic contacts
+1/4 and 3/4 are separated from these limits. The exact
+finite-design criterion in section 3 already proves strict loss.
+
+A quantitative loss also follows with a fixed pre-seed pair.
+Write W(s)=s(s-1)(s-1/2) and choose 0<eta<=1. Set
+
+    P_eta(s)=(1-eta/128)[C_3(2s-1)+eta W(s)],
+    L_eta=[s^3]P_eta=32+3eta/4-eta^2/128>32.
+
+At the two ends |P_eta|=1-eta/128. At the four interior
+degree-five extrema |C_3(2s-1)|<= (1+sqrt(5))/4 and
+|W(s)|<=1/8, so the value is strictly within [-1,1]. Replace
+the q_j in section 3 by the coefficients of P_eta. The resulting
+residual divided by 2delta is P_eta+O(T) uniformly. It is bounded
+by one on the degree-five ages or any deterministic designs
+whose normalized ages tend to those six limits. Choose eta
+small and fixed so that (L_eta/32)c_+<c_bar. The resulting
+chord has limit (6) with c replaced by (L_eta/32)c_T, hence
+the same physical and calibration feasibility. Prescribing
+opposite errors of half the separation on the sampled ages
+gives two fixed physical inputs with identical sampled readings.
+Their half gap exceeds (9) by
+
+    (L_eta-32) beta_3 c_T + O(T),
+
+uniformly on the compact c_T interval. This establishes a positive
+short-time separation even when the transplanted design uses six
+samples and arbitrary processing of them.
+
+6. Source checks
+
+The centered matrix, port and target agree with the raw star and
+reflection definitions at lines 32–58 of
+/Users/macstudio/omega/trureturing/D5/S3/Observer/Linear/FourVertexPortPulses.lean,
+with strict positive edges proved from the same construction.
+The local Theory and research checks covered the following sources.
+
+- docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md
+  in /Users/macstudio/omega/trureturing-source-theories, sections
+  25 and 26. These give the unit capacities and actual positive
+  graph, and treat the causal uncalibrated mass window.
+- ../four-vertex-low-query-causal-20261201/proof-revised.txt,
+  sections 1–3. This supplies the uncalibrated low-query comparison
+  and the uniform divided-difference technique. SHA-256
+  09be377cab965646968f234791275262c551ffeaf61ebd66238ca8c08b174b9f.
+- ../four-vertex-positive-state-critical-risk/finite-horizon-mass-dual.txt,
+  sections 1–4. Its raw physical difference set and endpoint
+  realization give (2). SHA-256
+  bb4b854595a06634f157fe158ed0f8cf98aa5dba5ec85366d74bc0b54ec23a1d.
+- ../four-vertex-port-mass-slab.proof.txt, sections 1–4. The target,
+  material-coordinate convention and positive family agree.
+  This work uses a separate noisy mass observation. SHA-256
+  f9cfd33a48ab59738c392be3f4b03f1caf2de700f4d36f1a543efc0d04280324.
+- ../four-vertex-exact-drift-optimal-design/proof.txt, sections
+  1–2,4,6. Its independent calibration quotient has a six-age
+  alternant at its subcritical T^5 scale. The adaptive Gaussian
+  innovation and truncation argument in section 4 above uses
+  its section 6 method with the present three physical nuisance
+  directions. SHA-256
+  56d2daf874618356129305699de8a27759d6dffe893f7489868228ad1b6a86b9.
+- ../four-vertex-gaussian-polynomial-drift-risk.txt and
+  ../four-vertex-port-randomized-bounded-intercept.proof.txt.
+  These analyze fixed-profile Gaussian polynomial drift and the
+  bounded raw stationary intercept, respectively.
+
+Local title and text searches in Theory and research for the
+four-vertex port, the mass slab and coupled polynomial calibration
+found the above overlaps. The active mass-proportional calibration
+faces, the exact nonzero lower moments, and the cubic-scale risk
+and allocation comparison here use the new joint parameter set.
+
+Replay with python3 -B replay.py. The high-precision replay uses
+the original vertex matrix on both labels and checks the moments,
+the primal and dual certificate, the physical endpoint constraints,
+and the larger gap feasible on the six independent-drift ages.
+For M=H=1, gamma=1/1024, q=gamma^2 and T=1/256, the replay gives
+normalized contacts (0,0.249984738592,0.749984737971,1) on both
+labels. The risk is approximately 0.002089558778 and the lower
+bound at the six independently optimal ages is 0.002136966119.

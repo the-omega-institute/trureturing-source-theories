@@ -1,0 +1,449 @@
+Independent audit of the physical four-vertex minimax result
+2 December 2026
+
+Verdict
+
+Verified for the stated positive mass-proportional calibration sector.
+For fixed admissible graph and slab parameters and sufficiently short
+positive horizons, four queries attain the whole-record bounded-error
+risk. A uniform positive gap separates every policy with a hard cap of
+three, including causal policies with private seeds. The same four
+ages and affine estimator work for either known label and for an
+unknown label. The result concerns the specified mass-proportional
+coefficient boxes and active faces. Arbitrary coupling is outside its
+scope.
+
+1. Physical graph and reduction of both labels
+
+Write P=I-11^T/4, b=e_0, x=(-3,0,1,2)/sqrt(14), E=1^perp,
+lambda=M/8, g=gamma, a=sqrt(2)g. Use the orthonormal centered basis
+zeta=(3,-1,-1,-1)/sqrt(12), u=(0,1,-2,1)/sqrt(6), h=(0,-1,0,1)/sqrt(2).
+In the vertex source, the star matrix multiplied by g/2 sends zeta
+to -a u, sends u to -a zeta-(g/2)u, and sends h to (g/2)h. The
+term q(vh_raw^T+h_raw v^T)/(2 sqrt(3)), with v=sqrt(6)u and
+h_raw=sqrt(2)h, is exactly q(uh^T+hu^T). Thus the plus centered
+operator is
+
+    K = [[lambda,-a,0],[-a,lambda-g/2,q],[0,q,lambda+g/2]].
+
+The full operator kills 1. The perturbation of lambda P has norm at
+most sqrt(2 a^2+g^2/2)+q <= 4g+q < M/32. Each off-diagonal entry
+of lambda P is -M/32. Conjugation by U=I-2uu^T preserves the norm
+bound on the minus graph, so both graphs have strictly positive
+conductances and strictly positive centered eigenvalues. The
+generator -L is conservative with nonnegative off-diagonal entries,
+so exp(-tL) preserves mass and nonnegativity with unit capacities.
+For example shift -L by a positive multiple of I and use the
+nonnegative exponential series. Pb=(sqrt(3)/2)zeta is cyclic since
+the first two Krylov steps add the coordinates -a and -aq.
+
+U is orthogonal, fixes b, x and 1, and takes the plus basis to
+(zeta,-u,h). Thus k_-(t)=U k_+(t), f_-(t)=U f_+(t), and a
+temperature p for the minus graph has in plus coordinates the
+temperature z=U p, with the same raw signal, mass and target.
+Its coordinate constraints in that description are U z>=0.
+A plus temperature instead has z>=0. For instance U e_1 has
+component -1/3 at vertex 3. The reflection is a signal reduction
+and physical admissibility must be checked in each native graph.
+Write B_+=I and B_-=U in these common coordinates, so joint
+unknown-label chords are the four ordered differences of the two
+polytopes with inequalities B_label z>=0 and common mass and
+calibration inequalities. There is no need to equate these four
+difference sets. The common dual bounds each individual input,
+and the whole-record lower pair can be realized within either
+one label.
+
+2. Exact physical chord geometry
+
+The raw reading is m/4+f(t)^T Pp+alpha_0+alpha_1 t+alpha_2 t^2+e(t).
+At mass m in [m0,H], the coefficient box is the product of
+[l_j m,u_j m], with l=(0,0,-rho), u=(eps0,eps1,rho).
+For a same-label difference d=p^+-p^-, let s=1^T d and
+J(d)=max(sum d_i^+,sum d_i^-). Necessity gives J(d)<=H and
+|s|<=w=H-m0. The greatest pair of masses with difference s is
+M_+=H-(-s)_+, M_-=H-(s)_+. Any other allowed pair subtracts a
+common r>=0, and the jth interval for D_j at that pair is
+
+    [l_j M_+-u_j M_-+(u_j-l_j)r,
+     u_j M_+-l_j M_--(u_j-l_j)r].
+
+Hence the exact joint difference set uses the Cartesian product
+of the intervals at r=0, in addition to the two raw chord bounds.
+To realize a difference, add the common vector (H-J(d))1/4 to
+d^+ and d^-. These temperatures have precisely the two maximal
+masses. The coefficient differences can be lifted independently
+at those masses using their interval sums. In particular
+
+    -eps_j M_- <= D_j <= eps_j M_+, j=0,1,
+    |D_2| <= rho(2H-|s|).
+
+The temperatures have positive coordinate reserve if J(d)<H.
+When the quadratic inequality is strict, the choices
+alpha_2^+=M_+ D_2/(M_++M_-) and
+alpha_2^-=-M_- D_2/(M_++M_-) have strict reserve. On the face
+s=w, D_j=eps_j H for j=0,1, the lift attains the upper mass
+and gain bounds on the high endpoint and lower bounds on the
+low endpoint.
+
+The support function for residual (v,eta) is the maximum of m C
+over [m0,H], where C=max_i v_i+sum_j max(l_j eta_j,u_j eta_j).
+The support of the raw difference polytope is the sum at both signs.
+On a finite age set the compact primal chord LP maximizes the target
+gap subject to the physical chord constraints and two observation
+inequalities per age. Its dual is attained. Taking the difference
+of the nonnegative multipliers at each age yields the signed measure
+in (4). Equal opposite multipliers can be canceled. A Borel pair
+of opposite errors set to half the signal difference on the age
+set and zero elsewhere shows that half the primal value lower-bounds
+every estimator on that set, including randomized estimators.
+
+3. Four contacts, exact attainment and nonnegative multipliers
+
+For b_j=(-L)^j Pb/j!, write C(y,D_2)=(b_0.y,b_1.y,b_2.y+D_2,b_3.y).
+In ordered coordinates (zeta,u,h,D_2), its determinant is
+-(sqrt(3)/2)^3 lambda a^2 q/2. To check this and the target
+coefficients, the first two centered rows have zeta and u pivots
+sqrt(3)/2 and (sqrt(3)/2)a, while the cubic row has h pivot
+(sqrt(3)/2)lambda a q/2. Direct multiplication gives the entries
+of K^3 zeta as
+
+    lambda^3+a^2(3lambda-g/2), -a K_1, -3lambda a q,
+    K_1=lambda^2+a^2+(lambda-g/2)(2lambda-g/2)+q^2.
+
+Put Q=lambda^2-lambda g/2-a^2>0 and c_b=sqrt(3)/2.
+For the inverse columns V_j=(y_j,d_j) of C, the target coefficients
+beta_j=x.y_j satisfy
+
+    beta_3=2/(sqrt(7)c_b lambda a q),  beta_2=0,
+    beta_1=-beta_3 K_1/6,
+    beta_0=(x.zeta)/c_b-beta_3[(2lambda-g/2)Q+lambda q^2]/6.
+
+Here x.u=0 and x.h=1/sqrt(7). Both lower nonzero coefficients
+are strictly negative and beta_3>0. The V_2 column is pure quadratic
+calibration. The inverse columns transform by U on y_j and identity
+on d_j, so the test functions F_j(t)=f(t)^T y_j+d_j t^2 and
+all beta_j agree exactly across labels.
+
+Let A_0=w/4+H eps0, A_1=H eps1 and c_T=delta/T^3. On the active
+physical face the signal difference is A_0+A_1 t+F_(y,D_2)(t).
+At t=Ts set G_j(s)=T^(-j)F_j(Ts), and
+
+    Q_T(s)=[A_0+A_1 Ts-A_0 F_0(Ts)-A_1 F_1(Ts)]/(2 delta).
+
+The Taylor remainder gives G_j=s^j+O(T^(4-j)) and Q_T=O(T/c_T)
+in C^2, with a smooth extension at T=0 when c_T>0. The four
+values of r=Q_T+sum q_j G_j satisfy (-1,+1,-1,+1) at
+(0,s_1,s_2,1), and r'(s_1)=r'(s_2)=0. At T=0 this is
+32s^3-48s^2+18s-1 with interior ages 1/4 and 3/4. The value rows
+have a Vandermonde coefficient block and zero age block. The
+critical-point rows contribute the age diagonal (-48,48).
+The implicit function theorem gives the branch with O(T) deviations
+uniformly on the compact c_T interval. The derivative converges
+uniformly and the second derivative keeps a strict sign near each
+of the limiting critical points. Thus there are exactly two
+interior critical points, four contacts, and ||r||_infinity=1.
+
+The chord on the active face has (y,D_2) equal to
+-A_0 V_0-A_1 V_1+2 delta sum_j q_j T^(-j)V_j. Its exact signal
+difference is 2 delta r(t/T). Its target gap is x.y. Assign
+e^+=-delta r(t/T) and e^-=+delta r(t/T) to its admissible endpoints.
+The two continuous error curves and both parameter choices are
+fixed before the seed. Equal whole records imply transcript
+equality for each common seed, including ages, repeats, stopping
+and final estimates. The triangle inequality gives worst-case
+absolute loss at least x.y/2.
+
+On the contacts let mu_j=int t^j dnu. The linear system
+int f dnu=x, mu_2=0 is equivalent to int F_j dnu=beta_j.
+The matrix in the G_j basis tends to an invertible Vandermonde
+matrix. The weights T^3 nu_i tend to beta_3 times
+(-16/3,32/3,-32/3,16/3), the weights for the cubic coefficient
+functional at the four limiting nodes. Thus their signs match
+the contacts, and T^3 ||nu||_TV=32 beta_3+O(T).
+Expanding int f dnu through order three with integrated remainder
+O(T^4 ||nu||_TV) yields mu_j=beta_j+O(T) for j=0,1,3.
+In particular mu_0 and mu_1 are negative.
+
+The affine estimator adds the midpoint of the range of
+-m mu_0/4-alpha_0 mu_0-alpha_1 mu_1 to int Y dnu. The residual
+range runs from -m0 mu_0/4 to -H[(1/4+eps0)mu_0+eps1 mu_1],
+so the upper bound is attained by half the chord gap:
+
+    R_N=R_infinity=delta ||nu||_TV-(A_0 mu_0+A_1 mu_1)/2, N>=4,
+    R_infinity=-(A_0 beta_0+A_1 beta_1)/2+32 beta_3 c_T+O(T).
+
+For explicit nonnegative dual multipliers, use the gap objective
+before division by two. At each contact put |nu_i|>0 on its
+active signed data inequality. Write a_j=-mu_j>0 for j=0,1 and
+d_0=a_0/4. On the high endpoint, the residual normal equals
+
+    (d_0+eps0 a_0+eps1 a_1) grad(m-H)
+         + a_0 grad(alpha_0-eps0 m) + a_1 grad(alpha_1-eps1 m).
+
+On the low endpoint, the negative residual normal equals
+
+    d_0 grad(m0-m) + a_0 grad(-alpha_0) + a_1 grad(-alpha_1).
+
+Every multiplier is nonnegative in each native coordinate system.
+The residual extrema occur at the constructed endpoints and
+integrating the signed contact conditions gives the same gap.
+This explicit certificate also proves whole-interval attainment
+without invoking an infinite-dimensional duality theorem.
+
+For any optimal measure, evaluating its upper bound at the same
+chord forces equality in both the support and error bounds. Since
+delta>0, its support is contained in the contact set with the indicated
+signs. Supporting the physical endpoints forces the centered
+residual to vanish by variations at fixed mass and calibration
+in arbitrary directions in E. Strict quadratic reserve forces
+mu_2=0. The contact system fixes all four nonzero weights. Finite
+LP attainment then proves strict loss for every fixed support
+missing a contact, even if it has more than four ages. For an
+unknown label, restrict that lower bound to a known label. A
+four-query fixed design restricted to positive ages approaches
+the same infimum by moving age zero slightly and solving the
+moment equations again. Exact fixed-support equality uses zero.
+
+4. Exact condition on the noise ratio
+
+For the limiting branch, let (y_base,d_base)=-A_0 V_0-A_1 V_1.
+In a particular native label put
+
+    d_base,raw = y_base+(w/4)1, B=64 y_3,
+    d(c)=d_base,raw+c B, D_2(c)=d_base+64 c d_3.
+
+The exact strict inequalities for this limiting chord are
+J(d(c))<H and |D_2(c)|<rho(H+m0), with s=w and D_0,D_1 on
+their indicated faces. Since s=w>0, J is the maximum of
+sum_{i in S} d_i over vertex subsets S. Explicitly the positive
+upper reserve endpoint c_edge is the minimum of (K-A)/B_row
+over the following rows with B_row>0:
+
+    (A,B_row,K) = (sum_S d_base,raw, sum_S B, H), every S,
+    (A,B_row,K) = (+d_base,+64 d_3,rho(H+m0)),
+    (A,B_row,K) = (-d_base,-64 d_3,rho(H+m0)).
+
+This description assumes the strict baseline at c=0 from (7).
+Every row with nonpositive slope then stays strict. At least one
+subset has positive slope because y_3 is centered and nonzero.
+For a two-label statement take the minimum of both native
+thresholds. The proof's condition (7), including c_bar itself,
+is precisely 0<c_bar<c_edge under this strict baseline. It is
+nonempty by the proposed small-parameter construction, since
+the inverse jet columns are fixed and finite and the widths,
+offsets, slope bound and c_bar can all be made small.
+
+The audited uniform assertion fixes 0<c_-<=c_+<c_bar, assumes
+c_-<=delta/T^3<=c_+, and then takes 0<T<T_0. For a fixed positive
+limit c in the strict sector this is equivalent locally to
+enclosing c in one such compact interval, with room for a
+larger ratio c' used in the three-query argument. At finite T,
+the exact feasibility test for the constructed contact chord is
+J(y_T+(w/4)1)<=H and |D_(2,T)|<=rho(H+m0), in each label where
+it is used. Use strict inequalities for the endpoint reserve
+arguments. The limiting cutoff characterizes these strict
+limiting-chord inequalities. It leaves the boundary, ratios
+tending to zero, and other active-face regimes unclassified.
+The compact-sector theorem does not give an explicit T_0 or a
+global necessary-and-sufficient minimax threshold.
+
+5. Strict three-query gap under private randomization
+
+Take c_+<c'<c_bar. Use the physical exact chord built at c'T^3
+as two base inputs, with e=0 under the actual error budget.
+Its contrast is O(T^3) in C^2 of normalized age. Its two
+endpoints have uniform coordinate and quadratic reserve, so a
+fixed ball of coefficient perturbations in V_0,V_1,V_2 is
+admissible, preserving their respective masses and active
+alpha_0,alpha_1 faces. The common nuisance rows are
+(G_0(s),T G_1(s),T^2 G_2(s)). For any list of at most three
+distinct ages, extend to three and take Newton divided differences
+on successive prefixes. The transformed unscaled monomial matrix
+has unit diagonal and bounded entries. C^2 control via the
+mean-value divided difference bound makes its perturbation
+uniformly small without an age-separation assumption. The right
+side is O(T^3), so undoing the scalings gives a shift of norm O(T).
+The minimum-norm shift for the observed prefix is no larger.
+Repeats add the same equation.
+
+For each sign, choose the perturbation coefficients from
+N(0,b_*^2 I_3), ultimately restricted to norm at most b_*, with
+the same fixed, feasible b_*>0 at both bases. For the untruncated
+law, freeze a seed and a numerical prefix. The conditional
+Gaussian has minimum-norm mean for the affine constraints and
+covariance b_*^2 times the projection onto their null space.
+Induction conditions on each new row because that row is a
+function of the preceding replies. This remains valid for Borel,
+discontinuous age rules. Use dummy zero rows after stopping.
+
+At a common transcript, let z_* be the terminal minimum-norm
+interpolating shift between the two base responses. Prefix
+minimum-norm shifts are its projections onto the prefix row
+spans. At a row with orthogonal innovation v, the two predictive
+means differ by v.z_* up to sign and the common variance is
+b_*^2 ||v||^2. A dependent row gives equal conditional point
+masses by interpolation. The nonzero innovation unit vectors
+are orthonormal along the path, so the sum of Gaussian
+conditional KL costs is at most ||z_*||^2/(2 b_*^2) pathwise.
+The KL chain rule and Pinsker give O(T/b_*) total variation,
+uniformly over policies, including the independent seed.
+
+For the truncation, append the same standard Gaussian kernel to
+each transcript. Project it onto the terminal row null space,
+multiply by b_*, and add the sign-dependent conditional mean.
+This reconstructs the respective posterior coefficient vectors.
+On a common augmented transcript they differ by z_* with norm
+O(T). Their radius cutoff tests can disagree only in a shell of
+width O(T) around b_* for the first reconstruction. Its
+unconditional coefficient law is N(0,b_*^2 I_3), so the shell
+probability is O(T/b_*). For any event, compare the two augmented
+measures first on the same cutoff, then bound the mismatch by
+this shell probability. Divide by the same fixed positive
+cutoff probability on both signs. Projection back to the
+transcript preserves the O(T/b_*) bound.
+
+Clip the estimate to [-3H/sqrt(14),2H/sqrt(14)]. The truncated
+priors have the original base target means by symmetry.
+Averaging signed target-minus-estimate loss for the higher mean
+and estimate-minus-target for the lower mean gives half the base
+target gap minus at most half the target range length times the
+transcript total variation. Both prior draws are complete
+physical inputs chosen independently of the seed. For each
+policy the supremum over fixed admissible inputs dominates this
+Bayes average. This yields
+
+    R_3(T,delta) >= R_infinity(T,c'T^3)-O(T)
+                 >= R_infinity(T,delta)+32 beta_3(c'-c_+)-O(T).
+
+Shrinking T_0 gives a strict uniform gap. The identical-record
+pair proves the whole-record lower bound. The two localized
+priors give the stronger three-query lower bound.
+
+The auxiliary leading three-query LP also checks out. In common
+coordinates maximize the half gap over the same-label or four
+ordered label regions after setting Taylor coefficients 0,1,2
+of the contrast to zero. Let D_* denote the resulting maximum.
+Mix both maximizing endpoints by sqrt(T) towards the common
+interior point with uniform temperature, midpoint mass, midpoint
+offset and slope within their mass intervals, and alpha_2=0.
+This preserves the Taylor equations, leaves an O(T^3) signal in
+normalized C^2, and gives b_* of order sqrt(T), proving the
+lower error O(sqrt(T)). In the fixed design 0,T/2,T, differences
+of compatible noiseless readings are O(T^3) at the nodes.
+Quadratic interpolation after subtracting the uniform cubic
+Taylor remainder bounds the three unscaled defects by
+O(T^3), O(T^2), O(T). Mix each endpoint by C T toward the same
+interior point and repair the defects at one endpoint with
+V_0,V_1,V_2. The repair is O(T) with its bound independent of C,
+so a large fixed C keeps the pair physical in the native labels
+and changes the target gap by O(T). Midpoints of compatible
+target extrema are Borel by compactness of the physical
+parameter sets and give R_3<=D_*+O(T). The same lower bounds
+carry over with fresh additive Gaussian errors by simulation.
+Repeating the four nodes adds at most sqrt(2/pi) sigma
+(sum_i nu_i^2/n_i)^(1/2) to the certificate risk. This gives
+the stated leading comparison when sigma=o(T^3).
+
+6. Fixed-drift comparison, prior Theory and replay scope
+
+Independent unrestricted quadratic calibration quotients out
+1,t,t^2, so a finite-risk affine measure annihilates all
+three. Theory section 25, Proposition 25.2, explains how the
+free constant can absorb uniform heating up to mass H while
+leaving the signal and target fixed, eliminating the lower
+mass bound. The adjacent exact independent-drift proof,
+sections 1, 2, 4 and 6, solves the full unknown-temperature
+problem on that quotient. Its subcritical bounded-error sector
+uses a quintic and six ages at the T^5 scale. The separate
+fixed-profile Gaussian drift calculation has two known
+profiles and a binary target. It already has the cubic scale
+and the same limiting four nodes because its particular
+profile contrast has nonzero cubic coefficient. The present
+full-slab result has four exact finite-time ages, a nonzero
+support term and strict nonzero lower moments. Its offset and
+slope are bounded by the same physical mass. The full signal
+space still has six dimensions. Fixing those two active
+coefficient differences and the mass difference leaves the
+four-dimensional affine signal family used by the certificate.
+
+A transplanted six-age independent quadratic design misses the
+two interior cubic contacts for sufficiently small T. The
+finite-support criterion gives strict loss with any estimator.
+Quantitatively, W(s)=s(s-1)(s-1/2) and
+P_eta=(1-eta/128)(C_3(2s-1)+eta W) have norm strictly below
+one on the six limiting degree-five Chebyshev nodes for
+0<eta<=1. At the endpoints the absolute value is 1-eta/128.
+At the interiors use |C_3(2s-1)|<=(1+sqrt(5))/4 and
+|W|<=1/8. The leading coefficient L_eta=32+3eta/4-eta^2/128
+exceeds 32. Choose fixed eta small enough that
+(L_eta/32)c_+<c_bar. Substituting its coefficients into the
+contact-chord formula gives an admissible difference at the
+six deterministic ages with normalized residual P_eta+O(T).
+A fixed pair with Borel errors on those ages yields a lower
+bound exceeding the four-age risk by
+(L_eta-32) beta_3 c_T+O(T).
+
+Theory sections 25 and 26 treat the same raw positive graphs
+and independent-seed observation semantics without calibration,
+including fresh Gaussian noise. Section 26 supplies
+R_1,R_2 of order H and R_3 comparable to
+max(D,min(H,MT xi)) in the uncalibrated mass window, including
+exact three-query recovery at known mass with exact readings.
+It uses uniform divided-difference bounds and physical
+uniform-ball fibers. Here the Gaussian innovation comparison
+uses three jointly feasible perturbation directions on the
+active calibration and mass faces. It gives a strict
+four-versus-three minimax comparison, plus the leading
+three-query LP for the coupled experiment. The constants and
+short-time horizon may depend on the fixed positive graph and
+slab parameters. The prior uncalibrated and unrestricted-drift
+results have distinct parameter sets. The earlier mass-slab
+statistical proof also includes an independent auxiliary mass
+reading with its own precision. The current result uses the
+single raw port and the physically coupled calibration bounds.
+
+The supplied replay exited 0 for both labels and at T=1/32 and
+T=1/256. It imports the adjacent independent-drift replay,
+checks an age grid and fits the contact equations numerically.
+The analytical derivative and causal arguments above supply
+continuum coverage and the policy lower bound.
+
+I separately built both raw 4x4 matrices from the vertex entries.
+SymPy checked both conjugations, the mixed jet determinant, the
+beta formulas and cubic weights exactly. Rational enumeration
+checked the nested gain intervals and maximal-mass lifts on
+4105 feasible physical differences with both mass signs. The
+independent numerical fit used matrix power series up to order
+64, eliminating the four contact-value coefficients linearly
+before solving the two stationary equations. Raw matrix
+exponentials checked contact responses and moment equations.
+A coefficient sum with the exponential derivative tail bound
+checked positive r''' on the normalized interval for the sampled
+instances. The degree-five contact system was solved separately
+to compare the six unrestricted-drift nodes. I also tested the reserve edge from
+both sides at T=1/4096 and the three-row nuisance shift on
+clustered ages separated by 1e-19 and on the spread nodes.
+The separate numerical runs at 80 and 115 decimal digits agree
+within 1e-55 for the checked ages and risks. These numerical
+checks concern the listed instances. Both exact risk and the
+uniform private-seed lower bound were independently derived
+above. The terminal result records the numerical values.
+
+Sources checked
+
+../four-vertex-mass-coupled-causal-20261202/proof.txt
+SHA-256 909c7aec696c221d39029a0bcfda3c29fbea1e8197172da549b8d09c845a6e90
+../four-vertex-mass-coupled-causal-20261202/replay.py
+SHA-256 74ce1b5bc52a8844f7e6c9c0b1f4bfd1cf4aee98c970ce5d1c0c4ea45b667067
+/Users/macstudio/omega/trureturing/D5/S3/Observer/Linear/FourVertexPortPulses.lean
+lines 32–58, read as the graph definition
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md
+sections 25 and 26
+../four-vertex-low-query-causal-20261201/proof-revised.txt
+../four-vertex-positive-state-critical-risk/finite-horizon-mass-dual.txt
+../four-vertex-exact-drift-optimal-design/proof.txt
+../four-vertex-gaussian-polynomial-drift-risk.txt
+../four-vertex-port-mass-slab.proof.txt
+../four-vertex-port-randomized-bounded-intercept.proof.txt
+The exact independent-drift, revised low-query and finite-horizon
+mass-dual hashes cited in the proof match the checked files.
