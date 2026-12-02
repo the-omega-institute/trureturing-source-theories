@@ -1,0 +1,66 @@
+{
+  "status": "CERTIFIED",
+  "value": [
+    "29/96",
+    "-17/96"
+  ],
+  "rho": [
+    "-41/96",
+    "29/96"
+  ],
+  "closed_A_phases": 36,
+  "macro_inequalities": 108,
+  "tight_macro_inequalities": 35,
+  "compressed_returns": 65,
+  "return_minima_groups": 11,
+  "physical_states": 90,
+  "physical_arcs": 162,
+  "tight_physical_arcs": 89,
+  "all_Alice_words_brute_Bob": 336,
+  "brute_horizon": 6,
+  "period": "QQPQPQQPQPQP",
+  "strict_period_clips": [
+    [
+      23,
+      "p2"
+    ]
+  ],
+  "robust_interval": {
+    "closed_interval": [
+      [
+        "499/10000",
+        "0"
+      ],
+      [
+        "501/10000",
+        "0"
+      ]
+    ],
+    "inequalities_per_endpoint": 108,
+    "tight_inequalities_throughout": 35,
+    "minimum_positive_endpoint_residual": [
+      "-1/48",
+      "1/48"
+    ],
+    "minimum_positive_location": [
+      "L",
+      6,
+      "P",
+      "left"
+    ],
+    "nearby_u3_Q_guard_equality": [
+      "5",
+      "-7/2"
+    ],
+    "controlling_W_lower_P_guard_equality": [
+      "-7",
+      "5"
+    ]
+  },
+  "input_sha256": {
+    "proof.txt": "c8de81239d7a0d88804e7332c47b48c46bd33a6f05c9546a7a55df26f172ed16",
+    "certificate.json": "06991c70b3b5f467fe9fbb9532a91a828c5f9172b4b4736511ddf42f8a3b10ff",
+    "verify.py": "fc2cd293c2650975e1a302a27e7761819ca3695d16af5a825e3ec00d8c5fdd80",
+    "exact_explore.py": "eaa7ae5b2133edfc4e738c15eea3e78e918f2463d1d461939d6b95b8a672d61b"
+  }
+}

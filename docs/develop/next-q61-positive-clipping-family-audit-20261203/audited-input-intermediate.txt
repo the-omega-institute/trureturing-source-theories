@@ -1,0 +1,187 @@
+Exact finite reduction for every positive clipping perturbation
+
+In the primitive Meyerovitch–Young Q6.1 fixture of proof.txt, replace
+the single perturbation e=1/20 by any 0<e<b. The constants are
+T=sqrt(2), a=T-1, b=1-T/2, L=T/2=a+b, lambda=(T-1)/8 and
+c_±=(2±T)/4. The lower clip on p2 is a+e. All other physical
+parameters and matrices are those of proof.txt. Write V(e) for
+the original offline value with free endpoints.
+
+For every such e in Q(sqrt(2)), a terminating exact algorithm gives
+V(e) in Q(sqrt(2)) and a reachable periodic attaining itinerary.
+The algorithm is proved below on the full parameter interval, not
+by assuming that piecewise affine dynamics have a finite quotient.
+The same rate and periodicity assertions hold over the real
+interval with the finite reduction interpreted over the real
+coefficient field. On every compact subinterval of (0,b), the
+function V is continuous, nonincreasing and piecewise affine with
+finitely many pieces. The exact scale at the original irrational
+fixture is quadratic:
+
+  c_- e^2/(400L) <= lambda-V(e) <= 2 c_+ e^2/L.             (1)
+
+The two graphs remain primitive and the only altered entry is one
+payoff on p2. All conclusions below use the actual executed Alice
+words and the exact Bob minimum. At e=0 the separately certified
+irrational attainment and strict loss for each periodic word apply.
+
+1. Physical dynamics and a uniform hitting estimate.
+
+Use the phase x and exact additive affine potential of proof.txt.
+At visits to A the complete words P=p1 p2 and Q=q1 q2, and the
+marker r, have respective durations 2,2,1. Their exact phases and
+nonnegative losses are
+
+  P(x)=clip_[a+e,L](x+a),
+  ell_P(x)=c_+(e-x) for x<e, 0 for e<=x<=b,
+           c_-(x-b) for x>b;
+  Q(x)=max(0,x-b), ell_Q(x)=c_+(b-x)_+;
+  r(x)=0, ell_r(x)=1+c_-x.
+
+The proof of the identities in §3 of proof.txt is unchanged for
+0<e<b. In particular the intermediate p1 clip and subsequent p2
+clip have the same sign when both upper clips contribute. The phase
+lies in [0,L], all exits with strict clips reset to one of 0,L,a+e,
+and every zero-loss move is the rotation by a modulo L. At x=b
+the two zero-loss choices reach 0 and L, both reset origins. At x=e
+the zero-loss P reaches a+e. There is no zero-loss move at x in [0,e).
+
+Here is an explicit uniform hitting estimate for the rotation.
+Set omega=a/L=2-sqrt(2). For any positive integer q choose the
+nearest integer p to q omega. The nonzero integer
+|(p-2q)^2-2q^2| is at least one. Factoring it bounds
+|q omega-p| below by 1/(2 sqrt(2) q+1/2), which is at least 1/(4q).
+By the elementary pigeonhole form of Dirichlet's inequality, for
+any integer N>=2 there are integers p,q with 1<=q<=N and
+|q omega-p|<=1/N. Reducing p/q retains this last bound and then
+q>=N/4. Consequently the first q rotation positions are each
+within circular distance 1/N of a permutation of the q-point
+uniform grid, using |omega-p/q|<=1/(Nq). Every point of the
+circle is within 1/N+1/(2q)<=3/N of that orbit segment,
+uniformly in the starting phase. With N_e=ceil(24L/e), every
+rotating phase therefore enters [3e/8,5e/8] in fewer than N_e
+steps. The argument includes any choices at the split endpoints
+because they agree modulo L.
+
+2. Finite graph and exact value.
+
+From the finitely many origins 0,L,a+e and the actual starting
+phase 1/2, follow each zero-loss branch until a reset origin,
+a tie at b, or a point in [0,e). At a tie both successors are
+already among the reset origins. The hitting bound, or simply
+density of the irrational circle rotation, ensures finite length
+uniformly in the start. From B, the compulsory p2 sends the
+initial phase to max(1/2,a+e), one of these origins. From C the
+compulsory q2 sends the initial phase to a, which is the single
+uncut Q successor of L. At every retained phase all strictly
+clipped moves and r end at one of the displayed reset origins.
+Thus the finite set just constructed is invariant under every
+legal macro, and contains all A-visit phases of every legal word.
+Keep only vertices and arcs reachable from an actual start.
+
+Every finite macro word has total payoff equal to lambda times
+its physical duration minus the summed loss plus a bounded
+endpoint potential contribution. The initial and incomplete last
+physical edges affect that bounded term by a finite constant.
+For any finite path in the reachable graph, successive removal
+of repeated vertices splits the path into cycles and a bounded
+simple remainder. The lowest cycle quotient
+
+  r(e)=min_C (sum of ell_Z(x) on C)/(sum of physical durations)
+
+therefore bounds the loss rate of all long paths from below.
+A path to a minimizing cycle followed by its actual legal
+repetition gives the reverse bound. It also yields compatible
+physical words at every sufficiently large horizon by taking a
+prefix of the trajectory. Hence V(e)=lambda-r(e) and periodic
+attainment uses a genuine reachable phase. All quantities and
+comparisons in this finite calculation are exact in Q(sqrt(2))
+for field inputs e. The value is strictly below lambda for
+every e>0: a zero-loss nonempty cycle would be a positive
+number of rotations by a modulo L, and omega is irrational.
+
+On compact parameter intervals bounded away from 0, the orbit
+bound makes the lengths of uninterrupted translations uniformly
+finite. Their phases arise from adding known sums of a and -b to
+one of the finite origins, so each candidate phase is affine in e.
+Each guard, equality of two phase expressions, and transition-cost
+formula changes only on finitely many intermediate linear boundaries.
+Between them the phase graph, the reachable vertices and the finite
+set of simple cycles are combinatorially fixed, with affine costs.
+The cycle quotient is the lower envelope of finitely many affine
+functions. This gives the finite piecewise affine conclusion.
+Continuity at the boundaries follows directly from the physical
+game. Increasing e decreases only the (0,1) payoff entry of p2,
+whose multiplicity in any N-edge word is at most ceil(N/2).
+Each finite value is therefore nonincreasing and has modulus at
+most ceil(N/2)|e-e'|. Dividing by N and passing to the known rate
+gives |V(e)-V(e')|<=|e-e'|/2.
+
+3. Bounds for the rate drop as e tends to zero.
+
+For the upper bound on the cost r(e), follow the zero-loss
+rotation whenever x>=e, choosing Q at x=b, and choose P when
+x<e. Every first hit of this region resets to u=a+e. Starting
+from u, the subsequent first hit occurs after j zero-loss macros,
+where x_j is congruent to e+(j+1)a modulo L. Since 0<=x_j<e,
+the distance to an integer of (j+1)omega is at most e/L.
+The quadratic norm estimate gives j+1>=L/(4e).
+The cycle back to u uses 2(j+1) physical edges and has one
+nonzero loss, c_+(e-x_j)<=c_+e. It is reachable from a physical
+start by the same rule. This proves r(e)<=2 c_+ e^2/L.
+
+For the lower bound, consider any consecutive block of N_e
+macros. If it contains r, its loss is at least 1. Otherwise
+compare all its phases to the ideal rotation from its initial
+phase. A P or Q transition is the ideal shift plus a signed
+clipping displacement of absolute size at most ell/c_-.
+This is the discrepancy from x+a for P and from x-b for Q,
+viewed modulo L. If the block has total loss less than c_-e/8,
+the cumulative circular discrepancy is less than e/8 at every
+step. At an ideal orbit position in [3e/8,5e/8] before the last
+macro, the actual phase is then in [e/4,3e/4]. Either P or Q
+from there has clipping loss at least c_-e/4, since 0<e<b.
+This contradicts the assumed total. Every such block therefore
+costs at least c_-e/8. Each macro lasts at most two physical
+edges and N_e<=25L/e. Passing to arbitrarily long words gives
+r(e)>=c_- e/(16 N_e)>=c_- e^2/(400L). This proves (1).
+
+4. An exact plateau for large perturbations.
+
+For 1/4<=e<b, the value is lambda-(5T-7)/16=(5-3T)/16.
+The two-macro cycle Q then P at L has physical duration four,
+a single loss c_-(a-b), and returns to L for any such e.
+It is reachable by applying P at the physical A-start phase 1/2.
+Its loss quotient is r_*=(5T-7)/16. By monotonicity of r(e),
+it suffices to certify r(1/4)>=r_*.
+
+At e=1/4 the four zero-loss chains, including the first phase
+in the hole at their ends, are
+
+  0: [0]
+  L: [L,a,a-b]
+  u: [a+1/4,a+1/4-b,a+1/4-2b]
+  S: [1/2,1/2-b].
+
+They are disjoint and include all reset origins and starts.
+All other choices land at a reset origin, as in section 2.
+On a phase that is the j-th position in its chain put
+D(x)=D_origin-2j r_* with D_L=(-10+7T)/16 and the other
+three origin values zero. Using the literal P,Q,r loss formulas,
+the minimum of ell_Z(x)-r_* duration(Z)+D(x)-D(Z(x)) over the
+three choices at each position, in the displayed order, is
+
+  0: [1-9T/16]
+  L: [0,0,(19-13T)/8]
+  u: [0,0,(25-17T)/8]
+  S: [0,(30-21T)/16].
+
+All entries are nonnegative by rational squaring. Telescoping
+gives the lower rate certificate. Monotonicity and the same
+attaining cycle prove the plateau over the whole stated interval.
+
+This exact family computation extends the externally anchored
+primitive example. The unrestricted algorithm and field questions
+of Meyerovitch–Young remain open in this analysis. Source:
+arXiv:2603.21449v1, §§4 and 6.1. Physical input and arithmetic
+precision are as in proof.txt of this directory.

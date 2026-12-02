@@ -1,0 +1,100 @@
+**Theorem 47.1 (Exact value at and around $e=1/20$).** For every
+
+$$
+e\in I=[499/10000,501/10000],\qquad
+V(e)=\frac{29-17t}{96},\qquad \rho(e)=\frac{29t-41}{96}.\tag{47.1}
+$$
+
+An attaining physical itinerary from $A$ is $PW^\infty$, where
+
+$$
+W=QQPQPQQPQPQP
+$$
+
+has 24 physical edges. The value and rate attainment hold with every prescribed Alice start and with the original free start. Real parameters in $I$ have the same conclusion; field parameters retain $K$-valued payoffs. No maximality of $I$ is asserted.
+
+*Proof of the finite upper certificate.* At $e_0=1/20$ the complete $A$-phase closure consists of four disjoint chains. The lists give all indices $j$, beginning at zero:
+
+$$
+\begin{array}{c|c|l}
+\text{origin}&x_j&\text{coefficient list}\\\hline
+0&0&\text{singleton}\\
+L&-j+c_jt/2&c=(1,2,3,5,6,8,9,10,12,13,15,16,17)\\
+u&e-1-j+d_jt/2&d=(2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24)\\
+S&1/2-j+f_jt/2&f=(0,1,3,4,5)
+\end{array}\tag{47.2}
+$$
+
+There are 36 distinct phases. Every nonlast step is the zero rotation; each terminal phase is in $[0,e_0)$. The nonzero terminal phases are $17t/2-12$, $12t-339/20$, and $5t/2-7/2$. No phase equals $e_0$ or $b$. Every alternative choice resets, so this is exhaustive, including all actual starts.
+
+Put $\rho=(29t-41)/96$ and
+
+$$
+D_0=(994-703t)/240,\quad D_L=(-194+137t)/240,\quad D_u=0,\quad D_S=1,
+\qquad D(x_j)=D_{\rm origin}-2j\rho.
+$$
+
+The desired inequality for every phase and each $Z=P,Q,r$ is
+
+$$
+\ell_Z(x)-\rho d_Z+D(x)-D(Z(x))\ge0.\tag{47.3}
+$$
+
+Translations give equality. For a reset exit at index $j$, substitute $\ell_Z(x_j)-\rho(2j+d_Z)+D_{\rm origin}-D_{\rm target}$. The exhaustive group minima, over all admissible indices of each type, are:
+
+$$
+\begin{array}{c|c|r|c}
+\text{origin}&\text{exit}&\text{minimizing }j&\text{minimum}\\\hline
+0&r&0&1-\rho\\
+0&Q\text{ low}&0&1/4-2\rho\\
+0&P\text{ low}&0&(241-169t)/48\\
+L&r&12&(-1691+1535t)/480\\
+L&Q\text{ low}&4&(17-5t)/240\\
+L&P\text{ upper}&11&0\\
+L&P\text{ low}&12&(2897-2045t)/240\\
+u&r&16&(-1691+1535t)/480\\
+u&Q\text{ low}&3&0\\
+u&P\text{ upper}&15&0\\
+u&P\text{ low}&16&(817-577t)/48
+\end{array}\tag{47.4}
+$$
+
+Every nonzero entry is positive by exact rational squaring; for the close positive differences the integer norm certificates are $959$, $28559$, and $1631$, respectively. In the $S$ chain every nontranslation exit has residual at least $1-10\rho>0$, since its index is at most four and reset potentials are nonpositive. Thus all 108 choices satisfy (47.3); 35 are tight. The potential lies in $[-1,1]$. Removing at most the two physical boundary edges and telescoping gives, for every legal word with $N\ge2$,
+
+$$
+C_e(w)\ge\rho(N-2)-2,\qquad B_e(w)<N(\lambda-\rho)+3.\tag{47.5}
+$$
+
+*Proof on the whole interval.* Put $q=e-e_0$. Retain the phase formulas (47.2) and replace the reset potentials by
+
+$$
+D_0(e)=D_0-c_+q,\qquad D_L(e)=D_L+c_-q,\qquad D_u(e)=0,\qquad D_S(e)=1.
+\tag{47.6}
+$$
+
+Every guard comparison and phase difference is affine in $e$. Direct exact endpoint substitution preserves their signs and all 36 labels' distinctness. For reference, the least nonzero guard distances in chains $0,L,u,S$, respectively, are
+
+$$
+\begin{array}{c|c|c}
+&e=499/10000&e=501/10000\\\hline
+0&499/10000&501/10000\\
+L&17t/2-12&17t/2-12\\
+u&49501/10000-7t/2&49499/10000-7t/2\\
+S&35499/10000-5t/2&35501/10000-5t/2
+\end{array}
+$$
+
+All are positive by rational squaring. Every pairwise phase order also agrees at both endpoints; the least pair distances are the two displayed $u$-row expressions. Hence the same successors and branch types apply throughout $I$. For (47.4), the minima change by $q$ exactly in the groups $L:r,Q\text{ low},P\text{ low}$ and $u:r$, and by zero in all other groups. Within each group this derivative holds for every exit index. Each positive minimum with derivative one exceeds $1/10000$. Thus the three additional tight exits stay tight, all positive residuals remain nonnegative, and the $S$ bound still holds because $D_0(e),D_L(e)<0$. Equivalently, all 108 affine residuals are nonnegative at both endpoints; the least positive one there is $(t-1)/48$. The potential remains in $[-1,1]$, so (47.5) holds throughout $I$.
+
+*Proof of the matching physical lower itinerary.* From $L$, $W$ follows the first twelve phases of the $L$ chain. It has five $P$'s and seven $Q$'s. The first eleven macros are uncut; only the final $p_2$ clips, with positive residual $\delta=17t/2-12=5a-7b$, returning to $L$. Its preceding $p_1$ has output $9t-12<1$, so this is the sole strict physical clip. Every $P$ input is at least $5t-7>501/10000$. Therefore the same execution is valid throughout $I$, with loss $c_-\delta=(29t-41)/4=24\rho$ and common score gain $(29-17t)/4$.
+
+From actual $A$ scores $(0,0)$ the prelude $P$ reaches $L$, with mean $1/2-t/4$. In particular the literal boundary-horizon formula is
+
+$$
+B_e(PW^n)=3/4-t/2+n(29-17t)/4,\qquad n\ge0.\tag{47.7}
+$$
+
+The finite set of within-period score corrections proves the same limiting rate at every physical horizon. From $B$ use $p_2P$ and from $C$ use $q_2P$, including their actual finite score costs. Combining with (47.5) proves (47.1).
+
+The exact gap $\rho>(2-t)/128000$ sharpens the earlier perturbation bound reserved in §43. The nearby equality $e=5-7t/2$ is a collision/guard boundary of this disjoint 36-label description; it is not asserted to be the end of $W$'s optimality. Its first lower-$P$ guard contact instead occurs at $e=5t-7$. Neither is used to claim a maximal stability interval. $\square$
+

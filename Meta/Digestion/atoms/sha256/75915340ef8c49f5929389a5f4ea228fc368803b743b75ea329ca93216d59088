@@ -1,0 +1,34 @@
+**Theorem 48.1 (The large-parameter plateau).** For $1/4\le e<b$,
+
+$$
+\rho(e)=r_*:=\frac{5t-7}{16},\qquad V(e)=\frac{5-3t}{16}.\tag{48.1}
+$$
+
+The physical cycle $QP$ from $L$ attains this value after a legal prelude, with duration four. The endpoint $e=b$ is not included.
+
+*Proof.* In fact $QP$ is executable for every $0<e<b$: $Q$ takes $L$ to $a$, then upper $P$ returns to $L$. Its only loss is $c_-(a-b)=4r_*$. It is reachable from the actual $A$ start by $P$, so $\rho(e)\le r_*$. By Proposition 45.2, $\rho$ is nondecreasing. It suffices to certify equality at $e=1/4$.
+
+The complete chains there are
+
+$$
+\begin{array}{c|l}
+0&[0]\\
+L&[L,a,a-b]\\
+u&[a+1/4,a+1/4-b,a+1/4-2b]\\
+S&[1/2,1/2-b].
+\end{array}
+$$
+
+Their nine phases are distinct; every nonlast step is uncut $Q$, and every alternative resets. They cover all true starts. Set $D_0=D_u=D_S=0$, $D_L=(-10+7t)/16$ and $D(x_j)=D_{\rm origin}-2jr_*$. The minima of $\ell_Z(x)-r_*d_Z+D(x)-D(Z(x))$ over all three choices at each phase, in the displayed chain order, are
+
+$$
+\begin{array}{c|l}
+0&[1-9t/16]\\
+L&[0,0,(19-13t)/8]\\
+u&[0,0,(25-17t)/8]\\
+S&[0,(30-21t)/16].
+\end{array}
+$$
+
+These are exhaustive minima of 27 inequalities. Positivity follows respectively from $16^2>2\cdot9^2$, $19^2>2\cdot13^2$, $25^2>2\cdot17^2$, and $30^2>2\cdot21^2$. Telescoping, retaining the physical durations $2,2,1$ and at most two boundary edges as before, gives $\rho(1/4)\ge r_*$. Monotonicity and the same $QP$ cycle prove (48.1). $\square$
+

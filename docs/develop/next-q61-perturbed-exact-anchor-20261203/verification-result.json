@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "value": [
+    "29/96",
+    "-17/96"
+  ],
+  "rho": [
+    "-41/96",
+    "29/96"
+  ],
+  "closed_A_phases": 36,
+  "macro_inequalities": 108,
+  "tight_macro_inequalities": 35,
+  "first_clip_arrows": 65,
+  "physical_states": 90,
+  "physical_arcs": 162,
+  "all_Alice_words_tested_with_all_Bob_endpoints": 336,
+  "brute_force_max_horizon": 6,
+  "period": "QQPQPQQPQPQP"
+}

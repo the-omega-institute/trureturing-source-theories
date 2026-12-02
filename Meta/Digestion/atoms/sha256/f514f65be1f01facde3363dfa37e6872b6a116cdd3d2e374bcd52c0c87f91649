@@ -1,0 +1,65 @@
+**Theorem 46.1 (Exact binary-input computation for this fixed family).** Given $e\in K$ in binary rational-coefficient representation with $0<e<b$, an algorithm computes the exact field value $V(e)$ and a succinct legal attaining itinerary in time polynomial in the input bit length. The itinerary specifies a constant-length actual-start prelude and at most three reset-return legs by binary run lengths and exit types. Expanding its physical period is not required to take polynomial time or length.
+
+*Proof: stopping times and return arcs.* Put $e=(A+Bt)/D$ with integers $A,B$ and $D>0$. Choose a power of two $H\ge2\max(1,|A|,|B|,D)$. The nonzero integer norm gives $e>1/(3H^2)$, including when its two coefficients nearly cancel. Set
+
+$$
+J=128H^2+4\ge N_e,\qquad \log J=O(\operatorname{bits}(e)).\tag{46.1}
+$$
+
+For each reset origin $s\in\mathcal R$, take the canonical zero continuation $P$ for $e\le x<b$ and $Q$ for $x\ge b$. At $x=e$, $P$ is uncut; its output $u$ may either end a return or continue canonically. Let $J_s$ be the first incoming canonical phase in $[0,e)$. For $s=0,u$ and $j\ge0$, and for $s=L$ and $j\ge1$, use the unique representative
+
+$$
+x_j=s+ja-kL,\qquad 0\le x_j<L,\qquad |k|\le2J+2.\tag{46.2}
+$$
+
+Handle $s=L,j=0$ separately as the physical phase $L$, not $0$. Binary search on the monotone predicate “there are integers $0\le j\le M,k$ satisfying (46.2) and $x_j<e$” computes $J_s$ by two-variable integer feasibility, with $j\ge1$ imposed for $s=L$. Minimality of $J_s$ ensures that every preceding canonical step is an actual zero-loss move; no exponentially long guard list is assumed without proof.
+
+At each $0\le j\le J_s$, the complete reset exits are
+
+$$
+\begin{array}{c|c|c|c|c}
+\text{exit}&\text{guard}&\text{destination}&\text{cost}&\text{exit duration}\\\hline
+P\text{ low}&x_j\le e&u&c_+(e-x_j)&2\\
+P\text{ upper}&x_j\ge b&L&c_-(x_j-b)&2\\
+Q\text{ low}&x_j\le b&0&c_+(b-x_j)&2\\
+r&\text{all }x_j&0&1+c_-x_j&1
+\end{array}\tag{46.3}
+$$
+
+The total leg duration is $2j$ plus the exit duration. Weak guards include zero returns at $e,b$. At $L,j=0$ evaluate directly: the reset exits are upper $P$ and $r$, while $Q$ continues canonically. A canonical prelude crossing an earlier zero-loss reset is still a legal physical walk. Conversely every first return to $\mathcal R$ consists of canonical zero steps and one of (46.3). Every phase cycle meets $\mathcal R$ by Theorem 45.1. Thus the three-vertex return multigraph has exactly the same minimum duration-weighted loss quotient as the full phase graph: each arc expands legally, and each physical cycle splits at its reset visits. A minimizing simple reset cycle has at most three legs. All roots are genuinely reachable from $A$ by $r,P,rP$, respectively.
+
+*Proof: exact fixed-dimensional feasibility.* For a fixed rational dyadic threshold $r_0$, enumerate the constant number of simple reset-cycle patterns, exit types and exceptional $L,j=0$ cases. Each ordinary leg uses two integer variables $j_i,k_i$, so there are at most six. Impose (46.2), $j_i\le J_{s_i}$, the literal exit guards and
+
+$$
+\sum_i\bigl[\operatorname{cost}_i(x_i)-r_0(2j_i+d_i)\bigr]\le0.\tag{46.4}
+$$
+
+These are linear constraints over $K$ because $r_0$ is fixed in each query. Strict representative and hole guards remain strict.
+
+To reduce them to rational ILP, clear a positive common denominator in each constraint. On the known integer box its value is $f=U+Vt$ with integer $|U|,|V|\le B_0$, where $B_0$ is bounded by the cleared coefficients and box sizes without enumerating points. Put $M=\max(1,B_0)$. If $f\ne0$, its integer norm implies $|f|\ge1/(3M)$. Choose rational $\alpha$ with $|\alpha-t|<1/(20M^2)$ and set $\gamma=1/(10M)$. Then, at every integer point of the box,
+
+$$
+\begin{aligned}
+f\ge0&\iff U+V\alpha\ge-\gamma,&f>0&\iff U+V\alpha\ge\gamma,\\
+f\le0&\iff U+V\alpha\le\gamma,&f<0&\iff U+V\alpha\le-\gamma.
+\end{aligned}\tag{46.5}
+$$
+
+Indeed the approximation error is below $1/(20M)$, and nonzero signs are separated by $1/(3M)$. At zero, irrationality forces $U=V=0$, so the approximate expression is exactly zero too. Obtain $\alpha$ by integer square root of $2\cdot2^{2p}$ divided by $2^p$, with $2^p>20M^2$. All coefficients, box bounds and precision have polynomial bit length. Lenstra's fixed-dimensional rational integer programming theorem applies, in dimension two for stopping times and at most six for cycle queries. Constructive feasibility returns integer witnesses; coordinate bisection also recovers them from a decision implementation in polynomially many queries. [Lenstra, *Integer Programming with a Fixed Number of Variables*, Mathematics of Operations Research 8(4), 538–548 (1983)](https://doi.org/10.1287/moor.8.4.538)
+
+*Proof: explicit separation and exact recovery.* Set $W=16H(J+2)$. In the integer box, (46.2) has coefficient numerators at most $W$ over $2D$. Each exit cost has coefficient numerators at most $8W$ over $8D$. Summing at most three legs, with total duration $1\le T\le6J+6$, gives every candidate quotient in the form
+
+$$
+r=\frac{F+Gt}{E},\qquad E=8DT>0,\qquad
+|F|,|G|,E\le M_0:=1024H(J+2).\tag{46.6}
+$$
+
+For clarity, the phase numerator pairs are $(-2Dj,2Dj-Dk)$ at $s=0$, $(-2Dj,D+2Dj-Dk)$ at $s=L$, and $(2A-2D-2Dj,2B+2D+2Dj-Dk)$ at $s=u$. Multiplication by $2\pm t$ gives the asserted cost bounds, including the marker's additional integer term. Two distinct quotients therefore differ by a nonzero quadratic numerator with coefficients at most $2M_0^2$ over a denominator at most $M_0^2$. The norm bound gives the explicit separation
+
+$$
+|r_1-r_2|\ge\sigma:=\frac1{6M_0^4},\qquad
+\log(1/\sigma)=O(\operatorname{bits}(e)).\tag{46.7}
+$$
+
+Bisection begins at infeasible threshold $0$, since all cycles have positive loss, and feasible threshold $1$, supplied by $r$ at root $0$. Keep an infeasible lower and feasible upper endpoint until their distance is less than $\sigma$. This takes $O(\operatorname{bits}(e))$ queries with dyadics of that bit length. A witness from the final feasible upper query has an exact quotient in the same bracket as $\rho$. Separation forces equality. Output $V=\lambda-\rho$ and the at most three legs with binary $j_i,k_i$ and exit types. On a leg execute $j_i$ canonical zero macros, then its specified exit. The guards, first-hole bound and matching reset endpoints certify every join. Use $r,P,rP$ to reach the starting root from genuine zero Bob scores; for $B,C$ prepend the physical routes to $L$ from Theorem 45.1 and then reach the required root. Theorem 45.1 supplies attainment at all horizons. Every encoded integer and the exact value have polynomial bit length. This proves the bit-time bound without expanding the finite phase graph or period. $\square$
+

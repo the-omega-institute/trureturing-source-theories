@@ -1,0 +1,42 @@
+**Lemma 44.1 (Exact physical losses and complete return choices).** At every Alice start the actual phase and mean are $z=v_0-v_1+1/2=1/2$ and $m=(v_0+v_1)/2=0$. For a physical edge put $R_f=z+d_f-z'$. Then
+
+$$
+\begin{aligned}
+z'&=\operatorname{clip}_{[l_f,U_f]}(z+d_f),&m'-m&=g_f-|R_f|/2,\\
+\ell_f&=|R_f|/2-hR_f+\mathbf1_{f=r}\ge0,&
+m'-m&=\lambda+h(z'-z)+k_{\rm target}-k_{\rm source}-\ell_f.
+\end{aligned}
+$$
+
+Consequently every actual $N$-edge word has the exact free-terminal readout
+
+$$
+B_e(w)=N\lambda-C_e(w)+k_{\rm end}-k_{\rm start}+g_*(z_{\rm end}),\qquad
+C_e(w)=\sum_f\ell_f,\quad
+g_*(z)=h(z-1/2)-|z-1/2|/2.\tag{44.1}
+$$
+
+At visits to $A$ the phase is in $[0,L]$. The complete return words $P=p_1p_2$, $Q=q_1q_2$ and the marker $r$ have physical durations $2,2,1$ and maps and losses
+
+$$
+\begin{aligned}
+P(x)&=\operatorname{clip}_{[u,L]}(x+a),&
+\ell_P(x)&=\begin{cases}c_+(e-x)&x<e,\\0&e\le x\le b,\\c_-(x-b)&x>b,\end{cases}\\
+Q(x)&=\max(0,x-b),&\ell_Q(x)&=c_+(b-x)_+,\\
+r(x)&=0,&\ell_r(x)&=1+c_-x.
+\end{aligned}\tag{44.2}
+$$
+
+*Proof.* Write $v_0=m+(z-1/2)/2$, $v_1=m-(z-1/2)/2$ and $y=z+d_f$. The two column minima are
+
+$$
+v'_0=m+g_f-1/4+y/2-(y-U_f)_+,\qquad
+v'_1=m+g_f+1/4-y/2-(l_f-y)_+.
+$$
+
+Because $l_f\le U_f$, these give the clipping and mean identities. Substitute $g_f=\lambda+hd_f+k_{\rm target}-k_{\rm source}-\mathbf1_{f=r}$ and telescope. All output phases are in $[0,1]$, so $g_*\le0$, $|g_*|\le c_+/2$ and $|k_{\rm end}-k_{\rm start}|\le18/77$. Thus the endpoint contribution in (44.1) has absolute value less than one, uniformly in $e,w,N$.
+
+Compose both constituent physical edges to obtain (44.2). A low $P$ has just the negative $p_2$ residual $x-e$. If $p_1$ also clips above $1$, its residual and $p_2$'s upper residual are both positive and sum to $x+a-L=x-b$. For $Q$ only $q_1$ can clip; its output is at most $a$, so $q_2$ adds no loss. Every incoming $p_2,q_2,r$ outputs a phase in $[0,L]$. From initial $B$, the compulsory $p_2$ outputs $\max(1/2,u)$; from initial $C$, $q_2$ outputs $a$. These include the tie $u=1/2$ with the actual mean cost already in (44.1).
+
+All strict return clips end in the three distinct physical reset phases $\mathcal R=\{0,L,u\}$. At $x=e$, zero-loss $P$ reaches $u$; at $x=b$, the two zero-loss choices reach respectively $L$ and $0$. Keep both outputs, although they agree on the circle. At $x=1-a$, $p_1$ has exactly zero residual at its upper endpoint. Every zero-loss return is rotation by $a$ modulo $L$, and there is no zero-loss return in $[0,e)$. These statements retain all contacts and intermediate physical costs. $\square$
+

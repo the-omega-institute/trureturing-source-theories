@@ -1,0 +1,34 @@
+**Theorem 45.1 (Finite reduction for every positive parameter).** For every real $0<e<b$, the actual reachable return phases have a finite invariant graph $\mathcal F_e$, with all three choices in (44.2) retained. Its minimum cycle loss per physical edge is
+
+$$
+\rho(e)=\min_C\frac{\sum_C\ell_Z(x)}{\sum_C d_Z}>0,\qquad
+d_P=d_Q=2,\quad d_r=1.\tag{45.1}
+$$
+
+The original free-start limit and every prescribed-Alice-start limit exist, agree, and satisfy $V(e)=\lambda-\rho(e)$. A legal finite prelude followed by a genuine periodic phase itinerary attains this rate at all physical horizons. For $e\in K$, this is a terminating exact algorithm and $V(e)\in K$. For arbitrary real $e$, the assertion is a finite mathematical characterization using exact comparisons, with no algorithm asserted for unrepresented reals.
+
+*Proof.* Put $\omega=a/L=2-t$. For a nearest integer $p$ to $q\omega$, the nonzero integer $(p-2q)^2-2q^2$ gives
+
+$$
+\|q\omega\|\ge\frac1{2tq+1/2}\ge\frac1{4q},\qquad q\ge1.\tag{45.2}
+$$
+
+For any integer $N\ge2$, pigeonholing and reducing the resulting fraction give coprime $p,q$ with $N/4\le q\le N$ and $|\omega-p/q|\le1/(Nq)$. Indeed reduction preserves the error bound $|q\omega-p|\le1/N$, and (45.2) supplies the lower bound on $q$. The first $q$ orbit positions are within circular distance $1/N$ of a permutation of the uniform $q$-grid. Their cover radius is at most $1/N+1/(2q)\le3/N$, uniformly after any initial shift. Therefore, for
+
+$$
+N_e=\lceil24L/e\rceil,
+$$
+
+some incoming phase with index less than $N_e$ lies in $[3e/8,5e/8]$.
+
+Starting at $0,L,u,1/2$, follow every zero-loss chain until a reset phase, the split $b$, or a phase in $[0,e)$; include the reached phase and all its outgoing returns. At $b$ keep both reset choices; at $e$ keep zero $P$ to $u$. All other choices reset. The hitting estimate makes every continuing chain finite, so their union is invariant under every choice. From $B$ the first phase is $1/2$ or $u$, and from $C$ it is $a=Q(L)$, so all true starts are included. Retain only reachable vertices. In fact every reset phase is reachable from every Alice start: take $P$ from $A$, $p_2P$ from $B$, or $q_2P$ from $C$ to reach $L$, then $r$ to reach $0$ and $P$ to reach $u$ when needed.
+
+A zero-loss nonempty cycle would give a positive integer multiple of the irrational rotation equal to zero modulo $L$. Hence every cycle has positive loss and meets $\mathcal R$. Remove cycles successively from a finite path. Their losses are at least $\rho$ times their actual durations; the remaining simple path has duration at most $2(|\mathcal F_e|-1)$ and nonnegative loss. In an arbitrary physical word remove its compulsory first edge if it starts at $B$ or $C$, and its final edge if it is an unfinished $P$ or $Q$. At most two physical edges are removed, with nonnegative losses. For $N\ge2$,
+
+$$
+C_e(w)\ge\rho(e)(N-2|\mathcal F_e|),\qquad
+F_N(e)\le N(\lambda-\rho(e))+1+2\rho(e)|\mathcal F_e|.\tag{45.3}
+$$
+
+Conversely reach a minimizing cycle and repeat its actual physical word. Its phase and Alice vertex return, so both Bob scores gain the same scalar $T\lambda-C$ each period. The finitely many within-period positions have bounded corrections. Prefixes of this single infinite legal word therefore attain the rate at every physical horizon, including odd horizons and incomplete returns. Formula (44.1) proves the matching limit. The explicit preludes transfer attainment to every prescribed start. Enumerating a finite graph and its simple cycles uses only effective exact arithmetic and signs in $K$ for field inputs. This proves all assertions. $\square$
+

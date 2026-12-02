@@ -1,0 +1,218 @@
+{
+  "arithmetic": "exact rational pairs; signs by rational squaring",
+  "plateau": {
+    "phases": 9,
+    "all_macro_inequalities": 27,
+    "all_literal_matrix_macro_checks": 27,
+    "status": "pass"
+  },
+  "endpoint_literal_matrix_checks": 90,
+  "pell": [
+    {
+      "n": 1,
+      "q": 2,
+      "m": 5,
+      "all_positive_residues": 1
+    },
+    {
+      "n": 2,
+      "q": 12,
+      "m": 29,
+      "all_positive_residues": 11,
+      "sector_tests": [
+        {
+          "s": [
+            "1/1000",
+            "1"
+          ],
+          "reset_closure": 31,
+          "all_return_arcs": 65,
+          "first_hole_indices": [
+            0,
+            12,
+            16
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "0"
+          ],
+          "reset_closure": 31,
+          "all_return_arcs": 65,
+          "first_hole_indices": [
+            0,
+            12,
+            16
+          ]
+        },
+        {
+          "s": [
+            "3",
+            "0"
+          ],
+          "reset_closure": 19,
+          "all_return_arcs": 41,
+          "first_hole_indices": [
+            0,
+            12,
+            4
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "1"
+          ],
+          "reset_closure": 14,
+          "all_return_arcs": 42,
+          "first_hole_indices": [
+            0,
+            12,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "q": 70,
+      "m": 169,
+      "all_positive_residues": 69,
+      "sector_tests": [
+        {
+          "s": [
+            "1/1000",
+            "1"
+          ],
+          "reset_closure": 171,
+          "all_return_arcs": 345,
+          "first_hole_indices": [
+            0,
+            70,
+            98
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "0"
+          ],
+          "reset_closure": 171,
+          "all_return_arcs": 345,
+          "first_hole_indices": [
+            0,
+            70,
+            98
+          ]
+        },
+        {
+          "s": [
+            "3",
+            "0"
+          ],
+          "reset_closure": 101,
+          "all_return_arcs": 205,
+          "first_hole_indices": [
+            0,
+            70,
+            28
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "1"
+          ],
+          "reset_closure": 72,
+          "all_return_arcs": 206,
+          "first_hole_indices": [
+            0,
+            70,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "q": 408,
+      "m": 985,
+      "all_positive_residues": 407,
+      "sector_tests": [
+        {
+          "s": [
+            "1/1000",
+            "1"
+          ],
+          "reset_closure": 987,
+          "all_return_arcs": 1977,
+          "first_hole_indices": [
+            0,
+            408,
+            576
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "0"
+          ],
+          "reset_closure": 987,
+          "all_return_arcs": 1977,
+          "first_hole_indices": [
+            0,
+            408,
+            576
+          ]
+        },
+        {
+          "s": [
+            "3",
+            "0"
+          ],
+          "reset_closure": 579,
+          "all_return_arcs": 1161,
+          "first_hole_indices": [
+            0,
+            408,
+            168
+          ]
+        },
+        {
+          "s": [
+            "2",
+            "1"
+          ],
+          "reset_closure": 410,
+          "all_return_arcs": 1162,
+          "first_hole_indices": [
+            0,
+            408,
+            168
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "q": 2378,
+      "m": 5741,
+      "all_positive_residues": 2377
+    },
+    {
+      "n": 6,
+      "q": 13860,
+      "m": 33461
+    }
+  ],
+  "rationalized_signs": {
+    "exhaustive_and_Pell_near_zero_cases": 6762,
+    "strict_weak_zero_four_comparisons": "pass"
+  },
+  "source_sha256": {
+    "../next-q61-positive-clipping-family-audit-20261203/proof.txt": "0162cc8b590d6a23c87e304b7175973fdfb20b402707e41bf656fa5530361ec9",
+    "../next-q61-perturbed-exact-anchor-20261203/positive-clipping-parameter-family.txt": "f6c69ff5fc95fa74b42d26a4a02d70c930d2fa5447618fb76ab36802cd711984",
+    "../next-q61-perturbed-exact-anchor-20261203/proof.txt": "c8de81239d7a0d88804e7332c47b48c46bd33a6f05c9546a7a55df26f172ed16"
+  }
+}
