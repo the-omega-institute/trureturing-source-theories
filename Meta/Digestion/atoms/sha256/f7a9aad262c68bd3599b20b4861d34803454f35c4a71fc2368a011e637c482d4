@@ -1,0 +1,20 @@
+**Proposition 112.1 (Compressed singular Schur criterion).** Allow $E_t$ to have arbitrary finite dimension at each $t$. Keep the actual retained marginals, support inclusion and exact $p_t,q_t$ scaling of Theorem 111.1. Suppose there are trace-preserving completely positive environment maps $\Psi_t$ to spaces $F_t$ with $\dim F_t\le r<\infty$ and constants $r,\tau>0$ independent of $t$, such that
+$$
+\widehat T_t=\Psi_t(T_t)\ge\tau I_{F_t},\quad
+\widehat C_t=\Psi_t(C_t),\quad \widehat D_t=\Psi_t(D_t),\quad
+\lambda_{\min}\bigl(\widehat D_t-\widehat C_t^\dagger
+                          \widehat T_t^{-1}\widehat C_t\bigr)\longrightarrow0 .
+\tag{112.1}
+$$
+Then (111.2) holds for the original pair, with the small-$t$ loss thresholds available from the compressed reference and marginal path. There is no assumption of a uniform dimension or a bright spectral floor on $E_t$.
+
+*Proof.* The map $\operatorname{id}\otimes\Psi_t$ preserves both retained marginals and sends supported pairs to supported pairs. In finite dimension $A_t\le c_t B_t$ for some $c_t<\infty$, and positivity preserves this inequality. Joint data processing and the unchanged marginal entropy give $0\le\widehat\Delta_t\le\Delta_t$. A sequence with bounded original scaled loss would have bounded compressed scaled loss. Pass to a subsequence of constant output dimension and identify its spaces unitarily. The compressed coefficients are bounded, by the positivity of the normalized reference block and the two diagonal traces of one. Compactness gives further limits with $\widehat T\ge\tau I$ and singular limiting Schur complement by (112.1) and continuity of the inverse on the bright floor. Theorem 111.1 contradicts the bounded compressed scaled loss, including any zero-loss terms. Then apply (111.6) on the original pair to obtain the score bound.
+
+For a sufficient condition using at most three output dimensions, suppose unit vectors $u_t$ and vectors $w_t$ in $E_t$ satisfy
+$$
+u_t^\dagger D_tu_t-2\operatorname{Re}(w_t^\dagger C_tu_t)
+                         +w_t^\dagger T_tw_t\longrightarrow0 .
+\tag{112.2}
+$$
+Let $J_t$ be the projection onto their span. Assume $J_tT_tJ_t$ has a fixed positive floor on that span and the complementary bright mass $\operatorname{Tr}((I-J_t)T_t)$ has a fixed positive lower bound when the complement is present. Take the channel $X\mapsto (J_tXJ_t)|_{\operatorname{ran}J_t}\oplus\operatorname{Tr}((I-J_t)X)$, omitting the extra coordinate for an empty complement. This channel has a uniform bright floor. Positivity gives a nonnegative compressed Schur complement. Its quadratic form at $u_t$ is the minimum over the bright vector in the quadratic form of the normalized compressed block on $(-w,u_t)$. Evaluating at $( -w_t,u_t)$ bounds this minimum above by (112.2). Hence (112.1) holds. $\square$
+

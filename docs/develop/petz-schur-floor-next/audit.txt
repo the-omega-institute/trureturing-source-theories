@@ -1,0 +1,51 @@
+**The main theorem survives the stress test.** With a faithful limiting bright block \(T\), a singular limiting Schur complement \(S\), and the stated \(p_t,q_t\asymp t^2\) scaling, the true Umegaki loss satisfies \(\Delta_t/t^2\to+\infty\) uniformly over the supported source fibre. The squared full-trace-norm score has limsup at most \(2\) for both exactly singular references and faithful references collapsing at arbitrary rates. The assumption \(T>0\) is essential. [Audited proof](proof.txt#L7)
+
+### True loss and order of limits
+
+Write \(\widetilde B_t=B_t+q_t\varepsilon\,\operatorname{diag}(0,T_t)\). Its normalized version has actual marginal
+\[
+Q_t^\varepsilon
+=\frac{\operatorname{diag}(1-q_t,q_t(1+\varepsilon))}
+       {1+q_t\varepsilon}.
+\]
+Thus \(P_t,p_t,t\) stay fixed and \(q_t^\varepsilon/t^2\to\lambda(1+\varepsilon)\). The joint and marginal normalization terms cancel exactly:
+\[
+\Delta_t^\varepsilon
+=\Delta_t+\alpha_t\log(1+\varepsilon)
+-\operatorname{Tr}A_t(\log\widetilde B_t-\log B_t),
+\qquad \alpha_t=p_t+(1-2p_t)t^2.
+\]
+For singular \(B_t\), the trace is the limit after adding the same positive scalar identity to the two log arguments. Support inclusion makes the limit finite, and log monotonicity makes it nonnegative. Data processing therefore gives \(0\le\Delta_t^\varepsilon\le\Delta_t+\alpha_t\log(1+\varepsilon)\). [Regularization and loss comparison](proof.txt#L83)
+
+A failure of uniformity would give a sequence of supported sources with \(\Delta_t/t^2\le M\). Fix \(\varepsilon>0\) before taking \(t\to0\) on that sequence. Theory #236 then applies with \(S^\varepsilon=(S+\varepsilon T)/(1+\varepsilon)>0\). Its loss expansion uses bounded scaled loss and also covers zero auxiliary loss. The nonnegative budget terms give
+\[
+M\ \ge\
+\operatorname{Tr}T\bigl(\log T-\log(S+\varepsilon T)\bigr)
+-\kappa\log(1+\varepsilon).
+\]
+Since \(T\le I\), the right side is at least \(\operatorname{Tr}(T\Pi_{\ker S})\log(1/\varepsilon)-O(1)\). That coefficient is positive. Sending \(\varepsilon\downarrow0\) gives the contradiction. The constants may depend on the reference path and the fixed \(\varepsilon\). Uniformity here is over sources in each prescribed fibre. [Theory #236, Theorem 106.1 and its loss expansion](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725)
+
+### The simultaneous constraints
+
+Write \(A_t=\begin{pmatrix}N&tK\\tK^*&t^2M\end{pmatrix}\), \(L=\sqrt{\lambda_t}C_t^*T_t^{-1}\), \(W=M-K^*N^{-1}K\), and \(J=K-NL^*\). The actual marginal fixes \(\operatorname{Tr}N=1-\alpha_t\), \(\operatorname{Tr}K=(1-2p_t)\sqrt{1-t^2}\), and \(\operatorname{Tr}M=\alpha_t/t^2\). The scaled source block in the reference’s low spectral space is \(V_0+O(t^2)\), where
+\[
+V_0=W+J^*N^{-1}J,\qquad
+\operatorname{Tr}(V_0-W)=\|N^{-1/2}J\|_2^2.
+\]
+A single fixed regularization forces \(N\to T\) and \(K\to T+\sqrt\lambda C\), since \(\sqrt{\lambda^\varepsilon}C^\varepsilon=\sqrt\lambda C\). Hence \(V_0=W+T+o(1)\), with \(W\ge0\). The trace identities give \(\operatorname{Tr}W\to\kappa-\lambda\operatorname{Tr}(C^*T^{-1}C)\) and \(\operatorname{Tr}(V_0-W)\to1\). The trace constraint and the positive population on every low mode are forced on the same sequence. [Theory #236, equations (106.4)–(106.6)](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3763)
+
+- **Exactly singular references.** For \(u\in\ker S_t\), the vector \((-\sqrt{q_t/(1-q_t)}\,T_t^{-1}C_tu,u)\) lies in \(\ker B_t\) and is killed by \(A_t\). This forces zero source population on that low mode, contradicting the positive floor of \(V_0+O(t^2)\).
+- **Faithful references.** In low spectral coordinates write \(B_{\rm low}=t^2G_t\), with \(G_t\to\lambda S\). The original and fixed-regularized references have the same first-order spectral rotation. Their high log traces differ by \(O(t^2)\), and their scaled low source blocks differ by \(O(t^2)\), so the common \(\log t^2\) contributes \(o(1)\) to the scaled log gain. Bounded loss therefore forces the scaled source population on a least eigenvector of \(G_t\) to be \(O(1/\log(1/\lambda_{\min}G_t))\). The positive floor forces that population to stay bounded away from zero. This check allows arbitrarily fast collapse. [Spectral expansion in Theory #236](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3748)
+
+### Score and counterexample
+
+Theory #215, Theorem 97.1 gives \(e_t/\sqrt{\Delta_t}\le\sqrt2+o(1)\) once \(t/\sqrt{\Delta_t}\to0\) and \(p_t,q_t\to0\). Its finite-angle estimate needs no additional \(\Delta_t\to0\) assumption. For a faithful approximation with *exactly* the same marginals, mix \(A_t,B_t\) at common weight \(\eta\) with \(P_t\otimes I_E/\dim E,\ Q_t\otimes I_E/\dim E\), respectively. Joint convexity and lower semicontinuity give convergence of the loss at each fixed \(t\), and square-root continuity gives convergence of the ordinary Petz return. Choosing \(\eta_t\) pointwise makes the errors \(o(\Delta_t)\) in the loss and \(o(\sqrt{\Delta_t})\) in the trace-norm error, preserving the score asymptotics. The bounded-output compression in §2 also preserves both marginals and transfers the loss lower bound by data processing. [Theory #215, Theorem 97.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379) · [Compression argument](proof.txt#L215)
+
+**Dropping \(T>0\) invalidates both conclusions.** Take the faithful §109 pair from Theory #236 and add one orthogonal environment flag. Set
+\[
+A'_t=(1-t^2)A_t\oplus t^2P_t,\qquad
+B'_t=(1-t^2)B_t\oplus t^2Q_t .
+\]
+The actual partial trace still gives exactly \(P_t,Q_t\), with \(p_t=t^2/4\) and \(q_t=t^2/64\). Every pair is faithful, while both limiting \(T'\) and \(S'\) acquire a zero eigenvalue. Direct sums give \(\Delta'_t=(1-t^2)\Delta_t\) and \(e'_t=(1-t^2)e_t\). Thus \(\Delta'_t/t^2\to0.854191463\ldots\) and the squared score tends to \(4.870102524\ldots\). [Theory #236, Proposition 109.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3898)
+
+For the audited proof’s scalar example, an in-memory calculation using the actual marginals reproduced the zero kernel population at the singular endpoint and the \(7/8\) coefficient on the faithful path. The fast-collapse check used an extended exponent range to keep \(\exp(-1/t^2)\) positive. The review used pinned reads and in-memory computations only. [Scalar example](proof.txt#L278)

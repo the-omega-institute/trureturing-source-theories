@@ -1,0 +1,44 @@
+**Proposition 114.1 (Faithful and supported singular paths on one fibre).** There is a coherent two-qubit family with $p=q=t^2$ and actual retained angle $\arcsin t$, whose positive Schur parameter is $0<\varepsilon\le 1/4$. Put $\ell=\log(1/t^2)$ and $L=\log(1/\varepsilon)$. On the faithful path specified below,
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+ =\left(\frac78+O(t^2)\right)L+O(1+t^2\ell)
+\tag{114.1}
+$$
+uniformly in $\varepsilon$. The diagonal environment subfibre defined in the proof satisfies $\Delta_{t,\varepsilon}/t^2\ge \min(\ell,L)/18-O(1)$ for sufficiently small $t$, uniformly in $\varepsilon$ and the feasible source. At the exactly singular endpoint $\varepsilon=0$ it contains a supported pair with $\Delta_{t,0}/t^2=\ell+O(1)$.
+
+*Proof.* Use $T=I/2$, $C=\operatorname{diag}(1,-1)/4$, $S_\varepsilon=\operatorname{diag}(\varepsilon,3/4-\varepsilon)$ and $D_\varepsilon=C^\dagger T^{-1}C+S_\varepsilon$ in the normalized reference (111.1) at $q=t^2$. Write $\alpha=2t^2-2t^4$, $z=(1-2t^2)\sqrt{1-t^2}$ and $N=(1-\alpha)T$. For real $k$ let $K=\operatorname{diag}(k,z-k)$ and
+$$
+ b=2-2t^2-\operatorname{Tr}K^\dagger N^{-1}K,\qquad
+ W=\operatorname{diag}(w_1,w_2),\quad w_i\ge0,\quad w_1+w_2=b,\qquad
+ A_t=\begin{pmatrix}N&tK\\tK^\dagger&t^2(K^\dagger N^{-1}K+W)\end{pmatrix}.
+\tag{114.2}
+$$
+Whenever $b\ge0$ these choices give a positive source, with Schur complement $t^2W$. Taking the partial traces gives $P_t=\begin{pmatrix}1-\alpha&tz\\tz&\alpha\end{pmatrix}$ and $Q_t=\operatorname{diag}(1-t^2,t^2)$. The matrix $P_t$ has eigenvalues $1-t^2,t^2$ and dominant eigenvector $(\sqrt{1-t^2},t)^{\mathsf T}$. In particular, the marginals are noncommuting for small positive $t$.
+
+For the faithful path choose $K=zT+C$ and $W=bI/2$. Then $b=3/4+O(t^2)$, and for $0<t\le1/16$,
+$$
+b\ge 2-2t^2-\frac{5}{4(1-2t^2)}>\frac12 .
+$$
+The bounds use $\operatorname{Tr}K^\dagger K\le5/8$ and $N\ge(1-2t^2)I/2$. The inverse factors in the two block Schur factorizations are triangular matrices with identity diagonal and off-diagonal norms at most $t\|N^{-1}K\|$ and $t/(2\sqrt{1-t^2})$, respectively. Each factor has norm at most two on this interval. The diagonal factors then yield $A_t\ge t^2 I/16$ and $B_{t,\varepsilon}\ge t^2\varepsilon I/4$.
+
+In each of the two scalar environment coordinates $i$, write $c_i=\pm1/4$, $s_1=\varepsilon$, $s_2=3/4-\varepsilon$ and $K_i,N_i$ for the diagonal entries. The high reference eigenvalue is $1/2+O(t^2)$ and the low eigenvalue is $t^2s_i(1+O(t^2))$ by the determinant $t^2(1-t^2)s_i/2$. The latter form retains the factor $s_i$ even at arbitrarily fast positive collapse. A low eigenvector is proportional to $(-r_i,1)$ with $r_i=2c_i t+O(t^3)$, from the first eigenvector equation. Its source population divided by $t^2$ is
+$$
+v_i=\frac{(K_i-N_i r_i/t)^2/N_i+w_i}{1+r_i^2}.
+\tag{114.3}
+$$
+The source high eigenvalues are also $1/2+O(t^2)$, uniformly for feasible $k,w_i$. The source low eigenvalues divided by $t^2$ are $w_i(1+O(t^2))$ by the source determinants, including zero when $w_i=0$. The high contributions to the joint relative entropy cancel at order one, since the high eigenvalues and their traced source populations are $1/2+O(t^2)$. The remaining high contribution is $O(t^2)$. The low source entropy contributes $-t^2\ell(b+O(t^2))+O(t^2)$, since $x\log x$ is bounded on a bounded interval including zero. The low reference cross entropy contributes $t^2\sum_i v_i(\ell-\log s_i)+O(t^4)$ for $\varepsilon>0$. The exact retained entropy equals $(1-2t^2)t^2\log((1-t^2)/t^2)$. Thus the scaled loss equals
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+  =(\textstyle\sum_i v_i-b-1)\ell+v_1 L+O(1+t^2\ell),
+\tag{114.4}
+$$
+using the uniform positive floor of $s_2$. On the faithful path $v_i=7/8+O(t^2)$ by (114.3), which proves (114.1). This estimate applies to $\varepsilon=t^\beta$ for each $\beta>0$, to $\varepsilon=\exp(-1/t^2)$, and to arbitrary slower or faster positive collapse. Its multiplicative error in front of $L$ stays explicit.
+
+For general feasible $k,w_i$, the constraints bound $k,w_i$ uniformly. Using $N_i=1/2+O(t^2)$ and $z=1+O(t^2)$, (114.3) gives $\sum_i v_i-b-1=4(k-3/4)^2+O(t^2)$. Put $a_t=N_1 r_1/t=1/4+O(t^2)$. For small $t$, $N_1(1+r_1^2)\le1$, so $v_1\ge(k-a_t)^2$. Completing the square in (114.4) now gives
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+ \ge \frac{4\ell L}{4\ell+L}(3/4-a_t)^2-O(1+t^2\ell)
+ \ge \frac1{18}\min(\ell,L)-O(1).
+$$
+Here $|3/4-a_t|\ge1/3$ for small $t$ and $4\ell L/(4\ell+L)\ge \min(\ell,L)/2$. At $\varepsilon=0$ choose $k=a_t$ for the exact kernel eigenvector of the first reference block, $w_1=0$ and $w_2=b$. Then $b=3/4+O(t^2)>0$, the first source block kills that kernel by (114.3), and the second reference block is faithful. The zero reference eigenmode has zero source population, so its log term drops out. With $v_1=0$ the coefficient of $\ell$ is $4(k-3/4)^2+O(t^2)=1+O(t^2)$ and the other terms in the scaled loss stay bounded. This proves the supported endpoint claim. $\square$
+
