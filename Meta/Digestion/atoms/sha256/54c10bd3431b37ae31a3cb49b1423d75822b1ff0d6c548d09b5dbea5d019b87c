@@ -1,0 +1,18 @@
+**Theorem 36.1 (Actual common-bond-deletion separation).** For each $\gamma>0$ there is a connected positive-hopping Jacobi collar at inverse temperature $1$, with two Gibbs inputs and their ordinary Petz returns. One sequence with fixed parameters independent of $\epsilon$ contains every sufficiently large cut with $N-4$ even, with strictly increasing rounded copy counts $m=m_N$. All uncut Gibbs and recovered symbols are diagonal in the same fixed orbitals at every row. The uncut and actual cut observed states have nonzero hopping covariance between the two physical sites and are nonproduct there. Each row cuts the same bond $(N,N+1)$ in both inputs and the reference, and the ordinary Petz map uses that cut reference.
+
+Let $\rho_i,\sigma_j$ for $i,j\in\{1,2\}$ be the four actual cut Fock densities. Let $\Pi$ be pinching in the fixed orbital occupation PVM and put $\kappa_m=\max_{S\in\{\rho_1,\rho_2,\sigma_1,\sigma_2\}}\|S-\Pi S\|_{\mathrm{op}}$. On this sequence, with $n=\sqrt m$ and $h=m^{-1/4}$, we have $n\kappa_m^2\to\gamma$. The two cut nulls eventually fail to commute. The two recovered alternatives have distinct limiting occupations and a nonzero signed relative-angle limit at scale $h$. Both null angle limits lie strictly outside the recovered angle interval. The actual pinched centers are $\mu_{1j}=I$ and $\mu_{2j}=I+M/n$, where the positive tie $I$ and the finite $M$ are fixed. All four finite offsets $\lim n(U_{ij}-I)$ of the actual Umegaki entropies $U_{ij}$ are given by (129).
+
+For real $L$ let $\pi_m(L)$ be the infimum of $\max_i[1-\operatorname{Tr}(T_{\rm acc}\rho_i^{\otimes m})]$ over one common effect $0\le T_{\rm acc}\le\mathbf 1$ with $\operatorname{Tr}(T_{\rm acc}\sigma_j^{\otimes m})\le e^{-L}$ for both $j$. The feasible set is compact and contains the zero effect, so the infimum is attained. The feasible exponent at error $\epsilon$ is therefore $H_m(\epsilon)=\sup\{L:\pi_m(L)\le\epsilon\}$. Write $x_\epsilon^{(2)}$ for the joint Gaussian crossing centered at the two Umegaki offsets of row 1, and $x_\epsilon^{(3)}$ for the crossing after adding the geometric-mean score from §40. Then for every $0<\epsilon<1$, along the full even-cut sequence,
+
+$$
+x_\epsilon((0,0))<
+\liminf_m\frac{H_m(\epsilon)-mI}{n}
+\le \limsup_m\frac{H_m(\epsilon)-mI}{n}
+\le x_\epsilon^{(3)}<x_\epsilon^{(2)}<
+\min_{j=1,2}x_\epsilon^{(j,\mathrm{bin})}. \tag{114}
+$$
+
+Here $x_\epsilon((0,0))$ is the exact fixed-orbital coefficient and $x_\epsilon^{(j,\mathrm{bin})}$ is the exact coefficient for testing both nulls against recovered alternative $j$ alone. Both exact coefficient limits hold on the full even-cut sequence. In particular, each deletion improves the exponent at order $n$, with finite normalized upper bounds on the gains. One further subsequence gives finite limits of $(H_m(\epsilon)-mI)/n$ simultaneously at every $0<\epsilon<1$, with the strict separations in (114). The exact compound coefficient and convergence on the full even-cut sequence remain open. The copy counts here are the prescribed $m_N$.
+
+The proof uses the physical slopes in §37 to construct the tie in §38. Section 39 gives the exact cut calibration and four offsets. Sections 40–41 prove the common-effect bound, the exact fixed-orbital and single-alternative limits, and the simultaneous subsequence assertion.
+

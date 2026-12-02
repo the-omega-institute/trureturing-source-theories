@@ -1,0 +1,27 @@
+**Proposition 39.1 (Actual cut calibration and all four offsets).** Every sufficiently large even $\ell$ admits exact calibration at the rounded count (127). With both inputs and the reference cut as in (115), the fixed orbital occupation pinching $\Pi$ of the actual Fock densities yields pinched relative entropies
+
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n\qquad (j=1,2). \tag{128}
+$$
+
+The actual one-particle angles divided by $h$ converge to $A_i$ and $B_j$. In row-major order the four Umegaki offsets are $(L_{11},L_{12},M+L_{21},M+L_{22})$, where
+
+$$
+\begin{aligned}
+L_{ij}
+&=\lim_m n(U_{ij}-\mu_{ij})\\
+&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2
+     -\Delta_j\left(\frac{\alpha}{\alpha_j}-\frac{\beta}{\beta_j}\right)B_j^2,\\
+D_{1j}&=\lim_m n(U_{1j}-I)=L_{1j},&
+D_{2j}&=\lim_m n(U_{2j}-I)=M+L_{2j}.
+\end{aligned} \tag{129}
+$$
+
+Use directions $v_1=(1,0)$ and $v_2=(ka^2/b(a),1)$, and move the magnitudes from $(a,b(a))$ to $(x_1,x_2)$. Keep uncut null 1 at $K(p)$ and give uncut null 2 means $p+z$ for $z=(z_+,z_-)$. At every vector $(x_1,x_2,z_+,z_-)$ solve the two independent uncut inverse problems with recovered targets $K(q(x_jv_j))$, using the same base logit $\vartheta$ for both. Then apply the common deletion to the two inputs and their reference, with the ordinary Petz rule (115). For a cut symbol $K$, the actual pinched probabilities in vacuum, high single, low single and double order are $\det(I-K),\,K_{--}-\det K,\,K_{++}-\det K,\,\det K$. The determinants include the cut coherence.
+
+In row order $(11,12,21,22)$, the uncut Jacobian of the four centers has diagonal upper-left block with entries $(d/dx)I(xv_1)|_{x=a}$ and $(d/dx)I(xv_2)|_{x=b(a)}$, both positive by strict radial convexity. The upper-right block is zero. The lower-right block has rows $-\xi_1^T,-\xi_2^T$ and determinant $ab(a)>0$. The cutoff estimate in $C^1$ of §17 applies on this compact diagonal chart. It uses the common norm bound, walk agreement and analyticity of the functions in (115), uniformly for these directions. The full matrix first-pole estimate gives a center residual of order $O(q_N+M/n)$ at the frozen tie. The inverse of the uncut Jacobian preconditions the equation as a fixed-point map with derivative norm at most $1/2$ on a fixed small ball for large $N$. The concentric ball of radius twice the preconditioned residual maps to itself. The exact solutions of (128) have displacement $O(q_N+M/n)$.
+
+For the actual cut null and recovery high orbitals choose the unit vectors with positive $u_-$ component. Let $\theta_i$ and $\phi_j$ be the corresponding signed angles toward $u_+$. The one-particle Fock block $K-\det(K)I_2$ has the same off-diagonal, gap and eigenvectors as $K$. The entire uncut calibration chart stays diagonal, so (117) and its uniformity at the moving parameters give $\theta_i/h\to A_i$ and $\phi_j/h\to B_j$. In detail, for an orbital off-diagonal $r$ the high angle is $\tfrac12\arctan(2r/(K_{--}-K_{++}))$, and the gaps converge to $\Delta,\Delta_j$. Likewise $\kappa_m/h_N\to1$ because the one-particle off-diagonal is the sole entry up to transpose removed by $\Pi$. Hence $n\kappa_m^2\to\gamma$. In $(u_-,u_+)$ order the $(-,+)$ entry of the actual cut null commutator is $cq_N\Delta^2(A_2^0-A_1^0)+o(q_N)$, nonzero eventually by (123). The two actual cut null Fock densities have this same commutator entry in their one-particle blocks. The recovered occupations have distinct limits and $(\phi_2-\phi_1)/h\to B_2-B_1>0$. For each of the four uncut symbols, the site hopping covariance tends to half its nonzero orbital gap in absolute value. The cut symbols have the same limiting gaps and vanishing orbital off-diagonals, so their site hopping covariances also persist. Each gauge-invariant one-site marginal has zero odd expectations, so nonzero site hopping covariance implies a nonproduct state on the two physical sites.
+
+To compute (129), use the actual ordered Fock eigenvalue lists. The Umegaki entropy is their aligned classical entropy plus the actual null gap times the actual recovered log gap times $\sin^2(\theta_i-\phi_j)$. Pinching adds $(-1,+1)$ times the relevant gap times the squared sine of the corresponding angle to the high and low entries, with both scalar sectors preserved. Taylor expansion at the moving lists gives null derivatives $\log(p/q)+1$ and alternative derivatives $-p/q$ for a component pair $(p,q)$. The uniform density gap bounds the Taylor remainder by $O(h^4)$. Subtract the pinched entropy and use $nh^2=1$ and the angle limits to obtain (129). Exact calibration absorbs the larger $O(q_N)$ diagonal displacements. Data processing gives $L_{ij}\ge0$. In this tie both columns have $g_j\ne g$. Their limiting high and low likelihood ratios are separated, so Lemma 11.1 and the nonzero scaled coherences give $L_{ij}>0$ in all four pairs. [Theory #173, Lemma 11.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L463)
+

@@ -1,0 +1,27 @@
+**Proposition 37.1 (Equal coordinate derivatives and strict signed slope order).** The parameters can be chosen with $t>0$ small, then $s>0$ small, then complementary $p$ sufficiently close to and distinct from the reference, so that
+
+$$
+A(0)=B(0)=0,\quad
+\partial_+A(0)=\partial_-A(0)=K_G,\quad
+\partial_+B(0)=\partial_-B(0)=K_R,\qquad K_R<K_G<0. \tag{118}
+$$
+
+At complementary $p$, particle-hole symmetry and uniqueness of the inverse on a symmetric chart make $W(0)$ bond-only. Reversing the onsite fields transforms each output site matrix $K$ into $I-S_oKS_o$ for $S_o=\operatorname{diag}(1,-1)$. Thus the inverse derivative there splits the site-diagonal and site-off-diagonal outputs. On the bond-only subspace the site diagonals are $1/2$ for Gibbs and Petz in both geometries, so $P$ and $Q$ and their bond derivatives vanish there. The two $\xi$ coordinate derivatives at zero give the same recovered site-diagonal output $(V/2,V/2)$ with the Gibbs output fixed. This proves the equalities in (118), since the denominator derivatives multiply vanishing numerators.
+
+To compare the slopes start at the reference occupation $p_+=d_+(t,0)$, $W=0$ and $s=0$. The functions $P/c,Q/c$ extend continuously to $s=0$ by (116). For the unit variation of both recovered site diagonals at fixed Gibbs symbol, the onsite inverse direction $w$ satisfies $t^6w\to(0,0,0,-9216/5)$ by the rescaled diagonal Jacobian of Proposition 2.1. In the four-site prefix the transfer's first two rows are
+
+$$
+(-t^2/8+O(t^4))e_3^T,\qquad
+(1-t^2/8+O(t^4))e_2^T+(-5t^4/384+O(t^6))e_4^T.
+$$
+
+At $W=0$ the derivative of $M_W$ is $dW$. Write $F_G,F_R$ for the derivatives of $P/c,Q/c$ in direction $w$. The Gibbs coefficient before taking $\operatorname{Re}(2i\,\cdot)$ is $U_l(U_1G_{1l}-U_2G_{2l})$ at $w_l$. The path resolvent gives $G_{jl}=O(t^{|j-l|})$ for each entry, so every coefficient is $O(t^4)$. Its coefficient at $l=4$ is $-t^4/z^7+O(t^6)$. In the difference the coefficient is $U_l[U_1(L_{1l}-G_{1l})-U_2(L_{2l}-G_{2l})]$. Inserting the two transfer rows cancels all terms below order $t^6$ for every $l$. At $l=4$ the bracket before multiplication by $U_4=1/z+O(t^2)$ is $t^6(5/(384z^4)-1/z^8)+O(t^8)$. Thus in both scaled limits only $l=4$ survives by the limit of $t^6 w$ and the respective coefficient orders. Evaluating at $z=i\pi$ gives
+
+$$
+t^2 F_G\longrightarrow-\frac{18432}{5\pi^7},\qquad
+F_R-F_G\longrightarrow-\frac{18432}{5\pi}
+\left(\frac{5}{384\pi^4}-\frac1{\pi^8}\right)<0. \tag{119}
+$$
+
+The second sign uses $\pi^4>384/5$. At the reference occupation the slopes in (118) are $V/(2\Delta)$ times the two unit-output slopes. Choose $t>0$ small so that $F_R<F_G<0$ and the inverse and cutoff hypotheses of #173 hold, including $12t<1$ and $(12t)^3<y^2$. With $t$ fixed choose $s>0$ sufficiently small, and then choose a sufficiently small positive displacement $p_+-d_+(t,s)$. Positivity of the gaps and the divided slope inequalities persist by continuity. Positive dyadics suffice as the small parameters and displacement. [Theory #173, Proposition 2.1 and §13](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L11) · [Theory #195, §31](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1514)
+

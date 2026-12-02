@@ -1,0 +1,55 @@
+**Corollary 41.1 (Exact individual-alternative and orbital coefficients).** Along the full even-cut sequence the limiting exponent coefficients after deleting either recovered alternative and after restricting to the fixed orbital occupation experiment are, respectively,
+
+$$
+x_\epsilon^{(j,\mathrm{bin})}=D_{1j}+\sqrt{\Sigma_{jj}}\,\Phi^{-1}(\epsilon)
+\quad(j=1,2),\qquad
+x_\epsilon((0,0)), \tag{132}
+$$
+
+where $\Phi$ is the standard normal CDF. Each single-alternative coefficient exceeds $x_\epsilon^{(2)}$, and the fixed-orbital coefficient is strictly below the compound liminf in (114).
+
+For a single retained alternative $j$, the one-score version of the block converse in §40 and row dominance give the upper bound in (132). For achievability, in each block and for each null project onto the retained alternative's eigenvalues at most $R_i e^{-L}/[2(m+1)]$. The spin rank is at most $m+1$, and the sum over blocks of multiplicity times $R_i$ is at most one. Thus each null branch costs at most $e^{-L}/2$. Their blockwise union is a spectral projection of the same alternative and costs at most $e^{-L}$. On blocks with $Y_{ij}\ge L+zn$ its conditional null rejection vanishes uniformly by the excitation estimate and $\log(2(m+1))=o(n)$. The one-score limit and $z\downarrow0$ give achievability. At $x=x_\epsilon^{(j,\mathrm{bin})}$ the omitted score rejects on an open set where the retained score accepts. The joint Gaussian gives that set positive probability, so $x_\epsilon^{(2)}<x_\epsilon^{(j,\mathrm{bin})}$ for each $j$.
+
+For the fixed orbital PVM, the likelihood sums use the actual pinched densities and the same occupation words. The centers are (128), and the joint limiting covariance is $\Sigma$ by the same bounded triangular-array argument. For the direct test accept the union over null labels of the two likelihood inequalities at $L+\log 2$. Each branch costs at most $e^{-L}/2$ under each alternative by change of measure. For any feasible effect in this measurement algebra, accepted null mass where either score is at most $L-zn$ is at most $2e^{-zn}$. The two measured rows centered at $(0,0)$ and $(M,M)$ therefore give $H_m^{\rm orb}(\epsilon)=mI+n x_\epsilon((0,0))+o(n)$ with row 1 binding.
+
+For the strict collective lower bound use the fixed-orbital-count refinement of the spin PVM from §18. With $c_1=\sqrt{\alpha\beta/(\alpha_1\beta_1)}$ one has $c_1\Delta_1/\Delta=\sinh(u_1)/\sinh u\to1$ as $a\downarrow0$. The limits of $(\Delta A_1^0)^2/a^2$ and $(c_1\Delta_1B_1^0)^2/a^2$ are $\Delta^2K_G^2$ and $\Delta^2K_R^2$. These differ by (118). For the chosen small fixed $a$, $G_R=(\Delta A_1)^2$ and $G_S=(c_1\Delta_1B_1)^2$ differ by the same strict comparison after the common scaling by $\chi^2$.
+
+Refine the spin block by fixed-orbital excitation $K^{\rm orb}$. The total low singles count is $r+K^{\rm orb}$. The pairwise diagonal tilt multiplies the actual alternative on both sides by the diagonal square root of the ratio of the two pinched four-outcome laws. The tilted density has exactly the pinched null diagonals and trace one. Its coherence for column $j$ is multiplied by a factor tending to $c_j=\sqrt{\alpha\beta/(\alpha_j\beta_j)}$. The tilt tensor is scalar on each refined outcome, so the original alternative probability on that outcome is its tilted probability times $e^{-S_{ij}^{\rm orb}}$, where $S_{ij}^{\rm orb}$ is the exact pinched log likelihood.
+
+For pair $(1,1)$, under either the null or its tilted alternative, the conditional normalized log moment at a small fixed tilt $v$ is, uniformly in the blocks,
+
+$$
+\begin{aligned}
+\frac1n\log\mathbb E[e^{vK^{\rm orb}}\mid\mathrm{pattern},\mathrm{spin}]
+ &=\frac dm G_\ast\psi_\ast(v)+o(1),\\
+\psi_\ast(v)&=\frac{e^v}{\alpha(\alpha-e^v\beta)}-\frac1{\alpha\Delta},
+&\psi_\ast'(0)&=\frac1{\Delta^2}.
+\end{aligned} \tag{133}
+$$
+
+Here $G_\ast$ is $G_R$ or $G_S$ for the respective law. In (53)–(54), congruence of the one-particle block by $\operatorname{diag}(1,e^{v/2})$ gives (133) by expanding its top log eigenvalue to second order in the coherence. The conditional trace is the top eigenvalue to power $d$ times a uniformly bounded geometric factor, with the scalar and determinant factors accounted for by the spin projection.
+
+Take the joint restriction
+
+$$
+\mathcal E_m=\left\{\left|\frac dm-\Delta\right|\le\delta_d,\quad
+               \left|\frac{K^{\rm orb}}n-\frac{G_R}{\Delta}\right|
+                       \le\delta_K\right\}
+$$
+
+for fixed sufficiently small positive $\delta_d,\delta_K$. By (133) and opposite small tilts, the null conditional probability of violating the excitation restriction tends to zero uniformly on the allowed $d/m$. Under null 1, $d/m\to\Delta$, so the joint restriction has null probability tending to one. For the tilted alternative choose small nonzero $v$ of the sign of $G_R-G_S$ and take the two tolerances sufficiently small to retain a strict exponent in the Markov bound from (133). The conditional probability of the excitation restriction on the allowed $d/m$ is at most $e^{-2\eta_\ast n}$ for some fixed $\eta_\ast>0$ and all large $m$. Averaging gives the same bound for the joint restriction under the tilted alternative. The margins and $\eta_\ast$ are obtained from the frozen data. The uniform error in (133) tends to zero after calibration for every fixed $M$.
+
+For the null-1 branch impose $\mathcal E_m$ and lower the first likelihood threshold to $L+\log 2-\eta_\ast n$. Keep its second likelihood threshold, and both thresholds for null 2, at $L+\log 2$. If $\mathcal B_1$ is the first branch's accepting event, the exact tilt identity gives the first cost bound
+
+$$
+\Pr_{\sigma_1^{\otimes m}}(\mathcal B_1)
+\le e^{-L-\log 2+\eta_\astn}
+       \Pr_{\widetilde\sigma_{11}^{\otimes m}}(\mathcal E_m)
+\le e^{-L-\log 2+\eta_\ast n}e^{-2\eta_\ast n}
+\le e^{-L}/2 ,
+$$
+
+where $\widetilde\sigma_{11}$ is the tilted one-copy alternative for pair $(1,1)$. All other branch costs are at most $e^{-L}/2$ by the exact likelihood identities. The union of the branches is a common accepting projection of the refined PVM. At $L=mI+nx$ the limiting rejection of null 1 is bounded above by the CDF of $\min(Z_1+\eta_\ast,Z_2)$ at $x$. The corresponding bound for null 2 is the CDF of $\min(Z_1+M,Z_2+M)$, which is no larger since $M>\eta_\ast+1$. The first shifted crossing is strictly above $x_\epsilon((0,0))$ by positive Gaussian mass on an open rectangle removed from the rejection event by the shift. Any threshold strictly below the shifted crossing is eventually feasible at level $\epsilon$. This gives the strict liminf of (114). Together with (132) and the limsup of (114), each deletion gain divided by $n$ has positive liminf and finite limsup.
+
+For the subsequence, the normalized exponents are nondecreasing functions of $\epsilon$ and eventually bounded at each fixed level by (114). Diagonal selection gives convergence at every rational level to a finite monotone function on the rationals. At each irrational level the left and right rational envelopes bound the liminf and limsup on that subsequence and are finite by adjacent rational bounds. The nonempty open gaps between these envelopes are disjoint and each contains a rational, so there are at most countably many exceptional levels. Select a further diagonal subsequence with convergence at those levels. This one subsequence has finite limits at every $0<\epsilon<1$ and preserves (114), (128)–(129), and all the physical limits.
+

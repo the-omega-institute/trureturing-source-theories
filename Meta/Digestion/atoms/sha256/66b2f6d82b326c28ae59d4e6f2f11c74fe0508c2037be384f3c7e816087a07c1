@@ -1,0 +1,17 @@
+## 39. Exact calibration on even cuts and the four Umegaki offsets
+
+Freeze the two diagonal pairs $(K(p),K(q(\xi_j)))$, and use their uncut inverse images. For even $\ell=N-4$ let $h_N$ be the maximum absolute orbital off-diagonal of the four frozen cut symbols. Set
+
+$$
+\begin{aligned}
+D_{\max}&=\max\{|\Delta A_1^0|,|\Delta A_2^0|,
+                   |\Delta_1 B_1^0|,|\Delta_2 B_2^0|\}>0,\\
+m_N&=\operatorname{round}(\gamma^2/h_N^4),&
+n&=\sqrt{m_N},& h&=m_N^{-1/4},& \chi&=\sqrt{\gamma}/D_{\max}.
+\end{aligned} \tag{127}
+$$
+
+By (116)–(117), $h_N=cq_ND_{\max}+o(q_N)$, with $h_{N+2}/h_N\to y^4<1$. Thus $m_N$ is eventually strictly increasing across even cuts, $n h_N^2\to\gamma$ and $cq_N/h\to\chi$.
+
+Prescribe the constants $A_i=\chi A_i^0$ and $B_j=\chi B_j^0$ before calibration. The $L_{ij}$ on the right of (129), the $C_i$ in (130), and the tilt constant $\eta_\ast$ in §41 depend only on the frozen data and $\gamma$. Choose one finite $M$ satisfying both $M>1+\max_j L_{1j}+|C_2-C_1|$ and $M>\eta_\ast+1$ before solving for any finite-row parameters.
+
