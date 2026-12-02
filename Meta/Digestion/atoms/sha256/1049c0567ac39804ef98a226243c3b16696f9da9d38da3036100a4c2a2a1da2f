@@ -1,0 +1,4 @@
+## 31. Exact positive realization for finite reversible sparse heat lists
+
+This append extends the complete, unit-mass four-vertex construction of §§26–30 to an arbitrary finite list with missing conductances and common positive reversible masses. It preserves the earlier statements and numbering. The construction is fixed before the initial state, horizon and observation policy. [Theory #237](https://github.com/the-omega-institute/trureturing-source-theories/pull/237) · [Proof](../reversible-positive-metric-lift-20261202/proof.txt) · [Audit](../reversible-positive-metric-lift-20261202/audit.txt)
+

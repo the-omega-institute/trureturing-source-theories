@@ -1,0 +1,17 @@
+**Proposition 32.3 (Obstruction to the specified unit-lead choice).** The choice $\ell=1$, $\varepsilon=1/2$ from the complete four-vertex construction does not give the above positive core construction for every sparse graph. On the three-vertex path with unit conductances and unit masses it gives $(B_i)_{13}>0$ for all sufficiently small positive $\tau$.
+
+*Proof.* Expansion gives
+
+$$
+H_2=\frac{\varepsilon(4\ell^2-1)-1}{12}=\frac1{24},\qquad
+L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},\qquad (L^2)_{13}=1.
+$$
+
+Since $L_{13}=0$, $B_{13}=\tau/24+O(\tau^2)>0$, forcing the assigned conductivity $-B_{13}$ to be negative. The interpolation also fails positivity for these parameters: at the midpoint of the loop at vertex $1$ its multiplier is
+
+$$
+\frac{\cos\sqrt y}{\cos(\sqrt y/2)}=1-\frac{3y}{8}-\frac{y^2}{128}+O(y^3).
+$$
+
+Applied to $e_3$, its vertex-$1$ value is $-\tau^2/128+O(\tau^3)<0$. These are failures of this specified small-$\tau$ parameter choice. The independent choices of $\ell$ and $\varepsilon$ in Theorem 31.1 handle both signs at arbitrary fixed finite diameter. [Proof §3](../reversible-positive-metric-lift-20261202/proof.txt) · [Audit, three-vertex obstruction](../reversible-positive-metric-lift-20261202/audit.txt)
+
