@@ -1,0 +1,15 @@
+## 3. Exponentially small positive discrepancy with a prescribed collar
+
+Fix $n\ge3$, $\ell>0$, and put $b=1+\ell$. On $M=D^2\times\mathbb T^{n-2}$ use disk radius $r\in[0,b]$, angle $\theta$ and flat torus variables $y$ with periods $2\pi$. Fix a smooth $h$ with $h(r)=r$ near zero, $h(r)>0$ for $r>0$, and $h=1$ near and above $r=1$. Put
+$$
+g_0=dr^2+h^2d\theta^2+dy^2,\qquad
+g_\pm=(1\pm a\chi(r)\cos(k\theta))^2dr^2+h^2d\theta^2+dy^2,
+$$
+where $\chi\in C_c^\infty((0,1))$, $0\le\chi\le1$ and $I_\chi=\int_0^1\chi\,dr>0$. The flat outer boundary is $\Sigma=\mathbb T^{n-1}$. Fix any nonempty disjoint open $\Gamma_D,\Gamma_N\subset\Sigma$ and $p\in\Gamma_D$, choosing $\theta,y$ to vanish at $p$.
+
+For an open $U\subset\Sigma$, let $H_U$ be the ambient $H^{1/2}(\Sigma)$ completion of $C_c^\infty(U)$ with the inherited norm. A trace supported in $U$ has distributional support contained in $U$ and can be approximated in the ambient norm by smooth functions compactly supported there, using local mollification of its compact support. Take the output space to be the dual of $H_{\Gamma_N}$, the quotient of ambient $H^{-1/2}(\Sigma)$ by its annihilator. Pair the scalar unit-normal derivative with tests using the shared induced measure $d\sigma$. These ambient completions preserve the bilinear operator norm on supported inputs and tests and require only openness of the patches. Let
+$$
+D(g,g')=\|\Lambda_g^{D,N}-\Lambda_{g'}^{D,N}\|_{H_{\Gamma_D}\to (H_{\Gamma_N})^\vee}.
+$$
+Write $T_p(g)$ for the first boundary return time of the inward unit normal geodesic from $p$, whenever it has a finite first return.
+

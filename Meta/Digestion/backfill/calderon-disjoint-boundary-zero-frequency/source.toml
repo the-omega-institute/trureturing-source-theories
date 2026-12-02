@@ -1,0 +1,5 @@
+source_id = "calderon-disjoint-boundary-zero-frequency"
+path = "docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

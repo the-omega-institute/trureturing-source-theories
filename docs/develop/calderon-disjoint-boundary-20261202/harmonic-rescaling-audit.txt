@@ -1,0 +1,296 @@
+Audit of harmonic conformal rescaling for disjoint Calderón data
+2 December 2026
+
+Theorem 1 and the smooth-ball counterexample in proof.txt pass. This
+audit supplies the weak Green identity underlying lines 37–40 and
+identifies a direct antecedent for the endpoint rescaling. The conclusion
+about Q5(1) is for the literal formulation in arXiv:1701.09056v2, at
+zero frequency in dimensions n ≥ 3. Audited proof.txt SHA-256
+ac6e75ea31b4b0a536b8c35a9e1cc605b56746464f1b908f1b05c213765ef5a0.
+
+1. DKN’s statement and normalization
+
+In Daudé–Kamran–Nicoleau (DKN), v2, pp. 2–3, (1.4) takes a global
+H^(1/2)(∂M) input with support contained in Γ_D, with zero boundary
+trace off Γ_D. Equation (1.5) restricts the outward g-unit-normal
+derivative to Γ_N, as defined in (1.2)–(1.3). Green's identity realizes
+that scalar derivative in the weak pairing with the metric's own dS_g.
+Comparing the two raw energy pairings on identical test functions
+compares flux densities. At λ=0 the
+energy pairing printed on p. 3 is valid as written. At nonzero λ the
+weak formulation for arbitrary lifts would include the mass term
+−λ∫_M uV dV_g. The conclusions here use λ=0.
+
+Equation (1.12), p. 5, reads
+  −Δ_(c⁴g)u = c^(−n−2)(−Δ_g + q_g,c)(c^(n−2)u),
+  q_g,c = c^(−n+2) Δ_g(c^(n−2)).
+When w = c^(n−2) is g-harmonic, (1.12) gives the solution substitution
+used below. Proposition 1.1 and (1.19)–(1.21) use c=1 on the measured
+patches as a hypothesis on a conformal factor. Proposition 1.2 and its proof, pp. 6–7,
+invokes boundary determination in the same-patch case Γ_D=Γ_N. These
+passages impose no boundary-metric normalization on the pair in Q5.
+
+Q5(1), §5, p. 22, assumes a smooth compact connected manifold with
+smooth connected boundary, two smooth metrics, disjoint open patches,
+and λ outside both Dirichlet spectra. It asks whether equality of the
+single Γ_D→Γ_N map implies equivalence under (1.6) in all dimensions,
+(1.7) in dimension two at zero frequency, and (2.21) in dimensions
+n ≥ 3 when the closure of Γ_D∪Γ_N is a proper subset of ∂M. The
+overline is explicit in the TeX source and can disappear in PDF text
+extraction. Definition 2.2, p. 13, also uses the closure condition.
+It specifies a positive conformal factor with c=1 on Γ_D∪Γ_N and
+Δ_g(c^(n−2))+λ(c^(n−2)−c^(n+2))=0. Its last line specifies departure
+from 1 on the unmeasured boundary for a nontrivial move. At λ=0,
+a nontrivial harmonic move with c=1 on the measured patches requires
+a boundary departure from 1 somewhere outside their closure, by
+continuity and uniqueness of the Dirichlet problem. Q5(1) and the
+introductory formulation impose no common induced boundary metric,
+either globally or on the measured patches.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/src/1701.09056v2
+
+The survey, arXiv:1803.00910v1, repeats the unit-normal definition
+in (1.2)–(1.5), the conjugation in (1.12), and the measured-patch
+conditions of the conformal gauge in Definition 2.1 and (2.25).
+Its Q4 on p. 10 likewise contains no equal-boundary-metric hypothesis.
+The Annales Henri Poincaré article is 20 (2019), 859–887, online
+4 January 2019. The publisher's accessible abstract confirms the
+closure condition and states no boundary-metric normalization.
+The publisher exposed metadata and the abstract, and the HAL full-text
+link returned a browser challenge. The journal body therefore remains
+unverified. The v2 and survey statements were checked in full. The
+v2 PDF SHA-256 is
+4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075.
+https://arxiv.org/pdf/1803.00910v1
+https://arxiv.org/src/1803.00910v1
+https://doi.org/10.1007/s00023-018-00755-2
+
+2. Green identity for the full Sobolev trace space
+
+Write Σ=∂M and take Δ_g=div_g grad_g. All metrics on the fixed
+compact smooth Σ define equivalent H^(1/2) norms. Use real functions
+in the calculation and complexify by linearity. Define F_h as the
+flux-density operator in the continuous dual of H^(1/2)(Σ), for
+h=g or ĝ=c⁴g. Its pairing with φ is the Dirichlet energy
+E_h(P_h f,V), where P_h is the harmonic extension and V is any
+H¹ lift of φ. The trace theorem supplies a bounded right inverse.
+The Dirichlet Poincaré inequality and coercivity on H¹_0 give
+existence, uniqueness, and boundedness of P_h from H^(1/2) to H¹.
+Weak harmonicity makes the pairing independent of V. On smooth
+inputs F_h f=(∂_(ν_h)P_h f)dS_h by Green's identity. The corresponding
+scalar S_h is F_h divided by the smooth positive density dS_h.
+This specifies the common scalar comparison independently of a choice
+of reference density for representing distributions.
+
+Let f be any global H^(1/2)(Σ) trace and v=P_g(w f), with boundary
+multipliers understood as restrictions. Compactness and strict
+positivity give min_M w>0, so multiplication by w or w^(−1) is
+bounded on H¹(M) and on H^(1/2)(Σ) and commutes with trace. The inverse
+metric contributes c^(−4) and the volume contributes c^(2n), giving
+E_ĝ(u,V)=∫_M w²⟨∇u,∇V⟩_g dV_g. In distributions,
+  div_g(w²∇(v/w)) = div_g(w∇v−v∇w)
+                   = wΔ_g v−vΔ_g w = 0.
+Testing first against interior smooth compactly supported functions
+and then against H¹_0 gives weak harmonicity. The trace of v/w is
+f, hence P_ĝ f=v/w.
+
+For a smooth boundary test φ, choose a smooth lift V. Expansion
+and cancellation of the two mixed terms give
+  E_ĝ(v/w,V) = E_g(v,wV) − E_g(w,vV)
+             = ⟨F_g(w f),wφ⟩ − ∫_Σ wf φ ∂_(ν_g)w dS_g.
+Here vV is H¹ with trace wf φ, and the second equality uses Δ_g w=0.
+The formula extends to all H^(1/2) tests by the continuity of both
+sides. Smooth multiplication acts on the dual by transposition, so
+  F_ĝ f = w F_g(w f) − wf (∂_(ν_g)w)dS_g.
+Since dS_ĝ=c^(2(n−1))dS_g, division gives the full scalar identity
+  S_ĝ f = c^(−n)[S_g(w f) − f ∂_(ν_g)w].
+
+If f vanishes on N, the last term vanishes there. Locally on N,
+elliptic boundary regularity with homogeneous Dirichlet trace makes
+P_g(w f) and P_ĝ f smooth up to every point of N. For example,
+on a smaller smooth boundary half-chart the local boundary estimates
+bootstrap the H¹ solution to every Sobolev order. The restricted
+formulas agree there with the classical rule ν_ĝ=c^(−2)ν_g and the
+quotient rule for v/w. This checks signs and exponents for pointwise
+evaluation even for general trace input.
+
+For any open U in Σ, the permitted traces with supp f⊂U may be
+completed in ambient H^(1/2). This yields the closure of C_c^∞(U)
+in H^(1/2)(Σ), since a trace supported in U has compact support
+there and can be smoothed in charts inside U. Restriction to N can
+also be taken as a functional on this completed observation-test
+space, with ambient H^(−1/2) modulo its annihilator. For scalar
+outputs, pair using a single fixed reference density in these
+spaces. The Green identity already holds on the whole ambient
+space and therefore gives the asserted cross identities on the
+source's domain, its completion, and for any ambient input vanishing
+almost everywhere off D. The proof needs no regularity of the patch
+edges and no density assertion for the entire larger zero-off-D
+space at the H^(1/2) endpoint.
+
+3. Necessity, sufficiency, and the two normalizations
+
+Fix x∈N. Scalar equality on C_c^∞(D) means
+  S_g((w−c(x)^n)f)(x)=0  for every f∈C_c^∞(D).
+Equality of distributions gives equality at x because the outputs
+are smooth on N for these inputs. If w(y)−c(x)^n is nonzero at
+some y∈D, it has one strict sign in a smaller open neighborhood
+of y inside D. Choose a nonzero nonnegative smooth bump supported
+there. Multiply its weighted boundary datum by the sign of
+w(y)−c(x)^n. The resulting data are nonnegative, nonzero, and
+vanish near x. Their harmonic extension is nonnegative by the
+maximum principle and strictly positive in the connected interior
+by the strong maximum principle. The smooth boundary gives the
+interior ball condition locally, so Hopf's lemma gives a strictly
+negative outward derivative at x for this signed solution. This
+contradicts the displayed equality.
+
+Thus w(y)=c(x)^n for all (x,y)∈N×D. Fixing one point in each patch
+shows c|D=a and c|N=b even for disconnected patches, and
+a^(n−2)=b^n. Conversely these two constants give wf=a^(n−2)f
+on all of Σ for allowed f, and c^(−n)=b^(−n) on N. The weak
+identity gives equality for all inputs. For equality in the
+opposite experiment the relation is b^(n−2)=a^n. Together the
+relations force log a=log b=0 since n²−(n−2)²=4(n−1)>0.
+Conversely a=b=1 gives both scalar maps.
+
+For the density operator, its cross identity is F_ĝ f=wF_g(wf)
+on N. Relative to dS_g, equality now gives
+  S_g((w−w(x)^(−1))f)(x)=0.
+The same strict-sign bump and Hopf argument applies with this
+constant, so w(x)w(y)=1 on N×D. This is equivalent to c|D=a,
+c|N=b and ab=1, and substitution gives sufficiency. The reversed
+condition is identical. Equivalently, reverse density blocks are
+transposes for real inputs by symmetry of the energy, while the
+scalar operators use metric-dependent surface measures in the
+reciprocity identity.
+
+On either patch the induced tangent metric is c⁴ times the original.
+Equality of the metrics at any single point of either patch forces
+that patch's constant to be 1 by positive definiteness. Either
+relation then forces both constants to be 1. A normalized harmonic
+factor can still vary when boundary data vary outside the closure
+of D∪N. If that union is dense, continuity and Dirichlet uniqueness
+give c≡1. More generally, if the two patch closures meet,
+continuity gives a=b, and then a=b=1 in either convention. The
+classification applies only to positive smooth harmonic factors
+w=c^(n−2) at zero frequency.
+
+4. Smooth connected-boundary example and the common-collar result
+
+On the Euclidean closed unit ball of dimension n≥3, choose nonempty
+open patches with disjoint closures leaving a nonempty open
+unmeasured set. Choose b>0 with b≠1 and a=b^(n/(n−2)). Take a
+smooth cutoff χ between 0 and 1 equal to 1 near the D closure
+and 0 near the N closure. Give w boundary values
+  η = χ a^(n−2) + (1−χ)b^(n−2).
+Its harmonic extension is smooth up to the boundary and bounded
+below by min(a^(n−2),b^(n−2))>0 by the maximum principle.
+Thus ĝ=w^(4/(n−2))g is smooth and uniformly positive definite.
+Zero is outside both Dirichlet spectra by the Dirichlet Poincaré
+inequality. Section 3 gives exact equality of the scalar cross
+operators at zero frequency. The density version of the same
+construction uses a=b^(−1).
+
+Every (1.6) pullback fixing D∪N pointwise is the identity on
+tangent vectors to each open boundary patch. It preserves the
+induced metrics there. Every (2.21) conformal move also preserves
+those induced metrics since c=1 on the patches. The invariant
+holds along inverses and finite compositions. The displayed
+example rescales the induced metrics by a⁴ and b⁴ on the two
+patches, and both factors differ from 1. This disproves the
+literal scalar Q5(1) in every n≥3 at λ=0. Prescribing the
+measured boundary metrics removes this rescaling freedom within
+the harmonic conformal class, leaving the normalized harmonic
+gauge.
+
+The adjacent fixed-collar construction on D²×T^(n−2) has the same
+full boundary collar and a strictly positive, exponentially small
+cross discrepancy. It therefore supplies the separate instability
+result under a common induced boundary metric, where the two DN
+conventions are equivalent after identification by the common
+measure. The exact ball example does not enter its estimates.
+The adjacent proof-revised.txt already describes the distinction.
+The older adjacent result.txt still calls literal Q5(1) open and
+should be read in light of the correction above.
+../external-pde-identifiability-audit-20261202/audit.txt
+../external-pde-identifiability-anchor-20261202/proof-revised.txt
+
+5. Antecedents, subsequent work, and local coverage
+
+The direct antecedent to the rescaling relation is DKN
+arXiv:1510.06559v1, Theorems 4.4–4.5. In the Annales de
+l'Institut Fourier version see Theorem 1.2 and Theorems 4.8–4.9,
+pp. 129 and 163–165. On a three-dimensional toric cylinder,
+their scalar cross map from end 0 to end 1 preserves
+c(0)=c(1)^3. The explicit zero-frequency family has
+c=A+B∫_x^1 h(s)^(−1/2) ds, so (√h c′)′=0, precisely
+Δ_g c=0 for their g=f dx²+f dy²+h dz². This is the n=3
+two-boundary-component case of the one-direction sufficiency
+here. The survey's Lemma 3.3, p. 16, also retains the factor
+f(0)^(n−2)/f(1)^n for its warped-cylinder cross block. These
+sources establish antecedence for the mechanism and endpoint
+exponents. The specific statements checked here are the converse
+on arbitrary disjoint open patches in the harmonic class, the
+two output conventions and normalization criteria, and the
+smooth connected-boundary application to Q5(1). Priority for
+those statements is unestablished by this search.
+https://arxiv.org/pdf/1510.06559v1
+https://doi.org/10.5802/aif.3240
+https://arxiv.org/pdf/1803.00910v1
+
+DKN v2 Theorems 3.1 and 4.1 use different ends of smooth
+two-ended cylinders and one-dimensional isospectral
+deformations. The survey §3.3 extends those constructions to
+a connected boundary with corners. DKN arXiv:1901.10467v2,
+Theorem 1.1, uses a single observation/input end and a metric
+only Hölder at that end. DKN arXiv:1805.05627v1, §4.2,
+uses singular warped-product metrics. Daudé–Helffer–Kamran–
+Nicoleau arXiv:2406.14063v3, §2, concerns the anisotropic
+conductivity equation at nonzero frequency with a fixed
+Euclidean mass term. The citing record for arXiv:2605.21705
+is withdrawn at v2 and its models concern a prescribed
+potential or nonzero frequency. These results use hypotheses
+or measurement settings distinct from the smooth ball case.
+https://arxiv.org/pdf/1701.09056v2
+https://arxiv.org/pdf/1803.00910v1
+https://arxiv.org/abs/1901.10467v2
+https://arxiv.org/abs/1805.05627v1
+https://arxiv.org/abs/2406.14063v3
+https://arxiv.org/abs/2605.21705v2
+
+Daudé–Enciso–Helffer–Kamran–Nicoleau arXiv:2606.29233v2,
+Theorem 1.1, propagates equality of same-patch data under a
+common collar. Theorem 1.2 assumes the same induced boundary
+metric plus a spectral hypothesis. DKN arXiv:2602.13703v1,
+Theorems 1.1–1.2, work with full data or same-end data in a
+Painlevé–Liouville class. The checked sources give no general
+uniqueness assertion for arbitrary disjoint patches with
+prescribed measured boundary metrics. The forward citation
+check returned 20 Semantic Scholar records for the journal DOI
+with no next page. The OpenAlex forward list was rate-limited.
+https://arxiv.org/abs/2606.29233v2
+https://arxiv.org/abs/2602.13703v1
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00023-018-00755-2/citations?limit=40&fields=title,year,externalIds
+
+Local checks covered trureturing Problems, docs and Meta
+(HEAD 5e6df37e302b2f81b15b018557359a9284e46ae4), the
+trureturing-source-theories active and archived Theory docs and
+Meta (HEAD 16ce4982cb046a7366732a51a814ba6409bfecea), and
+trureturing-books books and docs (HEAD
+9394a6cb15655f6e6709b3a5bf9a6f82d04f0bbd). I searched project
+target/request files and GitHub issues and PRs in these repositories
+and the separate trureturing-requests issue tracker. Queries included
+the arXiv ID, “anisotropic Calderon,” “common-collar,” “boundary
+rescaling,” and “Dirichlet-to-Neumann.” No request for this classification
+or for Q5(1) surfaced. I read requests #1066 and #1146. The first
+requests the passive metric-graph diffusion result, including the
+segment conormal law used in the adjacent collar proof. The second
+requests finite mixed observations in a fixed spherical annulus
+using constant flux profiles and temperature averages, and explicitly
+distinguishes that experiment from arbitrary Calderón boundary inputs.
+The corresponding Theory entries concern those finite experiments.
+The adjacent independent audit §1 already records the ball counterexample
+within this project.
+https://github.com/the-omega-institute/trureturing-requests/issues/1066
+https://github.com/the-omega-institute/trureturing-requests/issues/1146

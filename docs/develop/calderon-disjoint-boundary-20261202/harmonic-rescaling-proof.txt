@@ -1,0 +1,98 @@
+Harmonic conformal rescaling of the disjoint Calderón map
+
+Let (M,g) be smooth, compact and connected with nonempty smooth
+boundary of dimension n-1, where n>=3. Let D and N be disjoint nonempty
+open subsets of the boundary. Write Lambda^{D,N}_g for the map in
+Daudé–Kamran–Nicoleau v2 (1.4)–(1.5), at zero frequency, taking a
+global H^{1/2} Dirichlet trace supported in D to the outward unit
+normal derivative on N. Compare scalar derivatives as distributions
+on the same boundary smooth manifold. Let w>0 be smooth through the
+boundary and Delta_g w=0. Put c=w^{1/(n-2)} and g_tilde=c^4 g.
+
+Theorem 1. The equality Lambda^{D,N}_g=Lambda^{D,N}_{g_tilde}
+holds if and only if c|D=a and c|N=b for constants a,b>0 that satisfy
+a^{n-2}=b^n. Thus inside this harmonic conformal class, simultaneous
+equality of both directions D to N and N to D forces c=1 on D union N,
+and the original harmonic conformal gauge suffices. Equality of the
+single direction together with equality of the induced boundary
+metrics at any one point of either patch also forces the original gauge.
+
+For the flux density compared as a boundary density in the same
+coordinates, the corresponding condition is c|D=a, c|N=b and ab=1.
+Both cross directions then obey the same condition. A single point
+of known induced metric on either patch forces a=b=1 in this case too.
+
+Proof. Under g_tilde=c^4 g the Dirichlet energy density relative to
+g is multiplied by c^{2(n-2)}=w^2. If v_f denotes the g-harmonic
+extension of boundary data w f, then v_f/w has trace f and is
+g_tilde-harmonic, since
+
+ div_g(w^2 grad_g(v_f/w))=w Delta_g v_f-v_f Delta_g w=0.
+
+For f smooth supported in D, v_f=0 on N. The outward unit normal
+there is c^{-2} nu_g, and therefore at x in N
+
+ Lambda^{D,N}_{g_tilde} f(x) = c(x)^{-n} Lambda^{D,N}_g(w f)(x).
+
+If a,b satisfy the displayed condition, this proves equality on
+smooth supported inputs. The same identity in the Sobolev trace
+experiment follows by density on any compactly supported trace or
+by local boundary regularity for H^{1/2} data with zero trace on N.
+
+Conversely, fix x in N. Equality implies
+Lambda^{D,N}_g((w-c(x)^n)f)(x)=0 for every smooth f with compact
+support in D. If at some y in D the factor w(y)-c(x)^n differs
+from zero, choose a nonzero nonnegative test f supported in a
+neighborhood of y where the factor has one strict sign. Its harmonic
+extension has that sign in the interior by the strong maximum
+principle and vanishes at x. The Hopf boundary point lemma gives
+strictly signed nonzero outward derivative at x. This contradicts
+the equality. Hence w(y)=c(x)^n for every x in N and y in D.
+Positivity forces the asserted constants and relation, even when
+either patch has multiple components. Applying the same criterion
+in the reverse direction gives b^{n-2}=a^n. Taking logarithms in
+the two relations and using n^2-(n-2)^2>0 gives a=b=1.
+Rescaling the induced boundary metric by c^4 proves the one-point
+assertion as well.
+
+For density, multiply the output scalar by dS_{g_tilde}
+=c^{2(n-1)} dS_g. The factor in the pointwise density formula
+becomes c(x)^{n-2} instead of c(x)^{-n}, and the same Hopf
+argument gives c(y)^{n-2} c(x)^{n-2}=1 for every x,y in the
+two patches. This is exactly ab=1. Reversing the direction
+preserves that relation. This establishes both cases.
+
+Corollary 2. Literal Q5(1) of arXiv:1701.09056v2 is false at
+zero frequency in every dimension n>=3. Use the Euclidean
+unit ball, so the boundary is smooth and connected. Choose
+nonempty patches D,N with disjoint closures, b>0 with b!=1
+and a=b^{n/(n-2)}. Take any smooth positive boundary function
+equal to a^{n-2} on a neighborhood of the closure of D and
+b^{n-2} on a neighborhood of the closure of N. Its harmonic
+extension w is positive and smooth to the boundary. Then
+c=w^{1/(n-2)} defines a smooth uniformly elliptic metric
+c^4g with exactly the same scalar cross map as g. Zero lies
+outside both Dirichlet spectra by the Dirichlet Poincare
+inequality. Every boundary-pointwise gauge diffeomorphism
+and each conformal move (2.21) with c=1 on D union N preserves
+the induced metric on both measured patches. The invariant
+survives any finite composition and inverse. The example
+rescales those induced metrics by a^4 and b^4, so is outside
+the generated gauge equivalence. The analogous counterexample
+for density uses a=b^{-1}. The Dirichlet extension and normal
+calculation are applications of the source's harmonic conformal
+transformation, with distinct constants on the two measured patches.
+
+This theorem treats harmonic conformal metrics at zero frequency.
+The common-collar instability construction on D^2 times a torus in
+the adjacent research proof instead has the same entire induced
+boundary metric and strictly positive data discrepancy. Its bounds
+are unaffected by adding the boundary-rescaling ambiguity to the
+general discussion. Equality with an additional measured-boundary
+normalization outside the harmonic conformal class is a different
+inverse question. The existing source analysis bounds the literature
+check and gives no independent priority assertion.
+
+Primary source https://arxiv.org/pdf/1701.09056v2
+Proof and first check of the counterexample for this project:
+../external-pde-identifiability-audit-20261202/audit.txt, §1.
