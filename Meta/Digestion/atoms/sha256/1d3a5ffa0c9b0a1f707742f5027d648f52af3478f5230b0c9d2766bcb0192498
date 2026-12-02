@@ -1,0 +1,11 @@
+**Corollary 16.3 (Exact large-gap plateau).** Put $g=c/\lambda$ and $G_0(x)=G(a_0+x)$. Let $x_c>D$ be the unique solution of $G_0(x_c)=D$ and set $g_c=x_c+D$. The exact-calibration exponent is $a_1$ for $g\ge g_c$ and strictly exceeds $a_1$ for $g<g_c$. The positive-offset exponent first reaches the exact-calibration value at $b=D$ when $g>g_c$ and at $b=d_\star$ when $g\le g_c$. For negative offsets the first equality is at $b=d_\star$ for every $g$.
+
+Proof. For $x=r-a_0$, the $H$ optimizer is $t=1$ exactly when $g-x\ge C'(1)=D$, and then $H(r)=g-x$. The crossing in this regime solves $x+G_0(x)=g$ with $x\ge x_c$. Strict increase of $G_0$ for $x>D$ gives the criterion $g\ge g_c$. Outside that regime the $H$ maximum at the crossing strictly exceeds its $t=1$ value. For $g>g_c$ one has $d_\star>D$. The positive-offset root for $D\le b<d_\star$ lies in the $t=1$ regime and has $r_b=a_1-b$. The function $r+H(r)$ is strictly increasing above $a_1-D$ and constant at $a_1$ below it, by evaluating the maximizing affine functions of slopes $1-t$. This gives the first equality for positive offsets. The negative-offset root increases strictly with $b$ up to $r_\star$. For the physical Bell pair,
+$$
+Q(1)=\frac{49(1+1/13)+72/\sqrt{13}+2}{16}.
+$$
+
+This identity follows by squaring the conjugated two-dimensional block of $\tau$ in the $\rho$ eigenbasis and adding the trace on the common complement. [Plateau proof](../yang-poisson-clock-exact-rate-20261202/exponential-calibration.txt) · [Independent exponential-calibration audit, §§4–5](../yang-poisson-clock-exact-rate-20261202/exponential-calibration-audit.txt)
+
+The two research proofs and their independent audits were produced in separate runs on 2 December 2026. The exact-rate proof incorporates the audit’s clarification that the tilted-window estimate is a lower bound on Bayesian cost and an upper bound on its negative-log rate. The new results concern the observed Poisson experiment on this fixed split Ising pair. [Chernoff trace inequality](https://arxiv.org/abs/quant-ph/0610027) · [Sandwiched Rényi data processing](https://arxiv.org/abs/1306.5920)
+

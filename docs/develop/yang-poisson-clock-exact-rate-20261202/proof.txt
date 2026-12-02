@@ -1,0 +1,262 @@
+The exact Stein exponent at the calibrated Poisson clock
+2 December 2026
+
+1. Physical data and statement
+
+Use the same high-stay split Ising cutoffs K=4^k and h=floor(sqrt K) in
+Theory #222 §§9–12 and #228 §14. The null is the actual ordinary Petz
+return and the alternative is the source. Their full experiment is
+equivalent, for both errors and all collective tests, to the classical
+number record with its conditional tensor powers of the ordered faithful
+Bell pair tau=K_0, rho=K_pi/2. Their relative entropy is
+D=D(tau||rho)=(3/8) log 13. Put c=5/24, nu=3/10, M=lambda K
+for any fixed lambda>0. The count is observed and has the common
+independent Poisson mean Lambda=lambda(K+1)/(1-2^(-h)).
+For the null rare site probability p=nu(1-2^(-h))/(K+1),
+the exact count J of visits to those sites is Pois(nu lambda).
+Fix an integer j>=0 and literal type I budget epsilon=Pr(J<=j).
+Write a_i=(j+i)c/lambda and E_i=D+a_i for i=0,1.
+
+For t in [0,1] define
+  C(t)=Tr tau^(1-t) rho^t,
+  Q(t)=Tr (rho^(-t/(2(1+t))) tau rho^(-t/(2(1+t))))^(1+t).
+Q(t)=exp(t D^sand_(1+t)(tau||rho)) for t>0. They extend
+continuously and differentiably to the displayed endpoints.
+For a real threshold r put
+  H(r)=max_(0<=t<=1) {1-C(t)-t(r-a_1)},
+  G(r)=max_(0<=t<=1) {1-Q(t)+t(r-a_0)}.                        (1)
+
+There is a unique r_* in (E_0,E_1) with H(r_*)=G(r_*). For
+the optimum beta_K under the unconditional type I budget, including
+all collective effects on the direct sum over copy counts, the exact
+limit is
+  lim_K -log(beta_K)/M = r_*+H(r_*).                           (2)
+The exponent in (2) lies strictly between E_0 and E_1. The same
+limit holds with normalization Lambda since Lambda/M -> 1.
+
+The upper range t<=1 in the second maximum is material to the proof.
+A positive number-remainder fluctuation of size uM has null probability
+exp(-uM+o(M)) in an explicit group of transcripts. It realizes the
+saturation of the power bound at t=1 when this endpoint is optimal.
+
+2. Two single-pair testing estimates
+
+For positive N and b real, let
+  h_N(Nb)=min_(0<=T<=I) {Tr tau^N(I-T)+exp(Nb)Tr rho^N T},
+  g_N(Nb)=Tr(tau^N-exp(Nb)rho^N)_+.
+Tensor powers are meant here and below. Set h_0(x)=min(1,e^x),
+g_0(x)=(1-e^x)_+.
+
+For 0<=t<=1 the quantum Chernoff trace inequality
+h_N(Nb)<= exp(Ntb) C(t)^N holds, by applying
+(Tr(A+B)-||A-B||_1)/2 <= Tr A^(1-t) B^t to positive A,B.
+The exact logarithmic rate is
+  lim_N -log h_N(Nb)/N = max_(0<=t<=1) {-log C(t)-tb}.           (3)
+Here is a finite-dimensional lower-bound proof. For eigenvalues p_i
+of tau^N, q_l of rho^N and eigenvectors e_i,f_l, the optimal
+effect can be taken as a projection T. For each overlap use
+  |<e_i,f_l>|² <= 2(|<e_i,(I-T)f_l>|²+|<e_i,Tf_l>|²).
+Multiplying by min(p_i,e^(Nb)q_l), summing over both indices,
+and using the appropriate p_i and e^(Nb)q_l upper bounds
+gives h_N(Nb) >= half the analogous classical Bayesian cost for
+p_i|<e_i,f_l>|² and q_l|<e_i,f_l>|². Choose tensor eigenbases.
+Its score is a sum of N independent log likelihoods Z, whose
+one-copy moment E_tau exp(-t Z)=C(t). Shift to the tilt
+exp(-t sum Z)/C(t)^N at any maximizing t. The tilted mean is
+z_t=-(log C)'(t) and deviations from z_t on a fixed window have
+probability tending to zero under the tilt. On a window of half-width
+eta, the classical Bayesian cost is bounded below by
+exp(-N[R_t+(1+t)eta+o_N(1)]), where
+  R_t=-log C(t)-t z_t+max(0,z_t-b).
+If 0<t<1, z_t=b. At t=0, z_t<=b, and at t=1, z_t>=b.
+In each case this equals the right side of (3). Zero overlaps
+are omitted from both classical laws and cause no support issue.
+The formula also applies for b_N->b by monotonicity and continuity
+of the rate in b. The last property follows from the uniform
+Lipschitz bound one in (3).
+
+For every fixed t>0 and every real x,
+  g_N(x) <= exp(-tx) Q(t)^N.                                 (4)
+To prove this, take the maximizing accepting projection T. If the
+benefit is positive, its conditional probabilities A=Tr tau^N T
+and B=Tr rho^N T satisfy B<=exp(-x) A. Binary data processing at
+order 1+t gives A<=exp(Nt D^sand_(1+t)/(1+t)) B^(t/(1+t)).
+Rearranging bounds A by the right side of (4), and g_N(x)<=A.
+The case g_N=0 is automatic. We only need a matching lower bound
+near a differentiable slope of q(t)=log Q(t). Specifically, for
+each t>0 and z=q'(t) and every sufficiently small eta>0, if
+x/N<=z-2eta then
+  limsup_N -log g_N(x)/N <= t z-q(t)+t eta.                   (5)
+
+For completeness, pinch tau^N in the spectral projections of rho^N,
+giving bar_tau_N. The number v_N of distinct eigenvalues of rho^N
+is polynomial in N, using its fixed finite dimension. The pinching
+inequality tau^N<=v_N bar_tau_N follows by applying Cauchy–Schwarz
+to the v_N block components of a vector. For any s>0, conjugate by
+(rho^N)^(-s/(2(1+s))). Pinching preserves that factor and contracts
+the Schatten (1+s)-norm, by convexity and its representation
+as an average of unitary conjugations. The order inequality and
+monotonicity of each eigenvalue under positive order give the other
+norm comparison with loss at most v_N. Thus the commuting score
+Z_N=log(bar_tau_N/rho^N) under bar_tau_N satisfies
+  (1/N) log E exp(s Z_N) -> q(s).
+This also shows convexity of q on s>0. Smoothness on s>0 follows
+from the positive definite matrix formula, and q'(0)=D follows
+by differentiating at zero, using d/ds of the two conjugations
+and the derivative of the power. For the tilt at s=t, the
+log moment of exp(s' Z_N) divided by N tends to
+q(t+s')-q(t) for |s'| small. Two Chernoff bounds and differentiability
+give tilted probability tending to one on |Z_N/N-z|<=eta.
+Under the original law that window has probability at least
+exp(-N[t(z+eta)-q(t)+o(1)]). The event projection commutes with
+rho^N, so its null probability is the same under tau^N and
+bar_tau_N. Its weighted alternative probability is at most
+exp(-N eta) times that null probability when x/N<=z-2eta.
+It gives (5). Faithfulness eliminates issues in taking logs.
+
+3. Separate exact annealed rates on the two count groups
+
+Write S for the classical log likelihood under the null, and
+S=cKJ+U_total with the exact likelihood ratios of #222 §12.
+On each non-tail record U is zero. On each first-pair common site,
+the remainder equals log K+O(1) as K grows, and the null
+probability is a fixed positive multiple of 1/(K+1).
+At resolved offset i, on either site,
+|U|<=log K+i log 2+O(1). For the merged site
+U=-h log 2+log(1+h/(K+1)). The pair and merged conditional
+null masses in the tail are 2^(-i) and 2^(-h), respectively.
+Thus for |t|<1, the unconditional contribution from the whole
+tail to E exp(tU) is O(K^(|t|-1)). On the tail complement the
+expectation is just its probability. Positive and negative signs
+of the residual are handled by the same bound.
+
+By Poisson splitting, the nonmarked contributions to (N,U_total)
+are independent of the marked sample counts and their offsets.
+In particular, for any fixed B>0 and |t|<1,
+  (1/M) log E_null [B^(N_nonmark) exp(t U_nonmark)] -> B-1.    (6)
+This follows by expanding the compound Poisson exponent
+Lambda times [sum_nonmark p_x B exp(tU_x)-sum_nonmark p_x],
+where p_x is the one-copy null law. The common number factors
+can be collapsed into one tail-complement category for (6).
+The mean of marked counts is fixed. Per marked sample the
+remainder satisfies |U|=O(h+log K).
+
+At any real r put
+  A_K(r)=E_null[1_{J>=j+1} h_N(rM-S)],
+  B_K(r)=E_null[1_{J<=j}   g_N(rM-S)].
+From (3)'s upper trace bound and (6), for every 0<t<1,
+  liminf -log A_K(r)/M >= 1-C(t)-t(r-a_1).
+The mark factor is dominated by J=j+1 at exponential scale.
+Indeed all mark shifts are cK+O(h+log K); bounding the mark
+factor by e^(-[tcK-O(h+log K)]J) times a fixed factor to the J
+power proves the upper bound on the sum for J>=j+1. For (4),
+on the lower count group apply (6) with B=Q(t) and positive
+remainder weight. Since J<=j, the largest exponential term
+has J=j. This gives
+  liminf -log B_K(r)/M >= 1-Q(t)+t(r-a_0).
+Extend both bounds to the maxima on [0,1] by continuity.
+
+We prove matching estimates for r in (E_0,E_1), where the
+maximizers of both formulas are positive. To check this and
+the endpoint behavior, C is positive and convex and
+C'(0)=-D. The function Q is positive and convex by convexity
+of q=log Q and monotonicity and convexity of exp, including zero.
+Q'(0)=D. This implies positivity of H(r) for r<E_1 and G(r)
+for r>E_0. Supporting line inequalities give H(E_1)=G(E_0)=0.
+
+Define an explicit cylinder on the null Poisson process with
+l visits to the first marked site, no other marked sites, and
+no other tail visits except k visits to the first-pair common site.
+For any n>0 and u>=0 choose k=floor(uM/log K) and prescribe the
+tail-complement count to be floor(nM)-l-k. For large K this is
+nonnegative. The entire cylinder has N=floor(nM) and
+S/M -> l c/lambda+u uniformly. The counts are independent.
+The first marked and first-pair common counts have means tending
+to positive constants, and all other tail counts have bounded
+total mean. The tail-complement count has mean M(1+o(1)).
+Stirling's formula gives probability of this cylinder
+  exp(-M[I(n)+u]+o(M)),  I(n)=n log n-n+1.                    (7)
+For u>0 the common count cost is k log k+O(k)=uM+o(M);
+for u=0 it has positive probability bounded below.
+
+Let t maximize H(r), put n=C(t), choose l=j+1,u=0 in (7)
+and use (3) on this cylinder. If 0<t<1, stationarity gives
+(r-a_1)/n=-(log C)'(t). If t=1, the endpoint slope gives
+(r-a_1)/n<=-(log C)'(1). In either case the same t maximizes
+the right side of (3) at b=(r-a_1)/n, by convexity of log C.
+Combining (7) with (3) gives the exponent upper bound
+  I(n)-n log C(t)-t(r-a_1) = H(r).
+Consequently -log A_K(r)/M -> H(r).
+
+Let t maximize G(r), put n=Q(t), z=q'(t), and
+u_*=r-a_0-n z. For interior t, stationarity gives u_*=0.
+For t=1, its one-sided derivative gives u_*>=0.
+Use l=j and u=u_*+3n eta in (7) for eta>0, so that
+(rM-S)/N tends to z-3eta, and use (5) eventually.
+The upper bound on the exponent of B_K(r) obtained this way is
+  I(n)+u_*+3n eta+n[t z-q(t)+t eta].
+Sending eta down to zero gives
+  1-n+t(r-a_0)+(1-t)u_* = G(r),
+since either u_*=0 or t=1. This proves -log B_K(r)/M -> G(r).
+The two rates therefore use actual noncommuting Bell tests and
+actual rare trajectories of the physical number process.
+
+4. Duality at the literal type I budget
+
+Let L_K(r) be the infimum of alpha+exp(rM) beta over all effects.
+The attainable set of (alpha,beta) pairs is convex and compact.
+For compactness, on each finite-dimensional block choose diagonal
+subsequences over the countably many observed records, then use
+bounded convergence under both classical laws. The equivalence
+of the original experiment and this slice was shown in Theory #222
+§12. An effect with alpha=0 gives strict feasibility since
+0<epsilon<1. Elementary separation of the feasible pair set
+or Lagrange duality therefore gives
+  beta_K = sup_r exp(-rM)[L_K(r)-epsilon].                    (8)
+One may include a zero multiplier by taking r to +infinity,
+where the expression tends to zero. The minimum in L_K(r) acts
+blockwise. Since h_N(x)=1-g_N(x) and the null mass of J<=j is
+exactly epsilon, this cancellation gives
+  L_K(r)-epsilon = A_K(r)-B_K(r).                            (9)
+
+Both rate functions (1) are continuous. On the interval
+(E_0,E_1), each positive maximum has a positive maximizing t.
+For H this implies strict decrease by evaluating the maximizer
+at the larger r on the smaller r. For G it implies strict increase
+by evaluating the maximizer at the smaller r on the larger r.
+At E_0, H>G=0, while at E_1, G>H=0, so there is one root r_*.
+
+For any r>r_* in the interval, H(r)<G(r), and the positive
+difference on the right of (9) has rate H(r).
+Equations (8)–(9) give limsup -log beta_K/M<=r+H(r).
+For a fixed r_0<r_* in the interval, H(r_0)>G(r_0).
+The difference is negative at r_0 for all large K. Since
+L_K is nondecreasing, no r<=r_0 contributes a positive value
+to (8). For r>=r_0, after discarding B_K(r), we have
+exp(-rM) A_K(r)<=exp(-r_0 M) A_K(r_0), pointwise before
+expectation because exp(-rM)h_N(rM-S) is a minimum of
+exp(-rM) times the null error plus exp(-S) times the alternative
+error. This gives liminf -log beta_K/M>=r_0+H(r_0).
+Let r and r_0 approach the root to get (2).
+
+The lower strict inequality in (2) follows from r_*>E_0.
+For the upper one, when 0<t<1,
+1-C(t)-t(r_*-a_1)<=t(E_1-r_*)<E_1-r_*;
+t=0 also gives a strict inequality, and at t=1 the actual
+C(1)=1 gives a value E_1-r_*-D<E_1-r_* since D>0.
+The maximum on a compact interval can therefore not reach
+E_1-r_*. This proves strictness at both ends.
+
+Primary inputs and provenance. Theory #222 supplies the conditional
+record equivalence and the exact paired and merged likelihoods.
+Theory #228 supplies the deterministic comparison, and the sibling
+proof and audit of yang-poisson-clock-calibration-20261202 supply
+the nonzero offset selections and prior strict interior bounds.
+The Chernoff trace inequality is Audenaert et al., Phys. Rev. Lett.
+98 (2007) 160501, arXiv:quant-ph/0610027. The binary data processing
+input is sandwiched Renyi data processing for order greater than one.
+The weighted two-law lower bound and the required local pinching
+large deviations are proved explicitly above.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222
+https://github.com/the-omega-institute/trureturing-source-theories/pull/228
+https://arxiv.org/abs/quant-ph/0610027

@@ -1,0 +1,21 @@
+**Theorem 16.1 (Exact collective exponent at zero calibration).** For every $\lambda>0$ and integer $j\ge0$, take $\Lambda_K=\lambda(K+1)/(1-2^{-h})$, so the null mark count has mean $\mu$ exactly. For $0\le t\le1$ set
+$$
+\begin{aligned}
+C(t)&=\operatorname{Tr}(\tau^{1-t}\rho^t)=\frac{9}{16}+\frac{13^t+13^{1-t}}{32},\\
+Q(t)&=\operatorname{Tr}\!\left[\left(\rho^{-t/(2(1+t))}\tau\rho^{-t/(2(1+t))}\right)^{1+t}\right],\\
+H(r)&=\max_{0\le t\le1}\{1-C(t)-t(r-a_1)\},\\
+G(r)&=\max_{0\le t\le1}\{1-Q(t)+t(r-a_0)\}.
+\end{aligned}
+$$
+
+The Petz trace governs $H$ and the sandwiched Rényi trace of order $1+t$ governs $G$. Their unique crossover in $(E_0,E_1)$ is the Bayes threshold $r_\star$ with $H(r_\star)=G(r_\star)=d_\star>0$. The optimal type II error $\beta_K$ over all collective effects has exponent
+$$
+\lim_{K\to\infty}-M^{-1}\log\beta_K=r_\star+d_\star\in(E_0,E_1).
+$$
+
+Proof. The record reduction in §12 preserves both errors, including the scalar zero-copy block. Write $S$ for the classical log likelihood of the null relative to the alternative and $J$ for the mark count. At threshold $r$ minimize $\alpha+e^{rM}\beta$ and call its value $L_K(r)$. On each record the conditional minimum is the Bell Bayesian cost $h_N(rM-S)$, with complementary positive-part payoff $g_N=1-h_N$. Let $A_K$ be the null average of $h_N$ over $J\ge j+1$ and $B_K$ the null average of $g_N$ over $J\le j$. Then $L_K(r)-\varepsilon=A_K(r)-B_K(r)$. The Petz Chernoff bound with the tilted spectral-overlap lower estimate and the sandwiched Rényi bound with its pinching lower estimate give the conditional testing rates in the proof. [Exact-rate proof, §2](../yang-poisson-clock-exact-rate-20261202/proof.txt) · [Independent audit](../yang-poisson-clock-exact-rate-20261202/audit.txt)
+
+For the Poisson average, the log moment per $M$ of the nonmark process with count weight $B^{N_{\rm nonmark}}$ and likelihood weight $e^{tU_{\rm nonmark}}$ tends to $B-1$ for $|t|<1$. Here $U_{\rm nonmark}$ is the nonmarked contribution to the remainder $S-cKJ$. The matching count saddle uses the actual null event with $\ell$ first marked visits, $\lfloor uM/\log K\rfloor$ first common visits, no other tail visits, and enough off-tail visits to give $N=\lfloor zM\rfloor$. The null mass is $\exp[-M(I(z)+u)+o(M)]$, where $I(z)=z\log z-z+1$, and the event has $S/M\to\ell c/\lambda+u$. The saddle for $H$ uses $(\ell,z,u)=(j+1,C(t),0)$. For $G$ it uses $\ell=j$, $z=Q(t)$ and the residual shift $u=r-a_0-Q'(t)$, with a positive slack sent to zero after the pinched estimate. Here $t$ maximizes the corresponding rate. The residual shift vanishes for an interior $G$ optimizer. The endpoint $t=1$ maximizes $G$ exactly when $r-a_0\ge Q'(1)$. The residual shift can then be positive, and repeated visits to the first common site realize its unit rate cost. Taking the moment bound from $t<1$ and using these events gives rates $H$ and $G$ up to the endpoint. [Exact-rate proof, §3](../yang-poisson-clock-exact-rate-20261202/proof.txt) · [Independent audit, §3](../yang-poisson-clock-exact-rate-20261202/audit.txt)
+
+On $(E_0,E_1)$, $H$ decreases strictly and $G$ increases strictly, with $G(E_0)=H(E_1)=0$. The signs of $A_K-B_K$ on the two sides therefore bracket the Bayes threshold. The dual identity $\beta_K=\sup_r e^{-rM}[L_K(r)-\varepsilon]$ supplies the additional factor $e^{-rM}$ in the error exponent. At fixed $r>r_\star$ the bracket is positive with rate $H(r)$. At fixed $r_0<r_\star$ monotonicity of $L_K$ excludes smaller multipliers, and the weighted $A_K$ is nonincreasing on $r\ge r_0$. These bounds converge to $r_\star+d_\star$ without using a rate for the difference at the crossover. The supporting line of $C$ at zero and $C(1)=1$ give $H(r_\star)<E_1-r_\star$. [Exact-rate proof, §4](../yang-poisson-clock-exact-rate-20261202/proof.txt)
+

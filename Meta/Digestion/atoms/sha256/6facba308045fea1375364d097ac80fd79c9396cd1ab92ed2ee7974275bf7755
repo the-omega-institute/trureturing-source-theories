@@ -1,0 +1,12 @@
+**Theorem 16.2 (Signed exponential calibration windows).** Let $p_K=(3/10)(1-2^{-h})/(K+1)$, assume $\Lambda_K/M\to1$, and let $\zeta_K=\Lambda_Kp_K-\mu\to0$ be eventually nonzero with a fixed sign. If $-M^{-1}\log|\zeta_K|\to b\in[0,\infty]$, then the exponent equals $r_\star+d_\star$ for $b\ge d_\star$. For $0<b<d_\star$ it equals $r_b+b$, with $r_b$ given by
+$$
+\begin{aligned}
+&H(r_b)=b,\quad r_\star<r_b<E_1 &&(\zeta_K>0),\\
+&G(r_b)=b,\quad E_0<r_b<r_\star &&(\zeta_K<0).
+\end{aligned}
+$$
+
+For $b=0$ the positive sign gives $E_1$ and the negative sign gives $E_0$. The conclusions apply on any subsequence with the stated sign and rate limit. In both theorems normalization by $\Lambda_K$ gives the same exponent.
+
+Proof. The Poisson moments and saddle events retain their rates under this change of intensity. The dual bracket gains the signed term $\delta_K=F_j(\mu+\zeta_K)-F_j(\mu)$, of magnitude rate $b$ and sign opposite to $\zeta_K$ because $F_j'(\mu)=-e^{-\mu}\mu^j/j!$. A positive offset balances $H$ against $\min(G,b)$, and a negative offset balances $\min(H,b)$ against $G$. Strict comparisons on either side of the root give the dual bounds also at $b=d_\star$ and $b=\infty$. The $b=0$ limits follow from Theorem 15.2 and the direct dual argument in the audit. [Exponential-calibration proof](../yang-poisson-clock-exact-rate-20261202/exponential-calibration.txt) · [Independent exponential-calibration audit](../yang-poisson-clock-exact-rate-20261202/exponential-calibration-audit.txt)
+

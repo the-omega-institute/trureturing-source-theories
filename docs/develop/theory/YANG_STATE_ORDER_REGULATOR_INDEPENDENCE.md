@@ -574,3 +574,53 @@ Take $\alpha'$ close enough to one that $(1-d_-)(D_{\alpha'}-D)<d_-D/8$. The bra
 The existence and value of the exactly calibrated limit remain open. The signed endpoint theorem requires a subexponential gap and the strict interior theorem assumes exact equality of the null mark mean to $\mu$. [Signed audit](../yang-poisson-clock-calibration-20261202/audit.txt) · [Exact-calibration audit](../yang-poisson-clock-calibration-20261202/exact-calibration-audit.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Exact collective rates for the calibrated Poisson clock
+
+This section resolves the exact-calibration limit left open in §15. Use the same high-stay split Ising experiment and fixed unconditional type I budget $\varepsilon=F_j(\mu)$. The test receives the common independent count $N\sim\operatorname{Pois}(\Lambda_K)$ together with the copies. The ordinary Petz return is the null and the source is the alternative. Use $M=\lambda K$, $K=4^k$, $h=\lfloor\sqrt K\rfloor$, $\mu=(3/10)\lambda$, $c=5/24$, $a_i=(j+i)c/\lambda$, and $E_i=D+a_i$ for $i=0,1$. The conditional Bell states are $\tau=K_0$ and $\rho=K_{\pi/2}$, with $D=(3/8)\log 13$. [Pinned Theory #222, §§9–12](https://github.com/the-omega-institute/trureturing-source-theories/blob/5f4325f6aa87dbe33a87adc41ee6d9b919e45665/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md#9-a-fixed-noncentralizer-experiment-on-split-ising-intervals) · [Pinned Theory #228, §14](https://github.com/the-omega-institute/trureturing-source-theories/blob/dd68e0e2a06653b7244d60253cc4d518273c0d46/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md#14-synchronized-copy-counts-at-a-poisson-boundary) · [Pinned Theory #232, §15](https://github.com/the-omega-institute/trureturing-source-theories/blob/96979134b2f15670aa0ec377ddff7171ff7b0b25/docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md#15-observed-poisson-copy-clocks-at-the-stein-boundary)
+
+**Theorem 16.1 (Exact collective exponent at zero calibration).** For every $\lambda>0$ and integer $j\ge0$, take $\Lambda_K=\lambda(K+1)/(1-2^{-h})$, so the null mark count has mean $\mu$ exactly. For $0\le t\le1$ set
+$$
+\begin{aligned}
+C(t)&=\operatorname{Tr}(\tau^{1-t}\rho^t)=\frac{9}{16}+\frac{13^t+13^{1-t}}{32},\\
+Q(t)&=\operatorname{Tr}\!\left[\left(\rho^{-t/(2(1+t))}\tau\rho^{-t/(2(1+t))}\right)^{1+t}\right],\\
+H(r)&=\max_{0\le t\le1}\{1-C(t)-t(r-a_1)\},\\
+G(r)&=\max_{0\le t\le1}\{1-Q(t)+t(r-a_0)\}.
+\end{aligned}
+$$
+
+The Petz trace governs $H$ and the sandwiched Rényi trace of order $1+t$ governs $G$. Their unique crossover in $(E_0,E_1)$ is the Bayes threshold $r_\star$ with $H(r_\star)=G(r_\star)=d_\star>0$. The optimal type II error $\beta_K$ over all collective effects has exponent
+$$
+\lim_{K\to\infty}-M^{-1}\log\beta_K=r_\star+d_\star\in(E_0,E_1).
+$$
+
+Proof. The record reduction in §12 preserves both errors, including the scalar zero-copy block. Write $S$ for the classical log likelihood of the null relative to the alternative and $J$ for the mark count. At threshold $r$ minimize $\alpha+e^{rM}\beta$ and call its value $L_K(r)$. On each record the conditional minimum is the Bell Bayesian cost $h_N(rM-S)$, with complementary positive-part payoff $g_N=1-h_N$. Let $A_K$ be the null average of $h_N$ over $J\ge j+1$ and $B_K$ the null average of $g_N$ over $J\le j$. Then $L_K(r)-\varepsilon=A_K(r)-B_K(r)$. The Petz Chernoff bound with the tilted spectral-overlap lower estimate and the sandwiched Rényi bound with its pinching lower estimate give the conditional testing rates in the proof. [Exact-rate proof, §2](../yang-poisson-clock-exact-rate-20261202/proof.txt) · [Independent audit](../yang-poisson-clock-exact-rate-20261202/audit.txt)
+
+For the Poisson average, the log moment per $M$ of the nonmark process with count weight $B^{N_{\rm nonmark}}$ and likelihood weight $e^{tU_{\rm nonmark}}$ tends to $B-1$ for $|t|<1$. Here $U_{\rm nonmark}$ is the nonmarked contribution to the remainder $S-cKJ$. The matching count saddle uses the actual null event with $\ell$ first marked visits, $\lfloor uM/\log K\rfloor$ first common visits, no other tail visits, and enough off-tail visits to give $N=\lfloor zM\rfloor$. The null mass is $\exp[-M(I(z)+u)+o(M)]$, where $I(z)=z\log z-z+1$, and the event has $S/M\to\ell c/\lambda+u$. The saddle for $H$ uses $(\ell,z,u)=(j+1,C(t),0)$. For $G$ it uses $\ell=j$, $z=Q(t)$ and the residual shift $u=r-a_0-Q'(t)$, with a positive slack sent to zero after the pinched estimate. Here $t$ maximizes the corresponding rate. The residual shift vanishes for an interior $G$ optimizer. The endpoint $t=1$ maximizes $G$ exactly when $r-a_0\ge Q'(1)$. The residual shift can then be positive, and repeated visits to the first common site realize its unit rate cost. Taking the moment bound from $t<1$ and using these events gives rates $H$ and $G$ up to the endpoint. [Exact-rate proof, §3](../yang-poisson-clock-exact-rate-20261202/proof.txt) · [Independent audit, §3](../yang-poisson-clock-exact-rate-20261202/audit.txt)
+
+On $(E_0,E_1)$, $H$ decreases strictly and $G$ increases strictly, with $G(E_0)=H(E_1)=0$. The signs of $A_K-B_K$ on the two sides therefore bracket the Bayes threshold. The dual identity $\beta_K=\sup_r e^{-rM}[L_K(r)-\varepsilon]$ supplies the additional factor $e^{-rM}$ in the error exponent. At fixed $r>r_\star$ the bracket is positive with rate $H(r)$. At fixed $r_0<r_\star$ monotonicity of $L_K$ excludes smaller multipliers, and the weighted $A_K$ is nonincreasing on $r\ge r_0$. These bounds converge to $r_\star+d_\star$ without using a rate for the difference at the crossover. The supporting line of $C$ at zero and $C(1)=1$ give $H(r_\star)<E_1-r_\star$. [Exact-rate proof, §4](../yang-poisson-clock-exact-rate-20261202/proof.txt)
+
+**Theorem 16.2 (Signed exponential calibration windows).** Let $p_K=(3/10)(1-2^{-h})/(K+1)$, assume $\Lambda_K/M\to1$, and let $\zeta_K=\Lambda_Kp_K-\mu\to0$ be eventually nonzero with a fixed sign. If $-M^{-1}\log|\zeta_K|\to b\in[0,\infty]$, then the exponent equals $r_\star+d_\star$ for $b\ge d_\star$. For $0<b<d_\star$ it equals $r_b+b$, with $r_b$ given by
+$$
+\begin{aligned}
+&H(r_b)=b,\quad r_\star<r_b<E_1 &&(\zeta_K>0),\\
+&G(r_b)=b,\quad E_0<r_b<r_\star &&(\zeta_K<0).
+\end{aligned}
+$$
+
+For $b=0$ the positive sign gives $E_1$ and the negative sign gives $E_0$. The conclusions apply on any subsequence with the stated sign and rate limit. In both theorems normalization by $\Lambda_K$ gives the same exponent.
+
+Proof. The Poisson moments and saddle events retain their rates under this change of intensity. The dual bracket gains the signed term $\delta_K=F_j(\mu+\zeta_K)-F_j(\mu)$, of magnitude rate $b$ and sign opposite to $\zeta_K$ because $F_j'(\mu)=-e^{-\mu}\mu^j/j!$. A positive offset balances $H$ against $\min(G,b)$, and a negative offset balances $\min(H,b)$ against $G$. Strict comparisons on either side of the root give the dual bounds also at $b=d_\star$ and $b=\infty$. The $b=0$ limits follow from Theorem 15.2 and the direct dual argument in the audit. [Exponential-calibration proof](../yang-poisson-clock-exact-rate-20261202/exponential-calibration.txt) · [Independent exponential-calibration audit](../yang-poisson-clock-exact-rate-20261202/exponential-calibration-audit.txt)
+
+**Corollary 16.3 (Exact large-gap plateau).** Put $g=c/\lambda$ and $G_0(x)=G(a_0+x)$. Let $x_c>D$ be the unique solution of $G_0(x_c)=D$ and set $g_c=x_c+D$. The exact-calibration exponent is $a_1$ for $g\ge g_c$ and strictly exceeds $a_1$ for $g<g_c$. The positive-offset exponent first reaches the exact-calibration value at $b=D$ when $g>g_c$ and at $b=d_\star$ when $g\le g_c$. For negative offsets the first equality is at $b=d_\star$ for every $g$.
+
+Proof. For $x=r-a_0$, the $H$ optimizer is $t=1$ exactly when $g-x\ge C'(1)=D$, and then $H(r)=g-x$. The crossing in this regime solves $x+G_0(x)=g$ with $x\ge x_c$. Strict increase of $G_0$ for $x>D$ gives the criterion $g\ge g_c$. Outside that regime the $H$ maximum at the crossing strictly exceeds its $t=1$ value. For $g>g_c$ one has $d_\star>D$. The positive-offset root for $D\le b<d_\star$ lies in the $t=1$ regime and has $r_b=a_1-b$. The function $r+H(r)$ is strictly increasing above $a_1-D$ and constant at $a_1$ below it, by evaluating the maximizing affine functions of slopes $1-t$. This gives the first equality for positive offsets. The negative-offset root increases strictly with $b$ up to $r_\star$. For the physical Bell pair,
+$$
+Q(1)=\frac{49(1+1/13)+72/\sqrt{13}+2}{16}.
+$$
+
+This identity follows by squaring the conjugated two-dimensional block of $\tau$ in the $\rho$ eigenbasis and adding the trace on the common complement. [Plateau proof](../yang-poisson-clock-exact-rate-20261202/exponential-calibration.txt) · [Independent exponential-calibration audit, §§4–5](../yang-poisson-clock-exact-rate-20261202/exponential-calibration-audit.txt)
+
+The two research proofs and their independent audits were produced in separate runs on 2 December 2026. The exact-rate proof incorporates the audit’s clarification that the tilted-window estimate is a lower bound on Bayesian cost and an upper bound on its negative-log rate. The new results concern the observed Poisson experiment on this fixed split Ising pair. [Chernoff trace inequality](https://arxiv.org/abs/quant-ph/0610027) · [Sandwiched Rényi data processing](https://arxiv.org/abs/1306.5920)
+
+## 追加锚（本行以下为增补区）

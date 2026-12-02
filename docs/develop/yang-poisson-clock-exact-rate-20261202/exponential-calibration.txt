@@ -1,0 +1,84 @@
+Exponential calibration and the transition to the exact Poisson clock
+2 December 2026
+
+Use the notation and the two rate functions H,G of proof.txt. Retain the
+same split Ising pair, observed Poisson count with common mean
+Lambda_K/M -> 1, and fixed type I level epsilon=Pr(Pois(nu lambda)<=j).
+Let the actual mark mean differ from nu lambda by zeta_K, eventually
+nonzero with a fixed sign. Assume zeta_K -> 0 and
+  -log |zeta_K| / M -> b
+for b in [0,+infinity], using M=lambda K. Write d_*=H(r_*)=G(r_*)>0.
+The optimal exponent equals the exact calibration exponent if
+b>=d_*, including b=+infinity. For 0<b<d_* the limits are these.
+
+* If zeta_K>0, let r_b be the unique root H(r_b)=b in (r_*,E_1).
+  The exponent is r_b+b.
+* If zeta_K<0, let r_b be the unique root G(r_b)=b in (E_0,r_*).
+  The exponent is r_b+b.
+
+At b=0 they give the upper and lower endpoints E_1 and E_0,
+respectively. The formulas hold on either eventually fixed-sign
+subsequence with the stated magnitude limit.
+
+Proof. All annealed A_K and B_K rates in proof.txt §3 continue to hold:
+the nonmark process has the same limit (6), and each marked Poisson
+mean converges to the same positive constant. Formula (7) uses only
+those facts and Lambda_K/M -> 1. Let
+  delta_K=Pr_null(J<=j)-epsilon.
+The Poisson CDF has derivative -pi_j(nu lambda)<0, hence
+delta_K is of opposite sign to zeta_K and has rate b. The exact dual
+formula now reads
+  L_K(r)-epsilon=A_K(r)-B_K(r)+delta_K.                       (10)
+
+Suppose delta_K<0. For r inside (E_0,E_1) where H(r)<min(G(r),b),
+the sign in (10) is eventually positive and the difference has rate
+H(r), since both negative terms have larger rates. Where
+H(r)>min(G(r),b), the sign is eventually negative. Strict monotonicity
+of H and G, and H(r_*)=d_*, give the stated r_b when 0<b<d_*,
+and r_* when b>=d_*. Use fixed r above the crossing for a lower
+bound on beta in the dual formula. For a fixed r_0 below it, the
+difference is negative and no smaller multiplier threshold contributes.
+Every r>=r_0 contributes at most exp(-r_0 M) A_K(r_0), since
+exp(-rM) A_K(r) is nonincreasing. Thus approaching the crossing
+from both sides gives r_b+H(r_b) or r_*+H(r_*).
+
+Suppose delta_K>0. The two positive terms together have rate
+min(H(r),b). The sign is positive when this is strictly smaller than
+G(r) and negative when it is strictly larger. The crossing is
+therefore r_b determined by G(r_b)=b for b<d_*, or r_* for b>=d_*.
+Use the same dual bounds, with A_K(r_0)+delta_K in the upper bound on
+beta since exp(-rM)(A_K(r)+delta_K) is nonincreasing. Approaching the
+crossing gives the exponent r_b+min(H(r_b),b) or r_*+d_*.
+At b=d_* the strict bracketing on the two sides avoids any assumption
+on cancellation at the crossing. At b=+infinity the extra term cannot
+alter either strict comparison. The b=0 result is the full
+subexponential gap theorem in the sibling clock calibration proof.
+The exact zeta_K=0 case is proof.txt (2).
+
+An exact large-gap plateau at zero calibration. Put g=c/lambda.
+Because j enters only through a_0, write x=r-a_0 and
+G_0(x)=max_(0<=t<=1) [1-Q(t)+tx]. This function is strictly increasing
+on (D,infinity) and grows without bound by t=1. Let x_c>D solve
+G_0(x_c)=D. Put g_c=x_c+D. Then for g>=g_c the exact exponent is
+a_1=(j+1)c/lambda, and for g<g_c it is strictly larger than a_1.
+
+Indeed C is convex and C'(1)=D(rho||tau)=D for the Bell pair.
+Thus t=1 maximizes H(a_0+x) exactly when g-x>=D, by checking the
+endpoint derivative of the concave objective. If g>=g_c, the unique
+solution x>D of x+G_0(x)=g satisfies x>=x_c. Hence g-x>=D and at that
+x the risk rates are equal. It lies inside (D,D+g). Then (2) gives
+a_0+x+g-x=a_1. Conversely if the exact crossing had t=1 optimal,
+it would obey g=x+G_0(x) and G_0(x)>=D so g>=g_c. For g<g_c the
+maximum is strictly above the t=1 value and (2) is greater than a_1.
+The equality is a property of the actual collective quantum exponent
+and common observed copy distribution, with no restriction on the
+test architecture.
+
+The two finite Bell matrices give
+  C(t)=9/16+(13^t+13^(1-t))/32,
+  Q(1)=[49(1+1/13)+72/sqrt(13)+2]/16.
+For the first identity insert the four spectral support overlaps
+1/2,1/2,1/2,5/2. For the second, in the rho-eigenbasis on the two
+Bell-vector span tau has two diagonal entries 7/16 and cross modulus
+6/16, while rho is diag(13/16,1/16). Conjugate by rho^(-1/4),
+square and take trace, adding 2/16 on the common complement.
