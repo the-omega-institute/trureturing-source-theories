@@ -1,0 +1,124 @@
+All temperatures in Wu v1 (3.54) for two CAR modes, equal caps, exponent three
+
+Let beta>=0, r=exp(beta/3), a=1/(1+r^3), b=r^3 a,
+D=diag(a,b) tensor diag(a,b), G=D^(1/6), and M=GXG for a complex
+Hermitian X>=0 in M_4(C). In the occupation order 00,01,10,11 let
+J_1=E_01-E_23 and J_2=E_02+E_13. Write K_J(X)={J*J,X}/2-J*XJ and
+L=sum_j (2a K_(J_j)+2b K_(J_j*)). With ordinary trace, the deficit is
+
+  Delta_r(X)=(9/8)Tr(M^2 G L(X) G)
+    -alpha[Tr(M^3 log M^3)-Tr(M^3)log Tr(M^3)-Tr(M^3 log D)],
+  alpha=3(r^2-1)/(4(r^2+r+1)log r) for r>1, alpha=1/2 at r=1.
+
+Use the continuous 0 log 0 convention. Then Delta_r(X)>=0 for all
+beta>=0 and X>=0 as above. Equality holds exactly for X=cI, c>=0.
+The generators and coefficient are those of Wu v1 Remark 3.15,
+(3.54) and (3.55), with mu_1^4=mu_2^4=r^3. The paper's wider parameter
+ranges remain outside this theorem's quantifiers.
+
+1. Existing complete temperature sectors and spectral complements
+
+For r<=exp(29/600) the all-input hot theorem is (i) of
+../wu-cubic-residual-spectral-shape/proof.txt. For r>=7/5 the all-input
+cold theorem is ../wu-cubic-to-seven-fifths/proof.txt. Both give the
+same scalar equality. The certificate below begins at 1049/1000 and
+exp(29/600)>1049/1000 by 1+29/600+(29/600)^2/2. The cold result in
+proof.txt of this directory reaches r=6/5. To join all temperatures
+it therefore suffices to work on the closed band [1049/1000,6/5].
+
+For X nonzero write ell=lambda_max(M)>0, x=(m,n,q,1) for the increasing
+levels of M/ell, and delta=Delta_r(X)/ell^3. The lower spectrum region
+m<=r^-2 in every complex frame is proved in
+../wu-cubic-lower-gibbs-complement/proof.txt. For m>=r^-2 the approved
+upper complement in ../wu-cubic-upper-spectral-complement/proof.txt
+already gives strict positivity if m>=r^-2+1/256, n<=r^-1-1/128 or
+q>=r^-1+1/128. Thus only the upper focal region
+
+  0<=m-r^-2<1/256,   r^-1-1/128<n<=q<r^-1+1/128
+
+remains. Put g=(r^-2,r^-1,r^-1,1), d=||x-g||_infinity, and x=g+d h.
+For d>0 the conditions imply d<=1/128, h0>=0, h1<=h2, h3=0 and
+max_i|h_i|=1. The proof of this entire closed upper cone follows.
+For d=0 the exact isospectral frame identity gives equality exactly
+when the two extreme eigenlines are the two extreme occupation lines.
+Then X is positive scalar. Cubic homogeneity covers X=0.
+
+2. Matched physical cut estimates in the upper cone
+
+Use the variables of the lower-Gibbs proof, particularly equation (2)
+there. Let a0=2t0, a3=2t3, S=a0+a3, F=a0-a3, where t0,t3 are the
+extreme lines' odd masses. Write L0=B1/2-A1, P_i=(A_i+Z_i-L0)/2 and
+G_i=B_i/2-2P_i for i=0,2. For 0<=L0<=min(Z0,Z2), P_i>0, kappa>=L0/4,
+the complex determinant long-crossing bound and equal adjacent
+mixtures give exactly (2) of that proof, with all variables evaluated
+on the same frame. This estimate does not depend on the sign of h0.
+Its objective exceeds or equals delta_occ for S>=dK, where
+K>=max(1,-2 min(0,G0/d,G2/d)/min(P0,P2)). This follows directly
+from the nonnegative charge penalty and the sum of the singleton
+quadratic and linear terms. For S<=dK use the bound
+kappa max(1,1/S)>=kappa/(dK) when S>0. The angular correction is bounded
+below by the quadratic in S,F with coefficients
+
+  p=P0+P2,    b_diff=P0-P2,    J=kappa/(dK)+p/4-L0/4,
+  G_s=G0+G2,  G_diff=G0-G2,
+  p S^2/4 + G_s S/2 + (b_diff S+G_diff)F/2 + J F^2.
+
+At S=0 the real angular correction vanishes. Minimizing the displayed
+quadratic over R^2 subtracts
+
+  G_s^2/(4p) + (G_diff-b_diff G_s/p)^2/[16(J-b_diff^2/(4p))]
+
+from delta_occ whenever both denominators are positive. Both terms
+are nonnegative, so the large-S estimate also implies this bound.
+The replay checks the scaled denominator (dK)*(J-b_diff^2/(4p)) and
+checks admissibility of L0 by cancelling the middle gap. No division
+by d or a gap remains in the certificate. At a repeated middle level
+L0 and both Z_i vanish and the mixture fractions may be set to zero.
+
+3. Exact normalization and the upper-cone quadratic gain
+
+The occupation Taylor lower bound and the cancellation at d=0 are
+those of the lower-Gibbs proof, which use the true energy and signed
+cubic mass term. The only change to its p expression is to subtract
+B1/2 since the present bound uses (2) of that proof. In the exact
+split p=p0+d p1+d^2 p2, subtract half the linear coefficient
+3 B_c g_1^2(h_2-h_1) from p1 and subtract the remainder of B1/2
+from p2. The replay makes the same change to the homogeneous C3
+coefficient. The analytic identities for G and the entropy are intact.
+
+Let M_0(r) be the occupied quadratic matrix at alpha=1/2 minus
+b b^T/(4p0), where b has the exact Gibbs angular gradients. Write
+N(r) for M_0(r) minus I/6 and minus the bilinear form
+h0(h2-h1)/2. The code computes an exact LDL factorization of N.
+For sorted upper-cone h, h0(h2-h1)>=0, so the quadratic matrix term
+in the combined numerator can be bounded below by
+  h^T N(r) h + ||h||_2^2/6.
+This is used before the cubic and quartic corrections are subtracted.
+The specialization N at r=1 has strictly positive principal minors
+and the symbolic positivity check extends over [1,6/5]. This also
+ensures all rational factors in the LDL representation are defined.
+
+4. Exact upper-cone replay and exhaustion
+
+The three signed faces h0=1, h1=-1, h2=1 cover the ordered upper cone.
+Indeed h0>=0, and attaining the other signs h1=1 or h2=-1 forces the
+other middle root to attain the same extreme by monotonicity. The
+replay starts a closed box at each face, with d in [0,1/128], checks
+exact dyadically outward-rounded inequalities, and discards only
+boxes strictly violating the sorted order. On failure it bisects one
+axis into two closed children. Checked leaves plus disjoint leaves
+exhaust the finite binary cover. The checked lower bound for delta/d^2
+is strictly positive even at the extended parameter d=0.
+
+  thermal band                accepted     disjoint    max depth
+  [1049/1000,53/50]              37748            178           18
+  [53/50,11/10]                  27218            200           19
+  [11/10,23/20]                   4720             66           16
+  [23/20,6/5]                     2330             26           13
+
+Run python3.12 -Bu normalized_upper.py --matched --cone followed by
+the two thermal endpoints and 1/128 in this directory. The upper
+and lower spectral halves, and their shared Gibbs wall, therefore
+join to the complete all-temperature result. Zero and repeated
+levels are already included in the far-spectrum statements. The
+normalized near-Gibbs boxes stay positive and permit repeated roots.

@@ -1,0 +1,42 @@
+**Theorem 7.1 (bounded-exponent positive-width estimate).** Fix $1<s_-\le s_+<\infty$, $0\le B<\infty$, $0\le a<1$, and $0<\varepsilon\le1/s_+$. Define
+
+$$
+Q=\max\left\{\frac{s_-^2}{s_--1},\frac{s_+^2}{s_+-1}\right\}.
+$$
+
+For every $0\le\beta_w\le\beta_c\le B$, every $s\in[s_-,s_+]$, every $U\in U(4)$, every $h>0$, and roots
+
+$$
+0\le m\le a,\qquad 1-\varepsilon\le y\le x\le1,\qquad m\le y,
+$$
+
+let $M=hU\operatorname{diag}(m,y,x,1)U^\ast$ and $X=G^{-1}MG^{-1}$. Then
+
+$$
+\frac{\Delta_s(X)}{h^s}\ge
+\frac{\bigl[\max\{0,1-2s_+\varepsilon-a^{s_-}\}\bigr]^2}{8(2+B/2)}
+-s_+\varepsilon\left[Q+\tfrac12\log\frac{4e}{s_+\varepsilon}\right]. \tag{7.1}
+$$
+
+For each such exponent and cap band and $a<1$, the right side is positive for all sufficiently small positive $\varepsilon$. One can also choose $\varepsilon<1-a$, so the root-order condition holds for the whole stated slab.
+
+Proof. Work first at $h=1$. Bernoulli’s inequality and $m\le a$ give
+
+$$
+x^{2s}\ge1-2s_+\varepsilon,\qquad m^s\le a^{s_-}.
+$$
+
+The anchor mass $m^s+2x^s+1$ is at most $4$. Apply (5.2) and $\alpha\ge1/(2+B/2)$, discarding the nonnegative warm surplus, to obtain the first term in (7.1). Also
+
+$$
+d=x^s-y^s\le1-y^s\le s_+\varepsilon,\qquad ss'\le Q.
+$$
+
+The latter follows from convexity of $s^2/(s-1)=s+1+1/(s-1)$. Because $\alpha\le1/2$ and $u[Q+\tfrac12\log(4e/u)]$ increases for $0<u\le1$, the last line of (6.2) gives (7.1). Its right side tends, as $\varepsilon\downarrow0$, to
+
+$$
+\frac{(1-a^{s_-})^2}{8(2+B/2)}>0.
+$$
+
+Scaling proves the assertion for $h>0$. The caps may vary independently anywhere in the ordered band. $\square$
+

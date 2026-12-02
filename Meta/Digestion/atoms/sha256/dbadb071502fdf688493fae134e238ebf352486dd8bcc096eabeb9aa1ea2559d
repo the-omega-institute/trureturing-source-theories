@@ -1,0 +1,24 @@
+**Definition 4.1 (auxiliary qubits and interaction coefficients).** Normalize the largest root to one and write
+
+$$
+M=nI+(m-n)P_-+(1-n)P_+,
+\qquad 0\le m\le n\le1, \tag{4.1}
+$$
+
+where $P_-,P_+$ are arbitrary orthogonal complex rank-one projections. Choose their unit vectors $v_-,v_+$, and set $z_-=m,z_+=1$. For each physical mode separately, define
+
+$$
+\begin{aligned}
+\nu_i&=\langle v_i,N_jv_i\rangle,
+&w_{ik}&=|\langle v_i,J_jv_k\rangle|^2,\\
+K_{ik}^{(j)}&=\gamma_j\bigl[
+t_j^{s-1}(z_i^{s-1}-n^{s-1})(z_k-n)
++t_j(z_i-n)(z_k^{s-1}-n^{s-1})\bigr],\\
+\xi_{j,i}&=\begin{pmatrix}\sqrt{1-\nu_i}\\\sqrt{\nu_i}\end{pmatrix},
+&B_{j,i}&=nI_2+(z_i-n)\xi_{j,i}\xi_{j,i}^\ast,
+\qquad i,k\in\{-,+\}.
+\end{aligned} \tag{4.2}
+$$
+
+Here $t_j=e^{\beta_j/s}$ and $\gamma_j=ss'/[2(1+e^{\beta_j})]$. The two spectra are $(m,n)$ and $(n,1)$. On each auxiliary qubit the jump is $e$, the density is $d_j$, and its rates are $2a_j,2b_j$.
+

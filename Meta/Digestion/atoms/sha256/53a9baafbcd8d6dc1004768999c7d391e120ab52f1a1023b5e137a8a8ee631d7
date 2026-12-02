@@ -1,0 +1,26 @@
+**Definition 2.1 (two-mode CAR system).** Fix finite $0\le\beta_w\le\beta_c$ and a real $1<s<\infty$. All logarithms are natural and all traces are ordinary, unnormalized matrix traces. Set
+
+$$
+\begin{gathered}
+s'=\frac{s}{s-1},\qquad
+a_j=\frac1{1+e^{\beta_j}},\quad b_j=1-a_j,\quad
+d_j=\operatorname{diag}(a_j,b_j),\\
+D=d_w\otimes d_c,\qquad G=D^{1/(2s)},\qquad
+M=GXG,\quad T=\operatorname{Tr}M^s,\qquad X\ge0.
+\end{gathered} \tag{2.1}
+$$
+
+In occupation order $00,01,10,11$, with matrix indices $0,1,2,3$, use the literal jumps
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\\
+J_w=e\otimes I=E_{02}+E_{13},\qquad
+J_c=Z\otimes e=E_{01}-E_{23},\qquad N_j=J_j^\ast J_j,\\
+K_J(X)=\tfrac12\{J^\ast J,X\}-J^\ast XJ,\qquad
+L(X)=\sum_{j=w,c}\bigl(2a_jK_{J_j}(X)+2b_jK_{J_j^\ast}(X)\bigr).
+\end{gathered} \tag{2.2}
+$$
+
+Thus $N_w=\operatorname{diag}(0,0,1,1)$ and $N_c=\operatorname{diag}(0,1,0,1)$. Each jump is an isometry from its occupied plane to its empty plane, zero on the latter. The jumps satisfy the CAR relations, including the relation with the adjoints. The minus sign in $J_c$ is part of the theorem.
+

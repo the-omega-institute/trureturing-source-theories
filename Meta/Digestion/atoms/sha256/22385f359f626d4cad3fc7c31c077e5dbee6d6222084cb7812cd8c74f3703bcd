@@ -1,0 +1,20 @@
+**Theorem 4.4 (all-real repeated-middle theorem).** For every finite $0\le\beta_w\le\beta_c$, every real $1<s<\infty$, every $U\in U(4)$, every $h>0$, and every $0\le m\le n\le1$, take
+
+$$
+M=hU\operatorname{diag}(m,n,n,1)U^\ast,\qquad
+X=D^{-1/(2s)}MD^{-1/(2s)}.
+$$
+
+With the literal CAR jumps and the actual colder-cap coefficient of §2, $\Delta_s(X)\ge0$. The zero input also has zero deficit. For $h=1$ there is the exact nonnegative decomposition
+
+$$
+\begin{aligned}
+\Phi_s(M)=\alpha I_s(m,n)+\sum_{j=w,c}L_j
++\sum_{j=w,c}\sum_{i=-,+}
+\left[F_j(B_{j,i})+
+\bigl(A_s(\beta_j)-\alpha\bigr)H_j(B_{j,i})\right].
+\end{aligned} \tag{4.11}
+$$
+
+Proof. Add the two original-energy identities (4.3). Insert the definition of $F_j$, then use (4.8) to subtract $\alpha H_D(M)$. This yields (4.11) identically. Lemmas 3.1, 4.2, and 4.3 make every displayed summand nonnegative. Scaling uses (2.5). Tied endpoints, rank-one and rank-three members, and arbitrary complex phases are included by the formulas and continuity. $\square$
+

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "reviewed_source_sha256": "c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468",
+  "main_source_pin": "9fa67256b1c255c58d0297ff05490ea22b119070",
+  "official_html_sha256_host_supplied": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+  "precision_bits": 256,
+  "residual_absolute_limit": "2^-190",
+  "exact_cubic_cases_two_modes_each": 36,
+  "rigorous_repeated_middle_cases": 384,
+  "rigorous_gap_cases": 256,
+  "approximate_max_interval_magnitudes": {
+    "literal_source_minus_cells.imag": 4.170181929828662e-76,
+    "literal_source_minus_cells": 7.04367242753483e-75,
+    "mode_repeated_decomposition": 2.6206248508808926e-75,
+    "entropy_mass_table_identity": 4.1200319128134724e-75,
+    "full_deficit_decomposition_3_5": 6.124937897351899e-75
+  },
+  "inherited_cubic_strictness_symbolic_identities": "PASS",
+  "explicit_uniform_rational_bound": "2668129/200000000",
+  "minimum_slab_sample_lower_bound_over_checked_cases": 1.2312183154684828,
+  "note": "Replay supplements the analytic proof; it does not establish universal quantifiers."
+}

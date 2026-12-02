@@ -1,0 +1,532 @@
+Wu's cubic inequality with unequal middle roots
+Explicit all-frame stability and a Gibbs-field-preserving pairing obstruction
+
+1. Setting and main result
+
+Use the occupation order 00,01,10,11 and ordinary trace. Let
+1 <= r < R < infinity be the cube roots of the Gibbs odds. For t in
+{r,R} put a_t=1/(1+t^3), b_t=t^3 a_t, d_t=diag(a_t,b_t),
+gamma_t=9/[4(1+t^3)] and
+
+  alpha(t)=3(t^2-1)/[4(t^2+t+1)log t],    alpha(1)=1/2.
+
+Set alpha=alpha(R), D=d_r tensor d_R, G=D^(1/6), and Y=GXG for
+X >= 0. With e=|0><1| and Z=diag(1,-1), use the physical jumps
+J_r=e tensor Z and J_R=I tensor e. The convention of Theory #171,
+J_r=e tensor I and J_R=Z tensor e, is obtained by the common
+conjugation diag(1,1,1,-1), which commutes with D. For
+K_J(X)={J*J,X}/2-J*XJ, the positive generator in our convention is
+
+  L(X)=sum_t [2a_t K_(J_t)(X)+2b_t K_(J_t*)(X)].
+
+Write f(s)=s log s, with f(0)=0, and T=Tr Y^3. The physical deficit is
+
+  Delta(Y)=(9/8)Tr[Y^2 G L(X) G]
+           -alpha[Tr f(Y^3)-f(T)-Tr(Y^3 log D)].
+
+It scales cubically in Y, including at zero. Normalize a nonzero Y
+to largest root 1 and write the ordered roots (m,y,x,1) with
+0 <= m <= y <= x <= 1. Set d=x^3-y^3 and put
+b_+=1+m^3+x^3. Define the exact entropy cost, including y=0, by
+
+  J_+ = f(b_++x^3)-f(b_++y^3)-f(x^3)+f(y^3)
+      = integral_(y^3)^(x^3) log[(b_++s)/s] ds.                 (1)
+
+Section 2 defines an explicit spectrum-only lower bound M(m,n)
+for the repeated-middle deficit at (m,n,n,1). It contains the
+classical mutual information of the block-mass table and both
+one-qubit deficits. For every complex frame,
+
+  Delta(Y) >= M(m,x) - alpha J_+ - d sum_t k_t^0,
+  k_t^0 = gamma_t t^3 + alpha log a_t.                          (2)
+
+The term J_+ vanishes when d=0. A bound using the lower middle root
+as the anchor is given in Section 3. Section 4 gives a separate
+two-block comparison that keeps the mutual information of the
+actual four-root table. All bounds hold on the closed ordered
+spectral simplex, including ties and zeros.
+
+For a simple detuning criterion let B>=R and delta=log(R/r)>0.
+Define
+
+  K_B=3 B^3/[2(B+1)(1+B^3)^3],
+  mu=K_B delta^2 (log r+delta/4)^2.
+
+An immediate bound, uniform in all frames and in m, is
+
+  Delta(Y) >= mu - d[9/2 + alpha log(4e/d)].                    (3)
+
+At d=0 the subtracted term is zero. In particular the right side
+is positive on an explicit relatively open neighborhood of all
+normalized repeated-middle states at these odds. For any
+delta_0>0, the neighborhood has one common positive width
+throughout 1<=r<R<=B with delta>=delta_0. More explicitly put
+
+  mu_0=min{1,K_B delta_0^4/16},
+  d_0=mu_0/[2(6+log(1/mu_0))].
+
+Then d<=d_0 gives Delta>=mu_0/4. The root-gap condition
+x-y<=d_0/3 is sufficient. At y=0 the exact condition is on x^3,
+so that rank-two openings of the rank-one ray are included.
+Rank-three inputs and their faithful openings, and the walls
+m=y and x=1, are covered by the same estimates. At arbitrary
+largest root h>0 all bounds on the deficit are multiplied by h^3.
+
+2. The repeated-middle comparison and its quantitative margin
+
+For either mode, let N=J*J, let v_i be the eigenframe with roots z_i,
+and write nu_i=<v_i,Nv_i> and w_ik=|<v_i,Jv_k>|^2. The jump is a
+partial isometry from the occupied plane onto the empty plane.
+The row sums of w are 1-nu_i and the column sums are nu_i.
+The identity GJG^(-1)=t^(-1/2)J turns the sandwiched generator into
+
+  G L_t(X) G = a_t {N,Y}+b_t {I-N,Y}
+                     -2a_t t J*YJ -2a_t t^2 JYJ*.
+
+Hence the mode energy is the sum of directed cells
+
+  E_t(Y)=sum_ik C_t(z_i,z_k) w_ik,
+  C_t(u,v)=gamma_t(tu-v)^2(tu+v).                             (4)
+
+For a qubit use the same expression with the single jump e and
+reference d_t. In particular the cubic mixed coefficients are
+A_t=gamma_t t^2 and B_t=gamma_t t. The expression retains the
+two signed jumps on the same physical input.
+
+For an anchor Y_n with roots (m,n,n,1) and the original endpoint
+lines, center the directed cost in (4) at n by subtracting
+C_t(u,n)+C_t(n,v)-C_t(n,n). The subtracted contribution depends
+only on the occupations summed at each root. The remaining cells
+are -K_ik w_ik for endpoints i,k in {0,3}, where
+
+  K_ik=gamma_t(z_i-n)(z_k-n)
+                   [t^2(z_i+n)+t(z_k+n)].
+
+The diagonals of K are nonnegative and the off-diagonals are
+nonpositive. Cauchy-Schwarz on the empty and occupied components
+of v_i gives w_ii<=nu_i(1-nu_i). In this mode take orthonormal
+empty vectors f_0,f_3 and use the orthogonal reducing planes
+span(f_i,J*f_i). The endpoint vector in plane i is
+sqrt(1-nu_i) f_i + sqrt(nu_i) J*f_i. In that plane the qubit is
+B_(t,i)=n I+(z_i-n)|a_i><a_i| with a_i=(sqrt(1-nu_i),sqrt(nu_i))^T.
+The spectra are (m,n) and (n,1). The other occupation in each
+plane is 1-nu_i. This choice keeps all sums in the subtracted
+cost, makes the endpoint self weights nu_i(1-nu_i), and makes
+both off-diagonal endpoint weights zero. Thus exactly
+
+  E_t(Y_n)=sum_i E_t(B_(t,i))+L_t(n),
+  L_t(n)=sum_i K_ii[nu_i(1-nu_i)-w_ii]
+                         -sum_(i!=k) K_ik w_ik >= 0.          (5)
+
+Each mode uses its own two planes. Both identities evaluate the
+original physical jumps on the left and can be added for any
+complex input. They use no choice of eigenlines inside a tied
+middle eigenspace. At an endpoint tie the associated K vanish.
+
+For a PSD qubit B put
+H_t(B)=Tr f(B^3)-f(Tr B^3)-Tr(B^3 log d_t), the trace mass times
+its relative entropy to d_t. The occupations retained in (5)
+make the log-Gibbs expectation of the blocks exactly that of the
+anchor for this mode. Let T_n=1+m^3+2n^3. With
+
+  I(m,n)=f(m^3)+2f(n^3)+f(1)+f(T_n)
+                    -2f(m^3+n^3)-2f(n^3+1),
+
+the sum of the four H_t equals H_D(Y_n)+I(m,n). The remainder is
+T_n times the classical mutual information of the table
+[[m^3,n^3],[n^3,1]]/T_n. Expansion of the two marginal entropies
+gives the formula even when a marginal is zero. The table equals
+its product of marginals exactly when m=n^2. One can also use
+
+  I(m,n) >= 8(m^3-n^6)^2/T_n^3,
+
+by classical Pinsker and the fact that each of the four absolute
+cell differences from the product equals the absolute determinant
+of the normalized table. The qubit entropy for roots v<=w is at
+least the entropy with the larger root on the larger Gibbs weight,
+
+  h_t(v,w)=f(v^3)+f(w^3)-f(v^3+w^3)
+                              -v^3 log a_t-w^3 log b_t.
+
+Alpha is decreasing. Indeed its reciprocal is
+(2 beta/9)[coth(beta/6)+coth(beta/3)] with beta=3 log t, and
+u coth u is strictly increasing for u>0. Combining (5) and the
+entropy identity therefore gives the exact anchor formula
+
+  Delta(Y_n)=alpha I(m,n)+sum_t { L_t(n)+sum_i [
+          F_t(B_(t,i))+(alpha(t)-alpha)H_t(B_(t,i)) ] },
+  F_t(B)=E_t(B)-alpha(t)H_t(B).                                (6)
+
+The qubit bound used below is F_t(B)>=(v^3+w^3)g_t(w/v)>=0.
+Use the continuous scalar extensions for v=w and v=0, with
+zero qubit mass contributing zero. For precision, the scalar
+function from the audited repeated-middle proof has the following
+formula with s=w/v. In this paragraph only, write a=a_t, b=b_t,
+gamma=gamma_t, and alpha_t=alpha(t). Set
+
+  c=gamma t(t+1)/2,     e_0=gamma t(t-1)/6,
+  j=2gamma t(t-1)(t^2+4t+1)/[3(t^2+t+1)],
+  j_0=gamma(t-1)^2(t+1)+alpha_t log(4ab),
+  A(s)=c(s-1)^2(s+1),   N(s)=(j+2e_0)(s^2+1)+(j-4e_0)s,
+  Q(s)=log((1+s^3)/2)-3s^3 log s/(1+s^3),
+  g_t(s)=j_0/2+alpha_t Q(s)+A(s)/[2(1+s^3)]
+                            -N(s)^2/[8c(s+1)(1+s^3)].
+
+For v<w positive and z equal to 1 minus twice the upper
+occupation, the difference F_t(B)/(v^3+w^3)-g_t(s) is the square
+
+  A(s)/[2(1+s^3)] * [z+N(s)/(2c(s-1)(s+1))]^2.
+
+To obtain it insert qubit self weights (1-z^2)/4 and directed
+weights (1-z)^2/4 (low,high) and (1+z)^2/4 (high,low) in (4)
+and complete the square. The Gibbs term has coefficient
+3 alpha_t log(t) times the occupied mass in the deficit.
+The linear coefficient uses
+j+2e_0=gamma(t^3-1)-3 alpha_t log t. Limits of the square identity
+give the stated lower bound at repeated and vanishing roots.
+
+Here are the scalar derivatives and the quantitative consequence.
+For l=log s one obtains
+
+  d/dl g_t(exp l) = exp(3l)/(1+exp(3l))^2 * [D_t(l)-9alpha_t l],
+  D_t(l)=2p_t sinh(2l)+2q'_t sinh(l)-k'_t tanh(l/2),
+  p_t=[(j-4e_0)^2+4(c-3e_0)(c+3e_0)]/(8c),
+  q'_t=[j^2+4j e_0+2c^2+22e_0^2]/(2c),  k'_t=3(j+8e_0)^2/(8c).
+
+These follow by differentiating Q and collecting powers in the
+derivative of the rational remainder. Substituting s=t gives
+D_t(log t)=9 alpha_t log t and N(t)=2c(t-1)(t+1).
+At t>1 and s=t the aligned qubit has zero energy and entropy,
+and its square vanishes, so g_t(t)=0. At t=1 substitution gives
+g_1(1)=0 and D'_1(0)=9/2. Since p_t,q'_t>0 and k'_t>=0,
+D_t''(l)>=8p_t sinh(2l)>=16p_t l for l>=0. The function
+psi_t(l)=D_t(l)/l, extended at 0 by D'_t(0), has derivative at
+positive l at least (16p_t/3)l. In fact
+l^2 psi_t'(l)=integral_0^l u D_t''(u) du. It follows that g_t
+strictly decreases up to t and strictly increases past t where
+those intervals exist. The explicit formula has finite limits
+at 1 and infinity, so these facts also prove nonnegativity there.
+
+For 0<=l<=log B and t<=B, the derivative estimate integrated from
+log t to l gives
+
+  g_t(exp l) >= (2p_t/3) B^3/(1+B^3)^2 * (l^2-(log t)^2)^2.   (7)
+
+Indeed psi_t(l)-9alpha_t has the sign of l-log t and magnitude
+at least (8p_t/3)|l^2-(log t)^2|. The weight in the derivative
+is at least B^3/(1+B^3)^2 on this interval. Integration of
+u |u^2-(log t)^2| over the segment gives the factor 1/4.
+Now p_t >= gamma_t t^2/(t+1) >= 9/[4(1+B^3)(B+1)].
+At s_*=sqrt(rR), the log is log r+delta/2 and the absolute
+difference of squared logs in (7) is at least
+delta(log r+delta/4) for both t=r and t=R. For any
+s in [1,infinity], either s>=s_* and g_r(s)>=g_r(s_*),
+or s<=s_* and g_R(s)>=g_R(s_*). Thus
+g_r(s)+g_R(s)>=mu. This proves the claimed detuning margin
+without a compactness estimate.
+
+For each pair of roots define
+
+  V_t(v,w)=(v^3+w^3)g_t(w/v)+(alpha(t)-alpha)h_t(v,w),
+
+with V_t(0,0)=0 and the limits just described. The bound in
+(2) is specified by
+
+  M(m,n)=alpha I(m,n)+sum_t [ V_t(m,n)+V_t(n,1) ].             (8)
+
+By (6) this bounds the anchor deficit even after discarding
+the positive explicit orientation loss. The upper block mass
+is at least 1, which gives M(m,n)>=mu for every m<=n.
+
+3. Two comparisons to a repeated-middle spectrum
+
+In a fixed labelled frame the exact deficit has the form
+
+  Delta(z)=alpha[f(T)-sum_i f(z_i^3)]
+        +sum_t sum_i z_i^3 [k_t^0-q_t nu_i] -sum_t P_t(z),
+  q_t=gamma_t(t^3-1)-3alpha log t,
+  P_t(z)=sum_ik [A_t z_i^2 z_k+B_t z_i z_k^2]w_ik.             (9)
+
+Here k_t^0-q_t=k_t^1=gamma_t+alpha log b_t. One has q_t>=0
+because alpha<=alpha(t) and
+(t^3-1)(t^2+t+1)-(t^2-1)(t^3+1)=t(t-1)(t^2+3t+1).
+Equation (9) keeps the actual Gibbs field and follows by expanding
+the directed cost and the two local log matrices.
+
+Let z^+=(m,x,x,1) and lower line 1 to y. The spectral contribution
+changes by -alpha J_+. The linear contribution changes by
+-d sum_t(k_t^0-q_t nu_1). Every monomial in P_t is nondecreasing
+in every root. Consequently
+
+  Delta(z)=Delta(z^+) -alpha J_+-d sum_t(k_t^0-q_t nu_1)
+                       +sum_t [P_t(z^+)-P_t(z)].
+
+Using (6), or using (8) and discarding the favorable terms, proves
+(2). In particular the change in the mixed cells from lowering a
+root has the favorable sign for all complex frames. This uses
+row and column sums of the physical weights throughout.
+
+Since k_t^0<=9/4 and b_++s<=4 in (1),
+J_+<=integral_0^d log(4/s) ds=d log(4e/d). This follows by
+shifting the integration interval down to zero for the decreasing
+majorant log(4/s). The integral is finite at zero. This proves (3).
+For the common width, put ell=log(1/mu_0)>=0. The right-hand cost
+in (3) is increasing in d on (0,1]. At d_0,
+log(1/d_0)=ell+log(2(6+ell))<=6+2ell and log(4e)<3.
+Since alpha<=1/2 its cost is at most
+d_0(9+ell)<=3mu_0/4. Also d<=3(x-y). All formulas are evaluated
+with a freely chosen orthonormal eigenframe at ties, and the
+estimates hold for each such choice.
+
+A second explicit bound can be evaluated at z^-=(m,y,y,1).
+Put b_-=1+m^3+y^3 and let J_- be (1) with b_+ replaced by b_-.
+Raising line 2 increases the entropy contribution in (9) by
+alpha J_-. Let
+
+  H_t^row=A_t(x^2-y^2)+B_t(x-y),
+  H_t^col=A_t(x-y)+B_t(x^2-y^2).
+
+The increase of P_t is at most
+H_t^row(1-nu_2)+H_t^col nu_2. To see this change the target
+variable first and the source variable second in each cell.
+The root in the other slot is at most 1 at each step, including
+on the changing diagonal cell. Sum the two bounds with the
+row and column weights of line 2. Thus
+
+  Delta(Y) >= M(m,y)+alpha J_-
+                  +sum_t min{d k_t^0-H_t^row, d k_t^1-H_t^col}. (10)
+
+The two estimates can be maximized. They use the physical log
+fields and the same alpha(R) at both anchors.
+
+For an example with uniform width, take 2<=r<=4, R>=16 finite,
+3/4<=x<=1, and d<=1/500, with every 0<=m<=y<=x allowed.
+The warm upper block alone gives
+
+  M(m,x) >= (alpha(4)-alpha(16)) (91/32)(27/91-1/9)^2
+           > 9025/695604 > 1/80.
+
+Indeed a_r<=1/9, while x^3/(1+x^3)>=27/91, and the upper
+block mass is at least 91/64. The binary relative entropy
+is at least twice the squared probability difference, by its
+second derivative with respect to its first probability being
+at least 4 and vanishing value and first derivative at equality.
+Use alpha(4)-alpha(16)=135/(1456 log 2) and log 2<7/10.
+In this cone y^3>2/5 and J_+<=d log 10 <(5/2)d.
+Equation (2) therefore implies Delta>1/1000. The power series
+for exp gives both strict logarithm bounds from positive finite
+partial sums. The cone has no upper cutoff in R and includes
+distinct middle roots below the near-unit spectral box of #171.
+For instance x=3/4, y=749/1000, m=0 or any m in [0,y] is admitted.
+
+4. Transverse pairings with an explicit correction
+
+There is a comparison keeping the mutual information of the
+actual split spectrum. Write the normalized mass table as
+
+  pi = [[m^3,y^3],[x^3,1]]/T,    T=1+m^3+y^3+x^3.
+
+Use the row pairs (m,y),(x,1) in one mode, and the column pairs
+(m,x),(y,1) in the other. Either assignment of the modes works.
+In each mode start with its qubits from (5) at n=x. Replace one
+companion root x by y, keeping their eigenvectors. Let u_t be
+the endpoint root m or 1 paired with y in mode t. Its companion
+occupation is eta_t=1-nu_i for the corresponding endpoint line
+i=0 or 3. Denote the two changed-spectrum qubits by B'_(t,i).
+
+Let S_t=P_t(z^+)-P_t(z)>=0 in the physical frame, and let
+C_t^drop(u_t,eta_t) be the mixed reward lost in the changed
+qubit from lowering its companion root x to y. Explicitly
+
+  C_t^drop(u,eta) =
+       (A_t+B_t)d eta(1-eta)
+     + [A_t(x^2-y^2)u+B_t(x-y)u^2](1-eta)^2
+     + [A_t(x-y)u^2+B_t(x^2-y^2)u]eta^2.                      (11)
+
+The three terms are the changed self, target, and source cells.
+The old occupancy field of the physical mode and the old
+qubit field agree by (5). The new occupied masses are
+obtained from the old ones by subtracting d nu_1 and
+d eta_t, respectively. Their other spectral entropy terms
+combine by row and column marginalization of pi. In detail, if
+I_split=T D_KL(pi || pi_row tensor pi_col), then
+
+  sum_(t,i) H_t(B'_(t,i))
+    = H_D(Y)+I_split-3d sum_t log(t)(nu_1^(t)-eta_t).
+  E_t(Y)-sum_i E_t(B'_(t,i))
+    = L_t(x)+gamma_t(t^3-1)d(nu_1^(t)-eta_t)
+                                +S_t-C_t^drop(u_t,eta_t).
+
+The second equality follows by changing the pure occupation terms and
+the mixed reward in (4) on both sides of (5). The first follows
+by expanding both types of marginal masses in the entropy
+and using the Gibbs field difference just computed. Consequently
+
+  Delta(Y) = alpha I_split + sum_t { L_t(x)+S_t+
+     q_t d(nu_1^(t)-eta_t)-C_t^drop(u_t,eta_t)
+     +sum_i [F_t(B'_(t,i))+(alpha(t)-alpha)H_t(B'_(t,i))] }.    (12)
+
+This comparison displays exactly the terms that change from the
+positive decomposition at equal middle roots. In particular the
+split mutual information is nonnegative and vanishes exactly
+when m=xy, even on the singular faces. Its Pinsker lower bound
+is 8(m^3-x^3 y^3)^2/T^3.
+
+For a spectrum-only test set
+
+  U_t(u)=max_(0<=eta<=1)[C_t^drop(u,eta)+q_t d eta].
+
+This is the maximum of a specified quadratic over a closed
+interval and can be evaluated at the endpoints and any interior
+stationary point. The right-hand side
+
+  alpha I_split + sum_t [
+        sum_(assigned pairs (v,w)) V_t(v,w) - U_t(u_t)]        (13)
+
+is a lower bound on Delta for either assignment, by (12),
+L_t(x)>=0, S_t>=0 and q_t d nu_1^(t)>=0. One may maximize this
+with (2) and (10). At ties the formulas are continuous and
+apply to every frame. Section 5 shows why an energy comparison
+that only preserves a single Gibbs field and deletes all the
+correction terms would require a different mechanism.
+
+5. Physical obstruction to exact two-block pairing
+
+A natural eventual extension of (5) would give, for a fixed
+physical mode and each four-root input, a matrix on two
+orthogonal reducing planes of the jump, with two of the four
+given roots in each plane, the same expectation of the mode log
+Gibbs matrix, and energy at most the original mode energy.
+This is false even when individual occupations are free and
+only the total cubed occupied mass must be matched.
+
+Take (r,R)=(1,2), in the convention of Section 1, and use roots
+(1/16,1/8,7/8,1) on the orthonormal lines represented by
+
+  v_0=(|00>+i|11>)/sqrt(2),      v_1=|01>,
+  v_3=(i|00>+|11>)/sqrt(2),      v_2=|10>.
+
+This defines a faithful complex physical X by congruence. For the
+cold jump J_R, the nonzero directed cells are (0,1),(3,1),(2,0),
+(2,3), each of weight 1/2. The occupied cubed mass is 4113/8192
+and the energy is 58077/32768. Since the spectrum is fixed and
+log 2>0, preserving the occupied cubed mass is equivalent to
+preserving the cold log-Gibbs expectation in this example.
+
+Each two-dimensional reducing plane of the lowering jump
+supports a standard qubit. Indeed it also reduces N, whose
+intersection with the plane has dimension one since J
+maps the occupied subspace isometrically onto the empty
+one. Pick the occupied and corresponding empty vector
+as its basis. In a pair (a,b) of root indices a<b, the occupied
+mass is z_a^3+(z_b^3-z_a^3)p, where p is its upper occupation
+in [0,1]. The pairing (0,1),(2,3) has mass at least
+z_0^3+z_2^3=2745/4096>4113/8192, so it is infeasible.
+
+For either other pairing (a,b),(c,d) set
+q=[4113/8192-z_a^3-z_c^3-(z_b^3-z_a^3)p]/(z_d^3-z_c^3)
+for the upper occupation of the second pair. Write
+R_ik=(2z_i-z_k)^2(2z_i+z_k), the cold cost divided by
+gamma_2=1/4. The scaled energy of pair (a,b) is
+
+  R_ab p^2+R_ba(1-p)^2+(R_aa+R_bb)p(1-p).
+
+Add the expression for (c,d) with q and minimize over all
+real p. This gives a lower bound even with the physical
+constraints p,q in [0,1]. The quadratics have positive leading
+coefficients. The exact minima of the summed scaled energies
+and their differences from 58077/8192 are
+
+  pairing       minimum          difference
+  (02)(13)      20414997/2773784  768325257/2840354816
+  (03)(12)      10778841/1458176  441135/1458176.
+
+Both gaps exceed 1/4 in the scaled energy. The physical mode
+energy is therefore more than 1/16 below every Gibbs-field
+matching two-block comparator, regardless of its phases.
+This proves failure of the per-mode reduction used in (5)
+on general four-root spectra. A weaker construction mixing
+blocks with differing Gibbs fields is outside this comparison.
+
+The physical warm jump still contributes 27837/32768.
+Here T=6849/4096 and the minimum eigenvalue of D is 1/18, so
+H_D(Y)<=T log 18. Since 18^2<2^9 and alpha(2)=9/(28 log 2),
+the full physical deficit exceeds
+42957/16384-(81/56)(6849/4096)=46629/229376. Thus both signed
+mode energies give a positive physical deficit on the witness.
+
+6. Comparison with the pinched-Gibbs benchmark
+
+The existing separated benchmark is at r=2,R=16 and uses the
+cold Gibbs marginal Tr_warm rho=d_16 for the trace-one density
+rho=Y^3/T. It covers every amplitude allowed by positivity above
+a pinched density close to D for warm, cold, or parity pinching.
+It allows all coherence ranks. The estimates here certify a
+different spectrum cone and fail to capture the full benchmark.
+One can see this already on the exact warm-pinched fiber.
+
+At rho=D its largest-root-normalized spectrum is
+(m,y,x,1)=(1/32,1/16,1/2,1) with lines
+(|00>,|10>,|01>,|11>). The physical deficit is zero. In (2)
+the omitted cold reward difference S_R is strictly positive
+since the unit-weight cell from |11> to |10> gives
+
+    S_R=A_R(x^2-y^2)+B_R(x-y)>0.
+
+Thus the right-hand side of (2) is strictly negative. The
+right-hand side of (10) is also strictly negative because its
+mixed gain bound in the cold occupied column |01> uses the
+other-slot bound 1 on the jump from |01> to |00>, whose
+actual target root is m<1. This yields strict slack in that
+gain estimate. Both versions of (13) are strictly negative
+by omission of the same positive S_R from (12).
+These statements use actual strict omitted terms, so they
+hold irrespective of the precision with which the scalar
+block bounds are evaluated.
+
+For any phase theta, put p_ab=<ab|D|ab> and consider
+rho_s=D+s sqrt(p_01 p_11)
+      [exp(i theta)|01><11|+exp(-i theta)|11><01|],
+with 0<s<1. The warm pinch is exactly D, the cold
+marginal is d_16, and the density is faithful by the
+two-by-two determinant test. For small s>0 its normalized
+spectrum still gives negative right-hand sides in (2), (10)
+and (13), by continuity in the roots at the four distinct
+Gibbs roots. The benchmark proves strict positivity there.
+This identifies the limitation of these spectrum-only
+criteria while Section 3 gives an explicit wider uniform
+spectrum cone than the near-unit box. The unrestricted
+all-spectrum inequality for separated unequal odds remains open.
+
+Sources and exact replay
+
+* Wu v1, arXiv:2610.33686, Eq. (3.54)-(3.55) and Theorem 3.1.
+  https://arxiv.org/html/2610.33686v1#S3.E54
+* ../wu-unequal-repeated-middle-20261201/proof.txt,
+  SHA-256 230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835.
+  Its exact endpoint comparison and scalar formulas supply (5)
+  and the qubit calculation in Section 2.
+  ../wu-unequal-repeated-middle-audit-20261201/audit.txt,
+  SHA-256 408bffcc2de68005434a88e9e86fcefc5464f248190a5ee5020499ad850f468a,
+  independently checked the signed comparison, mutual information,
+  directed weights and scalar monotonicity.
+* Theory #171, WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md,
+  §§34.1-34.6, in the local Theory repository. In particular
+  Theorem 34.3 lowers two roots from (m,1,1,1), and Proposition
+  34.4 studies the sign of a kernel opening. The spectral
+  certificate here starts at every (m,n,n,1) and works with
+  a single split while keeping the full variation of the
+  Gibbs field and entropy. Its rank-opening assertion concerns
+  positivity, independently of the sign of the change.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/171
+* ../wu-full-four-spectrum-hot-middle-20261201/proof.txt and
+  ../wu-unequal-odds-parity-global-20261201/proof.txt give
+  the exact physical orientation reductions. The established
+  equal-odds all-spectrum theorem is Theory §33.
+* ../wu-separated-cubic-r2-R16-20261201/proof.txt, §§1 and 3,
+  supplies the pinched-Gibbs benchmark.
+
+Run python3 -B replay.py using SymPy. It checks the scalar rational
+derivative, both comparisons and the corrected pairing identity
+on exact complex frames including singular and tied roots, the
+rational cone estimates, and the exact pairing obstruction.

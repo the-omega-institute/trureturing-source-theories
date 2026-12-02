@@ -1,0 +1,40 @@
+**Lemma 4.2 (one-mode comparison with exact slack).** For (4.1)–(4.2) the original signed energy satisfies
+
+$$
+\begin{aligned}
+E_j(M)&=E_j(B_{j,-};e)+E_j(B_{j,+};e)+L_j,\\
+L_j&=\sum_iK_{ii}^{(j)}\bigl[\nu_i(1-\nu_i)-w_{ii}\bigr]
+-\sum_{i\ne k}K_{ik}^{(j)}w_{ik}\ge0.
+\end{aligned} \tag{4.3}
+$$
+
+The energy $E_j(B;e)$ means (2.3) in dimension two, with $G$ replaced by $d_j^{1/(2s)}$, or equivalently (3.2) for that qubit.
+
+Proof. Monotonicity of the scalar function $u^{s-1}$ gives $K_{ii}^{(j)}\ge0$ and $K_{ik}^{(j)}\le0$ for distinct endpoints. Decompose a unit vector into the occupied and empty components of $J_j$. Cauchy–Schwarz gives
+
+$$
+|\langle v,J_jv\rangle|^2\le\nu(1-\nu). \tag{4.4}
+$$
+
+The cell identity behind the exact comparison is
+
+$$
+\begin{aligned}
+&C_j(u,v)-C_j(u,n)-C_j(n,v)+C_j(n,n)\\
+&\quad=-\gamma_j\bigl[
+t_j^{s-1}(u^{s-1}-n^{s-1})(v-n)
++t_j(u-n)(v^{s-1}-n^{s-1})\bigr].
+\end{aligned} \tag{4.5}
+$$
+
+The right side vanishes when either root equals $n$. In the full four-dimensional sum, use the row and column sums from Lemma 3.2, whose total is $2$. The terms not involving $K$ reduce to
+
+$$
+E_j(M)=\sum_{i=-,+}\bigl[(1-\nu_i)C_j(z_i,n)+\nu_iC_j(n,z_i)\bigr]
+-\sum_{i,k=-,+}K_{ik}^{(j)}w_{ik}. \tag{4.6}
+$$
+
+For completeness, the constant $C_j(n,n)$ cancels: the background contributes $2C_j(n,n)$, while the two endpoint corrections subtract that amount. Thus (4.6) also covers $m=n$ or $n=1$.
+
+Take any orthonormal pair in the empty plane of $J_j$ and pair each vector with its image under $J_j^\ast$. This gives two orthogonal reducing planes, each with jump $e$. Put the qubits (4.2) on these planes. Their endpoint occupations are the original $\nu_i$, their self weights are $\nu_i(1-\nu_i)$, and their cross-endpoint weights vanish. Subtract their version of (4.6) from the original version. The result is (4.3), with nonnegative slack by (4.4) and the signs of $K$. These are auxiliary planes for one mode at a time; no simultaneous physical replacement of both signed jumps is asserted. $\square$
+

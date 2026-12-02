@@ -1,0 +1,390 @@
+Independent referee derivation: real-exponent repeated-middle Wu inequality
+2026-12-03
+
+VERDICT: The new mathematical claims in the reviewed proof are correct.
+In particular (3.5), (4.2)-(4.3), (5.1), and the explicit strict slab
+(0.2)/(5.2) survive independent derivation with their stated quantifiers.
+I found no mathematical counterexample or substantive gap in these claims.
+The source-status paragraph should be updated using the host's new v1
+verification; that correction does not change any coefficient or theorem.
+The inherited results in Sections 0 and 6 are identified separately below.
+
+1. Version, source and exact scope
+
+Reviewed file:
+  ../next-wu-unequal-middle-extension-20261203/proof.txt
+SHA-256 of the exact bytes reviewed:
+  c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468
+Those bytes are preserved here as reviewed-source.txt, without alteration.
+
+The host reports that official arXiv:2610.33686v1 is the sole version and
+that its official HTML has SHA-256
+  c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+I preserve this as HOST-SUPPLIED verification, not as a new HTTP request
+or an independently recomputed HTML hash. No remote action was taken.
+The existing primary-source record
+  ../nontracial-ou-primary-source-check-20261117/source-evidence.json
+preserves verbatim Theorem 3.1, the ordinary-trace entropy and energy
+conventions, the thermal qubit generator, and Remark 3.15/(3.54)-(3.55).
+Its official TeX member Arakiv2_copy.tex has recorded SHA-256
+  c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+
+Main-source reads were at EXACT commit
+  9fa67256b1c255c58d0297ff05490ea22b119070
+in /Users/macstudio/omega/trureturing, using git show with
+GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0. Nothing was checked out or built.
+Read source includes Library/SpinModels/wu2026sharp.md and the modules
+WuTwoModeCliffordPluecker, WuTwoTemperatureCubicPhysicalBridge,
+WuTwoTemperatureCubicDeficit, WuRepeatedMiddleCubic,
+WuUniformGibbsWeightedCubic, and WuAlignedRealPowerOrbit under
+D5/S3/Quantum/Semigroups. The pinned cubic bridge supplies the exact
+physical normalization and target/source ordering. The pinned repeated-
+middle statement is cubic and assumes its one-mode premise; the aligned
+real-power orbit has restricted orbit data. Neither is being represented
+as the unrestricted all-real repeated-middle theorem proved here.
+
+The principal accepted theorem is this precise statement:
+For EVERY finite 0<=beta_w<=beta_c, EVERY real 1<s<infinity, EVERY
+complex unitary U in U(4), EVERY h>0, and EVERY 0<=m<=n<=1, the physical
+deficit at
+  M=h U diag(m,n,n,1) U*, X=D^(-1/(2s)) M D^(-1/(2s))
+is nonnegative, with D and the TWO literal signed jumps below.
+The zero input also has zero deficit. No uniformity as s approaches 1
+or infinity, or as beta_c approaches infinity, is asserted.
+
+The explicit separated slab is uniform for independently chosen
+  beta_w in [1,2], beta_c in [3,4], s in [2,4], h>0,
+  0<=m<=1/2, 9999/10000<=y<=x<=1, U in U(4):
+  Delta_s(X)>h^s/100, M=h U diag(m,y,x,1) U*.
+The cap is ALWAYS beta_c, including when beta_w varies independently.
+The slab permits ties and m=0; four distinct positive roots are a
+subfamily, not an extra hypothesis. It does not cover every PSD input
+in that temperature rectangle and does not prove all of Wu (3.54),
+whose quantifiers include arbitrary numbers of modes and all signs.
+
+2. Literal signed generators and real-power directed cost
+
+Use occupation order 00,01,10,11 and ordinary, unnormalized trace.
+Put e=|0><1|, Z=diag(1,-1), and
+  J_w=e tensor I=E_02+E_13,
+  J_c=Z tensor e=E_01-E_23.
+Thus N_w=diag(0,0,1,1), N_c=diag(0,1,0,1). Direct multiplication
+gives J_j^2=0, J_j*J_j+J_jJ_j*=I, and the cross CAR relations,
+including the adjoint relation. In particular the minus sign at E_23
+is retained; it is not deleted by treating the sites as commuting.
+
+Set a_j=(1+exp(beta_j))^(-1), b_j=1-a_j, d_j=diag(a_j,b_j),
+D=d_w tensor d_c, G=D^(1/(2s)), s'=s/(s-1), and
+  K_J(X)=(J*J X+X J*J)/2-J*XJ,
+  L(X)=sum_j [2a_j K_(J_j)(X)+2b_j K_(J_j*)(X)].
+The source deficit is
+  Delta_s(X)=(ss'/4)Tr(M^(s-1) G L(X) G)-alpha H_D(M),
+  M=GXG, T=Tr M^s,
+  H_D(M)=Tr f(M^s)-f(T)-Tr(M^s log D), f(u)=u log u, f(0)=0,
+  alpha=A_s(beta_c),
+  A_s(v)=ss' sinh(v/(2s))sinh(v/(2s'))/[v sinh(v/2)],
+  A_s(0)=1/2.
+This matches v1 (2.1), (2.4), (3.54), (3.55). Theorem 3.1 uses
+qubit parameter h=beta_j/2 and is unitarily conjugated by the bit flip
+to the density diag(a_j,b_j). It yields exactly A_s(beta_j) for this
+mode's rates. At s=3, ss'/4=9/8 and the coefficient is the one recorded
+in the pinned cubic source.
+
+For one mode put t=exp(beta_j/s), gamma=ss'/[2(1+t^s)]. The product
+density and the signed jump obey GJG^(-1)=t^(-1/2)J. Consequently
+  G L_j(G^(-1)MG^(-1)) G
+   =a{N,M}+b{I-N,M}-2at J*MJ-2at^(s-1) JMJ*.
+In an arbitrary eigenframe let M=U diag(x_i)U* and
+w_ik=|(U*JU)_ik|^2. Its column sums are nu_k=<v_k,Nv_k>, its row
+sums are 1-nu_i. Tracing gives
+  E_j(M)=sum_ik C_j(x_i,x_k)w_ik,
+  C_j(u,v)=gamma[t^s u^s+v^s-t^(s-1)u^(s-1)v-tu v^(s-1)]
+          =gamma(tu-v)((tu)^(s-1)-v^(s-1)).
+The first slot is the TARGET of the lowering jump. This calculation
+uses scalar functional calculus in one eigenframe, not commutation
+of M with D or operator monotonicity of M^(s-1).
+
+For v>0,
+  1/A_s(v)=v[coth(v/(2s))+coth(v/(2s'))]/(ss').
+The derivative of v coth(v/k) is positive: after multiplication by
+sinh(v/k)^2 its sign is that of sinh(v/k)cosh(v/k)-v/k>0.
+Thus A_s strictly decreases from 1/2. Since coth z<=1+1/z,
+  2<=1/A_s(v)<=2+2v/(ss')<=2+v/2,
+and therefore 1/(2+v/2)<=A_s(v)<=1/2. The continuous value at zero
+has the same bounds. In particular A_s(beta_j)>=alpha for BOTH modes.
+
+3. Repeated-middle comparison without a common auxiliary frame
+
+Normalize h=1. Write M=nI+(m-n)P+(1-n)Q, with P,Q arbitrary
+orthogonal complex rank-one projections, z_-=m,z_+=1. For each mode
+put nu_i=Tr(NP_i), w_ik=Tr(P_i J P_k J*), for i,k in {-,+}, and
+  K_ik=gamma[t^(s-1)(z_i^(s-1)-n^(s-1))(z_k-n)
+             +t(z_i-n)(z_k^(s-1)-n^(s-1))].
+All K_ii>=0 and K_ik<=0 for i!=k. This remains true at zero and tied
+roots because u -> u^(s-1) is increasing and continuous for s>1.
+
+There is an explicit way to verify every term of the comparison.
+The identity
+  C(u,v)-C(u,n)-C(n,v)+C(n,n)
+    =-gamma[t^(s-1)(u^(s-1)-n^(s-1))(v-n)
+             +t(u-n)(v^(s-1)-n^(s-1))]
+vanishes whenever either slot equals n. Summing the three subtracted
+terms using row sums, column sums and sum_ik w_ik=2 gives exactly
+  E_j(M)=sum_(i=-,+)[(1-nu_i)C(z_i,n)+nu_i C(n,z_i)]
+                          -sum_(i,k=-,+) K_ik w_ik.       (A)
+This exhibits the retained-spectrum/occupation assertion in the
+reviewed proof explicitly, including the degenerate cases.
+
+J is an isometry from its occupied plane to its empty plane and zero
+on the empty plane. For a unit vector v, decompose it into those two
+components. Cauchy-Schwarz gives
+  |<v,Jv>|^2<=nu(1-nu).
+Choose any orthonormal pair f_-,f_+ in the empty plane. The two planes
+span(f_i,J*f_i) are orthogonal reducing planes for J. On plane i let
+  B_i=nI+(z_i-n)a_i a_i*,
+  a_i=(sqrt(1-nu_i),sqrt(nu_i))^T.
+Their endpoint self weights are nu_i(1-nu_i) and their cross-endpoint
+weights are zero. Formula (A) therefore proves the EXACT identity
+  E_j(M)=E_j(B_-;e)+E_j(B_+;e)+L_j,
+  L_j=sum_i K_ii[nu_i(1-nu_i)-w_ii]
+                              -sum_(i!=k)K_ik w_ik>=0.    (B)
+Each mode may use a different pair of auxiliary planes. Equation (B)
+compares that mode to its own original signed energy. Adding the two
+identities is legitimate and does not assert a simultaneous physical
+two-qubit replacement or independent optimization of parity frames.
+All overlap estimates apply to complex vectors with their actual phases.
+
+For each auxiliary qubit define
+  H_j(B)=Tr f(B^s)-f(Tr B^s)-Tr(B^s log d_j),
+  F_j(B)=E_j(B;e)-A_s(beta_j)H_j(B).
+Wu v1 Theorem 3.1 gives F_j>=0. Also H_j>=0 because it is its mass
+times relative entropy to d_j. Theorem 3.1 applies first to the
+positive definite observable d_j^(-1/(2s))B d_j^(-1/(2s)), and then
+to singular B by continuity. No equality theorem is required here.
+
+4. Entropy bookkeeping and strict lower bounds
+
+Let p=m^s, q=n^s, T=p+2q+1, and
+  I_s=f(p)+2f(q)+f(T)-2f(p+q)-2f(q+1).
+It is T times relative entropy of [[p,q],[q,1]]/T to the product of
+its marginals, hence nonnegative. It vanishes exactly when p=q^2,
+including p=q=0. Thus I_s=0 iff m=n^2.
+
+For each mode, the two qubit masses are p+q and q+1 and
+  sum_i Tr(N B_i^s)=2q+(p-q)nu_-+(1-q)nu_+=Tr(N_j M^s).
+Their total mass is T. Since log d_j=log a_j I+beta_j N,
+their local Gibbs field is exactly the original one. Summing over
+both modes and expanding the scalar mass terms gives
+  sum_(j,i) H_j(B_i)=H_D(M)+I_s.
+Together with (B), this proves the exact physical decomposition
+  Delta_s=alpha I_s+sum_j L_j
+      +sum_(j,i)[F_j(B_i)+(A_s(beta_j)-alpha)H_j(B_i)].     (C)
+Every summand is nonnegative. This proves the full quantified
+repeated-middle theorem. In particular there is no missing entropy
+normalization or absent Gibbs field, and no integer-power restriction.
+
+For sorted qubit roots v<=w, the maximum expectation of log d_j
+assigns the larger root to b_j. Thus
+  H_j(B)>=h_j(v,w)
+   :=f(v^s)+f(w^s)-f(v^s+w^s)-v^s log a_j-w^s log b_j>=0.
+At zero mass define h_j=0. Consequently
+  Delta_s>=M_s(m,n)
+   :=alpha I_s+(A_s(beta_w)-alpha)[h_w(m,n)+h_w(n,1)].      (D)
+For beta_w<beta_c the coefficient of the last bracket is strictly
+positive, and its two terms can both vanish only at
+  n=exp(-beta_w/s), m=n^2.
+This is an exception only to strict positivity of the SIMPLE lower
+bound (D); (C) still proves nonnegativity there. The reviewed proof
+correctly refrains from asserting strictness there for arbitrary s.
+
+The four discrepancies of the normalized mass table from the product
+of its marginals have magnitude |p-q^2|/T^2. Pinsker with natural logs
+therefore gives the independently re-derived bound
+  I_s>=T/2 [4|p-q^2|/T^2]^2=8(p-q^2)^2/T^3.              (E)
+The normalization T<=4, needed below, is valid for these roots.
+
+5. Opening one middle root: signed Gibbs field retained
+
+Keep an arbitrary U fixed. Let M have roots (m,y,x,1), and let M_+
+have roots (m,x,x,1) in the SAME frame. Put
+  d=x^s-y^s, S=1+m^s+x^s,
+  J_+=f(S+x^s)-f(S+y^s)-f(x^s)+f(y^s).
+Then
+  J_+=integral_(y^s)^(x^s) log((S+v)/v) dv.
+The integral is finite if y=0.
+
+Expanding the directed costs and the Gibbs field, with alpha fixed
+at A_s(beta_c), yields
+  Delta_s=sum_j [k_j Tr M^s-q_j Tr(N_j M^s)
+       -gamma_j t_j^(s-1)Tr(M^(s-1)J_j M J_j*)
+       -gamma_j t_j Tr(M J_j M^(s-1)J_j*)]
+                     +alpha[f(Tr M^s)-Tr f(M^s)],
+  k_j=gamma_j exp(beta_j)+alpha log a_j,
+  q_j=gamma_j(exp(beta_j)-1)-alpha beta_j.
+For q_j, replace alpha by the larger A_s(beta_j) to get a LOWER
+bound. For beta_j>0 put A=beta_j/(2s), B=beta_j/(2s'), S0=A+B.
+The resulting expression is exactly
+  ss'[cosh(S0)cosh(A-B)-1]/[2sinh(S0)cosh(S0)]>=0.
+At beta_j=0 it extends to zero. This verifies the critical sign.
+
+Lowering the selected root from x to y decreases Tr M^s by d.
+The term -q_j Tr(N_j M^s) increases by q_j nu_j d>=0. Both mixed
+traces are sums of nonnegative fixed weights times scalar products
+u^(s-1)v or uv^(s-1), each increasing in either root, so their
+negatives also increase. The entropy difference is exactly -alpha J_+.
+We get the stronger anchor comparison
+  Delta_s(M)>=Delta_s(M_+)-d sum_j k_j-alpha J_+,
+and hence by (D)
+  Delta_s(M)>=M_s(m,x)-d sum_j k_j-alpha J_+.              (F)
+No derivative at a zero root or operator-monotone power claim occurs.
+
+Since log a_j<=0, k_j<=ss'/2. In the integral for J_+ substitute
+v=y^s+u; its numerator is <=4 and denominator >=u. Hence
+  0<=J_+<=d log(4e/d),
+and
+  Delta_s(M)>=M_s(m,x)-d[ss'+alpha log(4e/d)].              (G)
+At d=0 the logarithmic loss is defined as zero by continuity.
+
+6. Uniform slabs and exact separated-box certificate
+
+Fix 1<s_-<=s_+<infinity, a finite nonnegative B, 0<=a<1, and
+0<epsilon<=1/s_+. Let Q=max(s_-^2/(s_--1),s_+^2/(s_+-1)).
+For EVERY beta_w,beta_c with 0<=beta_w<=beta_c<=B, EVERY
+s in [s_-,s_+], EVERY 0<=m<=a, 1-epsilon<=y<=x<=1,
+and EVERY complex U, Bernoulli and (E) imply
+  x^(2s)>=1-2s_+epsilon, m^s<=a^(s_-),
+  alpha I_s(m,x)>=max(0,1-2s_+epsilon-a^(s_-))^2
+                                      /[8(2+B/2)].
+Also d<=s_+epsilon and ss'<=Q, since s^2/(s-1)=s+1+1/(s-1)
+is convex. The loss u[Q+(1/2)log(4e/u)] is increasing for 0<u<=1
+(its derivative is Q+(1/2)log(4/u)>0). Substitution in (G) proves
+exactly (5.1) of the reviewed proof. Its limit as epsilon decreases
+to zero is positive. This is a genuine uniform positive spectral
+width on each of the stated bounded bands.
+
+For B=4, s_-=2, s_+=4, a=1/2, epsilon=1/10000:
+  alpha>=1/4, ss'<=16/3, d<=1/2500,
+  x^(2s)-m^s>=1249/1250-1/4=1873/2500.
+Therefore the anchor is at least (1873/2500)^2/32. The loss is at most
+  (1/2500)[16/3+(1/2)log(10000e)]<21/5000.
+For a purely rational proof of the strict logarithm bound, the first
+seven exponential-series terms give
+  sum_(k=0)^6 (7/3)^k/k!=1071641/104976>10,
+so log 10<7/3. It follows that the last bracket is <21/2.
+Finally
+  (1873/2500)^2/32-21/5000
+      =2668129/200000000>1/100.                            (H)
+Every inequality here is uniform over BOTH independently chosen caps
+and all frames. For example (m,y,x,1)=(1/2,9999/10000,19999/20000,1)
+has four distinct positive roots. Taking m=0 proves the stated rank-
+three face as well. h>0 restores the factor h^s.
+
+7. Endpoints, inherited continuations, and the limited correction
+
+For every fixed finite pair of caps D is faithful. Both M^(s-1) and
+M^s are continuous on PSD matrices for s>1; u^s log(u^s) extends
+continuously at zero. They are jointly continuous with s on compact
+subintervals of (1,infinity). Thus all qubit and matrix formulas
+extend to rank-one and rank-three repeated-middle inputs, endpoint
+ties, and arbitrary singular four-root spectra in (F)-(G). At ties
+every eigenframe is admissible; none of the derivations requires
+uniqueness of the eigenvectors. Rank two is addressed by (F)-(G)
+when its roots satisfy the stipulated sufficient condition, not by
+pretending every rank-two spectrum is repeated-middle.
+
+For nonzero M, H_D(M)=T D_rel(M^s/T ||D). Under M -> hM the two
+terms containing log(h^s) cancel exactly, so the deficit scales as
+h^s. The physical zero matrix has deficit zero; the strict slab is
+stated only for h>0. Infinite caps and s=1 are outside the claim.
+
+Section 0 reuses an all-input near-equal-cap theorem, rather than
+deriving it from strictness away from I. I checked its parameter
+specialization in ../wu-cubic-nearby-exponents-and-caps/proof.txt:
+choose its external cap beta=beta_c and choose its neighborhood
+width for B=b1. Then beta_w,beta_c range independently in the
+stated band and beta_c-beta_w is the only detuning constraint.
+That cited proof explicitly completes the higher-chaos square and
+controls the reduced quartic; it does not make the invalid inference
+that compact positivity away from I alone proves continuation.
+The moving gauge estimate 2u/(1-u) follows from
+Tr(D)=1 and |Tr(D(X-I))|<=u. The full inherited equal-cap/global
+coercivity theorem is a reused premise here, not a new result of
+this independent replay or a fresh Lean acceptance.
+
+For Section 6 I additionally checked the inherited STRICT cubic
+repeated-middle proof in
+  ../wu-unequal-repeated-middle-20261201/proof.txt, Sections 4-5.
+Its scalar completion-of-square residual is nonnegative with its
+unique spectral zero at ratio t. In its notation c-3e_0=gamma*t>0,
+p_0,q_0>0,k_0>=0, so
+  D_0''(z)=8p_0 sinh(2z)+2q_0 sinh(z)
+                +(k_0/2)sech(z/2)^2 tanh(z/2)>0 for z>0.
+The exact derivative identity, stationarity at log t, square
+minimizer, and tracial derivative were independently verified by
+symbolic rational algebra in replay.py. They prove strict decrease
+to t and strict increase above t; the singular limit is strictly
+positive. Two different odds cannot both be the spectral zero of
+the upper qubit. This supplies the strict cubic premise used by
+Section 6, including beta_w=0 and singular roots.
+
+On a nonempty compact C inside 0<=beta_w<beta_c<infinity, this strict
+continuous cubic deficit has a positive minimum over normalized
+repeated-middle roots and U(4). Joint continuity in s gives one
+exponent neighborhood and then (G) one common middle-gap width.
+This proves the stated (6.1). For empty C the statement is vacuous.
+It asserts strictness near s=3, not an unproved all-real equality
+classification at the exceptional pair of (D).
+
+The one correction I recommend is bibliographic. Replace the paragraph
+beginning 'Primary-version check: an attempted GET ...' with:
+  'The host verified on 2026-12-03 that official arXiv:2610.33686v1
+   is the sole version; the official HTML SHA-256 is
+   c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+   The mathematical target remains v1 (3.54)-(3.55), with its actual
+   colder-cap coefficient. This is host-provided source verification.'
+The old failed-GET statement is no longer the complete current source
+status. No mathematical repair, weaker quantifier, common cap path,
+or replacement by a commuting-site generator is necessary.
+
+8. Independent replay, provenance and side effects
+
+Run /opt/homebrew/bin/python3.12 -B replay.py in this directory.
+The replay uses exact SymPy rational complex frames and python-flint
+Arb/Acb at 256 bits. It uses two different complex frames from the
+ones recorded in the reviewed proof: a rational complex Householder
+and rational complex Givens products. It checks the literal CAR
+matrices, row/column weights and Cauchy-Schwarz bounds exactly.
+
+There are 36 exact rational cubic two-mode cases, 384 rigorous-ball
+repeated-middle cases (including source-generator versus cell energy,
+both mode decompositions, entropy identity and full identity (C)),
+and 256 rigorous-ball comparisons to the EXACT anchor deficit in (F).
+The exponents are 5/4,7/4,2,9/4,3,7/2,4,5; caps are (0,0),(0,4),
+(7/5,19/5),(2,4); spectra include rank one, rank three, endpoint ties,
+the identity spectrum, and faithful inputs. Gap cases include y=0
+and the explicit four-distinct slab witness. Every identity residual
+contains zero and has rigorously bounded absolute value <2^-190.
+The final strict slab constant and logarithm-series certificate are
+also checked with exact rational arithmetic. replay-result.json
+records the actual results; sampling is not used to prove any of the
+universal quantifiers, which follow from the derivation above.
+
+The five inherited file hashes quoted in the reviewed proof were
+recomputed locally and match exactly:
+  53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb
+    ../wu-cubic-join-cold-band/all-temperature-proof.txt
+  b7f2025f1c14e7d26bf493cbb74c2b868340985b3cec6dd9ae87d3d771498476
+    ../wu-cubic-nearby-exponents-and-caps/proof.txt
+  b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed
+    ../wu-unequal-odds-parity-global-20261201/proof.txt
+  230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835
+    ../wu-unequal-repeated-middle-20261201/proof.txt
+  dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41
+    ../wu-unequal-middle-gap-transfer-20261201/proof.txt
+
+Only this assigned directory was written. No builds, other workers,
+remote actions, Git writes, shared-checkout modifications or worktrees
+were used. The proof, exact reviewed snapshot, replay and its result
+are retained as the requested deliverables and audit evidence. No
+download packages, temporary trees or extracted material were created;
+there is no worktree or temporary-material cleanup outstanding.

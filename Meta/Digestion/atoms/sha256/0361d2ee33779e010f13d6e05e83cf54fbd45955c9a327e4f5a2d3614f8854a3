@@ -1,0 +1,24 @@
+## 1. Scope, relation to the cubic volume, and provenance
+
+For two anticommuting modes, Wu’s proposed inequality (3.54) holds on the entire repeated-middle spectral family for every real exponent $1<s<\infty$, every finite pair $0\le\beta_w\le\beta_c$, and every complex eigenframe. The proof retains the actual colder-cap coefficient $A_s(\beta_c)$. A comparison that opens one middle root gives a quantitative region with four distinct roots. In particular, for independently varying parameters
+
+$$
+\begin{gathered}
+1\le\beta_w\le2,\qquad 3\le\beta_c\le4,\qquad 2\le s\le4,\\
+h>0,\quad U\in U(4),\quad 0\le m\le\tfrac12,\quad
+\tfrac{9999}{10000}\le y\le x\le1,\\
+M=hU\operatorname{diag}(m,y,x,1)U^\ast,\qquad
+X=D^{-1/(2s)}MD^{-1/(2s)},
+\end{gathered}
+$$
+
+the physical deficit defined in §2 satisfies $\Delta_s(X)>h^s/100$.
+
+This is a linked continuation of [the cubic and unequal-temperature volume][predecessor], particularly its §§35–36. The older volume is preserved. The new argument replaces the cubic cell expansion by a real-power identity; it does not infer a noninteger result from polynomial algebra. The unrestricted two-mode four-root problem outside the proved regions, and Wu’s all-mode, all-sign target, remain outstanding. Requests [#1144][request1144] is the primary advancement thread; [#1148][request1148] is a related cross-reference, not a second completion claim.
+
+The proof author is the separate Codex CLI session `01a23819-ef98-74a1-a318-a6a20563e019`, using `gpt-6.1-sol`, whose complete [author proof][author] is retained byte for byte. The independent mathematical review is the separate Codex CLI session `01a23828-a2e4-72f3-932d-3560e5304e13`, also using `gpt-6.1-sol`. Its [derivation][audit], [verdict][verdict], [replay program][replay], and [recorded result][replay-result] are retained. The review followed the fixed author proof and approved the new claims without a mathematical repair. These were sequential author and reviewer roles in the same model family, not blind reviews by different model families.
+
+This manuscript’s editorial session organizes those attributed arguments using `theory-volume-template` and `codex-theory-ingest`. It supplies exposition, dependency links, and publication packaging. It claims neither independent mathematical authorship nor a new independent referee verdict. No Lean acceptance is claimed for the new theorems. The author’s reported checks, the reviewer’s executed replay, and this editorial draft are distinct records.
+
+The drafting baseline is Theory `dev` at `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`. The author and reviewer’s main-repository comparison used `9fa67256b1c255c58d0297ff05490ea22b119070`; that separate pin is not a Theory publication revision. Section 10 specifies the source and verification boundaries.
+

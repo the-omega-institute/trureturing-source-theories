@@ -1,0 +1,61 @@
+**Theorem 6.1 (real-power middle-gap comparison).** Fix any parameters from §2, any $U\in U(4)$, and any $0\le m\le y\le x\le1$. Put
+
+$$
+\begin{gathered}
+M=U\operatorname{diag}(m,y,x,1)U^\ast,\qquad
+M_+=U\operatorname{diag}(m,x,x,1)U^\ast,\\
+d=x^s-y^s,\qquad S=1+m^s+x^s,\\
+\mathcal J_+=f(S+x^s)-f(S+y^s)-f(x^s)+f(y^s),\\
+k_j=\gamma_j e^{\beta_j}+\alpha\log a_j.
+\end{gathered} \tag{6.1}
+$$
+
+Then, with $\mathcal M_s$ from (5.2),
+
+$$
+\begin{aligned}
+\Phi_s(M)&\ge\Phi_s(M_+)-d\sum_jk_j-\alpha\mathcal J_+\\
+&\ge\mathcal M_s(m,x)-d\sum_jk_j-\alpha\mathcal J_+\\
+&\ge\mathcal M_s(m,x)-d\left[ss'+\alpha\log\frac{4e}{d}\right].
+\end{aligned} \tag{6.2}
+$$
+
+The last loss is defined as zero at $d=0$. Thus any nonnegative right side is a sufficient certificate for the original physical inequality, with the original signed jumps and the unchanged frame $U$. For largest-root scale $h>0$, multiply every bound by $h^s$.
+
+Proof. Expanding (3.2) and the exact Gibbs field gives
+
+$$
+\begin{aligned}
+\Phi_s(M)=\sum_j\bigl[&k_j\operatorname{Tr}M^s-q_j\operatorname{Tr}(N_jM^s)\\
+&-\gamma_jt_j^{s-1}\operatorname{Tr}(M^{s-1}J_jMJ_j^\ast)
+-\gamma_jt_j\operatorname{Tr}(MJ_jM^{s-1}J_j^\ast)\bigr]\\
+&+\alpha\bigl[f(\operatorname{Tr}M^s)-\operatorname{Tr}f(M^s)\bigr],\\
+q_j&=\gamma_j(e^{\beta_j}-1)-\alpha\beta_j.
+\end{aligned} \tag{6.3}
+$$
+
+The sign $q_j\ge0$ retains the actual Gibbs field. To prove it, replace $\alpha$ by the larger $A_s(\beta_j)$, which decreases $q_j$. For $\beta_j>0$, set $A=\beta_j/(2s)$, $B=\beta_j/(2s')$, $S_0=A+B=\beta_j/2$. The resulting lower bound is exactly
+
+$$
+\frac{ss'\bigl[\cosh(S_0)\cosh(A-B)-1\bigr]}
+{2\sinh(S_0)\cosh(S_0)}\ge0. \tag{6.4}
+$$
+
+At $\beta_j=0$, $q_j=0$ directly.
+
+Lower just the selected root of $M_+$ from $x$ to $y$. The mass decreases by $d$, while $-q_j\operatorname{Tr}(N_jM^s)$ increases by $q_j\nu_jd\ge0$, where $\nu_j$ is the occupation of that fixed eigenvector. Each mixed trace in (6.3) is a sum of fixed nonnegative weights times products $u^{s-1}v$ or $uv^{s-1}$. These products increase in both scalar roots, so the negatives of the mixed traces also increase during the lowering. This is a scalar eigenvalue comparison in a fixed frame, not an operator-monotonicity assertion about powers.
+
+The remaining scalar entropy change is exactly $-\alpha\mathcal J_+$. Consequently the first line of (6.2) holds; Proposition 5.1 gives the second. The integral identity
+
+$$
+\mathcal J_+=\int_{y^s}^{x^s}\log\frac{S+v}{v}\,dv \tag{6.5}
+$$
+
+also holds at $y=0$ by an integrable limit. Write $v=y^s+u$, $0\le u\le d$. Its numerator is at most $4$, and its denominator at least $u$, whence
+
+$$
+0\le\mathcal J_+\le\int_0^d\log(4/u)\,du=d\log(4e/d).
+$$
+
+Finally $k_j\le\gamma_je^{\beta_j}\le ss'/2$. This proves the last line of (6.2), including ties and zero roots. $\square$
+

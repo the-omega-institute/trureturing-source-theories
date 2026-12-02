@@ -1,0 +1,358 @@
+{
+  "schema": "publication-draft-byte-pins-v1",
+  "status": "unpublished editorial draft; no ingestion, canonical atom ID, frozen declaration, or Lean acceptance",
+  "theory_repository": "https://github.com/the-omega-institute/trureturing-source-theories",
+  "theory_drafting_baseline": "c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f",
+  "author_and_reviewer_main_source_read_pin": "9fa67256b1c255c58d0297ff05490ea22b119070",
+  "manuscript": {
+    "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+    "sha256": "8a8cf84984a71aa4822f7f9ada8e9ae692eba99c2913399f2e5007d733955ff1",
+    "bytes": 32755,
+    "lines_by_pinned_capacity_rule": 534
+  },
+  "predecessor": {
+    "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+    "theory_commit": "c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f",
+    "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+    "lf_line_count": 4969,
+    "disposition": "existing repository file unchanged; read-only snapshot outside staged tree"
+  },
+  "attribution": {
+    "author": {
+      "carrier": "Codex CLI",
+      "session": "01a23819-ef98-74a1-a318-a6a20563e019",
+      "model": "gpt-6.1-sol"
+    },
+    "independent_reviewer": {
+      "carrier": "Codex CLI",
+      "session": "01a23828-a2e4-72f3-932d-3560e5304e13",
+      "model": "gpt-6.1-sol"
+    },
+    "mixing": "separate sequential sessions in the same model family; reviewer read the fixed author proof",
+    "editorial_role": "exposition, source preservation and publication preparation only; no independent mathematical authorship, new review vote, or Lean acceptance"
+  },
+  "primary_source": {
+    "author": "Jinsong Wu",
+    "arxiv": "2610.33686v1",
+    "target": "Remark 3.15, (3.54)-(3.55)",
+    "qubit_input": "Theorem 3.1",
+    "source_status_as_of": "2026-12-03",
+    "sole_v1_and_html_digest_provenance": "commissioning user independent verification; no editorial remote retrieval or digest recomputation",
+    "official_html_sha256_user_supplied": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "official_html_bytes_in_packet": false,
+    "official_tex_member_sha256_from_retained_record": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c",
+    "full_tex_bytes_in_packet": false,
+    "retained_evidence_contains": "normalized verbatim primary-source excerpts and retrieval/member metadata"
+  },
+  "sources": [
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-middle-extension-20261203/proof.txt",
+      "bytes": 19304,
+      "sha256": "c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-middle-extension-20261203/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt",
+      "bytes": 19719,
+      "sha256": "97151d1e281300a7fc173d0906c65af6d357e4d7566655dbe6652db347e05711",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-real-repeated-middle-audit-20261203/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/verdict.txt",
+      "bytes": 2021,
+      "sha256": "2426516f93c357c629532340288edbbd1bf3c24272cbfb1cf045037f4af934b2",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-real-repeated-middle-audit-20261203/verdict.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/reviewed-source.txt",
+      "bytes": 19304,
+      "sha256": "c6624b9894df2c5311809560299f4c72c1a6dabac7a7e20afa0e246f729ed468",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-real-repeated-middle-audit-20261203/reviewed-source.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/replay.py",
+      "bytes": 12335,
+      "sha256": "b31ac16b6834b571f6554e34b547e9bc8249661a8d828d9deeb1dc736e7ead1f",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-real-repeated-middle-audit-20261203/replay.py"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/next-wu-unequal-real-repeated-middle-audit-20261203/replay-result.json",
+      "bytes": 1103,
+      "sha256": "c600e3cfb0ffa2023466402d09b667a980768d9e39fe1dcad75b9a58dc19c5d3",
+      "provenance": {
+        "original_relative_path": "../next-wu-unequal-real-repeated-middle-audit-20261203/replay-result.json"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/wu-cubic-join-cold-band/all-temperature-proof.txt",
+      "bytes": 6515,
+      "sha256": "53e1f196edac07e78f1ad4859b89a6e6b8970de6047ac25507dc17c8dce191fb",
+      "provenance": {
+        "original_relative_path": "../wu-cubic-join-cold-band/all-temperature-proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/wu-cubic-nearby-exponents-and-caps/proof.txt",
+      "bytes": 7497,
+      "sha256": "b7f2025f1c14e7d26bf493cbb74c2b868340985b3cec6dd9ae87d3d771498476",
+      "provenance": {
+        "original_relative_path": "../wu-cubic-nearby-exponents-and-caps/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/wu-unequal-odds-parity-global-20261201/proof.txt",
+      "bytes": 25957,
+      "sha256": "b43e7f31c29b57e5e038baaa9c3c9533c33ccd63dc87fcf9ea2dd9022dccc6ed",
+      "provenance": {
+        "original_relative_path": "../wu-unequal-odds-parity-global-20261201/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/wu-unequal-repeated-middle-20261201/proof.txt",
+      "bytes": 15857,
+      "sha256": "230980464ef83db053976101763551e1c3975b5ab039b157659071143c20c835",
+      "provenance": {
+        "original_relative_path": "../wu-unequal-repeated-middle-20261201/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/wu-unequal-middle-gap-transfer-20261201/proof.txt",
+      "bytes": 23567,
+      "sha256": "dbad92b9b2e4d0379d80c666bd87b0e2c05e4ead208265c116e0b4c6520cff41",
+      "provenance": {
+        "original_relative_path": "../wu-unequal-middle-gap-transfer-20261201/proof.txt"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/nontracial-ou-primary-source-check-20261117/source-evidence.json",
+      "bytes": 53971,
+      "sha256": "aaeddcbd76b23b7e3e11273fb01db578351bd57617675c1ecaa031f8e356e886",
+      "provenance": {
+        "original_relative_path": "../nontracial-ou-primary-source-check-20261117/source-evidence.json"
+      }
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/PROVENANCE.txt",
+      "bytes": 3854,
+      "sha256": "422fdb6591301e338951007431f269e43e5550db4bd87ad9eaf7e2765ed7365b",
+      "provenance": "editorial addition, not author or independent reviewer text"
+    },
+    {
+      "repository_path": "docs/develop/wu-real-exponents-20261203/source-status.txt",
+      "bytes": 1308,
+      "sha256": "af6c56c4f10b3d9257891176efefff77aae0a79400567a0f0e6fdc8214557435",
+      "provenance": "editorial addition, not author or independent reviewer text"
+    }
+  ],
+  "claim_excerpts": [
+    {
+      "label": "Definition 2.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 3301,
+      "end_byte_exclusive": 4440,
+      "start_line": 31,
+      "sha256": "53a9baafbcd8d6dc1004768999c7d391e120ab52f1a1023b5e137a8a8ee631d7",
+      "role": "definition of the exact physical or auxiliary setting",
+      "classification": "notation; not a new theorem"
+    },
+    {
+      "label": "Definition 2.2",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 4440,
+      "end_byte_exclusive": 6041,
+      "start_line": 57,
+      "sha256": "cd77b831bd8376cd3eb8646393206358b166eacd81af1e3e575ddd298fc192af",
+      "role": "definition of the exact physical or auxiliary setting",
+      "classification": "notation; not a new theorem"
+    },
+    {
+      "label": "Lemma 3.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 6097,
+      "end_byte_exclusive": 6821,
+      "start_line": 94,
+      "sha256": "53939f0c15f8169f9ec3004d6ab353429bba15cddd09b5954af819500e8cb526",
+      "author_location": "author §1, (1.2)",
+      "independent_review_location": "independent derivation §2",
+      "dependencies": [],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Lemma 3.2",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 6821,
+      "end_byte_exclusive": 7911,
+      "start_line": 115,
+      "sha256": "12f74e250a57d53e3189ae1723cb83d7f2f9a181cc5572c990b2664abcc82635",
+      "author_location": "author §2, (2.1)",
+      "independent_review_location": "independent derivation §2",
+      "dependencies": [],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Definition 4.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 7954,
+      "end_byte_exclusive": 8872,
+      "start_line": 146,
+      "sha256": "dbadb071502fdf688493fae134e238ebf352486dd8bcc096eabeb9aa1ea2559d",
+      "role": "definition of the exact physical or auxiliary setting",
+      "classification": "notation; not a new theorem"
+    },
+    {
+      "label": "Lemma 4.2",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 8872,
+      "end_byte_exclusive": 10909,
+      "start_line": 170,
+      "sha256": "3d57ce5a21929b174b07ac5796f5e60ff2db8e7987e2e5ff43fbd8b6d49d0341",
+      "author_location": "author §3, (3.1)-(3.3)",
+      "independent_review_location": "independent derivation §3, (A)-(B)",
+      "dependencies": [],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Lemma 4.3",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 10909,
+      "end_byte_exclusive": 12663,
+      "start_line": 210,
+      "sha256": "95157c46e2f4dfcd6bf0d8465446d48325862e2ae3fd251297d877dad891bb61",
+      "author_location": "author §3, (3.4) and entropy identity",
+      "independent_review_location": "independent derivation §§3-4",
+      "dependencies": [
+        "Wu v1 Theorem 3.1"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Theorem 4.4",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 12663,
+      "end_byte_exclusive": 13685,
+      "start_line": 250,
+      "sha256": "22385f359f626d4cad3fc7c31c077e5dbee6d6222084cb7812cd8c74f3703bcd",
+      "author_location": "author §3, (3.5)",
+      "independent_review_location": "independent derivation §4, (C)",
+      "dependencies": [
+        "Lemma 3.1",
+        "Lemma 4.2",
+        "Lemma 4.3"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Proposition 5.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 13726,
+      "end_byte_exclusive": 15344,
+      "start_line": 272,
+      "sha256": "236d6229f408b308d9d58c526502ab716b24430d6ffab7f68677020244239994",
+      "author_location": "author §3, (3.6)-(3.7)",
+      "independent_review_location": "independent derivation §4, (D)-(E)",
+      "dependencies": [
+        "Theorem 4.4",
+        "classical Pinsker inequality"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Theorem 6.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 15399,
+      "end_byte_exclusive": 18221,
+      "start_line": 307,
+      "sha256": "7adcd410e025c3bb01246adc8b4766fe22040ebea2e12d3c8f106e3125a2e891",
+      "author_location": "author §4, (4.1)-(4.4)",
+      "independent_review_location": "independent derivation §5, (F)-(G)",
+      "dependencies": [
+        "Lemma 3.2",
+        "Proposition 5.1"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Theorem 7.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 18289,
+      "end_byte_exclusive": 19905,
+      "start_line": 370,
+      "sha256": "a6ad95d77ff45a5368d3628a180f1a621f65e39b3ef6e85b7bc53a5fbfd1a80d",
+      "author_location": "author §5, (5.1)",
+      "independent_review_location": "independent derivation §6",
+      "dependencies": [
+        "Lemma 3.1",
+        "Proposition 5.1",
+        "Theorem 6.1"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Corollary 7.2",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 19905,
+      "end_byte_exclusive": 21282,
+      "start_line": 412,
+      "sha256": "f78f64e08dcfb02be306c111b4f5119cae8cfea57f487b23d2b0c1ce3b42115f",
+      "author_location": "author (0.2), §5, (5.2)",
+      "independent_review_location": "independent derivation §6, (H)",
+      "dependencies": [
+        "Proposition 5.1",
+        "Theorem 6.1",
+        "exact rational and exponential-series arithmetic"
+      ],
+      "classification": "repo-derived"
+    },
+    {
+      "label": "Corollary 8.1",
+      "pin_kind": "editorial_draft_excerpt_not_canonical_atom",
+      "repository_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "start_byte_inclusive": 21325,
+      "end_byte_exclusive": 23816,
+      "start_line": 458,
+      "sha256": "979f62c9b9c1022b905a5f7003920a4f0a739436aad1e984a43f3b8582d36d5e",
+      "author_location": "author §6, (6.1)",
+      "independent_review_location": "independent derivation §7",
+      "dependencies": [
+        "Theorem 6.1",
+        "inherited strict cubic Theorem 35.4 at the pinned predecessor; W conjugation specified in proof"
+      ],
+      "classification": "repo-derived"
+    }
+  ],
+  "scope": {
+    "new_main": "all finite ordered nonnegative caps; all real s>1; all U(4); repeated-middle weighted roots; two literal CAR modes",
+    "four_root_slab": "beta_w in [1,2], beta_c in [3,4], s in [2,4], h>0, 0<=m<=1/2, 9999/10000<=y<=x<=1; Delta_s/h^s>2668129/200000000>1/100",
+    "inherited_cubic_premise_used_only_for": "Corollary 8.1 and contextual discussion; not the core all-real theorem or explicit slab",
+    "residuals": "general four-root cone outside certified regions; full mode/sign quantifiers; all-real equality classification at exceptional simple-margin zero"
+  },
+  "request_targets": {
+    "primary": 1144,
+    "related_cross_reference": 1148,
+    "live_issue_state_checked": false,
+    "read_failure": "gh api requests for both issues failed to connect to api.github.com; no issue status/title inferred",
+    "closure_claim": false
+  }
+}

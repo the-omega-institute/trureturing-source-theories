@@ -1,0 +1,15 @@
+## 9. Limits of the reduction and outstanding claims
+
+Theorem 4.4 proves the physical inequality for the CAR sign on a spectral family in dimension four. It asserts neither arbitrary mode count nor all commutation signs. Its singular repeated-middle members have rank one or rank three; general rank-two spectra are not silently classified as repeated-middle. Theorem 6.1 applies to arbitrary sorted four-root spectra, including singular ones, but establishes nonnegativity only when its lower bound, or another proved certificate, is nonnegative. Corollary 7.2 is a spectral slab across a temperature rectangle, not an all-input theorem on that rectangle.
+
+The special sign structure in (4.5) has a concrete limitation. If a chosen center lies strictly above two distinct endpoint roots $u,v$, both differences in each product have the same sign, so $K(u,v)>0$ and the centered off-diagonal cell $-K(u,v)$ is negative. For instance, at $s=3$, $t=2$, $\gamma=1/4$, center $n=3/8$, target $u=1/8$, and source $v=1/4$, direct substitution gives
+
+$$
+-\gamma\bigl[t^2(u^2-n^2)(v-n)+t(u-n)(v^2-n^2)\bigr]
+=-\frac{13}{512}<0. \tag{9.1}
+$$
+
+Thus merely inserting a center between distinct middle roots does not extend the nonnegative-slack proof to the whole four-level cone. This is a failure of that proposed extension, not a counterexample to Wu’s inequality. The middle-gap loss in (6.2) is an actual sufficient estimate that avoids this step.
+
+At the spectral pair (5.3), the explicit margin $\mathcal M_s$ vanishes. The full identity (4.11) proves nonnegativity, but a strict all-real equality analysis there requires additional information about simultaneous vanishing of its qubit and overlap slacks. That information is not supplied here. Finite caps and $s>1$ are essential to the stated setup; uniform limits at infinite cap, $s=1$, or unbounded exponents are not asserted.
+
