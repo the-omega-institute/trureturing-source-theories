@@ -1,0 +1,261 @@
+Independent audit of the shared-edge pair of triangles
+1 December 2026
+
+Verdict
+
+The proof establishes the exact adaptive hard cap 55 for H, cH with
+c = p^(k−1), and the zero test of either, on the bare five-row source
+over Z/(p^k), for odd p and k ≥ 2, with at most four static
+substitutions. The upper strategy is deterministic. The lower bound
+also applies to zero-error private randomization with a hard cap.
+
+Source and model
+
+I audited ../smith-double-triangle-screen-20261201/proof.txt, SHA-256
+035ead9375303b64f52b9d9a9d92e8e7873f66f012601e504211103dc6cb3e4a.
+The local text of the merged Theory volume matches the #136 receipt at
+squash commit 34d12c880863802eb5a66740d36182a542fe3d56, with SHA-256
+8068c5bb035ecdc011a7f5c950579518e9908067cca6d88fdb1f3f154423fe61.
+I also read the bare-triangle proof and its local decision checker.
+
+Use signed path coefficients and head-positive incidence D. The
+honest replies satisfy T = U+P+L+Q, DT = 0, and V = −D(U+P).
+Current totals on the three branches, oriented from a to b, are
+(x0,x1,x1,x2,x2), with x0+x1+x2 = 0. Lifting x1 and x2 first and
+setting x0 to their negative sum lets one lift all other coefficients
+with Q determined by T and V by the integer incidence. Hence horizontal
+candidate enumeration considers exactly the compatible residue inputs.
+Each prefix extends by putting its replies at the queried physical
+coordinates and using the honest word elsewhere. The same extension
+works if endpoint verticals have already been queried.
+
+Scheduling and reservation
+
+The defect DF has at most one representation δD_e with δ ≠ 0.
+The support is the pair of endpoints even for nonzero nonunits, and
+simplicity gives at most one edge on that pair. The corrected total
+T^0 is fixed by conservation and is the only possible total differing
+from F on one row. A nonzero circulation has no vertex of incident
+degree one in its support, and support of size three is a triangle.
+
+For an unshared reservation, first screen the other detour's two rows
+in standard order. If both are clean, the 8/12 peer-pair screen in
+the reserving triangle has the claimed behavior. On joint success the
+four rows outside e cost 10+10+8+12=40. Any different total differs
+from T^0 either on a triangle through e, forcing at least 2+3 on its
+peers, or on at least three rows outside e, forcing at least six.
+The discrepancy on e leaves insufficient budget to change any
+outside row at fixed sum. Both real endpoint verticals then normalize
+to S_e, so the cap-15 ordinary sum-flag continuation starts at four.
+In the source's general screening description, “four peer rows” at
+line 34 should read “four screened rows outside e” for this unshared
+case. The schedule and arithmetic are already correct.
+
+For a shared reservation, orient both detours from a to b. On the
+first detour A conservation equates the two true totals, and equality
+with T^0 equates the first sums. Changing the common value would spend
+2+3 on A. A change of coefficients with a fixed total needs at least
+two paths, hence four discrepancies even on the shorter screen.
+Since DF ≠ 0 and both A sums are correct, another discrepancy is
+necessary outside A. Therefore both horizontal rows of A are exact
+before any probes on the second detour beyond its first four per row.
+
+Take z^0 from the first horizontal replies with Q_e corrected by −δ.
+Its full vertical vector is V^0 = −DS^0. The actual difference z−z^0
+vanishes on A's horizontals and on its interior vertical. On the
+remaining three actual verticals it equals −D_triangle(S−S^0).
+In particular the endpoint translation subtracts the full V^0,
+including A's known endpoint contribution. Each remaining probe is
+one physical coordinate and the independently oriented horizontal
+coordinates are signed by a unit. Translation and signs preserve
+mismatch indicators, including at the two shared endpoints. The
+first four replies per triangle row are available, with normalized
+peer sums zero and the nonzero shared outlier. The actual triangle
+policy therefore costs at most 35 including those first replies.
+The extra cost of the frozen detour is exactly 20.
+
+Regular screen exits
+
+A failed peer-pair screen leaves ideal clean counts (3,2,2,3) and
+at most one late third-copy P/L flag. All other flags confirm by ten.
+A majority defines the only cost-one row. A cost-two row can differ
+in at most one coefficient from it, while a three-distinct triple
+already costs two. The local budget on a late flagged row is at most
+three whenever that row's first gain is used without a fresh probe.
+A changed gain path would cost three in addition to the late flag.
+
+Zero flags imply no reservation on a regular exit. There are zero or
+two wrong clean sums. At zero, a gain change at fixed sum costs at
+least five. At two, both differing coefficients are P or L and the
+gain values on the other rows are exact. The cap here is 50.
+
+With at least two flags, each clean gain is fixed by its three copies
+on either gain path and the outside flag charges. With three or
+four flags all clean sums are fixed. At most one flag can depart
+from its majority or have three distinct replies. Across candidates
+the total changes on at most two flags, which conservation excludes.
+With a three-distinct triple the other flags are already fixed and
+conservation fixes the exceptional total. At fixed total the
+regular majority rows are exact at local budget two. An exceptional
+cost-two flag leaves all remaining probes truthful. Normal flags
+have spare U and Q copies. This gives at most 52+2=54.
+
+With exactly two flags, a candidate with a wrong clean sum spends
+two there and uses both majority rows. Such a total is unique since
+two candidates of that type could differ on at most two clean rows.
+A total with all clean sums correct is also unique by the same
+support bound on the two flags. If both occur, their difference
+is a triangle on the two flags and the wrong clean row. The second
+total differs from each flagged majority sum and thus spends two
+at each flag. All candidates in this case are saturated. Two
+truthful gain probes on each normal flag suffice and the late flag's
+gain is already known, giving 54. If the total is unique, the
+confirmed horizontal cap 12 applies at budget three on the normal
+flags, with no additional work on a late flag. The cap is again 54.
+
+With one flag, test before confirmation whether a candidate has all
+clean sums correct. Such a total is unique because any other candidate
+can differ on at most one clean row and the flag. Correct-sum clean
+coefficients are exact because the flag charges one. In a reserved
+regular exit this case is impossible, since the sole flag would be
+outside the reservation and would either give DF = 0 or reserve
+itself. In the unreserved branch the sole flag has the correct first
+sum and the standard unconfirmed repeat-flag prefix. Thus the
+cap-15 ordinary continuation with two actual normalized verticals
+is valid and costs 40+15.
+
+Otherwise every candidate has one wrong clean sum. If T is unique
+after confirmation, the local budgets are at most two on the flag
+and three on the wrong-sum unanimous row. This is the confirmed
+cap-12 plus unanimous cap-13 branch and costs 30+12+13. If T is
+ambiguous, the pair must have different wrong clean rows and differ
+on the triangle containing both and the flag. A third wrong row
+would force a different triangle sharing two edges with this one.
+Any fixed choice of the wrong clean row allows only one total by
+the two-row support bound. The outside rows are exact. Subtract a
+feasible reference total through Q and use cyclic signs. The
+candidate triples have precisely the two clean sums as common
+parameters, with all per-path counts and discrepancy tests
+preserved. The horizontal triangle continuation uses at most 35
+on the active triangle, plus 20 on the two outside rows.
+
+Triangle and known-total checks
+
+I checked the case split of the bare-triangle cap-35 proof, including
+the distinct clean-sum continuation used above. If the flag has no
+majority or neither candidate sum is its majority sum, the four
+errors are spent, and two gain reads suffice. Otherwise one total
+keeps the flag's majority and may leave one error. The other total
+spends two on the flag and two on the wrong clean row. Fresh U and
+Q on the clean row that could have a gain change either resolve it
+or leave only a possible one-path gain change on the flagged row.
+A disagreement on the latter leaves no further error. If there is
+a spare copy it is truthful. If U is exhausted, U itself was the
+flag and confirmation happened by position nine. Honest extra
+P/L probes on the other clean row then distinguish the two totals
+within 29+2+2+2=35. The branch after a fresh Q disagreement and
+then an agreement uses the initial Q consensus. With a late flag,
+at most three extra probes are needed after a screen of up to 32.
+
+The confirmed local cap 12 is stronger than the unconfirmed bound
+in the merged table and comes from the triangle's Section 5. I
+reran local_check.py and checked its potential-system split and
+stopping rules. A skipped equation contributes one to the cost,
+each actual matching equation can be retained, and connecting
+two components with a signed difference uses no nonunit division.
+Accepted reply splits give all forced values plus the complement,
+with uncertified collisions declined. The seven ordinary cap-15
+states permit two real normalized verticals. The other 98
+starting states give cap 12 with horizontals alone, including the
+confirmation itself and all its outcomes. The correct-/wrong-first-
+sum counts are 14/32 each for standard and balanced, and 2/4 for
+the late extended flags. The horizontal certificate was also
+rerun by combining the exact merged verifier with the manuscript
+addition. In particular a normal flagged row may have a wrong
+first sum, and the certificate still applies.
+
+At a unanimous wrong-sum row with counts (3,2,2,3) and budget
+three, exactly one coefficient has changed. A fourth U agreement
+fixes U. One new Q and, on disagreement, another Q distinguish
+a spent three-error Q change from an extra bad reply. A fourth U
+disagreement rules out changed Q. The next P and L, stopping at
+the first disagreement, distinguish changed U from a bad fourth U.
+If both agree, either lighter-path change would bring its own
+cost to three plus the new U mismatch, so the new U is true.
+This gives cap 13 and uses actual available segments.
+
+Sharpness
+
+Each row has two layer connectors, U−P and L−Q, and two rectangles
+formed by U−L and P−Q and the two endpoint verticals. Each is an
+integral mask circulation of gain ±1. The ten connector supports are
+disjoint and every witness needs five hits to exclude it along the
+zero transcript. For the first index B meeting all obligations,
+B≥50. If B≥51, zero through B−1 followed by a witness acquiring
+its fifth hit at B is compatible with both zero and the witness
+through B+3. This gives a cap of at least B+4≥55.
+
+At B=50 the connector hits fill the entire prefix, leaving no
+verticals or other probes. The two rectangle inequalities then
+give counts (a,b,b,a) on each row, with a+b=5 and 1≤a,b≤4. On
+the pending path j answer +1 in path orientation. Each of the
+two row circuits using +1 on j and −1 on an opposite-gain path
+has four prior discrepancies. One uses a connector, the other
+a rectangle. Their supports away from j are disjoint, including
+the vertical coordinates. If a subsequent probe leaves j in the
+next four queries, choose the circuit that is zero on that probe.
+The witness and zero then fit through B+4. If all four stay on j,
+it has length five, with exactly one probe at B. Its same-gain
+partner has one probe in the prefix. The pair using this partner
+has zero gain and fits with one discrepancy, while the unit-gain
+witness remains compatible. This forces a 55th probe. For each input, extend the common prefix by using its own honest
+unqueried replies to obtain a full static word.
+For finite R and a fixed finite physical mask, intersect all
+probability-one correctness events to choose a single seed for
+a randomized policy. The unit distinguishes zero for every
+listed objective, including the scaled ones.
+
+Exact checks
+
+- Bare-triangle replay.py completed with 9,114 signed integral
+  static-word runs and 88 exact terminal checks. The maximum was
+  35 physical queries. Six modulus/increment cases included
+  (9,3), (25,5), (27,9), (49,7), and (121,11).
+- A separate check over Z/9 used the specified five-row schedule
+  on 472 targeted and seeded static words, with increments 1 and 3
+  in the targeted tests. For regular prefixes it enumerated all 9^4
+  coefficient tuples per row and joined their minimum costs at the
+  9^2 conserved total vectors. It covered zero through four flags,
+  late flags, the one-flag and two-flag ambiguous triangle supports,
+  and the one-flag and two-flag unique totals. It also checked 81
+  nonshared isolation exits with the known-total decoder and 28
+  shared-detour exits with the signed triangle decoder and physical
+  vertical translations. The maximum at these checked exits was 53.
+  The regular-prefix checks certify their tested assertions about
+  compatibility and capacities. The continuation proofs above
+  establish the universal 55 upper bound.
+- A Z/9 cap-13 check enumerated the four possible changed paths
+  at each of eight nonzero total increments. It checked all 75,168
+  feasible padded extra-reply tuples, counting unused entries as
+  arbitrary. Every returned gain was correct.
+- The B=50 lower check enumerated all 19,560 local equality-case
+  continuations of four probes in seven coordinate categories.
+  In 19,558 the first probe outside j selected a witness. In
+  two all new probes stayed on j and the zero-gain partner
+  witness applied. Both alternatives fit each common prefix
+  with at most four discrepancies.
+
+Append
+
+manuscript.txt is the native append block for
+docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md from #136.
+I used the Theory repository's theory-volume-template SKILL.md and
+APPEND.md. The block starts with Section 7 and Theorem 7.1 and
+ends with the native continuation anchor. Appending a blank line
+and this block preserves the 43,599 existing manuscript bytes.
+Section 8 extends the merged verifier with the confirmed states.
+The source attribution and the two research-source hashes are
+recorded there. The scope remains the scalar gain on the bare
+five-edge source, with finite enumeration for compatibility tests.
+All deliverables and checks are local to this audit. There were
+no worktrees or temporary files created for the checks.

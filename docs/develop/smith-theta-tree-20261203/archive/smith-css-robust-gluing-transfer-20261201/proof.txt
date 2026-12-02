@@ -1,0 +1,370 @@
+A one-triangle obstruction on the Theory #150/#158 Smith–CSS realization
+
+Theorem. Fix p=3 and the bare cap-55 mask of Theory #150. For each k>=2,
+use the scalar mixed-relator simplicial realization of Theory #158, with
+the two prescribed connector words at heights 6 and 7 and the remaining
+words at successive heights through L=k+23. Write F for the number of
+triangles in the resulting X_k. There is a connected ten-sheet
+permutation cochain alpha_k with the following properties:
+
+    delta_X(alpha_k) = 1/F,
+    D_X(alpha_k) >= (k+2)L/(3F),
+    h_1(X_k,Sym) <= 3/((k+2)L).                               (1)
+
+Here D_X compares with all flat cochains on X_k at all target sheet
+counts N>=2, using descending measures and flexible Hamming distance.
+The first projection of the source action is the prescribed flat A_5
+connection. The same X_k has H_1(X_k;Z)=Z/(3^k), the mask inclusion
+[z]=3^(k-1) H(z)[u], and the CSS code corrects the original 94-edge
+erasure while encoding one qutrit. In this family
+
+    2(98+4k)L <= F <= 20k^2+548k+12107 <= 140(k+2)L,
+
+so D_X(alpha_k)>=1/420 even as the curvature defect tends to zero.
+The constant in a repair inequality D_X<=C delta_X must grow at least
+quadratically in k. This proves failure on the same deterministic
+realization with p fixed.
+
+1. Prior quantitative results and the precise external question
+
+Chapman–Lubotzky, arXiv:2311.06706v3, §6.3, asks for the typical
+permutation cocycle stability of random objects and suspects instability
+in the middle range. Claim 3.11 permits presentations with arbitrarily
+small h_1 by adding a presentation of the trivial group. Here the
+starting presentation, mask and simplicial realization come from Theory
+#150/#158, and the metric uses descending simplex measures. Chapman–Peled,
+arXiv:2509.21566v2, Theorems 1.3 and 1.4, give an all-sheet lower bound
+eta/42 for p=n^(-1/2+eta), 0<eta<1/2, and the bounds eta/2 <= h_1 <= 9eta/4+3
+for p=n^(-1-eta), 0<eta<2. In the middle range Theorem 1.1 gives an
+implication from h_1=omega(1/(pn^3)) a.a.s. to non-soficity of the
+typical fundamental group. See Remark 1.5 for nonmonotonicity.
+
+At the project's density p=n^(-3/4), its finite-sheet result gives
+same-size repair to frames with C<=4 simultaneously for all
+2<=m<=floor(n^(1/4)/(288 log n)) with probability tending to one.
+The all-sheet reductions give delta<=3D, with equality on single-edge
+perturbations, a connected-source reduction and a repair estimate with a
+bounded-component cut residual. The cut residual can be positive on
+large flat covers and therefore does not control this transfer. The
+companion puncture obstruction gives h_1=O(1/F) if a finite action detects
+a deleted triangle and the punctured complex satisfies the stated local
+spectral hypothesis. Its proof uses the diagonal cut in a product cover
+(Chapman–Peled, Lemma 2.9 and Claim 4.7). Section 4 below establishes
+separation on the Smith complex by disjoint loops and finite-order
+constraints. Its hypothesis is verified directly on these simplices,
+with the full Hamming target of the papers.
+
+2. The exact realization and a finite quotient of its puncture
+
+Use the bare theta ab, ac, cb, ad, db with paths (U,P,L,Q) of lengths
+(4,5,4,5) on each row and the four actual mask verticals. Its bottom
+graph G has 78 vertices, 94 edges and cycle rank 17. Use the two
+fundamental loops s and v specified in #158. They traverse the upper
+connector U_ab P_ab^(-1) and the lower connector Q_ac L_ac^(-1),
+respectively, with the base stem down and up the vertical at a for the
+latter. Both have H gain one. Choose the same gain-zero spanning tree
+containing the remaining connector edges and the vertical at a. For
+each masked fundamental loop gamma_j let a_j=H(gamma_j) in {0,1},
+orienting the chord along its physical orientation. The gain is just
+that of the chord because the tree has gain zero.
+
+The extended graph Gamma has the private anchor path rooted at a^+
+and k+1 three-edge circles x_0=u,x_1,...,x_k, based via the anchor
+tree. Use the graph cylinder over Gamma with the triangulated squares
+and the strip-and-ear word discs of Theory §5. At p=3 the single
+binary digit after the leading 1 is 1. Thus each stage adds exactly
+the relation x_(i-1)^3 x_i^(-1) for 1<=i<=k. The terminal word is x_k.
+The 17 mask words are the 15 individual words gamma_j x_(k-1)^(-a_j)
+and the two prescribed mixed words
+
+    (sv)^2 s^(-3) x_(k-1)^(-1),       s^3 v^(-5) x_(k-1)^2.
+
+Use heights 6 and 7 for the mixed words and consecutive heights
+starting at 8 for the other words, with the terminal word at the
+top. There are k+18 words in all, so the last height is L=k+23.
+The copies of both physical layers remain at height zero. Every edge
+of X lies in a triangle. In the cylinder this follows from the squares
+over graph edges and the absence of isolated graph vertices. The
+private strip and ear edges belong to their word discs.
+
+For each disc, start with an abstract polygon whose boundary flags
+are indexed by the traversed edges of its word. Use one private inner
+vertex per rim vertex, two triangles per strip quadrilateral, and the
+ear triangulation of the inner polygon. Identify the outer boundary
+along the actual cylinder walk. Only outer rim identifications occur.
+In particular each private strip vertex has two distinct outer
+neighbors because consecutive rim vertices are distinct. The private
+vertices remain distinct across flags and discs. This is a simplicial
+realization of a disc attached along the prescribed word. The cylinder
+retracts onto Gamma, so van Kampen gives exactly the above relators
+in the based fundamental loops.
+
+Take f to be any ear triangle (all three vertices private) of the
+terminal word disc. Put Y=X minus the open face f and retain the whole
+one-skeleton. The unglued terminal disc minus the open triangle is an
+annulus with outer boundary its original rim. In fact the private
+polygon is strictly inside the disc, even when f uses an edge of that
+polygon. The annulus retracts to the outer rim by a deformation fixing
+that rim pointwise. This deformation descends after the rim
+identifications. Applying van Kampen to the other discs gives the
+same presentation for pi_1(Y) with exactly the terminal relation
+removed. The boundary of f represents a conjugate of x_k or its
+inverse in pi_1(Y), by the two annulus boundaries and the cylinder
+retraction. Every edge of f still belongs to a remaining triangle,
+because each of its three edges was an interior edge of the
+unidentified terminal disc.
+
+Let C_2 be additive. Put S=(135) and T=S^(-1)(12)(34) in A_5, as in
+#158, and define phi into A_5 x C_2 on the based graph generators by
+
+    x_i -> (1,1)             for 0<=i<=k,
+    s   -> (S,1),             v -> (T,1),
+    gamma_j -> (1,a_j mod 2)  for the other mask generators.
+
+The digit relations hold since 3 is odd. Each individual mask
+relation has bit a_j-a_j=0 and trivial A_5 value. The two mixed
+words have bits -1+2-1=0 and 3-5+2=0. Their A_5 values are identity
+since S^3=T^5=(ST)^2=1. Thus phi is a homomorphism on pi_1(Y). It is
+onto. The image of x_0 gives the nonzero bit alone, and the images
+of s and v then give (S,0) and (T,0). Here S and T generate A_5 since
+their subgroup has order divisible by 30 and A_5 has no index-two
+subgroup. An index-two quotient would kill all 3-cycles, which
+generate A_5. The A_5 projection kills the terminal word and factors
+through pi_1(X), giving precisely the prescribed masked holonomy.
+The image of the missing boundary in the product is (1,1).
+
+For alpha use the action of A_5 x C_2 on {1,2,3,4,5} x C_2 by the
+natural action on the first factor and translation on the second.
+The action is transitive and (1,1) is a fixed-point-free involution.
+Every x_i has this holonomy because 3 is odd in C_2. The terminal
+relation x_k=1 is exactly the relation omitted after deleting f.
+Fix a spanning tree in the actual one-skeleton, extending the
+bottom tree, and label each oriented edge with the action of the
+based loop made with the two tree paths. This yields inverse-
+compatible transports with flat triangle products on Y. The same
+edge labels are a cochain on X since the graphs coincide. Its sole
+defect is f, where the holonomy moves every sheet. The lifted graph
+is connected by transitivity, so this witness lies in the connected
+source class of the project's all-sheet reduction. The regular
+action of the same quotient on 120 sheets gives the same estimates.
+Using chronological transport applies the factors of a rim word in
+reverse multiplication order on column labels. The two mixed words
+still evaluate to identity since (TS)^2=1 as well, and the digit and
+scalar computations are unchanged. The resulting representations
+and tree labels use one consistent path convention throughout.
+
+3. Descending measures, flexible comparison and loop constraints
+
+Use weights 1/F on unoriented triangles and w_e=deg_X(e)/(3F) on
+unoriented edges. The vertex marginal is the number of triangles
+containing v divided by 3F. Define delta_X as the triangle-weighted
+fraction moved by the triangle holonomies. Thus delta_X(alpha)=1/F.
+For beta in S_N, the edge distance is one minus the common
+agreement count divided by max(m,N), with source sheet count m=10
+for the stated theorem. Agreement counts are independent of the
+edge orientation. An agreeing input-output pair for one
+orientation gives an agreeing output-input pair for its inverse.
+
+For a flat comparison of size N<m, extend it by fixed points to
+size m. Extension preserves flatness and all old common agreements,
+with the same denominator m, so it cannot increase the distance.
+It suffices to lower-bound all comparisons with N>=m. For such a
+comparison let b_e be the fraction of source labels at which the two
+edge maps disagree. The weighted flexible distance is
+
+    d_w(alpha,beta) = 1-m/N + (m/N) sum_e w_e b_e
+                   >= sum_e w_e b_e.                         (2)
+
+To see the comparison on a walk P, follow each starting source
+label along the source path. If it never encounters an edge
+disagreement then the comparison walk sends it to the exact same
+output. At each step, the starting labels whose source path
+encounters that step's disagreements are a set of fraction b_e,
+because the source prefix is a bijection. For a closed walk this
+proves the inequality
+
+    sum_(edge occurrences e in P) b_e
+       >= |{a in [m]: alpha(P)(a) != beta(P)(a)}| / m.           (3)
+
+Both holonomies in (3) use the same starting vertex of the walk
+and its own fibre labels, with [m] included in [N]. No comparison
+frame is fixed. In particular if alpha(P) is a fixed-point-free
+involution while beta(P) has odd order, at most one of each pair
+(a,alpha(P)(a)) can be an agreement. Two agreements would give
+a 2-cycle in beta(P). Hence the right side of (3) is at least
+1/2. If beta(P)=Id the right side is 1.
+
+A change of vertex frames on the source conjugates its loop
+holonomies at their starting vertices. For N>=m apply the same
+vertex gauges, extended by fixing the additional labels, on the
+comparison. The common agreement counts are preserved because
+input gauge maps permute [m] and output gauge maps applied to both
+images preserve equality. The inverse gauge gives equality of
+the infimal repair distances. The argument also bounds an
+independently gauged beta, since it ranges over all flat
+cochains. This explains why (3) can use arbitrary exact
+holonomy sectors and arbitrary global comparisons. Hence the lower
+bound is invariant under every source vertex gauge and under the
+global gauge used to choose the comparison representative.
+
+4. Summing the necessary changes on the actual cylinder
+
+Let P_(i,l) be the three-edge copy of x_i in cylinder level l,
+0<=i<=k, 0<=l<=L, with the anchor stem omitted. The loops are
+pairwise edge disjoint. Cylinder homotopies and the base stems
+identify them with their named generators up to conjugacy in
+pi_1(Y) and pi_1(X). For alpha every P_(i,l) has the fixed-point-free
+involution as local holonomy up to conjugation. For beta flat on
+X, holonomy defines an action of pi_1(X) at any chosen basepoint.
+The digit relations give x_i=u^(3^i) in that group, and the terminal
+relation gives u^(3^k)=1. Thus beta(P_(i,l)) has odd order for each
+i<k and is identity for i=k. This conclusion holds for all target
+sheet counts and any exact A_5 or other monodromy a comparison
+may carry on the masked loops.
+
+For each l put t_l=1 if l is 0 or L and t_l=2 if 0<l<L.
+Every edge on P_(i,l) belongs to at least t_l triangles, one on
+each adjacent cylinder band that exists. The inequalities (2)–(3)
+and edge disjointness imply
+
+    d_w(alpha,beta)
+      >= (1/(3F)) sum_(l=0)^L t_l (k/2+1)
+       = (k+2)L/(3F),
+
+since sum_l t_l=2L. The same lower bound thus holds for D_X.
+Dividing the one-face defect by this distance gives (1) with
+the paper's convention h_1=inf delta_X/D_X over nonflat sources.
+
+5. Counting and the integral and CSS assertions
+
+The graph Gamma has 94+4(k+1)=98+4k edges, since each new circle
+uses three edges and one anchor-chain edge. The cylinder therefore
+contributes 2(98+4k)L distinct triangles. For the upper bound a word
+of length ell contributes 3ell-2 triangles, by the 2ell strip faces
+and the ell-2 ears. A traversal of a based anchor circle x_i uses
+at most 2i+5 edges including its stem. Each digit word has length
+at most 8i+14 for stage i. The terminal word has length at most
+2k+5. Each based mask loop has length at most 155, since each
+tree path uses at most 77 edges and one chord is traversed.
+The two chosen connector loops have lengths 9 and 11. Therefore the
+15 individual mask words together have length at most 15(155+2k+3).
+The two mixed words together have length at most
+(5*9+2*11)+(3*9+5*11)+3(2k+3). These counts allow full based
+excursions, so cancelling any stems only improves the bound.
+The total word length is at most 4k^2+56k+2533. Consequently
+
+    F <= 2(98+4k)(k+23) + 3(4k^2+56k+2533)
+       = 20k^2+548k+12107 <= 140(k+2)(k+23)    (k>=2).
+
+For the last inequality the difference is 120k^2+2952k-5667,
+which is positive at k=2 and increases thereafter.
+The degree bound of the original construction also holds on this
+sequence. The bottom graph has bounded degree, a rim traverses a
+bounded number of simple tree paths and circle or mask excursions,
+each level has at most one word, and the prescribed ear triangulations
+have bounded vertex degree.
+
+For the integer and field assertions use the full X. In its
+abelian presentation the digit relations eliminate x_i with unit
+pivots and set [x_i]=3^i[u]. The mask pivots eliminate each individual
+loop and the two mixed exponent columns (-1,2) and (3,-5) have
+determinant -1. They set [s]=[v]=[x_(k-1)], with the remaining mask
+loop images a_j[x_(k-1)]. This gives precisely the mask map
+[z]=3^(k-1)H(z)[u]. The terminal relation leaves the sole nonunit
+Smith factor 3^k and gives H_1(X;Z)=Z/(3^k). Reducing the same
+presentation modulo 3 leaves the one-dimensional homology
+generated by off-mask u, with zero mask image. For the edge CSS
+code the checks commute by the chain identity. A mask-supported
+centralizing Z Pauli is a cycle with zero field homology class.
+A mask-supported centralizing X Pauli is a cocycle evaluating to
+zero on the off-mask generator and hence has zero cohomology
+class. Thus supported centralizing Paulis act as scalars
+on the code, and supported noncentralizing ones have zero
+compression to the code. This is the erasure criterion since the
+supported Paulis span the operator space on the erased qudits.
+The encoded dimension is one qutrit. The readout mask, gain and
+physical query count are exactly those of #150 and the height
+placement retains the six-level condition in #158.
+
+6. Connected witnesses with unbounded source sheet counts
+
+The same puncture also gives a transitive action of pi_1(Y) on 5q
+sheets for each integer q>=2. Replace the second factor of the puncture
+quotient by C_q. Send x_i to (1,3^i mod q), and give every mask
+generator gamma_j second coordinate a_j 3^(k-1) mod q, leaving the
+A_5 projection as before. The mask relations balance their gain sums,
+and the digit relations hold by construction. The element x_0
+generates the second factor alone, so the quotient remains onto.
+Act on {1,2,3,4,5} x C_q. When q is coprime to 3, each P_(i,l)
+has five q-cycles in its source holonomy. The boundary of f still
+moves every sheet and delta_X=1/F. Every flat comparison on X has
+order dividing 3^k on P_(i,l), so an entire source q-cycle cannot
+agree. Otherwise the comparison permutation itself would have that
+cycle. For i=k the target is again the identity and all points
+disagree. The same weighted count gives
+
+    D_X >= 2L(k/q+1)/(3F),      D_X/delta_X >= 2L(k/q+1)/3.
+
+A growing power of 3 in q yields a stronger example. Take
+q=2*3^j with 0<=j<=k. For every i>=j, the source P_(i,l) has
+fixed-point-free involution holonomy because 3^i has additive
+order 2 modulo 2*3^j. In particular delta_X remains 1/F.
+Using only the stages j through k gives
+
+    D_X >= (k-j+2)L/(3F),      D_X/delta_X >= (k-j+2)L/3.
+
+In particular j=floor(k/2) gives at least k*L/6 in the ratio
+on 10*3^floor(k/2) sheets, with D_X>=1/840 by the same face
+bound. This realizes a connected sequence with unbounded sheet
+counts and the same quadratic order of divergence as (1).
+
+7. What this establishes for the random-complex question
+
+The finite quotient and one-face defect use the same puncture
+mechanism as arXiv:2509.21566v2. The new estimate here comes from
+the many short, pairwise edge-disjoint odd-order constraints in
+the prescribed Smith–CSS realization. In particular the integer
+Smith marks, correctable CSS erasure and existence of prescribed
+flat A_5 masked holonomy together cannot imply a uniform Hamming
+repair constant for these actual simplicial complexes.
+
+The probability statement for Y(n,n^(-3/4)) remains unresolved.
+The deterministic family has a sparse skeleton. The project's
+bounded-sheet random estimate itself excludes these ten-sheet
+ratios once its window reaches 10. The separate project
+finite-quotient-size result further excludes nontrivial images of
+order <= floor(exp(2^(-22)n^(3/4))) on all single-face punctures
+with high probability at that density. This rules out the order-120
+image used here as a detector on that event. The finite-action
+route for the random model still requires detection of a
+punctured face by a larger finite image, or a different source
+of approximate actions to address all sheets.
+
+An in-memory simplicial replay of the C_2 coordinate gave
+F=6721, 7325 and 8653 for k=2,3,5 with one choice of gain-zero tree.
+It checked distinct triangles, exactly one defective ear, positive
+edge degrees and the lower degree bound on all 78, 108 and 174
+copied loops, respectively. The universal bound is the argument
+in Sections 2–5.
+
+Sources consulted
+
+Chapman–Lubotzky, Stability of Homomorphisms, Coverings and Cocycles II,
+§§3.3, 6.3–6.4, https://arxiv.org/html/2311.06706v3
+Chapman–Peled, Cocycle stability in permutations of random simplicial
+complexes, Theorems 1.1, 1.3, 1.4, §2 and §4.2,
+https://arxiv.org/html/2509.21566v2
+Theory SHARED_EDGE_THETA_SMITH_READOUTS, Theorems 5, 7.1 and 9.1,
+https://github.com/the-omega-institute/trureturing-source-theories/pull/150
+https://github.com/the-omega-institute/trureturing-source-theories/pull/158
+Local proofs supporting the realization and prior stability bounds
+  ../theory-smith-gluing-20261201/shared-edge-smith-proof.txt, §6
+  ../smith-cap55-twisted-observations-20261201/proof.txt, §2
+  ../robust-gluing-hodge-open-anchor-20261118/mathematical-proof.txt
+  ../robust-gluing-unrestricted-sheet-research-20261118/structural-reductions.txt
+  ../robust-gluing-unrestricted-sheet-research-20261118/profinite-puncture-obstruction.txt
+  ../gluing-finite-quotient-size-puncture-20261118/finite-quotient-proof.txt
+
+This is an ordinary mathematical proof. The one-face finite-action
+mechanism and the simplicial realization are reused as attributed
+above. Literature-wide novelty of this specialization is unverified.

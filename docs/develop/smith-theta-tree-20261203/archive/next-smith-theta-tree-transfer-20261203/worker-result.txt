@@ -1,0 +1,7 @@
+Proved the exact cap **\(55+10t\)**, including **65 for one attached edge**. The proof preserves integral lifts, actual shared verticals, static errors fixed before seed, markers, and same-object CSS erasure for \(k\ge2\).
+
+All **850 replay cases passed**, attaining 65 and 85 queries for one and three attachments.
+
+Saved [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/proof.txt) and [worker-result.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-smith-theta-tree-transfer-20261203/worker-result.txt).
+
+No Lean, repository writes, extra workers, or external mutations. No temporary worktrees or artifacts remain.

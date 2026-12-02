@@ -1,0 +1,340 @@
+Four substitutions on a unicyclic physical integral mask
+
+1. Sharp result and the triangle reduction
+
+Let J be a finite simple graph with m edges whose only cycle has length r.
+Forest components and attached trees are allowed. Use precisely the signed
+length-4/5 physical mask of ../mask-adaptive-four-errors/proof.txt. For every
+odd prime p and k >= 2, with R = Z/p^k, the exact hard cap is 10m+5 if r >= 4.
+This holds separately for exact gain in R, the marked integral class, and
+its zero test, for deterministic or hard-cap zero-error randomized queries.
+The result includes every static word of at most four substitutions at
+distinct physical coordinates. In particular C4, C5, C6, C7 and C8 reach
+the same sharp cap as the previously solved large-girth cases.
+
+For each fixed p,k and each of the three objectives, a cap of 35 on the
+bare triangle implies a cap of 10m+5 on every graph with exactly one cycle
+which is a triangle. The converse for the family follows by taking the
+bare triangle. The reduction allows the bare triangle policy to choose
+its first query and all subsequent queries freely. More generally a pure
+triangle cap b gives max(10m+5,10(m-3)+b) on this family. Using the earlier
+b = 43 gives an unconditional upper bound of 10m+13. The cap 35 on the
+bare triangle remains undecided.
+
+The strategy below already attains 10m+5 for every triangle transcript
+having a flag on a bridge in the specified screen. It also attains this
+cap in several bridge-unanimous regimes, given explicitly in Section 6.
+
+2. Exact physical model and compatible totals
+
+Orient source edges arbitrarily. The four path coefficients are (U,P,L,Q),
+and their physical lengths are (4,5,4,5). Let D be head-positive incidence
+on J. The lower-to-upper verticals carry V, with the path rows satisfying
+
+    T = U+P+L+Q,    DT = 0,    V = -D(U+P),    H = sum(U+Q).
+
+Coefficients are signed in the chosen orientation of each path. A query
+consumes one previously unused physical segment or vertical. Outside
+the mask an honest reply is zero. For the single cycle choose a cyclic
+traversal and let s_e be its sign relative to the orientation of e.
+Leaf elimination followed by the cycle vertex equations gives T_e=0 on
+bridges and T_e=s_e*t on cycle edges, for a single t in R. The incidence
+coefficients eliminated are units +1 or -1, so this argument holds over
+R with nonunits among the currents.
+
+Conversely every compatible residue word lifts to exact signed integral
+conservation. Lift t to an integer and independently lift U,P,L on every
+edge. Set Q in integers from the lifted T, using s_e times the lifted t on
+cycle edges and zero on bridges. Then set V=-D(U+P) in integers. Subdivide
+the paths with the same signs as in the original mask, and set other
+coordinates zero. Impose the residue response values at the differing
+queried positions of the lifted current. This extends to a static word
+with the same discrepancies because all remaining positions can read
+truthfully. The construction also applies to both alternatives for any
+shared transcript used in the proof.
+
+The first four readings on an edge are U,P,L,Q once each, with sum F_e.
+For horizontal queries only, compatibility with t factors over the edges.
+Compute the minimum mismatch count at the proposed T_e on each edge and
+sum. The total is feasible exactly when that sum is at most four, by the
+preceding lift. For a row, choose either one observed value per path or
+leave a path unconstrained. In the first case the cost is the observed
+count minus the matches and the chosen values specify one total. In the
+second case a free path can enforce any total while charging all its
+copies. Optimize by freeing just one path and taking maximum matches on
+each other path. This gives one default cost and a finite exceptional
+table indexed by the sums of observed path values. To see the calculation
+is exact, if the word uses an unobserved path value it pays all copies
+there. If all values were observed, the first case covers it. Conversely
+every term has an assignment realizing at most its charged cost. Before
+the first repeat disagreement there is one value per path. At that
+disagreement only one path has a second value. Thus the screen below
+yields at most two explicitly listed row sums. The scan needs only to
+distinguish zero, one, and more than one compatible total. Outside the
+union of the exceptional sums it uses at most two representatives since
+all the other totals have identical costs.
+
+3. Screens and known-total completion
+
+Read the bridges first, using one reading per path. Flag a bridge and
+leave it at four if F_e differs from its known zero total. Otherwise
+continue the sequence below and stop at the first repeat disagreement,
+flagging that edge. Continue to ten if no repeat disagrees.
+
+    U P L Q U L Q U P Q
+
+Apply this sequence on the cycle as specified in Section 4. When the
+cycle total is already known at the first four readings on an edge,
+a wrong sum can be flagged at four. In the otherwise ambiguous stage
+the cycle screen compares only repeats. A complete unanimous screen has
+counts (3,2,2,3). If it has the true total, any gain change costs at
+least five and any coefficient change costs at least four. The only
+two paths that can change at cost four are P and L. If the unanimous
+total is wrong, the row costs at least two errors.
+
+Suppose the cycle total has been determined, all edges have been
+screened or flagged, and no wrong-sum cycle edge went beyond four
+while it could still carry all four errors. Give every flagged edge
+charge one, and each other wrong-sum edge charge two. For all later
+compatible words these charges are lower bounds on disjoint errors.
+Write B for their sum. An evidenced edge of charge a has local budget
+at most 4-B+a. If B is nonzero, any edge without evidence has all four
+path values fixed, because changing it costs at least four on top of
+outside evidence. If B is zero only gains are needed.
+
+For a single evidenced edge, its prefix is an ordinary first flag
+(sum at four or repeat with correct sum). Both endpoint verticals
+can be normalized, and the inherited cap 15 applies. For normalization
+at a vertex v incident with e, write sigma=D[v,e] and let O_v be the
+known outside upper incidence. Apply -sigma*(reply+O_v) to the raw
+lower-to-upper vertical reply. It is an affine unit map to U_e+P_e.
+For two evidenced edges, each has a distinct endpoint outside the
+other edge by simplicity, giving one usable vertical each. For more
+than two edges no vertical is needed.
+
+The symbolic replay checks the following extensions of the inherited
+one-edge component recurrence.
+
+    Budget 2, no verticals, cap 10, ordinary first flag.
+    Budget 2, no verticals, cap 10, wrong initial sum and first repeat flag.
+    Budget 3, no verticals, cap 12, wrong initial sum and first repeat flag.
+
+A smaller budget can use the budget-two policy. The previous budget-three
+cap 12 with one vertical covers ordinary first flags. To justify the new
+checks, normalize the first U,P,L readings by translating potentials
+(0,x,y,w), as in the reviewed proof. If the initial sum is wrong, the first
+signed Q reading becomes a nonzero symbol q = T_e-F_e. Unanimous later
+Q copies read q in these coordinates and all other unanimous copies read
+zero. At the first repeat flag, the replay checks each forced formal
+reply distinct from the expected one as well as the fresh-reply branch.
+The inherited recurrence represents the union of feasible rows by
+components with relative offsets and a count of skipped equations.
+On an uncertified collision between forced forms it declines the probe.
+Every accepted split covers all actual replies, even with nonunits.
+Acceptance at depth zero requires one form for x-y or empty feasibility.
+The finite replay therefore certifies a strategy over every R in scope,
+with no finite-field specialization. It checks 37 completions in total
+including zero-symbol and nonzero-symbol branches.
+
+A wrong-sum unanimous row with budget two has both gains correct, since
+each gain path has three copies. For budget three it needs at most three
+extra horizontal probes. Exactly one path was changed for the true row,
+since two changed paths cost at least four. Probe the fourth U. If it
+agrees with the first U, true U is fixed. Probe Q once, and again if it
+disagrees with the first Q. Two additional Q disagreements certify the
+first new Q as true, since otherwise some other path changed at cost at
+least two on top of the two new errors. If either one agrees, true Q is
+the first Q. If the fourth U disagrees, Q cannot be the changed path.
+Inspect P and L once each, stopping at the first disagreement. A
+disagreement on either rules out the changed-U hypothesis, which had
+already spent its full budget on three false U copies. If both agree,
+P and L cannot be changed because either change would cost three old
+and new horizontal disagreements on that path plus the fourth U.
+Thus the new U is true. The capacity is 13 total on this one row.
+
+These rules give the global cap. A single evidenced edge uses 15, and
+two charge-one edges each use 12. With three or more charge-one edges
+each has budget at most two and cap 10. If there is a charge-two edge,
+all other evidenced edges have budget at most two. Multiple charge-two
+edges also have budget at most two. Thus a single charge-two edge can
+use cap 13 and all others use at most 10. A sole charge-two edge with
+budget four is excluded by the hypothesis on the prefix.
+
+4. The cycle schedule
+
+After the bridge screen read the first four on the cycle. If t is unique,
+complete by the known-total screen and Section 3. Otherwise use the
+cycle-orientated initial sums s_e*F_e. Reserve one edge only when it is
+the unique outlier and all the other cycle-oriented sums agree. In that
+case screen all its peers first. If the resulting total is unique, screen
+the reserved edge with that known total, testing its initial sum before
+any repeat. If ambiguity persists, screen the reserved edge normally
+with the standard repeat sequence. With no unique outlier, screen the
+entire cycle in that sequence, comparing repeats.
+
+This schedule is used for r>=4, and for r=3 with a bridge flag. In the
+former case, if the reserved edge could still contain all four errors,
+the t on the other cycle edges would have to be the common initial
+sum, and there could be no repeat flag anywhere outside the reserved
+edge. Those r-1 rows have unanimous counts of at least two per path.
+An alternative t then costs at least 2(r-1)>4 on those rows alone.
+In fact at r>=4 even one peer repeat flag gives a lower bound
+2(r-2)+1>=5 on alternative totals. In the latter case a bridge flag
+already excludes all four errors on any cycle edge. With no reserved
+edge, a wrong initial sum on a cycle edge for a candidate t requires
+at least one other wrong initial cycle sum. Otherwise that very edge
+was the unique outlier. Consequently any unique-total exit meets the
+condition of Section 3.
+
+If all cycle rows completed or stopped at repeat flags and two
+compatible words have distinct t, on every unflagged cycle row they
+differ on a path with at least two probes. The sum of their discrepancies
+on that row is therefore at least two. On every flagged cycle row each
+spends at least one on the repeated disagreement. A flagged bridge
+also costs at least one in each word. Distinct totals therefore force
+a combined error count at least 2r+2h, with h the number of bridge flags.
+The maximum is eight. For r>=5 this proves unique totals and the
+algorithm is complete by Section 3. For r=4 either the total is unique
+or h=0 and the bound is attained at equality. For r=3 with a bridge
+flag, either the total is unique or h=1 and equality holds. These last
+two cases are decided below.
+
+5. Recovering gain in the equality case
+
+At equality, each compatible pair with differing totals uses precisely
+two combined errors on each cycle row. On an unflagged cycle row the
+two costs are 0 and 2. Indeed one total must equal F_e because each
+has cost at least two if its total is wrong. The honest row is exactly
+the observed one. The other row changes just one of the paths with
+two copies, so its gain is also the first observed gain. This argument
+applies to every compatible word by comparison with a word of a
+different total from the original prefix.
+
+On a repeat-flagged cycle row both words have cost one. At that cost
+a specified total determines the row uniquely. With total F_e all
+first readings are true because changing one first reading would
+change the total. With a different total, the error has to be the
+first reading of the disagreeing path, and the later reading is
+true. This is possible only if that first reading was the sole use
+of its value on that path. It follows that if there is any cycle
+repeat flag, it restricts the number of candidate totals to two.
+One additional copy of the disagreeing path picks the correct total.
+Both words were already at four errors, and the disagreeing path
+had only two queries, so this probe is available and truthful. Gains
+on all cycle rows are then determined. When there is no repeat flag,
+all cycle gains were known independently of the total.
+
+Any unflagged bridge has its first gain. In the triangle equality
+case the one flagged bridge has cost exactly one in every compatible
+word by pairing it with an opposite-total word. At a repeat flag,
+its first readings are true since their sum is the true total. At
+a sum flag it has just one changed path. Read U and Q once more
+each. If either disagrees with its first reading, that path is the
+one true change, whose value is forced by the known sum and the
+three other first values. If it agrees it cannot be the changed
+path. This determines the bridge gain. Total cost on the equality
+branch is at most 10m+3, including its initial screen.
+
+6. Triangle regimes and reduction to the bare triangle
+
+All bridge-flagged cases are complete by Sections 3 through 5.
+When bridge screens are unanimous, the strategy can try the
+following regimes directly. With uniquely determined t after
+the first cycle pass use Section 3. With three equal oriented
+initial sums and the ordinary repeat screen, up to one cycle
+repeat flag suffices for uniqueness since an alternate t costs
+at least five. If all three initial oriented sums differ and
+all repeat screens are unanimous, a compatible t matches one
+of the sums and changes the two others with cost exactly two
+each. Both changes are on nongain paths. With an outlier and no
+bridge flag, there is an alternate order. Screen the two peers
+to 12 and 8 copies respectively, using three and two copies per
+path. On unanimity the nonmajority total costs at least five
+outside the outlier, so the majority is correct. The outlier
+sum flag certifies one error, excluding any coefficient change
+on the unanimous outside edges, whose known-sum minimum change
+cost is four or more. Normalize the outlier verticals and use
+its cap 15. These checks account for 12+8+15 on the triangle.
+The last strategy is certified only on the unanimous branch of
+this alternate order. The general known-total exit also works on
+the ordinary repeat schedule when there is no outlier and t
+becomes unique. These regimes describe prefixes of actual
+physical strategies and do not classify all bare-triangle words.
+
+For the reduction itself only the bridge screen comes first. If
+there is a bridge flag, use the fully proved triangle branch.
+If every bridge is unanimous, all bridge gains are exact by the
+known-zero-sum calculation in Section 3. Estimate its upper flow
+from the unanimous U and P. Simulate the bare triangle policy by
+querying the same horizontal segments directly. At a triangle
+vertex query the one actual vertical, adding the estimated outside
+upper incidence. When every bridge row is correct this simulates
+the residue current on the bare triangle with at most the original
+four substitutions. If a bridge row is wrong, it used at least
+four errors on its already queried horizontal segments. At most
+one bridge can be wrong, and all physical triangle replies are then
+truthful. A bridge has at most one endpoint on the triangle since
+otherwise it would be on a cycle. Thus the wrong estimate can shift
+at most one of the simulated verticals, a legal static substitution.
+The simulated true word is the integral restriction on the triangle
+with verticals recomputed using only its own paths. In both cases
+a full static simulated corrupted word is defined before starting
+the bare triangle policy. Hence every prefix, including adaptive
+queries, uses exactly the replies that this word would give. If the
+bare policy requests an always-zero coordinate off its physical mask,
+simulate its honest zero locally. This extends the simulated word
+legally and consumes no physical query.
+
+For exact gain recovery, add the known bridge gain. For marked-class
+recovery add its marked class. For the zero test translate the
+simulated word by a fixed integral triangle cycle of gain equal
+to the known bridge gain, using a gain-one connector and any
+integer representative of the known residue gain. Translate each
+reply, including verticals, by the corresponding coefficient.
+This makes the true shifted triangle gain equal to the total gain
+modulo R and preserves every discrepancy. This proof is per
+p,k and objective. A randomized hard-cap zero-error policy on the
+triangle has a deterministic seed by the finite-intersection
+argument in the earlier proof. Conversely all the strategies here
+are deterministic. The simulation preserves distinct physical
+probes and costs at most 10(m-3)+b.
+
+7. Lower bound, integral marking and CSS
+
+The reviewed signed connector and rectangle lower bound gives
+10m+5 on every nonempty simple source, with witnesses that work
+already for the marked-class zero test. The finite-intersection
+argument applies because residue currents and full static response
+words on a fixed finite mask form a finite set. This proves equality
+where the strategy attains the global cap.
+
+Use the same integral attachments and collar as in the reviewed
+proof, with no change in physical coordinates. The marked class
+is p^(k-1)*H*[x_0] in H_1(X;Z)=Z/p^k. The same integral cycles
+map to zero in H_1(X;F_p), while x_0 has an off-mask representative.
+The p-ary CSS code therefore encodes one qupit and corrects the
+mask erasure. A supported Z logical lies in the zero image and a
+supported X logical pairs trivially with the off-mask generator.
+The distance collar and bounded-degree statements are inherited
+under their stated hypotheses. The local query proof uses only
+simplicity and the unique cycle, including higher-degree sources.
+The executed simplicial replay uses the inherited subcubic constructor.
+
+8. Source and replay
+
+Earlier exact transcripts and the component recurrence were checked
+in ../mask-adaptive-four-errors/proof.txt, residue_replay.py,
+symbolic_replay.py and independent-review-result.json. The previous
+book witness concerns a fixed central prefix with eight detours.
+It can share identical integral verticals and does not give an
+unrestricted triangle minimax lower bound. The proof here uses
+the exact total-cost classes and the one-edge symmetry-reduced
+component recurrence in place of a search over all triangle words.
+
+Run python3 -B -u replay.py from this directory. The replay checks
+all new symbolic branches, physical signed static-word examples
+including explicit saturating square and triangle pairs, the bridge
+simulation, and coarse simplicial integral reductions for a square
+and a triangle with a leaf. The symbolic certificates and the
+global comparisons prove the quantified result. Sampled physical
+replays complement that proof.

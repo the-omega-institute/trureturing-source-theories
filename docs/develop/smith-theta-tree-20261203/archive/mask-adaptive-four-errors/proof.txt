@@ -1,0 +1,408 @@
+Four substitutions on the physical integral Vertex Cover mask
+
+1. Results and scope
+
+Let J be a nonempty finite simple graph with m edges. On the same
+length-4/5 mask, over R = Z/p^k for every odd prime p and k >= 2,
+the following bounds hold for marked-class recovery, its zero test,
+and for recovery of the full gain H in R:
+
+    10m + 5 <= A_4(J) <= min(12m + 7, 18m + 1).
+
+The lower and upper bounds apply to hard-cap randomized zero error.
+For every forest and every graph of girth at least nine, the exact
+count for all three tasks is 10m+5. In particular one edge needs
+exactly 15 probes. The decoder giving this bound also works on any
+transcript for which the first pass determines the full vector of
+edge totals. On arbitrary J, a different 10m+5 branch deals with a
+localized nonzero syndrome and unanimous outside checks, including
+on triangles. A zero-syndrome branch succeeds with at most one flagged
+edge even when the initial totals are ambiguous. Sections 5 and 6
+give the global reductions.
+
+Equality for unrestricted J remains open here. An explicit triangle
+shows failure of local decoding on a natural common prefix even
+when all its remaining local probes are allowed. Eight such detours
+give a 17-edge instance on which every continuation of that fixed
+prefix requires at least 10m+6 queries even with unrestricted access
+to the remaining physical mask. Reallocating the prefix probes can
+avoid this obstruction. Section 7 specifies the two scopes.
+If m=0 the target is constant and zero probes suffice.
+
+2. Integer hypotheses and observations
+
+Use the construction and orientation of the adjacent t=2, t=3 and
+arbitrary-error proofs. Each source edge e=(u,v) has four private
+paths U,P,L,Q of lengths 4,5,4,5 from u to v, U,P in the upper
+layer and L,Q in the lower layer. The gains are (1,0,0,1).
+Each query is a previously unused physical segment or vertical.
+Conservation makes every path coefficient constant in its own
+orientation. The bridges carry zero. With head-positive incidence D
+and verticals oriented lower to upper, set
+
+    T_e = U_e+P_e+L_e+Q_e,     S_e = U_e+P_e,
+    D T = 0,                  V = -D S,
+    H = sum_e (U_e+Q_e).
+
+These are exactly the integral conservation conditions and may be
+reduced to R. Every residue circulation of the physical mask lifts
+to an integral circulation by lifting its coefficients in an
+integral fundamental-cycle basis. In particular the finite
+potential words used below on a single source edge are all genuine
+reductions of integer cycles. Every off-mask query reads honest zero.
+
+If the outside upper coefficients at an endpoint are known,
+subtract their contribution to V and divide by the incidence sign
+to obtain S_e. This is an affine bijection on readings at that
+endpoint and preserves the number of substitutions. With the same
+normalization at the other endpoint, two distinct physical verticals
+give two copies of S_e. No vertical is copied or read twice.
+
+The actual marked class is p^(k-1) H [x_0] in H_1(X;Z)=Z/p^k.
+Exact recovery of H is a stronger task. The marks zero and nonzero
+are exactly the zero test of H modulo p.
+
+3. Lower bound on signed physical cycles
+
+The all-t lower bound of ../mask-adaptive-three-errors/proof.txt
+specializes directly. Here is the argument at four errors. On each
+source edge the two connector circuits and the direct/direct and
+alternate/alternate rectangles have gain +/-1. The rectangles
+each include the two endpoint verticals. On the zero transcript
+each specified circuit must be hit at least five times to exclude
+that integral cycle as the alternative. Let B be the first query
+count by which all hit obligations are satisfied. Disjoint
+connectors give B >= 10m.
+
+If B >= 10m+1, follow the zero transcript through B-1. Choose a
+circuit whose fifth hit was B and use its true replies from B on.
+Through B+3 both this circuit and the zero input remain possible.
+The circuit has four prior mismatches and the zero input has at
+most four nonzero replies. This forces at least B+4 queries.
+
+If B=10m, only horizontal probes were used, with five per connector.
+The rectangles give five direct and five alternate probes per
+edge. Thus each local count vector is (a,b,b,a), a+b=5 and
+1 <= a,b <= 4. At B on path j answer +1 in its direction. If r
+is either of the two paths with gain opposite to j, the row
+e_j-e_r is an integral cycle with nonzero gain. Both such cycles
+fit the prefix with four mismatches. Their supports intersect in
+path j. Over the next four queries answer +1 on j until the first
+query outside j. Select a nonzero-gain cycle reading zero on that
+query, then follow it. Through B+4 it and the zero input both fit.
+If all four new queries are on j, then j is alternate with initial
+count one. The other path r0 of the same gain also has initial
+count one, and e_j-e_r0 fits as a zero-gain cycle with just one
+mismatch. Its opposite-status alternative still fits. Hence at
+least B+5 queries are required. The distinctions in both branches
+survive reduction to F_p.
+
+All the finite prefixes extend to a static response word by
+answering truthfully on unqueried physical edges. For fixed R and
+mask, the possible residue inputs and static response words are
+finite. A hard-cap zero-error randomized decoder has a seed
+simultaneously correct on all these pairs by the finite
+intersection of its probability-one correctness events. This
+deterministic decoder has the same cap, so the lower bound applies.
+
+4. Universal local certificates
+
+When T_e=K and the applicable endpoint verticals can be
+normalized using known outside contributions, write
+
+    (U,P,L,Q,W) = (x,w-x,y-w,K-y,w),
+    U+Q = x-y+K.
+
+Before decoding translate (0,x,y,w) by (0,u,u+p0+l,u+p0), where
+u,p0,l are the first readings on U,P,L. Thus the first three
+observed potential differences are zero. Unchanged values in a
+local screen have normalized reply zero, including signed Q
+when the first four readings sum to K. A Q reply is represented
+as K-Q before translation.
+
+The finite verification in symbolic_replay.py extends the t=3
+algorithm by adding one physical copy to each path and raising
+the error budget. A family represents equations on four potential
+vertices by components and their relative offsets. Each offset
+is an integer linear form in the fresh reply symbols. Costs count
+the equations skipped. Matching a query between components joins
+them by addition and subtraction. For a query within a component,
+the relative offset forces its value. Retain families of cost
+within the current error budget, including skip branches, and keep
+the minimum cost of identical systems. The union evaluated at the
+actual symbols equals the feasible set. Every compatible assignment
+is represented by skipping all its mismatches. Every represented
+assignment mismatches at most the recorded cost.
+
+A query is used only when every distinct pair of forced linear
+forms is already known unequal from earlier replies. The search
+keeps each branch for a forced form and a branch with a new symbol
+different from all of them. Store those witnessed inequalities
+up to sign. The actual evaluation always belongs to a represented
+branch, even over Z/p^k with nonunits. Extra abstract branches
+can only make the search harder. Terminal states require a single
+formal value of x-y across all families, or no possible family.
+Induction on the remaining depth proves that a certified query
+decodes for every actual reply. The capacities are (4,5,4,5,v)
+with v the number of separately available endpoint verticals.
+
+The first certificate permits the fixed first six physical probes
+U,P,L,Q,U,L, followed by at most nine adaptive probes with two
+normalized endpoint verticals and budget four. In the symbolic
+recurrence it is tested with depth 12 after the three translations,
+with the next three types forced to be Q,U,L. This works for every
+prefix of actual values on those six probes.
+
+A second certificate uses the sequence
+
+    U, P, L, Q, U, L, Q, U, P, Q.
+
+Stop this sequence at the first flag. A flag at length four means
+the first four readings do not sum to K. A later flag is the
+first repeat that differs from its first reading. In normalized
+coordinates every response before the flag is zero and the flagged
+response is a single indeterminate nonzero symbol. The replay
+checks all seven possible lengths from four through ten for each
+line of the following table. Total local cap includes the prefix.
+
+    Error budget     Available verticals     Total local cap
+         4                    2                     15
+         3                    1                     12
+         2                    0                     11
+         1                    0                     11
+
+The certificate arithmetic uses integers and witnessed inequality.
+Thus neither the success of a branch nor an algebraic distinction
+depends on choosing a special modulus or assuming generic replies.
+
+5. Global decoding with known totals
+
+Read U,P,L,Q on every edge before doing any repeat. Let F denote
+the vector of these observed sums. The candidate true totals are
+exactly those T with DT=0 for which F-T has support at most four.
+One implication holds because each nonzero edge correction costs
+an initial mismatch. Conversely a single coefficient on each
+changed edge can be changed to realize the prescribed correction,
+and V=-D S then gives a genuine residue circulation. No verticals
+have yet been read. Thus when the candidate set is a singleton,
+the decoder knows the true T for free in query count.
+
+This applies to every forest since DT=0 forces T=0 by leaf
+elimination. It also applies to girth at least nine. The difference
+of any two candidate totals is a circulation on at most eight
+source edges. A nonzero circulation has no leaf in its nonzero
+support, which therefore contains a circuit. This reasoning works
+over R. The algorithm can enumerate supports of size at most four,
+solve D(F-T)=DF by leaf elimination on a spanning forest of each
+support, and discard insoluble supports. A soluble cyclic support
+allows different candidates by adding an oriented circuit. Only
+one candidate need be retained at any point. This procedure also
+tests the per-transcript condition for arbitrary J.
+
+For each e, test the known sum and continue with the second
+sequence in Section 4 until its first flag or until completion.
+Each flagged edge accounts for at least one distinct error in its
+observed horizontal prefix. If an edge finishes unflagged, its
+ten probes are unanimous on each path with counts (3,2,2,3).
+They have the correct sum. A change of its gain would require
+changing some gain path, as well as a second coefficient to keep
+the sum. This costs at least 3+2=5 mismatches. In fact any change
+on it costs at least four, attained only by changing both
+non-gain paths. As soon as there is any flag anywhere, even such
+changes are excluded. Hence all four path coefficients of every
+unflagged edge are known in every branch with a flag.
+
+Let h be the number of flagged edges, at most four. If h=0, all
+gains are already known. If h=1, all other path coefficients are
+known, and the two endpoint verticals can both be normalized.
+The cap is 10(m-1)+15. If h=2, each flagged edge uses an endpoint
+not incident to the other one. Such an endpoint exists for each
+by simplicity, and the chosen vertices are distinct. Its outside
+contribution is known. Each edge can spend at most three errors,
+since the other flag certifies one horizontal mismatch. The local
+certificate gives 10(m-2)+24 at most. If h=3 or 4, no verticals
+are used. Each flagged edge has budget at most 5-h because the
+other flags are on different horizontal segments. The bound is
+10(m-h)+11h <= 10m+4. All cases recover the full gain in R.
+Off-mask and bridge edges are never queried.
+
+There is a related branch for arbitrary J when DF=0. Provisionally
+use F as the totals and apply the same screen. Here flags can
+only come from a repeat. If at most one edge flags, then T=F.
+In fact the support of a nonzero T-F circulation has at least
+three edges. When there is one flag, at least two of those
+edges are unflagged, and their corrections cost at least two
+each. The flag costs at least one more. When there are no flags,
+three corrected edges would already cost six. Thus the provisional
+totals are true in these cases and the earlier completion works.
+This branch does not presume initial uniqueness of T.
+
+6. An arbitrary-J branch with a localized syndrome
+
+Suppose the first pass gives DF = delta D e with delta != 0, so
+simplicity identifies e from the two nonzero entries. Postpone
+the repeats on e. Let u,v be its endpoints. For each two-edge
+u-to-v detour, give one detour edge three copies of every path
+and the other two copies of every path. The pairs of edges of
+these detours are disjoint. All other outside edges use
+(3,2,2,3). The cost is exactly 10(m-1) outside queries including
+the first pass there.
+
+If all those outside copies agree with the first reply on their
+paths, the outside path coefficients are known. To see this,
+any incorrect path outside e consumes at least two errors in
+those replies, so at most two outside paths can be incorrect.
+A nonzero correction on just one outside edge cannot have its
+incidence proportional to D e, even after allowing a correction
+on e. If two outside paths on the same edge cancel in total,
+their four errors force all first samples on e to be true, leaving
+the nonzero syndrome unexplained. If the two paths lie on distinct
+outside edges, they exhaust the budget and the samples on e
+are true. Their projected support must be a two-edge detour.
+Indeed an uncancelled endpoint of either outside edge has to be
+u or v, so their common vertex cancels and their other endpoints
+are u and v. By our probe allocation the two changed paths would
+then cost at least 3+2=5. This rules out every outside change,
+including corrections with nonunit coefficients.
+
+Compute K=F_e-delta from e's head equation, normalize both
+endpoint verticals, and use the first certificate of Section 4
+on e, counting its first four queries in the local cap 15.
+This gives 10m+5 on this branch for all simple J. This branch
+requires unanimous outside readings under the stated allocation.
+A full cap-10m+5 continuation when this fails or the first-pass
+totals have other unresolved alternatives is not established.
+
+7. Two physical obstructions to prescribed prefixes
+
+7.1. A fifth query on an alternate path cannot be imposed after
+one read of every path. In the signed potential coordinates
+(U,P,L,-Q) use replies (0,0,0,1). Force a repeat of P and return
+0, or force a repeat of Q and return 1 in the signed coordinate.
+At q=9 with the target tested modulo 3, each five-query prefix
+loses with ten probes remaining, even with both physical verticals.
+The exact bitset check also gives this result over F_3 and rules
+out the full initial doubling of all paths at cap 15. It allows
+each of the five query types at every residual state subject to
+its exact remaining capacity. Rows are all residue potential
+triples, each representing an integral cycle, and the state
+partitions them by exact spent errors. The recurrence takes an
+existential probe and a universal reply. A first query connecting
+two components can normalize its reply only if it preserves the
+target up to the inferrable recovery shift, or preserves it exactly
+for the zero test. The first six probes U,P,L,Q,U,L do admit a
+universal continuation by Section 4.
+
+7.2. Let e=(u,v) have common neighbors w_i, with detours oriented
+u->w_i->v. Take the book consisting of e and those detours.
+On e the prefix has one read of every path with row (0,0,0,-1).
+On every outside edge take (3,2,2,3) unanimous zero probes.
+Use the following actual integer cycles.
+
+    Z     On e (1,0,0,-1), all other rows zero. Gain 0.
+    N     On e (0,1,0,-1), all other rows zero. Gain -1.
+    C_i   On e (0,0,0,-1), on both edges of detour i
+          (0,1,0,0), all other rows zero. Gain -1.
+
+For C_i the signed totals are -1 on e and +1 along the detour,
+giving DT=0. All these cycles have exactly the same integer
+vertical vector, since all have upper flow one from u to v.
+This includes the detour centers. Consider the static reply word
+Z with all four U segments on e changed to zero. It is four
+substitutions on Z. Relative to N the responses differ exactly
+on the five P segments on e, so N remains possible until every
+one of those has been queried. Relative to C_i they differ
+exactly on the P segments on the two edges of detour i. Four
+such segments have already read false zeros in the prefix.
+C_i stays possible until at least one more P segment of that
+detour is queried. Thus with even one detour, every possible
+local probe on e and its endpoint verticals together still
+leave Z and C_i feasible. On the same transcript, any correct
+global continuation must spend four extra queries on P of e
+and at least one extra P probe per detour, on mutually disjoint
+physical edges. For eight detours m=17 and the displayed
+10(m-1)+4 prefix requires at least twelve additional queries,
+exceeding 10m+5. This lower bound concerns continuations of
+the specified prefix. Section 6 avoids the obstruction by
+redistributing the outside counts on its successful branch.
+
+These witnesses use only coefficients 0 or +/-1. Both obstructions
+apply to recovery and zero testing in their stated scopes. The
+triangle instance of 7.2 is subcubic and checked on the actual
+signed edges of the t=4 constructor.
+
+8. General upper bound and CSS consequences
+
+For an unconditional arbitrary-J bound, take three copies of each
+horizontal path. Two compatible words can differ on at most two
+paths, because their combined discrepancy budget is eight and
+each differing path contributes three to their distance. A
+difference supported on at most two paths of different input
+edges cannot conserve DT. A single differing path is also
+impossible. Thus any distinct pair differs on exactly two paths
+on one source edge. Fix one compatible word. If two alternatives
+changed it on different edges, those alternatives would differ
+on four paths, which is impossible. Therefore all variations
+are confined to a single e. Other path coefficients are fixed
+by the transcripts. Read the remaining six horizontal segments
+on e and one normalized endpoint vertical. Any distinct pair
+still compatible after six new horizontals can differ only on
+U and L of e, since they must differ on at least two paths and
+the minimum possible distance of such pairs on the queried
+horizontals is eight. Distinct direct rows with fixed total differ
+in W. The vertical separates them within the original combined
+distance budget. This gives 12m+7. Streaming compatible candidates
+suffices to identify the common outside coefficients. Taking all
+18m horizontal probes from the start and one adaptive vertical
+uses the same final pair argument and gives 18m+1.
+
+The inherited integer attachments yield H_1(X;Z)=Z/p^k and send
+the same physical cycles to p^(k-1) H [x_0]. Over F_p their image
+in H_1(X;F_p) is zero, and x_0 has a representative off the mask.
+The p-ary CSS code therefore encodes one qupit and corrects erasure
+of this support. Indeed a masked Z logical would lie in the zero
+image, and a masked X logical pairs trivially with the off-mask
+generator. The field homological zero test on masked cycles is
+constant. Testing H modulo p using field gains is a separate,
+nontrivial task, with the same bounds and the same matching cases
+by the symbolic decoder and the signed lower witnesses. Exact
+H in Z/p^k requires prime-power readings in general. Zero and p
+times a gain-one connector give identical field readings on every
+physical edge, yet have different exact gains modulo p^k. The
+marked integral class only uses H modulo p, so these two words
+have the same marked class.
+
+The integral replay below checks coarse simplicial chain complexes
+with precisely these length-4/5 mask edges. The inherited collar
+retains the same bottom mask and gives d_X >= L, d_Z >= L/3 by the
+construction in ../mask-vertex-cover-arbitrary-errors/proof.txt.
+The coarse chain checks and the combinatorial decoder are the
+executed checks here. The collar statement uses the inherited proof.
+
+9. Replay and source reuse
+
+    python3 -B verify.py
+    python3 -B residue_replay.py --verify
+
+The first runs the symbolic recurrence, checks 6196 one-edge
+substitution position patterns about one honest word over Z/9,
+exercises every flag count on the tree and cycle test suite,
+checks the exact signed triangle witnesses, both scoped syndrome branches,
+and runs the inherited integer boundary
+reduction at t=4. The coarse one-edge and triangle cases check
+all mask fundamental classes, H_1(X;Z)=Z/p^k and the off-mask
+generator. The second independently checks the one-edge prefixes
+over F_3 and Z/9. These finite position tests complement the
+symbolic proof and do not exhaust multi-edge transcripts.
+
+Source inspection was read-only. The earlier t=2 and t=3 proofs
+supply the conservation model, lower certificates, and the
+symbolic component algorithm. The arbitrary-error proof supplies
+the physical simplicial and CSS constructions. Mathlib's
+SimpleGraph.VertexCover and SimpleGraph.Walk.IsCycle declarations
+and ZMod cast basics provide ambient definitions. Trureturing's
+AdaptiveSeparationDepthUpperBound.adaptive_separation_depth_upper_bound
+is a noiseless finite separation theorem, and
+PrimePowerNonadaptiveResolution.result concerns a different p-adic
+readout. Neither supplies the four-substitution physical cap.
+No Lean build or library change was used.

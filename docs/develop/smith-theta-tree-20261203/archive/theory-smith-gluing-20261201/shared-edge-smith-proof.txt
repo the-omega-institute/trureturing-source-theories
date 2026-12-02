@@ -1,0 +1,741 @@
+Sharp physical readouts for the shared-edge double cycle
+
+1. Statement and physical quantifiers
+
+Fix a prime p, k >= 1, R = Z/(p^k), and t >= 1. Let J consist of
+three internally vertex-disjoint paths P_0, P_1, P_2 from a to b, with
+lengths 1, r_1, r_2 for r_1,r_2 >= 2. Thus the two cycles P_1-P_0
+and P_2-P_0 share exactly the edge P_0. Forest branches may be attached
+at arbitrary vertices of this core. Write m for the total number of
+source edges and orient the three core paths from a to b. The branch
+edges may be oriented arbitrarily.
+
+Use the same stretched mask as in ../mask-vertex-cover-arbitrary-errors/proof.txt.
+Each source vertex has an upper and a lower vertex, joined by one
+physical vertical directed from lower to upper. Each source edge e
+has four private horizontal paths U_e,P_e,L_e,Q_e oriented as e.
+The upper paths U_e,P_e have lengths t,t+1. The lower paths L_e,Q_e
+have lengths t,t+1. The gain of one segment of U_e and one segment
+of Q_e is 1 and the other segment gains are zero. The mask comprises
+all these edges. The possible inputs are all integral cycles supported
+on the mask. A coordinate gives its signed residue in R. Each physical
+edge may be queried once. The input and one full static substituted
+word, differing in at most t physical coordinates, are fixed before
+any private random seed. Honest off-mask values are zero. For a fixed
+set of distinct queries, prescribing up to t corruptions on that set
+and taking honest replies elsewhere is equivalent to this static model.
+
+Write U,P,L,Q also for their constant signed path coefficients,
+T=U+P+L+Q and S=U+P. With head-positive source incidence D, exact
+conservation is DT=0 and V=-DS. In particular T vanishes on all
+forest branches. On each P_i it is constant, say x_i, and
+x_0+x_1+x_2=0. The pair (x_1,x_2) is the pair of source cycle
+coefficients in the above basis. Write H=sum_e (U_e+Q_e), and set
+c=p^(k-1). There is a marked simplicial realization with
+H_1(X;Z)=Z/(p^k) on a surviving generator u and marked class cH[u].
+For k >= 2 the p-ary CSS code on this same simplicial complex encodes
+one qupit and corrects the whole mask erasure. Under degree-three
+source input, the construction has bounded check weights and admits
+the established same-mask growing-distance collar.
+
+The first exact fixed threshold, for the source cycle pair in R^2,
+is 12t+8 physical queries. All of them can be horizontal core segments.
+Allowing queries on both layers, any vertical, forest branches, and
+other ambient edges cannot improve this threshold. The second exact
+fixed threshold, for full recovery of the residue circulation, is
+2m(2t+1)+tau(J), where tau is the vertex-cover number of J. The same
+second threshold holds for full gain H in R, the marked integral class,
+and its zero test. The second readout contains the first and can be
+completed by adding exactly the difference of these two budgets.
+For the bare pair of triangles the thresholds are 12t+8 and 20t+12.
+All of these fixed statements include p=2 and nonunit input and error
+values. For t=4, a second theorem gives exact adaptive cap 10m+5 for
+full gain, marked class and its zero test on every nonempty triangle-free
+simple source graph, for odd p and k>=2. In particular the shared-edge
+theta reaches that cap when both detours have length at least three,
+with arbitrary tree attachments. Section 5A proves this adaptive result.
+
+2. Integral inputs and indistinguishability
+
+Physical conservation at internal path vertices makes a path coefficient
+constant, and the layer vertex equations give DT=0 and V=-DS over Z
+and R. Leaf elimination in the source forces the zero total on bridges.
+The internal vertices of the core paths then equate the adjacent totals,
+and at a and b the sole relation is the displayed sum. The elimination
+uses coefficients +1 and -1. To lift any R-valued solution, lift x_1,x_2
+to integers and set x_0 to their negative sum. Lift U,P,L independently
+on every row and set Q to the lifted T minus those three coefficients.
+Set the actual verticals to -DS over Z. This gives an integral input
+with the prescribed residues on every edge. A finite compatible prefix
+for each alternative extends to a full static word by putting the
+prefix replies on the queried edges and honest replies elsewhere.
+
+For a fixed set of queries, distinct target values must have ideal
+readouts at Hamming distance at least 2t+1. Otherwise the coordinates
+where they differ can be partitioned into two sets of size at most t.
+On the first set use the first word and on the second set use the
+second word, giving the same transcript with budget at most t for
+each input. The triangle inequality proves the converse. The statements
+about deterministic fixed sets also apply to randomized fixed sets with
+hard cap and zero error. For fixed mask and R, there are finitely many
+residue input and full static word pairs. Intersect their probability-one
+correctness and cap events and fix a seed in the intersection.
+
+3. Optimal fixed readout for splitting the shared total
+
+Consider any proposed fixed physical set. In each layer lambda and
+source edge e, let w_lambda(e) be the smaller of the two counts of
+queried segments on its two horizontal paths. For i=0,1,2 put
+W_lambda(i)=sum_(e in P_i) w_lambda(e). For each pair i != j, take the
+integral cycle that traverses P_i and returns on P_j solely in layer
+lambda, using a cheapest horizontal path on each row. This cycle is
+simple, carries no vertical coefficient, and has a different pair of
+source totals from zero. Its distance from zero on the proposed set
+is exactly W_lambda(i)+W_lambda(j). Therefore all three pair sums are
+at least 2t+1 in each layer. Adding the inequalities and using integrality
+gives sum_i W_lambda(i) >= 3t+2. On each row at least twice the minimum
+count was queried in that layer. Summing over both layers proves the
+lower bound 4(3t+2)=12t+8, including arbitrary vertical and off-mask
+supplements. The lower-bound inputs are integer cycles with unit
+coefficients, so the witnesses work at every prime power.
+
+For attainment assign each core row a nonnegative integer w(e) <= t
+so that the three path totals of these weights are t,t+1,t+1 in order.
+Use t on the shared edge and on the first row of each detour, one on
+the second row of each detour, and zero elsewhere. Query exactly w(e)
+distinct segments of each of U_e,P_e,L_e,Q_e. For two different
+source-total pairs, the difference changes T on at least two branches
+since the x_i sum to zero. On every row of each changed branch, some
+horizontal path coefficient differs. Thus the physical readout distance
+is at least the sum of both branch weights, hence at least 2t+1.
+This proves sufficiency and meets the lower bound. The same proof
+works for other row allocations of these weights. At equality in the
+lower bound the two horizontal path counts on each row of a layer
+must be equal, each layer must have branch weights a permutation of
+(t,t+1,t+1), and there can be no other queried edge. These are necessary
+conditions for every optimum. The construction uses the same row
+allocation in both layers to guarantee sufficiency.
+
+Here is a direct decoder for the construction. On each row with w(e)>0
+pair the j-th queried segment of all four paths and add the four signed
+answers, for 1<=j<=w(e). These disjoint groups give ordinary repeated
+observations of x_i on branch i. Each wrong sum uses at least one of
+the t actual substituted segments, even when several corruptions in a
+group cancel. Let M_i(v) be the multiplicity of v in this list and let
+w_i be the list size. Find a triple with sum zero and
+sum_i (w_i-M_i(x_i))<=t. There is always one. Two distinct feasible
+triples would differ on at least two branches and their repeated words
+would be at distance at least 2t+1, contradicting the triangle inequality.
+The decoder can use the finite table of observed values on each branch.
+Any feasible triple with a coordinate outside its observed list already
+spends its full list size. At least two coordinates must consequently
+appear in their lists, since every pair of list sizes exceeds t.
+Enumerate a pair of listed values, infer the third by addition, and
+check its cost. This uses polynomially many ring operations even for
+p^k supplied in binary. Each sum is a calculation on four genuine
+physical readouts with disjoint supports. Its construction needs no
+independence assumption on the substitution values or locations.
+
+The loss for any horizontal-only set can be computed exactly. Put
+w(e)=min of the four path counts on row e and W(i)=sum_(e in P_i) w(e).
+The distance for the branch pair is min_(i != j) (W(i)+W(j)). The
+lower inequality is the changed-total argument above. For the reverse
+inequality put T=+1 on P_i, -1 on P_j, and zero elsewhere. On each
+nonzero row put all of T on a cheapest horizontal path. Assign V=-DS.
+The possibly nonzero verticals are unqueried and this is an integral
+cycle. As a consequence the necessary optimum conditions above can be
+strengthened. Every optimal set uses a common count on all four paths
+of each core row. Indeed, at the optimum the sum of the four-path
+minima is at least 3t+2, and the sum of the individual counts equals
+4(3t+2). This forces equality row by row. The common counts must sum
+to a permutation of (t,t+1,t+1) on the three branches, with weight t
+on the shared edge because its direct paths each have only t segments.
+Conversely every set of this form is optimal by the distance formula.
+
+For arbitrary sets with verticals, one can also calculate the exact
+observable distance using the actual mask graph. On one fixed source row of
+P_1 label exactly one segment of each horizontal path by (1,0), and
+similarly use (0,1) on one fixed source row of P_2.
+All other segments and all verticals have label zero. The signed label
+sum of a circulation equals (x_1,x_2). Give queried edges weight one
+and others zero. The distance is the minimum weight of a simple mask
+cycle with nonzero label sum in R^2. Indeed, decompose any residue
+difference on its nonzero support by canceling chords using a spanning
+forest. The integral oriented simple circuits used in the cancellation
+have unit coefficients, so the cancellation works over R. If the
+label sum is nonzero, some circuit in the decomposition has nonzero
+label sum and is supported on the difference. The converse uses that
+circuit itself as an integral input versus zero. This gives an exact
+criterion even when the verticals mix both core totals. If desired,
+compute the minimum via shortest-path trees for each root of the mask.
+The tree distances for an oriented edge's endpoints plus its edge
+weight bound a nonzero-gain closed walk whenever the endpoint label
+potentials are inconsistent with that edge. Some simple circuit in
+that walk has nonzero gain and costs no more. Conversely take a root
+of a minimizing nonzero-gain circuit and an inconsistent edge of that
+circuit. The two arcs to its endpoints avoiding the edge bound the
+sum of their tree distances by the cost of the circuit minus the edge.
+This gives equality with the minimum of the inconsistent-edge costs.
+
+4. Optimal completion for the full current and marked gain
+
+Each connector is the two horizontal paths of a row in a single
+layer. Its oriented circulation has gain +1 or -1, with exactly
+2t+1 physical edges. The direct/direct rectangle of a row consists
+of U and L with opposing traversal signs and both endpoint verticals.
+It has gain +1 or -1, and has exactly 2t horizontal segments. The
+Hamming criterion applied against the zero input forces all connector
+segments and requires at least one endpoint vertical per rectangle.
+This holds even for the marked-class zero test since c is nonzero
+in Z/(p^k). The queried verticals must therefore cover the source
+edges. The lower bound 2m(2t+1)+tau(J) follows. A vertex cover of the
+bare shared-edge pair of triangles needs at least two vertices, since
+one vertex cannot cover five edges in this graph of maximum degree
+three. The two shared endpoints form such a cover.
+
+Query all horizontals and the verticals of any minimum vertex cover.
+These queries include the first readout. Recover all source totals
+as in Section 3, putting zero on branches. For each row use its now
+known total and its full horizontal replies. List all rows of that
+total of cost at most t, where cost is the number of disagreeing
+segments on the row. A list can be found by enumerating three observed
+path values and using the total to enforce the fourth. Every candidate
+is of this form, since any two values absent from their respective
+path lists would already cost at least 2t>t. The true row is in the
+list. Any two distinct rows of a fixed total differ on at least two
+paths, giving distance at least 2t on the full horizontal readout.
+Thus if there is ambiguity all candidates have cost exactly t, and
+every pair differs only on U and L, the two paths of length t.
+In particular there is at most one ambiguous row since the true
+current has at most t errors across all rows. On an ambiguous row e,
+all remaining physical replies outside that row are truthful because
+its horizontal replies already used all t errors. Use a queried cover
+vertical at an endpoint v of e. All other rows are uniquely decoded.
+In V_v=-sum_f D[v,f] S_f, their contributions are known, and the
+coefficient of S_e is a unit +1 or -1. This determines S_e, then U_e
+because all candidates have the same P_e, and then L_e by the total.
+This reconstructs the entire residue circulation, including each
+unqueried vertical by its vertex equation. It also gives H and cH[u].
+List enumeration uses polynomially many ring operations on the actual
+observed values. If all rows are unambiguous, no vertical is needed.
+After the full horizontal readout a deterministic adaptive variant
+uses at most one vertical, with cap 2m(2t+1)+1, for full circulation.
+
+5. Branch transfer with static substitutions
+
+This part holds with any connected finite simple source core K and
+any family of attached trees. Each edge outside the core is a bridge,
+and each attached tree meets the core in a single root. Isolated tree
+components may be treated as rooted trees with an arbitrary root.
+Suppose a deterministic hard-cap core policy uses b queries on the
+same stretched mask over K, is correct with at most t static
+substitutions, and outputs one of full current, full gain, marked
+class, or its zero test. For a finite R the same assumption can be
+made of a randomized zero-error hard-cap policy by fixing a seed
+as in Section 2.
+
+An unconditional transfer pays 2b_F(2t+1)+tau_F outside the core,
+where b_F is the number of branch edges and tau_F is the smallest
+number of noncore vertices covering all branch edges. Such a cover
+always exists by taking every child of every rooted branch edge.
+Read all branch horizontals and the cover verticals. Every branch
+has known total zero, and the row-list proof in Section 4 works
+verbatim on this set. In the ambiguous case the selected vertical
+is at a noncore vertex where all outside upper contributions come
+from other decoded branch rows. This recovers every branch row,
+without a core read. This is also the exact fixed cost to decode
+branch gain, its marked class or its zero test through an initial
+stage using only branch horizontals and noncore verticals. The branch
+connector and direct-rectangle witnesses force all such horizontals
+and the restricted cover exactly as in Section 4. The witnesses
+are legal inputs on the whole mask, even when one endpoint of a
+rectangle is a core vertex.
+
+There is a cheaper transfer on the all-unanimous branch of an
+initial horizontal screen. Set a=ceil((t+1)/2), d=floor((t+1)/2).
+On every branch row query counts (a,d,d,a) on (U,P,L,Q). It uses
+2(t+1) probes per branch row, each count being positive and within
+its physical path length. Require all the copies of each path to
+agree and the four reported values of each row to sum to zero.
+If this holds, every distinct row of actual total zero must differ
+from the reported row on at least two paths. If the row gain differs,
+one of the changed paths is U or Q, so the error cost is at least
+a+d=t+1. Hence all reported branch gains are correct. A row with
+wrong upper contribution spends at least 2d>=1 discrepancies already
+in the branch screen. The inequality follows simply from the two
+changed paths, each with at least d physical copies.
+
+For either transfer, simulate the original core policy on the actual
+core horizontal segments. At its query of a core vertex v's vertical
+add the estimated branch term sum_(f branch) D[v,f] S_f to the actual
+raw vertical answer. The restriction of the integral horizontal
+current to the core is compatible since the branch totals vanish.
+Its isolated core verticals are given by the core incidence applied
+to the restricted upper current. In the unconditional transfer the
+estimate is exact. In the unanimous transfer, each erroneous branch
+estimate can affect at most one core vertical, because the branch
+edge meets at most one core vertex. The total number of induced
+corruptions is at most the number of erroneous branch rows, itself
+at most the number of already spent branch substitutions. At a
+vertical with an existing substitution the union bound is sufficient
+and cancellations can only reduce the cost. Thus the simulated
+response word differs from the isolated core residue input at no more
+than t coordinates. It is defined on every virtual edge before the
+core policy starts, as a function of the actual input and actual
+static response word. Simulated off-mask coordinates read honest zero.
+No induced adversary needs access to the core policy's private seed.
+The total cap is b plus the indicated branch cost, with the cheaper
+cap b+2b_F(t+1) on the unanimous branch only. If the initial screen
+fails, query the remaining coordinates of the unconditional branch
+readout and use that transfer. The screen is a subset of this readout,
+so every coordinate is queried at most once and the unconditional
+worst-case cap is preserved. At t=4 the unanimous-branch surcharge
+is 10 per branch edge, matching the previously verified short-cycle
+transfer on its unanimous branch.
+
+For an additive gain output, add the known branch gain or class. For
+the zero test, translate the isolated core input and all its readouts
+by the same fixed integral gain-one connector times an integer lift
+of the known branch gain. This changes its gain to the gain of the
+whole input and preserves the Hamming discrepancies. The core must
+have a source edge to use this translation. The unconditional
+transfer also recovers the full current when the core policy does,
+by adjoining the known branch rows and recomputing the true full
+verticals. The cheaper unanimous transfer for full current requires
+exact branch rows, which can be ensured by the unconditional branch
+readout. Gain, class and the zero test require only the unanimous
+conditions proved above.
+
+5A. Exact four-error adaptive cap on all triangle-free source graphs
+
+Let t=4 and keep the same lengths (4,5,4,5), with any nonempty finite
+simple triangle-free source graph J with m>=1 edges. Fix an odd prime p and k>=2.
+For each of exact H in R, cH[u], and the zero test of cH[u], the exact
+worst-case cap is 10m+5. This also holds for hard-cap zero-error
+randomization with the input and static corrupted word fixed before
+the seed. In particular this covers shared-edge doubles with both
+detours of length at least three. Bare doubles containing a triangle
+are covered by the fixed theorem, and their adaptive equality is a
+separate issue. The proof below reuses the previously verified
+one-row finite certificates and gives a new global policy.
+
+Read U,P,L,Q once on each source row and let F be their observed
+sums. A candidate is any subsequently compatible residue circulation
+with at most four discrepancies on the queried coordinates. As in
+Section 2, every candidate lifts to an integral circulation, using
+an integral fundamental-cycle basis for T on arbitrary J. Candidate
+sets are finite, so all tests below can be implemented by enumeration.
+If T is unique after the first four per row, use the known-total
+policy described below. Otherwise, if DF=delta*D e with delta nonzero,
+reserve e. It is unique because the endpoints of e are the two
+nonzero entries of DF and the graph is simple. If no such e exists,
+reserve nothing. On each unreserved row run the following repeat
+screen after the first four samples, stopping at the first unequal
+repeat, a flag.
+
+    U P L Q U L Q U P Q
+
+A row completing this sequence unanimously has counts (3,2,2,3).
+If a row e is reserved, check uniqueness of T before screening e.
+If T is now unique and F_e is wrong, flag e at its first four rather
+than screening. If T is now unique and F_e is correct, screen as
+above. In the remaining case T is still ambiguous. Screen e with the
+same repeat rule. Here is the guarantee about such a deferred row.
+If an admissible candidate has T_e different from F_e and incurs zero
+discrepancies outside e, there are no flags on any other row. Every
+other candidate with a different T has T' differing from that T on
+at least four rows. A nonzero circulation T'-T has support with no
+vertex of degree one and hence contains a circuit. This uses only
+unit incidence coefficients, so also applies to currents with
+nonunit residues. At least three of the changed rows lie outside e
+and are unanimous. Their reported totals equal T, so T' incurs at
+least two discrepancies on each, exceeding four. Thus ambiguity
+before screening e excludes a candidate with wrong F_e and zero
+outside discrepancies. For unreserved rows the same type of
+candidate was already impossible after the first four, since it
+would have DF=(F_f-T_f)D f and would have caused that row f to be
+reserved. These statements ensure that no row with wrong initial
+sum is screened beyond four while any compatible candidate could
+carry all its errors on that row alone and have zero discrepancies
+outside it. The a priori case of unique first totals uses the
+ordinary sum flag before any repeat on every wrong-sum row.
+
+If T is still ambiguous after the screens, a comparison of any two
+candidates with distinct T gives at least two combined discrepancies
+on every row whose totals differ. In a clean row, every path has at
+least two probes, and some path coefficient differs. In a flagged
+row, each candidate incurs at least one because the repeated values
+conflict. An immediate sum flag at four occurs only when T was
+already unique, so it cannot occur in this branch. Their total
+cost is at most eight. Thus the differing support is a four-cycle,
+every such row costs exactly two combined, and neither candidate
+has any discrepancy outside that support. In particular both
+candidates spend all four errors already. This is true for every
+compatible candidate, since each can be paired with one of a
+different T.
+
+On a flagged row both candidates incur one discrepancy. All other
+paths are truthful. A first flag on a third copy determines the
+flagged path by its majority already. A first flag on a second
+copy is at or before position nine of the screen and a third copy
+is available. Take that copy. It is truthful since all compatible
+candidates have used their entire budget. Thus recover each flagged
+row in at most ten total queries there. On an unflagged row outside
+the differing support, both candidates agree with the readings.
+On a changed but unflagged row, one has the reported total since a
+wrong total on each costs at least four combined. The correct-sum
+row equals the reported row because any change at fixed sum costs
+at least four. The wrong-sum row spends two discrepancies there,
+so it can change only one path with two copies, P or L. The reported
+gain is therefore correct in each unflagged row for every candidate,
+by pairing each with a candidate of another T. The gain cap on this
+ambiguous branch is at most 10m. The argument uses only the two gain
+path coefficients on clean rows.
+
+On a unique-total exit use the following prior local certificates.
+The caps include the row prefix and any queried verticals. Here
+"ordinary flag" means an initial sum flag at four, or a first
+repeat flag with correct initial sum. The local task is U+Q.
+
+  prefix                              budget  verticals  cap
+  ordinary flag                           4        2      15
+  ordinary flag                           3        1      12
+  ordinary flag                           2        0      10
+  wrong initial sum and first repeat       3        0      12
+  wrong initial sum and first repeat       2        0      10
+
+The first two are Section 4 of ../mask-adaptive-four-errors/proof.txt.
+The last three are Section 3 of ../mask-four-short-cycle-decision/proof.txt.
+These are established decision trees on the four physical path types
+and the permitted endpoint verticals. The local symbol equations
+can be written as differences on four potentials with the target
+x-y plus the known total. The prior finite symbolic checks certify
+all branches over the stated rings, without restricting error values
+to units. The checks and their inputs are available in those sources.
+The present proof treats the certificates as previously proved
+finite lemmas. It uses no additional finite certificate.
+
+Give each flagged row charge one, each wrong-sum unanimous row
+charge two, and any other row charge zero. Charges are lower bounds
+on disjoint discrepancy counts. For positive sum of charges every
+unflagged correct-sum row is exactly determined, since its minimum
+change of four would exceed the budget with any outside evidence.
+If there is no evidence, every row's gain agrees with its first
+readings since changing the gain at fixed sum costs at least five.
+A single evidenced flagged row has an ordinary flag by the reservation
+property. Its two endpoint verticals can be normalized by adding
+known outside upper contributions and dividing by a sign. Apply
+cap 15 there. For two flagged rows and no other evidence, each
+has budget at most three. By simplicity each has a distinct endpoint
+away from the other flagged row. Use these actual verticals for
+ordinary flags and use the no-vertical cap 12 for wrong-sum flags.
+For at least three flagged rows, each has budget at most two, and
+cap 10 per row applies without verticals. When a charge-two row
+exists, all flagged rows have budget at most two. Each wrong-sum
+unanimous row with outside evidence has budget at most three. A
+wrong-sum unanimous row with no outside evidence admits no candidate
+with four discrepancies all on that row, by the reservation property.
+It can therefore spend at most three errors, including any added row
+probes. At budget two its gain paths of count three are correct.
+At budget three use the cap-13 rule below. There is at most one
+wrong-sum unanimous row that can use budget three, since two such
+rows have charge two apiece. These caps sum to at most 10m+5.
+
+For completeness the cap-13 local rule is elementary. If the ten
+replies are unanimous and their sum is wrong, exactly one path can
+be changed under local budget three. Probe U a fourth time. If it
+agrees, U is correct. Probe Q once and again only if it disagrees
+with its consensus. Two new disagreements imply Q changed, since
+an unaltered Q with two wrong new reads would exceed the budget
+with another path's change. At least one agreement implies Q did
+not change, since a change of Q already spent three on its old
+copies. If the fourth U disagrees, Q cannot be changed. Query P
+and L once each, stopping on disagreement. A new disagreement
+rules out changed U because that change already costs three. If
+both agree, a change of P or L costs three on its own together
+with an additional error on the new U, which is impossible.
+Thus U is changed and its new reply is true. The rule uses at
+most three new probes and every queried segment exists.
+
+Finally, the same signed lower witnesses from Section 3 of
+../mask-adaptive-four-errors/proof.txt apply on every simple J.
+Here is the lower bound explicitly. Follow the zero transcript
+until the first query B by which every connector and every one of
+the direct/direct and alternate/alternate rectangles has at least
+five hits. A correct decoder must reach B because each is a
+nonzero-marked unit-gain integral cycle. Disjoint connectors force
+B>=10m. If B>=10m+1, choose a witness with its fifth hit at B.
+Follow zero through B-1 and this witness from B onward. Through
+B+3, zero and the witness are both compatible, so at least B+4
+queries are required. If B=10m, every connector has exactly five
+hits and no vertical has been used. The two rectangles on every
+row force five hits on its two direct paths together and five
+on its two alternate paths together. The counts have the form
+(a,b,b,a) in U,P,L,Q order with a+b=5 and 1<=a,b<=4.
+On the pending probe B on path j, return its signed coefficient
++1 in path orientation. Either of the two circuits formed by j
+and a path of opposite gain is compatible with four discrepancies.
+Over the next four queries, answer +1 on j until the first probe
+outside j. At that probe choose one of the two circuits which
+reads zero there and follow it for the rest. Through B+4 the
+witness and zero are both compatible, since at most four of those
+five replies can be nonzero. If all four new queries are on j,
+then j is an alternate path whose initial count was one. The
+other path of the same gain also had count one. The zero-gain
+circuit given by j minus that other path is compatible, with just
+one discrepancy, as is either opposite-gain witness. Both cases
+force at least B+5. All prefixes extend to static words as in
+Section 2. The same wrong-zero witness suffices for all three
+targets, and the finite seed argument gives the randomized bound.
+
+6. Smith form, actual CSS, and flat masked A5 holonomy
+
+There are two versions of the simplicial realization. The first has
+a single marked survivor u and marks H as in Section 1. The second
+uses three survivors u_1,u_2,u_3. Its marked inclusion on the very
+same physical mask is
+
+    [z] = c*x_1(z)[u_1] + c*x_2(z)[u_2] + c*H(z)[u_3]
+    in H_1(X;Z) = (Z/(p^k))^3.
+
+Here x_i(z) and H(z) are integral gain sums before reduction, with
+x_i realized by the unit labels of Section 3. In the second version
+12t+8 is also the exact fixed cap for recovering the first two Smith
+coordinates of the marked class or testing whether both vanish. For
+the lower bound, a layer cycle
+using P_i and P_j has coordinates with at least one of x_1,x_2 equal
+to +1 or -1, so multiplication by c keeps the mark nonzero. Recovery
+of the full pair in R is already an upper bound. The exact fixed cap
+for the entire marked class and its zero test is still the second cap.
+The connector and rectangle witnesses in Section 4 have T=0 and gain
++1 or -1, so their third Smith coordinate distinguishes them from zero.
+The second decoder recovers all three coordinates on the same mask.
+
+Here is the attachment construction, including an optional choice
+of the relations that puts a surjective flat A5 connection on the same
+realization. Choose a spanning tree of the connected mask G. Its
+oriented fundamental circuits gamma_j are an integral basis for its
+cycles. Use gain rows H alone or the three rows (x_1,x_2,H). For each
+row introduce a separate survivor circle at a private anchor. Use
+three-edge unfilled circles and a single path of anchors from a mask
+vertex, for survivors and for the auxiliary circles below. In the
+extended graph Gamma, extend the tree along the anchors and two edges
+of each circle. The corresponding cycle basis is the original mask
+basis and all the new circles. Let a_j be the vector of gain sums of
+gamma_j. The entries of these vectors are bounded independently of p,
+k,t and the detour lengths. For x_i the only labeled edges are the
+four chosen segments on one row. For H, choose the original spanning
+tree inside the connected gain-zero subgraph as in the prior physical
+construction. Then H(gamma_j) is the gain of its single chord and
+belongs to {0,1} in the prescribed chord orientation. That subgraph
+is connected by the upper P and lower L paths and all verticals, with
+remaining horizontal pieces attached to their endpoints.
+
+For each survivor u introduce its digit circles to multiply by p in
+k successive stages. In a stage with first circle x and current y,
+start at y=x, read the binary digits b of p after its leading 1, and at
+each bit attach the word y^2 x^b z^(-1) with z a fresh circle. Tree
+paths join the excursions to make based words. Its abelian relation
+eliminates the new generator z by [z]=2[y]+b[x]. The successive stage
+ends have classes p^i[u]. Write u' for the end of stage k-1, using u
+itself at k=1. Kill the end of stage k with one disc. Include one
+relation gamma_j times the product of the words (u')^(-a_j) on the
+survivor families, meaning one excursion for each indicated factor.
+Thus the mask columns are eliminated with unit pivots and set equal
+to c a_j on the survivors. All relations are integral, and the only
+remaining columns are p^k times the respective survivor basis vectors.
+The Smith factors are units and one copy of p^k per survivor.
+
+For the A5 choice, select any two distinct masked fundamental circuits
+s and v. Replace their two mask relations with the words
+
+    (sv)^2 s^(-3) times the survivor compensator for -a_s+2a_v,
+    s^3 v^(-5) times the survivor compensator for 3a_s-5a_v.
+
+The compensator for a vector d means the product of (u')^(-d) over the
+survivors, in a fixed order. The 2 by 2 exponent block has determinant
+-1. Hence it eliminates those two mask generators integrally with
+the same replacements c a_s,c a_v. For holonomy, set all oriented
+tree transports to identity and the two oriented mask chords for
+s,v to S=(135), T=S^(-1)(12)(34) in A5 in right-to-left permutation
+composition. Set every other chord to identity. The resulting based
+words on s,v are S,T. Their orders are 3,5 and ST=(12)(34) has order
+2. Indeed the inverse of T is (12)(34)S=(1 4 3 5 2). The subgroup
+generated by S,T has order divisible by 2,3,5 and so has order 30 or
+60. An index-two subgroup of A5 is impossible because any map to C2
+annihilates every 3-cycle and 3-cycles generate A5. For the generation
+claim, an even permutation is a product of pairs of transpositions,
+and each pair is identity, a 3-cycle, or a product of two 3-cycles.
+Thus the two masked words already generate A5. Both replacement
+relations have trivial product, and the survivor words do too.
+
+For an explicit simplicial realization use Gamma times a finite
+interval with integer levels. Triangulate each edge times a unit
+interval into two triangles by choosing a consistent diagonal. Attach
+one word at each distinct positive level so the physical mask remains
+the bottom G. For each cyclic rim word v_0,...,v_(ell-1) add private
+vertices z_j and the two strip triangles {v_j,v_(j+1),z_(j+1)} and
+{v_j,z_(j+1),z_j} for each j modulo ell. Fill the z polygon by
+alternating ears from its two ends in cyclic order. Consecutive rim
+vertices are distinct and ell>=3 for the indicated words. Private
+vertices ensure that simplex identifications occur only in the rim.
+The result is the formal triangulated disc with its rim identified
+by the specified based edge loop. Relative to the cylinder the disc
+has relative H_1=0 and its relative fundamental class has connecting
+boundary the signed rim word. The cylinder retracts to Gamma, so
+these relative generators impose exactly the abelian columns above.
+The same two steps over F_p give the identical presentation reduced
+modulo p. Van Kampen gives the presented fundamental group using the
+words themselves. Thus the displayed A5 labels form a representation
+of that fundamental group. To get flat transports on every actual
+simplicial edge, choose a spanning tree in the full 1-skeleton
+extending one on the bottom Gamma and read the image of each based
+edge loop using that tree. A face boundary represents identity, so
+its edge product is identity. On the bottom G, the chosen S and T
+remain its based loop products.
+
+Uniform locality holds for the degree-three source family. Each
+nonprivate mask vertex has degree at most seven and adjoining the
+anchor path raises the maximum by at most one. The cylinder has
+bounded degree since the degree of Gamma is bounded. An attaching
+word traverses a bounded number of simple fundamental circuits and
+circle excursions. Use just the tree path to each excursion and back.
+Each such path is simple, so any cylinder vertex occurs only a bounded
+number of times in the word, even for the two A5 replacements. Each
+occurrence adds at most two strip neighbors. The upper polygon
+triangulated by alternating ears has bounded degree. Word levels are
+distinct, so the ambient maximum degree is bounded independently of
+all the input parameters. The number of auxiliaries is polynomial in
+the physical graph size and log(p^k). All CSS Z checks are triangles,
+X checks are vertex stars, and simplicial maximum degree bounds the
+number of checks meeting a qudit as well.
+
+Let k>=2. The CSS code uses one p-level qudit for each actual edge,
+X check rows of the oriented vertex-edge incidence, and Z check
+columns of the triangle boundaries, all over F_p. They commute by
+the chain identity. The field presentation leaves one or three
+independent survivor classes, respectively. Every masked circulation
+has zero homology class since p divides c. All survivor circles have
+representatives outside G. A centralizing Z Pauli supported on G
+therefore lies in the Z stabilizer. A centralizing X Pauli supported
+on G is a cocycle, which pairs to zero with all survivor classes.
+The perfect homology-cohomology pairing over the field makes it a
+coboundary, hence an X stabilizer. Paulis supported on G span the
+operator space on the erased qudits. Noncentralizing Paulis have
+zero compression to the code space, and centralizing supported
+Paulis have scalar compression by the two arguments above. The
+scalar-compression criterion for erasure therefore holds. The code
+encodes one or three qupits respectively. The k=1 readout theorem
+still holds. The corresponding nonzero p-torsion marks are then
+nonzero in field homology, and the same mask is uncorrectable for
+these k=1 realizations.
+
+The growing-distance option uses the existing same-mask collar
+construction in ../mask-vertex-cover-arbitrary-errors/proof.txt,
+Section 6. Its hypotheses are bounded degree, a bottom mask with
+zero field homology image, and surviving circles on the graph
+cylinder. They hold also with independent multiple survivor circles.
+Add L empty levels with disjoint copies of every survivor circle.
+A nonzero field cohomology class pairs nontrivially with at least
+one survivor generator, hence with its L disjoint representatives.
+The short-chain bound uses only the mesh and the collar, as detailed
+in that source: triangulate at mesh 1/L, then attach the mapping
+cylinder of the subdivision from the original coarse mask to the
+fine ambient mask by successive bisections followed by L ordinary
+cylinder bands. A support component with fewer than L/3 edges cannot
+meet both the bisection bands and the ambient mesh. If it meets the
+bisection bands it lies in the collar, whose homology image is zero.
+Otherwise project the ordinary cylinder bands onto the ambient mesh.
+This projection preserves the class and does not increase support. If a connected cycle support has fewer than
+L/3 fine edges, a coarse barycentric coordinate which is initially
+at least 1/3 stays positive on its vertices. The cycle lies inside
+the corresponding contractible open star and has zero class. Thus
+this refinement permits d_X>=L and d_Z>=L/3 with the original mask
+edges as the same distinct query symbols. The holonomy representation
+extends along the cylinder by pulling back the original one under
+the collar retraction and subdivision identification.
+
+7. Exact depth and the scope of an observation Smith obstruction
+
+For an integral mask cycle z, its equation as a boundary modulo
+p^j on X is solvable exactly when [z] belongs to p^j H_1(X;Z).
+If z-d_2 f=p^j w for an integral lift f, then p^j d_1 w=0 in
+the free vertex group, and w is an integral cycle. The converse
+follows by reduction of the same identity. A mask cycle with a
+nonzero marked coordinate therefore fills modulo p^j exactly for
+j<k, fails to fill integrally, and has a rational filling and
+integral order p. In the companion complex one may use a within-layer
+cycle containing P_i and avoiding P_j to obtain x_i=1. These are
+actual integral cycles on the specified bottom mask.
+
+For j<k, even every physical answer at precision p^j is insufficient
+for exact recovery of H in R or of the source-total pair in R^2.
+Compare zero with p^j times a gain-one connector for H, or with p^j
+times an in-layer core circuit for the pair. All lower-precision
+physical readouts agree, including all verticals, and the exact
+residue targets differ. The marked h at precision p^k uses c times
+these residues, and can itself be determined from field readings with
+the corresponding robust sets. This distinguishes the Smith depth of
+the boundary equation from the required precision of a raw probe.
+
+There is also an exact algebraic obstruction to folding the two
+recovered cycle totals into a shared total and a weighted comparison.
+For an integer d>=1, retain from a clean readout the two quantities
+x_1+x_2 and x_1+(1-d)x_2. The determinant has absolute value d and
+the Smith factors of this 2 by 2 linear map are 1,d. Set
+s=min(k,v_p(d)), with v_p the p-adic valuation. The kernel on R^2
+consists of (-h,h) with h in p^(k-s)R. If s=0 the two folded readings
+recover the pair by unit division. If s>0 the word of zeros modulo p^k has the
+two legal integral preimages 0 and p^(k-s) times the upper-layer
+circuit P_2-P_1, taking only one horizontal path on each row. Its
+total through the shared edge is zero. The two folded readings agree
+exactly, and its raw physical word is a distinct residue circulation.
+For s>0, one additional clean linear summary alpha*x_1+beta*x_2
+suffices exactly when p does not divide beta-alpha. Its restriction
+to the nontrivial kernel multiplies h by beta-alpha, injectively
+exactly under that condition. Thus with s>0 the minimum is one
+additional summary, attained by a signed detour total. With s=0
+the folded readings already suffice.
+This obstruction is to retaining only the two displayed aggregates.
+
+By contrast, for any raw edge set E of a graph, the map from integral
+circulations to their coordinates in Z^E has saturated image. In fact
+an assigned vector on E extends exactly when its boundary sums to
+zero on each connected component of the complement-edge graph. The
+condition is necessary by summing the vertex equations and sufficient
+by transporting the opposite boundary along a spanning forest of the
+complement, using unit edges. The image is the kernel of an integral
+map into a free group, hence saturated, so every nonzero Smith factor
+of that raw coordinate map is a unit. This isolates the actual
+nonunit factors in the simplicial boundary quotient and in the stated
+aggregated readout. Raw physical same-transcript lower bounds at the
+two fixed thresholds are the signed-cycle Hamming witnesses above.
+
+Sources reused
+
+../goal.json, the Direction 5 next decisive lemma and mask_triangle.
+../masked-integral-css-holonomy-20261123/proof.txt, modular boundary
+criterion, CSS logic and mixed A5 relators.
+../mask-vertex-cover-arbitrary-errors/proof.txt, stretched physical
+mask, word-disc and same-mask distance collar.
+../mask-adaptive-four-errors/proof.txt, static model and signed lower
+witnesses for full marked gain.
+../mask-four-short-cycle-decision/proof.txt and
+../mask-bare-triangle-four-error-exact/proof.txt, the prior unique-cycle
+and bare triangle caps and the four-error unanimous branch transfer.
+
+Reproducible checks
+
+Run python3 -B -u shared-edge-replay.py in this folder. The runner uses
+standard-library arithmetic and the archived simplicial and one-row
+implementations named above. It enumerates 28,552 actual simple cycles
+across eight stretched bare or leaf-attached masks, checks 9,570 fixed
+readout transcripts including 2,250 that require a vertical, and checks
+84 folded Smith kernels. It also exercises 180 static transcripts of the
+four-error policy on two squares sharing an edge with a tree attachment,
+including four with distinct compatible source-total vectors. Finally it
+builds the abstract simplicial face lists for (p,k,t)=(2,2,1) and (3,2,2),
+computes the three nonunit factors by integral elimination and residual
+lattice minors, and verifies the 17 marked circuit classes and every
+A5 rim word in each example. All assertions passed. These checks are
+finite replays of the constructions and the policy branches above.

@@ -1,0 +1,10 @@
+Independently verified **\(55+10t\)**, including every tree-flag branch, actual shared verticals, matching lower bound, integral lifts, and CSS exponent thresholds.
+
+**1,360 replay cases passed**, alongside local certificates, 19,560 lower-bound continuations, and actual simplicial checks. One wording clarification: “trivial centralizer” means modulo stabilizers.
+
+Saved separately:
+
+- [Full proof](proof.txt)
+- [Audit verdict](worker-result.txt)
+
+No Lean, additional workers, repository source changes, or external writes. Verification evidence retained; no temporary staging remains.
