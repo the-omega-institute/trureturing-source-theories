@@ -1,0 +1,25 @@
+The stated operator hypotheses suffice for the exclusion theorem, and both examples check out. The Helstrom equivalence needs one quantifier clarified. Its converse supplies **some** fixed positive bright-mass threshold \(\eta\). A prescribed \(\eta\) need not be recovered.
+
+**CPTP, normalization, and the dimension limit.** The binary measurement and its randomized version are measure-and-prepare channels. For the \(a_t\to1\) repair, positivity on the complementary effect and \(\operatorname{Tr}C_t=0\) give
+\[
+|c_t|^2\le (1-a_t)(1-d_t)\le 1-a_t,\qquad
+d_t=b_t+|c_t|^2/a_t\to0.
+\]
+Preparing \(I_2/2\) on the first outcome therefore gives the three limits stated in the proof. In fact, the same repair works on the full sequence. Its two POVM effects are \(F_t/2\) and \(I-F_t/2\), and the compressed blocks are
+\[
+\widehat T_t=\operatorname{diag}(a_t/2,1-a_t/2),\quad
+\widehat C_t=\operatorname{diag}(c_t/2,-c_t/2),\quad
+\widehat D_t=\operatorname{diag}(d_t/2,1-d_t/2).
+\]
+These preserve the block traces \(1,0,1\) and both actual retained marginals. The bright floor is \(\eta/2\), and the first Schur entry is \(b_t/2\). Thus the bounded-output criterion applies with output dimension two and constants independent of \(\dim E_t\). Data processing gives \(0\le\widehat\Delta_t\le\Delta_t\) for every supported source. The floor theorem gives uniform divergence on the fibre, and its finite-angle estimate applied to the original pair gives the score bound \(2\). [Channel proof](proof.txt) · [Bounded-output criterion](../petz-schur-floor-next/proof.txt)
+
+**Helstrom equivalence.** The quadratic form of the positive reference block on \((-zu,u)\) gives \(K_z\succeq0\). Cyclicity gives \(\operatorname{Tr}(FC^*)=\overline{\operatorname{Tr}(FC)}\), so
+\[
+\operatorname{Tr}(FK_z)=d-\bar zc-z\bar c+a|z|^2
+=b+a|z-c/a|^2.
+\]
+The minimizer is \(c/a\) and has modulus at most \(\eta^{-1/2}\). The identity \(\operatorname{Tr}H_+=\max_{0\le F\le I}\operatorname{Tr}(FH)\) proves the forward implication with, for example, \(L_t=(b_t+t^2)^{-1/2}\). In reverse, the positive spectral projection has bright mass at least the positive-part trace and adjusted rare mass at most \(1/L_t\). These estimates are dimension-independent. To see the threshold distinction, take \(T=\operatorname{diag}(m,1-m)\), \(D=\operatorname{diag}(0,1)\), \(C=0\), and \(0<m<\eta\). At \(z=0\) the positive-part trace is eventually \(m\), while every effect with \(a\ge\eta\) has \(b=d\ge(\eta-m)/(1-m)\). [Testing criterion](proof.txt)
+
+**Growing example.** The reference is faithful for \(0<\varepsilon_t<1\), the product source has the required marginal, and the coarse-grained values are \(a_t=1/2\) and \(b_t=\varepsilon_t\). For that product source the loss is exactly \(\frac{\alpha_t}{2}\log[1/(4\varepsilon_t(1-\varepsilon_t))]\), where \(\alpha_t=(P_t)_{11}\) is the rare-coordinate population. The stated variance identity follows by expanding the squared deviations from the bright-weighted mean. [Growing example](proof.txt)
+
+**Coherent example.** The Schur complement is \(\operatorname{diag}(0,7/8)\). The joint reference has rank three, so its support intersects \(v\otimes E\) for each retained eigenvector \(v\). Lifting the two eigenvectors this way gives a supported source with the prescribed marginal. Moreover, \(K_z-I/8\) has nonnegative diagonal and determinant \(5|z|^2/16+|z|^4/4\). Hence \(K_z\succeq I/8\) for every complex \(z\), which gives \(b\ge\operatorname{Tr}F/8=a/4\). This fixed profile satisfies the Schur-floor hypothesis and rules out every binary witness of the stated kind. [Coherent example](proof.txt)

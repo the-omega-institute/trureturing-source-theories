@@ -1,0 +1,12 @@
+**Proposition 119.4 (A prescribed threshold is not recovered).** The positive liminf in (118.2) need not produce effects at an arbitrarily prescribed larger bright threshold.
+
+*Proof.* Take $0<m<\eta\le1$ and
+$$
+T=\operatorname{diag}(m,1-m),\quad D=\operatorname{diag}(0,1),\quad C=0.
+$$
+At $z=0$, $\operatorname{Tr}(T-LK_0)_+=m$ for all sufficiently large $L$. But any effect with $a=\operatorname{Tr}(FT)\ge\eta$ has
+$$
+b=d=F_{22}\ge(\eta-m)/(1-m)>0.
+$$
+This proves the stated quantifier distinction. The block is positive and has trace constraints $1,0,1$; $P_t\otimes|e_2\rangle\langle e_2|$ is a supported source with marginal $P_t$. $\square$
+

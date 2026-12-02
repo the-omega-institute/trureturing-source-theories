@@ -1,0 +1,14 @@
+**Proposition 119.3 (Coherent witness with no binary effect witness).** The supported-vector and binary-effect routes are distinct sufficient conditions; neither implies the other.
+
+*Proof.* Proposition 119.2 gives one direction. For the other, use the fixed profile on $\mathbb C^2$
+$$
+T=I/2,\quad C=\tfrac14|e_2\rangle\langle e_1|,\quad
+D=\operatorname{diag}(1/8,7/8),\quad
+S=D-C^\dagger T^{-1}C=\operatorname{diag}(0,7/8).
+$$
+It satisfies (116.1) with $u=e_1$, $w=T^{-1}Cu=e_2/2$, $J=I$, $\eta=1/2$ and $r=0$. For $s=|z|^2$, the matrix $K_z-I/8$ has diagonal $s/2,3/4+s/2$ and determinant $5s/16+s^2/4\ge0$. Hence $K_z\ge I/8$ for every complex $z$. For every effect with $a=\operatorname{Tr}(FT)>0$, (118.3) implies
+$$
+b=\min_z\operatorname{Tr}(FK_z)\ge\operatorname{Tr}F/8=a/4.
+$$
+Consequently no binary effect with a fixed positive bright threshold can have vanishing residual on this profile. This is a genuine supported partial-trace example: the normalized joint block and hence $B_t$ have rank three for $0<q_t<1$. For each unit retained eigenvector $v$ of $P_t$, its two-dimensional space $v\otimes E$ meets the three-dimensional support of $B_t$ nontrivially. Normalize a vector $v\otimes e_v$ in this intersection and mix the resulting pure densities with the eigenvalues of $P_t$. The result is supported in $B_t$ and has actual marginal exactly $P_t$. $\square$
+

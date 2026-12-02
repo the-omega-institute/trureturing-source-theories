@@ -1,0 +1,24 @@
+Singular Schur witnesses without a complementary bright-mass floor
+2 December 2026
+
+Keep the actual Stinespring partial trace, both retained marginals, the true loss Delta and the nearly aligned regime p_t/t² -> kappa>0, q_t/t² -> lambda>0. For each t let E_t be any finite environment and write the 2 by 2 normalized reference block as [T_t,C_t; C_t*,D_t], which is positive semidefinite with Tr T_t=Tr D_t=1 and Tr C_t=0. Use the supported-source assumptions of ../petz-schur-floor-next/proof.txt. These data allow the environment dimension and the ranks of both reference blocks to vary.
+
+Theorem. Suppose there are a unit vector u_t and an arbitrary vector w_t in E_t such that
+
+  d_t - 2 Re <w_t,C_t u_t> + <w_t,T_t w_t> -> 0,
+  d_t=<u_t,D_t u_t>,
+  J_t T_t J_t >= eta J_t,             J_t=projection onto span(u_t,w_t),
+
+with one eta>0. Then uniformly over all supported sources in the given retained fibre, Delta_t/t² -> +infinity, and the ordinary Petz squared full trace-norm recovery score satisfies limsup e_t²/Delta_t<=2. The environment projection J_t operates on neither retained marginal, and the channels below preserve both. There is no hypothesis on the bright mass Tr((I-J_t)T_t) outside these at most two coordinates.
+
+Proof. Use the channel from E_t into range(J_t) direct-sum C whose two blocks are
+
+  Psi_t(X) = (1/2) J_t X J_t direct-sum Tr((I-(1/2)J_t)X).
+
+The first block has the single Kraus operator J_t/sqrt(2) into the retained subspace. The second block is a positive functional with an orthogonal preparation. Since their effects sum to I, the map is CPTP. The first bright block has floor eta/2 and the flag has bright mass 1-(1/2)Tr(J_t T_t)>=1/2, whether or not the original complementary bright mass vanishes. On the embedded vector u_t, use w_t in the variational formula for the compressed rare Schur form. The orthogonal flag contributes zero to all three witness terms, so the resulting quadratic form is exactly r_t/2, where r_t is the original expression in the theorem. The least compressed Schur eigenvalue is between zero and r_t/2. The output has at most three coordinates and a uniformly faithful bright block. The bounded-output criterion in ../petz-schur-floor-next/proof.txt §2 gives uniform divergence of scaled loss. The original loss dominates the compressed loss by data processing, since id tensor Psi_t preserves both actual retained marginals. Theory #215 Theorem 97.1 applied to the original pair then gives the stated score bound using t/sqrt(Delta_t)->0. No comparison of recovery operators under the channel is required.
+
+An independent audit checked a three-case construction with the same hypotheses. The single attenuated compression above follows by the same thinning identity as the independently reviewed binary effect construction in ../petz-schur-measured-bright-next/proof.txt. One can replace 1/2 by any fixed fraction strictly between zero and one.
+
+A concrete sequence shows why the zero-complement case can be needed even after optimizing the witness. Take E=C², T_e=diag(1-e,e), C_e=0, D_e=diag(e,1-e), u=e_1, and w=0, with e↓0 at an arbitrary rate. The residual equals e and the bright floor on the witness line tends to one. A rank-two witness space cannot have a uniform bright floor in this model. Any rank-one witness with residual tending to zero must have its line converge to span(e_1), since D_e gives a positive floor on e_2 and C_e=0. The complementary bright mass of every such line therefore tends to zero. The attenuated compression distinguishes the near-pure bright and rare labels while creating a faithful two-dimensional bright block. A one-dimensional environment compression always has normalized T=D=1 and C=0, so its Schur complement is one. Two output coordinates are minimal for this singular-Schur strategy on the example. The direct-sum spectator in the preceding audit illustrates the other boundary. Its Schur null is confined to a vanishing bright flag and the limiting score is strictly larger than two.
+
+Limit of the statement. This covers dimensions and collapse rates beyond the faithful-bright case and gives a witness-checkable sufficient condition for loss divergence. It does not assert the existence of such a bright witness for every near-extremal CPTP pair, nor prove the global C(2)=6 inequality. Relevant source anchors are the true-loss identity and compression in ../petz-schur-floor-next/proof.txt and Theory #215, §97 at 11b07c1342971e769236d08b8ca0db9d56bd770b.

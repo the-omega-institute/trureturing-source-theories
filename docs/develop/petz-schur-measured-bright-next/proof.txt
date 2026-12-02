@@ -1,0 +1,27 @@
+A binary environment witness for the singular Schur exclusion
+2 December 2026
+
+Consider the genuine two-output ordinary Petz setting and notation of ../petz-schur-floor-next/proof.txt. The retained eigenvalues have p_t/t² -> kappa>0, q_t/t² -> lambda>0 at angle parameter t. The normalized reference block matrix [T,C; C*,D] is PSD with Tr T=Tr D=1 and Tr C=0. The indices t on T,C,D and E are suppressed. The environment is an arbitrary sequence of finite-dimensional spaces.
+
+Theorem. Suppose a sequence of environment effects 0<=F_t<=I and a fixed eta>0 satisfy
+
+  a_t=Tr(F_t T)>=eta,
+  b_t=Tr(F_t D)-|Tr(F_t C)|²/a_t -> 0.
+
+Then the true Umegaki loss obeys Delta_t/t² -> +infinity uniformly over all supported sources in their fixed retained fibres, and limsup ||A_t-R_t||_1²/Delta_t<=2 for the original ordinary Petz returns. A channel with a two-dimensional classical output suffices to force the divergent loss. The criterion has no individual eigenvalue floor on T.
+
+Proof. Put c_t=Tr(F_t C) and d_t=Tr(F_t D). Positivity gives |c_t|²<=a_t d_t. Measure the two effects F_t/2 and I-F_t/2 into an orthogonal binary register. The first and second compressed bright weights are a_t/2 and 1-a_t/2, giving a fixed floor eta/2 throughout the sequence. The first rare and off-diagonal weights are d_t/2 and c_t/2, so the first Schur entry is exactly b_t/2. The channel is completely positive and trace-preserving, and acts only on the environment. Data processing bounds the compressed true loss above by the original true loss because both actual retained marginals are identical before and after compression. The bounded-output criterion of the preceding proof therefore forces uniform divergence of the original scaled loss. Applying the ordinary Petz estimate of Theory #215, Theorem 97.1, before compression gives the claimed score. [Independent review and binary thinning calculation](audit.txt)
+
+Equivalent testing criterion. For z in C put
+
+  K_z=D-bar(z) C-z C*+|z|²T>=0.
+
+The minimum of Tr(F_t K_z) over z is b_t, attained at z=c_t/a_t. This minimizer has modulus at most eta^(-1/2). Equivalently, when the bright-mass threshold can be any fixed positive constant, there exist bounded z_t and L_t->infinity with
+
+  liminf Tr(T-L_t K_(z_t))_+ > 0.                      (A)
+
+Indeed when b_t->0 choose L_t->infinity slowly enough that L_t b_t->0; variational maximization over effects makes the trace in (A) at least a_t-L_t b_t. Conversely, a spectral projection on the positive part of T-L_t K_(z_t) has bright mass at least a fixed positive constant for large t, and rare adjusted mass at most 1/L_t because Tr T=1. Minimizing over z yields b_t->0. Thus a single explicit binary test on the normalized environment blocks witnesses exclusion even when all bright eigenvalues tend to zero. For a prescribed eta the forward implication gives liminf in (A) at least eta with |z_t|<=eta^(-1/2). The reverse implication supplies some positive bright-mass threshold.
+
+A growing example. Let the environment dimension be 2n_t with n_t->infinity. Put T=I/(2n_t) and C=0. Let F be projection onto the first n_t coordinates and put D=(eps_t/n_t)F+((1-eps_t)/n_t)(I-F) with eps_t->0 and 0<eps_t<1. Each reference is faithful and admits supported sources with the stated actual retained marginals, for example A_t=P_t tensor T. Here a_t=1/2, b_t=eps_t, and every individual bright eigenvalue tends to zero. No uniformly positive finite-dimensional subspace floor can be used on T itself. Its binary coarse-graining still proves divergence of true scaled loss for every supported source. In the special classical case this criterion can also be seen directly as aggregation of conditional Schur residuals and the bright-weighted variance of the local complex ratios: for F the indicator of a cell with T_e>0 write a=sum T_e and z_e=C_e/T_e, then b=sum(D_e-|C_e|²/T_e)+sum T_e |z_e-zbar|² where zbar=(sum C_e)/a.
+
+Scope. The binary effect criterion and the supported-vector criterion address different situations. For example take T=I/2, C=(1/4)|e_2><e_1| and D=diag(1/8,7/8), so S=D-C*T^(-1)C has null vector e_1 and passes the previous fixed-bright theorem. But for each z the only possible zero of K_z would lie both in ker S=span(e_1) and in ker(C-zT), which are disjoint since (C-zT)e_1=(1/4)e_2-(z/2)e_1. K_z is uniformly positive over every bounded z disk and a binary environment effect with positive bright mass cannot have b->0 on this fixed profile. The global compression question over every original score above 6+eta remains open.
