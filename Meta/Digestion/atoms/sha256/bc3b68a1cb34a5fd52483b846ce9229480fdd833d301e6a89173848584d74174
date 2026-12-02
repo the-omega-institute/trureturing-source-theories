@@ -1,0 +1,85 @@
+## 27. Exact four-age minimax recovery with mass-proportional calibration
+
+Use the two positive unit-capacity graphs of §25, keeping the raw port reading. Fix $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, and write $\lambda=M/8$, $a=\sqrt2\gamma$, $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$, $E=\mathbf1^\perp$, $P=I-\mathbf1\mathbf1^\top/4$. In the centered orthonormal basis
+
+$$
+\zeta=(3,-1,-1,-1)/\sqrt{12},\quad
+u=(0,1,-2,1)/\sqrt6,\quad h_0=(0,-1,0,1)/\sqrt2,
+$$
+
+the plus Laplacian is
+
+$$
+K=\begin{pmatrix}
+\lambda&-a&0\\
+-a&\lambda-\gamma/2&q\\
+0&q&\lambda+\gamma/2
+\end{pmatrix}.
+$$
+
+The full operator $L_+$ kills $\mathbf1$. The minus operator is $L_-=UL_+U^\top$, where $U=I-2uu^\top$ fixes $b,x,\mathbf1$. The perturbation norm on both graphs is at most $4\gamma+q<M/32$, so all off-diagonal entries are strictly negative and the centered eigenvalues are strictly positive. The generator $-L$ has nonnegative off-diagonal entries and zero column sums. Shifting it by a scalar multiple of the identity and applying the nonnegative exponential series proves preservation of nonnegativity and total mass. Since $Pb=(\sqrt3/2)\zeta$, the two Krylov steps have successive new coordinates proportional to $-a$ and $-aq$. Thus $Pb$ is cyclic on $E$.
+
+Put $k(t)=e^{-tL}b$ and $f(t)=Pk(t)$. In the minus graph a native temperature $p$ is represented in common plus coordinates by $z=Up$. Its constraint is $Uz\ge0$, whereas the plus graph requires $z\ge0$. Reflection preserves the raw signal, mass and target. In particular, $U$ need not preserve the nonnegative orthant. For a joint unknown-label problem the four ordered pairs of these two physical polytopes are used.
+
+Fix $0<m_0<H$, $w=H-m_0$, and $\epsilon_0,\epsilon_1,\rho>0$. The native physical parameter set in either graph is
+
+$$
+\mathcal A=\{(p,\alpha):p_i\ge0,\ m_0\le m=\mathbf1^\top p\le H,\
+0\le\alpha_0\le\epsilon_0 m,\
+0\le\alpha_1\le\epsilon_1 m,\ |\alpha_2|\le\rho m\}.
+$$
+
+At age $t\in[0,T]$ the observation is
+
+$$
+Y(t)=m/4+f(t)^\top Pp+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\qquad |e(t)|\le\delta.
+\tag{27.1}
+$$
+
+The label, physical parameter and one Borel curve $e$ are fixed before the independent private seed. A policy chooses arbitrary Borel ages from the seed and previous answers, may repeat ages and may stop within a hard cap $N$. Repeats return the same reading. Let $R_N(T,\delta)$ be the minimax expected absolute error for $x^\top p$ and $R_\infty$ the risk with the whole record. The finite-time equality below concerns (27.1).
+
+For a within-label chord $d=p^+-p^-$, write $s=\mathbf1^\top d$, $D_j=\alpha_j^+-\alpha_j^-$, and $J(d)=\max(\sum_i(d_i)_+,\sum_i(-d_i)_+)$. Set $l=(0,0,-\rho)$, $v=(\epsilon_0,\epsilon_1,\rho)$ and $M_+=H-(-s)_+$, $M_-=H-(s)_+$. The exact difference set is given by
+
+$$
+J(d)\le H,\quad |s|\le w,\qquad
+l_j M_+-v_j M_-\le D_j\le v_j M_+-l_j M_-\quad (j=0,1,2).
+\tag{27.2}
+$$
+
+Indeed, every other allowed pair of masses subtracts a common $r\ge0$ from $(M_+,M_-)$. The two endpoints of the $j$th difference interval move inward by $(v_j-l_j)r$. Conversely take $p^+=d^++(H-J(d))\mathbf1/4$ and $p^-=d^-+(H-J(d))\mathbf1/4$, where $d^+,d^-$ are the coordinatewise positive and negative parts. These temperatures have the maximal masses. The three coefficient differences can be lifted independently at those masses. When $J(d)<H$ both temperatures are strictly positive. If also $|D_2|<\rho(M_++M_-)$ then $\alpha_2^+=M_+D_2/(M_++M_-)$ and $\alpha_2^-=-M_-D_2/(M_++M_-)$ are strictly within their bounds.
+
+In each native label put $b_j=(-L)^j Pb/j!$ and $c_b=\sqrt3/2$. Define $V_j=(y_j,d_j)\in E\times\mathbb R$ for $j=0,1,2,3$ as the inverse columns of the mixed Taylor map
+
+$$
+C(y,D_2)=(b_0^\top y,b_1^\top y,b_2^\top y+D_2,b_3^\top y).
+$$
+
+In the displayed plus coordinates its determinant is $-c_b^3\lambda a^2q/2$. The pivots in $b_0,b_1,b_3$ on $\zeta,u,h_0$ are $c_b,c_ba,c_b\lambda aq/2$. The column $V_2=(0,1)$ is purely quadratic calibration. Reflected inverse columns use $Uy_j$ and the same $d_j$. Define $\beta_j=x^\top y_j$, $Q=\lambda^2-\lambda\gamma/2-a^2>0$, and $K_1=\lambda^2+a^2+(\lambda-\gamma/2)(2\lambda-\gamma/2)+q^2$. Direct multiplication gives the $\zeta,u,h_0$ coordinates of $K^3\zeta$ as $(\lambda^3+a^2(3\lambda-\gamma/2),-aK_1,-3\lambda aq)$. Since $x^\top u=0$ and $x^\top h_0=1/\sqrt7$, one has
+
+$$
+\begin{aligned}
+\beta_3&=2/(\sqrt7 c_b\lambda aq)>0,&\beta_2&=0,\\
+\beta_1&=-\beta_3K_1/6<0,&
+\beta_0&=x^\top\zeta/c_b-\beta_3[(2\lambda-\gamma/2)Q+\lambda q^2]/6<0.
+\end{aligned}
+\tag{27.3}
+$$
+
+In particular $x=\beta_0 b_0+\beta_1 b_1+\beta_3 b_3$ in either label. Put $A_0=w/4+H\epsilon_0$, $A_1=H\epsilon_1$ and
+
+$$
+(y(c),d_2(c))=-A_0V_0-A_1V_1+64cV_3.
+$$
+
+Assume there is $\bar c>0$ such that, in both native labels, for every $0\le c\le\bar c$,
+
+$$
+J(y(c)+(w/4)\mathbf1)<H,\qquad |d_2(c)|<\rho(H+m_0).
+\tag{27.4}
+$$
+
+This sector is nonempty. With fixed graph, $H$ and $\rho$, let $L_*=1+\max(\|y_j\|_1+|d_j|/\rho)$ over $j=0,1,3$ and both labels. Choose $0<w<H/(1024L_*)$, $0<\epsilon_0,\epsilon_1<1/(1024L_*)$, and $0<\bar c<H/(1024L_*)$. Then $(A_0+A_1+64\bar c)L_*+w<H/8$, implying both strict bounds.
+
+The reserve has an exact limiting-chord characterization. Let $(y_b,d_b)=-A_0V_0-A_1V_1$ and suppose the two strict bounds hold at $c=0$. In each native label take the rows $(A,B,K)$ to be $(\sum_{i\in S}(y_b+w\mathbf1/4)_i,64\sum_{i\in S}(y_3)_i,H)$ over all subsets $S$ of the vertices, and $(\pm d_b,\pm64d_3,\rho(H+m_0))$. Since $s=w>0$, $J$ is the largest subset sum. The strict positive reserve edge is the minimum of $(K-A)/B$ over rows with $B>0$ and both labels. At least one such row exists because $y_3$ is centered and nonzero. Condition (27.4) is exactly $0<\bar c<c_{\rm edge}$ under the strict baseline assumption. This edge concerns the limiting chord. The theorem uses compact positive ratio intervals inside that reserve, with the boundary, vanishing ratios and other active faces left unclassified.
+

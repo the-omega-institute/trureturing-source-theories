@@ -1,0 +1,20 @@
+**Proposition 27.2 (Leading three-query value and fresh-noise comparison).** For the same physical boxes let $D_*$ be half the maximum target gap over pairs whose noiseless contrast has zero Taylor coefficients of orders zero through two. In a known label this is the compact LP (27.2) with equations
+
+$$
+b_0^\top Pd+s/4+D_0=0,\qquad
+b_1^\top Pd+D_1=0,\qquad b_2^\top Pd+D_2=0.
+$$
+
+For unknown labels maximize over the four ordered pairs of native polytopes in common plus coordinates, with their separate physical positivity constraints. As $T\downarrow0$ with $c_T$ bounded,
+
+$$
+D_*-O(\sqrt T)\le R_3(T,\delta)\le D_*+O(T).
+\tag{27.11}
+$$
+
+The lower bounds of Theorem 27.1 and (27.11) continue to hold under fresh independent per-query Gaussian errors of standard deviation $\sigma$. In the sector (27.4), repeating certificate age $t_i$ a total of $n_i\ge1$ times and integrating the sample means gives risk at most (27.5) plus $\sqrt{2/\pi}\,\sigma(\sum_i\nu_i^2/n_i)^{1/2}$ with budget $\sum_i n_i$. In particular for $\sigma=o(T^3)$ four queries retain the asymptotic value in (27.5) and the three-query strict gap persists.
+
+**Proof.** Compactness supplies a maximizing physical pair. Mix both endpoints by fraction $\sqrt T$ toward the same strictly interior uniform-temperature parameter at midpoint mass, midpoint offset and slope and zero quadratic coefficient. In common coordinates the interior point is fixed by the reflection. This preserves the three Taylor equations, leaves a contrast $O(T^3)$ in normalized $C^2$, and permits perturbations with radius proportional to $\sqrt T$ at both endpoints. The prior comparison in the theorem then loses at most $O(\sqrt T)$ including the shrinkage of the target gap.
+
+For the upper bound use $(0,T/2,T)$ and choose the midpoint of the compatible target extrema. Compactness and closed constraints give Borel extrema on the closed feasible-reading set. Define the estimate arbitrarily outside. Any compatible pair has noiseless differences at those nodes of magnitude at most $2\delta=O(T^3)$. Quadratic interpolation after subtracting the uniform cubic Taylor tail bounds the three unscaled jet defects by $O(T^3),O(T^2),O(T)$. Mix the two endpoints by fraction $CT$ toward the common interior parameter and correct the defects at one endpoint with $V_0,V_1,V_2$. The repair has norm $O(T)$ with constant independent of the chosen $C$ for $CT\le1$. A sufficiently large fixed $C$ ensures feasibility in each native graph, and the target gap changes by $O(T)$. This proves (27.11). A bounded-error controller can simulate fresh per-query Gaussian errors using independent seed randomness. The lower bounds therefore also hold in the noisy model. Averaging independent noises at each certificate age gives the stated Gaussian contribution to expected absolute loss, and the weight asymptotic in the theorem proves the leading comparison.
+
