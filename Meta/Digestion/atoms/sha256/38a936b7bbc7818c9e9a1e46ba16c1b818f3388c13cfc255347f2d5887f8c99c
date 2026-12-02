@@ -1,0 +1,19 @@
+**theorem 24.2 (Sublinear count diameter, including residual coherence).** In each true long-block endpoint sector, partition the transition counts into parameter-independent cells. Pinch by the physical projectors onto these cells, including their path degeneracies, and then allow every collective complex final effect. Suppose
+
+$$
+ d_T=\max_{z,c}\max_{m,m'\in c}\|m-m'\|_1=o(T).
+$$
+
+Then the resulting full-composite minimax risk satisfies $\lim_T(-\log R_{T,\rm pinch}^\star)/T=A_\theta^\star$. Each fixed cross pair has pinched exponent $A_\theta(M,N)$.
+
+Proof. For a fixed pair the squared-amplitude ratio within a cell is $R_m=\prod_e(M_e/N_e)^{m_e}$, with $|\log R_m-\log R_{m'}|\le L_0d_T$. Multiplicities and stationary factors cancel in this ratio. Dividing $R_m$ by its mean under the normalized $N$ cell law puts the ratio of normalized coordinate probabilities in $[e^{-L_0d_T},e^{L_0d_T}]$. Positivity of the amplitudes gives squared normalized overlap $\gamma_c\ge e^{-L_0d_T}$. Only this overlap calculation normalizes a cell. The actual joint masses $A_{xzc},B_{xzc}$, including the singleton word and both endpoint weights, remain in (22.3). Consequently, even after optimizing all remaining coherence,
+
+$$
+ e_{\rm pair,pinch}(T)\ge\frac14e^{-L_0d_T}\sum_{x,z,c}\min(A_{xzc},B_{xzc})
+ =\frac12e^{-L_0d_T}e_{\rm pair,cell\ record}(T)
+ \ge\frac12e^{-L_0d_T}e_{\rm edge,pair}(T).
+ \tag{24.4}
+$$
+
+The last step is classical data processing. A fixed pair minimizing $A_\theta$ gives the composite converse by (24.2). Conversely fine edge labels can be read after pinching without changing their probabilities, so (24.3) attains the exponent. Cells joining endpoints can be intersected with the endpoints without changing any input state, since (22.1) already has no inter-endpoint coherence. For exact count sectors $d_T=0$; the normalized vectors $|z,m\rangle$ are parameter-independent, and the pinched experiment is exactly equivalent at finite $T$ to the classical count record. There are at most $9\binom{\ell+8}{8}$ projectors. Boxes of side $w_T=o(T)$ have $d_T\le9w_T$ and obey the same result. $\square$
+

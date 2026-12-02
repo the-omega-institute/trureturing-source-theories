@@ -1,0 +1,77 @@
+INDEPENDENT AUDIT VERDICT — 3 December 2026
+
+Target: ../next-mps-hybrid-composite-risk-20261203/proof.txt
+Initial target SHA256:
+ d333fdb8b61274b43b7b793f31bf5eacf0c6694069477631da45ad1290ff24d7
+Frozen later snapshot audited-input.txt SHA256:
+ 59982a6ebf961cfa7300e20bcce159108c06ae345869582c7fab13c158fca039
+Main source pin: 9fa67256b1c255c58d0297ff05490ea22b119070
+
+PASS, in the precise ordinary-proof scope below. Full re-derivation is
+saved in proof.txt. No substantive mathematical falsifier was found.
+
+The live input changed externally during the audit. The initial version
+uses determinant mixtures, as requested by the user; the frozen later
+version uses maximal-volume-simplex mixtures. BOTH constructions are
+proved in this audit. The verdict is version-specific, not a claim about
+subsequent live edits.
+
+1. Exact coherent statistical compression is valid for the actual
+singleton-plus-one-long-block supply. Each endpoint's joint physical
+vector span has dimension <=2048(ell+1). The common support dimension is
+<=9 binom(n+8,8) min{binom(ell+8,8),2048(ell+1)}. Every mixture on either
+complete physical class admits exact positive quadrature with at most
+1024(2T+1)+4 actual frame atoms. Compression preserves count coherences.
+
+2. The determinant-maximizing class mixtures are well-defined and satisfy
+R_M<=d_i A_i. Their common real binary square-root POVM has
+K_T/2<=R_T^*<=R_T(D)<=4D_T K_T. The finite-matrix proof covers singular
+Gram matrices by supported inverses and a positive interpolation. This
+gives polynomial multiplicative risk and matching liminf/limsup rates,
+without evaluating K_T or claiming efficient determinant optimization.
+The later simplex variant is also correct: class density matrices have
+linear-span dimension <=1024(2T+1), so a maximal-volume affine simplex
+has p_i<=1024(2T+1) vertices and its barycenter obeys R_M<=p_i A_i.
+For its OWN mixture spectral quantity K_T^s the factor improves to
+K_T^s/2<=R_T^*<=R_T(D^s)<=4Q_T K_T^s, Q_T=1024(2T+1)+4.
+These yield risk ratios <=8D_T and <=8Q_T respectively.
+
+3. For arbitrary parameter-independent count cells of maximum l1
+DIAMETER d_T=o(T), the exact full-composite pinched exponent is A_theta^*.
+Every residual within-cell coherence and arbitrary final collective POVM
+are covered by the rank-two cell lower bound. All singleton, path-count,
+cell, and BOTH long-block endpoint weights are retained. Each fixed
+pair's pinched exponent is A_theta(M,N), whereas its unpinched exponent
+is (1-theta)E(M,N)+theta C(p_M,p_N).
+
+The all-pair bound uses exactly kappa=3900625/6219852<2/3 and
+E_*(h)>=(18/79)r^2h^2. It yields
+A_theta^*<=B_theta-(1-theta)(1-kappa)E_*(h)
+         <B_theta-(1-theta)E_*(h)/3,
+so the strict gap exceeds (1-theta)(6/79)r^2h^2 for every 0<h<=1,
+0<theta<1. For the explicit same-frame h=1,theta=1/2 physical pair,
+the exponent loss exceeds 1/148125. The exact witness includes unequal
+endpoint masses in a physical three-dimensional ell=2 sector.
+
+Essential scope: a bound on the NUMBER of cells alone is insufficient;
+one cell is the identity channel. The valid hypothesis is small count
+diameter. No extension to h>1 is certified.
+
+NOT CERTIFIED: equality or strict inequality between the UNPINCHED
+full-composite exponent and B_theta; existence of an unpinched limiting
+exponent; or K_T=exp[-TB_theta+o(T)]. Only the sandwich
+A_theta^*<=liminf(-log R_T^*/T)<=limsup(-log R_T^*/T)<=B_theta
+and the exact spectral comparison are established.
+
+Validation: exact standard-library replay.py passed with Python 3.12,
+checking rational constants and the actual Q(sqrt(3)) pair, all nine
+endpoint masses by direct paths and count grouping at ell=1,...,5,
+power formulas, and a nonzero coherence witness. The all-T theorems are
+proved analytically in proof.txt. No builds or Lean certification.
+
+All main-source content reads used the exact pin with GIT_NO_LAZY_FETCH=1
+GIT_OPTIONAL_LOCKS=0. No other workers, remote actions, worktrees, or
+shared-checkout modifications. Only this assigned directory was written.
+No disposable trees, downloads, or temporary artifacts were created;
+proof.txt, verdict.txt, replay.py, and audited-input.txt (the frozen input
+evidence) are retained deliverables. There are no cleanup obligations.

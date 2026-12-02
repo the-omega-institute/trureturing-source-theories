@@ -1,0 +1,40 @@
+The arbitrary-legal-supply rate E_pair(h) cannot be restored by the remaining
+contiguous block at fixed total sample size. For every fixed h in (0,1]
+and every fixed singleton density theta in (0,1), the true physical supply
+(1^floor(theta T),T-floor(theta T)) forces every collective POVM to have
+minimax exponent at most
+
+    (1-theta)E_pair(h)+theta C_E
+       <= [1-(1-kappa)theta] E_pair(h) < E_pair(h),
+    kappa=9706003200/15478848017 <0.628.
+
+The refined supply's own hardest-pair cost is explicitly
+min_{M,N}[(1-theta)E(M,N)+theta C(p_M,p_N)], strictly below E.
+The same actual Haar mixtures obey the stated risk obstruction. The quantitative
+exponent loss is at least theta*(1/75)^2*h^2/12, strengthening the original
+small-density construction's actual-risk bound.
+
+A sharp full-family result is available when the coherent block has
+length ell_T=o(T), including ell_T=ceil(sqrt T) or ell_T=2: the minimax
+exponent is exactly the composite singleton Chernoff information C_*(h),
+with r^2h^2/(8b)<=C_*<=kappa E_pair. The attaining binary POVM reads the
+singleton edge labels and chooses the frame class of maximum likelihood.
+Both full O(2) classes, physical injectivity and the original uniform
+41/81 parent-gap certificate remain. With ell_T=2, the exact gap is 1.
+
+The original floor counterexample has the explicit strict window
+s/L<=theta<s/(J-E), with the lower endpoint enforced by bounded rounding.
+A higher-density sufficient floor-restoration condition is
+theta[log(9/b)-E]>=s; it does not restore actual testing rate E.
+Extra coherent samples compensate the original ET fixed-pair cost exactly
+at Delta/n=1-C_E/E. This is necessary for the full composite problem;
+full-composite sufficiency at intermediate density remains unresolved.
+
+Complete proof: proof.txt. Self-audit and exact source versions: audit.txt.
+Reproduction: python3 check.py. Exact constants and 96 finite physical
+checks passed. No Lean compilation, workers, Pro, external messages,
+repository edits, branch changes by this task, or new worktree. A final
+check found the shared checkout had moved outside this task; all cited
+library declarations were rechecked read-only at the exact supplied SHA. All retained files are
+persistent proof/source/reproducibility evidence; no disposable temporary
+artifacts remain.

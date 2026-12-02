@@ -1,0 +1,32 @@
+**proposition 22.1 (The coherent fixed-pair benchmark, with actual masses).** Put
+
+$$
+\begin{aligned}
+ G_{ij}&=\sqrt{M_{ij}N_{ij}},& E(M,N)&=-2\log\rho(G),\\
+ Z_t(p,q)&=\sum_e p_e^tq_e^{1-t},& C(p,q)&=-\log\min_{0\le t\le1}Z_t(p,q),\\
+ F_\theta(M,N)&=(1-\theta)E(M,N)+\theta C(p_M,p_N),&
+ B_\theta&=\min_{M\in\mathcal M_0,N\in\mathcal M_h}F_\theta(M,N).
+\end{aligned}
+$$
+
+Every fixed cross pair has unrestricted exponent $F_\theta(M,N)$, uniformly up to polynomial prefactors over both classes; consequently $\limsup_T(-\log R_T^\star)/T\le B_\theta$.
+
+Proof. For $X=G$, or $X_{ij}=M_{ij}^tN_{ij}^{1-t}$ at any $t\in[0,1]$, positivity and Hölder give $a\le\rho(X)\le1$. A positive left Perron vector has coordinate ratios in $[a/b,b/a]$. Conjugating $X/\rho(X)$ by that vector gives a column-stochastic matrix with entries in $[(a/b)^2/3,(b/a)^2/3]$. Powers retain this entry band by convex combinations. Undoing the conjugation gives, uniformly in the pair and tilt,
+
+$$
+ \frac{g_-}{3}\rho(X)^\ell\le(X^\ell)_{ij}\le
+ \frac{g_+}{3}\rho(X)^\ell,\qquad g_-=(a/b)^3,\quad g_+=(b/a)^3.
+ \tag{22.2}
+$$
+
+The exact unnormalized overlap is $\langle v_{M,z},v_{N,z}\rangle=(G^\ell)_{ij}/3$. For a singleton word $x$ of probabilities $P_x,Q_x$, retain $A=P_xw_{M,z}$ and $B=Q_xw_{N,z}$ and set $\gamma=|\langle v_{M,z},v_{N,z}\rangle|^2/(w_{M,z}w_{N,z})$. The exact equal-prior error in this sector is
+
+$$
+ f(A,B,\gamma)=\frac{A+B-\sqrt{(A+B)^2-4AB\gamma}}4
+ =\frac{AB\gamma}{A+B+\sqrt{(A+B)^2-4AB\gamma}},\qquad
+ \frac{\gamma\min(A,B)}4\le f\le\frac{\gamma\min(A,B)}2.
+ \tag{22.3}
+$$
+
+Here $\gamma$ is between uniform positive constants times $e^{-\ell E(M,N)}$. Summing over singleton words and all nine endpoints compares the pair error, by two uniform constants, to $e^{-\ell E}e_{\rm cl}(n;p_M,p_N)$, where $e_{\rm cl}=\frac12\sum_x\min(P_x,Q_x)$. Uniformly on $p_e,q_e\in[a/9,b/9]$, the usual tilted-type argument gives $c(n+1)^{-9}e^{-nC}\le e_{\rm cl}\le\frac12e^{-nC}$: the Chernoff-tilted law has both divergences equal to $C$, rounding its counts changes $nD$ by a bounded amount, and a type has at least $(n+1)^{-9}e^{nH}$ words. The tilt probabilities have a uniform positive lower bound, so rounding and small $n$ are covered by one $c>0$. The positive spectral projector of $P_x|v_{M,z}\rangle\langle v_{M,z}|-Q_x|v_{N,z}\rangle\langle v_{N,z}|$ attains (22.3). It is a pair-dependent test. Compactness supplies a minimizing pair for $B_\theta$, whose Bayes error lower-bounds $R_T^\star$. $\square$
+

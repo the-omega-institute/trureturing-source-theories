@@ -1,0 +1,156 @@
+SELF-AUDIT OF proof.txt — 3 December 2026
+Independent Codex CLI theory work. This is a bounded mathematical self-audit,
+not a separate-agent review, Lean build, kernel receipt, or novelty certification.
+
+VERDICT
+The actual positive-density counterfamily and the sharp singleton-dominant
+full-family minimax theorem are proved in proof.txt. The fixed-density
+0<theta<1 full composite optimum is not claimed sharp. The fixed-pair
+hybrid exponent is sharp and comes with a specified physical Helstrom
+POVM; the singleton-dominant composite exponent is sharp and comes with
+a frame-independent maximum-likelihood edge-label POVM.
+
+SCOPE / QUANTIFIER CHECK
+- All fixed h in (0,1], not only a small-h expansion or h=1.
+- Both complete O(2) orientation classes remain in the full-family risks.
+- Exactly one unknown frame per hypothesis is shared across every true block.
+- All supplies are deterministic positive-integer true stationary preparations.
+- Every sufficiently large integer T is covered; n=floor(theta T), ell=T-n.
+- Arbitrary collective complex effects and randomized decisions are included.
+- The long block is never dephased in the adversarial lower bound.
+- Positive singleton density invalidates a claim quantified over ALL legal
+  supplies. No counterexample is asserted for every possible segmentation.
+- A k_T=o(T) arbitrary-block coherent remainder is covered by the fixed-pair
+  product comparison; no positive density of additional short coherent
+  blocks is silently folded into that result.
+- Minimax and equal-prior Bayes conventions are explicitly distinguished.
+- Haar lower bounds use concavity of optimal error plus physical arc
+  integration, not point priors substituted into the Haar state.
+- The parent-gap certificate is the original 41/81 uniform lower bound.
+  For the sharp ell=2 family the positive gap is exactly 1 at every T.
+
+PROOF CHECKS
+1. Scalar Chernoff bound is uniform in tilt. The proof does not equate
+   Chernoff information with its 1/2-tilt value. Taylor control of -log,
+   followed by A-G <= A log(A/G), gives the conservative but sufficient
+   constant b d^2/(8a^2). Exact rational combination with Perron deficit
+   gives kappa=9706003200/15478848017=0.6270494541544797.
+2. E-attaining pair selection is justified by compactness. Comparing its
+   Perron deficit with a common-frame trial gives d_E^2<=b^2 r^2h^2/a^3.
+   This is a statement about the E-attaining pair, not every cross pair.
+3. The exact sector Helstrom contribution includes the 1/2 hypothesis
+   weights: (A+B-sqrt((A+B)^2-4AB gamma))/4. Its rationalized form has
+   denominator A+B+sqrt(...), with NO missing factor of 2.
+4. p_z=(M^ell)_z/3, w_z=(G^ell)_z/3, and gamma=w_z^2/(p_z q_z)
+   preserve every stationary/endpoint mass. The fixed-pair estimate is
+   two-sided up to constants, with no exponential-size union bound.
+5. The type lower bound has an explicit band-uniform c_0 and polynomial
+   prefactor. At the Chernoff-optimal tilted type, both relative entropies
+   equal C. Balanced rounding changes nD by a bounded amount, uniformly
+   over the probability band. This also makes the Haar arc argument valid.
+6. The own-supply hardest-fixed-pair cost B_theta is identified by uniform
+   two-sided fixed-pair bounds; equivalently Z_1 is the singleton Chernoff
+   coefficient and the long-block Z_ell has only a constant prefactor.
+   This establishes E_S=B_theta+o(1), not equality of composite and
+   fixed-pair risks at intermediate density.
+7. The type maximum-likelihood test has worst-case error at most
+   (n+1)^9 exp(-n C_*). The identity
+   C_*=min_eta max{d_0(eta),d_h(eta)} follows by independent compact
+   minimizations and the elementary two-law Chernoff variational identity.
+   It does not require a finite frame net or a pair-dependent measurement.
+8. For ell=o(T), even the full quantum experiment cannot beat the C_*
+   exponent: an attaining singleton pair bounds its benefit from the
+   entire long block by exp(O(ell)). Thus ignoring that block is an
+   asymptotically sharp, not merely plausible, composite strategy.
+9. The original floor type uses the SAME Haar sector operators. All
+   selected eigenvalue sums are <=q only after bounding their actual
+   unnormalized sector traces. The strict failure interval is
+   theta(J-E)<s<theta L (the right endpoint via bounded count rounding).
+10. The high-density sufficient floor restoration theta(log(9/b)-E)>=s
+   comes from the exact trace product and does not imply actual-risk
+   restoration. The proof explicitly keeps that distinction.
+11. Additional-coherent-edge compensation Delta/n=1-C_E/E is an EXACT
+    fixed-pair exponential-cost cross-over and a NECESSARY full-composite
+    condition. No full-composite sufficiency is inferred from an oracle
+    POVM, and equality is not misreported as a finite-T probability bound.
+
+ORIGINAL SOURCES CHECKED
+The following exact public source-repository commits were retrieved by
+read-only authenticated gh API requests; no comments/issues/messages sent.
+Path in every case:
+ docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+
+4118a25bbbb5fc5dd3752db27426c4dd1e3a645e
+ https://github.com/the-omega-institute/trureturing-source-theories/blob/4118a25bbbb5fc5dd3752db27426c4dd1e3a645e/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+ Retained source-original-4118a25.txt SHA256:
+ 0e42ad9260afa8779236df9cfa66e5ee667ec10bc9ffbf84f689ddc0509a9857
+ Sections 1-2: physical tensor, stationary start, true independent blocks,
+ both orientations, entry band, length-one injectivity and parent gap.
+
+b53351533dd1aed9e6c0736bab062b83d4cc35f5
+ https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+ Retained source-floor-b533515.txt SHA256:
+ 66b516607a6860f808f5bef890a2791348eccf221eb330815df6cf2c7f32a4ff
+ Sections 13-14: exact E_pair convention, physical endpoint overlaps,
+ supply fixed-pair cost, common scalar floor and actual-risk comparison.
+
+ e3e281492bfe4cafbfc2250c8b6498eac09accd0
+ https://github.com/the-omega-institute/trureturing-source-theories/blob/e3e281492bfe4cafbfc2250c8b6498eac09accd0/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+ Retained source-band-e3e2814.txt SHA256:
+ 81a676412d9823034eaa435d9d126b90e15ee22dc0968a2884608c9e6b662bf3
+ Sections 19-20: the sparse-supply intermediate-band result and its
+ stated resource/boundary overhead; no extrapolation to B=Theta(T).
+
+The prior proof.txt and audit.txt in mps-small-tilt-lower-band-next were
+read as inputs. Their positive-density floor counterexample is preserved;
+the present argument strengthens the actual-risk obstruction and proves
+an attainable sharp composite subfamily. It does not retroactively turn
+the prior floor lower bound into an exact minimax exponent.
+
+LIBRARY / INSTRUCTION BOUNDARY
+Shared repo HEAD initially was f6f0beb1b0de8950b47af44c9a172afcff280a07.
+A final read-only check observed b440f75fa7c52a777390391df68c0695a3ebfbad;
+this task issued no checkout/switch/pull/reset/write command in the repo.
+The named mathematical declarations were therefore re-read by git show
+f6f0beb1b0de8950b47af44c9a172afcff280a07:<exact path>, using
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. Both commands succeeded.
+Their exact pinned source bytes are retained in pinned-MarkovAdditiveGlobal.txt
+and pinned-ConditionalBornFisher.txt. The mutable checkout was not moved.
+perronVector_spec/globalDoob_stochastic and the legal-word normalizer /
+endpoint_power_formula were opened and their carriers/conventions checked.
+They do not themselves prove this actual three-state composite conclusion.
+A broad initial text search was noisy/truncated and was not used to claim
+coverage; bounded targeted source reads and searches supplied the stated
+reuse decisions. No exhaustive library-negative or fresh formal claim is
+made. The repository default formal-thinking-and-answer skill was read
+for scope/evidence discipline; the explicit user instruction to do theory
+only and no compilation/workers/repository writes governs this task.
+
+REPRODUCIBLE CHECK
+Command: python3 check.py > check-output.txt
+Exit: 0.
+Exact rational certificate: PASS.
+96 small physical fixed-pair cases: PASS, covering both orientations,
+h=0.2,0.7,1, n=0,1,3,6 and ell=1,2,7,20. These diagnostics check the
+finite-error formulas and stated uniform constants. They do not numerically
+certify the optimizing O(2) pair, and the proof does not need them to.
+
+UNRESOLVED / NO OVERCLAIM
+- Exact full-family minimax exponent for each fixed 0<theta<1.
+- A necessary-and-sufficient full spectral-floor profile for every s,density.
+- Full-composite sufficiency of the oracle extra-edge compensation threshold.
+- The contiguous or general B=o(T) residual floor band.
+- Formal Lean/kernel verification or a global novelty claim.
+None of these is needed for the strict actual counterfamily.
+
+FILES AND CLEANUP
+All created research files are in the assigned persistent work directory:
+ proof.txt, audit.txt, summary.txt, check.py, check-output.txt,
+ source-original-4118a25.txt, source-floor-b533515.txt, source-band-e3e2814.txt,
+ pinned-MarkovAdditiveGlobal.txt, pinned-ConditionalBornFisher.txt.
+Source snapshots are version evidence; check output is reproducibility
+ evidence. No .md file, worktree, Lean/cache/build output, download staging,
+worker, Pro call or external message was created. Existing harness logs
+were not edited or deleted. No disposable temporary artifacts remain.
+No repository state change was made by this task; the independently moving
+checkout and exact-pin re-verification are disclosed above.

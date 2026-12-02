@@ -1,0 +1,623 @@
+INDEPENDENT AUDIT: TRUE STATIONARY RESTARTS AND ACTUAL COMPOSITE RISK
+3 December 2026. Ordinary mathematical proof; no Lean/kernel compilation.
+
+VERDICT
+
+R1--R3 in ../next-mps-gap-matched-povm-20261203/proof.txt survive for
+the two FULL original O(2) classes, every fixed 0<h<=1, and the original
+internal parent Hamiltonians. The quantum conditional lower bound keeps
+all physical sector masses and all long-block coherence. The stated
+type test attains the composite exponent only in the singleton-dominant
+regime. A strictly positive fixed singleton density gives a rigorous
+obstruction at every density, without identifying the exact composite
+exponent at intermediate densities.
+
+New refinements proved here:
+  (i) C_E/E <= kappa_new = 122860800/214984607 < 0.572,
+      improving the audited constant 0.627050; in particular
+      E-C_E > r^2 h^2/11.
+ (ii) A completely finite frame-grid version of the attaining POVM has
+      uniform error <= (n+1)^8 exp[-n C_*+1/(36n)]. The grid has at most
+      2 ceil(2 pi n^2) frame points per class, including both orientations.
+(iii) The exact singleton-dominant composite exponent remains C_* if
+      the sublinear coherent remainder is split into ANY legal blocks.
+
+There is a minor constant-notation clarification: the arc derivation
+warrants a reduced Haar constant, rather than directly inheriting the
+explicit minimax constant from Section 4 of the audited proof. Explicit
+separate constants are supplied below. This is not a counterexample to
+reusing that constant by another argument, and affects no exponent.
+
+1. INPUT, VERSION, AND LIBRARY BOUNDARY
+
+Matching goal: goal.json.original_problem_decisive_tests_and_transfers_
+20261126.directions, priority 7 (quantum error correction, tensor networks,
+topological phases). The original task preserves true injectivity, both
+continuous O(2) classes, arbitrary legal segmentations, fixed positive
+contrast and a common parent-gap certificate. Its spectral target is
+F_S(exp(-sT)) <= exp[-T(E_pair(h)+s)+o(T)], 0<s<E_pair(h), together with
+actual physical detection. The research question about B=o(T) is distinct
+from a statement uniform over all legal supplies.
+
+Read-only inputs:
+  ../next-mps-gap-matched-povm-20261203/proof.txt and audit.txt;
+  ../mps-small-tilt-lower-band-next/proof.txt;
+  original source file docs/develop/theory/
+  STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md in
+  /Users/macstudio/omega/trureturing-source-theories.
+
+Audited proof.txt SHA256:
+  be7a4d3b95f0c9f91d23283bb3cbde139d8a1acc8083e25d7d3c6150d1c8ba1f
+
+I independently read the source at the following exact Git commits with
+git show and compared its bytes to the audited proof's saved snapshots:
+  4118a25bbbb5fc5dd3752db27426c4dd1e3a645e, Sections 1--2:
+    SHA256 0e42ad9260afa8779236df9cfa66e5ee667ec10bc9ffbf84f689ddc0509a9857
+  b53351533dd1aed9e6c0736bab062b83d4cc35f5, Sections 13--14:
+    SHA256 66b516607a6860f808f5bef890a2791348eccf221eb330815df6cf2c7f32a4ff
+  e3e281492bfe4cafbfc2250c8b6498eac09accd0, Sections 19--20:
+    SHA256 81a676412d9823034eaa435d9d126b90e15ee22dc0968a2884608c9e6b662bf3
+All three comparisons were exact. No source download or message was needed.
+
+The shared trureturing checkout was already at
+1ae6f31fa724cf2bee6132b42608131f68f8546b when inspected, rather than the
+requested f6f0beb1b0de8950b47af44c9a172afcff280a07. I did not switch it.
+All library reads/searches used the requested revision explicitly, with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 for the pinned inspection.
+Checked declarations at that pin:
+  D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean:
+    Stationary.perronVector_spec (line 47),
+    Stationary.globalDoob_stochastic (line 86).
+  D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean:
+    normalizer_eq_power (line 53), endpoint_power_formula (line 75).
+The first module proves positive Perron normalization and row-stochastic
+Doob normalization. The second proves a Boolean legal-word normalizer
+and a two-state endpoint formula. Neither supplies the present three-state
+quantum composite theorem. A bounded pinned search of the graph/quantum
+surfaces found no matching stationary-edge/hybrid-Helstrom theorem. This
+is a bounded library check, not an exhaustive absence claim. The finite
+matrix, statistical and physical arguments needed here are proved below.
+
+2. EXACT FULL CLASSES AND THE PHYSICAL EXPERIMENT
+
+Throughout, transitions are COLUMN stochastic. Set
+  P=11^t/3, Q=I-P, r=1/75, a=24/25, b=79/75,
+  M(W,delta)=P+rQ+r(u v^t+delta v u^t),
+where W=(u,v) runs over all ordered orthonormal frames of 1-perp and
+delta is 0 or h. Let M_0,M_h be the two matrix classes, and p_M=M/3 the
+nine-label singleton law. Every frame is allowed independently under
+the two hypotheses; a single chosen frame is shared across all true
+blocks under each hypothesis.
+
+Both row and column sums of M are 1. On 1-perp the shift u v^t+delta v u^t
+has operator norm 1. Its physical entries have absolute value <=2/3.
+Since Q_ij is -1/3 or 2/3,
+  a/3 <= M_ij <= b/3,       a/9 <= p_M(i,j) <= b/9.       (2.1)
+The nine physical tensors sqrt(M_ij)|i><j| span all matrix units, hence
+injectivity holds already at length one.
+
+After subtracting P+rQ the symmetric and skew parts have Frobenius norms
+  r(1+delta)/sqrt(2),       r(1-delta)/sqrt(2).
+The parts are orthogonal. Their separate reverse triangle inequalities
+give, for EVERY M in M_0 and N in M_h, including opposite orientations,
+  d^2 := ||M-N||_F^2 >= r^2 h^2.                         (2.2)
+The sets are compact and disjoint, also at h=1, when the alternative skew
+part is zero. A same-frame trial pair has distance exactly rh.
+
+For a true stationary block of ell edges its trace-one density is
+  rho_M^(ell) = direct_sum_z |v_M,z><v_M,z|,
+  v_M,z(path) = 3^(-1/2) product_{edges} sqrt(M_edge),
+  p_z := ||v_M,z||^2 = (M^ell)_z/3.                     (2.3)
+Here z=(destination,source); illegal paths vanish. This is precisely the
+source model, with a new uniform stationary start per true block.
+Independent preparation conditional on the shared frame means tensoring
+these block states. In particular a singleton is diagonal with law p_M.
+
+A binary null effect D has errors alpha_M=Tr rho_M(I-D), beta_N=Tr rho_N D.
+Let R*_S be the infimum over effects of max(sup_M alpha_M,sup_N beta_N).
+Every randomized decision on any collective complex POVM gives an effect
+of this kind. For any fixed cross pair, its optimal equal-prior error
+e*_{M,N;S} is a lower bound for R*_S.
+
+3. UNIFORM TRANSFER ESTIMATES AND ALL THE CONSTANTS IN R2
+
+For a cross pair put
+  G_ij=sqrt(M_ij N_ij), rho=rho(G), E(M,N)=-2 log rho,
+  Z_t(p,q)=sum_e p_e^t q_e^(1-t),
+  C(p,q)=-log min_{0<=t<=1} Z_t(p,q),
+  E=min_{M,N} E(M,N), C_*=min_{M,N} C(p_M,p_N).          (3.1)
+Compactness and positivity attain both minima. Cauchy--Schwarz on rows
+and columns gives substochasticity of G, and a<=rho<=1.
+
+Any column-stochastic R with entries in [c/3,d/3] has powers in the same
+band: (R^(ell+1))_ij is a convex combination of entries in row i of R.
+Consequently p_z,q_z in (2.3) belong to [a/9,b/9].
+For a positive left Perron vector u of G, u_i/u_j belongs to [a/b,b/a]
+by comparing the weighted column sums in u^t G=rho u^t. Then
+  S_ij=u_i G_ij/(rho u_j)
+is column stochastic and its entries are in [(a/b)^2/3,(b/a)^2/3].
+Taking its powers and undoing the similarity gives, for every ell>=1,
+  (a/b)^3/3 <= (G^ell)_ij/rho^ell <= (b/a)^3/3.         (3.2)
+Summing the actual path amplitudes, with their stationary factors, gives
+  w_z := <v_M,z,v_N,z> = (G^ell)_z/3.                  (3.3)
+
+Write Delta_ij=(M_ij+N_ij)/2-G_ij. Exactly,
+  Delta_ij=(M_ij-N_ij)^2/[2(sqrt(M_ij)+sqrt(N_ij))^2].
+For a sum-one right Perron vector v, the eigenequation yields
+  a/3 <= v_i <= b/(3a).
+Since 1-rho=sum_j v_j sum_i Delta_ij, the entry bands imply
+  a d^2/(8b) <= 1-rho <= b d^2/(8a^2),
+  E(M,N) >= a d^2/(4b).                               (3.4)
+
+Choose a pair M_E,N_E attaining E, with distance d_E and singleton
+information C_E. Comparison with the same-frame trial gives
+  d_E^2 <= (b^2/a^3) r^2 h^2 <= Dmax=6241/27993600,
+  E >= (18/79) r^2 h^2.                               (3.5)
+The trial's largest column deficit is at most 3r^2h^2/(8a)=h^2/14400.
+The minimum column sum bounds its Perron root from below, so
+  E <= -2 log(1-h^2/14400) <= 2/14399.                  (3.6)
+
+First verify the audited constant without replacing Chernoff by the
+half-tilt coefficient. For x,y in [m,Mbar], the Jensen gap of -log is
+at most t(1-t)(x-y)^2/(2m^2). Writing A=tx+(1-t)y and using
+  A-x^t y^(1-t) <= A log[A/(x^t y^(1-t))]
+gives a gap at most Mbar(x-y)^2/(8m^2), uniformly in t. For p=M/3,q=N/3,
+  1-Z_t <= b d^2/(8a^2)=u,
+  C(p,q) <= u/(1-u) whenever u<1.                     (3.7)
+At the E-attaining pair,
+  u<=493039/15479341056,
+  C_E/E <= b^2/[2a^3(1-u_max)]
+         =9706003200/15478848017 <0.628<2/3.            (3.8)
+Exact rational arithmetic gives
+  (1-kappa_old)*18/79 >1/12.
+This proves R2 and its audited additive margin.
+
+Here is a stronger elementary bound, still valid at EVERY tilt.
+Assume x>=y>0. Taylor's integral formula for f(s)=y^(1-t)s^t gives
+  tx+(1-t)y-x^t y^(1-t)
+    =t(1-t)y^(1-t) integral_y^x (x-s)s^(t-2) ds
+    <= t(1-t)(x-y)^2/(2y)
+    <= (x-y)^2/[8 min(x,y)].                           (3.9)
+For x<y interchange x,y and t,1-t. End tilts give zero directly.
+Applying (3.9) to the singleton laws gives
+  1-Z_t <= d^2/(8a)=u',  C(p,q)<=u'/(1-u').             (3.10)
+For the E-attaining pair,
+  u'<=u'_max=6241/214990848,
+  C_E/E <= b/[2a^2(1-u'_max)]
+         =kappa_new=122860800/214984607
+         =0.5714864971704695... <0.572.                (3.11)
+In fact
+  (1-kappa_new)*18/79
+     =1658228526/16983783953 >1/11,
+so
+  E-C_E >= (1658228526/16983783953)r^2h^2
+          > r^2h^2/11.                                (3.12)
+
+For every cross pair the singleton half-tilt coefficient H satisfies
+  C>=-log H>=1-H
+    =1/2 sum_e (sqrt(p_e)-sqrt(q_e))^2 >= d^2/(8b).
+Thus
+  0<r^2h^2/(8b)<=C_*<=C_E<=kappa_new E<E.              (3.13)
+This lower bound uses the half tilt only as a lower bound for the
+optimized Chernoff information; it never assumes that tilt is optimal.
+
+4. EXACT HYBRID CONDITIONAL EXPERIMENT: NO COHERENCE IS DISCARDED
+
+Take n singletons and one true block of ell>=1 edges. Let e_cl(n;p,q)
+be the equal-prior classical optimum for n singleton labels, with
+e_cl(0)=1/2. For a singleton word x write P=p^n(x), Q'=q^n(x).
+Projecting onto x and the true long-block endpoint sector z leaves both
+states unchanged. On this sector they are the unnormalized pure states
+  P |v_M,z><v_M,z|,       Q' |v_N,z><v_N,z|.
+Set A=P p_z, B=Q' q_z and gamma=w_z^2/(p_z q_z). All quantities here
+include the actual endpoint and singleton probabilities.
+
+The exact contribution to the optimal equal-prior error is
+  e_xz=[A+B-sqrt((A+B)^2-4AB gamma)]/4
+      =AB gamma/[A+B+sqrt((A+B)^2-4AB gamma)].          (4.1)
+This follows from the trace norm of the difference of two rank-one
+operators, including the outer equal hypothesis weights 1/2.
+Since 0<=gamma<=1,
+  gamma min(A,B)/4 <= e_xz <= gamma min(A,B)/2.         (4.2)
+The upper constant is slightly sharper than the audited proof's bound.
+Indeed the denominator in (4.1) is at most 4 max(A,B) and at least
+2 max(A,B), using sqrt((A+B)^2-4AB gamma)>=|A-B|.
+
+Let
+  g_-=(a/b)^6/b^2,       g_+=(b/a)^6/a^2.
+Equations (3.2)--(3.3) and the endpoint bands give
+  g_- exp[-E(M,N)ell] <= gamma <= g_+ exp[-E(M,N)ell].
+Also min(A,B) is between (a/9)min(P,Q') and (b/9)min(P,Q').
+Summing (4.2) over the nine endpoints and all singleton words yields
+  (a g_-/2) e^(-E(M,N)ell) e_cl(n)
+     <= e*_{M,N;(1^n,ell)}
+     <= b g_+ e^(-E(M,N)ell) e_cl(n).                 (4.3)
+The original, weaker upper constant 2b g_+ is therefore valid too.
+
+An arbitrary collective effect can be pinched onto these common sectors
+without changing either error. In each sector the null effect is the
+positive spectral projector of
+  P|v_M,z><v_M,z|-Q'|v_N,z><v_N,z|.
+Complete the zero eigenspaces and unused complement arbitrarily. This
+real physical binary POVM attains (4.1) exactly. It is a pair-dependent
+oracle measurement, used only to identify the fixed-pair exponent.
+The lower bound in (4.3) applies to ALL collective complex effects.
+In particular no estimation of the unknown frame, postselection, or
+renormalization of a conditional type/endpoint enters that lower bound.
+
+5. QUANTITATIVE CLASSICAL CHERNOFF ESTIMATE
+
+Uniformly for all laws in [a/9,b/9], define
+  N0=ceil(18/a)=19, B0=1+log(18/a),
+  c0=(1/2)min(exp(-9B0),a^N0)>0.
+Then for every integer n>=0,
+  c0(n+1)^(-9)e^(-nC(p,q)) <= e_cl(n;p,q)
+                            <=(1/2)e^(-nC(p,q)).     (5.1)
+
+For distinct positive p,q the derivative of log Z_t is -D(q||p) at
+t=0 and D(p||q) at t=1; the minimizer is interior. Its tilted law
+  nu_e=p_e^t q_e^(1-t)/Z_t
+has D(nu||p)=D(nu||q)=C and nu_e>=a/9. Choose balanced integer counts
+k_e summing to n with |k_e-n nu_e|<=1. For n>=N0 every coordinate of
+eta=k/n is >=a/18. Along the segment from nu to eta, each coordinate
+derivative of either divergence, 1+log(eta_e/p_e) or 1+log(eta_e/q_e),
+has absolute value <=B0. Therefore
+  n max(D(eta||p),D(eta||q)) <= nC+9B0.
+The elementary multinomial type bound
+  |type(eta)| >= (n+1)^(-9) exp(nH(eta))
+then gives the lower bound in (5.1) from this one type.
+For n<N0, every word has probability >=(a/9)^n under both laws, so
+e_cl>=a^n/2>=a^N0/2. For p=q the bound is immediate. For the upper
+bound use min(P,Q')<=P^t Q'^(1-t) and sum over words.
+
+For completeness, the displayed type bound follows by considering the
+multinomial law with parameter eta. The type k is a mode: moving counts
+from k to any other vector cannot increase its mass (or use consecutive
+count transfers and the factorial ratios). There are at most (n+1)^9
+types, so its probability is at least (n+1)^(-9). Multiplying by
+exp(nH(eta)) gives the result. The upper type bound follows from the
+same probability being at most 1.
+
+Combining (4.3) with (5.1) gives the exact fixed-pair exponent, whenever
+n/T->theta and ell/T->1-theta:
+  -log e*_{M,N;(1^n,ell)}/T
+     -> (1-theta)E(M,N)+theta C(p_M,p_N).              (5.2)
+All prefactors are uniform in both full frame classes.
+
+6. R1, HAAR PRIORS, AND CONTINUUM ACCURACY
+
+Fix any 0<theta<1. For all large integer T use n=floor(theta T) and
+ell=T-n>=2. Set c_pair=(a g_-/2)c0. From the E-attaining pair,
+  R*_S >= c_pair(T+1)^(-9)exp[-E ell-C_E n].            (6.1)
+This is R1 with an explicit constant even independent of h. It proves
+  limsup -log R*_S/T <= (1-theta)E+theta C_E
+                         < E-theta r^2h^2/11.         (6.2)
+In particular the original weaker margin theta r^2h^2/12 holds.
+
+The same obstruction for the actual Haar mixtures requires a continuity
+argument; point priors alone would not prove it. Fix a reference frame
+(e,f) and parameterize EVERY frame by
+  u=cos(t)e+sin(t)f,
+  v=sigma(-sin(t)e+cos(t)f), sigma in {-1,+1}.
+Use equal weights on sigma and uniform angle t in [0,2pi). The induced
+physical measure has the correct quotient at h=1; keeping duplicate
+parameter points does not change its pushforward distribution.
+
+For the ordinary rotation angle, M' is r times a commutator of the
+plane rotation generator with an operator of norm <=1. Thus its norm
+on the plane is <=2r, and |M'_ij|<=4r/3. Hence
+  |d/dt log M_ij|<=4r/a=L0=1/18.                      (6.3)
+For circular distances d0,d1 within fixed orientations, entrywise
+comparison and Perron monotonicity give
+  |E(M_t,N_u)-E(M_t',N_u')|<=L0(d0+d1).
+Likewise each log Z_v changes by at most L0(v d0+(1-v)d1); taking its
+minimum gives
+  |C(p_t,q_u)-C(p_t',q_u')|<=L0 max(d0,d1).            (6.4)
+No differentiability of the optimizing pair or optimizing tilt is used.
+
+Around any selected pair take both angular arcs of radius
+delta=1/(T+1). Each arc within its selected orientation has Haar mass
+delta/(2pi) in this parameterization, also giving a valid lower bound
+on the physical pushforward mass at h=1. On these arcs the exponent
+E(M,N)ell+C(p,q)n exceeds its value at the center by at most
+  L0(2ell+n)/(T+1)<=2L0.
+
+For each effect D, its equal-weight Haar error is
+  integral integral e_D(M,N)dH0(M)dHh(N)
+     >= integral integral e*_{M,N;S}dH0(M)dHh(N).
+Apply the uniform lower bound on these arcs, then infimize over D:
+  e*_Haar,S >= c_Haar(T+1)^(-11)exp[-E ell-C_E n],
+  c_Haar=c_pair exp(-2L0)/(4pi^2).                     (6.5)
+This explicitly distinguishes c_Haar from c_pair. It proves the asserted
+Haar obstruction on the original trace-one mixtures, with no substituted
+prior or conditional normalization.
+
+The proof never needs an additive trace-norm approximation of a quantum
+state by a polynomial grid. Such an additive error could overwhelm an
+exponentially small risk. Its continuum steps are (6.4)--(6.5) and the
+classical relative likelihood grid constructed in Section 8 below.
+
+7. R3 AND THE EXACT ATTAINING COMPOSITE POVM
+
+Let P_i={p_M:M in M_i} for i=0,h. For a probability vector eta define
+  d_i(eta)=min_{p in P_i}D(eta||p),
+using 0 log 0=0. The positive band makes these compact minima continuous.
+The key identity is
+  C_*=min_eta max(d_0(eta),d_h(eta)).                   (7.1)
+For a fixed pair p,q,
+  tD(eta||p)+(1-t)D(eta||q)
+    =D(eta||nu_t)-log Z_t>=-log Z_t.
+Thus min_eta max(D(eta||p),D(eta||q))>=C(p,q). At an interior optimal
+tilt the two tilted divergences equal C, proving equality; p=q is
+immediate. At each eta independent minimization gives
+  max(min_p D(eta||p),min_q D(eta||q))
+       =min_{p,q}max(D(eta||p),D(eta||q)).
+Interchanging these compact minima with the eta minimum proves (7.1).
+This is an interchange of minima, not a minimax interchange.
+
+Measure ONLY the singleton edge labels. Given their type eta, decide
+null iff d_0(eta)<=d_h(eta), with this fixed tie assignment. On the
+ORIGINAL supplied Hilbert space the effects are
+  D_n=[sum_{x:d_0(type x)<=d_h(type x)}|x><x|] tensor I_remainder,
+  I-D_n.                                              (7.2)
+This is one real binary POVM, independent of the true frames. Each
+comparison is exactly a maximum likelihood over the two full classes.
+
+If a null law p is true and the rule errs, d_h<d_0<=D(eta||p), so (7.1)
+forces D(eta||p)>=C_*. If an alternative q is true and the rule errs,
+d_0<=d_h<=D(eta||q), giving the same bound. There are at most (n+1)^8
+types: the first eight counts determine the ninth. The upper type bound
+therefore proves the slightly stronger uniform bound
+  R_S(D_n)<=(n+1)^8 exp(-n C_*).                        (7.3)
+
+Now take ell_T>=2, ell_T=o(T), n=T-ell_T. Choose a cross pair M_*,N_*
+attaining C_*. Its pair exponent E_*=E(M_*,N_*)<=-2log a is finite.
+Keeping its entire long-block coherence, (4.3)--(5.1) imply
+  R*_S>=c_pair(n+1)^(-9)exp[-n C_*-E_* ell_T].          (7.4)
+The upper bound (7.3) and lower bound (7.4) squeeze the exponent to C_*:
+  lim_T -log R*_S/T=C_*.
+Equations (3.13) supply all the bounds in R3, with the new tighter upper
+constant. The Haar lower bound uses the arcs around this C_*-attaining
+pair in (6.5), replacing E,C_E by E_*,C_*. The same uniform test (7.2)
+upper-bounds Haar Bayes risk. Its exponent is also exactly C_*.
+
+This is exponent attainment, not finite-T minimax optimality of (7.2).
+One may take ell_T=ceil(sqrt(T)), so a diverging coherent block survives;
+or ell_T=2 for an exactly constant numerical positive parent gap.
+
+8. REFINEMENT: A FINITE GRID WITH A QUANTIFIED RELATIVE ERROR
+
+An exact continuous one-angle optimization in (7.2) already defines a
+POVM. The following makes the decision a finite comparison with an
+explicit approximation budget, preserving its exponential accuracy.
+For n>=1 let K_n=ceil(2pi n^2). In EACH orientation of EACH class use
+the angles 2pi j/K_n, 0<=j<K_n. Thus each class has <=2K_n points,
+even if h=1 makes physical points redundant. The nearest grid angle is
+within pi/K_n<=1/(2n^2). By (6.3), for every eta and true law p,
+  |D(eta||p)-D(eta||p_grid)|<=epsilon_n=1/(36n^2).
+Equivalently, EVERY ordered n-record has its log likelihood changed by
+at most n epsilon_n=1/(36n). This is a relative likelihood approximation,
+uniform over all records, not an additive approximation to probabilities.
+
+Let d_i,n minimize D over the finite grid in class i. Then
+  d_i <= d_i,n <= d_i+epsilon_n.                        (8.1)
+Decide null iff d_0,n<=d_h,n. If p in the null is true and the test errs,
+  d_0<=D(eta||p), d_h<=d_h,n<d_0,n<=D(eta||p)+epsilon_n.
+If q in the alternative is true and it errs, interchange the two classes.
+By (7.1), in either case D(eta||true)>=C_*-epsilon_n. Therefore its
+explicit binary effect, the sum of the corresponding singleton basis
+projectors tensored with I_remainder, satisfies
+  R_S(D_grid)<=(n+1)^8 exp[-n C_*+1/(36n)].             (8.2)
+No grid-dependent pairwise oracle measurement is required, and no
+exponential union cost occurs. Numerical evaluation of the finite scores
+to absolute log-likelihood error eta_n changes this bound only by
+exp(2eta_n); any eta_n=o(n) preserves the exponent.
+
+9. REFINEMENT: AN ARBITRARILY SPLIT SUBLINEAR REMAINDER
+
+Retain n singleton blocks, and let the remainder consist of k true
+blocks of lengths ell_1,...,ell_k, total L. On a true endpoint tuple
+z the remainder still has one unnormalized pure vector per frame.
+Its squared normalized overlap is the product of the block overlaps,
+and its sector masses are products of the block masses. Repeating
+(4.1)--(4.3) gives
+  ((a g_-)^k/2)e^(-E(M,N)L)e_cl(n)
+    <= e*_{M,N;S}
+    <= (b g_+)^k e^(-E(M,N)L)e_cl(n).                 (9.1)
+For k=0 the bounds remain valid, since the experiment is purely classical.
+In particular the fixed-pair logarithmic cost is
+  E(M,N)L+n C(p_M,p_N)+O(k+log(n+1)),                  (9.2)
+with uniform constants. This also verifies the audited o(T)-block
+fixed-pair extension, even if L itself is extensive.
+
+If L=o(T), then k<=L=o(T), n=T-L, and using the C_*-attaining pair in
+(9.1), with the type upper bound (7.3) or grid bound (8.2), proves
+  lim_T -log R*_S/T=C_*
+for ANY such remainder segmentation. The same exponent holds for the
+two Haar mixtures: (9.1) is uniform and the log-entry arc comparison
+costs at most a constant since the total edge count is T. If at least
+one remainder block has length >=2, the nonzero internal parent spectrum
+has the original uniform gap, as proved in Section 11.
+
+10. WHAT IS AND IS NOT SETTLED AT POSITIVE DENSITY; FLOOR CHECK
+
+For a fixed 0<theta<1 define the own-supply hardest fixed-pair cost
+  B_theta=min_{M,N}[(1-theta)E(M,N)+theta C(p_M,p_N)].
+Uniformity in (4.3)--(5.1) proves this is exactly the asymptotic cost of
+the hardest pair in the hybrid supply. In the original source's notation,
+  Z_ell(t;M,N)=sum_z w_z^2/(p_z^(1-t) q_z^t).
+At ell=1 this is exactly Z_t(p_M,p_N). For every long block it is
+between fixed positive constants times exp[-E(M,N)ell], uniformly in
+t and the pair, by (3.2) and (2.1). Thus E_S equals the corresponding
+finite-ratio B up to O(1/T). For fixed theta>0, E_S<E for all large T,
+so E_ref=max(E,E_S)=E, as asserted by the audited proof.
+
+For the full composite problem, all that follows here is
+  theta C_* <= liminf -log R*_S/T
+             <= limsup -log R*_S/T <= B_theta
+             <=(1-theta)E+theta C_E<E.                 (10.1)
+The lower exponent bound uses the explicit singleton test. Neither the
+oracle Helstrom POVM nor B_theta supplies a uniform composite attaining
+measurement at intermediate density. At theta=1, the sublinear-remainder
+proof does supply one. At theta=0, these restart obstructions disappear
+on the exponential scale; they do not prove or disprove a contiguous
+or arbitrary B=o(T) composite/floor assertion.
+
+For added coherent edges Delta, the E-attaining pair's exact cost is
+  E(T-n+Delta)+C_E n+O(log(T+n+Delta+1)).
+Matching the original ET benchmark therefore requires
+  Delta/n >= 1-C_E/E >= 1-kappa_new >0.428.
+It is necessary for a full composite measurement; sufficiency is proved
+only for that fixed pair. Equality concerns exponential costs, not a
+finite-T bound, and rates per the new total T+Delta still incur the
+positive-density loss.
+
+The audited proof also compares floors and risks. Its floor construction
+is compatible with, but logically different from, R1--R3. Here is a
+direct check with the actual sector masses. For the E-attaining pair put
+  nu=(p+q)/2, H=H(nu),
+  D_*=min_{R in M_0 union M_h}D(nu||p_R), L0type=H+D_*,
+  J=H+D(nu||p)+D(nu||q).
+(L0type is unrelated to the angle derivative constant L0=1/18.)
+The matrix midpoint has distance at least rh/(2sqrt(2)) from either
+class: its skew norm is too small for a null matrix, and its symmetric
+norm is too small for an alternative matrix. Curvature of x log x on
+[a/9,b/9] gives
+  D_*>=r^2h^2/(16b),
+  D(nu||p)+D(nu||q)<=d_E^2/(4a).
+Using (3.4)--(3.5),
+  E+L0type-J
+    >=r^2h^2[1/(16b)-(1/(4a)-a/(4b))*b^2/a^3]
+    =(17449025/943570944)r^2h^2>r^2h^2/60.           (10.2)
+
+Choose balanced counts near nu on n singletons. Every ordered record x
+of this type has likelihood P_R(x)<=exp[-n L0type+O(1)] uniformly in R.
+For each true long-block endpoint z the Haar sector operators are
+  A_xz=integral P_M(x)|v_M,z><v_M,z|dH0(M),
+  B_xz=integral P_N(x)|v_N,z><v_N,z|dHh(N).
+Their eigenvalues, including their actual sector masses, have sums at
+most 2exp[-n L0type+O(1)]. Taking n L0type>=sT+C with a sufficiently
+large fixed C puts ALL those positive eigenvalue sums below q=e^(-sT).
+Arc restriction as in Section 6, and (3.3), lower-bound the trace product
+in each such sector by
+  c(T+1)^(-2)p^n(x)q^n(x)exp[-E ell].
+There are at least exp[nH-O(log(n+1))] such records. Summing them gives
+  W_S(q)>=exp[-E ell-nJ-O(log(T+1))],
+  F_S(q)>=(1/4)exp[-E ell-nJ-O(log(T+1))].             (10.3)
+The second line uses q^2/(lambda+mu+q)^2>=1/4 on the selected pairs.
+This proves strict floor failure when
+  theta(J-E)<s<theta L0type,
+and also at s=theta L0type with the bounded count shift just described.
+In particular n=ceil((sT+C)/L0type) gives the original small-density
+counterexample for every 0<s<E. Its actual testing loss is strengthened
+by Section 6 to at least (s/L0type)r^2h^2/11.
+
+For the other direction, the exact trace product is
+  Tr(A_S B_S)=integral integral [sum_e p_M(e)p_N(e)]^n
+                 sum_z[(G^ell)_z/3]^2 dH0(M)dHh(N).
+The singleton factor is <=(b/9)^n, and (3.2) gives
+  Tr(A_S B_S)<=c_w exp[-E ell-n q0],
+  c_w=(b/a)^6/9<1, q0=log(9/b).                       (10.4)
+Since F_S(q)<=Tr(A_S B_S), the exact finite-T condition
+  n(q0-E)>=sT
+suffices for the E+s floor upper bound. A limiting equality alone only
+specifies the exponent; bounded rounding must be retained for a literal
+finite-T inequality. At all strictly positive fixed singleton densities
+the actual-rate obstruction (6.2) persists. Thus restoring one spectral
+floor estimate does not restore the testing exponent E. These are
+sufficient floor windows, not a complete classification.
+
+The actual trace product's Haar exponent is indeed
+  min_{M,N}[(1-theta)E(M,N)-theta log(sum_e p_M(e)p_N(e))]:
+the uniform transfer bound proves the upper estimate and the same
+shrinking arcs around a minimizing pair give the lower estimate up to
+polynomials. This calculation concerns the unfloored trace product,
+not the complete spectral-floor profile. Source Sections 19--20 address
+sparse supplies with O(B) costs; none of these arguments extends their
+o(T) errors to B=Theta(T).
+
+11. THE SAME INTERNAL PARENT GAP, INCLUDING SINGLETONS
+
+On each true block keep exactly the source sum of two-site support-
+complement projectors on INTERNAL neighboring physical edge sites.
+For fixed outer vertices j,i, the two-site support vector has coordinates
+sqrt(M_ik M_kj), normalized over the shared vertex k. A local support
+projection keeps the outer vertices fixed. It vanishes on invalid seams.
+Consequently all valid/invalid seam statuses are invariant. Any sector
+with an invalid seam has energy at least 1, because its corresponding
+support-complement term is the identity.
+
+On a legal fixed-endpoint sector, use the strictly positive bridge law
+pi(path) proportional to product_edges M_edge. The unitary map from
+L^2(pi) to the physical path space, f -> sqrt(pi)f, sends the conditional
+expectation for an internal vertex to its support projector. Hence the
+block Hamiltonian is unitarily equivalent to the negative rate-one
+heat-bath generator updating the ell-1 internal vertices. This establishes
+the equivalence on the entire sector, not just its ground vector.
+
+The band (2.1) is contained in [0.9/3,1.1/3]. Changing one neighboring
+vertex changes one factor of the heat-bath conditional weights by a
+ratio in [9/11,11/9]; after normalization the ratio lies in
+[(9/11)^2,(11/9)^2]. Thus the conditional total variation change is at
+most ((11/9)^2-1)/2=20/81. For two configurations differing at one
+internal vertex, its own rate-one clock removes the disagreement, and
+each of at most two neighboring clocks creates a disagreement with
+probability <=20/81 under maximal coupling. The coupling generator's
+Hamming-distance drift is at most -1+40/81=-41/81.
+
+Path coupling on this finite product configuration space therefore
+contracts expected Hamming distance by exp(-41t/81). Equivalently the
+heat-bath semigroup contracts the Hamming Lipschitz seminorm by that
+factor. For a nonconstant eigenfunction of the reversible generator
+with eigenvalue -lambda the seminorm scales by exp(-lambda t), and is
+positive. Hence lambda>=41/81. The only zero modes in a legal sector
+are constants, since all single-site transitions have positive rates.
+The full block gap is thus at least 41/81, uniformly in ell>=2,h,W;
+invalid-seam sectors have the stronger lower bound 1.
+
+A singleton internal parent is zero. For a supply, independent block
+parents act on separate tensor factors, so their spectra add. Tensoring
+with the singleton identities increases ground-space multiplicity but
+leaves the least positive energy at least 41/81, provided there is at
+least one block of length >=2. Every supply in R1 and R3 has one.
+For ell=2 the nonzero block parent is itself one support-complement
+projector, with EXACT positive gap 1. Choosing n=T-2 and ell=2 therefore
+gives the sharp composite counterexample with the same exact numerical
+positive gap at every T and every frame.
+
+This gap belongs to the original conditional physical parents. It is
+neither a statement that a Haar mixture has such a parent nor an
+interaction imposed across independently prepared restart boundaries.
+The source permits the growing ground-space multiplicity. A demand for
+a unique global ground state or interactions at true restart seams would
+be a different model.
+
+12. REPRODUCIBILITY, HONEST LIMITS, AND CLEANUP
+
+audit_check.py independently verifies the rational constants, explicitly
+enumerates small physical bridge vectors, compares sector trace-norm
+Helstrom errors to (4.1) and (4.3), and checks the relative grid bound
+on sample frames in both orientations, including h=1. These finite
+computations diagnose algebra/normalization errors; the full continuum
+proof is analytic above. No numerical global-frame optimization or
+floating-point sample is used as a certificate for a continuum theorem.
+
+Actual validation: audit_check.py exited 0. It passed all exact rational
+checks, 54 enumerated-bridge/dense-Helstrom hybrid checks, 4725 sampled
+all-tilt scalar checks, and 72 sampled relative-grid checks. Its output
+is retained in audit_check.out.txt. The independently read original
+check.py also exited 0 with all 96 of its finite physical checks passing.
+The new checker evaluates the discriminant as
+  (A-B)^2+4 P Q' ||u||^2 ||v-proj_u(v)||^2
+to avoid cancellation near coincident rank-one states; the direct matrix
+trace norm is checked separately at the original relative tolerance.
+
+R1--R3 and the listed refinements are proved. The exact intermediate-
+density full composite exponent, the contiguous/sparse residual floor
+band, and a complete arbitrary-supply floor classification are not proved.
+No novelty claim beyond comparison with the supplied proof/source is made.
+
+No shared repository edit, branch switch, worktree creation, Lean build,
+worker, Pro use, or external message occurred. This persistent directory
+retains the proof and lightweight reproducibility evidence. No temporary
+research tree, dependency download, or build cache was created.

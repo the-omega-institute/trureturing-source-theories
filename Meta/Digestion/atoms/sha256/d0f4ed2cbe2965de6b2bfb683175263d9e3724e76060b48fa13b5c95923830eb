@@ -1,0 +1,14 @@
+**Batch navigation.** This append starts from Theory dev `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`. Sections 22–24 treat the particular true supply consisting of $n=\lfloor\theta T\rfloor$ stationary singleton preparations and one stationary block of $\ell=T-n$ edges, for every fixed $0<h\le1$ and $0<\theta<1$. They add an exact coherent representation, a common physical test within a polynomial factor of minimax risk, and the exact exponent after count pinching of sublinear diameter. They do not change earlier entries or resolve the unpinched rate formula. In particular, the $9^B$ factors and $O_h(B)$ errors in §§19–20 are not treated as subexponential for this supply, where $B=n+1=\Theta(T)$.
+
+Use precisely the column-transition matrices, nine physical tensors, both complete $O(2)$ frame classes $\mathcal M_0,\mathcal M_h$, and internal adjacent-edge parent of §1. Each hypothesis selects one frame shared across all its true blocks; the frames of the two hypotheses are independent. Write $a=24/25$, $b=79/75$, $r=1/75$ and $p_M(i,j)=M_{ij}/3$, so $a/3\le M_{ij}\le b/3$. No true block is restarted or endpoint-conditioned in the preparation. In endpoint sector $z=(i,j)$,
+
+$$
+\rho_M^{\mathcal S}=\operatorname{diag}(p_M)^{\otimes n}\otimes
+ \bigoplus_z|v_{M,z}\rangle\langle v_{M,z}|,\qquad
+ v_{M,z}(x)=\frac1{\sqrt3}\prod_{s=1}^{\ell}\sqrt{M_{x_sx_{s-1}}},\qquad
+ w_{M,z}=\|v_{M,z}\|^2=\frac{(M^\ell)_{ij}}3\in[a/9,b/9].
+ \tag{22.1}
+$$
+
+For a null effect $0\le D\le I$, let $R_T(D)$ be the maximum of the two worst classwise conditional errors, and let $R_T^\star=\inf_D R_T(D)$. This includes complex collective effects and randomized decisions. Logarithms are natural.
+
