@@ -1,0 +1,121 @@
+Which collections of disjoint Calderón blocks determine the boundary scales?
+
+Consider a fixed real frequency λ and a smooth compact connected
+Riemannian n-manifold (M,g), n>=3, with smooth boundary. Let λ be
+outside the Dirichlet spectrum of −Δ_g. Take nonempty open boundary
+patches U_1,...,U_m whose closures are pairwise disjoint and leave
+a nonempty open unmeasured subset, and a finite directed graph G
+on the patch labels without loops. Each patch is an endpoint of
+some directed edge. An arrow i→j means the entire cross observation
+with Dirichlet input U_i and observed Neumann output U_j.
+
+Work within the semilinear conformal family g̃=c⁴g, where w=c^(n−2)>0
+is smooth and
+
+    Δ_g w = λ(w^((n+2)/(n−2)) − w).
+
+The single-block classification in the independently audited adjacent
+fixed-frequency proof gives equality in the scalar unit-normal convention
+if and only if c is constant on both patches and the positive constants
+obey a_i^(n−2)=a_j^n. It gives a_i a_j=1 for the flux-density convention.
+It also transfers the spectral condition to g̃.
+
+Theorem 1. Set r=(n−2)/n, so 0<r<1. Within the semilinear class,
+equality of all the observed scalar blocks forces c to be constant
+a_i on each patch. The complete set of relations on the logs x_i=log a_i
+is x_j=r x_i on each arrow. For a connected component of the underlying
+undirected graph, the space of solutions in these logs is either zero
+or one-dimensional. It is one-dimensional exactly when there is an
+integer level function l on its vertices with l(j)=l(i)+1 for every
+arrow i→j. Given any such function the solutions are x_i=t r^(l(i))
+for arbitrary t in R. In the flux-density convention the corresponding
+solutions are x_j=−x_i. Each connected component is zero-dimensional
+unless it is bipartite, in which case all solutions have x_i=t on one part
+and x_i=−t on the other. Opposite arrows count as distinct directed
+observations. A prescribed equality of the induced boundary metric at a
+single point on U_i forces x_i=0, hence kills the parameter of its
+connected component in either convention.
+
+Proof. Constancy follows edge by edge, and every vertex is incident to
+an edge. Applying the single-block criteria gives the linear relations,
+which also suffice for equality of all the blocks for each conformal
+factor solving the semilinear equation. For a path in an undirected
+component, track the arrow attached to each traveled edge, using
+increment +1 when going with the arrow and −1 against it. If opposite
+arrows occur, retain both as available oriented edges of an undirected
+multigraph for this argument. From the relations a path with signed
+increment sum d gives x_end=r^d x_start. If any closed path has nonzero
+sum, r^d differs from one and the entire component vanishes. Otherwise
+set the level of a chosen root to zero and define the level of any
+vertex by the signed sum of a path from the root. The closed-path
+condition gives path independence and verifies the edge identity.
+Every real choice at the root then satisfies the relations. For flux
+density the propagation factor on each traversed edge is −1 regardless
+of orientation. An odd undirected cycle forces every value to vanish.
+Otherwise path parity is well defined and gives a bipartition and the
+stated one-parameter solutions. Positive-dimensional components are
+independent. The induced metric restriction is multiplied by a_i^4,
+which proves the normalization assertion.
+
+Theorem 2. Suppose additionally that −4λ/(n−2) is outside the
+Dirichlet spectrum of −Δ_g. Every sufficiently small solution vector
+(x_i) of Theorem 1 is physically realized by smooth positive w, with
+g̃ close to g in C∞ as the vector tends to zero and the same volume
+whenever the stricter spectral bound
+λ_1(−Δ_g)>max(λ,−4λ/(n−2),0) holds. Every nonzero vector can thus
+separate the listed Q5(1) gauges from this multi-block observational
+equality on smooth connected-boundary balls at any prescribed λ.
+
+Choose smooth cutoff functions with pairwise disjoint supports, each
+equal to one on a neighborhood of its patch closure, and all supported
+away from a fixed unmeasured patch. Prescribe boundary values of w by
+adding to 1 the sum of the respective cutoffs times
+exp((n−2)x_i)−1. They are positive and smooth for small x and equal
+to (exp x_i)^(n−2) near the i-th patch. The parameter-dependent
+Dirichlet implicit function theorem in zero-trace Hölder spaces applies
+at the constant solution, with derivative Δ_g−4λ/(n−2) as in the
+adjacent proof. Regularity and local uniqueness in successive Hölder
+spaces give smoothness and C∞ convergence. If the stricter spectral
+bound holds, introduce the extra scalar boundary perturbation supported
+on the fixed unmeasured patch and apply the total-volume implicit
+function argument from the adjacent equal-volume extension. The one
+volume constraint leaves every small vector x realizable, since neither
+its boundary constants nor its graph relations are changed by that
+scalar perturbation. Nonzero x changes the induced boundary metric on
+at least one measured patch, which the listed gauges preserve.
+
+Corollary 3. Under the nonresonance hypothesis of Theorem 2,
+among the allowed operations of adding an arbitrary
+cross block between existing distinct patches or prescribing the
+induced metric at one point, the exact minimum number needed to force
+all the boundary scales to be one equals the number of one-dimensional
+components in Theorem 1. In the scalar convention blocks alone attain
+this number: reverse one existing directed edge per such component.
+In the density convention blocks alone attain it whenever each
+one-dimensional component has at least three vertices: add a cross
+block between distinct vertices on the same side of its bipartition.
+In particular, in the density convention two patches alone admit
+one undetermined scale even after measuring both directions.
+
+Each additional block imposes one homogeneous linear relation on
+the remaining log variables and a prescribed metric imposes one zero
+coordinate. Thus after fewer operations the null space remains
+positive-dimensional, and Theorem 2 realizes nonzero arbitrarily
+small solutions on the nonresonant backgrounds, even at fixed volume
+under its stated strict bound. For attainment, impose one point
+normalization per one-dimensional component. A reverse scalar block
+has x_i=r x_j as well as x_j=r x_i, cutting exactly that component
+since r^2 differs from one. In a bipartite component with at least
+three vertices one part contains two distinct vertices. A new block
+between them equates x_i+x_j to zero and therefore cuts its parameter.
+For a two-patch density experiment every directed block imposes the
+same relation.
+
+This theorem characterizes only the boundary scales in the semilinear
+conformal class. Once they are one, the normalized conformal gauge
+itself may persist on the unmeasured boundary. Its inputs and outputs
+are the actual full cross operators for smooth metrics on the same
+manifold. The single-edge antecedents and exact source conventions
+are in Theory #209 and the adjacent independently audited fixed-frequency
+proof. The result should be compared to graph-based sensor calibration
+before making a broader priority claim.

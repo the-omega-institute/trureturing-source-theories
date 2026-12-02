@@ -1,0 +1,335 @@
+Independent audit of the directed multiblock Calderón theorem
+2 December 2026
+
+Verdict. Theorem 1, the local realization and fixed-volume claims in
+Theorem 2, and Corollary 3 pass. Make the smallness quantifier explicit
+in the gauge-inequivalence sentence of Theorem 2. The density block-only
+statement in Corollary 3 is correct as written and can be made sharp for
+the entire allowed class of additions, including cross-component blocks.
+
+Audited proof.txt SHA-256
+4299bacf703c578dc1f608afa1790f04b1dfa78d1a23a2751c33c42f0208d6d5
+Audited replay.py SHA-256
+c8cada04ddf37b05b0ad2794436bd5880d1e83eb15b0f70b3748d0e7a815a360
+
+1. Reduction of the full operators (proof.txt lines 3–41)
+
+Use the same boundary and global H^(1/2) trace domain for both metrics,
+with inputs supported in U_i and output restricted to U_j. Write S for
+the scalar outward unit-normal derivative and F for the flux density as
+a boundary functional against the same tests. The weak Helmholtz form
+for either metric h is the Dirichlet energy pairing minus λ times the
+volume pairing. In the adjacent audit, §§2–3, conjugation by w gives
+
+  c^(n+2)(−Δ_g̃−λ)u = (−Δ_g−λ)(wu).
+
+Multiplication by w is an isomorphism of H^1_0 and intertwines the
+zero-trace kernels at λ, so the same λ is admissible for g̃. On the
+cross block the term proportional to the input trace vanishes on U_j.
+With M_b denoting multiplication by b the identities are
+
+  S_g̃^(i,j) = M_(c^(-n)|U_j) S_g^(i,j) M_(w|U_i),
+  F_g̃^(i,j) = M_(w|U_j)      F_g^(i,j) M_(w|U_i).
+
+The two output weights follow from ν_g̃ = c^(-2)ν_g and
+dS_g̃ = c^(2n−2)dS_g. These formulas act on all permitted inputs, with
+the flux pairing and scalar comparison distinguished as in the
+adjacent audit. The superscript (i,j) lists input then output. Each
+arrow uses the same zero-trace-on-U_j property even when U_j is a
+source for another arrow. The formulas also hold when a patch itself
+has several connected components.
+
+For necessity, at an output point q ∈ U_j equality on all smooth
+supported inputs f gives S_g^(i,j)((w−A(q))f)(q)=0, where A(q)=c(q)^n
+in the scalar case and A(q)=1/w(q) in the density case. The density
+formula here is expressed relative to dS_g after dividing by w(q).
+The normal derivatives are smooth locally on U_j by homogeneous
+Dirichlet regularity. If w(y)≠A(q) anywhere in U_i×U_j, choose smaller
+open source and output neighborhoods where the difference stays
+nonzero. For a fixed nonzero smooth source bump ψ supported there,
+use f_q=ψ/(w−A(q)) for each q in the output neighborhood, with the
+quotient extended by zero beyond the source neighborhood. The single
+g-solution with trace ψ then has zero Dirichlet and normal data on
+that output neighborhood. Extension by zero across a flattened patch
+and elliptic unique continuation give zero throughout the connected
+interior, contradicting the trace ψ. This uses the whole block, and
+works at any admissible λ, including above the first eigenvalue.
+
+Thus w(y)=A(q) on the whole source–output product. Both patch values
+of c are constant, and they satisfy a_i^(n−2)=a_j^n for scalar data or
+a_i a_j=1 for density data. These relations cancel the multipliers on
+the full operators. Every patch is incident to some edge, so a single
+constant per vertex is well-defined and the edgewise iff gives the
+multiblock iff. Sections 2–3 of the adjacent audit supply the Sobolev
+Green identity and the boundary unique continuation argument in full.
+../calderon-fixed-frequency-rescaling-20261202/audit.txt
+https://arxiv.org/pdf/1701.09056v2
+
+2. Signed cycles and parity (proof.txt lines 23–58)
+
+Let x_i=log a_i, and set r=(n−2)/n ∈ (0,1). Every scalar edge i→j
+gives x_j=r x_i. Fix a root in each weak component and traverse each
+underlying edge with sign +1 in its specified direction and −1 in
+reverse. The value at a path endpoint is the root value times r to
+the signed sum of the path. Any closed walk with nonzero signed sum
+forces the root value to vanish because r has infinite multiplicative
+order. Conversely, if every closed walk has signed sum zero, the sums
+from the root define an integer potential ℓ with ℓ(j)−ℓ(i)=1. All
+solutions in that component are x_i=t r^ℓ(i). A spanning tree and the
+fundamental cycles of the remaining edges suffice to check the test.
+A pair of opposite arrows must retain both edges and gives a two-edge
+walk with signed sum 2. The acyclic orientation 1→2, 2→3, 1→3 also
+forces zero by the signed sum around the underlying triangle. On a
+4-cycle the orientation with three forward edges and one backward
+edge forces zero, while one with two of each permits a parameter.
+
+For densities x_j=−x_i on each edge. Propagation along a walk of
+length L multiplies by (−1)^L. The bipartite components have one
+parameter, with opposite signs on the two parts. Each other component
+has an odd cycle and therefore only zero. The two-edge walk from a
+reverse arrow has even length. Equivalently the flux rows on the
+distinct unordered pairs are the unsigned incidence rows, and their
+Gram matrix is the signless Laplacian. The nullity equals the number
+of bipartite components. In the 4-cycle examples the flux conclusion
+is independent of orientation. In both conventions the components
+give a direct sum and every coefficient of the eligible component's
+parameter is nonzero.
+
+3. Realization, fixed volume, and measured metric (lines 60–85, 114–117)
+
+Take a nonempty open region with closure in the complement of the
+measured patch closures, using a smaller open region if necessary.
+Choose smooth boundary cutoffs χ_i supported in pairwise disjoint
+neighborhoods of the closures, equal to one near their respective
+closures and supported away from the chosen unmeasured region. Take
+a nonzero nonnegative χ supported in that region. Use the trace
+
+  η(x,s) = 1 + Σ_i (exp((n−2)x_i)−1) χ_i + sχ.
+
+For each small (x,s), lift η−1 smoothly and solve the semilinear
+equation for the remaining zero-trace unknown in C^(2,α). The
+derivative at w=1 is L=Δ_g−4λ/(n−2), an isomorphism from the
+zero-trace C^(2,α) space to C^(0,α) by the stated eigenvalue
+exclusion and Dirichlet Schauder theory. The Banach implicit function
+theorem gives a smooth parameter branch positive by uniform closeness
+to one. Dirichlet bootstrapping and identification with the branches
+in higher Hölder spaces give smooth solutions and convergence in
+every C^k norm. This constructs all small x, and the graph solution
+space selects precisely those with equal observed blocks. The single
+branch with one parameter vector realizes simultaneous changes across
+components. The conjugation already proves spectral admissibility for
+the resulting metric at λ.
+
+For the fixed-volume construction put q=4λ/(n−2) and d=2n/(n−2).
+The derivative z=∂_s w(0,0) solves (−Δ_g+q)z=0 and z|∂M=χ. Its
+negative part has zero trace. Testing with this part gives
+∫(|∇z_-|²+q z_-²)dV_g=0. The strict bound in Theorem 2 implies
+λ_1+q>0, so Poincaré gives z_-=0. By continuity and the positive
+boundary data somewhere, z is positive on a region of positive
+volume. Thus the derivative of ∫_M w(x,s)^d dV_g with respect to s
+at (0,0) is d∫_M z dV_g>0. The ordinary implicit function theorem
+gives s(x), with s(0)=0, for which the volume is exactly Vol_g(M).
+The chosen support of χ makes every measured trace independent of s.
+The operative coercivity condition is λ_1+q>0 together with the
+separate spectral admissibility at λ. The manuscript's maximum bound
+is a sufficient joint condition and a small Euclidean ball satisfies
+it for every prescribed real λ. Fix the ball for that λ and then
+choose any finite number of separated patches on the sphere.
+../calderon-fixed-frequency-rescaling-20261202/equal-volume-extension.txt
+
+Line 65 should read “Every sufficiently small nonzero solution
+vector” or “Every nonzero solution direction after a sufficiently
+small rescaling.” The fixed-volume assertion is local. For example,
+at λ=0 choose a smooth 0≤ψ≤1 supported inside U_i with ψ≠0. Any
+positive harmonic w with the prescribed trace on U_i satisfies
+w≥exp((n−2)x_i) P_gψ by the maximum principle. Its volume is at
+least exp(2n x_i)∫(P_gψ)^d dV_g. This bound diverges along the positive
+ray of a scalar one-edge solution space. Even a fixed ball cannot
+realize that entire ray at its background volume.
+
+The induced metric on U_i is multiplied by exp(4x_i). Equality of
+that metric at any one point of U_i sets x_i=0. The DKN conformal
+move with c=1 on the measured patches preserves their induced metrics.
+So does any diffeomorphism fixing them pointwise, since for the
+inclusion i one has i*Φ*g=(Φ∘i)*g=i*g. The invariant survives
+inverses and finite compositions. A nonzero realizable vector
+separates the pair from the relation generated by those moves fixing
+the measured union. On a connected-boundary ball, any edge in the
+affected component also gives the corresponding single-edge scalar
+Q5(1) counterexample. The flux example uses the density convention,
+whereas DKN Q5(1) uses scalar unit normals. Q5(1) itself asks about
+one disjoint block. The graph theorem classifies boundary scales
+within the fixed-frequency semilinear family.
+https://arxiv.org/pdf/1701.09056v2
+
+At x=0 the unmeasured trace can still vary. A small nonzero boundary
+bump there and the Dirichlet implicit function theorem give w≠1 with
+c=1 on the measured union. Under the fixed-volume hypotheses choose
+two nonzero bumps with disjoint supports in that open region. Use one
+as the free perturbation and the nonnegative one for the volume
+adjustment. The free perturbation gives a nonconstant trace even
+after volume adjustment and every measured block stays equal.
+This is a residual normalized conformal ambiguity, including when
+every measured boundary scale has been determined.
+
+4. Exact minimum additions (proof.txt lines 87–112)
+
+Let k be the nullity of the initial graph equations in the chosen
+convention. A new block supplies one homogeneous row because its
+endpoints already have constant scales. A point normalization on a
+measured patch supplies one zero coordinate. After j<k operations,
+the surviving log space has dimension at least k−j. Scaling any
+nonzero surviving vector into the small neighborhood in Section 3
+gives actual nontrivial equal-data metrics, with equal volume under
+the strict bound. This proves sharpness for metrics on the stated
+nonresonant backgrounds. If point locations include the measured
+closures, the same equation holds there by continuity. Any finite
+set of points outside those closures can be avoided by the cutoffs
+and the volume bump, so such normalizations leave the lower bound
+intact as well. “At one point” in Corollary 3 can be made explicit as
+“at one point of an existing measured patch” for its rank proof.
+
+Point-only and mixed operations have minimum k, by placing one point
+in each surviving component. For scalar blocks only, reverse one
+existing edge in each eligible component. The reverse is absent in
+such a component, and the two equations give (1−r²)x_i=0. Thus the
+minimum is also k. More generally, for a prescribed set of extra
+blocks compute the surviving components on the enlarged graph. One
+point in each such component is sufficient and necessary among point
+choices. For any prescribed placement every one-dimensional component
+must contain a pinned patch.
+
+For density blocks only, the manuscript's same-side construction
+works within any bipartite component of size at least three. The
+exact minimum with arbitrary cross-component blocks is k whenever
+m≥3, including when some bipartite components have two vertices.
+Here is the proof of attainment under the stated no-isolates premise.
+
+- If there is a nonbipartite component, use it as a component with
+  zero scales. Add one edge from it to each bipartite component. Each
+  edge kills that component's parameter, using k additions.
+- If all components are bipartite and one has at least three
+  vertices, add one same-side edge there to make it nonbipartite.
+  Connect this component to every other component by one new edge
+  each. The total is again k.
+- If all components have two vertices and m≥4, take an existing edge
+  uv in one and a vertex w of a second. Add uw and vw to create the
+  triangle uvw, which forces both components to zero. Connect every
+  remaining component to this merged component by one edge each.
+  The total is 2+(k−2)=k. Either orientation works for each new block.
+
+For m=2 the reverse density block repeats the same equation and no
+collection of cross blocks between the two patches suffices. One
+point suffices. If additions are restricted to edges internal to
+original components, each size-two bipartite component instead
+requires a point. The stated theorem uses arbitrary existing
+distinct endpoints, so the sharper count above applies. The local
+companion density-block-count.txt gives the same sharp count and
+the same triangle construction for two size-two components.
+
+5. Replay evidence
+
+Ran `python3 -B replay.py` with assertions enabled. It exited zero
+and printed “Exact scalar and density rank checks passed on 3918
+directed acquisition graphs.” It enumerates exactly the loopless
+labeled directed graphs with no isolated vertices on 2, 3 and 4
+vertices, with 3, 54 and 3861 graphs respectively. It compares
+rational row rank to the level or parity consistency count and
+then adds one root-coordinate row per eligible component to check
+full rank. Rank uses exact Fraction operations for the supplied
+inputs. The scalar test uses r=1/3, the n=3 instance. The source
+replay covers the finite rank and point tests. I separately ran an
+in-memory exhaustive density augmentation check over the same
+graphs, enumerating subsets of the unused unordered pairs in order
+of size and testing for zero bipartite components by a two-color
+traversal. This verified the block-only minimum k for every tested
+3- or 4-vertex graph and impossibility on the three 2-vertex graphs.
+Sections 1–4 give the general mathematical claims, including the
+PDE and fixed-volume checks.
+
+6. Graph antecedents and archived overlap
+
+- Zaslavsky's gain graphs encode each arrow's multiplicative factor
+  and give the inverse factor on reverse traversal. The balance
+  condition is unit product around cycles, and the frame-matroid
+  rank is |V| minus the number of balanced components. Apply this to
+  the homogeneous hyperplanes x_j=r x_i and x_j=−x_i. The scalar
+  signed-sum criterion and all-negative flux parity criterion are
+  specializations, including the component rank bound. The lecture
+  notes give the hyperplane/codimension argument directly.
+  https://doi.org/10.1016/0095-8956(89)90063-4
+  https://doi.org/10.1016/0095-8956(91)90005-5
+  https://people.math.binghamton.edu/zaslav/Tpapers/gaingraphs-lecture-notes.pdf
+
+- MacKay, Johnson and Sansom, “How directed is a directed network?”,
+  define the zero-incoherence case in §2, equation (7), by unit level
+  difference along every directed edge. Subtracting the root level in
+  each component makes those levels integral. This is the scalar
+  acquisition graph's level criterion in an established setting.
+  https://doi.org/10.1098/rsos.201138
+  https://arxiv.org/pdf/2001.05173
+
+- Ma, Olshevsky, Saligrama and Szepesvári, “Crowdsourcing with
+  Sparsely Interacting Workers,” arXiv:1706.06660v1, Theorem 1 and
+  Lemma 4, use pairwise worker-skill products and an odd cycle for
+  identifiability of magnitudes on a connected interaction graph.
+  Taking ratios of two positive models with equal products gives
+  a_i a_j=1, exactly the flux algebra. Their signed/statistical
+  model also has sign and learnability conditions.
+  https://arxiv.org/pdf/1706.06660v1
+
+- Liu, Tegmark, Morrison, Lutomirski and Zaldarriaga, “Precision
+  Calibration of Radio Interferometers Using Redundant Baselines,”
+  §2.3, equation (7), gives the log-amplitude sum η_i+η_j in sensor
+  gain calibration. For known visibilities and noiseless data the
+  difference of two fits yields the same sum-zero equations. Their
+  redundant-baseline model fits unknown visibilities too, with
+  additional degeneracies. Stanković et al., “On Consensus-Based
+  Distributed Blind Calibration of Sensor Networks,” §§3 and 6.4,
+  use a directed communication graph and reference sensors to fix
+  absolute calibration. Their equations use affine gains and offsets
+  with consensus, so the reference-node idea is the relevant overlap.
+  https://arxiv.org/html/1001.5268
+  https://doi.org/10.3390/s18114027
+
+- Theory #209, merged at df462fbae8bc45c8bb70eba0e85239bc1c46d8c8,
+  already contains the harmonic one-edge exact classification,
+  reverse scalar block, reciprocal flux factors, and one-point
+  criterion, with smooth connected-boundary ball examples. Its
+  separate common-collar result has equal volume and a strictly
+  positive small discrepancy, so its conclusion concerns stability.
+  Theory #210, merged at 23e8f57f0ec9e41ce20335cdc1db09ed755a8773,
+  already contains the fixed-real-frequency one-edge UCP converse,
+  spectral transfer, ball and volume constructions, and the same
+  reverse-block and point consequences in Theorems 6.1 and 7.1 and
+  Corollary 7.2. Both archived harmonic files and all three archived
+  fixed-frequency files matched the SHA-256 digests of their adjacent
+  local counterparts. The results are also indexed in Requests
+  #1235. The multiblock theorem assembles these single-edge claims and
+  realizes their common graph nullspace with a single semilinear
+  solution, including with one volume constraint. That is the
+  extension relative to the two Theory records.
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/209
+  https://github.com/the-omega-institute/trureturing-source-theories/pull/210
+  https://github.com/the-omega-institute/trureturing-requests/issues/1235
+
+- Main-repository PR #30637 contains a related group-potential
+  construction from triangle consistency on chordal simple graphs.
+  It overlaps the cycle/potential method. The directed Calderón
+  blocks, parallel opposite arrows, full block classification,
+  semilinear realization and acquisition counts lie outside its
+  statement. The main checkout also contains signless-Laplacian work
+  in finite spectral graph theory. Targeted checks of the Theory
+  manuscript, archive directories, and GitHub PR/issue searches for
+  Calderón, directed measurement graph, and gain/sensor calibration
+  revealed no earlier copy of this joint theorem. The recursive
+  Theory tree API returned a truncated list, so the repository check
+  used targeted directory listings and pinned files. The adjacent
+  audit identifies DKN's earlier toric-cylinder endpoint scaling and
+  semilinear existence results. A Crossref disjoint-data search and
+  the DKN AHP citation list supplemented that review. The searched
+  sources establish substantial overlap of the ingredients. Priority
+  for the combined Calderón acquisition statement remains open.
+  https://github.com/the-omega-institute/trureturing/pull/30637
+  https://doi.org/10.5802/aif.3240
+  https://arxiv.org/pdf/1701.09056v2

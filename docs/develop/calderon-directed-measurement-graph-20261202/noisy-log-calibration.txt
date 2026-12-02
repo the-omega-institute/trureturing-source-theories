@@ -1,0 +1,75 @@
+Sharp deterministic calibration from noisy cross blocks
+
+Use the geometry and semilinear conformal class of Theorem 2 in
+proof.txt. Prescribe c=exp(x_i) on each measured patch U_i.
+Every x in a sufficiently small Euclidean ball centered at zero
+is realized by an actual smooth metric, also preserving total
+volume under the stricter spectral hypothesis. This existence
+does not require the zero-data graph relations. They are imposed
+only when every measured block is required to equal the baseline.
+
+Write L_e for the baseline cross operator of an observed arrow
+e=i→j. It is nonzero by the same boundary unique continuation
+argument as the adjacent fixed-frequency theorem. The changed
+exact block is exp((A x)_e) L_e, where A has one row per arrow.
+Its row is (n−2) e_i^T − n e_j^T in the scalar convention and
+(n−2)(e_i^T+e_j^T) in the density convention. A one-point metric
+reading at U_i can be included as the scale of its induced metric,
+giving row 4 e_i^T and a fixed nonzero tensor as its baseline.
+Here e_i is the ith coordinate vector.
+
+Consider an adversary allowed an arbitrary operator readout Y_e
+within ε exp((A x)_e) ||L_e|| of exp((A x)_e)L_e in the partial
+Sobolev operator norm, with 0<ε<1 and independently specified
+errors in different arrows. The analogous tensor norm can be
+used for one-point metric readings. Let the target be a fixed
+identifiable scalar linear functional ell^T x, with ell in the
+row space of A. Its worst-case expected absolute-error minimax
+risk over that physical neighborhood is, for sufficiently small ε,
+
+   (1/2) log((1+ε)/(1−ε))  min_{A^T v=ell} ||v||_1.       (1)
+
+In particular the formula is attained by one linear estimate
+after scalar log calibration of each block. It is sharp for the
+original full operator reports and for randomized estimators.
+
+For each e, choose a real continuous linear functional of norm
+one on the real operator space that takes L_e to ||L_e||.
+Hahn–Banach supplies it, or on the complex space take the real
+part of a norming functional. Applying it and dividing by
+||L_e|| gives a positive scalar r_e in
+exp((A x)_e)[1−ε,1+ε]. Thus
+
+   y_e = log r_e − (1/2) log(1−ε²)
+
+has |y_e−(A x)_e|≤η=(1/2)log((1+ε)/(1−ε)). With any v satisfying
+A^T v=ell, use v^T y. Its absolute error is at most η||v||_1.
+A minimum is achieved because the feasible set is closed and
+bounded sublevel sets of this finite-dimensional norm are compact.
+
+For the matching bound, linear programming duality gives
+
+   min_{A^T v=ell} ||v||_1 = max_{||A h||_∞≤1} ell^T h.
+
+One can maximize over h orthogonal to ker A since ell is in the
+row space. On that subspace the feasible set is compact, so
+fix a maximizing h. For all sufficiently small ε the two
+parameters x_+=η h and x_−=−η h lie in the chosen ball and
+have actual physical realizations. For every block, the two
+allowable intervals of positive scalar reporting factors overlap:
+their respective centers have log difference 2η |(A h)_e|≤2η,
+precisely the log ratio of 1+ε to 1−ε. Pick any common scalar
+in each intersection and multiply it by L_e. These full operator
+reports are feasible at both metrics, with each error matrix
+proportional to its actual baseline operator, and the chosen
+pair and reports are fixed before randomization. The two risk
+values have maximum at least half the target separation,
+which is η ell^T h. This proves (1). The fixed-volume extension
+preserves exactly the same scalar factors and lower pair.
+
+If ell is outside the row space there is h∈ker A with ell^T h≠0.
+Two fixed nearby parameter vectors in this direction have the
+same exact operator data and separated target values, giving
+strict positive minimax error even at zero noise. This connects
+the exact signed-cycle and parity criteria to optimal statistical
+calibration on their same physical realizations.
