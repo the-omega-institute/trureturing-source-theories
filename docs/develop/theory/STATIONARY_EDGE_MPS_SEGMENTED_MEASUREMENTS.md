@@ -976,3 +976,129 @@ The analytic reconstruction, sparse-supply theorem and retained-spectrum test us
 The segmented supply model comes from §§9–12, and the all-schedule quadratic floor and physical comparison come from Theorem 13.1 and Proposition 14.1. [Theory #156](https://github.com/the-omega-institute/trureturing-source-theories/pull/156) · [Theory #174](https://github.com/the-omega-institute/trureturing-source-theories/blob/b53351533dd1aed9e6c0736bab062b83d4cc35f5/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L556)
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Enlarged intermediate denominator interval
+
+Use the stationary three-state column-transition model of §1, the frame classes at $0$ and $h$ with both physical orientations, and the actual sector spectra and common scalar floor of §15. Fix $0<h\le1$. Each hypothesis uses one shared frame across all true blocks. Allow any two independent Borel probability priors on their frames. A deterministic supply $\mathcal S$ consists of $B$ positive integer lengths $\ell_b$. Write $T=\sum_b\ell_b$, $E=E_{\rm pair}(h)=-2\log\max_{M,M'}\rho((\sqrt{M_{ij}M'_{ij}})_{ij})$ and let $c_h$ be the remainder constant of (15.1). The maximum is over the two physical frame classes. Use the actual positive eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$ in each true endpoint tuple $z$, with the true sector masses included. Let $x=\lambda_i+\mu_j$, $w=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2$ and sum over $z,i,j$. Then
+
+$$
+ F_{\mathcal S}(q)=\sum w\frac{q^2}{(x+q)^2},\qquad
+ W_{\mathcal S}(q)=\sum_{x\le q}w,\qquad
+ K_{\mathcal S}=\sum\frac{w}{x}.
+$$
+
+Let $k(h)$ be the seven-edge overlap constant of §17, including its lower cutoff $1/2$, so the previous gain is $g(h)=-2\log k(h)/(7\cdot2000)$. Let $\kappa(h)=\min\{k(h),k_{\rm plane}(h)\}$ with $k_{\rm plane}$ specified below. All bounds also hold with $\kappa=k$ and the corresponding $g_{\rm new}$ and $s_{\rm new}$. Define
+
+$$
+\begin{aligned}
+ N&=\sum_b\lfloor\ell_b/7\rfloor,\qquad D_T=9^B\binom{T+8}{8},\\
+ p_*&=\frac{224336663936}{5635986328125},\qquad
+ d(t\|p)=t\log(t/p)+(1-t)\log((1-t)/(1-p)),\\
+ d(t_h\|p_*)&=7E,\qquad \frac1{29}<t_h<p_*,\\
+ g_{\rm new}(h)&=-\frac{2t_h}{7}\log\kappa(h)>\frac{2000}{29}g(h),\qquad
+ s_{\rm new}(h)=\max\{0,E-g_{\rm new}(h)\}.
+\end{aligned}
+$$
+
+**Theorem 19.1 (Literal intermediate-band floor bound).** For every finite supply above, every $0<t<p_*$ and $q,q_0>0$, the solution $t_h$ is unique on the stated interval and the actual mixtures satisfy
+
+$$
+\begin{aligned}
+ F_{\mathcal S}(q)
+ &\le \frac{D_T}{2}q^2\kappa^{2tN}+\frac q2 e^{-N d(t\|p_*)},
+ & W_{\mathcal S}(q)&\le4F_{\mathcal S}(q),\\
+ \sum_{\min(\lambda_i,\mu_j)\le q_0}\frac{w}{x}
+ &\le 2D_Tq_0\kappa^{2tN}+2 e^{-N d(t\|p_*)}.
+\end{aligned}
+\tag{19.1}
+$$
+
+For every deterministic supply with $B=o(T)$, the literal common $q=e^{-sT}$ gives, uniformly in both priors and all $s\ge s_{\rm new}(h)$,
+
+$$
+ F_{\mathcal S}(e^{-sT}),\ W_{\mathcal S}(e^{-sT})
+ \le \exp[-(E+s)T+O_h(B+\log(T+1))].
+ \tag{19.2}
+$$
+
+At $q_0=e^{-s_{\rm new}(h)T}$ the weighted sum in (19.1) and $\int_0^{q_0}F_{\mathcal S}(q)\,dq/q^2$ are both at most $\exp[-ET+O_h(B+\log(T+1))]$.
+
+**Proof.** In a normalized seven-edge bridge let $L=1+2r$, $m=8/25$ and $C_\delta=1/3+r^2(1+\delta)^2/(6L^2)$. In each orientation the diagonal entries of $M(W,\delta)$ have sum $L$, squared sum $L^2C_\delta$ and individual lower bound $1/3$. Every entry is at least $m$. For each endpoint pair $(i,j)$ there are exactly two loopless three-edge backbones that visit all three vertices. At $i=j$ they are the two three-cycles. At $i\ne j$, with third vertex $k$, they are $(j,k,j,i)$ and $(j,i,k,i)$. For each backbone, the three profiles with four loops at one vertex have multiplicities $(5,1,1)$. The three profiles with two loops at each of two vertices have multiplicities $(3,3,1)$. Let $u$ be the sum of the basis-word averages for the first three profiles and $v$ twice the corresponding sum for the second three. They are orthogonal with squared norms $(S,V)=(11/5,20/3)$. At $i\ne j$ also use the two-edge backbone $(j,k,i)$ padded by one loop at any of its vertices. In each of the three choices the additional four-loop profiles have multiplicities one and $(S,V)=(3,12)$. The odd loop count identifies the padding vertex and deleting the loops identifies the backbone. Thus the witnesses have disjoint physical word supports within each sector.
+
+For a bridge $\psi$ of closure $\delta$, one has $\langle u,\psi\rangle=C_\delta L^2f$ and $\langle u+v,\psi\rangle=L^2f$. Here $f^2$ is the backbone transition product including any padding loop, divided by $(M^7)_{ij}$. The vector $u-C_\delta(u+v)$ annihilates the closure-$\delta$ span, so $u+v$ is orthogonal to the intersection of the two spans. Each normalized witness therefore contributes to the lower bound for the squared projection onto the intersection complement. It also contributes for the projection onto the sum of the witness planes $\operatorname{span}(u,v)$. Let $p_{ij}(M)$ be the probability in the selected scheme. Multiplying its witness lower bound by the true bridge mass and summing at each starting vertex gives
+
+$$
+\begin{aligned}
+ (M^7)_{ij}p_{ij}(M)&\ge L^4\left(\frac{30}{133}m^3+\mathbf 1_{i\ne j}\frac{m^2}{15}\right),\\
+ \sum_i(M^7)_{ij}p_{ij}(M)&\ge L^4\left(\frac{90}{133}m^3+\frac{2}{15}m^2\right)=p_*.
+\end{aligned}
+$$
+
+In a witness plane the projected class lies in the line orthogonal to $(1-C_\delta)u-C_\delta v$. Define $k_{\rm plane}$ as the maximum over the two norm pairs above of the positive cosines between the two class normals. The cosine squared in each case is
+
+$$
+ 1-\frac{SV(C_h-C_0)^2}
+ {((1-C_0)^2S+C_0^2V)((1-C_h)^2S+C_h^2V)}.
+$$
+
+The inner product of the normals is positive and their determinant is nonzero, so $0<k_{\rm plane}<1$. Choose the projection scheme with the smaller overlap constant and use the orthogonal plane outcomes separately in the plane scheme.
+
+Cut each true block internally into seven-edge windows and its possible remainder. Conditional on the cut vertices, the fixed-frame vector is a tensor product of normalized bridges. The cut tuples have the actual Markov law with transfer $M^7$ and one stationary initial factor per true block. If $X$ counts informative outcomes, for $0<\xi<1$ its moment is the contraction of the transfers $(M^7)_{ij}[1-(1-\xi)p_{ij}(M)]$ over the windows. Each column sums to at most $1-(1-\xi)p_*$. The tail bound $\Pr_M(X<tN)\le e^{-N d(t\|p_*)}$ follows by Markov's inequality at $\xi=t(1-p_*)/[p_*(1-t)]$. This estimate averages over either prior.
+
+Let $Q_-$ project onto patterns with $X<tN$ in the orthogonal sum over legal cut tuples and $Q_+$ onto the complementary patterns. For each retained pattern the projected class spaces are contained in tensor products of local class images. The product of their projectors has norm at most $\kappa^{tN}$ by the local angle bound and tensor multiplication. Orthogonality of the cut tuples and patterns gives $\|P_{U_z} Q_+ P_{V_z}\|\le\kappa^{tN}$ for the original mixture ranges $U_z,V_z$, with the inner product through $Q_+$ taken in the original physical space. For each true tuple an amplitude depends on its legal path through the nine aggregate directed-edge counts, so the rank of either mixture is at most $\binom{T+8}{8}$. Summing the squared Hilbert–Schmidt bounds over the $9^B$ true endpoint tuples gives $D_T\kappa^{2tN}$. The trace of each mixture against $Q_-$ is bounded by the tail probability. These bounds also hold for $N=0$, when $Q_-$ vanishes on legal words.
+
+Split each inner product through $Q_++Q_-$ and use $|\alpha+\beta|^2\le2|\alpha|^2+2|\beta|^2$. The floor weights $q^2\lambda_i\mu_j/(x+q)^2$ are at most $q^2/4$ and at most $q\lambda_i/4$, respectively. Apply the Hilbert–Schmidt bound and Bessel's inequality to obtain (19.1) for the floor. For the weighted sum use $\lambda_i\mu_j/x\le q_0$ on the stated index set and $\lambda_i\mu_j/x\le\lambda_i$ for the low-count term. The floor multiplier is at least $1/4$ when $x\le q$.
+
+The deficit bound of §15 at a common frame gives $0<E\le158/3110321$. For $t=1/29$ the Bernoulli entropy variational bound at $\xi=7/8$, with $\log(8/7)\le275/2058$, gives
+
+$$
+ d(1/29\|p_*)\ge\frac{p_*}{8}-\frac{275}{2058\cdot29}
+ =\frac{41237118964723}{112122312011718750}
+ >\frac{73}{200000}>7\frac{158}{3110321}.
+$$
+
+The entropy strictly decreases to zero on $(0,p_*)$. This proves existence and uniqueness of $t_h$ and the strict gain by $t_h>1/29$, $\kappa\le k<1$ and the exact fraction $1/2000$ in §17. Using $7N\ge T-6B$, (19.1) at $t_h$ gives the explicit estimate
+
+$$
+ F_{\mathcal S}(q)\le
+ \tfrac12\binom{T+8}{8} e^{(\log 9+6g_{\rm new})B}q^2e^{-g_{\rm new}T}
+ +\tfrac12 e^{6EB}q e^{-ET}.
+ \tag{19.3}
+$$
+
+At the same $q=e^{-sT}$ in every true tuple the first term has rate $2s+g_{\rm new}\ge E+s$ if $s\ge s_{\rm new}$. The second term has rate $E+s$. The weighted sum uses the same rate calculation with one fewer factor of $q_0$. For the low-floor integral use $F_{\mathcal S}(q)\le D_Tq^2/4$ below $e^{-ET}$ by the floor weight and Bessel. Integrate (19.3) on $[e^{-ET},q_0]$, where the linear term costs at most $ET$. This proves the assertions. $\square$
+
+For finite segmentation the inequalities $Nd(t\|p_*)\ge ET$ and $sT\ge ET+\log D_T+2tN\log\kappa$ suffice for $F_{\mathcal S}(e^{-sT})\le e^{-(E+s)T}$. The separate boundary estimate from §13 also suffices when $d_*B\ge sT$, with $E_{\rm ref}$ in place of $E$. On sparse supplies, replacing $E$ by $E_{\rm ref}$ in (19.2) costs $O_h(B)$ by the transfer comparison. More generally, for fixed $0<t<t_h$ put $d_t=d(t\|p_*)/7$ and $g_t=-2t\log\kappa/7$. If $B/T\le\beta\le(d_t-E)/(6d_t)$ and $s\ge\max\{0,E-g_t+\beta(\log 9+6g_t)\}$, (19.1) gives the linear floor bound with $O(\log(T+1))$ overhead. For each fixed $s>s_{\rm new}(h)$ these conditions allow some $\beta>0$.
+
+## 20. Full-mixture collective risk and the remaining band
+
+**Proposition 20.1 (Real collective POVM on the full mixtures).** For the actual trace-one mixtures $A_{\mathcal S},B_{\mathcal S}$ let $C=A_{\mathcal S}+B_{\mathcal S}$. On its support the effects are
+
+$$
+ C^{-1/2}A_{\mathcal S}C^{-1/2},\qquad
+ C^{-1/2}B_{\mathcal S}C^{-1/2}.
+$$
+
+Complete the first effect by adding the orthogonal-complement projector. This real binary POVM has equal-weight Bayes error at most $4K_{\mathcal S}$ for the two arbitrary independent priors. On $B=o(T)$,
+
+$$
+ K_{\mathcal S}\le \exp\left[-T\min\left\{E,\frac{E+c_h+g_{\rm new}(h)}{2}\right\}
+      +O_h(B+\log(T+1))\right].
+ \tag{20.1}
+$$
+
+For the two physical Haar priors the same test has maximum of the two worst conditional errors at most $C_h(T+1)K_{\mathcal S}$. It achieves the pair exponent on sparse supplies if $c_h+g_{\rm new}(h)\ge E$.
+
+**Proof.** The effects are positive, real and sum to the support projector before completion. Proposition 14.1 gives the error bound for these full mixtures. In its Gram argument the squared Hilbert–Schmidt norm of one off-diagonal block of the grouped square root is the equal-weight error. Interpolating from the block-diagonal Gram to the full Gram, the squared derivative norm is at most $2K_{\mathcal S}/(1-t)$ at interpolation parameter $t<1$. Integrating and using equality of the two off-diagonal block norms gives the factor $4$. The Haar Loewner comparison of §14 transfers this to the stated worst conditional bound. A maximizing fixed pair gives the converse pair exponent, using even one true tuple and its squared unnormalized overlap.
+
+By termwise integration, $K_{\mathcal S}=\int_0^\infty F_{\mathcal S}(q)\,dq/q^2$. On $e^{-ET}\le q\le1$ combine (15.1) for arbitrary priors, in the form $A_0q+A_1$, with (19.3), in the form $L_0q^2+L_1q$. The rates of $A_0,A_1,L_0,L_1$ are $E,E+c_h,g_{\rm new},E$ up to the stated overhead. Their minimum is at most $(A_0+L_1)q+\min\{A_1,L_0q^2\}$. The linear term costs $ET$ and the integral of the minimum against $dq/q^2$ over all positive $q$ is $2\sqrt{A_1L_0}$. Below $e^{-ET}$ use $D_Tq^2/4$ and above $1$ use $\operatorname{Tr}(A_{\mathcal S}B_{\mathcal S})\le4^{-B}e^{-ET}$. This proves (20.1). $\square$
+
+The old band $c_h<s<E-g(h)$, when nonempty, gains precisely its intersection with $s\ge s_{\rm new}(h)$ from (19.2), including $s=s_{\rm new}(h)$ if it lies in the old band. This intersection has positive width because $s_{\rm new}(h)<E-g(h)$. Equations (15.1) and (19.1) control the weighted sums at $x\ge e^{-c_hT}$ and $x\le e^{-s_{\rm new}(h)T}$, respectively. The residual interval $c_h<s<E-g_{\rm new}(h)$ remains open whenever nonempty. The estimates leave open whether $c_h+g_{\rm new}(h)\ge E$ for every $h$.
+
+With both Haar priors, (15.3) still gives $F_{\mathcal S}(e^{-sT})\ge \exp[-(E+2s)T-O_h(B+\log(T+1))]$. The matching Haar upper exponent on the newly covered portion of the old band remains open. The parent upper bound for both Haar priors already gives the matching rate for $2s\le c_h$.
+
+## 21. Intermediate-band provenance and verification
+
+The proof extends the same physical experiment in Theory #198 §17. Its new steps are the disjoint loop-profile witnesses, the column-sum moment bound under the actual cut-vertex law and the explicit plane angles. The independent audit verifies the argument, includes a separate enumeration of the nine sectors and identifies the probability in each projection scheme explicitly. The exact replay checks the finite path counts, witness weights at a physical transition, the angle identity at rational contrasts and the rational threshold. The symbolic proof treats all fixed $0<h\le1$ and both orientations. [Theory #198 §17](https://github.com/the-omega-institute/trureturing-source-theories/blob/91f44f92ddff6aedcd52d2590c7f338009b2119a/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md#L939) · [Proof](../mps-intermediate-denominator-band-20261202/proof.txt) · [Independent audit](../mps-intermediate-denominator-band-20261202/audit.txt) · [Exact replay](../mps-intermediate-denominator-band-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）

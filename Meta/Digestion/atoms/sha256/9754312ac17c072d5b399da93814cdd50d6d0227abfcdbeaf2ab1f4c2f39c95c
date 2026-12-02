@@ -1,0 +1,23 @@
+## 19. Enlarged intermediate denominator interval
+
+Use the stationary three-state column-transition model of §1, the frame classes at $0$ and $h$ with both physical orientations, and the actual sector spectra and common scalar floor of §15. Fix $0<h\le1$. Each hypothesis uses one shared frame across all true blocks. Allow any two independent Borel probability priors on their frames. A deterministic supply $\mathcal S$ consists of $B$ positive integer lengths $\ell_b$. Write $T=\sum_b\ell_b$, $E=E_{\rm pair}(h)=-2\log\max_{M,M'}\rho((\sqrt{M_{ij}M'_{ij}})_{ij})$ and let $c_h$ be the remainder constant of (15.1). The maximum is over the two physical frame classes. Use the actual positive eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$ in each true endpoint tuple $z$, with the true sector masses included. Let $x=\lambda_i+\mu_j$, $w=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2$ and sum over $z,i,j$. Then
+
+$$
+ F_{\mathcal S}(q)=\sum w\frac{q^2}{(x+q)^2},\qquad
+ W_{\mathcal S}(q)=\sum_{x\le q}w,\qquad
+ K_{\mathcal S}=\sum\frac{w}{x}.
+$$
+
+Let $k(h)$ be the seven-edge overlap constant of §17, including its lower cutoff $1/2$, so the previous gain is $g(h)=-2\log k(h)/(7\cdot2000)$. Let $\kappa(h)=\min\{k(h),k_{\rm plane}(h)\}$ with $k_{\rm plane}$ specified below. All bounds also hold with $\kappa=k$ and the corresponding $g_{\rm new}$ and $s_{\rm new}$. Define
+
+$$
+\begin{aligned}
+ N&=\sum_b\lfloor\ell_b/7\rfloor,\qquad D_T=9^B\binom{T+8}{8},\\
+ p_*&=\frac{224336663936}{5635986328125},\qquad
+ d(t\|p)=t\log(t/p)+(1-t)\log((1-t)/(1-p)),\\
+ d(t_h\|p_*)&=7E,\qquad \frac1{29}<t_h<p_*,\\
+ g_{\rm new}(h)&=-\frac{2t_h}{7}\log\kappa(h)>\frac{2000}{29}g(h),\qquad
+ s_{\rm new}(h)=\max\{0,E-g_{\rm new}(h)\}.
+\end{aligned}
+$$
+

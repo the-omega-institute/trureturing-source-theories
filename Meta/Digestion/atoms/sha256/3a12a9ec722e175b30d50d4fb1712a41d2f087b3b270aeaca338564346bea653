@@ -1,0 +1,25 @@
+**Proposition 20.1 (Real collective POVM on the full mixtures).** For the actual trace-one mixtures $A_{\mathcal S},B_{\mathcal S}$ let $C=A_{\mathcal S}+B_{\mathcal S}$. On its support the effects are
+
+$$
+ C^{-1/2}A_{\mathcal S}C^{-1/2},\qquad
+ C^{-1/2}B_{\mathcal S}C^{-1/2}.
+$$
+
+Complete the first effect by adding the orthogonal-complement projector. This real binary POVM has equal-weight Bayes error at most $4K_{\mathcal S}$ for the two arbitrary independent priors. On $B=o(T)$,
+
+$$
+ K_{\mathcal S}\le \exp\left[-T\min\left\{E,\frac{E+c_h+g_{\rm new}(h)}{2}\right\}
+      +O_h(B+\log(T+1))\right].
+ \tag{20.1}
+$$
+
+For the two physical Haar priors the same test has maximum of the two worst conditional errors at most $C_h(T+1)K_{\mathcal S}$. It achieves the pair exponent on sparse supplies if $c_h+g_{\rm new}(h)\ge E$.
+
+**Proof.** The effects are positive, real and sum to the support projector before completion. Proposition 14.1 gives the error bound for these full mixtures. In its Gram argument the squared Hilbert–Schmidt norm of one off-diagonal block of the grouped square root is the equal-weight error. Interpolating from the block-diagonal Gram to the full Gram, the squared derivative norm is at most $2K_{\mathcal S}/(1-t)$ at interpolation parameter $t<1$. Integrating and using equality of the two off-diagonal block norms gives the factor $4$. The Haar Loewner comparison of §14 transfers this to the stated worst conditional bound. A maximizing fixed pair gives the converse pair exponent, using even one true tuple and its squared unnormalized overlap.
+
+By termwise integration, $K_{\mathcal S}=\int_0^\infty F_{\mathcal S}(q)\,dq/q^2$. On $e^{-ET}\le q\le1$ combine (15.1) for arbitrary priors, in the form $A_0q+A_1$, with (19.3), in the form $L_0q^2+L_1q$. The rates of $A_0,A_1,L_0,L_1$ are $E,E+c_h,g_{\rm new},E$ up to the stated overhead. Their minimum is at most $(A_0+L_1)q+\min\{A_1,L_0q^2\}$. The linear term costs $ET$ and the integral of the minimum against $dq/q^2$ over all positive $q$ is $2\sqrt{A_1L_0}$. Below $e^{-ET}$ use $D_Tq^2/4$ and above $1$ use $\operatorname{Tr}(A_{\mathcal S}B_{\mathcal S})\le4^{-B}e^{-ET}$. This proves (20.1). $\square$
+
+The old band $c_h<s<E-g(h)$, when nonempty, gains precisely its intersection with $s\ge s_{\rm new}(h)$ from (19.2), including $s=s_{\rm new}(h)$ if it lies in the old band. This intersection has positive width because $s_{\rm new}(h)<E-g(h)$. Equations (15.1) and (19.1) control the weighted sums at $x\ge e^{-c_hT}$ and $x\le e^{-s_{\rm new}(h)T}$, respectively. The residual interval $c_h<s<E-g_{\rm new}(h)$ remains open whenever nonempty. The estimates leave open whether $c_h+g_{\rm new}(h)\ge E$ for every $h$.
+
+With both Haar priors, (15.3) still gives $F_{\mathcal S}(e^{-sT})\ge \exp[-(E+2s)T-O_h(B+\log(T+1))]$. The matching Haar upper exponent on the newly covered portion of the old band remains open. The parent upper bound for both Haar priors already gives the matching rate for $2s\le c_h$.
+
