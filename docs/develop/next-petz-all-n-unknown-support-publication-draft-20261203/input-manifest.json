@@ -1,0 +1,126 @@
+{
+  "schema": "petz-all-n-local-inputs-v1",
+  "theory_repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "theory_pin": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+  "predecessor_pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/250",
+  "main_repository": "/Users/macstudio/omega/trureturing",
+  "main_pin": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md",
+  "atomizer": "generic-v1",
+  "predecessor": {
+    "packet_path": "../pinned/predecessor.txt",
+    "git_blob": "d166b78324b636a0e6522e1f62352e72bf444bef",
+    "bytes": 60694,
+    "lines": 865,
+    "sha256": "4137b0c929caf453b789365708a1dac72bbfb036b92797af6c9d4b845e99da3a",
+    "last_section": 143
+  },
+  "source_metadata": {
+    "repository_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/source.toml",
+    "packet_path": "../pinned/source.toml",
+    "git_blob": "1f619c9cb543381e4660e10ef622715840018579",
+    "bytes": 264,
+    "lines": 5,
+    "sha256": "29a2ea5d533a2cba934b81874d8317bca71c329012587bb307b18be7a7416755"
+  },
+  "companions": [
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/quadratic-kernel-obstruction.txt",
+      "packet_path": "companions/next-petz-finite-schur-boundary-20261203/quadratic-kernel-obstruction.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/quadratic-kernel-obstruction.txt",
+      "bytes": 3551,
+      "lines": 67,
+      "sha256": "0672d053a34364672687d2971538a32b6ed0ec68d7acf277fd2ac38caac9f2c3"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-finite-schur-boundary-20261203/odd-support-spectral-obstruction.txt",
+      "packet_path": "companions/next-petz-finite-schur-boundary-20261203/odd-support-spectral-obstruction.txt",
+      "repository_destination": "docs/develop/next-petz-finite-schur-boundary-20261203/odd-support-spectral-obstruction.txt",
+      "bytes": 9802,
+      "lines": 191,
+      "sha256": "867b242f1902db4cab882aa194bab72b3fe3c4614e5b040afb819928766ed884"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-all-n-unknown-support-audit-20261203/audit-result.txt",
+      "packet_path": "companions/next-petz-all-n-unknown-support-audit-20261203/audit-result.txt",
+      "repository_destination": "docs/develop/next-petz-all-n-unknown-support-audit-20261203/audit-result.txt",
+      "bytes": 21679,
+      "lines": 526,
+      "sha256": "aad1f181d6249f725e752383980228d6f7b4ecfa9c934ddf99d3ed1575080d71"
+    }
+  ],
+  "main_inputs": [
+    {
+      "path": "D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean",
+      "git_blob": "d1f3e8d2e309557e6ddf87588d8c2799a372f423",
+      "bytes": 10370,
+      "lines": 210,
+      "sha256": "e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9",
+      "role": "Definitions partialTracePetz and petzBlocks, theorem partialTracePetz_joint: implementation reference for the ordinary faithful block formula.",
+      "verification": "immutable source read only; no compilation"
+    },
+    {
+      "path": "D5/S3/Quantum/Recovery/ReferencePetzChannel.lean",
+      "git_blob": "ecee47df105cf30d9562b0b122e6e203397e3f37",
+      "bytes": 9848,
+      "lines": 218,
+      "sha256": "4234b51641421985a60effc013cafe40496303efac95fa43476be24a37d100aa",
+      "role": "Background for completed Petz-channel convention; no singular completion is needed.",
+      "verification": "immutable source read only; no compilation"
+    },
+    {
+      "path": "D5/S3/Quantum/Schatten/CompoundMatrices.lean",
+      "git_blob": "93c79f2bd378132e971d01ba74ff8ba141bb4b2b",
+      "bytes": 41216,
+      "lines": 682,
+      "sha256": "4230a8981cc7b56ad9073e2e599c1a3124a54442f0199ab8deec8a6cfd136145",
+      "role": "Existing compound-matrix algebra; new ordered-minor positivity is proved analytically in the supplied audit.",
+      "verification": "immutable source read only; no compilation"
+    }
+  ],
+  "pinned_guidance": [
+    {
+      "repository_path": "AGENTS.md",
+      "packet_path": "pinned/guidance/AGENTS.txt",
+      "git_blob": "79ccfcddb460b4be4beb49a3689730bec66de40d",
+      "bytes": 566,
+      "lines": 5,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    },
+    {
+      "repository_path": "README.md",
+      "packet_path": "pinned/guidance/README.txt",
+      "git_blob": "a3e3d4ff8c9af75cd356243090a65170fc6d1e58",
+      "bytes": 6880,
+      "lines": 68,
+      "sha256": "6b3c9fd803cfe1701379d2c0d045cce126c9cf85faa4dd506848bca9705d6d5a"
+    },
+    {
+      "repository_path": "skills/theory-volume-template/SKILL.md",
+      "packet_path": "pinned/guidance/skills/theory-volume-template/SKILL.txt",
+      "git_blob": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+      "bytes": 11083,
+      "lines": 177,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "repository_path": "skills/theory-volume-template/APPEND.md",
+      "packet_path": "pinned/guidance/skills/theory-volume-template/APPEND.txt",
+      "git_blob": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+      "bytes": 2810,
+      "lines": 59,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "repository_path": "skills/codex-theory-ingest/SKILL.md",
+      "packet_path": "pinned/guidance/skills/codex-theory-ingest/SKILL.txt",
+      "git_blob": "2bdb3e83d420d7cf5468c06617ccf31a9c808aa2",
+      "bytes": 1224,
+      "lines": 14,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    }
+  ],
+  "attribution": "The two supplied original constructions and constants are independently accepted by the supplied complete analytic audit. This packet is an editorial delivery; no fresh independent worker or Lean verification is claimed.",
+  "execution_scope": "Only local research-directory writes; no builds, checkout changes, new trees, workers, native intake or GitHub writes."
+}

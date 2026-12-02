@@ -1,0 +1,191 @@
+Odd-N spectral obstruction to exact common pair-floor decoding
+3 December 2026
+
+Fix q in (0,1) and odd N>=3. In the genuine physical three-label
+ordinary Petz model of proof.txt, a common decoder cannot attain each
+physical recovered pair floor at more than 2N distinct faithful
+support values. Thus the unknown-support obstruction holds for every
+N>=2, combining the stronger even cap 3N/2 in
+quadratic-kernel-obstruction.txt. The source error is unrestricted.
+N=1 admits the common diagonal midpoint for every faithful p.
+All target states and recovered counts below are the actual ones.
+
+1. Exact face identities as polynomials
+
+As in the even-N proof, put y=alpha_N/2>0, x=1-p, z=p, and write the
+fixed-N recovered qubits as H_±(p)=[[x,±y],[±y,z]]. The recovered
+retained count law is exactly Bin(N,p), with p affine and injective
+in the support m. The common Schur transform, parity averaging and
+real averaging produce positive trace-one row arrays A_k independent
+of p, with recovered output
+    W(p)=sum_k binom(N,k) p^k (1-p)^(N-k) A_k.
+Targets are the exact spin blocks
+    T_L(H)=m_L det(H)^L Sym^(N-2L)(H)
+where m_L=binom(N,L)-binom(N,L-1). Use J_L=diag((-1)^j) within L.
+All matrix entries in W and the target spin blocks are real
+polynomials of degree at most N. W(0)=A_0 is positive of trace one,
+whether or not p=0 is physically faithful.
+
+In block L write
+ T_L(H_+)=[[E_L,B_L],[B_L^t,O_L]],   W_L=diag(W_E,L,W_O,L);
+ X_L=W_E,L−E_L,   Y_L=W_O,L−O_L.
+For odd N the even and odd spaces have the same dimension.
+At faithful p the matrix H_+(p) is positive definite with positive
+off-diagonal y. All entries and all ordered minors of its symmetric
+power in the ordered normalized weight basis are positive. Here is
+the short derivation needed for the square B_L. Since log H is a
+linear combination of I and H with positive H coefficient, its
+off-diagonal is positive. The infinitesimal symmetric-power matrix
+for log H has strictly positive sub- and super-diagonal and zero
+other off-diagonals. In the increasing-subset exterior-power basis,
+its infinitesimal compound moves one index one step into a vacancy,
+with positive sign, and these moves connect all subsets. Adding a
+scalar to the diagonal and expanding the exponential shows that
+each compound of Sym^n(H) has strictly positive entries. This gives
+all ordered minors, and multiplication by the positive spin
+factor retains them. In particular square B_L is invertible
+(use the even rows and odd columns) at every faithful p.
+
+If a decoder attains the pair floor at such p, saturation of the
+trace dual inequality for both differences against sign of the
+recovered pair difference gives the exact pair face from
+parity-face.txt. In particular X_L=U_L Y_L U_L^t for the square
+orthogonal polar isometry U_L of B_L. This follows directly from
+commutation with the sign matrix [[0,U_L],[U_L^t,0]], after
+subtracting the target off-diagonal B_L which already commutes.
+Hence the following polynomial identities hold at every support
+where the floor is attained:
+    Tr X_L = Tr Y_L       (every L),
+    Tr X_(L0)² = Tr Y_(L0)²,     L0=(N-3)/2.          (1)
+Their degrees are at most N and 2N respectively. If the decoder
+attains the pair floor at more than 2N distinct valid p, every
+identity in (1) holds as a polynomial and may be evaluated at
+p=0. At L0, n=N−2L0=3, the two parity matrices have dimension
+two. Equality of trace and trace of square there gives exactly
+equal eigenvalue multisets, by the quadratic characteristic
+polynomial. At p=0 no full-rank/polar continuation is assumed:
+only the displayed polynomial identities are continued.
+
+2. Positivity of the Bernstein endpoint row forbids (1)
+
+All following target blocks are polynomial evaluations at p=0.
+Write H=H_+(0)=[[1,y],[y,0]], det H=−y². We shall use the two
+explicit sums
+    sum_L Tr(E_L+O_L)=1,
+    sum_L |Tr(E_L−O_L)|=1.                              (2)
+The first follows because the Schur decomposition represents the
+actual tensor operator H^⊗N even for this polynomial evaluation,
+whose trace is (Tr H)^N=1. To see the second, note that
+  Tr(E_L−O_L)=m_L det(H)^L Tr Sym^(N-2L)(ZH).
+The physical Z^⊗N in this spin decomposition has the extra
+det(Z)^L=(-1)^L factor. Both eigenvalues of ZH are positive:
+they are (1±sqrt(1−4y²))/2 and 0<y<1/2. Thus the trace of every
+symmetric power of ZH is positive. Consequently
+|Tr(E_L−O_L)|=(-1)^L Tr(E_L−O_L).
+After summing this is exactly
+Tr[Z^⊗N H^⊗N]=(Tr ZH)^N=1. This proves (2).
+
+At p=0 let t_L=Tr X_L=Tr Y_L, forced by (1).
+Because W_E,L=E_L+X_L and W_O,L=O_L+Y_L are positive,
+   t_L >= max(-Tr E_L,-Tr O_L)
+       = [-Tr(E_L+O_L)+|Tr(E_L−O_L)|]/2.
+By (2) the sum of the lower bounds is zero. On the other hand
+sum_L t_L=0 exactly because W(0) is trace one, the evaluated
+target trace is one, and Tr(W−T)=2 sum_L t_L. Thus every block
+would have to attain its trace lower bound.
+
+Now examine L0, with n=3. In the even basis of weights 0,2 and
+odd basis 1,3 the blocks are, with g=m_L0(-y²)^L0 nonzero,
+    E_L0=g [[1,sqrt(3)y²],[sqrt(3)y²,0]],
+    O_L0=g [[2y²,0],[0,0]].
+These entries follow by pairing disjoint supports of ones and
+normalizing the symmetric weight basis. Before multiplying by g,
+E has one positive and one negative eigenvalue and trace 1;
+O is positive semidefinite of trace 2y²<1.
+
+If g>0, equality in the trace lower bound would give the
+positive matrix W_O,L0 trace zero. It must be zero, so
+Y_L0=−O_L0 is negative semidefinite. Yet X_L0>=−E_L0 has a
+positive eigenvalue, because −E_L0 has one. This contradicts
+equal eigenvalue multisets of X_L0,Y_L0 from (1).
+If g<0, equality would give W_E,L0=0, so X_L0=−E_L0 has a
+negative eigenvalue. But Y_L0>=−O_L0>=0. This is the same
+contradiction. Thus more than 2N supports are impossible.
+
+3. Consequences and the N=1 boundary
+
+For fixed N>=2, a common decoder cannot attain all recovered pair
+floors on any positive-width interval of valid supports, even if the
+interval width varies in N and only recovered targets matter.
+On a closed such interval compactness of the finite row set and
+continuity of all recovered distances imply a strictly positive
+minimum of the maximal excess over the pointwise floor. The
+quantitative even-N lower bound is separate. The proof above does not
+estimate a sharp excess rate for odd N or attain the finite
+cardinality cap.
+
+At N=1 the output row k=0 can be P(e_0), and row k=1 can be P(e_1).
+Their average is exactly diag(1-p,p), the physical midpoint of H_±.
+Thus both recovered errors equal the pair floor for every faithful p.
+The claim for N>=2 cannot be extended to one copy.
+
+4. A quantitative odd-N bound on a closed support interval
+
+Let I=[p_-,p_+] be a faithful interval and let Z_I=(p_-+p_+)/(p_+-p_-).
+Write C_j=T_j(Z_I) for its exterior Chebyshev factors. Use E,O
+for the evaluated n=3 blocks at p=0 above and set
+M_0=1+||E||_1+||O||_1. Let lambda>0 be -lambda_min(E) if g>0,
+or -lambda_min(-E) if g<0. Every common decoder has maximal
+recovered excess epsilon bounded below by
+
+  epsilon >= min( lambda/(16 sqrt(2) C_N),
+                  lambda²/( 8 sqrt(2) [8 C_(2N)+2 M_0 C_N]) )².       (3)
+
+Only positivity is needed for this bound; the constants are conservative.
+Here is a direct derivation. At a physical p let F=T(H_+)−W,
+S=sign(T(H_+)−T(H_-)) and P_±=(I±S)/2. For odd N, S is an
+involution on the full spin sum by the square invertibility above.
+Write F=F_+−F_- using positive and negative parts. The trace-norm
+defects of F and the other difference sum to at most 2 epsilon,
+so
+  Tr P_-F_++Tr P_+F_- <= epsilon.
+Hölder for the two positive square roots gives
+||P_+ F P_-||_1<=sqrt(Tr|F| * epsilon)<=sqrt(2 epsilon).
+Indeed apply Hilbert–Schmidt Cauchy–Schwarz to each positive part
+and use the scalar Cauchy–Schwarz inequality to sum its two
+products. In sign coordinates the commutator with S has trace
+norm 4||P_+ F P_-||_1. In parity coordinates its only entries
+are the off-diagonal X_L U_L−U_L Y_L and their signed transposes.
+It follows that
+  sum_L ||X_L−U_L Y_L U_L^t||_1 <= 2 sqrt(2 epsilon).
+In particular the trace differences h_L=Tr X_L−Tr Y_L have
+l1 sum at most 2 sqrt(2 epsilon). For the n=3 block the difference
+h_2=Tr X_L0²−Tr Y_L0² has modulus at most 4 sqrt(2 epsilon):
+both X and Y have operator norm at most one at physical p, as
+differences of positive compressions of unit trace states.
+Apply trace duality to (X−UYU^t) and (X+UYU^t).
+All h_L and h_2 are polynomials of degrees at most N and 2N.
+
+At p=0 set S_0=sum_L |h_L(0)| and H_2=|h_2(0)|.
+By Chebyshev extrapolation on I,
+  S_0 <= 2 sqrt(2 epsilon) C_N,   H_2 <= 4 sqrt(2 epsilon) C_(2N).
+For the sum use the single polynomial with coefficients signs
+of h_L(0). Let t_L=(Tr X_L+Tr Y_L)/2 at p=0.
+Endpoint positivity gives t_L >= b_L−|h_L|/2 with
+b_L=max(-Tr E_L,-Tr O_L). Since both sums of t_L and b_L are zero,
+t_L <= b_L+S_0/2 as well. In the n=3 block the parity state
+forced to have zero trace in the exact proof now has trace at
+most S_0. If g>0, X has largest eigenvalue at least lambda
+and Y has largest eigenvalue at most S_0. If g<0, X has smallest
+eigenvalue at most -lambda+S_0 and Y is positive semidefinite.
+Thus the appropriate extreme eigenvalue discrepancy is at least
+lambda-S_0. The two-by-two quadratic eigenvalue formula bounds
+it above by
+  [S_0+sqrt(2 H_2+M_0 S_0)]/2,
+since |Tr X|+|Tr Y|<=M_0 at this block of W(0) with total trace <=1.
+If sqrt(epsilon) is smaller than both arguments of min in (3),
+then S_0<lambda/8 and 2H_2+M_0 S_0<lambda²/8.
+The discrete lower bound is greater than 7lambda/8 while the
+spectral formula upper bound is less than lambda/2, a contradiction.
+This gives (3). It retains the original recovered error and permits
+the entire physical common decoder class.

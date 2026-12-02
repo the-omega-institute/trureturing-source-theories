@@ -1,0 +1,4 @@
+**proposition 144.2 (One-copy common witness).** At $N=1$, the rows $A_0=|e_0\rangle\langle e_0|$, $A_1=|e_1\rangle\langle e_1|$ give one physical decoder attaining both recovered pair floors at every faithful support.
+
+Proof. Their output is $W(p)=\operatorname{diag}(1-p,p)$. Each difference from $H_\pm$ has eigenvalues $\pm y$, so each full-norm error is $2y=\|H_+-H_-\|_1/2$. Reattaching the fair flag gives the physical decoder. This witness asserts recovered-floor attainment, without a source-error bound.
+

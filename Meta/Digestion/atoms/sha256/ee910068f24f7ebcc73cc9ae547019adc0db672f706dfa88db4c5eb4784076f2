@@ -1,0 +1,52 @@
+**theorem 146.3 (Odd-copy physical positive lower bound).** For odd $N\ge3$, take the endpoint matrices $E,O,g$ of §145 and put
+
+$$
+M_0=1+\|E\|_1+\|O\|_1
+=1+|g|(\sqrt{1+12y^4}+2y^2),\qquad
+\lambda=\frac{|g|}{2}(\sqrt{1+12y^4}-1)>0.
+$$
+
+Then every common physical decoder satisfies
+
+$$
+\varepsilon_J(\mathcal D)\ge
+\min\left\{\frac{\lambda}{16\sqrt2 C_N},
+\frac{\lambda^2}{8\sqrt2(8C_{2N}+2M_0C_N)}\right\}^{\!2}>0.
+$$
+
+Proof. Again reduce and average using the original $\varepsilon$. At each physical $p$, square invertibility from §145 makes $S^2=I$. Put $P_\pm=(I\pm S)/2$. The defect inequality gives
+
+$$
+\operatorname{Tr}(P_-F_+)+\operatorname{Tr}(P_+F_-)\le\varepsilon,
+\qquad \|P_+FP_-\|_1\le\sqrt{2\varepsilon}.
+$$
+
+For the second inequality apply Hilbert--Schmidt Cauchy--Schwarz separately to the two positive parts, then scalar Cauchy--Schwarz to add them, using $\operatorname{Tr}|F|\le2$. In sign coordinates $\|[S,F]\|_1=4\|P_+FP_-\|_1$; in parity coordinates it is twice $\sum_L\|X_LU_L-U_LY_L\|_1$. Consequently
+
+$$
+\sum_L\|X_L-U_LY_LU_L^{\mathsf T}\|_1\le2\sqrt{2\varepsilon},\quad
+\sum_L|h_L(p)|\le2\sqrt{2\varepsilon},\quad
+|h_2(p)|\le4\sqrt{2\varepsilon}.
+$$
+
+The last estimate uses $\|X_L\|_{\rm op},\|Y_L\|_{\rm op}\le1$ at physical $p$ and trace duality applied to $(X-UYU^{\mathsf T})(X+UYU^{\mathsf T})$. Lemma 146.1 at degrees $N,2N$ gives, with endpoint signs $\sigma_L=\operatorname{sign}h_L(0)$ fixed independently of $p$,
+
+$$
+S_0:=\sum_L|h_L(0)|\le2\sqrt{2\varepsilon}C_N,\qquad
+H_2:=|h_2(0)|\le4\sqrt{2\varepsilon}C_{2N}.
+$$
+
+For the first application use the single polynomial $\sum_L\sigma_Lh_L$, avoiding any factor for the number of spins. This is the odd Chebyshev extrapolation; only these scalar polynomials are extrapolated.
+
+At zero set $t_L=(\operatorname{Tr}X_L+\operatorname{Tr}Y_L)/2$. The endpoint trace sums in §145 give $\sum t_L=\sum\beta_L=0$. Positivity implies $t_L\ge\beta_L-|h_L(0)|/2$, hence also $t_L\le\beta_L+S_0/2$. In block $L_0$ the parity state forced to be zero in the exact proof now has trace at most $S_0$. If $g>0$, $\lambda_{\max}(X)\ge\lambda$ and $\lambda_{\max}(Y)\le S_0$. If $g<0$, $\lambda_{\min}(X)\le-\lambda+S_0$ and $Y\ge0$. Thus the relevant ordered eigenvalues differ by at least $\lambda-S_0$ in either sign case.
+
+For two $2\times2$ Hermitian matrices with traces $u,v$ and squared traces $r,s$, their eigenvalues are $(u\pm\sqrt{2r-u^2})/2$ and $(v\pm\sqrt{2s-v^2})/2$. Since $|u-v|\le S_0$, $|r-s|=H_2$ and $|u|+|v|\le M_0$, the inequality $|\sqrt A-\sqrt B|\le\sqrt{|A-B|}$ bounds either ordered eigenvalue discrepancy above by
+
+$$
+\frac{S_0+\sqrt{2H_2+M_0S_0}}2.
+$$
+
+If $\sqrt\varepsilon$ were below both displayed thresholds, then $S_0<\lambda/8$ and $2H_2+M_0S_0<\lambda^2/8$. The positivity lower bound would exceed $7\lambda/8$, while this spectral upper bound would be below $\lambda/2$, a contradiction. This proves the stated bound for the entire physical decoder class.
+
+Both bounds also hold after taking the infimum over physical decoders. For each fixed $N\ge2$ and each stated interval this infimum is strictly positive. No source-error constraint, midpoint assumption, Poisson approximation, or interval width uniform in $N$ enters either proof.
+

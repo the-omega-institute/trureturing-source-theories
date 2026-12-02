@@ -1,0 +1,74 @@
+**theorem 145.1 (All-center unknown-support cardinality bounds).** Fix $q,N$ as above and one physical decoder independent of $m$. The number of distinct faithful supports at which both recovered errors attain the true pointwise floor $d_N(m)$ is at most $3N/2$ for even $N\ge2$, and at most $2N$ for odd $N\ge3$. These are upper bounds; matching constructions are not asserted. Source error is unrestricted.
+
+Proof. Reduce and average by Proposition 144.1. Attainment by the original decoder implies attainment by the same averaged rows, since the pair triangle inequality still bounds their maximum error below by $d_N(m)$. Write $T=T(H_+)$, $T'=T(H_-)$, $D=T-T'$, $S=\operatorname{sign}D$ (zero on its kernel), and $F=T-W$. At an attained support the nonnegative dual defects of $F$ and $D-F$ sum to zero. In fact
+
+$$
+\|F\|_1-\operatorname{Tr}(SF)
+=\operatorname{Tr}((I-S)F_+)+\operatorname{Tr}((I+S)F_-).
+$$
+
+Thus $F_+,F_-$ are supported on the $+1,-1$ eigenspaces of $S$, respectively. In particular $F$ commutes with $S$ and vanishes on $\ker D$. This necessary condition holds for every center, including nonmidpoints.
+
+For even $N=2\ell$, in the highest spin block use orthogonal symmetric products in the tensor inner product and set
+
+$$
+x=1-p,\quad z=p,\quad \delta=xz-y^2,\qquad
+v(p)=(z e_0^2-x e_1^2)^\ell.
+$$
+
+Direct multiplication gives $\operatorname{Sym}^2(H_\pm)(z e_0^2-x e_1^2)=\delta(x e_0^2-z e_1^2)$. Multiplicativity on symmetric products therefore gives
+
+$$
+\operatorname{Sym}^N(H_\pm)v(p)=\delta^\ell(x e_0^2-z e_1^2)^\ell.
+$$
+
+Consequently $v(p)\in\ker D$, it has degree at most $\ell$, $v(0)=(-1)^\ell e_1^N$ has norm one, and $\|v(p)\|\le(z+x)^\ell=1$ on $[0,1]$ by norm contraction of symmetrization. Each attained support is a zero of the vector polynomial
+
+$$
+G(p)=W_{E,0}(p)v(p)-\delta^\ell(x e_0^2-z e_1^2)^\ell,
+\qquad \deg G\le3\ell.
+$$
+
+Here $W_{E,0}$ is the even corner of the highest spin block. At $p=0$, the polynomial target has zero $e_1^N$ diagonal and sends $e_1^N$ to $y^N e_0^N$. If $G(0)=0$, positivity of $W_{E,0}(0)$ with that zero diagonal forces its entire $e_1^N$ column to vanish, contradicting the nonzero $e_0^N$ component. Hence a nonzero scalar component of $G$ has at most $3\ell$ roots. Injectivity of $p(m)$ gives the even cap.
+
+For odd $N$, write in each block
+
+$$
+T_L=\begin{bmatrix}E_L&B_L\\B_L^{\mathsf T}&O_L\end{bmatrix},\qquad
+W_L=\operatorname{diag}(W_{E,L},W_{O,L}),\qquad
+X_L=W_{E,L}-E_L,\quad Y_L=W_{O,L}-O_L.
+$$
+
+At faithful $p$, every ordered minor of $\operatorname{Sym}^n(H_+)$ is strictly positive. Indeed $\log H_+=a_0I+b_0H_+$ with $b_0>0$. Its infinitesimal symmetric-power generator is tridiagonal with positive adjacent entries. In each increasing-subset exterior basis, its infinitesimal compound moves one occupied index one step into a vacancy with positive sign. The move graph is connected. After a scalar diagonal shift the generator is entrywise nonnegative, so its exponential is strictly positive. The exponential compound entries are exactly the ordered minors; the one-dimensional exterior cases are positive as well. The physical spin scalar $\nu_L(\det H_+)^L$ is positive. Since all $n_L$ are odd, their parity corners have equal sizes; the even-row/odd-column minor proves that every $B_L$ is square invertible. Write its polar decomposition $B_L=U_LG_L$ with $U_L$ orthogonal. Commutation with $S$ now implies $X_L=U_LY_LU_L^{\mathsf T}$, as in Proposition 140.2. In particular, at every attained support,
+
+$$
+h_L(p):=\operatorname{Tr}X_L-\operatorname{Tr}Y_L=0\quad(\text{all }L),\qquad
+h_2(p):=\operatorname{Tr}X_{L_0}^2-\operatorname{Tr}Y_{L_0}^2=0,
+\quad L_0=(N-3)/2.
+$$
+
+Their degrees are at most $N,2N$. More than $2N$ distinct supports make all these polynomial identities hold also at $p=0$. Only polynomials are evaluated there: no physical positivity of $H_+(0)$ or continuation of $U_L,S$ is assumed.
+
+At this endpoint put $H=\left[\begin{smallmatrix}1&y\\y&0\end{smallmatrix}\right]$, $s_L=\operatorname{Tr}(E_L+O_L)$, $a_L=\operatorname{Tr}(E_L-O_L)$. The polynomial Schur identity gives $\sum_Ls_L=1$. Also
+
+$$
+a_L=\nu_L(-y^2)^L\operatorname{Tr}\operatorname{Sym}^{n_L}(ZH),\qquad
+\operatorname{spec}(ZH)=\left\{\frac{1\pm\sqrt{1-4y^2}}2\right\}\subset(0,\infty).
+$$
+
+Thus $\operatorname{sign}a_L=(-1)^L$. The actual $Z^{\otimes N}$ acts as $(-1)^LJ_L$, so $\sum_L|a_L|=\sum_L(-1)^La_L=(\operatorname{Tr}ZH)^N=1$. This includes the determinant sign in every spin. With $t_L=\operatorname{Tr}X_L=\operatorname{Tr}Y_L$, endpoint row positivity forces
+
+$$
+t_L\ge\beta_L:=\max(-\operatorname{Tr}E_L,-\operatorname{Tr}O_L)=(-s_L+|a_L|)/2.
+$$
+
+Both sums $\sum t_L$ and $\sum\beta_L$ are zero, so equality holds in every block. In the symmetric-degree-three block $L_0$, tensor counting in weights $(0,2)$ and $(1,3)$ gives
+
+$$
+E=g\begin{bmatrix}1&\sqrt3y^2\\\sqrt3y^2&0\end{bmatrix},\qquad
+O=g\begin{bmatrix}2y^2&0\\0&0\end{bmatrix},\qquad
+g=\nu_{L_0}(-y^2)^{L_0}\ne0.
+$$
+
+Here $E$ is indefinite. If $g>0$, equality of the trace bound forces $W_O=0$, whence $Y=-O\le0$, while $X\ge-E$ has a positive eigenvalue. If $g<0$, it forces $W_E=0$, whence $X=-E$ has a negative eigenvalue, while $Y\ge-O\ge0$. But $h_{L_0}(0)=h_2(0)=0$ imply equal eigenvalue multisets of the two $2\times2$ matrices, since trace and squared trace determine their characteristic polynomials. Both cases contradict this. This proves the odd cap. The decisive block has spin $3/2$ and dimension four; no rank-three hypothesis is used.
+

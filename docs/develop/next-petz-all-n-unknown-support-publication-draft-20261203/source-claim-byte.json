@@ -1,0 +1,275 @@
+{
+  "schema": "petz-all-n-source-claim-byte-v1",
+  "status": "Local editorial spans, not native intake records; new ATOM IDs and generated source revision do not exist yet.",
+  "theory_pin": "dfddc95a854ba8c743b7511ba319d58bf58fefc8",
+  "main_pin": "a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md",
+  "offset_convention": "Zero-based half-open UTF-8 byte offsets; hashes are SHA-256 of exact bytes, not character strings.",
+  "predecessor": {
+    "packet_path": "../pinned/predecessor.txt",
+    "git_blob": "d166b78324b636a0e6522e1f62352e72bf444bef",
+    "bytes": 60694,
+    "lines": 865,
+    "sha256": "4137b0c929caf453b789365708a1dac72bbfb036b92797af6c9d4b845e99da3a",
+    "last_section": 143
+  },
+  "append": {
+    "packet_path": "append.md",
+    "operation": "concatenate exact bytes after entire pinned predecessor",
+    "bytes": 19575,
+    "lines": 210,
+    "sha256": "98c74cc51dbc495fcf2fe230f6e0ec0c5458ea0c845a5d89971a21cae004e283",
+    "sections": [
+      144,
+      145,
+      146,
+      147
+    ]
+  },
+  "assembled": {
+    "packet_path": "assembled-manuscript.txt",
+    "bytes": 80269,
+    "lines": 1075,
+    "sha256": "d5bd158335c6ce3560a3129fe542558ae32a7f2659e4d44358167c7a92cd6533",
+    "prefix_bytes_preserved": 60694,
+    "line_limit": 5000
+  },
+  "retained_existing_claims": [
+    {
+      "locator": "proposition/140.1",
+      "atom_id": "feeb5fa17306d12bf23a5cd2fe9bd230c1b05b60a2a7d15f664d09ca373af986",
+      "source_span": {
+        "start": 45727,
+        "end": 48515
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/feeb5fa17306d12bf23a5cd2fe9bd230c1b05b60a2a7d15f664d09ca373af986",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/feeb5fa17306d12bf23a5cd2fe9bd230c1b05b60a2a7d15f664d09ca373af986.json",
+      "context_snapshot": "../pinned/predecessor-context/feeb5fa17306d12bf23a5cd2fe9bd230c1b05b60a2a7d15f664d09ca373af986.json",
+      "context_sha256": "5570aef21a95f0d70f3ac808cc8f1c661da84e758f482100c9cc21d29374d5f6",
+      "lead": "**proposition 140.1 (Physical law and exact finite Schur experiment).** The source has flag blocks $(I+bX)/4$; the two actual references have blocks $(I+\\alpha Z)/4,(I-\\alpha Z)/4$ in opposite orders. Ordinary Petz for the same partial trace has returned blocks $(I+cbX\\pm\\alpha Z)/4$. Both references have retained marginal $I/2$. The original relative-entropy loss is exactly $2a/N$ per copy and $2a$ at $N$ copies. These states are faithful for sufficiently large $N$.",
+      "bytes": 2788,
+      "preserved": true
+    },
+    {
+      "locator": "proposition/140.2",
+      "atom_id": "50e909859e13efa687047d34ca2b429d0ce01fc295ed75f12cf21b90a16040be",
+      "source_span": {
+        "start": 48515,
+        "end": 50530
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/50e909859e13efa687047d34ca2b429d0ce01fc295ed75f12cf21b90a16040be",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/50e909859e13efa687047d34ca2b429d0ce01fc295ed75f12cf21b90a16040be.json",
+      "context_snapshot": "../pinned/predecessor-context/50e909859e13efa687047d34ca2b429d0ce01fc295ed75f12cf21b90a16040be.json",
+      "context_sha256": "eed354d777f90458a0c34128833278acc28ce6b94e4933f8de9898774fefcc45",
+      "lead": "**proposition 140.2 (Entire physical parity face).** In even/odd order write",
+      "bytes": 2015,
+      "preserved": true
+    },
+    {
+      "locator": "theorem/141.1",
+      "atom_id": "969f37301376efb5e8bce0f3a5716b026938aef6569f8f2e9ca8f7cfbe72b1c6",
+      "source_span": {
+        "start": 52112,
+        "end": 55056
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/969f37301376efb5e8bce0f3a5716b026938aef6569f8f2e9ca8f7cfbe72b1c6",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/969f37301376efb5e8bce0f3a5716b026938aef6569f8f2e9ca8f7cfbe72b1c6.json",
+      "context_snapshot": "../pinned/predecessor-context/969f37301376efb5e8bce0f3a5716b026938aef6569f8f2e9ca8f7cfbe72b1c6.json",
+      "context_sha256": "58eebe166d308a7be53f051e8d8fc641ae67dabfb3049eae7a91a70ffb453c30",
+      "lead": "**theorem 141.1 (Equality is included, with an exact physical decoder).** For every fixed known $(q,m)\\in(0,1)\\times(0,\\infty)$ there is $N_0(q,m)$ such that for all $N\\ge N_0(q,m)$,",
+      "bytes": 2944,
+      "preserved": true
+    },
+    {
+      "locator": "theorem/142.1",
+      "atom_id": "1e4be73b9ca9ef4d442e88d98982d458e13a3848eb99a0bb0c1903bb5a26acf1",
+      "source_span": {
+        "start": 55122,
+        "end": 57246
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/1e4be73b9ca9ef4d442e88d98982d458e13a3848eb99a0bb0c1903bb5a26acf1",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/1e4be73b9ca9ef4d442e88d98982d458e13a3848eb99a0bb0c1903bb5a26acf1.json",
+      "context_snapshot": "../pinned/predecessor-context/1e4be73b9ca9ef4d442e88d98982d458e13a3848eb99a0bb0c1903bb5a26acf1.json",
+      "context_sha256": "dedd8143ee285d60ef6dc42be192708cf18594947197c4e3b35aa8da91f271dc",
+      "lead": "**theorem 142.1 (Compact sharp scale, all centers).** For every compact $K\\subset(0,1)\\times(0,\\infty)$ there are $c,C>0$ such that, uniformly for known $(q,m)\\in K$ and sufficiently large $N$,",
+      "bytes": 2124,
+      "preserved": true
+    },
+    {
+      "locator": "open/139.1",
+      "atom_id": "c68c50cc788563101991b9561ff80f217eddff05a96964e0d3f57db8163abacb",
+      "source_span": {
+        "start": 43502,
+        "end": 44108
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/c68c50cc788563101991b9561ff80f217eddff05a96964e0d3f57db8163abacb",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/c68c50cc788563101991b9561ff80f217eddff05a96964e0d3f57db8163abacb.json",
+      "context_snapshot": "../pinned/predecessor-context/c68c50cc788563101991b9561ff80f217eddff05a96964e0d3f57db8163abacb.json",
+      "context_sha256": "ffd0a2f725b0fa93016a86cfd4010c1896764bb85f56c2cd730fc718b4c5359b",
+      "lead": "**open 139.1 (Equality and feasibility frontier).** Remaining mathematical scope includes necessity or removal of the strict-reference qualification on general faces, a sharp exponent at every fixed $q,m$, optimal constants in all-decoder jet inequalities, the complete feasible-face classification and joint uniformity for moving parameters. The single separation in §137 does not close those gaps. No exact-floor extension to the boundary $f_q(u)=d$ is asserted: every result using $\\sigma=d-f_q(u)>0$ retains that strict source condition. No ongoing Pro-derived second-order construction is included.",
+      "bytes": 606,
+      "preserved": true
+    },
+    {
+      "locator": "open/139.2",
+      "atom_id": "5b57b947ea350835b9a22d71ed1e20373d5334fe26e3b74a52b0c3e6c32f9cc6",
+      "source_span": {
+        "start": 44108,
+        "end": 44291
+      },
+      "atom_path": "Meta/Digestion/atoms/sha256/5b57b947ea350835b9a22d71ed1e20373d5334fe26e3b74a52b0c3e6c32f9cc6",
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-ii/context/5b57b947ea350835b9a22d71ed1e20373d5334fe26e3b74a52b0c3e6c32f9cc6.json",
+      "context_snapshot": "../pinned/predecessor-context/5b57b947ea350835b9a22d71ed1e20373d5334fe26e3b74a52b0c3e6c32f9cc6.json",
+      "context_sha256": "51302144f5250e4e6c05291e5d445bc39d1c45b58c7b42ce0128a99a2127a7a4",
+      "lead": "**open 139.2 (Unrestricted finite-loss equality).** The unrestricted ordinary finite-loss conjecture $C(2)=6$ remains open; these local ternary minimax statements do not resolve it.",
+      "bytes": 183,
+      "preserved": true
+    }
+  ],
+  "new_editorial_claim_spans": [
+    {
+      "proposed_locator": "proposition/144.1",
+      "genre": "proposition",
+      "append_span": {
+        "start": 1244,
+        "end": 4401
+      },
+      "assembled_source_span": {
+        "start": 61938,
+        "end": 65095
+      },
+      "lead_plus_proof_sha256": "b5fc411c171eef692d06fdcdc05dbe0da22fe8fb97d47e0cdca79ed6c8d84987",
+      "bytes": 3157,
+      "lead": "**proposition 144.1 (Exact support-independent reduction and pointwise floor).** In the flag-swapped ordinary Petz family of Proposition 140.1, the source blocks are $(I+bX)/4$ and the two references interchange $(I+\\alpha Z)/4,(I-\\alpha Z)/4$. Ordinary Petz returns $(I+cbX\\pm\\alpha Z)/4$. Common flag removal and a fixed basis change identify the joint targets with tensor powers of",
+      "companions": [
+        "audit-result.txt §§1–2"
+      ],
+      "retained_predecessor_claims": [
+        "proposition/140.1",
+        "proposition/140.2"
+      ],
+      "scope": "Fixed known q,N; all faithful unknown supports; exact physical count/Schur channels and true pointwise full-norm pair floor."
+    },
+    {
+      "proposed_locator": "proposition/144.2",
+      "genre": "proposition",
+      "append_span": {
+        "start": 4401,
+        "end": 4916
+      },
+      "assembled_source_span": {
+        "start": 65095,
+        "end": 65610
+      },
+      "lead_plus_proof_sha256": "ebfcd552bdb5183b42c611fa597b0c01d4368daddecf68c0ab12ca82b4c3d007",
+      "bytes": 515,
+      "lead": "**proposition 144.2 (One-copy common witness).** At $N=1$, the rows $A_0=|e_0\\rangle\\langle e_0|$, $A_1=|e_1\\rangle\\langle e_1|$ give one physical decoder attaining both recovered pair floors at every faithful support.",
+      "companions": [
+        "odd-support-spectral-obstruction.txt §3",
+        "audit-result.txt §9"
+      ],
+      "scope": "N=1 recovered-only common diagonal witness on every faithful support; no source bound."
+    },
+    {
+      "proposed_locator": "theorem/145.1",
+      "genre": "theorem",
+      "append_span": {
+        "start": 4989,
+        "end": 10503
+      },
+      "assembled_source_span": {
+        "start": 65683,
+        "end": 71197
+      },
+      "lead_plus_proof_sha256": "4f7f1eaacd751248c60d408404bd121470b43fbc4f199686a800efd3d95203d0",
+      "bytes": 5514,
+      "lead": "**theorem 145.1 (All-center unknown-support cardinality bounds).** Fix $q,N$ as above and one physical decoder independent of $m$. The number of distinct faithful supports at which both recovered errors attain the true pointwise floor $d_N(m)$ is at most $3N/2$ for even $N\\ge2$, and at most $2N$ for odd $N\\ge3$. These are upper bounds; matching constructions are not asserted. Source error is unrestricted.",
+      "companions": [
+        "quadratic-kernel-obstruction.txt",
+        "odd-support-spectral-obstruction.txt §§1–2",
+        "audit-result.txt §§2–5"
+      ],
+      "scope": "One decoder across supports; at most 3N/2 even N>=2, at most 2N odd N>=3; arbitrary centers; source error unrestricted."
+    },
+    {
+      "proposed_locator": "lemma/146.1",
+      "genre": "lemma",
+      "append_span": {
+        "start": 11250,
+        "end": 12043
+      },
+      "assembled_source_span": {
+        "start": 71944,
+        "end": 72737
+      },
+      "lead_plus_proof_sha256": "5fc8cc94b565dd3cb4711116082259d113213265511765a5346b459c09e531cc",
+      "bytes": 793,
+      "lead": "**lemma 146.1 (Exterior Chebyshev extrapolation).** Every real polynomial $f$ of degree at most $j$ satisfies $|f(0)|\\le C_j\\sup_I|f|$. The same inequality holds for the Euclidean norm of a real vector polynomial.",
+      "companions": [
+        "audit-result.txt §7"
+      ],
+      "scope": "Real scalar and vector polynomial exterior extrapolation on the physical p interval."
+    },
+    {
+      "proposed_locator": "theorem/146.2",
+      "genre": "theorem",
+      "append_span": {
+        "start": 12043,
+        "end": 13327
+      },
+      "assembled_source_span": {
+        "start": 72737,
+        "end": 74021
+      },
+      "lead_plus_proof_sha256": "577f8e10bce724de953654d7d04a609049b712bef108f6bb8470ed87ea9146db",
+      "bytes": 1284,
+      "lead": "**theorem 146.2 (Even-copy physical positive lower bound).** For even $N\\ge2$, every common physical decoder satisfies",
+      "companions": [
+        "quadratic-kernel-obstruction.txt final quantitative statement",
+        "audit-result.txt §§6–7"
+      ],
+      "scope": "Even N>=2; every physical common decoder on each positive-width closed faithful interval; explicit positive bound."
+    },
+    {
+      "proposed_locator": "theorem/146.3",
+      "genre": "theorem",
+      "append_span": {
+        "start": 13327,
+        "end": 16575
+      },
+      "assembled_source_span": {
+        "start": 74021,
+        "end": 77269
+      },
+      "lead_plus_proof_sha256": "ee910068f24f7ebcc73cc9ae547019adc0db672f706dfa88db4c5eb4784076f2",
+      "bytes": 3248,
+      "lead": "**theorem 146.3 (Odd-copy physical positive lower bound).** For odd $N\\ge3$, take the endpoint matrices $E,O,g$ of §145 and put",
+      "companions": [
+        "odd-support-spectral-obstruction.txt §4",
+        "audit-result.txt §§6,8"
+      ],
+      "scope": "Odd N>=3; every physical common decoder on each positive-width closed faithful interval; both determinant signs and explicit positive bound."
+    }
+  ],
+  "outstanding": [
+    "Unrestricted ordinary Petz finite-loss C(2)=6",
+    "Sharp attainable support cardinalities",
+    "Sharp physical interval-excess constants and rates",
+    "Exact optimal leading known-base source coefficient and singular-limit uniformity"
+  ],
+  "not_claimed": [
+    "Native intake, parser result or coarse_fallbacks=0",
+    "New ATOM identity or generated source revision",
+    "New Lean/kernel acceptance, frozen coverage or official formal acceptance",
+    "New literature priority or model diversity"
+  ],
+  "publication_payload": [
+    "Append append.md bytes to the exact predecessor manuscript",
+    "docs/develop/next-petz-finite-schur-boundary-20261203/quadratic-kernel-obstruction.txt",
+    "docs/develop/next-petz-finite-schur-boundary-20261203/odd-support-spectral-obstruction.txt",
+    "docs/develop/next-petz-all-n-unknown-support-audit-20261203/audit-result.txt",
+    "docs/develop/next-petz-all-n-unknown-support-publication-draft-20261203/input-manifest.json",
+    "docs/develop/next-petz-all-n-unknown-support-publication-draft-20261203/source-claim-byte.json"
+  ]
+}

@@ -1,0 +1,67 @@
+Explicit quadratic spin kernel and a linear finite support cap
+
+This sharpens the cardinality and quantitative statements from
+unknown-support-polynomial-obstruction.txt and
+unknown-support-quantitative-obstruction.txt. For N=2ell>=2, an
+unknown-support common decoder can attain the exact physical recovered
+pair floor at at most 3ell=3N/2 distinct parameter values. In the
+quantitative bound one can take D=3ell and an explicit kernel vector
+with norm at most one on the entire physical interval and norm one
+at the Bernstein endpoint. The bound is on simultaneous attainment;
+the proof gives no matching cardinality construction.
+
+Write p=z, x=1-p and use H_±=[[x,±y],[±y,z]], y=alpha_N/2>0,
+with the exact common binomial input Bin(N,p). Identify the order-N
+highest spin space with the symmetric tensor power of real basis
+vectors e_0,e_1. Products of tensors in the following expressions
+are symmetric products, defined by symmetrizing the tensor product.
+Use the same normalized weight basis as proof.txt. Define the
+even parity vector
+    v(p)=(z e_0² - x e_1²)^ell.
+Its coordinates are polynomials of degree at most ell. Its last
+coordinate is (-x)^ell, and v(0)=(-1)^ell e_1^N has norm one.
+For 0<=p<=1, the triangle bound in the tensor inner product and
+norm contraction of symmetrization give
+    ||v(p)|| <= sum_(j=0)^ell binom(ell,j) z^(ell-j) x^j = 1.
+All formulas remain statements in the same tensor norm used for
+the physical spin blocks.
+
+Direct calculation in the symmetric square gives
+ Sym²(H_±)(z e_0² - x e_1²)
+     = (xz-y²)(x e_0² - z e_1²).
+Indeed the mixed terms have opposite signs and cancel for each
+choice of sign. Symmetric powers are multiplicative on symmetric
+products, so
+ Sym^N(H_±) v(p) = (xz-y²)^ell (x e_0² - z e_1²)^ell.
+These two images are identical and even. Hence v(p) lies in the
+exact kernel of the recovered pair difference in the highest
+spin block. The formula persists at all polynomial evaluations,
+including outside the physically faithful parameter interval.
+
+As in the predecessor proof, trace-norm triangle equality against
+the sign of the true pair difference forces any pair-floor output
+to agree with each recovered target on this kernel. After common
+Schur and parity averaging the candidate output W(p) is a matrix
+polynomial of degree at most N. Therefore every support at which
+the decoder attains the pointwise recovered pair floor is a zero
+of the vector polynomial
+   W_E(p) v(p) - (xz-y²)^ell (x e_0² - z e_1²)^ell,
+of degree at most 3ell. At p=0 the right term corresponds to the
+action of the actual polynomial target on (-1)^ell e_1^N. Its
+e_1^N diagonal entry is zero and its e_0^N component is nonzero.
+By contrast W_E(0) is the even corner of the positive preparation
+row A_0. If the displayed polynomial vanished at zero, positivity
+with the zero diagonal would force W_E(0)e_1^N=0, a contradiction.
+At least one scalar component of the polynomial is consequently
+nonzero. More than 3ell distinct exact support values are impossible.
+
+For the robust bound, apply the same approximate trace-dual saturation
+and Bernstein endpoint positivity proof with this v and D=3ell.
+Since v(0) is a unit vector and sup ||v(p)||<=1, every decoder has
+maximal recovered excess on the faithful interval I=[p_-,p_+] at least
+
+  y^(4N) / [64 T_(3N/2)((p_-+p_+)/(p_+-p_-))²] > 0.
+
+The interval and the error use the original physical variables;
+p remains the affine exact recovered binomial parameter of the
+common unknown m. No assertion is made for odd N by this argument.

@@ -1,0 +1,11 @@
+## 146. Positive physical interval bounds and both Chebyshev arguments
+
+For a common physical decoder $\mathcal D$ and a faithful interval $J=[m_-,m_+]$, define its recovered excess by
+
+$$
+\varepsilon_J(\mathcal D)=\sup_{m\in J}\left\{
+\max_{\sigma\in\{+,-\}}\|\mathcal D(\rho_{r,m}^{(N)})-\Omega_{\sigma,m}^{(N)}\|_1-d_N(m)\right\}.
+$$
+
+Here $\rho_{r,m}^{(N)}$ and $\Omega_{\sigma,m}^{(N)}$ are the original retained recovered input and original joint returned targets. Proposition 144.1 identifies them exactly with the count and tensor experiments. Put $I=p(J)=[p_-,p_+]$, $Z_I=(p_-+p_+)/(p_+-p_-)>1$ and $C_j=T_j(Z_I)$, where $T_j(\cos\theta)=\cos(j\theta)$ is the Chebyshev polynomial. These finite positive constants may depend on $q,N,J$.
+
