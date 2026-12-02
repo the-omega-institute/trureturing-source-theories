@@ -1,0 +1,17 @@
+**Theorem 19.1 (Repair from small complete-triangle movement).** With probability $1-o(1)$ as $n\to\infty$, every edge has positive degree, and simultaneously for every $m\ge2$ and every $a$ with $0<b\le B_n$, writing $\eta_b=8\sqrt{b\log(n)/d}$, one has
+
+$$
+Z_X\ge (1-\eta_b)pH,\qquad
+D_X(a)\le \frac{1+\varepsilon}{1-\eta_b}\,\delta_X(a).
+$$
+
+A frame on the original $m$ sheets has cost at most the displayed repair bound. If $b=0$, $a$ is a frame. The coefficient is at most $2+o(1)$ throughout the window and is $1+o(1)$ along every sequence with $b=o(d/\log n)$. If a vertex gauge puts all labels in a subgroup, the repairing frame in those coordinates can use vertex labels from the subgroup.
+
+**Proof.** At a root $o$, choose $g_o=1$ and $g_i=a_{oi}$ and replace $a_{ij}$ by $g_i a_{ij}g_j^{-1}$. The star becomes identity and each other edge label is the holonomy of its triangle through $o$. Thus the sum of the moved counts of the anchored labels, averaged over $o$, is $3H/n$. Choose a root with moved count $k\le3H/n$. Each anchored edge moves at most $b$ sheets, so $k\le Eb$ for $E=\binom n2$. For $k=0$, undo the gauge on the identity to obtain the frame. If the labels already lie in a subgroup the chosen gauge lies in it as well.
+
+For $k>0$, the union of the moved sheets of the anchored edges is a common invariant alphabet of at most $k$ elements. Relabel it once and pad it to $[k]$ by fixed sheets. This preserves $k$ and all the unnormalized counts $h_t$. For fixed $b,k$ count all cochains on $[k]$ with moved total $k$, $H\ge nk/3$ and $h_t\le b$ for every $t$. A cochain is encoded by its $k$ triples (edge, moved input, image) in fixed edge orientations. There are at most $(E k^2)^k\le n^{8k}$ encodings since $k\le E B_n\le n^3$ for large $n$.
+
+For a fixed encoded cochain and $0<\eta<1$, $Z_X/b$ is the sum of independent Bernoulli indicators weighted by $h_t/b\in[0,1]$. Its mean is $\mu=pH/b$. The chord bound $e^{-uy}\le1+y(e^{-u}-1)$ for $y\in[0,1]$ gives $\mathbb E[e^{-u Z_X/b}]\le\exp(\mu(e^{-u}-1))$ for $u>0$. Exponential Markov at $u=-\log(1-\eta)$ gives a lower-tail bound $\exp(-\eta^2\mu/2)$, since $\eta+(1-\eta)\log(1-\eta)\ge\eta^2/2$. At $\eta=\eta_b\le1/2$ and $\mu\ge dk/(3b)$, the failure probability is at most $n^{-64k/6}$. The union bound over all candidates and $b,k$ is bounded by $n\sum_{k\ge1} n^{-8k/3}=o(1)$. Every candidate was defined before sampling. The anchoring and compression apply this one event to arbitrary input, including labels chosen after seeing $X$.
+
+Each $\deg_X(e)$ is $\mathrm{Bin}(n-2,p)$. The relative shift $2/n=o(\varepsilon)$ and the usual Chernoff bounds give $(1-\varepsilon)d\le\deg_X(e)\le (1+\varepsilon)d$ simultaneously outside a set of probability $O(n^2\exp(-c\varepsilon^2d))=o(1)$ for an absolute $c>0$. Intersect these two events. In the anchored coordinates the cost of the original-degree identity frame is bounded by $(1+\varepsilon)dk/(3Fm)\le(1+\varepsilon)pH/(Fm)$. Undoing the gauge preserves this cost. The sampled lower bound and $Z_X=mF\delta_X$ give the result.
+

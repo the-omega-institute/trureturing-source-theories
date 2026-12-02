@@ -1,0 +1,329 @@
+Weighted permutation repair on sparse random faces
+Y(n,n^(-3/4)), 2 December 2026
+
+1. Theorem
+
+Let X have the complete graph on [n] and independent triangular faces
+with probability p=n^(-3/4). Write d=np=n^(1/4), F=|X(2)|, and
+T=binom([n],3) for all triples of the complete graph. On the event
+below, every edge has positive degree and F>0. Use the descending
+edge weights w_X(e)=deg_X(e)/(3F) and uniform weight 1/F on present faces.
+
+A cochain a has inverse-compatible oriented labels in Sym(m), m>=2.
+Products act from right to left, so a_ij maps the fibre at j to the
+fibre at i. Let h_t(a) be the number of sheets moved by the product
+a_ij a_jk a_ki on any ordering (i,j,k) of t. Conjugation and inversion
+preserve this count. Set
+
+    H(a) = sum_{t in T} h_t(a),     b(a) = max_{t in T} h_t(a),
+    Z_X(a) = sum_{t in X(2)} h_t(a),   delta_X(a) = Z_X(a)/(mF).
+
+The flexible distance D_X(a) is the infimum over all flat comparison
+cochains, of every degree N>=2, using the weighted average of one minus
+the number of common input-output pairs divided by max(m,N). A frame
+has labels g_i^(-1)g_j. The bounds below are attained as upper bounds
+by frames of degree m, hence also bound D_X(a).
+
+Use natural logarithms. Put epsilon=d^(-1/4),
+B_n=floor(d/(256 log n)), and J_n=4 log(n)/epsilon. With probability
+1-o(1), on a single event, every m>=2 and every cochain a satisfy
+both statements below.
+
+(i) If 0<b=b(a)<=B_n, let eta_b=8 sqrt(b log(n)/d). Then
+
+    Z_X(a) >= (1-eta_b)p H(a),                                 (1)
+    D_X(a) <= [(1+epsilon)/(1-eta_b)] delta_X(a).                 (2)
+
+If b=0 the cochain is a frame. The factor in (2) is at most 2+o(1)
+throughout this range and is 1+o(1) when b=o(d/log n). If a has its
+labels in a subgroup after a vertex gauge, the frame in those
+coordinates can use vertex labels from that subgroup.
+
+(ii) In any vertex gauge, for every sheet x let S_x be the set of
+unoriented edges whose labels move x. Define r_x(v)=deg_{S_x}(v),
+I_x=sum_{e in S_x} deg_X(e), and k=sum_x |S_x|. Calculate these quantities
+in the chosen gauge. The following inequality holds simultaneously
+in every such gauge, with [u]_+=max(u,0).
+
+    mF delta_X(a) >= sum_x [
+        I_x - 2(1+epsilon)p sum_v binom(r_x(v),2) - 4J_n |S_x|
+    ]_+.                                                        (3)
+
+If k>0, put rho=(sum_{x,v} binom(r_x(v),2))/(nk). Whenever
+2(1+epsilon)rho+4J_n/d < 1-epsilon, the identity frame in these
+coordinates gives
+
+    D_X(a) <= delta_X(a) /
+       [3(1 - (2(1+epsilon)rho + 4J_n/d)/(1-epsilon))].           (4)
+
+For k=0 the identity already agrees in the chosen gauge. In
+particular rho<=alpha for a fixed alpha<1/2 gives a factor
+1/[3(1-2alpha)]+o(1), uniformly in m. The sufficient condition
+max_{x,v} r_x(v)<=alpha n implies rho<=alpha by double counting
+degrees. More generally (3) retains the contribution of each sparse
+sheet even when other sheets have concentrated supports.
+
+One may apply either bound separately on invariant parts of a
+common sheet partition after a vertex gauge. Cost and defect then
+average with weights given by the fractions of sheets in the parts.
+Singletons have zero cost and defect. The event can be intersected
+with those of the earlier nonabelian repair and Smith gluing
+certificates, all for the original Bernoulli face set.
+
+2. Complete graph anchoring and sparse sampling for (i)
+
+A gauge acts by a_ij -> g_i a_ij g_j^(-1). Holonomies are conjugated.
+Undoing a gauge on both cochains preserves their same-degree Hamming
+distance and maps frames to frames.
+
+For a root o, take g_o=1 and g_i=a_oi. In that gauge the root-star
+labels are identity and each other label on ij is a_oi a_ij a_jo.
+Consequently the sum of the numbers moved on all edges in this
+gauge is sum_{t containing o} h_t(a). Choose a root with this sum
+at most 3H(a)/n. If k is the resulting total moved count, then
+n k/3<=H(a) and every edge moves at most b(a) points, so k<=E b(a),
+where E=binom(n,2). For k=0 the cochain is already a frame. If the
+original labels at this step lie in a subgroup, so do the gauges
+used in anchoring. This step uses the complete graph and all its
+triangular loops, including loops whose triangles are absent.
+
+Now use the independence of the actual sparse faces. For fixed
+integers 1<=b<=B_n and 1<=k<=Eb, consider cochains on [k] that have
+total moved count k, H>=nk/3 and h_t<=b at every complete triangle.
+This deterministic candidate family represents all inputs of
+interest after anchoring, as follows. The union of sheets moved
+by at least one anchored edge has at most k elements. Every edge
+fixes the complement pointwise and thus preserves that union.
+Relabel the union once, in common at all vertices, then pad to
+[k] by fixed sheets. This preserves h_t as an unnormalized number
+for every complete triangle and preserves k. This compression is
+only for counting. The candidate on [k] need not be used for the
+repair, which takes place at the original degree m.
+
+A candidate on [k] is determined by the k triples (edge, moved input,
+image), using one fixed orientation of each edge. The image of
+every unrecorded input equals that input. There are at most
+(E k^2)^k<=n^(8k) candidates since k<=E B_n<=n^3 eventually.
+The bound also counts encodings which fail to define permutations.
+
+For each fixed candidate, write Z_X/b as the sum of independent
+Bernoulli indicators multiplied by the deterministic weights h_t/b
+in [0,1]. It has mean mu=p H/b. The chord bound
+exp(-u y)<=1+y(exp(-u)-1) for 0<=y<=1 gives the usual lower tail
+exp(-eta^2 mu/2) at relative drop eta in (0,1). Indeed the exponential
+moment is at most exp(mu(exp(-u)-1)). Choose u=-log(1-eta) in Markov's
+inequality and use eta+(1-eta)log(1-eta)>=eta^2/2, by differentiation.
+With eta=eta_b<=1/2 this gives
+
+    Pr[ Z_X < (1-eta_b)p H ] <= exp(-eta_b^2 d k/(6b))
+                            = n^(-(64/6)k).
+
+Summing over the families for all b,k gives a failure probability
+at most n sum_{k>=1} n^(-(64/6-8)k)=o(1). Every candidate and its
+weights were counted before sampling. Compression can now be used
+for any cochain, including one chosen after seeing X. The tested
+quantities are its face weights, which were preserved under
+anchoring and counting. This proves (1).
+
+For each edge the degree is Bin(n-2,p). Chernoff and a union bound
+give (1-epsilon)d<=deg_X(e)<=(1+epsilon)d simultaneously with
+probability 1-o(1). For example for the lower tail the threshold is
+at most (1-epsilon/2) times the mean for large n. The exponents are
+of order epsilon^2 d=sqrt(d), which dominates log n. Use this degree
+event throughout. In anchored coordinates the distance to the
+identity frame is at most (1+epsilon)d k/(3Fm), which is at most
+(1+epsilon)p H/(Fm). Combining with (1) and undoing the gauge gives
+(2). For b=0 the same anchoring argument has k=0.
+
+For comparison, with every triangle present the anchoring average
+alone bounds the uniform-edge distance by (n-2)/n times H/(m|T|),
+for every degree. On the sparse complex (1) supplies the extra
+step. In normalized terms it gives delta_X(a)>=(1-eta_b)(p|T|/F)
+H(a)/(m|T|). It is a relative lower bound for the sampled weighted
+syndrome in the stated sector.
+
+3. Vertex links and the weighted per-sheet bound (ii)
+
+Each vertex link is marginally G(n-1,p). With probability 1-o(1),
+simultaneously for every vertex v and every subset U of its link,
+
+    e_lk(v)(U) <= (1+epsilon)p binom(|U|,2) + J_n |U|.             (5)
+
+For a fixed nonempty U of size u, the count is binomial with
+mean mu=p binom(u,2). Its exponential moment at epsilon is at most
+exp(mu(exp(epsilon)-1)). Since exp(epsilon)-1<=epsilon+epsilon^2
+for 0<=epsilon<=1, the upper tail at the right side of (5) is at
+most exp(-epsilon J_n u)=n^(-4u). Sum over at most n^(u+1) choices
+of v and U. The empty set satisfies (5) exactly. This event
+requires no independence between different links.
+
+For an arbitrary edge set S, let A_j count present triangles with
+exactly j edges of S, j=1,2,3. The incidences I(S) of a present
+triangle with an edge in S and the pairs W(S) of S edges in a
+present triangle satisfy
+
+    I(S)=A_1+2A_2+3A_3,
+    W(S)=A_2+3A_3=sum_v e_lk(v)(N_S(v)).
+
+Here N_S(v) is the set of neighbors of v along edges of S. Hence
+A_1>=I(S)-2W(S), and (5) gives
+
+    W(S) <= (1+epsilon)p sum_v binom(deg_S(v),2) + 2J_n |S|.
+
+Apply this to S=S_x. If exactly one of the three edge permutations
+moves x, then their product moves x. The other two fix x and,
+as bijections, cannot send a different point to x. Inversion
+leaves the set of fixed points of an edge label unchanged, so
+the assertion applies to the orientation used to evaluate any
+triangle. Sum A_1(S_x) over x and use the nonnegative lower bound
+for each sheet. This proves (3).
+
+Write I=sum_x I_x. Dropping the positive parts in (3) gives
+Z_X>=I-dk(2(1+epsilon)rho+4J_n/d). The degree lower bound
+I>=(1-epsilon)d k gives the coefficient in (4) after using the
+identity-frame cost I/(3Fm). The asymptotic factor follows from
+epsilon=o(1) and J_n/d=o(1). Finally sum_v r_x(v)=2|S_x|, which
+gives the maximum-degree sufficient condition. Since (5) holds
+for every vertex and subset before any cochain is chosen, the
+probability bound is independent of m, the gauge and the cochain.
+
+4. Wreath depth and transitive sparse actions
+
+For the entire binary rooted-tree automorphism group at depth L
+in its action on the 2^L leaves, (i) gives simultaneous repair with
+factor <=2+o(1) for every L<=floor(log_2 B_n). This depth is
+(1/4)log_2 n-log_2 log n+O(1). The full-group result in this
+depth range specializes earlier bounded-sheet work. Beyond this
+range (i) still applies whenever the individual cochain satisfies
+b(a)<=B_n. For example, after a gauge, if every edge moves at most
+B_n/3 sheets, the three edge supports cover the support of every
+triangle product and imply the required hypothesis. The total
+number of sheets can greatly exceed B_n.
+
+There are cochains of much larger depth with the entire tree
+automorphism group as based graph holonomy and cost at most
+(1/3+o(1))delta_X. Fix a root star of the complete graph and take
+any L<=g=binom(n-1,2). Label L distinct edges outside the star
+by the flips at prefixes 0^j for j=0,...,L-1 of the binary tree
+of depth L. A flip switches the two children of that prefix and
+keeps their remaining suffixes. All other edges carry identity.
+The star labels are identity, so based graph loops through the
+chosen edges realize the listed generators. The flips at levels
+below j generate the full depth-j group acting transitively on
+level-j prefixes and preserving the subsequent suffix coordinates.
+Conjugating the flip at 0^j then supplies every individual flip
+at level j. Induction generates the full depth-L group.
+
+A leaf belongs to the support of exactly those flips for which
+it begins with the indicated prefix. If it is moved on r edges,
+the number of leaves with r>=q is m/2^(q-1) for 1<=q<=L,
+where m=2^L. Each pair of distinct support edges shares at most
+one endpoint. Therefore
+
+    sum_{x,v} binom(r_x(v),2)
+        <= sum_x binom(|S_x|,2)
+        = m sum_{q=2}^L (q-1)/2^(q-1) <= 2m.
+
+Also k>=m because of the root flip. Thus rho<=2/n and (4) applies
+up to depth g for this family. Its root flip yields b(a)=m, witnessed
+by a complete triangle with the base root as apex. This example
+uses (ii) when m>B_n.
+
+For arbitrarily large transitive degree at a fixed n>=4, choose a
+prime m and write the adjacent transpositions on [m] as (i,i+1).
+Choose a root star. Put (1,2) on one off-star edge. Distribute
+the remaining transpositions consecutively and cyclically among
+the other g-1 off-star edges, and multiply within each color.
+Each color consists of disjoint pairs since g-1>=2. All star
+labels are identity. Each sheet moves on at most two edges, so
+rho<=2/n and (4) again gives cost at most (1/3+o(1))delta_X.
+Every edge moves a fraction at most
+2 max(1,ceil((m-2)/(g-1)))/m, which approaches 2/(g-1) as m grows.
+The generated group is transitive because successive adjacent
+points can be joined by applying their color generators. The
+graph of conjugates of (1,2) in that group is vertex transitive
+and has a nontrivial edge. Its components have equal sizes
+dividing the prime m, so it is connected. Transpositions along a
+connected graph generate Sym(m), by conjugating along paths.
+The based graph holonomy is thus the full Sym(m) in its natural
+action. This action is primitive and has transpositions of moved
+fraction 2/m. It cannot be put into smaller invariant parts by
+vertex gauges, since these conjugate the group of based graph
+loops. This family has unbounded degree and no uniform movement gap.
+
+A precise loss in the discrete-gap comparison already occurs
+with one bottom flip of the binary tree on a single edge e and
+identity elsewhere. For any X with deg_X(e)>0, the bad-face
+frequency is deg_X(e)/F, while the normalized Hamming defect is
+(2/2^L)deg_X(e)/F. The ratio is exactly 2^(L-1). This example
+measures the loss of discarding moved-sheet weights. Its distance
+to the identity is exactly delta_X/3, so the flexible distance is
+also delta_X/3 by the following general lower bound.
+
+For any cochain a, delta_X(a)<=3D_X(a). Extend a comparison of
+degree less than m to degree m by fixed sheets, which can only
+increase the agreement counts with the same denominator. For a
+flat comparison of degree N>=m, let x_e be the fraction of the m
+source inputs that disagree on e, and x their descending average.
+A moved source input around any triangle must disagree along its
+path with the flat comparison on at least one of the three edges.
+Each source path prefix permutes the m inputs, so the triangle's
+moved fraction is at most the sum of its three x_e. Averaging
+gives delta_X<=3x. The comparison cost is 1-m/N+(m/N)x>=x.
+Taking the infimum proves the lower bound, as in the earlier
+all-sheet transport reductions. Thus the two families covered
+by (4) with rho<=2/n approach the optimal coefficient 1/3 in the
+original flexible metric.
+../robust-gluing-unrestricted-sheet-research-20261118/structural-reductions.txt
+
+5. Scope and provenance
+
+Chapman–Peled v2, Definition 2.2 and (2.10), specify the descending
+measures and flexible Hamming metric. The middle-range problem in
+Remark 1.5 and the conditional Theorem 1.1 concern the typical
+unrestricted stability rate. At this p their sufficient lower
+scale for h_1 is omega(n^(-9/4)). An absolute linear repair factor
+is the fixed-density target considered here. Their Theorem 1.3
+treats p=n^(-1/2+eta) for eta>0. Chapman–Lubotzky v3, Section 6.3,
+discusses the random stability direction and possible middle-range
+instability. Arbitrary cochains outside the hypotheses of (i) and
+(ii), including unrestricted growing-depth wreath cochains, remain
+open in this work.
+https://arxiv.org/html/2509.21566v2
+https://arxiv.org/html/2311.06706v3
+
+Complete-simplex anchoring is the known Chapman–Lubotzky Proposition
+3.2 estimate, with Meshulam's Proposition 3.1 as the discrete
+support counterpart. The finite-family sampling and moved-position
+entropy for a fixed ambient sheet bound appear in the November 18
+bounded-sheet proof and audit. In (i) the extra step is compression
+of the common active alphabet after anchoring, together with a
+tail bound scaled by maximum triangle movement. This moves the
+bound from ambient degree to an intrinsic cochain quantity. The
+scale d/log n for the full binary wreath groups was already
+available from the bounded-sheet result.
+https://arxiv.org/html/1308.3769v1
+../robust-gluing-hodge-open-anchor-20261118/mathematical-proof.txt
+../robust-gluing-hodge-independent-check-20261118/audit-findings.txt
+
+The earlier Smith and nonabelian proofs count faces with exactly
+one supported edge for small total edge supports. In (ii) the
+same singleton mechanism is evaluated sheet by sheet, using a
+uniform link-subset estimate to bound pairs of incident support
+edges. This permits large edge support and no ambient degree cap.
+The direct sum argument is shared with the earlier translation
+and wreath sectors. The nonabelian proof's quotient reset yields
+1+3c multiplying through successive wreath factors, hence an
+exponential dependence for binary factors. Its all-field matrix
+bounds and the Smith proof's conditional puncture detector estimates
+address distinct hypotheses. Both prior proofs and the independent
+nonabelian audit were checked for overlap. The local trureturing
+frame criterion and simplex repair source provide exact descent and
+complete-simplex identities. Literature-wide priority is unverified.
+../chapman-peled-nonabelian-repair-20261202/proof.txt
+../chapman-peled-nonabelian-audit-20261202/audit.txt
+../smith-random-gluing-certificate-20261202/proof.txt
+
+The small exact replay checks orientation, active-sheet compression,
+and the link incidence identities. The probability and uniformity
+claims follow from the analytic estimates above.
