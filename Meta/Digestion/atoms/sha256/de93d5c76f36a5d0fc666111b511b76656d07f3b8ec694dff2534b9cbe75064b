@@ -1,0 +1,7 @@
+## 22. Exact values with edge-dependent clipping
+
+Set $K=\mathbb Q(\sqrt{2})$ and $\alpha=\sqrt{2}-1$. We extend Theorem
+19.1 to edge-dependent clipping intervals and positive losses that may
+tend to zero. The signed strip, finite frontier, joint readout and
+actual-duration bound build on §§19.2–19.6. [Theory #196](https://github.com/the-omega-institute/trureturing-source-theories/pull/196)
+

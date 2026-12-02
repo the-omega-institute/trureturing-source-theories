@@ -1,0 +1,28 @@
+### 22.3 Exact rate comparison
+
+Tight walks give every horizon by taking prefixes. Their gain is
+$\lambda n+O(1)$, giving $V\ge\lambda$. If the reset graph weighted
+by $E$ has no positive cycle, erase cycles from the reset-label
+chains using those edge bounds. The remaining chains have bounded
+length. The prefix through the first strict reset has adjusted
+gain at most $M$ and the final translation suffix at most zero.
+Translation-only words also have adjusted gain at most zero.
+Restoring the bounded potential gives $V=\lambda$.
+
+If a simple reset-label cycle has positive weight, approximate its
+finitely many suprema closely enough with actual segments to keep
+the sum positive. The full score labels agree at the joins, and
+enumeration finds a realized cycle of rate $\rho>\lambda$.
+Choose $\lambda<t<\rho$ in $K$. Each segment or outside piece
+after splitting at resets has centered gain at most
+$C=\operatorname{osc}(H)+\max(0,M)$. A simple cycle of $m_0$
+reset labels earning rate at least $t$ has actual duration at
+most $\lfloor m_0 C/(t-\lambda)\rfloor$. Enumerate actual segments
+and simple cycles up to this bound with $m_0$ replaced by the
+number of labels. The maximum of $t$ and their rates bounds $V$
+above by simple cycle removal in any actual chain, leaving a
+bounded residual gain. The enumeration includes the witness
+of rate $\rho$, so its maximum exceeds $t$ and is attained.
+Repeating that cycle gives the matching lower bound in the
+literal game.
+

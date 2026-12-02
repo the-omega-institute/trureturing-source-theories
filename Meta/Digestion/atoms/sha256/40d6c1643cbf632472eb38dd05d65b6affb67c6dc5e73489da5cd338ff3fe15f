@@ -1,0 +1,242 @@
+**theorem 22.1 (exact value with finitely many marked translation losses).**
+Let $H$ be a finite primitive directed multigraph for Alice and let $G$
+have two Bob vertices with one edge for each ordered pair. For each
+Alice edge $e:v\to w$ take $g_e,D_e,l_e,u_e\in K$, with
+$0\le l_e\le u_e\le1$. Put $f_0=g_e+D_e/2$ and $f_1=g_e-D_e/2$.
+The literal payoff from Bob to Alice is $P((i,j),e)=M_e[i,j]$, where
+Bob's source is the row of
+
+$$
+M_e=\begin{pmatrix}
+f_0 & f_0+1/2-l_e\\
+f_1+u_e-1/2 & f_1
+\end{pmatrix}.
+$$
+
+Alice chooses a whole length-$n$ walk in $H$. Bob sees it and
+minimizes the sum of these entries over whole length-$n$ walks
+in $G$ with both endpoints free. Alice's terminal vertex is free.
+The normalized limiting value $V$ is the same with a free or any
+prescribed Alice start.
+
+Supply $\lambda\in K$, bounded piecewise-affine potentials $H_v$
+on $[0,1]$ with field coefficients, cuts and literal cut values,
+and a finite field partition of each translation guard
+$l_e\le z+D_e\le u_e$ into intervals and singletons. Put
+
+$$
+L_e(z)=\lambda+H_w(z+D_e)-H_v(z)-g_e
+$$
+
+on that guard. Require $L_e\ge0$. Each cell is designated identically
+zero, uniformly costly with $L_e\ge\delta$ for a common $\delta>0$ in
+$K$, or eligible for marking with only $L_e\ge0$. Suppose the number
+of eligible selections is bounded on vertex-simple translation paths
+that avoid the uniformly costly cells. Path vertices are full states
+$(v,z)$, and an eligible selection counts even at a zero of its loss.
+Also suppose tight translation walks, whose edges all have loss zero,
+have unbounded actual edge length.
+
+Both path conditions and the pointwise certificate are decidable.
+On this class the value is exactly computable in $K$, and
+$V\ge\lambda$. The algorithm computes each feasible one-reset segment
+supremum at $\lambda$ and decides $V=\lambda$ or $V>\lambda$, including
+unattained suprema. It can compare $V$ with any field threshold.
+
+**Proof.** Let $a_i$ be the Bob minimum conditional on the current
+vertex $i$, with physical start $(a_0,a_1)=(0,0)$. Set
+$z=a_0-a_1+1/2$ and $m=(a_0+a_1)/2$. For the next edge put
+$y=z+D_e$, $z'=\min(u_e,\max(l_e,y))$ and $r=y-z'$.
+The diagonal candidates $U=a_0+f_0$ and $W=a_1+f_1$ differ by $y-1/2$.
+The column minima are $U-\max(0,y-u_e)$ and $W-\max(0,l_e-y)$. Thus
+
+$$
+m'-m=q_e(z)=g_e-|r|/2,\qquad \min_i a_i'=m'-|z'-1/2|/2.
+$$
+
+The recurrence inductively computes both conditional optima over
+entire Bob walks. The physical start is $z=1/2$ and $m=0$. A strict
+reset occurs exactly at $y<l_e$ or $y>u_e$. Equality is a translation
+to the literal score, including a singleton guard when $l_e=u_e$.
+
+A virtual $z\in[0,1]$ has mean-zero scores within $1/4$ in sup norm
+of the physical start. Monotonicity and common translation equivariance
+preserve this distance under the same Alice word. The virtual terminal
+correction is at most $1/4$, so its sum of mean increments differs
+from the physical Bob minimum by at most $1/2$ for every word.
+Let $A_n$ be the free-Alice-start maximum Bob minimum. Both
+conditional scores after any length-$n$ prefix are at most $A_n+1/2$,
+since their spread is at most $1/2$. This gives
+$A_{n+m}\le A_n+A_m+1/2$. Subadditivity of $A_n+1/2$ and the linear
+bounds from the smallest and largest payoff entries give a finite limit.
+From a prescribed start use a common connector length $J$ from
+primitivity. The length-$n$ maximum is between $A_{n-J}+Jp_{\min}$
+and $A_n$ for $n\ge J$, where $p_{\min}$ is the smallest entry.
+Every Bob response over a connector followed by an optimal word
+pays at least the separate offline minima on the two pieces. This
+also transfers rates from virtual long words or repeated virtual cycles.
+
+### 22.1 Signed strip and path tests
+
+Refine the cells at guard boundaries, translated potential cuts, loss
+zeros and strict-reset reward cuts. Clear a common denominator $S>0$
+so that translations, cuts and reset outputs lie in
+$(1/S)\mathbb Z[\sqrt2]$. A finite translation itinerary with fixed
+cells restricts the initial score to an interval or singleton with
+endpoints in this lattice. Density supplies a lattice point for an
+interval of positive length, and a singleton is already in the
+lattice. Repeated full states depend only on vertices and partial
+displacements, so this replacement preserves simplicity. Reset seeds
+already lie in the lattice.
+
+Write $F(b)=\lfloor b\alpha\rfloor$. In column $b$, the coefficient
+of $\sqrt2$ in $Sz$, the score rows are $z=(j+\{b\alpha\})/S$.
+A displacement $SD_e=p+q\sqrt2$ takes $b$ to $b+q$ and $j$ to
+$j+p+q+F(b+q)-F(b)$. Compare integer rows first. For a fractional
+cut $\{B\alpha\}$ use
+
+$$
+F(b-B)-F(b)+F(B)=\lfloor\{b\alpha\}-\{B\alpha\}\rfloor.
+$$
+
+The fractional parts are equal exactly at $b=B$. Retain both rows
+when a column contains both strip endpoints. These tests use bounded
+windows of $w_b=F(b+1)-F(b)$ and finitely many named column positions.
+Fold to $|b|$ on signed tracks, representing column zero once.
+The inverse-side bits satisfy $w_{-j-1}=w_j$ for $j\ge1$, with
+$w_0=0$ and $w_{-1}=1$. The strip, buffers and cut tests of §19.2
+recognize each literal guard, including each strict reset exit.
+
+The frontier selects original labelled edges in a bounded buffer.
+Keep the partial degrees and weak connectivity of active selected
+vertices, including connections through forgotten vertices. Enforce
+path source and sink degrees and one weakly connected component,
+checking final degrees at forgetting and prohibiting further selections
+once the component seals. These conditions select exactly a vertex-simple
+directed path. In cycle mode all selected vertices have in-degree and
+out-degree one. A zero-length path is a separate single-vertex mode.
+The scan forbids selections in the unscannable right margin, and
+every finite witness fits into a sufficiently long prefix.
+
+The positive coding $w_1w_2\cdots$ is the fixed point of
+$\sigma(0)=01,\ \sigma(1)=010$. Its $k$th one is at one-based
+position $\lfloor k/\alpha\rfloor$. The images each have one
+one in second position and length two plus their input letter,
+so substitution puts the $k$th one at
+$2k+\lfloor k\alpha\rfloor=\lfloor k/\alpha\rfloor$. The two
+Boolean transition matrices of $\sigma^N(0)$ and $\sigma^N(1)$
+repeat under a finite recurrence, deciding existence of an
+accepting run.
+
+For counts, the updates are maxima of sums over child occurrences.
+Clip positive counts to one and retain zero and infeasibility separately.
+The clipped matrices are eventually periodic. At each residue compose
+one period of the exact updates and omit infeasible terms. Draw a
+dependency from a parent to each child occurrence of a feasible term,
+labelled if another occurrence in its term has positive count. A
+labelled dependency cycle reachable from an accepting coordinate
+gives unbounded count by gaining at least one per circuit. Otherwise
+a term with a dependency internal to a reachable strongly connected
+component only copies that child, since its other occurrences have
+zero count. Terms using only downstream components are bounded by
+induction. This proves the test even for repeated child occurrences.
+
+Delete uniformly costly cells and count eligible selections to test
+boundedness. If bounded, finite saturating-counter tests for at least
+$k$ selections give a numerical bound $B$ at the first impossible
+$k$. A tight cycle gives unbounded tight length. Without one every
+tight walk is simple, so the unit edge count in the tight path
+frontier decides unbounded length. All pointwise loss tests use exact
+affine endpoints and one-sided limits with separate literal cut values.
+
+### 22.2 One-reset suprema with coupled marks
+
+Use adjusted gain $q_e(z)-\lambda+H_v(z)-H_w(z')$, equal to $-L_e(z)$
+on translations. Reset labels are the finitely many possible output
+states $(w,l_e)$ and $(w,u_e)$. For an ordered pair $P,Q$, consider
+a translation prefix from $P$ and one strict reset to $Q$. The
+final adjusted reward is piecewise affine with a computable uniform
+upper bound $M$. Erase closed subwalks inside the prefix. Their
+adjusted gain is nonpositive and erasure preserves the exit state.
+Thus simple prefixes suffice. Test feasibility by the frontier with
+an empty-prefix mode and a strict terminal guard, then enumerate one
+feasible return of gain $W$.
+
+A simple contender earning at least $W$ uses at most
+$k=\lfloor(M-W)/\delta\rfloor$ uniformly costly edges. Removing them
+leaves at most $k+1$ simple pieces. This bounds prefix marks by
+$k+B(k+1)$, plus one separate strict exit mark. The bound includes
+eligible contacts of zero loss. The kept set has a baseline of
+gain at least $W$ and includes all simple contenders that could
+improve it. There is no bound on zero-loss walk lengths.
+
+Choose each marked edge label, signed track, row and affine cell,
+including literal singleton values. The frontier enforces every mark
+on the same accepted path and accounts for every costly or eligible
+selection. The objective is one affine function of the resulting
+joint phases. In the §19.4 readout the finite address state groups
+all names at a common depth. It retains the root letter and marked
+transition transformation of each occupied subtree and the two
+unmarked transformations at that depth. At depth zero names may
+share a leaf. Parent composition uses the same substitution
+expansion, respecting child slots and word order. Accept at one
+root of type zero with an accepting transformation. This gives
+exactly the joint placements in accepted finite expansions.
+
+For a mark at position $n$, its error is $n\alpha$ minus the number
+of preceding ones. Each preceding sibling subtree contributes its
+depth-zero letter error $\alpha$ or $\alpha-1$ times $(-\alpha)^j$
+at depth $j$. Thus the error is a discounted sum of finitely many
+possible digits per step. Its literal fractional part gives the
+phase on the positive track, and the fractional part of its
+negation gives the negative-track phase. For a field cut $t$, let
+$\beta=-\alpha$ and use $r_0=t$, $r_{j+1}=(r_j-d_j)/\beta$ for
+digit $d_j$. Exceeding the real suffix bound decides the comparison
+with parity. The undecided remainders have bounded real and conjugate
+embeddings since $|1/\beta'|=\alpha<1$, and stay in a fixed
+denominator-cleared lattice since $1/\beta\in\mathbb Z[\sqrt2]$.
+This is a finite effectively enumerable set. At termination the
+suffix is zero, so the comparison includes exact equality.
+
+Choose half-open integer buckets for the signed errors. Within
+each feasible tuple the objective is a field constant plus one
+discounted sum of joint digits. Parity replaces the signed
+discount by $\alpha>0$. Remove states without accepting
+continuations and allow a zero-reward stop at accepting states.
+The suprema over finite accepted continuations satisfy the
+Bellman contraction by first-action decomposition. Enumerate
+policies, solve their nonsingular field-linear systems and check
+the Bellman inequalities. A maximizing policy exists at the fixed
+point. The finite maximum over choices computes the adjusted
+return supremum $E(P,Q)$ in $K$, even at an excluded exit face
+or if otherwise unattained. Infeasible pairs contribute no edge.
+Add $H(Q)-H(P)$ for the centered supremum.
+
+### 22.3 Exact rate comparison
+
+Tight walks give every horizon by taking prefixes. Their gain is
+$\lambda n+O(1)$, giving $V\ge\lambda$. If the reset graph weighted
+by $E$ has no positive cycle, erase cycles from the reset-label
+chains using those edge bounds. The remaining chains have bounded
+length. The prefix through the first strict reset has adjusted
+gain at most $M$ and the final translation suffix at most zero.
+Translation-only words also have adjusted gain at most zero.
+Restoring the bounded potential gives $V=\lambda$.
+
+If a simple reset-label cycle has positive weight, approximate its
+finitely many suprema closely enough with actual segments to keep
+the sum positive. The full score labels agree at the joins, and
+enumeration finds a realized cycle of rate $\rho>\lambda$.
+Choose $\lambda<t<\rho$ in $K$. Each segment or outside piece
+after splitting at resets has centered gain at most
+$C=\operatorname{osc}(H)+\max(0,M)$. A simple cycle of $m_0$
+reset labels earning rate at least $t$ has actual duration at
+most $\lfloor m_0 C/(t-\lambda)\rfloor$. Enumerate actual segments
+and simple cycles up to this bound with $m_0$ replaced by the
+number of labels. The maximum of $t$ and their rates bounds $V$
+above by simple cycle removal in any actual chain, leaving a
+bounded residual gain. The enumeration includes the witness
+of rate $\rho$, so its maximum exceeds $t$ and is attained.
+Repeating that cycle gives the matching lower bound in the
+literal game.
+

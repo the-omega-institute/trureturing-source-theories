@@ -1,0 +1,41 @@
+### 23.2 Coupled returns at equality
+
+At $\xi=0$ and $l_0=1/3$, the supremum of the one-reset returns
+from $A_1$ to $A_1$ is zero and unattained. A strict $A$-loop exit
+has negative adjusted gain. Otherwise the exit is $r$, with total
+gain at most $-z/2$ for the score entering $c$. To attain zero
+requires $z=0$ after a tight $A/B$ prefix. A first tight $x$
+would need $z=1/3$, outside the orbit $1+\mathbb Z\alpha+\mathbb Z$.
+The empty prefix stays at $1$ and a nonempty tight $A$ prefix
+lands at $\{n\alpha\}>0$. These scores approach zero through
+positive values, proving the claimed supremum.
+
+For the tight $A$ prefixes with $0<z<1-\alpha$ the two marks
+are $-1-z$ at $c$ and $1-\alpha/2+\xi+w/2$ at $r$, where
+$w=z+\alpha$. Their joint sum is $\xi-z/2$. The closure of the
+paired scores is the segment $w=z+\alpha$, $0\le z\le1-\alpha$.
+Optimizing the two projections independently gives the spurious
+cap $\xi+(1-\alpha)/2$. Even finite mixing gives a false positive
+at $\xi=0$. Take the entry from the prefix of length five and
+the exit from the prefix of length one. The two actual scores
+are $z_5=5\alpha-2$ and $z_1=\alpha$. The mixed gain is
+$z_1/2-z_5=(13-9\sqrt2)/2>0$, whereas each actual pair has
+negative gain. Mixing the entry at length 29 and exit at length
+five gives $(75-53\sqrt2)/2>0$ even within a common tuple of
+positive-track fractional buckets.
+
+At the frozen clipping parameters, the word `xaay+cer`
+is a one-reset witness from $A_1$ carrying the two eligible
+switch marks, the costly $c$ mark and the strict $r$ mark. Its scores, including the initial score,
+are $1,\ 1-\alpha,\ 1-2\alpha,\ 1-2\alpha,\ 1-\alpha,\ 1-\alpha,\ 1,\ 1$.
+Its $e$ reaches the literal contact $E_1$ and only $r$ is strict,
+with overshoot $2$. The four adjusted marks in order are
+
+$$
+-s(1-l_0),\quad -s(u_0-(1-2\alpha)),\quad -2+\alpha,\quad 3/2-\alpha/2
+$$
+
+at $\xi=0$. The short seam word of §20 clips at its $y$ in these
+matrices. The new witness checks the contact with both switch marks
+in the same accepted return.
+

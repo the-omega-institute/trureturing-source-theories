@@ -1,0 +1,34 @@
+## 24. Q6.1 scope, sources and replay
+
+Meyerovitch and Young pose Question 6.1 in arXiv:2603.21449v1 for arbitrary
+primitive $G,H$ and $K$-valued payoff tables. We use the displayed
+equation (6), with Bob walking in $G$ as in §5. The nearby prose
+names $H$ for Bob. Theorems 22.1 and 23.1 give exact computation
+on the stated certified two-state class, including the decidable
+four-vertex family. Field membership for arbitrary primitive games
+remains open here, and the full two-state domain is outside the
+proved hypotheses. Theory #68, Theorem 22.1 in its own manuscript,
+rules out unrestricted exact output with decidable zero comparison
+even on promised $K$-valued instances. It uses a complete
+nine-state Bob. Its computability obstruction leaves field
+membership open. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) ·
+[Theory #68](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+
+The manuscript incorporates the independent audit's second
+maximizing word, same-duration gap, literal contact witness and
+certificate scope. The archived proof and audit retain their input
+bytes. The publication replay extends the audited script to check
+both periods from the genuine start. It checks the contacts and
+exact finite table and compares 1,440 short Alice words with
+exhaustive offline Bob payoffs. The independent audit also checked
+both conditional terminal scores against 1,076,892 Alice word and
+Bob path combinations. The general strip, count and coupled Bellman
+algorithm is proved in §22.
+[Original proof](../q61-edge-dependent-toll-20261202/proof.txt) ·
+[Independent audit](../q61-edge-dependent-toll-20261202/audit.txt) ·
+[Replay](../q61-edge-dependent-toll-20261202/replay.py)
+
+Run `python3 -B docs/develop/q61-edge-dependent-toll-20261202/replay.py`
+from the Theory checkout.
+

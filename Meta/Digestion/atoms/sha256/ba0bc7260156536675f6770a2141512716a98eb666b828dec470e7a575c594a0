@@ -1,0 +1,73 @@
+### 22.1 Signed strip and path tests
+
+Refine the cells at guard boundaries, translated potential cuts, loss
+zeros and strict-reset reward cuts. Clear a common denominator $S>0$
+so that translations, cuts and reset outputs lie in
+$(1/S)\mathbb Z[\sqrt2]$. A finite translation itinerary with fixed
+cells restricts the initial score to an interval or singleton with
+endpoints in this lattice. Density supplies a lattice point for an
+interval of positive length, and a singleton is already in the
+lattice. Repeated full states depend only on vertices and partial
+displacements, so this replacement preserves simplicity. Reset seeds
+already lie in the lattice.
+
+Write $F(b)=\lfloor b\alpha\rfloor$. In column $b$, the coefficient
+of $\sqrt2$ in $Sz$, the score rows are $z=(j+\{b\alpha\})/S$.
+A displacement $SD_e=p+q\sqrt2$ takes $b$ to $b+q$ and $j$ to
+$j+p+q+F(b+q)-F(b)$. Compare integer rows first. For a fractional
+cut $\{B\alpha\}$ use
+
+$$
+F(b-B)-F(b)+F(B)=\lfloor\{b\alpha\}-\{B\alpha\}\rfloor.
+$$
+
+The fractional parts are equal exactly at $b=B$. Retain both rows
+when a column contains both strip endpoints. These tests use bounded
+windows of $w_b=F(b+1)-F(b)$ and finitely many named column positions.
+Fold to $|b|$ on signed tracks, representing column zero once.
+The inverse-side bits satisfy $w_{-j-1}=w_j$ for $j\ge1$, with
+$w_0=0$ and $w_{-1}=1$. The strip, buffers and cut tests of §19.2
+recognize each literal guard, including each strict reset exit.
+
+The frontier selects original labelled edges in a bounded buffer.
+Keep the partial degrees and weak connectivity of active selected
+vertices, including connections through forgotten vertices. Enforce
+path source and sink degrees and one weakly connected component,
+checking final degrees at forgetting and prohibiting further selections
+once the component seals. These conditions select exactly a vertex-simple
+directed path. In cycle mode all selected vertices have in-degree and
+out-degree one. A zero-length path is a separate single-vertex mode.
+The scan forbids selections in the unscannable right margin, and
+every finite witness fits into a sufficiently long prefix.
+
+The positive coding $w_1w_2\cdots$ is the fixed point of
+$\sigma(0)=01,\ \sigma(1)=010$. Its $k$th one is at one-based
+position $\lfloor k/\alpha\rfloor$. The images each have one
+one in second position and length two plus their input letter,
+so substitution puts the $k$th one at
+$2k+\lfloor k\alpha\rfloor=\lfloor k/\alpha\rfloor$. The two
+Boolean transition matrices of $\sigma^N(0)$ and $\sigma^N(1)$
+repeat under a finite recurrence, deciding existence of an
+accepting run.
+
+For counts, the updates are maxima of sums over child occurrences.
+Clip positive counts to one and retain zero and infeasibility separately.
+The clipped matrices are eventually periodic. At each residue compose
+one period of the exact updates and omit infeasible terms. Draw a
+dependency from a parent to each child occurrence of a feasible term,
+labelled if another occurrence in its term has positive count. A
+labelled dependency cycle reachable from an accepting coordinate
+gives unbounded count by gaining at least one per circuit. Otherwise
+a term with a dependency internal to a reachable strongly connected
+component only copies that child, since its other occurrences have
+zero count. Terms using only downstream components are bounded by
+induction. This proves the test even for repeated child occurrences.
+
+Delete uniformly costly cells and count eligible selections to test
+boundedness. If bounded, finite saturating-counter tests for at least
+$k$ selections give a numerical bound $B$ at the first impossible
+$k$. A tight cycle gives unbounded tight length. Without one every
+tight walk is simple, so the unit edge count in the tight path
+frontier decides unbounded length. All pointwise loss tests use exact
+affine endpoints and one-sided limits with separate literal cut values.
+

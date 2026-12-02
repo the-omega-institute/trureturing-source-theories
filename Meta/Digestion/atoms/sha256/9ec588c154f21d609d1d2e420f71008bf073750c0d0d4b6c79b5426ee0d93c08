@@ -1,0 +1,66 @@
+### 23.3 The nine-edge periods and perturbation interval
+
+At the frozen parameters the $A/B$ prefixes of the maximizing
+periods visit these scores after each edge, starting at $A_1$.
+
+| Prefix | Successive scores |
+| --- | --- |
+| -xbay- | $\alpha,\alpha,1,1-\alpha,u_0,0$ |
+| -xaby- | $\alpha,\alpha,0,1-\alpha,u_0,0$ |
+
+The first four moves are translations, including the $B_1$ and
+$B_0$ contacts respectively at move three. In each full period the
+overshoots are $0,0,0,0,\epsilon,-\epsilon,0,0,\sqrt2$.
+The $A/B$ gain is $-s(\alpha-l_0)-(1-s)\epsilon$, and the
+detour from $A_0$ contributes $\xi$ and returns to $A_1$.
+The resulting rate $R=8707/864000-\sqrt2/288$ satisfies
+$9R\le\xi<10R$.
+
+For prefix length $n$ compute the maximum mean gain $T_n(v,z)$
+from $A_1$ to $(v,z)$. Initialize $T_0(A,1)=0$, all other records
+absent. For each retained record and legal $A/B$ edge, use the
+literal $z'$ and $q_e(z)$ and maximize $T_n(v,z)+q_e(z)$ into
+$T_{n+1}(w,z')$. The same scan can enumerate all words without
+merging scores. The best rate is $(\xi-S_n/2)/(n+3)$ for
+$S_n=\min_z(z-2T_n(A,z))$. The duration cap gives the following
+finite comparison.
+
+| $n$ | Prefixes ending at $A$ | $S_n$ | All minimizing prefixes |
+| --- | --- | --- | --- |
+| 0 | 1 | $1$ | empty |
+| 1 | 2 | $\alpha$ | - |
+| 2 | 5 | $1-2\alpha$ | -- |
+| 3 | 14 | $3\alpha-1$ | -+- |
+| 4 | 41 | $1997/48000$ | -xay |
+| 5 | 122 | $5\alpha-2$ | -+-+- |
+| 6 | 365 | $\alpha/16-907/48000$ | -xbay-, -xaby- |
+
+Exact comparison of rational pairs gives the greatest rate $R$,
+attained by both displayed nine-edge periods. The greatest rate
+of any distinct enumerated competitor is $2803/672000$, attained
+by `-xaycer`, and is strictly less than $R-1/100000$.
+Also $10R-\xi>1/100000$. At the genuine start, `cer` gives mean
+gain $\xi-1/4$ and reaches $A_1$. The prelude followed by $k$
+copies of either period has literal offline payoff
+$\xi-1/2+9kR$, including the free terminal correction.
+
+Over the closed perturbation interval only the $y$ matrix varies.
+Each entry changes by at most the absolute change in $\epsilon$.
+The min-plus updates then change the mean gain of any fixed
+word, divided by its duration, by at most that change. The
+finite competitor gap loses at most $2/1000000$, excluding
+every distinct competitor of duration at most nine, including the
+other duration-nine words. The two witnesses keep their clip
+overshoots and their gain formula. In particular $10R-\xi$ loses
+at most $10(1-s)/(9\cdot1000000)$, leaving the cutoff against
+every duration at least ten in force.
+
+At the frozen parameters the closed translation words $xy$ and
+$+xay$ from $(A,l_0)$ earn $s(l_0-u_0)$ and $s(l_0-u_0-\alpha)$.
+Their difference is $-s\alpha$. The ratio of the first gain to
+$s\alpha$ is irrational because $l_0-1+\epsilon$ is a nonzero
+rational. Thus no discrete additive subgroup contains both gains.
+A displacement correction or vertex offset cancels on each
+closed word. The two $A$ loop displacements also generate a
+nondiscrete subgroup.
+
