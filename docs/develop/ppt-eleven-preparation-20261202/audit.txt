@@ -1,0 +1,344 @@
+Independent audit of the exact eleven-outcome construction
+2026-12-02
+
+Verdict
+
+Section 8 gives an exact realization of the original complex 3 × 5
+witness H_ε for every 0 ≤ ε ≤ 10^(-8). The realization uses eleven
+distinct pure preparation rays and normalized effect ranks (3,2,…,2),
+with ten rank-two effects and total effect rank 23. The published
+closed-interval lower bound in Theory Theorem 1.1 therefore gives
+10 ≤ m(ε) ≤ 11 for the unrestricted minimum with arbitrary PSD
+effects and pure preparations. The question of existence at ten
+outcomes remains open. The verification below concerns §8 and the
+physical witness and normalization it uses.
+
+1. Physical tensors and compression
+
+Write t = −2,−1,0,1,2, d = (1,−4,6,−4,1), h_t = Δ(t)d_t and
+w = Th/2. Put F = F_out, X_+ = I + yA + kB, X_- = I + yA − kB,
+y = k²/100 and x_t = h_t/(k−t). The radical definition gives
+k^4+k² = 2500 and 2 < k < 8. Thus Δ(k)=0 and the denominators k−t
+are positive. In particular ρ = x*h = Σ h_t²/(k−t) > 0.
+
+The weight d annihilates polynomials of degree at most three.
+For the cancellation used in the physical lift, one has exactly
+
+    Δ(t)/(k−t) = [t³ + kt² + (k²+1)t + k³+k]/10000.
+
+It follows that e*x=0. The same weights give p_j(h)=0 for j≤3,
+p_j(w)=0 for j≤2, and p_(j+1)(x)=k p_j(x) for j≤2, where
+p_j(b)=Σ t^j b_t/Δ(t). The perturbation is the published vector
+z = c_h h+c_w w with c_h=(−1+i)/2 and c_w=(1+i)/2. In particular,
+z_t/Δ(t)=(−1,3−i,−3+3i,1−3i,i)_t. Direct substitution into the
+three output entries at (−2,0), (0,2), (2,−2) recovers the published
+triangle imaginary part 31 ε q(156500 q−23343 ε)/15625000,
+which is positive for ε>0 in the audited interval.
+
+The decomposition into input generators follows from
+P_++P_-=I and k(P_+−P_-)=T, with P_±=(I±T/k)/2 and D=C_ε−yI.
+
+    H_ε = A ⊗ D + X_+ ⊗ P_+ + X_- ⊗ P_-.
+
+The matrix A is PSD of rank two. Eliminating the leading 1 of
+X_± leaves a Hermitian Schur complement with diagonal (1,1)
+and upper off-diagonal (−k²±ik)/50. Its off-diagonal modulus is
+one by k^4+k²=2500. The complement has eigenvalues 0 and 2, so
+each X_± is PSD of rank two.
+
+The rows of F kill h, and F J_out=I_4 for insertion of a zero at
+t=0. In particular ker F = Ch. The idempotent Π=I−h x*/ρ projects
+onto K=x^⊥ along h, and FΠ=F. The inverse of F restricted to K is
+L_out=Π J_out. In fact L_out F=Π because v−J_out Fv is a multiple
+of h for every v. The compression W=(I_3⊗F)H_0(I_3⊗F*) has
+coefficients FF*, F(T²/100−qee*)F*, FTF* and zero in the ordered
+input basis (I,A,B,Q_in). Its perturbation at ε is exactly
+(ε/2)A⊗(Fw)(Fw)*. The factor 100 appears only in the compressed
+x vector, 100 Fx.
+
+2. Compact kernel and dimension of the supported tensor space
+
+I rebuilt the physical kernel slices directly using
+P_t=I+t²A/100+tB and g(t)=P_t^(-1)E(r,1)^T, with E having rows
+(0,0), (1,0), (0,2). The Schur complement of P_t is L F(t) L,
+L=diag(1,2). Its lower two entries in g(t) are u_t and v_t/2,
+where
+
+    u_t = (r/4 + t²/100 − it/100)/Δ(t),
+    v_t = (1 + rt²/100 + irt/100)/Δ(t).
+
+The first entry is −t(u_t+v_t)/10. Inverting the physical blocks
+over Gaussian rationals before inserting r also gives
+Σ E*P_t^(-1)E = [[388563,31180],[31180,1554252]]/77438 = M.
+Since M(r,1)^T=(r,1)^T/q, the full vector with slices g(t) lies
+in ker H_0 directly from H_0=P−q Z_e Z_e*. Its slices satisfy
+G_full h=0 by the degree-three moment cancellation. Hence
+(I_3⊗F*) applied to the compact vector g_c with the four slices
+g(t), t≠0, restores the t=0 slice as
+−Σ_(t≠0)(h_t/h_0)g(t)=g(0). Equivalently G_c F=G_full when the
+slices are stored as columns. Thus Wg_c=0.
+
+The fixed correction at w has A G_full w=0 because the two
+lower entries use moments only up to degree two. To check the
+correction at x, let p_0=p_0(x) and put
+R(x)=Σ x_t E*P_t^(-1). The explicit inverse and the moment ratios
+give
+
+    R(x)=p_0 adj(F(k)) [−(k/10)(1,1)^T, L^(-1)].
+
+Since x is real, G_full x=R(x)*(r,1)^T. A vector of the form
+(−(k/10)(1,1)a, L^(-1)a) is killed by X_+ if F(k)a=0, by the
+same Schur complement calculation. Apply this with
+a=adj(F(k))(r,1)^T and use det F(k)=0. Hence X_+G_full x=0.
+This proves that both compressed corrections annihilate g_c.
+
+The four input matrices form a real basis because Q_in has
+nonzero real (1,2) entry in zero-based indexing, whereas I,A,B
+all have zero real part there. With real symmetric 4 × 4 output
+coefficients, the tensor space has 4 × 10 = 40 real coordinates.
+For coordinate (U,i,j), with U an input basis matrix and i≤j,
+form the symmetric elementary matrix S_ij, with one entry 1
+when i=j and two symmetric entries 1 otherwise. Its kernel-map
+column is U G_c S_ij, flattened input row first and with all real
+parts preceding imaginary parts. This is the action on g_c
+written in slice coordinates. It agrees with the diagonal handling
+and row order in counterexample.py:94–104.
+
+I independently enclosed the 23 × 23 minor in the first 23 real
+rows and the complement of RECONSTRUCTION_COORDINATES. Using
+the exact inverse L of its independently computed rational midpoint,
+the outward bound on ||I−L minor||_∞ is < 10^(-39), so this minor is
+nonsingular. The full 24-real-row map has rank at most 23 because
+Im(g_c* U_total g_c)=0 for every Hermitian tensor U_total, a nonzero
+real functional on the output of the map since g_c≠0. Thus the
+kernel space has dimension exactly 17. More specifically, a tensor
+in this space with all seventeen selected entries zero vanishes,
+by the nonsingular complementary minor.
+
+3. The center certificate and the eight inside effects
+
+Each pivot b_j coordinate is 1. The remaining three entries of
+b_j and four real coefficients of Y_j give 56 variables. Appending
+a and β and fixing zero-based coordinate 14 leaves 57. The equations
+consist of forty selected real components of Y_j G_c b_j and the
+seventeen selected entries of Σ Y_j⊗b_jb_j* plus the two corrections
+minus W. In the reconstruction rows the terms are cubic monomials
+c_(j,U)b_(j,i)b_(j,l) and linear terms in a and β. In the kernel rows
+they are bilinear monomials c_(j,U)b_(j,i). Differentiation must count
+both factors on diagonal output entries. I generated each partial
+derivative by removing one occurrence of the variable from each
+monomial, counting all occurrences.
+
+For each atom write n=G_c b_j and f=Y_j n. The identity
+Im(n*f)=Σ_i (Re n_i Im f_i−Im n_i Re f_i)=0 follows from Hermiticity.
+Thus the coefficient of a dropped imaginary component is Re n_i
+and that of a dropped real component is −Im n_i. All eight
+dropped coefficients have absolute value > 0.18 throughout the
+box, so each omitted component vanishes at the root. The same
+inequality certifies n≠0 for each atom. Because b_j is real,
+the resulting kernel equations are precisely the actions of
+Y_j⊗b_jb_j* on the compact kernel. The two corrections and W
+already annihilate it. The complementary minor in §2 of this audit
+then promotes the seventeen reconstruction equations to the
+entire tensor equality (12).
+
+The proof's checker ran as supplied with assertions enabled.
+I checked the dependency's floor and ceiling conversions,
+four-endpoint interval multiplication, reciprocals for intervals
+excluding zero, integer square-root bounds, and rectangular complex
+products. The center and closed box enclose the exact rational
+center and intended radius. The radical and inverse-matrix
+calculations preserve these inclusions.
+
+For an independent exact calculation I read only the rational
+literals and chart choices from counterexample.py, rebuilt the
+physical slices by exact rational matrix inversion, generated
+the system and its derivatives from the monomials above, and used
+integer interval endpoints on a decimal grid of size 10^(-46).
+For a midpoint matrix M_c, I cleared denominators by a common
+integer s, inverted s M_c over the rationals using FLINT, and
+multiplied the inverse by s. I formed the certificate bounds by
+interval dot products and outward absolute row sums. No routines
+from either supplied replay were imported by this calculation.
+The independent rational midpoint preconditioner L satisfies
+
+    ||L f(c)||_∞ / 10^(-10)                  < 0.001407
+    sup_box ||I_57−L Df||_∞                  < 0.00006743.
+
+The exact rational comparisons were made before displaying any
+decimals. For the supplied dyadic midpoint inverse the replay
+verifies the stated bounds 1/500 and 1/10000. In either case the
+sum of the two bounds is below 1. The mean-value bound along
+segments of the closed box then gives a self-map and a contraction
+for p ↦ p−L f(p). The invertible L makes the unique fixed point a
+root. Its algebraicity follows from the singleton semialgebraic
+description over the real algebraic numbers. The box and system
+contain no ε variable.
+
+For each Y_j the designated principal pair, in order, is
+(0,1), (1,2), (0,1), (0,1), (1,2), (0,1), (0,1), (0,1).
+Across those pairs the first diagonal entry exceeds 0.18 and
+the determinant exceeds 0.036 on the entire box. The block is
+positive definite. At the root Y_j kills a nonzero n, so
+interlacing gives exactly two positive eigenvalues and one zero.
+The constants a and β are positive throughout the box. Its eight
+Q_in coefficients have absolute values > 0.1.
+
+4. Physical lift and the three outside effects
+
+For each Hermitian coefficient M in (D,P_+,P_-) put
+s_M=x*Mx/ρ² and v_M=Π Mx/ρ, giving Mx=ρ(s_M h+v_M).
+The coordinate equation (kI−T)x=h and e*x=0 give
+
+    Dx=−(T+kI)h/100+ε z(z*x),
+    P_-x=h/(2k),       P_+x=x−h/(2k).
+
+It follows that v_-=0, v_+=Πx/ρ and v_D=γ Πw, where
+γ=(−1/50+ε c_w z*x)/ρ. In particular
+s_-=1/(2kρ), s_+=||x||²/ρ²−s_- and
+s_D=[−Σ (t+k)h_t x_t/100+ε|z*x|²]/ρ².
+
+Define δ_D=|γ|²/(a+ε/2) and δ_+=1/(10000 β ρ²). For
+M=D or P_+ set b_M=(v_M+δ_M h)/sqrt(δ_M). Then
+b_M*x=ρ sqrt(δ_M) and b_M b_M* x=ρ(v_M+δ_M h). Therefore
+
+    [M−b_M b_M*−(s_M−δ_M)hh*] x=0.
+
+For P_- the corresponding identity is (P_-−s_-hh*)x=0.
+Taking the three input generators gives the outside effect at h,
+
+    Y_h=(s_D−δ_D)A+(s_+−δ_+)X_+ +s_-X_-.
+
+The other two outside factors are A⊗b_D b_D* and X_+⊗b_+ b_+*.
+After their subtraction and that of Y_h⊗hh*, the three
+Hermitian output coefficients have range in K and annihilate x.
+Upon compression F kills h, and the two outside projectors
+become
+
+    (F b_D)(F b_D)* = (a+ε/2)(Fw)(Fw)*,
+    (F b_+)(F b_+)* = β (100Fx)(100Fx)*.
+
+The ε/2 term cancels the full compressed perturbation. Hence the
+compressed residual is exactly the left side of (12). Applying
+L_out on the left and its adjoint on the right recovers the
+original residual, since L_out F=Π and Π acts as the identity on
+K. The physical inside preparations are L_out b_j, with the
+eight input effects Y_j intact. This proves equality in the
+original five-dimensional output space for the entire interval.
+
+For the independent interval check on [0,10^(-8)], write
+Y_h=α I+η A+θ B with α=s_+−δ_++s_-,
+η=s_D−δ_D+yα and θ=k(s_+−δ_+−s_-). With
+(d_0,d_1,d_2)=(α,α+η,α+4η), the leading minors are
+
+    d_0,
+    d_0 d_1−θ²/100,
+    d_0 d_1 d_2−θ²(d_0/2500+d_1/25+d_2/100).
+
+In the determinant the cubic contribution is zero because
+B_01 B_12 B_20=i/2500. I computed these real formulas
+independently of the replay's complex determinant routine.
+Uniform strict lower bounds are
+
+    ρ > 0.6284          δ_D > 0.00572        δ_+ > 0.01578
+    d_0 > 0.2158        leading minor 2 > 0.0439
+    leading minor 3 > 0.00730.
+
+Thus Y_h is positive definite of rank three and both outside
+weights have positive square roots, including at ε=0 and
+ε=10^(-8). The other outside effects have rank two by §1
+of this audit. All ten rank-two effects and the rank-three
+effect are nonzero.
+
+5. Eleven rays and the relation statement
+
+For each of the 28 pairs of inside columns the largest
+certified absolute two-coordinate wedge exceeds 0.52. Thus
+these eight rays are distinct over C too, and the injective
+lift preserves this. All eight lifted columns are in K.
+The outside columns h,b_D,b_+ have nonzero x contractions
+ρ, ρ sqrt(δ_D), ρ sqrt(δ_+), respectively.
+
+For t≠0 one has (Fw)_t=t h_t/2 and
+(Fx)_t=t h_t/[k(k−t)]. Their ratio (Fx)_t/(Fw)_t is
+2/[k(k−t)], which takes distinct values on different tail
+coordinates, with all entries nonzero. Therefore Πw and Πx
+are independent over C. Since δ_D>0 implies γ≠0, the two
+non-h outside rays project to these independent lines along h.
+Consequently h,b_D,b_+ are linearly independent, and all
+eleven preparation rays are distinct.
+
+A real linear relation among the projectors, applied to x,
+forces all three outside coefficients to vanish by that
+independence and the nonzero contractions. The Q_in coefficient
+of (12) gives a full-support relation among the eight inside
+projectors. For the first seven compact projectors I separately
+checked the minor with output coordinates (4,5,0,7,2,9,3) in
+the upper-triangle order. Its rational midpoint preconditioning
+defect is < 3 × 10^(-9). Thus the relation is unique up to scale.
+Seven independent real symmetric projectors cannot come from a
+real subspace of dimension ≤3 since the symmetric-matrix space
+there has dimension ≤6. The inside vectors therefore span R^4
+and their lifts span K over C. Both sign classes of the relation
+have a common PSD weighted projector sum, whose range equals
+each sign class's span. Since their joint span is K, each sign
+spans K and has at least four columns. Each has exactly four,
+and multiplication by the inverse square root of the common
+sum on K makes each weighted family an orthonormal basis.
+
+6. CPTP normalization and the unrestricted interval
+
+The partial trace is N=5I_3+tr(C_ε)A because tr T=0.
+Explicitly tr C_ε=1/10−5q+ε||z||²>−3/20 by q<1/20.
+The smallest eigenvalue of N exceeds 22/5 throughout the
+interval. For a physical product X⊗bb* define
+
+    E_b=||b||² (N^(-1/2) X N^(-1/2))^T,
+    σ_b=bb*/||b||².
+
+The congruence and transpose preserve PSD and rank, and σ_b
+is a trace-one rank-one state. Taking the partial trace of
+the eleven-term physical identity proves Σ E_b=I_3. The
+normalized Choi operator is (1/3)Σ E_b^T⊗σ_b, representing
+the CPTP map R ↦ Σ tr(E_b R) σ_b in the stated input basis.
+This is the same normalization as Theorem 1.1, whose lower
+bound ten applies also at ε=0. Together with the eleven
+outcomes above it gives the asserted closed-interval bound.
+
+7. Precise proof edits
+
+- At proof.txt:801–804 add the displayed polynomial formula for
+  Δ(t)/(k−t) from §1 of this audit, followed by the annihilation
+  of degree-three polynomials by d. This supplies the stated
+  cancellation e*x directly.
+- At proof.txt:865–867 add that seven independent compact real
+  symmetric projectors force real span dimension four, since
+  Sym(R³) has dimension six. Then obtain the two sign spans
+  from the range of the common positive sum.
+- Normalize the mixed notation at proof.txt:719, 840 and 844
+  to w_tilde=F_out w, x_hat=100 F_out x,
+  (ε/2)A⊗w_tilde w_tilde*, and
+  Y_j⊗(Π J_out b_j)(Π J_out b_j)*, respectively.
+
+The audit verifies the existing arithmetic and supplies the two
+short proof steps above.
+
+Replay receipt and audited inputs
+
+Working directory for the supplied replay
+  ../ppt-preparation-complex-lower-20261202
+Command
+  python3 -B counterexample.py
+Exit status 0. Output
+  Center displacement / radius < 1/500 and derivative error < 1/10000.
+  Eight rank-two effects and all three outside effects certified for the closed interval.
+
+SHA-256
+  proof.txt          36c0b0cc2f8f88af6cc75a77e5b5acf21541307611b85d4fb26b53401a4a3b9e
+  counterexample.py  49be1009f76eee4fa918bc634e067a8ac2fa22face0ec8a875ff67dac9ff7281
+  local replay.py    45b48a5cf349bae847ea3340f04a5c51e5a9af1423152e394279cf672051663f
+  Theory replay.py   8145ce5f6111f16f0aa384bc8abde4b80a48752f0e26a62784e97995542bd7a4
+
+Lower bound source
+  /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md
+  Theorem 1.1 and its closed-interval lower-bound argument.

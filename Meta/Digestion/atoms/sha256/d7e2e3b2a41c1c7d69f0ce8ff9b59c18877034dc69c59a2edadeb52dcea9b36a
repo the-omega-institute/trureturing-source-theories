@@ -1,0 +1,62 @@
+**Theorem 5.1 (eleven pure preparations on the closed interval).** For every $0\le\varepsilon\le10^{-8}$, the original physical witness and its normalized CPTP channel admit an exact realization on eleven distinct pure preparation lines. Ten effects have rank two and the effect at $h$ has rank three, for total effect rank twenty-three. The unrestricted minimum satisfies $10\le m(\varepsilon)\le11$ throughout the closed interval. For $\varepsilon>0$ this is the genuinely complex witness of §B.3.
+
+Take $k=\sqrt{(\sqrt{10001}-1)/2}>2$, $y=k^2/100$, $x_t=h_t/(k-t)$, $\rho=x^\dagger h>0$, $K=x^\perp$ and $\Pi=I_5-hx^\dagger/\rho$. Put $X_\pm=I_3+yA\pm kB$, $D_\varepsilon=C_\varepsilon-yI_5$, and $P_\pm=(I_5\pm T/k)/2$. Then $H_\varepsilon=A\otimes D_\varepsilon+X_+\otimes P_++X_-\otimes P_-$. The three input generators are PSD of rank two by the Schur complement, since $k^4+k^2=2500$. Define the real $4\times5$ matrix $F_{\mathrm{out}}$ by the rows $f_t^\dagger-(h_t/h_0)f_0^\dagger$ for $t\ne0$ in increasing order. Its kernel is $\mathbb C h$. Let $J_{\mathrm{out}}$ insert zero at $t=0$ and $L_{\mathrm{out}}=\Pi J_{\mathrm{out}}$. Then $F_{\mathrm{out}}J_{\mathrm{out}}=I_4$, $F_{\mathrm{out}}\Pi=F_{\mathrm{out}}$ and $L_{\mathrm{out}}F_{\mathrm{out}}=\Pi$.
+
+Use $\widetilde w=F_{\mathrm{out}}w$, $\widehat x=100F_{\mathrm{out}}x$ and $W=(I_3\otimes F_{\mathrm{out}})H_0(I_3\otimes F_{\mathrm{out}}^\dagger)$. The archived exact certificate, specified by the rational data in `counterexample.py`, gives positive real algebraic $a,\beta$, eight real columns $b_j\in\mathbb R^4$ and eight rank-two PSD effects $Y_j$ satisfying
+
+$$
+W-aA\otimes\widetilde w\widetilde w^\dagger-\beta X_+\otimes\widehat x\widehat x^\dagger
+=\sum_{j=1}^8Y_j\otimes b_jb_j^\dagger .
+$$
+
+In the real input basis $(I_3,A,B,Q_{\mathrm{in}})$, each compact term has three free preparation coordinates with a chosen pivot fixed at one, and four effect coefficients. Together with $a,\beta$ and the fixed zero-based coordinate 14 this leaves 57 unknowns. The 40 selected real kernel equations and 17 selected reconstruction entries define a polynomial system $f$ over real algebraic numbers. Hermiticity gives $\operatorname{Im}(n^\dagger Y_j n)=0$ for $n=G_cb_j$, where $G_c$ has the four physical kernel slices $g(t)$ for $t\ne0$. Each omitted coefficient is bounded away from zero, recovering all 48 kernel equations. The compact kernel lifts to the physical kernel because $G_{\mathrm{full}}h=0$. Both correction terms annihilate it by the moments of $w$ and $x$. The real kernel map on the 40 tensor coordinates has rank 23, witnessed by a nonsingular complementary $23\times23$ minor, and the Hermitian identity bounds its rank above by 23. Thus the seventeen selected entries determine the supported tensor. On the closed radius-$10^{-10}$ box about the exact rational center $c$, the inverse $L_0$ of the rational midpoint Jacobian satisfies
+
+$$
+\frac{\|L_0f(c)\|_\infty}{10^{-10}}<\frac1{500},
+\qquad
+\sup_{p\text{ in box}}\|I_{57}-L_0Df(p)\|_\infty<\frac1{10000}.
+$$
+
+The contraction $p\mapsto p-L_0 f(p)$ maps the box into itself and has a unique fixed point, an exact algebraic root. Outward integer dyadic intervals of size $2^{-100}$ certify the inequalities and each strictly positive two-by-two principal block of $Y_j$. At the root the nonzero null vector $G_cb_j$ gives rank exactly two and PSD. The independent audit reconstructs the system and checks the complementary minor, contraction and positivity using a separate rational midpoint inverse and outward decimal grid.
+
+The physical lift uses $s_M=x^\dagger Mx/\rho^2$ and $v_M=\Pi Mx/\rho$ for $M=D_\varepsilon,P_+,P_-$. For the exact cancellation $e^\dagger x=0$, the identity $\Delta(k)=0$ gives
+
+$$
+\frac{\Delta(t)}{k-t}=\frac{t^3+kt^2+(k^2+1)t+k^3+k}{10000}.
+$$
+
+The weights $(1,-4,6,-4,1)$ annihilate polynomials of degree at most three. Using $(kI_5-T)x=h$ therefore gives $D_\varepsilon x=-(T+kI_5)h/100+\varepsilon z(z^\dagger x)$, $P_-x=h/(2k)$ and $P_+x=x-h/(2k)$. With $c_w=(1+i)/2$ so $z=c_hh+c_ww$, put
+
+$$
+\begin{aligned}
+\gamma_\varepsilon&=(-1/50+\varepsilon c_w z^\dagger x)/\rho,&
+v_D&=\gamma_\varepsilon\Pi w,& v_+&=\Pi x/\rho,& v_-&=0,\\
+\delta_D&=|\gamma_\varepsilon|^2/(a+\varepsilon/2),&
+\delta_+&=1/(10000\beta\rho^2).
+\end{aligned}
+$$
+
+The three outside pairs (input effect, preparation vector) are $(Y_h,h)$, $(A,b_D)$ and $(X_+,b_+)$, with
+
+$$
+\begin{aligned}
+Y_h&=(s_D-\delta_D)A+(s_+-\delta_+)X_++s_-X_-,\\
+b_D&=(v_D+\delta_Dh)/\sqrt{\delta_D},&
+b_+&=(v_++\delta_+h)/\sqrt{\delta_+},\\
+s_-&=1/(2k\rho),&
+s_+&=\|x\|^2/\rho^2-s_-,&
+s_D&=\big[-\sum_t(t+k)h_tx_t/100+\varepsilon|z^\dagger x|^2\big]/\rho^2.
+\end{aligned}
+$$
+
+The replay proves $\delta_D,\delta_+>0$ and positivity of all three leading minors of $Y_h$ uniformly on the closed interval, hence rank three. For $M=D_\varepsilon,P_+$, $b_Mb_M^\dagger x=\rho(v_M+\delta_Mh)$, so the output remainder $M-b_Mb_M^\dagger-(s_M-\delta_M)hh^\dagger$ annihilates $x$. For $P_-$ the remainder is $P_--s_-hh^\dagger$. All three Hermitian remainders are supported on $K$. Under compression, $F_{\mathrm{out}}b_D b_D^\dagger F_{\mathrm{out}}^\dagger=(a+\varepsilon/2)\widetilde w\widetilde w^\dagger$ and $F_{\mathrm{out}}b_+b_+^\dagger F_{\mathrm{out}}^\dagger=\beta\widehat x\widehat x^\dagger$. Since $F_{\mathrm{out}}z=c_w\widetilde w$, the perturbation of the compressed witness is exactly $(\varepsilon/2)A\otimes\widetilde w\widetilde w^\dagger$. The eight residual terms in physical coordinates are $Y_j\otimes(L_{\mathrm{out}}b_j)(L_{\mathrm{out}}b_j)^\dagger$. Applying $L_{\mathrm{out}}$ and its adjoint recovers the full remainder, proving
+
+$$
+H_\varepsilon=Y_h\otimes hh^\dagger+A\otimes b_Db_D^\dagger+X_+\otimes b_+b_+^\dagger
++\sum_{j=1}^8 Y_j\otimes(L_{\mathrm{out}}b_j)(L_{\mathrm{out}}b_j)^\dagger .
+$$
+
+The eight inside rays are pairwise distinct by nonzero two-coordinate wedges and injectivity of $L_{\mathrm{out}}$. All three outside vectors have nonzero contraction with $x$. The ratio $(F_{\mathrm{out}}x)_t/(F_{\mathrm{out}}w)_t=2/[k(k-t)]$ for $t\ne0$ proves independence of their two nonzero projections along $h$ on $K$. The three outside vectors are independent. Thus there are eleven distinct lines. The positivity and rank claims include both endpoints.
+
+For physical normalization put $N=\operatorname{Tr}_{\mathrm{out}}H_\varepsilon=5I_3+(1/10-5q+\varepsilon\|z\|^2)A$. From $q<1/20$ we have $\lambda_{\min}(N)>22/5$. For each physical pair $(X,b)$ the POVM effect is $E_b=\|b\|^2(N^{-1/2}XN^{-1/2})^{\mathsf T}$ and the pure preparation is $\sigma_b=bb^\dagger/\|b\|^2$. The trace identity gives $\sum_bE_b=I_3$, with PSD and ranks preserved by congruence and transpose. Consequently $J_\varepsilon=(1/3)\sum_bE_b^{\mathsf T}\otimes\sigma_b$ represents the CPTP map $R\mapsto\sum_b\operatorname{tr}(E_bR)\sigma_b$. Theorem 1.1 and §B.1 give the lower bound of ten on the same closed interval. [Full proof, §§7–8](../ppt-eleven-preparation-20261202/proof.txt) · [Independent audit, §§1–4 and 6](../ppt-eleven-preparation-20261202/audit.txt)
+
