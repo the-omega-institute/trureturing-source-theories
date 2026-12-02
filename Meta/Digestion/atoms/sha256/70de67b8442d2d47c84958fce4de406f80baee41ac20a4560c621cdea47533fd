@@ -1,0 +1,37 @@
+## 44. A positive clipping parameter in the primitive physical fixture
+
+This append continues §§38–43 at [Theory #243](https://github.com/the-omega-institute/trureturing-source-theories/pull/243), merge `c4b3d418930cf31e10d6b5b990d2214fa0870c2e`. It changes the input of Theorem 40.1 by one payoff entry and proves new statements about that parameterized input. The unmodified all-horizon formulas in §§41–42 retain their original scope. Sections 45–46 give a terminating exact reduction and polynomial bit complexity for this fixed family; §§47–48 give two exact plateaux; §49 proves oscillation of its normalized small-parameter loss. Section 50 separates proof contributions, independent audits and formalization status. Earlier manuscript bytes and claims are not revised.
+
+Write
+
+$$
+t=\sqrt2,\quad a=t-1,\quad b=1-t/2,\quad L=t/2=a+b,\quad
+\lambda=(t-1)/8,\quad h=t/4,\quad c_\pm=1/2\pm h=(2\pm t)/4.
+$$
+
+Fix $0<e<b$ and put $u=a+e$. Alice has exactly the five edges below. Bob has two vertices, $0,1$, and one edge for every ordered pair, including loops. Put $k_A=0$, $k_B=1/7$, $k_C=-1/11$.
+
+$$
+\begin{array}{c|c|c|c|c}
+f&\text{Alice edge}&d_f&g_f&[l_f,U_f]\\\hline
+p_1&A\to B&a&\lambda+ha+1/7&[0,1]\\
+p_2&B\to A&0&\lambda-1/7&[u,L]\\
+q_1&A\to C&-b&\lambda-hb-1/11&[0,1]\\
+q_2&C\to A&0&\lambda+1/11&[0,a]\\
+r&A\to A&0&\lambda-1&[0,0]
+\end{array}
+$$
+
+The literal payoff matrix, with Bob source in the row and destination in the column, is
+
+$$
+M_f=\begin{pmatrix}
+g_f+d_f/2&g_f+d_f/2+1/2-l_f\\
+g_f-d_f/2+U_f-1/2&g_f-d_f/2
+\end{pmatrix}.
+$$
+
+Only $M_{p_2}(0,1)$ changes from Theorem 40.1, by $-e$. All intervals are valid because $0<a<u<L<1$. Every ordered Alice vertex pair connects in exactly two edges, using $r$ to pad at $A$, and Bob connects in one. Thus both graphs remain primitive. All payoffs are in $K=\mathbb Q(t)$ when $e\in K$.
+
+For a complete legal Alice word $w$, define conditional Bob scores by $v^{(0)}=(0,0)$ and $v'_j=\min_i(v_i+M_f(i,j))$, and put $B_e(w)=\min_jv_j^{(|w|)}$. Let $V_N(s;e)$ maximize this quantity over legal $N$-edge Alice words starting at $s$, with free terminal vertex, and let $F_N(e)=\max_sV_N(s;e)$. Both Bob endpoints are free. This dynamic programming evaluates the offline minimum after Alice's entire word has been fixed: induction splits compatible Bob walks at their last edge. It does not require an online Bob policy. All zero-horizon values are zero.
+

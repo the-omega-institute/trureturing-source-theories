@@ -1,0 +1,11 @@
+**Corollary 49.2 (Distinct limits and an interval of subsequential limits).** For every fixed $t<s\le2+t$,
+
+$$
+\lim_{n\to\infty}\frac{\lambda-V(s\delta_n)}{(s\delta_n)^2}
+=\frac{2c_-}{s^2}.\tag{49.5}
+$$
+
+In particular the exact field sequences $e_n=2\delta_n$ and $e_n=3\delta_n$ give the distinct limits $(2-t)/8$ and $(2-t)/18$. Thus there is no universal coefficient $C$ with $\lambda-V(e)\sim Ce^2$ as $e\downarrow0$, even restricted to $e\in K$. The subsequential-limit set of $\rho(e)/e^2$ contains $[c_-\tau,c_-]$.
+
+*Proof.* Divide (49.1) by $s^2\delta_n^2$ and use $q_n\delta_n\to1/4$ and $m_n/q_n\to\beta$. Both bounds tend to $2c_-/s^2$, uniformly in the stated sector. At $s=2+t$ this is $c_-\tau$; the choice $s_n=t+1/n$ realizes the limiting endpoint $c_-$. Continuity of $2c_-/s^2$ supplies every intermediate limit. For field-only parameters choose $s_n\in K$ tending to the desired real $s$ inside the sector and apply the same uniform bounds. This proves inclusion of the interval. It does not identify the entire limit set or its global liminf and limsup. $\square$
+

@@ -1,0 +1,58 @@
+**Theorem 49.1 (Whole-sector bounds against every phase cycle).** Put $\eta=t-1$, $\beta=t+1=1/\eta$, $\tau=\eta^2=3-2t$ and define
+
+$$
+\begin{gathered}
+q_0=0,\ q_1=2,\ q_{n+1}=6q_n-q_{n-1},\qquad
+p_0=-1,\ p_1=1,\ p_{n+1}=6p_n-p_{n-1},\\
+\delta_n=L\tau^n,\qquad
+m_n=(q_{n+1}-q_n)/2,\qquad k_n=(p_{n+1}-p_n)/2.
+\end{gathered}
+$$
+
+For every $n\ge2$ and every real parameter in the whole sector $t\delta_n<e\le(2+t)\delta_n$,
+
+$$
+\frac{c_+\eta\delta_n}{2m_n}\le\rho(e)\le\frac{c_-\delta_n}{2q_n}.\tag{49.1}
+$$
+
+*Proof of the arithmetic cutoff.* Suppress the subscript $n$ and put $d=\eta\delta$. The recurrence gives integer $m,k$ and exact identities
+
+$$
+\begin{gathered}
+qa-pL=\delta,\qquad kL-ma=d,\qquad qk-pm=1,\\
+q\delta=(1-\tau^{2n})/4,\qquad
+R:=m/q,\quad R+\eta=2t/(1-\tau^{2n}),\quad
+\beta<R\le5/2.
+\end{gathered}\tag{49.2}
+$$
+
+For example $q=(\tau^{-n}-\tau^n)/(2t)$; the determinant follows from the invariant $q_np_{n+1}-p_nq_{n+1}=2$. Thus $p/q<a/L<k/m$ are Farey neighbors. For $1\le i<q$ let $j=\lfloor ia/L\rfloor$ and $\Delta=ia-jL\in(0,L)$. In the unimodular basis write $(i,j)=A(q,p)+B(m,k)$. With $v=\Delta/\delta$,
+
+$$
+i/q=A+BR,\qquad v=A-\eta B,\qquad B=(i/q-v)/(R+\eta).
+$$
+
+If $0<v<3+\eta=2+t$, these bounds force $-2<B<1$. The case $B=0$ makes $i/q$ an integer, impossible. If $B=-1$, then $R<A<R+1$ and $2<R\le5/2$, so $A=3$ and $v=3+\eta$, also impossible. Equality occurs at $i=3q-m\in(0,q)$, whose residue $(3+\eta)\delta$ lies below $L$. Therefore
+
+$$
+\min_{1\le i<q}(ia\bmod L)=(2+t)\delta.\tag{49.3}
+$$
+
+*Proof of the upper cycle and full-cycle lower bound.* All sector parameters are in $(0,b)$: their largest possible value is $(2+t)L\tau^2=\eta^3=5t-7<b$. From $L$ take $q-1$ canonical zero rotations, then upper $P$ on macro $q$. Every intermediate residue is at least $e$ by (49.3), including the permitted equality $x=e$ at the sector's upper endpoint. The final incoming phase is $b+\delta$ and $P$ returns to $L$ with loss $c_-\delta$. This reachable cycle has duration $2q$ and proves the upper bound.
+
+To bound every competitor, count the complete reset closure. The $L$ zero chain has at most $q+1$ phases, since its ideal phase at index $q$ is $\delta<e$. From $u=e+a$ the ideal phase at index $m-q-1$ is
+
+$$
+e+(m-q)a\bmod L=e-(\delta+d)=e-t\delta\in(0,e).
+$$
+
+Thus its chain has at most $m-q$ phases; the $0$ chain is a singleton. Earlier resets or ties only shorten these chains, with both $b$ outputs already reset roots. The closure has at most $m+2$ vertices, allowing overlaps. Every cycle meets a reset root, so additional actual-start transients cannot supply another cycle. A simple cycle therefore has at most $m+2$ macros.
+
+A marker cycle has quotient at least $1/[2(m+2)]>c_-\delta/(2q)$: for $n\ge2$, $q\ge12$, $m+2<3q$, $\delta<1/2$, and $c_-<1/2$ imply $c_-\delta(m+2)<q$. For a marker-free cycle with $N$ macros and $K$ occurrences of $Q$, let $R_+,R_-$ sum positive and absolute negative signed macro residuals. Phase periodicity and the literal losses give
+
+$$
+\Delta=Na-KL=R_+-R_-,\qquad C=c_-R_++c_+R_-,\qquad \Delta\ne0.\tag{49.4}
+$$
+
+Here $N\le m+2<q+m$. Any fraction $J/I$ strictly between $p/q$ and $k/m$ has positive integer coefficients $A=kI-mJ$, $B=qJ-pI$ in the same basis, so $I=Aq+Bm\ge q+m$, even without reducing $J/I$. Therefore $K/N\le p/q$ or $K/N\ge k/m$. In the first case $\Delta/N\ge\delta/q$, so $C/(2N)\ge c_-\delta/(2q)$. In the second $-\Delta/N\ge d/m$, so $C/(2N)\ge c_+d/(2m)$. Finally $c_+/c_-=\beta^2$, $d=\delta/\beta$ and $m/q>\beta$ show that this latter bound is smaller than the former. Marker cycles already exceed the upper bound. Weighted decomposition of arbitrary closed walks proves (49.1) for all cycles, not merely the displayed upper itinerary. $\square$
+

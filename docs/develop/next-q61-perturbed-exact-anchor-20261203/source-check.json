@@ -1,0 +1,94 @@
+{
+  "checked_at_utc": "2026-12-02T17:01:49.745088+00:00",
+  "repository": "/Users/macstudio/omega/trureturing",
+  "required_commit": "137db6d9cc50a50152ef3e5f97259746f9dd7d2f",
+  "observed_head_at_source_seal": "b262bcde6fdf4ebbf2ae9ab0ba05e3a37f097b4d",
+  "git_common_dir": ".git",
+  "provided_proofs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-free-start-audit-20261203/proof.txt",
+      "sha256": "225d6cd23f2a8efc59b99159c866908557cc50a5e9cebe9e7afdf8909ef3089e"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/proof.txt",
+      "sha256": "a70f6f1088c45d32f632f652c75a3d2d95868a786a32887f20c60064314dfd11"
+    }
+  ],
+  "original_pages": [
+    {
+      "url": "https://arxiv.org/abs/2603.21449",
+      "local": "original-arxiv-current-abs.html",
+      "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0"
+    },
+    {
+      "url": "https://arxiv.org/html/2603.21449v1",
+      "local": "original-arxiv-v1.html",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543"
+    }
+  ],
+  "current_version_history": "Submission history From: Aidan Young PhD [view email]          [v1]\n        Sun, 22 Mar 2026 23:37:47 UTC (21 KB)",
+  "question_6_1": "Question 6.1.\n\n\n\nDoes there exist an algorithm that takes as input two primitive graphs G,H, and a payoff function P:\\mathcal{E}_{G}\\times\\mathcal{E}_{H}\\to\\mathbb{Q}(\\sqrt{2}), and outputs an “exact value” for V(G,H,P) in finite time? Is V(G,H,P)\\in\\mathbb{Q}(\\sqrt{2})?",
+  "original_game_definition": "The game takes place between two players whom we name Alice and Bob. The n-turn game goes as follows: First, Alice will choose a walk p\\in\\mathcal{W}_{n}(H) of length n, after which Bob will choose (with full knowledge of Alice’s play) a walk q\\in\\mathcal{W}_{n}(H) of length n; the game will then conclude, and Bob will pay Alice \\sum_{i=1}^{n}P(q_{i},p_{i}) pesos.\n\n\n\n\nGiven n\\in\\mathbb{N}, we define\n\n\n\n\nV_{n}(G,H,P):=\\max_{p\\in\\mathcal{W}_{n}(H)}\\min_{q\\in\\mathcal{W}_{n}(G)}\\sum_{i=1}^{n}P(q_{i},p_{i})\n\n\n\nand\n\n\n\n(6)\n\nV(G,H,P):=\\lim_{n\\to\\infty}\\frac{1}{n}V_{n}(G,H,P).\n\n\n\nIt is known that the limit in (6) exists, see for instance\n[7, Proposition 2.8] or [6, Theorem 3.1]. The fact that the limit exists will will also follow from Lemma 4.8 later in this article. We can think of this as the value of a kind of infinite version of the game.",
+  "pinned_library_sources": [
+    {
+      "path": "D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean",
+      "sha256": "93e9f5bfcf8a0870089e8765c616a1c1cc1887251c1f099b9a8795e78b5f9fde",
+      "declarations": [
+        {
+          "line": 51,
+          "text": "def Legal (G : EdgeGraph V E) (a : List E) : Prop :=\n  ∃ s t, ∃ p : G.Walk s t, p.edges = a\n\nprivate theorem legal_iff_follows (G : EdgeGraph V E) (a : List E) :\n    Legal G a ↔ ∃ s t, follows G s a t :=\n  ⟨fun ⟨s, t, p, hp⟩ => ⟨s, t, hp ▸ follows_edges G p⟩,\n    fun ⟨s, t, h⟩ => ⟨s, t, walk_of_follows G h⟩⟩\n\nprivate theorem walk_length_le (G : EdgeGraph V E) {s t : V} (p : G.Walk s t)\n    (n : ℕ) (hn : n ≤ p.length) : ∃ u, ∃ q : G.Walk s u, q.length = n := by"
+        },
+        {
+          "line": 650,
+          "text": "theorem matrixMinimum_spec (A : E → Matrix W W K) [Finite W] [Nonempty W] (a : List E) :\n    IsMinimum (completeGraph W) (matrixCost A) a (matrixMinimum A a) :=\n  freeMinimum_spec (completeGraph W) 0 (complete_connects W) (matrixCost A) a\nprivate theorem follows_complete (Y : EdgeGraph W F) {i j : W} {b : List F}\n    (hb : follows Y i b j) :\n    follows (completeGraph W) i (b.map fun f => (Y.source f, Y.target f)) j := by\n  induction b generalizing i with\n  | nil => exact hb\n  | cons f fs ih => exact ⟨hb.1, ih hb.2⟩\n"
+        },
+        {
+          "line": 925,
+          "text": "theorem finite_horizon_reduction (X : EdgeGraph V E) [Finite V] [Nonempty V] [Finite E]\n    (Y : EdgeGraph W F) [Finite W] [Nonempty W] [Finite F] (dX dY : ℕ)\n    (hX : ConnectsAt X (dX + 1)) (hY : ConnectsAt Y (dY + 1)) (p : E → F → K) :\n    ∃ (A : E → Matrix (W × V) (W × V) K) (C : K), 0 < C ∧\n      (∀ a : List E, matrixMinimum A a + boundary V C a.length =\n        freeMinimum Y dY hY p a - C * (badJoins X a : K)) ∧\n      ∀ n, ∃ m : K,\n        IsGreatest {v | ∃ a : List E, a.length = n ∧ Legal X a ∧\n          freeMinimum Y dY hY p a = v} m ∧\n        IsGreatest {v | ∃ a : List E, a.length = n ∧ matrixMinimum A a = v}"
+        }
+      ]
+    },
+    {
+      "path": "D5/S3/Combinatorics/Graph/Walks/Q61EndpointEnvelope.lean",
+      "sha256": "1b8d897afcd7636cd88b7d61d4fec81ee8e828fd00b82a0d44935e8709beea01",
+      "declarations": [
+        {
+          "line": 134,
+          "text": "theorem endpointScores_eq_envelope {E : Type*} (M : E → Payoff) (word : List E)\n    (v : ℝ) {L U y : ℝ} (hy : y ∈ Set.Icc L U) :\n    endpointScores M (incomingScore v y) word =\n      endpointEnvelope L (endpointScores M (incomingScore v L) word)\n        (endpointScores M (incomingScore v U) word) y := by\n  funext j\n  change _ = min (y - L + endpointScores M (incomingScore v L) word j)\n    (endpointScores M (incomingScore v U) word j)\n  cases word with\n  | nil =>"
+        },
+        {
+          "line": 451,
+          "text": "theorem pareto_prune {V E : Type*} {G : EdgeGraph V E} {s t u : V} (M : E → Payoff)\n    (drop keep : G.Walk s t) (suffix : G.Walk t u)\n    (hlen : drop.edges.length = keep.edges.length)\n    (hL : replayLeft M drop.edges ≤ replayLeft M keep.edges)\n    (hU : replayRight M drop.edges ≤ replayRight M keep.edges) :\n    (drop.append suffix).edges.length = (keep.append suffix).edges.length ∧\n    ∀ v y, y ∈ Set.Icc (-2 : ℝ) 2 →\n      let x := incomingScore v y\n      let a := endpointScores M x (drop.append suffix).edges\n      let b := endpointScores M x (keep.append suffix).edges"
+        }
+      ]
+    },
+    {
+      "path": "D5/S3/Combinatorics/Graph/Walks/Q61CriticalPotential.lean",
+      "sha256": "213941d885d06d1fc70ce6fc60a18e3b69b4e4a26a74663f016794991b2e9f5a",
+      "declarations": [
+        {
+          "line": 69,
+          "text": "theorem step_gain (A : S → Payoff₂) (s : S) (x : ℝ) :\n    wordGain A x [s] = tau (A s) - Metric.infDist x (zeroPenaltyInterval (A s)) / 2 := by\n  have hs : signed (centeredScore x) = x := wordPhase_nil A x\n  have hc : center (centeredScore x) = 0 := wordGain_nil A x\n  have hf := (normalForm (A s) (centeredScore x)).2.2\n  simpa only [wordGain, endpointScores, List.foldl_cons, List.foldl_nil, hs, hc, sub_zero]\n    using hf\n\nprivate theorem score_decompose (z : Score₂) :\n    z = fun i => centeredScore (signed z) i + center z := by"
+        },
+        {
+          "line": 178,
+          "text": "theorem virtual_start_error (A : S → Payoff₂) {R : ℝ}\n    (hinv : ∀ s, MapsTo (fun x => wordPhase A x [s]) (strip R) (strip R))\n    (hR : 0 ≤ R) (x : ℝ) (w : List S) :\n    matrixMinimum A w - |x| / 2 ≤ wordGain A x w ∧\n      wordGain A x w ≤ matrixMinimum A w + (R + |x|) / 2 := by\n  have hz : (0 : ℝ) ∈ strip R := ⟨neg_nonpos.mpr hR, hR⟩\n  have hf : |wordPhase A 0 w| ≤ R := abs_le.mpr (wordPhase_mem A hinv hz w)\n  have hl := abs_le.mp (wordGain_half_lipschitz A w x 0)\n  rw [sub_zero] at hl\n  have he := gain_zero A w"
+        }
+      ]
+    },
+    {
+      "path": "D5/S3/Combinatorics/Graph/Pressure/MeyerovitchYoungQ61FrequencyGap.lean",
+      "sha256": "1a5d5b65e0bf4d511ab0bc822163e3c69a2b22f8c885729f919821b5b91922e7",
+      "declarations": [
+        {
+          "line": 207,
+          "text": "theorem matrixMinimum_eq_centered (c ρ : ℝ) (a : List Letter) :\n    (a.foldl (centeredStep c ρ) (0, 0)).1 = normalizedState c ρ a ∧\n    normalizedState c ρ a ∈ Icc 0 1 ∧\n    matrixMinimum (matrices c ρ) a = centeredScore c ρ a - normalizedState c ρ a / 2 := by\n  have hfold := centeredFold_eq c ρ a\n  have hd : normalizedState c ρ a ∈ Icc 0 1 := by\n    rw [show normalizedState c ρ a = (a.foldl (centeredStep c ρ) (0, 0)).1 from\n      congrArg Prod.fst hfold]\n    cases a using List.reverseRecOn with\n    | nil => simp"
+        },
+        {
+          "line": 772,
+          "text": "theorem frequency_threshold_gap (c : ℝ) {ρ : ℝ} (hpos : 0 < ρ) (hρ : ρ ≤ epsilon) :\n    ConnectsAt aliceGraph 1 ∧ ConnectsAt (completeGraph Bool) 1 ∧\n    (∀ a, Legal aliceGraph a) ∧\n    (c ∈ quadraticField → ρ ∈ quadraticField → ∀ e i j, matrices c ρ e i j ∈ quadraticField) ∧\n    IsGreatest (frequencyValues c ρ) (c + ρ / 8) ∧ c < c + ρ / 8 ∧\n    (∀ n, IsGreatest (horizonValues c ρ n) (maximin c ρ n) ∧\n      maximin c ρ n ≤ (n : ℝ) * (c + ρ / 8) - ρ * (↑(n / 4) : ℝ)) ∧\n    (range (normalizedState c ρ)).Infinite ∧\n    ∃ V : ℝ, Tendsto (fun n : ℕ => maximin c ρ n / (n : ℝ)) atTop (𝓝 V) ∧\n      V ≤ c - ρ / 8 ∧ V < c := by"
+        }
+      ]
+    }
+  ]
+}

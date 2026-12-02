@@ -1,0 +1,845 @@
+INDEPENDENT AUDIT OF THE POSITIVE CLIPPING FAMILY
+3 December 2026
+
+Audit target:
+  ../next-q61-perturbed-exact-anchor-20261203/positive-clipping-parameter-family.txt
+Physical input:
+  ../next-q61-perturbed-exact-anchor-20261203/proof.txt
+
+VERDICT AND ADDITIONAL RESULT
+
+The positive-parameter assertions in the target are sound. For every
+0<e<b there is a finite exact reset-and-rotation reduction, a reachable
+periodic phase itinerary attaining the asymptotic value, and the stated
+quadratic bounds. The value is continuous, nonincreasing, 1/2-Lipschitz,
+and locally a finite piecewise affine function. For e in Q(sqrt(2)),
+the reduction is an ordinary terminating exact algorithm over that field.
+For an arbitrary real e it is a finite mathematical characterization;
+algorithmic access to an arbitrary real needs exact ordered-field
+operations/comparisons. No Turing algorithm for unrepresented reals is
+being claimed. Periodicity means a genuine phase cycle reached after
+a legal finite prelude; no virtual initial score is substituted.
+
+The target acquired two further sections during the audit. Its plateau
+on [1/4,b) and polynomial bit-complexity claim are also sound. The
+latter uses fixed-dimensional integer linear programming and returns
+a succinct itinerary, not an explicitly expanded polynomial-length
+period. Section 10 audits both additions. Immutable intermediate and
+updated source snapshots are retained and identified below.
+
+There is NO universal asymptotic coefficient for the quadratic loss.
+Put t=sqrt(2), tau=3-2t, delta_n=L tau^n, n>=2. Then
+
+  lim_n (lambda-V(2 delta_n))/(2 delta_n)^2 = (2-t)/8,
+  lim_n (lambda-V(3 delta_n))/(3 delta_n)^2 = (2-t)/18.       (A)
+
+These are different, positive limits along exact field inputs tending
+to zero. More generally, for every fixed sqrt(2)<s<=2+sqrt(2),
+
+  lim_n (lambda-V(s delta_n))/(s delta_n)^2 = 2 c_-/s^2.     (B)
+
+In particular the set of subsequential limits contains the whole
+interval [c_- tau,c_-]. This assertion is an inclusion, not a claim
+that these are the global liminf and limsup. The proof below gives
+an all-n Farey/Pell sandwich; finite numerical patterns are not its
+justification. No remaining reduction is needed to disprove the
+existence of a single asymptotic coefficient for this family.
+
+1. LITERAL GAME, ALL STARTS, AND THE EXACT BOB MINIMUM
+
+Use the constants
+
+  t=sqrt(2), a=t-1, b=1-t/2, L=t/2=a+b,
+  lambda=(t-1)/8, h=t/4, c_-=(2-t)/4, c_+=(2+t)/4,
+  u=a+e, k_A=0, k_B=1/7, k_C=-1/11.
+
+Here 0<e<b<a<L<1 and a<u<L. Alice's literal edges are
+
+ edge  source target    d       g                          [l,U]
+ p1       A     B       a       lambda+h a+1/7              [0,1]
+ p2       B     A       0       lambda-1/7                  [u,L]
+ q1       A     C      -b       lambda-h b-1/11             [0,1]
+ q2       C     A       0       lambda+1/11                 [0,a]
+ r        A     A       0       lambda-1                    [0,0].
+
+Bob's graph has one edge for each ordered pair in {0,1}^2. With Bob
+source indexing rows and destination indexing columns, the matrix on
+one Alice edge is exactly
+
+  M = [[g+d/2,         g+d/2+1/2-l],
+       [g-d/2+U-1/2,   g-d/2        ]].                    (1.1)
+
+Changing e changes only M_p2[0,1], decreasing it by e. All entries
+are in Q(t) for field inputs e. Alice's graph connects every ordered
+pair of its vertices in exactly two edges (use r for padding at A);
+Bob's connects in one edge. Thus both graphs are primitive throughout.
+
+For a fixed legal Alice word, let v_j be the minimum cost of a Bob
+prefix ending at j. Since both Bob initial vertices are free, the true
+initial vector is v=(0,0), and literal column minimization gives
+
+  v'_j=min_i(v_i+M_ij),    B(word)=min_j v_j.                (1.2)
+
+This is the offline minimum over complete Bob walks, not an online
+response restriction. Set z=v_0-v_1+1/2 and m=(v_0+v_1)/2. Writing
+y=z+d, direct substitution into (1.1) gives
+
+  v'_0=m+g-1/4+y/2-(y-U)_+,
+  v'_1=m+g+1/4-y/2-(l-y)_+.
+
+Since l<=U, at most one displayed positive part is nonzero. Consequently
+
+  z'=clip_[l,U](z+d), R=z+d-z', m'=m+g-|R|/2,
+  B(word)=m_final-|z_final-1/2|/2.                         (1.3)
+
+Equality at a clipping endpoint has R=0. Define the centered physical
+loss
+
+  ell=|R|/2-h R+1_{edge=r} >= 0.
+
+The gains satisfy the exact edge identity
+
+  m'-m=lambda+h(z'-z)+k_target-k_source-ell.
+
+The actual start at EACH of A,B,C is z=1/2,m=0. For any N-edge word,
+with C(word) its sum of physical losses, telescope to obtain
+
+  B(word)=N lambda-C(word)+k_end-k_start+g_*(z_final),
+  g_*(z)=h(z-1/2)-|z-1/2|/2.                             (1.4)
+
+Every physical output is in [0,1]. Hence g_*<=0 and |g_*|<=c_+/2;
+also |k_end-k_start|<=18/77. In particular the last two terms of
+(1.4) have absolute value less than 1, uniformly in word, horizon,
+and 0<e<b. Both Bob terminal coordinates and every Alice terminal
+vertex are retained by this formula.
+
+For completeness, prescribing either or both Bob endpoints also
+changes these asymptotic rates by zero: take a free minimizing Bob
+walk and replace its first and/or last vertex. All such edges exist;
+only its first and/or last payoff changes, by at most twice the
+maximum one-edge payoff oscillation. This is a uniform O(1) change.
+Our exact finite-horizon values below use the original free endpoints.
+
+2. PHYSICAL TWO-EDGE MACROS AND EVERY ENDPOINT TIE
+
+At A the phase is in [0,L]. This holds initially, and every incoming
+p2,q2,r has output in that interval. Set P=p1 p2 and Q=q1 q2. Literal
+composition of (1.3), including the intermediate edges, gives
+
+  P(x)=clip_[a+e,L](x+a),
+  ell_P(x)=c_+(e-x)       if x<e,
+           0             if e<=x<=b,
+           c_-(x-b)      if x>b;
+
+  Q(x)=max(0,x-b),   ell_Q(x)=c_+(b-x)_+;
+  r(x)=0,           ell_r(x)=1+c_-x.                       (2.1)
+
+P,Q have physical duration 2, whereas r has duration 1. If p1 clips
+above 1, both its overshoot and p2's upper overshoot are positive,
+and sum to x+a-L=x-b. When P clips low, p1 has not clipped and the
+sole overshoot is x-e<0 at p2. Q's only possible strict clip is the
+lower q1 clip; q2 is uncut on the resulting range. These facts prove
+the losses in (2.1), rather than merely its final phase maps.
+
+The endpoint cases, with closed uncut guards, are:
+
+  x=e: P has zero loss and lands at u=a+e;
+  x=b: P has zero loss and lands at L, Q has zero loss and lands at 0;
+  x=0: P loses c_+e and lands at u; Q loses c_+b and lands at 0;
+  x=L: Q is uncut and lands at a; P loses c_-a and lands at L;
+  x=1-a: p1 is exactly at its upper endpoint 1, so its loss is zero
+         and p2 contributes the full upper macro loss.
+
+All strict macro clips land in R={0,L,u}. The two choices at b
+must both be kept as distinct physical outputs, although 0 and L
+represent the same circle point. Every zero-loss macro is the
+rotation x -> x+a modulo L. There is no zero-loss macro at x in
+[0,e); the endpoint x=e does have a zero-loss P. The marker always
+has positive loss.
+
+The unperturbed normalization is independently visible here too.
+At e=0, choose P for x<=b and Q for x>b, starting at the actual
+A phase 1/2. Both physical edges of every chosen macro are uncut,
+so C=0 along this infinite itinerary, including its incomplete
+prefixes. Equation (1.4) gives its rate lambda; nonnegativity
+of all physical losses gives the matching upper bound. Thus the
+actual free-endpoint value at e=0 is lambda, not just a formal
+baseline in the loss identities.
+
+3. CHECK OF THE DIRICHLET COVER AND ITS CONSTANTS
+
+Let omega=a/L=2-sqrt(2). For q>=1 and an integer p nearest to q omega,
+the nonzero integer (p-2q)^2-2q^2 has absolute value at least 1.
+Its factorization gives
+
+  ||q omega|| >= 1/(2 sqrt(2) q+1/2) >= 1/(4q).             (3.1)
+
+The last comparison holds already for q=1. For an integer N>=2,
+Dirichlet's pigeonhole argument gives 1<=q<=N, p integer, and
+|q omega-p|<=1/N. Reduce p/q to coprime p'/q'. The reduced error
+is divided by the common divisor, so it is still <=1/N. It is at
+most 1/2, making p' nearest to q' omega. Thus (3.1) implies
+
+  N/4 <= q' <= N,    |omega-p'/q'| <= 1/(N q').             (3.2)
+
+For k=0,...,q'-1, k omega is within circular distance 1/N of
+kp'/q'. The latter points are a permutation of the uniform q'-grid.
+Every circle point is therefore within
+
+  1/N+1/(2q') <= 3/N
+
+of this orbit segment, uniformly after an arbitrary starting shift.
+For physical phases, choose
+
+  N_e=ceil(24 L/e).
+
+The cover radius is <=e/8. Apply it to the target point e/2: some
+orbit index k<q'<=N_e lies in [3e/8,5e/8]. This is an incoming
+phase before the last of N_e macros, not a phase just beyond the
+block. Choices at b agree modulo L, so they cannot invalidate the
+circle estimate. Finally
+
+  N_e <=24L/e+1 <25L/e,                                  (3.3)
+
+because e<L. This checks the advertised constants and indexing.
+
+4. FINITE TERMINATING REDUCTION AND ATTAINMENT
+
+Seed the A-phase graph at 0,L,u and the actual A start S=1/2.
+Follow each zero-loss branch until it hits R, reaches b, or enters
+[0,e). Include the reached phases. At b record BOTH arcs to L and
+0. At e record the zero P arc to u. All positive-loss arcs, and
+every r arc, end in R. By section 3 an uninterrupted zero chain
+cannot have N_e or more continuing steps: it must enter the inner
+gap strip. Thus these finite chains, with all three macro choices
+at every retained phase, form an invariant finite graph F_e.
+
+This includes the other actual starts. From B the compulsory p2
+sends 1/2 to max(1/2,u), which is S or u. From C the compulsory
+q2 sends 1/2 to a, the zero Q successor of L. These statements
+also cover u=1/2 exactly. No arbitrary phase is used as a start.
+
+In fact every reset origin is reachable from every prescribed Alice
+start: from A apply P to reach L; from B apply p2 then P; from C
+apply q2 then P. The phase before that P is respectively 1/2,
+max(1/2,u), or a, always greater than b. From L, r reaches 0 and
+then P reaches u. Every phase on a reset-origin zero chain is then
+reachable. A cycle must contain a positive-loss macro, since a
+nonempty zero cycle would give n omega integer. It therefore meets
+R and is contained in the reset-origin closure. Additional S-chain
+vertices cannot supply an extra cycle away from this closure.
+
+Assign each arc its actual physical duration d=2,2,1 and loss ell.
+Among reachable simple cycles take
+
+  rho(e)=min_C sum_C ell / sum_C d.                        (4.1)
+
+This is a finite, exact algorithm, not a conjecture about finite
+piecewise affine quotients. Field arithmetic and signs in Q(t) are
+effective by rational operations and rational squaring. One can
+enumerate all simple cycles, so computational efficiency is not
+needed to establish termination. Equation (4.1) belongs to Q(t)
+for e in Q(t).
+
+For any finite macro path, remove cycles one at a time. Every
+removed cycle has loss at least rho times its duration. The remaining
+simple path has at most |F_e|-1 arcs and physical duration at most
+2(|F_e|-1); its loss is nonnegative. From an arbitrary N-edge legal
+physical word remove its compulsory first edge if it starts at B
+or C, and its last edge if it is an unfinished p1 or q1. At most
+two physical edges are removed, and their losses are nonnegative.
+Consequently, for N>=2,
+
+  C(word) >= rho(e)(N-2|F_e|).
+
+Together with (1.4) this bounds every free-start finite-horizon
+value by
+
+  V_N <= N(lambda-rho(e))+1+2rho(e)|F_e|.                  (4.2)
+
+Conversely take a legal finite path to a minimizing cycle and repeat
+its physical word. The phase really returns to the same vertex
+and phase. Over one period its two Bob score coordinates gain the
+same amount, namely duration*(lambda-rho). Its infinite repetition
+therefore attains that rate. Prefixes supply a legal word for every
+sufficiently large physical horizon, including incomplete last
+macros, with a bounded partial-period error. Thus the limit exists
+directly here and
+
+  V(e)=lambda-rho(e).                                    (4.3)
+
+The same attainable rate holds for every prescribed Alice start
+via the explicit preludes above. A pure repetition of the cycle's
+Alice word also has the same rate when initialized at A with the
+true all-zero Bob scores: min-plus updates are nonexpansive in the
+sup norm, so replacing the cycle's initial finite score vector by
+(0,0) changes every later endpoint score by at most one fixed
+constant. The reachable phase-period certificate is stronger than
+what is needed for this pure-word asymptotic statement.
+
+For the chosen periodic Alice word, Bob can also choose a periodic
+minimizing response: lift Bob's two-vertex graph by the physical time
+modulo the Alice period, retaining the literal payoffs on all its
+edges. Its minimum cycle mean is the offline rate against that
+word, and a minimizing cycle gives a periodic Bob walk, of length
+a multiple of the Alice period. Every such cycle is reachable at
+time phase zero. This does not claim a general description of the
+paper's shift of non-improvable strategies.
+
+No cycle can have zero loss by irrationality, so rho(e)>0 and
+V(e)<lambda for all positive e. All this concerns this particular
+reset family, not arbitrary primitive Q(t)-payoff inputs.
+
+5. CONTINUITY, MONOTONICITY, AND LOCAL FINITE AFFINE PIECES
+
+On a compact parameter interval [e_0,e_1] contained in (0,b),
+N_e is uniformly bounded. Every zero-chain phase is one of the
+four origins plus a bounded finite sum of a and -b. Hence it is
+affine in e. There are only finitely many such expressions and
+bounded-length branches. All tests against 0,L,u,e,b and all
+coincidences of two phase expressions give finitely many linear
+boundaries. Between them the phase identifications, transitions,
+and reachability are fixed, and every arc loss is affine in e.
+Every simple cycle has fixed integer duration and affine cost.
+Its minimum cost/duration is the lower envelope of finitely many
+affine functions. This proves finite piecewise affinity on each
+compact interval, including the possibility of additional pieces
+from crossings of cycle means.
+
+To handle the boundaries without a graph-continuity assumption,
+compare the literal games. Raising e to e' decreases just one
+p2 payoff entry by e'-e. A legal N-edge Alice word has at most
+ceil(N/2) occurrences of p2. For every Bob walk, its payoff change
+lies between -ceil(N/2)(e'-e) and 0. Taking Bob's minimum and
+Alice's maximum preserves these inequalities. Passing to the
+established rates gives
+
+  0<=V(e)-V(e')<=(e'-e)/2  for e<=e'.                      (5.1)
+
+Thus V is nonincreasing, continuous and 1/2-Lipschitz, including
+every tie/coincidence boundary. Finite affine pieces on a compact
+interval can be closed at their endpoints by this continuity.
+
+6. THE TWO ADVERTISED QUADRATIC BOUNDS, WITH SHADOWING
+
+Upper bound on rho. Use the zero-loss rotation whenever x>=e,
+choose Q at b, and choose P when x<e. Every gap visit then sends
+the phase to u. The cover proves that such a visit always occurs.
+From u, suppose j zero macros precede the first x_j in [0,e).
+Since u=e+a,
+
+  x_j congruent to e+(j+1)a modulo L.
+
+Therefore ||(j+1)omega||<=e/L, and (3.1) implies
+j+1>=L/(4e). The subsequent low P closes an actual cycle at u,
+with total duration 2(j+1) and loss c_+(e-x_j)<=c_+e. It is
+reachable from the actual start by the same policy. This proves
+
+  rho(e)<=2 c_+ e^2/L.                                   (6.1)
+
+Lower bound on rho. Consider any block of N_e consecutive macros.
+If it contains r, its loss is at least 1, greater than c_-e/8.
+Otherwise, for P or Q define its signed macro clipping residual
+as x+a-P(x) or x-b-Q(x). Equation (2.1) shows that its absolute
+value is at most ell/c_-; this also incorporates intermediate p1
+clipping. Modulo L, each transition is the ideal rotation plus
+the negative of this residual. Thus a block with total loss
+C<c_-e/8 stays within cumulative circular distance C/c_-<e/8
+of the rotation from its initial phase, at EVERY incoming phase.
+
+By section 3 an ideal incoming phase in this block belongs to
+[3e/8,5e/8]. Its actual phase is then in [e/4,3e/4]. This is an
+ordinary interval conclusion, not a mistaken choice of circle
+representative: the whole error neighborhood is inside (0,L).
+At such a phase P costs at least c_+e/4, and Q costs at least
+c_+(b-3e/4)>c_+e/4 because e<b. Either exceeds c_-e/8,
+contradicting the total-loss assumption. Therefore every block
+of N_e macros costs at least c_-e/8.
+
+Remove the same at most two initial/incomplete physical edges.
+If the middle contains M macros and physical duration T, then
+M>=T/2. Partition into disjoint N_e-macro blocks; the leftover
+loss is nonnegative. Divide by the original physical horizon
+and let it tend to infinity. Equations (3.3) and (4.3) give
+
+  rho(e)>=c_-e/(16 N_e)>=c_-e^2/(400L).                   (6.2)
+
+Together (6.1)-(6.2) are exactly the target's inequality (1).
+They hold for every e in (0,b), including parameters where a
+chain hits e, b or a reset origin exactly. The strict-shadowing
+contradiction is sufficient to prove the non-strict block bound.
+
+7. THREE-ORIGIN COMPRESSION USED FOR INDEPENDENT REPLAY
+
+For each s in R, follow a zero-loss chain, recording every possible
+exit to R at every visited phase. An exit after j zero macros,
+using a macro Z of duration d_Z, becomes a root arc
+
+  (s -> t, duration 2j+d_Z, cost ell_Z(x_j)).
+
+If a zero successor is itself a root, record this zero-cost exit
+and stop that branch. At b both zero exits are recorded. At a
+gap phase all exits are recorded and continuation stops. This
+gives a finite multigraph on the THREE distinct physical origins
+0,L,u. Cycles in it execute actual physical words. Every phase
+cycle meets R, so decomposing at visits to R proves that its
+minimum duration-weighted cycle quotient is exactly rho(e).
+
+The replay finds a candidate quotient by lower convex hulls of
+the duration/cost pairs and enumerating simple root cycles. More
+importantly, it then independently checks ALL unpruned root arcs
+against an exact three-root potential D:
+
+  cost-rho*duration+D_source-D_target>=0.                  (7.1)
+
+It checks equality of the candidate cycle's cost with rho times
+duration. Thus hull pruning cannot turn a wrong answer into an
+accepted certificate. Separate unit-edge potentials check the
+literal physical graph for seven selected parameters.
+
+8. PELL/Farey PROOF OF THE OSCILLATION
+
+This section is an independent analytic conclusion beyond the
+target. It does not assume that an observed plateau pattern
+continues, or that the greedy gap-repair policy is optimal.
+
+Write eta=t-1, beta=t+1 and tau=eta^2=3-2t. Define integer
+sequences by
+
+  q_0=0, q_1=2,   q_{n+1}=6q_n-q_{n-1},
+  p_0=-1,p_1=1,   p_{n+1}=6p_n-p_{n-1}.
+
+Thus (q_n,p_n) begins (2,1),(12,7),(70,41),(408,239).
+All q_n are even and all p_n odd. Set
+
+  q=q_n, p=p_n,
+  m=(q_{n+1}-q_n)/2, k=(p_{n+1}-p_n)/2,
+  delta=L tau^n, d=eta delta.
+
+The recurrences and tau+tau^{-1}=6 give, exactly,
+
+  q=(tau^{-n}-tau^n)/(2t),  q a-pL=delta,
+  kL-m a=d,                qk-pm=1,
+  q delta=(1-tau^{2n})/4,
+  beta<m/q<=5/2,           m/q -> beta.                  (8.1)
+
+For example (q,m)=(12,29),(70,169),(408,985). The determinant
+identity follows from q_n p_{n+1}-p_n q_{n+1}=2, invariant under
+the recurrences. The formula for d follows from
+(delta_n-delta_{n+1})/2=eta delta_n. The ratio bound follows
+also from (m/q)+eta=L/(q delta)=2t/(1-tau^{2n}).
+Consequently p/q<a/L<k/m are Farey neighbors.
+
+We first verify the positive-residue cutoff. For every integer
+1<=i<q, let j=floor(i a/L), Delta=i a-jL in (0,L). Expand in
+the unimodular basis (q,p),(m,k):
+
+  (i,j)=A(q,p)+B(m,k),  A=ki-mj, B=qj-pi integer.
+
+Writing R=m/q, v=Delta/delta gives
+
+  i/q=A+BR,  v=A-eta B,  B=(i/q-v)/(R+eta).
+
+Suppose 0<v<3+eta=2+t. Since 0<i/q<1 and R+eta>2t,
+this forces -2<B<1, so B is -1 or 0. B=0 would make i a
+multiple of q, impossible. If B=-1, then R<A<R+1;
+2<R<=5/2 forces A=3, so v=3+eta, again impossible. Hence
+
+  min_{1<=i<q} (i a mod L)=(2+t)delta,                   (8.2)
+
+with equality at i=3q-m, which lies strictly between 0 and q.
+Here mod L means the representative in [0,L). No equality
+with 0 occurs because a/L is irrational.
+
+Fix any parameter in the entire sector
+
+  t delta < e <=(2+t)delta,   n>=2.                       (8.3)
+
+These parameters lie in (0,b). Starting at L, run the uncut
+rotation for q-1 macros and choose upper P for the q-th.
+All intermediate phases other than L are the residues in (8.2),
+so their P lower guards are satisfied even at the upper endpoint
+of (8.3). The final incoming phase is b+delta, and P returns
+to L with loss c_-delta. It is a reachable q-macro cycle. Thus
+
+  rho(e)<=rho_+=c_-delta/(2q).                            (8.4)
+
+To obtain a matching asymptotic lower bound, count vertices in
+the reset closure, without classifying all its optimal cycles.
+From L, a zero chain has at most q+1 phases: at ideal index q
+the phase is delta<e, unless a reset or a tie stopped it earlier.
+From u=e+a, its ideal phase at index m-q-1 is
+
+  e+(m-q)a mod L=e-(delta+d)=e-t delta in (0,e).
+
+It therefore has at most m-q phases, again allowing earlier
+stops. From 0 the chain is a singleton. Thus the complete
+reset-origin closure has at most
+
+  1+(q+1)+(m-q)=m+2                                    (8.5)
+
+vertices, even if some chains overlap. Every simple phase cycle
+has at most m+2 macros. Recall that every phase cycle meets a
+reset origin, so no transient actual-start chain is missing here.
+
+A simple cycle containing r has cost at least 1 and physical
+duration at most 2(m+2), hence mean at least 1/[2(m+2)].
+This is greater than rho_+: for n>=2, q>=12, m+2<3q,
+delta<1/2 and c_-<1/2 give c_-delta(m+2)<3q/4<q.
+
+Now take a simple cycle with NO r. Let N be its number of
+macros and K its number of Q's. All its durations are 2.
+Let R_+ and R_- be the sums of positive and absolute negative
+signed macro clipping residuals. Periodicity of the phase gives
+
+  Delta=N a-K L=R_+-R_-,
+  C=c_-R_++c_+R_-.
+
+Thus C>=c_-Delta if Delta>0, and C>=c_+(-Delta) if Delta<0.
+The case Delta=0 is impossible. By (8.5),
+
+  N<=m+2<q+m.
+
+For clarity, the needed Farey fact has a short proof: if a
+rational J/I is strictly between p/q and k/m, then
+
+  (I,J)=A(q,p)+B(m,k),
+  A=kI-mJ>0, B=qJ-pI>0
+
+are positive integers, so I=Aq+Bm>=q+m. This works without
+assuming J/I is reduced. Apply it to K/N. Since N<q+m,
+either K/N<=p/q or K/N>=k/m. Accordingly
+
+  C/(2N)>=c_-delta/(2q)  or  C/(2N)>=c_+d/(2m).
+
+Finally c_+/c_-=beta^2, d=delta/beta and m/q>beta, so
+
+  rho_-:=c_+d/(2m)=rho_+*(beta q/m)<rho_+.
+
+Including the already bounded marker cycles proves the all-n,
+whole-sector sandwich
+
+  c_+ eta delta_n/(2m_n) <= rho(e)
+                         <= c_-delta_n/(2q_n)
+  whenever t delta_n<e<=(2+t)delta_n, n>=2.               (8.6)
+
+This is the decisive lower estimate: it bounds every real cycle,
+not merely the single upper-reset itinerary.
+
+For e=s delta_n, divide (8.6) by s^2 delta_n^2. Since
+q_n delta_n ->1/4 and m_n/q_n ->beta, both sides tend to
+2c_-/s^2. This proves (B), and s=2,3 proves (A). Numerically
+the two limits are approximately 0.07322330470336 and
+0.03254369097927. This proves actual oscillation and excludes
+a universal coefficient, rather than merely suggesting it from
+Pell approximants or finite plots.
+
+The estimates in (8.6) are uniform in s in the displayed sector.
+At s=2+t the limiting normalized value is c_-tau; as s decreases
+to t it tends to c_-. Taking s_n=t+1/n obtains the latter
+endpoint as well. The continuous function 2c_-/s^2 covers all
+intermediate values. Hence [c_-tau,c_-] is contained in the
+subsequential-limit set. Even if field inputs are required, each
+intermediate value can be reached by choosing s_n in Q(t)
+converging to its corresponding s; (8.6) still applies uniformly.
+
+9. INDEPENDENT EXACT REPLAYS
+
+All replay code was written in this audit directory, without
+importing the prior worker's verification code. replay.py uses
+standard-library fractions and exact p+q sqrt(2) arithmetic.
+Signs are decided by rational squaring, and decimal approximations
+are printed only after all exact comparisons and certificates.
+
+The selected exact results include:
+
+ e                    rho=lambda-V                 physical states/arcs
+ 1/20                 (29t-41)/96                       90 / 162
+ 1/5                  (5t-7)/16                         32 / 56
+ 1/2-a                (5t-7)/96                         37 / 65
+ 2a-L                 (17t-24)/56                       37 / 65
+ b/2                  (5t-7)/28                         37 / 65
+ b tau                (29t-41)/96                       58 / 104
+ 1/4                  (5t-7)/16                         25 / 43
+ 1/200                (18950t-26799)/95600              877 / 1601.
+
+Each root-graph result has an exact all-exit potential check (7.1)
+and a matching legal cycle. In addition, on the first seven inputs
+an independently expanded physical one-edge graph has a checked
+unit-edge potential ell-rho+D_source-D_target>=0 on EVERY edge.
+These graphs start from all three real (Alice vertex,1/2) states.
+Literal matrix column minima, the clipping recurrence and the
+centered loss identity were checked on all their transitions.
+
+At e=1/20 the attaining macro word from L is
+
+  QQPQPQQPQPQP,
+
+of 24 physical edges and cost (29t-41)/4. Thus the independently
+replayed value is (29-17t)/96, agreeing with the supplied anchor.
+At e=1/5 the attaining word is QP, of 4 physical edges. At
+e=1/200 the optimum replay uses a 142-edge L->u excursion and
+a 336-edge u->L excursion, total 478 physical edges; it is not
+necessary to assume that a single reset self-loop always wins.
+
+The start-tie parameter 1/2-a makes u=1/2. The parameter 2a-L
+forces a zero-loss P at x=e. The parameter b tau has x=b in a
+reachable root chain, and both its zero-cost branches were kept.
+For every one of the first seven parameters, the extra exact checks
+also evaluated all three macros at x=0,L,e,b,1-a,1/2, checking
+the intermediate physical clipping endpoints explicitly.
+
+For e=1/20,1/2-a,2a-L,b/2, literal enumeration of every legal
+Alice word of lengths 1 through 5 from all three starts, and
+every one of its Bob vertex sequences, independently reproduced
+(1.4). There were 165 Alice words per input, 660 total. Both Bob
+endpoints are free in those enumerations, including length one.
+
+The Pell sequences e=2delta_n,3delta_n were replayed exactly
+for n=2,3,4,5. All root certificates and the bounds in (8.6)
+passed. On these samples rho equals the upper bound, although
+the all-n proof needs only the sandwich. Normalized values are:
+
+ n       q_n   m_n      at 2delta_n             at 3delta_n
+ 2        12    29      0.07328681152013        0.03257191623117
+ 3        70   169      0.07322517259716        0.03254452115429
+ 4       408   985      0.07322335968766        0.03254371541674
+ 5      2378  5741      0.07322330632195        0.03254369169864.
+
+Additional exact replays at e=(1/25)tau^j and e=(3/50)tau^j,
+j=0,1,2,3, also have matching root certificates. They first
+suggested the cutoff pattern but are not used to extrapolate
+the theorem. The exact analytic inequalities of section 8 prove
+the result for infinitely many inputs.
+
+Artifacts and reproducible commands:
+  python3 -B replay.py
+    -> replay-results.json
+  python3 -B replay.py --extra
+    -> extra-replay-results.json
+  python3 -B replay.py --pell
+    -> pell-replay-results.json
+
+All three commands returned exit 0. The Pell checks were also
+first executed independently as an inline calculation before
+being preserved as pell_checks in replay.py. No floating-point
+tolerance is involved in acceptance.
+
+10. ADDITIONS TO THE TARGET: PLATEAU AND POLYNOMIAL BIT COMPLEXITY
+
+The target was extended during this audit. The original three
+sections are unchanged; a plateau section and then an algorithmic
+bit-complexity section were appended. The intermediate and updated
+versions are preserved as audited-input-intermediate.txt and
+audited-input-updated.txt, respectively. This section audits all
+the added claims in the latter snapshot as well.
+
+10.1. Large-parameter plateau.
+
+At e=1/4 the target's four chains contain nine distinct A phases.
+I independently substituted its D_L=(-10+7t)/16, other origin
+values zero, and D(x_j)=D_origin-2j(5t-7)/16 into all 27 literal
+macro inequalities. Every inequality is nonnegative, and their
+nine per-phase minima are exactly the target's displayed entries.
+This is checked in replay.py --extra, with the complete residual
+list in extra-replay-results.json. A separate physical graph with
+25 states and 43 one-edge arcs has a checked unit-edge potential
+at the same quotient. Thus rho(1/4)=(5t-7)/16.
+
+The physical QP cycle from L is executable for EVERY e<b: its P
+input is a>b>e and its only loss is c_-(a-b), giving quotient
+(5t-7)/16. Since rho is nondecreasing, its value on [1/4,b)
+is exactly this quotient, and V=(5-3t)/16 there. No endpoint
+continuity beyond the already proved monotonicity is needed.
+
+10.2. Polynomial bit complexity, with succinct output.
+
+The fixed-dimensional ILP reduction is valid. Here is a detailed
+check of its precision and finiteness boundaries, independently
+of merely observing a finite graph.
+
+Choose one global integer J>=ceil(24L/e). The canonical rotation
+from each reset origin first enters [0,e) at an index J_s<J.
+For the origin L, treat j=0,x=L separately and impose j>=1
+on the mod-L formula; at later times its representative is
+uniquely x=s+j a-kL in [0,L). The other origins use this formula
+also at j=0. The existence query for an index at most J' is an
+integer-feasibility question in two variables j,k. It is monotone
+as a predicate of J', so binary search really finds the first
+index J_s, even though the rotation itself is not monotone.
+The box |k|<=2J+2 is more than sufficient.
+
+Before J_s, the canonical moves are genuine zero-loss P or Q.
+At b canonical Q reaches 0; alternative zero P is a root exit.
+At e, zero P reaches u and may either end a return arc or be
+continued as a zero move. Crossing such an earlier zero-cost
+root return inside a canonical prelude does not make the arc
+illegal. Every noncanonical move is one of the four target exit
+types: low P, upper P, low Q, or marker. Their weak guards
+include the correct zero-cost endpoint returns. Thus all arcs
+enumerated by those integer constraints expand to actual walks,
+and every first-return arc required for the true value is among
+them. Extra arcs that cross intermediate roots are also actual
+walks, and cannot lower the minimum below the true cycle mean.
+
+A minimum root cycle can be chosen simple, so has at most three
+arcs. For a fixed simple cycle and fixed exit types, threshold
+feasibility at a fixed dyadic r_0 has at most six integer variables
+(j_i,k_i). All guards and the summed inequality
+
+  sum_i[cost_i-r_0(2j_i+d_i)]<=0
+
+are linear over Q(t). The exceptional j=0,L alternatives add
+only a fixed finite case split. There is no bilinear unknown
+here: r_0 is fixed in a threshold query.
+
+I checked the conversion to rational ILP, including exact ties.
+On the bounded integer box, clear a positive denominator so an
+individual constraint becomes f=U+Vt with integers |U|,|V|<=B.
+For f!=0, the integer norm gives
+
+  |f|>=1/(3 max(1,B)).
+
+An approximation of t of error <1/[20 max(1,B)^2] changes f
+by <1/[20 max(1,B)]. Consequently the rational tests
+
+  f_approx>=-1/[10 max(1,B)]  for f>=0,
+  f_approx>= 1/[10 max(1,B)]  for f>0
+
+are exactly equivalent on every integer point of the box. If
+f=0, irrationality forces U=V=0, so its approximation is also
+exactly zero. This excludes a hidden tie-endpoint error in the
+rationalization. All reversed and equality guards can be expressed
+by these strict/weak signs.
+
+The input-size bounds also hold. If the numerators and positive
+denominators of e's two rational coefficients have at most B_0
+bits, their common denominator is at most 2^(2B_0). Applying
+the quadratic norm gives e>=1/[3*2^(4B_0)]. Thus a valid J has
+O(B_0) bits. The box, cleared coefficients, rational square-root
+approximation and threshold precision all have polynomial bit
+size. Fixed-dimensional rational ILP is polynomial by Lenstra's
+theorem, with dimension at most six here. I independently checked
+the cited publication's metadata and abstract via Crossref:
+H. W. Lenstra Jr., Mathematics of Operations Research 8(4),
+538-548 (1983), doi:10.1287/moor.8.4.538; the abstract states
+polynomial solvability for a fixed number of variables.
+
+Each possible quotient is the sum of at most three explicit
+field costs divided by an integer duration. Its coefficients
+and positive denominator have O(B_0) bits; j_i,k_i have O(B_0)
+bits. In particular distinct quotient values have a computable
+separation 2^(-O(B_0)) by clearing denominators and using the
+nonzero integer norm. This separation bound is available without
+enumerating all the quotients. For a coarse explicit bound one
+can take 2^(-100(B_0+1)): a J bounded by 2^(4B_0+7) suffices;
+each numerator in a three-leg cost over the common denominator
+8D is bounded by 2^(6B_0+17), and the total duration by
+2^(4B_0+10). Clearing two quotient denominators and taking the
+norm gives the stronger separation 2^(-24B_0-59).
+
+The target's duration estimate 6J+3 is harmless: since J_s<J,
+every nonexceptional leg has duration <=2J, so the total is
+already <=6J. The special j=0,L leg also satisfies this bound.
+
+Threshold 0 is infeasible by strict positivity, and threshold 1
+is feasible by the marker at 0. Maintain an infeasible lower
+and feasible upper dyadic endpoint, bisecting to width less than
+the separation bound. This takes polynomially many queries. A
+witness at the final upper endpoint supplies an actual cycle
+quotient in the bracket; no other quotient fits there, so it
+must equal the minimum. The certificate consists of at most
+three origins, binary run lengths, and exit types. Its canonical
+zero runs can be generated on demand and the short actual-start
+prelude is explicit. Expanding the whole physical word can take
+exponential time and length; the target correctly promises only
+a succinct itinerary for its polynomial bound.
+
+This is a proof of the claimed polynomial algorithm using
+Lenstra's theorem. I did not implement or benchmark a polynomial
+ILP solver. The independently executed replay instead constructs
+finite return arcs and checks exact potentials, and does not
+itself claim polynomial complexity in the input bit length.
+
+11. COMPARISON WITH THE ORIGINAL PAPER AND PINNED LIBRARY
+
+I directly retrieved https://arxiv.org/html/2603.21449v1 and read
+the original Section 4 definitions, Theorem C, Lemmas 4.1 and
+4.6-4.8, and Questions 6.1-6.2. The paper is Tom Meyerovitch and
+Aidan Young, "Rationality and computability of the covering radius
+for sofic shifts". Its Section 4 display defines the same free-walk
+offline maximin used in (1.2), with the value as the limiting
+normalized finite-horizon value, not V_N=N V. Its prose puts Bob
+in W_n(H) once, while its defining display correctly puts Bob in
+W_n(G); this audit uses the display and the payoff domain.
+
+Theorem C establishes rationality and a finite algorithm for
+integer payoffs (and rational payoffs by a common denominator).
+The proof's finite normalized alphabet in Lemma 4.7 uses bounded
+INTEGER entries. Bounded real or Q(t) entries alone would not
+make that alphabet finite. In this family, the needed finite
+closure instead comes from exact resetting and a positive gap
+in an irrational rotation; sections 2-4 prove it explicitly.
+
+Question 6.1 asks for a finite exact algorithm and Q(sqrt(2))
+membership for arbitrary primitive graphs with Q(sqrt(2))-valued
+payoffs. This family solves a special parameterized subclass,
+not either unrestricted question. The periodic construction here
+is independently justified; it is not an application of the
+paper's integer-payoff periodic-strategy corollary to irrational
+payoffs. Nor does it settle the full soficity question in Q6.2.
+
+All shared trureturing source reads used ONLY commit
+137db6d9cc50a50152ef3e5f97259746f9dd7d2f, with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 on source reads.
+No branch or working tree was changed. The relevant declarations
+were opened, not inferred from their names:
+
+  D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean
+    Legal at 51: free-start, free-finish legal words;
+    matrixMinimum_spec at 650: actual complete Bob-walk minimum;
+    finite_horizon_reduction at 925: preserves legal free-endpoint
+      extrema, with its explicit boundary and bad-join correction.
+  D5/S3/Combinatorics/Graph/Walks/Q61EndpointEnvelope.lean
+    endpointScores_eq_envelope at 134: exact endpoint scores;
+    pareto_prune at 451: common-suffix dominance with the stated
+      same-length, same-vertex and readout hypotheses.
+  D5/S3/Combinatorics/Graph/Walks/Q61CriticalPotential.lean
+    step_gain at 69: the real clipping penalty;
+    virtual_start_error at 178: bounded initialization and terminal
+      corrections, not permission to replace a real initial score.
+  D5/S3/Combinatorics/Graph/Pressure/MeyerovitchYoungQ61FrequencyGap.lean
+    matrixMinimum_eq_centered at 207: actual terminal correction;
+    frequency_threshold_gap at 772: frequency optimization can
+      disagree with executed maximin dynamics.
+
+These source reads align the carrier and endpoint conventions.
+They do not supply a general finite profile theorem, and no such
+theorem is attributed to them. The proof in this file is an
+ordinary mathematical proof with executed exact Python checks,
+not a fresh Lean/kernel acceptance claim.
+
+SHA-256 source identities:
+  intermediate four-section target, audited-input-intermediate.txt
+    a1512c8f2da5affc4ea26702498032e8919a3d88c3a154faf353eb6cd1a28654
+  updated five-section target, audited-input-updated.txt
+    f6c69ff5fc95fa74b42d26a4a02d70c930d2fa5447618fb76ab36802cd711984
+  supplied physical-input proof.txt
+    c8de81239d7a0d88804e7332c47b48c46bd33a6f05c9546a7a55df26f172ed16
+  retrieved arxiv-2603.21449v1.html
+    584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543
+
+No Lean, repository writes, worktree, additional worker, oracle,
+or remote writes were used. Only this owned research directory
+was written. The exact replay source/results, audited input snapshots
+and downloaded versioned HTML are retained as reproducible evidence.
+Regenerable
+text extraction and transient stdout/stderr logs are removed at
+completion. No temporary checkout, download package or bytecode
+cache remains to retire. worker-result.txt is the separate concise
+delivery, and this file is the full proof.
+
+At the cleanup check, codex.log and codex.stderr were still open
+for writing by the active audit Codex process. These launcher logs
+are retained for the running job's exit receipt; they are distinct
+from the removed replay stdout/stderr temporary files.

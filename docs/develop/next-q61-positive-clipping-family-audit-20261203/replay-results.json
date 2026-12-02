@@ -1,0 +1,670 @@
+{
+  "examples": {
+    "one_twentieth": {
+      "e": [
+        "1/20",
+        "0"
+      ],
+      "rho": [
+        "-41/96",
+        "29/96"
+      ],
+      "normalized": 0.05080545341565173,
+      "chain_lengths": [
+        1,
+        13,
+        17
+      ],
+      "arc_count": 65,
+      "D": [
+        [
+          "497/120",
+          "-703/240"
+        ],
+        [
+          "-97/120",
+          "137/240"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 24,
+          "cost": [
+            "-41/4",
+            "29/4"
+          ],
+          "word": "QQPQPQQPQPQP"
+        }
+      ],
+      "physical_states": 90,
+      "physical_arcs": 162
+    },
+    "one_fifth": {
+      "e": [
+        "1/5",
+        "0"
+      ],
+      "rho": [
+        "-7/16",
+        "5/16"
+      ],
+      "normalized": 0.11104345603980507,
+      "chain_lengths": [
+        1,
+        3,
+        3
+      ],
+      "arc_count": 17,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-13/20",
+          "9/20"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 4,
+          "cost": [
+            "-7/4",
+            "5/4"
+          ],
+          "word": "QP"
+        }
+      ],
+      "physical_states": 32,
+      "physical_arcs": 56
+    },
+    "start_tie": {
+      "e": [
+        "3/2",
+        "-1"
+      ],
+      "rho": [
+        "-7/96",
+        "5/96"
+      ],
+      "normalized": 0.10059223176554563,
+      "chain_lengths": [
+        1,
+        8,
+        5
+      ],
+      "arc_count": 31,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-29/12",
+          "41/24"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 2,
+          "duration": 16,
+          "cost": [
+            "5/4",
+            "-7/8"
+          ],
+          "word": "QQPQPQQP"
+        },
+        {
+          "src": 2,
+          "dst": 1,
+          "duration": 8,
+          "cost": [
+            "-3",
+            "17/8"
+          ],
+          "word": "QPQP"
+        }
+      ],
+      "physical_states": 37,
+      "physical_arcs": 65
+    },
+    "rotation_tie": {
+      "e": [
+        "-2",
+        "3/2"
+      ],
+      "rho": [
+        "-3/7",
+        "17/56"
+      ],
+      "normalized": 0.05050762722761054,
+      "chain_lengths": [
+        1,
+        3,
+        5
+      ],
+      "arc_count": 21,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "18/7",
+          "-51/28"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 2,
+          "duration": 6,
+          "cost": [
+            "0",
+            "0"
+          ],
+          "word": "QQP"
+        },
+        {
+          "src": 2,
+          "dst": 1,
+          "duration": 8,
+          "cost": [
+            "-6",
+            "17/4"
+          ],
+          "word": "QPQP"
+        }
+      ],
+      "physical_states": 37,
+      "physical_arcs": 65
+    },
+    "half_b": {
+      "e": [
+        "1/2",
+        "-1/4"
+      ],
+      "rho": [
+        "-1/4",
+        "5/28"
+      ],
+      "normalized": 0.11834673210659859,
+      "chain_lengths": [
+        1,
+        3,
+        5
+      ],
+      "arc_count": 21,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-15/8",
+          "37/28"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 2,
+          "duration": 6,
+          "cost": [
+            "3/8",
+            "-1/4"
+          ],
+          "word": "QQP"
+        },
+        {
+          "src": 2,
+          "dst": 1,
+          "duration": 8,
+          "cost": [
+            "-31/8",
+            "11/4"
+          ],
+          "word": "QPQP"
+        }
+      ],
+      "physical_states": 37,
+      "physical_arcs": 65
+    },
+    "small": {
+      "e": [
+        "1/200",
+        "0"
+      ],
+      "rho": [
+        "-26799/95600",
+        "379/1912"
+      ],
+      "normalized": 0.14519120090007315,
+      "chain_lengths": [
+        1,
+        71,
+        169
+      ],
+      "arc_count": 485,
+      "D": [
+        [
+          "1327713/19120",
+          "-9388439/191200"
+        ],
+        [
+          "-4785597/95600",
+          "6767761/191200"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 2,
+          "duration": 142,
+          "cost": [
+            "4101/400",
+            "-5799/800"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQP"
+        },
+        {
+          "src": 2,
+          "dst": 1,
+          "duration": 336,
+          "cost": [
+            "-57699/400",
+            "81599/800"
+          ],
+          "word": "QPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ],
+      "physical_states": 877,
+      "physical_arcs": 1601
+    }
+  },
+  "scaled": {
+    "1/25": [
+      {
+        "e": [
+          "1/25",
+          "0"
+        ],
+        "rho": [
+          "-41/96",
+          "29/96"
+        ],
+        "normalized": 0.07938352096195583,
+        "chain_lengths": [
+          1,
+          13,
+          17
+        ],
+        "arc_count": 65,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-61/75",
+            "43/75"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 24,
+            "cost": [
+              "-41/4",
+              "29/4"
+            ],
+            "word": "QQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "3/25",
+          "-2/25"
+        ],
+        "rho": [
+          "-239/560",
+          "169/560"
+        ],
+        "normalized": 0.07931675431414648,
+        "chain_lengths": [
+          1,
+          71,
+          99
+        ],
+        "arc_count": 345,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-3/4",
+            "53/100"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 140,
+            "cost": [
+              "-239/4",
+              "169/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "17/25",
+          "-12/25"
+        ],
+        "rho": [
+          "-1393/3264",
+          "985/3264"
+        ],
+        "normalized": 0.07931479058921091,
+        "chain_lengths": [
+          1,
+          409,
+          577
+        ],
+        "arc_count": 1977,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-116/425",
+            "82/425"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 816,
+            "cost": [
+              "-1393/4",
+              "985/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "99/25",
+          "-14/5"
+        ],
+        "rho": [
+          "-8119/19024",
+          "5741/19024"
+        ],
+        "normalized": 0.07931473278401936,
+        "chain_lengths": [
+          1,
+          2379,
+          3363
+        ],
+        "arc_count": 11489,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "7327/2900",
+            "-5181/2900"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 4756,
+            "cost": [
+              "-8119/4",
+              "5741/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      }
+    ],
+    "3/50": [
+      {
+        "e": [
+          "3/50",
+          "0"
+        ],
+        "rho": [
+          "-41/96",
+          "29/96"
+        ],
+        "normalized": 0.03528156487198037,
+        "chain_lengths": [
+          1,
+          13,
+          5
+        ],
+        "arc_count": 41,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 24,
+            "cost": [
+              "-41/4",
+              "29/4"
+            ],
+            "word": "QQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "9/50",
+          "-3/25"
+        ],
+        "rho": [
+          "-239/560",
+          "169/560"
+        ],
+        "normalized": 0.03525189080628732,
+        "chain_lengths": [
+          1,
+          71,
+          29
+        ],
+        "arc_count": 205,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 140,
+            "cost": [
+              "-239/4",
+              "169/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "51/50",
+          "-18/25"
+        ],
+        "rho": [
+          "-1393/3264",
+          "985/3264"
+        ],
+        "normalized": 0.03525101803964929,
+        "chain_lengths": [
+          1,
+          409,
+          169
+        ],
+        "arc_count": 1161,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 816,
+            "cost": [
+              "-1393/4",
+              "985/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      },
+      {
+        "e": [
+          "297/50",
+          "-21/5"
+        ],
+        "rho": [
+          "-8119/19024",
+          "5741/19024"
+        ],
+        "normalized": 0.03525099234845305,
+        "chain_lengths": [
+          1,
+          2379,
+          985
+        ],
+        "arc_count": 6733,
+        "D": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "cycle": [
+          {
+            "src": 1,
+            "dst": 1,
+            "duration": 4756,
+            "cost": [
+              "-8119/4",
+              "5741/4"
+            ],
+            "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+          }
+        ]
+      }
+    ]
+  },
+  "short_bob_words": {
+    "['1/20', '0']": 165,
+    "['3/2', '-1']": 165,
+    "['-2', '3/2']": 165,
+    "['1/2', '-1/4']": 165
+  }
+}

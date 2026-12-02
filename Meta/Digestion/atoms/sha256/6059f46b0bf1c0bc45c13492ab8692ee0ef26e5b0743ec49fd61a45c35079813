@@ -1,0 +1,12 @@
+**Proposition 45.2 (Regularity and two-sided quadratic scale).** On $(0,b)$, $V$ is nonincreasing and $1/2$-Lipschitz. It has finitely many affine pieces on every compact subinterval. Throughout that interval,
+
+$$
+\frac{c_-e^2}{400L}\le\lambda-V(e)=\rho(e)\le\frac{2c_+e^2}{L}.\tag{45.4}
+$$
+
+*Proof.* Increasing $e$ to $e'$ decreases only one $p_2$ entry. Every legal $N$-edge Alice word contains at most $\lceil N/2\rceil$ copies of $p_2$. Pointwise comparison for every Bob walk survives the inner minimum and outer maximum, giving $0\le V(e)-V(e')\le(e'-e)/2$ after division by $N$ and passage to the proved limits. On a compact interval bounded away from zero, $N_e$ is uniformly bounded. Every candidate phase is a reset or start origin plus a bounded sum of $a,-b$, hence affine in $e$. There are finitely many guard, collision and reachability cells. On each cell the graph and its simple cycles are fixed, with affine costs and fixed positive integer durations. Their lower envelope is finite piecewise affine. The Lipschitz bound supplies continuity at all cell boundaries.
+
+For the upper bound on $\rho$, use the zero rotation when $x\ge e$, choosing $Q$ at $b$, and low $P$ in $[0,e)$. Every hole visit resets to $u$. From $u$, if $j$ zero macros precede the first hole phase $x_j$, then $x_j\equiv e+(j+1)a\pmod L$. Thus $\|(j+1)\omega\|\le e/L$ and (45.2) gives $j+1\ge L/(4e)$. The resulting actual cycle has duration $2(j+1)$ and one loss at most $c_+e$, proving the upper estimate.
+
+For the lower estimate consider any block of $N_e$ macros. A marker costs at least one. Without markers, the signed residual of a $P$ or $Q$ has absolute value at most its loss divided by $c_-$. If the block's total loss were less than $c_-e/8$, all incoming phases would stay within circular distance $e/8$ of the ideal rotation from its first phase. The hitting estimate puts one ideal incoming phase in $[3e/8,5e/8]$ before the last macro, so the actual phase lies in $[e/4,3e/4]$, an ordinary interval inside $(0,L)$. There $P$ costs at least $c_+e/4$ and $Q$ costs at least $c_+(b-3e/4)>c_+e/4$, a contradiction. Each block therefore loses at least $c_-e/8$. Each macro lasts at most two physical edges and $N_e<25L/e$. Partitioning into such blocks, discarding a bounded remainder and using (45.3), gives $\rho\ge c_-e/(16N_e)\ge c_-e^2/(400L)$. $\square$
+

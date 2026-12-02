@@ -1,0 +1,437 @@
+EXACT VALUE OF THE ONE-EDGE PERTURBATION AT EPSILON = 1/20
+3 December 2026. Theory-first proof and lightweight exact verification.
+
+RESULT AND SCOPE
+
+For precisely the primitive physical fixture in the supplied two proofs,
+with only p2's lower clipping endpoint increased by epsilon=1/20,
+
+              V = (29-17 sqrt(2))/96.                         (T)
+
+An actual 24-edge periodic Alice word attains this rate after a legal
+finite prelude from the actual all-zero Bob scores. A finite potential
+certificate bounds EVERY legal Alice word, including markers, all three
+Alice starts, unfinished two-edge loops, and both free Bob endpoints.
+The loss relative to the unperturbed value is exactly
+
+       (sqrt(2)-1)/8 - V = (29 sqrt(2)-41)/96 > 0.            (G)
+
+This solves this perturbed fixture, not general Question 6.1. It supplies
+neither termination for arbitrary primitive graph/payoff inputs nor
+field membership for all such inputs. The finite reachable-profile set
+below is proved specifically at epsilon=1/20; it is not assumed from
+the existence of finitely many matrix branches or from Pareto pruning.
+
+1. ORIGINAL SOURCE, VERSION, AND EXISTING LIBRARY
+
+Directly retrieved and read on this audit:
+  https://arxiv.org/abs/2603.21449
+  https://arxiv.org/html/2603.21449v1
+Tom Meyerovitch and Aidan Young, "Rationality and computability of the
+covering radius for sofic shifts". The current abstract's version
+history lists only v1, submitted 22 March 2026, 23:37:47 UTC.
+Question 6.1, section 6, reads:
+
+  Does there exist an algorithm that takes as input two primitive graphs
+  G,H, and a payoff function P:E_G x E_H -> Q(sqrt(2)), and outputs an
+  "exact value" for V(G,H,P) in finite time? Is V(G,H,P) in Q(sqrt(2))?
+
+Section 4 defines
+
+  V_N(G,H,P)=max_{p in W_N(H)} min_{q in W_N(G)} sum_i P(q_i,p_i),
+  V(G,H,P)=lim_N V_N(G,H,P)/N.                              (1.1)
+
+All walk endpoints are free. Alice chooses the entire walk first; Bob
+knows it in full. The preceding source prose accidentally puts Bob's
+q in W_N(H); the defining display puts it in W_N(G), as required by
+the domain E_G x E_H. We use the display. Equation (6) is the limiting
+rate, not an assertion V_N=NV. General closed-threshold decidability
+is not an additional literal sentence in Q6.1.
+
+Inputs used in full:
+  ../next-q61-free-start-audit-20261203/proof.txt
+  ../q61-unreset-affine-certificate-next/proof.txt
+The first establishes the exact unperturbed free-start formulas and
+the perturbation's strict upper bound lambda-(2-sqrt(2))/128000.
+The second proves the sufficient full-guard affine corridor theorem.
+Its corridor hypothesis is absent after the perturbation. Neither file
+provides a general finite score quotient for this new input.
+
+The shared checkout was read only. Source inspection used exact commit
+137db6d9cc50a50152ef3e5f97259746f9dd7d2f, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0; there was no checkout/reset/build. Relevant source
+declarations verified at that commit are:
+  MeyerovitchYoungQ61Complete.Legal (line 51), matrixMinimum_spec (650),
+    finite_horizon_reduction (925): actual legal walks/free minima;
+  Q61EndpointEnvelope.endpointScores_eq_envelope (134), pareto_prune
+    (451): physical endpoint scores and common-suffix dominance;
+  Q61CriticalPotential.step_gain (69), virtual_start_error (178):
+    normalized gains versus the actual free-terminal minimum;
+  MeyerovitchYoungQ61FrequencyGap.matrixMinimum_eq_centered (207),
+    frequency_threshold_gap (772): frequency balance is not execution.
+We reuse that discipline, not a claimed theorem deciding this fixture.
+No new Lean theorem or kernel acceptance is claimed.
+
+2. LITERAL PHYSICAL INPUT AND OFFLINE BOB RECURRENCE
+
+Throughout put
+
+ t=sqrt(2), a=t-1, b=1-t/2, L=t/2=a+b, e=1/20,
+ u=a+e, lambda=(t-1)/8, h=t/4,
+ c_-=1/2-h=(2-t)/4, c_+=1/2+h=(2+t)/4,
+ k_A=0, k_B=1/7, k_C=-1/11.
+
+Alice's graph H has vertices A,B,C and these five edges:
+
+ edge    source -> target   displacement d   mean parameter g       [l,U]
+ p1          A -> B               a         lambda+h a+1/7          [0,1]
+ p2          B -> A               0         lambda-1/7              [u,L]
+ q1          A -> C              -b         lambda-h b-1/11         [0,1]
+ q2          C -> A               0         lambda+1/11             [0,a]
+ r           A -> A               0         lambda-1                [0,0]
+
+Bob's graph G has two vertices and exactly one edge for each ordered
+pair, including the loops. On an Alice edge its full physical matrix is
+
+           [ g+d/2          g+d/2+1/2-l ]
+       M = [                               ].                (2.1)
+           [ g-d/2+U-1/2    g-d/2       ]
+
+Bob sources index rows and destinations index columns. Every pair
+payoff is in Q(t). Relative to the unperturbed fixture only the (0,1)
+entry of M_p2 decreases by e. We have 0<a<u<L<1, so all intervals
+are admissible. Both graphs are unchanged and primitive: every pair
+of Alice vertices connects in exactly two edges, using r for padding;
+Bob connects in one edge.
+
+For a fixed legal Alice word, let v_j be the least cost of a complete
+Bob prefix ending at j. Both initial Bob vertices are allowed, so
+v=(0,0) initially, and
+
+       v'_j=min_i(v_i+M_ij),       B(word)=min_j v_j.          (2.2)
+
+Induction, splitting a Bob walk at its last edge, proves (2.2). It
+minimizes over genuine legal Bob walks with both endpoints free. It
+does not impose online play on Bob or choose incompatible edges.
+
+Set z=v_0-v_1+1/2, m=(v_0+v_1)/2. Direct column minimization gives
+
+ y=z+d, z'=clip_[l,U](y), R_e=y-z',
+ m'=m+g-|R_e|/2,
+ B(word)=m_final-|z_final-1/2|/2.                            (2.3)
+
+The actual initial state is z=1/2,m=0 at EACH possible Alice start.
+The closed translation case includes l=y or U=y; only nonzero R_e
+is a strict clip.
+
+Define the nonnegative centered loss of a physical edge by
+
+ ell_e=|R_e|/2-h R_e+1_{edge=r}.                            (2.4)
+
+Its mean gain equals
+
+ m'-m=lambda+h(z'-z)+k_target-k_source-ell_e.                (2.5)
+
+In particular, writing C(w)=sum_e ell_e and
+g_*(z)=h(z-1/2)-|z-1/2|/2 <= 0, we get, from the true start,
+
+ B(w)=N lambda+k_end-k_start+g_*(z_final)-C(w).             (2.6)
+
+All losses in (2.4) are nonnegative because |h|<1/2. Formula (2.6)
+retains the real terminal minimum and every intermediate physical clip.
+
+3. EXACT TWO-EDGE MAPS AND WHERE FINITENESS COMES FROM
+
+At every visit to A the phase is in [0,L]. Indeed this is true of the
+start 1/2, every p2,q2,r output, and the first edge from either other
+Alice start. Put P=p1 p2, Q=q1 q2. From any x in [0,L], their exact
+phase maps and total centered losses are
+
+ P(x)=clip_[u,L](x+a),
+ ell_P(x)= c_+(e-x) if x<e;
+             0       if e<=x<=b;
+           c_-(x-b) if x>b;                                (3.1)
+
+ Q(x)=max(0,x-b),
+ ell_Q(x)= c_+(b-x) if x<b, and 0 if b<=x<=L;              (3.2)
+
+ r(x)=0,        ell_r(x)=1+c_- x.                         (3.3)
+
+For P, if p1 also clips at its upper endpoint 1, all its nonzero
+overshoots and p2's are positive; their sum is x+a-L=x-b.
+If P clips low, only p2 clips, with overshoot x-e<0. For Q, q1
+is the only possible strict clip. This proves (3.1)-(3.3), including
+the intermediate edges, not just a virtual macro assignment.
+
+Thus every strict macro clip lands in the finite reset set
+
+                        {0,L,u}.                         (3.4)
+
+In contrast, a zero-loss macro must be P for e<=x<b and Q for x>b;
+it then applies x -> x+a or x -> x-b. These are the same irrational
+rotation modulo L. The old gapless rotation is no longer executable
+uncut through the interval (0,e).
+
+Here is an explicit finite closure proof, so no general finite-state
+assumption is needed. For origins s=0,L,u,S (S means the actual
+phase 1/2), follow the zero-loss translation until x<e. The resulting
+phase lists are as follows. Indices j start at zero and run to the
+last entry of the indicated coefficient list:
+
+ origin    formula for x_j                   coefficient list (integers)
+ 0         x_0=0                             singleton
+ L         x_j=-j+(c_j/2)t                    c=(1,2,3,5,6,8,9,10,12,13,15,16,17)
+ u         x_j=e-1-j+(d_j/2)t                 d=(2,3,5,6,8,9,10,12,13,15,16,17,
+                                                19,20,22,23,24)
+ S         x_j=1/2-j+(f_j/2)t                 f=(0,1,3,4,5).
+                                                               (3.5)
+
+Their lengths are 1,13,17,5, totaling 36 distinct phases. At each
+nonlast entry the indicated translation applies, remains in [0,L],
+and has zero loss; no listed phase equals e or b. The three nonzero
+chains end respectively at
+
+       17t/2-12,       12t-339/20,       5t/2-7/2,         (3.6)
+
+each strictly between 0 and e. These statements are exact comparisons
+in Q(t), verified by squaring rational inequalities. At every entry
+the other macro choices either clip to (3.4) or are r; at a last entry
+both P and Q clip to (3.4). Hence the union in (3.5) is closed under
+ALL THREE choices P,Q,r.
+
+This closure includes every physical initial condition that is needed.
+From A it includes 1/2 directly. From B the compulsory p2 sends 1/2
+to 1/2 since u<1/2<L. From C the compulsory q2 sends 1/2 to a,
+which is the j=1 entry of the L chain. Consequently every legal word
+from every Alice start has all its A-visit phases in (3.5).
+
+This is the substantive finiteness argument for this fixture. A
+finite branch partition by itself would not have implied it. Nor
+does it discretize or identify distinct phases of the unperturbed
+irrational orbit, which had arbitrarily long zero-loss trajectories.
+
+4. EXPLICIT MATCHING UPPER POTENTIAL
+
+Put
+
+ rho=(29t-41)/96,
+ D_0=(994-703t)/240, D_L=(-194+137t)/240, D_u=0, D_S=1.
+                                                               (4.1)
+
+Define the finite potential D on each chain (3.5) by
+
+                    D(x_j)=D_s-2j rho.                   (4.2)
+
+The chains are disjoint, so this is well defined. We claim that for
+every x in the union, and EVERY macro Z=P,Q,r of physical duration
+d_Z=2,2,1,
+
+       ell_Z(x)-rho d_Z+D(x)-D(Z(x)) >= 0.                (4.3)
+
+For a zero-loss translation this is equality by (4.2). For a clipping
+exit after j translations from reset s in {0,L,u}, (4.3) is exactly
+
+ ell_exit(x_j)-rho(2j+d_exit)+D_s-D_target >= 0.           (4.4)
+
+Every such exit is among the following exhaustive types:
+  Q low: x_j<b, destination 0, loss c_+(b-x_j), d_exit=2;
+  P upper: x_j>b, destination L, loss c_-(x_j-b), d_exit=2;
+  P low: x_j<e, destination u, loss c_+(e-x_j), d_exit=2;
+  marker r: every j, destination 0, loss 1+c_-x_j, d_exit=1.
+
+The following table gives the MINIMUM of the left side of (4.4)
+within each type, obtained by direct substitution from (3.5).
+It gives the index attaining that minimum, not an additional
+restriction on permitted exit times. Missing types have no such exit.
+
+ source   exit type   minimizing j     minimum residual
+ 0        r                 0         1-rho
+ 0        Q low             0         1/4-2rho
+ 0        P low             0         (241-169t)/48
+ L        r                12         (-1691+1535t)/480
+ L        Q low             4         (17-5t)/240
+ L        P upper          11         0
+ L        P low            12         (2897-2045t)/240
+ u        r                16         (-1691+1535t)/480
+ u        Q low             3         0
+ u        P upper          15         0
+ u        P low            16         (817-577t)/48.        (4.5)
+
+This is a finite exact certificate, not a numerical estimate or a
+truncated search for cycles. For example, the zero u->0 residual is
+c_+(b-x_3)-8rho-D_0=0, with x_3=-79/20+3t. The zero u->L residual
+is c_-(x_15-b)-32rho-D_L=0, with x_15=-319/20+23t/2.
+The zero L->L residual is c_-(17t/2-12)-24rho=0.
+All other entries follow by the same substitution, over the displayed
+finite lists. Exact arithmetic replay checks all exit times, not just
+the listed minimizers.
+
+Every positive entry of (4.5) is strictly positive by rational
+comparisons or squaring. For the three less immediate differences,
+
+  241^2-2*169^2=959,
+  2897^2-2*2045^2=28559,
+  817^2-2*577^2=1631,
+
+and both coefficients being compared are positive. Also
+D_0,D_L<0, since 994^2<2*703^2 and 2*137^2<194^2.
+We have 0<rho<1/1000; for instance 41^2<2*29^2, and
+t<99/70 gives 29t-41<1/70.
+
+For the S chain, a clipping/marker exit has j<=4, destination in
+{0,L,u}, nonnegative loss, and D_target<=0. Its residual is at least
+1-10rho>0. Its translation exits satisfy equality. Thus (4.3) holds
+on ALL 36 phases. There are 108 macro inequalities altogether.
+
+For completeness D is bounded between -1 and 1. The reset constants
+are in (-1/100,0], the largest relevant j is 16, and rho<1/1000;
+the S-chain values are 1-2j rho for j<=4. These bounds also follow
+directly from (3.5),(4.1),(4.2).
+
+Now take ANY N-edge legal Alice word, N>=2, with the physical start.
+Remove its compulsory first edge if it starts at B or C, and remove
+its last edge if it ends halfway through P or Q. What remains is an
+actual sequence of P,Q,r at A, of physical duration T>=N-2. The
+removed edges have nonnegative centered losses. Telescoping (4.3)
+on the middle sequence gives
+
+        C(word) >= rho T+D_end-D_start
+                >= rho(N-2)-2.                          (4.6)
+
+The endpoint offsets satisfy k_end-k_start<=18/77. Substituting
+(4.6) into the true offline Bob readout (2.6) proves
+
+ V_N <= N(lambda-rho)+18/77+2+2rho
+     < N(lambda-rho)+3.                                  (4.7)
+
+This covers the original FREE Alice start, all prescribed Alice
+starts, Bob's free endpoints, r markers of their actual one-edge
+duration, and all N, without assuming that optimum words close.
+In particular limsup_N V_N/N <= lambda-rho.
+
+5. EXECUTABLE LOWER ITINERARY WITH THE SAME VALUE
+
+Starting at phase L and Alice vertex A, use the actual closed word
+
+          W = Q Q P Q P Q Q P Q P Q P.                   (5.1)
+
+It has 12 macros, hence 24 physical edges, with 5 copies of P and
+7 of Q. Its incoming phases are exactly x_0,...,x_11 of the L
+chain in (3.5). The first eleven macros translate without any strict
+clip. In particular all their P inputs exceed e; the smallest is
+5t-7>1/20. On the last macro P, its input is 8t-11>b and p2 clips
+up to L. Its single strict overshoot has size
+
+       delta=x_11+a-L=17t/2-12=5a-7b>0.                  (5.2)
+
+The first edge p1 of that final P does not clip: its output before
+p2 is 9t-12<1. Thus W is an executable physical phase cycle, with
+total centered loss
+
+           c_- delta = (29t-41)/4 = 24rho.               (5.3)
+
+All intermediate guards and Alice joins are actual original ones;
+P and Q both start/end at A. The offsets and the phase increments
+telescope over W. Equations (2.5),(5.3) therefore give the common
+score gain after W as 24(lambda-rho). Equivalently, G_P=1/4 and
+G_Q=0 before clipping, and its total gain is
+
+          5/4-delta/2 = (29-17t)/4.                      (5.4)
+
+This is already an actual score cycle, not merely a balanced
+frequency combination of P and Q.
+
+Reach it from the true initial score (0,0), at A, using the legal
+prelude P. Its output phase is L; its mean is 1/2-t/4 and its
+free-terminal minimum is 3/4-t/2. Repeating W thereafter gives
+the exact physical free-Bob-endpoint formula
+
+       B(P W^n)=3/4-t/2+n(29-17t)/4,   n>=0.             (5.5)
+
+Between successive period boundaries there are only 23 possible
+partial-period lengths, whose score changes and terminal corrections
+are uniformly bounded. Thus prefixes of the SAME infinite legal
+Alice word P WWW... have limiting payoff rate
+
+             lambda-rho=(29-17t)/96                      (5.6)
+
+at ALL physical horizons. This proves liminf_N V_N/N >= (5.6).
+Together with (4.7), it proves (T) without needing to assume the
+source's existence theorem for the limit.
+
+The same rate is attainable from every prescribed Alice start with
+the actual all-zero Bob scores. From B first use p2, reaching A at
+phase 1/2, then P to L. From C first use q2, reaching A at a, then
+P to L. These are legal finite preludes; their fixed costs do not
+affect the rate. No independent choice of a virtual entry phase is
+being substituted for the real game.
+
+6. STRICT SHARPENING AND THE MISSING GENERAL SCOPE
+
+The old certified gap below lambda was (2-t)/128000. The exact gap
+is now (29t-41)/96. It is strictly larger: t>7071/5000 follows from
+2*5000^2>7071^2, giving
+
+ (29t-41)/96 > 59/480000 > 1/10000
+                         > (2-t)/128000.                (6.1)
+
+No old uncut rotation can avoid this loss by a bounded terminal
+repair: the global bound (4.7) forces asymptotic centered loss at
+least rho per physical edge on EVERY legal infinite itinerary. The
+periodic word realizes equality in the rate. What changes here is
+that an early upper clip resets the phase before the gap is reached;
+it is better than insisting on the old zero-loss rotation and only
+repairing an endpoint.
+
+For this epsilon, there is NO break of the finite-state or field
+reduction to report: a finite physical reachable-profile certificate
+exists and the value belongs to Q(t). The mechanism is exact resetting
+plus the finite chains in (3.5), not any general conclusion from
+quadratic coefficients. The unperturbed input had an infinite phase
+orbit; this input has a finite reachable A-phase set from the actual
+starts, with positive unavoidable loss and periodic rate attainment.
+
+Still missing for original Q6.1: a proof that arbitrary primitive
+inputs have such resetting/finite-chain structure; a replacement
+exact method when they do not; a terminating algorithm for ALL
+inputs; and a proof or counterexample for universal Q(t) membership.
+Ordinary same-time/same-vertex score dominance remains sound, but its
+general validity never supplied a uniform finite cardinality bound.
+Nothing here weakens, resolves, or supplies a counterexample to those
+general open assertions.
+
+7. EXECUTED EXACT CHECKS AND ARTIFACTS
+
+verify.py and exact_explore.py use only Python standard-library
+fractions and exact p+q sqrt(2) arithmetic, with signs decided by
+rational squaring. Floating-point comparisons and numerical solvers
+play no part in a certificate. The verifications are:
+
+  * all 36 displayed A phases are distinct and closed under P,Q,r;
+  * all 108 explicit macro-potential inequalities, with actual lengths;
+  * every first-clip/marker exit and each minimum in (4.5);
+  * an independently expanded physical graph from the three actual
+    (vertex,1/2) starts: 90 states and 162 one-edge transitions;
+  * direct physical column-minimum updates agree with the clipping
+    phase, mean, and centered loss on every physical graph transition;
+  * an independent exact min-cycle-mean calculation and its checked
+    shortest-path potential give the same rho on that physical graph;
+  * W's complete physical itinerary, sole strict clip, fixed phase,
+    loss and gain, plus (5.5) checked against real score vectors;
+  * short legal Alice words from all three starts are checked against
+    all Bob vertex sequences, including BOTH endpoints, through length 6
+    (336 legal Alice words; all checks passed).
+
+certificate.json contains the full rational-pair data, all macro
+residuals and return exits, the lower itinerary, and the independent
+physical graph/potential. verification-result.json contains the actual
+executed result and counts. source-check.json seals the two supplied
+proofs, retrieved original pages, and exact pinned library inputs.
+The full proof is this file, separate from worker-result.txt.
+
+No Lean, build, repository write, worktree, extra worker, oracle, or
+remote mutation was used. The only created files are this research
+directory's deliverables and source/verification evidence. No local
+Python bytecode remained at completion; no temporary checkout or
+download package needs retirement. The downloaded HTML is deliberately
+retained as the source-version evidence used for this result.

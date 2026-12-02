@@ -1,0 +1,6507 @@
+{
+  "arithmetic": "p+q*sqrt(2), encoded as [p,q] rational strings; exact signs by squaring",
+  "epsilon": [
+    "1/20",
+    "0"
+  ],
+  "value": [
+    "29/96",
+    "-17/96"
+  ],
+  "loss_per_physical_edge": [
+    "-41/96",
+    "29/96"
+  ],
+  "reset_potentials": {
+    "0": [
+      "497/120",
+      "-703/240"
+    ],
+    "L": [
+      "-97/120",
+      "137/240"
+    ],
+    "u": [
+      "0",
+      "0"
+    ],
+    "start": [
+      "1",
+      "0"
+    ]
+  },
+  "chains": {
+    "0": [
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "L": [
+      [
+        "0",
+        "1/2"
+      ],
+      [
+        "-1",
+        "1"
+      ],
+      [
+        "-2",
+        "3/2"
+      ],
+      [
+        "-3",
+        "5/2"
+      ],
+      [
+        "-4",
+        "3"
+      ],
+      [
+        "-5",
+        "4"
+      ],
+      [
+        "-6",
+        "9/2"
+      ],
+      [
+        "-7",
+        "5"
+      ],
+      [
+        "-8",
+        "6"
+      ],
+      [
+        "-9",
+        "13/2"
+      ],
+      [
+        "-10",
+        "15/2"
+      ],
+      [
+        "-11",
+        "8"
+      ],
+      [
+        "-12",
+        "17/2"
+      ]
+    ],
+    "u": [
+      [
+        "-19/20",
+        "1"
+      ],
+      [
+        "-39/20",
+        "3/2"
+      ],
+      [
+        "-59/20",
+        "5/2"
+      ],
+      [
+        "-79/20",
+        "3"
+      ],
+      [
+        "-99/20",
+        "4"
+      ],
+      [
+        "-119/20",
+        "9/2"
+      ],
+      [
+        "-139/20",
+        "5"
+      ],
+      [
+        "-159/20",
+        "6"
+      ],
+      [
+        "-179/20",
+        "13/2"
+      ],
+      [
+        "-199/20",
+        "15/2"
+      ],
+      [
+        "-219/20",
+        "8"
+      ],
+      [
+        "-239/20",
+        "17/2"
+      ],
+      [
+        "-259/20",
+        "19/2"
+      ],
+      [
+        "-279/20",
+        "10"
+      ],
+      [
+        "-299/20",
+        "11"
+      ],
+      [
+        "-319/20",
+        "23/2"
+      ],
+      [
+        "-339/20",
+        "12"
+      ]
+    ],
+    "start": [
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "-3/2",
+        "3/2"
+      ],
+      [
+        "-5/2",
+        "2"
+      ],
+      [
+        "-7/2",
+        "5/2"
+      ]
+    ]
+  },
+  "macro_arcs": [
+    {
+      "source": [
+        "0",
+        "0"
+      ],
+      "chain": "0",
+      "index": 0,
+      "label": "P",
+      "destination": [
+        "-19/20",
+        "1"
+      ],
+      "duration": 2,
+      "loss": [
+        "1/40",
+        "1/80"
+      ],
+      "certificate_residual": [
+        "241/48",
+        "-169/48"
+      ]
+    },
+    {
+      "source": [
+        "0",
+        "0"
+      ],
+      "chain": "0",
+      "index": 0,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "1/4",
+        "0"
+      ],
+      "certificate_residual": [
+        "53/48",
+        "-29/48"
+      ]
+    },
+    {
+      "source": [
+        "0",
+        "0"
+      ],
+      "chain": "0",
+      "index": 0,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "1",
+        "0"
+      ],
+      "certificate_residual": [
+        "137/96",
+        "-29/96"
+      ]
+    },
+    {
+      "source": [
+        "0",
+        "1/2"
+      ],
+      "chain": "L",
+      "index": 0,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-1",
+        "3/4"
+      ],
+      "certificate_residual": [
+        "-7/48",
+        "7/48"
+      ]
+    },
+    {
+      "source": [
+        "0",
+        "1/2"
+      ],
+      "chain": "L",
+      "index": 0,
+      "label": "Q",
+      "destination": [
+        "-1",
+        "1"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "0",
+        "1/2"
+      ],
+      "chain": "L",
+      "index": 0,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "3/4",
+        "1/4"
+      ],
+      "certificate_residual": [
+        "-1811/480",
+        "331/96"
+      ]
+    },
+    {
+      "source": [
+        "-1",
+        "1"
+      ],
+      "chain": "L",
+      "index": 1,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-7/4",
+        "5/4"
+      ],
+      "certificate_residual": [
+        "-1/24",
+        "1/24"
+      ]
+    },
+    {
+      "source": [
+        "-1",
+        "1"
+      ],
+      "chain": "L",
+      "index": 1,
+      "label": "Q",
+      "destination": [
+        "-2",
+        "3/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-1",
+        "1"
+      ],
+      "chain": "L",
+      "index": 1,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "0",
+        "3/4"
+      ],
+      "certificate_residual": [
+        "-587/160",
+        "107/32"
+      ]
+    },
+    {
+      "source": [
+        "-2",
+        "3/2"
+      ],
+      "chain": "L",
+      "index": 2,
+      "label": "P",
+      "destination": [
+        "-3",
+        "5/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-2",
+        "3/2"
+      ],
+      "chain": "L",
+      "index": 2,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "1/2",
+        "-1/4"
+      ],
+      "certificate_residual": [
+        "-151/80",
+        "23/16"
+      ]
+    },
+    {
+      "source": [
+        "-2",
+        "3/2"
+      ],
+      "chain": "L",
+      "index": 2,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-3/4",
+        "5/4"
+      ],
+      "certificate_residual": [
+        "-1711/480",
+        "311/96"
+      ]
+    },
+    {
+      "source": [
+        "-3",
+        "5/2"
+      ],
+      "chain": "L",
+      "index": 3,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-7/2",
+        "5/2"
+      ],
+      "certificate_residual": [
+        "-1/12",
+        "1/12"
+      ]
+    },
+    {
+      "source": [
+        "-3",
+        "5/2"
+      ],
+      "chain": "L",
+      "index": 3,
+      "label": "Q",
+      "destination": [
+        "-4",
+        "3"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-3",
+        "5/2"
+      ],
+      "chain": "L",
+      "index": 3,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-7/4",
+        "2"
+      ],
+      "certificate_residual": [
+        "-1781/480",
+        "325/96"
+      ]
+    },
+    {
+      "source": [
+        "-4",
+        "3"
+      ],
+      "chain": "L",
+      "index": 4,
+      "label": "P",
+      "destination": [
+        "-5",
+        "4"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-4",
+        "3"
+      ],
+      "chain": "L",
+      "index": 4,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "3/4",
+        "-1/2"
+      ],
+      "certificate_residual": [
+        "17/240",
+        "-1/48"
+      ]
+    },
+    {
+      "source": [
+        "-4",
+        "3"
+      ],
+      "chain": "L",
+      "index": 4,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-5/2",
+        "5/2"
+      ],
+      "certificate_residual": [
+        "-577/160",
+        "105/32"
+      ]
+    },
+    {
+      "source": [
+        "-5",
+        "4"
+      ],
+      "chain": "L",
+      "index": 5,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-21/4",
+        "15/4"
+      ],
+      "certificate_residual": [
+        "-1/8",
+        "1/8"
+      ]
+    },
+    {
+      "source": [
+        "-5",
+        "4"
+      ],
+      "chain": "L",
+      "index": 5,
+      "label": "Q",
+      "destination": [
+        "-6",
+        "9/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-5",
+        "4"
+      ],
+      "chain": "L",
+      "index": 5,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-7/2",
+        "13/4"
+      ],
+      "certificate_residual": [
+        "-1801/480",
+        "329/96"
+      ]
+    },
+    {
+      "source": [
+        "-6",
+        "9/2"
+      ],
+      "chain": "L",
+      "index": 6,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-6",
+        "17/4"
+      ],
+      "certificate_residual": [
+        "-1/48",
+        "1/48"
+      ]
+    },
+    {
+      "source": [
+        "-6",
+        "9/2"
+      ],
+      "chain": "L",
+      "index": 6,
+      "label": "Q",
+      "destination": [
+        "-7",
+        "5"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-6",
+        "9/2"
+      ],
+      "chain": "L",
+      "index": 6,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-17/4",
+        "15/4"
+      ],
+      "certificate_residual": [
+        "-1751/480",
+        "319/96"
+      ]
+    },
+    {
+      "source": [
+        "-7",
+        "5"
+      ],
+      "chain": "L",
+      "index": 7,
+      "label": "P",
+      "destination": [
+        "-8",
+        "6"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-7",
+        "5"
+      ],
+      "chain": "L",
+      "index": 7,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "5/4",
+        "-3/4"
+      ],
+      "certificate_residual": [
+        "47/15",
+        "-25/12"
+      ]
+    },
+    {
+      "source": [
+        "-7",
+        "5"
+      ],
+      "chain": "L",
+      "index": 7,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-5",
+        "17/4"
+      ],
+      "certificate_residual": [
+        "-567/160",
+        "103/32"
+      ]
+    },
+    {
+      "source": [
+        "-8",
+        "6"
+      ],
+      "chain": "L",
+      "index": 8,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-31/4",
+        "11/2"
+      ],
+      "certificate_residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": [
+        "-8",
+        "6"
+      ],
+      "chain": "L",
+      "index": 8,
+      "label": "Q",
+      "destination": [
+        "-9",
+        "13/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-8",
+        "6"
+      ],
+      "chain": "L",
+      "index": 8,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-6",
+        "5"
+      ],
+      "certificate_residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": [
+        "-9",
+        "13/2"
+      ],
+      "chain": "L",
+      "index": 9,
+      "label": "P",
+      "destination": [
+        "-10",
+        "15/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-9",
+        "13/2"
+      ],
+      "chain": "L",
+      "index": 9,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "3/2",
+        "-1"
+      ],
+      "certificate_residual": [
+        "611/120",
+        "-85/24"
+      ]
+    },
+    {
+      "source": [
+        "-9",
+        "13/2"
+      ],
+      "chain": "L",
+      "index": 9,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-27/4",
+        "11/2"
+      ],
+      "certificate_residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": [
+        "-10",
+        "15/2"
+      ],
+      "chain": "L",
+      "index": 10,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-19/2",
+        "27/4"
+      ],
+      "certificate_residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": [
+        "-10",
+        "15/2"
+      ],
+      "chain": "L",
+      "index": 10,
+      "label": "Q",
+      "destination": [
+        "-11",
+        "8"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-10",
+        "15/2"
+      ],
+      "chain": "L",
+      "index": 10,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-31/4",
+        "25/4"
+      ],
+      "certificate_residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": [
+        "-11",
+        "8"
+      ],
+      "chain": "L",
+      "index": 11,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-41/4",
+        "29/4"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-11",
+        "8"
+      ],
+      "chain": "L",
+      "index": 11,
+      "label": "Q",
+      "destination": [
+        "-12",
+        "17/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-11",
+        "8"
+      ],
+      "chain": "L",
+      "index": 11,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-17/2",
+        "27/4"
+      ],
+      "certificate_residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": [
+        "-12",
+        "17/2"
+      ],
+      "chain": "L",
+      "index": 12,
+      "label": "P",
+      "destination": [
+        "-19/20",
+        "1"
+      ],
+      "duration": 2,
+      "loss": [
+        "71/40",
+        "-99/80"
+      ],
+      "certificate_residual": [
+        "2897/240",
+        "-409/48"
+      ]
+    },
+    {
+      "source": [
+        "-12",
+        "17/2"
+      ],
+      "chain": "L",
+      "index": 12,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "2",
+        "-5/4"
+      ],
+      "certificate_residual": [
+        "1957/240",
+        "-269/48"
+      ]
+    },
+    {
+      "source": [
+        "-12",
+        "17/2"
+      ],
+      "chain": "L",
+      "index": 12,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-37/4",
+        "29/4"
+      ],
+      "certificate_residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": [
+        "-19/20",
+        "1"
+      ],
+      "chain": "u",
+      "index": 0,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-69/40",
+        "99/80"
+      ],
+      "certificate_residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": [
+        "-19/20",
+        "1"
+      ],
+      "chain": "u",
+      "index": 0,
+      "label": "Q",
+      "destination": [
+        "-39/20",
+        "3/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-19/20",
+        "1"
+      ],
+      "chain": "u",
+      "index": 0,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "1/40",
+        "59/80"
+      ],
+      "certificate_residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": [
+        "-39/20",
+        "3/2"
+      ],
+      "chain": "u",
+      "index": 1,
+      "label": "P",
+      "destination": [
+        "-59/20",
+        "5/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-39/20",
+        "3/2"
+      ],
+      "chain": "u",
+      "index": 1,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "19/40",
+        "-21/80"
+      ],
+      "certificate_residual": [
+        "-47/24",
+        "35/24"
+      ]
+    },
+    {
+      "source": [
+        "-39/20",
+        "3/2"
+      ],
+      "chain": "u",
+      "index": 1,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-29/40",
+        "99/80"
+      ],
+      "certificate_residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": [
+        "-59/20",
+        "5/2"
+      ],
+      "chain": "u",
+      "index": 2,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-139/40",
+        "199/80"
+      ],
+      "certificate_residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": [
+        "-59/20",
+        "5/2"
+      ],
+      "chain": "u",
+      "index": 2,
+      "label": "Q",
+      "destination": [
+        "-79/20",
+        "3"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-59/20",
+        "5/2"
+      ],
+      "chain": "u",
+      "index": 2,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-69/40",
+        "159/80"
+      ],
+      "certificate_residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": [
+        "-79/20",
+        "3"
+      ],
+      "chain": "u",
+      "index": 3,
+      "label": "P",
+      "destination": [
+        "-99/20",
+        "4"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-79/20",
+        "3"
+      ],
+      "chain": "u",
+      "index": 3,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "29/40",
+        "-41/80"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-79/20",
+        "3"
+      ],
+      "chain": "u",
+      "index": 3,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-99/40",
+        "199/80"
+      ],
+      "certificate_residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": [
+        "-99/20",
+        "4"
+      ],
+      "chain": "u",
+      "index": 4,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-209/40",
+        "299/80"
+      ],
+      "certificate_residual": [
+        "-7/48",
+        "7/48"
+      ]
+    },
+    {
+      "source": [
+        "-99/20",
+        "4"
+      ],
+      "chain": "u",
+      "index": 4,
+      "label": "Q",
+      "destination": [
+        "-119/20",
+        "9/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-99/20",
+        "4"
+      ],
+      "chain": "u",
+      "index": 4,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-139/40",
+        "259/80"
+      ],
+      "certificate_residual": [
+        "-1811/480",
+        "331/96"
+      ]
+    },
+    {
+      "source": [
+        "-119/20",
+        "9/2"
+      ],
+      "chain": "u",
+      "index": 5,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-239/40",
+        "339/80"
+      ],
+      "certificate_residual": [
+        "-1/24",
+        "1/24"
+      ]
+    },
+    {
+      "source": [
+        "-119/20",
+        "9/2"
+      ],
+      "chain": "u",
+      "index": 5,
+      "label": "Q",
+      "destination": [
+        "-139/20",
+        "5"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-119/20",
+        "9/2"
+      ],
+      "chain": "u",
+      "index": 5,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-169/40",
+        "299/80"
+      ],
+      "certificate_residual": [
+        "-587/160",
+        "107/32"
+      ]
+    },
+    {
+      "source": [
+        "-139/20",
+        "5"
+      ],
+      "chain": "u",
+      "index": 6,
+      "label": "P",
+      "destination": [
+        "-159/20",
+        "6"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-139/20",
+        "5"
+      ],
+      "chain": "u",
+      "index": 6,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "49/40",
+        "-61/80"
+      ],
+      "certificate_residual": [
+        "49/16",
+        "-33/16"
+      ]
+    },
+    {
+      "source": [
+        "-139/20",
+        "5"
+      ],
+      "chain": "u",
+      "index": 6,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-199/40",
+        "339/80"
+      ],
+      "certificate_residual": [
+        "-1711/480",
+        "311/96"
+      ]
+    },
+    {
+      "source": [
+        "-159/20",
+        "6"
+      ],
+      "chain": "u",
+      "index": 7,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-309/40",
+        "439/80"
+      ],
+      "certificate_residual": [
+        "-1/12",
+        "1/12"
+      ]
+    },
+    {
+      "source": [
+        "-159/20",
+        "6"
+      ],
+      "chain": "u",
+      "index": 7,
+      "label": "Q",
+      "destination": [
+        "-179/20",
+        "13/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-159/20",
+        "6"
+      ],
+      "chain": "u",
+      "index": 7,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-239/40",
+        "399/80"
+      ],
+      "certificate_residual": [
+        "-1781/480",
+        "325/96"
+      ]
+    },
+    {
+      "source": [
+        "-179/20",
+        "13/2"
+      ],
+      "chain": "u",
+      "index": 8,
+      "label": "P",
+      "destination": [
+        "-199/20",
+        "15/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-179/20",
+        "13/2"
+      ],
+      "chain": "u",
+      "index": 8,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "59/40",
+        "-81/80"
+      ],
+      "certificate_residual": [
+        "241/48",
+        "-169/48"
+      ]
+    },
+    {
+      "source": [
+        "-179/20",
+        "13/2"
+      ],
+      "chain": "u",
+      "index": 8,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-269/40",
+        "439/80"
+      ],
+      "certificate_residual": [
+        "-577/160",
+        "105/32"
+      ]
+    },
+    {
+      "source": [
+        "-199/20",
+        "15/2"
+      ],
+      "chain": "u",
+      "index": 9,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-379/40",
+        "539/80"
+      ],
+      "certificate_residual": [
+        "-1/8",
+        "1/8"
+      ]
+    },
+    {
+      "source": [
+        "-199/20",
+        "15/2"
+      ],
+      "chain": "u",
+      "index": 9,
+      "label": "Q",
+      "destination": [
+        "-219/20",
+        "8"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-199/20",
+        "15/2"
+      ],
+      "chain": "u",
+      "index": 9,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-309/40",
+        "499/80"
+      ],
+      "certificate_residual": [
+        "-1801/480",
+        "329/96"
+      ]
+    },
+    {
+      "source": [
+        "-219/20",
+        "8"
+      ],
+      "chain": "u",
+      "index": 10,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-409/40",
+        "579/80"
+      ],
+      "certificate_residual": [
+        "-1/48",
+        "1/48"
+      ]
+    },
+    {
+      "source": [
+        "-219/20",
+        "8"
+      ],
+      "chain": "u",
+      "index": 10,
+      "label": "Q",
+      "destination": [
+        "-239/20",
+        "17/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-219/20",
+        "8"
+      ],
+      "chain": "u",
+      "index": 10,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-339/40",
+        "539/80"
+      ],
+      "certificate_residual": [
+        "-1751/480",
+        "319/96"
+      ]
+    },
+    {
+      "source": [
+        "-239/20",
+        "17/2"
+      ],
+      "chain": "u",
+      "index": 11,
+      "label": "P",
+      "destination": [
+        "-259/20",
+        "19/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-239/20",
+        "17/2"
+      ],
+      "chain": "u",
+      "index": 11,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "79/40",
+        "-101/80"
+      ],
+      "certificate_residual": [
+        "97/12",
+        "-67/12"
+      ]
+    },
+    {
+      "source": [
+        "-239/20",
+        "17/2"
+      ],
+      "chain": "u",
+      "index": 11,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-369/40",
+        "579/80"
+      ],
+      "certificate_residual": [
+        "-567/160",
+        "103/32"
+      ]
+    },
+    {
+      "source": [
+        "-259/20",
+        "19/2"
+      ],
+      "chain": "u",
+      "index": 12,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-479/40",
+        "679/80"
+      ],
+      "certificate_residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": [
+        "-259/20",
+        "19/2"
+      ],
+      "chain": "u",
+      "index": 12,
+      "label": "Q",
+      "destination": [
+        "-279/20",
+        "10"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-259/20",
+        "19/2"
+      ],
+      "chain": "u",
+      "index": 12,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-409/40",
+        "639/80"
+      ],
+      "certificate_residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": [
+        "-279/20",
+        "10"
+      ],
+      "chain": "u",
+      "index": 13,
+      "label": "P",
+      "destination": [
+        "-299/20",
+        "11"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-279/20",
+        "10"
+      ],
+      "chain": "u",
+      "index": 13,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "89/40",
+        "-121/80"
+      ],
+      "certificate_residual": [
+        "241/24",
+        "-169/24"
+      ]
+    },
+    {
+      "source": [
+        "-279/20",
+        "10"
+      ],
+      "chain": "u",
+      "index": 13,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-439/40",
+        "679/80"
+      ],
+      "certificate_residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": [
+        "-299/20",
+        "11"
+      ],
+      "chain": "u",
+      "index": 14,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-549/40",
+        "779/80"
+      ],
+      "certificate_residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": [
+        "-299/20",
+        "11"
+      ],
+      "chain": "u",
+      "index": 14,
+      "label": "Q",
+      "destination": [
+        "-319/20",
+        "23/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-299/20",
+        "11"
+      ],
+      "chain": "u",
+      "index": 14,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-479/40",
+        "739/80"
+      ],
+      "certificate_residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": [
+        "-319/20",
+        "23/2"
+      ],
+      "chain": "u",
+      "index": 15,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-579/40",
+        "819/80"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-319/20",
+        "23/2"
+      ],
+      "chain": "u",
+      "index": 15,
+      "label": "Q",
+      "destination": [
+        "-339/20",
+        "12"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-319/20",
+        "23/2"
+      ],
+      "chain": "u",
+      "index": 15,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-509/40",
+        "779/80"
+      ],
+      "certificate_residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": [
+        "-339/20",
+        "12"
+      ],
+      "chain": "u",
+      "index": 16,
+      "label": "P",
+      "destination": [
+        "-19/20",
+        "1"
+      ],
+      "duration": 2,
+      "loss": [
+        "5/2",
+        "-7/4"
+      ],
+      "certificate_residual": [
+        "817/48",
+        "-577/48"
+      ]
+    },
+    {
+      "source": [
+        "-339/20",
+        "12"
+      ],
+      "chain": "u",
+      "index": 16,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "109/40",
+        "-141/80"
+      ],
+      "certificate_residual": [
+        "629/48",
+        "-437/48"
+      ]
+    },
+    {
+      "source": [
+        "-339/20",
+        "12"
+      ],
+      "chain": "u",
+      "index": 16,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-539/40",
+        "819/80"
+      ],
+      "certificate_residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": [
+        "1/2",
+        "0"
+      ],
+      "chain": "start",
+      "index": 0,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-1/2",
+        "3/8"
+      ],
+      "certificate_residual": [
+        "173/80",
+        "-4/5"
+      ]
+    },
+    {
+      "source": [
+        "1/2",
+        "0"
+      ],
+      "chain": "start",
+      "index": 0,
+      "label": "Q",
+      "destination": [
+        "-1/2",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "1/2",
+        "0"
+      ],
+      "chain": "start",
+      "index": 0,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "5/4",
+        "-1/8"
+      ],
+      "certificate_residual": [
+        "-703/480",
+        "1201/480"
+      ]
+    },
+    {
+      "source": [
+        "-1/2",
+        "1/2"
+      ],
+      "chain": "start",
+      "index": 1,
+      "label": "P",
+      "destination": [
+        "-3/2",
+        "3/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-1/2",
+        "1/2"
+      ],
+      "chain": "start",
+      "index": 1,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "1/4",
+        "-1/8"
+      ],
+      "certificate_residual": [
+        "-71/60",
+        "383/240"
+      ]
+    },
+    {
+      "source": [
+        "-1/2",
+        "1/2"
+      ],
+      "chain": "start",
+      "index": 1,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "1/2",
+        "3/8"
+      ],
+      "certificate_residual": [
+        "-653/480",
+        "1151/480"
+      ]
+    },
+    {
+      "source": [
+        "-3/2",
+        "3/2"
+      ],
+      "chain": "start",
+      "index": 2,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-9/4",
+        "13/8"
+      ],
+      "certificate_residual": [
+        "509/240",
+        "-91/120"
+      ]
+    },
+    {
+      "source": [
+        "-3/2",
+        "3/2"
+      ],
+      "chain": "start",
+      "index": 2,
+      "label": "Q",
+      "destination": [
+        "-5/2",
+        "2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-3/2",
+        "3/2"
+      ],
+      "chain": "start",
+      "index": 2,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-1/2",
+        "9/8"
+      ],
+      "certificate_residual": [
+        "-241/160",
+        "407/160"
+      ]
+    },
+    {
+      "source": [
+        "-5/2",
+        "2"
+      ],
+      "chain": "start",
+      "index": 3,
+      "label": "P",
+      "destination": [
+        "0",
+        "1/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "-3",
+        "17/8"
+      ],
+      "certificate_residual": [
+        "89/40",
+        "-69/80"
+      ]
+    },
+    {
+      "source": [
+        "-5/2",
+        "2"
+      ],
+      "chain": "start",
+      "index": 3,
+      "label": "Q",
+      "destination": [
+        "-7/2",
+        "5/2"
+      ],
+      "duration": 2,
+      "loss": [
+        "0",
+        "0"
+      ],
+      "certificate_residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": [
+        "-5/2",
+        "2"
+      ],
+      "chain": "start",
+      "index": 3,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-5/4",
+        "13/8"
+      ],
+      "certificate_residual": [
+        "-673/480",
+        "1171/480"
+      ]
+    },
+    {
+      "source": [
+        "-7/2",
+        "5/2"
+      ],
+      "chain": "start",
+      "index": 4,
+      "label": "P",
+      "destination": [
+        "-19/20",
+        "1"
+      ],
+      "duration": 2,
+      "loss": [
+        "21/40",
+        "-29/80"
+      ],
+      "certificate_residual": [
+        "1391/240",
+        "-203/60"
+      ]
+    },
+    {
+      "source": [
+        "-7/2",
+        "5/2"
+      ],
+      "chain": "start",
+      "index": 4,
+      "label": "Q",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 2,
+      "loss": [
+        "3/4",
+        "-3/8"
+      ],
+      "certificate_residual": [
+        "451/240",
+        "-7/15"
+      ]
+    },
+    {
+      "source": [
+        "-7/2",
+        "5/2"
+      ],
+      "chain": "start",
+      "index": 4,
+      "label": "r",
+      "destination": [
+        "0",
+        "0"
+      ],
+      "duration": 1,
+      "loss": [
+        "-2",
+        "17/8"
+      ],
+      "certificate_residual": [
+        "-623/480",
+        "1121/480"
+      ]
+    }
+  ],
+  "first_clip_returns": [
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "r",
+      "destination": "0",
+      "duration": 1,
+      "loss": [
+        "1",
+        "0"
+      ],
+      "reduced": [
+        "137/96",
+        "-29/96"
+      ],
+      "residual": [
+        "137/96",
+        "-29/96"
+      ]
+    },
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 2,
+      "loss": [
+        "1/4",
+        "0"
+      ],
+      "reduced": [
+        "53/48",
+        "-29/48"
+      ],
+      "residual": [
+        "53/48",
+        "-29/48"
+      ]
+    },
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 2,
+      "loss": [
+        "1/40",
+        "1/80"
+      ],
+      "reduced": [
+        "211/240",
+        "-71/120"
+      ],
+      "residual": [
+        "241/48",
+        "-169/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 0,
+      "kind": "r",
+      "destination": "0",
+      "duration": 1,
+      "loss": [
+        "3/4",
+        "1/4"
+      ],
+      "reduced": [
+        "113/96",
+        "-5/96"
+      ],
+      "residual": [
+        "-1811/480",
+        "331/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 0,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 2,
+      "loss": [
+        "-1",
+        "3/4"
+      ],
+      "reduced": [
+        "-7/48",
+        "7/48"
+      ],
+      "residual": [
+        "-7/48",
+        "7/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 1,
+      "kind": "r",
+      "destination": "0",
+      "duration": 3,
+      "loss": [
+        "0",
+        "3/4"
+      ],
+      "reduced": [
+        "41/32",
+        "-5/32"
+      ],
+      "residual": [
+        "-587/160",
+        "107/32"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 1,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 4,
+      "loss": [
+        "-7/4",
+        "5/4"
+      ],
+      "reduced": [
+        "-1/24",
+        "1/24"
+      ],
+      "residual": [
+        "-1/24",
+        "1/24"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 2,
+      "kind": "r",
+      "destination": "0",
+      "duration": 5,
+      "loss": [
+        "-3/4",
+        "5/4"
+      ],
+      "reduced": [
+        "133/96",
+        "-25/96"
+      ],
+      "residual": [
+        "-1711/480",
+        "311/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 2,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 6,
+      "loss": [
+        "1/2",
+        "-1/4"
+      ],
+      "reduced": [
+        "49/16",
+        "-33/16"
+      ],
+      "residual": [
+        "-151/80",
+        "23/16"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 3,
+      "kind": "r",
+      "destination": "0",
+      "duration": 7,
+      "loss": [
+        "-7/4",
+        "2"
+      ],
+      "reduced": [
+        "119/96",
+        "-11/96"
+      ],
+      "residual": [
+        "-1781/480",
+        "325/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 3,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 8,
+      "loss": [
+        "-7/2",
+        "5/2"
+      ],
+      "reduced": [
+        "-1/12",
+        "1/12"
+      ],
+      "residual": [
+        "-1/12",
+        "1/12"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 4,
+      "kind": "r",
+      "destination": "0",
+      "duration": 9,
+      "loss": [
+        "-5/2",
+        "5/2"
+      ],
+      "reduced": [
+        "43/32",
+        "-7/32"
+      ],
+      "residual": [
+        "-577/160",
+        "105/32"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 4,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 10,
+      "loss": [
+        "3/4",
+        "-1/2"
+      ],
+      "reduced": [
+        "241/48",
+        "-169/48"
+      ],
+      "residual": [
+        "17/240",
+        "-1/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 5,
+      "kind": "r",
+      "destination": "0",
+      "duration": 11,
+      "loss": [
+        "-7/2",
+        "13/4"
+      ],
+      "reduced": [
+        "115/96",
+        "-7/96"
+      ],
+      "residual": [
+        "-1801/480",
+        "329/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 5,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 12,
+      "loss": [
+        "-21/4",
+        "15/4"
+      ],
+      "reduced": [
+        "-1/8",
+        "1/8"
+      ],
+      "residual": [
+        "-1/8",
+        "1/8"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 6,
+      "kind": "r",
+      "destination": "0",
+      "duration": 13,
+      "loss": [
+        "-17/4",
+        "15/4"
+      ],
+      "reduced": [
+        "125/96",
+        "-17/96"
+      ],
+      "residual": [
+        "-1751/480",
+        "319/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 6,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 14,
+      "loss": [
+        "-6",
+        "17/4"
+      ],
+      "reduced": [
+        "-1/48",
+        "1/48"
+      ],
+      "residual": [
+        "-1/48",
+        "1/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 7,
+      "kind": "r",
+      "destination": "0",
+      "duration": 15,
+      "loss": [
+        "-5",
+        "17/4"
+      ],
+      "reduced": [
+        "45/32",
+        "-9/32"
+      ],
+      "residual": [
+        "-567/160",
+        "103/32"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 7,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 16,
+      "loss": [
+        "5/4",
+        "-3/4"
+      ],
+      "reduced": [
+        "97/12",
+        "-67/12"
+      ],
+      "residual": [
+        "47/15",
+        "-25/12"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 8,
+      "kind": "r",
+      "destination": "0",
+      "duration": 17,
+      "loss": [
+        "-6",
+        "5"
+      ],
+      "reduced": [
+        "121/96",
+        "-13/96"
+      ],
+      "residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 8,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 18,
+      "loss": [
+        "-31/4",
+        "11/2"
+      ],
+      "reduced": [
+        "-1/16",
+        "1/16"
+      ],
+      "residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 9,
+      "kind": "r",
+      "destination": "0",
+      "duration": 19,
+      "loss": [
+        "-27/4",
+        "11/2"
+      ],
+      "reduced": [
+        "131/96",
+        "-23/96"
+      ],
+      "residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 9,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 20,
+      "loss": [
+        "3/2",
+        "-1"
+      ],
+      "reduced": [
+        "241/24",
+        "-169/24"
+      ],
+      "residual": [
+        "611/120",
+        "-85/24"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 10,
+      "kind": "r",
+      "destination": "0",
+      "duration": 21,
+      "loss": [
+        "-31/4",
+        "25/4"
+      ],
+      "reduced": [
+        "39/32",
+        "-3/32"
+      ],
+      "residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 10,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 22,
+      "loss": [
+        "-19/2",
+        "27/4"
+      ],
+      "reduced": [
+        "-5/48",
+        "5/48"
+      ],
+      "residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 11,
+      "kind": "r",
+      "destination": "0",
+      "duration": 23,
+      "loss": [
+        "-17/2",
+        "27/4"
+      ],
+      "reduced": [
+        "127/96",
+        "-19/96"
+      ],
+      "residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 11,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 24,
+      "loss": [
+        "-41/4",
+        "29/4"
+      ],
+      "reduced": [
+        "0",
+        "0"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 12,
+      "kind": "r",
+      "destination": "0",
+      "duration": 25,
+      "loss": [
+        "-37/4",
+        "29/4"
+      ],
+      "reduced": [
+        "137/96",
+        "-29/96"
+      ],
+      "residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 12,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 26,
+      "loss": [
+        "2",
+        "-5/4"
+      ],
+      "reduced": [
+        "629/48",
+        "-437/48"
+      ],
+      "residual": [
+        "1957/240",
+        "-269/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 12,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 26,
+      "loss": [
+        "71/40",
+        "-99/80"
+      ],
+      "reduced": [
+        "3091/240",
+        "-1091/120"
+      ],
+      "residual": [
+        "2897/240",
+        "-409/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 0,
+      "kind": "r",
+      "destination": "0",
+      "duration": 1,
+      "loss": [
+        "1/40",
+        "59/80"
+      ],
+      "reduced": [
+        "217/480",
+        "209/480"
+      ],
+      "residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 0,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 2,
+      "loss": [
+        "-69/40",
+        "99/80"
+      ],
+      "reduced": [
+        "-209/240",
+        "19/30"
+      ],
+      "residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 1,
+      "kind": "r",
+      "destination": "0",
+      "duration": 3,
+      "loss": [
+        "-29/40",
+        "99/80"
+      ],
+      "reduced": [
+        "89/160",
+        "53/160"
+      ],
+      "residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 1,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 4,
+      "loss": [
+        "19/40",
+        "-21/80"
+      ],
+      "reduced": [
+        "131/60",
+        "-353/240"
+      ],
+      "residual": [
+        "-47/24",
+        "35/24"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 2,
+      "kind": "r",
+      "destination": "0",
+      "duration": 5,
+      "loss": [
+        "-69/40",
+        "159/80"
+      ],
+      "reduced": [
+        "197/480",
+        "229/480"
+      ],
+      "residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 2,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 6,
+      "loss": [
+        "-139/40",
+        "199/80"
+      ],
+      "reduced": [
+        "-73/80",
+        "27/40"
+      ],
+      "residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 3,
+      "kind": "r",
+      "destination": "0",
+      "duration": 7,
+      "loss": [
+        "-99/40",
+        "199/80"
+      ],
+      "reduced": [
+        "247/480",
+        "179/480"
+      ],
+      "residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 3,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 8,
+      "loss": [
+        "29/40",
+        "-41/80"
+      ],
+      "reduced": [
+        "497/120",
+        "-703/240"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 4,
+      "kind": "r",
+      "destination": "0",
+      "duration": 9,
+      "loss": [
+        "-139/40",
+        "259/80"
+      ],
+      "reduced": [
+        "59/160",
+        "83/160"
+      ],
+      "residual": [
+        "-1811/480",
+        "331/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 4,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 10,
+      "loss": [
+        "-209/40",
+        "299/80"
+      ],
+      "reduced": [
+        "-229/240",
+        "43/60"
+      ],
+      "residual": [
+        "-7/48",
+        "7/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 5,
+      "kind": "r",
+      "destination": "0",
+      "duration": 11,
+      "loss": [
+        "-169/40",
+        "299/80"
+      ],
+      "reduced": [
+        "227/480",
+        "199/480"
+      ],
+      "residual": [
+        "-587/160",
+        "107/32"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 5,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 12,
+      "loss": [
+        "-239/40",
+        "339/80"
+      ],
+      "reduced": [
+        "-17/20",
+        "49/80"
+      ],
+      "residual": [
+        "-1/24",
+        "1/24"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 6,
+      "kind": "r",
+      "destination": "0",
+      "duration": 13,
+      "loss": [
+        "-199/40",
+        "339/80"
+      ],
+      "reduced": [
+        "277/480",
+        "149/480"
+      ],
+      "residual": [
+        "-1711/480",
+        "311/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 6,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 14,
+      "loss": [
+        "49/40",
+        "-61/80"
+      ],
+      "reduced": [
+        "1729/240",
+        "-599/120"
+      ],
+      "residual": [
+        "49/16",
+        "-33/16"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 7,
+      "kind": "r",
+      "destination": "0",
+      "duration": 15,
+      "loss": [
+        "-239/40",
+        "399/80"
+      ],
+      "reduced": [
+        "69/160",
+        "73/160"
+      ],
+      "residual": [
+        "-1781/480",
+        "325/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 7,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 16,
+      "loss": [
+        "-309/40",
+        "439/80"
+      ],
+      "reduced": [
+        "-107/120",
+        "157/240"
+      ],
+      "residual": [
+        "-1/12",
+        "1/12"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 8,
+      "kind": "r",
+      "destination": "0",
+      "duration": 17,
+      "loss": [
+        "-269/40",
+        "439/80"
+      ],
+      "reduced": [
+        "257/480",
+        "169/480"
+      ],
+      "residual": [
+        "-577/160",
+        "105/32"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 8,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 18,
+      "loss": [
+        "59/40",
+        "-81/80"
+      ],
+      "reduced": [
+        "733/80",
+        "-129/20"
+      ],
+      "residual": [
+        "241/48",
+        "-169/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 9,
+      "kind": "r",
+      "destination": "0",
+      "duration": 19,
+      "loss": [
+        "-309/40",
+        "499/80"
+      ],
+      "reduced": [
+        "187/480",
+        "239/480"
+      ],
+      "residual": [
+        "-1801/480",
+        "329/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 9,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 20,
+      "loss": [
+        "-379/40",
+        "539/80"
+      ],
+      "reduced": [
+        "-14/15",
+        "167/240"
+      ],
+      "residual": [
+        "-1/8",
+        "1/8"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 10,
+      "kind": "r",
+      "destination": "0",
+      "duration": 21,
+      "loss": [
+        "-339/40",
+        "539/80"
+      ],
+      "reduced": [
+        "79/160",
+        "63/160"
+      ],
+      "residual": [
+        "-1751/480",
+        "319/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 10,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 22,
+      "loss": [
+        "-409/40",
+        "579/80"
+      ],
+      "reduced": [
+        "-199/240",
+        "71/120"
+      ],
+      "residual": [
+        "-1/48",
+        "1/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 11,
+      "kind": "r",
+      "destination": "0",
+      "duration": 23,
+      "loss": [
+        "-369/40",
+        "579/80"
+      ],
+      "reduced": [
+        "287/480",
+        "139/480"
+      ],
+      "residual": [
+        "-567/160",
+        "103/32"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 11,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 24,
+      "loss": [
+        "79/40",
+        "-101/80"
+      ],
+      "reduced": [
+        "489/40",
+        "-681/80"
+      ],
+      "residual": [
+        "97/12",
+        "-67/12"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 12,
+      "kind": "r",
+      "destination": "0",
+      "duration": 25,
+      "loss": [
+        "-409/40",
+        "639/80"
+      ],
+      "reduced": [
+        "217/480",
+        "209/480"
+      ],
+      "residual": [
+        "-1771/480",
+        "323/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 12,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 26,
+      "loss": [
+        "-479/40",
+        "679/80"
+      ],
+      "reduced": [
+        "-209/240",
+        "19/30"
+      ],
+      "residual": [
+        "-1/16",
+        "1/16"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 13,
+      "kind": "r",
+      "destination": "0",
+      "duration": 27,
+      "loss": [
+        "-439/40",
+        "679/80"
+      ],
+      "reduced": [
+        "89/160",
+        "53/160"
+      ],
+      "residual": [
+        "-1721/480",
+        "313/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 13,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 28,
+      "loss": [
+        "89/40",
+        "-121/80"
+      ],
+      "reduced": [
+        "851/60",
+        "-2393/240"
+      ],
+      "residual": [
+        "241/24",
+        "-169/24"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 14,
+      "kind": "r",
+      "destination": "0",
+      "duration": 29,
+      "loss": [
+        "-479/40",
+        "739/80"
+      ],
+      "reduced": [
+        "197/480",
+        "229/480"
+      ],
+      "residual": [
+        "-597/160",
+        "109/32"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 14,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 30,
+      "loss": [
+        "-549/40",
+        "779/80"
+      ],
+      "reduced": [
+        "-73/80",
+        "27/40"
+      ],
+      "residual": [
+        "-5/48",
+        "5/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 15,
+      "kind": "r",
+      "destination": "0",
+      "duration": 31,
+      "loss": [
+        "-509/40",
+        "779/80"
+      ],
+      "reduced": [
+        "247/480",
+        "179/480"
+      ],
+      "residual": [
+        "-1741/480",
+        "317/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 15,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 32,
+      "loss": [
+        "-579/40",
+        "819/80"
+      ],
+      "reduced": [
+        "-97/120",
+        "137/240"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 16,
+      "kind": "r",
+      "destination": "0",
+      "duration": 33,
+      "loss": [
+        "-539/40",
+        "819/80"
+      ],
+      "reduced": [
+        "99/160",
+        "43/160"
+      ],
+      "residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 16,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 34,
+      "loss": [
+        "109/40",
+        "-141/80"
+      ],
+      "reduced": [
+        "4139/240",
+        "-361/30"
+      ],
+      "residual": [
+        "629/48",
+        "-437/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 16,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 34,
+      "loss": [
+        "5/2",
+        "-7/4"
+      ],
+      "reduced": [
+        "817/48",
+        "-577/48"
+      ],
+      "residual": [
+        "817/48",
+        "-577/48"
+      ]
+    }
+  ],
+  "first_clip_group_minima": [
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "r",
+      "destination": "0",
+      "duration": 1,
+      "loss": [
+        "1",
+        "0"
+      ],
+      "reduced": [
+        "137/96",
+        "-29/96"
+      ],
+      "residual": [
+        "137/96",
+        "-29/96"
+      ]
+    },
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 2,
+      "loss": [
+        "1/4",
+        "0"
+      ],
+      "reduced": [
+        "53/48",
+        "-29/48"
+      ],
+      "residual": [
+        "53/48",
+        "-29/48"
+      ]
+    },
+    {
+      "source": "0",
+      "index": 0,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 2,
+      "loss": [
+        "1/40",
+        "1/80"
+      ],
+      "reduced": [
+        "211/240",
+        "-71/120"
+      ],
+      "residual": [
+        "241/48",
+        "-169/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 12,
+      "kind": "r",
+      "destination": "0",
+      "duration": 25,
+      "loss": [
+        "-37/4",
+        "29/4"
+      ],
+      "reduced": [
+        "137/96",
+        "-29/96"
+      ],
+      "residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 11,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 24,
+      "loss": [
+        "-41/4",
+        "29/4"
+      ],
+      "reduced": [
+        "0",
+        "0"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 4,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 10,
+      "loss": [
+        "3/4",
+        "-1/2"
+      ],
+      "reduced": [
+        "241/48",
+        "-169/48"
+      ],
+      "residual": [
+        "17/240",
+        "-1/48"
+      ]
+    },
+    {
+      "source": "L",
+      "index": 12,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 26,
+      "loss": [
+        "71/40",
+        "-99/80"
+      ],
+      "reduced": [
+        "3091/240",
+        "-1091/120"
+      ],
+      "residual": [
+        "2897/240",
+        "-409/48"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 16,
+      "kind": "r",
+      "destination": "0",
+      "duration": 33,
+      "loss": [
+        "-539/40",
+        "819/80"
+      ],
+      "reduced": [
+        "99/160",
+        "43/160"
+      ],
+      "residual": [
+        "-1691/480",
+        "307/96"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 15,
+      "kind": "Pupper",
+      "destination": "L",
+      "duration": 32,
+      "loss": [
+        "-579/40",
+        "819/80"
+      ],
+      "reduced": [
+        "-97/120",
+        "137/240"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 3,
+      "kind": "Qlow",
+      "destination": "0",
+      "duration": 8,
+      "loss": [
+        "29/40",
+        "-41/80"
+      ],
+      "reduced": [
+        "497/120",
+        "-703/240"
+      ],
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "source": "u",
+      "index": 16,
+      "kind": "Plow",
+      "destination": "u",
+      "duration": 34,
+      "loss": [
+        "5/2",
+        "-7/4"
+      ],
+      "reduced": [
+        "817/48",
+        "-577/48"
+      ],
+      "residual": [
+        "817/48",
+        "-577/48"
+      ]
+    }
+  ],
+  "lower_certificate": {
+    "macro_word": "QQPQPQQPQPQP",
+    "duration": 24,
+    "P_count": 5,
+    "Q_count": 7,
+    "total_centered_loss": [
+      "-41/4",
+      "29/4"
+    ],
+    "strict_clip_macro_index": 11,
+    "strict_physical_clips": [
+      {
+        "index": 23,
+        "label": "p2"
+      }
+    ],
+    "phase": [
+      "0",
+      "1/2"
+    ],
+    "gain": [
+      "29/4",
+      "-17/4"
+    ],
+    "physical_prelude": [
+      "p1",
+      "p2"
+    ]
+  },
+  "independent_physical_graph": {
+    "states": [
+      {
+        "vertex": "A",
+        "phase": [
+          "1/2",
+          "0"
+        ],
+        "potential": [
+          "41/96",
+          "-29/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "1/2",
+          "0"
+        ],
+        "potential": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "1/2",
+          "0"
+        ],
+        "potential": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-1/2",
+          "1"
+        ],
+        "potential": [
+          "41/48",
+          "-29/48"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-1/2",
+          "1/2"
+        ],
+        "potential": [
+          "41/48",
+          "-29/48"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "0",
+          "0"
+        ],
+        "potential": [
+          "497/120",
+          "-703/240"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-1",
+          "1"
+        ],
+        "potential": [
+          "11/240",
+          "-1/30"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "0",
+          "1/2"
+        ],
+        "potential": [
+          "-97/120",
+          "137/240"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-1/2",
+          "1/2"
+        ],
+        "potential": [
+          "41/32",
+          "-29/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-1",
+          "1"
+        ],
+        "potential": [
+          "731/160",
+          "-517/160"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "0",
+          "0"
+        ],
+        "potential": [
+          "1783/480",
+          "-1261/480"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-2",
+          "2"
+        ],
+        "potential": [
+          "227/480",
+          "-161/480"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-2",
+          "3/2"
+        ],
+        "potential": [
+          "227/480",
+          "-161/480"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "1",
+          "0"
+        ],
+        "potential": [
+          "-1003/480",
+          "709/480"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-1",
+          "1"
+        ],
+        "potential": [
+          "-61/160",
+          "43/160"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-3/2",
+          "3/2"
+        ],
+        "potential": [
+          "41/24",
+          "-29/24"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-19/20",
+          "1"
+        ],
+        "potential": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-2",
+          "3/2"
+        ],
+        "potential": [
+          "9/10",
+          "-51/80"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-3/2",
+          "3/2"
+        ],
+        "potential": [
+          "205/96",
+          "-145/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-39/20",
+          "2"
+        ],
+        "potential": [
+          "41/96",
+          "-29/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-39/20",
+          "3/2"
+        ],
+        "potential": [
+          "41/96",
+          "-29/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-3",
+          "5/2"
+        ],
+        "potential": [
+          "637/480",
+          "-451/480"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-5/2",
+          "2"
+        ],
+        "potential": [
+          "41/16",
+          "-29/16"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-39/20",
+          "3/2"
+        ],
+        "potential": [
+          "41/48",
+          "-29/48"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-3",
+          "5/2"
+        ],
+        "potential": [
+          "421/240",
+          "-149/120"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-5/2",
+          "2"
+        ],
+        "potential": [
+          "287/96",
+          "-203/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-59/20",
+          "5/2"
+        ],
+        "potential": [
+          "41/32",
+          "-29/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-4",
+          "7/2"
+        ],
+        "potential": [
+          "349/160",
+          "-247/160"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-4",
+          "3"
+        ],
+        "potential": [
+          "349/160",
+          "-247/160"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-7/2",
+          "3"
+        ],
+        "potential": [
+          "41/12",
+          "-29/12"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-7/2",
+          "5/2"
+        ],
+        "potential": [
+          "41/12",
+          "-29/12"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-59/20",
+          "5/2"
+        ],
+        "potential": [
+          "41/24",
+          "-29/24"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-4",
+          "3"
+        ],
+        "potential": [
+          "313/120",
+          "-443/240"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-7/2",
+          "5/2"
+        ],
+        "potential": [
+          "123/32",
+          "-87/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-79/20",
+          "7/2"
+        ],
+        "potential": [
+          "205/96",
+          "-145/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-79/20",
+          "3"
+        ],
+        "potential": [
+          "205/96",
+          "-145/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-5",
+          "4"
+        ],
+        "potential": [
+          "1457/480",
+          "-1031/480"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-9/2",
+          "7/2"
+        ],
+        "potential": [
+          "205/48",
+          "-145/48"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-79/20",
+          "3"
+        ],
+        "potential": [
+          "41/16",
+          "-29/16"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-5",
+          "4"
+        ],
+        "potential": [
+          "277/80",
+          "-49/20"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-99/20",
+          "4"
+        ],
+        "potential": [
+          "287/96",
+          "-203/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-6",
+          "9/2"
+        ],
+        "potential": [
+          "1867/480",
+          "-1321/480"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-99/20",
+          "4"
+        ],
+        "potential": [
+          "41/12",
+          "-29/12"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-6",
+          "9/2"
+        ],
+        "potential": [
+          "259/60",
+          "-733/240"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-119/20",
+          "9/2"
+        ],
+        "potential": [
+          "123/32",
+          "-87/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-7",
+          "11/2"
+        ],
+        "potential": [
+          "759/160",
+          "-537/160"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-7",
+          "5"
+        ],
+        "potential": [
+          "759/160",
+          "-537/160"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-119/20",
+          "9/2"
+        ],
+        "potential": [
+          "205/48",
+          "-145/48"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-7",
+          "5"
+        ],
+        "potential": [
+          "1241/240",
+          "-439/120"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-139/20",
+          "11/2"
+        ],
+        "potential": [
+          "451/96",
+          "-319/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-139/20",
+          "5"
+        ],
+        "potential": [
+          "451/96",
+          "-319/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-8",
+          "6"
+        ],
+        "potential": [
+          "2687/480",
+          "-1901/480"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-139/20",
+          "5"
+        ],
+        "potential": [
+          "41/8",
+          "-29/8"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-8",
+          "6"
+        ],
+        "potential": [
+          "241/40",
+          "-341/80"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-159/20",
+          "6"
+        ],
+        "potential": [
+          "533/96",
+          "-377/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-9",
+          "7"
+        ],
+        "potential": [
+          "3097/480",
+          "-2191/480"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-9",
+          "13/2"
+        ],
+        "potential": [
+          "3097/480",
+          "-2191/480"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-159/20",
+          "6"
+        ],
+        "potential": [
+          "287/48",
+          "-203/48"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-9",
+          "13/2"
+        ],
+        "potential": [
+          "1651/240",
+          "-73/15"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-179/20",
+          "7"
+        ],
+        "potential": [
+          "205/32",
+          "-145/32"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-179/20",
+          "13/2"
+        ],
+        "potential": [
+          "205/32",
+          "-145/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-10",
+          "15/2"
+        ],
+        "potential": [
+          "1169/160",
+          "-827/160"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-179/20",
+          "13/2"
+        ],
+        "potential": [
+          "41/6",
+          "-29/6"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-10",
+          "15/2"
+        ],
+        "potential": [
+          "116/15",
+          "-1313/240"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-199/20",
+          "15/2"
+        ],
+        "potential": [
+          "697/96",
+          "-493/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-11",
+          "8"
+        ],
+        "potential": [
+          "3917/480",
+          "-2771/480"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-199/20",
+          "15/2"
+        ],
+        "potential": [
+          "123/16",
+          "-87/16"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-11",
+          "8"
+        ],
+        "potential": [
+          "687/80",
+          "-243/40"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-219/20",
+          "8"
+        ],
+        "potential": [
+          "779/96",
+          "-551/96"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-12",
+          "9"
+        ],
+        "potential": [
+          "4327/480",
+          "-3061/480"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-12",
+          "17/2"
+        ],
+        "potential": [
+          "4327/480",
+          "-3061/480"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-219/20",
+          "8"
+        ],
+        "potential": [
+          "205/24",
+          "-145/24"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-12",
+          "17/2"
+        ],
+        "potential": [
+          "1133/120",
+          "-1603/240"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-239/20",
+          "9"
+        ],
+        "potential": [
+          "287/32",
+          "-203/32"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-239/20",
+          "17/2"
+        ],
+        "potential": [
+          "287/32",
+          "-203/32"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-13",
+          "19/2"
+        ],
+        "potential": [
+          "1579/160",
+          "-1117/160"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-239/20",
+          "17/2"
+        ],
+        "potential": [
+          "451/48",
+          "-319/48"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-259/20",
+          "19/2"
+        ],
+        "potential": [
+          "943/96",
+          "-667/96"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-259/20",
+          "19/2"
+        ],
+        "potential": [
+          "41/4",
+          "-29/4"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-279/20",
+          "21/2"
+        ],
+        "potential": [
+          "1025/96",
+          "-725/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-279/20",
+          "10"
+        ],
+        "potential": [
+          "1025/96",
+          "-725/96"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-279/20",
+          "10"
+        ],
+        "potential": [
+          "533/48",
+          "-377/48"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-299/20",
+          "11"
+        ],
+        "potential": [
+          "369/32",
+          "-261/32"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-299/20",
+          "11"
+        ],
+        "potential": [
+          "287/24",
+          "-203/24"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-319/20",
+          "23/2"
+        ],
+        "potential": [
+          "1189/96",
+          "-841/96"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-319/20",
+          "23/2"
+        ],
+        "potential": [
+          "205/16",
+          "-145/16"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-339/20",
+          "25/2"
+        ],
+        "potential": [
+          "1271/96",
+          "-899/96"
+        ]
+      },
+      {
+        "vertex": "C",
+        "phase": [
+          "-339/20",
+          "12"
+        ],
+        "potential": [
+          "1271/96",
+          "-899/96"
+        ]
+      },
+      {
+        "vertex": "A",
+        "phase": [
+          "-339/20",
+          "12"
+        ],
+        "potential": [
+          "41/3",
+          "-29/3"
+        ]
+      },
+      {
+        "vertex": "B",
+        "phase": [
+          "-359/20",
+          "13"
+        ],
+        "potential": [
+          "451/32",
+          "-319/32"
+        ]
+      }
+    ],
+    "arcs": [
+      {
+        "source": 0,
+        "destination": 3,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 0,
+        "destination": 4,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 0,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "5/4",
+          "-1/8"
+        ]
+      },
+      {
+        "source": 1,
+        "destination": 0,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 2,
+        "destination": 6,
+        "label": "q2",
+        "loss": [
+          "5/4",
+          "-7/8"
+        ]
+      },
+      {
+        "source": 3,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-1/2",
+          "3/8"
+        ]
+      },
+      {
+        "source": 4,
+        "destination": 8,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 5,
+        "destination": 9,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 5,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "1/4",
+          "0"
+        ]
+      },
+      {
+        "source": 5,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "1",
+          "0"
+        ]
+      },
+      {
+        "source": 6,
+        "destination": 11,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 6,
+        "destination": 12,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 6,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "0",
+          "3/4"
+        ]
+      },
+      {
+        "source": 7,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-7/4",
+          "5/4"
+        ]
+      },
+      {
+        "source": 7,
+        "destination": 14,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 7,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "3/4",
+          "1/4"
+        ]
+      },
+      {
+        "source": 8,
+        "destination": 15,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 8,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "1/4",
+          "-1/8"
+        ]
+      },
+      {
+        "source": 8,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "1/2",
+          "3/8"
+        ]
+      },
+      {
+        "source": 9,
+        "destination": 16,
+        "label": "p2",
+        "loss": [
+          "1/40",
+          "1/80"
+        ]
+      },
+      {
+        "source": 10,
+        "destination": 5,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 11,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-7/4",
+          "5/4"
+        ]
+      },
+      {
+        "source": 12,
+        "destination": 17,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 13,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "3/4",
+          "-1/2"
+        ]
+      },
+      {
+        "source": 14,
+        "destination": 6,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 15,
+        "destination": 18,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 16,
+        "destination": 19,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 16,
+        "destination": 20,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 16,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "1/40",
+          "59/80"
+        ]
+      },
+      {
+        "source": 17,
+        "destination": 21,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 17,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "1/2",
+          "-1/4"
+        ]
+      },
+      {
+        "source": 17,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-3/4",
+          "5/4"
+        ]
+      },
+      {
+        "source": 18,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-3",
+          "17/8"
+        ]
+      },
+      {
+        "source": 18,
+        "destination": 22,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 18,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-1/2",
+          "9/8"
+        ]
+      },
+      {
+        "source": 19,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-69/40",
+          "99/80"
+        ]
+      },
+      {
+        "source": 20,
+        "destination": 23,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 21,
+        "destination": 24,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 22,
+        "destination": 25,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 23,
+        "destination": 26,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 23,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "19/40",
+          "-21/80"
+        ]
+      },
+      {
+        "source": 23,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-29/40",
+          "99/80"
+        ]
+      },
+      {
+        "source": 24,
+        "destination": 27,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 24,
+        "destination": 28,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 24,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-7/4",
+          "2"
+        ]
+      },
+      {
+        "source": 25,
+        "destination": 29,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 25,
+        "destination": 30,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 25,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-5/4",
+          "13/8"
+        ]
+      },
+      {
+        "source": 26,
+        "destination": 31,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 27,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-7/2",
+          "5/2"
+        ]
+      },
+      {
+        "source": 28,
+        "destination": 32,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 29,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-3",
+          "17/8"
+        ]
+      },
+      {
+        "source": 30,
+        "destination": 33,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 31,
+        "destination": 34,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 31,
+        "destination": 35,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 31,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-69/40",
+          "159/80"
+        ]
+      },
+      {
+        "source": 32,
+        "destination": 36,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 32,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "3/4",
+          "-1/2"
+        ]
+      },
+      {
+        "source": 32,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-5/2",
+          "5/2"
+        ]
+      },
+      {
+        "source": 33,
+        "destination": 37,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 33,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "3/4",
+          "-3/8"
+        ]
+      },
+      {
+        "source": 33,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-2",
+          "17/8"
+        ]
+      },
+      {
+        "source": 34,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-139/40",
+          "199/80"
+        ]
+      },
+      {
+        "source": 35,
+        "destination": 38,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 36,
+        "destination": 39,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 37,
+        "destination": 16,
+        "label": "p2",
+        "loss": [
+          "21/40",
+          "-29/80"
+        ]
+      },
+      {
+        "source": 38,
+        "destination": 40,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 38,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "29/40",
+          "-41/80"
+        ]
+      },
+      {
+        "source": 38,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-99/40",
+          "199/80"
+        ]
+      },
+      {
+        "source": 39,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-6",
+          "17/4"
+        ]
+      },
+      {
+        "source": 39,
+        "destination": 41,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 39,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-7/2",
+          "13/4"
+        ]
+      },
+      {
+        "source": 40,
+        "destination": 42,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 41,
+        "destination": 43,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 42,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-239/40",
+          "339/80"
+        ]
+      },
+      {
+        "source": 42,
+        "destination": 44,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 42,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-139/40",
+          "259/80"
+        ]
+      },
+      {
+        "source": 43,
+        "destination": 45,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 43,
+        "destination": 46,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 43,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-17/4",
+          "15/4"
+        ]
+      },
+      {
+        "source": 44,
+        "destination": 47,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 45,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-6",
+          "17/4"
+        ]
+      },
+      {
+        "source": 46,
+        "destination": 48,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 47,
+        "destination": 49,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 47,
+        "destination": 50,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 47,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-169/40",
+          "299/80"
+        ]
+      },
+      {
+        "source": 48,
+        "destination": 51,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 48,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "5/4",
+          "-3/4"
+        ]
+      },
+      {
+        "source": 48,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-5",
+          "17/4"
+        ]
+      },
+      {
+        "source": 49,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-239/40",
+          "339/80"
+        ]
+      },
+      {
+        "source": 50,
+        "destination": 52,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 51,
+        "destination": 53,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 52,
+        "destination": 54,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 52,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "49/40",
+          "-61/80"
+        ]
+      },
+      {
+        "source": 52,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-199/40",
+          "339/80"
+        ]
+      },
+      {
+        "source": 53,
+        "destination": 55,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 53,
+        "destination": 56,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 53,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-6",
+          "5"
+        ]
+      },
+      {
+        "source": 54,
+        "destination": 57,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 55,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-31/4",
+          "11/2"
+        ]
+      },
+      {
+        "source": 56,
+        "destination": 58,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 57,
+        "destination": 59,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 57,
+        "destination": 60,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 57,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-239/40",
+          "399/80"
+        ]
+      },
+      {
+        "source": 58,
+        "destination": 61,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 58,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "3/2",
+          "-1"
+        ]
+      },
+      {
+        "source": 58,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-27/4",
+          "11/2"
+        ]
+      },
+      {
+        "source": 59,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-309/40",
+          "439/80"
+        ]
+      },
+      {
+        "source": 60,
+        "destination": 62,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 61,
+        "destination": 63,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 62,
+        "destination": 64,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 62,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "59/40",
+          "-81/80"
+        ]
+      },
+      {
+        "source": 62,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-269/40",
+          "439/80"
+        ]
+      },
+      {
+        "source": 63,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-41/4",
+          "29/4"
+        ]
+      },
+      {
+        "source": 63,
+        "destination": 65,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 63,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-31/4",
+          "25/4"
+        ]
+      },
+      {
+        "source": 64,
+        "destination": 66,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 65,
+        "destination": 67,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 66,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-409/40",
+          "579/80"
+        ]
+      },
+      {
+        "source": 66,
+        "destination": 68,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 66,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-309/40",
+          "499/80"
+        ]
+      },
+      {
+        "source": 67,
+        "destination": 69,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 67,
+        "destination": 70,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 67,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-17/2",
+          "27/4"
+        ]
+      },
+      {
+        "source": 68,
+        "destination": 71,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 69,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-41/4",
+          "29/4"
+        ]
+      },
+      {
+        "source": 70,
+        "destination": 72,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 71,
+        "destination": 73,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 71,
+        "destination": 74,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 71,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-339/40",
+          "539/80"
+        ]
+      },
+      {
+        "source": 72,
+        "destination": 75,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 72,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "2",
+          "-5/4"
+        ]
+      },
+      {
+        "source": 72,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-37/4",
+          "29/4"
+        ]
+      },
+      {
+        "source": 73,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-409/40",
+          "579/80"
+        ]
+      },
+      {
+        "source": 74,
+        "destination": 76,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 75,
+        "destination": 16,
+        "label": "p2",
+        "loss": [
+          "71/40",
+          "-99/80"
+        ]
+      },
+      {
+        "source": 76,
+        "destination": 77,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 76,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "79/40",
+          "-101/80"
+        ]
+      },
+      {
+        "source": 76,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-369/40",
+          "579/80"
+        ]
+      },
+      {
+        "source": 77,
+        "destination": 78,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 78,
+        "destination": 79,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 78,
+        "destination": 80,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 78,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-409/40",
+          "639/80"
+        ]
+      },
+      {
+        "source": 79,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-479/40",
+          "679/80"
+        ]
+      },
+      {
+        "source": 80,
+        "destination": 81,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 81,
+        "destination": 82,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 81,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "89/40",
+          "-121/80"
+        ]
+      },
+      {
+        "source": 81,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-439/40",
+          "679/80"
+        ]
+      },
+      {
+        "source": 82,
+        "destination": 83,
+        "label": "p2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 83,
+        "destination": 13,
+        "label": "p1",
+        "loss": [
+          "-579/40",
+          "819/80"
+        ]
+      },
+      {
+        "source": 83,
+        "destination": 84,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 83,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-479/40",
+          "739/80"
+        ]
+      },
+      {
+        "source": 84,
+        "destination": 85,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 85,
+        "destination": 86,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 85,
+        "destination": 87,
+        "label": "q1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 85,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-509/40",
+          "779/80"
+        ]
+      },
+      {
+        "source": 86,
+        "destination": 7,
+        "label": "p2",
+        "loss": [
+          "-579/40",
+          "819/80"
+        ]
+      },
+      {
+        "source": 87,
+        "destination": 88,
+        "label": "q2",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 88,
+        "destination": 89,
+        "label": "p1",
+        "loss": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "source": 88,
+        "destination": 10,
+        "label": "q1",
+        "loss": [
+          "109/40",
+          "-141/80"
+        ]
+      },
+      {
+        "source": 88,
+        "destination": 5,
+        "label": "r",
+        "loss": [
+          "-539/40",
+          "819/80"
+        ]
+      },
+      {
+        "source": 89,
+        "destination": 16,
+        "label": "p2",
+        "loss": [
+          "5/2",
+          "-7/4"
+        ]
+      }
+    ],
+    "tight_arc_count": 89
+  },
+  "checks": {
+    "closed_A_phases": 36,
+    "macro_inequalities": 108,
+    "tight_macro_inequalities": 35,
+    "first_clip_arrows": 65,
+    "physical_states": 90,
+    "physical_arcs": 162,
+    "all_Alice_words_tested_with_all_Bob_endpoints": 336,
+    "brute_force_max_horizon": 6
+  }
+}

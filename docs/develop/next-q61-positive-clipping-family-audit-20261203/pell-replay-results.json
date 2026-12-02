@@ -1,0 +1,506 @@
+[
+  {
+    "n": 2,
+    "s": 2,
+    "q": 12,
+    "p": 7,
+    "m": 29,
+    "k": 17,
+    "delta": [
+      "-12",
+      "17/2"
+    ],
+    "lower": [
+      "17/232",
+      "-3/58"
+    ],
+    "upper": [
+      "-41/96",
+      "29/96"
+    ],
+    "replay": {
+      "e": [
+        "-24",
+        "17"
+      ],
+      "rho": [
+        "-41/96",
+        "29/96"
+      ],
+      "normalized": 0.07328681152013268,
+      "chain_lengths": [
+        1,
+        13,
+        17
+      ],
+      "arc_count": 65,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-64/3",
+          "181/12"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 24,
+          "cost": [
+            "-41/4",
+            "29/4"
+          ],
+          "word": "QQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 2,
+    "s": 3,
+    "q": 12,
+    "p": 7,
+    "m": 29,
+    "k": 17,
+    "delta": [
+      "-12",
+      "17/2"
+    ],
+    "lower": [
+      "17/232",
+      "-3/58"
+    ],
+    "upper": [
+      "-41/96",
+      "29/96"
+    ],
+    "replay": {
+      "e": [
+        "-36",
+        "51/2"
+      ],
+      "rho": [
+        "-41/96",
+        "29/96"
+      ],
+      "normalized": 0.03257191623117008,
+      "chain_lengths": [
+        1,
+        13,
+        5
+      ],
+      "arc_count": 41,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 24,
+          "cost": [
+            "-41/4",
+            "29/4"
+          ],
+          "word": "QQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "s": 2,
+    "q": 70,
+    "p": 41,
+    "m": 169,
+    "k": 99,
+    "delta": [
+      "-70",
+      "99/2"
+    ],
+    "lower": [
+      "99/1352",
+      "-35/676"
+    ],
+    "upper": [
+      "-239/560",
+      "169/560"
+    ],
+    "replay": {
+      "e": [
+        "-140",
+        "99"
+      ],
+      "rho": [
+        "-239/560",
+        "169/560"
+      ],
+      "normalized": 0.07322517259716049,
+      "chain_lengths": [
+        1,
+        71,
+        99
+      ],
+      "arc_count": 345,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-2407/20",
+          "851/10"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 140,
+          "cost": [
+            "-239/4",
+            "169/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "s": 3,
+    "q": 70,
+    "p": 41,
+    "m": 169,
+    "k": 99,
+    "delta": [
+      "-70",
+      "99/2"
+    ],
+    "lower": [
+      "99/1352",
+      "-35/676"
+    ],
+    "upper": [
+      "-239/560",
+      "169/560"
+    ],
+    "replay": {
+      "e": [
+        "-210",
+        "297/2"
+      ],
+      "rho": [
+        "-239/560",
+        "169/560"
+      ],
+      "normalized": 0.03254452115429356,
+      "chain_lengths": [
+        1,
+        71,
+        29
+      ],
+      "arc_count": 205,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 140,
+          "cost": [
+            "-239/4",
+            "169/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 4,
+    "s": 2,
+    "q": 408,
+    "p": 239,
+    "m": 985,
+    "k": 577,
+    "delta": [
+      "-408",
+      "577/2"
+    ],
+    "lower": [
+      "577/7880",
+      "-51/985"
+    ],
+    "upper": [
+      "-1393/3264",
+      "985/3264"
+    ],
+    "replay": {
+      "e": [
+        "-816",
+        "577"
+      ],
+      "rho": [
+        "-1393/3264",
+        "985/3264"
+      ],
+      "normalized": 0.07322335968766132,
+      "chain_lengths": [
+        1,
+        409,
+        577
+      ],
+      "arc_count": 1977,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-11855/17",
+          "33531/68"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 816,
+          "cost": [
+            "-1393/4",
+            "985/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 4,
+    "s": 3,
+    "q": 408,
+    "p": 239,
+    "m": 985,
+    "k": 577,
+    "delta": [
+      "-408",
+      "577/2"
+    ],
+    "lower": [
+      "577/7880",
+      "-51/985"
+    ],
+    "upper": [
+      "-1393/3264",
+      "985/3264"
+    ],
+    "replay": {
+      "e": [
+        "-1224",
+        "1731/2"
+      ],
+      "rho": [
+        "-1393/3264",
+        "985/3264"
+      ],
+      "normalized": 0.03254371541673836,
+      "chain_lengths": [
+        1,
+        409,
+        169
+      ],
+      "arc_count": 1161,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 816,
+          "cost": [
+            "-1393/4",
+            "985/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 5,
+    "s": 2,
+    "q": 2378,
+    "p": 1393,
+    "m": 5741,
+    "k": 3363,
+    "delta": [
+      "-2378",
+      "3363/2"
+    ],
+    "lower": [
+      "3363/45928",
+      "-1189/22964"
+    ],
+    "upper": [
+      "-8119/19024",
+      "5741/19024"
+    ],
+    "replay": {
+      "e": [
+        "-4756",
+        "3363"
+      ],
+      "rho": [
+        "-8119/19024",
+        "5741/19024"
+      ],
+      "normalized": 0.07322330632194855,
+      "chain_lengths": [
+        1,
+        2379,
+        3363
+      ],
+      "arc_count": 11489,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-471001/116",
+          "83262/29"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 4756,
+          "cost": [
+            "-8119/4",
+            "5741/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  },
+  {
+    "n": 5,
+    "s": 3,
+    "q": 2378,
+    "p": 1393,
+    "m": 5741,
+    "k": 3363,
+    "delta": [
+      "-2378",
+      "3363/2"
+    ],
+    "lower": [
+      "3363/45928",
+      "-1189/22964"
+    ],
+    "upper": [
+      "-8119/19024",
+      "5741/19024"
+    ],
+    "replay": {
+      "e": [
+        "-7134",
+        "10089/2"
+      ],
+      "rho": [
+        "-8119/19024",
+        "5741/19024"
+      ],
+      "normalized": 0.0325436916986438,
+      "chain_lengths": [
+        1,
+        2379,
+        985
+      ],
+      "arc_count": 6733,
+      "D": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "cycle": [
+        {
+          "src": 1,
+          "dst": 1,
+          "duration": 4756,
+          "cost": [
+            "-8119/4",
+            "5741/4"
+          ],
+          "word": "QQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQQPQPQPQQPQPQQPQPQPQQPQPQQPQPQP"
+        }
+      ]
+    }
+  }
+]
