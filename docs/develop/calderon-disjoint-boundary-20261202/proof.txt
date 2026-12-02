@@ -1,0 +1,419 @@
+Exponential instability for disjoint boundary data on a smooth connected boundary
+2 December 2026
+
+1. The external problem and the sector
+
+The anchor is the zero-frequency case of Daudé, Kamran and Nicoleau,
+arXiv:1701.09056v2, §5, (Q5)(1), PDF p. 22. The conjecture quantifies
+over a smooth compact connected manifold M with smooth connected
+boundary, two smooth Riemannian metrics g and g̃, any two nonempty
+disjoint relatively open boundary sets Γ_D and Γ_N, and a fixed real
+spectral parameter λ outside both Dirichlet spectra. The input is
+every Dirichlet trace supported on Γ_D, with zero trace on the rest
+of the boundary. The output is the outward g-unit normal derivative
+of the solution of (−Δ_g−λ)u=0 on Γ_N. Equality of the maps is
+conjectured to imply equivalence under the gauges in (1.6), (1.7)
+and (2.21) in their respective dimensions and regimes. At λ=0 and
+n≥3 the gauges are pullback by a diffeomorphism fixing Γ_D∪Γ_N
+pointwise and g↦c⁴g with c>0 smooth, c=1 on Γ_D∪Γ_N, and
+Δ_g(c^(n−2))=0. The paper's (2.21) for a nontrivial conformal move
+requires the closure of the measured union to be proper and also
+specifies c differing from 1 on the unobserved boundary.
+The proof below allows all finite compositions of the two moves and
+allows c≡1. Zero is outside the Dirichlet spectrum by Poincaré's
+inequality. When the boundary metrics can vary, the unit-normal
+cross map has an additional exact harmonic conformal ambiguity.
+Harmonic-rescaling-proof.txt classifies it within the harmonic class
+and gives a smooth ball counterexample to literal Q5(1) at zero
+frequency. The results below impose a common full boundary collar.
+
+Fix n≥3 and ℓ>0. Take the smooth compact manifold
+M = D² × T^(n−2). The disk has a radial coordinate 0≤r≤b=1+ℓ
+with 2π-periodic θ. Fix h(r)=r near 0, h(r)=1 near and above 1,
+and h(r)>0 for r>0. Use the smooth background
+g₀ = dr² + h(r)² dθ² + dy² with dy² the flat product metric on
+the 2π-periodic torus. The boundary Σ is the connected flat torus
+T^(n−1). The full collar [1,b]×Σ has the product metric. Fix
+χ∈C_c^∞((0,1)), 0≤χ≤1, with ∫χ dr>0. For even k≥2 and amplitude
+0<a≤a₀, put
+  c_±(r,θ) = 1 ± aχ(r) cos(kθ),
+  g_± = c_±² dr² + h(r)² dθ² + dy².                         (1)
+The constant a₀ can be chosen positive independently of k and a.
+The rates below allow arbitrarily small fixed ellipticity contrast.
+
+Write H_D for the closure in H^(1/2)(Σ) of C_c^∞(Γ_D), and H_N
+for the corresponding space for Γ_N. Use the inherited norm and
+the dual on output. Write
+  D(g,g̃) = ||Λ_g^(D,N) − Λ_g̃^(D,N)||_(H_D→H_N*),
+  <Λ_g^(D,N)f,ψ> = ∫_(Γ_N) (∂_{ν_g}u_f) conjugate(ψ) dσ.
+Here dσ is the common induced boundary measure. Thus the expression
+extends the actual normal-derivative observation by duality. A
+trace supported in Γ means an ambient H^(1/2)(Σ) trace with
+distributional support contained in Γ. Such a trace has compact
+support in Γ and can be approximated by smooth functions supported
+there using local mollification. The spaces H_D and H_N are the
+ambient completions of the respective supported trace spaces. Their
+inherited norms give the same restricted bilinear operator norm,
+with H_N* the quotient of ambient H^(-1/2) by its annihilator.
+For smooth tests this agrees with the source's restriction of the
+normal derivative using the common dσ. The full operator bound also
+restricts to these spaces by continuous inclusion and dual restriction.
+The p used below is any fixed point in Γ_D. The angular and torus
+origins are chosen at p, independently of k and a.
+
+Theorem. For every fixed pair of nonempty disjoint open patches
+Γ_D,Γ_N of Σ and p∈Γ_D, constants a₀,C>0 can be chosen so that for
+every even k≥2 and 0<a≤a₀ the metrics (1) are smooth, uniformly
+elliptic relative to g₀, have the same full boundary collar and the
+same total Riemannian volume, and satisfy
+  0 < D(g_+,g_−) ≤ C a exp(−ℓ k).                           (2)
+They are inequivalent under the zero-frequency (Q5)(1) gauges.
+Their inward unit normal geodesics from p have finite first return
+times to the boundary, and the difference of these times is
+  T_p(g_+) − T_p(g_−) = 4a ∫₀¹ χ(r) dr.                   (3)
+In particular T_p descends to gauge equivalence on this class with
+the prescribed collar. Fixing a gives a positive, k-independent
+separation despite data error tending to zero. On a class with a
+fixed C^m bound, for each integer m≥1 the choices a=a₀k^(−m) give
+a minimax lower bound of order (log(1/ε))^(−m) as ε↓0 for
+estimating T_p. For a specified admissible family G our risk is
+the infimum over Borel estimators, with independent randomization
+allowed, of the supremum over g in G and reported partial
+operators Y within operator norm ε of Λ_g^(D,N) of the estimator's
+expected absolute error at T_p(g). Both models and the common
+reported operator in the lower bound precede the private seed. In
+particular a uniform Hölder estimate is impossible on these
+bounded classes. With a prescribed background and only the compact
+family {g₀} ∪ {g_±(k,a₀k^(−m)) : k≥2 even} as admissible models,
+the lower bound has a matching upper bound. This is an instability
+theorem for the infinite-dimensional disjoint-patch experiment with
+operator-norm noise in the prescribed-collar experiment. The
+equality and normalization questions outside this experiment are
+described in the companion proof and source provenance.
+
+2. The lead matrix and the full boundary operator
+
+In the physical metric graph, conductivity c and capacity density
+τc give the lead equation −u''+τsu=0 at positive Laplace shift s.
+Its two-end conormal matrix is
+  c [[z coth(ℓz), −z csch(ℓz)],
+     [−z csch(ℓz), z coth(ℓz)]],  z=√(τs).                 (4)
+This is the exact identity of two-end flux forms used in Passive
+Metric Graph Diffusion §§1,
+6 and 8 and in ../metric-mixed-adaptive-unrestricted-20261202/proof.txt
+§1, before the elimination giving its equation (1). On M use the
+physical conductivity density of g, and for the shifted heat
+equation use heat capacity measure τ dV_g, with τ>0 fixed. On the
+actual product collar, a tangential eigenfunction of −Δ_Σ with
+eigenvalue μ solves precisely the same lead equation with c=1 and
+z=√(μ+τs), since −Δ_g+τs=−∂_r²−Δ_Σ+τs there. Both outward
+conormals on the collar agree with (4). In particular the constant
+transverse mode at positive s is the c=1 graph lead itself. This
+match also holds for general positive constant linear conductance
+if the tangential measure for the product energy is rescaled by
+that constant. In the theorem we take s=0 and retain all μ.
+The pair has common total capacity since
+dV_(g_±)=c_± dV₀ and the θ average of cos(kθ) is zero.
+
+This transfer uses just the two-end segment, the canonical flux
+pairing and its Schur complement. Kirchhoff vertex branching, the
+rational Householder core, and its finite sampled heat and resolvent
+data have no identification here with a smooth manifold and
+arbitrary boundary traces. The cap used below is a genuine smooth
+elliptic PDE with an infinite-dimensional boundary operator.
+
+Let P=√(−Δ_Σ). Define A=P coth(ℓP), B=P csch(ℓP), both equal to
+1/ℓ on the zero mode. On complex functions we pair linearly in the
+first variable. Formula (4) gives the collar form with diagonal A
+and off-diagonal −B. Write K_± for the zero-frequency DN maps on
+the inner cap r≤1, as maps H^(1/2)(Σ)→H^(−1/2)(Σ). They are
+nonnegative by the Dirichlet energy. At the interface r=1 the
+collar and cap have a common temperature trace v and opposing
+outward fluxes. With f the outer trace, cancellation of the inner
+conormals gives (A+K_±)v=Bf. Consequently the full exterior DN
+maps are
+  Λ_± = A − B S_± B,  S_± = (A+K_±)^−1.                    (5)
+The mapping assertions follow, for example, from bounded trace
+extension and the variational harmonic solution on the cap.
+The multiplier for A divided by (1+P²)^(1/2) is bounded above and
+below by positive constants depending on ℓ. Hence A+K_± is a
+bounded coercive form on H^(1/2) and S_± are bounded H^(−1/2) to
+H^(1/2), uniformly.
+
+In the orthonormal coframe of g₀ away from the polar origin the
+energy tensor relative to dV₀ is diag(c_±^−1,c_±,...,c_±), with
+the radial entry first. The perturbation vanishes near the polar
+origin, so this formula defines a smooth energy form globally.
+For a₀≤1/4 the coefficients lie in a fixed positive box. Dirichlet
+energy minimization, trace extension and ellipticity give
+||∇u_±^f||_(L²(g₀))≤C||f||_(H^(1/2)), uniformly on the cap.
+For traces f,ψ the difference of the two DN forms is the pairing
+of the tensor difference with ∇u_+^f and ∇u_−^ψ. Indeed one may
+replace the second harmonic solution in the first form by any
+extension of ψ, and the first one in the second form by any
+extension of f. Thus ||K_+−K_−||≤C a and by the inverse difference
+identity ||S_+−S_−||_(H^(−1/2)→H^(1/2))≤C a.                (6)
+
+3. Exponential upper bound for all traces
+
+The two metrics are swapped by rotation of θ by π/k. Each is
+invariant by θ rotations by 2π/k. Pullback by a collar rotation is
+unitary on every boundary Sobolev space and intertwines the
+cap PDE and the physical conormal. Diagonalize the boundary
+rotations using the θ Fourier index j∈Z. With respect to this
+decomposition, S_+−S_− has a block from j to i only if i−j is an
+odd multiple of k. To see this, commuting with rotation by 2π/k
+forces i−j∈kZ. The π/k conjugacy then multiplies this block by
+(−1)^((i−j)/k) and subtracting eliminates the even multiples.
+
+Set W=(1+P²)^(1/4), E=W^−1 B W^−1 and
+F=W(S_+−S_−)W on L²(Σ), using the natural Sobolev isometries.
+By (6), ||F||≤C a. Both the Fourier restrictions and the above
+vanishing pattern apply to F. The normalized difference of the
+exterior maps is −EFE by (5). On a boundary mode (j,ξ) with
+ξ∈Z^(n−2), P has eigenvalue sqrt(j²+|ξ|²). The E multiplier
+for eigenvalue p'>0 is p' csch(ℓp')/sqrt(1+p'²), bounded by
+C_ℓ exp(−ℓp'). The same estimate holds at zero by the limit.
+If E_j is the restriction of E to θ index j, then
+||E_j||≤C_ℓ exp(−ℓ|j|).
+
+For a fixed integer d that is an odd multiple of k, the operator
+formed by all the blocks from j to j+d has norm equal to the
+supremum of its individual block norms, because the inputs
+and outputs for distinct j lie in orthogonal summands. In EFE that
+norm is at most
+  C a sup_j exp(−ℓ(|j|+|j+d|)) ≤ C a exp(−ℓ|d|).
+Summing over d=(2q+1)k, q∈Z, gives a convergent operator-norm sum
+bounded by 2C a exp(−ℓk)/(1−exp(−2ℓk)). The sum equals EFE by
+its matrix blocks and density of finitely many θ modes. Thus
+||Λ_+−Λ_−||_(H^(1/2)→H^(−1/2)) ≤ C' a exp(−ℓk).
+Restriction to H_D and testing on H_N have norm at most one,
+yielding the upper part of (2). In particular no Fourier mode is
+removed from the physical experiment.
+
+4. Strictly positive discrepancy on the actual patches
+
+First distinguish the full operators. Write g_t for (1) with
+c=1+tχ cos(kθ), so t=±a. Let b_t be its energy form and u_t^f
+the harmonic extension on M. Put w_f=u_t^f−u₀^f∈H₀¹(M) and
+  I_f = ∫_M χ |∇u₀^f|² dV₀.
+From b_t(w_f,z)=−(b_t−b₀)(u₀^f,z) for z∈H₀¹(M) and the
+uniform tensor bounds, ||∇w_f||₂≤C |t| I_f^(1/2). Orthogonality
+of u_t^f to H₀¹(M) gives the exact expansion
+  <(Λ_t−Λ₀)f,ψ>
+    = (b_t−b₀)(u₀^f,u₀^ψ) − b_t(w_f,w_ψ).
+In the background coframe the energy tensor is
+I+tχ cos(kθ) diag(−1,1,...,1) plus a remainder bounded pointwise
+by C t²χ², by expansion of (1+tχ cos(kθ))^−1. Thus the above
+pairing equals its linear tensor term up to an error bounded by
+C t²(I_f I_ψ)^(1/2), with C independent of k.
+
+Let q=k/2 and take f=e^(iqθ), ψ=e^(−iqθ), constant in y.
+Their harmonic extensions at g₀ are v(r)f and v(r)ψ with
+  v(r)=exp(−q∫_r^b h(x)^−1 dx).
+The radial equation (h v')'=q²v/h holds and v is a constant
+times r^q near zero, giving smooth extensions in disk coordinates.
+Their weighted energies are equal, I_f=I_ψ=I>0. In the above
+linear tensor pairing the radial derivatives have product
++(q v/h)²e^(2iqθ), and the angular derivatives have product
+−(q v/h)²e^(2iqθ), with the latter using the unit angular vector.
+The radial tensor sign −1 makes the two terms add with negative
+sign. The θ average of e^(ikθ) cos(kθ) is 1/2. The coefficient
+of t is therefore −I/2. Subtracting the two expanded pairings at
+t=a and t=−a gives −a I plus an error of absolute value at most
+C a² I. Decrease a₀ by a fixed amount to make the absolute
+difference at least a I/2. This proves full data inequality even
+though the difference vanishes between any two modes with angular
+indices both of absolute value less than k/2.
+
+Now suppose the cross map were zero for the difference on any
+of the stated patches. For f∈C_c^∞(Γ_D), the difference of
+harmonic extensions solves the same flat Laplace equation in the
+common collar, has zero boundary trace on all of Σ, and has
+zero outer normal derivative on Γ_N. Extend the difference by
+zero across a relatively open piece of Γ_N using the flat
+product collar extended past Σ. The two vanishing Cauchy traces
+make the extension distributionally harmonic there by integration
+by parts. Interior analyticity of flat harmonic functions and
+connectedness of the collar make the difference zero in the
+whole collar. Thus (Λ_+−Λ_−)f vanishes on all of Σ. By symmetry
+of the full energy forms, for every smooth global boundary input
+the difference of its measured normal derivatives now vanishes
+on Γ_D. Apply the identical Cauchy argument there to obtain
+equality of the full maps, contrary to the mode test. It follows
+that the full partial norm in (2) is strictly positive. The
+argument here only uses boundary unique continuation. Section 6
+gives a quantitative estimate for the compact family.
+
+5. Gauge separation and the inference obstruction
+
+For clarity, closure of the zero-frequency conformal gauge under
+composition follows from the identity
+  Δ_(w^(4/(n−2)) g) v
+    = w^(−(n+2)/(n−2)) Δ_g(w v),  when Δ_g w=0.
+It follows directly by putting the conformal metric into the
+divergence formula. Thus for two consecutive moves the product
+of their harmonic multipliers is harmonic for the initial metric.
+Diffeomorphism covariance allows all diffeomorphisms to be put
+first by pulling back the multiplier, and inverse moves also
+have this form by taking the inverse multiplier in the new
+metric. Any gauge equivalence could therefore be written
+  g_− = c⁴ F^*g_+,   Δ_(F^*g_+) (c^(n−2))=0,
+with c=1 and F=Id on Γ_D∪Γ_N. The following argument works for
+any two metrics with this prescribed product collar. Its boundary
+is totally geodesic in both metrics. It is also totally geodesic
+for F^*g_+ because F takes boundary to boundary. Under the
+conformal change g↦e^(2ω)g the second fundamental form transforms
+as II↦e^ω(II+∂_ν ω·g_tan) with convention
+II(X,Y)=g(∇_X ν,Y). This follows by inserting the conformal
+connection formula and the unit normal e^(−ω)ν. Apply it with
+ω=2 log c to get ∂_ν c=0 on the entire boundary. Thus w=c^(n−2)
+has homogeneous Neumann data there as well as being harmonic for
+F^*g_+. Green's identity tested against w gives zero Dirichlet
+energy. Connectedness forces a constant, and c=1 on the measured
+patches fixes that constant at 1.
+
+It remains to distinguish the metrics under marked isometry.
+The reflections θ↦−θ and y↦−y in the chosen origins preserve g_±.
+The component of their common fixed set through p is the
+disk diameter at y=0. A geodesic with initial data fixed by a
+group of isometries stays fixed by that group by geodesic
+uniqueness. The inward unit normal from p thus follows this
+diameter, going through the regular polar center and exiting at
+the opposite end of the diameter. With even k the value of
+cos(kθ) is 1 on both halves. Each half has length
+b±a∫₀¹ χ(r)dr. This proves (3). A boundary-fixing isometry at p
+preserves the inward unit normal, its travel time, and the first
+return event even if its other endpoint lies in the unobserved
+boundary. The gap excludes any such isometry. Together with the
+conformal argument it excludes the full allowed gauge. The
+travel time thus gives a well-defined scalar on the quotient of
+these collar metrics, and illustrates what stable recovery of
+a marked metric would have to preserve.
+
+For deterministic operator-norm error at most ε, a datum within
+ε of both operators exists whenever their distance is at most
+2ε, by taking their midpoint. Any estimator, including one
+using private randomness with the same datum, has worst-case
+expected absolute error at least half the gap (3) by the
+triangle inequality. Fixing a and letting k increase proves the
+failure of uniform continuity under ellipticity bounds alone. For integer m≥1, a=a₀k^(−m) gives a uniform C^m
+bound, in a fixed smooth atlas or covariantly with respect to
+g₀, since each derivative of cos(kθ) costs at most k and χ is
+supported away from the axis. For all sufficiently small ε,
+choose the smallest even k≥2 with k≥ℓ^−1 log(C a₀/(2ε)).
+Then the data gap is ≤2ε and the target gap is bounded below
+by a positive constant times (log(1/ε))^(−m). The constants
+depend on the fixed geometry, m and χ. This is a
+necessary lower modulus on the bounded smooth classes. The upper
+bound that follows concerns the explicit compact model class.
+
+6. Matching minimax order on the explicit compact sector
+
+Fix an integer m≥1, let a_k=a₀ k^(−m), and denote the two models at
+frequency k by g_{k,+} and g_{k,−}. Include g₀ and keep Γ_D, Γ_N
+and p fixed. This family is compact in C⁰ and bounded in C^m.
+The exact minimax rate below uses only the declared partial operator.
+
+First, for any two metrics g and g̃ in the family, put
+  H = ||Λ_g−Λ_g̃||_(H^(1/2)(Σ)→H^(−1/2)(Σ)).
+There are C,γ>0 independent of the chosen models such that
+  H ≤ C D(g,g̃)^γ.                                             (7)
+To prove this, let ν and η be full tangential Fourier indices in
+Z^(n−1). Formula (5), boundedness of W(S_g−S_g̃)W and the E
+multiplier estimate give unnormalized coefficients bounded by
+  C (1+|ν|²)^(1/4)(1+|η|²)^(1/4)
+    exp(−ℓ(|ν|+|η|)).
+Consequently the difference operator has a kernel G(z,w) on
+Σ×Σ given by an absolutely convergent Fourier series. This series
+extends holomorphically to a fixed complex strip in each angular
+coordinate, for example with imaginary parts of absolute value
+less than ℓ/(4 sqrt(n−1)). There it has a uniform bound. Its first
+real derivatives are also uniformly bounded.
+
+Take real open coordinate boxes with compact closure contained
+in Γ_N and Γ_D. Test the kernel between two translates of
+smooth nonnegative L¹-normalized bumps of radius r in slightly
+larger boxes still contained in the patches. Each ambient H^(1/2)
+norm is bounded by C r^(−n/2). Indeed the L² and H¹ norms scale
+as r^(-(n−1)/2) and r^(-(n+1)/2), and their geometric mean bounds
+the H^(1/2) norm by Cauchy–Schwarz on Fourier coefficients. The
+kernel derivative bound shows that the average differs from its
+center value by at most C r. Thus on the product of the two
+smaller boxes, |G| ≤ C[D(g,g̃) r^(−n)+r]. Choosing
+r=D(g,g̃)^(1/(n+1)) for sufficiently small positive D gives
+|G|≤C D^(1/(n+1)). The case D=0 follows by sending r to zero.
+
+Here is the propagation estimate used on the real boxes. A family
+of one-variable holomorphic 2π-periodic functions bounded by M₀ on
+a common strip and by δ≤M₀ on a fixed open real interval is
+bounded by C δ^θ on the real circle, with θ>0 and C independent
+of the function. Choose a disk of small radius R centered in the
+interval whose real diameter is contained there and with R less
+than one third of the strip width. On the upper half disk the
+two-constants estimate for the subharmonic log modulus, using
+harmonic measure of the diameter, bounds the function by
+M₀^(1−α)δ^α on a closed disk of radius R/12 centered at the
+midpoint plus iR/3. Here α>0 is the minimum of that harmonic
+measure on the smaller disk. The three-circle inequality at
+this new center with outer radius R and intermediate radius R/2
+then gives a positive power bound on the disk of radius R/8 at
+the real midpoint. Shift this real center by steps of at most
+R/16. The radius R/16 disk at each next center lies inside the
+previous radius R/8 disk. Apply three circles at the new center
+with radii R/16, R/8 and R/2. Finitely many steps cover the
+circle and the product of the finitely many positive exponents
+is positive. All bounds also cover δ=0 by a limit. Applying
+this argument successively in each real coordinate of G, with
+other coordinates fixed and real, extends the box estimate to
+the entire real torus product. The L² operator norm is at most
+vol(Σ) times the uniform kernel bound, and the continuous
+inclusions from H^(1/2) to L² and L² to H^(−1/2) give (7).
+If D is bounded away from zero, increase C using the uniform
+kernel bound.
+
+Consider two different models in the compact family, and let k
+be the smaller of their finite frequencies, treating g₀ as
+having frequency +∞. The full operator discrepancy satisfies
+  H ≥ c a_k exp(−C₁ k).                                        (8)
+For equal frequencies k and opposite signs this follows from
+the matrix-element estimate in §4. If the other frequency is
+l>k, the operator of that model commutes with θ-rotation by
+2π/l, so its entry from angular k/2 to −k/2 is exactly zero.
+The background operator has the same vanishing entry by full
+rotation symmetry. For a single model of frequency k, the
+expansion in §4 bounds the absolute value of that entry below
+by (a_k/4)I, after decreasing a₀ once uniformly. This also
+covers comparison with g₀. To lower-bound I, choose a fixed
+closed interval J inside (0,1) of positive length where χ
+has a positive minimum. On J the optical depth ∫_r^b h^−1
+is bounded and h is strictly positive. The displayed v in
+§4 implies I≥c k² exp(−C₁ k). The two ambient H^(1/2) norms
+have product comparable to k. Dividing by their product and
+decreasing c proves (8).
+
+Combining (7) and (8) gives a partial operator distance at least
+c' exp(−C₂ k) between any two distinct models whose smaller
+finite frequency is k. The fixed polynomial factor a_k is
+absorbed by increasing C₂. This also proves injectivity on this
+particular countable class. At noise level ε, let the estimator
+choose the first compatible model in an enumeration of the
+class, with compatibility meaning distance at most ε from the
+reported operator. Each compatibility set is closed, so this
+rule is Borel, with a default when the sets are empty. True
+data with error at most ε always have at least one compatible
+model. Two different compatible models have D≤2ε. This forces
+their smaller finite frequency to be at least
+C₂^−1 log(c'/(2ε)), and both return times differ from the
+background time 2b by at most a constant times that frequency
+to the power −m. Hence worst-case absolute error of this
+estimator is O((log(1/ε))^(−m)). Section 5 gives the reverse
+minimax bound on exactly the same class and with exactly the
+same data norm.
+
+Publication note. This edition incorporates the six repairs identified
+in audit.txt, with the closure condition from the arXiv TeX source
+verified in harmonic-rescaling-audit.txt §1. The latter also gives
+the Sobolev Green identity for the exact rescaling, independent of
+the prescribed collar. DKN's earlier toric cylinders already show
+the endpoint mechanism, as detailed in source-provenance.txt.

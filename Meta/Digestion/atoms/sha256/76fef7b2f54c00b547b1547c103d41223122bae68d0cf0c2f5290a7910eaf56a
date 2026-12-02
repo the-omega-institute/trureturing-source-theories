@@ -1,0 +1,22 @@
+**定理 2.2（Hopf rigidity within the harmonic conformal class）。** Let $(M,g)$ be smooth, compact and connected with nonempty smooth boundary, $n\ge3$, and let $\Gamma_D,\Gamma_N$ be disjoint nonempty open boundary patches. For $w=c^{n-2}>0$ smooth and $g$-harmonic, put $\widehat g=c^4g$. At zero frequency the directed scalar unit-normal maps agree for all supported $H^{1/2}$ inputs exactly when $c|_{\Gamma_D}=\alpha$ and $c|_{\Gamma_N}=\beta$ are positive constants with $\alpha^{n-2}=\beta^n$. For simultaneous scalar equality in both directions the condition is $\alpha=\beta=1$. With flux densities as outputs, equality in one direction and equality in both directions are each equivalent to patch constants with $\alpha\beta=1$. In either convention, single-direction equality and agreement of the induced metrics at one point of either measured patch force $\alpha=\beta=1$.
+
+*Weak Green identity.* Write $\mathsf F_g f=(\partial_{\nu_g}u_f)d\sigma_g$ for the full density operator, defined on $H^{1/2}$ traces by energy against a lift of the test and independently of that lift by harmonicity. With $v=u_{wf}$, testing with a smooth lift $V$ of $\varphi$ gives
+$$
+\begin{aligned}
+\mathcal E_{\widehat g}(v/w,V)
+&=\mathcal E_g(v,wV)-\mathcal E_g(w,vV)\\
+&=\langle \mathsf F_g(wf),w\varphi\rangle
+   -\int_{\partial M} wf\varphi\,\partial_{\nu_g} w\,d\sigma_g .
+\end{aligned}
+$$
+Here one may work over the reals and complexify. Smooth multiplication preserves $H^{1/2}$ and acts on the dual by transposition, so the identity extends to Sobolev tests. Dividing by $d\sigma_{\widehat g}$ gives the full scalar identity
+$$
+\mathsf S_{\widehat g}f=c^{-n}\big(\mathsf S_g(wf)-f\partial_{\nu_g}w\big),
+\qquad \mathsf S_g f=\mathsf F_g f/d\sigma_g .
+$$
+The term with $f$ vanishes on $\Gamma_N$ for supported inputs, giving the cross identity, including on each ambient completion from §3.
+
+*Necessity and sufficiency.* Fix $x\in\Gamma_N$. Scalar equality gives $\mathsf S_g((w-c(x)^n)f)(x)=0$ for every smooth compactly supported $f$ in $\Gamma_D$. If the multiplier were nonzero at a point $y\in\Gamma_D$, choose a nonnegative nonzero bump where it has one strict sign. After accounting for that sign, the weighted boundary datum is nonnegative and nonzero. Its harmonic extension is strictly positive in the connected interior, vanishes at $x$, and has strictly negative outward derivative there by Hopf's lemma. This is a contradiction. Thus $w(y)=c(x)^n$ for all $x,y$ in the corresponding patches, giving the asserted constants even if the patches are disconnected. Substitution gives sufficiency for all supported Sobolev inputs. The reverse scalar relation is $\beta^{n-2}=\alpha^n$, whose combination with the forward relation gives $\alpha=\beta=1$ because $n^2-(n-2)^2>0$.
+
+For density the cross identity is $\mathsf F_{\widehat g} f=w\mathsf F_g(wf)$ on $\Gamma_N$. The same test with $w(y)-w(x)^{-1}$ gives $w(x)w(y)=1$, and substitution gives sufficiency in both directions. Agreement of the induced metrics at one point forces its patch's constant to be $1$ since the metric scales by $c^4$. Either relation then forces the other constant to be $1$. If the two patch closures meet, continuity also forces the two constants to agree and hence to equal $1$. A nontrivial normalized harmonic factor can have boundary values different from $1$ outside the closure of the measured union. When the union is dense, harmonic Dirichlet uniqueness forces $c\equiv1$. [Rescaling proof](../calderon-disjoint-boundary-20261202/harmonic-rescaling-proof.txt) · [Independent Hopf audit](../calderon-disjoint-boundary-20261202/harmonic-rescaling-audit.txt)
+

@@ -1,0 +1,4 @@
+## 4. Sharp rate on the explicit compact family
+
+Use observations $Y\in\mathcal B(H_{\Gamma_D},(H_{\Gamma_N})^\vee)$ with $\|Y-\Lambda_g^{D,N}\|\le\varepsilon$. For a class $\mathcal G$ of metrics with finite $T_p$, let $R_\varepsilon(\mathcal G)$ be the infimum over Borel estimators of the supremum over $g\in\mathcal G$ and all such $Y$ of expected absolute error in $T_p(g)$. Expectation is over independent private randomization if used. For real observations complexification preserves the Sobolev operator norms used in the Fourier proof.
+

@@ -1,0 +1,251 @@
+Sources and status checked 2 December 2026 (Singapore)
+
+External problem
+
+Thierry Daudé, Niky Kamran and François Nicoleau, “On the Hidden
+Mechanism Behind Non-uniqueness for the Anisotropic Calderón Problem
+with Data on Disjoint Sets,” arXiv:1701.09056v2, revision dated
+26 June 2017 on arXiv. The fetched PDF is internally dated
+14 November 2018. Annales Henri Poincaré 20 (2019), 859–887.
+The version anchor is §5, (Q5)(1), PDF p. 22. Definitions of the
+input trace, outward-unit-normal output and coordinate gauge are
+(1.4)–(1.6), p. 3. The disjoint conformal gauge is Definition 2.2,
+(2.21), p. 13. See §1 of proof.txt for the quantified statement
+and its n≥3, λ=0 specialization. The arXiv TeX source states the
+properness of the closure of the measured union in Q5(1) and in
+Definition 2.2. The publisher's abstract confirms the closure
+condition, and the audit had access to the abstract and metadata.
+The primary formulation adjudicated here is arXiv v2.
+https://arxiv.org/src/1701.09056v2
+https://arxiv.org/abs/1701.09056v2
+https://arxiv.org/pdf/1701.09056v2
+https://doi.org/10.1007/s00023-018-00755-2
+PDF SHA-256 4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075
+
+Status of the exact source and the prescribed-collar sector
+
+The source's literal zero-frequency Q5(1) in dimension n>=3 admits
+an exact harmonic conformal counterexample for patches with disjoint
+closures and unconstrained induced metrics. The conformal transform
+w=c^(n−2) gives cross multiplication by c^(-n) on output and by w
+on input. Constants a on the input patch and b on the output patch
+give exact equality if a^(n−2)=b^n. The companion proof constructs
+smooth such metrics on the ball and classifies this ambiguity within
+the harmonic conformal class. The original listed gauges fix the
+induced metric on both measured patches, so the pair with b≠1 is
+inequivalent. The prescribed-collar result retains the same induced
+metric and has strictly positive discrepancy. The checked literature
+does not establish a priority claim, and a version of the inverse
+problem with the induced boundary metrics prescribed is a modified
+formulation. The exact equality propagation below applies when a
+common connected collar is known.
+
+The OpenAI manuscript “Smooth anisotropic uniqueness in the
+Calderón problem from one boundary patch,” dated 24 September 2026
+and released in October 2026, Theorem 1.1, claims recovery from the
+zero-frequency DN energy form on Γ×Γ for one nonempty open Γ. Its
+input and test functions both vary over that same Γ. The conjecture
+pinned here supplies only the cross block Γ_N×Γ_D with disjoint
+patches. The paper's PDF was read from the release repository and
+pinned by its content hash.
+https://github.com/openai/math/blob/main/preprints/Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026/paper.pdf
+PDF SHA-256 1ec46ed64206d12d8fdca42ae7454db52571c0ba1eb458aaf234a6ddea061d39
+
+Cârstea and Oksanen, arXiv:2611.10537v1 (7 November 2026), §§1–2,
+verify a special case of that announcement with full boundary data
+on the three-ball and smooth Euclidean extensions. Busch,
+Liimatainen and Uhlmann, arXiv:2610.19288v1 (submitted 13 October 2026, PDF dated 15 October), §1,
+discuss the announcement and treat same-patch linearized potential
+recovery in an analytic background.
+https://arxiv.org/abs/2611.10537v1
+https://arxiv.org/abs/2610.19288v1
+PDF SHA-256 respectively
+abdb15301a390e7c20faa86c7e55a589626c7605109ae9cc59eacd9bc88a08b1
+79091614a197db6d8171c805d49a188776c1a2fe482e070962b42e5d4a7ea447
+
+Daudé, Enciso, Helffer, Kamran and Nicoleau, “A Local-to-Global
+Propagation Principle for Dirichlet-to-Neumann Maps,”
+arXiv:2606.29233v2 (16 July 2026), Theorem 1.1 and §2, assume a
+common collar of a connected boundary component and use Cauchy
+uniqueness plus symmetry to propagate equality of local maps.
+Proof §4 applies that two-step argument to a disjoint rectangular
+block in the chosen flat collar. The common collar hypothesis is
+prescribed in our examples. The paper does not settle arbitrary
+disjoint-patch recovery. Proof.txt gives the quantitative kernel estimate, the rotation
+divisibility argument for all even frequencies and the minimax rate.
+https://arxiv.org/abs/2606.29233v2
+PDF SHA-256 0fc4f5213b7b26c3d8219a75e65c985490b395fae7909bff0d0af0881d2d93f8
+
+Additional scope checks from primary papers
+
+- Daudé, Kamran and Nicoleau, arXiv:2602.13703v1, Theorems 1.1–1.2,
+  give log stability in conformal Painlevé–Liouville geometries with
+  full data or both traces on one whole end of a two-ended cylinder.
+  https://arxiv.org/abs/2602.13703v1
+- Lin, arXiv:2609.17261v1, Theorem 1.1, and Muñoz-Thon and Stefanov,
+  arXiv:2609.13400v4, Theorems 1–2, concern full-data rigidity near
+  prescribed Euclidean or conformally Euclidean backgrounds.
+  Chen, Jiang, Liu and Tao, arXiv:2608.15813v2, use quasianalyticity
+  or additional geometric restrictions with full or same-patch data.
+  https://arxiv.org/abs/2609.17261v1
+  https://arxiv.org/abs/2609.13400v4
+  https://arxiv.org/abs/2608.15813v2
+- Cârstea, Liimatainen, Lin and Trad, arXiv:2610.13592v1,
+  Theorem 1.1, treat local same-patch data for an analytic metric
+  with potential. Cekić, Krupchyk, Sahoo and Uhlmann,
+  arXiv:2610.01280v1, Theorem 1.1, use full DN data at high fixed
+  frequency with geometric conditions. Jin and Wang,
+  arXiv:2611.24903v1, study a DN operator for differential forms.
+  https://arxiv.org/abs/2610.13592v1
+  https://arxiv.org/abs/2610.01280v1
+  https://arxiv.org/abs/2611.24903v1
+- Daudé, Kamran and Nicoleau, arXiv:1901.10467v2, produce
+  same-patch examples with Hölder non-Lipschitz metrics, outside
+  the smooth problem. The full-data nonzero-frequency
+  conductivity experiment of arXiv:2406.14063v3 differs from
+  the geometric zero-frequency problem. The latest versions
+  of 2605.21705, 2606.26540 and 2606.10247 were marked withdrawn.
+  https://arxiv.org/abs/1901.10467v2
+  https://arxiv.org/abs/2406.14063v3
+  https://arxiv.org/abs/2605.21705v2
+  https://arxiv.org/abs/2606.26540v2
+  https://arxiv.org/abs/2606.10247v2
+- General exponential instability for elliptic inverse problems
+  predates this construction. Mandache, Inverse Problems 17 (2001),
+  pp. 1435–1444, and Di Cristo–Rondi, arXiv:math/0303126v1, are the
+  relevant background. Sarieddine and Jimenez, arXiv:2611.37652v1
+  (27 November 2026), study metric entropy and singular values of
+  scalar conductivity DN maps with full data. The statements here
+  concern connected-boundary anisotropic metrics, inequivalence
+  under the disjoint conformal gauge, a marked travel time, and a
+  matching bound on an explicit compact class for the same
+  arbitrary disjoint-patch data.
+  https://doi.org/10.1088/0266-5611/17/5/313
+  https://arxiv.org/abs/math/0303126v1
+  https://arxiv.org/abs/2611.37652v1
+
+Search scope
+
+Read the anchor PDF and the primary PDFs above where required for
+the comparison. Searched arXiv by “Calderón” and “anisotropic”,
+“disjoint”, “connected boundary”, “nonoverlapping”, recent posting
+date, and by the anchor's authors, allowing for accent-sensitive
+search results. Also checked the paper's indexed forward citations
+(20 returned with no next page), the journal record, and the
+November 2026 and early December arXiv results available at the time
+of the search. In transient diffusion and disjoint data the scans
+also turned up wave and fractional models with different experiments,
+including arXiv:1001.4940v1, arXiv:1602.03626v2, arXiv:2303.13342v1
+and arXiv:1701.04046v3. The elliptic disjoint-patch conjecture was selected.
+
+Local antecedents and new coverage
+
+- Read-only main trureturing HEAD
+  82678c5e0b2e1eb033bd90471e45b5191073110d. Searched indexed Problems,
+  Blueprint and source paths for Calderón, boundary heat, PDE,
+  partial DN and related terms. The two Calderon-2026 Problems
+  entries are on quadratic-order arithmetic. Also searched
+  trureturing-books and adjacent proof and result files.
+- Adjacent trureturing-source-theories HEAD
+  2f04aebdd633f4f84484057b2577535e31a973ad.
+  docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md,
+  §§1, 6, 8, is the physical lead and elimination source.
+  SHA-256 5c0c85881724c4a74287c213e00a270f3cf4aa7ae43ccc795fcdd95bbcb2df42
+- ../metric-mixed-adaptive-unrestricted-20261202/proof.txt, §1,
+  fixes the all-degree-one lead-tip experiment, positive capacity
+  density τc, and lead Schur elimination. Its matched samples are
+  finite scalar data on graph ports. Proof §2 reuses the exact
+  segment conormal law on each tangential mode of the actual
+  manifold collar.
+  SHA-256 092f555ad6b537d36ef7ff889134303a15b5ed941928df87bac197239fc78392
+- ../boundary-pde-theory-20261201/proof.txt, §§1 and 8, pins the
+  metric-tree paper arXiv:2505.07466v1 and develops continuum
+  Kirchhoff metric-graph diffusion. The new cap is a full smooth
+  n-manifold with connected boundary. Its observations range over
+  boundary function spaces.
+  SHA-256 1d174ac2570ba28c86f5b78351c7d6ee6d29e54c05db397920e3984b4e1edf39
+- docs/develop/theory/METRIC_GRAPH_CAUSAL_HEAT_HORIZONS.md has the
+  causal short-time estimates at positive-length graph lead tips.
+  SHA-256 77e45e718be7e98680105e240e6d7e561c1d49c5b30f665f84559ae62ff50daf
+- docs/develop/theory/FIB_NATIVE_ATTRACTIVE_BOUNDARY_RESPONSE.md
+  has a different cylinder experiment with a prescribed attractive
+  potential, mixed boundary conditions, and native observables.
+  The smooth, positive, geometric Calderón experiment in proof.txt
+  uses a scalar elliptic metric Laplacian and arbitrary boundary
+  Dirichlet inputs on an open patch.
+
+Audit additions to the literature comparison
+
+Mandache's Theorem 1 and conductivity corollary use packing and
+covering for real Schrödinger potentials or isotropic conductivities
+with full data. For coefficient gap δ and dimension d the estimate
+has scale exp(−c δ^(−d/((2d−1)m))) under the stated C^m bounds,
+including m≥2 for the conductivity corollary. His explicit Theorem 2
+uses a complex angular factor
+and the exp(−c δ^(−1/m)) scale. The angular argument here uses real
+sign pairs and exact rotational conjugacy to suppress the even shifts
+of two nonlinear operators. Its geometric return-time target is
+estimated at the same sharp logarithmic scale from any disjoint
+patch pair in the known family. The exponential upper bound also
+holds with full boundary data.
+https://doi.org/10.1088/0266-5611/17/5/313
+https://arxiv.org/abs/2012.01855v4
+
+The exact opposite-end cylinder examples of DKN v2 use two boundary
+components and share the separated Dirichlet characteristic-function
+mechanism. The connected-boundary version in the DKN survey §3.3
+has corners and lateral Dirichlet conditions. Their same-patch
+counterexamples with a Hölder metric use failure of unique
+continuation. The full map cases with fixed Euclidean mass density
+in 2406.14063v3 concern a different spectral equation.
+https://arxiv.org/abs/1803.00910v1
+https://arxiv.org/abs/1901.10467v2
+https://arxiv.org/abs/2406.14063v3
+
+The cited one-patch smooth rigidity announcement uses same-patch
+energy pairings. With a known common connected collar, equality of the
+cross data propagates to equality of the full map by the two-step
+argument checked in the audit. Applying the announced theorem would
+then give boundary-marked rigidity in that sector. The injectivity
+proof for the explicit family above is independent of that theorem.
+There is also no reliance on the three later withdrawn preprints
+identified above. The 2605.21705v2 record retains a smooth/Gevrey claim
+for its different models and withdraws its analytic uniqueness claim.
+
+Endpoint rescaling antecedent
+
+DKN arXiv:1510.06559v1, Theorems 4.4–4.5 (published Theorem 1.2
+and Theorems 4.8–4.9), already obtain the endpoint relation
+c(0)=c(1)^3 in three-dimensional toric cylinders with two boundary
+components. The zero-frequency factor in their construction is
+harmonic for the displayed cylinder metric. DKN's survey Lemma 3.3
+retains the corresponding n-dimensional endpoint factor. The
+present statements give the Hopf converse for arbitrary disjoint
+patches within the harmonic conformal class, both output conventions,
+normalization, and the smooth connected-boundary ball application.
+The literature check supports no claim of priority.
+https://arxiv.org/pdf/1510.06559v1
+https://doi.org/10.5802/aif.3240
+https://arxiv.org/pdf/1803.00910v1
+
+Publication source pins (SHA-256)
+
+Common-collar revised proof input
+45410deabe2ad4e8fc6baf777908958dfc515e5306677ecb547bc5a368e6a1bb
+Revised provenance input
+9655a59a4dd29a61522a3e29a387b59a51db6de00a6aa948cfb39300f7dcc47b
+Independent common-collar audit, preserved in audit.txt
+ec0817f221e8d89a98285b3a6d4f11eabf0c95653ffcef7e19d341fd84812402
+Harmonic rescaling proof, preserved in harmonic-rescaling-proof.txt
+ac6e75ea31b4b0a536b8c35a9e1cc605b56746464f1b908f1b05c213765ef5a0
+Independent harmonic rescaling audit, preserved in harmonic-rescaling-audit.txt
+b0ebd9f6a36e4cb53a0fe976c5559a3aafce316ac75b0b85fb3fbae3ed04ed77
+Independent Pro answer to the exact ball example (project input)
+0f6391c7b4a62615806619d9d787066674168ab2aa571419ce42942f17e8aab9
+
+The first audit records the original inputs and the six repairs.
+The later harmonic audit verified the closure condition directly
+from the arXiv TeX and refined attribution to the toric-cylinder
+antecedent. It supplies the complete weak Green identity and
+the independent check of the Hopf necessity proof. The Pro seat
+confirmed the exact ball example for the unit-normal map.
