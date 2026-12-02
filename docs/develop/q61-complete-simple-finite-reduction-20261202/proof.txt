@@ -1,0 +1,155 @@
+A wordwise reduction of Q6.1 to complete simple graphs
+
+Let G and H be any finite primitive directed multigraphs for Bob and
+Alice, and P:E(G)×E(H)→Q(sqrt(2)) be a payoff. Use the literal offline
+game of Meyerovitch–Young equation (6). Alice first chooses a legal
+length-n word. Bob sees it and minimizes over legal length-n walks with
+both endpoints free. Alice's terminal vertex is free, and her initial
+vertex is either prescribed or free.
+
+There is a polynomial-size effective reduction to two complete simple
+directed graphs with loops. It preserves the finite-horizon optimized
+value for every n, hence the limiting value as a real number, all its
+literal field comparisons, and its Q(sqrt(2)) membership. It preserves
+the correspondence of optimizing Alice words and of their inner
+minimizing Bob words, up to the redundant predecessor labels described
+below. The induced instance has payoffs in the same field. It introduces
+only two extra integer payoff values. It preserves a prescribed Alice
+start explicitly.
+
+1. Convert multigraph walks to walks of a simple graph
+
+For either directed multigraph, use its actual edges as the vertices
+of its directed line graph. Include one arc e→f if the head of e is the
+tail of f. A length-n walk in the line graph has a starting vertex e_0
+and n consecutive target vertices e_1,...,e_n. Its emitted word is
+(e_1,...,e_n), consisting of actual edges of the original multigraph.
+Every emitted word is legal. Conversely, extend every original legal
+word by any edge entering its start vertex, which exists by primitivity.
+This lifts it to a line-graph word with the same length. A prescribed
+Alice initial vertex u is implemented by choosing any one edge e_0 with
+head u and prescribing e_0 as the line-graph initial vertex. Bob's start
+is free. Both terminal vertices are free.
+
+Use P(f_B,f_A) on the two line-graph arcs with respective target
+vertices f_B and f_A. All payoffs agree termwise, so optimizing over
+the redundant predecessor labels does not change either optimization.
+If every ordered pair of original vertices has a walk of length m, then
+every ordered pair of line-graph vertices has a walk of length m+1:
+traverse an m-edge original connector from the head of the first edge
+to the tail of the last edge, then traverse the last edge. This proves
+primitivity of the line graphs. They are simple including any loops
+already present.
+
+2. Complete Bob's graph with a positive integer payoff
+
+Let m_G be a common positive length joining every ordered pair of
+vertices of Bob's primitive simple graph. Let C≥1 be an integer
+bounding the absolute values of all existing costs. Add the missing
+Bob arcs and give each cost M_G=(2m_G−1)C+1 against every currently
+legal Alice arc. For a fixed Alice word, a Bob walk using an added arc
+with horizon n≥m_G has an interval of m_G arcs containing such an arc.
+If the interval has exactly one added arc, its cost is at least
+M_G−(m_G−1)C. The same inequality holds if it uses more, since
+M_G≥−C. By primitivity a legal block of the same length with the same
+two boundary vertices exists and has cost at most m_G C. Replacing
+that block strictly lowers the cost by at least one. The other Bob
+arcs and the same Alice word are retained. If n<m_G, take any legal
+n-arc path with Bob's two endpoints free. Its cost is at most nC,
+less than the cost of any walk using an added arc. The n=0 statement
+is immediate.
+
+Consequently every minimizing Bob word against every original Alice
+word is entirely legal. Every original Bob walk still exists, and
+the two inner minima and the set of emitted minimizing words agree.
+
+3. Complete Alice's graph with a negative integer payoff
+
+Let m_H be a common positive length joining every ordered pair of
+vertices of Alice's primitive simple graph. Let C' bound the absolute
+values of costs on the original Alice arcs against every Bob arc in
+the now completed graph. One can take C'=M_G. Add all missing Alice
+arcs and give each cost −M_H where M_H=(2m_H−1)C'+1, against every
+Bob arc. For n≥m_H choose a block of m_H arcs containing an added
+Alice arc and replace it by a legal block with the same endpoints.
+For every single Bob walk, the old block had cost at most
+−M_H+(m_H−1)C' and the new block costs at least −m_H C'. Therefore
+the new Alice word raises the payoff by at least one simultaneously
+for all possible Bob walks. It raises the inner minimum at least one,
+because the Bob admissible set is independent of the chosen Alice
+word. For n<m_H, take any legal n-arc Alice word with the same
+prescribed start if there is one and free endpoint. The same strict
+comparison holds over the whole word. Every maximizing Alice word
+thus uses only original arcs. Bob's optimizing set for such a word
+is as in Step 2. This completes the wordwise and finite-horizon
+claims with exactly the original time normalization.
+
+4. Quantitative validity under near optimization
+
+The preceding comparison admits a uniform bound even for words
+involving many added arcs. For either player's word of length n,
+split it into consecutive full blocks of length m_X and a last block
+of length less than m_X, where X is G or H. In each full block with
+at least one added arc, replace all its arcs by an original block
+with the same endpoints. In a last nonfull block with added arcs,
+use a legal path of that length from its fixed initial vertex, using
+terminal freedom. With k≥1 added arcs in a block of length
+ℓ≤m_X, the guaranteed favorable payoff change is at least
+k(M_X+A_X)−2ℓ A_X, where A_G=C and A_H=C'. Indeed for Bob the
+old cost is at least kM_G−(ℓ−k)C and the new cost is at most ℓC.
+For Alice the signs are reversed by her uniform negative penalty.
+Since M_X+A_X=2m_X A_X+1, the change is at least k.
+The length-bound and this inequality justify the last-block
+replacement also for Bob, who can keep its start and free end.
+
+For Bob this assertion concerns an original Alice word. For Alice it
+is simultaneous for all completed Bob words. Thus replacing every
+added arc changes the corresponding inner or outer objective by at
+least the exact number of removed added arcs, in the appropriate
+direction. In particular any sequence of Alice words with optimal
+asymptotic rate in the completed instance uses o(n) added arcs, and
+the same holds for nearly minimizing Bob words against original Alice
+words. An attaining periodic Alice sequence in the completed
+instance cannot use any added arc, since the positive frequency
+would give a strictly better original limiting rate. Original
+attaining periodic Alice edge words lift periodically with a free
+Alice start. With a prescribed predecessor, the lift is periodic after
+at most one transient arc. It is periodic from the start when the
+predecessor is the last edge of its period. The emitted original edge
+word is periodic under both start conventions.
+
+5. Size and scope
+
+The least common positive length of an N-vertex primitive simple
+graph can be found by Boolean matrix powering, and is at most
+(N−1)^2+1 by the classical primitive-exponent bound for N≥2.
+For N=1 take length 1. The line graphs use one vertex for each
+original edge. The dense new payoff table has size polynomial in the
+original graph and payoff input size. To find C, bound each field
+element a+b sqrt(2) by |a|+2|b| and round up. The new integer
+payoffs have polynomial bit length. No debt is carried between
+stages, since Step 3 only needs the exact Step 2 statement on legal
+Alice words.
+
+This reduces the remaining field-membership question for arbitrary
+primitive graphs to complete simple graphs with unbounded vertex
+counts. It also applies to any fixed favorable threshold, with its
+strict or weak comparison preserved exactly. Theory #68 uses a
+particular complete nine-state Bob graph in its exact-output
+hardness result. Its proof establishes the guarantee of field
+membership on that family. The existing trureturing theorem
+MeyerovitchYoungQ61Complete.finite_horizon_reduction already gives one
+complete score matrix per Alice edge and a corrected exact free-start
+score, using a Bob register that charges inconsistent Alice joins.
+Credit that theorem for the general complete-matrix reduction,
+connector repair, and optimizer preservation. The presentation here
+uses two literal complete simple graphs, retains the prescribed Alice
+start without a boundary correction, and tracks directly the number
+of forbidden arcs used by either player. In particular it transfers
+#68 to complete simple graphs for both players. Field membership for
+arbitrary complete input sizes remains open.
+
+Meyerovitch and Young, arXiv:2603.21449v1, (6) and Question 6.1.
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+https://github.com/the-omega-institute/trureturing-source-theories/pull/68
+https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean
