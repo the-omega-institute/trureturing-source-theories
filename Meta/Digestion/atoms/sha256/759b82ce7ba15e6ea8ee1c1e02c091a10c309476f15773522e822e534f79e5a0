@@ -1,0 +1,10 @@
+## 2. The decision predicate and encoding
+
+An input gives a rational semialgebraic domain $\Theta\subseteq\mathbb R^K$ and explicit rational polynomial entry lists for the map $\phi(\theta)=(\pi(\theta),A(\theta),B(\theta))$ to labeled $d$-state HMMs on one finite alphabet $\Sigma$. The domain formula and parameter list are explicit, and rational coefficients and monomial exponents have binary encodings. Let $D_a=\operatorname{diag}(B_{1a},\ldots,B_{da})$. With the emit-then-transition convention, the probability of $a_1\cdots a_\ell$ is $\pi D_{a_1}A\cdots D_{a_\ell}A\mathbf1$. Write $\equiv$ for equality on every finite word, including the empty word. The bad set is
+
+$$
+\operatorname{Bad}_\phi=\{\theta\in\Theta:\exists\theta'\in\Theta,\ \phi(\theta')\equiv\phi(\theta),\ \phi(\theta')\ne\phi(\theta)\}.
+$$
+
+The inequality compares numerical triples entry by entry. Multiple parameters giving the same triple contribute no distinct rival. The dimension is semialgebraic dimension in the supplied parameter space, with $\dim\varnothing=-1$. The literal decision accepts exactly when $\dim\operatorname{Bad}_\phi<\dim\Theta$. Appendix H also accepts when $\Theta=\varnothing$. In the scalar variant the numerical inequality is replaced by inequality of the specified latent scalar. Write $\mathrm{coETR}$ for the class $\forall\mathbb R$, the complement of the polynomial-time many-one closure of ETR.
+

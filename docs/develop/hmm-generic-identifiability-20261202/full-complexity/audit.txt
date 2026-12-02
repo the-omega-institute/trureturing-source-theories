@@ -1,0 +1,457 @@
+Independent audit of Zubia–Jansen Problem 36
+2 December 2026 | Verdict: comment
+
+The full P^{ETR[O(log n)]} completeness theorem survives independent
+derivation, including the two-state eigenvalue variant and the fixed-box
+coETR corollary. Two corrections are required in the draft. It should
+explicitly resolve the difference between Problem 36 and Appendix H on
+the empty domain, reporting the classification for both conventions.
+The exact 1/8 minimax theorem for the fixed box needs an equal-law pair
+with a zero of h on the s=1 branch. Existence of both branches alone
+cannot supply such a pair. Neither issue blocks the classification.
+
+1. Primary problem and conventions
+
+The arXiv versionless entry listed v1 only (6 October 2026), and a
+direct v2 request returned 404. Checked the v1 PDF and HTML. Definitions
+1–5 give a finite discrete emit-then-transition HMM, equivalence on
+every finite word, and a rational polynomial map phi from a
+semialgebraic Theta into fixed-shape HMMs. Section 3.3 explicitly lists
+parameters and HMM entries, and encodes the domain formula, rational
+coefficients and monomial exponents explicitly, with exponents in
+binary. Sections 3.5–3.6 specify the bit-model ETR and real dimension
+via coordinate projections with nonempty Euclidean interior. Equation
+(15) counts a point precisely when a rival within Theta has the same
+output law and a different numerical triple. Problem 36 states strict
+dimension inequality. Section 8 explicitly leaves generic hardness
+open. Theorem 37 and Appendix H give a two-real-quantifier-block bound.
+https://arxiv.org/abs/2610.09104
+https://arxiv.org/html/2610.09104v1#S3.SS3
+https://arxiv.org/html/2610.09104v1#Thmtheorem36
+https://arxiv.org/html/2610.09104v1#S8
+https://arxiv.org/pdf/2610.09104v1
+PDF SHA-256 717edc73288fcd737f66637c40ec20e37f8ab395588f79935f465dfe4496138b
+
+Appendix H sets the dimension of the empty set to -1 and expressly
+accepts Theta=empty in step 3 and (43). With that dimension convention,
+the literal inequality in Problem 36 rejects Theta=empty, since
+Bad_phi=empty as well. Definition 5 permits the empty domain. With
+Theta={x in R | 0=1} and any constant valid HMM, the two answers
+differ. Use the strict comparison for the literal problem and accept
+also when the computed domain dimension is -1 for the Appendix H
+version. Both procedures have the same query bound. The reduction below
+always produces a nonempty domain. Appendix H also says
+“non-identifiability” makes the r=dim Theta disjunct true. The inequality
+in that disjunct shows that the intended word there is
+“identifiability.” https://arxiv.org/html/2610.09104v1#A8
+
+2. Lower bound in the ordinary bit model
+
+Let M decide any language in P^{ETR[O(log n)]}. On an input of bit
+length n, choose explicit clocks t(n) polynomial and q(n) at most
+c ceil(log_2(n+2))+c for integer c, sufficient for the actual oracle
+run. A worst-case bound on the actual ETR execution suffices. Simulate
+with a time clock and allow up to q genuine replies, freezing a reject
+if the clock expires before halting or the machine tries to issue
+query q+1. Freeze the output on ordinary halt as well. After any
+freeze with slots remaining, regard each unused slot as a fixed true
+query, ignoring its answer for the frozen output. This defines a query
+at each prefix of length less than q, independent of any later reply.
+Represent a malformed genuine query by a fixed false sentence with the
+same false ETR truth value. The actual path is preserved by the clocks,
+and its logical padding is all ones. All 2^q paths can be simulated
+without an oracle in polynomial time. This makes the effective
+truncation on inconsistent runs explicit. If q=0, use the unique empty
+reply word and its ordinary output.
+
+For each reply word b, make a set W_b by conjoining the matrices of
+all queries at positions where b has bit 1. Give distinct query
+occurrences independent variables. Each ETR query is a finite
+existential sentence, so this is an explicit quantifier-free formula
+in those witness coordinates. It has a point iff every alleged yes
+is true. The empty conjunction has a point in R^0. Embed each W_b in
+R^K, where K is the largest number of witness coordinates on a path,
+and set unused coordinates to zero. K is polynomial. The actual
+padded word b* is feasible. Every word greater than b* in lexicographic
+order first differs at an alleged yes where b* has no. The query at
+that position depends on their common prefix, so the alleged yes
+requires a solution to a false query. Therefore b* is the largest
+feasible word. Lower words may contain false no replies and need no
+further verification. Using ETR-INV for the individual sentences
+would give compact W_b with the same feasibility property. The
+dimension comparison only needs the common upper bound K.
+
+Write j for a word's rank in increasing lexicographic order, N=2^q
+and M0=K+1. Use the domain components
+
+    D_{j,s} = {j} x {s} x W_j x [0,1]^{M0*j} x {0}^{M0*(N-1-j)}
+
+with s=0 for every j and s=1 exactly for rejecting simulated leaves.
+Use a disjunction of explicit component formulas, with rational
+equalities on the two labels and inequalities on the listed cube
+coordinates. All coordinates are in an explicit list of length
+2+K+M0*(N-1). The number of branches is at most 2N. Even repeating
+all padding constraints for each branch costs only polynomially many
+bits. The ETR matrices can stay in sparse binary-exponent form, and
+the label constants and affine map coefficients have O(log(N+2))
+bits. Thus the HMM input is produced by a uniform deterministic
+polynomial-time many-one reduction. No oracle is used to decide which
+components to write.
+
+For W_j nonempty, real semialgebraic product dimension gives
+dim D_{j,s}=M0*j+dim W_j. Each such value is between M0*j and M0*j+K.
+These integer intervals are strictly ordered. This uses actual real
+dimension, including finite or singular witness sets. The maximum
+dimension of a finite union is the maximum dimension of its pieces.
+With zero witness or padding coordinates, the corresponding R^0
+factor is a point. The s=0 component at j* proves nonemptiness.
+
+Use the binary alphabet {1,2}, with p_j=1/4+j/(4N) the probability of
+symbol 1 in either hidden state. Set pi=(1/2,1/2) and
+A_s=[[5/8+s/8,3/8-s/8],[3/8-s/8,5/8+s/8]]. The map is rational
+affine, A_s is symmetric row-stochastic with stationary pi, and all
+entries of A_s and B are at least 1/4. A_s has eigenvalues 1 and
+lambda_s=(1+s)/4, so it is invertible. For each finite word, the
+emission factors can be taken outside the sum over hidden paths.
+The latter sum is one. The observed law is Bernoulli(p_j) product.
+The marginal separates j. Equality of s within a label is equality
+of numerical HMMs. The two values of s at a label give distinct
+transition spectra, which also rules out hidden-state relabeling.
+Hence Bad_phi is exactly the union of both copies of each nonempty
+rejecting component. Its dimension equals the domain dimension iff
+j* rejects, and otherwise is strictly smaller. The same locus arises
+if only a difference in lambda_s matters.
+
+In particular, a yes instance can have lower-dimensional bad
+components that are relatively open in Theta. The reduction depends
+on the source's dimension comparison in the parameter domain.
+The discrete image can contain bad HMMs even for a yes instance.
+The repeated fibers have dimension in the source domain, and they
+do not create rivals by themselves. These particular presentations
+have duplicated emissions and an observationally invisible mode.
+Classical generic results in an ambient family of HMMs can put such
+presentations in their exceptional set without affecting this proof.
+
+3. Upper bound and the bit cost of the dimension test
+
+For symbol a let D_a be the diagonal matrix of its emission
+probabilities, let T_a=D_a A, and form the joint block diagonal
+matrices C_a=diag(T_a,T'_a). Let e be the all-ones column of total
+hidden dimension d and v=(pi^T,-pi'^T). A word difference is
+v C_{a_1} ... C_{a_l} e because A times the ones column equals that
+column. It vanishes for all words iff there is a row subspace
+containing v, invariant under all C_a and contained in e-perp.
+In one direction take the span of the word rows. In the other,
+invariance gives the claim by induction. One can take a d-by-d
+matrix F of spanning rows with first row v, padding by zero if
+necessary, and witnesses G_a such that F C_a=G_a F and F e=0.
+This is precisely the type of existential certificate in Theorem 8.
+The word-row span stabilizes by length d-1, since it starts with
+one independent row and a same-dimension step gives invariance.
+An explicit list of words through that length can still be
+exponential. The invariant-space certificate has polynomial size.
+https://arxiv.org/html/2610.09104v1#Thmtheorem8
+
+Conjoin the two copies of the domain formula, the above equations,
+and entrywise inequality of the two numerical triples. Existentially
+bind the rival and certificate variables. The free coordinates are
+just theta. This defines Bad_phi, even when its witness fibers have
+positive dimension. To handle bit-encoded exponents, evaluate every
+sparse monomial with repeated squaring and products, and introduce
+existential gate variables with linear or quadratic constraints.
+Clear positive denominators per atom or gate equation with
+polynomial bit cost. Use the same construction for the domain
+matrix and for polynomial HMM entries in the certificate. This
+gives polynomial bounds on description size, total degree of the
+formula and integer coefficient bit lengths, and preserves the set
+in the free coordinates. For the eigenvalue variant use
+tr(A')-1 != tr(A)-1 since a two-state row-stochastic A has one
+eigenvalue 1 and the other tr(A)-1. Source inputs already describe
+maps into HMMs. A full language that rejects malformed or invalid
+encodings can test syntactic well-formedness and use one ETR query
+for a domain point violating any required output constraints.
+
+I read Koiran's author report, NC2-TR-1998-006, May 1998, §1.1
+and §3–4, via the archived author PDF. The published paper is
+J. Complexity 15(2), 227–238 (1999), DOI
+10.1006/jcom.1999.0502. The publisher PDF returned 403 in this
+environment. The author report's §1.1 covers existential
+presentations, and Theorem 6 explicitly treats bit-model polynomial
+equivalence of DIM with quartic real feasibility. The same statement
+and numbering are identified for the journal paper by Dörfler et al.,
+arXiv:2407.12528v1, Lemma 9 and Appendix D. The bit-model proof
+represents the huge integer coordinates of the generic test points
+by variables. Writing those integers in binary would invalidate the
+claimed polynomial construction.
+https://doi.org/10.1006/jcom.1999.0502
+https://web.archive.org/web/20130619110102id_/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.28.2261&rep=rep1&type=pdf
+Author report PDF SHA-256 ec6a6a6b8310ba800ac4f6cfa791834bd4ea3cc2e7f8d4e07b60656e16fa440c
+https://arxiv.org/html/2407.12528v1#A4
+
+The application to existential presentations can be reconstructed
+directly. Given S={theta | exists w alpha(theta,w)} and 1<=r<=K,
+write F(P,x) for
+
+    exists theta,w ( alpha(theta,w) and P theta=x ),
+
+where P is an r-by-K matrix of parameters. A coordinate projection
+can be guessed by constraining the rows of P to be distinct standard
+basis rows with polynomially many equations. Set p=r*K. For a fixed
+P, the projected set has interior iff a translate and positive
+dilate of each fixed test point y_1,...,y_{r+p+2} lies in it,
+when the tuple of points is chosen as in Koiran's Theorems 2–3.
+The same tuple works for every P. Interior supplies a ball which
+fits a sufficiently small copy of the finite tuple. In the converse
+Koiran's dense set of good tuples excludes false witnesses for any
+P. In the construction of those tuples the defining formula for
+goodness has a fixed number of quantifier blocks, including the
+existential witnesses in F and their negations. Its degree,
+variable count and bit parameters are polynomial after gate
+normalization. Quantifier-elimination bounds and the integer
+construction of §3.2 give a uniformly constructible polynomial-
+length arithmetic description of a good tuple. For a fixed block
+count, choose a polynomially bounded, computable B such that 2^B
+bounds both the degrees and the coefficient bit lengths after
+elimination. Take D=2^B and H=2^(2^B) as bounds on the degree and
+coefficient magnitude. Lemma 4 allows the first coordinate H+1
+and each next coordinate 1+H*(D+1)^(j-1)*previous^D. A polynomial
+number of additions and multiplications from 1 suffice, including
+repeated squaring for the large powers. Encode these operations by
+existential equations fixing their unique values as in Theorem 6.
+Thus one can existentially guess P, translation, positive scale
+and a witness for each test point, while adjoining those gate
+equations. The result is a single polynomial-size bit-model ETR
+query. At r=0 use nonemptiness directly. This construction avoids
+both quantifier elimination as an executed step and enumeration
+of coordinate subsets. It measures the projection onto theta.
+
+Binary-search the two monotone predicates dim S >= r over
+r=0,...,K, with -1 for no successful threshold. The dimension
+comparisons implement both empty-domain conventions from section 1.
+K is bounded by the bit input length because the parameter list is
+explicit, so two searches need O(log(n+2)) ETR queries, including
+the constant-query cases. The same lower and upper bounds apply to
+the two-state affine subclass and the scalar eigenvalue variant.
+
+4. Fixed box and statistical theorem
+
+In Abrahamsen–Adamaszek–Miltzow, arXiv:1704.06969v4,
+Definition 5 and Theorem 7, ETR-INV is ETR-complete with equations
+x=1, x+y=z or xy=1 on [1/2,2]. The versionless entry lists v4
+as the latest. For u in [0,1]^k set x=(1+3u)/2. The respective
+absolute residual bounds are 1, 7/2 and 3, including repeated
+variables. With r>=1 equations the draft's h=sum(f_i^2)/(16r)
+lies in [0,1] and has degree at most 4. If r=0, add an independent
+dummy variable fixed to 1. Square each sparse constant-size
+residual and sum, keeping polynomially many rational bits. Use
+the fixed description {0,1} x [0,1]^k for each growing k.
+Both states emit symbol 1 with probability p=1/2+s*h(u)/4.
+The map has degree at most 5 and keeps the earlier stationary
+positive transition parameters. Under equal symbol laws, two
+models within one branch have equal numerical triples. When
+h^{-1}(0) is empty, the cross-branch output laws differ.
+Otherwise Bad_phi is ({0} x [0,1]^k) union
+({1} x h^{-1}(0)), and has dimension k. This proves coETR
+hardness for a standard, disconnected box of known dimension,
+with a single complementary DIM query for membership. It also
+proves the same restriction for eigenvalue identification.
+https://arxiv.org/abs/1704.06969
+https://arxiv.org/pdf/1704.06969v4
+PDF SHA-256 db710c3f711d4d632e091683acaf635b8545553cd26dc4e7f5f22371e22fa098
+
+Draft lines 139–141 need an explicit pair quantifier. In the
+transcript reduction, choose any feasible rejecting label and
+one parameter from each copy. In the fixed box, choose arbitrary
+u0 on s=0 and a zero u1 of h on s=1. The equality of finite-word
+probabilities implies equality on the infinite output sigma-field,
+because cylinders generate it. For a concrete counterexample to
+unconditional pairing on the box, take the equation x=1 and u=0.
+Both branches exist, h(0)=1/64, and the symbol probabilities at
+u=0 are 1/2 and 1/2+1/256.
+
+For each such equal-law pair, consider any output-only real-valued
+estimator, possibly randomized through a common Markov kernel, and
+any finite sample length or the whole infinite path. Its
+distribution Q is common to the endpoints. For losses
+R_s=E_Q|hat_lambda-lambda_s|, R_0+R_1>=1/4, so the pair minimax
+risk is exactly 1/8 by the constant midpoint 3/8. For a prior
+of mass alpha at the first endpoint and 1-alpha at the second,
+the exact optimal Bayes risk is (1/4)*min(alpha,1-alpha). The
+lower bound follows from the pointwise triangle inequality,
+and reporting the more probable endpoint attains it. The
+equal-weight prior on the pair is least favorable and attains
+1/8. Any common-law mixture on the two branches with those
+branch masses has the same formula. A prior distributed on
+the entire parameter domain has no automatic guarantee of
+that risk. The global minimax risk over a constructed instance
+is 1/8 whenever it contains the pair, because 3/8 has that
+risk throughout the image. In the transcript construction a
+lower feasible reject component can supply the pair even in a
+generic-identifiability yes instance. In the fixed box with
+h^{-1}(0) empty, the minimum of h is positive by compactness.
+An infinite Bernoulli sample then separates the branches by its
+limiting frequency and has zero minimax risk. Finally the
+centered hidden sign Z is an A_s eigenfunction and Z^2=1, so
+E[Z_t Z_{t+l}]=lambda_s^l. The estimand is a hidden correlation
+decay eigenvalue in the same experiment used in the reduction.
+
+5. Dependent binary observations
+
+Take T=[[9/16,7/16],[7/16,9/16]] so that its eigenvalues are
+1 and 1/8, and take the independent stationary hidden product
+T tensor A_s. Starting at the uniform distribution, let the
+probability of symbol 1 be p+X_t/16, where X_t is the sign of
+the T coordinate and p=p_j. The emission range for p_j is
+within [3/16,9/16], and products of positive transition entries
+are positive. All rows are stochastic, the transition is
+symmetric and invertible, and its entries are affine in s.
+The observed marginal is p. Conditioning on the T path removes
+the A_s coordinate, so the entire observed law is a function of
+p only and the marginal separates distinct p. For every l>=1,
+conditional independence of emissions gives
+Cov(Y_t,Y_{t+l})=(1/16)^2*(1/8)^l, for Y_t the symbol-1 indicator.
+This is a dependent output process. The spectrum is
+{1,1/8,lambda_s,lambda_s/8}, with largest nontrivial eigenvalue
+lambda_s, and the invisible hidden sign retains correlation
+lambda_s^l. The bad loci and equal-law minimax proof persist.
+The same channel construction applies to the fixed-box p when
+desired, with emission probabilities still in (0,1), the same
+degree bound, and the same requirement h(u1)=0 for risk transfer.
+The general numerical-triple upper bound already covers four
+states. The written trace-based eigenvalue upper bound covers
+two states, as stated in the draft.
+
+6. Literature and local search
+
+Dörfler, van der Zander, Bläser and Liśkiewicz were already
+using DIM for generic identifiability in linear structural
+causal models. Their §6, step 1, expressly says “We could even
+use binary search.” Credit that observation together with their
+Lemma 9, Theorem 11, and Appendix D. The HMM upper bound applies
+that existing technique to the certificate in Zubia–Jansen.
+The older bit-model dimension machinery also appears in
+Bürgisser–Cucker, Foundations of Computational Mathematics
+9 (2009), 135–170. The compendium arXiv:2407.18006v1,
+§2.4 and entry A30, documents this lineage. The standard
+equivalence proof by a reachable linear span belongs to the
+probabilistic/weighted automata tradition, with Tzeng (1992);
+use source Theorem 8 for its existential matrix form.
+https://arxiv.org/html/2407.12528v1#S6.I1.i1
+https://doi.org/10.1007/s10208-007-9006-9
+https://arxiv.org/html/2407.18006v1#S15.I30
+
+Credit Krentel's OptP treatment of lexicographic optimization
+and oracle simulations (JCSS 36 (1988), 490–509) and Wagner's
+bounded-query/optimum-comparison framework (TCS 51 (1987),
+53–80, and Bounded Query Computations, 1988). Verified the
+bibliographic records and the explanation of Krentel's
+yes/no asymmetry in arXiv:2209.08731, §1.3, plus the
+OptP and logarithmic-query history in arXiv:2111.02296.
+The manuscript's new step is to realize the polynomially
+bounded transcript order in relative real dimensions and to
+make the rejecting components the numerical-HMM bad locus.
+Credit the standard equal-law two-point minimax argument as
+the identical-distribution case of Le Cam's method.
+https://doi.org/10.1016/0022-0000(88)90039-6
+https://doi.org/10.1016/0304-3975(87)90049-1
+https://doi.org/10.1109/SCT.1988.5286
+https://arxiv.org/abs/2209.08731
+https://arxiv.org/abs/2111.02296
+
+ArXiv searches on the exact title, HMM identifiability hardness,
+and generic HMM identification, plus an indexed citation query
+for arXiv:2610.09104, found no earlier resolution at the same
+quantifiers. Allman–Matias–Rhodes, arXiv:0809.5032v2, Theorem 6,
+is generic identifiability of HMM parameters in their model
+from a finite marginal. Abraham–Gassiat–Naulet, arXiv:2306.16293,
+study minimax HMM learning near the i.i.d. boundary.
+arXiv:2609.06735 studies finite summaries for generator
+epsilon-machines and arXiv:2610.13951 studies minimal realization
+of a coarse Markov dynamics. These are different theorems.
+Read-only content searches of the local trureturing tree and
+its Mathlib package found no exact match for the source ID,
+authors, or relevant HMM complexity/identifiability strings.
+The anchor directory contains the dispatcher proposal and a
+sibling work target for the same question. The sibling target
+is parallel research context. These searches establish the
+observed search record, with literature-wide priority unverified.
+https://arxiv.org/abs/0809.5032v2
+https://arxiv.org/abs/2306.16293
+https://arxiv.org/abs/2609.06735
+https://arxiv.org/abs/2610.13951
+
+7. Exact replay
+
+From the work target, python3 replay.py exited 0 under Python
+3.9.6 and printed the following.
+
+    Exact tests passed on 138 oracle trees, dimension padding and minimax midpoint.
+
+That supplied check exhausts depth 1–3 truth trees and checks
+the given dimension padding and midpoint with exact arithmetic.
+The independent arguments above establish the unbounded results.
+The supplemental command below checks early halt with true
+padding versus an off-path clock failure, checks concrete HMM
+word probabilities and product-chain covariances using rational
+arithmetic, and replays the fixed-box counterexample. It needs
+only Python's standard library.
+
+python3 - <<'PY'
+from fractions import Fraction as F
+from itertools import product
+from math import prod
+
+# The root query is false. Reply 0 halts and pads with a true query.
+# Reply 1 exhausts its clock and pads with a true query.
+truth = {(): 0, (0,): 1, (1,): 1}
+feasible = [
+    b for b in product((0, 1), repeat=2)
+    if all(bit == 0 or truth[b[:i]] == 1 for i, bit in enumerate(b))
+]
+assert max(feasible) == (0, 1)
+
+def transition(s):
+    diag = F(5 + s, 8)
+    return ((diag, 1 - diag), (1 - diag, diag))
+
+def word_probability(A, emissions, word):
+    row = [F(1, len(A)) for _ in A]
+    for symbol in word:
+        row = [
+            sum(row[i] * (emissions[i] if symbol else 1 - emissions[i]) * A[i][j]
+                for i in range(len(A)))
+            for j in range(len(A))
+        ]
+    return sum(row)
+
+for j in range(2):
+    p = F(1, 4) + F(j, 8)
+    T = ((F(9, 16), F(7, 16)), (F(7, 16), F(9, 16)))
+    states = list(product(range(2), repeat=2))
+    emission = [p + F(2*x - 1, 16) for x, _ in states]
+    chains = []
+    for s in range(2):
+        A = transition(s)
+        chains.append([[T[x][a]*A[z][b] for a, b in states] for x, z in states])
+        assert A[0][0] - A[0][1] == F(1 + s, 4)
+        assert all(sum(row) == 1 and min(row) > 0 for row in chains[-1])
+    for length in range(6):
+        for word in product((0, 1), repeat=length):
+            probs = [word_probability(transition(s), [p, p], word) for s in range(2)]
+            assert probs == [prod(p if bit else 1-p for bit in word)] * 2
+            assert word_probability(chains[0], emission, word) == word_probability(chains[1], emission, word)
+    for lag in range(1, 5):
+        for chain in chains:
+            joint = sum(word_probability(chain, emission, (1, *middle, 1))
+                        for middle in product((0, 1), repeat=lag-1))
+            assert joint - p*p == F(1, 16)**2 * F(1, 8)**lag
+
+h = (F(1, 2) - 1)**2 / 16
+assert h == F(1, 64)
+assert F(1, 2) + h/4 == F(129, 256)
+print("Supplemental exact checks passed.")
+PY
+
+Reviewed input SHA-256
+proof.txt  c508b6561e0b8910c9d6811399b8c77ab3d3d7718c7f6b3763b001b09c923308
+replay.py  2a1d75b1c05c2498f21a118e7d698104f52dab28f26bf95be56bd1d65ffb258d

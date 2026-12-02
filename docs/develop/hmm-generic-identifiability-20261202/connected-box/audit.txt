@@ -1,0 +1,364 @@
+Independent audit of the injective connected-box hardness theorem
+2026-12-02
+
+Audited manuscript
+../hmm-generic-identification-hardness-20261202/proof.txt
+SHA-256 e4889a1bbbfa3cbcdaad3e23d019bf54eff4e1ad2ad071397ef7d3a94bd13415
+
+Verdict: PASS. Theorem 2 and the eigenvalue/minimax transfer withstand the
+checks below. The quantitative estimates, full-dimensional bad set and
+polynomial-time many-one reduction are valid as stated. The fixed-shape
+membership argument is supported by Dörfler et al.'s explicit bit-model
+formulation of Koiran's dimension theorem. There is one source-access
+qualification concerning the original Koiran paper, detailed in §6.
+No mathematical repair is required.
+
+1. Exact source problem and prior filing
+
+I independently retrieved Zubia–Jansen, arXiv:2610.09104v1, and read
+Definitions 1–5, the encoding paragraph, equation (15), Problem 36,
+Theorem 37, §8 and Appendix H. Definition 5 permits rational polynomial
+entry maps on semialgebraic domains. The explicit encoding counts the
+parameter and entry lists and uses binary rational coefficients and
+monomial exponents. Equation (15) quantifies over a rival in the given
+family, demands equality of all output-word probabilities, and excludes
+rivals having identical numerical HMM entries. Problem 36 asks exactly
+whether dim Bad_phi < dim Theta. Section 3.6 measures dimension by
+coordinate projections with nonempty interior. The constructed cube is
+nonempty, so Appendix H's empty-domain acceptance convention is immaterial.
+The original §8 expressly leaves hardness of both local and generic
+identifiability open. Its Theorem 37 gives the general-domain upper
+bound ∃∀ℝ ∩ ∀∃ℝ. The manuscript's reduction applies directly to the
+generic clause, using a variable-dimensional box and a growing alphabet.
+https://arxiv.org/html/2610.09104v1#S7.SS3
+https://arxiv.org/html/2610.09104v1#S8
+https://arxiv.org/html/2610.09104v1
+
+I also retrieved the live issue #26566 body and metadata through the
+read-only GitHub API. The issue was filed 2026-11-04T17:09:20Z and was
+OPEN with zero comments when read. Its nominated answer is both ∃ℝ-hard
+and ∀ℝ-hard for unrestricted nonempty semialgebraic domains, with two
+hidden states, two observation symbols, degree-at-most-two entry maps,
+entries in [1/4,3/4] and nonsingular transitions. The mathematical outline
+places arbitrary feasibility equations in the domain and activates
+components that change the dimension comparison. It contains concrete
+prior reductions for the unrestricted hardness claim. The filing's own
+scope paragraph says it leaves local identifiability open and does not
+claim a completeness classification. Its final paragraph expressly
+excludes connected domains and exact completeness, as well as simple
+or rectangular parameterizations and minimal models. The connected-box
+theorem addresses those first two excluded properties and additionally
+ensures injectivity. Its alphabet and degree restrictions differ from
+those of the filing. The prior mathematical overlap and the issue's
+formal settlement status are distinct questions. This scope comparison
+establishes that this particular filing does not already settle the
+connected-box result. It does not establish exhaustive literature priority.
+https://github.com/the-omega-institute/trureturing/issues/26566
+
+2. ETR-INV residual and JPT positive-minimum bound (8)–(9)
+
+I checked Abrahamsen–Adamaszek–Miltzow, arXiv:1704.06969v4, PDF p. 11.
+Definition 5 uses exactly the three displayed equation types with all
+variables in [1/2,2]. Theorem 7 states ∃ℝ-completeness. Reindexing only
+the names that occur in the equations preserves feasibility and makes
+k polynomially bounded by the explicit input length. Padding by an
+unused coordinate and an independent variable fixed to 1 if needed
+preserves feasibility and permits k >= 2 and r >= 1. The substitution
+x_i=(1+3u_i)/2 is an affine bijection of unit intervals onto [1/2,2].
+The absolute residual bounds 1, 3 and 7/2 are correct. Therefore h is a
+nonnegative quartic, h <= (7/2)^2/16 = 49/64, and h=0 is equivalent
+to satisfying all equations. Compactness gives min h > 0 for an
+infeasible instance.
+https://arxiv.org/pdf/1704.06969v4
+
+I independently read the rendered JPT Theorem 1 (arXiv:1112.0544).
+For a compact connected component C of the basic closed set in R^n
+with m integer defining polynomials and an integer objective, all of
+degree <= even d and coefficient absolute values <= H, its nonzero
+minimum has absolute value at least
+
+    (2^(4-n/2) max{H,2n+2m} d^n)^(-n 2^n d^n).
+
+The proof uses exactly this exponent and height/constraint factor.
+In the application, n=k, m=2k, d=4. The cube is compact, connected,
+and is the entire basic closed set defined by u_i >= 0 and 1-u_i >= 0.
+All defining coefficients have height 1. Because the substitution has
+half-integer coefficients, every 4f_j is an integer polynomial. The
+coefficient l1 norm of x_i is 2. The triangle and product inequalities
+bound the l1 norms of 4(x_i-1), 4(x_i*x_j-1), and 4(x_i+x_j-x_l)
+by 12, 20, and 24 respectively, even when names repeat. Hence the
+height of P = sum_j (4f_j)^2 = 256r h is at most 576r. Both H and
+2n+2m=6k are bounded by B = max(576r,6k). With E=k*8^k and b(B)
+the binary length of B, JPT gives
+
+    min P >= (2^(4-k/2) B 4^k)^(-E)
+          >= 2^(-E(4+b(B)+2k)).
+
+Indeed log_2(B) < b(B) and -k/2 <= 0, and the exponent -E is
+negative. Since 256r <= 2^(8+b(r)), dividing by 256r proves (9)
+with precisely L=E(4+b(B)+2k)+8+b(r). The source applies to an
+objective of degree at most d and does not require an interior
+minimizer or nonsingularity of the optimizing constraints.
+https://arxiv.org/html/1112.0544
+
+Bit complexity also checks. Set C0=4+b(B)+2k. Since B>=576r,
+8+b(r) <= C0, so L <= 2*k*2^(3k)*C0. Consequently
+
+    N=b(L) <= 3k+1+b(k)+b(C0).
+
+Thus N=O(k+log(k+log(r+1))) and is polynomial in the explicit input
+length. Computing B and C0 uses ordinary binary arithmetic, and
+multiplication by 8^k uses a shift of 3k bits. Computing L and its
+bit length is polynomial time. The bound 2^(-L) and the exact
+chain solution have potentially doubly exponential denominators,
+but neither is written in the reduction. Only N small-coefficient
+chain coordinates are written. This is an actual polynomial-time
+construction of the explicit rational-polynomial lists.
+
+3. Chained tolerance equivalence (10)–(11)
+
+For t_i=z_i/4 in [0,1/4], t_0=1/4, let a_i=(1/4)^(2^i).
+All exact chain coordinates z_i=4a_i lie strictly between 0 and 1.
+If h(u)=0 then H=0<T=a_N^2/16, giving the forward implication.
+Conversely suppose H<T. Since H>=0, t_N>0, and each squared residual
+is bounded by H<T=t_N^2/16. Therefore
+
+    |t_i - t_(i-1)^2| < t_N/4.
+
+On [0,1/4], |x^2-y^2| = |x-y|(x+y) <= |x-y|/2. Writing
+e_i=|t_i-a_i|, e_0=0, yields e_i < t_N/4 + e_(i-1)/2. Iteration
+gives e_N < (t_N/2)(1-2^(-N)) < t_N/2. In particular t_N<2a_N.
+Since N=b(L), 2^N>L. We obtain
+
+    h(u) <= H < T < a_N^2/4 = 2^(-4*2^N-2) < 2^(-L).
+
+This contradicts the positive-minimum bound on infeasible inputs.
+The constants, strict inequalities, and exponent arithmetic all agree.
+The argument handles approximate chain solutions with arbitrary
+correlated errors. Their total squared error controls each local
+error and bounds the final scale in terms of the exact chain.
+If T=0, H must be positive, because H=0 would enforce the exact
+chain and t_N=a_N>0.
+
+4. Construction, affine inverse and exact bad set (12)–(14)
+
+Write q=k+N and Theta=[0,1]^(1+q) with parameters (s,w). In (3),
+A_s is symmetric stochastic with entries in [1/4,3/4], pi=(1/2,1/2)
+is stationary, and its eigenvalues are 1 and (1+s)/4. Its determinant
+is (1+s)/4>0. The emission dimension m=q+2 is correct: v has q+1
+coordinates. Each chain residual has magnitude <=1/4, so H<=49/64+N/16
+and 0<=T<=1/256. Equation (12)'s Q obeys
+
+    -1/1024 <= -T/4 <= Q(s,w) <= H <= 1+N.
+
+Thus every v coordinate is in [0,1] and (4) makes all emissions
+strictly positive. In particular p_i is in [1/(2m),1/m] for i<m,
+and p_m>=1/m with p_m<1. With identical emission rows, D_a=p_a I,
+and multiplying the forward matrices yields the iid product law.
+One-symbol probabilities recover p, hence v. This verifies the
+observation equivalence used by the reduction exactly for the
+source's emit-then-transition convention.
+
+The degree of H is <=4, that of T <=2, and Q has degree <=5.
+The affine transformations and final row-sum completion preserve
+this bound. There are O(r+N) uncollected terms in H, since each
+ETR-INV equation and each chain residual has bounded support.
+Each coefficient is obtained using rational arithmetic with denominators
+bounded by products of fixed powers of 2 and polynomial-size integers
+r, N+2, and 2m. The O(m) entry and domain lists and their indices can
+be constructed in polynomial bit time, including collection of terms.
+
+The numerical HMM inverse is explicit and affine on the image:
+
+    s=8 A_11-5,    w_i=2m B_(1,i)-1   (1<=i<=q).
+
+In particular, phi is injective, with a continuous semialgebraic
+inverse. The standard invariance of semialgebraic dimension under
+semialgebraic bijections also transfers the dimension comparison
+into the numerical model image. A stronger direct observation is
+that this map and its affine inverse are Lipschitz on the compact
+domain and image, respectively. The proof of Problem 36 only needs
+the comparison in parameter space.
+
+Equal output laws force w'=w and Q(s',w)=Q(s,w). The factorization
+
+    Q(s,w)-Q(s',w)=(s-s')[H+T(s+s'-1)]
+
+is exact. By injectivity a distinct numerical rival has s'!=s.
+For T=0, H>0 excludes such a rival. For T>0, equality forces
+s+s'=c=1-H/T. If H>=T, then c<=0, and nonnegative s,s' cannot
+form a distinct pair (at c=0 only s=s'=0 is possible). If H<T,
+then 0<c<=1. For fixed s, the only possible distinct partner is
+s'=c-s. It lies in [0,1] exactly for 0<=s<=c, and differs from
+s exactly for s!=c/2. This verifies the whole bad set (14), including
+s=0,c and the excluded fold midpoint. Spectra differ whenever s'
+!=s, so a hidden-state permutation cannot produce these rivals.
+
+For feasible systems, strict feasibility of H<T at the exact chain
+point creates a relatively open neighborhood in the cube. Even if
+every zero of h is on the boundary, density of (0,1)^q and continuity
+of H-T give an interior w0 satisfying H<T. On the open region H<T
+we have T>0 and c continuous and positive. The point (c(w0)/4,w0)
+is in the ambient open set
+
+    w in (0,1)^q, H(w)<T(w), 0<s<c(w)/2,
+
+which is contained in Bad_phi. Its full ambient dimension is q+1.
+For infeasible systems (11) makes Bad_phi empty. The conclusion
+is therefore dim Bad_phi < dim Theta precisely for infeasible
+ETR-INV instances. Complement-ETR-INV yields ∀ℝ-hardness. For a
+total binary word reduction, detect malformed instances by syntax
+and map them to a fixed infeasible system (e.g. x1=1, x1+x1=x1,
+with an unused coordinate). This system gives a valid YES output.
+The membership check is in §6 of this audit.
+
+5. Hidden eigenvalue and exact minimax risk (§4 of manuscript)
+
+For the symmetric two-state transition (3), encoding the hidden state
+by +/-1 gives conditional next-step mean lambda_s times the current
+state. Stationarity gives mean zero and unit second moment, so the
+lag-l autocorrelation is lambda_s^l by the tower property. Output
+equivalence implies equality of the numerical emissions, and pi is
+fixed. Hence unequal numerical HMMs in an output fiber are exactly
+those with distinct s and therefore distinct lambda_s. Bad_lambda
+and Bad_phi coincide. The same is true for every fixed positive lag
+because lambda^l is strictly increasing on [1/4,1/2].
+
+For a feasible input in the box, take an exact zero u and the exact
+chain. Then H(w*)=0, Q(0,w*)=Q(1,w*)=0. The endpoint models induce
+identical one-sided infinite observation laws (the identical iid
+product measure), with eigenvalues a=1/4 and b=1/2. A randomized
+estimator using the sample or the infinite sequence has the same
+law V under both. By the triangle inequality and expansion of squares,
+
+    max(E|V-a|, E|V-b|) >= (b-a)/2 = 1/8,
+    max(E(V-a)^2, E(V-b)^2) >= (b-a)^2/4 = 1/64.
+
+These inequalities also hold for infinite risks. The constant estimator
+(a+b)/2 attains both upper bounds uniformly over the entire family.
+Thus the claimed minimax risks are exact for every n and infinite
+observation. The two-component construction also has the corresponding
+endpoint pair directly from (6)–(7). For a fixed positive lag the
+endpoint interval [a^l,b^l] gives the same exact argument.
+
+For an infeasible input, the fiber calculation implies lambda is
+constant on p-fibers. Compactness of Theta and continuity of p and
+lambda imply the induced function g on p(Theta) is continuous: if a
+sequence of p-pairs converges together while lambda differences
+stay bounded below, a convergent parameter-subsequence pair would
+contradict fiber constancy. Its modulus omega(delta) tends to zero
+by compactness. Given empirical frequencies p_hat, choose a nearest
+point of p(Theta) in sup norm and use its lambda, with existence by
+compactness and measurability from the finite range of p_hat at each
+sample size. On ||p_hat-p||_infty<=epsilon the selected p differs
+from p by at most 2epsilon. Each coordinate is the average of iid
+Bernoulli observations, with variance <=1/(4n), so Chebyshev and a
+union bound give probability <= m/(4n epsilon^2) for the exceptional
+event. Everywhere the loss is bounded by (1/4)^j. This proves the
+stated risk upper bound, with epsilon=n^(-1/4) yielding convergence
+uniformly over each fixed constructed family. The constant m depends
+on the input. For the infinite experiment, the strong law recovers
+p almost surely for each parameter, and the continuous g on the
+compact attainable p-set yields a measurable estimator (with an
+arbitrary constant on the exceptional event). Its uniform risk is
+zero. The minimax statements require no consistent estimator with a
+polynomial discovery or sample-complexity bound.
+
+6. Fixed-shape ∀ℝ membership (§5 of manuscript)
+
+The forward-space certificate is independently valid. For a pair of
+HMMs, r0 R_w e equals the difference of their word probabilities,
+including the empty word. The equations r0=cF, Fe=0 and F R_a=U_a F
+imply by induction that r0 R_w is in the row space of F, which
+annihilates e. Conversely, use a basis of span{r0 R_w : w in Sigma*}
+and pad with zeros. That space is invariant under right multiplication
+by R_a and annihilates e under equivalence. Coefficients expressing
+r0 and each row of F R_a furnish c,U_a. No rank restriction is
+needed. The explicit lists in the source ensure d and m are bounded
+by input length. There are O(md^2) entries in the certificate and
+O(md^3) scalar summands in expanded matrix products. Entry evaluation
+can be encoded by polynomially many existential arithmetic gates,
+including repeated squaring for binary exponents. The rival parameters
+and these gate/certificate variables are bound, leaving precisely theta
+free in an existential real formula defining Bad_phi. The entrywise
+inequality disjunction enforces source numerical inequality.
+
+I independently retrieved Dörfler–van der Zander–Bläser–Liśkiewicz,
+On the Complexity of Identification in Linear Structural Causal Models,
+arXiv:2407.12528, Lemma 9 and Appendix D. Lemma 9 explicitly states
+that DIM (dim S >= d) is ∃ℝ-complete, also for sets described by an
+existentially quantified formula. Appendix D explicitly justifies the
+bit model (Koiran Theorem 6, DIM and 4FEAS equivalence) and the input
+representation (Koiran §1.1 explicitly includes existential formulas).
+This is exactly the dimension-threshold operation required here.
+Zubia–Jansen §7.3 and Appendix H use the same operation on Bad_phi.
+The original Koiran publication was verified bibliographically, but
+its full text remained unavailable in this audit: the publisher PDF
+returned HTTP 403, the two HAL document endpoints returned HTML, and
+the two CiteSeerX PDF endpoints returned HTTP 404. Accordingly the
+original §1.1/Theorem 6 wording has not been directly verified here.
+The expressly stated DIM consequence and representation guarantee in
+the later primary paper are sufficient for the cited membership step.
+https://arxiv.org/html/2407.12528
+https://doi.org/10.1006/jcom.1999.0502
+
+For the cube, its dimension D is the ambient parameter count, known
+from the explicit list. For the two-component shape it is k+1 by
+coordinate projection. Thus the complement problem on valid inputs
+is a single DIM query dim Bad_phi >= D, reducible in polynomial time
+to ETR. Use DIM on the projection described by the existential formula,
+with theta free and certificates quantified, so auxiliary variables do
+not enter the dimension being measured. ∀ℝ membership follows by
+complementation, and the many-one lower bound gives completeness.
+For the eigenvalue version with (3) fixed, the numerical inequality
+can be replaced by s'!=s. For promised-valid inputs this establishes
+the upper bound directly, while the manuscript also describes a total
+language with syntactically prescribed domains. Invalid stochasticity,
+positivity, stationarity, or nonsingularity has a real witness in the
+specified domain. For invertibility one can use a nonzero null vector
+(or a vanishing determinant in the two-state case). Failure of
+injectivity has a pair of distinct parameters giving identical entries.
+A degree violation and malformed syntax can be detected in polynomial
+time using the explicit collected monomials and their binary exponents.
+All invalidity tests belong to ∃ℝ and can be joined disjunctively to
+the complement of generic identifiability. This verifies total-language
+membership including the pointwise and injectivity restrictions.
+For unrestricted semialgebraic domains the domain dimension is itself
+an input-dependent threshold problem. The manuscript correctly limits
+the completeness claim to the prescribed domain shapes.
+
+7. Independent exact arithmetic check
+
+I ran an in-memory Python Fraction check on the ETR-INV system
+x1=1, x1+x1=x2. Its only solution is x=(1,2) and u=(1/3,1), hence
+it tests the solution-boundary issue without an interior zero. For
+k=r=2 the actual integers are B=1152, L=2442, N=12, m=16. The
+exact chain has a_N=2^(-8192). Replacing u_2=1 by 1-a_N/8 while
+keeping the chain exact gives H=9a_N^2/8192 < T=a_N^2/16, with
+all coordinates of w in the interior. The rational partner pair
+s=c/4, s'=3c/4 has identical emission vectors and distinct transition
+matrices. I also checked stochasticity, positivity, the explicit
+affine inverse, and the exact endpoint pair using the unperturbed
+boundary solution. Synthetic rational H,T checks covered T=0<H,
+H=T>0, H>T>0, H=0<T, and 0<H<T, with s=0,1 and a grid including
+midpoints. All assertions passed. These examples supplement the
+universal proofs in §§2–6 of this audit.
+
+8. Terminal conclusion
+
+PASS — The connected-unit-box reduction proves ∀ℝ-completeness of
+Problem 36 on the stated prescribed domain shape, even with injective
+rational entry maps of degree <=5, two states, strictly positive
+probabilities, stationary initialization and nonsingular transition
+matrices. All output fibers in this construction have cardinality at
+most two. The ambiguity arises from rank-one emissions and concerns
+global equivalence inside the given family. The problem of hardness
+of local identifiability in the original paper remains separate and
+outside these proofs. The unrestricted generic hardness claim has
+prior overlap with #26566, whose explicit scope leaves connected
+domains and exact completeness open. The eigenvalue transfer and exact
+minimax risks (absolute 1/8, squared 1/64) are correct, with convergence
+to zero on infeasible inputs. The Koiran source-access qualification
+is recorded above. No Lean execution or Git writes were performed.
+Only the requested audit and terminal conclusion are saved. No worktree,
+download package or intermediate artifact was created.

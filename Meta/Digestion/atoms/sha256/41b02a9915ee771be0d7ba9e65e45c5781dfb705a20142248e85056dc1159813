@@ -1,0 +1,12 @@
+### Dimension thresholds
+
+For two models on the same alphabet take $R_a=\operatorname{diag}(D_aA,D'_aA')$, $r_0=(\pi,-\pi')$ and an all-ones column $e$ of the combined state dimension. Their word probabilities agree exactly when there are a square matrix $F$ of that dimension, a row $c$, and one square matrix $U_a$ per symbol satisfying
+
+$$
+r_0=cF,\qquad Fe=0,\qquad FR_a=U_aF\quad(a\in\Sigma).
+$$
+
+The rows of $F$ then span an invariant space containing $r_0$ and annihilating $e$. In the other direction use a basis of the span of the rows $r_0R_w$ over all words $w$, padded with zero rows. Use existential variables for the coefficients and all entry evaluations, including repeated-squaring gates for binary exponents. Membership of the parameter and rival in $\Theta$ and a disjunction of entry differences give an existential description of $\operatorname{Bad}_\phi$ of polynomial length, with just $\theta$ free. For two-state transitions use the difference of the traces in the scalar variant. A point of $\Theta$ that violates the required HMM conditions supplies an existential invalidity certificate, and the affine and prescribed-size restrictions can be checked on the lists.
+
+Koiran's dimension result in its bit-model threshold form supplies a polynomial-size ETR sentence for $\dim S\ge r$ when $S$ is given by an existential formula. Apply it to the free-coordinate sets $\Theta$ and $\operatorname{Bad}_\phi$. Binary search each dimension in $\{-1,0,\ldots,K\}$, which uses $O(\log(n+2))$ total calls since $K$ is explicitly listed. Compare the dimensions and apply the chosen empty-domain convention. This is the threshold used in Zubia–Jansen Appendix H. Dörfler et al. state it in Lemma 9 and Appendix D and mention binary search for the analogous dimension step in §6. [Koiran, Theorem 6](https://doi.org/10.1006/jcom.1999.0502) · [Dörfler et al.](https://arxiv.org/html/2407.12528v1#A4) · [Zubia–Jansen, Appendix H](https://arxiv.org/html/2610.09104v1#A8)
+

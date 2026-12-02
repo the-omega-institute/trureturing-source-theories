@@ -1,0 +1,18 @@
+### Oracle transcripts and the affine HMM
+
+Fix a deterministic oracle machine for a language in the class and polynomial time and $q=O(\log(n+2))$ query clocks sufficient for its actual execution. Simulate each of the $N=2^q$ padded binary answer words in lexicographic order with $0<1$. Pad unused slots by true queries, reject overrunning paths, and replace a malformed ETR query by a false one. For word $j$, take $W_j$ to be the realization set of only its yes queries, with disjoint witness variables. A conjunction with no queries lives on a one-point space. Pad the witness spaces to a common ambient dimension $K$ by forcing extra coordinates to zero.
+
+The greatest index $j_*$ with nonempty $W_{j_*}$ is the actual padded answer word. The actual positive answers have witnesses. At the first differing position of any larger word the query is the same by determinism, the actual answer is no, and the simulated yes therefore makes its witness set empty. This uses the yes-witness asymmetry of lexicographic oracle optimization in the work of Krentel and Wagner. [Krentel](https://doi.org/10.1016/0022-0000(88)90039-6) · [Wagner](https://doi.org/10.1016/0304-3975(87)90049-1)
+
+Set $M=K+1$. For $j=0,\ldots,N-1$, let $C_j$ be the cube in $\mathbb R^{M(N-1)}$ with its first $Mj$ coordinates free in $[0,1]$ and the rest zero. Include a component $(j,0,W_j,C_j)$ for every path and a component $(j,1,W_j,C_j)$ precisely for a rejecting path. This finite union has a polynomial-size explicit semialgebraic description. At a realized label the component dimension is $Mj+\dim W_j$, in $[Mj,Mj+K]$. These intervals are strictly ordered. The all-zero word has no yes requirements, so the domain is nonempty.
+
+Use uniform initialization and give both hidden states Bernoulli emission probability $p_j=1/4+j/(4N)$ for symbol $1$. Put
+
+$$
+A_s=\begin{pmatrix}5/8+s/8&3/8-s/8\\3/8-s/8&5/8+s/8\end{pmatrix},
+\qquad
+\lambda_s=(1+s)/4.
+$$
+
+All entries are affine on the supplied coordinates. Both states have the same emission law, so all output words have the Bernoulli product law at $p_j$. The marginal separates labels. At a fixed label, equality of $s$ gives the same triple, and distinct $s$ gives distinct transitions and eigenvalues under the same observation law. Thus precisely the realized rejecting labels contribute bad points. The maximal dimension is attained at $j_*$, where the comparison is strict exactly when the simulated path accepts. The proof works for either bad set. The number of paths, their witness lists and the dimensions of the cubes are polynomially bounded. [Full classification proof](../hmm-generic-identifiability-20261202/full-complexity/proof.txt)
+

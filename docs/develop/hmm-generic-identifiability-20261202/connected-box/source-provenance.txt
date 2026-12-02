@@ -1,0 +1,180 @@
+Source and priority notes
+Checked 2026-12-02, Singapore time
+
+Problem statement
+
+Markel Zubia and Nils Jansen, On the Computational Complexity of Hidden
+Markov Model Identification, arXiv:2610.09104v1. The arXiv record lists
+only v1, submitted 2026-10-06 at 20:54:08 UTC. Read the rendered
+primary text and cross-checked the PDF. Definitions 1–5 in §§3.2–3.3
+specify the labeled stochastic tuple, emit-then-transition timing,
+same-alphabet equality on every word, and rational polynomial entry
+maps with explicitly encoded semialgebraic domains. The sparse
+polynomial lists have binary rational coefficients and exponents.
+Section 3.6 defines dimension by coordinate projections with
+nonempty interior. Equation (15) and Problem 36 on PDF p. 14 use
+distinct numerical HMMs in the same family and measure the bad set
+in parameter space. Definition 18 gives the separate hidden-state
+permutation criterion. Sections 7.3 and 8 explicitly give the generic
+decision problem and leave its hardness open in v1. Appendix H
+assigns dimension −1 to the empty set and separately accepts empty
+domains. The domains in the manuscript are always nonempty.
+https://arxiv.org/abs/2610.09104v1
+https://arxiv.org/html/2610.09104v1#S7.SS3
+https://arxiv.org/html/2610.09104v1#S8
+https://arxiv.org/pdf/2610.09104v1
+
+Proof ingredients and their scope
+
+- Abrahamsen, Adamaszek and Miltzow, The Art Gallery Problem is
+  ∃ℝ-complete, arXiv:1704.06969v4, p. 11, Definition 5 and Theorem 7.
+  Read the PDF and checked the variable interval [1/2,2], the three
+  equation forms, and the feasibility completeness theorem.
+  https://arxiv.org/pdf/1704.06969v4
+
+- Jeronimo, Perrucci and Tsigaridas, On the Minimum of a Polynomial
+  Function on a Basic Closed Semialgebraic Set and Applications,
+  arXiv:1112.0544, Theorem 1. Checked the exact height, degree and
+  constraint-count dependence in the rendered theorem. It applies
+  to integer polynomials on a compact connected component of a
+  basic closed set. The manuscript clears denominators before
+  applying it and derives the tolerance using a chain of squarings.
+  https://arxiv.org/html/1112.0544
+  https://doi.org/10.1137/110857751
+
+- Zubia–Jansen, Theorem 8 and Appendix H, give the polynomial-size
+  HMM equivalence certificate and the general generic upper bounds.
+  Section 4 places the invariant forward-space method in the line
+  of Paz (1971), Tzeng (1992), and Kiefer–Wachter (2014). The latter
+  use a related existential certificate for probabilistic-automata
+  minimization. The manuscript proves the HMM certificate directly.
+  https://arxiv.org/html/2610.09104v1#S4
+  https://arxiv.org/html/1404.6673
+
+- Koiran, The Real Dimension Problem Is NPR-Complete, J. Complexity
+  15 (1999), 227–238, §1.1 and Theorem 6. Dörfler, van der Zander,
+  Bläser and Liśkiewicz, On the Complexity of Identification in
+  Linear Structural Causal Models, Lemma 9 and Appendix D, state
+  the consequence needed here for existential input formulas in
+  the discrete bit model. Read that statement and Appendix D in
+  the Dörfler et al. primary PDF, along with Theorem 11 on the
+  general comparison of dimensions. Zubia–Jansen Appendix H
+  explicitly uses this same version. The Koiran paper was
+  bibliographically verified. The publisher and HAL document
+  endpoints did not yield the original full text during this check.
+  https://doi.org/10.1006/jcom.1999.0502
+  https://arxiv.org/pdf/2407.12528
+  https://proceedings.neurips.cc/paper_files/paper/2024/hash/b588d9b67932b459ea66ff6e2804c6b3-Abstract-Conference.html
+
+- Allman, Matias and Rhodes, Ann. Statist. 37 (2009), Theorem 6,
+  study generic identification of the parameters of stationary HMMs
+  in their usual model space, up to hidden-state labels. Their
+  sufficient observation length is 2l+1 when
+  binom(l+m−1,m−1) ≥ n. Gassiat, Cleynen and Robin's full-text
+  identifiability theorem assumes full-rank transitions and
+  linearly independent emission distributions. Those are
+  mathematical identification theorems for specified model classes.
+  Problem 36 is a decision problem whose input is a family. The
+  reductions here have rank-one emission matrices throughout.
+  https://arxiv.org/pdf/0809.5032v2
+  https://arxiv.org/html/1306.4657
+
+Priority and repository screen
+
+- The closest prior item is trureturing issue #26566, created
+  2026-11-04 at 17:09:20 UTC, open and with no comments at review.
+  Its body already gives explicit ∃ℝ-hardness and ∀ℝ-hardness
+  reductions for Problem 36 with two states, binary outputs and
+  degree-two entry maps. It puts feasibility into the domain
+  formula and changes the dimensions of the available components.
+  Its elementary construction and stated dimension calculation
+  constitute prior overlap for the general-domain hardness claim,
+  irrespective of the issue's formal acceptance status. Its stated
+  restrictions leave fixed connected boxes and their upper bounds
+  open. The experiment commit linked in the issue predates the
+  filing by about two minutes and contains check.py, which was
+  retrieved by exact SHA and matched the issue's reported file
+  SHA-256. The experiment commit is a companion to that construction.
+  https://github.com/the-omega-institute/trureturing/issues/26566
+  https://github.com/the-omega-institute/trureturing-experiments/commit/4768d855708ebbcbde82edf3986ae410508b747c
+
+- Main trureturing dev and the local main tree were both
+  832953584b9085aa0c5b85f68027fd2592fef54b. Searched the local source,
+  problems, library, blueprint and docs using the source identifier,
+  authors and HMM/generic-identifiability terms. GitHub code and
+  issue/PR queries confirmed #26566 as the matched same-problem item.
+  Nearby identifiability hits concern other observation models. No
+  matching merged theorem or later implementation PR surfaced in
+  these searches. The recursive GitHub tree response was truncated,
+  so that response alone gives limited path coverage. The local
+  binary-machine PolyTime and PolyRed definitions are related
+  infrastructure for formal work.
+  https://github.com/the-omega-institute/trureturing/tree/832953584b9085aa0c5b85f68027fd2592fef54b
+
+- Theory dev and its local checkout were both
+  ea142768b5be2ea7a71f2e3a386af704f89d9d57. Source-ID and
+  author/target name searches and GitHub issue/PR searches
+  found no same-problem result. The nearest inspected material
+  was the Allman–Matias–Rhodes citation and stopped-observation
+  model in RECURSIVE_RELATIONAL_OBSERVATION_ACQUIRED_KERNEL_BLIND_
+  DIRECTIONS_AFTER_PAIRED_CALIBRATION.md, and the finite
+  weighted-history calculations in PARITY_HIDDEN_ARROW_SPECTRAL_
+  BOUNDARY.md. These concern observable inverses or spectral
+  calculations in their own models.
+  https://github.com/the-omega-institute/trureturing-source-theories/tree/ea142768b5be2ea7a71f2e3a386af704f89d9d57
+
+- Requests has an issue backlog and no Git tree (tree API HTTP 409).
+  Screened its available paginated issue titles and bodies, plus
+  indexed issue/PR searches for 2610.09104, Zubia, HMM and hidden
+  Markov. No same-problem filing surfaced there.
+  https://github.com/the-omega-institute/trureturing-requests/issues
+
+- Mathlib was searched at the locally pinned revision
+  56a005855ea17e0b0958f73ec801ae140b0a1679, with a supplementary
+  upstream indexed code query for hidden Markov models. There
+  are finite-product, polynomial, matrix, topology and ordinary
+  computable reducibility ingredients. No same theorem, HMM decision
+  problem implementation, or semialgebraic dimension decision
+  certificate surfaced in the screened paths.
+  https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Later external sources
+
+Exact-title and author searches on arXiv returned v1 as the only
+version of the anchor, and a full-text exact-ID query resolved to
+that paper. Screened the HTML of the later Nils Jansen POMDP paper
+(2610.15010v1), the updated automated-driving paper (2502.11864v2),
+and the adjacent generic-identification papers 2610.31310v1
+(continuous-time linear SDEs) and 2610.25935v1 (discrete Lyapunov
+models). Those address other problems. The exact-title Crossref
+query surfaced no matching journal version in the retrieved
+results. The direct OpenAlex source record lists a citation
+count of zero, while the citing-works query and Semantic Scholar
+lookup returned HTTP 429. The bounded screen found no external
+statement of either prescribed-domain completeness theorem or
+the connected-box construction. Citation coverage remains partial.
+https://arxiv.org/abs/2610.15010v1
+https://arxiv.org/abs/2502.11864v2
+https://arxiv.org/abs/2610.31310v1
+https://arxiv.org/abs/2610.25935v1
+https://openalex.org/W7220954265
+
+Attribution of this manuscript
+
+The two-component construction, the ETR-INV residual sum and
+the proposed hidden eigenvalue transfer come from the supplied
+../oracle-priority-20261202.txt. Its SHA-256 at review was
+d5e60105e240c331b5351b1efea02c942a85040a5626c94eca530b3817959d57.
+The proof independently checks every rival, including identical
+numerical models with different descriptions, and gives the
+direct existential witness. The connected-box reduction and
+the exact minimax risk calculations are derived in this
+manuscript. The connected-box argument combines the cited
+positive-minimum bound with an explicit chain and an exact
+quadratic fiber calculation. It uses a single fixed box and
+has an injective map into numerical HMM space. The broader
+fixed-shape upper bounds specialize the known dimension theorem.
+The replay uses exact rational arithmetic for examples and
+checks the boundary-root perturbation, identical observation
+laws in those examples and the risk constants. The universal
+arguments are in proof.txt.

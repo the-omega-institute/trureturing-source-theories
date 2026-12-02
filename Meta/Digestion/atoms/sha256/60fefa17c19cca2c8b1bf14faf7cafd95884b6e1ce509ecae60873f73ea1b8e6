@@ -1,0 +1,36 @@
+**Theorem 5.1 (Injective connected unit box).** On a single prescribed unit box $[0,1]^D$ with growing $D$, Problem 36 is $\mathrm{coETR}$-complete under deterministic polynomial-time many-one reductions, even with two hidden states, uniform stationary initialization, strictly positive transitions and emissions, symmetric invertible transitions, and injective rational polynomial entry maps of degree at most five. The reduction uses an alphabet that grows with the input, has an affine inverse on the numerical model image, and has output fibers of size at most two. The same lower bound holds for generic identification of $\lambda_s$ with $A_s$ as in §3, and that fixed-transition eigenvalue decision is $\mathrm{coETR}$-complete.
+
+### A polynomial-size strict feasibility test
+
+Keep $h$ from §4 with $k\ge2$. Write $b(X)$ for the binary bit length of a positive integer $X$ and take
+
+$$
+B=\max(576r,6k),\quad
+L=k8^k(4+b(B)+2k)+8+b(r),\quad
+N=b(L).
+$$
+
+If the equations have no solution, $\min h\ge2^{-L}$. Indeed $P=256rh=\sum_\ell(4f_\ell)^2$ is an integer polynomial of degree at most four. Each $4f_\ell$ has coefficient $\ell^1$ norm at most $24$, so $P$ has coefficient height at most $576r$. The cube is a compact connected component of the closed set defined by its $2k$ linear inequalities. Jeronimo–Perrucci–Tsigaridas, Theorem 1, with even degree bound $4$, gives a positive minimum for $P$ of at least $(2^{4-k/2}B4^k)^{-k8^k}\ge 2^{-k8^k(4+b(B)+2k)}$. Divide by $256r$. The integer $L$ has polynomial bit length and the real bound $2^{-L}$ is used only in the proof. [Positive-minimum theorem](https://doi.org/10.1137/110857751)
+
+Take $z\in[0,1]^N$, let $t_0=1/4$ and $t_i=z_i/4$, and write $w=(u,z)$. Set
+
+$$
+H(w)=h(u)+\sum_{i=1}^N(t_i-t_{i-1}^2)^2,\qquad T(w)=t_N^2/16.
+$$
+
+Feasibility implies $H<T$ somewhere, by taking a zero of $h$ and the exact chain $a_0=1/4$, $a_i=a_{i-1}^2$, $t_i=a_i$. Conversely $H<T$ implies $t_N>0$ and $|t_i-t_{i-1}^2|<t_N/4$ at every step. Squaring is $1/2$-Lipschitz on $[0,1/4]$. Iteration gives $|t_N-a_N|<t_N/2$, so $T<a_N^2/4=2^{-4\cdot2^N-2}<2^{-L}$. Then $h\le H<T$ contradicts the lower bound on infeasible inputs. Every entry uses coefficients of polynomial bit length, since the chain only uses local equations.
+
+### Exact fibers and dimension
+
+Use $\Theta=[0,1]^{1+k+N}$ on $(s,w)$, with $A_s$ as in §3. Let $m=k+N+2$. Feed $v=\big(w,(1+Q)/(N+2)\big)$ to the emission rule in §4, where $Q=sH-Ts(1-s)$. The chain residuals have absolute value at most $1/4$ and $T\le1/256$, which yields $-1\le Q\le1+N$ and $v\in[0,1]^{m-1}$. The degree is at most five and the map has an affine inverse on its image by reading $s$ from $A_s$ and $w$ from $v$. Output equality fixes $w$, then
+
+$$
+Q(s,w)-Q(s',w)=(s-s')\big[T(w)(s+s'-1)+H(w)\big].
+$$
+
+When $T=0$ we have $H>0$, since $H=0$ forces the exact chain ending in $a_N>0$. When $T>0$ the only possible distinct partner has $s'=c(w)-s$ with $c(w)=1-H(w)/T(w)$. The bad set is exactly
+$\{(s,w):H(w)<T(w),\ 0\le s\le c(w),\ s\ne c(w)/2\}$.
+Numerical and eigenvalue bad sets coincide because the transition determines $s$. If a solution exists, $H<T$ holds on a nonempty relative open set of the box, containing a point with $w$ interior even for a boundary root of $h$. At such a point the strict condition $0<s<c(w)/2$ gives an ambient open subset of the bad set. Infeasibility gives an empty bad set. The affine inverse preserves the dimension comparison on the numerical image. The emissions in this construction have identical rows.
+
+The dimension threshold uses the known ambient dimension of the box. A two-point witness to noninjectivity can be added to the complement test for the total language. All other validation and reduction size bounds follow as in §§3–4. [Connected-box proof](../hmm-generic-identifiability-20261202/connected-box/proof.txt)
+
