@@ -1,0 +1,16 @@
+**Theorem 43.1 (Uniform high-purity deficit).** Let $2\le r\le4$ and $16\le R<\infty$ be the cube-root warm and cold Gibbs odds. On the two active CAR modes use cold-first order $00,01,10,11$, with $J_R=e\otimes I$ and $J_r=Z\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. For $t\in\{r,R\}$ put $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$, $P_t=J_tJ_t^\ast$, $Q_t=J_t^\ast J_t$, and $\gamma_t=9/[4(1+t^3)]$. Write $D=d_R\otimes d_r$ and use Wu's exact coefficient $\alpha(R)=\alpha_3^\ast(3\log R)$, where $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$ for $t>1$. The normalized physical deficit is
+$$
+\begin{aligned}
+E_t(\rho)&=\gamma_t\left[\operatorname{Tr}\rho(t^3P_t+Q_t)
+-t^2\operatorname{Tr}(\rho^{2/3}J_t\rho^{1/3}J_t^\ast)
+-t\operatorname{Tr}(\rho^{1/3}J_t\rho^{2/3}J_t^\ast)\right],\\
+\Delta(\rho)&=E_R(\rho)+E_r(\rho)-\alpha(R)D_{\rm rel}(\rho\Vert D),\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D).
+\end{aligned}
+$$
+Every complex trace-one PSD density $\rho$ on the two modes with $\varepsilon=1-\lambda_{\max}(\rho)\le10^{-6}$ satisfies
+$$
+\Delta(\rho)>\frac{3}{1000}.
+$$
+The bound includes all ranks, marginal occupations and coherences, with natural logarithms and $0\log0=0$.
+
