@@ -1,0 +1,107 @@
+Sharp leading minimax risk at every causal query budget
+
+Use the same experiment, union K, coordinates and notation as in
+proof.txt. Let R_N(T,delta) be the optimal worst-case expected absolute
+error over policies with a hard query cap N, including private seeds,
+Borel adaptive choices, repeated ages and early stopping. For each
+integer 1<=N<=6 define
+
+    D_N = (1/2) max { X(z) : z in K, ell_j(z)=0 for 0<=j<N }.
+
+If delta=o(T^(N-1)), then R_N(T,delta) -> D_N. This includes delta=0.
+Together with the finite age attainment in proof.txt this determines
+the leading risk at every fixed query budget and noise scale covered
+there. For an r-th critical scale with r>=1, when the cap on ell_r in
+(1) strictly lowers the LP value compared with D_r, r+1 is the minimum
+number of queries attaining the whole-record leading risk. Fewer
+queries can only have greater risk. For every graph covered by proof.txt the quintic strict inequality
+holds exactly for
+0<c<D_5/(512 kappa),
+so six is the minimum at delta/T^5 -> c, for both label conventions.
+The case of zero queries gives half the target diameter exactly.
+
+Proof of the cap theorem. For the upper bound choose N distinct fixed
+normalized ages, or age zero for N=1. As in the chord argument in
+proof.txt, any two feasible parameters satisfy
+T^j ell_j=O(delta+T^N) for every j<N by Vandermonde interpolation
+through degree N-1 at those ages. All these ell_j tend to zero.
+The compatible target midpoint has limiting maximum risk at most D_N.
+
+For the lower bound fix endpoints attaining D_N, with their chosen
+labels, and move both toward the same common interior parameter by a
+fixed fraction epsilon>0. Their separation is multiplied by
+1-epsilon. Their noiseless record difference, as a function of
+normalized age s=t/T, is O(T^N) in C^(N-1)[0,1]. Indeed the first N
+Taylor coefficients vanish, and the differentiated Taylor remainders
+obey this order as well. There is a common positive radius for
+perturbations in both physical parameter sets in the common plus
+coordinates, relative to the fixed-mass slice if applicable.
+
+Choose fixed directions v_j, 0<=j<N, given by a right inverse of the
+first N Taylor coefficients, chosen with mass difference zero. For each base input perturb its common
+coordinates by sum_j Z_j v_j, with Z a centered Gaussian of covariance
+T I_N. Set the errors identically zero. The two independent priors
+have the same perturbation distribution. Truncate each prior to the
+same Euclidean ball of positive fixed radius small enough for physical
+feasibility. Replacing the untruncated with the truncated prior changes
+its transcript law in total variation by at most its Gaussian tail,
+by data processing, under every policy. Both priors have the original
+target means because their perturbations have zero mean by symmetry.
+Their inputs and labels are chosen before the independent seed.
+
+Let F_j(t) be the response to v_j. Then F_j(Ts)/T^j tends to s^j in
+C^(N-1), with error O(T^(N-j)). On all lists of <=N distinct normalized
+ages, the base contrast can be interpolated by a shift d in the Gaussian
+coefficient vector with norm O(T), uniformly over the list. To see
+this, extend any such list to N nodes, sort them, and apply successive
+Newton divided differences. The matrix of the functions F_j(Ts)/T^j
+after this transformation converges uniformly to the Newton matrix of
+the monomials through degree N-1. This triangular matrix has diagonal
+one and bounded entries, uniformly even for arbitrarily close ages.
+The base contrast has all these divided differences O(T^N) by its
+C^(N-1) bound. Thus interpolation gives scaled coefficients O(T^N),
+and undoing the scalings gives O(T). Repeats impose the same equation.
+The minimum-norm interpolation shift is bounded by the same O(T).
+
+For each fixed seed, the untruncated conditional coefficient law
+at a common transcript prefix is Gaussian restricted by its linear
+query equations. This follows by induction through the queries since
+the next row is fixed by the prefix and the coefficient vector was
+Gaussian initially. Its covariance is T times projection off the row
+span. Let rho be the next row projected off the preceding row span.
+If rho vanishes, interpolation implies that both conditional point
+masses agree. Otherwise the conditional response variance is
+T ||rho||^2, and the difference of predictive means is the inner
+product of rho with the minimum-norm shift for the new prefix, up to
+sign. Along a realized sequence of queries all prefix minimum-norm
+shifts are projections of one terminal interpolation shift. The
+nonzero normalized innovation rows rho/||rho|| are orthonormal.
+The relative entropy chain rule, conditioning on the independent seed
+and padding stopped histories with fixed dummy responses, therefore
+bounds the transcript KL by O(T^2)/ (2T)=O(T). The bound is uniform in
+the policy. Pinsker bounds total variation by O(sqrt(T)). With the
+truncation described above, total variation still tends to zero.
+
+Clip the policy estimate to the global target interval, which does
+not increase its risk. The expected loss under the equally weighted
+two priors is at least half their target-mean separation minus half
+the interval length times the transcript total variation. This follows
+from the two signed affine lower bounds on absolute loss. The two
+priors are supported in the admissible parameter sets with deterministic
+zero errors, so worst-case risk dominates this Bayes risk. Passing to
+the limit and then sending epsilon to zero gives D_N.
+
+For budgets at or above the number of ages in proof.txt its whole-record
+leading value is already attainable. At the other budgets N, the
+critical or intermediate scaling assumptions there give
+delta=o(T^(N-1)), so the cap theorem evaluates the remaining cases.
+For N>=6 a six-age design attains the whole-record limits in all
+bounded noise regimes under consideration. For the positive quintic
+gain kappa, D_5>0 and the whole-record limit is
+min(D_5,512 kappa c). The strict gap therefore has the stated range
+in the same physical graph and parameter sets.
+
+Provenance. The cubic three-query result already develops the adaptive
+Gaussian transcript argument. This proof applies it to every jet rank
+with one vanishing variance and a fixed cutoff radius, and proves
+minimality of the six-query design in the physical quintic crossover.
