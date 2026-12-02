@@ -1,0 +1,47 @@
+**Theorem 121.1 (Two-way joint and retained limits).** In an orthonormal triple $E,F,O$, the joint limiting experiment has pure vectors
+
+$$
+P=\sqrt h\,E+\sqrt{1-h}\,F,\qquad Q_\pm=\sqrt u\,E\pm\sqrt v\,O.
+\tag{121.5}
+$$
+
+Write $\Pi_z=|z\rangle\langle z|$ for a unit vector $z$. The retained limiting experiment is the count register $\mathbb N_0$ with laws
+
+$$
+p_0=\operatorname{Poi}(\nu/2),\qquad
+p_+=p_-=p_1=\operatorname{Poi}((\nu+\lambda)/2).
+\tag{121.6}
+$$
+
+There are label-independent CPTP channels in both directions between the physical joint experiment and $(\Pi_P,\Pi_{Q_+},\Pi_{Q_-})$, and between the retained experiment and (121.6), whose maximum full trace-norm errors over the three labels tend to zero. This is a comparison at fixed $\lambda,\nu$, not a universal simulator with unknown nuisance parameters.
+
+*Proof.* The common unitary $U=|+1\rangle\langle+1|\otimes I+|-1\rangle\langle-1|\otimes X$ fixes $\rho$ and makes $UY^{(s)}U^*$ the product of a fair flag and $(I+cbX+saZ)/2$. Discarding and independently reinserting the fair flags are exact channels. Put
+
+$$
+r=\sqrt{1-c^2(1-b^2)},\qquad
+\cos\theta=cb/r,\qquad \sin\theta=a/r.
+$$
+
+The source qubit has length $b$ and direction $X$, while the recovered qubits have length $r$ and directions at angles $\pm\theta$ from $X$. Replace $r$ by $b$ while keeping these directions. The tensor-power trace-norm cost is at most $N(r-b)$, and
+
+$$
+r-b=\frac{a^2(1-b^2)}{r+b}=O(N^{-2}),\qquad N\theta^2\longrightarrow2\lambda.
+\tag{121.7}
+$$
+
+Only after this replacement do the three spectra, and hence the three spin laws, agree exactly. Write $m=(1-b)/2$. In the total-spin decomposition put $J=N/2-L$. For a diagonal qubit tensor power, the conditional spin state has magnetic weights proportional to $(m/(1-m))^k$, $0\le k\le2J$, with maximally mixed multiplicity. This follows by evaluating the product eigenvalue at a fixed total magnetic component; the operator is scalar on each multiplicity space. The conditional weight away from the highest-weight vector is at most $m/(1-m)$, uniformly in $J$. Replacing each conditional state by the corresponding rotated highest-weight projector costs at most $2m/(1-m)$ in full trace norm after averaging over the common spin law.
+
+This law is tight in $L$. Measuring magnetization together with $J$, the number $K$ of spins down obeys $K\ge L$ and $\mathbb E K=Nm$. Consequently $\Pr(L>M)\le Nm/(M+1)$. In a bounded set of $L$ the highest-weight vectors identify with pure symmetric products of $n=N-2L$ qubits. Choose their phases on a common real meridian. If $q_L$ is the source-to-recovery squared overlap and $t_L$ the recovery-to-recovery inner product, then
+
+$$
+q_L=(\cos(\theta/2))^{2n}\longrightarrow q,\qquad
+t_L=(\cos\theta)^n\longrightarrow t,
+\tag{121.8}
+$$
+
+uniformly on that bounded set. Normalize the sum and difference of the recovered vectors to obtain $E_L,O_L$, and normalize the remaining component of the source to obtain $F_L$. Its squared $E_L$ coordinate is $h_L=q_L/((1+t_L)/2)$. Since $0<q<1$ and $u-q=(1-q)^2/2>0$, the limiting span is three-dimensional, and the three coordinate vectors converge to (121.5).
+
+For the forward channel, measure $J$, discard multiplicity, compress onto the common span of the three highest-weight vectors and map $E_L,F_L,O_L$ to $E,F,O$; on its orthogonal complement prepare a fixed state. For the reverse channel, sample $J$ from the common spin law, use the inverse isometry into that block, restore maximally mixed multiplicity, undo the Schur basis, restore fair flags and undo $U^{\otimes N}$. In exceptional small-spin blocks use a fixed state. Each map is CPTP and label-independent. First bound the tail in $L$, then use uniform convergence on the remaining finite set and (121.7) to make both approximation errors vanish. The spin/highest-weight mechanism is that of the main volume §17; its original central label has a different radial law, so the common law needed here is established by (121.7), rather than inferred directly from that earlier theorem.
+
+For retained data, measure in the $X$ basis. The two minus probabilities are $m$ and $m'=(1-cb)/2$, with $Nm\to\nu/2$ and $Nm'\to(\nu+\lambda)/2$. The count is an exact sufficient statistic: conditional on the count, both ordered string laws are uniform, and that uniform preparation is a reverse channel. Each binomial law converges in total variation to its Poisson law by pointwise convergence on finite sets and tightness. Identify counts $0,\ldots,N$ in both registers and send larger Poisson counts to zero for the reverse encoding. The discarded Poisson tail vanishes. Dephasing is exact on these commuting retained states, and the two-way classical channels also give the asserted full trace-norm approximation. $\square$
+

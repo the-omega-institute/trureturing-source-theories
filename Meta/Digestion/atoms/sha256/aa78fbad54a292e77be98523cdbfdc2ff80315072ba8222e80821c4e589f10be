@@ -1,0 +1,18 @@
+**Theorem 123.1 (Continuity, strictness and all boundary cases).** At fixed $\lambda\in(0,\infty)$, $x_\nu(u)$ is continuous and strictly decreasing on $[0,\infty)$, with $x_0(u)=1$ and $x_\nu(u)\to u$ as $\nu\to\infty$. Consequently $f(x_\nu(u))$ strictly increases from $f(1)=2\sqrt{1-h}$ to $f(u)$, and the limiting pair floor is attained as follows:
+
+- If $d<f(1)$, no $\nu\ge0$ attains it.
+- If $d=f(1)$, only $\nu=0$ attains it.
+- If $f(1)<d<f(u)$, a unique finite positive $\nu_*$ solves $f(x_{\nu_*}(u))=d$, and attainment holds exactly for $0\le\nu\le\nu_*$.
+- If $d\ge f(u)$, every finite $\nu\ge0$ attains it.
+
+*Proof.* Increasing $\nu$ adds independent Poisson noise to both laws, so it cannot increase the constrained testing maximum. For any $\nu>0$, $p_0$ has full support. An objective value one would force every $f_k=1$, contrary to the level $u<1$, proving strict decrease from zero. For $0<\nu_1<\nu_2$, pull back an optimal lower-tail test at $\nu_2$ through the added Poisson noise. It has finite cutoff, so the pulled-back value at count zero is strictly less than one. Every optimizer at $\nu_1$ must instead have $f_0=1$, by strict likelihood ordering and $u>q\ge p_{1,\nu_1}(0)$. Thus equality of the two optimal objectives is impossible.
+
+The Poisson laws vary continuously in total variation. A test whose level has changed from $u$ to $u+\eta$ can be rescaled towards zero, or mixed with the constant test one when $\eta<0$, to restore level $u$. For small $\eta$ the objective changes by at most $|\eta|/\min(u,1-u)$. Apply this in both directions to optimal tests to obtain continuity, including at zero. Finally their Hellinger affinity is
+
+$$
+\sum_k\sqrt{p_0(k)p_1(k)}
+ =\exp\left[-\frac12\left(\sqrt{(\nu+\lambda)/2}-\sqrt{\nu/2}\right)^2\right]\longrightarrow1.
+$$
+
+Hence their total variation tends to zero, so every level-$u$ objective tends to $u$. Strict monotonicity of $f$ and Theorem 122.1 now give all four cases, including equality boundaries. The parameter limit $\nu\to\infty$ here is taken after the fixed-$\nu$ experiment limit; this does not establish a simultaneous physical unbounded-$\nu$ limit. $\square$
+

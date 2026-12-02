@@ -1,0 +1,27 @@
+## 122. Exact Poisson criterion for attaining the largest pairwise floor
+
+Define the finite physical reverse deficiency and the limiting preparation problem by
+
+$$
+\begin{aligned}
+\delta_N&=\inf_{\mathcal R\ {\rm CPTP}}\max_{i\in\{0,+,-\}}
+ \|\mathcal R(B_{N,i})-A_{N,i}\|_1,\\
+\delta_3(\lambda,\nu)&=\inf_{(A_k)_{k\ge0}}\max\left\{
+ \left\|\sum_kp_0(k)A_k-\Pi_P\right\|_1,
+ \left\|\sum_kp_1(k)A_k-\Pi_{Q_+}\right\|_1,
+ \left\|\sum_kp_1(k)A_k-\Pi_{Q_-}\right\|_1\right\},
+\end{aligned}
+\tag{122.1}
+$$
+
+where each $A_k$ is a density matrix. The count law is classical, so every decoder is exactly such a preparation family on its diagonal inputs. Put
+
+$$
+\begin{aligned}
+f(x)&=1-x+\sqrt{(1+x)^2-4hx},\qquad 0\le x\le1,\\
+x_\nu(u)&=\max\left\{\sum_kp_0(k)f_k:
+       0\le f_k\le1,\quad \sum_kp_1(k)f_k=u\right\}.
+\end{aligned}
+\tag{122.2}
+$$
+

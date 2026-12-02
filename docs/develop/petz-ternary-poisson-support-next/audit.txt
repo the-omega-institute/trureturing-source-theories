@@ -1,0 +1,63 @@
+**Verdict: the stated criterion and strict \(\nu\)-threshold pass mathematical review.** I found no counterexample. The needed repairs concern scope and citation precision, rather than the argument.
+
+1. **All three physical states match.** The single controlled unitary \(I\) on the first flag and \(X\) on the second fixes the source and converts the two recovered labels into the qubits with Bloch vectors \((cb,0,\pm a)\), each tensored with the same fair flag. The two recoveries use flag-swapped references; they are not three outputs at one fixed reference.
+
+   The length replacement is valid:
+   \[
+   r-b=\frac{a^2(1-b^2)}{r+b}=O(N^{-2}),
+   \]
+   so its tensor-power error vanishes. The spin law becomes exactly common **after this replacement**. The conditional geometric magnetic weights, highest-weight error \(2m/(1-m)\), and tightness bound for \(L\) are correct.
+
+2. **The two-way quantum equivalence is genuine.** The bounded-\(L\) overlaps converge with the stated factors:
+   \[
+   |\langle P,Q_\pm\rangle|^2\to q,\qquad
+   \langle Q_+,Q_-\rangle\to q^2.
+   \]
+   Hence \(h=q/u\) is correct.
+
+   The block coordinate maps are label-independent isometries. Compressing onto their images and preparing a fixed state on the complement gives CPTP forward maps. Sampling the common spin law, embedding, restoring multiplicity and fair flags, and undoing the controlled unitary gives CPTP reverse maps. Tightness controls exceptional blocks. This establishes more than convergence of testing risks or Gram entries.
+
+3. **The retained Poisson limits and deficiency transfer are correct.** The sufficient count has means
+   \[
+   Nm\to\nu/2,\qquad Nm'\to(\nu+\lambda)/2.
+   \]
+   Uniform preparation of strings conditional on their count supplies the reverse channel. Composing the joint and retained approximation channels transfers the reverse deficiencies in both directions.
+
+   The largest pairwise deficiency is indeed
+   \[
+   d=\sqrt{1-q^4}.
+   \]
+   The recovered pair attains it by its midpoint. Each source–recovery restriction has deficiency at most \(\sqrt{1-q}<d\), regardless of \(\nu\).
+
+4. **Midpoint rigidity and criterion (1) survive the adversarial check.** Saturation against the swap observable forces the common recovered output to be exactly
+   \[
+   W=uEE^*+vOO^*.
+   \]
+   Since \(p_1(k)>0\) for every count, positivity forces every preparation into \(\operatorname{span}\{E,O\}\). The symmetry average then reduces the problem exactly to the scalar test in [lines 40–49]( /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-ternary-poisson-support-next/proof.txt:40).
+
+   Thus
+   \[
+   \delta_3(\lambda,\nu)=d
+   \quad\Longleftrightarrow\quad
+   f(x_\nu(u))\le d
+   \]
+   is correct. Attainment of the countable preparation problem is essential here: it upgrades failure of the inequality to **strict excess**, rather than merely nonattainment of \(d\).
+
+5. **The strict monotonicity argument works, including cutoff changes.** At positive \(\nu_1\), every optimal test has \(f_0=1\), because likelihood ratios strictly decrease and \(u>p_{1,\nu_1}(0)\). Pulling an optimal test back from \(\nu_2>\nu_1\) through additional Poisson noise gives a value strictly below one at zero. It therefore cannot optimize at \(\nu_1\). Continuity and the limit \(x_\nu(u)\to u\) are also justified.
+
+   Consequently all four cases in [line 55](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-ternary-poisson-support-next/proof.txt:55) hold, including both equality boundaries. As a numerical check, \(\lambda=1.2\) gives
+   \[
+   \nu_*\approx4.9266522406.
+   \]
+   Independent finite linear-program checks agreed with the lower-tail formula.
+
+The precise scope repairs I recommend are:
+
+- **State “limiting deficiency” wherever floor attainment is asserted.** The proof does not establish exact attainment of the finite-\(N\) physical pair floor.
+- **Keep \(\lambda,\nu\) fixed and known to the channel construction.** Label independence does not establish one universal simulator when these quantities are unknown nuisance parameters.
+- **Do not summarize this as “any support opening destroys floor attainment.”** For example, at \(\lambda=0.5\), \(f(u)<d\), so every finite \(\nu\) attains the floor.
+- **Identify the predecessor explicitly.** Its §4 is recorded as [Theorem 28.4 in the current manuscript](/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md:3839); bare “#87” is ambiguous.
+
+The actual new scope is the positive-\(\nu\) retained experiment, its exact Poisson testing criterion, and the strict noise-dependent transition. The \(\nu=0\) threshold already belongs to the predecessor. [§17](/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md:1883) supplies the spin/highest-weight mechanism, but its central label has a different radial count law; it does not directly supply this common-spin-law triple. The optimal ternary value above \(d\) remains uncomputed here.
+
+Read-only review completed. No Lean, repository changes, new worktree, or retained temporary files.
