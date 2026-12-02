@@ -1,0 +1,4 @@
+## 16. Matrix repair and representation exclusion
+
+Put $r_0=\lfloor\sqrt{d/(1024\log n)}\rfloor$ and $r_1=\lfloor\sqrt{d^3/(2^{28}\log n)}\rfloor$. Both ranges below hold on a single event of probability tending to one under the original Bernoulli law, together with the results of Sections 15 and 17.
+

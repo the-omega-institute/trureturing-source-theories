@@ -1,0 +1,464 @@
+Independent audit of Chapman–Peled nonabelian repair and holonomy
+2 December 2026
+
+Reviewed ../chapman-peled-nonabelian-repair-20261202/proof.txt and replay.py.
+The estimates underlying (A)–(D) check out with the printed constants.
+The proof needs an explicit integral row-space consequence and tighter
+wording around the minimum-degree star exception. The matrix argument
+counts patterns jointly across all fields, including finite extensions
+of unbounded size. The one-face puncture result survives the scope
+correction.
+
+1. Sampling, complete support and the abelian estimate (§2)
+
+Write E=binom(n,2), K=binom(n,3), p=n^(-3/4), d=np=n^(1/4),
+epsilon=d^(-1/4), and F=|X(2)|. For a group cochain let s be the minimum
+number of nonidentity edges in its vertex-gauge orbit, B its bad triangles
+in the complete 2-skeleton, and z_X its bad sampled triangles. At root o
+use g_o=1 and g_i=a_oi. The new root-star edges are identity. For ij off
+the star, the new label is a_oi a_ij a_jo, so this gauge has support
+exactly the number of bad complete triangles through o. Each triangle
+counts at three roots, hence 3|B|>=ns. The argument holds in every
+coefficient group and for a minimizing gauge inside any specified subgroup.
+
+Fix a support of s edges. In an abelian target the cochain is a homomorphism
+from Z^s, and the signed triangle rows on these coordinates have norm at
+most sqrt(3). The zero rows are precisely the rows in the integral span L
+of all zero rows. Choose h independent zero rows for rank h, forming L_0.
+A nonzero h by h coordinate minor gives [sat(L_0):L_0] at most the absolute
+minor, which is at most 3^(h/2). The coordinate projection is injective
+on the rational span, and the projected saturation lies between the
+projected L_0 and Z^h. Adding an outside zero row divides the current
+index by an integer at least two. Thus at most h+floor(h log_2(3)/2)
+rows generate L, or zero rows when h=0. Counting padded lists gives
+at most E^s(K+1)^(2s)<=n^(8s) patterns across supports of size s,
+simultaneously for all abelian groups. The integral span is essential
+here, since zeros over torsion coefficients need not be closed under
+saturation.
+
+Filter to complete bad sets of size at least ns/3 before sampling.
+Each gives Bin(|B|,p) and lower-tail failure at most
+exp(-epsilon^2 ds/6). The geometric sum over s>=1 has ratio
+exp(8 log n-sqrt(d)/6)=o(1). Consequently every abelian cochain has
+
+  z_X >= (1-epsilon)ds/3.                                      (1)
+
+For a fixed edge the degree is Bin(n-2,p), of mean d(1-2/n).
+Chernoff with a union over E gives all degrees in
+[(1-epsilon)d,(1+epsilon)d] with failure at most
+2E exp(-epsilon^2 d/16) for sufficiently large n. For the lower tail,
+2/n<=epsilon/2 makes the threshold at most (1-epsilon/2) times the
+true mean. For the upper tail, dominate by Bin(n,p). In particular
+d_min>1 and d_min<=R=floor(9d/8) eventually on this event. Also
+F/(pK)->1 in probability, by its binomial law or the degree bounds.
+
+Independently of group, for every support S with 1<=s<=n/4 each support
+edge has at least n-s-1 complete triangles with exactly that one edge in
+S. Their sets for distinct support edges are disjoint. The sampled count
+has mean at least (2/3)ds for n>=12, and (3/5)ds is at most 0.9 times
+that mean. Chernoff gives exp(-ds/300) per support. The sum is bounded
+by the geometric series with ratio E exp(-d/300)=o(1). Thus
+z_X>=(3/5)ds on all such supports, for any labels with that support.
+For s=1 the exact count is the degree of its support edge.
+
+2. Integral row space under adversarial deletion and the CSS code
+
+For Y=X-D let Z_1=ker(partial_1:Z^E->Z^n) and let L_Y be the integral
+span of the retained signed triangle boundaries in Z_1. For every
+D with |D|<=d_min, simultaneously,
+
+  L_Y=Z_1                         unless D is a minimum edge's full star,
+  L_Y={z in Z_1 : z_e=0}          for D equal to the full star of e.
+
+The second case has Z_1/L_Y isomorphic to Z, with its generator given
+by a fundamental cycle through the oriented edge e. The edge e is unique
+since two edges have at most one common triangular coface and
+2d_min-1>d_min. The result fixes the row space over every field and
+identifies the nonzero Smith factors as units. In chord coordinates
+of a spanning tree there are g=E-n+1 such factors in the first case
+and g-1 in the second. Every deleted signed row in the first case is
+therefore an integral combination of retained rows.
+
+To prove this take an arbitrary abelian cochain flat on Y. In a
+minimum-support gauge z_X<=|D|. If 2<=s<=n/4, the one-edge-per-triangle
+estimate gives z_X>=(6/5)d>9d/8. If s>n/4, (1) gives z_X>R for
+large n. The only possible nonzero gauge class is thus supported on
+one edge e. Its entire sampled star must lie in D, forcing
+|D|=deg_X(e)=d_min and D=star_X(e). Now apply this classification with
+A=Z_1/L_Y itself. Given a spanning tree, label each chord f by the
+quotient image of its signed fundamental cycle, and label the tree
+by zero. Evaluation on any cycle is its quotient image, so the
+cochain is flat on Y. A vertex coboundary adds zero to every cycle
+evaluation. In the nonexceptional case this makes the quotient zero.
+In the exceptional case all evaluations factor through z->z_e.
+This coordinate is zero on L_Y and is surjective on Z_1, because e
+lies on a cycle. It is therefore an isomorphism on the quotient.
+This proves integral equality directly, with no finite-field union.
+
+The physical CSS code over F_l for prime l has one l-level qudit per
+oriented edge coordinate, H_X=partial_1 and H_Z=partial_2^T. Here
+orient each edge once and each face consistently with its signed row.
+The generalized Pauli X shift X(a) has syndrome vector H_Z a, up to
+the overall sign of the commutation phase convention. The vertex X
+stabilizers shift a by im(partial_1^T), and
+H_X H_Z^T=partial_1 partial_2=0 ensures commutation. With
+w_X(e)=deg_X(e)/(3F), its minimum stabilizer-equivalent support weight
+is at most d_max s/(3F). By (1),
+
+  z_X/F >= [(1-epsilon)/(1+epsilon)] wt_X(a).
+
+This is a physical X-error bound using the printed descending
+weights and a uniformly selected face, for every prime alphabet on
+the same X. The signed support inequality also holds in the additive
+group of any finite extension and for arbitrary abelian coefficients.
+The encoded qudit count of the retained code is
+E-rank(H_X)-rank(H_Z), hence zero below the deletion threshold and
+at equality outside the exception, and one in the exception. The
+original code has positive edge weights. With weights recomputed
+after the exceptional deletion, the isolated edge has zero weight
+even though its unit X error is a logical operator.
+
+The same estimates also give a retained-check inequality if weights
+are recomputed on Y. For 2<=s<=n/4,
+z_Y >= (3/5)ds-9d/8 >= (3/80)ds. For s>n/4 the bound from (1) is
+at least this large after subtracting 9d/8 for sufficiently large n.
+Consequently z_Y/|Y(2)| >= 9 wt_Y(a)/[80(1+epsilon)] for s>=2.
+For a one-edge gauge the syndrome count is its retained degree and
+z_Y/|Y(2)|>=3 wt_Y(a), including the isolated-edge case.
+
+3. The all-field pattern count and the rank r_0 repair (§§5–6)
+
+For integer residuals f_i, i=1,...,N, in v variables of degree <=L
+and coefficient l1 norm <=C, let P count the realizable nonzero
+patterns across all fields. The products indexed by these patterns
+have distinct subset sums over Z. In a proposed equality, cancel shared
+products, then evaluate at a field and point realizing a smallest
+remaining pattern S. All other remaining patterns contain an index
+outside S and vanish there. The product for S is nonzero in the field,
+a contradiction. Each subset sum has degree <=NL and coefficient
+magnitudes <=PC^N. There are H=binom(NL+v,v) possible monomials, so
+
+  2^P <= (2PC^N+1)^H,
+  P <= H[2+N(1+log_2 C)],
+
+using P<=2^N and C>=1. A fixed list of residual groups determines the
+face bad set. This is one finite pattern family for every field,
+including characteristic zero, every prime, and every extension degree.
+
+For each support edge choose an invertible matrix for the positive
+orientation and its exact inverse for the other. Treat both matrices'
+entries as formal independent variables for the bound. The actual
+realizations obey inverse relations and form a subfamily of the counted
+patterns. In GL use entries of P-I for a triangle product P. In PGL
+use off-diagonal entries and P_aa-P_11 (a>=2). An invertible matrix
+with these residuals zero is a nonzero scalar matrix. This handles
+PGL without lifting the cochain to a flat GL cochain. It applies also
+to the image of SL_r(k) in PGL_r(k), namely PSL_r(k).
+
+For fixed s>=1 and r, use v=2r^2s, N<=r^2(n-2)s, L<=3 and C<=2r^2.
+For r<=n and sufficiently large n, H<=[e(1+3N/v)]^v<=n^(2v) and
+2+N(1+log_2 C)<=n^8. Including support choices gives entropy at
+most (4r^2s+8+2s)log n<=14r^2s log n per r and interpretation.
+Retaining >=ns/3 complete bad faces as above, the chance of fewer
+than ds/6 sampled bad faces is <=exp(-ds/24) per set. At
+r<=r_0=floor(sqrt(d/(1024 log n))), the entropy is at most
+(14/1024)ds, and 1/24-14/1024>1/48. The total failure is at most
+2n sum_{s>=1} exp(-ds/48)=o(1). The weighted discrete frame cost
+is at most d_max s/(3F)<=4z_X/F, as claimed. The degree estimate
+also gives the stronger 2(1+epsilon)z_X/F, if desired.
+
+4. Rank r_1 exclusion, with the original Bernoulli law (§7)
+
+Set k=ceil(1024/(pd))=ceil(1024d^2), ell=floor(n/k),
+q_0=64/d, q_j=2^j q_0, and J minimal with q_J>=1/8. Eventually
+ell>=d^2/4096, 1<=J=O(log n), and 1/8<=q_J<1/4. On each triangle
+take independent layers with probabilities p/8, 8/(nq_j) (0<=j<J),
+p/8, and p/2. The intermediate sum is <=16/(nq_0)=p/4.
+The union has marginal p_*<=p. The independent top-up of probability
+(p-p_*)/(1-p_*) makes the final sample exactly Bernoulli(p), independently
+over triangles. In particular the p/2 test layer is independent of
+the determination layers, and is a subset of the final sample.
+
+For a fixed k-block, start with all incident edges known.
+Initialization for each outside edge uses its triangles with block
+apex, disjoint trial sets for distinct outside edges. The probability
+of at least one is 1-(1-p/8)^k>=1-exp(-128/d)>=64/d eventually.
+Independent thinning there and independent Bernoulli(q_0) marks on
+the incident edges give G(n,q_0) contained in the known graph.
+In an intermediate batch each triangle with exactly one unknown
+edge at the start belongs to the trial set of just that edge. Thus
+conditional additions are independent. In the marginal G(n,q_j),
+every pair has at least nq_j^2/2 common neighbors except with
+probability <=E exp(-nq_j^2/32). Indeed the binomial mean is
+(n-2)q_j^2 and the threshold is at most two-thirds of the mean
+for n>=8. When this auxiliary graph lies in the known graph,
+each unknown edge gains a witness with probability at least
+1-exp(-4q_j)>=4q_j/(1+4q_j)>=q_j/(1-q_j) for q_j<1/8.
+Thin each sufficient addition to that last marking probability
+and sample independent marks wherever thinning is inapplicable.
+The marks have a fixed conditional product law given the past,
+even on failed histories. The union of these marks with the
+previous auxiliary graph is marginally G(n,2q_j), with containment
+on the good histories. In the final layer there are at least n/128
+witnesses per remaining edge, giving failure <=exp(-d/1024) per
+edge. Thus the determination failure over all blocks is at most
+
+  ell E [(J+1)exp(-nq_0^2/32)+exp(-d/1024)] = o(1),
+
+since nq_0^2=4096d^2. Here one can define determination success
+directly as all edges becoming known by these rules. Auxiliary
+marks certify its probability. On success choose each witness by a
+fixed tie rule from the determination faces, using only edges
+already known at the start of the batch. A chosen witness is used
+at most once per block.
+
+Suppose s>n/4 in a minimizing gauge and z_X<=R. Some block meets
+at most floor(2s/ell) support edges since each support edge meets
+at most two blocks. Record the positions of those initial labels
+and of edges whose witness is bad. There are at most R of the latter
+because the witnesses are distinct sampled faces for that block.
+The latter list includes any identity edge whose witness is bad.
+Its labels and their inverses, together with the recorded initial
+labels and inverses, serve as matrix variables. Every other edge is
+a formal word determined by its witness, using a_ij=a_ix a_xj
+for the missing oriented edge ij. For PGL this equality is in the
+quotient. Arbitrary lifts at the recorded positions and word products
+on the other positions give representatives of the original classes.
+Inverting words reverses them and switches each variable with its
+formal inverse. The length doubles at most once in each batch,
+so each triangle has length at most 3*2^(J+2)<3d/64<=n.
+
+For b=floor(2s/ell)+R the positional count is <=(E+1)^b. With
+v=2r^2b (padding unused slots), N<=n^5, L<=n, C<=2n^n, the
+all-field estimate gives H<=n^(8v), the second factor <=n^8, and
+at most n^(16v) patterns per record. The l1 bound follows by counting
+at most r^(a-1) terms in a product entry of word length a>=1.
+Since R<=s/d^2 eventually and ell>=d^2/4096, one has
+b<=2^14 s/d^2 and the total entropy per block and s is bounded by
+
+  (2b+16v)log n <=64r^2 b log n <=2^20 r^2 s log n/d^2.
+
+At r<=r_1=floor(sqrt(d^3/(2^28 log n))), this is <=ds/256.
+Condition on the determination layers only. For every pattern
+with >=ns/3 complete bad faces, the independent test count has
+mean >=ds/6. Since R<=ds/12 for this range of s and large n,
+the probability of test count <=R is <=exp(-ds/48).
+A cochain violating the claim in the full union yields such a
+test violation. Conditional failure is at most
+2n ell sum_{s>n/4} exp(-ds/64)=o(1), since
+1/48-1/256=13/768>1/64. This counts every candidate before the
+test, including cochains chosen in hindsight after the full sample.
+Marginalizing shows the desired property for X in the original law.
+There is no measurability issue, since X has a finite sample space
+at each n and each conditioned family consists of finitely many sets.
+
+Now let |D|<=d_min and take any homomorphism into a rank-r matrix
+target in the stated range. Collapse a spanning tree of the whole
+1-skeleton. Label its edges by identity and the remaining edges by
+the images of the corresponding based generators. Retained triangles
+give the usual presentation relations, so z_X<=|D|. The large-support
+test and the group-independent small-support estimate force s<=1.
+Support zero gives a trivial representation. Support one requires
+D=star_X(e) for a minimum edge e. Choose a tree avoiding e and
+normalize there. Gauges conjugate based holonomies, so the
+representation factors through the signed edge-count map onto Z.
+Every removed boundary in the star case has count +1 or -1, and
+sending the generator of Z to any target element realizes that image
+or its inverse. Deleting an interior point of a single face gives
+the same fundamental group as deleting its open two-cell by radial
+deformation, fixing the boundary.
+
+For singleton punctures, d_min>1 makes every such representation
+trivial. In particular PSL_2(F_q) is excluded for every prime power
+q as soon as r_1>=2, with no relation between q and n. A nontrivial
+finite simple quotient of a singleton puncture has no faithful
+projective representation in dimensions <=r_1 over any field. In
+fact any nontrivial projective representation of a simple group
+is faithful. Taking a simple quotient of any nontrivial finite
+image yields the same necessary condition on that quotient.
+
+The events in §§1, 3 and 4 intersect by a union bound. Their failure
+terms go to zero separately. Neither group nor field nor sheet count
+needs to be fixed before invoking the resulting event.
+
+5. Nonabelian repair in the actual flexible Hamming metric (§§3–4, 6)
+
+For flat frame repair within groups use the discrete edge cost first.
+In 1->H->G->Q->1, lift the vertex gauge of a Q-repair. Edges outside
+H have total weight u<=C_Q delta_dis, with delta_dis=z_X/F.
+Replacing these labels by 1 costs u and creates at most 3u
+additional face defect because sum of incident degrees divided
+by F is three times the descending weight. Repair in H and undo
+the gauge. A valid constant is C_Q+(1+3C_Q)C_H. This only uses lifts
+of individual vertex labels. In the abelian case (1) gives
+C_A=(1+epsilon)/(1-epsilon), so the derived series yields
+C_l=((1+3C_A)^l-1)/3. If every nonidentity element moves a fraction
+>=kappa, the Hamming defect dominates kappa delta_dis and the
+Hamming repair cost is bounded above by the discrete cost. For
+dihedral actions with m>=3 at most two points are fixed by a
+reflection, at most one when m is odd. Nontrivial translations
+have no fixed points. Nonidentity affine maps on a field line fix
+at most one point. Thus kappa>=1/2 in both actions, yielding
+2C_2=4C_A+6C_A^2=10+o(1).
+
+For the wreath repair, any sheet in a moved block is moved. Lift the
+quotient vertex gauge and reset its edge block permutations to
+identity, retaining the maps from each source fibre in a chosen
+edge orientation and inverting afterward in the opposite orientation.
+The edge edit mass is exactly the block-permutation distance u.
+Bi-invariance and the triangle inequality bound the new face
+defect by delta+3u. Blockwise H repair gives the same recursion for
+the Hamming constants. A single transposition in the three-point
+fibre in the stated transitive example moves exactly 2/(3m) of the
+full sheet set. For arbitrary disjoint blocks, costs and defects
+are averages with weights proportional to block sizes. Undoing
+the initial gauge preserves the equal-degree comparisons because
+the left and right factors are common to the two edge labels.
+The resulting frames are admissible targets in the full
+Chapman–Peled flexible infimum for each ambient degree m>=2.
+The argument permits singleton components in that ambient action.
+
+A nonidentity affine map on F_q^j has at most q^(j-1) fixed points.
+For projective action, fixed lines lie in eigenspaces for nonzero
+eigenvalues over F_q. For q=2 the only eigenspace has dimension at
+most r-1 for a nonscalar representative, giving fixed fraction
+<1/2. For q>=3 the eigenspace dimensions sum to <=r, each <=r-1.
+The convex increments q^a for (q^a-1)/(q-1) bound the total fixed
+lines by the contribution of dimensions r-1 and 1. The fixed
+fraction is at most (q^(r-1)+q-2)/(q^r-1)<=1/2, since
+(q-2)q^(r-1)>=2q-3 for r>=2 and q>=3. Therefore the factor 4 in
+the discrete rank-r_0 repair gives the printed Hamming factor 8
+for these actions. The affine embedding uses rank j+1. Restricting
+the frame construction to a subgroup keeps its vertex labels in
+that subgroup. These are bounds on the stated sectors. The
+unrestricted Chapman–Peled constant remains unresolved by these
+estimates.
+
+For a direct nonabelian example over every finite field, put the
+upper and lower unit unipotents in SL_2 on two distinct edges off
+a spanning star, with all other labels identity. Their products
+in opposite orders have identical nonzero off-diagonal entries and
+different diagonal entries, so their classes in PSL_2 do not commute.
+The two tree-rooted graph cycles evaluate to those classes. Any
+vertex gauge conjugates their based loop values by a common element.
+Assignments by translations within fixed blocks have abelian based
+loop images, so these examples are outside that sector.
+
+6. Primary sources, puncture loops and replay
+
+The public arXiv record resolves to Chapman–Peled 2509.21566v2,
+revised 4 December 2025. Definition 2.2 and (2.10) agree with the
+weights and unequal-size Hamming metric used here. Their collective
+cochain and cocycle unions start at degree two. Theorem 1.1 has
+the hypothesis omega(n^(-3)p^(-1)), which is omega(n^(-9/4))
+at p=n^(-3/4). Theorem 1.3 gives the constant eta/42 for
+p=n^(-1/2+eta), 0<eta<1/2. Remark 1.5 addresses nonmonotonicity.
+Lemma 2.9 and §4.2 supply the source context for the full flexible
+metric and the conditional random-complex theorem.
+https://arxiv.org/abs/2509.21566
+https://arxiv.org/html/2509.21566v2
+
+Fact 4.2 gives o(1) probability that a fixed triple boundary is
+contractible in the original law at this p. Babson–Hoffman–Kahle
+v4 Lemmas 3.10 and 3.12 give the rooted sparsity and disk-filling
+ingredients. For a present t, X-t conditional on t being present
+has the law of X conditional on t being absent. Its contraction
+probability is bounded by the original o(1) probability divided
+by 1-p. By symmetry and linearity the expected number of present
+faces with trivial puncture loop is o(pK). Markov with a threshold
+tending to zero sufficiently slowly and F/(pK)->1 give the stated
+1-o(1) fraction. On the same event, all these nontrivial loops are
+invisible to the indicated representations.
+https://arxiv.org/html/2509.21566v2#S4.Thmthm2
+https://arxiv.org/html/0711.2704v4
+
+Sandhu–Thom 2610.24836v1 is the public version, posted 17 October
+2026. Theorem A gives a torsion-free, word-hyperbolic non-sofic
+group. Their §3 uses a structured triangle cell complex, with
+Theorem 3.1 asserting q^5/5 <= sum_tau delta_tau +
+(r^2/8) sum_i lambda_i in every permutation degree. Lemmas
+3.2–3.4 use finite-field ranks normalized by permutation degree
+in the resulting estimate. The printed theorem supplies an
+existence result for a specified construction. The Bernoulli
+mid-range stability problem is separate.
+https://arxiv.org/abs/2610.24836
+https://arxiv.org/html/2610.24836v1
+
+Meshulam v1 Proposition 3.1 is the ns/3 anchoring bound and §4
+is the fixed-order counting precedent. Chapman–Lubotzky v3
+Proposition 3.2 obtains (d-1)/(d+1) as a repair coefficient on the
+complete 2-complex on d+1 vertices, using their own simplex
+dimension d. Nelson v3 Theorem 2.1 counts realizable patterns
+jointly over fields with a maximum coefficient norm. The proof
+under audit explicitly re-derives the l1-norm version it uses.
+The earlier local finite-order argument uses
+M=floor(exp(2^(-22)d^3)) and |D|<d_min, so it can be intersected
+with this event for ordinary punctures.
+https://arxiv.org/html/1308.3769v1
+https://arxiv.org/html/2311.06706v3
+https://arxiv.org/html/1605.04288v3
+../gluing-finite-quotient-size-puncture-20261118/finite-quotient-proof.txt
+
+The supplied replay exited 0 under python3 -B. It checked 1,024
+row subsets and 4,889 cyclic coefficient assignments, 1,806
+projective classes in prime fields, 14,040 assignments in the
+word reconstruction example, 373,248 wreath triples, and the
+listed rational constant comparisons. The signed lattice test uses
+determinantal divisors correctly to compare inclusion at fixed rank.
+The matrix and action tests are rank two over prime fields and
+exercise projective equality. The rational probability test is a
+finite numerical example. The general proofs above establish the
+asymptotics, simultaneous quantifiers, and joint sampling law.
+
+Independent finite checks passed for all 176 deletions through
+d_min=3 in the complete five-vertex complex. The 166 ordinary
+cases had full rank and saturation index one in chord coordinates.
+The ten star deletions had rank one less, saturation index one,
+and retained rows in the claimed edge-coordinate kernel. An
+independent calculation in F_4=F_2[t]/(t^2+t+1) checked all 60
+projective classes, with at most two fixed projective points for
+a nonidentity class. It also checked witness reconstruction with a
+reversed factor and projectively flat products with nonidentity
+scalar lifts. An exact two-face enumeration for the replay's
+example gave probabilities 9/16, 3/16, 3/16 and 1/16.
+
+7. Precise patches to the draft and replay
+
+- proof.txt lines 58–70 and 498–517. Define “puncture” in these
+  consequences to mean X-{t} for t a present face. For the broader
+  deletion statement, say explicitly that under |D|<=d_min the
+  trivial-representation and finite-simple-quotient conclusions
+  apply outside the full-star exception. At the exception, each
+  deleted boundary maps to +/-1 under the cyclic quotient. For
+  instance, map its generator to the class of diag(-1,1) in
+  PGL_2(F_3). This yields a C_2 quotient visible in dimension two
+  and shows why the low-rank exclusion sentences require the scope
+  qualification. The original one-face conclusion is valid.
+- proof.txt after §7.3. Insert the integral row-span statement
+  and the universal-quotient argument in §2 of this audit.
+  This supplies the requested all-deletion result over Z and all
+  fields, as well as the retained CSS dimension and exceptional
+  zero descending weight.
+- proof.txt lines 12–22. Specify ambient degree m>=2, as in the
+  source's collective cocycle space. The one-sheet component of
+  any block action is the trivial component.
+- proof.txt lines 380–385. Define success as completion of all
+  edges under the deterministic known-edge rule and the witness
+  choice by fixed tie-breaking. Bound that success using the
+  auxiliary coupling. This makes the conditioning in §7.2 explicit.
+- proof.txt lines 498–503. Use “the family PSL_2(F_q) for prime
+  powers q>=4 has unbounded orders.” This gives simple perfect
+  targets and avoids claiming pairwise distinct isomorphism
+  types for all q (q=4 and q=5 both give A_5). Write the prior size
+  threshold with its integer floor when referring to the local
+  bound. Describe the uncaptured cases as potential targets.
+- replay.py lines 225–239. Label the sampling assertion as a
+  one-face rational marginal check, since the current comment
+  says it checks two faces. To make that claim true, enumerate
+  the product of two independent faces' layer indicators and
+  verify the joint distribution ((1-p)^2, (1-p)p, p(1-p), p^2).
+  The recurrence check for marking correctly tests the marginal
+  identity at the two supplied q values. Its analytic conditional
+  independence argument is given in §4 above.
+
+The finite checks ran without creating a worktree or temporary files.

@@ -1,0 +1,6 @@
+## 15. Uniform abelian expansion and nonabelian Hamming repair
+
+Throughout Sections 15–18, let $X=Y(n,n^{-3/4})$, with complete graph, independent face indicators of parameter $p=n^{-3/4}$, $d=np$, $F=|X(2)|$ and extreme edge degrees $d_{\min},d_{\max}$. Set $\varepsilon=d^{-1/4}$ and $C_A=(1+\varepsilon)/(1-\varepsilon)$. For a group edge cochain $a$ use inverse labels on opposite orientations. A vertex gauge sends $a_{ij}$ to $g_i a_{ij}g_j^{-1}$. Let $s(a)$ be its minimum nonidentity edge support under such gauges in the coefficient group and let $z_X(a)$ count present triangles with nonidentity holonomy.
+
+For permutations use ambient source degree $m\ge2$. The triangle defect $\delta_X$ averages the moved fraction over present faces. In the flexible distance $D_X$, compare with all flat target cochains of degrees $N\ge2$, weighting each edge by $\deg_X(e)/(3F)$. The per-edge cost is one minus the number of common input-output pairs divided by $\max(m,N)$. The following repairs give frames $b_i^{-1}b_j$ on the same $m$ sheets. A singleton component of a block action is trivial. [Chapman–Peled v2, Definition 2.2 and Equation (2.10)](https://arxiv.org/html/2509.21566v2)
+

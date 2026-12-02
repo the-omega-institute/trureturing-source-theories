@@ -1,0 +1,8 @@
+**Theorem 15.1 (Uniform abelian expansion).** With probability tending to one, simultaneously for every abelian coefficient group and every cochain,
+$$
+z_X(a)\ge (1-\varepsilon)d\,s(a)/3.
+$$
+On this event all edge degrees may be taken in $[(1-\varepsilon)d,(1+\varepsilon)d]$. The discrete descending distance to a frame is at most $C_A z_X/F$.
+
+**Proof.** Gauging a root star to the identity leaves one nonidentity edge per bad complete triangle through the root. Averaging over roots gives at least $ns/3$ bad complete triangles. For support $S$ of size $s$ and an abelian target, the assignment is a map from $\mathbb Z^S$. The signed triangle rows that vanish are precisely the complete rows in their integral span. Start with $h$ independent vanishing rows. A nonzero coordinate minor and Hadamard bound their saturation index by $3^{h/2}$. Each extra vanishing row outside the generated lattice reduces that index by a factor of at least two. Thus at most $2s$ rows generate the span, and over all supports there are at most $n^{8s}$ patterns. Filter to patterns with at least $ns/3$ bad complete triangles before sampling. Chernoff bounds the lower-tail failure for each by $\exp(-\varepsilon^2 ds/6)$. Summing over $s\ge1$ gives $o(1)$. The edge degrees are binomial and their simultaneous bounds also fail with probability $o(1)$. A minimizing gauge gives support count $s$ and descending edge weight at most $d_{\max}s/(3F)$, which proves the repair estimate. [Meshulam, Proposition 3.1](https://arxiv.org/html/1308.3769v1) · [Full proof, Section 2](../chapman-peled-nonabelian-20261202/proof.txt)
+
