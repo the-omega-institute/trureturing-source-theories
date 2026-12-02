@@ -1,0 +1,523 @@
+Ordinary Petz recovery at a finite critical angle
+2 December 2026
+
+1. Statement
+
+Let Phi be a finite CPTP map, let supp rho be contained in supp sigma,
+and put P=Phi(rho), Q=Phi(sigma), with rank Q=2. Use natural logarithms,
+support inverses and the full trace norm. Write
+
+  R = sqrt(sigma) Phi*(Q^(-1/2) P Q^(-1/2)) sqrt(sigma),
+  Delta = D(rho||sigma)-D(P||Q),       e = ||rho-R||_1.
+
+On the retained support let p_0=1-p, p_1=p, q_0=1-q, q_1=q be the
+ordered eigenvalues and J_i,F_j their respective eigenlines. Let
+delta=sin(theta)=sqrt(Tr_ret J_0 F_1), and let L and S=Delta-L denote
+the physical logistic energy and its nonnegative entropy slack.
+The cell d_01 below is the difference of the two actual amplitudes
+from the dominant source line to the rare reference line.
+
+For any sequence with Delta>0, p,q,Delta -> 0 and
+limsup delta/sqrt(Delta)=c<infinity, put
+ell=limsup L/Delta and v=limsup ||d_01||_2/sqrt(Delta). Then
+
+  limsup e^2/Delta <= (sqrt(2)+2 min(c,v))^2
+                   <= (sqrt(2)+2 min(c,sqrt(ell)))^2.           (1)
+
+A stronger form keeps the angle and cell together inside the limsup.
+It suffices for at most six that limsup min(delta,||d_01||_2)/
+sqrt(Delta) <= (sqrt(6)-sqrt(2))/2 = 0.51763809... . In particular
+this doubles the unconditional angle threshold from Theory #215.
+Equations (6)–(7) give a test with exact signed interference at finite
+parameters. Section 5 exhibits a faithful correlated family on which
+it certifies six while the displayed tests in Theory #197 (93.4),
+(94.1) and #215 (97.3)–(98.1) give ceilings above six. The direct
+endpoint bound in #197 and its Proposition 95.1 also certify this
+family. The author's addendum in Section 6 examines the slope at
+zero angle. The estimates permit
+simultaneously varying source ranks, Choi ranks, and joint and retained
+eigenvalue floors. They impose no relation on p/q or Delta/q.
+
+2. Physical amplitudes and the finite inequality
+
+Compress the input to supp sigma and the retained space to supp Q.
+For any positive operator on the compressed input, comparison with a
+multiple of sigma shows its output is supported on supp Q. Take a
+Stinespring isometry V of this compressed CPTP map into K tensor E,
+where K=supp Q. Set A=V rho V*, B=V sigma V*, X=sqrt(A), Y=sqrt(B).
+The partial traces are exactly P,Q. The lifted ordinary state is VRV*,
+by the adjoint formula Z -> V*(Z tensor I_E)V and the supported square
+root of B. Both relative entropies and the trace error on the dilated
+problem agree with the original ones. The same adjoint formula lifts
+the supported rotated returns. Retained matrices in joint products
+carry the environment identity. The minimal E has the restricted Choi
+rank, which is at most 2 rank(sigma), and the dimension required by
+the isometry is at least rank(sigma)/2.
+
+Use h_ij=p_i/q_j, and set
+
+  S_ij=XJ_iF_j,    T_ij=sqrt(h_ij)J_iF_jY,    d_ij=S_ij-T_ij,
+  m_ij=p_i Tr_ret(J_iF_j).
+
+Cells at p_i=0 have both amplitudes zero since XJ_i=0. Each family
+is separately Hilbert-Schmidt orthogonal with squared cell norm m_ij.
+For S, cycle the trace to use F_j F_l and then trace over E to
+use J_i P J_k. For T, use J_i J_k first and then F_l Q F_j under
+the trace. In particular ||d_ij||_2 <= 2 sqrt(m_ij). The signed identity
+of #197 §93 and its supported version give
+
+  w(s)=pi/(cosh(2 pi s)+1),   k(t)=(t/2)/sinh(t/2),   k(0)=1,
+  L = integral_R w(s) ||sum_ij h_ij^(is)d_ij||_2^2 ds
+    = sum_(i,j),(n,l) k(log(h_ij/h_nl)) Re <d_ij,d_nl>,
+  S=Delta-L >= 0.                                               (2)
+
+Here w has mass one and Fourier transform k. At distinct cells the
+real mixed inner product is -Re(<S_ij,T_nl>+<T_ij,S_nl>). We use
+the actual d_ij, without any choice of their signs. The exact slack for
+faithful data is the positive resolvent remainder of the mixed
+dyadic formula. In joint A,B eigenbases, with eigenvalues mu,b at
+an entry, put x_ij=sqrt(h_ij b/mu). The remainder is the sum over
+entries of
+
+  2 integral_0^infty u/(1+u) |sum_ij (d_ij)_(mu,b)/(x_ij+u)|^2 du.
+
+It follows from the divided-difference kernel for
+a log(a)/(a-1), whose integral is integral_0^infty a/[(1+u)(a+u)] du,
+by subtracting k(log(a/b)) from the kernel. See the dyadic antecedent
+and #215 §101 for the exact identity. On the supported data we use
+S=Delta-L directly.
+
+Let E_j:E -> K tensor E be the coordinate inclusion of a chosen unit
+vector on F_j. Choose its phase so the inclusion J of the dominant
+source line is J=cos(theta) E_0+delta E_1, with cos(theta)>=0. Write
+C=J* X J/sqrt(p_0), K_j=(Y/sqrt(q_j)) E_j, and set
+
+  r_j=||K_j-E_j C||_2,    z=(1-2p)delta cos(theta),
+  h_0=p_0/q_0,            M=1+log(2)/pi,
+  P^d=p_0 F_0+p_1 F_1,   D_0=||X-sqrt(h_0 F_0+(p/q)F_1)Y||_2.
+
+Thus K_j has Hilbert-Schmidt norm one from Tr_E B=Q, and C is
+positive with ||C||_2 <= 1. Indeed ||J*XJ||_2 <= ||XJ||_2=sqrt(p_0).
+Write u_j for the real retained coordinate in E_j*J=u_j I_E.
+Multiplying d_0j* on the right by J gives
+sqrt(p_0) u_j (E_j C-K_j). Hence
+
+  r_0 <= ||d_00||_2/(sqrt(p_0) cos(theta))   if cos(theta)>0,
+  r_1 <= ||d_01||_2/(sqrt(p_0) delta)        if delta>0.          (3)
+
+Let U_s=B^(is), with phase one on the kernel, and define
+V_j(s)=q_j^(-is) U_s K_j. Write
+
+  A_coh = ||K_1 - integral_R w(s) V_1(s) C^(-2is) ds||_2,
+
+assigning phase one on ker C. With left eigenvectors of
+sqrt(B/q_1) and right eigenvectors of C, let x,y be the two
+nonnegative eigenvalues. The entry of the difference inside the norm
+is x[1-k(2 log(x/y))](E_1)_(x,y) when x,y>0. If y=0, x>0 the
+entry is x[1-k(2 log x)](E_1)_(x,0). If x=0 the entry is zero.
+The scalar constraints are
+
+  0 <= x[1-k(2 log(x/y))] <= min(x, |x-y|)   (x,y>0).
+
+Indeed k>=0 and k(t)<=1. Also k(2 log r)>=min(r,1/r) because
+2u/(1-exp(-2u))>=1 for u=|log r|, including u=0 by its limit.
+For x>=y this implies x k>=y. For x<y it gives
+x(1-k)<=x(1-x/y)<=y-x. The boundary entries obey the same
+inequality by the explicit formulas. Consequently
+
+  A_coh <= min(1,r_1).                                          (4)
+
+The other column is controlled pointwise. For x,y>=0,
+|x^(1+2is)-y^(1+2is)| <= sqrt(1+4s^2)|x-y| by the derivative
+on the positive half-line and continuity at zero. Applying this
+entrywise in the left sqrt(B/q_0) and right C eigenbases gives
+
+  ||V_0(s)-E_0 C^(1+2is)||_2 <= sqrt(1+4s^2) r_0.
+
+Using Schatten Hölder, ||V_1(s)||_2=1, and ||C||_2<=1 now gives
+
+  ||K_0 K_1* - integral w(s) V_0(s)V_1(s)* ds||_1
+       <= A_coh + (1+integral w(s)sqrt(1+4s^2)ds) r_0
+       <= A_coh + 2 M r_0.                                    (5)
+
+For the first inequality insert E_0 C K_1* at zero and insert
+E_0 C^(1+2is) V_1(s)* under the integral. The remaining difference
+is E_0 C times the adjoint of the matrix in A_coh. For the second,
+use sqrt(1+4s^2)<=1+2|s| and integral w(s)|s| ds=log(2)/pi.
+In particular the estimate uses one averaged amplitude with the
+other column tied to the actual dominant source root. Simply bounding
+each rotated state separately would lose the multiplier in (4).
+
+For the actual rotated map
+R_s(Z)=B^(1/2+is) Q^(-1/2-is) Z Q^(-1/2+is) B^(1/2-is),
+the off-diagonal input contributes z[V_0(s)V_1(s)*+V_1(s)V_0(s)*].
+These maps are CPTP because their adjoint at the identity is the
+identity by Tr_E B=Q. The actual diagonal part of P is
+P^d+(1-2p)delta^2(F_1-F_0). The term beyond P^d has trace norm
+2(1-2p)delta^2. Contractivity for R_0 and the average R_s bounds
+its contribution to their difference by 4(1-2p)delta^2.
+By #215 Theorem 97.1's diagonal-input estimate,
+the difference between R_0(P^d) and the average R_s(P^d) is bounded
+in trace norm by 16 M (sqrt(p)+sqrt(h_0 q))D_0. This estimate follows
+from R_s(P^d)=h_0 B+(p/q-h_0) U_s Y F_1 Y U_s*, the weighted root
+commutator ||Y[U_s,F_1]||_2 <= 4(1+|s|)||[Y,F_1]||_2, and
+|sqrt(p/q)-sqrt(h_0)| ||[Y,F_1]||_2 <= 2D_0. The last inequality
+uses X=X*. The weighted estimate follows entrywise by the scalar bound
+x|x^(2is)-y^(2is)|<=4(1+|s|)|x-y| for x,y>=0 with the unitary
+convention at zero. The left Gram difference supplies the additional
+factor 2 sqrt(q). That theorem also bounds
+
+  D_0 <= 2 sqrt(Delta-S)+sqrt(2)(sqrt(1-p)-sqrt(p))delta.
+
+The universal recovery inequality of Yang v2 (II.11), with the
+physical maps R_s above and weight w, bounds the measured relative
+entropy to the average return by Delta. Measuring the sign of the
+difference and using classical Pinsker bounds its full trace norm
+by sqrt(2 Delta). With (5) we obtain the finite estimate
+
+  e <= sqrt(2 Delta) + 16 M (sqrt(p)+sqrt(h_0 q))D_0
+                     + 4(1-2p)delta^2
+                     + 2 |z| [ min(1,r_1)+2 M r_0 ].            (6)
+
+One may also use A_coh in place of min(1,r_1) here. Equations (3)
+and (7) give substitutes using only cell quantities. At delta=0
+or cos(theta)=0 the off-diagonal term vanishes. The definition of
+C remains valid at p=0 and at scalar retained degeneracy, with
+any resolving lines and the corresponding basis or phase choices.
+
+All column arguments are finite-dimensional identities on the original
+supported matrices, with the specified kernel conventions. For the
+antecedent logistic and recovery inequalities, a common scalar
+faithful mixture of A,B has actual scalar mixtures of P,Q and can use
+the same retained lines. Joint convexity and lower semicontinuity give
+pointwise convergence of both relative entropies. The surviving
+phased cells converge, the absent ones vanish by their masses, and
+the two amplitude families each have squared norm one. The supported
+rotated sandwiches converge at each s since B^(1/2+is) is continuous
+at zero with value zero and the fixed Q is invertible. The averages
+converge by dominated convergence. All inequalities are pointwise
+before the collapse sequence is taken.
+
+3. Signed interference and the limiting criterion
+
+For p>0 use a=log(p_0/p), b=log(q_0/q). Relative to 00 the frequencies
+of 00,01,11,10 are 0,b,b-a,-a. Let U={00,01,11} and g=k(b-a).
+Deleting cell 10 changes the energy by the exact signed expression
+
+  L_U = Delta-S - ||d_10||_2^2
+              - 2 sum_(j in U) k(omega_10-omega_j) Re <d_10,d_j>.
+
+Define
+
+  T = ||d_00||_2^2+||d_11||_2^2+2g Re <d_00,d_11>,
+  I = k(b) Re <d_01,d_00> + k(a) Re <d_01,d_11>.
+
+Then L_U=T+||d_01||_2^2+2I, so an exact finite substitution for
+||d_01||_2 in (3) is
+
+  ||d_01||_2 = sqrt(L_U-T-2I).                                  (7)
+
+A bound that spends only L_U is
+
+  (1-eta^2)||d_01||_2^2 <= L_U,
+  eta^2 = (k(b)+k(a))^2/[2(1+g)] + (k(b)-k(a))^2/[2(1-g)].     (8)
+
+At g=1 define the second fraction as zero, since a=b. The 2-by-2
+Gram of 00,11 has eigenvalues 1+g and 1-g. Completing squares in
+its sum and difference directions against cell 01 proves (8),
+including g=1 by grouping coincident frequencies. The full
+three-frequency Gram is positive semidefinite as a Fourier Gram,
+so eta^2<=1. When p=0 discard 10 and 11, set T=||d_00||_2^2
+and I=k(b) Re<d_01,d_00>, and use eta^2=k(b)^2. This is the
+two-frequency completion of the same squares.
+
+As p,q->0, eta->0 uniformly in the relative rates. When |b-a|>=1
+the denominator 1-g is bounded below by 1-k(1)>0. Here k is
+decreasing on [0,infinity) by differentiation. When |b-a|<1,
+1-k(b-a) is bounded below by a positive multiple of |b-a|^2
+and k' tends to zero at positive infinity, so the difference
+fraction tends to zero by the mean value bound. The lower bound
+near zero follows from k(t)=1-t^2/24+O(t^4). The first fraction
+tends to zero in both cases since a,b->infinity. At p=0,
+b->infinity suffices. Also
+
+  |sqrt(L_U)-sqrt(L)| <= ||d_10||_2 <= 2 sqrt(p) delta.
+
+This follows from the logistic L^2 triangle inequality and the
+actual cell mass. Since delta=O(sqrt(Delta)), (8) gives
+v<=sqrt(ell) with no growth assumptions on the environment.
+The same triangle inequality, keeping just frequency 00, gives
+||d_00||_2 <= sqrt(L)+2delta+2sqrt(p). Indeed the two off-diagonal
+cells together cost at most 2delta by the separate orthogonalities,
+and cell 11 has mass at most p. Thus r_0=o(1) by (3). The term in
+(6) with D_0/sqrt(Delta) tends to zero since D_0=O(sqrt(Delta)).
+Finally (3) and (4) give
+
+  |z| min(1,r_1) <= min(delta,||d_01||_2)
+
+because |z|<=delta and
+(1-2p) cos(theta)/sqrt(p_0)<=1 for 0<=p<=1/2. The diagonal
+correction is O(Delta). The r_0 term
+divided by sqrt(Delta) tends to zero. This proves the stronger
+form of (1) with limsup min(delta,||d_01||_2)/sqrt(Delta)
+inside the square. It also proves (1) and the sufficient criterion
+for six, including equality as a limsup. There is no dimension
+or eigenvalue-floor constant in any of these limiting steps.
+
+4. Computable tests on a finite pair
+
+For any Delta>0 one may compare the right side of (6) to sqrt(6 Delta).
+The source-root fits r_j come from the same A whose loss is being
+bounded. Alternatively in (6) replace the contributions
+|z| min(1,r_1) and |z| r_0, respectively, by
+
+  min(|z|, (1-2p) cos(theta) sqrt(L_U-T-2I)/sqrt(p_0)),
+  (1-2p) delta ||d_00||_2/sqrt(p_0).
+
+The inequalities hold also at the angular endpoints, because the
+original off-diagonal mass and z then determine the vanishing terms.
+Using (8) in place of (7) gives an energy-only substitute whenever
+eta^2<1. These tests retain the signed terms of actual Stinespring
+amplitudes. In particular a negative I increases the budget
+L_U-T-2I for the coherence fit, and a positive I decreases it.
+The positive loss remainder S is spent before either estimate
+is applied.
+
+5. Separation from the displayed tests on a faithful physical family
+
+Use the family of Theory #197 Proposition 95.1 with the new parameter
+choice
+
+  x=12/13,    y=5/13,    h=6/5,    kappa=1/8,
+  tau=diag(3/5,2/5),    C_tau=sqrt(tau).
+
+Write W=[[0,1],[1,0]], Z=diag(1,-1) on E=C^2 and Y_r=[[0,-i],[i,0]]
+on K=C^2. For 0<t sufficiently small put p=kappa t^2, q=t^8,
+delta=t, Q=diag(1-q,q), and take P to be diag(1-p,p) rotated by
+the real matrix with first column (sqrt(1-t^2),t)^T and second column
+(-t,sqrt(1-t^2))^T. Define
+
+  eta_t=tau-h y t W,
+  A_0=P tensor eta_t,    A=A_0+t^4 Y_r tensor Z,
+
+  B=[[ (1-q) tau,                    sqrt(q(1-q)) y C_tau W C_tau ],
+     [ sqrt(q(1-q)) y C_tau W C_tau, q tau                        ]].
+
+The channel is the partial trace over E. The exact retained
+marginals follow by tracelessness of Z and C_tau W C_tau. The
+bright block of B has Schur complement q x^2 tau and the source
+minimum is bounded below by p lambda_min(eta_t)-t^4. Their joint
+least eigenvalues are of orders q and p respectively. The matrices
+are correlated, and no nontrivial environment-only projection
+reduces either one. For B such a projection would commute with
+tau and C_tau W C_tau, and for A with eta_t and Z, each pair
+having scalar commutant. The retained eigenlines differ since
+P has nonzero off-diagonal entry and q<1/2.
+
+Use D_*, L_* for the limits of Delta/t^2 and L/t^2. At this
+parameter choice the formulas are
+
+  D_* = (180/169) log(3/2)+(9/4) log(13/12),
+  L_* = (72/169)/(1+(2/5)sqrt(6)) + 9/52.                       (9)
+
+For clarity, the root-column and log limits behind these formulas
+come from the two invariant 2-by-2 blocks of B, indexed by bright
+label i and rare label 1-i. Each has determinant
+q(1-q)x^2 s_i s_(1-i) with s_0=3/5, s_1=2/5. The positive root
+of a block H is (H+sqrt(det H) I)/sqrt(Tr H+2 sqrt(det H)).
+Consequently, for the normalized columns from section 2,
+
+  K_0 = [ C_tau ; 0 ] + O(sqrt(q)),
+  K_1 = [ y W C_tau ; x C_tau ] + O(sqrt(q)).
+
+The bright eigenvalue is s_i+O(q), the rare eigenvalue is
+q x^2 s_(1-i)(1+O(q)), and the bright spectral projection differs
+from its coordinate projection by O(sqrt(q)). Therefore
+
+  log B - log Q = diag(log tau, log(x^2 tau)) + O(sqrt(q)|log q|)
+
+with the retained operator lifted on the left. The loss at A_0
+is D(eta_t||tau)-2 Tr(P F_1) log x+O(sqrt(q)|log q|).
+The source entropy change from A_0 to A is O(t^4 |log t|) by
+the O(t^2) lower spectral bound along that segment. The cross
+entropy changes by the same order by ||log B||=O(|log t|).
+The marginal P is unchanged. Diagonalizing eta_t, its bright
+eigenvalue is s_0+h^2 y^2 t^2/(s_0-s_1)+O(t^4) and its
+diagonal stays the same as tau. Thus the first limit is
+h^2 y^2 log(s_0/s_1)/(s_0-s_1)-2(1+kappa)log x, as in (9).
+
+Let M_i:E -> K tensor E be the isometric inclusion of the i-th
+source line, so J_i=M_i M_i*. For A_0 the cell is exactly
+
+  (d_ij^(0))* = sqrt(p_i) u_ji (E_j sqrt(eta_t)-K_j) M_i*,
+
+where u_ji is the real (j,i) entry of the retained rotation.
+The root perturbation from A_0 to A is O(t^3) in Hilbert-Schmidt
+norm by the square-root Sylvester equation with root spectral
+floor of order t. This perturbs every cell and the logistic L^2
+amplitude by O(t^3), with the retained spectrum fixed. The norm
+of E_0 sqrt(eta_t)-K_0, divided by t, tends to
+sqrt(2) h y/(sqrt(s_0)+sqrt(s_1)), by the derivative of the
+positive square root at tau. Meanwhile the norm of
+E_1 sqrt(eta_t)-K_1 tends to sqrt(y^2+(1-x)^2)=sqrt(2(1-x)).
+The frequencies 0,b,b-a separate since b=8 log(1/t)+o(1)
+and a=2 log(1/t)+O(1), and cell 10 is o(t). The signed identity
+now gives the second limit in (9). The same calculation gives
+
+  ||d_01||_2^2/t^2 -> 2/13,   ||d_11||_2^2/t^2 -> 1/52,
+  ||d_00||_2^2/t^2 -> (72/169)/(1+(2/5)sqrt(6)).
+
+Here b and b-a are used only for this physical example. The
+general theorem required neither separation between 00 and 11
+nor their amplitudes to be asymptotically orthogonal.
+
+We obtain c=1/sqrt(D_*) about 1.27832,
+v=sqrt(2/(13 D_*)) about 0.50140, and ell=L_*/D_* about 0.63448.
+The signed-cell criterion (6)-(7), or (1) with v, yields a
+limsup at most 5.84196 to five decimal places, with rigorous
+bound strictly below 5.85. The angle cap alone in (1) and its
+simplification with sqrt(ell) both exceed six here. In #215 the
+leading contribution 4(1-2p)delta/sqrt(Delta) tends to 4c.
+Thus the finite displayed test (97.3), with either the (97.3) or
+the (97.4) estimate of D_0, and its limit (98.1) exceed six in
+squared units. For
+Theory #197 (94.1), M/Delta -> (9/8)/D_* and the cap includes
+the unconstrained maximizing argument, so that bound tends
+to 12 L_*/D_* > 7.61. Even the actual centered evaluation bound
+of §93 on 00,01,11 with its actual centered norm yields the
+value
+
+  (4/D_*) [sqrt(L_*-9/104)+sqrt(9/52)]^2 > 6.09.
+
+Indeed its centered norm squared divided by t^2 tends to 9/52
+since the 01 and 11 product-source amplitudes are orthogonal
+by their distinct source indices. For any retained subset U
+containing 00, let B_* = lim ||d_00||_2^2/t^2 and let C_U be the
+sum of the other selected limiting squared norms in t units.
+All four frequencies separate, so beta_U tends to |U|-1.
+At the actual centered norm, the bracket in (93.4), divided by t,
+tends to sqrt(B_*+C_U-C_U/(|U|-1))+sqrt(C_U) plus the omitted
+cell norms in t units. Use sqrt(B_*) plus the omitted norms for
+U={00}. Each of the eight squared ceilings in e^2/Delta units
+exceeds six by the independent rational checks in audit.txt §4.
+Maximizing over the displayed cap can only raise the ceiling.
+The author replay verifies the comparison on {00,01,11},
+the population ceiling, and the new cell-based ceiling.
+
+The proof of #197 Theorem 93.1 gives the direct endpoint bound
+e<=2||H(0)||_2. Here H(0)=sum_ij d_ij. In its squared norm, every
+scaled cross term vanishes except
+Re<d_00,d_01>/t^2 -> h y^2. In the adjoint-cell formula the two
+leading bright blocks are -hy W/(sqrt(s_0)+sqrt(s_1)) and
+-y W C_tau, with the same right source inclusion. Their pairing
+is h y^2 since Tr(C_tau)=sqrt(s_0)+sqrt(s_1). Cell 10 is negligible,
+and cell 11 has the orthogonal right source inclusion. Thus the
+older endpoint estimate gives a ceiling
+4(L_*+2h y^2)/D_* = 4.85853... < 5. Proposition 95.1 already
+certifies the family by its ordinary score limit
+4[(h+1)^2 y^2+(1-x)^2]/D_* = 4.71862... < 6. The strict comparison
+is with the specified displayed sufficient tests.
+
+The same strict comparisons can be realized with rank escape.
+Tensor both joint input states with I_m/m on a further environment
+factor that is also erased, for any m=m(t)->infinity. The
+retained marginals and Delta are preserved by the common tensor
+factor, the actual return tensors with I_m/m, and e is unchanged.
+Each physical cell tensors with I_m/sqrt(m), preserving its
+Hilbert-Schmidt norm and all signed inner products. The joint
+ranks are then 4m, the partial-trace Choi rank is 2m, and the
+least joint eigenvalues are divided by m.
+
+6. Author addendum on the slope at zero critical angle
+
+For c>0 let F(c) be the supremum of limsup e/sqrt(Delta) over the
+same collapse sequences with delta/sqrt(Delta) -> c. Equation (1)
+gives F(c)<=sqrt(2)+2c. For every sufficiently small fixed c>0,
+use the family of section 5 with
+
+  x=c,  y=sqrt(1-c^2),  s_0=(1+c)/2,  s_1=(1-c)/2,  kappa=1/8,
+  gamma_c=log((1+c)/(1-c))/c,  b_c=2(1+kappa) log(1/c),
+  h=sqrt((c^(-2)-b_c)/gamma_c)/y.
+
+The last expression is positive because c^2 b_c -> 0. For each
+fixed c take t down to zero, using the same faithful joint pair
+construction. The reference Schur complement is q c^2 tau and
+each retained margin stays exact. The loss limit from section 5
+is gamma_c h^2 y^2+b_c=c^(-2), so the desired normalized angle
+is exactly c in the sequence limit. The normalized ordinary error
+uses the actual state and return of this family. The root-column
+limits in section 5 give, in the bright and rare coordinate blocks,
+
+  (A-R)/t -> [[ -(h+1)y W, (1-x) tau ],
+              [ (1-x) tau,       0   ]].
+
+Indeed the bright input contributes its product bright block at
+zeroth order, the source environmental perturbation contributes
+-hy W in the bright block at first order, and the off-diagonal
+retained input contributes y W in the bright block of R and
+x tau in its off-diagonal block. In the order rare 0, bright 0,
+bright 1, rare 1, the displayed limit is a three-edge path.
+Its trace norm is twice the sum of the singular values of its
+odd-to-even block. Those singular values have squared sum
+(h+1)^2 y^2+(1-x)^2(s_0^2+s_1^2) and product (1-x)^2 s_0 s_1.
+This yields the normalized error limit
+
+  2 sqrt([sqrt((1-c^2 b_c)/gamma_c)+c y]^2+c^2(1-c)^2).
+
+Now gamma_c=2+O(c^2), c y=c+O(c^3) and
+c^2 b_c=O(c^2 log(1/c)). The term c^2(1-c)^2 under the outer
+root makes an O(c^2) correction since the first square stays
+bounded away from zero. Thus the limit just displayed is
+sqrt(2)+2c+O(c^2 log(1/c)). Together with (1), this proves
+
+  lim_(c down to 0) [F(c)-sqrt(2)]/c = 2.
+
+Equivalently the supremal squared coefficient has right slope
+4 sqrt(2) at zero. In particular each sufficiently small positive
+c admits a faithful physical sequence with score strictly above
+two. The same construction has simultaneous rank and spectral
+escape after tensoring with the erased mixed environment at the
+end of section 5. This is an iterated comparison across fixed
+positive c profiles, with no use of uniform t-asymptotics as
+c down to zero. It uses the older witness formulas in the
+small-angle direction, where the coupling y tends to one and
+the source perturbation coefficient h grows like 1/c.
+
+7. Scope and sources
+
+The critical-angle result is an upper criterion. The exact sharp
+coefficient at general fixed positive c and whether a strict
+above-six sequence exists at vanishing loss remain open.
+Unrestricted C(2)=6 remains open for the supremum of e^2/Delta
+over all finite supported data of retained reference rank two
+with Delta>0.
+
+The independent audit covers the core criterion and the witness
+on its recorded proof snapshot. In this version, the finite
+comparison (6) includes the explicit diagonal population
+correction from the actual retained input, justified immediately
+before (6). It vanishes after normalization in the critical-angle
+limit. Section 6 is the author's subsequent addendum. Audit §4
+supplies the scope and extra rational comparisons in §5.
+
+Inputs read locally for this proof were the two-frequency proof
+and its independent audit in the adjacent workspaces, the
+merged Theory continuation §§93–101, and the mixed dyadic
+antecedent. The inherited ingredients are the signed cell and
+slack identity, the diagonal-input rotation estimate, universal
+averaged recovery, and the witness family's block formulas.
+The new ingredients are the simultaneous normalized-column
+comparison with the actual source root, its one-sided logistic
+multiplier and cell constraint, and the uniform bound on the
+interference projection when the two other frequencies can
+coalesce.
+
+Theory #197, §§93–96, merge df8d41fb35bf298e00e1e05ae9d6658d11c04b4d
+https://github.com/the-omega-institute/trureturing-source-theories/pull/197
+Theory #215, §§97–101, merge 11b07c1342971e769236d08b8ca0db9d56bd770b
+https://github.com/the-omega-institute/trureturing-source-theories/pull/215
+Yang, arXiv:2609.33815v2, Theorem II.2 and (II.11)
+https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2
+../petz-ordinary-critical-two-frequency-20261202/proof.txt
+../petz-ordinary-critical-two-frequency-audit-20261202/audit.txt
+../petz-dyadic-mixed-20261122/proof.txt
