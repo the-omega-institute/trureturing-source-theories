@@ -1,0 +1,12 @@
+**Proposition 40.1 (Three fixed positive frequencies reconstruct every physical law).** In either experiment, any three fixed distinct positive shifts suffice to reconstruct $P,Q$, $\rho$ and both dissipations at every model, by a Borel decoder.
+
+*Proof.* At each shift (34.4) is an invertible known fractional linear transform of $m(h)$, with positive physical denominator and nonzero derivative. Thus the full response gives $y_i=m(\zeta_i)$ at three distinct positive transformed shifts. Two monic laws agreeing there have cross numerator $P_1Q_0-P_0Q_1$ of degree at most two, since their cubic leading terms cancel. Three distinct zeros force it to be zero; coprimality and monicity identify both polynomials.
+
+Explicitly solve for $(b,c,p)$ in
+
+$$
+y_i\zeta_i b+y_ic-p=\zeta_i-y_i\zeta_i^2,\qquad i=1,2,3.       \tag{40.1}
+$$
+
+A homogeneous solution would make $\delta p\,Q-P(\delta b\,h+\delta c)$ a quadratic with those three zeros, hence the zero polynomial. Coprimality forces $\delta p=\delta b=\delta c=0$. The system is nonsingular on valid physical data and its inverse is rational, hence Borel. It returns $\rho=p/c$ and (34.3). Set the decoder to any value where this solve or its physical admissibility check fails; nonsingularity and the recovered chart conditions define a Borel valid-data set. $\square$
+

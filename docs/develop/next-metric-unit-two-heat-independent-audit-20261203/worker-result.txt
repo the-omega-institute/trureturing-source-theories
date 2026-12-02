@@ -1,0 +1,5 @@
+No substantive gap or counterexample found. The ordinary mathematical audit supports the stated threshold **3**; conditional atomlessness holds almost surely.
+
+Saved the [full proof and audit](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-unit-two-heat-independent-audit-20261203/proof.txt) and [separate verdict](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-unit-two-heat-independent-audit-20261203/worker-result.txt).
+
+Main repository unchanged; library reads used the requested pin. No Lean, publication, extra workers, or temporary artifacts.

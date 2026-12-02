@@ -1,0 +1,83 @@
+**Theorem 38.1 (Every first level with both moments fixed).** Fix $D,V>0$ and the positive node domain
+
+$$
+\Omega=\left\{0<l<z<D<h<2D:\quad
+\frac V{D-l}<h-D<\frac V{D-z}\right\},           \tag{38.1}
+$$
+
+with weights (36.4). Let $f,g,r$ be analytic on $J=(0,2D)$, with $f'''<0$ and $1,x,x^2,f,g,r$ independent. Put $F=M_f$, $G=M_g$, $R=M_r$, retaining mass, mean $D$ and variance $V$ exactly. Then $F$ is a submersion. On every connected component of every nonempty $F=y$ level, including after restriction to any open physical subchart, $(G,R)$ has tangent rank two at intrinsic area-almost every point. Equivalently $D(F,G,R)$ has rank three there.
+
+*Proof.* The inequalities (38.1) are exactly positivity of (36.4) when two nodes lie below $D$. Let $p_f$ be the quadratic interpolant to $f$ at the three nodes. Differentiating the three fixed polynomial moments gives
+
+$$
+\partial_{x_i}M_f=\sigma_i\big(f'(x_i)-p_f'(x_i)\big)
+=\sigma_i\prod_{j\ne i}(x_i-x_j)f[x_1,x_2,x_3,x_i].       \tag{38.2}
+$$
+
+The order-three repeated-node divided difference is negative by the mean-value formula and $f'''<0$. Thus $(F_l,F_z,F_h)$ has signs $(-,+,-)$; in particular $F_h<0$ and every first level is a regular analytic surface.
+
+All two-node probability laws with mean $D$ and variance $V$, one node on either side of $D$, have the form
+
+$$
+u(s)=D-s,\quad v(s)=D+V/s,\quad
+\alpha(s)=\frac V{s^2+V},\quad \beta(s)=\frac{s^2}{s^2+V},\quad
+T_f(s)=\alpha(s)f(u(s))+\beta(s)f(v(s)).           \tag{38.3}
+$$
+
+For nodes in $J$,
+
+$$
+T_f'(s)=-V(1+V/s^2)f[u,u,v,v]>0.                \tag{38.4}
+$$
+
+Indeed the derivative functional is supported on the two values and first derivatives and annihilates every quadratic, so it is a multiple of this divided difference. Its value on $x^3$, whose moment is $D^3+3DV+V(V/s-s)$, fixes the displayed coefficient.
+
+Start at any $(l_0,z_0,h_0)\in\Omega$ with $F=y$. Put $s_-=V/(h_0-D)$ and $s_+=D-l_0$. Positivity gives $D-z_0<s_-<s_+$, and
+
+$$
+T_f(s_-)<y<T_f(s_+).                            \tag{38.5}
+$$
+
+Here are the signs, including the exterior interpolation points. At $s_-$ the lower node $D-s_-$ lies between $l_0,z_0$ and the upper node is $h_0$. The quadratic Hermite interpolant with a double node at $D-s_-$ and simple node at $h_0$ has error $f'''(\xi)(x-(D-s_-))^2(x-h_0)/6$, positive at $l_0,z_0$. Equality of the first two polynomial moments gives the first strict inequality. At $s_+$, interpolate simply at $l_0$ and doubly at $D+V/(D-l_0)\in(D,h_0)$. The error $f'''(\xi)(x-l_0)(x-v)^2/6$ is negative at $z_0,h_0$, giving the second inequality. The repeated-node Rolle remainder holds on the full hull including exterior evaluation points, and every hull used here lies in $J$.
+
+Equations (38.4)–(38.5) give a unique $s_0\in(s_-,s_+)$ with $T_f(s_0)=y$. Its two nodes satisfy
+
+$$
+l_0<u=D-s_0<D-s_-<z_0<D<v=D+V/s_0<h_0<2D.       \tag{38.6}
+$$
+
+The same connected first level reaches this two-node boundary law. Hold $z=z_0$ and increase $l$ from $l_0$ to $u$. Put $H_{\min}(l)=D+V/(D-l)$. For $l<u$, $F(l,z_0,h_0)\le y$, while at $h=H_{\min}(l)$ the middle weight is zero and the first moment is $T_f(D-l)>y$. Strict decrease in $h$ gives a unique analytic $h(l)$ with
+
+$$
+H_{\min}(l)<h(l)\le h_0,\qquad F(l,z_0,h(l))=y.
+$$
+
+By (38.2), $h'(l)<0$. Its limit is $v$: a larger limit $h_*>v$ would imply $F(u,z_0,h_*)<F(u,z_0,v)=y$, contradicting continuity along the level. The middle weight tends to zero and the outer weights tend to $\alpha(s_0),\beta(s_0)>0$. The path stays in $\Omega$ until its endpoint. This is an auxiliary analytic continuation, not a claim that the boundary law itself is an original physical $q=2$ graph.
+
+Suppose now that $\det D(F,G,R)$ vanished on a nonempty relatively open first-level patch in a physical open subchart. The analytic identity theorem extends the vanishing along its connected regular level in $\Omega$, including the path just constructed. Near the limiting law, allow a small signed middle weight $\varepsilon$ at $z$ near $z_0$ and write
+
+$$
+\mu_{\varepsilon,z}=\varepsilon\delta_z
++A(\varepsilon,z)\delta_{U(\varepsilon,z)}
++B(\varepsilon,z)\delta_{W(\varepsilon,z)}.
+$$
+
+Impose all four equations $M_1=1$, $M_x=D$, $M_{x^2}=D^2+V$, $M_f=y$. At $\varepsilon=0$ take $(A,B,U,W)=(\alpha,\beta,u,v)$. Their derivative matrix in these four variables is the value and weighted-derivative Hermite matrix of $1,x,x^2,f$ at $u,v$. It is invertible: a left null vector would give $p_2+\lambda f$ with double zeros at both nodes; repeated Rolle forces $\lambda f'''$ to vanish between them, hence $\lambda=0$, and then the quadratic is zero. The analytic implicit function theorem solves the four equations. For small $\varepsilon>0$ and $z$ in an interval about $z_0$ inside $(u,D)$ the three weights are positive and the nodes are in $\Omega$. The parameters $(\varepsilon,z)$ are level coordinates: extraction of the middle weight and middle node is a local inverse. This connected rectangle meets the previous path by uniqueness of the endpoint solution, so it lies on the same connected level component. No global connectedness of all first levels is assumed.
+
+Let $V_f=\operatorname{span}(1,x,x^2,f)$. For analytic $k$ let $I_k\in V_f$ match $k,k'$ at both $u,v$, and set $A_k(z)=k(z)-I_k(z)$. The same invertible Hermite matrix proves existence and uniqueness. Differentiating the four exact moment equations yields
+
+$$
+M_k(\mu_{\varepsilon,z})=M_k(\mu_0)+\varepsilon A_k(z)+O(\varepsilon^2).       \tag{38.7}
+$$
+
+To see the coefficient, the first variation is $k(z)$ plus a linear combination of the four endpoint jets; it annihilates $V_f$. Subtracting $I_k$ therefore leaves precisely $k(z)-I_k(z)$. The remainder and its $z$ derivatives are locally analytic. Consequently
+
+$$
+\det D_{\varepsilon,z}(G,R)
+=\varepsilon\big(A_gA_r'-A_g'A_r\big)+O(\varepsilon^2).       \tag{38.8}
+$$
+
+Its vanishing for all small positive $\varepsilon$ forces $A_gA_r'-A_g'A_r=0$ on that interval. The residual $A_r$ is not identically zero, by the assumed six-function independence. On a smaller interval with $A_r\ne0$, $(A_g/A_r)'=0$, so $g-kr=I_g-kI_r\in V_f$ for a constant $k$. Analytic continuation contradicts independence. Hence the determinant cannot vanish on any open first-level patch. Its analytic zero set is area-null in a countable atlas on each connected surface. Restriction back to every physical open subchart proves the result. Both fixed polynomial moments were retained along the path and the boundary perturbation. $\square$
+
+Lemmas 37.1–37.2 apply this theorem to every numerical first heat or frequency choice and every genuinely fresh allowed second row, with $r=1/x$. In particular it holds for every positive pair $a\ne b$ and every nonempty first-heat level, not just almost every pair or generic first answers. Individual rank-defect points and curves remain allowed. The physical mixed-rank defects noted in the half-and-unit audit therefore do not contradict this intrinsic assertion. A nonconstant exceptional identity on an open history component would contradict (38.8), even with an arbitrary analytic division cofactor.
+

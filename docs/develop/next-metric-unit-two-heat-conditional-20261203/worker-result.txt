@@ -1,0 +1,5 @@
+Proved conditional nonvanishing: for every distinct positive second age, the two-heat/DC map has full rank almost everywhere on every first-heat component, preserving both fixed moments. Arbitrary Borel adaptation therefore has zero exact-DC success under absolutely continuous priors. The unit-lead \(q=2\) threshold is three.
+
+Saved [full proof](proof.txt) and [worker result](worker-result.txt).
+
+Ordinary proof, not independently reviewed. No Lean builds, repository edits, extra workers or remote changes; no temporary artifacts remain.

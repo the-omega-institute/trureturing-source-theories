@@ -1,0 +1,10 @@
+Saved the full [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-and-unit-lead-audit-20261203/proof.txt) and separate [worker-result.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-and-unit-lead-audit-20261203/worker-result.txt).
+
+- **Half lead: accepted.** Physical identities and intrinsic conditional rank support arbitrary Borel mixed policies of cost \(\le q\). The sharp count is **3 at \(q=2\)**.
+- **Unit lead: chart accepted.** Exactly \(q+1\) positive atoms and both independent rational constraints are retained. An exact reweighting converts them into fixed mean \(D\) and variance \(\gamma D^2/(1+\gamma)\).
+- **New obstruction:** at every physical \(q=2\) baseline, sufficiently small positive heat ages admit a finite positive frequency where heat/frequency/DC augmented rank drops. Both constraints remain exact along the physical pencil.
+- **Remaining boundary:** fixed two-heat schedules have generic full rank, but intrinsic nonvanishing on every first-heat component remains unresolved. The obstruction does not establish an adaptive counterexample.
+
+Trureturing remained unchanged; comparisons used the pinned revision. No Lean or workers ran.
+
+Two execution mistakes are recorded: a temporary script outside the workspace was removed, and cleanup sent SIGTERM to PID 6348 before verifying ownership. Its original task is unknown; I cannot claim no other task was affected.
