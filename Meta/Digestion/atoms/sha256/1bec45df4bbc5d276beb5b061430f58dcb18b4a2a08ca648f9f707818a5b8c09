@@ -1,0 +1,30 @@
+**Theorem 117.1 (Binary effect criterion).** In the same supported setting and scaling as Theorem 116.1, suppose effects $0\le F_t\le I_{E_t}$ satisfy, for one fixed $\eta>0$,
+$$
+\begin{aligned}
+a_t&=\operatorname{Tr}(F_tT_t)\ge\eta,\qquad
+c_t=\operatorname{Tr}(F_tC_t),\qquad d_t=\operatorname{Tr}(F_tD_t),\\
+b_t&=d_t-|c_t|^2/a_t\longrightarrow0.
+\end{aligned}
+\tag{117.1}
+$$
+Then (116.2) holds uniformly on the prescribed supported fibres. The environment output can be a two-dimensional classical register. There is no individual bright eigenvalue floor.
+
+*Proof.* Positivity of the normalized reference block gives $|c_t|^2\le a_td_t$, hence $b_t\ge0$. Measure the two effects $F_t/2$ and $I-F_t/2$ into orthogonal coordinates:
+$$
+\Psi_t(X)=\operatorname{diag}\bigl(\tfrac12\operatorname{Tr}(F_tX),
+                              \operatorname{Tr}((I-F_t/2)X)\bigr).
+\tag{117.2}
+$$
+This map is CPTP. The exact compressed coefficients are
+$$
+\widehat T_t=\operatorname{diag}(a_t/2,1-a_t/2),\quad
+\widehat C_t=\operatorname{diag}(c_t/2,-c_t/2),\quad
+\widehat D_t=\operatorname{diag}(d_t/2,1-d_t/2).
+$$
+Their traces are $1,0,1$, and $\widehat T_t\ge(\eta/2)I$ because $\eta\le a_t\le1$. In particular the first Schur entry is exactly
+$$
+(\widehat S_t)_{11}=d_t/2-\frac{|c_t/2|^2}{a_t/2}=b_t/2.
+\tag{117.3}
+$$
+The second entry is nonnegative by positivity, so $0\le\lambda_{\min}(\widehat S_t)\le b_t/2\to0$. Both actual retained marginals are identical before and after this environment channel. Thus (116.5) applies with this $\Psi_t$, and Proposition 112.1 gives uniform divergence of the original scaled loss. Apply (111.6) to the original supported pair to obtain its score bound. $\square$
+

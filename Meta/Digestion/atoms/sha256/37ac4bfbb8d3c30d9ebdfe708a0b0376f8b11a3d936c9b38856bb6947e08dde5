@@ -1,0 +1,31 @@
+**Proposition 118.1 (Equivalence for some positive bright threshold).** Under the normalized block assumptions of Theorem 116.1, define for $z\in\mathbb C$
+$$
+K_{t,z}=D_t-\overline z C_t-zC_t^\dagger+|z|^2T_t\ge0.
+\tag{118.1}
+$$
+Existence of effects satisfying (117.1) for some fixed $\eta>0$ is equivalent to existence of bounded complex numbers $z_t$ and positive $L_t\to\infty$ such that
+$$
+\liminf_{t\downarrow0}\operatorname{Tr}(T_t-L_tK_{t,z_t})_+>0.
+\tag{118.2}
+$$
+Here $H_+$ is the positive part of a Hermitian matrix $H$. For a prescribed threshold $\eta$, the forward implication can give a liminf at least $\eta$ and $|z_t|\le\eta^{-1/2}$. The reverse implication supplies some positive threshold, not necessarily that prescribed value.
+
+*Proof.* Evaluate the positive block matrix on $(-zu,u)$ to prove $K_{t,z}\ge0$. For any effect with $a_t>0$, cyclicity and adjoints give the exact scalar completion of the square
+$$
+\operatorname{Tr}(F_tK_{t,z})
+ =d_t-\overline zc_t-z\overline{c_t}+a_t|z|^2
+ =b_t+a_t|z-c_t/a_t|^2.
+\tag{118.3}
+$$
+The minimum is $b_t$, attained at $z_t=c_t/a_t$, with $|z_t|^2\le d_t/a_t\le1/\eta$. Choose $L_t\to\infty$ slowly enough that $L_tb_t\to0$, for example $L_t=(b_t+t^2)^{-1/2}$. The finite-dimensional Helstrom variational identity
+$$
+\operatorname{Tr}H_+=\max_{0\le F\le I}\operatorname{Tr}(FH)
+$$
+gives $\operatorname{Tr}(T_t-L_tK_{t,z_t})_+\ge a_t-L_tb_t$, proving the forward claim. Conversely choose $F_t=\mathbf1_{(0,\infty)}(T_t-L_tK_{t,z_t})$. If the liminf in (118.2) is positive, choose a fixed $\delta>0$ below it. For all sufficiently small $t$,
+$$
+a_t=\operatorname{Tr}(F_tT_t)\ge
+ \operatorname{Tr}(T_t-L_tK_{t,z_t})_+\ge\delta,\qquad
+0\le\operatorname{Tr}(F_tK_{t,z_t})\le a_t/L_t\le1/L_t.
+$$
+Minimizing (118.3) gives $0\le b_t\le1/L_t\to0$. These estimates do not depend on the environment dimension. $\square$
+

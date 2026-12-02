@@ -1,0 +1,42 @@
+Petz explicit compression delivery — source links and provenance
+2 December 2026
+
+Final proof and review inputs:
+petz-schur-supported-witness-next/proof.txt
+  research input: /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-schur-supported-witness-next/proof.txt
+  research SHA-256: 47c9716577eee421bc61835c033f812e53ed14434bdbf5cf0d2756544c5b3dfd
+  companion SHA-256: 47c9716577eee421bc61835c033f812e53ed14434bdbf5cf0d2756544c5b3dfd
+petz-schur-supported-witness-next/audit.txt
+  research input: /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-schur-supported-witness-next/audit.txt
+  research SHA-256: c89c0a6601adc1870112b434e3e627e87f8e060216fc0dc46bbd34af60456f4a
+  companion SHA-256: c89c0a6601adc1870112b434e3e627e87f8e060216fc0dc46bbd34af60456f4a
+petz-schur-measured-bright-next/proof.txt
+  research input: /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-schur-measured-bright-next/proof.txt
+  research SHA-256: 235d00a446f144c6101787087b7988aff6455b700f312e5cb6f6691453b71365
+  companion SHA-256: 235d00a446f144c6101787087b7988aff6455b700f312e5cb6f6691453b71365
+petz-schur-measured-bright-next/audit.txt
+  research input: /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-schur-measured-bright-next/audit.txt
+  research SHA-256: 4aed44cc39bde1001798f6d0458c155ef1eb1b342276c167d85b86c355883cc2
+  companion SHA-256: 3bf91586ba28f5a06e1ce6ed2866d89f9a6657f9ab75fa45b873d1140f6cde9e
+
+Editorial handling:
+Both final proofs and the supported-witness review are byte-for-byte copies of the supplied research files. The binary-test review differs only in replacing its five local file links (including line suffixes) with relative companion links. The independent reviews retain their original mathematical content and provenance.
+
+Review chronology and thinning simplification:
+The supported-witness review checked an earlier three-case compression with the same hypotheses. The binary-test review supplied the all-sequence F/2 thinning calculation and clarified that its Helstrom converse recovers some positive bright threshold. The concise final proofs incorporate these observations. After review, the supported-witness proof was simplified with the same thinning identity to X -> (J X J)/2 direct-sum Tr((I-J/2)X), with output dimension at most three. The review is preserved as a review of the earlier construction; no further independent review of this later single-channel simplification is claimed. The manuscript proves the simplification explicitly.
+
+Pinned mathematical sources:
+Theory #238, singular Schur-floor theorem
+https://github.com/the-omega-institute/trureturing-source-theories/blob/93a5483fb32379ae0a4515ee97a7239920dddfcc/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3956
+Theory #238, bounded-output compression
+https://github.com/the-omega-institute/trureturing-source-theories/blob/93a5483fb32379ae0a4515ee97a7239920dddfcc/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L4035
+Theory #215, original-pair finite-angle estimate
+https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379
+Theory #236, positive-floor loss budget
+https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725
+Yang v2, antecedent measured-relative-entropy comparison
+https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2
+Open Problem 8.1, full C(2)=6 scope
+https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources
+
+Theorems 116.1 and 117.1 use data processing with both actual retained marginals identical. The score estimate is applied to the original pair. They give sufficient conditions and do not settle the global open problem.

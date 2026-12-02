@@ -1,0 +1,16 @@
+**Proposition 119.1 (Zero complementary bright mass and minimal output).** Theorem 116.1 strictly extends the concrete unattenuated flagged-witness condition after (112.2), even after optimizing that condition over all witnesses.
+
+*Proof.* On $E=\mathbb C^2$ let $0<\varepsilon_t\to0$ at any rate, and take
+$$
+T_t=\operatorname{diag}(1-\varepsilon_t,\varepsilon_t),\quad
+C_t=0,\quad D_t=\operatorname{diag}(\varepsilon_t,1-\varepsilon_t),\quad
+u_t=e_1,\quad w_t=0.
+$$
+The normalized reference is faithful, $r_t=\varepsilon_t$, and the bright floor on the witness line tends to one. Any rank-two witness span has least bright eigenvalue $\varepsilon_t$, so cannot have a uniform floor. For a rank-one span with residual tending to zero, $r_t\ge u_t^\dagger D_tu_t$ forces $|\langle e_2,u_t\rangle|\to0$. Its complementary bright mass therefore tends to zero. The unattenuated concrete condition cannot apply to any witness sequence. In contrast (116.3) with $J_t=|e_1\rangle\langle e_1|$ gives
+$$
+\widehat T_t=\operatorname{diag}((1-\varepsilon_t)/2,(1+\varepsilon_t)/2),\quad
+\widehat C_t=0,\quad
+\widehat D_t=\operatorname{diag}(\varepsilon_t/2,1-\varepsilon_t/2).
+$$
+Thus a two-coordinate output suffices. Any trace-preserving environment map into one coordinate is the trace functional, so its normalized coefficients are $\widehat T=\widehat D=1$, $\widehat C=0$ and its Schur complement is one. Two coordinates are minimal for this singular-Schur compression strategy on the example. Supported fibres are nonempty: the reference is faithful and $A_t=P_t\otimes T_t$ has the required actual marginal for any prescribed $P_t$ of the stated scaling. $\square$
+

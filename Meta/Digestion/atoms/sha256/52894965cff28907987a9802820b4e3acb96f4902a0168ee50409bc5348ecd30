@@ -1,0 +1,66 @@
+**Theorem 116.1 (Supported witness without a complementary bright floor).** Keep the supported partial-trace setting, actual retained marginals $P_t,Q_t$, natural-log loss $\Delta_t$, ordinary return $R_t$ and full trace-norm error $e_t$ of Theorem 111.1. Allow arbitrary finite environments $E_t$, varying dimensions and ranks, with
+$$
+p_t=\kappa_t t^2,\quad q_t=\lambda_t t^2,\quad
+\kappa_t\to\kappa>0,\quad\lambda_t\to\lambda>0,\qquad
+\begin{pmatrix}T_t&C_t\\C_t^\dagger&D_t\end{pmatrix}\ge0,\quad
+\operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\quad\operatorname{Tr}C_t=0.
+$$
+Suppose unit vectors $u_t\in E_t$ and arbitrary vectors $w_t\in E_t$ satisfy, for one fixed $\eta>0$,
+$$
+\begin{aligned}
+r_t&=u_t^\dagger D_tu_t-2\operatorname{Re}(w_t^\dagger C_tu_t)
+                         +w_t^\dagger T_tw_t\longrightarrow0,\\
+J_tT_tJ_t&\ge\eta J_t,\qquad
+J_t=\operatorname{proj}_{\operatorname{span}\{u_t,w_t\}}.
+\end{aligned}
+\tag{116.1}
+$$
+There is no condition on $\operatorname{Tr}((I-J_t)T_t)$. Then
+$$
+\inf_{\substack{A_t\ge0,\ \operatorname{Tr}_{E_t}A_t=P_t\\
+                 \operatorname{supp}A_t\subseteq\operatorname{supp}B_t}}
+       \frac{\Delta_t}{t^2}\longrightarrow+\infty,
+\qquad \limsup_{t\downarrow0}\frac{e_t^2}{\Delta_t}\le2
+\tag{116.2}
+$$
+along every supported source path, with the empty-fibre convention of Theorem 111.1. A channel into at most three environment coordinates suffices for the loss argument. No convergence rates or eigenvalue floors outside $\operatorname{ran}J_t$ are assumed.
+
+*Proof.* On $\operatorname{ran}J_t\oplus\mathbb C$ use
+$$
+\Psi_t(X)=\left.\tfrac12J_tXJ_t\right|_{\operatorname{ran}J_t}
+                  \oplus\operatorname{Tr}((I-\tfrac12J_t)X).
+\tag{116.3}
+$$
+The first block has Kraus operator $J_t/\sqrt2$ into its range; the second is a positive functional followed by an orthogonal scalar preparation. Their effects sum to $I$, so $\Psi_t$ is CPTP. Its bright block has floor
+$$
+\widehat T_t=\left.\tfrac12J_tT_tJ_t\right|_{\operatorname{ran}J_t}
+ \oplus\bigl(1-\tfrac12\operatorname{Tr}(J_tT_t)\bigr)
+ \ge\min(\eta/2,1/2)I.
+$$
+Let $\widehat S_t=\widehat D_t-\widehat C_t^\dagger\widehat T_t^{-1}\widehat C_t\ge0$. Embed $u_t,w_t$ with zero flag coordinate. The Schur variational formula and (116.3) give
+$$
+0\le\lambda_{\min}(\widehat S_t)
+ \le u_t^\dagger\widehat S_tu_t
+ =\min_v\{u_t^\dagger\widehat D_tu_t
+       -2\operatorname{Re}(v^\dagger\widehat C_tu_t)
+       +v^\dagger\widehat T_tv\}
+ \le r_t/2\longrightarrow0.
+$$
+Both actual retained marginals are exactly unchanged:
+$$
+\operatorname{Tr}_{\operatorname{ran}J_t\oplus\mathbb C}
+       (\operatorname{id}\otimes\Psi_t)(A_t)=P_t,\qquad
+\operatorname{Tr}_{\operatorname{ran}J_t\oplus\mathbb C}
+       (\operatorname{id}\otimes\Psi_t)(B_t)=Q_t.
+\tag{116.4}
+$$
+Support inclusion survives every positive map since $A_t\le c_tB_t$ for some finite $c_t$ at each $t$. Data processing on the joint relative entropy, subtracting the identical actual marginal entropy, therefore gives
+$$
+0\le\widehat\Delta_t
+ =D((\operatorname{id}\otimes\Psi_t)(A_t)\Vert
+       (\operatorname{id}\otimes\Psi_t)(B_t))-D(P_t\Vert Q_t)
+ \le\Delta_t.
+\tag{116.5}
+$$
+Proposition 112.1 forces uniform divergence of the original scaled loss. Apply the dimension-independent supported finite-angle estimate (111.6), equivalently Theory #215, Theorem 97.1, to the original pair. Since $t/\sqrt{\Delta_t}\to0$ uniformly and $p_t,q_t\to0$, it gives (116.2). This step uses the original ordinary return; no comparison between compressed and original recovery errors is needed. It does not require $\Delta_t\to0$. $\square$
+

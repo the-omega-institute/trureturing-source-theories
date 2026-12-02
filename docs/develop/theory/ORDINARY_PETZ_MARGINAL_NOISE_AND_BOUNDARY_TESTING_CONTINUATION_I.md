@@ -4140,3 +4140,211 @@ The ordinary mathematical proof and independent referee audit accompany these se
 The unrestricted assertion $C(2)=6$ remains open. In particular, (111.2) treats the singular normalized rare Schur limit with a faithful limiting bright block, or the bounded-output compression of §112. A general bound for simultaneous bright and rare collapse beyond that condition remains outstanding. [Main volume, Open Problem 8.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
 
 ## 追加锚（本行以下为增补区）
+
+## 116. Attenuated supported Schur witnesses
+
+**Theorem 116.1 (Supported witness without a complementary bright floor).** Keep the supported partial-trace setting, actual retained marginals $P_t,Q_t$, natural-log loss $\Delta_t$, ordinary return $R_t$ and full trace-norm error $e_t$ of Theorem 111.1. Allow arbitrary finite environments $E_t$, varying dimensions and ranks, with
+$$
+p_t=\kappa_t t^2,\quad q_t=\lambda_t t^2,\quad
+\kappa_t\to\kappa>0,\quad\lambda_t\to\lambda>0,\qquad
+\begin{pmatrix}T_t&C_t\\C_t^\dagger&D_t\end{pmatrix}\ge0,\quad
+\operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\quad\operatorname{Tr}C_t=0.
+$$
+Suppose unit vectors $u_t\in E_t$ and arbitrary vectors $w_t\in E_t$ satisfy, for one fixed $\eta>0$,
+$$
+\begin{aligned}
+r_t&=u_t^\dagger D_tu_t-2\operatorname{Re}(w_t^\dagger C_tu_t)
+                         +w_t^\dagger T_tw_t\longrightarrow0,\\
+J_tT_tJ_t&\ge\eta J_t,\qquad
+J_t=\operatorname{proj}_{\operatorname{span}\{u_t,w_t\}}.
+\end{aligned}
+\tag{116.1}
+$$
+There is no condition on $\operatorname{Tr}((I-J_t)T_t)$. Then
+$$
+\inf_{\substack{A_t\ge0,\ \operatorname{Tr}_{E_t}A_t=P_t\\
+                 \operatorname{supp}A_t\subseteq\operatorname{supp}B_t}}
+       \frac{\Delta_t}{t^2}\longrightarrow+\infty,
+\qquad \limsup_{t\downarrow0}\frac{e_t^2}{\Delta_t}\le2
+\tag{116.2}
+$$
+along every supported source path, with the empty-fibre convention of Theorem 111.1. A channel into at most three environment coordinates suffices for the loss argument. No convergence rates or eigenvalue floors outside $\operatorname{ran}J_t$ are assumed.
+
+*Proof.* On $\operatorname{ran}J_t\oplus\mathbb C$ use
+$$
+\Psi_t(X)=\left.\tfrac12J_tXJ_t\right|_{\operatorname{ran}J_t}
+                  \oplus\operatorname{Tr}((I-\tfrac12J_t)X).
+\tag{116.3}
+$$
+The first block has Kraus operator $J_t/\sqrt2$ into its range; the second is a positive functional followed by an orthogonal scalar preparation. Their effects sum to $I$, so $\Psi_t$ is CPTP. Its bright block has floor
+$$
+\widehat T_t=\left.\tfrac12J_tT_tJ_t\right|_{\operatorname{ran}J_t}
+ \oplus\bigl(1-\tfrac12\operatorname{Tr}(J_tT_t)\bigr)
+ \ge\min(\eta/2,1/2)I.
+$$
+Let $\widehat S_t=\widehat D_t-\widehat C_t^\dagger\widehat T_t^{-1}\widehat C_t\ge0$. Embed $u_t,w_t$ with zero flag coordinate. The Schur variational formula and (116.3) give
+$$
+0\le\lambda_{\min}(\widehat S_t)
+ \le u_t^\dagger\widehat S_tu_t
+ =\min_v\{u_t^\dagger\widehat D_tu_t
+       -2\operatorname{Re}(v^\dagger\widehat C_tu_t)
+       +v^\dagger\widehat T_tv\}
+ \le r_t/2\longrightarrow0.
+$$
+Both actual retained marginals are exactly unchanged:
+$$
+\operatorname{Tr}_{\operatorname{ran}J_t\oplus\mathbb C}
+       (\operatorname{id}\otimes\Psi_t)(A_t)=P_t,\qquad
+\operatorname{Tr}_{\operatorname{ran}J_t\oplus\mathbb C}
+       (\operatorname{id}\otimes\Psi_t)(B_t)=Q_t.
+\tag{116.4}
+$$
+Support inclusion survives every positive map since $A_t\le c_tB_t$ for some finite $c_t$ at each $t$. Data processing on the joint relative entropy, subtracting the identical actual marginal entropy, therefore gives
+$$
+0\le\widehat\Delta_t
+ =D((\operatorname{id}\otimes\Psi_t)(A_t)\Vert
+       (\operatorname{id}\otimes\Psi_t)(B_t))-D(P_t\Vert Q_t)
+ \le\Delta_t.
+\tag{116.5}
+$$
+Proposition 112.1 forces uniform divergence of the original scaled loss. Apply the dimension-independent supported finite-angle estimate (111.6), equivalently Theory #215, Theorem 97.1, to the original pair. Since $t/\sqrt{\Delta_t}\to0$ uniformly and $p_t,q_t\to0$, it gives (116.2). This step uses the original ordinary return; no comparison between compressed and original recovery errors is needed. It does not require $\Delta_t\to0$. $\square$
+
+## 117. Binary tests of bright mass and scalar Schur residual
+
+**Theorem 117.1 (Binary effect criterion).** In the same supported setting and scaling as Theorem 116.1, suppose effects $0\le F_t\le I_{E_t}$ satisfy, for one fixed $\eta>0$,
+$$
+\begin{aligned}
+a_t&=\operatorname{Tr}(F_tT_t)\ge\eta,\qquad
+c_t=\operatorname{Tr}(F_tC_t),\qquad d_t=\operatorname{Tr}(F_tD_t),\\
+b_t&=d_t-|c_t|^2/a_t\longrightarrow0.
+\end{aligned}
+\tag{117.1}
+$$
+Then (116.2) holds uniformly on the prescribed supported fibres. The environment output can be a two-dimensional classical register. There is no individual bright eigenvalue floor.
+
+*Proof.* Positivity of the normalized reference block gives $|c_t|^2\le a_td_t$, hence $b_t\ge0$. Measure the two effects $F_t/2$ and $I-F_t/2$ into orthogonal coordinates:
+$$
+\Psi_t(X)=\operatorname{diag}\bigl(\tfrac12\operatorname{Tr}(F_tX),
+                              \operatorname{Tr}((I-F_t/2)X)\bigr).
+\tag{117.2}
+$$
+This map is CPTP. The exact compressed coefficients are
+$$
+\widehat T_t=\operatorname{diag}(a_t/2,1-a_t/2),\quad
+\widehat C_t=\operatorname{diag}(c_t/2,-c_t/2),\quad
+\widehat D_t=\operatorname{diag}(d_t/2,1-d_t/2).
+$$
+Their traces are $1,0,1$, and $\widehat T_t\ge(\eta/2)I$ because $\eta\le a_t\le1$. In particular the first Schur entry is exactly
+$$
+(\widehat S_t)_{11}=d_t/2-\frac{|c_t/2|^2}{a_t/2}=b_t/2.
+\tag{117.3}
+$$
+The second entry is nonnegative by positivity, so $0\le\lambda_{\min}(\widehat S_t)\le b_t/2\to0$. Both actual retained marginals are identical before and after this environment channel. Thus (116.5) applies with this $\Psi_t$, and Proposition 112.1 gives uniform divergence of the original scaled loss. Apply (111.6) to the original supported pair to obtain its score bound. $\square$
+
+## 118. Helstrom variational form and the bright-threshold quantifier
+
+**Proposition 118.1 (Equivalence for some positive bright threshold).** Under the normalized block assumptions of Theorem 116.1, define for $z\in\mathbb C$
+$$
+K_{t,z}=D_t-\overline z C_t-zC_t^\dagger+|z|^2T_t\ge0.
+\tag{118.1}
+$$
+Existence of effects satisfying (117.1) for some fixed $\eta>0$ is equivalent to existence of bounded complex numbers $z_t$ and positive $L_t\to\infty$ such that
+$$
+\liminf_{t\downarrow0}\operatorname{Tr}(T_t-L_tK_{t,z_t})_+>0.
+\tag{118.2}
+$$
+Here $H_+$ is the positive part of a Hermitian matrix $H$. For a prescribed threshold $\eta$, the forward implication can give a liminf at least $\eta$ and $|z_t|\le\eta^{-1/2}$. The reverse implication supplies some positive threshold, not necessarily that prescribed value.
+
+*Proof.* Evaluate the positive block matrix on $(-zu,u)$ to prove $K_{t,z}\ge0$. For any effect with $a_t>0$, cyclicity and adjoints give the exact scalar completion of the square
+$$
+\operatorname{Tr}(F_tK_{t,z})
+ =d_t-\overline zc_t-z\overline{c_t}+a_t|z|^2
+ =b_t+a_t|z-c_t/a_t|^2.
+\tag{118.3}
+$$
+The minimum is $b_t$, attained at $z_t=c_t/a_t$, with $|z_t|^2\le d_t/a_t\le1/\eta$. Choose $L_t\to\infty$ slowly enough that $L_tb_t\to0$, for example $L_t=(b_t+t^2)^{-1/2}$. The finite-dimensional Helstrom variational identity
+$$
+\operatorname{Tr}H_+=\max_{0\le F\le I}\operatorname{Tr}(FH)
+$$
+gives $\operatorname{Tr}(T_t-L_tK_{t,z_t})_+\ge a_t-L_tb_t$, proving the forward claim. Conversely choose $F_t=\mathbf1_{(0,\infty)}(T_t-L_tK_{t,z_t})$. If the liminf in (118.2) is positive, choose a fixed $\delta>0$ below it. For all sufficiently small $t$,
+$$
+a_t=\operatorname{Tr}(F_tT_t)\ge
+ \operatorname{Tr}(T_t-L_tK_{t,z_t})_+\ge\delta,\qquad
+0\le\operatorname{Tr}(F_tK_{t,z_t})\le a_t/L_t\le1/L_t.
+$$
+Minimizing (118.3) gives $0\le b_t\le1/L_t\to0$. These estimates do not depend on the environment dimension. $\square$
+
+## 119. Exact coverage and separation examples
+
+**Proposition 119.1 (Zero complementary bright mass and minimal output).** Theorem 116.1 strictly extends the concrete unattenuated flagged-witness condition after (112.2), even after optimizing that condition over all witnesses.
+
+*Proof.* On $E=\mathbb C^2$ let $0<\varepsilon_t\to0$ at any rate, and take
+$$
+T_t=\operatorname{diag}(1-\varepsilon_t,\varepsilon_t),\quad
+C_t=0,\quad D_t=\operatorname{diag}(\varepsilon_t,1-\varepsilon_t),\quad
+u_t=e_1,\quad w_t=0.
+$$
+The normalized reference is faithful, $r_t=\varepsilon_t$, and the bright floor on the witness line tends to one. Any rank-two witness span has least bright eigenvalue $\varepsilon_t$, so cannot have a uniform floor. For a rank-one span with residual tending to zero, $r_t\ge u_t^\dagger D_tu_t$ forces $|\langle e_2,u_t\rangle|\to0$. Its complementary bright mass therefore tends to zero. The unattenuated concrete condition cannot apply to any witness sequence. In contrast (116.3) with $J_t=|e_1\rangle\langle e_1|$ gives
+$$
+\widehat T_t=\operatorname{diag}((1-\varepsilon_t)/2,(1+\varepsilon_t)/2),\quad
+\widehat C_t=0,\quad
+\widehat D_t=\operatorname{diag}(\varepsilon_t/2,1-\varepsilon_t/2).
+$$
+Thus a two-coordinate output suffices. Any trace-preserving environment map into one coordinate is the trace functional, so its normalized coefficients are $\widehat T=\widehat D=1$, $\widehat C=0$ and its Schur complement is one. Two coordinates are minimal for this singular-Schur compression strategy on the example. Supported fibres are nonempty: the reference is faithful and $A_t=P_t\otimes T_t$ has the required actual marginal for any prescribed $P_t$ of the stated scaling. $\square$
+
+**Proposition 119.2 (Growing bright rank detected by a binary test).** Theorem 117.1 applies when every bright eigenvalue tends to zero and Theorem 116.1 has no admissible witness.
+
+*Proof.* Let $E_t=\mathbb C^{2n_t}$ with $n_t\to\infty$, let $F_t$ project onto its first $n_t$ coordinates, and set
+$$
+T_t=I/(2n_t),\quad C_t=0,\quad
+D_t=\frac{\varepsilon_t}{n_t}F_t+
+       \frac{1-\varepsilon_t}{n_t}(I-F_t),\qquad 0<\varepsilon_t\to0.
+$$
+Then $a_t=1/2$, $c_t=0$, $b_t=d_t=\varepsilon_t$. No nonzero subspace has a bright floor bounded below independently of $t$, since $\|T_t\|=1/(2n_t)\to0$. Thus (116.1) fails for every witness, while (117.1) holds with $\eta=1/2$. The joint reference is faithful for each $t$, and $A_t=P_t\otimes T_t$ is an admissible source. For this source its true loss is exactly
+$$
+\Delta_t=\alpha_t D(T_t\Vert D_t)
+ =\frac{\alpha_t}{2}\log\frac1{4\varepsilon_t(1-\varepsilon_t)},\qquad
+\alpha_t=p_t+(1-2p_t)t^2.
+$$
+For general diagonal coefficients on a cell selected by a projection $F$, with $T_e>0$, put $a=\sum_F T_e$, $z_e=C_e/T_e$ and $\bar z=(\sum_F C_e)/a$. Expanding the square gives the exact aggregation identity
+$$
+b=\sum_F\left(D_e-\frac{|C_e|^2}{T_e}\right)
+                  +\sum_F T_e|z_e-\bar z|^2.
+$$
+Thus the binary residual includes both conditional scalar Schur residuals and the bright-weighted variance of the complex ratios. $\square$
+
+**Proposition 119.3 (Coherent witness with no binary effect witness).** The supported-vector and binary-effect routes are distinct sufficient conditions; neither implies the other.
+
+*Proof.* Proposition 119.2 gives one direction. For the other, use the fixed profile on $\mathbb C^2$
+$$
+T=I/2,\quad C=\tfrac14|e_2\rangle\langle e_1|,\quad
+D=\operatorname{diag}(1/8,7/8),\quad
+S=D-C^\dagger T^{-1}C=\operatorname{diag}(0,7/8).
+$$
+It satisfies (116.1) with $u=e_1$, $w=T^{-1}Cu=e_2/2$, $J=I$, $\eta=1/2$ and $r=0$. For $s=|z|^2$, the matrix $K_z-I/8$ has diagonal $s/2,3/4+s/2$ and determinant $5s/16+s^2/4\ge0$. Hence $K_z\ge I/8$ for every complex $z$. For every effect with $a=\operatorname{Tr}(FT)>0$, (118.3) implies
+$$
+b=\min_z\operatorname{Tr}(FK_z)\ge\operatorname{Tr}F/8=a/4.
+$$
+Consequently no binary effect with a fixed positive bright threshold can have vanishing residual on this profile. This is a genuine supported partial-trace example: the normalized joint block and hence $B_t$ have rank three for $0<q_t<1$. For each unit retained eigenvector $v$ of $P_t$, its two-dimensional space $v\otimes E$ meets the three-dimensional support of $B_t$ nontrivially. Normalize a vector $v\otimes e_v$ in this intersection and mix the resulting pure densities with the eigenvalues of $P_t$. The result is supported in $B_t$ and has actual marginal exactly $P_t$. $\square$
+
+**Proposition 119.4 (A prescribed threshold is not recovered).** The positive liminf in (118.2) need not produce effects at an arbitrarily prescribed larger bright threshold.
+
+*Proof.* Take $0<m<\eta\le1$ and
+$$
+T=\operatorname{diag}(m,1-m),\quad D=\operatorname{diag}(0,1),\quad C=0.
+$$
+At $z=0$, $\operatorname{Tr}(T-LK_0)_+=m$ for all sufficiently large $L$. But any effect with $a=\operatorname{Tr}(FT)\ge\eta$ has
+$$
+b=d=F_{22}\ge(\eta-m)/(1-m)>0.
+$$
+This proves the stated quantifier distinction. The block is positive and has trace constraints $1,0,1$; $P_t\otimes|e_2\rangle\langle e_2|$ is a supported source with marginal $P_t$. $\square$
+
+## 120. Sources, independent reviews and remaining scope
+
+This append follows Theory #238, merged at `93a5483fb32379ae0a4515ee97a7239920dddfcc`. The loss exclusion uses its Theorem 111.1 and bounded-output Proposition 112.1; the original-pair score uses Theory #215, Theorem 97.1. The positive-floor loss expansion is Theory #236, Theorem 106.1. Yang v2 supplies the earlier measured-relative-entropy comparison for a logistic average of rotated returns, rather than a claim identifying that average with the ordinary return. [Theory #238, immutable source](https://github.com/the-omega-institute/trureturing-source-theories/blob/93a5483fb32379ae0a4515ee97a7239920dddfcc/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3956) · [Compression criterion](https://github.com/the-omega-institute/trureturing-source-theories/blob/93a5483fb32379ae0a4515ee97a7239920dddfcc/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L4035) · [Theory #215](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379) · [Theory #236](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+The two concise final proofs and both independent reviews are preserved as companions. The supported-witness referee reviewed a three-case construction under the same hypotheses. The measured-bright referee observed that thinning to the effects $F_t/2,I-F_t/2$ works on the entire sequence, and clarified that the Helstrom converse gives some positive threshold. The final proofs incorporate that clarification. After review, the same thinning identity simplified the supported-witness proof to the single channel (116.3), replacing the case split without changing its hypotheses or conclusion. The preserved supported-witness review is of that earlier construction; it is not represented as a separate review of the later simplification. The single-channel calculation is proved explicitly in §116. [Supported-witness final proof](../petz-schur-supported-witness-next/proof.txt) · [Supported-witness independent review](../petz-schur-supported-witness-next/audit.txt) · [Binary-test final proof](../petz-schur-measured-bright-next/proof.txt) · [Binary-test independent review](../petz-schur-measured-bright-next/audit.txt) · [Companion source links and provenance](../petz-schur-measured-bright-next/sources.txt)
+
+The unrestricted assertion $C(2)=6$ in Open Problem 8.1 remains open over all supported finite-dimensional CPTP data with rank-two retained reference and positive true loss. These are sufficient exclusion criteria in the nearly aligned scaling $p_t/t^2\to\kappa>0$, $q_t/t^2\to\lambda>0$. They allow growing environments and arbitrary collapse rates under their respective witness conditions. They do not establish the existence of either witness, or of a suitable bounded-output compression, for every possible sequence of scores above $6+\delta$. Simultaneous bright and rare collapse outside these conditions, other scaling regimes and general finite loss remain within the full open problem. The direct-sum counterexample of Proposition 113.1 still prevents deleting all bright-witness requirements. No Lean formalization or freezing is asserted. [Open Problem 8.1, immutable source](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
+
+## 追加锚（本行以下为增补区）

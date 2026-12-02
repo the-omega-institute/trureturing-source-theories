@@ -1,0 +1,17 @@
+**PASS.** The theorem and all three compression constructions are mathematically valid.
+
+- **CPTP and marginal identities.** Each channel is completely positive and trace-preserving on every environment matrix. Both retained marginals and the normalized block trace constraints are preserved exactly. Support inclusion also survives compression.
+- **Quantifier order.** Selecting a hypothetical bounded-loss source sequence and then passing to subsequences of fixed witness rank and convergent complementary bright mass is valid. This establishes uniformity over the supported sources in each prescribed reference fibre.
+- **Witness spans.** Positivity gives \(\sqrt{\eta}\|w_t\|\le 1+\sqrt{r_t}\). Consequently, the additional bright contribution in case 2 vanishes, while the two other witness terms remain exact.
+- **Zero-tail rank-one case.** The trace constraint and block Cauchy–Schwarz give \(|c_t|^2\le b_t\). Minimization gives \(0\le d_t-|c_t|^2/a_t\le r_t\), forcing \(d_t\to0\). The preparation channel therefore produces the claimed faithful bright and singular rare limits.
+- **Strict extension and minimality.** The diagonal example genuinely escapes the previous concrete flagged-witness condition for every possible witness choice. Every rank-two span loses its bright floor, and every admissible rank-one span has complementary bright mass tending to zero. The new two-dimensional channel satisfies the previous abstract compression criterion. Output dimension one necessarily gives \(T=D=1,\ C=0,\ S=1\), proving the claimed two-coordinate minimum for this technique.
+
+I also checked the pinned Theorem 97.1. It applies directly to the **original** supported pair, with dimension-independent constants. Loss data processing alone establishes \(t/\sqrt{\Delta_t}\to0\), and the original finite-angle estimate then yields
+\[
+\limsup_{t\to0}\frac{e_t^2}{\Delta_t}\le2.
+\]
+No assumption that \(\Delta_t\to0\) is required. [Theorem 97.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379)
+
+The claimed scope is sound. No mathematical repair is required.
+
+Read-only referee review completed using the shared checkout, without Lean compilation or repository edits.
