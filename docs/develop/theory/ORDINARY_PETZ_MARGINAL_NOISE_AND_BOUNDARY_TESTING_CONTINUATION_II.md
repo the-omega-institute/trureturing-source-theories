@@ -1073,3 +1073,164 @@ The constructions and constants are attributed to those submitted proof notes; i
 The known-support inclusive criterion of #250 and its true finite pair floors remain valid. A decoder chosen separately at each known support is distinct from the single unknown-support decoder quantified here. Sharp attainable support cardinalities, sharp interval-excess constants and rates as $N$ or interval width varies remain open. No singular-limit uniformity or exact optimal leading source coefficient is established. The unrestricted ordinary Petz finite-loss conjecture $C(2)=6$ remains open as in open 139.2. Historical unresolved remarks in the immutable proof notes and predecessor remain at their original bytes; this append advances precisely the all-$N\ge2$ recovered unknown-support obstruction stated here.
 
 ## 追加锚（本行以下为增补区）
+
+## 148. Two-support rigidity after the all-copy cardinality bounds
+
+This append follows [Theory #251](https://github.com/the-omega-institute/trureturing-source-theories/pull/251), merged at `23128213d7d4fe2b341ef52daae6a48bc9548211`, using exact read-only Theory dev `8f34b88162897031655613a6c3d0b5f0b73c450b`. The predecessor has 80,269 bytes and SHA-256 `d5bd158335c6ce3560a3129fe542558ae32a7f2659e4d44358167c7a92cd6533`. All predecessor bytes, claims, attribution and #251's existing bounds are retained. This batch sharpens the midpoint cap for every $N\ge2$, the arbitrary-center cap at $N=2$, and the moving-support rate at fixed $N=2$, then certifies three actual supports at $N=3$.
+
+Use Proposition 144.1 with known fixed $0<q<1$, $N\ge2$, $c=q^{2/N}$, $y=\sqrt{1-c^2}/2$, $b=1-2m/N-1/N^2$, and $p=(1-cb)/2$. The exact faithful physical domain is
+
+$$
+0<m<N-\frac1{2N},\qquad
+\frac{1-c+c/N^2}{2}<p<\frac{1+c}{2},\qquad
+p'(m)=\frac cN,\qquad \det H_+(p)=\frac{c^2(1-b^2)}4>0.
+$$
+
+The reduced source is $P_b=\operatorname{diag}((1+b)/2,(1-b)/2)$ and the returned targets are $T_\pm(p)=H_\pm(p)^{\otimes N}$. The two returned retained inputs coincide, with $r_k(p)=\binom Nk p^k(1-p)^{N-k}$. The source retained law instead has parameter $(1-b)/2$. Every physical decoder, after common flag removal, gives arbitrary complex density rows $A_k$ and $W(p)=\sum_k r_k(p)A_k$; conversely count measurement and these preparations, with flag restoration, give an actual physical decoder. All errors use the full trace norm. Write $M=(T_++T_-)/2$ and $d_N(p)=\|T_+-T_-\|_1/2$. The prescribed-reference natural-log loss remains exactly $-\log c$ per copy and $-N\log c=-2\log q$ in total. No asymptotic loss replacement is made.
+
+**theorem 148.1 (Sharp all-copy midpoint cap and likelihood gap).** One common decoder produces the actual midpoint at at most one faithful support, for every $N\ge2$; this cap is attained. At two distinct supports $p_1<p_2$, put $a_k=r_k(p_1)$, $b_k=r_k(p_2)$, $\lambda_k=b_k/a_k$, $z_k=\lambda_k-1$, $\ell_* =\max_k|z_k|$, $g=\min_{j\ne k}|z_j-z_k|$, $K_c=(4\ell_*+\ell_*^2)/g^2$ and $c_0=y^2(1-p_1)^{N-2}$. Every row decoder obeys
+
+$$
+\eta:=\max_i\|W(p_i)-M(p_i)\|_1\ge
+\rho_c:=\left(\frac{\sqrt{K_c+4c_0}-\sqrt{K_c}}2\right)^2>0.
+$$
+
+Proof. Let $Q_j$ be computational-weight projections and $P_{jk}=\operatorname{Tr}(Q_jA_k)$, a column-stochastic matrix. Set $a'=Pa$, $b'=Pb$. The $\lambda_k$ are strictly increasing. Expanding the square gives
+
+$$
+\sum_{j,k}a_kP_{jk}(z_k-z_j)^2
+=\sum_k a_kz_k^2-2\sum_j(b'_j-a'_j)z_j+\sum_j a'_jz_j^2.
+$$
+
+The right side vanishes at $a'=a,b'=b$. Weight measurement bounds both $\ell^1$ errors by $\eta$, so $\sum_k a_k(1-P_{kk})\le K_c\eta$. For $u=00\cdots0$, $v=110\cdots0$, at least one vector lies outside each $Q_k$; positive principal minors give $|(A_k)_{uv}|\le\sqrt{1-P_{kk}}$. Cauchy–Schwarz gives $|W(p_1)_{uv}|\le\sqrt{K_c\eta}$. But $M(p_1)_{uv}=c_0>0$, proving $\eta+\sqrt{K_c\eta}\ge c_0$ and the bound. At exact midpoint attainment at both supports the nonnegative square sum forces $P=I$. Positivity then gives $A_k=Q_kA_kQ_k$, contradicting the same nonzero midpoint entry. Constant preparation of $M(p_*)$ attains any one chosen support. This proof permits all complex rows. The uncentered estimate in attached proof.txt Theorem 1, with $K=(2\max\lambda+(\max\lambda)^2)/g^2$, remains valid as well.
+
+**theorem 148.2 (Sharp two-copy arbitrary-center cap).** At $N=2$, a common physical decoder attaining both true recovered pair floors can do so at at most one faithful support. This is sharp. At any two fixed distinct supports its maximum recovered excess is at least $\rho_c^2/32$, using Theorem 148.1 at $N=2$. Source error is unrestricted in both cap assertions.
+
+Proof. Simultaneously average all rows under $J=Z^{\otimes2}$; at every support the two resulting sign errors are equal and at most the original maximum. For $D=T_+-T_-$, its positive and negative projections $P_+,P_-$ each have rank one, are exchanged by $J$, and its kernel has dimension two. In the triplet basis the even-to-odd column is $\sqrt2 y(1-p,p)^\mathsf T$; the remaining singlet is in the kernel. For $F=T_+-W$, $S=\operatorname{sign}D$ (zero on the whole kernel), one has $\operatorname{Tr}F=0$, $\operatorname{Tr}SF=d_2$, and $\varepsilon=\|F\|_1-d_2\ge0$. The full dual defect, including its kernel coefficients, is
+
+$$
+\varepsilon=\operatorname{Tr}((I-S)F_+)+\operatorname{Tr}((I+S)F_-).
+$$
+
+For positive $B$ and a projection $Q$, Schatten Cauchy–Schwarz gives $\|B-QBQ\|_1\le2\sqrt{\operatorname{Tr}B\operatorname{Tr}((I-Q)B)}$. Apply it to the two parts of $F$ and set $F_0=P_+F_+P_+-P_-F_-P_-$. Since $\|F\|_1\le2$, $\|F-F_0\|_1\le2\sqrt{2\varepsilon}$. Rank one and parity imply that the norm of the parity average of $F_0$ equals $|\operatorname{Tr}F_0|\le\|F-F_0\|_1$. Therefore
+
+$$
+\|W-M\|_1\le4\sqrt{2\varepsilon}.
+$$
+
+Apply this at both supports and Theorem 148.1 to obtain the excess bound. Flag removal contracts every original error; attaching the flag gives exact physical constructions. Constant midpoint preparation attains one support. No source budget is imposed. The complete derivation is proof.txt Theorem 2 and review.txt §§1–4, including arbitrary complex outputs and the entire zero eigenspace.
+
+## 149. Exact moving-support coefficient and the zero-coefficient branch
+
+Fix $N=2$, $q\in(0,1)$ and an interior point $p_0$ of the actual physical interval above. Take $h\downarrow0$ with both $p_0\pm h$ admissible. Let $E_*(h)$ be the minimum, over one common decoder, of the maximum full-norm recovered excess over both signs and these two supports. Rows may depend on $h$; source error is unrestricted. This is a fixed-$q,p_0,N$ limit, with no uniformity toward a singular boundary. In $m$ coordinates these endpoints are $m_0\pm(2/q)h$.
+
+Put $x=1-p_0$, $z=p_0$, $R^2=x^2+z^2$, $v=(z|00\rangle-x|11\rangle)/R$, $u=(|01\rangle-|10\rangle)/\sqrt2$, and $P_0=|v\rangle\langle v|+|u\rangle\langle u|=\operatorname{proj}\ker D(p_0)$. Evaluate $r_k,r'_k,M'$ at $p_0$.
+
+**theorem 149.1 (Exact first-order coefficient and sharp alternative).** On the nonempty compact set of parity-invariant density rows with $\sum_k r_kA_k=M(p_0)$, define
+
+$$
+L(q,p_0)=\min_A\left\|P_0\left(M'-\sum_{k=0}^2r'_kA_k\right)P_0\right\|_1.
+$$
+
+Then $E_*(h)/h\to L$. If $L>0$, $E_*(h)=Lh+o(h)$; if $L=0$, $E_*(h)=\Theta_{q,p_0}(h^2)$. In particular the quadratic branch holds at $p_0=1/2$ and on an open neighborhood. At every fixed interior $p_0$, regardless of which branch applies,
+
+$$
+\liminf_{h\downarrow0}\frac{E_*(h)}{h^2}
+\ge\frac{y^8}{32\kappa^2}>0,\qquad \kappa=4xz\max(x,z).
+$$
+
+Proof. Write $H(p)=D(p)/2$, $P(p)=\operatorname{proj}\ker D(p)$ and $C(p)=M(p)-W(p)$ after common parity averaging. The contraction $\operatorname{sign}D+\operatorname{sign}(PCP)$, acting on orthogonal supports, gives $\varepsilon(p)\ge\|P(p)C(p)P(p)\|_1$. Constant midpoint rows give $E_*(h)=O(h)$. Along minimizing rows for a lower-limit sequence, compactness and Theorem 148.2 force a subsequential limit with $W(p_0)=M(p_0)$. For the ambient matrix function $B_h(s)=P(p_0+s)C_h(p_0+s)P(p_0+s)$, uniformly bounded second derivatives give
+
+$$
+\|B'_h(0)\|_1\le E_*(h)/h+O(h).
+$$
+
+The two terms differentiating $P$ vanish in the limit because $C_h(p_0)\to0$. The remaining derivative limits to a feasible compressed moment, proving $\liminf E_*/h\ge L$. This permits arbitrary $h$-dependent rows, including $C_h(p_0)$ decaying more slowly than $h$.
+
+For the reverse inequality fix minimizing rows, put $C_1=C'(p_0)$ and let $C_{\rm diag}$ be its three spectral diagonal blocks for $H(p_0)$, retaining the full rank-two zero block. Divide its off-diagonal blocks by the distinct spectral gaps to obtain skew-adjoint $K$ with $[K,H(p_0)]=C_1-C_{\rm diag}$. Conjugating the **moving** $H(p_0+s)+sC_{\rm diag}$ by $e^{sK}$ matches $H(p_0+s)+sC_1$ to $O(s^2)$. Recompress $C_{\rm diag}$ into the smooth spectral projections at $p_0+s$, changing the residual only by $O(s^2)$. Parity exchanges the rank-one positive and negative projections and fixes $C_{\rm diag}$, so their norm shifts cancel. The zero block contributes $|s|L+O(s^2)$. The same fixed rows therefore give $E_*(h)\le hL+O(h^2)$, even when those rows lie on the positive-cone boundary.
+
+For the positive quadratic lower bound, apply Theorem 148.1 at $p_0\pm h$. Its likelihood quantities obey $\ell_*/h\to4/\min(x,z)$, $g/h\to2/(xz)$ and $hK_c\to\kappa$. Thus $\rho_c/h\to y^4/\kappa$, and Theorem 148.2 gives the displayed lower bound. At $p_0=1/2$, $L=0$, since constant midpoint rows have zero compressed derivative. Near it, put $B=d_v|v\rangle\langle v|+d_u|u\rangle\langle u|-(d_v+d_u)|o\rangle\langle o|$, where $o=(01+10)/\sqrt2$, $d_v=2xz(x-z)/R^2$, $d_u=x-z$. The rows $A_k=M(p_0)+(k/2-p_0)B$ are positive near the center, have trace one, and output $M(p_0)+(p-p_0)B$, so $L=0$. Complete ordinary proofs, including uniform derivative bounds and the moving-floor conjugation, are in centered-support-scale.txt §§1–4 and independent-scale-review.txt Parts I–II. No optimal quadratic leading constant is asserted.
+
+## 150. Exact scalar description and certified boundary behavior
+
+**proposition 150.1 (Scalar derivative region, including complex rows).** Set $\delta=xz-y^2$, $\tau=xz+y^2$, $a_v=2xz\delta/R^2$, $\beta=\delta(x-z)/R^2$, $\gamma=R^2-a_v$, and $\ell_k=k/z-(2-k)/x$. Then the exact coefficient is
+
+$$
+L=\min\left\{\left|\frac{2xz(x-z)}{R^2}-\sum_k\ell_k a_k\right|
++\left|(x-z)-\sum_k\ell_k u_k\right|\right\},
+$$
+
+where the minimum is over nonnegative $a_k,b_k,u_k$, $k=0,1,2$, satisfying
+
+$$
+\sum a_k=a_v,\quad \sum b_k=\gamma,\quad \sum u_k=\delta,\qquad
+a_k+b_k+u_k\le r_k,\qquad \sum_k\sqrt{a_kb_k}\ge|\beta|.
+$$
+
+Proof. In basis $(v,e,o,u)$, $e=(x00+z11)/R$, the midpoint is $\left[\begin{smallmatrix}a_v&\beta\\\beta&\gamma\end{smallmatrix}\right]\oplus[\tau]\oplus[\delta]$. Average rows under qubit interchange; this preserves the midpoint and both kernel objectives and removes $o$–$u$ coherence. For $X_k=r_kA_k$, write its even block as $\left[\begin{smallmatrix}a_k&c_k\\\overline c_k&b_k\end{smallmatrix}\right]$ and its singlet mass as $u_k$. Positivity gives $|c_k|\le\sqrt{a_kb_k}$ and its remaining mass is $o_k=r_k-a_k-b_k-u_k\ge0$. Conversely the scalar conditions permit real $c_k=\beta\sqrt{a_kb_k}/\sum_j\sqrt{a_jb_j}$ when the denominator is nonzero, and all zero otherwise. These positive blocks and masses sum to $M$ and have traces $r_k$. Their two derivatives are $\sum\ell_ka_k$, $\sum\ell_ku_k$. This proves exactness without losing any original complex-row freedom.
+
+**proposition 150.2 (Boundary coefficient and an additional feasibility obstruction).** Let $a=\min(x,z)<2y^2$, choose $j=0$ if $p_0>1/2$, $j=2$ if $p_0<1/2$, and suppose
+
+$$
+a_v+\delta\le r_j(1-\gamma),\qquad \beta^2\le a_vr_j\gamma.
+$$
+
+Then $L=(2y^2/a-1)/R^2$. These inequalities hold in a nonempty interior neighborhood of the upper physical faithful boundary. At $N=2$, as $p_0\uparrow(1+q)/2$, $L\to2q/(1+q^2)$. For the actual physical point $q=3/5$, $p_0=79/100$, $L=55000/70161$. The singlet-only condition does not characterize $L=0$: at $q=3/5$, $p_0=17/25$, its lower coefficient vanishes but $L>0$.
+
+Proof. The score endpoints are $\ell_0=-2/x$, $\ell_2=2/z$. Nonnegativity bounds each derivative by these endpoints times its mass. Since $(d_v,d_u)=(2xz/R^2,1)(x-z)$ and $(a_v,\delta)=(2xz/R^2,1)\delta$, both outside-range deficits sum to $(2y^2/a-1)/R^2$. Place all $a_v,\delta,\beta$ in row $j$, take $b_k=r_k\gamma$ and $o_k=r_k(1-\gamma)-a_k-u_k$. The two stated inequalities give positivity and attain both score extremes. At the upper boundary $\delta\to0$, $\beta=O(\delta)$, $a_v=\Theta(\delta)$, while $r_j\gamma$ and $r_j(1-\gamma)$ tend to positive constants, proving the neighborhood assertion and limit. Exact substitution verifies the first rational example. At the second, $\delta=36/625$ and the desired derivative/mass ratio is exactly $\ell_0$. A zero objective would force all $v$ and $u$ mass into row zero and hence all $\beta$ there. Its necessary trace is at least $a_v+\delta+\beta^2/a_v=\delta/(2xz)=9/68>r_0=64/625$, a contradiction. Compactness gives $L>0$. Full derivations are independent-scale-review.txt Part III §§9–11; verify-certificate.py independently checks the scalar identities and both physical rational examples.
+
+## 151. Three faithful supports with one actual three-copy decoder
+
+**theorem 151.1 (Certified attainable lower bound three, with strict source slack).** At fixed $N=3$, $y=1/8$, $c=\sqrt{15}/4$, $q=c^{3/2}$, one common physical decoder attains both true recovered pair floors at all three supports
+
+$$
+p=\frac{97}{200},\ \frac12,\ \frac{103}{200},\qquad
+m=\frac43-\frac9{50\sqrt{15}},\ \frac43,\ \frac43+\frac9{50\sqrt{15}}.
+$$
+
+Its actual source error at each support is at most $B_*=115277457/1000900000<3/25$, while
+
+$$
+d_3(97/200)=d_3(103/200)=\frac{4683+13\sqrt{592249}}{40000},\qquad
+d_3(1/2)=\frac{47}{128}>\frac3{25}.
+$$
+
+All three floors exceed $367/1000$, so each source margin exceeds $247/1000$. The count rows are literal strictly positive $8\times8$ states, not just unnormalized spin arrays. This proves an attainable lower bound of three, not a cap of three.
+
+Proof. Use the explicit rational $4\times6$ table in [three-support-proof.txt][tripleproof] §2, also in [three-support-certificate.json][tripledata], with denominator $199819838145800000$. Its coordinates multiply $(\Pi_0,\Pi_1,\Pi_2,\Pi_3,R_1/2,R_2/2)$, where $\Pi_j$ are normalized Dicke projections, $Q_j$ the full weight projections and $R_j=Q_j-\Pi_j$ has rank two for $j=1,2$. Each row sums to one and every mass exceeds $1/200$, proving $A_k>I_8/400$. Count and prepare these rows. They equal, without rounding, the rows in the supplied replay-three-support.py.
+
+The complete proof companion §1 checks the exact faithful domain, fixed $q$, the original source and the per-copy loss. Its §3 multiplies the literal $H_+^{\otimes3}$ in an explicit orthonormal eight-vector basis, retaining both spin-$1/2$ multiplicities. Write its symmetric block as $\left[\begin{smallmatrix}E&B\\B^{\mathsf T}&O\end{smallmatrix}\right]$, $B=UG$, $G>0$, and its averaged row masses as $w$. Direct exact substitution gives
+
+$$
+\operatorname{diag}(w_0,w_2)-E=U\Xi U^{\mathsf T},\quad
+\Xi=\operatorname{diag}(w_1,w_3)-O,\quad
+w_4-2\delta(1-p)=w_5-2\delta p=s,\qquad \delta=p(1-p)-y^2.
+$$
+
+At each support $(G\pm\Xi)_{11}>1/20$ and $\det(G\pm\Xi)>1/500$; these follow by rational arithmetic and $769<\sqrt{592249}<770$. Also $|s|<2\delta y$. Rotation and the sum/difference transform split the full residual into $G-\Xi$, $-G-\Xi$, and two spectator blocks with eigenvalues $\delta y-s/2,-\delta y-s/2$. Its full norm is therefore exactly $2\operatorname{Tr}G+4\delta y=d_3(p)$. Parity fixes the center and exchanges the targets, proving equality at both signs. The nonzero midpoint even coherences show that these centers are not midpoints.
+
+For the source use $B_k=Q_k/\binom3k$, whose binomial mixture at parameter $(1-b)/2$ is exactly $P_b^{\otimes3}$. The four commuting-row distances $\|A_k-B_k\|_1$ are calculated exactly in companion §4; their maximum is $B_*$. Convexity proves the claimed source bound for the same decoder. Restoring the fair flags and fixed unitaries preserves all these distances. The companion and independent [literal-matrix verifier][tripleverify] supply the complete ordinary and finite exact certificate, without a numerical eigenvalue or search assumption.
+
+The supplied review.txt §5 and replay-three-copy.py certify a different earlier two-support example at $y=1/10$, $p=2/5,3/5$, with floor $\sqrt{651}/125+23/250$ and source bound $4123/22464$. Those exact results and their attribution are retained. The supplied review is not claimed to review this later three-support certificate. The latter is independently checked in this drafting pass from the supplied exact script and literal matrices. For the fixed $q$ in Theorem 151.1 the attained cardinality is at least three and at most six by #251's Theorem 145.1. No sharp $N=3$ or general $N\ge3$ arbitrary-center cap, classification of other triples, or interval attainment follows.
+
+## 152. Exact companions, attribution and outstanding claims
+
+The six dated supplied files are attached byte-for-byte: [proof.txt][rigidityproof], 6,184 bytes, SHA-256 `e45a8d0898d61c27e65b8130aae780664a503cd0a867c7b8379e5aea366e922e`; [centered-support-scale.txt][scaleproof], 10,984 bytes, `d3ac11c2e87d9acd66dc9182b6df6dbea50a53d8fa1d33230abc1463fcd02d18`; [review.txt][rigidityreview], 26,201 bytes, `c9841c926bbdf181d2d371dab34614b39c0048cdcfa4c73ba6465f302345c0e8`; [independent-scale-review.txt][scalereview], 24,894 bytes, `06ef5211d6903f7b2d0f84bcdcac5eb3d26aa66f3afddc96fb19423ad9629d69`; [replay-three-copy.py][tworeplay], 3,875 bytes, `2731e6240f642836c35b80833dca2067513420fd96ac88617a992465340e7da7`; [replay-three-support.py][threereplay], 3,680 bytes, `00edcb7c3816c67c383178762f9bb96305b321421033ec118f5057ec71866024`. The scale review's original filename was independent-scale-review/review.txt. The first two files supply the author proofs; the next two are the supplied independent ordinary mathematical reviews. Part III of the scale review supplies the scalar reduction and boundary examples, independently accepted here by their explicit proofs and rational checks. Earlier unresolved remarks in these immutable companions describe their writing time.
+
+The new [three-support proof][tripleproof] has 9,077 bytes, SHA-256 `aa9e735edb4ef32b5aff84c112230efd37682f321071a142463d9c9b54cf725e`; its [literal table][tripledata] has 1,086 bytes, `35233fd07eb529da7a78fde82084c09f46e35d70ba99aba56836b1fde6cb7787`; its [independent exact verifier][tripleverify] has 7,144 bytes, `b0191c12001e9371432853348433284edf43499c5fdf3dd266e94e4e81090f84`. It imports neither supplied witness script. Both supplied replays also pass exact algebraic replay. Finite replay certifies the displayed witnesses; the all-parameter results depend on the ordinary proofs above and the specified complete companions.
+
+These are repo-derived ordinary analytic results, without a literature-priority claim. The supplied proof/review pair and scale proof/review pair retain their separate authorship; the later three-support candidate is attributed to the supplied script. This append and its literal-matrix check were prepared by one drafting agent, using the repository's theory-volume-template and reading its native intake instructions; no new agent or review seat was created, and no model-family diversity or Pro endorsement is inferred. The main-source pin `90d8466173547e793adedfead10f9ae2b7375399` and the declaration-level scope in the complete reviews remain implementation background, rather than formal verification of the new claims. This draft performs no native ingestion, ledger mutation, Lean build, kernel acceptance, freezing or official formal acceptance.
+
+Source error is unrestricted in §§148–150, including the exact rate theorem and its constructions. The strict actual source slack in §151 belongs to its explicit fixed-$q$, three-copy decoder. All small-$h$ constants fix $q,p_0$ and $N=2$ first; there is no joint $N,h$ rate or singular-limit uniformity. The unrestricted ordinary Petz conjecture $C(2)=6$, the sharp arbitrary-center support caps for general $N\ge3$, and the quadratic leading coefficient when $L=0$ remain open. The earlier compact known-base leading-source question in §143 remains open too. Copy number $N$ is not the argument of $C(2)$. This append is additive progress for [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285), preserving its existing [#251 progress record](https://github.com/the-omega-institute/trureturing-requests/issues/1285#issuecomment-7359527967).
+
+[rigidityproof]: ../next-petz-two-support-rigidity-20261203/proof.txt
+[scaleproof]: ../next-petz-two-support-rigidity-20261203/centered-support-scale.txt
+[rigidityreview]: ../next-petz-two-support-rigidity-20261203/review.txt
+[scalereview]: ../next-petz-two-support-rigidity-20261203/independent-scale-review.txt
+[tworeplay]: ../next-petz-two-support-rigidity-20261203/replay-three-copy.py
+[threereplay]: ../next-petz-two-support-rigidity-20261203/replay-three-support.py
+[tripleproof]: ../next-petz-two-support-rigidity-20261203/three-support-proof.txt
+[tripledata]: ../next-petz-two-support-rigidity-20261203/three-support-certificate.json
+[tripleverify]: ../next-petz-two-support-rigidity-20261203/verify-certificate.py
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,204 @@
+The matching two-support scale at the centered two-copy experiment
+
+Use the exact physical family, definitions and notation of proof.txt. Fix
+N=2 and any 0<q<1. Set p_-=1/2−h and p_+=1/2+h, with h>0 sufficiently
+small that both supports are physical and faithful. With source error
+unrestricted, the least attainable maximum recovered full-trace-norm
+excess over the two actual pointwise pair floors is Θ_q(h²). This is
+an ordinary analytic result with a constructed common physical decoder.
+
+1. Centering the likelihood ratio strengthens the converse.
+
+For general N≥2 and two faithful p_1<p_2, let λ,a,b,P,a',b',η,c_0 be
+as in Theorem 1 of proof.txt. Write z_k=λ_k−1 and L=max|z_k|. With
+G=min_{j≠k}|λ_k−λ_j| the expanded square is now
+
+ Σ_{j,k} a_k P_{jk}(z_k−z_j)²
+   = Σ_k a_k z_k² − 2Σ_j (b'_j−a'_j) z_j + Σ_j a'_j z_j².
+
+The same expression is zero with a',b' replaced by a,b, since
+b_j−a_j=a_j z_j. Thus the whole sum is at most (4L+L²)η.
+Repeating the two-weight coherence argument gives
+
+ η + sqrt(K_c η) ≥ c_0,  K_c=(4L+L²)/G².
+
+When p_±=1/2±h, put u=(1/2+h)/(1/2−h)>1. At N=2 the ratios are
+(u^(−2),1,u²), so L=u²−1 and G=1−u^(−2). This shows K_c=O(1/h)
+as h decreases to zero, by the elementary first-order expansions of
+these rational functions of h (L/h,G/h both tend to 8). Also c_0=y²
+at N=2. If η≥y²/2 this already bounds η below by a positive multiple
+of h. Otherwise K_c η≥ y^4/4. Consequently η≥c(q)h for small h.
+Theorem 2 of proof.txt applies to simultaneous parity averaging, so
+η≤4 sqrt(2ε) where ε is the maximum physical pair-floor excess. It
+follows that every common decoder has ε≥c(q)² h²/32.
+
+2. A constant physical decoder attains the order.
+
+Prepare M(1/2) for both supports, attaching the common fair flag as
+in the exact reduction. Let s=p−1/2, so s=±h. Present the symmetric
+triplet in order w=(00+11)/sqrt(2), v=(00−11)/sqrt(2), o=(01+10)/sqrt(2).
+The residual F(s)=T_+(1/2+s)−M(1/2) has triplet and singlet blocks
+
+  [ s²     −s      y   ]
+  [ −s      s²    −2ys ]       and   [−s²].
+  [ y      −2ys    −s² ]
+
+Indeed the even diagonals change by s²±s in the computational basis,
+their even off-diagonal y² stays fixed, and the symmetric odd and singlet
+diagonals both change by −s². The vector of even-to-odd couplings before
+rotating the even basis is sqrt(2)y(1/2−s,1/2+s), giving (y,−2ys).
+Parity relates the other sign residual by unitary conjugation. The true
+full-norm floor at p is d(s)=2y sqrt(1+4s²)≥2y.
+
+Let F_0=F(0), so ||F_0||_1=2y and F_0 is invertible on span{w,o},
+where its two eigenvalues are ±y. Write F(s)=F_0+s V+s²D_2, where
+V=|v><a|+|a><v| with a=−w−2y o, and ||D_2||_1=4 including the
+singlet. Choose the skew-adjoint K=|b><v|−|v><b| with
+b=−(F_0 restricted to span{w,o})^(−1)a. Then [K,F_0]=V and
+||K||=||b||=sqrt(1+4y²)/y. Differentiating the unitary conjugation
+and integrating twice gives, for every real s,
+
+ ||exp(sK)F_0 exp(−sK) − F_0 − s V||_1
+  ≤ (s²/2)||[K,[K,F_0]]||_1 ≤4ys²||K||².
+
+Thus the prepared decoder's excess at each sign and at both supports
+is at most (4+4(1+4y²)/y)h². Together the bounds give Θ_q(h²), with q
+fixed and the physical supports approaching the symmetric center. The
+leading quadratic coefficient is left open here. The other fixed
+interior supports are treated below. This proof uses only the actual two-copy matrices and
+the quadratic two-support likelihood identity from proof.txt.
+
+3. Dependence on the reference support.
+
+For any fixed faithful physical p_0 for which p_0±h are admissible for
+small h, the same likelihood argument gives an Ω(h²) excess at N=2.
+Indeed λ_k=1+2h ℓ_k+O(h²), with
+ℓ_k=(d/dp)log r_k(p_0)=k/p_0−(2−k)/(1−p_0).
+These three slopes are distinct, with successive differences
+1/[p_0(1−p_0)]. Thus L=O(h) and G=Θ(h), which restores the preceding
+lower bound with constants depending on p_0,q.
+
+In an open neighborhood of p_0=1/2 the quadratic order still holds.
+Write x=1−p_0, z=p_0, and v=(z|00>−x|11>)/sqrt(x²+z²). This v and
+the singlet u form the kernel of D(p_0). The midpoint derivative has
+compressed diagonal entries
+ d_v=2xz(x−z)/(x²+z²), d_u=x−z,
+and zero cross entry by parity. Set
+ B=d_v |v><v|+d_u |u><u|−(d_v+d_u)|o><o|,
+where o=(01+10)/sqrt(2). This is parity invariant and traceless.
+The rows A_k=M(p_0)+(k/2−p_0)B are positive for all p_0 sufficiently
+close to 1/2, because M(1/2) is positive definite and B tends to zero.
+They are trace one. Their output is exactly M(p_0)+(p−p_0)B by the
+binomial mean. The difference derivative C=M'(p_0)−B has zero
+kernel compression and trace zero. Its two diagonal compressions on
+the sign eigenspaces of D(p_0) coincide since they are rank one and
+parity exchanges them. Their sum is zero, so both vanish.
+
+Let V=(D/2)'(p_0)+C. The first-order difference between the residual
+norm and the pointwise floor comes from C. Since each spectral
+compression of C vanishes, there is a skew-adjoint K with
+[K,D(p_0)/2]=C. In the eigenbasis, dividing the off-diagonal blocks
+of C by the signed differences of eigenvalues gives K, and diagonal
+spectral blocks of K may be zero. Conjugating the moving D(p)/2 by
+exp((p−p_0)K) therefore agrees with the residual through first order,
+with a trace-norm O((p−p_0)²) error on these finite matrices. This
+constructs the matching quadratic upper bound on a full neighborhood.
+
+There are also open physical intervals with sharp linear order. Put
+δ_0=p_0(1−p_0)−y²>0. Let g(p)=Tr(P_u W(p)) be the decoder's singlet
+mass after parity averaging, and ε its maximum pair-floor excess at
+p_±=p_0±h. For each p_±, |g(p_±)−(p_±(1−p_±)−y²)|≤ε. Indeed the
+singlet projector lies in the kernel of sign D at both points, so its
+absolute error is bounded by the sum of the positive and negative
+dual defects from proof.txt. The degree-two polynomial g has the form
+Σ_k r_k(p) u_k with 0≤u_k≤1. The degree-two coefficients are uniformly
+bounded in the rows. Averaging the two endpoint values gives
+ g(p_0)≤δ_0+ε+O(h²),
+while their symmetric difference gives exactly
+ |g'(p_0)−(1−2p_0)|≤ε/h.
+The logarithmic slopes of r_k show g'(p_0)≤(2/p_0)g(p_0) and
+−g'(p_0)≤[2/(1−p_0)]g(p_0).
+If p_0<1/2 and p_0<2y², then
+ (1−2p_0)−2δ_0/p_0 = 2y²/p_0−1 > 0.
+If p_0>1/2 and 1−p_0<2y², the reflected calculation is positive.
+In either case the gap and the last two inequalities give ε≥c(q,p_0)h
+for all small h. The constant midpoint M(p_0) has excess O(h) by the
+triangle inequality and the local Lipschitz bound on M. This proves
+the claimed sharp linear order. The upper faithful endpoint supplies
+a nonempty physical interval with this property for every 0<q<1.
+
+The distinction between the orders is operational: the singlet is an
+actual weight-one measurement outcome whose probability depends on p.
+Its derivative near the faithful boundary lies outside every nonnegative
+Bernstein-row derivative compatible with the small singlet mass. The
+first-order face constraint gives the linear separation there.
+
+4. Exact first-order coefficient and the linear/quadratic criterion at
+   every fixed faithful physical p_0.
+
+For N=2, let K_0(p) be the projection onto the kernel of D(p), and
+write r_k,r_k' at p_0. Consider parity-invariant density rows A_0,A_1,A_2
+satisfying ∑ r_k A_k=M(p_0). They form a nonempty compact convex set
+(the constant midpoint rows are feasible). Define
+
+ L(q,p_0) = min_A || K_0(p_0) [ M'(p_0) − ∑ r_k' A_k ] K_0(p_0) ||_1.
+
+For ε_*(h), the infimum of maximal recovered pair-floor excess over
+common decoders at p_0±h, there is an exact limit
+
+ lim_(h→0+) ε_*(h)/h = L(q,p_0).
+
+If L>0 the first order is linear with this coefficient. If L=0 the
+order is quadratic, with positive lower and finite upper constants.
+This is an exact criterion on all fixed interior supports. The two
+vectors v,u from §3 span the kernel and have different parities, so the
+objective is just the sum of two absolute values of real linear forms
+in the entries of three positive 4-by-4 matrices. The equality case
+is precisely feasibility of the two derivative moment equations
+
+  ∑_k r_k' <v|A_k|v> = 2xz(x−z)/(x²+z²),
+  ∑_k r_k' <u|A_k|u> = x−z
+
+under the midpoint, positivity and normalized-trace constraints.
+
+Lower bound. For each p let H(p)=D(p)/2 and C(p)=M(p)−W(p). The
+parity of H is odd and that of C is even. Their residual F=H+C
+has excess ε(p)=||F||_1−||H||_1 after averaging. The contraction
+S+sign(K_0(p) F K_0(p)), defined on orthogonal supports with the
+second sign zero off the kernel, is a dual witness. Applied to F,
+it proves ε(p)≥||K_0(p) C(p) K_0(p)||_1.
+
+The constant midpoint decoder gives ε_*(h)=O(h). For any sequence
+h→0 witnessing the lower limit, choose minimizers (or decoders to
+within o(h)) and parity-average them. Compactness of the rows gives
+a convergent subsequence. By Theorem 2 in proof.txt, their two outputs
+converge to M(p_0); the limit rows thus satisfy the midpoint constraint.
+For the selected rows write B_h(s)=K_0(p_0+s) C_h(p_0+s) K_0(p_0+s).
+The two endpoint values have norms at most the attained maximal excess.
+The derivative at s=0 differs from the symmetric difference quotient
+by O(h) uniformly in the rows. Indeed the r_k are polynomials, all rows
+are bounded, and the explicit rank-two kernel projection is smooth on a
+compact neighborhood. As the rows converge, C_h(p_0) tends to zero,
+so both terms in B_h'(0) involving the derivative of K_0 vanish in the
+limit. Thus the limit of B_h'(0) is the compressed derivative of the
+limit rows, whose norm is at least L. The triangle inequality for the
+two endpoint values yields liminf ε_*(h)/h≥L.
+
+Upper bound. Choose fixed rows attaining L. Set C_1=C'(p_0), so that
+C(p_0)=0 and the residual is H(p_0+s)+s C_1+O(s²) in trace norm. Let
+C_diag be the sum of the three diagonal spectral blocks of C_1 at p_0,
+corresponding to the positive, zero and negative eigenvalues of H. The
+other blocks are [K,H(p_0)] for a skew-adjoint K by the distinct
+spectral values. Consequently H(p_0+s)+s C_1 differs by O(s²) from the
+unitary conjugate of H(p_0+s)+s C_diag by exp(sK). Replace C_diag by
+the sum of its diagonal blocks in the spectral projections at p_0+s.
+These projections are smooth, so the induced error remains O(s²).
+The positive and negative blocks of the resulting sum retain their
+signs for sufficiently small |s|, and their first-order trace shifts
+cancel since parity exchanges the projections and fixes C_diag.
+The zero block contributes |s| times the norm of its compression of
+C_diag, which equals |s| L+O(s²) by smoothness. Therefore the two
+sign errors at each support have excess |s| L+O(s²). This constructs
+an attaining common physical decoder to first order. For L=0 the
+upper bound is O(h²), and §3 gives the matching Ω(h²) lower bound.
+The quadratic leading coefficient remains open.

@@ -1,0 +1,6 @@
+## 149. Exact moving-support coefficient and the zero-coefficient branch
+
+Fix $N=2$, $q\in(0,1)$ and an interior point $p_0$ of the actual physical interval above. Take $h\downarrow0$ with both $p_0\pm h$ admissible. Let $E_*(h)$ be the minimum, over one common decoder, of the maximum full-norm recovered excess over both signs and these two supports. Rows may depend on $h$; source error is unrestricted. This is a fixed-$q,p_0,N$ limit, with no uniformity toward a singular boundary. In $m$ coordinates these endpoints are $m_0\pm(2/q)h$.
+
+Put $x=1-p_0$, $z=p_0$, $R^2=x^2+z^2$, $v=(z|00\rangle-x|11\rangle)/R$, $u=(|01\rangle-|10\rangle)/\sqrt2$, and $P_0=|v\rangle\langle v|+|u\rangle\langle u|=\operatorname{proj}\ker D(p_0)$. Evaluate $r_k,r'_k,M'$ at $p_0$.
+

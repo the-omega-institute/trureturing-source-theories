@@ -1,0 +1,32 @@
+**theorem 151.1 (Certified attainable lower bound three, with strict source slack).** At fixed $N=3$, $y=1/8$, $c=\sqrt{15}/4$, $q=c^{3/2}$, one common physical decoder attains both true recovered pair floors at all three supports
+
+$$
+p=\frac{97}{200},\ \frac12,\ \frac{103}{200},\qquad
+m=\frac43-\frac9{50\sqrt{15}},\ \frac43,\ \frac43+\frac9{50\sqrt{15}}.
+$$
+
+Its actual source error at each support is at most $B_*=115277457/1000900000<3/25$, while
+
+$$
+d_3(97/200)=d_3(103/200)=\frac{4683+13\sqrt{592249}}{40000},\qquad
+d_3(1/2)=\frac{47}{128}>\frac3{25}.
+$$
+
+All three floors exceed $367/1000$, so each source margin exceeds $247/1000$. The count rows are literal strictly positive $8\times8$ states, not just unnormalized spin arrays. This proves an attainable lower bound of three, not a cap of three.
+
+Proof. Use the explicit rational $4\times6$ table in [three-support-proof.txt][tripleproof] §2, also in [three-support-certificate.json][tripledata], with denominator $199819838145800000$. Its coordinates multiply $(\Pi_0,\Pi_1,\Pi_2,\Pi_3,R_1/2,R_2/2)$, where $\Pi_j$ are normalized Dicke projections, $Q_j$ the full weight projections and $R_j=Q_j-\Pi_j$ has rank two for $j=1,2$. Each row sums to one and every mass exceeds $1/200$, proving $A_k>I_8/400$. Count and prepare these rows. They equal, without rounding, the rows in the supplied replay-three-support.py.
+
+The complete proof companion §1 checks the exact faithful domain, fixed $q$, the original source and the per-copy loss. Its §3 multiplies the literal $H_+^{\otimes3}$ in an explicit orthonormal eight-vector basis, retaining both spin-$1/2$ multiplicities. Write its symmetric block as $\left[\begin{smallmatrix}E&B\\B^{\mathsf T}&O\end{smallmatrix}\right]$, $B=UG$, $G>0$, and its averaged row masses as $w$. Direct exact substitution gives
+
+$$
+\operatorname{diag}(w_0,w_2)-E=U\Xi U^{\mathsf T},\quad
+\Xi=\operatorname{diag}(w_1,w_3)-O,\quad
+w_4-2\delta(1-p)=w_5-2\delta p=s,\qquad \delta=p(1-p)-y^2.
+$$
+
+At each support $(G\pm\Xi)_{11}>1/20$ and $\det(G\pm\Xi)>1/500$; these follow by rational arithmetic and $769<\sqrt{592249}<770$. Also $|s|<2\delta y$. Rotation and the sum/difference transform split the full residual into $G-\Xi$, $-G-\Xi$, and two spectator blocks with eigenvalues $\delta y-s/2,-\delta y-s/2$. Its full norm is therefore exactly $2\operatorname{Tr}G+4\delta y=d_3(p)$. Parity fixes the center and exchanges the targets, proving equality at both signs. The nonzero midpoint even coherences show that these centers are not midpoints.
+
+For the source use $B_k=Q_k/\binom3k$, whose binomial mixture at parameter $(1-b)/2$ is exactly $P_b^{\otimes3}$. The four commuting-row distances $\|A_k-B_k\|_1$ are calculated exactly in companion §4; their maximum is $B_*$. Convexity proves the claimed source bound for the same decoder. Restoring the fair flags and fixed unitaries preserves all these distances. The companion and independent [literal-matrix verifier][tripleverify] supply the complete ordinary and finite exact certificate, without a numerical eigenvalue or search assumption.
+
+The supplied review.txt §5 and replay-three-copy.py certify a different earlier two-support example at $y=1/10$, $p=2/5,3/5$, with floor $\sqrt{651}/125+23/250$ and source bound $4123/22464$. Those exact results and their attribution are retained. The supplied review is not claimed to review this later three-support certificate. The latter is independently checked in this drafting pass from the supplied exact script and literal matrices. For the fixed $q$ in Theorem 151.1 the attained cardinality is at least three and at most six by #251's Theorem 145.1. No sharp $N=3$ or general $N\ge3$ arbitrary-center cap, classification of other triples, or interval attainment follows.
+

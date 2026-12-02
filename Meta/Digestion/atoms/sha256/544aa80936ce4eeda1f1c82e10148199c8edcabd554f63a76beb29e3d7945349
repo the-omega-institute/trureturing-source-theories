@@ -1,0 +1,10 @@
+**proposition 150.2 (Boundary coefficient and an additional feasibility obstruction).** Let $a=\min(x,z)<2y^2$, choose $j=0$ if $p_0>1/2$, $j=2$ if $p_0<1/2$, and suppose
+
+$$
+a_v+\delta\le r_j(1-\gamma),\qquad \beta^2\le a_vr_j\gamma.
+$$
+
+Then $L=(2y^2/a-1)/R^2$. These inequalities hold in a nonempty interior neighborhood of the upper physical faithful boundary. At $N=2$, as $p_0\uparrow(1+q)/2$, $L\to2q/(1+q^2)$. For the actual physical point $q=3/5$, $p_0=79/100$, $L=55000/70161$. The singlet-only condition does not characterize $L=0$: at $q=3/5$, $p_0=17/25$, its lower coefficient vanishes but $L>0$.
+
+Proof. The score endpoints are $\ell_0=-2/x$, $\ell_2=2/z$. Nonnegativity bounds each derivative by these endpoints times its mass. Since $(d_v,d_u)=(2xz/R^2,1)(x-z)$ and $(a_v,\delta)=(2xz/R^2,1)\delta$, both outside-range deficits sum to $(2y^2/a-1)/R^2$. Place all $a_v,\delta,\beta$ in row $j$, take $b_k=r_k\gamma$ and $o_k=r_k(1-\gamma)-a_k-u_k$. The two stated inequalities give positivity and attain both score extremes. At the upper boundary $\delta\to0$, $\beta=O(\delta)$, $a_v=\Theta(\delta)$, while $r_j\gamma$ and $r_j(1-\gamma)$ tend to positive constants, proving the neighborhood assertion and limit. Exact substitution verifies the first rational example. At the second, $\delta=36/625$ and the desired derivative/mass ratio is exactly $\ell_0$. A zero objective would force all $v$ and $u$ mass into row zero and hence all $\beta$ there. Its necessary trace is at least $a_v+\delta+\beta^2/a_v=\delta/(2xz)=9/68>r_0=64/625$, a contradiction. Compactness gives $L>0$. Full derivations are independent-scale-review.txt Part III §§9–11; verify-certificate.py independently checks the scalar identities and both physical rational examples.
+

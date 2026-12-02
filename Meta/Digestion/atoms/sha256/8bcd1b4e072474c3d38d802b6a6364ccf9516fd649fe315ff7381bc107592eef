@@ -1,0 +1,16 @@
+**theorem 148.1 (Sharp all-copy midpoint cap and likelihood gap).** One common decoder produces the actual midpoint at at most one faithful support, for every $N\ge2$; this cap is attained. At two distinct supports $p_1<p_2$, put $a_k=r_k(p_1)$, $b_k=r_k(p_2)$, $\lambda_k=b_k/a_k$, $z_k=\lambda_k-1$, $\ell_* =\max_k|z_k|$, $g=\min_{j\ne k}|z_j-z_k|$, $K_c=(4\ell_*+\ell_*^2)/g^2$ and $c_0=y^2(1-p_1)^{N-2}$. Every row decoder obeys
+
+$$
+\eta:=\max_i\|W(p_i)-M(p_i)\|_1\ge
+\rho_c:=\left(\frac{\sqrt{K_c+4c_0}-\sqrt{K_c}}2\right)^2>0.
+$$
+
+Proof. Let $Q_j$ be computational-weight projections and $P_{jk}=\operatorname{Tr}(Q_jA_k)$, a column-stochastic matrix. Set $a'=Pa$, $b'=Pb$. The $\lambda_k$ are strictly increasing. Expanding the square gives
+
+$$
+\sum_{j,k}a_kP_{jk}(z_k-z_j)^2
+=\sum_k a_kz_k^2-2\sum_j(b'_j-a'_j)z_j+\sum_j a'_jz_j^2.
+$$
+
+The right side vanishes at $a'=a,b'=b$. Weight measurement bounds both $\ell^1$ errors by $\eta$, so $\sum_k a_k(1-P_{kk})\le K_c\eta$. For $u=00\cdots0$, $v=110\cdots0$, at least one vector lies outside each $Q_k$; positive principal minors give $|(A_k)_{uv}|\le\sqrt{1-P_{kk}}$. Cauchy–Schwarz gives $|W(p_1)_{uv}|\le\sqrt{K_c\eta}$. But $M(p_1)_{uv}=c_0>0$, proving $\eta+\sqrt{K_c\eta}\ge c_0$ and the bound. At exact midpoint attainment at both supports the nonnegative square sum forces $P=I$. Positivity then gives $A_k=Q_kA_kQ_k$, contradicting the same nonzero midpoint entry. Constant preparation of $M(p_*)$ attains any one chosen support. This proof permits all complex rows. The uncentered estimate in attached proof.txt Theorem 1, with $K=(2\max\lambda+(\max\lambda)^2)/g^2$, remains valid as well.
+

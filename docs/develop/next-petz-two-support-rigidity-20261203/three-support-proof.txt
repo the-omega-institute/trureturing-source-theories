@@ -1,0 +1,189 @@
+Exact three-support physical certificate, 3 December 2026
+
+This ordinary finite-dimensional proof independently verifies the candidate
+in replay-three-support.py. It certifies an attainable lower bound of THREE
+at N=3. It is neither an upper bound nor a numerical search result. The
+supplied review.txt proves a different, earlier TWO-support witness; that
+review is not represented as an independent acceptance of this later triple.
+verify-certificate.py checks the literal matrices below without importing
+either supplied replay script, and without numerical eigenvalues or search.
+
+1. Physical domain, source, loss and quantifiers.
+
+Use the actual flag-swapped partial-trace ordinary Petz experiment of
+Continuation II Proposition 144.1, with full trace norm throughout. Put
+
+  N=3, y=1/8, c=sqrt(15)/4, q=c^(3/2), a=-log q,
+  p=(97/200,1/2,103/200),
+  b=(1-2p)/c,
+  m=(4/3-9/(50sqrt(15)),4/3,4/3+9/(50sqrt(15))).
+
+Indeed b=(3/(25sqrt(15)),0,-3/(25sqrt(15))) and
+b=1-2m/3-1/9. All m are in (0,17/6), the exact faithful physical
+m-domain for N=3. Their p-domain is
+
+  (1/2-sqrt(15)/9, 1/2+sqrt(15)/8).
+
+In particular no excluded endpoint is used. The qubit returned targets
+are H_+(p)=[[1-p,y],[y,p]], H_-=ZH_+Z, with determinants
+4683/20000,15/64,4683/20000 respectively. Each equals
+c^2(1-b^2)/4>0. The source is P_b=diag((1+b)/2,(1-b)/2), and its
+retained input has parameter t=(1-b)/2, rather than p. The actual
+references have positive blocks (I+alpha Z)/4,(I-alpha Z)/4, where
+alpha=2y=1/4, in opposite flag orders. They have retained marginal I/2.
+The actual source blocks are (I+bX)/4. The ordinary Petz returns
+(I+cbX+/-alpha Z)/4. Controlled flag conjugation and a fixed Hadamard
+give P_b,H_+,H_- tensored with the same independent fair flag.
+
+The natural-log loss is exactly -log c=2a/3 per copy for each prescribed
+reference, and -3log c=2a=-2log q at three copies, independently of m.
+There is no N->infinity rate, Poisson approximation, or changing-q limit.
+One decoder, depending on this fixed q,N and the displayed triple but
+not on its unknown support or sign, is used at all three supports.
+
+2. Literal eight-dimensional rows.
+
+Order computational words lexicographically: 000,001,010,011,100,101,110,111.
+Let Q_j be the full weight-j projection and e_j its normalized uniform
+vector. Put Pi_j=e_j e_j^*, R_1=Q_1-Pi_1, R_2=Q_2-Pi_2.
+The Pi_j are rank one; each R_j is rank two; these six projections are
+orthogonal and sum to I_8. Set D=199819838145800000. The mass numerators
+in coordinate order (Pi_0,Pi_1,Pi_2,Pi_3,R_1/2,R_2/2) are
+
+  188312833050585983   1002476203889311   1002476203889311   1001716772713063    1031070364832328    7469265549890004
+    1002919125479373  63418352225007149   1000923051407149   1001683394721733  132360893587589352    1035066761595244
+    1000401323794980   1032410897867204  63449840071467204   1001637054552620    1004860986061942  132330687812056050
+    1033068563213786   1001097389110458   1001097389110458 188344184841086706    7439292574168134    1001097389110458
+
+Write the resulting row of masses as v_k. Each sums to one, and EVERY
+mass exceeds 1/200. Thus the literal state
+
+  A_k=sum_(j=0)^3 v_(k,j) Pi_j + v_(k,4) R_1/2 + v_(k,5) R_2/2
+
+has trace one and A_k>I_8/400. In computational coordinates its weight-one
+3x3 block is (v_(k,4)/2)I_3+(v_(k,1)-v_(k,4)/2)J_3/3; its weight-two
+block is (v_(k,5)/2)I_3+(v_(k,2)-v_(k,5)/2)J_3/3; its weight-zero and
+weight-three entries are v_(k,0),v_(k,3). All remaining entries vanish.
+This specifies every one of its 64 entries. The factors 1/2 on R_j
+are essential: these coordinates are masses, not physical eigenvalues.
+Count measurement followed by A_k is CPTP. Its recovered output is
+W(p)=sum_k binom(3,k)p^k(1-p)^(3-k) A_k, and parity fixes W(p).
+
+The literal table equals the exact rational solution produced by the
+attached replay-three-support.py, with no rounding. The JSON certificate
+contains the same table for a machine-readable replay.
+
+3. Exact full-dimensional block calculation and pair face.
+
+Write x=1-p,z=p,delta=xz-y^2. In even symmetric order e_0,e_2 and odd
+symmetric order e_1,e_3, direct multiplication of H_+^tensor3 gives
+
+  E=[[x^3,sqrt(3)xy^2],[sqrt(3)xy^2,xz^2+2zy^2]],
+  O=[[x^2z+2xy^2,sqrt(3)zy^2],[sqrt(3)zy^2,z^3]],
+  B=[[sqrt(3)x^2y,y^3],[2xzy+y^3,sqrt(3)z^2y]].
+
+For a completely explicit orthonormal extension use
+
+  f1=(001-010)/sqrt(2),    g1=(101-110)/sqrt(2),
+  f2=(001+010-2*100)/sqrt(6),
+  g2=(2*011-101-110)/sqrt(6).
+
+In the basis (e0,e2,e1,e3,f1,g1,f2,g2) the target is
+[[E,B],[B^T,O]] direct-sum delta H_+ direct-sum delta H_+.
+There are no couplings between these three blocks, as direct tensor
+multiplication verifies. The center is diagonal with entries
+(w0,w2,w1,w3,w4/2,w5/2,w4/2,w5/2), where w=sum r_k v_k.
+In particular this calculation retains BOTH spin-1/2 multiplicities.
+
+Put A=Tr B, t=B21-B12 and
+
+  U=[[A,-t],[t,A]]/sqrt(A^2+t^2), G=U^T B,
+  Zeta=diag(w1,w3)-O, s=w5-2delta p.
+
+At all three supports U^T U=I, G=G^T>0, and direct substitution of
+the rational table gives EXACTLY
+
+  diag(w0,w2)-E=U Zeta U^T,
+  w4-2delta(1-p)=w5-2delta p=s.
+
+These identities can also be checked without radicals: conjugation by
+U cancels its common square-root denominator. For all three supports,
+G11>3/40 and det G>1/400. For BOTH choices of sign,
+
+  (G+/-Zeta)11>1/20,  det(G+/-Zeta)>1/500.             (1)
+
+Here is exact reproducible arithmetic for the inequalities, not a
+floating-point tolerance. At the middle support G11=81/1024,
+det G=735/262144, and the two signed leading minors are
+312061/3200000 and 194189/3200000. Their determinants are
+7577997399/2560000000000 and 6103297399/2560000000000.
+At either outer support det G=71645217/25600000000. All leading
+minors and determinants in (1) reduce to A0+A1 sqrt(592249) with
+rational A0,A1. Replacing the radical by 769 when A1>=0 and by 770
+when A1<0 gives rational LOWER bounds strictly above the thresholds
+in (1), since 769^2<592249<770^2. verify-certificate.py performs these
+rational comparisons explicitly from the literal tensor matrices.
+
+The spin shifts, in support order, are exactly
+
+  8490974433/400000000000, 2121/100000,
+  8488264767/400000000000.
+
+They satisfy |s|<2delta y, whose values are 4683/80000,15/256,
+4683/80000. All comparisons are strict rational inequalities.
+
+Rotate the symmetric even block by U^T and then use the orthogonal
+sum/difference transform 2^(-1/2)[[I,I],[I,-I]]. The residual T_+-W
+becomes G-Zeta direct-sum (-G-Zeta). By (1) its norm is 2Tr G.
+On each of the two spectator blocks the residual is
+[[-s/2,delta y],[delta y,-s/2]], whose eigenvalues have opposite
+signs and absolute sum 2delta y. Thus the literal eight-dimensional
+residual has norm 2Tr G+4delta y. Parity fixes W and swaps the targets,
+so the other sign error is identical. The target pair difference has
+corners 2B and two spectator off-diagonal entries 2delta y; its half
+trace norm is precisely the same value. Consequently BOTH errors
+attain the TRUE pointwise pair floor, at each support:
+
+  d3(97/200)=d3(103/200)=(4683+13sqrt(592249))/40000,
+  d3(1/2)=47/128.
+
+Both outer floors exceed 367/1000 by sqrt(592249)>769; the middle
+floor exceeds it too. These centers are not midpoints: W has no
+e0-e2 or e1-e3 entry, whereas E and O have strictly positive such
+entries. Thus the all-N midpoint cap one is respected.
+
+4. Source slack in the original physical experiment.
+
+For the source input, uniform count-k states B_k=Q_k/binom(3,k)
+have masses (1,0,0,0,0,0), (0,1/3,0,0,2/3,0),
+(0,0,1/3,0,0,2/3), (0,0,0,1,0,0). The A_k commute with B_k.
+Their exact full-norm distances in order k=0,1,2,3 are
+
+  115277457/1000900000,
+  4040592333203499/99909919072900000,
+  201783907597/4991004050000,
+  5743/50000.
+
+Their maximum is B_*=115277457/1000900000<3/25. Because
+P_b^tensor3=sum_k binom(3,k)t^k(1-t)^(3-k) B_k with t=(1-b)/2,
+convexity proves the actual source error of this SAME decoder is
+at most B_*, for every b in [-1,1], and in particular at the three
+faithful physical supports. Restoring the independent flags and fixed
+unitaries preserves these distances, and likewise both recovered
+errors. Thus S(m_i)<3/25<d3(p_i), with a common strict source margin
+d3(p_i)-S(m_i)>247/1000. No source label has been omitted or replaced
+by the recovered count law.
+
+5. Scope and attribution.
+
+The candidate triple, its free rational choices and original exact
+replay are supplied in replay-three-support.py. This proof independently
+checks its literal lift, physical domain and full-norm constants. The
+earlier two-support construction belongs to review.txt Section 5 and
+replay-three-copy.py; neither file is modified. A numerical search can
+suggest such a table but supplies no part of the certificate above.
+Theorem 145.1 from Theory #251 still gives the upper bound six for N=3.
+The sharp arbitrary-center cap, both at this q and in general N>=3,
+is not determined. No unrestricted ordinary Petz C(2)=6 result follows.
+This is ordinary analytic/exact algebraic verification, without Lean,
+kernel acceptance, native intake or new official formal acceptance.

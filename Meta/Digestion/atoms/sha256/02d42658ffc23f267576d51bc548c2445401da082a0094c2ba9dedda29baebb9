@@ -1,0 +1,25 @@
+**theorem 149.1 (Exact first-order coefficient and sharp alternative).** On the nonempty compact set of parity-invariant density rows with $\sum_k r_kA_k=M(p_0)$, define
+
+$$
+L(q,p_0)=\min_A\left\|P_0\left(M'-\sum_{k=0}^2r'_kA_k\right)P_0\right\|_1.
+$$
+
+Then $E_*(h)/h\to L$. If $L>0$, $E_*(h)=Lh+o(h)$; if $L=0$, $E_*(h)=\Theta_{q,p_0}(h^2)$. In particular the quadratic branch holds at $p_0=1/2$ and on an open neighborhood. At every fixed interior $p_0$, regardless of which branch applies,
+
+$$
+\liminf_{h\downarrow0}\frac{E_*(h)}{h^2}
+\ge\frac{y^8}{32\kappa^2}>0,\qquad \kappa=4xz\max(x,z).
+$$
+
+Proof. Write $H(p)=D(p)/2$, $P(p)=\operatorname{proj}\ker D(p)$ and $C(p)=M(p)-W(p)$ after common parity averaging. The contraction $\operatorname{sign}D+\operatorname{sign}(PCP)$, acting on orthogonal supports, gives $\varepsilon(p)\ge\|P(p)C(p)P(p)\|_1$. Constant midpoint rows give $E_*(h)=O(h)$. Along minimizing rows for a lower-limit sequence, compactness and Theorem 148.2 force a subsequential limit with $W(p_0)=M(p_0)$. For the ambient matrix function $B_h(s)=P(p_0+s)C_h(p_0+s)P(p_0+s)$, uniformly bounded second derivatives give
+
+$$
+\|B'_h(0)\|_1\le E_*(h)/h+O(h).
+$$
+
+The two terms differentiating $P$ vanish in the limit because $C_h(p_0)\to0$. The remaining derivative limits to a feasible compressed moment, proving $\liminf E_*/h\ge L$. This permits arbitrary $h$-dependent rows, including $C_h(p_0)$ decaying more slowly than $h$.
+
+For the reverse inequality fix minimizing rows, put $C_1=C'(p_0)$ and let $C_{\rm diag}$ be its three spectral diagonal blocks for $H(p_0)$, retaining the full rank-two zero block. Divide its off-diagonal blocks by the distinct spectral gaps to obtain skew-adjoint $K$ with $[K,H(p_0)]=C_1-C_{\rm diag}$. Conjugating the **moving** $H(p_0+s)+sC_{\rm diag}$ by $e^{sK}$ matches $H(p_0+s)+sC_1$ to $O(s^2)$. Recompress $C_{\rm diag}$ into the smooth spectral projections at $p_0+s$, changing the residual only by $O(s^2)$. Parity exchanges the rank-one positive and negative projections and fixes $C_{\rm diag}$, so their norm shifts cancel. The zero block contributes $|s|L+O(s^2)$. The same fixed rows therefore give $E_*(h)\le hL+O(h^2)$, even when those rows lie on the positive-cone boundary.
+
+For the positive quadratic lower bound, apply Theorem 148.1 at $p_0\pm h$. Its likelihood quantities obey $\ell_*/h\to4/\min(x,z)$, $g/h\to2/(xz)$ and $hK_c\to\kappa$. Thus $\rho_c/h\to y^4/\kappa$, and Theorem 148.2 gives the displayed lower bound. At $p_0=1/2$, $L=0$, since constant midpoint rows have zero compressed derivative. Near it, put $B=d_v|v\rangle\langle v|+d_u|u\rangle\langle u|-(d_v+d_u)|o\rangle\langle o|$, where $o=(01+10)/\sqrt2$, $d_v=2xz(x-z)/R^2$, $d_u=x-z$. The rows $A_k=M(p_0)+(k/2-p_0)B$ are positive near the center, have trace one, and output $M(p_0)+(p-p_0)B$, so $L=0$. Complete ordinary proofs, including uniform derivative bounds and the moving-floor conjugation, are in centered-support-scale.txt §§1–4 and independent-scale-review.txt Parts I–II. No optimal quadratic leading constant is asserted.
+
