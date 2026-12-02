@@ -1,0 +1,57 @@
+The [supplement](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-arbitrary-prime-bounded-degree-next/nonabelian-css-supplement.txt) checks out for its stated range \(1\le t\le k\). Its main conclusions are correct; “every version” of the Hamming bound and “translation lifting” need narrower wording.
+
+I checked the exact pinned sources: Theorem 5 at `fd472236…`, the physical mask at `1fb1eb6a…`, and the permutation-cocycle construction at `0eb2cdf7…`. The first two volumes match their recorded SHA-256 hashes.
+
+1. **The flat \(A_5\) cochain sets are exactly equal.**  
+   The binary relations imply \(x_i=u^{p^i}\) in the fundamental group, including intermediate digit generators: each relation \(z=y^2x^b\) preserves the power-of-\(x\) induction. The terminal relation gives \(u^{p^k}=1\).
+
+   In any \(A_5\) representation, the image of \(u\) consequently has order dividing \(p\), since \(A_5\)’s element orders are \(1,2,3,5\). Thus \(x_j\) maps to identity for \(j\ge1\). On the unchanged graph,
+   \[
+   \operatorname{Flat}_{A_5}(X)=\operatorname{Flat}_{A_5}(X^+)
+   \]
+   as actual edge-label sets. The representation sets, conjugacy quotients and vertex-gauge quotients agree as well. This supports the Wilson-readout claim when the observations depend only on those transports. It does not prevent inference using the face list or CSS checks supplied separately.
+
+2. **The augmented representation, phase and physical defect are correct for every prime, including \(2,3,5\).**  
+   The selected mask loops both have gain one. The pinned mixed words are precisely
+   \[
+   (sv)^2s^{-3}(u')^{-1},\qquad s^3v^{-5}(u')^2.
+   \]
+   Their cyclic sums are the two cancellations stated in the supplement. The remaining mask relations and all digit relations close, and the terminal relation closes because \(t\le k\). Cancelling the cyclic components of the images of \(s,v\) leaves \((S,0),(V,0)\); together with \((1,1)\), these generate \(A_5\times C_{p^t}\).
+
+   The added face has holonomy \((1,p^j)\), or its inverse under reversed orientation. Therefore
+   \[
+   \delta_{X^+}(\alpha_t)=
+   \begin{cases}
+   0,&t\le j,\\
+   1/F^+,&j<t\le k.
+   \end{cases}
+   \]
+   The Pauli commutation phase is \(\exp(\pm2\pi i p^j/p^t)\), of exact order \(p^{t-j}\). The three-edge erasure is correctable before addition exactly when \(t\le j\), and after addition throughout this range.
+
+   **Modulus qualification:** \(u\mapsto(1,1)\) fails the terminal relation when \(t>k\). The homology-order formula remains correct there, but a valid character must instead send \(u\mapsto p^{t-k}\). Its phase order is \(p^{k-j}\), and its cyclic image is only \(C_{p^k}\).
+
+3. **The sharp faithful transitive sheet minimum is correct.**  
+   The Cartesian action is faithful and transitive, so the surjective representation gives a connected \(5p^t\)-sheet graph cover. For any faithful transitive action \(G_t/H\), centrality forces \(H\cap C_{p^t}=1\). Projection embeds \(H\) into \(A_5\); surjective projection would make \(H\) the graph of a homomorphism \(A_5\to C_{p^t}\), hence the normal \(A_5\) factor, contradicting faithfulness. Thus \(|H|\le12\), giving index at least \(5p^t\).
+
+   This proves the minimum among **all faithful transitive actions of this product group**. The first detecting modulus is \(t=j+1\), giving \(5p^{j+1}\) sheets. This is not an unrestricted detector minimum: cyclic-only detection uses \(p^{j+1}\) sheets, and dropping transitivity permits smaller faithful displays of both factors.
+
+4. **The killed-loop Hamming bounds transfer, with the actual geometry.**  
+   For \(j\le i<t\), every level-copy of \(x_i\) is killed in \(X^+\), while its source holonomy is a nonzero central translation. Hence every flat comparison satisfies
+   \[
+   \sum_{e\in x_{i,\ell}}b_e\ge1.
+   \]
+   Edge disjointness and the descending weights give
+   \[
+   d_w(\alpha_t,\beta)\ge\frac{2L(t-j)}{3F^+}.
+   \]
+   This holds against arbitrary flat same-sheet permutations and, using the pinned flexible Hamming normalization, arbitrary target sheet counts and frames.
+
+   For the **unmodified pinned binary construction**, let \(d=\lfloor\log_2p\rfloor\). Intermediate circles supply exactly \(d(t-j)\) killed, nontrivial source loops per level, strengthening the bound to
+   \[
+   d_w(\alpha_t,\beta)\ge\frac{2Ld(t-j)}{3F^+}.
+   \]
+   These counts must be revisited if the binary circuit is changed.
+
+The phrase **“every version”** should therefore mean bounds derived from these killed, fixed-point-free loops with the actual weights. The terminal-puncture involution/odd-order bounds and coprime-cycle bounds do not transfer unchanged. Neither do the numerical \(p=3\) face counts without recounting. Likewise, the lifting obstruction concerns **additive translation labels under reduction modulo \(p\)**; it does not prohibit arbitrary permutation lifts.
+
+I also ran exact finite checks of the generators, digit relations and cutoff formulas. No Lean, file edits, temporary artifacts or additional worktree were created.

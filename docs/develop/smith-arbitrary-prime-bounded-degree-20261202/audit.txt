@@ -1,0 +1,73 @@
+**The stated deterministic theorem passes this review.** I found no incorrect count or missing implication affecting the \(1/405\) separation, occurrence bounds, simplicial degrees, or exact CSS thresholds in [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-arbitrary-prime-bounded-degree-next/proof.txt).
+
+The counts check as follows:
+
+| Item | Independent check |
+|---|---|
+| Addition circuit | \(g=d+h\) gates, \(3g\) ports, \(g+1\) semantic symbols, \(2g-1\) equality relators. Thus \(r=3g-1\) relators and \(r-1\) fresh circles per stage. |
+| Total size | \(M=kr\), \(N=M+1\) circles, \(Q=M+18\) word discs, \(L=M+23\). The graph has \(98+4M\) edges. |
+| Occurrences | Each port has one gate occurrence and at most two equality occurrences. Shared original stage endpoints have at most three arithmetic occurrences. The mask adds at most eighteen, giving the claimed bound \(21\); the terminal word causes no violation. |
+| Mask words | The mixed words have **eight and ten** occurrences. Their mask-path contributions total \(5\cdot9+2\cdot11+3\cdot9+5\cdot11=149\). |
+| Arithmetic rim length | With \(\lambda_q=2q+5\), \(3\sum_{q=0}^{M}\lambda_q-\lambda_0-2\lambda_M=3M^2+14M\). |
+| Total rim length | Adding the fifteen individual words, both mixed words and the terminal word gives \(\sum_w\ell_w\le3M^2+52M-36r+2569\). |
+
+Each attached disc contributes exactly \(2\ell+(\ell-2)=3\ell-2\) distinct triangles. Consequently,
+\[
+F^+=1+2(98+4M)L+\sum_w(3\ell_w-2)
+ \le17M^2+534M-108r+12180.
+\]
+The difference from \(90(M+2)L\) is
+\[
+73M^2+1716M+108r-8040\ge208.
+\]
+Thus both the face bound and \(F^+=\Theta((k\log p)^2)\) are justified.
+
+The degree bounds also survive actual rim identifications. Ten excursions give at most twenty visits or traversals per rim vertex or edge. Adding their contributions to the conservative cylinder bounds gives graph degree \(26+40=66\), vertex triangle incidence \(32+60=92\), and edge triangle incidence \(2+20=22\). Private vertices satisfy smaller bounds. The added face lies at a disc-free end level, so it does not require increasing these constants.
+
+**The valuation and Hamming-charge argument is valid.** Every selected stage-\(i\) circle has exponent
+\[
+a_qp^{i-1},\qquad 1\le a_q<p.
+\]
+All proper semantic powers satisfy this range, and the final output is excluded from that stage’s block. Primality therefore gives **exactly** \(v_p=i-1\). A composite-base extension would need additional unit checks.
+
+For \(i=j+1,\ldots,t\), these circles are killed in \(\pi_1(X^+)\), while their source translations remain nonzero modulo \(p^t\). There are exactly \(B=r(t-j)\) selected circles. Their copies are edge-disjoint, and the cylinder incidences sum to \(1+2(L-1)+1=2L\). Hence, against arbitrary flat same-sheet permutations,
+\[
+d_w\ge\frac{2Lr(t-j)}{3F^+}.
+\]
+At \(j=1,t=k\),
+\[
+d_w\ge\frac{r(k-1)}{135(kr+2)}\ge\frac1{405},
+\]
+because \(r(2k-3)\ge2\). This uses actual descending simplicial weights.
+
+The ring and CSS conclusions are exact:
+
+| Quantity | Before addition | After addition |
+|---|---|---|
+| \(H_1(-;R_t)\) | \(\mathbb Z/p^{\min(k,t)}\) | \(\mathbb Z/p^{\min(j,t)}\) |
+| Code dimension | \(p^{\min(k,t)}\) | \(p^{\min(j,t)}\) |
+| Erasure of \(c_j\)’s three edges | Correctable iff \(t\le j\) | Correctable for every \(t\ge1\) |
+| Erasure of the original mask | Correctable iff \(t\le k-1\) | Correctable for every \(t\ge1\) |
+
+The pre-addition logical order is
+\[
+p^{\max(0,\min(k,t)-j)}.
+\]
+For \(t>k\), the character \(u\mapsto p^{t-k}\) supplies the required phase witness. The proof checks both supported \(Z\) cycles and supported \(X\) cocycles, so its erasure argument does not depend on a field-only pairing.
+
+The translation threshold is likewise exact **for additive labels compatible with reduction**:
+\[
+\operatorname{Ann}_{R_t}(p^j)\longrightarrow\mathbb F_p
+\]
+is surjective for \(t\le j\) and zero for \(t>j\). A flat permutation lift on quotient sheet sets still exists, as the proof explicitly explains.
+
+The scope distinctions are correct:
+
+- The pinned cap theorem [S, Theorem 7.1] explicitly assumes **odd \(p\), \(k\ge2\)**. Section 8 supplies an additional valid binary extension: the policy uses unit-sign equations and witnessed disequalities, while its lower witnesses have gain \(\pm1\). The incidence replay does not certify that scalar policy anew.
+- The deterministic separation is uniform over **all primes**, including any fixed prime with \(k\to\infty\). Its displayed uniform bound uses \(t=k\), so it does not establish a bound with fixed local qudit dimension.
+- After addition the ambient mask class is zero and has query cost zero; the physical scalar \(H\) retains cap \(55\).
+- The random-model repair and nonabelian finite-detection questions remain open. The cited integral deletion result already excludes the small-defect additive mechanism simultaneously for all primes.
+
+I reran [replay.py](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/smith-arbitrary-prime-bounded-degree-next/replay.py): all five saved cases reproduced `result.json` exactly. Five additional simplicial cases passed. Independent circuit/count checks covered all 95 primes through \(500\), \(k=2,\ldots,8\). Three further integral presentation checks gave determinants \(2^4,3^4,7^3\), with all admissible \(j\) and ring-order checks extending beyond \(t=k\).
+
+This is an ordinary mathematical referee verdict. No Lean builds, repository edits, additional worktrees, or files were created.
