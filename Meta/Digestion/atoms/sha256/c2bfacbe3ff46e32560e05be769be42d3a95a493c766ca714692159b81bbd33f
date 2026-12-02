@@ -1,0 +1,23 @@
+**Proposition 14.2 (The binomial correction at bounded offsets).** Put $s_*=(1-\nu/2)\lambda+j/2$ and $B=j^2+j\mu+2j-2\mu^2$. Uniformly for bounded $s_K$,
+$$
+\Pr(J\le j)-F_j(\mu)=\frac{\nu\pi_j(s_*-s_K)}{K}+O(K^{-2}).
+\tag{28}
+$$
+Along exact alignment $s_K=s_*$,
+$$
+\Pr(J\le j)-F_j(\mu)=\frac{\nu^2\pi_j B}{24\mu K^2}+O(K^{-3}),
+\tag{29}
+$$
+and integer copy counts exclude $B=0$ at alignment.
+
+Proof. Write $Z=z-1$. Since $2^{-h}$ is smaller than every fixed inverse power of $K$, expansion of $N_{\!c}\log(1+p_K Z)$ on a fixed disk gives
+$$
+\mu Z+\frac{a_1 Z+b_1Z^2}{K}
++\frac{-a_1 Z+b_2Z^2+c_2Z^3}{K^2}+O(K^{-3}),
+$$
+where $a_1=\nu(s_K-\lambda)$, $b_1=-\mu\nu/2$, $b_2=-\nu^2(s_K-2\lambda)/2$ and $c_2=\mu\nu^2/3$. Exponentiate and sum the coefficients of $z^0$ through $z^j$. Cauchy's formula preserves the uniform remainder, and each factor $Z^r$ multiplying $e^{\mu Z}$ acts as $\partial_\mu^r$ on $F_j(\mu)$. Thus the first coefficient is $a_1F_j'+b_1F_j''$, which gives (28) using $F_j'=-\pi_j$ and $\pi_j'/\pi_j=(j-\mu)/\mu$.
+
+At alignment $a_1=\nu(j-\mu)/2$. The second coefficient is $-a_1F_j'+(b_2+a_1^2/2)F_j''+(c_2+a_1b_1)F_j'''+(b_1^2/2)F_j^{(4)}$. With $d=j-\mu$, the remaining derivative ratios are $\pi_j''/\pi_j=(d^2-j)/\mu^2$ and $\pi_j'''/\pi_j=(d^3-3jd+2j)/\mu^3$. Substitution yields (29).
+
+At alignment, $N_{\!c}=(K+17/20)\lambda+j/2$ forces $\mu$ rational. For $j=0$, $B=-2\mu^2$. For $j\ge2$, the discriminant $9j^2+16j$ of the equation $B=0$ lies strictly between $(3j+2)^2$ and $(3j+3)^2$. For $j=1$, the positive root $\mu=3/2$ gives $N_{\!c}=5K+19/4$, which is nonintegral.
+

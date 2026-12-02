@@ -1,0 +1,10 @@
+**Theorem 14.3 (Selection of the adjacent Stein exponents).** At the stated type I level the following limits apply over arbitrary collective effects.
+
+- For $N_{\!c}=\lfloor\lambda K\rfloor$, the exponent converges to $D+jc/\lambda$.
+- For bounded offsets at a fixed positive distance below $s_*$, the limit is $D+jc/\lambda$. For bounded offsets at a fixed positive distance above $s_*$, the limit is $D+(j+1)c/\lambda$. Each rule applies along any subsequence satisfying its separation.
+- Along exact alignment the limit is $D+jc/\lambda$ when $B>0$ and $D+(j+1)c/\lambda$ when $B<0$.
+
+Proof. Lemma 14.1 transfers the sign and leading size of the CDF gap in (28) or (29) to either classical threshold between adjacent points. A negative gap leaves polynomial slack in the type I budget. Gate the fixed Bell-pair Hoeffding test of type II exponent at least $D-\zeta$ on $\ell_{N_{\!c}}/N_{\!c}\ge a$. Its exponentially small null rejection fits within that slack, and the change of classical measure gives type II exponent at least $D+a-\zeta$.
+
+For a positive gap, let $E=\{\ell_{N_{\!c}}/N_{\!c}\le a\}$. If a collective test had type II probability at most $e^{-N_{\!c}(D+a+\zeta)}$, the null-weighted sum of its conditional Bell effects over $E$ would have Bell alternative acceptance at most $e^{-N_{\!c}(D+\zeta)}$. Binary data processing at a sandwiched Rényi order slightly above one gives exponentially small Bell null acceptance for this sum, as in Proposition 12.2. Its contribution cannot compensate the polynomial surplus $\Pr_{\rm null}(E)-\varepsilon$, so the test would exceed the type I budget. Let $a$ tend to the upper point for the direct bound or the lower point for the converse, and let $\zeta\downarrow0$. The opposite inequalities follow from (26). Finally, rounding down gives $-1<s_K\le0<s_*$, so (28) has positive sign uniformly.
+
