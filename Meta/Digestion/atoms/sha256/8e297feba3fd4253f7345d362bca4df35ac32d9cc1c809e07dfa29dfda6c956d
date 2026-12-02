@@ -1,0 +1,20 @@
+### A polynomial-size strict feasibility test
+
+Keep $h$ from §4 with $k\ge2$. Write $b(X)$ for the binary bit length of a positive integer $X$ and take
+
+$$
+B=\max(576r,6k),\quad
+L=k8^k(4+b(B)+2k)+8+b(r),\quad
+N=b(L).
+$$
+
+If the equations have no solution, $\min h\ge2^{-L}$. Indeed $P=256rh=\sum_\ell(4f_\ell)^2$ is an integer polynomial of degree at most four. Each $4f_\ell$ has coefficient $\ell^1$ norm at most $24$, so $P$ has coefficient height at most $576r$. The cube is a compact connected component of the closed set defined by its $2k$ linear inequalities. Jeronimo–Perrucci–Tsigaridas, Theorem 1, with even degree bound $4$, gives a positive minimum for $P$ of at least $(2^{4-k/2}B4^k)^{-k8^k}\ge 2^{-k8^k(4+b(B)+2k)}$. Divide by $256r$. The integer $L$ has polynomial bit length and the real bound $2^{-L}$ is used only in the proof. [Positive-minimum theorem](https://doi.org/10.1137/110857751)
+
+Take $z\in[0,1]^N$, let $t_0=1/4$ and $t_i=z_i/4$, and write $w=(u,z)$. Set
+
+$$
+H(w)=h(u)+\sum_{i=1}^N(t_i-t_{i-1}^2)^2,\qquad T(w)=t_N^2/16.
+$$
+
+Feasibility implies $H<T$ somewhere, by taking a zero of $h$ and the exact chain $a_0=1/4$, $a_i=a_{i-1}^2$, $t_i=a_i$. Conversely $H<T$ implies $t_N>0$ and $|t_i-t_{i-1}^2|<t_N/4$ at every step. Squaring is $1/2$-Lipschitz on $[0,1/4]$. Iteration gives $|t_N-a_N|<t_N/2$, so $T<a_N^2/4=2^{-4\cdot2^N-2}<2^{-L}$. Then $h\le H<T$ contradicts the lower bound on infeasible inputs. Every entry uses coefficients of polynomial bit length, since the chain only uses local equations.
+

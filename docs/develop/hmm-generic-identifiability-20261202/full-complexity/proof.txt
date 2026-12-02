@@ -1,0 +1,214 @@
+The complexity of generic identification in rationally parameterized HMMs
+2 December 2026
+
+Source. Markel Zubia and Nils Jansen, arXiv:2610.09104v1,
+Definition 5, Problem 36, equation (15), Theorem 37 and Appendix H.
+https://arxiv.org/html/2610.09104v1#Thmtheorem36
+In that problem a valid input is an explicitly described semialgebraic
+domain Theta and a rational polynomial map phi into numerical HMM triples
+(pi,A,B). A parameter is bad if it has a rival in Theta with identical
+probabilities for every finite word and a different numerical triple.
+The answer is yes exactly when dim Bad_phi < dim Theta. Empty sets use
+dimension -1. On an empty domain this strict comparison rejects, while
+Appendix H accepts. The classification holds for both conventions.
+Section 8 explicitly leaves generic-identification hardness open. All
+source definitions used below are those of v1.
+
+Theorem. Problem 36 is complete under deterministic polynomial-time
+many-one reductions for deterministic polynomial time with O(log n)
+adaptive queries to the existential theory of the reals. Hardness holds
+with a fixed two hidden states and binary alphabet, uniform stationary
+initialization, strictly positive transitions and emissions, symmetric
+invertible transitions, and affine parameter-to-HMM maps. The domain is
+the explicitly encoded semialgebraic part of the instance. The same
+completeness holds for generic identification of the nontrivial
+transition eigenvalue in this two-state subclass.
+
+Upper bound. The polynomial-size existential representation of Bad_phi
+is established by source Theorem 8 and Appendix H. Use the same Appendix H
+dimension-threshold algorithm, which gives a polynomially constructed
+existential real sentence testing dim S >= r for either S=Theta or
+S=Bad_phi. Search each dimension by binary search on {-1,0,...,K}, where K
+is the listed parameter count. Two binary searches use O(log(n+2))
+queries because K is input-bounded. Compare the two exact thresholds.
+Under Appendix H's convention, also accept an empty domain. A
+syntactically valid description outside the HMM constraints can be
+rejected using one ETR query for a violating parameter. The all-word
+equivalence certificate uses a square row generator for a space that
+contains the initial difference row, is invariant under the block
+diagonal letter matrices, and annihilates the all-ones column.
+Coefficient matrices for the invariance relations provide the witnesses.
+Existential gate variables for repeated squaring handle binary-encoded
+exponents. The dimension algorithm is Koiran's bit-model result for
+existentially described sets, as used by Dörfler et al., Lemma 9 and
+Appendix D, and by source Appendix H.
+https://doi.org/10.1006/jcom.1999.0502
+https://arxiv.org/html/2407.12528v1#A4
+For the scalar eigenvalue variant restricted to two-state stochastic
+transitions, replace the numerical inequality defining the rival by
+tr(A')-1 != tr(A)-1. This is quantifier free and the same upper bound
+applies. The extra structural assumptions do not enter this upper bound.
+
+Lower bound. Let a deterministic polynomial-time oracle machine
+recognize any language in the stated class. On a given input w, choose
+an integer bound q=O(log(|w|+2)) on its oracle query count. Enumerate all
+N=2^q padded response words b in {0,1}^q in increasing lexicographic
+order with 0<1. Simulate each path for a fixed polynomial time bound and
+record the precise existential real queries along it and the path's
+accept or reject bit. Use a fixed true query for unused slots and a
+fixed reject result for paths violating the time bound. This truncation
+leaves the actual oracle execution unaffected. It is equivalent to first
+wrapping the machine in polynomial clocks for both time and query count
+that return an ordinary output on all simulated paths. Malformed
+existential sentences can be handled as a fixed false query, since the
+oracle language rejects them.
+
+For each b let W_b be the realization set of the conjunction of only
+the queries answered yes along the simulated b path. Give each query
+fresh variables and take the conjunction of its quantifier-free matrices.
+With no yes queries use the whole one-point zero-dimensional space. Pad
+all W_b to a common ambient dimension K by coordinates forced to zero.
+Thus W_b is described by an explicitly encoded Boolean combination of
+polynomial sign constraints and is nonempty precisely when all the
+chosen yes queries are true. This construction is polynomial-size.
+One may equivalently reduce each query to the usual bounded ETR-INV
+instances and pad their variables, which also makes every W_b compact.
+
+The greatest b with W_b nonempty is the true padded reply word.
+The true reply word is feasible because its positive answers are correct
+and the witnesses for the different queries are independent. For a word
+lexicographically greater than the true word, the first differing answer
+is 1 instead of 0. In that position the same query was asked because the
+prefix was identical. Its matrix then has no solution. Consequently
+W_b is empty for every word greater than the true word. This establishes
+the assertion without testing any negative answer in a W_b formula.
+
+Index words by j=0,...,N-1 in lexicographic order. Put M=K+1. For each j
+let C_j be the subcube in R^{M(N-1)} with its first Mj entries independently
+in [0,1] and all others zero. The domain is the disjoint finite union of
+the following sets of triples (j,s,(u,z)), with the displayed coordinates
+included in an ambient Euclidean space:
+
+  s=0, u in W_j, z in C_j, for every simulated word j.
+  s=1, u in W_j, z in C_j, for every simulated word j whose simulated
+       path rejects.
+
+The union has an explicit quantifier-free formula of polynomial size,
+including the ambient coordinate list. The bits and labels are specified
+by rational equalities. For each nonempty W_j a component at j has
+dimension Mj+dim W_j in [Mj,Mj+K]. These intervals are strictly ordered.
+The maximum domain dimension is therefore attained at the true reply
+word j*, including both s copies if that path rejects.
+
+For 0<=j<N let p_j=1/4+j/(4N). On the whole domain take pi=(1/2,1/2),
+give each hidden state the binary emission law (p_j,1-p_j), and put
+
+  A_s = [[5/8+s/8, 3/8-s/8],
+         [3/8-s/8, 5/8+s/8]].
+
+Every HMM entry is rational and affine in the coordinates j,s. The
+stationary law is pi for both s. All transitions are at least 1/4 and
+all emission probabilities are at least 1/4. The eigenvalues of A_s are
+1 and (1+s)/4, so the transition matrices are symmetric and invertible.
+The observation process has the Bernoulli product law for the prescribed
+p_j in every length: the conditional emission probabilities are constant
+in the hidden state at each time, and the hidden path probabilities sum
+to one. Already the one-symbol probability separates different j. Within
+one j, parameter choices with the same s give the exact same numerical
+triple. Different s gives different eigenvalues and different triples
+at the same observation law. This distinction also survives every
+permutation of the hidden states.
+
+It follows that Bad_phi is exactly the union of all the domain components
+whose simulated words reject. A lower-index component has dimension less
+than the component at the actual oracle word, even if the lower-index
+witness dimension is K. Hence dim Bad_phi < dim Theta if and only if the
+actual oracle path accepts. The dimensions of repeated parameter fibers
+are counted exactly as in source Problem 36. The same bad set arises
+for identifying the nontrivial transition eigenvalue. The overall
+reduction is polynomial time because N is polynomial, each simulated
+query and path takes polynomial time and M is polynomial. This proves
+both completeness statements.
+
+A fixed-domain corollary. For the fixed description Theta={0,1} times
+[0,1]^k with k growing, Problem 36 is co-existential-real complete even
+with two hidden states and a binary alphabet. For an ETR-INV instance
+on x_i in [1/2,2], substitute x_i=(1+3u_i)/2. For residuals f_l of the
+r>=1 equations let h(u)=sum f_l(u)^2/(16r). Then 0<=h<=1, h has degree
+at most four, and its zero set is nonempty exactly when the instance is
+feasible. Give both hidden states the binary emission law
+(1/2+s h(u)/4,1/2-s h(u)/4), using the same A_s and pi as above. Emissions
+are positive and the map has degree at most five. If h has no zero,
+the s=0 law never occurs on s=1, and equal emissions within one s
+already give equal triples. The bad set is empty. If h has a zero,
+all of the full-dimensional s=0 component is ambiguous, and the
+ambiguous s=1 parameters are precisely the zeros of h. This also proves
+generic eigenvalue nonidentifiability in the feasible case. For the
+upper bound Theta has known dimension k, so just test dim Bad_phi>=k
+by the source threshold result. The bounded feasibility source is
+Abrahamsen, Adamaszek and Miltzow, arXiv:1704.06969v4,
+Definition 5 and Theorem 7. The oracle proposed the disconnected-box
+construction with a growing alphabet. The binary version uses the
+numerical triple equality in (15) to absorb redundant parameter fibers.
+
+Statistical transfer. In the transcript reduction take one point
+from each copy of any rejecting label with nonempty witness set.
+In the fixed-box reduction pair an arbitrary s=0 point with an
+s=1 point at a zero of h. Every observation sample then has exactly
+the same law for the two models, including the infinite output path
+because finite cylinders generate its sigma field. The centered
+hidden state in {-1,1} satisfies E[Z_t Z_(t+ell)]=((1+s)/4)^ell.
+In particular for any estimator of the decay eigenvalue and any allowed
+sample length, the supremum of absolute-error risks at the two copies is
+at least 1/8 by the triangle inequality under their common observation
+law. The constant estimator 3/8 attains 1/8, even globally over the
+instance. Under a prior assigning masses a and 1-a to the two
+points, the optimal Bayes absolute-error risk is min(a,1-a)/4.
+The lower bound follows from the triangle inequality, and reporting
+the more likely endpoint attains it. At equal weights the Bayes risk
+equals the minimax risk. For the transcript reduction a lower-dimensional
+rejecting component may supply the pair when the source maximum-dimensional
+component is identifiable. This transfer concerns the latent autocorrelation of the same positive stationary models. The displayed
+full complexity result counts maximal-dimensional parameter fibers, as
+required by Problem 36, with explicitly semialgebraic domains. Intrinsic
+genericity on the image and observably minimal families are separate
+restrictions.
+
+Scientific scope. The upper bound uses the dimension-threshold result
+already invoked by Appendix H. The new hardness argument first encodes
+an arbitrary logarithmic query computation into the difference of two
+maximal realized dimensions, then makes the lower dimension exactly
+that of the observation-equivalence bad locus in fixed-size HMMs.
+The degree-five fixed-box reduction and the eigenvalue consequence are
+separate restrictions on the same decision. The use of feasibility-controlled
+domain dimensions has an antecedent in trureturing issue #26566, which
+gives individual ETR and coETR hardness. The present proof uses a
+polynomial family of witness domains and a lexicographic comparison of
+the actual oracle computations. The lexicographic witness method is
+related to the oracle optimization of Krentel and Wagner. An independent
+audit checked the reduction, dimension upper bound and statistical
+transfer. Citation coverage for literature-wide priority is partial.
+https://github.com/the-omega-institute/trureturing/issues/26566
+https://doi.org/10.1016/0022-0000(88)90039-6
+https://doi.org/10.1016/0304-3975(87)90049-1
+
+A temporally dependent binary observation version. Fix the independent
+stationary symmetric two-state transition T with eigenvalues 1 and 1/8
+and uniform invariant law. Take hidden product transitions T tensor A_s
+and uniform initialization on the four states. If the first state is
+X_t in {-1,1}, prescribe the probability of observing 1 as p_j+X_t/16.
+The second state remains observationally invisible. All transitions
+and emissions are positive, the transitions are invertible and
+symmetric, and the parameterization is affine. The observed marginal
+is p_j, separating labels j. For a fixed label the complete observation
+law depends only on the fixed T and p_j, for either s. Distinct s gives
+different hidden spectra, namely {1,1/8,(1+s)/4,(1+s)/32}, with largest
+nontrivial eigenvalue (1+s)/4. Thus the entire reduction and the exact
+conditional minimax risk transfer persist. For every positive lag
+ell the observed binary covariance is (1/16)^2 (1/8)^ell, because
+emissions are conditionally independent given the hidden path and the
+fixed symmetric T has correlation (1/8)^ell. The binary observation
+process is therefore temporally dependent throughout the input family.
+This extension is a hardness result for the eigenvalue target. The
+upper-bound assertion in the theorem concerns two states and identifies
+a single eigenvalue there using its affine trace formula.

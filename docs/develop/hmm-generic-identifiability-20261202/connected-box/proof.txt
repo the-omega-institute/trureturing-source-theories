@@ -1,0 +1,450 @@
+Generic identifiability of positive two-state hidden Markov families
+A lower bound for Zubia–Jansen, Problem 36 and the generic clause of §8
+
+Abstract
+
+Generic identifiability is ∀ℝ-hard for stationary two-state HMMs with
+strictly positive probabilities and invertible transitions. This holds on
+{0,1} × [0,1]^(k+1) with rational entry polynomials of degree at most six,
+and on a single unit box with injective entry maps of degree at most five.
+For either prescribed domain shape the decision problem is in ∀ℝ. The
+reductions apply also to generic identification of the nontrivial hidden
+transition eigenvalue from the same observations. In every instance
+constructed from a feasible equation system, the exact minimax squared
+and absolute risks for this eigenvalue are 1/64 and 1/8, respectively, even
+given the entire infinite output sequence. For each infeasible instance
+both risks tend to zero with sample size.
+
+1. Decision problem and conventions
+
+In Zubia–Jansen [1, Definitions 1–5 and §7.3], an input is a rational
+polynomial entry map φ on an explicitly described rational semialgebraic
+domain Θ ⊆ ℝ^K. The polynomials, the defining Boolean formula, the
+parameter list and the HMM entry lists are explicit. Rational coefficients
+and monomial exponents have binary encodings. The map must take values
+in n-state HMMs over the same alphabet Σ = {1,...,m}, m ≥ 2. A model
+M = (n,π,A,B) specifies labeled hidden states, an initial distribution, a
+row-stochastic transition matrix and a row-stochastic emission matrix.
+Write π as a row. With D_a = diag(B_{1a},...,B_{na}), the source's
+emit-then-transition convention gives
+
+    P_M(a_1...a_l) = π D_{a_1} A ... D_{a_l} A 1.
+
+The last A sums out because A1 = 1, and the empty word has probability 1.
+The source's output equivalence M ≡ M' requires equality for every word
+over the fixed observation labels. Equality of numerical HMMs is
+entrywise equality of (π,A,B) at fixed n. Equation (15) defines
+
+    Bad_φ = {θ ∈ Θ : ∃θ' ∈ Θ,
+                     φ(θ') ≡ φ(θ) and φ(θ') ≠ φ(θ)}.              (1)
+
+The rival ranges over the entire supplied family. Two descriptions of
+the same numerical model satisfy the equality clause and give no witness
+to (1). Problem 36 asks whether dim Bad_φ < dim Θ, where the dimension
+of a nonempty set is the maximum number of coordinates onto which it
+projects with nonempty interior. We use dim ∅ = −1, as in Appendix H.
+All constructed domains are nonempty, so the appendix's separate
+acceptance convention for an empty domain has no effect here. For a
+full-dimensional box, a semialgebraic bad set has full dimension exactly
+when it contains a nonempty open subset of the ambient parameter space.
+
+State renaming in [1, Definition 18] simultaneously permutes π, the
+rows and columns of A, and the rows of B. Theorems below use (1), the
+labeled Problem 36. In both reductions every unequal observational rival
+has a different transition spectrum, so the bad sets for numerical and
+permutation-based distinctness coincide on these instances.
+
+Use ∃ℝ for the polynomial-time many-one downward closure of ETR and
+∀ℝ for its complement class. Theorem 37 of [1] gives the general upper
+bound ∃∀ℝ ∩ ∀∃ℝ ⊆ PSPACE. Theorems 1 and 2 below address fixed
+domain shapes. The algebraic basis and fixed-dimension upper bound are
+given in §5.
+
+2. The two-component reduction
+
+Theorem 1. Generic identifiability is ∀ℝ-hard on
+Θ_k = {0,1} × [0,1] × [0,1]^k, with two hidden states, stationary
+initialization, strictly positive probabilities, invertible transitions
+and rational polynomial entry maps of total degree at most six. On this
+prescribed domain shape it is ∀ℝ-complete.
+
+Use ETR-INV [2, Definition 5 and Theorem 7]. Its variables x_i lie in
+[1/2,2] and its equations have forms x_i = 1, x_i x_j = 1 and
+x_i + x_j = x_l. Feasibility is ∃ℝ-complete. Use at least one variable
+and r ≥ 1 equations, adding a fresh variable fixed to one if needed.
+Put x_i = (1 + 3u_i)/2 with u ∈ [0,1]^k. Let f_j(u) be the left side
+minus the right side in equation j after substitution. Set
+
+    h(u) = (1/(16r)) Σ_j f_j(u)^2,
+    Z = {u ∈ [0,1]^k : h(u) = 0}.                                (2)
+
+The residuals have degree at most two. The respective absolute bounds
+on [1/2,2]^k are 1, 3 and 7/2, so 0 ≤ h ≤ 49/64 < 1 and deg h ≤ 4.
+A solution exists exactly when Z is nonempty.
+
+For θ = (s,y,u), fix π = (1/2,1/2) and use
+
+    A_s = [[5/8+s/8, 3/8−s/8],
+           [3/8−s/8, 5/8+s/8]],
+    λ_s = (1+s)/4.                                               (3)
+
+For every s ∈ [0,1], A_s is symmetric stochastic with entries in
+[1/4,3/4], stationary distribution π and eigenvalues 1 and λ_s.
+In particular, A_s is invertible and s ↦ A_s is injective.
+
+We use the following emission rule in both reductions. For any
+v ∈ [0,1]^(m−1), take
+
+    p_i = (1+v_i)/(2m)  (i < m),     p_m = 1 − Σ_{i<m} p_i.         (4)
+
+Thus 1/(2m) ≤ p_i ≤ 1/m when i < m, and p_m ≥ 1/m. Both rows
+of B equal p. Then D_a = p_a I, giving for all words
+
+    P_(2,π,A_s,B)(a_1...a_l) = ∏_{j=1}^l p_{a_j}.                 (5)
+
+Equality of all word probabilities is equivalent to equality of p by
+considering the one-symbol words. By (4) it is also equivalent to
+equality of v. Among models with equal v, numerical inequality is
+equivalent to unequal s by (3).
+
+For the two-component domain use m = k+3 and
+
+    v(s,y,u) = (y, s h(u), s h(u)u_1, ..., s h(u)u_k).              (6)
+
+All coordinates lie in [0,1]. The entry polynomials have degree at
+most six, attained at most by terms s h(u)u_i. Each residual has
+a bounded number of monomials and coefficients with constant bit
+length. Squaring and adding the r residuals, then forming individual
+coordinates and summing them for p_m, use O(r(k+1)) monomial terms
+before collection. Denominators and post-collection coefficients have
+polynomial bit length. All output lists can be built by polynomial-time
+rational arithmetic and indexing on a binary input. The domain formula
+is s(s−1) = 0 and the indicated coordinate bounds.
+
+Fix a parameter θ. If s = 0, every other point with s' = 0 and the
+same y describes the same numerical model. For s' = 1, equality of v
+with θ holds exactly when y' = y and u' ∈ Z. Such a point has a
+different A and thus is a rival. If s = 1 and h(u) > 0, then no point
+with s' = 0 gives the same v. With s' = 1, equality of the first two
+coordinates gives y' = y and h(u') = h(u) > 0. Dividing each remaining
+coordinate by h(u) gives u' = u. If s = 1 and h(u) = 0, the same y
+and any u' at s' = 0 give a rival, while points at s' = 1 with the
+same v have the same numerical entries. Consequently
+
+    Bad_φ = ∅                                          if Z = ∅,
+    Bad_φ = ({0} × [0,1] × [0,1]^k) ∪
+            ({1} × [0,1] × Z)                           if Z ≠ ∅.  (7)
+
+Projection onto (y,u) proves dim Θ_k ≥ k+1 and proves the same lower
+bound for the bad set when Z ≠ ∅. The ambient (k+2)-coordinate
+projection has empty interior because s is restricted to two values.
+Thus dim Θ_k = k+1, and the bad set has full dimension exactly for
+feasible source inputs. This proves the claimed many-one reduction
+from the complement of ETR-INV. A total binary-word reduction
+checks the source syntax in polynomial time and sends malformed
+words to the output for a fixed well-formed infeasible system.
+Variable names can be reindexed using the distinct names that occur
+in the equations, since unused variables do not affect feasibility.
+The direct existential witness for generic nonidentifiability
+on the constructed family is u ∈ [0,1]^k with h(u) = 0. The upper
+bound for arbitrary valid maps on this domain shape is proved in §5.
+
+The s = 0 component has parameter dimension k+1 and numerical image
+dimension one. Its redundant coordinates are where (7) acquires full
+dimension in this construction. The next construction has a
+full-dimensional connected domain and uses an injective entry map.
+
+3. The connected unit box
+
+Theorem 2. Generic identifiability is ∀ℝ-hard on a single unit box,
+even with injective rational polynomial entry maps of total degree
+at most five and the positivity, stationarity, nonsingularity and
+two-state conditions of Theorem 1. The output alphabet grows with
+the input. The fixed-domain-shape problem is ∀ℝ-complete, including
+with these promises.
+
+Retain (2) and use k ≥ 2, adjoining an unused coordinate for the
+connected-box reduction if necessary. The following estimate supplies
+an explicit length for a chain of squaring constraints. For a positive
+integer M write b(M) for its binary bit length. Define the integers
+
+    B = max(576r, 6k),
+    L = k 8^k (4 + b(B) + 2k) + 8 + b(r),
+    N = b(L).                                                     (8)
+
+If h has no zero on the cube, then
+
+    min_[0,1]^k h ≥ 2^(−L).                                       (9)
+
+To prove (9), use P = Σ_j (4 f_j)^2 = 256r h, an integer polynomial
+of degree at most four. The coefficient ℓ^1 norm of each 4f_j is at
+most 24. Indeed each affine x_i has coefficient norm 2 and the
+triangle and product inequalities give bounds 12, 20 and 24 for
+the three residual forms. The coefficient height of P is therefore
+at most 576r. The cube is one compact connected component of the
+basic closed set with the 2k linear inequalities u_i ≥ 0 and
+1−u_i ≥ 0. Apply Jeronimo–Perrucci–Tsigaridas [3, Theorem 1] with
+n = k, even degree d = 4 and max(height,2k+2(2k)) bounded by B.
+The theorem bounds the positive minimum of P below by
+
+    (2^(4−k/2) B 4^k)^(−k 2^k 4^k)
+          ≥ 2^(−k 8^k(4+b(B)+2k)).
+
+Divide by 256r and use 256r ≤ 2^(8+b(r)) to get (9). The binary
+integer L has polynomial bit length and is computed by shifts and
+integer arithmetic. The bound 2^(−L) is used in the proof only.
+
+Take a new coordinate block z ∈ [0,1]^N, put t_i = z_i/4 for
+1 ≤ i ≤ N and set t_0 = 1/4. Define
+
+    w = (u,z),  H(w) = h(u) + Σ_{i=1}^N (t_i − t_{i−1}^2)^2,
+    T(w) = t_N^2/16.                                               (10)
+
+We claim that
+
+    ∃u ∈ [0,1]^k h(u) = 0  ⇔  ∃w ∈ [0,1]^(k+N) H(w) < T(w).      (11)
+
+For a zero of h, set t_i = a_i, where a_0 = 1/4 and a_i = a_{i−1}^2.
+All these values are allowed, H = 0 and T > 0. For the converse,
+suppose H < T, which implies t_N > 0 and
+|t_i − t_{i−1}^2| < t_N/4 for every i. Squaring is 1/2-Lipschitz
+on [0,1/4]. Hence
+
+    |t_i−a_i| ≤ |t_i−t_{i−1}^2| + (1/2)|t_{i−1}−a_{i−1}|.
+
+Starting from t_0 = a_0, summing the geometric series gives
+|t_N−a_N| < t_N/2, so t_N < 2a_N. As a_N = (1/4)^(2^N) and
+2^N > L, we get
+
+    h(u) ≤ H(w) < T(w) < a_N^2/4 = 2^(−4·2^N−2) < 2^(−L).
+
+This contradicts (9) if there is no zero. The exponentially small
+tolerance is achieved by the real coordinates z of (10) with
+constant-size local coefficients.
+
+Use the single domain Θ = [0,1]^(1+k+N) with coordinates (s,w).
+Keep π and A_s from (3). Put
+
+    Q(s,w) = s H(w) − T(w) s(1−s),
+    m = k+N+2,
+    v(s,w) = (w, (1+Q(s,w))/(N+2)).                                (12)
+
+Here T ≤ 1/256 and each chain residual has absolute value at most
+1/4. Hence −1 ≤ Q ≤ 1+N and v lies in the required unit box.
+Use (4) for the two emission rows. Since deg H ≤ 4 and deg T ≤ 2,
+the entry maps have degree at most five. The output
+family is positive and stationary with invertible transitions by
+(3) and (4). Each new coordinate polynomial is sparse, and the
+chain contributes O(N) monomials before collection. Only ordinary
+polynomial-length coefficients, including 1/(N+2) and 1/(2m),
+are written. All lists are computable in polynomial bit time.
+Numerical equality recovers s from A_s and w from the first k+N
+coordinates of v, proving injectivity of the entry map. This
+inverse is affine in the numerical entries on the model image.
+
+For output equivalence (5) and (12) force w' = w, and then
+
+    Q(s,w) − Q(s',w)
+      = (s−s') [ T(w)(s+s'−1) + H(w) ].                            (13)
+
+If T(w) = 0, then H(w) > 0. Otherwise H(w) = 0 would force the exact
+chain t_i = a_i starting from 1/4, in contradiction with t_N = 0.
+For T(w) > 0 the only possible unequal partner is
+s' = 1 − H(w)/T(w) − s. If H(w) ≥ T(w), no pair of distinct
+nonnegative s,s' can have this sum. If H(w) < T(w), write
+c(w) = 1 − H(w)/T(w) ∈ (0,1]. The exact bad set is
+
+    Bad_φ = {(s,w) : H(w) < T(w), 0 ≤ s ≤ c(w), s ≠ c(w)/2}.        (14)
+
+Indeed the candidate s' belongs to the box exactly when
+0 ≤ s ≤ c(w), and numerical inequality removes the midpoint.
+This formula accounts for all boundary points as well as the
+interior. By (11), infeasibility makes (14) empty. For feasibility,
+the relative open set {w : H(w) < T(w)} is nonempty. The interior
+of the cube is dense in the cube, so the strict set contains a
+point w_0 in that interior even if the original zero of h is on
+the boundary. Near w_0, c(w) is continuous and strictly positive.
+For example (c(w_0)/4,w_0) lies in the ambient open set defined by
+the strict inequalities on w, H < T and 0 < s < c(w)/2, which is
+contained in (14). Thus dim Bad_φ = dim Θ when the source is
+feasible. This proves the claimed complexity direction, with the
+same treatment of malformed source words as in Theorem 1. The
+direct existential witness for generic nonidentifiability on this
+family is the strict inequality in (11). The upper bound for maps
+of the prescribed domain shape is proved in §5.
+
+The affine inverse in (12) also identifies the bad set with its
+image in numerical model space via a semialgebraic homeomorphism.
+By invariance of semialgebraic dimension under semialgebraic
+bijections, the dimension comparison is the same in the model
+image for this construction. In both reductions the output is iid
+and the two emission rows have rank one. These are polynomial entry
+maps, with a growing alphabet, and the ambiguity studied here is
+within the specified family.
+
+4. The hidden eigenvalue and exact minimax risk
+
+Let Z_j ∈ {−1,+1} encode the hidden state at time j under stationary
+initialization in (3). Then E[Z_j] = 0, E[Z_j²] = 1, and
+E[Z_{j+1} | Z_j] = λ_s Z_j. Iterated expectation gives, for l ≥ 0,
+
+    E[Z_j Z_{j+l}] = λ_s^l.                                      (15)
+
+For the observable process defined by the same HMM let Bad_λ denote
+the parameters with an output-equivalent rival in the domain whose
+λ differs. In each constructed family (5) forces equal p and the
+initial distribution is fixed. Thus two observationally equivalent
+models differ numerically exactly when their s values differ, and
+(3) makes this equivalent to unequal λ. Therefore Bad_λ = Bad_φ
+in (7) and (14). The reductions prove ∀ℝ-hardness of deciding
+generic recovery of the hidden decay eigenvalue from the complete
+observable process. For any fixed positive lag, λ ↦ λ^l is strictly
+increasing on [1/4,1/2], giving the same bad set for the hidden
+correlation at that lag.
+
+For a fixed constructed input and sample size n ≥ 1, define
+
+    R_{n,j} = inf_{λ̂} sup_{θ ∈ Θ}
+                  E_θ | λ̂(Y_1,...,Y_n) − λ(θ) |^j,
+                  j ∈ {1,2}.                                     (16)
+
+The estimator may know the family and use independent randomization.
+The infinite-sequence version uses the full observation σ-field.
+
+If the ETR-INV input is feasible, the two-component construction
+has the pair (0,y,u) and (1,y,u_*) with u_* ∈ Z. In the box
+construction take w_* with h(u_*) = 0 and the exact chain in (10).
+Then H(w_*) = 0 and Q(0,w_*) = Q(1,w_*) = 0. In either case the
+s = 0 and s = 1 models induce the same law on all observations,
+including the infinite sequence by equality on cylinders, and
+their eigenvalues are a = 1/4 and b = 1/2. The estimator has the
+same law under the two points. If V has that law, its two endpoint
+risks satisfy
+
+    (E|V−a| + E|V−b|)/2 ≥ (b−a)/2 = 1/8,
+    (E(V−a)^2 + E(V−b)^2)/2
+        = E(V−(a+b)/2)^2 + (b−a)^2/4 ≥ 1/64.
+
+The maximum is at least the average for each loss. The constant
+estimator (a+b)/2 = 3/8 attains the respective bounds over the
+whole family since λ ∈ [a,b]. Therefore for every n, including
+the infinite experiment, R_{n,1} = 1/8 and R_{n,2} = 1/64.
+
+If the input is infeasible, (7) or (14) guarantees that λ is
+constant on each p-fiber. The parameter domain is compact and
+p and λ are continuous. Consequently the induced λ function on
+the compact set of possible p is uniformly continuous. Indeed,
+if p(θ_i) and p(θ'_i) converge to the same vector while their λ
+values stay separated, a subsequence of the pairs converges to
+two parameters in a common p-fiber with separated λ. Let
+ω(δ) be the maximum eigenvalue difference between parameters
+with emission vectors at sup norm distance at most δ. It follows
+that ω(δ) → 0 as δ ↓ 0. Choose a parameter whose p is closest
+to the empirical frequency vector in sup norm, and estimate
+its λ. A minimizer exists by compactness, and for fixed n there
+are only finitely many possible frequency vectors, so an arbitrary
+tie choice gives a measurable estimator. On the event that the
+empirical vector is within ε of the true p, the chosen p is
+within 2ε of the true p. Chebyshev's inequality and the union
+bound give
+
+    R_{n,j} ≤ ω(2ε)^j + (1/4)^j m/(4n ε²).
+
+Taking ε = n^(−1/4) proves convergence to zero, uniformly over
+the parameters of each fixed infeasible input. With infinitely
+many observations the empirical frequencies recover p almost
+surely by the strong law, giving risk zero. The same endpoint
+and midpoint argument gives exact feasible-instance risks for
+a fixed positive-lag hidden correlation, by replacing a,b
+with (1/4)^l,(1/2)^l.
+
+5. Upper bound on prescribed domain shapes
+
+For the two constructions, (2) and (11) give direct existential
+tests of generic nonidentifiability. Here we prove the broader
+upper bound for given explicit entry maps on either prescribed
+domain shape, allowing arbitrary stochastic HMM entries.
+
+For a pair of HMMs on the same alphabet, form T_a = D_a A and
+T'_a = D'_a A'. Put R_a = diag(T_a,T'_a), let r_0 = (π,−π'),
+let d be the sum of hidden-state counts, and let e = 1_d.
+The word-probability difference is r_0 R_w e. A certificate
+for output equivalence consists of F ∈ ℝ^(d×d), a row c and
+one d-by-d matrix U_a per symbol, with
+
+    r_0 = cF,      F e = 0,      F R_a = U_a F (a ∈ Σ).             (17)
+
+The equations imply that the row space contains r_0, stays
+invariant under right multiplication by each R_a and annihilates
+e, so all differences vanish. Conversely, take a basis for
+span{r_0 R_w : w ∈ Σ*} as rows of F and pad by zero rows to
+size d. Equivalence gives F e = 0. The span contains r_0 and
+is invariant under each R_a, so the other coefficients exist.
+This is the forward-space certificate of [1, Theorem 8], in
+a choice of coordinates that allows padding and needs no rank
+constraint.
+
+Introduce entry variables and equate each to the corresponding
+input polynomial evaluated at θ or θ'. Then (17), domain
+membership for both points, and a disjunction asserting a
+numerical entry difference give an existential description of
+Bad_φ with θ free. Its length is polynomial. Auxiliary
+variables for entry evaluation avoid expansion of products
+in high-degree input polynomials, and binary powers can also
+be represented by repeated squaring if needed. For the
+eigenvalue variant with A_s fixed, use s' ≠ s in place of
+the entry disjunction.
+
+The dimension threshold d_Θ is k+1 for Θ_k and the ambient
+dimension for the box. Hence generic nonidentifiability is
+equivalent to dim Bad_φ ≥ d_Θ. Koiran's dimension reduction
+[4, §1.1 and Theorem 6], as stated in bit complexity for
+existential input formulas in [5, Lemma 9 and Appendix D],
+reduces this threshold to a polynomial-size existential real
+sentence. This establishes membership of generic identifiability
+in ∀ℝ for either prescribed domain shape. The dimension result
+can be applied after the polynomial-size arithmetic encoding
+of entry evaluation above. On promised valid inputs this
+directly decides the restricted subproblem. For the total
+language with syntactically fixed domains and malformed or
+invalid maps rejected, failure of stochasticity or any of
+the stated pointwise restrictions has a real point witness
+with polynomial equations and inequalities. If injectivity
+is required, its failure has a two-point witness with equal
+entries and distinct parameters. Degree bounds are checked
+in polynomial time by collecting equal monomials and reading
+total degrees. These tests may be disjoined with the
+nonidentifiability test for the complement language. The
+fixed-domain completenesses now follow.
+
+For the general input domain, [1, Theorem 37 and Appendix H]
+use the same certificate and compare two threshold tests for
+each rank up to the ambient dimension, one on Θ and one on
+Bad_φ. The independent existential and negated existential
+tests give their two real-hierarchy upper bounds. The earlier
+SCM result [5, Theorem 11] uses the same dimension-threshold
+method for a different statistical model.
+
+References
+
+[1] Markel Zubia and Nils Jansen, On the Computational Complexity of
+    Hidden Markov Model Identification, arXiv:2610.09104v1, 2026.
+    https://arxiv.org/html/2610.09104v1
+[2] Mikkel Abrahamsen, Anna Adamaszek and Tillmann Miltzow,
+    The Art Gallery Problem is ∃ℝ-complete, arXiv:1704.06969v4.
+    https://arxiv.org/pdf/1704.06969v4
+[3] Gabriela Jeronimo, Daniel Perrucci and Elias P. Tsigaridas,
+    On the Minimum of a Polynomial Function on a Basic Closed
+    Semialgebraic Set and Applications. SIAM J. Optim. 23 (2013).
+    https://arxiv.org/html/1112.0544
+[4] Pascal Koiran, The Real Dimension Problem Is NPR-Complete.
+    J. Complexity 15 (1999), 227–238.
+    https://doi.org/10.1006/jcom.1999.0502
+[5] Julian Dörfler, Benito van der Zander, Markus Bläser and
+    Maciej Liśkiewicz, On the Complexity of Identification in
+    Linear Structural Causal Models. NeurIPS 2024.
+    https://arxiv.org/abs/2407.12528
+
+The provenance file attributes the two-component construction and
+records the prior trureturing preregistration for general semialgebraic
+domains. The connected-box proof above is derived here from (9)–(13).

@@ -1,0 +1,2 @@
+**Theorem 3.1 (Problem 36).** Under deterministic polynomial-time many-one reductions, Problem 36 for explicitly encoded rational polynomial HMM families on rational semialgebraic domains is complete for $P^{\mathrm{ETR}[O(\log n)]}$, deterministic polynomial time with $O(\log(n+2))$ adaptive calls to ETR on inputs of bit length $n$. This holds both for the literal strict dimension comparison, which rejects an empty domain, and for the Appendix H convention, which accepts it.
+

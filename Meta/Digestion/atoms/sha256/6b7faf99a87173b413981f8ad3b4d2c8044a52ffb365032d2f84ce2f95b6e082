@@ -1,0 +1,11 @@
+## 8. Attribution and exact replays
+
+Trureturing issue #26566 already gives basic $\exists\mathbb R$ and $\mathrm{coETR}$ hardness via feasibility-controlled semialgebraic domain components. Here lexicographic transcript order is realized in maximal component dimensions, and the rejecting labels are realized in the observation-equivalence bad locus. The connected-box reduction instead encodes the ETR-INV instance inside an injective map on a single connected domain. The priority record is limited to the documented repository and literature searches. [Prior issue #26566](https://github.com/the-omega-institute/trureturing/issues/26566) · [Provenance and search record](../hmm-generic-identifiability-20261202/connected-box/source-provenance.txt)
+
+The archive includes both complete proofs and both independent audits. From the repository root the following Python 3 commands use only the standard library. The first checks 138 oracle trees, dimension padding and the absolute-risk midpoint. The second checks oracle selection, exact rational connected-box fibers and the minimax endpoints. The universal claims follow from the mathematical proofs. [Transcript replay](../hmm-generic-identifiability-20261202/full-complexity/replay.py) · [Connected-box replay](../hmm-generic-identifiability-20261202/connected-box/replay.py)
+
+~~~sh
+python3 -B docs/develop/hmm-generic-identifiability-20261202/full-complexity/replay.py
+python3 -B docs/develop/hmm-generic-identifiability-20261202/connected-box/replay.py
+~~~
+
