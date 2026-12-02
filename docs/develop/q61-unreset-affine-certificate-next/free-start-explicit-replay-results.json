@@ -1,0 +1,7 @@
+{
+  "exhaustive_alice_words_with_all_bob_paths": 1360,
+  "original_formula_checked_for_each_start_through": 160,
+  "maximum_total_pareto_states": 8,
+  "all_assertions_passed": true,
+  "selection_scope": "Original unperturbed fixture checks only; perturbation computations and bounds are excluded."
+}

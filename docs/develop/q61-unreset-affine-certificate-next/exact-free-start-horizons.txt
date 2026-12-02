@@ -1,0 +1,26 @@
+Meyerovitch–Young Q6.1: the same fixture with all Alice starting vertices
+
+Use proof.txt, exact-even-horizons.txt and exact-odd-horizons.txt. Here Alice may start at any of A,B,C, and Bob still has both endpoints free in the original offline minimization. Write the periodic phase loss as
+
+  D(y) = min_(m in Z) { |y-1/2+mL|/2 - h (y-1/2+mL) }.
+
+This is the circular two-slope function from those proofs, with maximal value D_max=sqrt(2)/16. Put c0=1/11-(1/2-h)(1/2-alpha)>0. Then the free-Alice-start finite-horizon value F_N is
+
+  F_(2k)   = 2k lambda+c0+1/7-D((k+1)alpha),                       k>=1,
+  F_(2k+1) = (2k+1) lambda+max(1/7-D(1/2+(k+1)alpha),
+                              c0-D((k+1)alpha)),                 k>=0.
+
+For k=0 the zero-length value is zero. Thus at every positive even horizon Alice starts at C in every optimum. At odd horizons the maximum compares the A and C strategies in the display.
+
+Proof. The prescribed-A derivations extend verbatim to an initial phase x0=alpha as well as x0=1/2. The zero-overshoot loop word has phase (x0+k alpha) mod L. The upper bound has the initial offset -h(x0-1/2), since the total raw drift is measured from x0 while the terminal cost still uses |z-1/2|/2. This changes neither choice between neighboring translates nor either terminal-loop modification. At k=0 neither initial phase is in the strict modification zone: alpha>x_* for the even formula, and both alpha and 1/2 are below x_*+beta for the odd formula. The marker comparison still works with the common initial offset. With initial mean m0, the formulas for starting at A are therefore
+
+  B_(2k)(A,x0,m0)=m0+2k lambda-h(x0-1/2)-D(x0+k alpha),
+  B_(2k+1)(A,x0,m0)=m0+(2k+1)lambda+1/7-h(x0-1/2)-D(x0+(k+1)alpha).
+
+At B the compulsory first edge p2 leaves zone x0=1/2 and mean lambda-1/7. At C the compulsory q2 clips the initial phase 1/2 to alpha and leaves mean lambda+1/11-(1/2-alpha)/2. Substituting these exact states gives for a positive even horizon the same correction -D(1/2+k alpha) from A or B, and c0+1/7-D((k+1)alpha) from C. The latter is positive, since c0+1/7>D_max. For odd horizons the three corrections are respectively
+
+   1/7-D(1/2+(k+1)alpha),
+  -1/7-D(1/2+k alpha),
+   c0-D((k+1)alpha).
+
+The B correction is negative and the A correction is positive, since 1/7>D_max. This proves the displayed maximum and the optimizer statement without any choice of Bob endpoint. The exact formulas give (for example) a positive even-horizon bias despite the negative even-horizon correction for start A. The rate of all these true finite words remains lambda.

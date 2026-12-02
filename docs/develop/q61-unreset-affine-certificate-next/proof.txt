@@ -1,0 +1,470 @@
+Meyerovitch–Young Q6.1, arXiv:2603.21449v1
+An exact finite affine transfer with an executed irrational attainment trajectory
+
+1. Result and precise scope
+
+There is a finite sufficient test for exact unreset pressure in the
+complete two-state physical clipping model. It keeps an arbitrary finite
+Alice adjacency graph, the actual Bob matrices, edge-dependent clip
+intervals, and any supplied finite word-marker memory. Its additional
+guard hypothesis is a pair of closed physical return words whose exact
+closed translation guards cover the two halves of one rotation strip.
+No ordinary finite-state quotient of the score is asserted or needed.
+
+The test computes a field price, constructs a bounded affine potential
+by a finite graph calculation, and gives a formula and legal edge rule
+for an infinite trajectory attaining that price. The two return
+displacements are required to be linearly independent over Q. Thus this
+is not a discrete-displacement or periodic-attainment result.
+
+An explicit primitive graph pair below has actual rank-one marked
+resets, variable clip intervals, two Q-independent increments in
+K=Q(sqrt(2)), and
+
+                    U = V = (sqrt(2)-1)/8.
+
+Here U has this value whether "unreset" means avoiding the supplied
+rank-one word marker or avoiding every strict clip as well. V is the
+original offline, free-endpoint Bob value. An actual trajectory from
+the physical all-zero score vector attains the rate. Every ultimately
+periodic Alice trajectory has strictly smaller rate. This distinguishes
+a finite affine transfer from an ordinary finite quotient or a claim
+that a critical finite-graph cycle repeats with consistent phases.
+
+This is a sufficient theorem with a nontrivial, finitely checkable
+guard condition, not a theorem that all two-state inputs pass the test.
+The bounded-discrepancy obstruction in the duration-cutoff proof remains
+an obstruction outside this condition. General Q6.1 is not settled.
+
+2. Literal physical profiles, endpoints, and pressure
+
+Let H be any finite directed Alice multigraph. Bob has two vertices and
+one edge for each ordered pair, so every Alice label e has a finite
+2-by-2 payoff matrix. In the clipping subclass, choose g_e,D_e,l_e,u_e
+in K, with 0 <= l_e <= u_e <= 1, and put
+
+ f0 = g_e+D_e/2,       f1 = g_e-D_e/2,
+
+             [ f0               f0+1/2-l_e ]
+ M_e =       [                              ].                 (2.1)
+             [ f1+u_e-1/2       f1           ]
+
+Rows are Bob sources, columns Bob destinations. With both Bob endpoints
+free, the initial conditional score vector is (0,0). The exact offline
+recurrence is a'_j=min_i(a_i+M_e(i,j)), followed at the end by min_j a_j.
+Thus Bob sees the entire Alice word; no online restriction is imposed.
+
+Write z=a_0-a_1+1/2 and m=(a_0+a_1)/2. Direct column minimization gives
+
+ y=z+D_e,    T_e(z)=clip_[l_e,u_e](y),    r_e(z)=y-T_e(z),
+ q_e(z)=m'-m=g_e-|r_e(z)|/2,
+ B(w)=m_final-|z_final-1/2|/2.                              (2.2)
+
+The physical start is z=1/2,m=0. All future phases z are in [0,1]. A
+translation is the CLOSED case l_e<=z+D_e<=u_e. Strict inequalities
+outside this guard give strict clips. Contacts, including singleton
+contacts, have zero overshoot and their actual endpoint score.
+
+For a nonempty finite list of unconditional word markers, verify each
+actual min-plus product N has N(i,j)=p_i+q_j. Its normalized output is
+q-min(q)1 for every finite incoming vector. Recognize first completed
+markers with finite memory, clearing memory at a mark if that is the
+chosen convention. A mode records Alice's vertex and this memory.
+For avoiding words, delete transitions completing a marker. Additional
+phase-dependent cuts, such as excluding strict clips, are permitted:
+they are exact physical guard restrictions on the remaining arrows.
+They do not license changing a matrix, a score, or Alice adjacency.
+
+Let A^0_n be the supremum of total mean gain over admitted unreset
+n-edge trajectories, all admitted initial modes and z in [0,1]. Modes
+and cuts must be closed under taking subtrajectories, as with the full
+finite-memory and guarded-branch model. Then A^0_(n+m)<=A^0_n+A^0_m.
+Whenever arbitrarily long such trajectories exist, define
+
+                  U=lim_n A^0_n/n=inf_n A^0_n/n.
+
+The theorem below supplies infinite trajectories, so mortality is not
+an issue. A restriction to an initial mode set is also allowed if the
+attaining base mode is in that set; for unconditional word avoidance a
+fixed admitted connector to the base mode suffices by the comparison
+in the next paragraph. No connector through an excluded phase guard
+is silently assumed. For such a restricted initial set, do not assume
+subadditivity: the upper bound and attaining-prefix lower bound below
+directly squeeze its limiting pressure to the same lambda.
+
+The word maps on score vectors are monotone and commute with common
+translations. They are consequently nonexpansive in sup norm. At a
+virtual phase z, take mean-zero scores ((z-1/2)/2,-(z-1/2)/2). They are
+within 1/4 of (0,0); the terminal correction in (2.2) is also <=1/4.
+Thus the physical Bob minimum and a virtual total mean gain differ by
+at most 1/2, uniformly in word length. This comparison uses the SAME
+Alice word. For phase-dependent avoidance it transfers the lower bound
+to the original game, not necessarily to avoidance from a different
+fixed phase. For unconditional word avoidance it preserves avoidance.
+
+For primitive H a fixed Alice start can reach the base vertex with a
+fixed legal connector. Its finite outgoing Bob score vector differs
+by a fixed amount from the virtual base score. Nonexpansiveness then
+transfers the lower rate to the original game with that prescribed
+Alice start. It does not replace a connector by a free concatenation.
+The original free-start limit and its fixed-Alice-start version agree,
+by the connector argument in the supplied duration-cutoff proof §1.
+
+3. The two-word closed-corridor theorem
+
+Work on the finite graph of admitted modes and physical edge labels.
+Every admitted arrow retains its original (g,D,l,u) and its exact phase
+guard. Do NOT replace this graph by a bouquet of freely composable
+words. Supply two actual closed mode walks P and Q at a common mode o,
+of physical lengths p>=1 and q>=1. They avoid completed word markers.
+Put
+
+ alpha=sum_P D_e>0,       -beta=sum_Q D_e<0,
+ G_P=sum_P g_e,           G_Q=sum_Q g_e,       L=alpha+beta.
+
+Assume alpha and beta are Q-linearly independent. Define, in K,
+
+ lambda=(beta G_P+alpha G_Q)/(beta p+alpha q),
+ h=(q G_P-p G_Q)/(beta p+alpha q).                         (3.1)
+
+Make the following finite tests.
+
+ (a) |h|<=1/2.
+
+ (b) With c_e=g_e-lambda-h D_e, every directed cycle of the
+     entire admitted mode graph has total c weight <=0.
+     Edges with empty physical guard may first be removed.
+     Checking its finitely many simple cycles is sufficient.
+
+ (c) There is a in K with [a,a+L] contained in [0,1], such that
+     P executes as a translation at EVERY step from EVERY
+     z in [a,a+beta], and Q does so from EVERY
+     z in [a+beta,a+L]. All these executions satisfy the
+     original intermediate phase guards and control transitions.
+
+Then U=lambda. A finite exact affine certificate and an executed
+attainment trajectory are computable from the input. In particular,
+comparison with any supplied field threshold t is the exact closed
+test U<=t iff lambda<=t, including equality.
+
+Condition (c) is an interval-inclusion calculation, not an assumption
+that an infinite execution has already been found. For a word
+w=e_1...e_d with S_j=sum_(i<=j) D_(e_i), its closed translation guard is
+
+ I_w=[0,1] intersect intersection_(1<=j<=d)
+                       [l_(e_j)-S_j,u_(e_j)-S_j].           (3.2)
+
+Pull back an additional source guard at step j by S_(j-1), and an
+additional target guard by S_j. With interval guards this is still a
+finite interval test; with
+a finite union of intervals use the finite union without discarding
+literal endpoints. Condition (c) is exactly the two required interval
+inclusions and the control-word checks. No intermediate phases, entry
+marks or exit marks are optimized independently. Existence of a may
+also be decided by these affine inequalities over K. Independence of
+two field increments is an exact rational-determinant test.
+
+Proof of the upper bound and construction of the certificate.
+
+Adjoin a super-source with zero edges to every mode. Let k_i be the
+maximum c weight of a path from the super-source to i. Since no cycle
+has positive weight, removing cycles never decreases path weight.
+The maximum is attained on a simple path. There are finitely many;
+therefore k_i is effectively computable in K and
+
+                       c_e+k_i-k_j<=0                    (3.3)
+
+for every arrow e:i->j. Set H_i(z)=h z+k_i. From (2.2), with
+delta=T_e(z)-z and r=D_e-delta, the ACTUAL physical slack satisfies
+
+ q_e(z)-lambda+H_i(z)-H_j(T_e(z))
+   =c_e+k_i-k_j+h r-|r|/2
+   <=0.                                                   (3.4)
+
+This identity is valid on both clipping branches and the whole closed
+translation guard, for variable as well as fixed l_e,u_e. The second
+inequality uses |h|<=1/2; it does not assume a uniform loss gap at a
+contact. It is a finite affine upper transfer on the actual branches.
+All arrows may be assigned constant weight lambda. Telescoping gives
+
+            total mean gain <=lambda n+H_end-H_start
+                             <=lambda n+osc(H).            (3.5)
+
+The finite modes and compact phase interval make H bounded. Thus U<=
+lambda. If the tests were made on the full Alice graph, (3.5) also
+gives V<=lambda with the true terminal correction. With only the
+avoiding graph, it is only an upper bound for unreset pressure.
+
+Proof of execution and attainment.
+
+Identities (3.1) imply
+
+               G_P=lambda p+h alpha,
+               G_Q=lambda q-h beta.                       (3.6)
+
+Start at mode o and any x_0 in [a,a+L). At each return choose P when
+x<a+beta, and Q when x>=a+beta. The result lies in [a,a+L) and is
+
+       x_k=a+((x_0-a+k alpha) mod L).                       (3.7)
+
+At the switching equality either closed branch is legal; the stated
+rule chooses Q, taking a+beta to a. Each macro is an original legal
+physical word by (c), including all its intermediate edges. It returns
+to the SAME Alice vertex and marker memory. Therefore all joins are
+executable. This constructs an infinite unreset trajectory.
+
+For any k completed macros, let n_+,n_- be their counts and
+T_k=p n_++q n_- their physical duration. Its exact mean gain is
+
+ n_+G_P+n_-G_Q=lambda T_k+h(x_k-x_0).                       (3.8)
+
+Thus its gain divided by T_k tends to lambda. A partial macro has at
+most max(p,q)-1 edges, with bounded rewards, so the limit is lambda
+at ALL physical horizons, not only return boundaries. Prefixes supply
+A^0_n>=lambda n-O(1), proving U>=lambda and the claim. In fact the
+closed words' total upper-transfer slack is zero throughout their
+required intervals by (3.4) and (3.6); since each constituent slack
+is nonpositive, every executed constituent slack is zero as well.
+
+Independence makes alpha/L irrational. Formula (3.7) is a dense,
+nonperiodic rotation. To recall density, pigeonhole gives nonzero
+integer circle steps arbitrarily close to zero. Multiples of such a
+small signed step form an arbitrarily fine net, so the closure of
+the integer orbit is the whole circle. Positive iterates have the
+same closure: positive return times approaching zero let every fixed
+negative iterate be approximated by positive ones. This also proves
+the forward-orbit density used in the width test below.
+The rotation gives a finite exact rule for attainment,
+without a periodic word or finite score quotient. In particular the
+guard width L is CLOSED: equality with alpha+beta suffices. If these
+two translation moves are confined to a single interval of width
+W<L, no infinite uncut orbit exists. Every move is alpha modulo L,
+so a full orbit projects to a dense circle orbit; the projection of
+a closed interval of width W<L cannot contain it. This is a sharp
+width test for the two-move corridor, not a necessary width test for
+other controls or for the original game with clipping.
+
+All finite tests, the potentials and lambda use ordered-field
+arithmetic in K. Searching finite pairs of legal closed walks and
+performing the tests is a sound semidecision procedure for this
+sufficient class. No claim of termination outside the class is made.
+
+4. General complete matrices: a finite physical affine test
+
+The same execution argument can be used beyond (2.1). Here is a precise
+finite upper test rather than an ordinary quotient assertion.
+
+For an arbitrary complete physical matrix M=[[A,B],[C,D]], take
+d=a_0-a_1 and m=(a_0+a_1)/2. Define
+
+ f(d)=min(d/2+A,-d/2+C),
+ g(d)=min(d/2+B,-d/2+D),
+ T(d)=f(d)-g(d),          q(d)=(f(d)+g(d))/2.                (4.1)
+
+These are the actual normalized update and mean gain. They are
+continuous piecewise K-affine, with possible breaks C-A and D-B.
+The output difference is between min(A-B,C-D) and max(A-B,C-D).
+Choose a compact K interval containing 0 and these output intervals
+for every label; it is invariant. Add any finite physical guard cuts.
+
+On every admitted branch e:i->j seek H_i(d)=h_i d+k_i and price t
+with
+
+             q(d)+H_i(d)-H_j(T(d))<=t.                    (4.2)
+
+On a fixed affine branch this is affine in d. Its values at the
+branch endpoints or one-sided endpoint limits are linear expressions
+in the unknowns t,h_i,k_i. Consequently (4.2) is a finite linear
+feasibility problem over K. Literal cut faces are included with
+their actual values; an omitted open endpoint still supplies a limit
+constraint for the inequality. Disconnected guards are tested piece
+by piece. Thus this is an exact affine feasibility test, not a claim
+that branch labels determine future guards.
+
+If two closed physical words have the translation and constant-gain
+corridors of §3 in this coordinate, compute lambda and h_o by (3.1).
+Solve (4.2) at t=lambda with that base slope h_o fixed. Feasibility
+gives the upper bound. Telescoping on the two actual return words
+and (3.6)-(3.8) gives the lower bound. This supplies a finite
+certificate for arbitrary complete two-state projective profiles
+whenever this explicit test and guard hypothesis hold. The clipping
+theorem is more constructive: it supplies a common slope and obtains
+all offsets by the finite no-positive-cycle calculation, without
+solving for an unknown phase partition or an unknown trajectory.
+
+5. A concrete primitive physical pair, with variable clips
+
+Put
+
+ alpha=sqrt(2)-1,        beta=1-sqrt(2)/2,
+ L=alpha+beta=sqrt(2)/2,
+ lambda=(sqrt(2)-1)/8,   h=sqrt(2)/4,
+ k_A=0,                 k_B=1/7,              k_C=-1/11.
+
+Alice has three vertices and the five labelled edges in the table.
+Use the COMPLETE physical matrices (2.1) with these data. Bob has
+exactly two vertices and all four directed edges.
+
+ label   Alice edge   D          g                           [l,u]
+ p1        A->B       alpha      lambda+h alpha+1/7            [0,1]
+ p2        B->A       0          lambda-1/7                    [alpha,L]
+ q1        A->C       -beta      lambda-h beta-1/11            [0,1]
+ q2        C->A       0          lambda+1/11                   [0,alpha]
+ r         A->A       0          lambda-1                      [0,0]
+
+The Alice graph is strongly connected and its loop r makes it
+aperiodic; more explicitly every vertex can route to A, use r to
+pad, and route to any vertex with a common sufficiently large length.
+It is primitive. Bob's complete looped graph is primitive at length 1.
+All pair payoffs are explicitly in K. The two nonzero increments
+alpha and -beta have irrational ratio -sqrt(2), so they are
+Q-linearly independent. Neither is rational.
+
+The single-edge marker r is ACTUAL min-plus rank one. With c=lambda-1,
+
+       M_r=[[c,c+1/2],[c-1/2,c]]
+           =(0,-1/2)^T+(c,c+1/2).
+
+It sends every finite incoming score vector to phase z=0. This is
+global physical rank one, not rank one on coefficient coordinates,
+a virtual transfer, or a state-specific strict-reset assertion.
+The unreset marker-avoidance graph simply deletes r. One may also
+exclude every strict clip; the same attainment and upper bounds work.
+
+Let P=p1 p2 and Q=q1 q2. Their lengths are p=q=2, displacements
+alpha,-beta, and gains G_P=1/4,G_Q=0. Formula (3.1) gives exactly the
+displayed lambda and h. Their closed translation guards (3.2) are
+
+                      I_P=[0,beta],    I_Q=[beta,L].
+
+For P, after p1 the phase is z+alpha in [alpha,L], exactly the
+guard of p2. For Q, after q1 it is z-beta in [0,alpha], exactly
+the guard of q2. In particular all middle phases are actual and
+the common contact beta is included on both sides. The variable
+widths 1,beta,alpha,0 are literal matrix invariants: the difference
+of the two permutation sums is u-l. This example is not a single
+fixed-toll presentation in disguise under row/column offsets or
+reindexing, which preserve the absolute difference of those sums.
+
+For every non-r edge, c_e=k_destination-k_source. For r it is -1.
+Hence every full Alice cycle has c sum equal to minus its number
+of r edges, and all the finite-cycle tests pass. The very same
+H_v(z)=h z+k_v certifies every full physical edge, including r.
+Thus V<=lambda, not merely U<=lambda.
+
+From the actual physical start at A, x_0=1/2 belongs to [0,L).
+Use P at each A visit with z<beta and Q otherwise, with all two
+edges executed. No marker occurs and no edge clips strictly. The
+phase at the k-th return is
+
+       x_k=(1/2+k alpha) mod L.
+
+For its 2k-edge prefix w_k, (3.8) and Bob's true terminal minimum
+give the EXACT finite-horizon formula
+
+ B(w_k)=2k lambda+h(x_k-1/2)-|x_k-1/2|/2.                  (5.1)
+
+In particular B(w_k)<=2k lambda and the difference is bounded
+uniformly. Odd horizons are prefixes of the same infinite physical
+word and have the same limiting rate. This proves U=V=lambda
+from the true free-Bob-endpoint convention. Primitivity transfers
+the original game value to any prescribed Alice start. Starting
+from A with all-zero Bob scores already needs no prelude or
+virtual-reachability argument. Alternatively the actual marker r
+reaches the base phase 0 with a one-edge finite prelude.
+
+6. Every ultimately periodic word is strictly worse in this pair
+
+For a non-r edge its centered slack in (3.4) is
+h r_e-|r_e|/2, which is strictly negative whenever r_e is nonzero,
+since |h|<1/2. At r the slack is
+-1+(h-1/2)z<=-1 on [0,1].
+
+Consider any nonempty legal closed Alice word w. Its composite
+projective map is continuous from [0,1] into itself, so it has a
+fixed point: T_w(0)-0>=0 and T_w(1)-1<=0, and the intermediate
+value theorem applies. Starting at that point, the score after a
+period is the original score plus a common scalar G. Repetition
+therefore has mean rate G/|w|. Nonexpansiveness transfers this
+same rate to repetition from every finite incoming score vector,
+with the free terminal correction still bounded.
+
+If this rate were lambda, summing the nonpositive edge slacks over
+the fixed score cycle would force every slack to be zero. Then w
+contains no r and no strict clip. Alice adjacency forces equal
+counts of p1,p2 and equal counts of q1,q2. Write these counts as
+n_P,n_Q. Its displacement would have to be
+n_P alpha-n_Q beta=0. Q-independence forces n_P=n_Q=0, contrary
+to nonemptiness. Therefore its rate is strictly less than lambda.
+A finite prefix cannot alter that rate. This proves the assertion
+for all ultimately periodic Alice paths.
+
+Thus the two critical finite-graph cycles P and Q are individually
+inconsistent as endlessly tight phase cycles, while their executed
+irrational interleaving attains the certified pressure. A finite
+affine transfer with an explicit continuous-phase rule accommodates
+this. An ordinary finite weighted graph claiming to represent the
+same optimization together with an executable attaining periodic
+cycle would fail. No assertion is made against finite upper
+graphs or against a graph representing just the number lambda.
+
+7. Relation to the supplied return results and verification
+
+The duration-cutoff proof §§4-6 isolates U as the remaining equality
+branch, proves V=max(U,S) for actual finite reset profiles with the
+required uniform tails, and explains why a finite graph upper bound
+needs an executed lower witness. The present theorem supplies U
+and a bounded-error affine certificate on the stated guard class.
+When the affine certificate covers the phases and modes of every
+actual return prefix and boundary piece, the telescoped bound gives
+the required tails including the final edge of each return. Under
+that coverage hypothesis the strict-separation physical-duration
+cutoff applies whenever a reset cycle beats this U.
+For the full-graph fixture no cutoff is needed: the same potential
+bounds resets too and equality is attained without them.
+
+The fixed-toll-removal proof supplies the literal variable-interval
+matrices and the discipline of jointly marking an actual path. Here
+no independent entry/exit supremum is substituted: (3.2) uses every
+partial displacement of the SAME word; (3.7) joins the SAME full
+mode and phase; (3.8) counts the actual physical durations. This
+also explains why a balance-of-frequencies upper bound alone would
+not prove the result. Guard coverage, with its closed contact, is
+the additional substantive lower argument.
+
+The saved full-guard pair proof q61-full-guard-pair-proof.txt already
+contains the opposite-drift width threshold and the one-phase slope
+idea. The added result here is the finite all-adjacency graph test,
+its physical guard-corridor realization, the general complete-matrix
+affine feasibility formulation, and the variable-clip primitive
+fixture with an unconditional rank-one marker. No literature
+originality claim is made.
+
+Repository observation was pinned at
+7568328c7bfa591673685fbdca7172145eed653c. Relevant existing declarations
+and their Blueprint were read without modifying or building them:
+MeyerovitchYoungQ61FrequencyGap distinguishes frequency bounds from
+physical threshold bounds. The two supplied proof files and the
+saved full-guard pair proof were also read. This is a prose proof
+with exact arithmetic replay, not a Lean/kernel verification.
+
+The adjacent replay.py independently constructs the actual matrices,
+checks rank one, all piecewise-affine upper inequalities at their
+exact knots, the two full guards, the exact critical gains, physical
+rotation execution and formula (5.1). On short legal Alice words it
+compares the clipped recurrence with independently enumerated Bob
+walks with BOTH endpoints free. It also checks the strict periodic
+inequality on all short closed Alice words. These finite tests
+support the formulas; the unbounded statements are proved above.
+The replay passed all 15 exact branch-knot tests, all 1,360 legal
+Alice words of lengths 1 through 8 from all three vertices against
+all free-endpoint Bob responses, and all 510 closed words in that
+range for the strict periodic-rate inequality. It executed 4,096
+rotation returns, or 8,192 physical edges, checking (5.1) at each
+return. The independent mathematical audit found no substantive
+error; its initial-mode clarification is included in §2.
+
+All source inputs remain read-only. The result and reusable replay
+are confined to this existing research directory. No Lean, repository
+edits, worktree creation, remote writes or new Markdown files are
+part of this work.

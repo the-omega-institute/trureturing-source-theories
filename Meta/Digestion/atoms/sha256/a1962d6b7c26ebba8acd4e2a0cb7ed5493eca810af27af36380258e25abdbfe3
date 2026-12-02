@@ -1,0 +1,35 @@
+**Theorem 41.1 (Exact even and odd optima with terminal loop repairs).** For every $k\ge0$,
+
+$$
+\begin{aligned}
+B_{2k}&=2k\lambda+\max(g_*(x_k),g_*(x_k+L))
+       =2k\lambda-D(1/2+k\alpha),\\
+B_{2k+1}&=(2k+1)\lambda+1/7+
+             \max(g_*(x_k+\alpha),g_*(x_k-\beta))\\
+&=(2k+1)\lambda+1/7-D(1/2+(k+1)\alpha).
+\end{aligned}
+$$
+
+No optimal positive-horizon word contains $r$. Every odd-horizon optimum ends at $B$. A maximizing word is constructed from the zero-overshoot rotation word: for even horizons replace its last $Q$ by $P$ precisely when $x_k<x_*$; for odd horizons append $p_1$, first replacing the last $P$ by $Q$ when $x_k>x_*+\beta$. At a crossing the unchanged construction also attains the value. The modifications use literal physical clips and may depend on the horizon.
+
+*Proof of the upper envelope.* For any word from $A$ let $J$ count markers, $\Delta=\sum_eD_e$, $R=\sum_er_e$, $T=\sum_e|r_e|$ and $z$ be its actual final phase. Telescoping the physical mean and vertex offsets gives exactly
+
+$$
+B(w)=N\lambda+k_{\rm end}+h\Delta-J-
+          \frac{T+|z-1/2|}{2},\qquad z=1/2+\Delta-R.
+$$
+
+The real-line triangle inequality gives $T+|z-1/2|\ge|\Delta|$, hence $B(w)\le N\lambda+k_{\rm end}-J+g_*(1/2+\Delta)$. Also the nonnegative losses $|r_e|/2-hr_e$ and $g_*(z)\le0$ imply that a word containing a marker has $B(w)\le N\lambda+1/7-1=N\lambda-6/7$. An even rotation prefix has correction at least $-c_+/2>-6/7$. An odd candidate obtained by appending $p_1$ has raw terminal $y=x_k+\alpha$ and value $N\lambda+1/7+g_*(y)$: any final overshoot is positive and ends at $1$, giving equality in the triangle bound. Here $g_*(y)>-1/2$, so this too beats every marker-containing word.
+
+Every remaining even word is $k$ complete loops $P,Q$. Its raw phase lies in the translate $1/2+k\alpha+L\mathbb Z$. Only $x_k,x_k+L$ can maximize $g_*$ on that translate: lower translates lie left of zero and higher ones farther to the right of $1/2$. Direct comparison gives the second branch strictly larger exactly when $x_k<x_*$. For odd words the two possible last displacements $\alpha,-\beta$ differ by $L$. Put $y=x_k+\alpha$. Only $y,y-L$ can maximize the common translate envelope: $y\ge\alpha>x_*$ excludes $y+L$, and $y-2L<0$ excludes all lower translates beyond $y-L$. The larger terminal offset is $k_B=1/7>k_C=-1/11$. Comparing the two values gives the second branch strictly larger exactly when $x_k>x_*+\beta$. These arguments bound every legal word, including all possible strict clips.
+
+*Proof of execution and equality.* Since $x_*<\alpha$, the strict even modification region forces the last rotation loop to be $Q$; its incoming phase is $x_k+\beta$. Replacing it by $P$ gives raw endpoint $x_k+L$. Its actual overshoots are
+
+$$
+r_1=(x_k+L-1)_+,\qquad r_2=\min(1,x_k+L)-L.
+$$
+
+They are nonnegative, sum to $x_k$, and end at $L>1/2$. Thus the triangle bound is equality. This includes the possibility that the first edge clips too. At the even crossing the rotation word already gives the common value.
+
+The odd strict modification threshold satisfies $x_*+\beta>\alpha$, so the last complete rotation loop must be $P$. Replacing it by $Q$ gives raw phase $x_k-L<0$, total nonpositive overshoot $x_k-L$, and actual phase zero. The appended $p_1$ reaches $\alpha<1/2$ without clipping. Overshoots and terminal deviation all have the same sign, giving equality. The unmodified appended $p_1$ attains the other branch, and both constructions work at the crossing. A word ending at $C$ has the strictly smaller offset and the same upper envelope, so cannot be optimal. For $k=0$, $B_0=0$ directly, and neither strict modification is requested at $x_0=1/2$. This proves the formulas for all horizons. $\square$
+

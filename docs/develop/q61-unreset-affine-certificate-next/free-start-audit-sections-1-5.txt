@@ -1,0 +1,279 @@
+INDEPENDENT AUDIT: FREE STARTS, EXACT HORIZONS, AND ONE-EDGE ROBUSTNESS
+2026-12-03. Theory-first Codex CLI reasoning; no workers, Pro, Lean, or repo writes.
+
+1. Source, quantifiers, and library boundary
+
+Original source: Tom Meyerovitch and Aidan Young, "Rationality and
+computability of the covering radius for sofic shifts", arXiv:2603.21449v1,
+submitted 22 March 2026, 23:37:47 UTC. Read directly from
+https://arxiv.org/html/2603.21449v1 and the arXiv abstract/version history.
+The version history returned on this audit date lists only v1. The defining
+display in section 4 is
+
+ V_n(G,H,P) = max_{p in W_n(H)} min_{q in W_n(G)} sum_i P(q_i,p_i),
+ V(G,H,P) = lim_n V_n(G,H,P)/n.                         (S)
+
+W_n consists of all n-edge walks, with no prescribed endpoints. Alice
+chooses her entire word before Bob, who knows it in full. In the preceding
+prose the source accidentally puts Bob's q in W_n(H); the displayed
+definition puts q in W_n(G), consistently with P:E_G x E_H -> R. This
+typographical error does not change (S). The rate display is equation (6),
+not a finite-horizon fixed-start convention. The source's equation (5) is
+an earlier convolution bound, not the game's max/min definition.
+
+Question 6.1 asks whether for arbitrary finite primitive G,H and
+P:E_G x E_H -> Q(sqrt(2)) there is a finite-time algorithm outputting an
+"exact value" of V, and whether V always belongs to Q(sqrt(2)). A general
+closed-threshold decision problem, including equality, is a further
+requested direction in goal.json, not a third literal sentence of Q6.1.
+One explicit family with an exact value does not settle those general
+questions. In particular the finite values below need not equal nV.
+
+Read the priority-10 direction in
+goal.json.original_problem_decisive_tests_and_transfers_20261126.
+The shared repository initially had the required HEAD
+f6f0beb1b0de8950b47af44c9a172afcff280a07. Its checkout advanced externally
+to b440f75fa7c52a777390391df68c0695a3ebfbad during this audit. We did not
+switch or reset its branch. All library references below were therefore
+checked directly from the specified commit's Git objects with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. library-pin-check.json saves
+the pinned source hashes and exact declaration excerpts. No builds ran.
+Relevant actual library declarations checked in source:
+
+* MeyerovitchYoungQ61Complete.Legal, matrixMinimum_spec, and
+  finite_horizon_reduction retain legal walks and free endpoints.
+* Q61EndpointEnvelope.endpointScores_eq_envelope and pareto_prune retain
+  actual endpoint-score vectors and compare same-time, same-Alice-vertex
+  prefixes. Their dominance conclusion follows through a COMMON suffix.
+* Q61CriticalPotential.step_gain and virtual_start_error distinguish
+  normalized mean gain from the actual free-terminal minimum.
+* MeyerovitchYoungQ61FrequencyGap.matrixMinimum_eq_centered and
+  frequency_threshold_gap explicitly separate frequency balance from
+  physical execution.
+
+The marked three-score envelope is not an assertion that this new fixture
+has finitely many normalized scores. No library theorem was compiled or
+extended here. The given replay.py is a finite enumeration/rotation check;
+it contains no general finite-state quotient or fixed-size pruning theorem.
+
+2. Exact physical dynamic minimization, including both Bob endpoints
+
+Put t=sqrt(2), a=t-1, b=1-t/2, L=t/2, h=t/4,
+lambda=(t-1)/8, c_-=1/2-h, c_+=1/2+h,
+k_A=0, k_B=1/7, k_C=-1/11. Alice's actual edges are
+
+ edge  source->target  displacement d    mean parameter g          [l,u]
+ p1       A->B             a           lambda+h a+1/7             [0,1]
+ p2       B->A             0           lambda-1/7                 [a,L]
+ q1       A->C            -b           lambda-h b-1/11            [0,1]
+ q2       C->A             0           lambda+1/11                [0,a]
+ r        A->A             0           lambda-1                   [0,0]
+
+Bob has two vertices and one edge for each ordered pair. The payoff matrix
+on an Alice edge, with Bob source indexing rows, is
+
+ M = [[g+d/2,       g+d/2+1/2-l],
+      [g-d/2+u-1/2, g-d/2      ]].                         (1)
+
+These entries are in Q(t). Alice's graph is primitive: from any vertex
+reach A in at most one edge, use r to pad, then reach any target in at
+most one edge. In particular every pair is connected at length 2. Bob's
+graph is primitive at length 1.
+
+For a fixed legal Alice word let v_j be the minimum cost of all legal Bob
+prefixes ending at j. Initially v=(0,0), allowing either initial vertex.
+The exact update is
+
+ v'_j = min_i(v_i+M_ij),      B(word)=min_j v_j.             (2)
+
+Induction over length proves (2) by splitting an entire Bob walk at its
+last edge. All minimizers are real Bob walks; no edgewise choice with
+incompatible vertices is allowed. This is computation of an OFFLINE
+minimum, not an online restriction on Bob. Minimizing the final two
+coordinates allows either terminal vertex.
+
+Let z=v_0-v_1+1/2 and m=(v_0+v_1)/2. Directly taking the two minima in
+(1), with y=z+d, gives
+
+ z'=clip_[l,u](y),  r_e=y-z',
+ m'=m+g-|r_e|/2,
+ B(word)=m_final-|z_final-1/2|/2.                          (3)
+
+The genuine start is (z,m)=(1/2,0). Every later z is in [0,1]. The closed
+case l<=y<=u has r_e=0, including equality; strict clips have nonzero r_e.
+
+For Alice one cannot take the coordinatewise maximum of score vectors:
+the resulting two coordinates might come from different words. An exact
+finite-horizon dynamic program keeps the SET of actual vectors at each
+current Alice vertex and time, maps each vector using (2) along a legal
+edge, and finally maximizes min(v_0,v_1). It may discard v only when some
+actual vector w at the same time and vertex has w>=v coordinatewise.
+Monotonicity of (2) proves that rule for every common legal suffix, with
+weak comparisons including ties. For prescribed Alice starts run separate
+tables; for the original free start initialize (0,0) at all three vertices.
+This is finite at each horizon, without a uniform finite-state assertion.
+
+3. The exact algebraic upper envelope
+
+Define
+
+ g_*(y)=h(y-1/2)-|y-1/2|/2,
+ D(y)=min_{j in Z} ( |y-1/2+jL|/2 - h(y-1/2+jL) ).         (4)
+
+Thus D is L-periodic and -D(y)=max_j g_*(y+jL). On the left of 1/2,
+g_* has slope c_+; on its right, slope -c_-. If x is the unique member of
+[0,L) congruent to y, every translate below x is worse than x, and every
+translate above x+L is worse than x+L. Therefore
+
+ -D(y)=max(g_*(x),g_*(x+L)).                              (5)
+
+This prunes an algebraic upper envelope, not a set of executable states.
+The second term is better exactly when
+
+ x<x_*=(3-t)/4=1/2-c_-L.
+
+At equality both values agree. The circular two slopes give
+
+ 0<=D(y)<=D_max=c_-c_+ L=t/16.                            (6)
+
+For a word starting at A at an actual state (x0,m0), write R=sum r_e,
+T=sum |r_e|, and J=number of markers r. Every nonmarker edge has
+g_e=lambda+h d_e+k_target-k_source. The marker has the additional -1.
+Summing (3) gives the exact identity
+
+ B(word)=m0+N lambda+k_end+h sum d_e-J
+                   -(T+|z_final-1/2|)/2.                 (7)
+
+As z_final=x0+sum d_e-R, put y=x0+sum d_e. The real-line triangle
+inequality T+|z_final-1/2|>=|y-1/2| gives
+
+ B(word)<=m0+N lambda+k_end-h(x0-1/2)-J+g_*(y).           (8)
+
+This inequality never changes Bob's terminal readout or presumes that a
+chosen translate can be executed. Equality requires all nonzero signed
+overshoots and the final deviation z_final-1/2 to have a common sign.
+
+Alternatively the nonnegative edge loss is |r_e|/2-h r_e, plus 1 on r.
+The affine potential H_v(z)=h z+k_v gives these actual edge losses on all
+branches. Hence any word containing a marker is bounded by
+
+ m0+N lambda-h(x0-1/2)+1/7-1.                            (9)
+
+4. Attaining both relevant terminal images, with all short-horizon cases
+
+We need only x0=1/2 and x0=a; keep arbitrary m0. Both satisfy
+x_*<a<=x0<=1/2<x_*+b, where x_*<a follows from 7<5t.
+Let P=p1 p2 and Q=q1 q2. Their exact closed translation guards are
+[0,b] and [b,L]. From x in [0,L), use P if x<b and Q otherwise. Each
+physical edge then translates without a strict clip and the return phase
+is x+a modulo L, represented in [0,L). The contact x=b is legal for
+both words; our convention uses Q, returning to zero. Set
+
+ x_k=(x0+k a) mod L.
+
+Every marker-free even word from A consists of k loops P,Q. If it has j
+copies of Q, its raw endpoint is x0+k a-jL. Its endpoint vertex is A.
+Equations (5),(8) bound its value by
+
+ E_k(x0,m0)=m0+2k lambda-h(x0-1/2)-D(x0+k a).             (10)
+
+The rotation word attains the g_*(x_k) term without overshoots. When
+x_k<x_*, the last rotation loop must be Q, because a last P would produce
+x_k>=a>x_*. There is a last loop: at k=0 the phase x0 is not in that
+strict region. Replace this last Q by P. Its incoming phase was x_k+b.
+The raw new endpoint is x_k+L. The p1 upper clip, if present, and the p2
+upper clip have only nonnegative overshoots, whose sum is x_k; the final
+phase is L>1/2. Equality in (8) follows and this word attains g_*(x_k+L).
+At x_k=x_* the unchanged rotation word suffices; both constructions tie.
+At k=0, (10) is the actual empty-word value m0-|x0-1/2|/2, not m0 unless
+x0=1/2.
+
+Every marker-free odd word has k complete loops and then p1 or q1.
+Their raw final displacements differ by L, so (5),(8), and k_B>k_C give
+the common upper bound
+
+ O_k(x0,m0)=m0+(2k+1)lambda+1/7-h(x0-1/2)
+                                      -D(x0+(k+1)a).     (11)
+
+Let y=x_k+a. In its translate class only y,y-L need be compared:
+y>=a>x_*, so y+L is worse; y-2L<0 and is worse than y-L. Appending p1
+to the rotation word attains the y branch. If p1 clips at 1, its positive
+overshoot and final deviation have the same sign; otherwise it is uncut.
+The y-L branch is better exactly when x_k>x_*+b. Then the last complete
+rotation loop must be P: a last Q would leave x_k<a<x_*+b. Also k>=1,
+since both allowed x0 lie below this threshold. Replace that last P by Q
+before appending p1. The Q raw endpoint is x_k-L<0 and its overshoot is
+negative; its actual endpoint is 0. The appended p1 reaches a<1/2.
+Thus all nonzero overshoots and the final deviation are negative,
+giving equality in (8). Equality at the threshold is attained by either
+construction. Since a C-terminal word has the smaller offset -1/11 and
+the same translate upper bound, no optimal odd word ends at C.
+
+The marker exclusion used above is uniform and legitimate. The even
+rotation candidate has g_*(x_k)>=-c_+/2>-6/7. The odd p1 candidate has
+g_*(x_k+a)>-1/2, so its correction 1/7+g_* is also greater than -6/7.
+Both beat (9) after the common initial offset. There is no marker in an
+optimizer for (10),(11). This proves them for every k>=0, not just in
+a limit or outside an exceptional list of short horizons.
+
+5. All three physical Alice starts and the original free-start value
+
+Let V_N(s) be the exact largest Bob minimum over N-edge words starting
+at s, with actual all-zero Bob scores, and unrestricted Alice end.
+For N=0, V_0(s)=0 for all s.
+
+For s=B and N>=1, the compulsory first edge p2 has no clip at z=1/2.
+It reaches A with (x0,m0)=(1/2,lambda-1/7).
+For s=C, the compulsory q2 clips 1/2 to a and reaches A with
+
+ (x0,m0)=(a,lambda+1/11-(1/2-a)/2).
+
+Define
+
+ c0=1/11-c_-(1/2-a)=1/11-(10-7t)/8>0.
+
+Substituting these genuine states in (10),(11), including their k=0
+cases, gives for k>=1
+
+ V_{2k}(A)=V_{2k}(B)=2k lambda-D(1/2+k a),
+ V_{2k}(C)=2k lambda+c0+1/7-D((k+1)a),                   (12)
+
+and for k>=0
+
+ V_{2k+1}(A)=(2k+1)lambda+1/7-D(1/2+(k+1)a),
+ V_{2k+1}(B)=(2k+1)lambda-1/7-D(1/2+k a),
+ V_{2k+1}(C)=(2k+1)lambda+c0-D((k+1)a).                 (13)
+
+Since c0+1/7>D_max, the C correction in (12) is strictly positive and
+the A,B correction is nonpositive. Thus C is the unique optimal START
+at every positive even horizon. In (13), the A correction is positive
+because 1/7>D_max, whereas B's is negative. Hence the original value,
+with Alice's start also free, is exactly
+
+ F_0=0,
+ F_{2k}=2k lambda+c0+1/7-D((k+1)a),                 k>=1,
+ F_{2k+1}=(2k+1)lambda+
+          max(1/7-D(1/2+(k+1)a), c0-D((k+1)a)),     k>=0. (14)
+
+This proves the requested free-start formula for ALL N. A free end has
+already been taken throughout; it is never replaced by a closure or a
+terminal mean. At positive even horizons every optimum ends in B; at
+odd horizons the A-start candidate ends in B and the C-start one in A.
+The latter claim concerns maximizing starts, not uniqueness of all words.
+The rate is lambda, since every correction in (12)-(14) is bounded.
+
+For clarity, N=1 is included: F_1=1/7+(7-5t)/8, attained by p1 from A.
+For N=2, F_2=1/7+1/11+3/4-t/2, attained by q2 p1 from C.
+N=0 allows all three starts and has zero cost.
+
+All algebraic maxima and clipping guards above include equality. In the
+actual two phase orbits x0=1/2,a, neither x_* nor x_*+b is hit: compare
+rational coefficients in x0+k a-jL with those thresholds. For the odd
+free-start comparison there is also no A/C tie at an integer horizon.
+Indeed the rational coefficient of D(1/2+n a) or D(n a) belongs to
+(1/4)Z (evaluate g_* on either translate), as does c_-(1/2-a).
+Equality of A and C in (13) would force 1/7-1/11=4/77 to belong to
+(1/4)Z, which is impossible. A and B tie in (12) but are both inferior
+to C. These observations supplement, rather than replace, the proofs
+with weak inequalities at all contacts.
+

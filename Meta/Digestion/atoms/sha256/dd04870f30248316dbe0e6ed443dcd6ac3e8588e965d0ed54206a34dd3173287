@@ -1,0 +1,23 @@
+## 41. Exact finite horizons from Alice's vertex A
+
+Use only the fixture in Theorem 40.1, actual initial Bob scores $(0,0)$, prescribed Alice initial vertex $A$, and free Alice terminal vertex. Write $B_N$ for its optimized offline minimum. Define, for real unwrapped $y$,
+
+$$
+\begin{gathered}
+c_-=1/2-h,\qquad c_+=1/2+h,\qquad
+g_*(y)=h(y-1/2)-|y-1/2|/2,\\
+D(y)=\min_{j\in\mathbb Z}\bigl\{|y-1/2+jL|/2-h(y-1/2+jL)\bigr\},\\
+x_k=(1/2+k\alpha)\bmod L\in[0,L),\qquad
+x_*=(3-\sqrt2)/4=1/2-c_-L.
+\end{gathered}
+$$
+
+The notation $D(y)$ is the periodic loss function; $D_e$ continues to mean an edge displacement. The slopes of $g_*$ are $c_+$ to the left of $1/2$ and $-c_-$ to its right. If $x\in[0,L)$ is congruent to $y$, monotonicity gives
+
+$$
+-D(y)=\max(g_*(x),g_*(x+L)),\qquad
+0\le D(y)\le D_{\max}=c_-c_+L=\sqrt2/16.
+$$
+
+These are algebraic upper envelopes; neither selected unwrapped terminal image is assumed physically reachable without a proof.
+

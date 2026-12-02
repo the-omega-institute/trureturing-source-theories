@@ -1,0 +1,22 @@
+**Corollary 41.2 (Defect distribution and signed Pell lower envelope).** Put $d_k=2k\lambda-B_{2k}$. Its limiting empirical distribution is uniform on $[0,\sqrt2/16]$, with liminf zero and limsup $\sqrt2/16$. The odd defects $(2k+1)\lambda+1/7-B_{2k+1}$ have the same limiting distribution. The even and odd accumulation intervals for $B_N-N\lambda$ are respectively $[-\sqrt2/16,0]$ and $[1/7-\sqrt2/16,1/7]$, which are disjoint. Moreover
+
+$$
+\liminf_{k\to\infty}k\,d_k=(2-\sqrt2)/16.
+$$
+
+*Proof.* With $\omega=\alpha/L=2-\sqrt2$ and $s_k=\{k\omega\}$, Theorem 41.1 is equivalently
+
+$$
+d_k=L\min(c_-s_k,c_+(1-s_k)).
+$$
+
+Irrational rotations are equidistributed: for every nonzero integer $m$, the average of $e^{2\pi i m k\omega}$ tends to zero by the finite geometric sum, and the Weyl criterion applies. The circular defect has two arcs with slopes $c_-,c_+$, height $D_{\max}$, and sublevel length $y/c_-+y/c_+=y/(c_-c_+)$ for $0\le y\le D_{\max}$. Division by $L$ gives the uniform distribution. The odd formula is the same circle function shifted by $\alpha$. Density and continuity give the full accumulation intervals, rather than asserting their endpoints occur at finite horizons.
+
+For either side of approximation to an integer, the lower asymptotic constant for $k$ times the distance of $k\omega$ to that integer is $1/(2\sqrt2)$. Indeed write the residual as $m-k\sqrt2$. Along any sequence with bounded scaled residual, $m/k\to\sqrt2$ and
+
+$$
+k|m-k\sqrt2|=\frac{|m^2-2k^2|}{m/k+\sqrt2}\ge\frac1{m/k+\sqrt2}.
+$$
+
+Positive Pell powers of $1+\sqrt2$ supply both signs of norm $m^2-2k^2=\pm1$ with $k\to\infty$, attaining the bound on each side. Since $L=\sqrt2/2$ and $c_-<c_+$, the smaller defect envelope is $c_-/4=(2-\sqrt2)/16$, attained on the positive-norm branch. Negative norm gives the opposite-side constant $c_+/4$. This is an asymptotic liminf and is not a pointwise lower bound. $\square$
+

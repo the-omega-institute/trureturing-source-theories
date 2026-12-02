@@ -1,0 +1,57 @@
+**Theorem 42.1 (All horizons and all three physical starts).** In the unmodified fixture of Theorem 40.1, let $V_N(s)$ maximize $B(w)$ over legal $N$-edge Alice words from $s$, with initial Bob vector $(0,0)$ and both Bob endpoints and Alice's terminal vertex free. Let $F_N=\max_{s\in\{A,B,C\}}V_N(s)$. Set
+
+$$
+c_0=1/11-c_-(1/2-\alpha)=1/11-(10-7\sqrt2)/8>0.
+$$
+
+For $k\ge1$ the even values are
+
+$$
+\begin{aligned}
+V_{2k}(A)=V_{2k}(B)&=2k\lambda-D(1/2+k\alpha),\\
+V_{2k}(C)&=2k\lambda+c_0+1/7-D((k+1)\alpha).
+\end{aligned}
+$$
+
+For $k\ge0$ the odd values are
+
+$$
+\begin{aligned}
+V_{2k+1}(A)&=(2k+1)\lambda+1/7-D(1/2+(k+1)\alpha),\\
+V_{2k+1}(B)&=(2k+1)\lambda-1/7-D(1/2+k\alpha),\\
+V_{2k+1}(C)&=(2k+1)\lambda+c_0-D((k+1)\alpha).
+\end{aligned}
+$$
+
+All three zero-length values and $F_0$ equal zero. The original free-Alice-start values at positive horizons are exactly
+
+$$
+\begin{aligned}
+F_{2k}&=2k\lambda+c_0+1/7-D((k+1)\alpha),&&k\ge1,\\
+F_{2k+1}&=(2k+1)\lambda+\max\bigl(1/7-D(1/2+(k+1)\alpha),
+                         c_0-D((k+1)\alpha)\bigr),&&k\ge0.
+\end{aligned}
+$$
+
+Every positive even-horizon optimum starts at $C$ and ends at $B$. At odd horizons only the displayed $A$ and $C$ candidates compete: their optimal terminal vertices are respectively $B$ and $A$. Their values never tie at an integer horizon. The assertions about starting vertices do not assert uniqueness of the entire maximizing word. Every prescribed-start and free-start limiting rate is $\lambda$.
+
+*Proof.* First extend the proof of Theorem 41.1 only to the two required initial phases $x_0\in\{1/2,\alpha\}$ at vertex $A$, with arbitrary initial mean $m_0$. The exact telescoping formula acquires the common initial offset $m_0-h(x_0-1/2)$. The same raw-phase triangle inequality, marker exclusion, and terminal loop repairs give
+
+$$
+\begin{aligned}
+E_k(x_0,m_0)&=m_0+2k\lambda-h(x_0-1/2)-D(x_0+k\alpha),\\
+O_k(x_0,m_0)&=m_0+(2k+1)\lambda+1/7-h(x_0-1/2)
+                                      -D(x_0+(k+1)\alpha).
+\end{aligned}
+$$
+
+Both phases satisfy $x_*<\alpha\le x_0\le1/2<x_*+\beta$. Thus at $k=0$ no nonexistent last loop is requested. The even expression at $k=0$ is the true empty-word minimum $m_0-|x_0-1/2|/2$, rather than $m_0$ when $x_0=\alpha$. The odd expressions end at $B$ as before. Marker-containing words have bound $m_0+N\lambda-h(x_0-1/2)-6/7$, while the even rotation and odd appended-$p_1$ candidates beat this after the same common initial offset. Hence these formulas are valid for every $k\ge0$ for exactly these two phases; no general initial-phase extrapolation is being made.
+
+From physical start $B$ and $N\ge1$, the compulsory edge $p_2$ leaves $A$ with phase $1/2$ and mean $\lambda-1/7$. From physical start $C$, the compulsory edge $q_2$ clips $1/2$ to $\alpha$ and leaves mean $\lambda+1/11-(1/2-\alpha)/2$. Substituting these actual states into $E_k,O_k$, with the remaining horizon and its correct parity, gives all six displayed formulas. This includes their $k=0$ remainder cases. In particular the clipped start at $C$ is not replaced by a virtual initial phase without its actual mean cost.
+
+Since $c_0+1/7>D_{\max}$, the even correction from $C$ is positive while those from $A,B$ are nonpositive. This proves the unique maximizing start at positive even horizons and its terminal $B$. At odd horizons the $A$ correction is positive because $1/7>D_{\max}$, whereas the $B$ correction is negative. This gives the stated free-start maximum, with the $C$ odd strategy ending at $A$. All corrections are bounded, proving the limiting rates.
+
+Short cases are literal: $F_1=1/7+(7-5\sqrt2)/8$, attained by $p_1$ from $A$, and $F_2=1/7+1/11+3/4-\sqrt2/2$, attained by $q_2p_1$ from $C$. At $N=0$ all starts are allowed and cost zero.
+
+The envelope comparisons and repair arguments include weak equality at every contact. The two actual orbits from $x_0=1/2,\alpha$ do not hit $x_*$ or $x_*+\beta$: compare the rational coefficients in $x_0+k\alpha-jL$ with those thresholds. For the free-start odd comparison, the rational coefficients of $D(1/2+n\alpha)$, $D(n\alpha)$, and $c_-(1/2-\alpha)$ lie in $(1/4)\mathbb Z$, by evaluating either algebraic branch of $g_*$. Equality of the $A,C$ odd values would therefore force $1/7-1/11=4/77\in(1/4)\mathbb Z$, impossible. This supplements the contact-inclusive proofs without removing their equality cases. $\square$
+

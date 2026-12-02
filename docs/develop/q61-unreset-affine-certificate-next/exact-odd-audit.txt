@@ -1,0 +1,25 @@
+**The mathematical review passes.** I found no substantive error in [exact-odd-horizons.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/exact-odd-horizons.txt), using the physical matrices in `proof.txt` and the even-horizon formula.
+
+- **Raw terminal corrections:** The even candidates are \(g(x_k)\), \(g(x_k+L)\). The odd candidates are \(g(x_k+\alpha)\), \(g(x_k-\beta)\), with the additional endpoint offset \(1/7\). These are unwrapped phases; the proof correctly accounts for actual clipping through the triangle inequality.
+
+- **Global marker penalty:** For \(t\) markers, total drift \(\Delta\), final phase \(z\), and signed overshoots \(r_e\),
+  \[
+  B(w)=N\lambda+k_{\rm end}-t+h\Delta
+       -\frac{\sum_e|r_e|+|z-\tfrac12|}{2}.
+  \]
+  Since \(\Delta=z-\tfrac12+\sum_e r_e\) and \(|h|<1/2\), this gives \(B(w)\le N\lambda-6/7\) whenever \(t\ge1\). The supplied marker-free candidates strictly beat this bound.
+
+- **Terminal loop switches:** For even horizons, \(x_k<x_*\) forces the canonical last loop to be Q. Replacing it by P gives raw phase \(x_k+L\), physical endpoint \(L\), and nonnegative overshoots totaling \(x_k\). For odd horizons, \(x_k>x_*+\beta\) forces the canonical last loop to be P. Replacing it by Q gives raw phase \(x_k-L<0\), clips to zero, and then final `p1` reaches \(\alpha<1/2\). Both constructions attain their triangle bounds. The odd threshold and the strict exclusion of terminal C are correct.
+
+- **Distributions and cluster intervals:** The odd correction is exactly the even correction translated by \(\alpha\) on the phase circle. Equidistribution therefore gives the same uniform defect distribution on \([0,\sqrt2/16]\). The respective cluster sets of \(B_N-N\lambda\) are exactly
+  \[
+  [-\sqrt2/16,0],\qquad
+  [1/7-\sqrt2/16,1/7],
+  \]
+  and are disjoint.
+
+Independent exact arithmetic matched both formulas against **all 43,689 legal Alice words through horizon 14**, including markers. Constructed optima passed for \(k=0,\ldots,1024\); another 1,031 exact phase checks covered crossings, contacts, and both switches.
+
+Before Theory intake, preserve these qualifications: fixed Alice start A, initial Bob scores \((0,0)\), both Bob endpoints free, and this specific physical graph pair. The optimal words may depend on the horizon; cluster endpoints are accumulation values, not necessarily attained finite values. This is a prose result, without Lean verification or a general resolution of Q6.1; literature novelty was not assessed.
+
+No files were changed or created.

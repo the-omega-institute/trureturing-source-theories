@@ -1,0 +1,6 @@
+# Meyerovitch–Young assignment threshold and coupled rotation, continued I
+
+> This linked continuation uses `generic-v1` and preserves the numbering of [the preceding volume](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md), which has 4,993 lines at Theory revision `5861013697a04fc19d0a3caa45e5bcdac5de9037`. That volume and its atoms remain unchanged. Once published, this volume admits only additions after its trailing append anchor; corrections identify the earlier claim and supply a linked correction without rewriting it.
+
+This is a mathematical reference manuscript, with ordinary proofs and finite exact arithmetic evidence. No claim here is asserted to have been checked by Lean or frozen. Formalization remains outstanding. Meyerovitch and Young supply the original problem and offline game. The supplied research proofs supply the results below; their independent audits and the present editorial intake have distinct roles, specified in §43.
+

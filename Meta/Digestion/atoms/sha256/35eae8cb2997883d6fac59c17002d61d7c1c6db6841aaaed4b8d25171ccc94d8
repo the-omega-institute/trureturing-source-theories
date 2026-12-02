@@ -1,0 +1,51 @@
+**Theorem 40.1 (Executed irrational attainment in a primitive physical pair).** Put
+
+$$
+\alpha=\sqrt2-1,\quad \beta=1-\sqrt2/2,\quad L=\sqrt2/2,\quad
+\lambda=(\sqrt2-1)/8,\quad h=\sqrt2/4,\quad
+k_A=0,\ k_B=1/7,\ k_C=-1/11.
+$$
+
+Let Alice have the three vertices $A,B,C$ and exactly the five edges below, with the literal complete two-state Bob matrices of §38:
+
+$$
+\begin{array}{c|c|c|c|c}
+e&\text{Alice edge}&D_e&g_e&[l_e,u_e]\\\hline
+p_1&A\to B&\alpha&\lambda+h\alpha+1/7&[0,1]\\
+p_2&B\to A&0&\lambda-1/7&[\alpha,L]\\
+q_1&A\to C&-\beta&\lambda-h\beta-1/11&[0,1]\\
+q_2&C\to A&0&\lambda+1/11&[0,\alpha]\\
+r&A\to A&0&\lambda-1&[0,0]
+\end{array}
+$$
+
+Both graphs are primitive and all physical payoffs lie in $K$. The edge $r$ is an unconditional global min-plus rank-one marker. The admitted pressure for avoiding $r$, and also for avoiding $r$ and every strict clip, is $U=\lambda$. The original offline free-endpoint game value is $V=\lambda$, also with any prescribed Alice initial vertex. From $A$ and genuine zero Bob scores an explicitly executed infinite word attains this rate without any marker or strict clip.
+
+*Proof.* Every pair of Alice vertices is joined at length two: move to $A$ if necessary, pad using $r$, then move to the target. Bob's complete graph is positive at length one. The nonzero displacements have ratio $-\alpha/\beta=-\sqrt2$, so are $\mathbb Q$-independent. Writing $c=\lambda-1$, the marker matrix is literally
+
+$$
+M_r=\begin{pmatrix}c&c+1/2\\c-1/2&c\end{pmatrix}
+=\begin{pmatrix}0\\-1/2\end{pmatrix}+(c,c+1/2).
+$$
+
+It sends every finite incoming vector to phase zero. This is physical global rank one, rather than a property only on coefficient coordinates or on one incoming state.
+
+Take $P=p_1p_2$ and $Q=q_1q_2$. They have lengths two, gains $G_P=1/4,G_Q=0$, and exact closed translation guards
+
+$$
+I_P=[0,\beta],\qquad I_Q=[\beta,L].
+$$
+
+For $P$ the intermediate phase is $z+\alpha\in[\alpha,L]$, exactly the second-edge guard. For $Q$ it is $z-\beta\in[0,\alpha]$, exactly its second-edge guard. Both words are legal at $\beta$. Formula 39.1 gives the displayed $\lambda,h$. For every non-$r$ edge $c_e=k_{\rm destination}-k_{\rm source}$; for $r$, $c_r=-1$. Every full-graph cycle has $c$-sum minus its number of markers. Thus the same potential $H_v(z)=hz+k_v$ certifies all five edges, including every clipping branch and $r$, giving $V\le\lambda$.
+
+From the actual phase $x_0=1/2\in[0,L)$, execute $P$ at visits to $A$ with phase below $\beta$ and $Q$ otherwise. At the $k$th return,
+
+$$
+x_k=(1/2+k\alpha)\bmod L,\qquad
+B(w_k)=2k\lambda+h(x_k-1/2)-|x_k-1/2|/2,
+$$
+
+where $w_k$ is the actual $2k$-edge prefix. All intermediate edges translate and all joins match vertex and phase. The bounded terminal correction proves attainment, including odd physical horizons. This proves both asserted unreset pressures and the original value. Lemma 38.1 transfers the unrestricted rate to other Alice starts; the direct start at $A$ requires no virtual prelude. Alternatively the actual marker reaches phase zero in one edge.
+
+The widths $u_e-l_e$ are $1,\beta,1,\alpha,0$. They are literal invariants: the difference of the two permutation sums of each matrix is $u_e-l_e$. Row and column offsets preserve that difference, and reindexing preserves its absolute value. Thus the variable clips cannot be turned into a single common-toll presentation by those operations. The two compound profiles on $[0,L]$ recover the previously known full-guard pair mechanism; the addition here is the finite all-adjacency construction and this primitive variable-clip realization with an unconditional marker. $\square$
+
