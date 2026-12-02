@@ -1,0 +1,10 @@
+### 5.3. Scope, attribution and replay
+
+This repository-derived construction realizes the four-dimensional branch of Proposition 4.4 and updates the unrestricted bounds of §4.5 on the entire closed interval to $[10,11]$. Exact ten-outcome existence remains unresolved. Theorem 4.1 still gives the conditional lower bound of thirteen for any realization containing one of the six specified maximal rank-two terms when $0<\varepsilon\le10^{-8}$, with arbitrary total effect rank. Proposition 4.2 gives the conditional endpoint statements. The construction has total effect rank 23, while Proposition 4.3 concerns total effect rank 14.
+
+The archived full proof, replay and independent audit preserve the audited bytes. The two proof clarifications in this appendix give the polynomial cancellation for $e^\dagger x=0$ and the real dimension argument for the sign spans. The displayed lift uses corrected notation from the audit. The original rational center and all chart choices are retained in the exact replay. Its local `replay.py` is byte-identical to the one published in Theory #204, including its dependency on the original rank-fourteen witness replay. Run from the repository root with Python 3 and SymPy. [Pinned predecessor Appendix C](https://github.com/the-omega-institute/trureturing-source-theories/blob/3ff75f80c2565428b6323aa4a4639dc5d971e869/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md#L1577-L1614) · [Complete proof](../ppt-eleven-preparation-20261202/proof.txt) · [Independent audit](../ppt-eleven-preparation-20261202/audit.txt) · [Exact eleven-outcome replay](../ppt-eleven-preparation-20261202/counterexample.py) · [Local replay dependency](../ppt-eleven-preparation-20261202/replay.py) · [Original-witness replay dependency](../theory-ppt-rank14-length-20261201/replay.py)
+
+~~~sh
+python3 -B docs/develop/ppt-eleven-preparation-20261202/counterexample.py
+~~~
+

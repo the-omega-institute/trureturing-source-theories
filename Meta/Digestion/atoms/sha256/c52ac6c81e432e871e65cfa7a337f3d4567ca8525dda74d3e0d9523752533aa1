@@ -1,0 +1,4 @@
+## 5. Appendix D. Exact eleven-outcome realization
+
+Continue Appendix C for the original physical $3\times5$ operator $H_\varepsilon=I_3\otimes I_5+A\otimes C_\varepsilon+B\otimes T$, where $C_\varepsilon=T^2/100-qee^\dagger+\varepsilon zz^\dagger$. Use the same $h,w,z,\Delta,q,r$ and normalized Choi state $J_\varepsilon$ as in Theorem 1.1 and Appendix C. Both PPT sides retain rank fourteen, including at zero. Let $m(\varepsilon)$ count the least number of distinct pure preparation lines with nonzero PSD effects, allowing arbitrary effect ranks.
+

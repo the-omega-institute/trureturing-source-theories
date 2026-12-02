@@ -1,0 +1,878 @@
+Complex PPT Choi preparation length on the original 3 × 5 family
+
+The original physical witness has an exact eleven-outcome
+measure-and-prepare realization for every 0 ≤ ε ≤ 10^(-8).
+Its eleven pure preparation lines are distinct. Ten effects
+have rank two and the effect at h has rank three. Thus for
+arbitrary PSD effects the unrestricted minimum satisfies
+10 ≤ m(ε) ≤ 11 on the closed interval. Existence at ten
+outcomes remains open. The construction and its exact
+certificate are in §8. Each effect and preparation lifts to
+the original normalized CPTP separable channel via §7.
+
+Sections 2–6 establish additional exclusions. A realization
+containing the maximal rank-two effect at z or at any of the
+five coordinate lines needs at least thirteen outcomes for
+positive ε. At rank sum fourteen and at most twelve outcomes
+no effect can lie in the original three-dimensional input
+span. The rank-fourteen conditions and the restrictions on
+projector relations at eleven outcomes are detailed in §6.
+
+1. Physical operator, notation and source bounds
+
+Use t=−2,−1,0,1,2, the output coordinate vectors f_t, and T=diag(t).
+Let e=(1,1,1,1,1)^T and in the physical input basis set
+
+  A=diag(0,1,4),
+  B=[[0,1/10,1/5],[1/10,0,i/50],[1/5,−i/50,0]],
+  Δ(t)=1/4−(t^4+t²)/10000,
+  F(t)=[[1,(it−t²)/100],[(-it−t²)/100,1/4]],
+  G(t)=F(t)^(-1),
+  M=Σ_t G(t)=[[388563,31180],[31180,1554252]]/77438,
+  q=1/λ_max(M),  r=M_12/(1/q−M_11),
+  h=diag(Δ)(1,−4,6,−4,1)^T,  w=Th/2,
+  z=c_h(h−i w),  c_h=(−1+i)/2,
+  C=T²/100−q ee*+ε zz*,
+  H=I_3⊗I_5+A⊗C+B⊗T.
+
+An outcome is a summand X⊗bb* with X positive semidefinite and b≠0.
+Combine proportional preparations whenever appropriate. Use L=diag(1,2),
+E=(0 row; L), s=(r,1)^T and u=(1,−r)^T. Let J_b a=a⊗b, Z_b=J_b E.
+The matrix F_full(t)=I_3+t² A/100+tB has first Schur complement
+L F(t)L. Let P be the block diagonal operator with blocks F_full(t)
+in output-slice order. Set
+
+  R_t=E*F_full(t)^(-1)=G(t)[−(t/10)(1,1)^T, L^(-1)],
+  R(b)=Σ_t b_t R_t,     G_full=(F_full(t)^(-1)E s)_t.
+
+Here G_full has these five vectors as columns, and * denotes adjoint.
+In particular g(t)=G_full f_t has the slices displayed in Theory.
+The physical operator and the conjugate of its input transpose are
+
+  H_+=P−q Z_e Z_e*+ε Z_z Z_z*,
+  H_-=P−q Z_e Z_e*+ε Z_conj(z) Z_conj(z)*.
+
+Both are PSD of rank fourteen on a fixed support, with common kernel
+spanned by the vector with slices g(t). In fact whitening P reduces
+the unperturbed subtraction to a rank-two change whose top eigenvalue
+is the simple eigenvalue q λ_max(M)=1. The moments of z/Δ and
+conj(z)/Δ of degree 0 through 2 vanish, so the updates are supported.
+In a decomposition the terms on these two sides are X⊗bb* and
+X⊗conj(b)b^T. Every positive term therefore satisfies
+
+  X G_full b = X G_full conj(b) = 0.                    (1)
+
+For later use, G_full has complex rank three. On writing
+p_j(b)=Σ t^j b_t/Δ(t), the third moment contributes a nonzero
+first coordinate only. The lower two entries from p_0 and p_2
+form an invertible two-by-two coefficient matrix since 0<r<1.
+
+The local Theory manuscript
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/COMPLEX_PPT_RANK14_PRODUCT_LENGTH_AND_OUTCOME_BOUNDS.md
+matches ../ppt-arbitrary-outcome-length-endpoint-20261201/append-ready.txt
+at SHA-256 b329114868f92e67443ce3de62bf1306bc1aa0da871f908d03c6361f30cc4948.
+We use Theorem 1.1 and Appendices A–B, including the ten-outcome
+structure, upper bounds, and inertia at h. The original witness and
+arbitrary-effect classification are given in the sibling dossiers
+theory-ppt-rank14-length-20261201 and theory-ppt-rank14-arbitrary-effects-20261201.
+The independent checks used here are the endpoint audit-result.txt
+and the thirteen-preparation audit.txt in the sibling directories
+ppt-arbitrary-outcome-length-endpoint-20261201 and
+ppt-thirteen-outcome-audit-20261201.
+
+2. Supported inverses and paired maximality
+
+If P_1 is PSD of rank n, J is an injection with k-dimensional
+domain and image in its support, and D=J*P_1^+J, a supported term
+J X J* with X>0 is maximal precisely when X=D^(-1). The
+residual obtained with this effect has rank n−k and a supported
+column a belongs to its range exactly when J*P_1^+a=0.
+In general the residual rank is n−k+rank(X^(-1)−D).
+These statements follow by whitening the support and restricting
+I−P_1^(+1/2)J X J*P_1^(+1/2) to the range of P_1^(+1/2)J.
+Consequently a positive decomposition of H with rank sum
+fourteen must use on each term's effect range the maximal
+effect on both sides. Removing that term on either side leaves
+a sum whose rank is at most fourteen minus its effect rank.
+
+For H_0=P−q Z_e Z_e*, the following expression solves the
+inverse equation for any supported v:
+
+  P^(-1)v + α P^(-1) Z_e (u u*/(u*u)) Z_e* P^(-1)v,
+  α=1/(λ_max(M)−λ_min(M)).                            (2)
+
+Indeed s* Z_e*P^(-1)v=0, since P^(-1)Z_e s spans the kernel.
+On the orthogonal line Cu in C² the coefficient follows from
+q/(1−q λ_min(M))=α. Differences between supported solutions
+and pseudoinverse solutions disappear in contractions with
+supported columns. Each H_0 inverse solution on Z_z and on
+Z_conj(z) may in particular be taken as P^(-1)Z_z and
+P^(-1)Z_conj(z), since Σ z_t G(t)=Σ conj(z_t)G(t)=0.
+
+Set Λ=Σ |z_t|²G(t) and U=(I_2+εΛ)^(-1). Parity gives the
+same real matrix Λ on both sides. Its entries in order
+(00,01,11) are (1249/500,349/5000,1249/125). Woodbury on the
+support gives the inverse corrections
+
+  −ε H_0^+ Z_z U Z_z* H_0^+,
+  −ε H_0^+ Z_conj(z) U Z_conj(z)* H_0^+,               (3)
+
+respectively. In particular the common compression at z onto
+the last physical input plane, with domain scaled by E, is
+Λ(I+εΛ)^(-1), and the maximal physical term is
+
+  Z_z (Λ^(-1)+ε I_2) Z_z*.                             (4)
+
+The second side uses Z_conj(z) for the embedding. Removing (4)
+leaves the pair of rank-twelve PSD operators
+H_0−Z_z Λ^(-1)Z_z* and H_0−Z_conj(z) Λ^(-1)Z_conj(z)*.
+
+3. The residual at z has only rank-one product effects
+
+Write d=diag(conj(z)) b. Suppose a product term in a positive
+decomposition of the rank-twelve residual at z has range
+containing a two-dimensional input plane U_b. Using (2) on
+the removed embeddings and the paired support test in §2 gives
+
+  R(d) U_b=0,    R(conj(d)) U_b=0.                    (5)
+
+The second equation is obtained with preparation conj(b) and
+the removed embedding Z_conj(z). Thus (5) requires R(x) to
+annihilate U_b for each real x=Re d, Im d. This use of weighted
+real and imaginary parts allows the phase of b to be arbitrary.
+
+For real x, the right two columns of R(x) are Q_0 L^(-1)
+and the first column is −Q_1 (1,1)^T/10, where
+
+  Q_0=[[p_0/4,(p_2−i p_1)/100],[(p_2+i p_1)/100,p_0]],
+  Q_1=[[p_1/4,(p_3−i p_2)/100],[(p_3+i p_2)/100,p_1]].
+
+If p_0=0 and R(x) has rank at most one, then p_1=p_2=0.
+In that case R(x) vanishes if and only if p_3=0, and otherwise
+its normal line is the first physical input line. If p_0≠0,
+divide by p_0 and use the three equations det Q_0=0 and
+det[Q_0(:,0),Q_1(1,1)^T]=0 (complex). Their rational
+lexicographic basis, with variables (p_3,p_1,p_2), is
+
+  p_3−p_1 p_2,  p_1²−p_2,  p_2²+p_2−2500.             (6)
+
+It follows that p_j=p_0 k^j for j=0,1,2,3, where
+k=±sqrt((sqrt(10001)−1)/2). Let
+
+  X_k=I_3+(k²/100) A+kB=F_full(k),
+  x_k=(h_t/(k−t))_t,    D_k=span_C{h,x_k}.
+
+For either k the matrix X_k is PSD of rank two. Its Schur
+complement at the first input entry has diagonal entries 1,1
+and upper off-diagonal value (−k²+ik)/50 of modulus one.
+When p_j=p_0 k^j, R(x) is a nonzero multiple of
+adj(F(k))[−(k/10)(1,1)^T,L^(-1)], which annihilates X_k.
+Its normal line is ker X_k. The space of x with these moment
+ratios is precisely D_k over C. To see this, h/Δ annihilates
+degrees 0 through 3, and for x_k the moment p_(j+1)=k p_j for
+j≤2 follows from (k−t)(x_k)_t=h_t. The moment map of degrees
+0 through 3 has rank four with kernel Ch, and x_k is outside Ch.
+
+The real preimage of ker X_k under G_full is the real span of
+h,x_k. Indeed for real x the linear input functional
+u_0(v)=r v_1+2 v_2 obeys
+u_0(G_full x)=(1+r²/4)p_0+(r/50)p_2 ∈ R.
+On the line ker X_k it is nonzero, as seen by evaluating a
+real x with moments (1,k,k²,k³). Such an x gives
+G_full x=R(x)*s, a nonzero vector in ker X_k.
+Thus the intersection of ker X_k with the real image of G_full
+is one real dimension. Similarly for the first physical input
+line the paired preimage is span_C{h,w}, by the two lower
+components of G_full and moments of degrees 0 through 2.
+
+If at least one real part in (5) has nonzero R, the plane U_b
+equals either the last physical input plane or ran X_k for one
+of the two k. Every real part in (5) then has that same normal
+or has R=0. From (1) and (5), both b and d belong to the same
+two-dimensional output space, respectively span_C{h,w} or D_k.
+For the first space divide the identities by h_t. For D_k
+divide by h_t and multiply by k−t. The two cases both give
+an equality of the form
+
+  conj(z_t)(a+b' t)=c+d' t   for all five t.
+
+The four columns e,Te,conj(z),T conj(z) are independent. On
+rows −2,−1,0,1 their determinant is
+(−1165689−4285691 i)/625000. This forces b=0.
+
+If both real parts have R=0, then d is proportional to h
+and b to h/conj(z) entry by entry. The determinant of the last
+two rows of [G_full b,G_full conj(b)] at that representative is
+
+  −4877283725 r²/5996643844
+  −152251250 r/1499160961 −4877283725/1499160961.
+
+It is negative for r>0. Equation (1) again contradicts a
+two-dimensional input plane. This exhausts rank two or higher.
+The rank-twelve residual therefore needs at least twelve outcomes.
+Appendix B.5 realizes twelve residual terms, giving thirteen
+outcomes including (4). This argument at z holds also at ε=0.
+
+4. The residual at each maximal coordinate has only rank-one effects
+
+Fix c∈{−2,−1,0,1,2}. The available input plane at f_c is
+P_c=g(c)^perp by (1). In the following Z and J still denote the
+embeddings from §1, and P_c denotes the plane. The compression of
+(3) to J_(f_c)P_c is the same on both sides since the two update
+couplings are scalar multiples of F_full(c)^(-1)E, with scalar
+factors z_c and conj(z_c) and equal absolute values. Thus the
+maximal effect on P_c exists jointly and leaves rank twelve
+on both sides.
+
+The vector a_c=(1,c/10,c/5)^T belongs to P_c and
+H_±(e_0⊗f_c)=a_c⊗f_c, with e_0 the first physical input
+coordinate vector. The inverse orthogonality of the residual
+to this column requires b_c a_0=0 for each supported product
+input a with preparation b. Also choose a second independent
+test input v_c∈P_c with v_c*F_full(c)^(-1)E=β_c u*, β_c≠0.
+Such v_c exists since the map a↦E*F_full(c)^(-1)a on P_c
+has range Cu and its kernel is Ca_c. Equations (2)–(3)
+give, on testing the first PPT side with v_c,
+
+  b_c v_c*F_full(c)^(-1)a
+    + β_c α u* R(b)a − β_c ε z_c u* U R(conj(z) b)a = 0.    (7)
+
+Products in arguments of R are entrywise. On the other side
+replace b,z by conj(b),conj(z). Both equations hold for the
+same a in the physical input range. In particular the positive
+update correction in (7) is valid for any complex preparation.
+
+If b_c≠0 and a whole plane is supported, that plane must be
+the last two physical input coordinates. Then (1) puts b in
+span_C{h,w}, and the moments give R(b)E=R(conj(b))E=0.
+Write S(z,b)=Σ conj(z_t)b_t G(t). Equation (7) reduces to
+
+  b_c u*−ε z_c u* U S(z,b)=0.
+
+The conjugate of the other-side equation has S(z,b)^T in
+place of S(z,b). Their difference requires u*U to annihilate
+S(z,b)−S(z,b)^T. A nonzero two-by-two skew-symmetric matrix
+is invertible, and u*U≠0. Thus this difference must vanish.
+For b=a h+d w, the skew coefficient is a nonzero constant
+times d conj(c_w)−a conj(c_h), where c_w=−i c_h. Indeed
+Σ h_t w_t G(t) is a nonzero skew matrix, and the h,h and
+w,w sums are real symmetric, by parity. Equivalently the
+degree-one moment of conj(z)b vanishes. It follows that b∝z,
+since |c_h|=|c_w|. At b=z the equation reduces to
+z_c u*U=0, impossible since all z_c are nonzero.
+
+It remains to test planes at b with b_c=0. A plane requires
+G_full Re b and G_full Im b to lie in a common complex line.
+The real image of G_full is characterized by u_0(v),ell(v)
+real, where, with α_0=1+r²/4, set
+
+  n(v)=v_1−r u_0(v)/(4α_0),
+  β=(1−r²/4)/(100α_0),  κ=(1−r)/(1000β),
+  ell(v)=v_0−i κ n(v).
+
+Substitution in the kernel slices gives
+
+  u_0(G_full x)=α_0 p_0+(r/50)p_2,
+  n(G_full x)=β p_2−i p_1/100,
+  ell(G_full x)=−((1+r/4)/10+κ/100)p_1−(1+r)p_3/1000
+
+for real x, and the real kernel is Rh. In any normal line
+except u_0=ell=0 the real preimage therefore has the form
+span_R{h,x} for one real x. Requiring b_c=0 with h_c≠0
+makes b a complex multiple of a real vector. The case of
+vanishing normal images gives b∝h and cannot have b_c=0.
+
+For real b with b_c=0, use (1) and take the mean and difference
+of (7) and its other-side counterpart. The three rows that must
+annihilate the putative plane are
+
+  s* R(b),
+  u* R(b)−(ε/α) u* U R((Re(z_c conj(z_t)) b_t)_t),
+  u* U R(((t−c)h_t b_t)_t).                            (8)
+
+The difference has been divided by the nonzero factor
+ε h_c/4, using Im(z_c conj(z_t))=h_c h_t(t−c)/4.
+All two-by-two minors of the row matrix (8) would vanish.
+They are homogeneous quadratics of the four real coordinates
+b_t with t≠c. Their real and imaginary coefficient rows span
+the ten quadratic monomials, uniformly over the entire interval,
+by the certificate below. Thus b_t²=0 for every coordinate
+with t≠c, a contradiction.
+
+For the exceptional normal u_0=ell=0, its generator is
+v=(iκ,1,−r/2)^T. The common plane contains the real input
+a=(0,r/2,1)^T. Both Re b and Im b have the moments p_0,p_3
+expressed in terms of p_2,p_1, respectively, by u_0=ell=0.
+With b_c=0 the four-by-four moment matrix on the other
+coordinates is invertible. Thus b is a complex linear function
+of p_1,p_2. Use (7) and the conjugate of the other-side equation
+on a. They are two complex linear equations in those two
+parameters. The certificate shows that their determinant excludes
+zero over the whole interval. This also forces b=0. Rank
+three is excluded as well, since any such range contains a
+plane. Consequently every maximal coordinate residual needs
+at least twelve preparations. The thirteen-outcome construction
+at c=0 is Appendix A of Theory.
+
+5. Effects in the original input span cannot occur at rank sum fourteen
+
+Write L_in=span_R{I_3,A,B}. Away from Ch the only admissible
+PSD rays in L_in are A and X_k for the two signs of k. This is
+the input-span classification in Theory §1.5 and Appendix B.1.
+For A the paired preimage is span_C{h,w}. For X_k it is D_k
+as shown in §3. All nonzero PSD effects in L_in have rank at least
+two. Indeed the off-diagonal triangle of xI+yA+vB is i v³/2500,
+which is not real for v≠0, and a nonzero diagonal combination
+has at most one zero diagonal entry.
+
+At h, the full-input inverse compression difference of H_+
+and H_- is −ε P_ε with P_ε of inertia (2,1), as proved and
+replayed in Appendix B.2 from the explicit inverse pairings.
+In particular no two-dimensional subspace can have zero
+compression of this difference. Such a subspace would meet the
+positive eigenspace of P_ε in a nonzero vector. Thus a term
+of rank at least two at h cannot be maximal on both sides.
+The rank formula in §2 then forces total effect rank at least
+fifteen, with the existing bound of sixteen for rank three.
+
+If a rank-two term is on the last physical input plane and the
+sum of effect ranks is fourteen, Appendix B.3 forces (4) at z.
+Section 3 above then forces thirteen outcomes. This excludes A
+and every other effect on that plane from a rank-fourteen
+decomposition with at most twelve outcomes.
+
+It remains to exclude X_k at a preparation outside Ch, which
+must have representative b=x_k+d h for complex d. Let J map
+the two coordinate inputs to columns
+
+  a_0=(1,k/10,k/5)^T,  a_1=(0,1,(−k²−ik)/50)^T.
+
+They lie in ran X_k and X_k=JJ*. The unperturbed inverse
+compressions for J_b J and J_conj(b) J are equal. In fact
+R(x_k)J=R(h)J=0, so (2) has zero correction when applied
+to their columns. The remaining compression is
+Σ |b_t|² J*F_full(t)^(-1)J. Thus simultaneous maximality
+requires equality of the two compressions of (3) after division
+by ε. Put
+
+  A_+=R(conj(z)h)J,  B_+=R(conj(z)x_k)J,
+  A_-=R(z h)J,      B_-=R(z x_k)J.
+
+The required equation is
+
+  (d A_+ + B_+)* U (d A_+ + B_+)
+    = (conj(d) A_- + B_-)* U (conj(d) A_- + B_-).        (9)
+
+It is a real linear system in (|d|²,Re d,Im d,1).
+Select the real (00), real (01), and imaginary (01)
+entries of the Hermitian matrix difference. The three-by-three
+minor on columns (|d|²,Im d,1) is invertible for both signs
+on the full interval, by the certificate below. Hence at most
+one d solves (9). For fixed Re d the other coordinates are
+proportional to it, and the coordinate 1 fixes that real scalar
+uniquely whenever a solution exists. The value d=−1/(k+2i)
+does solve (9), since its line is z/(k−t) entrywise and on this
+representative conj(z)b=z conj(b)=|z|²/(k−t).
+
+On b=z/(k−t), the inverse compression on the two columns
+of J cannot be a scalar multiple of I_2. Its first diagonal
+entry exceeds its second by more than 7/100, by the certificate
+below. The compression being scalar is necessary for a
+maximal effect on the ray X_k=JJ*: whitening such a term
+would give an orthogonal rank-two projection. Thus no effect
+on that ray outside Ch can occur at total rank fourteen.
+This excludes every effect in the input span under the stated
+shortness and rank sum hypotheses.
+
+6. Consequences for ten and eleven outcomes
+
+For distinct preparation lines, consider the union S of the
+supports of real linear relations among the projectors bb*.
+There is a relation with support S by finite hyperplane
+avoidance. Any effect outside S belongs to L_in, by applying
+any real functional annihilating L_in to H. For sum of effect
+ranks fourteen and at most twelve outcomes §§3–5 therefore
+force a relation with full support, and prohibit any rank
+three effect at h or rank-two effect at a coordinate or at z.
+All statements here concern the normalized channel via §7.
+
+Consider eleven outcomes with full relation support. Whiten
+the common positive sum of the two signs and absorb the
+positive relation weights into the preparation columns. On each
+sign the columns span the whole output, so one side is an
+orthonormal basis and the other is a Parseval frame V of six
+columns in dimension five. Fix a unit vector u_d spanning the
+one-dimensional defect space. Other relations are equivalently
+real diagonal D on the six-column side with V D V* diagonal
+in the basis of the five-column side. For two such D, D' the
+compressions commute. Completing V to a unitary, the top-left
+commutation equation of their diagonal lifts gives
+
+  ν ν'* = ν' ν*,   ν=V D u_d,  ν'=V D' u_d.
+
+Thus the real space of possible ν has dimension at most one.
+If ν=0, then (V D V*) V=V D and every frame column is an
+eigenvector of V D V*. Every basis column is also an eigenvector.
+If there were more than one eigenvalue, the full set of
+preparations would partition between complementary output
+subspaces after undoing the whitening. Since I,C,T are all in
+their real projector span, the partition is orthogonal
+already in the physical coordinates. Indeed writing I as a
+sum supported on the two complementary spaces forces them to
+be orthogonal by testing the perpendicular to either one.
+Then both T and C preserve the split, impossible since T has
+simple spectrum and all off-diagonals of C are nonzero. Thus
+V D V* is scalar, entailing D scalar since every frame column
+is nonzero and ν=0. The relation space has dimension at most
+two and the real input-effect span has dimension at most five.
+The latter follows by contracting with functionals annihilating
+the three-dimensional L_in, which produces projector relations.
+
+Two elementary facts give more information. First, in any
+real four-dimensional input space containing L_in, the
+rank-one PSD matrices span at most three real dimensions.
+Otherwise four independent ones span that input space, their
+sum is positive definite since the space contains I, and
+whitening the sum gives a Parseval frame of four vectors in
+three dimensions. Rephase the columns to make its one
+defect vector real. Its resulting Gram matrix is real and
+has a real rank-three factor, so a unitary takes all four
+columns into real vectors. This would make all of L_in real
+by input congruence. Such a congruence would give a unitary
+after whitening the real image of I by a real matrix. Since
+A is simple, a further real orthogonal diagonalization of its
+image reduces the transformation to phases and a permutation.
+The nonreal triangle product B_01 B_12 B_20=i/2500 precludes
+this. If the rank-one input vectors span C³, the rank-one
+span bound implies exactly three rank-one rays, since after
+congruence on a basis of three the span is diagonal.
+
+Second, every nonzero real combination of I,C,T has rank
+at least four. For a combination without C this is immediate
+from simple T. Otherwise rescale the coefficient of C to one
+and write the combination as D−q ee*+ε zz* with
+D_t=a+b t+t²/100. At most two D_t are within 1/1000 of
+zero, since on any three different coordinates the middle
+quadratic value differs from linear interpolation of the
+other two by at least 1/100. If D has one zero, the row at
+that zero imposes one nonzero linear relation on e*v,z*v for
+v in the kernel. The map v↦(e*v,z*v) on the kernel is
+injective, since v with both zero would be supported only
+at that zero and annihilated by e*. With two zeros the two
+rows force both contractions to vanish since the two z
+entries differ. They then force v=0. If D is invertible,
+nullity at least two would make the two-dimensional system
+on e*v,z*v vanish, hence
+
+  Σ 1/D_t = 1/q,   Σ z_t/D_t=0,   Σ |z_t|²/D_t=−1/ε.
+
+For the entries away from zero, |1/D_t|≤1000. With one
+near zero, the first equality gives its reciprocal absolute
+value at most 4025. With two near zero, their reciprocal
+sum has modulus at most 3025 and the corresponding
+z-weighted sum modulus at most 4800. The minimum pair
+distance of the z entries exceeds 1/3, and |z_t|<8/5.
+Solving the two equations gives absolute value less than
+30000 for each near reciprocal. It follows that
+|Σ |z_t|²/D_t|<75000, contrary to 1/ε≥10^8.
+This proof uses all complex phases of z.
+
+At rank sum fourteen and eleven outcomes exactly three
+effects have rank two, with eight rank-one effects. At ten
+outcomes there are four rank-two and six rank-one effects.
+In either case the rank-one input vectors must span C³.
+Otherwise contract with some nonzero input orthogonal to
+their span. The output compression of H is positive definite
+because the sole kernel vector of H has Schmidt rank three,
+as follows from the rank of G_full. Yet the output compression
+would be a sum of at most four rank-one terms, impossible.
+
+Let W_1 be the real span of the rank-one effects for eleven
+outcomes. If L_in were not contained in W_1, a functional zero on W_1
+and nonzero on L_in would contract H to a nonzero real
+combination of I,C,T supported on the three rank-two
+preparations. This violates the rank-four result above. Thus
+W_1 contains L_in. If W_1 had dimension four, the four
+independent rank-one effects would make L_in real by the
+first elementary fact. Dimension three would give W_1=L_in,
+which contains no rank-one effects. Consequently the
+rank-one effects span dimension five and the relation space
+has dimension two.
+
+For ten outcomes the previously proved unique full-support
+relation gives input-effect dimension at most four, so there
+are exactly three rank-one input rays. In the congruence
+making those rays diagonal, some off-diagonal input block
+of H is nonzero since L_in admits no real congruence. Its real
+or imaginary Hermitian coefficient on the output is a
+nonzero real combination of I,C,T supported on the rank-two
+preparations. It forces the four such preparations to span
+dimension four. Each rank-one input ray occurs on only one
+sign of the relation, since its effect class modulo L_in is
+nonzero and the signs carry opposite classes.
+
+The eleven-outcome case with smaller relation support also has
+a restriction that allows every total effect rank. Let K be the
+span of the preparations with indices in S, and let d=dim K,
+k_S=|S|. The negative contraction D=C−(k²/100)I shows d≥4
+by the argument of Appendix B.1. If d=5 then k_S is 10 or 11,
+since both signs span K. If d=4 then k_S≥8, and k_S=10 is
+excluded by the complementary split K plus the one outside
+preparation. For k_S=9 choose ξ≠0 perpendicular to K. The
+negative contraction forces the preparation h outside S.
+Then ξ,Tξ,Cξ all belong to the span of the two outside
+preparations, which includes h. This contradicts the uniform
+three-dimensional span obstruction of Appendix B.1.
+
+Consequently d=4 requires k_S=8, with three outside lines and
+eight inside. The outside lines are h and two admissible rays
+from the input-span classification in §5. In the coefficient
+basis (A,X_k,X_(-k)), the output matrices are D and
+P_±=(I±T/k)/2. If both outside effects other than h are on
+A, both P_± send ξ into Ch and give a contradiction. If both
+are on the same X ray, D and the absent sign's output matrix
+send ξ into Ch, again contradicting the three-dimensional
+span obstruction. The two patterns left by this argument are
+
+  A and X_k (for one sign of k), with ξ ∝ (h_t/(k−t))_t,
+  X_k and X_(-k),                 with ξ ∝ D^(-1)h.
+
+In the first case, the missing P_- sends ξ into Ch and is
+positive definite. In the second case D sends ξ into Ch
+and is negative definite. These facts give the displayed
+normal lines.
+
+The second pattern is impossible at every positive ε.
+Write D_0=C_0−(k²/100)I and η=D_0^(-1)h. Factor
+10000Δ(t)=(k²−t²)(k²+t²+1). The exact formulas are
+
+  η_t=−100 h_t/(k²−t²),   P_+η=−(50/k)x_k,
+  P_-η=(50/k)x_(-k).
+
+For the inverse identity, e*η=0 by the vanishing degree-two
+moment of h/Δ. In the second pattern P_± ξ must lie in D_±k,
+because the only outside lines contributing to that contraction
+are h and the preparation for X_±k. But
+P_+^(-1)D_k=span_C{η,x_(-k)} and
+P_-^(-1)D_(-k)=span_C{η,x_k}. Their intersection is Cη.
+Indeed h,x_k,x_(-k) are independent by the two distinct poles,
+and η is a linear combination of both x_k and x_(-k) with
+both coefficients nonzero. The vector η is even and
+h*η<0 since D_0 is negative definite. Thus z*η=conj(c_h)h*η
+is nonzero. For ε>0, Dη=h+ε(z*η)z is outside Ch,
+contradicting the absent A contraction.
+
+The surviving pattern has outside effects at h and on the
+rays A and X_k, for one sign of k. Take ξ=x_k, ρ=h*ξ>0
+if k>0 and ρ<0 if k<0. Indeed all denominators k−t have
+the sign of k. Let Π=I−hξ*/ρ be the projection onto K along
+Ch. For M=D,P_+,P_- put
+
+  s_M=ξ*Mξ/ρ²,  v_M=Π Mξ/ρ,  δ_M=s_M−a_M,
+
+where a_M is the coefficient in the effect at h in the input
+basis (A,X_k,X_(-k)). The absent ray X_(-k) has δ_-=0 and
+v_-=0 since P_- ξ∝h and the outside coefficient at h must
+account for this contraction. For each present ray the
+weighted outside projector is
+
+  (v_M+δ_M h)(v_M+δ_M h)*/δ_M,  with δ_M>0.           (10)
+
+Indeed its action on ξ is Mξ−a_M ρ h. This action is nonzero:
+if the present ray also sends ξ into Ch, its output matrix
+and the absent ray's matrix violate the span obstruction.
+Evaluating the action on ξ gives δ_M ρ²>0 by positivity of
+the projector. It therefore determines the projector uniquely.
+
+Subtracting the three outside effects leaves an operator
+on K. Apply Π on the output. The effect at h disappears,
+and (10) projects to v_M v_M*/δ_M. Moreover
+D x_k=−(T+kI)h/100+ε z(z*x_k), since e*x_k=0 by the
+factorization of Δ and the vanishing cubic moment.
+Thus v_D is a nonzero scalar times Πw.
+Likewise P_+x_k=x_k−h/(2k) and v_+ is a nonzero scalar
+times Πx_k. Because Π h=0, the projected ε term is
+proportional to the same A⊗Πw(Πw)* direction and can be
+absorbed into its real coefficient.
+
+Use the canonical identification of K with h^perp by projecting
+along h, which is invertible since ξ*h≠0. Write B_h for an
+isometric inclusion of h^perp in C^5 and use a tilde on
+compressed preparations. In these coordinates the residual is
+
+  W − a A⊗w_tilde w_tilde* − b X_k⊗x_tilde x_tilde*,
+  W=(I_3⊗B_h*) H_0 (I_3⊗B_h),  b>0,                (11)
+
+where a is a real scalar after combining the subtraction with
+the projected ε term. The coefficient b is positive by (10).
+The two terms' embeddings have four independent columns in
+the rank-eleven support of W. Indeed h,w,x_k are independent
+and their two effect planes have dimension two. The preimages
+at w and x_k satisfy the original kernel constraints, and the
+kernel of H_0 already belongs to the compressed space.
+
+For this rank argument use injective columns J_A=J_w E and
+J_X=J_(x_k) J, with J as in §5. In the quotient their
+pseudoinverse Gram is
+
+  [ F_A  Q  ;  Q*  F_X ],
+
+computed on the full space by compressing the operator
+
+  H_0^+ − H_0^+ J_h (J_h* H_0^+ J_h)^(-1) J_h* H_0^+.
+
+To verify the formula, this operator maps into the orthogonal
+complement of ran J_h. Multiplying its action on a supported
+vector by H_0 gives that vector minus a vector in ran J_h.
+Compression to h^perp then solves the inverse equation for W.
+The kernel vector also lies in h^perp, so its ambiguity vanishes
+in any supported Gram. The uncompressed Gram entries for
+J_A,J_X,J_h use P^(-1) in (2) because the correction vanishes
+on each of these embeddings.
+
+The replay proves Q invertible and that I_2,F_A,QQ*,Q F_X Q*
+are real-linearly independent. This proves (11), if positive,
+has rank at least ten for any real a and positive b. If a>0,
+positivity and rank at most nine would force
+
+  K_4=diag(a^(-1) I_2,b^(-1) I_2) − [F_A Q; Q* F_X] ≥ 0,
+  rank K_4≤2,
+
+by §2. The bottom block b^(-1) I−F_X must be positive
+definite since a kernel vector for it would also be killed by
+Q. The Schur complement must vanish. It would express
+a^(-1) I−F_A as Q(b^(-1) I−F_X)^(-1)Q*, a real linear
+combination of QQ* and Q F_X Q* by the two-by-two inverse
+formula. This contradicts the four-matrix independence.
+
+For a=0, rank below ten needs full rank drop by the X_k
+term, requiring F_X scalar. This too is excluded by the
+independence. If a<0, start from the rank-eleven operator
+W+|a| J_A J_A* in the quotient. The inverse compression on
+J_X becomes F_X−Q*(|a|^(-1)I+F_A)^(-1)Q. A rank-two drop
+would require this to equal b^(-1) I. To rule it out, this
+implies F_X−b^(-1)I invertible by invertibility of Q and
+requires a combination of QQ*,Q F_X Q* to equal
+|a|^(-1)I+F_A, again by the two-by-two inverse formula
+after rearranging and inverting. Thus the eight inside
+preparations account for total effect rank at least ten.
+All three outside effects have rank at least two, so this
+eleven-outcome branch requires total effect rank at least
+sixteen.
+
+7. Normalization and exact checks
+
+The physical normalization is N=Tr_out H=5I_3+tr(C)A>0,
+since tr(C)≥1/10−5q>−3/20. The normalized Choi state is
+(N^(-1/2)⊗I_5) H (N^(-1/2)⊗I_5)/3. Each physical product
+maps to the channel effect and preparation
+
+  E_b=||b||² (N^(-1/2) X N^(-1/2))^T,  σ_b=bb*/||b||².
+
+The effects sum to I_3. The congruence is invertible and
+preserves effect ranks and outcome count, so each restriction
+holds for arbitrary positive POVM effects and complex pure
+preparations in the physical CPTP separable channel.
+
+Run python3 -B replay.py from this directory. It verifies
+the rational elimination (6), the determinant and minor at z,
+and the norm and pair-distance tests in §6. The coordinate
+certificate constructs the exact coefficient rows of (8) in
+lexicographic order for the two-by-two minors, first real
+then imaginary. It selects ten rows for each coordinate
+and computes a rational midpoint inverse. The maximum
+row-sum norm of its product with the interval matrix minus
+identity is less than 1/10000. The complex exceptional
+determinants are enclosed directly on the full interval.
+For (9) the common positive denominator det(I+εΛ) is
+removed. The selected minor is a polynomial of degree at
+most three in ε, enclosed after forming its coefficients.
+The final two diagonal differences are computed from the
+block inverse F_full(t)^(-1) and (3). The last check certifies
+the quotient Gram determinants in the eleven-outcome branch
+with four-dimensional relation support. All enclosures use
+integer outward rounding in units 2^(-100), with the same
+interval class as the original Theory replay. The enclosure
+includes ε=0 for numerical inequalities. The paired
+difference divisions in §§4–5 use the stated strict ε>0.
+
+8. Exact eleven-outcome construction over the closed interval
+
+Take the positive value k=sqrt((sqrt(10001)−1)/2), use y=k²/100,
+and put x=x_k=(h_t/(k−t))_t, ρ=h*x>0, K=x^perp. Denote the
+three input generators by A, X_k=I+yA+kB, X_(-k)=I+yA−kB
+and their output matrices by
+
+  D_ε=C_ε−y I,       P_+=(I+T/k)/2,       P_-=(I−T/k)/2.
+
+Expanding gives H_ε=A⊗D_ε+X_k⊗P_++X_(-k)⊗P_-. Both X rays
+are rank-two PSD by the Schur calculation in §3, and A has
+rank two. Define Π=I−h x*/ρ. Let F_out be the real 4×5
+matrix with rows (f_t^*−(h_t/h_0)f_0^*), t≠0 in increasing
+order. It kills h, and its restriction to K is invertible.
+Its inverse into K is Π J_out, where J_out inserts a zero
+coordinate at t=0. This holds because F_out J_out=I_4 and
+F_out Π=F_out.
+
+The exact construction uses a single algebraic decomposition
+on the compact four-dimensional output for all ε. Write
+(widetilde w=F_{m out} w, widehat x=100 F_{m out} x) and
+
+  W=(I_3⊗F_out) H_0 (I_3⊗F_out*) .
+
+The exact replay counterexample.py specifies numbers a,β>0,
+eight real columns b_j∈R^4, and eight rank-two PSD matrices
+Y_j such that
+
+  W−a A⊗w_tilde w_tilde*−β X_k⊗x_hat x_hat*
+    = Σ_(j=1)^8 Y_j⊗b_j b_j*.                          (12)
+
+The next two paragraphs give a finite certificate for (12).
+The lift back to the physical channel follows afterward.
+
+Let Q_in be the Hermitian matrix with rational entries in
+INPUT_DIRECTION, read as the three diagonal entries followed
+by the real and imaginary parts of its three strict upper
+entries in lexicographic order. Its real (1,2) entry in
+zero-based indexing is nonzero, so (I,A,B,Q_in) is a basis
+of a real four-dimensional input space. The real unknowns
+for each summand in (12) are three entries of b_j, with the
+entry PREPARATION_PIVOTS[j] fixed at 1, and four
+coefficients of Y_j in this basis. After the eight seven-entry
+blocks come the two coordinates a and β. Index 14, counting
+from zero, is fixed at its rational center. All other entries
+are defined by the unique root in the closed box of radius
+10^(-10) about CENTER in the remaining 57 coordinates. The
+system defining the root is as follows.
+
+* Let G_c have the four columns g(t) from §1 with t≠0.
+  For each j impose five of the six real equations
+  Y_j G_c b_j=0, with real components ordered before imaginary
+  components. KERNEL_DROPS specifies the omitted coordinate.
+  If n=G_c b_j and f=Y_j n, then Im(n* f)=0 because Y_j
+  is Hermitian. The replay verifies that the coefficient of
+  the omitted real component in this identity excludes zero
+  on the box. Therefore these forty equations imply all
+  forty-eight kernel equations.
+* Encode a tensor with real symmetric output coefficients
+  in the input basis (I,A,B,Q_in) using forty real entries.
+  For each basis element use the entries (i,j) with i≤j in
+  lexicographic order. Impose the seventeen equalities in
+  RECONSTRUCTION_COORDINATES for (12).
+
+The compact kernel vector has slices g(t) for t≠0.
+Indeed lifting by F_out* restores the omitted slice by
+G_full h=0 and produces the full kernel vector g.
+Consequently W annihilates the compact kernel. The terms at
+w and x_k annihilate it by the moment conditions in §3, and
+the eight atoms annihilate it by the recovered equations.
+For any forty-coordinate tensor annihilating this kernel,
+the seventeen selected entries determine all forty. The
+replay checks a 23×23 nonsingular minor of the linear kernel
+equations on the remaining twenty-three coordinates. Therefore
+the reconstruction equalities give the entire identity (12).
+
+The exact root certificate uses the inverse L_0 of the rational
+midpoint of the center Jacobian. Write f for the square
+57-coordinate system and c for its center. With the sup norm
+and its maximum row-sum operator norm, the replay proves
+
+  ||L_0 f(c)|| / 10^(-10) < 1/500,
+  sup_box ||I_57−L_0 Df|| < 1/10000.
+
+All checks use outward dyadic arithmetic with integer endpoints
+in units of 2^(-100), including enclosures of q, r and k. The
+inverse of the midpoint is computed over the rationals. The
+map p↦p−L_0 f(p) is a contraction on the closed box and maps
+it into itself by the two strict bounds. Its unique fixed
+point is an exact root. Equivalently its coordinates are real
+algebraic, since the polynomial equations with algebraic
+coefficients single out one point in a rational box. Each
+Y_j has a strictly positive two-by-two principal block on
+the box. At the root it also has a nonzero null vector
+G_c b_j, so it is PSD of rank two. The code checks pairwise
+independence of the b_j lines, positivity of a and β, and
+nonvanishing of every coefficient of Q_in.
+
+Here are the exact physical outside terms. For M=D_ε,P_+,P_-
+let s_M=x* M x/ρ² and v_M=Π M x/ρ. Write (c_w=(1+i)/2)
+so (z=c_h h+c_w w). The identities
+
+  D_ε x=−(T+kI)h/100+ε z(z*x),
+  P_- x=h/(2k),  P_+ x=x−h/(2k)
+
+follow from e*x=0, k²/100=y, and (k−t)x_t=h_t.
+In particular v_-=0 and
+
+  v_D=γ_ε Πw,       γ_ε=(−1/50+ε c_w z*x)/ρ,
+  v_+=Πx/ρ.
+
+Define positive numbers and an input effect by
+
+  δ_D=|γ_ε|²/(a+ε/2),      δ_+=1/(10000 β ρ²),
+  Y_h=(s_D−δ_D) A+(s_+−δ_+) X_k+s_- X_(-k).
+
+The replay verifies δ_D,δ_+>0 and all three leading principal
+minors of Y_h strictly positive on the entire closed interval.
+In doing so it uses
+
+  s_-=1/(2k ρ),   s_+=||x||²/ρ²−s_-,
+  s_D=[−Σ_t (t+k)h_t x_t/100+ε |z*x|²]/ρ².
+
+The three outside terms use effect/preparation pairs
+
+  (Y_h, h),
+  (A,   (v_D+δ_D h)/sqrt(δ_D)),
+  (X_k, (v_++δ_+ h)/sqrt(δ_+)).
+
+For a present ray M, the corresponding weighted preparation
+projector sends x to (M x-(s_M−δ_M)ρ h). For the absent
+ray P_-, its action is (s_- ρ h). It follows that
+subtracting these three terms from H_ε leaves all three
+output coefficient matrices annihilating x. The residual is
+therefore supported on K. Applying F_out to it, the h term
+vanishes and the two remaining projectors give
+
+  F_out v_D v_D* F_out*/δ_D=(a+ε/2) w_tilde w_tilde*,
+  F_out v_+ v_+* F_out*/δ_+=β x_hat x_hat*.
+
+The perturbation of the compressed H_ε is
+((ε/2) A⊗widetilde wwidetilde w^*), because F_out z=c_w
+F_out w and |c_w|²=1/2. Thus the compressed residual is
+exactly the left side of (12). Since F_out is invertible
+on K, the eight physical residual terms are
+(Y_j⊗(Pi J_{m out} b_j)(Pi J_{m out} b_j)^*).
+This proves the sum equals the original physical H_ε.
+
+Both outside preparations other than h have nonzero
+projection to K along h, on the two independent lines
+Πw and Πx. They also have nonzero contraction with x.
+Thus they are distinct from each other, from h, and from
+the eight inside lines. The eleven effects have ranks
+3,2,2 and eight further twos. The total effect rank is 23.
+The physical normalization in §7 turns these into eleven
+nonzero PSD POVM effects summing to I_3 with eleven pure
+output states. This includes the genuinely complex witness
+for every positive ε in the stated interval.
+
+The projector relation space of the constructed realization
+has dimension one, and the relation is supported on all
+eight inside lines. Applying any relation to x requires
+each outside coefficient to vanish, since those three outputs
+are independent and all have nonzero contraction with x.
+Inside, the eight nonzero Q_in coefficients give a
+full-support relation by (12), and the replay verifies
+independence of the first seven projectors by a 7×7 minor.
+As each sign of that relation spans K, the signs have four
+columns each and become orthonormal bases after whitening
+their common positive sum. This describes the particular
+eleven-outcome realization and its relation to §6.
+
+Run python3 -B counterexample.py to replay the eleven-outcome
+certificate. The rational center and coordinate selections are
+embedded in that file. The interval arithmetic and witness
+constants come from the published rank-fourteen replay through
+the local replay.py. Floating-point optimization selected
+the center and coordinate charts. All verification, including
+the omitted equations and the physical effect inequalities,
+starts from the stated exact data.
