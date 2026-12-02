@@ -1,0 +1,22 @@
+## 102. Finite critical-angle bound for ordinary Petz recovery
+
+Use natural logarithms and the full trace norm. Let $\Phi$ be a finite-dimensional CPTP map and $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Put $P=\Phi(\rho)$, $Q=\Phi(\sigma)$ with $\operatorname{rank}Q=2$, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and $e=\|\rho-R\|_1$, where $R=\sqrt{\sigma}\,\Phi^\dagger(Q^{-1/2} P Q^{-1/2})\sqrt{\sigma}$ and the inverse is on the support. Use the partial-trace dilation of the supported map as in §97, lifting $\rho,\sigma$ to $A,B$. Write $X=\sqrt A$ and $Y=\sqrt B$.
+
+On the retained support let $p_0=1-p$, $p_1=p$, $q_0=1-q$, $q_1=q$ be decreasing eigenvalues of $P,Q$, respectively, with eigenlines $J_i,F_j$. Use $\delta=\sin\theta=\sqrt{\operatorname{Tr}_{\rm ret}(J_0 F_1)}$ and $\cos\theta=\sqrt{1-\delta^2}$. Retained operators in joint products are tensored with the environment identity. With $h_{ij}=p_i/q_j$, set
+$$
+\begin{aligned}
+S_{ij}&=XJ_iF_j,\qquad T_{ij}=\sqrt{h_{ij}}\,J_iF_jY,\qquad d_{ij}=S_{ij}-T_{ij},\\
+\mathcal L&=\int_{\mathbb R}w(s)\left\|\sum_{i,j}h_{ij}^{is}d_{ij}\right\|_2^2\,ds,\qquad S=\Delta-\mathcal L\ge 0,\\
+w(s)&=\frac{\pi}{\cosh(2\pi s)+1},\qquad k(v)=\frac{v/2}{\sinh(v/2)},\qquad k(0)=1 .
+\end{aligned}
+$$
+
+A zero-source cell is zero and is omitted in phased sums. The two amplitude families separately have orthogonal cells of squared norm $m_{ij}=p_i\operatorname{Tr}_{\rm ret}(J_iF_j)$. The Fourier transform of $w$ is $k$, so the signed Gram from §93 has coefficients $k(\log(h_{ij}/h_{nl}))$. Let $E_j$ be the isometric inclusion of the environment on $F_j$ and choose their phases so that $J=\cos\theta E_0+\delta E_1$ is its inclusion on $J_0$. Define
+$$
+\begin{aligned}
+C &= J^\dagger XJ/\sqrt{p_0}, & K_j&=(Y/\sqrt{q_j})E_j,\qquad r_j=\|K_j-E_j C\|_2,\\
+z &=(1-2p)\delta\cos\theta, &
+D_0&=\|X-\sqrt{h_0 F_0+(p/q)F_1}\,Y\|_2,\qquad h_0=p_0/q_0,\quad M=1+\log(2)/\pi .
+\end{aligned}
+$$
+

@@ -1,0 +1,20 @@
+**Corollary 103.1 (Dimension-uniform angular threshold for six).** In the setting of Theorem 102.1 let $\Delta>0$, $p,q,\Delta\to0$, and $c=\limsup\delta/\sqrt{\Delta}<\infty$. With $\ell=\limsup\mathcal L/\Delta$ and $m=\limsup\min(\delta,\|d_{01}\|_2)/\sqrt{\Delta}$,
+$$
+\limsup e^2/\Delta\le(\sqrt 2+2m)^2\le(\sqrt 2+2\min(c,\sqrt\ell))^2 .
+\tag{103.1}
+$$
+
+In particular $m\le(\sqrt 6-\sqrt 2)/2$ suffices for a limsup at most six. The same threshold on $c$ alone suffices, twice the threshold from (98.1). This holds with varying finite ranks and joint eigenvalue floors and arbitrary relative rates for $p,q,\Delta$.
+
+*Proof.* The $00,11$ Gram has eigenvalues $1\pm g$, where $g=k(b-a)$. Complete the squares in the sum and difference of these two cells. The residual coefficient of the $01$ cell is $1-\eta^2$, where
+$$
+(1-\eta^2)\|d_{01}\|_2^2\le\mathcal L_U,\qquad
+\eta^2=\frac{(k(b)+k(a))^2}{2(1+g)}
+       +\frac{(k(b)-k(a))^2}{2(1-g)} .
+\tag{103.2}
+$$
+
+The second summand is zero when $a=b$, and at $p=0$ the two-cell completion gives $\eta^2=k(b)^2$. The Gram is positive semidefinite, giving $\eta^2\le1$. For $|b-a|\ge1$, the denominator $1-g$ stays bounded below. For $0<|b-a|<1$, $1-g$ is bounded below by a positive multiple of $|b-a|^2$, whereas the numerator of the second summand is bounded by $|b-a|^2\sup_{x\ge\min(a,b)}|k'(x)|^2$. Thus $\eta\to0$ for arbitrary relative rates. The logistic triangle inequality gives $|\sqrt{\mathcal L_U}-\sqrt{\mathcal L}|\le2\sqrt p\,\delta=o(\sqrt\Delta)$, so $\limsup\|d_{01}\|_2/\sqrt\Delta\le\sqrt\ell$.
+
+The same triangle inequality with $00$ isolated gives $\|d_{00}\|_2\le\sqrt{\mathcal L}+2\delta+2\sqrt p$. Here both off-diagonal cells together cost at most $2\delta$ by their total mass and the unmixed orthogonalities. It follows that $r_0=o(1)$ as its overlap tends to one. In (102.1), the $D_0$ term is $o(\sqrt\Delta)$ by $D_0=O(\sqrt\Delta)$ and the prefactor tending to zero. The diagonal correction is $O(\Delta)$. Finally $(1-2p)\cos\theta/\sqrt{p_0}\le1$, so the rare-column term is bounded by $2\min(\delta,\|d_{01}\|_2)$. Dividing by $\sqrt\Delta$ gives (103.1). $\square$
+

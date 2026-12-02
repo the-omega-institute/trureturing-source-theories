@@ -3574,3 +3574,119 @@ The linked research proof incorporates the independent audit's precedence and sl
 The sharp envelope for positive $c$ in (98.1), the bound six throughout the full critical-population regime and the existence of a strict above-six small-loss sequence remain open. In particular $C(2)=6$ remains open for the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$. The risk identity in §100 concerns the stated witnesses.
 
 ## 追加锚（本行以下为增补区）
+
+## 102. Finite critical-angle bound for ordinary Petz recovery
+
+Use natural logarithms and the full trace norm. Let $\Phi$ be a finite-dimensional CPTP map and $\rho,\sigma$ be densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Put $P=\Phi(\rho)$, $Q=\Phi(\sigma)$ with $\operatorname{rank}Q=2$, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and $e=\|\rho-R\|_1$, where $R=\sqrt{\sigma}\,\Phi^\dagger(Q^{-1/2} P Q^{-1/2})\sqrt{\sigma}$ and the inverse is on the support. Use the partial-trace dilation of the supported map as in §97, lifting $\rho,\sigma$ to $A,B$. Write $X=\sqrt A$ and $Y=\sqrt B$.
+
+On the retained support let $p_0=1-p$, $p_1=p$, $q_0=1-q$, $q_1=q$ be decreasing eigenvalues of $P,Q$, respectively, with eigenlines $J_i,F_j$. Use $\delta=\sin\theta=\sqrt{\operatorname{Tr}_{\rm ret}(J_0 F_1)}$ and $\cos\theta=\sqrt{1-\delta^2}$. Retained operators in joint products are tensored with the environment identity. With $h_{ij}=p_i/q_j$, set
+$$
+\begin{aligned}
+S_{ij}&=XJ_iF_j,\qquad T_{ij}=\sqrt{h_{ij}}\,J_iF_jY,\qquad d_{ij}=S_{ij}-T_{ij},\\
+\mathcal L&=\int_{\mathbb R}w(s)\left\|\sum_{i,j}h_{ij}^{is}d_{ij}\right\|_2^2\,ds,\qquad S=\Delta-\mathcal L\ge 0,\\
+w(s)&=\frac{\pi}{\cosh(2\pi s)+1},\qquad k(v)=\frac{v/2}{\sinh(v/2)},\qquad k(0)=1 .
+\end{aligned}
+$$
+
+A zero-source cell is zero and is omitted in phased sums. The two amplitude families separately have orthogonal cells of squared norm $m_{ij}=p_i\operatorname{Tr}_{\rm ret}(J_iF_j)$. The Fourier transform of $w$ is $k$, so the signed Gram from §93 has coefficients $k(\log(h_{ij}/h_{nl}))$. Let $E_j$ be the isometric inclusion of the environment on $F_j$ and choose their phases so that $J=\cos\theta E_0+\delta E_1$ is its inclusion on $J_0$. Define
+$$
+\begin{aligned}
+C &= J^\dagger XJ/\sqrt{p_0}, & K_j&=(Y/\sqrt{q_j})E_j,\qquad r_j=\|K_j-E_j C\|_2,\\
+z &=(1-2p)\delta\cos\theta, &
+D_0&=\|X-\sqrt{h_0 F_0+(p/q)F_1}\,Y\|_2,\qquad h_0=p_0/q_0,\quad M=1+\log(2)/\pi .
+\end{aligned}
+$$
+
+**Theorem 102.1 (Finite bound with the actual rare-reference cell).** For the supported rank-two data above, including singular $A,B$ and $p=0$,
+$$
+\begin{aligned}
+e &\le \sqrt{2\Delta}
+ +16M(\sqrt p+\sqrt{h_0q})D_0
+ +4(1-2p)\delta^2+2|z|\bigl[\min(1,r_1)+2Mr_0\bigr],\\
+D_0 &\le 2\sqrt{\Delta-S}+\sqrt 2(\sqrt{1-p}-\sqrt p)\delta .
+\end{aligned}
+\tag{102.1}
+$$
+
+The terms $|z|\min(1,r_1)$ and $|z|r_0$ can respectively be bounded by $\min(|z|,(1-2p)\cos\theta\,\|d_{01}\|_2/\sqrt{p_0})$ and $(1-2p)\delta\,\|d_{00}\|_2/\sqrt{p_0}$. For $p>0$ put $a=\log(p_0/p)$, $b=\log(q_0/q)$ and assign the frequencies $\omega_{00},\omega_{01},\omega_{11},\omega_{10}=0,b,b-a,-a$. For $U=\{00,01,11\}$ use
+$$
+\begin{aligned}
+\mathcal L_U &= \Delta-S-\|d_{10}\|_2^2
+ -2\sum_{j\in U}k(\omega_{10}-\omega_j)\operatorname{Re}\langle d_{10},d_j\rangle,\\
+T&=\|d_{00}\|_2^2+\|d_{11}\|_2^2+2k(b-a)\operatorname{Re}\langle d_{00},d_{11}\rangle,\\
+I&=k(b)\operatorname{Re}\langle d_{01},d_{00}\rangle
+   +k(a)\operatorname{Re}\langle d_{01},d_{11}\rangle,\qquad
+\|d_{01}\|_2^2=\mathcal L_U-T-2I .
+\end{aligned}
+\tag{102.2}
+$$
+
+For $p=0$ use $\mathcal L_U=\mathcal L$, $T=\|d_{00}\|_2^2$ and omit the second summand in $I$. All constants are independent of the dimensions, ranks and positive eigenvalue floors. The right side of (102.1) can be compared directly with $\sqrt{6\Delta}$.
+
+*Proof.* The column norms satisfy $\|K_j\|_2=1$ by the reference marginal and $\|C\|_2\le\|XJ\|_2/\sqrt{p_0}=1$ by the source marginal. The cell identity
+$$
+d_{0j}^\dagger J=\sqrt{p_0}\,u_j(E_jC-K_j),\qquad (u_0,u_1)=(\cos\theta,\delta)
+$$
+gives the claimed substitutes when both overlaps are positive. If either overlap vanishes, $z=0$ and the zero-overlap cell vanishes as well.
+
+Take $V_j(s)=q_j^{-is}B^{is}K_j$, using phase one on the kernel of $B$. Put $A_{\rm coh}=\|K_1-\int w(s)V_1(s)C^{-2is}\,ds\|_2$, with phase one on the kernel of $C$. In left and right eigenbases of $\sqrt{B/q_1}$ and $C$, the entry of the difference is the corresponding entry of $E_1$ times $x[1-k(2\log(x/y))]$ for positive eigenvalues $x,y$. This scalar lies in $[0,\min(x,|x-y|)]$ since $k(2\log r)\ge\min(r,r^{-1})$ for $r>0$. At $x=0$ the entry vanishes. At $x>0$, $y=0$ the coefficient is $x[1-k(2\log x)]\in[0,x]$. Squaring and summing gives $A_{\rm coh}\le\min(1,r_1)$. For the other column the derivative bound for $x^{1+2is}$, extended to zero by continuity, gives
+$$
+\|V_0(s)-E_0C^{1+2is}\|_2\le\sqrt{1+4s^2}\,r_0 .
+$$
+
+Insert $E_0 C K_1^\dagger$ at $s=0$ and $E_0C^{1+2is}V_1(s)^\dagger$ in the integrand of the comparison of cross terms. The term with the common left factor $E_0 C$ costs $A_{\rm coh}$ by Schatten Hölder. Since $\|V_1(s)\|_2=1$ and $\int w(s)|s|\,ds=\log(2)/\pi$, the two insertion errors cost at most $2Mr_0$. Thus
+$$
+\left\|K_0K_1^\dagger-\int_{\mathbb R}w(s)V_0(s)V_1(s)^\dagger\,ds\right\|_1
+ \le \min(1,r_1)+2Mr_0 .
+$$
+
+For the rotated maps $R_s$ of (97.5), the off-diagonal retained input contributes $z(V_0(s)V_1(s)^\dagger+V_1(s)V_0(s)^\dagger)$. The actual diagonal input is $P^{\rm d}+(1-2p)\delta^2(F_1-F_0)$ with $P^{\rm d}=p_0F_0+pF_1$. The diagonal comparison from §97 gives the $16M(\sqrt p+\sqrt{h_0q})D_0$ term at $P^{\rm d}$ and its stated $D_0$ bound. Contraction of $R_0$ and of the average gives the additional $4(1-2p)\delta^2$. Yang's measured-relative-entropy bound on the averaged return followed by the sign measurement and classical Pinsker gives $\|A-\int w(s)R_s(P)\,ds\|_1\le\sqrt{2\Delta}$. The triangle inequality gives (102.1). The signed energy deletion identity (93.3), followed by expansion of $\mathcal L_U$, gives (102.2).
+
+For supported inputs, restrict the original input to $\operatorname{supp}\sigma$. Every positive input there is bounded by a multiple of $\sigma$, so its output has support in $\operatorname{supp} Q$. The isometry preserves the two entropy terms and intertwines the return, preserving its error. On the dilation, the column comparisons already apply to singular roots. For the energy and recovery inequalities mix $A,B$ with the same scalar density. Joint convexity and lower semicontinuity give convergence of each relative entropy. A vanishing cell has vanishing mass and the two phased amplitude families have Hilbert–Schmidt norm one. The averaged rotated returns converge by continuity of the positive-real-part powers at zero, invertibility of $Q$ on its support, and trace-norm domination by the density norms. Repeated spectra admit any resolving lines, which can be kept fixed under this approximation. $\square$
+
+## 103. The critical-angle limit
+
+**Corollary 103.1 (Dimension-uniform angular threshold for six).** In the setting of Theorem 102.1 let $\Delta>0$, $p,q,\Delta\to0$, and $c=\limsup\delta/\sqrt{\Delta}<\infty$. With $\ell=\limsup\mathcal L/\Delta$ and $m=\limsup\min(\delta,\|d_{01}\|_2)/\sqrt{\Delta}$,
+$$
+\limsup e^2/\Delta\le(\sqrt 2+2m)^2\le(\sqrt 2+2\min(c,\sqrt\ell))^2 .
+\tag{103.1}
+$$
+
+In particular $m\le(\sqrt 6-\sqrt 2)/2$ suffices for a limsup at most six. The same threshold on $c$ alone suffices, twice the threshold from (98.1). This holds with varying finite ranks and joint eigenvalue floors and arbitrary relative rates for $p,q,\Delta$.
+
+*Proof.* The $00,11$ Gram has eigenvalues $1\pm g$, where $g=k(b-a)$. Complete the squares in the sum and difference of these two cells. The residual coefficient of the $01$ cell is $1-\eta^2$, where
+$$
+(1-\eta^2)\|d_{01}\|_2^2\le\mathcal L_U,\qquad
+\eta^2=\frac{(k(b)+k(a))^2}{2(1+g)}
+       +\frac{(k(b)-k(a))^2}{2(1-g)} .
+\tag{103.2}
+$$
+
+The second summand is zero when $a=b$, and at $p=0$ the two-cell completion gives $\eta^2=k(b)^2$. The Gram is positive semidefinite, giving $\eta^2\le1$. For $|b-a|\ge1$, the denominator $1-g$ stays bounded below. For $0<|b-a|<1$, $1-g$ is bounded below by a positive multiple of $|b-a|^2$, whereas the numerator of the second summand is bounded by $|b-a|^2\sup_{x\ge\min(a,b)}|k'(x)|^2$. Thus $\eta\to0$ for arbitrary relative rates. The logistic triangle inequality gives $|\sqrt{\mathcal L_U}-\sqrt{\mathcal L}|\le2\sqrt p\,\delta=o(\sqrt\Delta)$, so $\limsup\|d_{01}\|_2/\sqrt\Delta\le\sqrt\ell$.
+
+The same triangle inequality with $00$ isolated gives $\|d_{00}\|_2\le\sqrt{\mathcal L}+2\delta+2\sqrt p$. Here both off-diagonal cells together cost at most $2\delta$ by their total mass and the unmixed orthogonalities. It follows that $r_0=o(1)$ as its overlap tends to one. In (102.1), the $D_0$ term is $o(\sqrt\Delta)$ by $D_0=O(\sqrt\Delta)$ and the prefactor tending to zero. The diagonal correction is $O(\Delta)$. Finally $(1-2p)\cos\theta/\sqrt{p_0}\le1$, so the rare-column term is bounded by $2\min(\delta,\|d_{01}\|_2)$. Dividing by $\sqrt\Delta$ gives (103.1). $\square$
+
+## 104. A physical comparison of the displayed critical-angle tests
+
+**Proposition 104.1 (Separation from the displayed tests).** In the faithful two-qubit partial-trace family (95.1) take $x=12/13$, $y=5/13$, $h=6/5$, $\kappa=1/8$, and $\tau=\operatorname{diag}(3/5,2/5)$. The retained parameters are $p=t^2/8$, $q=t^8$, and $\delta=t$. For all sufficiently small $t>0$, (102.1)–(102.2) certify $e^2\le6\Delta$, with a squared normalized ceiling tending to a value below $5.85$. The displayed ceilings in (93.4), for each allowed subset containing $00$, and in (94.1), (97.3) with either estimate of $D_0$, and (98.1) exceed six in the limit. The direct endpoint inequality in the proof of Theorem 93.1 gives a limiting ceiling below five. Proposition 95.1 also certifies the family through its ordinary score limit. Tensoring with an erased maximally mixed spectator preserves these comparisons and permits diverging joint and Choi ranks.
+
+*Proof.* The joint reference has rare Schur complement $q x^2\tau$. The source is $P\otimes(\tau-hytW)+t^4 Y_{\rm r}\otimes Z$ in the notation of (95.1). Its least eigenvalue is bounded below by $p\,\lambda_{\min}(\tau-hytW)-t^4$. Both faithful data have the stated physical marginals, noncommuting retained states and no nontrivial environment-only reducing projections. As detailed in the proof companion, the reference block root formula gives $K_0=(\sqrt\tau,0)^{\mathsf T}+O(\sqrt q)$ and $K_1=(yW\sqrt\tau,x\sqrt\tau)^{\mathsf T}+O(\sqrt q)$. The block log expansion and the source environment entropy give
+$$
+D_*=\lim\Delta/t^2=\frac{180}{169}\log(3/2)+\frac94\log(13/12).
+$$
+
+Using the source root and the actual rotation coefficients, the limits of $\|d_{ij}\|_2^2/t^2$ in order $00,01,11,10$ are $B_*=(72/169)/(1+(2/5)\sqrt6)$, $2/13$, $1/52$, and $0$. All four frequencies separate. Thus $\mathcal L/t^2\to L_*=B_*+9/52$ and the new ceiling tends to $(\sqrt 2+2\sqrt{(2/13)/D_*})^2<5.85$. In (94.1) the population ratio tends to $(9/8)/D_*$ and the cap admits the unconstrained maximum, giving $12L_*/D_*>7.61$. In (93.4) for $U=\{00,01,11\}$ the actual centered norm squared tends to $9/52$ in $t^2$ units and $\beta_U\to2$. This alone yields $4(\sqrt{L_*-9/104}+\sqrt{9/52})^2/D_*>6.09$. More generally write $C_U$ for the sum of the limiting squares of the selected cells other than $00$. Then the bracket at the actual centered norm, in $t$ units, tends to $\sqrt{B_*+C_U-C_U/(|U|-1)}+\sqrt{C_U}$ plus the omitted norms. For $|U|=1$ use $\sqrt{B_*}$ plus the omitted norms. Each of the eight values gives a squared ceiling above six, as checked by the rational enclosures in audit §4. The author replay verifies the key three-cell comparison and both the new and the population bounds. The angular contribution $4(1-2p)\delta/\sqrt\Delta\to 4/\sqrt{D_*}$ of (97.3) gives a ceiling above six with $\sqrt2$ alone, as does (98.1).
+
+At the endpoint $H(0)=\sum d_{ij}$ the only nonzero limiting real cross term in $t^2$ units is $\operatorname{Re}\langle d_{00},d_{01}\rangle/t^2\to h y^2$. In the adjoint-cell formula the leading bright blocks are $-hyW/(\sqrt{3/5}+\sqrt{2/5})$ and $-yW\sqrt{\tau}$ with the same right source inclusion. Pairing them gives $h y^2$, while the $11$ cell has the orthogonal right source inclusion and $10$ is negligible. The old bound $e\le2\|H(0)\|_2$ therefore gives $4(L_*+2hy^2)/D_*<5$. Proposition 95.1 gives the actual limit $4[(h+1)^2y^2+(1-x)^2]/D_*<6$ on the same family.
+
+For an erased spectator of dimension $d$, the common factor $I_d/d$ preserves $\Delta$ and tensors with the ordinary return. It preserves $e$ and tensors the signed-cell amplitudes with the unit Hilbert–Schmidt root $I_d/\sqrt d$. The joint ranks become $4d$, the Choi rank $2d$, and the least joint eigenvalues are divided by $d$. $\square$
+
+## 105. Provenance and open questions for the critical-angle bound
+
+The signed energy and endpoint identities are from Theory #197. The diagonal comparison and the faithful resolvent kernel are from Theory #215 and the earlier mixed dyadic deficit decomposition cited in §101. The universal recovery step uses Yang v2 (II.1) and (II.11). The constrained root-column comparison and its coherent multiplier give the angular gain in §103. The witness uses a specialization of Theory #197 Proposition 95.1, with the scope correction from the independent audit. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #215](https://github.com/the-omega-institute/trureturing-source-theories/pull/215) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+The proof companion contains the support and witness calculations, the explicit finite diagonal correction added after the audited snapshot, and the author's subsequent analysis at zero angle. The audit records its source hashes and checks the endpoint comparison. [Proof](../petz-critical-angle-order-20261202/proof.txt) · [Independent audit](../petz-critical-angle-order-20261202/audit.txt) · [Author exact rational replay](../petz-critical-angle-order-20261202/verify_exact.py)
+
+The sharp coefficient at general fixed positive angle $c$, the existence of a strict above-six sequence at vanishing loss, and unrestricted $C(2)=6$ remain open. Here $C(2)$ is the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$.
+
+## 追加锚（本行以下为增补区）

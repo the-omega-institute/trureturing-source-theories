@@ -1,0 +1,8 @@
+## 105. Provenance and open questions for the critical-angle bound
+
+The signed energy and endpoint identities are from Theory #197. The diagonal comparison and the faithful resolvent kernel are from Theory #215 and the earlier mixed dyadic deficit decomposition cited in §101. The universal recovery step uses Yang v2 (II.1) and (II.11). The constrained root-column comparison and its coherent multiplier give the angular gain in §103. The witness uses a specialization of Theory #197 Proposition 95.1, with the scope correction from the independent audit. [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #215](https://github.com/the-omega-institute/trureturing-source-theories/pull/215) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+The proof companion contains the support and witness calculations, the explicit finite diagonal correction added after the audited snapshot, and the author's subsequent analysis at zero angle. The audit records its source hashes and checks the endpoint comparison. [Proof](../petz-critical-angle-order-20261202/proof.txt) · [Independent audit](../petz-critical-angle-order-20261202/audit.txt) · [Author exact rational replay](../petz-critical-angle-order-20261202/verify_exact.py)
+
+The sharp coefficient at general fixed positive angle $c$, the existence of a strict above-six sequence at vanishing loss, and unrestricted $C(2)=6$ remain open. Here $C(2)$ is the supremum of $e^2/\Delta$ over all finite supported data with $\operatorname{rank}Q=2$ and $\Delta>0$.
+

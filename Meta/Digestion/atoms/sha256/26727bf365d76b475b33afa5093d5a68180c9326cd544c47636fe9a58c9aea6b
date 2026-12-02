@@ -1,0 +1,47 @@
+**Theorem 102.1 (Finite bound with the actual rare-reference cell).** For the supported rank-two data above, including singular $A,B$ and $p=0$,
+$$
+\begin{aligned}
+e &\le \sqrt{2\Delta}
+ +16M(\sqrt p+\sqrt{h_0q})D_0
+ +4(1-2p)\delta^2+2|z|\bigl[\min(1,r_1)+2Mr_0\bigr],\\
+D_0 &\le 2\sqrt{\Delta-S}+\sqrt 2(\sqrt{1-p}-\sqrt p)\delta .
+\end{aligned}
+\tag{102.1}
+$$
+
+The terms $|z|\min(1,r_1)$ and $|z|r_0$ can respectively be bounded by $\min(|z|,(1-2p)\cos\theta\,\|d_{01}\|_2/\sqrt{p_0})$ and $(1-2p)\delta\,\|d_{00}\|_2/\sqrt{p_0}$. For $p>0$ put $a=\log(p_0/p)$, $b=\log(q_0/q)$ and assign the frequencies $\omega_{00},\omega_{01},\omega_{11},\omega_{10}=0,b,b-a,-a$. For $U=\{00,01,11\}$ use
+$$
+\begin{aligned}
+\mathcal L_U &= \Delta-S-\|d_{10}\|_2^2
+ -2\sum_{j\in U}k(\omega_{10}-\omega_j)\operatorname{Re}\langle d_{10},d_j\rangle,\\
+T&=\|d_{00}\|_2^2+\|d_{11}\|_2^2+2k(b-a)\operatorname{Re}\langle d_{00},d_{11}\rangle,\\
+I&=k(b)\operatorname{Re}\langle d_{01},d_{00}\rangle
+   +k(a)\operatorname{Re}\langle d_{01},d_{11}\rangle,\qquad
+\|d_{01}\|_2^2=\mathcal L_U-T-2I .
+\end{aligned}
+\tag{102.2}
+$$
+
+For $p=0$ use $\mathcal L_U=\mathcal L$, $T=\|d_{00}\|_2^2$ and omit the second summand in $I$. All constants are independent of the dimensions, ranks and positive eigenvalue floors. The right side of (102.1) can be compared directly with $\sqrt{6\Delta}$.
+
+*Proof.* The column norms satisfy $\|K_j\|_2=1$ by the reference marginal and $\|C\|_2\le\|XJ\|_2/\sqrt{p_0}=1$ by the source marginal. The cell identity
+$$
+d_{0j}^\dagger J=\sqrt{p_0}\,u_j(E_jC-K_j),\qquad (u_0,u_1)=(\cos\theta,\delta)
+$$
+gives the claimed substitutes when both overlaps are positive. If either overlap vanishes, $z=0$ and the zero-overlap cell vanishes as well.
+
+Take $V_j(s)=q_j^{-is}B^{is}K_j$, using phase one on the kernel of $B$. Put $A_{\rm coh}=\|K_1-\int w(s)V_1(s)C^{-2is}\,ds\|_2$, with phase one on the kernel of $C$. In left and right eigenbases of $\sqrt{B/q_1}$ and $C$, the entry of the difference is the corresponding entry of $E_1$ times $x[1-k(2\log(x/y))]$ for positive eigenvalues $x,y$. This scalar lies in $[0,\min(x,|x-y|)]$ since $k(2\log r)\ge\min(r,r^{-1})$ for $r>0$. At $x=0$ the entry vanishes. At $x>0$, $y=0$ the coefficient is $x[1-k(2\log x)]\in[0,x]$. Squaring and summing gives $A_{\rm coh}\le\min(1,r_1)$. For the other column the derivative bound for $x^{1+2is}$, extended to zero by continuity, gives
+$$
+\|V_0(s)-E_0C^{1+2is}\|_2\le\sqrt{1+4s^2}\,r_0 .
+$$
+
+Insert $E_0 C K_1^\dagger$ at $s=0$ and $E_0C^{1+2is}V_1(s)^\dagger$ in the integrand of the comparison of cross terms. The term with the common left factor $E_0 C$ costs $A_{\rm coh}$ by Schatten Hölder. Since $\|V_1(s)\|_2=1$ and $\int w(s)|s|\,ds=\log(2)/\pi$, the two insertion errors cost at most $2Mr_0$. Thus
+$$
+\left\|K_0K_1^\dagger-\int_{\mathbb R}w(s)V_0(s)V_1(s)^\dagger\,ds\right\|_1
+ \le \min(1,r_1)+2Mr_0 .
+$$
+
+For the rotated maps $R_s$ of (97.5), the off-diagonal retained input contributes $z(V_0(s)V_1(s)^\dagger+V_1(s)V_0(s)^\dagger)$. The actual diagonal input is $P^{\rm d}+(1-2p)\delta^2(F_1-F_0)$ with $P^{\rm d}=p_0F_0+pF_1$. The diagonal comparison from §97 gives the $16M(\sqrt p+\sqrt{h_0q})D_0$ term at $P^{\rm d}$ and its stated $D_0$ bound. Contraction of $R_0$ and of the average gives the additional $4(1-2p)\delta^2$. Yang's measured-relative-entropy bound on the averaged return followed by the sign measurement and classical Pinsker gives $\|A-\int w(s)R_s(P)\,ds\|_1\le\sqrt{2\Delta}$. The triangle inequality gives (102.1). The signed energy deletion identity (93.3), followed by expansion of $\mathcal L_U$, gives (102.2).
+
+For supported inputs, restrict the original input to $\operatorname{supp}\sigma$. Every positive input there is bounded by a multiple of $\sigma$, so its output has support in $\operatorname{supp} Q$. The isometry preserves the two entropy terms and intertwines the return, preserving its error. On the dilation, the column comparisons already apply to singular roots. For the energy and recovery inequalities mix $A,B$ with the same scalar density. Joint convexity and lower semicontinuity give convergence of each relative entropy. A vanishing cell has vanishing mass and the two phased amplitude families have Hilbert–Schmidt norm one. The averaged rotated returns converge by continuity of the positive-real-part powers at zero, invertibility of $Q$ on its support, and trace-norm domination by the density norms. Repeated spectra admit any resolving lines, which can be kept fixed under this approximation. $\square$
+
