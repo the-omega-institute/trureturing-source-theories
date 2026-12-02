@@ -1,0 +1,14 @@
+### 42.3. Faithful CAR fixture at $(r,R)=(2,16)$
+
+The corrected proof gives the Gaussian rational eigenframe explicitly. Its four spectral roots have ratios $(1/8,1/4,1/2,1)$, with $0.265<q<0.266$ and $0.111<w<0.112$. The state has nonzero imaginary rephasing invariant $\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})$. Both occupation pinches have diagonal blocks greater than $I/1000$ and nonzero commutator $[A,CC^\ast]$, excluding the matched and near rank-one block hypotheses. The cold marginal distance from $d_{16}$ exceeds $1/4$, and the middle cube gap $7/64$ and upper middle root $1/2$ miss the narrow spectral cone and upper-root box. The proof and audit give the additional spectral comparisons. [Corrected proof, §6](../../wu-interior-low-warm-occupation-20261202/proof.txt) · [Independent audit, §4](../../wu-interior-low-warm-occupation-20261202/audit.txt)
+
+The replay checks the following enclosures with integer and rational arithmetic. Each interval is in units of $10^{-12}$.
+
+| Quantity | Enclosure |
+| --- | --- |
+| Actual conditional deficit $C_2(P)$ | $[157920246,157920247]$ |
+| Actual signed warm gain $J_2^{\rm gain}$ | $[245754089,245754090]$ |
+| First signed right side of §41 (7) | $[-2951913685,-2951913684]$ |
+| Right side of (42.1) with the quadratic information bound | $[5842569492,5842569493]$ |
+| Right side of (42.1) with $I_q(v)$ | $[7211579826,7211579827]$ |
+| Direct normalized physical deficit | $[23201028390,23201028391]$ |

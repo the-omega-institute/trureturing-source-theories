@@ -1,0 +1,9 @@
+**Theorem 42.2 (Strict deficit on the closed cold occupation interval).** In the physical CAR conventions of Theorem 42.1 at $s=3$, let $1\le r\le R<\infty$, $R\ge16$, and $1/5\le q\le7/20$. Every complex trace-one PSD state on the two modes satisfies
+
+$$
+\Delta(\rho)>C_r(P)+J_r^{\rm gain}+\frac{q\gamma_R R^2}{1000},\qquad \alpha=\alpha_3^\ast(3\log R).
+\tag{42.2}
+$$
+
+In particular this holds for $2\le r\le4$, including every warm empty occupation $w=\rho_{00,00}+\rho_{10,10}\in[0,1]$, every rank, and arbitrary marginal and joint coherences. In observable coordinates the normalized bound is multiplied by $\operatorname{Tr}Y^3$ for each nonzero PSD $X$, with $Y=D^{1/6}XD^{1/6}$. At $X=0$ the deficit is zero.
+

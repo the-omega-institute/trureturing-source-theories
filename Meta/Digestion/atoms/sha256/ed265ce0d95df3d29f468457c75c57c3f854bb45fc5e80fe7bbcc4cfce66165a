@@ -1,0 +1,26 @@
+### Proof of Theorem 42.1
+
+The fermionic swap $|ij\rangle\mapsto(-1)^{ij}|ji\rangle$ takes the warm-first jumps of §41 to the cold-first jumps above. With $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$ and $D=d_R\otimes d_r$, the observable deficit in Wu v1 (3.54) at $s=3$ and cap $3\log R$ is $\operatorname{Tr}Y^3$ times $\Delta(\rho)=E_R(\rho)+E_r(\rho)-\alpha D_{\rm rel}(\rho\Vert D)$, where $Y=D^{1/6}XD^{1/6}$, $\rho=Y^3/\operatorname{Tr}Y^3$, and $E_t$ is (1) of §41 for the physical jump. This normalization and the signed split of §41 (2) use $H=S(P)-S(\rho)$ and $k_R(q)=D_{\rm KL}((q,b)\Vert\operatorname{diag}d_R)$. In particular, with $m=(q,b)$ and $\sigma_i=P_{ii}/m_i$,
+
+$$
+\begin{aligned}
+\Delta(\rho)&=E_R(\rho)-\alpha[k_R(q)+H]+C_r(P)+J_r^{\rm gain},\\
+C_r(P)&=\sum_i m_i[E_r(\sigma_i;e)-\alpha D_{\rm rel}(\sigma_i\Vert d_r)],\\
+J_r^{\rm gain}&=E_r(\rho)-E_r(P).
+\end{aligned}
+$$
+
+The warm signs cancel within each block at $P$. The conditional term is nonnegative by Wu's sharp one-qubit bound at $\alpha(r)\ge\alpha(R)$. Cold parity $U_c=Z\otimes I$ preserves the warm jump and averaging $\rho$ with $U_c\rho U_c$ yields $P$. Convexity of the warm energy by Lieb trace concavity gives $J_r^{\rm gain}\ge0$. The support inclusion $\rho\le 2P$ and continuous definitions of the powers and $x\log x$ allow singular states. [Wu v1][wu42-wu] · [Signed split and normalization][wu42-41]
+
+Let $V=\sqrt{\rho}$ and purify $\rho$ by the vector $\sum_{ij}V_{ij}|i\rangle|j\rangle$ on system $S$ and environment $E$. Measure the system cold occupation $X_c$. Each conditional joint state is pure with system marginal $\sigma_i$, and the unconditioned environment is $\rho^{\mathsf T}$. Thus $I(X_c:E)=S(\rho)-\sum_i m_i S(\sigma_i)$ and $H=h(q)-I(X_c:E)$, where $h$ is the binary entropy. Measuring the environment cold occupation $Y_c$ gives the joint table in the statement, by the squared norms of the four blocks of $V$. In particular $v\le\min(q,b)$, and $1-4v=\operatorname{Tr}(V U_c V U_c)\ge0$. Data processing gives
+
+$$
+H\le H(X_c\mid Y_c)=q h(v/q)+b h(v/b)=h(q)-I_q(v).
+$$
+
+The conditional entropy is at most $h(q)$ by dropping conditioning. It is at most $h(2v)$ by using the mismatch bit $X_c\mathbin{\oplus}Y_c$ conditional on $Y_c$. In each conditional row, the binary relative entropy to the column marginal is at least twice the squared difference of the mismatch probabilities. The second derivative with respect to the first probability is at least $4$, and the value and first derivative at equality vanish. Averaging the two row bounds gives $I_q(v)\ge2(v-qb)^2/(qb)$, including zero entries by continuity.
+
+For a block of mass $m$, put $x_j=\langle u_j,\rho u_j\rangle$ and $y_j=\langle u_j,V u_j\rangle$ in any block basis $\{u_j\}$. The variance $x_j-y_j^2$ dominates the squared norm of the part of $V u_j$ outside the block, hence $\sum_j y_j^2\le m-v$. In a compression eigenbasis for $\rho^{2/3}$, scalar Hölder gives $\langle u_j,\rho^{2/3}u_j\rangle^{3/2}\le \sqrt{x_j}y_j$. Cauchy–Schwarz bounds the trace of the compression to the $3/2$ power by $\sqrt{m(m-v)}$. In a compression eigenbasis for $\rho^{1/3}$, Jensen applied to the spectral measure of $V$ gives $\langle u_j,\rho^{1/3}u_j\rangle^3\le y_j^2$. The trace of that compression cubed is at most $m-v$. Schatten Hölder with exponents $3/2,3$ applied to the target and source compressions for $e\otimes I$ bounds the two mixed traces in §41 (1) by $M_1,M_2$ in order. The measurement and compression estimates use only the selected occupation and an arbitrary finite spectator.
+
+Use $k_R(q)+h(q)=F_R(q)$ in the signed split to obtain (42.1). Since $\sqrt{m(m-v)}\le m-v/2$, the two mixed trace upper bounds improve the products used before the scalar tangents in §41 (4). The measured entropy cap improves both caps in §41 (5). Together these comparisons prove the pointwise dominance, with the same $C_r(P)$ and $J_r^{\rm gain}$. [Corrected proof, §§2–4](../../wu-interior-low-warm-occupation-20261202/proof.txt) · [Independent audit, §§1–2](../../wu-interior-low-warm-occupation-20261202/audit.txt)
+
