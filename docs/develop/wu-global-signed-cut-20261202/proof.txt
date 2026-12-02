@@ -1,0 +1,410 @@
+Wu v1 at s=3 on an interior occupation sector of two CAR spins
+
+1. Statement
+
+Let r and R be the warm and cold cube roots of the actual Gibbs odds,
+respectively. Suppose 2 <= r <= 4 and 16 <= R < infinity. In warm-first
+occupation order, let rho be any complex positive semidefinite
+trace-one matrix of size four. Put
+
+    w = rho_00,00 + rho_01,01,
+    q = rho_00,00 + rho_10,10.
+
+If w >= 1/5, then for every q in [0,1] the normalized physical
+deficit in Wu arXiv:2610.33686v1 (3.54) at s=3 satisfies
+
+    Delta(rho) > 1/5000.                                      (A)
+
+Here the coefficient is exactly alpha_3^*(3 log R) and the exchange
+sign is CAR. There is no condition on the marginal coherences or
+eigenvalues, joint coherences, spectral gaps, or rank. In particular
+the previously open part of the benchmark addressed here includes
+the unrestricted occupation fibers with 1/5 <= w < 3/7 and
+1/23000 < q < 7/20, beyond the fixed cold Gibbs marginal. Some
+members of these fibers also satisfy earlier sufficient conditions.
+Section 5 checks states that evade those conditions.
+
+Equation (7) below is a state-dependent sufficient test for every
+finite pair 1 <= r <= R. It retains the actual cold-conditioned warm
+qubit deficits and the signed warm energy gain. A second benchmark
+fixture with w < 1/5 certifies a case where the gain changes the sign
+of that sufficient test.
+
+2. Physical deficit and the cold occupation split
+
+For t >= 1 use d_t=diag(1,t^3)/(1+t^3), e=|0><1|,
+Z=diag(1,-1), gamma_t=9/[4(1+t^3)], and
+
+    alpha(t) = 3(t^2-1)/[4(t^2+t+1) log t],  alpha(1)=1/2.
+
+Write D=d_r tensor d_R, G=D^(1/6), and alpha=alpha(R).
+The physical CAR jumps in warm-first order are J_r=e tensor I,
+J_R=Z tensor e. For any positive S set
+
+    E_t(S;J)=gamma_t [Tr S(t^3 JJ*+J*J)
+                  -t^2 Tr(S^(2/3) J S^(1/3) J*)
+                  -t Tr(S^(1/3) J S^(2/3) J*)].             (1)
+
+We write E_t(S) for (1) with the corresponding physical jump.
+The one-qubit energy is E_t(S;e). For roots x_i of S^(1/3) in an
+orthonormal frame, (1) is the sum of the directed costs
+gamma_t(t x_i-x_j)^2(t x_i+x_j) times |J_ij|^2, where i is the target.
+
+For X>=0, X nonzero, put Y=GXG and rho=Y^3/Tr Y^3. The physical
+deficit is (Tr Y^3) times
+
+    Delta(rho)=E_r(rho)+E_R(rho)-alpha D_rel(rho||D).
+
+Indeed the positive generator for jump J has terms
+2/(1+t^3) K_J + 2t^3/(1+t^3) K_(J*), with
+K_J(X)={J*J,X}/2-J*XJ. The projections J*J and JJ* commute with G
+and GJG^(-1)=t^(-1/2)J. Transporting into the cubic sandwich
+(9/8)Tr[Y^2 G L(X)G] gives the affine trace and the two mixed
+coefficients of (1). The entropy is (Tr Y^3) D_rel(rho||D).
+This is the normalization of Wu v1 and Theory §§34.1 and 39.1.
+Every trace-one density comes from X=G^(-1)rho^(1/3)G^(-1).
+For X=0 the original inequality holds with both sides zero.
+All traces are ordinary, logs are natural, and x log x at zero
+has value zero.
+
+Put the cold spin first by the fermionic swap
+|ij> -> (-1)^(ij)|ji>. It transports the two jumps to e tensor I
+for the cold mode and Z tensor e for the warm mode, and preserves
+the two physical occupation probabilities. In this order write
+rho=[[A,C],[C*,B]], P=diag(A,B), m=(q,1-q), and sigma_i=P_ii/m_i
+when m_i>0. Both powers of P preserve its blocks, so the signs in
+the warm jump cancel within each block at P. Define
+
+    H = D_rel(rho||P) = Tr rho log rho - Tr P log P,
+    k_t(u) = D_KL((u,1-u)||diag d_t),
+    C_r(P) = sum_i m_i [E_r(sigma_i;e)-alpha D_rel(sigma_i||d_r)],
+    J_r^gain = E_r(rho)-E_r(P),
+
+where zero-mass summands are omitted. The product logarithm and
+block logarithms give the exact identity
+
+    Delta(rho)=E_R(rho)-alpha[k_R(q)+H]+C_r(P)+J_r^gain.       (2)
+
+The support of rho lies in the support of P because
+rho <= 2P = rho + U_c rho U_c, with U_c=Z tensor I in cold-first
+order. This also justifies the entropy identity for singular states.
+Each mode energy is convex by Lieb joint concavity of the mixed
+traces in (1). Conjugation by U_c sends each jump to itself up
+to a sign, so pinching gives E_r(rho)>=E_r(P) and J_r^gain>=0.
+
+Wu's sharp qubit theorem at s=3 gives
+E_t(sigma;e)>=alpha(t) D_rel(sigma||d_t). Its formula at inverse
+temperature beta=3 log t is the alpha(t) above. Its reciprocal is
+
+    (2 beta/9) [coth(beta/6)+coth(beta/3)].
+
+Since x coth x is increasing for x>0, alpha(t) is decreasing and
+theta=1-alpha(R)/alpha(r) belongs to [0,1). Applying the qubit
+inequality at its own coefficient to each actual sigma_i gives
+
+    C_r(P) >= theta E_r(P),
+    C_r(P)+J_r^gain >= theta E_r(rho)+(1-theta)J_r^gain.      (3)
+
+Thus the coefficient difference supplies a uniform fraction of
+the physical warm energy from the two exact terms in (2).
+No partial trace or substitute conditional state is needed.
+
+3. Occupation and coherence estimates
+
+For one selected mode t, put it first using the fermionic swap if
+needed. Its jump is e tensor I. Let u be its empty occupation and
+v the squared Hilbert-Schmidt norm of the off-diagonal block of
+sqrt(rho) for this occupation. Set
+
+    e_t(u) = gamma_t (t u^(1/3)-(1-u)^(1/3))^2
+                       (t u^(1/3)+(1-u)^(1/3)),
+    omega = ((1-u)/u)^(1/3),
+    L_t(u) = (gamma_t/3)[t^2(omega+omega^(-2))
+                                      +t(omega^(-1)+omega^2)].
+
+Use the continuous values of the scalar energy e_t at u=0 and 1.
+For 0<u<1 the estimate from Theory §40.3 is
+
+    E_t(rho) >= e_t(u)+L_t(u)v.                              (4)
+
+For completeness, for either block of trace m_i, diagonalize the
+compression of rho^(2/3) to that block. In the spectral measure of
+rho at each compression eigenvector let x=<rho> and y=<sqrt(rho)>.
+Scalar Holder gives <rho^(2/3)>^(3/2)<=y sqrt(x). Its deficit from x
+is at least (x-y^2)/2. In a compression eigenbasis for rho^(1/3),
+monotonicity of power means gives <rho^(1/3)>^3<=y^2. In either
+basis the variance x-y^2 of sqrt(rho) dominates the squared norm
+of its component outside the block. Summed over the basis this
+component contributes exactly v. Thus the traces of the powers
+3/2 and 3 of the two compressions are bounded by m_i-v/2 and m_i-v.
+Schatten Holder bounds the mixed terms in (1) by
+(u-v/2)^(2/3)(1-u-v)^(1/3) and
+(u-v)^(1/3)(1-u-v/2)^(2/3).
+Concavity permits replacing each weighted geometric mean by its
+tangent at the uncompressed masses. The two resulting linear losses
+sum to L_t(u)v after multiplying by their coefficients in (1).
+If u=0 or 1, positivity forces zero coherence and E_t(rho)=e_t(u).
+
+Let h(u)=-u log u-(1-u) log(1-u). There are two entropy bounds
+for the pinching of this mode,
+
+    H <= min(h(u), h(2v)),   0 <= v <= 1/4.                    (5)
+
+Copying the occupation to a two-state orthogonal register gives
+a joint state isometric to rho and marginal entropies S(P), h(u).
+Araki-Lieb gives H=S(P)-S(rho)<=h(u). For the other bound, H is the
+Holevo information of the equal ensemble rho and U_c rho U_c,
+using the selected mode's parity U_c for this proof. Purify them
+by vectorizing sqrt(rho) and U_c sqrt(rho) U_c, respectively.
+Their vector overlap is Tr sqrt(rho) U_c sqrt(rho) U_c = 1-4v,
+because the two off-diagonal blocks change sign and their squared
+norms sum to 2v. This trace is nonnegative as the trace of a product
+of two PSD matrices. The mixture of the two normalized pure states
+has eigenvalues (1+-overlap)/2, with other eigenvalues zero, and
+its Holevo information is h(2v). Partial trace of the purifying
+system can only reduce the Holevo information by relative entropy
+data processing. This proves (5) also at singular rho.
+
+For the cold pinch let v be its value from sqrt(rho). With
+f_R(q)=e_R(q)-alpha(R)[log(1+R^(-3))+3q log R], equations (4)-(5) give
+
+    E_R(rho)-alpha[k_R(q)+H]
+      >= f_R(q)+L_R(q)v+alpha max(0,h(q)-h(2v))
+      =: B_R(q,v).                                           (6)
+
+We used k_R(q)+h(q)=log(1+R^(-3))+3q log R. At q=0,1 put
+B_R(q,0)=f_R(q). The following all-odds tests now follow from (2)-(4)
+and (6), with v_w the warm value of v in (4):
+
+    Delta(rho) >= B_R(q,v)+C_r(P)+J_r^gain
+               >= B_R(q,v)+theta [e_r(w)+L_r(w)v_w]
+                             +(1-theta)J_r^gain.              (7)
+
+In the endpoint warm occupations the L_r(w)v_w term is zero.
+Both tests use the physical warm energy on the full state and
+on its own cold pinch. The first test keeps the conditional
+deficits in full rather than using the coefficient difference.
+
+4. Bounds uniform in the odds and the cold occupation
+
+For R>=16, the explicit low- and middle-q derivation below bounds
+B_R(q,v)>-33/2500 on the closed interval [0,7/20]. On [7/20,1],
+including the common endpoint, Theory #202 Theorem 40.1 and §40.4
+bound the actual active remainder E_R(rho)-alpha[k_R(q)+H]
+strictly above gamma_R/2 at the exact coefficient.
+
+For t=R, abbreviate gamma=gamma_R. Elementary expansion gives
+
+    f_R(q)/gamma = c+R^2 q(1-omega)+R q(1-omega^2)-d q,
+    c = 1-(alpha/gamma)log(1+R^(-3)),
+    d = R(4R+2)/(R^2+R+1) < 4.                               (8)
+
+We have c>22/25 and alpha/gamma>(18/11)R^2 for R>=16.
+For c use log(1+x)<=x and alpha<=alpha(16)<13/50. For the
+reciprocal estimate use (R^2-1)/(R^2+R+1)>9/10 and
+log R <= (11/60)R. The ratio is increasing for R>=16 and
+the logarithm bound follows from its value at 16 and differentiation.
+
+If 0<=q<=1/65, then q omega <= q^(2/3)<1/16 and
+q omega^2 <= q^(1/3)<1/4, using continuous products at zero.
+Also c-dq>0. Dropping the favorable terms of (8) yields
+
+    f_R(q) > -(9/4)[1/(16 R)+1/(4 R^2)] > -33/2500.
+
+Since the two added terms of B_R are nonnegative, this proves the
+small-q estimate.
+
+Suppose 1/65<=q<=7/20. Then 1<=omega<=4. In particular
+
+    L_R(q)/(2 alpha)
+      <= (11/108)[5+17/16] = 1067/1728
+       < 309/500 < log(13/7) <= h'(q).
+
+The strict logarithm inequality follows by expanding the log in
+z=((13/7)-1)/((13/7)+1)=3/10. Its first two terms
+2z+2z^3/3 equal 309/500 and the later terms are positive.
+If v<=q/2, the tangent inequality at q for the concave h gives
+alpha(h(q)-h(2v)) >= alpha h'(q)(q-2v). If v>=q/2, L_R(q)v
+alone is at least L_R(q)q/2. Hence
+
+    B_R(q,v) >= f_R(q)+L_R(q)q/2
+      >= gamma [c-dq + R^2(q-(5/6)q omega)
+                         + R(q-(5/6)q omega^2)].             (9)
+
+In (9) we dropped the positive inverse powers of omega. For
+k=1,2 and b_1=3/40, b_2=21/80, we have
+(5/6)q omega^k <= q+b_k. Indeed put a=(3-k)/3 and b=k/3.
+Weighted AM-GM on ((1+b_k)/a)q and (b_k/b)(1-q) gives it
+because [((1+b_k)/a)^a (b_k/b)^b]^3 > (5/6)^3 in each case.
+Finally c-dq > -13/25. Inserting these bounds into (9) yields
+a loss of at most
+
+    (9/4)[(3/40)/16 + (21/80)/16^2 + (13/25)/16^3]
+         = 2691/204800 < 33/2500.
+
+Thus (6) bounds the actual cold remainder strictly above -33/2500
+on [0,7/20]. Theorem 40.1 and §40.4 of #202 give the stronger
+bound on that same actual remainder on [7/20,1], including 7/20.
+
+For w>=1/5 and t>=2, e_t(w) is nondecreasing in w and t.
+For the first statement, e_t is convex by its expansion as an
+affine function minus positive multiples of two concave weighted
+geometric means. Its minimum is zero at (1+t^3)^(-1)<=1/9.
+For the second, for fixed w write the energy as
+
+    e_t(w)=(9/4) w (1-omega/t)^2(1+omega/t)/(1+t^(-3)),
+    omega=((1-w)/w)^(1/3) <= 4^(1/3) < 2.
+
+The derivative of (1-z)^2(1+z) on [0,1] is -1-2z+3z^2<=0.
+The ratio therefore increases as t increases, also at w=1.
+
+For 2<=r<=9/4, monotonicity of alpha gives
+theta>=1-alpha(16)/alpha(9/4)>11/25. For 9/4<=r<=4 it gives
+theta>=1-alpha(16)/alpha(4)=9/26, where
+alpha(16)=255/(1456 log 2), alpha(4)=15/(56 log 2).
+The rational replay verifies
+
+    (11/25)e_2(1/5) > 67/5000,
+    (9/26)e_(9/4)(1/5) > 67/5000.
+
+Thus C_r(P)+J_r^gain>=theta E_r(rho)>67/5000 by (3)-(4).
+Subtracting 33/2500 gives (A). No interior spectral regularity
+was used in this proof. If Wu's allowed cap beta is larger than
+3 log R, the same bound holds using alpha_3^*(beta), since
+alpha is decreasing and the full relative entropy is nonnegative.
+
+5. Exact complex fixtures and comparison with prior regions
+
+Use warm-first coordinates indexed from 0 to 3. Let
+V_ij(c,s,xi) act by [[c,-conj(xi)s],[xi s,c]] in the ordered
+plane (i,j), and as the identity on its orthogonal complement.
+For n a positive integer define the unitary
+
+    U_n = V_02(9999/10001,200/10001,1)
+          V_03((n^2-1)/(n^2+1),2n/(n^2+1),i)
+          V_23(24/25,-7/25,1) V_01(24/25,7/25,1).
+
+The fixture with roots x uses rho=U_n diag(x_i^3) U_n*/sum_i x_i^3.
+At (r,R)=(2,16), take the two instances
+
+    n=20,  x=(1/4,2/3,1/3,1),
+    n=40,  x=(1/6,1/2,1/3,1).
+
+These are both faithful, with rational real and imaginary parts.
+The replay verifies a nonzero imaginary triangle
+Im(rho_01 rho_12 rho_20) in the zero-based matrix indices, which
+is invariant under diagonal rephasing. For both states
+1/10<q<3/25 and 1/32<w<3/7. The first has 1/5<w<1/4, and
+the second has w<1/5. For each occupation pinch its two blocks
+are bounded below by I/1000 and [A,CC*] differs from zero.
+Matching would force A to commute with CC*. Under the fermionic
+swap on the cold pinch the first block is the same and C
+is right-multiplied by Z, so this particular obstruction is
+unchanged. In both cases the §40.3 scalar lower bound using
+log(1+2 sqrt(2v(1-2v))) in place of h(2v) is below -1/100.
+The §39.2 Frobenius-norm lower bound is also below -1/100, and
+the scalar warm remainder used for the benchmark tails is negative.
+
+Here ||tau-d_16||_op >= |q-1/4097| > 99/1000 > 2^(-13).
+Thus the fixed marginal and the uniform moving neighborhood fail.
+In the pointwise test (38.17), s=2^13||tau-d_16||_op>1, outside
+its admitted s<=1. The bound uses q>1/10 and 1/4097<1/1000.
+The measured q and w also miss the occupation tails of §40.4
+and the benchmark warm tails. Four distinct roots and the block
+tests above exclude the rank, repeated-middle, matched-bases,
+and block-diagonal cuts of §§35 and 39 and the classical-occupation
+argument. On both spectra the middle cube gap is larger than 1/12
+and the upper middle root is smaller than 3/4. The stated cone of
+§36 and the upper-root box §34.4 miss these spectra. In (36.2)
+even taking B>=16 arbitrary gives K_B<=3/(2*16^7) and
+mu<54/16^7, whereas the gap cost exceeds 3/8. The one- and
+two-small-root hypotheses of Theorems 11.1 and 4.1 fail already
+at 1/6>(1/(2*4097))^(1/3), since the first band uses
+mu(16)/36 with mu(16)<1/32. The sufficient marginal criterion
+quoted in §34.4 requires 2 alpha c(1/m)<=1, with
+m=(1/9) lambda_min(tau)<=1/18. Its function c is increasing and
+c(18)>2, while alpha(16)>1/4, so this test cannot apply here.
+In unnormalized root units let
+M=U_n diag(x_i)U_n*, X=G^(-1)MG^(-1). Then
+X_00,00 >= (1/6)(9*4097)^(1/3)>5, while
+Tr(DX)=Tr(D^(2/3)M)<=Tr(D^(2/3))<=4^(1/3)<2.
+Thus the centered observable X/Tr(DX) has operator-norm distance
+larger than one from the identity, outside the radius of §32.8.
+
+For n=40 the replay verifies the following intervals. The
+decimal endpoints denote exact rational numbers.
+
+    B_16(q,v)                 [-0.0036, -0.0034]
+    C_2(P)                     [0.0006,  0.0008]
+    J_2^gain                   [0.075,   0.076]
+
+Consequently the first bound of (7) exceeds 7/100. The sum of
+the first two lines is strictly negative. If the warm sign in
+cold-first coordinates is set to the commuting sign while
+keeping the state, reference, and cold term fixed, that same
+lower-bound expression is below -7/10000. The comparison changes
+the warm jump from Z tensor e to I tensor e. In the original
+warm-first frame the corresponding substitution is e tensor Z
+for e tensor I. Only the signed energy gain changes in this
+comparison, since both warm jumps have the same energy at the
+cold pinch. The negative signs reported here concern the
+sufficient lower-bound expression. Direct evaluation of the
+physical CAR deficit is greater than 17/100 for n=20 and
+greater than 1/10 for n=40.
+
+Run python3 -B replay.py. It uses integer and Fraction arithmetic,
+rational square/cube-root bisection, and the log series with
+a rational tail bound after binary rescaling. The global
+estimates use just the rational inequalities in uniform_bounds().
+For the fixtures the full-state energies come from the exact
+complex eigenframe and directed costs. The energy and entropy
+of each cold block use its two eigenvalues (a+b+-ell)/2, where
+ell=sqrt((a-b)^2+4|c|^2), and the high eigenvector's empty
+probability (1+(a-b)/ell)/2. The conditional entropy equals
+Tr P log P+h(q)+log(1+2^(-3))+3w log 2 by the same entropy
+chain rule. The v computation uses the exact weights of U_n
+and rational enclosures of the square roots of the state eigenvalues.
+
+6. Sources and scope
+
+Wu arXiv:2610.33686v1 (2.1), (2.4), Theorem 3.1,
+(3.20)-(3.27), and (3.54)-(3.55). Checked the v1 source excerpts
+in ../nontracial-ou-primary-source-check-20261117/source-evidence.json.
+https://arxiv.org/html/2610.33686v1#S3.E54
+
+Read ../wu-auxiliary-cubic-bound-20261202/proof.txt,
+../wu-full-marginal-sector-20261202/proof.txt,
+../wu-cold-marginal-stability-20261202/proof.txt, and
+../wu-benchmark-cold-gibbs-global-20261202/proof.txt. The
+benchmark warm tails also appear in
+../wu-separated-cubic-r2-R16-20261201/proof.txt.
+
+Searched the released Theory dev at
+2f04aebdd633f4f84484057b2577535e31a973ad, confirmed by the
+read-only GitHub API. Compared §§34-38 in the unequal-temperature
+volume and §§39-40 in the global sector and dimension-free volumes.
+Theory #187 is the benchmark, #191 the cold neighborhood, #194 the
+earlier marginal sectors and variable-marginal quadratic witness,
+and #202 the dimension-free occupation/matched-sector transfer.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+https://github.com/the-omega-institute/trureturing-source-theories/pull/191
+https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+
+Searched the main repository at 82678c5e0b2e1eb033bd90471e45b5191073110d
+in D5/S3/Quantum/Semigroups. Checked WuTwoTemperatureCubicPhysicalBridge
+and WuTwoTemperatureCubicDeficit for the signed embedding and
+near-rank certificate, WuCubicConditionalTensorization for the
+block-diagonal theorem, and WuCubicOccupationEnvelope,
+WuCubicDirectedOccupationCap, WuCubicCoupledCuts,
+WuCubicOccupationEntropyObstruction, and WuColdPinchingLocalization
+for the other occupation/coherence conditions. The released
+occupation estimates use h(q) and a trace-norm cap. The interior
+bound here uses the purification cap in (5) and the warm
+coefficient difference in (3) on the actual conditional states.
+
+The remaining unrestricted two-mode question outside the earlier
+sectors and (A) or (7) is open. In the bracket 2<=r<=4, R>=16 a
+hypothetical violation must have w<1/5, fail the signed test in
+(7), and survive the earlier cold tails and spectral/marginal
+cuts. The full original all-odds problem remains open.

@@ -1,0 +1,14 @@
+### 41.2. Sources and open domain
+
+The versioned primary source is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1. The normalization uses (2.1), (2.4), Theorem 3.1, (3.20)–(3.27), and (3.54)–(3.55). The source archive SHA-256 is `c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0` and its member `Arakiv2_copy.tex` has SHA-256 `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. Theory #194 supplies the signed conditional identity and prior marginal cuts. Theory #202 supplies the compression estimate and upper occupation bound for the actual active remainder. The purification estimate (5) and coefficient comparison (3) give the interior result. [Wu v1][wu41-wu] · [Pinned §39][wu41-39] · [Pinned §40][wu41-40]
+
+The 2 December 2026 independent audit records the source fingerprints, checks the strict constants and fixtures by an independent exact computation, and gives the clarifications incorporated here and in the corrected proof and replay. [Corrected author proof](../../wu-global-signed-cut-20261202/proof.txt) · [Exact replay](../../wu-global-signed-cut-20261202/replay.py) · [Independent audit](../../wu-global-signed-cut-audit-20261202/audit.txt)
+
+The unrestricted unequal-odds two-mode inequality and Wu's full conjecture remain open. Within $2\le r\le4,\ R\ge16$, any violation must have $w<1/5$, a negative first right side in (7), and $9/(50R^3)<q<7/20$ by Theorem 40.1. At $(2,16)$ it must also have $q>1/23000$ and $w>1/32$ and survive the applicable prior spectral and marginal tests. [Pinned §40][wu41-40] · [Pinned benchmark and cold neighborhood][wu41-prior]
+
+[wu41-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu41-39]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2b45645e96503a2d410bb344a002299d3464c7c3/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md
+[wu41-40]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2f04aebdd633f4f84484057b2577535e31a973ad/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+[wu41-prior]: https://github.com/the-omega-institute/trureturing-source-theories/blob/2f04aebdd633f4f84484057b2577535e31a973ad/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+[wu41-lieb]: https://doi.org/10.1016/0001-8708(73)90011-X
+

@@ -1,0 +1,30 @@
+### 41.1. Exact complex fixtures at $(r,R)=(2,16)$
+
+In zero-based warm-first coordinates let $V_{ij}(c,s,\xi)$ act by $\left(\begin{smallmatrix}c&-\bar\xi s\\\xi s&c\end{smallmatrix}\right)$ on the ordered plane $(i,j)$ and by the identity on its complement. Use
+
+$$
+U_n=V_{02}(9999/10001,200/10001,1)
+ V_{03}((n^2-1)/(n^2+1),2n/(n^2+1),i)
+ V_{23}(24/25,-7/25,1)V_{01}(24/25,7/25,1)
+$$
+
+and $\rho=U_n\operatorname{diag}(x_i^3)U_n^\ast/\sum_i x_i^3$. The pairs $(n,x)$ are $(20,(1/4,2/3,1/3,1))$ and $(40,(1/6,1/2,1/3,1))$. Both densities are faithful with rational real and imaginary parts. The replay verifies $\operatorname{Im}(\rho_{01}\rho_{12}\rho_{20})\ne0$ in matrix indices, which is invariant under diagonal rephasing. Both have $1/10<q<3/25$ and $1/32<w<3/7$. For $n=20$ one has $1/5<w<1/4$. For $n=40$ one has $w<1/5$.
+
+In each occupation pinch both diagonal blocks are bounded below by $I/1000$ and $[A,CC^\ast]\ne0$. A matched basis would force this commutator to vanish. For the cold pinch the fermionic swap preserves $A$ and right-multiplies $C$ by $Z$ relative to the ordinary swap, so the obstruction persists. For both states the §40.3 lower bound with $\log(1+2\sqrt{2v(1-2v)})$ in place of $h(2v)$ and the §39.2 Frobenius-norm lower bound fall below $-1/100$. The scalar warm remainder used for the benchmark tails is negative. [Pinned §39][wu41-39] · [Pinned §40][wu41-40]
+
+For the cold marginal $\tau$ one has $\|\tau-d_{16}\|_{\rm op}\ge |q-1/4097|>99/1000>2^{-13}$ by $q>1/10$ and $1/4097<1/1000$. This excludes the exact cold Gibbs marginal and the uniform moving neighborhood. In the pointwise test (38.17), $s=2^{13}\|\tau-d_{16}\|_{\rm op}>1$, outside its admitted $s\le1$. The occupations miss §40.4 and the benchmark warm tails. Four distinct roots and the block tests exclude the rank, repeated-middle, matched-bases, and block-diagonal cuts of §§35 and 39 and the classical-occupation argument.
+
+The middle cube gap exceeds $1/12$ and the upper middle root is below $3/4$. The §36 cone and the §34.4 upper-root box miss these spectra. In (36.2) even arbitrary $B\ge16$ gives $K_B\le3/(2\cdot16^7)$ and $\mu<54/16^7$, while the gap cost exceeds $3/8$. The one- and two-small-root hypotheses of Theorems 11.1 and 4.1 fail already at $1/6>(1/(2\cdot4097))^{1/3}$ since the first band uses $\mu(16)/36$ with $\mu(16)<1/32$. The sufficient marginal test quoted in §34.4 requires $2\alpha c(1/m)\le1$. Here $m=(1/9)\lambda_{\min}(\tau)\le1/18$, $c$ is increasing with $c(18)>2$, and $\alpha(16)>1/4$. In unnormalized root units take $M=U_n\operatorname{diag}(x_i)U_n^\ast$ and $X=G^{-1}MG^{-1}$. Then $X_{00,00}\ge(9\cdot4097)^{1/3}/6>5$, whereas $\operatorname{Tr}(DX)=\operatorname{Tr}(D^{2/3}M)\le\operatorname{Tr}(D^{2/3})\le4^{1/3}<2$. Thus $X/\operatorname{Tr}(DX)$ is at operator-norm distance greater than one from the identity, outside §32.8. [Pinned §§34–38][wu41-prior]
+
+For $n=40$, the replay gives rational enclosures
+
+| Term | Interval |
+| --- | --- |
+| $B_{16}(q,v)$ | $[-0.0036,-0.0034]$ |
+| $C_2(P)$ | $[0.0006,0.0008]$ |
+| $J_2^{\rm gain}$ | $[0.075,0.076]$ |
+
+The first two terms sum to a strictly negative value. With the CAR gain, the first lower-bound expression in (7) exceeds $7/100$. Replacing the warm jump by $I\otimes e$ in cold-first coordinates, equivalently $e\otimes Z$ in warm-first coordinates, preserves its energy at $P$. Keeping the same state, reference, and cold term, this substitution makes the lower-bound expression fall below $-7/10000$. These signs describe the certificates. The actual normalized CAR deficit exceeds $17/100$ for $n=20$ and $1/10$ for $n=40$. The independent audit also encloses the actual deficit of the substituted-jump $n=40$ example in $[318140579,318140580]/10^{10}$. [Independent audit, §7](../../wu-global-signed-cut-audit-20261202/audit.txt) · [Exact replay](../../wu-global-signed-cut-20261202/replay.py)
+
+Run `python3 -B docs/develop/wu-global-signed-cut-20261202/replay.py` from the repository root. The replay uses integer and rational arithmetic, rational square- and cube-root bisection, and a logarithm series with an explicit rational tail after binary rescaling. The full-state energies use the exact complex eigenframe and directed costs in (1). Each cold block uses eigenvalues $(a+b\pm\ell)/2$ with $\ell=\sqrt{(a-b)^2+4|c|^2}$ and high-eigenvector empty probability $(1+(a-b)/\ell)/2$. The conditional entropy is $\operatorname{Tr}P\log P+h(q)+\log(1+2^{-3})+3w\log2$ by the entropy chain rule. The coherence $v$ uses exact matrix weights and rational square-root enclosures of the eigenvalues. The check that the direct and split deficit intervals intersect checks interval consistency. Exact equality follows from (2).
+

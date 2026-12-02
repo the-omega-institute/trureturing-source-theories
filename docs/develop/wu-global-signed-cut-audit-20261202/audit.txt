@@ -1,0 +1,691 @@
+Independent audit of Wu's cubic CAR occupation sector
+2 December 2026
+
+Verdict and domain
+
+The proof of (A) and both inequalities in (7) check out. For two CAR spins,
+at s=3, every complex trace-one PSD rho with warm empty occupation w >= 1/5
+and every 2 <= r <= 4, 16 <= R < infinity satisfy Delta(rho) > 1/5000 at
+Wu's exact coefficient alpha_3^*(3 log R). The cold empty occupation q
+ranges over [0,1]. The theorem allows every rank, including arbitrary complex
+coherences and all degeneracies compatible with those occupations. It includes
+w=1/5, w=1, r=2, r=9/4, r=4, R=16, and q=0,1. The same bound also holds at
+every finite larger allowed cap beta >= 3 log R by monotonicity of alpha
+and D_rel(rho||D) >= 0. The endpoint R=infinity has a nonfaithful reference
+and lies outside the statement.
+
+In Wu's observable coordinates the strict lower bound is Tr(Y^3)/5000,
+where Y=D^(1/6) X D^(1/6) and w,q come from Y^3/Tr(Y^3). Every nonzero
+PSD X in the sector is covered, and X=0 has deficit zero. Equation (7) is a
+state-dependent sufficient test for all finite 1 <= r <= R, at any w,q and
+rank. Its right sides can have either sign. It reaches below w=1/5 for
+some states, including the n=40 example. The all-odds, all-occupation
+two-mode question remains open. Within the bracket of (A), a negative state
+would require w<1/5, a negative first right side in (7), and
+9/(50 R^3)<q<7/20 by #202. At the benchmark it also requires
+q>1/23000 and w>1/32 plus survival of the applicable marginal and spectral
+tests. The audit concerns the CAR theorem in the supplied proof.
+
+1. Source and normalization
+
+I fetched Wu's versioned source and used the v1 HTML numbering. The source
+is Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, 2610.33686v1, submitted 24 October 2026.
+Equations (2.1) and (2.4) give the entropy and Dirichlet conventions.
+Equations (3.20)-(3.27) give the occupation Gibbs states, signed twist and
+factorization. Theorem 3.1 is the sharp qubit inequality. Remark 3.15,
+(3.54)-(3.55), gives the target inequality for positive invertible inputs
+and the common cap, with 1 <= mu_j^4 <= exp(beta). Here mu_j^4=t^3 and
+s'=3/2, so ss'/4=9/8. The qubit theorem with h=(3/2)log t, after
+exchanging its two occupation labels, uses the same coefficient at
+the single-mode cap.
+
+Let a_t=(1+t^3)^(-1), b_t=t^3 a_t, e=|0><1| and Z=diag(1,-1).
+In warm-first order the jumps are J_r=e tensor I and J_R=Z tensor e.
+The product state is d_r tensor d_R, with d_t=diag(a_t,b_t).
+The two-state generator in Wu (3.26) has diagonal rates 2b_t, 2a_t
+and coherence decay rate 1. Thus a mode's positive generator is
+2a_t K_J+2b_t K_(J*), with K_J(X)={J*J,X}/2-J*XJ. The sign in the
+spectator jump follows from the diagonal parity unitary in (3.23)-(3.25),
+up to an irrelevant global phase.
+
+With G=D^(1/6), conjugation gives GJG^(-1)=t^(-1/2)J.
+The two sandwiched gains are -2a_t t J*YJ and -2b_t t^(-1)JYJ*.
+The occupation projections commute with G. Multiply by 9/8, trace
+against Y^2, and use cyclicity. With gamma_t=9/[4(1+t^3)], the resulting
+trace is the affine term gamma_t Tr Y^3(t^3 JJ*+J*J) plus
+the mixed terms -gamma_t t^2 Tr(Y^2 JYJ*) and
+-gamma_t t Tr(YJY^2J*). In a frame of Y the cost at target x and source y
+is gamma_t(t^3 x^3+y^3-t^2 x^2y-txy^2)=gamma_t(tx-y)^2(tx+y).
+The entropy is Tr(Y^3) D_rel(Y^3/Tr(Y^3)||D) by (2.1).
+Continuity of the powers and x log x at zero gives the PSD extension.
+G is invertible for each finite pair, and the inverse sandwich realizes
+every normalized state at unit cubic mass.
+
+At beta=3 log t, substitution into (3.55) gives
+alpha(t)=3(t^2-1)/[4(t^2+t+1)log t], extended by alpha(1)=1/2.
+Its reciprocal is (2 beta/9)[coth(beta/6)+coth(beta/3)].
+Each rescaled x coth x increases for x>0 since
+sinh(x)cosh(x)-x>0. Thus alpha decreases, including comparison with t=1.
+
+2. Actual conditional deficits and signed warm gain
+
+The fermionic swap F|ij>=(-1)^(ij)|ji> gives FJ_rF*=Z tensor e
+and FJ_RF*=e tensor I, with the cold reference placed first. Diagonal
+occupation projections exchange with the labels, so this leaves the
+physical values of q and w fixed. In this frame P=diag(A,B) averages
+rho and (Z tensor I)rho(Z tensor I). The inequality rho<=2P gives
+support inclusion. The trace of rho against a block-diagonal logarithm
+equals the trace of P against it on that support. With m=(q,1-q),
+sigma_i=P_ii/m_i and H=D_rel(rho||P), this proves
+D_rel(rho||D)=H+k_R(q)+sum_{m_i>0} m_i D_rel(sigma_i||d_r).
+An empty block has zero mass and contributes zero.
+
+At P, the warm jump has signs +e and -e on the two cold blocks.
+The two signs cancel on each block in each mixed trace. Degree-one
+homogeneity gives E_r(P)=sum m_i E_r(sigma_i;e). Hence (2) follows with
+the actual conditional deficit C_r(P) and J_r^gain=E_r(rho)-E_r(P).
+Lieb joint concavity applies to each pair of complementary powers in
+the mixed traces. For fixed jump, E_r is therefore convex on PSD states.
+Cold parity commutes with the signed warm jump, so the two states in the
+average defining P have identical warm energies. Jensen gives J_r^gain>=0.
+
+More explicitly, if F_p=(rho^p)_01 in cold-first coordinates, the mixed
+trace Tr(rho^p J rho^(1-p) J*) for J=diag(e,s e) contains the two diagonal
+block terms and 2s Re Tr(F_p e F_(1-p)* e*), for s in {+1,-1}. This
+term changes sign between the commuting warm jump and the physical CAR
+jump, and vanishes at P. It gives the sign change with the state and
+cold jump fixed that the fixture tests. In warm-first coordinates that
+comparison uses e tensor I and e tensor Z.
+
+Theorem 3.1 in these conventions gives alpha(r) D_rel(sigma||d_r)
+<= E_r(sigma;e) also on singular sigma by continuity. For
+theta=1-alpha(R)/alpha(r) in [0,1), the conditional contribution obeys
+C_r(P)>=theta E_r(P). Add J_r^gain to give
+C_r(P)+J_r^gain>=theta E_r(rho)+(1-theta)J_r^gain.
+This proves (3), including r=R where theta=0. The identity, convexity
+and nonnegativity already appear in #194 §39.1 and #202 Lemma 40.3.
+The quantitative use of the difference of the two qubit coefficients
+on the actual conditional energies is the extra step here.
+
+3. Cold energy and pinching entropy
+
+For the selected mode J=e tensor I, the mixed traces are products of
+the 00 compression of rho^p and the 11 compression of rho^(1-p).
+Write v=||(sqrt rho)_01||_HS^2. For a vector in either occupation block
+write x=<rho>, y=<sqrt rho>. Hölder in its spectral measure gives
+<rho^(2/3)> <= x^(1/3)y^(2/3), and (x+y^2)/2>=sqrt(x)y gives a
+deficit at least (x-y^2)/2 from the local 3/2 power of the compression.
+The power mean similarly gives <rho^(1/3)>^3<=y^2. The variance
+x-y^2 contains the squared norm of the component of sqrt(rho) outside
+the block. Summing in the relevant compression eigenbases gives
+Tr[((rho^(2/3))_ii)^(3/2)]<=m_i-v/2 and
+Tr[((rho^(1/3))_ii)^3]<=m_i-v. In particular v<=min(u,1-u) for the
+selected mass u.
+
+Schatten Hölder gives the bounds on the two mixed traces as the
+weighted geometric means in proof (4). At (u,1-u), the decrement
+(v/2,v) in the first mean gives tangent loss
+v(omega+omega^(-2))/3. The decrement (v,v/2) in the second gives
+v(omega^(-1)+omega^2)/3. This recovers E_t>=e_t+L_t v, where
+L_t=3K_t with K_t as in #202 §40.3. At u=0 or 1 the PSD block
+decomposition has one zero block and zero coherence. The mixed traces
+vanish and E_t=e_t. These endpoint conventions also work as limits
+since v<=min(u,1-u).
+
+Copying occupation to a register gives H<=h(u) by Araki-Lieb.
+For the other cap, H is the Holevo information of the two equally
+weighted states rho and U rho U, where U is the selected parity. Their
+vectorized square-root purifications have unit norms and real overlap
+Tr(sqrt(rho) U sqrt(rho) U)=1-4v>=0. The inequality follows from the
+product trace of two PSD matrices. The overlap follows by changing the
+sign on the two off-diagonal blocks. The two-dimensional Gram matrix
+gives the mixture's eigenvalues (1+-overlap)/2 and the remaining
+eigenvalues are zero. Its Holevo information is h(2v). Data processing
+under partial trace proves H<=h(2v). This gives 0<=v<=1/4 and also
+covers v=0,1/4 and singular matrices. The two-variable function in #202
+§40.3 uses b(v)=log(1+2 sqrt(2v(1-2v))). The new h(2v) cap improves
+that scalar function because Shannon entropy is bounded by Renyi
+entropy of order 1/2, or directly by concavity of log applied to
+the mean of p_i^(-1/2) with probabilities p_i.
+
+Since k_R(q)+h(q)=log(1+R^(-3))+3q log R, these inequalities give
+B_R(q,v) in (6). At q=0,1 it is f_R(q) with v=H=0. Combining the
+cold bound with the exact split, (3) and the selected warm energy
+bound proves both sides in (7) on their entire stated domain. If
+w=0 or 1 the warm coherence term is interpreted as zero.
+
+4. Uniform constants and all occupation boundaries
+
+Writing omega=((1-q)/q)^(1/3), expand e_R/gamma_R as
+1+(R^3-1)q-R^2 q omega-R q omega^2. Subtraction of the field gives
+the form c+R^2 q(1-omega)+R q(1-omega^2)-d q in (8), because
+d=R(4R+2)/(R^2+R+1)<4. Independently, alpha(16)<13/50 and
+(4/9)(13/50)(1+16^(-3))<3/25 give c>22/25.
+The increasing ratio (R^2-1)/(R^2+R+1) is >9/10 at R=16, and
+log R < (11/60) R follows from its value at 16 and derivative.
+Together they give alpha(R)/gamma_R>(18/11)R^2.
+
+For 0<=q<=1/65, q omega<1/16 and q omega^2<1/4 using
+(1/65)^(2/3)<1/16 and (1/65)^(1/3)<1/4. Their products have value
+zero at q=0. We have c-dq>0. Dropping the positive q terms bounds
+the loss strictly by (9/4)(1/(16R)+1/(4R^2)), at most 45/4096.
+In particular q=0 satisfies the inequality, with the cold remainder
+actually equal to gamma_R c>0.
+
+For 1/65<=q<=7/20, 1<=omega<=4. Therefore
+L_R/(2 alpha)<=(11/108)(5+17/16)=1067/1728<309/500<log(13/7)<=h'(q).
+If v<=q/2, concavity gives h(q)-h(2v)>=h'(q)(q-2v), so the
+entropy improvement plus L_R v is at least L_R q/2. If v>=q/2
+the same bound follows from the energy term alone. The rational
+weights in the two AM-GM bounds have products
+(129/80)^2(9/40) and (303/80)(63/160)^2, both > (5/6)^3.
+In fact for k=1,2 and a=(3-k)/3, b=k/3, the weighted arithmetic
+mean of ((1+b_k)/a)q and (b_k/b)(1-q) is q+b_k. This bounds
+(5/6)q omega^k from above with b_1=3/40 and b_2=21/80.
+After adding L_R q/2, drop the positive inverse powers and use
+c-dq>-13/25. The magnitude of the possible negative contribution
+is strictly below
+(9/4)[(3/40)/16+(21/80)/16^2+(13/25)/16^3]
+=2691/204800<33/2500. Both low-q calculations include q=1/65,
+and this one includes q=7/20.
+
+For q>=7/20, prior #202 Theorem 40.1 and §40.4 give the actual
+active remainder E_R-alpha(k_R+H)>gamma_R/2 at selected odds equal to
+the cap R. This is stronger than the estimate needed in (A). I also
+checked the high-q argument independently. On [7/20,13/25], the prior
+b(v) satisfies h(q)>=h(7/20)>log(191/100)>b(29/200). The exact
+tests are (20/7)^7(20/13)^13>(191/100)^20 and
+2(29/200)(1-2(29/200))<(91/200)^2. For 0<v<=29/200 we have
+b'(v)>=2(1-4(29/200))>1/2, since the radical denominator in the
+derivative is at most one. Both omega sums in L_R are >=3/2^(2/3)>15/8
+so L_R>=(5/8)gamma_R(R^2+R)=ell_R, and ell_R<alpha/2 via
+(5/8)(1+1/16)<9/11. The energy and entropy terms then give at least
+ell_R*(29/200). For q>=7/20, omega<123/100, giving
+d[q(1-omega)]/dq>=9/50 and d[q(1-omega^2)]/dq>0 on the interior.
+Thus f_R increases there. At q=7/20,
+(f_R+ell_R*(29/200))/gamma_R is strictly greater than
+(81/8000)R^2-(8889/100000)R-13/25, an increasing quadratic
+starting at 4061/6250>1/2. For q>=13/25, omega<=39/40 gives
+f_R/gamma_R>22/25+q(R^2/40-4)>1/2, also at q=1 by direct
+substitution using continuous products. This argument takes q=7/20
+and q=13/25 with inclusive inequalities.
+
+For w>=1/5, expanding e_t(w) makes it affine minus positive
+multiples of concave weighted geometric means. Its zero minimum is at
+1/(1+t^3), at most 1/9 for t>=2. Convexity gives monotonicity in w.
+For fixed w, (1-z)^2(1+z) is nonincreasing on 0<=z<=1,
+where z=((1-w)/w)^(1/3)/t. Dividing by 1+t^(-3) preserves
+monotonicity in t because this positive denominator decreases and
+the numerator is nonnegative. This includes w=1. On 2<=r<=9/4,
+theta>=1-alpha(16)/alpha(9/4)>11/25. On 9/4<=r<=4,
+theta>=1-alpha(16)/alpha(4)=9/26 with
+alpha(16)=255/(1456 log 2), alpha(4)=15/(56 log 2).
+The two endpoint products, both >67/5000, are enclosed in the exact
+computation below. The cold remainder is >-33/2500 throughout
+[0,1], and C_r(P)+J_r^gain>67/5000 uniformly. The difference is
+1/5000. All quantifiers follow directly from these inequalities.
+
+5. Replay, fixtures and overlap with prior results
+
+The supplied replay exited zero under Python 3.9.6 with assertions
+enabled. Its interval arithmetic is outward by rational operations
+on corners, with monotone root and log evaluation at interval endpoints.
+The log tail in unit_log is valid on z in [0,1/3] by replacing each
+omitted odd denominator by the first one. Binary rescaling handles
+negative shifts with the right interval orientation. The 2x2 formula
+for the upper eigenvalue's occupation uses the projection
+(A-lambda_low I)/(lambda_high-lambda_low). The pinched entropy field
+and warm energy agree with the block formula in §2 of this audit.
+The code defines v and both CAR jumps in the warm-first frame. It also
+compares the two full CAR deficit expressions via interval intersection.
+The algebraic identity in §2 of this audit establishes their equality.
+
+The independent checker below uses exact Gaussian-rational matrices
+and traces in the occupation frame, without importing replay.py.
+It evaluates the cold-pinched block powers by polynomial
+interpolation, uses scaled integer floor roots, and encloses logs
+by -log(1-z)=sum z^k/k after reducing the argument to [1,2].
+It checks exact rational inequalities or outward-rounded intervals.
+The output intervals in §7 use denominator 10^10. The tightest
+advertised warm product is enclosed in [0.0134356550,0.0134356551].
+For independent hand verification, 1587401/10^6 < 4^(1/3) <
+1587402/10^6. In the polynomial
+(share gamma_t/5)(t^3+4-t^2 omega-t omega^2) the upper root endpoint
+gives the rational lower bounds printed below, each >67/5000.
+
+For n=20, 1/5<w<1/4, the full CAR deficit exceeds 17/100, and the
+first RHS of (7) exceeds 0.139. For n=40, w<1/5, the two unsigned
+addends B_16 and C_2 have sum in [-0.0028085000,-0.0028084999].
+The CAR warm gain is in [0.0752177554,0.0752177555], and the first RHS
+of (7) is in [0.0724092555,0.0724092556]. Changing the relative
+warm-jump sign gives [-0.0007785119,-0.0007785118] for that same
+sufficient expression. The direct deficit is positive with either warm
+jump. In particular the n=40 direct CAR deficit exceeds 1/10. The
+difference in signs is a difference in certificates.
+
+At (2,16), #194's cold-only benchmark cuts are q<=1/23000 or
+q>=7/15. #202 moves the upper cut to q>=7/20, keeps the benchmark
+lower cut, and provides the scaled cold cuts for R>=16. The prior
+variable-marginal warm tails are w<=1/32 and w>=3/7 at the benchmark.
+The audited uniform theorem covers the full complex PSD occupation
+fibers with 1/5<=w<3/7 and 1/23000<q<7/20 at that benchmark,
+including interior states outside the prior sufficient hypotheses.
+Some states in those fibers are also covered by prior tests.
+#194 §39.5 concerns a distinct quadratic lower test on a warm-pinch
+ray and already retains the true signed energy in the exact deficit.
+#202 already controls the actual cold remainder on its cuts and
+retains the true conditional states and signed gain. The audited
+extension combines the square-root purification entropy bound
+with the warm coefficient difference and the interior scalar estimate.
+
+Both fixtures have 1/10<q<3/25 and 1/32<w<3/7. The independent
+calculation confirms the prior §39.2 and §40.3 scalar lower bounds
+below -1/100 and the benchmark warm tail scalar below zero. These are
+failures of those sufficient bounds. The two states each have a nonzero
+imaginary triangle invariant under diagonal rephasing and a nonzero
+C in each pinch. The exact [A,CC*] obstruction in each pinch excludes
+the matched-bases hypothesis of #194 §39.3 and #202 §40.5. The cold
+fermionic swap only right-multiplies the ordinary reordered C by Z,
+leaving CC* unchanged. The four diagonal blocks per fixture exceed
+I/1000 and hence the #194 near rank-one block hypothesis also fails.
+The smallest root is >=1/6, all four roots are distinct, and their
+middle cube gaps are 7/27 and 19/216. Together with the roots given
+in the proof these check the exclusions for the one- and two-small-root
+conditions, repeated-middle sector, spectral box and cone. For the more
+general (36.2), B>=16 gives K_B<3/(2*16^7). At (2,16) use log 2<1
+to bound delta=3 log 2 and log r+delta/4=(7/4)log 2, so
+mu<54/16^7 and the subtraction exceeds 3/8. The marginal criterion of
+§34.4 fails since m<=1/18, alpha(16)>1/4 and c(18)>2. The large
+observable entry and the Jensen trace bound in proof lines 325-330
+exclude the relative radius in §32.8. The fixed Gibbs marginal and
+moving-neighborhood checks are quantified in the repair below.
+These comparisons are to the named hypotheses and pinned publications.
+
+6. Requested exact edits to the supplied text and replay
+
+No change to a theorem, threshold or energy formula is needed.
+The following edits make the dependencies and the replay checks explicit.
+
+- proof.txt lines 307-309. Replace the neighborhood exclusion with
+  "Here ||tau-d_16||_op >= |q-1/4097| > 99/1000 > 2^(-13).
+  Thus the fixed marginal and the uniform moving neighborhood fail.
+  In the pointwise test (38.17), s=2^13||tau-d_16||_op>1, outside
+  its admitted s<=1." The bound uses q>1/10 and 1/4097<1/1000.
+- proof.txt lines 190-194 and 245-246. State that the explicit
+  low- and middle-q derivation bounds B_R on the closed interval
+  [0,7/20], and that the cited theorem bounds the actual active
+  remainder on [7/20,1], including the common endpoint. This names
+  the quantity used in the final subtraction.
+- replay.py lines 287-289 and 299-306. Describe the intersection
+  assertion as an interval consistency check and cite the exact identity
+  (2) for equality. Add assert (score+conditional).hi < 0 in the n=40
+  branch to check the claimed sign before the warm gain explicitly.
+  The existing interval assertions already imply that sign.
+
+Source attribution and fingerprints
+
+Wu official archive https://arxiv.org/src/2610.33686v1
+SHA-256 c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0
+Arakiv2_copy.tex, 119020 bytes
+SHA-256 c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c
+Numbering and target https://arxiv.org/html/2610.33686v1#S3.E54
+The live source member agrees with the separately preserved
+nontracial-ou-primary-source-check-20261117/source-evidence.json.
+
+Theory #194 squash merge 2b45645e96503a2d410bb344a002299d3464c7c3.
+I read §§39.1-39.6 from WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md.
+Git blob 86f4ebddecf6e297f8d8745c813d1fed79069c43
+SHA-256 a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e
+https://github.com/the-omega-institute/trureturing-source-theories/pull/194
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2b45645e96503a2d410bb344a002299d3464c7c3/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md
+
+Theory #202 squash merge 2f04aebdd633f4f84484057b2577535e31a973ad.
+I read §§40.1-40.5 and the scope of §§40.6-40.9 from
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md.
+Git blob 4109a4bb9daaa541f14748b0869c23413475ba4a
+SHA-256 5d2e9c5e5c0b222ff0c91ed8481948409df617e716ee3ea04e01872ff849c959
+https://github.com/the-omega-institute/trureturing-source-theories/pull/202
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2f04aebdd633f4f84484057b2577535e31a973ad/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+
+I checked the older comparison hypotheses in
+WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md at the #202 pin,
+including Theorems 4.1, 11.1, 32.8, §§34-38 and the benchmark tails.
+Git blob 65af419b7e0b622c9aa4d2e8a42b0459e6900bb3
+SHA-256 a9000f55c27033736b5c12f72f6a50c0948b778b450733cee3cbb7e3c7616a86
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2f04aebdd633f4f84484057b2577535e31a973ad/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+The latter contains the Theory #187 benchmark and #191 neighborhood.
+Read-only GitHub metadata confirms the two merges. At audit time dev
+was ea142768b5be2ea7a71f2e3a386af704f89d9d57, one commit past #202
+(#203 on adaptive mixed DC inference), with no Wu cubic paths changed.
+Local source bytes matched the specified blobs. Relative novelty here
+is assessed against the cited Theory records.
+
+Lieb joint trace concavity is from Elliott H. Lieb, Convex Trace
+Functions and the Wigner-Yanase-Dyson Conjecture, Adv. Math. 11 (1973).
+https://doi.org/10.1016/0001-8708(73)90011-X
+
+Audited proof.txt SHA-256
+6610e071b2c84a60fd052ea0f3710f16b11139af90334418d4355e16a52b7709
+Audited replay.py SHA-256
+4f44e2fa54330a8aac1a00ee0cdd1bcf668be535cc9cc4ee4db0d7c271a7d00a
+
+7. Independent exact computation
+
+The following output comes from the code in §8. All integer interval
+endpoints in the table are divided by the printed denominator.
+
+warm endpoint 2       [134356550, 134356551] / 10000000000
+  rational lower 839714948589/62500000000000
+warm endpoint 9/4     [211800575, 211800576] / 10000000000
+  rational lower 136464821149671/6443125000000000
+alpha(16)             [2526698045, 2526698046] / 10000000000
+theta at 9/4          [4409973735, 4409973736] / 10000000000
+log(13/7)             [6190392084, 6190392085] / 10000000000
+c(18)                 [33312057972, 33312057973] / 10000000000
+n=20
+q                     [1178594785, 1178594786] / 10000000000
+w                     [2377925822, 2377925823] / 10000000000
+v                     [483365803, 483365804] / 10000000000
+B                     [-15435189, -15435188] / 10000000000
+Cwarm                 [421615283, 421615284] / 10000000000
+Jwarm                 [984588498, 984588499] / 10000000000
+Jwrong                [52036264, 52036265] / 10000000000
+B+C                   [406180095, 406180096] / 10000000000
+B+C+Jwarm             [1390768594, 1390768595] / 10000000000
+B+C+Jwrong            [458216359, 458216360] / 10000000000
+actual cold remainder [319922326, 319922327] / 10000000000
+full CAR              [1726126108, 1726126109] / 10000000000
+full swapped warm     [793573874, 793573875] / 10000000000
+#202 lower bound      [-128952883, -128952882] / 10000000000
+#194 lower bound      [-168293954, -168293953] / 10000000000
+warm tail scalar      [-976462622, -976462621] / 10000000000
+n=40
+q                     [1104627858, 1104627859] / 10000000000
+w                     [1130925852, 1130925853] / 10000000000
+v                     [468517420, 468517421] / 10000000000
+B                     [-34952555, -34952554] / 10000000000
+Cwarm                 [6867554, 6867555] / 10000000000
+Jwarm                 [752177554, 752177555] / 10000000000
+Jwrong                [20299880, 20299881] / 10000000000
+B+C                   [-28085000, -28084999] / 10000000000
+B+C+Jwarm             [724092555, 724092556] / 10000000000
+B+C+Jwrong            [-7785119, -7785118] / 10000000000
+actual cold remainder [290973144, 290973145] / 10000000000
+full CAR              [1050018253, 1050018254] / 10000000000
+full swapped warm     [318140579, 318140580] / 10000000000
+#202 lower bound      [-127071411, -127071410] / 10000000000
+#194 lower bound      [-162390266, -162390265] / 10000000000
+warm tail scalar      [-891607048, -891607047] / 10000000000
+
+
+8. Reproduction
+
+Run the supplied replay with python3 -B ../wu-global-signed-cut-20261202/replay.py.
+To reproduce the independent computation with Python and SymPy 1.14.0,
+extract the Python block from this file and pipe it to python3 -B.
+One command is sed -n '/^BEGIN PYTHON$/,/^END PYTHON$/{ /^BEGIN PYTHON$/d; /^END PYTHON$/d; p; }' audit.txt | python3 -B.
+
+BEGIN PYTHON
+from fractions import Fraction as F
+from sympy import I, Rational, diag, eye, integer_nthroot, zeros
+
+DEN = 10**32
+
+class Box:
+    def __init__(self, lo, hi=None):
+        lo, hi = F(lo), F(lo if hi is None else hi)
+        self.lo = F(lo * DEN // 1, DEN)
+        self.hi = F(-(-hi * DEN // 1), DEN)
+        assert self.lo <= self.hi
+
+    def __add__(self, other):
+        other = box(other)
+        return Box(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Box(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-box(other))
+
+    def __rsub__(self, other):
+        return box(other) + (-self)
+
+    def __mul__(self, other):
+        other = box(other)
+        products = [a*b for a in (self.lo, self.hi) for b in (other.lo, other.hi)]
+        return Box(min(products), max(products))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = box(other)
+        assert other.lo > 0
+        return self * Box(1/other.hi, 1/other.lo)
+
+def box(x):
+    return x if isinstance(x, Box) else Box(x)
+
+def radical(x, k):
+    x = box(x)
+    assert x.lo >= 0
+    def floor_root(y):
+        a = F(y) * DEN**k
+        n, _ = integer_nthroot(a.numerator // a.denominator, k)
+        assert n**k <= a < (n+1)**k
+        return n
+    return Box(F(floor_root(x.lo), DEN), F(floor_root(x.hi)+1, DEN))
+
+def series(y):
+    assert 1 <= y <= 2
+    z = 1 - 1/y
+    partial = sum(z**k/k for k in range(1, 65))
+    return Box(partial, partial + z**65/(65*(1-z)))
+
+LOG2 = series(F(2))
+
+def ln(x):
+    def at(y):
+        n = 0
+        while y < 1:
+            n -= 1
+            y *= 2
+        while y > 2:
+            n += 1
+            y /= 2
+        return series(y) + n*LOG2
+    x = box(x)
+    assert x.lo > 0
+    return Box(at(x.lo).lo, at(x.hi).hi)
+
+def h(x):
+    return -x*ln(x) - (1-x)*ln(1-x)
+
+def g(t):
+    return F(9,4)/(1+t**3)
+
+def a(t):
+    t = F(t)
+    return Box(F(3,4)*(t*t-1)/(t*t+t+1))/ln(t)
+
+def e(t, q):
+    z = radical((1-q)/q, 3)
+    return g(t)*q*(t**3 + (1-q)/q - t*t*z - t*z*z)
+
+def display(name, value):
+    value = box(value)
+    n = 10**10
+    lo, hi = value.lo*n//1, -(-value.hi*n//1)
+    print(f'{name:<21} [{lo}, {hi}] / {n}')
+
+def inside(x, lo, hi):
+    assert F(lo) < x.lo and x.hi < F(hi)
+
+def scalar_checks():
+    assert F(1,4) < a(16).lo <= a(16).hi < F(253,1000)
+    assert 1-a(16).hi/a(F(9,4)).lo > F(11,25)
+    assert F(4,9)*F(13,50)*(1+F(1,4096)) < F(3,25)
+    assert ln(16).hi < F(44,15)
+    assert F(255,273) > F(9,10)
+    assert F(1,65)**2 < F(1,16)**3 and F(1,65) < F(1,4)**3
+    small = F(9,4)*F(5,1024)
+    mid = F(9,4)*(F(3,640)+F(21,20480)+F(13,102400))
+    assert small == F(45,4096) < F(33,2500)
+    assert mid == F(2691,204800) < F(33,2500)
+    assert F(1067,1728) < F(309,500) < ln(F(13,7)).lo
+    assert (F(129,80)**2)*F(9,40) > F(125,216)
+    assert F(303,80)*F(63,160)**2 > F(125,216)
+    assert F(255,1456)/F(15,56) == F(17,26)
+    # Direct polynomial lower bounds with a common integer cubing certificate.
+    omega_lo, omega_hi = F(1587401,10**6), F(1587402,10**6)
+    assert omega_lo**3 < 4 < omega_hi**3
+    for t, share in ((2,F(11,25)), (F(9,4),F(9,26))):
+        lower = share*g(t)/5*(t**3+4-t*t*omega_hi-t*omega_hi**2)
+        assert lower > F(67,5000)
+        display(f'warm endpoint {t}', share*e(t,F(1,5)))
+        print('  rational lower', lower)
+    assert F(67,5000)-F(33,2500) == F(1,5000)
+    display('alpha(16)', a(16))
+    display('theta at 9/4', 1-a(16)/a(F(9,4)))
+    display('log(13/7)', ln(F(13,7)))
+    rho_bound = (18*ln(18)-17)/((radical(18,2)-1)*(radical(18,2)-1))
+    assert rho_bound.lo > 2
+    display('c(18)', rho_bound)
+    # #202 upper cut, independent numerical premises.
+    q0, q1, v0 = F(7,20), F(13,25), F(29,200)
+    assert F(123,100)**3 > (1-q0)/q0
+    assert F(39,40)**3 > (1-q1)/q1
+    assert (1/q0)**7 * (1/(1-q0))**13 > F(191,100)**20
+    assert 2*v0*(1-2*v0) < F(91,200)**2
+    assert F(5,8)*(1+F(1,16)) < F(9,11)
+    assert 3**3 > 2**2*F(15,8)**3
+    assert F(81,8000)*16**2 - F(8889,100000)*16 - F(13,25) == F(4061,6250) > F(1,2)
+    assert 2*16*F(81,8000) > F(8889,100000)
+
+def plane(i, j, c, s, phase):
+    A = eye(4)
+    A[i,i] = A[j,j] = c
+    A[j,i] = phase*s
+    A[i,j] = -phase.conjugate()*s
+    return A
+
+def jump(*entries):
+    J = zeros(4)
+    for i,j,s in entries:
+        J[i,j] = s
+    return J
+
+def gaussian_norm(z):
+    z = z.expand()
+    return F((z*z.conjugate()).expand())
+
+def fixture(xs, n):
+    xs = [Rational(x) for x in xs]
+    V = plane(0,2,Rational(9999,10001),Rational(200,10001),Rational(1))
+    V = V * plane(0,3,Rational(n*n-1,n*n+1),Rational(2*n,n*n+1),I)
+    V = V * plane(2,3,Rational(24,25),Rational(-7,25),Rational(1))
+    V = V * plane(0,1,Rational(24,25),Rational(7,25),Rational(1))
+    assert (V*V.H).expand() == eye(4)
+    M = (V*diag(*xs)*V.H).expand()
+    T = F(sum(x**3 for x in xs))
+    rho = (M**3/Rational(T)).expand()
+    assert (rho[0,1]*rho[1,2]*rho[2,0]).expand().as_real_imag()[1] != 0
+    q, w = F(rho[0,0]+rho[2,2]), F(rho[0,0]+rho[1,1])
+    assert F(1,10) < q < F(3,25) and F(1,32) < w < F(3,7)
+    # Full-state energy from direct traces in the occupation frame.
+    def energy(t,J):
+        linear = (M**3*(t**3*J*J.H+J.H*J)).trace()
+        mixed2 = (M**2*J*M*J.H).trace()
+        mixed1 = (M*J*M**2*J.H).trace()
+        return g(t)*F((linear-t*t*mixed2-t*mixed1).expand())/T
+    def block(A):
+        tr = F(A.trace())
+        determinant = F(A.det())
+        gap = radical(tr*tr-4*determinant,2)
+        l = (tr-gap)*F(1,2)
+        u = tr-l
+        assert l.lo > F(1,1000)
+        pl, pu = radical(l,3), radical(u,3)
+        a0, a1 = F(A[0,0]), F(A[1,1])
+        # Polynomial interpolation of the powers of A at its two eigenvalues.
+        def power_diag(z, low, high):
+            return low + (z-l)*(high-low)/gap
+        d0, d1 = power_diag(a0,pl,pu), power_diag(a1,pl,pu)
+        e0, e1 = power_diag(a0,pl*pl,pu*pu), power_diag(a1,pl*pl,pu*pu)
+        return g(2)*(8*a0+a1-4*e0*d1-2*d0*e1), l*ln(l)+u*ln(u)
+    Epin, phi_pin, coherence, v = 0, 0, 0, 0
+    for rows, cols in (([0,1],[2,3]), ([0,2],[1,3])):
+        A, B, C = rho.extract(rows,rows), rho.extract(cols,cols), rho.extract(rows,cols)
+        H = (C*C.H).expand()
+        assert (A*H-H*A).expand() != zeros(2)
+        for D in (A,B):
+            assert D[0,0] > Rational(1,1000)
+            assert (D-eye(2)/1000).det() > 0
+        if rows == [0,2]:
+            for D in (A,B):
+                EE, phi = block(D)
+                Epin += EE
+                phi_pin += phi
+            coherence = sum(gaussian_norm(C[i,j]) for i in range(2) for j in range(2))
+            for i in rows:
+                for j in cols:
+                    u = [0,0]
+                    for k in range(4):
+                        z = (V[i,k]*V[j,k].conjugate()).expand()
+                        coeffs = z.as_real_imag()
+                        mass_root = radical(F(xs[k]**3)/T,2)
+                        for axis in range(2):
+                            u[axis] += F(coeffs[axis])*mass_root
+                    v += u[0]*u[0]+u[1]*u[1]
+    al = a(16)
+    def field(t,p):
+        return ln(1+F(1,t**3))+3*p*ln(t)
+    z = radical((1-q)/q,3)
+    iz = Box(1)/z
+    L = g(16)/3*(256*(z+iz*iz)+16*(iz+z*z))
+    f = e(16,q)-al*field(16,q)
+    lower_old = f+L*v
+    B = lower_old+al*(h(q)-h(2*v))
+    oldfro = f + L*coherence/3
+    assert (h(q)-h(2*v)).lo > 0
+    assert ln(1+2*radical(2*v*(1-2*v),2)).lo > h(q).hi
+    assert ln(1+2*radical(2*coherence,2)).lo > h(q).hi
+    assert lower_old.hi < F(-1,100) and oldfro.hi < F(-1,100)
+    assert (e(2,w)-al*field(2,w)).hi < 0
+    Ew = energy(2,jump((0,2,1),(1,3,1)))
+    Ec = energy(16,jump((0,1,1),(2,3,-1)))
+    Ewrong = energy(2,jump((0,2,1),(1,3,-1)))
+    Cwarm = Epin-al*(phi_pin+h(q)+field(2,w))
+    Jwarm, Jwrong = Ew-Epin, Ewrong-Epin
+    phi_rho = sum(F(x**3)/T*ln(F(x**3)/T) for x in xs)
+    active = Ec-al*(field(16,q)-h(q)+phi_rho-phi_pin)
+    full = Ew+Ec-al*(phi_rho+field(16,q)+field(2,w))
+    assert active.lo > B.hi
+    assert Jwarm.lo > 0 and Jwrong.lo > 0
+    if n == 20:
+        assert F(1,5) < w < F(1,4) and full.lo > F(17,100)
+    else:
+        assert w < F(1,5) and full.lo > F(1,10)
+        inside(B,"-.0036","-.0034")
+        inside(Cwarm,".0006",".0008")
+        inside(Jwarm,".075",".076")
+        assert (B+Cwarm).hi < 0
+        assert (B+Cwarm+Jwarm).lo > F(7,100)
+        assert (B+Cwarm+Jwrong).hi < F(-7,10000)
+    print(f'n={n}')
+    for name, value in (("q",q),("w",w),("v",v),("B",B),("Cwarm",Cwarm),
+                        ("Jwarm",Jwarm),("Jwrong",Jwrong),("B+C",B+Cwarm),
+                        ("B+C+Jwarm",B+Cwarm+Jwarm),("B+C+Jwrong",B+Cwarm+Jwrong),
+                        ("actual cold remainder",active),("full CAR",full),
+                        ("full swapped warm",full+Ewrong-Ew),
+                        ("#202 lower bound",lower_old),("#194 lower bound",oldfro),
+                        ("warm tail scalar",e(2,w)-al*field(2,w))):
+        display(name,value)
+
+scalar_checks()
+fixture(('1/4','2/3','1/3','1'),20)
+fixture(('1/6','1/2','1/3','1'),40)
+END PYTHON
