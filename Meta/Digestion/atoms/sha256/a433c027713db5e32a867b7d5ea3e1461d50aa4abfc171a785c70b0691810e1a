@@ -1,0 +1,29 @@
+## 28. All noise scales and causal query budgets for the mass-coupled four-vertex port
+
+The conclusions below extend §27 beyond its strict reserve and its cubic scale. Fix a graph and fixed parameters $0<m_0<H$ and $\epsilon_0,\epsilon_1,\rho>0$. Write $L_+$ for the positive-graph Laplacian of §27, $L_-=UL_+U^\top$ for its reflection, $b=e_0$ for the raw port and $x=(-3,0,1,2)/\sqrt{14}$ for the target. A native parameter $(p,\alpha)$ belongs to the polytope
+
+$$
+\mathcal A=\{(p,\alpha):p_i\ge0,\ m=\mathbf 1^\top p\in[m_0,H],0\le\alpha_0\le\epsilon_0m, 0\le\alpha_1\le\epsilon_1m,-\rho m\le\alpha_2\le\rho m\}.
+$$
+
+The observation is $b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t)$ on $[0,T]$, with $|e(t)|\le\delta$ and $e$ Borel. The native parameter, label and single error curve are fixed before an independent private seed. A policy may choose Borel ages and stop based on that seed and its transcript. Repeated ages return the same value of this record. Write $R_N(T,\delta)$ for minimax expected absolute error for $x^\top p$ with hard cap $N$, and $R_\infty$ for the full-record risk.
+
+Use plus coordinates, with $\mathcal A_+=\mathcal A$ and $\mathcal A_-=\{(Up,\alpha):(p,\alpha)\in\mathcal A\}$. The reflection fixes $b,x,\mathbf 1$, so a known label $i$ uses $\mathcal C=\mathcal A_i-\mathcal A_i$ and the unknown label uses
+
+$$
+\mathcal C=\bigcup_{i,j\in\{+,-\}}(\mathcal A_i-\mathcal A_j).
+$$
+
+In each mixed component each endpoint retains its own native physical constraints. A positive uniform vector of interior mass and any strictly interior gains at that mass give a common interior point of $\mathcal A_+$ and $\mathcal A_-$. Every component of $\mathcal C$ is a compact convex polytope with zero in its interior.
+
+For a chord $z=(d,D)$ write $m_d=\mathbf 1^\top d$, $y=Pd=d-(m_d/4)\mathbf 1$, and $X(z)=x^\top y$. With $b_j=(-L_+)^j P b/j!$, the Taylor coefficients of $G_z(t)=b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2$ are
+
+$$
+\ell_0=b_0^\top y+m_d/4+D_0,\qquad
+\ell_1=b_1^\top y+D_1,\qquad
+\ell_2=b_2^\top y+D_2,\qquad
+\ell_j=b_j^\top y\quad(j\ge3).
+$$
+
+The centered Laplacian is invertible and $Pb$ is cyclic by the two nonzero off-diagonal entries of the centered Jacobi matrix. Hence $b_3,b_4,b_5$ are a basis of the centered space. The three calibration differences then let the first three jets vary freely as linear coordinates. The full six-jet map is onto and its kernel annihilates $X$.
+

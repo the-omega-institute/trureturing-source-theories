@@ -1,0 +1,195 @@
+Sharp noise scales for the positive four-vertex heat port with mass-coupled calibration
+2 December 2026
+
+Take the graph pair, parameter polytope A and bounded deterministic errors from
+../four-vertex-mass-coupled-causal-20261202/proof.txt, equations (1)–(5).
+Keep the same raw port b=e_0, target x, positive rates, mass slab
+0<=m0<=H with H>0, and strictly positive eps0, eps1, rho. This includes
+fixed total mass m0=H and any fixed positive-width slab, including slabs
+and boxes outside the previous strict physical reserve. The support of the record is the full [0,T].
+A fresh reading is a query of one Borel observation function whose error
+is fixed before the private seed.
+
+For a known label use the native heat matrix and K=A-A. For an unknown
+label use the plus heat matrix and the following
+finite union K in the coordinates of the plus matrix. Put A_+=A and
+A_-={(Up,alpha):(p,alpha) in A}, where U is the stated orthogonal
+reflection, extended by U1=1. Put K=union_(i,j in {+,-})(A_i-A_j).
+With either choice, each component is a compact convex polytope with
+0 in its interior relative to the ambient chord space. In the fixed-mass
+case that space is the mass-zero chord space. For the mixed components
+use a common strictly positive uniform p of admissible interior mass
+and strict interior gains. Use each endpoint’s own native physical
+inequalities in the mixed LPs. The minus change of coordinates preserves the target because
+Ux=x. For a chord z=(d,D) from K write m=1^T d and y=d-(m/4)1, and let
+G_z(t)=k(t)^T d+D_0+D_1 t+D_2 t^2 be its noiseless separation. The
+target separation is X(z)=x^T y. Define its Taylor coefficients by
+
+    ell_0=b_0^T y+m/4+D_0,      ell_1=b_1^T y+D_1,
+    ell_2=b_2^T y+D_2,          ell_j=b_j^T y (j>=3),
+    b_j=(-L)^j P b/j!.
+
+All Taylor remainders below are uniform on K for the fixed graph
+and calibration polytope. The map (ell_0,...,ell_5) is onto R^6.
+Indeed b_3,b_4,b_5 are a basis of the centered space because the
+centered L is invertible and Pb is cyclic. The D's then set the first
+three coordinates freely, even at fixed mass difference zero. In
+particular the entire signal and X vanish if all six jets vanish. This argument uses the three positive centered heat modes of the graph.
+
+Theorem. Let T tend to zero. For r in {0,...,5} and
+delta/T^r -> c in (0,infinity), the whole-record minimax expected
+absolute error tends to
+
+    (1/2) max { X(z) : z in K, ell_j(z)=0 (j<r),
+                        |ell_r(z)| <= B_r c },
+    B_0=2,   B_r=2^(2r) for r>=1.                              (1)
+
+For r>=1 the same leading value is attained by the r+1 fixed ages
+T*(1-cos(i*pi/r))/2, i=0,...,r. For r=0 the single age 0 suffices.
+For r in {1,...,5} and T^r << delta << T^(r-1), the limit is the
+same LP with ell_j=0 for j<r and no restriction on ell_r. The r
+fixed ages given by the extrema of degree r-1 suffice, with age 0
+in degree zero. If delta/T^5 tends to zero, the risk tends to
+zero with six fixed ages. If delta tends to infinity, the limit is
+half the diameter of the unobserved target even without queries.
+All claims hold with either known label or the label unknown. Every LP
+over a union is the maximum of the corresponding finite list of LPs
+over components. These statements describe all subsequential limits of
+the ratios even when the ratios oscillate.
+
+Proof. For any finite set S of ages, or the full record, the exact risk
+is one half the largest X(z) over z in K with
+sup_(t in S)|G_z(t)|<=2 delta. For the lower bound take the two chord
+endpoints and opposite errors of half the separation. For a finite
+S set the error to zero away from S. For the whole interval the errors
+are analytic. In either case the data agree on S with both endpoints
+and both errors fixed before the seed. For the upper bound, form the
+finite union of compact feasible parameter sets for the observed values,
+and return the midpoint of its extreme target values. Both extrema
+exist and the feasible diameter is bounded by the chord maximum.
+At fixed finite ages this defines a Borel estimator. On the feasible
+data set the maximum value is upper semicontinuous and the minimum
+value is lower semicontinuous by compactness and the closed constraints,
+also for the finite union. Extend by zero on infeasible data. For the
+full record its risk lies between the full-record chord bound and the
+risk of any finite fixed design. Equivalently the midpoint defines
+the full-record estimator directly with the data's uniform norm, for
+which the same closedness proof applies.
+
+In a critical regime r>=1 evaluate at the indicated r+1 normalized
+ages s_i. For a feasible chord its polynomial of degree at most r
+having coefficients T^(j-r) ell_j has values bounded by
+2 delta/T^r+O(T) on these nodes. Invert the Vandermonde matrix to
+bound its coefficients. Thus the lower-order ell_j vanish along a
+convergent subsequence of feasible chords. Its leading coefficient
+has absolute value at most 2^(2r-1)*(2 delta/T^r+O(T)).
+To see the sharp constant, the leading coefficient in Lagrange
+interpolation on the nodes is the alternating weighted sum with
+weights w_i=1/product_(k ne i)(s_i-s_k). The alternating signs of
+the Chebyshev polynomial C_r(2s-1) agree with the signs of w_i.
+Its leading coefficient is 2^(2r-1). Therefore sum |w_i| is exactly
+that number. At r=0 the bound follows from the age-zero reading.
+Compactness and a maximizer for each finite observation problem imply
+the upper bound in (1) for every sequence.
+
+For the lower bound fix a maximizing z_0 of the limiting LP in a
+chosen component K_ij. Contract it by 1-epsilon with a fixed
+0<epsilon<1. The contracted chord z' has a neighborhood inside the
+component. Choose a linear right inverse of all six jets with mass difference
+zero and use it for changes in the first r jet coordinates. Vary only the first r jets of z' by amounts O(T)
+so that on normalized ages the Taylor polynomial through degree r,
+after division by T^r, is ell_r(z') C_r(2s-1)/2^(2r-1).
+The prescribed perturbations have size O(T^(r-j)) in degree j<r,
+give an O(T) change in the chord, and fit inside the neighborhood.
+The separation is bounded on the whole interval by
+T^r*(2(1-epsilon)c+O(T)), hence by 2 delta for T sufficiently
+small. For r=0 use a constant and the uniform O(T) remainder.
+The attaining pair gives the desired lower bound first at fixed
+epsilon and then as epsilon tends to zero.
+
+For an intermediate regime use r distinct nodes and the polynomial
+through order r-1. Vandermonde interpolation bounds each
+T^j ell_j by O(delta+T^r). It follows that all ell_j with j<r
+tend to zero. Conversely a chord in this kernel already has
+G_z(t)=O(T^r) uniformly on the full interval, so every such
+chord becomes feasible. At delta/T^5 -> 0, interpolation through
+order five forces all six jets to zero. At delta -> infinity all
+chords are feasible because of their uniform boundedness. This also
+proves the limit at delta=0 with the indicated age schedule.
+For every sequence T -> 0, pass to a subsequence where the six ratios
+delta/T^j have limits in [0,infinity]. Their scale ordering puts
+the subsequence in one of the asserted regimes.
+
+Comparison with the finite-time cubic theorem. Under its strict
+reserve, the limiting minimax risk is
+-(A_0 beta_0+A_1 beta_1)/2+32 beta_3 c. In the known-label LP this
+follows also from x=beta_0 b_0+beta_1 b_1+beta_3 b_3 and the
+bounds m/4+D_0<=A_0, D_1<=A_1 and ell_3<=64c. The certified
+chord from equations (6)–(7) saturates all three. For general
+boxes the LP solves the saturation in the same physical chord
+set, and bundles the previously uncovered c=0 direction into the
+quartic and quintic regimes.
+
+The quintic scale occurs on every graph in the specified sector.
+In plus centered coordinates write J for the displayed three-by-three
+matrix and let v solve b_3^T v=b_4^T v=0 and b_5^T v=1. Put W=J^3 v.
+The first two constraints give W_1=W_2=0. Since (J^2 e_1)_3=-a q, the
+third gives W_3=120/(c_b a q). Conjugating J by diag(1,1,-1) makes its
+two adjacent off-diagonal entries negative. The cofactor formula shows
+that its inverse is strictly entrywise positive, since J is positive
+definite and both off-diagonal magnitudes are positive. Its inverse cube
+is then entrywise positive. Undoing the conjugation gives v_1<0 and
+v_3>0. Consequently kappa=x^T v>0 because x_1<0, x_2=0, x_3>0 in these
+centered coordinates. Reflection preserves the same kappa for the
+known minus label.
+
+For the explicit choice M=256, gamma=1, q=1/256, the ratio kappa is
+
+    (12956325508499374560 sqrt(14)
+      + 89553749954471699374080 sqrt(42)) / 2101512137030184983336953.
+
+In particular it is strictly positive. This exact equality can also
+be obtained by inverting the rational similarity of the centered
+Jacobi matrix in the coordinate field Q(sqrt(2),sqrt(3),sqrt(7)).
+With all jets below order five zero, y=v ell_5 and X=kappa ell_5.
+Each component intersects the first-five-jet kernel in a convex
+set containing a neighborhood of zero relative to the kernel.
+Its projection onto ell_5 is therefore an interval containing
+zero in its interior. The union of these intervals is again an
+interval, symmetric because K is symmetric. Write D_5 for half
+the largest X in that kernel. Then at every quintic c>0 the
+whole-record limit is exactly min(D_5, 512 kappa c). In the finer
+regime delta=o(T^5) it is zero, while T^5<<delta<<T^4 gives D_5>0.
+The two label conventions use their respective D_5 values.
+Six fixed ages attain the quintic value by the interpolation proof.
+
+In the finer positive-noise regime delta=o(T^5), the sharper statement
+is R_infinity ~ 512 kappa delta/T^5, attained to that order by the same
+six ages. Use a fixed right inverse of all six jets and normalized
+features F_j(T,s)=T^(-j) G_(R e_j)(Ts), for 0<=j<=5. Every chord has
+the same signal and target as its lifted jets. The F_j equal s^j
+plus O(T^(6-j)) uniformly, so the finite interpolation matrix on
+the six nodes tends to its Vandermonde matrix at rate O(T).
+Node-wise chord feasibility bounds the scaled coefficients
+a_j=T^j ell_j by O(delta) and the top coefficient by
+(1024+O(T))delta. The target is a fixed linear function of
+ell_3,ell_4,ell_5 with last coefficient kappa. Dividing its upper
+bound by two gives (512 kappa+O(T))delta/T^5. For a matching chord,
+take a_j to be the polynomial coefficients of
+2 delta C_5(2s-1)/(1+C T). For fixed C sufficiently large, the
+uniform O(T delta) feature error gives a separation at most
+2 delta on the whole interval. The lifted chord is O(delta/T^5)
+in the ambient chord space, so it belongs to the common interior
+neighborhood for small T. Its half-gap is
+(512 kappa+O(T))delta/T^5. At zero noise the same six nodes recover
+the target exactly for small T by invertibility.
+
+Provenance. The graph and calibration polytopes come from the audited
+four-vertex finite-time cubic result in the sibling research directory.
+The Theory manuscript ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION,
+sections 25–26, treats the reflected graph under other noise and
+calibration hypotheses. The leading-coefficient extremal constant is
+the classical Chebyshev minimax constant. The physical content here is
+the exact calibration-polytope limit across all powers, fixed ages
+attaining each limit under adversarial errors, and the verified
+positive quintic coefficient for these heat-port parameters.

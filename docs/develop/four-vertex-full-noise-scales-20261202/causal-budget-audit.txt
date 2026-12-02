@@ -1,0 +1,137 @@
+Independent audit of the causal hard-cap theorem, 2 December 2026
+
+Verdict. The leading hard-cap theorem and the sharp quintic query
+threshold pass. I derived the adaptive likelihood and risk lower bounds
+using the fixed physical priors. The proof uses the same deterministic
+record throughout, including at repeated ages.
+
+1. Physical priors and the upper bound
+
+For a positive-width slab the mass-coupled set has a common interior
+point in plus coordinates, given by a positive uniform state of mass (m0+H)/2 and
+gains in the interiors of their mass-conditioned intervals. The minus
+reflection fixes this state and the mass. Contract the two realizing
+endpoints of an ordered maximizing chord separately toward this point.
+The chord is scaled by 1-epsilon and both contracted endpoints have a
+common positive radius of feasible perturbation in the common coordinates.
+At fixed mass take the uniform state of mass H and work in the affine
+mass slice. When m0=0 and H>0 the chosen midpoint mass is still positive.
+This applies to the mixed components without requiring a reflected state
+to be nonnegative in plus coordinates. The minimizing adversaries use
+the actual native labels and transport their perturbations back to them.
+
+The rows through order five are onto because applying the invertible
+cube of the centered Laplacian to the Krylov basis preserves rank and
+the three calibration coefficients independently set the lower jets
+locally. Thus a fixed linear right inverse exists for every prefix and
+can be taken to have zero total-mass perturbation for every prefix.
+A sufficiently small ball in coefficient space maps into both endpoint
+neighborhoods. A centered isotropic Gaussian of covariance T I conditioned
+on that ball remains centered. Its tail outside the ball tends to zero,
+independently of every policy. The two priors choose the input before
+the seed and use the identically zero deterministic error.
+
+At N distinct fixed normalized nodes, all compatible chords have
+T^j ell_j=O(delta+T^N) for j<N. If delta=o(T^(N-1)), compactness of the
+finite union places every limiting maximizer in the N-jet kernel. The
+compatible midpoint yields the announced upper bound.
+
+2. Uniform interpolation including highly clustered ages
+
+Take N sorted distinct nodes, extending every shorter distinct list
+inside [0,1]. For l<N the divided difference of order l of a C^(N-1)
+function is bounded by its l-th derivative bound divided by l factorial.
+Consequently the Newton evaluation matrix of F_j(Ts)/T^j differs
+uniformly by O(T) from the Newton evaluation matrix of s^j. The latter
+is triangular with unit diagonal and entries bounded just in terms of N.
+Back substitution bounds its inverse uniformly, regardless of distances
+between nodes. The inverse of the perturbed matrix is then uniformly
+bounded by a matrix perturbation estimate. The base contrast has all
+derivatives through order N-1 of size O(T^N) in s, by Taylor expansion.
+The scaled coefficients solving the interpolation problem are O(T^N),
+and the unscaled coefficients are O(T^(N-j)) in coordinate j. Thus the
+minimum-norm shift for any prefix or terminal list has norm O(T).
+Repeated nodes require exactly the original equation.
+
+3. Conditional laws and information
+
+Condition on a fixed seed. Write A_k for the matrix of rows up to a
+realized prefix and a_+, a_- for the vectors of base readings at those
+rows. Conditional on transcript values y, the coefficient law at
+endpoint i is Gaussian with mean A_k^dagger(y-a_i) and covariance
+T times projection onto ker A_k, on histories of full measure. To
+justify this formula for adaptive Borel rules, condition one step at
+a time. The new age is fixed by the prefix, conditional Gaussian
+regression gives the update for a new innovation, and a deterministic
+reply imposes a redundant constraint. Queries and stopping decisions,
+being functions of the seed and history, impose no additional
+conditions. A fixed dummy symbol after stopping has matching laws.
+
+Let d_k be the minimum-norm solution of A_k d=a_+-a_-. For the next row
+a form rho by projecting its transpose onto ker A_k. The difference of
+the two conditional predictive means, with the stated sign convention,
+is the next base contrast minus a d_k. It equals rho dot d_(k+1),
+because d_k is the projection of d_(k+1) onto the preceding row space.
+For rho=0 it vanishes and the conditional point masses agree. Otherwise
+both variances are T ||rho||^2 and the conditional relative entropy is
+( (rho/||rho||) dot d_(k+1) )^2/(2T). Induction now gives mutually
+absolutely continuous transcript laws even with repeated ages or early
+stopping. The independence and common law of the seed allow integrating
+the conditional bounds over it.
+
+For each completed path, every d_k is the projection of the terminal
+shift onto the corresponding row span. The nonzero normalized
+innovations on that path are orthonormal. Thus the sum of squared
+projections is at most ||d_terminal||^2, bounded by C^2 T^2 uniformly
+over all paths. The entropy chain rule and Pinsker give KL=O(T) and
+TV=O(sqrt(T)). Conditioning each prior on feasibility changes the
+pushforward by at most the associated prior tail. This validates the
+uniform appeal to conditional laws even with discontinuous age rules
+and arbitrarily close ages.
+
+4. Absolute loss and the full budget table
+
+If the clipped output is W and the prior target means satisfy
+mu_+ >= mu_-, the equally weighted risk is at least
+(mu_+-mu_-)/2 - |E_+ W-E_- W|/2. Boundedness of W in the target
+interval gives the claimed error term with TV=sup_B |P(B)-Q(B)|.
+The original target means are retained after truncation by symmetry.
+Take T to zero, then epsilon to zero, using the uniform bound over
+policies before taking the infimum.
+
+Let D_0 denote the unobserved half-diameter and D_6=0. At a positive
+critical scale r the limit for N<=r is D_N and for N>=r+1 it is
+the constrained LP. For r=0 the zero cap has D_0 and one age attains
+the LP. At an intermediate scale the limits are D_N for N<r and D_r
+for N>=r. In the fine regime delta=o(T^5), the limits are D_N for
+N<=6 and zero for larger caps. For delta tending to infinity all
+caps have limiting risk D_0. Cap zero gives D_0 exactly at every T
+and delta. Saturation to D_r implies r ages already suffice at a
+positive critical scale r>=1. There can be smaller caps if some
+earlier D_N coincide with D_r.
+
+For the stated positive quintic graph, kappa>0 and D_5>0 in both label
+conventions. In the updated proof the claim extends to the full graph
+family. The sign conjugation makes the two off-diagonal links -a and
+-q. Its inverse has positive diagonal by positive definiteness and
+positive off-diagonal cofactors a J_33, a q, and q J_11, divided
+by its positive determinant. Its inverse cube is strictly positive.
+The jet equations give J^3 v=(0,0,120/(c_b a q)), so undoing the sign
+conjugation gives v_1<0<v_3. Both terms in x dot v are then positive.
+The strict gain and the onto jet map give D_5>0 also in the fixed-mass
+slice. The fine-noise rate in the revised source uses the same exact
+six-feature inverse and the interior small-chord construction checked
+by the separate all-scale audit. The scaling delta/T^5 -> c in [0,infinity) yields
+min(D_5,512 kappa c). All caps at most five have limit at least D_5.
+Hence six is necessary and sufficient for 0<=c<D_5/(512 kappa),
+including the fine regime at c=0. At equality and above, five suffice
+for the leading risk. This is a leading-risk threshold. The strict
+gap below it also separates five from the six-age risk for all
+sufficiently small T on that sequence. Equality of leading limits at
+saturation does not itself identify finite-time exact attainment.
+
+Editorial clarifications adopted in the manuscript are the explicit
+conditional mean calculation, the full budget table, and the
+distinction between leading and exact finite-time attainment. The
+four supplied source artifacts are retained in their latest versions. The separate
+all-scale audit verifies the physical matrix gain independently.

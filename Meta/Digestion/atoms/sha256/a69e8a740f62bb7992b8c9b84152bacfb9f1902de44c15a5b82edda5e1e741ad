@@ -1,0 +1,30 @@
+**Corollary 28.3 (Exact leading quintic crossover and six-query threshold).** Take $M=256$, $\gamma=1$ and $q=1/256$, with any of the fixed physical calibration polytopes above. In plus coordinates let $v$ be the centered vector with $b_3^\top v=b_4^\top v=0$ and $b_5^\top v=1$. Then
+
+$$
+\kappa=x^\top v=
+\frac{12956325508499374560\sqrt{14}+89553749954471699374080\sqrt{42}}
+     {2101512137030184983336953}>0 .
+\tag{28.3}
+$$
+
+For $\delta/T^5\to c\in[0,\infty)$ the whole-record leading risk is $\min(D_5,512\kappa c)$, with $D_5>0$. Six is the minimum cap attaining the leading risk precisely for $0\le c<D_5/(512\kappa)$. At equality and above, five suffice for the leading risk. These statements hold with either label convention, using its own $D_5$.
+
+The centered Jacobi matrix is
+
+$$
+\begin{pmatrix}32&-\sqrt2&0\\-\sqrt2&63/2&1/256\\0&1/256&65/2\end{pmatrix},
+$$
+
+with port $(\sqrt3/2,0,0)^\top$ and target $(-6/\sqrt{42},0,1/\sqrt7)^\top$ in its centered basis. The exact solve of the three rows $b_3^\top,b_4^\top,b_5^\top$ can be computed by applying the following inverse column in that basis,
+
+$$
+v=\frac{1}{300216019575740711905279}
+\begin{pmatrix}
+-4318775169499791520\sqrt3\\
+-34615088347134033920\sqrt6\\
+89553749954471699374080\sqrt6
+\end{pmatrix}.
+$$
+
+The separate replay verifies the three equations and (28.3) in exact arithmetic. On the first-five-jet kernel $y=v\ell_5$ and $X=\kappa\ell_5$. Each component's intersection with the kernel projects onto an interval containing zero in its interior, so their union is an interval. Its symmetry follows from exchanging ordered endpoints. Thus (28.1) gives the stated minimum with $B_5=1024$. Theorem 28.2 gives $D_5$ at cap five, and smaller caps have at least that limiting risk. Six ages achieve the whole-record limit. For any sequence strictly below saturation the positive limiting gap also separates the risks at cap five and at cap six for all sufficiently small $T$.
+

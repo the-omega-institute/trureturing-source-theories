@@ -2190,3 +2190,136 @@ The preceding results concern the specified product of mass-proportional coeffic
 The ordinary proof dated 2 December 2026 is from [proof.txt](../four-vertex-mass-coupled-causal-20261202/proof.txt) (SHA-256 909c7aec696c221d39029a0bcfda3c29fbea1e8197172da549b8d09c845a6e90). The [independent audit](../four-vertex-mass-coupled-causal-audit-20261202/audit.txt) (SHA-256 f9059908a6f17879bcdfdef3b13d448446c7ccc44692ec52bcdfda2ff39175a5) verifies the physical lifting, both native labels, the reserve edge, the exact dual and the private-seed comparison with its qualitative horizon. The chord geometry and uniform divided differences build on the earlier mass-dual and low-query proofs cited in the submitted proof. The Gaussian innovation and truncation argument adapts section 6 of the independent-drift proof (SHA-256 56d2daf874618356129305699de8a27759d6dffe893f7489868228ad1b6a86b9). The [replay](../four-vertex-mass-coupled-causal-20261202/replay.py) (SHA-256 74ce1b5bc52a8844f7e6c9c0b1f4bfd1cf4aee98c970ce5d1c0c4ea45b667067) imports the [independent-drift replay](../four-vertex-exact-drift-optimal-design/replay.py). Run it with Python 3 and mpmath. For $M=H=1$, $\gamma=1/1024$, $q=\gamma^2$, and $T=1/256$, both labels give normalized ages approximately $(0,0.249984738592,0.749984737971,1)$, risk $0.002089558778$ and a six-age lower bound $0.002136966119$. The numerical fits, grid checks and additional independent audit calculations concern sampled instances. Continuum coverage and the uniform private-seed lower bound follow from the ordinary proof above, with no numerical value of the private-seed $T_0$ asserted. Formal coverage remains outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 28. All noise scales and causal query budgets for the mass-coupled four-vertex port
+
+The conclusions below extend §27 beyond its strict reserve and its cubic scale. Fix a graph and fixed parameters $0<m_0<H$ and $\epsilon_0,\epsilon_1,\rho>0$. Write $L_+$ for the positive-graph Laplacian of §27, $L_-=UL_+U^\top$ for its reflection, $b=e_0$ for the raw port and $x=(-3,0,1,2)/\sqrt{14}$ for the target. A native parameter $(p,\alpha)$ belongs to the polytope
+
+$$
+\mathcal A=\{(p,\alpha):p_i\ge0,\ m=\mathbf 1^\top p\in[m_0,H],0\le\alpha_0\le\epsilon_0m, 0\le\alpha_1\le\epsilon_1m,-\rho m\le\alpha_2\le\rho m\}.
+$$
+
+The observation is $b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t)$ on $[0,T]$, with $|e(t)|\le\delta$ and $e$ Borel. The native parameter, label and single error curve are fixed before an independent private seed. A policy may choose Borel ages and stop based on that seed and its transcript. Repeated ages return the same value of this record. Write $R_N(T,\delta)$ for minimax expected absolute error for $x^\top p$ with hard cap $N$, and $R_\infty$ for the full-record risk.
+
+Use plus coordinates, with $\mathcal A_+=\mathcal A$ and $\mathcal A_-=\{(Up,\alpha):(p,\alpha)\in\mathcal A\}$. The reflection fixes $b,x,\mathbf 1$, so a known label $i$ uses $\mathcal C=\mathcal A_i-\mathcal A_i$ and the unknown label uses
+
+$$
+\mathcal C=\bigcup_{i,j\in\{+,-\}}(\mathcal A_i-\mathcal A_j).
+$$
+
+In each mixed component each endpoint retains its own native physical constraints. A positive uniform vector of interior mass and any strictly interior gains at that mass give a common interior point of $\mathcal A_+$ and $\mathcal A_-$. Every component of $\mathcal C$ is a compact convex polytope with zero in its interior.
+
+For a chord $z=(d,D)$ write $m_d=\mathbf 1^\top d$, $y=Pd=d-(m_d/4)\mathbf 1$, and $X(z)=x^\top y$. With $b_j=(-L_+)^j P b/j!$, the Taylor coefficients of $G_z(t)=b^\top e^{-tL_+}d+D_0+D_1t+D_2t^2$ are
+
+$$
+\ell_0=b_0^\top y+m_d/4+D_0,\qquad
+\ell_1=b_1^\top y+D_1,\qquad
+\ell_2=b_2^\top y+D_2,\qquad
+\ell_j=b_j^\top y\quad(j\ge3).
+$$
+
+The centered Laplacian is invertible and $Pb$ is cyclic by the two nonzero off-diagonal entries of the centered Jacobi matrix. Hence $b_3,b_4,b_5$ are a basis of the centered space. The three calibration differences then let the first three jets vary freely as linear coordinates. The full six-jet map is onto and its kernel annihilates $X$.
+
+**Theorem 28.1 (All critical and intermediate noise scales).** For $r=0,\ldots,5$ and $0<c<\infty$, if $T\downarrow0$ and $\delta/T^r\to c$, the whole-record limit is
+
+$$
+V_r(c)=\frac12\max\{X(z):z\in\mathcal C,\ \ell_j(z)=0\ (j<r),\ |\ell_r(z)|\le B_r c\},
+\qquad B_0=2,\quad B_r=2^{2r}\ (r\ge1).
+\tag{28.1}
+$$
+
+The fixed ages $T(1-\cos(i\pi/r))/2$ for $0\le i\le r$ attain this limit for $r\ge1$. Age zero attains it for $r=0$. Define
+
+$$
+D_N=\frac12\max\{X(z):z\in\mathcal C,\ \ell_j(z)=0\ (0\le j<N)\},
+\qquad 0\le N\le6.
+\tag{28.2}
+$$
+
+Here $D_0$ is the unobserved target half-diameter and $D_6=0$. If $T^r\ll\delta\ll T^{r-1}$ for $1\le r\le5$, the limit is $D_r$ and the $r$ extrema of degree $r-1$ suffice, with age zero for degree zero. If $\delta=o(T^5)$ the limit is zero with six fixed ages, including for $\delta=0$. If $\delta\to\infty$ the limit is $D_0$, attained with no queries. The formulas describe all subsequential regimes and each maximum can be computed as a finite maximum of component LP values.
+
+For a fixed finite age set or the whole interval, the exact risk is half the largest $X(z)$ subject to $z\in\mathcal C$ and $|G_z(t)|\le2\delta$ at the specified ages. The endpoints of any such chord give identical readings there by assigning opposite errors of half the contrast. At a finite set put the errors equal to zero elsewhere. At the whole interval the errors are analytic. These inputs agree before sampling the seed. For the upper bound use the midpoint of the range of compatible targets. The compatible parameter set is a finite union of compact sets. For finite data or for bounded Borel records with the uniform norm, compactness and the closed constraints give an upper semicontinuous maximum and a lower semicontinuous minimum on the closed set of feasible data. The midpoint is Borel after extending it off that set.
+
+For the critical upper bound with $r\ge1$, denote the indicated normalized nodes by $s_i$. On these nodes the degree-$r$ polynomial with coefficient $T^{j-r}\ell_j(z)$ at degree $j$ is bounded by $2\delta/T^r+O(T)$ for each feasible chord, by the uniform Taylor remainder. The Vandermonde inverse bounds each coefficient, so $\ell_j(z)$ tends to zero for $j<r$. The coefficient of $s^r$ is the sum of the node values with Lagrange weights $w_i=1/\prod_{k\ne i}(s_i-s_k)$. The sign of $w_i$ is $(-1)^{r-i}$, the value of the shifted Chebyshev polynomial $C_r(2s_i-1)$. Its leading coefficient is $2^{2r-1}$, so $\sum_i|w_i|=2^{2r-1}$. Compactness gives the upper bound in (28.1). For $r=0$ evaluate at zero.
+
+For the lower bound choose an optimizing chord and contract it by $1-\varepsilon$ toward zero in its component, with $0<\varepsilon<1$. Write $z'$ for the contracted chord. Use a right inverse of the six-jet map to perturb its first $r$ Taylor coefficients, keeping all the others through order five fixed. Prescribe the polynomial through degree $r$, at $t=Ts$ and after division by $T^r$, to be $\ell_r(z'),C_r(2s-1)/2^{2r-1}$. The lower jet changes have size $O(T^{r-j})$ for $j<r$ and give an $O(T)$ change of chord, admissible by the interior of the component. The contrast on the whole interval is bounded by $T^r(2(1-\varepsilon)c+O(T))$, which is at most $2\delta$ for small $T$. For $r=0$ the contracted constant term and the uniform $O(T)$ remainder yield the same conclusion. Let first $T$ and then $\varepsilon$ tend to zero.
+
+For an intermediate regime, interpolate through degree $r-1$ at the $r$ fixed ages. It bounds each $T^j\ell_j$ by $O(\delta+T^r)$ for $j<r$, forcing those jets to vanish in the limit. Every chord in that kernel has whole-interval contrast $O(T^r)$ and is eventually feasible. For $\delta=o(T^5)$ interpolate through degree five to force all six jets to vanish in the limit. For $\delta\to\infty$ all chords are eventually feasible by the uniform bound on $G_z$. To see exhaustiveness, pass to a subsequence on which the six ratios have limits in $[0,\infty]$. Their ordering under successive division by $T$ yields one of the regimes above.
+
+In particular $\delta/T^3\to0$ includes $T^4\ll\delta\ll T^3$ with limit $D_4$, the quartic critical and intermediate regimes with limits $V_4(c)$ and $D_5$, the quintic critical regime with limit $V_5(c)$, and the finer zero limit. Under §27's reserve, the known-label cubic limit is $-(A_0\beta_0+A_1\beta_1)/2+32\beta_3c$, from the bounds on $m_d/4+D_0$, $D_1$ and $\ell_3$, with matching chords from §27. At its $c=0$ endpoint this gives $D_4$ under the same reserve.
+
+### 28.2. Causal policies with a hard cap
+
+**Theorem 28.2 (Sharp leading risk for every hard cap).** For each $1\le N\le6$ and $\delta=o(T^{N-1})$, one has $R_N(T,\delta)\to D_N$, including for zero errors. Zero queries give $D_0$ exactly. In the positive critical regime $r$, the leading risk is $D_N$ for $N\le r$ and $V_r(c)$ for $N\ge r+1$. In the intermediate regime of Theorem 28.1 it is $D_N$ for $N<r$ and $D_r$ for $N\ge r$. When $\delta=o(T^5)$ the limit is $D_N$ for $N\le6$ and zero for $N>6$. When $\delta\to\infty$ it is $D_0$ for every cap.
+
+For the upper bound at cap $N$, interpolate through degree $N-1$ at $N$ distinct fixed normalized ages, using age zero when $N=1$. Any compatible chord satisfies $T^j\ell_j=O(\delta+T^N)$ for $j<N$, hence all such jets vanish in the limit. Compactness and the compatible midpoint give $\limsup R_N\le D_N$.
+
+For the lower bound take native endpoints attaining (28.2), and in common plus coordinates contract both toward the same common interior parameter by a fixed fraction $\varepsilon\in(0,1)$. The target gap becomes $2(1-\varepsilon)D_N$. Each contracted endpoint has a positive radius of feasible perturbations in those coordinates. Write $g_+(t),g_-(t)$ for their base responses, using these signs solely to distinguish the high and low target. Their contrast at $t=Ts$ is $O(T^N)$ in $C^{N-1}[0,1]$ because the first $N$ Taylor coefficients vanish.
+
+Fix directions $v_j$ from a right inverse of the first $N$ jets and let $F_j(t)$ be their response. Perturb either base input in those coordinates by $\sum_{j<N}Z_jv_j$, with $Z\sim\mathcal N(0,T I_N)$, using the identically zero error curve. To obtain two physical priors, restrict each Gaussian to the same small fixed centered ball in coefficient space. Their target means are unchanged by symmetry, and total variation between the truncated and untruncated law of each transcript is at most the Gaussian tail outside the ball, by data processing. The input and its label are drawn independently of and before the seed.
+
+We first bound the information for the untruncated laws. For any sequence of at most $N$ ages there is a shift $d$ such that $\sum_{j<N} F_j(t)d_j=g_+(t)-g_-(t)$ on the sequence, with $\|d\|=O(T)$ uniformly in the ages. Indeed $F_j(Ts)/T^j=s^j+O(T^{N-j})$ in $C^{N-1}$. Extend the distinct normalized nodes to $N$ nodes and apply successive Newton divided differences in sorted order. The transformed matrix of the scaled functions differs by $O(T)$ from the triangular Newton matrix of $1,s,\dots,s^{N-1}$ with unit diagonal and bounded entries. The divided-difference mean value bound gives uniformity even when nodes approach one another. The transformed right side is $O(T^N)$ by its differentiated Taylor bound. The scaled coefficients are $O(T^N)$, so the actual coefficient $d_j$ is $O(T^{N-j})$. Repeated ages impose the original equation again. The minimum-norm solution has the same $O(T)$ bound.
+
+Condition on the seed and a common transcript prefix. Let $A_k$ contain the first $k$ response rows, and let $a_\pm$ contain the corresponding base readings. For either prior the coefficient has conditional Gaussian mean $A_k^\dagger(Y-a_\pm)$ and covariance $T$ times the projection onto $\ker A_k$, where $A_k^\dagger$ is the Moore–Penrose inverse. This follows by induction. The next age and response row are fixed by the prefix. Conditioning on a nonzero innovation is Gaussian regression, and a deterministic reply adds only a redundant constraint. Stopping can be padded by a fixed dummy symbol.
+
+Write $d_k$ for the minimum-norm solution of $A_k d=a_+-a_-$. Let $a$ be the next row and $\rho_k=\operatorname{proj}_{\ker A_k}a^\top$. The difference of predictive means is $g_+(t)-g_-(t)-a d_k=\rho_k^\top d_{k+1}$ since $d_k$ is the orthogonal projection of $d_{k+1}$ onto the preceding row span. When $\rho_k=0$ the two point masses agree, including at repeats. Otherwise both variances are $T\|\rho_k\|^2$, and conditional relative entropy is the square of $\langle \rho_k/\|\rho_k\|,d_{k+1}\rangle$ divided by $2T$. These kernels give mutually absolutely continuous transcript laws. Along each path the nonzero normalized innovations are orthonormal and all prefix shifts are projections of the terminal shift. Their squared projections sum to at most the terminal squared norm, $O(T^2)$. Integrate the relative entropy chain rule over the common seed law to get $O(T)$, uniformly over Borel policies. Pinsker gives total variation $O(\sqrt T)$, and adding both truncation tails still gives $o(1)$.
+
+Clip the estimate $W$ to the global target interval of length $2D_0$. The average risk under the two physical priors is at least half their target-mean gap minus $|\mathbb E_+W-\mathbb E_-W|/2$, using the two signed lower bounds on absolute loss. The subtraction is at most $D_0$ times the transcript total variation. The Bayes risk lower-bounds the worst-case risk, including for private-seed policies with early stopping. Let $T\downarrow0$ and then $\varepsilon\downarrow0$. The other noise regimes follow by combining this result with the fixed-age designs and whole-record lower bounds of Theorem 28.1.
+
+### 28.3. Positive physical quintic example
+
+**Corollary 28.3 (Exact leading quintic crossover and six-query threshold).** Take $M=256$, $\gamma=1$ and $q=1/256$, with any of the fixed physical calibration polytopes above. In plus coordinates let $v$ be the centered vector with $b_3^\top v=b_4^\top v=0$ and $b_5^\top v=1$. Then
+
+$$
+\kappa=x^\top v=
+\frac{12956325508499374560\sqrt{14}+89553749954471699374080\sqrt{42}}
+     {2101512137030184983336953}>0 .
+\tag{28.3}
+$$
+
+For $\delta/T^5\to c\in[0,\infty)$ the whole-record leading risk is $\min(D_5,512\kappa c)$, with $D_5>0$. Six is the minimum cap attaining the leading risk precisely for $0\le c<D_5/(512\kappa)$. At equality and above, five suffice for the leading risk. These statements hold with either label convention, using its own $D_5$.
+
+The centered Jacobi matrix is
+
+$$
+\begin{pmatrix}32&-\sqrt2&0\\-\sqrt2&63/2&1/256\\0&1/256&65/2\end{pmatrix},
+$$
+
+with port $(\sqrt3/2,0,0)^\top$ and target $(-6/\sqrt{42},0,1/\sqrt7)^\top$ in its centered basis. The exact solve of the three rows $b_3^\top,b_4^\top,b_5^\top$ can be computed by applying the following inverse column in that basis,
+
+$$
+v=\frac{1}{300216019575740711905279}
+\begin{pmatrix}
+-4318775169499791520\sqrt3\\
+-34615088347134033920\sqrt6\\
+89553749954471699374080\sqrt6
+\end{pmatrix}.
+$$
+
+The separate replay verifies the three equations and (28.3) in exact arithmetic. On the first-five-jet kernel $y=v\ell_5$ and $X=\kappa\ell_5$. Each component's intersection with the kernel projects onto an interval containing zero in its interior, so their union is an interval. Its symmetry follows from exchanging ordered endpoints. Thus (28.1) gives the stated minimum with $B_5=1024$. Theorem 28.2 gives $D_5$ at cap five, and smaller caps have at least that limiting risk. Six ages achieve the whole-record limit. For any sequence strictly below saturation the positive limiting gap also separates the risks at cap five and at cap six for all sufficiently small $T$.
+
+### 28.4. Sources and scope
+
+The ordinary proofs build on the positive graph and native mass-conditioned parameter set of §27 and use the classical Chebyshev leading-coefficient identity. The independent all-scale audit derives the quintic gain directly from the vertex matrix as well as by a centered calculation. The causal proof extends §27's Gaussian transcript method to every jet rank, using a single random physical perturbation so repeated queries read the same record. The independent causal audit verifies uniform interpolation and the relative entropy argument. Formal coverage of the new claims remains outstanding. [All-scale proof](../four-vertex-full-noise-scales-20261202/proof.txt) · [Causal proof](../four-vertex-full-noise-scales-20261202/causal-budget.txt) · [Independent all-scale audit](../four-vertex-full-noise-scales-20261202/audit.txt) · [Independent causal audit](../four-vertex-full-noise-scales-20261202/causal-budget-audit.txt) · [Exact SymPy replay](../four-vertex-full-noise-scales-20261202/replay.py) · [Theory PR #217](https://github.com/the-omega-institute/trureturing-source-theories/pull/217)
+
+The limits are pointwise in fixed graphs and fixed positive slab and gain widths. The preceding thresholds concern leading risk. Section 27 gives the finite-time exact cubic result in its stated reserve.
+
+## 追加锚（本行以下为增补区）
+
+## 29. Fixed-mass calibration and the sharp finer-noise coefficient
+
+**Theorem 29.1 (Mass boundaries and all positive graph parameters).** In the setting of §28 allow $0\le m_0\le H$ with $H>0$ and keep the three positive calibration widths. The whole-record and hard-cap limits of §28 hold, including when $m_0=H$ fixes the total mass. At every graph parameter allowed by §27 there is a strictly positive coefficient $\kappa$ for which the quintic leading value is $\min(D_5,512\kappa c)$ at $\delta/T^5\to c\in[0,\infty)$. Below $D_5/(512\kappa)$, six is the minimum number of queries attaining the whole-record leading risk. At the threshold and above, five attain that leading risk.
+
+For $m_0<H$, the uniform temperature vector of mass $(m_0+H)/2$ has positive native entries and gives strict slack in both reflected parameter polytopes after choosing interior gains. This includes $m_0=0$. For $m_0=H$, use the uniform vector of mass $H$ with interior gains in the two affine mass slices. The centered component provides independent jets of orders three, four and five. Then the three gains set the lower jets. Thus a right inverse of all six jets takes values in the space of perturbations of zero total mass. The chord construction and the Gaussian perturbations for the causal lower bound take place within that space, with relative interior used at fixed mass. The sample interpolation argument requires the same six independent response functions.
+
+For the coefficient, write $J$ for the centered plus matrix, $c_b=\sqrt3/2$ and $a=\sqrt2\gamma$. Let $v$ have $b_3^\top v=b_4^\top v=0$ and $b_5^\top v=1$. With $W=J^3v$, the first two equations give $W_1=W_2=0$. The third uses $(J^2e_1)_3=-aq$, giving $W_3=120/(c_baq)$. Conjugate $J$ by $\operatorname{diag}(1,1,-1)$. The result is positive definite and has strictly negative adjacent off-diagonal entries. By cofactors, its inverse has strictly positive diagonal and strictly positive entries off the diagonal. The inverse cube has the same strict positivity. Undoing the conjugation gives $v_1<0<v_3$. In these coordinates $x_1<0$, $x_2=0$ and $x_3>0$, so $\kappa=x^\top v>0$. Reflection preserves the target and the gain.
+
+On the first-five-jet kernel, $X=\kappa\ell_5$. The projection of each chord polytope's intersection with this kernel onto $\ell_5$ is a compact interval containing zero in its interior. Their union is also an interval, and $\kappa$ times its right endpoint is $2D_5$. The leading value at finite $c$ follows from the constraint $|\ell_5|\le 1024c$. Within this scale the five-query risk tends to $D_5$, and the six fixed ages attain the whole-record limit.
+
+**Corollary 29.2 (Rate below the quintic scale).** For $0<\delta=o(T^5)$, the whole-record risk and the risk at the six fixed Chebyshev extrema both equal $(512\kappa+O(T))\delta/T^5$. At $\delta=0$, six fixed ages recover the target exactly for sufficiently small $T$.
+
+Take a fixed right inverse $R$ of the six jets. For $j=0,\ldots,5$ set $F_j(T,s)=T^{-j}G_{Re_j}(Ts)$ with $e_j$ the corresponding coordinate vector. These features are $s^j+O(T^{6-j})$ uniformly on $[0,1]$. Chords with equal jets have identical signals and targets, so $G_z(Ts)=\sum_j T^j\ell_j(z)F_j(T,s)$. On the six extrema the feature matrix differs from its limiting Vandermonde matrix by $O(T)$. The inverse top row has absolute sum $512+O(T)$. Hence chord feasibility at the nodes forces $|T^5\ell_5|\le(1024+O(T))\delta$ and $|T^j\ell_j|=O(\delta)$ in each lower degree. Write $X$ as a linear combination of $\ell_3,\ell_4,\ell_5$, with coefficient $\kappa$ in degree five. Its half-gap is at most $(512\kappa+O(T))\delta/T^5$.
+
+For attainment take $T^j\ell_j$ to be the polynomial coefficients of $2\delta C_5(2s-1)/(1+CT)$ and apply the right inverse. For fixed large $C$, the uniform feature error is absorbed by the factor $1+CT$ and the signal difference is at most $2\delta$ on the entire interval. The chord has norm $O(\delta/T^5)=o(1)$ in the ambient chord space and lies in the interior neighborhood of a physical chord polytope. The highest coefficient is $1024\delta/(1+CT)$ and the lower coefficients give $O(T\delta/T^5)$ in the target. The fixed pair attains the leading coefficient by the chord lower bound of §28. At zero error the invertible feature matrix recovers all six jets.
+
+## 追加锚（本行以下为增补区）

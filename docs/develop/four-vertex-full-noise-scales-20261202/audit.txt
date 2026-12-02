@@ -1,0 +1,411 @@
+Independent mathematical audit of proof.txt -- 2 December 2026
+
+Verdict: PASS WITH MINOR CORRECTIONS. The stated limiting minimax
+theorem is correct for every fixed graph and fixed 0<m0<H and positive
+calibration widths in the specified model. Both the known-label and
+unknown-label versions pass. The exact quintic coefficient agrees with
+two independent exact computations. The corrections below clarify the
+half-gap convention, the full range of subcubic limits, and scope.
+Initial input SHA-256:
+98c55d114a18321074dcf92dea63c800c1b3ff3af300ff7befde37d69d7580b5.
+The input was revised during the audit. I read the revised proof
+in full before finalizing this audit. Revised input SHA-256:
+26cfddcdbcc3e6706ecc6659314ee1331883ef4b82a522975124a7b24b720034.
+The revised version removes the repeated-age wording and adds the
+all-c quintic saturation formula. Both changes are correct.
+
+1. Compact chord minimax and physical label
+
+Write A_i for the allowed state/gain parameters in the common plus
+chart. Let a=(p,alpha), F_a(t)=k_+(t)^T p+alpha_0+alpha_1 t+
+alpha_2 t^2, and X(a)=x^T p in that chart. Since U is orthogonal,
+symmetric, U1=1, Ub=b, Ux=x and L_-=UL_+U, the native minus state
+p maps to Up with both its mean signal and its target preserved.
+Its native positivity constraint is U(Up)>=0 in the common chart.
+The union A_+ union A_- is compact. Each ordered difference
+K_ij=A_i-A_j is a convex compact polytope, including the mixed pairs.
+The common chart is essential. The reflection can take a nonnegative
+native vector outside the nonnegative orthant.
+
+For a fixed finite design S or the entire interval, define Q as the
+maximum of X(a)-X(a') over pairs satisfying
+|F_a(t)-F_a'(t)|<=2 delta on S. This is exactly the stated chord
+maximum. The maximum exists, with 0 feasible. Compactness suffices
+even for the infinite intersection of closed inequalities. For the
+lower bound choose e_a=-(F_a-F_a')/2 and e_a'=+(F_a-F_a')/2 on S.
+For finite S give these Borel errors value zero elsewhere. For the
+whole interval they are analytic and bounded. The same readings
+result from both inputs. With the same independent seed, even every
+causal querying and stopping decision agrees for the whole-record
+pair. The pointwise triangle inequality implies that the larger
+expected absolute loss is >=Q/2. Both inputs and errors are fixed
+before the seed. The half factor and the noise diameter 2 delta
+are necessary.
+
+For the upper bound intersect each compact A_i with the constraints
+|F_a(t)-Y(t)|<=delta on S. Every compatible pair has target gap <=Q
+and the true input belongs to the intersection. Midpoint of the
+extreme targets gives error <=Q/2. At fixed finite S the feasible
+data form a closed subset of R^|S| by compactness and the closed
+constraints. The maximum target is upper semicontinuous and minimum
+lower semicontinuous there by subsequence extraction. Extend the
+midpoint arbitrarily on the complement. This gives a Borel estimator.
+For the full bounded-Borel-record space with the supremum norm the
+same argument applies, so the exact equality holds there too.
+Alternatively, if only finite-query estimators are permitted, use
+increasing finite subsets of a dense set of ages. The corresponding
+compact chord feasible sets decrease, and continuity of the noiseless
+difference implies their intersection is the whole-record feasible
+set. Their maximal gaps decrease to Q. This proves equality of the
+infimum of finite-design risks with the full-record value without
+needing a choice of sigma algebra on the space of records.
+
+Each limit LP can be implemented directly in endpoint variables.
+For each ordered pair i,j use native p_i,p_j>=0, impose both physical
+mass and gain inequalities from predecessor (1), and set
+d=U_i p_i-U_j p_j, D=alpha_i-alpha_j, where U_+=I and U_-=U.
+All constraints including jets and the signed objective are linear.
+Take the maximum of the four optima with unknown label. Use the
+selected native L for a known label, or use plus L and its appropriate
+transformed A_i. Do not impose the within-label native chord formula
+on a mixed-label chord. The union of ordered differences is centrally
+symmetric, so maximizing X is equivalent to maximizing |X|.
+
+2. Jet rank and strictly admissible perturbations
+
+Let E=1^perp and c_b=sqrt(3)/2. In the predecessor and the original
+FourVertexPortPulses.lean source, Pb=c_b*zeta, with centered plus
+matrix J=[lambda,-a,0;-a,lambda-gamma/2,q;0,q,lambda+gamma/2],
+a=sqrt(2)*gamma. Both graphs are strictly positive by
+||L-lambda P||<=4 gamma+q<M/32. The basis of columns Pb, L Pb,
+L^2 Pb has nonzero determinant since the successive pivots have
+magnitudes c_b, c_b a and c_b a q. Since J is invertible, the three
+columns b_3, b_4, b_5 also form a basis of E. Directly choose y with
+any three prescribed jets of orders 3,4,5. Then choose D0,D1,D2 to
+set the first three jets with m=0. This proves onto rank six, even
+on the mass-zero subspace of difference variables. All jets zero
+implies y=0, hence X=0, and indeed the entire contrast is zero.
+The jet rank concerns Taylor coefficients at zero. Repeated readings
+at the same age give no additional information in this experiment.
+
+Take m_*=(m0+H)/2, p_*=m_*1/4, alpha_*=(eps0*m_*/2,
+eps1*m_*/2,0). This parameter lies strictly inside both transformed
+polytopes and is reflection invariant. Every K_ij contains a ball
+about zero since one endpoint can vary in that common ball. More
+explicitly, if z0=a-a' maximizes any limiting LP, contract each
+endpoint toward the common parameter with fraction epsilon>0.
+Their new difference is z'=(1-epsilon)z0. All affine constraints
+at either contracted endpoint have slack at least epsilon times
+the slack of the common parameter. Given desired jet changes of
+orders 0,...,r-1 use the full six-jet linear right inverse, setting
+the changes at orders r,...,5 equal to zero. The perturbation has
+norm O(T) when r>=1 and can be applied to the first contracted
+endpoint. Its strict slack is fixed while T tends to zero at fixed
+epsilon. The inverse chart transformation preserves admissibility
+in the native label because the perturbation is small in that
+chart too. The right inverse can be taken with m=0. This realizes
+the lower-bound chord by genuinely strictly positive physical
+states and strict calibration bounds even when z0 is on a face.
+No assumption of the old active-face reserve is needed. Constraint
+slacks are used at fixed positive widths and fixed parameters.
+
+3. Every limiting scale and constants
+
+Let H_r=K intersect {ell_j=0 for 0<=j<r}, with H_0=K, and
+let L_r(c)=1/2 max_{H_r, |ell_r|<=B_r c} X for c>0.
+For r=1,...,5 use nodes s_i=(1-cos(i*pi/r))/2 for i=0,...,r.
+On those nodes Taylor expansion through order r gives
+P_T(s)=sum_{j=0}^r T^(j-r) ell_j s^j,
+P_T(s_i)=G_z(Ts_i)/T^r+O(T), uniformly on K. If delta/T^r
+tends to c in (0,infinity), finite feasibility bounds these
+values by 2c+o(1). Inverting the fixed Vandermonde matrix
+bounds all coefficients. Any convergent sequence of feasible
+chords has ell_j->0 for j<r. The Lagrange coefficient of s^r
+is sum_i w_i P_T(s_i), where
+w_i=1/product_{k!=i}(s_i-s_k). In ascending order the signs
+are (-1)^(r-i). The polynomial C_r(2s-1) has these very values
+at the nodes, by C_r(cos theta)=cos(r theta), and has positive
+leading coefficient 2^(2r-1) by the Chebyshev recurrence.
+Consequently sum_i |w_i|=2^(2r-1), exactly. The limit of the
+absolute rth jet is <=2^(2r-1)*2c=B_r c.
+The constants B_0,...,B_5 are respectively 2,4,16,64,256,1024.
+The r=0 endpoint reading directly bounds |ell_0|<=2 delta.
+
+For the full-record lower bound choose a maximizer z0 of L_r(c)
+and contract it inside its particular component as in section 2
+above. For r>=1 take the polynomial
+P(s)=ell_r(z') C_r(2s-1)/2^(2r-1), of supremum norm <=2(1-epsilon)c.
+For each j<r set ell_j of the perturbed chord equal to
+T^(r-j)[s^j]P(s). Preserve ell_r and, using a full right inverse,
+the remaining known jets. The perturbation is O(T), and the
+normalized G differs from P by uniform O(T). The strict positive
+margin 2 epsilon c dominates both remainder and error in
+delta/T^r. Thus the whole interval satisfies |G|<=2 delta.
+The limiting gap tends to X(z') as T->0 and then to X(z0) as
+epsilon->0. For r=0 the contracted constant and O(T) Taylor
+remainder give the same statement. This verifies the lower bound
+at all positive critical ratios, including when the maximizer
+saturates physical or noise inequalities.
+
+For T^r<<delta<<T^(r-1), r=1,...,5, evaluate the polynomial
+through degree r-1 at r distinct nodes. Each coefficient T^j ell_j
+is O(delta+T^r). Since delta=o(T^(r-1)), dividing by T^j
+forces all j<r jets to zero. Conversely every chord in H_r
+has separation O(T^r)=o(delta) on the interval. This proves
+limit 1/2 max_{H_r} X and attainment by the specified r nodes.
+At delta=o(T^5), six nodes and the degree-five argument make
+all six jets converge to zero, so every limiting chord has X=0.
+At delta=0 exactly, the six-node observation matrix on jet
+coordinates is invertible for sufficiently small T (see section 6).
+If delta->infinity all chords satisfy the signal bounds once T
+is small, and the unobserved target interval is
+[-3H/sqrt(14),2H/sqrt(14)]. Its half-diameter is 5H/(2sqrt(14)).
+This checks the claimed zero-query limit.
+
+Completeness of the regimes follows along subsequences on which
+all ratios have extended-real limits. For T->0 a finite positive
+ratio at one index forces zero at every lower index and infinity
+at every higher index. If no ratio is finite positive, an initial
+block of zeros followed by infinities gives an intermediate
+regime, with the all-zero and all-infinite cases precisely the
+two extremes just checked. This proves agreement of the whole
+record and the specified finite designs at the level of limits.
+It makes no finite-time equality or query-minimality assertion
+for the fixed limiting Chebyshev designs.
+
+4. Comparison with the cubic theorem and delta/T^3 -> 0
+
+Independently in the centered basis, J^3 zeta has coordinates
+(lambda^3+a^2(3lambda-gamma/2), -a K_1, -3lambda a q),
+where K_1=lambda^2+a^2+(lambda-gamma/2)(2lambda-gamma/2)+q^2.
+Also x dot zeta=-sqrt(42)/7, x dot u_*=0, x dot h_*=1/sqrt(7).
+Matching the h_*, u_*, zeta rows of
+x=beta_0 b_0+beta_1 b_1+beta_3 b_3 gives exactly predecessor (5).
+In particular beta_3>0, beta_1<0, beta_0<0 (Q>0 by the
+coupling range). On H_3,
+X=-beta_0(m/4+D0)-beta_1 D1+beta_3 ell_3.
+For *each* ordered label pair, m<=w, D0<=eps0 H,
+and D1<=eps1 H, hence m/4+D0<=A0. Under the old reserve,
+the within-label chord at m=w, D0=H eps0, D1=H eps1,
+ell_3=64c, with D2 and y given in (6)-(7), is feasible.
+The same upper bound applies to all mixed pairs. The maximum
+half-gap and thus the critical cubic risk is
+-(A0 beta_0+A1 beta_1)/2+32 beta_3 c, for the stipulated
+reserve c. This exactly matches equation (9) and proposed
+Theory (27.5). In proof.txt the phrase "optimizer has leading
+target" should read "minimax risk (half the maximal target gap)
+has limit"; X of that optimizer is twice the displayed expression.
+
+In particular delta/T^3->0 is NOT a single risk regime.
+The complete subcubic classification is as follows.
+
+  T^4 << delta << T^3     (1/2) max_{H_4} X
+  delta/T^4 -> c4>0 finite
+                          (1/2) max_{H_4, |ell_4|<=256c4} X
+  T^5 << delta << T^4     (1/2) max_{H_5} X
+  delta/T^5 -> c5>0 finite
+                          (1/2) max_{H_5, |ell_5|<=1024c5} X
+  delta/T^5 -> 0          0
+
+In the first row, when the old reserve includes c=0, the maximum
+equals -(A0 beta_0+A1 beta_1)/2 by the same upper bound and
+the feasible chord (6) at c=0. This is the continuous cubic
+endpoint as long as delta remains large relative to T^4. For
+the other rows the additional jet restrictions must be imposed.
+The old cubic finite-time theorem required a positive lower
+bound on delta/T^3. It cannot justify extrapolating that
+formula to an arbitrary sequence with ratio tending to zero.
+The present proof supplies the missing limits, including exact
+zero noise.
+
+5. Exact quintic algebra (independent of any supplied replay)
+
+The example satisfies the graph restrictions with equality at
+M=256, gamma=1 and q=1/256. In the centered orthonormal basis
+J=[32,-sqrt(2),0;-sqrt(2),63/2,1/256;0,1/256,65/2].
+Let S=diag(1,sqrt(2),sqrt(2)), so J=S R S^(-1) with rational
+R=[32,-2,0;-1,63/2,1/256;0,1/256,65/2].
+For the column v in centered coordinates set w=c_b S v.
+Then b_j^T v = ((-R)^j e1)^T w/j!. Direct exact multiplication
+gives the three rows of B for j=3,4,5,
+
+  [-32959/6,       198328321/393216,       1/16]
+  [34758344705/786432, -16814686463/3145728, -402800641/402653184]
+  [-2241348747583/7864320, 21911831009591297/515396075520,
+    671823877/62914560].
+
+det B=300216019575740711905279/37999121855938560.
+Solving B w=(0,0,1)^T gives
+
+  w=(-6478162754249687280,
+     -103845265041402101760,
+      268661249863415098122240)^T / 300216019575740711905279.
+
+The target in these coordinates is
+  x^T v=-(2 sqrt(14)/7) w_1+(sqrt(42)/21) w_3.
+
+Substitution gives, exactly,
+
+  kappa =
+  (12956325508499374560 sqrt(14)
+   +89553749954471699374080 sqrt(42))/2101512137030184983336953
+  = 0.2761930801771492424967644... .
+
+I independently repeated the solve from the original vertex matrix
+L=32P+(1/2)*[[0,-1,2,-1],[-1,1,0,0],[2,0,-2,0],[-1,0,0,1]]
+ +(u h^T+h u^T)/(512 sqrt(3)), using the unnormalized vectors
+z=(3,-1,-1,-1), u=(0,1,-2,1), h=(0,-1,0,1).
+With F=[z,u,sqrt(3)h] and E_F=F^T F, the other rational matrix
+E_F^(-1) F^T L F equals
+[32,-1,0;-2,63/2,1/256;0,1/256,65/2].
+Compute p_b=E_F^(-1) F^T P b and solve in this basis the rows
+((-R_alt)^j p_b)^T E_F/j! for j=3,4,5 with RHS (0,0,1).
+Converting to four vertex coordinates and taking x^T v again
+gives the displayed kappa exactly. Both exact SymPy calculations
+returned symbolic difference zero from the proposed expression.
+The graph matrix and reflection agree with the native Lean source.
+
+There is also a short algebraic sign proof valid for all specified
+positive graph parameters. If b_3^T v=b_4^T v=0 and b_5^T v=1,
+let W=J^3 v. The first two constraints force W_1=W_2=0,
+since J e1 has second coordinate -a. The third uses
+(J^2 e1)_3=-a q, giving W_3=120/(c_b a q).
+Therefore v=120 J^(-3)e3/(c_b a q). The cofactor formula gives
+J^(-1) with positive diagonal, positive (1,2) entry, negative
+(1,3) and (2,3) entries and their transposes. In fact their
+off-diagonal numerators are a(lambda+gamma/2), -a q, -lambda q,
+with positive determinant as denominator. Conjugating J^(-1)
+by diag(1,1,-1) makes it strictly entrywise positive, so the
+same holds for the cube of that conjugate. Thus v_1<0 and
+v_3>0. Since x_z<0, x_u=0, x_h>0, kappa=x^T v>0 for every
+fixed allowed graph.
+
+On H_5, y=v ell_5 by invertibility of the three centered rows.
+Write d_5=max_{H_5} ell_5. It is finite and strictly positive
+because an arbitrarily small multiple of v with m=0 and
+D_j=-b_j^T y for j=0,1,2 lies in the common interior ball.
+Scaling a maximizing chord inside its component shows that
+the critical quintic value for any c>0 is exactly
+(kappa/2) min(d_5,1024c). In particular 512 kappa c holds
+for small positive c, with no missing factorial or half factor.
+This agrees with the revised proof.txt formula min(D_5,512 kappa c),
+where D_5=kappa*d_5/2. The union-of-intervals argument in the
+revision is valid because every component projection contains a
+common neighborhood of zero. The plateau as T^5<<delta<<T^4
+is kappa*d_5/2>0. Since H_5
+is contained in H_4, the critical quartic and intermediate
+subcubic plateau are positive as well. These conclusions cover
+both known labels and the unknown label. For a known minus label
+the native vector is Uv and has the same target coefficient.
+
+6. Finer-than-quintic rate (optional strengthening of the zero limit)
+
+The stated zero limit at delta=o(T^5) passes. It even admits the
+following relative asymptotic, if desired. Choose a six-jet right
+inverse R_jet and let e_j denote standard jet coordinate vectors.
+Every chord gives the same signal and target as R_jet applied to
+its six jets because their difference has all six jets zero.
+The normalized feature functions
+F_j(T,s)=T^(-j)G_{R_jet e_j}(Ts)=s^j+O(T^(6-j))
+are uniform on [0,1]. At the six degree-five nodes their matrix
+is an O(T) perturbation of an invertible Vandermonde matrix.
+If |G|<=2 delta at these nodes, the scaled coefficients
+a_j=T^j ell_j obey |a_j|<=C delta and
+|a_5|<=(1024+O(T))delta by the inverse top row and section 3.
+The target is a fixed linear functional of ell_3,ell_4,ell_5
+whose ell_5 coefficient is kappa. Thus half the target gap
+is at most (512 kappa+O(T))*delta/T^5.
+
+For a lower bound let a_j be the coefficients of
+2 delta C_5(2s-1)/(1+CT), with C sufficiently large and fixed.
+The normalized features produce this polynomial plus O(T delta)
+after the same scaling, with whole-interval signal bounded by
+2 delta for that choice of C. The lifted chord has norm
+O(delta/T^5)=o(1) and belongs to every component for small T.
+Its half-gap is (512 kappa+O(T))*delta/T^5. In particular for
+positive delta=o(T^5) the relative leading coefficient is
+512 kappa, and at delta=0 the six-node invertibility gives
+exact zero risk for sufficiently small T. These are additional
+consequences, while the candidate only claims convergence to zero.
+
+7. Scope and publication overlap
+
+The local published-source Theory snapshot
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md
+has SHA-256 6f834b39200ee72f670cd364606400c078dc39d4be689caad9d8d889e8e1712d.
+Sections 25 and 26 use the same raw reflected positive graph.
+Theorem 25.1 treats the uncalibrated mass window with a fresh
+Gaussian component as well as fixed bounded Borel error and
+includes the cubic Chebyshev constant, physical mass-chord and
+mixed-label bounds. Theorem 26.1 treats low-query causal recovery
+in that uncalibrated model. Proposition 25.2 concerns unrestricted
+polynomial calibration, whose free constant allows a change in
+mass without changing the signal. Here the gains are bounded
+by mass and the restriction of the calibration set is material.
+Theorem 24.2 already states the barycentric top-degree moment
+identity underlying the node interpolation. No claim of novelty
+for the graph, reflection, elementary interpolation or scalar
+half-gap observation is warranted.
+
+I also read the predecessor proof and the prepared Section 27
+in ../four-vertex-mass-coupled-causal-20261202/.publication-section.txt.
+The local publication receipt for PR 217 was in_progress at
+this audit, and the published-source snapshot ended at Section 26.
+Section 27 already contains the exact physical chord constraints,
+common plus-coordinate label reduction, support-function dual,
+strict-sector finite-time four-age theorem, and a three-query
+cubic-kernel limit LP (Proposition 27.2). It explicitly discusses
+the independent unbounded quadratic-calibration quintic scale.
+Its four-age formula is recovered by section 4 above. Its
+three-query D_* is the present H_3 plateau maximum, which the
+earlier result treats for bounded delta/T^3 at a hard cap of
+three queries. The present result supplies all critical and
+intermediate full-record limits in the bounded mass-dependent
+polytope, general active faces, attaining fixed-age schedules,
+and the verified positive quintic coefficient. It does not
+supersede the earlier finite-time exact contacts or its causal
+query lower bounds. This overlap assessment is based on the
+local Theory text and publication materials, including the
+predecessor's attribution of independent quadratic-drift work.
+
+The theorem is stated for fixed 0<m0<H and fixed positive boxes,
+with no additional relative-width restriction. If "all physical
+slab widths" is intended literally to include m0=0 or exact
+mass m0=H>0, say so explicitly. The same proof extends to m0=0
+using the positive interior midpoint above. For m0=H the chord
+set has 0 in its relative interior in the mass-zero subspace,
+rather than in R^7. Take the uniform mass-H parameter and strict
+interior gains, contract in that affine slice, and use the
+mass-zero right inverse from section 2. Every scale proof then
+works verbatim in that subspace. The exact-mass case is not
+within the literal strict-width hypothesis of proof.txt. Also
+the theorem is pointwise in the graph and physical parameters.
+Uniform asymptotics when slabs, gain widths or coupling sizes
+shrink with T require additional analysis beyond this claim.
+
+8. Requested corrections to proof.txt
+
+- Specify that k(t) uses the known native label in the known-label
+  formulation and the plus matrix in the unknown-label formulation.
+  State explicitly that each mixed LP uses the separate native
+  physical endpoint inequalities.
+- The revised proof has already removed the misleading repeated-age
+  phrase from the rank proof. For the lower bound use a right
+  inverse of all six jets, or say the first r+1 jets are prescribed
+  and the higher jets may change by O(T).
+- In the cubic comparison replace "optimizer has leading target"
+  with "limiting minimax risk". The displayed formula is the
+  half-gap. Its upper bound applies to all ordered pairs.
+- Include the explicit subcubic regime table and the reserve c=0
+  qualification from section 4. If the exact-mass boundary is
+  included use relative interior and the mass-zero right inverse.
+- Cite Section 27's pending publication alongside Sections 25-26
+  and acknowledge the overlap with the independent quadratic
+  calibration and barycentric results as above. No remote
+  publication-status or official formal-verification claim is made.
+
+Checks performed by direct analytic derivation, two exact symbolic
+solves from separate matrix representations, and read-only comparison
+of source definitions and the local Theory. No supplied checker was
+used as a premise. No formal Lean run or Git/worktree write was used.

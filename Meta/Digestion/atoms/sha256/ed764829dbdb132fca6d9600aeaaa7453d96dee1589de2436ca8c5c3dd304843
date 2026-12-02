@@ -1,0 +1,6 @@
+### 28.4. Sources and scope
+
+The ordinary proofs build on the positive graph and native mass-conditioned parameter set of §27 and use the classical Chebyshev leading-coefficient identity. The independent all-scale audit derives the quintic gain directly from the vertex matrix as well as by a centered calculation. The causal proof extends §27's Gaussian transcript method to every jet rank, using a single random physical perturbation so repeated queries read the same record. The independent causal audit verifies uniform interpolation and the relative entropy argument. Formal coverage of the new claims remains outstanding. [All-scale proof](../four-vertex-full-noise-scales-20261202/proof.txt) · [Causal proof](../four-vertex-full-noise-scales-20261202/causal-budget.txt) · [Independent all-scale audit](../four-vertex-full-noise-scales-20261202/audit.txt) · [Independent causal audit](../four-vertex-full-noise-scales-20261202/causal-budget-audit.txt) · [Exact SymPy replay](../four-vertex-full-noise-scales-20261202/replay.py) · [Theory PR #217](https://github.com/the-omega-institute/trureturing-source-theories/pull/217)
+
+The limits are pointwise in fixed graphs and fixed positive slab and gain widths. The preceding thresholds concern leading risk. Section 27 gives the finite-time exact cubic result in its stated reserve.
+
