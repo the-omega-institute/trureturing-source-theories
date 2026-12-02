@@ -450,3 +450,46 @@ Theory #125 §69 and #197 §96 give Poisson testing limits for other actual Petz
 The research proof and its independent audit were written in separate runs. Section 11 uses the transfer proved in §7 of the regulator audit. The subsequent testing proof and critical-boundary companion were independently audited in a further run. The regulator replay includes 48 small finite-matrix Petz and entropy checks. The audited revision of the Stein replay checks the actual two dyadic schedules, crossing windows and scalar zero-count probabilities at $N_{\!c}=K$. The independent audits check scalar quantities separately, while the proofs establish the operator and limiting claims. The accompanying files preserve those research and audit inputs as received. [Regulator proof](../yang-typeiii-noncentralizer-regulators-20261202/proof.txt) · [Regulator audit](../yang-typeiii-noncentralizer-regulators-20261202/audit.txt) · [Regulator replay](../yang-typeiii-noncentralizer-regulators-20261202/replay.py) · [Stein proof](../yang-typeiii-noncentralizer-regulators-20261202/stein/proof.txt) · [Critical boundary](../yang-typeiii-noncentralizer-regulators-20261202/stein/critical-boundary.txt) · [Stein audit](../yang-typeiii-noncentralizer-regulators-20261202/stein/audit.txt) · [Stein replay](../yang-typeiii-noncentralizer-regulators-20261202/stein/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 14. Synchronized copy counts at a Poisson boundary
+
+Use the actual high stays of Theory #222 §§9–12, with $K=4^k$, $h=\lfloor\sqrt K\rfloor$, $m=2K$ and $n=2(K+h)$. The null is the ordinary Petz return $\tau_{nm}$ and the alternative is the source $\rho_{nm}$. Write $N_{\!c}=\lambda K+s_K$ for the integer copy count, where $\lambda>0$ and $s_K$ is bounded. Put $c=5/24$, $D=(3/8)\log 13$ (the Bell-pair entropy denoted by $L$ in §12) and $\nu=3/10$. Fix an integer $j\ge0$, set $\mu=\nu\lambda$, and take type I level $\varepsilon=F_j(\mu)=\Pr(\operatorname{Pois}(\mu)\le j)$ and exponent $e=-N_{\!c}^{-1}\log\beta_\varepsilon$. Here $\pi_j=e^{-\mu}\mu^j/j!$. The proof and independent audit derive the coefficients by different methods. The Decimal replay checks their signs and sizes. [Theory #222](https://github.com/the-omega-institute/trureturing-source-theories/pull/222) · [Proof](../yang-stein-synchronized-boundary-20261202/proof.txt) · [Independent audit](../yang-stein-synchronized-boundary-20261202/audit.txt) · [Replay](../yang-stein-synchronized-boundary-20261202/replay.py)
+
+**Lemma 14.1 (Superpolynomial classification by the rare count).** The count $J$ of resolved rare sites in the bit-zero tail has null law $\operatorname{Bin}(N_{\!c},p_K)$ with $p_K=\nu(1-2^{-h})/(K+1)$. For each fixed $a$ strictly between $jc/\lambda$ and $(j+1)c/\lambda$, either null event $\ell_{N_{\!c}}/N_{\!c}<a$ or $\ell_{N_{\!c}}/N_{\!c}\le a$ differs from $J\le j$ with probability at most $\exp(-C_0\sqrt K\log K)$ for some $C_0>0$ and all sufficiently large $K$, hence $o(K^{-d})$ for every fixed $d>0$.
+
+Proof. The resolved window lies in a single high stay, with conditional return pair weights $2^{-i}$ and rare share $3/5$. Multiply their geometric sum by the null bit-zero tail mass $1/[2(K+1)]$ to get $p_K$. By (21) and the site log ratios in §12, the one-copy log likelihood is $cKI+U$, where $I$ marks these rare sites, $U$ vanishes off the bit-zero tail, and $|U|\le C(h+\log(K+1))$. The threshold has a fixed positive gap from all $cKJ/N_{\!c}$ for large $K$. Crossing that gap via $\sum U$ requires at least $M_K\asymp\sqrt K$ tail visits. The visit count is binomial with bounded mean, so the Chernoff bound $(\mathrm e C_1/M_K)^{M_K}$ gives the stated rate.
+
+**Proposition 14.2 (The binomial correction at bounded offsets).** Put $s_*=(1-\nu/2)\lambda+j/2$ and $B=j^2+j\mu+2j-2\mu^2$. Uniformly for bounded $s_K$,
+$$
+\Pr(J\le j)-F_j(\mu)=\frac{\nu\pi_j(s_*-s_K)}{K}+O(K^{-2}).
+\tag{28}
+$$
+Along exact alignment $s_K=s_*$,
+$$
+\Pr(J\le j)-F_j(\mu)=\frac{\nu^2\pi_j B}{24\mu K^2}+O(K^{-3}),
+\tag{29}
+$$
+and integer copy counts exclude $B=0$ at alignment.
+
+Proof. Write $Z=z-1$. Since $2^{-h}$ is smaller than every fixed inverse power of $K$, expansion of $N_{\!c}\log(1+p_K Z)$ on a fixed disk gives
+$$
+\mu Z+\frac{a_1 Z+b_1Z^2}{K}
++\frac{-a_1 Z+b_2Z^2+c_2Z^3}{K^2}+O(K^{-3}),
+$$
+where $a_1=\nu(s_K-\lambda)$, $b_1=-\mu\nu/2$, $b_2=-\nu^2(s_K-2\lambda)/2$ and $c_2=\mu\nu^2/3$. Exponentiate and sum the coefficients of $z^0$ through $z^j$. Cauchy's formula preserves the uniform remainder, and each factor $Z^r$ multiplying $e^{\mu Z}$ acts as $\partial_\mu^r$ on $F_j(\mu)$. Thus the first coefficient is $a_1F_j'+b_1F_j''$, which gives (28) using $F_j'=-\pi_j$ and $\pi_j'/\pi_j=(j-\mu)/\mu$.
+
+At alignment $a_1=\nu(j-\mu)/2$. The second coefficient is $-a_1F_j'+(b_2+a_1^2/2)F_j''+(c_2+a_1b_1)F_j'''+(b_1^2/2)F_j^{(4)}$. With $d=j-\mu$, the remaining derivative ratios are $\pi_j''/\pi_j=(d^2-j)/\mu^2$ and $\pi_j'''/\pi_j=(d^3-3jd+2j)/\mu^3$. Substitution yields (29).
+
+At alignment, $N_{\!c}=(K+17/20)\lambda+j/2$ forces $\mu$ rational. For $j=0$, $B=-2\mu^2$. For $j\ge2$, the discriminant $9j^2+16j$ of the equation $B=0$ lies strictly between $(3j+2)^2$ and $(3j+3)^2$. For $j=1$, the positive root $\mu=3/2$ gives $N_{\!c}=5K+19/4$, which is nonintegral.
+
+**Theorem 14.3 (Selection of the adjacent Stein exponents).** At the stated type I level the following limits apply over arbitrary collective effects.
+
+- For $N_{\!c}=\lfloor\lambda K\rfloor$, the exponent converges to $D+jc/\lambda$.
+- For bounded offsets at a fixed positive distance below $s_*$, the limit is $D+jc/\lambda$. For bounded offsets at a fixed positive distance above $s_*$, the limit is $D+(j+1)c/\lambda$. Each rule applies along any subsequence satisfying its separation.
+- Along exact alignment the limit is $D+jc/\lambda$ when $B>0$ and $D+(j+1)c/\lambda$ when $B<0$.
+
+Proof. Lemma 14.1 transfers the sign and leading size of the CDF gap in (28) or (29) to either classical threshold between adjacent points. A negative gap leaves polynomial slack in the type I budget. Gate the fixed Bell-pair Hoeffding test of type II exponent at least $D-\zeta$ on $\ell_{N_{\!c}}/N_{\!c}\ge a$. Its exponentially small null rejection fits within that slack, and the change of classical measure gives type II exponent at least $D+a-\zeta$.
+
+For a positive gap, let $E=\{\ell_{N_{\!c}}/N_{\!c}\le a\}$. If a collective test had type II probability at most $e^{-N_{\!c}(D+a+\zeta)}$, the null-weighted sum of its conditional Bell effects over $E$ would have Bell alternative acceptance at most $e^{-N_{\!c}(D+\zeta)}$. Binary data processing at a sandwiched Rényi order slightly above one gives exponentially small Bell null acceptance for this sum, as in Proposition 12.2. Its contribution cannot compensate the polynomial surplus $\Pr_{\rm null}(E)-\varepsilon$, so the test would exceed the type I budget. Let $a$ tend to the upper point for the direct bound or the lower point for the converse, and let $\zeta\downarrow0$. The opposite inequalities follow from (26). Finally, rounding down gives $-1<s_K\le0<s_*$, so (28) has positive sign uniformly.
+
+## 追加锚（本行以下为增补区）

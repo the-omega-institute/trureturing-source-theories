@@ -1,0 +1,215 @@
+Independent audit of the joint Stein boundary refinement
+
+The stated limits in (A), the separated-offset and exact-alignment rules,
+and the exclusion of a vanishing aligned coefficient pass. The finite
+states, the count CDF expansion, and the quantum threshold directions
+were checked separately. The proof's classification bound is exponential
+in a constant times sqrt(K) log K. This is the rate used below for the
+polynomial-size gaps. The supplied replay sets a 90-digit Decimal
+context, at which its two chosen lags round the geometric correction
+away. The replay's coefficient checks pass at that precision, and a
+separate calculation below resolves the geometric correction.
+
+1. The actual finite states and the mark
+
+Source checked at the local merge of Theory #222,
+5f4325f6aa87dbe33a87adc41ee6d9b919e45665, in
+docs/develop/theory/YANG_STATE_ORDER_REGULATOR_INDEPENDENCE.md.
+Proposition 9.1 (lines 255–269) identifies the actual retained algebra
+and ordinary Petz return. Section 10 (lines 275–301 and 349–351)
+specifies the pair weights and the fixed mixed spectrum. Theorem 12.1
+and Proposition 12.2 (lines 393–438) give the testing convention, exact
+reduction and adjacent bounds.
+
+Use the source site weights (p_(2l−1),p_(2l)) =
+w_l(delta_l,1−delta_l) with w_l=1/[l(l+1)] and
+delta_l=exp(−cl)/2. The reference uses (q_(2l−1),q_(2l)) =
+2^(−l)(beta_l,1−beta_l). The source number density is
+P=(diag(p_l)+|u><u|)/2 with u_l=sqrt(p_l) in site indices, and the
+reference number density is Q=diag(q_l). At m=2K and n=2(K+h)
+the number-bit head in both experiments is the full coherent matrix
+(P_m P P_m) tensor I_2/2, of trace 1−1/(K+1). The bit-one tail is
+one scalar block of mass 1/[2(K+1)] under both states.
+
+For a bit-zero scalar cell A the source mass is p_A/2. The finite
+ordinary transpose returns the retained tail mass p_(>m) with the
+conditional reference law on that tail. A reference fair-bit slice
+thus gives returned mass p_(>m) q_A/(2 q_(>m)). This formula includes
+the cell merged after n. Here p_(>m)=1/(K+1) by telescoping and
+q_(>m)=2^(−K). Dividing the scalar weights by the common bit-zero
+tail mass r_K=1/[2(K+1)] gives the conditional laws
+
+    block                    source                       return
+    resolved rare, i         A_i delta_(K+i)              B_i (3/5)
+    resolved common, i       A_i (1−delta_(K+i))           B_i (2/5)
+    merged after n           (K+1)/(K+h+1)                2^(−h)
+    A_i=(K+1)/[(K+i)(K+i+1)], B_i=2^(−i), 1<=i<=h.
+
+The fixed mixed spectrum has beta_l=3/5 for K<=l<2K on K=4^k,
+k>=1. The entire resolved window lies there since K+h<2K.
+The mark is a resolved bit-zero rare site, so its null probability is
+
+    p_K=r_K (3/5) sum_(i=1)^h 2^(−i) = nu(1−2^(−h))/(K+1).
+
+The Bell states are K_theta=I_4/16+(3/4)|B_theta><B_theta|.
+The source uses theta=pi/2. The return uses theta=0 from the common
+retained Bell marginal I_2/2 and the reference transpose. Both finite
+prefix densities agree. Reading the central number-bit block string,
+then slicing the common conditional head and prefix densities, preserves
+both acceptances for every collective effect. Every record-indexed qubit
+effect can also be lifted as a block sum with identities on the sliced
+coordinates. The head coherence is therefore accounted for in the
+reduction. The two Bell projections overlap with squared inner product
+1/2. Since log K_theta=−log(16) I+log(13)|B_theta><B_theta|, the
+qubit null-to-alternative relative entropy is D=(3/8)log(13).
+
+The reverse classical log likelihood L=log(return mass/source mass)
+vanishes on the common blocks. On a resolved pair the pair-label log
+is −i log 2 + log((K+i)(K+i+1)/(K+1)). The rare site adds
+c(K+i)+log(6/5), the common site adds log((2/5)/(1−delta_(K+i))),
+and the merged log is −h log 2+log(1+h/(K+1)). Hence L=cK I+U with
+I the mark indicator and |U| <= C(h+log(K+1)) on the bit-zero tail.
+Everywhere else U=0. With N=lambda K+O(1), the tail count
+T~Bin(N,r_K) has bounded mean, and J~Bin(N,p_K) is the mark count.
+For each fixed a>0, |sum U|/N>a requires T>=M_K for some
+M_K of order sqrt(K). The bound (e sup_K E[T]/M_K)^M_K is
+exp(−Omega(sqrt(K) log K)). Because cK/N tends to c/lambda, each
+fixed threshold strictly between cj/lambda and c(j+1)/lambda has a
+uniform positive gap from cKJ/N for every integer J and large K.
+Both threshold events sum L/N<a_0 and sum L/N<=a_0 therefore agree
+with J<=j except on a set of probability smaller than every power
+of K^(-1).
+
+2. Independent calculation of the exact CDF coefficients
+
+Write mu=nu lambda and pi_j=e^(−mu) mu^j/j!. Couple the binomials
+at p_K and at p_0=nu/(K+1) by common uniforms. Their CDFs differ
+by at most N |p_K−p_0|=O(2^(−h)), which preserves both coefficients.
+For large K, N>j. Differentiating the finite binomial sum telescopes
+to the following exact integral, starting with CDF value 1 at p=0.
+
+    F_bin(N,p;j)
+      = 1 − [(N−j) binom(N,j)] int_0^p x^j (1−x)^(N−j−1) dx.
+
+Put w=1/[lambda(K+1)], r=s_K−lambda, a=r−j/2, and d=r−j−1.
+Then N=1/w+r. At p=p_0 put x=wy, so the integral runs from 0 to
+mu with integrand
+
+    y^j/j! * prod_(l=0)^j [1+w(r−l)] * (1−wy)^(1/w+d).
+
+Let S_1=sum_(l=0)^j(r−l) and S_2=sum_(l=0)^j(r−l)^2. Expanding
+the product and the logarithm of the last factor gives the integrand
+e^(−y)y^j/j! times 1+w Q_1(y)+w^2 Q_2(y)+O(w^3), where
+
+    Q_1(y) = S_1 − d y − y^2/2,
+    Q_2(y) = (S_1^2−S_2)/2 − S_1 d y
+             + (d^2−d−S_1)y^2/2 + (d/2−1/3)y^3 + y^4/8.
+
+The remainder is uniform on 0<=y<=mu for bounded s_K. The zeroth
+integral is 1−F_j(mu). The antiderivatives for the next two integrands
+are e^(−y)y^(j+1) H_l(y)/j!, which vanish at zero. In fact
+Q_l(y)=(j+1−y)H_l(y)+y H_l'(y) by direct polynomial multiplication,
+with
+
+    H_1(y) = a+y/2,
+    H_2(y) = j a^2/2 − j(j+2)/24
+             + [−a^2/2+(j+1)a/2−j/24] y
+             + [j/8+1/3−a/2] y^2 − y^3/8.
+
+Thus the CDF difference is
+
+    −mu pi_j [w H_1(mu)+w^2 H_2(mu)] + O(K^(−3)).
+
+In terms of K^(-1) the coefficients are −nu pi_j H_1(mu) and
+pi_j[nu H_1(mu)−(nu^2/mu)H_2(mu)]. Since H_1(mu)=s_K−s_*,
+the first agrees with (B). Exact alignment sets a=−mu/2. In
+H_2(mu) the cubic terms cancel, giving
+
+    H_2(mu) = −j(j+2)/24 − j mu/24 + mu^2/12 = −B/24.
+
+The aligned coefficient is therefore nu^2 pi_j B/(24 mu), as
+in (C).
+
+3. Exceptional integer alignment
+
+Exact alignment at any integer K gives N=(K+17/20)lambda+j/2,
+forcing both lambda and mu to be rational. For j=0 the bracket
+equals −2 mu^2. For j>=2, a rational positive root of the bracket
+would require a rational square root of Delta=9j^2+16j, hence an
+integer square root. The gaps Delta−(3j+2)^2=4(j−1)>0 and
+(3j+3)^2−Delta=2j+9>0 exclude it. For j=1 factor the bracket as
+−(2mu−3)(mu+1). The positive root mu=3/2 yields lambda=5 and
+N=5K+19/4, which has fractional part 3/4 at every integer K.
+Both signs at valid exact alignments occur. The replay uses
+(lambda,j,s_K)=(10,1,9) with B=−12 and (20,10,22) with B=108.
+
+4. Type-I thresholds and exponents
+
+The null is the true return. An effect Q accepts the null, so
+type I is 1−E_null[Q] and type II is E_alt[Q]. At the boundary
+epsilon=F_j(mu) in (0,1), the requirement is null acceptance at
+least 1−epsilon. If the CDF difference is negative, choose any
+a_0 in the adjacent gap. Gate a collective Bell test of type-II
+rate D−zeta on sum L/N>=a_0. The fixed faithful Bell states have
+an exponentially small type I error at that rate by quantum
+Hoeffding, as used in #222 Proposition 12.2. The resulting type I
+is bounded by Pr_null(sum L/N<a_0) plus that error. A polynomial
+deficit dominates the exponential error. On the accepted classical
+event, alternative record weights are at most e^(−N a_0) times
+their null weights, so the type-II rate is at least D+a_0−zeta.
+Taking a_0 up to c(j+1)/lambda gives the upper endpoint.
+
+For a positive CDF difference, let E={sum L/N<=a_0}. For any
+collective test with conditional qubit effects Q_x, form the
+unnormalized weighted sum R=sum_(x in E) P_null(x) Q_x. This is an
+effect. If the joint type II is at most e^(−N(D+a_0+zeta)), the
+qubit alternative acceptance of R is at most e^(−N(D+zeta)).
+Binary data processing at a sandwiched Rényi order alpha>1
+with D_tilde_alpha(K_0||K_pi/2)<D+zeta/2 then bounds the qubit
+null acceptance by e^(−N(alpha−1)zeta/(2alpha)). The remaining
+records can contribute at most 1−Pr_null(E) to null acceptance,
+so the polynomial surplus Pr_null(E)−epsilon violates the type-I
+budget for sufficiently large K. Let a_0 decrease to cj/lambda
+and zeta decrease to zero to obtain the lower endpoint.
+
+The opposite inequalities come from #222 (26). Equivalently, at
+a threshold just below cj/lambda the limiting rejection mass is
+F_(j−1)(mu)<epsilon, with F_(−1)=0 at j=0. Just above
+c(j+1)/lambda it is F_(j+1)(mu)>epsilon. The same bounds with
+these fixed gaps give liminf E_N>=D+cj/lambda and
+limsup E_N<=D+c(j+1)/lambda. Positive signed CDF differences
+select the lower endpoint, negative differences the upper one.
+For N=floor(lambda K), s_K is in (−1,0] and s_*>0, so the
+positive sign is uniform. The separated-offset statements use the
+uniform remainder and are valid on the stated subsequences. The
+proof gives the stated rules for separated or exactly aligned
+offsets. Its quantified cases leave s_K approaching s_* through
+nonzero deviations outside the selection rule.
+
+5. Replay verification
+
+`python3 -B replay.py` exited 0 and printed “The rounded, shifted,
+and two exactly aligned binomial comparisons passed.” The replay
+uses the binomial point-mass recurrence with exact rational copy
+counts and offsets, evaluating probabilities in Decimal. Its ten
+case executions check the signs and asymptotic coefficients at
+K=4^9 and 4^10 with a 2% scaled relative tolerance.
+
+I also evaluated the finite sum over m=0,...,j of
+binom(N,m) p_K^m (1−p_K)^(N−m) directly with integer binomial
+coefficients and 430-digit Decimal. Each predicted coefficient
+below was evaluated from the integral expansion. The table gives
+K^order (F_bin−F_j)/(coefficient), with the coefficient shown
+divided by pi_j. Every scaled ratio differs from 1 by under
+2.2e−5. The final two columns show the independently resolved
+positive differences F_bin(p_K)−F_bin(p_0).
+
+ lambda  j   offset   order  coeff/pi_j    ratio at 4^9    ratio at 4^10      lag at 4^9   lag at 4^10
+    7/3  0   floor      1      139/200   0.999998054302  0.999999513575     2.5926e−155   1.9336e−309
+      1  4       0      1      171/200   0.999978040173  0.999994509991     5.5941e−159   4.1724e−313
+      1  4       4      1      −69/200   1.000001415140  1.000000353791     5.5945e−159   4.1725e−313
+     10  1       9      2       −3/200   0.999993515046  0.999998378756     3.3420e−155   2.4925e−309
+     20 10      22      2       27/400   0.999993515046  0.999998378756     1.8483e−155   1.3785e−309
+
+The supplied replay provides scalar numerical spot checks. Sections
+1–4 supply the finite-state, asymptotic and collective-test arguments.

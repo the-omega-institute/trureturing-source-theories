@@ -1,0 +1,6 @@
+**Theorem 14.3 (Selection of the adjacent Stein exponents).** At the stated type I level the following limits apply over arbitrary collective effects.
+
+- For $N_{\!c}=\lfloor\lambda K\rfloor$, the exponent converges to $D+jc/\lambda$.
+- For bounded offsets at a fixed positive distance below $s_*$, the limit is $D+jc/\lambda$. For bounded offsets at a fixed positive distance above $s_*$, the limit is $D+(j+1)c/\lambda$. Each rule applies along any subsequence satisfying its separation.
+- Along exact alignment the limit is $D+jc/\lambda$ when $B>0$ and $D+(j+1)c/\lambda$ when $B<0$.
+

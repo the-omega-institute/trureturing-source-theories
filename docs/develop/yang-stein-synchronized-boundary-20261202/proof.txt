@@ -1,0 +1,156 @@
+Stein exponents at Poisson probability boundaries for rounded copy counts
+
+Use the actual high-spectrum lagged split Ising cutoffs of Theory #222
+§§9–12. Let K run through the high stays 2^(2k), let h=floor(sqrt(K)),
+and take null τ_nm and alternative ρ_nm, the genuine ordinary Petz
+return and source, with m=2K and n=2(K+h). Use natural logs. Let N be
+the number of copies, D=(3/8)log 13, c=5/24 and ν=3/10. Choose any
+λ>0, integer j≥0 and type I level
+
+    ε = Pr(Pois(μ)≤j),   μ=νλ.
+
+Write E_N for minus log optimal type II error divided by N. If
+N=floor(λ K), then
+
+    lim E_N = D+jc/λ.                                         (A)
+
+There is a more general selection rule. Suppose N=λK+s_K is integer
+and s_K is bounded. Set s_*=(1−ν/2)λ+j/2. If s_K stays at least a
+fixed positive distance below s_*, the limit is the lower exponent
+in (A). If it stays a fixed positive distance above s_*, the
+limit is the upper exponent D+(j+1)c/λ. For exact alignment
+s_K=s_* on a subsequence, set
+
+    B = j²+j μ+2j−2 μ².
+
+On that subsequence the limit is the lower exponent when B>0,
+and the upper exponent when B<0. Exact alignment at B=0 is
+arithmetically impossible. The general selection rule also holds
+along either indicated subsequence if s_K changes sides.
+
+1. Exponentially accurate classification of the observed jumps
+
+The finite number states and lossless slicing of Theory #222 give
+a classical number law times the fixed qubits K_0 and K_{π/2}.
+The high-spectrum assumption holds on every resolved pair
+K+1,...,K+h. The count J of high rare resolved number sites among
+the N null copies is binomial with parameter
+
+    p=ν(1−2^(−h))/(K+1).
+
+Use the actual reverse number log likelihood L for each copy.
+It is zero outside the bit-zero tail of total mass 1/[2(K+1)].
+On that tail it equals cK I+U, with I the indicator of a high
+rare site and |U|≤C(h+log(K+1)). Indeed the conditional returned
+and source pair weights at offset i are 2^(−i) and
+(K+1)/[(K+i)(K+i+1)]. The rare log within a pair is
+c(K+i)+log(6/5). The common-site within-pair log is bounded.
+The merged-cell log is −h log 2+log(1+h/(K+1)).
+These are bounds for the actual physical scalar blocks.
+
+The number T of bit-zero tail visits is binomial with mean O(1)
+for N=λK+O(1), under the null. Thus
+|sum U|/N≤C(h+log(K+1))T/N. For any fixed positive a, the probability
+that this exceeds a is bounded by (e C_1/M)^M for M a positive
+multiple of sqrt(K), using the binomial Chernoff bound. This is
+o(K^(−d)) for every fixed d. It follows that for any fixed threshold
+a_0 strictly between jc/λ and (j+1)c/λ, the events J≤j and
+(sum L)/N≤a_0 agree up to o(K^(−d)) for every d. In fact cK/N
+converges to c/λ, so on either side of the integer threshold
+there is a fixed gap to a_0 that the residual sum cannot cross
+except with the stated probability. The same argument holds
+with a strict inequality for the likelihood threshold.
+
+2. Expansion of the exact count CDF
+
+Write F_j(μ)=Pr(Pois(μ)≤j) and π_j=e^(−μ) μ^j/j!.
+On any fixed complex disk |z|≤r, the binomial probability generating
+function has expansion
+
+    (1+p(z−1))^N
+      = exp(μ(z−1))
+        [1 + {a(z−1)+b(z−1)²}/K + O(K^(−2))],
+    a=ν(s_K−λ),  b=−μν/2.
+
+This follows from the logarithmic Taylor series because p=O(1/K)
+and the 2^(−h) correction is smaller than every power of 1/K.
+The remainder is uniform for bounded s_K. Taking the sum of
+coefficients of z^0 through z^j preserves the remainder estimate
+by Cauchy's coefficient formula on a fixed circle. Multiplying
+the Poisson generating function by (z−1)^k differentiates it
+k times in μ, so the first correction to the CDF is
+a F_j'(μ)+b F_j''(μ).
+The identities F_j'=−π_j and F_j''=−π_j(j−μ)/μ give
+
+    Pr(J≤j) − F_j(μ)
+       = ν π_j (s_*−s_K)/K + O(K^(−2)).                        (B)
+
+In particular s_K in [−1,0] has uniform positive sign in (B).
+
+For exact alignment, keep the quadratic order in t=1/K. The
+logarithm of the generating function is μZ+t(aZ+bZ²)
++t²(AZ+BZ²+CZ³)+O(t³) for Z=z−1, where to avoid ambiguity
+in the notation for the second CDF coefficient the three
+polynomial coefficients here are A=−a, B=−ν²(s_*−2λ)/2,
+C=μν²/3. Exponentiating gives the second-order polynomial
+AZ+(B+a²/2)Z²+(C+ab)Z³+(b²/2)Z⁴.
+Apply F_j derivatives in place of powers of Z as above.
+For d=j−μ, the ratios π_j'/π_j=d/μ,
+π_j''/π_j=(d²−j)/μ² and
+π_j'''/π_j=(d³−3jd+2j)/μ³ give after substitution
+
+    Pr(J≤j) − F_j(μ)
+       = [ν² π_j/(24μ K²)] (j²+jμ+2j−2μ²)+O(K^(−3)).           (C)
+
+For clarity the B in the statement denotes the bracket in (C).
+
+If exact alignment holds for even one integer K, then
+N=(K+17/20)λ+j/2 is integer, which forces λ and μ rational.
+For j=0 the bracket in (C) is negative. For j>1 its zero with
+μ>0 requires a square discriminant 9j²+16j. This integer is
+strictly between (3j+2)² and (3j+3)². For j=1 the only positive
+root is μ=3/2, giving λ=5 and N=5K+19/4, which is not an
+integer. Thus no exact alignment admits a zero bracket.
+
+3. Optimal quantum exponents
+
+The adjacent-support bounds at type I level ε are the bounds
+of Theory #222 §12 for arbitrary collective effects. It remains
+to choose the endpoint. For any threshold a_0 between the two
+adjacent points, the preceding analysis gives a signed probability
+gap for the classical event of order 1/K or 1/K² as applicable.
+If its null probability is below ε, combine thresholding at
+a_0 with a qubit test with exponentially small null rejection
+and alternative exponent at least D−ζ, for any fixed ζ>0.
+Such tests for the fixed faithful qubits follow from quantum
+Hoeffding. The classical gap dominates the rejection probability.
+The exponent is at least D+a_0−ζ. Sending a_0 to the upper
+point and ζ to zero attains the upper endpoint.
+
+If the event probability is above ε, an effect with exponent
+greater than D+a_0+ζ would induce a qubit test by averaging
+its conditional effects over that event with the null
+classical weights. The induced effect has alternative acceptance
+at most exp[−N(D+ζ)]. Its null acceptance is exponentially small
+by the strong converse for the fixed faithful qubits. The
+classical surplus above ε dominates that acceptance probability,
+so the total type I probability would exceed ε. Sending a_0
+to the lower point and ζ to zero bounds the exponent by the
+lower endpoint. Both arguments cover the respective limiting
+inequalities without any asymptotic assumption on the original
+joint cutoff dimension. Equations (B) and (C) now prove the
+rules and (A).
+
+Source dependence
+
+Theory #222 proves the physical cutoffs, exact number floors,
+collective testing reduction and Poisson boundary ambiguity
+when the copy ratio approaches its limit at unspecified rate.
+The new statements resolve deterministic synchronized rounding
+and bounded offsets using the exact binomial CDF with
+superpolynomial classification accuracy. The proof uses the
+fixed-qubit exponential estimates from quantum Hoeffding and
+sandwiched Rényi data processing as in the critical boundary
+proof of #222.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/222
+https://arxiv.org/abs/0708.4282
