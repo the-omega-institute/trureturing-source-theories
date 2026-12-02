@@ -1,0 +1,183 @@
+**theorem 23.1 (exact threshold and two maximizing periods).** On the
+primitive graph pair of §20, use the matrices of Theorem 22.1 on the
+following nine physical Alice edges. The prescribed Alice start is
+$A$, and a blank interval means $[0,1]$. Let the parameters belong to
+$K$ with $0<l_0<1/2<u_0<1$, $0<s<1/2$ and $\xi\in K$.
+
+| Edge | Alice endpoints | $D_e$ | $g_e$ | $[l_e,u_e]$ |
+| --- | --- | --- | --- | --- |
+| + | $A\to A$ | $\alpha$ | $0$ | |
+| - | $A\to A$ | $\alpha-1$ | $0$ | |
+| a | $B\to B$ | $-\alpha$ | $-s\alpha$ | |
+| b | $B\to B$ | $1-\alpha$ | $s(1-\alpha)$ | |
+| x | $A\to B$ | $0$ | $s l_0$ | $[l_0,1]$ |
+| y | $B\to A$ | $0$ | $-s u_0$ | $[0,u_0]$ |
+| c | $A\to C$ | $0$ | $-1$ | |
+| e | $C\to E$ | $\alpha$ | $\alpha$ | |
+| r | $E\to A$ | $2$ | $3/2-\alpha/2+\xi$ | |
+
+This family is decidable on the displayed labelled graph. Its literal
+offline value is exactly computable in $K$ and satisfies $V=0$ if and
+only if $\xi\le0$. At price zero, every bounded piecewise-affine
+potential with finitely many pieces and nonnegative translation losses
+has positive losses arbitrarily near zero on reachable translations.
+
+For $l_0=1/3$, $s=1/32$, $\xi=1/20$ and
+$u_0=1-\alpha-\epsilon$ with $\epsilon\in K$ and
+$|\epsilon-1/1000|\le 1/1000000$, both periods
+`-xbay-cer` and `-xaby-cer` maximize the rate from $A_1=(A,1)$
+and repeat after a genuine-start detour. The exact value is
+
+$$
+V=\frac{\xi-s(\alpha-l_0)-(1-s)\epsilon}{9}.
+$$
+
+At $\epsilon=1/1000$ this equals $8707/864000-\sqrt2/288$.
+
+**Proof.** The parallel loops are distinct edges. The table and
+formula for $M_e$ specify all 36 literal payoff entries. Alice can
+reach $A$ from every vertex in at most two moves and go from $A$
+to every vertex in at most two, padding at $A$ to give $J=4$.
+Bob is primitive with $J=1$. The diagonals recover $g_e,D_e$ and the
+within-row differences recover $l_e,u_e$. A $B$ loop recovers $s$
+and the $r$ mean recovers $\xi$. All remaining tests are in $K$.
+For a fixed toll the absolute alternating sum of a matrix is the
+same $2c$ on each Alice edge. It is invariant under row and column
+additive changes and under index swaps. Here it is $u_e-l_e$, taking
+value $1$ on the loops, $1-l_0$ on $x$ and $u_0$ on $y$.
+
+At $\lambda=0$ take $H_A=0$, $H_B(z)=sz$ and $H_C(z)=H_E(z)=z$.
+The $A$ and $B$ translations are tight. When a loop clips its
+adjusted gain is $-|r|/2$ on $A$ or $sr-|r|/2$ on $B$, with $r$
+here the overshoot. The translation loss on $x$ is $s(z-l_0)$, and
+below $l_0$ the clipped adjusted gain is $-(l_0-z)/2$. On $y$ the
+translation loss is $s(u_0-z)$, and above $u_0$ its clipped adjusted
+gain is $-(1/2-s)(z-u_0)$. Both switching contacts are tight
+translations. Edge $c$ has loss $1+z$, edge $e$ is tight on its
+closed translation guard, and edge $r$ always resets strictly to
+$A_1$.
+
+Designate $c$ uniformly costly with $\delta=1$ and $x,y$ eligible.
+For a simple translation path on $A,B$ the scores are in an orbit
+of the form base plus $k\alpha$ plus an integer. Irrationality
+makes $k$ unique. Each column $k$ has one score per lane, apart
+from at most one exceptional column with both scores $0$ and $1$.
+An $A$ loop advances one column and a $B$ loop retreats one. Switches
+preserve the column. Three successive switches $x,y,x$ off the
+exceptional column would have columns $i,j,k$ with $j\le i$, $j\le k$.
+For $k\ge i$ the second $A$ part revisits $A$ at $i$. For $k<i$ the
+last switch revisits $B$ at $k$ in the previously used interval
+$[j,i]$. Interchanging directions gives the corresponding exclusion
+of $y,x,y$. Thus a piece off the exceptional column uses at most
+two switches. Cutting at at most four exceptional states leaves at
+most five such pieces and at most eight incident edges, so $18$
+bounds eligible selections, including contacts. A translation
+extension by $c,e$ adds none. Tight $A$ rotations give every length.
+On a generic orbit, density supplies an $x$ to the right and a $y$
+to the left of any finite range. They join the $A$ and $B$ chains
+in a directed cycle through both lanes across that range. Both
+lanes cross each generic column inside the same directed component,
+outside the single designated-track condition of Theory #175.
+[Theory #175](https://github.com/the-omega-institute/trureturing-source-theories/pull/175)
+
+Consider any bounded piecewise-affine potential at price zero with
+nonnegative translation losses. Subtract $0$ on $A$ and $sz$ on $B$
+from the respective potentials. On each rotation the residual
+increments are nonnegative and telescope to a bounded sum. If a
+piecewise-affine increment were positive anywhere on an open cell,
+it would have a positive lower bound on a smaller interval, which
+the irrational rotation visits infinitely often. Hence increments
+vanish on all open cells. A dense orbit avoiding the finitely many
+breakpoints and their translates makes each residual potential one
+constant on all its open cells, say $c_A,c_B$. The right limit of
+the loss at the $x$ contact is $c_B-c_A$. The left limit at the $y$
+contact is $c_A-c_B$. Nonnegativity forces both to vanish. In open
+one-sided neighborhoods the losses are then $s(z-l_0)>0$ and
+$s(u_0-z)>0$, tending to zero. The argument permits separate
+literal values at cuts. The genuine $A$ rotation reaches $x$
+entrances arbitrarily close above $l_0$. After a legal $x$ the $B$
+rotation reaches $y$ entrances arbitrarily close below $u_0$.
+Thus a positive uniform gap at price zero fails even on reachable
+translations.
+
+### 23.1 Literal threshold and exact evaluation
+
+A detour `cer` begun at $(A,z)$ ends at $A_1$. With
+$w=\min(1,z+\alpha)$ its mean gain, including possible clipping on
+$e$, is
+
+$$
+-1+\alpha-\frac{z+\alpha-w}{2}
++\frac32-\frac{\alpha}{2}+\xi-\frac{w+1}{2}
+=\xi-\frac z2.
+$$
+
+At $z=1-\alpha$ the contact at $E_1$ has zero overshoot. A period
+between detour outputs is an $A/B$ walk from $A_1$ to $(A,z)$ and a
+detour. It gains at most $\xi$, since the $A/B$ adjusted gains are
+nonpositive and both $A$ potentials vanish. The two outside pieces
+have bounded gain by the bounded potential and at most one detour
+apiece. This proves $V\le0$ for $\xi\le0$, with $V\ge0$ from the
+tight $A$ rotations and the physical payoff comparison.
+
+For $\xi>0$, follow the tight $A$ rotation from $A_1$ to a score
+$0<z<\min(2\xi,1-\alpha)$ and use the detour. Density ensures
+the word search for such a score terminates. Its positive rate
+$R_0$ is exact in $K$. A period with rate at least $R_0$ has
+duration at most $\lfloor\xi/R_0\rfloor$. Enumerate the physical
+$A/B$ prefixes allowed by this bound and take the greatest
+full-period rate. Every trajectory has this upper rate with
+bounded outside gain, and the maximizing period repeats after a
+detour from the physical start. This evaluates $V$ for every
+parameter in the family, with exact zero returned for $\xi\le0$.
+
+### 23.2 Coupled returns at equality
+
+At $\xi=0$ and $l_0=1/3$, the supremum of the one-reset returns
+from $A_1$ to $A_1$ is zero and unattained. A strict $A$-loop exit
+has negative adjusted gain. Otherwise the exit is $r$, with total
+gain at most $-z/2$ for the score entering $c$. To attain zero
+requires $z=0$ after a tight $A/B$ prefix. A first tight $x$
+would need $z=1/3$, outside the orbit $1+\mathbb Z\alpha+\mathbb Z$.
+The empty prefix stays at $1$ and a nonempty tight $A$ prefix
+lands at $\{n\alpha\}>0$. These scores approach zero through
+positive values, proving the claimed supremum.
+
+For the tight $A$ prefixes with $0<z<1-\alpha$ the two marks
+are $-1-z$ at $c$ and $1-\alpha/2+\xi+w/2$ at $r$, where
+$w=z+\alpha$. Their joint sum is $\xi-z/2$. The closure of the
+paired scores is the segment $w=z+\alpha$, $0\le z\le1-\alpha$.
+Optimizing the two projections independently gives the spurious
+cap $\xi+(1-\alpha)/2$. Even finite mixing gives a false positive
+at $\xi=0$. Take the entry from the prefix of length five and
+the exit from the prefix of length one. The two actual scores
+are $z_5=5\alpha-2$ and $z_1=\alpha$. The mixed gain is
+$z_1/2-z_5=(13-9\sqrt2)/2>0$, whereas each actual pair has
+negative gain. Mixing the entry at length 29 and exit at length
+five gives $(75-53\sqrt2)/2>0$ even within a common tuple of
+positive-track fractional buckets.
+
+At the frozen clipping parameters, the word `xaay+cer`
+is a one-reset witness from $A_1$ carrying the two eligible
+switch marks, the costly $c$ mark and the strict $r$ mark. Its scores, including the initial score,
+are $1,\ 1-\alpha,\ 1-2\alpha,\ 1-2\alpha,\ 1-\alpha,\ 1-\alpha,\ 1,\ 1$.
+Its $e$ reaches the literal contact $E_1$ and only $r$ is strict,
+with overshoot $2$. The four adjusted marks in order are
+
+$$
+-s(1-l_0),\quad -s(u_0-(1-2\alpha)),\quad -2+\alpha,\quad 3/2-\alpha/2
+$$
+
+at $\xi=0$. The short seam word of §20 clips at its $y$ in these
+matrices. The new witness checks the contact with both switch marks
+in the same accepted return.
+
+### 23.3 The nine-edge periods and perturbation interval
+
+At the frozen parameters the $A/B$ prefixes of the maximizing
+periods visit these scores after each edge, starting at $A_1$.
+
+| Prefix | Successive scores |
+| --- | --- |
+| -xbay- | $\alpha,\alpha,1,1-\alpha,u_0,0$ |
+| -xaby- | $\alpha,\alpha,0,1-\alpha,u_0,0$ |

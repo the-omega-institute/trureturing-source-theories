@@ -1,0 +1,31 @@
+### 23.1 Literal threshold and exact evaluation
+
+A detour `cer` begun at $(A,z)$ ends at $A_1$. With
+$w=\min(1,z+\alpha)$ its mean gain, including possible clipping on
+$e$, is
+
+$$
+-1+\alpha-\frac{z+\alpha-w}{2}
++\frac32-\frac{\alpha}{2}+\xi-\frac{w+1}{2}
+=\xi-\frac z2.
+$$
+
+At $z=1-\alpha$ the contact at $E_1$ has zero overshoot. A period
+between detour outputs is an $A/B$ walk from $A_1$ to $(A,z)$ and a
+detour. It gains at most $\xi$, since the $A/B$ adjusted gains are
+nonpositive and both $A$ potentials vanish. The two outside pieces
+have bounded gain by the bounded potential and at most one detour
+apiece. This proves $V\le0$ for $\xi\le0$, with $V\ge0$ from the
+tight $A$ rotations and the physical payoff comparison.
+
+For $\xi>0$, follow the tight $A$ rotation from $A_1$ to a score
+$0<z<\min(2\xi,1-\alpha)$ and use the detour. Density ensures
+the word search for such a score terminates. Its positive rate
+$R_0$ is exact in $K$. A period with rate at least $R_0$ has
+duration at most $\lfloor\xi/R_0\rfloor$. Enumerate the physical
+$A/B$ prefixes allowed by this bound and take the greatest
+full-period rate. Every trajectory has this upper rate with
+bounded outside gain, and the maximizing period repeats after a
+detour from the physical start. This evaluates $V$ for every
+parameter in the family, with exact zero returned for $\xi\le0$.
+

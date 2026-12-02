@@ -1,0 +1,63 @@
+### 22.2 One-reset suprema with coupled marks
+
+Use adjusted gain $q_e(z)-\lambda+H_v(z)-H_w(z')$, equal to $-L_e(z)$
+on translations. Reset labels are the finitely many possible output
+states $(w,l_e)$ and $(w,u_e)$. For an ordered pair $P,Q$, consider
+a translation prefix from $P$ and one strict reset to $Q$. The
+final adjusted reward is piecewise affine with a computable uniform
+upper bound $M$. Erase closed subwalks inside the prefix. Their
+adjusted gain is nonpositive and erasure preserves the exit state.
+Thus simple prefixes suffice. Test feasibility by the frontier with
+an empty-prefix mode and a strict terminal guard, then enumerate one
+feasible return of gain $W$.
+
+A simple contender earning at least $W$ uses at most
+$k=\lfloor(M-W)/\delta\rfloor$ uniformly costly edges. Removing them
+leaves at most $k+1$ simple pieces. This bounds prefix marks by
+$k+B(k+1)$, plus one separate strict exit mark. The bound includes
+eligible contacts of zero loss. The kept set has a baseline of
+gain at least $W$ and includes all simple contenders that could
+improve it. There is no bound on zero-loss walk lengths.
+
+Choose each marked edge label, signed track, row and affine cell,
+including literal singleton values. The frontier enforces every mark
+on the same accepted path and accounts for every costly or eligible
+selection. The objective is one affine function of the resulting
+joint phases. In the §19.4 readout the finite address state groups
+all names at a common depth. It retains the root letter and marked
+transition transformation of each occupied subtree and the two
+unmarked transformations at that depth. At depth zero names may
+share a leaf. Parent composition uses the same substitution
+expansion, respecting child slots and word order. Accept at one
+root of type zero with an accepting transformation. This gives
+exactly the joint placements in accepted finite expansions.
+
+For a mark at position $n$, its error is $n\alpha$ minus the number
+of preceding ones. Each preceding sibling subtree contributes its
+depth-zero letter error $\alpha$ or $\alpha-1$ times $(-\alpha)^j$
+at depth $j$. Thus the error is a discounted sum of finitely many
+possible digits per step. Its literal fractional part gives the
+phase on the positive track, and the fractional part of its
+negation gives the negative-track phase. For a field cut $t$, let
+$\beta=-\alpha$ and use $r_0=t$, $r_{j+1}=(r_j-d_j)/\beta$ for
+digit $d_j$. Exceeding the real suffix bound decides the comparison
+with parity. The undecided remainders have bounded real and conjugate
+embeddings since $|1/\beta'|=\alpha<1$, and stay in a fixed
+denominator-cleared lattice since $1/\beta\in\mathbb Z[\sqrt2]$.
+This is a finite effectively enumerable set. At termination the
+suffix is zero, so the comparison includes exact equality.
+
+Choose half-open integer buckets for the signed errors. Within
+each feasible tuple the objective is a field constant plus one
+discounted sum of joint digits. Parity replaces the signed
+discount by $\alpha>0$. Remove states without accepting
+continuations and allow a zero-reward stop at accepting states.
+The suprema over finite accepted continuations satisfy the
+Bellman contraction by first-action decomposition. Enumerate
+policies, solve their nonsingular field-linear systems and check
+the Bellman inequalities. A maximizing policy exists at the fixed
+point. The finite maximum over choices computes the adjusted
+return supremum $E(P,Q)$ in $K$, even at an excluded exit face
+or if otherwise unattained. Infeasible pairs contribute no edge.
+Add $H(Q)-H(P)$ for the centered supremum.
+

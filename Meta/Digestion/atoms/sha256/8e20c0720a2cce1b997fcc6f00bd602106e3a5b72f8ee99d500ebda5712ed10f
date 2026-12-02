@@ -1,0 +1,17 @@
+**theorem 23.1 (exact threshold and two maximizing periods).** On the
+primitive graph pair of §20, use the matrices of Theorem 22.1 on the
+following nine physical Alice edges. The prescribed Alice start is
+$A$, and a blank interval means $[0,1]$. Let the parameters belong to
+$K$ with $0<l_0<1/2<u_0<1$, $0<s<1/2$ and $\xi\in K$.
+
+| Edge | Alice endpoints | $D_e$ | $g_e$ | $[l_e,u_e]$ |
+| --- | --- | --- | --- | --- |
+| + | $A\to A$ | $\alpha$ | $0$ | |
+| - | $A\to A$ | $\alpha-1$ | $0$ | |
+| a | $B\to B$ | $-\alpha$ | $-s\alpha$ | |
+| b | $B\to B$ | $1-\alpha$ | $s(1-\alpha)$ | |
+| x | $A\to B$ | $0$ | $s l_0$ | $[l_0,1]$ |
+| y | $B\to A$ | $0$ | $-s u_0$ | $[0,u_0]$ |
+| c | $A\to C$ | $0$ | $-1$ | |
+| e | $C\to E$ | $\alpha$ | $\alpha$ | |
+| r | $E\to A$ | $2$ | $3/2-\alpha/2+\xi$ | |

@@ -2484,3 +2484,530 @@ From the Theory checkout run
 `python3 -B docs/develop/q61-signed-multivertex-separators-20261202/replay.py`.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Exact values with edge-dependent clipping
+
+Set $K=\mathbb Q(\sqrt{2})$ and $\alpha=\sqrt{2}-1$. We extend Theorem
+19.1 to edge-dependent clipping intervals and positive losses that may
+tend to zero. The signed strip, finite frontier, joint readout and
+actual-duration bound build on §§19.2–19.6. [Theory #196](https://github.com/the-omega-institute/trureturing-source-theories/pull/196)
+
+**theorem 22.1 (exact value with finitely many marked translation losses).**
+Let $H$ be a finite primitive directed multigraph for Alice and let $G$
+have two Bob vertices with one edge for each ordered pair. For each
+Alice edge $e:v\to w$ take $g_e,D_e,l_e,u_e\in K$, with
+$0\le l_e\le u_e\le1$. Put $f_0=g_e+D_e/2$ and $f_1=g_e-D_e/2$.
+The literal payoff from Bob to Alice is $P((i,j),e)=M_e[i,j]$, where
+Bob's source is the row of
+
+$$
+M_e=\begin{pmatrix}
+f_0 & f_0+1/2-l_e\\
+f_1+u_e-1/2 & f_1
+\end{pmatrix}.
+$$
+
+Alice chooses a whole length-$n$ walk in $H$. Bob sees it and
+minimizes the sum of these entries over whole length-$n$ walks
+in $G$ with both endpoints free. Alice's terminal vertex is free.
+The normalized limiting value $V$ is the same with a free or any
+prescribed Alice start.
+
+Supply $\lambda\in K$, bounded piecewise-affine potentials $H_v$
+on $[0,1]$ with field coefficients, cuts and literal cut values,
+and a finite field partition of each translation guard
+$l_e\le z+D_e\le u_e$ into intervals and singletons. Put
+
+$$
+L_e(z)=\lambda+H_w(z+D_e)-H_v(z)-g_e
+$$
+
+on that guard. Require $L_e\ge0$. Each cell is designated identically
+zero, uniformly costly with $L_e\ge\delta$ for a common $\delta>0$ in
+$K$, or eligible for marking with only $L_e\ge0$. Suppose the number
+of eligible selections is bounded on vertex-simple translation paths
+that avoid the uniformly costly cells. Path vertices are full states
+$(v,z)$, and an eligible selection counts even at a zero of its loss.
+Also suppose tight translation walks, whose edges all have loss zero,
+have unbounded actual edge length.
+
+Both path conditions and the pointwise certificate are decidable.
+On this class the value is exactly computable in $K$, and
+$V\ge\lambda$. The algorithm computes each feasible one-reset segment
+supremum at $\lambda$ and decides $V=\lambda$ or $V>\lambda$, including
+unattained suprema. It can compare $V$ with any field threshold.
+
+**Proof.** Let $a_i$ be the Bob minimum conditional on the current
+vertex $i$, with physical start $(a_0,a_1)=(0,0)$. Set
+$z=a_0-a_1+1/2$ and $m=(a_0+a_1)/2$. For the next edge put
+$y=z+D_e$, $z'=\min(u_e,\max(l_e,y))$ and $r=y-z'$.
+The diagonal candidates $U=a_0+f_0$ and $W=a_1+f_1$ differ by $y-1/2$.
+The column minima are $U-\max(0,y-u_e)$ and $W-\max(0,l_e-y)$. Thus
+
+$$
+m'-m=q_e(z)=g_e-|r|/2,\qquad \min_i a_i'=m'-|z'-1/2|/2.
+$$
+
+The recurrence inductively computes both conditional optima over
+entire Bob walks. The physical start is $z=1/2$ and $m=0$. A strict
+reset occurs exactly at $y<l_e$ or $y>u_e$. Equality is a translation
+to the literal score, including a singleton guard when $l_e=u_e$.
+
+A virtual $z\in[0,1]$ has mean-zero scores within $1/4$ in sup norm
+of the physical start. Monotonicity and common translation equivariance
+preserve this distance under the same Alice word. The virtual terminal
+correction is at most $1/4$, so its sum of mean increments differs
+from the physical Bob minimum by at most $1/2$ for every word.
+Let $A_n$ be the free-Alice-start maximum Bob minimum. Both
+conditional scores after any length-$n$ prefix are at most $A_n+1/2$,
+since their spread is at most $1/2$. This gives
+$A_{n+m}\le A_n+A_m+1/2$. Subadditivity of $A_n+1/2$ and the linear
+bounds from the smallest and largest payoff entries give a finite limit.
+From a prescribed start use a common connector length $J$ from
+primitivity. The length-$n$ maximum is between $A_{n-J}+Jp_{\min}$
+and $A_n$ for $n\ge J$, where $p_{\min}$ is the smallest entry.
+Every Bob response over a connector followed by an optimal word
+pays at least the separate offline minima on the two pieces. This
+also transfers rates from virtual long words or repeated virtual cycles.
+
+### 22.1 Signed strip and path tests
+
+Refine the cells at guard boundaries, translated potential cuts, loss
+zeros and strict-reset reward cuts. Clear a common denominator $S>0$
+so that translations, cuts and reset outputs lie in
+$(1/S)\mathbb Z[\sqrt2]$. A finite translation itinerary with fixed
+cells restricts the initial score to an interval or singleton with
+endpoints in this lattice. Density supplies a lattice point for an
+interval of positive length, and a singleton is already in the
+lattice. Repeated full states depend only on vertices and partial
+displacements, so this replacement preserves simplicity. Reset seeds
+already lie in the lattice.
+
+Write $F(b)=\lfloor b\alpha\rfloor$. In column $b$, the coefficient
+of $\sqrt2$ in $Sz$, the score rows are $z=(j+\{b\alpha\})/S$.
+A displacement $SD_e=p+q\sqrt2$ takes $b$ to $b+q$ and $j$ to
+$j+p+q+F(b+q)-F(b)$. Compare integer rows first. For a fractional
+cut $\{B\alpha\}$ use
+
+$$
+F(b-B)-F(b)+F(B)=\lfloor\{b\alpha\}-\{B\alpha\}\rfloor.
+$$
+
+The fractional parts are equal exactly at $b=B$. Retain both rows
+when a column contains both strip endpoints. These tests use bounded
+windows of $w_b=F(b+1)-F(b)$ and finitely many named column positions.
+Fold to $|b|$ on signed tracks, representing column zero once.
+The inverse-side bits satisfy $w_{-j-1}=w_j$ for $j\ge1$, with
+$w_0=0$ and $w_{-1}=1$. The strip, buffers and cut tests of §19.2
+recognize each literal guard, including each strict reset exit.
+
+The frontier selects original labelled edges in a bounded buffer.
+Keep the partial degrees and weak connectivity of active selected
+vertices, including connections through forgotten vertices. Enforce
+path source and sink degrees and one weakly connected component,
+checking final degrees at forgetting and prohibiting further selections
+once the component seals. These conditions select exactly a vertex-simple
+directed path. In cycle mode all selected vertices have in-degree and
+out-degree one. A zero-length path is a separate single-vertex mode.
+The scan forbids selections in the unscannable right margin, and
+every finite witness fits into a sufficiently long prefix.
+
+The positive coding $w_1w_2\cdots$ is the fixed point of
+$\sigma(0)=01,\ \sigma(1)=010$. Its $k$th one is at one-based
+position $\lfloor k/\alpha\rfloor$. The images each have one
+one in second position and length two plus their input letter,
+so substitution puts the $k$th one at
+$2k+\lfloor k\alpha\rfloor=\lfloor k/\alpha\rfloor$. The two
+Boolean transition matrices of $\sigma^N(0)$ and $\sigma^N(1)$
+repeat under a finite recurrence, deciding existence of an
+accepting run.
+
+For counts, the updates are maxima of sums over child occurrences.
+Clip positive counts to one and retain zero and infeasibility separately.
+The clipped matrices are eventually periodic. At each residue compose
+one period of the exact updates and omit infeasible terms. Draw a
+dependency from a parent to each child occurrence of a feasible term,
+labelled if another occurrence in its term has positive count. A
+labelled dependency cycle reachable from an accepting coordinate
+gives unbounded count by gaining at least one per circuit. Otherwise
+a term with a dependency internal to a reachable strongly connected
+component only copies that child, since its other occurrences have
+zero count. Terms using only downstream components are bounded by
+induction. This proves the test even for repeated child occurrences.
+
+Delete uniformly costly cells and count eligible selections to test
+boundedness. If bounded, finite saturating-counter tests for at least
+$k$ selections give a numerical bound $B$ at the first impossible
+$k$. A tight cycle gives unbounded tight length. Without one every
+tight walk is simple, so the unit edge count in the tight path
+frontier decides unbounded length. All pointwise loss tests use exact
+affine endpoints and one-sided limits with separate literal cut values.
+
+### 22.2 One-reset suprema with coupled marks
+
+Use adjusted gain $q_e(z)-\lambda+H_v(z)-H_w(z')$, equal to $-L_e(z)$
+on translations. Reset labels are the finitely many possible output
+states $(w,l_e)$ and $(w,u_e)$. For an ordered pair $P,Q$, consider
+a translation prefix from $P$ and one strict reset to $Q$. The
+final adjusted reward is piecewise affine with a computable uniform
+upper bound $M$. Erase closed subwalks inside the prefix. Their
+adjusted gain is nonpositive and erasure preserves the exit state.
+Thus simple prefixes suffice. Test feasibility by the frontier with
+an empty-prefix mode and a strict terminal guard, then enumerate one
+feasible return of gain $W$.
+
+A simple contender earning at least $W$ uses at most
+$k=\lfloor(M-W)/\delta\rfloor$ uniformly costly edges. Removing them
+leaves at most $k+1$ simple pieces. This bounds prefix marks by
+$k+B(k+1)$, plus one separate strict exit mark. The bound includes
+eligible contacts of zero loss. The kept set has a baseline of
+gain at least $W$ and includes all simple contenders that could
+improve it. There is no bound on zero-loss walk lengths.
+
+Choose each marked edge label, signed track, row and affine cell,
+including literal singleton values. The frontier enforces every mark
+on the same accepted path and accounts for every costly or eligible
+selection. The objective is one affine function of the resulting
+joint phases. In the §19.4 readout the finite address state groups
+all names at a common depth. It retains the root letter and marked
+transition transformation of each occupied subtree and the two
+unmarked transformations at that depth. At depth zero names may
+share a leaf. Parent composition uses the same substitution
+expansion, respecting child slots and word order. Accept at one
+root of type zero with an accepting transformation. This gives
+exactly the joint placements in accepted finite expansions.
+
+For a mark at position $n$, its error is $n\alpha$ minus the number
+of preceding ones. Each preceding sibling subtree contributes its
+depth-zero letter error $\alpha$ or $\alpha-1$ times $(-\alpha)^j$
+at depth $j$. Thus the error is a discounted sum of finitely many
+possible digits per step. Its literal fractional part gives the
+phase on the positive track, and the fractional part of its
+negation gives the negative-track phase. For a field cut $t$, let
+$\beta=-\alpha$ and use $r_0=t$, $r_{j+1}=(r_j-d_j)/\beta$ for
+digit $d_j$. Exceeding the real suffix bound decides the comparison
+with parity. The undecided remainders have bounded real and conjugate
+embeddings since $|1/\beta'|=\alpha<1$, and stay in a fixed
+denominator-cleared lattice since $1/\beta\in\mathbb Z[\sqrt2]$.
+This is a finite effectively enumerable set. At termination the
+suffix is zero, so the comparison includes exact equality.
+
+Choose half-open integer buckets for the signed errors. Within
+each feasible tuple the objective is a field constant plus one
+discounted sum of joint digits. Parity replaces the signed
+discount by $\alpha>0$. Remove states without accepting
+continuations and allow a zero-reward stop at accepting states.
+The suprema over finite accepted continuations satisfy the
+Bellman contraction by first-action decomposition. Enumerate
+policies, solve their nonsingular field-linear systems and check
+the Bellman inequalities. A maximizing policy exists at the fixed
+point. The finite maximum over choices computes the adjusted
+return supremum $E(P,Q)$ in $K$, even at an excluded exit face
+or if otherwise unattained. Infeasible pairs contribute no edge.
+Add $H(Q)-H(P)$ for the centered supremum.
+
+### 22.3 Exact rate comparison
+
+Tight walks give every horizon by taking prefixes. Their gain is
+$\lambda n+O(1)$, giving $V\ge\lambda$. If the reset graph weighted
+by $E$ has no positive cycle, erase cycles from the reset-label
+chains using those edge bounds. The remaining chains have bounded
+length. The prefix through the first strict reset has adjusted
+gain at most $M$ and the final translation suffix at most zero.
+Translation-only words also have adjusted gain at most zero.
+Restoring the bounded potential gives $V=\lambda$.
+
+If a simple reset-label cycle has positive weight, approximate its
+finitely many suprema closely enough with actual segments to keep
+the sum positive. The full score labels agree at the joins, and
+enumeration finds a realized cycle of rate $\rho>\lambda$.
+Choose $\lambda<t<\rho$ in $K$. Each segment or outside piece
+after splitting at resets has centered gain at most
+$C=\operatorname{osc}(H)+\max(0,M)$. A simple cycle of $m_0$
+reset labels earning rate at least $t$ has actual duration at
+most $\lfloor m_0 C/(t-\lambda)\rfloor$. Enumerate actual segments
+and simple cycles up to this bound with $m_0$ replaced by the
+number of labels. The maximum of $t$ and their rates bounds $V$
+above by simple cycle removal in any actual chain, leaving a
+bounded residual gain. The enumeration includes the witness
+of rate $\rho$, so its maximum exceeds $t$ and is attained.
+Repeating that cycle gives the matching lower bound in the
+literal game.
+
+## 23. A primitive family with positive losses tending to zero
+
+**theorem 23.1 (exact threshold and two maximizing periods).** On the
+primitive graph pair of §20, use the matrices of Theorem 22.1 on the
+following nine physical Alice edges. The prescribed Alice start is
+$A$, and a blank interval means $[0,1]$. Let the parameters belong to
+$K$ with $0<l_0<1/2<u_0<1$, $0<s<1/2$ and $\xi\in K$.
+
+| Edge | Alice endpoints | $D_e$ | $g_e$ | $[l_e,u_e]$ |
+| --- | --- | --- | --- | --- |
+| + | $A\to A$ | $\alpha$ | $0$ | |
+| - | $A\to A$ | $\alpha-1$ | $0$ | |
+| a | $B\to B$ | $-\alpha$ | $-s\alpha$ | |
+| b | $B\to B$ | $1-\alpha$ | $s(1-\alpha)$ | |
+| x | $A\to B$ | $0$ | $s l_0$ | $[l_0,1]$ |
+| y | $B\to A$ | $0$ | $-s u_0$ | $[0,u_0]$ |
+| c | $A\to C$ | $0$ | $-1$ | |
+| e | $C\to E$ | $\alpha$ | $\alpha$ | |
+| r | $E\to A$ | $2$ | $3/2-\alpha/2+\xi$ | |
+
+This family is decidable on the displayed labelled graph. Its literal
+offline value is exactly computable in $K$ and satisfies $V=0$ if and
+only if $\xi\le0$. At price zero, every bounded piecewise-affine
+potential with finitely many pieces and nonnegative translation losses
+has positive losses arbitrarily near zero on reachable translations.
+
+For $l_0=1/3$, $s=1/32$, $\xi=1/20$ and
+$u_0=1-\alpha-\epsilon$ with $\epsilon\in K$ and
+$|\epsilon-1/1000|\le 1/1000000$, both periods
+`-xbay-cer` and `-xaby-cer` maximize the rate from $A_1=(A,1)$
+and repeat after a genuine-start detour. The exact value is
+
+$$
+V=\frac{\xi-s(\alpha-l_0)-(1-s)\epsilon}{9}.
+$$
+
+At $\epsilon=1/1000$ this equals $8707/864000-\sqrt2/288$.
+
+**Proof.** The parallel loops are distinct edges. The table and
+formula for $M_e$ specify all 36 literal payoff entries. Alice can
+reach $A$ from every vertex in at most two moves and go from $A$
+to every vertex in at most two, padding at $A$ to give $J=4$.
+Bob is primitive with $J=1$. The diagonals recover $g_e,D_e$ and the
+within-row differences recover $l_e,u_e$. A $B$ loop recovers $s$
+and the $r$ mean recovers $\xi$. All remaining tests are in $K$.
+For a fixed toll the absolute alternating sum of a matrix is the
+same $2c$ on each Alice edge. It is invariant under row and column
+additive changes and under index swaps. Here it is $u_e-l_e$, taking
+value $1$ on the loops, $1-l_0$ on $x$ and $u_0$ on $y$.
+
+At $\lambda=0$ take $H_A=0$, $H_B(z)=sz$ and $H_C(z)=H_E(z)=z$.
+The $A$ and $B$ translations are tight. When a loop clips its
+adjusted gain is $-|r|/2$ on $A$ or $sr-|r|/2$ on $B$, with $r$
+here the overshoot. The translation loss on $x$ is $s(z-l_0)$, and
+below $l_0$ the clipped adjusted gain is $-(l_0-z)/2$. On $y$ the
+translation loss is $s(u_0-z)$, and above $u_0$ its clipped adjusted
+gain is $-(1/2-s)(z-u_0)$. Both switching contacts are tight
+translations. Edge $c$ has loss $1+z$, edge $e$ is tight on its
+closed translation guard, and edge $r$ always resets strictly to
+$A_1$.
+
+Designate $c$ uniformly costly with $\delta=1$ and $x,y$ eligible.
+For a simple translation path on $A,B$ the scores are in an orbit
+of the form base plus $k\alpha$ plus an integer. Irrationality
+makes $k$ unique. Each column $k$ has one score per lane, apart
+from at most one exceptional column with both scores $0$ and $1$.
+An $A$ loop advances one column and a $B$ loop retreats one. Switches
+preserve the column. Three successive switches $x,y,x$ off the
+exceptional column would have columns $i,j,k$ with $j\le i$, $j\le k$.
+For $k\ge i$ the second $A$ part revisits $A$ at $i$. For $k<i$ the
+last switch revisits $B$ at $k$ in the previously used interval
+$[j,i]$. Interchanging directions gives the corresponding exclusion
+of $y,x,y$. Thus a piece off the exceptional column uses at most
+two switches. Cutting at at most four exceptional states leaves at
+most five such pieces and at most eight incident edges, so $18$
+bounds eligible selections, including contacts. A translation
+extension by $c,e$ adds none. Tight $A$ rotations give every length.
+On a generic orbit, density supplies an $x$ to the right and a $y$
+to the left of any finite range. They join the $A$ and $B$ chains
+in a directed cycle through both lanes across that range. Both
+lanes cross each generic column inside the same directed component,
+outside the single designated-track condition of Theory #175.
+[Theory #175](https://github.com/the-omega-institute/trureturing-source-theories/pull/175)
+
+Consider any bounded piecewise-affine potential at price zero with
+nonnegative translation losses. Subtract $0$ on $A$ and $sz$ on $B$
+from the respective potentials. On each rotation the residual
+increments are nonnegative and telescope to a bounded sum. If a
+piecewise-affine increment were positive anywhere on an open cell,
+it would have a positive lower bound on a smaller interval, which
+the irrational rotation visits infinitely often. Hence increments
+vanish on all open cells. A dense orbit avoiding the finitely many
+breakpoints and their translates makes each residual potential one
+constant on all its open cells, say $c_A,c_B$. The right limit of
+the loss at the $x$ contact is $c_B-c_A$. The left limit at the $y$
+contact is $c_A-c_B$. Nonnegativity forces both to vanish. In open
+one-sided neighborhoods the losses are then $s(z-l_0)>0$ and
+$s(u_0-z)>0$, tending to zero. The argument permits separate
+literal values at cuts. The genuine $A$ rotation reaches $x$
+entrances arbitrarily close above $l_0$. After a legal $x$ the $B$
+rotation reaches $y$ entrances arbitrarily close below $u_0$.
+Thus a positive uniform gap at price zero fails even on reachable
+translations.
+
+### 23.1 Literal threshold and exact evaluation
+
+A detour `cer` begun at $(A,z)$ ends at $A_1$. With
+$w=\min(1,z+\alpha)$ its mean gain, including possible clipping on
+$e$, is
+
+$$
+-1+\alpha-\frac{z+\alpha-w}{2}
++\frac32-\frac{\alpha}{2}+\xi-\frac{w+1}{2}
+=\xi-\frac z2.
+$$
+
+At $z=1-\alpha$ the contact at $E_1$ has zero overshoot. A period
+between detour outputs is an $A/B$ walk from $A_1$ to $(A,z)$ and a
+detour. It gains at most $\xi$, since the $A/B$ adjusted gains are
+nonpositive and both $A$ potentials vanish. The two outside pieces
+have bounded gain by the bounded potential and at most one detour
+apiece. This proves $V\le0$ for $\xi\le0$, with $V\ge0$ from the
+tight $A$ rotations and the physical payoff comparison.
+
+For $\xi>0$, follow the tight $A$ rotation from $A_1$ to a score
+$0<z<\min(2\xi,1-\alpha)$ and use the detour. Density ensures
+the word search for such a score terminates. Its positive rate
+$R_0$ is exact in $K$. A period with rate at least $R_0$ has
+duration at most $\lfloor\xi/R_0\rfloor$. Enumerate the physical
+$A/B$ prefixes allowed by this bound and take the greatest
+full-period rate. Every trajectory has this upper rate with
+bounded outside gain, and the maximizing period repeats after a
+detour from the physical start. This evaluates $V$ for every
+parameter in the family, with exact zero returned for $\xi\le0$.
+
+### 23.2 Coupled returns at equality
+
+At $\xi=0$ and $l_0=1/3$, the supremum of the one-reset returns
+from $A_1$ to $A_1$ is zero and unattained. A strict $A$-loop exit
+has negative adjusted gain. Otherwise the exit is $r$, with total
+gain at most $-z/2$ for the score entering $c$. To attain zero
+requires $z=0$ after a tight $A/B$ prefix. A first tight $x$
+would need $z=1/3$, outside the orbit $1+\mathbb Z\alpha+\mathbb Z$.
+The empty prefix stays at $1$ and a nonempty tight $A$ prefix
+lands at $\{n\alpha\}>0$. These scores approach zero through
+positive values, proving the claimed supremum.
+
+For the tight $A$ prefixes with $0<z<1-\alpha$ the two marks
+are $-1-z$ at $c$ and $1-\alpha/2+\xi+w/2$ at $r$, where
+$w=z+\alpha$. Their joint sum is $\xi-z/2$. The closure of the
+paired scores is the segment $w=z+\alpha$, $0\le z\le1-\alpha$.
+Optimizing the two projections independently gives the spurious
+cap $\xi+(1-\alpha)/2$. Even finite mixing gives a false positive
+at $\xi=0$. Take the entry from the prefix of length five and
+the exit from the prefix of length one. The two actual scores
+are $z_5=5\alpha-2$ and $z_1=\alpha$. The mixed gain is
+$z_1/2-z_5=(13-9\sqrt2)/2>0$, whereas each actual pair has
+negative gain. Mixing the entry at length 29 and exit at length
+five gives $(75-53\sqrt2)/2>0$ even within a common tuple of
+positive-track fractional buckets.
+
+At the frozen clipping parameters, the word `xaay+cer`
+is a one-reset witness from $A_1$ carrying the two eligible
+switch marks, the costly $c$ mark and the strict $r$ mark. Its scores, including the initial score,
+are $1,\ 1-\alpha,\ 1-2\alpha,\ 1-2\alpha,\ 1-\alpha,\ 1-\alpha,\ 1,\ 1$.
+Its $e$ reaches the literal contact $E_1$ and only $r$ is strict,
+with overshoot $2$. The four adjusted marks in order are
+
+$$
+-s(1-l_0),\quad -s(u_0-(1-2\alpha)),\quad -2+\alpha,\quad 3/2-\alpha/2
+$$
+
+at $\xi=0$. The short seam word of §20 clips at its $y$ in these
+matrices. The new witness checks the contact with both switch marks
+in the same accepted return.
+
+### 23.3 The nine-edge periods and perturbation interval
+
+At the frozen parameters the $A/B$ prefixes of the maximizing
+periods visit these scores after each edge, starting at $A_1$.
+
+| Prefix | Successive scores |
+| --- | --- |
+| -xbay- | $\alpha,\alpha,1,1-\alpha,u_0,0$ |
+| -xaby- | $\alpha,\alpha,0,1-\alpha,u_0,0$ |
+
+The first four moves are translations, including the $B_1$ and
+$B_0$ contacts respectively at move three. In each full period the
+overshoots are $0,0,0,0,\epsilon,-\epsilon,0,0,\sqrt2$.
+The $A/B$ gain is $-s(\alpha-l_0)-(1-s)\epsilon$, and the
+detour from $A_0$ contributes $\xi$ and returns to $A_1$.
+The resulting rate $R=8707/864000-\sqrt2/288$ satisfies
+$9R\le\xi<10R$.
+
+For prefix length $n$ compute the maximum mean gain $T_n(v,z)$
+from $A_1$ to $(v,z)$. Initialize $T_0(A,1)=0$, all other records
+absent. For each retained record and legal $A/B$ edge, use the
+literal $z'$ and $q_e(z)$ and maximize $T_n(v,z)+q_e(z)$ into
+$T_{n+1}(w,z')$. The same scan can enumerate all words without
+merging scores. The best rate is $(\xi-S_n/2)/(n+3)$ for
+$S_n=\min_z(z-2T_n(A,z))$. The duration cap gives the following
+finite comparison.
+
+| $n$ | Prefixes ending at $A$ | $S_n$ | All minimizing prefixes |
+| --- | --- | --- | --- |
+| 0 | 1 | $1$ | empty |
+| 1 | 2 | $\alpha$ | - |
+| 2 | 5 | $1-2\alpha$ | -- |
+| 3 | 14 | $3\alpha-1$ | -+- |
+| 4 | 41 | $1997/48000$ | -xay |
+| 5 | 122 | $5\alpha-2$ | -+-+- |
+| 6 | 365 | $\alpha/16-907/48000$ | -xbay-, -xaby- |
+
+Exact comparison of rational pairs gives the greatest rate $R$,
+attained by both displayed nine-edge periods. The greatest rate
+of any distinct enumerated competitor is $2803/672000$, attained
+by `-xaycer`, and is strictly less than $R-1/100000$.
+Also $10R-\xi>1/100000$. At the genuine start, `cer` gives mean
+gain $\xi-1/4$ and reaches $A_1$. The prelude followed by $k$
+copies of either period has literal offline payoff
+$\xi-1/2+9kR$, including the free terminal correction.
+
+Over the closed perturbation interval only the $y$ matrix varies.
+Each entry changes by at most the absolute change in $\epsilon$.
+The min-plus updates then change the mean gain of any fixed
+word, divided by its duration, by at most that change. The
+finite competitor gap loses at most $2/1000000$, excluding
+every distinct competitor of duration at most nine, including the
+other duration-nine words. The two witnesses keep their clip
+overshoots and their gain formula. In particular $10R-\xi$ loses
+at most $10(1-s)/(9\cdot1000000)$, leaving the cutoff against
+every duration at least ten in force.
+
+At the frozen parameters the closed translation words $xy$ and
+$+xay$ from $(A,l_0)$ earn $s(l_0-u_0)$ and $s(l_0-u_0-\alpha)$.
+Their difference is $-s\alpha$. The ratio of the first gain to
+$s\alpha$ is irrational because $l_0-1+\epsilon$ is a nonzero
+rational. Thus no discrete additive subgroup contains both gains.
+A displacement correction or vertex offset cancels on each
+closed word. The two $A$ loop displacements also generate a
+nondiscrete subgroup.
+
+## 24. Q6.1 scope, sources and replay
+
+Meyerovitch and Young pose Question 6.1 in arXiv:2603.21449v1 for arbitrary
+primitive $G,H$ and $K$-valued payoff tables. We use the displayed
+equation (6), with Bob walking in $G$ as in §5. The nearby prose
+names $H$ for Bob. Theorems 22.1 and 23.1 give exact computation
+on the stated certified two-state class, including the decidable
+four-vertex family. Field membership for arbitrary primitive games
+remains open here, and the full two-state domain is outside the
+proved hypotheses. Theory #68, Theorem 22.1 in its own manuscript,
+rules out unrestricted exact output with decidable zero comparison
+even on promised $K$-valued instances. It uses a complete
+nine-state Bob. Its computability obstruction leaves field
+membership open. [Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) ·
+[Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) ·
+[Theory #68](https://github.com/the-omega-institute/trureturing-source-theories/pull/68)
+
+The manuscript incorporates the independent audit's second
+maximizing word, same-duration gap, literal contact witness and
+certificate scope. The archived proof and audit retain their input
+bytes. The publication replay extends the audited script to check
+both periods from the genuine start. It checks the contacts and
+exact finite table and compares 1,440 short Alice words with
+exhaustive offline Bob payoffs. The independent audit also checked
+both conditional terminal scores against 1,076,892 Alice word and
+Bob path combinations. The general strip, count and coupled Bellman
+algorithm is proved in §22.
+[Original proof](../q61-edge-dependent-toll-20261202/proof.txt) ·
+[Independent audit](../q61-edge-dependent-toll-20261202/audit.txt) ·
+[Replay](../q61-edge-dependent-toll-20261202/replay.py)
+
+Run `python3 -B docs/develop/q61-edge-dependent-toll-20261202/replay.py`
+from the Theory checkout.
+
+## 追加锚（本行以下为增补区）
