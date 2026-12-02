@@ -1,0 +1,42 @@
+target SHA256 e6e3c088b21384ffedc38b0b6af0b9b7a813e1283af570aeb6607ebfbbeb25dd
+exact arithmetic: rational pair, sign by rational squares; no floats
+endpoint 2 kap holes [0, 70, 28] ties [[], [(41, 'e')], []] arcs 206 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-2079/338)+(735/169)sqrt(2)]
+endpoint 2 one holes [0, 41, 28] ties [[], [(12, 'e')], []] arcs 148 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (455/41)+(-1287/164)sqrt(2)]
+endpoint 2 sqrt2 holes [0, 12, 16] ties [[], [], [(15, 'b')]] arcs 66 potential [(-68/29)+(48/29)sqrt(2), (-68/29)+(48/29)sqrt(2), (0)+(0)sqrt(2)]
+endpoint 2 S holes [0, 12, 4] ties [[], [(7, 'e')], []] arcs 42 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-34/29)+(24/29)sqrt(2)]
+near 2 kap- holes [0, 70, 28] arcs 205
+near 2 kap+ holes [0, 41, 28] arcs 147
+near 2 one- holes [0, 41, 28] arcs 147
+near 2 one+ holes [0, 12, 28] arcs 89
+near 2 sqrt2- holes [0, 12, 28] arcs 89
+near 2 sqrt2+ holes [0, 12, 16] arcs 65
+near 2 S- holes [0, 12, 4] arcs 41
+near 2 S+ holes [0, 7, 4] arcs 31
+closure 2 43 anchor physical period 82 sharpness physical period 24
+endpoint 3 kap holes [0, 408, 168] ties [[], [(239, 'e')], []] arcs 1162 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-6924/197)+(4896/197)sqrt(2)]
+endpoint 3 one holes [0, 239, 168] ties [[], [(70, 'e')], []] arcs 824 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (14484/239)+(-40967/956)sqrt(2)]
+endpoint 3 sqrt2 holes [0, 70, 98] ties [[], [], [(97, 'b')]] arcs 346 potential [(-4851/338)+(1715/169)sqrt(2), (-4851/338)+(1715/169)sqrt(2), (0)+(0)sqrt(2)]
+endpoint 3 S holes [0, 70, 28] ties [[], [(41, 'e')], []] arcs 206 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-2079/338)+(735/169)sqrt(2)]
+near 3 kap- holes [0, 408, 168] arcs 1161
+near 3 kap+ holes [0, 239, 168] arcs 823
+near 3 one- holes [0, 239, 168] arcs 823
+near 3 one+ holes [0, 70, 168] arcs 485
+near 3 sqrt2- holes [0, 70, 168] arcs 485
+near 3 sqrt2+ holes [0, 70, 98] arcs 345
+near 3 S- holes [0, 70, 28] arcs 205
+near 3 S+ holes [0, 41, 28] arcs 147
+closure 3 241 anchor physical period 478 sharpness physical period 140
+endpoint 4 kap holes [0, 2378, 984] ties [[], [(1393, 'e')], []] arcs 6734 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-2344011/11482)+(828733/5741)sqrt(2)]
+endpoint 4 one holes [0, 1393, 984] ties [[], [(408, 'e')], []] arcs 4764 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (486301/1393)+(-1375467/5572)sqrt(2)]
+endpoint 4 sqrt2 holes [0, 408, 576] ties [[], [], [(575, 'b')]] arcs 1978 potential [(-83088/985)+(58752/985)sqrt(2), (-83088/985)+(58752/985)sqrt(2), (0)+(0)sqrt(2)]
+endpoint 4 S holes [0, 408, 168] ties [[], [(239, 'e')], []] arcs 1162 potential [(0)+(0)sqrt(2), (0)+(0)sqrt(2), (-6924/197)+(4896/197)sqrt(2)]
+near 4 kap- holes [0, 2378, 984] arcs 6733
+near 4 kap+ holes [0, 1393, 984] arcs 4763
+near 4 one- holes [0, 1393, 984] arcs 4763
+near 4 one+ holes [0, 408, 984] arcs 2793
+near 4 sqrt2- holes [0, 408, 984] arcs 2793
+near 4 sqrt2+ holes [0, 408, 576] arcs 1977
+near 4 S- holes [0, 408, 168] arcs 1161
+near 4 S+ holes [0, 239, 168] arcs 823
+closure 4 1395 anchor physical period 2786 sharpness physical period 816
+PASS {'certificates': 60, 'arc_inequalities': 84008, 'marker_inequalities': 41896, 'physical_macros': 2388, 'signature_comparisons': 12, 'direct_matrix_updates': 8664, 'direct_periods': 12}

@@ -1,0 +1,42 @@
+## 51. Global small-parameter envelope on the same physical family
+
+This append follows §50 of [Theory #244](https://github.com/the-omega-institute/trureturing-source-theories/pull/244), merge `fa590e38427577aeea2ae4d2a08a907beea5c1c7`, in Theory `dev` revision `c8d7ec5601166c79e7b86946a4c05ff7e4c7c88f`. Sections 51–56 determine the exact global limiting envelope and the entire accumulation interval left undetermined by Corollary 49.2. Section 57 identifies the new proofs and independent reviews. All earlier manuscript bytes, attributions and theorem scopes remain as published. In particular the final limitation in §50 describes that earlier batch; the new classification below concerns only its fixed positive clipping family.
+
+Use exactly the five physical Alice edges and literal Bob matrices in §44, with $t=\sqrt2$, $a=t-1$, $b=1-t/2$, $L=t/2=a+b$, $\lambda=a/8$, $h=t/4$, $c_\pm=(2\pm t)/4$, $u=a+e$ and $0<e<b$. Only $M_{p_2}(0,1)$ varies, by $-e$. The graphs remain primitive. Bob's source indexes matrix rows and destination indexes columns; his minimum ranges over whole compatible walks with both endpoints free, initialized at $(0,0)$. Alice's terminal vertex is free, and her initial vertex may be free or any prescribed $A,B,C$. Theorem 45.1 gives the same rate $V(e)$ in all four cases. Put $\rho(e)=\lambda-V(e)$.
+
+Every cycle quotient below uses the executed physical losses of Lemma 44.1 and physical durations $d_P=d_Q=2$, $d_r=1$, for $P=p_1p_2$, $Q=q_1q_2$. In particular both constituent $P$ clips, when present, have the same residual sign. The exact readout is still
+
+$$
+B_e(w)=|w|\lambda-C_e(w)+k_{\rm end}-k_{\rm start}
++h(z_{\rm end}-1/2)-|z_{\rm end}-1/2|/2.
+\tag{51.1}
+$$
+
+The endpoint term is bounded, and $\rho(e)>0$ is the minimum reachable cycle loss per physical edge, by Theorem 45.1. Every cycle meets $\{0,L,u\}$. The actual $A$ prelude $P$ reaches $L$; from $B,C$ use respectively $p_2P,q_2P$. Periodic continuation and its prefixes include every physical horizon. Physical phases $0$ and $L$ stay distinct. At $x=e$, $P$ is uncut and reaches $u$; at $x=b$, zero-loss $P,Q$ reach $L,0$ respectively. These endpoint rules also govern every return graph used here.
+
+Retain $q_n,p_n,m_n,k_n,\delta_n$ from Theorem 49.1. For $n\ge2$ suppress the subscript and put
+
+$$
+\begin{gathered}
+\tau=a^2=3-2t,\quad \beta=t+1=1/a,\quad
+\kappa=2-t,\quad S=2+t,\quad c_0=c_-\tau=(10-7t)/4,\\
+q=q_n,\ p=p_n,\ m=m_n,\ k=k_n,\quad
+\delta=L\tau^n,\quad d=a\delta,\quad N=q+m,\quad R=m/q.
+\end{gathered}
+$$
+
+Here $c_0$ is new notation for the limiting lower coefficient, unrelated to the start correction denoted $c_0$ in Theorem 42.1. The recurrence and determinant identities (49.2) imply
+
+$$
+\begin{gathered}
+S\tau=\kappa,\quad \kappa^2=2\tau,\quad S\kappa=2,\quad \kappa L=a,\\
+L=qd+m\delta,\qquad
+m\delta=(\beta+a\tau^{2n})/4,\qquad
+N\delta=S(1-\tau^{2n+1})/4,\\
+\beta<R\le5/2,\qquad R+a=2t/(1-\tau^{2n}),\qquad
+c_+/c_-=\beta^2,\quad c_++c_-a=t-1/2.
+\end{gathered}\tag{51.2}
+$$
+
+For example $L=qd+m\delta$ follows from $qk-pm=1$ and the two signed errors; then $N\delta=L+\kappa q\delta$ gives its displayed product. These are exact all-$n$ identities.
+

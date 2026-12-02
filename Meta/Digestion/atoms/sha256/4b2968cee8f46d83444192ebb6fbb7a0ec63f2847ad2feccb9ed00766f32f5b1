@@ -1,0 +1,50 @@
+**Theorem 55.1 (Uniform lower envelope over all seasons).** For every real $0<e\le a^3$,
+
+$$
+\rho(e)\ge\frac{c_0e^2}{1+e^2}.
+\tag{55.1}
+$$
+
+More precisely, for every $n\ge2$,
+
+$$
+\frac{\rho(e)}{e^2}\ge\frac{c_0}{1+\tau^{2n+1}},
+\qquad \kappa\delta_n\le e\le S\delta_n.
+\tag{55.2}
+$$
+
+*Proof.* Write $D_n=1+\tau^{2n+1}$. At the four consecutive parameters $\kappa\delta,\delta,t\delta,S\delta$, Theorem 53.1 and Lemma 53.2 give
+
+$$
+\begin{aligned}
+\rho(\kappa\delta)&\ge
+\frac{c_0(\kappa\delta)^2}{1+\tau^{2n+3}}
+\ge\frac{c_0(\kappa\delta)^2}{D_n},\\
+\rho(\delta)&=\frac{2c_0\delta^2}{1-\tau^{2n+1}}
+\ge\frac{c_0\delta^2}{D_n},\\
+\rho(t\delta)&\ge B_n=\frac{2c_-\delta^2}{D_n}
+\ge\frac{c_0(t\delta)^2}{D_n},\\
+\rho(S\delta)&\ge B_n=\frac{c_0(S\delta)^2}{D_n}.
+\end{aligned}\tag{55.3}
+$$
+
+The first line is $B_{n+1}$ normalized at $S\delta_{n+1}=\kappa\delta_n$; the last uses $2/S^2=\tau$. All denominators are positive.
+
+On each of the first two closed intervals, Lemma 54.1 bounds $\rho$ below by the chord joining its actual endpoint values. Those values dominate the endpoint values of $c_0e^2/D_n$, whose chord dominates the quadratic itself. Explicitly, for $e=(1-\theta)l+\theta r$, $0\le\theta\le1$,
+
+$$
+(1-\theta)l^2+\theta r^2-e^2
+=\theta(1-\theta)(r-l)^2\ge0.
+$$
+
+On $[t\delta,S\delta]$, the constant all-cycle lower bound $B_n$ dominates the same quadratic because $e\le S\delta$. This proves (55.2) on the entire closed annulus. Its proof includes every cycle through the anchor's Farey and marker bounds, the sector's all-cycle bounds, and the complete return graph's concavity; it does not optimize only over the upper witnesses.
+
+The annuli cover $(0,a^3]$ by (52.4). In the $n$th annulus,
+
+$$
+\tau^{2n+1}=\tau(\delta_n/L)^2
+\le\frac{\tau e^2}{\kappa^2L^2}=e^2,
+$$
+
+since $\kappa^2=2\tau$ and $L^2=1/2$. Substitution into (55.2) proves (55.1) for every real parameter in the union. $\square$
+

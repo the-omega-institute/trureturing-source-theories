@@ -1,0 +1,9 @@
+Proved the global result:
+\[
+\boxed{\limsup_{\substack{e\to0^+\\e\in\mathbb Q(\sqrt2)}}
+\frac{\lambda-V(e)}{e^2}=\frac{2-\sqrt2}{4}.}
+\]
+
+Saved the [full symbolic proof](proof.txt) and [distinct worker result](worker-result.txt). The proof retains the physical matrices and edge durations; 16 exact replay checks passed.
+
+The global liminf remains undetermined here. No Lean builds, repository edits, workers, remote mutations, or temporary artifacts were created.

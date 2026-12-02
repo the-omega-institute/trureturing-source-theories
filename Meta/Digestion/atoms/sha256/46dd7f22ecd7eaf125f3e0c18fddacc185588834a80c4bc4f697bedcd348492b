@@ -1,0 +1,45 @@
+**Theorem 56.1 (Matched global constants and every accumulation value).** On this same literal physical family, for every real $0<e\le a^3$,
+
+$$
+\frac{c_-\tau e^2}{1+e^2}\le\lambda-V(e)
+\le\frac{c_-e^2}{1-e^2/a^2}.
+\tag{56.1}
+$$
+
+For either parameter domain $D=\mathbb R$ or $D=K=\mathbb Q(\sqrt2)$,
+
+$$
+\begin{aligned}
+\liminf_{\substack{e\downarrow0\\e\in D}}\frac{\lambda-V(e)}{e^2}
+&=c_-\tau=\frac{10-7\sqrt2}{4},\\
+\limsup_{\substack{e\downarrow0\\e\in D}}\frac{\lambda-V(e)}{e^2}
+&=c_-=\frac{2-\sqrt2}{4},\\
+\operatorname{Acc}_{\substack{e\downarrow0\\e\in D}}
+\frac{\lambda-V(e)}{e^2}
+&=[c_-\tau,c_-].
+\end{aligned}\tag{56.2}
+$$
+
+There are no infinite accumulation values. Explicit field sequences attaining the lower and upper endpoints are respectively $e_n^-=S L\tau^n=a^{2n-1}$ and $e_n^+=(t+1/n)L\tau^n$, $n\ge2$.
+
+*Proof.* The uniform inequalities are Theorems 52.1 and 55.1. They exclude every accumulation value outside the indicated interval and exclude divergence. Normalize (53.3) at $e=s\delta_n$ in the original strict sector $t<s\le S$. By (49.2) and (51.2), the exact bounds are
+
+$$
+\frac{2c_-}{s^2(1+\tau^{2n+1})}
+\le\frac{\rho(s\delta_n)}{(s\delta_n)^2}
+\le\frac{2c_-}{s^2(1-\tau^{2n})}.
+\tag{56.3}
+$$
+
+At $s=S$, both sides tend to $2c_-/S^2=c_-\tau$. The weak right endpoint is legal, including its intermediate $x=e$ contact, and $S\delta_n=a^{2n-1}\in K$. For the upper endpoint take $s_n=t+1/n$, strictly in the sector for every $n\ge2$. Both normalized bounds tend to $2c_-/t^2=c_-$. Thus both global constants are matched within $K$ and hence within the reals.
+
+For any desired value $v\in[c_-\tau,c_-]$, choose the real $s\in[t,S]$ with $v=2c_-/s^2$. Define
+
+$$
+s_n=\min\!\left(S,\max\!\left(t+1/n,\frac{\lfloor ns\rfloor}{n}\right)\right),
+\qquad e_n=s_n\delta_n,\qquad n\ge2.
+\tag{56.4}
+$$
+
+Then $s_n\in K$, $t<s_n\le S$, and $s_n\to s$. The two errors in (56.3) tend uniformly to zero on these choices, so $e_n\in K$ tends to zero and its normalized loss tends to $v$. This explicitly attains the entire interval without inferring a computational procedure for unrepresented real inputs from field density. No pointwise identity $\rho(e)=c_-\tau e^2$ or $\rho(e)=c_-e^2$ is asserted. $\square$
+

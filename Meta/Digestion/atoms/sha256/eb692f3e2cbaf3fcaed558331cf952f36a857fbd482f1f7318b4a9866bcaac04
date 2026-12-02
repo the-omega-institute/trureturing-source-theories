@@ -1,0 +1,22 @@
+**Lemma 53.2 (Sector bounds with the continuous left endpoint).** Put
+
+$$
+B_n=\frac{c_+a\delta_n}{2m_n}
+=\frac{2c_-\delta_n^2}{1+\tau^{2n+1}}.
+$$
+
+For every $n\ge2$ and every real $t\delta_n\le e\le S\delta_n$,
+
+$$
+B_n\le\rho(e)\le\frac{c_-\delta_n}{2q_n}.
+\tag{53.3}
+$$
+
+Also $\rho(\kappa\delta_n)\ge B_{n+1}$.
+
+*Proof.* For the strict sector $t\delta<e\le S\delta$, (53.3) is exactly Theorem 49.1. Its all-cycle lower proof counts at most $m+2$ root-closure phases; marker cycles exceed the upper quotient, and marker-free cycles have $J\le m+2<q+m$. The Farey obstruction $qk-pm=1$ and the signed residual identity exclude every smaller quotient. In that count, an earlier shifted overflow above $L$ lands in $[0,e)$, so it shortens the chain; both exits at a $b$ tie already enter roots. Thus the estimate concerns all competitors, rather than a selected repair orbit. We use the published proof without repeating its plateau arguments.
+
+Proposition 45.2 gives $|\rho(e)-\rho(e')|\le|e-e'|/2$. Letting $e\downarrow t\delta$ from within the strict sector proves the lower bound at equality. The upper cycle is directly legal there by Theorem 52.1. We do not extend the strict-sector phase count to equality: at that parameter a shifted orbit has a $b$ tie with two different zero successors. The actual game's continuity includes both. The displayed normalization follows from $m\delta=(\beta+a\tau^{2n})/4$, $a/\beta=\tau$ and $c_+a/\beta=c_-$.
+
+Finally $\kappa\delta_n=S\delta_{n+1}$ is the weak right endpoint of the next sector. Apply its bound to get $B_{n+1}$. At this endpoint $r_N=e$ is not in the hole $[0,e)$: the $L$ chain continues to $q_{n+1}=q+2m$, where its phase is $\delta_{n+1}<e$. No first-hole assertion from the adjacent open interval is imposed at this endpoint. $\square$
+

@@ -1,0 +1,50 @@
+**Theorem 52.1 (Uniform upper bound over every small real parameter).** For every real $0<e\le a^3=5t-7$,
+
+$$
+0<\rho(e)\le\frac{c_-e^2}{1-e^2/a^2}.
+\tag{52.1}
+$$
+
+More precisely, on the closed annulus $\kappa\delta_n\le e\le S\delta_n$, writing $e=s\delta_n$, one has
+
+$$
+\frac{\rho(e)}{e^2}\le
+\begin{cases}
+\displaystyle\frac{2c_-\tau}{(1-\tau^{2n+1})s^2},&\kappa\le s\le1,\\[4pt]
+\displaystyle\frac{\kappa(s-t+1/2)}{(1-\tau^{2n+1})s^2},&1\le s<t,\\[4pt]
+\displaystyle\frac{2c_-}{(1-\tau^{2n})s^2},&t\le s\le S.
+\end{cases}\tag{52.2}
+$$
+
+These are upper bounds supplied by legal competing cycles; pointwise optimality of the three cycles is not asserted.
+
+*Proof.* All annulus parameters lie below $b$, since $S\delta_2=a^3<b$. Each following cycle starts at physical $L$ at $A$, reached by the actual prelude specified in §51. A zero rotation chooses $P$ for $e\le x<b$ and $Q$ for $x\ge b$, retaining both physical alternatives at a tie. No unshifted $r_i$ equals $b$, since that would make $(i+1)a/L$ integral.
+
+For $\kappa\delta\le e\le\delta$, execute $N-1$ zero rotations from $L$, then upper $P$ from $r_{N-1}=b+\kappa\delta$ back to $L$. By (51.3) all intermediate positive-index phases are at least $\delta\ge e$. This cycle has loss $c_-\kappa\delta$ and physical duration $2N$. At $e=\delta$ the intermediate $x=e$ contact and the zero return to $u$ are legal.
+
+For $\delta\le e<t\delta$, execute $q$ zero rotations from $L$, reaching $\delta$, then low $P$ to $u$, at loss $c_+(e-\delta)$. All earlier phases are at least $S\delta>e$. From $u$, the phases indexed by $1\le i<m$ are $y_i=e+r_i$: (51.3) gives $e<y_i<L$. Thus $m-2$ further zero rotations end at $y_{m-1}=b+e-d\in(b,L)$. Upper $P$ returns to $L$ at loss $c_-(e-d)$. The total duration is $2[(q+1)+(m-1)]=2N$, and total loss is $e-(t-1/2)\delta$. At $e=\delta$ it agrees with the first cycle. The strict endpoint $e<t\delta$ is essential for this shifted execution: at equality $y_{m-q}=L$ and $y_{m-q-1}=b$, where $Q$ reaches physical $0$ and $P$ reaches physical $L$.
+
+For $t\delta\le e\le S\delta$, execute $q-1$ zero rotations then upper $P$ from $b+\delta$ back to $L$. This is the upper itinerary of Theorem 49.1, whose legality also holds at $e=t\delta$. Its loss is $c_-\delta$ and physical duration $2q$. The $x=e$ contact at $e=S\delta$ is uncut. This cycle covers the endpoint excluded from the second construction.
+
+The minimum-cycle formula of Theorem 45.1 turns each executed loss/time quotient into an upper bound on $\rho$. Substituting (51.2) gives (52.2). The first branch is at most $c_-/(1-\tau^{2n+1})$ because $s^2\ge\kappa^2=2\tau$. The middle branch has the same bound because $c_-=\kappa/4$ and
+
+$$
+s^2-4s+4t-2=(t-s)(4-t-s)\ge0,\qquad 1\le s\le t.
+$$
+
+The last branch is at most $c_-/(1-\tau^{2n})$, since $s^2\ge t^2=2$. Consequently throughout the closed annulus,
+
+$$
+\rho(e)/e^2\le c_-/(1-\tau^{2n}).\tag{52.3}
+$$
+
+The annuli cover every small positive real parameter:
+
+$$
+S\delta_{n+1}=\kappa\delta_n,\qquad S\delta_2=a^3,\qquad
+\bigcup_{n\ge2}[\kappa\delta_n,S\delta_n]=(0,a^3].
+\tag{52.4}
+$$
+
+On a chosen annulus, $e\ge\kappa L\tau^n=a\tau^n$, so $\tau^{2n}\le e^2/a^2$. Since $a^3<a$, the denominators are positive. Equation (52.3) proves (52.1) for every real parameter in the union. $\square$
+

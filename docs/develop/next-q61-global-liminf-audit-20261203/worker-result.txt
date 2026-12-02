@@ -1,0 +1,12 @@
+Endorse: the liminf is \((10-7\sqrt2)/4\), the uniform lower bound holds for all real parameters in the stated range, and the full accumulation interval is
+\[
+[(10-7\sqrt2)/4,\ (2-\sqrt2)/4].
+\]
+No substantive repair is needed. This concerns the literal fixture; unrestricted Question 6.1 remains unresolved.
+
+Delivered [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-global-liminf-audit-20261203/proof.txt) and [reproducible exact replay](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-global-liminf-audit-20261203/replay.py): 84,008 arc inequalities passed, including all markers and delicate endpoint ties.
+
+Reviewed input SHA-256:
+`e6e3c088b21384ffedc38b0b6af0b9b7a813e1283af570aeb6607ebfbbeb25dd`
+
+The input changed during review; this exact version is preserved locally. Relevant definitions were checked at the requested pin. No builds, workers, worktrees, external mutations, or temporary artifacts.

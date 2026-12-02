@@ -1,0 +1,29 @@
+**Lemma 54.1 (Fixed complete return lists on the two open gaps).** For each $n\ge2$, on each of
+
+$$
+I_n=(\kappa\delta_n,\delta_n),\qquad
+II_n=(\delta_n,t\delta_n),
+$$
+
+separately, $\rho$ is the minimum of a fixed finite collection of affine functions of $e$. In particular it is concave on each open interval, and its actual continuous extension satisfies the chord lower inequality on each corresponding closed interval. The collection retains every marker and every early clipping exit.
+
+*Proof of the complete return representation.* From each physical root $s\in\{0,L,u\}$ follow the canonical zero rule $P$ for $e\le x<b$, $Q$ for $x\ge b$, until its first incoming phase $x_{J_s}\in[0,e)$. Use actual $L$ at time zero and allow earlier root visits. Theorem 45.1 makes the stopping times finite. At every $0\le j\le J_s$ keep all arcs
+
+$$
+\begin{array}{c|c|c|c}
+\text{guard and exit}&\text{target}&\text{cost}&\text{physical time}\\\hline
+x_j\le e:\ P&u&c_+(e-x_j)&2j+2\\
+x_j\ge b:\ P&L&c_-(x_j-b)&2j+2\\
+x_j\le b:\ Q&0&c_+(b-x_j)&2j+2\\
+\text{every }x_j:\ r&0&1+c_-x_j&2j+1
+\end{array}\tag{54.1}
+$$
+
+Each prelude is an executed zero-loss physical path; passing an earlier root creates a valid redundant arc. Conversely cut a phase cycle at successive root visits. Between them all moves are canonical until a strict clip, marker or noncanonical $b$ exit returns to a root and appears in (54.1). Canonical zero returns at $e$ and $b$ are retained by the weak guards as well. Every cycle segment is thus represented. Every return-graph cycle expands to a legal physical closed walk. Positive-duration cycle decomposition shows that its minimum quotient equals $\rho(e)$, and simple cycles on these three roots suffice. No marker arc is pruned.
+
+*Proof that the entire lists are fixed.* The $L$ phases are $L,r_1,r_2,\ldots$. Lemma 51.1 makes their first-hole times $N$ on $I_n$, and $q$ on $II_n$. All earlier positive-index phases are respectively at least $\delta$ or $S\delta$, strictly above the parameter throughout the open interval. There are no unshifted $b$ ties. Every exit guard in (54.1) is therefore fixed, and the corresponding costs are affine.
+
+For the $u$ chain, throughout the combined interval $(\kappa\delta,t\delta)$ its phase at time $i-1$ is $e+r_i$ for $1\le i<m$. The third cutoff gives $e<e+r_i<L$. Its next phase at time $m-1$ is $e-d\in(0,e)$, because $\kappa>a$ and $e>\kappa\delta>d$. Thus $J_u=m-1$ on both gaps. For $1\le i\le m-2$, a positive value of $b-r_i$ equals $L-r_{i+1}\ge t\delta$, so a tie $e+r_i=b$ cannot occur inside these intervals. At $i=m-1$ the phase is $b+e-d>b$; the terminal phase is below $e<b$. No earlier phase equals $e$. This checks every low-$P$, upper-$P$, low-$Q$ and marker guard. All their phases and costs are affine, with fixed times $2j+2$ or $2j+1$. The $0$ chain stops immediately. The roots remain distinct since $0<u<L$.
+
+On either open gap, all simple cycles of this fixed finite multigraph therefore have affine total cost and fixed positive physical duration. Their quotients are affine. For any convex combination of parameters, each affine function is at least the same convex combination of their pointwise minima. Taking the minimum proves concavity. The actual Lipschitz continuity of $\rho$ from Proposition 45.2 extends the chord inequalities to both closed intervals. Endpoint arc lists and first-hole times may change abruptly; their constancy at an endpoint is neither assumed nor needed. $\square$
+
