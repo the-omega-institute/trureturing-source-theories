@@ -1,0 +1,20 @@
+## 38. An exact positive-entropy tie with a positive mean correction
+
+Put $\psi(v)=\sum_l\log(1+e^{v_l})$ and $I(\xi)=\psi(\vartheta+\xi)-\psi(\vartheta)-\xi\cdot p$. With the derivatives in (118) define
+
+$$
+\begin{aligned}
+T_A&=\tfrac12(\partial_-^2 A(0)-\partial_+^2 A(0)),&
+T_B&=\tfrac12(\partial_-^2 B(0)-\partial_+^2 B(0)),\\
+K_0&=(u\coth u-1)(K_G-K_R)>0,&
+J_\ast&=\tfrac12(\sinh u\cosh u-u)>0 .
+\end{aligned} \tag{120}
+$$
+
+The signs use $\tanh u<u$ and $\sinh(2u)>2u$ for $u>0$. Choose $\tau=K_0/(2J_\ast)$ if $(K_G/K_R)(\tau-T_B)+T_A$ is nonzero there, and $\tau=K_0/(3J_\ast)$ otherwise. The affine function has nonzero slope, so one of the choices has a nonzero value. Set
+
+$$
+k=(\tau-T_B)/K_R-\Delta/3,\quad
+\xi_1=(a,0),\quad \xi_2=(ka^2,b(a)),\qquad I(\xi_2)=I(\xi_1)=I. \tag{121}
+$$
+

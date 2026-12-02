@@ -1702,3 +1702,328 @@ The replay uses Python 3 and mpmath 1.3.0 at 100 decimal digits. It computes the
 The independent audit also reproduced the scaled onsite derivative and the transfer coefficients exactly in SymPy, including the absence of powers below $t^6$ in the slope-difference coefficients and the strict correction in (105). Its separate 90-digit finite Petz odds-sandwich calculation used four onsite and two bond perturbations, with length 28 as the numerical half-line approximation. Its relative full-block coefficient errors for Gibbs and Petz were $(2.392\cdot10^{-8},3.429\cdot10^{-8})$ at $N=8$, $(2.668\cdot10^{-9},7.168\cdot10^{-9})$ at odd $N=9$ and $(5.737\cdot10^{-16},3.517\cdot10^{-13})$ at $N=16$. The half-line expansion, moving calibration, entropy offsets and testing limits follow analytically from §§30–34.
 
 ## 追加锚（本行以下为增补区）
+
+## 36. A strict geometric-mean converse from a common Jacobi bond deletion
+
+The construction uses the diagonal inverse of Proposition 2.1, the fixed-orbital calibration and spin tests of Theory #173, the geometric-mean converse of Theory #190, and the cut-reference first-pole expansion of Theory #195. A new tied pair of logit shifts yields an unbracketed binding null and a positive geometric-mean correction. [Theory #173, §§16–20](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L700) · [Theory #190, §25](https://github.com/the-omega-institute/trureturing-source-theories/blob/a8441a3b8ddb92ae30087b8a1a6a80208ae34725/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1237) · [Theory #195, §§29–35](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1393)
+
+**Theorem 36.1 (Actual common-bond-deletion separation).** For each $\gamma>0$ there is a connected positive-hopping Jacobi collar at inverse temperature $1$, with two Gibbs inputs and their ordinary Petz returns. One sequence with fixed parameters independent of $\epsilon$ contains every sufficiently large cut with $N-4$ even, with strictly increasing rounded copy counts $m=m_N$. All uncut Gibbs and recovered symbols are diagonal in the same fixed orbitals at every row. The uncut and actual cut observed states have nonzero hopping covariance between the two physical sites and are nonproduct there. Each row cuts the same bond $(N,N+1)$ in both inputs and the reference, and the ordinary Petz map uses that cut reference.
+
+Let $\rho_i,\sigma_j$ for $i,j\in\{1,2\}$ be the four actual cut Fock densities. Let $\Pi$ be pinching in the fixed orbital occupation PVM and put $\kappa_m=\max_{S\in\{\rho_1,\rho_2,\sigma_1,\sigma_2\}}\|S-\Pi S\|_{\mathrm{op}}$. On this sequence, with $n=\sqrt m$ and $h=m^{-1/4}$, we have $n\kappa_m^2\to\gamma$. The two cut nulls eventually fail to commute. The two recovered alternatives have distinct limiting occupations and a nonzero signed relative-angle limit at scale $h$. Both null angle limits lie strictly outside the recovered angle interval. The actual pinched centers are $\mu_{1j}=I$ and $\mu_{2j}=I+M/n$, where the positive tie $I$ and the finite $M$ are fixed. All four finite offsets $\lim n(U_{ij}-I)$ of the actual Umegaki entropies $U_{ij}$ are given by (129).
+
+For real $L$ let $\pi_m(L)$ be the infimum of $\max_i[1-\operatorname{Tr}(T_{\rm acc}\rho_i^{\otimes m})]$ over one common effect $0\le T_{\rm acc}\le\mathbf 1$ with $\operatorname{Tr}(T_{\rm acc}\sigma_j^{\otimes m})\le e^{-L}$ for both $j$. The feasible set is compact and contains the zero effect, so the infimum is attained. The feasible exponent at error $\epsilon$ is therefore $H_m(\epsilon)=\sup\{L:\pi_m(L)\le\epsilon\}$. Write $x_\epsilon^{(2)}$ for the joint Gaussian crossing centered at the two Umegaki offsets of row 1, and $x_\epsilon^{(3)}$ for the crossing after adding the geometric-mean score from §40. Then for every $0<\epsilon<1$, along the full even-cut sequence,
+
+$$
+x_\epsilon((0,0))<
+\liminf_m\frac{H_m(\epsilon)-mI}{n}
+\le \limsup_m\frac{H_m(\epsilon)-mI}{n}
+\le x_\epsilon^{(3)}<x_\epsilon^{(2)}<
+\min_{j=1,2}x_\epsilon^{(j,\mathrm{bin})}. \tag{114}
+$$
+
+Here $x_\epsilon((0,0))$ is the exact fixed-orbital coefficient and $x_\epsilon^{(j,\mathrm{bin})}$ is the exact coefficient for testing both nulls against recovered alternative $j$ alone. Both exact coefficient limits hold on the full even-cut sequence. In particular, each deletion improves the exponent at order $n$, with finite normalized upper bounds on the gains. One further subsequence gives finite limits of $(H_m(\epsilon)-mI)/n$ simultaneously at every $0<\epsilon<1$, with the strict separations in (114). The exact compound coefficient and convergence on the full even-cut sequence remain open. The copy counts here are the prescribed $m_N$.
+
+The proof uses the physical slopes in §37 to construct the tie in §38. Section 39 gives the exact cut calibration and four offsets. Sections 40–41 prove the common-effect bound, the exact fixed-orbital and single-alternative limits, and the simultaneous subsequence assertion.
+
+## 37. The signed physical slopes in the diagonal inverse chart
+
+Let $H_0$ on the half-line have zero onsite fields and hopping $t>0$ except for hopping $0<s<t$ at $(4,5)$. Write $J$ and $O$ for the inclusions of the first four and first two sites, and $E$ for the inclusion of sites $2$ onward. The perturbation $W$ consists of four onsite fields and changes to the first two bonds. Set $f(z)=(1+e^z)^{-1}$ and $g_0(x)=\sqrt{x(1-x)}$. For the uncut or the cut geometry use the reference and retained space of that geometry in
+
+$$
+\begin{aligned}
+D&=f(H_0),& C&=f(H_0+JWJ^T),& B&=E^TDE,\\
+T&=g_0(D)E g_0(B)^{-1}E^T,& R&=D+T(C-D)T^T,&
+F(W)&=(O^TCO,O^TRO).
+\end{aligned} \tag{115}
+$$
+
+Proposition 2.1 identifies (115) as the ordinary Petz rule, including the half-line interpretation. For the finite geometry the common deletion of $(N,N+1)$ block-diagonalizes the three Hamiltonians. The common tail drops out of the observed formula by direct-sum functional calculus. The prefix calculation uses both $D_N=f(H_{0,N})$ and its retained compression $E^TD_NE$ in the transfer. Use the analytic inverse branch of the uncut $F$ with positive bonds and a uniform faithful density gap.
+
+Use real orbitals $u_-=(e_1-e_2)/\sqrt 2$ and $u_+=(e_1+e_2)/\sqrt 2$. Let $K(p)$ be diagonal in these orbitals with occupations indexed in $(+,-)$ order. Write $d_+(t,s)$ for the symmetric orbital occupation of $O^TDO$. Take complementary $p$ with $p_+<1/2$ close to and distinct from $d_+$. Put $\Delta=p_--p_+>0$, $V=p_+(1-p_+)$, $u=\log(p_-/p_+)>0$, and $\vartheta=\operatorname{logit}(p)$ componentwise. For small $\xi$ set $q(\xi)=\operatorname{logistic}(\vartheta+\xi)$, $W(\xi)=F^{-1}(K(p),K(q(\xi)))$ and $\Delta_q(\xi)=q_-(\xi)-q_+(\xi)>0$. Each uncut symbol in this chart is diagonal with a positive orbital gap. Its site off-diagonal is nonzero because the orbital means differ.
+
+For $z=i\pi$ set $G=J^T(z-H_0)^{-1}J$, $L=O^TT(z-H_0)^{-1}J$, $U=Ge_4$ and $M_W=W(I-GW)^{-1}$, where $e_4$ is in four-site coordinates. For vectors with at least two entries write $F_0(v)=\operatorname{Re}[i(v_1^2-v_2^2)]$. Define
+
+$$
+\begin{aligned}
+y&=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},&
+\ell&=N-4,& q_N&=y^{2\ell},& c&=s^2(y/t)(1+y^2),\\
+P(W)&=cF_0((I+GM_W)U),&
+Q(W)&=cF_0(O^TJU+LM_WU),\\
+A(\xi)&=\frac{P(W(\xi))}{c\Delta},&
+B(\xi)&=\frac{Q(W(\xi))}{c\Delta_q(\xi)} .
+\end{aligned} \tag{116}
+$$
+
+The cut-minus-uncut off-diagonal entries in $(u_-,u_+)$ order are, uniformly on a compact collar,
+
+$$
+(-1)^\ell q_N P(W)+o(q_N),\qquad (-1)^\ell q_N Q(W)+o(q_N). \tag{117}
+$$
+
+Proposition 30.1 gives the full observed site-matrix difference $2\operatorname{Re}[ic(-1)^\ell q_N vv^T]+o(q_N)$ for each of the corresponding vectors in (116), restricted to the first two coordinates for the Gibbs symbol. The tail Schur complement supplies the first variation $ic(-1)^\ell q_N UU^T$ at $z=i\pi$. The local Cauchy formula for the cut variation of $L$ gives the first two rows of that variation. Its arcsine integral correction is $o(q_N)$ by the displaced nearest poles for almost every arcsine parameter and the uniform dominated bound of §30. The recovered variation includes the cut reference and both transfer variations and gives the full square in $Q$. The complex symmetric products use ordinary transpose. Taking half the site diagonal difference gives (117). [Theory #195, Proposition 30.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1416)
+
+**Proposition 37.1 (Equal coordinate derivatives and strict signed slope order).** The parameters can be chosen with $t>0$ small, then $s>0$ small, then complementary $p$ sufficiently close to and distinct from the reference, so that
+
+$$
+A(0)=B(0)=0,\quad
+\partial_+A(0)=\partial_-A(0)=K_G,\quad
+\partial_+B(0)=\partial_-B(0)=K_R,\qquad K_R<K_G<0. \tag{118}
+$$
+
+At complementary $p$, particle-hole symmetry and uniqueness of the inverse on a symmetric chart make $W(0)$ bond-only. Reversing the onsite fields transforms each output site matrix $K$ into $I-S_oKS_o$ for $S_o=\operatorname{diag}(1,-1)$. Thus the inverse derivative there splits the site-diagonal and site-off-diagonal outputs. On the bond-only subspace the site diagonals are $1/2$ for Gibbs and Petz in both geometries, so $P$ and $Q$ and their bond derivatives vanish there. The two $\xi$ coordinate derivatives at zero give the same recovered site-diagonal output $(V/2,V/2)$ with the Gibbs output fixed. This proves the equalities in (118), since the denominator derivatives multiply vanishing numerators.
+
+To compare the slopes start at the reference occupation $p_+=d_+(t,0)$, $W=0$ and $s=0$. The functions $P/c,Q/c$ extend continuously to $s=0$ by (116). For the unit variation of both recovered site diagonals at fixed Gibbs symbol, the onsite inverse direction $w$ satisfies $t^6w\to(0,0,0,-9216/5)$ by the rescaled diagonal Jacobian of Proposition 2.1. In the four-site prefix the transfer's first two rows are
+
+$$
+(-t^2/8+O(t^4))e_3^T,\qquad
+(1-t^2/8+O(t^4))e_2^T+(-5t^4/384+O(t^6))e_4^T.
+$$
+
+At $W=0$ the derivative of $M_W$ is $dW$. Write $F_G,F_R$ for the derivatives of $P/c,Q/c$ in direction $w$. The Gibbs coefficient before taking $\operatorname{Re}(2i\,\cdot)$ is $U_l(U_1G_{1l}-U_2G_{2l})$ at $w_l$. The path resolvent gives $G_{jl}=O(t^{|j-l|})$ for each entry, so every coefficient is $O(t^4)$. Its coefficient at $l=4$ is $-t^4/z^7+O(t^6)$. In the difference the coefficient is $U_l[U_1(L_{1l}-G_{1l})-U_2(L_{2l}-G_{2l})]$. Inserting the two transfer rows cancels all terms below order $t^6$ for every $l$. At $l=4$ the bracket before multiplication by $U_4=1/z+O(t^2)$ is $t^6(5/(384z^4)-1/z^8)+O(t^8)$. Thus in both scaled limits only $l=4$ survives by the limit of $t^6 w$ and the respective coefficient orders. Evaluating at $z=i\pi$ gives
+
+$$
+t^2 F_G\longrightarrow-\frac{18432}{5\pi^7},\qquad
+F_R-F_G\longrightarrow-\frac{18432}{5\pi}
+\left(\frac{5}{384\pi^4}-\frac1{\pi^8}\right)<0. \tag{119}
+$$
+
+The second sign uses $\pi^4>384/5$. At the reference occupation the slopes in (118) are $V/(2\Delta)$ times the two unit-output slopes. Choose $t>0$ small so that $F_R<F_G<0$ and the inverse and cutoff hypotheses of #173 hold, including $12t<1$ and $(12t)^3<y^2$. With $t$ fixed choose $s>0$ sufficiently small, and then choose a sufficiently small positive displacement $p_+-d_+(t,s)$. Positivity of the gaps and the divided slope inequalities persist by continuity. Positive dyadics suffice as the small parameters and displacement. [Theory #173, Proposition 2.1 and §13](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L11) · [Theory #195, §31](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1514)
+
+## 38. An exact positive-entropy tie with a positive mean correction
+
+Put $\psi(v)=\sum_l\log(1+e^{v_l})$ and $I(\xi)=\psi(\vartheta+\xi)-\psi(\vartheta)-\xi\cdot p$. With the derivatives in (118) define
+
+$$
+\begin{aligned}
+T_A&=\tfrac12(\partial_-^2 A(0)-\partial_+^2 A(0)),&
+T_B&=\tfrac12(\partial_-^2 B(0)-\partial_+^2 B(0)),\\
+K_0&=(u\coth u-1)(K_G-K_R)>0,&
+J_\ast&=\tfrac12(\sinh u\cosh u-u)>0 .
+\end{aligned} \tag{120}
+$$
+
+The signs use $\tanh u<u$ and $\sinh(2u)>2u$ for $u>0$. Choose $\tau=K_0/(2J_\ast)$ if $(K_G/K_R)(\tau-T_B)+T_A$ is nonzero there, and $\tau=K_0/(3J_\ast)$ otherwise. The affine function has nonzero slope, so one of the choices has a nonzero value. Set
+
+$$
+k=(\tau-T_B)/K_R-\Delta/3,\quad
+\xi_1=(a,0),\quad \xi_2=(ka^2,b(a)),\qquad I(\xi_2)=I(\xi_1)=I. \tag{121}
+$$
+
+**Proposition 38.1 (Tied unbracketed angles and positive correction).** For sufficiently small fixed $a>0$, (121) has a positive analytic branch $b(a)$ with $b(a)=a+\Delta a^2/3+O(a^3)$. The common entropy $I$ is positive. If $A_i^0=A(\xi_i)$ and $B_j^0=B(\xi_j)$, then $B_1^0<B_2^0<\min_i A_i^0<0$, the $A_i^0$ are distinct, and the geometric-mean coefficient in (126) is positive for both rows.
+
+To obtain the tie write $b=ar$ and divide the equation by $a^2$. The leading difference is $V(r^2-1)/2$, with derivative $V>0$ at $r=1$. The third derivatives of $\psi$ in the complementary coordinates are $V\Delta$ and $-V\Delta$ in $(+,-)$ order. The first coordinate $ka^2$ enters the second entropy at order $a^4$. The implicit function theorem and the cubic comparison give
+
+$$
+b(a)=a+(\Delta/3)a^2+O(a^3). \tag{122}
+$$
+
+Strict convexity gives $I>0$ for every sufficiently small fixed $a>0$. From (118), (121) and (122),
+
+$$
+\begin{aligned}
+A_i^0&=K_G a+O(a^2),& B_j^0&=K_R a+O(a^2),\\
+A_i^0-B_1^0&=(K_G-K_R)a+O(a^2),&
+B_2^0-B_1^0&=\tau a^2+O(a^3),\\
+A_2^0-A_1^0&=\big[(K_G/K_R)(\tau-T_B)+T_A\big]a^2+O(a^3).
+\end{aligned} \tag{123}
+$$
+
+Let $\alpha=p_-^2$, $\beta=p_+^2$, so $\alpha-\beta=\Delta$ and $g=\log(\alpha/\beta)=2u$. Put $\alpha_j=q_-(\xi_j)(1-q_+(\xi_j))$, $\beta_j=q_+(\xi_j)(1-q_-(\xi_j))$, $\Delta_j=\alpha_j-\beta_j$ and $g_j=\log(\alpha_j/\beta_j)$. With $u_j=g_j/2$ put
+
+$$
+H=(u_1+u_2)/2,\qquad
+w=\frac{\sinh u_2}{\sinh u_1+\sinh u_2},\qquad
+w_0=\frac{u_2}{u_1+u_2},\qquad
+J(a)=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H. \tag{124}
+$$
+
+The exact gaps give $u_1=u-a/2$ and $u_2=u+(b(a)-ka^2)/2$. At $a=0$, $H=u$, $w=w_0=1/2$, $H'=0$, $w'=\coth(u)/4$ and $w_0'=1/(4u)$. Consequently
+
+$$
+H=u+O(a^2),\qquad
+4H(w-w_0)=(u\coth u-1)a+O(a^2),\qquad
+J(a)=-J_\ast+O(a). \tag{125}
+$$
+
+The geometric-mean angle correction of (84) on the unscaled physical angles now has, for each $i$, the expansion
+
+$$
+\begin{aligned}
+&4H(w-w_0)(A_i^0-B_1^0)(B_2^0-B_1^0)+J(a)(B_2^0-B_1^0)^2\\
+&\qquad=(K_0\tau-J_\ast\tau^2)a^4+O(a^5)>0 .
+\end{aligned} \tag{126}
+$$
+
+Both choices have $0<\tau<K_0/J_\ast$. After fixing $t,s,p$ choose a positive dyadic $a$ sufficiently small for (123), (126), the positive gaps, the inverse conditions and the strict tilt separation in §41. Keep this $a$ fixed before the copy limit. The directions $(1,0),(1,1)$ in §§16 and 29 have $B_2^0-B_1^0$ of nonzero linear order because their tie ratio tends to $1/\sqrt 2$. In that family the cross term is cubic and the negative squared term is quadratic in $a$. Here the transverse shift in (121) makes both terms quartic.
+
+## 39. Exact calibration on even cuts and the four Umegaki offsets
+
+Freeze the two diagonal pairs $(K(p),K(q(\xi_j)))$, and use their uncut inverse images. For even $\ell=N-4$ let $h_N$ be the maximum absolute orbital off-diagonal of the four frozen cut symbols. Set
+
+$$
+\begin{aligned}
+D_{\max}&=\max\{|\Delta A_1^0|,|\Delta A_2^0|,
+                   |\Delta_1 B_1^0|,|\Delta_2 B_2^0|\}>0,\\
+m_N&=\operatorname{round}(\gamma^2/h_N^4),&
+n&=\sqrt{m_N},& h&=m_N^{-1/4},& \chi&=\sqrt{\gamma}/D_{\max}.
+\end{aligned} \tag{127}
+$$
+
+By (116)–(117), $h_N=cq_ND_{\max}+o(q_N)$, with $h_{N+2}/h_N\to y^4<1$. Thus $m_N$ is eventually strictly increasing across even cuts, $n h_N^2\to\gamma$ and $cq_N/h\to\chi$.
+
+Prescribe the constants $A_i=\chi A_i^0$ and $B_j=\chi B_j^0$ before calibration. The $L_{ij}$ on the right of (129), the $C_i$ in (130), and the tilt constant $\eta_\ast$ in §41 depend only on the frozen data and $\gamma$. Choose one finite $M$ satisfying both $M>1+\max_j L_{1j}+|C_2-C_1|$ and $M>\eta_\ast+1$ before solving for any finite-row parameters.
+
+**Proposition 39.1 (Actual cut calibration and all four offsets).** Every sufficiently large even $\ell$ admits exact calibration at the rounded count (127). With both inputs and the reference cut as in (115), the fixed orbital occupation pinching $\Pi$ of the actual Fock densities yields pinched relative entropies
+
+$$
+\mu_{1j}=I,\qquad \mu_{2j}=I+M/n\qquad (j=1,2). \tag{128}
+$$
+
+The actual one-particle angles divided by $h$ converge to $A_i$ and $B_j$. In row-major order the four Umegaki offsets are $(L_{11},L_{12},M+L_{21},M+L_{22})$, where
+
+$$
+\begin{aligned}
+L_{ij}
+&=\lim_m n(U_{ij}-\mu_{ij})\\
+&=\Delta g_j(A_i-B_j)^2+\Delta(g-g_j)A_i^2
+     -\Delta_j\left(\frac{\alpha}{\alpha_j}-\frac{\beta}{\beta_j}\right)B_j^2,\\
+D_{1j}&=\lim_m n(U_{1j}-I)=L_{1j},&
+D_{2j}&=\lim_m n(U_{2j}-I)=M+L_{2j}.
+\end{aligned} \tag{129}
+$$
+
+Use directions $v_1=(1,0)$ and $v_2=(ka^2/b(a),1)$, and move the magnitudes from $(a,b(a))$ to $(x_1,x_2)$. Keep uncut null 1 at $K(p)$ and give uncut null 2 means $p+z$ for $z=(z_+,z_-)$. At every vector $(x_1,x_2,z_+,z_-)$ solve the two independent uncut inverse problems with recovered targets $K(q(x_jv_j))$, using the same base logit $\vartheta$ for both. Then apply the common deletion to the two inputs and their reference, with the ordinary Petz rule (115). For a cut symbol $K$, the actual pinched probabilities in vacuum, high single, low single and double order are $\det(I-K),\,K_{--}-\det K,\,K_{++}-\det K,\,\det K$. The determinants include the cut coherence.
+
+In row order $(11,12,21,22)$, the uncut Jacobian of the four centers has diagonal upper-left block with entries $(d/dx)I(xv_1)|_{x=a}$ and $(d/dx)I(xv_2)|_{x=b(a)}$, both positive by strict radial convexity. The upper-right block is zero. The lower-right block has rows $-\xi_1^T,-\xi_2^T$ and determinant $ab(a)>0$. The cutoff estimate in $C^1$ of §17 applies on this compact diagonal chart. It uses the common norm bound, walk agreement and analyticity of the functions in (115), uniformly for these directions. The full matrix first-pole estimate gives a center residual of order $O(q_N+M/n)$ at the frozen tie. The inverse of the uncut Jacobian preconditions the equation as a fixed-point map with derivative norm at most $1/2$ on a fixed small ball for large $N$. The concentric ball of radius twice the preconditioned residual maps to itself. The exact solutions of (128) have displacement $O(q_N+M/n)$.
+
+For the actual cut null and recovery high orbitals choose the unit vectors with positive $u_-$ component. Let $\theta_i$ and $\phi_j$ be the corresponding signed angles toward $u_+$. The one-particle Fock block $K-\det(K)I_2$ has the same off-diagonal, gap and eigenvectors as $K$. The entire uncut calibration chart stays diagonal, so (117) and its uniformity at the moving parameters give $\theta_i/h\to A_i$ and $\phi_j/h\to B_j$. In detail, for an orbital off-diagonal $r$ the high angle is $\tfrac12\arctan(2r/(K_{--}-K_{++}))$, and the gaps converge to $\Delta,\Delta_j$. Likewise $\kappa_m/h_N\to1$ because the one-particle off-diagonal is the sole entry up to transpose removed by $\Pi$. Hence $n\kappa_m^2\to\gamma$. In $(u_-,u_+)$ order the $(-,+)$ entry of the actual cut null commutator is $cq_N\Delta^2(A_2^0-A_1^0)+o(q_N)$, nonzero eventually by (123). The two actual cut null Fock densities have this same commutator entry in their one-particle blocks. The recovered occupations have distinct limits and $(\phi_2-\phi_1)/h\to B_2-B_1>0$. For each of the four uncut symbols, the site hopping covariance tends to half its nonzero orbital gap in absolute value. The cut symbols have the same limiting gaps and vanishing orbital off-diagonals, so their site hopping covariances also persist. Each gauge-invariant one-site marginal has zero odd expectations, so nonzero site hopping covariance implies a nonproduct state on the two physical sites.
+
+To compute (129), use the actual ordered Fock eigenvalue lists. The Umegaki entropy is their aligned classical entropy plus the actual null gap times the actual recovered log gap times $\sin^2(\theta_i-\phi_j)$. Pinching adds $(-1,+1)$ times the relevant gap times the squared sine of the corresponding angle to the high and low entries, with both scalar sectors preserved. Taylor expansion at the moving lists gives null derivatives $\log(p/q)+1$ and alternative derivatives $-p/q$ for a component pair $(p,q)$. The uniform density gap bounds the Taylor remainder by $O(h^4)$. Subtract the pinched entropy and use $nh^2=1$ and the angle limits to obtain (129). Exact calibration absorbs the larger $O(q_N)$ diagonal displacements. Data processing gives $L_{ij}\ge0$. In this tie both columns have $g_j\ne g$. Their limiting high and low likelihood ratios are separated, so Lemma 11.1 and the nonzero scaled coherences give $L_{ij}>0$ in all four pairs. [Theory #173, Lemma 11.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L463)
+
+## 40. The geometric-mean score for the two actual costs
+
+Use the effects and $\pi_m$ from Theorem 36.1. Let $Z$ be centered Gaussian with covariance $\Sigma=V\Xi\Xi^T$, where $\Xi$ has rows $\xi_1^T,\xi_2^T$. Then $\det\Sigma=V^2a^2b(a)^2>0$. Put $W_{ij}=Z_j+D_{ij}$ and let $x_\epsilon(c)$ be the unique crossing $\Pr\{\min_j(Z_j+c_j)<x_\epsilon(c)\}=\epsilon$. With the frozen gap definitions of (124), put
+
+$$
+C_i=\Delta\big[4H(w-w_0)(A_i-B_1)(B_2-B_1)+J(a)(B_2-B_1)^2\big]>0. \tag{130}
+$$
+
+The sign follows from (126) and the common $\chi$ in (127).
+
+**Proposition 40.1 (Joint geometric-mean converse for arbitrary common effects).** On the full even-cut sequence, for every real $x$,
+
+$$
+\liminf_m\pi_m(mI+nx)\ \ge\
+\max_i\Pr\!\left\{\min\left(W_{i1},W_{i2},
+     \tfrac{W_{i1}+W_{i2}}2-C_i\right)<x\right\}. \tag{131}
+$$
+
+Measure the vacuum, single and double particle pattern and the Schur–Weyl spin on the single slots, as in §§19 and 23. In a block with $l$ single slots let $d=l-2r$ be twice the spin. The spin part for one-particle matrix $M_o$ is $(\det M_o)^r\operatorname{Sym}^d M_o$, tensored with multiplicity identity. Each density includes its scalar factors from vacuum and double slots. These block projections commute with every tested power, so block compression of an arbitrary effect preserves all four costs. Let $R_i,S_j$ denote the null and alternative top eigenvalues in a block, including scalar and determinant factors. For the comparison excitation $K_j^{\rm spin}$ relative to the recovered high orbital and actual log gap $g_{j,m}$, the alternative block has spin part $S_j e^{-g_{j,m}K_j^{\rm spin}}$.
+
+Conditionally under the null, its own excitation $k_i$ is truncated geometric with uniformly bounded first and second moments. With $t_{ij}=\sin^2(\theta_i-\phi_j)$ the comparison excitation has diagonal entries $dt_{ij}+(1-2t_{ij})k_i$ and adjacent off-diagonal squares $t_{ij}(1-t_{ij})(k_i+1)(d-k_i)$ and $t_{ij}(1-t_{ij})k_i(d-k_i+1)$. Thus
+
+$$
+\mathbb E_i[(K_j^{\rm spin}-dt_{ij})^2\mid\mathrm{block}]
+\le C(1+dt_{ij}).
+$$
+
+Since $d\le m$ and $t_{ij}=O(1/n)$, the conditional spectral tail at distance $zn$ from the center is $O_z(1/n)$ for every $z>0$ uniformly in the block. The estimate also holds for any comparison of this form with high angle $O(h)$ and log gap in a compact subset of $(0,\infty)$.
+
+The individual scores are $Y_{ij}=\log(R_i/S_j)+d g_{j,m} t_{ij}$. In the null eigenbasis, the high-minus-low count $d-2k_i$ is distributed as a sum of $m$ independent bounded variables with mean per copy the moving null gap $\Delta_{i,m}$. Hence $d=m\Delta_{i,m}+O_{\mathbb P}(n)$. The aligned eigenvalue-list classical score, evaluated on those same counts for each alternative, is $\log(R_i/S_j)+(g_{j,m}-g_{i,m})k_i$ where $g_{i,m}$ is the actual null log gap. By the exact angular entropy term in §39, the difference between $Y_{ij}-mU_{ij}$ and the centered aligned score is $(d-m\Delta_{i,m})g_{j,m}t_{ij}-(g_{j,m}-g_{i,m})k_i=O_{\mathbb P}(1)$. The two centered one-copy scores converge to $-\xi_j\cdot(X-p)$ on the same occupation word, with independent Bernoulli coordinates of means $p$. The bounded triangular-array central limit theorem and (129) give
+
+$$
+\left(\frac{Y_{i1}-mI}{n},\frac{Y_{i2}-mI}{n}\right)
+\Longrightarrow (W_{i1},W_{i2}).
+$$
+
+Use the positive operator $G_F=\sigma_1\#\sigma_2$ with its actual trace, where $X\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}$. Tensor multiplicativity and the operator arithmetic-mean inequality give $G_F^{\otimes m}\le(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$. The same accepting effect therefore has cost at most $e^{-L}$ against $G_F^{\otimes m}$. Let $M_1,M_2$ be the actual one-particle blocks, $G_o=M_1\#M_2$, and $e_i$ the actual null high vector. With
+
+$$
+\ell_i=\langle e_i,(\log G_o-\tfrac12(\log M_1+\log M_2))e_i\rangle,
+$$
+
+the geometric-mean block score is exactly $Y_{i\ast}=(Y_{i1}+Y_{i2})/2-d\ell_i$. The scalar-sector logs and log determinants average, and the remaining score term is the negative of $d$ times the log expectation in $e_i$.
+
+For the expansion normalize each $M_j$ by $\sqrt{\det M_j}$. For determinant-one positive $2\times2$ matrices $X,Y$ the geometric mean is $(X+Y)/\sqrt{\det(X+Y)}$ by applying Cayley–Hamilton to $X^{-1/2}YX^{-1/2}$ and taking its positive square root. The normalized blocks have scalar parts $\cosh u_{j,m}$ and traceless parts of length $\sinh u_{j,m}$ at doubled orbital angle, with $u_{j,m}=g_{j,m}/2$. Let $H_m^{\rm gap},w_m,w_{0,m},J_m$ denote the values from (124) at these moving half-gaps, so $J_m\to J(a)$. Rotate the first recovered angle to zero and write $\delta=\phi_2-\phi_1$ and $s_i=\theta_i-\phi_1$. The sum direction has angle $w_m\delta+O(\delta^3)$. The ratio of its traceless length to its scalar part is $\tanh H_m^{\rm gap}[1-2w_m(1-w_m)\sin^2\delta+O(\delta^4)]$. Applying $\operatorname{artanh}$ gives the positive normalized log eigenvalue $H_m^{\rm gap}-2w_m(1-w_m)\sinh H_m^{\rm gap}\cosh H_m^{\rm gap}\,\delta^2+O(\delta^4)$. Multiply by the cosine of twice the angle from that eigenvector to the null high vector, and subtract the mean of $u_{1,m}\cos(2s_i)$ and $u_{2,m}\cos(2s_i-2\delta)$. The pure $s_i^2$ coefficient cancels and the remaining expansion is
+
+$$
+\ell_i=4H_m^{\rm gap}(w_m-w_{0,m})s_i\delta+J_m\delta^2
+          +O((|s_i|+|\delta|)^4).
+$$
+
+The remainder is uniform for the moving positive gaps. Thus $n\ell_i\to C_i/\Delta$ and $d\ell_i/n\to C_i$ in null probability. The three scores after centering at $mI$ and scaling by $n$ converge jointly to the three scores in (131). The geometric-mean angle is $O(h)$ and its log gap tends to $2H>0$.
+
+Fix a null $i$ and $z>0$. For each block with a score at most $L-zn$, choose a witnessing comparison. Write $E_B$ for the central projection of such a block and $\rho_{i,B}=E_B\rho_i^{\otimes m}E_B$ for the unnormalized null block. Let $P_B$ be the spectral projection onto $K_{\rm cmp}-dt\le zn/(2g_{\rm cmp})$ on spin, tensored with the multiplicity identity. Here $dt$ is the comparison excitation center and the conditional null mean is $dt+(1-2t)\mathbb E_i[k_i\mid B]$. The conditional moment bound gives $\sum_B\operatorname{Tr}[(E_B-P_B)\rho_{i,B}]=O_z(1/n)$ on the bad blocks. On $P_B$ the witnessing comparison dominates $R_i e^{-L+zn/2}P_B$, while $P_B\rho_{i,B}P_B\le R_i P_B$. For a feasible block-compressed effect the sum of accepted compressed null weights on the bad blocks is bounded by $3e^{-zn/2}$ by the three costs. On their direct sum split the Hilbert–Schmidt norm of $\sqrt{T_{\rm acc}}\sqrt{\rho_i^{\otimes m}}$ using $\bigoplus_B P_B$ and its complement in that direct sum. The accepted null mass on bad blocks is bounded by
+
+$$
+\left(\sqrt{3e^{-zn/2}}+\sqrt{O_z(1/n)}\right)^2.
+$$
+
+This bound is uniform in the common effect. At $L=mI+nx$ take the largest null bad-block probability, apply the joint score limit, and then send $z$ down to zero. The limiting affine score boundaries have probability zero, which gives (131).
+
+## 41. Testing coefficients, strict deletion gains and the simultaneous subsequence
+
+The choice of $M$ in §39 makes row 1 control both the two- and three-score laws. Indeed $D_{2j}-D_{1j}>|C_2-C_1|$ in both columns by $L_{2j}\ge0$. Coupling the rows by the same $Z$ gives the order for each individual score and for their averages minus $C_i$. Write $x_\epsilon^{(2)}=x_\epsilon(D_1)$ and define $x_\epsilon^{(3)}$ from the minimum of the three row 1 scores in (131). The minimum laws have continuous CDFs because their affine boundaries have zero Gaussian probability. The CDFs are strictly increasing because the joint density is positive and translating both coordinates by the same amount translates each minimum by that amount. At every real $x$ the open rectangle defined by $x<W_{11}<x+C_1$ and $x<W_{12}<x+C_1$ contributes to three-score rejection but lies outside two-score rejection. Thus $x_\epsilon^{(3)}<x_\epsilon^{(2)}$. For every $x>x_\epsilon^{(3)}$, (131) makes threshold $mI+nx$ infeasible for all sufficiently large even cuts. This proves the limsup in (114).
+
+**Corollary 41.1 (Exact individual-alternative and orbital coefficients).** Along the full even-cut sequence the limiting exponent coefficients after deleting either recovered alternative and after restricting to the fixed orbital occupation experiment are, respectively,
+
+$$
+x_\epsilon^{(j,\mathrm{bin})}=D_{1j}+\sqrt{\Sigma_{jj}}\,\Phi^{-1}(\epsilon)
+\quad(j=1,2),\qquad
+x_\epsilon((0,0)), \tag{132}
+$$
+
+where $\Phi$ is the standard normal CDF. Each single-alternative coefficient exceeds $x_\epsilon^{(2)}$, and the fixed-orbital coefficient is strictly below the compound liminf in (114).
+
+For a single retained alternative $j$, the one-score version of the block converse in §40 and row dominance give the upper bound in (132). For achievability, in each block and for each null project onto the retained alternative's eigenvalues at most $R_i e^{-L}/[2(m+1)]$. The spin rank is at most $m+1$, and the sum over blocks of multiplicity times $R_i$ is at most one. Thus each null branch costs at most $e^{-L}/2$. Their blockwise union is a spectral projection of the same alternative and costs at most $e^{-L}$. On blocks with $Y_{ij}\ge L+zn$ its conditional null rejection vanishes uniformly by the excitation estimate and $\log(2(m+1))=o(n)$. The one-score limit and $z\downarrow0$ give achievability. At $x=x_\epsilon^{(j,\mathrm{bin})}$ the omitted score rejects on an open set where the retained score accepts. The joint Gaussian gives that set positive probability, so $x_\epsilon^{(2)}<x_\epsilon^{(j,\mathrm{bin})}$ for each $j$.
+
+For the fixed orbital PVM, the likelihood sums use the actual pinched densities and the same occupation words. The centers are (128), and the joint limiting covariance is $\Sigma$ by the same bounded triangular-array argument. For the direct test accept the union over null labels of the two likelihood inequalities at $L+\log 2$. Each branch costs at most $e^{-L}/2$ under each alternative by change of measure. For any feasible effect in this measurement algebra, accepted null mass where either score is at most $L-zn$ is at most $2e^{-zn}$. The two measured rows centered at $(0,0)$ and $(M,M)$ therefore give $H_m^{\rm orb}(\epsilon)=mI+n x_\epsilon((0,0))+o(n)$ with row 1 binding.
+
+For the strict collective lower bound use the fixed-orbital-count refinement of the spin PVM from §18. With $c_1=\sqrt{\alpha\beta/(\alpha_1\beta_1)}$ one has $c_1\Delta_1/\Delta=\sinh(u_1)/\sinh u\to1$ as $a\downarrow0$. The limits of $(\Delta A_1^0)^2/a^2$ and $(c_1\Delta_1B_1^0)^2/a^2$ are $\Delta^2K_G^2$ and $\Delta^2K_R^2$. These differ by (118). For the chosen small fixed $a$, $G_R=(\Delta A_1)^2$ and $G_S=(c_1\Delta_1B_1)^2$ differ by the same strict comparison after the common scaling by $\chi^2$.
+
+Refine the spin block by fixed-orbital excitation $K^{\rm orb}$. The total low singles count is $r+K^{\rm orb}$. The pairwise diagonal tilt multiplies the actual alternative on both sides by the diagonal square root of the ratio of the two pinched four-outcome laws. The tilted density has exactly the pinched null diagonals and trace one. Its coherence for column $j$ is multiplied by a factor tending to $c_j=\sqrt{\alpha\beta/(\alpha_j\beta_j)}$. The tilt tensor is scalar on each refined outcome, so the original alternative probability on that outcome is its tilted probability times $e^{-S_{ij}^{\rm orb}}$, where $S_{ij}^{\rm orb}$ is the exact pinched log likelihood.
+
+For pair $(1,1)$, under either the null or its tilted alternative, the conditional normalized log moment at a small fixed tilt $v$ is, uniformly in the blocks,
+
+$$
+\begin{aligned}
+\frac1n\log\mathbb E[e^{vK^{\rm orb}}\mid\mathrm{pattern},\mathrm{spin}]
+ &=\frac dm G_\ast\psi_\ast(v)+o(1),\\
+\psi_\ast(v)&=\frac{e^v}{\alpha(\alpha-e^v\beta)}-\frac1{\alpha\Delta},
+&\psi_\ast'(0)&=\frac1{\Delta^2}.
+\end{aligned} \tag{133}
+$$
+
+Here $G_\ast$ is $G_R$ or $G_S$ for the respective law. In (53)–(54), congruence of the one-particle block by $\operatorname{diag}(1,e^{v/2})$ gives (133) by expanding its top log eigenvalue to second order in the coherence. The conditional trace is the top eigenvalue to power $d$ times a uniformly bounded geometric factor, with the scalar and determinant factors accounted for by the spin projection.
+
+Take the joint restriction
+
+$$
+\mathcal E_m=\left\{\left|\frac dm-\Delta\right|\le\delta_d,\quad
+               \left|\frac{K^{\rm orb}}n-\frac{G_R}{\Delta}\right|
+                       \le\delta_K\right\}
+$$
+
+for fixed sufficiently small positive $\delta_d,\delta_K$. By (133) and opposite small tilts, the null conditional probability of violating the excitation restriction tends to zero uniformly on the allowed $d/m$. Under null 1, $d/m\to\Delta$, so the joint restriction has null probability tending to one. For the tilted alternative choose small nonzero $v$ of the sign of $G_R-G_S$ and take the two tolerances sufficiently small to retain a strict exponent in the Markov bound from (133). The conditional probability of the excitation restriction on the allowed $d/m$ is at most $e^{-2\eta_\ast n}$ for some fixed $\eta_\ast>0$ and all large $m$. Averaging gives the same bound for the joint restriction under the tilted alternative. The margins and $\eta_\ast$ are obtained from the frozen data. The uniform error in (133) tends to zero after calibration for every fixed $M$.
+
+For the null-1 branch impose $\mathcal E_m$ and lower the first likelihood threshold to $L+\log 2-\eta_\ast n$. Keep its second likelihood threshold, and both thresholds for null 2, at $L+\log 2$. If $\mathcal B_1$ is the first branch's accepting event, the exact tilt identity gives the first cost bound
+
+$$
+\Pr_{\sigma_1^{\otimes m}}(\mathcal B_1)
+\le e^{-L-\log 2+\eta_\astn}
+       \Pr_{\widetilde\sigma_{11}^{\otimes m}}(\mathcal E_m)
+\le e^{-L-\log 2+\eta_\ast n}e^{-2\eta_\ast n}
+\le e^{-L}/2 ,
+$$
+
+where $\widetilde\sigma_{11}$ is the tilted one-copy alternative for pair $(1,1)$. All other branch costs are at most $e^{-L}/2$ by the exact likelihood identities. The union of the branches is a common accepting projection of the refined PVM. At $L=mI+nx$ the limiting rejection of null 1 is bounded above by the CDF of $\min(Z_1+\eta_\ast,Z_2)$ at $x$. The corresponding bound for null 2 is the CDF of $\min(Z_1+M,Z_2+M)$, which is no larger since $M>\eta_\ast+1$. The first shifted crossing is strictly above $x_\epsilon((0,0))$ by positive Gaussian mass on an open rectangle removed from the rejection event by the shift. Any threshold strictly below the shifted crossing is eventually feasible at level $\epsilon$. This gives the strict liminf of (114). Together with (132) and the limsup of (114), each deletion gain divided by $n$ has positive liminf and finite limsup.
+
+For the subsequence, the normalized exponents are nondecreasing functions of $\epsilon$ and eventually bounded at each fixed level by (114). Diagonal selection gives convergence at every rational level to a finite monotone function on the rationals. At each irrational level the left and right rational envelopes bound the liminf and limsup on that subsequence and are finite by adjacent rational bounds. The nonempty open gaps between these envelopes are disjoint and each contains a rational, so there are at most countably many exceptional levels. Select a further diagonal subsequence with convergence at those levels. This one subsequence has finite limits at every $0<\epsilon<1$ and preserves (114), (128)–(129), and all the physical limits.
+
+## 42. Sources and verification for the unbracketed sequence
+
+The analytic inputs are Proposition 2.1, §13 and §§16–20 of Theory #173, including the fixed-count refinement (53)–(54), §§23 and 25 of Theory #190, including the geometric-mean correction (84), and §§30–32 of Theory #195 for the first-pole cutoff and the signed response using the actual cut reference. The new diagonal tie makes that geometric-mean converse strict using angles caused entirely by the common physical deletion. The bracketed binding-row law of Theory #195 applies to its own family in §§29–35. The exact optimum and full-even convergence for the present unbracketed family remain open. [Theory #173 source at 25077012c73fd2f353f7eaf15a52d81e35f84989](https://github.com/the-omega-institute/trureturing-source-theories/blob/25077012c73fd2f353f7eaf15a52d81e35f84989/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) · [Theory #190 source at a8441a3b8ddb92ae30087b8a1a6a80208ae34725](https://github.com/the-omega-institute/trureturing-source-theories/blob/a8441a3b8ddb92ae30087b8a1a6a80208ae34725/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) · [Theory #195 source at 473c682e8071988bfb49223a382351d38ff19869](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md)
+
+The source proof, *A strict geometric-mean converse from physical Jacobi bond deletion*, has SHA-256 `e0e0d60c90613914bb3dc1b3c44bc38fe3e0f4806863d1b6885c66e309e9a2b2`. The separate *Independent audit of the deletion-only unbracketed Jacobi construction* has SHA-256 `522cd6a7561aa2f05aff8594f19a6eebe1d318a61394cf17ae6cd3e95f1037ae`. The audit checked the pinned source bytes, reconstructed the four-site transfer and rescaled inverse coefficients, and reviewed the uniform analytic expansion, moving calibration, four offsets, common-effect inequalities and every-error-level subsequence. The algebra replay uses Python 3 and SymPy 1.14.0. It checks the small-hopping expansion from the transfer and inverse coefficients, the cubic tie, mean weights and tuned quartic sign, covariance determinant and Umegaki correction in exact arithmetic. The physical inverse, cutoff and testing claims follow from the analytic proof. [Exact algebra replay](../jacobi-deletion-only-unbracketed-20261202/replay.py)
+
+## 追加锚（本行以下为增补区）

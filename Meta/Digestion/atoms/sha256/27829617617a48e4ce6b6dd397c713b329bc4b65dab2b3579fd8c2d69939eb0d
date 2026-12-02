@@ -1,0 +1,37 @@
+## 37. The signed physical slopes in the diagonal inverse chart
+
+Let $H_0$ on the half-line have zero onsite fields and hopping $t>0$ except for hopping $0<s<t$ at $(4,5)$. Write $J$ and $O$ for the inclusions of the first four and first two sites, and $E$ for the inclusion of sites $2$ onward. The perturbation $W$ consists of four onsite fields and changes to the first two bonds. Set $f(z)=(1+e^z)^{-1}$ and $g_0(x)=\sqrt{x(1-x)}$. For the uncut or the cut geometry use the reference and retained space of that geometry in
+
+$$
+\begin{aligned}
+D&=f(H_0),& C&=f(H_0+JWJ^T),& B&=E^TDE,\\
+T&=g_0(D)E g_0(B)^{-1}E^T,& R&=D+T(C-D)T^T,&
+F(W)&=(O^TCO,O^TRO).
+\end{aligned} \tag{115}
+$$
+
+Proposition 2.1 identifies (115) as the ordinary Petz rule, including the half-line interpretation. For the finite geometry the common deletion of $(N,N+1)$ block-diagonalizes the three Hamiltonians. The common tail drops out of the observed formula by direct-sum functional calculus. The prefix calculation uses both $D_N=f(H_{0,N})$ and its retained compression $E^TD_NE$ in the transfer. Use the analytic inverse branch of the uncut $F$ with positive bonds and a uniform faithful density gap.
+
+Use real orbitals $u_-=(e_1-e_2)/\sqrt 2$ and $u_+=(e_1+e_2)/\sqrt 2$. Let $K(p)$ be diagonal in these orbitals with occupations indexed in $(+,-)$ order. Write $d_+(t,s)$ for the symmetric orbital occupation of $O^TDO$. Take complementary $p$ with $p_+<1/2$ close to and distinct from $d_+$. Put $\Delta=p_--p_+>0$, $V=p_+(1-p_+)$, $u=\log(p_-/p_+)>0$, and $\vartheta=\operatorname{logit}(p)$ componentwise. For small $\xi$ set $q(\xi)=\operatorname{logistic}(\vartheta+\xi)$, $W(\xi)=F^{-1}(K(p),K(q(\xi)))$ and $\Delta_q(\xi)=q_-(\xi)-q_+(\xi)>0$. Each uncut symbol in this chart is diagonal with a positive orbital gap. Its site off-diagonal is nonzero because the orbital means differ.
+
+For $z=i\pi$ set $G=J^T(z-H_0)^{-1}J$, $L=O^TT(z-H_0)^{-1}J$, $U=Ge_4$ and $M_W=W(I-GW)^{-1}$, where $e_4$ is in four-site coordinates. For vectors with at least two entries write $F_0(v)=\operatorname{Re}[i(v_1^2-v_2^2)]$. Define
+
+$$
+\begin{aligned}
+y&=\frac{2t}{\sqrt{\pi^2+4t^2}+\pi},&
+\ell&=N-4,& q_N&=y^{2\ell},& c&=s^2(y/t)(1+y^2),\\
+P(W)&=cF_0((I+GM_W)U),&
+Q(W)&=cF_0(O^TJU+LM_WU),\\
+A(\xi)&=\frac{P(W(\xi))}{c\Delta},&
+B(\xi)&=\frac{Q(W(\xi))}{c\Delta_q(\xi)} .
+\end{aligned} \tag{116}
+$$
+
+The cut-minus-uncut off-diagonal entries in $(u_-,u_+)$ order are, uniformly on a compact collar,
+
+$$
+(-1)^\ell q_N P(W)+o(q_N),\qquad (-1)^\ell q_N Q(W)+o(q_N). \tag{117}
+$$
+
+Proposition 30.1 gives the full observed site-matrix difference $2\operatorname{Re}[ic(-1)^\ell q_N vv^T]+o(q_N)$ for each of the corresponding vectors in (116), restricted to the first two coordinates for the Gibbs symbol. The tail Schur complement supplies the first variation $ic(-1)^\ell q_N UU^T$ at $z=i\pi$. The local Cauchy formula for the cut variation of $L$ gives the first two rows of that variation. Its arcsine integral correction is $o(q_N)$ by the displaced nearest poles for almost every arcsine parameter and the uniform dominated bound of §30. The recovered variation includes the cut reference and both transfer variations and gives the full square in $Q$. The complex symmetric products use ordinary transpose. Taking half the site diagonal difference gives (117). [Theory #195, Proposition 30.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/473c682e8071988bfb49223a382351d38ff19869/docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md#L1416)
+

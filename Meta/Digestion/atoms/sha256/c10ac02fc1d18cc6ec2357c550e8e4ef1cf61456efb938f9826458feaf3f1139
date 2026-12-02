@@ -1,0 +1,51 @@
+**Proposition 40.1 (Joint geometric-mean converse for arbitrary common effects).** On the full even-cut sequence, for every real $x$,
+
+$$
+\liminf_m\pi_m(mI+nx)\ \ge\
+\max_i\Pr\!\left\{\min\left(W_{i1},W_{i2},
+     \tfrac{W_{i1}+W_{i2}}2-C_i\right)<x\right\}. \tag{131}
+$$
+
+Measure the vacuum, single and double particle pattern and the Schur–Weyl spin on the single slots, as in §§19 and 23. In a block with $l$ single slots let $d=l-2r$ be twice the spin. The spin part for one-particle matrix $M_o$ is $(\det M_o)^r\operatorname{Sym}^d M_o$, tensored with multiplicity identity. Each density includes its scalar factors from vacuum and double slots. These block projections commute with every tested power, so block compression of an arbitrary effect preserves all four costs. Let $R_i,S_j$ denote the null and alternative top eigenvalues in a block, including scalar and determinant factors. For the comparison excitation $K_j^{\rm spin}$ relative to the recovered high orbital and actual log gap $g_{j,m}$, the alternative block has spin part $S_j e^{-g_{j,m}K_j^{\rm spin}}$.
+
+Conditionally under the null, its own excitation $k_i$ is truncated geometric with uniformly bounded first and second moments. With $t_{ij}=\sin^2(\theta_i-\phi_j)$ the comparison excitation has diagonal entries $dt_{ij}+(1-2t_{ij})k_i$ and adjacent off-diagonal squares $t_{ij}(1-t_{ij})(k_i+1)(d-k_i)$ and $t_{ij}(1-t_{ij})k_i(d-k_i+1)$. Thus
+
+$$
+\mathbb E_i[(K_j^{\rm spin}-dt_{ij})^2\mid\mathrm{block}]
+\le C(1+dt_{ij}).
+$$
+
+Since $d\le m$ and $t_{ij}=O(1/n)$, the conditional spectral tail at distance $zn$ from the center is $O_z(1/n)$ for every $z>0$ uniformly in the block. The estimate also holds for any comparison of this form with high angle $O(h)$ and log gap in a compact subset of $(0,\infty)$.
+
+The individual scores are $Y_{ij}=\log(R_i/S_j)+d g_{j,m} t_{ij}$. In the null eigenbasis, the high-minus-low count $d-2k_i$ is distributed as a sum of $m$ independent bounded variables with mean per copy the moving null gap $\Delta_{i,m}$. Hence $d=m\Delta_{i,m}+O_{\mathbb P}(n)$. The aligned eigenvalue-list classical score, evaluated on those same counts for each alternative, is $\log(R_i/S_j)+(g_{j,m}-g_{i,m})k_i$ where $g_{i,m}$ is the actual null log gap. By the exact angular entropy term in §39, the difference between $Y_{ij}-mU_{ij}$ and the centered aligned score is $(d-m\Delta_{i,m})g_{j,m}t_{ij}-(g_{j,m}-g_{i,m})k_i=O_{\mathbb P}(1)$. The two centered one-copy scores converge to $-\xi_j\cdot(X-p)$ on the same occupation word, with independent Bernoulli coordinates of means $p$. The bounded triangular-array central limit theorem and (129) give
+
+$$
+\left(\frac{Y_{i1}-mI}{n},\frac{Y_{i2}-mI}{n}\right)
+\Longrightarrow (W_{i1},W_{i2}).
+$$
+
+Use the positive operator $G_F=\sigma_1\#\sigma_2$ with its actual trace, where $X\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}$. Tensor multiplicativity and the operator arithmetic-mean inequality give $G_F^{\otimes m}\le(\sigma_1^{\otimes m}+\sigma_2^{\otimes m})/2$. The same accepting effect therefore has cost at most $e^{-L}$ against $G_F^{\otimes m}$. Let $M_1,M_2$ be the actual one-particle blocks, $G_o=M_1\#M_2$, and $e_i$ the actual null high vector. With
+
+$$
+\ell_i=\langle e_i,(\log G_o-\tfrac12(\log M_1+\log M_2))e_i\rangle,
+$$
+
+the geometric-mean block score is exactly $Y_{i\ast}=(Y_{i1}+Y_{i2})/2-d\ell_i$. The scalar-sector logs and log determinants average, and the remaining score term is the negative of $d$ times the log expectation in $e_i$.
+
+For the expansion normalize each $M_j$ by $\sqrt{\det M_j}$. For determinant-one positive $2\times2$ matrices $X,Y$ the geometric mean is $(X+Y)/\sqrt{\det(X+Y)}$ by applying Cayley–Hamilton to $X^{-1/2}YX^{-1/2}$ and taking its positive square root. The normalized blocks have scalar parts $\cosh u_{j,m}$ and traceless parts of length $\sinh u_{j,m}$ at doubled orbital angle, with $u_{j,m}=g_{j,m}/2$. Let $H_m^{\rm gap},w_m,w_{0,m},J_m$ denote the values from (124) at these moving half-gaps, so $J_m\to J(a)$. Rotate the first recovered angle to zero and write $\delta=\phi_2-\phi_1$ and $s_i=\theta_i-\phi_1$. The sum direction has angle $w_m\delta+O(\delta^3)$. The ratio of its traceless length to its scalar part is $\tanh H_m^{\rm gap}[1-2w_m(1-w_m)\sin^2\delta+O(\delta^4)]$. Applying $\operatorname{artanh}$ gives the positive normalized log eigenvalue $H_m^{\rm gap}-2w_m(1-w_m)\sinh H_m^{\rm gap}\cosh H_m^{\rm gap}\,\delta^2+O(\delta^4)$. Multiply by the cosine of twice the angle from that eigenvector to the null high vector, and subtract the mean of $u_{1,m}\cos(2s_i)$ and $u_{2,m}\cos(2s_i-2\delta)$. The pure $s_i^2$ coefficient cancels and the remaining expansion is
+
+$$
+\ell_i=4H_m^{\rm gap}(w_m-w_{0,m})s_i\delta+J_m\delta^2
+          +O((|s_i|+|\delta|)^4).
+$$
+
+The remainder is uniform for the moving positive gaps. Thus $n\ell_i\to C_i/\Delta$ and $d\ell_i/n\to C_i$ in null probability. The three scores after centering at $mI$ and scaling by $n$ converge jointly to the three scores in (131). The geometric-mean angle is $O(h)$ and its log gap tends to $2H>0$.
+
+Fix a null $i$ and $z>0$. For each block with a score at most $L-zn$, choose a witnessing comparison. Write $E_B$ for the central projection of such a block and $\rho_{i,B}=E_B\rho_i^{\otimes m}E_B$ for the unnormalized null block. Let $P_B$ be the spectral projection onto $K_{\rm cmp}-dt\le zn/(2g_{\rm cmp})$ on spin, tensored with the multiplicity identity. Here $dt$ is the comparison excitation center and the conditional null mean is $dt+(1-2t)\mathbb E_i[k_i\mid B]$. The conditional moment bound gives $\sum_B\operatorname{Tr}[(E_B-P_B)\rho_{i,B}]=O_z(1/n)$ on the bad blocks. On $P_B$ the witnessing comparison dominates $R_i e^{-L+zn/2}P_B$, while $P_B\rho_{i,B}P_B\le R_i P_B$. For a feasible block-compressed effect the sum of accepted compressed null weights on the bad blocks is bounded by $3e^{-zn/2}$ by the three costs. On their direct sum split the Hilbert–Schmidt norm of $\sqrt{T_{\rm acc}}\sqrt{\rho_i^{\otimes m}}$ using $\bigoplus_B P_B$ and its complement in that direct sum. The accepted null mass on bad blocks is bounded by
+
+$$
+\left(\sqrt{3e^{-zn/2}}+\sqrt{O_z(1/n)}\right)^2.
+$$
+
+This bound is uniform in the common effect. At $L=mI+nx$ take the largest null bad-block probability, apply the joint score limit, and then send $z$ down to zero. The limiting affine score boundaries have probability zero, which gives (131).
+

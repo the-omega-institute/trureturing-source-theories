@@ -1,0 +1,47 @@
+**Proposition 38.1 (Tied unbracketed angles and positive correction).** For sufficiently small fixed $a>0$, (121) has a positive analytic branch $b(a)$ with $b(a)=a+\Delta a^2/3+O(a^3)$. The common entropy $I$ is positive. If $A_i^0=A(\xi_i)$ and $B_j^0=B(\xi_j)$, then $B_1^0<B_2^0<\min_i A_i^0<0$, the $A_i^0$ are distinct, and the geometric-mean coefficient in (126) is positive for both rows.
+
+To obtain the tie write $b=ar$ and divide the equation by $a^2$. The leading difference is $V(r^2-1)/2$, with derivative $V>0$ at $r=1$. The third derivatives of $\psi$ in the complementary coordinates are $V\Delta$ and $-V\Delta$ in $(+,-)$ order. The first coordinate $ka^2$ enters the second entropy at order $a^4$. The implicit function theorem and the cubic comparison give
+
+$$
+b(a)=a+(\Delta/3)a^2+O(a^3). \tag{122}
+$$
+
+Strict convexity gives $I>0$ for every sufficiently small fixed $a>0$. From (118), (121) and (122),
+
+$$
+\begin{aligned}
+A_i^0&=K_G a+O(a^2),& B_j^0&=K_R a+O(a^2),\\
+A_i^0-B_1^0&=(K_G-K_R)a+O(a^2),&
+B_2^0-B_1^0&=\tau a^2+O(a^3),\\
+A_2^0-A_1^0&=\big[(K_G/K_R)(\tau-T_B)+T_A\big]a^2+O(a^3).
+\end{aligned} \tag{123}
+$$
+
+Let $\alpha=p_-^2$, $\beta=p_+^2$, so $\alpha-\beta=\Delta$ and $g=\log(\alpha/\beta)=2u$. Put $\alpha_j=q_-(\xi_j)(1-q_+(\xi_j))$, $\beta_j=q_+(\xi_j)(1-q_-(\xi_j))$, $\Delta_j=\alpha_j-\beta_j$ and $g_j=\log(\alpha_j/\beta_j)$. With $u_j=g_j/2$ put
+
+$$
+H=(u_1+u_2)/2,\qquad
+w=\frac{\sinh u_2}{\sinh u_1+\sinh u_2},\qquad
+w_0=\frac{u_2}{u_1+u_2},\qquad
+J(a)=2H(w_0-w^2)-2w(1-w)\sinh H\cosh H. \tag{124}
+$$
+
+The exact gaps give $u_1=u-a/2$ and $u_2=u+(b(a)-ka^2)/2$. At $a=0$, $H=u$, $w=w_0=1/2$, $H'=0$, $w'=\coth(u)/4$ and $w_0'=1/(4u)$. Consequently
+
+$$
+H=u+O(a^2),\qquad
+4H(w-w_0)=(u\coth u-1)a+O(a^2),\qquad
+J(a)=-J_\ast+O(a). \tag{125}
+$$
+
+The geometric-mean angle correction of (84) on the unscaled physical angles now has, for each $i$, the expansion
+
+$$
+\begin{aligned}
+&4H(w-w_0)(A_i^0-B_1^0)(B_2^0-B_1^0)+J(a)(B_2^0-B_1^0)^2\\
+&\qquad=(K_0\tau-J_\ast\tau^2)a^4+O(a^5)>0 .
+\end{aligned} \tag{126}
+$$
+
+Both choices have $0<\tau<K_0/J_\ast$. After fixing $t,s,p$ choose a positive dyadic $a$ sufficiently small for (123), (126), the positive gaps, the inverse conditions and the strict tilt separation in §41. Keep this $a$ fixed before the copy limit. The directions $(1,0),(1,1)$ in §§16 and 29 have $B_2^0-B_1^0$ of nonzero linear order because their tie ratio tends to $1/\sqrt 2$. In that family the cross term is cubic and the negative squared term is quadratic in $a$. Here the transverse shift in (121) makes both terms quartic.
+

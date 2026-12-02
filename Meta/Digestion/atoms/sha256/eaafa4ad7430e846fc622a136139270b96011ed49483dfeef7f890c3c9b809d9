@@ -1,0 +1,10 @@
+## 40. The geometric-mean score for the two actual costs
+
+Use the effects and $\pi_m$ from Theorem 36.1. Let $Z$ be centered Gaussian with covariance $\Sigma=V\Xi\Xi^T$, where $\Xi$ has rows $\xi_1^T,\xi_2^T$. Then $\det\Sigma=V^2a^2b(a)^2>0$. Put $W_{ij}=Z_j+D_{ij}$ and let $x_\epsilon(c)$ be the unique crossing $\Pr\{\min_j(Z_j+c_j)<x_\epsilon(c)\}=\epsilon$. With the frozen gap definitions of (124), put
+
+$$
+C_i=\Delta\big[4H(w-w_0)(A_i-B_1)(B_2-B_1)+J(a)(B_2-B_1)^2\big]>0. \tag{130}
+$$
+
+The sign follows from (126) and the common $\chi$ in (127).
+
