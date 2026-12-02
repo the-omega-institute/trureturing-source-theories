@@ -1,0 +1,62 @@
+**Theorem 10.1 (Sharp noncentralizer regulator criterion).** For any fixed spectrum above, both ambient reference entropies $D_M(\rho\|\sigma)$ and $D_N(\widehat\rho\|\widehat\sigma)$ are infinite and the finite reference entropies increase to infinity separately along increasing exhaustions. The intrinsic common additive shift loss and the two ambient ordinary-return entropies are all $L$. At finite stages the reference loss and the two ordinary-return entropies satisfy
+$$
+\operatorname{loss}_{nm}=D(\rho_{nm}\|\tau_{nm})=L+F/2,\qquad
+D(\tau_{nm}\|\rho_{nm})=L+G/2.
+\tag{20}
+$$
+As $K\to\infty$ along any increasing exhaustion, each of the following is equivalent to $h/K\to0$: convergence of the loss to $L$, convergence of $D(\rho_{nm}\|\tau_{nm})$ to $L$, $L^1$ convergence of the nonnegative resolvent gap, and $L^1$ convergence of the weighted lower boundary density. The weighted upper boundary density converges in $L^1$ for every lag. Both Schwarz defects vanish identically. Thus convergence of the two weighted boundary densities together, including all their nonnegative components, has the same sublinear criterion. The reverse entropy converges to $L$ exactly when $\sum_{i=1}^h2^{-i}\beta_{K+i}\to0$. In particular all these convergences together hold exactly when both conditions hold.
+
+**Proof of the finite identities and lag estimates.** The Bell log density is $-(\log 16)I+(\log 13)|B_\theta\rangle\langle B_\theta|$ and the squared overlap at $\theta=\pi/2$ is $1/2$. This gives $L$ in both Bell orientations. The head and bit-one block give zero number contribution to the two recovered entropies. On the reference comparison the head term $\operatorname{Tr}U(\log U-\log V)$, for $U=P_mPP_m$ and $V=P_mQP_m$ on the head, cancels even for a noncommuting pair. Both bit tails share the overall reference term $p_{>m}\log(p_{>m}/q_{>m})$ with the retained tail. The conditional bit-zero label term gives $F/2$ in the reference loss. These direct-sum identities prove (20). In either conditional orientation the negative log contribution is bounded by $1/e$ using $-x\log(x/y)\le y/e$ for $0<x<y$. Hence $F\to0$ and $G\to0$ are respectively the tests $\sum_A p_A[\log(a_A/b_A)]_+\to0$ and $\sum_A p_{>m}b_A[\log(b_A/a_A)]_+\to0$.
+
+The total tails are $p_{>m}=1/(K+1)$ and $q_{>m}=2^{-K}$. For $1\le i\le h$ the conditional pair-label probabilities are
+$$
+A_i=\frac{K+1}{(K+i)(K+i+1)},\qquad B_i=2^{-i},\qquad
+A_*=\frac{K+1}{K+h+1},\qquad B_*=2^{-h}.
+\tag{21}
+$$
+Use the indicated Bernoulli weights to split each resolved label into its two sites. The exact forward pair-label cross entropy is $(\log 2)(\sum_i i A_i+hA_*)=(\log 2)(K+1)\sum_{i=1}^h1/(K+i)$ by the tail-sum identity for the truncated offset. The grouped source label entropy after division by $K+1$ is bounded by $\sum_{k>K}w_k\log(1/w_k)=O(\log(K+1)/(K+1))$. Each forward Bernoulli divergence is uniformly bounded since $\delta_k\log(1/\beta_k)=O(k e^{-ck})$ for the geometric choice and both common-site cross terms are bounded. The reverse label divergence is bounded above by its cross entropy, using $-\log A_i\le\log(K+1)+2\log(1+i)$, $-\log A_*=\log(1+h/(K+1))$ and geometric summability. The reverse Bernoulli divergence equals
+$$
+ck\beta_k+\beta_k\log2+(1-\beta_k)[-\log(1-\delta_k)]-H(\operatorname{Ber}(\beta_k)),
+$$
+where the last three terms are bounded uniformly. The KL chain rule, the harmonic sum estimate and $\sum_{i\ge1}i2^{-i}=2$ give, uniformly in $h$,
+$$
+F=(\log2)\log(1+h/K)+O\!\left(\frac{\log(K+1)}{K+1}\right),
+\qquad
+\frac G2=\frac c2\sum_{i=1}^h2^{-i}\beta_{K+i}
+ +O\!\left(\frac{\log(K+1)}{K+1}\right).
+\tag{22}
+$$
+In particular a finite limit $h/K\to r\ge0$ gives loss $L+(\log 2)\log(1+r)/2$, and $h/K\to\infty$ gives divergent loss.
+
+**Proof of the intrinsic loss and boundary assertions.** Already the pair-label measurement of the number factor has finite source Shannon entropy and infinite cross entropy since $\sum_k k w_k=\infty$. Finite head-plus-tail versions of this measurement and data processing give both ambient infinite reference entropies. For the relative modular orientation $\Delta_{\sigma,\rho}$ let $R_{\rho,\sigma}(s)=\langle\xi_\rho,(\Delta_{\sigma,\rho}+s)^{-1}\xi_\rho\rangle$, and let $d(s)=R_{\rho,\sigma}(s)-R_{\widehat\rho,\widehat\sigma}(s)$. The product rule on the tensor Tomita cores gives the spectral law at the actual natural vector. The shared number law $\mu$ dilates the Bell resolvent gap $d_B$, so
+$$
+d(s)=\int_{(0,\infty)}\lambda^{-1} d_B(s/\lambda)\,d\mu(\lambda).
+$$
+The identical factors have unit point masses at their natural vectors. The retained qubit law is a unit point mass and the full Bell law has first moment one, giving $d_B\ge0$ by Jensen. Faithfulness excludes an atom at zero. Tonelli gives $\int_0^\infty d(s)\,ds=\int_0^\infty d_B(s)\,ds=L$. More explicitly, for any spectral law $\nu$ of this pair and any $z>0$, the common additive shift satisfies
+$$
+\int [\log(\lambda+z)-\log z]\,d\nu(\lambda)
+=\int_z^\infty\left[\frac1s-\int\frac{d\nu(\lambda)}{\lambda+s}\right]ds.
+$$
+The integrand before averaging is nonnegative and the shifted mean is finite by the first moment. Subtract the full shifted mean from the retained one at the same $z$ to obtain $\int_z^\infty d(s)\,ds\uparrow L$ as $z\downarrow0$. In the ambient recovered comparison all factors except the Bell pair agree, so its two entropies also equal $L$.
+
+In each algebra the variational expression
+$$
+R_{\rho,\sigma}(s)=\sup_x\{2\operatorname{Re}\rho(x)-s\rho(x^*x)-\sigma(xx^*)\}
+$$
+comes from completing the square on the relative Tomita form core. Kaplansky approximation gives monotone pointwise convergence of each scalar resolvent from its cutoff values on both sides, and $d_{nm}(s)\to d(s)$. At first moment one the centered resolvent $R(s)-(1+s)^{-1}$ is nonnegative by Jensen. Its integral is the separate entropy, by the scalar log integral and the bound $\int\log^+\lambda\,d\nu\le1$ on the log-positive part. Monotone convergence therefore proves the separate entropy limits. At each finite stage $\int d_{nm}=L+F/2$ by the same scalar log integral.
+
+For the boundary normalization put $A=\Delta_{\sigma,\rho}$, $B=\Delta_{\widehat\sigma,\widehat\rho}$, $\xi=\xi_\rho$, $\eta=\xi_{\widehat\rho}$. Use the comparison maps given by $C_0(x\eta)=T(x)\xi$ and $C_1=J_M V_\sigma J_N$, where $V_\sigma(x\xi_{\widehat\sigma})=T(x)\xi_\sigma$. They are isometries for all these inclusions, so the two Schwarz densities are zero. The relative Tomita core gives $A^{1/2}C_0=C_1B^{1/2}$ on the form domain. With $v=(A+s)^{-1}\xi$ and $u=(B+s)^{-1}\eta$, expansion and $(A+s)v=\xi$ show that the gap is $s\|v-C_0u\|^2+\|A^{1/2}v-C_1B^{1/2}u\|^2$. The faithful Mellin–Plancherel identity of §2 and Theory #153, Theorem 1.1, yields
+$$
+\begin{aligned}
+\int_0^\infty d(s)\,ds&=\int_{\mathbb R} w_0(t)H_0(t)\,dt+\int_{\mathbb R} w_1(t)H_1(t)\,dt,\\
+H_j(t)&=\|A^{-it}\xi-C_jB^{-it}\eta\|^2,\qquad
+w_j(t)=\frac{\pi}{\cosh(2\pi t)-(-1)^j}.
+\end{aligned}
+\tag{23}
+$$
+The two Mellin multipliers are $\pi/(i\sinh\pi t)$ after cancellation by $C_0\eta=\xi$, and $\pi/\cosh\pi t$, respectively, with Fourier Plancherel factor $1/(2\pi)$. This applies also to the finite cutoffs. In finite matrix standard form Yang's strip vector is $\Gamma(z)=A^z C_0 B^{-z}\eta$. The lower mismatch here is $\|\xi-\Gamma(it)\|^2$ and matches Yang's lower edge after $t\mapsto-t$ with its even weight. The upper edge is $\Gamma(1/2+it)=A^{it}C_1B^{-it}\eta$ with the same variable as in (23). These are almost-everywhere boundary formulas. [Theory #153](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Yang v2, Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+For pointwise boundary convergence use the reference-vector standard-form subspace at each cutoff. Its projection implements the reference expectation, commutes with the modular conjugation and sends $x\xi_\sigma$ to $E_{nm}(x)\xi_\sigma$ on the input (and similarly on the retained side). As in §3, expectation bimodularity intertwines the relative Tomita action for the lifted states on their core. The projection and its complement preserve the graph, and the same is true for the real adjoint, giving reduction of both summands and the natural cone embedding. The finite relative modular operators are the restrictions of the lifted ones. The natural vectors converge by the Powers–Størmer bound. In the fixed ambient standard forms the Tomita core pairs $(x\xi_{\rho_{nm}\circ E_{nm}},x^*\xi_\sigma)$ converge to the corresponding limiting core pairs. Conjugation by the fixed $J$ gives real-adjoint core pairs as well. Approximating the graph and its orthogonal complement with these cores gives strong convergence of the graph projections, including for each fixed positive scaling of the Tomita maps. The first-coordinate compression of the scaled graph projection is a relative modular resolvent. Strong resolvent convergence followed by spectral truncation away from zero and infinity gives strong convergence of the imaginary powers, since the limiting operators are injective. Test the cutoff comparison maps extended by zero on fixed-stage vectors $x\xi_{\widehat\rho_{nm}\circ F_m}$, mapping to $T(x)\xi_{\rho_{nm}\circ E_{nm}}$. The two vectors converge and their limiting test vectors span a dense subspace, which proves strong convergence by the common contraction bound. Apply the same argument to the reference comparison and use the restricted conjugations for $C_1$. This gives pointwise convergence of the mismatches.
+
+The upper density in (23) is bounded by $4w_1$, with $\int w_1=1$, so it converges in $L^1$ for every lag. The gap and the lower density are nonnegative, converge pointwise almost everywhere, and have convergent integrals exactly when $F\to0$, by (20) and (23). Scheffé's lemma gives their claimed $L^1$ equivalences. This completes the boundary and entropy claims.
+

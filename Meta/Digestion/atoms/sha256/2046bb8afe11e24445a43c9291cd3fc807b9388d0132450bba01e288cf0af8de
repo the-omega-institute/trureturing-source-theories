@@ -1,0 +1,30 @@
+**Theorem 11.1 (Exact reverse Petz Rényi transfer).** Let $D^P_\alpha(\tau\|\rho)$ be the Petz Rényi divergence of order $\alpha>0$, $\alpha\ne1$, using the moment at $\xi_\tau$ of $\Delta_{\rho,\tau}^{1-\alpha}$ in standard form and the logarithm divided by $\alpha-1$. On the two chains in Corollary 10.2 the ambient divergence is the fixed Bell divergence. At each finite cutoff the exact reverse moment satisfies
+$$
+\begin{aligned}
+\operatorname{Tr}(\tau_{nm}^{\alpha}\rho_{nm}^{1-\alpha})
+ &=M_B(\alpha)\left[1+\frac{S_K(\alpha)-1}{2(K+1)}\right],\\
+M_B(\alpha)&=\frac{9+(13^\alpha+13^{1-\alpha})/2}{16},\qquad
+S_K(\alpha)=\sum_A b_A(b_A/a_A)^{\alpha-1}.
+\end{aligned}
+\tag{24}
+$$
+Here the trace uses the finite state densities and $A$ ranges over the actual bit-zero tail cells. At order $\alpha_K=1+x/K$, fixed real $x\ne0$, the limit on the constant-spectrum chain is
+$$
+L+\frac{3}{10}\frac{e^{cx}-1}{x}.
+\tag{25}
+$$
+The limit on the geometric-spectrum chain is $L$. The continuous value of the excess in (25) at $x=0$ is $1/16$.
+
+At a fixed $0<\alpha<1$ both chains recover the ambient Bell divergence. At fixed $\alpha>1$ the constant-spectrum chain diverges. For the geometric-spectrum chain the finite divergence converges to the ambient value for $1<\alpha<2$, has excess $\log(7/6)$ at $\alpha=2$, and diverges for $\alpha>2$. In particular the geometric-chain limit at order two is $\log(266/39)$.
+
+**Proof.** For the two spectral projections of each Bell density, the overlaps of the upper-upper, upper-lower, lower-upper and lower-lower pairs are $1/2,1/2,1/2,5/2$. Their eigenvalues are $13/16$ and $1/16$. The resulting Bell moment is $M_B(\alpha)$, and its logarithm divided by $\alpha-1$ tends to $L$. Tensor product factors identical in the two experiments contribute unit moments. Direct-sum and product rules on the actual finite densities give (24), since only the conditional bit-zero tail law differs on the number-bit factor.
+
+For $\alpha_K=1+x/K$, the resolved pair-label log ratio $\log(B_i/A_i)$ has size $O(\sqrt K+\log K)$ uniformly, as does the merged-cell log ratio. Common-site Bernoulli log ratios stay bounded. On the constant-spectrum rare sites the within-pair log ratio is $c(K+i)+\log(6/5)$, so $(b_A/a_A)^{x/K}$ tends uniformly to $e^{cx}$ there and to one elsewhere. The constant rare sites have conditional return mass tending to $3/5$. On the geometric-spectrum chain the within-pair rare log ratio is $(c-\log2)(K+i)+(\log2)/2$. Its rescaled magnitude is bounded, while the rare return mass tends to zero. Thus the conditional moment tends to $1+(3/5)(e^{cx}-1)$ or $1$, respectively. The expansion of the logarithm of the bracket in (24), multiplied by $K/x$, gives (25).
+
+For fixed $\alpha>1$ on the geometric-spectrum chain the common site of pair $K+i$ contributes to $S_K(\alpha)/K^{\alpha-1}$ the term
+$$
+2^{-\alpha i}(1-\beta_{K+i})^\alpha
+\left[\frac{(K+i)(K+i+1)}{K(K+1)(1-\delta_{K+i})}\right]^{\alpha-1}.
+$$
+The bracket tends uniformly to one and geometric summability allows passage to the infinite sum. The rare-site contribution after the same scaling is $O(e^{-[\alpha\log 2-(\alpha-1)c]K})$, by the exact rare weights, with positive exponent coefficient. The scaled merged-cell contribution vanishes by (21). Hence $S_K(\alpha)/K^{\alpha-1}\to(2^\alpha-1)^{-1}$, and the bracket of (24) tends respectively to $1$, $7/6$, or infinity in the three order ranges. At order two $M_B(2)=76/13$. On the constant-spectrum chain the first resolved rare site has conditional returned mass bounded below and conditional source mass of order $e^{-cK}/K$, which forces divergence for every fixed $\alpha>1$. At $0<\alpha<1$, Hölder gives $0<S_K(\alpha)\le1$, so the number contribution to the log moment vanishes on both chains.
+

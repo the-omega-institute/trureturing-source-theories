@@ -1,0 +1,7 @@
+## 12. Collective Stein testing as the cutoffs grow
+
+Write $N_{\!c}$ for the number of fresh copies to distinguish it from the retained algebra $N$. A binary effect accepts the null when it fires. Let $\beta_\varepsilon$ be the minimum type II probability over all effects with type I error at most $\varepsilon$. Define the constant-spectrum mark intensity by
+$$
+b_K=\sum_{i=1}^h 2^{-i}\beta_{K+i}\,\mathbf 1_{\{\beta_{K+i}=3/5\}}.
+$$
+

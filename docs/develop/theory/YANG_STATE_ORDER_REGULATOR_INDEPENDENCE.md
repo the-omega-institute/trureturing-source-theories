@@ -247,3 +247,206 @@ In the two lagged cases, any matching cutoff partition contains a retained proje
 The conclusions address the weighted boundary formula and the ordinary zero-rotation return under the stated hypotheses. Unrestricted regulator removal, general unequal supports, Yang’s interior Green surface formula and the §II.2 test-operator identity remain outside this result. The checked v2 file was revised_main.tex with SHA-256 6b65764733b3836e0ae74c8ccddb35eed533b848be89355e0994d79e4e071b20. The current proof and independent audit of 2 December 2026 have SHA-256 values b1dcce34bf596632eb937ff1e7aeac668a014d80a029b1c187825c1473fbb8f9 and afb2327f12a92980bc0ee04b4c48dc26cdfad70ae90eb04025e512327f8d7016. The standard inputs are Araki entropy and data processing, the relative Tomita core and the natural cone, the Powers–Størmer natural-vector bound, reference-preserving expectations and Petz’s symmetric transpose. [Yang v2 source](https://arxiv.org/src/2609.33815v2) · [Araki](https://doi.org/10.2977/prims/1195191148) · [Hiai](https://arxiv.org/abs/2004.02383) · [Petz](https://doi.org/10.1093/qmath/39.1.97)
 
 ## 追加锚（本行以下为增补区）
+
+## 9. A fixed noncentralizer experiment on split Ising intervals
+
+Take two intervals with disjoint closures in the vacuum representation of the Ising net. The split multiplication isomorphism identifies their join with the spatial tensor product of their local factors. The split type I factor for the inclusion of the first interval in the commutant of the second implements the split geometry. The inclusion used here takes the first interval into the join. The states below are prepared normal states on these local algebras. The separably acting interval factors are injective of type $\mathrm{III}_1$. Take faithful product states $\omega_A,\omega_B$ on separable ITPFI models $A_0,B_0$ of type $\mathrm{III}_1$, with matrix prefixes $A_j,B_j$ and product tail expectations. Araki–Woods supplies the ITPFI model. Haagerup uniqueness identifies its type I amplifications with the respective local factors. Transport the following algebras and states through these normal isomorphisms. [Theory #153, Proposition 3.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Araki–Woods](https://doi.org/10.2977/prims/1195195263) · [Haagerup](https://doi.org/10.1007/BF02392257)
+
+**Proposition 9.1 (Actual retained intersection and ordinary return).** Let $H=\ell^2(\mathbb N_{\ge1})$. In the transported coordinates the retained algebra is $N=B(H)\bar\otimes M_2^a\bar\otimes A_0$, the second interval algebra is $M_2^{b'}\bar\otimes M_2^b\bar\otimes B_0$, and $T$ is the first-factor inclusion into their join $M$. Denote the first $m$ number projection by $P_m$ and write $L_m=B(P_mH)\oplus\mathbb C(1-P_m)$. For even $2\le m\le n$, the unital subalgebra $C_{nm}$ of the number and lag-bit coordinates has the full head on $P_mH\otimes\mathbb C^2_{b'}$, scalar bit-zero singletons at $m<i\le n$, a merged scalar bit-zero tail after $n$, and one scalar bit-one tail after $m$. Set
+$$
+M_{nm}=C_{nm}\otimes M_2^a\otimes M_2^b\otimes A_m\otimes B_m,\qquad
+N_m=L_m\otimes M_2^a\otimes A_m.
+$$
+
+Take strictly positive probability vectors $(p_i),(q_i)$, set $Q=\operatorname{diag}(q_i)$ and $P=(\operatorname{diag}(p_i)+|u\rangle\langle u|)/2$, where $u_i=\sqrt{p_i}$. Use the two-qubit density $K_\theta=I_4/16+(3/4)|B_\theta\rangle\langle B_\theta|$, with $B_\theta=(|00\rangle+e^{i\theta}|11\rangle)/\sqrt2$ and $\theta=\pi/2$. The source $\rho$ and reference $\sigma$ have number densities $P$ and $Q$ and two-qubit densities $K_\theta$ and $K_0$, respectively. Both have the independent fair lag bit $b'$ and the common factors $\omega_A,\omega_B$. These fixed faithful states are entangled across the intervals. They admit reference-preserving cutoff expectations $E_{nm}:M\to M_{nm}$ and $F_m:N\to N_m$, with $M_{nm}\cap T(N)=T(N_m)$. Each increasing chain with $m\to\infty$ is ultraweakly dense on both sides. The ambient ordinary Petz return $\tau=(\rho\circ T)\circ R$ replaces $K_\theta$ by $K_0$ in $\rho$.
+
+Writing $p_{>m}=\sum_{i>m}p_i$ and $q_{>m}=\sum_{i>m}q_i$, the actual finite ordinary return $\tau_{nm}$ has qubit density $K_0$. Its number-bit head and bit-one tail agree with those of $\rho_{nm}=\rho|_{M_{nm}}$. Its bit-zero tail cell $A$ has mass $p_{>m}q_A/(2q_{>m})$, against $p_A/2$ under $\rho_{nm}$. The lifted returns converge in predual norm for every lag and the unhalved residual norm tends to $3/(2\sqrt2)$.
+
+**Proof.** The action of a retained number operator on the entire bit-one tail forces a scalar on $(1-P_m)H$. Membership in the full head plus scalar cells forces zero head-to-tail entries. This gives $C_{nm}\cap(B(H)\otimes 1)=L_m\otimes 1$. In the tensor product, take a normal state slice on the second interval factors and on the $A_0$ tail to see that any element of the intersection is in $B(H)\otimes M_2^a\otimes A_m$ in retained coordinates. Further matrix coefficient slices in $M_2^a\otimes A_m$ put each number coefficient in $L_m$. Conversely all such coefficients give operators in the intersection. For $n>m$, the bit-zero singleton at site $m+1$ is present in $C_{nm}$, while its retained counterpart tensored with the bit identity is outside it. Increasing $m,n$ embeds heads and refines cells. The unions contain the finite matrix units on the type I factors and generate both ITPFI factors.
+
+Compression to the head and the normalized $Q$ tail slice give the number expectation $E_m^Q$ onto $L_m$. The expectation onto $C_{nm}$ uses the full head and the normalized $Q\otimes I_2/2$ mean in each scalar cell. Each cell reduces that reference density. Tensor with the qubit identities and the applicable product tail slices to get $E_{nm}$ and $F_m$. They preserve $\sigma$ and $\widehat\sigma=\sigma\circ T$, respectively. On each nested chain both compositions equal the coarser expectation. The cutoff expectations can change the source. In fact the off-diagonal entry $P_{ij}=\sqrt{p_ip_j}/2$ across any nonempty proper number cut proves that every such ambient cut is outside the source centralizer. On $T(N_m)$ the input expectation is the identity. On the retained site $m+1$ when $n>m$, the maps $E_{nm}T$ and $TF_m$ differ because the former retains its bit-zero singleton. Both qubit densities have spectrum $(13,1,1,1)/16$, retained marginal $I_2/2$ and partial-transpose spectrum $(7,7,7,-5)/16$. Their restriction to the internal qubits witnesses entanglement, and $P\ge\operatorname{diag}(p_i)/2$ gives faithfulness. A normal conditional expectation onto the full retained factor would be the identity tensored with a state by bimodularity and factoriality. Preservation of the entangled reference would then force it to be a product.
+
+Use the symmetric KMS pairing $K_\omega(y,x)=\langle\xi_\omega,yJx^*J\xi_\omega\rangle$ with the inner product linear in the second variable. The ordinary transpose is characterized by $K_{\widehat\sigma}(y,R(x))=K_\sigma(T(y),x)$. The reference-preserving expectations compress the pairings, hence $R_{nm}=F_m R|_{M_{nm}}$ by §3. The pairing factors on products. The number-bit transpose for $Q\otimes I_2/2$ is the fair bit slice, and the retained qubit marginal $I_2/2$ returns precisely $K_0$. In finite cutoff coordinates the number density is obtained by applying $E_m^Q$ in the predual and restricting the resulting number-bit state to $C_{nm}$. This leaves the full coherent head $P_mPP_m\otimes I_2/2$, and the returned number law on the tail is proportional to $Q$ with total mass $p_{>m}$. The reported cell masses follow, including the merged bit-zero cell. This calculation uses the complete finite density even when $P_mPP_m$ and $P_mQP_m$ fail to commute.
+
+The lift $\tau_{nm}\circ E_{nm}$ has the same qubit, bit and ITPFI factors as $\tau$, with number density $P_mPP_m+(p_{>m}/q_{>m})(1-P_m)Q(1-P_m)$. Its distance to $P$ is at most $2\sqrt{p_{>m}}+2p_{>m}$ by bounding the head-tail coherences and the equal-trace positive tails. The same bound applies to the source lift since it keeps the same full head and distributes total mass $p_{>m}$ among positive tail blocks. The expected lift is isometric on the cutoff preduals. The trace norm of the difference of the Bell densities is $(3/2)|\sin(\theta/2)|$.
+
+## 10. Sharp entropy and two-boundary criteria
+
+For $m=2K$ and $n=2(K+h)$ with $h\ge0$, choose the fixed site laws
+$$
+\begin{aligned}
+w_k&=\frac{1}{k(k+1)}, & r_k&=2^{-k}, & c&=\frac5{24}, & \delta_k&=\frac{e^{-ck}}{2},\\
+(p_{2k-1},p_{2k})&=w_k(\delta_k,1-\delta_k),&
+(q_{2k-1},q_{2k})&=r_k(\beta_k,1-\beta_k),
+\end{aligned}
+$$
+where each $\beta_k$ is chosen once from $\{3/5,2^{-k-1/2}\}$. In every fixed choice the $q_i$ are distinct. The two rational constant-choice subsequences are individually injective and compare across sites by $3/2$, which is no power of two. The geometric rare site masses are distinct irrational multiples of $1/\sqrt2$ with rational coefficients, and the geometric common sites have distinct rational parts $2^{-k}$ plus an irrational part of the opposite sign. Thus the common centralizer on the number factor $B(H)$ is scalar. Commuting with $Q$ fixes a diagonal operator, and commuting with $P$ forces its diagonal entries to agree.
+
+Write $a_A=p_A/p_{>m}$ and $b_A=q_A/q_{>m}$ for the conditional laws on the actual bit-zero tail cells. Let $F=p_{>m}D(a\|b)$ and $G=p_{>m}D(b\|a)$, with $D$ denoting Araki entropy or classical KL as appropriate. All logarithms are natural. Set $L=(3/8)\log 13$.
+
+**Theorem 10.1 (Sharp noncentralizer regulator criterion).** For any fixed spectrum above, both ambient reference entropies $D_M(\rho\|\sigma)$ and $D_N(\widehat\rho\|\widehat\sigma)$ are infinite and the finite reference entropies increase to infinity separately along increasing exhaustions. The intrinsic common additive shift loss and the two ambient ordinary-return entropies are all $L$. At finite stages the reference loss and the two ordinary-return entropies satisfy
+$$
+\operatorname{loss}_{nm}=D(\rho_{nm}\|\tau_{nm})=L+F/2,\qquad
+D(\tau_{nm}\|\rho_{nm})=L+G/2.
+\tag{20}
+$$
+As $K\to\infty$ along any increasing exhaustion, each of the following is equivalent to $h/K\to0$: convergence of the loss to $L$, convergence of $D(\rho_{nm}\|\tau_{nm})$ to $L$, $L^1$ convergence of the nonnegative resolvent gap, and $L^1$ convergence of the weighted lower boundary density. The weighted upper boundary density converges in $L^1$ for every lag. Both Schwarz defects vanish identically. Thus convergence of the two weighted boundary densities together, including all their nonnegative components, has the same sublinear criterion. The reverse entropy converges to $L$ exactly when $\sum_{i=1}^h2^{-i}\beta_{K+i}\to0$. In particular all these convergences together hold exactly when both conditions hold.
+
+**Proof of the finite identities and lag estimates.** The Bell log density is $-(\log 16)I+(\log 13)|B_\theta\rangle\langle B_\theta|$ and the squared overlap at $\theta=\pi/2$ is $1/2$. This gives $L$ in both Bell orientations. The head and bit-one block give zero number contribution to the two recovered entropies. On the reference comparison the head term $\operatorname{Tr}U(\log U-\log V)$, for $U=P_mPP_m$ and $V=P_mQP_m$ on the head, cancels even for a noncommuting pair. Both bit tails share the overall reference term $p_{>m}\log(p_{>m}/q_{>m})$ with the retained tail. The conditional bit-zero label term gives $F/2$ in the reference loss. These direct-sum identities prove (20). In either conditional orientation the negative log contribution is bounded by $1/e$ using $-x\log(x/y)\le y/e$ for $0<x<y$. Hence $F\to0$ and $G\to0$ are respectively the tests $\sum_A p_A[\log(a_A/b_A)]_+\to0$ and $\sum_A p_{>m}b_A[\log(b_A/a_A)]_+\to0$.
+
+The total tails are $p_{>m}=1/(K+1)$ and $q_{>m}=2^{-K}$. For $1\le i\le h$ the conditional pair-label probabilities are
+$$
+A_i=\frac{K+1}{(K+i)(K+i+1)},\qquad B_i=2^{-i},\qquad
+A_*=\frac{K+1}{K+h+1},\qquad B_*=2^{-h}.
+\tag{21}
+$$
+Use the indicated Bernoulli weights to split each resolved label into its two sites. The exact forward pair-label cross entropy is $(\log 2)(\sum_i i A_i+hA_*)=(\log 2)(K+1)\sum_{i=1}^h1/(K+i)$ by the tail-sum identity for the truncated offset. The grouped source label entropy after division by $K+1$ is bounded by $\sum_{k>K}w_k\log(1/w_k)=O(\log(K+1)/(K+1))$. Each forward Bernoulli divergence is uniformly bounded since $\delta_k\log(1/\beta_k)=O(k e^{-ck})$ for the geometric choice and both common-site cross terms are bounded. The reverse label divergence is bounded above by its cross entropy, using $-\log A_i\le\log(K+1)+2\log(1+i)$, $-\log A_*=\log(1+h/(K+1))$ and geometric summability. The reverse Bernoulli divergence equals
+$$
+ck\beta_k+\beta_k\log2+(1-\beta_k)[-\log(1-\delta_k)]-H(\operatorname{Ber}(\beta_k)),
+$$
+where the last three terms are bounded uniformly. The KL chain rule, the harmonic sum estimate and $\sum_{i\ge1}i2^{-i}=2$ give, uniformly in $h$,
+$$
+F=(\log2)\log(1+h/K)+O\!\left(\frac{\log(K+1)}{K+1}\right),
+\qquad
+\frac G2=\frac c2\sum_{i=1}^h2^{-i}\beta_{K+i}
+ +O\!\left(\frac{\log(K+1)}{K+1}\right).
+\tag{22}
+$$
+In particular a finite limit $h/K\to r\ge0$ gives loss $L+(\log 2)\log(1+r)/2$, and $h/K\to\infty$ gives divergent loss.
+
+**Proof of the intrinsic loss and boundary assertions.** Already the pair-label measurement of the number factor has finite source Shannon entropy and infinite cross entropy since $\sum_k k w_k=\infty$. Finite head-plus-tail versions of this measurement and data processing give both ambient infinite reference entropies. For the relative modular orientation $\Delta_{\sigma,\rho}$ let $R_{\rho,\sigma}(s)=\langle\xi_\rho,(\Delta_{\sigma,\rho}+s)^{-1}\xi_\rho\rangle$, and let $d(s)=R_{\rho,\sigma}(s)-R_{\widehat\rho,\widehat\sigma}(s)$. The product rule on the tensor Tomita cores gives the spectral law at the actual natural vector. The shared number law $\mu$ dilates the Bell resolvent gap $d_B$, so
+$$
+d(s)=\int_{(0,\infty)}\lambda^{-1} d_B(s/\lambda)\,d\mu(\lambda).
+$$
+The identical factors have unit point masses at their natural vectors. The retained qubit law is a unit point mass and the full Bell law has first moment one, giving $d_B\ge0$ by Jensen. Faithfulness excludes an atom at zero. Tonelli gives $\int_0^\infty d(s)\,ds=\int_0^\infty d_B(s)\,ds=L$. More explicitly, for any spectral law $\nu$ of this pair and any $z>0$, the common additive shift satisfies
+$$
+\int [\log(\lambda+z)-\log z]\,d\nu(\lambda)
+=\int_z^\infty\left[\frac1s-\int\frac{d\nu(\lambda)}{\lambda+s}\right]ds.
+$$
+The integrand before averaging is nonnegative and the shifted mean is finite by the first moment. Subtract the full shifted mean from the retained one at the same $z$ to obtain $\int_z^\infty d(s)\,ds\uparrow L$ as $z\downarrow0$. In the ambient recovered comparison all factors except the Bell pair agree, so its two entropies also equal $L$.
+
+In each algebra the variational expression
+$$
+R_{\rho,\sigma}(s)=\sup_x\{2\operatorname{Re}\rho(x)-s\rho(x^*x)-\sigma(xx^*)\}
+$$
+comes from completing the square on the relative Tomita form core. Kaplansky approximation gives monotone pointwise convergence of each scalar resolvent from its cutoff values on both sides, and $d_{nm}(s)\to d(s)$. At first moment one the centered resolvent $R(s)-(1+s)^{-1}$ is nonnegative by Jensen. Its integral is the separate entropy, by the scalar log integral and the bound $\int\log^+\lambda\,d\nu\le1$ on the log-positive part. Monotone convergence therefore proves the separate entropy limits. At each finite stage $\int d_{nm}=L+F/2$ by the same scalar log integral.
+
+For the boundary normalization put $A=\Delta_{\sigma,\rho}$, $B=\Delta_{\widehat\sigma,\widehat\rho}$, $\xi=\xi_\rho$, $\eta=\xi_{\widehat\rho}$. Use the comparison maps given by $C_0(x\eta)=T(x)\xi$ and $C_1=J_M V_\sigma J_N$, where $V_\sigma(x\xi_{\widehat\sigma})=T(x)\xi_\sigma$. They are isometries for all these inclusions, so the two Schwarz densities are zero. The relative Tomita core gives $A^{1/2}C_0=C_1B^{1/2}$ on the form domain. With $v=(A+s)^{-1}\xi$ and $u=(B+s)^{-1}\eta$, expansion and $(A+s)v=\xi$ show that the gap is $s\|v-C_0u\|^2+\|A^{1/2}v-C_1B^{1/2}u\|^2$. The faithful Mellin–Plancherel identity of §2 and Theory #153, Theorem 1.1, yields
+$$
+\begin{aligned}
+\int_0^\infty d(s)\,ds&=\int_{\mathbb R} w_0(t)H_0(t)\,dt+\int_{\mathbb R} w_1(t)H_1(t)\,dt,\\
+H_j(t)&=\|A^{-it}\xi-C_jB^{-it}\eta\|^2,\qquad
+w_j(t)=\frac{\pi}{\cosh(2\pi t)-(-1)^j}.
+\end{aligned}
+\tag{23}
+$$
+The two Mellin multipliers are $\pi/(i\sinh\pi t)$ after cancellation by $C_0\eta=\xi$, and $\pi/\cosh\pi t$, respectively, with Fourier Plancherel factor $1/(2\pi)$. This applies also to the finite cutoffs. In finite matrix standard form Yang's strip vector is $\Gamma(z)=A^z C_0 B^{-z}\eta$. The lower mismatch here is $\|\xi-\Gamma(it)\|^2$ and matches Yang's lower edge after $t\mapsto-t$ with its even weight. The upper edge is $\Gamma(1/2+it)=A^{it}C_1B^{-it}\eta$ with the same variable as in (23). These are almost-everywhere boundary formulas. [Theory #153](https://github.com/the-omega-institute/trureturing-source-theories/blob/8bcd87bb597ed2aad9a8bbe16631e9114f83bb83/docs/develop/theory/YANG_FIXED_CHANNEL_SPLIT_ISING.md) · [Yang v2, Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1)
+
+For pointwise boundary convergence use the reference-vector standard-form subspace at each cutoff. Its projection implements the reference expectation, commutes with the modular conjugation and sends $x\xi_\sigma$ to $E_{nm}(x)\xi_\sigma$ on the input (and similarly on the retained side). As in §3, expectation bimodularity intertwines the relative Tomita action for the lifted states on their core. The projection and its complement preserve the graph, and the same is true for the real adjoint, giving reduction of both summands and the natural cone embedding. The finite relative modular operators are the restrictions of the lifted ones. The natural vectors converge by the Powers–Størmer bound. In the fixed ambient standard forms the Tomita core pairs $(x\xi_{\rho_{nm}\circ E_{nm}},x^*\xi_\sigma)$ converge to the corresponding limiting core pairs. Conjugation by the fixed $J$ gives real-adjoint core pairs as well. Approximating the graph and its orthogonal complement with these cores gives strong convergence of the graph projections, including for each fixed positive scaling of the Tomita maps. The first-coordinate compression of the scaled graph projection is a relative modular resolvent. Strong resolvent convergence followed by spectral truncation away from zero and infinity gives strong convergence of the imaginary powers, since the limiting operators are injective. Test the cutoff comparison maps extended by zero on fixed-stage vectors $x\xi_{\widehat\rho_{nm}\circ F_m}$, mapping to $T(x)\xi_{\rho_{nm}\circ E_{nm}}$. The two vectors converge and their limiting test vectors span a dense subspace, which proves strong convergence by the common contraction bound. Apply the same argument to the reference comparison and use the restricted conjugations for $C_1$. This gives pointwise convergence of the mismatches.
+
+The upper density in (23) is bounded by $4w_1$, with $\int w_1=1$, so it converges in $L^1$ for every lag. The gap and the lower density are nonnegative, converge pointwise almost everywhere, and have convergent integrals exactly when $F\to0$, by (20) and (23). Scheffé's lemma gives their claimed $L^1$ equivalences. This completes the boundary and entropy claims.
+
+**Corollary 10.2 (Opposite reverse limits for one fixed experiment).** If $\beta_k=3/5$ everywhere, the reverse excess is $(1-2^{-h})/16+o(1)$ uniformly in $h$. Thus convergence to $L$ is equivalent to eventual alignment $h=0$, the fixed half-lag $h=1$ gives excess $1/32$, and $h\to\infty$ gives excess $1/16$. With the everywhere geometric choice, the reverse excess tends to zero for every lag. For a single fixed mixed reference choose $\beta_k=3/5$ on $[2^{2j},2^{2j+1})$ and $\beta_k=2^{-k-1/2}$ on $[2^{2j+1},2^{2j+2})$ for $j\ge0$. Take the two chains $K=2^{2j}$ and $K=2^{2j+1}$, $j\ge1$, both with $h=\lfloor\sqrt K\rfloor$, $m=2K$ and $n=2(K+h)$. Both remove the forward regulators, and their reverse limits are $L+1/16$ and $L$, respectively.
+
+**Proof.** Equation (22) gives the homogeneous assertions and applies on the mixed windows since $K+h<2K$. Both chains are increasing and have positive lag at every stage. In the constant window at a fixed offset $i$, the reverse modular law on the rare site has weight $2^{-i}(3/5)/[2(K+1)]$ and a negative log eigenvalue of size $cK+O(\log(K+1))$ up to the bounded Bell log spectrum. This is the contribution to reverse log integrability retained by (22) even though the ordinary lifts converge in norm.
+
+**Proposition 10.3 (Failure of uniform normalized state order in all matched partitions).** The two-sided comparison of Theorem 1.1 fails uniformly on any exhaustion of this family with infinitely many positive half-lags.
+
+**Proof.** In any matched partition with $e=T(f)$, some retained block $f$ has a nonzero component $g$ on the coarse number tail with retained qubits and prefix. At a positive lag the images in the two central singleton cells of the first resolved pair $k=K+1$ have positive masses proportional to $p_{2k-1}/2,p_{2k}/2$ under the source and $q_{2k-1}/2,q_{2k}/2$ under the reference. The proportionality factor $(\alpha^a\otimes\omega_A|_{A_m})(g)>0$ is shared. Normalization within the matched corner multiplies both likelihood ratios by the same factor. A two-sided order constant $C$ would require
+$$
+C^2\ge\max\{Z_k,Z_k^{-1}\},\qquad Z_k=\frac{\delta_k/(1-\delta_k)}{\beta_k/(1-\beta_k)}.
+$$
+Here $Z_k$ tends exponentially to zero on constant-spectrum stages and to infinity on geometric-spectrum stages, since $c<\log 2$. This argument bounds the order constant even if the matching projections are allowed outside the common centralizer.
+
+## 11. Reverse Petz Rényi regulator thresholds
+
+**Theorem 11.1 (Exact reverse Petz Rényi transfer).** Let $D^P_\alpha(\tau\|\rho)$ be the Petz Rényi divergence of order $\alpha>0$, $\alpha\ne1$, using the moment at $\xi_\tau$ of $\Delta_{\rho,\tau}^{1-\alpha}$ in standard form and the logarithm divided by $\alpha-1$. On the two chains in Corollary 10.2 the ambient divergence is the fixed Bell divergence. At each finite cutoff the exact reverse moment satisfies
+$$
+\begin{aligned}
+\operatorname{Tr}(\tau_{nm}^{\alpha}\rho_{nm}^{1-\alpha})
+ &=M_B(\alpha)\left[1+\frac{S_K(\alpha)-1}{2(K+1)}\right],\\
+M_B(\alpha)&=\frac{9+(13^\alpha+13^{1-\alpha})/2}{16},\qquad
+S_K(\alpha)=\sum_A b_A(b_A/a_A)^{\alpha-1}.
+\end{aligned}
+\tag{24}
+$$
+Here the trace uses the finite state densities and $A$ ranges over the actual bit-zero tail cells. At order $\alpha_K=1+x/K$, fixed real $x\ne0$, the limit on the constant-spectrum chain is
+$$
+L+\frac{3}{10}\frac{e^{cx}-1}{x}.
+\tag{25}
+$$
+The limit on the geometric-spectrum chain is $L$. The continuous value of the excess in (25) at $x=0$ is $1/16$.
+
+At a fixed $0<\alpha<1$ both chains recover the ambient Bell divergence. At fixed $\alpha>1$ the constant-spectrum chain diverges. For the geometric-spectrum chain the finite divergence converges to the ambient value for $1<\alpha<2$, has excess $\log(7/6)$ at $\alpha=2$, and diverges for $\alpha>2$. In particular the geometric-chain limit at order two is $\log(266/39)$.
+
+**Proof.** For the two spectral projections of each Bell density, the overlaps of the upper-upper, upper-lower, lower-upper and lower-lower pairs are $1/2,1/2,1/2,5/2$. Their eigenvalues are $13/16$ and $1/16$. The resulting Bell moment is $M_B(\alpha)$, and its logarithm divided by $\alpha-1$ tends to $L$. Tensor product factors identical in the two experiments contribute unit moments. Direct-sum and product rules on the actual finite densities give (24), since only the conditional bit-zero tail law differs on the number-bit factor.
+
+For $\alpha_K=1+x/K$, the resolved pair-label log ratio $\log(B_i/A_i)$ has size $O(\sqrt K+\log K)$ uniformly, as does the merged-cell log ratio. Common-site Bernoulli log ratios stay bounded. On the constant-spectrum rare sites the within-pair log ratio is $c(K+i)+\log(6/5)$, so $(b_A/a_A)^{x/K}$ tends uniformly to $e^{cx}$ there and to one elsewhere. The constant rare sites have conditional return mass tending to $3/5$. On the geometric-spectrum chain the within-pair rare log ratio is $(c-\log2)(K+i)+(\log2)/2$. Its rescaled magnitude is bounded, while the rare return mass tends to zero. Thus the conditional moment tends to $1+(3/5)(e^{cx}-1)$ or $1$, respectively. The expansion of the logarithm of the bracket in (24), multiplied by $K/x$, gives (25).
+
+For fixed $\alpha>1$ on the geometric-spectrum chain the common site of pair $K+i$ contributes to $S_K(\alpha)/K^{\alpha-1}$ the term
+$$
+2^{-\alpha i}(1-\beta_{K+i})^\alpha
+\left[\frac{(K+i)(K+i+1)}{K(K+1)(1-\delta_{K+i})}\right]^{\alpha-1}.
+$$
+The bracket tends uniformly to one and geometric summability allows passage to the infinite sum. The rare-site contribution after the same scaling is $O(e^{-[\alpha\log 2-(\alpha-1)c]K})$, by the exact rare weights, with positive exponent coefficient. The scaled merged-cell contribution vanishes by (21). Hence $S_K(\alpha)/K^{\alpha-1}\to(2^\alpha-1)^{-1}$, and the bracket of (24) tends respectively to $1$, $7/6$, or infinity in the three order ranges. At order two $M_B(2)=76/13$. On the constant-spectrum chain the first resolved rare site has conditional returned mass bounded below and conditional source mass of order $e^{-cK}/K$, which forces divergence for every fixed $\alpha>1$. At $0<\alpha<1$, Hölder gives $0<S_K(\alpha)\le1$, so the number contribution to the log moment vanishes on both chains.
+
+## 12. Collective Stein testing as the cutoffs grow
+
+Write $N_{\!c}$ for the number of fresh copies to distinguish it from the retained algebra $N$. A binary effect accepts the null when it fires. Let $\beta_\varepsilon$ be the minimum type II probability over all effects with type I error at most $\varepsilon$. Define the constant-spectrum mark intensity by
+$$
+b_K=\sum_{i=1}^h 2^{-i}\beta_{K+i}\,\mathbf 1_{\{\beta_{K+i}=3/5\}}.
+$$
+
+**Theorem 12.1 (Joint copy and cutoff Stein exponent).** In the fixed mixed experiment of Corollary 10.2, use the actual $\rho_{nm},\tau_{nm}$ for $h=o(K)$ with $K,N_{\!c}\to\infty$. For the reverse null $\tau_{nm}$ and alternative $\rho_{nm}$ suppose $b_K\to b$. For each $0<\varepsilon<1$ write $e=-N_{\!c}^{-1}\log\beta_\varepsilon$. If $N_{\!c}/K\to0$, then $e\to L$. If $N_{\!c}/K\to\infty$, then $e\to L+cb/2$. If $N_{\!c}/K\to\lambda\in(0,\infty)$ and $b>0$, set
+$$
+s_j=cj/\lambda,\qquad F_j=\Pr(\operatorname{Pois}(\lambda b/2)\le j),\qquad F_{-1}=0.
+$$
+For $F_{j-1}<\varepsilon<F_j$ the exponent tends to $L+s_j$. At $\varepsilon=F_j$ it satisfies
+$$
+L+s_j\le\liminf e\le\limsup e\le L+s_{j+1}.
+\tag{26}
+$$
+The two outer bounds are attained by copy schedules with the same limiting $\lambda$ along subsequences of the given cutoff chain. On the constant-spectrum chain the explicit schedules in Proposition 12.2 attain them. For $b=0$ the exponent tends to $L$ at every interior level at any copy scale. With source null $\rho_{nm}$ and alternative $\tau_{nm}$, $e\to L$ at every interior level for all joint sequences with $h=o(K)$. At $\varepsilon=0$ faithfulness gives $\beta_0=1$. At $\varepsilon=1$ the zero effect gives $\beta_1=0$.
+
+**Proof of the reduction and classical limit.** Read the central block record of $C_{nm}$, taking the coherent head as one block. Compression to each block string and a positive unital slice with its common conditional number density and common prefix densities sends every effect to a collective effect on the $N_{\!c}$ two-qubit factors for each record. Both expectations are preserved. Conversely, tensor such effects with identities on the sliced coordinates and take their block sum. This correspondence applies also to POVMs. The experiment is exactly the product of an independent classical record and the fixed faithful Bell pair $K_0$ versus $K_\theta$ in the reverse orientation.
+
+Let $\mathsf A_K,\mathsf B_K$ be the full one-copy classical laws under the source and return. Common blocks have zero log likelihood. The differing bit-zero tail has mass $p=1/[2(K+1)]$ under either law and has conditional laws $a,b$ of (21). Under $\mathsf B_K$ the classical log likelihood $\ell=\log(\mathsf B_K/\mathsf A_K)$ is, on each resolved site, the label term $-i\log 2+\log((K+i)(K+i+1)/(K+1))$ plus the within-pair log ratio. The merged term is $-h\log 2+\log((K+h+1)/(K+1))$. The constant-spectrum rare site adds $c(K+i)+\log(6/5)$, while the geometric-spectrum rare site adds $(c-\log 2)(K+i)+(\log 2)/2$. Common-site terms stay bounded. If $I$ marks the constant-spectrum rare sites, $\Pr_{\mathsf B_K}(I=1)=p b_K$ and $\ell=cK I+U$, with
+$$
+\mathbb E_{\mathsf B_K}|U|
+=O\left(p\left[1+\log(K+1)+b_K(h+\log(K+1))
+     +2^{-K-1/2}(K+h+\log(K+1))\right]\right).
+\tag{27}
+$$
+For the common and merged terms use $\sum_i i2^{-i}\le2$ and $h2^{-h}\le1$. The contribution of the average remainder over $N_{\!c}$ copies therefore vanishes in $L^1$ uniformly in $N_{\!c}$. For $h=0$ the two laws agree exactly.
+
+The count of marks has law $\operatorname{Bin}(N_{\!c},p b_K)$. For $N_{\!c}/K\to0$ the probability of at least one mark vanishes. For a finite positive limit $\lambda$ the count converges to $\operatorname{Pois}(\lambda b/2)$ and each mark contributes $cK/N_{\!c}\to c/\lambda$ to the average log likelihood. For $N_{\!c}/K\to\infty$ the mean of the mark contribution tends to $cb/2$ and the variance is $O(K/N_{\!c})$. When $b=0$, the mean of the nonnegative mark contribution is $cKp b_K	o0$ regardless of the copy schedule. In the forward orientation the one-copy log likelihood has mean $F/2$ and its negative part has expectation at most $p$ by $x\log(y/x)\le y-x$ on the bit-zero tail cells with $x\le y$. Its absolute expectation is at most $F/2+2p\to0$, so the forward average converges to zero in $L^1$ for every copy schedule.
+
+**Proof of the optimal exponent.** Write $\ell_{N_{\!c}}$ for the total classical log likelihood, $P_J,S_J$ for the classical null and alternative probabilities of record $J$, and $\omega,\nu$ for the fixed qubit null and alternative. The qubit entropy is $L$ in either orientation. A direct quantum Stein test of alternative exponent at least $L-\zeta$ and null rejection $o(1)$ can be gated on $\ell_{N_{\!c}}/N_{\!c}\ge a$. The combined type II probability is at most $e^{-N_{\!c}(L+a-\zeta)}$ and type I is at most $\Pr(\ell_{N_{\!c}}/N_{\!c}<a)+o(1)$.
+
+For the converse suppose an effect with type II at most $e^{-N_{\!c}(L+a+\zeta)}$ uses the arbitrary collective qubit effect $Q_J$ at record $J$. On $E=\{J:\ell_{N_{\!c}}/N_{\!c}\le a\}$ the weighted sum $\sum_{J\in E}P_JQ_J$ is itself an effect. Its qubit alternative acceptance is at most $e^{N_{\!c}a}\beta_\varepsilon$ when the original effect is optimal, since $P_J=S_J e^{\ell_{N_{\!c}}(J)}$. The qubit strong converse forces its null acceptance to zero on any subsequence obeying the exponent bound. The combined test has null acceptance at most $\Pr(E^c)+o(1)$. Finite-dimensional compactness gives an optimal effect and faithfulness gives positive type II at interior levels. Thresholds above and below a deterministic limit or the relevant Poisson support point now give the stated conclusions, using continuity thresholds strictly between support points where applicable. At $\varepsilon=F_j$ use a threshold just below $s_j$ for the direct bound and just above $s_{j+1}$ for the converse. [Hiai–Petz](https://doi.org/10.1007/BF02630087) · [Ogawa–Nagaoka](https://arxiv.org/abs/quant-ph/9906090)
+
+For sharpness of (26) on a chain with $b>0$, $F_j$ as a function of the limiting ratio has strictly negative derivative $-(b/2)\Pr(\operatorname{Pois}(\lambda b/2)=j)$. Ratios sufficiently close from below place the fixed level inside the atom $j$ interval, and ratios from above place it inside the atom $j+1$ interval. For ratios tending to $\lambda$ on each side, choose successively larger cutoffs from the same chain where the interior exponent for the corresponding fixed ratio is within a vanishing tolerance of its limit. This diagonal procedure attains both adjacent exponents. Interleaving the two subsequences can make the exponent fail to have a limit at equality.
+
+**Proposition 12.2 (Explicit copy schedules at a Poisson boundary).** In the mixed constant-spectrum chain $K=2^{2j}$ with $h=\lfloor\sqrt K\rfloor$, let $\varepsilon=\Pr(\operatorname{Pois}(3\lambda/10)\le l)$ for fixed $\lambda>0$ and $l\ge0$ an integer. For
+$$
+N_{\!c,\pm}(K)=\left\lfloor K(\lambda\pm K^{-1/8})\right\rfloor,
+$$
+the reverse exponent tends to $L+(l+1)c/\lambda$ on the plus schedule and $L+lc/\lambda$ on the minus schedule.
+
+**Proof.** The mark count has mean $3\lambda/10\pm(3/10)K^{-1/8}+O(K^{-1})$, since $b_K=(3/5)(1-2^{-h})$. Le Cam's bound is $O(K^{-1})$ in total variation for approximation by a Poisson law at that mean. The derivative of its CDF at $l$ with respect to the mean is the negative of the Poisson mass at $l$. Consequently the probability of count at most $l$ is $\varepsilon\mp a_1 K^{-1/8}+o(K^{-1/8})$ for $a_1>0$. For any threshold $a_0$ strictly between neighboring points $lc/\lambda$ and $(l+1)c/\lambda$, the event $\ell_{N_{\!c}}/N_{\!c}\le a_0$ differs from count at most $l$ with probability $O(K^{-1/2})$. This follows from the fixed separation of the adjacent points for large $K$ and (27) with Markov's inequality. The CDF deficit or surplus therefore dominates the classification error.
+
+For fixed slack $\zeta>0$, the direct qubit test at rate $L-\zeta$ has exponentially small type I error by the quantum Hoeffding bound. For example its threshold test has a bound $e^{-N_{\!c}(1-s)(D^P_s(\omega\|\nu)-L+\zeta)}$ for a fixed $s<1$ sufficiently near one. This preserves the plus schedule's deficit at threshold $a_0$. For the minus schedule and rate above $L+a_0+\zeta$, apply binary data processing for sandwiched Rényi divergence at an order $\alpha>1$ sufficiently close to one to the averaged qubit effect. Its null acceptance is at most $e^{-N_{\!c}(\alpha-1)\zeta/(2\alpha)}$, since its alternative acceptance is at most $e^{-N_{\!c}(L+\zeta)}$ and the one-copy sandwiched divergence is below $L+\zeta/2$. This cannot offset the classical surplus. Let $a_0$ tend to the appropriate adjacent point and $\zeta\downarrow0$, then use (26) for the opposite bounds. [Le Cam](https://doi.org/10.2140/pjm.1960.10.1181) · [Audenaert, Nussbaum, Szkoła and Verstraete](https://arxiv.org/abs/0708.4282)
+
+On the geometric chain $b_K=0$. The reverse discrepancy between the two chains is absent for $N_{\!c}=o(K)$ and equals $1/16$ for $K=o(N_{\!c})$. At a finite positive ratio it is governed by the type I level. For example the two chains give the same exponent when $0<\varepsilon<e^{-3\lambda/10}$, and equality at that first Poisson CDF boundary already allows the two limits in Proposition 12.2.
+
+## 13. Source scope and reproduction
+
+Yang v2 §II.1 defines the strip notation and the averaged recovery. Theorem II.1 is in §II.2. Its (II.5) is the scalar weighted two-boundary formula, with the lower-edge reflection specified in §10 here. Its (II.6) gives the rotated recovery estimate. The return used in §§9–12 is the ordinary transpose at rotation zero. For the faithful experiment constructed here, §10 proves precisely the weighted boundary identity and its cutoff limits under the stated criterion, including the case of two infinite separate reference entropies. The separate Green surface identity (II.7), the test-operator identity in §II.2 Theorem II.2, and the general setting of §V.3 remain outstanding beyond this family and these claims. The independent audit used the archived v2 HTML with SHA-256 0f168c7fb0180e349f5ab1583ed07c7596f8f517dc216f5ea0709081e2e99a5d. The precursor records the v2 TeX source and its digest. [Theorem II.1](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem1) · [Yang v2 §V.3](https://arxiv.org/html/2609.33815v2#S5.SS3) · [v2 submission](https://arxiv.org/src/2609.33815v2)
+
+Theory #153 supplies the split geometry, common-shift and Mellin identities, and local testing on a moving-reference construction. Its #179 continuation, §§10–12, already proves exact all-copy reduction and Poisson and Gaussian cutoff scales for equal-prior risk in that experiment. Theory #201, the preceding part of this volume, supplies the expected-cutoff transpose and the sufficient normalized state-order criterion. Its §8 and the earlier Powers example supply an exact-intersection construction and a forward harmonic lag mechanism. Theory #143 gives positive finite co-infinite loss in reference replacement, and #189 §§90–92 concerns a separate retained-rank-two obstruction. The contribution here is the fixed-pair sharp forward and reverse criterion, the two reverse entropy limits inside sublinear lag, and their exact Rényi transfer. [Theory #153](https://github.com/the-omega-institute/trureturing-source-theories/pull/153) · [Theory #179](https://github.com/the-omega-institute/trureturing-source-theories/pull/179) · [Theory #201](https://github.com/the-omega-institute/trureturing-source-theories/pull/201) · [Theory #143](https://github.com/the-omega-institute/trureturing-source-theories/pull/143) · [Theory #189](https://github.com/the-omega-institute/trureturing-source-theories/pull/189)
+
+Theory #125 §69 and #197 §96 give Poisson testing limits for other actual Petz pairs, and #166 gives fixed-error information-spectrum thresholds for a different compound testing problem. The noncentralizer proof accompanying this continuation supplies the rare-site mechanism and the full cutoff fixture. Section 12 extends this construction to the joint fixed-type-I Stein exponent on this fixture for arbitrary collective tests, including the orientation dependence and the attainable equality bounds. The attribution is to the checked sources. [Theory #125](https://github.com/the-omega-institute/trureturing-source-theories/pull/125) · [Theory #197](https://github.com/the-omega-institute/trureturing-source-theories/pull/197) · [Theory #166](https://github.com/the-omega-institute/trureturing-source-theories/pull/166)
+
+The research proof and its independent audit were written in separate runs. Section 11 uses the transfer proved in §7 of the regulator audit. The subsequent testing proof and critical-boundary companion were independently audited in a further run. The regulator replay includes 48 small finite-matrix Petz and entropy checks. The audited revision of the Stein replay checks the actual two dyadic schedules, crossing windows and scalar zero-count probabilities at $N_{\!c}=K$. The independent audits check scalar quantities separately, while the proofs establish the operator and limiting claims. The accompanying files preserve those research and audit inputs as received. [Regulator proof](../yang-typeiii-noncentralizer-regulators-20261202/proof.txt) · [Regulator audit](../yang-typeiii-noncentralizer-regulators-20261202/audit.txt) · [Regulator replay](../yang-typeiii-noncentralizer-regulators-20261202/replay.py) · [Stein proof](../yang-typeiii-noncentralizer-regulators-20261202/stein/proof.txt) · [Critical boundary](../yang-typeiii-noncentralizer-regulators-20261202/stein/critical-boundary.txt) · [Stein audit](../yang-typeiii-noncentralizer-regulators-20261202/stein/audit.txt) · [Stein replay](../yang-typeiii-noncentralizer-regulators-20261202/stein/replay.py)
+
+## 追加锚（本行以下为增补区）
