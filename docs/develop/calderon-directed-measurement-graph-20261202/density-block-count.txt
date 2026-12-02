@@ -1,0 +1,29 @@
+Exact number of added density blocks when only cross measurements are available
+
+In the setting of Theorems 1–2 of proof.txt, let k be the number of
+bipartite connected components of the original acquisition graph.
+Suppose there are at least three existing patches, each incident to an
+existing observation edge. Then k added flux-density blocks suffice
+to force every boundary scale to be one, and k is the exact minimum.
+When there are just two patches, the scale parameter survives every
+possible choice of additional directed blocks between them.
+
+The lower bound is the nullity from Theorem 1, since each extra
+block imposes at most one linear equation, with physical realizability
+under Theorem 2. For the upper bound, if any original component
+contains an odd undirected cycle, every log in that component is
+already zero. One new block to it from each bipartite component kills
+all k parameters. If no such component exists and some component
+contains at least three vertices, add one edge between distinct
+vertices of the same side of its bipartition. This makes that
+component an odd-cycle component; then use one new block per remaining
+component as above. Finally, if all components consist of two vertices,
+there are at least two such components. Choose one endpoint a of the
+first and add edges from a to both endpoints c,d of the second.
+The original equation for that second component is x_c+x_d=0,
+whereas the two new equations require x_c=x_d=−x_a. Thus these
+two new blocks kill two components, after which one block per
+remaining component suffices. All used arrows join distinct existing
+patches, and each unordered pair chosen was previously unobserved.
+With two patches, both directed density maps always give the same
+equation x_1+x_2=0, so there is no such block-only recovery.

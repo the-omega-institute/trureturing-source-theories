@@ -1,0 +1,91 @@
+Independent review of noisy-log-calibration.txt
+2 December 2026
+
+PASS. Equation (1) is exact for the stated local model, including
+randomized estimators and the fixed-total-volume branch. The conclusions
+use known baseline blocks, fixed reference Sobolev norms, and a separate
+deterministic relative error bound for each report.
+
+Audited SHA-256
+c601ec62232306b30a69cf14db5705870ec9bbd5e1c4a55ed6894f963d8a1f7f
+
+Exact blocks and realizability (lines 3–19)
+
+The audited cross identities give exp((Ax)_e)L_e on the full trace
+spaces once c|U_i=exp(x_i). The scalar row is (n−2)e_i^T−ne_j^T.
+The density row is (n−2)(e_i^T+e_j^T). Each L_e is nonzero. If it
+were zero, any nonzero smooth source bump would give a solution with
+zero Cauchy data on the output patch, contradicting boundary unique
+continuation. A point tensor on U_i has factor exp(4x_i) and a nonzero
+baseline tensor. Use it as another row with its own fixed tensor norm.
+
+The cutoff trace construction and Dirichlet implicit function theorem
+in §3 of audit.txt apply to all x in a Euclidean ball B_R(0), since
+−4λ/(n−2) is outside the background Dirichlet spectrum. Conjugation
+transfers admissibility at λ to all the resulting metrics. Under
+λ_1>max{λ,−4λ/(n−2),0}, the derivative of total volume in the unmeasured
+boundary bump direction is strictly positive. The volume implicit
+function theorem works with the full vector x as its parameter and
+keeps each exp(x_i) unchanged. Choose a ball inside the branch used
+in each case, shrinking to a common ball if both branches are needed.
+Both constructions realize the entire ball. Equal-to-baseline data
+select Ax=0 only when that equality is imposed.
+
+Norming readouts and upper bound (lines 21–48)
+
+For each x put z_e=(Ax)_e. The adversary may choose any tuple Y with
+||Y_e−exp(z_e)L_e||≤ε exp(z_e)||L_e|| for every e. The risk is the
+infimum over estimators of the supremum over such fixed (x,Y) of the
+absolute error averaged over private estimator randomness. The channel
+bounds define a Cartesian product of closed balls. The radius is
+exactly ε times the norm of the true operator in the fixed spaces.
+
+On the real span of L_e the functional aL_e↦a||L_e|| has norm one.
+Hahn–Banach extends it with the same norm, using the underlying real
+space for complex reports. Division by ||L_e|| then gives a real
+r_e in exp(z_e)[1−ε,1+ε], strictly positive for 0≤ε<1. Every value
+in this interval is realized by a report r_e L_e. Put
+μ=(1/2)log(1−ε²) and η=(1/2)log((1+ε)/(1−ε)). Then log r_e−μ lies
+within η of z_e. For A^T v=ell the estimator v^T(log r−μ·1) has
+error at most η||v||_1. It can be defined arbitrarily on inputs where
+one of the readouts is nonpositive. The upper bound holds for every
+0≤ε<1. A minimizing v exists by closedness and bounded sublevel sets.
+
+Dual and lower bound (lines 50–68)
+
+Split v=v^+−v^− with both parts nonnegative. The dual of minimizing
+the sum of their coordinates subject to A^T(v^+−v^−)=ell is
+max ell^T h subject to ||Ah||_∞≤1. For ell∈row(A), the primal is
+feasible and finite. Strong duality gives equality. Projecting a
+dual vector onto (ker A)^⊥ preserves feasibility and objective.
+On that subspace A is injective, so the feasible set is compact and
+there is a maximizing h, including when A is rank deficient.
+
+For x_±=±ηh, choose the single common report Y_e=exp(μ)L_e on every
+row. Its log reporting factor μ lies in both log intervals, centered
+at μ±η(Ah)_e with radius η. Thus the full operator or tensor reports
+are admissible at both physical metrics. Both metrics and the entire
+report tuple can be fixed before the private seed is drawn. For the
+random output T on that input, the sum of the two expected absolute
+errors is at least |ell^T x_+−ell^T x_−| by the triangle inequality.
+Taking the larger of the two gives the dual lower bound η ell^T h.
+
+Target and noise quantifiers (lines 25–34 and 70–75)
+
+On the fixed physical ball, exact reports determine Ax because every
+baseline is nonzero. A real linear target is identifiable exactly
+when ell∈row(A)=(ker A)^⊥. For each such target, equality in (1) is
+proved whenever η||h||_2<R for the chosen dual maximizer. With A
+and R fixed the threshold can also be taken uniformly over targets
+using the maximum norm on the projected dual feasible set. The zero
+target has zero risk for every admissible ε, and identifiable targets
+have zero risk at ε=0. On a bounded ball, small ε is needed for the
+general equality claim, since the constant zero estimator always has
+risk at most R||ell||_2.
+
+For each ell outside row(A), take a unit h∈ker A with ell^T h≠0
+and any fixed 0<b<R. Both ±bh give Y_e=L_e exactly on every row.
+The same fixed pair is admissible for every 0≤ε<1, and any estimator
+has worst-case expected absolute error at least b|ell^T h|>0. This
+lower bound holds separately on each branch, with b chosen inside
+its realized ball. The positive bound is per target and ball.

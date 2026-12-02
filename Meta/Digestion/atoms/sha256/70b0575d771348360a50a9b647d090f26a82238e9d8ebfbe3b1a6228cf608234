@@ -1,0 +1,4 @@
+## 9. Directed Calderón measurement graphs
+
+Let $(M,g)$ be smooth, compact and connected, with smooth boundary and dimension $n\ge3$. Fix a real $\lambda$ outside the Dirichlet spectrum of $-\Delta_g$. Choose nonempty relatively open boundary patches $U_1,\ldots,U_m$ with pairwise disjoint closures whose union of closures leaves a nonempty open unmeasured region. A loopless directed graph $G$ has these patches as vertices. Every vertex is incident to at least one arrow. An arrow $i\to j$ measures the full cross operator from global $H^{1/2}$ Dirichlet inputs on $U_i$ to the output tested on $U_j$, with the common reference spaces and either of the two output conventions of Theorem 6.1. Work with $\widehat g=c^4g$ where $w=c^{n-2}>0$ is smooth and $\Delta_gw=\lambda(w^{(n+2)/(n-2)}-w)$. Theorem 6.1 transfers spectral admissibility at $\lambda$ to $\widehat g$.
+
