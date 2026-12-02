@@ -1,0 +1,575 @@
+An all-prime one-face Smith/CSS obstruction with bounded occurrence
+
+This is an ordinary mathematical proof, with a finite simplicial replay,
+not a Lean verification. Fix a prime p, k>=2, and 1<=j<k. All physical
+coordinates of the original 94-edge cap-55 mask G are retained. The
+original three edges of each named circle x_i are retained; its anchor
+tree is expanded to accommodate the new auxiliary circles. No claim of
+literature-wide novelty is made.
+
+Put
+
+  d=floor(log_2 p), h=popcount(p)-1, g=d+h, r=3g-1,
+  M=kr, N=M+1, Q=M+18, L=M+23.                         (1)
+
+There is a connected pure simplicial complex X, and an absent triangle
+f_j on the original three-edge circle x_j, with the following properties.
+Write X+=X union {f_j}, F+=|X+(2)|. The graph is unchanged by this addition.
+
+  H_1(X;Z)=Z/(p^k)[u],       [z]=p^(k-1)H(z)[u] for z in Z_1(G;Z),
+  H_1(X+;Z)=Z/(p^j)[u].                                  (2)
+
+One fixed Z/(p^k)-valued character cochain a on this graph reduces, for
+1<=t<=k, to translations alpha_t on p^t sheets satisfying
+
+  delta_(X+)(alpha_t)=0                 if t<=j,
+  delta_(X+)(alpha_t)=1/F+              if j<t<=k.          (3)
+
+For every flat permutation cochain beta on the SAME p^t sheets, with
+arbitrary vertex frames and arbitrary monodromy, and j<t<=k,
+
+  d_w(alpha_t,beta) >= 2Lr(t-j)/(3F+),
+  w(e)=deg_(X+)(e)/(3F+).                                 (4)
+
+The exact face count and a convenient universal bound are
+
+  F+=1+2(98+4M)L+sum_(word w)(3 ell_w-2),
+  2(98+4M)L < F+ <=17M^2+534M-108r+12180
+                      <=90(M+2)L.                        (5)
+
+In particular, j=1,t=k gives d_w>=1/405 uniformly in p and k, while
+delta=1/F+ tends to zero whenever k log p tends to infinity. Every
+same-sheet linear repair constant is at least 2Lr(k-1)/3. The bounds on
+the ACTUAL simplices, before and after adding f_j, can be chosen as
+
+  graph degree <=66, triangles per vertex <=92,
+  triangles per edge <=22.                                (6)
+
+The local dimension p^t is not bounded. Bounded degrees mean support
+locality of qudit checks, not constant binary implementation cost.
+
+1. Pinned inputs and their precise scope
+
+The physical mask, scalar gain H, mixed presentation, binary digit
+construction and scalar readout policy are taken from:
+
+  [S] fd4722366d4e3e493c8d5f871b81bc42c405f810,
+      docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md,
+      Theorems 5 and 7.1.
+  [A] 1fb1eb6a913e3abc5346d7ce6633860e3d23cfff,
+      same path, Section 9, for the two prescribed connector loops.
+  [C] 0eb2cdf737808d87d55a73e343caeb00c5366ae0,
+      docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md,
+      Sections 2, 4--6, for the genuine cylinder/discs and weights.
+  [R] 728159588d58543fde440cb4903485d53f63728d,
+      same path, Theorem 10.1, for random integral deletion.
+
+These are pinned reads in the canonical source-theories repository
+/Users/macstudio/omega/trureturing-source-theories. The starting local
+proof is ../smith-css-log-section-next/proof.txt and its independent
+audit is ../smith-css-log-section-next/audit.txt. Source pin [C] is a
+prime-3 specialization; its unmodified polynomial in k does not apply
+to the larger circuits here.
+
+G has 78 vertices, 94 edges and cycle rank 17. Each of the five source
+rows has four paths U,P,L,Q of lengths 4,5,4,5; there are four physical
+verticals. A connected gain-zero tree has 77 edges. Choose it as in [C]
+so that two fundamental loops s,v have gains one and lengths 9,11.
+The other loops gamma_a have gains a_a in {0,1} and length <=155.
+The 17 mask words, with x'=x_(k-1), remain exactly
+
+  (sv)^2 s^(-3) (x')^(-1),   s^3 v^(-5) (x')^2,
+  gamma_a (x')^(-a_a)  (15 words).                          (7)
+
+In particular the two mixed words have 8 and 10 generator occurrences,
+not 9. Their abelian coefficient matrix on s,v is
+(-1,2;3,-5), of determinant -1. The prescribed flat A_5 connection is
+also retained: assign S,T to the two mask chords, with S,T,ST of orders
+3,5,2, and identity to every computational circle. All new equality and
+addition words evaluate to identity in this representation.
+
+The pinned statement of Theorem 7.1 assumes ODD p and k>=2. Its exact
+cap-55 physical readout extends to p=2,k>=2 by the coefficient argument
+in Section 8 below. The binary case is an extension of the proof, not
+an assertion that the pinned theorem already stated p=2.
+
+2. Distinct-input addition gates and equality chains
+
+First compute x^p by a positive straight-line program. Read the binary
+digits after the leading one. Double the current power, and if the
+next bit is one add one more copy of x. This uses g=d+h binary additions.
+Each gate has the form z=ab with formal relator a b z^(-1). The two
+input symbols can coincide for a doubling. All proper semantic powers
+are x^q with 1<=q<p; the last, and only last, output is x^p=y.
+
+Now split every occurrence of a semantic symbol in these g relators
+into a distinct port loop. Connect all ports for the same symbol by a
+path of equality relators q_l q_(l+1)^(-1). There are 3g total ports,
+g+1 semantic symbols, and therefore 2g-1 equality relators. Keep one
+input port as the ORIGINAL x, at an endpoint of its equality path,
+and keep the unique final-output port as the ORIGINAL y. All other
+3g-2 ports are fresh loops. Thus one multiplication stage has
+
+  fresh circles: 3g-2=r-1;
+  gate relators: g, all with three DISTINCT loops;
+  equality relators: 2g-1, each with two distinct loops;
+  relators altogether: r=3g-1.
+
+Each port occurs in one gate and at most two equalities. The designated
+input occurs in one gate and one equality; the designated output in
+one gate only. Across successive stages, each original internal x_i
+therefore has at most three arithmetic occurrences. Other arithmetic
+loops also have at most three. The fixed mask words add at most 18
+occurrences of x_(k-1); total occurrence remains bounded by 21 before
+addition and 22 after addition, independent of p,k. Equality chains are not needed to bound a word's
+length; they bound total generator occurrence across words.
+
+Eliminating equality ports identifies exactly the occurrences of each
+semantic symbol. Next eliminate the successive defined outputs. In an
+arbitrary group these become powers of the SAME input x, so the final
+equation is exactly y=x^p, with no commutativity assumption. Conversely
+any solution of y=x^p uniquely extends to all semantic powers and their
+ports. These are Tietze transformations fixing the original generators.
+Thus replacing every x_(i-1)^p x_i^(-1) by this circuit preserves the
+entire original group presentation on its named generators, including
+the subgroup relation, rather than merely its abelianization.
+
+For example p=2 uses x c y^(-1), x c^(-1), with c a fresh loop. It
+imposes y=x^2 with distinct gate inputs, r=2, and one new circle.
+
+There are N=kr+1 computational circles. Order their anchors along the
+path from the mask root so that x_i has position ir, indexed from zero.
+The r-1 new ports of stage i occupy positions (i-1)r+1,...,ir-1.
+The original three circle edges are unchanged by expanding this anchor
+tree. Write c_q for the circle at position q. For q in [(i-1)r,ir-1],
+
+  c_q = u^(a_q p^(i-1)) in pi_1(X),   1<=a_q<p.            (8)
+
+The excluded final output x_i has exponent p^i and is the input circle
+of the following group. The r circles in (8) are distinct and have
+p-adic valuation exactly i-1. Primality is used here. Applying the same
+argument with a composite base requires accounting for nonunits among
+proper intermediate coefficients; it is not an automatic extension.
+
+3. Actual realization, local degrees, and total faces
+
+Use the graph Gamma consisting of G and the N anchored three-edge
+circles. It has 94+4N=98+4M edges and maximum graph degree 8. As in [C],
+take Gamma times the integer interval 0,...,L and triangulate each edge
+square with one diagonal. Keep the mixed words at heights 6,7, the 15
+other mask words at heights 8,...,22, the M arithmetic words at heights
+23,...,M+22, and x_k last at height L=M+23. Thus every positive word
+height has at most one disc, and level zero has none.
+
+An occurrence means a FULL based excursion, with its stem retained.
+Circle c_q has excursion length lambda_q=2q+5. Realize each rim walk
+by the pinned private inner polygon, two strip triangles per rim edge,
+and an alternating-ear triangulation of the inner polygon. This gives
+exactly 3 ell_w-2 distinct triangles per disc. Only outer rim flags
+are identified. Consecutive rim vertices remain distinct; private
+vertices and their pairs prevent collapse or duplication of any other
+simplex. This is the genuine topological word attachment, not a cell
+count used as a surrogate for a simplicial count. The cylinder gives
+2(98+4M)L triangles. All edges are covered, so X is pure.
+
+For explicit local bounds, a cylinder vertex at an interior level has
+at most 3*8+2=26 neighbors and at most 4*8=32 incident triangles. Each
+based generator excursion visits any given vertex or edge at most
+twice. No word here has more than ten generator occurrences. Therefore
+a disc rim has at most c_v=20 visits at a vertex and c_e=20 traversals
+of an edge. It adds at most 2c_v graph neighbors and exactly 3c_v
+incident triangles to that rim vertex. A rim edge gains c_e triangles.
+An interior horizontal cylinder edge has two cylinder cofaces, hence
+edge degree <=2+20=22. Vertical cylinder edges have degree <=8 and
+diagonals degree two. A private inner vertex has at most four inner
+neighbors and three inner ear triangles, plus two outer neighbors and
+three strip triangles. Its graph degree and triangle incidence are
+both at most six. These facts give (6).
+
+At level zero the triangle on x_j is absent: cylinder faces span two
+levels and every disc face has private vertices. Adding it changes no
+edge or vertex, gives its boundary edges degree two, and increases
+triangle incidence only at three disc-free end-level vertices. The
+same global constants (6) continue to hold, without an extra +1 at
+the worst-case vertices.
+
+The arithmetic occurrence bound gives the total arithmetic rim length
+
+  sum ell_arith <=3 sum_(q=0)^M lambda_q -lambda_0-2lambda_M
+                =3M^2+14M.                               (9)
+
+Here x_0 has two arithmetic occurrences and x_k only one. Put D=M-r,
+the position of x_(k-1). The 15 individual mask words contribute at
+most 15(155+2D+5). The two mixed words together contribute at most
+149+3(2D+5). The terminal word has length 2M+5. Consequently
+
+  sum ell_w <=3M^2+52M-36r+2569.
+
+Substitution into the exact count in (5), including -2Q and the added
+face, gives 17M^2+534M-108r+12180. Since M>=4,r>=2, its difference
+from 90(M+2)(M+23) is
+
+  73M^2+1716M+108r-8040 >=208.
+
+This proves the upper bounds. The lower cylinder count proves
+F+=Theta((k log p)^2) for this construction, with absolute constants.
+
+IMPORTANT DEGREE DISTINCTION. The original pin [S] already uses
+y^2 x^b z^(-1), b in {0,1}, one word per height. Its stage input can
+occur in O(log p) different words, but these occur at different heights.
+It therefore already has a simplex degree bound independent of p,k.
+Equality chains strengthen PRESENTATION occurrence control; they do not
+repair an unbounded simplicial degree in the pinned cylinder.
+
+Indeed that simpler binary-prefix variant has d stages per multiplier,
+1+kd circles, kd+18 words and L_0=kd+23. The same explicit degree bounds
+apply. Its d-1 proper-prefix outputs per stage and original inputs give
+d(t-j) nonzero killed circles, hence 2L_0 d(t-j)/(3F_0+) as its Hamming
+bound. It too has no necessary 1/log p loss in normalized distance.
+
+4. Smith relation, the added face, and exact reduction detector
+
+Tietze elimination gives x_i=u^(p^i) in the fundamental group. The mask
+unit pivots, including the determinant -1 matrix of (7), give precisely
+the integral mask map in (2). The terminal word gives p^k[u]=0, with
+no other remaining abelian relation. Adding f_j imposes x_j=1, kills
+all x_i for i>=j and every stage-port power of them, and changes the
+integral quotient to Z/(p^j). This proves (2).
+
+Choose the character H_1(X;Z)->R_k=Z/(p^k), [u]->1. Tree normalization
+gives an actual edge cochain a whose cycle sum is this character.
+Reduce the SAME labels modulo p^t, 1<=t<=k. Every old face has sum
+zero, and the new triangle has sum p^j mod p^t. A nonzero translation
+has no fixed points, proving the EXACT defect (3), not just its support.
+
+The field cocycle a_1 is flat on X+. For t>j it has no flat lift as
+ADDITIVE TRANSLATION LABELS under R_t->F_p, even after vertex gauge:
+any flat b has p^j b(u)=0 in R_t, so b(u) is a multiple of p^(t-j)
+and reduces to zero, whereas a_1(u)=1. For t<=j the cochain a_t itself
+is flat. Equivalently, the reduction map
+
+  H^1(X+;R_t)=Ann_(R_t)(p^j) -> H^1(X+;F_p)=F_p
+
+is onto if t<=j and zero if t>j. This is exactly the detector's scope.
+It does not assert nonexistence of a flat permutation lift over quotient
+sheet sets: identify the R_t sheets with F_p x [p^(t-1)], respecting the
+quotient to F_p, and let the flat a_1 translate the first coordinate
+while fixing the second. This IS a flat permutation lift. These labels
+are not translations for the cyclic group structure on R_t.
+
+If fixed sheet count is desired for the Hamming comparison at every
+t<=k, let R_t act faithfully on R_k by r->p^(k-t)r. Every nonzero
+translation still moves all p^k sheets, so (3)--(4) remain valid. These
+actions need not commute with the usual sheet-reduction maps. Do not
+use the embeddings r->p^(k-t)r as a substitute for reduction-compatible
+additive label lifts.
+
+5. Hamming charge in descending simplicial weights
+
+Let b_e be the normalized Hamming discrepancy of alpha_t and an
+arbitrary flat beta on the same sheet set. The bi-invariant Hamming
+metric and its triangle inequality give, for a closed walk P,
+
+  sum_(edge occurrences in P) b_e >= d_H(alpha_t(P),beta(P)).
+
+For every group i=j+1,...,t, all r circles of (8) are trivial in
+pi_1(X+), while their source translations are nonzero modulo p^t,
+because their valuations are i-1<t. At every cylinder level ell the
+same statement holds up to conjugacy. Thus each such three-edge circle
+has sum b_e>=1. There are exactly B=r(t-j) selected bottom circles,
+and their (L+1) copies are pairwise edge-disjoint. We claim no exhaustive
+classification of all other potentially chargeable loops.
+
+Each horizontal edge has one cylinder coface in every adjacent band,
+irrespective of diagonal choice. Set tau_ell=1 at ell=0,L and 2 otherwise.
+Extra disc and new-face incidences are nonnegative, so ACTUAL descending
+weights give
+
+  d_w =sum_e deg_(X+)(e)b_e/(3F+)
+      >=sum_(ell=0)^L tau_ell B/(3F+)
+       =2LB/(3F+).
+
+This proves (4). No presentation-occurrence weight or uniform-edge
+weight was substituted. Flat comparison frames may be arbitrary,
+because holonomy on a null-homotopic loop is always identity, and a
+conjugated nonzero translation still moves every point.
+
+Combining (4)--(5) at j=1,t=k gives
+
+  d_w>=r(k-1)/(135(kr+2))>=1/405.
+
+Dividing by the exact defect gives the repair/defect ratio in the
+opening statement. These claims already compare to arbitrary flat
+same-sheet permutations; the label-reduction restriction applies only
+to the lifting detector in Section 4. In fact the source-path union
+bound and fixed-point padding argument of [C, Section 4] extend the
+same lower bound to flexible target sheet counts, but that stronger
+extension is not needed for the stated same-sheet result.
+
+For h_0>=1 one can instead use p^(h_0)a, 1<=t<=k. Its field reduction
+is the identity global frame, its defect is exactly one face iff
+t>j+h_0, and the same counting gives r(t-j-h_0) charged circles then.
+The identity itself is a flat additive lift of this field frame.
+Thus this variant exhibits a distant CHOSEN lift of a global frame,
+not failure of existence of all flat lifts.
+
+6. Which logarithms can and cannot disappear
+
+After q positive binary additions, the largest exponent starting from
+one is at most 2^q. Hence any such circuit computing p needs at least
+ceil(log_2 p) additions; our g satisfies this lower bound and g<=2d.
+Equality chains do not increase the exponent. Thus r=Theta(log p)
+and an O(1)-size bounded-letter positive circuit for arbitrary p is
+impossible. More generally a nonsingular square integer presentation
+matrix with row norm bounded by an absolute C has determinant at most C^rank by
+Hadamard, so torsion p^k needs Omega(k log p) rows. This latter statement
+has its stated bounded-norm/full-rank hypotheses; it is not an
+unqualified theorem about all encodings of the integer p.
+
+In the pinned FULL cylinder, both the number of graph edges and the
+one-word-per-height interval length are Theta(k log p), so its exact
+cylinder faces alone force Omega(k^2 log^2 p). The matching upper bound
+is (5). This log^2 face cost is unavoidable within this realization and
+schedule. It is not a lower bound for every possible local realization
+of the same algebraic relation.
+
+However, the normalized Hamming distance need not lose 1/log p.
+Counting only the t-j original circles discards r-1 witnesses per
+stage. Counting all ports yields B=r(t-j); that factor cancels the
+face-density dilution and gives the absolute 1/405 bound. The logarithm
+remains in construction size and the (growing) repair/defect ratio,
+not as a loss in the positive normalized distance or in local degrees.
+
+7. Prime-power CSS, logical order, and exact erasure thresholds
+
+For any t>=1, now WITHOUT assuming t<=k, put R_t=Z/(p^t) and a p^t-level
+qudit on each actual edge. Use vertex coboundaries as X checks and
+signed triangular boundaries as Z checks. The chain identity makes
+them commute. Since the graph cycle lattice has an integral basis,
+the presentation reductions give
+
+  H_1(X;R_t)=Z/(p^min(k,t)),
+  H_1(X+;R_t)=Z/(p^min(j,t)).                              (10)
+
+The joint +1 code dimensions are p^min(k,t) and p^min(j,t). These can
+be proper divisors of the physical qudit dimension; no vector-space
+rank argument over the composite ring is being assumed.
+
+Let c_j be the oriented cycle on the ORIGINAL three bottom edges of
+x_j. Before addition its Z logical order, modulo stabilizers/scalars,
+is EXACTLY
+
+  ord Z(c_j)=p^max(0,min(k,t)-j).                           (11)
+
+The class is p^j[u] in (10). For t<=k its commutation with X(a_t) is
+exp(2 pi i p^j/p^t), of precisely the claimed order when t>j. For
+t>k use the character u->p^(t-k) in R_t, not the invalid character
+u->1; the phase then has order p^(k-j). Conversely multiplication by
+the order in (11) makes c_j a face boundary over R_t, proving the upper
+order bound as well. After addition Z(c_j) itself is a face check.
+
+For completeness the erasure argument does not rely on a field pairing.
+A cycle supported on these three edges is a multiple of c_j, by
+conservation at its three vertices. A cocycle supported there evaluates
+to zero on the edge-disjoint circle u. All graph cycles modulo face
+boundaries are generated by u, so it evaluates to zero on every graph
+cycle. On a connected graph a cochain with zero cycle evaluations is
+a vertex coboundary, over ANY coefficient ring. Thus supported X
+centralizers are stabilizers. A supported Z centralizer is a stabilizer
+exactly when its class vanishes. The same proof for G uses lifting of
+modular graph cycles to integral cycles, the image p^(k-1)H(z)[u], and
+the gain-one connector for necessity. Noncentralizing Paulis have zero
+compression to the code, and centralizing ones have scalar compression
+precisely in the cases just identified. Supported Paulis span the full
+erased operator algebra, proving exact correctability:
+
+                         BEFORE X              AFTER X+
+  three edges of c_j     iff t<=j               every t>=1
+  original 94 edges G    iff t<=k-1             every t>=1. (12)
+
+For X+ the erased cycles vanish since j<=k-1, and u remains an off-mask,
+off-c_j generator. This checks the X and Z halves separately.
+
+Vertex X checks have support <=66; face Z checks have support three;
+each qudit meets two vertex checks and at most 22 face checks. At
+t>j the pre-addition code has a nontrivial three-edge logical, hence
+its corresponding Pauli distance is at most three. A large
+repair/defect ratio is not a claim of large code distance. The field
+case t=1 encodes one p-level qudit on both complexes and corrects both
+erasures; these facts alone do not imply lifting or repair stability.
+
+8. Physical cap 55, including the binary prime
+
+The physical circulation, gain, 94-coordinate mask, four static
+substitution budget and each-coordinate-once rule are unchanged.
+For odd p,k>=2, exact adaptive hard cap 55 for H, p^(k-1)H and their
+zero tests is [S, Theorem 7.1]. For p=2 the same proof applies, as
+follows; this is the additional coefficient-group check.
+
+The screen, reservation, circulation-support and local-budget arguments
+use only addition/subtraction, incidence coefficients +/-1, equality
+tests, and discrepancy counts. Incidence recovery divides only by
++/-1. They never divide by two, require two units to have a unit sum,
+or infer a sign difference to be nonzero. Equal and distinct reply
+branches are kept separate, so fewer distinct replies in characteristic
+two eliminate branches rather than invalidate the policy.
+
+The local potential-system verifier in [S] has the same coefficient
+property. A forced difference is an integral linear form in observed
+replies. Its branches() declines a probe unless every pair of forced
+forms has a difference already recorded as NONZERO by an actual
+disequality. Free-component equations solve with unit coefficient.
+Therefore it does not infer distinctness from merely different formal
+expressions; torsion-induced collisions are allowed. A leaf determines
+one formal target in every surviving family, hence one evaluated target
+over R_t. This makes the local cap certificates sound over the binary
+prime powers as well. All other steps in the global 55-query upper
+bound have the same unit/equality property.
+
+The sharpness witnesses have gain +/-1, not +/-2: their two paths have
+opposite gain STATUS (one gain-one path and one gain-zero path).
+The alternative equal-gain circuit has gain 1-1=0. These witnesses
+and the adversarial prefix count remain valid over Z/(2^k), and the
+scaled unit gain 2^(k-1) is nonzero. Thus the same lower cap 55 holds.
+This proves the binary extension for k>=2 without assuming that the
+pinned theorem was stated over all primes.
+
+This cap refers to the physical scalar problem. Before addition at
+modulus p^k the mask's ambient class is the same nontrivial scalar
+p^(k-1)H, so the cap transfers to it. After addition all ambient mask
+classes vanish: that CLASS target has optimal query count ZERO. The
+physical H readout still has cap 55. Likewise, at smaller moduli where
+the pre-addition mask class already vanishes, its zero class is not
+an exact-cap-55 target.
+
+9. QEC and local-to-global transfer: valid implications and missing bridges
+
+There is a direct, metric transfer lemma. Suppose a larger pure
+simplicial complex Z contains the audited cylinder circles and bands,
+keeps their old relations and the filling of x_j, and the chosen source
+cochain extends with no additional defective faces. Every selected
+circle remains null-homotopic for a flat target. Its source holonomy
+remains fixed-point-free, and its old cylinder incidences persist.
+Writing F_Z=|Z(2)| gives
+
+  delta_Z=1/F_Z,  d_(w_Z)>=2Lr(t-j)/(3F_Z),
+  d_(w_Z)/delta_Z>=2Lr(t-j)/3.                             (13)
+
+The ratio survives exactly. A positive absolute distance additionally
+requires control of F_Z/F+, since additional faces dilute the
+descending probability measure. If extra defective faces occur, their
+actual moved fractions enter delta_Z; (13)'s exact ratio does not
+survive automatically. Nor does the selected source necessarily extend:
+in the additive setting its old character must lie in the image of
+H^1(Z minus f_j;R_t)->H^1(X;R_t). This extension condition is essential.
+Bounded new incidences are needed if one also wants to retain locality.
+
+The analogous exact QEC transfer requires BOTH (i) every erased cycle
+has zero ambient R_t-homology image, and (ii) every cocycle supported
+on the erased edges is a coboundary. A sufficient condition for (ii)
+is that off-erasure cycles generate ambient H_1, as u does here.
+Checking only the Z-cycle image does not establish correctability.
+A homotopy equivalence retaining those supports and the off-erasure
+generator preserves the argument; arbitrary attachments need not.
+
+In particular bounded simplex degree, a prescribed flat A_5 factor,
+correctability of the physical mask, and even correctability of c_j
+over the field do not imply an additive field-to-ring lift or a uniform
+permutation Hamming repair rate. The family above simultaneously has
+all these inputs and the exact failures (3)--(4). This does not refute
+a local-to-global theorem with an additional quantitative expansion,
+overlap, character-extension or spectral hypothesis. Such hypotheses
+must be checked on the actual simplices.
+
+There is an explicit spectral obstruction for the diagonal choice in
+replay.py (the same edge orientation is used at every height). At height
+one, a private degree-two vertex of an anchor circle has no word disc
+in its star. Its link consists of two length-three paths joining the
+downward and upward vertical directions, hence is C_6. Its second
+normalized-adjacency eigenvalue is cos(2 pi/6)=1/2. In particular the
+strict link hypothesis lambda<1/2 used by the spectral local-to-global
+argument in [R, Section 12] FAILS for this explicit realization. That
+spectral transfer theorem cannot be invoked here merely from bounded
+degrees. The replay checks the actual six-vertex link; the displayed
+eigenvalue follows exactly from the cycle spectrum.
+
+There is also an exact limitation on the retained A_5 transport data.
+Every homomorphism pi_1(X)->A_5 sends u to an element of order dividing
+p^k. The nonidentity element orders in A_5 are 2,3,5, so that image has
+order dividing p, and x_j=u^(p^j) maps to identity for every j>=1.
+Consequently EVERY flat A_5 cochain on the common graph is flat on X
+if and only if it is flat on X+. The pure A_5 flat transport sets are
+identical, while the three-edge CSS erasure changes status for t>j.
+Readouts depending only on those edge transports cannot determine this
+change. This statement does not cover dynamics that directly takes
+the added face as a separate input.
+
+The cyclic information can be displayed along with the nonabelian
+factor: use the flat pre-addition action of A_5 x R_t on 5p^t sheets,
+with u->(1,1), s->(S,p^(k-1)), v->(T,p^(k-1)), and the remaining mask
+loops assigned their gains in the second coordinate (t<=k). The mixed
+words close in both factors, and the new face has holonomy (1,p^j).
+Its cutoff and moved fraction are exactly (3), and every selected
+circle in the Hamming proof still has fixed-point-free source and
+identity target holonomy. Thus the same (4) holds for this product
+source. The companion nonabelian-css-supplement.txt gives the pure-A_5
+blindness and augmented-action argument; no general nonabelian
+non-liftability claim follows from the additive reduction detector.
+
+For comparison, on the SINGLE high-probability event in [R, Theorem
+10.1], X_rand~Y(n,n^(-3/4)) has H_1(X_rand-D;Z)=0 simultaneously for
+every |D|<d_min. Therefore every additive flat cochain on the survivors,
+with any abelian coefficients, is a vertex coboundary and stays flat
+on every added triangle of the complete graph. This excludes the
+additive detector above simultaneously for ALL primes and prime powers,
+including those selected after observing the random sample. The
+reason is the integral cycle quotient, not a field-only test.
+
+At |D|=d_min, the only nonzero quotient occurs for the complete star
+of a minimum-degree edge, when it is Z on that edge coordinate. A
+translation cochain with positive defect on at most d_min faces thus
+has exactly d_min defective faces, and after a vertex gauge is
+supported on that edge. Its exact same-sheet repair cost is
+d_min/(3|X_rand(2)|)=delta/3, even against arbitrary flat permutations:
+changing that edge attains the value, and the triangle Hamming
+inequality summed with actual descending weights gives delta<=3d_w.
+At such a deletion the corresponding ring CSS code has dimension p^t;
+below threshold it has dimension one. The integral quotient is free,
+so no hidden prime-power torsion changes these statements.
+
+This random integral event excludes single-face additive puncture
+detectors. It does
+not exclude detecting nonabelian actions with trivial abelianization,
+nor settle arbitrary noncommuting permutation repair above that defect
+range. There is no automatic embedding/extension or spectral bridge
+from the sparse bounded-degree cylinders to this dense random model.
+
+10. Finite replay and delivery boundary
+
+replay.py independently constructs an allowed gain-zero tree, the
+unchanged physical mask, all distinct ports and equality chains, every
+cylinder triangle, and every strip/ear simplex. It assigns the character
+to actual edges, checks all old face sums, absence and uniqueness of
+f_1, exact reduced defect, port exponents, exact face count, degree
+bounds, the actual cylinder-degree charge on every selected loop, and
+the six-cycle link at an empty cylinder height.
+It does not replace the general proofs, certify the symbolic scalar
+query policy anew, or claim a fresh Lean/kernel audit.
+
+Python 3.12 replay passed for:
+
+    p   k   g   r    L     F+      max graph/vertex-face/edge-face
+    2   2   1   2   27    7754             38 / 54 / 12
+    3   3   2   5   38   16008             38 / 54 / 12
+    5   3   3   8   47   25413             38 / 54 / 12
+   17   2   5  14   51   30026             38 / 54 / 12
+  257   2   9  26   75   69578             38 / 54 / 12
+
+The smaller observed degrees belong to this particular tree/diagonal
+choice; the universal bounds are (6). The independent mathematical
+checks covered the cylinder incidences, port count, subgroup relation,
+prime-power CSS argument and the coefficient-group cap extension.
+Canonical repositories were used only for pinned reads. No new
+worktree, Lean build, repository source modification or remote write
+was used. Only this proof, the reusable replay and its result data are
+retained in the separate research directory.

@@ -1,0 +1,11 @@
+## 23. All-prime one-face obstruction with bounded occurrence
+
+This batch returns to the original deterministic Smith–CSS mask of Sections 2–6. It retains its 94 physical edges and the original three edges of every named circle; the anchor tree is expanded for auxiliary circles. It adds one triangle on the original circle $x_j$, rather than puncturing the terminal disc. Fix a prime $p$, $k\ge2$ and $1\le j<k$, and put
+
+$$
+d=\lfloor\log_2p\rfloor,\quad g=d+\operatorname{popcount}(p)-1,\quad
+r=3g-1,\quad M=kr,\quad L=M+23.
+$$
+
+Here $R_t=\mathbb Z/(p^t)$, and $G$ denotes the original physical mask with scalar gain $H$. The construction uses the binary-digit presentation of *Shared Edge Theta Smith Readouts*, Theorem 5, with occurrence-splitting equalities. It preserves the mixed mask words and the specified flat $A_5$ factor. The prime-three counts in Section 6 are not reused as all-prime counts. [Pinned digit presentation](https://github.com/the-omega-institute/trureturing-source-theories/blob/fd4722366d4e3e493c8d5f871b81bc42c405f810/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md) · [Full proof, Sections 1–3](../smith-arbitrary-prime-bounded-degree-20261202/proof.txt)
+

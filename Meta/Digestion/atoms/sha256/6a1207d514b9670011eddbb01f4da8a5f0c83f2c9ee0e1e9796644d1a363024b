@@ -1,0 +1,39 @@
+**Theorem 23.1 (All-prime bounded-occurrence simplicial separation).** There is a connected pure simplicial complex $X$ and an absent triangle $f_j$ on the original three-edge circle $x_j$ such that $X^+=X\cup\{f_j\}$ has the same graph and
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/(p^k)[u],\qquad
+[z]=p^{k-1}H(z)[u]\quad(z\in Z_1(G;\mathbb Z)),\qquad
+H_1(X^+;\mathbb Z)=\mathbb Z/(p^j)[u].
+$$
+
+In the fundamental group $x_i=u^{p^i}$ and $u^{p^k}=1$. Every arithmetic generator has at most three arithmetic occurrences. The fixed mask contributes at most eighteen further occurrences of $x_{k-1}$. Before and after adding $f_j$, the actual graph degree is at most $66$, the number of incident triangles at a vertex is at most $92$, and the number at an edge is at most $22$, independently of $p,k$.
+
+Write $F^+=|X^+(2)|$. One fixed $R_k$ character on the common graph, with $u\mapsto1$, reduces to translation cochains $\alpha_t$ on $p^t$ sheets for $1\le t\le k$. With uniform present-face measure and its actual descending edge measure $w(e)=\deg_{X^+}(e)/(3F^+)$, their defects are zero for $t\le j$ and exactly $1/F^+$ for $j<t\le k$. For every arbitrary flat permutation cochain $\beta$ on the same $p^t$ sheets, including arbitrary frames and monodromy, one has
+
+$$
+d_w(\alpha_t,\beta)\ge\frac{2Lr(t-j)}{3F^+}\qquad(j<t\le k).
+$$
+
+The full based rim lengths $\ell_w$ give the exact count and bounds
+
+$$
+\begin{aligned}
+F^+&=1+2(98+4M)L+\sum_w(3\ell_w-2),\\
+2(98+4M)L&<F^+\le17M^2+534M-108r+12180\le90(M+2)L.
+\end{aligned}
+$$
+
+In particular $j=1,t=k$ gives $d_w(\alpha_k,\beta)\ge1/405$ uniformly over all primes and $k\ge2$, while the defect tends to zero when $k\log p\to\infty$. Every same-sheet linear repair coefficient is at least $2Lr(k-1)/3$ in this specialization. The local qudit dimension is allowed to grow; this is not a fixed-dimension family.
+
+**Proof.** A positive binary program for $x^p$ uses $g$ additions. Split all its $3g$ input/output occurrences into distinct port circles. There are $g+1$ semantic symbols, so linking equal ports by paths uses $2g-1$ equality relators. Keep an endpoint input port as the original $x$ and the unique final output as the original $y$. The stage has $r=3g-1$ relators and $r-1$ fresh circles. Every port occurs once in a gate and at most twice in equalities. The designated input has two occurrences, and the final output one, giving at most three across consecutive stages. Each gate now uses three distinct circles. Eliminating equalities and then successive outputs gives exactly $y=x^p$ in every group: all intermediate values are powers of the same input, without a commutativity assumption. Conversely these powers uniquely solve the auxiliary relations. For $p=2$ the stage is $xcy^{-1},xc^{-1}$, so $r=2$.
+
+There are $M+1$ circles $c_q$, ordered along the expanded anchor path, with $x_i$ at position $ir$. For stage $i$, the $r$ circles at positions $(i-1)r\le q<ir$ represent $u^{a_qp^{i-1}}$ with $1\le a_q<p$. Their valuations are exactly $i-1$ by primality. The final output is excluded from this block. The unchanged mixed words are $(sv)^2s^{-3}x_{k-1}^{-1}$ and $s^3v^{-5}x_{k-1}^2$, with eight and ten occurrences. Their abelian matrix on $s,v$ has determinant $-1$. Its unit pivots and the other fifteen mask words give the displayed mask image and leave only the terminal relation $p^k[u]=0$. Filling $x_j$ replaces this quotient by $\mathbb Z/(p^j)$.
+
+The bottom graph has $98+4M$ edges and maximum degree eight. Use its triangulated cylinder through levels $0,\ldots,L$, retaining the full based excursions of length $\lambda_q=2q+5$. Attach the mixed discs at heights six and seven, the other mask discs at heights eight through twenty-two, the $M$ arithmetic discs at heights twenty-three through $M+22$, and the terminal disc at height $L$. Each height has at most one word disc. The private inner polygon, two strip triangles per rim edge and alternating ears of Section 2 give exactly $3\ell_w-2$ distinct simplices. Private vertices prevent collapse or duplicate simplices even when the outer rim revisits an edge. Every edge has a coface. At level zero the triangle $f_j$ is absent and its addition changes neither vertices nor edges.
+
+An interior cylinder vertex has at most $26$ neighbors and $32$ triangle incidences. A word has at most ten generator excursions; each visits any vertex or edge at most twice. Thus a word disc adds at most forty neighbors and sixty triangle incidences at a rim vertex, and at most twenty cofaces at a rim edge. The two cylinder cofaces give the edge bound $22$. Private vertices have degree and triangle incidence at most six. The added triangle lies at a disc-free end level, so the same global bounds apply. The arithmetic rim lengths sum to at most $3M^2+14M$. Adding all mask and terminal words gives $\sum_w\ell_w\le3M^2+52M-36r+2569$. There are $M+18$ words. Substitution proves the polynomial bound; its difference from $90(M+2)L$ is $73M^2+1716M+108r-8040\ge208$.
+
+Tree normalization realizes the character on actual edges. All old faces have zero sum, and the new face has sum $p^j$ modulo $p^t$. A nonzero translation moves every sheet, giving the exact defect. For $i=j+1,\ldots,t$, all $r$ stage-$i$ circles are killed in $\pi_1(X^+)$, but their source translations are nonzero. Every cylinder-level copy therefore has total normalized edge discrepancy at least one against any flat target, by the bi-invariant Hamming triangle inequality. These $r(t-j)(L+1)$ three-edge copies are edge-disjoint. Their actual cylinder incidences at successive levels are $1,2,\ldots,2,1$, summing to $2L$. Extra disc incidences are nonnegative. Weighting by $\deg(e)/(3F^+)$ proves the asserted bound. At $j=1,t=k$ it is at least $r(k-1)/(135(kr+2))\ge1/405$, since $r(2k-3)\ge2$. This charges auxiliary circles as well as original ones; discarding them would introduce an unnecessary logarithmic loss. [Full proof, Sections 2–6](../smith-arbitrary-prime-bounded-degree-20261202/proof.txt)
+
+The full-cylinder construction has $F^+=\Theta((k\log p)^2)$: both its graph size and its one-word-per-height length are $\Theta(k\log p)$. A positive binary program requires at least $\lceil\log_2p\rceil$ additions, since each addition at most doubles the largest exponent. These size statements concern the stated encoding and realization, not all possible realizations. The earlier unsplit binary-prefix construction already has bounded simplex degrees because different words occupy different heights; equality chains strengthen presentation occurrence control. Counting its proper-prefix circles also removes the apparent logarithmic distance loss. No composite-base version follows automatically, since proper intermediate coefficients need not be units.
+
