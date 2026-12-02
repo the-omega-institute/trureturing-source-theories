@@ -1,0 +1,14 @@
+## 148. Two-support rigidity after the all-copy cardinality bounds
+
+This append follows [Theory #251](https://github.com/the-omega-institute/trureturing-source-theories/pull/251), merged at `23128213d7d4fe2b341ef52daae6a48bc9548211`, using exact read-only Theory dev `8f34b88162897031655613a6c3d0b5f0b73c450b`. The predecessor has 80,269 bytes and SHA-256 `d5bd158335c6ce3560a3129fe542558ae32a7f2659e4d44358167c7a92cd6533`. All predecessor bytes, claims, attribution and #251's existing bounds are retained. This batch sharpens the midpoint cap for every $N\ge2$, the arbitrary-center cap at $N=2$, and the moving-support rate at fixed $N=2$, then certifies three actual supports at $N=3$.
+
+Use Proposition 144.1 with known fixed $0<q<1$, $N\ge2$, $c=q^{2/N}$, $y=\sqrt{1-c^2}/2$, $b=1-2m/N-1/N^2$, and $p=(1-cb)/2$. The exact faithful physical domain is
+
+$$
+0<m<N-\frac1{2N},\qquad
+\frac{1-c+c/N^2}{2}<p<\frac{1+c}{2},\qquad
+p'(m)=\frac cN,\qquad \det H_+(p)=\frac{c^2(1-b^2)}4>0.
+$$
+
+The reduced source is $P_b=\operatorname{diag}((1+b)/2,(1-b)/2)$ and the returned targets are $T_\pm(p)=H_\pm(p)^{\otimes N}$. The two returned retained inputs coincide, with $r_k(p)=\binom Nk p^k(1-p)^{N-k}$. The source retained law instead has parameter $(1-b)/2$. Every physical decoder, after common flag removal, gives arbitrary complex density rows $A_k$ and $W(p)=\sum_k r_k(p)A_k$; conversely count measurement and these preparations, with flag restoration, give an actual physical decoder. All errors use the full trace norm. Write $M=(T_++T_-)/2$ and $d_N(p)=\|T_+-T_-\|_1/2$. The prescribed-reference natural-log loss remains exactly $-\log c$ per copy and $-N\log c=-2\log q$ in total. No asymptotic loss replacement is made.
+

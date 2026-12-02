@@ -1,0 +1,109 @@
+Two-support rigidity in the ordinary Petz flag family
+
+Fix the physical family and the exact binomial reduction established in
+Theory Continuation II §§144–146 and independently derived in
+../next-petz-all-n-unknown-support-audit-20261203/audit-result.txt.
+For fixed q,N let y>0 be the resulting constant off-diagonal entry and p
+range over the faithful supports. After the common reversible flag removal,
+the binomial input probabilities are r_k(p)=C(N,k)p^k(1-p)^(N-k), and the
+actual recovered sign targets are T_±(p)=H_±(p)^⊗N, where H_+(p) has
+diagonal (1-p,p) and off-diagonal y, and H_-=Z H_+ Z. A common decoder on
+this experiment has arbitrary density rows A_k in dimension 2^N and
+output W(p)=∑_k r_k(p)A_k. Reattaching the independent flag recovers the
+same distances for constructed decoders. For converses, tracing that flag
+out contracts every decoder error and preserves the pair distance.
+
+Theorem 1. For every N≥2, a single decoder can produce the midpoint
+M(p)=(T_+(p)+T_-(p))/2 at at most one faithful support. This cap is sharp.
+Moreover an explicit two-support lower bound holds for midpoint error.
+
+Proof. Take p_1<p_2. Put a_k=r_k(p_1), b_k=r_k(p_2), λ_k=b_k/a_k. All
+weights are positive, and λ_k is strictly increasing because its successive
+ratio is p_2(1-p_1)/(p_1(1-p_2))>1. Let Q_j project onto computational
+weight j and P_{jk}=Tr(Q_j A_k). This is column stochastic. The diagonal
+weight measurement on either recovered target, and hence on M(p), gives
+r(p) exactly. Set a'=Pa and b'=Pb. Expansion of squares gives the identity
+
+ Σ_{j,k} a_k P_{jk}(λ_k−λ_j)^2
+   = Σ_k a_k λ_k^2 − 2Σ_j b'_j λ_j + Σ_j a'_j λ_j^2.
+
+With a'=a and b'=b the right side vanishes. Strict separation of the
+λ_k then forces P=I. For a positive matrix, Tr(Q_j A)=0 implies A Q_j=0,
+by the square root of A. Consequently each A_k is supported entirely at
+weight k. Every output is weight block diagonal, whereas the midpoint's
+matrix element between u=00...0 and v=110...0 is
+c_0=y^2(1-p_1)^(N-2)>0 at p_1. The sign flip cancels on these even-parity
+words. This contradiction proves the cap, and a constant decoder preparing
+the midpoint at any one chosen support attains it.
+
+Let η=max_i ||W(p_i)−M(p_i)||_1, Λ=max_k λ_k and
+G=min_{j≠k}|λ_k−λ_j|>0. Data processing under weight measurement gives
+||a'−a||_1,||b'−b||_1≤η. The same expanded square proves
+∑_k a_k(1−P_{kk}) ≤ Kη for K=(2Λ+Λ²)/G². For each k, at least one of u,v
+is outside Q_k. Positivity and trace one imply
+|<u,A_k v>|≤sqrt(1−P_{kk}). Hence Cauchy–Schwarz proves
+|<u,W(p_1)v>|≤sqrt(Kη). Using the midpoint entry yields
+
+ η + sqrt(Kη) ≥ c_0,
+ η ≥ ρ = ((sqrt(K+4c_0)−sqrt(K))/2)^2 > 0.
+
+This holds for arbitrary quantum preparation rows, including complex ones.
+The finite experiment identity expresses strict classical randomization
+rigidity and transfers that constraint to an actual coherent matrix entry.
+
+Theorem 2. At N=2 the sharp cap for arbitrary decoders attaining the true
+recovered pair floor at both signs is one faithful support. At any two
+fixed distinct faithful supports, their maximal recovered pair-floor
+excess in the full trace norm is at least ρ²/32, where ρ is from Theorem 1
+with N=2. The source error is unrestricted.
+
+Proof. Fix p first and suppress it in the notation. Let J=Z⊗Z, T=T_+,
+D=T−JTJ, d=||D||_1/2, S=sign D. Average a common W with its conjugate by J.
+This averaging is valid simultaneously at all supports and cannot raise
+the maximum sign error. Thus assume JWJ=W. In the weight basis, the
+symmetric triplet has vectors e_0=00, o=(01+10)/sqrt(2), e_2=11. The
+remaining vector is the antisymmetric singlet. The target preserves the
+triplet and singlet, and the singlet cancels in D. Even-to-odd coupling
+of T on the triplet is √2 y (1−p,p)^t. Therefore D has exactly one
+positive and one negative eigenvalue. Their projections P_+,P_- are rank
+one and are exchanged by J. The full orthogonal complement belongs to
+ker D. This argument permits arbitrary output rows, without Schur
+compression or averaging under permutations.
+
+Put F=T−W. Then Tr F=0 and Tr SF=d since the odd part of T under
+conjugation by J is D/2. The full-norm recovered excess at p is
+ε=||F||_1−d≥0, and ||F||_1≤2. Write F=F_+−F_- for its spectral parts.
+Their defect satisfies
+
+ Tr[(I−P_+)F_+]+Tr[(I−P_-)F_-] ≤
+ Tr[(I−S)F_+]+Tr[(I+S)F_-] = ε.
+
+For A≥0 and an orthogonal projection P, the factorization
+A−PAP=(I−P)A+PA(I−P) and Hilbert–Schmidt Cauchy–Schwarz give
+||A−PAP||_1≤2 sqrt(Tr A · Tr[(I−P)A]). Thus with
+F_0=P_+ F_+ P_+−P_- F_- P_- one obtains
+||F−F_0||_1≤2 sqrt(||F||_1 ε)≤2 sqrt(2ε).
+The parity average of F equals M−W, while the parity average of F_0 equals
+(Tr F_0)(P_++P_-)/2 since the sign subspaces are exchanged and have rank one.
+Its trace norm is |Tr F_0|≤||F−F_0||_1 because Tr F=0. It follows that
+
+ ||W−M||_1 ≤ 4 sqrt(2ε).
+
+In particular exact attainment forces the parity-averaged decoder to
+produce the midpoint. Applying Theorem 1 at two distinct supports rules
+that out. The bound follows by applying both inequalities at the same
+two supports after common parity averaging and flag removal. The constant
+midpoint preparation at any single support attains the pair floor,
+since the two differences from it are ±D/2. This proves sharpness.
+
+Scope and reuse. Theorem 1 concerns the actual midpoint at every N ≥ 2.
+Theorem 2 treats all centers at N=2. Higher-spin faces can have nonzero
+parity-invariant directions with trace cancellation between sign pairs.
+Their arbitrary-center sharp caps remain open. The unrestricted ordinary
+Petz C(2)=6 remains open. The names N and C(2) refer to different counts.
+Main source pinned at 90d8466173547e793adedfead10f9ae2b7375399. The pinned
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean supplies petzBlocks and
+partialTracePetz_joint. D5/S3/DivergenceSupport/LogSumEquality.lean supplies
+the finite KL equality analogue via Mathlib.Analysis.Convex.Jensen. The
+quadratic identity above retains the explicit likelihood gap for the
+trace-norm consequence. This note is an analytic derivation.

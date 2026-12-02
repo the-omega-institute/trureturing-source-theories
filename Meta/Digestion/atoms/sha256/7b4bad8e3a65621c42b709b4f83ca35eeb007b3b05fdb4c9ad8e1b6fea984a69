@@ -1,0 +1,16 @@
+**proposition 150.1 (Scalar derivative region, including complex rows).** Set $\delta=xz-y^2$, $\tau=xz+y^2$, $a_v=2xz\delta/R^2$, $\beta=\delta(x-z)/R^2$, $\gamma=R^2-a_v$, and $\ell_k=k/z-(2-k)/x$. Then the exact coefficient is
+
+$$
+L=\min\left\{\left|\frac{2xz(x-z)}{R^2}-\sum_k\ell_k a_k\right|
++\left|(x-z)-\sum_k\ell_k u_k\right|\right\},
+$$
+
+where the minimum is over nonnegative $a_k,b_k,u_k$, $k=0,1,2$, satisfying
+
+$$
+\sum a_k=a_v,\quad \sum b_k=\gamma,\quad \sum u_k=\delta,\qquad
+a_k+b_k+u_k\le r_k,\qquad \sum_k\sqrt{a_kb_k}\ge|\beta|.
+$$
+
+Proof. In basis $(v,e,o,u)$, $e=(x00+z11)/R$, the midpoint is $\left[\begin{smallmatrix}a_v&\beta\\\beta&\gamma\end{smallmatrix}\right]\oplus[\tau]\oplus[\delta]$. Average rows under qubit interchange; this preserves the midpoint and both kernel objectives and removes $o$–$u$ coherence. For $X_k=r_kA_k$, write its even block as $\left[\begin{smallmatrix}a_k&c_k\\\overline c_k&b_k\end{smallmatrix}\right]$ and its singlet mass as $u_k$. Positivity gives $|c_k|\le\sqrt{a_kb_k}$ and its remaining mass is $o_k=r_k-a_k-b_k-u_k\ge0$. Conversely the scalar conditions permit real $c_k=\beta\sqrt{a_kb_k}/\sum_j\sqrt{a_jb_j}$ when the denominator is nonzero, and all zero otherwise. These positive blocks and masses sum to $M$ and have traces $r_k$. Their two derivatives are $\sum\ell_ka_k$, $\sum\ell_ku_k$. This proves exactness without losing any original complex-row freedom.
+

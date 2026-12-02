@@ -1,0 +1,598 @@
+INDEPENDENT ADVERSARIAL MATHEMATICAL REVIEW
+Date: 2026-12-03
+
+VERDICT: APPROVE.
+
+Section 4 has the correct exact first-order coefficient and the stated
+sharp linear/quadratic alternative for every fixed faithful physical
+interior p0 at N=2, with q fixed in (0,1) and p0-h,p0+h admissible.
+There is no missing complex-row freedom, kernel direction, or
+h-dependent-row correction to its coefficient. In particular L=0 is
+sufficient for an O(h^2) construction even when the minimizing rows lie
+on the boundary of the positive cone. The positive Omega(h^2) converse
+rules out an intervening higher-order regime. No substantive correction
+to either frozen input is required.
+
+The centered-likelihood improvement, the moving-kernel passage, and the
+conjugated-residual construction are verified independently below. The
+near-boundary singlet coefficient 2y^2/min(p0,1-p0)-1 is a correct lower
+bound, not generally the whole first-order coefficient. Further explicit
+evaluation is given only AFTER this verdict, in Part III below.
+
+This is an analytic review. No Lean execution or new formal verification
+is asserted. The constants are for the full trace norm, without a 1/2
+normalization. Conclusions are pointwise in fixed q,p0, not uniform as
+q or p0 approaches a singular boundary.
+
+INPUT IDENTITY AND CANONICAL SOURCE
+
+Frozen ../proof.txt:
+  6184 bytes
+  SHA-256 e45a8d0898d61c27e65b8130aae780664a503cd0a867c7b8379e5aea366e922e
+Frozen ../centered-support-scale.txt:
+  10984 bytes
+  SHA-256 d3ac11c2e87d9acd66dc9182b6df6dbea50a53d8fa1d33230abc1463fcd02d18
+
+Canonical repository: /Users/macstudio/omega/trureturing
+Pinned commit: 90d8466173547e793adedfead10f9ae2b7375399
+Read with GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git show:
+  D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean
+  SHA-256 e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9
+  D5/S3/DivergenceSupport/LogSumEquality.lean
+  SHA-256 32772ce8189032e99696a8fcc78c60ad39c58f0f928ebacee7ce701704f1fea7
+
+The first source defines the ordinary partial-trace Petz map and the
+literal block formula Q_i P X P Q_i, with Q_i=sqrt(T_i) and
+P=(sum_i T_i)^(-1/2). Its partialTracePetz_joint and refinement/error
+identities agree with the physical convention used in the submitted
+reduction. The second proves the finite log-sum equality characterization;
+it is background, not a formal proof of the new quantitative identity.
+Exact readbacks are retained in evidence/canonical-source-readback.txt.
+
+The already existing all-N audit and physical-floor audit were read for
+the physical-family context and attribution. The derivations below do
+not import their assertions about the new coefficient. In that physical
+construction c_N=exp(-2(-log q)/N), so at N=2 c=q and
+y=sqrt(1-q^2)/2. The review also works with an arbitrary fixed y in
+(0,1/2) on xz>y^2. Restrictions on physical m merely restrict the open
+interval of admissible p; all two-sided statements require p0+-h there.
+
+
+PART I. INDEPENDENT FINITE-DIMENSIONAL PROOF OF SECTION 4
+
+1. Exact decoder reduction and all symmetries used.
+
+After the common flag removal and basis change, the two retained
+recovered inputs coincide and have two-copy binomial weights
+
+  r(p)=((1-p)^2, 2p(1-p), p^2).
+
+At fixed count k the ordered retained strings have a uniform conditional
+law independent of p. Restricting any CPTP decoder to these three input
+states gives arbitrary 4-dimensional density rows A_k, and conversely
+counting then preparing A_k realizes every such row triple. Therefore
+W(p)=sum_k r_k(p) A_k is the exact all-decoder problem for recovered
+error with the source error unrestricted.
+
+Tracing the independent common output flag contracts error and leaves
+the target pair distance unchanged. Attaching that flag gives equality
+for a constructed row decoder. These two directions imply equality of
+the full physical minimax value and this row minimax value.
+
+Let J=Z tensor Z and let T(p)=H_+(p) tensor H_+(p), where
+H_+(p)=[[1-p,y],[y,p]]. The other target is JT(p)J. Replacing every
+row by (A_k+JA_kJ)/2 is one common physical modification, independent
+of p. Convexity bounds its error to either target by the maximum of
+the original two errors. Thus minimax values are unchanged on restricting
+to parity-invariant rows. The two sign errors then agree exactly.
+
+This argument does not assume that rows are real or permutation invariant.
+Optional further averages under qubit exchange and entrywise complex
+conjugation preserve the targets and all compressed derivative objectives;
+they are available but are unnecessary for the main proof. Preparing
+the entrywise conjugate of a fixed positive row is allowed and does not
+assert that transposition is a CPTP map on arbitrary input states.
+
+2. Explicit spectrum and moving rank-two kernel.
+
+For a variable p near p0 set x=1-p, z=p, R=sqrt(x^2+z^2), and define
+
+  e(p)=(x|00>+z|11>)/R,
+  v(p)=(z|00>-x|11>)/R,
+  o=(|01>+|10>)/sqrt(2),
+  u=(|01>-|10>)/sqrt(2).
+
+With M=(T+JTJ)/2 and H=(T-JTJ)/2, direct multiplication gives
+
+  H=alpha (|e><o|+|o><e|),       alpha=sqrt(2)yR>0.
+
+Thus H has eigenvalues alpha,0,-alpha, with rank-one projections
+P_+,P_- onto f_+=(e+o)/sqrt(2), f_-=(e-o)/sqrt(2), respectively,
+and rank-two kernel projection
+
+  P(p)=|v(p)><v(p)|+|u><u|.
+
+The floor is d(p)=||H(p)||_1=2alpha. The sign operator is
+S=P_+-P_-. Parity exchanges P_+,P_- and fixes P, with Jv=v,
+Ju=-u. In particular every parity-even Hermitian matrix C has
+
+  P C P = <v|C|v>|v><v| + <u|C|u>|u><u|.
+
+There is no complex off-diagonal kernel freedom: <v|C|u>=0 by parity.
+The other complex matrix elements are not assumed zero. All these
+projections are smooth, with bounded derivatives of every fixed order
+on a closed neighborhood of fixed interior p0. The two nonzero
+eigenvalues stay separated from zero there.
+
+In the even basis (00,11) and the odd basis (o,u), respectively,
+
+  M_even = [[x^2,y^2],[y^2,z^2]],
+  M_odd = diag(xz+y^2, xz-y^2).
+
+Faithfulness xz>y^2 makes M positive definite. Differentiating in the
+fixed computational basis and then compressing at p0 gives
+
+  <v|M'|v> = 2xz(x-z)/(x^2+z^2),
+  <u|M'|u> = x-z.
+
+These are exactly the two derivative moment targets in Section 4.
+They are fixed-vector compressions; differentiating the expectation
+<v(p)|M(p)|v(p)> without accounting for v'(p) would be incorrect.
+
+3. Exact kernel witness and a uniform midpoint stability estimate.
+
+For parity-even density W, write C=M-W and F=T-W=H+C. Since S is
+parity odd, Tr(SC)=0, so Tr(SF)=d. Consequently the full-norm excess
+epsilon=||F||_1-d is nonnegative.
+
+Let V=sign(P C P), extended by zero off P. The Hermitian matrix S+V
+has operator norm at most one because its summands act on orthogonal
+subspaces. Also Tr(VH)=0 and Tr(VC)=||PCP||_1. Trace-norm duality gives
+
+  epsilon >= ||P C P||_1.                              (1)
+
+For completeness, a uniform stronger conclusion about C itself is
+needed to pass to the midpoint constraint for h-dependent rows.
+Write F=F_+-F_- for its positive and negative spectral parts. Then
+
+  Tr[(I-S)F_+]+Tr[(I+S)F_-]=epsilon.
+
+As I-P_+ <= I-S and I-P_- <= I+S, the quantities
+a=Tr[(I-P_+)F_+] and b=Tr[(I-P_-)F_-] have a+b<=epsilon.
+For any A>=0 and projection Q, Schatten Cauchy--Schwarz applied to
+A-QAQ=(I-Q)A+QA(I-Q) gives
+
+  ||A-QAQ||_1 <= 2 sqrt(Tr(A) Tr[(I-Q)A]).
+
+Therefore for F0=P_+F_+P_+-P_-F_-P_-, scalar Cauchy--Schwarz gives
+
+  ||F-F0||_1 <= 2 sqrt(||F||_1 epsilon) <= 2 sqrt(2epsilon).
+
+Both sign projections have rank one, so if F0=a0 P_+-b0 P_-, its
+parity average is (a0-b0)(P_++P_-)/2, with trace norm |Tr F0|.
+As Tr F=0, |Tr F0|<=||F-F0||_1. The parity average of F is C.
+Contractivity of parity averaging now proves
+
+  ||C||_1 <= 4 sqrt(2epsilon).                         (2)
+
+No reality, triplet restriction, or kernel-coherence assumption was
+used. In particular exact parity-averaged attainment forces W=M.
+
+4. Lower bound uniform over h-dependent decoder rows.
+
+Let E(h) be the minimum over all row decoders of the maximum recovered
+pair-floor excess at p0-h,p0+h and both signs. A minimizer exists:
+the product of three density-matrix sets is compact, and the objective
+is continuous. The parity restriction leaves its minimum unchanged.
+A constant decoder preparing M(p0) shows E(h)=O(h), because M and H
+are locally Lipschitz and
+||H(p)+M(p)-M(p0)||_1-||H(p)||_1<=||M(p)-M(p0)||_1.
+
+Choose any h_n down to zero realizing liminf E(h)/h. Select minimizing
+parity-even rows A_{k,n}. After a subsequence they converge to rows
+A_{k,*}. Set W_n(p)=sum r_k(p) A_{k,n} and C_n(p)=M(p)-W_n(p).
+By (2), C_n(p0+-h_n)=O(sqrt(h_n)). The derivatives W_n' are uniformly
+bounded, since ||A_{k,n}||_1=1 and r_k' are uniformly bounded. Hence
+C_n(p0)=O(sqrt(h_n)), and the limiting rows obey
+
+  sum_k r_k(p0) A_{k,*}=M(p0).                         (3)
+
+Define an ambient 4-by-4 matrix-valued function
+
+  B_n(s)=P(p0+s) C_n(p0+s) P(p0+s).
+
+The endpoints act on different kernel subspaces, but all B_n(s) are
+operators in the SAME fixed ambient space, so their symmetric difference
+and the triangle inequality are legitimate. Inequality (1) gives
+||B_n(+-h_n)||_1<=E(h_n).
+
+The second derivatives B_n''(s) have a common trace-norm bound on a
+fixed neighborhood. Indeed P,P',P'' are bounded there, M is a fixed
+polynomial matrix, and every derivative through order two of W_n is
+a bounded scalar combination of the norm-one rows. Thus, uniformly n,
+
+  ||B_n'(0)-(B_n(h_n)-B_n(-h_n))/(2h_n)||_1=O(h_n).
+
+One direct proof integrates B_n'(s)-B_n'(0), whose norm is at most
+a common constant times |s|. It follows that
+
+  ||B_n'(0)||_1 <= E(h_n)/h_n + O(h_n).                (4)
+
+Writing P0=P(p0) and dot P=P'(p0), differentiation gives
+
+  B_n'(0)=dot P C_n(p0) P0
+       + P0 [M'(p0)-sum_k r_k'(p0)A_{k,n}] P0
+       + P0 C_n(p0) dot P.
+
+The first and last terms tend to zero by (2) and the preceding bounds.
+The middle term converges to the compressed derivative for the limiting
+feasible rows (3). Therefore its norm is at least
+
+  L = min_{A parity-even density rows, sum r_k A_k=M(p0)}
+      ||P0 [M'(p0)-sum r_k' A_k] P0||_1.
+
+Passing to the limit in (4) proves liminf E(h)/h>=L. This argument
+explicitly allows rows moving with h at any rate, even one slower than
+h. It does not silently assume C_n(p0)=O(h), and it does not freeze
+the kernel before differentiating. Approximate minimizers within o(h)
+give the same conclusion.
+
+5. Upper bound by conjugating the MOVING residual.
+
+The feasible set in the definition of L is nonempty and compact, so
+fix minimizing rows A_k. Let C(p)=M(p)-sum r_k(p)A_k. Then C(p0)=0,
+and for s=p-p0,
+
+  F(p0+s)=H(p0+s)+s C1+O(s^2),
+  C1=M'(p0)-sum r_k'(p0)A_k.
+
+All remainders here and below are in trace norm for fixed chosen rows.
+Let Q_a be the spectral projections of H0=H(p0), for eigenvalues
+lambda_a in {alpha0,0,-alpha0}, and define
+
+  Cdiag=sum_a Q_a C1 Q_a.
+
+For a!=b set
+  Q_a K Q_b = Q_a C1 Q_b/(lambda_b-lambda_a),
+and set all diagonal blocks of K to zero. Hermiticity of C1 implies
+K*=-K, and direct block multiplication gives
+
+  [K,H0]=C1-Cdiag.
+
+This division is only across distinct spectral values. The entire
+rank-two zero block is retained in Cdiag; no division inside it occurs.
+Thus complex off-diagonal entries cause no problem.
+
+Since H(p0+s)=H0+O(s), expansion of exp(sK) gives
+
+  exp(sK)[H(p0+s)+s Cdiag]exp(-sK)
+       = H(p0+s)+s C1+O(s^2).                        (5)
+
+This is conjugation of the moving H(p0+s), not replacement of the
+moving floor by ||H0||_1. Now write Q_a(s) for the smooth spectral
+projections of H(p0+s) and replace Cdiag by
+
+  Delta(s)=sum_a Q_a(s) Cdiag Q_a(s).
+
+As Delta(0)=Cdiag, Delta(s)-Cdiag=O(s), so (5) remains valid with
+Delta(s) in place of Cdiag. Unitary invariance and the Lipschitz
+property of the trace norm therefore yield
+
+  ||F(p0+s)||_1 = ||H(p0+s)+s Delta(s)||_1+O(s^2).      (6)
+
+Parity fixes C1 and Cdiag and exchanges Q_+(s),Q_-(s). Since these
+projections have rank one, the two corresponding compressed scalars
+c_+(s),c_-(s) of Cdiag are equal. For sufficiently small signed s,
+the positive block remains positive and the negative block negative.
+Their combined norm is EXACTLY
+
+  [alpha(s)+s c_+(s)]+[alpha(s)-s c_-(s)]=2alpha(s).
+
+The kernel contribution is
+
+  |s| ||P(p0+s) Cdiag P(p0+s)||_1
+     = |s| ||P0 C1 P0||_1+O(s^2)=|s|L+O(s^2).
+
+Combining this with (6), and using the exact moving floor
+d(p0+s)=2alpha(s), proves
+
+  epsilon(p0+s)=|s|L+O(s^2).
+
+The same fixed positive rows give a common physical decoder, and parity
+makes its other sign error identical. Thus E(h)<=hL+O(h^2). Together
+with Part I.4 this proves the asserted exact limit E(h)/h -> L.
+
+When L=0, the fixed minimizing rows already give O(h^2). In fact
+P0C1P0=0, parity makes the two other diagonal spectral blocks equal,
+and Tr C1=0 then makes both zero: Cdiag=0. No perturbation of boundary
+rows, positive-cone interiority, or additional tangent feasibility is
+required. The independent positive lower bound in Part II proves
+Theta(h^2). When L>0 the exact limit proves Theta(h) with coefficient L.
+
+
+PART II. LIKELIHOOD, QUADRATIC LOWER BOUND, AND SINGLET CHECKS
+
+6. Exact midpoint rigidity and its centered quantitative version.
+
+For any two fixed faithful supports p1<p2 let a_k=r_k(p1),
+b_k=r_k(p2), lambda_k=b_k/a_k, z_k=lambda_k-1. The ratios lambda_k
+are strictly increasing. Let Q_j be computational-weight projections,
+P_{jk}=Tr(Q_j A_k), a'=Pa, b'=Pb, and let eta be the maximum
+midpoint trace-norm error at the two supports. Each P column sums to
+one, and weight measurement gives ||a'-a||_1,||b'-b||_1<=eta.
+
+Expanding the square, with no approximation, gives
+
+  sum_{jk} a_k P_{jk}(z_k-z_j)^2
+   = sum_k a_k z_k^2 -2 sum_j (b'_j-a'_j)z_j
+                         +sum_j a'_j z_j^2.
+
+The right side vanishes for a'=a,b'=b. With
+Lr=max|z_k| and G=min_{j!=k}|z_k-z_j|, subtraction and the two l1
+error bounds show
+
+  sum_k a_k(1-P_{kk}) <= Kc eta,
+  Kc=(4Lr+Lr^2)/G^2.                                 (7)
+
+At N=2, M has the constant coherent entry <00|M|11>=y^2. For each
+positive trace-one A_k, at least one of 00 and 11 lies outside Q_k.
+The positive 2-by-2 minor bound gives
+|<00|A_k|11>|<=sqrt(1-P_{kk}). Scalar Cauchy--Schwarz and (7) give
+
+  |<00|W(p1)|11>|<=sqrt(Kc eta),
+  eta+sqrt(Kc eta)>=y^2.                              (8)
+
+This is valid for arbitrary complex entries. In the exact case the
+expanded square forces P=I, positivity forces each A_k entirely into
+weight k, and (8) becomes a contradiction. A constant preparation
+attains the midpoint at one support, proving the cap stated in proof.txt.
+The same exact argument at N>=2 uses the submitted even-parity entry
+y^2(1-p1)^(N-2). The uncentered estimate in proof.txt follows with
+K=(2 max lambda+(max lambda)^2)/G^2 and is also correct.
+
+For the sharp small-h lower bound use the centered Kc, not that
+uncentered K. At p1=p0-h,p2=p0+h,
+
+  lambda_k=1+2h ell_k+O(h^2),
+  ell_k=k/p0-(2-k)/(1-p0).
+
+Writing x=1-p0,z=p0 gives adjacent ell gaps 1/(xz), so
+
+  Lr/h -> 4/min(x,z),    G/h -> 2/(xz),
+  h Kc -> kappa=4xz max(x,z)>0.                       (9)
+
+The positive solution of (8) is
+
+  eta >= rho_c(h)
+      = ((sqrt(Kc+4y^2)-sqrt(Kc))/2)^2,
+  rho_c(h)/h -> y^4/kappa.
+
+For parity-averaged rows (2) says eta<=4sqrt(2E), where E is their
+maximum endpoint excess. The original physical decoder has excess at
+least that of these averaged rows. Consequently, uniformly over every
+decoder and in particular after minimization,
+
+  E(h)>=rho_c(h)^2/32,
+  liminf E(h)/h^2 >= y^8/(32 kappa^2)>0.              (10)
+
+At the center x=z=1/2, kappa=1/2 and (10) is the explicit bound
+
+  liminf E(h)/h^2 >= y^8/8.
+
+Also the exact centered ratios are (u0^(-2),1,u0^2), with
+u0=(1/2+h)/(1/2-h), so Lr=u0^2-1 and G=1-u0^(-2); both divided by
+h tend to 8. These agree with (9) and the submitted O(1/h) Kc.
+This proves the strengthened quadratic lower bound for every fixed
+interior p0, not merely for the symmetric point. It also verifies
+the rho^2/32 transfer constant in Theorem 2 of proof.txt.
+
+7. Independent check of the explicit centered upper construction.
+
+In the submitted basis w=(00+11)/sqrt(2), v=(00-11)/sqrt(2),o,
+the residual for constant preparation M(1/2) at p=1/2+s is
+
+  [[s^2,-s,y],[-s,s^2,-2ys],[y,-2ys,-s^2]]
+
+on the triplet and -s^2 on the singlet. The singlet sign and the
+coefficient -2ys both agree with direct tensor multiplication.
+The moving floor is 2y sqrt(1+4s^2).
+
+Let F0 have w-o entries y and all other entries zero. The linear
+part is V=|v><a|+|a><v|, a=-w-2yo. Setting
+b=-(F0 on span(w,o))^(-1)a and
+K=|b><v|-|v><b| gives [K,F0]=V, K*=-K and
+||K||=sqrt(1+4y^2)/y. Twice integrating unitary differentiation gives
+
+  ||exp(sK)F0exp(-sK)-F0-sV||_1
+     <= (s^2/2)||[K,[K,F0]]||_1
+     <= 4y s^2 ||K||^2.
+
+The quadratic coefficient matrix, including the singlet, has trace
+norm 4. Since the exact floor is at least 2y=||F0||_1, the stated
+upper constant 4+4(1+4y^2)/y is valid. Thus the centered construction
+really has O(h^2) excess, with no linear kernel eigenvalue missed.
+
+The neighborhood construction in Section 3 is valid as well. At the
+center M is positive definite and B=0; continuity therefore makes
+all its stated affine rows positive on a neighborhood. Its C1 has
+zero kernel and sign diagonal compressions, so Part I.5 applies.
+
+8. Singlet lower coefficient, including h-dependent rows.
+
+Put delta=p0(1-p0)-y^2 and t=1-2p0. For the arbitrary parity-even
+row decoder let u_k=<u|A_k|u> in [0,1] and
+g(p)=sum r_k(p)u_k. Because u is a fixed member of every pair kernel,
+(1) gives
+
+  |g(p0+-h)-(delta+-t h-h^2)|<=E.
+
+The polynomial g has degree at most two. Its symmetric difference is
+exactly 2h g'(p0), hence |g'(p0)-t|<=E/h without an asymptotic
+remainder. If d2=u_0-2u_1+u_2, then d2>=-2 and its endpoint average
+is g(p0)+d2 h^2. Therefore g(p0)<=delta+E+h^2.
+
+The score bounds ell_0=-2/(1-p0), ell_2=2/p0 and u_k>=0 imply
+
+  g'(p0)<=(2/p0)g(p0),
+  -g'(p0)<=(2/(1-p0))g(p0).
+
+For p0<1/2 use the first bound, for p0>1/2 the second. Writing
+a=min(p0,1-p0) and Delta_s=2y^2/a-1, whenever Delta_s>0 this yields
+the explicit finite-h inequality
+
+  E >= h [Delta_s-(2/a)h^2]_+ / [1+(2/a)h].           (11)
+
+In particular liminf E(h)/h>=Delta_s, verifying the coefficient
+and both near-boundary sharp-linear intervals in the submitted note.
+At the upper faithful boundary pB=(1+sqrt(1-4y^2))/2 the limiting
+singlet coefficient is sqrt(1-4y^2), which is q at N=2 in the physical
+family. The interval adjacent to this upper boundary is physically
+nonempty in the stated family. These claims make no assertion that
+the singlet condition alone characterizes all L>0 supports.
+
+
+PART III. OPTIONAL STRONGER EXPLICIT EVALUATION, AFTER THE VERDICT
+
+9. An exact scalar description of the whole feasible derivative region.
+
+The following is an additional deduction of this review, not a correction
+or a prerequisite to approval. It replaces the three positive 4-by-4
+matrix variables by explicit nonnegative scalar variables and one
+second-order-cone condition, retaining every possible derivative pair.
+
+All quantities in this part are evaluated at fixed p0. Use the even
+basis (v,e) of Part I.2, and put
+
+  delta=xz-y^2,   tau=xz+y^2,   R2=x^2+z^2,
+  av=2xz delta/R2,
+  beta=delta(x-z)/R2,
+  gamma=R2-av.
+
+Then the midpoint in order (v,e,o,u) is
+
+  [[av,beta],[beta,gamma]] direct-sum [tau] direct-sum [delta].
+
+Let X_k=r_k A_k, so X_k>=0, Tr X_k=r_k and sum X_k=M. Average
+under qubit exchange to remove o-u coherence; this preserves both
+kernel derivative objectives and the midpoint. The even 2-by-2 corner
+of X_k has entries [[a_k,c_k],[conj(c_k),b_k]]. Let u_k now denote
+its WEIGHTED singlet mass and let o_k be its weighted o mass.
+
+There exist rows giving derivative pair (D_v,D_u) if and only if
+there exist real nonnegative a_k,b_k,u_k, k=0,1,2, satisfying
+
+  sum a_k=av,  sum b_k=gamma,  sum u_k=delta,
+  a_k+b_k+u_k<=r_k for every k,
+  sum_k sqrt(a_k b_k)>=|beta|,                       (12)
+
+with
+
+  D_v=sum_k ell_k a_k,       D_u=sum_k ell_k u_k.
+
+Necessity follows from |c_k|<=sqrt(a_k b_k), sum c_k=beta and
+o_k=r_k-a_k-b_k-u_k>=0. Conversely, (12) permits REAL c_k with
+sum c_k=beta and |c_k|<=sqrt(a_k b_k): if the sum of the radii is
+nonzero, take c_k=beta sqrt(a_k b_k)/sum_j sqrt(a_j b_j); if it is
+zero then beta=0 and take every c_k=0. The resulting block matrices
+X_k are positive, have the required traces and sum to M. Also
+sum o_k=tau follows from the other constraints. Thus (12) is exact,
+including all original complex freedoms. Equivalently introduce c_k
+and impose the real 2-by-2 positive constraints c_k^2<=a_k b_k.
+
+In these variables Section 4's coefficient is exactly
+
+  min_(12) |2xz(x-z)/R2 - sum ell_k a_k|
+             + |(x-z) - sum ell_k u_k|.              (13)
+
+This supplies an explicit compact convex derivative region without
+matrix diagonalization or any numerical system.
+
+10. A stronger global lower bound and an exact boundary-neighborhood L.
+
+Nonnegativity alone bounds each derivative component between ell_0
+and ell_2 times its midpoint mass. The two targets are proportional:
+
+  d_v=(2xz/R2)t,       d_u=t,
+  av=(2xz/R2)delta.
+
+Consequently, when a=min(x,z)<2y^2, summing BOTH kernel obstructions
+improves the singlet-only coefficient to
+
+  L >= [2y^2/a-1]/R2.                               (14)
+
+This is a bound on the exact coefficient, obtained after the verdict
+from the limit theorem already proved. It is achievable sufficiently
+near either faithful boundary. Here is a fully explicit sufficient
+condition and construction.
+
+For p0>1/2 let j=0 and r_j=x^2; for p0<1/2 let j=2 and r_j=z^2.
+Assume a<2y^2 and
+
+  av+delta <= r_j(1-gamma),
+  beta^2 <= av r_j gamma.                            (15)
+
+Put ALL the v and u populations in the extremal-score row j:
+a_j=av,u_j=delta,c_j=beta, with a_k=u_k=c_k=0 for k!=j.
+For every k set b_k=r_k gamma and
+o_k=r_k(1-gamma)-a_k-u_k. Conditions (15) are precisely what is
+needed for positivity of these rows, apart from automatic nonnegative
+quantities. Their midpoint sum is M. Both derivative components reach
+the required score extreme simultaneously, so their objective is
+the right side of (14). Hence under (15),
+
+  L = [2y^2/min(p0,1-p0)-1]/[p0^2+(1-p0)^2].        (16)
+
+As delta tends to zero at a faithful boundary, av,beta,delta tend
+to zero; gamma tends to R2>0 and 1-gamma tends to 2y^2>0. The first
+inequality in (15) is then strict, and beta^2=O(delta^2) whereas
+av r_j gamma is positive of order delta. Thus (15) holds throughout
+a nonempty one-sided interior neighborhood of either boundary.
+In particular, approaching the upper physical faithful boundary,
+
+  L -> 2 sqrt(1-4y^2)/(1+(1-4y^2))
+     = 2q/(1+q^2)  at N=2.
+
+This sharpens the limiting singlet-only lower coefficient q.
+It does not determine the quadratic leading coefficient where L=0.
+
+11. A genuine extra feasibility obstruction, not an issue with Section 4.
+
+The singlet cutoff is not the full bifurcation locus. For an exact
+rational physical example take q=3/5, y^2=4/25, p0=17/25. Then
+x=8/25, delta=36/625, and the singlet bound Delta_s is zero.
+Nevertheless L>0.
+
+Indeed the desired ratio t/delta is exactly the minimum score ell_0.
+If both derivative equations held, nonnegativity would force all
+v and u populations into weighted row X_0. Positivity would then
+force all even cross entry beta into X_0 as well and its e population
+to be at least beta^2/av. Thus its trace would have to be at least
+
+  av+delta+beta^2/av = delta/(2xz) = 9/68.
+
+But its prescribed trace is r_0=x^2=64/625<9/68, a contradiction.
+The identity av^2+beta^2=delta^2 proves the displayed simplification.
+Compactness of the feasible region therefore gives L>0 at this point.
+The same compactness argument with p varying shows that L is bounded
+away from zero on a neighborhood: a contrary sequence of feasible
+rows with objectives tending to zero would limit to a zero-objective
+row triple here. Thus there are further linear supports beyond the
+singlet-only interval. No explicit value of L at this point is claimed.
+
+As a separate exact attainable example, q=3/5,p0=79/100 satisfies
+(15). Formula (16) gives L=55000/70161, approximately 0.78391129,
+whereas the singlet-only coefficient is 11/21. These examples and the
+scalar identities were checked with Python's exact Fraction arithmetic;
+they do not use floating point spectral calculations. The general
+arguments above, not these samples, establish the review verdict.
+
+
+EXECUTION AND CLEANUP
+
+One agent, no additional workers. No fetch, checkout, GitHub writes,
+new worktree, repository mutation, Lean execution, or high-RSS numerical
+system was used. Both frozen input hashes were verified. This report
+and the small evidence artifacts are in the persistent research target;
+the required result.json and completion.sentinel are published in the
+runner attempt directory. No temporary tree or computation cache was
+created. Retained evidence is intentional delivery material.

@@ -1,0 +1,541 @@
+Independent review: two-support rigidity in the ordinary Petz flag family
+3 December 2026
+
+VERDICT
+
+ACCEPT Theorems 1 and 2, with the faithful physical domain and the
+full-trace-norm conventions stated below. The all-N midpoint support cap
+is exactly one. At N=2 the arbitrary-center recovered-floor support cap
+is also exactly one. The displayed lower bounds rho and rho^2/32 are
+valid against arbitrary complex preparation rows and arbitrary original
+physical decoders. They are conservative bounds, not optimal constants.
+
+After settling those claims, I found an EXACT N=3 two-support construction.
+It attains both recovered pair floors at p=2/5 and p=3/5 with one common
+physical decoder and nonmidpoint centers. Thus the N=2 arbitrary-center
+cap does not extend to N=3. Section 5 gives positive normalized rational
+rows, the physical q and m values, and an exact algebraic certificate.
+It proves attainability at these two supports, not a sharp N=3 cap or
+attainability for every prescribed pair of supports.
+
+This is an independent analytic derivation and source audit. No new Lean
+or kernel verification, official acceptance, or literature novelty is
+claimed. The supplied constructions and constants in Theorems 1 and 2
+remain attributed to proof.txt. The N=3 construction below was derived
+during this review; this is a provenance statement, not a priority claim.
+
+0. Frozen input and source identities
+
+The reviewed proof.txt has 6,184 bytes and SHA-256
+ e45a8d0898d61c27e65b8130aae780664a503cd0a867c7b8379e5aea366e922e.
+This agrees exactly with the requested frozen input.
+
+I read the named prior all-N audit:
+ ../next-petz-all-n-unknown-support-audit-20261203/audit-result.txt
+ 21,679 bytes; SHA-256
+ aad1f181d6249f725e752383980228d6f7b4ecfa9c934ddf99d3ed1575080d71.
+In particular its Sections 1 and 2 supply the physical experiment and
+the distinction between arbitrary centers and midpoint centers. I also
+opened the physical construction in
+ ../next-petz-physical-floor-and-degree-transfer-audit-20261203/proof.txt
+ 37,787 bytes; SHA-256
+ e492131331ac664a42684fd6d251718f0bb844cf3d959cbb8b76cd5ff326e5a6.
+
+The named Theory Continuation II is
+ /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+ ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md.
+I opened Sections 144--146 and the adjacent scope/attribution section.
+The snapshot at Theory commit 23128213d7d4fe2b341ef52daae6a48bc9548211
+has 80,269 bytes and SHA-256
+ d5bd158335c6ce3560a3129fe542558ae32a7f2659e4d44358167c7a92cd6533.
+The physical reduction needed here is independently checked below;
+the prior, weaker all-N arbitrary-center cardinality estimates are not
+being substituted for the sharper assertions under review.
+
+All main trureturing source reads used git show at exactly
+ 90d8466173547e793adedfead10f9ae2b7375399
+in /Users/macstudio/omega/trureturing, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No checkout, fetch, build, or Git mutation was used.
+Exact declarations and Mathlib support are discussed in Section 6.
+
+1. Exact physical experiment and quantifiers
+
+Fix 0<q<1, an integer N>=2, and set
+ a=-log q, c=q^(2/N), alpha=sqrt(1-c^2), y=alpha/2.
+Thus 0<c<1 and 0<y<1/2. For the actual support parameter m put
+ b=1-2m/N-1/N^2, p=(1-cb)/2.
+A faithful support has m>0 and |b|<1. For this displayed family the
+domain is precisely
+ 0<m<N-1/(2N),
+ (1-c+c/N^2)/2 < p < (1+c)/2.
+In particular it is contained in ((1-c)/2,(1+c)/2), p is in (0,1),
+and dp/dm=c/N>0. Distinct faithful m values therefore give distinct
+p values. The results concern one decoder for fixed q,N, independent
+of m; they do not concern a decoder selected afresh at each support.
+
+In the original qubit-plus-flag coordinates, the source has two blocks
+ (I+bX)/4.
+For one reference the blocks are
+ sigma_0=(I+alpha Z)/4, sigma_1=(I-alpha Z)/4;
+the other reference interchanges them. Both references have retained
+marginal I/2. With rho_b=(I+bX)/2 the ordinary Petz block is
+ 2 sqrt(sigma_j) rho_b sqrt(sigma_j).
+Multiplying the diagonal square roots gives diagonal entries
+(1+/-alpha)/4 and off-diagonal entry cb/4. Consequently the returned
+blocks are exactly (I+cbX+/-alpha Z)/4, with the sign reversed in the
+other flag and with the references exchanging the signs.
+
+Controlled conjugation by I,X on the two flags fixes the source and
+makes each target a qubit tensored with the same independent fair flag.
+A fixed Hadamard on that qubit gives the source P=(I+bZ)/2 and the two
+returned targets
+ H_+(p)=[[1-p,y],[y,p]], H_-(p)=Z H_+(p) Z.
+These are faithful: det H_+=p(1-p)-y^2=c^2(1-b^2)/4>0.
+Taking N copies gives the literal targets T_+(p)=H_+(p)^tensor N
+and T_-(p)=H_-(p)^tensor N, with the independent flags attached.
+This is an exact finite-copy model, with no limiting approximation.
+
+Tracing the flag is a common channel and contracts errors for any
+original decoder, including outputs correlated with that flag. On
+the targets its inverse simply attaches the fixed fair flag. Tensoring
+a Hermitian difference with a density matrix preserves its full trace
+norm, so this pair of maps preserves the target pair distance exactly.
+For constructions we attach the flag and undo the fixed unitaries;
+the reduced distances are then the actual physical distances.
+
+The two returned retained inputs coincide. Their qubit diagonal is
+diag(1-p,p), so the N-copy ordered-string probability is
+ p^k(1-p)^(N-k)
+for every string of weight k. Conditional on k the string is uniform,
+independently of p. Thus the recovered input is exactly equivalent to
+ r_k(p)=binom(N,k)p^k(1-p)^(N-k), k=0,...,N.
+The source input has instead parameter (1-b)/2. It has the same uniform
+conditional states but is not being identified with the recovered law.
+
+For any CPTP decoder, after flag removal define A_k to be its image of
+the uniform weight-k input state. These are arbitrary complex Hermitian
+positive matrices of trace one, independent of p, and
+ W(p)=sum_k r_k(p) A_k.
+Conversely any such rows define a physical count-measurement and
+preparation channel. Off-diagonal action on other input matrices is
+irrelevant to this commuting experiment. No reality, permutation,
+Schur-block, or weight-block restriction on the output rows is imposed
+in the converses below.
+
+All errors in this review are ||.||_1=Tr sqrt(A* A), without a factor
+1/2. The recovered pair floor is
+ d_N(p)=||T_+(p)-T_-(p)||_1/2.
+The factor 1/2 here comes from the two-center triangle inequality. It
+does not change the error norm to the half trace distance. Source error
+is unrestricted in Theorems 1 and 2.
+
+2. Independent derivation of the all-N midpoint cap
+
+Let p_1<p_2 be any two distinct faithful supports, and write
+ a_k=r_k(p_1)>0, b_k=r_k(p_2)>0, lambda_k=b_k/a_k.
+Explicitly lambda_k=lambda_0 t^k, where
+ lambda_0=((1-p_2)/(1-p_1))^N,
+ t=p_2(1-p_1)/(p_1(1-p_2))>1.
+The likelihood values are strictly separated. Let Q_j be the full
+computational weight-j projection and set P_jk=Tr(Q_j A_k).
+Then P_jk>=0 and sum_j P_jk=1 for every k. Use column-stochastic
+orientation throughout: a'=Pa and b'=Pb.
+
+The diagonal of H_+^tensor N, H_-^tensor N, and their midpoint M(p)
+has exactly the same weight law r(p). Thus W(p_i)=M(p_i) implies
+a'=a and b'=b. A direct expansion, keeping both indices, yields
+
+ sum_jk a_k P_jk (lambda_k-lambda_j)^2
+ = sum_k a_k lambda_k^2
+   -2 sum_j lambda_j b'_j + sum_j lambda_j^2 a'_j.       (2.1)
+
+Indeed the three terms use, respectively, column normalization,
+a_k lambda_k=b_k, and a'=Pa. When a'=a and b'=b, the right side
+is sum a lambda^2-2 sum a lambda^2+sum a lambda^2=0.
+Every summand on the left is nonnegative. Since all a_k are positive
+and the lambda values are distinct, P_jk=0 for j!=k and P_kk=1.
+
+Positivity now has an operator consequence, not just a diagonal one.
+For A>=0 and a projection Q, Tr(QA)=||Q sqrt(A)||_HS^2. Zero trace
+therefore implies Q sqrt(A)=0, hence QA=AQ=0. Applying this to each
+Q_j with j!=k shows A_k=Q_k A_k Q_k. Every W(p) is consequently
+block diagonal with respect to computational weight.
+
+Take u=00...0 and v=110...0. Their weights are 0 and 2, but their
+parities agree. The two target entries have the same sign and
+ M(p_1)_{uv}=y^2(1-p_1)^(N-2)=c_0>0.                  (2.2)
+The entry W(p_1)_{uv} must vanish for weight-block-diagonal rows.
+This is the required contradiction for every N>=2, including N=2
+where c_0=y^2. It is not an odd-parity coherence that the midpoint
+average would cancel.
+
+At any single chosen faithful support, setting all A_k=M(p_*)
+is a normalized positive constant-preparation decoder attaining
+that midpoint. Flag restoration gives the same physical statement.
+Thus the midpoint cap one is sharp, on the actual faithful domain.
+
+3. Independent quantitative midpoint lower bound
+
+Let eta=max_i ||W(p_i)-M(p_i)||_1, and define
+ Lambda=max_k lambda_k,
+ G=min_{j!=k}|lambda_k-lambda_j|>0,
+ K=(2 Lambda+Lambda^2)/G^2.
+For the geometric sequence here G=lambda_0(t-1), although that
+simplification is not needed. Measuring computational weight is a
+CPTP map, so the full l1 errors obey
+ ||a'-a||_1<=eta, ||b'-b||_1<=eta.
+Subtract the zero value of (2.1) at a'=a,b'=b. Its nonnegative left
+side is bounded above by
+ 2 Lambda ||b'-b||_1+Lambda^2 ||a'-a||_1
+ <=(2 Lambda+Lambda^2) eta.
+Therefore, with L=sum_k a_k(1-P_kk),
+ G^2 L <= sum_jk a_k P_jk(lambda_k-lambda_j)^2,
+ L<=K eta.                                               (3.1)
+
+For each k, at least one of u,v lies outside Q_k. The corresponding
+diagonal entry of A_k is at most 1-P_kk; the other is at most one.
+The positive 2-by-2 principal minor inequality, valid also for complex
+entries, gives |(A_k)_{uv}|^2<=(A_k)_{uu}(A_k)_{vv}<=1-P_kk.
+Using triangle and scalar Cauchy--Schwarz with sum a_k=1,
+ |W(p_1)_{uv}| <= sum_k a_k sqrt(1-P_kk) <= sqrt(L)
+               <=sqrt(K eta).
+Also |(W(p_1)-M(p_1))_{uv}|<=||W(p_1)-M(p_1)||_1<=eta.
+Combining this with (2.2) proves
+ eta+sqrt(K eta)>=c_0.
+Solving the quadratic in sqrt(eta) gives exactly
+
+ eta >= rho := ((sqrt(K+4c_0)-sqrt(K))/2)^2 > 0.          (3.2)
+
+There is no hidden half-norm conversion in (3.1) or (3.2). The entry
+estimate is deliberately loose but valid for the full trace norm.
+The bound is for every fixed distinct pair, not a positive bound
+uniform as the supports coalesce or approach excluded boundaries.
+The same inequality applies to an original flagged decoder's midpoint
+error by contraction. The physical lifting shows sharpness of the
+cardinality claim, not sharpness of rho.
+
+4. Independent N=2 arbitrary-center analysis
+
+First deal explicitly with parity averaging. Put J=Z tensor Z.
+For every support use the SAME rowwise map
+ A_k -> (A_k+J A_k J)/2,
+so W -> W_e=(W+JWJ)/2 and JW_eJ=W_e. Since J exchanges T_+,T_-,
+ ||T_+-W_e||_1 <= (||T_+-W||_1+||T_--W||_1)/2,
+and the same holds for the other sign. Their new errors are equal
+and cannot exceed the original maximum. An individual sign error
+need not decrease. The maximum is the quantity being bounded.
+The pair triangle inequality still forces the new maximum to be at
+least d_2(p); hence exact attainment survives this common averaging.
+This reasoning also follows flag removal and does not restrict the
+original complex physical decoder.
+
+For the spectral calculation write h=1-p, r=sqrt(h^2+p^2), and use
+ e_0=00, o=(01+10)/sqrt(2), e_2=11,
+ s=(01-10)/sqrt(2), e=(h e_0+p e_2)/r.
+On the symmetric triplet, the even-to-odd column of T=T_+ is
+ sqrt(2)y (h,p)^t. The singlet s is an eigenvector of T with
+eigenvalue det H_+, and it cancels from D=T-JTJ. Therefore
+ D=2 sqrt(2)y r (|e><o|+|o><e|).
+Its eigenvectors (e+o)/sqrt(2),(e-o)/sqrt(2) have eigenvalues
+ +d,-d, where d=d_2(p)=2 sqrt(2)y sqrt(h^2+p^2).
+Both sign projections P_+,P_- have rank one and are exchanged by J.
+The kernel is TWO dimensional: s and the even vector
+ (p e_0-h e_2)/r.
+Set S=P_+-P_-, zero on this entire kernel. This calculation neither
+compresses arbitrary output rows to the triplet nor discards s.
+
+For parity-invariant W put F=T-W. Then Tr F=0,
+ Tr(SW)=0, and Tr(ST)=Tr(SD)/2=d.
+In particular Tr(SF)=d and epsilon=||F||_1-d>=0. Since F is a
+difference of density matrices, ||F||_1<=2.
+Write F=F_+-F_- for its positive and negative spectral parts. Dual
+norm defect has the exact expression
+
+ epsilon=Tr[(I-S)F_+]+Tr[(I+S)F_-].                     (4.1)
+
+The kernel has coefficient ONE in both terms of (4.1), not zero.
+Moreover I-P_+<=I-S and I-P_-<=I+S, so
+ l:=Tr[(I-P_+)F_+]+Tr[(I-P_-)F_-]<=epsilon.             (4.2)
+Thus the zero eigenspace cannot carry a free exact error component.
+
+For A>=0, Q=I-P, the exact decomposition
+ A-PAP=QA+PAQ
+and Schatten/Hilbert--Schmidt Cauchy--Schwarz give
+ ||QA||_1<=sqrt(Tr(QA) Tr A),
+ ||PAQ||_1<=sqrt(Tr(PA) Tr(QA)),
+and hence ||A-PAP||_1<=2 sqrt(Tr A Tr(QA)).
+Apply this separately to F_+,F_-, and combine by scalar
+Cauchy--Schwarz. For
+ F_0=P_+F_+P_+-P_-F_-P_-
+one obtains
+ ||F-F_0||_1<=2 sqrt(||F||_1 l)<=2 sqrt(2 epsilon).     (4.3)
+
+Because the two projections have rank one, F_0=a P_+-b P_-
+for nonnegative a,b. Parity averaging sends it to
+ E_J(F_0)=(a-b)(P_++P_-)/2.
+Its full trace norm is |a-b|=|Tr F_0|. The equality Tr F=0 gives
+ |Tr F_0|<=||F-F_0||_1.
+On the other hand E_J(F)=M-W. Contractivity of the parity average
+and (4.3) prove
+
+ ||W-M||_1<=2||F-F_0||_1<=4 sqrt(2 epsilon).            (4.4)
+
+This establishes the supplied stability constant, while explicitly
+retaining the entire kernel and allowing complex F and complex rows.
+In particular epsilon=0 forces W=M after averaging.
+
+One can strengthen the exact reduced-center statement: even without
+parity averaging, the only normalized four-dimensional center having
+both errors <=d is M. Indeed equality in the pair triangle inequality
+forces both dual defects for F and D-F against S to vanish. Thus
+F=aP_+-bP_- and Tr F=0 forces a=b. Both norms must equal d;
+therefore a=b=d/2 and F=D/2. This uniqueness statement is for the
+reduced four-dimensional center. It is not an assertion of uniqueness
+for arbitrary correlations with the discarded physical flag.
+
+Now for an original physical decoder define
+ E=max_{i=1,2} [max_sigma ||output(p_i)-target_sigma(p_i)||_1-d_2(p_i)].
+Each bracket is nonnegative by the triangle inequality. Flag removal
+and common parity averaging produce rows for which epsilon_i<=E.
+The same two-support midpoint error eta then satisfies, by (4.4),
+ eta<=4 sqrt(2E).
+Section 3 gives eta>=rho, evaluated with N=2. Consequently
+
+ E>=rho^2/32>0.                                        (4.5)
+
+Thus no arbitrary physical decoder attains both sign floors at two
+distinct faithful supports. At a single chosen support the constant
+midpoint preparation has errors ||+/-D/2||_1=d and is physical after
+flag restoration. This proves the sharp arbitrary-center cap one.
+The cap and (4.5) make no claim about satisfying a source-error budget.
+
+5. Exact N=3 two-support arbitrary-center construction
+
+This section was undertaken only after Sections 1--4 settled the
+submitted claims. It supplies a construction, rather than an attempted
+extension of the N=2 rank-one argument.
+
+Take
+ N=3, y=1/10, c=2 sqrt(6)/5, q=c^(3/2),
+ p_1=2/5, p_2=3/5,
+ m_1=4/3-3/(4 sqrt(6)), m_2=4/3+3/(4 sqrt(6)).
+Then b(m_1)=1/(2 sqrt(6)), b(m_2)=-1/(2 sqrt(6)). Both m values
+are positive with |b|<1 and give exactly the displayed p values.
+The common determinant at these supports is
+ delta=p(1-p)-y^2=23/100>0.
+Thus these are actual distinct faithful supports at fixed q,N.
+
+Define e_j to be the normalized uniform computational weight-j vector
+in (C^2)^tensor 3, and let Pi_j=|e_j><e_j|. Let Q_j be the full
+weight-j projection, R_1=Q_1-Pi_1, R_2=Q_2-Pi_2. Each R_j is a
+rank-two orthogonal projection. Put V=X^tensor 3. Use count rows
+
+ A_0=(2279/2496) Pi_0+(217/2496) Pi_1,
+ A_1=(2095/44928) Pi_0+(12101/44928) Pi_1
+       +(13/288) Pi_2+(23/72) R_1,
+ A_2=V A_1 V, A_3=V A_0 V.                            (5.1)
+
+Every coefficient is nonnegative. Tr A_0=1, and for A_1 the three
+Pi coefficients sum to 13/36, while the R_1 term has trace 23/36.
+Thus all four rows are positive of trace one. Equation (5.1) is a
+literal eight-dimensional quantum preparation, not just an abstract
+spin-array prescription. Count measurement followed by these rows is
+one decoder, independent of the unknown support. Restore the common
+fair flags and unitaries as in Section 1 to get the original physical
+decoder.
+
+Here is an exact verification of its errors. The usual fixed
+three-qubit decomposition is
+ H^tensor 3 = Sym^3(H) direct-sum ((det H)H tensor I_2).
+Tracing the multiplicity space and restoring I_2/2 is reversible on
+these targets. In this representation the two target blocks are
+ T_0=Sym^3(H), T_1=2 delta H,
+and an array with coordinates (a_0,a_1,a_2,a_3,b_0,b_1) has physical
+diagonal lift sum a_j Pi_j+(b_0/2)R_1+(b_1/2)R_2. Thus the array
+norm calculations below equal the full eight-dimensional norms.
+
+At p_1=2/5, binomial averaging of the EXACT rows (5.1) gives the
+diagonal array
+ C=(11303/52000, 7703/52000, 5337/52000, 3737/52000,
+    69/250, 23/125).                                   (5.2)
+For example its physical R_1 coefficient is 69/500, because R_1
+has rank two. Confusing an array mass with a physical eigenvalue
+would introduce a multiplicity error here.
+
+Order the even symmetric vectors as e_0,e_2 and the odd ones as
+e_1,e_3, so T_0=[[E,B],[B^t,O]], where
+
+ E=[[27/125, 3 sqrt(3)/500],
+    [3 sqrt(3)/500, 13/125]],
+ O=[[39/250, sqrt(3)/250],
+    [sqrt(3)/250, 8/125]],
+ B=(1/1000) [[36 sqrt(3),1],[49,16 sqrt(3)]].
+
+Write R=sqrt(651). The right polar decomposition B=U G is
+
+ U=(1/R) [[13 sqrt(3),-12],[12,13 sqrt(3)]],
+ G=(1/(1000R)) [[1992,205 sqrt(3)],[205 sqrt(3),612]].
+
+U is orthogonal and G is positive definite. Direct substitution of
+(5.2) gives C_E-E=U Y U^t and C_O-O=Y, with
+
+ Y=[[-409/52000, -sqrt(3)/250],
+    [-sqrt(3)/250, 409/52000]].                         (5.3)
+
+In the T_1 block, the center is diag(69/250,23/125), exactly the
+diagonal of 2 delta H, so its analogous diagonal perturbation is zero.
+
+For clarity the exact pair-face test follows directly. When a center
+has symmetric block diag(E+U Y U^t,O+Y), its difference from T_0,
+after rotating the even block by U^t, is
+ [[-Y,G],[G,-Y]].
+The fixed sum/difference transform diagonalizes this as
+ diag(G-Y,-G-Y). If G-Y and G+Y are positive semidefinite, its norm
+is 2 Tr G, the symmetric-block pair floor. Both sign errors are
+equal since the center commutes with parity.
+
+For (5.3) the positivity test is strict and exact. Both diagonal
+entries of G exceed 1/50, whereas 409/52000<1/100, so the diagonal
+entries of G+Y and G-Y are positive. Their determinants are
+
+ det(G+/-Y)=(4242943 +/- 65520 sqrt(651))/2704000000.
+
+Since 25<sqrt(651)<26, the smaller determinant exceeds
+ (4242943-65520*26)/2704000000
+ =2539423/2704000000>0.
+This proves both matrices positive definite without relying on
+floating-point eigenvalues.
+
+Tr G=sqrt(651)/250. The T_1 block contributes 4 delta y=23/250
+to each full-norm error. Its off-diagonal entry is 2 delta y, and
+the two eigenvalues of the error are +/-2 delta y. Adding the
+two block norms proves at p_1
+
+ ||C-T_+||_1=||C-T_-||_1=d_3(p_1)
+ =sqrt(651)/125+23/250.                                (5.4)
+
+At p_2=1-p_1 the binomial weights reverse. Since A_(3-k)=V A_k V,
+W(p_2)=V W(p_1)V, and each target also has this transformation.
+Thus (5.4) holds at p_2 with exactly the same decoder and floor.
+The center is not the midpoint: its symmetric even and odd blocks
+are diagonal, whereas the midpoint has the nonzero off-diagonals
+displayed in E and O. In fact (5.3) has nonzero traceless Y.
+
+Although source error is not required for this question, the example
+even has strict source slack. Let B_k=Q_k/binom(3,k), the uniform
+weight-k states whose source binomial average is P(m)^tensor 3.
+The matrices in (5.1) commute with B_k and give exactly
+ ||A_0-B_0||_1=||A_3-B_3||_1=217/1248,
+ ||A_1-B_1||_1=||A_2-B_2||_1=4123/22464.
+Convexity therefore bounds its source error at either support by
+4123/22464<1/5<d_3(p_i), also in the original flagged model.
+This observation does not assert any unrestricted C(2) constant.
+
+The construction certifies at least two attainable supports for
+this N=3 family. It does not classify all N=3 pairs, prove an upper
+cap of two, or establish attainment on an interval. It respects the
+all-N midpoint cap because neither center here is the midpoint.
+The N=2 step that collapses parity-averaged F_0 to its scalar trace
+cannot be used with the higher-rank sign spaces at N=3; (5.3) is an
+explicit surviving traceless direction.
+
+6. Pinned library reuse and external origin
+
+The main source D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean at
+the required commit has 10,370 bytes and SHA-256
+ e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9.
+I opened partialTracePetz (line 138), petzBlocks (line 144), and
+partialTracePetz_joint (line 149), including their definitions and
+proof. They use spectral square roots/inverse square roots, the
+partial trace marginal, and the lift by identity. The theorem assumes
+positive definite reference blocks, which the displayed physical
+references satisfy. The adjacent BKMFlagRefinement definitions of
+marginal and lift were also opened. This establishes the convention
+for the ordinary Petz block calculation in Section 1, not a formal
+proof of this review's new minimax conclusions.
+
+D5/S3/DivergenceSupport/LogSumEquality.lean has 8,809 bytes and
+SHA-256
+ 32772ce8189032e99696a8fcc78c60ad39c58f0f928ebacee7ce701704f1fea7.
+I opened log_sum_eq_of_proportional, ratios_eq_of_log_sum_eq, and
+log_sum_eq_iff_ratios_eq, including the latter's nonnegativity and
+absolute-continuity hypotheses. It identifies equality in finite
+log-sum with common ratios on positive reference mass. This is
+appropriate qualitative background for the classical rigidity.
+It does not itself state P=I or the quantitative estimate (3.1).
+Those are supplied by the explicit quadratic calculation above.
+
+The main pinned lake-manifest selects Mathlib revision
+ 56a005855ea17e0b0958f73ec801ae140b0a1679.
+I opened, by git show at that exact revision in the existing cached
+Mathlib checkout, Mathlib/Analysis/Convex/Jensen.lean, specifically
+StrictConvexOn.eq_of_le_map_sum and map_sum_eq_iff_of_nonneg, and
+Mathlib/InformationTheory/KullbackLeibler/KLFun.lean, specifically
+klFun and strictConvexOn_klFun. The Jensen equality result requires
+nonnegative normalized weights and points in the strictly convex
+domain, and ignores only zero-weight points. In our finite faithful
+case all input a_k are positive. This supports the asserted analogy;
+the elementary identity retains more quantitative information.
+
+I also opened the pinned FiniteTraceDistance definitions. traceNorm
+is Tr sqrt(A* A) at line 272; traceDistance is that norm divided by
+two at line 463. This review uses the former for all errors.
+
+For external origin I reused the existing cached text of Anna
+Jencova and Denes Petz, "Sufficiency in quantum statistical inference"
+(2006), DOI 10.1007/s00220-005-1510-7, arXiv:math-ph/0412093.
+I read its discussion of parameter-independent conditional laws
+and sufficient coarse-grainings, including Theorem 2's faithful
+dominating-state hypotheses. A read-only request to
+ https://arxiv.org/abs/math-ph/0412093
+confirmed the title, authors, and DOI. This is standard background
+for statistical sufficiency/Petz recovery, not an external citation
+for the exact two-support quantitative constants or the N=3 rows.
+This bounded check cannot establish literature novelty, and none
+is claimed for any result in this review.
+
+7. Ancillary computation, limitations, and cleanup
+
+The proofs above are analytic. Lightweight inline calculations used
+existing NumPy/SciPy/SymPy installations, with numerical libraries
+restricted to one thread and no downloads or build jobs. A small
+linear feasibility exploration suggested the N=3 rows; exact rational
+and radical algebra then supplied (5.1)--(5.4) and the positivity
+certificate. An optimizer's success flag is not the certificate.
+
+Independent direct eight-dimensional evaluation of (5.1), with no
+Schur compression, gave both sign errors 0.296117613154769... at both
+supports, agreeing with (5.4). The midpoint distance was approximately
+0.0419264642244832, so the numerical check also detects that these
+are not midpoint centers. Tiny negative row eigenvalues of magnitude
+below 4e-17 were numerical roundoff; row positivity was proved exactly
+from the orthogonal positive decomposition in (5.1).
+
+I also multiplied the original flag-block Petz square roots directly
+for physical N=2 and N=3 samples, checked controlled flag removal,
+and compared the original flagged tensor pair floors with their
+reduced counterparts. The respective differences were below 4e-16.
+Twenty seeded complex-row experiments over N=2,3,4,5 checked the
+quadratic identity, leakage inequality, entry bound, and, where N=2,
+the stability estimate (4.4). The largest quadratic-identity residual
+was below 8e-16. These finite numerical checks test normalization,
+complex-row handling, multiplicities, and full-norm factors; they
+are not substitutes for the all-parameter proofs.
+
+The submitted scope statements are sound: midpoint cap one is
+all-N>=2; arbitrary-center cap one and bound (4.5) are N=2 results.
+The new N=3 construction advances only the explicit attainable lower
+bound on arbitrary-center cardinality. A sharp arbitrary-center cap
+for N=3 and for higher N is not established here. No uniform bound
+as support separation tends to zero, no optimal excess constant,
+and no resolution of the unrestricted ordinary Petz C(2)=6 problem
+is asserted. N is a tensor-copy count, distinct from the argument
+of C(2). At N=1 the common computational-basis preparation attains
+every midpoint/floor, so excluding N=1 from the cap is necessary.
+
+Only review.txt was authored by this review, inside the assigned
+persistent research directory. proof.txt was left unchanged. No
+fresh Lean, agents, worktree, repository writes, GitHub writes,
+dependency installation, or temporary computation files were used.
+No worktree or generated temporary material needs cleanup. The frozen
+input and this delivered review are retained in the requested location.

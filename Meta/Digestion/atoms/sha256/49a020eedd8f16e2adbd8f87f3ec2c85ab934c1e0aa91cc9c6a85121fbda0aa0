@@ -1,0 +1,16 @@
+**theorem 148.2 (Sharp two-copy arbitrary-center cap).** At $N=2$, a common physical decoder attaining both true recovered pair floors can do so at at most one faithful support. This is sharp. At any two fixed distinct supports its maximum recovered excess is at least $\rho_c^2/32$, using Theorem 148.1 at $N=2$. Source error is unrestricted in both cap assertions.
+
+Proof. Simultaneously average all rows under $J=Z^{\otimes2}$; at every support the two resulting sign errors are equal and at most the original maximum. For $D=T_+-T_-$, its positive and negative projections $P_+,P_-$ each have rank one, are exchanged by $J$, and its kernel has dimension two. In the triplet basis the even-to-odd column is $\sqrt2 y(1-p,p)^\mathsf T$; the remaining singlet is in the kernel. For $F=T_+-W$, $S=\operatorname{sign}D$ (zero on the whole kernel), one has $\operatorname{Tr}F=0$, $\operatorname{Tr}SF=d_2$, and $\varepsilon=\|F\|_1-d_2\ge0$. The full dual defect, including its kernel coefficients, is
+
+$$
+\varepsilon=\operatorname{Tr}((I-S)F_+)+\operatorname{Tr}((I+S)F_-).
+$$
+
+For positive $B$ and a projection $Q$, Schatten Cauchy–Schwarz gives $\|B-QBQ\|_1\le2\sqrt{\operatorname{Tr}B\operatorname{Tr}((I-Q)B)}$. Apply it to the two parts of $F$ and set $F_0=P_+F_+P_+-P_-F_-P_-$. Since $\|F\|_1\le2$, $\|F-F_0\|_1\le2\sqrt{2\varepsilon}$. Rank one and parity imply that the norm of the parity average of $F_0$ equals $|\operatorname{Tr}F_0|\le\|F-F_0\|_1$. Therefore
+
+$$
+\|W-M\|_1\le4\sqrt{2\varepsilon}.
+$$
+
+Apply this at both supports and Theorem 148.1 to obtain the excess bound. Flag removal contracts every original error; attaching the flag gives exact physical constructions. Constant midpoint preparation attains one support. No source budget is imposed. The complete derivation is proof.txt Theorem 2 and review.txt §§1–4, including arbitrary complex outputs and the entire zero eigenspace.
+
