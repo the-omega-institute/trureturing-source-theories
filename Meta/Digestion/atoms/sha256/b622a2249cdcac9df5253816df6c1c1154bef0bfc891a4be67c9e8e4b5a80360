@@ -1,0 +1,77 @@
+**Theorem 111.1 (Uniform singular Schur-floor exclusion).** Let $A_t,B_t$ be densities on $\mathbb C^2\otimes E$ for a fixed finite-dimensional environment $E$, with $\operatorname{supp} A_t\subseteq\operatorname{supp} B_t$. Their actual retained marginals are $P_t=\operatorname{Tr}_E A_t$ and $Q_t=\operatorname{Tr}_E B_t$. In the $Q_t$ eigenbasis choose the phase so the dominant $P_t$ eigenvector is $(\sqrt{1-t^2},t)^{\mathsf T}$, with $t=\sin\theta\downarrow0$. The smaller eigenvalues satisfy $p_t=\kappa_t t^2$ and $q_t=\lambda_t t^2$ with $\kappa_t\to\kappa>0$, $\lambda_t\to\lambda>0$, and $Q_t=\operatorname{diag}(1-q_t,q_t)$ has rank two. Assume
+$$
+\begin{gathered}
+B_t=\begin{pmatrix}
+(1-q_t)T_t & \sqrt{q_t(1-q_t)}\,C_t\\
+\sqrt{q_t(1-q_t)}\,C_t^\dagger & q_t D_t
+\end{pmatrix},\qquad
+\operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\qquad \operatorname{Tr}C_t=0,\\
+T_t\to T>0,\qquad C_t\to C,\qquad D_t\to D,\qquad
+S=D-C^\dagger T^{-1}C\ge 0,\qquad \ker S\ne\{0\}.
+\end{gathered}
+\tag{111.1}
+$$
+Use the natural-log Umegaki loss and the full trace-norm error of the ordinary Petz return,
+$$
+\Delta_t=D(A_t\Vert B_t)-D(P_t\Vert Q_t),\qquad
+R_t=\sqrt{B_t}(Q_t^{-1/2}P_tQ_t^{-1/2}\otimes I_E)\sqrt{B_t},\qquad
+e_t=\|A_t-R_t\|_1.
+$$
+For each prescribed reference and marginal path satisfying (111.1) and each $M<\infty$, there is $t_0>0$ such that every supported $A_t$ in the prescribed fibre at $0<t<t_0$ has $\Delta_t/t^2>M$. Equivalently,
+$$
+\inf_{\substack{A_t\ge 0,\ \operatorname{Tr}_E A_t=P_t\\
+                  \operatorname{supp} A_t\subseteq\operatorname{supp} B_t}}
+   \frac{\Delta_t}{t^2}\ \longrightarrow\ +\infty,\qquad
+\limsup_{t\downarrow0}\frac{e_t^2}{\Delta_t}\le 2
+\tag{111.2}
+$$
+along every path of supported sources. The empty-fibre infimum is $+\infty$. The score is defined eventually on every such path. References can be singular, faithful, or alternate between the two. The limits in (111.1) carry no prescribed rates.
+
+*Proof.* The exact rare-coordinate population of $P_t$ in the reference basis is $\alpha_t=p_t+(1-2p_t)t^2$, with $\alpha_t/t^2\to\kappa+1$. For fixed $\varepsilon>0$, use the density and its actual marginal
+$$
+\widetilde B_t=B_t+q_t\varepsilon\operatorname{diag}(0,T_t),\qquad
+B_t^\varepsilon=\frac{\widetilde B_t}{1+q_t\varepsilon},\qquad
+Q_t^\varepsilon=\frac{\operatorname{diag}(1-q_t,q_t(1+\varepsilon))}{1+q_t\varepsilon}.
+\tag{111.3}
+$$
+For small $t$ the dominant retained line is unchanged. The smaller eigenvalue satisfies $q_t^\varepsilon/t^2\to\lambda(1+\varepsilon)$. The normalized coefficients are $T_t^\varepsilon=T_t$, $C_t^\varepsilon=C_t/\sqrt{1+\varepsilon}$ and $D_t^\varepsilon=(D_t+\varepsilon T_t)/(1+\varepsilon)$. Thus $S_t^\varepsilon=(S_t+\varepsilon T_t)/(1+\varepsilon)$, where $S_t=D_t-C_t^\dagger T_t^{-1}C_t\ge0$ for all sufficiently small $t$. Its limit $S^\varepsilon=(S+\varepsilon T)/(1+\varepsilon)$ is positive definite.
+
+Set $\Delta_t^\varepsilon=D(A_t\Vert B_t^\varepsilon)-D(P_t\Vert Q_t^\varepsilon)$. Substitution of the exact retained eigenvalues gives
+$$
+D(P_t\Vert Q_t^\varepsilon)-D(P_t\Vert Q_t)
+   =\log(1+q_t\varepsilon)-\alpha_t\log(1+\varepsilon).
+$$
+The joint normalization contributes the same $\log(1+q_t\varepsilon)$. The unnormalized log gain in (111.4) is nonnegative by operator monotonicity. At singular $B_t$, add the same $\eta I$ to both log arguments and send $\eta\downarrow0$. The logarithm of $B_t$ is traced only on its support, which contains the support of $A_t$. The regularized joint reference is faithful for small $t$. Data processing and the log comparison give
+$$
+0\le\Delta_t^\varepsilon
+ =\Delta_t+\alpha_t\log(1+\varepsilon)
+  -\operatorname{Tr}A_t(\log\widetilde B_t-\log B_t)
+ \le\Delta_t+\alpha_t\log(1+\varepsilon).
+\tag{111.4}
+$$
+
+Failure of uniformity would give a sequence $t\downarrow0$ and supported sources on it with $\Delta_t/t^2\le M$. For every fixed $\varepsilon>0$, (111.4) makes the auxiliary scaled loss bounded on the same sequence. The positive floors of its normalized blocks permit the loss expansion (106.4)–(106.6). To see why this includes zero auxiliary loss, the only size hypothesis in the expansion is $\Delta_t^\varepsilon=O(t^2)$. In (106.4) the bounded remainder and the completion of the square bound the normalized bright deviation and the squared logarithmic coherence term even at zero loss. The small source eigenvalues enter through $x\log x$ with $0\log0=0$. Passing to a further subsequence at the liminf gives the loss budget (106.2). The BKM quadratic, $r_{\min}$, the conditional entropy multiplied by the rare mass, and the logarithmic coherence term are all nonnegative. It follows that
+$$
+\liminf_{t\downarrow0}\frac{\Delta_t^\varepsilon}{t^2}
+\ge \operatorname{Tr}T(\log T-\log S^\varepsilon).
+$$
+[Theory #236, Theorem 106.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725) · [Loss expansion](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3763)
+
+Combining the last bound with (111.4), using $\operatorname{Tr}T=1$ and the exact limit of $\alpha_t/t^2$, yields
+$$
+M\ \ge\operatorname{Tr}T\bigl(\log T-\log(S+\varepsilon T)\bigr)
+        -\kappa\log(1+\varepsilon).
+\tag{111.5}
+$$
+Let $\Pi_0$ project onto $\ker S$. Since $0<T\le I$, $\mu=\operatorname{Tr}T\Pi_0>0$ and $\log(S+\varepsilon T)\le\log(S+\varepsilon I)$. Evaluating the latter trace in an eigenbasis of $S$ bounds the right side of (111.5) below by $\mu\log(1/\varepsilon)-O(1)$ as $\varepsilon\downarrow0$. On the positive eigenspaces of $S$ the logarithms stay bounded. Sending $\varepsilon\downarrow0$ after taking the fixed-$\varepsilon$ limits contradicts $M<\infty$. The comparison never divides by a rare eigenvalue of the original reference.
+
+For the score, the physical finite-angle estimate (97.3) on supported data gives, with $M_*=1+\log(2)/\pi$ and $h_{0,t}=(1-p_t)/(1-q_t)$,
+$$
+e_t\le\sqrt{2\Delta_t}+4(1-2p_t)t
+  +16M_*(\sqrt{p_t}+\sqrt{h_{0,t}q_t})D_{0,t},
+\qquad
+D_{0,t}\le 2\sqrt{\Delta_t}+\sqrt2\,t .
+\tag{111.6}
+$$
+One can also obtain (111.6) on singular inputs by mixing the two joint states at common weight $\eta$ with $P_t\otimes I_E/\dim E$ and $Q_t\otimes I_E/\dim E$, respectively. At fixed small $t$ these mixtures are faithful and preserve both marginals exactly. Joint convexity and lower semicontinuity give convergence of the joint relative entropy as $\eta\downarrow0$ under the support hypothesis. The positive retained inverse is fixed and the square roots converge, so the ordinary error converges. Thus the inequality with the displayed upper bound for $D_{0,t}$ passes to the supported pair. Dividing by $\sqrt{\Delta_t}$ gives $e_t/\sqrt{\Delta_t}\le\sqrt2+o(1)$ since $t/\sqrt{\Delta_t}\to0$ uniformly and $p_t,q_t\to0$. This argument allows any asymptotic size of $\Delta_t$ consistent with (111.2). $\square$ [Theory #215, Theorem 97.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379)
+

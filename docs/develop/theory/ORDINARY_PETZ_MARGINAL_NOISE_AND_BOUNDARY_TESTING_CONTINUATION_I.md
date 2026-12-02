@@ -3949,3 +3949,194 @@ The physical cells and endpoint inequality come from Theory #197. The nearly ali
 The strict gap uses the fixed-dimensional sector (106.1), including its fixed positive normalized floors for $T_t$ and $S_t$, with $\Delta>0$, $\Delta\to0$ and $a>0$. The envelope uses the same reference floors and a fixed limiting profile with $\dim E\ge2$ at a feasible finite positive scaled loss. It includes $a=0$ at positive scaled loss and uses the reduced-budget condition of Theorem 107.1 for a prescribed moving $m=0$ path. An erased maximally mixed spectator preserves the marginals, the true loss, the ordinary error and the signed Gram of the constructed examples. For unrestricted data, growing environments, collapsing normalized floors, disparate rates beyond this scaling, $a=0$ with $\Delta=o(t^2)$, and general finite loss remain open for this analysis. Open Problem 8.1 still asks whether $C(2)=6$ over all supported finite rank-two-output data with positive true loss. [Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
 
 ## 追加锚（本行以下为增补区）
+
+
+## 111. Singular rare Schur limits with a faithful bright block
+
+**Theorem 111.1 (Uniform singular Schur-floor exclusion).** Let $A_t,B_t$ be densities on $\mathbb C^2\otimes E$ for a fixed finite-dimensional environment $E$, with $\operatorname{supp} A_t\subseteq\operatorname{supp} B_t$. Their actual retained marginals are $P_t=\operatorname{Tr}_E A_t$ and $Q_t=\operatorname{Tr}_E B_t$. In the $Q_t$ eigenbasis choose the phase so the dominant $P_t$ eigenvector is $(\sqrt{1-t^2},t)^{\mathsf T}$, with $t=\sin\theta\downarrow0$. The smaller eigenvalues satisfy $p_t=\kappa_t t^2$ and $q_t=\lambda_t t^2$ with $\kappa_t\to\kappa>0$, $\lambda_t\to\lambda>0$, and $Q_t=\operatorname{diag}(1-q_t,q_t)$ has rank two. Assume
+$$
+\begin{gathered}
+B_t=\begin{pmatrix}
+(1-q_t)T_t & \sqrt{q_t(1-q_t)}\,C_t\\
+\sqrt{q_t(1-q_t)}\,C_t^\dagger & q_t D_t
+\end{pmatrix},\qquad
+\operatorname{Tr}T_t=\operatorname{Tr}D_t=1,\qquad \operatorname{Tr}C_t=0,\\
+T_t\to T>0,\qquad C_t\to C,\qquad D_t\to D,\qquad
+S=D-C^\dagger T^{-1}C\ge 0,\qquad \ker S\ne\{0\}.
+\end{gathered}
+\tag{111.1}
+$$
+Use the natural-log Umegaki loss and the full trace-norm error of the ordinary Petz return,
+$$
+\Delta_t=D(A_t\Vert B_t)-D(P_t\Vert Q_t),\qquad
+R_t=\sqrt{B_t}(Q_t^{-1/2}P_tQ_t^{-1/2}\otimes I_E)\sqrt{B_t},\qquad
+e_t=\|A_t-R_t\|_1.
+$$
+For each prescribed reference and marginal path satisfying (111.1) and each $M<\infty$, there is $t_0>0$ such that every supported $A_t$ in the prescribed fibre at $0<t<t_0$ has $\Delta_t/t^2>M$. Equivalently,
+$$
+\inf_{\substack{A_t\ge 0,\ \operatorname{Tr}_E A_t=P_t\\
+                  \operatorname{supp} A_t\subseteq\operatorname{supp} B_t}}
+   \frac{\Delta_t}{t^2}\ \longrightarrow\ +\infty,\qquad
+\limsup_{t\downarrow0}\frac{e_t^2}{\Delta_t}\le 2
+\tag{111.2}
+$$
+along every path of supported sources. The empty-fibre infimum is $+\infty$. The score is defined eventually on every such path. References can be singular, faithful, or alternate between the two. The limits in (111.1) carry no prescribed rates.
+
+*Proof.* The exact rare-coordinate population of $P_t$ in the reference basis is $\alpha_t=p_t+(1-2p_t)t^2$, with $\alpha_t/t^2\to\kappa+1$. For fixed $\varepsilon>0$, use the density and its actual marginal
+$$
+\widetilde B_t=B_t+q_t\varepsilon\operatorname{diag}(0,T_t),\qquad
+B_t^\varepsilon=\frac{\widetilde B_t}{1+q_t\varepsilon},\qquad
+Q_t^\varepsilon=\frac{\operatorname{diag}(1-q_t,q_t(1+\varepsilon))}{1+q_t\varepsilon}.
+\tag{111.3}
+$$
+For small $t$ the dominant retained line is unchanged. The smaller eigenvalue satisfies $q_t^\varepsilon/t^2\to\lambda(1+\varepsilon)$. The normalized coefficients are $T_t^\varepsilon=T_t$, $C_t^\varepsilon=C_t/\sqrt{1+\varepsilon}$ and $D_t^\varepsilon=(D_t+\varepsilon T_t)/(1+\varepsilon)$. Thus $S_t^\varepsilon=(S_t+\varepsilon T_t)/(1+\varepsilon)$, where $S_t=D_t-C_t^\dagger T_t^{-1}C_t\ge0$ for all sufficiently small $t$. Its limit $S^\varepsilon=(S+\varepsilon T)/(1+\varepsilon)$ is positive definite.
+
+Set $\Delta_t^\varepsilon=D(A_t\Vert B_t^\varepsilon)-D(P_t\Vert Q_t^\varepsilon)$. Substitution of the exact retained eigenvalues gives
+$$
+D(P_t\Vert Q_t^\varepsilon)-D(P_t\Vert Q_t)
+   =\log(1+q_t\varepsilon)-\alpha_t\log(1+\varepsilon).
+$$
+The joint normalization contributes the same $\log(1+q_t\varepsilon)$. The unnormalized log gain in (111.4) is nonnegative by operator monotonicity. At singular $B_t$, add the same $\eta I$ to both log arguments and send $\eta\downarrow0$. The logarithm of $B_t$ is traced only on its support, which contains the support of $A_t$. The regularized joint reference is faithful for small $t$. Data processing and the log comparison give
+$$
+0\le\Delta_t^\varepsilon
+ =\Delta_t+\alpha_t\log(1+\varepsilon)
+  -\operatorname{Tr}A_t(\log\widetilde B_t-\log B_t)
+ \le\Delta_t+\alpha_t\log(1+\varepsilon).
+\tag{111.4}
+$$
+
+Failure of uniformity would give a sequence $t\downarrow0$ and supported sources on it with $\Delta_t/t^2\le M$. For every fixed $\varepsilon>0$, (111.4) makes the auxiliary scaled loss bounded on the same sequence. The positive floors of its normalized blocks permit the loss expansion (106.4)–(106.6). To see why this includes zero auxiliary loss, the only size hypothesis in the expansion is $\Delta_t^\varepsilon=O(t^2)$. In (106.4) the bounded remainder and the completion of the square bound the normalized bright deviation and the squared logarithmic coherence term even at zero loss. The small source eigenvalues enter through $x\log x$ with $0\log0=0$. Passing to a further subsequence at the liminf gives the loss budget (106.2). The BKM quadratic, $r_{\min}$, the conditional entropy multiplied by the rare mass, and the logarithmic coherence term are all nonnegative. It follows that
+$$
+\liminf_{t\downarrow0}\frac{\Delta_t^\varepsilon}{t^2}
+\ge \operatorname{Tr}T(\log T-\log S^\varepsilon).
+$$
+[Theory #236, Theorem 106.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725) · [Loss expansion](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3763)
+
+Combining the last bound with (111.4), using $\operatorname{Tr}T=1$ and the exact limit of $\alpha_t/t^2$, yields
+$$
+M\ \ge\operatorname{Tr}T\bigl(\log T-\log(S+\varepsilon T)\bigr)
+        -\kappa\log(1+\varepsilon).
+\tag{111.5}
+$$
+Let $\Pi_0$ project onto $\ker S$. Since $0<T\le I$, $\mu=\operatorname{Tr}T\Pi_0>0$ and $\log(S+\varepsilon T)\le\log(S+\varepsilon I)$. Evaluating the latter trace in an eigenbasis of $S$ bounds the right side of (111.5) below by $\mu\log(1/\varepsilon)-O(1)$ as $\varepsilon\downarrow0$. On the positive eigenspaces of $S$ the logarithms stay bounded. Sending $\varepsilon\downarrow0$ after taking the fixed-$\varepsilon$ limits contradicts $M<\infty$. The comparison never divides by a rare eigenvalue of the original reference.
+
+For the score, the physical finite-angle estimate (97.3) on supported data gives, with $M_*=1+\log(2)/\pi$ and $h_{0,t}=(1-p_t)/(1-q_t)$,
+$$
+e_t\le\sqrt{2\Delta_t}+4(1-2p_t)t
+  +16M_*(\sqrt{p_t}+\sqrt{h_{0,t}q_t})D_{0,t},
+\qquad
+D_{0,t}\le 2\sqrt{\Delta_t}+\sqrt2\,t .
+\tag{111.6}
+$$
+One can also obtain (111.6) on singular inputs by mixing the two joint states at common weight $\eta$ with $P_t\otimes I_E/\dim E$ and $Q_t\otimes I_E/\dim E$, respectively. At fixed small $t$ these mixtures are faithful and preserve both marginals exactly. Joint convexity and lower semicontinuity give convergence of the joint relative entropy as $\eta\downarrow0$ under the support hypothesis. The positive retained inverse is fixed and the square roots converge, so the ordinary error converges. Thus the inequality with the displayed upper bound for $D_{0,t}$ passes to the supported pair. Dividing by $\sqrt{\Delta_t}$ gives $e_t/\sqrt{\Delta_t}\le\sqrt2+o(1)$ since $t/\sqrt{\Delta_t}\to0$ uniformly and $p_t,q_t\to0$. This argument allows any asymptotic size of $\Delta_t$ consistent with (111.2). $\square$ [Theory #215, Theorem 97.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379)
+
+## 112. Bounded-output environment compression
+
+**Proposition 112.1 (Compressed singular Schur criterion).** Allow $E_t$ to have arbitrary finite dimension at each $t$. Keep the actual retained marginals, support inclusion and exact $p_t,q_t$ scaling of Theorem 111.1. Suppose there are trace-preserving completely positive environment maps $\Psi_t$ to spaces $F_t$ with $\dim F_t\le r<\infty$ and constants $r,\tau>0$ independent of $t$, such that
+$$
+\widehat T_t=\Psi_t(T_t)\ge\tau I_{F_t},\quad
+\widehat C_t=\Psi_t(C_t),\quad \widehat D_t=\Psi_t(D_t),\quad
+\lambda_{\min}\bigl(\widehat D_t-\widehat C_t^\dagger
+                          \widehat T_t^{-1}\widehat C_t\bigr)\longrightarrow0 .
+\tag{112.1}
+$$
+Then (111.2) holds for the original pair, with the small-$t$ loss thresholds available from the compressed reference and marginal path. There is no assumption of a uniform dimension or a bright spectral floor on $E_t$.
+
+*Proof.* The map $\operatorname{id}\otimes\Psi_t$ preserves both retained marginals and sends supported pairs to supported pairs. In finite dimension $A_t\le c_t B_t$ for some $c_t<\infty$, and positivity preserves this inequality. Joint data processing and the unchanged marginal entropy give $0\le\widehat\Delta_t\le\Delta_t$. A sequence with bounded original scaled loss would have bounded compressed scaled loss. Pass to a subsequence of constant output dimension and identify its spaces unitarily. The compressed coefficients are bounded, by the positivity of the normalized reference block and the two diagonal traces of one. Compactness gives further limits with $\widehat T\ge\tau I$ and singular limiting Schur complement by (112.1) and continuity of the inverse on the bright floor. Theorem 111.1 contradicts the bounded compressed scaled loss, including any zero-loss terms. Then apply (111.6) on the original pair to obtain the score bound.
+
+For a sufficient condition using at most three output dimensions, suppose unit vectors $u_t$ and vectors $w_t$ in $E_t$ satisfy
+$$
+u_t^\dagger D_tu_t-2\operatorname{Re}(w_t^\dagger C_tu_t)
+                         +w_t^\dagger T_tw_t\longrightarrow0 .
+\tag{112.2}
+$$
+Let $J_t$ be the projection onto their span. Assume $J_tT_tJ_t$ has a fixed positive floor on that span and the complementary bright mass $\operatorname{Tr}((I-J_t)T_t)$ has a fixed positive lower bound when the complement is present. Take the channel $X\mapsto (J_tXJ_t)|_{\operatorname{ran}J_t}\oplus\operatorname{Tr}((I-J_t)X)$, omitting the extra coordinate for an empty complement. This channel has a uniform bright floor. Positivity gives a nonnegative compressed Schur complement. Its quadratic form at $u_t$ is the minimum over the bright vector in the quadratic form of the normalized compressed block on $(-w,u_t)$. Evaluating at $( -w_t,u_t)$ bounds this minimum above by (112.2). Hence (112.1) holds. $\square$
+
+## 113. Necessity of the faithful limiting bright block
+
+**Proposition 113.1 (Direct-sum flag counterexample).** There is a fixed three-dimensional environment with faithful $A'_t,B'_t$, exact $p_t=t^2/4$ and $q_t=t^2/64$, and singular limiting normalized bright and rare Schur blocks, for which $\Delta'_t/t^2$ has a finite positive limit and $\lim (e'_t)^2/\Delta'_t\in(2,6)$.
+
+*Proof.* Take the two-dimensional faithful family in Proposition 109.1 with $x=4/5$, $y=3/5$, $\kappa=1/4$, $\lambda=1/64$, $h=2/5$. Adjoin an orthogonal environment flag and set
+$$
+A'_t=(1-t^2)A_t\oplus t^2 P_t,\qquad
+B'_t=(1-t^2)B_t\oplus t^2 Q_t .
+\tag{113.1}
+$$
+Both joint states are faithful for small $t$ by the positivity margins of Proposition 109.1 and the positive retained eigenvalues. Partial traces of the two blocks add to $P_t$ and $Q_t$ exactly. In the reference blocks,
+$$
+T'_t=(1-t^2)T\oplus t^2,\quad
+C'_t=(1-t^2)C\oplus 0,\quad
+D'_t=(1-t^2)D\oplus t^2,\quad
+S'_t=(1-t^2)S\oplus t^2 .
+$$
+The Schur formula uses the inverse of $T'_t$ for each $t>0$. Its limit and the limit of $T'_t$ each have a flag kernel. For equal weights in both direct sums the joint relative entropy is the weighted sum of the two block relative entropies. Subtracting the retained entropy gives $\Delta'_t=(1-t^2)\Delta_t$. On the flag the ordinary return is $t^2\sqrt{Q_t}Q_t^{-1/2}P_tQ_t^{-1/2}\sqrt{Q_t}=t^2P_t$. Thus $e'_t=(1-t^2)e_t$ and
+$$
+\lim_{t\downarrow0}\frac{\Delta'_t}{t^2}=D_*,
+\qquad
+\lim_{t\downarrow0}\frac{(e'_t)^2}{\Delta'_t}=\frac{104}{25D_*},\qquad
+D_*=\frac8{25}+2\log\frac54+\frac{391}{1600}\log\frac{391}{256}
+                        -\frac9{1600}\log16 .
+\tag{113.2}
+$$
+For an exact comparison, $u/(1+u)<\log(1+u)<u$ for $u>0$ and $\log16<3$. Hence
+$$
+\frac{104}{150}<\frac{45}{64}<D_*<
+ \frac8{25}+\frac12+\frac{391}{1600}\frac{135}{256}<1<\frac{104}{50}.
+$$
+In decimal form $D_*=0.8541914630\ldots$ and the score is $4.8701025238\ldots$. $\square$ [Theory #236, Proposition 109.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3898)
+
+## 114. Explicit scalar family and coupled logarithmic rates
+
+**Proposition 114.1 (Faithful and supported singular paths on one fibre).** There is a coherent two-qubit family with $p=q=t^2$ and actual retained angle $\arcsin t$, whose positive Schur parameter is $0<\varepsilon\le 1/4$. Put $\ell=\log(1/t^2)$ and $L=\log(1/\varepsilon)$. On the faithful path specified below,
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+ =\left(\frac78+O(t^2)\right)L+O(1+t^2\ell)
+\tag{114.1}
+$$
+uniformly in $\varepsilon$. The diagonal environment subfibre defined in the proof satisfies $\Delta_{t,\varepsilon}/t^2\ge \min(\ell,L)/18-O(1)$ for sufficiently small $t$, uniformly in $\varepsilon$ and the feasible source. At the exactly singular endpoint $\varepsilon=0$ it contains a supported pair with $\Delta_{t,0}/t^2=\ell+O(1)$.
+
+*Proof.* Use $T=I/2$, $C=\operatorname{diag}(1,-1)/4$, $S_\varepsilon=\operatorname{diag}(\varepsilon,3/4-\varepsilon)$ and $D_\varepsilon=C^\dagger T^{-1}C+S_\varepsilon$ in the normalized reference (111.1) at $q=t^2$. Write $\alpha=2t^2-2t^4$, $z=(1-2t^2)\sqrt{1-t^2}$ and $N=(1-\alpha)T$. For real $k$ let $K=\operatorname{diag}(k,z-k)$ and
+$$
+ b=2-2t^2-\operatorname{Tr}K^\dagger N^{-1}K,\qquad
+ W=\operatorname{diag}(w_1,w_2),\quad w_i\ge0,\quad w_1+w_2=b,\qquad
+ A_t=\begin{pmatrix}N&tK\\tK^\dagger&t^2(K^\dagger N^{-1}K+W)\end{pmatrix}.
+\tag{114.2}
+$$
+Whenever $b\ge0$ these choices give a positive source, with Schur complement $t^2W$. Taking the partial traces gives $P_t=\begin{pmatrix}1-\alpha&tz\\tz&\alpha\end{pmatrix}$ and $Q_t=\operatorname{diag}(1-t^2,t^2)$. The matrix $P_t$ has eigenvalues $1-t^2,t^2$ and dominant eigenvector $(\sqrt{1-t^2},t)^{\mathsf T}$. In particular, the marginals are noncommuting for small positive $t$.
+
+For the faithful path choose $K=zT+C$ and $W=bI/2$. Then $b=3/4+O(t^2)$, and for $0<t\le1/16$,
+$$
+b\ge 2-2t^2-\frac{5}{4(1-2t^2)}>\frac12 .
+$$
+The bounds use $\operatorname{Tr}K^\dagger K\le5/8$ and $N\ge(1-2t^2)I/2$. The inverse factors in the two block Schur factorizations are triangular matrices with identity diagonal and off-diagonal norms at most $t\|N^{-1}K\|$ and $t/(2\sqrt{1-t^2})$, respectively. Each factor has norm at most two on this interval. The diagonal factors then yield $A_t\ge t^2 I/16$ and $B_{t,\varepsilon}\ge t^2\varepsilon I/4$.
+
+In each of the two scalar environment coordinates $i$, write $c_i=\pm1/4$, $s_1=\varepsilon$, $s_2=3/4-\varepsilon$ and $K_i,N_i$ for the diagonal entries. The high reference eigenvalue is $1/2+O(t^2)$ and the low eigenvalue is $t^2s_i(1+O(t^2))$ by the determinant $t^2(1-t^2)s_i/2$. The latter form retains the factor $s_i$ even at arbitrarily fast positive collapse. A low eigenvector is proportional to $(-r_i,1)$ with $r_i=2c_i t+O(t^3)$, from the first eigenvector equation. Its source population divided by $t^2$ is
+$$
+v_i=\frac{(K_i-N_i r_i/t)^2/N_i+w_i}{1+r_i^2}.
+\tag{114.3}
+$$
+The source high eigenvalues are also $1/2+O(t^2)$, uniformly for feasible $k,w_i$. The source low eigenvalues divided by $t^2$ are $w_i(1+O(t^2))$ by the source determinants, including zero when $w_i=0$. The high contributions to the joint relative entropy cancel at order one, since the high eigenvalues and their traced source populations are $1/2+O(t^2)$. The remaining high contribution is $O(t^2)$. The low source entropy contributes $-t^2\ell(b+O(t^2))+O(t^2)$, since $x\log x$ is bounded on a bounded interval including zero. The low reference cross entropy contributes $t^2\sum_i v_i(\ell-\log s_i)+O(t^4)$ for $\varepsilon>0$. The exact retained entropy equals $(1-2t^2)t^2\log((1-t^2)/t^2)$. Thus the scaled loss equals
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+  =(\textstyle\sum_i v_i-b-1)\ell+v_1 L+O(1+t^2\ell),
+\tag{114.4}
+$$
+using the uniform positive floor of $s_2$. On the faithful path $v_i=7/8+O(t^2)$ by (114.3), which proves (114.1). This estimate applies to $\varepsilon=t^\beta$ for each $\beta>0$, to $\varepsilon=\exp(-1/t^2)$, and to arbitrary slower or faster positive collapse. Its multiplicative error in front of $L$ stays explicit.
+
+For general feasible $k,w_i$, the constraints bound $k,w_i$ uniformly. Using $N_i=1/2+O(t^2)$ and $z=1+O(t^2)$, (114.3) gives $\sum_i v_i-b-1=4(k-3/4)^2+O(t^2)$. Put $a_t=N_1 r_1/t=1/4+O(t^2)$. For small $t$, $N_1(1+r_1^2)\le1$, so $v_1\ge(k-a_t)^2$. Completing the square in (114.4) now gives
+$$
+\frac{\Delta_{t,\varepsilon}}{t^2}
+ \ge \frac{4\ell L}{4\ell+L}(3/4-a_t)^2-O(1+t^2\ell)
+ \ge \frac1{18}\min(\ell,L)-O(1).
+$$
+Here $|3/4-a_t|\ge1/3$ for small $t$ and $4\ell L/(4\ell+L)\ge \min(\ell,L)/2$. At $\varepsilon=0$ choose $k=a_t$ for the exact kernel eigenvector of the first reference block, $w_1=0$ and $w_2=b$. Then $b=3/4+O(t^2)>0$, the first source block kills that kernel by (114.3), and the second reference block is faithful. The zero reference eigenmode has zero source population, so its log term drops out. With $v_1=0$ the coefficient of $\ell$ is $4(k-3/4)^2+O(t^2)=1+O(t^2)$ and the other terms in the scaled loss stay bounded. This proves the supported endpoint claim. $\square$
+
+## 115. Sources, audit and remaining scope
+
+The singular-floor argument uses the true-loss expansion of Theory #236 at a fixed positive regularization. The ordinary-return score uses the physical finite-angle estimate of Theory #215, whose antecedent is Yang's measured-relative-entropy bound for the logistic average of the rotated returns. Yang's version 2, equations (II.1) and (II.9)–(II.11), gives the rotated comparison. The ordinary return here is the canonical unrotated return in (97.5) at parameter zero. [Theory #236, immutable source](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3725) · [Theory #215, immutable source](https://github.com/the-omega-institute/trureturing-source-theories/blob/11b07c1342971e769236d08b8ca0db9d56bd770b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3379) · [Yang v2](https://arxiv.org/html/2609.33815v2#S2.Thmtheorem2)
+
+The ordinary mathematical proof and independent referee audit accompany these sections. The referee checked the exact retained logarithm and the order of limits, the supported singular case, the competing source coherence and rare population constraints, and the faithful direct-sum counterexample. [Proof companion](../petz-schur-floor-next/proof.txt) · [Independent audit](../petz-schur-floor-next/audit.txt)
+
+The unrestricted assertion $C(2)=6$ remains open. In particular, (111.2) treats the singular normalized rare Schur limit with a faithful limiting bright block, or the bounded-output compression of §112. A general bound for simultaneous bright and rare collapse beyond that condition remains outstanding. [Main volume, Open Problem 8.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
+
+## 追加锚（本行以下为增补区）

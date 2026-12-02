@@ -1,0 +1,496 @@
+# Singular Schur-floor exclusion for ordinary Petz recovery
+
+The first singular Schur-floor limit of the preceding critical-budget theorem admits a stronger conclusion than exclusion of scores above six. **If the normalized bright block stays faithful and the limiting rare Schur complement becomes singular, the limiting squared recovery score is at most two.** No restriction on the rate of collapse of the Schur complement is necessary.
+
+The argument uses an auxiliary reference with a positive rare-block regularization and compares its true Umegaki loss to the original loss before taking either limit.
+
+## 1. Theorem
+
+Let \(A_t,B_t\) be joint density operators for a fixed finite-dimensional Stinespring partial trace, with
+\(\operatorname{supp}A_t\subseteq\operatorname{supp}B_t\). Write their retained marginals as \(P_t,Q_t\), and define
+
+\[
+\Delta_t=D(A_t\|B_t)-D(P_t\|Q_t)>0,
+\]
+
+\[
+R_t=\sqrt{B_t}(Q_t^{-1/2}P_tQ_t^{-1/2}\otimes I)\sqrt{B_t},
+\qquad e_t=\|A_t-R_t\|_1.
+\]
+
+Use the full trace norm and natural logarithms. Suppose \(Q_t\) has rank two and, in its eigenbasis,
+
+\[
+\begin{aligned}
+t&=\sin\theta\longrightarrow0,\\
+p_t/t^2&\longrightarrow\kappa>0,\\
+q_t/t^2&\longrightarrow\lambda>0,
+\end{aligned}
+\]
+
+where \(p_t,q_t\) are the smaller retained eigenvalues, and \(\theta\) is the angle between the dominant retained eigenvectors.
+
+Write the normalized reference blocks as
+
+\[
+B_t=
+\begin{pmatrix}
+(1-q_t)T_t & \sqrt{q_t(1-q_t)}C_t\\
+\sqrt{q_t(1-q_t)}C_t^*&q_tD_t
+\end{pmatrix},
+\]
+
+with \(\operatorname{Tr}T_t=\operatorname{Tr}D_t=1\) and \(\operatorname{Tr}C_t=0\). Assume
+
+\[
+T_t\to T>0,\qquad C_t\to C,\qquad D_t\to D,
+\]
+
+and that
+
+\[
+S=D-C^*T^{-1}C
+\]
+
+is positive semidefinite and singular.
+
+Then, uniformly over all supported sources in this retained fibre,
+
+\[
+\boxed{\frac{\Delta_t}{t^2}\longrightarrow+\infty}
+\tag{1}
+\]
+
+and consequently
+
+\[
+\boxed{\limsup_{t\to0}\frac{e_t^2}{\Delta_t}\le2.}
+\tag{2}
+\]
+
+The result includes references that are exactly singular at each parameter. The limits of the normalized coefficients require no prescribed convergence rate.
+
+### Proof
+
+The retained rare-coordinate population of the source is
+
+\[
+\alpha_t=p_t+(1-2p_t)t^2,
+\qquad
+\frac{\alpha_t}{t^2}\to\kappa+1.
+\]
+
+Fix \(\varepsilon>0\), independently of \(t\). Introduce the auxiliary density
+
+\[
+B_t^\varepsilon
+=
+\frac{B_t+q_t\varepsilon
+\begin{pmatrix}0&0\\0&T_t\end{pmatrix}}
+{1+q_t\varepsilon}.
+\tag{3}
+\]
+
+Its actual retained marginal is
+
+\[
+Q_t^\varepsilon=
+\frac{\operatorname{diag}(1-q_t,q_t(1+\varepsilon))}
+{1+q_t\varepsilon}.
+\]
+
+Its normalized reference coefficients are
+
+\[
+T_t^\varepsilon=T_t,\qquad
+C_t^\varepsilon=\frac{C_t}{\sqrt{1+\varepsilon}},
+\qquad
+D_t^\varepsilon=\frac{D_t+\varepsilon T_t}{1+\varepsilon}.
+\]
+
+Thus the limiting normalized Schur complement is
+
+\[
+S^\varepsilon=\frac{S+\varepsilon T}{1+\varepsilon}>0.
+\tag{4}
+\]
+
+The auxiliary reference satisfies every reference-floor hypothesis of the preceding critical-budget theorem. Its retained angle remains exactly \(t\), and its rare eigenvalue divided by \(t^2\) tends to \(\lambda(1+\varepsilon)\).
+
+Define the auxiliary loss using its actual marginal,
+
+\[
+\Delta_t^\varepsilon
+=
+D(A_t\|B_t^\varepsilon)-D(P_t\|Q_t^\varepsilon).
+\]
+
+Operator monotonicity of the logarithm gives
+
+\[
+D(A_t\|B_t^\varepsilon)
+\le D(A_t\|B_t)+\log(1+q_t\varepsilon).
+\]
+
+For singular \(B_t\), this follows by first adding a positive scalar identity to the unnormalized operators and taking its weight to zero on the support of \(A_t\).
+
+Meanwhile, the exact retained logarithms give
+
+\[
+D(P_t\|Q_t^\varepsilon)
+=
+D(P_t\|Q_t)+\log(1+q_t\varepsilon)
+-\alpha_t\log(1+\varepsilon).
+\]
+
+Consequently,
+
+\[
+0\le\Delta_t^\varepsilon
+\le\Delta_t+\alpha_t\log(1+\varepsilon).
+\tag{5}
+\]
+
+This comparison is independent of the smallest eigenvalue of \(B_t\).
+
+Suppose, towards contradiction, that some subsequence of supported sources satisfies \(\Delta_t/t^2\le M<\infty\). For every fixed \(\varepsilon>0\), equation (5) makes its auxiliary scaled loss bounded.
+
+Apply the critical-budget theorem in `petz-critical-budget-sharp-20261202/proof.txt`, Sections 1–2, to this auxiliary pair. Its limiting loss decomposition has nonnegative BKM, rare-population, conditional-entropy and logarithmic-coherence contributions. In particular,
+
+\[
+\liminf_{t\to0}\frac{\Delta_t^\varepsilon}{t^2}
+\ge a^\varepsilon,
+\qquad
+a^\varepsilon=\operatorname{Tr}T(\log T-\log S^\varepsilon).
+\tag{6}
+\]
+
+The derivation of equations (7)–(9) in that proof requires bounded scaled loss and therefore also applies if an auxiliary loss is zero.
+
+Combining (4)–(6) yields
+
+\[
+M\ge
+\operatorname{Tr}T\bigl(\log T-\log(S+\varepsilon T)\bigr)
+-\kappa\log(1+\varepsilon).
+\tag{7}
+\]
+
+Let \(\Pi_0\) be the projection onto \(\ker S\). Since \(T>0\),
+
+\[
+\mu=\operatorname{Tr}(T\Pi_0)>0.
+\]
+
+Also \(T\le I\), so operator monotonicity gives
+
+\[
+\log(S+\varepsilon T)\le\log(S+\varepsilon I).
+\]
+
+Evaluation in an eigenbasis of \(S\) now shows that the right-hand side of (7) is bounded below by
+
+\[
+\mu\log(1/\varepsilon)-O(1).
+\]
+
+Taking \(\varepsilon\downarrow0\) contradicts the finiteness of \(M\). This proves (1), including uniformity over the supported source fibre.
+
+For (2), use the existing dimension-independent physical finite-angle estimate, Theory Continuation I, Theorem 97.1,
+
+\[
+e_t\le\sqrt{2\Delta_t}
++4(1-2p_t)t
++16M_*(\sqrt{p_t}+\sqrt{h_{0,t}q_t})D_{0,t},
+\]
+
+where \(M_*=1+\log(2)/\pi\), \(h_{0,t}=(1-p_t)/(1-q_t)\), and
+
+\[
+D_{0,t}\le2\sqrt{\Delta_t}+\sqrt2\,t.
+\]
+
+Divide by \(\sqrt{\Delta_t}\). Equation (1) gives \(t/\sqrt{\Delta_t}\to0\), and the remaining error term vanishes since \(p_t,q_t\to0\). Hence (2) follows. \(\square\)
+
+## 2. Dimension-free condition through an environment compression
+
+The preceding result extends to arbitrary growing finite environments under a condition involving only a bounded-size environment compression.
+
+Suppose there exist environment channels
+
+\[
+\Psi_t:\mathcal B(E_t)\to\mathcal B(F_t),
+\qquad \dim F_t\le r,
+\]
+
+with fixed \(r<\infty\), such that the compressed normalized coefficients satisfy
+
+\[
+\widehat T_t=\Psi_t(T_t)\ge\tau I,\qquad \tau>0,
+\]
+
+\[
+\widehat C_t=\Psi_t(C_t),\qquad
+\widehat D_t=\Psi_t(D_t),
+\]
+
+and
+
+\[
+\lambda_{\min}\left(
+\widehat D_t-\widehat C_t^*\widehat T_t^{-1}\widehat C_t
+\right)\longrightarrow0.
+\tag{8}
+\]
+
+Then (1) and (2) hold for the original, uncompressed states, with constants independent of \(\dim E_t\).
+
+Indeed, the joint channel \(\mathrm{id}\otimes\Psi_t\) preserves both retained marginals exactly. Data processing implies
+
+\[
+\Delta_t\ge
+D((\mathrm{id}\otimes\Psi_t)(A_t)
+\|(\mathrm{id}\otimes\Psi_t)(B_t))
+-D(P_t\|Q_t).
+\]
+
+Any subsequence with bounded original scaled loss would therefore have bounded compressed scaled loss. By fixed-dimensional compactness, a further subsequence has limiting compressed coefficients with \(\widehat T\ge\tau I\) and singular limiting Schur complement. Section 1 gives a contradiction.
+
+The recovery estimate is then applied to the original pair.
+
+### A concrete condition using at most three environment coordinates
+
+Let \(u_t\) be a unit vector and \(w_t\) an environment vector satisfying
+
+\[
+u_t^*D_tu_t
+-2\operatorname{Re}(w_t^*C_tu_t)
++w_t^*T_tw_t\longrightarrow0.
+\tag{9}
+\]
+
+Let \(J_t\) project onto their span. Suppose the compression of \(T_t\) to this span has a fixed positive floor, and the complementary bright mass, when represented by an additional flag, has a fixed positive lower bound.
+
+Use the environment channel that preserves the \(J_t\) compression and records the trace of the complementary block in a single orthogonal flag. Its output dimension is at most three. By the variational characterization of a Schur complement, its compressed Schur quadratic form at \(u_t\) is bounded above by (9).
+
+This verifies (8). It gives a dimension-free exclusion criterion even when the uncompressed reference has arbitrarily small bright eigenvalues elsewhere.
+
+## 3. Explicit coherent family and coupled logarithmic rates
+
+The following fixed two-qubit family verifies the mechanism directly with the actual marginal constraints and true Umegaki denominator.
+
+Take
+
+\[
+T=\frac12 I,\qquad C=\frac14
+\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+
+\[
+S_\varepsilon=
+\begin{pmatrix}
+\varepsilon&0\\0&3/4-\varepsilon
+\end{pmatrix},
+\qquad
+D_\varepsilon=C^*T^{-1}C+S_\varepsilon,
+\]
+
+where \(0<\varepsilon\le1/4\). Set \(p=q=t^2\) and form \(B_{t,\varepsilon}\) from these normalized coefficients.
+
+Write
+
+\[
+\alpha=2t^2-2t^4,\qquad
+z=(1-2t^2)\sqrt{1-t^2},\qquad
+N=(1-\alpha)T.
+\]
+
+For a real parameter \(k\), prescribe
+
+\[
+K=\operatorname{diag}(k,z-k),
+\]
+
+\[
+b=2-2t^2-\operatorname{Tr}(K^*N^{-1}K).
+\]
+
+Whenever \(b\ge0\), choose nonnegative \(w_1,w_2\) with \(w_1+w_2=b\), and set
+
+\[
+W=\operatorname{diag}(w_1,w_2),\qquad
+M=K^*N^{-1}K+W,
+\]
+
+\[
+A_t=
+\begin{pmatrix}
+N&tK\\
+tK^*&t^2M
+\end{pmatrix}.
+\tag{10}
+\]
+
+The source Schur complement is exactly \(t^2W\). Its retained marginal is exactly
+
+\[
+P_t=
+\begin{pmatrix}
+1-\alpha&tz\\tz&\alpha
+\end{pmatrix},
+\]
+
+whose eigenvalues are \(1-t^2,t^2\), with dominant eigenvector \((\sqrt{1-t^2},t)^{\mathsf T}\). The reference marginal is exactly \(Q_t=\operatorname{diag}(1-t^2,t^2)\).
+
+### Faithful path
+
+Choose
+
+\[
+K=zT+C,\qquad W=\frac b2 I.
+\]
+
+Then \(b\to3/4\). For \(0<t\le1/16\),
+
+\[
+b\ge 2-2t^2-\frac{5}{4(1-2t^2)}>\frac12.
+\]
+
+The two Schur factorizations have inverse triangular factors of norm at most two. Thus explicit joint positivity margins are
+
+\[
+A_t\ge\frac{t^2}{16}I,\qquad
+B_{t,\varepsilon}\ge\frac{t^2\varepsilon}{4}I.
+\tag{11}
+\]
+
+The retained marginals are noncommuting, and both joint states have nonzero retained coherence.
+
+Put \(\ell=\log(1/t^2)\). The two environment coordinates reduce the joint calculation to two scalar \(2\times2\) blocks.
+
+For reference coordinate \(i\), write \(c_i=\pm1/4\), \(s_i=\varepsilon\) or \(3/4-\varepsilon\). Its high eigenvalue is \(1/2+O(t^2)\). By its exact determinant, its low eigenvalue is
+
+\[
+t^2s_i(1+O(t^2)),
+\tag{12}
+\]
+
+uniformly for \(0<\varepsilon\le1/4\).
+
+The corresponding low eigenvector can be chosen proportional to \((-r_i,1)\), where
+
+\[
+r_i=2c_it+O(t^3).
+\]
+
+Its source population divided by \(t^2\) is exactly
+
+\[
+v_i=
+\frac{(K_i-N_i r_i/t)^2/N_i+w_i}{1+r_i^2}.
+\tag{13}
+\]
+
+On the faithful path,
+
+\[
+v_i=\frac78+O(t^2).
+\]
+
+For the source itself, the sum of its normalized low eigenvalues is
+
+\[
+b+O(t^2)=\frac34+O(t^2),
+\]
+
+again by the scalar determinant formula. The high-eigenvalue entropy contributions to the loss are \(O(t^2)\).
+
+Finally,
+
+\[
+D(P_t\|Q_t)
+=(1-2t^2)t^2\log\frac{1-t^2}{t^2}.
+\]
+
+Substituting these exact spectral formulas into the Umegaki loss gives
+
+\[
+\boxed{
+\frac{\Delta_{t,\varepsilon}}{t^2}
+=
+\left(\frac78+O(t^2)\right)\log(1/\varepsilon)
++O(1+t^2\ell).
+}
+\tag{14}
+\]
+
+All constants in this expansion are uniform over the displayed range of \(\varepsilon\).
+
+In particular, (14) retains the multiplicative error in front of the potentially unbounded logarithm. It permits \(\varepsilon=t^\beta\), \(\varepsilon=e^{-1/t^2}\), and arbitrary slower or faster positive collapse rates.
+
+### The competing coherence cost
+
+The same scalar fibre exhibits the alternative way of avoiding the small reference eigenvalue.
+
+For general feasible \(k,w_1,w_2\) in (10), the scaled coefficient of \(\ell\) in the loss is
+
+\[
+4(k-3/4)^2+O(t^2).
+\]
+
+This follows from subtracting the source low spectral populations and the retained logarithmic coefficient from the sum of (13).
+
+Write \(a_t=N_1r_1/t\). It tends uniformly to \(1/4\). Equation (13) yields, for sufficiently small \(t\),
+
+\[
+v_1\ge(k-a_t)^2.
+\]
+
+Consequently, with \(L=\log(1/\varepsilon)\),
+
+\[
+\frac{\Delta_{t,\varepsilon}}{t^2}
+\ge
+4\ell(k-3/4)^2+L(k-a_t)^2-O(1+t^2\ell).
+\]
+
+Completing the square gives
+
+\[
+\frac{\Delta_{t,\varepsilon}}{t^2}
+\ge
+\frac{4\ell L}{4\ell+L}(3/4-a_t)^2-O(1+t^2\ell).
+\tag{15}
+\]
+
+For all sufficiently small \(t\), this implies
+
+\[
+\frac{\Delta_{t,\varepsilon}}{t^2}
+\ge \frac1{18}\min(\ell,L)-O(1).
+\tag{16}
+\]
+
+The two logarithmic mechanisms therefore cannot simultaneously be suppressed by adjusting the source coherence in this physical subfibre.
+
+For the exact singular endpoint \(\varepsilon=0\), take \(k=a_t\), \(w_1=0\), and \(w_2=b\). The first source block is supported on the first reference block's rank-one support, and \(b\to3/4>0\). The second blocks are positive definite. Equation (13) gives exactly \(v_1=0\), while the remaining logarithmic coefficient tends to one. Thus the supported singular pair satisfies
+
+\[
+\frac{\Delta_{t,0}}{t^2}=\log(1/t^2)+O(1).
+\]
+
+This realizes the coherence-cost branch on the same fixed partial trace, with both retained margins prescribed exactly.
+
+## 4. Remaining scope and named inputs
+
+The new conclusion is that the first singular normalized Schur-complement limit, with faithful limiting bright block, necessarily leaves the bounded critical-loss sector. The compressed criterion extends this conclusion to growing environments. The explicit family demonstrates the interaction between logarithmic Schur collapse and the coherence cost.
+
+The following inputs were checked before the proof.
+
+- `petz-critical-budget-sharp-20261202/proof.txt`, Sections 1–2, SHA-256 `66e125fc3390eea62a080b84980710007c7b5ab10664fcb3eb8aceb7da2c0c18`. This supplies the positive-floor limiting budget used in (6).
+- Theory Continuation I, Theorem 97.1 and Corollary 98.1, with the supported physical Stinespring reduction. [Theory #215](https://github.com/the-omega-institute/trureturing-source-theories/pull/215)
+- Yang, *Quantum data processing equality*, arXiv:2609.33815v2, equations (II.1), (II.9)–(II.11). These supply the measured-relative-entropy comparison underlying the existing finite-angle estimate. [Original version](https://arxiv.org/html/2609.33815v2)
+- Pinned trureturing revision `53063ab23f55f7fbfd8237bc3742aa01d4723fa8`, particularly `PetzSupportedStinespringGram.lean` and `PetzRetainedQubitPairing.lean`. The existing general rank-two coefficient there is \(8+2\sqrt2\).
+- Main Theory, Open Problem 8.1, for the unrestricted definition of \(C(2)\). [Original problem](https://github.com/the-omega-institute/trureturing-source-theories/blob/df462fbae8bc45c8bb70eba0e85239bc1c46d8c8/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#8-outstanding-global-problem-and-sources)
+
+The unrestricted problem \(C(2)=6\) and simultaneous collapse of the bright block without a compression satisfying (8) remain open.

@@ -1,0 +1,31 @@
+**Proposition 113.1 (Direct-sum flag counterexample).** There is a fixed three-dimensional environment with faithful $A'_t,B'_t$, exact $p_t=t^2/4$ and $q_t=t^2/64$, and singular limiting normalized bright and rare Schur blocks, for which $\Delta'_t/t^2$ has a finite positive limit and $\lim (e'_t)^2/\Delta'_t\in(2,6)$.
+
+*Proof.* Take the two-dimensional faithful family in Proposition 109.1 with $x=4/5$, $y=3/5$, $\kappa=1/4$, $\lambda=1/64$, $h=2/5$. Adjoin an orthogonal environment flag and set
+$$
+A'_t=(1-t^2)A_t\oplus t^2 P_t,\qquad
+B'_t=(1-t^2)B_t\oplus t^2 Q_t .
+\tag{113.1}
+$$
+Both joint states are faithful for small $t$ by the positivity margins of Proposition 109.1 and the positive retained eigenvalues. Partial traces of the two blocks add to $P_t$ and $Q_t$ exactly. In the reference blocks,
+$$
+T'_t=(1-t^2)T\oplus t^2,\quad
+C'_t=(1-t^2)C\oplus 0,\quad
+D'_t=(1-t^2)D\oplus t^2,\quad
+S'_t=(1-t^2)S\oplus t^2 .
+$$
+The Schur formula uses the inverse of $T'_t$ for each $t>0$. Its limit and the limit of $T'_t$ each have a flag kernel. For equal weights in both direct sums the joint relative entropy is the weighted sum of the two block relative entropies. Subtracting the retained entropy gives $\Delta'_t=(1-t^2)\Delta_t$. On the flag the ordinary return is $t^2\sqrt{Q_t}Q_t^{-1/2}P_tQ_t^{-1/2}\sqrt{Q_t}=t^2P_t$. Thus $e'_t=(1-t^2)e_t$ and
+$$
+\lim_{t\downarrow0}\frac{\Delta'_t}{t^2}=D_*,
+\qquad
+\lim_{t\downarrow0}\frac{(e'_t)^2}{\Delta'_t}=\frac{104}{25D_*},\qquad
+D_*=\frac8{25}+2\log\frac54+\frac{391}{1600}\log\frac{391}{256}
+                        -\frac9{1600}\log16 .
+\tag{113.2}
+$$
+For an exact comparison, $u/(1+u)<\log(1+u)<u$ for $u>0$ and $\log16<3$. Hence
+$$
+\frac{104}{150}<\frac{45}{64}<D_*<
+ \frac8{25}+\frac12+\frac{391}{1600}\frac{135}{256}<1<\frac{104}{50}.
+$$
+In decimal form $D_*=0.8541914630\ldots$ and the score is $4.8701025238\ldots$. $\square$ [Theory #236, Proposition 109.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/6434921548159024b763d59a535ca7dcd10002d9/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#L3898)
+
