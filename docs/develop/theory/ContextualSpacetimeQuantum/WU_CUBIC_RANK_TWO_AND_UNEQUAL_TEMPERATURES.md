@@ -4959,3 +4959,11 @@ At Wu v1's exact cubic coefficient, the dimension-free occupation estimate contr
 The matched-bases result uses the weighted overlap condition, with Loewner order as a sufficient test. Faithful binary likelihood families obstruct exact bounded-dimensional CPTP compression of the active remainder. A faithful three-mode fixture exceeds $9/(8\cdot4097)+1/100000$ for all eight pairwise signs by applying §39 to its actual conditional blocks. The unrestricted inequality remains open. [§40 continuation](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md) · [Rational replay](../../wu-auxiliary-cubic-bound-20261202/replay.py) · [All-sign fixture replay](../../wu-auxiliary-cubic-bound-20261202/fixture.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 41. Interior occupation sector for Wu's two-mode cubic CAR inequality
+
+For warm and cold cube-root Gibbs odds $2\le r\le4$ and $R\ge16$, every complex trace-one PSD density with warm empty occupation $w\ge1/5$ has normalized physical deficit strictly greater than $1/5000$ at Wu's exact coefficient $\alpha_3^\ast(3\log R)$ with the CAR sign. The cold empty occupation ranges over $[0,1]$.
+
+The continuation gives the full proof and an all-finite-odds sufficient test using the actual conditional deficits and signed warm energy gain. The $n=40$ fixture has a negative certificate before the warm gain and a strictly positive physical CAR deficit. The unrestricted inequality remains open. [Theorem 41.1 and proof](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#41-interior-occupation-sector-for-wus-two-mode-cubic-car-inequality) · [Exact replay](../../wu-global-signed-cut-20261202/replay.py) · [Independent audit](../../wu-global-signed-cut-audit-20261202/audit.txt)
+
+## 追加锚（本行以下为增补区）

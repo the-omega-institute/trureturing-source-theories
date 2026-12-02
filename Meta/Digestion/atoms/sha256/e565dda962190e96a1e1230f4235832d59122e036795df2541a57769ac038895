@@ -1,0 +1,6 @@
+## 41. Interior occupation sector for Wu's two-mode cubic CAR inequality
+
+For warm and cold cube-root Gibbs odds $2\le r\le4$ and $R\ge16$, every complex trace-one PSD density with warm empty occupation $w\ge1/5$ has normalized physical deficit strictly greater than $1/5000$ at Wu's exact coefficient $\alpha_3^\ast(3\log R)$ with the CAR sign. The cold empty occupation ranges over $[0,1]$.
+
+The continuation gives the full proof and an all-finite-odds sufficient test using the actual conditional deficits and signed warm energy gain. The $n=40$ fixture has a negative certificate before the warm gain and a strictly positive physical CAR deficit. The unrestricted inequality remains open. [Theorem 41.1 and proof](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#41-interior-occupation-sector-for-wus-two-mode-cubic-car-inequality) · [Exact replay](../../wu-global-signed-cut-20261202/replay.py) · [Independent audit](../../wu-global-signed-cut-audit-20261202/audit.txt)
+
