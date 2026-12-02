@@ -1,0 +1,11 @@
+**Proposition 4.4 (eleven outcomes at arbitrary total effect rank).** Let $0<\varepsilon\le10^{-8}$. For an eleven-outcome realization, let $S$ be the union of supports of all real relations among the preparation projectors and $K$ the complex span of their preparation lines indexed by $S$. If $\dim K=5$, then $|S|$ is ten or eleven. Otherwise $\dim K=4$ and $|S|=8$. In that branch the three outside preparations consist of $h$ and one term on each of the input rays $A$ and $X_k$ for one sign of $k$. The normal line is $\mathbb C x_k$. The eight inside effects contribute at least ten to the total effect rank, and the three outside effects contribute at least six, giving total effect rank at least sixteen.
+
+More precisely, put $\xi=x_k$, $\rho=h^\dagger\xi$, $\Pi=I-h\xi^\dagger/\rho$, and let $M$ range over $D=C-(k^2/100)I$ and $P_\pm=(I\pm T/k)/2$. These are the output coefficients in the input basis $(A,X_k,X_{-k})$. With $a_M$ the corresponding coefficient of the effect at $h$ in the representation with preparation vector $h$, define $v_M=\Pi M\xi/\rho$ and $\delta_M=\xi^\dagger M\xi/\rho^2-a_M$. The absent ray $X_{-k}$ has $v_{P_-}=0$ and $\delta_{P_-}=0$. For each present ray, its weighted outside preparation projector equals
+
+$$
+\frac{(v_M+\delta_M h)(v_M+\delta_M h)^\dagger}{\delta_M},
+\qquad \delta_M>0.
+$$
+
+The outside pattern with both $X$ rays would require the normal $D_0^{-1}h$, where $D_0$ is $D$ at zero. The positive perturbation makes its $D$-image leave $\mathbb C h$, contradicting the absent $A$ term. In the surviving case, projection along $h$ reduces the inside operator to (11) of the full proof. The replay verifies invertibility of the cross Gram block and real independence of the four matrices used to bound the rank of this positive remainder by ten from below. The four-dimensional branch and the five-dimensional branch with ten relation-supported preparations are necessary-case descriptions with existence unresolved by these arguments. [Full proof, §6](../ppt-preparation-complex-lower-20261202/proof.txt) · [Independent audit, §3](../ppt-preparation-complex-audit-20261202/audit.txt)
+

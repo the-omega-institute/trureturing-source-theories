@@ -1,0 +1,4 @@
+## 4. Appendix C. Maximal terms and preparation bounds
+
+Appendix C uses the same physical operator $H_\varepsilon$ and normalized CPTP Choi state $J_\varepsilon$ as Theorem 1.1. Write $z$ for the perturbation vector of §B.3, $f_c$ for the output coordinate at $c\in\{-2,-1,0,1,2\}$ and $h_t=\Delta(t)(1,-4,6,-4,1)_t$, with entries ordered by increasing $t$. Put $w=Th/2$ and $L_{\mathrm{in}}=\operatorname{span}_{\mathbb R}\{I_3,A,B\}$ in physical input coordinates. Count distinct pure preparation lines, adding the effects on any common line. The total effect rank is the sum of the ranks of those nonzero effects. The normalization of §B.6 takes $X\otimes bb^\dagger$ to the effect $\|b\|^2(N^{-1/2}XN^{-1/2})^{\mathsf T}$ and preparation $bb^\dagger/\|b\|^2$, with $N=\operatorname{Tr}_{\mathrm{out}}H_\varepsilon$. It preserves effect ranks, the preparation lines and domination of the specified product.
+
