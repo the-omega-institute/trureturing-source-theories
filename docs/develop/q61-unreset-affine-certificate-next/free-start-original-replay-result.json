@@ -1,0 +1,98 @@
+{
+  "lambda_rational_sqrt2_coefficients": [
+    "-1/8",
+    "1/8"
+  ],
+  "rank_one_marker": "r",
+  "exact_branch_knot_checks": 15,
+  "legal_words_checked_against_all_free_endpoint_bob_walks": 1360,
+  "maximum_short_word_length": 8,
+  "closed_words_with_strict_periodic_rate_check": 510,
+  "executed_rotation_returns": 4096,
+  "executed_physical_edges": 8192,
+  "plus_returns": 1696,
+  "minus_returns": 2400,
+  "first_returns": [
+    {
+      "word": [
+        "q1",
+        "q2"
+      ],
+      "phase": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    {
+      "word": [
+        "p1",
+        "p2"
+      ],
+      "phase": [
+        "-3/2",
+        "3/2"
+      ]
+    },
+    {
+      "word": [
+        "q1",
+        "q2"
+      ],
+      "phase": [
+        "-5/2",
+        "2"
+      ]
+    },
+    {
+      "word": [
+        "q1",
+        "q2"
+      ],
+      "phase": [
+        "-7/2",
+        "5/2"
+      ]
+    },
+    {
+      "word": [
+        "p1",
+        "p2"
+      ],
+      "phase": [
+        "-9/2",
+        "7/2"
+      ]
+    },
+    {
+      "word": [
+        "q1",
+        "q2"
+      ],
+      "phase": [
+        "-11/2",
+        "4"
+      ]
+    },
+    {
+      "word": [
+        "p1",
+        "p2"
+      ],
+      "phase": [
+        "-13/2",
+        "5"
+      ]
+    },
+    {
+      "word": [
+        "q1",
+        "q2"
+      ],
+      "phase": [
+        "-15/2",
+        "11/2"
+      ]
+    }
+  ],
+  "all_assertions_passed": true
+}

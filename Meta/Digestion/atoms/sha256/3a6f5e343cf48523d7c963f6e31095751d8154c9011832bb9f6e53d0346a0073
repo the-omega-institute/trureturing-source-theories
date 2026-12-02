@@ -1,0 +1,22 @@
+**Proposition 39.2 (Finite affine upper feasibility for general complete two-state matrices).** For arbitrary complete physical matrices over $K$, a fixed finite admitted mode-and-guard system and affine potentials on its modes admit a finite linear feasibility test for an upper price. If two supplied closed physical words also have the translation and constant-gain corridors of Theorem 39.1 and the feasibility problem at their price $\lambda$ has the prescribed base slope $h$, that price is attained and equals the admitted pressure.
+
+*Proof.* For $M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$, use $d=a_0-a_1$ and $m=(a_0+a_1)/2$. The literal formulas are
+
+$$
+\begin{aligned}
+f(d)&=\min(d/2+A,-d/2+C),&
+g(d)&=\min(d/2+B,-d/2+D),\\
+T(d)&=f(d)-g(d),&q(d)&=(f(d)+g(d))/2.
+\end{aligned}
+$$
+
+The output difference lies between $\min(A-B,C-D)$ and $\max(A-B,C-D)$. Choose a compact $K$-interval containing $0$ and all these output intervals; it is invariant. The only possible affine breakpoints for a matrix are $C-A$ and $D-B$. Refine by the supplied physical guards. On each resulting branch the inequality
+
+$$
+q(d)+(h_i d+k_i)-(h_jT(d)+k_j)\le t
+$$
+
+is affine in $d$, and its endpoint values are linear in $t,h_i,k_i$. Test closed endpoints at their actual values; for an omitted open endpoint the one-sided limit is still necessary and sufficient for the inequality on the open branch. Test disconnected guards piece by piece. This is a finite linear feasibility problem over $K$. Feasibility supplies the upper bound by telescoping. For the two closed words impose $h_o=h$ as computed from their physical lengths, displacements and gains by Theorem 39.1. Their explicit corridor execution and bounded unfinished words supply the lower bound. Branch labels alone are never presumed to determine future guards. $\square$
+
+When relating these certificates to Theorem 37.1, coverage must include every actual return prefix and both boundary pieces, including the final edge of a return. Telescoping then supplies the required uniform tails. Arbitrary additional phase cuts do not supply that coverage by themselves. The fixture below has a full-graph certificate, so it needs no reset cutoff.
+

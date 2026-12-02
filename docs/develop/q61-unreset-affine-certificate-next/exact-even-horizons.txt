@@ -1,0 +1,39 @@
+Meyerovitch–Young Q6.1: exact even-horizon values on the primitive rotation fixture
+
+Keep the actual primitive Alice and complete two-state Bob graphs of proof.txt §5, with prescribed Alice start A and both Bob endpoints free. Let B_N be the largest offline minimum over Alice words of exactly N edges. Use the notation of the fixture: alpha=sqrt(2)-1, beta=1-sqrt(2)/2, L=alpha+beta, h=sqrt(2)/4, lambda=(sqrt(2)-1)/8. Put c_-=1/2-h, c_+=1/2+h, and
+
+  x_k=(1/2+k alpha) mod L in [0,L),
+  g(y)=h(y-1/2)-|y-1/2|/2.
+
+Then for every integer k>=0 the exact original even-horizon value is
+
+  B_(2k)=2k lambda+max(g(x_k),g(x_k+L)).              (1)
+
+The second branch wins precisely when x_k<x_*=(3-sqrt(2))/4. Its maximizing word differs from the zero-overshoot rotation word at just its last two physical edges. Hence an aperiodic stationary-in-phase policy attains the asymptotic rate, while the exact finite optimum can require a deliberate terminal clip.
+
+Proof. On a nonmarker edge e the mean gain is exactly lambda+h D_e+k_destination-k_source-|r_e|/2, where r_e is the signed physical clipping overshoot. On r the same relation holds with the extra -1. Since z remains in [0,1], the terminal expression h(z-1/2)-|z-1/2|/2 is at most zero. Summing D_e=z'-z+r_e therefore bounds any word with at least one marker by N lambda+max(0,k_B,k_C)-1=N lambda-6/7. A zero-overshoot rotation word of even length achieves N lambda+g(x_k) with x_k in [0,L), hence has loss at most c_+/2<6/7. Thus an optimizer at even horizons contains no marker. For k=0 the value is zero and (1) is immediate.
+
+Every even-length marker-free word starting at A consists of k loops P=p1p2 and Q=q1q2. Say m of them are Q, so its total raw drift is Delta=k alpha-m L. Its final raw phase before subtracting all overshoots is y=1/2+Delta, and its actual final phase is z=y-sum_e r_e. Telescoping the offsets and using the actual free-terminal Bob minimum gives
+
+  B(word)=N lambda+h Delta-[sum_e |r_e|+|z-1/2|]/2
+         <=N lambda+g(y).
+
+The inequality is the triangle inequality along the real phase line. Allowed y lie in one arithmetic translate of L Z. Among that full translate, g can only maximize at x_k or x_k+L. Indeed x_k-L<0 gives smaller g than x_k, and x_k+2L>1/2 gives smaller g than x_k+L. All further translates are worse by monotonicity away from 1/2. This upper bound holds without any claim that every translate is an executable phase.
+
+The rotation word realizes the x_k branch without overshoots. For x_k>=1/2, that branch is better since x_k+L is farther on the positive side. For x_k<1/2 direct comparison gives a strict win for x_k+L exactly when x_k<1/2-c_- L=(3-sqrt(2))/4. This threshold is less than alpha, since 7<5 sqrt(2). Whenever this branch wins, the last loop of the zero-overshoot word must be Q: a P loop would have produced a phase at least alpha. Replace only that last Q by P. The pre-loop phase was x_k+beta. The raw last P now reaches x_k+L. Its first edge may clip at 1 and its second ends at L, with both overshoots nonnegative and summing to x_k. Thus z=L>1/2 and the triangle inequality is equality. The altered word realizes the second bound. At the crossing the zero-overshoot word already attains the common value. This completes (1) for every k.
+
+The value defect 2k lambda-B_(2k) has an exact limiting distribution. The rotation number alpha/L=2-sqrt(2) is irrational, so x_k is equidistributed on [0,L) by the standard irrational-rotation Weyl criterion. The defect function from (1) describes two arcs on the phase circle from its minimum at 1/2 to its maximum at x_*. The slopes along these oriented arcs are c_- and c_+. Its maximum is D=c_- c_+ L=sqrt(2)/16. For each 0<=y<=D the portion of the circle with defect at most y has length y/c_-+y/c_+=y/(c_-c_+), because c_-+c_+=1. Therefore the normalized limiting distribution is uniform on [0,sqrt(2)/16]. In particular the liminf of the finite-horizon defect is zero and its limsup is sqrt(2)/16. The limits concern the actual kinetic fixture and prescribe Alice's initial A; no conclusion about a general finite-horizon formula for arbitrary primitive pairs follows.
+
+A sharp Diophantine refinement uses the same exact finite values. Write omega=alpha/L=2-sqrt(2) and s_k={k omega}. By choosing the unwrapped terminal images nearest to 1/2, (1) equivalently gives
+
+  2k lambda-B_(2k) = L min(c_- s_k,c_+ (1-s_k)).          (2)
+
+For either side of approximation to an integer, liminf of k times the corresponding distance is 1/(2 sqrt(2)). To see the lower bound, along sequences where k times that distance is bounded, write k omega-n=m-k sqrt(2) with m=2k-n. The nonzero integer m²-2k² has absolute value at least one, and
+
+  k |m-k sqrt(2)| = |m²-2k²|/(m/k+sqrt(2)).
+
+The denominator tends to 2 sqrt(2). Equality in the asymptotic bound is attained separately on both sides by Pell solutions m²-2k²=1 and -1. Both signs occur along the positive powers of 1+sqrt(2), with k->infinity. Because c_-<c_+, (2) implies the exact first-order lower envelope
+
+  liminf_(k->infinity) k(2k lambda-B_(2k)) = c_-/4 = (2-sqrt(2))/16.
+
+The positive signed Pell branch attains it. This refinement retains the actual finite-word values, which use a final clip at some horizons. It therefore concerns the optimization over all legal words, in addition to the behavior of one prescribed rotation trajectory.

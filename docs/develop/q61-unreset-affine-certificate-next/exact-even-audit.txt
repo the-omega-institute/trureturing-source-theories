@@ -1,0 +1,30 @@
+**No substantive error found.** [exact-even-horizons.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/exact-even-horizons.txt) agrees with the actual five-edge fixture in [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/proof.txt), with Alice starting at \(A\) and both Bob endpoints free.
+
+- **Finite optimality covers all legal words, including markers and clips.** Telescoping gives every marker-containing word the bound \(N\lambda-6/7\), strictly below an available rotation prefix. Every remaining even word consists of \(P,Q\) loops. With raw displacement \(\Delta\), the inequality
+  \[
+  \sum_e|r_e|+|z-\tfrac12|\ge|\Delta|
+  \]
+  supplies the claimed upper bound regardless of clipping. Maximizing over the enlarged phase lattice correctly leaves only \(x_k,x_k+L\).
+
+- **The last-loop switch is executable and attains the bound.** When \(x_k<(3-\sqrt2)/4<\alpha\), the rotation word necessarily ends in \(Q\). Replacing it by \(P\) starts at \(x_k+\beta\). Its two overshoots are
+  \[
+  r_1=(x_k+L-1)_+,\qquad r_2=\min(1,x_k+L)-L.
+  \]
+  Both are nonnegative, sum to \(x_k\), and leave terminal phase \(L>\tfrac12\). Thus the triangle inequality becomes equality—even when the first edge also clips.
+
+- **The limiting distribution is correct.** For \(d_k=2k\lambda-B_{2k}\),
+  \[
+  d_k=L\min\!\left(c_-\{k\omega\},c_+(1-\{k\omega\})\right).
+  \]
+  Equidistribution gives the uniform limiting distribution on \([0,\sqrt2/16]\), with the stated liminf and limsup.
+
+- **The signed Pell constant and branch are correct.** Positive norm \(m^2-2k^2=+1\) gives the small positive fractional residual and attains
+  \[
+  \liminf_{k\to\infty}k\,d_k=\frac{c_-}{4}
+  =\frac{2-\sqrt2}{16}.
+  \]
+  Negative norm gives the opposite-side limit \(c_+/4=(2+\sqrt2)/16\). The stated lower envelope is asymptotic; it is not a pointwise lower bound.
+
+Exact arithmetic replay using the existing matrix definitions checked **all 10,920 legal words of lengths 1–12 from \(A\)**, including 10,668 marker-containing words. Every even-horizon maximum matched (1). Direct enumeration of all Bob paths independently checked 168 Alice words through length 6. A further 1,024 rotation returns verified 574 maximizing switches, including 150 with first-edge clipping; exact Pell checks covered 24 powers.
+
+No Lean, file writes, repository edits, remote writes, worktrees, or temporary files were used.

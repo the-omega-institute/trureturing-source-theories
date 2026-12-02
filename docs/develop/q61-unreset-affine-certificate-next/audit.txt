@@ -1,0 +1,50 @@
+I found **no substantive error in the sufficient theorem or the primitive fixture** in [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/proof.txt). Two wording/scope corrections are needed below.
+
+1. **The certificate covers every permitted adjacency.** The no-positive-cycle condition supplies offsets \(k_i\), and the exact identity
+   \[
+   q_e-\lambda+H_i(z)-H_j(T_e(z))
+   =c_e+k_i-k_j+h r_e-|r_e|/2\le0
+   \]
+   holds on both clipping branches and the closed translation guard. In the fixture, the first term is zero on all four \(p/q\) edges and \(-1\) on \(r\). Thus the upper bound covers the full physical game, including resets. Alice’s adjacency matrix is already positive at length two; Bob’s is positive at length one. The displayed factorization of \(M_r\) proves global physical min-plus rank one.
+
+2. **The guards and irrational execution are exact.** The complete words have
+   \[
+   I_P=[0,\beta],\qquad I_Q=[\beta,L].
+   \]
+   Their intermediate phases satisfy the literal second-edge guards. Both words are legal at \(\beta\); choosing \(Q\) sends it to zero. From the genuine initial phase \(1/2\), the rule executes
+   \[
+   x_k=(1/2+k\alpha)\bmod L,\qquad \alpha/L=2-\sqrt2.
+   \]
+   Every join matches the Alice vertex and phase. No strict clip or marker occurs.
+
+3. **The offline endpoint convention and field value are correct.** Initializing both conditional scores at zero and taking their final minimum gives Bob both endpoints free. The exact formula
+   \[
+   B(w_k)=2k\lambda+h(x_k-1/2)-|x_k-1/2|/2
+   \]
+   includes the terminal correction. Bounded remainder terms, including odd physical horizons, establish
+   \[
+   \boxed{U=V=(\sqrt2-1)/8}.
+   \]
+   This holds for marker avoidance and for avoidance of strict clips as well.
+
+4. **Nonattainment covers all ultimately periodic words.** Every closed word has a projective fixed point. Equality at \(\lambda\) would force every edge slack to vanish, excluding \(r\) and every strict clip. Closed Alice adjacency then forces displacement \(n_P\alpha-n_Q\beta=0\), impossible for a nonempty word. Nonexpansiveness transfers the strict rate inequality to every finite incoming score vector and finite prelude. The gap is per word; periodic rates can still approach \(\lambda\).
+
+I ran [replay.py](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unreset-affine-certificate-next/replay.py) with Python 3.12: **exit 0**, covering 15 exact knots, 1,360 legal Alice words against all free-endpoint Bob responses, 510 closed words, and 4,096 rotation returns / 8,192 physical edges. A separate matrix-based check verified all ten affine segments, both switching contacts, and Alice primitivity. The unbounded claims rest on the arguments above, not finite enumeration.
+
+The comparison limits the claimed advance:
+
+| Earlier result | Relationship |
+|---|---|
+| **Theory #235**, §37 and its proof §6 | Already provides the generic finite affine upper-certificate framework, the requirement for an executed lower witness, and the logarithmic-excess obstruction. This note supplies a constructive sufficient specialization. |
+| [Old full-guard pair proof](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-full-guard-pair-proof.txt) | Already contains the irrational-width threshold and aperiodic attainment without periodic attainment. Indeed, on \([0,L]\), the fixture’s compound \(P,Q\) profiles are exactly that model, with drifts \(\alpha,-\beta\), gains \(1/4,0\), and durations two. |
+
+The useful extension is the construction over all allowed adjacencies, explicit finite guard test, and primitive physical realization with variable clips and an unconditional marker.
+
+Two corrections:
+
+- Line 63: replace “scores are in \([0,1]\)” with **“phases \(z\) are in \([0,1]\)”**.
+- §7: applying the reset cutoff requires the certified domain to cover **every actual return prefix and boundary piece**. Arbitrary extra phase cuts alone do not establish those tails. The fixture satisfies the requirement through its full-graph certificate.
+
+For original Q6.1, this gives no general certificate-existence theorem or unrestricted field-membership result. The local theory separately records exact-output undecidability in Theory #68/Theorem 22.1; that prior result was not re-audited here, but the algorithmic question should not simply be called open.
+
+No Lean, repository edits, worktrees, remote actions, or temporary files were used.

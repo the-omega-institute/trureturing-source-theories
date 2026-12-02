@@ -1,0 +1,39 @@
+## 38. Literal physical scores, marker scope and comparison of starts
+
+The continuation proves a sufficient affine corridor criterion (§39), realizes it by a primitive graph pair with an executed irrational optimizer and no ultimately periodic optimizer (§40), and determines every finite-horizon optimum for every Alice starting vertex (§§41–42). It continues the physical score conventions and complete simple reduction of [Theory #229, §§35–36](https://github.com/the-omega-institute/trureturing-source-theories/pull/229) and the duration cutoff and affine upper-certificate framework of [Theory #235, §37 and companion proof §6](https://github.com/the-omega-institute/trureturing-source-theories/pull/235). The prior full-guard pair method already includes the irrational width threshold and aperiodic attainment without periodic attainment; see the preceding volume, §§17 and 27. General field membership in Q6.1 remains open. The prior exact-output hardness of Theory #68, Theorem 22.1, is not undone or re-proved here.
+
+Fix $K=\mathbb Q(\sqrt2)$. Alice walks on a finite directed multigraph. Bob has two vertices and all four directed edges. Each Alice edge $e$ has the following literal payoff matrix, with Bob source in the row and Bob destination in the column:
+
+$$
+M_e=\begin{pmatrix}
+g_e+D_e/2&g_e+D_e/2+1/2-l_e\\
+g_e-D_e/2+u_e-1/2&g_e-D_e/2
+\end{pmatrix},\qquad
+g_e,D_e,l_e,u_e\in K,\quad 0\le l_e\le u_e\le1.
+$$
+
+For an entire legal Alice word $w$, its offline Bob minimum is computed from the actual conditional scores $a=(a_0,a_1)$ by
+
+$$
+a^{(0)}=(0,0),\qquad a'_j=\min_i(a_i+M_e(i,j)),\qquad
+B(w)=\min_j a^{(|w|)}_j.
+$$
+
+Both Bob endpoints are free. Induction on word length proves this recurrence by splitting compatible Bob walks at their last edge. It imposes no online restriction on Bob. Alice's terminal vertex will always be free. A prescribed Alice start will be stated explicitly; the original objective also maximizes over Alice's initial vertex.
+
+Put $z=a_0-a_1+1/2$ and $m=(a_0+a_1)/2$. Direct column minimization gives the physical identities
+
+$$
+\begin{aligned}
+y&=z+D_e,&T_e(z)&=\operatorname{clip}_{[l_e,u_e]}(y),&r_e(z)&=y-T_e(z),\\
+q_e(z)&=m'-m=g_e-|r_e(z)|/2,&
+B(w)&=m_{\rm end}-|z_{\rm end}-1/2|/2.
+\end{aligned}
+$$
+
+The initial phase and mean are $(z,m)=(1/2,0)$, and subsequent phases are in $[0,1]$. Scores themselves need not be in that interval. Translation is the closed case $l_e\le z+D_e\le u_e$; strict clipping means a nonzero overshoot. Contacts, including singleton contacts, retain their literal endpoint value and have zero overshoot.
+
+A supplied finite nonempty list of unconditional word markers is legitimate when each actual min-plus product has finite entries $N(i,j)=p_i+q_j$. Such a product sends any finite incoming scores to $\min_i(a_i+p_i)+q_j$, so its normalized output is the fixed vector $q-\min(q)\mathbf1$. A mode records Alice's vertex and the finite recognition memory for first completed markers, with memory cleared at a mark if that convention is chosen. To avoid markers delete exactly the transitions completing a marker. Extra phase restrictions, such as forbidding strict clips, restrict physical guards; they change no matrix or adjacency. All required source and target guards and the recognition convention are part of the data.
+
+For this admitted mode-and-guard system let $A_n^0$ be the supremum of total mean gain over admitted $n$-edge trajectories, all admitted initial modes and all admitted phases in $[0,1]$. Require the admitted system to be closed under taking subtrajectories. Then $A_{n+m}^0\le A_n^0+A_m^0$. If arbitrarily long admitted paths exist, define $U=\lim_n A_n^0/n=\inf_n A_n^0/n$. The corridor theorem supplies infinite paths. For a restricted initial mode set containing the attaining base mode, its upper and lower estimates directly prove the same limit; subadditivity is not presumed for that restriction.
+

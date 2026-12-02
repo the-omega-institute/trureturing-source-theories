@@ -1,0 +1,52 @@
+**Theorem 39.1 (Two closed physical return words suffice).** In the admitted clipping system of §38, supply two actual closed mode walks $P,Q$ at one mode $o$, of physical lengths $p,q\ge1$, avoiding completed markers. Set
+
+$$
+\begin{gathered}
+\alpha=\sum_P D_e>0,\qquad -\beta=\sum_QD_e<0,\qquad
+L=\alpha+\beta,\qquad G_P=\sum_Pg_e,\quad G_Q=\sum_Qg_e,\\
+\lambda=\frac{\beta G_P+\alpha G_Q}{\beta p+\alpha q},\qquad
+h=\frac{qG_P-pG_Q}{\beta p+\alpha q}.
+\end{gathered}
+$$
+
+Assume $\alpha,\beta$ are linearly independent over $\mathbb Q$. Require all three finite tests: $|h|\le1/2$; every directed cycle in the entire admitted mode graph has nonpositive sum of $c_e=g_e-\lambda-hD_e$; and some $a\in K$ satisfies $[a,a+L]\subseteq[0,1]$ such that $P$ executes by translations at every intermediate physical edge from every $z\in[a,a+\beta]$, and $Q$ does so from every $z\in[a+\beta,a+L]$, respecting all original intermediate guards and control transitions. Edges with empty physical guard may be removed before the cycle test. Then $U=\lambda\in K$, with a finite computable bounded affine upper potential and an explicit infinite executed unreset trajectory attaining $\lambda$ at every sequence of physical horizons tending to infinity. For a supplied $t\in K$, the closed comparison in this class is exactly $U\le t$ if and only if $\lambda\le t$.
+
+*Proof of the finite guard test.* For a word $w=e_1\cdots e_d$ put $S_j=\sum_{i\le j}D_{e_i}$. Its exact closed translation guard is
+
+$$
+I_w=[0,1]\cap\bigcap_{j=1}^d[l_{e_j}-S_j,u_{e_j}-S_j].
+$$
+
+Pull back an additional source guard on step $j$ by $S_{j-1}$ and a target guard by $S_j$. Interval guards give finite interval inclusions; finite unions are kept as finite unions, preserving literal endpoints. Control and marker words are checked in the actual mode graph. Thus the corridor hypotheses are finite inclusions, and existence of $a$ is decided by the corresponding affine inequalities over $K$. The independence test is the rational determinant of the two coefficient vectors in the basis $1,\sqrt2$. Checking finitely many simple cycles suffices for the cycle condition. These tests neither forget intermediate phases nor optimize entry and exit marks separately.
+
+*Proof of the upper certificate.* Adjoin a super-source with zero edges to every mode. Let $k_i$ be the maximum $c$-weight of a path to $i$. Removing nonpositive cycles cannot decrease weight, so a finite simple path attains this maximum and it can be computed in $K$. For every admitted arrow $e:i\to j$,
+
+$$
+c_e+k_i-k_j\le0.
+$$
+
+Define $H_i(z)=hz+k_i$. With $r=D_e-(T_e(z)-z)$, the exact physical identity is
+
+$$
+q_e(z)-\lambda+H_i(z)-H_j(T_e(z))
+=c_e+k_i-k_j+hr-|r|/2\le0.
+$$
+
+This holds on both clipping branches and the full closed translation guard for variable $l_e,u_e$. It uses $|h|\le1/2$, without a positive uniform loss at contacts. Telescoping yields total mean gain at most $\lambda n+H_{\rm end}-H_{\rm start}\le\lambda n+\operatorname{osc}H$. Finite modes and compact phases make the potential bounded. Therefore $U\le\lambda$. If the certificate covers the full Alice graph, the same inequality and the true terminal minimum give the full game bound $V\le\lambda$. A certificate only on avoiding arrows gives only an unreset upper bound.
+
+*Proof of executed attainment.* The definitions give $G_P=\lambda p+h\alpha$ and $G_Q=\lambda q-h\beta$. Start at $o$ and any $x_0\in[a,a+L)$. At each return execute $P$ if $x<a+\beta$, and $Q$ otherwise. Both closed branches are legal at the switching contact; this rule chooses $Q$ there and takes $a+\beta$ to $a$. Every physical edge is legal by the guard inclusions and returns to the same Alice vertex and recognition memory. The exact successive return phases are
+
+$$
+x_k=a+((x_0-a+k\alpha)\bmod L).
+$$
+
+If $n_+,n_-$ count the first $k$ returns, their actual duration is $T_k=pn_++qn_-$ and their exact mean gain is
+
+$$
+n_+G_P+n_-G_Q=\lambda T_k+h(x_k-x_0).
+$$
+
+The last term is bounded. At any physical horizon a remaining partial word has at most $\max(p,q)-1$ edges with bounded rewards, so the rate is $\lambda$ at all horizons, not just return boundaries. These prefixes prove $U\ge\lambda$. The sum of the nonpositive transfer slacks on every executed closed word is zero; hence every constituent executed slack is zero as well.
+
+Independence makes $\alpha/L$ irrational, and this return orbit is dense and nonperiodic. For completeness, pigeonhole approximation gives nonzero integer circle steps arbitrarily close to zero; their multiples form arbitrarily fine nets. The closure of the integer rotation orbit is the circle. Positive return times tending to zero approximate every fixed negative iterate by positive ones, so the forward orbit is dense too. If these same two translation moves were confined to a single closed interval of width $W<L$, each move would still add $\alpha$ modulo $L$, contradicting that density. Thus width $L$ is sufficient, with its closed contacts, and width strictly smaller than $L$ is impossible for an infinite uncut orbit using these two moves. This is a width statement for this corridor, not a necessity theorem for other controls or clipping games. Searching pairs of finite legal closed walks and performing the tests is a sound semidecision for this sufficient class; termination outside it is not asserted. $\square$
+
