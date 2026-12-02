@@ -1,0 +1,310 @@
+Independent audit of Meyerovitch–Young Q6.1, return duration cutoff
+
+Audited proof.txt, 656 lines, SHA-256
+e7a21ced9d03b5ec15dca19ce5ecf3b43d9dfccfd426827f664433dc33b754eb
+
+Verdict. The one-sided cutoff, finite attainment and field-membership
+theorem under its stated hypotheses pass. The literal three-loop
+fixture has baseline U = 1/3, actual closed returns of unbounded
+logarithmic centered gain, and offline value V = (3-sqrt(2))/2.
+The rank-one marker and unit-duration affine arguments pass.
+The strict tail bound applies to simple cycles. The all-horizons
+lower estimate for a finite weighted graph uses unit steps or
+prefixes of its physical blocks. The qualifications below isolate
+the two broader readings for which these assertions fail.
+
+1. Literal game, endpoints and period witnesses (proof lines 6–74)
+
+The edge-pair payoff is P(Bob edge, Alice edge). Alice selects her
+whole legal walk before Bob minimizes over his whole response. All
+Alice endpoints and all Bob endpoints are free in the source, and a
+prescribed Alice start is an extension. The unnumbered finite-horizon
+definition immediately before (6) has W_n(G) for Bob, correcting
+W_n(H) in the preceding prose. Equation (6) itself is the limit
+V = lim V_n/n. The manuscript's lines 9 and 614 can cite the definition
+immediately preceding (6) to distinguish the two displays.
+
+The min-plus update is the exact endpoint-conditioned offline
+recursion, with all-zero starting scores and min over every Bob
+terminal vertex. Parallel Bob edges can be minimized for each
+endpoint pair. Every vertex has incoming and outgoing edges by
+primitivity, so all coordinates remain finite from finite scores.
+For two inputs with sup-norm difference d, sandwiching one between
+the other plus and minus d gives the same bound after any word.
+This also bounds the difference of the two free-terminal minima.
+The common-length connector arguments prove the limit and transfer it
+to a prescribed Alice start and, separately, a prescribed Bob start
+with free terminal vertex. The change of gauge contributes just an
+endpoint difference, which vanishes for a closed normalized period.
+
+A closed reset walk must match the Alice vertex, normalized scores
+and any control at each join. Its physical Alice word can be repeated,
+with scalar gain g per period in the reference trajectory. From the
+true scores, optionally after one Alice connector, the discrepancy
+stays bounded for the entire repeated word, including an incomplete
+period. This establishes the same limiting rate. When the initial
+profile is virtual, exact return of the normalized scores and the
+mark schedule is established in the reference trajectory. The real
+start argument only needs comparison of the actual Bob minima on the
+same Alice word.
+
+2. One-sided cutoff and effective scope (proof lines 76–230, 278–337)
+
+A reset profile and an actual word determine the next reset and its
+gain. For an Alice edge alphabet of size M there are at most N M^L
+represented returns of duration L. Finiteness up to a duration cap
+does not rely on a discrete set of scores. Every closed walk
+decomposes into simple cycles, loops included. Its rate is the
+duration-weighted average of their rates. Erasing closed subwalks
+preserves the full profiles at every remaining join. At most N-1
+returns and the two boundary pieces survive. A no-reset word is one
+unfinished piece. Thus the one-sided estimate (2) is enough for
+V <= max(lambda,S), and the baseline and closed-period comparisons
+give the reverse inequality. The vacuous-return example at lines
+328–337 has linear gain in outside pieces and V=1. It confirms
+why the hypothesis includes words with no reset.
+
+For delta=r-lambda>0, every simple cycle of h returns and total
+duration T has rate at most lambda+delta/2+h B_(delta/2)/T.
+Keeping T <= floor(2N B_(delta/2)/delta) retains ties. Beyond that
+floor the right side with h=N and T=floor(2N B_(delta/2)/delta)+1
+is strictly below r, uniformly. This also proves attainment if the
+certified lower threshold is r=V, before an attaining witness is
+known. Equation (4) follows by Jensen. With varying C_i and
+0<eta<1, Holder gives sum C_i L_i^eta <=
+(sum C_i^(1/(1-eta)))^(1-eta) T^eta. At eta=0 sum the constants
+directly. A certified integer ceiling suffices for enumeration.
+The cutoff constants may be real. The optimum is a gain in K
+divided by a positive integer duration. Equality is field-valued
+when the realized baseline is in K.
+
+Literal scope at lines 154–157. The strict bound beyond the cutoff
+holds for simple cycles, as in the preceding derivation. If “cycles
+outside” includes arbitrary closed walks, it is false. In Section 5,
+the b return at u is an attaining simple loop. For any integer cap,
+enough copies form a longer closed walk with exactly the same rate V.
+The same example distinguishes the total-duration cutoff for simple
+cycles from a claim that all optimizers have bounded total duration.
+The finite search still recovers an optimum. A shortest attaining
+closed walk is simple.
+
+For t>lambda the return upper tail forces g-tL to -infinity
+uniformly with L, and bounded durations give finite maxima. A fixed
+return supplies a uniform lower bound on each compact price interval
+above lambda, so each pair's envelope is locally a finite maximum of
+affine functions of t, with intercepts in K and slopes -L in Z.
+Summing over realizable simple cycles proves the stated sign and zero
+tests. An absent pair is omitted and every present envelope is
+bounded below by one actual finite term, so a +infinity envelope
+introduces no undefined sum. The physical pair at lines 232–246
+has E_0=2 with the same maximizing returns h^k a s, k>=0, for both
+c=5/4 and c=7/4. Their rates are bounded by 1, while the r loop has
+rate c. Thus the maximizing fixed-price totals and their durations
+do not determine the value.
+
+Splitting at an intermediate state with its full control proves
+subadditivity of A^0_n. The clipped return uses a translation prefix
+of duration L-1 and one actual reset step. Formula (5) keeps equality
+as translation, including singleton clips. The closed feasibility
+intersection and exact comparisons in K yield computable block upper
+bounds. With mortal avoidance the final unfinished length is at most
+k-1 and each return and initial piece is at most k. Otherwise a
+block bound below a witnessed return rate yields a finite exact
+search on the strict branch. This establishes the strict-branch
+algorithm in clipping. The argument supplies no general decision at
+V=U. The cycle comparison as a real inequality does not require U
+to be in K, so for the stated finite reset description V outside K
+forces V=U.
+
+3. Logarithmic clipping fixture (proof lines 339–481)
+
+With theta=sqrt(2)-1, r=1/3 and u=theta+r, all three literal payoff
+matrices are in K. Column minima give the proposed clip and half
+overshoot penalty, with physical z=1/2 and mean zero. At z=1-theta,
+ordinary + yields z'=1 and ordinary - yields z'=0, both as
+translations. The bonus is a translation at z=0 and z=r, and clips
+strictly at z=1. The distinction between 0 and 1 matters only
+at the corresponding circle visit. From the physical start the
+irrational rotation never hits 0, r or 1-theta. The min-gauge gain
+is the mean-gauge gain plus the difference of the endpoint
+corrections. Its bounded size preserves all tail estimates.
+
+For a denominator q_j, each point stays within 1/q_j of its grid
+counterpart. At most three grid points lie near each boundary of
+the closed interval, and the grid count differs from q_j/3 by
+at most one. The quoted bound of 8 is valid, including q_j=1.
+Greedy decomposition uses at most two blocks of each size and
+q_j>=2^j, giving (6) uniformly. The all-word upper tail uses this
+count and at most one final reset step. The inequality in line 390
+then gives the 33 sqrt(L) return bound including L=1, also with the
+min-gauge endpoint correction of absolute size at most 1/4.
+
+In the lower construction, (q_j,q_(j+1)) modulo 3 has period eight
+from (1,2). For j=8k+2, q_j=2 modulo 3 and e_j=q_j theta-p_j is
+positive and less than 1/(2 q_j). With blocks in decreasing order
+the starting phase of a q_j block is a sum of earlier errors less
+than 1/(510 q_j). The forward shift of each grid position is
+therefore less than 2/(3q_j). The last grid position in [0,1/3]
+has exactly that margin, and the final grid position below 1 has
+margin 1/q_j. This proves the exact count floor(q_j/3)+1 and
+absence of wrap in the comparison. The initial visit to zero is
+represented literally by z=0 and all later circle visits have
+their unique representative. A strict ordinary - from physical
+z=1/2 reaches 0. After m blocks the phase x is in (0,1/6), so a
+final ordinary - strictly resets to 0. The exact centered gain
+of that complete closed return is (m-1)/3 + (x+theta-1)/2.
+It is m/3+O(1), and log of the duration is Theta(m) by the
+denominator growth bounds. Hence E_(1/3)((A,0),(A,0))=+infinity.
+
+For every word the one-step mean gain is at most
+v+(z'-z)/2 with v=1-theta/2. Every bonus step realizes equality,
+and every ordinary gain is nonpositive while the right side is
+positive. Summing from z=1/2 and subtracting |z_n-1/2|/2 bounds
+the physical Bob minimum by nv. The word b^n has a strict first
+reset to u>1/2, stays there, and attains nv for every n. Its b
+loop at u has actual duration one and field-valued rate v.
+The absolute differences of permutation sums for labels +, -,
+and b are respectively 1, 1, and 1/3. These values are invariant
+under row and column offsets and permutations.
+The growing unreset deviations rule out a bounded potential at
+the realized baseline. The wider one-vertex common-rotation
+family integrates a finite step function with field cut lengths
+and field rewards. Its boundary and wrap corrections are O(1),
+including the case where the incoming representative at zero
+cannot be chosen, and each interval count has the same logarithmic
+upper bound. Its mean is in K.
+
+4. Physical markers and finite affine bounds (proof lines 483–607)
+
+A full finite min-plus block with entries p_i+q_j sends every
+finite input to the same projective vector. Conversely, a finite
+matrix that does this has rows differing by scalar offsets, by
+forcing each row with a large input advantage. The actual block
+bb has this property since its first b lands in [theta,u] and
+its second has y>u there. The bb word-marker cuts and the strict
+clip cuts are different rules. Lines 589–607 concern the
+strict-clip unreset pressure of Section 5.
+
+For nonempty unconditional positive-length markers, the greedy
+scanner can be forced to its first mark using a connector and
+a marker. With maximum marker length m, any mark completed in
+a marker-avoiding word w after this prelude must start before
+w, and ends in its first m-1 edges. There is therefore a single
+actual return through all but O(1) edges of long w, and a
+connector and marker close it in O(1) more edges. The comparison
+of gains costs O(1) by bounded normalized scores and
+nonexpansiveness. This transfers the one-sided tail and gives
+equality of the avoiding pressure with the limiting long-return
+upper rate when avoiding lengths are unbounded. Retaining finite
+control in the profile or clearing it at each marked completion
+keeps joins executable. The proof uses unconditional marked
+words for the bounded closing time.
+
+The affine inequalities must use g_e and T_e in the same
+anchored gauge, and each domain must impose both source and
+target patch conditions. Optimizing the affine expression on
+the closure of each nonempty guard cell checks its one-sided
+supremum. Literal boundary faces use their own branches and
+patch potentials. Telescoping and cycle erasure give the stated
+upper estimate. The lower estimate requires actual executed
+paths with the stated asymptotic tightness. Fixed-point tests
+are affine once the branches and literal guards are specified.
+For bounded-duration blocks the same upper proof uses reward
+per physical duration and a bounded partial-block allowance
+if a horizon ends inside an arrow.
+
+Literal scope at lines 585–600. The all-large-length lower estimate
+by truncation is valid for unit-time edges, or when prefixes of
+physical blocks may end a word. For a graph of indivisible
+duration-two arrows, even a single reachable loop has no path
+of odd duration despite a free terminal vertex. Even with
+every horizon feasible, start at s and allow s->a and a->a
+of duration and weight 2, or s->b and b->b of duration 1 and
+weight 0. The optimum is n at positive even n and 0 at odd n.
+Thus an all-horizons limiting-rate claim for whole arrows
+fails. The bounded-error obstruction itself holds also for
+such graphs with exact scores at every horizon. Cycle erasure
+gives the constant upper error relative to the largest reachable
+cycle mean, and complete repetitions of that cycle give equality
+of the limiting rate along a subsequence. A bounded-error
+approximation to A^0_n therefore has largest cycle mean 1/3
+and would make A^0_n-n/3 bounded above, contrary to Section 5.
+Here A^0_n is the reset-free optimum over the allowed virtual
+initial phases, as defined in Section 4.
+
+5. Source evidence and attribution (proof lines 609–656)
+
+The direct arXiv read in this audit failed at DNS. The surviving
+local complete-simple audit log includes extracted v1 HTML text
+for the finite-horizon formula, (6), and the exact wording of
+Q6.1 at lines 6036–6046. It records the downloaded HTML SHA-256
+584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+The fixed-toll audit reports matching arXiv and DataCite version
+history, v1 of 22 March 2026. Theorem C works with integer weights.
+The paragraph before Q6.1 in §6 explicitly extends to rational
+weights by clearing denominators. Q6.1 asks about both terminating
+exact output and membership in K. This proof gives a conditional
+membership theorem and a strict-branch computation, with general
+field membership remaining open. Theory #68 is the separate
+local exact-output obstruction for output admitting decidable
+zero comparison, including under its field-membership promise.
+https://arxiv.org/html/2603.21449v1#S4.E6
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+https://github.com/the-omega-institute/trureturing-source-theories/pull/68
+
+Theory #229 at 0077dccc307b9958f6857da5b584f915b93929ef contains
+both referenced reductions. The complete-simple proof at the
+pin matches the nearby copy byte for byte. It preserves the
+wordwise legal scores and finite-horizon objective, including a
+prescribed Alice start. It supplies no finite reset hypothesis.
+The connector estimate matches q61-primitive-value-error-proof.txt.
+The direct common-toll antecedent is q61-two-mode-reset-cycle-exact.txt,
+§§2–4, also cited by the repository's assignment-threshold manuscript
+in its cap-return strict-separation section. It already has the
+cycle formula, bounded-block strict-branch cutoff and inclusive
+threshold treatment. The general one-sided tail and power estimate
+are the extensions here. Theory #216, Theorems 22.1 and 23.1,
+is the durable source for the varying clip recurrence and
+eligible-loss hypothesis. Theory #196 supplies separated losses
+in the common-toll model. Theory #164 uses virtual max-plus
+no-clipping products. The coefficient-line certificate is Theorem 6.1
+of MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md.
+The three meanings of rank in §7 are correctly distinguished.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/229
+https://github.com/the-omega-institute/trureturing-source-theories/pull/216
+https://github.com/the-omega-institute/trureturing-source-theories/pull/196
+https://github.com/the-omega-institute/trureturing-source-theories/pull/164
+
+The saved antecedents at lines 644–647 can be identified more
+precisely. q61-field-membership-oracle-20261202/answer.txt, §2,
+contains the fixed-price inference with unspecified executed
+denominators. q61-duration-aware-field-oracle-20261202/answer.txt,
+§§2–4, already separates prices from rates and gives the
+two-sided bounded-adjustment finite-duration argument. The
+current proof extends the latter to one-sided sublinear
+adjustments, multiple reset profiles and actual outside pieces.
+The first answer's bare conclusion that attained field-valued
+fixed-price envelopes force field membership is unsupported by
+its cycle-mean argument. The two literal games in §3 disprove
+recovery of V from those fixed-price optima and their durations.
+The §2 cutoff proves membership under the additional field
+baseline and one-sided hypotheses by a different argument.
+
+6. Lightweight independent exact replay
+
+An in-memory Python replay used integer pairs in units of 1/24
+for (a+b sqrt(2)) and compared by exact integer arithmetic. For
+1,092 Alice words at horizons 1–6 it enumerated 111,972 Bob
+walks with both endpoints free, matched the column recursion and
+clip score, and obtained A_n=n(3-sqrt(2))/2 at every checked n.
+It tested both wrap choices, both bonus contacts, first resets
+from 1/2, the b loop, the bb product and the matrix permutation
+gaps. It checked eleven selected convergents using exact signs,
+growth and residues. It executed the q_10=5741 block with
+1914 bonus hits and q_2=5 with 2 hits, then the 5747th edge
+closed to 0. The closed return had exact positive excess
+(-97528+68964 sqrt(2))/24. It also replayed both fixed-price
+fixtures and a rational parallel-return test with an equality
+cycle at the inclusive duration cap and strict rate bounds beyond
+the cap for simple cycles. The infinite family and uniform upper
+bound follow from the arguments above.

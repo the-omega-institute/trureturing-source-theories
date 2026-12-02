@@ -1,0 +1,656 @@
+Meyerovitch–Young Q6.1
+Duration bounds for actual reset cycles and a clipping game with unbounded return totals
+
+1. The offline value and literal profiles
+
+Let K = Q(sqrt(2)). For primitive finite directed multigraphs H
+(Alice) and G (Bob), write A_n for the maximum over Alice's length-n
+walks of Bob's minimum total payoff against that entire word.
+Each player has free endpoints in equation (6) of Meyerovitch–Young
+v1. We also allow a prescribed Alice start with a free terminal
+vertex. All pair payoffs are in K. For an Alice edge e put
+
+    M_e(i,j) = min {P(b,e) : b is a Bob edge i -> j},
+    F_e(a)_j = min_i (a_i + M_e(i,j)).
+
+An empty first minimum is +infinity. Conditioning Bob's full
+response on its last edge proves that the offline minimum against w
+is min_j F_w(0)_j. In particular the initial scores are all zero,
+and the final minimum uses every Bob endpoint. The order of the maps
+in F_w is the order of the physical edges of w.
+
+For finite score vectors, F_w is monotone and commutes with addition
+of any constant vector. Consequently it is nonexpansive in sup norm.
+Use m(a)=min_j a_j and the normalized vector x=a-m(a)1. A state
+includes the Alice vertex, x and any finite control used to mark
+reset events. From a state with normalized score x, the gain of a
+piece w is m(F_w(x)). Gains add exactly on pieces joined at the same
+state. A closed score trajectory of total gain g and length L sends
+x to x+g1, and its period repeated k times adds kg. Running that
+same period from any finite incoming vector differs by a fixed
+sup-norm error, uniformly in k and also at incomplete periods.
+Thus a virtual closed trajectory is a legal asymptotic witness
+even if its normalized starting vector is never hit from zero.
+From a prescribed Alice start, prepend one legal Alice connector to
+the period's vertex and compare the resulting finite score vector.
+For the upper bound, a prescribed start allows a subset of the
+free-start words.
+
+There is a compact invariant domain of normalized scores for the
+literal free-start trajectories and for all words from that
+domain. To see this, fix a positive common Bob connection length b
+and an absolute payoff bound B. For any finite incoming scores, a
+b-edge block has each terminal score between the least incoming score
+minus bB and that score plus bB. This uses a b-edge connector from a
+minimizing source to each terminal vertex. Starting with spread at
+most 2bB, shorter blocks have spread at most 4bB. For example take
+the closure of the union of all vertices with all normalized scores
+of spread at most 2bB and all their forward images. It is invariant,
+contained in [0,4bB]^|G|, and contains the physical starts. For
+complete finite matrices or for an interval of clip states one can
+often use a smaller invariant domain. The gain of any L-step piece,
+with min-normalized initial scores, is between -BL and BL. The
+upper bound uses any Bob walk from a minimizing incoming vertex.
+
+For clarity the limit exists with the required endpoint conventions.
+With a positive common Alice connection length a, for each n >= 1,
+the lower limit of A_N/N is at least (A_n-Ba)/(n+a). Repeat an
+optimizing n-word with a-step Alice connectors and a final piece of
+length less than n+a. Every full Bob response costs at least A_n
+on each optimizing block. The upper limit is at most
+(A_n+Bb)/(n+b). On any Alice word split out length-n blocks separated
+by b-edge gaps. Bob concatenates their free-endpoint minimizers
+using those gaps and a final remainder of bounded length. The
+interval between these bounds has width at most 2B max(a,b)/
+(n+max(a,b)), since |A_n/n|<=B. Thus the limit V exists. A first
+a-edge Alice connector transfers the lower bounds and limit to any
+prescribed Alice start. Even with a prescribed Bob start and free
+terminal vertex the limit is the same. Bob can use a b-edge prefix
+to reach the start of a minimizing response to the remaining word,
+and prescribing his start can only raise the inner minimum. The
+proofs below use the original free Bob start. A different gauge
+such as the arithmetic mean changes a piece gain by a bounded
+endpoint difference on a bounded score domain. It leaves the gain
+of a closed score trajectory unchanged.
+
+2. Attainment with one-sided tails
+
+A literal reset profile is a state at a specified cut time, including
+the normalized Bob vector and the Alice vertex. Any extra control
+at that cut must belong to a finite set and be recorded. Suppose
+there are N finite profiles, all with scores in K. Each return is
+an actual finite edge word starting at a profile P, ending at its
+next marked reset Q, and following the given deterministic score
+updates and reset rule. Attach its gain g in K and its actual
+integer duration L>=1. Keep parallel returns. Agreement of full
+profiles makes all represented joins executable and additive,
+including joins made by erasing cycles. At each bounded duration
+there are finitely many represented returns because the profile
+set and edge alphabet are finite and the updates are deterministic.
+
+Require that each physical word has an initial piece through the
+first marked reset, a chain of complete returns and a final
+unfinished piece. A word without any reset is one unfinished piece.
+To study only the profiles reached from a particular physical start,
+use returns among those profiles. Alternatively include virtual
+profiles provided the marked returns execute from those vectors
+and the estimates hold on the enlarged collection. The proof also
+works with a set that covers all free-start physical trajectories,
+or with one prescribed start using the limit comparison in Section 1.
+
+Suppose lambda is in K and is realized asymptotically as a lower
+rate. For a translation baseline it suffices to have reset-free
+virtual words of lengths tending to infinity with gain per step
+tending to lambda, starting with uniformly bounded scores.
+Nonexpansiveness, the free-endpoint minimum, and the existence of V
+then give V>=lambda. Suppose on the covered returns,
+
+    lim_(D -> infinity) sup_(L>=D) (g-lambda L)/L <= 0.       (1)
+
+The supremum of an empty collection is -infinity. Require the
+same uniform upper estimate for both outside pieces, including
+words with no resets. Equivalently for each epsilon>0 all three
+kinds of pieces satisfy
+
+    g-lambda L <= epsilon L + B_epsilon                       (2)
+
+with one finite B_epsilon>=0. The finite per-step bound absorbs
+short pieces, so the limsup assumptions imply this version.
+
+Let S be the supremum of actual cycle rates sum(g)/sum(L), with
+S=-infinity if there is no cycle. Cycle erasure in a closed walk
+decomposes it into simple cycles, including loops. Its rate is the
+weighted average of their rates with weights equal to their elapsed
+durations. Hence S is the supremum over simple cycles. Every closed
+walk repeats as a legal Alice word and yields its actual rate by
+Section 1, so V>=max(lambda,S).
+
+For the reverse bound erase simple cycles from the return chain of
+any physical word. The unerased chain has at most N-1 returns.
+At most N+1 pieces remain when the outside pieces are included.
+In the no-reset case there is just one piece. Every erased cycle
+is bounded above by its duration times S. With
+rho=max(lambda,S), (2) bounds the word's gain by
+
+    rho n + epsilon n + (N+1) B_epsilon.
+
+Divide by n and send epsilon to zero. This proves V=max(lambda,S).
+
+If V>lambda, choose a witnessed simple cycle rate r>lambda, which
+exists by the formula just proved. Put delta=r-lambda and
+epsilon=delta/2. For a simple cycle of h<=N returns and total
+duration T, (2) bounds its gain centered at lambda by
+epsilon T+h B_epsilon. To have rate at least r it must satisfy
+
+    T <= 2h B_(delta/2)/delta.                                (3)
+
+All such cycles belong to a finite set that includes the witness.
+Their greatest rate is V. Each uses executable returns with their
+actual durations. Their gains and lambda are field-valued, so this
+also proves V in K, with V=lambda in the equality case. There is
+no assumption on lower tails. Cycle erasure uses equality of
+normalized scores and retains the scalar gains.
+
+The threshold r may be any certified lower bound for V strictly
+above lambda, even r=V. Cycles outside the integer cutoff from (3)
+then have a uniform strict upper rate below r, obtained by using
+T >= floor(2N B_(delta/2)/delta)+1. The same argument with a
+certified modulus for (1) gives a finite cutoff. Mere existence of
+the modulus and the equality V=lambda give a membership theorem.
+To claim an exact algorithm on the strict branch, the finite
+cutoff and the reset rule must be effective. A strict cycle witness
+can be found by enumerating finite words from the supplied
+profiles. Including additional virtual cycles in that enumeration
+is valid by the physical lower comparison.
+
+3. Explicit cutoffs from concavity and the duration-dependent envelope
+
+Suppose all returns satisfy g-lambda L <= C L^eta for C>=0
+and 0<=eta<1. This bound need only concern returns. The outside
+pieces still have the upper tails in Section 2. For a simple cycle
+with h returns and duration T, concavity gives
+
+    sum_i (g_i-lambda L_i) <= C sum_i L_i^eta
+                            <= C h^(1-eta) T^eta.
+    T <= h (C/delta)^(1/(1-eta))  if its rate is >=lambda+delta.
+                                                               (4)
+
+Each individual duration is at most
+floor(h (C/delta)^(1/(1-eta)))-h+1 since the others are at least
+one. The h bound can be replaced by N for total duration. If C=0
+there is no strict cycle. More generally, with return-specific
+constants C_i>=0 and a common exponent, Hölder gives
+
+    T <= sum_i (C_i/delta)^(1/(1-eta)).
+
+For eta=0 this is the sum of the constant centered upper bounds
+divided by delta. These estimates count elapsed physical steps,
+including the reset edges. The Jensen constant is optimal from
+the per-return bound alone. Equality is possible in that estimate
+for equal durations and saturated centered gains. A certified
+integer ceiling suffices for enumeration if an exact floor of
+the displayed real bound is unavailable. One may keep the largest
+gain and a witness for each triple (P,Q,L) in the finite search.
+This retains all maximum cycle rates. A time-indexed dynamic
+program for closed walks up to the total cutoff also suffices.
+A shortest attaining closed walk is simple after cycle erasure.
+
+For a nonempty return pair define the time-priced envelope
+
+    E_t(P,Q) = sup_returns P->Q (g-t L).
+
+Omit absent pairs. At t>lambda each present E_t is finite and
+attained, because the expression tends uniformly to -infinity
+with L by (1). On any compact price interval [a,b] above lambda,
+one finite set per pair suffices. A fixed witness for that pair
+gives the lower bound g_0-b L_0 throughout [a,b], and (1) cuts off
+all sufficiently long competitors uniformly at a. Hence each
+envelope is locally a finite maximum of affine functions with
+field intercepts and positive integer durations as negated slopes.
+
+Let F(t) be the maximum over simple profile cycles of the sum
+of E_t along the cycle, or -infinity if there is no cycle.
+The choices on the different arcs compose exactly. For any t
+where the envelopes are defined, F(t)>0 iff there is an actual
+cycle of rate >t. For the forward direction choose near-maximizing
+actual returns on finite arcs and arbitrarily large actual
+values on any +infinity arcs. The reverse direction follows by
+cycle erasure and the envelope inequalities. Consequently at
+t=lambda this is a strict-improvement test when the signs of the
+cycle sums are known, even for unattained or infinite envelopes.
+For t>lambda, F(t)=0 iff S=t. Indeed the arc optima are all
+attained, so F(t)=0 gives a cycle of rate t and excludes any
+higher one. Conversely S=t>lambda is attained by (3) applied
+to a witness below S, and every cycle has nonpositive centered
+gain at price t. In a graph with cycles F strictly decreases
+on (lambda,infinity), since increasing t by d>0 decreases
+each candidate cycle's centered gain by at least d. The unique
+zero above lambda, when it exists, is V. At any finite field price
+above lambda the envelopes are in K. An isolated edge optimum
+at lambda supplies neither a ratio optimizer nor a value formula.
+
+A literal illustration of the last point uses the clipping
+matrices of Section 4. Alice has vertices A,B, with loops h,r
+at A, an edge a from A to B and an edge s from B to A.
+For h,a take D=0 and interval [0,1], with g=0,2 respectively
+in the matrix formula. For r,s take D=1 and singleton
+interval [1/2,1/2], with g=c+1/2,1/2 respectively, where
+1<c<2 is rational. These two edges reset strictly on [0,1].
+There is one reset profile (A,1/2), also the physical start
+at A. The complete return words are h^k r and h^k a s for
+k>=0, with (gain,duration) equal to (c,k+1) and (2,k+2).
+The unreset baseline is zero. Its envelope is 2, attained only
+by returns of the second form, of minimum duration 2. The
+winning rate is c and uses the first form at k=0. Varying c
+changes the true V with the same E_0 and the same maximizing
+returns and their durations. Both physical graphs are primitive.
+
+4. Obtaining the tails from the unreset dynamics
+
+For complete two-vertex Bob, the literal edge-dependent clipping
+template is the following, with D,g,l,u in K and 0<=l<=u<=1.
+
+    f_0 = g+D/2,   f_1 = g-D/2,
+    M_e = [ f_0           f_0+1/2-l ].
+          [ f_1+u-1/2     f_1       ]
+
+With z=a_0-a_1+1/2 and m=(a_0+a_1)/2, comparison of the two
+candidates in each column gives
+
+    y=z+D,   z'=min(u,max(l,y)),   m'-m=g-|y-z'|/2,
+    min_j a'_j=m'-|z'-1/2|/2.                                 (5)
+
+If y<l only column 1 improves over the two diagonal candidates.
+If y>u only column 0 does. In the closed guard l<=y<=u both
+diagonal terms minimize. Mark a reset at a strict inequality.
+Its label consists of the arrival vertex and endpoint l or u.
+Equality, even at a singleton guard, is a translation with the
+literal score. All initial and virtual states used here have
+z in [0,1]. The physical phase is 1/2 with m=0. The mean-zero
+virtual scores at any z differ from zero by at most 1/4 in sup
+norm, and the terminal correction in (5) also costs at most 1/4.
+The fixed-toll template with interval [0,2c] and phase
+z=a_0-a_1+c has the same recurrence with l=0,u=2c. Its reset
+endpoints are 0 and 2c. The displacement is f_0-f_1 and the
+mean diagonal reward is (f_0+f_1)/2. Directly comparing the
+column minima as above gives its overshoot penalty.
+
+Define A^0_n to be the supremum of gains over reset-free n-step
+words from all vertices and phases of an invariant compact
+domain. In the clipping case gains are sums of the edge g's.
+Here the closed feasibility test for a word with partial sums
+s_j of its displacements is
+
+    z_0 belongs to [0,1] intersect all [l_(e_j)-s_j,u_(e_j)-s_j].
+
+Thus A^0_n is computable exactly by finite word enumeration,
+with -infinity for infeasibility. The fixed-toll interval has the
+same test with its own endpoints and domain. In other contexts
+use the actual score gain and include any control state in the
+starting domain. Splitting trajectories gives
+A^0_(n+m)<=A^0_n+A^0_m. If words exist at all lengths, the bounded
+one-step gains give U=lim A^0_n/n=inf A^0_n/n in R. Every such
+word has uniformly bounded initial virtual scores, so V>=U by
+Section 1. When some length is infeasible the feasible lengths
+are bounded and set U=-infinity.
+
+If A^0_k is finite and u=A^0_k/k, write a reset-free piece
+length as qk+r with 0<=r<k. With b_+ an upper bound on the
+one-step gains, its gain is at most u times its length plus
+(k-1)(b_+-u). A piece ending at its first reset is bounded by
+u times its full length plus k(b_+-u), since its final step
+has gain at most b_+. Both estimates are uniform over virtual
+starting states in the domain. They prove the Section 2 tails
+at U whenever U is finite. If U=-infinity, choose k with
+A^0_k=-infinity. The returns and outside pieces then have
+duration at most k, there is a cycle along any infinite physical
+play, and the same cycle erasure gives V=S.
+
+In particular for this physical choice of the cuts,
+
+    V = max(U,S),       U allowed to be -infinity.
+
+A supplied field-valued U suffices for membership. Even with
+unknown or non-field U, strict separation V>U forces an attaining
+finite reset cycle. For finite U, find k with A^0_k/k below
+a witnessed lower rate r. Then the constant k(b_+-u) gives
+cutoff (4) with exponent zero, baseline u, and gap r-u.
+In the mortal case all returns have duration at most k.
+In complete edge-dependent clipping the strict case V>U is
+semidecidable and supports exact computation on that branch.
+Dovetail the exact upper block tests for U with legal return-cycle
+enumeration and, if a block is infeasible, use the finite cutoff
+directly. This extends the fixed-toll strict-separation result
+without requiring a sign test for the unpriced reset suprema.
+At equality it is still necessary to establish field membership
+of the unreset pressure by an independent argument.
+
+The tail for a word with no reset is substantive for strict
+clipping. For example take one Alice vertex with two translation
+loops D=0, interval [0,1], gains 0 and 1. Add a loop D=0,
+interval [1,1], gain parameter 0. From the physical phase
+1/2 the added loop can reset once to 1, after which all
+its uses are contacts. All complete-return tail tests are
+vacuous, and the initial or unfinished pieces can carry
+linear gain above the realized baseline 0. The physical value
+is 1, attained by the gain-one loop. This is a primitive
+instance of (5) with a free terminal vertex.
+
+5. An actual game with logarithmic upper tails and infinite reset envelope
+
+Let theta=sqrt(2)-1, r=1/3 and u=theta+r. Alice has one vertex
+and three loop labels. Bob is the complete two-vertex graph.
+Use the literal matrices (5) with the following data.
+
+    label            D          g      [l,u] for that label
+      +              theta       0             [0,1]
+      -              theta-1     0             [0,1]
+      b              theta       1          [theta,theta+r]
+
+On a reset-free word every step on the circle is rotation by
+theta. The ordinary labels always supply a legal translation,
+using either representative at the wrap equality. The bonus
+translation b is available exactly at z in [0,r]. It earns 1
+there, and each ordinary translation earns 0 everywhere. On
+the circle, 0 and 1 represent the same point, while b is
+allowed at 0 and forbidden at 1. An irrational orbit can hit
+that point at most once. A maximizing reset-free word can
+choose the representative 0 at a wrap and otherwise choose
+the bonus wherever available. The physical phase 1/2 and all
+its forward rotation iterates avoid 0, r and the wrap cut
+1-theta. Thus using the bonus where available from the physical
+start earns exactly the number of visits to the circular
+interval I=[0,r].
+
+Here is an elementary quantitative bound. Use p_j/q_j for the
+continued fraction convergents of [0;2,2,...], starting with
+p_0=0,q_0=1 and p_1=1,q_1=2. They satisfy
+q_(j+1)=2q_j+q_(j-1), and
+|theta-p_j/q_j|<1/(q_j q_(j+1)).
+For any phase x, a block of q_j orbit points is within circular
+distance 1/q_j of the equally spaced grid x+i p_j/q_j,
+0<=i<q_j. At most three grid points lie within that distance
+of each endpoint, and the count in I on the grid differs from
+q_j/3 by at most one. A bound of 8 covers the block, also for
+q_j=1. Greedily split an n-word into consecutive blocks of the
+q_j lengths. At most two of each length are needed because
+q_(j+1)<=3q_j and the remainder at that stage is less than
+q_(j+1). There are at most 1+floor(log_2 n) possible indices
+as q_j>=2^j. Uniformly in the starting phase the circle count
+therefore differs from n/3 by at most
+
+    16 (1+floor(log_2 n))     for n>=1.                         (6)
+
+This proves that the field-valued baseline lambda=U=1/3 is
+realized from the true start. Formula (6) bounds every
+reset-free piece from above, including the virtual phases
+0 and 1. The last step of each return or initial piece adds
+centered reward at most one. The tails of Section 2 follow.
+For an explicit power estimate use
+1+floor(log_2 n)<=2 sqrt(n) for n>=1. Each return of duration
+L therefore has g-lambda L<=33 sqrt(L), including L=1.
+
+The centered gains of actual returns from (A,0) to (A,0) are
+unbounded above. First, the unreset orbit from 0 gives explicit
+words with large positive excess. For even j, the convergent
+is below theta, and e_j=q_j theta-p_j satisfies
+0<e_j<1/q_(j+1)<=1/(2q_j). Along j=8k+2 the residues q_j
+modulo 3 are all 2. This follows from the recurrence on the
+pair (q_j,q_(j+1)), which repeats modulo 3 after eight steps
+starting at (1,2). Given m, concatenate blocks of lengths
+q_(8k+2) in decreasing k for k=m-1,...,0. Start the first
+block at phase 0 and use only translations, choosing b on I.
+At the start of a block of length q=q_j the accumulated
+positive shift x is the sum of the earlier e_i. Since
+q_(i+8)>=256 q_i, it is less than 1/(510 q), in particular
+less than 1/(6q).
+
+The grid in that block has positions i/q in some order. The
+actual point at each grid position is shifted forward by
+x+t(theta-p_j/q_j) with 0<=t<q. The shift is nonnegative
+and strictly less than 2/(3q). There is no wrap through 1
+and the last grid point at or below 1/3 is 2/(3q) below it.
+The first grid point above 1/3 stays above it. Exactly
+floor(q/3)+1 points are counted, an excess of 1/3 in each
+block. The only occurrence of the circular phase 0 is at the
+start, where the actual score is 0 and b is available. At
+all later steps the orbit starting at 0 has a unique
+representative in (0,1). This proves the literal realizability.
+
+After the m blocks the phase is the sum of the e_i, which is
+less than 1/6 because the smallest q is 5 and the same
+geometric bound applies. Now choose the ordinary label -.
+The phase is below 1-theta, and this edge resets strictly to
+0 with a bounded cost. There were no intermediate strict
+resets. Also (A,0) is reached from the physical phase 1/2
+by one ordinary - since theta<1/2. These give actual
+returns with centered gains at least m/3 minus a constant.
+In particular E_(1/3)(A0,A0)=+infinity. Their excess is
+of logarithmic order along the exhibited times, since
+q_(j+1)<=3q_j bounds the total length above exponentially
+in m and (6) gives the matching upper order.
+
+The game nevertheless has a simple exact optimum. Set v=1-theta/2.
+Every bonus step has y>=theta and therefore nonnegative
+overshoot y-z'. Its gain is exactly v+(z'-z)/2. On an
+ordinary step the gain is nonpositive, while
+v+(z'-z)/2>=v-1/2>0. Thus any n-word from the physical start
+has mean gain at most nv+(z_n-1/2)/2, and its free Bob
+terminal minimum is at most nv by (5). Beginning at z=1/2,
+repeated bonus steps first reset strictly to u, then reset
+strictly to u again at each step. Here u>1/2 and (5) gives
+the exact free endpoint payoff nv at every horizon. Hence
+
+    V = 1-theta/2 = (3-sqrt(2))/2 > 1/3.
+
+The bonus loop at the reset profile (A,u) attains the rate.
+Both physical graphs are primitive. The difference of the
+two permutation sums in M_e has absolute value u_e-l_e,
+which is 1 for an ordinary label and 1/3 for b. A single
+fixed switching toll, even after row and column offsets or
+reindexing, cannot give this variation in the matrices.
+
+Any bounded potential with nonnegative translation losses
+at lambda would bound the centered gain along a translation
+word by its potential oscillation. The words from (A,0)
+contradict that bound. The separated-loss certificate and
+the eligible-edge certificate of the fixed-toll-removal
+proof both start with such a potential. A price below lambda
+cannot bound translation pressure, and at a price above lambda
+there cannot be arbitrarily long tight words. Thus no such
+certificate with a realizable tight translation baseline
+applies. The cutoffs here accommodate arbitrarily large
+centered return totals, including an infinite envelope at
+the baseline itself.
+
+The same upper-tail method applies to a one-vertex clipping
+family in which each translation displacement is congruent
+to theta modulo 1 and at least one translation is always
+available at every phase. The greatest available diagonal
+gain is piecewise constant on a finite field partition of
+the circle. Away from finitely many boundary hits, its sum
+is the best translation gain because the next circle phase
+is independent of the choice. The two representatives of
+zero can affect at most one step on an orbit, and isolated
+phase cuts contribute at most one visit each. The mean is
+the sum of the cell rewards times their lengths and belongs
+to K. Applying the grid estimate to each cell gives a
+uniform O(log(2+n)) tail. Thus the field membership conclusion
+covers this family without a bounded-potential or separated-loss
+certificate. At an isolated contact, feasibility is still the
+literal closed guard and the finite-duration search uses (5).
+
+6. Rank-one physical blocks and finite affine bounds
+
+A finite product matrix for a literal Alice block is
+min-plus rank one here if it has finite entries N(i,j)=p_i+q_j.
+The equality of all mixed second differences checks this and
+one row and column recover the two field vectors. Its action is
+
+    F_N(a)_j = min_i(a_i+p_i)+q_j.
+
+Its normalized output is the literal vector q-min(q)1 for
+every finite incoming vector. A supplied finite set of such
+blocks therefore gives finitely many reset profiles. For a
+specific cut convention, scan for the first completed marker
+and clear the finite word-recognition memory at that cut.
+Use the Alice end vertex and the normalized output as the
+profile, retaining any finite memory if it is not cleared.
+Ties can be handled by a fixed rule. The markers can be
+recognized by finite memory because their lengths are
+bounded. Count every edge at its executed position, without
+charging the marker a second time. Each actual prefix of a
+return before its last step avoids completed markers. The
+unreset pressure construction in Section 4 therefore applies
+with the memory allowed in the starting domain. With a cleared
+memory, the avoidance language is also closed under taking
+factors from an empty memory. An estimate from all finite
+memory states works in either version. This is a sufficient
+mechanism for several Bob states. The marker guarantee by
+itself supplies no field value for the pressure of avoiding
+words. If all avoiding words have bounded length, their
+mortality gives a finite exact algorithm with no baseline
+calculation. In Section 5 the product for bb is already
+physical rank one even though the matrix of b has unequal
+permutation sums. The first b always puts z in [theta,u],
+even from finite scores with z outside [0,1], and the second
+always sends it to u since theta>r. A finite matrix has a
+constant normalized output on all finite scores exactly
+when its rows differ by scalar offsets. For the reverse
+implication choose an input favoring each given row by a
+sufficiently large margin.
+
+For a nonempty set of unconditional word markers, the upper
+return tail already implies the endpoint tails. Assume the
+greedy scanning convention with cleared memory and let m be
+the greatest marker length. From a physical start one can
+choose a bounded prefix ending at a mark by taking a connector
+and a legal marker word, stopping at the first mark. From this
+reset profile take a bounded connector to the source of any
+marker-avoiding word w and then traverse w. A mark in w would
+have to begin before w, so any such mark ends within its first
+m-1 edges. After w take another bounded connector and a marker
+word, stopping at the first new mark. The return from the last
+mark at or before the first m-1 edges of w through this new mark
+has length |w|+O(1) for long w. The omitted initial edges and
+the added final edges have bounded gains. Changing the incoming
+normalized scores of w by a uniformly bounded amount changes
+its gain by a bounded error by Section 1. Consequently every
+long marker-avoiding word has gain bounded above by that
+return's gain plus O(1), uniformly in the initial vertex and
+phase. A piece ending at its first mark has just one more
+step than a marker-avoiding piece. This yields the initial
+and unfinished tails. If avoiding words exist at arbitrarily
+large lengths, this argument and the one-step upper bound
+from Section 4 also show that the supremal limiting long-return
+rate equals the avoiding-word pressure U. State-guarded reset
+rules require their own closing or endpoint estimate.
+
+One can also use a finite affine certificate for unreset
+pressure. For min-plus maps, choose one minimizing predecessor
+in every column on each branch. In anchored coordinates the
+normalized map on such a branch and the step gain in that
+gauge are affine over K. Ties may use overlapping closed
+branches with identical physical values at a contact, or a
+specified deterministic priority. Refine a bounded score
+domain by finitely many field-polyhedral patches, with
+separate literal cut faces as needed. Use a finite graph of
+patches, Alice vertices and control modes covering all
+unreset pieces, with arrows for the corresponding affine
+branches and exact physical guards. Suppose bounded
+patch-affine H_i and constants w_e in K give, throughout
+each arrow's domain, the following inequality with T_e
+denoting the normalized physical update in the chosen gauge.
+
+    g_e(x)+H_i(x)-H_j(T_e(x)) <= w_e.                         (7)
+
+For given data this inequality is checked by affine
+optimization on each specified cell, taking closure for
+one-sided inequalities and testing literal cut values on
+their own cells. If the graph has cycles, let lambda be its
+greatest cycle mean, computed from finitely many simple
+cycles. Erasing graph cycles and telescoping (7) yields a
+uniform upper bound lambda n+O(1). For equality, a sufficient
+lower certificate is arbitrarily long literal trajectories
+on a fixed critical cycle, with total slack in (7) of
+order o(n). Their gain per step tends to lambda. More
+generally, any sequence of unreset paths whose graph weight
+is lambda n+o(n) and whose total slack is o(n) suffices.
+This lower certificate concerns executed guards. A cycle
+in the patch graph assembled from inconsistent phase
+choices proves only an upper bound. When a supplied cycle
+admits a fixed point of the composite affine map with all
+intermediate guards satisfied and equality in (7), those
+tests reduce to finitely many affine constraints and give
+the lower certificate. The construction also permits
+arrows of fixed positive physical durations with the
+corresponding duration-weighted cycle means.
+
+Section 5 gives an obstruction to using this finite
+constant-weight description at the true baseline. If (7)
+held there with cycle mean 1/3, its uniform constant upper
+error would contradict the growing deviations of the
+actual unreset words. Even a finite weighted graph with a
+uniformly bounded additive error in the optimizing
+length-n score is impossible for this unreset pressure.
+Indeed such a graph with a free terminal vertex has
+limiting rate given by the largest reachable cycle mean
+when arbitrarily long paths exist. Repeating a reachable
+maximal cycle and truncating its periods gives the lower
+bound at all large lengths, and cycle erasure gives a
+constant upper error. A bounded endpoint correction or
+bounded affine transfer leaves that error bounded. This
+obstruction concerns finite constant-weight representations
+at the exact pressure. A finite description retaining a
+continuous phase, with the integration and discrepancy
+bound of Section 5, does compute the pressure of the
+example.
+
+7. Sources and scope
+
+The problem and endpoint conventions are Meyerovitch and Young,
+Rationality and computability of the covering radius for sofic
+shifts, arXiv:2603.21449v1, equation (6), Question 6.1.
+The displayed formula assigns W_n(G) to Bob. Theorem C concerns
+integer weights, with rational weights handled by scaling as
+discussed in Section 6. I used the equation and version check in
+the local project literature and its source receipts. The direct
+arXiv fetch in this session failed at DNS.
+https://arxiv.org/html/2603.21449v1#S4.E6
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+
+Theory #229, merge 0077dccc307b9958f6857da5b584f915b93929ef,
+supplies the wordwise complete-simple reduction in
+docs/develop/q61-complete-simple-finite-reduction-20261202/proof.txt
+and the separate primitive weighted reduction with literal
+coupled scores. The complete-simple reduction preserves the
+finite-horizon objective and prescribed Alice starts and
+therefore transfers the field-membership question exactly.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/229
+
+For the exact clip recurrence, varying intervals and bounded
+eligible marks see ../q61-fixed-toll-removal-20261202/proof.txt.
+For strict separation in the common-toll model see
+../q61-two-mode-reset-cycle-exact.txt. For the initial and final
+connector bounds see ../q61-primitive-value-error-proof.txt.
+Theory #196, Theorem 19.1, treats separated losses on the
+signed strip. The project also has rank-one certificates on
+virtual max-plus rotation strips, which differ from physical
+min-plus block products, and rank-one covers of the coefficient
+coordinates of normalized scores, which differ from both.
+https://github.com/the-omega-institute/trureturing-source-theories/pull/196
+https://github.com/the-omega-institute/trureturing-source-theories/pull/164
+
+The earlier saved field-membership oracle answer supplied a
+proposed fixed-price supremum argument. Section 3 corrects it
+at the level of actual durations and gives a physical pair of
+instances illustrating the failure. In the clipping fixture,
+exact arithmetic checked all 363 Alice words through horizon
+five against all of their free-endpoint Bob responses. It
+also checked eleven selected convergents for residues and
+shift bounds, and executed the two smallest blocks edge by
+edge.
+
+For a game admitting the finite physical reset description
+of Section 4, any non-field value must equal the unreset
+pressure. General Q6.1 field membership remains open.
