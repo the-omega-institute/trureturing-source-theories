@@ -1,0 +1,24 @@
+**Theorem 26.1 (Positive exact tip realization).** For both labels $i\in\{+,-\}$ there are connected metric graphs $\Gamma_i$ of common topology with four degree-one tips and strictly positive edge conductivities and heat-capacity densities. The capacities are purely edgewise and sum to four on each graph. Their passive self-adjoint heat operators $A_i$ admit linear maps $E_i$ into the operator domains with $E_ip\ge0$ pointwise for every $p\ge0$, including the boundary of the nonnegative cone. For all $p\in\mathbb R^4$ and $t\ge0$,
+
+$$
+\begin{gathered}
+A_iE_i=E_iL_i,\qquad \operatorname{Tr}_{\rm tips}E_i=I,\qquad E_i\mathbf1=1,\\
+\int_{\Gamma_i}E_ip\,d\mu_i=\mathbf1^\top p,\qquad
+\operatorname{Tr}_{\rm tips}(e^{-tA_i}E_ip)=e^{-tL_i}p.
+\end{gathered}
+$$
+
+*Proof.* Fix a common spectral bound $\Lambda$ and a sufficiently small $\tau>0$ for this graph pair, with $\sqrt{\tau\Lambda}<\pi/2$. Set $d_*=\tau^{-1}$ and $c_*=(2\tau)^{-1}$. For $z=\sqrt{\tau\nu}$ put
+
+$$
+h_\tau(\nu)=d_*(1-\cos z)+c_*\sin z\tan z,\qquad B_i=h_\tau(L_i).
+$$
+
+Since $h_\tau(0)=0$ and $h_\tau(\nu)=\nu+O(\tau\nu^2)$ uniformly for $0\le\nu\le\Lambda$, $B_i$ kills constants, has strictly negative off-diagonals and has diagonal entries less than $d_*$ for small $\tau$. Use unit intervals for the core edges of conductivity $-(B_i)_{vw}$, a loop of conductivity $(d_*-(B_i)_{vv})/2$ at each core vertex $v$, and a lead of conductivity $c_*$ at each vertex. The free ends of the leads are the tips. A loop may be subdivided at degree-two vertices. With $d\mu_i=\tau c_e\,dr$ on edge $e$, the total capacity is $\tau(2d_*+4c_*)=4$. The form $\mathfrak a_i(u,v)=\sum_e c_e\int_e u'_e v'_e$ on continuous edgewise $H^1$ functions is dense and closed by the trace inequality and has the Markov truncation property. Its operator is $-\tau^{-1}\partial_r^2$ with weighted Kirchhoff balance and zero tip flux.
+
+For an eigenvector $f$ of eigenvalue $\nu>0$ set $w=f\cos z$. On the interval from core $v$ to $w'$ use
+$[w_v\sin((1-r)z)+w_{w'}\sin(rz)]/\sin z$, and on the lead from $v$ use $f_v\cos((1-r)z)$. The lead gives tip trace $f_v$ and zero tip derivative. The total core incidence conductivity, with the loop counted twice, is $d_*$. The outgoing derivative sum at each core vertex is the corresponding entry of $(z/\sin z)[-B_iw+h_\tau(\nu)w]=0$. Extend the zero mode constantly. Linear extension gives the eigenvalue and trace identities.
+
+The endpoint matrix on a core interval, with interpolation parameter $s\in[0,1]$, is the function of $\tau L_i$ obtained from $s\cos\sqrt v\,\operatorname{sinc}(s\sqrt v)/\operatorname{sinc}(\sqrt v)$. It equals
+$s[I-(2+s^2)\tau L_i/6+O_{\rm op}(\tau^2\Lambda^2)]$, uniformly after factoring out $s$. On a lead at distance $u=1-r$ from its tip the matrix is $I-u^2\tau L_i/2+O_{\rm op}(u^4\tau^2\Lambda^2)$. The strictly negative off-diagonals of both $L_i$ give positive off-diagonal entries in the core bracket and for $u>0$ on the lead, uniformly for a single small $\tau$. The diagonals are positive by the same estimates. At $s=0$ the endpoint matrix is zero and at $u=0$ the lead matrix is the identity. These matrices preserve the entire nonnegative cone. Testing lifted positive modes against $1$ gives zero heat integral. The constant mode and capacity four give the mass identity, and finite spectral expansion gives the full trace identity including $t=0$. [Proof §1](../four-vertex-dc-pde-transfer-next/proof.txt)
+

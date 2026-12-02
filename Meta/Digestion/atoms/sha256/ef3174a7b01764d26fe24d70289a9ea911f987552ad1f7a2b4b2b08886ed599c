@@ -1,0 +1,11 @@
+**Proposition 28.1 (Physical DC target on the lifted graph).** Let $v_p$ be the steady field with balanced tip currents $Pp$ and $w_x$ the harmonic field with prescribed tip temperatures $x$. With $\mathcal D_i(v)=\mathfrak a_i(v,v)$,
+
+$$
+x^\top p=\mathfrak a_i(v_p,w_x)
+=\frac{\mathcal D_i(v_p+w_x)-\mathcal D_i(v_p-w_x)}4 .
+$$
+
+Both harmonic fields in the difference have balanced terminal currents. In the probability-normalized equilibrium convention the polarized energy is multiplied by four when those applied currents are held fixed.
+
+*Proof.* The steady equation is $\mathfrak a_i(v_p,\phi)=(Pp)^\top\operatorname{Tr}_{\rm tips}\phi$. Test with the Dirichlet energy minimizer $w_x$ and use polarization. For the normalized heat measure the equilibrium mobility on edge $e$ is $c_e/4$. Minimizing dissipation over edge currents with the same imposed loads multiplies the energy by four. [Proof §3](../four-vertex-dc-pde-transfer-next/proof.txt)
+
