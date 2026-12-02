@@ -1234,3 +1234,36 @@ Source error is unrestricted in §§148–150, including the exact rate theorem 
 [tripleverify]: ../next-petz-two-support-rigidity-20261203/verify-certificate.py
 
 ## 追加锚（本行以下为增补区）
+
+## 153. The sharp universal three-copy support cap
+
+We use the ordinary Petz flag family and the exact count and Schur reductions of §§144–145. The universal three-copy cap follows from preparing one physical decoder across the four count rows. Theorem 151.1 gives the matching three-support decoder.
+
+**Theorem 153.1 (Sharp universal three-copy support cap).** Fix $N=3$ and $0<q<1$ in the physical faithful domain of Proposition 144.1. One decoder, independent of the support, can attain both true pointwise recovered full-trace-norm floors at at most three distinct faithful supports. This upper bound allows arbitrary physical decoders and unrestricted source error. At $q=(\sqrt{15}/4)^{3/2}$, the common decoder of Theorem 151.1 attains three supports with strict source slack.
+
+*Proof.* Use the reversible flag and count reductions, Schur compression, parity averaging and real-row averaging from §§144–145. Write $x=1-p$, $z=p$, $Y=y^2>0$, and $b_k=\binom{3}{k}x^{3-k}z^k$. Assume a common decoder attains both recovered floors at four distinct faithful $p$. At each exact support, dual saturation forces equal traces of the two same-parity deviations in each spin block. Every trace difference is polynomial of degree at most three, hence these identities hold everywhere. The total physical parity expectation becomes $(1-2p)^3$. Its Bernstein coefficients force row $k$ to have physical parity $(-1)^k$, since each row is positive and has trace one. The spin-$1/2$ trace difference is $2(xz-Y)(x-z)$. Its signed Bernstein coefficients are $(-2Y,2(1-Y)/3,-2(1-Y)/3,2Y)$, so the four complementary spin-$3/2$ row traces are $1-2Y,(1+2Y)/3,(1+2Y)/3,1-2Y$.
+
+Encode a real symmetric $2\times2$ traceless corner by $(H_{00}-H_{11})/2+iH_{01}$. Its modulus is at most half the trace when $H$ is positive. Let $u_k$ encode the sole spin-$3/2$ corner in row $k$. Subtract the exact diagonal solution at $Y=0$ and divide by $Y$, so $v_k=(u_k-u_k^0)/Y$ with $u^0=(1/2,1/6,-1/6,-1/2)$. The row trace bounds give $\operatorname{Re}v_1\le1/3$ and $\operatorname{Re}v_2\ge-1/3$.
+
+Put $t=p/(1-p)$, $j=i\sqrt{3}$, and $h_\pm(t)=1+t^2\pm(2j/3)t$. The actual right polar rotation of the spin-$3/2$ off-diagonal block acts on the traceless coordinates by $h_+/h_-$. This follows directly from that block's four entries, given in the accompanying proof. The two target corner perturbations, divided by $Yx^3$, are $E=(-t+j)(1+t)^2$ and $O=(1+jt)(1+t)^2$. Exact floor attainment therefore gives
+
+$$
+h_-(v_0+3t^2v_2)-h_+(3tv_1+t^3v_3)=h_-E-h_+O
+$$
+
+at each of the four positive odds $t_i$. With $e_l$ the elementary symmetric polynomials of these odds, take the remainders of the two sides modulo $Q(t)=t^4-e_1t^3+e_2t^2-e_3t+e_4$. This is a four-dimensional linear system. Let $D$ be the determinant of its coefficient matrix and $D_1,D_2$ the column-replacement determinants for $v_1,v_2$. The exact coefficient certificate in the companion verifies, on the entire positive orthant,
+
+$$
+F=e_1\operatorname{Re}\bigl((D_1-D/3)\overline D\bigr)
+  -e_3\operatorname{Re}\bigl((D_2+D/3)\overline D\bigr)>0.
+$$
+
+The certificate expands in integer coefficients after computing the remainders over $\mathbb{Q}[j]$ with $j^2=-3$. It verifies symmetry and reciprocity with degree five in each odds variable. Inverting and permuting the odds reduces the check to zero, one or two odds below one. The substitutions $t_i=1+a_i$ or $t_i=(1+a_i)^{-1}$ clear positive denominators. For two ordinary and two reciprocal variables, ordering deviations and using cumulative nonnegative gaps gives three interleaving representatives. Each of the five final polynomial expansions has nonnegative integer coefficients and a positive constant. The [proof](../petz-three-copy-sharp-cap-20261203/proof.txt), [replay](../petz-three-copy-sharp-cap-20261203/replay-three-copy-cap.py), and [independent proof and replay](../petz-three-copy-sharp-cap-20261203/independent-audit.txt) give the complete substitution coverage.
+
+Since $F>0$, the determinant $D$ is nonzero. Cramer's rule now writes $F/|D|^2=e_1(\operatorname{Re}v_1-1/3)-e_3(\operatorname{Re}v_2+1/3)\le0$, a contradiction. The upper bound holds for any four selected faithful supports, and the exact three-support physical decoder in Theorem 151.1 proves sharpness over $q$.
+
+## 154. Sources and scope of the sharp bound
+
+The preceding proof uses physical preparation rather than imposing a midpoint. It retains the common decoder quantifier and the same Schur multiplicities as §151. The upper bound holds for every fixed $q$ in the faithful family. The attaining example fixes the $q$ stated in Theorem 153.1. The independent check re-derived the corner matrices, the integer certificate and the physical $8\times8$ example. Higher-copy sharp caps and unrestricted ordinary Petz $C(2)=6$ remain open. The proofs are ordinary mathematical and exact algebraic evidence. Lean formalization remains open.
+
+## 追加锚（本行以下为增补区）

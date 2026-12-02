@@ -1,0 +1,101 @@
+The universal three-copy Petz support cap is exactly three
+
+For every fixed q in the faithful ordinary Petz flag experiment of
+Theory #251 with N=3, a physical decoder independent of the support
+can attain both true pointwise recovered floors at at most three
+distinct faithful supports. There is a fixed q admitting three, with
+strict source slack, as proved in replay-three-support.py and the
+independent literal 8×8 certificate in publication-draft. Thus three
+is the sharp universal cap over q. The upper bound leaves the source
+error unrestricted. Attainment is proved at the certified q, without
+asserting it at every q.
+
+1. Reduction of four nodes to a constrained interpolation problem.
+
+Use the parity and traceless-corner reduction in
+three-copy-upper-four.txt up to the exact polynomial P. Four exact supports imply the degree-three spin trace
+identities identically. In particular, the physical parity expectation
+matches the input Bernstein parity polynomial. Positivity forces row A_k
+to have the same physical parity as k. The spin-1/2 trace difference
+then forces masses 2Y, 2(1−Y)/3, 2(1−Y)/3, 2Y in the four rows, where
+Y=y²>0. The complementary spin-3/2 masses therefore force the four
+traceless coordinates u_k to satisfy |u_0|,|u_3|<=1/2−Y and
+|u_1|,|u_2|<=(1+2Y)/6. This reduction uses the actual multiplicities,
+Schur/parity symmetrization and real averaging, all preserving exact
+attainment by arbitrary original decoders.
+
+At Y=0 the target diagonal corners is exactly reproduced by row
+coordinates u^0=(1/2,1/6,−1/6,−1/2). Define v_k=(u_k−u_k^0)/Y.
+The two middle physical row inequalities alone give
+
+ Re v_1 <= 1/3,     Re v_2 >= −1/3.                         (1)
+
+For each of the four exact supports p_i put t_i=p_i/(1−p_i)>0. They
+are distinct. The target perturbations E and O in the complex traceless
+corner coordinates after dividing out Yx³ (x=1−p) are
+
+ E(t)=(-t+j)(1+t)^2,   O(t)=(1+j t)(1+t)^2,   j=i sqrt(3).
+
+In the polar rotation use h_±(t)=1+t²±(2j/3)t, obtained by dividing
+actual a±ib by sqrt(3)x². The equation P(p)=0 after removing the Y=0
+solution and dividing by Y sqrt(3)x^5 is
+
+ h_-(t)(v_0+3t² v_2) − h_+(t)(3t v_1+t³ v_3)
+     = h_-(t) E(t) − h_+(t) O(t),       t=t_i.             (2)
+
+Each side is a complex polynomial of degree at most five. The equality
+at the four nodes is exactly equality of the remainders modulo the
+monic polynomial Q(t)=prod_i(t−t_i). Indeed their difference has four
+distinct roots, so it is divisible by Q. No complex angle or unphysical
+decoder is introduced by the complex notation for real symmetric blocks.
+
+2. A positive determinant certificate contradicts both row bounds.
+
+Let e_k be the elementary symmetric polynomials of t_1,...,t_4.
+Then Q=t^4−e_1t³+e_2t²−e_3t+e_4. In the remainder coefficient order
+1,t,t²,t³, the four columns of C are the remainders of
+h_-, −3t h_+, 3t² h_-, −t³ h_+. Its right-hand side is the remainder
+of h_- E−h_+ O. Write D=det C and D_1,D_2 for the determinants after
+replacing the column of v_1 or v_2 by that right-hand side. Put
+
+ N_1=Re[(D_1−D/3) conjugate(D)],
+ N_2=Re[(D_2+D/3) conjugate(D)],
+ F=e_1 N_1−e_3 N_2.
+
+The exact coefficient certificate replay-three-copy-cap.py proves
+F>0 for all positive t_1,...,t_4. The program uses symbolic polynomial
+remainders and determinants over rationals with j²=−3, then exact
+integer arithmetic for the positivity check. In particular D cannot
+vanish, since F would then vanish. Thus by (2) and Cramer's rule
+
+ F/abs(D)^2 = e_1(Re v_1−1/3)−e_3(Re v_2+1/3).
+
+This is nonpositive by (1) because e_1,e_3>0, the desired contradiction.
+
+For reproducibility, here is the complete case coverage of the
+coefficient check. Expand F as an integer polynomial in the four odds.
+The replay verifies permutation symmetry and exact reciprocity
+F(1/t_1,...,1/t_4)=F(t_1,...,t_4)/(t_1 t_2 t_3 t_4)^5.
+Thus after inverting simultaneously if needed and permuting, there are
+zero, one, or two odds below one. Set t_i=1+a_i where it is at least
+one and t_i=1/(1+a_i) where it is below one. All a_i>=0, and all
+cleared denominators are positive. With zero or one reciprocal
+variable the coefficients are already nonnegative. With two reciprocal
+variables, sort deviations within the two pairs, use common inversion
+to exchange the pairs if necessary, and sort the resulting interleaving.
+The three representatives, using reciprocal indices 0,1 and ordinary
+indices 2,3, are (0,1,2,3), (0,2,1,3), and (0,2,3,1). Common inversion
+keeps each deviation value and swaps its group. Thus these cover all six
+interleavings modulo pair exchange. Ties can use either compatible
+ordering. Substitute the four sorted deviations by cumulative sums of
+four nonnegative increments. The replay checks all coefficients in each
+of these three polynomial expansions. Every case has positive constant
+458752 and no negative coefficients. This proves strict F>0, with no
+numerical assumption or discretization of the support points.
+
+Any decoder with four or more exact supports would give the same
+contradiction on a four-element subset, proving the upper bound.
+The lower certificate uses y=1/8 and supports p=97/200,1/2,103/200,
+with common physical positive rows, so the global cap is attained.
+These proofs leave arbitrary higher-copy sharp caps and unrestricted
+ordinary Petz C(2)=6 open. No Lean check is asserted.

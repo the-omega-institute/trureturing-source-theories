@@ -1,0 +1,53 @@
+F elementary terms 93 D cleared terms 15
+F root terms 1122 coefficient min/max -22784 18016 sum 458752
+F root coefficient digest f614ea5358a8b4196900d08b11fd8229beee6a8135ca45e7d2285d5795b76802
+reciprocal () nonzero 1295 min 54 constant 458752
+reciprocal (0,) nonzero 1287 min 54 constant 458752
+reciprocal (1,) nonzero 1287 min 54 constant 458752
+reciprocal (2,) nonzero 1287 min 54 constant 458752
+reciprocal (3,) nonzero 1287 min 54 constant 458752
+reciprocal (0, 1) order [0, 1, 2, 3] nonzero 4975 min 54 constant 458752
+reciprocal (0, 1) order [0, 2, 1, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 1) order [0, 2, 3, 1] nonzero 4957 min 54 constant 458752
+reciprocal (0, 1) order [2, 0, 1, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 1) order [2, 0, 3, 1] nonzero 4957 min 54 constant 458752
+reciprocal (0, 1) order [2, 3, 0, 1] nonzero 4975 min 54 constant 458752
+reciprocal (0, 2) order [0, 2, 1, 3] nonzero 4975 min 54 constant 458752
+reciprocal (0, 2) order [0, 1, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 2) order [0, 1, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (0, 2) order [1, 0, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 2) order [1, 0, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (0, 2) order [1, 3, 0, 2] nonzero 4975 min 54 constant 458752
+reciprocal (0, 3) order [0, 3, 1, 2] nonzero 4975 min 54 constant 458752
+reciprocal (0, 3) order [0, 1, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (0, 3) order [0, 1, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 3) order [1, 0, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (0, 3) order [1, 0, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (0, 3) order [1, 2, 0, 3] nonzero 4975 min 54 constant 458752
+reciprocal (1, 2) order [1, 2, 0, 3] nonzero 4975 min 54 constant 458752
+reciprocal (1, 2) order [1, 0, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (1, 2) order [1, 0, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (1, 2) order [0, 1, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (1, 2) order [0, 1, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (1, 2) order [0, 3, 1, 2] nonzero 4975 min 54 constant 458752
+reciprocal (1, 3) order [1, 3, 0, 2] nonzero 4975 min 54 constant 458752
+reciprocal (1, 3) order [1, 0, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (1, 3) order [1, 0, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (1, 3) order [0, 1, 3, 2] nonzero 4957 min 54 constant 458752
+reciprocal (1, 3) order [0, 1, 2, 3] nonzero 4957 min 54 constant 458752
+reciprocal (1, 3) order [0, 2, 1, 3] nonzero 4975 min 54 constant 458752
+reciprocal (2, 3) order [2, 3, 0, 1] nonzero 4975 min 54 constant 458752
+reciprocal (2, 3) order [2, 0, 3, 1] nonzero 4957 min 54 constant 458752
+reciprocal (2, 3) order [2, 0, 1, 3] nonzero 4957 min 54 constant 458752
+reciprocal (2, 3) order [0, 2, 3, 1] nonzero 4957 min 54 constant 458752
+reciprocal (2, 3) order [0, 2, 1, 3] nonzero 4957 min 54 constant 458752
+reciprocal (2, 3) order [0, 1, 2, 3] nonzero 4975 min 54 constant 458752
+reciprocal (0, 1, 2) nonzero 1287 min 54 constant 458752
+reciprocal (0, 1, 3) nonzero 1287 min 54 constant 458752
+reciprocal (0, 2, 3) nonzero 1287 min 54 constant 458752
+reciprocal (1, 2, 3) nonzero 1287 min 54 constant 458752
+reciprocal (0, 1, 2, 3) nonzero 1295 min 54 constant 458752
+exact Cramer test (1, 2, 3, 4) F 26880486400 Re v1,v2 -2219081/5027647 -15764777/15082941
+exact Cramer test (Fraction(1, 5), Fraction(1, 2), 2, 7) F 6974346768/125 Re v1,v2 4462559371/10423082271 -717542509/1489011753
+exact Cramer test (1, 1, 1, 1) F 458752 Re v1,v2 13/21 -13/21
+INDEPENDENT_INTEGER_CERTIFICATE_PASSED
