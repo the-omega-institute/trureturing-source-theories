@@ -1,0 +1,4 @@
+## 58. Congruence-constrained passages and marked rewards
+
+Use the primitive three-state compiler and the marked return reward of the first volume. The initial score is zero in all Bob states and the payoff minimizes over all legal offline Bob walks, with their endpoints free. Write $\theta=\sqrt2-1$. The local lifts take their values in closed unit intervals. [Compiler and return rewards, §§10–12](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md) · [Meyerovitch–Young v1, Question 6.1](https://arxiv.org/html/2603.21449v1)
+
