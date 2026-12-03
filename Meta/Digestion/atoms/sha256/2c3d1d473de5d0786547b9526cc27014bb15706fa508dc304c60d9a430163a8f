@@ -1,0 +1,47 @@
+**定理 54.1 (Sharp exponent-endpoint crossover).** Use the arbitrary auxiliary setting and real-exponent energy of Theorem 53.1. Put $R=e^{\beta_{\rm w}}$, $r=R^{1/p}$, $\Gamma_p=p^2/[2(p-1)]$ and $\kappa=\min(1/p,1-1/p)$. Suppose $p\to1$ or $p\to\infty$, with $\beta_{\rm w}$ in a fixed compact nonnegative interval, $u>0$, $s\to0$, and $\kappa\log(1/s)\to\tau\in[0,\infty]$. Then
+$$
+\liminf\frac{E_{p,r}(\rho)}{\Gamma_p u}\ge 1-e^{-\tau}.
+$$
+For every fixed finite warm log odds and each $\tau$ there is a two-mode physical family attaining this limit. The lower bound allows diverging auxiliary dimensions and arbitrary relative rates of $u$ and $s$.
+
+*Proof.* Conjugating the exponent as in §28.1 leaves $\rho,\beta_{\rm w},\Gamma_p,\kappa$ fixed and exchanges the two weighted mixed traces. It suffices to take $p\to1$, where $\kappa=(p-1)/p$. For $\tau=0$ the lower estimate is positivity. If $\tau>0$, then $\kappa\log(1/s)$ is eventually bounded below and $\Gamma_p=O(\log(1/s))$. Take a subsequence testing a finite lower limit with $E_{p,r}/(\Gamma_p u)$ bounded. Since $u\le s$, the energy tends to zero. The coercive bound $E_{p,r}\ge2(v_{\rm w}+z_{\rm w})$ of Theorem 53.1 remains uniform in $p$. Therefore the same rank-two high graph, with matrix $L_s=\sqrt u\,G$, gives $T_s-d_r\to0$, $\|G\|_2=O(1)$, $\operatorname{Tr}(d_rG^\ast G)\to1$, and $\sum_j|\operatorname{Tr}(d_rG_j)|^2\to0$.
+
+Write $d_r=\operatorname{diag}(a,b)$, with $a=(1+R)^{-1}$ and $b=Ra$. In the energy divided by $\Gamma_p$, the high part has nonnegative base term and first-order contribution $u\,D/(1+R)+o(u)$, where
+$$
+D=\sum_j[2b|x_j-w_j|^2+R|y_j|^2+|z_j|^2],\qquad
+G_j=\begin{pmatrix}x_j&y_j\\z_j&w_j\end{pmatrix}.
+$$
+This is the coefficient from Theorem 53.1. Its calculation stays uniform as $p\to1$ since the high warm block has a common strictly positive spectral floor and its two powers have exponents in $[0,1]$. Moreover $D/(1+R)$ is bounded with lower limit at least one by the normalization and trace-column identity of that theorem.
+
+The linear field splits exactly as the sum of the high and low fields. Thus splitting the state spectrally subtracts only the high-low mixed terms from the sum of the separate energies. The low eigenvalues of the powered state $\rho$ are at most $s$, because the corresponding eigenvalues of $\sqrt\rho$ are at most $\sqrt{s}$ by min-max. Use the high and low graph isometries
+$$
+V=\binom{L_s}{I}(I+L_s^\ast L_s)^{-1/2},\qquad
+W=\binom{I}{-L_s^\ast}(I+L_sL_s^\ast)^{-1/2}.
+$$
+Direct multiplication gives $W^\ast JV$ as $\sqrt u$ times the column of $[e,G_j]$, with an $O(u^{3/2})$ Hilbert–Schmidt error, and $V^\ast JW$ as $\sqrt u$ times the row of $[G_j^\ast,e]$, with the same error. All constants are dimension-independent because the graph has domain dimension two.
+
+The mixed terms with low exponent $1/p$ are $o(u)$ in the normalized energy, since the low factor is at most $s^{1/p}$ and the total squared mixed jump weights are $O(u)$. For the terms with low exponent $\kappa$, bound the low power by $s^\kappa I$, replace the high factor $T_s^{1/p}$ by $d_r+o(1)$, and use $r^{p-1}\to1$, $r-R\to0$. The remaining contribution to be subtracted is at most
+$$
+\frac{u s^\kappa}{1+R}\sum_j
+ \left(\operatorname{Tr}d_r[e,G_j]^\ast[e,G_j]
+ +R\operatorname{Tr}d_r[G_j^\ast,e][G_j^\ast,e]^\ast\right)+o(u).
+$$
+The two weighted squares in the sum are $|z_j|^2+b|x_j-w_j|^2$ and $|y_j|^2+a|x_j-w_j|^2$, so the sum is exactly $D$. Dropping the low state's nonnegative energy now gives
+$$
+\frac{E_{p,r}}{\Gamma_p u}\ge (1-s^\kappa)\frac{D}{1+R}+o(1).
+$$
+Since $s^\kappa\to e^{-\tau}$, this proves the lower bound also at $\tau=\infty$.
+
+For attainment, take $t\downarrow0$, $h=t^2$, and conjugate $t d_r\oplus(1-t)d_r$ by the real orthogonal matrix with blocks $\bigl(\begin{smallmatrix}\sqrt{1-h}\,I&\sqrt h\,X\\-\sqrt h\,X&\sqrt{1-h}\,I\end{smallmatrix}\bigr)$, where $X$ is the Pauli flip. The cold marginal stays diagonal and its small eigenvalue is $s=t(1-h)+(1-t)h\sim t$. The square-root calculation gives $u=h(1-h)(1-4\sqrt{ab t(1-t)})\sim h$. In the eigenbasis of the state the physical warm jump has diagonal blocks $(1-h)e+h e^\ast$ and off-diagonal blocks $\pm\sqrt{h(1-h)}\,Z$. Put
+$$
+\begin{aligned}
+B_p(t)&=(r^{p-1}+r)[t^\kappa(1-t)^{1-\kappa}+t^{1-\kappa}(1-t)^\kappa],\\
+N_1&=r^{p-1}b^{1-1/p}a^{1/p}+r b^{1/p}a^{1-1/p}.
+\end{aligned}
+$$
+The linear field is $2b+h(R-1)(b-a)$. The mixed sum is $2b(1-h)^2+h^2N_1+h(1-h)B_p(t)$. Hence the exact energy divided by $\gamma_{p,r}$ of Theorem 53.1 is
+$$
+h(1+R-B_p(t))+h^2(B_p(t)-2b-N_1).
+$$
+For every prescribed $\tau$ choose $t,p$ with $\kappa\log(1/t)\to\tau$. Then $B_p(t)/(1+R)\to e^{-\tau}$ and the coefficient multiplying $h^2$ is bounded. This gives the matching limit. Conjugacy gives the $p\to\infty$ family at the same log odds. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
