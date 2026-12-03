@@ -1,0 +1,110 @@
+Exact temperature criterion for the real-phase minimum in Wu's
+genuine two-mode cubic four-edge family
+
+Keep the worker's matrix Y, positive semidefinite normalization
+Y^3/T, the physical CAR pair J_r=e⊗I, J_R=Z⊗e, and the deficit
+Delta with alpha=alpha(R). All symbols in result.txt apply. For
+every pair 1<=r<=R including unequal temperatures, the real
+frustrated representative Y_* minimizes the deficit for every
+admissible p,q and all complex phases if and only if
+
+    k_R >= 9 alpha(R),
+    k_R=9R/(R^2-R+1).
+
+At R=1 use the continuous limit alpha(1)=1/2. This claim concerns
+the exact phase comparison, not the full two-mode inequality.
+
+Proof of sufficiency. In the fixed z=p^2+q^2 family, write g(xi)
+for the deficit minimized over the independent common phase at
+loop coordinate xi. Exact multiplication and the divided-
+difference resolvent identity yield
+
+    T g'(xi)/P =
+      (k_r k_R)/sqrt(A^2+B^2-2AB xi) - 18 alpha(R) I(xi),
+    P=p^2 q^2, A=k_r p^2, B=k_R q^2,
+    I(xi)=integral_0^infty t^2/det(Y+tI) dt.
+
+The expression is interpreted on the interior, where repeated
+roots extend by continuity. If one edge amplitude vanishes,
+the spectral phase term vanishes and independent phases attain
+the stated real minimizing costs. Since k_t is nonincreasing
+for t>=1 and z<=1, the first term above is at least k_R.
+For all physical PSD Y in this family, I(xi)<=1/2 by
+det(Y+tI)>=(t(t+2))^2, yielding g'(xi)>=0 in the indicated
+temperature range. Integrate from xi=-1, then use continuity
+for singular endpoints. Away from the real frustration the
+gap is at least (k_R-9 alpha(R))*P*(1+xi)/T plus the nonnegative
+excess of the actual common phase over its constrained optimum.
+
+Proof of necessity. Fix r,R for which k_R<9 alpha(R). For
+0<epsilon<1/2 take p^2=1-2epsilon, q^2=epsilon, z=1-epsilon.
+At xi=-1 all roots 1±sqrt(z) are strictly positive. Keeping
+the same amplitudes, the interval xi>=-1 contains a right
+neighborhood in the physical PSD domain, since
+2P*(1+xi)<(1-z)^2 keeps both singular values below one.
+At the left endpoint the energy contribution per P is
+    1/(p^2/k_R+q^2/k_r) -> k_R,
+while the entropy contribution per P is
+    18 alpha(R) I(-1) -> 9 alpha(R).
+For the latter, det(Y+tI)=(t^2+2t+epsilon)^2 at xi=-1.
+The integrand increases to (t+2)^(-2) as epsilon decreases,
+so monotone convergence applies. The right derivative is
+strictly negative for sufficiently small epsilon, and an
+admissible phase xi>-1 has smaller normalized deficit.
+Each g(xi) is achieved by real values of the two phase angles
+in the original complex matrix. Thus the failure is physical.
+
+Exact finite witness at (r,R)=(2,16). Set p^2=49/50,
+q^2=1/100, z=99/100. On -1<=xi<=-999/1000,
+2P*(1+xi)<(1-z)^2. For t>=1/10,
+t^2+2t+1/100 <= 2 t (t+1), which gives
+I(xi)>=I(-1)>=5/22. Meanwhile
+
+   (k_r k_R)/sqrt(A^2+B^2-2AB xi)
+   <= (100/99) * k_R / p^2
+   = (100/99) * (144/241) * (50/49) < 5/8.
+
+The first inequality uses 2AB/(A+B)^2<=1/2 and
+sqrt(1-(1+xi)/2)>99/100. Also log 16<3, hence
+18 alpha(16)*(5/22)> 18*(765/3276)*(5/22)>7/8.
+It follows that T*g'(xi)/P<-1/4 throughout the interval.
+The normalized deficit at the optimal phases for xi=-999/1000
+is less than the value at the real frustrated representative
+by more than P/(4000*T). All relevant amplitudes and optimized
+phase cosines can be expressed using algebraic operations over
+the displayed rational xi and the physical jump signs. No
+assumption about the sign of the absolute deficit is needed.
+
+There is a single temperature threshold for this comparison.
+Writing u=log R, the condition is equivalent to
+    (2 cosh u+1)/(2 cosh u-1) >= (3/2)*(sinh u/u).
+For u>0 the left side decreases strictly from 3 to 1, and the
+right side increases strictly from 3/2 without bound, as can
+be seen from the positive series of sinh u/u. Thus equality
+has a unique positive solution. The whole phase comparison
+is valid exactly up to this threshold, inclusive, for every
+warm mode r no colder than R.
+
+The same phase threshold applies when the four moduli are all
+independent. Let a=|z_1 z_2|, b=|w_1 w_2| and replace p^2,q^2
+by a,b in A,B and P=ab. The diagonal of Y^3 is phase independent.
+Each opposite-parity entry of Y^2 is twice the corresponding
+entry of Y because the off-diagonal part is bipartite. Expanding
+the actual signed mixed traces consequently gives exactly the
+same phase terms -k_r a cos(theta)+k_R b cos(psi). The singular
+squares of the parity block have fixed sum S and product
+a^2+b^2-2ab*xi (with S the sum of all four squared moduli). The
+characteristic determinant is affine in xi with derivative
+-2ab, so the same divided-difference formula holds. PSD implies
+S<=2 and a+b<=S/2<=1. Making xi=-1 maximizes the product and
+decreases the larger singular square at fixed sum, hence that
+phase remains feasible whenever any phase is feasible. The
+same monotonicity proof applies. Necessity uses the existing
+equal-moduli special case. Nonnegativity of the minimized
+deficit for independent four moduli requires a separate bound.
+
+Sources
+
+Wu, arXiv:2610.33686v1, Conjecture 3.14 and equation (3.54).
+Wu Cubic Dimension-Free Occupation Transfer, §39 and §§49–54,
+Theory revision b7d39f3adf7949fab33110b1557d74a6731d73c1.

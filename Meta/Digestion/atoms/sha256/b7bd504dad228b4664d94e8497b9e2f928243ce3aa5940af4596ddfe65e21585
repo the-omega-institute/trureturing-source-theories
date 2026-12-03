@@ -1,0 +1,29 @@
+## 55. Sharp real-frustration phase criterion and an unequal-temperature complex neighborhood
+
+This section continues the cubic $s=3$ study of Wu, arXiv:2610.33686v1, Conjecture 3.14 and equation (3.54), in the physical normalization of §39.1 and §40. It is based on Theory dev `b7d39f3adf7949fab33110b1557d74a6731d73c1`. The phase criterion below concerns the genuine signed four-edge family, with four independently prescribed moduli; the absolute lower bounds in Theorem 55.2 concern its equal-pair-modulus subfamily and a full matrix neighborhood. [Wu v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3) · [Wu v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) · [Sharp four-edge phase proof](../../wu-sharp-four-edge-phase-20261204/proof.txt).
+
+**Physical normalization and exact profile.** Let $1\le r\le R<\infty$, with physical inverse-temperature parameters $\beta_r=3\log r$ and $\beta_R=3\log R$. Throughout,
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_r=e\otimes I,\qquad J_R=Z\otimes e,
+$$
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_r\otimes d_R,\qquad
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad \alpha(1)=\frac12.
+\tag{55.1}
+$$
+For a trace-one PSD state $\rho$, use the literal signed cubic energies
+$$
+E_t(\rho;J)=\gamma_t\left[
+\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],
+$$
+$$
+\Delta(\rho)=E_r(\rho;J_r)+E_R(\rho;J_R)
+-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{55.2}
+$$
+All traces are ordinary, logarithms natural, and $0\log0=0$. No unsigned replacement of $J_R$ is made. The Gibbs transform $G=D^{1/6}$ identifies every nonzero PSD $Y$ with the physical observable $X=G^{-1}YG^{-1}\ge0$ and the state $\rho=Y^3/T$, $T=\operatorname{Tr}Y^3$. The original homogeneous physical deficit is $T\Delta(\rho)$, so this normalization preserves its sign and exact profile.
+

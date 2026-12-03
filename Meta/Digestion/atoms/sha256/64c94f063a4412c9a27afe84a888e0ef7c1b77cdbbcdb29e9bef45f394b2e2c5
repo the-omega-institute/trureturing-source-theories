@@ -1,0 +1,121 @@
+**Theorem 55.2 (Unequal warm temperatures and full matrix enlargement).** In the physical profile (55.1)–(55.2), suppose $1\le r\le R\le2$. Let $Y\ge0$ have the form (55.3) with
+$$
+|z_1|=|z_2|=p,\qquad |w_1|=|w_2|=q,\qquad
+z=p^2+q^2,\quad P=p^2q^2,\quad T=4(1+3z),
+$$
+and define
+$$
+Y_* =\begin{pmatrix}
+1&p&q&0\\p&1&0&-q\\q&0&1&p\\0&-q&p&1
+\end{pmatrix},\qquad \rho_*=Y_*^3/T.
+\tag{55.21}
+$$
+Then $z\le1$ and
+$$
+\Delta(Y^3/T)\ge\Delta(\rho_*)\ge0.
+\tag{55.22}
+$$
+For $pq>0$, with $A=k_rp^2$, $B=k_Rq^2$ and the phase variables of Theorem 55.1, the stronger estimate is
+$$
+\Delta(Y^3/T)-\Delta(\rho_*)\ge
+\frac{\sqrt{A^2+B^2-2AB\xi}-A\cos\theta+B\cos\psi}{T}
++\frac{3P(1+\xi)}{2T}.
+\tag{55.23}
+$$
+At the fixed unequal temperatures $(r,R)=(3/2,2)$, every such PSD matrix, including singular endpoints, satisfies
+$$
+\boxed{\ \Delta(Y^3/T)>\frac{17}{280}.\ }
+\tag{55.24}
+$$
+Furthermore, if $Y_b$ is any PSD matrix in this equal-pair family and $Y\ge0$ is any complex Hermitian matrix with
+$$
+\|Y-Y_b\|_{\rm op}\le10^{-4},
+$$
+then at the same exact temperatures and profile,
+$$
+\boxed{\ \Delta\!\left(Y^3/\operatorname{Tr}Y^3\right)>\frac1{400}.\ }
+\tag{55.25}
+$$
+The perturbation can change every entry, including the diagonal and the two initially absent couplings; no equal-modulus, paired-spectrum or reality condition is imposed on the perturbed matrix. Positivity of $Y$ is retained as a hypothesis. In particular the result contains a nonempty open region in the full space of physical positive definite complex matrices, with four distinct eigenvalues allowed.
+
+*Proof: equal-pair phase comparison.* Here $S=2z$, and (55.10) becomes
+$$
+\det(Y+tI)=((1+t)^2-z)^2-2P(1+\xi).
+\tag{55.26}
+$$
+All diagonal entries of $Y^3$ equal $1+3z$. Put $h_t=\gamma_t(t^2+t)=k_t/4$. The exact energy identity is
+$$
+E_r(Y^3/T)+E_R(Y^3/T)
+=\frac94-\frac{2(h_r+h_R)(1+z)}T
++\frac{-A\cos\theta+B\cos\psi}{T}.
+\tag{55.27}
+$$
+Since $k_r,k_R\ge6$ on $[1,2]$, (55.13)–(55.15) give
+$$
+Tg'(\xi)\ge(6-9\alpha)P\ge\frac32P,
+$$
+using the exact profile bound $\alpha(R)\le1/2$. For example, writing $u=\log R$, this bound is $3\sinh u\le u(2\cosh u+1)$: the difference vanishes at zero and has derivative $1-\cosh u+2u\sinh u\ge0$. Integration and the common-phase excess give (55.23). Continuity covers zero amplitudes and singular states.
+
+*Proof: absolute real-anchor bound.* Put $c=\sqrt z$ and
+$$
+\tau_c=\frac{(I+cX)^3}{2(1+3c^2)},\qquad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+The eigenvalues of $Y_*$ are $1\pm c$, each twice. The diagonal of $\rho_*$ is uniform, and its entropy equals that of $(I/2)\otimes\tau_c$. Hence its relative entropy splits into the two corresponding one-mode relative entropies. Substitution into (55.27) yields the exact identity
+$$
+\begin{aligned}
+\Delta(\rho_*)={}&
+\underbrace{E_r(I/2;e)-\alpha D_{\rm rel}(I/2\Vert d_r)}_{\delta_r}
++\underbrace{E_R(\tau_c;e)-\alpha D_{\rm rel}(\tau_c\Vert d_R)}_{\delta_R^\alpha(\tau_c)}\\
+&+\frac{(h_r-h_R)q^2}{1+3z}.
+\end{aligned}
+\tag{55.28}
+$$
+The one-mode terms are nonnegative by Wu's one-mode theorem at its sharp profile and the inherited monotonicity $\alpha(R)\le\alpha(r)$. Also $h_t=k_t/4$ decreases for $t\ge1$. This proves (55.22). At $r=3/2$,
+$$
+E_{3/2}(I/2;e)=\frac9{56},\qquad
+D_{\rm rel}(I/2\Vert d_{3/2})=\log\frac{35}{12\sqrt6}<\frac15.
+$$
+Indeed $35/(12\sqrt6)<6/5$ by squaring, and $\log(6/5)<1/5$. Since $\alpha(2)\le1/2$, (55.28) gives $\Delta(\rho_*)\ge\delta_{3/2}>9/56-1/10=17/280$, proving (55.24).
+
+*Proof: unrestricted complex operator-norm neighborhood.* Work homogeneously, at precisely $(r,R)=(3/2,2)$, with
+$$
+\Phi(Y)=\operatorname{Tr}(Y^3)\Delta\!\left(Y^3/\operatorname{Tr}Y^3\right),\qquad
+\varepsilon=\|Y-Y_b\|_{\rm op}\le10^{-4}.
+$$
+The base PSD matrix has $\|Y_b\|\le2$ and $T_b=\operatorname{Tr}Y_b^3\ge4$. Thus $\|Y\|\le2+\varepsilon<3$ and
+$$
+\|Y^2-Y_b^2\|\le5\varepsilon,\qquad
+\|Y^3-Y_b^3\|\le27\varepsilon,\qquad |T-T_b|\le108\varepsilon.
+\tag{55.29}
+$$
+For the affine energy, each field coefficient has norm $\gamma_t t^3<9/4$. The dimension-four trace estimate therefore bounds the sum of the two affine changes by $486\varepsilon$. For either mixed cubic trace, telescoping gives a change at most
+$$
+4\left(\|Y^2-Y_b^2\|\,\|Y\|+\|Y_b\|^2\|Y-Y_b\|\right)\le76\varepsilon,
+$$
+with the analogous bound for the other ordering. The sum of their four weights is $h_{3/2}+h_2=24/7<4$, so their total change is below $304\varepsilon$.
+
+The homogeneous relative entropy is exactly
+$$
+H(Y)=3\operatorname{Tr}(Y^3\log Y)-T\log T-\operatorname{Tr}(Y^3\log D).
+$$
+On $[0,3]$, $|(x^3\log x)'|\le41$, including the continuous derivative at zero. Eigenvalue perturbation bounds its first term's change by $3\cdot4\cdot41\varepsilon=492\varepsilon$. From (55.29), $1<T,T_b\le108$, and $(T\log T)'<6$ on this range, giving $648\varepsilon$ for the second term. At the exact profile $D=d_{3/2}\otimes d_2$, its smallest eigenvalue is $8/315$, hence $\|\log D\|=\log(315/8)<4$. The last term changes by at most $4\cdot27\cdot4\varepsilon=432\varepsilon$. Altogether
+$$
+|H(Y)-H(Y_b)|\le1572\varepsilon,\qquad
+|\Phi(Y)-\Phi(Y_b)|<1600\varepsilon,
+\tag{55.30}
+$$
+since $\alpha\le1/2$ and $486+304+1572/2<1600$. This argument requires neither a positive spectral floor nor a paired spectrum.
+
+By (55.24),
+$$
+\Phi(Y)>\frac{17}{70}-\frac4{25}=\frac{29}{350}.
+$$
+Finally $0<T\le4(2+10^{-4})^3<33$, so
+$$
+\Delta(Y^3/T)>\frac{29}{11550}>\frac1{400}.
+$$
+This proves (55.25), retaining true physical PSD, the signed CAR generator and the exact cubic Gibbs profile throughout. $\square$
+
+The sharp temperature threshold classifies a universal phase-minimizing comparison, rather than the full two-mode inequality. The unequal-temperature neighborhood gives absolute positivity on the stated physical region. Neither statement resolves Wu's unrestricted signed two-mode inequality or Conjecture 3.14 outside the certified regions.
+

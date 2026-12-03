@@ -1744,3 +1744,352 @@ $$
 For every prescribed $\tau$ choose $t,p$ with $\kappa\log(1/t)\to\tau$. Then $B_p(t)/(1+R)\to e^{-\tau}$ and the coefficient multiplying $h^2$ is bounded. This gives the matching limit. Conjugacy gives the $p\to\infty$ family at the same log odds. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 55. Sharp real-frustration phase criterion and an unequal-temperature complex neighborhood
+
+This section continues the cubic $s=3$ study of Wu, arXiv:2610.33686v1, Conjecture 3.14 and equation (3.54), in the physical normalization of §39.1 and §40. It is based on Theory dev `b7d39f3adf7949fab33110b1557d74a6731d73c1`. The phase criterion below concerns the genuine signed four-edge family, with four independently prescribed moduli; the absolute lower bounds in Theorem 55.2 concern its equal-pair-modulus subfamily and a full matrix neighborhood. [Wu v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3) · [Wu v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) · [Sharp four-edge phase proof](../../wu-sharp-four-edge-phase-20261204/proof.txt).
+
+**Physical normalization and exact profile.** Let $1\le r\le R<\infty$, with physical inverse-temperature parameters $\beta_r=3\log r$ and $\beta_R=3\log R$. Throughout,
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_r=e\otimes I,\qquad J_R=Z\otimes e,
+$$
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_r\otimes d_R,\qquad
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\alpha(R)=\frac{3(R^2-1)}{4(R^2+R+1)\log R},\qquad \alpha(1)=\frac12.
+\tag{55.1}
+$$
+For a trace-one PSD state $\rho$, use the literal signed cubic energies
+$$
+E_t(\rho;J)=\gamma_t\left[
+\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],
+$$
+$$
+\Delta(\rho)=E_r(\rho;J_r)+E_R(\rho;J_R)
+-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{55.2}
+$$
+All traces are ordinary, logarithms natural, and $0\log0=0$. No unsigned replacement of $J_R$ is made. The Gibbs transform $G=D^{1/6}$ identifies every nonzero PSD $Y$ with the physical observable $X=G^{-1}YG^{-1}\ge0$ and the state $\rho=Y^3/T$, $T=\operatorname{Tr}Y^3$. The original homogeneous physical deficit is $T\Delta(\rho)$, so this normalization preserves its sign and exact profile.
+
+**Theorem 55.1 (Exact real-frustration criterion, four independent moduli).** Consider all physical PSD matrices
+$$
+Y=\begin{pmatrix}
+1&z_1&w_1&0\\
+\bar z_1&1&0&w_2\\
+\bar w_1&0&1&z_2\\
+0&\bar w_2&\bar z_2&1
+\end{pmatrix}.
+\tag{55.3}
+$$
+Fix the four moduli independently and define the real frustrated representative $Y_{\rm f}$ by
+$$
+z_1=|z_1|,\quad z_2=|z_2|,\quad w_1=|w_1|,\quad w_2=-|w_2|.
+$$
+Whenever these moduli admit a PSD matrix (55.3), $Y_{\rm f}$ is PSD. For each fixed pair $1\le r\le R$, the comparison
+$$
+\Delta(Y^3/T)\ge\Delta(Y_{\rm f}^3/T)
+\quad\text{for every admissible choice of four moduli and phases}
+\tag{55.4}
+$$
+holds if and only if
+$$
+\boxed{\ k_R\ge9\alpha(R),\qquad k_t=\frac{9t}{t^2-t+1}.\ }
+\tag{55.5}
+$$
+There is a unique threshold $R_{\rm ph}>1$, defined exactly by equality in (55.5); the criterion is $1\le R\le R_{\rm ph}$, including the endpoint, independently of $r\in[1,R]$. Numerically $R_{\rm ph}\approx3.06978222844$; this decimal is not used in the proof.
+
+More precisely, put
+$$
+a=|z_1z_2|,\quad b=|w_1w_2|,\quad P=ab,\quad
+S=|z_1|^2+|z_2|^2+|w_1|^2+|w_2|^2,\quad T=4+6S,
+$$
+$$
+\theta=\arg z_1-\arg z_2,\quad
+\psi=\arg w_1-\arg w_2,\quad \xi=\cos(\theta-\psi),\quad
+A=k_ra,\quad B=k_Rb,\quad L(\xi)=\sqrt{A^2+B^2-2AB\xi}.
+$$
+When $P>0$ and (55.5) holds,
+$$
+\Delta(Y^3/T)-\Delta(Y_{\rm f}^3/T)
+\ge \frac{L(\xi)-A\cos\theta+B\cos\psi}{T}
++\frac{(k_R-9\alpha)P(1+\xi)}{T}.
+\tag{55.6}
+$$
+The first numerator is nonnegative. Zero moduli are covered by continuity, with the phase-independent factors omitted.
+
+*Proof: signed identities and spectrum.* Write $u_i=|z_i|^2$ and $v_i=|w_i|^2$. The diagonal entries of $Y^3$ are
+$$
+1+3(u_1+v_1),\quad 1+3(u_1+v_2),\quad
+1+3(u_2+v_1),\quad 1+3(u_2+v_2).
+\tag{55.7}
+$$
+Thus $T=4+6S$ and the Gibbs cross-entropy $\operatorname{Tr}(Y^3\log D)/T$ are independent of phases even without equal moduli. Direct multiplication gives the four signed mixed traces
+$$
+\begin{aligned}
+\operatorname{Tr}(Y^2J_rYJ_r^*)&=2+S+u_1-u_2+4a\cos\theta,\\
+\operatorname{Tr}(YJ_rY^2J_r^*)&=2+S-u_1+u_2+4a\cos\theta,\\
+\operatorname{Tr}(Y^2J_RYJ_R^*)&=2+S+v_1-v_2-4b\cos\psi,\\
+\operatorname{Tr}(YJ_RY^2J_R^*)&=2+S-v_1+v_2-4b\cos\psi.
+\end{aligned}
+\tag{55.8}
+$$
+The affine energy terms also depend only on (55.7). Since $4\gamma_t(t^2+t)=k_t$, the entire phase-dependent energy numerator is exactly
+$$
+-A\cos\theta+B\cos\psi.
+\tag{55.9}
+$$
+In particular, the plus sign on the cold cosine is the physical CAR sign.
+
+Reorder the basis as $(00,11\mid01,10)$. Then
+$$
+Y\simeq\begin{pmatrix}I&C\\C^*&I\end{pmatrix},\qquad
+C=\begin{pmatrix}z_1&w_1\\\bar w_2&\bar z_2\end{pmatrix}.
+$$
+If $s_1,s_2$ are the singular values of $C$, the eigenvalues of $Y$ are $1\pm s_1,1\pm s_2$, and
+$$
+s_1^2+s_2^2=S,\qquad s_1^2s_2^2=a^2+b^2-2ab\xi,
+$$
+$$
+\det(Y+tI)=(1+t)^4-S(1+t)^2+a^2+b^2-2ab\xi.
+\tag{55.10}
+$$
+True PSD is precisely $s_1,s_2\le1$. It implies $S\le2$ and
+$$
+a+b\le S/2\le1.
+\tag{55.11}
+$$
+For fixed moduli, moving $\xi$ down to $-1$ increases the product of the two singular squares at fixed sum, hence decreases the larger singular square. Thus the feasible loop coordinates form a closed interval containing $-1$, and $Y_{\rm f}$ is feasible. This is an actual PSD argument, not merely a nonnegative determinant test.
+
+At fixed $\xi$, minimizing (55.9) over the common angular coordinate gives exactly $-L(\xi)$. Indeed, if $v=e^{i\delta}$ with $\cos\delta=\xi$, the objective is $\operatorname{Re}[e^{i\psi}(B-Av)]$. For $L>0$ equality is attained at
+$$
+e^{i\psi}=\frac{A\bar v-B}{L},\qquad
+e^{i\theta}=\frac{A-Bv}{L}.
+\tag{55.12}
+$$
+The zero-$L$ case follows directly. These are actual phases in (55.3); varying them retains (55.10). At $\xi=-1$ the minimum is $-A-B$, attained by $Y_{\rm f}$.
+
+*Proof: entropy derivative and sufficiency.* Let $F(Y)=\operatorname{Tr}(Y^3\log Y)$ and let $g(\xi)$ be the normalized deficit after this constrained common-phase minimization. The first three characteristic coefficients of $Y$ are fixed, while the constant coefficient has derivative $-2P$. For $f(x)=x^3\log x$ the root differentiation formula gives
+$$
+\frac{\partial\operatorname{Tr}f(Y)}{\partial\det Y}
+=-f'[\lambda_1,\lambda_2,\lambda_3,\lambda_4]
+=-3\int_0^\infty\frac{t^2}{\det(Y+tI)}\,dt.
+$$
+Here brackets denote the third divided difference. To verify the last equality, use the integral representation of $\log x$ in $f'(x)=3x^2\log x+x^2$: polynomial terms have zero third divided difference, and $x^2/(x+t)=x-t+t^2/(x+t)$ leaves exactly the displayed resolvent integral. Repeated positive roots follow by continuous divided differences. Consequently, with
+$$
+I(\xi)=\int_0^\infty\frac{t^2}{\det(Y+tI)}\,dt,
+$$
+one has
+$$
+F'(\xi)=6PI(\xi),\qquad
+D_{\rm rel}(Y^3/T\Vert D)=\frac{3F(Y)}T-\log T-\frac{\operatorname{Tr}(Y^3\log D)}T,
+$$
+$$
+\frac{Tg'(\xi)}P=\frac{k_rk_R}{L(\xi)}-18\alpha I(\xi).
+\tag{55.13}
+$$
+On the physical domain,
+$$
+\det(Y+tI)=\prod_{j=1}^2((1+t)^2-s_j^2)\ge t^2(t+2)^2,
+\qquad I(\xi)\le\frac12.
+\tag{55.14}
+$$
+Also $k_t$ is nonincreasing for $t\ge1$, since $k_t'=9(1-t^2)/(t^2-t+1)^2$. By (55.11),
+$$
+\frac{k_rk_R}{L(\xi)}\ge\frac{k_rk_R}{A+B}
+=\frac1{a/k_R+b/k_r}\ge k_R.
+\tag{55.15}
+$$
+Integrate $Tg'\ge(k_R-9\alpha)P$ from $-1$, and add the excess of the actual phases over their constrained optimum, to obtain (55.6). The derivative calculation can first be made in the positive definite interior with $L>0$. Continuity of $x^3\log x$ and the bound (55.14) extend the integrated result to singular endpoints and degeneracies. If $P=0$, the spectral entropy is phase independent and each surviving cosine is independently minimized at the real frustrated signs. This proves sufficiency for four arbitrary moduli.
+
+*Proof: necessity.* Suppose $k_R<9\alpha(R)$, with $r$ fixed anywhere in $[1,R]$. It suffices to use the equal-pair subfamily
+$$
+|z_1|=|z_2|=p,\quad |w_1|=|w_2|=q,\qquad
+p^2=1-2\varepsilon,\quad q^2=\varepsilon,\quad 0<\varepsilon<1/2.
+$$
+Here $z=p^2+q^2=1-\varepsilon$. At $\xi=-1$, the eigenvalues are $1\pm\sqrt z$, each twice, so $Y$ is strictly positive. A right neighborhood remains strictly positive: the singular squares are $z\pm\sqrt{2P(1+\xi)}$, and it is enough that $2P(1+\xi)<\varepsilon^2$. At the left endpoint,
+$$
+\frac{k_rk_R}{A+B}=\frac1{p^2/k_R+q^2/k_r}\longrightarrow k_R,
+$$
+$$
+I(-1)=\int_0^\infty\frac{t^2}{(t^2+2t+\varepsilon)^2}\,dt\longrightarrow\frac12.
+$$
+The last assertion is monotone convergence to $(t+2)^{-2}$. Thus $g'(-1)<0$ for sufficiently small $\varepsilon$, and some feasible $\xi>-1$, realized by (55.12), strictly improves on $Y_{\rm f}$. Necessity already occurs inside this special case and therefore also holds for four independent moduli.
+
+*Proof: unique temperature threshold.* For $u=\log R>0$, (55.5) is equivalent to
+$$
+\frac{2\cosh u+1}{2\cosh u-1}\ge\frac32\frac{\sinh u}{u}.
+\tag{55.16}
+$$
+The left side decreases strictly from $3$ to $1$. The right side increases strictly from $3/2$ to infinity, as follows, for example, from the positive power series of $\sinh u/u$. Hence there is exactly one positive equality point; continuity includes $R=1$ and the threshold itself. $\square$
+
+**Exact algebraic smaller-than-real phase fixture at $(r,R)=(2,16)$.** Set
+$$
+p^2=\frac{49}{50},\quad q^2=\frac1{100},\quad
+z=\frac{99}{100},\quad P=\frac{49}{5000},\quad
+T=\frac{397}{25},\quad \xi_0=-\frac{999}{1000}.
+\tag{55.17}
+$$
+Take $A=6p^2$, $B=(144/241)q^2$, $v=\xi_0+i\sqrt{1-\xi_0^2}$ and $L=\sqrt{A^2+B^2-2AB\xi_0}$. Define the four actual entries by
+$$
+z_1=p\frac{A-Bv}{L},\quad z_2=p,\quad
+w_1=q,\quad w_2=q\frac{Av-B}{L}.
+\tag{55.18}
+$$
+Every entry is algebraic. Its phase differences satisfy (55.12), so (55.18) realizes the constrained optimum, not a relaxed phase score. Along $-1\le\xi\le\xi_0$, true positive definiteness follows from the exact slack
+$$
+(1-z)^2-2P(1+\xi)\ge
+\frac1{10000}-\frac{49}{2500000}
+=\frac{201}{2500000}>0.
+\tag{55.19}
+$$
+Indeed this implies $z+\sqrt{2P(1+\xi)}<1$, the requisite upper singular-square bound.
+
+For $t\ge1/10$, $t^2+2t+1/100\le2t(t+1)$; (55.10) therefore gives
+$$
+I(\xi)\ge I(-1)\ge\frac14\int_{1/10}^\infty\frac{dt}{(t+1)^2}=\frac5{22}.
+$$
+As $2AB/(A+B)^2\le1/2$ and $1+\xi\le1/1000$, one has $L/(A+B)>99/100$. Consequently
+$$
+\frac{k_rk_R}{L}
+\le\frac{100}{99}\frac{k_R}{p^2}
+=\frac{80000}{129899}<\frac58.
+$$
+The exponential series gives $e^3>1+3+9/2+27/6+81/24>16$, so $\log16<3$ and
+$$
+\alpha(16)=\frac{765}{1092\log16}>\frac{765}{3276},\qquad
+18\alpha(16)I(\xi)>18\frac{765}{3276}\frac5{22}
+=\frac{3825}{4004}>\frac78.
+$$
+Thus $Tg'(\xi)/P<-1/4$ on this entire interval. For the matrix $Y_0$ in (55.18), integration yields the rational certified margin
+$$
+\boxed{\ \Delta(Y_{\rm f}^3/T)-\Delta(Y_0^3/T)
+>\frac{P}{4000T}=\frac{49}{317600000}>0.\ }
+\tag{55.20}
+$$
+This is an algebraic-entry matrix with rational certified PSD slack and deficit-decrease margin; it is not asserted to have rational entries. It obstructs the universal real-phase minimizing comparison. It does **not** obstruct the sign of Wu's original deficit: both states here have cold occupation $1/2$, so the prior cold occupation bound of §39.2 (also §40.1) already proves their strict absolute positivity at $R=16$. In particular, a smaller-than-real phase value must not be reported as a counterexample to Conjecture 3.14 or (3.54). Absolute nonnegativity for arbitrary independent moduli outside known sectors requires a separate argument.
+
+**Theorem 55.2 (Unequal warm temperatures and full matrix enlargement).** In the physical profile (55.1)–(55.2), suppose $1\le r\le R\le2$. Let $Y\ge0$ have the form (55.3) with
+$$
+|z_1|=|z_2|=p,\qquad |w_1|=|w_2|=q,\qquad
+z=p^2+q^2,\quad P=p^2q^2,\quad T=4(1+3z),
+$$
+and define
+$$
+Y_* =\begin{pmatrix}
+1&p&q&0\\p&1&0&-q\\q&0&1&p\\0&-q&p&1
+\end{pmatrix},\qquad \rho_*=Y_*^3/T.
+\tag{55.21}
+$$
+Then $z\le1$ and
+$$
+\Delta(Y^3/T)\ge\Delta(\rho_*)\ge0.
+\tag{55.22}
+$$
+For $pq>0$, with $A=k_rp^2$, $B=k_Rq^2$ and the phase variables of Theorem 55.1, the stronger estimate is
+$$
+\Delta(Y^3/T)-\Delta(\rho_*)\ge
+\frac{\sqrt{A^2+B^2-2AB\xi}-A\cos\theta+B\cos\psi}{T}
++\frac{3P(1+\xi)}{2T}.
+\tag{55.23}
+$$
+At the fixed unequal temperatures $(r,R)=(3/2,2)$, every such PSD matrix, including singular endpoints, satisfies
+$$
+\boxed{\ \Delta(Y^3/T)>\frac{17}{280}.\ }
+\tag{55.24}
+$$
+Furthermore, if $Y_b$ is any PSD matrix in this equal-pair family and $Y\ge0$ is any complex Hermitian matrix with
+$$
+\|Y-Y_b\|_{\rm op}\le10^{-4},
+$$
+then at the same exact temperatures and profile,
+$$
+\boxed{\ \Delta\!\left(Y^3/\operatorname{Tr}Y^3\right)>\frac1{400}.\ }
+\tag{55.25}
+$$
+The perturbation can change every entry, including the diagonal and the two initially absent couplings; no equal-modulus, paired-spectrum or reality condition is imposed on the perturbed matrix. Positivity of $Y$ is retained as a hypothesis. In particular the result contains a nonempty open region in the full space of physical positive definite complex matrices, with four distinct eigenvalues allowed.
+
+*Proof: equal-pair phase comparison.* Here $S=2z$, and (55.10) becomes
+$$
+\det(Y+tI)=((1+t)^2-z)^2-2P(1+\xi).
+\tag{55.26}
+$$
+All diagonal entries of $Y^3$ equal $1+3z$. Put $h_t=\gamma_t(t^2+t)=k_t/4$. The exact energy identity is
+$$
+E_r(Y^3/T)+E_R(Y^3/T)
+=\frac94-\frac{2(h_r+h_R)(1+z)}T
++\frac{-A\cos\theta+B\cos\psi}{T}.
+\tag{55.27}
+$$
+Since $k_r,k_R\ge6$ on $[1,2]$, (55.13)–(55.15) give
+$$
+Tg'(\xi)\ge(6-9\alpha)P\ge\frac32P,
+$$
+using the exact profile bound $\alpha(R)\le1/2$. For example, writing $u=\log R$, this bound is $3\sinh u\le u(2\cosh u+1)$: the difference vanishes at zero and has derivative $1-\cosh u+2u\sinh u\ge0$. Integration and the common-phase excess give (55.23). Continuity covers zero amplitudes and singular states.
+
+*Proof: absolute real-anchor bound.* Put $c=\sqrt z$ and
+$$
+\tau_c=\frac{(I+cX)^3}{2(1+3c^2)},\qquad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+The eigenvalues of $Y_*$ are $1\pm c$, each twice. The diagonal of $\rho_*$ is uniform, and its entropy equals that of $(I/2)\otimes\tau_c$. Hence its relative entropy splits into the two corresponding one-mode relative entropies. Substitution into (55.27) yields the exact identity
+$$
+\begin{aligned}
+\Delta(\rho_*)={}&
+\underbrace{E_r(I/2;e)-\alpha D_{\rm rel}(I/2\Vert d_r)}_{\delta_r}
++\underbrace{E_R(\tau_c;e)-\alpha D_{\rm rel}(\tau_c\Vert d_R)}_{\delta_R^\alpha(\tau_c)}\\
+&+\frac{(h_r-h_R)q^2}{1+3z}.
+\end{aligned}
+\tag{55.28}
+$$
+The one-mode terms are nonnegative by Wu's one-mode theorem at its sharp profile and the inherited monotonicity $\alpha(R)\le\alpha(r)$. Also $h_t=k_t/4$ decreases for $t\ge1$. This proves (55.22). At $r=3/2$,
+$$
+E_{3/2}(I/2;e)=\frac9{56},\qquad
+D_{\rm rel}(I/2\Vert d_{3/2})=\log\frac{35}{12\sqrt6}<\frac15.
+$$
+Indeed $35/(12\sqrt6)<6/5$ by squaring, and $\log(6/5)<1/5$. Since $\alpha(2)\le1/2$, (55.28) gives $\Delta(\rho_*)\ge\delta_{3/2}>9/56-1/10=17/280$, proving (55.24).
+
+*Proof: unrestricted complex operator-norm neighborhood.* Work homogeneously, at precisely $(r,R)=(3/2,2)$, with
+$$
+\Phi(Y)=\operatorname{Tr}(Y^3)\Delta\!\left(Y^3/\operatorname{Tr}Y^3\right),\qquad
+\varepsilon=\|Y-Y_b\|_{\rm op}\le10^{-4}.
+$$
+The base PSD matrix has $\|Y_b\|\le2$ and $T_b=\operatorname{Tr}Y_b^3\ge4$. Thus $\|Y\|\le2+\varepsilon<3$ and
+$$
+\|Y^2-Y_b^2\|\le5\varepsilon,\qquad
+\|Y^3-Y_b^3\|\le27\varepsilon,\qquad |T-T_b|\le108\varepsilon.
+\tag{55.29}
+$$
+For the affine energy, each field coefficient has norm $\gamma_t t^3<9/4$. The dimension-four trace estimate therefore bounds the sum of the two affine changes by $486\varepsilon$. For either mixed cubic trace, telescoping gives a change at most
+$$
+4\left(\|Y^2-Y_b^2\|\,\|Y\|+\|Y_b\|^2\|Y-Y_b\|\right)\le76\varepsilon,
+$$
+with the analogous bound for the other ordering. The sum of their four weights is $h_{3/2}+h_2=24/7<4$, so their total change is below $304\varepsilon$.
+
+The homogeneous relative entropy is exactly
+$$
+H(Y)=3\operatorname{Tr}(Y^3\log Y)-T\log T-\operatorname{Tr}(Y^3\log D).
+$$
+On $[0,3]$, $|(x^3\log x)'|\le41$, including the continuous derivative at zero. Eigenvalue perturbation bounds its first term's change by $3\cdot4\cdot41\varepsilon=492\varepsilon$. From (55.29), $1<T,T_b\le108$, and $(T\log T)'<6$ on this range, giving $648\varepsilon$ for the second term. At the exact profile $D=d_{3/2}\otimes d_2$, its smallest eigenvalue is $8/315$, hence $\|\log D\|=\log(315/8)<4$. The last term changes by at most $4\cdot27\cdot4\varepsilon=432\varepsilon$. Altogether
+$$
+|H(Y)-H(Y_b)|\le1572\varepsilon,\qquad
+|\Phi(Y)-\Phi(Y_b)|<1600\varepsilon,
+\tag{55.30}
+$$
+since $\alpha\le1/2$ and $486+304+1572/2<1600$. This argument requires neither a positive spectral floor nor a paired spectrum.
+
+By (55.24),
+$$
+\Phi(Y)>\frac{17}{70}-\frac4{25}=\frac{29}{350}.
+$$
+Finally $0<T\le4(2+10^{-4})^3<33$, so
+$$
+\Delta(Y^3/T)>\frac{29}{11550}>\frac1{400}.
+$$
+This proves (55.25), retaining true physical PSD, the signed CAR generator and the exact cubic Gibbs profile throughout. $\square$
+
+The sharp temperature threshold classifies a universal phase-minimizing comparison, rather than the full two-mode inequality. The unequal-temperature neighborhood gives absolute positivity on the stated physical region. Neither statement resolves Wu's unrestricted signed two-mode inequality or Conjecture 3.14 outside the certified regions.
+
+## 追加锚（本行以下为增补区）

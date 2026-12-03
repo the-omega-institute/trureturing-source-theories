@@ -1,0 +1,46 @@
+**Exact algebraic smaller-than-real phase fixture at $(r,R)=(2,16)$.** Set
+$$
+p^2=\frac{49}{50},\quad q^2=\frac1{100},\quad
+z=\frac{99}{100},\quad P=\frac{49}{5000},\quad
+T=\frac{397}{25},\quad \xi_0=-\frac{999}{1000}.
+\tag{55.17}
+$$
+Take $A=6p^2$, $B=(144/241)q^2$, $v=\xi_0+i\sqrt{1-\xi_0^2}$ and $L=\sqrt{A^2+B^2-2AB\xi_0}$. Define the four actual entries by
+$$
+z_1=p\frac{A-Bv}{L},\quad z_2=p,\quad
+w_1=q,\quad w_2=q\frac{Av-B}{L}.
+\tag{55.18}
+$$
+Every entry is algebraic. Its phase differences satisfy (55.12), so (55.18) realizes the constrained optimum, not a relaxed phase score. Along $-1\le\xi\le\xi_0$, true positive definiteness follows from the exact slack
+$$
+(1-z)^2-2P(1+\xi)\ge
+\frac1{10000}-\frac{49}{2500000}
+=\frac{201}{2500000}>0.
+\tag{55.19}
+$$
+Indeed this implies $z+\sqrt{2P(1+\xi)}<1$, the requisite upper singular-square bound.
+
+For $t\ge1/10$, $t^2+2t+1/100\le2t(t+1)$; (55.10) therefore gives
+$$
+I(\xi)\ge I(-1)\ge\frac14\int_{1/10}^\infty\frac{dt}{(t+1)^2}=\frac5{22}.
+$$
+As $2AB/(A+B)^2\le1/2$ and $1+\xi\le1/1000$, one has $L/(A+B)>99/100$. Consequently
+$$
+\frac{k_rk_R}{L}
+\le\frac{100}{99}\frac{k_R}{p^2}
+=\frac{80000}{129899}<\frac58.
+$$
+The exponential series gives $e^3>1+3+9/2+27/6+81/24>16$, so $\log16<3$ and
+$$
+\alpha(16)=\frac{765}{1092\log16}>\frac{765}{3276},\qquad
+18\alpha(16)I(\xi)>18\frac{765}{3276}\frac5{22}
+=\frac{3825}{4004}>\frac78.
+$$
+Thus $Tg'(\xi)/P<-1/4$ on this entire interval. For the matrix $Y_0$ in (55.18), integration yields the rational certified margin
+$$
+\boxed{\ \Delta(Y_{\rm f}^3/T)-\Delta(Y_0^3/T)
+>\frac{P}{4000T}=\frac{49}{317600000}>0.\ }
+\tag{55.20}
+$$
+This is an algebraic-entry matrix with rational certified PSD slack and deficit-decrease margin; it is not asserted to have rational entries. It obstructs the universal real-phase minimizing comparison. It does **not** obstruct the sign of Wu's original deficit: both states here have cold occupation $1/2$, so the prior cold occupation bound of §39.2 (also §40.1) already proves their strict absolute positivity at $R=16$. In particular, a smaller-than-real phase value must not be reported as a counterexample to Conjecture 3.14 or (3.54). Absolute nonnegativity for arbitrary independent moduli outside known sectors requires a separate argument.
+
