@@ -1,0 +1,47 @@
+**Theorem 189.1 (Sharp asymptotic Fisher fraction).** For an integer $k\ge1$, let $J^*_{m,k}$ and $\chi^*_{m,k}$ be the suprema, over all environment CPTP encoders into dimension at most $k$, of the SLD Fisher information at zero and the sandwiched tangent square $\chi$ from (188.11), respectively. Put
+$$
+f_{m,k}=\min\left\{1,\frac{k-1}{2m}\right\},
+\qquad c_m=2+\frac1{4(1-m^{-4})}.
+$$
+Then
+$$
+f_{m,k}\le\frac{J^*_{m,k}}{v_m}
+\le\frac{\chi^*_{m,k}}{v_m}
+\le\min\left\{1,f_{m,k}+\frac{c_m}{m^2}\right\}.
+\tag{189.2}
+$$
+Both fractions converge to $\min\{1,\gamma/2\}$ whenever $k_m/m\to\gamma\in[0,\infty]$. For each fixed $k$, multiplying either fraction by $m$ gives limit $(k-1)/2$.
+
+*Proof.* For the actual output mixtures $A,B$, use $\mathsf S$ and $w=\sqrt\beta$ from (188.9)–(188.10). On the support of $B$ they satisfy
+$$
+0\le\mathsf S\le I,\qquad
+\operatorname{Tr}\mathsf S\le r_B\le k,\qquad
+\mathsf Sw=w,\qquad \mathsf S-ww^{\mathsf t}\ge0.
+$$
+In particular $\mathsf S_{00}\ge\beta_0$. Every entry of $\mathsf S$ is nonnegative: it is a positive scalar times the trace of the product of two positive matrices $B^{-1/4}\tau_jB^{-1/4}$. At level $i$, the two coordinates of $y=\sqrt\beta\,x$ are $+\sqrt{b/2},-\sqrt{b/2}$. Their same-level contribution is
+$$
+\frac b2\bigl(\mathsf S_{i+,i+}+\mathsf S_{i-,i-}
+-2\mathsf S_{i+,i-}\bigr)
+\le\frac b2\bigl(\mathsf S_{i+,i+}+\mathsf S_{i-,i-}\bigr).
+$$
+Summing gives at most $b(k-\beta_0)/2$. The detailed-balance estimate preceding (188.11) bounds the absolute sum of distinct-level terms by $2v_m/m^2$. Thus
+$$
+\frac\chi{v_m}\le\frac{k-1}{2m}
++\frac{1-\beta_0}{2m}+\frac2{m^2}
+\le\frac{k-1}{2m}+\frac{c_m}{m^2}.
+\tag{189.3}
+$$
+Also $\chi=y^{\mathsf t}\mathsf Sy\le\|y\|^2=v_m$. These bounds imply the upper estimate in (189.2) for every $k$. Corollary 188.3 gives $J_{\rm SLD}\le\chi$ before taking suprema. Support inverses suffice throughout, so singular output references and noncommuting encoded states are included.
+
+For the lower bound, set $q=\min\{k-1,2m\}$ and choose any $q$ distinct nonzero labels, forming a set $E$. Isolate each label in $E$ into its own orthogonal classical output and pool all remaining labels with label zero. The Kraus operators $|g(j)\rangle\langle j|$ define a CPTP map on every input, with $q+1\le k$ output states. Write
+$$
+p_*=1-\sum_{j\in E}\beta_j\ge\beta_0>0,
+\qquad s_E=\sum_{j\in E}\beta_jx_j.
+$$
+The output score is $x_j$ on an isolated label and $-s_E/p_*$ on the pooled output. Consequently its actual classical Fisher information and $\chi$ coincide, with exact value
+$$
+v'_m=\frac{qb}{2}+\frac{s_E^2}{p_*}\ge f_{m,k}v_m.
+\tag{189.4}
+$$
+This proves the lower bound and, by squeezing, both limits. For $k=1$ both suprema are exactly zero. For $k\ge2m+1$, retaining all native labels gives both suprema exactly $v_m$. $\square$
+

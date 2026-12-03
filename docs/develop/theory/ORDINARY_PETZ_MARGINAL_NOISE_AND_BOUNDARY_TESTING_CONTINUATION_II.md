@@ -3807,3 +3807,112 @@ The inequality is arithmetic–geometric mean. Thus the same finite-dimensional 
 These citations identify the antecedents actually used; no exhaustive literature search or literature-originality claim is made. The direct-sum entropy identities, support cancellations, completed-decoder formula and product norm identity have been derived above, so none relies on a numerical strict-excess fixture or an unproved recoverability hypothesis.
 
 ## 追加锚（本行以下为增补区）
+
+## 189. Sharp output dimension for multiscale Fisher information and an attained testing rate
+
+Use the exact physical family (188.1)–(188.3), with $m\ge2$, $b=b_m$, $v_m=mb$, and label path $\alpha_j(t)=\beta_j(1+t x_j)$. Its native Fisher information at zero is $v_m$. An environment CPTP encoder is held fixed along the path. The common retained qubit factor $P$ changes neither Fisher information nor binary testing risk; output dimension below refers only to the environment. The zero-label weight satisfies the exact identity
+$$
+1-\beta_0=\frac1{2m}\sum_{r=0}^{m-1}m^{-4r}
+\le\frac1{2m(1-m^{-4})}.
+\tag{189.1}
+$$
+
+**Theorem 189.1 (Sharp asymptotic Fisher fraction).** For an integer $k\ge1$, let $J^*_{m,k}$ and $\chi^*_{m,k}$ be the suprema, over all environment CPTP encoders into dimension at most $k$, of the SLD Fisher information at zero and the sandwiched tangent square $\chi$ from (188.11), respectively. Put
+$$
+f_{m,k}=\min\left\{1,\frac{k-1}{2m}\right\},
+\qquad c_m=2+\frac1{4(1-m^{-4})}.
+$$
+Then
+$$
+f_{m,k}\le\frac{J^*_{m,k}}{v_m}
+\le\frac{\chi^*_{m,k}}{v_m}
+\le\min\left\{1,f_{m,k}+\frac{c_m}{m^2}\right\}.
+\tag{189.2}
+$$
+Both fractions converge to $\min\{1,\gamma/2\}$ whenever $k_m/m\to\gamma\in[0,\infty]$. For each fixed $k$, multiplying either fraction by $m$ gives limit $(k-1)/2$.
+
+*Proof.* For the actual output mixtures $A,B$, use $\mathsf S$ and $w=\sqrt\beta$ from (188.9)–(188.10). On the support of $B$ they satisfy
+$$
+0\le\mathsf S\le I,\qquad
+\operatorname{Tr}\mathsf S\le r_B\le k,\qquad
+\mathsf Sw=w,\qquad \mathsf S-ww^{\mathsf t}\ge0.
+$$
+In particular $\mathsf S_{00}\ge\beta_0$. Every entry of $\mathsf S$ is nonnegative: it is a positive scalar times the trace of the product of two positive matrices $B^{-1/4}\tau_jB^{-1/4}$. At level $i$, the two coordinates of $y=\sqrt\beta\,x$ are $+\sqrt{b/2},-\sqrt{b/2}$. Their same-level contribution is
+$$
+\frac b2\bigl(\mathsf S_{i+,i+}+\mathsf S_{i-,i-}
+-2\mathsf S_{i+,i-}\bigr)
+\le\frac b2\bigl(\mathsf S_{i+,i+}+\mathsf S_{i-,i-}\bigr).
+$$
+Summing gives at most $b(k-\beta_0)/2$. The detailed-balance estimate preceding (188.11) bounds the absolute sum of distinct-level terms by $2v_m/m^2$. Thus
+$$
+\frac\chi{v_m}\le\frac{k-1}{2m}
++\frac{1-\beta_0}{2m}+\frac2{m^2}
+\le\frac{k-1}{2m}+\frac{c_m}{m^2}.
+\tag{189.3}
+$$
+Also $\chi=y^{\mathsf t}\mathsf Sy\le\|y\|^2=v_m$. These bounds imply the upper estimate in (189.2) for every $k$. Corollary 188.3 gives $J_{\rm SLD}\le\chi$ before taking suprema. Support inverses suffice throughout, so singular output references and noncommuting encoded states are included.
+
+For the lower bound, set $q=\min\{k-1,2m\}$ and choose any $q$ distinct nonzero labels, forming a set $E$. Isolate each label in $E$ into its own orthogonal classical output and pool all remaining labels with label zero. The Kraus operators $|g(j)\rangle\langle j|$ define a CPTP map on every input, with $q+1\le k$ output states. Write
+$$
+p_*=1-\sum_{j\in E}\beta_j\ge\beta_0>0,
+\qquad s_E=\sum_{j\in E}\beta_jx_j.
+$$
+The output score is $x_j$ on an isolated label and $-s_E/p_*$ on the pooled output. Consequently its actual classical Fisher information and $\chi$ coincide, with exact value
+$$
+v'_m=\frac{qb}{2}+\frac{s_E^2}{p_*}\ge f_{m,k}v_m.
+\tag{189.4}
+$$
+This proves the lower bound and, by squeezing, both limits. For $k=1$ both suprema are exactly zero. For $k\ge2m+1$, retaining all native labels gives both suprema exactly $v_m$. $\square$
+
+**Corollary 189.2 (Attained classical product risk).** Use the explicit isolate-and-pool encoder above separately and identically on every copy. If $N_m\Delta_m\to\ell\in(0,\infty)$ and $k_m/m\to\gamma\in[0,\infty]$, put $f=\min\{1,\gamma/2\}$. The optimal equal-prior Bayes error for this encoder's actual compressed product hypotheses satisfies
+$$
+R_m^{\rm cl}\longrightarrow
+\Phi\!\left(-\sqrt{\ell f/2}\right).
+\tag{189.5}
+$$
+
+*Proof.* The output reference probabilities $p_c$ and scores $z_c$ obey $\sum_c p_cz_c=0$, $|z_c|\le m^{-2}$, and $\sum_c p_cz_c^2=v'_m$. Its exact output path has probabilities $p_c(1+t z_c)$, including the actual hypotheses $t=0,1$. Equations (189.2) and (189.4) give $v'_m/v_m\to f$, while (188.4) gives $N_mv_m\to2\ell$.
+
+If $f>0$, Taylor expansion of $L=\log(1+z_c)$ gives means $-v'_m/2+O(v'_m/m^2)$ and $+v'_m/2+O(v'_m/m^2)$ under reference and source, respectively. Both variances are $v'_m(1+O(m^{-2}))$, and the centered increments are uniformly $O(m^{-2})$. The Lindeberg argument of Theorem 188.1 therefore gives summed log likelihood limits $\mathcal N(-\ell f,2\ell f)$ and $\mathcal N(\ell f,2\ell f)$. The optimal likelihood test has threshold zero, giving (189.5). If $f=0$, then $N_mv'_m\to0$, and (188.12), with $\chi=v'_m$, makes the product contrast vanish, giving the same formula with value $1/2$. $\square$
+
+This is an attained risk for an explicit physical classical encoder. At $\gamma=0$, Theorem 188.1 gives the same limit uniformly over all permitted encoders. At $\gamma\ge2$, (189.5) reaches the native risk limit and is asymptotically optimal by data processing. For $0<\gamma<2$, optimality of this rate among arbitrary quantum per-copy encoders is not established here. Direct collective encoders on the entire input product are outside these claims.
+
+**Corollary 189.3 (Sharp retained Umegaki loss).** With the same family and dimension bound, let $D^*_{m,k}$ denote the supremal retained directed relative entropy in either chosen direction. Let $D_m$ denote the native relative entropy in that direction. Then
+$$
+\sup_{k\ge1}\left|\frac{D^*_{m,k}}{D_m}
+-\min\left\{1,\frac{k-1}{2m}\right\}\right|=O(m^{-2}).
+$$
+The forward direction gives the fraction of the actual Petz loss $\Delta_m$ because every encoding preserves the common retained qubit marginal.
+
+*Proof.* Write $H=A-B$, $B_t=B+tH$ and $\epsilon=m^{-2}$. Each $|x_j|\le\epsilon$, so the physical encoding gives $-\epsilon B\le H\le\epsilon B$. On $\operatorname{supp}B$ put $G(t)=\operatorname{Tr}(B_t\log B_t)$ and
+$$
+J_{\rm BKM}(B,H)=\int_0^\infty
+\operatorname{Tr}\bigl[H(B+sI)^{-1}H(B+sI)^{-1}\bigr]\,ds .
+$$
+The derivative of the matrix logarithm gives $G''(t)=J_{\rm BKM}(B_t,H)$. For positive $X\le Y$, the difference $\operatorname{Tr}(HYHY)-\operatorname{Tr}(HXHX)$ is the sum of $\operatorname{Tr}[H(Y-X)HY]$ and $\operatorname{Tr}[HXH(Y-X)]$, both nonnegative. Resolve the inequalities $(1-\epsilon)B\le B_t\le(1+\epsilon)B$ by inversion after adding $sI$. Changing the integration variable then gives
+$$
+\frac{J_{\rm BKM}(B,H)}{1+\epsilon}\le G''(t)
+\le\frac{J_{\rm BKM}(B,H)}{1-\epsilon}.
+$$
+In the eigenbasis of $B$ the coefficients of $J_{\rm BKM}$ are reciprocal logarithmic means. The logarithmic mean of $b_u,b_v$ is $\int_0^1 b_u^z b_v^{1-z}\,dz\ge\sqrt{b_u b_v}$ by Jensen's inequality. Therefore $J_{\rm BKM}(B,H)\le\chi$. Integrating $G''$ with weights $1-t$ and $t$ gives $D(A\Vert B)$ and $D(B\Vert A)$, respectively. Each is at most $\chi/[2(1-\epsilon)]$. For the explicit classical encoder of Theorem 189.1, the BKM form is its native-coordinate variance $v'_m$. Its two directed relative entropies are at least $v'_m/[2(1+\epsilon)]$. The same comparison for the uncompressed laws places either $D_m$ between $v_m/[2(1+\epsilon)]$ and $v_m/[2(1-\epsilon)]$. Combining these bounds with Theorem 189.1 proves the claimed uniform fraction. The quantum Stein lemma also identifies each of these two entropies with its optimal repeated-sample Stein exponent at each fixed $m$. $\square$
+
+**Corollary 189.4 (Exact adaptive per-copy decision limit).** Let $k_m/m\to\gamma\in[0,\infty]$, $N_m\Delta_m\to\ell\in(0,\infty)$, and $f=\min(1,\gamma/2)$. Allow one environment encoder into dimension at most $k_m$ and one POVM on the current encoded copy at each of the $N_m$ steps. Both may depend on the full preceding classical record and a hypothesis-independent seed. The memory between copies is classical. The infimal equal-prior Bayes error over these protocols converges to $\Phi(-\sqrt{\ell f/2})$.
+
+*Proof.* Write $\epsilon=m^{-2}$. At any history the output satisfies $-\epsilon B\le H\le\epsilon B$. The conditional likelihood of a POVM outcome is $1+z$, where $z=\operatorname{Tr}(HE)/\operatorname{Tr}(BE)$ for its effect $E$ of positive reference mass. The reference score has conditional mean zero and $|z|\le\epsilon$. If $L$ is the SLD, Hilbert–Schmidt Cauchy–Schwarz for $E^{1/2}B^{1/2}$ and $E^{1/2}LB^{1/2}$ gives
+$$
+|\operatorname{Tr}(HE)|^2\le\operatorname{Tr}(BE)\operatorname{Tr}(BLEL).
+$$
+Thus the conditional reference score variance $v_i$ is at most $J_{\rm SLD}$. For a general outcome space the same conclusion follows by finite measurable partitions and approximation of the bounded score in $L^2$ of the reference law. Measuring a common retained qubit in addition does not enlarge the set of output POVM laws, since its density can be integrated into the effects. Theorem 189.1 gives a common upper bound $j_m$ on $v_i$, with $u_m=N_mj_m\to2\ell f$.
+
+After the original transcript, extend the two classical laws by $M_m$ conditionally independent coins, where $M_m$ is a deterministic integer at least $\max(1,u_m/\epsilon^2)$. Given the original transcript, put $r=u_m-\sum_{i\le N_m}v_i\ge0$. Each added coin is fair under the reference and has probabilities $(1\pm\sqrt{r/M_m})/2$ under the source. The augmented record has the original record as its marginal. Its scores have modulus at most $\epsilon$ and its conditional reference score variances sum to exactly $u_m$ on every history.
+
+The conditional log-likelihood means are $\pm v_i/2+O(\epsilon v_i)$ under the source and reference, respectively, and the conditional variances are $v_i+O(\epsilon v_i)$ under both laws. This follows from $\log(1+z)=z-z^2/2+O(\epsilon z^2)$ and the source weight $1+z$. Hence the predictable means sum to $\pm u_m/2+O(\epsilon u_m)$, and the centered log-likelihood increments have predictable total variance $u_m+O(\epsilon u_m)$. Their absolute sizes are bounded by $C\epsilon$. For completeness, the Gaussian limit follows directly by compensated characteristic functions. If $X_i$ are the centered increments, $V_i$ their cumulative predictable variances and $S_i=\sum_{j\le i}X_j$, then for each fixed real $\xi$,
+$$
+\mathbb E\!\left[e^{\mathrm i\xi X_i+\xi^2(V_i-V_{i-1})/2}\mid\mathcal F_{i-1}\right]
+=1+O_\xi\!\left(\epsilon(V_i-V_{i-1})\right).
+$$
+Taylor expansion gives this estimate because each $|X_i|\le C\epsilon$. The modulus of $e^{\mathrm i\xi S_i+\xi^2 V_i/2}$ is bounded uniformly over the augmented row. Telescoping expectations gives $\mathbb E e^{\mathrm i\xi S_{\rm end}+\xi^2 V_{\rm end}/2}=1+O_\xi(\epsilon u_m)$. Since $V_{\rm end}=u_m+O(\epsilon u_m)$, the centered limit under each law is Gaussian with variance $2\ell f$.
+
+For $f>0$, the augmented log likelihoods thus converge to normals with means $\pm\ell f$ and variance $2\ell f$. Their exact equal-prior likelihood test has the asserted limit. Removing the added coins can only increase optimal error. For $f=0$, the conditional entropy chain rule gives total relative entropy at most $(1/2+O(\epsilon))u_m\to0$ in the original protocol, and Pinsker gives error tending to $1/2$. The estimates hold for any varying sequence of protocols, including a sequence approaching the infimum. The explicit classical encoder from Theorem 189.1 attains the bound. In the interval $0<\gamma<2$, the optimal error with a joint quantum measurement on the encoded copies remains open. $\square$
+
+## 追加锚（本行以下为增补区）

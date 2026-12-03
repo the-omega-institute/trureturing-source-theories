@@ -1,0 +1,19 @@
+**Corollary 189.3 (Sharp retained Umegaki loss).** With the same family and dimension bound, let $D^*_{m,k}$ denote the supremal retained directed relative entropy in either chosen direction. Let $D_m$ denote the native relative entropy in that direction. Then
+$$
+\sup_{k\ge1}\left|\frac{D^*_{m,k}}{D_m}
+-\min\left\{1,\frac{k-1}{2m}\right\}\right|=O(m^{-2}).
+$$
+The forward direction gives the fraction of the actual Petz loss $\Delta_m$ because every encoding preserves the common retained qubit marginal.
+
+*Proof.* Write $H=A-B$, $B_t=B+tH$ and $\epsilon=m^{-2}$. Each $|x_j|\le\epsilon$, so the physical encoding gives $-\epsilon B\le H\le\epsilon B$. On $\operatorname{supp}B$ put $G(t)=\operatorname{Tr}(B_t\log B_t)$ and
+$$
+J_{\rm BKM}(B,H)=\int_0^\infty
+\operatorname{Tr}\bigl[H(B+sI)^{-1}H(B+sI)^{-1}\bigr]\,ds .
+$$
+The derivative of the matrix logarithm gives $G''(t)=J_{\rm BKM}(B_t,H)$. For positive $X\le Y$, the difference $\operatorname{Tr}(HYHY)-\operatorname{Tr}(HXHX)$ is the sum of $\operatorname{Tr}[H(Y-X)HY]$ and $\operatorname{Tr}[HXH(Y-X)]$, both nonnegative. Resolve the inequalities $(1-\epsilon)B\le B_t\le(1+\epsilon)B$ by inversion after adding $sI$. Changing the integration variable then gives
+$$
+\frac{J_{\rm BKM}(B,H)}{1+\epsilon}\le G''(t)
+\le\frac{J_{\rm BKM}(B,H)}{1-\epsilon}.
+$$
+In the eigenbasis of $B$ the coefficients of $J_{\rm BKM}$ are reciprocal logarithmic means. The logarithmic mean of $b_u,b_v$ is $\int_0^1 b_u^z b_v^{1-z}\,dz\ge\sqrt{b_u b_v}$ by Jensen's inequality. Therefore $J_{\rm BKM}(B,H)\le\chi$. Integrating $G''$ with weights $1-t$ and $t$ gives $D(A\Vert B)$ and $D(B\Vert A)$, respectively. Each is at most $\chi/[2(1-\epsilon)]$. For the explicit classical encoder of Theorem 189.1, the BKM form is its native-coordinate variance $v'_m$. Its two directed relative entropies are at least $v'_m/[2(1+\epsilon)]$. The same comparison for the uncompressed laws places either $D_m$ between $v_m/[2(1+\epsilon)]$ and $v_m/[2(1-\epsilon)]$. Combining these bounds with Theorem 189.1 proves the claimed uniform fraction. The quantum Stein lemma also identifies each of these two entropies with its optimal repeated-sample Stein exponent at each fixed $m$. $\square$
+

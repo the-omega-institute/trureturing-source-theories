@@ -1,0 +1,9 @@
+## 189. Sharp output dimension for multiscale Fisher information and an attained testing rate
+
+Use the exact physical family (188.1)–(188.3), with $m\ge2$, $b=b_m$, $v_m=mb$, and label path $\alpha_j(t)=\beta_j(1+t x_j)$. Its native Fisher information at zero is $v_m$. An environment CPTP encoder is held fixed along the path. The common retained qubit factor $P$ changes neither Fisher information nor binary testing risk; output dimension below refers only to the environment. The zero-label weight satisfies the exact identity
+$$
+1-\beta_0=\frac1{2m}\sum_{r=0}^{m-1}m^{-4r}
+\le\frac1{2m(1-m^{-4})}.
+\tag{189.1}
+$$
+

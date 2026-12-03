@@ -1,0 +1,13 @@
+**Corollary 189.2 (Attained classical product risk).** Use the explicit isolate-and-pool encoder above separately and identically on every copy. If $N_m\Delta_m\to\ell\in(0,\infty)$ and $k_m/m\to\gamma\in[0,\infty]$, put $f=\min\{1,\gamma/2\}$. The optimal equal-prior Bayes error for this encoder's actual compressed product hypotheses satisfies
+$$
+R_m^{\rm cl}\longrightarrow
+\Phi\!\left(-\sqrt{\ell f/2}\right).
+\tag{189.5}
+$$
+
+*Proof.* The output reference probabilities $p_c$ and scores $z_c$ obey $\sum_c p_cz_c=0$, $|z_c|\le m^{-2}$, and $\sum_c p_cz_c^2=v'_m$. Its exact output path has probabilities $p_c(1+t z_c)$, including the actual hypotheses $t=0,1$. Equations (189.2) and (189.4) give $v'_m/v_m\to f$, while (188.4) gives $N_mv_m\to2\ell$.
+
+If $f>0$, Taylor expansion of $L=\log(1+z_c)$ gives means $-v'_m/2+O(v'_m/m^2)$ and $+v'_m/2+O(v'_m/m^2)$ under reference and source, respectively. Both variances are $v'_m(1+O(m^{-2}))$, and the centered increments are uniformly $O(m^{-2})$. The Lindeberg argument of Theorem 188.1 therefore gives summed log likelihood limits $\mathcal N(-\ell f,2\ell f)$ and $\mathcal N(\ell f,2\ell f)$. The optimal likelihood test has threshold zero, giving (189.5). If $f=0$, then $N_mv'_m\to0$, and (188.12), with $\chi=v'_m$, makes the product contrast vanish, giving the same formula with value $1/2$. $\square$
+
+This is an attained risk for an explicit physical classical encoder. At $\gamma=0$, Theorem 188.1 gives the same limit uniformly over all permitted encoders. At $\gamma\ge2$, (189.5) reaches the native risk limit and is asymptotically optimal by data processing. For $0<\gamma<2$, optimality of this rate among arbitrary quantum per-copy encoders is not established here. Direct collective encoders on the entire input product are outside these claims.
+
