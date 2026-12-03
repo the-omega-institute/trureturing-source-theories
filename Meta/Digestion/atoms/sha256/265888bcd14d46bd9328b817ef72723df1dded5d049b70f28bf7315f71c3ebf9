@@ -1,0 +1,21 @@
+**Lemma 36.1 (Uniform informative probability from exact plane projection).** For each physical $M=M(W,\delta)$ with $\delta\in\{0,h\}$ and each initial vertex $j$, the informative-outcome probability for the seven-edge experiment in §35, summed with its actual final-vertex distribution, is at least $p_+$.
+
+*Proof.* Set $m=8/25$, $L=1+2r=77/75$ and $C_\delta=1/3+r^2(1+\delta)^2/(6L^2)$. On a plane of §35 with orthogonal vectors $u,v$ of squared norms $S,V$, respectively, the two bridge inner products are $C_\delta L^2 f$ and $(1-C_\delta)L^2 f$. Here $f^2$ is the backbone transition product, including a padding loop when used, divided by the actual $(M^7)_{ij}$. The squared projection is therefore $L^4 f^2 A_{S,V}(C_\delta)$, where
+$$
+ A_{S,V}(C)=\frac{C^2}{S}+\frac{(1-C)^2}{V}
+ =\frac1{S+V}+\frac{S+V}{SV}\left(C-\frac{S}{S+V}\right)^2.
+$$
+The two norm pairs are $(11/5,20/3)$ and $(3,12)$. Their values of $S/(S+V)$ are $33/133$ and $1/5$, both below $1/3<C_0$. Since $C_\delta\ge C_0=3953/11858$, the two plane factors are bounded below by
+$$
+ A_0=\frac{103564535}{883847888},\qquad
+ B_0=\frac{124993861}{1687345968},
+$$
+respectively. Each of the two normals $u-C_\delta(u+v)$ annihilates the intersection of the class spans. They are linearly independent because $C_h>C_0$. Thus the whole plane contributes to the informative projection in the intersection-complement scheme as well.
+
+The planes for a fixed ordered endpoint pair have disjoint supports. The two three-edge backbones have distinct off-diagonal transition counts. The two-edge backbone for unequal endpoints has a different number of off-diagonal transitions. For its three padded planes, the vertex of odd loop multiplicity identifies the padding vertex. Within each plane the profiles with all four loops at one vertex and those with two loops at each of two vertices are disjoint. Consequently the plane probabilities sum. For each final vertex there are two three-edge products bounded below by $m^3$. For unequal endpoints, the three padded two-edge products sum to $M_{ik}M_{kj}\sum_v M_{vv}=L M_{ik}M_{kj}\ge Lm^2$, where $k$ is the remaining vertex. Multiplying each bridge probability by $(M^7)_{ij}$ and summing in $i$ gives
+$$
+ L^4(6m^3 A_0+2Lm^2 B_0)
+ =p_+>\frac{224336663936}{5635986328125}.
+$$
+The difference is $2878275782984/929937744140625$. $\square$
+
