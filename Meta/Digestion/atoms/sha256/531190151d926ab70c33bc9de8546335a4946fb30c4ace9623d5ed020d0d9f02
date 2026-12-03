@@ -1,0 +1,48 @@
+**定理 180.1 (Exact CPTP loss and finite shifted witnesses).** Let $\Phi$ be a finite-dimensional CPTP map and let $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict the input matrices to $\operatorname{supp}\sigma$ and the output matrices to $\operatorname{supp}Q$ for $P=\Phi(\rho)$ and $Q=\Phi(\sigma)$. Denote the unital adjoint of this channel by $\Psi$. For $u>0$ put
+$$
+T_u=L_\sigma+uR_\rho,\qquad
+K_u=(L_Q+uR_P)^{-1}P,\qquad H_u=\Psi(K_u),\qquad E_u=\rho-T_uH_u
+$$
+and define
+$$
+G(u)=\langle E_u,T_u^{-1}E_u\rangle
++\operatorname{Tr}\sigma\bigl(\Psi(K_uK_u^*)-H_uH_u^*\bigr)
++u\operatorname{Tr}\rho\bigl(\Psi(K_u^*K_u)-H_u^*H_u\bigr).
+$$
+The true loss is $\Delta=\int_0^\infty G(u)\,du$, with all three terms nonnegative.
+
+Let $m$ be the number of distinct ratios $q_i/p_j$ for positive eigenvalues $p_j$ of $P$ and eigenvalues $q_i$ of $Q$ whose corresponding eigenspaces overlap. Then $\Delta=0$ if and only if $G$ vanishes at any $m$ distinct positive shifts. In particular a retained qubit needs at most four shifts. If $p(u)$ is the polynomial with roots the negatives of these active ratios, then every fixed $s>0$ gives
+$$
+\Delta\ \ge\ \frac{3s}{4m^2}\left(\frac{p(s)}{p(2s)}\right)^2G(s)
+\ \ge\ \frac{3s}{4m^2 4^m}G(s).
+$$
+An estimate of the opposite direction from finitely many fixed positive shifts, with a constant depending only on the output marginals and the shifts, already fails at retained rank two.
+
+*Proof.* Restricting the channel to the stated supports is valid because each positive input supported in $\operatorname{supp}\sigma$ is dominated by a multiple of $\sigma$. Its image is therefore supported in $\operatorname{supp}Q$. After this restriction $\sigma,Q$ are positive definite, while $\rho,P$ can be singular.
+
+In the mixed eigenbases of $\sigma,\rho$ with eigenvalues $\sigma_i,\rho_j$, the resolvent quadratic of Lemma 178.1 is
+$$
+\langle\rho,T_u^{-1}\rho\rangle
+=\sum_{ij}\frac{\rho_j^2|\langle s_i,r_j\rangle|^2}{\sigma_i+u\rho_j}.
+$$
+A zero $\rho_j$ contributes zero. For each positive $\rho_j$, subtract the weighted term $\rho_j/(1+u)$ and integrate. This gives $\rho_j(\log\rho_j-\log\sigma_i)$ times the overlap weight. Apply the same formula on the output and cancel the trace-one constants. In particular inversion on a zero source eigenvalue is unnecessary.
+
+The full resolvent quadratic is the optimum of the variational quadratic in Lemma 178.1. Completing the square at $H_u$ gives the first term of $G(u)$ as the difference between its optimum and its trial value. The trial linear term agrees with the retained optimum's linear term by adjointness. Their two quadratic terms differ by the respective Schwarz defects weighted by $\sigma$ and $u\rho$. This proves the exact decomposition.
+
+In left $Q$ and right $P$ eigenbases, $(K_u)_{ij}=\langle q_i,p_j\rangle/(u+q_i/p_j)$ for $p_j>0$, and otherwise zero. Thus $p(u)K_u$ is polynomial of degree at most $m-1$. Also $uK_u\to\Pi_P$, the support projection of $P$. In $p(u)E_u$ the possible coefficient of degree $m$ is $\rho-\Psi(\Pi_P)\rho=0$. The equality holds because the positive contraction $\Psi(I-\Pi_P)$ has zero expectation in $\rho$. Choose a Stinespring isometry $V$ with $\Psi(Z)=V^*(Z\otimes I)V$. The two Schwarz traces in $G$ before the factor $u$ are squared Hilbert–Schmidt norms of
+$$
+(I-VV^*)(K_u^*\otimes I)V\sqrt\sigma,\qquad
+(I-VV^*)(K_u\otimes I)V\sqrt\rho.
+$$
+Multiplication by the real polynomial $p(u)$ makes both vectors polynomial through degree $m-1$, as it does for $E_u$. At each positive zero of $G$, all three vanish. Interpolation at $m$ such shifts proves vanishing throughout the positive axis and hence zero loss. Conversely a zero nonnegative integral gives pointwise vanishing by continuity.
+
+The same finite tests yield the ordinary Petz formula on the stated supports. If they vanish, the resolvent equality is $T_u^{-1}\rho=\Psi(K_u)$ at all shifts. Multiply by $u^{-1/2}/\pi$ and integrate. In the mixed eigenbases, the scalar integral is $\pi^{-1}\int_0^\infty u^{-1/2}p_j/(q_i+up_j)\,du=\sqrt{p_j/q_i}$ for $p_j>0$, and zero for $p_j=0$. Thus $\sigma^{-1/2}\sqrt\rho=\Psi(Q^{-1/2}\sqrt P)$. The first Schwarz vector vanishes everywhere, and $\sigma$ is positive definite on the restricted input space. Integrating its underlying linear Stinespring condition also gives $\Psi(ZZ^*)=\Psi(Z)\Psi(Z)^*$ for $Z=Q^{-1/2}\sqrt P$. Consequently $\rho=\sqrt\sigma\,\Psi(Q^{-1/2}P Q^{-1/2})\sqrt\sigma$. This is the same equality case as the canonical Petz theorem, now obtained from finitely many shifted tests.
+
+For the quantitative assertion use the interval $[s/2,2s]$, where $T_u\le2T_s$ and $u\ge s/2$. Combine $T_s^{-1/2}p(u)E_u$, the first polynomial Schwarz vector and $\sqrt s$ times the second into a polynomial $W(u)$ in a direct sum Hilbert space, of degree at most $m-1$. Then $G(u)\ge\|W(u)\|^2/(2p(2s)^2)$ and $\|W(s)\|^2=p(s)^2G(s)$. Expand in the orthonormal shifted Legendre polynomials on this interval. The sum of their squared values through degree $m-1$ is at most $2m^2/(3s)$, by the bound one on the usual Legendre polynomials on $[-1,1]$ and the interval length $3s/2$. Cauchy–Schwarz applies to their vector coefficients and bounds the integral of $\|W\|^2$ below by $3s\|W(s)\|^2/(2m^2)$. This proves the first inequality, and each positive linear factor in $p(s)/p(2s)$ is at least $1/2$.
+
+For the rank-two example take $\rho=\operatorname{diag}(1/2,1/2)$, $\sigma=\operatorname{diag}(\epsilon,1-\epsilon)$ and the actual constant channel $\Phi(Z)=\operatorname{Tr}(Z)I_2/2$. Its output marginals agree and its adjoint has zero Schwarz defects on $K_s=I/(1+s)$. At any fixed $s>0$ the residual is $(\rho-\sigma)/(1+s)$, so
+$$
+G(s)=\frac1{(1+s)^2}\sum_j\frac{(\rho_j-\sigma_j)^2}{\sigma_j+s\rho_j}
+$$
+stays bounded as $\epsilon\downarrow0$. The actual loss $-\frac12\log(4\epsilon(1-\epsilon))$ diverges. Thus the control from a fixed positive set of shifts is one-sided even when the output spectra and dimension are fixed.
+
