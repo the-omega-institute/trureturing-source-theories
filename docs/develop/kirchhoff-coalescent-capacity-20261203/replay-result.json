@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "role": "numerical supplement, not proof or Lean acceptance",
+  "scalar_grid_checks": 36421,
+  "max_fraction_of_proved_bound": 0.04222807550191554,
+  "worst_dimensionless_rate_and_age": [
+    0.0001,
+    0.05495408738576237
+  ],
+  "coalescent_spacing": 0.02,
+  "minimum_original_conductance": 0.24735101483116068,
+  "original_schedule_alias_errors": [
+    4.495858970439573e-16,
+    3.3916049017293185e-16
+  ],
+  "original_signed_dipole_gap": -6.9063733796337345e-06,
+  "continuum_checks": [
+    {
+      "D": 8.0,
+      "total_capacities": [
+        4.0,
+        4.0
+      ],
+      "max_sampled_calibrated_error": 0.010740670680406711,
+      "proved_uniform_bound": 0.265,
+      "preserved_signed_dipole_gap": -6.9063733788565784e-06
+    },
+    {
+      "D": 32.0,
+      "total_capacities": [
+        4.0,
+        4.0
+      ],
+      "max_sampled_calibrated_error": 0.0027058643859581293,
+      "proved_uniform_bound": 0.06625,
+      "preserved_signed_dipole_gap": -6.9063733788565784e-06
+    },
+    {
+      "D": 128.0,
+      "total_capacities": [
+        4.0,
+        4.0
+      ],
+      "max_sampled_calibrated_error": 0.000680117124477464,
+      "proved_uniform_bound": 0.0165625,
+      "preserved_signed_dipole_gap": -6.9063733788565784e-06
+    },
+    {
+      "D": 512.0,
+      "total_capacities": [
+        3.9999999999999996,
+        4.0
+      ],
+      "max_sampled_calibrated_error": 0.00016847754164836526,
+      "proved_uniform_bound": 0.004140625,
+      "preserved_signed_dipole_gap": -6.9063733788565784e-06
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+**定理 50.1 (Calibrated heat convergence with exact static differences).** Let $K$ be a connected finite positive network stiffness, $M=\operatorname{diag}(m_v)>0$ its fixed masses, and $J_B$ its marked vertex inclusion. Put $S=M^{-1/2}KM^{-1/2}$, $B=M^{-1/2}J_B$, $H(t)=B^\ast e^{-tS}B$, and suppose $0\le S\le\Lambda I$. For every $D\ge2\Lambda$ with $D>0$ there is a scalar Kirchhoff metric graph of total heat capacity $\sum_v m_v$ preserving the original edge conductances. Its physical collocated current-to-temperature impulse $H^D(t)$ has a known calibration $Z_D(t)$ depending only on $D$ and the port masses such that
+$$
+\sup_{t>0}\|H^D(t)-Z_D(t)-H(t)\|_{\rm op}
+ \le \frac{2\Lambda\|M_B^{-1}\|_{\rm op}}{D}.
+$$
+Its centered static resolvent at the ports equals the original centered static resolvent plus $\mathbf 1\mathbf 1^\ast/(6D\sum_v m_v)$. All centered static differences in the fixed-mass fibre and all balanced dipole dissipations are preserved exactly.
+
+*Proof.* Replace each original edge of conductance $c_e$ by a unit interval of conductivity $c_e$. Add a unit loop of conductivity $(D m_v-K_{vv})/2>0$ at vertex $v$. On every edge use density $2c_e/D$, with the loop conductivity in place of $c_e$ on loops. The total incident conductivity at $v$ is $D m_v$, counting each loop twice. The capacity is therefore exactly $\sum_v m_v$. The diffusion is $-(D/2)\partial_x^2$ on the open edges with continuity and conductivity-weighted Kirchhoff balance. The closed energy form on continuous edgewise $H^1$ functions defines the current load by the actual vertex trace.
+
+For resolvent shift $\zeta>0$ put $z=\sqrt{2\zeta/D}$. The unit-edge two-end conormal matrix is $c_e z(\sinh z)^{-1}\left(\begin{smallmatrix}\cosh z&-1\\-1&\cosh z\end{smallmatrix}\right)$. Assembling it gives the vertex matrix
+$$
+\frac{z}{\sinh z}\bigl[K+D(\cosh z-1)M\bigr].
+$$
+Since $D(\cosh z-1)=\zeta+\zeta^2/(6D)+O(\zeta^3)$ and $\sinh z/z=1+\zeta/(3D)+O(\zeta^2)$, the original stationary pole $\mathbf 1\mathbf 1^\ast/(\zeta\sum_v m_v)$ yields the stated finite correction.
+
+For $\lambda\in[0,\Lambda]$ let $\theta=\arccos(1-\lambda/D)$ and $\Phi_t^D(\lambda)=\sum_{k\in\mathbb Z}\exp[-Dt(\theta+2\pi k)^2/2]$. The periodized scalar resolvent identity
+$$
+\sum_{k\in\mathbb Z}\frac{1}{z^2+(\theta+2\pi k)^2}
+=\frac{\sinh z}{2z(\cosh z-\cos\theta)}
+$$
+and Laplace transform uniqueness give the actual physical impulse $H^D(t)=B^\ast\Phi_t^D(S)B$. Take $Z_D(t)=(\Phi_t^D(0)-1)M_B^{-1}$. Set $a=Dt/2$ and $r=2(1-\cos\theta)$. The error of the $k=0$ term relative to $e^{-ar}$ is at most $(\theta^2-r)/(er)\le\theta^2/8$. For $k\ne0$, pair opposite $k$ and expand about $\theta=0$. Since $|(e^{-ay^2})''|\le3/y^2$ for $y\ne0$ and $|\theta|\le\pi/3$, the sum of the second derivative bounds is at most $9/25$. Hence the nonzero images differ from their values at zero by at most $9\theta^2/50$. Using $\theta^2\le\pi^2\lambda/(2D)$ proves the bound $2\lambda/D$ for the calibrated scalar error, then functional calculus proves the matrix estimate. [Detailed proof, §§2–5](../kirchhoff-coalescent-capacity-20261203/proof.txt) · [Post v2, equilateral Weyl formula](https://arxiv.org/abs/0712.1501v2)
+
