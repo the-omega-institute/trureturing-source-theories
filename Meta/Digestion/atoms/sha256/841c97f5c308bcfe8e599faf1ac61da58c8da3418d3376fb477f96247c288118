@@ -1,0 +1,22 @@
+**Theorem 32.1 (Limiting information fraction).** In Theorem 31.1 let $\mathcal F$ be the polynomials of degree at most $m(T)$. If $m(T)\sqrt{T/A}\to\lambda\in[0,\infty]$, then $J/\|h_B\|^2\to e^{-2\lambda^2}$ uniformly over $0<B\le T/2$. For finite $\lambda$, $V_B$ attains the same leading projected information. For a fixed target risk in $(0,1/2)$ the leading repetition count is multiplied by $e^{2\lambda^2}$ relative to the known-background experiment.
+
+Take $L=T^2/A$ and $u_T(t)=e^{-(T-t)/L}$. Uniformly in all admissible drives and budgets,
+$$
+\|h_V-h_V(T)u_T\|_2=o(\mu_B d(T)\sqrt L).
+$$
+To prove this, take $t=T-Ly$ for bounded $y\ge0$. For input times $s\le T^{3/2}$ the ratio $g(T-Ly-s)/g(T-s)$ tends uniformly to $e^{-y}$ by the leading physical impulse term. Indeed the reciprocal-lag exponential difference is $yT^2/[(T-Ly-s)(T-s)]$, which tends to $y$. The later input times contribute at most $\min\{2B g(T-T^{3/2}),d(T-T^{3/2})\}$, exponentially small relative to $\mu_B d(T)$ uniformly in $B$ since $\mu_B$ is comparable to $\min(1,B/L)$. The pointwise envelope gives a uniform bound on $|h_V(t)|/(\mu_B d(T))$ by $C_2(T/t)^{5/2}e^{-A(1/t-1/T)}$. In variable $y$ this is bounded by $C_3e^{-y/2}$. Dominated convergence proves the estimate. The endpoint value of $h_B$ is asymptotic to $\mu_B d(T)$ uniformly, and its squared norm is asymptotic to $(\mu_B d(T))^2L/2$.
+
+Rescale time to $x=t/T\in[0,1]$ and put $\epsilon=T/A$. The vector is $v_\epsilon(x)=e^{-(1-x)/\epsilon}$. The orthonormal polynomials are $\sqrt{2n+1}P_n(2x-1)$, where $P_n(1)=1$. For bounded $n\sqrt\epsilon$ and bounded $y\ge0$, $P_n(1-2\epsilon y)-J_0(2n\sqrt{\epsilon y})\to0$ uniformly. This follows from the exact series with coefficients $(-1)^k\binom nk\binom{n+k}{k}$ on powers of $\epsilon y$. For each fixed $k>0$, the scaled coefficient approaches $(-1)^k(n^2\epsilon)^k/(k!)^2$ uniformly on bounded $n\sqrt\epsilon$. The bound $(2n^2\epsilon y)^k/(k!)^2$ controls the tails. Since $|P_n|$ and $|J_0|$ are at most one on the respective real domains, the projection integrals are uniformly
+$$
+\int_0^1v_\epsilon(x)P_n(2x-1)\,dx
+=\epsilon\,\big[e^{-n^2\epsilon}+o(1)\big].
+$$
+Here $\int_0^\infty e^{-y}J_0(2a\sqrt y)\,dy=e^{-a^2}$ by the absolutely integrable power series. The total squared norm is $\epsilon(1-e^{-2/\epsilon})/2$. Squaring and summing through $m$ gives the Riemann integral $\int_0^\lambda 4r e^{-2r^2}\,dr=1-e^{-2\lambda^2}$ for the projected fraction at finite $\lambda$. Monotonicity in $m$ gives projected fraction one for $\lambda=\infty$.
+
+The pointwise envelope forces $|h_V(T)|\le h_B(T)$. Orthogonal projection has norm one, so the uniform approximation gives
+$$
+\sup_V\|(I-\Pi)h_V\|_2
+=h_B(T)\|(I-\Pi)u_T\|_2+o(\|h_B\|).
+$$
+The upper bound uses the endpoint envelope and the lower bound uses $V_B$. The residual information fraction and repetition factor follow from Theorem 31.1. At infinite scaled degree the normalized information vanishes. Simultaneous hidden boundary control and the uniform limit over degenerating graph parameters remain open.
+

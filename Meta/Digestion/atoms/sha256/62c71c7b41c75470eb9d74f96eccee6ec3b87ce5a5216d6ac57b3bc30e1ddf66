@@ -1,0 +1,26 @@
+## 30. A zero-net-mass drive on the positive metric lift
+
+Use the four-vertex reflected Laplacians of §27 and their positive unit-edge lift with four degree-one tips, capacity four, core conductance matrices $B_\pm=h_\tau(L_\pm)$, and lead conductance $c=1/(2\tau)$. Start the graph at zero temperature. Drive the original tip $0$, ground two hidden tips, and impose zero flux at the remaining tip $j$. Read the integrated current at tip $0$ in additive Brownian noise of variance rate $\sigma^2>0$. The control is predictable in the observed record and a private seed. It obeys $|V|\le1$, $\int_0^T V=0$ and $\int_0^T|V|\le 2B$ on each path, with $0<B\le T/2$. Use controls for which the observation equation with the specified seed has uniqueness in law under the models in question. Discontinuous temperature pulses are permitted through the weak integrated response. [Positive metric lift, §26](PASSIVE_METRIC_GRAPH_DIFFUSION.md#26-exact-positive-spectral-lift-to-four-degree-one-tips)
+
+In Laplace variable $p$, put $z=\sqrt{\tau p}$, $w=e^{-z}$, $\mu=c(3\cosh z-2)$ and $\phi=(z/\sinh z)/(3\cosh z-2)^2$. The four-tip admittance is
+$$
+S_i=c(z/\sinh z)\big[\cosh z\,I-c(B_i+\mu I)^{-1}\big]
+=R I+\phi B_i(I+B_i/\mu)^{-1},
+\qquad R=c(z/\sinh z)\,[\cosh z-c/\mu].
+$$
+Indeed an interval of conductivity $k$ gives the conormal matrix $k(z/\sinh z)\left(\begin{smallmatrix}\cosh z&-1\\-1&\cosh z\end{smallmatrix}\right)$. The core incidence conductance is $2c$ with each loop counted twice, and a lead adds $c$, giving the indicated Schur complement. Since the reflection fixes tip $0$, the two $S_{i,00}$ coincide. Terminating at tip $j$ leaves the difference $S_{-,j0}^2/S_{-,jj}-S_{+,j0}^2/S_{+,jj}$. Each $S_i/z$ is analytic in $w$ near zero, with value $cI$, and $(S_i/z)_{j0}=(8/9)w^3B_{i,j0}+O(w^4)$. Hence the difference is $z\sum_{n\ge6}d_nw^n$, with $d_6=-K_j$ and
+$$
+K_j=\frac{64}{81c}(B_{+,j0}^2-B_{-,j0}^2).
+$$
+For the graph pair in §27, $K_j\ne0$ for all three $j$ at sufficiently small fixed $\tau$. In the centered three-dimensional coordinates $h_\tau(J)_{12}=-a+O(\tau)$, $a>0$. Reflection reverses this entry and fixes the other two coordinates in the column from tip $0$. The $j$th physical component of the signed direction has nonzero coefficient, so $B_{+,j0}-B_{-,j0}\ne0$ at sufficiently small $\tau$. Both entries are strictly negative by positivity of the lift.
+
+The step response gap is the inverse Laplace transform of $z\sum_n d_ne^{-nz}/p$:
+$$
+d(t)=\sqrt{\tau/(\pi t)}\sum_{n\ge6}d_n e^{-n^2\tau/(4t)}.
+$$
+Analyticity at $w=0$ bounds the coefficients geometrically. The series and each time derivative converge absolutely on compact positive time intervals by the Gaussian term. At sufficiently large positive $p$ the sums of absolute Laplace integrals converge geometrically. Thus the transform identifies the causal step response. Orient the labels so $d(t)>0$ for small $t$. With $A=9\tau$ and $C=|K_j|\sqrt{\tau/\pi}$,
+$$
+d(t)=C t^{-1/2}e^{-A/t}\big[1+O(e^{-13\tau/(4t)})\big].
+$$
+Its derivative $g$ is positive and increasing for sufficiently small positive time. This follows by differentiating the normally convergent series, since both the first and second derivatives of the $n=6$ term have positive leading coefficients and the $n\ge7$ terms have exponentially smaller magnitude. Extend $g$ by zero to nonpositive lag. The actual difference of integrated currents under a single realized drive is the time integral of $h_V=g*V$.
+
