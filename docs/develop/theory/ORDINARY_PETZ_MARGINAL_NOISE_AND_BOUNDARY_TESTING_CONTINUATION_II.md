@@ -2950,3 +2950,291 @@ Equivalently, under the null the threshold in (184.15) has standardized limit $\
 The family proves loss-scale testing separation with collapsing $Q$ and an actual nonreducing cut. It is not a strict-excess seed: indeed $e=2z+o(z)$ and $e^2/\Delta\to4/3$. Theorem 184.1 remains conditional on a genuine above-six input and on the stated tail budget. No uniform weighted spectral-tail theorem for the entire strict-excess class, existence of above-six seeds, or unconditional resolution of $C(2)=6$ follows. The present Jordan condition supplies an additional weighted case beyond §183; it does not remove the noncommuting obstruction of §9 without that condition or its explicit negative-part defect. These are ordinary analytic proofs, without a claim of Lean or official formal acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 185. Zero weighted tails at vanishing loss and faithful collective decision transfer
+
+This section continues §184 at Theory pin `1139f7cf894f469e63e99bc32198fa7db213643e`. Proposition 9.2 of *Ordinary Petz Marginal Noise and Boundary Testing* is the $t=1$ special case of the supported family. The additional assertions here concern $t\downarrow0$, the true-loss scale, and faithful regularizations on that scale. All logarithms are natural and all trace norms are unhalved.
+
+We use environment-first order $E\otimes R$, with $E=R=\mathbb C^2$; this is just the tensor permutation of §184. Let $T=\operatorname{Tr}_E$, $P=T\rho$, $Q=T\sigma$, $A=Q^{-1/2}PQ^{-1/2}$, $M=I_E\otimes A$, and $Y=\sqrt\sigma M\sqrt\sigma$. Keep environment level zero and send level one to an external flag, using the channel $\Lambda_J$ of §184 with $J=P_{|0\rangle}$. Put $\Pi=J\otimes I_R$ and recompute $Y_J$ from $\sigma_J=\Lambda_J\sigma$ and the actual retained pair, rather than substituting $\Lambda_JY$. Write
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q),\quad
+e=\|\rho-Y\|_1,\quad e_J=\|\rho_J-Y_J\|_1.
+$$
+The budget definitions throughout are exactly those of §184:
+$$
+u=\operatorname{Tr}\rho\Pi^\perp,\quad
+v=\operatorname{Tr}\sigma\Pi^\perp,\quad
+a_{\rm out}=\operatorname{Tr}Y\Pi^\perp,\quad
+a_{\rm in}=\operatorname{Tr}M\sigma\Pi^\perp,
+$$
+$$
+K=M\sqrt\sigma+\sqrt\sigma M,\quad \kappa=\|K_-\|_2,\quad
+b_J=2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v,\quad
+c_J=\max\{2u,2a_{\rm out}+2a_{\rm in}+\tfrac\kappa2\sqrt v\}.
+\tag{185.1}
+$$
+Here $K_-$ denotes the positive negative part and $\|\cdot\|_2$ is the Hilbert–Schmidt norm.
+
+**Theorem 185.1 (Zero-weighted-tail vanishing-loss obstruction).** There is a supported physical family with retained reference uniformly bounded below near $t=0$ and a fixed nonreducing environment cut, such that $u=a_{\rm out}=a_{\rm in}=0$ identically, while $\Delta,\Delta_J$ vanish quadratically and are strictly positive for small $t>0$. Define
+$$
+A_* =\frac2{2+\sqrt{10}},\qquad B_* =\frac2{2+\sqrt5},\qquad D_* =\frac12,
+\qquad \alpha=D_*-A_*,\quad \beta=B_*-A_*.
+\tag{185.2}
+$$
+Then $0<\beta<\alpha$, and the family has
+$$
+\Delta=L_0t^2+O(t^4),\quad \Delta_J=L_1t^2+O(t^4),\quad
+e=2\alpha t+O(t^3),\quad e_J=2\beta t+O(t^3),
+\tag{185.3}
+$$
+where the explicit coefficients below satisfy
+$$
+\begin{aligned}
+0.08103&<L_0<0.08104,&0.05603&<L_1<0.05604,\\
+0.6255&<4\alpha^2/L_0<0.6256,&
+0.5122&<4\beta^2/L_1<0.5124.
+\end{aligned}\tag{185.4}
+$$
+Thus the actual squared score strictly decreases under this cut for all sufficiently small $t>0$, although all three weighted tails vanish. Moreover,
+$$
+\frac{(\kappa/2)\sqrt v}{t^2}\longrightarrow\frac{\sqrt5}{32},
+\qquad
+\frac{\|Y-Y_J\|_1^2}{t^2}\longrightarrow4(D_*-B_*)^2>0
+\tag{185.5}
+$$
+in the common kept/flag embedding. In particular the omitted Jordan defect is of the same order as the true loss, not $o(\Delta)$.
+
+*Proof: physical states and actual returns.* On coordinates $(00,01,11)$ take
+$$
+S_t=\begin{pmatrix}2&t&0\\t&2&1\\0&1&2\end{pmatrix},\qquad
+Z_t^2=14+2t^2,\qquad 0<t\le1,
+\tag{185.6}
+$$
+and extend $S_t$ by zero on coordinate $10$. Its leading principal minors on the active subspace are $2$, $4-t^2$, and $6-2t^2$, so it is strictly positive there. Set $\sigma_t=S_t^2/Z_t^2$. Its trace is one. Its kept and discarded block numerators, and its retained reference numerator, are respectively
+$$
+C_t=\begin{pmatrix}4+t^2&4t\\4t&5+t^2\end{pmatrix},\qquad
+T_0=\operatorname{diag}(0,5),\qquad
+Q_{0,t}=C_t+T_0=\begin{pmatrix}4+t^2&4t\\4t&10+t^2\end{pmatrix}.
+\tag{185.7}
+$$
+Thus $Q_t=Q_{0,t}/Z_t^2$ tends to $\operatorname{diag}(4,10)/14>0$. Put $r_t=4+t^2$ and define retained unit vectors
+$$
+p_t=\frac{Q_{0,t}^{1/2}e_0}{\sqrt{r_t}},\quad
+z_t=\frac{C_t^{1/2}e_0}{\sqrt{r_t}},\quad
+y_t=\frac{2e_0+te_1}{\sqrt{r_t}}.
+\tag{185.8}
+$$
+Take $\rho_t=P_{|0\rangle\otimes p_t}$. Its support is in the active subspace, hence in $\operatorname{supp}\sigma_t$. Its retained state is $P_{p_t}$ and direct inversion of the actual $Q_t^{1/2}$ gives
+$$
+A_t=\frac{Z_t^2}{r_t}P_{e_0}.
+\tag{185.9}
+$$
+The two columns of $S_t$ selected by $I_E\otimes P_{e_0}$ are $S_te_{00}=2e_{00}+te_{01}$ and $S_te_{10}=0$. Consequently
+$$
+Y_t=P_{|0\rangle\otimes y_t},\qquad
+\rho_{t,J}=P_{|0\rangle\otimes p_t},\qquad
+Y_{t,J}=P_{|0\rangle\otimes z_t}.
+\tag{185.10}
+$$
+For the last identity the compressed reference is $(C_t\oplus T_0)/Z_t^2$, and $T_0^{1/2}e_0=0$. This verifies recomputation of the return and its unit trace. Both the source and old return are kept, so $u=a_{\rm out}=0$; also $a_{\rm in}=\operatorname{Tr}A_tT_0/Z_t^2=0$. The reference cross block is nonzero (its numerator is $\left(\begin{smallmatrix}0&t\\0&4\end{smallmatrix}\right)$), so the cut does not reduce the reference. At $t=1$, (185.6)–(185.10) are exactly the supported example of Proposition 9.2, with its normalization $Z_1^2=16$.
+
+*Proof: slopes and true-loss coefficients.* For a positive two-by-two matrix $H$,
+$$
+H^{1/2}=\frac{H+\sqrt{\det H}\,I}{\sqrt{\operatorname{Tr}H+2\sqrt{\det H}}}.
+$$
+It follows that the slopes (second coordinate divided by first) of $p_t,z_t,y_t$ are
+$$
+\frac{4t}{r_t+\sqrt{\det Q_{0,t}}}=A_*t+O(t^3),\qquad
+\frac{4t}{r_t+\sqrt{\det C_t}}=B_*t+O(t^3),\qquad D_*t.
+\tag{185.11}
+$$
+The inequalities $0<A_*<B_*<D_*$ follow immediately from $2<\sqrt5<\sqrt{10}$. For positive-first-coordinate real unit vectors with slopes $h,k$, the unhalved projector distance is
+$$
+\frac{2|h-k|}{\sqrt{(1+h^2)(1+k^2)}}.
+\tag{185.12}
+$$
+This proves the residual expansions in (185.3) and the benchmark-distance limit in (185.5).
+
+Both the joint source and retained source are pure, so their entropy terms cancel in the loss. The reference normalization logarithms also cancel. Therefore the exact losses are
+$$
+\Delta_t=\langle p_t,\log Q_{0,t}\,p_t\rangle
+ -\langle \widetilde p_t,2\log S_t\,\widetilde p_t\rangle,
+\qquad
+\Delta_{t,J}=\langle p_t,(\log Q_{0,t}-\log C_t)p_t\rangle,
+\tag{185.13}
+$$
+where $\widetilde p_t=(p_{t,0},p_{t,1},0)$ in the active three coordinates, and the logarithm of $S_t$ is taken on that positive subspace.
+
+For $x\ne v$, define the scalar divided differences
+$$
+L(x,v)=\frac{\log(v/x)}{v-x},\qquad
+U(x,v)=\frac{L(x,v)-1/x}{v-x}.
+$$
+The verifiable coefficient formulas are
+$$
+\begin{aligned}
+F(v)&=\frac14+16U(4,v)+8A_*L(4,v)+A_*^2\log(v/4),\\
+G&=\sum_{v\in\{1,3\}}\big[U(2,v)+2A_*L(2,v)+A_*^2\log(v/2)\big],\\
+L_0&=F(10)-G,\qquad L_1=F(10)-F(5).
+\end{aligned}\tag{185.14}
+$$
+Here is a derivation, including the state normalization contribution. If
+$H(t)=H_0+tV+t^2W$ is positive near zero, the contour-resolvent expansion of $f(H(t))$ gives, in an eigenbasis of $H_0$, first coefficient $f^{[1]}(x_i,x_j)V_{ij}$ and second coefficient
+$$
+f^{[1]}(x_i,x_j)W_{ij}
++\sum_k f^{[2]}(x_i,x_k,x_j)V_{ik}V_{kj}.
+\tag{185.15}
+$$
+Indeed these terms are the contour integrals of $RVR$, $RWR$, and $RVRVR$ with $R=(z-H_0)^{-1}$; their scalar integrals are the indicated divided differences, including repeated nodes. For $f=\log$, $f^{[2]}(x,v,x)=U(x,v)$.
+
+For $H(t)=\left(\begin{smallmatrix}4+t^2&4t\\4t&v+t^2\end{smallmatrix}\right)$ and the normalized vector $p_t=e_0+A_*te_1-\tfrac12A_*^2t^2e_0+O(t^3)$, the $00$ log coefficient is $1/4+16U(4,v)$; the first off-diagonal coefficient contributes $8A_*L(4,v)$ to the expectation; the vector's quadratic contribution is $A_*^2(\log v-\log4)$. Thus the expectation is $\log4+F(v)t^2+O(t^4)$ for $v=10,5$.
+
+For $S_0$, the vector $e_{00}$ has eigenvalue $2$ and the complementary $(01,11)$ block has eigenvalues $1,3$. The vector $e_{01}$ has squared overlap $1/2$ with each complementary eigenspace. The perturbation couples $e_{00}$ to $e_{01}$ with coefficient one, and there is no quadratic matrix term. Applying (185.15) with $f=2\log$ gives the $00$ coefficient $\sum_{v=1,3}U(2,v)$. The state/matrix cross coefficient is $2A_*\sum_{v=1,3}L(2,v)$, and the normalized-state contribution is $A_*^2\sum_{v=1,3}\log(v/2)$. Their sum is $G$. At zero this expectation is $2\log2=\log4$, so the constant terms cancel in (185.13). All these scalar expectations are analytic near zero. Conjugation by reflection of the first active coordinate changes $t$ to $-t$ and sends the source vector to its negative reflected vector; hence the expectations are even. This proves the $O(t^4)$ remainders and (185.3), with the coefficients (185.14).
+
+*Exact interval certification.* Use rational interval arithmetic. For $m=5,10$, integer square root at scale $10^{25}$ brackets $\sqrt m$ with width $10^{-25}$. For positive rational $q$, put $z=(q-1)/(q+1)$; then
+$$
+\log q=2\sum_{j=0}^{89}\frac{z^{2j+1}}{2j+1}+R,
+\qquad |R|\le\frac{2|z|^{181}}{181(1-z^2)}.
+\tag{185.16}
+$$
+This follows by integrating the geometric series for $2/(1-z^2)$ or summing the absolute tail. Every denominator interval is checked not to contain zero. Multiplication encloses all endpoint products (including the use of `square`), so dependence can widen an interval but cannot invalidate it. The strict rational containment assertions prove (185.4), rather than relying on rounded floating-point samples.
+
+Evaluating (185.14) with these intervals gives the four strict enclosures in (185.4).
+In particular $L_0,L_1>0$, and the disjoint score intervals imply $e_J^2/\Delta_J<e^2/\Delta$ for all sufficiently small positive $t$.
+
+*Proof: Jordan scale.* From (185.9), the only nonzero block of $K_t$ is on $(00,01)$ and is
+$$
+\frac{Z_t}{r_t}\begin{pmatrix}4&t\\t&0\end{pmatrix}.
+$$
+Its eigenvalues are $(Z_t/r_t)(2\pm\sqrt{4+t^2})$, so
+$$
+\kappa_t=\frac{Z_t}{r_t}(\sqrt{4+t^2}-2),\quad
+v_t=\frac5{Z_t^2},\quad
+\frac{\kappa_t}{2}\sqrt{v_t}
+=\frac{\sqrt5}{2r_t}(\sqrt{4+t^2}-2)
+=\frac{\sqrt5}{32}t^2+O(t^4).
+\tag{185.17}
+$$
+This proves (185.5). In particular $K_t$ is not positive for $t>0$; positivity cannot be inferred from the zero weighted tails. $\square$
+
+**Theorem 185.2 (Loss-scale collective decisions and faithful transfer).** Let $N=N(t)$ be positive integers with $N\Delta_t\to\ell\in(0,\infty)$, and put $X=\ell/L_0$. Let
+$$
+O_{N,t}=(\rho_t^{\otimes N},Y_t^{\otimes N}),\qquad
+C_{N,t}=(\rho_{t,J}^{\otimes N},Y_{t,J}^{\otimes N}).
+$$
+For a fixed prior $\pi\in(0,1)$ on the first hypothesis, their optimal collective binary Bayes errors tend respectively to
+$$
+\mathcal B_\alpha(X,\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-\alpha^2X}}}{2},\qquad
+\mathcal B_\beta(X,\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-\beta^2X}}}{2}.
+\tag{185.18}
+$$
+The compressed limit is strictly larger. With directed full-trace deficiency defined by
+$$
+\delta(U\to V)=\inf_{\Gamma\ {\rm CPTP}}\max_{i=0,1}\|\Gamma(U_i)-V_i\|_1,
+$$
+where each channel is common to the two hypotheses and may act collectively on all copies, the limits are
+$$
+\delta(O_{N,t}\to C_{N,t})\longrightarrow0,\qquad
+\delta(C_{N,t}\to O_{N,t})\longrightarrow
+\sqrt{1-e^{-\alpha^2X}}-\sqrt{1-e^{-\beta^2X}}>0.
+\tag{185.19}
+$$
+There is also a family with both joint states faithful, the same fixed cut, $u,a_{\rm out},a_{\rm in}=o(\Delta)$, the same two quadratic loss coefficients and score limits, and exactly the limits (185.18)–(185.19) when its own original loss satisfies $N\Delta\to\ell$. Thus smallness of just these three weighted tails relative to the true loss does not suffice for vanishing two-way collective simulation error on bounded positive total-loss windows.
+
+*Proof: pure collective experiments and attainability.* By (185.3), $Nt^2\to X$ and $N\to\infty$. If
+$$
+c_h(t)=|\langle p_t,y_t\rangle|,\qquad c_d(t)=|\langle p_t,z_t\rangle|,
+$$
+then (185.11) gives
+$$
+c_h(t)^2=1-\alpha^2t^2+O(t^4),\qquad
+c_d(t)^2=1-\beta^2t^2+O(t^4).
+$$
+Taking logarithms yields $c_h(t)^{2N}\to e^{-\alpha^2X}$ and $c_d(t)^{2N}\to e^{-\beta^2X}$, since $Nt^4\to0$. The two pure-state Helstrom formula is $(1-\sqrt{1-4\pi(1-\pi)c^{2N}})/2$, proving (185.18) for the actual optimal collective POVMs. Its strict comparison follows from $0<\beta<\alpha$ and $X>0$.
+
+For all sufficiently small $t>0$, $0<c_h(t)<c_d(t)<1$. The pure CPTP attainability theorem in §10.3 of the first volume, applied to overlaps $c_h(t)^N,c_d(t)^N$, gives the exact finite-copy identities
+$$
+\delta(O_{N,t}\to C_{N,t})=0,\qquad
+\delta(C_{N,t}\to O_{N,t})=
+\sqrt{1-c_h(t)^{2N}}-\sqrt{1-c_d(t)^{2N}}.
+\tag{185.20}
+$$
+For clarity, the first equality is realized by mapping the two original pure vectors isometrically to the compressed vectors tensored with two ancilla vectors of overlap $(c_h/c_d)^N$, and tracing out the ancilla; matching Gram matrices proves the isometry. For the reverse optimizer, use the orthonormal sum/difference encodings $U,V$ of the compressed and original pairs. In those coordinates the two states are $(I\pm s_a X+aZ)/2$ on input and $(I\pm s_b X+bZ)/2$ on target, where $a=c_d^N$, $b=c_h^N$, $s_x=\sqrt{1-x^2}$. Apply $W\mapsto qW+(1-q)XWX$ with $q=(1+b/a)/2$. It fixes the $X$ coefficient and changes $aZ$ to $bZ$. Each output error is $s_b-s_a$ in full trace norm. Extend to the full carriers by sending the complement of the pair span to any fixed density, as in §10.3. These are genuine common CPTP maps; their errors attain the lower bound from contraction of the pair contrast and the triangle inequality. Thus (185.19) concerns optimal collective simulators, not just the prescribed environment compressor. Taking limits in (185.20) proves it.
+
+*Proof: an explicit faithful regularization.* Put $\varepsilon=t^4$ and define
+$$
+W_{t,\varepsilon}=\|S_t+\varepsilon I_4\|_2^2
+=14+2t^2+12\varepsilon+4\varepsilon^2,\qquad
+\sigma_{t,\varepsilon}=\frac{(S_t+\varepsilon I_4)^2}{W_{t,\varepsilon}},\quad
+Q_{t,\varepsilon}=T\sigma_{t,\varepsilon}.
+$$
+Let
+$$
+p_{t,\varepsilon}=\frac{Q_{t,\varepsilon}^{1/2}e_0}
+ {\sqrt{(Q_{t,\varepsilon})_{00}}},\qquad
+\rho_{t,\varepsilon}=(1-\varepsilon)P_{|0\rangle\otimes p_{t,\varepsilon}}
+ +\varepsilon\sigma_{t,\varepsilon}.
+\tag{185.21}
+$$
+For small $t>0$, both joint states are strictly positive: the reference root is strictly positive, and the source dominates $\varepsilon\sigma_{t,\varepsilon}$. Their actual likelihood is exactly
+$$
+A_{t,\varepsilon}=
+\frac{1-\varepsilon}{(Q_{t,\varepsilon})_{00}}P_{e_0}+\varepsilon I_R.
+\tag{185.22}
+$$
+The retained reference retains a uniform positive floor.
+
+Here are explicit blocks and tails, avoiding any appeal to a generic square-root continuity bound at a singular matrix. Put
+$$
+H_{t,\varepsilon}=\begin{pmatrix}2+\varepsilon&t\\t&2+\varepsilon\end{pmatrix},\quad
+C_{t,\varepsilon}=H_{t,\varepsilon}^2+\operatorname{diag}(0,1),\quad
+T_\varepsilon=\operatorname{diag}(\varepsilon^2,1+(2+\varepsilon)^2),
+$$
+$$
+r_{t,\varepsilon}=(2+\varepsilon)^2+t^2+\varepsilon^2.
+$$
+The kept and flag blocks of the compressed reference are $C_{t,\varepsilon}/W_{t,\varepsilon}$ and $T_\varepsilon/W_{t,\varepsilon}$, and $(Q_{t,\varepsilon})_{00}=r_{t,\varepsilon}/W_{t,\varepsilon}$. Its exact flag root before scalar normalization is
+$\operatorname{diag}(\varepsilon,\sqrt{1+(2+\varepsilon)^2})$. Substitution into the budget definitions gives
+$$
+\begin{aligned}
+v_{t,\varepsilon}&=\frac{\varepsilon^2+1+(2+\varepsilon)^2}{W_{t,\varepsilon}},\\
+u_{t,\varepsilon}&=\varepsilon v_{t,\varepsilon},\\
+a_{{\rm out},t,\varepsilon}=a_{{\rm in},t,\varepsilon}
+&=\frac{(1-\varepsilon)\varepsilon^2}{r_{t,\varepsilon}}
+ +\varepsilon v_{t,\varepsilon}=O(\varepsilon).
+\end{aligned}\tag{185.23}
+$$
+Indeed the pure-likelihood contribution to the original return is
+$$
+\frac{1-\varepsilon}{r_{t,\varepsilon}}
+\bigl(|(2+\varepsilon)e_{00}+te_{01}\rangle
+\langle(2+\varepsilon)e_{00}+te_{01}|+\varepsilon^2P_{e_{10}}\bigr),
+$$
+and its mixture contribution is $\varepsilon\sigma_{t,\varepsilon}$. For the compressed return replace the kept ket by the embedded $C_{t,\varepsilon}^{1/2}e_0$ and the tail projector by $P_{f0}$; its mixture contribution is $\varepsilon\sigma_{t,\varepsilon,J}$. This proves the tail identities and shows directly that each regularized source and each return differs from its pure predecessor at the same $t$ by $O(\varepsilon)$ in full trace norm. The positive kept square root and retained square root are uniformly smooth here, so their changes are $O(\varepsilon)$; the explicit flag root shows that no $O(\sqrt\varepsilon)$ loss enters these estimates.
+
+For completeness the two true losses obey, uniformly for small $t$,
+$$
+\Delta_{t,\varepsilon}-\Delta_t=O(\varepsilon|\log\varepsilon|),\qquad
+\Delta_{t,\varepsilon,J}-\Delta_{t,J}=O(\varepsilon|\log\varepsilon|).
+\tag{185.24}
+$$
+To verify this at the singular predecessor, expand relative entropy as $-S(\rho)-\operatorname{Tr}\rho\log\sigma$. On the fixed active three-dimensional subspace, $S_t$ has a uniform positive floor near $t=0$, so the regularized reference logarithm there changes by $O(\varepsilon)$. The pure source in (185.21) stays on that subspace and moves by $O(\varepsilon)$. The pure predecessor has no component on the kernel. The mixed-source contribution has weight $\varepsilon$ and logarithm bounded by $O(1+|\log\varepsilon|)$, since the smallest regularized reference eigenvalue is $\varepsilon^2/W_{t,\varepsilon}$. The same argument applies after compression: the kept reference is uniformly positive, the pure source is kept, and the flag eigenvalues have minimum $\varepsilon^2/W_{t,\varepsilon}$. The source entropies change by $O(\varepsilon|\log\varepsilon|)$ by the fixed-dimensional entropy modulus. Finally, both retained states move by $O(\varepsilon)$, the retained reference has a uniform floor, and the retained source entropy has the same entropy modulus. Subtracting the retained relative entropy proves (185.24).
+
+With $\varepsilon=t^4$, (185.24) is $o(t^2)$. Thus both faithful losses have the coefficients $L_0,L_1$ in (185.3), each tail in (185.23) is $o(\Delta_{t,\varepsilon})$, and the $O(\varepsilon)$ residual perturbations preserve the two score limits and their strict ordering. If $N\Delta_{t,\varepsilon}\to\ell$, then $Nt^2\to X$ and $N\varepsilon\to0$. Telescoping tensor products gives, for each of the four source/return states $W$,
+$$
+\|W_{t,\varepsilon}^{\otimes N}-W_t^{\otimes N}\|_1
+\le N\|W_{t,\varepsilon}-W_t\|_1=O(N\varepsilon)=o(1).
+\tag{185.25}
+$$
+Helstrom's formula transfers the optimal Bayes limits. For directed deficiency, if the maximal per-hypothesis changes of two experiments are $d_U,d_V$, contraction and the triangle inequality bound the change in every channel objective by $d_U+d_V$. Taking infima, and interchanging the perturbed and original experiments, proves the same bound for the absolute change in deficiency. Apply this with (185.25) to transfer both limits (185.19). In particular the strictly positive reverse limit survives optimization over every collective CPTP simulator in the faithful model. $\square$
+
+**Three-to-two environment cut.** Embed the supported example by adjoining a zero third environment level and send the full complement of level zero to one flag. Isometric inclusion preserves both Umegaki entropies and the ordinary return. The compressed reference and source are exactly the preceding kept and flagged blocks. For the faithful version use $S_t+\varepsilon I_6$ before normalization, with $S_t$ extended by zero. The extra environment level adds $\varepsilon^2 I_R$ to the unnormalized flagged reference. Its square root before scalar normalization is
+$$
+\operatorname{diag}\bigl(\sqrt{2}\varepsilon,\sqrt{1+(2+\varepsilon)^2+\varepsilon^2}\bigr).
+$$
+The total reference normalization changes by $O(\varepsilon)$ and the reference on the old three-dimensional active space retains its positive spectral floor. The kept and flag root formulas, the entropy estimates in (185.24), and tensor telescoping thus give the same limits for this three-to-two channel with faithful source and reference. Its discarded masses satisfy $u,a_{\rm out},a_{\rm in}=O(\varepsilon)$, and the Jordan matrix changes by $O(\varepsilon)$ in Hilbert–Schmidt norm.
+
+Both score limits lie below one. General above-six compression and the conjecture $C(2)=6$ remain open. The quadratic coefficients, collective limits and faithful transfer were checked in independent analytic review. Lean formalization remains open.
+
+## 追加锚（本行以下为增补区）
