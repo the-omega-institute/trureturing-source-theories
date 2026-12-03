@@ -1,0 +1,27 @@
+**Sequential conditioning for arbitrary Borel policies.** Give $B$ its uniform prior and fix the independent seed. The first age is fixed; condition on its raw reply before fixing the second chosen age. That age is constant on this first-reply slice. Sequential coarea for these two smooth frozen observations yields, on almost every final fibre, density proportional to
+$$
+\frac1{|\det\partial_p F|}\,du,
+$$
+where $u$ is its designated free coordinate and $F$ is the frozen raw pair. Equivalently, the coarea density is $d\mathcal H^1/\sqrt{\det(DF\,DF^\ast)}$ before this parameterization. Only observations with fixed ages are differentiated. No derivative of a Borel policy, or smoothness of the complete adaptive transcript map, is used. Causality ensures that equal frozen replies give the same selected ages and stopping decisions, so there is no further parameter-dependent restriction inside that fibre. Sorting the ages for analysis only permutes the frozen rows.
+
+The observation normalizations preserve this conditional formula. For the late pair the absolute reply-change determinant is
+$$
+\left|\det\frac{\partial(A,B)}{\partial(f(t_1),f(t_2))}\right|
+ =\frac1{(t_2-t_1)f(t_1)f(t_2)}.
+$$
+It is positive and constant on each frozen fibre, hence cancels in its normalized conditional density. The mixed logarithm and early affine calibrations have the same property, as do §55's linear transformations. Thus (56.8) may be used in the posterior calculation even though the experiment uses actual raw matrix replies.
+
+Let $L$ be the side length of $B$. Pivot injectivity bounds the total admissible free-coordinate length by $L$. The conditional density is therefore at least $a_-/(La_+)$ wherever the fibre lies in $B$. Every fibre meeting $B_{1/2}$ contains the segment in (56.9). For any estimate $a$, the triangle inequality gives
+$$
+\int_{-\delta}^{\delta}|Q(X(h))-a|\,dh\ge\frac{\Omega}{4\delta}.
+$$
+Its conditional absolute risk is at least $a_-\Omega/(4La_+\delta)$. The probability that the reached fibre meets $B_{1/2}$ is at least $\pi(B_{1/2})=1/8$. Averaging and then integrating the independent seed proves (56.1), for example with
+$$
+c_B=\frac{a_-\Omega}{32La_+\delta}>0.
+$$
+This is an existential constant; no numerical value is claimed.
+
+Repeated exact queries add no information. Runs with fewer distinct ages can be measurably padded to two using unused ages from a fixed countable positive list, while retaining the original estimator and stopping transcript. Finally, an exact-query policy can generate independent additive noise internally and execute the noisy policy on the simulated replies. Its risk is identical to the noisy experiment, so the same bound follows. Known additive references and known row calibrations can likewise be incorporated into the causal rules. $\square$
+
+The theorem closes the infinite-age boundary for $q=2$, extending §55's bounded-window floor. It is stronger than atomless conditional targets or zero probability of exact recovery in §53: neither alone supplies a positive infimum of absolute risk over policies. The two-atom proof uses the late limit $(\alpha(s),\log w)$ and the explicit mixed-fibre formula (56.7); it does not resolve the higher-atom late-age hierarchy. The [unrestricted-age two-atom proof](../kirchhoff-two-atom-unrestricted-ages-20261204/proof.txt) supplies the companion argument. This is an ordinary analytic proof, not a Lean/kernel certification.
+

@@ -1,0 +1,24 @@
+**One bounded age and one late age.** For $0<t_1\le H_0$, use Gaussian periodization, remove the known mass constant and positive scalar row factor, and divide the remaining early row by $z=e^{-1/(2Dt_1)}$. Its test is
+$$
+h_z(\lambda)=\sum_{n\ge1}z^{n^2-1}T_n(1-\lambda/D),
+\qquad h_0(\lambda)=1-\lambda/D.
+$$
+This is an invertible affine change of the early scalar reply at each positive age. The early family extends continuously in $C^2$ to $t_1=0$, with $h_z-h_0=O(z^3)$. Gaussian decay dominates the spectral derivatives of the Chebyshev polynomials. Each test is analytic in $\lambda$ on a neighborhood of the spectral interval, bounded at $\lambda=0$, and strictly decreasing: for positive ages this follows from §51.1 with the stationary row, and at zero from slope $-1/D$. No analyticity in physical time at zero is asserted.
+
+Normalize the late reply by $-\log f_\vartheta(t_2)/t_2$. Its $C^2$ limit is $\alpha(s)$, with error $O(1/t_2)$ by (56.5). The limiting pair is
+$$
+(\alpha(s),m_t),\qquad m_t=w h_t(s)+(1-w)h_t(r),\quad 0\le t\le H_0.
+$$
+Its $(s,w)$ pivot determinant is $\alpha'(s)[h_t(s)-h_t(r)]$, uniformly positive. On a frozen fibre, $s$ and $N=h_t(s)-m_t>0$ are fixed, and
+$$
+\frac{Q-Q_{\rm fixed}}{\kappa_f}
+=\frac1s+N\frac{1/r-1/s}{h_t(s)-h_t(r)}. \tag{56.7}
+$$
+If constant on a nonempty interval, the quotient would be a nonzero constant, forcing $h_t(r)=a+b/r$ with $b\ne0$. Spectral analyticity extends the identity throughout $0<r<D$, contradicting boundedness at zero. This also proves nonconstancy at $t=0$.
+
+Choose a finite $H_1>H_0$ large enough for uniform mixed pivot invertibility on a preliminary box. Compactify the mixed designs by
+$$
+(t_1,1/t_2)\in[0,H_0]\times[0,1/H_1].
+$$
+The normalized maps extend continuously in $C^2$ to this compact rectangle. At $1/t_2=0$, (56.7) proves nonconstancy. At finite positive ages it is §51.3; at $t_1=0$ and finite $t_2$ it is §55's mixed first-cosine/finite-age limiting system. These cover every boundary of this compact family.
+

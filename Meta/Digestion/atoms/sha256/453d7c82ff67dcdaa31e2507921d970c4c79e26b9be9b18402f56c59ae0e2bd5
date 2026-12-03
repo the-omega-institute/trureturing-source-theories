@@ -1,0 +1,24 @@
+**Two late ages: logarithmic slope and intercept.** On the preliminary box, $\alpha'>0$ and $\alpha(r)-\alpha(s)$ has a positive lower bound. Factoring the principal slow image yields
+$$
+\log f_\vartheta(t)=\log w-t\alpha(s)+e_t(\vartheta),
+\qquad
+\|e_t\|_{C^2}+\|\partial_t e_t\|_{C^2}\le Ce^{-ct} \tag{56.5}
+$$
+for all sufficiently large $t$. Every other image has a uniform positive exponent gap; the gaps grow quadratically in the image index. Normal convergence permits two chart derivatives and one time derivative. Their polynomial factors are absorbed by reducing $c>0$.
+
+For any ordered distinct ages $t_1<t_2$, define
+$$
+A=\frac{\log f_\vartheta(t_1)-\log f_\vartheta(t_2)}{t_2-t_1},
+\qquad B=\log f_\vartheta(t_1)+t_1A.
+$$
+The fundamental theorem of calculus applied also after each chart derivative gives
+$$
+\|A-\alpha(s)\|_{C^2}\le Ce^{-ct_1},\qquad
+\|B-\log w\|_{C^2}\le C(1+t_1)e^{-ct_1}. \tag{56.6}
+$$
+These bounds are uniform over **every** $t_2>t_1$, including arbitrarily close pairs and unbounded spacings or ratios. Use pivot $(s,w)$, with $r$ free. The limiting pivot matrix is $\operatorname{diag}(\alpha'(s),1/w)$, uniformly invertible. Along its fibres,
+$$
+\frac{dQ}{dr}=-\kappa_f\frac{1-w}{r^2},
+$$
+whose absolute value is uniformly positive. Consequently, for all $t_1\ge H_0$ with a sufficiently large finite $H_0$, the normalized maps have uniform pivot inverses and a uniform nonzero target derivative along their fibres.
+
