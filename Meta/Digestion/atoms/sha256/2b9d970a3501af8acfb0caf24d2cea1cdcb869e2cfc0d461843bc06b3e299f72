@@ -1,0 +1,26 @@
+**Theorem 14.3 (Return finiteness and complete finite enumeration).** Given any semialgebraic target $T\subseteq[0,1]^2$ by a finite Boolean formula of polynomial signs and equalities with effectively given real algebraic coefficients, it is decidable whether
+
+$$
+\mathcal R(T)=\{n\in\mathbb Z_{\ge0}:(x_n,y_n)\in T\}
+$$
+
+is finite or unbounded. In the finite case an exact finite horizon cutoff and the entire sorted list $\mathcal R(T)$ can be returned.
+
+*Proof.* Nonempty two-dimensional interior gives unbounded returns by Haar empirical distribution in Lemma 2.2: an interior box has positive Haar measure and positive limiting visit frequency. For empty interior, the reduction of Theorem 12.1 covers every possible hit by the zeros of finitely many nonzero defining or square-boundary polynomials. It then gives a computable direct horizon bound $N_0$ and finitely many critical lines at fixed positive discrepancies covering all later hits. For coefficients in an effective algebraic extension $E/K$, expand each candidate polynomial in a $K$-basis of $E$; at orbit points in $K^2$, its vanishing forces each coefficient polynomial over $K$ to vanish. Choose a nonzero coefficient polynomial for the covering argument of Theorem 10.1. Keep the original algebraic Boolean formula and the critical-line equality in all terminal tests. These are coverings, so extraneous candidates produce no false returns.
+
+Apply Lemma 14.2 to every critical terminal subproblem. If any has unbounded returns, so does $T$. Otherwise all have exclusive finite path-length bounds; choose $B\ge1$ at least their maximum, or $B=1$ if there are no critical subproblems. The exact inverse update (8.2), for source horizon $n\ge1$, gives
+
+$$
+n^+=35(n-1)-6h+6q+r\le35n+7\le42n.
+$$
+
+Seeds have horizon at most $6$, so every accepted critical path of length less than $B$ has horizon at most $6\cdot42^{B-1}$. Consequently
+
+$$
+H=\max\{N_0,\ 6\cdot42^{B-1}\}                              \tag{14.3}
+$$
+
+is a certified inclusive finite cutoff: no hit has $n>H$. Enumerate direct horizons through $N_0$ (including zero) and every seed path of length less than its applicable finite bound, reconstruct its exact integer horizon and test the original formula. Sort and deduplicate the union. The covering and length bounds prove this list equals $\mathcal R(T)$; alternatively exact enumeration through $H$ gives the same list. No general complexity bound is claimed beyond the rational affine subclasses of §9. For a geometric singleton, injectivity of $x_n=\{n\theta\}$ shows that this procedure returns either no horizon or its unique horizon. $\square$
+
+This continuation develops the supplied research note `semialgebraic-return-finiteness.txt` (3 December 2026). The read-only independent review under `return-finiteness-audit/consensus-rnd/sshx/3089ac4071a400c256223b80/attempt-1` approved the cycle, limit-set, endpoint and cutoff arguments; its independent exact arithmetic replay compared 12,001 horizons and 1,746 inverse edges, including finite and unbounded physical strict-segment examples. That finite replay corroborates the proofs above. Existing authorship and licenses remain as attributed in §12. Meyerovitch–Young Question 6.1 still asks for finite-time exact computation and $\mathbb Q(\sqrt2)$ membership of the asymptotic offline value for arbitrary primitive input graphs, with whole Alice and Bob walks and free Bob endpoints. This section decides exact return times only on the already specified physical zero-start tight trajectory of Proposition 5.1; it does not resolve that general question. General Q6.1 and formalization of this continuation remain outstanding.
+

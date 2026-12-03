@@ -433,3 +433,72 @@ Initialize the priority queue with the six seeds and retain only the smallest ho
 Each settled state is expanded once. A label stored by the queue extends a path of settled predecessors and has at most the number of graph states inverse steps. In each step the bit length grows by at most a constant, so this algorithm has the same singly exponential bound for exact earliest reconstruction. Independent exact replay of the numerical-label search and the ordered breadth-first search agreed on 84 critical target and rectangle pairs.
 
 ## 追加锚（本行以下为增补区）
+
+## 14. Finite versus unbounded exact semialgebraic returns
+
+Continue on the unique physical zero-start trajectory of Lemma 8.1, with literal representatives in $[0,1)^2$, $K=\mathbb Q(\sqrt2)$ and $\lambda=\delta^2\in(0,1)$. The results below extend the exact terminal-hit decision of §§8–13, published in [Theory #271](https://github.com/the-omega-institute/trureturing-source-theories/pull/271) at revision `f3fe698b3a972cbac95c04476ce4dc935f561720`. A target is tested only at its return horizon. Path length always counts inverse-graph edges; seeds have length zero.
+
+**Lemma 14.1 (Cycles and graph-directed tail limits).** Fix a discrepancy bound $k\ge1$ and the finite graph of Theorem 9.2, refined by any finite collection of terminal cuts in $K$ as in Theorem 11.2. Delete states inaccessible from the six seeds and let $M$ be the number of remaining states. For acceptance by whole states, including retained singleton cells, accepted horizons are unbounded exactly when a directed cycle can reach an accepting state; otherwise every accepted path has length less than $M$. For every remaining state define
+
+$$
+A_v=\bigcap_{m\ge0}\overline{\{e:\ e\text{ is attained by a seed path of length at least }m\text{ ending at }v\}}\ \subseteq[0,1].
+$$
+
+Call $v$ surviving if a directed cycle can reach it. Then $A_v$ is nonempty compact exactly for surviving $v$, and on those states
+
+$$
+A_v=\bigcup_{\substack{w\to v\\w\text{ surviving}}}\phi_{w\to v}(A_w),\qquad
+\phi_{w\to v}(e)=\lambda e+b_{w\to v},\quad b_{w\to v}\in K.       \tag{14.1}
+$$
+
+Both extrema of every nonempty $A_v$ lie in $K$. If $(a,b)$ misses $A_v$, either endpoint that belongs to $A_v$ lies in $K$.
+
+*Proof.* Whole-cell legality makes every seed path, including any finite number of repetitions of a directed cycle followed by a fixed suffix, an actual horizon by Lemma 8.2. Each edge strictly increases that horizon. Conversely any path of at least $M$ edges repeats a state, giving a cycle with a suffix to its endpoint. There are only finitely many bounded-length paths, so unbounded path lengths and unbounded horizons are equivalent. This proves the cycle criterion and, by nested compactness in $[0,1]$, the assertion about nonempty $A_v$.
+
+Extending paths whose lengths tend to infinity proves the inclusion from right to left in (14.1). For the reverse inclusion, approximate a point of $A_v$ by terminal errors of paths of lengths tending to infinity. A subsequence has a fixed final edge; compactness supplies a convergent subsequence of its predecessor errors. The predecessor lengths still tend to infinity, so their limit belongs to $A_w$. Continuity proves (14.1), even when a limit lies on an excluded cell boundary.
+
+For each surviving state choose once an incoming edge attaining its minimum in (14.1). Because all maps increase, that minimum is the image of the predecessor minimum. Following these fixed choices backwards repeats a state. On the resulting cycle its minimum solves $a=\lambda^d a+B$ with $d\ge1$ and $B\in K$, hence $a=B/(1-\lambda^d)\in K$. Back-substitution proves the claim for every minimum; maxima are identical. Expanding (14.1) to depth $d$ gives finitely many compact pieces $\phi_{\rm path}(A_w)$ with extrema in $K$ and diameter at most $\lambda^d$. If $a\in A_v$ and $(a,b)$ misses $A_v$, choose $d$ with $\lambda^d<b-a$. A piece containing $a$ cannot jump to $b$ and has no point in $(a,b)$, so its maximum is $a\in K$. The other endpoint uses a minimum. $\square$
+
+**Lemma 14.2 (Terminating cover decision and exact finite length bound).** At fixed discrepancy, every real algebraic semialgebraic terminal test can be classified as having unbounded accepted horizons or finitely many, with an effective exclusive bound on the accepted path lengths in the latter case.
+
+*Proof.* Use (9.2) and exact univariate algebraic root isolation as in Theorem 11.2. Put every terminal endpoint in $K$ into the finite pullback partition. Restrictions from such endpoints select accepting cells, retaining equality cells exactly when required; they never delete intermediate graph paths. Whole-cell and singleton acceptance is settled by Lemma 14.1, with exclusive bound $M$ in the finite case. A singleton outside $K$ is unreachable because every actual error is in $K$; inclusion at any non-$K$ endpoint can likewise be replaced by exclusion. After enforcing the $K$ sides by terminal cells, each remaining interval test at a state has the form $e\in I=(\alpha,\beta)$ with endpoints outside $K$. A missing far endpoint can be replaced by a real algebraic endpoint outside both $K$ and $[0,1]$. This also treats mixed endpoints.
+
+For a nonsurviving terminal state every path already has length less than $M$. For a surviving state $v$, if $I$ meets $A_v$, openness and the definition of $A_v$ give actual accepted paths of arbitrarily large lengths. Otherwise Lemma 14.1 prevents contact at $\alpha$ or $\beta$, so compactness gives $\operatorname{dist}(A_v,\overline I)>0$.
+
+For $L\ge0$, enumerate all directed paths of length $L$ ending at $v$ whose initial state survives, and form the finite outer cover
+
+$$
+U_v(L)=\bigcup_{\substack{w\overset{L}{\longrightarrow}v\\w\text{ surviving}}}\phi_{\rm path}([0,1]).                  \tag{14.2}
+$$
+
+Iteration of (14.1) proves $A_v\subseteq U_v(L)$. Every constituent cylinder interval has diameter $\lambda^L$ and contains the image of some point in the nonempty $A_w$, hence a point of $A_v$. Thus every point of $U_v(L)$ is within $\lambda^L$ of $A_v$. Test by exact algebraic comparisons whether an individual cylinder lies wholly inside $I$, or whether $U_v(L)\cap\overline I=\varnothing$. The former certifies unbounded returns. If $A_v\cap I\ne\varnothing$, sufficiently small cylinders containing an interior point give the former certificate; otherwise positive separation eventually gives the latter. Increasing $L$ therefore terminates.
+
+For a negative certificate at depth $L$, no accepted path has length at least $L+M$. Indeed, remove the last $L$ edges of such a path. Its prefix has at least $M$ edges and repeats a state, so its endpoint $w$ survives. The remaining suffix puts the actual terminal error in a cylinder of $U_v(L)$, contradicting the certificate. This proves the exclusive bound $L+M$. Taking the maximum of the finitely many terminal bounds and enumerating all shorter seed paths gives the complete finite set after exact terminal testing and horizon deduplication. One representative per state would not suffice for this enumeration. The actual error partition remains $[0,1)$: its endpoint $1$ is allowed in limits and covers, never as an actual singleton state. $\square$
+
+**Theorem 14.3 (Return finiteness and complete finite enumeration).** Given any semialgebraic target $T\subseteq[0,1]^2$ by a finite Boolean formula of polynomial signs and equalities with effectively given real algebraic coefficients, it is decidable whether
+
+$$
+\mathcal R(T)=\{n\in\mathbb Z_{\ge0}:(x_n,y_n)\in T\}
+$$
+
+is finite or unbounded. In the finite case an exact finite horizon cutoff and the entire sorted list $\mathcal R(T)$ can be returned.
+
+*Proof.* Nonempty two-dimensional interior gives unbounded returns by Haar empirical distribution in Lemma 2.2: an interior box has positive Haar measure and positive limiting visit frequency. For empty interior, the reduction of Theorem 12.1 covers every possible hit by the zeros of finitely many nonzero defining or square-boundary polynomials. It then gives a computable direct horizon bound $N_0$ and finitely many critical lines at fixed positive discrepancies covering all later hits. For coefficients in an effective algebraic extension $E/K$, expand each candidate polynomial in a $K$-basis of $E$; at orbit points in $K^2$, its vanishing forces each coefficient polynomial over $K$ to vanish. Choose a nonzero coefficient polynomial for the covering argument of Theorem 10.1. Keep the original algebraic Boolean formula and the critical-line equality in all terminal tests. These are coverings, so extraneous candidates produce no false returns.
+
+Apply Lemma 14.2 to every critical terminal subproblem. If any has unbounded returns, so does $T$. Otherwise all have exclusive finite path-length bounds; choose $B\ge1$ at least their maximum, or $B=1$ if there are no critical subproblems. The exact inverse update (8.2), for source horizon $n\ge1$, gives
+
+$$
+n^+=35(n-1)-6h+6q+r\le35n+7\le42n.
+$$
+
+Seeds have horizon at most $6$, so every accepted critical path of length less than $B$ has horizon at most $6\cdot42^{B-1}$. Consequently
+
+$$
+H=\max\{N_0,\ 6\cdot42^{B-1}\}                              \tag{14.3}
+$$
+
+is a certified inclusive finite cutoff: no hit has $n>H$. Enumerate direct horizons through $N_0$ (including zero) and every seed path of length less than its applicable finite bound, reconstruct its exact integer horizon and test the original formula. Sort and deduplicate the union. The covering and length bounds prove this list equals $\mathcal R(T)$; alternatively exact enumeration through $H$ gives the same list. No general complexity bound is claimed beyond the rational affine subclasses of §9. For a geometric singleton, injectivity of $x_n=\{n\theta\}$ shows that this procedure returns either no horizon or its unique horizon. $\square$
+
+This continuation develops the supplied research note `semialgebraic-return-finiteness.txt` (3 December 2026). The read-only independent review under `return-finiteness-audit/consensus-rnd/sshx/3089ac4071a400c256223b80/attempt-1` approved the cycle, limit-set, endpoint and cutoff arguments; its independent exact arithmetic replay compared 12,001 horizons and 1,746 inverse edges, including finite and unbounded physical strict-segment examples. That finite replay corroborates the proofs above. Existing authorship and licenses remain as attributed in §12. Meyerovitch–Young Question 6.1 still asks for finite-time exact computation and $\mathbb Q(\sqrt2)$ membership of the asymptotic offline value for arbitrary primitive input graphs, with whole Alice and Bob walks and free Bob endpoints. This section decides exact return times only on the already specified physical zero-start tight trajectory of Proposition 5.1; it does not resolve that general question. General Q6.1 and formalization of this continuation remain outstanding.
+
+## 追加锚（本行以下为增补区）

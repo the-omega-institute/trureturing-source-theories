@@ -1,0 +1,21 @@
+**Lemma 14.1 (Cycles and graph-directed tail limits).** Fix a discrepancy bound $k\ge1$ and the finite graph of Theorem 9.2, refined by any finite collection of terminal cuts in $K$ as in Theorem 11.2. Delete states inaccessible from the six seeds and let $M$ be the number of remaining states. For acceptance by whole states, including retained singleton cells, accepted horizons are unbounded exactly when a directed cycle can reach an accepting state; otherwise every accepted path has length less than $M$. For every remaining state define
+
+$$
+A_v=\bigcap_{m\ge0}\overline{\{e:\ e\text{ is attained by a seed path of length at least }m\text{ ending at }v\}}\ \subseteq[0,1].
+$$
+
+Call $v$ surviving if a directed cycle can reach it. Then $A_v$ is nonempty compact exactly for surviving $v$, and on those states
+
+$$
+A_v=\bigcup_{\substack{w\to v\\w\text{ surviving}}}\phi_{w\to v}(A_w),\qquad
+\phi_{w\to v}(e)=\lambda e+b_{w\to v},\quad b_{w\to v}\in K.       \tag{14.1}
+$$
+
+Both extrema of every nonempty $A_v$ lie in $K$. If $(a,b)$ misses $A_v$, either endpoint that belongs to $A_v$ lies in $K$.
+
+*Proof.* Whole-cell legality makes every seed path, including any finite number of repetitions of a directed cycle followed by a fixed suffix, an actual horizon by Lemma 8.2. Each edge strictly increases that horizon. Conversely any path of at least $M$ edges repeats a state, giving a cycle with a suffix to its endpoint. There are only finitely many bounded-length paths, so unbounded path lengths and unbounded horizons are equivalent. This proves the cycle criterion and, by nested compactness in $[0,1]$, the assertion about nonempty $A_v$.
+
+Extending paths whose lengths tend to infinity proves the inclusion from right to left in (14.1). For the reverse inclusion, approximate a point of $A_v$ by terminal errors of paths of lengths tending to infinity. A subsequence has a fixed final edge; compactness supplies a convergent subsequence of its predecessor errors. The predecessor lengths still tend to infinity, so their limit belongs to $A_w$. Continuity proves (14.1), even when a limit lies on an excluded cell boundary.
+
+For each surviving state choose once an incoming edge attaining its minimum in (14.1). Because all maps increase, that minimum is the image of the predecessor minimum. Following these fixed choices backwards repeats a state. On the resulting cycle its minimum solves $a=\lambda^d a+B$ with $d\ge1$ and $B\in K$, hence $a=B/(1-\lambda^d)\in K$. Back-substitution proves the claim for every minimum; maxima are identical. Expanding (14.1) to depth $d$ gives finitely many compact pieces $\phi_{\rm path}(A_w)$ with extrema in $K$ and diameter at most $\lambda^d$. If $a\in A_v$ and $(a,b)$ misses $A_v$, choose $d$ with $\lambda^d<b-a$. A piece containing $a$ cannot jump to $b$ and has no point in $(a,b)$, so its maximum is $a\in K$. The other endpoint uses a minimum. $\square$
+

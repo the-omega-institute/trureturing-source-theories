@@ -1,0 +1,16 @@
+**Lemma 14.2 (Terminating cover decision and exact finite length bound).** At fixed discrepancy, every real algebraic semialgebraic terminal test can be classified as having unbounded accepted horizons or finitely many, with an effective exclusive bound on the accepted path lengths in the latter case.
+
+*Proof.* Use (9.2) and exact univariate algebraic root isolation as in Theorem 11.2. Put every terminal endpoint in $K$ into the finite pullback partition. Restrictions from such endpoints select accepting cells, retaining equality cells exactly when required; they never delete intermediate graph paths. Whole-cell and singleton acceptance is settled by Lemma 14.1, with exclusive bound $M$ in the finite case. A singleton outside $K$ is unreachable because every actual error is in $K$; inclusion at any non-$K$ endpoint can likewise be replaced by exclusion. After enforcing the $K$ sides by terminal cells, each remaining interval test at a state has the form $e\in I=(\alpha,\beta)$ with endpoints outside $K$. A missing far endpoint can be replaced by a real algebraic endpoint outside both $K$ and $[0,1]$. This also treats mixed endpoints.
+
+For a nonsurviving terminal state every path already has length less than $M$. For a surviving state $v$, if $I$ meets $A_v$, openness and the definition of $A_v$ give actual accepted paths of arbitrarily large lengths. Otherwise Lemma 14.1 prevents contact at $\alpha$ or $\beta$, so compactness gives $\operatorname{dist}(A_v,\overline I)>0$.
+
+For $L\ge0$, enumerate all directed paths of length $L$ ending at $v$ whose initial state survives, and form the finite outer cover
+
+$$
+U_v(L)=\bigcup_{\substack{w\overset{L}{\longrightarrow}v\\w\text{ surviving}}}\phi_{\rm path}([0,1]).                  \tag{14.2}
+$$
+
+Iteration of (14.1) proves $A_v\subseteq U_v(L)$. Every constituent cylinder interval has diameter $\lambda^L$ and contains the image of some point in the nonempty $A_w$, hence a point of $A_v$. Thus every point of $U_v(L)$ is within $\lambda^L$ of $A_v$. Test by exact algebraic comparisons whether an individual cylinder lies wholly inside $I$, or whether $U_v(L)\cap\overline I=\varnothing$. The former certifies unbounded returns. If $A_v\cap I\ne\varnothing$, sufficiently small cylinders containing an interior point give the former certificate; otherwise positive separation eventually gives the latter. Increasing $L$ therefore terminates.
+
+For a negative certificate at depth $L$, no accepted path has length at least $L+M$. Indeed, remove the last $L$ edges of such a path. Its prefix has at least $M$ edges and repeats a state, so its endpoint $w$ survives. The remaining suffix puts the actual terminal error in a cylinder of $U_v(L)$, contradicting the certificate. This proves the exclusive bound $L+M$. Taking the maximum of the finitely many terminal bounds and enumerating all shorter seed paths gives the complete finite set after exact terminal testing and horizon deduplication. One representative per state would not suffice for this enumeration. The actual error partition remains $[0,1)$: its endpoint $1$ is allowed in limits and covers, never as an actual singleton state. $\square$
+
