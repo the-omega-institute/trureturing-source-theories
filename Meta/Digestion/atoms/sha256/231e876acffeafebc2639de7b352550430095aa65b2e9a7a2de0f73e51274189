@@ -1,0 +1,32 @@
+**定理 5.1 (Open-itinerary rank-one certificate).** In the original offline game, let Alice be any finite primitive directed multigraph and Bob complete on two states. The payoff matrices have entries in $K=\mathbb Q(\sqrt2)$, and both Bob endpoints are free. Suppose every nonconstant uncut branch is a translation on its closed guard, with shift in $L(\alpha+\mathbb Z)$ for supplied $L>0$ in $K$ and irrational $\alpha\in K\cap(0,1)$. Treat each constant branch as a reset. Uncut rewards are arbitrary elements of $K$. If one open phase itinerary gives a nonempty max-plus product that is additive rank one on its rectangular support, then the value and eventual periodic attainment are computable. The algorithm also terminates automatically for single-vertex Alice when a supplied invariant interval containing the zero score difference has width less than $2L$.
+
+*Proof.* Use the exact two-state score-difference recurrence of the assignment-threshold continuation §63. Write $x=x_{\min}+L(k+t)$ with bounded integer heights $k$, and record Alice vertices and heights as tracks. The actual closed no-clipping transfer $M(t)$ uses the maximum uncut gain over eligible edges between each pair of tracks. Every uncut move induces the same rotation $R(t)=\{t+\alpha\}$, and the transfer is constant on each open phase cell. Literal cut values are evaluated separately.
+
+The rotation word is effectively uniformly recurrent on its open factors. Its Boolean support products decide whether an empty-support generic factor exists, by the monadic second-order criterion of Muchnik, Pritykin and Semenov. An empty factor recurs on every generic tail. Any infinite closed-guard uncut path eventually avoids the finite set of cuts, so a uniformly recurring empty factor precludes it. Compactness gives bounded uncut lifespan in that branch. Exact closed phase tests find a lifespan bound. The finitely many reset outputs then yield a finite score graph and an exact cycle-mean calculation.
+
+In the unbounded branch every generic product is nonempty. A rank-one matrix has entries $P_{ij}=a_i+b_j$ with $-\infty$ allowed for missing rows and columns. Its product with matrices $C,D$ on either side has entries
+
+$$
+(CPD)_{ij}=\max_k(C_{ik}+a_k)+\max_l(b_l+D_{lj}).
+$$
+
+The certified factor occurs inside every sufficiently long generic product by uniform recurrence. Hence every such product is rank one on its own support. With one Alice vertex and width less than $2L$, there is an open phase interval with at most one available height. A generic product of two steps through that interval has at most one intermediate track. Nonemptiness gives the required rank-one factor.
+
+Normalize the all-zero row after the preceding $N$ transfers, for a common effective rank-one length $N$, to obtain a row $p(t)$ of maximum zero. Every surviving row through that product has the same normalized shape. Comparing the $N+1$ product with its last $N$ factors therefore gives
+
+$$
+p(t) M(t)=\rho(t)+p(Rt).
+$$
+
+The shape $p$, including its support, and the scalar reward $\rho$ have finite open-cell data. The mean $\mu=\int\rho$ belongs to $K$. Uniform rotation averages, a bounded startup of $N$ steps on each generic stretch, and finitely many literal cut hits give the uniform no-clipping asymptotics $U_n/n\to\mu$. Here $U_n$ is the best no-clipping reward over physical words and virtual starts. Each $U_n$ is computable on the finite open cells and at all closed singleton phases. The bounded comparison to actual zero-start free-endpoint minima gives $V\ge\mu$.
+
+Apply the scalar jump argument of Theorem 2.1 to $\rho-\mu$. An unbalanced orbit-class jump sum gives unbounded positive centered sums, hence a witnessed physical rate above $\mu$ after a bounded primitive connector. With balanced jumps there is a field-valued piecewise-affine primitive $u$ with $\rho-\mu=u-u\circ R$ off the cuts. For each fixed reset seed, explicitly simulate through its last exceptional cut hit plus $N$ steps. A surviving row thereafter has best reward $n\mu+C-u(t_n)+p_i(t_n)$ on each supported track $i$. Combine that reward only with the actual strict final resets available on the track. The centered first-reset gains are affine on their eligible open cells. Density computes their exact suprema from the one-sided limits. The finite prefix and constant affine pieces determine attainment.
+
+At matching reset profiles the computed suprema can be independently approximated by actual returns. A positive-total cycle gives a witnessed rate $r_0>\mu$. Without one, cycle deletion and the uniform upper bound on centered no-clipping reward give $V=\mu$. A zero-total cycle using attained arcs is exactly the criterion for eventual periodic attainment at that value. Every eventually periodic word needs infinitely many resets because an uncut period has irrational phase advance.
+
+With a witnessed $r_0>\mu$, find a horizon $m$ with $U_m/m<r_0$. Splitting actual returns into no-clipping blocks of this length and a bounded remainder gives a finite duration cutoff for every simple reset cycle above an intermediate rate. The enumerated maximum is attained and equals $V$, by cycle deletion with bounded initial and terminal pieces. All rewards use actual elapsed edges. $\square$ [Full proof](../q61-weighted-one-factor-20261204/proof.txt)
+
+**Example 5.2.** For $\alpha=\sqrt2-1$ and $L=1$, take one Alice vertex and shifts $\alpha-1,\alpha,\alpha+1$ with uncut rewards $0,0,1$. Clip the three translated scores to $[0,3/2]$, $[0,1]$, and $[0,10/7]$, respectively. These are three actual payoff matrices with distinct clipping widths. All three have open uncut guards, and open upper targets at phases in $(0,1/10)$ are absent from every positive-length uncut product. The highest shift can be used without clipping at every visit to $[0,10/7-\sqrt2]$, using the negative shift on the next step to return to the lower height. The exact no-clipping rate is $10/7-\sqrt2$. The clipping reward inequality gives the full value $(2-\sqrt2)/2$, attained by repeating the highest shift. [Exact matrices and calculation](../q61-weighted-one-factor-20261204/proof.txt)
+
+The unrestricted finite alphabets of Question 6.1 remain open. [Meyerovitch–Young, v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1)
+
