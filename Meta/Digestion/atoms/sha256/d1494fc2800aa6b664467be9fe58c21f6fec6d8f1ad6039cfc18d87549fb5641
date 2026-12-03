@@ -1,0 +1,21 @@
+## 20. Quantum support testing, matched marginals and exact recovery rank
+
+This append-only continuation of §19 is based on Theory `dev` revision `3f00557e814ed31588f56f8b8e3ec5d77a57fb4c`. Its supplied source is `quantum-recovery-support-and-minimum-kraus-rank.txt` (2026-12-03), all nine proof sections, assembled here by Codex. Theorem 19.5 supplies the classical fixed-input recovery experiment and support-endpoint interpretation; the quantum experiment below is defined separately, with the true physical $XY$ marginal as input. No preceding theorem is restated or changed. External research priority for the rank, testing and stability conclusions remains unclaimed. These are ordinary mathematical proofs, with formalization and freezing left to the main repository; earlier authorship, source metadata and licenses are retained.
+
+All spaces are nonzero finite-dimensional complex Hilbert spaces; $n\ge1$ is an integer, logarithms are natural, and channels are completely positive and trace preserving (CPTP) on the full matrix algebra. Write $\tau$ for a density operator, or $|\tau\rangle\langle\tau|$ when its defining unit vector is displayed. For an arbitrary joint channel $\mathcal R:Y^{\otimes n}\to Y^{\otimes n}Z^{\otimes n}$ set
+
+$$
+\sigma_{\mathcal R}=(\mathrm{id}_{X^{\otimes n}}\otimes\mathcal R)(\tau_{XY}^{\otimes n}),\qquad
+\alpha_n(T)=1-\operatorname{Tr}(T\tau^{\otimes n}),\qquad
+\beta_n(T)=\sup_{\mathcal R}\operatorname{Tr}(T\sigma_{\mathcal R}),\quad 0\preceq T\preceq I.
+$$
+
+Thus $T$ accepts the true state and $I-T$ is the other effect. No product, covariance, label-preservation or output-$XY$ constraint is imposed on this full joint channel class. Rank constraints and output-marginal constraints will always be stated explicitly. Kraus rank means the minimum number of Kraus operators representing the channel on every input matrix. The finite representation dependency is [Watrous, Theorems 2.22, 2.26 and Corollary 2.27](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Library/Quantum/watrous2018theory.md#complete-channel-representations), implemented in [FiniteKrausRepresentation](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Foundation/FiniteKrausRepresentation.md). That Blueprint uses output-first Choi coordinates; our input-first coordinates below differ by a tensor swap. Throughout,
+
+$$
+D(\rho,\omega)=\tfrac12\|\rho-\omega\|_1,\qquad
+F_{\mathrm{sq}}(\rho,\omega)=\|\sqrt\rho\sqrt\omega\|_1^2.
+$$
+
+The distance convention agrees with [FiniteTraceDistance, Definition 1.11](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Foundation/FiniteTraceDistance.md); for a pure target $F_{\mathrm{sq}}(\tau,\sigma)=\operatorname{Tr}(\tau\sigma)$. A subscript on $I$ denotes its space, $\|\cdot\|_{\mathrm{op}}$ is operator norm, and $\|\cdot\|_F$ is Frobenius norm.
+

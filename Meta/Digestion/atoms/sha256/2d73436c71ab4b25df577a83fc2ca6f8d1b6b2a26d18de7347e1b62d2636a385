@@ -1,0 +1,18 @@
+**Theorem 20.3 (Tetrahedral recovery and exponential exact rank).** For uniform $p_i=1/4$ take the qubit vectors
+
+$$
+z_1=(1,0),\qquad z_{k+2}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3}),\quad k=0,1,2.
+$$
+
+The unique optimal Gram matrix is $G$, its value is $1/2$, and its rank is two. On $n$ copies the unique optimal Gram is $G^{\otimes n}$, the value is $2^{-n}$, and the minimum Kraus rank for exact attainment is $2^n$.
+
+Proof. Direct summation gives $\sum_i|z_i\rangle\langle z_i|=2I_2$ and $|G_{ij}|^2=1/3$ for $i\ne j$. The four projector vectors have Hilbert–Schmidt Gram $(2/3)I_4+(1/3)\mathbf1\mathbf1^\mathsf T$, which is invertible. They therefore span the four-dimensional real space $\operatorname{Herm}(2)$. Let $W$ have row $i$ equal to $\langle z_i|$, so $G=WW^\dagger$ and $W^\dagger W=2I_2$. For any feasible $Q$,
+
+$$
+\operatorname{Tr}(GQ)\le2\operatorname{Tr}Q\le8.
+$$
+
+Equality is attained by $Q=G$. Equality in the first inequality implies that the range of $Q$ lies in $\operatorname{Ran}W$: for two positive matrices, trace-zero product forces their positive square-root compression to vanish. Thus $Q=WLW^\dagger$ for a positive $L$. Unit diagonal says $\langle z_i|L|z_i\rangle=1$ for every $i$. The spanning property forces $L=I_2$, establishing uniqueness.
+
+For tensor strings put $m_n=4^n$ and $d_n=2^n$. The tensor frame has frame operator $d_nI_{d_n}$, and its projectors span $\operatorname{Herm}(d_n)$: tensor products of a real Hermitian basis are a real Hermitian basis, as seen from their nondegenerate Hilbert–Schmidt pairing. The same range and diagonal argument with $W^{\otimes n}$ proves uniqueness. The uniform-weight score is $m_n^{-2}\operatorname{Tr}(G^{\otimes n}Q)$; its maximum is $d_n/m_n=2^{-n}$. Apply Theorem 20.2 for the rank lower bound. Tensoring the two-Kraus realization attains that bound.
+

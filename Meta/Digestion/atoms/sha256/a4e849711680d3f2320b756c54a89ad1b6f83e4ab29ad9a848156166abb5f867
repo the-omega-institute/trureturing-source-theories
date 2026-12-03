@@ -1,0 +1,28 @@
+**Theorem 20.2 (General Gram formula and exact Kraus realization).** Let $m\ge1$, let $p_i>0$ with $\sum_i p_i=1$, and choose unit vectors $z_i\in Z$ for $1\le i\le m$. Give $X$ and $Y$ exactly these orthonormal basis labels, and set
+
+$$
+|\tau\rangle=\sum_i\sqrt{p_i}|i\rangle_X|i\rangle_Y|z_i\rangle_Z,\quad
+G_{ij}=\langle z_i|z_j\rangle,\quad D_p=\operatorname{diag}(p_i),\quad
+\tau_{XY}=\sum_{ij}\sqrt{p_ip_j}G_{ji}|ii\rangle\langle jj|.
+$$
+
+The full CPTP support optimum is
+
+$$
+w=\max_{Q\succeq0,\ Q_{ii}\le1}\operatorname{Tr}(D_pGD_pQ)
+=\max_{Q\succeq0,\ Q_{ii}=1}\operatorname{Tr}(D_pGD_pQ).
+$$
+
+The minimum Kraus rank among maximizing channels equals the minimum rank of an optimal correlation matrix $Q$. The same statements hold on $n$ copies with $p^{\otimes n}$ and $G^{\otimes n}$, for arbitrary joint channels.
+
+Proof. For any complete Kraus family $K_a:Y\to YZ$, put $a_{ai}=\langle i,z_i|K_a|i\rangle$ and $Q_{ij}=\sum_a a_{ai}\overline{a_{aj}}$. Expanding the actual $XY$ input and the target overlap gives
+
+$$
+\operatorname{Tr}(\tau\sigma_{\mathcal R})
+=\sum_{ij}p_ip_jG_{ji}Q_{ij}=\operatorname{Tr}(D_pGD_pQ).
+$$
+
+The matrix $Q$ is positive with rank no larger than the number of Kraus operators; completeness gives $Q_{ii}\le\sum_a\|K_a|i\rangle\|^2=1$. Adding $\operatorname{diag}(1-Q_{ii})$ keeps positivity and increases the objective by $\sum_i p_i^2(1-Q_{ii})$, so every maximum has unit diagonal.
+
+Conversely factor any correlation matrix of rank $r$ as $Q=AA^\dagger$ with $r$ columns, write $A_{ia}=a_{ai}$, and define $K_a|i\rangle=a_{ai}|i,z_i\rangle$. The vectors $|i,z_i\rangle$ are orthonormal in $i$, so $\sum_aK_a^\dagger K_a=I_Y$, and these operators realize the displayed payoff. Their column independence gives exactly Kraus rank $r$: the Choi matrix is the sum of their vectorized outer products, of rank $r$, and any Kraus representation is such a factorization. An optimal physical channel with any diagonal deficit would produce a Gram value strictly below the maximum by the preceding diagonal completion. Thus its Gram has unit diagonal and optimal value, proving both rank inequalities. Tensor-string labels give the identical argument without any factorization assumption on the channel.
+

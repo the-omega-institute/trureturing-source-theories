@@ -1,0 +1,34 @@
+**Theorem 20.4 (Sharp isometry loss, its rate and minimal labels).** For any uniform-weight Gram family the best single-Kraus, hence isometric, score is
+
+$$
+V_1=\frac1{m^2}\max_{\|v\|=1}\left(\sum_i|\langle z_i|v\rangle|\right)^2.
+$$
+
+For the one-copy tetrahedral family this is $(2+\sqrt3)/8<1/2$. For its $n$-copy family,
+
+$$
+\frac\pi4\,2^{-n}\le V_1^{(n)}<2^{-n}.
+$$
+
+Consequently the isometry and unrestricted support-payoff exponential rates both equal $\log2$, although their exact thresholds differ. Four labels are minimal for an isometry loss in a uniform-weight Gram family.
+
+Proof. A one-Kraus channel yields $Q=aa^\dagger$ with $|a_i|\le1$. Maximizing $a^\dagger Ga$ on these disks permits every $|a_i|=1$: with all other coordinates fixed it is convex in the real and imaginary parts of one coordinate, so its maximum on that disk has a boundary representative. Such a vector gives the physical isometry $|i\rangle\mapsto a_i|i,z_i\rangle$. Since $a^\dagger Ga=\|W^\dagger a\|^2$, directional duality and independent phase alignment give the displayed formula.
+
+For the tetrahedron put $x_i=|\langle z_i|v\rangle|^2$. Tightness gives $\sum_i x_i=2$. In Bloch coordinates $x_i=(1+r_i\cdot r)/2$ with $\|r\|=\|r_i\|=1$. The overlaps give $r_i\cdot r_j=-1/3$ for $i\ne j$, hence $\sum_i r_i=0$ and $\sum_i r_ir_i^\mathsf T=(4/3)I_3$. Therefore $\sum_i x_i^2=4/3$. Define the quadratic
+
+$$
+h(x)=\frac14+\frac32(\sqrt3-1)x+\left(\frac94-\frac{3\sqrt3}{2}\right)x^2.
+$$
+
+It satisfies $h(1/3)=1/\sqrt3$, $h'(1/3)=\sqrt3/2$ and $h(1)=1$. Hermite interpolation gives $\sqrt x-h(x)=f'''(\xi)(x-1/3)^2(x-1)/6\le0$ for $0<x\le1$, since $f'''(x)=3/(8x^{5/2})>0$; continuity covers zero. The two moments fix $\sum_i h(x_i)=1+\sqrt3$. At $v=z_1$ the values are $(1,1/3,1/3,1/3)$, attaining the majorant. Hence $V_1=(1+\sqrt3)^2/16=(2+\sqrt3)/8$.
+
+In complex dimension $d\ge2$, Haar-uniform unit $v$ has $|\langle z_i|v\rangle|^2\sim\operatorname{Beta}(1,d-1)$, with density $(d-1)(1-x)^{d-2}$. Integration gives
+
+$$
+\mathbb E|\langle z_i|v\rangle|=\frac{\sqrt\pi}{2}\frac{\Gamma(d)}{\Gamma(d+1/2)}\ge\frac{\sqrt\pi}{2\sqrt d}.
+$$
+
+The inequality follows from $\Gamma(d+1/2)/\Gamma(d)=\mathbb E\sqrt T\le\sqrt d$ for a unit-scale gamma variable $T$ of shape $d$. The maximum sum of absolute overlaps is at least its mean, giving $V_1\ge\pi/(4d)$. Use $d=2^n$; the strict upper bound follows from the unique rank-$2^n$ optimum in Theorem 20.3 and compactness of the phase set.
+
+For minimality, the reusable dependency is the nonstrict Li–Tam complex bound $r^2\le m$ ([Library note, Theorem 1(b) and Corollary 2(a), p. 904](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Library/Convexity/litam1994extremecorrelation.md); [CommutingRandomUnitaryRecovery, `extreme_rank_sq_le` and `phase_gram_max`](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Recovery/CommutingRandomUnitaryRecovery.md)). Explicitly, if $Q=AA^\dagger$ has full column rank $r$ and $r^2>m$, the real map $H\mapsto\operatorname{diag}(AHA^\dagger)$ from $\operatorname{Herm}(r)$ has a nonzero kernel element. Small $\epsilon>0$ makes $A(I\pm\epsilon H)A^\dagger$ distinct correlation matrices with midpoint $Q$, so $Q$ is not extreme. A linear objective on the compact correlation set has an extreme maximizer (its maximizing exposed face has an extreme point). For $m\le3$ its rank must be one. Theorem 20.2 then gives an isometric optimum. This uses the existing correlation-matrix result, without identifying the present physical input with the different random-unitary experiment.
+

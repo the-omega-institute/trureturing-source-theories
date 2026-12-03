@@ -1,0 +1,26 @@
+**Theorem 20.9 (Exact preservation of the physical output $XY$ marginal).** In Theorem 20.2 impose the additional constraint $\operatorname{Tr}_Z\sigma_{\mathcal R}=\tau_{XY}$. Let $\mathcal C$ be the connected components of the graph with edges $G_{ij}\ne0$, and put $M_c=\sum_{i\in c}p_i|z_i\rangle\langle z_i|$. The exact support optimum is
+
+$$
+w_{\mathrm{pres}}=\sum_{c\in\mathcal C}\|M_c\|_{\mathrm{op}}^2.
+$$
+
+For a connected uniform tight frame of dimension $d$, the $n$-copy optimum is $d^{-2n}$. Its full finite-sample curves are those of Theorem 20.8 with $V=d^{-2n}$, without a rank constraint. Hence both the zero-first-error endpoint and the symmetric exponent are $2\log d$. The tetrahedral and the Weyl constructions have connected graphs.
+
+Proof. Take a Stinespring isometry $U:Y\to YZE$. Conditioning the preserved $XY$ output on $X=i$ gives the pure $Y$ state $|i\rangle\langle i|$. Since $p_i>0$, this forces $U|i\rangle=|i\rangle|w_i\rangle_{ZE}$ with unit $w_i$. The coefficient between $|ii\rangle$ and $|jj\rangle$ in the output marginal equals its input coefficient times $\langle w_j|w_i\rangle$. Whenever $G_{ij}\ne0$, preservation therefore forces $\langle w_j|w_i\rangle=1$, hence $w_i=w_j$. The vector is constant on each connected component. Writing $\rho_c$ for the unnormalized $XY$ block of $\tau_{XY}$ on $c$, every possible recovered state has the form
+
+$$
+\sigma=\sum_c\rho_c\otimes\theta_c
+$$
+
+for states $\theta_c$ on $Z$. Conversely, measuring only the orthogonal component subspaces of $Y$ and appending $\theta_c$ preserves the input: different component blocks were already incoherent. Such states are therefore physically attainable. Expanding the target overlap in one block gives
+
+$$
+\langle\tau|(\rho_c\otimes\theta_c)|\tau\rangle
+=\sum_{i,j\in c}p_ip_j\langle z_j|z_i\rangle\langle z_i|\theta_c|z_j\rangle
+=\operatorname{Tr}(\theta_c M_c^2).
+$$
+
+Choosing a top eigenvector of each $M_c$ proves the operator-norm formula.
+
+For a connected tight frame $M=I_d/d$, so the value is $d^{-2}$. Its tensor overlap graph stays connected: change one coordinate at a time along a one-copy path, keeping all other coordinates fixed, whose self-overlaps are one. Thus the formula applies on every tensor power. Appending $I_{d^n}/d^n$ is an admissible recovery. The Schmidt coefficients of $|\tau\rangle^{\otimes n}$ across $X^nY^n:Z^n$ are all $d^{-n/2}$, so its output $\tau_{XY}^{\otimes n}\otimes I_{d^n}/d^n$ has the target vector as eigenvector of eigenvalue $d^{-2n}$. It consequently dominates $d^{-2n}\tau^{\otimes n}$. Scaled support effects attain the bound, and the proof of the three testing curves in Theorem 20.8 applies. Finally informationally complete frame projectors cannot have a disconnected overlap graph: different components would span orthogonal subspaces and all projectors would be block diagonal, failing to span the off-diagonal Hermitian matrices. This covers the Weyl family; the tetrahedral overlaps are all nonzero directly.
+

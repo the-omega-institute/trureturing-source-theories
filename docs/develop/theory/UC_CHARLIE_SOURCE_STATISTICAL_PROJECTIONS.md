@@ -1734,3 +1734,397 @@ For small $\epsilon$ with $p_\epsilon<m_R$, use the randomized lower-count thres
 The author/reviewer inputs for this continuation are `support-preserving-multipartite-rates.txt`, `multipartite-type-fibers-and-noisy-descent.txt`, `conditional-independence-testing-and-recovery-endpoint.txt` and `rare-support-opening-recovery-rates.txt` (2026-12-03), assembled here by Codex; Lemma 19.1 uses their posterior construction in place of analytic descent. The cited local Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 extracts were read for sampling and attribution scope. External priority remains unclaimed. This is an ordinary mathematical source continuation, with no new UC-network reduction or formal-verification assertion. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
 
 ## 追加锚（本行以下为增补区）
+
+## 20. Quantum support testing, matched marginals and exact recovery rank
+
+This append-only continuation of §19 is based on Theory `dev` revision `3f00557e814ed31588f56f8b8e3ec5d77a57fb4c`. Its supplied source is `quantum-recovery-support-and-minimum-kraus-rank.txt` (2026-12-03), all nine proof sections, assembled here by Codex. Theorem 19.5 supplies the classical fixed-input recovery experiment and support-endpoint interpretation; the quantum experiment below is defined separately, with the true physical $XY$ marginal as input. No preceding theorem is restated or changed. External research priority for the rank, testing and stability conclusions remains unclaimed. These are ordinary mathematical proofs, with formalization and freezing left to the main repository; earlier authorship, source metadata and licenses are retained.
+
+All spaces are nonzero finite-dimensional complex Hilbert spaces; $n\ge1$ is an integer, logarithms are natural, and channels are completely positive and trace preserving (CPTP) on the full matrix algebra. Write $\tau$ for a density operator, or $|\tau\rangle\langle\tau|$ when its defining unit vector is displayed. For an arbitrary joint channel $\mathcal R:Y^{\otimes n}\to Y^{\otimes n}Z^{\otimes n}$ set
+
+$$
+\sigma_{\mathcal R}=(\mathrm{id}_{X^{\otimes n}}\otimes\mathcal R)(\tau_{XY}^{\otimes n}),\qquad
+\alpha_n(T)=1-\operatorname{Tr}(T\tau^{\otimes n}),\qquad
+\beta_n(T)=\sup_{\mathcal R}\operatorname{Tr}(T\sigma_{\mathcal R}),\quad 0\preceq T\preceq I.
+$$
+
+Thus $T$ accepts the true state and $I-T$ is the other effect. No product, covariance, label-preservation or output-$XY$ constraint is imposed on this full joint channel class. Rank constraints and output-marginal constraints will always be stated explicitly. Kraus rank means the minimum number of Kraus operators representing the channel on every input matrix. The finite representation dependency is [Watrous, Theorems 2.22, 2.26 and Corollary 2.27](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Library/Quantum/watrous2018theory.md#complete-channel-representations), implemented in [FiniteKrausRepresentation](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Foundation/FiniteKrausRepresentation.md). That Blueprint uses output-first Choi coordinates; our input-first coordinates below differ by a tensor swap. Throughout,
+
+$$
+D(\rho,\omega)=\tfrac12\|\rho-\omega\|_1,\qquad
+F_{\mathrm{sq}}(\rho,\omega)=\|\sqrt\rho\sqrt\omega\|_1^2.
+$$
+
+The distance convention agrees with [FiniteTraceDistance, Definition 1.11](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Foundation/FiniteTraceDistance.md); for a pure target $F_{\mathrm{sq}}(\tau,\sigma)=\operatorname{Tr}(\tau\sigma)$. A subscript on $I$ denotes its space, $\|\cdot\|_{\mathrm{op}}$ is operator norm, and $\|\cdot\|_F$ is Frobenius norm.
+
+**Theorem 20.1 (The support endpoint over all joint channels).** Let $\Pi$ be the support projection of any $\tau_{XYZ}$ and let $w=\max_{\mathcal R}\operatorname{Tr}(\Pi\sigma_{\mathcal R})$ on one copy. Then
+
+$$
+\min_{T:\alpha_n(T)=0}\beta_n(T)=w^n.
+$$
+
+In particular zero first error under the budget $\beta_n\le e^{-nR}$ is possible exactly for $R\le-\log w$, including equality, with $-\log0=+\infty$.
+
+Proof. If $\operatorname{Tr}((I-T)\tau^{\otimes n})=0$, positivity implies $(I-T)\Pi^{\otimes n}=0$. Self-adjointness kills both cross blocks, so $T\succeq\Pi^{\otimes n}$. Consequently the least worst acceptance is obtained by the support effect itself.
+
+Here is the positive-payoff product argument, including the physical input. Purify $\tau_{XY}$ as $\sum_i|u_i\rangle_{XE}|i\rangle_Y$ and define $V|i\rangle=|u_i\rangle$. For a one-copy effect $P$ on $X$ and the channel output $O=YZ$, the input-first Choi matrix and its positive payoff coefficient are
+
+$$
+J_{\mathcal R}=\sum_{ij}|i\rangle\langle j|\otimes\mathcal R(|i\rangle\langle j|),\quad
+C=(V^\dagger\otimes I_O)(P\otimes I_E)(V\otimes I_O)\succeq0.
+$$
+
+In this formula the middle operator is reordered to the factor order $X,E,O$. Expanding matrix units shows that retaining the purifying $E$ gives $(V\otimes I_O)J_{\mathcal R}(V^\dagger\otimes I_O)$, hence the actual payoff is $\operatorname{Tr}(CJ_{\mathcal R})$. The channel optimization and its dual are
+
+$$
+\max_{J\succeq0,\ \operatorname{Tr}_O J=I_Y}\operatorname{Tr}(CJ)
+=\min_{\Lambda=\Lambda^\dagger,\ \Lambda\otimes I_O\succeq C}\operatorname{Tr}\Lambda.
+$$
+
+The primal has the positive definite feasible point $I_Y\otimes I_O/\dim O$, and a sufficiently large scalar $\Lambda$ is strictly dual feasible. The primal set is compact and finite-dimensional SDP duality gives attainment on both sides. Every dual feasible $\Lambda$ is positive because $\Lambda\otimes I_O\succeq C\succeq0$. If $A\succeq C\succeq0$ and $B\succeq C'\succeq0$, then
+
+$$
+A\otimes B-C\otimes C'=(A-C)\otimes B+C\otimes(B-C')\succeq0.
+$$
+
+Tensoring optimal dual variables therefore bounds the two-copy maximum by the product of one-copy maxima; product optimal channels give the reverse bound. Apply this inductively to the product input and $P=\Pi$, using $\operatorname{supp}(\tau^{\otimes n})=\Pi^{\otimes n}$. This proves the formula and the stated endpoint.
+
+This positive maximum-payoff rule is the scope of Molina–Watrous, [arXiv:1104.1140v2, §4(a)](https://arxiv.org/abs/1104.1140v2), with the SDP-product antecedent Mittal–Szegedy, *Product Rules in Semidefinite Programming*, FCT 2007. Berta–Tomamichel, [arXiv:1502.07973v2, Proposition 2](https://arxiv.org/abs/1502.07973v2), proves multiplicativity of optimized fidelity of recovery. In the pure-target case used below its squared fidelity is this support payoff. For a mixed target the support payoff and fidelity are distinct, and the present positive-SDP proof supplies the support statement directly.
+
+**Theorem 20.2 (General Gram formula and exact Kraus realization).** Let $m\ge1$, let $p_i>0$ with $\sum_i p_i=1$, and choose unit vectors $z_i\in Z$ for $1\le i\le m$. Give $X$ and $Y$ exactly these orthonormal basis labels, and set
+
+$$
+|\tau\rangle=\sum_i\sqrt{p_i}|i\rangle_X|i\rangle_Y|z_i\rangle_Z,\quad
+G_{ij}=\langle z_i|z_j\rangle,\quad D_p=\operatorname{diag}(p_i),\quad
+\tau_{XY}=\sum_{ij}\sqrt{p_ip_j}G_{ji}|ii\rangle\langle jj|.
+$$
+
+The full CPTP support optimum is
+
+$$
+w=\max_{Q\succeq0,\ Q_{ii}\le1}\operatorname{Tr}(D_pGD_pQ)
+=\max_{Q\succeq0,\ Q_{ii}=1}\operatorname{Tr}(D_pGD_pQ).
+$$
+
+The minimum Kraus rank among maximizing channels equals the minimum rank of an optimal correlation matrix $Q$. The same statements hold on $n$ copies with $p^{\otimes n}$ and $G^{\otimes n}$, for arbitrary joint channels.
+
+Proof. For any complete Kraus family $K_a:Y\to YZ$, put $a_{ai}=\langle i,z_i|K_a|i\rangle$ and $Q_{ij}=\sum_a a_{ai}\overline{a_{aj}}$. Expanding the actual $XY$ input and the target overlap gives
+
+$$
+\operatorname{Tr}(\tau\sigma_{\mathcal R})
+=\sum_{ij}p_ip_jG_{ji}Q_{ij}=\operatorname{Tr}(D_pGD_pQ).
+$$
+
+The matrix $Q$ is positive with rank no larger than the number of Kraus operators; completeness gives $Q_{ii}\le\sum_a\|K_a|i\rangle\|^2=1$. Adding $\operatorname{diag}(1-Q_{ii})$ keeps positivity and increases the objective by $\sum_i p_i^2(1-Q_{ii})$, so every maximum has unit diagonal.
+
+Conversely factor any correlation matrix of rank $r$ as $Q=AA^\dagger$ with $r$ columns, write $A_{ia}=a_{ai}$, and define $K_a|i\rangle=a_{ai}|i,z_i\rangle$. The vectors $|i,z_i\rangle$ are orthonormal in $i$, so $\sum_aK_a^\dagger K_a=I_Y$, and these operators realize the displayed payoff. Their column independence gives exactly Kraus rank $r$: the Choi matrix is the sum of their vectorized outer products, of rank $r$, and any Kraus representation is such a factorization. An optimal physical channel with any diagonal deficit would produce a Gram value strictly below the maximum by the preceding diagonal completion. Thus its Gram has unit diagonal and optimal value, proving both rank inequalities. Tensor-string labels give the identical argument without any factorization assumption on the channel.
+
+**Theorem 20.3 (Tetrahedral recovery and exponential exact rank).** For uniform $p_i=1/4$ take the qubit vectors
+
+$$
+z_1=(1,0),\qquad z_{k+2}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3}),\quad k=0,1,2.
+$$
+
+The unique optimal Gram matrix is $G$, its value is $1/2$, and its rank is two. On $n$ copies the unique optimal Gram is $G^{\otimes n}$, the value is $2^{-n}$, and the minimum Kraus rank for exact attainment is $2^n$.
+
+Proof. Direct summation gives $\sum_i|z_i\rangle\langle z_i|=2I_2$ and $|G_{ij}|^2=1/3$ for $i\ne j$. The four projector vectors have Hilbert–Schmidt Gram $(2/3)I_4+(1/3)\mathbf1\mathbf1^\mathsf T$, which is invertible. They therefore span the four-dimensional real space $\operatorname{Herm}(2)$. Let $W$ have row $i$ equal to $\langle z_i|$, so $G=WW^\dagger$ and $W^\dagger W=2I_2$. For any feasible $Q$,
+
+$$
+\operatorname{Tr}(GQ)\le2\operatorname{Tr}Q\le8.
+$$
+
+Equality is attained by $Q=G$. Equality in the first inequality implies that the range of $Q$ lies in $\operatorname{Ran}W$: for two positive matrices, trace-zero product forces their positive square-root compression to vanish. Thus $Q=WLW^\dagger$ for a positive $L$. Unit diagonal says $\langle z_i|L|z_i\rangle=1$ for every $i$. The spanning property forces $L=I_2$, establishing uniqueness.
+
+For tensor strings put $m_n=4^n$ and $d_n=2^n$. The tensor frame has frame operator $d_nI_{d_n}$, and its projectors span $\operatorname{Herm}(d_n)$: tensor products of a real Hermitian basis are a real Hermitian basis, as seen from their nondegenerate Hilbert–Schmidt pairing. The same range and diagonal argument with $W^{\otimes n}$ proves uniqueness. The uniform-weight score is $m_n^{-2}\operatorname{Tr}(G^{\otimes n}Q)$; its maximum is $d_n/m_n=2^{-n}$. Apply Theorem 20.2 for the rank lower bound. Tensoring the two-Kraus realization attains that bound.
+
+**Theorem 20.4 (Sharp isometry loss, its rate and minimal labels).** For any uniform-weight Gram family the best single-Kraus, hence isometric, score is
+
+$$
+V_1=\frac1{m^2}\max_{\|v\|=1}\left(\sum_i|\langle z_i|v\rangle|\right)^2.
+$$
+
+For the one-copy tetrahedral family this is $(2+\sqrt3)/8<1/2$. For its $n$-copy family,
+
+$$
+\frac\pi4\,2^{-n}\le V_1^{(n)}<2^{-n}.
+$$
+
+Consequently the isometry and unrestricted support-payoff exponential rates both equal $\log2$, although their exact thresholds differ. Four labels are minimal for an isometry loss in a uniform-weight Gram family.
+
+Proof. A one-Kraus channel yields $Q=aa^\dagger$ with $|a_i|\le1$. Maximizing $a^\dagger Ga$ on these disks permits every $|a_i|=1$: with all other coordinates fixed it is convex in the real and imaginary parts of one coordinate, so its maximum on that disk has a boundary representative. Such a vector gives the physical isometry $|i\rangle\mapsto a_i|i,z_i\rangle$. Since $a^\dagger Ga=\|W^\dagger a\|^2$, directional duality and independent phase alignment give the displayed formula.
+
+For the tetrahedron put $x_i=|\langle z_i|v\rangle|^2$. Tightness gives $\sum_i x_i=2$. In Bloch coordinates $x_i=(1+r_i\cdot r)/2$ with $\|r\|=\|r_i\|=1$. The overlaps give $r_i\cdot r_j=-1/3$ for $i\ne j$, hence $\sum_i r_i=0$ and $\sum_i r_ir_i^\mathsf T=(4/3)I_3$. Therefore $\sum_i x_i^2=4/3$. Define the quadratic
+
+$$
+h(x)=\frac14+\frac32(\sqrt3-1)x+\left(\frac94-\frac{3\sqrt3}{2}\right)x^2.
+$$
+
+It satisfies $h(1/3)=1/\sqrt3$, $h'(1/3)=\sqrt3/2$ and $h(1)=1$. Hermite interpolation gives $\sqrt x-h(x)=f'''(\xi)(x-1/3)^2(x-1)/6\le0$ for $0<x\le1$, since $f'''(x)=3/(8x^{5/2})>0$; continuity covers zero. The two moments fix $\sum_i h(x_i)=1+\sqrt3$. At $v=z_1$ the values are $(1,1/3,1/3,1/3)$, attaining the majorant. Hence $V_1=(1+\sqrt3)^2/16=(2+\sqrt3)/8$.
+
+In complex dimension $d\ge2$, Haar-uniform unit $v$ has $|\langle z_i|v\rangle|^2\sim\operatorname{Beta}(1,d-1)$, with density $(d-1)(1-x)^{d-2}$. Integration gives
+
+$$
+\mathbb E|\langle z_i|v\rangle|=\frac{\sqrt\pi}{2}\frac{\Gamma(d)}{\Gamma(d+1/2)}\ge\frac{\sqrt\pi}{2\sqrt d}.
+$$
+
+The inequality follows from $\Gamma(d+1/2)/\Gamma(d)=\mathbb E\sqrt T\le\sqrt d$ for a unit-scale gamma variable $T$ of shape $d$. The maximum sum of absolute overlaps is at least its mean, giving $V_1\ge\pi/(4d)$. Use $d=2^n$; the strict upper bound follows from the unique rank-$2^n$ optimum in Theorem 20.3 and compactness of the phase set.
+
+For minimality, the reusable dependency is the nonstrict Li–Tam complex bound $r^2\le m$ ([Library note, Theorem 1(b) and Corollary 2(a), p. 904](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Library/Convexity/litam1994extremecorrelation.md); [CommutingRandomUnitaryRecovery, `extreme_rank_sq_le` and `phase_gram_max`](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Recovery/CommutingRandomUnitaryRecovery.md)). Explicitly, if $Q=AA^\dagger$ has full column rank $r$ and $r^2>m$, the real map $H\mapsto\operatorname{diag}(AHA^\dagger)$ from $\operatorname{Herm}(r)$ has a nonzero kernel element. Small $\epsilon>0$ makes $A(I\pm\epsilon H)A^\dagger$ distinct correlation matrices with midpoint $Q$, so $Q$ is not extreme. A linear objective on the compact correlation set has an extreme maximizer (its maximizing exposed face has an extreme point). For $m\le3$ its rank must be one. Theorem 20.2 then gives an isometric optimum. This uses the existing correlation-matrix result, without identifying the present physical input with the different random-unitary experiment.
+
+**Theorem 20.5 (Every forced rank and the sharp $d^2$ label count).** For every integer $d\ge2$ there is a uniform-weight Gram family with $m=d^2$ labels and $Z=\mathbb C^d$ whose unique optimal correlation matrix has rank $d$. Its optimum is $1/d$, and the exact minimum Kraus rank on $n$ copies is $d^n$. Within Gram families fewer than $d^2$ labels cannot force minimum optimal Kraus rank $d$.
+
+Proof. On the basis indexed by $\mathbb Z/d\mathbb Z$, put $X|k\rangle=|k+1\rangle$, $Z|k\rangle=\omega^k|k\rangle$, $\omega=e^{2\pi i/d}$, and $W_{ab}=X^aZ^b$. Then $ZX=\omega XZ$ and the $d^2$ Weyl matrices are orthogonal for the Hilbert–Schmidt inner product. Choose a unit $v$ with $\langle v|W_{ab}|v\rangle\ne0$ for all $(a,b)$. Such $v$ exists: a nonzero complex matrix cannot have identically zero quadratic form, by complex polarization. The squared modulus of each form is a nonzero real homogeneous polynomial. Their finite product is nonzero and cannot vanish on an open set. If it vanished everywhere on the unit sphere, homogeneity would make it vanish on every vector, a contradiction.
+
+Set $z_{ab}=W_{ab}v$. Conjugating a Weyl basis matrix by $W_{ab}$ multiplies it by the character $\omega^{bs-at}$, for its indices $(s,t)$. These characters of $(\mathbb Z/d\mathbb Z)^2$ are pairwise distinct, including when $d$ is composite. Summing them shows
+
+$$
+\sum_{ab}|z_{ab}\rangle\langle z_{ab}|=dI_d.
+$$
+
+Moreover every Weyl coefficient of $|v\rangle\langle v|$ is nonzero, because the adjoint of a Weyl matrix is another one up to phase. Fourier projection of the orbit onto each character therefore produces a nonzero multiple of the corresponding Weyl matrix. The complex span of the orbit projectors is the full matrix algebra. Since they are Hermitian, their real span is $\operatorname{Herm}(d)$: taking the Hermitian part of a complex linear combination gives its real-coefficient expression for any Hermitian target.
+
+For $W$ with rows $\langle z_{ab}|$, tightness gives $W^\dagger W=dI$, so $G\preceq dI$. The bound $\operatorname{Tr}(GQ)\le d\operatorname{Tr}Q\le dm$ is attained by $G$. Equality forces $Q=WLW^\dagger$ with $\langle z_{ab}|L|z_{ab}\rangle=1$, and informational completeness forces $L=I$. The normalized value is $d/m=1/d$. Tensoring the frame and its spanning projectors gives the same uniqueness proof with dimension $d^n$ and $d^{2n}$ labels. Apply Theorem 20.2. Finally if $m<d^2$, the Li–Tam argument in Theorem 20.4 supplies an extreme maximizing correlation matrix of rank at most $\lfloor\sqrt m\rfloor<d$. Its physical realization rules out a forced rank $d$. No equiangularity assumption or SIC existence conjecture is used.
+
+**Theorem 20.6 (Exactly when ordinary Petz is optimal).** In the general family of Theorem 20.2 let $M=\sum_i p_i|z_i\rangle\langle z_i|$. The ordinary, unrotated Petz channel for discarding $Z$, with reference $\tau_{YZ}$, has Gram $Q=G$ and score $\operatorname{Tr}(M^2)$. It maximizes the support payoff if and only if every $z_i$ is an eigenvector of $M$. If the graph joining $i,j$ when $G_{ij}\ne0$ is connected, this criterion is equivalent to $M$ being scalar on its support. Furthermore
+
+$$
+I(X:Z\mid Y)_\tau=H(M),\qquad
+\max_{\mathcal R}F_{\mathrm{sq}}(\tau,\sigma_{\mathcal R})=e^{-I(X:Z\mid Y)_\tau}
+\quad\Longleftrightarrow\quad M\text{ has flat nonzero spectrum}.
+$$
+
+Proof. The physical marginals are $\tau_Y=D_p$ and $\tau_{YZ}=\sum_i p_i|i,z_i\rangle\langle i,z_i|$. The ordinary Petz formula gives
+
+$$
+\mathcal P(A)=\tau_{YZ}^{1/2}(D_p^{-1/2}AD_p^{-1/2}\otimes I_Z)\tau_{YZ}^{1/2},\qquad
+\mathcal P(|i\rangle\langle j|)=G_{ij}|i,z_i\rangle\langle j,z_j|.
+$$
+
+Here $p_i>0$, so $D_p$ is faithful and the formula is already a full-space CPTP map. This is the supported-core convention in [ReferencePetzChannel, `completed_reference_petz_channel`](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Recovery/ReferencePetzChannel.md): its complement reset is zero for a faithful input reference. Substitution in Theorem 20.2 gives $Q=G$ and $\sum_{ij}p_ip_j|G_{ij}|^2=\operatorname{Tr}(M^2)$.
+
+The correlation SDP with $H=D_pGD_p$ has dual $\min\operatorname{Tr}\Lambda$ over real diagonal $\Lambda\succeq H$. The primal $Q=I$ and a large dual diagonal are strictly feasible. With $G=WW^\dagger$, complementary slackness says that $Q=G$ is optimal exactly when a dual feasible $\Lambda$ satisfies
+
+$$
+(\Lambda-H)W=0,\qquad
+\Lambda_{ii}\langle z_i|=p_i\langle z_i|M.
+$$
+
+Necessity of the eigenvector condition follows. For sufficiency suppose $Mz_i=\mu_i z_i$ and take $\Lambda_{ii}=p_i\mu_i$. Distinct eigenvalue blocks are orthogonal. On a block of eigenvalue $\mu$, the matrix $F=D_p^{1/2}W$ satisfies $F^\dagger F=\mu P$ on its spanned eigenspace, since all contributions to that eigenspace come from this block. Its nonzero squared singular values equal $\mu$, so $\mu I-FF^\dagger\succeq0$. Congruence by $D_p^{1/2}$ gives the block inequality $\Lambda-H\succeq0$. The annihilation equation also holds, proving optimality. Nonorthogonal eigenvectors of a Hermitian matrix have the same eigenvalue, proving the connected-graph assertion. For example, two vectors with overlap modulus $0<c<1$ and weights $p,1-p$ have optimum $p^2+(1-p)^2+2p(1-p)c$, whereas Petz gives the same expression with $c^2$ in place of $c$; ordinary Petz is not universally optimal.
+
+The target is pure, so $H(XYZ)=0$, $H(XY)=H(M)$, and the equal nonzero spectra of $\tau_{YZ}$ and $\tau_Y$ are $p$. This gives the conditional information formula. If the positive eigenvalues $\lambda_j$ of $M$ are not all equal, strict Jensen with weights $\lambda_j$ gives
+
+$$
+\log\operatorname{Tr}(M^2)=\log\sum_j\lambda_j\lambda_j
+>\sum_j\lambda_j\log\lambda_j=-H(M).
+$$
+
+Even the Petz score then exceeds $e^{-H(M)}$. If $M=P/k$ on a rank-$k$ support, every $z_i$ belongs to that support, Petz is optimal by the criterion, and its score is $1/k=e^{-H(M)}$. This proves the equivalence. The comparison is the recovery bound of Fawzi–Renner, [arXiv:1410.0664v3](https://arxiv.org/abs/1410.0664v3), expressed with natural logarithms and squared fidelity as $F_{\mathrm{sq}}^{\mathrm{rec}}\ge e^{-I}$. That theorem guarantees a recovery channel; it does not assert that ordinary Petz attains the optimum. The criterion and the saturation classification above are derived for this family. In particular the tetrahedral and Weyl frames saturate the bound on every tensor power while requiring exponential exact Kraus rank.
+
+**Theorem 20.7 (Rank versus relative precision through a tight POVM).** Assume uniform weights and $\sum_i|z_i\rangle\langle z_i|=(m/d)I_d$. For $1\le r\le d$ let $V_r$ be the best score over channels of Kraus rank at most $r$. Then
+
+$$
+V_r=\frac1d\max_{\rho\succeq0,\ \operatorname{Tr}\rho=1,\ \operatorname{rank}\rho\le r}
+\left(\sum_i\sqrt{\frac{q_i(\rho)}m}\right)^2,\qquad
+q_i(\rho)=\frac dm\langle z_i|\rho|z_i\rangle.
+$$
+
+Thus the parenthesized sum is classical affinity to the uniform law for the POVM $E_i=(d/m)|z_i\rangle\langle z_i|$. If the projectors span $\operatorname{Herm}(d)$, equality $V_r=1/d$ requires $r=d$. For every tight frame,
+
+$$
+dV_r\ge\frac dr\left[\frac{\Gamma(r+1/2)\Gamma(d)}{\Gamma(r)\Gamma(d+1/2)}\right]^2
+\ge\left[\frac{\Gamma(r+1/2)}{\sqrt r\,\Gamma(r)}\right]^2
+\ge\left(1-\frac1{2r}\right)^2.
+$$
+
+All these statements apply to tensor frames. In particular, for $0<\epsilon<1$, rank $\min(d^n,\lceil1/\epsilon\rceil)$ attains at least $(1-\epsilon)d^{-n}$ on $n$ copies, uniformly in $n$.
+
+Proof. For a rank-at-most-$r$ channel, Theorem 20.2 yields $Q=AA^\dagger$ with $A$ having $r$ columns and each row in the unit ball. The score is $m^{-2}\|W^\dagger A\|_F^2$. Successively maximizing this positive quadratic objective in each row ball gives a row-unit matrix with at least the same score. Such a matrix is physically realizable with at most $r$ Kraus operators. Frobenius duality therefore gives
+
+$$
+m\sqrt{V_r}=\max_{\|B\|_F=1}\ \max_{\|A_{i\cdot}\|=1}
+\operatorname{Re}\operatorname{Tr}(B^\dagger W^\dagger A)
+=\max_{\|B\|_F=1}\sum_i\|\langle z_i|B\|.
+$$
+
+Here $B$ is $d\times r$, and independent row alignment attains the inner maximum. The matrices $BB^\dagger$ are exactly the states of rank at most $r$. Squaring gives the formula and its scaling. Cauchy–Schwarz bounds the squared affinity by one, with equality precisely when $q_i=1/m$ for all $i$. Informational completeness then forces $\rho=I_d/d$, because all $\langle z_i|(\rho-I_d/d)|z_i\rangle$ vanish.
+
+Choose $\rho=P_r/r$ for a Haar-uniform rank-$r$ orthogonal projection. For $r<d$, each $X_i=\langle z_i|P_r|z_i\rangle$ has $\operatorname{Beta}(r,d-r)$ law, with density $x^{r-1}(1-x)^{d-r-1}/B(r,d-r)$; for $r=d$, $X_i=1$ deterministically. Hence
+
+$$
+\mathbb E\sqrt{X_i}=\frac{\Gamma(r+1/2)\Gamma(d)}{\Gamma(r)\Gamma(d+1/2)}.
+$$
+
+The maximum sum of square roots is at least its expectation, which proves the first lower bound, also at $r=d$. Jensen for a gamma variable of shape $d$ gives the second bound as in Theorem 20.4. For a unit-scale gamma variable $T$ of mean and variance $r$,
+
+$$
+\mathbb E(\sqrt T-\sqrt r)^2\le\frac{\mathbb E(T-r)^2}{r}=1,\qquad
+\mathbb E(\sqrt T-\sqrt r)^2=2r-2\sqrt r\,\mathbb E\sqrt T.
+$$
+
+Thus $\Gamma(r+1/2)/(\sqrt r\Gamma(r))\ge1-1/(2r)$, proving the last bound. Tensor-frame tightness and informational completeness are preserved, so replace $d$ by $d^n$. Finally $(1-1/(2r))^2\ge1-1/r$, which gives the precision assertion; if $d^n$ is smaller, the exact optimum uses rank $d^n$.
+
+**Theorem 20.8 (Exact finite-sample risks, including rank constraints).** Assume the uniform tight frame has a finite group acting transitively on its labels by unitaries up to phases. Use its product action on $n$ copies, and in this theorem write $m,d,\tau,V_r$ for the tensor-frame label count, dimension, pure target and optimum of Theorem 20.7. For $r\ge d$ put $V_r=1/d$. Let $\beta_r(T)$ be worst acceptance over the full joint channels of Kraus rank at most $r$. Every effect satisfies
+
+$$
+\beta_r(T)\ge V_r\operatorname{Tr}(T\tau),
+$$
+
+and $T=t\tau$ attains equality for every $0\le t\le1$. Consequently, for $0\le\beta\le1$,
+
+$$
+\min_{T:\beta_r(T)\le\beta}\alpha(T)=\max(0,1-\beta/V_r),\qquad
+\min_T\max\{\alpha(T),\beta_r(T)\}=\frac{V_r}{1+V_r},\qquad
+\min_T\{\alpha(T)+\beta_r(T)\}=V_r.
+$$
+
+Both the tetrahedral frame and the Weyl orbit satisfy the group assumption. For unrestricted rank the formulas hold for every uniform tight frame, without a group assumption.
+
+Proof. Compactness gives a maximizing row-unit Gram $Q$ of rank at most $r$. Its physical realization is supported on the span of the orthonormal vectors $e_i=|i,i,z_i\rangle$, where its matrix is $\sigma_{ij}=m^{-1}G_{ji}Q_{ij}$ and $|\tau\rangle=m^{-1/2}\sum_i e_i$. Write $U_gz_i=\eta_i z_{\pi_g i}$, $|\eta_i|=1$. Then
+
+$$
+G_{\pi_g i,\pi_g j}=\eta_i\overline{\eta_j}G_{ij},\qquad
+Q'_{\pi_g i,\pi_g j}=\eta_i\overline{\eta_j}Q_{ij}
+$$
+
+defines another feasible correlation matrix of the same rank. The corresponding $\sigma'$ is just the permutation of $\sigma$ in the $e_i$ basis, so its target overlap is still $V_r$. Average these physical alternatives over the finite group. Although this average need not obey the rank constraint, its payoff is at most the supremum over the original class, which is all that is needed. The averaged positive operator commutes with the transitive label permutations. Their fixed subspace in this span is the single line through $|\tau\rangle$. Thus $\overline\sigma|\tau\rangle=V_r|\tau\rangle$ and $\overline\sigma\succeq V_r\tau$. This gives the lower bound for every positive $T$. The support payoff definition gives equality for $t\tau$. Choosing $t=\min(1,\beta/V_r)$ gives the first curve; balancing $1-t=tV_r$ gives the symmetric maximum risk, and minimizing $1-t+tV_r$ gives the sum risk.
+
+The orientation-preserving tetrahedral rotation group is implemented by qubit unitaries on its four projector rays, and acts transitively; the Weyl group acts transitively on its orbit up to phases. Their finite product groups do the same on tensor strings. For unrestricted rank the ordinary Petz alternative instead gives the direct certificate $\sigma_{ij}=m^{-1}|G_{ij}|^2$. Tightness gives row sums $1/d$, so $\sigma|\tau\rangle=d^{-1}|\tau\rangle$ and $\sigma\succeq d^{-1}\tau$. The same proof gives all three curves without averaging. In the original $d_0$-dimensional frame the unrestricted $n$-copy symmetric risk is $1/(d_0^n+1)$, with exponent $\log d_0$; the zero-first-error budget endpoint is also $\log d_0$.
+
+**Theorem 20.9 (Exact preservation of the physical output $XY$ marginal).** In Theorem 20.2 impose the additional constraint $\operatorname{Tr}_Z\sigma_{\mathcal R}=\tau_{XY}$. Let $\mathcal C$ be the connected components of the graph with edges $G_{ij}\ne0$, and put $M_c=\sum_{i\in c}p_i|z_i\rangle\langle z_i|$. The exact support optimum is
+
+$$
+w_{\mathrm{pres}}=\sum_{c\in\mathcal C}\|M_c\|_{\mathrm{op}}^2.
+$$
+
+For a connected uniform tight frame of dimension $d$, the $n$-copy optimum is $d^{-2n}$. Its full finite-sample curves are those of Theorem 20.8 with $V=d^{-2n}$, without a rank constraint. Hence both the zero-first-error endpoint and the symmetric exponent are $2\log d$. The tetrahedral and the Weyl constructions have connected graphs.
+
+Proof. Take a Stinespring isometry $U:Y\to YZE$. Conditioning the preserved $XY$ output on $X=i$ gives the pure $Y$ state $|i\rangle\langle i|$. Since $p_i>0$, this forces $U|i\rangle=|i\rangle|w_i\rangle_{ZE}$ with unit $w_i$. The coefficient between $|ii\rangle$ and $|jj\rangle$ in the output marginal equals its input coefficient times $\langle w_j|w_i\rangle$. Whenever $G_{ij}\ne0$, preservation therefore forces $\langle w_j|w_i\rangle=1$, hence $w_i=w_j$. The vector is constant on each connected component. Writing $\rho_c$ for the unnormalized $XY$ block of $\tau_{XY}$ on $c$, every possible recovered state has the form
+
+$$
+\sigma=\sum_c\rho_c\otimes\theta_c
+$$
+
+for states $\theta_c$ on $Z$. Conversely, measuring only the orthogonal component subspaces of $Y$ and appending $\theta_c$ preserves the input: different component blocks were already incoherent. Such states are therefore physically attainable. Expanding the target overlap in one block gives
+
+$$
+\langle\tau|(\rho_c\otimes\theta_c)|\tau\rangle
+=\sum_{i,j\in c}p_ip_j\langle z_j|z_i\rangle\langle z_i|\theta_c|z_j\rangle
+=\operatorname{Tr}(\theta_c M_c^2).
+$$
+
+Choosing a top eigenvector of each $M_c$ proves the operator-norm formula.
+
+For a connected tight frame $M=I_d/d$, so the value is $d^{-2}$. Its tensor overlap graph stays connected: change one coordinate at a time along a one-copy path, keeping all other coordinates fixed, whose self-overlaps are one. Thus the formula applies on every tensor power. Appending $I_{d^n}/d^n$ is an admissible recovery. The Schmidt coefficients of $|\tau\rangle^{\otimes n}$ across $X^nY^n:Z^n$ are all $d^{-n/2}$, so its output $\tau_{XY}^{\otimes n}\otimes I_{d^n}/d^n$ has the target vector as eigenvector of eigenvalue $d^{-2n}$. It consequently dominates $d^{-2n}\tau^{\otimes n}$. Scaled support effects attain the bound, and the proof of the three testing curves in Theorem 20.8 applies. Finally informationally complete frame projectors cannot have a disconnected overlap graph: different components would span orthogonal subspaces and all projectors would be block diagonal, failing to span the off-diagonal Hermitian matrices. This covers the Weyl family; the tetrahedral overlaps are all nonzero directly.
+
+**Theorem 20.10 (Sharp stable variation, uniformly in tensor powers).** Let $d\ge2$, let the $m$ uniform unit vectors be a tight frame on $\mathbb C^d$, and assume their overlap graph is connected. Define
+
+$$
+L_{ij}=\frac dm|G_{ij}|^2,\qquad \gamma=1-\lambda_2(L)>0.
+$$
+
+For any full joint recovery channel with $D(\operatorname{Tr}_Z\sigma_{\mathcal R},\tau_{XY})\le\delta$, $0\le\delta\le1$, some state $\theta$ on $Z$ satisfies
+
+$$
+D(\sigma_{\mathcal R},\tau_{XY}\otimes\theta)\le\sqrt{\delta/\gamma},\qquad
+\operatorname{Tr}(\tau\sigma_{\mathcal R})\le\left(\frac1d+\sqrt{\frac\delta{d\gamma}}\right)^2.
+$$
+
+Let $V(\delta)$ be the best support score under this marginal-distance constraint. If $\gamma\ge\gamma_0>0$, then with constants independent of $m,d,\delta$,
+
+$$
+c\left(\frac{\sqrt\delta}{d^{3/2}}+\frac\delta d\right)
+\le V(\delta)-\frac1{d^2}
+\le C_{\gamma_0}\left(\frac{\sqrt\delta}{d^{3/2}}+\frac\delta d\right),
+\quad c=\frac12\left(\frac{\sqrt\pi}{2\sqrt2}-\frac12\right)>0,\quad
+C_{\gamma_0}=\max\{2/\sqrt{\gamma_0},1/\gamma_0\}.
+$$
+
+On $n$ copies these bounds hold for arbitrary collective channels with $d$ replaced by $d^n$ and the same $\gamma,c,C_{\gamma_0}$. For the tetrahedral frame $\gamma=2/3$. Its unrestricted attaining channel is uniquely ordinary Petz, on every tensor power, and its output marginal has distance exactly $1-(2/3)^n$ from the true $XY$ marginal.
+
+Proof. Tightness makes $L$ symmetric stochastic. The matrix $|G_{ij}|^2$ is the Hilbert–Schmidt Gram of the frame projectors, so $L\succeq0$ and its spectrum lies in $[0,1]$. Connectivity makes its eigenvalue one simple, giving the stated positive gap.
+
+Use a Stinespring isometry $U:Y\to YZE$ for the arbitrary channel and set $w_i=(\langle i|_Y\otimes I_{ZE})U|i\rangle$, so $\|w_i\|\le1$, and $\overline w=m^{-1}\sum_iw_i$. In the diagonal-label basis $|ii\rangle$ the support projection of $\tau_{XY}$ is $(d/m)\overline G$. Its expectation under $\tau_{XY}$ is one; expanding its expectation under the recovered marginal and using the variational bound for half trace distance gives
+
+$$
+1-\delta\le\frac1m\sum_{ij}L_{ij}\langle w_j|w_i\rangle
+\le\|\overline w\|^2+(1-\gamma)\left(\frac1m\sum_i\|w_i\|^2-\|\overline w\|^2\right)
+\le1-\gamma(1-\|\overline w\|^2).
+$$
+
+The middle inequality is the spectral-gap bound on the mean-zero vector field, coordinate by coordinate in $ZE$. Thus $1-\|\overline w\|^2\le\delta/\gamma$. If $\overline w\ne0$, put $w=\overline w/\|\overline w\|$ and $\theta=\operatorname{Tr}_E|w\rangle\langle w|$. Purify the physical input with a further register $F$ as $m^{-1/2}\sum_i|ii\rangle|z_i\rangle_F$. The actual output purification and the purification appending $w$ have overlap $m^{-1}\sum_i\langle w|w_i\rangle=\|\overline w\|$. The half trace distance of pure states of overlap $a$ is $\sqrt{1-|a|^2}$, as diagonalizing their two-dimensional difference shows. Partial trace contracts this distance, proving the first bound. If $\overline w=0$, then $\delta\ge\gamma$ and any $\theta$ works since state distance is at most one. These steps use the trace-distance convention and contraction supplied by the cited FiniteTraceDistance framework; they do not assume output label preservation.
+
+For the sharper score bound put $a_i=(\langle z_i|\otimes I_E)w_i$. The Gram expansion, applied coordinatewise in $E$, and $G\preceq(m/d)I$ give
+
+$$
+\operatorname{Tr}(\tau\sigma_{\mathcal R})\le\frac1d\frac1m\sum_i\|a_i\|^2.
+$$
+
+Split $w_i=\overline w+(w_i-\overline w)$. Tightness makes the mean part's average squared amplitude $\|\overline w\|^2/d\le1/d$. The other part has average squared amplitude at most
+
+$$
+\frac1m\sum_i\|w_i-\overline w\|^2
+=\frac1m\sum_i\|w_i\|^2-\|\overline w\|^2\le\delta/\gamma.
+$$
+
+The triangle inequality in the Hilbert direct sum of these amplitude spaces now bounds the square root of the average by $1/\sqrt d+\sqrt{\delta/\gamma}$. This proves the score bound. Subtracting $d^{-2}$ and expanding gives $2\sqrt\delta/(d^{3/2}\sqrt\gamma)+\delta/(d\gamma)$, establishing the upper variation inequality.
+
+For a physical lower linear term, mix the channel appending any pure state with ordinary Petz, with mixing weight $\delta$. The append channel has zero marginal disturbance and score $d^{-2}$; Petz has score $d^{-1}$, and its marginal disturbance is at most one. Convexity of half trace distance therefore gives
+
+$$
+V(\delta)-d^{-2}\ge\delta(d^{-1}-d^{-2})\ge\frac\delta{2d}.
+$$
+
+For the lower square-root term fix a unit $z\in\mathbb C^d$. For each $i$ take a unit $v_i\perp z$ and choose its phase so that, with $a_i=\langle z_i|z\rangle$ and $b_i=\langle z_i|v_i\rangle$,
+
+$$
+\overline{a_i}b_i=|a_i|\sqrt{1-|a_i|^2}.
+$$
+
+Indeed use the normalized projection of $z_i$ onto $z^\perp$ and adjust its phase; zero or unit overlap permits any compatible choice. For $0\le s\le1$ define the two physical isometries
+
+$$
+U_\pm|i\rangle=|i\rangle(\sqrt{1-s}\,z\ \pm\sqrt s\,v_i).
+$$
+
+Each branch is unit and distinct labels are orthogonal. Because every $v_i\perp z$, both output $XY$ marginals are $(1-s)\tau_{XY}+s\omega_{XY}$ for a density operator $\omega_{XY}$ independent of the sign. Thus $D(\operatorname{Tr}_Z\sigma_\pm,\tau_{XY})\le s$ in the stated half trace norm, with no missing factor of two. Since the vector $a=Wz$ satisfies $Ga=(m/d)a$, their scores obey the exact sign convention
+
+$$
+\operatorname{Tr}(\tau\sigma_\pm)
+=\frac{1-s}{d^2}+\frac{s}{m^2}b^\dagger Gb
+\ \pm\frac{2\sqrt{s(1-s)}}{md}\sum_i|a_i|\sqrt{1-|a_i|^2}.
+$$
+
+The signs refer to these two isometries, not an error estimate. Choose the plus sign and discard the nonnegative quadratic term. For Haar-uniform $z$, $|a_i|^2$ has exactly the $\operatorname{Beta}(1,d-1)$ law used in Theorem 20.4. With $B$ denoting the Euler beta function,
+
+$$
+\mathbb E\bigl[|a_i|\sqrt{1-|a_i|^2}\bigr]
+=(d-1)B(3/2,d-1/2)
+=\frac{\sqrt\pi}{2}\frac{d-1}{d}\frac{\Gamma(d-1/2)}{\Gamma(d)}
+\ge\frac{\sqrt\pi}{4\sqrt d}.
+$$
+
+For the inequality, Jensen for a gamma variable of shape $d-1/2$ gives $\Gamma(d)/\Gamma(d-1/2)\le\sqrt{d-1/2}$, and $(d-1)/d\ge1/2$. Some $z$ therefore attains at least this average sum. With $0<s=\delta\le1/2$ the plus-channel score increment is at least
+
+$$
+\frac{\sqrt\pi}{2}\frac{\sqrt{s(1-s)}}{d^{3/2}}-\frac{s}{d^2}
+\ge\left(\frac{\sqrt\pi}{2\sqrt2}-\frac12\right)\frac{\sqrt\delta}{d^{3/2}}.
+$$
+
+Here $\sqrt{1-s}\ge1/\sqrt2$ and $\sqrt{s/d}\le1/2$. Taking the larger of this construction and the linear mixture bounds half their sum with the claimed $c$. For $\delta>1/2$, $\sqrt\delta/d^{3/2}\le\delta/d$ since $d\ge2$, so the linear bound alone is at least one quarter of their sum, which is stronger than the stated $c$. At $\delta=0$ Theorem 20.9 gives equality. This proves the sharp order with explicit uniform constants.
+
+For tensor powers the stochastic matrix is $L^{\otimes n}$. All one-copy eigenvalues are nonnegative, so its largest eigenvalue below one is still $\lambda_2(L)$, obtained by taking one nonconstant eigenvector and constants in the other factors. Thus its gap is the original $\gamma$. The entire upper proof and the two physical lower constructions apply with $m^n,d^n$, proving uniformity for joint channels, without a product-channel restriction. In the tetrahedral case $L$ has diagonal $1/2$ and off-diagonal $1/6$, so its eigenvalues are $1,1/3,1/3,1/3$ and $\gamma=2/3$.
+
+Finally Theorem 20.3 gives a unique optimal Gram on every tetrahedral tensor power. Its unit diagonal forces equality in $\sum_a|\langle i,z_i|K_a|i\rangle|^2\le\sum_a\|K_a|i\rangle\|^2=1$, so every $K_a|i\rangle$ lies in the line through $|i,z_i\rangle$. Hence this Gram fixes the entire channel on matrix units; it is ordinary Petz. On one copy its output $XY$ marginal $\mu$ has diagonal $1/4$ and off-diagonal entries equal to those of $\tau_{XY}$ divided by three, giving on the diagonal-label span
+
+$$
+\mu=\tfrac13\tau_{XY}+\tfrac23 I_4/4.
+$$
+
+The true marginal is $P/2$ for a rank-two projection $P$. Thus $\mu$ has eigenvalue $1/3$ on $P$ and $1/6$ on its orthogonal complement. On $P^{\otimes n}$, $\mu^{\otimes n}$ is uniform and has total mass $(2/3)^n$; outside it the true tensor marginal vanishes. Splitting the commuting difference over these orthogonal blocks gives
+
+$$
+D(\mu^{\otimes n},\tau_{XY}^{\otimes n})=1-(2/3)^n.
+$$
+
+This establishes the exact disturbance needed for unrestricted attainment in this example, alongside the rank threshold and the stable variation bounds.
+
+## 追加锚（本行以下为增补区）

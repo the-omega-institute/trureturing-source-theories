@@ -1,0 +1,112 @@
+**Theorem 20.10 (Sharp stable variation, uniformly in tensor powers).** Let $d\ge2$, let the $m$ uniform unit vectors be a tight frame on $\mathbb C^d$, and assume their overlap graph is connected. Define
+
+$$
+L_{ij}=\frac dm|G_{ij}|^2,\qquad \gamma=1-\lambda_2(L)>0.
+$$
+
+For any full joint recovery channel with $D(\operatorname{Tr}_Z\sigma_{\mathcal R},\tau_{XY})\le\delta$, $0\le\delta\le1$, some state $\theta$ on $Z$ satisfies
+
+$$
+D(\sigma_{\mathcal R},\tau_{XY}\otimes\theta)\le\sqrt{\delta/\gamma},\qquad
+\operatorname{Tr}(\tau\sigma_{\mathcal R})\le\left(\frac1d+\sqrt{\frac\delta{d\gamma}}\right)^2.
+$$
+
+Let $V(\delta)$ be the best support score under this marginal-distance constraint. If $\gamma\ge\gamma_0>0$, then with constants independent of $m,d,\delta$,
+
+$$
+c\left(\frac{\sqrt\delta}{d^{3/2}}+\frac\delta d\right)
+\le V(\delta)-\frac1{d^2}
+\le C_{\gamma_0}\left(\frac{\sqrt\delta}{d^{3/2}}+\frac\delta d\right),
+\quad c=\frac12\left(\frac{\sqrt\pi}{2\sqrt2}-\frac12\right)>0,\quad
+C_{\gamma_0}=\max\{2/\sqrt{\gamma_0},1/\gamma_0\}.
+$$
+
+On $n$ copies these bounds hold for arbitrary collective channels with $d$ replaced by $d^n$ and the same $\gamma,c,C_{\gamma_0}$. For the tetrahedral frame $\gamma=2/3$. Its unrestricted attaining channel is uniquely ordinary Petz, on every tensor power, and its output marginal has distance exactly $1-(2/3)^n$ from the true $XY$ marginal.
+
+Proof. Tightness makes $L$ symmetric stochastic. The matrix $|G_{ij}|^2$ is the Hilbert–Schmidt Gram of the frame projectors, so $L\succeq0$ and its spectrum lies in $[0,1]$. Connectivity makes its eigenvalue one simple, giving the stated positive gap.
+
+Use a Stinespring isometry $U:Y\to YZE$ for the arbitrary channel and set $w_i=(\langle i|_Y\otimes I_{ZE})U|i\rangle$, so $\|w_i\|\le1$, and $\overline w=m^{-1}\sum_iw_i$. In the diagonal-label basis $|ii\rangle$ the support projection of $\tau_{XY}$ is $(d/m)\overline G$. Its expectation under $\tau_{XY}$ is one; expanding its expectation under the recovered marginal and using the variational bound for half trace distance gives
+
+$$
+1-\delta\le\frac1m\sum_{ij}L_{ij}\langle w_j|w_i\rangle
+\le\|\overline w\|^2+(1-\gamma)\left(\frac1m\sum_i\|w_i\|^2-\|\overline w\|^2\right)
+\le1-\gamma(1-\|\overline w\|^2).
+$$
+
+The middle inequality is the spectral-gap bound on the mean-zero vector field, coordinate by coordinate in $ZE$. Thus $1-\|\overline w\|^2\le\delta/\gamma$. If $\overline w\ne0$, put $w=\overline w/\|\overline w\|$ and $\theta=\operatorname{Tr}_E|w\rangle\langle w|$. Purify the physical input with a further register $F$ as $m^{-1/2}\sum_i|ii\rangle|z_i\rangle_F$. The actual output purification and the purification appending $w$ have overlap $m^{-1}\sum_i\langle w|w_i\rangle=\|\overline w\|$. The half trace distance of pure states of overlap $a$ is $\sqrt{1-|a|^2}$, as diagonalizing their two-dimensional difference shows. Partial trace contracts this distance, proving the first bound. If $\overline w=0$, then $\delta\ge\gamma$ and any $\theta$ works since state distance is at most one. These steps use the trace-distance convention and contraction supplied by the cited FiniteTraceDistance framework; they do not assume output label preservation.
+
+For the sharper score bound put $a_i=(\langle z_i|\otimes I_E)w_i$. The Gram expansion, applied coordinatewise in $E$, and $G\preceq(m/d)I$ give
+
+$$
+\operatorname{Tr}(\tau\sigma_{\mathcal R})\le\frac1d\frac1m\sum_i\|a_i\|^2.
+$$
+
+Split $w_i=\overline w+(w_i-\overline w)$. Tightness makes the mean part's average squared amplitude $\|\overline w\|^2/d\le1/d$. The other part has average squared amplitude at most
+
+$$
+\frac1m\sum_i\|w_i-\overline w\|^2
+=\frac1m\sum_i\|w_i\|^2-\|\overline w\|^2\le\delta/\gamma.
+$$
+
+The triangle inequality in the Hilbert direct sum of these amplitude spaces now bounds the square root of the average by $1/\sqrt d+\sqrt{\delta/\gamma}$. This proves the score bound. Subtracting $d^{-2}$ and expanding gives $2\sqrt\delta/(d^{3/2}\sqrt\gamma)+\delta/(d\gamma)$, establishing the upper variation inequality.
+
+For a physical lower linear term, mix the channel appending any pure state with ordinary Petz, with mixing weight $\delta$. The append channel has zero marginal disturbance and score $d^{-2}$; Petz has score $d^{-1}$, and its marginal disturbance is at most one. Convexity of half trace distance therefore gives
+
+$$
+V(\delta)-d^{-2}\ge\delta(d^{-1}-d^{-2})\ge\frac\delta{2d}.
+$$
+
+For the lower square-root term fix a unit $z\in\mathbb C^d$. For each $i$ take a unit $v_i\perp z$ and choose its phase so that, with $a_i=\langle z_i|z\rangle$ and $b_i=\langle z_i|v_i\rangle$,
+
+$$
+\overline{a_i}b_i=|a_i|\sqrt{1-|a_i|^2}.
+$$
+
+Indeed use the normalized projection of $z_i$ onto $z^\perp$ and adjust its phase; zero or unit overlap permits any compatible choice. For $0\le s\le1$ define the two physical isometries
+
+$$
+U_\pm|i\rangle=|i\rangle(\sqrt{1-s}\,z\ \pm\sqrt s\,v_i).
+$$
+
+Each branch is unit and distinct labels are orthogonal. Because every $v_i\perp z$, both output $XY$ marginals are $(1-s)\tau_{XY}+s\omega_{XY}$ for a density operator $\omega_{XY}$ independent of the sign. Thus $D(\operatorname{Tr}_Z\sigma_\pm,\tau_{XY})\le s$ in the stated half trace norm, with no missing factor of two. Since the vector $a=Wz$ satisfies $Ga=(m/d)a$, their scores obey the exact sign convention
+
+$$
+\operatorname{Tr}(\tau\sigma_\pm)
+=\frac{1-s}{d^2}+\frac{s}{m^2}b^\dagger Gb
+\ \pm\frac{2\sqrt{s(1-s)}}{md}\sum_i|a_i|\sqrt{1-|a_i|^2}.
+$$
+
+The signs refer to these two isometries, not an error estimate. Choose the plus sign and discard the nonnegative quadratic term. For Haar-uniform $z$, $|a_i|^2$ has exactly the $\operatorname{Beta}(1,d-1)$ law used in Theorem 20.4. With $B$ denoting the Euler beta function,
+
+$$
+\mathbb E\bigl[|a_i|\sqrt{1-|a_i|^2}\bigr]
+=(d-1)B(3/2,d-1/2)
+=\frac{\sqrt\pi}{2}\frac{d-1}{d}\frac{\Gamma(d-1/2)}{\Gamma(d)}
+\ge\frac{\sqrt\pi}{4\sqrt d}.
+$$
+
+For the inequality, Jensen for a gamma variable of shape $d-1/2$ gives $\Gamma(d)/\Gamma(d-1/2)\le\sqrt{d-1/2}$, and $(d-1)/d\ge1/2$. Some $z$ therefore attains at least this average sum. With $0<s=\delta\le1/2$ the plus-channel score increment is at least
+
+$$
+\frac{\sqrt\pi}{2}\frac{\sqrt{s(1-s)}}{d^{3/2}}-\frac{s}{d^2}
+\ge\left(\frac{\sqrt\pi}{2\sqrt2}-\frac12\right)\frac{\sqrt\delta}{d^{3/2}}.
+$$
+
+Here $\sqrt{1-s}\ge1/\sqrt2$ and $\sqrt{s/d}\le1/2$. Taking the larger of this construction and the linear mixture bounds half their sum with the claimed $c$. For $\delta>1/2$, $\sqrt\delta/d^{3/2}\le\delta/d$ since $d\ge2$, so the linear bound alone is at least one quarter of their sum, which is stronger than the stated $c$. At $\delta=0$ Theorem 20.9 gives equality. This proves the sharp order with explicit uniform constants.
+
+For tensor powers the stochastic matrix is $L^{\otimes n}$. All one-copy eigenvalues are nonnegative, so its largest eigenvalue below one is still $\lambda_2(L)$, obtained by taking one nonconstant eigenvector and constants in the other factors. Thus its gap is the original $\gamma$. The entire upper proof and the two physical lower constructions apply with $m^n,d^n$, proving uniformity for joint channels, without a product-channel restriction. In the tetrahedral case $L$ has diagonal $1/2$ and off-diagonal $1/6$, so its eigenvalues are $1,1/3,1/3,1/3$ and $\gamma=2/3$.
+
+Finally Theorem 20.3 gives a unique optimal Gram on every tetrahedral tensor power. Its unit diagonal forces equality in $\sum_a|\langle i,z_i|K_a|i\rangle|^2\le\sum_a\|K_a|i\rangle\|^2=1$, so every $K_a|i\rangle$ lies in the line through $|i,z_i\rangle$. Hence this Gram fixes the entire channel on matrix units; it is ordinary Petz. On one copy its output $XY$ marginal $\mu$ has diagonal $1/4$ and off-diagonal entries equal to those of $\tau_{XY}$ divided by three, giving on the diagonal-label span
+
+$$
+\mu=\tfrac13\tau_{XY}+\tfrac23 I_4/4.
+$$
+
+The true marginal is $P/2$ for a rank-two projection $P$. Thus $\mu$ has eigenvalue $1/3$ on $P$ and $1/6$ on its orthogonal complement. On $P^{\otimes n}$, $\mu^{\otimes n}$ is uniform and has total mass $(2/3)^n$; outside it the true tensor marginal vanishes. Splitting the commuting difference over these orthogonal blocks gives
+
+$$
+D(\mu^{\otimes n},\tau_{XY}^{\otimes n})=1-(2/3)^n.
+$$
+
+This establishes the exact disturbance needed for unrestricted attainment in this example, alongside the rank threshold and the stable variation bounds.
+

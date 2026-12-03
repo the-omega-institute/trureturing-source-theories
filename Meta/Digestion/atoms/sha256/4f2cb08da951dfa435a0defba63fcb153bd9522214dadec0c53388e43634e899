@@ -1,0 +1,27 @@
+**Theorem 20.8 (Exact finite-sample risks, including rank constraints).** Assume the uniform tight frame has a finite group acting transitively on its labels by unitaries up to phases. Use its product action on $n$ copies, and in this theorem write $m,d,\tau,V_r$ for the tensor-frame label count, dimension, pure target and optimum of Theorem 20.7. For $r\ge d$ put $V_r=1/d$. Let $\beta_r(T)$ be worst acceptance over the full joint channels of Kraus rank at most $r$. Every effect satisfies
+
+$$
+\beta_r(T)\ge V_r\operatorname{Tr}(T\tau),
+$$
+
+and $T=t\tau$ attains equality for every $0\le t\le1$. Consequently, for $0\le\beta\le1$,
+
+$$
+\min_{T:\beta_r(T)\le\beta}\alpha(T)=\max(0,1-\beta/V_r),\qquad
+\min_T\max\{\alpha(T),\beta_r(T)\}=\frac{V_r}{1+V_r},\qquad
+\min_T\{\alpha(T)+\beta_r(T)\}=V_r.
+$$
+
+Both the tetrahedral frame and the Weyl orbit satisfy the group assumption. For unrestricted rank the formulas hold for every uniform tight frame, without a group assumption.
+
+Proof. Compactness gives a maximizing row-unit Gram $Q$ of rank at most $r$. Its physical realization is supported on the span of the orthonormal vectors $e_i=|i,i,z_i\rangle$, where its matrix is $\sigma_{ij}=m^{-1}G_{ji}Q_{ij}$ and $|\tau\rangle=m^{-1/2}\sum_i e_i$. Write $U_gz_i=\eta_i z_{\pi_g i}$, $|\eta_i|=1$. Then
+
+$$
+G_{\pi_g i,\pi_g j}=\eta_i\overline{\eta_j}G_{ij},\qquad
+Q'_{\pi_g i,\pi_g j}=\eta_i\overline{\eta_j}Q_{ij}
+$$
+
+defines another feasible correlation matrix of the same rank. The corresponding $\sigma'$ is just the permutation of $\sigma$ in the $e_i$ basis, so its target overlap is still $V_r$. Average these physical alternatives over the finite group. Although this average need not obey the rank constraint, its payoff is at most the supremum over the original class, which is all that is needed. The averaged positive operator commutes with the transitive label permutations. Their fixed subspace in this span is the single line through $|\tau\rangle$. Thus $\overline\sigma|\tau\rangle=V_r|\tau\rangle$ and $\overline\sigma\succeq V_r\tau$. This gives the lower bound for every positive $T$. The support payoff definition gives equality for $t\tau$. Choosing $t=\min(1,\beta/V_r)$ gives the first curve; balancing $1-t=tV_r$ gives the symmetric maximum risk, and minimizing $1-t+tV_r$ gives the sum risk.
+
+The orientation-preserving tetrahedral rotation group is implemented by qubit unitaries on its four projector rays, and acts transitively; the Weyl group acts transitively on its orbit up to phases. Their finite product groups do the same on tensor strings. For unrestricted rank the ordinary Petz alternative instead gives the direct certificate $\sigma_{ij}=m^{-1}|G_{ij}|^2$. Tightness gives row sums $1/d$, so $\sigma|\tau\rangle=d^{-1}|\tau\rangle$ and $\sigma\succeq d^{-1}\tau$. The same proof gives all three curves without averaging. In the original $d_0$-dimensional frame the unrestricted $n$-copy symmetric risk is $1/(d_0^n+1)$, with exponent $\log d_0$; the zero-first-error budget endpoint is also $\log d_0$.
+
