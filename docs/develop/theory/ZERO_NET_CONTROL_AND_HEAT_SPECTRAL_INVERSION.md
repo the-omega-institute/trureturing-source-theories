@@ -2520,7 +2520,7 @@ Use orthonormal bases starting with $w_\epsilon,aw_\epsilon$ and $f,xf$ after Gr
 For the uniform upper bound, the leading impulse kernel in the same coordinates is
 $$
 (1-\epsilon z)^{-5/2}\big[1-\epsilon(1-\epsilon z)/2\big]
-  \exp[-z/(1-\epsilon z)],\qquad z=x+y,quad y=Au/T^2 ,
+  \exp[-z/(1-\epsilon z)],\qquad z=x+y,\quad y=Au/T^2 ,
 $$
 with zero extension after $1/\epsilon$. Its linear expansion is $e^{-x-y}[1+\epsilon(-1/2+(5/2)(x+y)-(x+y)^2)]$. Taylor and tail bounds as above make the kernel error after convolution $O(\epsilon^2)$ in $L^2_x$ uniformly for bounded inputs. For the scaled input $v_i(y)=V_i(T^2 y/A)$ put $m_{j,i}=\int y^j e^{-y}v_i(y)\,dy$. Replacing each row by
 $$
