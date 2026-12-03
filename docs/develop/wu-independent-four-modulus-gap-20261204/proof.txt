@@ -1,0 +1,248 @@
+**Absolute positivity extends to all four independent moduli.** At the specified Theory pin, with the literal CAR jumps and normalized deficit of §55,
+\[
+\boxed{\quad
+\Delta\!\left(Y^3/\operatorname{Tr}Y^3\right)
+\ge B>\frac18>\frac{17}{280}
+\quad}
+\]
+for every complex PSD matrix (55.3), where the exact certified constant is
+\[
+B=
+\frac9{28\log2}
+\left[1+\log\!\left(\frac{256\sqrt3\log2}{315}\right)\right]
+-\frac9{28}
+\approx0.13088632497.
+\]
+This is a uniform lower bound, not a claim that \(B\) is the optimal infimum. The natural comparison with the paired RMS moduli is nevertheless false; an exact obstruction follows below.
+
+The calculation uses
+\[
+J_r=e\otimes I,\qquad J_R=Z\otimes e,\qquad
+(r,R)=(3/2,2),\qquad \alpha=\frac9{28\log2},
+\]
+and exactly the energies and relative entropy in (55.1)–(55.2). I read §55 at Theory `fbe8e3180398abad66dc8991b2a445a6445327d5` and the requested sibling at its absolute research path.
+
+**Proof of the four-modulus bound.** By §55.1, since \(k_2=6>9\alpha\), it suffices to consider
+\[
+Y_{\mathrm f}=
+\begin{pmatrix}
+1&x&v&0\\
+x&1&0&-w\\
+v&0&1&y\\
+0&-w&y&1
+\end{pmatrix},
+\qquad x,y,v,w\ge0.
+\]
+Put
+\[
+S=x^2+y^2+v^2+w^2,\quad
+d_u=x^2-y^2,\quad d_v=v^2-w^2,\quad T=4+6S.
+\]
+
+For clarity, the literal nonconstant principal-minor constraints are
+\[
+1-x^2,\ 1-y^2,\ 1-v^2,\ 1-w^2\ge0,
+\]
+\[
+1-x^2-v^2,\quad1-x^2-w^2,\quad
+1-y^2-v^2,\quad1-y^2-w^2\ge0,
+\]
+\[
+\det Y_{\mathrm f}=1-S+(xy+vw)^2\ge0.
+\]
+These, together with the unit diagonal and the remaining constant principal minors, are the full PSD conditions. In particular, PSD is not replaced by a determinant test.
+
+Reordering into parity sectors gives
+\[
+Y_{\mathrm f}\simeq
+\begin{pmatrix}I&C\\C^*&I\end{pmatrix},
+\qquad C=\begin{pmatrix}x&v\\-w&y\end{pmatrix}.
+\]
+Its eigenvalues are \(1\pm s_1,1\pm s_2\), with actual singular values
+\[
+0\le s_i\le1,\qquad s_1^2+s_2^2=S\le2.
+\]
+
+Write
+\[
+F=\operatorname{Tr}(Y_{\mathrm f}^3\log Y_{\mathrm f}),\qquad
+\ell=\frac14\operatorname{Tr}\log D
+=\log\frac{8\,3^{3/2}}{315}.
+\]
+The exact Gibbs cross term is
+\[
+\operatorname{Tr}(Y_{\mathrm f}^3\log D)
+=T\ell-9\log(3/2)d_u-9\log2\,d_v.
+\]
+Thus the true homogeneous relative entropy is
+\[
+T D_{\rm rel}(Y_{\mathrm f}^3/T\Vert D)
+=3F-T\log T-T\ell
++9\log(3/2)d_u+9\log2\,d_v.
+\]
+
+Direct evaluation of the signed CAR energies gives the following exact homogeneous deficit:
+\[
+\begin{aligned}
+T\Delta(Y_{\mathrm f}^3/T)
+={}&\frac{15}{7}+\frac{141}{14}S
+-\frac{54}{7}xy-6vw
++c_r d_u+c_Rd_v\\
+&-3\alpha F+\alpha T\log T+\alpha T\ell,
+\end{aligned}
+\tag{1}
+\]
+where
+\[
+c_r=\frac{459}{140}
+-\frac{81}{28}\frac{\log(3/2)}{\log2},
+\qquad c_R=\frac{13}{7}.
+\tag{2}
+\]
+In particular, the \(-6vw\) term retains the signed \(Z\otimes e\) jump.
+
+Since
+\[
+\frac12<\frac{\log(3/2)}{\log2}<\frac23,
+\]
+we have
+\[
+\frac{27}{20}<c_r<\frac{513}{280}.
+\]
+Consequently
+\[
+c_r^2+(27/7)^2
+< (513/280)^2+(27/7)^2<(30/7)^2,
+\]
+and
+\[
+c_R^2+3^2=\frac{610}{49}<\frac{900}{49}.
+\]
+The least eigenvalues of the corresponding two quadratic forms therefore give
+\[
+c_r(x^2-y^2)-\frac{54}{7}xy
+\ge-\frac{30}{7}(x^2+y^2),
+\]
+\[
+c_R(v^2-w^2)-6vw
+\ge-\frac{30}{7}(v^2+w^2).
+\tag{3}
+\]
+
+For the spectral entropy, define
+\[
+q(s)=(1+s)^3\log(1+s)+(1-s)^3\log(1-s).
+\]
+For \(0\le s<1\),
+\[
+q(s)=5s^2+
+\sum_{n=2}^{\infty}
+\frac{12s^{2n}}
+{(2n)(2n-1)(2n-2)(2n-3)}.
+\]
+All coefficients are positive. Since \(q(1)=8\log2\), continuity at \(1\) gives
+\[
+q(s)\le8\log2\,s^2\qquad(0\le s\le1).
+\]
+Hence, including singular endpoints,
+\[
+F=q(s_1)+q(s_2)\le8\log2\,S.
+\tag{4}
+\]
+
+Combining (1), (3), and (4), and using \(24\alpha\log2=54/7\), yields
+\[
+T\Delta(Y_{\mathrm f}^3/T)
+\ge\frac{15}{7}-\frac{27}{14}S
++\alpha T(\log T+\ell).
+\]
+Substitute \(S=(T-4)/6\):
+\[
+\Delta(Y_{\mathrm f}^3/T)
+\ge \frac{24}{7T}-\frac9{28}
++\alpha(\log T+\ell),\qquad 4\le T\le16.
+\tag{5}
+\]
+The right side has its global minimum at
+\[
+T_0=\frac{24}{7\alpha}=\frac{32}{3}\log2,
+\]
+and its value there is exactly \(B\).
+
+Here is a rational certification that \(B>1/8\), independent of its decimal approximation. The series for \(\operatorname{arctanh}(1/3)\) gives
+\[
+\frac{69}{100}<\log2
+<\frac{56}{81}+\frac1{540}
+=\frac{1123}{1620}<\frac{347}{500}.
+\]
+Also \(\sqrt3>173/100\), so
+\[
+\frac{256\sqrt3\log2}{315}>\frac{97}{100}.
+\]
+Using \(\log u\ge1-1/u\),
+\[
+1+\log\frac{256\sqrt3\log2}{315}
+>\frac{94}{97}>
+\frac{347}{360}>
+\frac{25}{18}\log2.
+\]
+This last inequality is precisely \(B>1/8\). Finally §55.1 transfers the bound back to every admissible complex phase choice.
+
+**Exact obstruction to paired-modulus comparison.** Consider the four distinct moduli
+\[
+x=\frac3{10},\quad y=\frac25,\quad
+v=\frac1{10},\quad w=\frac15,
+\]
+with the frustrated signs above. Its four nontrivial triple minors are
+\[
+\frac9{10},\quad\frac{87}{100},\quad
+\frac{83}{100},\quad\frac45,
+\]
+its edge minors are positive, and
+\[
+\det Y_{\mathrm f}=\frac{1799}{2500}>0.
+\]
+Thus every literal PSD constraint holds strictly. Its singular squares are
+\[
+s_\pm^2=\frac{15\pm\sqrt{29}}{100}<1,
+\qquad S=\frac3{10},\qquad T=\frac{29}{5}.
+\]
+
+Let \(Y_0\) be the paired frustrated matrix preserving the two squared-modulus sums:
+\[
+p^2=\frac{x^2+y^2}{2}=\frac18,\qquad
+q^2=\frac{v^2+w^2}{2}=\frac1{40}.
+\]
+It is positive definite, has the same \(T\), and has both singular squares equal to \(3/20\).
+
+The positive-coefficient expansion above shows that \(q(\sqrt u)\) is strictly convex in \(u\). Therefore
+\[
+F(Y_{\mathrm f})>F(Y_0).
+\]
+Subtracting the exact formula (1) for these two matrices gives
+\[
+\begin{aligned}
+T\bigl[\Delta(Y_{\mathrm f}^3/T)-\Delta(Y_0^3/T)\bigr]
+&=\frac{9}{700}-\frac7{100}c_r
+-3\alpha\bigl[F(Y_{\mathrm f})-F(Y_0)\bigr]\\
+&<\frac9{700}-\frac7{100}\frac{27}{20}
+=-\frac{1143}{14000}.
+\end{aligned}
+\]
+Thus
+\[
+\boxed{\quad
+\Delta(Y_0^3/T)-\Delta(Y_{\mathrm f}^3/T)
+>\frac{1143}{81200}>0.
+\quad}
+\]
+Direct numerical evaluation of the literal matrix traces gives respectively
+\[
+\Delta(Y_{\mathrm f}^3/T)\approx0.19141231837,\qquad
+\Delta(Y_0^3/T)\approx0.20905923095.
+\]
+The rational inequality above supplies the proof; these decimals are checks only.
+
+Therefore the four-modulus absolute positivity extension holds, with the stronger uniform bound \(B>1/8\), while comparison against the paired RMS representative fails even for strictly positive rational matrices with four distinct moduli.
+
+No files, Git state, worktrees, or network resources were written; no builds were run.

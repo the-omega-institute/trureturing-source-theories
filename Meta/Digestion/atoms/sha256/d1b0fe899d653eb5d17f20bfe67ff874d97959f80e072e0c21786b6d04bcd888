@@ -1,0 +1,67 @@
+**Exact obstruction to comparison with paired RMS moduli.** Consider the strictly positive rational matrix (56.5) with four distinct moduli
+$$
+x=\frac3{10},\qquad y=\frac25,\qquad v=\frac1{10},\qquad w=\frac15.
+\tag{56.19}
+$$
+Its edge minors, in the order $x,y,v,w$, are $91/100,21/25,99/100,24/25$. Its four nonconstant three-by-three minors, in the order of (56.7), are
+$$
+\frac9{10},\qquad\frac{87}{100},\qquad\frac{83}{100},\qquad\frac45,
+$$
+and
+$$
+\det Y_{\rm f}=\frac{1799}{2500}>0.
+$$
+Thus all literal PSD constraints hold strictly. The singular squares and normalization are exactly
+$$
+s_\pm^2=\frac{15\pm\sqrt{29}}{100}<1,\qquad
+S=\frac3{10},\qquad T=\frac{29}{5}.
+\tag{56.20}
+$$
+Form the paired frustrated matrix
+$$
+Y_0=\begin{pmatrix}
+1&p&q&0\\p&1&0&-q\\q&0&1&p\\0&-q&p&1
+\end{pmatrix},\qquad
+p^2=\frac{x^2+y^2}{2}=\frac18,\qquad
+q^2=\frac{v^2+w^2}{2}=\frac1{40}.
+\tag{56.21}
+$$
+It has the same $S,T$ and both singular squares equal to $p^2+q^2=3/20<1$, so it too is strictly positive.
+
+Write $F(Y)=\operatorname{Tr}(Y^3\log Y)$. Expansion (56.14) shows that $u\mapsto q(\sqrt u)$ is strictly convex on $[0,1]$: its $u^2$ coefficient is $1/2>0$, and all higher coefficients are positive. Since the two values in (56.20) are distinct with mean $3/20$, strict convexity gives the exact positive difference
+$$
+\begin{aligned}
+F(Y_{\rm f})-F(Y_0)
+={}&q\!\left(\sqrt{\frac{15+\sqrt{29}}{100}}\right)
++q\!\left(\sqrt{\frac{15-\sqrt{29}}{100}}\right)
+-2q\!\left(\sqrt{\frac3{20}}\right)>0.
+\end{aligned}
+\tag{56.22}
+$$
+For the quadratic terms, $xy=3/25$, $vw=1/50$, $d_u=-7/100$, and $d_v=-3/100$, whereas the paired values are $xy=p^2=1/8$, $vw=q^2=1/40$, $d_u=d_v=0$. Subtraction in (56.11) therefore gives exactly
+$$
+\begin{aligned}
+T\bigl[\Delta(Y_{\rm f}^3/T)-\Delta(Y_0^3/T)\bigr]
+&=\frac{27}{700}+\frac3{100}-\frac{39}{700}
+-\frac7{100}c_r-3\alpha\bigl[F(Y_{\rm f})-F(Y_0)\bigr]\\
+&=\frac9{700}-\frac7{100}c_r
+-3\alpha\bigl[F(Y_{\rm f})-F(Y_0)\bigr]\\
+&<\frac9{700}-\frac7{100}\frac{27}{20}
+=-\frac{1143}{14000}.
+\end{aligned}
+\tag{56.23}
+$$
+Dividing by $T=29/5$ proves the strictly reversed comparison
+$$
+\boxed{\quad
+\Delta(Y_0^3/T)-\Delta(Y_{\rm f}^3/T)>\frac{1143}{81200}>0.
+\quad}
+\tag{56.24}
+$$
+For orientation, direct matrix-trace values are respectively
+$$
+\Delta(Y_{\rm f}^3/T)=0.19141231837198344\ldots,\qquad
+\Delta(Y_0^3/T)=0.20905923095464963\ldots.
+$$
+The proof is the exact calculation (56.19)–(56.24), not these decimals. Thus the paired RMS comparison fails within the strictly positive physical family, while uniform absolute positivity holds on the entire complex four-modulus family by Theorem 56.1. Neither optimality of $B$ nor an unrestricted two-mode conclusion outside (56.3) is claimed.
+
