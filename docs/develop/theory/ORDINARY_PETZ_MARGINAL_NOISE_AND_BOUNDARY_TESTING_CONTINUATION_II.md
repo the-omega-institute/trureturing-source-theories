@@ -3238,3 +3238,101 @@ The total reference normalization changes by $O(\varepsilon)$ and the reference 
 Both score limits lie below one. General above-six compression and the conjecture $C(2)=6$ remain open. The quadratic coefficients, collective limits and faithful transfer were checked in independent analytic review. Lean formalization remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 186. Optimal attenuation and the loss scale of ordinary Petz testing
+
+All logarithms are natural and the score uses the unhalved trace norm. The true loss is the joint Umegaki divergence minus the retained divergence.
+
+**Theorem 186.1 (Unique optimal attenuation on a fixed kept support).** Let $P,Q$ be retained states with $Q>0$, and on the environment set $s=\left(\begin{smallmatrix}q&b\\\bar b&1-q\end{smallmatrix}\right)>0$ with $0<q<1$. Take the physical source and reference
+$$
+\rho=P\otimes |0\rangle\langle0|,\qquad \sigma=Q\otimes s.
+$$
+Use the single kept Kraus operator $L_x=\sqrt{x}|h\rangle\langle0|$ for $0<x\le1$ and send the unsuccessful part to a distinct flag. The true loss and full residual after this channel are
+$$
+d_q(x)=x\log(1/q)+(1-x)\log\frac{1-x}{1-qx},
+\qquad e_q(x)=2x(1-q).
+$$
+The actual score $S_q(x)=4x^2(1-q)^2/d_q(x)$ has a unique maximizer $x_q\in(0,1)$, characterized by $2d_q(x_q)=x_qd'_q(x_q)$. In particular $S_q(x_q)>S_q(1)$. With $h=1-q\downarrow0$,
+$$
+x_q=\tfrac12+\tfrac h3+O(h^2),\qquad
+d_q(x_q)=\tfrac{h^2}{2}+O(h^3),\qquad
+S_q(x_q)=2-\tfrac{h^2}{9}+O(h^3).
+$$
+At the other endpoint,
+$$
+\frac{1-x_q}{q}\longrightarrow e^{-1},\qquad
+\frac{\log^2(1/q)}q\,\bigl(S_q(x_q)-S_q(1)\bigr)\longrightarrow 4e^{-1}
+\quad(q\downarrow0).
+$$
+
+*Proof.* The output source and reference are $P\otimes\operatorname{diag}(x,1-x)$ and $Q\otimes\operatorname{diag}(qx,1-qx)$. The recomputed return is $P\otimes\operatorname{diag}(qx,1-qx)$, so the retained divergences cancel. The formulas hold for every allowed coherence $b$ since the channel sends only the two occupation weights to the kept and flag outputs. Direct differentiation gives
+$$
+d'_q(x)=\log\frac{1-qx}{q(1-x)}-\frac{1-q}{1-qx},\qquad
+d''_q(x)=\frac{(1-q)^2}{(1-x)(1-qx)^2},\qquad d'''_q(x)>0.
+$$
+For $H(x)=2d_q(x)-xd'_q(x)$ we have $H(0)=0$, $H'(0)=d'_q(0)>0$, $H''=-xd'''_q<0$ and $H(1-)=-\infty$. This gives precisely one interior zero and the score derivative has the sign of $H$. On compact interior $x$ intervals the expansion is
+$$
+d_q(x)=\frac{h^2x}{2(1-x)}
++\frac{h^3x(1-2x)}{3(1-x)^2}
++\frac{h^4x((1-x)^3+x^3)}{4(1-x)^3}+O(h^5).
+$$
+It follows by the convergent power series for the two logarithms. Write $S_q=f_0+hf_1+h^2f_2+O(h^3)$. Then $f_0=8x(1-x)$, $f_1=-(16/3)x(1-2x)$, $f_2(1/2)=-1$. The implicit function theorem gives displacement $-hf'_1(1/2)/f''_0(1/2)=h/3$. Substitution gives the quadratic score coefficient $-1+8/9=-1/9$. Uniqueness ensures that the local optimizer describes the optimum over the entire allowed interval.
+
+For $q\downarrow0$, put $L=\log(1/q)$, $y=1-x_q$, $u=1-qx_q$. For each fixed interior $x$ one has $H(x)=xL+O_x(1)>0$ eventually. Hence $x_q\to1$. The stationary equation is
+$$
+\log(y/u)=-\frac{x_q}{1+y}\left(L+\frac{h}{u}\right).
+$$
+It implies $\log y/L\to-1$ and $yL\to0$. Adding $L$ to the identity then gives $\log(y/q)\to-1$. Finally
+$$
+x_q^2 L-d_q(x_q)=\frac{y x_q}{1+y}\left(\frac{h}{u}-yL\right),\qquad
+S_q(x_q)-S_q(1)=4h^2\frac{x_q^2L-d_q(x_q)}{L d_q(x_q)}.
+$$
+As $d_q(x_q)/L\to1$, these identities give the second endpoint constant. $\square$
+
+**Theorem 186.2 (A faithful product pair with a uniform score–loss tradeoff).** Fix a nonzero real $c$. For sufficiently small $\varepsilon>0$, use the retained and environment states
+$$
+P=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},
+\quad Q_\varepsilon=\operatorname{diag}(\varepsilon^2,1-\varepsilon^2),
+\quad r_\varepsilon=\operatorname{diag}(1-\varepsilon^3,\varepsilon^3),
+\quad s_\varepsilon=\begin{pmatrix}1-\varepsilon&c\varepsilon\\c\varepsilon&\varepsilon\end{pmatrix}.
+$$
+Set $\rho_\varepsilon=P\otimes r_\varepsilon$, $\sigma_\varepsilon=Q_\varepsilon\otimes s_\varepsilon$. Both are faithful and their actual retained states do not commute. The original loss and return error satisfy
+$$
+\Delta_\varepsilon=\varepsilon+O(\varepsilon^2\log(1/\varepsilon)),\qquad
+e_\varepsilon=2\sqrt{(\varepsilon-\varepsilon^3)^2+c^2\varepsilon^2}.
+$$
+For the filters of Theorem 186.1, the maximizing attenuation is $x_{q_{\rm eff}}/(1-\varepsilon^3)$, where $q_{\rm eff}=(1-\varepsilon)/(1-\varepsilon^3)$. Its score is $2-\varepsilon^2/9+O(\varepsilon^3)$ and its true loss is $\varepsilon^2/2+O(\varepsilon^3)$. More generally, for any environment CPTP channels, with any finite output sizes that may vary, whose recomputed scores satisfy $S_{\rm out}\ge a>0$ for a fixed $a$, the ratio $\Delta_{\rm out}/\Delta_\varepsilon$ is $O(\varepsilon)$ uniformly over those channels.
+
+At $N\Delta_\varepsilon\to\ell\in(0,\infty)$ the original and compressed source-versus-ordinary-return binary experiments have limiting optimal Bayes risks, with prior $\pi$ on the source,
+$$
+R_{\rm in}^{(\pi)}\longrightarrow\min\{\pi,(1-\pi)e^{-\ell}\},\qquad
+R_{\rm out}^{(\pi)}\longrightarrow\min\{\pi,1-\pi\}.
+$$
+The compressed limit applies to every channel in the uniform score class. The directed deficiency from compressed to original, measured in maximal per-hypothesis half trace distance, tends to $(1-e^{-\ell})/2$. The opposite directed deficiency is zero.
+
+*Proof.* The determinant of $s_\varepsilon$ is $\varepsilon[1-(1+c^2)\varepsilon]$. The larger eigenvalue is $1-\varepsilon+O(\varepsilon^2)$ and the smaller is $\varepsilon+O(\varepsilon^2)$. The smaller eigenvector has squared overlap $O(\varepsilon^2)$ with $|0\rangle$. Hence the logarithm expectation at $|0\rangle$ is $\log(1-\varepsilon)+O(\varepsilon^2\log(1/\varepsilon))$. Using $S(r_\varepsilon)=O(\varepsilon^3\log(1/\varepsilon))$ gives the original loss. The return is $P\otimes s_\varepsilon$, and the traceless two-by-two environmental difference gives the stated norm.
+
+Write $p_0=1-\varepsilon^3$. After filtering, the kept weights are $x p_0,x(1-\varepsilon)$. With $u=xp_0$, the score is $S_{q_{\rm eff}}(u)$ on $0<u\le p_0$. The unique unconstrained maximizer is near $1/2$ and belongs to this interval for small $\varepsilon$. As $1-q_{\rm eff}=\varepsilon+O(\varepsilon^3)$, Theorem 186.1 gives both output expansions.
+
+For any environment channel $T$, the outputs are $P\otimes T(r_\varepsilon)$ and $Q_\varepsilon\otimes T(s_\varepsilon)$, with ordinary return $P\otimes T(s_\varepsilon)$. The true loss is $D(T(r_\varepsilon)\Vert T(s_\varepsilon))$, and contractivity gives $e_{\rm out}\le e_\varepsilon$. Therefore
+$$
+\frac{\Delta_{\rm out}}{\Delta_\varepsilon}
+\le\frac{e_\varepsilon^2}{a\Delta_\varepsilon}=O(\varepsilon).
+$$
+The physical channel transports both binary hypotheses exactly in the forward direction. Since $N\Delta_{\rm out}\to0$, Pinsker and tensor additivity give vanishing compressed contrast uniformly, and the compressed Bayes risk tends to $\min\{\pi,1-\pi\}$.
+
+Put $d_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon)$. The two-by-two identity $\sqrt{s}=(s+\sqrt{\det s}I)/\sqrt{1+2\sqrt{\det s}}$ gives $\|\sqrt{s_\varepsilon}-\sqrt{d_\varepsilon}\|_2=O(\varepsilon)$. Its off-diagonal perturbation is $O(\varepsilon)$, and the diagonal perturbations are $O(\varepsilon^{3/2})$ and $O(\varepsilon^2)$. Vectorized roots are unit purifications of overlap $1-O(\varepsilon^2)$. Tensoring and using the pure-state trace distance shows that replacing $s_\varepsilon^{\otimes N}$ by $d_\varepsilon^{\otimes N}$ costs $O(\sqrt{N\varepsilon^2})=o(1)$. Replacing $r_\varepsilon^{\otimes N}$ by the pure all-zero word costs at most $2N\varepsilon^3=o(1)$. Including the common retained state leaves the risks and contrasts unchanged. For the resulting classical pair the reference mass on the sole source word is $(1-\varepsilon)^N\to e^{-\ell}$, which gives the stated all-prior original risk and original trace contrast $2(1-e^{-\ell})+o(1)$.
+
+For any decoder with maximal half-trace error $d$, the original full contrast is bounded above by the compressed full contrast plus $4d$. This proves the reverse lower bound. The constant channel returning the midpoint of the two original product hypotheses attains worst half-trace error one quarter of their full contrast, which gives the matching limit. $\square$
+
+**Observation 186.3 (Kept Kraus labels and the weighted tail certificate).** Let $L:E\to K$ be a contraction, $F=L^*L$, and keep $LXL^*$ with a distinct flag for the rest. The isometry $v\mapsto Lv\oplus\sqrt{I-F}\,v$ identifies this with the projective channel in §184 on the dilated environment. Its square root and Jordan product are the isometric images of the original operators, so the budget of (184.2) becomes
+$$
+B(F)=\operatorname{Tr}\Omega_g(I-F)+\tfrac{\kappa}{2}\sqrt{\operatorname{Tr}\sigma_E(I-F)}.
+$$
+At fixed permitted kept rank the support projection of $F$ minimizes this bound among filters with that support, since $F\le\operatorname{supp}F$ and both weights are positive. The true score of Theorem 186.1 can nevertheless increase under attenuation on that support.
+
+For a kept channel with multiple Kraus operators the effect alone gives insufficient information. Take input source $\tau\otimes\operatorname{diag}(3/4,1/4)$ and reference $\tau\otimes I_2/2$ with faithful $\tau$. The two kept Kraus operators $|h\rangle\langle0|,|h\rangle\langle1|$ have total effect $I$ and Jordan negative part zero. The input residual is $1/2$ with positive loss, while both output hypotheses equal $\tau\otimes|h\rangle\langle h|$. The isometric proof for a single kept Kraus operator generalizes if the multiple Kraus labels are retained coherently. Erasing that label changes the experiment even with all effect tails zero.
+
+Theorems 186.1–186.2 concern the product-reference slice. Their score limits are at most two by Pinsker. The general above-six compression problem remains open.
+
+## 追加锚（本行以下为增补区）

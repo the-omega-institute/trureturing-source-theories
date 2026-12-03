@@ -1,0 +1,36 @@
+**Theorem 186.2 (A faithful product pair with a uniform score–loss tradeoff).** Fix a nonzero real $c$. For sufficiently small $\varepsilon>0$, use the retained and environment states
+$$
+P=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},
+\quad Q_\varepsilon=\operatorname{diag}(\varepsilon^2,1-\varepsilon^2),
+\quad r_\varepsilon=\operatorname{diag}(1-\varepsilon^3,\varepsilon^3),
+\quad s_\varepsilon=\begin{pmatrix}1-\varepsilon&c\varepsilon\\c\varepsilon&\varepsilon\end{pmatrix}.
+$$
+Set $\rho_\varepsilon=P\otimes r_\varepsilon$, $\sigma_\varepsilon=Q_\varepsilon\otimes s_\varepsilon$. Both are faithful and their actual retained states do not commute. The original loss and return error satisfy
+$$
+\Delta_\varepsilon=\varepsilon+O(\varepsilon^2\log(1/\varepsilon)),\qquad
+e_\varepsilon=2\sqrt{(\varepsilon-\varepsilon^3)^2+c^2\varepsilon^2}.
+$$
+For the filters of Theorem 186.1, the maximizing attenuation is $x_{q_{\rm eff}}/(1-\varepsilon^3)$, where $q_{\rm eff}=(1-\varepsilon)/(1-\varepsilon^3)$. Its score is $2-\varepsilon^2/9+O(\varepsilon^3)$ and its true loss is $\varepsilon^2/2+O(\varepsilon^3)$. More generally, for any environment CPTP channels, with any finite output sizes that may vary, whose recomputed scores satisfy $S_{\rm out}\ge a>0$ for a fixed $a$, the ratio $\Delta_{\rm out}/\Delta_\varepsilon$ is $O(\varepsilon)$ uniformly over those channels.
+
+At $N\Delta_\varepsilon\to\ell\in(0,\infty)$ the original and compressed source-versus-ordinary-return binary experiments have limiting optimal Bayes risks, with prior $\pi$ on the source,
+$$
+R_{\rm in}^{(\pi)}\longrightarrow\min\{\pi,(1-\pi)e^{-\ell}\},\qquad
+R_{\rm out}^{(\pi)}\longrightarrow\min\{\pi,1-\pi\}.
+$$
+The compressed limit applies to every channel in the uniform score class. The directed deficiency from compressed to original, measured in maximal per-hypothesis half trace distance, tends to $(1-e^{-\ell})/2$. The opposite directed deficiency is zero.
+
+*Proof.* The determinant of $s_\varepsilon$ is $\varepsilon[1-(1+c^2)\varepsilon]$. The larger eigenvalue is $1-\varepsilon+O(\varepsilon^2)$ and the smaller is $\varepsilon+O(\varepsilon^2)$. The smaller eigenvector has squared overlap $O(\varepsilon^2)$ with $|0\rangle$. Hence the logarithm expectation at $|0\rangle$ is $\log(1-\varepsilon)+O(\varepsilon^2\log(1/\varepsilon))$. Using $S(r_\varepsilon)=O(\varepsilon^3\log(1/\varepsilon))$ gives the original loss. The return is $P\otimes s_\varepsilon$, and the traceless two-by-two environmental difference gives the stated norm.
+
+Write $p_0=1-\varepsilon^3$. After filtering, the kept weights are $x p_0,x(1-\varepsilon)$. With $u=xp_0$, the score is $S_{q_{\rm eff}}(u)$ on $0<u\le p_0$. The unique unconstrained maximizer is near $1/2$ and belongs to this interval for small $\varepsilon$. As $1-q_{\rm eff}=\varepsilon+O(\varepsilon^3)$, Theorem 186.1 gives both output expansions.
+
+For any environment channel $T$, the outputs are $P\otimes T(r_\varepsilon)$ and $Q_\varepsilon\otimes T(s_\varepsilon)$, with ordinary return $P\otimes T(s_\varepsilon)$. The true loss is $D(T(r_\varepsilon)\Vert T(s_\varepsilon))$, and contractivity gives $e_{\rm out}\le e_\varepsilon$. Therefore
+$$
+\frac{\Delta_{\rm out}}{\Delta_\varepsilon}
+\le\frac{e_\varepsilon^2}{a\Delta_\varepsilon}=O(\varepsilon).
+$$
+The physical channel transports both binary hypotheses exactly in the forward direction. Since $N\Delta_{\rm out}\to0$, Pinsker and tensor additivity give vanishing compressed contrast uniformly, and the compressed Bayes risk tends to $\min\{\pi,1-\pi\}$.
+
+Put $d_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon)$. The two-by-two identity $\sqrt{s}=(s+\sqrt{\det s}I)/\sqrt{1+2\sqrt{\det s}}$ gives $\|\sqrt{s_\varepsilon}-\sqrt{d_\varepsilon}\|_2=O(\varepsilon)$. Its off-diagonal perturbation is $O(\varepsilon)$, and the diagonal perturbations are $O(\varepsilon^{3/2})$ and $O(\varepsilon^2)$. Vectorized roots are unit purifications of overlap $1-O(\varepsilon^2)$. Tensoring and using the pure-state trace distance shows that replacing $s_\varepsilon^{\otimes N}$ by $d_\varepsilon^{\otimes N}$ costs $O(\sqrt{N\varepsilon^2})=o(1)$. Replacing $r_\varepsilon^{\otimes N}$ by the pure all-zero word costs at most $2N\varepsilon^3=o(1)$. Including the common retained state leaves the risks and contrasts unchanged. For the resulting classical pair the reference mass on the sole source word is $(1-\varepsilon)^N\to e^{-\ell}$, which gives the stated all-prior original risk and original trace contrast $2(1-e^{-\ell})+o(1)$.
+
+For any decoder with maximal half-trace error $d$, the original full contrast is bounded above by the compressed full contrast plus $4d$. This proves the reverse lower bound. The constant channel returning the midpoint of the two original product hypotheses attains worst half-trace error one quarter of their full contrast, which gives the matching limit. $\square$
+
