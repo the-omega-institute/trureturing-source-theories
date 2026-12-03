@@ -1,0 +1,64 @@
+**Theorem 183.1 (Sharp Hilbert–Schmidt head-root cutoff, including singular densities).** Let $\sigma\ge0$, $\operatorname{Tr}\sigma=1$, and let $\Pi$ be any orthogonal projection. No faithfulness or commutation assumption is imposed on $\sigma$ or its head. Regard $\sqrt{\Pi\sigma\Pi}$ as zero on $\ker\Pi$, and put $v=\operatorname{Tr}\sigma(I-\Pi)$. Then
+$$
+\left\|\sqrt\sigma-\sqrt{\Pi\sigma\Pi}\right\|_2^2\le2v. \tag{183.1}
+$$
+The universal coefficient $2$ cannot be decreased, even for an environment-local projection after tensoring a rank-one environment density with an arbitrary faithful retained qubit.
+
+*Proof.* Block the positive square root with respect to $\Pi\oplus(I-\Pi)$:
+$$
+S=\sqrt\sigma=\begin{pmatrix}H&G\\G^*&C\end{pmatrix},\qquad
+D=(H^2+GG^*)^{1/2},\qquad X=D-H.
+$$
+Thus the head root is $D\oplus0$, $H,C\ge0$, and operator monotonicity of the square root gives $X\ge0$. Positivity of $S$ implies
+$$
+G=H^{1/2}KC^{1/2},\qquad \|K\|_\infty\le1. \tag{183.2}
+$$
+For completeness, add $\epsilon I$ to both diagonal blocks of $S$. The Schur complement gives a contraction
+$K_\epsilon=(H+\epsilon I)^{-1/2}G(C+\epsilon I)^{-1/2}$. A convergent subsequence of these finite-dimensional contractions, in the identity
+$G=(H+\epsilon I)^{1/2}K_\epsilon(C+\epsilon I)^{1/2}$, proves (183.2). In particular $G^*$ annihilates $\ker H$, so $D$ and $X$ annihilate $\ker H$ as well. We can therefore work on $\operatorname{supp}H$, where $H>0$, without discarding any nonzero part of $X$ or $GG^*$.
+
+On this support the Sylvester map and its inverse are
+$$
+\mathcal S_H(Z)=HZ+ZH,\qquad
+\mathcal S_H^{-1}(B)=\int_0^\infty e^{-tH}B e^{-tH}\,dt. \tag{183.3}
+$$
+The integral converges and shows that the inverse is positive. Expanding $D^2=(H+X)^2$ gives
+$$
+\mathcal S_H(X)=GG^*-X^2,\qquad
+0\le X\le Z:=\mathcal S_H^{-1}(GG^*). \tag{183.4}
+$$
+For positive $X\le Z$, $\operatorname{Tr}(Z^2-X^2)=\operatorname{Tr}((Z-X)(Z+X))\ge0$, hence $\|X\|_2\le\|Z\|_2$. In an $H$ eigenbasis on its support, with eigenvalues $h_i>0$, write $B=KCK^*$. Equation (183.2) gives the exact entries and norm calculation
+$$
+Z_{ij}=\frac{\sqrt{h_i h_j}}{h_i+h_j}B_{ij},\qquad
+\|Z\|_2^2=\sum_{i,j}\frac{h_i h_j}{(h_i+h_j)^2}|B_{ij}|^2
+\le\frac14\|B\|_2^2\le\frac14\|C\|_2^2. \tag{183.5}
+$$
+The last step is Schatten ideal contractivity under multiplication by $K$ and $K^*$. This is an entrywise Hilbert–Schmidt calculation, and does not assert a Loewner bound from the scalar multipliers. If $H=0$, positivity gives $G=0$ and $X=0$ directly. Thus all singular cases are included. Finally,
+$$
+\begin{aligned}
+v&=\|G\|_2^2+\|C\|_2^2,\\
+\|S-(D\oplus0)\|_2^2
+ &=\|X\|_2^2+2\|G\|_2^2+\|C\|_2^2\\
+ &\le2\|G\|_2^2+\tfrac54\|C\|_2^2\le2v.
+\end{aligned} \tag{183.6}
+$$
+No inverse of $\sigma$, or of a singular head, was used.
+
+For sharpness let $E=\mathbb C^2$, $J=|0\rangle\langle0|$, and
+$$
+|\psi_v\rangle=\sqrt{1-v}|0\rangle+\sqrt v|1\rangle,\qquad
+s_v=|\psi_v\rangle\langle\psi_v|,\qquad 0<v<1.
+$$
+Since $\sqrt{s_v}=s_v$ and $\sqrt{Js_vJ}=\sqrt{1-v}\,J$,
+$$
+\left\|\sqrt{s_v}-\sqrt{Js_vJ}\right\|_2^2
+ =2-v-2(1-v)^{3/2},\qquad
+\lim_{v\downarrow0}\frac{2-v-2(1-v)^{3/2}}{v}=2. \tag{183.7}
+$$
+For any $0<q<1$ take a faithful retained qubit $\tau=\operatorname{diag}(q,1-q)$, set $\sigma_v=\tau\otimes s_v$ and $\Pi=I_2\otimes J$. Both root terms tensor with $\sqrt\tau$, whose squared Hilbert–Schmidt norm is one; the discarded mass is still $v$. Hence (183.7) is unchanged for this genuine local physical cut. One may take $\rho_v=\sigma_v$, giving supported joint densities and actual retained marginals $P=Q=\tau$. This fixture proves sharpness of (183.1), not a positive-loss or strict-excess example. For the exact rational check, setting $\sqrt{1-v}=1-1/n$ gives the ratio
+$$
+\frac{2-v-2(1-v)^{3/2}}v
+=\frac{1+b+2b^2}{1+b},\qquad b=1-1/n,
+$$
+which tends to $2$ from below, as checked by `sharp-check.py`. $\square$
+

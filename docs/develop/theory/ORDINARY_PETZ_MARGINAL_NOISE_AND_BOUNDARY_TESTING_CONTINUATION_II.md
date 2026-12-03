@@ -2483,3 +2483,192 @@ $$
 For the conditional assertion append a discarded classical environment qubit with source $\operatorname{diag}(1-\epsilon,\epsilon)$ and reference $\operatorname{diag}(1-h,h)$, with $0<\epsilon<h<1/2$. Both retained marginals stay fixed. The recovered amplitude tensors with the square root of the reference qubit, and the ordinary return tensors with that qubit. The loss increases by $d(\epsilon\Vert h)\le2h$ and the error decreases by at most $2h$, by additivity and the trace-norm triangle inequality. With $c=\eta/[4(6+\eta)]$ and $h=c\Delta_{\rm seed}$, the new score exceeds $6+\eta$ for all sufficiently small seed losses, since $(6+\eta)(1+2c)=6+3\eta/2<6+2\eta$. Taking $\epsilon$ sufficiently small moves the rare qubit's recovered amplitude mass $h$ beyond every prescribed window by multiplying its positive modular ratios by $h/\epsilon$. Thus $R_{L_n}/\Delta\ge c/(1+2c)$. This tail assertion is about squared recovered amplitudes. It leaves the existence of strict-excess seeds and the score-preserving CPTP compression question open. [Replay](../petz-adaptive-resolvent-20261203/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 183. Sharp head-root cutoff and conditional ordinary Petz strict-excess compression
+
+This section continues the Theory at pin `a0d8481e58280fc88253cc78ff9dd8e2c62c3591`. All carriers below are finite dimensional, logarithms are natural, and $\|\cdot\|_1$ is the full, unhalved trace norm. The [head-root proof companion](../petz-sharp-head-root-compression-20261204/proof.txt) supplies the underlying cutoff argument. The coefficient proved sharp below concerns a Hilbert–Schmidt root estimate; the subsequent dimension bounds are sufficient conditions for transfer of the actual ordinary Petz score.
+
+**Theorem 183.1 (Sharp Hilbert–Schmidt head-root cutoff, including singular densities).** Let $\sigma\ge0$, $\operatorname{Tr}\sigma=1$, and let $\Pi$ be any orthogonal projection. No faithfulness or commutation assumption is imposed on $\sigma$ or its head. Regard $\sqrt{\Pi\sigma\Pi}$ as zero on $\ker\Pi$, and put $v=\operatorname{Tr}\sigma(I-\Pi)$. Then
+$$
+\left\|\sqrt\sigma-\sqrt{\Pi\sigma\Pi}\right\|_2^2\le2v. \tag{183.1}
+$$
+The universal coefficient $2$ cannot be decreased, even for an environment-local projection after tensoring a rank-one environment density with an arbitrary faithful retained qubit.
+
+*Proof.* Block the positive square root with respect to $\Pi\oplus(I-\Pi)$:
+$$
+S=\sqrt\sigma=\begin{pmatrix}H&G\\G^*&C\end{pmatrix},\qquad
+D=(H^2+GG^*)^{1/2},\qquad X=D-H.
+$$
+Thus the head root is $D\oplus0$, $H,C\ge0$, and operator monotonicity of the square root gives $X\ge0$. Positivity of $S$ implies
+$$
+G=H^{1/2}KC^{1/2},\qquad \|K\|_\infty\le1. \tag{183.2}
+$$
+For completeness, add $\epsilon I$ to both diagonal blocks of $S$. The Schur complement gives a contraction
+$K_\epsilon=(H+\epsilon I)^{-1/2}G(C+\epsilon I)^{-1/2}$. A convergent subsequence of these finite-dimensional contractions, in the identity
+$G=(H+\epsilon I)^{1/2}K_\epsilon(C+\epsilon I)^{1/2}$, proves (183.2). In particular $G^*$ annihilates $\ker H$, so $D$ and $X$ annihilate $\ker H$ as well. We can therefore work on $\operatorname{supp}H$, where $H>0$, without discarding any nonzero part of $X$ or $GG^*$.
+
+On this support the Sylvester map and its inverse are
+$$
+\mathcal S_H(Z)=HZ+ZH,\qquad
+\mathcal S_H^{-1}(B)=\int_0^\infty e^{-tH}B e^{-tH}\,dt. \tag{183.3}
+$$
+The integral converges and shows that the inverse is positive. Expanding $D^2=(H+X)^2$ gives
+$$
+\mathcal S_H(X)=GG^*-X^2,\qquad
+0\le X\le Z:=\mathcal S_H^{-1}(GG^*). \tag{183.4}
+$$
+For positive $X\le Z$, $\operatorname{Tr}(Z^2-X^2)=\operatorname{Tr}((Z-X)(Z+X))\ge0$, hence $\|X\|_2\le\|Z\|_2$. In an $H$ eigenbasis on its support, with eigenvalues $h_i>0$, write $B=KCK^*$. Equation (183.2) gives the exact entries and norm calculation
+$$
+Z_{ij}=\frac{\sqrt{h_i h_j}}{h_i+h_j}B_{ij},\qquad
+\|Z\|_2^2=\sum_{i,j}\frac{h_i h_j}{(h_i+h_j)^2}|B_{ij}|^2
+\le\frac14\|B\|_2^2\le\frac14\|C\|_2^2. \tag{183.5}
+$$
+The last step is Schatten ideal contractivity under multiplication by $K$ and $K^*$. This is an entrywise Hilbert–Schmidt calculation, and does not assert a Loewner bound from the scalar multipliers. If $H=0$, positivity gives $G=0$ and $X=0$ directly. Thus all singular cases are included. Finally,
+$$
+\begin{aligned}
+v&=\|G\|_2^2+\|C\|_2^2,\\
+\|S-(D\oplus0)\|_2^2
+ &=\|X\|_2^2+2\|G\|_2^2+\|C\|_2^2\\
+ &\le2\|G\|_2^2+\tfrac54\|C\|_2^2\le2v.
+\end{aligned} \tag{183.6}
+$$
+No inverse of $\sigma$, or of a singular head, was used.
+
+For sharpness let $E=\mathbb C^2$, $J=|0\rangle\langle0|$, and
+$$
+|\psi_v\rangle=\sqrt{1-v}|0\rangle+\sqrt v|1\rangle,\qquad
+s_v=|\psi_v\rangle\langle\psi_v|,\qquad 0<v<1.
+$$
+Since $\sqrt{s_v}=s_v$ and $\sqrt{Js_vJ}=\sqrt{1-v}\,J$,
+$$
+\left\|\sqrt{s_v}-\sqrt{Js_vJ}\right\|_2^2
+ =2-v-2(1-v)^{3/2},\qquad
+\lim_{v\downarrow0}\frac{2-v-2(1-v)^{3/2}}{v}=2. \tag{183.7}
+$$
+For any $0<q<1$ take a faithful retained qubit $\tau=\operatorname{diag}(q,1-q)$, set $\sigma_v=\tau\otimes s_v$ and $\Pi=I_2\otimes J$. Both root terms tensor with $\sqrt\tau$, whose squared Hilbert–Schmidt norm is one; the discarded mass is still $v$. Hence (183.7) is unchanged for this genuine local physical cut. One may take $\rho_v=\sigma_v$, giving supported joint densities and actual retained marginals $P=Q=\tau$. This fixture proves sharpness of (183.1), not a positive-loss or strict-excess example. For the exact rational check, setting $\sqrt{1-v}=1-1/n$ gives the ratio
+$$
+\frac{2-v-2(1-v)^{3/2}}v
+=\frac{1+b+2b^2}{1+b},\qquad b=1-1/n,
+$$
+which tends to $2$ from below, as checked by `sharp-check.py`. $\square$
+
+**Theorem 183.2 (Actual ordinary Petz transfer under physical environment tails).** Let $R=\mathbb C^2$ and let $\rho,\sigma$ be joint densities on $R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write their actual retained marginals and ordinary return as
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad
+A=Q^{-1/2}PQ^{-1/2},\quad a=\|A\|_\infty,\quad
+Y=\sqrt\sigma(A\otimes I_E)\sqrt\sigma.
+$$
+Here $Q$ is arbitrary faithful on the retained support: there is no uniform spectral floor, $P$ may be singular, and the joint reference may be singular. In case the original $Q$ is singular, first restrict to its support; positivity and support containment place both joint densities there, with no change of quantities. Define the true loss and ordinary residual
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)>0,\qquad e=\|\rho-Y\|_1.
+$$
+For every environment projection $J$, let $\Pi=I_R\otimes J$, $w=\operatorname{Tr}\rho(I-\Pi)$ and $v=\operatorname{Tr}\sigma(I-\Pi)$. There exists an environment-local CPTP flag channel to $E_J=JE\oplus\mathbb C f$, of dimension at most $\operatorname{rank}J+1$, preserving both retained marginals exactly, whose recomputed ordinary quantities satisfy
+$$
+0\le\Delta_J\le\Delta,\qquad
+e_J\ge e-2\sqrt w-2\sqrt{2av}
+       \ge e-\sqrt{8(w+2av)}. \tag{183.8}
+$$
+In particular, fix $\eta>0$ and put
+$$
+\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0,\qquad
+\Omega=\rho_E+2a\sigma_E.
+$$
+Let $\lambda_j$ be the decreasing eigenvalues of this unnormalized positive environment matrix, padded with zeros. Suppose $e^2/\Delta>6+\eta$. Either of the following sufficient conditions produces an actual compressed datum with
+$$
+0<\Delta_J\le\Delta,\qquad \frac{e_J^2}{\Delta_J}>6+\eta/2. \tag{183.9}
+$$
+(a) **Power tail.** If there are an integer $r\ge1$, $\beta>0$ and $B\ge0$ such that
+$$
+\lambda_{r+j}\le\frac{B\Delta}{j^{1+\beta}}\quad(j\ge1),
+$$
+then one can take
+$$
+k=\max\left\{1,\left\lceil\left(\frac{8B}{\beta\gamma^2}\right)^{1/\beta}\right\rceil\right\},\qquad
+\dim E_J\le r+k+1. \tag{183.10}
+$$
+(b) **Square-root tail.** If there are an integer $r\ge1$ and $B\ge0$ such that
+$$
+\sum_{j>r}\sqrt{\lambda_j}\le B\sqrt\Delta,
+$$
+then one can take
+$$
+k=\left\lceil\frac{8B^2}{\gamma^2}\right\rceil,\qquad
+\dim E_J\le r+k+1. \tag{183.11}
+$$
+Uniform $r,B,\beta$ in (a), or uniform $r,B$ in (b), give uniform dimension bounds on that specified class. Their validity is an assumption about the physical environment tails at the true loss scale, not a conclusion about all strict-excess inputs.
+
+*Proof.* On environment operators define
+$$
+\mathcal F_J(Z)=JZJ\oplus\operatorname{Tr}((I_E-J)Z)\,|f\rangle\langle f|,
+\qquad \Lambda_J=\operatorname{id}_R\otimes\mathcal F_J. \tag{183.12}
+$$
+The kept inclusion composed with $J$, together with $|f\rangle\langle u|$ for an orthonormal basis $u$ of $(I_E-J)E$, are Kraus operators whose adjoint products sum to $I_E$. Thus this is a genuine environment channel, including on entangled inputs. Its flag block on a joint input is the retained matrix obtained by tracing the discarded environment, not the scalar joint discarded mass times an arbitrarily chosen retained state. Consequently
+$$
+\operatorname{Tr}_{E_J}\Lambda_J(\rho)=P,\qquad
+\operatorname{Tr}_{E_J}\Lambda_J(\sigma)=Q. \tag{183.13}
+$$
+In finite dimension support containment gives $\rho\le c\sigma$ for some finite $c$; applying $\Lambda_J$ preserves this inequality, so the compressed inputs remain supported. Let $\rho_J=\Lambda_J(\rho)$, $\sigma_J=\Lambda_J(\sigma)$, and recompute
+$$
+Y_J=\sqrt{\sigma_J}(A\otimes I_{E_J})\sqrt{\sigma_J},\quad
+e_J=\|\rho_J-Y_J\|_1,\quad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q).
+$$
+Equation (183.13) is why the same $A$ occurs. Data processing for $\Lambda_J$ gives $\Delta_J\le\Delta$; data processing for the compressed partial trace gives $\Delta_J\ge0$. These are true relative-entropy losses.
+
+For the error comparison put $S=\sqrt\sigma$ and let $D$ be its head root as in Theorem 183.1. Extend that head root by zero to the original space, writing $S_H=D\oplus0$, and set $M=A\otimes I_E$. Since $\Pi$ commutes with $M$, the two amplitudes $U=S\sqrt M$ and $V=S_H\sqrt M$ obey
+$$
+UU^*=Y,\qquad VV^*=Y_{H,J},\qquad
+\|U\|_2^2=\operatorname{Tr}(AQ)=1,\qquad
+\|V\|_2^2=\operatorname{Tr}(M\Pi\sigma\Pi)\le1. \tag{183.14}
+$$
+Here $Y_{H,J}$ is exactly the head block of the recomputed $Y_J$, extended by zero; no equality with $\Lambda_J(Y)$ is asserted. Theorem 183.1 and the ideal inequality give
+$$
+\|U-V\|_2\le\sqrt a\,\|S-S_H\|_2\le\sqrt{2av},
+$$
+so factoring the difference of the left Gram products yields
+$$
+\|Y-Y_{H,J}\|_1
+\le(\|U\|_2+\|V\|_2)\|U-V\|_2\le2\sqrt{2av}. \tag{183.15}
+$$
+The projection gentle bound is $\|\rho-\Pi\rho\Pi\|_1\le2\sqrt w$. Both compressed densities and their recomputed ordinary return are block diagonal across head and flag. The full compressed residual norm therefore dominates its head-block norm, whence
+$$
+\begin{aligned}
+e_J&\ge\|\Pi\rho\Pi-Y_{H,J}\|_1\\
+&\ge e-\|\rho-\Pi\rho\Pi\|_1-\|Y-Y_{H,J}\|_1\\
+&\ge e-2\sqrt w-2\sqrt{2av}\ge e-\sqrt{8(w+2av)}.
+\end{aligned}
+$$
+The last inequality is scalar Cauchy–Schwarz. Neither the cut nor $A$ was required to commute with $\sigma$.
+
+Choose $J$ to keep the leading $r+k$ environment eigenvectors of $\Omega$, or all of $E$ if that number exceeds its dimension. The discarded mass is exactly
+$$
+t=w+2av=\sum_{j>r+k}\lambda_j. \tag{183.16}
+$$
+Under (a), integral comparison for $k\ge1$ gives
+$$
+t\le B\Delta\sum_{j>k}j^{-1-\beta}
+\le\frac{B\Delta}{\beta k^\beta}\le\frac{\gamma^2\Delta}{8}.
+$$
+Under (b), put $L=\sum_{j>r}\sqrt{\lambda_j}$. Monotonicity gives $(k+1)\sqrt{\lambda_{r+k+1}}\le L$, also when $k=0$, and therefore
+$$
+t\le\sqrt{\lambda_{r+k+1}}\sum_{j>r+k}\sqrt{\lambda_j}
+\le\frac{L^2}{k+1}\le\frac{B^2\Delta}{k+1}\le\frac{\gamma^2\Delta}{8}.
+$$
+This includes $B=0$, when the tail vanishes and $k=0$ is allowed. In either case (183.8) and the strict input margin give
+$$
+e_J\ge e-\gamma\sqrt\Delta
+>\sqrt{6+\eta/2}\,\sqrt\Delta>0. \tag{183.17}
+$$
+If $\Delta_J=0$, the supported equality case of relative-entropy data processing for $\operatorname{Tr}_{E_J}$ forces exact ordinary Petz recovery, $\rho_J=Y_J$. This contradicts (183.17). Thus $\Delta_J>0$, and $\Delta_J\le\Delta$ proves (183.9). $\square$
+
+**Disposable spectators.** Conditional on a genuine strict-excess seed, adjoining the same maximally mixed environmental state of rank $d$ to both joint states preserves $P,Q$, the true loss and the full recovery error. The largest $d$ eigenvalues of the new $\Omega$ all equal the original top eigenvalue divided by $d$. This defeats any fixed tail parameters in (a) or (b) as $d$ grows. Tracing out the added factor recovers the original pair exactly. A proof that starts from the entire strict-excess class must therefore remove such spectators or control a quantity invariant under their addition.
+
+**Exact scope relative to §§9, 10 and 182.** Section 9 compares actual ordinary returns for the same projection-and-flag channel, using weighted kept-block Sylvester transport and, separately, tensor-power testing bounds. Its Proposition 9.2 shows that vanishing selected weighted tails need not control the head-root change. Theorem 183.1 controls the unweighted reference root and then pays the actual factor $a$; Theorem 183.2 assumes control of $\rho_E+2a\sigma_E$. It does not infer this control from the vanishing weighted quantities in that counterexample, and does not claim exact forward transport of the ordinary return or a two-sided testing simulation estimate.
+
+Section 10 supplies exact reverse Petz benchmark transport for environment-local channels and sufficient strict thresholds from reference-reducing protected joint subspaces, as well as the alternative $\zeta_J$ criterion. Here the spectral projection is taken directly on the physical environment matrix $\Omega$; no protected reference-reducing joint subspace and no small $\zeta_J$ assumption is required. The price is the explicit loss-scaled tail assumption containing $a$. The preservation of both marginals and the true-loss monotonicity agree with §10; they do not imply that every physical compression preserves a strict score.
+
+Theorem 182.1 provides finitely many retained-spectrum-adapted resolvent certificates for the ordinary error. Theorem 182.2 bounds squared recovered-amplitude mass outside adaptive modular windows and, conditional on strict-excess seeds, obstructs a universal $o(\Delta)$ window-tail assertion. Those are mixed input spectral tails, not eigenvalue tails of the environment matrix in (183.16), and they do not provide (a) or (b). The present transfer only needs $t\le\gamma^2\Delta/8$, with a specified constant and strict input margin; it neither assumes nor concludes a universal $o(\Delta)$ recovered-amplitude tail. In particular the power envelope with $0<\beta\le1$ is permitted even though that envelope alone does not force a uniformly summable square-root tail.
+
+Thus coefficient $2$ is sharp precisely for (183.1). No optimality is asserted for the residual or dimension constants. Uniform tail parameters for the entire genuine strict-excess class, existence of above-six physical seeds, and an unconditional assertion $C(2)=6$ are not established here. Arbitrary retained spectra, supported singular inputs, full trace norms and the original positive true loss are retained throughout the conditional transfer; no substitute score or deleted modular entries are used.
+
+## 追加锚（本行以下为增补区）
