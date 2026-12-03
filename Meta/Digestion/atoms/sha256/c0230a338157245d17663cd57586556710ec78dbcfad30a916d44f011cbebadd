@@ -1,0 +1,31 @@
+## 21. Recovery coefficients, the exact two-marginal frontier and its environment rank
+
+This append-only continuation of §20 uses Theory `dev` revision `7503303c101014618ca7f5a4530132a3db7e4767` and the supplied source `quantum-marginal-disturbance-leading-coefficient.txt` (2026-12-03), assembled here by Codex. It refines the recovery experiment of Theorems 20.9–20.10 without changing any earlier statement, bytes, numbering, authorship, source metadata or license. The positive-payoff, recovery, correlation-matrix and trace-distance references in §20 retain their stated scopes. The related mechanism that converts a connected graph of overlapping input states into channel rigidity and quantitative stability is also attributed to Mayer–Knill, *Quantum Process Fidelity Bounds from Sets of Input States*, Physical Review A **98**, 052326 (2018), [doi:10.1103/PhysRevA.98.052326](https://doi.org/10.1103/PhysRevA.98.052326). That attribution concerns the graph/stability mechanism; the particular matched-input experiment and formulas below are proved here. No research priority is claimed, and these source proofs make no formalization or freezing assertion.
+
+Retain the finite-dimensional CPTP and half trace-distance conventions of §20. Unless an equiangular hypothesis is specified, let $z_1,\ldots,z_m\in\mathbb C^d$, $d\ge2$, be unit vectors with $\sum_i|z_i\rangle\langle z_i|=(m/d)I_d$ and connected nonzero-overlap graph. Put $G_{ij}=\langle z_i|z_j\rangle$, $P_i=|z_i\rangle\langle z_i|$, and
+
+$$
+|\tau\rangle=m^{-1/2}\sum_i|ii\rangle|z_i\rangle,\qquad
+L_{ij}=\frac dm|G_{ij}|^2,\qquad
+\lambda=\|L|_{\mathbf1^\perp}\|_{\mathrm{op}}<1.
+$$
+
+Here $L$ is positive semidefinite, symmetric and stochastic, as proved in Theorem 20.10. On $n\ge1$ copies write $M=m^n$, $D=d^n$, $z_{\boldsymbol i}=\bigotimes_{a=1}^nz_{i_a}$, $P_{\boldsymbol i}=|z_{\boldsymbol i}\rangle\langle z_{\boldsymbol i}|$, and $L_n=L^{\otimes n}$. A joint channel $\mathcal R:Y^n\to Y^nZ^n$ has actual output $\sigma=(\mathrm{id}_{X^n}\otimes\mathcal R)(\tau_{XY}^{\otimes n})$. Its two disturbances and agreements are
+
+$$
+\delta_{XY}=\tfrac12\|\sigma_{X^nY^n}-\tau_{XY}^{\otimes n}\|_1,\quad
+\epsilon_{YZ}=\tfrac12\|\sigma_{Y^nZ^n}-\tau_{YZ}^{\otimes n}\|_1,\qquad
+q_{XY}=1-\delta_{XY},\quad q_{YZ}=1-\epsilon_{YZ}.
+$$
+
+The input is always the true $XY$ marginal. In particular, the two output constraints are separate physical conditions, not restrictions on an auxiliary Gram matrix. Environments in Stinespring representations may have arbitrary finite dimension; no bound on Kraus rank is imposed until Theorem 21.6.
+
+For later use, choose a Stinespring isometry $U:Y^n\to Y^nZ^nE$ and its diagonal field $w_{\boldsymbol i}=(\langle\boldsymbol i|_{Y^n}\otimes I)U|\boldsymbol i\rangle$. On fields use $\langle f,g\rangle=M^{-1}\sum_{\boldsymbol i}\langle f_{\boldsymbol i},g_{\boldsymbol i}\rangle$, so $\|w\|^2\le1$. Let $N$ be the fiber projection $(Nf)_{\boldsymbol i}=(P_{\boldsymbol i}\otimes I_E)f_{\boldsymbol i}$. If $E_{XY}$ and $E_{YZ}$ denote the expectations of the support projections of the two true marginals in the corresponding returned marginals, direct expansion gives
+
+$$
+q_{XY}\le E_{XY}=\langle w,L_nw\rangle,\qquad
+q_{YZ}\le E_{YZ}\le\langle w,Nw\rangle+1-\|w\|^2.
+$$
+
+Indeed the true $XY$ support projection on the diagonal-label span is $(D/M)\overline{G^{\otimes n}}$, giving the first identity exactly as in Theorem 20.10. The true $YZ$ support projection is $\sum_{\boldsymbol j}|\boldsymbol j,z_{\boldsymbol j}\rangle\langle\boldsymbol j,z_{\boldsymbol j}|$. Since the channel input on $Y^n$ is $I_M/M$, its expectation has diagonal-label contribution $\langle w,Nw\rangle$; the contributions with returned $Y$ label different from its input are at most their total probability $1-\|w\|^2$. Finally, for any support projection $\Pi$ of a reference state $\rho$, the variational formula for half trace distance gives $1-D(\omega,\rho)\le\operatorname{Tr}(\Pi\omega)$. These facts apply to all joint channels, including those that change the label.
+

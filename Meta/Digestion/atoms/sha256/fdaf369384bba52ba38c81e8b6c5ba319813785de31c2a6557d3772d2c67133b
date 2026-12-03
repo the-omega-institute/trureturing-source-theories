@@ -1,0 +1,57 @@
+**Theorem 21.5 (Centered balanced transition and the SIC scale).** Under the equiangular assumptions set
+
+$$
+t_n=d^{-n/2},\qquad
+H_n(\xi)=\mathbb E\frac{1_{\{K\ge1\}}}{\xi-\lambda^K},\qquad
+s_c=\frac1{H_n(1)}.
+$$
+
+Then $s_c\to1$. Uniformly for $\theta$ in compact real intervals,
+
+$$
+\xi_n(s_c+\theta t_n)
+=1+t_n\frac{\theta+\sqrt{\theta^2+4}}2+o(t_n).
+$$
+
+Writing $b_n^*=\max_{\mathcal R}\min\{q_{XY},q_{YZ}\}$ for the best balanced agreement, one has
+
+$$
+b_n^*=\frac1{1+s_c}+\frac{t_n}{2}+o(t_n),\qquad
+\min_{\mathcal R}\max\{\delta_{XY},\epsilon_{YZ}\}
+=\frac{s_c}{1+s_c}-\frac{t_n}{2}+o(t_n).
+$$
+
+If the frame is symmetric informationally complete (SIC), so $m=d^2$, then $s_c=1+O((2/(d+1))^n)=1+o(t_n)$. The root transition can then be centered at $s=1$, and the balanced disturbance is $1/2-d^{-n/2}/2+o(d^{-n/2})$. In particular the tetrahedral transition at $s=1+\theta2^{-n/2}$ and its balanced disturbance have these formulas with $d=2$.
+
+Proof. Since $K\to\infty$ in probability and $\lambda^K\le\lambda<1$ on $K\ge1$, bounded convergence gives $H_n(1)\to1$ and $H_n'(1)\to-1$. Its first two derivatives on $\xi\ge1$ are uniformly bounded by constants depending only on $\lambda$. As $\Pr(K=0)=d^{-n}=t_n^2$, for $x$ in any fixed compact subset of $(0,\infty)$,
+
+$$
+R_n(1+xt_n)=\frac{t_n}{x}+H_n(1)+xt_n H_n'(1)+O(t_n^2).
+$$
+
+Multiplication by $s_c+\theta t_n$ in the root equation gives, after subtraction of one and division by $t_n$, $\theta+1/x-x+o(1)=0$, uniformly on those sets. The unique positive solution is $x=(\theta+\sqrt{\theta^2+4})/2$. For bounded $\theta$, choose fixed positive lower and upper $x$ bracketing all these roots. Strict monotonicity in $\xi$ first localizes the true roots in that compact interval, and bracketing on either side of the limiting root then proves uniform convergence. This also justifies the stated $o(t_n)$ without presupposing root localization.
+
+By the full convex support description in Theorem 21.4,
+
+$$
+b_n^*=\inf_{s\ge0}\frac{\xi_n(s)}{1+s},
+$$
+
+including the two axis limits. Indeed $(b,b)$ belongs to the downward-closed set exactly when $b(1+s)$ is at most every support value. Let $x=(\theta+\sqrt{\theta^2+4})/2$. In the centered window the derivative formula gives
+
+$$
+\xi_n'(s_c+\theta t_n)\longrightarrow\frac{x^2}{1+x^2},\qquad
+\frac{\xi_n(s_c+\theta t_n)}{1+s_c+\theta t_n}
+=\frac1{1+s_c}+\frac{t_n}{4}\sqrt{\theta^2+4}+o(t_n),
+$$
+
+uniformly for bounded $\theta$. For the first formula the $K=0$ contribution to $h_n(1+xt_n)$ is $1/x^2$, and the remaining contribution tends uniformly to one. The derivative of the ratio has numerator $g_n(s)=(1+s)\xi_n'(s)-\xi_n(s)$. The function $\xi_n$ is convex, being the top eigenvalue of an affine Hermitian pencil, and is smooth by its strictly monotone root equation. Thus $g_n'(s)=(1+s)\xi_n''(s)\ge0$. At each fixed negative $\theta$ the limiting numerator is negative, and at each fixed positive $\theta$ it is positive. A global minimum is therefore bracketed in the centered window; applying this for arbitrarily small fixed $|\theta|$ puts any minimizer at $s=s_c+o(t_n)$. The ratio expansion gives the claimed balanced value and disturbance.
+
+For a SIC, $\lambda=1/(d+1)$ and $\mathbb E\lambda^K=(1/d+(1-1/d)\lambda)^n=(2/(d+1))^n$. Also
+
+$$
+H_n(1)-1=-t_n^2+\mathbb E\left[1_{\{K\ge1\}}\frac{\lambda^K}{1-\lambda^K}\right].
+$$
+
+Its absolute value is $O((2/(d+1))^n)$ because $1-\lambda^K\ge1-\lambda$ on $K\ge1$. The same bound holds for $s_c-1$. The strict inequality $2/(d+1)<d^{-1/2}$ for $d\ge2$ proves the stated smaller-than-transition scale and all specializations.
+

@@ -1,0 +1,18 @@
+**Theorem 21.2 (Both tetrahedral endpoints and their limiting region).** For the tetrahedral frame of Theorem 20.3 put $a_n=(2/3)^n$ and $b_n=2^{-n}$. Exact preservation of the returned $YZ$ marginal forces $\delta_{XY}\ge1-a_n$, and ordinary Petz attains equality. Every joint channel obeys
+
+$$
+1-\delta_{XY}\le\bigl(\sqrt{a_n}+\sqrt{\epsilon_{YZ}}\bigr)^2.
+$$
+
+Exact $XY$ preservation forces $\epsilon_{YZ}\ge1-b_n$, attained by appending $I_D/D$. The limit points of feasible upper-budget pairs $(\delta,\epsilon)\in[0,1]^2$ are exactly $\delta+\epsilon\ge1$. More precisely, mixing Petz with the channel appending $I_D/D$, with Petz weight $t\in[0,1]$, gives the actual pair
+
+$$
+(\delta_{XY},\epsilon_{YZ})=(t(1-a_n),(1-t)(1-b_n)).
+$$
+
+For the score in Theorem 21.1 the tetrahedral lower bound can also use Petz weight $\min\{1,\delta/(1-a_n)\}$. The unrestricted value $2^{-n}$ is reached exactly when $\delta\ge1-a_n$.
+
+Proof. Decompose the diagonal field as $w_{\boldsymbol i}=z_{\boldsymbol i}\otimes u_{\boldsymbol i}+v_{\boldsymbol i}$, with $v_{\boldsymbol i}$ orthogonal to the frame line in its $Z^n$ factor. The $YZ$ support bound above gives $\|v\|^2=\|w\|^2-\|Nw\|^2\le\epsilon_{YZ}$, and $\|u\|^2\le1$. On the line-valued part the $L_n$ quadratic form is represented on $u$ by $(L\circ G)^{\otimes n}$, where $\circ$ is entrywise product. For the tetrahedron $L\circ G=I_4/3+G/6$, whose top eigenvalue is $2/3$. Since $0\preceq L_n\preceq I$, the triangle inequality for $\sqrt{L_n}w$ proves the asserted inequality. Setting $\epsilon_{YZ}=0$ proves its endpoint lower bound. Petz maps $I_M/M$ to the true $YZ$ marginal, and Theorem 20.10 gives its exact $XY$ disturbance $1-a_n$.
+
+At the opposite endpoint Theorem 20.9 and connectedness force the entire recovered state to be $\tau_{XY}^{\otimes n}\otimes\theta$. Its $YZ$ marginal is $I_M/M\otimes\theta$. Testing the true $YZ$ support gives expectation $M^{-1}\sum_{\boldsymbol i}\operatorname{Tr}(P_{\boldsymbol i}\theta)=1/D=b_n$. Hence its distance is at least $1-b_n$. For $\theta=I_D/D$, each $Y$ block commutes with its reference rank-one state, and diagonalizing it gives distance exactly $1-b_n$. Each endpoint channel realizes one true marginal exactly. Homogeneity of the norm on the segment from that reference marginal therefore gives both exact mixture distances, not just upper estimates. Passing to limits in the universal inequality forces $\delta+\epsilon\ge1$. These mixtures approach every boundary point; increasing upper budgets gives the rest of the half-plane in the square. Finally the improved score mixture uses Petz's actual disturbance. Uniqueness of the unrestricted tetrahedral attaining channel in Theorem 20.10 excludes attainment below that disturbance threshold.
+
