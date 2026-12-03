@@ -1,0 +1,59 @@
+**定理 181.1 (Sharp collapse bound without transversality).** Use the physical real flag family of §174 with any finite flag laws, and let an arbitrary CPTP encoding of the flag have qubit output. Write $A=E\tau_j$ for the average output and suppose its smaller eigenvalue $\delta$ tends to zero. As $c,t,\delta\downarrow0$ at arbitrary relative rates, the actual compressed score has $\limsup e_T^2/\Delta_T\le4$ on positive-loss instances. The coefficient four is sharp. No lower bound on the first flag moment or restrictions on the higher flag moments are required.
+
+*Proof.* In an eigenbasis of $A$ write $A=\operatorname{diag}(a,\delta)$, $a=1-\delta$. Split $B=E(z_j\tau_j)$ into $B_\perp=\beta\sqrt{a\delta}X$ and $B_\parallel=\operatorname{diag}(b,-b)$, making $\beta$ real by a flag phase. Since the flags are real and bounded by one, $-A\le B\le A$, so $|\beta|\le1$ and $|b|\le\delta$. Let $R_0=P\otimes A$ and $S_0=Q\otimes A$ be the products at $c=0$. Use the exact source and reference increments of §179 with this $B$ and low source remainder $D$. The exact loss is relatively equivalent to the product-resolvent quadratic of those increments, by the uniform relative Loewner comparison of §179.
+
+In the left and right eigenbases of the flag factor $A$, the product-resolvent quadratic decomposes over flag entries. The diagonal and off-diagonal first-moment parts are therefore orthogonal. Write their quadratic values as $Q_\parallel,Q_\perp$ and the low-block-only value as $Q_D$. Section 179 gives the transverse formula and the uniform small cross term with the low-block remainder. For the diagonal component, each flag contributes the same retained quadratic with its factor $c^2 b_i^2/a_i$, where $(b_0,b_1)=(b,-b)$ and $(a_0,a_1)=(a,\delta)$. With the retained notation $r=t^2$, $q=1-r$, $p=q^2+r^2$, $d=q-r$ and the entries $h_0,h_1,h_2$ of $U^{\mathsf T}HU$ in §179, direct evaluation gives
+$$
+Q_\parallel=c^2\sum_i(b_i^2/a_i)\,g(t),\qquad
+g(t)=(h_1^2-2r\sqrt q+rp)\ell(q,r)
++\tfrac12(h_0^2/q+h_2^2/r)+rd\,r I(r,q).
+$$
+Here $\ell,I$ are the divided difference and resolvent integral of §179. In detail, the source-log, mixed and reference-log Hessian terms of the retained calculation are
+$$
+\tfrac12(h_0^2/q+h_2^2/r)+h_1^2\ell(q,r),\qquad
+-2r\sqrt q\,\ell(q,r),\qquad
+rq[pI(q,r)+\alpha I(r,q)].
+$$
+Use $xI(x,y)+yI(y,x)=\ell(x,y)$ to obtain $g(t)$. Since $h_0=-t+O(t^2)$, $h_1=t+O(t^2)$, $h_2=O(t^4)$ and $rI(r,q)\to1$, this gives $g(t)\sim3r/2$ uniformly in the factored flag parameters.
+
+The mixed term between the diagonal first moment and the low-block remainder has coefficient $c g_{\mathrm{low}}\sum_i b_iD_{ii}/a_i$, where
+$$
+g_{\mathrm{low}}=r h_0/q+q h_2/r+2t\sqrt q\,h_1\ell(q,r)
+=O(r(1+|\log r|)).
+$$
+This is the low diagonal of $D\log_P(H)$. The reference first derivative has zero such diagonal. Weighted Cauchy–Schwarz and the bound $Q_D\ge K_A(D)/(2\alpha)$ of §179 imply that the squared mixed term is at most $O(r^2(1+|\log r|)^2)Q_\parallel Q_D$. Combining this with the transverse mixed estimate gives
+$$
+\Delta_T=(1+o(1))(Q_\perp+Q_\parallel+Q_D)
+$$
+uniformly, including when any of the three quadratic values vanishes.
+
+For the positive root, we use a floor-independent estimate in fixed size. Let $A_0=\operatorname{diag}(\lambda_i)>0$, $C=A_0^{1/2} F A_0^{1/2}$, $F=F^*$ and $\|F\|\le c$. Write $K_{ij}=C_{ij}/(\sqrt{\lambda_i}+\sqrt{\lambda_j})$. Then for small $c$ in fixed size,
+$$
+\|\sqrt{A_0+C}-\sqrt{A_0}-K\|_1\le C_{\dim A_0}\,c\|K\|_{\rm HS}.
+$$
+To prove this, expand the inverse in the square-root resolvent integral
+$$
+\sqrt{A_0+C}-\sqrt{A_0}
+=\pi^{-1}\int_0^\infty \sqrt v\,[(A_0+vI)^{-1}-(A_0+C+vI)^{-1}]\,dv.
+$$
+The normalized inverse perturbation has norm at most $c$ at every $v$. An $n$-step term along indices $i_0,\ldots,i_n$ is the product of the $F$ entries along the path times a scalar integral with integrand
+$$
+\frac{\sqrt v}{\pi}
+\frac{\sqrt{\lambda_{i_0}\lambda_{i_n}}}{(\lambda_{i_0}+v)(\lambda_{i_n}+v)}
+\prod_{0<j<n}\frac{\lambda_{i_j}}{\lambda_{i_j}+v}.
+$$
+Let $m$ be the minimum eigenvalue along the path. If it is at an endpoint, discarding the inner factors gives a scalar first-root-derivative bound of at most $\sqrt m$. If it occurs at an inner vertex, keep its factor $m/(m+v)$ and use $\sqrt{\lambda_{i_0}\lambda_{i_n}}/[(\lambda_{i_0}+v)(\lambda_{i_n}+v)]\le1/(4v)$. This gives integral at most $\sqrt m/4$. Choose one path entry $F_{ij}$ incident to that minimum vertex. Then $|F_{ij}|\sqrt m\le2|K_{ij}|$. The integrated path is bounded by $2c^{n-1}\|K\|_{\rm HS}$. Counting paths in the fixed dimension and summing $n\ge2$ proves the bound and absolute convergence. The $n=1$ term is precisely $K$.
+
+Apply this estimate at the product reference $S_0=Q\otimes A$. Its relative perturbation is $cX\otimes(A^{-1/2}BA^{-1/2})$ of norm at most $c$. The two components $K_\perp,K_\parallel$ of the linear root satisfy
+$$
+\|K_\perp\|_{\rm HS}\le C\sqrt{Q_\perp},\qquad
+\|K_\parallel\|_{\rm HS}\le C\sqrt{Q_\parallel}.
+$$
+The first follows from the two explicit transverse blocks and $F(s)\ge L(s)^2$ in §§178–179. For the second, each flag block has only retained cross entries $t\sqrt q\,cb_i/[\sqrt{a_i}(\sqrt q+t)]$. Now the retained likelihood $L=Q^{-1/2}PQ^{-1/2}$ is uniformly bounded. The linear contribution to the actual benchmark is
+$$
+Z(K)=K(L\otimes I)\sqrt{S_0}+\sqrt{S_0}(L\otimes I)K .
+$$
+The remaining benchmark terms have full trace norm $O(c)(\sqrt{Q_\perp}+\sqrt{Q_\parallel})$, by the uniform root estimate and $\|K\|_{\rm HS}=O(c)$. Its zero-order value is $R_0$.
+
+The transverse source tangent minus $Z(K_\perp)$ has full trace norm at most $\sqrt{(4+o(1))Q_\perp}$ by §179. In a diagonal flag block the longitudinal norm of the source tangent and $Z(K_\parallel)$ is $O(tc|b_i|)$, since the factor $a_i^{-1/2}$ from $K_\parallel$ meets the factor $a_i^{1/2}$ from the product root in the same flag. As $\sum_i|b_i|=2|b|$, the longitudinal error is $O(\sqrt\delta)\sqrt{Q_\parallel}$. The low-block remainder has norm at most $\sqrt{2\alpha Q_D}$ by §179. Summing these estimates and applying Cauchy–Schwarz to the three quadratic sizes gives $e_T^2\le(4+o(1))\Delta_T$. The sharp transverse sequences from §179 belong to this class and attain four.
+
