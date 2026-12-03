@@ -1,0 +1,4 @@
+## 14. Finite versus unbounded exact semialgebraic returns
+
+Continue on the unique physical zero-start trajectory of Lemma 8.1, with literal representatives in $[0,1)^2$, $K=\mathbb Q(\sqrt2)$ and $\lambda=\delta^2\in(0,1)$. The results below extend the exact terminal-hit decision of §§8–13, published in [Theory #271](https://github.com/the-omega-institute/trureturing-source-theories/pull/271) at revision `f3fe698b3a972cbac95c04476ce4dc935f561720`. A target is tested only at its return horizon. Path length always counts inverse-graph edges; seeds have length zero.
+
