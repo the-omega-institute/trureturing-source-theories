@@ -1,0 +1,34 @@
+**Theorem 6.1 (Symmetric Chernoff transition).** For the positive symmetric aggregate $M_{xy}=e^{Jxy}/(4\cosh J)$, $J>0$, and its positive eight-cell lift of Proposition 4.2, an affinity saddle exists for every $J$. Define
+
+$$
+L(J)=\frac{\log\cosh J}{J},\qquad z_0(J)=\frac{\operatorname{atanh}L(J)}{J}.
+$$
+
+For $J>1$ let $z_c(J)\in(0,1/2)$ be the unique positive solution of $e^{-2Jz_c}=1-2z_c$. There is one transition $J_{\rm crit}>1$, characterized by $z_0(J_{\rm crit})=z_c(J_{\rm crit})$. Up to and including this transition the least-favorable product is uniquely uniform. Above it there are exactly two, with equal row and column means of opposite signs. Each lifts to a distinct least-favorable member of $\mathcal C$ and attains the fixed unknown iid exponent in Theorem 5.1. Reverse KL already splits for every $J>1$; the two criteria are different.
+
+Proof. Put $\beta=1-z$, $a=e^J/(4\cosh J)$, $b=e^{-J}/(4\cosh J)$, $d=a^z$, $o=b^z$. The matrix $M^{\circ z}$ is positive definite since $d>o$. Cauchy–Schwarz in its inner product bounds a product affinity by the geometric mean of the two diagonal affinities. Equality forces proportional marginal-power vectors and hence equal normalized marginals. Thus all maximizing products have $u=v=(p,1-p)$, and maximize
+
+$$
+G_z(p)=d[p^{2\beta}+(1-p)^{2\beta}]+2o[p(1-p)]^\beta.
+$$
+
+The maxima are interior because an endpoint perturbation gains a positive order-$\epsilon^\beta$ term against order-$\epsilon$ loss. If $z\ge1/2$, concavity of the first term and strict concavity of the second give the unique maximum $p=1/2$. For $0<z<1/2$ and $p>1/2$, differentiation gives the sign of $G_z'(p)$ as the sign of
+
+$$
+\frac{\sinh((1-2z)x)}{\sinh x}-e^{-2Jz},\qquad x=\tfrac12\log\frac p{1-p}.
+$$
+
+For $0<k<1$, $\sinh(kx)/\sinh x$ decreases strictly from $k$ to zero: its log derivative is $k\coth(kx)-\coth x<0$, since $y\coth y$ increases by $\sinh y\cosh y>y$. Hence the sole maximum is uniform if $e^{-2Jz}\ge1-2z$, including equality; otherwise there are exactly two, $p,1-p$, with $x>0$ the unique root of the displayed equation. For $J\le1$ the uniform case holds for all $z$. For $J>1$, strict convexity of $e^{-2Jz}-1+2z$, its negative derivative at zero and positive value at $1/2$ prove that splitting occurs exactly at $0<z<z_c$.
+
+The envelope $F(z)=\max_pG_z(p)$ is strictly convex with endpoint limits one by Proposition 5.2. At each $z$ all its maximizers have the same partial $z$ derivative: either there is one, or the two are related by $p\leftrightarrow1-p$. Compactness and the difference-quotient envelope bounds therefore make $F$ differentiable even in the split region. At its unique interior minimum $z_*$ each maximizing product has zero partial derivative and hence is a saddle. Conversely every least-favorable product must maximize at $z_*$, so the above list is exhaustive.
+
+The uniform product affinity is $g(z)=\cosh(Jz)/(\cosh J)^z$, whose unique minimum is $z_0$. If $J\le1$, or $J>1$ and $z_0\ge z_c$, then $F\ge g$ with equality at $z_0$, so $z_*=z_0$ and the least-favorable law is uniquely uniform. If $z_0<z_c$, then $F'(z_c)=g'(z_c)>0$, whence $z_*<z_c$ and there are exactly two. Equivalently the split condition is
+
+$$
+\frac{\operatorname{atanh}L(J)}J<\frac{L(J)}{1+L(J)}.
+$$
+
+Indeed $e^{-2Jz_0}=(1-L)/(1+L)$, and the negative-sign interval of $e^{-2Jz}-1+2z$ is $(0,z_c)$.
+
+Finally $z_c$ increases strictly from zero to $1/2$ as $J$ increases from one to infinity: increasing $J$ decreases the defining function at every positive $z$. In contrast $z_0$ decreases strictly. For $\lambda>1$, $T(x)=\tanh(\lambda\operatorname{atanh}x)$ is strictly concave on $(0,1)$, because $T'>0$ and $(\log T')'=2(x-\lambda T(x))/(1-x^2)<0$. The identity $L(J)=\int_0^1\tanh(Jt)\,dt$ and strict Jensen give $L(\lambda J)<T(L(J))$, hence $z_0(\lambda J)<z_0(J)$. Also $1-L(J)\sim(\log2)/J$, so $z_0\to0$. These limits prove existence and uniqueness of $J_{\rm crit}>1$. At equality the uniform fixed-$z$ maximum is still unique. This transition concerns unrestricted observed inputs; the original physical family stays in the weak-coupling region.
+

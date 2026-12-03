@@ -1,0 +1,22 @@
+**Theorem 5.1 (Exact composite iid type exponent and attained reduction).** The limit exists and equals
+
+$$
+E(P):=\lim_{n\to\infty}-\frac1n\log R_n
+=\min_{Q\in\mathcal C}C(P,Q)
+=\min_{u,v\in\Delta_2}C(M,uv^{\mathsf T})>0.
+$$
+
+The maximum and sum risks have the same exponent. An empirical-type test on the four aggregate outcomes attains it; the null in that test is all tables with nonpositive determinant. Every minimizing product lifts to an attained least-favorable law in $\mathcal C$.
+
+Proof. For the eight-cell test, accept $P$ on types $\nu$ satisfying $D(\nu\|P)<d(\nu):=\inf_{Q\in\mathcal C}D(\nu\|Q)$. Each error type under either hypothesis has exponent at least
+
+$$
+E_0=\inf_\nu\max\{D(\nu\|P),d(\nu)\}
+=\inf_{Q\in\mathcal C}\inf_\nu\max\{D(\nu\|P),D(\nu\|Q)\}
+=\inf_{Q\in\mathcal C}C(P,Q).
+$$
+
+The middle equality uses that maximum with a fixed number commutes with an infimum, followed by commuting the two infima. For the last equality restrict $\nu$ to $\operatorname{supp}Q$ and write the maximum as $\sup_{0\le z\le1}[zD(\nu\|P)+(1-z)D(\nu\|Q)]$. Finite-dimensional convex minimax and entropy minimization give $-\log\sum_{\operatorname{supp}Q}P^zQ^{1-z}$, with the stated endpoints. There are at most $(n+1)^8$ types, hence both uniform errors are at most $(n+1)^8e^{-nE_0}$. Conversely every fixed $Q$ gives the ordinary binary Chernoff lower bound on achievable risk exponent. This proves the limit. Sum and maximum differ by at most a factor two.
+
+Hölder within fibers gives $C(P,Q)\ge C(M,N)$. A determinant-negative $N$ can be moved along its segment toward $M$ to a determinant-zero table. Concavity of every affinity in $N$, and $A(z;M,M)=1\ge A(z;M,N)$, improve all $z$ simultaneously, so Chernoff information does not increase. Every determinant-zero table is a product and its lift preserves every affinity by Lemma 2.1. Thus the reduction is exact. Lower semicontinuity of the supremum of the continuous interior-$z$ costs on the compact product family gives attainment. At $z=1/2$ the maximal affinity is strictly below one on that compact family, proving positivity. Applying the same type argument to the closed aggregate null $\det N\le0$, with at most $(n+1)^4$ types, proves the asserted four-cell test.
+

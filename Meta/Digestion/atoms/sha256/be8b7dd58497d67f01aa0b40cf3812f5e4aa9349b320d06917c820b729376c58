@@ -1,0 +1,35 @@
+**Proposition 7.1 (Interior local expansions with attained lifts).** Let $m,n\in(0,1)$ be the first row and column masses of $M$, let $M_0=M_{\rm row}M_{\rm col}^{\mathsf T}$, and write
+
+$$
+M=M_0+\Delta S,\quad S=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\quad
+A_2=\sum_{ij}\frac1{(M_0)_{ij}}=\frac1{m(1-m)n(1-n)},\quad
+A_3=\sum_{ij}\frac{S_{ij}}{(M_0)_{ij}^2},\quad
+\frac{A_3}{A_2}=(1-2m)(1-2n)A_2.
+$$
+
+As $\Delta\downarrow0$, uniformly on compact interior sets of margins,
+
+$$
+\begin{aligned}
+\inf_{Q\in\mathcal C}D(P\|Q)&=\tfrac12A_2\Delta^2+O(\Delta^3),\\
+\inf_{Q\in\mathcal C}H^2(P,Q)&=\tfrac18A_2\Delta^2+O(\Delta^3),\\
+z_*&=\tfrac12+\frac{A_3}{24A_2}\Delta+O(\Delta^2),\\
+E(P)&=\tfrac18A_2\Delta^2-\tfrac1{16}A_3\Delta^3+O(\Delta^4).
+\end{aligned}
+$$
+
+Here $P$ is any positive eight-cell lift with this offending aggregate, and $E$ is for the fixed unknown iid null. All distances and the exponent have the attained reductions proved above.
+
+Proof. The exact identity $M-M_0=\Delta S$ follows by expanding a normalized $2\times2$ determinant. Taylor expansion of forward KL gives its quadratic term. Also $\sqrt{rt}-\sqrt{AB}=\Delta/(\sqrt{rt}+\sqrt{AB})$; substitution into Theorem 2.3 gives the Hellinger coefficient. The signed direction has zero row and column sums, and is Fisher-orthogonal to tangent directions of the product family.
+
+For the remaining terms, at $\Delta=0$ the log-odds best responses in Theorem 5.3 are constant in the other marginal. Their first $\Delta$ derivatives at the original margins vanish, since the first variation of $\sum_jM_{ij}^zv_j^{1-z}$ is proportional to $\sum_jS_{ij}=0$, and likewise for columns. The analytic implicit function theorem therefore puts the maximizing product's pair of first-coordinate masses at $(m,n)+O(\Delta^2)$, with the same bound after $z$ differentiation on compact interior parameter intervals. The affinity gradient along the product family at $M_0$ is also $O(\Delta^2)$, so optimization improves $A(z;M,M_0)$ only by $O(\Delta^4)$, including its $z$ derivative. Taylor expansion gives
+
+$$
+A(z;M,M_0)=1+\frac{z(z-1)}2A_2\Delta^2
++\frac{z(z-1)(z-2)}6A_3\Delta^3+O(\Delta^4).
+$$
+
+This last remainder is uniform even for $0\le z\le1$. Since $F\ge A(z;M,M_0)$ and equality holds to the displayed order at $z=1/2$, its minimizing parameter has $z(1-z)\ge1/4-O(\Delta)$, hence tends to $1/2$ and is interior. Now $F'(z_*)=0$ and the derivative of $z(z-1)(z-2)/6$ at $1/2$ is $-1/24$, giving the expansion for $z_*$. Substituting into $-\log F$ gives $A_2\Delta^2/8-A_3\Delta^3/16+O(\Delta^4)$. The quadratic coefficient is the Fisher metric in the normal direction; the tilt's first correction and the cubic exponent record asymmetry of the margins.
+
+For the original violated branch, $\Delta=u(2s-1-3su)/4$. Near a transverse positive $\mathcal C$ boundary, TV is linear in the visibility or weight gap while KL, squared Hellinger and the symmetric iid exponent are quadratic. This interior statement does not assert uniformity as $u\to0$ or at another zero-probability boundary.
+

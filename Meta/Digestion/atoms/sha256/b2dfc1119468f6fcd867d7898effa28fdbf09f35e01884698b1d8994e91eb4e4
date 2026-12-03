@@ -1,0 +1,31 @@
+**Theorem 4.1 (Reverse KL as a two-spin product free energy).** Assume $P$ is positive on all eight cells and outside $\mathcal C$. For its offending aggregate define
+
+$$
+J=\tfrac14\log\frac{rt}{AB}>0,\quad
+h=\tfrac14\log\frac{rA}{Bt},\quad
+k=\tfrac14\log\frac{rB}{At},\qquad
+M_{xy}=\frac{e^{Jxy+hx+ky}}{Z},\quad x,y\in\{+1,-1\}.
+$$
+
+Then, with $\phi(m)=\frac{1+m}2\log(1+m)+\frac{1-m}2\log(1-m)$,
+
+$$
+\inf_{Q\in\mathcal C}D(Q\|P)
+=\log(Z/4)+\min_{m,n\in[-1,1]}
+[\phi(m)+\phi(n)-Jmn-hm-kn].
+$$
+
+All minimizers are interior and obey $m=\tanh(h+Jn)$, $n=\tanh(k+Jm)$. If $J<1$, the aggregate and its eight-cell lift are unique; simultaneous iteration converges from any initial means with sup-norm error at most $J^l$ times its initial error after $l$ steps.
+
+Proof. Reverse KL decreases under aggregation. Convexity in its first argument moves any determinant-negative table toward $M$ until the first zero determinant with strictly smaller cost. Lemma 2.1 lifts every product with equality, so minimizing over products is exact, including initially allowed zero entries in $Q$. A product with means $m,n$ has entropy contribution $\phi(m)+\phi(n)-2\log2$ and mean log-density $Jmn+hm+kn-\log Z$, giving the formula. Infinite endpoint derivatives of $\phi$ exclude boundary minimizers for finite fields. Differentiating gives the two equations. Since $\phi''(m)=1/(1-m^2)$, the Hessian is bounded below by $(1-J)I$. The simultaneous update is a sup-norm contraction with constant at most $J$. Strict convexity and conditional KL equality give both uniqueness assertions and the contraction estimate.
+
+For the original physical family, throughout its $\mathcal C$-violating branch,
+
+$$
+r=\frac{u(1+s)}2,\quad A=\frac{1-u}2,\quad
+B=\frac{u(2-s)}2,\quad t=\frac{1-2u}2,\quad
+\Delta=\frac{u(2s-1-3su)}4.
+$$
+
+Consequently $1<rt/(AB)=[(1+s)/(2-s)][(1-2u)/(1-u)]<17/13$ for $0<u<1/2$, $0\le s\le7/10$. Thus $J<\frac14\log(17/13)<1$ uniformly, including arbitrarily small positive $u$. This projects onto all of $\mathcal C$, not onto a restricted physical subfamily.
+

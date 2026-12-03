@@ -1,0 +1,10 @@
+**Proposition 4.2 (Reverse-KL splitting at $J=1$).** In the unrestricted eight-cell observation space, lift
+
+$$
+M_{xy}=\frac{e^{Jxy}}{4\cosh J},\qquad J>0,
+$$
+
+using uniform conditionals on each three-cell fiber. It gives a positive $P\notin\mathcal C$. For $0<J\le1$ its reverse-KL projection is uniquely the uniform product; for $J>1$ it has exactly two, with equal row and column means $\pm m_J$, where $\operatorname{atanh}(m_J)=Jm_J$ and $0<m_J<1$. Each lifts to a different member of $\mathcal C$, whereas forward KL stays unique.
+
+Proof. The offending conditional sum is $1+\tanh J$; each other matched sum is $(1-\tanh J)/3<1$. Here $h=k=0$ and $-Jmn\ge-J(m^2+n^2)/2$, with equality precisely at $m=n$. The minimization reduces to two copies of $\phi(m)-Jm^2/2$. The ratio $\operatorname{atanh}(m)/m$ increases strictly from one to infinity, by its positive power series. For $J\le1$ zero is the sole minimum, including equality; for $J>1$ zero is a maximum and the two roots $\pm m_J$ are the only minima. Lemma 2.1 and positive conditional KL equality complete the lift and uniqueness statements. This example is not asserted to lie in the original physical family.
+

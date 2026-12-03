@@ -1,0 +1,13 @@
+## 2. Aggregation, attained lifts and statistical distances
+
+Fix $P\notin\mathcal C$ and its unique offending $i$. Aggregate into
+
+$$
+M=\begin{pmatrix}r&A\\B&t\end{pmatrix},\qquad
+r=P(i,0),\quad A=P(C=0)-r,\quad
+t=P(f(i),1),\quad B=P(C=1)-t,
+\qquad \Delta=rt-AB>0.
+$$
+
+The rows are Charlie's labels; each row's offending cell is a singleton fiber, and its other three cells form the complementary fiber. In particular $r,t>0$. This is an observed four-cell aggregation, not a claim that the physical sources are two dimensional.
+

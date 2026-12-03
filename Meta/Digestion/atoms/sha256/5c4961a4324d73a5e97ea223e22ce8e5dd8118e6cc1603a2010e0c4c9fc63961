@@ -1,0 +1,22 @@
+**Theorem 2.2 (Sharp TV with free or fixed Charlie marginal).** Set $a=\min(r,t)$, $b=\max(r,t)$, $c=\min(A,B)$, $d=\max(A,B)$. Then
+
+$$
+\inf_{Q\in\mathcal C}\operatorname{TV}(P,Q)=
+\begin{cases}
+\Delta/(b+d),&\Delta/(b+d)\le d-c,\\
+2\sqrt b-1+a-b,&\Delta/(b+d)>d-c.
+\end{cases}
+$$
+
+If $m=P(C=0)$ is required to stay fixed, the answer is instead $\Delta/\max(m,1-m)$. Both infima are attained in the eight-cell class.
+
+Proof. At table TV cost at most $\delta\le a$, total downward changes of the diagonal entries are at most $\delta$. Their product is at least $b(a-\delta)$: for reductions $e,f$ of $a,b$, expand $(a-e)(b-f)\ge ab-b(e+f)$. Total upward changes of the off-diagonals are at most $\delta$, so their product is at most
+
+$$
+H(\delta)=\begin{cases}d(c+\delta),&\delta\le d-c,\\(c+d+\delta)^2/4,&\delta\ge d-c.\end{cases}
+$$
+
+Attain both bounds simultaneously by removing $\delta$ from the smaller diagonal and adding it first to the smaller off-diagonal until equality, then equally to both. The continuous strictly increasing function $H(\delta)-b(a-\delta)$ is negative at zero and positive at $a$. Its unique zero gives the closest table with nonpositive determinant and has determinant zero. Solving in the two regimes gives the displayed formula, using $a+b+c+d=1$ in the second regime. Lemma 2.1 supplies the attained lift.
+
+For fixed $m$, let $x=r-N_{00}$ and $y=t-N_{11}$. The constraint is $x/m+y/(1-m)\ge\Delta/[m(1-m)]$. Rowwise TV is at least $|x|+|y|$, so its cost is at least $\Delta/\max(m,1-m)$. Put the entire conditional correction into the row with smaller mass, transferring it from the offending cell to its complementary fiber. This is feasible because the required conditional decrease $r/m+t/(1-m)-1$ is at most either offending conditional probability. The corrected sum is one, so all other capacities hold by Lemma 2.1. This construction keeps the marginal and attains the bound.
+

@@ -1,0 +1,17 @@
+**Theorem 1.1 (Necessity and sufficiency for Charlie returning his source).** Put $i=(b,a)$ and $f(i)=(b,1-a)$. If both Charlie marginal masses are positive, a law $Q$ belongs to $\mathcal C$ exactly when
+
+$$
+Q(i\mid C=0)+Q(f(i)\mid C=1)\le1\quad\text{for all four }i.
+$$
+
+Including zero marginal masses, the equivalent closed description is
+
+$$
+Q(i,0)Q(f(i),1)\le
+[Q(C=0)-Q(i,0)][Q(C=1)-Q(f(i),1)]\quad\text{for all }i.
+$$
+
+Proof. For necessity presample Alice's answers at both inputs using an independent seed in the left source. Conditional on that source, presample Bob's answer separately for $c=0,1$. This produces two potentials $(b_0,a_0),(b_1,a_1)$ whose laws are the observed conditional laws. Equal $b$ forces equal $a$, since both use the same Alice table. Each forbidden pair $i,f(i)$ is therefore disjoint, giving the inequalities.
+
+For sufficiency couple the two conditional laws on $K_{4,4}$ minus the matching $i\leftrightarrow f(i)$. The singleton weighted Hall conditions are precisely the four inequalities. Every set of two or more left vertices has all four right vertices as neighbors, so its Hall condition follows from normalization. Finite transport gives a coupling on compatible pairs. Sample this pair at the left source independently of Charlie's label with law $\gamma$. Bob uses $b_c$ and the compatible potentials specify Alice's table, with an arbitrary value at an unused input. This attains $Q$. If one Charlie mass is zero, sample the sole slice's $(b,a)$ at the left source and fill the unused Alice input arbitrarily; every such slice is attainable. Multiplying the positive-marginal inequalities gives the homogeneous formulas, which become tautologies for a zero row. Thus they describe the same closed class. The four conditional left sides sum to two, so at most one can exceed one.
+

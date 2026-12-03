@@ -1,0 +1,20 @@
+**Theorem 2.3 (Positive forward KL and Hellinger projections).** For the same $P\notin\mathcal C$,
+
+$$
+\begin{aligned}
+\inf_{Q\in\mathcal C}D(P\|Q)&=I_M(\mathrm{row};\mathrm{column}),\\
+\inf_{Q\in\mathcal C}H^2(P,Q)&=
+1-\sqrt{\frac{1+\sqrt{1-4(\sqrt{rt}-\sqrt{AB})^2}}2}.
+\end{aligned}
+$$
+
+Both are strictly positive and attained. The forward-KL aggregate is uniquely the product of $M$'s marginals; its eight-cell lift is unique when $P$ is positive. For $P\in\mathcal C$ all three distances are zero.
+
+Proof. A finite-cost determinant-negative table can be moved toward $M$ until the first determinant-zero point, decreasing the cost by convexity in the null table and its zero value at $M$. For a product table $uv^{\mathsf T}$ the KL decomposition is
+
+$$
+D(M\|uv^{\mathsf T})=I_M+D(M_{\rm row}\|u)+D(M_{\rm col}\|v).
+$$
+
+Both marginals of $M$ are positive since $r,t>0$. The decomposition gives the optimum and uniqueness. For Hellinger the product affinity is $U^{\mathsf T}SV$ with $S_{ij}=\sqrt{M_{ij}}$, $U_i=\sqrt{u_i}$, $V_j=\sqrt{v_j}$, and $\|U\|_2=\|V\|_2=1$. Taking coordinatewise absolute values cannot decrease a nonnegative matrix's bilinear form, so the optimum is its largest singular value. Its squared singular values sum to one and have product $(\sqrt{rt}-\sqrt{AB})^2$, giving the formula. Positive determinant excludes independence and makes both distances positive. All optimizers lift with equality by Lemma 2.1.
+
