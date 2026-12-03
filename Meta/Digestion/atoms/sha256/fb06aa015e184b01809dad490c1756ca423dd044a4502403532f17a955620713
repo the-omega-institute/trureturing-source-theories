@@ -1,0 +1,4 @@
+**Corollary 157.2 (Three-node terminal interval with strict actual source slack).** For every $q\in[q_0,1)$ there is a decoder common to $p=97/200,1/2,103/200$ with both recovered floors and strict source slack at each node.
+
+*Proof.* In Proposition 157.1 use the exact rows of Theorem 151.1 at $y_a=1/8$, $Y_a=1/64$. All three $p$ remain strictly physical. The $R_k$ reconstruct every actual source exactly. The certified rowwise bound $B_*=115277457/1000900000<3/25$ therefore gives source error at most $\lambda B_*$ under every actual source count law, whereas the recovered floor is at least $\lambda d(p,1/8)$. Each old floor exceeds $367/1000$, so the source margin exceeds $(247/1000)\lambda>0$. This margin may tend to zero as $q\uparrow1$; $q=1$ is excluded. The exact [interval proof][cap-interval] and its [independent audit][cap-interval-review] establish this source comparison without substituting recovered input weights for source weights.
+

@@ -1,0 +1,508 @@
+Independent interval-attainment and four-support-stability referee
+3 December 2026
+
+OVERALL VERDICT: APPROVE.
+Interval attainment: APPROVE, as stated for q in [q0,1), with strict
+source slack at each q and the three fixed physical probabilities.
+Four-support stability: APPROVE, with fixed distinct probabilities and
+the compact/separated quantifiers made explicit below. The lower bound
+covers arbitrary physical quantum decoders with no source restriction;
+the matching upper bound is a common physical source-exact decoder.
+No material flaw or counterexample was found. No repair is required.
+
+These are ordinary finite-dimensional mathematical judgments. They do
+not assert Lean/kernel acceptance, official competition acceptance,
+literature novelty, or permission to integrate or publish anything.
+I independently derived the reductions and estimates below and wrote
+two local checking programs without importing an author replay or a
+previous auditor's program. Numerical samples are only supplementary.
+
+1. Inputs, scope, and reproducibility
+
+The reviewed files are ../three-support-interval-attainment.txt (I,
+56 lines) and ../four-support-stability.txt (S, 122 lines). Line references
+below refer to those exact input snapshots. Their SHA-256 values are:
+
+I: 816c37f4e5647ff04287df5585b543f13ce15b9cc0fba44f94938abd37456bed
+S: 209a02426d3d871a96c0f8c63599c52ff4141bc2aa8cf0eb0572726d12e0a8d3
+
+I also read the exact dependencies they cite:
+  ../three-copy-sharp-cap.txt and ../replay-three-copy-cap.py;
+  ../three-copy-upper-four.txt (the physical parity/polar reduction,
+  also copied as physical-parity-polar-reduction.txt in sharp-cap-publication);
+  ../replay-three-support.py;
+  publication-draft/draft/docs/develop/next-petz-two-support-rigidity-20261203/
+    three-support-proof.txt, three-support-certificate.json,
+    verify-certificate.py;
+  ../proof.txt (the positive-matrix projection estimate);
+  ../../next-petz-all-n-unknown-support-audit-20261203/audit-result.txt,
+    particularly its explicit physical, count, Schur and parity reductions;
+  ../../next-petz-finite-schur-boundary-20261203/parity-face.txt.
+
+Repository access was read-only at the supplied pin
+a0438196a25284549862cd6600de7567d1a355ba, with lazy fetch disabled.
+In particular I opened
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean and checked the actual
+partialTracePetz, petzBlocks and partialTracePetz_joint definitions.
+The main repository's former Theory Continuation II prose path is absent
+at this pin; I do not claim to have read that absent file. The physical
+calculation below instead verifies the cited finite model directly
+against the pinned Petz convention and the available physical certificate.
+No additional repository or remote source was fetched.
+
+Reproduction from this assigned directory:
+  python3 -B verify.py
+  python3 -B cap_recheck.py
+Their actual exit-zero outputs are verification.log and
+cap-verification.log. verify.py checks symbolic literal 8x8 tensor and
+parity identities, the exact y0 table, affine deviations in both spin
+blocks, source norms, and the exact source-exact upper perturbation.
+cap_recheck.py independently reconstructs the exact Cramer polynomial
+using explicit remainders and the 24-term determinant formula, with
+coefficients in Q[j]/(j^2+3). It checks all reciprocal subsets and all
+six interleavings for every subset of size two.
+The supplied cap replay and supplied literal-certificate verifier were
+also run once and exited zero; the independent programs and derivations
+are the basis of this judgment.
+
+2. Physical reduction, including all arbitrary decoders
+
+For reference blocks tau_+=(I+alpha Z)/4 and tau_-=(I-alpha Z)/4,
+the reference marginal is I/2. With retained source rho_b=(I+bX)/2,
+the pinned ordinary-Petz definition gives each block as
+  2 sqrt(tau_+/-) rho_b sqrt(tau_+/-)
+    = (I+cbX +/- alpha Z)/4,  c=sqrt(1-alpha^2).
+This follows directly from the two diagonal square roots, including
+the factor 2 from the inverse square root of the marginal. Swapping
+reference flags swaps the signs. The source flag blocks are (I+bX)/4.
+Controlled X on the second flag fixes the source and makes the fair
+flag independent. A common Hadamard then gives
+  P_b=diag((1+b)/2,(1-b)/2),
+  H_+(p,y)=[[1-p,y],[y,p]], H_-=Z H_+ Z,
+  p=(1-cb)/2, y=alpha/2.
+These fixed transformations do not depend on p or y. Tensor powers
+and independent fair flags give the original N=3 experiment exactly.
+Tracing output flags contracts arbitrary decoder errors; attaching the
+fair flags preserves Hermitian trace norms and implements the constructions.
+
+The retained recovered state has product Bernoulli parameter p, while
+the retained source has parameter t_source=(1-b)/2. Conditional on count k,
+both have the same state B_k=Q_k/binom(3,k). Thus any original decoder,
+after tracing its output flags, has density rows A_k=D(B_k), and its
+recovered output is W(p)=sum_k binom(3,k)(1-p)^(3-k)p^k A_k.
+Conversely any four density rows give a physical count/prepare channel.
+This is exact finite sufficiency for the full decoder class. Source
+tests must use t_source, not p; both proofs do so correctly.
+
+For N=3, b=8/9-2m/3 and c=q^(2/3). The strict physical/faithful domain is
+  m>0, |b|<1,
+  (1-(8/9)c)/2 < p < (1+c)/2.
+This proves the domain assertions of I 10-13 and S 3-6. In I, c>=sqrt(15)/4,
+and p=0.485,0.5,0.515 lie strictly inside the domain for the entire stated
+interval. In S, each fixed p in (1/18,1) lies inside it for all sufficiently
+small positive y. Endpoints q=1, p=1/18, and p=1 are not being included.
+
+Use the fixed orthonormal basis
+  (e0,e2,e1,e3,f1,g1,f2,g2),
+where e_k is the uniform weight-k vector and f1,g1,f2,g2 are the literal
+vectors given in the y0 certificate. Symbolic multiplication of H_+^tensor3
+gives exactly
+  [[E,B],[B^T,O]] direct-sum delta H_+ direct-sum delta H_+,
+  delta=xz-y^2, x=1-p, z=p,
+  E=[[x^3,sqrt(3)x y^2],[sqrt(3)x y^2,xz^2+2z y^2]],
+  O=[[x^2z+2x y^2,sqrt(3)z y^2],[sqrt(3)z y^2,z^3]],
+  B=[[sqrt(3)x^2 y,y^3],[2xz y+y^3,sqrt(3)z^2 y]].
+Physical parity in this literal basis is
+  diag(1,1,-1,-1,-1,1,-1,1).
+In particular the two spin-1/2 copies carry the REVERSED ordinal parity.
+The trace-norm-preserving Schur array consists of the 4-dimensional
+top block and the WEIGHTED 2-dimensional lower block 2 delta H_+.
+Reattaching multiplicity I_2/2 recovers the literal 8-dimensional norm.
+For arbitrary original rows the compression only contracts errors;
+that is sufficient for the unrestricted lower bound.
+
+Define a=sqrt(3)(x^2+z^2), b_rot=2xz, rho=sqrt(a^2+b_rot^2),
+  U=[[a,-b_rot],[b_rot,a]]/rho.
+I directly checked
+  (U^T B)^T=U^T B,
+  det B=y^2(xz-y^2)(3xz+y^2)>0,
+  Tr(U^T B)=y rho>0.
+Hence G=U^T B is positive definite throughout the faithful domain and
+this is its actual polar factor, independent of y. The lower weighted
+off-block is 2 delta y>0, with scalar polar factor 1. Thus the pair
+difference has no kernel at any faithful positive y. Its true full-norm
+pair floor is
+  d(p,y)=||T_+-T_-||_1/2
+        =2 Tr G+4 delta y
+        =2y rho+4y(xz-y^2).
+The literal two spectator copies each contribute 2 delta y to d.
+There is no half-trace-distance substitution.
+
+For parity-invariant W, write X=W_E-E and Z=W_O-O in each weighted
+spin block. Rotating the even corner by U^T and applying the normalized
+sum/difference unitary to T_+-W gives, when X=U Z U^T,
+  (G-Z) direct-sum (-G-Z).
+Consequently G+Z>=0 and G-Z>=0 imply norm 2 Tr G. Trace normalization
+of W is the additional global identity sum_L Tr Z_L=0. It is automatic
+when the rows are density rows and the corner equalities hold. Parity
+then gives the same norm for the other sign. This independently proves
+the exact sign-block test being reused in I.
+
+3. Interval proof: line-by-line verification
+
+I 3-8: The quantifier is for EACH q in [q0,1), a decoder which may depend
+on that q but is common to all three p values and both signs. This is
+what the construction proves. Injectivity dp/dm=c/3 makes these three
+distinct physical m supports at each q. The independently rechecked cap
+certificate bounds all arbitrary decoders by three, so attainment here
+does make the cap sharp for every such q.
+
+I 10-13: Domain and c,y relations were verified in section 2. For example
+|1-2p|<=3/100<c and p(1-p)>=9991/40000>1/64>=y^2.
+
+I 15-25: A_k^0=B_k=Q_k/binom(3,k), on the original fixed computational
+weight spaces. The y0 rows A_k^* have the literal six masses in the cited
+JSON. They sum to one and each mass exceeds 1/200; dividing the two lower
+rank-two projections by two gives physical eigenvalues exceeding 1/400.
+Thus A_k^*>I_8/400, and the row-level mixture with lambda=Y/Y0 in (0,1]
+is positive and trace one. It is one physical channel at each y.
+Neither the basis nor the conditional input B_k depends on y.
+
+At FIXED p the binomial weights are independent of y, so W(y) is affine
+in Y. Both E,O and the scalar corners of 2(xz-Y)H are affine in Y.
+At Y=0, W(0)=diag(H(p,0)^tensor3)=T(p,0), so every same-parity
+deviation is EXACTLY lambda times its value at y0. In particular, if
+w_j are the six weighted output masses, both lower deviations obey
+  w4(y)-2(xz-Y)x = lambda [w4(y0)-2(xz-Y0)x],
+  w5(y)-2(xz-Y)z = lambda [w5(y0)-2(xz-Y0)z].
+The direct exact calculation in verify.py checks these equalities as
+polynomials in Y at all three nodes. No interpolation between changing
+p values, or between different source input laws, is used.
+
+I 27-35: Write B=y B1+y^3 C with the two displayed author matrices.
+G1=U^T B1 is symmetric positive definite: it has positive determinant
+3x^2z^2 and positive trace rho. G3=U^T C is symmetric and G3^2=I;
+hence its operator norm is exactly one. These are generic symbolic
+identities, not just numerical assertions at the three nodes.
+Since x,z>=2/5 and ||B1||_F<2, its smallest singular value satisfies
+  lambda_min(G1)=det(B1)/sigma_max(B1)
+                >=det(B1)/||B1||_F>24/625>Y0.
+The deliberately loose bound is valid. In particular the author has
+not mistaken an arbitrary nonsymmetric eigenvalue for a singular value.
+
+I 36-38: G(y)/Y=G1/y+y G3, and therefore
+  d/dy[G(y)/Y]=-G1/y^2+G3
+       <=(1-lambda_min(G1)/y^2) I < 0
+for 0<y<=y0. This proves the asserted Loewner monotonicity with its
+direction as used. In the WEIGHTED lower block,
+  g(y)/Y=2xz/y-2y,
+whose derivative is -2xz/y^2-2<0. In the literal two-copy multiplicity
+description both g and its deviation are divided by two, preserving
+the same conclusion.
+
+I 40-46: Independently from the literal table at y0, I verified
+  X0=U Z0 U^T,
+  (G0+/-Z0)11>1/20, det(G0+/-Z0)>1/500,
+and lower weighted deviations equal to the scalar s, where
+  s=8490974433/400000000000, 2121/100000,
+    8488264767/400000000000
+at the three supports respectively, with |s|<2 delta0 y0.
+The outer radical inequalities use 769<sqrt(592249)<770 and rational
+lower bounds; they are not floating eigenvalue tests. Affine scaling
+gives X=lambda X0 and Z=lambda Z0, and U is constant in y. Monotonicity
+then gives
+  G(y)+/-Z(y) >= lambda(G0+/-Z0)>0
+in BOTH weighted spins. The exact sign-block calculation of section 2
+therefore proves both full recovered norms equal their true pair floor.
+Trace one and both multiplicities are retained throughout.
+
+I 48-53: The exact rowwise source bound from the literal table is
+  B_*=115277457/1000900000<3/25.
+The four exact row distances from B_k, in order, are
+  115277457/1000900000,
+  4040592333203499/99909919072900000,
+  201783907597/4991004050000,
+  5743/50000.
+For the ACTUAL source count parameter t_source(y), rowwise scaling and
+convexity give source error <=lambda B_*, uniformly in t_source.
+The three y0 floors are
+  (4683+13sqrt(592249))/40000, 47/128,
+  (4683+13sqrt(592249))/40000,
+all strictly greater than 367/1000. Taking traces in the two monotonicity
+inequalities gives d(p,y)>=lambda d(p,y0). Consequently
+  d(p,y)-source_error >=lambda[d(p,y0)-B_*]
+                        > (247/1000)lambda >0.
+This is the required strict source slack for every q<1. The margin
+is allowed to tend to zero as q approaches 1; no uniform positive
+endpoint margin is claimed. The fact that t_source varies with y
+causes no problem because the bound is uniform over the source law.
+
+I 54-56: The stated scope is accurate. The proof does not establish
+attainment below q0, nor at q=1. Calling it an open family is justified
+already by its subinterval (q0,1). No formal verification is asserted.
+
+4. Stability proof: exact statement and line-by-line verification
+
+Here is the precise quantity I approve. For a physical decoder D common
+to all four supports and both signs, let
+  E_y(D)=max_{i=1,...,4; sigma=+,-}
+          [||T_sigma(p_i,y)-D(input(p_i))||_1-d(p_i,y)],
+with the original flags included, or equivalently with the norm-preserving
+lift for a constructed decoder. Then for each fixed distinct tuple
+(p1,...,p4) in (1/18,1)^4 there exist c_*,C_*,y_*>0 such that
+  c_* y^3 <= inf_D E_y(D) <= C_* y^3,  0<y<y_*.
+The lower infimum is over all physical quantum decoders, with completely
+unrestricted source error. The upper inequality is realized by a physical
+decoder that reconstructs every source exactly. The same inequalities
+therefore also hold for the infimum restricted to source-exact decoders.
+D may depend on y and the tuple, but not on i or sigma.
+
+For uniformity: first fix a compact K contained in (1/18,1)^4 with
+|p_i-p_j|>=s0>0 for every tuple in K and i!=j. Then the three constants
+may be chosen for all tuples in K and all 0<y<y_*. No constant independent
+of endpoint approach, colliding supports, or arbitrary y-dependent
+unseparated tuples is asserted.
+
+S 3-13: The exact physical domain and fixed-support limit were checked
+in section 2. The definition above resolves the normalization: take the
+maximum of the pointwise excesses, subtracting each node's own true
+floor. The source constraint is not needed for the lower bound.
+
+S 17-20: Compression, parity averaging, and real averaging are valid
+simultaneously at all nodes. If the original maximal excess is epsilon,
+the compressed one is no larger. For parity averaging, J swaps T_+ and
+T_-, so convexity bounds each averaged sign error by the original maximum
+of the two sign errors. Entrywise conjugation fixes each real target,
+preserves trace norm and row positivity, and averages to a real row.
+It is performed on the preparation rows, not asserted to be a completely
+positive conjugation map on arbitrary matrices. Thus complex original
+rows, cross-spin coherences, and arbitrary multiplicity/flag outputs
+are all covered by the converse. No source restriction is smuggled in.
+
+S 21-27: After averaging, F=T-W=(M-W)+D_pair/2, where M is parity even
+and S=sign(D_pair) is parity odd. Thus
+  Tr S F=Tr S D_pair/2=d,
+and parity makes the two sign errors identical. The determinant formula
+in section 2 proves invertibility of both off-blocks at faithful y>0;
+there is no ignored zero eigenspace. The floor formula gives d<=C0 y
+uniformly at fixed nodes, or over K. If epsilon>y, then for y<=1 it
+already implies epsilon>=y^3, so it is legitimate to consider epsilon<=y.
+
+S 29-38: Let F=F_+-F_- be its genuine spectral decomposition, also
+valid for arbitrary complex Hermitian matrices. The dual defect is
+  Tr[(I-S)F_+]+Tr[(I+S)F_-]=||F||_1-d<=epsilon.
+The wrong-sign projection traces are bounded by this defect (indeed
+by half of it when S has no kernel). For A>=0 and a projection P,
+  ||A-PAP||_1<=2 sqrt(Tr A * Tr[(I-P)A])
+follows by splitting A-PAP=(I-P)A+PA(I-P), factoring through A^(1/2),
+and applying Hilbert-Schmidt Cauchy-Schwarz to the two products.
+Applying it to F_+,F_- and Cauchy-Schwarz to their sum proves exactly
+  ||F-F_a||_1<=2 sqrt(||F||_1 epsilon)
+             <=2 sqrt((C0+1)y epsilon).
+This is the required O(sqrt(y epsilon)), rather than an O(sqrt(epsilon))
+bound which would give the wrong final exponent.
+
+S 39-49: In rotated parity coordinates put X'=U^* X U. The residual
+is [[-X',G],[G,-Z]]. The fixed sum/difference transformation gives
+off-diagonal SIGN block (Z-X')/2, regardless of whether X' and Z commute.
+F_a commutes with the sign matrix, so its off-diagonal sign block vanishes.
+Rectangular compression contracts the trace norm; multiplying by two
+and conjugating by U therefore gives
+  ||X_L-U_L Z_L U_L^*||_1<=C sqrt(y epsilon).
+Its trace bounds the spin trace differences. Because physical parity
+is (-1)^L times ordinal parity, the PHYSICAL parity error is
+  Tr[J(W-T)]=Delta0-Delta1,
+  DeltaL=Tr X_L-Tr Z_L.
+For the weighted lower block its target ordinal trace difference is
+2(xz-Y)(x-z); for the top block minus the lower block the target
+physical parity is (x-z)^3. The factors and signs in S are correct.
+
+S 53-61: Let eta=sqrt(y epsilon). The Bernstein evaluation matrix
+  B_ik=binom(3,k)(1-p_i)^(3-k)p_i^k
+has determinant 9 product_{i<j}(p_j-p_i), with the displayed node order.
+Thus applying B^{-1} to the four small parity errors bounds every row
+parity-coefficient error by C eta. Put j_k=Tr[J A_k] and w_k equal to
+the total wrong PHYSICAL parity mass of row k. Positivity and trace one
+give the exact identity
+  w_k=(1-(-1)^k j_k)/2,
+so 0<=w_k<=C eta. This conclusion is quantitative saturation of a
+positive row's parity expectation, not just a polynomial identity.
+
+The weighted lower ordinal trace difference has Bernstein coefficients
+  c_k=(-2Y, 2(1-Y)/3, -2(1-Y)/3, 2Y).
+I checked this polynomial identity symbolically. Write b_k for the
+lower-spin correct physical parity mass and h_k for its wrong physical
+parity mass. Ordinal sign on the correct subspace is sigma_k=(-1)^(k+1).
+Thus the row's ordinal trace difference is sigma_k(b_k-h_k), within
+C eta of c_k. Since h_k<=w_k, it follows that
+  |b_k-b_k^*|<=C eta,
+  b_k^*=sigma_k c_k=(2Y,2(1-Y)/3,2(1-Y)/3,2Y).
+This explicitly verifies the crucial reversed lower-spin parity and
+the physical masses claimed in the proof.
+
+S 63-72: Rows already commute with parity and have orthogonal Schur
+blocks. Delete the wrong-parity blocks, with norm cost w_k. Their
+remaining lower and top masses are b_k and a_k=1-w_k-b_k. The desired
+masses b_k^* and a_k^*=1-b_k^* are all nonnegative (strictly positive
+for small positive y). Scale each nonzero positive block to the desired
+trace, preserving its normalized shape. The trace norm of that change
+is exactly the absolute trace change. If a block is zero, putting any
+normalized state in the appropriate correct-parity space has the same
+norm cost as its desired trace. Choose real states to preserve realness.
+The complete cost satisfies
+  ||A_k-A'_k||_1
+    <=w_k+|b_k-b_k^*|+|a_k-a_k^*|
+    <=2w_k+2|b_k-b_k^*|<=C eta.
+The corrected row has trace one and is positive. No division estimate
+by a possibly small original mass is needed. The two correct-parity
+spaces in question are nonempty (dimensions two in the top spin,
+one in the compressed lower spin). Binomial convexity gives
+||W'-W||_1<=max_k||A'_k-A_k||_1, so the face residual remains O(eta).
+This is a single corrected common physical decoder at the four nodes.
+It need not preserve source error for this unrestricted lower bound.
+
+S 74-84: In a real symmetric 2x2 top corner let
+  u=(H00-H11)/2+i H01.
+For a positive corner of trace m, |u|<=m/2. The corrected masses give
+|u0|,|u3|<=1/2-Y and |u1|,|u2|<=(1+2Y)/6. With the specified baseline
+u^0=(1/2,1/6,-1/6,-1/2) and v=(u-u^0)/Y, this implies precisely
+  Re v1<=1/3, Re v2>=-1/3.
+This complex notation encodes two real coordinates and does not change
+the allowed physical row class after the justified real averaging.
+
+For the corrected output, define the cap polynomial P as in its source.
+The coordinate rotation identity is
+  (a-i b_rot) coord(U Z U^T)=(a+i b_rot) coord(Z).
+Consequently |P(p_i)|<=C eta follows directly from the approximate face.
+An independent generic symbolic expansion checked the EXACT normalization
+  P(p)=Y sqrt(3) x^5 [ell(t)v-r(t)], t=p/(1-p),
+  ell(t)=(h_-,-3t h_+,3t^2 h_-,-t^3 h_+),
+  r(t)=h_-(-t+j)(1+t)^2-h_+(1+jt)(1+t)^2,
+  h_+/-=1+t^2+/-2jt/3, j=i sqrt(3).
+Thus the equation residual is at most C eta/Y. This division by Y,
+and no different power of y, is justified; x_i are fixed positive.
+
+The node evaluation matrix is V(t) C, where C is the remainder matrix
+of the cap certificate and V(t) is ordinary cubic monomial evaluation.
+The Vandermonde factor is nonzero at distinct nodes. The exact cap
+positivity certificate below gives det C!=0, so the exact solution
+v_* exists uniquely and
+  max_k |v_k-v_*,k|<=C eta/Y.
+
+S 86-92: I re-derived and rechecked the positive certificate rather
+than assuming a no-four-support theorem gives a quantitative margin.
+The explicit remainders of 1,t,...,t^5 modulo
+Q=t^4-e1 t^3+e2 t^2-e3 t+e4 are the first four coordinate vectors and
+  r4=(-e4,e3,-e2,e1),
+  r5=(-e1 e4,e1 e3-e4,e3-e1 e2,e1^2-e2).
+Using these, I formed C's four columns directly. The polynomial
+r(t)=h_- E-h_+ O has six coefficients, in ascending order,
+  j-1, -1+j/3, 2-2j/3, 2+2j/3, -1-j/3, -1-j.
+cap_recheck.py computes the determinant and replaced determinants by
+the permutation formula, reduces j^2=-3, and reconstructs exactly
+  F=Re{[e1(D1-D/3)-e3(D2+D/3)] conjugate(D)}.
+It obtains 93 elementary-coordinate terms and 1122 root-coordinate
+terms, invariant under all permutations and the stated degree-five
+reciprocity. The 46 chart checks cover every one of the 16 reciprocal
+subsets; each of the six subsets of size two uses all six interleavings.
+Every nonzero chart coefficient is a positive integer, the minimum is
+54, and every constant coefficient is 458752. Positive denominator
+clearing and nonnegative cumulative gaps therefore prove F>0 on the
+whole positive orthant, including chart ties. This also independently
+checks the reduced three-chart case coverage in the supplied replay.
+
+Since F>0 implies D!=0, Cramer's rule gives the positive number
+  gamma=F/|D|^2
+       =e1(Re v_*,1-1/3)-e3(Re v_*,2+1/3)>0.
+The same functional on corrected v is nonpositive by its two physical
+row inequalities. Therefore gamma<=C eta/Y and, after squaring,
+  epsilon>=c Y^2/y=c y^3.
+Combining this with the epsilon>y case proves the lower bound for ALL
+original decoders. It also proves the exact four-support obstruction
+without assuming exact equality in advance.
+
+Uniformity has all of its needed hypotheses. On K, B and V(t) have
+singular values bounded away from zero by distinctness and compactness;
+C is invertible by F>0; and gamma is continuous and strictly positive,
+so its minimum on K is positive. The factors x_i^(-5), a,b_rot, e1,e3,
+and all matrix norm constants stay bounded. Physical faithfulness and
+positive m hold uniformly after choosing a sufficiently small y_*.
+The proof supplies no such bound without those compact/separated
+hypotheses, and makes no claim to do so.
+
+S 96-101: The decoder B_k=Q_k/binom(3,k), followed by the original flag
+reattachment and inverse fixed unitaries, is physically feasible. It
+returns P_b^tensor3 exactly under the ACTUAL source count law for every
+b, not merely at the four supports. Under the recovered count law it
+returns the computational diagonal W0=diag(T). This diagonal operation
+is in the original computational basis, not the diagonal of the Schur
+target. In the full 8x8 tensor, I verified the exact identity
+  M-W0=Y L(p),
+where L(p) is a fixed real parity-even trace-zero matrix independent of y.
+After Schur compression this includes the O(Y) within-parity diagonal
+mass shifts as well as the off-diagonal entries; neither is omitted.
+
+S 103-117: In the WEIGHTED Schur array, H_y=D_pair/(2y) has top off-block
+B/y=B1+Y C and lower off-entry 2(xz-Y). At y=0, det B1=3x^2z^2>0 and
+the lower entry is 2xz>0. Thus H_y has a uniform gap from zero for small
+y at fixed nodes, and over K. In the literal 8x8 representation the two
+lower entries are xz-Y rather than 2(xz-Y); they also have a uniform gap.
+These factors agree with their corresponding norm-preserving weighted
+array convention; they do not change the estimate.
+
+On a neighborhood of this compact family of invertible Hermitian
+matrices, f(H)=Tr sqrt(H^2)=||H||_1 is real analytic and its derivative
+is Tr(sign(H) E). Let E_y=(M-W0)/y=y L(p). H_y is parity odd, hence
+sign(H_y) is parity odd, while E_y is parity even. The derivative term
+therefore vanishes EXACTLY for every positive y. A uniform second
+derivative bound on the gapped neighborhood gives
+  |f(H_y+E_y)-f(H_y)|<=C ||E_y||_1^2<=C y^2.
+Since T-W0=y(H_y+E_y) and d=y||H_y||_1, multiplication by y proves
+  0<=||T-W0||_1-d<=C y^3.
+Parity gives the identical assertion for the other sign. Source error
+is exactly zero, and d>0, so the construction is also strictly below
+the recovered floor on the source side whenever that test is imposed.
+This proves feasibility of the claimed matching order in the original
+experiment, without optimization over unphysical centers.
+
+S 119-122: These two bounds establish precisely the sharp exponent and
+source-exact upper bound asserted. The restriction to fixed separated
+supports and the lack of fresh Lean verification are accurately stated.
+
+5. Falsification attempts, findings, and retention
+
+I specifically tried to break: the y-independence of the polar factor;
+Hermiticity/norm of U^T C; the singular-value lower bound; interpolation
+at fixed recovered p despite moving source t_source; the strict source
+comparison as y tends to zero; spectator multiplicity and physical
+parity reversal; the arbitrary-complex-row symmetrizations; loss of
+normalization or uncontrolled division in the row correction; the exact
+Y sqrt(3) x^5 scaling; possible singularity of the four-node remainder
+matrix; the strict and uniform positive margin; and the source-exact
+physical upper decoder. The derivations above settle each point in the
+claimed scope. No exact counterexample or material gap resulted.
+
+Supplementary direct 8x8 floating tests used the three interval supports
+at y=1/8,0.1,0.05,0.01,0.001,0.00001, with actual source law and both
+spectator copies. Largest recovered norm/floor discrepancy was
+1.1102230246251565e-16, and source errors were strictly smaller.
+For four test nodes 0.12,0.33,0.61,0.89, the source-exact excess divided
+by y^3 remained bounded as y was halved from 0.04 to 0.005. These
+samples were attempts to detect a formula error; universal conclusions
+come from the exact algebra and analytic estimates, not the samples.
+
+Optional exposition clarifications, not defects: explicitly call diag T
+the computational diagonal; keep the factor 2 on the compressed lower
+spin and its reversed physical parity; state the compact/separated
+quantifiers as in section 4; and mention that the interval source margin
+need not be uniform as q approaches 1. The existing proofs already have
+the mathematics needed for each clarification. No hypothesis needs to
+be strengthened and no claimed conclusion needs to be weakened.
+
+No Lean, GitHub mutation, repository mutation, new worktree, delegation,
+or integration was performed. The two checking processes terminated
+normally; there is no background job to recover and no worktree to
+remove. Only this assigned folder and the two explicitly authorized
+runner artifact paths were written. verify.py, cap_recheck.py and their
+small logs are retained here as reproducible verification evidence;
+there are no download, build, cache, or disposable temporary artifacts.

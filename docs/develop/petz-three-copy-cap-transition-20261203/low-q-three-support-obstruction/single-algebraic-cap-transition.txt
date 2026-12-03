@@ -1,0 +1,29 @@
+A single algebraic transition for the three-copy Petz support cap
+
+Consider N=3 and the actual physical faithful ordinary-Petz flag family, with arbitrary source error. Let A(q) be the maximum number of distinct faithful supports at which one common decoder attains both true pointwise recovered full trace-norm floors. Then A(q) is always either two or three, and it is nondecreasing in q. There is one strictly positive real algebraic q_*≤(sqrt(15)/4)^(3/2) such that A(q)=2 for q<q_* and A(q)=3 for q>q_*. The endpoint and the exact algebraic number are decidable by explicit real quantifier elimination on the original three-support problem. The proof gives the equation-and-inequality input for that procedure. No numerical endpoint is asserted.
+
+1. Monotonicity keeps the three supports and the actual decoder.
+
+Fix a common physical decoder at q_0 and a finite set of its exact faithful supports. Count, Schur and real/parity average to four physical density rows A_k^0. Here and below use c=q^(2/3) and y=sqrt(1−c²)/2. Set y_0=y(q_0), Y=y² and Y_0=y_0². For q≥q_0 the faithful physical interval
+    (1/2−4c/9, 1/2+c/2)
+contains all the original supports. At each p and in each spin, write E,O for the same-parity target corners and W_E,W_O for the decoder's corners. The target corners are affine in Y. The exact polar rotation U is independent of y on that entire faithful p interval. Define
+    A_k(y)=(1−Y/Y_0)R_k+(Y/Y_0)A_k^0,
+where R_k is uniform normalized projection onto weight k, expressed by its exact Schur array. The R_k reproduce both parity corners at Y=0 at every p, from the binomial weights. Therefore the two decoder deviations at each of the original nodes scale exactly by Y/Y_0. In particular E/O polar equality is preserved, and it remains to verify the two sign-block inequalities.
+
+In the top spin put x=1−p, z=p, t=xz and
+    B_1=[[sqrt(3)x²,0],[2t,sqrt(3)z²]], C=[[0,1],[1,0]],
+    U=[[a,−b],[b,a]]/sqrt(a²+b²), a=sqrt(3)(x²+z²), b=2t.
+The actual positive polar factor is G(y)=U^T(y B_1+y³ C). Therefore
+    d[G(y)/y²]/dy = −U^T(B_1−Y C)/Y.
+The symmetric matrix on the right inside the negative factor is positive definite on the entire faithful interval. Its trace is sqrt(a²+b²)>0 and its determinant is
+    3 t²+2tY−Y²=(3t−Y)(t+Y)>0
+because Y<t. Symmetry follows by the displayed U: both U^T B_1 and U^T C are symmetric, and Tr(U^T C)=0. The low-spin block has G(y)/y²=2(t−Y)/y with derivative −2t/y²−2<0. Thus G(y)/Y dominates G(y_0)/Y_0 for 0<y≤y_0 in each spin. The old sign-block inequalities G(y_0)≥±(W_O(y_0)−O(y_0)) imply the exact inequalities for the scaled deviations. These rows are positive normalized and use one count-and-prepare channel at all original nodes. This proves monotonicity with the actual states, including q for which y is arbitrarily small. It uses only recovered-floor attainment. It does not transfer an arbitrary bound under different source count weights.
+
+2. The exact transition is semialgebraic over algebraic numbers.
+
+Use c as the outer variable, with 0<c<1. Existentially quantify y with y>0 and 4y²+c²=1, also three distinct p_i in increasing order in the faithful physical interval, and four real trace-one PSD Schur arrays. Each such row comprises two real symmetric 2×2 matrices and two nonnegative low-spin masses, with trace sum one. The two 2×2 PSD constraints reduce to diagonal and determinant inequalities. For each node use its cubic Bernstein weights to form each corner of W. The actual target corner matrices, low-spin weights and polar rotation are given by the polynomial identities in ../three-copy-upper-four.txt. Introduce sqrt(3) as its positive algebraic constant and a new positive length l_i satisfying l_i²=a_i²+b_i². Then the top polar matrix is U_i=l_i^(-1)[[a_i,−b_i],[b_i,a_i]]. The low spin has U=1. At each node impose exactly
+    W_E−E = U_i(W_O−O)U_i^T,
+    U_i^T B ≥ +(W_O−O),    U_i^T B ≥ −(W_O−O)
+in both spins, where B is the actual off-diagonal block. Multiply by l_i² in equalities and by l_i in the PSD tests, using their strictly positive signs. Each formula is polynomial over the real algebraic numbers. These conditions are necessary and sufficient by the exact full sign block calculation. The count and parity reductions show existential feasibility is also equivalent in the arbitrary physical decoder class.
+
+The resulting existential univariate set in c is semialgebraic by real quantifier elimination. The constructive monotonicity makes it an upper interval in (0,1). The small-c coalescence proof excludes a nonempty initial interval. The checked high-q witness at c=sqrt(15)/4 includes the terminal interval. The upper cap of three and the all-q two-support construction identify the value on each side. Endpoints of the obtained one-variable semialgebraic intervals are real algebraic. A real quantifier elimination algorithm with algebraic root isolation therefore determines its unique lower endpoint c_* and whether it belongs. The map q=c^(3/2) preserves monotonicity and algebraicity, giving q_*. The construction retains the actual physical inequalities, the possibility of attaining equality in a sign block, and the distinct-support requirement. It does not assume nondegenerate maximizing supports at the endpoint.

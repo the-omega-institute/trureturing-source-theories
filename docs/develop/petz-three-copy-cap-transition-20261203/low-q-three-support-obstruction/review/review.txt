@@ -1,0 +1,110 @@
+Verdict: APPROVE.
+
+I independently tried to falsify both supplied arguments. I found no mathematical defect in the low-q upper cap, the two-support attainment construction, their exact-cap-two consequence, or the separate uniform source-error exclusion. This is an ordinary analytic review, with exact symbolic and literal-matrix checks, not Lean/kernel acceptance or a consensus claim. The owner retains integration responsibility.
+
+1. Statements and separate conclusions
+
+(a) proof.txt, lines 3–23: APPROVE. There is a q_upper>0 such that every common physical decoder has at most two distinct faithful supports of simultaneous attainment of both recovered full-trace-norm floors, for 0<q<q_upper. Source error is unrestricted. Supports may approach each other arbitrarily rapidly and both supports and rows may depend on q.
+
+(b) two-support-attainment.txt, lines 3–18: APPROVE. For each fixed 0<c^2<4/7, there is h_0(c)>0 such that each 0<h<h_0(c), additionally restricted to h<c/4, admits one physical decoder attaining both floors at p=1/2-h and 1/2+h. The decoder can depend on c,h. This is not a uniform positive h_0 as c tends to zero, and does not require one.
+
+(c) The combined low-q sharp cap is exactly two, source unrestricted: APPROVE. Intersect the upper-bound neighborhood with c^2<4/7. This conclusion does not extend the upper-bound neighborhood to the entire explicitly stated attainment range c^2<4/7.
+
+(d) proof.txt, line 25, uniform source-error exclusion: APPROVE, separately from the cap. There is q_source>0 such that even one faithful support cannot have both recovered errors at their floor and the source error at most that same floor. The physical source parameter may depend on q and need not approach zero. A single q_* for both upper-bound and source statements is obtained by taking the minimum of their thresholds.
+
+2. Inputs, pins and reproducibility
+
+Reviewed bytes:
+  ../proof.txt
+  SHA-256 4259b1742482b2145bb686c8bf71372059396aae5df048b0dbaf3ad05f18aef7
+  ../two-support-attainment.txt
+  SHA-256 b999995b4ad13c5e8bd89164e60ac14392a402454e690d8ba007917eff9d74f6
+
+Read the following canonical files with read-only git show at the exact supplied pins (GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0):
+  Main pin 104ced6408e43bb25088d8a7e7a77d17202adc35:
+  D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean
+  SHA-256 e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9.
+  Its lines 134–153 define the actual partial-trace Petz map and its joint-block formula. Also checked BKMFlagRefinement.lean (SHA-256 676ed474de8d7b5ba35e8e1b3c5ce079fe75997d5efb7d369a45f308c159b106).
+  Theory pin 96be51a2c8ef64f9da801fc17d4b71081b187b76:
+  docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md
+  SHA-256 c2b881a75e726d007d286c949e83be9785bea81351c456b675181982d35d6ff7.
+  In particular checked Proposition 144.1, lines 870–908, the dual saturation argument at lines 918–925, and the physical three-support/source normalization in Theorem 151.1, lines 1184–1214.
+
+Independent executable evidence is verify.py, with complete successful output in verification.txt in this directory. It imports none of the supplied replay scripts. Command: python3 verify.py > verification.txt. The exact identities use SymPy 1.14.0; supplementary float64 literal matrices use NumPy 2.0.2. The run exits zero.
+
+3. Physical raw family and multiplicities
+
+Starting with source flag blocks (I+bX)/4 and swapped reference blocks (I+alpha Z)/4,(I-alpha Z)/4, their retained reference is I/2. The actual ordinary Petz output in each flag is 2 sqrt(sigma_j) ((I+bX)/2) sqrt(sigma_j). Its diagonal entries are (1 +/- alpha)/4 and its off-diagonal entry is cb/4, since alpha^2=1-c^2 and c>0. Thus the returned flag blocks are exactly (I+cbX +/- alpha Z)/4.
+
+Conjugating the second flag by X and applying a fixed Hadamard basis change gives the independent fair flag times H_+ or H_-, while the source becomes the fair flag times P_b=diag((1+b)/2,(1-b)/2). The independent script checks these literal 4x4 matrix identities. Therefore the recovered input count law really is Bin(3,p), p=(1-cb)/2, whereas the source input count law is Bin(3,r), r=(1-b)/2. Substituting recovered weights for source weights would be incorrect; neither reviewed proof makes that substitution.
+
+Counting and uniform preparation give arbitrary trace-one positive output rows A_k. Tracing/replacing multiplicity, averaging physical parity, and averaging conjugate rows preserve the recovered targets and the diagonal real source. Their contractions therefore justify the converse for arbitrary original decoders, including complex ones. Conjugating each prepared row produces another preparation channel; no antiunitary output channel is assumed.
+
+An explicitly orthonormal eight-vector basis in verify.py consists of Dicke weights (0,2,1,3) and two matched spin-1/2 pairs. Literal multiplication of H_+^{tensor 3} gives its top-spin block and two copies of delta H_+, delta=xz-y^2. Hence the compressed weighted low-spin block is 2 delta H_+, not delta H_+. A low-spin scalar mass in the six-dimensional array is divided by two when restoring the multiplicity-two physical space. This distinction is respected in the script and the construction.
+
+The exact physical supports also require m>0, not merely |b|<1. Here b=8/9-2m/3 and m=4/3-3b/2. The converse needs only the containing interval |p-1/2|<c/2. For the constructed nodes h<c/4 gives |b|<1/2 and m>7/12, so they meet the full original physical condition.
+
+4. Polar orientation and exact equality face
+
+The independently extracted top-spin off-diagonal corner, in even weights (0,2), odd weights (1,3), is
+  B=[[sqrt(3)x^2 y, y^3], [2xz y+y^3, sqrt(3)z^2 y]].
+Its determinant is exactly y^2(xz-y^2)(3xz+y^2)>0 on every faithful support. With a=sqrt(3)(x^2+z^2), d=2xz,
+  U=[[a,-d],[d,a]]/sqrt(a^2+d^2),
+U^T B is symmetric and has trace y sqrt(a^2+d^2)>0 and positive determinant. Thus this is the correct orientation of the right polar factor; replacing U by its inverse is not allowed.
+
+For u(H)=(H00-H11)/2+iH01, rotation H -> UHU^T multiplies u by (a+id)/(a-id), not by its conjugate. At p=1/2 this multiplier is exp(i pi/3), while U itself has angle pi/6. The exact extracted e,o match the two displayed target formulas.
+
+After rotating the even space by U^T, the target-minus-output residual has form [[A,G],[G,C]], G=U^TB>0. Saturation of the trace-norm dual sign requires A=C, equivalently W_E-E=U(W_O-O)U^T. Conversely this identity together with G >= +/- (W_O-O) makes the positive/negative sign blocks have the required signs and gives both full-norm floors. In the weighted low-spin block U=1 and G=2 delta y>0. This checks both the necessary condition used by the upper proof and the sufficient condition used by attainment.
+
+5. Coalescing supports and signed second jets
+
+Assume three distinct exact nodes exist for a sequence q_n -> 0. The faithful interval forces every node to 1/2. The four finite-dimensional density rows have a convergent subsequence. Recovered target limits are the orthogonal projectors on |+++> and |--->, and their floor tends to one. Two projector measurements force the limiting output to have diagonal probabilities at least 1/2 on each of those lines, hence no mass elsewhere. In their orthonormal basis its off-diagonal r would give full distance sqrt(1+4|r|^2); thus r=0.
+
+Every center Bernstein weight is strictly positive. Positivity then forces every limiting row into the same rank-two span. Physical parity further makes each a mixture of the fixed even and odd cat projectors E_*,O_*. Therefore W_E^0=w(p)E_* and W_O^0=(1-w(p))O_*, with w(1/2)=1/2. Their second derivatives are w''E_* and -w''O_*.
+
+For each scalar polynomial D_n, Re(P_n), Im(P_n), three distinct real zeros give a zero of its second derivative inside the outer nodes. It is unnecessary for those three Rolle points to coincide. Coefficient convergence makes each derivative converge uniformly on a fixed neighborhood. All Rolle points approach 1/2 regardless of node separations, so D_0''(1/2)=P_0''(1/2)=0. No division by a small node spacing or unsupported Taylor remainder is used.
+
+The exact signed top-spin trace difference is (x-z)(x^2+z^2-2Y); its second derivative at 1/2 is zero, also before taking Y -> 1/4. Thus D_0''=2w'' forces w''=0. Also a'=d'=0 at the center. Terms from a'',d'' multiply zero deviations because the limiting output is the parity midpoint. Exact differentiation gives e''=2, o''=-2. In the normalization actually used in P, the remaining second derivative equals
+  -2(a-id)-2(a+id)=-2 sqrt(3),
+contradicting the Rolle conclusion zero. This explicit nonzero real value independently checks the phase and the sign of both trace jets. Compactness supplies a uniform small-q neighborhood, not just a statement about any preselected support triple.
+
+6. Two-node construction and preservation of positivity
+
+At the center the top-spin eigenvalues in each parity corner are M=(4-3c^2)/8 and m=c^2/8; the two weighted low-spin masses are n=c^2/4. The exact large projectors are
+  P_E=[[1,sqrt(3)],[sqrt(3),3]]/4,
+  P_O=[[3,sqrt(3)],[sqrt(3),1]]/4,
+and U_0 P_O U_0^T=P_E. The script obtains F_top'(1/2)=-c^2(I-P_E) exactly. The weighted low-spin signed trace derivative is also -c^2. In particular there is no extra top-spin large-eigenvalue derivative to fit.
+
+With column order (large even,large odd,small even,small odd,weighted low ordinal 0,weighted low ordinal 1), the proposed row masses simplify exactly to
+  A_0: (1/2-7c^2/8, 1/2-7c^2/8, 17c^2/24, c^2/24, 5c^2/6, c^2/6),
+  A_1,A_2: (1/2-5c^2/24, 1/2-5c^2/24, c^2/24, c^2/24, c^2/6, c^2/6),
+  A_3: (1/2-7c^2/8, 1/2-7c^2/8, c^2/24, 17c^2/24, c^2/6, 5c^2/6).
+Each row sums to one and is strictly positive for the stated 0<c^2<4/7. Their Bernstein means are (M,M,m,m,n,n), and derivatives are (0,0,-4m,4m,-2n,2n). These give exactly -8m=-c^2 and -4n=-c^2 in the required differences.
+
+Consequently R(1/2)=R'(1/2)=0, so its node values are O(h^2) for fixed c. The node corrections -R/2 and U^TRU/2 preserve combined trace in each spin. They tend to zero, whereas at the center the G matrices are strictly positive for each fixed c>0. Thus the full sign inequalities persist at both corrected nodes.
+
+Only rows 0 and 3 need change. The endpoint Bernstein-column matrix has determinant (1/2+h)^6-(1/2-h)^6, with derivative 3/8 at zero. Its inverse is O(1/h). The two desired trace-zero node corrections therefore produce trace-zero row corrections O(h). Strict positivity of the original four rows is an open condition at fixed c, so all rows remain positive for sufficiently small h. The estimates need not remain uniform as c -> 0. The resulting rows are a single count-and-prepare physical decoder, rather than unrelated centers chosen separately at the two nodes.
+
+As an additional exact check, verify.py implements c=3/5, y=2/5 and p=49/100,51/100 with symbolic row corrections. In every corrected row both top-spin leading principal entries exceed 1/50, both top-spin determinants exceed 1/1000, and both weighted low masses exceed 1/50. At each node the exact polar face equation holds; both G +/- deviation have leading entry >1/50 and determinant >1/1000, and both weighted low sign inequalities are strict. These are exact algebraic comparisons, not rounded eigenvalues. Multiplicity restoration produces trace-one parity-invariant 8x8 outputs.
+
+Supplementary literal float64 stress cases range from c=.001 to c=sqrt(4/7)(1-10^-4), and include h=.001,.0001,.00001 at c=.4. All corrected physical rows and sign faces were positive; both norm-floor discrepancies were below 1.2e-15. At c=.001,h=10^-5 the smallest physical row eigenvalue was approximately 4.16666666e-8. These finite tests supplement, and do not replace, the fixed-c open-positivity argument.
+
+7. Uniform source exclusion with its own weights
+
+Let Pi project onto the two limiting cat lines. Their normalized computational amplitudes are 1/2 on the four even or four odd words. Hence every computational diagonal of Pi is exactly 1/4, and
+  Tr(Pi P_b^{tensor 3})=1/4
+for every b in [-1,1], including pure-source boundary limits. The script checks Pi^2=Pi and this identity symbolically.
+
+The recovered midpoint limit forces every limiting row to be supported on Pi. Consequently the maximum over the four rows of Tr((I-Pi)A_k) tends to zero. This also holds for every convex mixture of the rows, uniformly over arbitrary source count weights. In particular it holds for Bin(3,(1-b_n)/2), even when b_n has a nonzero limit or approaches a faithful-domain boundary; it does not require the source input to tend to Bin(3,1/2).
+
+Applying the actual two-outcome measurement (Pi,I-Pi) to source output minus source gives full trace-norm lower limit at least 2(1-1/4)=3/2. The recovered floor tends to one. Therefore a sequence with exact recovered attainment and source error <= its recovered floor cannot exist as q -> 0. Reduction contracts the source error as well, so this excludes arbitrary original physical decoders. The factor two is appropriate to the full trace norm specified by the problem, not the half-norm convention.
+
+8. Remaining boundaries and integration notes
+
+No quantitative q_upper or q_source is certified. The construction gives an explicit sufficient fixed-c range but no uniform h_0(c), optimized range, transition location, or transition regularity. The 3/2 source bound is a limiting lower bound along exact recovered sequences; it is not asserted as a finite-q bound for all rows. Approximate recovered attainment with a prescribed nonzero excess is outside the two proofs.
+
+The larger-q cap-three sentence is contextual reliance on the supplied earlier universal-cap and interval-attainment companions. The pinned Theory Theorem 151.1 itself supplies the three-support lower certificate, not a sharp upper cap of three. I checked this distinction and the relevant normalizations; I did not rerun the separate all-positive-odds determinant certificate or claim a new audit of that global theorem. Neither earlier result is needed to establish the four newly reviewed low-q statements.
+
+Nonblocking editorial issue: proof.txt line 27 says that exact two-support attainment at small q remains open. The companion now resolves it, so that final sentence should be updated when integrating the combined result. Its transition-set qualification remains accurate. There are no blocking findings and no requested mathematical repairs.
+
+All review-created artifacts are confined to this review directory (review.txt, verify.py, verification.txt), except the explicitly required worker-owned result.json and completion.sentinel in the runner attempt directory. No Lean invocation, worktree, repository/GitHub change, or new worker was made. No temporary tree or download was created; the retained script and its output are the reproducible review evidence.

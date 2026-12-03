@@ -1,0 +1,34 @@
+## 160. Exact companions, attribution and verification boundary
+
+The nine complete supplied snapshots are retained byte-for-byte under [petz-three-copy-cap-transition-20261203](../petz-three-copy-cap-transition-20261203/). The following SHA-256 identities distinguish author proofs from independent audits; the packet's input manifest also records their original paths and byte lengths.
+
+| Exact companion | SHA-256 |
+| --- | --- |
+| [Interval proof][cap-interval] | `816c37f4e5647ff04287df5585b543f13ce15b9cc0fba44f94938abd37456bed` |
+| [Low-q proof][cap-low] | `4259b1742482b2145bb686c8bf71372059396aae5df048b0dbaf3ad05f18aef7` |
+| [Original two-node construction][cap-two] | `b999995b4ad13c5e8bd89164e60ac14392a402454e690d8ba007917eff9d74f6` |
+| [All-q two-node refinement][cap-allq] | `1081ca850d971eeb76c32f725fdcb6847143c39f5efbde4a95a9cd3d28f4a5fc` |
+| [Single-transition proof][cap-transition] | `8acab118f8edba9c9b14f1b61b9fe5e94e7df7a7d2d32bb0a8c82e647fdbe31e` |
+| [Interval audit][cap-interval-review] | `e91c9fd561b2ef5ed52f11fe819e9a19e6eddf868bf6e3f42d7a840ed138c2d5` |
+| [Low-q and original two-node audit][cap-low-review] | `b9425518a72141974f88d7ccb44cdfd812f65939a1b6c2371b36fa1c2c2048e1` |
+| [All-q allocation audit][cap-allq-review] | `14df35e22c900db71fb84a7f6ea9dc671cdeca3a9203aa0246fcfbcf6dcff1a5` |
+| [Transition audit][cap-transition-review] | `7c07e4978a4d516067dc9c278f26613afecbc5247627b24494c3559f1109e185` |
+
+The mathematical constructions are attributed to the five supplied author notes. The four supplied independent reviews approve, respectively, interval attainment with source slack; low-$q$ cardinality, two-node attainment and the separate source exclusion; the all-$q$ allocation (§2); and the single transition (§1). These are separate ordinary analytic judgments, not a new consensus or model-diversity claim. The all-$q$ audit's overall rejection concerns an out-of-packet centered $N=1$ scope statement, not its approved two-node result. Full audits are retained without extracting only favorable passages; their other subjects do not add claims or proof suites to this packet.
+
+For exactness, §157 distinguishes $\det B=y^2(t-Y)(3t+Y)$ from $\det[U^{\mathsf T}(B_1-YC)]=(3t-Y)(t+Y)$. The latter factors occur in the transition audit's line for $\det B$; the actual off-block has the former factors. Both are positive on the stated domain, so the monotonicity proof and classification are unaffected. The original audit bytes remain unchanged. Earlier unresolved closing remarks in the low-$q$ and two-node notes are advanced by the later supplied results, rather than edited retrospectively.
+
+This is repo-derived ordinary mathematics, with no literature-priority claim. Skill context is the caller's `consensus-rnd:sshx` implementation carrier, using the local Theory volume template and intake instructions read-only. One Codex drafting seat assembled this append serially from the supplied proofs and independent terminal audits; no nested worker or fresh review seat was created, no new Pro call was made, and no Pro approval is inferred. The reviews identify their own exact main-repository Petz-definition pins, including `104ced6408e43bb25088d8a7e7a77d17202adc35`, and Theory #251's physical reduction. Those reads supply implementation context, not a Lean proof of the new statements. The exact certificates for §§151 and 153 remain the predecessor's dependencies and attribution.
+
+This local draft performs no ingestion, build, Git write, remote write, Lean/kernel verification or freezing. No new native ATOM IDs, integration commit or formal acceptance are claimed. The inherited [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285) queue, including its [#251 progress record](https://github.com/the-omega-institute/trureturing-requests/issues/1285#issuecomment-7359527967) and [#256 progress update](https://github.com/the-omega-institute/trureturing-requests/issues/1285#issuecomment-7361872359), remains open. The exact endpoint and endpoint inclusion, higher-copy sharp caps, the earlier unresolved leading coefficients and unrestricted ordinary Petz $C(2)=6$ remain outstanding. Source-constrained cap classification away from the stated low-$q$ exclusion and high-$q$ witness is not supplied. The separate quartic, cubic and coherent/Gaussian suites are outside this append. Mathematical scope belongs to the user and integration to the caller.
+
+[cap-interval]: ../petz-three-copy-cap-transition-20261203/three-support-interval-attainment.txt
+[cap-low]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/proof.txt
+[cap-two]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/two-support-attainment.txt
+[cap-allq]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/all-q-two-support-attainment.txt
+[cap-transition]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/single-algebraic-cap-transition.txt
+[cap-interval-review]: ../petz-three-copy-cap-transition-20261203/interval-and-stability-referee/review.txt
+[cap-low-review]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/review/review.txt
+[cap-allq-review]: ../petz-three-copy-cap-transition-20261203/low-q-excess-and-centered-referee/review.txt
+[cap-transition-review]: ../petz-three-copy-cap-transition-20261203/transition-and-gaussian-referee/review.txt
+

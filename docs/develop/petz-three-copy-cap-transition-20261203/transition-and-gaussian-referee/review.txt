@@ -1,0 +1,330 @@
+Independent audit of the transition, repaired centered theorem, and Gaussian limit
+
+Separate verdicts
+
+1. single-algebraic-cap-transition.txt: APPROVE.
+2. centered-joint-minimax/proof.txt, on its repaired N>=2 premise: APPROVE.
+3. centered-joint-minimax/gaussian-copy-limit.txt: APPROVE.
+
+No blocking defect was found in any of the three supplied versions. These
+are analytic verdicts. Quantifier elimination was not executed, and no
+Lean/kernel acceptance, publication, novelty, or unrestricted Petz stability
+claim is made. The cap-transition endpoint remains unspecified, as stated
+in the candidate. The Gaussian crossover computed below is a different
+threshold and must not be substituted for that endpoint.
+
+Baseline and physical normalization
+
+All main-repository reads were read-only at exactly
+104ced6408e43bb25088d8a7e7a77d17202adc35, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. I read petzBlocks and partialTracePetz_joint in
+D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean. The Theory manuscript is
+in the separate source-theories repository, not at that main-tree path.
+Its auxiliary read used only immutable Theory #251 merge
+23128213d7d4fe2b341ef52daae6a48bc9548211, section 144 of
+docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md.
+No branch-tip source was substituted for either pin.
+
+The actual ordinary Petz calculation starts with source flag blocks
+(I+bX)/4 and reference blocks (I +/- alpha Z)/4. With
+c=q^(2/N), alpha=sqrt(1-c^2), it returns (I+cbX +/- alpha Z)/4.
+The common controlled flag conjugation and fixed Hadamard identify the
+source with P_b=(I+bZ)/2 and the two targets with
+H_+(p)=[[1-p,y],[y,p]], H_-=Z H_+ Z, where
+y=alpha/2 and p=(1-cb)/2. An independent common fair flag is restored
+without changing any of the constructed full trace norms.
+
+The physical constraints b=1-2m_phys/N-1/N^2, m_phys>0, |b|<1 give exactly
+  0<m_phys<N-1/(2N),
+  (1-c+c/N^2)/2 < p < (1+c)/2.
+The determinant is c^2(1-b^2)/4>0. In particular for N=3 the domain is
+  1/2-4c/9 < p < 1/2+c/2.
+The wider determinant-only interval is not the physical domain.
+
+The two recovered retained count laws are Bin(N,p); the source law is
+Bin(N,(1-b)/2). They coincide at b=0. Count preparation gives arbitrary
+positive trace-one rows and one genuine channel. The Schur arrays have
+blocks nu_L(det H)^L Sym^(N-2L)(H). For N=3 the blocks are Sym^3(H)
+and 2(det H)H. The low-spin factor 2 is retained throughout this audit.
+
+1. Single algebraic cap transition -- APPROVE
+
+The transport proves monotonicity inside the actual physical domain.
+Increasing c enlarges both ends of the displayed p interval. The p nodes
+can therefore be kept fixed. Their physical support coordinates become
+  m_phys(c)=4/3+3(p-1/2)/c;
+they remain distinct and allowed. The transported decoder is allowed to
+depend on q; the argument does not assert that its original rows remain
+unchanged, or that the numerical m_phys values stay fixed.
+
+Write Y=y^2, t=p(1-p), x=1-p, z=p. The literal top off-diagonal block is
+  B(y)=y B_1+y^3 C,
+  B_1=[[sqrt(3)x^2,0],[2t,sqrt(3)z^2]], C=[[0,1],[1,0]].
+With a=sqrt(3)(x^2+z^2), b=2t and ell=sqrt(a^2+b^2), its polar factor is
+  U=[[a,-b],[b,a]]/ell.
+This is the actual polar rotation, independent of y. Indeed U^T B is
+symmetric, its trace is y ell>0, and
+  det B=y^2(3t-Y)(t+Y)>0
+on the faithful interval, where Y<t. Thus G=U^T B is positive definite.
+
+The key derivative is exactly
+  d(G(y)/y^2)/dy = -U^T(B_1-Y C)/Y.
+The matrix U^T(B_1-Y C) is symmetric, with trace ell and determinant
+(3t-Y)(t+Y)>0. Its positivity proves that G(y)/Y increases in Loewner
+order as y decreases. In the weighted low-spin block G=2(t-Y)y, so
+  d(G/y^2)/dy=-2t/y^2-2<0.
+No singular-value surrogate or scalar trace estimate replaces these
+matrix inequalities.
+
+Let R_k be normalized projections onto computational weight k. In the
+top-even/top-odd/low-ordinal-even/low-ordinal-odd array convention (the
+low ordinal entries have physical weights one and two), they are
+  R_0=(diag(1,0), 0, 0, 0),
+  R_1=(0, diag(1/3,0), 2/3, 0),
+  R_2=(diag(0,1/3), 0, 0, 2/3),
+  R_3=(0, diag(0,1), 0, 0).
+Their Bernstein average equals both target diagonal corners at Y=0,
+including the low-spin multiplicities. The target corners are affine in
+Y. Hence A_k(y)=(1-Y/Y_0)R_k+(Y/Y_0)A_k^0 are density rows and their
+deviations D_E=W_E-E, D_O=W_O-O scale exactly by Y/Y_0.
+
+For a real parity-invariant output the exact full-norm face conditions are
+  D_E=U D_O U^T,   G-D_O>=0,   G+D_O>=0
+in both spins. Rotating the even corner by U^T and using the sum/difference
+basis gives the two error sign blocks G-D_O and -(G+D_O), so these are
+necessary and sufficient, including semidefinite boundary cases. The
+per-spin floor is 2 Tr G. The derivative inequality gives
+  G(y)>=(Y/Y_0)G(y_0),
+which preserves both old sign inequalities for the scaled D_O. Thus one
+physical decoder at the new q attains all of the original p nodes. This
+establishes monotonicity for recovered-floor cardinality only. Source
+count weights change and no source-error bound is transported.
+
+The proposed real-algebraic feasibility formula is adequate. Use
+0<c<1, y>0, 4y^2+c^2=1, ordered distinct p_1,p_2,p_3 in the exact physical
+interval, and four real parity-invariant trace-one PSD Schur rows. Each
+row has two symmetric 2x2 corners and two nonnegative low-spin masses.
+Introduce ell_i>0 with ell_i^2=a_i^2+b_i^2. If M_i=[[a_i,-b_i],[b_i,a_i]],
+the equalities can be written
+  ell_i^2 D_E=M_i D_O M_i^T,
+and the top sign tests as
+  M_i^T B +/- ell_i D_O >=0.
+Use diagonal and determinant inequalities for each symmetric 2x2 PSD
+test, with the scalar counterparts in low spin. All coefficients are
+algebraic and all denominator clearings have positive multipliers.
+Count/Schur/parity/real reduction preserves feasibility in the arbitrary
+physical decoder class. Thus projection onto c is genuinely semialgebraic.
+
+The auxiliary input bounds also check out. The low-c compactness proof
+uses coalescing faithful nodes and the actual polar equation; its limiting
+second-derivative contradiction is e''=2, o''=-2 versus
+e''=exp(i pi/3)o''. The all-q two-node allocation has exact small-sector
+totals 21c^2/32 in extreme rows and 25c^2/32 in middle rows, strictly below
+one. Its score means are -4 and -2, giving the required derivative fit;
+the positive-row and strict-sign margins allow the small node correction.
+The universal upper cap of three follows from the supplied four-node
+Cramer certificate. I reran that exact certificate successfully, including
+all five positive-orthant charts. I also reran the exact three-support
+witness at y=1/8, p=97/200,1/2,103/200 successfully. Those nodes are in
+the physical domain at c=sqrt(15)/4.
+
+It follows that the three-node feasibility set is an upper interval in
+(0,1), empty on a nonempty initial interval and containing sqrt(15)/4.
+Its lower endpoint c_* is strictly positive and algebraic; the endpoint
+may be included or excluded because distinct nodes need not survive a
+limiting configuration. Real quantifier elimination decides that issue.
+Since q^2=c^3 with q>0, q_cap*=c_*^(3/2) is algebraic and
+  0<q_cap*<=(sqrt(15)/4)^(3/2).
+The asserted two/three alternatives away from the endpoint follow.
+This is an existence-and-decidability theorem, not an executed isolation
+of the exact endpoint.
+
+2. Centered proof after the physical-domain repair -- APPROVE
+
+The current line 3 explicitly assumes N>=2 and verifies
+m_phys=N(1-1/N^2)/2>0. Line 42 also restricts its finite-N claim to N>=2.
+These implement the earlier referee's requested repair. That referee
+approved the optimization on precisely this premise; its former N=1
+objection no longer applies. This verdict does not reintroduce an N=1
+extension or require one.
+
+At b=0, all three retained inputs are the same Bin(N,1/2) experiment.
+One common decoder must have the same output for all three. Conversely,
+constant preparation attains any density output. Pinching in the common
+X eigenbasis and complement averaging reduce the problem without changing
+its optimum. This establishes a result for arbitrary physical decoders,
+not just for a proposed commuting subclass.
+
+With pair mass w_j, the exact contributions are
+  recovered: |v_j-v'_j|+dist(w_j,[a_j,b_j]),
+  source:    |w_j-u_j|.
+Thus d is half the full distance BETWEEN the two sign targets, while
+each individual recovered error is itself a full trace norm. The source
+error is also a full norm. There is no factor-of-two mismatch.
+
+The transportation identity is correct in the simplex. Under source
+budget 2h, additions and removals each have mass at most h. This gives
+the lower bound (L-h)_++(U-h)_+ for the remaining box violation. Direct
+transfers first repair lower and upper violations together. If one type
+remains, sum a_j<=1 or sum b_j>=1 supplies enough receiving or donating
+capacity to finish the permitted amount without crossing that bound.
+Nonnegativity and total mass one are preserved. This attains the lower
+bound, not merely a coordinatewise relaxation of it.
+
+Substitution h=R/2 gives the three equivalent inequalities
+  R>=d,   R>=(2/3)(d+max(L,U)),   R>=(1/2)(d+L+U).
+Their maximum is the claimed optimum. Zero recovered excess requires and
+permits source norm exactly 2 max(L,U). Constant preparation reconstructs
+the physical optimizer with the flags restored.
+
+For N=3, L=0 and U=(3t/4)(t^2+t-1)_+. The scalar A formula has the
+correct weight multiplicities and source error 2|A-1/4|. The optimum is
+  max{t(3-t^2)/2, ((1+t)^3-1)/6}.
+The branch difference is t(4t^2+3t-6)/6, so strict excess occurs exactly
+at t>(sqrt(105)-3)/8. At t=15/16, an exact optimizer has
+A=12661/16384. Direct rational full-norm calculation gives source error
+and both recovered errors 8565/8192, pair floor 8145/8192, and excess
+105/2048. The stated physical q=(sqrt(31)/16)^(3/2) is correct.
+
+For fixed N and q down to zero, d->1, L->0 and U->1-2^(1-N), giving
+max{1,4/3-2^(2-N)/3}. For N=3 this is 7/6. All claimed centered
+values and the repaired physical scope agree with the earlier finding.
+
+3. Finite-to-Gaussian limit -- APPROVE
+
+Keep the following weights distinct. The retained laws fed to the common
+decoder are all Bin(N,1/2), exactly, at this center. In the OUTPUT common
+X eigenbasis, the source is uniform on strings; the plus/minus target
+weights are instead Bin(N,(1-t_N)/2) and Bin(N,(1+t_N)/2). The tilted
+output weights used for the limit do not replace the retained laws.
+Away from b=0, the source retained weights would be Bin(N,(1-b)/2),
+different from the recovered Bin(N,p); no such transfer is claimed here.
+
+For a=-log q, lambda=2sqrt(a), the exact relations are
+  c=e^(-lambda^2/(2N)),
+  t_N=sqrt(1-e^(-lambda^2/N)),
+  b_N=sqrt(N) atanh(t_N),
+  L_+/-=exp(-lambda^2/2 +/- b_N Z_N).
+The last identity follows from the per-coordinate likelihoods 1+/-t_N
+and N log(1-t_N^2)/2=-lambda^2/2. They are normalized likelihoods,
+not unnormalized normal approximations.
+
+In every complement pair min L_+/-<=1, so the lower budget L is exactly
+zero for every finite N. With the candidate's U_N,
+  R_N=max{d_N,(2/3)(d_N+U_N)},
+  least source norm on the recovered-floor face = 2U_N.
+There is also the useful exact identity
+  ||source-target_+||_1=d_N+U_N.
+It follows by applying the pair contribution formula at w_j=u_j; the
+minus norm is the same. Thus the second branch is two thirds of the
+full source-to-sign distance, with no change of norm convention.
+
+The pair sign test uses Z_N>0; at Z_N=0 the two target likelihoods
+coincide, so tie assignment does not change d_N. Precisely,
+  d_N=P_+(Z_N>0)-P_-(Z_N>0).
+Under the plus target the mean and variance of Z_N are sqrt(N)t_N and
+1-t_N^2, tending to lambda and one. Hence
+  d_N -> d(lambda)=2 Phi(lambda)-1.
+The full distance between the two Gaussian sign targets is 2d(lambda),
+and their equal-prior binary testing error is Phi(-lambda).
+
+The distinct source-versus-plus likelihood threshold is
+  u_N=lambda^2/(2b_N) -> lambda/2.
+The upper-violation region is |Z_N|<u_N. Normal integration gives
+  U(lambda)=2 integral_0^(lambda/2) [phi(z)-phi(z-lambda)] dz
+           =4 Phi(lambda/2)-2 Phi(lambda)-1.
+Consequently
+  ||N(0,1)-N(lambda,1)||_1=4 Phi(lambda/2)-2=d(lambda)+U(lambda),
+  R(lambda)=max{2 Phi(lambda)-1, (8/3)Phi(lambda/2)-4/3}.
+The continuum complement-pair transport has finite total capacities and
+the same simplex argument, so this is also the attained Gaussian
+three-target optimum over one reconstructed probability law. Its least
+source norm on the recovered-floor face is 2U(lambda).
+
+Total relative-entropy loss is exactly lambda^2/2=2a=-2log q, not merely
+its large-N limit. At the center the original source/reference loss per
+copy is -log c=-log(1-t_N^2)/2; the retained source and reference are
+both maximally mixed, so the retained entropy term is zero. Equivalently
+in the reduced commuting output experiment,
+  D(uniform || target_+)=-(N/2)log(1-t_N^2)=lambda^2/2.
+This is the prescribed-source/reference loss, not D(target_+||target_-),
+which tends to 2lambda^2. Natural logarithms are being used.
+
+The uniform O(N^(-1/2)) claims are justified, including the endpoint
+lambda=0 by the stated continuous extension. For 0<=lambda<=Lambda,
+  b_N=lambda[1+O(lambda^2/N)],
+  sqrt(N)t_N=lambda[1+O(lambda^2/N)],
+  u_N=lambda/2+O(lambda^3/N)  (lambda>0).
+Under either tilted target the signs are iid with variance bounded away
+from zero uniformly on this compact range for sufficiently large N.
+Berry--Esseen gives uniform Kolmogorov error O(N^(-1/2)); replacing the
+exact mean/variance by +/-lambda,1 costs O(N^(-1)). The same comparison
+holds under the uniform source.
+
+In particular, the exact identity with atoms included is
+  U_N=P_0(|Z_N|<u_N)-2P_+(0<Z_N<u_N)-P_+(Z_N=0).
+Any atom has size O(N^(-1/2)) by the continuous-normal CDF comparison.
+This proves the asserted rate for U_N and handles lattice ties. The sign
+formula proves it for d_N, and the max formula proves it for R_N. The
+least-source quantity 2U_N has the same uniform rate. At lambda=0 all
+three laws are exactly equal. This is compact-dose uniformity; no
+uniform estimate for unbounded a or q down to zero is asserted.
+
+Finally the sign of the Gaussian excess is exactly the sign of
+  F(lambda)=4 Phi(lambda/2)-3 Phi(lambda)-1/2,
+since the second branch minus d is (2/3)F. For lambda>0,
+  F'=2phi(lambda/2)-3phi(lambda).
+The derivative changes sign once, at
+sqrt((8/3)log(3/2))=1.039827047296057957... . It starts negative;
+F(0)=0 and F(infinity)=1/2. Hence there is exactly one positive root,
+with strict excess above it and equality of the two risk branches there.
+Numerical values, only to identify the Gaussian dose threshold, are
+  lambda_* = 2.20289700024441690546...,
+  a_*      = lambda_*^2/4 = 1.21318879842146263391...,
+  loss_*   = lambda_*^2/2 = 2.42637759684292526783...,
+  q_G*     = exp(-a_*)    = 0.29724790290561057783... .
+Thus positive Gaussian excess means total loss>loss_*, equivalently
+q<q_G*. The zero sign-test cut, lambda/2 likelihood cut, and this dose
+crossover are three different thresholds. Neither the N=3 finite-copy
+threshold nor the unknown algebraic support-cap endpoint is this number.
+
+Verification and artifact accounting
+
+Exact SymPy checks independently verified the top polar derivative,
+symmetry/trace/determinant, the Y=0 normalized physical rows, the all-q
+two-node allocations and score means, and the N=3 rational full norms.
+The supplied three-support witness and full four-node cap certificate
+were rerun to genuine exit zero. Thirty-six finite (N,lambda) examples
+at high precision corroborated normalization, the identity d_N+U_N for
+the full source/sign norm, and the cutoff identity including its zero
+atom. These finite examples support the calculations; the analytic
+Berry--Esseen argument establishes the uniform rate.
+
+Audited target SHA-256 values:
+  single-algebraic-cap-transition.txt
+    8acab118f8edba9c9b14f1b61b9fe5e94e7df7a7d2d32bb0a8c82e647fdbe31e
+  centered-joint-minimax/proof.txt
+    c183950a78ab3d3eb71cf998f14f72dfdc5f607c8d7e5366a2417540555aed09
+  centered-joint-minimax/gaussian-copy-limit.txt
+    8008dd0f91cab4df03ecf47eaf2da541b132fcea691f1240f1379b608bddcd26
+  earlier centered referee review.txt
+    14df35e22c900db71fb84a7f6ea9dc671cdeca3a9203aa0246fcfbcf6dcff1a5
+
+Reasoning discipline: the reference frame is the actual Petz channel,
+full-norm polar faces, mass-conserving pair transport, and bounded-dose
+normal comparison. The known-good shapes align: positive physical row
+transport for the cap, simplex transport for the centered theorem, and
+exact likelihoods plus lattice-aware CDF bounds for the Gaussian limit.
+Aesthetic assessment for each of the three candidates: no material
+defect found. The prior centered scope defect has been repaired. The
+premises needed here were verified, rather than assumed from a numerical
+optimizer. The depth stop is the explicit analytic scope above; no exact
+cap endpoint isolation, noncentral extension, or formalization is inferred.
+
+Only this review and the requested worker result/sentinel are written.
+No candidate source was edited. No Lean, worktree, Git mutation, remote
+mutation, Terminal automation, or nested worker was used. No worktree
+or temporary research tree was created. No standalone temporary test
+script or cache was generated; the worker artifact temporary names are
+removed by atomic rename. Scope belongs to the user and integration to
+the caller.

@@ -1,0 +1,15 @@
+## 160. Exact companions, attribution and verification boundary
+
+The nine complete supplied snapshots are retained byte-for-byte under [petz-three-copy-cap-transition-20261203](../petz-three-copy-cap-transition-20261203/). The following SHA-256 identities distinguish author proofs from independent audits; the packet's input manifest also records their original paths and byte lengths.
+
+| Exact companion | SHA-256 |
+| --- | --- |
+| [Interval proof][cap-interval] | `816c37f4e5647ff04287df5585b543f13ce15b9cc0fba44f94938abd37456bed` |
+| [Low-q proof][cap-low] | `4259b1742482b2145bb686c8bf71372059396aae5df048b0dbaf3ad05f18aef7` |
+| [Original two-node construction][cap-two] | `b999995b4ad13c5e8bd89164e60ac14392a402454e690d8ba007917eff9d74f6` |
+| [All-q two-node refinement][cap-allq] | `1081ca850d971eeb76c32f725fdcb6847143c39f5efbde4a95a9cd3d28f4a5fc` |
+| [Single-transition proof][cap-transition] | `8acab118f8edba9c9b14f1b61b9fe5e94e7df7a7d2d32bb0a8c82e647fdbe31e` |
+| [Interval audit][cap-interval-review] | `e91c9fd561b2ef5ed52f11fe819e9a19e6eddf868bf6e3f42d7a840ed138c2d5` |
+| [Low-q and original two-node audit][cap-low-review] | `b9425518a72141974f88d7ccb44cdfd812f65939a1b6c2371b36fa1c2c2048e1` |
+| [All-q allocation audit][cap-allq-review] | `14df35e22c900db71fb84a7f6ea9dc671cdeca3a9203aa0246fcfbcf6dcff1a5` |
+| [Transition audit][cap-transition-review] | `7c07e4978a4d516067dc9c278f26613afecbc5247627b24494c3559f1109e185` |

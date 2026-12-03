@@ -1,0 +1,15 @@
+**Lemma 156.2 (Uniform low-q exclusion of three recovered-floor supports).** There exists $q_{\rm low}>0$ such that $A(q)\le2$ for $0<q<q_{\rm low}$. The supports and decoder may depend arbitrarily on $q$, and source error is unrestricted.
+
+*Proof.* If three exact nodes existed along $q_n\downarrow0$, they would all tend to $p_0=1/2$. After the common count, Schur, parity and real reductions, pass to limits of the four density rows. The two targets tend to the orthogonal projectors onto $|+++\rangle$ and $|---\rangle$, and the floor tends to one. The two projector measurements force the limiting center output into their span with diagonal entries $1/2,1/2$; an off-diagonal entry $r$ would give distance $\sqrt{1+4|r|^2}>1$ unless $r=0$. Positive center Bernstein weights then force every limiting row into that same rank-two span. Parity makes each row a mixture of its even and odd cat projectors $E_*,O_*$. Thus $W_E^0(p)=w(p)E_*$ and $W_O^0(p)=(1-w(p))O_*$, with $w(p_0)=1/2$.
+
+For $u(H)=(H_{00}-H_{11})/2+iH_{01}$ and the $a,b_{\rm rot},E,O$ of §158, the exact top polar equations imply zeros at all three nodes of
+
+$$
+\begin{aligned}
+D&=\operatorname{Tr}(W_E-E)-\operatorname{Tr}(W_O-O),\\
+P&=(a-i b_{\rm rot})[u(W_E)-u(E)]-(a+i b_{\rm rot})[u(W_O)-u(O)].
+\end{aligned}
+$$
+
+These are fixed-degree polynomials in $p$ with convergent coefficients. Apply Rolle's theorem separately to $D,\operatorname{Re}P,\operatorname{Im}P$. Their limiting second derivatives vanish at $p_0$, regardless of how fast the nodes coalesce. The target trace difference $(x-z)(x^2+z^2-2Y)$ has second derivative zero there, so $D''=0$ gives $w''(p_0)=0$. Also $a'=b_{\rm rot}'=0$ there, and terms involving their second derivatives multiply zero corner deviations. Hence $P''=0$ would require $u(E)''=e^{i\pi/3}u(O)''$ at $Y=1/4$. Direct differentiation gives $u(E)''=2$ and $u(O)''=-2$, a contradiction. Compactness proves the uniform initial exclusion. The exact [low-q proof][cap-low] and [independent review][cap-low-review] retain the arbitrary-decoder and coalescing-node details. Together with Lemma 156.1 this proves exact cap two for all sufficiently small positive $q$.
+

@@ -1,0 +1,13 @@
+## 155. The three-copy cap has one low-to-high transition
+
+This batch appends to [Theory #256](https://github.com/the-omega-institute/trureturing-source-theories/pull/256), exact pushed head `af1a25b52f3ab915bd429f4e69a08cc2ed8a7aa0`, preserving all 105,937 predecessor bytes. It advances the three-copy attainment question left after §§151–154. Historical open remarks in those sections and the exact companions retain their writing-time meaning.
+
+Fix the physical ordinary Petz family of Proposition 144.1 with $N=3$, $0<q<1$, $c=q^{2/3}$, $y=\sqrt{1-c^2}/2$, and $Y=y^2$. Write $b_{\rm src}=8/9-2m/3$ and $p=(1-cb_{\rm src})/2$. The exact physical faithful domain is
+
+$$
+0<m<\frac{17}{6},\qquad \frac12-\frac{4c}{9}<p<\frac12+\frac c2,
+\qquad m=\frac43+\frac{3(p-1/2)}c.
+$$
+
+Both recovered retained laws are $\operatorname{Bin}(3,p)$; the actual source retained law is $\operatorname{Bin}(3,(1-b_{\rm src})/2)$. Put $T_\pm=H_\pm(p,y)^{\otimes3}$ and $d(p,y)=\|T_+-T_-\|_1/2$. Every error below is a full trace norm. Let $A(q)$ be the maximum number of distinct supports in this domain at which one common physical decoder attains both recovered errors exactly at $d(p,y)$. The decoder may depend on $q$ and its selected supports, and source error is unrestricted in this definition.
+

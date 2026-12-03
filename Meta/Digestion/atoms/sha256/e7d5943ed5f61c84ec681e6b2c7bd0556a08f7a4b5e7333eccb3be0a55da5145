@@ -1,0 +1,47 @@
+## 158. Explicit real-algebraic decision problem for the endpoint
+
+For clarity, here is a complete feasibility predicate $\Phi(c)$ on $0<c<1$. Existentially quantify $y>0$ with $4y^2+c^2=1$, three nodes
+
+$$
+\frac12-\frac{4c}{9}<p_1<p_2<p_3<\frac12+\frac c2,
+$$
+
+and four real Schur rows $A_k=(E_k,O_k,e_k,o_k)$, $k=0,1,2,3$, subject to the actual row conditions
+
+$$
+E_k,O_k\in\operatorname{Sym}_2(\mathbb R),\quad E_k,O_k\succeq0,\quad
+e_k,o_k\ge0,\quad \operatorname{Tr}E_k+\operatorname{Tr}O_k+e_k+o_k=1.
+$$
+
+The lower entries are in the ordinal order of $2\det(H)H$; physical parity differs there by an overall minus sign, which has no effect on conjugation. Reattaching the multiplicity state $I_2/2$ gives physical $8\times8$ rows. For each node set $x=1-p$, $z=p$, $t=xz$, $\delta=t-Y$, and form $W_E,W_O,w_e,w_o$ by averaging these four row components with $\binom3k x^{3-k}z^k$. The actual target data are
+
+$$
+\begin{aligned}
+E&=\begin{pmatrix}x^3&\sqrt3xY\\\sqrt3xY&xz^2+2zY\end{pmatrix},&
+O&=\begin{pmatrix}x^2z+2xY&\sqrt3zY\\\sqrt3zY&z^3\end{pmatrix},\\
+B&=\begin{pmatrix}\sqrt3x^2y&y^3\\2t y+y^3&\sqrt3z^2y\end{pmatrix},&
+(E_{\rm low},O_{\rm low},B_{\rm low})&=(2\delta x,2\delta z,2\delta y).
+\end{aligned}
+$$
+
+Introduce $\ell>0$ with $\ell^2=a^2+b_{\rm rot}^2$, where $a=\sqrt3(x^2+z^2)$, $b_{\rm rot}=2t$, and $M=\left[\begin{smallmatrix}a&-b_{\rm rot}\\b_{\rm rot}&a\end{smallmatrix}\right]$. Then $U=M/\ell$ is the actual right polar factor. Put $D_E=W_E-E$, $D_O=W_O-O$, $d_e=w_e-2\delta x$, and $d_o=w_o-2\delta z$. At each of the three nodes impose
+
+$$
+\ell^2D_E=MD_OM^{\mathsf T},\qquad
+M^{\mathsf T}B-\ell D_O\succeq0,\qquad M^{\mathsf T}B+\ell D_O\succeq0,
+\qquad d_e=d_o,\qquad 2\delta y\pm d_o\ge0.
+$$
+
+Every $2\times2$ PSD test, including each row test, means both diagonal entries are nonnegative and the determinant is nonnegative. All variables are real; $\sqrt3$ may equivalently be a quantified constant $s>0$, $s^2=3$. Thus this is a finite polynomial equation-and-inequality problem over real algebraic numbers, with no hidden norm or optimization oracle. All denominator clearings use positive $\ell$ or $\ell^2$. The strict physical node inequalities imply $\delta>0$ and retain $m>0$, not just the wider determinant-only interval.
+
+The constraints are necessary and sufficient. Count sufficiency and common Schur, parity and real averaging preserve feasibility for arbitrary physical complex decoders. In each spin the exact full-norm face condition is $D_E=UD_OU^{\mathsf T}$ and $G\succeq\pm D_O$, $G=U^{\mathsf T}B$. Rotating the even corner and taking the sum/difference basis splits the error into $G-D_O$ and $-(G+D_O)$, with scalar counterparts below. The resulting full norm is $d(p,y)=2\operatorname{Tr}G+4\delta y$ for each sign. Trace one is supplied by the rows. In particular, no row PSD condition, multiplicity, sign-block boundary, or distinct-support condition is discarded.
+
+Real quantifier elimination of $\Phi(c)$ yields its one-variable upper interval. Equivalently, determine the unique $0<c_{\rm cap}<1$ satisfying
+
+$$
+\forall c\,(0<c<c_{\rm cap}\Rightarrow\neg\Phi(c)),\qquad
+\forall c\,(c_{\rm cap}<c<1\Rightarrow\Phi(c)).
+$$
+
+Algebraic root isolation determines that endpoint, and evaluating $\Phi(c_{\rm cap})$ decides whether $A(q_{\rm cap})=3$ or $2$; recover $q_{\rm cap}>0$ from $q_{\rm cap}^2=c_{\rm cap}^3$. This is the explicit decision problem, not an executed quantifier elimination or a computed endpoint. Source inequalities are deliberately absent from $\Phi$: Theorem 155.1 classifies the recovered-floor cap.
+

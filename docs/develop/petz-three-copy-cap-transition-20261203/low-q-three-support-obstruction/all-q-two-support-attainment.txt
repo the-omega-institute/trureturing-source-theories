@@ -1,0 +1,12 @@
+Two-support attainment for every faithful q in the physical N=3 family
+
+The construction of two-support-attainment.txt extends to every 0<q<1, with the same source-unrestricted norm floors and with any sufficiently close pair of symmetric faithful supports. The four strictly positive center rows only require a different allocation of their small spectral masses. The center projectors, exact derivative fit, order-h row correction, physical transport and strict sign-block inequalities are as proved there.
+
+Write b=(1,3,3,1)/8 and let
+   π_old=(2/3)δ_0+(1/3)b,  σ_old=(1/3)δ_0+(2/3)b,
+   π_alt=(δ_0+δ_1)/2,      σ_alt=δ_1.
+Give the small top even sector the conditional weight law π=(π_old+7π_alt)/8 and the low even sector σ=(σ_old+7σ_alt)/8. Reflect each law for its matching odd sector. With s_k=4k−6, the two π laws each have score mean −4, and the two σ laws each have score mean −2. The new laws are everywhere positive since b is. Each row A_k receives the spectral masses mπ_k/b_k, mπ_(3−k)/b_k, nσ_k/b_k, nσ_(3−k)/b_k, where m=c²/8 and n=c²/4 for c=q^(2/3). For the alternate laws alone, the mass allocated in either extreme row is c²/2 and in either middle row is 5c²/6. For the old laws these masses are 7c²/4 and 5c²/12 as above. Thus the new total allocated mass is
+   21c²/32 in the extreme rows, 25c²/32 in the middle rows.
+Both are strictly below one even at c=1. Split the rest equally between the two large top-spin projectors. Every row is positive definite for 0<c<1 and the center and derivative equations hold as before. The physical two-node correction and attainment therefore work for all 0<c<1.
+
+Consequently the maximum number of faithful supports with both recovered floors is always either two or three. It is two on a nonempty interval at q=0 by the coalescent second-derivative obstruction, and it is three on the earlier certified interval [q_0,1). These claims leave the full transition set and the source-constrained cap open.
