@@ -1,0 +1,130 @@
+Exact Q6.1 through a recurrent two-column physical bottleneck
+
+Let Alice be an arbitrary finite primitive graph and Bob be complete
+on two states with free endpoints. Keep the synchronized actual closed
+uncut translation model over K=Q(sqrt(2)), a closed K-endpoint bounded
+invariant physical interval X containing zero, and common shifts
+L(alpha+Z). A bounded finite set of tracks records every Alice vertex
+and physical integer height over the phase coordinate t. Suppose an
+open realized factor of the native uncut transfer has at most two
+nonempty output columns. Then the exact physical value lies in K and
+is computable, with a decision of actual eventual periodic attainment
+from any prescribed Alice start. Existence of such a factor is decidable.
+No bound on the total number of native tracks is required.
+
+Proof. The finite Boolean support product automaton on the effectively
+uniformly recurrent open rotation coding decides existence. It accepts
+when at most two columns are nonempty. A finite open realization must
+be checked when a candidate factor is given. An empty factor gives
+bounded uncut lifespan by recurrence and closed-guard compactness, and
+one nonempty column gives a rectangular rank-one factor. These are the
+prior exact cases. In the remaining case fix a factor B of length k
+with exactly two columns, and select a nonempty K-endpoint open interval
+I realizing B. Shrink I as needed so the terminal phase image J=R^k(I)
+is an ordinary interval avoiding all native phase boundaries, with the
+two terminal tracks S physically valid on the whole J.
+
+At each t in J the true preceding k generic transfers are B, with
+respect to the common fixed height/vertex index set. Thus a physical
+uncut trajectory of length at least k ending at this phase can end
+only in S. Conversely, each i in S is reached from some virtual
+physical start by a length-k uncut path over the prescribed preceding
+itinerary, since its column in B is nonempty. This is a support
+statement only, and does not constrain accumulated weights.
+
+Induce on the first return of the phase to J as in Theory §13. The
+return duration is uniformly bounded by an effective N. The native
+product on a return must keep all original intermediate tracks.
+Its selected endpoint restriction to S at both ends is a true 2x2
+matrix. In fact from an S start there cannot be an uncut return to
+a track outside S: prepend the corresponding length-k physical
+prehistory from the preceding paragraph. The last k transfers of
+this concatenated itinerary end in J and are B. This argument works
+also when the return duration is shorter than k. Hence the restricted
+matrices compose without loss of actual paths or optimized rewards
+once the entry to J has its k-step history.
+
+A regular realized induced product Q that is empty on S becomes
+an actual empty native product after prepending B. Therefore it
+implies bounded literal uncut lifespan as before. A nonempty
+rectangular rank-one induced product Q yields a genuine native
+rank-one product BQ. For BQ the rightmost factor has its entire
+endpoint support in S after propagation from B. Composition with the
+outer-sum rank-one Q gives outer-sum form on its resulting support.
+It is nonempty because every input track of Q in its support lies
+in a nonempty terminal column of B. This uses the full original
+product starting before the bottleneck and not a rank-one minor of
+an arbitrary native product. The concatenated native factor is
+realized on a nonempty open interval, because every point in the
+open realization region of Q starts in J with this prehistory B.
+
+The two-track induced argument otherwise applies. Effective uniform
+recurrence of the induced word follows by the same finite raw
+itinerary refinement. Open full support is decidable by the induced
+Boolean automaton. When full support occurs and weighted rank one has
+not occurred, complete factor recurrence gives bounded differences
+between the two chosen permutation rewards and the exact uncut
+ratio of reward integral to elapsed time. If full support never
+occurs, the transported support argument gives at most one genuine
+optional deviation per cut-free macro path. Compute the maximum
+component rate of the two-sheet preferred lift. The chosen maximal
+assignment weights are actual macros, with real endpoint x uniquely
+specified by their label and phase, even when the two labels use
+different heights or the same Alice vertex.
+
+For generic arbitrary-start U_n bounds discard a start fragment of
+length at most k+N, waiting for a J hit only after k full uncut
+steps. Its state is then in S. A last partial block contributes at
+most N more steps. Literal exceptional hits are finite in number
+uniformly for every original rotation orbit, and each regular
+stretch uses the same fragment arguments. Conversely a full
+macro trajectory in S is an actual virtual physical original word
+and supplies the same rate asymptotics. Thus support restriction
+does not change the complete-factor rate or sparse component rates.
+
+For the equality LP the finite actual physical h bound from a
+primitive connector is independent of track count. On a critical
+J chart calibrate the chosen permutation macro. Its duration is
+its actual original elapsed time and constant on the chart.
+Every restriction h_v(x(t)) is Lipschitz since x(t) is affine with
+slope L. Invariance of its derivative at equality forces affine
+potentials on critical S charts in the same way as §§12–13.
+The affine LP only uses these and exact seed values in [0,B0], with
+B0 the physical uniform bound from closing paths. Include the projections of all auxiliary chart boundaries
+before computing the last cut of each exact seed. Simulate each
+seed's literal prefix through the transition out of that cut. Wait at least k uncut steps
+and then to the first J hit, while recording all literal first resets
+in these bounded additional fragments. At that J hit the actual
+supported records lie in S. Critical-to-critical constraints include
+every finite induced entry. A last fragment to a physical reset before
+the next J hit is enumerated through at most N original steps, with
+all intermediate tracks. Uniformly negative subcritical selected
+runs give finite macro truncation exactly as in §13. The cutoff
+for each macro includes the actual prefix and endpoint charges
+and is chosen to put the omitted centered gain strictly below -B0.
+These choices retain every tight return and validate sufficiency.
+
+The tight-prefix MSO test uses the two-track induced word, fixed
+ready phase, and actual exit fragments. It decides real tight
+original reset returns and retains exact periods and elapsed times.
+The strict-case witness and duration cutoff use the native U_m and
+true reset profiles as in §12. In the complete-support case run the
+three branches of §13 in parallel: realized rank-one search, the
+sufficient equality LP at the phase-average candidate, and search
+for an actual strict reset cycle certified by the native U_m.
+The equality candidate is always a lower bound by the two selected
+paths. LP infeasibility alone leaves the other branches in progress.
+The rank-one branch is sound by the BQ argument.
+All inequalities transfer to the original physical game, including
+the prescribed start via a bounded connector.
+
+This certificate includes the geometric W<2L result whenever some
+generic factor ends in its one-height region. Its additional inputs
+have a recurrent two-column support constraint, possibly with many
+physically valid but unavailable terminal tracks.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, Equation (6), Q6.1.
+Weighted Synchronized Quadratic Strips, §§5,12–13, Theory revision
+4e006b555860416efa61c112c0e960a601213b3b.

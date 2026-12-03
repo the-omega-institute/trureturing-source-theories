@@ -1,0 +1,4 @@
+## 14. 任意有限 Alice 图上的复现双列物理瓶颈
+
+本节续接 *Weighted Synchronized Quadratic Strips* 的共享 Theory pin `4e006b555860416efa61c112c0e960a601213b3b`，沿用 §§5–6、12–13 的原始离线模型、闭守卫和自由 Bob 首尾约定。这里限制的是某个真正原生 uncut 因子的全部输出支撑；Alice 顶点数、物理宽度和其他相位上的真实轨道数均不受二阶限制。完整归约见 [proof.txt](../q61-two-column-physical-bottleneck-20261204/proof.txt)。
+
