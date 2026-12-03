@@ -1,0 +1,28 @@
+**Theorem 35.2 (Sharp scale for the third gap singular value).** Write the physical step gap of §30 as $d(t)=C t^{-1/2}e^{-A/t}(1+O(e^{-c/t}))$ after orienting its sign. For three fixed distinct $a_i\ge0$, take pulse starts $a_iT^2/A$ and width $T/8$, with common negative balancing pulse on $[7T/8,T]$. Put $w_i=e^{-a_i}$ and let $P_w$ project off $w$ and $aw$ in record space. Then
+$$
+s_3(H)\sim \frac{C}{\sqrt2}\|P_w(a^2w)\|(T/A)^{5/2}e^{-A/T}.
+$$
+Every three-row tuple of deterministic physical drives with $|V_i|\le1$ has $s_3(H)=O((T/A)^{5/2}e^{-A/T})$ uniformly. The displayed pulses attain the optimal order for the budget $T/8$.
+
+Set $\epsilon=T/A$, $x=A(T-t)/T^2$ and $S_T=C\sqrt{T/A}e^{-A/T}$. In the isometric $L^2$ coordinate $x$, divide all row functions by $S_T$. The balancing pulse, the shifted trailing edge and the higher paths in §30 are exponentially smaller. Define $F_\epsilon(u)=(1-\epsilon u)^{-1/2}\exp[-u/(1-\epsilon u)]$ for $u<1/\epsilon$ and zero past that point. The three leading rows are $F_\epsilon(x+a_i)$. With $f(x)=F_\epsilon(x)$ and $w_{\epsilon,i}=F_\epsilon(a_i)$ their expansion is
+$$
+w_{\epsilon,i}f(x)\big[1-2\epsilon a_i x+\epsilon^2(2a_i^2x^2+a_i x/2-3a_i x^2-3a_i^2x)\big]+O_{L^2}(\epsilon^3).
+$$
+Expand on $x\le\epsilon^{-1/4}$ with denominators bounded away from zero. The Taylor error is bounded by $\epsilon^3$ times a fixed polynomial times $e^{-x/2}$. On the complementary interval the factors $(1-\epsilon u)^{-1/2}$ are absorbed by the stronger exponential in $F_\epsilon$, giving an exponentially small $L^2$ tail.
+
+Use orthonormal bases starting with $w_\epsilon,aw_\epsilon$ and $f,xf$ after Gram–Schmidt. The leading block has two singular values of orders $1$ and $\epsilon$, respectively. The block between the complements has its leading coefficient solely from $2\epsilon^2a_i^2x^2w_{\epsilon,i}f(x)$. Each off-diagonal block joining that complement to the first two coordinates is $O(\epsilon^2)$. Their elimination uses operators $I+O(\epsilon)$ and changes the last block by $O(\epsilon^3)$ since the inverse leading block is $O(\epsilon^{-1})$. Thus the third singular value divided by $S_T$ is asymptotic to $2\epsilon^2\|P_w(a^2w)\|$ times the norm of $x^2e^{-x}$ projected off $e^{-x},xe^{-x}$. The latter is $(x^2-2x+1/2)e^{-x}$ with squared norm $1/8$. The record projection is nonzero by the Vandermonde determinant.
+
+For the uniform upper bound, the leading impulse kernel in the same coordinates is
+$$
+(1-\epsilon z)^{-5/2}\big[1-\epsilon(1-\epsilon z)/2\big]
+  \exp[-z/(1-\epsilon z)],\qquad z=x+y,\quad y=Au/T^2 ,
+$$
+with zero extension after $1/\epsilon$. Its linear expansion is $e^{-x-y}[1+\epsilon(-1/2+(5/2)(x+y)-(x+y)^2)]$. Taylor and tail bounds as above make the kernel error after convolution $O(\epsilon^2)$ in $L^2_x$ uniformly for bounded inputs. For the scaled input $v_i(y)=V_i(T^2 y/A)$ put $m_{j,i}=\int y^j e^{-y}v_i(y)\,dy$. Replacing each row by
+$$
+[m_{0,i}+\epsilon((5/2)m_{1,i}-m_{2,i})]e^{-x}[1+\epsilon(-1/2+(5/2)x-x^2)]
+       -2\epsilon m_{1,i}xe^{-x}
+$$
+has only $O(\epsilon^2)$ error. Those rows span at most two dimensions. The rank-two approximation bound gives the result after rescaling by $S_T$.
+
+For one unknown loading the separation parameter in Theorem 35.1 is precisely the third singular value. Consequently the optimal order of its squared value for three deterministic resets with budget $T/8$ is $T^5e^{-2A/T}$. The small-noise exponent is for a fixed design with unknown rank-constrained drift. Optimizing causal policies under unknown loadings remains a distinct problem.
+
