@@ -1,0 +1,341 @@
+Independent physical and analytic audit
+
+Overall verdict: REJECT AS WRITTEN, solely for the N=1 physical-domain
+quantifier in centered-joint-minimax/proof.txt. The optimization formulas,
+including the N=3 rational witness, are correct. Separate verdicts:
+
+  all-q-two-support-attainment.txt: APPROVE.
+  symmetric-three-support-quartic-excess.txt: APPROVE.
+  centered-joint-minimax/proof.txt: REJECT AS WRITTEN; approve the mathematical
+  argument on the original physical domain N>=2. Alternatively, its N=1
+  calculation is valid for an explicitly added centered experiment at m=0.
+
+The exact required scope repair is given in section 4 below. No source file
+was edited. Scope remains the user's decision; integration belongs to the
+caller. These are ordinary analytic verdicts, not Lean/kernel acceptance.
+
+1. Physical baseline and normalization
+
+Main-repository reads used only immutable SHA
+104ced6408e43bb25088d8a7e7a77d17202adc35, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. In particular I opened petzBlocks and
+partialTracePetz_joint in D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean.
+They supply the actual square-root block map, not a formal proof of these
+new optimization claims. The cited physical domain and Schur formula were
+also checked in the immutable Theory #251 merge
+23128213d7d4fe2b341ef52daae6a48bc9548211, at
+docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md,
+sections 140 and 144. No branch-tip main-repository content was used.
+
+Write c=q^(2/N), alpha=sqrt(1-c^2), and y=alpha/2. Applying the ordinary
+Petz map to a reference flag block (I +/- alpha Z)/4 and retained input
+(I+bX)/2 gives (I+cbX +/- alpha Z)/4. Conjugating the second flag by X,
+then applying the same fixed basis change, identifies all targets with
+qubit products and an independent common fair flag:
+
+  P_b=diag((1+b)/2,(1-b)/2),
+  H_+(p)=[[1-p,y],[y,p]], H_-=Z H_+ Z, p=(1-cb)/2.
+
+Both recovered retained inputs have count law Bin(N,p). The source count
+law is Bin(N,(1-b)/2). Conditional strings are uniform for either law, so
+all quantum decoders restrict to arbitrary positive trace-one count rows;
+conversely each such row array is a physical measure-and-prepare decoder.
+Discarding flags contracts errors, while reattaching the fair flag preserves
+the constructed errors. Thus the lower bounds include arbitrary decoders.
+
+The Schur arrays are unnormalized blocks
+  T_L(H)=nu_L (det H)^L Sym^(N-2L)(H),
+  nu_L=binom(N,L)-binom(N,L-1).
+Restoring I_(nu_L)/nu_L on the multiplicity factor preserves the trace norm
+of Hermitian block arrays. For N=3 the blocks are Sym^3(H) and 2(det H)H.
+The factor 2 in the latter is essential throughout this audit.
+
+Here are the literal N=3 matrices, with x=1-p, z=p, Y=y^2, delta=xz-Y.
+In top-spin order (0,2;1,3),
+
+  E=[[x^3, sqrt(3)xY], [sqrt(3)xY, xz^2+2zY]],
+  O=[[x^2z+2xY, sqrt(3)zY], [sqrt(3)zY, z^3]],
+  B_top=[[sqrt(3)x^2 y, y^3],
+         [2xzy+y^3, sqrt(3)z^2 y]].
+
+The weighted low-spin block has diagonal corners 2delta x,2delta z and
+off-diagonal B_low=2delta y. Ordinal low-spin parity differs from physical
+parity by a scalar minus sign, which cancels in conjugation and causes no
+change in the face test. Direct extraction from the literal 8 by 8 tensor
+cube independently verified these matrices and both multiplicity copies.
+
+For faithful nodes the top right polar factor is
+  U=[[a,-b],[b,a]]/sqrt(a^2+b^2),
+  a=sqrt(3)(x^2+z^2), b=2xz,
+and G=U^T B_top is positive definite. The exact full-norm pointwise floor is
+  d(p)=2(||B_top||_*+2delta y).
+There is no half-norm convention hidden in the error objective.
+
+At p0=1/2, set t=sqrt(1-c^2). The center projectors are explicitly
+
+  P_E^large=(1/4)[[1,sqrt(3)],[sqrt(3),3]],
+  P_O^large=(1/4)[[3,sqrt(3)],[sqrt(3),1]],
+  P_E^small=I-P_E^large, P_O^small=I-P_O^large,
+  U0=[[sqrt(3)/2,-1/2],[1/2,sqrt(3)/2]].
+
+They satisfy U0 P_O^large U0^T=P_E^large, and likewise for small.
+Both parity midpoint corners have eigenvalues
+  M=(4-3c^2)/8 and m=c^2/8,
+and both weighted low-spin corners have mass n=c^2/4.
+The center singular values of B_top are
+  (r^3-s^3)/2=t(4-c^2)/8 and rs(r-s)/2=c^2 t/8,
+where r=(1+t)/2, s=(1-t)/2. The weighted low-spin singular value is
+  rs(r-s)=c^2 t/4.
+As a normalization check, their doubled sum is
+  d(p0)=t(3-t^2)/2.
+
+The original family imposes b=1-2m_phys/N-1/N^2, m_phys>0, |b|<1.
+Its exact physical p-domain is
+  (1-c+c/N^2)/2 < p < (1+c)/2.
+For N=3, h<c/4 safely puts p0 and both p0 +/- h inside this domain;
+in fact m_phys=4/3+3(p-p0)/c. The qubit determinant test alone would give
+a slightly larger interval and must not replace this physical domain.
+
+2. all-q-two-support-attainment.txt -- APPROVE
+
+The modified laws are exactly
+  pi=(101/192,29/64,1/64,1/192),
+  sigma=(5/96,29/32,1/32,1/96).
+Both sum to one and are strictly positive. With center Bernstein weights
+beta=(1,3,3,1)/8 and logarithmic derivatives s_k=4k-6, their score means
+are -4 and -2. Reflection reverses those means.
+
+For each row k the four small-sector masses are
+  m*pi_k/beta_k, m*pi_(3-k)/beta_k,
+  n*sigma_k/beta_k, n*sigma_(3-k)/beta_k.
+Their totals are exactly
+  (21c^2/32,25c^2/32,25c^2/32,21c^2/32).
+Thus equal splitting of the remaining trace between the two large
+projectors gives positive normalized rows for every fixed 0<c<1.
+The large mass in every row is at least 7/64; all other masses are
+strictly positive for c>0. Center averaging gives M,m,n with the correct
+total trace 2M+2m+2n=1.
+
+Direct matrix differentiation gives
+  (E-U O U^T)'(p0)=-c^2 P_E^small
+in top spin, using U'(p0)=0. The weighted low-spin difference has
+derivative -c^2. The allocated row derivatives are (-4m,+4m) and
+(-2n,+2n), and the large-sector derivatives vanish. Therefore the
+required rotated derivative differences are exactly -8m=-c^2 and
+-4n=-c^2. This checks the center projections as well as the moments.
+
+For fixed c, the physical mismatch R has R(p0)=R'(p0)=0. The companion
+two-node correction changes the two corners by -R/2 and U^T R U/2,
+preserving their combined trace. Solving with Bernstein columns x^3,z^3
+at p0 +/- h has determinant (1/2+h)^6-(1/2-h)^6, of order h, so desired
+O(h^2) output changes require only O(h) corrections to rows 0 and 3.
+Invertibility also forces each row correction to have trace zero.
+For each fixed c their positivity and the strict signed-block inequalities
+survive for all sufficiently small positive h. Choosing h<c/4 enforces
+the actual physical support domain. These are genuine common rows.
+
+No repair is needed. The quantifiers are: for every fixed q in (0,1),
+there exists a positive h0(q) such that every 0<h<h0(q) is attained by
+a decoder allowed to depend on q,h. This is not a uniform h0 over all q,
+not attainment at arbitrary pairs, and not a source-error assertion.
+The concluding cap-two-or-three statement reuses the companion global
+cap-three result; its high-q attained interval is
+q0=(sqrt(15)/4)^(3/2) <= q <1. Neither this construction nor the quoted
+low-q compactness argument determines the transition set. I did not
+rerun the separate four-node determinant certificate in this audit.
+
+3. symmetric-three-support-quartic-excess.txt -- APPROVE
+
+Lower bound. After the simultaneous Schur, parity and real reductions,
+write F=T_+-W and S=sign(T_+-T_-). Its odd part fixes Tr(SF)=d(p).
+The defect ||F||_1-d is nonnegative and at most epsilon. If
+F=F_+-F_- and P_+,P_- are the sign projections, take
+  F_a=P_+ F_+ P_+ - P_- F_- P_-.
+The positive compression inequality and Cauchy-Schwarz give
+  ||F-F_a||_1 <= 2 sqrt(||F||_1 epsilon) <= 2 sqrt(2epsilon).
+This estimate divides by no small eigenvalue. It controls the mixed
+sign block and hence the corner mismatch. Thus each of D,Re P,Im P
+in the companion proof is O(sqrt(epsilon)) at all three nodes.
+
+If epsilon/h^4 tends to zero along c->0 and h<c/4, their symmetric
+second differences divided by h^2 tend to zero. The four rows have a
+convergent subsequence. All polynomial degrees are fixed and their
+coefficients bounded, so these differences converge to the second jets
+of the limiting polynomials. The limiting center output is the equal
+mixture of the two orthogonal product targets. Positivity and the
+strictly positive center Bernstein weights put every limiting row in
+their cat span, with zero low spin. The trace identity gives w''(p0)=0;
+the complex identity then requires
+  e''(p0)=exp(i*pi/3)o''(p0).
+But the literal target corners have e''=2 and o''=-2. This is a genuine
+contradiction. It establishes a uniform positive lower constant for
+sufficiently small c and h<c/4, hence on the stated scaled regime.
+
+Upper bound and actual denominators. Let
+  D_e=U^T(W_E-E)U, D_o=W_O-O, Dbar=(D_e+D_o)/2.
+In the sign basis the actual top error is precisely
+  [[A,C],[C^T,-B]],
+  A=G-Dbar, B=G+Dbar, C=-(D_e-D_o)/2=-U^T R U/2.
+The same scalar formula applies to the weighted low spin. The auxiliary
+corners merely remove C for analysis; the implemented decoder uses the
+uncorrected common rows. At center A=B=G. All perturbations are O(h)
+uniformly at small c. Therefore h<=h_* c^2, with h_* sufficiently small,
+preserves positivity, a small eigenvalue lower bound kappa*c^2 and the
+uniform separation from the large top eigenvalue.
+
+For positive A,B the displayed two-positive-matrix decomposition is
+algebraically correct, is positive by Schur complements, and yields
+  ||[[A,C],[C^*,-B]]||_1
+    <= Tr A+Tr B+2 sum_ij |C_ij|^2/(a_i+b_j).
+Here a_i,b_j are the eigenvalues of these actual perturbed A,B. The
+denominators are sums across opposite signs, not eigenvalue differences,
+individual inverses, or eigenvalues of the input H. The factor 2 is the
+full-trace-norm factor. Also Tr A+Tr B=d(p) after summing both spins.
+
+Small--small suppression checks directly. In fact these particular rows
+give the stronger exact identity, for every c,
+  R_top''(p0)=[[-3,-sqrt(3)],[-sqrt(3),3]],
+  Tr(P_E^small R_top''(p0))=0,
+  R_low''(p0)=0.
+One way to see this strengthening is that reflected allocations have
+equal second moments: W_E''=U0 W_O'' U0^T. Terms with U'' vanish because
+the center corner deviations vanish, and U'=0. The remaining target
+second-derivative difference is the displayed matrix. Its coordinate
+-(3+i sqrt(3)) is orthogonal to (-1+i sqrt(3))/4, exactly as claimed.
+Consequently the weaker O(c^2) compression estimate in the submitted
+proof is valid; it need not be repaired to this stronger identity.
+
+Taylor expansion gives a frozen small--small C entry
+O(c^2 h^2+h^3) (indeed O(h^3) for this allocation). The current small
+eigenvectors of A and B differ from their center directions by O(h),
+using the uniform gap to the large eigenvalue, not the gap to zero.
+Since ||C||=O(h^2), the basis change adds O(h^3). On h<=h_* c^2 these
+entries are O(c^2 h^2). Large-containing denominators are bounded below
+by a constant. Small--small denominators are bounded below by kappa*c^2,
+but their numerators are O(c^4 h^4). Thus all terms are uniformly O(h^4).
+The argument remains on faithful c>0; it never inverts a limiting zero
+eigenvalue. Parity gives the same error for both signs.
+
+No repair is needed. This proves matching order bounds, not an exact
+quartic coefficient, for three symmetric coalescing nodes, small q and
+0<h<=h_* c^2. It allows unrestricted source errors. It is not a statement
+about separated supports, arbitrary centers, all q, or the source-
+constrained three-target minimax problem.
+
+4. centered-joint-minimax/proof.txt -- REJECT AS WRITTEN (scope only)
+
+The exact centered optimization is correct. At b=0 all three retained
+laws coincide, so one density output is both necessary and sufficient.
+Pinching in the common X basis and averaging complement pairs contract
+all relevant errors. With pair masses w_j summing to one, the recovered
+error is exactly
+  d+sum_j dist(w_j,[a_j,b_j]),
+and the source error is exactly sum_j |w_j-u_j|. In particular no factor
+of two was lost when replacing per-string masses by pair masses.
+
+Transportation box formula. For any w in the simplex, the total mass
+added to u and the total mass removed from u both equal
+(1/2)||w-u||_1. Under source budget 2h each is at most h. Lower-box and
+upper-box violations therefore remain at least (L-h)_+ and (U-h)_+.
+The proposed direct transfers repair both violations simultaneously
+until one side or the budget is exhausted. If lower violations remain,
+the surplus above lower bounds is at least the remaining deficit because
+sum a_j<=1; transferring from it creates no lower violation. The upper
+case uses 1<=sum b_j. All masses stay nonnegative, the sum stays one,
+and no transfer crosses the relevant bound. This attains precisely
+  (L-h)_+ + (U-h)_+.
+The mass-conservation constraint is fully respected; separate coordinate
+clipping without these transfers would not have sufficed.
+
+Taking h=R/2 gives the three necessary and sufficient inequalities
+  R>=d, R>=(2/3)(d+M), R>=(1/2)(d+L+U).
+Thus the stated optimum follows since L+U=M+m_box. On the recovered-floor
+face the minimum source norm is exactly 2M. Constant preparation supplies
+the required original physical decoder whenever the center is in the
+original physical domain.
+
+N=3 check. Here L=0 and U=(3t/4)(t^2+t-1)_+. The optimum reduces to
+  max(t(3-t^2)/2, ((1+t)^3-1)/6).
+The second branch minus the first is t(4t^2+3t-6)/6, so the strict-excess
+threshold is exactly (sqrt(105)-3)/8. The scalar A formula has the proper
+permutation multiplicities and source error 2|A-1/4|.
+
+The claimed rational witness is exact. At t=15/16 take r=31/32,s=1/32
+and A=12661/16384. In the common X eigenbasis, per-string values in
+weight order k=0,1,2,3 are
+
+  multiplicities:       (1,3,3,1),
+  T_+ probabilities:    (29791,961,31,1)/32768,
+  output probabilities: (12661,1241,1241,12661)/32768,
+  source probabilities: (4096,4096,4096,4096)/32768.
+
+T_- reverses the first vector. The output is normalized and positive.
+Its source norm and each recovered norm are both 8565/8192. The true
+recovered floor is 8145/8192, giving exactly 105/2048 excess. The physical
+parameter is q=(sqrt(31)/16)^(3/2), and its N=3 center has m_phys=4/3>0.
+The limit q->0 is also correct: d->1, L->0, U->1-2^(1-N), hence risk
+max(1,4/3-2^(2-N)/3), equal to 7/6 for N=3.
+
+Blocking scope finding, with exact repair. The requested physical-scope
+verification fails at line 3 ("any integer N>=1") and line 42 ("for every
+finite N at this center"). Theory #251 explicitly requires m_phys>0 and
+b=1-2m_phys/N-1/N^2. At b=0 this forces
+  m_phys=(N-1/N)/2.
+For N=1 this is zero, so no centered support exists in the cited domain;
+its actual faithful supports have b=-2m_phys<0 and p>1/2. Faithfulness of
+the density matrices at the added b=0 point does not satisfy m_phys>0.
+
+Minimal repair preserving the original physical experiment:
+  - In line 3 replace "any integer N>=1" by "any integer N>=2".
+  - In line 42 replace "for every finite N at this center" by
+    "for every finite N>=2 at this center".
+  - If retaining the algebraic N=1 case is useful, add:
+    "The formulas also hold for N=1 in the centered qubit experiment
+    obtained by adjoining m_phys=0. That point is outside the original
+    positive-support domain of Proposition 144.1."
+
+Alternatively the owner may explicitly choose and state that extension
+at the outset; it must not be silently attributed to the original domain.
+No optimization formula or N=3 witness needs alteration. The obstruction
+concerns one centered input with the source included, and does not give
+a noncentral theorem or settle the unrestricted ordinary Petz stability
+constant. A decoder is allowed to depend on q,N; uniformity over unknown
+q or an interval of supports is not asserted.
+
+5. Verification evidence and artifact accounting
+
+Exact SymPy calculations under Python 3.12.13 independently checked the
+literal tensor/Schur blocks, multiplicity 2, center projectors, derivative
+fit, all row allocations, R'' and its small compression, and all rational
+N=3 witness norms. Further exact arithmetic checked the N=3 branches,
+threshold and the entrywise allocation identity in the sign-block bound.
+Forty-two rational transportation examples were checked as corroboration;
+the proof of the box formula above, not those examples, establishes its
+generality. No floating point eigenvalue computation is needed for any
+verdict. The compactness proof supplies existence of constants, not their
+numerical values. No novelty or literature-priority claim was assessed.
+
+Audited target SHA-256 values:
+  all-q-two-support-attainment.txt
+    1081ca850d971eeb76c32f725fdcb6847143c39f5efbde4a95a9cd3d28f4a5fc
+  symmetric-three-support-quartic-excess.txt
+    987eeaa1d1e0dbf621d9d5727c77ce4aaa5c485b0de5d2977653e1627efd6b7c
+  centered-joint-minimax/proof.txt
+    be38964b644d74b40aea6633b35244c7e82f5193e36715d6244f5ee721c06b33
+
+Reasoning discipline: the reference frame is exact physical channel
+equivalence, trace-norm duality and mass-conserving simplex transport.
+The constructions and norm estimates have the correct known-good shape.
+Aesthetic assessment: the mathematical arguments are clean; the centered
+physical quantifier is mixed because it includes an unavailable support.
+Restricting N>=2 is the smallest repair within the original experiment.
+The premises needed for the verdict were verified from the cited pinned
+sources and literal matrices. The depth stop is the established rate and
+exact centered value; transition sets, a quartic leading coefficient,
+noncentral optimization and formalization are outside this audit.
+
+No Lean, worktree, nested worker, Git mutation or remote write was used.
+No worktree was created and no persistent temporary script was needed.
+Only this review and the requested worker envelope/sentinel are delivered;
+the temporary artifact names disappear by atomic rename. There are no
+generated research caches or temporary trees to clean up.

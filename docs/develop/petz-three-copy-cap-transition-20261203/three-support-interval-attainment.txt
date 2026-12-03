@@ -1,0 +1,56 @@
+Three-support attainment throughout a finite interval of q
+
+In the physical N=3 ordinary Petz flag family, let y_0=1/8 and
+q_0=(sqrt(15)/4)^(3/2). For every q in [q_0,1) there is one decoder
+attaining both actual pair floors at the same three supports
+p=97/200, 1/2, 103/200, with strict source slack. Hence the sharp cap
+three of three-copy-sharp-cap.txt is attained throughout this interval.
+The decoder may depend on q and is common across those supports.
+
+The actual relation is c=q^(2/3), y=sqrt(1−c²)/2, so 0<y<=1/8 and
+Y=y². Each stated p has m=(3/2)(8/9−(1−2p)/c)>0 and the qubit is
+faithful since p(1−p)>Y. These are the same physical count/Schur
+experiments used for the exact companion at y_0.
+
+Let A_k^0 be the common preparation rows for the source-exact and
+recovered-diagonal decoder: the normalized projection at input weight k.
+Let A_k^* be the common four rows certified at y_0 in
+replay-three-support.py and the literal 8-by-8 certificate. Prepare
+   A_k(y)=(1−Y/Y_0) A_k^0 + (Y/Y_0) A_k^*,    Y_0=1/64.
+These are physical density rows for every allowed y. The recovered count
+weights at a support p are the same Bin(3,p) weights for every y.
+Therefore its two spin output arrays are affine in Y. The target's
+same-parity corners are affine in Y, in both the n=3 symmetric block
+and the weighted n=1 block. At Y=0 the decoder returns their exact
+diagonals, which are the target corners themselves.
+
+In the n=3 block the physical off-diagonal block is
+   B(y)=y B_1 + y³ C,
+   B_1=[[sqrt(3)x²,0],[2xz,sqrt(3)z²]], C=[[0,1],[1,0]], x=1−p,z=p.
+The right polar rotation U is independent of y: its angle uses b/a
+with a=sqrt(3)(x²+z²), b=2xz, as in the cap proof. Thus G(y)=U*B(y)
+has the same decomposition with G_1=U*B_1>0 and G_3=U*C Hermitian of
+operator norm one. On these supports min(x,z)>=2/5 and ||B_1||_F<2
+(since ||B_1||_F²=3(x⁴+z⁴)+4x²z²<4). Hence
+lambda_min(G_1)>=det B_1/||B_1||_F>24/625>1/64.
+There is Loewner monotonicity of G(y)/y² on (0,y_0]:
+   d/dy (G(y)/y²) = −G_1/y² + G_3 <=0.
+The weighted n=1 block has G(y)=2y(xz−Y), so G(y)/y² decreases there too.
+
+Let X(y), Z(y) be the two even/odd deviations from the target corners,
+with notation as in the earlier parity-face test. They are y²/y_0² times
+the deviations at y_0. Thus X(y)=U Z(y) U* holds in each block, and
+   G(y)/y² >= G(y_0)/y_0² >= ± Z(y_0)/y_0² = ± Z(y)/y².
+This proves both floor equalities by the exact sign-block calculation.
+The trace norm is the full one in the original two sign targets, since
+the Schur compression and the common flags preserve it here.
+
+Source reconstruction error is at most Y/Y_0 times the uniform
+rowwise source slack bound in the earlier certificate. Indeed A^0
+reconstructs every source exactly and the convex combination is at the
+row level. The floor at each node is 2 sum Tr G(y), so by Loewner
+monotonicity it is at least Y/Y_0 times the floor for y_0. The strict
+source inequality at y_0 then proves it throughout the whole interval.
+This supplies an attained open family of sharp-q cases, with the same
+three physical p values and one explicit three-point decoder. It leaves
+the lower-q attainment question open. No Lean check is asserted.

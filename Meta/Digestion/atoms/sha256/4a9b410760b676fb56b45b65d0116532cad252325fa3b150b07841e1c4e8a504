@@ -1,0 +1,22 @@
+**Lemma 156.1 (Physical two-node attainment for every q).** For each fixed $0<q<1$ there exists $h_0(q)>0$ such that every $0<h<h_0(q)$ with $h<c/4$ admits one physical decoder attaining both recovered floors at $p=1/2\pm h$. There is no source-error restriction or uniform positive lower bound on $h_0$ as $q$ approaches a boundary.
+
+*Proof.* Use the weighted Schur array $\operatorname{Sym}^3(H)\oplus2\det(H)H$ and real parity-invariant rows. At $p_0=1/2$ the midpoint has, in each top parity corner, large eigenvalue $L=(4-3c^2)/8$ and small eigenvalue $\mu=c^2/8$; each lower ordinal corner has mass $\nu=c^2/4$. The large projectors are
+
+$$
+P_E=\frac14\begin{pmatrix}1&\sqrt3\\\sqrt3&3\end{pmatrix},\qquad
+P_O=\frac14\begin{pmatrix}3&\sqrt3\\\sqrt3&1\end{pmatrix}.
+$$
+
+Let $\beta=(1,3,3,1)/8$, $s_k=4k-6$, and take the positive probability laws
+
+$$
+\pi=(101/192,29/64,1/64,1/192),\qquad
+\sigma=(5/96,29/32,1/32,1/96).
+$$
+
+Their score means are $-4$ and $-2$. In row $k$, allocate $\mu\pi_k/\beta_k$ and $\mu\pi_{3-k}/\beta_k$ to the small top even and odd projectors, and $\nu\sigma_k/\beta_k$ and $\nu\sigma_{3-k}/\beta_k$ to the two lower ordinal sectors. Split the remaining trace equally between $P_E$ and $P_O$. The allocated totals are $21c^2/32$ in the extreme rows and $25c^2/32$ in the middle rows. Thus all four rows are positive definite, trace one, for every $0<c<1$; restoring the lower multiplicity divides each lower mass by two.
+
+Their Bernstein average $W$ equals the midpoint at $p_0$. With the actual polar rotation $U$ of §158, $U'(p_0)=0$ and $(E-UOU^{\mathsf T})'(p_0)=-c^2(I-P_E)$ in top spin; the lower ordinal difference has derivative $-c^2$. The allocated derivatives are $(-4\mu,4\mu)$ and $(-2\nu,2\nu)$, with zero large-sector derivatives, so these equations match exactly. Consequently $R=(W_E-E)-U(W_O-O)U^{\mathsf T}$ vanishes to second order at the center, in both spins.
+
+At the two nodes correct the output corners by $-R/2$ and $U^{\mathsf T}RU/2$. Each correction preserves their combined trace and enforces the polar equality. Solving for corrections to rows 0 and 3 uses the Bernstein columns $(1-p)^3,p^3$; its determinant is $(1/2+h)^6-(1/2-h)^6$, of order $h$. The desired $O(h^2)$ output corrections therefore require only $O(h)$ trace-zero row corrections. For fixed $c$, the original rows and the center polar sign blocks are strictly positive, so positivity and both exact sign inequalities survive at sufficiently small $h$. The choice $h<c/4$ enforces the exact physical domain. These are common physical preparation rows. The [original construction][cap-two] and its [all-q allocation refinement][cap-allq] give the complete derivation.
+

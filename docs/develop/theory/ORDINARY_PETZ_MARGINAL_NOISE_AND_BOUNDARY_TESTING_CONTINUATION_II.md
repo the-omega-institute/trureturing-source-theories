@@ -1267,3 +1267,184 @@ Since $F>0$, the determinant $D$ is nonzero. Cramer's rule now writes $F/|D|^2=e
 The preceding proof uses physical preparation rather than imposing a midpoint. It retains the common decoder quantifier and the same Schur multiplicities as §151. The upper bound holds for every fixed $q$ in the faithful family. The attaining example fixes the $q$ stated in Theorem 153.1. The independent check re-derived the corner matrices, the integer certificate and the physical $8\times8$ example. Higher-copy sharp caps and unrestricted ordinary Petz $C(2)=6$ remain open. The proofs are ordinary mathematical and exact algebraic evidence. Lean formalization remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 155. The three-copy cap has one low-to-high transition
+
+This batch appends to [Theory #256](https://github.com/the-omega-institute/trureturing-source-theories/pull/256), exact pushed head `af1a25b52f3ab915bd429f4e69a08cc2ed8a7aa0`, preserving all 105,937 predecessor bytes. It advances the three-copy attainment question left after §§151–154. Historical open remarks in those sections and the exact companions retain their writing-time meaning.
+
+Fix the physical ordinary Petz family of Proposition 144.1 with $N=3$, $0<q<1$, $c=q^{2/3}$, $y=\sqrt{1-c^2}/2$, and $Y=y^2$. Write $b_{\rm src}=8/9-2m/3$ and $p=(1-cb_{\rm src})/2$. The exact physical faithful domain is
+
+$$
+0<m<\frac{17}{6},\qquad \frac12-\frac{4c}{9}<p<\frac12+\frac c2,
+\qquad m=\frac43+\frac{3(p-1/2)}c.
+$$
+
+Both recovered retained laws are $\operatorname{Bin}(3,p)$; the actual source retained law is $\operatorname{Bin}(3,(1-b_{\rm src})/2)$. Put $T_\pm=H_\pm(p,y)^{\otimes3}$ and $d(p,y)=\|T_+-T_-\|_1/2$. Every error below is a full trace norm. Let $A(q)$ be the maximum number of distinct supports in this domain at which one common physical decoder attains both recovered errors exactly at $d(p,y)$. The decoder may depend on $q$ and its selected supports, and source error is unrestricted in this definition.
+
+**Theorem 155.1 (Unique algebraic support-cap transition).** For every $0<q<1$, $A(q)\in\{2,3\}$, and $A(q)$ is nondecreasing. There is a unique real algebraic number
+
+$$
+0<q_{\rm cap}\le q_0:=\left(\frac{\sqrt{15}}4\right)^{3/2}<1
+$$
+
+such that $A(q)=2$ for $0<q<q_{\rm cap}$ and $A(q)=3$ for $q_{\rm cap}<q<1$. At $q_{\rm cap}$ the value is either two or three. For every $q\in[q_0,1)$, the same three probabilities $97/200,1/2,103/200$ admit one decoder with both recovered floors and strict actual source slack at every node. The exact value of $q_{\rm cap}$ and its endpoint inclusion have not been computed; §158 gives the explicit algebraic decision problem.
+
+*Proof.* Theorem 153.1 gives $A(q)\le3$. Section 156 proves attainment of two at every faithful $q$ and excludes three on a nonempty initial interval. Section 157 transports recovered-floor attainment upward in $q$ and supplies the stated terminal interval, including its source comparison. The exact three-node feasibility set in §158 is semialgebraic in $c$ and is an upper interval, empty near zero and containing $\sqrt{15}/4$. Its unique lower endpoint $c_{\rm cap}>0$ is algebraic. Since $q_{\rm cap}^2=c_{\rm cap}^3$ with $q_{\rm cap}>0$, the asserted classification and algebraicity follow. Distinct nodes can coalesce in a limit, so no endpoint inclusion follows from compactness alone.
+
+## 156. Two supports at every faithful q and the low-q upper bound
+
+**Lemma 156.1 (Physical two-node attainment for every q).** For each fixed $0<q<1$ there exists $h_0(q)>0$ such that every $0<h<h_0(q)$ with $h<c/4$ admits one physical decoder attaining both recovered floors at $p=1/2\pm h$. There is no source-error restriction or uniform positive lower bound on $h_0$ as $q$ approaches a boundary.
+
+*Proof.* Use the weighted Schur array $\operatorname{Sym}^3(H)\oplus2\det(H)H$ and real parity-invariant rows. At $p_0=1/2$ the midpoint has, in each top parity corner, large eigenvalue $L=(4-3c^2)/8$ and small eigenvalue $\mu=c^2/8$; each lower ordinal corner has mass $\nu=c^2/4$. The large projectors are
+
+$$
+P_E=\frac14\begin{pmatrix}1&\sqrt3\\\sqrt3&3\end{pmatrix},\qquad
+P_O=\frac14\begin{pmatrix}3&\sqrt3\\\sqrt3&1\end{pmatrix}.
+$$
+
+Let $\beta=(1,3,3,1)/8$, $s_k=4k-6$, and take the positive probability laws
+
+$$
+\pi=(101/192,29/64,1/64,1/192),\qquad
+\sigma=(5/96,29/32,1/32,1/96).
+$$
+
+Their score means are $-4$ and $-2$. In row $k$, allocate $\mu\pi_k/\beta_k$ and $\mu\pi_{3-k}/\beta_k$ to the small top even and odd projectors, and $\nu\sigma_k/\beta_k$ and $\nu\sigma_{3-k}/\beta_k$ to the two lower ordinal sectors. Split the remaining trace equally between $P_E$ and $P_O$. The allocated totals are $21c^2/32$ in the extreme rows and $25c^2/32$ in the middle rows. Thus all four rows are positive definite, trace one, for every $0<c<1$; restoring the lower multiplicity divides each lower mass by two.
+
+Their Bernstein average $W$ equals the midpoint at $p_0$. With the actual polar rotation $U$ of §158, $U'(p_0)=0$ and $(E-UOU^{\mathsf T})'(p_0)=-c^2(I-P_E)$ in top spin; the lower ordinal difference has derivative $-c^2$. The allocated derivatives are $(-4\mu,4\mu)$ and $(-2\nu,2\nu)$, with zero large-sector derivatives, so these equations match exactly. Consequently $R=(W_E-E)-U(W_O-O)U^{\mathsf T}$ vanishes to second order at the center, in both spins.
+
+At the two nodes correct the output corners by $-R/2$ and $U^{\mathsf T}RU/2$. Each correction preserves their combined trace and enforces the polar equality. Solving for corrections to rows 0 and 3 uses the Bernstein columns $(1-p)^3,p^3$; its determinant is $(1/2+h)^6-(1/2-h)^6$, of order $h$. The desired $O(h^2)$ output corrections therefore require only $O(h)$ trace-zero row corrections. For fixed $c$, the original rows and the center polar sign blocks are strictly positive, so positivity and both exact sign inequalities survive at sufficiently small $h$. The choice $h<c/4$ enforces the exact physical domain. These are common physical preparation rows. The [original construction][cap-two] and its [all-q allocation refinement][cap-allq] give the complete derivation.
+
+**Lemma 156.2 (Uniform low-q exclusion of three recovered-floor supports).** There exists $q_{\rm low}>0$ such that $A(q)\le2$ for $0<q<q_{\rm low}$. The supports and decoder may depend arbitrarily on $q$, and source error is unrestricted.
+
+*Proof.* If three exact nodes existed along $q_n\downarrow0$, they would all tend to $p_0=1/2$. After the common count, Schur, parity and real reductions, pass to limits of the four density rows. The two targets tend to the orthogonal projectors onto $|+++\rangle$ and $|---\rangle$, and the floor tends to one. The two projector measurements force the limiting center output into their span with diagonal entries $1/2,1/2$; an off-diagonal entry $r$ would give distance $\sqrt{1+4|r|^2}>1$ unless $r=0$. Positive center Bernstein weights then force every limiting row into that same rank-two span. Parity makes each row a mixture of its even and odd cat projectors $E_*,O_*$. Thus $W_E^0(p)=w(p)E_*$ and $W_O^0(p)=(1-w(p))O_*$, with $w(p_0)=1/2$.
+
+For $u(H)=(H_{00}-H_{11})/2+iH_{01}$ and the $a,b_{\rm rot},E,O$ of §158, the exact top polar equations imply zeros at all three nodes of
+
+$$
+\begin{aligned}
+D&=\operatorname{Tr}(W_E-E)-\operatorname{Tr}(W_O-O),\\
+P&=(a-i b_{\rm rot})[u(W_E)-u(E)]-(a+i b_{\rm rot})[u(W_O)-u(O)].
+\end{aligned}
+$$
+
+These are fixed-degree polynomials in $p$ with convergent coefficients. Apply Rolle's theorem separately to $D,\operatorname{Re}P,\operatorname{Im}P$. Their limiting second derivatives vanish at $p_0$, regardless of how fast the nodes coalesce. The target trace difference $(x-z)(x^2+z^2-2Y)$ has second derivative zero there, so $D''=0$ gives $w''(p_0)=0$. Also $a'=b_{\rm rot}'=0$ there, and terms involving their second derivatives multiply zero corner deviations. Hence $P''=0$ would require $u(E)''=e^{i\pi/3}u(O)''$ at $Y=1/4$. Direct differentiation gives $u(E)''=2$ and $u(O)''=-2$, a contradiction. Compactness proves the uniform initial exclusion. The exact [low-q proof][cap-low] and [independent review][cap-low-review] retain the arbitrary-decoder and coalescing-node details. Together with Lemma 156.1 this proves exact cap two for all sufficiently small positive $q$.
+
+## 157. Upward transport and a terminal interval with strict source slack
+
+**Proposition 157.1 (Monotonicity for the actual recovered-floor problem).** If one decoder attains both recovered floors at a finite set of physical faithful probabilities at $q_a$, then for every $q_a\le q<1$ one physical decoder attains both floors at those same probabilities. Its rows and the physical $m$ coordinates may change with $q$.
+
+*Proof.* Write $Y_a=y(q_a)^2>0$, and let $A_k^a$ be reduced density rows. Let $R_k$ be the normalized computational weight-$k$ projections. Their exact array coordinates, in top even, top odd, lower ordinal even, lower ordinal odd order, are
+
+$$
+\begin{aligned}
+R_0&=(\operatorname{diag}(1,0),0,0,0),&
+R_1&=(0,\operatorname{diag}(1/3,0),2/3,0),\\
+R_2&=(\operatorname{diag}(0,1/3),0,0,2/3),&
+R_3&=(0,\operatorname{diag}(0,1),0,0).
+\end{aligned}
+$$
+
+Set $\lambda=Y/Y_a$ and prepare $A_k(y)=(1-\lambda)R_k+\lambda A_k^a$. Increasing $c$ enlarges both ends of the exact physical interval, so all old $p$ remain admissible. At fixed $p$ the target same-parity corners are affine in $Y$ and the Bernstein weights are unchanged. The $R_k$ reproduce those corners at $Y=0$. Therefore both corner deviations scale exactly by $\lambda$, preserving polar equality.
+
+Put $t=xz$, $B_1=\left[\begin{smallmatrix}\sqrt3x^2&0\\2t&\sqrt3z^2\end{smallmatrix}\right]$ and $C=\left[\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right]$. The actual top off-block is $B=yB_1+y^3C$ and $G=U^{\mathsf T}B>0$. At every faithful node $Y<t$,
+
+$$
+\frac{d}{dy}\frac{G(y)}{y^2}
+=-\frac{U^{\mathsf T}(B_1-YC)}Y.
+$$
+
+The matrix $U^{\mathsf T}(B_1-YC)$ is symmetric, has trace $\ell=\sqrt{a^2+b_{\rm rot}^2}>0$, and determinant $(3t-Y)(t+Y)>0$. Thus the derivative is negative definite. Separately, the actual off-block determinant is $\det B=y^2(t-Y)(3t+Y)>0$. These are different determinants. In the weighted lower spin, $G=2(t-Y)y$ and $(G/y^2)'=-2t/y^2-2<0$. Hence $G(y)\succeq\lambda G(y_a)$ in both spins. The old inequalities $G(y_a)\succeq\pm D_O(y_a)$ therefore imply $G(y)\succeq\pm D_O(y)$ for the scaled deviations. The exact face test of §158 proves the claim. This argument transports recovered-floor attainment only; an arbitrary source-error bound does not follow because the source count law changes. The [transition companion][cap-transition] supplies the complete construction.
+
+**Corollary 157.2 (Three-node terminal interval with strict actual source slack).** For every $q\in[q_0,1)$ there is a decoder common to $p=97/200,1/2,103/200$ with both recovered floors and strict source slack at each node.
+
+*Proof.* In Proposition 157.1 use the exact rows of Theorem 151.1 at $y_a=1/8$, $Y_a=1/64$. All three $p$ remain strictly physical. The $R_k$ reconstruct every actual source exactly. The certified rowwise bound $B_*=115277457/1000900000<3/25$ therefore gives source error at most $\lambda B_*$ under every actual source count law, whereas the recovered floor is at least $\lambda d(p,1/8)$. Each old floor exceeds $367/1000$, so the source margin exceeds $(247/1000)\lambda>0$. This margin may tend to zero as $q\uparrow1$; $q=1$ is excluded. The exact [interval proof][cap-interval] and its [independent audit][cap-interval-review] establish this source comparison without substituting recovered input weights for source weights.
+
+## 158. Explicit real-algebraic decision problem for the endpoint
+
+For clarity, here is a complete feasibility predicate $\Phi(c)$ on $0<c<1$. Existentially quantify $y>0$ with $4y^2+c^2=1$, three nodes
+
+$$
+\frac12-\frac{4c}{9}<p_1<p_2<p_3<\frac12+\frac c2,
+$$
+
+and four real Schur rows $A_k=(E_k,O_k,e_k,o_k)$, $k=0,1,2,3$, subject to the actual row conditions
+
+$$
+E_k,O_k\in\operatorname{Sym}_2(\mathbb R),\quad E_k,O_k\succeq0,\quad
+e_k,o_k\ge0,\quad \operatorname{Tr}E_k+\operatorname{Tr}O_k+e_k+o_k=1.
+$$
+
+The lower entries are in the ordinal order of $2\det(H)H$; physical parity differs there by an overall minus sign, which has no effect on conjugation. Reattaching the multiplicity state $I_2/2$ gives physical $8\times8$ rows. For each node set $x=1-p$, $z=p$, $t=xz$, $\delta=t-Y$, and form $W_E,W_O,w_e,w_o$ by averaging these four row components with $\binom3k x^{3-k}z^k$. The actual target data are
+
+$$
+\begin{aligned}
+E&=\begin{pmatrix}x^3&\sqrt3xY\\\sqrt3xY&xz^2+2zY\end{pmatrix},&
+O&=\begin{pmatrix}x^2z+2xY&\sqrt3zY\\\sqrt3zY&z^3\end{pmatrix},\\
+B&=\begin{pmatrix}\sqrt3x^2y&y^3\\2t y+y^3&\sqrt3z^2y\end{pmatrix},&
+(E_{\rm low},O_{\rm low},B_{\rm low})&=(2\delta x,2\delta z,2\delta y).
+\end{aligned}
+$$
+
+Introduce $\ell>0$ with $\ell^2=a^2+b_{\rm rot}^2$, where $a=\sqrt3(x^2+z^2)$, $b_{\rm rot}=2t$, and $M=\left[\begin{smallmatrix}a&-b_{\rm rot}\\b_{\rm rot}&a\end{smallmatrix}\right]$. Then $U=M/\ell$ is the actual right polar factor. Put $D_E=W_E-E$, $D_O=W_O-O$, $d_e=w_e-2\delta x$, and $d_o=w_o-2\delta z$. At each of the three nodes impose
+
+$$
+\ell^2D_E=MD_OM^{\mathsf T},\qquad
+M^{\mathsf T}B-\ell D_O\succeq0,\qquad M^{\mathsf T}B+\ell D_O\succeq0,
+\qquad d_e=d_o,\qquad 2\delta y\pm d_o\ge0.
+$$
+
+Every $2\times2$ PSD test, including each row test, means both diagonal entries are nonnegative and the determinant is nonnegative. All variables are real; $\sqrt3$ may equivalently be a quantified constant $s>0$, $s^2=3$. Thus this is a finite polynomial equation-and-inequality problem over real algebraic numbers, with no hidden norm or optimization oracle. All denominator clearings use positive $\ell$ or $\ell^2$. The strict physical node inequalities imply $\delta>0$ and retain $m>0$, not just the wider determinant-only interval.
+
+The constraints are necessary and sufficient. Count sufficiency and common Schur, parity and real averaging preserve feasibility for arbitrary physical complex decoders. In each spin the exact full-norm face condition is $D_E=UD_OU^{\mathsf T}$ and $G\succeq\pm D_O$, $G=U^{\mathsf T}B$. Rotating the even corner and taking the sum/difference basis splits the error into $G-D_O$ and $-(G+D_O)$, with scalar counterparts below. The resulting full norm is $d(p,y)=2\operatorname{Tr}G+4\delta y$ for each sign. Trace one is supplied by the rows. In particular, no row PSD condition, multiplicity, sign-block boundary, or distinct-support condition is discarded.
+
+Real quantifier elimination of $\Phi(c)$ yields its one-variable upper interval. Equivalently, determine the unique $0<c_{\rm cap}<1$ satisfying
+
+$$
+\forall c\,(0<c<c_{\rm cap}\Rightarrow\neg\Phi(c)),\qquad
+\forall c\,(c_{\rm cap}<c<1\Rightarrow\Phi(c)).
+$$
+
+Algebraic root isolation determines that endpoint, and evaluating $\Phi(c_{\rm cap})$ decides whether $A(q_{\rm cap})=3$ or $2$; recover $q_{\rm cap}>0$ from $q_{\rm cap}^2=c_{\rm cap}^3$. This is the explicit decision problem, not an executed quantifier elimination or a computed endpoint. Source inequalities are deliberately absent from $\Phi$: Theorem 155.1 classifies the recovered-floor cap.
+
+## 159. Independent low-q obstruction when the source is also bounded
+
+**Corollary 159.1 (Source obstruction under every actual source count law).** There exists $q_{\rm src}>0$ such that for $0<q<q_{\rm src}$ even one faithful support cannot admit a physical decoder with both recovered errors equal to their floor and actual source error at most that floor. This threshold need not be $q_{\rm cap}$ or $q_{\rm low}$.
+
+*Proof.* Along any hypothetical sequence $q_n\downarrow0$, the one-node midpoint limit used in Lemma 156.2 forces every limiting row into the span of the normalized even and odd cat vectors, each of which has amplitude $1/2$ on its four computational words. Let $\Pi$ be the rank-two projection onto this span. Every row has limiting $\Pi$ mass one, so every convex mixture of those rows has limiting $\Pi$ mass one, uniformly over its mixing law. This applies to each actual source count law $\operatorname{Bin}(3,(1-b_{{\rm src},n})/2)$, even when $b_{{\rm src},n}$ tends to a nonzero value or a faithful-domain boundary. Every computational diagonal of $\Pi$ is $1/4$, so $\operatorname{Tr}(\Pi P_b^{\otimes3})=1/4$ for every $-1\le b\le1$. The two-outcome measurement $(\Pi,I-\Pi)$ gives limiting full source norm at least $2(1-1/4)=3/2$, contradicting the recovered floor's limit one. The reductions contract source error too. This proves a uniform small-$q$ exclusion, separately from the source-unrestricted cardinality theorem; $3/2$ is a limiting bound, not a claimed finite-$q$ formula. See [proof.txt][cap-low] and [review §7][cap-low-review].
+
+## 160. Exact companions, attribution and verification boundary
+
+The nine complete supplied snapshots are retained byte-for-byte under [petz-three-copy-cap-transition-20261203](../petz-three-copy-cap-transition-20261203/). The following SHA-256 identities distinguish author proofs from independent audits; the packet's input manifest also records their original paths and byte lengths.
+
+| Exact companion | SHA-256 |
+| --- | --- |
+| [Interval proof][cap-interval] | `816c37f4e5647ff04287df5585b543f13ce15b9cc0fba44f94938abd37456bed` |
+| [Low-q proof][cap-low] | `4259b1742482b2145bb686c8bf71372059396aae5df048b0dbaf3ad05f18aef7` |
+| [Original two-node construction][cap-two] | `b999995b4ad13c5e8bd89164e60ac14392a402454e690d8ba007917eff9d74f6` |
+| [All-q two-node refinement][cap-allq] | `1081ca850d971eeb76c32f725fdcb6847143c39f5efbde4a95a9cd3d28f4a5fc` |
+| [Single-transition proof][cap-transition] | `8acab118f8edba9c9b14f1b61b9fe5e94e7df7a7d2d32bb0a8c82e647fdbe31e` |
+| [Interval audit][cap-interval-review] | `e91c9fd561b2ef5ed52f11fe819e9a19e6eddf868bf6e3f42d7a840ed138c2d5` |
+| [Low-q and original two-node audit][cap-low-review] | `b9425518a72141974f88d7ccb44cdfd812f65939a1b6c2371b36fa1c2c2048e1` |
+| [All-q allocation audit][cap-allq-review] | `14df35e22c900db71fb84a7f6ea9dc671cdeca3a9203aa0246fcfbcf6dcff1a5` |
+| [Transition audit][cap-transition-review] | `7c07e4978a4d516067dc9c278f26613afecbc5247627b24494c3559f1109e185` |
+
+The mathematical constructions are attributed to the five supplied author notes. The four supplied independent reviews approve, respectively, interval attainment with source slack; low-$q$ cardinality, two-node attainment and the separate source exclusion; the all-$q$ allocation (§2); and the single transition (§1). These are separate ordinary analytic judgments, not a new consensus or model-diversity claim. The all-$q$ audit's overall rejection concerns an out-of-packet centered $N=1$ scope statement, not its approved two-node result. Full audits are retained without extracting only favorable passages; their other subjects do not add claims or proof suites to this packet.
+
+For exactness, §157 distinguishes $\det B=y^2(t-Y)(3t+Y)$ from $\det[U^{\mathsf T}(B_1-YC)]=(3t-Y)(t+Y)$. The latter factors occur in the transition audit's line for $\det B$; the actual off-block has the former factors. Both are positive on the stated domain, so the monotonicity proof and classification are unaffected. The original audit bytes remain unchanged. Earlier unresolved closing remarks in the low-$q$ and two-node notes are advanced by the later supplied results, rather than edited retrospectively.
+
+This is repo-derived ordinary mathematics, with no literature-priority claim. Skill context is the caller's `consensus-rnd:sshx` implementation carrier, using the local Theory volume template and intake instructions read-only. One Codex drafting seat assembled this append serially from the supplied proofs and independent terminal audits; no nested worker or fresh review seat was created, no new Pro call was made, and no Pro approval is inferred. The reviews identify their own exact main-repository Petz-definition pins, including `104ced6408e43bb25088d8a7e7a77d17202adc35`, and Theory #251's physical reduction. Those reads supply implementation context, not a Lean proof of the new statements. The exact certificates for §§151 and 153 remain the predecessor's dependencies and attribution.
+
+This local draft performs no ingestion, build, Git write, remote write, Lean/kernel verification or freezing. No new native ATOM IDs, integration commit or formal acceptance are claimed. The inherited [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285) queue, including its [#251 progress record](https://github.com/the-omega-institute/trureturing-requests/issues/1285#issuecomment-7359527967) and [#256 progress update](https://github.com/the-omega-institute/trureturing-requests/issues/1285#issuecomment-7361872359), remains open. The exact endpoint and endpoint inclusion, higher-copy sharp caps, the earlier unresolved leading coefficients and unrestricted ordinary Petz $C(2)=6$ remain outstanding. Source-constrained cap classification away from the stated low-$q$ exclusion and high-$q$ witness is not supplied. The separate quartic, cubic and coherent/Gaussian suites are outside this append. Mathematical scope belongs to the user and integration to the caller.
+
+[cap-interval]: ../petz-three-copy-cap-transition-20261203/three-support-interval-attainment.txt
+[cap-low]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/proof.txt
+[cap-two]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/two-support-attainment.txt
+[cap-allq]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/all-q-two-support-attainment.txt
+[cap-transition]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/single-algebraic-cap-transition.txt
+[cap-interval-review]: ../petz-three-copy-cap-transition-20261203/interval-and-stability-referee/review.txt
+[cap-low-review]: ../petz-three-copy-cap-transition-20261203/low-q-three-support-obstruction/review/review.txt
+[cap-allq-review]: ../petz-three-copy-cap-transition-20261203/low-q-excess-and-centered-referee/review.txt
+[cap-transition-review]: ../petz-three-copy-cap-transition-20261203/transition-and-gaussian-referee/review.txt
+
+## 追加锚（本行以下为增补区）

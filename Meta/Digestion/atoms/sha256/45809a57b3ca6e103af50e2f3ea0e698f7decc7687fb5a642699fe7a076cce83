@@ -1,0 +1,10 @@
+**Theorem 155.1 (Unique algebraic support-cap transition).** For every $0<q<1$, $A(q)\in\{2,3\}$, and $A(q)$ is nondecreasing. There is a unique real algebraic number
+
+$$
+0<q_{\rm cap}\le q_0:=\left(\frac{\sqrt{15}}4\right)^{3/2}<1
+$$
+
+such that $A(q)=2$ for $0<q<q_{\rm cap}$ and $A(q)=3$ for $q_{\rm cap}<q<1$. At $q_{\rm cap}$ the value is either two or three. For every $q\in[q_0,1)$, the same three probabilities $97/200,1/2,103/200$ admit one decoder with both recovered floors and strict actual source slack at every node. The exact value of $q_{\rm cap}$ and its endpoint inclusion have not been computed; §158 gives the explicit algebraic decision problem.
+
+*Proof.* Theorem 153.1 gives $A(q)\le3$. Section 156 proves attainment of two at every faithful $q$ and excludes three on a nonempty initial interval. Section 157 transports recovered-floor attainment upward in $q$ and supplies the stated terminal interval, including its source comparison. The exact three-node feasibility set in §158 is semialgebraic in $c$ and is an upper interval, empty near zero and containing $\sqrt{15}/4$. Its unique lower endpoint $c_{\rm cap}>0$ is algebraic. Since $q_{\rm cap}^2=c_{\rm cap}^3$ with $q_{\rm cap}>0$, the asserted classification and algebraicity follow. Distinct nodes can coalesce in a limit, so no endpoint inclusion follows from compactness alone.
+

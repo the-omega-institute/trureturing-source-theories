@@ -1,0 +1,24 @@
+**Proposition 157.1 (Monotonicity for the actual recovered-floor problem).** If one decoder attains both recovered floors at a finite set of physical faithful probabilities at $q_a$, then for every $q_a\le q<1$ one physical decoder attains both floors at those same probabilities. Its rows and the physical $m$ coordinates may change with $q$.
+
+*Proof.* Write $Y_a=y(q_a)^2>0$, and let $A_k^a$ be reduced density rows. Let $R_k$ be the normalized computational weight-$k$ projections. Their exact array coordinates, in top even, top odd, lower ordinal even, lower ordinal odd order, are
+
+$$
+\begin{aligned}
+R_0&=(\operatorname{diag}(1,0),0,0,0),&
+R_1&=(0,\operatorname{diag}(1/3,0),2/3,0),\\
+R_2&=(\operatorname{diag}(0,1/3),0,0,2/3),&
+R_3&=(0,\operatorname{diag}(0,1),0,0).
+\end{aligned}
+$$
+
+Set $\lambda=Y/Y_a$ and prepare $A_k(y)=(1-\lambda)R_k+\lambda A_k^a$. Increasing $c$ enlarges both ends of the exact physical interval, so all old $p$ remain admissible. At fixed $p$ the target same-parity corners are affine in $Y$ and the Bernstein weights are unchanged. The $R_k$ reproduce those corners at $Y=0$. Therefore both corner deviations scale exactly by $\lambda$, preserving polar equality.
+
+Put $t=xz$, $B_1=\left[\begin{smallmatrix}\sqrt3x^2&0\\2t&\sqrt3z^2\end{smallmatrix}\right]$ and $C=\left[\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right]$. The actual top off-block is $B=yB_1+y^3C$ and $G=U^{\mathsf T}B>0$. At every faithful node $Y<t$,
+
+$$
+\frac{d}{dy}\frac{G(y)}{y^2}
+=-\frac{U^{\mathsf T}(B_1-YC)}Y.
+$$
+
+The matrix $U^{\mathsf T}(B_1-YC)$ is symmetric, has trace $\ell=\sqrt{a^2+b_{\rm rot}^2}>0$, and determinant $(3t-Y)(t+Y)>0$. Thus the derivative is negative definite. Separately, the actual off-block determinant is $\det B=y^2(t-Y)(3t+Y)>0$. These are different determinants. In the weighted lower spin, $G=2(t-Y)y$ and $(G/y^2)'=-2t/y^2-2<0$. Hence $G(y)\succeq\lambda G(y_a)$ in both spins. The old inequalities $G(y_a)\succeq\pm D_O(y_a)$ therefore imply $G(y)\succeq\pm D_O(y)$ for the scaled deviations. The exact face test of §158 proves the claim. This argument transports recovered-floor attainment only; an arbitrary source-error bound does not follow because the source count law changes. The [transition companion][cap-transition] supplies the complete construction.
+
