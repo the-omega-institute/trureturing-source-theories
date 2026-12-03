@@ -1,0 +1,91 @@
+**APPROVE** [physical-hermite-lifting.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/cap-endpoint-20261203/physical-hermite-lifting.txt) as written: its strict-slack lifting theorem and weak-PSD necessity statement are valid. The row hypothesis can be weakened, and the right boundary can be excluded more sharply.
+
+I checked against the [literal Schur/polar formulas](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/three-copy-upper-four.txt:13) and [physical equality/PSD criterion](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/low-q-three-support-obstruction/single-algebraic-cap-transition.txt:24).
+
+1. **The correction respects the physical trace and sign map.**
+
+   Write \(Z=W_O-O\), \(G=U^TB\). The prescribed correction satisfies
+   \[
+   F_{\rm new}
+   =F-\frac F2-U\frac{U^TFU}{2}U^T=0,
+   \qquad
+   \operatorname{Tr}(R_E+R_O)=0
+   \]
+   separately in each spin. The low-spin coordinates are **total multiplicity masses**; their physical lift divides them by two. Using those masses, the trace preservation is exact.
+
+   After rotating the even corner and taking sums/differences, the error blocks are \(G-Z\) and \(-G-Z\). Thus the actual conditions \(G\pm Z\succeq0\) give the full trace-norm floors. No additional trace equation is missing: normalization and \(F=0\) imply \(\sum_{\rm spins}\operatorname{Tr}Z=0\).
+
+2. **All collision patterns and arbitrary spacings are covered.**
+
+   | Multiplicities | Required contact data, in both spins |
+   |---|---|
+   | \(1+1+1\) | \(F=0\) at three different centers |
+   | \(2+1\), including either ordering | \(F=F'=0\) at the double center; \(F=0\) at the other |
+   | \(3\) | \(F=F'=F''=0\) at the common center |
+
+   For distinct nodes \(u_1,u_2,u_3\), the exact interpolant is
+   \[
+   Q(p)=R(u_1)+R[u_1,u_2](p-u_1)
+       +R[u_1,u_2,u_3](p-u_1)(p-u_2).
+   \]
+   Divided differences extend continuously to every configuration above. Their limiting interpolant has three zero Hermite conditions, hence is zero. This proves coefficient convergence without a spacing-ratio assumption.
+
+   The normalization is also correct: the second divided difference uses ordinary simplex area, giving \(R''(r)/2\) when all nodes coincide.
+
+   Explicitly, if \(Q=C_0+C_1p+C_2p^2\), the four cubic Bernstein row corrections are
+   \[
+   C_0,\quad C_0+\frac{C_1}{3},\quad
+   C_0+\frac{2C_1+C_2}{3},\quad C_0+C_1+C_2.
+   \]
+   Each has trace zero and tends to zero.
+
+   The converse remains valid when \(c_n\to c\in(0,1)\): row compactness gives convergence of the required derivatives, so entrywise Rolle yields exactly these contact orders. The divisibility formulation correctly requires **both spin trace polynomials and the top traceless polynomial**. Indeed \(P=(a-ib)u(F)\), with a nonvanishing factor, so contact orders agree.
+
+3. **The closed boundaries behave differently.**
+
+   Put
+   \[
+   L=\frac12-\frac{4c}{9},\qquad H=\frac12+\frac c2,\qquad
+   \delta=p(1-p)-y^2.
+   \]
+   Then
+   \[
+   \delta(L)=\frac{17c^2}{324}>0,\qquad \delta(H)=0.
+   \]
+   The formula for \(U\) is analytic at both endpoints.
+
+   At \(L\), the target remains positive definite. The strict lifting argument therefore extends to centers at \(L\), with nearby nodes chosen inside \(I_c\). Boundary-only attainment still does not establish attainment at an allowed support.
+
+   **At \(H\), no weak three-node Hermite limit is possible.** The low-spin target and \(G_{\rm low}\) vanish there. Equality and the weak sign inequalities force both low-spin output masses to vanish. Since every Bernstein weight at \(H\) is positive, every preparation row has zero low-spin masses.
+
+   Consequently,
+   \[
+   F_{\rm low}(p)=-2\delta(p)(1-2p),\qquad
+   F_{\rm low}'(H)=-2c^2\ne0.
+   \]
+   Thus \(H\) cannot have multiplicity at least two. Any other contact must be \(p=1/2\), where the required slack becomes
+   \[
+   G_{\rm low}+Z_{\rm low}
+   =\frac{c^2}{4}(2y-1)<0.
+   \]
+   Hence \(H\) cannot coexist with another contact either. This exhausts all three-node patterns containing the right endpoint.
+
+   Therefore the unresolved support-boundary mechanism is the **left** endpoint. Positive separation alone still does not exclude it.
+
+4. **Three strictly positive rows suffice; four are unnecessary.**
+
+   Keep any one PSD row unchanged and correct only the other three, assumed positive definite. Any three cubic Bernstein basis functions have an invertible confluent interpolation map at three conditions in \((0,1)\), counted with multiplicity.
+
+   To see this, set \(t=p/(1-p)>0\). After removing \((1-p)^3\), their span consists of polynomials with three selected monomials. A nonzero such polynomial has at most two positive roots counted with multiplicity, by Descartes’ rule. Thus the confluent map is injective and invertible. Continuous divided-difference interpolation then gives corrections tending to zero for arbitrary spacings.
+
+   This proves a genuine weakening: **one row may be singular, and its entire kernel is preserved exactly.**
+
+   For more singular rows, kernel preservation needs a solvability check. If \(P_k\) projects onto the support of row \(A_k\), restrict corrections to
+   \[
+   D_k=P_kD_kP_k,\qquad \operatorname{Tr}D_k=0.
+   \]
+   Surjectivity of the resulting equality map onto the prescribed Hermite data is a sufficient condition for lifting, retaining strict sign slacks. Kernel preservation alone does not imply that surjectivity.
+
+   Merely preserving zero quadratic forms is insufficient: \(\begin{pmatrix}1&\varepsilon\\ \varepsilon&0\end{pmatrix}\) is indefinite. The full constraint \(D_k\ker A_k=0\), including cross terms, matters.
+
+No builds, publication, or file changes were performed. No worktree or temporary artifacts were created.

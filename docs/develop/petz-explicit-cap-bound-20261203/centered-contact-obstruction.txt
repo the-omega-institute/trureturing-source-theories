@@ -1,0 +1,38 @@
+An explicit obstruction to centered three-node contact in the ordinary Petz experiment
+
+Use the actual N=3 faithful flag family and recovered-floor criterion in the adjacent single-algebraic-cap-transition.txt. Set c=q^(2/3), y=sqrt(1−c²)/2. Suppose c_n→c in (0,1), and for each n one physical decoder hits both recovered floors at three distinct faithful supports, all converging to 1/2. Then necessarily
+    3(1−c²)² ≤ 32c².
+In particular no such centered coalescence occurs for c²<(19−4sqrt(22))/3, about 0.07944. The condition refers to coalescence at the center. Distinct finite-spaced nodes and off-center coalescence can still determine the global threshold.
+
+1. Contact conditions and the allowed reflection.
+
+Use the physical count/Schur/parity/real reduction in three-copy-upper-four.txt. Pass to limiting density rows. For each spin set F(p)=(W_E−E)−U(p)(W_O−O)U(p)^T. The equations F=0 at the three distinct nodes imply F=F'=F''=0 at 1/2 by applying Rolle entrywise and taking limits. All functions are smooth jointly near the center because the explicit polar rotation is smooth. The limiting sign-block inequalities at 1/2 pass by continuity. The limiting rows may then be averaged with their reflected counterparts under p↦1−p and the common bit flip, because this preserves the exact saturation equations (including the full second jet), positivity of the preparation rows and the center sign inequalities. More explicitly, if J reverses the two weights in the top corners, the bit flip takes even and odd corners to one another by J, takes A_k to reflected A_(3−k), and U(p)J is a symmetric orthogonal matrix with U(1−p)=U(p). The reflected F is −S(p)F(1−p)S(p) with S=UJ. Its full second jet vanishes when the original jet vanishes. At the center the reflected sign inequalities are just a conjugation of the original pair. In the low spin both corners are scalars and the same statement uses S=1.
+
+Write h=p−1/2 and use the real orthonormal top-even basis with columns (1,sqrt(3))/2 and (−sqrt(3),1)/2. Let A_k^E have diagonal entries a_k,d_k and off-diagonal entry r_k in this basis. Let A,D be the two diagonal entries of W_E at the center and L the low-even mass there. Reflection gives A+D+L=1/2. In this basis S(0)=diag(1,−1), S'(0)=0, S''(0) has off-diagonal entries −4sqrt(3) and zero diagonal. Hence F(0)=0 forces the off-diagonal entry of W_E(0) to be zero, as E(0) is diagonal.
+
+2. Exact second derivative.
+
+Let Delta(h)=W_E(h)−E(h). Reflection and target symmetry give F(h)=Delta(h)−S(h)Delta(−h)S(h). The two diagonal entries of E(0) are M=1/2−3c²/8 and m=c²/8, and E''(0) has off-diagonal −sqrt(3). These identities follow by substituting x=1/2−h, z=1/2+h and Y=y² into
+    E=[[x³,sqrt(3)xY],[sqrt(3)xY,xz²+2zY]], 
+    S=U J with U=[[a,−b],[b,a]]/sqrt(a²+b²),
+    a=sqrt(3)(x²+z²), b=2xz.
+The second derivative of the off-diagonal entry of F is
+    2 Delta_12''(0)+4sqrt(3)[(A−M)−(D−m)].
+Use the four Bernstein weights b_k(p)=binom(3,k)(1−p)^(3−k)p^k, with center values (1,3,3,1)/8 and second derivatives (3,−3,−3,3). Writing B_e=r_0+r_3 and B_m=r_1+r_2 for the sums of row off-diagonal entries, center vanishing gives B_e+3 B_m=0. Thus W_E,12''(0)=4 B_e. Substituting into F''(0)=0 gives
+    4 B_e = −sqrt(3)[c²+2(A−D)].
+
+3. Actual positivity and the obstruction.
+
+For the center sign inequalities, the transported top polar positive factor B U^T is diagonal in the stated even basis, with entries y(y²+3/4) and y(1/4−y²). In the low spin the positive factor is 2(1/4−y²)y. The center target low-even mass is c²/4. Testing the sign inequalities on the respective basis vectors and using y≤1/2 gives
+    D ≤ c²/8+y c²/4 ≤ c²/4,
+    L ≤ c²/4+y c²/2 ≤ c²/2.
+Consequently c²+2(A−D)=1+c²−4D−2L≥1−c².
+
+Define A_e=a_0+a_3, A_m=a_1+a_2, D_e=d_0+d_3, D_m=d_1+d_2. Row PSD gives |B_e|≤sqrt(A_e D_e), |B_m|≤sqrt(A_m D_m). Since B_e=−3B_m, Cauchy–Schwarz yields
+    2 |B_e| ≤ sqrt(A_e D_e)+3 sqrt(A_m D_m)
+              ≤ sqrt((A_e+3A_m)(D_e+3D_m))=8 sqrt(A D).
+Combine with the contact equation and A≤1/2:
+    sqrt(3)(1−c²) ≤ 4|B_e| ≤ 16 sqrt(A D) ≤ 4sqrt(2)c.
+Squaring on c∈(0,1) gives the claimed necessary inequality. One stronger bound before rounding uses D≤c²(1+2y)/8 and L≤c²(1+2y)/4, yielding 3(1−2yc²)²≤16c²(1+2y).
+
+Scope. The actual rows, trace floors and faithful support quantifiers come from the same Petz family. The result excludes one class of candidate endpoint mechanisms with an explicit positive lower bound. It does not locate the global threshold.

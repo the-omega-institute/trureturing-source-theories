@@ -1,0 +1,25 @@
+**Lemma 162.1 (Necessary weak Hermite data and the asymmetric boundary).** Suppose $c_n\to c\in(0,1)$ and attaining triples of distinct faithful nodes converge, clusterwise, with multiplicities $m_i$ summing to three. There are limiting trace-one PSD rows satisfying $F^{(k)}(r_i)=0$ for $k<m_i$ and weak sign slacks at each center, with $r_i\in\overline I_c$. No center can be the right endpoint $H=1/2+c/2$. The left endpoint $L=1/2-4c/9$ is not excluded by this argument. If all three limiting nodes are distinct and lie in $I_c$, the limiting rows attain there; positive separation alone does not ensure that interior condition.
+
+*Proof.* Compactness of the four density rows gives a convergent subsequence. The literal polar rotation and target blocks are analytic through both endpoints, jointly with $c$ near the specified limit. Their derivatives converge locally. Entrywise Rolle within each cluster gives exactly the stated orders, and continuity gives weak sign inequalities. In polynomial coordinates the top trace, top traceless and low-spin trace equality polynomials must all be divisible by $\prod_i(p-r_i)^{m_i}$. Clearing the positive polar denominator in the top traceless equation preserves these orders; neither spin trace equation may be omitted.
+
+For the boundary distinction put $\delta=p(1-p)-y^2$. Direct substitution gives
+
+$$
+\delta(L)=\frac{17c^2}{324}>0,\qquad \delta(H)=0.
+$$
+
+At $H$ the low-spin target and $G_{\rm low}$ vanish. Equality and both weak sign inequalities force both output low-spin masses to vanish there. Every Bernstein weight at $H\in(0,1)$ is positive, so every row has zero masses in both lower corners. Consequently, for all $p$,
+
+$$
+F_{\rm low}(p)=-2\delta(p)(1-2p),\qquad
+F'_{\rm low}(H)=-2c^2\ne0.
+$$
+
+Thus a contact at $H$ cannot have multiplicity at least two. A different contact in $[L,H)$ must be $p=1/2$, since $\delta>0$ there. At that center, however,
+
+$$
+G_{\rm low}+Z_{\rm low}=\frac{c^2}{4}(2y-1)<0,
+$$
+
+contradicting the weak sign test. Every pattern of three limiting nodes containing $H$ is excluded. At $L$ the target remains positive definite; the strict lifting proof also works for centers at $L$ when nearby nodes are chosen inside $I_c$. Weak left-boundary or collision feasibility alone supplies neither strict lifting nor attainment at an allowed support. These conclusions and the boundary calculation are in the [Hermite audit][endpoint-hermite-review].
+

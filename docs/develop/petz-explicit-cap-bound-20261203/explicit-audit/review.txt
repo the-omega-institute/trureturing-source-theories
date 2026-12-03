@@ -1,0 +1,76 @@
+**1. APPROVE — the recovered-only construction and strict bound in [explicit-upper-bound.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/cap-endpoint-20261203/explicit-upper-bound.txt:3).**
+
+Independent exact arithmetic verifies all sixteen rational entries, all four row traces equal to one, strict positivity, and the stated determinants:
+\[
+\frac{37}{40000},\quad\frac{83}{562500},\quad
+\frac{287}{375000},\quad\frac{293}{1000000}.
+\]
+The weighted values are
+\[
+(A,D,L)=\left(\frac{811}{2000},\frac{63}{2000},\frac{63}{1000}\right),
+\]
+and every claimed weighted identity holds, including
+\[
+w\!\cdot r=0,\quad
+(v\!\cdot a,v\!\cdot d,v\!\cdot l)=(0,-7/100,-7/100),\quad
+4(r_0+r_3)=-111/125=-[z+2(A-D)].
+\]
+
+Direct multiplication of the literal \(8\times8\) tensor cube gives the top symmetric block and **two** low-spin blocks \(\delta H_+\), where \(\delta=p(1-p)-y^2\). At the center:
+
+- Both left and right top polar positive factors, in their respective transported bases, are
+  \[
+  \operatorname{diag}\!\left(y(y^2+3/4),\,yz/4\right).
+  \]
+- Each physical low-spin copy has polar factor \(yz/4\); their multiplicity-weighted factor is \(yz/2\). Thus each listed low mass must be spread as \(l_k/2\) per copy.
+
+Independent differentiation verifies \(F(0)=F'(0)=F''(0)=0\) in both spins. The minimum sign slacks in the large-top, small-top and weighted-low directions are respectively
+\[
+\frac{193\sqrt{86}-168}{4000},\qquad
+\frac{7\sqrt{86}-56}{4000},\qquad
+\frac{7\sqrt{86}-56}{2000},
+\]
+all strictly positive.
+
+The [Hermite lifting argument](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/cap-endpoint-20261203/physical-hermite-lifting.txt:7) is valid: divided differences extend continuously through collisions without a spacing-ratio assumption. The limiting interpolation polynomial is zero, and conversion to cubic Bernstein coefficients gives corrections tending to zero. The paired correction has zero combined trace in each spin, preserving normalization.
+
+The strict \(q\) argument also holds. After choosing one distinct interior triple, its interpolation operator is fixed and continuous in \(q\); the repair vanishes at \(q_0\). Strict row positivity, sign positivity and faithful-domain inclusion persist for some \(q<q_0\). Consequently,
+\[
+q_*<(7/50)^{3/4}\approx0.228873771793177.
+\]
+I also verified the polar-matrix determinant and positivity used by the cited upward transport.
+
+**2. APPROVE — the source-constrained obstruction at the center and its neighborhood extension in [§4](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-two-support-rigidity-20261203/cap-endpoint-20261203/explicit-upper-bound.txt:34).**
+
+The correct source count parameter is
+\[
+t=\frac{1-b}{2}
+ =\frac12+\frac{p-\frac12}{c},
+\qquad b=\frac{1-2p}{c}.
+\]
+Thus recovered outputs use \(\operatorname{Bin}(3,p)\), while source outputs use \(\operatorname{Bin}(3,t)\). These coincide at \(p=1/2\). Count reduction remains exact for both because their conditional distributions given the count are uniform.
+
+The source-error contractions are justified as follows:
+
+- Flag removal and Schur compression contract source error; their reconstruction maps recover the source target exactly.
+- Permutation averaging and physical parity averaging fix the source at every support.
+- Rowwise complex-conjugate averaging contracts source error because the source is real. This constructs valid preparation rows; it does not require conjugation to be a quantum channel.
+- Bit-flip/count-reflection averaging preserves the source error bound **at the center**, where both the source and its count law are invariant. Pointwise contraction away from the center is not established by that symmetry.
+
+At the center the resulting inequalities give
+\[
+2A\ge1-\frac{3z}{2}.
+\]
+The physical rank-two projector has source mass \(1/4\), so every original decoder attaining both recovered floors satisfies
+\[
+\text{source error}\ge\frac32-3z=\frac{27}{25}>1.
+\]
+The actual center recovered floor, independently calculated with both multiplicities, is
+\[
+d_3(1/2)=\frac{107\sqrt{86}}{1000}
+ \approx0.992277179018.
+\]
+
+The neighborhood extension correctly uses compactness rather than off-center bit-flip averaging. Four density rows form a compact set, and both outputs depend continuously on those rows and their respective count weights. A counterexample sequence approaching the center would therefore yield a center decoder contradicting the strict bound above.
+
+No mathematical revision is required for either judgment. No builds, publication, file changes or new worktrees were performed.

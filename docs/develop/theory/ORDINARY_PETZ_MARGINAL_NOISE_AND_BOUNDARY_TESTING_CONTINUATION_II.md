@@ -1448,3 +1448,233 @@ This local draft performs no ingestion, build, Git write, remote write, Lean/ker
 [cap-transition-review]: ../petz-three-copy-cap-transition-20261203/transition-and-gaussian-referee/review.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 161. Strict Hermite contact lifts to physical three-support attainment
+
+This batch follows §160 at merged Theory `dev` revision `8e367882dc2c5353d4f458d5bf800d5b3312bcee` (Theory #258). All predecessor bytes, numbering, attribution and writing-time statements remain unchanged. The threshold $q_*$ below is $q_{\rm cap}$ of Theorem 155.1. The exact threshold and its endpoint inclusion remain open.
+
+Use the actual ordinary Petz family of §§155 and 158, with $N=3$, $0<q<1$, $c=q^{2/3}$ and $y=\sqrt{1-c^2}/2$. Its literal physical faithful interval is
+
+$$
+I_c=\left(\frac12-\frac{4c}{9},\frac12+\frac c2\right),
+\qquad 0<m<\frac{17}{6},\qquad
+m=\frac43+\frac{3(p-1/2)}c.
+$$
+
+There are four normalized real parity-reduced Schur preparation rows. Their lower-spin coordinates are total multiplicity masses: the physical lift divides each such mass by two, restoring the two identical low-spin copies. In each spin write
+
+$$
+F=(W_E-E)-U(W_O-O)U^{\mathsf T},\qquad
+Z=W_O-O,\qquad G=U^{\mathsf T}B.
+$$
+
+Here $U,E,O,B$ are the literal matrices of §158; $U=1$ in the scalar low spin. The physical face criterion is $F=0$ and $G\pm Z\succeq0$ in both spins, together with the actual row positivity and trace-one constraints. Every error is a full trace norm and $d(p,y)=\|T_+-T_-\|_1/2$ is the recovered floor. One decoder serves both labels and all chosen supports.
+
+**Theorem 161.1 (Strict physical Hermite lifting).** Fix $c\in(0,1)$. Let different centers $r_i\in I_c$ have positive integer multiplicities $m_i$ summing to three. Suppose four trace-one preparation rows are positive definite, $F^{(k)}(r_i)=0$ for $0\le k<m_i$ in both spins, and both sign slacks $G\pm Z$ are positive definite at every center. Then every sufficiently close placement of three distinct faithful nodes, with $m_i$ nodes near $r_i$, admits one physical decoder attaining both recovered floors at all three nodes. The corrections to its four rows tend to zero as the nodes approach their centers, without a spacing-ratio assumption.
+
+*Proof.* In each spin prescribe analytic output corrections
+
+$$
+R_E(p)=-F(p)/2,\qquad R_O(p)=U(p)^{\mathsf T}F(p)U(p)/2.
+$$
+
+They enforce equality exactly and preserve the combined spin trace. Their derivatives through order $m_i-1$ vanish at $r_i$. Interpolate each entry of the combined correction array at the distinct nodes $u_1,u_2,u_3$ by
+
+$$
+Q(p)=R(u_1)+R[u_1,u_2](p-u_1)
++R[u_1,u_2,u_3](p-u_1)(p-u_2).
+$$
+
+Divided differences extend continuously through every partially repeated configuration. The first difference is an average of $R'$, and the second is the integral of $R''$ over the unit two-simplex with its ordinary area measure; at a triple collision its value is $R''(r)/2$. The limiting degree-at-most-two interpolant has the zero Hermite data at the centers. Uniqueness follows because the difference of two such interpolants is divisible by $\prod_i(p-r_i)^{m_i}$, of degree three. Thus the limiting polynomial is zero, even for arbitrarily uneven spacings. Equivalently, pass the Newton form to the limit and use entrywise Rolle within each cluster.
+
+For $Q=C_0+C_1p+C_2p^2$, its cubic Bernstein row corrections are
+
+$$
+C_0,\quad C_0+C_1/3,\quad
+C_0+(2C_1+C_2)/3,\quad C_0+C_1+C_2.
+$$
+
+All tend to zero. The combined trace polynomial vanishes at three distinct nodes and has degree at most two, so every row correction has trace zero. Strict row positivity and the sign slacks persist by continuity. Equality is exact at the new nodes, so the physical face criterion gives both original full-norm floors. This is an interpolation of actual decoder rows, including the weighted lower spin. See the [author proof][endpoint-hermite] and [independent audit][endpoint-hermite-review].
+
+**Corollary 161.2 (One singular row may be fixed).** Theorem 161.1 remains valid if any one row is merely PSD and is held exactly unchanged, while the other three rows and all center sign slacks are positive definite. In particular the entire kernel of the fixed row is preserved.
+
+*Proof.* Use only the three Bernstein columns corresponding to the positive rows. Any three cubic Bernstein functions form an invertible confluent interpolation system for three conditions, counted with multiplicity, at points of $(0,1)$. Indeed, after setting $t=p/(1-p)>0$ and dividing out $(1-p)^3$, their span consists of three selected monomials. Descartes' rule bounds the positive zeros of a nonzero member by two, counted with multiplicity. Three zero conditions therefore force the function to vanish. In divided-difference coordinates the interpolation matrix has a continuous invertible limit for each allowed collision pattern. The data from the preceding proof tend to zero in these coordinates, so the three row corrections tend to zero. Applying the same invertible map to their combined traces shows that each is trace zero. The fourth row receives no correction; strict positivity of the other rows and sign slacks persists. This is the weakening proved in the [Hermite audit][endpoint-hermite-review]. No assertion for two or more singular rows follows from kernel preservation alone.
+
+## 162. Weak limiting contacts and exclusion of the right boundary
+
+**Lemma 162.1 (Necessary weak Hermite data and the asymmetric boundary).** Suppose $c_n\to c\in(0,1)$ and attaining triples of distinct faithful nodes converge, clusterwise, with multiplicities $m_i$ summing to three. There are limiting trace-one PSD rows satisfying $F^{(k)}(r_i)=0$ for $k<m_i$ and weak sign slacks at each center, with $r_i\in\overline I_c$. No center can be the right endpoint $H=1/2+c/2$. The left endpoint $L=1/2-4c/9$ is not excluded by this argument. If all three limiting nodes are distinct and lie in $I_c$, the limiting rows attain there; positive separation alone does not ensure that interior condition.
+
+*Proof.* Compactness of the four density rows gives a convergent subsequence. The literal polar rotation and target blocks are analytic through both endpoints, jointly with $c$ near the specified limit. Their derivatives converge locally. Entrywise Rolle within each cluster gives exactly the stated orders, and continuity gives weak sign inequalities. In polynomial coordinates the top trace, top traceless and low-spin trace equality polynomials must all be divisible by $\prod_i(p-r_i)^{m_i}$. Clearing the positive polar denominator in the top traceless equation preserves these orders; neither spin trace equation may be omitted.
+
+For the boundary distinction put $\delta=p(1-p)-y^2$. Direct substitution gives
+
+$$
+\delta(L)=\frac{17c^2}{324}>0,\qquad \delta(H)=0.
+$$
+
+At $H$ the low-spin target and $G_{\rm low}$ vanish. Equality and both weak sign inequalities force both output low-spin masses to vanish there. Every Bernstein weight at $H\in(0,1)$ is positive, so every row has zero masses in both lower corners. Consequently, for all $p$,
+
+$$
+F_{\rm low}(p)=-2\delta(p)(1-2p),\qquad
+F'_{\rm low}(H)=-2c^2\ne0.
+$$
+
+Thus a contact at $H$ cannot have multiplicity at least two. A different contact in $[L,H)$ must be $p=1/2$, since $\delta>0$ there. At that center, however,
+
+$$
+G_{\rm low}+Z_{\rm low}=\frac{c^2}{4}(2y-1)<0,
+$$
+
+contradicting the weak sign test. Every pattern of three limiting nodes containing $H$ is excluded. At $L$ the target remains positive definite; the strict lifting proof also works for centers at $L$ when nearby nodes are chosen inside $I_c$. Weak left-boundary or collision feasibility alone supplies neither strict lifting nor attainment at an allowed support. These conclusions and the boundary calculation are in the [Hermite audit][endpoint-hermite-review].
+
+## 163. Necessary cuts for centered three-node contact
+
+**Proposition 163.1 (Centered obstruction and stronger checked cut).** Suppose $c_n\to c\in(0,1)$ and attaining triples of arbitrary distinct faithful nodes all converge to $1/2$. Set $C=c^2$ and $y=\sqrt{1-C}/2$. Then necessarily
+
+$$
+3(1-C)^2\le32C,
+\qquad
+3(1-2yC)^2\le16C(1+2y)\left(1-\frac C3\right).
+$$
+
+In particular $C<(19-4\sqrt{22})/3$ excludes centered coalescence. These are necessary centered-contact conditions; they do not locate the global threshold or establish sufficiency.
+
+*Proof.* Compactness and Rolle give the full vanishing second jet of $F$ at the center. Only after taking this limit, average the rows with their bit-flipped count reflections. In top spin let $J$ reverse the two odd-corner weights. The literal rotation satisfies $U(-h)=U(h)$ for $h=p-1/2$, and $S=UJ$ is symmetric orthogonal. The reflected equality map is $-S(h)F(-h)S(h)$, so the zero full second jet is preserved; center sign inequalities survive conjugation. Row positivity and normalization survive averaging. No symmetry or spacing assumption on the original finite nodes is used.
+
+In the top-even basis with columns $(1,\sqrt3)/2$ and $(-\sqrt3,1)/2$, let the row entries be $(a_k,d_k)$ on the diagonal and $s_k$ off diagonal. Let $A,D$ be the center output diagonals and $L_0$ its weighted low-even mass. Reflection gives $A+D+L_0=1/2$ and zero center top off diagonal. Direct differentiation of the matrices in §158 gives
+
+$$
+E(0)=\operatorname{diag}(M,m_0),\quad
+M=\frac12-\frac{3C}{8},\quad m_0=\frac C8,\quad
+E'_{11}(0)=0,\quad E'_{22}(0)=-\frac C2,\quad
+E''_{12}(0)=-\sqrt3,
+$$
+
+$$
+S(0)=\operatorname{diag}(1,-1),\quad S'(0)=0,\quad
+S''(0)=\begin{pmatrix}0&-4\sqrt3\\-4\sqrt3&0\end{pmatrix}.
+$$
+
+Write $B_e=s_0+s_3$ and $B_m=s_1+s_2$. The center Bernstein weights and second derivatives are $(1,3,3,1)/8$ and $(3,-3,-3,3)$, respectively. Hence $B_e+3B_m=0$, $W''_{E,12}(0)=4B_e$. For $\Delta=W_E-E$, differentiating $F=\Delta(h)-S(h)\Delta(-h)S(h)$ gives
+
+$$
+F''_{12}(0)=2\Delta''_{12}(0)+4\sqrt3(\Delta_{11}(0)-\Delta_{22}(0)),
+\qquad 4B_e=-\sqrt3\,[C+2(A-D)].
+$$
+
+The transported center top polar factor has diagonal $y(y^2+3/4),yC/4$, and its weighted low-spin counterpart is $yC/2$. The actual sign tests imply
+
+$$
+D\le\frac{C(1+2y)}8,\qquad
+L_0\le\frac{C(1+2y)}4,\qquad
+K:=C+2(A-D)\ge1-2yC\ge1-C>0.
+$$
+
+Set $A_e=a_0+a_3$, $A_m=a_1+a_2$, and similarly $D_e,D_m$. Row PSD and Cauchy--Schwarz yield
+
+$$
+2|B_e|\le\sqrt{A_eD_e}+3\sqrt{A_mD_m}
+\le\sqrt{(A_e+3A_m)(D_e+3D_m)}=8\sqrt{AD}.
+$$
+
+Thus $\sqrt3K=4|B_e|\le16\sqrt{AD}$. Using $A\le1/2$, $D\le C/4$ proves $3(1-C)^2\le32C$ and the stated exact exclusion constant. Keeping $y$ first gives $3(1-2yC)^2\le16C(1+2y)$.
+
+The first derivative sharpens this: $F'_{ii}(0)=2\Delta'_{ii}(0)$ requires $W'_{E,22}(0)=-C/2$. The target low-even mass $2\delta(1-p)$ also has derivative $-C/2$. The center Bernstein scores are $(-6,-2,2,6)$, so nonnegative row entries imply $|W'_{E,22}|\le6D$ and $|W'_{\rm low}|\le6L_0$. Therefore $D,L_0\ge C/12$ and $A\le1/2-C/6$. Substitute these and the upper bound for $D$ into $3K^2\le256AD$ to obtain the stronger displayed cut. At $C=1/12$ the earlier unrounded inequality holds while the stronger left-minus-right difference is $(8931-1552\sqrt{33})/5184>0$. The [author proof][endpoint-contact] establishes the first obstruction; the [independent symbolic audit][endpoint-contact-review] verifies it and proves the stronger cut. Its reference to the transition proof is resolved by the existing [transition companion][cap-transition], not an adjacent file in the original note's directory.
+
+## 164. Explicit strict improvement of the cap upper bound
+
+**Theorem 164.1 (Rational physical certificate below the old cap bound).** The source-unrestricted three-support threshold satisfies
+
+$$
+0<q_*<\left(\frac7{50}\right)^{3/4}.
+$$
+
+At $C=c^2=7/50$, every sufficiently close triple of distinct faithful nodes near $1/2$ admits one common physical decoder attaining both recovered floors. In particular cap three holds for every $q\ge(7/50)^{3/4}$ with $q<1$. This improves the bound of Theorem 155.1 without computing the exact threshold or deciding its endpoint inclusion.
+
+*Proof.* In the basis of §163 set the even top entries to diagonal $(a_k,d_k)$ and off diagonal $\sqrt3r_k$, and the weighted low-even mass to $l_k$. The odd corners are the literal bit-flip conjugates of the even corners in row $3-k$. In $k=0,1,2,3$ order use
+
+$$
+\begin{aligned}
+a&=(16/25,103/600,479/750,173/1000),\\
+d&=(29/200,2/375,17/1000,1/25),\\
+l&=(1/1000,391/3000,37/1000,1/1000),\\
+r&=(-7/40,2/125,29/500,-47/1000).
+\end{aligned}
+$$
+
+Every row has trace one because $a_k+d_k+l_k+a_{3-k}+d_{3-k}+l_{3-k}=1$. All diagonal entries and low masses are positive, and the even top determinants $a_kd_k-3r_k^2$ are
+
+$$
+\frac{37}{40000},\quad\frac{83}{562500},\quad
+\frac{287}{375000},\quad\frac{293}{1000000}.
+$$
+
+The odd determinants are the reversed list. Spreading each low mass as $l_k/2$ in each of its two physical copies gives strictly positive normalized physical rows.
+
+For $w=(1,3,3,1)/8$, $v=(-3,-3,3,3)/4$, direct rational arithmetic gives
+
+$$
+\begin{aligned}
+(A,D,L_0)&=(w\cdot a,w\cdot d,w\cdot l)
+=(811/2000,63/2000,63/1000),\\
+D&=9C/40,\quad L_0=9C/20,\quad A+D+L_0=1/2,\\
+w\cdot r&=0,\quad
+(v\cdot a,v\cdot d,v\cdot l)=(0,-C/2,-C/2),\\
+4(r_0+r_3)&=-111/125=-[C+2(A-D)].
+\end{aligned}
+$$
+
+Reflection and the derivative formulas of §163 now give $F(0)=F'(0)=F''(0)=0$ in top spin: the off-diagonal row entries in that section are $s_k=\sqrt3r_k$. In low spin the target first derivative is $-C/2$; reflection makes its equality map odd, so its second derivative is zero as well.
+
+The center differences from the target are $A-M=-3C/10$, $D-m_0=C/10$, $L_0-C/4=C/5$. At this parameter $y=\sqrt{86}/20>2/5$. The least sign slacks in the large-top, small-top and weighted-low directions are, respectively,
+
+$$
+\frac{193\sqrt{86}-168}{4000},\qquad
+\frac{7\sqrt{86}-56}{4000},\qquad
+\frac{7\sqrt{86}-56}{2000},
+$$
+
+all positive. The center lies strictly in $I_c$. Theorem 161.1 therefore supplies exact three-node attainment for arbitrary sufficiently close distinct nodes, with strict row and sign positivity.
+
+Choose any one such fixed interior triple at $q_0=(7/50)^{3/4}$. As $q$ varies near $q_0$, prescribe the paired corrections $(-F/2,U^{\mathsf T}FU/2)$ at those same nodes and interpolate as in Theorem 161.1. The interpolation operator is now fixed and continuous in $q$; its row corrections vanish at $q_0$. Strict positivity and inclusion of all nodes in the literal faithful interval persist. Thus some $q<q_0$ also admits three supports. The transition classification and upward transport of §§155 and 157 imply the strict bound and terminal cap-three interval. This is an exact rational certificate and continuity argument, not a numerical feasibility verdict. The [complete certificate][endpoint-explicit] and its [independent exact check][endpoint-explicit-review] contain both parts of the verification.
+
+## 165. Source-constrained obstruction at the same explicit parameter
+
+**Corollary 165.1 (Recovered attainment does not imply bounded source error).** At $C=7/50$ and $p=1/2$, every physical decoder attaining both recovered floors has actual full source error at least $27/25>1$. There is a neighborhood of $1/2$ in the literal faithful interval in which no individual support permits both attained recovered floors and source error at most that floor. Nevertheless every sufficiently close distinct triple in that neighborhood admits a common decoder attaining all recovered floors, by Theorem 164.1.
+
+*Proof.* The actual source bias and count parameter are
+
+$$
+b_{\rm src}=\frac{1-2p}{c},\qquad
+t=\frac{1-b_{\rm src}}2=\frac12+\frac{p-1/2}{c}.
+$$
+
+Source output uses $\operatorname{Bin}(3,t)$; recovered output uses $\operatorname{Bin}(3,p)$. At the center these coincide, the source target is $I_8/8$, and both its target and count law are invariant under bit-flip/count reflection. Reduce to four count/Schur rows and average by physical parity, rowwise complex conjugation and the common bit flip. The recovered floor inequalities survive, with the flip permuting labels. The source error cannot increase: the reduction/reconstruction is exact on the source, physical symmetries fix it, and conjugate-row averaging uses convexity for the real source. Conjugation need not itself be a quantum channel. At the center the symmetrized rows obey $A+D+L_0=1/2$, and the sign tests in §163 give $D\le C/4$, $L_0\le C/2$.
+
+Let $\Pi$ be the physical rank-two projector onto the two large top-spin parity vectors. The decoded center mass is $2A\ge1-3C/2$, whereas $\operatorname{Tr}(\Pi I_8/8)=1/4$. The two-outcome measurement yields
+
+$$
+\|\text{decoded source}-I_8/8\|_1
+\ge2(2A-1/4)\ge\frac32-3C=\frac{27}{25}.
+$$
+
+The original unsymmetrized decoder has at least this error by contraction of the averages and reductions. Each recovered floor is at most one; at the center its actual value is $107\sqrt{86}/1000<1$, including both low-spin copies.
+
+For the neighborhood statement, otherwise choose $p_n\to1/2$ and exact recovered-floor decoders with source errors at most their floors. Count/Schur reduction, parity and real averaging preserve all these bounds. Extract a convergent subsequence of the four normalized physical rows. Outputs and targets depend continuously on the rows and on their respective actual count laws. The limiting center decoder contradicts $27/25>1$. This compactness argument uses no off-center bit-flip contraction. Finally choose the neighborhood small enough for Theorem 164.1. This proves the separation in [certificate §4][endpoint-explicit] as approved in [review §2][endpoint-explicit-review]; it is separate from the source-unrestricted cap definition.
+
+## 166. Exact approved companions and remaining questions
+
+The six supplied proof and review texts are copied byte-for-byte under [petz-explicit-cap-bound-20261203](../petz-explicit-cap-bound-20261203/): [Hermite proof][endpoint-hermite], [Hermite review][endpoint-hermite-review], [centered-contact proof][endpoint-contact], [centered-contact review][endpoint-contact-review], [explicit certificate][endpoint-explicit] and [explicit-certificate review][endpoint-explicit-review]. The Hermite review approves the strict lifting and weak necessity, and supplies the one-singular-row extension and right-boundary exclusion. The centered review approves the stated obstruction and supplies the stronger first-derivative cut. The explicit review separately approves the recovered-only strict bound and the source-constrained center/neighborhood obstruction. Their complete bytes retain their own references and writing-time statements; local absolute links in the snapshots identify the original inputs. The links in this append give the repository locations.
+
+These are repo-derived ordinary analytic results, attributed to the three supplied author notes and their three independent reviews, without a literature-priority claim. One drafting seat assembled the approved material using the local Theory volume-writing and native-ingestion skills; no nested dispatch, new review call or inferred Pro judgment was used. The inherited physical reduction and previous certificates remain those of §§144–160. No other recent proof suite belongs to this batch.
+
+The explicit upper bound advances Theorem 155.1; it does not compute $q_*$ or decide $A(q_*)$. Weak collision and left-boundary feasibility still require analysis, and no strict solution is inferred from weak PSD data. The centered cuts have no sufficiency or global-threshold assertion. Source-constrained classification outside the stated neighborhood remains open, as do the inherited higher-copy sharp caps, unresolved coefficients and unrestricted ordinary Petz $C(2)=6$. Native ingestion records source claims; it supplies no Lean/kernel proof, frozen coverage or remote acceptance. The inherited [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285) queue remains open. Remote integration belongs to the caller.
+
+[endpoint-hermite]: ../petz-explicit-cap-bound-20261203/physical-hermite-lifting.txt
+[endpoint-hermite-review]: ../petz-explicit-cap-bound-20261203/hermite-audit/review.txt
+[endpoint-contact]: ../petz-explicit-cap-bound-20261203/centered-contact-obstruction.txt
+[endpoint-contact-review]: ../petz-explicit-cap-bound-20261203/contact-audit/review.txt
+[endpoint-explicit]: ../petz-explicit-cap-bound-20261203/explicit-upper-bound.txt
+[endpoint-explicit-review]: ../petz-explicit-cap-bound-20261203/explicit-audit/review.txt
+
+## 追加锚（本行以下为增补区）
