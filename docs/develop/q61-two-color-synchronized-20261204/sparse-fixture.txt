@@ -1,0 +1,37 @@
+A literal tight period through a subcritical sheet
+
+Set K=Q(sqrt(2)), alpha=sqrt(2)-1, s=1-alpha, p=1-2*alpha,
+q=p+1/20, delta=1/10, and X=[0,1]. Bob is complete on two vertices.
+Alice has vertices a and b. Each has a self-loop of shift alpha on
+the closed guard [0,s] and a self-loop of shift alpha-1 on [s,1].
+The two a-loop rewards are 1 and the two b-loop rewards are 1-delta.
+An a-to-b edge has shift alpha, closed guard [p,q], and reward 1.
+Use the physical shift matrix in the first fixture. The b-to-a
+edge has both rows (1+delta+p/2, 1+delta-p/2). It always resets
+to p with mean gain 1+delta-x/2 on X. All outputs lie in X.
+
+The two primitive graphs have exact data in K. In every generic
+uncut transfer the diagonal matching has weights 1 and 1-delta.
+The sole possible additional entry is a-to-b, present on (p,q).
+Thus no product has complete support. The preferred lift has
+the critical a-sheet and the subcritical b-sheet.
+
+A Bellman certificate at value 1 is h_a(x)=0 and
+h_b(x)=max(0,delta-x/2). Every self-loop at a has gain at most 1.
+At b each self-loop has gain at most 1-delta and takes a future
+potential at most delta. The a-to-b edge always lands in
+[s,s+1/20], where h_b is zero, and gains at most 1.
+The b-to-a reset inequality is exactly h_b(x)>=delta-x/2.
+All Bellman inequalities hold for the actual physical actions.
+
+The following period has mean gain exactly 1 from the reset
+profile (a,p). The a-to-b edge takes p to s at mean gain 1.
+Take the b negative-shift loop at its literal closed contact s,
+moving to phase zero with mean gain 1-delta. Finish by taking
+the b-to-a reset, which gains 1+delta and returns to (a,p).
+The period attains the value from either prescribed Alice vertex
+by comparison and a finite connector. Its middle step must retain
+the literal closed choice at s; the opposite closed choice has
+output 1, at which the fixed reset loses half a unit. It realizes
+a critical-to-subcritical-to-reset return with an uncut step
+inside the subcritical sheet.
