@@ -1,0 +1,115 @@
+Deciding bounded uncut lifespan for two independent translations
+
+This note uses the literal two-state normal form in proof.txt and the
+rotation-word method of the first Meyerovitch–Young Theory volume,
+§§6–7, pinned at 568e10fa63cecc4c0d25561feba6920f7fb94ffa.
+The result decides which branch of the two-matrix membership proof
+admits arbitrarily long uncut words. It does not decide the comparison
+of the maximal reset-cycle rate with the uncut rate in the unbounded
+branch.
+
+Proposition. Suppose Bob is complete with two states and the two
+nonconstant branches of the allowed physical matrices are translations
+by p and -q, where p,q>0 lie in K=Q(sqrt(2)) and p/q is irrational.
+Keep the original closed guards, any finite Alice control graph, and
+the bounded phase interval X=[-B,B] containing every physical score
+after each step. It is decidable whether uncut words from arbitrary
+Alice vertices and phases in X exist at arbitrarily large lengths.
+If lengths are bounded, an upper bound on length is computable.
+
+1. One rotation and a finite relation alphabet
+
+Set L=p+q and alpha=p/L. Write each x in X uniquely as
+    x=-B+L(k+t),  k an integer, 0≤t<1.
+There are finitely many possible k. Both uncut translations give
+t'={t+alpha}. The height changes by c(t) on the plus matrix and by
+c(t)-1 on the minus matrix, where c(t)=floor(t+alpha).
+
+For each phase t define a binary relation A(t) on the finite set
+of Alice vertices times heights. Include an edge exactly when the
+specified Alice edge has the correct matrix, the physical x is
+in X and its closed uncut guard, and its actual image belongs to
+X with the indicated successor height. All comparisons depend on
+finitely many cuts in K, including the wrap boundary and any cut
+for the endpoint validity of x'. A(t) is constant on each open
+cell and has separately defined values at cut points. An actual
+uncut word of length n from phase t exists exactly when the product
+of the n relations along the fixed rotation itinerary is nonempty.
+This follows at every step from the height formula and preserves
+all control-edge labels. No discretization of x is used.
+
+2. Why closed boundary guards do not alter immortality
+
+If arbitrarily long uncut words exist, compactness gives an infinite
+uncut trajectory. To see this, first choose a common start vertex
+and then a convergent subsequence of the real starting phases. A
+diagonal subsequence fixes each finite prefix of the Alice word.
+For each fixed prefix its physical iterates are compositions of
+translations and lie in the appropriate closed guards and X.
+The limit satisfies every prefix simultaneously.
+
+The irrational rotation visits any fixed cut point at most once.
+Consequently this infinite trajectory has a tail whose phases avoid
+all cuts. Every finite itinerary along that tail has a nonempty open
+interval of initial phases with the same relation word, since the
+finitely many preimages of the cuts for the finite itinerary can
+be avoided.
+
+Choose a canonical beta in K/(Z) outside the finitely many orbits
+of the cuts. This is effective. Membership in a cut's orbit is the
+two-coefficient test beta-c in Z+Z alpha, and the quotient of K by
+that rank-two integer lattice is infinite. Enumerating rational
+denominators with growing prime denominators gives a terminating
+search. The one-sided word W=A({beta+n alpha}), n≥0, has precisely
+the finite factors occurring on nonempty open phase cells, since
+the orbit of beta is dense and avoids every cut.
+
+Every factor f of W recurs with uniformly bounded gaps along every
+cut-free rotation trajectory. Indeed its initial phase set contains
+a nonempty open interval I. Backward translates by the irrational
+rotation cover the circle. Compactness gives a finite initial set
+of translates that covers, so any orbit has an occurrence within
+the same bounded number of shifts.
+
+If any factor of W has empty product, this recurrence forbids an
+infinite cut-free uncut trajectory. In view of the preceding compactness
+argument, the lengths are then bounded even with the closed cut values.
+If no factor has empty product, the canonical orbit has a legal
+uncut path of every finite length. We have proved exactly
+
+  unbounded closed-guard uncut lengths
+    iff every finite factor of W has a nonempty product.
+
+3. Effective decision
+
+The word W is computable. For each length n, pull back the finitely
+many cuts through the first n rotations. Enumerate the resulting
+open cells by exact K arithmetic and the relation word on each
+cell. For every nonempty cell find a finite initial list of its
+backward translates covering the circle by exhaustive interval
+tests in K. Searches terminate by compactness. Taking the largest
+bound gives a computable uniform recurrence regulator for W.
+Thus the effective almost-periodicity theorem of Muchnik, Pritykin
+and Semenov applies and decides its monadic second-order theory.
+
+The finite words of relations with empty composition form a regular
+language. A deterministic automaton can store the current relation
+product, initially the identity. The assertion that a finite factor
+belongs to this language is expressible by an MSO sentence, using
+two endpoints and one monadic subset for each automaton state on
+the chosen interval. Decide this sentence in W. If the bad factor
+exists, enumerate increasing n and each length-n Alice word until
+no word has a feasible phase. Each phase feasibility test intersects
+the finitely many closed translates of its guards and X, so it is
+decidable and this search terminates. Its first empty length gives
+the promised upper bound and permits exact finite-score exploration
+in the bounded branch of the two-matrix membership theorem.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, original Section 4 and Q6.1,
+version checked again on 3 December 2026. Muchnik, Pritykin and
+Semenov, Sequences close to periodic, arXiv:0903.5316v1,
+Theorem 3.1.6. The known rotation-word decision method is used
+on the combined relation products. The proof above accounts for
+closed cuts, arbitrary starting phases and the exact physical clock.

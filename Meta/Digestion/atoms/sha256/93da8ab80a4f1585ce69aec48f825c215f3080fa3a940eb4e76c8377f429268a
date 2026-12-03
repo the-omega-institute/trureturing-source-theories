@@ -1,0 +1,25 @@
+**定理 64.1 (Exact value with a two-matrix loop alphabet).** In the original offline game over $K=\mathbb Q(\sqrt2)$, assume that Bob is complete on two vertices and Alice has one vertex, with loops using at most two physical payoff matrices. The exact value is computable in $K$. For any primitive Alice controller the same conclusion holds if the two uncut translations have opposite rationally independent shifts and the reward slope below belongs to $[-1/2,1/2]$.
+
+*Proof.* In the finite-orbit cases of §63, explore the reachable score graph and compute its largest reachable cycle mean. If the two independent translation shifts have the same sign, the bounded score interval forces a finite uncut length bound. The finitely many reset seeds then give a finite reachable score graph.
+
+For the remaining shifts $p,-q$ with $p,q>0$, write $\tau_i=\lambda+H\kappa_i$ for the two uncut rewards. With true score difference $x$ before the step and $x'$ after it, write $z=x+\kappa_i-x'$. The exact gain of the mean score satisfies
+
+$$
+r_i(x)-\lambda=H(x'-x)+Hz-|z|/2. \tag{64.1}
+$$
+
+If $|H|\le1/2$, the last two terms sum to a nonpositive quantity. Telescoping shows that the limiting value is at most $\lambda$. The closed-guard decision in §63 tests whether uncut lengths are unbounded. If so, uncut witnesses attain $\lambda$ in the limit by the same telescoping identity. If the lengths are bounded, the reset seeds and effective length bound give a finite reachable score graph.
+
+If $H>1/2$, use $Hz-|z|/2\le(H-1/2)z$ for either sign of $z$. Over $n$ steps, substituting $\sum z=\sum\kappa_i-(x_n-x_0)$ yields total mean gain at most
+
+$$
+n\lambda+(H-1/2)\sum\kappa_i+(x_n-x_0)/2
+\le n[\lambda+(H-1/2)p]+O(1).
+$$
+
+Repeat the $p$ loop. Its clipped translation reaches its upper fixed endpoint in finitely many steps and then has $z=p$ at every step. The resulting rate is $\tau_+-p/2=\lambda+(H-1/2)p$. If $H<-1/2$, the inequality $Hz-|z|/2\le(H+1/2)z$ and $\kappa_i\ge-q$ give an upper rate $\lambda-(H+1/2)q$. Repeating the $-q$ loop reaches its lower fixed endpoint and attains $\tau_--q/2=\lambda-(H+1/2)q$.
+
+The final free-endpoint minimum differs from the mean by at most $B/2$ on the bounded score interval. The calculation starts from the physical zero score, and all operations on rates and bounds use exact arithmetic in $K$. The comparisons above give the exact algorithm in each branch. $\square$ [Author proof](../q61-two-matrix-field-membership-20261203/owner-single-vertex-exact-value.txt)
+
+For a general primitive Alice controller and a slope outside $[-1/2,1/2]$, the existence of a favorable pure-matrix cycle suffices for the same formula. The exact comparison in the remaining higher-slope cases is open.
+

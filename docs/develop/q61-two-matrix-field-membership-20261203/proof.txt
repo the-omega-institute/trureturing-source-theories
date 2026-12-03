@@ -1,0 +1,391 @@
+Two physical matrices cannot give a nonquadratic value with complete two-state Bob
+Meyerovitch–Young Q6.1, ordinary proof, 3 December 2026
+
+RESULT AND SCOPE
+
+Let K=Q(sqrt(2)). Alice has any finite primitive directed multigraph H.
+Bob has two vertices and all four directed transitions, including loops.
+For each Alice edge e, the matrix of literal Bob payoffs is one of at most
+two fixed complete 2 by 2 matrices Q_1,Q_2 over K. Then the original
+offline free-endpoint value V belongs to K.
+
+The matrices can have arbitrary entries, unequal clipping intervals,
+overlapping guards, reflections, and arbitrary common scalar offsets.
+There is no toll assumption, no unique-label assumption on an interval,
+and no assumption that the physical score set is finite. Alice's control
+graph and its edge multiplicities are arbitrary. A prescribed Alice
+initial vertex has the same limiting value.
+
+In fact the proof works over every subfield of the real numbers,
+not just K: with two matrices the value belongs to the field generated
+by their entries. No quadratic Diophantine estimate is needed.
+
+This is an obstruction to a nonmembership example in the smallest
+nonzero projective dimension. A complete two-state counterexample would
+need at least three distinct PHYSICAL MATRICES. This is not a bound on
+the number of scalar payoff values, nor on the number of projective
+maps after forgetting scalar rewards. It does not settle arbitrary
+finite matrix alphabets or the unrestricted original question.
+
+A more general finite coboundary criterion is proved in section 6.
+No unconditional exact-output algorithm for the remaining arbitrary
+matrix class is asserted. No Lean compilation is asserted.
+
+1. SOURCE BOUNDARY AND THE LITERAL GAME
+
+The fixed Theory input is commit
+568e10fa63cecc4c0d25561feba6920f7fb94ffa. Its exact two relevant volumes
+are retained as pinned-theory-compiler.txt and
+pinned-theory-continuation.txt. The first volume's sections 15, 19 and
+37 give the two-state normal form, the rotation-conjugacy subclass,
+and the duration-aware reset-cycle argument used below. This proof
+derives its formulas and cycle cutoff explicitly rather than assuming
+their applicability. The new assertion is the unrestricted two-matrix
+obstruction, with the affine reward/displacement criterion.
+
+The requested main pin is
+c58576fe7c69fec6b774c41c38946737cdd8f553. Direct path reads at this
+exact commit succeed. Its Q61ExactMarkedTwoState.normalForm and
+Q61CriticalPotential.step_gain have the same signed-score, mean-gain
+and closed-guard conventions as (1) below; MeyerovitchYoungQ61Complete
+supplies the literal complete-matrix/offline interface. Relevant exact
+source excerpts are retained in pinned-main-excerpts.txt, with full
+blob identities and hashes in source-check.json. The initial merge
+display failed on a PARENT tree, not the pinned commit's root tree;
+direct path reads resolved this without downloading or mutating Git.
+An exact GitHub read and a fresh arXiv version check failed at DNS.
+
+The locally saved December 3 original arXiv abstract page lists only
+v1, submitted 22 March 2026. The saved v1 has the original Section 4
+offline formula and both parts of Question 6.1. This is stored-page
+evidence, not a successful fresh check that no newer version exists.
+
+At the Theory pin, section 61 concerns exact finite rotation itineraries
+and polynomial-bit witnesses. It does not compute a weighted infinite
+rate. Section 62 has an exact shortest-NFA-rejection value with integer
+payoffs {-2,0,1} and variable Bob size. The earlier section 22 has a
+fixed finite payoff alphabet and nine-state Bob with the promise V in K,
+despite exact-output undecidability. None is a nonmembership example.
+Sections 19 and 37 leave the general weighted uncut-rate branch open.
+
+For a legal Alice word w=e_1...e_n put
+
+  F_e(A)_j = min_i (A_i+Q_e(i,j)),
+  W(w) = min_j (F_{e_n} ... F_{e_1}(0,0))_j,
+  A_n = max_{w legal, |w|=n} W(w),       V=lim A_n/n.
+
+Both Bob endpoints are free. Splitting Bob walks by their penultimate
+vertex proves this recurrence, with no online commitment by Bob. The
+last minimum is over both actual terminal vertices. All edge durations
+here are ONE physical step. None of the reset arrows below is treated
+as a unit-duration physical edge.
+
+The maps are monotone, additively homogeneous and sup-norm
+nonexpansive. If |Q_e(i,j)|<=C and Alice connects every pair of vertices
+in h steps, repeating a maximizing n-word with h-step connectors gives
+liminf A_N/N >= (A_n-hC)/(n+h). Padding a fixed repeated block costs
+only a bounded amount. Taking n along a limsup subsequence proves
+existence of V. An initial h-step connector proves the same limit
+from each prescribed Alice start. Legal concatenations have W(uv)>=
+W(u)+W(v), since every Bob response restricts to a permissible response
+on each block. These facts justify the preceding lower bound.
+
+2. EXACT NORMAL FORM, INCLUDING CONSTANTS AND BOUNDARY TIES
+
+Write x=A_0-A_1 and m=(A_0+A_1)/2. For
+
+  Q = [[a,b],[c,d]],
+  alpha=c-a, beta=d-b, l=min(alpha,beta), u=max(alpha,beta),
+  p(x)=max(l,min(u,x)), tau=min(a+d,b+c)/2,
+
+direct substitution in the two column minima gives
+
+  x' = s p(x)+kappa,
+  m'-m = r_Q(x)=tau-|x-p(x)|/2.                       (1)
+
+When alpha>beta, (s,kappa)=(+1,a-d); when alpha<beta,
+(s,kappa)=(-1,c-b). Indeed the column minima are
+A_1+a+min(x,alpha) and A_1+b+min(x,beta). Their difference and
+their sum give (1) in the three intervals x<=l, l<=x<=u, x>=u.
+The formulas agree at both endpoints. If alpha=beta, the map is
+globally constant; mark EVERY occurrence of that matrix as a reset,
+including x=alpha. For a nonconstant matrix mark exactly x outside
+the CLOSED interval [l,u]. A boundary tie is uncut.
+
+After every edge |x'|<=B, where
+
+  B=max( |Q_e(i,0)-Q_e(i,1)| : e,i ).
+
+To see this, compare the two column minima using the same candidate
+row, in both directions. Thus X=[-B,B] is invariant and contains the
+physical zero start. A strict reset has output s*l+kappa or s*u+kappa;
+a constant matrix has a single output. All belong to K. Including
+the Alice vertex gives a finite reset-profile set R of size N.
+Use all such profiles in X, even if not physically reached from zero.
+
+On an uncut edge x'=s*x+kappa and its mean gain is exactly tau.
+On every trajectory with x in X, W equals total mean gain minus
+|x_terminal|/2 when the initial scores are zero. For a virtual starting
+x in X use the vector (x/2,-x/2). Its sup-norm distance from zero is
+at most B/2. Consequently its total mean gain and the zero-start W
+of the SAME word differ by at most B, uniformly in the length.
+This is why virtual lower witnesses preserve the original endpoints.
+
+3. A FINITE-ORBIT LEMMA FOR TWO ISOMETRIES WITH A REFLECTION
+
+Start any unreset run at z. Without its guards, its maps are isometries
+x->s*x+kappa of the real line. The group generated by at most two of
+these has discrete orbits in each of the following cases:
+
+ (a) at most one nonconstant generator;
+ (b) two translations whose shifts are rationally dependent;
+ (c) one translation T_t and one reflection R_b(x)=b-x;
+ (d) two reflections R_b,R_c.
+
+For (b), choose t with both shifts in t Z; a zero subgroup is allowed.
+For (c), use R_b T_t R_b=T_{-t}. The orbit is contained in
+
+  (z+t Z) union (b-z+t Z).
+
+If t=0 it has at most two points. For (d), R_b R_c is translation by
+b-c, and the same description applies with t=b-c. Case (a) is
+immediate. A bounded interval meets these orbit sets in finitely
+many points. Guards can only reduce that set.
+
+Every physical run starts either at zero or at one of finitely many
+reset outputs. Applying this lemma to those finitely many seeds shows
+that the entire reachable projective score set is finite in cases
+(a)-(d). Adjoin the Alice vertex; attach to each transition its true
+increment in min(A_0,A_1). Exact exploration then gives a finite
+weighted graph over K. Its greatest reachable cycle mean is V:
+cycle deletion gives the upper bound, and reaching, repeating and
+truncating a maximizing cycle gives the lower bound at every large
+horizon. Hence V is in K in all these cases.
+
+The only case not covered is TWO TRANSLATIONS with rationally
+independent nonzero shifts kappa_1,kappa_2. Complete matrices each
+have only one nonconstant branch, so there are no other generators
+hidden in this classification.
+
+4. TWO INDEPENDENT TRANSLATIONS: REWARD IS A COBOUNDARY
+
+In the remaining case define the field elements
+
+  h=(tau_1-tau_2)/(kappa_1-kappa_2),
+  lambda=(kappa_1*tau_2-kappa_2*tau_1)/(kappa_1-kappa_2).
+
+Then tau_i=lambda+h*kappa_i. Every uncut word of length t has
+
+  G=lambda*t+h*(x_t-x_0),
+  |G-lambda*t| <= 2B|h|.                              (2)
+
+This identity holds with arbitrary Alice control, arbitrary overlap
+of the two guards, all boundary ties, and no rotation-conjugacy
+assumption. It is the additional obstruction supplied by two types.
+
+If the uncut words in X have bounded lengths, choose K such that
+there is no legal uncut word of length K from any phase and vertex.
+Every physical K-window has a reset. Each reached score is therefore
+an image of zero or one of the finite reset outputs under fewer than
+K subsequent uncut steps. There are finitely many such images. The
+finite graph argument in section 3 again gives V in K.
+
+Otherwise uncut words exist at arbitrarily large lengths. Equation
+(2) and the uniform comparison with physical zero show V>=lambda.
+In particular both signs of shift must occur, although that fact is
+not needed below. Choose a bound R0 on |r_Q(x)| for all x in X;
+for example R0=C+B suffices. Set
+
+  C0=2B|h|+R0+|lambda|.
+
+A complete return from one reset profile to the next consists of an
+uncut prefix and one final reset. If its physical duration is L and
+mean gain is g, (2) gives
+
+  |g-lambda*L| <= C0.                                (3)
+
+The same upper bound holds for the initial piece THROUGH the first
+reset and for the final uncut piece, and for a whole word with no
+reset. Thus the free initial and terminal pieces cannot carry a
+missing linear contribution. This explicitly checks the boundary
+condition needed in the duration-aware argument.
+
+5. RESET CYCLE ERASURE AND ATTAINMENT ABOVE THE BASELINE
+
+Keep an arrow for EVERY actual first-reset return between profiles
+in R, labelled by its actual edge word, gain g in K and integer
+duration L>=1. It may be an infinite multigraph, but has finitely
+many arrows of any bounded duration. Define S as the supremum of
+total gain / total duration over its nonempty closed walks, with
+S=-infinity if there are none. Full profiles match, so all joins
+and all cycle erasures are executable and their gains add.
+
+A closed reset trajectory sends its initial score vector to that
+vector plus g*(1,1). Repeating its legal Alice word therefore yields
+rate g/L. Nonexpansiveness transfers this rate to physical zero,
+and an Alice connector transfers it to any prescribed start.
+Physical reachability of the virtual profile is unnecessary.
+Hence V>=S, in addition to V>=lambda.
+
+For the upper bound, split any physical word into the initial
+piece, the reset walk, and the final piece. Delete simple cycles
+from the reset walk. The remaining simple path has at most N-1
+return arrows. Every deleted cycle is bounded by S times its
+physical duration; each remaining arrow and each boundary piece
+is bounded by lambda times its duration plus C0. Therefore
+
+  total mean gain <= n*max(lambda,S)+(N+1)*C0,
+  V=max(lambda,S).                                  (4)
+
+If N=0 there are no resets and the same conclusion is V=lambda.
+
+If S>lambda, choose an actual cycle of rate r>lambda. Its
+decomposition contains a simple cycle of rate at least r, so use
+that r as a field-valued witnessed lower rate. A simple reset
+cycle has at most N arrows. By (3), total duration T implies
+
+  rate <= lambda+N*C0/T.
+
+Every simple cycle with rate at least r thus has
+
+  T <= D=floor(N*C0/(r-lambda)).                     (5)
+
+Every longer simple cycle has rate strictly less than r, uniformly
+bounded by lambda+N*C0/(D+1)<r. Retain equality at T=D.
+There are finitely many physical words of total duration <=D
+and finitely many profiles. A finite maximum among these cycles
+therefore attains S, and its rate belongs to K. Any closed-walk
+rate is a duration-weighted average of its simple-cycle rates,
+so nonsimple cycles add no larger supremum.
+
+If S<=lambda, (4) gives V=lambda in K. If S>lambda, (4)-(5)
+give a finite physical periodic optimum and V in K. Together
+with section 3 and the mortal case, this proves the announced
+two-matrix theorem. Mere boundedness of projective states would
+not prove it; identity (2) is essential.
+
+6. A CHECKABLE EXTENSION TO A LARGER FIXED MATRIX ALPHABET
+
+The same argument gives a useful criterion beyond two matrices.
+Make the finite orientation graph with vertices (v,eta), eta=+/-1.
+For each NONCONSTANT matrix on e:v->w and each eta include an edge
+
+  (v,eta)->(w,eta*s_e),    d(e,eta)=eta*s_e*kappa_e.
+
+It suffices to retain the vertices reachable in this finite graph
+from the pairs (v,+1), since every run may start with that orientation
+and the orientation is restarted at resets. In particular, when all
+maps are translations only the +1 sheet is needed.
+
+Seek lambda,h and vertex values H(v,eta) over K satisfying all
+the finite linear equations
+
+  tau_e=lambda+H(v,eta)-H(w,eta*s_e)+h*d(e,eta).        (6)
+
+This is exact linear feasibility over K, with closed-guard data
+used subsequently. If it has a solution, then V belongs to K.
+Indeed along an uncut path set y=eta*x; its new y is y+d.
+Telescoping (6) gives
+
+  G=lambda*t+H(v_0,eta_0)-H(v_t,eta_t)+h*(y_t-y_0).
+
+The discrepancy is uniformly bounded by osc(H)+2B|h|. Reset
+the auxiliary orientation to + at each marked event; it is only
+a bookkeeping device. Record the physical reset profile as before.
+Bounded uncut lifespan gives a finite score graph. Unbounded
+lifespan gives V>=lambda and (3)-(5), with the enlarged constant.
+This proves the criterion, including arbitrary reflections.
+
+A simpler translation-only version is
+tau_e=lambda+H(v)-H(w)+h*kappa_e. For two translation matrices
+take H=0 and use the explicit lambda,h in section 4. Scalar reward
+shifts that are a control-vertex coboundary are therefore harmless;
+arbitrary edge-dependent scalar rewards cannot simply be forgotten.
+Failure of (6) is not evidence of nonmembership. It only says this
+finite certificate does not apply.
+
+7. A PHYSICAL INFINITE-SCORE EXAMPLE STRICTLY BELOW THE ASSIGNMENT BOUND
+
+This familiar full-guard rotation mechanism illustrates that the
+obstruction is stronger than finite-score or periodic-optimum tests.
+It is a specialization of the earlier rotation results, not a new
+nonmembership construction. Put rho=sqrt(2), c=1+rho. Alice has one
+vertex and two loops +,-. For (delta,tau)=(1,1),(-rho,0) use
+
+  Q(delta,tau) = [[tau+delta/2, tau+delta/2+c],
+                  [tau-delta/2+c, tau-delta/2]].       (7)
+
+Bob is the complete two-state graph. Both graphs are primitive;
+the eight literal entries form a fixed finite alphabet in K.
+The exact recurrence is
+
+  x'=clip_[-c,c](x+delta),
+  r=tau-|x+delta-x'|/2.
+
+Let h=rho-1 and lambda=2-rho. Since tau=lambda+h*delta
+and |h|<1/2, writing z=x+delta-x' gives
+
+  r-lambda=h*(x'-x)+h*z-|z|/2 <= h*(x'-x).
+
+From physical zero, every word consequently has
+W(w)<=n*lambda+h*x_n-|x_n|/2<=n*lambda.
+Choose + when x<rho and - when x>=rho. Then x evolves by
+x->x+1 mod (1+rho) in [0,1+rho), starting at the actual zero.
+There is no clipping, and
+
+  W(w_n)=n*lambda-(1/2-h)*x_n
+          >=n*lambda-(1/2-h)*(1+rho).
+
+Thus V=2-sqrt(2), strictly below the assignment cycle bound 1.
+The actual x_n are all distinct, so the physical score graph is
+infinite. A periodic Alice word with p pluses and q minuses has
+D=p-q*rho !=0. The two constant Bob walks bound its repeated
+word rate by
+
+  (p-|D|/2)/(p+q)
+    =lambda+(h*D-|D|/2)/(p+q)<lambda.
+
+A finite prefix changes this rate by a bounded score error.
+Hence no eventually periodic word attains V, even though V is
+in K. The proof of membership must allow exactly this branch.
+
+For a reset-dominated comparison keep (7), replace tau_+=1 by 3,
+and retain tau_-=0. The baseline is 3*rho/(1+rho), while repeating
+plus gives V=5/2: the constant Bob state 1 bounds every word by
+5n/2, and plus-only paths pay at least 5n/2. This exercises the
+strict branch of (4), including a strict-reset fixed profile.
+
+8. VERIFICATION AND REMAINING QUESTION
+
+replay.py uses only standard-library rational pairs in K, exact
+signs by rational squaring, and direct enumeration of all Bob
+state sequences with BOTH endpoints free at the small horizons.
+It checks the normal form on every affine interval of each test
+matrix, including singleton guards, checks representative finite
+group cases, and independently checks the two physical examples.
+The all-input and asymptotic claims are proved above; finite
+replay is not extrapolated into a proof of those claims.
+
+The outstanding two-state membership case now specifically needs
+a larger physical matrix alphabet that evades both the finite
+orbit argument and the drift/reward coboundary criterion, and whose
+uncut limiting rate is not separated from the full value. A fixed
+finite alphabet construction with three or more matrices is still
+a subclass of the unrestricted question. Three-state/two-projective-
+coordinate compiler results, fixed-itinerary NP-completeness,
+integer NFA PSPACE results and promise-K undecidability do not
+settle that remaining membership problem.
+
+The separately supplied companion owner-uncut-mortality.txt gives a
+rotation-word/MSO decision of bounded uncut lifespan for the opposite
+independent-translation case, with arbitrary finite control and closed
+guards. Its argument was read and checked here: an infinite closed-
+guard path has a cut-free tail, while any open-cell factor of the
+irrational rotation recurs on that tail. An empty finite relation
+product is therefore equivalent to mortality; its occurrence is an
+MSO test with an effective recurrence regulator. This supplies an
+effective choice between the mortal finite-score branch and the
+unbounded uncut branch. It is independent of the membership proof
+above and does not decide S<=lambda in the latter branch. The
+companion's source-version statement is not a replacement for the
+fresh-network limitation recorded in section 1.

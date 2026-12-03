@@ -1195,4 +1195,112 @@ The exact offline payoff is equation (6) of Meyerovitch and Young. Their Theorem
 
 The quantitative contribution here is the exact shortest-rejection formula in Theorem 62.1. The independent Codex CLI review verified the proof and the sign and endpoint conventions of the prior reduction. [Meyerovitch and Young, equation (6) and Theorem C](https://arxiv.org/html/2603.21449v1) · [Integer replay](../q61-automata-complexity-20261203/replay.py)
 
+## 63. Two physical matrices force field membership
+
+**Theorem 63.1 (Two-matrix field-membership obstruction).** Let $F$ be any subfield of $\mathbb R$. Let Alice be an arbitrary finite primitive directed multigraph (parallel edges allowed), with either a freely chosen or a prescribed initial vertex. Let Bob be the complete two-state graph, including both loops, and give every Alice edge one of at most two fixed physical payoff matrices $Q_1,Q_2\in F^{2\times2}$. In the literal Meyerovitch--Young offline game, with both Bob endpoints free, the value $V$ belongs to $F$. Consequently a counterexample over $K=\mathbb Q(\sqrt2)$ with complete two-state Bob needs at least three distinct physical matrices. This is a lower bound on physical matrices, not on scalar entries or on projective maps after scalar rewards are discarded; the three-matrix and unrestricted finite-alphabet cases remain open.
+
+For a legal Alice word $w=e_1\cdots e_n$ put
+$$
+F_e(A)_j=\min_i(A_i+Q_e(i,j)),\qquad
+W(w)=\min_j(F_{e_n}\cdots F_{e_1}(0,0))_j,
+$$
+and $A_n=\max_{|w|=n}W(w)$. Splitting a free Bob walk at its penultimate state gives exactly this recurrence, including the final minimum over both actual terminal states; every edge has physical duration one. Monotonicity, additive homogeneity and sup-norm nonexpansiveness give $V=\lim_nA_n/n$, and primitive Alice connectors give the same limit from every prescribed start.
+
+Write $x=A_0-A_1$ and $m=(A_0+A_1)/2$. For
+$$
+Q=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+\alpha=c-a,\quad\beta=d-b,\quad l=\min(\alpha,\beta),\quad u=\max(\alpha,\beta),
+$$
+set $p(x)=\max(l,\min(u,x))$ and $\tau_Q=\min(a+d,b+c)/2$. Directly taking the two column minima gives
+$$
+x'=s\,p(x)+\kappa,\qquad m'-m=r_Q(x):=\tau_Q-\frac{|x-p(x)|}{2},
+\tag{63.1}
+$$
+where $(s,\kappa)=(+1,a-d)$ if $\alpha>\beta$ and $(s,\kappa)=(-1,c-b)$ if $\alpha<\beta$. If $\alpha=\beta$, the projective map is constant and every occurrence is a reset. Otherwise the closed interval $[l,u]$ is uncut; outside it the map is a strict reset, while endpoint ties remain uncut. With
+$$
+B=\max_{e,i}|Q_e(i,0)-Q_e(i,1)|,
+$$
+the interval $X=[-B,B]$ contains every physical difference after one step. Every reset has one output in $F$; adjoining Alice's vertex gives a finite set of reset profiles. For a virtual starting profile $(x/2,-x/2)$, the score of the same word differs from the zero-start score by at most $B$, so virtual profiles preserve the literal free-endpoint value.
+
+There is first a finite-orbit branch. After deleting resets, each map is an isometry $x\mapsto sx+\kappa$ and there are at most two generators. The orbit in $X$ is finite when there is at most one nonconstant generator, when two translations have rationally dependent shifts, when there is one translation and one reflection, or when there are two reflections: in the last two cases the orbit lies in $(z+t\mathbb Z)\cup(b-z+t\mathbb Z)$ for a suitable $t$. Guards only shrink these sets. If uncut lengths are bounded, every sufficiently long word has a reset and the same finite conclusion follows. Exact exploration of the finite profiles, with each edge labelled by its gain in $F$ and its physical duration, gives a finite weighted graph; its greatest reachable cycle mean is $V\in F$.
+
+It remains to consider two translations with rationally independent nonzero shifts $\kappa_1,\kappa_2$. Put
+$$
+h=\frac{\tau_1-\tau_2}{\kappa_1-\kappa_2},\qquad
+\lambda=\frac{\kappa_1\tau_2-\kappa_2\tau_1}{\kappa_1-\kappa_2},\qquad
+\tau_i=\lambda+h\kappa_i.
+\tag{63.2}
+$$
+On every uncut word of physical duration $t$, with initial and terminal differences $x_0,x_t$, the total mean gain is therefore
+$$
+G=\lambda t+h(x_t-x_0),\qquad |G-\lambda t|\le 2B|h|.
+\tag{63.3}
+$$
+The terminal correction in (63.1), the first piece through a reset and the last piece after a reset are bounded as well. If $R_0$ bounds $|r_Q|$ on $X$, take $C_0=2B|h|+R_0+|\lambda|$. Every actual first-reset return of physical duration $L\ge1$ and gain $g$ then satisfies
+$$
+|g-\lambda L|\le C_0.
+\tag{63.4}
+$$
+
+Let $\mathcal R$ be the finite reset-profile set and retain every actual first-reset return as an arrow, labelled by its physical word, gain and duration. Let $S$ be the supremum of gain/duration over nonempty closed reset walks. Repetition of a closed walk, followed by a bounded primitive connector, gives $V\ge S$; arbitrarily long uncut words give $V\ge\lambda$. Conversely split any word into its initial piece, reset walk and final piece, and delete simple reset cycles. If $M=|\mathcal R|$, the remaining path has at most $M-1$ arrows, so (63.4) gives $V\le\max(\lambda,S)$. Thus
+$$
+V=\max(\lambda,S).
+\tag{63.5}
+$$
+If $S\le\lambda$, this already puts $V$ in $F$. If $S>\lambda$, choose a witnessed cycle rate $r\in F$ with $r>\lambda$. A simple reset cycle has at most $M$ rank-one reset profiles, and (63.4) gives
+$$
+\frac gL\le\lambda+\frac{MC_0}{L}.
+$$
+Hence every simple cycle with rate at least $r$ has the finite physical-duration cutoff
+$$
+D=\left\lfloor\frac{MC_0}{r-\lambda}\right\rfloor.
+\tag{63.6}
+$$
+Every longer simple cycle has rate strictly below $r$. There are finitely many physical Alice words of duration at most $D$ and finitely many profiles, so a finite maximum attains $S$ and lies in $F$. This rank-one reset period cutoff is why a bounded projective profile set is enough here; no periodicity assumption is made in the uncut part.
+
+The proof allows an infinite score set and a nonperiodic optimum. Let $\rho=\sqrt2$, $c=1+\rho$, and use one primitive Alice vertex with two loops, with complete two-state Bob and
+$$
+Q(\delta,\tau)=
+\begin{pmatrix}\tau+\delta/2&\tau+\delta/2+c\\
+\tau-\delta/2+c&\tau-\delta/2\end{pmatrix},
+$$
+for $(\delta,\tau)=(1,1)$ and $(-\rho,0)$. Then $x'=\operatorname{clip}_{[-c,c]}(x+\delta)$ and $r=\tau-|x+\delta-x'|/2$. With $h=\rho-1$ and $\lambda=2-\rho$, the inequality $r-\lambda\le h(x'-x)$ gives $W(w)\le n\lambda$ from physical zero. Choosing $+$ for $x<\rho$ and $-$ otherwise yields the uncut rotation $x\mapsto x+1\pmod c$ and
+$$
+W(w_n)=n\lambda-(1/2-h)x_n\ge n\lambda-(1/2-h)c.
+$$
+The $x_n$ are all distinct, so the physical score set is infinite and $V=2-\sqrt2$. A periodic word with $p$ pluses and $q$ minuses has $D=p-q\rho\ne0$ and repeated rate at most $(p-|D|/2)/(p+q)<\lambda$; no eventually periodic Alice word attains $V$. Replacing $\tau_+=1$ by $3$ gives the reset-dominated check: the baseline is $3\rho/(1+\rho)$ while the plus loop has value $5/2$, with the same free endpoints and unit physical duration.
+
+**Corollary 63.2 (Effective uncut-mortality branch).** In the independent-translation case, suppose the two physical branches are translations by $p$ and $-q$ with $p,q>0$ in $K=\mathbb Q(\sqrt2)$ and $p/q$ irrational, with arbitrary finite primitive Alice control, closed guards and the invariant physical interval $X$. It is decidable whether uncut words of arbitrarily large physical duration exist; when they do not, an effective upper bound on their duration is computable.
+
+Indeed, with $L=p+q$ and $\alpha=p/L$, write $x=-B+L(k+t)$ with finitely many heights $k$ and $t\in[0,1)$. The two branches act by the irrational rotation $t\mapsto\{t+\alpha\}$, while each open phase cell carries a finite relation on Alice vertices and heights. Compactness turns arbitrarily long closed-guard words into an infinite path, and irrationality leaves a cut-free tail. A canonical phase avoiding all cut orbits has the same nonempty open relation factors; every such factor recurs with a uniform effective gap. Thus an empty finite relation product is equivalent to mortality. Exact $K$ interval enumeration supplies the recurrence regulator and the first empty length, so this corollary selects the finite-score branch of Theorem 63.1. It does not compare $S$ with $\lambda$ in the surviving unbounded branch. [Mortality source](../q61-two-matrix-field-membership-20261203/owner-uncut-mortality.txt)
+
+The ordinary proof and the exact finite replay are preserved byte for byte in [proof.txt](../q61-two-matrix-field-membership-20261203/proof.txt) and [replay.py](../q61-two-matrix-field-membership-20261203/replay.py). The replay uses exact $\mathbb Q(\sqrt2)$ pairs, checks 1,285 normal-form phase cases, 840 Alice words against 19,040 Bob walks with both endpoints free, 512 physical rotation steps, and the finite-orbit and reset-dominated examples. Their source hashes are respectively `89f62be96282eaab10020953442f8f50292e16c72b8dfd2f259773ba1a36e609`, `7e3e299e6d26fc8a8870e8d67741b8db9e8e9acd5c6576b2c41bcc2c998c8baa`, and `5244ed6a135e4fd3059f77188cd7ddd25f3d29453b4834149607bd492e97460b` for `owner-uncut-mortality.txt`. The replay is finite evidence for the literal recurrence; the all-input and asymptotic assertions are supplied by the proofs. The three-matrix and full finite-alphabet cases remain open.
+
+## 64. An exact value algorithm for a one-vertex Alice with two matrices
+
+**定理 64.1 (Exact value with a two-matrix loop alphabet).** In the original offline game over $K=\mathbb Q(\sqrt2)$, assume that Bob is complete on two vertices and Alice has one vertex, with loops using at most two physical payoff matrices. The exact value is computable in $K$. For any primitive Alice controller the same conclusion holds if the two uncut translations have opposite rationally independent shifts and the reward slope below belongs to $[-1/2,1/2]$.
+
+*Proof.* In the finite-orbit cases of §63, explore the reachable score graph and compute its largest reachable cycle mean. If the two independent translation shifts have the same sign, the bounded score interval forces a finite uncut length bound. The finitely many reset seeds then give a finite reachable score graph.
+
+For the remaining shifts $p,-q$ with $p,q>0$, write $\tau_i=\lambda+H\kappa_i$ for the two uncut rewards. With true score difference $x$ before the step and $x'$ after it, write $z=x+\kappa_i-x'$. The exact gain of the mean score satisfies
+
+$$
+r_i(x)-\lambda=H(x'-x)+Hz-|z|/2. \tag{64.1}
+$$
+
+If $|H|\le1/2$, the last two terms sum to a nonpositive quantity. Telescoping shows that the limiting value is at most $\lambda$. The closed-guard decision in §63 tests whether uncut lengths are unbounded. If so, uncut witnesses attain $\lambda$ in the limit by the same telescoping identity. If the lengths are bounded, the reset seeds and effective length bound give a finite reachable score graph.
+
+If $H>1/2$, use $Hz-|z|/2\le(H-1/2)z$ for either sign of $z$. Over $n$ steps, substituting $\sum z=\sum\kappa_i-(x_n-x_0)$ yields total mean gain at most
+
+$$
+n\lambda+(H-1/2)\sum\kappa_i+(x_n-x_0)/2
+\le n[\lambda+(H-1/2)p]+O(1).
+$$
+
+Repeat the $p$ loop. Its clipped translation reaches its upper fixed endpoint in finitely many steps and then has $z=p$ at every step. The resulting rate is $\tau_+-p/2=\lambda+(H-1/2)p$. If $H<-1/2$, the inequality $Hz-|z|/2\le(H+1/2)z$ and $\kappa_i\ge-q$ give an upper rate $\lambda-(H+1/2)q$. Repeating the $-q$ loop reaches its lower fixed endpoint and attains $\tau_--q/2=\lambda-(H+1/2)q$.
+
+The final free-endpoint minimum differs from the mean by at most $B/2$ on the bounded score interval. The calculation starts from the physical zero score, and all operations on rates and bounds use exact arithmetic in $K$. The comparisons above give the exact algorithm in each branch. $\square$ [Author proof](../q61-two-matrix-field-membership-20261203/owner-single-vertex-exact-value.txt)
+
+For a general primitive Alice controller and a slope outside $[-1/2,1/2]$, the existence of a favorable pure-matrix cycle suffices for the same formula. The exact comparison in the remaining higher-slope cases is open.
+
 ## 追加锚（本行以下为增补区）

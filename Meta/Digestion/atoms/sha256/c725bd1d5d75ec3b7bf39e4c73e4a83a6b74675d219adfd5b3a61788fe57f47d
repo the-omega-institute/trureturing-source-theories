@@ -1,0 +1,73 @@
+**Theorem 63.1 (Two-matrix field-membership obstruction).** Let $F$ be any subfield of $\mathbb R$. Let Alice be an arbitrary finite primitive directed multigraph (parallel edges allowed), with either a freely chosen or a prescribed initial vertex. Let Bob be the complete two-state graph, including both loops, and give every Alice edge one of at most two fixed physical payoff matrices $Q_1,Q_2\in F^{2\times2}$. In the literal Meyerovitch--Young offline game, with both Bob endpoints free, the value $V$ belongs to $F$. Consequently a counterexample over $K=\mathbb Q(\sqrt2)$ with complete two-state Bob needs at least three distinct physical matrices. This is a lower bound on physical matrices, not on scalar entries or on projective maps after scalar rewards are discarded; the three-matrix and unrestricted finite-alphabet cases remain open.
+
+For a legal Alice word $w=e_1\cdots e_n$ put
+$$
+F_e(A)_j=\min_i(A_i+Q_e(i,j)),\qquad
+W(w)=\min_j(F_{e_n}\cdots F_{e_1}(0,0))_j,
+$$
+and $A_n=\max_{|w|=n}W(w)$. Splitting a free Bob walk at its penultimate state gives exactly this recurrence, including the final minimum over both actual terminal states; every edge has physical duration one. Monotonicity, additive homogeneity and sup-norm nonexpansiveness give $V=\lim_nA_n/n$, and primitive Alice connectors give the same limit from every prescribed start.
+
+Write $x=A_0-A_1$ and $m=(A_0+A_1)/2$. For
+$$
+Q=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+\alpha=c-a,\quad\beta=d-b,\quad l=\min(\alpha,\beta),\quad u=\max(\alpha,\beta),
+$$
+set $p(x)=\max(l,\min(u,x))$ and $\tau_Q=\min(a+d,b+c)/2$. Directly taking the two column minima gives
+$$
+x'=s\,p(x)+\kappa,\qquad m'-m=r_Q(x):=\tau_Q-\frac{|x-p(x)|}{2},
+\tag{63.1}
+$$
+where $(s,\kappa)=(+1,a-d)$ if $\alpha>\beta$ and $(s,\kappa)=(-1,c-b)$ if $\alpha<\beta$. If $\alpha=\beta$, the projective map is constant and every occurrence is a reset. Otherwise the closed interval $[l,u]$ is uncut; outside it the map is a strict reset, while endpoint ties remain uncut. With
+$$
+B=\max_{e,i}|Q_e(i,0)-Q_e(i,1)|,
+$$
+the interval $X=[-B,B]$ contains every physical difference after one step. Every reset has one output in $F$; adjoining Alice's vertex gives a finite set of reset profiles. For a virtual starting profile $(x/2,-x/2)$, the score of the same word differs from the zero-start score by at most $B$, so virtual profiles preserve the literal free-endpoint value.
+
+There is first a finite-orbit branch. After deleting resets, each map is an isometry $x\mapsto sx+\kappa$ and there are at most two generators. The orbit in $X$ is finite when there is at most one nonconstant generator, when two translations have rationally dependent shifts, when there is one translation and one reflection, or when there are two reflections: in the last two cases the orbit lies in $(z+t\mathbb Z)\cup(b-z+t\mathbb Z)$ for a suitable $t$. Guards only shrink these sets. If uncut lengths are bounded, every sufficiently long word has a reset and the same finite conclusion follows. Exact exploration of the finite profiles, with each edge labelled by its gain in $F$ and its physical duration, gives a finite weighted graph; its greatest reachable cycle mean is $V\in F$.
+
+It remains to consider two translations with rationally independent nonzero shifts $\kappa_1,\kappa_2$. Put
+$$
+h=\frac{\tau_1-\tau_2}{\kappa_1-\kappa_2},\qquad
+\lambda=\frac{\kappa_1\tau_2-\kappa_2\tau_1}{\kappa_1-\kappa_2},\qquad
+\tau_i=\lambda+h\kappa_i.
+\tag{63.2}
+$$
+On every uncut word of physical duration $t$, with initial and terminal differences $x_0,x_t$, the total mean gain is therefore
+$$
+G=\lambda t+h(x_t-x_0),\qquad |G-\lambda t|\le 2B|h|.
+\tag{63.3}
+$$
+The terminal correction in (63.1), the first piece through a reset and the last piece after a reset are bounded as well. If $R_0$ bounds $|r_Q|$ on $X$, take $C_0=2B|h|+R_0+|\lambda|$. Every actual first-reset return of physical duration $L\ge1$ and gain $g$ then satisfies
+$$
+|g-\lambda L|\le C_0.
+\tag{63.4}
+$$
+
+Let $\mathcal R$ be the finite reset-profile set and retain every actual first-reset return as an arrow, labelled by its physical word, gain and duration. Let $S$ be the supremum of gain/duration over nonempty closed reset walks. Repetition of a closed walk, followed by a bounded primitive connector, gives $V\ge S$; arbitrarily long uncut words give $V\ge\lambda$. Conversely split any word into its initial piece, reset walk and final piece, and delete simple reset cycles. If $M=|\mathcal R|$, the remaining path has at most $M-1$ arrows, so (63.4) gives $V\le\max(\lambda,S)$. Thus
+$$
+V=\max(\lambda,S).
+\tag{63.5}
+$$
+If $S\le\lambda$, this already puts $V$ in $F$. If $S>\lambda$, choose a witnessed cycle rate $r\in F$ with $r>\lambda$. A simple reset cycle has at most $M$ rank-one reset profiles, and (63.4) gives
+$$
+\frac gL\le\lambda+\frac{MC_0}{L}.
+$$
+Hence every simple cycle with rate at least $r$ has the finite physical-duration cutoff
+$$
+D=\left\lfloor\frac{MC_0}{r-\lambda}\right\rfloor.
+\tag{63.6}
+$$
+Every longer simple cycle has rate strictly below $r$. There are finitely many physical Alice words of duration at most $D$ and finitely many profiles, so a finite maximum attains $S$ and lies in $F$. This rank-one reset period cutoff is why a bounded projective profile set is enough here; no periodicity assumption is made in the uncut part.
+
+The proof allows an infinite score set and a nonperiodic optimum. Let $\rho=\sqrt2$, $c=1+\rho$, and use one primitive Alice vertex with two loops, with complete two-state Bob and
+$$
+Q(\delta,\tau)=
+\begin{pmatrix}\tau+\delta/2&\tau+\delta/2+c\\
+\tau-\delta/2+c&\tau-\delta/2\end{pmatrix},
+$$
+for $(\delta,\tau)=(1,1)$ and $(-\rho,0)$. Then $x'=\operatorname{clip}_{[-c,c]}(x+\delta)$ and $r=\tau-|x+\delta-x'|/2$. With $h=\rho-1$ and $\lambda=2-\rho$, the inequality $r-\lambda\le h(x'-x)$ gives $W(w)\le n\lambda$ from physical zero. Choosing $+$ for $x<\rho$ and $-$ otherwise yields the uncut rotation $x\mapsto x+1\pmod c$ and
+$$
+W(w_n)=n\lambda-(1/2-h)x_n\ge n\lambda-(1/2-h)c.
+$$
+The $x_n$ are all distinct, so the physical score set is infinite and $V=2-\sqrt2$. A periodic word with $p$ pluses and $q$ minuses has $D=p-q\rho\ne0$ and repeated rate at most $(p-|D|/2)/(p+q)<\lambda$; no eventually periodic Alice word attains $V$. Replacing $\tau_+=1$ by $3$ gives the reset-dominated check: the baseline is $3\rho/(1+\rho)$ while the plus loop has value $5/2$, with the same free endpoints and unit physical duration.
+
