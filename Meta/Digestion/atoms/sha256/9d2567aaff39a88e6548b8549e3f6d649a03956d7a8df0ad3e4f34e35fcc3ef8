@@ -1,0 +1,126 @@
+**定理 33.1 (Uniform relative risk for the physical two-projector reduction).** For every $0<h\le2/5$, uniformly over all such schedules,
+
+$$
+1\le\frac{R(T,h)}{R_+(T,h)}
+\le1+4e^{-\Delta T/2}+8e^{-\Delta T},
+\qquad
+\Delta=r^2\left[\frac{243}{1513}(1-h)^2-\frac3{10}h^2\right]
+\ge r^2\frac{1857}{189125}>0.
+\tag{33.1}
+$$
+
+The reduction first measures the sign of total oriented circulation using two physical projectors and then applies a collective test conditional on that sign. Each branch retains all within-sign coherences and the physical endpoint masses. Along any sequence of schedules with $T\to\infty$ and fixed $h$ in this interval, the full and single-orientation experiments have the same liminf minimax exponent and, separately, the same limsup minimax exponent. In particular this applies to the hybrid supply of §22.
+
+*Proof: exact block laws and physical orientation readout.* In the column convention let $g(i,j)=1$ when $j\to i$ follows $1\to2\to3\to1$, let $g(i,j)=-1$ on the opposite cycle, and let $g(i,i)=0$. On a physical tensor-product edge word let $S$ be the sum of $g$ over every edge of every supplied block. Define $\Pi_+$ to project onto words with $S\ge0$ and $\Pi_-$ onto words with $S<0$. These complementary, rank-unrestricted projectors are defined on the full physical space before any frame is chosen. The instrument $\rho\mapsto\Pi_\sigma\rho\Pi_\sigma$ keeps off-diagonal entries between any two words with the same sign; it does not read individual edges.
+
+Write $\sigma\in\{+1,-1\}$ for the skew orientation and $d_i=M_{ii}$. The matrix chart of §32 gives, for the remaining vertex $k$ when $i\ne j$,
+
+$$
+\begin{aligned}
+M_{ij}&=d_k-r+\sigma c_\delta g(i,j),&
+c_\delta&=\frac{r(1-\delta)}{2\sqrt3},\\
+d_i&=\frac{1+2r}{3}+D_\delta\cos(\phi+\gamma_i),&
+D_\delta&=\frac{r(1+\delta)}3,\qquad
+(\gamma_1,\gamma_2,\gamma_3)=(0,2\pi/3,-2\pi/3).
+\end{aligned}
+$$
+
+These identities hold in both orientation charts. Under the stationary uniform vertex law the mean of $g$ is $\mu=2\sigma c_\delta$. If $m(j)=\sum_iM_{ij}g(i,j)$, then $|m(j)-\mu|\le2D_\delta\le4r/3$. Squaring the physical tensor amplitudes and summing the endpoint sectors of (22.1) gives exactly a stationary Markov path with initial mass $1/3$ and transition matrix $M$ in each supplied block. Consequently the probabilities of $\Pi_\pm$ are the sign-event probabilities in the product of those stationary path laws, with their actual endpoint weights.
+
+*Proof: stationarity and the Doob bound at every true restart.* For functions on vertices put $Pf(j)=\sum_iM_{ij}f(i)$ and let $U$ send a function to its uniform average. The entry lower bound gives $P=aU+(1-a)P_0$ for a doubly stochastic $P_0$. Thus $P^j$ contracts the sup norm of uniform-mean-zero functions by $(1-a)^j$. For $k\ge0$ define
+
+$$
+f_k=\sum_{j=0}^{k-1}P^j(m-\mu),
+\qquad
+\|f_k\|_\infty\le v:=\frac{4r}{3a}=\frac1{54}.
+\tag{33.2}
+$$
+
+Each $f_k$ has uniform mean zero. Reveal each block in turn, first its initial vertex and then one vertex per edge, and use the Doob martingale of $S-T\mu$. Revealing the initial vertex of a block of length $\ell$ exposes $f_\ell$, whose conditional range has length at most $2v$. At a transition with $k$ edges still to come after the new vertex, the part depending on that vertex is $g+f_k$; its conditional range has length at most $2+2v$. The other terms of the martingale difference are fixed by the past. There are $B\le T$ initial reveals and $T$ transition reveals. No deterministic boundary error is introduced at a true block start.
+
+For completeness, a mean-zero variable with range length $L$ has conditional moment bound $\mathbb E(e^{tX}\mid\mathcal F)\le e^{t^2L^2/8}$. Indeed the second derivative of its tilted log moment generating function is a variance, bounded by $L^2/4$ under every tilt; integrate twice from zero. Multiplying these bounds along the martingale and optimizing $t$ proves, for either tail at level $Tu$, $u\ge0$,
+
+$$
+\Pr\{S-T\mu\ge Tu\},\ \Pr\{S-T\mu\le-Tu\}
+\le
+\exp\left[-\frac{Tu^2}{2((1+v)^2+v^2)}\right].
+\tag{33.3}
+$$
+
+For $\delta\in\{0,h\}$, $|\mu|\ge r(1-h)/\sqrt3$. Since $1/[6((1+v)^2+v^2)]=243/1513$, sign classification by $\Pi_\pm$ has worst error at most
+
+$$
+\varepsilon_T
+=\exp\left[-Tr^2\frac{243}{1513}(1-h)^2\right].
+\tag{33.4}
+$$
+
+This includes the tie assigned to $+$ and the smaller drift at the alternative closure.
+
+*Proof: conditional collective test and relative error.* Transposing $M$ reverses its skew sign and preserves its closure. The physical unitary implementing this operation reverses the edge order within each supplied block and transposes every edge label. It maps every legal path to its reversed path with exactly the transposed model's amplitude and swaps the actual endpoints. Thus the same-orientation minimax risks for the two signs are equal. Choose null-accepting effects $D_\sigma$ in their respective same-sign experiments with risk at most $e=R_+(T,h)$. An optimum exists by compactness in the finite physical dimension. The full null effect is
+
+$$
+D=\Pi_+D_+\Pi_++\Pi_-D_-\Pi_-.
+\tag{33.5}
+$$
+
+For any state $\rho$, projection $\Pi$ and effect $E$, the Hilbert–Schmidt triangle inequality gives
+
+$$
+\operatorname{Tr}(\rho\Pi E\Pi)
+\le
+\left(\sqrt{\operatorname{Tr}(\rho E)}
+      +\sqrt{\operatorname{Tr}(\rho(I-\Pi))}\right)^2.
+\tag{33.6}
+$$
+
+To see this, apply the triangle inequality to $E^{1/2}\Pi\rho^{1/2}=E^{1/2}\rho^{1/2}-E^{1/2}(I-\Pi)\rho^{1/2}$ and use $E\le I$ on the second term. For a state of orientation $\sigma$, use $\Pi=\Pi_\sigma$ and $E=I-D_\sigma$ under the null, or $E=D_\sigma$ under the alternative. The wrong branch contributes at most its mass $\varepsilon_T$. Uniformly over both classes the conditional errors are therefore at most $e+2\sqrt{e\varepsilon_T}+2\varepsilon_T$. Restricting the testing problem gives the other inequality:
+
+$$
+e\le R(T,h)\le e+2\sqrt{e\varepsilon_T}+2\varepsilon_T.
+\tag{33.7}
+$$
+
+*Proof: a physical fidelity denominator for every schedule.* Fix one common ordered positive frame and take its literal matrices $M,N$ at closures $0,h$. Then $\|M-N\|_F^2=r^2h^2$. For $G_{ij}=\sqrt{M_{ij}N_{ij}}$, the scalar arithmetic–geometric mean identity and $M_{ij},N_{ij}\ge a/3$ give
+
+$$
+1-\sum_iG_{ij}
+=\frac12\sum_i(\sqrt{M_{ij}}-\sqrt{N_{ij}})^2
+\le\frac3{8a}\sum_i(M_{ij}-N_{ij})^2.
+\tag{33.8}
+$$
+
+Every column sum of $G$ belongs to $[a,1]$. At each edge in a supplied block, the normalized vector $q$ feeding the next $G$ starts uniform or satisfies $q_j\le b/(3a)$: the entries of $G$ are at most $b/3$ and the preceding total mass multiplier is at least $a$. Combining this bound with (33.8), the next multiplier is at least $1-u$, where
+
+$$
+u=\frac{br^2h^2}{8a^2}.
+$$
+
+This argument starts anew in every actual supplied block. In the distinct endpoint sectors the states are rank one with nonnegative amplitudes. Their root fidelity is consequently the sum of the overlaps of their unnormalized bridge amplitudes:
+
+$$
+\mathsf f(\rho_M^{(\ell)},\rho_N^{(\ell)})
+=\sum_{i,j}\langle v_{M,i,j},v_{N,i,j}\rangle
+=\frac13\mathbf1^{\mathsf T}G^\ell\mathbf1
+\ge(1-u)^\ell.
+\tag{33.9}
+$$
+
+Root fidelity multiplies over independent blocks, giving $\mathsf f(\rho_M^{\mathcal S},\rho_N^{\mathcal S})\ge(1-u)^T$ for every schedule, with all physical endpoint masses retained. The fidelity versus trace distance inequality bounds the equal-prior error of this actual pair below by $(1-u)^{2T}/4$. It also lower-bounds $e$. Using $u\le u_0=br^2/(8a^2)$,
+
+$$
+\frac{2u_0}{(1-u_0)r^2}
+=\frac{888750}{3110321}<\frac3{10},
+\qquad
+2[-\log(1-u)]\le\frac{2u}{1-u}\le\frac3{10}r^2h^2.
+$$
+
+Hence the schedule-uniform denominator is
+
+$$
+e\ge\frac14\exp\left[-T\frac3{10}r^2h^2\right].
+\tag{33.10}
+$$
+
+Insert (33.4) and (33.10) into (33.7) and divide by $e$. This gives the upper relative-risk bound in (33.1). The gap coefficient is decreasing in $h$ on $[0,2/5]$ and equals $1857/189125$ at $h=2/5$. The relative-risk factor tends to one, so its logarithm divided by $T$ tends to zero; the liminf and limsup exponent assertions follow separately. $\square$
+

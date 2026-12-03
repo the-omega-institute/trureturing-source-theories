@@ -1,0 +1,171 @@
+Coherent reduction to a single orientation for the stationary edge MPS
+
+Use the physical experiment of Theory §§1 and 22 at
+568e10fa63cecc4c0d25561feba6920f7fb94ffa. Let r=1/75, a=24/25 and
+b=79/75. Each hypothesis uses one unknown frame for all supplied blocks.
+The null closure is δ=0 and the alternative closure is δ=h. Take any
+deterministic schedule of independent stationary blocks of positive
+integer lengths summing to T. Write R(T,h) for the full continuous
+O(2) minimax error and R_+(T,h) for the minimax error when both
+hypotheses are restricted to the positive skew orientation.
+
+Theorem. For every 0<h≤2/5, uniformly in all such schedules,
+
+  1 ≤ R(T,h)/R_+(T,h) ≤ 1+4 exp(-ΔT/2)+8 exp(-ΔT),
+  Δ = r² [ (243/1513)(1-h)² - (3/10)h² ]
+    ≥ r² (1857/189125) > 0.
+
+The attaining reduction first measures one binary physical projection,
+the sign of total oriented circulation, and then applies a conditional
+collective test. Each branch retains all within-sign coherences and the
+physical endpoint masses. In particular the single-orientation hybrid
+experiment has the same liminf and limsup minimax exponents separately
+as the full experiment. Within this contrast interval the least favorable
+pair in the hybrid benchmark B_theta can be taken in the same orientation.
+
+1. Exact block laws and the orientation readout
+
+In the column convention put g(i,j)=1 if j→i follows the cycle
+1→2→3→1, g(i,j)=-1 if it follows the opposite cycle, and g(i,i)=0.
+Let S be the sum of g over every edge of the supplied tensor product.
+The physical basis consists of edge words. Define Π_+ to project onto
+words with S≥0 and Π_- onto words with S<0. These are rank-unrestricted
+projectors defined on the full physical space before choosing a frame.
+
+Writing d_i=M_ii, the symmetric part of M_ij for i≠j is d_k-r for
+the remaining vertex k. The skew contribution is σ c_δ g(i,j), with
+c_δ=r(1-δ)/(2√3). Theory §32 gives the diagonal form
+d_i=(1+2r)/3 + D_δ cos(φ+γ_i), D_δ=r(1+δ)/3, with phases
+0, 2π/3, -2π/3. These identities hold in both orientation charts.
+Thus the stationary mean of g is μ=2σ c_δ. If
+m(j)=∑_i M_ij g(i,j), then |m(j)-μ|≤2D_δ≤4r/3.
+
+The diagonal word distribution in a supplied block of length ℓ is
+exactly a stationary Markov path with initial mass 1/3 and transition
+matrix M. This follows by squaring the physical tensor amplitudes
+and summing the endpoint sectors of (22.1). The law of Π_± is the
+probability of the corresponding sign event in the product of these
+stationary path laws. Measuring the sign uses a single projection on
+the whole word sum, retaining the off-diagonal entries between any
+two words with the same sign.
+
+2. Uniform deviation for independent restarts
+
+For functions on vertices put Pf(j)=∑_i M_ij f(i), and let U send a
+function to its uniform average. As M is doubly stochastic with every
+entry at least a/3, P=aU+(1-a)P_0 for a doubly stochastic P_0. Hence
+P^j contracts the sup-norm of mean-zero functions by (1-a)^j.
+For k≥0 the future centered conditional expected sum
+
+  f_k=∑_{j=0}^{k-1} P^j (m-μ)
+
+has sup-norm at most v=4r/(3a)=1/54 and uniform mean zero. Reveal each
+block in turn, first its initial vertex and then one vertex per edge.
+Consider the Doob martingale of the total centered sum S-Tμ. Revealing
+the initial vertex exposes f_ℓ, whose conditional range has length at
+most 2v. At a transition with k edges still to come after the new
+vertex, the dependence on the newly revealed vertex is g+f_k. The
+other terms in its martingale difference are fixed by the past.
+Its conditional range has length at most 2+2v. This handles every
+true block start, with no deterministic boundary error.
+
+The conditional Hoeffding lemma gives, for either tail at level T u
+and u≥0, probability at most
+exp[-T u²/(2((1+v)²+v²))], since the number of blocks is at most T.
+For clarity, if a mean-zero variable has range length L, its tilted
+log moment generating function has second derivative equal to a
+variance bounded by L²/4 under every tilt. Integration gives the
+conditional bound exp(t²L²/8). Multiplying along the martingale and
+optimizing t gives the stated tails.
+
+For either closure and orientation, classification with Π_± therefore
+has worst error at most
+
+  ε_T=exp[-T r² (243/1513)(1-h)²].
+
+The result includes a tie assigned to + and the worse alternative drift.
+
+3. Conditional collective test and relative error
+
+Transposing M reverses the skew sign and preserves its closure. The
+physical unitary for this operation reverses each block's edge order
+and transposes every edge label. Indeed it maps each old legal path to
+its reversed path with exactly the conjugate model's amplitude and
+swaps its actual endpoints. The same-orientation minimax risks for
+the two signs are equal. Choose effects D_σ accepting null in their
+respective same-sign experiments, both with risk at most e=R_+(T,h).
+An optimum exists by compactness in the finite physical dimension.
+
+Use D=Π_+ D_+ Π_+ + Π_- D_- Π_- as the full null effect. For any
+state ρ, projection Π and effect E, the Hilbert–Schmidt triangle
+inequality gives
+
+  Tr(ρ Π E Π) ≤ (sqrt(Tr ρ E)+sqrt(Tr ρ(I-Π)))².
+
+Apply this with Π=Π_σ and E=I-D_σ for a null state, and E=D_σ for an
+alternative state. The wrong branch contributes at most its mass ε_T.
+Thus the conditional errors are bounded uniformly by
+e+2 sqrt(e ε_T)+2 ε_T. The testing class inclusion gives R≥e.
+
+4. Same physical pair gives an adequate denominator for every schedule
+
+Fix one common ordered positive frame and take its literal matrices
+M and N at closures 0 and h. Then ||M-N||_F²=r²h². For
+G_ij=sqrt(M_ij N_ij) its column deficits obey
+
+  1-∑_i G_ij ≤ (3/(8a)) ∑_i (M_ij-N_ij)².
+
+This follows from the exact scalar arithmetic-geometric mean deficit
+and the entry lower bound. Every column sum of G belongs to [a,1].
+At each edge of a supplied block, the normalized vector v that feeds
+the next G starts uniform or satisfies v_j≤b/(3a) due to the entry
+upper bound and the mass multiplier at least a. Thus the next total
+mass multiplier is at least 1-u, where u=b r²h²/(8a²). This bound
+starts anew in each actual supplied block.
+
+The root fidelity of one supplied block is the sum of the overlaps
+of its unnormalized bridge amplitudes in the distinct endpoint
+sectors. That sum is (1/3) 1ᵀ G^ℓ 1. Root fidelity multiplies over
+independent blocks, so the actual pair has root fidelity at least
+(1-u)^T. The fidelity versus trace distance bound gives equal-prior
+error at least (1-u)^(2T)/4. Using
+
+  2[-log(1-u)] ≤ 2u/(1-u) ≤ (3/10)r²h²,
+
+we conclude e≥(1/4)exp[-T (3/10)r²h²]. For the rational comparison
+one may use u≤u_0=b r²/(8a²) and
+2u_0/((1-u_0)r²)=888750/3110321<3/10.
+Inserting this into the previous error bound gives the claim.
+The gap coefficient is decreasing in h on [0,2/5] and its value at
+2/5 is 1857/189125.
+
+For the hybrid schedule, a fixed pair of opposite signs can already
+be distinguished with errors at most ε_T by the sign projection.
+Its exact simple-pair exponent in Proposition 22.1 is therefore at
+least r²(243/1513)(1-h)². The common-frame pair has exponent at most
+(3/10)r²h² by the same fidelity converse. Hence a minimizing pair
+for B_theta has matching signs. This uses the fixed actual priors
+of the pair and keeps all singleton and endpoint probabilities.
+
+5. Scope and sources
+
+The result connects stationary Markov concentration to a physical
+quantum minimax reduction. It transfers the continuum question to a
+single full circle on the stated contrast interval. The precise
+unpinched exponent within that circle remains open.
+
+Theory §§1, 22, 24 and 32 supply the physical preparation, exact
+simple-pair exponent, and matrix chart. Main at
+c58576fe7c69fec6b774c41c38946737cdd8f553 has Boolean endpoint
+normalizers in D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean
+and stochastic Perron transforms in
+D5/S3/Combinatorics/Graph/Pressure/MarkovAdditiveGlobal.lean.
+Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 supplies the
+underlying finite-matrix infrastructure. The explicit restarts bound
+here uses the displayed conditional moment proof.
+
+For the surrounding binary composite discrimination question, the
+external reference is Mosonyi–Szilágyi–Weiner, arXiv:2011.04645v2,
+rechecked on 3 December 2026. Fuchs–van de Graaf's fidelity comparison
+is arXiv:quant-ph/9712042. The reduction here exploits the particular
+physical winding readout of this project model.
