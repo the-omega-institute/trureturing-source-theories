@@ -1657,3 +1657,39 @@ The equality formula uses $ax+bw=0$ and $\operatorname{Tr}(d_{r_\ast}L^\ast L)=1
 *Proof.* In the first case Theorem 52.1 gives $\|\omega_0-\omega_1\|_1\to0$ and hence $v\to1$, so $u/s\to1$. In the second case $H_s(u)\le h(s)$ by the measured mutual information identity. Uniformly in $0\le u\le s$, $H_s(u)=u\log(1/s)+O(s)$ by expanding binary entropy and bounding $u\log(s/u)$ by $s/e$. Comparing with $h(s)=s\log(1/s)+O(s)$ gives $u/s\to1$ again. Apply Theorem 52.2.
 
 ## 追加锚（本行以下为增补区）
+
+## 53. Real exponents and arbitrary auxiliary dimension
+
+**定理 53.1 (Sharp dimension-free collapsing-marginal coefficient).** Put a warm qubit first with the physical jump $J=e\otimes I$ and any finite auxiliary space. Let $p>1$ be the real exponent and $r=\exp(\beta_{\rm w}/p)\ge1$ the warm root odds. Let the largest eigenvalue of the auxiliary marginal be $1-s>1/2$. Decompose $\sqrt{\rho}$ into blocks on the rare auxiliary subspace and its one-dimensional dominant complement, with the warm qubit present on both sectors. Let $u>0$ be the squared Hilbert–Schmidt norm of the off-diagonal block. Along every sequence with $s\to0$, $p$ in a compact interval in $(1,\infty)$, and $r$ in a compact interval $[1,r_0]$, one has $\liminf [E_{p,r}(\rho)/u-p^2/(2(p-1))]\ge0$. The auxiliary dimensions may diverge. For every fixed $p,r$ this constant is attained in the limit by the Gibbs flip construction of Theorem 50.1 with the Gibbs odds $r^p$. For CAR systems the ordering placing the active mode first is obtained by the fermionic mode permutation.
+
+*Proof.* For eigenvalues $\lambda_i$ of $\rho$, the paired real-exponent mode formula of §28.1 in the related volume gives
+$$
+E_{p,r}(\rho)=\gamma_{p,r}\sum_{i,j}|J_{ij}|^2
+  (r\lambda_i^{1/p}-\lambda_j^{1/p})
+  (r^{p-1}\lambda_i^{1-1/p}-\lambda_j^{1-1/p}),\qquad
+\gamma_{p,r}=\frac{p^2}{2(p-1)(1+r^p)}.
+$$
+This uses powered-state mass one. The positive-power formula extends continuously to singular states. By integral Cauchy–Schwarz, for $x,y\ge0$ one has
+$$
+(x^{p/2}-y^{p/2})^2
+ \le \frac{p^2}{4(p-1)}(x-y)(x^{p-1}-y^{p-1}).
+$$
+Hence $E_{p,r}\ge 2(v_{\rm w}+z_{\rm w})$, since $\|r^{p/2}\sqrt{\rho}J-J\sqrt{\rho}\|_2^2=(1+r^p)(v_{\rm w}+z_{\rm w})$ by the warm block calculation of §45.2 using the Gibbs weights $a=(1+r^p)^{-1}$ and $b=r^pa$. [Paired real-exponent formula, §28.1](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#28-conjugate-exponent-gibbs-neighborhoods-and-cubic-high-charge-obstructions) · [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+Let $d_r=\operatorname{diag}(a,b)$ at the current exponent. Write $\sqrt{\rho}=\left(\begin{smallmatrix}A&C\\ C^\ast&B\end{smallmatrix}\right)$ in the rare and dominant sectors, so $B$ acts on the warm qubit. Then $\operatorname{Tr}A^2=s-u$, $\operatorname{Tr}B^2=1-s-u$ and $\|C\|_2^2=u$. Restrict to a subsequence with $E_{p,r}/u$ bounded when testing a finite lower limit. The squared Hilbert–Schmidt distance from $\sqrt{\rho}$ to $\sqrt{d_r}\otimes T$ with $T$ the positive auxiliary block in that transform is $z_{\rm w}+2v_{\rm w}\le E_{p,r}$. Restricting to the dominant sector gives $B=t\sqrt{d_r}+O(\sqrt{E_{p,r}})$ in Hilbert–Schmidt norm for a scalar $t\ge0$. Since $\operatorname{Tr}B^2\to1$, it follows that $B-\sqrt{d_r}\to0$ independent of the auxiliary dimension.
+
+As in Theorem 52.2, the two high eigenvectors of $\sqrt\rho$ form a graph with matrix $L_s$ from the dominant sector to the rare sector. The spectral gap follows by comparison with $0\oplus B$, since $\|A\|\le\sqrt{s}$ and $\|C\|\le\sqrt u$. The high eigenvector equation gives $\|L_s\|=O(\sqrt{u})$. Its domain has dimension two, so $\|L_s\|_2=O(\sqrt{u})$ with a uniform constant. Set $G=L_s/\sqrt{u}$ and write $G_j$ for its two-by-two warm blocks in any rare auxiliary orthonormal basis. The graph equation $AL_s+C=L_s(B+C^\ast L_s)$ gives $\|C/\sqrt{u}-G\sqrt{d_r}\|_2=o(1)$, so $\operatorname{Tr}(d_rG^\ast G)\to1$. The column of warm traces of $AC+CB$ vanishes because the auxiliary marginal preserves the dominant eigenspace. The map taking the warm trace of each two-by-two block has norm $\sqrt2$ from the Hilbert–Schmidt norm to the Euclidean norm of that column. Divide by $\sqrt u$ and use the graph estimate and $B-\sqrt{d_r}\to0$. This gives $\sum_j|\operatorname{Tr}(d_rG_j)|^2\to0$, again with no dependence on the rare dimension.
+
+The eigenvalues of $\sqrt\rho$ on the low subspace are at most $\|A\|\le\sqrt{s}$ by min-max, so the corresponding eigenvalues of $\rho$ are at most $s$. The mixed jump blocks between the spectral subspaces have operator norm $O(\sqrt u)$ and rank at most two. Their squared Hilbert–Schmidt norms are therefore $O(u)$ even as the rare dimension grows. The high-low sums in the weighted mixed traces are $O(us^\kappa)$ with $\kappa>0$ the minimum of $1/p$ and $1-1/p$ over the chosen compact interval, and the low part's separate warm energy is nonnegative. We can work with the unnormalized high part.
+
+In graph coordinates the high part is $V_sT_s V_s^\ast$ with $T_s-d_r\to0$ and $V_s=\binom{L_s}{I}(I+L_s^\ast L_s)^{-1/2}$. The first-order coefficient of the compression of any fixed warm matrix $F$ is $\sum_j G_j^\ast F G_j-(G^\ast GF+FG^\ast G)/2$ on scale $u$, with an $O(u^2)$ remainder since $\|G\|_2$ is bounded. The base warm energy is $E_{p,r}(T_s;e)\ge0$. The two mixed-trace weights at $d_r$ are both $b$, since $r^{p-1}a^{1-1/p}b^{1/p}=r a^{1/p}b^{1-1/p}=b$. The linear field weight is $r^p-1$. The coefficient calculation of Theorem 52.2 therefore applies with $r^p$ in place of $r^3$, summed over the blocks $G_j$. All powers vary continuously and uniformly on the positive two-by-two blocks near $d_r$. With $d_r=\operatorname{diag}(a,b)$ and $G_j=\left(\begin{smallmatrix}x_j&y_j\\ z_j&w_j\end{smallmatrix}\right)$, the coefficient is
+$$
+\begin{aligned}
+&\gamma_{p,r}\sum_j[2b|x_j-w_j|^2+r^p|y_j|^2+|z_j|^2]\\
+&\qquad=\frac{p^2}{2(p-1)}\left[\operatorname{Tr}(d_rG^\ast G)
+        +\sum_j(a|x_j|^2+b|w_j|^2)-2\sum_j|a x_j+b w_j|^2\right].
+\end{aligned}
+$$
+The identity follows from $a|x|^2+b|w|^2=ab|x-w|^2+|ax+bw|^2$. The trace normalization and vanishing trace-column norm prove the stated lower limit. In the rank-two Gibbs flip family, $T_s=d_r$ and $L_s=\sqrt{s/(1-s)}X$, where $X$ is the Pauli flip. The base energy is zero and $u=s(1-s)$. The coefficient therefore tends to $p^2/(2(p-1))$. The same family embeds into any larger auxiliary space, preserving the warm energy and $u$.
+
+## 追加锚（本行以下为增补区）
