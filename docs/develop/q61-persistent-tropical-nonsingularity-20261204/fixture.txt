@@ -1,0 +1,318 @@
+EXACT PHYSICAL FIXTURES FOR proof.txt
+
+All arithmetic is in Q(sqrt(2)). Put r=sqrt(2), alpha=r-1,
+h=1-alpha=2-r, and X=[0,1]. Alice has vertices 0,1,2;
+Bob has states 0,1, with free initial and terminal states. Parallel
+Alice edges are distinct actions, available on the entire physical
+state interval, not merely on their uncut guards. Every matrix entry
+is finite, so Bob's graph is complete. Every ordered Alice pair,
+including loops, has edges; Alice's underlying graph is primitive.
+
+Conventions and literal physical semantics
+-----------------------------------------
+For an edge i->j with closed guard [l,u], translation k, and reward
+tau, use the original min-plus Bob matrix
+
+ Q(tau,k,l,u) = [[tau+k/2,   tau-k/2-l],
+                 [tau+k/2+u, tau-k/2  ]].                         (1)
+
+For a conditional Bob row (z+x/2,z-x/2), multiplication by Q gives
+(z+g+y/2,z+g-y/2), where
+
+ p=clip_[l,u](x),     y=p+k,     g=tau-|x-p|/2.                    (2)
+
+Thus the terminal free-Bob value is z-|x|/2, not just z. Replay
+starts with the actual row (0,0), hence phase x=0. Formula (2) is
+verified against raw min-plus multiplication, and original edge
+words are also checked independently by enumerating complete Bob
+walks with both endpoints free.
+
+The guards in (1) are CLOSED. An edge is never deleted when x is
+outside its guard: it clips and pays the distance loss in (2).
+At shared guard endpoints both physical edges remain available.
+In particular at h the lower branch sends h to 1 and the upper
+branch sends h to 0. These are distinct physical states, with no
+identification of F(1) and F(0). R(t)=(t+alpha) mod 1 is used on
+open cells only; each edge extends its own affine branch t+k to
+its two endpoints. This convention also applies to reward values
+at cuts. The complete exact physical matrices, including all
+endpoint data, are in replay-result.json's physical_edge_table.
+
+FIXTURE 1: NO RANK ONE DOES NOT JUSTIFY ASSIGNMENT AVERAGING
+----------------------------------------------------------
+Let
+
+ M = [[ 1, 0,-3],
+      [ 0, 1,-3],
+      [-3,-3,-1]].
+
+For each ordered pair i,j use exactly two edges: Q(M_ij,alpha,0,h)
+and Q(M_ij,alpha-1,h,1). There are 18 physical edges. This is the
+constant example at the end of proof.txt, without guard subdivision.
+Every generic native transfer is exactly the max-plus matrix M.
+Its unique maximizing assignment is the identity, of sum 1 and
+average 1/3. For comparison, the other assignment sums are -1 for
+(01), -5 for either swap involving 2, and -6 for either 3-cycle.
+
+For every integer n>=1 its max-plus power is
+
+ M^n = [[n,   n-1, n-4],
+        [n-1, n,   n-4],
+        [n-4, n-4, max(-n,n-8)]].                               (3)
+
+For the top block, staying at a top vertex earns n, and changing
+once between top vertices loses exactly 1. Visiting vertex 2
+cannot improve either entry. A top-to-2 path optimally stays on
+top until its final -3 edge, giving n-4; reverse the argument for
+2-to-top. A 2-to-2 path either stays there, earning -n, or exits
+and reenters, optimally earning -6+(n-2)=n-8. The latter is a real
+path for n>=2 and loses to -n at n=1. These observations prove (3).
+
+All entries of every positive power are finite. Nevertheless its
+top 2x2 minor has diagonal sum 2n and off-diagonal sum 2n-2.
+A max-plus rank-one matrix must have equal such sums. Consequently
+NO positive power is rank one. Its maximal path mean is 1, already
+realized by either top self-loop, not 1/3.
+
+The physical upper bound is also 1: tau<=1 and clipping only
+subtracts reward. For a lower bound, remain at Alice vertex 0 and
+choose the two branches to follow irrational rotation from 0.
+Every step is uncut with gain 1; the original terminal value is
+n-x_n/2, with 0<=x_n<=1. Therefore the physical value is exactly 1.
+
+This example does NOT satisfy the stronger all-products-unique
+assignment promise in proof.txt. Identity and either swap involving
+2 tie in M^4, each with assignment sum 4. By (3) they tie for all
+n>=4. The top minor still has gap 2. This is the exact failure
+boundary: complete support and absence of rank one do not replace
+persistent tropical nonsingularity. Replay checks powers 1 through
+20, including the first singular power 4; (3) proves all horizons.
+
+FIXTURE 2: PERSISTENT NONSINGULARITY WITH INFINITE ACTUAL ROWS
+----------------------------------------------------------
+Let a=1/5, b=1/4, S=(a,b), and let J(t) swap 0 and 1 exactly on S,
+fixing 2. At a,b it is the identity. Logical slopes are
+beta=(1/4,0,1/8). Define
+
+ H(t)=max(0,min(t,b)-a),
+ F_0(t)=t/4-H(t)/4,    F_1(t)=H(t)/4,    F_2(t)=t/8.              (4)
+
+These are continuous on the literal interval [0,1] and satisfy
+F_i(t)=integral_0^t beta_[J(u)i] du. All are 1/4-Lipschitz,
+F_i(0)=0, and 0<=F_i(t)<=1/4. In particular the Lipschitz constant
+is strictly below 1/2. Also sum_i F_i(t)=3t/8.
+
+Partition by 0,1, a,b, R^{-1}a,R^{-1}b and the phase carry h:
+
+ c_0=0, c_1=1/5, c_2=1/4, c_3=2-r,
+ c_4=11/5-r, c_5=9/4-r, c_6=1.                               (5)
+
+For each open cell (c_s,c_{s+1}), let k=alpha for s=0,1,2 and
+k=alpha-1 for s=3,4,5. Set
+
+ pi_s = J(t+k)^{-1} J(t),
+ tau_ij = 1+F_j(t+k)-F_i(t) if j=pi_s(i), and -2 otherwise.      (6)
+
+The selected tau is independent of t inside that cell: its
+derivative is beta_[J(t+k)j]-beta_[J(t)i]=0. Its continuous
+extension gives the same identity at both literal endpoints of
+that individual branch. For every ordered i,j include the edge
+Q(tau_ij,k,c_s,c_{s+1}). There are 6*9=54 physical edges.
+
+Here is an explicit selected-weight table, ordered by source i.
+Every unlisted entry is -2. I denotes identity and T=(01).
+
+ cell   pi    (tau_0, tau_1, tau_2)
+  0      I    (59/80+r/4, 81/80,       7/8+r/8)
+  1      T    (77/80,     63/80+r/4,   7/8+r/8)
+  2      I    (3/4+r/4,   1,           7/8+r/8)
+  3      I    (41/80+r/4, 79/80,       3/4+r/8)
+  4      T    (37/80+r/4, 83/80,       3/4+r/8)
+  5      I    (1/2+r/4,   1,           3/4+r/8).
+
+In particular preferred permutation signs vary: negative on cells
+1 and 4, positive on the other four. J is a coordinate relabeling;
+(4), (6) define an actual continuous physical potential, rather
+than treating a discontinuous relabeling as a continuous potential.
+
+Physical value and strict nonattainment by periods
+-------------------------------------------------
+For any edge, any x in X, and p,y as in (2), continuity gives at p
+
+ tau <= 1+F_j(y)-F_i(p),
+
+with equality for a selected edge. For a nonselected edge the
+slack is 3+F_j(y)-F_i(p)>=11/4. Using (4) and (2), for ALL x,
+including clipped inputs and every literal cut,
+
+ g <= 1+F_j(y)-F_i(x) - |x-p|/4
+                         - (11/4)*[edge nonselected].          (7)
+
+Indeed F_i(p)-F_i(x)>=-|x-p|/4. This is a finite affine-interval
+certificate; replay checks every endpoint needed to split its
+piecewise-affine expressions, as well as all closed guard ends.
+All image intervals [c_s+k,c_{s+1}+k] lie in X, so X is invariant.
+Summing (7) telescopes the potentials. Since potentials and terminal
+correction |x|/2 are bounded, it proves the physical upper value 1.
+
+For the reverse bound, start at Alice vertex 0, x=0. Choose the
+right-hand cell there and subsequently the unique open cell of
+x_n=R^n0; follow its preferred edge. There is no clipping, and
+equality holds in (7). The actual Bob row has centered gain
+n+F_[i_n](x_n), hence terminal minimum
+n+F_[i_n](x_n)-x_n/2. Its mean tends to 1. Thus V=1.
+
+The orbit from zero never hits another partition cut. For n>=1,
+n alpha modulo 1 is neither rational a,b,0 nor h=1-alpha nor
+its inverse translates a-alpha,b-alpha: such an equality would
+make a nonzero integer multiple of irrational alpha rational.
+Starting at zero itself causes no fictitious deletion of an edge.
+
+No eventually periodic physical Alice edge word attains 1.
+For a period of length m, let q count its shifts alpha-1 and put
+D=m alpha-q !=0. Over N repetitions, sum k=ND. Since
+x_{t+1}-x_t=k_t+(p_t-x_t), boundedness of X implies
+
+ sum_t |p_t-x_t| >= N|D|-1.
+
+Apply (7) and telescope, obtaining a centered-gain bound
+Nm-N|D|/4+O(1), and hence mean at most
+
+                         1-|D|/(4m) < 1.                     (8)
+
+This holds even with arbitrary literal clipping, nonselected edges,
+or a finite reset prefix. No periodic orbit assumption is required.
+An entirely uncut real period would require D=0, already impossible.
+Replay checks nonzero drift and the strict gap for all m<=40 and
+all q=0,...,m; irrationality proves (8) for every m.
+
+All generic products are full and tropically nonsingular
+--------------------------------------------------------
+At a phase t in an open cell, let A(t) be its 3x3 matrix of uncut
+native rewards (6). Transport physical i at t to logical label
+J(t)i. Gauge an entry by subtracting 1+F_j(Rt)-F_i(t):
+
+ B_ij(t)=A_ij(t)-1-F_j(Rt)+F_i(t).
+
+Selected entries are exactly zero. Every nonselected entry is
+
+ -3+F_i(t)-F_j(Rt) in [-13/4,-11/4],                            (9)
+
+and therefore strictly negative. All entries are finite. For any
+finite generic itinerary, a path following preferred edges has
+gauged weight zero; every path deviating has negative weight.
+The transported preferred endpoint permutation is a bijection.
+Thus in its product P, the three preferred endpoint entries have
+their exact telescoping values; every other entry lies strictly
+below its respective gauge value. Consequently the preferred
+permutation is the UNIQUE maximizing assignment of P, and
+
+ det_trop(P)=3n+sum_j F_j(t_n)-sum_i F_i(t_0)
+            =3n+3(t_n-t_0)/8.                                (10)
+
+Every entry is finite already at horizon 1 and remains so. This
+argument proves full support and nonsingularity at every positive
+length for every itinerary avoiding cuts, not just sampled words.
+It also covers the actual right-hand initial edge at zero used
+below. Literal-cut products are not asserted nonsingular: at a
+cut adjacent closed edges can supply additional ties.
+
+No such product admits a max-plus two-column factorization U V
+with U of size 3x2 and V of size 2x3, even allowing -infinity.
+Otherwise choose an intermediate index realizing each of the three
+entries of a maximizing assignment. Two chosen indices coincide.
+Swapping those two targets preserves their realized sum and gives
+a different maximizing assignment (the new sum is at least the
+old maximum, hence equals it). This contradicts uniqueness. This
+also rules out rank one. It is a stronger obstruction than an
+assertion about equal projective columns.
+
+Actual normalized native rows from the single initial vertex
+-----------------------------------------------------------
+Here 'row' means the ordinary max-plus row in physical Alice
+coordinates, with a single finite starting entry. It is NOT the
+three preferred paths chosen for the determinant, nor just a row
+of the gauge-conjugated matrices. Put
+
+ v_0=(0,-infinity,-infinity),
+ v_n=v_0 A(0) A(R0) ... A(R^{n-1}0),    t_n=R^n0.
+
+Each entry is the maximum actual uncut centered gain over Alice
+paths from physical vertex 0 to that physical endpoint, along the
+same realized phase itinerary. Such paths use actual edges of the
+physical fixture. In logical coordinates a preferred step keeps
+its label. From initial logical label 0, a path ending in another
+label must deviate at least once. A one-deviation path has gauged
+cost at least -13/4. A path with at least two deviations has cost
+at most -22/4, strictly worse. For label 0, no deviations give
+zero, strictly better than any deviating path. Thus EVERY optimum
+to either other logical label has exactly one deviation.
+
+For d=1,2 and phase t in an open cell define
+
+ i(t)=J(t)^{-1}0,    j_d(t)=J(Rt)^{-1}d,
+ c_d(t)=-3+F_[i(t)](t)-F_[j_d(t)](Rt),
+ C_d(n)=max_{0<=s<n} c_d(t_s),       C_0(n)=0.                  (11)
+
+Every candidate in (11) is realized by following logical 0 up to
+step s, taking its actual nonselected edge to d, and following d
+thereafter. Conversely the preceding strict comparison eliminates
+all other numbers of deviations. Hence the exact ACTUAL row is
+
+ v_n(j)=n+F_j(t_n)+C_[J(t_n)j](n),        n>=1.                (12)
+
+No artificial independent initial values are inserted in (12).
+The normalization subtracts max_j v_n(j). In fact the physical
+coordinate of logical 0 is its unique maximum, since all other
+C_d(n)<=-11/4 whereas potential differences are at most 1/4.
+
+On each open cell c_d is affine of slope beta_0-beta_d: 1/4 for
+d=1 and 1/8 for d=2. The maxima of its six right-end limits are
+
+ C_1^*=-111/40,
+ C_2^*=-211/80-r/8.                                          (13)
+
+For an explicit finite verification, these right-end limits are:
+
+ cell      c_1(right-)             c_2(right-)
+  0        -237/80                 -57/20-r/8
+  1        -3                      -463/160-r/8
+  2        -101/40-r/4             -211/80-r/4
+  3        -197/80-r/4             -199/80-r/4
+  4        -5/2-r/4                -397/160-r/4
+  5        -111/40                 -211/80-r/8.
+
+Exact comparison gives (13), both approached at t=1 from below.
+At initial t=0, (11) uses the actual right-hand value, so it adds
+no exceptional higher value. Irrational rotation from zero is
+dense in [0,1). Each neighborhood just below 1 is visited, hence
+its running maxima satisfy C_d(n) increasing to C_d^*. The same
+density supplies arbitrarily large n approaching every point of
+any prescribed open chart. This proves convergence, rather than
+inferring it from a finite replay.
+
+For example take the identity chart I=(0,1/5), on which both
+J(t)=identity and F_0(t)-F_1(t)=t/4. From (12),
+
+ v_n(0)-v_n(1)=t_n/4-C_1(n) whenever t_n is in I.              (14)
+
+For every t in I choose n_k tending to infinity with t_{n_k}->t.
+Equations (13),(14) give the limit t/4+111/40. This is a whole
+nondegenerate interval of distinct limit points. A finite set of
+normalized physical-coordinate rows cannot have these difference
+limits. Therefore the actual normalized rows from zero at vertex
+0 form an INFINITE set. This analytic conclusion does not follow
+merely from irrational phases, varying preferred signs, or the
+number of finite samples. It uses the actual optimal row formula.
+In addition the original Bob projective phases t_n themselves
+are distinct along the preferred path, but that is a separate fact.
+
+Exact reproduction
+
+Instantiate the original edges using (1) and the two specified cut sets.
+For each Alice word minimize the sum of the associated original matrix
+entries over all two-state Bob walks, allowing both ends to be free.
+Compare the result with the iterated column minima from a zero row.
+Use (2) for the independent mean and difference recurrence, including
+closed endpoints. For the native-row computation restrict to the uncut
+guards and compare the max-plus recurrence with the displayed row formula.

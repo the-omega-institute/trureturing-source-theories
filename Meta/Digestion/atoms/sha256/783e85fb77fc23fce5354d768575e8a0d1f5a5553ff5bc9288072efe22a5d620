@@ -1,0 +1,4 @@
+## 15. 持续热带非奇异的任意多轨同步物理模型
+
+本节续接 *Weighted Synchronized Quadratic Strips* 的 Theory pin `b5a603594942c21275990199a6a8c669f0ac5099`，沿用 §§5–6、12 的字面闭守卫、原始离线最小化与自由 Bob 首尾约定。新增输入是任意多轨的持续唯一赋值承诺，而非两轨裁剪恒等式。[证明源稿](../q61-persistent-tropical-nonsingularity-20261204/proof.txt)与[物理 fixture](../q61-persistent-tropical-nonsingularity-20261204/fixture.txt)给出本节构造。
+
