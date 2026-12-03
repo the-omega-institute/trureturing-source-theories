@@ -1,0 +1,159 @@
+### 58.4. Reproducible rational bisection certificate
+
+Start from $[0,23/1000]$. For each cell compute (58.12) with the cube-root grid and logarithm bounds just specified. Accept the cell only if $C_{a,b}>1/180000$; otherwise bisect at the exact rational midpoint. Visit the left half before the right half. A depth guard fails at an unresolved cell of depth $35$. Every accepted left endpoint must equal the previous accepted right endpoint, the final endpoint must be $23/1000$, and the sum of accepted widths must be exactly $23/1000$.
+
+The exact replay gives 373 accepted closed cells, 745 tested cells and maximum accepted depth 15. The smallest accepted bound occurs on
+$$
+[a,b]=\left[\frac{19297}{16384000},\frac{483}{409600}\right]
+$$
+at depth 14. Its value is approximately $5.5611775507649846\times10^{-6}$. The minimum accepted bracket derivative is the exact rational number
+$$
+\frac{193420393779041069211846540962748751151}
+{5554199218750000000000000000000000000}>0,
+$$
+approximately $34.82417287555834$. Accepted widths range from $23/32768000$ to $23/4000$. The admission statements are exact rational comparisons:
+$$
+C_{a,b}>\frac1{180000}>\frac1{200000}                            \tag{58.13}
+$$
+on every accepted closed cell. Shared endpoints are included. The decimal displays play no role in acceptance.
+
+The following complete replay uses only the Python standard library. Run it with Python 3.12 or later and bytecode writes disabled, for example `python3.12 -B replay.py` after saving the code as that file. It performs no file writes, subprocesses or network operations. All acceptance tests, root bisections and partition checks use integers or `Fraction`.
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+import sys
+
+assert sys.version_info >= (3, 12)
+Q0, Q1, SC = Q(69, 1000), Q(3, 40), Q(23, 1000)
+TARGET, FLOOR = Q(1, 200000), Q(1, 180000)
+THETA, GAMMA = Q(71, 156), Q(9, 4 * 4097)
+LAM, C0, SCALE = Q(1056, 273), Q(3, 110), 10**12
+
+
+def series(v):
+    assert 1 <= v <= 2
+    z = (v - 1) / (v + 1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2 * power / (2*j + 1)
+        power *= z2
+    return lo, lo + 2*power / (33*(1-z2))
+
+
+L2, U2 = series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = series(v)
+    if k >= 0:
+        return lo + k*L2, hi + k*U2
+    return lo + k*U2, hi + k*L2
+
+
+@lru_cache(maxsize=512)
+def root(v):
+    assert 0 <= v <= 1
+    left, right = 0, SCALE
+    while left < right:
+        mid = (left + right)//2
+        if mid**3 * v.denominator >= v.numerator * SCALE**3:
+            right = mid
+        else:
+            left = mid + 1
+    ans = Q(left, SCALE)
+    assert ans**3 >= v
+    assert left == 0 or Q(left-1, SCALE)**3 < v
+    return ans
+
+
+ALO, AHI = Q(255, 1456)/U2, Q(255, 1456)/L2
+CLO = 1 - AHI/GAMMA * logs(Q(4097, 4096))[1]
+
+
+def cell(a, b):
+    assert 0 <= a < b <= SC < Q0 < Q1 < Q(1, 2)
+    X, Y = root(b), root(1-a)
+    assert 0 <= X < Y <= 1
+    A, B = Y*Y-X*X, Y-X
+
+    def f1(v): return (X*X+A*v)*(Y-B*v)
+    def f2(v): return (X+B*v)*(Y*Y-A*v)
+    def df1(v): return A*Y-B*X*X-2*A*B*v
+    def df2(v): return B*Y*Y-A*X-2*A*B*v
+
+    v0, v1 = (Q0-a)/(1-2*a), (Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 <= Q1
+    assert df1(v1) > 0 and df2(v1) > 0
+    derivative = -LAM+272-(256*df1(v0)+16*df2(v0))/(1-2*a)
+    assert derivative > 0
+    cold = GAMMA*(CLO-LAM*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    d = C0+(1-C0)*a
+    loglo, _ = logs(1/d)
+    assert loglo > 0
+    return cold+ALO*a*loglo, derivative
+
+
+def main():
+    assert 2*THETA/Q(255, 1456) == Q(3976, 765)
+    assert 4095-12*Q(255, 1456)/GAMMA == 272-LAM
+    assert 3**765 * 2**3976 > 110**765
+    assert L2 > Q(1, 2) and 0 < ALO <= AHI
+    assert C0+(1-C0)*SC < Q(1, 16)
+    stack = [(Q(0), SC, 0)]
+    endpoint, width_sum = Q(0), Q(0)
+    leaves, tested, max_depth = 0, 0, 0
+    minimum, dmin, wmin, wmax = None, None, None, Q(0)
+    while stack:
+        a, b, depth = stack.pop()
+        tested += 1
+        bound, derivative = cell(a, b)
+        if bound <= FLOOR:
+            assert depth < 35, (a, b, bound)
+            mid = (a+b)/2
+            stack.append((mid, b, depth+1))
+            stack.append((a, mid, depth+1))
+            continue
+        assert a == endpoint
+        endpoint = b
+        width_sum += b-a
+        leaves += 1
+        max_depth = max(max_depth, depth)
+        wmin = b-a if wmin is None else min(wmin, b-a)
+        wmax = max(wmax, b-a)
+        dmin = derivative if dmin is None else min(dmin, derivative)
+        if minimum is None or bound < minimum[0]:
+            minimum = (bound, a, b, depth)
+    assert endpoint == SC and width_sum == SC
+    assert tested == 2*leaves-1
+    high_energy = THETA/3-AHI*SC*(1+logs(1/SC)[1])
+    high_s = GAMMA*256/1000
+    assert high_s == Q(72, 512125)
+    bound, a, b, depth = minimum
+    assert high_energy > bound and high_s > bound > FLOOR > TARGET
+    assert (leaves, tested, max_depth) == (373, 745, 15)
+    assert (a, b, depth) == (Q(19297, 16384000), Q(483, 409600), 14)
+    assert (wmin, wmax) == (Q(23, 32768000), Q(23, 4000))
+    assert dmin == Q(193420393779041069211846540962748751151,
+                    5554199218750000000000000000000000000)
+    print('PASS', leaves, tested, max_depth)
+    print('minimum cell:', a, b, depth)
+    print('minimum bound, exact:', bound)
+    print('minimum derivative, exact:', dmin)
+    print('high-energy bound, exact:', high_energy)
+    print('large-s bound, exact:', high_s)
+
+
+if __name__ == '__main__':
+    main()
+```
+

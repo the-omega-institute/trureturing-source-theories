@@ -1,0 +1,21 @@
+**Theorem 58.1 (Closed lower occupation interval, all complex spectra and ranks).** Every density in (58.1) with
+$$
+\frac{69}{1000}\le q\le\frac3{40}
+$$
+satisfies
+$$
+\boxed{\qquad \Delta(\rho)>\frac1{200000}.\qquad}                    \tag{58.2}
+$$
+Each entire occupation fiber is covered: the warm energy and occupation, feasible cold marginal spectrum, four-level spectrum, multiplicities and complex eigenframe are unrestricted. Ranks $1,2,3,4$ are included. There is no assumption of real phases, faithfulness, matched bases, entropy equality or a four-edge root-matrix form.
+
+For any nonzero physical observable $X\ge0$, let $G=D^{1/6}$, $Y=GXG$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The original homogeneous deficit is
+$$
+\begin{aligned}
+\mathfrak D(X)
+&=\frac98\operatorname{Tr}\big(Y^2G\mathcal L(X)G\big)-\alpha H_D(Y)
+=T\Delta(\rho),\\
+H_D(Y)&=\operatorname{Tr}(Y^3\log Y^3)-T\log T-\operatorname{Tr}(Y^3\log D),
+\end{aligned}                                                     \tag{58.3}
+$$
+with Wu's positive physical generator $\mathcal L$ in the cited normalization. Thus $\mathfrak D(X)>T/200000$ whenever the induced $q$ lies in $[69/1000,3/40]$. Conversely every density arises from $X=D^{-1/6}\rho^{1/3}D^{-1/6}$, for which $T=1$. At $X=0$ the homogeneous deficit is zero. The new complete-fiber coverage relative to §57 is $[69/1000,3/40)$; the endpoint $3/40$ retains the stronger inherited margin.
+

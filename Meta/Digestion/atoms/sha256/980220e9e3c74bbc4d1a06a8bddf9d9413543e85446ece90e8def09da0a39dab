@@ -1,0 +1,60 @@
+### 58.2. Signed decomposition and analytic entropy cancellation
+
+Write $E=E_2(\rho;J_r)$, $\gamma=9/(4\cdot4097)$ and
+$$
+\alpha(2)=\frac9{28\log2},\qquad
+\theta=1-\frac\alpha{\alpha(2)}=\frac{71}{156}.
+$$
+Let $\mathcal P_\sigma$ pinch in a cold eigenbasis, set $K=S(\mathcal P_\sigma\rho)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of one cold off-diagonal block of $\sqrt\rho$ in that basis. Theorem 46.1 gives
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E
++(1-\theta)(J_\sigma+R_\sigma)-\alpha K,                         \tag{58.4}
+$$
+where
+$$
+\begin{aligned}
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_{16}),\\
+G_{16}&=E_{16}(\rho;Z\otimes e)-E_{16}(\sigma;e),\\
+J_\sigma&=E_2(\rho;e\otimes I)-E_2(\mathcal P_\sigma\rho;e\otimes I),\\
+R_\sigma&=\sum_i s_i\big[E_2(\tau_i;e)-\alpha(2)D_{\rm rel}(\tau_i\Vert d_2)\big].
+\end{aligned}
+$$
+Here $s_i$ and $\tau_i$ are the actual cold eigenvalues and corresponding normalized warm conditionals; zero-mass summands contribute zero. The three remainders $G_{16},J_\sigma,R_\sigma$ are nonnegative for the signed physical jumps. For $E\le1/3$ and $0<s<1/2$, the same theorem supplies
+$$
+E\ge2u,\qquad 0\le u\le s,\qquad
+K\le H_s(u):=s h(u/s)+(1-s)h(u/(1-s)),                          \tag{58.5}
+$$
+where $h(p)=-p\log p-(1-p)\log(1-p)$. Hence
+$$
+\Delta\ge\delta_{16}(\sigma)-L(s),\qquad
+L(s)=\max_{0\le u\le s}\{\alpha H_s(u)-2\theta u\}.
+$$
+Put $k=2\theta/\alpha=(3976/765)\log2$ and $c_*=e^{-k}$. The exact integer inequality
+$$
+3^{765}2^{3976}>110^{765}
+$$
+proves $c_*<c_0:=3/110$. Applying $h(p)-ap\le\log(1+e^{-a})$ at $a_1=-\log z$ and $a_2=k+\log z$ gives, for every $z>0$,
+$$
+H_s(u)-ku
+\le s\log(1+z)+(1-s)\log(1+c_*/z)
+\le s\log(1+z)+(1-s)\log(1+c_0/z).
+$$
+Choose the single explicit parameter $z=c_0(1-s)/s$. With
+$$
+d(s)=c_0+(1-c_0)s=\frac{3+107s}{110},\qquad
+t(s)=s\log\frac1{d(s)},\qquad t(0)=0,
+$$
+the final expression is exactly $h(s)+s\log d(s)$. Consequently
+$$
+\alpha h(s)-L(s)\ge\alpha t(s)
+=\alpha s\log\frac{110}{3+107s}.                              \tag{58.6}
+$$
+This cancellation occurs before any interval enclosure. It requires no discretization or evaluation of the entropy-dual optimizer. It is a sufficient lower bound, with no assertion of joint sharpness of the marginal, energy and entropy estimates.
+
+Set $s_c=23/1000$. The rational comparison $d(s_c)<1/16$ and $\log2>1/2$ imply, throughout $[0,s_c]$,
+$$
+t'(s)=\log\frac1{d(s)}-\frac{107s}{3+107s}
+>4\log2-1>1.                                                  \tag{58.7}
+$$
+Thus the combined correction is increasing, including at its continuous value at zero.
+

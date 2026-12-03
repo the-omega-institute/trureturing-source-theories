@@ -1,0 +1,28 @@
+### 58.6. Combined coverage and precise remaining boundaries
+
+At these fixed odds and the cubic exponent, Theorem 44.1 covers the complete fibers $0\le q\le2/(5\cdot16^3)=1/10240$. Combining Theorem 58.1 with Theorems 57.1, 49.1, 42.2 and 40.1 gives complete-fiber strict positivity on
+$$
+\boxed{\quad
+\left[0,\frac1{10240}\right]\ \cup
+\left[\frac{69}{1000},1\right].
+\quad}                                                        \tag{58.16}
+$$
+The margin $1/200000$ in (58.2) is asserted on $[69/1000,3/40]$. The inherited margin $1/10000$ on $[3/40,1/10]$ is preserved, and the other intervals retain their own inherited margins. This result does not assert a common margin for the whole union in (58.16).
+
+The remaining occupation interval without a complete-fiber strict-positive theorem is exactly
+$$
+\frac1{10240}<q<\frac{69}{1000}.                               \tag{58.17}
+$$
+Further inherited exclusions still apply inside this interval. For a hypothetical negative state, or a non-Gibbs state with $\Delta\le0$, let $w=\rho_{00,00}+\rho_{01,01}$ be the warm empty occupation. Theorems 44.2, 45.1 and 45.2 require
+$$
+\begin{gathered}
+\frac1{14}<w<\frac4{25},\\
+\max\!\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}
+<s<\frac{23}{1000},\qquad s\le q,\\
+E_2(\rho;J_r)\le\frac{\alpha h(s)}\theta<\frac13.
+\end{gathered}                                                 \tag{58.18}
+$$
+The energy condition follows directly from (58.4), $\delta_{16}\ge0$ and $K\le h(s)$; the strict upper bound follows from the positive high-energy bound in (58.14). These are necessary conditions, to be combined with all applicable signed, spectral, matched-basis, high-purity and marginal tests. They do not classify every state in (58.17).
+
+At $q=1/4097$ the Gibbs density $D$ has $\Delta(D)=0$, so a universal strict-positive assertion on an occupation interval containing that state would be false. No negative state is exhibited here. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved by this result. The proof supplied here is analytic with an exact rational scalar replay; no new Lean verification is asserted.
+

@@ -1,0 +1,4 @@
+## 58. A complete lower cold-occupation interval at unequal odds $(2,16)$
+
+This section extends the complete occupation fibers of §57 by an analytic cancellation of the marginal entropy before rational interval evaluation. It uses the exact signed marginal identity and coherence bounds of Theorem 46.1, the one-qubit and pinching entropy bounds of §45.1, and the large cold-eigenvalue bound of Theorem 45.2. The physical normalization remains that of §57.1 and §2 of `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES`. The result concerns Wu's cubic exponent at the actual cap and coefficient of v1 (3.54)–(3.55). [Wu v1](https://arxiv.org/html/2610.33686v1#S3.E54)
+
