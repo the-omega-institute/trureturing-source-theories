@@ -1,0 +1,22 @@
+**Corollary 165.1 (Recovered attainment does not imply bounded source error).** At $C=7/50$ and $p=1/2$, every physical decoder attaining both recovered floors has actual full source error at least $27/25>1$. There is a neighborhood of $1/2$ in the literal faithful interval in which no individual support permits both attained recovered floors and source error at most that floor. Nevertheless every sufficiently close distinct triple in that neighborhood admits a common decoder attaining all recovered floors, by Theorem 164.1.
+
+*Proof.* The actual source bias and count parameter are
+
+$$
+b_{\rm src}=\frac{1-2p}{c},\qquad
+t=\frac{1-b_{\rm src}}2=\frac12+\frac{p-1/2}{c}.
+$$
+
+Source output uses $\operatorname{Bin}(3,t)$; recovered output uses $\operatorname{Bin}(3,p)$. At the center these coincide, the source target is $I_8/8$, and both its target and count law are invariant under bit-flip/count reflection. Reduce to four count/Schur rows and average by physical parity, rowwise complex conjugation and the common bit flip. The recovered floor inequalities survive, with the flip permuting labels. The source error cannot increase: the reduction/reconstruction is exact on the source, physical symmetries fix it, and conjugate-row averaging uses convexity for the real source. Conjugation need not itself be a quantum channel. At the center the symmetrized rows obey $A+D+L_0=1/2$, and the sign tests in §163 give $D\le C/4$, $L_0\le C/2$.
+
+Let $\Pi$ be the physical rank-two projector onto the two large top-spin parity vectors. The decoded center mass is $2A\ge1-3C/2$, whereas $\operatorname{Tr}(\Pi I_8/8)=1/4$. The two-outcome measurement yields
+
+$$
+\|\text{decoded source}-I_8/8\|_1
+\ge2(2A-1/4)\ge\frac32-3C=\frac{27}{25}.
+$$
+
+The original unsymmetrized decoder has at least this error by contraction of the averages and reductions. Each recovered floor is at most one; at the center its actual value is $107\sqrt{86}/1000<1$, including both low-spin copies.
+
+For the neighborhood statement, otherwise choose $p_n\to1/2$ and exact recovered-floor decoders with source errors at most their floors. Count/Schur reduction, parity and real averaging preserve all these bounds. Extract a convergent subsequence of the four normalized physical rows. Outputs and targets depend continuously on the rows and on their respective actual count laws. The limiting center decoder contradicts $27/25>1$. This compactness argument uses no off-center bit-flip contraction. Finally choose the neighborhood small enough for Theorem 164.1. This proves the separation in [certificate §4][endpoint-explicit] as approved in [review §2][endpoint-explicit-review]; it is separate from the source-unrestricted cap definition.
+

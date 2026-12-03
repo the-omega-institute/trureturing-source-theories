@@ -1,0 +1,21 @@
+## 161. Strict Hermite contact lifts to physical three-support attainment
+
+This batch follows §160 at merged Theory `dev` revision `8e367882dc2c5353d4f458d5bf800d5b3312bcee` (Theory #258). All predecessor bytes, numbering, attribution and writing-time statements remain unchanged. The threshold $q_*$ below is $q_{\rm cap}$ of Theorem 155.1. The exact threshold and its endpoint inclusion remain open.
+
+Use the actual ordinary Petz family of §§155 and 158, with $N=3$, $0<q<1$, $c=q^{2/3}$ and $y=\sqrt{1-c^2}/2$. Its literal physical faithful interval is
+
+$$
+I_c=\left(\frac12-\frac{4c}{9},\frac12+\frac c2\right),
+\qquad 0<m<\frac{17}{6},\qquad
+m=\frac43+\frac{3(p-1/2)}c.
+$$
+
+There are four normalized real parity-reduced Schur preparation rows. Their lower-spin coordinates are total multiplicity masses: the physical lift divides each such mass by two, restoring the two identical low-spin copies. In each spin write
+
+$$
+F=(W_E-E)-U(W_O-O)U^{\mathsf T},\qquad
+Z=W_O-O,\qquad G=U^{\mathsf T}B.
+$$
+
+Here $U,E,O,B$ are the literal matrices of §158; $U=1$ in the scalar low spin. The physical face criterion is $F=0$ and $G\pm Z\succeq0$ in both spins, together with the actual row positivity and trace-one constraints. Every error is a full trace norm and $d(p,y)=\|T_+-T_-\|_1/2$ is the recovered floor. One decoder serves both labels and all chosen supports.
+

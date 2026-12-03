@@ -1,0 +1,15 @@
+## 166. Exact approved companions and remaining questions
+
+The six supplied proof and review texts are copied byte-for-byte under [petz-explicit-cap-bound-20261203](../petz-explicit-cap-bound-20261203/): [Hermite proof][endpoint-hermite], [Hermite review][endpoint-hermite-review], [centered-contact proof][endpoint-contact], [centered-contact review][endpoint-contact-review], [explicit certificate][endpoint-explicit] and [explicit-certificate review][endpoint-explicit-review]. The Hermite review approves the strict lifting and weak necessity, and supplies the one-singular-row extension and right-boundary exclusion. The centered review approves the stated obstruction and supplies the stronger first-derivative cut. The explicit review separately approves the recovered-only strict bound and the source-constrained center/neighborhood obstruction. Their complete bytes retain their own references and writing-time statements; local absolute links in the snapshots identify the original inputs. The links in this append give the repository locations.
+
+These are repo-derived ordinary analytic results, attributed to the three supplied author notes and their three independent reviews, without a literature-priority claim. One drafting seat assembled the approved material using the local Theory volume-writing and native-ingestion skills; no nested dispatch, new review call or inferred Pro judgment was used. The inherited physical reduction and previous certificates remain those of §§144–160. No other recent proof suite belongs to this batch.
+
+The explicit upper bound advances Theorem 155.1; it does not compute $q_*$ or decide $A(q_*)$. Weak collision and left-boundary feasibility still require analysis, and no strict solution is inferred from weak PSD data. The centered cuts have no sufficiency or global-threshold assertion. Source-constrained classification outside the stated neighborhood remains open, as do the inherited higher-copy sharp caps, unresolved coefficients and unrestricted ordinary Petz $C(2)=6$. Native ingestion records source claims; it supplies no Lean/kernel proof, frozen coverage or remote acceptance. The inherited [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285) queue remains open. Remote integration belongs to the caller.
+
+[endpoint-hermite]: ../petz-explicit-cap-bound-20261203/physical-hermite-lifting.txt
+[endpoint-hermite-review]: ../petz-explicit-cap-bound-20261203/hermite-audit/review.txt
+[endpoint-contact]: ../petz-explicit-cap-bound-20261203/centered-contact-obstruction.txt
+[endpoint-contact-review]: ../petz-explicit-cap-bound-20261203/contact-audit/review.txt
+[endpoint-explicit]: ../petz-explicit-cap-bound-20261203/explicit-upper-bound.txt
+[endpoint-explicit-review]: ../petz-explicit-cap-bound-20261203/explicit-audit/review.txt
+

@@ -1,0 +1,55 @@
+**Theorem 164.1 (Rational physical certificate below the old cap bound).** The source-unrestricted three-support threshold satisfies
+
+$$
+0<q_*<\left(\frac7{50}\right)^{3/4}.
+$$
+
+At $C=c^2=7/50$, every sufficiently close triple of distinct faithful nodes near $1/2$ admits one common physical decoder attaining both recovered floors. In particular cap three holds for every $q\ge(7/50)^{3/4}$ with $q<1$. This improves the bound of Theorem 155.1 without computing the exact threshold or deciding its endpoint inclusion.
+
+*Proof.* In the basis of §163 set the even top entries to diagonal $(a_k,d_k)$ and off diagonal $\sqrt3r_k$, and the weighted low-even mass to $l_k$. The odd corners are the literal bit-flip conjugates of the even corners in row $3-k$. In $k=0,1,2,3$ order use
+
+$$
+\begin{aligned}
+a&=(16/25,103/600,479/750,173/1000),\\
+d&=(29/200,2/375,17/1000,1/25),\\
+l&=(1/1000,391/3000,37/1000,1/1000),\\
+r&=(-7/40,2/125,29/500,-47/1000).
+\end{aligned}
+$$
+
+Every row has trace one because $a_k+d_k+l_k+a_{3-k}+d_{3-k}+l_{3-k}=1$. All diagonal entries and low masses are positive, and the even top determinants $a_kd_k-3r_k^2$ are
+
+$$
+\frac{37}{40000},\quad\frac{83}{562500},\quad
+\frac{287}{375000},\quad\frac{293}{1000000}.
+$$
+
+The odd determinants are the reversed list. Spreading each low mass as $l_k/2$ in each of its two physical copies gives strictly positive normalized physical rows.
+
+For $w=(1,3,3,1)/8$, $v=(-3,-3,3,3)/4$, direct rational arithmetic gives
+
+$$
+\begin{aligned}
+(A,D,L_0)&=(w\cdot a,w\cdot d,w\cdot l)
+=(811/2000,63/2000,63/1000),\\
+D&=9C/40,\quad L_0=9C/20,\quad A+D+L_0=1/2,\\
+w\cdot r&=0,\quad
+(v\cdot a,v\cdot d,v\cdot l)=(0,-C/2,-C/2),\\
+4(r_0+r_3)&=-111/125=-[C+2(A-D)].
+\end{aligned}
+$$
+
+Reflection and the derivative formulas of §163 now give $F(0)=F'(0)=F''(0)=0$ in top spin: the off-diagonal row entries in that section are $s_k=\sqrt3r_k$. In low spin the target first derivative is $-C/2$; reflection makes its equality map odd, so its second derivative is zero as well.
+
+The center differences from the target are $A-M=-3C/10$, $D-m_0=C/10$, $L_0-C/4=C/5$. At this parameter $y=\sqrt{86}/20>2/5$. The least sign slacks in the large-top, small-top and weighted-low directions are, respectively,
+
+$$
+\frac{193\sqrt{86}-168}{4000},\qquad
+\frac{7\sqrt{86}-56}{4000},\qquad
+\frac{7\sqrt{86}-56}{2000},
+$$
+
+all positive. The center lies strictly in $I_c$. Theorem 161.1 therefore supplies exact three-node attainment for arbitrary sufficiently close distinct nodes, with strict row and sign positivity.
+
+Choose any one such fixed interior triple at $q_0=(7/50)^{3/4}$. As $q$ varies near $q_0$, prescribe the paired corrections $(-F/2,U^{\mathsf T}FU/2)$ at those same nodes and interpolate as in Theorem 161.1. The interpolation operator is now fixed and continuous in $q$; its row corrections vanish at $q_0$. Strict positivity and inclusion of all nodes in the literal faithful interval persist. Thus some $q<q_0$ also admits three supports. The transition classification and upward transport of §§155 and 157 imply the strict bound and terminal cap-three interval. This is an exact rational certificate and continuity argument, not a numerical feasibility verdict. The [complete certificate][endpoint-explicit] and its [independent exact check][endpoint-explicit-review] contain both parts of the verification.
+

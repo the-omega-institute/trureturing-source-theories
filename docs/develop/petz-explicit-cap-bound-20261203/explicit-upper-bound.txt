@@ -1,0 +1,36 @@
+A physical three-support Petz decoder below the previous cap bound
+
+In the exact N=3 faithful flag family, the source-unrestricted cap transition satisfies
+    q_* < (7/50)^(3/4).
+At c²=7/50 and q=c^(3/2), every sufficiently close triple of distinct faithful supports about p=1/2 admits one actual common decoder attaining both pointwise recovered floors. This improves the upper bound in Theory #258. Section 4 uses the same parameters to separate simultaneous source and recovered attainment.
+
+1. Exact preparation rows
+
+Put z=c²=7/50, y=sqrt(1−z)/2. Use the spin-3/2 top-even basis with columns (1,sqrt(3))/2 and (−sqrt(3),1)/2, as in centered-contact-obstruction.txt. In row k the even top corner has diagonal (a_k,d_k) and off-diagonal sqrt(3) r_k. The even low corner has mass l_k, where low-spin masses include multiplicity. The top-odd corner is the literal bit-flip conjugate of the even top corner in row 3−k, and the odd low mass is l_(3−k). Introduce the following rational entries, listing coordinates in k=0,1,2,3 order:
+    a = (16/25, 103/600, 479/750, 173/1000),
+    d = (29/200, 2/375, 17/1000, 1/25),
+    l = (1/1000, 391/3000, 37/1000, 1/1000),
+    r = (−7/40, 2/125, 29/500, −47/1000).
+The trace conditions hold since a_0+a_3+d_0+d_3+l_0+l_3=1 and likewise for 1,2. All diagonals and low masses are strictly positive. The top corner determinants a_k d_k−3r_k² are respectively 37/40000, 83/562500, 287/375000 and 293/1000000. Thus all four normalized Schur rows are strictly positive, and their physical states are obtained by spreading each low-spin weighted mass uniformly over its multiplicity.
+
+2. Exact contact at the center
+
+Let w=(1,3,3,1)/8, v=(−3,−3,3,3)/4 be the vectors of kernel weights and their derivatives at the center. With A=w·a, D=w·d, L=w·l, direct rational arithmetic gives
+    D=9z/40, L=9z/20, A+D+L=1/2, w·r=0,
+    v·a=0, v·d=v·l=−z/2,
+    4(r_0+r_3)=−[z+2(A−D)].
+The centered-contact calculation with S=UJ yields F(0)=0 from vanishing even off-diagonal and reflected odds. In top spin the first derivative is twice the diagonal of W_E'−E', because S'(0)=0 and S(0)=diag(1,−1). The derivative of E's diagonal is (0,−z/2). In the low spin the target even mass is 2(xz_p−y²)x, where x=1−p and z_p=p, so its derivative at p=1/2 is −z/2. Thus F'(0)=0 by the v identities. The top second derivative is purely off-diagonal and vanishes by the formula 4(r_0+r_3)=−[z+2(A−D)] in centered-contact-obstruction.txt after using sqrt(3)r_k for the off-diagonal row entries in that formula. The low-spin equality is odd under center reflection, so its second derivative is zero. Here F(0), F'(0), F''(0) use the variable h=p−1/2.
+
+3. Strict signs, exact interpolation and strict parameter bound
+
+The top center target diagonal is M=1/2−3z/8 and m=z/8, and its low-even mass is n=z/4. The center differences are
+    A−M=−3z/10,   D−m=z/10,   L−n=z/5.
+In the transported top basis the center polar factor has the diagonal y(y²+3/4), yz/4. In the low spin the polar factor is yz/2. Since y>2/5, both y z/4>z/10 and y z/2>z/5. The large top factor is >3/10, exceeding 3z/10. All sign slacks are therefore strictly positive definite at the center. The center is in the asymmetric physical interval (1/2−4c/9,1/2+c/2).
+
+Apply the trace-zero Bernstein row correction of physical-hermite-lifting.txt to the multiplicity-three contact. It produces one exact physical decoder for every sufficiently close triple, including uneven spacings, and preserves strict row and sign positivity. This gives attainment at q_0=(7/50)^(3/4), with three chosen interior nodes and all strict slacks. Keep any one such fixed triple. At a slightly smaller q both its nodes and all slacks remain interior after the following exact repair: compute the change in F at its nodes, shift each pair of output corners by (−F/2,U^T F U/2), and interpolate the prescribed three trace-zero changes in the four preparation rows. At these fixed distinct nodes the interpolant depends continuously on q, equals zero at q_0, and gives vanishing equality maps at each q. Hence the triple remains attainable on an open q neighborhood of q_0, proving the strict upper bound. By upward transport from #258, cap three holds for every q≥q_0. The proof uses exact rational row parameters and strict inequalities, not a numerical SDP verdict.
+
+4. The same parameter separates the source-constrained and recovered-only tasks
+
+At p=1/2 the actual source bias is zero, so its reduced three-copy state is I_8/8 and its own count weights coincide with those of the two recovered inputs. For any decoder hitting both recovered floors at this support, average its count/Schur rows by real conjugation, parity, and the common bit flip, which preserve the two individual floor bounds, with the bit flip allowed to permute their labels. The physical source and its count law are invariant under these averages, so the full source error cannot increase. After averaging A+D+L=1/2, with the same meanings for A,D,L as above. The sign inequalities at the center imply D≤z/4 and L≤z/2 as in centered-contact-obstruction.txt. Thus the physical rank-two projector onto the two large top-spin parity vectors has decoded mass 2A≥1−3z/2. Its source mass is 2/8=1/4. This binary measurement gives full trace-norm error at least 2(2A−1/4)≥3/2−3z. It also lower-bounds the source error of the original unsymmetrized decoder, by contraction. At z=7/50 the lower bound is 27/25>1, while each recovered floor is at most 1.
+
+The separation persists in a neighborhood of the center at this same z. Otherwise there would be p_n→1/2 and exact recovered-floor decoders with source error at most the recovered floor along this sequence. Use the reversible count and Schur reductions, preserving these three inequalities, and extract a convergent subsequence of their four normalized physical rows. The recovered and source outputs depend continuously on the rows and on the actual support-dependent binomial count weights, including the source count law. At p=1/2 the limiting physical decoder would violate the strict source lower bound just proved. Hence every sufficiently close triple from the preceding theorem attains all recovered floors, while no individual support in that same neighborhood allows simultaneous attained recovered floors and source error at most its floor.

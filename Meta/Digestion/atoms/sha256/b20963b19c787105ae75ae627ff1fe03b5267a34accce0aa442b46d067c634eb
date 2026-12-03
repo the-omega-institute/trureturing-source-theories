@@ -1,0 +1,26 @@
+**Theorem 161.1 (Strict physical Hermite lifting).** Fix $c\in(0,1)$. Let different centers $r_i\in I_c$ have positive integer multiplicities $m_i$ summing to three. Suppose four trace-one preparation rows are positive definite, $F^{(k)}(r_i)=0$ for $0\le k<m_i$ in both spins, and both sign slacks $G\pm Z$ are positive definite at every center. Then every sufficiently close placement of three distinct faithful nodes, with $m_i$ nodes near $r_i$, admits one physical decoder attaining both recovered floors at all three nodes. The corrections to its four rows tend to zero as the nodes approach their centers, without a spacing-ratio assumption.
+
+*Proof.* In each spin prescribe analytic output corrections
+
+$$
+R_E(p)=-F(p)/2,\qquad R_O(p)=U(p)^{\mathsf T}F(p)U(p)/2.
+$$
+
+They enforce equality exactly and preserve the combined spin trace. Their derivatives through order $m_i-1$ vanish at $r_i$. Interpolate each entry of the combined correction array at the distinct nodes $u_1,u_2,u_3$ by
+
+$$
+Q(p)=R(u_1)+R[u_1,u_2](p-u_1)
++R[u_1,u_2,u_3](p-u_1)(p-u_2).
+$$
+
+Divided differences extend continuously through every partially repeated configuration. The first difference is an average of $R'$, and the second is the integral of $R''$ over the unit two-simplex with its ordinary area measure; at a triple collision its value is $R''(r)/2$. The limiting degree-at-most-two interpolant has the zero Hermite data at the centers. Uniqueness follows because the difference of two such interpolants is divisible by $\prod_i(p-r_i)^{m_i}$, of degree three. Thus the limiting polynomial is zero, even for arbitrarily uneven spacings. Equivalently, pass the Newton form to the limit and use entrywise Rolle within each cluster.
+
+For $Q=C_0+C_1p+C_2p^2$, its cubic Bernstein row corrections are
+
+$$
+C_0,\quad C_0+C_1/3,\quad
+C_0+(2C_1+C_2)/3,\quad C_0+C_1+C_2.
+$$
+
+All tend to zero. The combined trace polynomial vanishes at three distinct nodes and has degree at most two, so every row correction has trace zero. Strict row positivity and the sign slacks persist by continuity. Equality is exact at the new nodes, so the physical face criterion gives both original full-norm floors. This is an interpolation of actual decoder rows, including the weighted lower spin. See the [author proof][endpoint-hermite] and [independent audit][endpoint-hermite-review].
+
