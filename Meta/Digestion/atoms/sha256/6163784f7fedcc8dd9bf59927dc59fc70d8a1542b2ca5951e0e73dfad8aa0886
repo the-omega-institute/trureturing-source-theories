@@ -1,0 +1,177 @@
+**Theorem 18.2 (Specified positive rational witness).** Set exactly
+
+$$
+a=\frac{99501602477358681656}{10^{20}},\qquad
+m=\begin{pmatrix}400a&a&401/100\\a^{-1}&400a^{-1}&401/10000\end{pmatrix},\qquad
+P=\frac{m}{Z},\quad Z=\sum_{ij}m_{ij}.
+$$
+
+This strictly positive rational law satisfies $\Gamma(P)>5\times10^{-13}$.
+
+Proof. For a fixed row first mass $p$, optimizing the column marginal gives
+
+$$
+B_z(p)=\log\max_v A_z((p,1-p)v^{\mathsf T})
+=z\log\frac{G_z(p)}Z,\qquad
+G_z(p)=\sum_{j=1}^3[m_{0j}^zp^{1-z}+m_{1j}^z(1-p)^{1-z}]^{1/z}.
+$$
+
+Put $z_0=466435764/10^9$ and $\delta=10^{-7}$. The complete ball-arithmetic replay below proves the following derivative structure at each of $z_0,z_0+\delta,z_0-\delta$. There is exactly one local maximum in each of $(0.18,0.19)$ and $(0.80,0.825)$, and exactly one local minimum in $(0.49,0.51)$, with no other stationary points. On the seven consecutive intervals with endpoints
+
+$$
+(0.001,0.18,0.19,0.49,0.51,0.80,0.825,0.999)
+$$
+
+it certifies, respectively, the signs $G'>0,G''<0,G'<0,G''>0,G'>0,G''<0,G'<0$. The adjacent strict first-derivative signs bracket every root on the curvature intervals. Each column's derivative is positive when $p/(1-p)<m_{0j}/m_{1j}$ and negative for the reverse inequality. The checked bounds $1/999<m_{0j}/m_{1j}<999$ therefore control both omitted endpoint tails and exclude endpoint maxima. The bisection only refines the two already proved unique maxima; no numerical root guess is assumed.
+
+Let $p_-,p_+$ be those maxima at $z_0$, and fix their unique positive Hölder column optimizers there to obtain products $Q_-,Q_+$. The replay proves
+
+$$
+\left.\partial_z\log A_z(Q_-)\right|_{z_0}<0
+<\left.\partial_z\log A_z(Q_+)\right|_{z_0},\qquad
+L:=\min\{B_{z_0}(p_-),B_{z_0}(p_+)\}>-1.
+$$
+
+These partial slopes equal $\partial_z B_z(p_\pm)|_{z_0}$ because the column optimizer is stationary. Convex fixed-product tangents imply $\log A_z(Q_-)\ge L$ for $z\le z_0$ and $\log A_z(Q_+)\ge L$ for $z\ge z_0$. Thus $\log W\ge L$, without any exact-height assumption at $z_0$.
+
+For every product with $p\le1/2$, evaluate its tilt infimum at $z_0+\delta$ and optimize its column marginal. The certified derivative structure bounds its log affinity by the larger of the left local maximum and $B_{z_0+\delta}(1/2)$. For $p\ge1/2$, use $z_0-\delta$ and the right local maximum or midpoint. If $U$ is the largest of these four log values, $\log V\le U$. All eight lower-minus-upper comparisons in the replay are strictly greater than $5\times10^{-13}$, so $\Gamma\ge L-U>5\times10^{-13}$.
+
+The following script is standalone Python 3 with `python-flint==0.6.0` (Arb), at 160-bit precision. Rational endpoints and inputs are converted to enclosing balls; strict comparisons succeed only when the entire ball has the indicated sign. Recursive subdivision certifies the full intervals. Numerical search selected $a$; the proof consists of these derivative enclosures and the convex tangent argument.
+
+```python
+from fractions import Fraction as Q
+from flint import arb, ctx, fmpq
+
+ctx.prec = 160
+
+
+def point(value):
+    fraction = Q(value)
+    return arb(fmpq(fraction.numerator, fraction.denominator))
+
+
+def segment(low, high):
+    return arb(point((low + high) / 2), point((high - low) / 2))
+
+
+scale = point("0.99501602477358681656")
+columns = [(400 * scale, 1 / scale), (scale, 400 / scale),
+           (point("4.01"), point("0.0401"))]
+mass = sum(left + right for left, right in columns)
+center_tilt = Q("0.466435764")
+tilt_step = Q("0.0000001")
+regions = list(map(Q, ("0.001", "0.18", "0.19", "0.49",
+                       "0.51", "0.80", "0.825", "0.999")))
+signs = [(1, 1), (2, -1), (1, -1), (2, 1), (1, 1), (2, -1), (1, -1)]
+
+
+def profile(row_mass, tilt, order):
+    complement = 1 - row_mass
+    beta = 1 - tilt
+    reciprocal = 1 / tilt
+    left_weight = row_mass ** beta
+    right_weight = complement ** beta
+    height, gradient, curvature, tilt_gradient = (arb(0) for _ in range(4))
+    for left_cell, right_cell in columns:
+        left_term = left_cell ** tilt * left_weight
+        right_term = right_cell ** tilt * right_weight
+        column_sum = left_term + right_term
+        column_power = column_sum ** reciprocal
+        height += column_power
+        if order in (1, 2):
+            first = beta * (left_term / row_mass - right_term / complement)
+            scale_derivative = reciprocal * column_power / column_sum
+            gradient += scale_derivative * first
+            if order == 2:
+                second = beta * (beta - 1) * (left_term / row_mass**2 + right_term / complement**2)
+                curvature += scale_derivative * (
+                    second + (reciprocal - 1) * first**2 / column_sum
+                )
+        elif order == 3:
+            column_tilt = (
+                left_term * (left_cell / row_mass).log()
+                + right_term * (right_cell / complement).log()
+            )
+            tilt_gradient += column_power * (
+                reciprocal * column_tilt / column_sum
+                - reciprocal**2 * column_sum.log()
+            )
+    if order == 1:
+        return gradient
+    if order == 2:
+        return curvature
+    if order == 3:
+        return (height / mass).log() + tilt * tilt_gradient / height
+    return tilt * (height / mass).log()
+
+
+def verify_sign(low, high, tilt, order, sign, depth=0):
+    value = profile(segment(low, high), tilt, order)
+    if sign * value > 0:
+        return 1
+    assert depth < 24, (low, high, order, sign, value)
+    center = (low + high) / 2
+    return (verify_sign(low, center, tilt, order, sign, depth + 1)
+            + verify_sign(center, high, tilt, order, sign, depth + 1))
+
+
+def root_interval(low, high, tilt):
+    assert profile(point(low), tilt, 1) > 0
+    assert profile(point(high), tilt, 1) < 0
+    for _ in range(85):
+        mid = (low + high) / 2
+        derivative = profile(point(mid), tilt, 1)
+        if derivative > 0:
+            low = mid
+        else:
+            assert derivative < 0
+            high = mid
+    return segment(low, high)
+
+
+def extrema(tilt):
+    counts = [
+        verify_sign(low, high, tilt, order, sign)
+        for low, high, (order, sign) in zip(regions, regions[1:], signs)
+    ]
+    # The three isolated stationary points are a maximum, a minimum,
+    # and a maximum. Each maximum is strictly on its own side of 1/2.
+    left = root_interval(regions[1], regions[2], tilt)
+    right = root_interval(regions[5], regions[6], tilt)
+    return left, right, sum(counts)
+
+
+for left, right in columns:
+    # This ensures each column derivative separately has the same sign
+    # outside the explicitly partitioned p interval.
+    assert left / right > point(Q(1, 999))
+    assert left / right < 999
+
+tilt = point(center_tilt)
+left, right, count = extrema(tilt)
+assert profile(left, tilt, 3) < 0
+assert profile(right, tilt, 3) > 0
+lower_logs = [profile(p, tilt, 0) for p in (left, right)]
+assert all(value > -1 for value in lower_logs)
+
+upper_logs = []
+for direction in (1, -1):
+    shifted = point(center_tilt + direction * tilt_step)
+    left, right, count_shifted = extrema(shifted)
+    count += count_shifted
+    chosen = left if direction == 1 else right
+    # Maximizing over the corresponding closed row half interval gives the
+    # interior local maximum or the midpoint. The endpoints are excluded
+    # by strict monotonicity up to the interior maxima.
+    upper_logs.extend((profile(chosen, shifted, 0),
+                       profile(point(Q(1, 2)), shifted, 0)))
+
+differences = [lo - hi for lo in lower_logs for hi in upper_logs]
+for difference in differences:
+    assert difference > point("0.0000000000005"), difference
+
+print("Certified logarithmic gap > 5e-13")
+print("Stationary profile partition size:", count)
+print("RATIONAL_RECTANGULAR_SYMMETRIC_GAP_PASSED")
+```
+

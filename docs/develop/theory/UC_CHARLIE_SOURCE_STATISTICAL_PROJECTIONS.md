@@ -1250,3 +1250,279 @@ If either alphabet is a singleton, every law is independent, giving exponent and
 The inputs for this appendix are the supplied derivations `binary-hoeffding-zero-cells.txt` and `rectangular-rate-gap.txt`, and the rational arithmetic in `rectangular-certificate.py` and `ternary-certificate.py` (2026-12-03). Codex assembled the proofs and the self-contained replay above; no private path is needed to check its inequalities. Earlier source bytes, numbering, authorship, metadata and licenses are retained. Independent audit and release are caller-owned.
 
 ## 追加锚（本行以下为增补区）
+
+## 18. A positive rectangular symmetric Chernoff gap and its rational certificate
+
+This continuation follows [Theory #266](https://github.com/the-omega-institute/trureturing-source-theories/pull/266), at pinned `dev` revision `176f2fbe6236f7d13f0c0a6e8bba852f95cec2d9`, and uses the universal binary saddle from [Theory #264](https://github.com/the-omega-institute/trureturing-source-theories/pull/264), §15. The asymmetric rate gap in Theorem 17.3 needed distinct active slopes; the symmetric Chernoff gap below requires strictly opposed nonzero slopes at the envelope minimum. Here “symmetric” describes the testing risk, not a symmetry of the displayed table. The references and sampling distinction of §16 remain in force: Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), §III-B.2, Proposition 15 and §IV-A.3, Eqs. (56)–(58), permit independent sequence laws with one permutation-invariant marginal; Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), Corollary 2, Theorem 3 and Example 14, treat the iid-product tradeoff, its biconjugate and an earlier ternary counterexample. No external priority is claimed. These are external product-law experiments with the UC scope of §16 unchanged.
+
+For a normalized positive table $P$ on finite alphabets, retain $A_z(Q)$ and $F(z)$ from §16 and put
+
+$$
+V(P)=\max_{Q=u v^{\mathsf T}}\inf_{0<z<1}A_z(Q),\qquad
+W(P)=\inf_{0<z<1}\max_{Q=u v^{\mathsf T}}A_z(Q),\qquad
+\Gamma(P)=\log W(P)-\log V(P).
+$$
+
+Both marginals vary freely, including boundary laws; a fixed product in $V$ is held fixed as $z$ varies. All logarithms are natural. The next theorem gives an analytic existence proof; Theorem 18.2 independently specifies a rational witness and a quantitative certificate without assuming exact coexistence for that witness.
+
+**Theorem 18.1 (Continuation of the split binary saddle).** There is a strictly positive $2\times3$ law $P$ and an interior tilt $z_e$ at which exactly two products maximize affinity, with equal heights and strictly opposed nonzero logarithmic tilt slopes. The tilt $z_e$ uniquely minimizes $F$, and $V(P)<W(P)$.
+
+Proof. Choose $J$ sufficiently large and take $P^0_{xy}=e^{Jxy}/(4\cosh J)$, $x,y\in\{-1,+1\}$. By Theorem 6.1 its saddle tilt $z_*$ lies strictly below the splitting threshold $z_c<1/2$: the positive root of $e^{-2Jz_c}=1-2z_c$ tends to $1/2$, whereas the uniform-branch minimizing tilt $\operatorname{atanh}(\log(\cosh J)/J)/J$ tends to zero. Near $z_*$ there are exactly two maximizing products, with equal row and column first masses $p(z)>1/2$ or $1-p(z)$. They are nondegenerate after optimizing the column marginal. To see nondegeneracy explicitly, specialize Theorem 15.1 to zero fields: its nonzero root $s>0$ satisfies $W(s)=s-\psi(s)=0$ and $W'(s)>0$, since $\psi'$ strictly decreases there and $\psi(s)/s=1$. Thus the composed best-response derivative is $\psi'(s)^2<1$. The row-profile derivative has the sign of the composed response minus the row variable, with positive smooth proportionality at its root; its second derivative is therefore strictly negative. The implicit-function theorem gives analytic maximizing branches. Reflection preserves their entire tilt profiles, so both have zero tilt slope at $z_*$ by Theorem 15.2.
+
+For $b>0$, small $\epsilon>0$ and real $h$, multiply the first two entries in row $+$ by $e^h$, those in row $-$ by $e^{-h}$, and adjoin the column $\epsilon(1,b)^{\mathsf T}$. Call the raw table $m$ and its mass $Z(h,\epsilon)$. Hölder optimization over the column marginal gives the row-profiled affinity $[G/Z]^z$, where
+
+$$
+\begin{aligned}
+G(p,z,h,\epsilon)&=\sum_{j=1}^2
+\left[e^{zh}(P^0_{+j})^z p^{1-z}
++e^{-zh}(P^0_{-j})^z(1-p)^{1-z}\right]^{1/z}
++\epsilon C_z(p;b),\\
+C_z(p;b)&=[p^{1-z}+b^z(1-p)^{1-z}]^{1/z}.
+\end{aligned}
+$$
+
+The linear expression in $\epsilon$ extends analytically through zero near the two interior maxima. Their disjoint small neighborhoods can be chosen with $G_{pp}<0$ at the base. The compact complement in $[0,1]$ has strictly smaller height. Uniform convergence on $[0,1]$ and uniform $C^2$ convergence on those neighborhoods preserve these properties for nearby parameters. Each neighborhood consequently contains exactly one continued local maximum, and all global maxima belong to this pair.
+
+Write their analytic heights as $G_+,G_-$, their difference as $D$, and their common base height as $H(z)$. At $h=\epsilon=0$, stationarity gives
+
+$$
+D_h=2(2p(z)-1)H(z)>0,\qquad
+D_\epsilon=C_z(p(z);b)-C_z(1-p(z);b).
+$$
+
+Indeed a normalized tilted joint law at a maximizing product has that product's marginals, by Lemma 16.2. Differentiating its raw affinity in $h$ gives $z$ times its row-sign mean; taking the $1/z$ power gives $\partial_h\log G_\pm=\pm(2p-1)$. Optimizer variations vanish by stationarity. The implicit-function theorem now gives an analytic global tie $h=h(z,\epsilon)$ with
+
+$$
+h(z,\epsilon)=-\epsilon r_b(z)+O(\epsilon^2),\qquad
+r_b(z)=\frac{C_z(p(z);b)-C_z(1-p(z);b)}{2(2p(z)-1)H(z)},
+$$
+
+also after one $z$ derivative. Some fixed $b>0$ satisfies $r_b'(z_*)\ne0$. For a proof, put $d=(1-z)/z$, $\beta=1-z$, and expand locally as $b\downarrow0$:
+
+$$
+C_z(p;b)=p^d+z^{-1}p^{d-\beta}(1-p)^\beta b^z+O(b^{2z}).
+$$
+
+The remainder has $z$ derivative $O(b^{2z}(1+|\log b|))$, including differentiation of the analytic branch $p(z)$. The coefficient $K(z)$ of $b^z$ in $r_b(z)$ is positive at $z_*$, because $p>1/2$ and $d-\beta>\beta$ when $z_*<1/2$. Hence
+
+$$
+r_b'(z_*)=r_0'(z_*)+b^{z_*}[K'(z_*)+K(z_*)\log b]
++O(b^{2z_*}(1+|\log b|)).
+$$
+
+If $r_0'(z_*)\ne0$ the constant term persists; otherwise the nonzero $b^{z_*}\log b$ term dominates. Either case proves the choice of $b$ analytically.
+
+At a tie let $\sigma_\pm$ be the partial $z$ derivatives of the two log affinities, holding $h,\epsilon$ fixed. Profiling preserves the fixed-product partial slope by stationarity of both marginal optimizations. Differentiating $z\log(G/Z)$ and the identity $D(z,h(z,\epsilon),\epsilon)=0$ gives
+
+$$
+\sigma_+-\sigma_- =\frac{zD_z}{G_+}
+=-\frac{zD_hh_z}{G_+}
+=\epsilon\frac{z_*D_h(z_*,0,0)}{H(z_*)}r_b'(z_*)+O(\epsilon^2)
+$$
+
+at $z=z_*+O(\epsilon)$. The mean slope on the tie is analytic and vanishes at $(z_*,0)$. Its $z$ derivative there is strictly positive. In fact the smooth binary log envelope touches from above the fixed-product log affinity through a base optimizer. The latter has second derivative equal to the variance of $\log(P^0/Q)$ under its positive tilt, strictly positive since $P^0$ is not a product. The envelope's second derivative is at least that variance. A further implicit-function theorem therefore gives $z_e=z_*+O(\epsilon)$ at which the mean slope is zero. The displayed nonzero first-order difference makes the two slopes strictly opposed for every sufficiently small positive $\epsilon$. The tied branches are exactly the global maximizers, and $m/Z$ is strictly positive.
+
+For fixed positive $Q$, $\log A_z(Q)$ is convex as a log sum of exponentials. Its tangent at $z_e$ on the positive-slope branch is strictly above the tied value to the right, and the negative-slope branch gives the same strict inequality to the left. Thus $z_e$ uniquely minimizes $F$. Finally $Q\mapsto\inf_z A_z(Q)$ is upper semicontinuous on the compact product simplex, hence attains $V$. Equality $V=W$ would force its optimizer to maximize at $z_e$ and to minimize its own tilt profile there. Neither of the two active products has zero slope, a contradiction. This proves strict separation.
+
+**Theorem 18.2 (Specified positive rational witness).** Set exactly
+
+$$
+a=\frac{99501602477358681656}{10^{20}},\qquad
+m=\begin{pmatrix}400a&a&401/100\\a^{-1}&400a^{-1}&401/10000\end{pmatrix},\qquad
+P=\frac{m}{Z},\quad Z=\sum_{ij}m_{ij}.
+$$
+
+This strictly positive rational law satisfies $\Gamma(P)>5\times10^{-13}$.
+
+Proof. For a fixed row first mass $p$, optimizing the column marginal gives
+
+$$
+B_z(p)=\log\max_v A_z((p,1-p)v^{\mathsf T})
+=z\log\frac{G_z(p)}Z,\qquad
+G_z(p)=\sum_{j=1}^3[m_{0j}^zp^{1-z}+m_{1j}^z(1-p)^{1-z}]^{1/z}.
+$$
+
+Put $z_0=466435764/10^9$ and $\delta=10^{-7}$. The complete ball-arithmetic replay below proves the following derivative structure at each of $z_0,z_0+\delta,z_0-\delta$. There is exactly one local maximum in each of $(0.18,0.19)$ and $(0.80,0.825)$, and exactly one local minimum in $(0.49,0.51)$, with no other stationary points. On the seven consecutive intervals with endpoints
+
+$$
+(0.001,0.18,0.19,0.49,0.51,0.80,0.825,0.999)
+$$
+
+it certifies, respectively, the signs $G'>0,G''<0,G'<0,G''>0,G'>0,G''<0,G'<0$. The adjacent strict first-derivative signs bracket every root on the curvature intervals. Each column's derivative is positive when $p/(1-p)<m_{0j}/m_{1j}$ and negative for the reverse inequality. The checked bounds $1/999<m_{0j}/m_{1j}<999$ therefore control both omitted endpoint tails and exclude endpoint maxima. The bisection only refines the two already proved unique maxima; no numerical root guess is assumed.
+
+Let $p_-,p_+$ be those maxima at $z_0$, and fix their unique positive Hölder column optimizers there to obtain products $Q_-,Q_+$. The replay proves
+
+$$
+\left.\partial_z\log A_z(Q_-)\right|_{z_0}<0
+<\left.\partial_z\log A_z(Q_+)\right|_{z_0},\qquad
+L:=\min\{B_{z_0}(p_-),B_{z_0}(p_+)\}>-1.
+$$
+
+These partial slopes equal $\partial_z B_z(p_\pm)|_{z_0}$ because the column optimizer is stationary. Convex fixed-product tangents imply $\log A_z(Q_-)\ge L$ for $z\le z_0$ and $\log A_z(Q_+)\ge L$ for $z\ge z_0$. Thus $\log W\ge L$, without any exact-height assumption at $z_0$.
+
+For every product with $p\le1/2$, evaluate its tilt infimum at $z_0+\delta$ and optimize its column marginal. The certified derivative structure bounds its log affinity by the larger of the left local maximum and $B_{z_0+\delta}(1/2)$. For $p\ge1/2$, use $z_0-\delta$ and the right local maximum or midpoint. If $U$ is the largest of these four log values, $\log V\le U$. All eight lower-minus-upper comparisons in the replay are strictly greater than $5\times10^{-13}$, so $\Gamma\ge L-U>5\times10^{-13}$.
+
+The following script is standalone Python 3 with `python-flint==0.6.0` (Arb), at 160-bit precision. Rational endpoints and inputs are converted to enclosing balls; strict comparisons succeed only when the entire ball has the indicated sign. Recursive subdivision certifies the full intervals. Numerical search selected $a$; the proof consists of these derivative enclosures and the convex tangent argument.
+
+```python
+from fractions import Fraction as Q
+from flint import arb, ctx, fmpq
+
+ctx.prec = 160
+
+
+def point(value):
+    fraction = Q(value)
+    return arb(fmpq(fraction.numerator, fraction.denominator))
+
+
+def segment(low, high):
+    return arb(point((low + high) / 2), point((high - low) / 2))
+
+
+scale = point("0.99501602477358681656")
+columns = [(400 * scale, 1 / scale), (scale, 400 / scale),
+           (point("4.01"), point("0.0401"))]
+mass = sum(left + right for left, right in columns)
+center_tilt = Q("0.466435764")
+tilt_step = Q("0.0000001")
+regions = list(map(Q, ("0.001", "0.18", "0.19", "0.49",
+                       "0.51", "0.80", "0.825", "0.999")))
+signs = [(1, 1), (2, -1), (1, -1), (2, 1), (1, 1), (2, -1), (1, -1)]
+
+
+def profile(row_mass, tilt, order):
+    complement = 1 - row_mass
+    beta = 1 - tilt
+    reciprocal = 1 / tilt
+    left_weight = row_mass ** beta
+    right_weight = complement ** beta
+    height, gradient, curvature, tilt_gradient = (arb(0) for _ in range(4))
+    for left_cell, right_cell in columns:
+        left_term = left_cell ** tilt * left_weight
+        right_term = right_cell ** tilt * right_weight
+        column_sum = left_term + right_term
+        column_power = column_sum ** reciprocal
+        height += column_power
+        if order in (1, 2):
+            first = beta * (left_term / row_mass - right_term / complement)
+            scale_derivative = reciprocal * column_power / column_sum
+            gradient += scale_derivative * first
+            if order == 2:
+                second = beta * (beta - 1) * (left_term / row_mass**2 + right_term / complement**2)
+                curvature += scale_derivative * (
+                    second + (reciprocal - 1) * first**2 / column_sum
+                )
+        elif order == 3:
+            column_tilt = (
+                left_term * (left_cell / row_mass).log()
+                + right_term * (right_cell / complement).log()
+            )
+            tilt_gradient += column_power * (
+                reciprocal * column_tilt / column_sum
+                - reciprocal**2 * column_sum.log()
+            )
+    if order == 1:
+        return gradient
+    if order == 2:
+        return curvature
+    if order == 3:
+        return (height / mass).log() + tilt * tilt_gradient / height
+    return tilt * (height / mass).log()
+
+
+def verify_sign(low, high, tilt, order, sign, depth=0):
+    value = profile(segment(low, high), tilt, order)
+    if sign * value > 0:
+        return 1
+    assert depth < 24, (low, high, order, sign, value)
+    center = (low + high) / 2
+    return (verify_sign(low, center, tilt, order, sign, depth + 1)
+            + verify_sign(center, high, tilt, order, sign, depth + 1))
+
+
+def root_interval(low, high, tilt):
+    assert profile(point(low), tilt, 1) > 0
+    assert profile(point(high), tilt, 1) < 0
+    for _ in range(85):
+        mid = (low + high) / 2
+        derivative = profile(point(mid), tilt, 1)
+        if derivative > 0:
+            low = mid
+        else:
+            assert derivative < 0
+            high = mid
+    return segment(low, high)
+
+
+def extrema(tilt):
+    counts = [
+        verify_sign(low, high, tilt, order, sign)
+        for low, high, (order, sign) in zip(regions, regions[1:], signs)
+    ]
+    # The three isolated stationary points are a maximum, a minimum,
+    # and a maximum. Each maximum is strictly on its own side of 1/2.
+    left = root_interval(regions[1], regions[2], tilt)
+    right = root_interval(regions[5], regions[6], tilt)
+    return left, right, sum(counts)
+
+
+for left, right in columns:
+    # This ensures each column derivative separately has the same sign
+    # outside the explicitly partitioned p interval.
+    assert left / right > point(Q(1, 999))
+    assert left / right < 999
+
+tilt = point(center_tilt)
+left, right, count = extrema(tilt)
+assert profile(left, tilt, 3) < 0
+assert profile(right, tilt, 3) > 0
+lower_logs = [profile(p, tilt, 0) for p in (left, right)]
+assert all(value > -1 for value in lower_logs)
+
+upper_logs = []
+for direction in (1, -1):
+    shifted = point(center_tilt + direction * tilt_step)
+    left, right, count_shifted = extrema(shifted)
+    count += count_shifted
+    chosen = left if direction == 1 else right
+    # Maximizing over the corresponding closed row half interval gives the
+    # interior local maximum or the midpoint. The endpoints are excluded
+    # by strict monotonicity up to the interior maxima.
+    upper_logs.extend((profile(chosen, shifted, 0),
+                       profile(point(Q(1, 2)), shifted, 0)))
+
+differences = [lo - hi for lo in lower_logs for hi in upper_logs]
+for difference in differences:
+    assert difference > point("0.0000000000005"), difference
+
+print("Certified logarithmic gap > 5e-13")
+print("Stationary profile partition size:", count)
+print("RATIONAL_RECTANGULAR_SYMMETRIC_GAP_PASSED")
+```
+
+**Corollary 18.3 (All alphabet shapes and the two sampling classes).** A strictly positive rational law with $V<W$ exists on an $m\times n$ alphabet exactly when $\min(m,n)\ge2$ and $\max(m,n)\ge3$. Thus five is the minimum total alphabet size, even if zero cells are allowed in smaller shapes. For each positive law considered here, the symmetric maximum-error exponent for either the fixed unknown iid products or the larger one-permutation-invariant-marginal class of §16 is
+
+$$
+E(P)=\min_\nu\max\{D(\nu\|P),I_\nu\}=-\log V(P).
+$$
+
+Consequently the rational witness has $E(P)-[-\log W(P)]>5\times10^{-13}$; the analytic examples also have strict separation. The gap persists on an open set of positive normalized tables.
+
+Proof. A singleton alphabet makes every law a product and $V=W=1$. For binary-binary tables, determinant zero means a product; otherwise relabel a coordinate to make the determinant positive and apply Theorems 15.2–15.3, including every zero-cell support. This proves necessity.
+
+For a larger allowed shape embed the rational $2\times3$ witness, transposing if necessary, on a subrectangle with mass $c=1-10^{-40}$ and distribute the remaining rational mass uniformly over all other cells. Use the witness itself if there are no other cells. A base-supported product has affinity $c^z$ times its former affinity. The lower-tangent proof of Theorem 18.2 therefore gives $W_{\rm new}\ge c e^L$. For any new product, its restriction to the subrectangle is a subprobability product; if both restricted marginal masses are nonzero, normalize them. At the one of $z_0\pm\delta$ selected by this normalized row's side of $1/2$, its inner contribution is at most the old profiled affinity, hence at most $e^U$, since $c^z$ and both marginal-mass factors are at most one. If either mass is zero the inner contribution is zero and either tilt works. Hölder bounds the outside contribution by $(1-c)^z\le10^{-16}$, since both selected tilts exceed $2/5$. Thus $V_{\rm new}\le e^U+10^{-16}$. With $x=5\times10^{-13}$ the certificate gives
+
+$$
+e^L-e^U>e^{-1}(1-e^{-x})>x/6>10^{-14},
+$$
+
+using $e^{-1}>1/3$ and $1-e^{-x}>x/2$ for $0<x<1$. Also $e^L\le1$ by Hölder. The mass loss is at most $10^{-40}$, so $c e^L>e^U+10^{-16}$. This supplies a positive rational witness in every allowed shape.
+
+For the exponent, let $R_n=\inf_{T_n}\max\{1-\mathbb E_{P^{\otimes n}}T_n,\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n\}$, with either original sampling class. Accept $P$ on types satisfying $D(\nu\|P)<I_\nu$. The type bound in Theorem 16.1 bounds each alternative type probability by a polynomial times $e^{-nI_\nu}$ in the larger class, while the $P$-type bound is a polynomial times $e^{-nD(\nu\|P)}$. Every error type therefore has exponent at least $\min_\nu\max\{D(\nu\|P),I_\nu\}$, up to the polynomial type count. Conversely each fixed iid product belongs to both classes and gives the ordinary Chernoff converse. Finally $I_\nu=\min_{Q=u v^{\mathsf T}}D(\nu\|Q)$; commute the two minima through the maximum with fixed $D(\nu\|P)$, then use the fixed-$Q$ Gibbs Chernoff identity, with its one-sided endpoints as in Theorem 5.1. This proves the formula and the common limit. It preserves the distinction between iid products and independent sequence laws with one invariant marginal; it does not identify their finite-sample risks.
+
+If $|\log P'_{ij}-\log P_{ij}|\le\eta$, every affinity, and hence $V,W$, changes by a factor between $e^{-\eta}$ and $e^\eta$. Their logarithmic gap changes by at most $2\eta$, proving open persistence. This also gives rational existence from Theorem 18.1, separately from the specified witness.
+
+The supplied inputs are `perturbation-proof.txt`, `rational-witness-proof.txt` and `rational-symmetric-gap.py` (2026-12-03). Codex assembled the analytic argument and embedded the complete certificate, replayed with Python-flint 0.6.0; its output is `Certified logarithmic gap > 5e-13`, partition size `7351`, and `RATIONAL_RECTANGULAR_SYMMETRIC_GAP_PASSED`. Earlier manuscript bytes, atoms, numbering, authorship, source metadata and licenses are retained. Independent review and final publication are caller-owned; these are source-level proofs without a Lean-verification claim.
+
+## 追加锚（本行以下为增补区）

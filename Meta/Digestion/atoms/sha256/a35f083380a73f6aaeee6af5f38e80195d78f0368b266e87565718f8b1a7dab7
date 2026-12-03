@@ -1,0 +1,14 @@
+## 18. A positive rectangular symmetric Chernoff gap and its rational certificate
+
+This continuation follows [Theory #266](https://github.com/the-omega-institute/trureturing-source-theories/pull/266), at pinned `dev` revision `176f2fbe6236f7d13f0c0a6e8bba852f95cec2d9`, and uses the universal binary saddle from [Theory #264](https://github.com/the-omega-institute/trureturing-source-theories/pull/264), §15. The asymmetric rate gap in Theorem 17.3 needed distinct active slopes; the symmetric Chernoff gap below requires strictly opposed nonzero slopes at the envelope minimum. Here “symmetric” describes the testing risk, not a symmetry of the displayed table. The references and sampling distinction of §16 remain in force: Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), §III-B.2, Proposition 15 and §IV-A.3, Eqs. (56)–(58), permit independent sequence laws with one permutation-invariant marginal; Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), Corollary 2, Theorem 3 and Example 14, treat the iid-product tradeoff, its biconjugate and an earlier ternary counterexample. No external priority is claimed. These are external product-law experiments with the UC scope of §16 unchanged.
+
+For a normalized positive table $P$ on finite alphabets, retain $A_z(Q)$ and $F(z)$ from §16 and put
+
+$$
+V(P)=\max_{Q=u v^{\mathsf T}}\inf_{0<z<1}A_z(Q),\qquad
+W(P)=\inf_{0<z<1}\max_{Q=u v^{\mathsf T}}A_z(Q),\qquad
+\Gamma(P)=\log W(P)-\log V(P).
+$$
+
+Both marginals vary freely, including boundary laws; a fixed product in $V$ is held fixed as $z$ varies. All logarithms are natural. The next theorem gives an analytic existence proof; Theorem 18.2 independently specifies a rational witness and a quantitative certificate without assuming exact coexistence for that witness.
+
