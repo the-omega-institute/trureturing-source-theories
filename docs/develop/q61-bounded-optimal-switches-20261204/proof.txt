@@ -1,0 +1,143 @@
+Exact values from bounded optimal vertex switches with dense rows
+
+Keep the complete two-state Bob model, finite primitive Alice,
+K=Q(sqrt2), X=[0,1], L=1, and common irrational phase rotation
+R(t)={t+alpha} of the preceding studies. All nonconstant uncut
+branches are translations on closed guards. The phase at each
+generic circle point has exactly one physical representative.
+
+Assume the following additional conditions, checked on the edges
+and their finitely many phase cells:
+* At every regular phase each color has an eligible uncut self-loop,
+  and each ordered pair of distinct colors has an eligible uncut
+  transition. At every literal phase in X each color has an eligible
+  uncut self-loop. Thus one can follow a color indefinitely.
+* There are supplied c,H_v in K. Every uncut self-loop at v has
+  gain c+H_v*kappa_e. Put Phi_v(x)=H_v*x. Every uncut color-changing
+  edge has reduced reward
+  r_e(x)=tau_e-c+Phi_v(x)-Phi_w(x+kappa_e) <= -eta
+  for a fixed supplied eta>0, including all literal contacts.
+  Constant branches and strict clipping steps remain physical resets.
+
+Then one can compute the exact value in K and decide eventual
+periodic attainment. No finiteness of normalized reward rows is
+required. The dense-row example of the preceding note satisfies
+these conditions with c=0, H_a=1/2, H_b=0, and eta=1.
+
+Proof. The uncut gains telescope to c times the elapsed length
+plus boundary potentials and a sum of reduced color-change rewards.
+All such reduced rewards are strictly negative and uniformly bounded
+below by a finite constant -D. Thus U_n/n tends to c with an O(1)
+gain error: the upper bound follows by dropping negative charges,
+and the lower bound follows by using only self-loops with bounded
+boundary potentials. The physical comparison gives V>=c.
+
+Take any literal reset or zero seed. Use exact closed transfers up
+to time N=1+max(hit times), or N=0 if there is no hit. Include
+reset eligibility cuts and changes of affine formula. Keep x=0
+and x=1 distinct during prefix simulation. Record all actual
+reset exits at input times j<N separately.
+For an uncut tail use the exact resulting finite row of prefix gains.
+If it is dead there is no long return. Otherwise keep all its
+supported colors with their corresponding prefix rewards. The
+current and all future phases now lie on regular cells. The rotation
+orbit of its actual phase is dense and has no later physical cut.
+
+For any prescribed terminal color and tail duration d>=1, a prefix
+record can be followed by at most one color change and uncut
+self-loops through the remaining time. Change at the first step if
+the terminal color differs. Endpoint phase is determined solely by d.
+Writing B=max_{v,x}|Phi_v(x)|, the comparator's tail centered gain
+is at least -D-2B. Conversely a tail with k changes has centered
+gain at most 2B-eta*k. Include the finite difference S between
+best and worst live prefix rewards. A maximizing uncut prefix to
+any terminal color, at any duration, therefore uses at most
+floor((D+4B+S)/eta) tail changes. The same holds for maximization
+including a specified final reset because its gain depends only on
+the terminal color and phase. For d=0 enumerate the literal
+initial-tail exit directly. This proves completeness of the bounded
+list for first-reset suprema and their attainment.
+
+Enumerate each allowed chain of at most this many color-changing
+edges to each final reset side, starting at an exact supported
+prefix record. Split each nonself edge and the reset into all
+eligible open phase cells by the fixed cuts. The centered gain
+of the return consists of a seed-prefix constant, the affine
+reduced cost of each color-changing edge evaluated at its own
+phase, and the affine final-reset gain with its remaining
+boundary potential. Indeed an uninterrupted self path contributes
+only the difference of the two endpoint potentials. This sum is
+separable in the successive event phases. For any chosen open
+pieces, every prescribed collection of nonempty neighborhoods
+of their points can be reached in chronological order by the
+fixed irrational orbit. One chooses each next hit at an
+arbitrarily late time, filling the gaps with self-loops.
+Consequently the supremum of each chain is the sum of the exact
+individual suprema on its open intervals plus the constant.
+The supremum is attained exactly when every individual maximum
+is attained in its open interval. A nonconstant affine function
+has no maximum in an open interval. For a constant function its
+whole nonempty interval is eligible and density gives an actual
+chronological witness. The separately computed literal prefixes
+and instantaneous exits handle all exact boundary hits.
+
+These calculations give, for every ordered pair of exact seeds,
+the exact supremum of first-reset excess at baseline c and its
+attainment flag. An absent arc has no actual return. A positive
+cycle of suprema yields a strictly positive literal cycle by
+approximating its finitely many arcs independently; their phases
+match by the resets. If no positive cycle exists, cycle deletion
+and the uniform O(1) terminal uncut excess imply V=c. At equality
+a zero sum cycle using attained arcs yields a periodic optimizer.
+Conversely an attaining eventually periodic word has infinitely
+many physical resets because the base advance per uncut period
+is irrational. Its repeating reset states and word positions
+give a literal cycle of zero excess. The corresponding supremum
+cycle is nonpositive, so each arc is attained at its supremum.
+
+If V>c, an actual positive cycle gives a certified rate r0>c.
+The arbitrary-horizon bound U_n<=nc+O(1) gives the same finite
+simple-cycle duration cutoff as Theorem 6.1. Enumerating literal
+simple cycles through that bound finds the exact maximizing rate.
+The constructions preserve the free Bob endpoints. A bounded
+primitive connector handles a prescribed Alice start.
+
+Removing pointwise completeness of color changes
+
+Keep the bounded optimal switch hypotheses on per-color self-loops,
+the common phase, and strict negative reduced cross rewards. Allow a
+cross edge to be eligible on any union of open phase cells. The directed
+graph of cross edges with at least one nonempty open eligible cell may
+be arbitrary. The preceding exact algorithm still applies.
+
+Fix for every generic cross edge e a nonempty eligible open interval.
+Effective uniform recurrence of irrational rotation gives a common N
+such that the first N positions of every rotation orbit hit the chosen
+interval for each e. The finite cover of the circle by first N backward
+translates verifies N exactly. An actual regular tail from vertex u to
+vertex v implies a directed u-to-v path in the generic cross-edge graph.
+Choose a simple such path with at most m-1 edges, where m is the number
+of Alice vertices. Realize those changes in order. Before each one, the
+self-loops at the current vertex carry the orbit to its next chosen
+interval in at most N steps including the change. This realizes the
+whole path in at most T=(m-1)N steps and uses at most m-1 changes.
+For a desired duration d>=T, fill the remaining steps with self-loops
+at v. Every path with time d has the identical terminal phase R^d(t),
+so the replacement preserves both terminal physical phase and vertex.
+
+Let B bound |Phi| and let D bound the absolute reduced cost of a cross.
+The replacement's centered tail gain is at least -(m-1)D-2B.
+The original tail's centered gain is at most 2B-eta*k for k changes.
+The replacement starts from the very same supported prefix and
+finishes at the same phase and color, so literal prefix scores and the
+final reset gain cancel in the comparison. For d>=T some maximizing
+return uses at most floor(((m-1)D+4B)/eta) changes. For d<T every
+path uses fewer than T changes. A single effective bound for all
+durations is the maximum of these integers. If there are no generic
+cross edges, no changes are needed after the exceptional prefix.
+
+All other steps of the exact algorithm are unchanged mathematically.
+For the supremum over a fixed edge chain, chronological phase density
+only needs one nonempty eligible open cell per edge under consideration.
+The self-loops supply the gaps. Isolated literal cross opportunities
+are evaluated in the finite seed prefixes, not in this regular graph.
