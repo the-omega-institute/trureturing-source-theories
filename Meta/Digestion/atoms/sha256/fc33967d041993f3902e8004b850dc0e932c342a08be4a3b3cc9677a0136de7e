@@ -1,0 +1,34 @@
+**The physical pivot and its fibres.** Let $y=(w_1,\ldots,w_n,\lambda_1,\ldots,\lambda_n)$ and $r=\lambda_q$. Choose $C,c,N$ so that $\varepsilon(T)=C(1+T)^Ne^{-cT}$ bounds all errors below. The dependent weight produces the fast principal compensation $-\Phi^D(r)$ in every independent weight column. Bound it using (58.8) at $a_q$, together with all its images. For the other image errors sum the bounds
+$$
+\sum_{i,\ell\ne0}(1+\beta_\ell(\lambda_i))^N
+ e^{-T(\beta_\ell(\lambda_i)-a_j)}.
+$$
+Quadratic growth and the uniform gap make this $O(\varepsilon(T))$. In the $\xi_i$ rate columns the chain factor is
+$$
+\frac{d\beta_\ell(\lambda_i)}{d\xi_i}
+ =\frac{\beta_\ell'(\lambda_i)}{h_*\alpha'(\lambda_i)},
+$$
+which has a uniform polynomial bound. The frozen Hermite transformation $R$ therefore gives, for the full actual observation map,
+$$
+R\,\partial_{(w,\xi)}F
+ =\operatorname{diag}(I_n,\operatorname{diag}(w_i))+O(\varepsilon(T)),
+\qquad R\,\partial_rF=O(\varepsilon(T)). \tag{58.10}
+$$
+The first matrix has uniformly bounded inverse for sufficiently large $T$. In particular the raw physical pivot $\partial_yF$ is nonsingular, though its raw condition number need not be uniformly bounded.
+
+For each fixed design the smooth zero-reply ODE
+$$
+y'(r)=-(\partial_yF)^{-1}\partial_rF
+$$
+has
+$$
+\frac{dw_i}{dr}=O(\varepsilon(T)),\qquad
+\frac{d\xi_i}{dr}=O(\varepsilon(T)),\qquad
+\frac{da_i}{dr}=O(\varepsilon(T)/h_*). \tag{58.11}
+$$
+Choose $B$ inside the enlarged box and a fixed concentric smaller cube $A$. For $T\ge T_0$, every solution starting in $A$ continues over the full interval $I$ of fastest rates in $B$, without reaching a slow-coordinate face. This follows from the uniform small displacement in (58.11), ordinary ODE continuation and pivot invertibility on the enlarged box. The actual static derivative is
+$$
+\frac{dQ}{dr}=-\frac{\kappa w_q}{r^2}+O(\varepsilon(T))\le-d<0 \tag{58.12}
+$$
+for a fixed $d$. The construction fixes $D,B,A,T_0,d$ before choosing the design or seed.
+

@@ -1,0 +1,19 @@
+**Sequential conditioning and the risk floor.** First fix the private seed, so $T$ is fixed. Condition on the first actual reply. On this conditional slice the Borel choice $h$ is a fixed positive number. Reveal the remaining replies in order with these frozen ages. Every initial sublist of distinct heat observations is a submersion on the chart by the paired-confluent minors and mass constraint of §§51,53. Sequential coarea therefore applies to these smooth frozen observations. As in §53, its normal Jacobians telescope to the coarea density for the full frozen map $F$; parameterizing a final fibre by $r$ gives density proportional to $|\det\partial_yF|^{-1}dr$. No derivative of $\eta$ is taken. Equal frozen replies include the first reply and hence generate the same step, ages and causal stopping decisions. There is no additional parameter-dependent selection factor on that final fibre.
+
+For almost every reached padded transcript whose fibre meets $A$, the prior is uniform on $B$ and its whole conditional support is the graph over $I$. Consequently
+$$
+p(r\mid\mathcal T,U)=
+\frac{|\det\partial_yF(y(r),r)|^{-1}}
+ {\displaystyle\int_I|\det\partial_yF(y(s),s)|^{-1}ds}
+ \ge\frac1{2L},\qquad L=|I|. \tag{58.17}
+$$
+The determinant here always differentiates at fixed $(T,h)$; neither discontinuity nor lack of differentiability of the policy changes this formula. From (58.12), $|Q(r)-Q(s)|\ge d|r-s|$. For any estimate $v$ on that transcript,
+$$
+2L\int_I|Q(r)-v|\,dr
+ \ge\int_I\int_I|Q(r)-Q(s)|\,dr\,ds
+ \ge\frac{dL^3}{3}.
+$$
+Together with (58.17), this gives conditional risk at least $dL/12=:c_{\rm cond}$. The event that the reached fibre meets $A$ has probability at least $\pi(A)$, even when $h$ depends on the first reply, since every parameter in $A$ belongs to such a fibre for its selected design. Average first over replies and then over the independent seed to obtain (58.2) with $c_B=\pi(A)dL/12$.
+
+If the procedure stops early, continue its chosen positive-step sequence to $m$ queries and retain the original estimate; a step unused by a procedure stopping after its first reading can be set to $1$. This produces an allowed more informative experiment with the same original risk. For independent additive noise, an exact-query policy can generate the noise internally using extra independent randomness and run the noisy policy on the simulated record. Conditional on that enlarged seed, its step is still a Borel function of the first exact actual reply. Its risk equals the noisy experiment's risk, proving the stated extension. $\square$
+

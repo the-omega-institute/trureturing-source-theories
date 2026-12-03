@@ -1,0 +1,29 @@
+**Exact tested identities and scope.** The companion `check.py` was run as `python3 -B check.py`. It passed in exact SymPy rational arithmetic for precisely $q=2,3,4,5$, with $n=q-1$, $b\in\{1,7,19\}$ and each of the two node lists
+$$
+x_i=1-\frac{i}{1000}\quad\hbox{or}\quad x_i=10^{-i},\qquad 1\le i\le n.
+$$
+Writing $x$ for the polynomial variable, the tested functions are exactly
+$$
+v_j(x)=\left(\frac{x}{x_j}\right)^b
+ \left[1-(x-x_j)\left(\frac b{x_j}+L_j'(x_j)\right)\right]L_j(x),
+\qquad
+\widetilde w_j(x)=-\frac{x-x_j}{x_j}\left(\frac{x}{x_j}\right)^bL_j(x).
+$$
+For every listed $i,j$ the code verifies exactly
+$$
+v_j(x_i)=\delta_{ij},\qquad (-x\partial_xv_j)(x_i)=0,\qquad
+\widetilde w_j(x_i)=0,\qquad
+(-x\partial_x\widetilde w_j)(x_i)=\delta_{ij},
+$$
+and verifies the determinant identity
+$$
+\left|\det\left[
+ (x_j^{b+k})_{j=1}^n\ \big|\ (-(b+k)x_j^{b+k})_{j=1}^n
+ \right]_{k=0}^{2n-1}\right|
+ =\prod_{j=1}^n x_j^{2b+1}
+  \prod_{i<j\le n}(x_i-x_j)^4. \tag{58.18}
+$$
+For each of these four $q$ values the output is `q=…: weighted Hermite and determinant identities passed`. The checked $\widetilde w_j$ is the polynomial factor with the scale $h_*/h$ omitted; since $d/da=-hx\partial_x$, restoring that scale gives (58.7). These finite checks test precisely this algebra, not the infinite image estimates, arbitrary real $b$, policy conditioning or the risk bound. The Hermite, confluent Vandermonde and analytic arguments above supply those general conclusions. This is an ordinary analytic proof, not Lean/kernel certification.
+
+The theorem extends §57 from harmonic ages to every sufficiently late arithmetic list, with arbitrary small spacing or unbounded gaps and a step selected after the first actual reply. For $q=2$, §56 already allows arbitrary causal positive ages, including early ones. For general $q>2$, uniformly quantitative fixed-prior risk for non-arithmetic late schedules, freely adaptive later ages and mixed early/late lists remains a natural open direction; the exact-success obstruction of §53 continues to apply there.
+
