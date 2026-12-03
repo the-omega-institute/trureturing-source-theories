@@ -1,0 +1,18 @@
+**Lemma 16.2 (Affine variational identity and all active laws).** For $0<z<1$,
+
+$$
+\ell(z)=\min_\nu\{zD(\nu\|P)+(1-z)I_\nu\}
+=(1-z)I_z^{\downarrow\downarrow}(X:Y),
+$$
+
+where $I_z^{\downarrow\downarrow}=\min_{u,v}D_z(P\|u v^{\mathsf T})$ is exactly Eq. (58) of Tomamichel–Hayashi. Every minimizing $\nu$ is the normalized tilt $P^zQ^{1-z}/A_z(Q)$ of an affinity-maximizing product $Q$, and conversely every such tilt minimizes the displayed expression. In each case $Q=\nu_X\nu_Y$.
+
+Proof. For a fixed product $Q$, on its support the Gibbs identity gives
+
+$$
+zD(\nu\|P)+(1-z)D(\nu\|Q)
+=D\!\left(\nu\middle\|\frac{P^zQ^{1-z}}{A_z(Q)}\right)-\log A_z(Q).
+$$
+
+Outside that support the left side is infinite. Minimizing first over $\nu$ and then over products, or in the opposite order, gives the identity, since $\min_{u,v}D(\nu\|uv^{\mathsf T})=I_\nu$. A minimizing pair must attain both minima: the Gibbs equality fixes the tilt, and the KL marginal decomposition fixes $Q=\nu_X\nu_Y$. Conversely, pairing a maximizing $Q$ with its tilt attains the joint minimum and therefore both separate minima. In particular every maximizing product is interior: fixing either marginal gives a strictly positive coefficient for each coordinate power with exponent $1-z<1$, so opening a missing coordinate strictly improves the affinity. The Rényi identity follows directly from $D_z(P\|Q)=\log A_z(Q)/(z-1)$.
+

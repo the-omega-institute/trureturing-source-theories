@@ -1,0 +1,100 @@
+**Theorem 16.4 (Exact diagonal-dominant ternary coexistence).** Put
+
+$$
+z_0=\frac37,\quad \beta_0=\frac47,\quad s_*=4^{1/7},\quad U=s_*^4,
+\quad \rho=\frac2{U-2},\quad L=\rho^{7/3},\quad b=\frac1{3L+6}.
+$$
+
+On $\{1,2,3\}^2$, let $P_{ii}=Lb$ and $P_{ij}=b$ for $i\ne j$. This is strictly positive and diagonal dominant. At $z_0$, its maximizing products are exactly $u u^{\mathsf T}$ with $u=(1/3,1/3,1/3)$ or one of the three permutations of $(2/3,1/6,1/6)$. Set $F_0=F(z_0)=b^{3/7}(\rho+2)3^{-1/7}$ and $R_0=-\log F_0>0$. The normalized active slopes $\sigma=\partial_z A_{z_0}(u u^{\mathsf T})/F_0$ satisfy
+
+$$
+\begin{aligned}
+\sigma_+&=-\log(3L+6)+\frac{\rho}{\rho+2}\log L+2\log3
+\in(17/100,19/100),\\
+\sigma_-&=-\log(3L+6)+\frac{\rho(U^2+2)}{3U(\rho+2)}\log L
++2\log3-\tfrac23\log2
+\in(-13/100,-11/100).
+\end{aligned}
+$$
+
+The plus sign labels the uniform product; the minus sign labels each ordered product.
+
+Proof. The powered matrix is $P^{z_0}=b^{z_0}[(\rho-1)I+\mathbf1\mathbf1^{\mathsf T}]$, a positive definite matrix. Cauchy–Schwarz in its matrix inner product bounds an arbitrary bilinear affinity by the geometric mean of its two equal-marginal affinities. Equality forces the marginal-power vectors to be proportional, hence their normalized marginals equal. Maximizing marginals are interior by the argument in Lemma 16.2. It remains to maximize, on the ternary simplex,
+
+$$
+G(u)=\kappa\sum_i u_i^{2\beta_0}+S^2,
+\qquad \kappa=\rho-1>0,\quad S=\sum_i u_i^{\beta_0}.
+$$
+
+The stationary coordinates have a common value of $\phi(x)=\kappa x^{2\beta_0-1}+Sx^{\beta_0-1}$. With $S$ fixed, $\phi'$ has exactly one positive zero and changes there from negative to positive. Thus there are at most two coordinate sizes. If two larger coordinates are equal, perturb them oppositely. The first variation of $S$ vanishes, while the second variation of $G$ is $4\beta_0\phi'(u_{\rm large})>0$. Such a point cannot maximize. Every nonuniform maximum consequently has the form $u=(s^7,1,1)/(s^7+2)$, up to permutation, with $s>1$.
+
+Stationarity along this profile is equivalent to
+
+$$
+\kappa=K(s)=\frac{(s^4+2)(s^2+s+1)}{s^3}
+=s^3+s^2+s+2/s+2/s^2+2/s^3.
+$$
+
+Direct differentiation gives the profile derivative the sign of $\kappa-K(s)$ for $s>1$. Also $K''(s)=6s+2+4/s^3+12/s^4+24/s^5>0$, $K'(1)=-6$, and $K(s)\to\infty$. The relation $s_*^7=4$ gives $K(s_*)=(4-U)/(U-2)=\kappa$. The exact bounds below give $\kappa<K(1)=9$ and $K'(s_*)>0$. Hence there are precisely two roots on $s>1$; the smaller is a strict profile minimum and the larger is $s_*$. Every global maximum is therefore uniform or one of the three stated ordered points. Their values agree, since after clearing the profile denominators the difference is
+
+$$
+\kappa(U^2+2)+(U+2)^2-3U(\kappa+3)
+=(U-1)[\kappa(U-2)+U-4]=0.
+$$
+
+Existence of a maximum now makes all four candidates global maxima, with no others. The uniform value gives $F_0$. Strict Hölder makes $F_0<1$, since $P$ is not a product.
+
+For an active product the normalized tilt has both marginals $u$ by Lemma 16.2. Differentiating the affinity thus gives $\sigma=\log b+D_{\rm diag}\log L+2H(u)$. At the uniform and ordered points the diagonal tilted masses are respectively $\rho/(\rho+2)$ and $\rho(U^2+2)/[3U(\rho+2)]$, while their marginal entropies are $\log3$ and $\log3-(\log2)/3$. These give the two explicit slopes.
+
+Here is a runnable exact-rational certificate for their strict signs and the two inequalities used in the optimizer proof. It brackets $s_*$ by $12190136542/10^{10}$ and $12190136543/10^{10}$ and $L$ by $1962081/10^4$ and $1962082/10^4$. For $1\le x\le2$, the logarithm series with $t=(x-1)/(x+1)$ is $2\sum_{j\ge0}t^{2j+1}/(2j+1)$; after 16 terms its remainder is between zero and $2t^{33}/[33(1-t^2)]$. Range reduction uses powers of two. Thus every endpoint and assertion below is rational, with no floating-point or root-finding assumption.
+
+```python
+from fractions import Fraction as Q
+def iv(x):
+    return x if isinstance(x, tuple) else (Q(x), Q(x))
+def add(x, y):
+    a, b = iv(x); c, d = iv(y)
+    return a+c, b+d
+def scale(x, c):
+    a, b = iv(x)
+    return tuple(sorted((a*c, b*c)))
+def mul(x, y):
+    v = [a*b for a in iv(x) for b in iv(y)]
+    return min(v), max(v)
+def div(x, y):
+    a, b = iv(y)
+    assert a > 0
+    return mul(x, (1/b, 1/a))
+def logs(x):
+    assert 1 <= x <= 2
+    t = (x-1)/(x+1)
+    v = 2*sum(t**(2*j+1)/Q(2*j+1) for j in range(16))
+    return v, v+2*t**33/(33*(1-t*t))
+def logp(x):
+    assert x >= 1
+    k = 0
+    while x > 2:
+        x /= 2; k += 1
+    return add(logs(x), scale(logs(Q(2)), k))
+def logiv(x):
+    a, b = iv(x)
+    return logp(a)[0], logp(b)[1]
+s = Q(12190136542, 10**10), Q(12190136543, 10**10)
+assert s[0]**7 < 4 < s[1]**7
+u = s[0]**4, s[1]**4
+rho = div(2, add(u, -2))
+L = Q(1962081, 10000), Q(1962082, 10000)
+assert L[0]**3 < rho[0]**7 and rho[1]**7 < L[1]**3
+assert rho[1] < 10
+x = s[0]
+assert 3*x*x+2*x+1-2/x**2-4/x**3-6/x**4 > 0
+du = div(rho, add(rho, 2))
+do = div(mul(rho, add(mul(u, u), 2)), scale(mul(u, add(rho, 2)), 3))
+shared = add(scale(logiv(add(scale(L, 3), 6)), -1), scale(logiv(3), 2))
+sp = add(shared, mul(logiv(L), du))
+sm = add(add(shared, mul(logiv(L), do)), scale(logiv(2), Q(-2, 3)))
+assert Q(17, 100) < sp[0] < sp[1] < Q(19, 100)
+assert Q(-13, 100) < sm[0] < sm[1] < Q(-11, 100)
+print("EXACT_TERNARY_COEXISTENCE_CERTIFICATE_PASSED")
+```
+
