@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Fraction intervals; outward decimal display",
+  "checks": [
+    "exact logarithmic derivative numerator and Wronskian factor",
+    "strict divided-product cubic inequality algebra",
+    "Borel translation flow identity",
+    "strict physical Wronskian sign change with unique simple root",
+    "opposite nonzero curvatures on the entire physical node interval",
+    "simple order-four osculating rank failure bracket"
+  ],
+  "actual_parameters": {
+    "D": "1",
+    "tau": "1",
+    "Lambda": "1/5",
+    "a": "1/(4 log 4)",
+    "b": "1/(4 log 2)",
+    "A": "3665847/50000",
+    "q_a": "1/4",
+    "q_b": "1/2",
+    "factors": 28
+  },
+  "certified_low_shift_endpoint": [
+    "16.048384528",
+    "16.048384529"
+  ],
+  "certified_convex_shift_endpoint": [
+    "512.874907157",
+    "512.874907158"
+  ],
+  "N_at_x_009": [
+    "-0.580095660",
+    "-0.580095659"
+  ],
+  "N_at_x_011": [
+    "0.580661458",
+    "0.580661459"
+  ],
+  "N_derivative_on_009_011": [
+    "57.868854383",
+    "58.207005178"
+  ],
+  "curvature_factors_on_J": {
+    "convex_a": [
+      "-439.595525564",
+      "-438.957981802"
+    ],
+    "convex_b": [
+      "56.666703036",
+      "57.417746230"
+    ]
+  },
+  "unique_root_in_009_011": [
+    "999981/10000000",
+    "499991/5000000"
+  ],
+  "scope": "Ordinary proof in proof.txt. Criterion failure is not a DC recovery counterexample."
+}

@@ -1,0 +1,33 @@
+**APPROVE** — all mathematical claims audited pass. No mathematical revision is required.
+
+| Claim | Verdict | Audit finding |
+|---|---|---|
+| Actual half-lead kernel and product | **APPROVE** | Constants, physical shift, and coordinate ordering agree with the source formulas. |
+| Borel transform after translation | **APPROVE** | The flow \(\partial_wF=zF_{zz}+F_z\) and root velocities are correct. The discriminant argument prevents collisions; velocity \(1\) prevents contact with zero. |
+| Infinite strict inequalities | **APPROVE** | Order-zero factorization supplies infinitely many positive factors. Thus \(p_2^3-p_3^2>0\); strictness survives the infinite limit. |
+| Ordered-coordinate histories and angle | **APPROVE** | The curvature vector rotates strictly clockwise. Within either common-curvature cone it stays in one half-plane, giving \(W_4<0\). Mixed curvature permits an antiparallel crossing, so clockwise rotation alone gives no global determinant sign. |
+| Actual curvature cutoffs | **APPROVE** | \(h_t'=2R_tT_t-3<0\) gives exactly the stated common-concavity and common-convexity ranges. Endpoint equality is valid on open \(J\). |
+| Concave-range dependency | **APPROVE** | Use \(f=-f_a,\ k=f_b\), and negate the recorded \(f\)-moment. Then \(f''>0\) and \((k''/f'')'>0\). Positive weights and history fibers are preserved. The dependency’s determinant and boundary-continuation signs are consistent. |
+| Quadratic classification | **APPROVE** | The numerator, discriminant, root formulas, and negative endpoint values are correct. Every real zero lies strictly between the two curvature thresholds. |
+| Rational replay and infinite tail | **APPROVE** | The supplied replay passed. Its derivative-tail bound is valid, and every reported decimal enclosure was checked against exact fractions. |
+| Physical realization | **APPROVE** | The inverse rank-one construction returns the desired law. Preimage eigenvalues lie within \([0.09,0.110011]\subset I\); conductivities, loops, capacity, and finite positive frequency satisfy the stated requirements. |
+| Singularity and evaluation rank | **APPROVE** | At the root, \(W_3\ne0,\ W_4=0\), so the osculating matrix has rank exactly three. The sign change also forces a distinct four-node evaluation determinant of rank three. |
+| Conditional DC conclusion and limitation | **APPROVE** | The exclusion theorem applies in the stated sufficient ranges. The mixed-curvature example establishes Chebyshev failure, while conditional DC exclusion there remains unresolved. |
+
+I independently reproduced the sample using **30 factors, direct rational derivative sums, and a geometric coefficientwise tail bound**, separate from the replay’s exponential-tail implementation. Certified results include
+
+\[
+\begin{aligned}
+N(0.09)&\in[-0.580095660,-0.580095659],\\
+N(0.11)&\in[0.580661458,0.580661459],\\
+x_*&\in(0.0999981,0.0999982),\\
+A_{\rm low}&\in[16.048384528,16.048384529],\\
+A_{\rm cvx}&\in[512.874907157,512.874907158].
+\end{aligned}
+\]
+
+The independent certificate also gives \(N_x>56\) throughout \([0,1/5]\), strengthening the stated local uniqueness.
+
+The decisive distinction is preserved: this is an order-four jet/evaluation rank failure. It does **not** establish an identically vanishing observation/DC two-form on a regular three-atom history component or construct a DC-recovering policy.
+
+No builds, publication, worktrees, or files were created.

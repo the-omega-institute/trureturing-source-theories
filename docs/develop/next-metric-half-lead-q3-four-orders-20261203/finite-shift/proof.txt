@@ -1,0 +1,418 @@
+FINITE SHIFTS FOR THE ACTUAL POSITIVE HALF-LEAD KERNELS
+3 December 2026. Ordinary mathematical proof; no Lean/build or repo changes.
+
+TERMINAL VERDICT
+
+The proposed failure window WITH BOTH CONVEXITIES does not exist.
+For every fixed 0<a<b, whenever both (x+A)phi_a and (x+A)phi_b
+are strictly convex, their second-derivative ratio has strictly negative
+derivative. The same conclusion holds when both are strictly concave.
+This is a finite-shift product inequality, not an A -> infinity argument.
+
+In particular, on J=(0,Lambda), Lambda<D/4, set
+
+  A_low = 2 R_b(2D-Lambda)-Lambda,
+  A_cvx = 2 R_a(2D).
+
+The criterion (C) of ../two-heat-prefix-chebyshev.txt holds for
+
+  0<A<=A_low, when A_low>0, and for every A>=A_cvx.           (V1)
+
+Endpoint equality is allowed because J is open. These are the exact
+intervals on which both rows are everywhere concave or everywhere convex,
+respectively. They are sufficient ranges, not a claim that every shift
+between them fails. The remaining pointwise zeros are confined strictly
+to the opposite-curvature region and are classified by one quadratic.
+
+There really are strict physical sign changes in that remaining region.
+One certified example is
+
+  D=tau=1, Lambda=1/5,
+  a=1/(4 log 4), b=1/(4 log 2)=2a, A=73.31694.              (V2)
+
+Its fourth leading Wronskian has exactly one zero on [0.09,0.11];
+it is simple and lies in 0.0999981<x<0.0999982, with both second derivatives nonzero and of
+opposite signs throughout J. Its osculating rank drops from four to
+three. This is a counterexample to a GLOBAL Chebyshev criterion at all
+positive shifts, not a counterexample to the conditional DC exclusion
+theorem. No exact DC-recovering policy is constructed or inferred.
+
+1. SOURCE AND MODEL IDENTIFICATION
+
+The main pin for this task is 8bbdd4b53fefec3cbb60924395c2c7a5e15e9e77.
+Reads used the existing checkout with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0; no checkout, fetch, build, or repository mutation.
+Its CLAUDE.md and formal-thinking-and-answer skill were consulted for
+source fidelity; the user's express theory-only scope takes precedence
+over default formalization. No formal-library consequence is asserted.
+The bounded local library search found no existing result supplying the
+divided-product inequality proved below.
+
+The actual model and inverse transform are those of ../proof.txt,
+Sections 2-3, and of the original source
+
+  trureturing-source-theories,
+  95fc408921f00f0c99808b1278640d66ac4bdb85,
+  docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md,
+  Theorem 1.1, Proposition 34.1, Proposition 35.1, Lemma 35.2.
+
+The original companion reads were
+  ../../next-metric-unit-two-heat-conditional-20261203/proof.txt,
+    Section 2, especially (8) and its Laurent-product proof;
+  ../../next-metric-two-heat-exceptional-pencil-20261203/proof.txt,
+    the exact difference identity (10).
+The supplied high-shift and two-heat-prefix notes were both read.
+
+Explicitly, the source equilateral heat kernel is
+
+  Phi_t(x) = [1+2 sum_(n>=1) exp(-n^2 tau/(4t))
+                         T_n(1-x/D)]/[D sqrt(pi tau t)],
+  L_t[phi_t(x)](s) = 2 tanh(z/2)/[z(h(s)+x)],
+  z=sqrt(tau s), h(s)=D(cosh z-1),
+  phi_t(x) = 2D[Phi_t(x)-Phi_t(2D)]/(2D-x).
+
+The Jacobi product proved in that companion therefore gives, with w=2D-x,
+
+  phi_t(2D-w) = c_t Q_t(w), c_t=2D Phi_t(2D)>0,
+  Q_t(w) = [P_t(w)-1]/w,
+  P_t(w) = product_(n>=1)(1+lambda_n(t)w),
+  lambda_n(t) = 1/{D[cosh((2n-1)tau/(4t))-1]}
+              = 2 q_t^(2n-1)/[D(1-q_t^(2n-1))^2],
+  q_t=exp[-tau/(4t)].                                    (1)
+
+These are the actual kernels, with all constants and physical shifts
+retained. Each coefficient list is positive with an exponential tail;
+each coordinate strictly increases with t. All products and derivatives
+converge normally on compact sets. No arbitrary exponential substitute
+or unproved total positivity of the original theta kernel is used.
+
+2. A STRICT DIVIDED-PRODUCT INEQUALITY
+
+LEMMA. Let B(w)=product(1+beta_n w), with infinitely many beta_n>0
+and an exponential tail. Put H(w)=(B(w)-1)/w, removable at zero.
+For fixed w>=0 write c_j=H^(j)(w)/j!. Then
+
+  c_1^2-c_0 c_2>0, c_2^2-c_1 c_3>0,
+  4(c_1^2-c_0 c_2)(c_2^2-c_1 c_3)
+                   -(c_1 c_2-c_0 c_3)^2>0.               (2)
+
+Consequently, for EVERY real L,
+
+  (c_2^2-c_1 c_3)L^2+(c_0 c_3-c_1 c_2)L
+                                      +c_1^2-c_0 c_2>0.  (3)
+
+Proof of the real-zero input. We use the classical Pólya-Schur multiplier
+theorem in precisely this form: the diagonal coefficient map with weights
+gamma_k is real-root preserving if all its Jensen polynomials
+sum_(k=0)^n binom(n,k) gamma_k z^k have real roots of one sign.
+For gamma_k=1/k! those polynomials are L_n(-z). The Laguerre polynomials
+L_n have n simple positive roots, for example by their Rodrigues formula
+and orthogonality with positive weight exp(-x) on (0,infinity).
+Thus the exponential Borel transform sum p_k z^k/k! preserves real
+negative roots of a polynomial with nonnegative coefficients.
+Classical source: G. Pólya and J. Schur, "Über zwei Arten von Faktorenfolgen
+in der Theorie der algebraischen Gleichungen", J. reine angew. Math.
+144 (1914), 89-113. This is the only multiplier theorem invoked here.
+
+For a finite product B_N=sum e_j w^j, the Borel transform of
+(B_N-1)/w is the derivative of the Borel transform of B_N. It consequently
+has only negative real zeros, by the multiplier theorem and Rolle.
+One must ALSO justify translating the ordinary polynomial before its
+Borel transform; merely quoting the previous sentence does not do that.
+
+Here is that justification. If H is any polynomial and
+
+  F_w(z)=sum_(k>=0) [H^(k)(w)/k!] z^k/k!,
+
+then direct coefficient differentiation gives
+
+  partial_w F_w = z partial_z^2 F_w + partial_z F_w.        (4)
+
+This flow preserves negative real zeros. For initially simple zeros
+-y_i, y_i>0, their differential equations are
+
+  y_i' = 1+2 y_i sum_(j!=i)1/(y_i-y_j).
+
+Let S_i=sum_(j!=i)1/(y_i-y_j). Up to any first collision or contact
+with zero,
+
+  d/dw log product_(i<j)(y_i-y_j)^2
+       = 4 sum_i y_i S_i^2 >= 0,
+  d/dw sum_i y_i = n^2.
+
+Thus collisions cannot occur; the roots stay bounded on finite w
+intervals. A first contact y_i=0 is impossible since the velocity there
+is 1 and the other roots remain separated. The linear polynomial flow
+extends for all w>=0. Repeated initial zeros are handled by approximation
+by simple negative zeros and continuity of polynomial coefficients.
+The constant coefficient stays positive, excluding a zero at zero.
+This proves the assertion for the translated finite H_N.
+
+Pass now to B. Positivity of the ordinary coefficients and normal
+convergence show F_w^(N) -> F_w locally uniformly; on |z|<=r the
+Borel series is dominated by H(w+r). Hence F_w is a nonzero locally
+uniform limit of polynomials with negative real zeros. Moreover
+
+  log max_(|z|<=r)|F_w(z)| = O((log(2+r))^2).
+
+Indeed an exponential tail for beta_n gives this bound for B, and
+F_w(r)<=H(w+r). Thus F_w has entire order zero. It is not a polynomial,
+because every ordinary coefficient of H, and hence every coefficient
+of F_w, is positive. Hadamard factorization for an order-zero entire
+function now gives
+
+  F_w(z)=c_0 product_i(1+alpha_i z),
+  alpha_i>0, sum_i alpha_i<infinity,
+
+with infinitely many factors and no exponential factor. The zeros are
+negative by the preceding polynomial limit and Hurwitz's theorem.
+In particular none of the strict inequalities below is lost in a
+finite-product limit.
+
+Set p_j=sum_i alpha_i^j. Differentiating at zero gives
+
+  c_1/c_0=p_1,
+  c_2/c_0=p_1^2-p_2,
+  c_3/c_0=p_1^3-3p_1 p_2+2p_3.
+
+It follows by direct algebra that
+
+  (c_1^2-c_0 c_2)/c_0^2=p_2>0,
+  [4(c_1^2-c_0 c_2)(c_2^2-c_1 c_3)
+        -(c_1 c_2-c_0 c_3)^2]/c_0^4
+       =4(p_2^3-p_3^2)>0.
+
+The last strict inequality is the strict l^3 versus l^2 norm inequality
+for a positive sequence with at least two terms. Since the constant
+coefficient of (3) is positive, this positive determinant forces its
+leading coefficient positive and its discriminant negative. This proves
+(2)-(3). Hadamard factorization and the real-root multiplier theorem
+are classical analytic inputs; the translation step and all inequalities
+needed for this kernel application have been proved explicitly. QED.
+
+3. COORDINATE MONOTONICITY WITHOUT A LARGE-SHIFT ASSUMPTION
+
+Fix one coordinate lambda of a product and put B equal to the product
+over all other coordinates. Then
+
+  Q=H+lambda B, H=(B-1)/w.
+
+The lemma applies also to every mixed coordinate list lying between
+the two actual age lists. With c_j=H^(j)/j!, elementary differentiation
+and B=1+wH give
+
+  partial_lambda(Q'/Q'')
+      =2(c_0 c_2-c_1^2)/(Q'')^2 <0,
+  partial_lambda(Q'''/Q'')
+      =12(c_2^2-c_1 c_3)/(Q'')^2 >0.                      (5)
+
+In particular R_a>R_b and T_a<T_b, with no appeal to a numerical age
+menu. The same lemma applied to Q itself gives
+
+  R_t T_t=(3/2)c_1 c_3/c_2^2 <3/2.                       (6)
+
+For the weighted row set C=A+2D, L=C-w=A+x. In w coordinates put
+U=(C-w)H and V=(C-w)B. Modulo an affine function,
+
+  V=wU+C-w,
+  U'' V'''-U''' V''=3(U'')^2-2U' U'''
+     =12[(c_2^2-c_1 c_3)L^2+(c_0 c_3-c_1 c_2)L
+                                             +c_1^2-c_0 c_2]>0. (7)
+
+Since the weighted row is U+lambda V, and x differentiation reverses
+the w derivative,
+
+  partial_lambda { f_lambda'''(x)/f_lambda''(x) }
+   =-[U'' V'''-U''' V'']/(U''+lambda V'')^2 <0            (8)
+
+wherever f_lambda'' is nonzero. The positive age-dependent scalar c_t
+does not enter the logarithmic derivative.
+
+If L>2R_a, all intermediate ordered coordinate lists have
+L-2R>0 by (5). If L<2R_b, they all have L-2R<0. Thus there is no
+pole of (8) along a coordinatewise interpolation between the age lists
+in either case. Change one coordinate strictly and then the others
+successively. Each further change is decreasing; the first is strictly
+decreasing. Normal convergence of the mixed products, dominated by the
+larger exponential list, preserves this first strict loss in the limit.
+Consequently
+
+  f_b'''/f_b'' < f_a'''/f_a''
+  if L>2R_a OR if L<2R_b.                                (9)
+
+Since the second derivatives have the same sign in these cases,
+(f_b''/f_a'')'<0. This proves the no-failure assertion in the entire
+common convexity cone, as well as the common concavity cone.
+
+For global endpoints differentiate h_t(x)=2R_t(2D-x)-x. Since
+dR/dw=1-RT, equation (6) implies
+
+  h_t'(x)=2R_t T_t-3<0.
+
+The largest convexity threshold on J is h_a(0); the smallest common
+concavity threshold is h_b(Lambda). This proves exactly (V1).
+For the low range replace both heat rows by their negatives to obtain
+a strictly convex first row; reverse the second row as appropriate
+to meet the orientation in criterion (C). Such scalar sign changes
+are invertible changes of replies and do not change a history fiber.
+
+4. EXACT LOCATION OF EVERY REMAINING POINTWISE ZERO
+
+With DeltaR=R_a-R_b>0, DeltaT=T_b-T_a>0 and
+E=T_b R_a-T_a R_b>0, the exact formulas are
+
+  f_t''=c_t Q_t''(L-2R_t),
+  f_t'''=c_t Q_t''(3-L T_t),
+  W_4 := f_a'' f_b'''-f_b'' f_a'''
+       =c_a c_b Q_a'' Q_b'' N(L),
+  N(L)=-DeltaT L^2+2E L-6DeltaR.                         (10)
+
+All factors outside N in W_4 are strictly positive. The logarithmic
+derivative difference is N/[(L-2R_a)(L-2R_b)]; the determinant criterion
+uses W_4/(f_a'')^2, so its sign is N even if f_b'' vanishes.
+There is no lost minus sign from x=2D-w.
+
+Set d=E^2-6DeltaR DeltaT. If d<0, N<0 for all L. If d=0 there
+is one double zero L=E/DeltaT. If d>0 the two positive roots are
+
+  L_- = 6DeltaR/[E+sqrt(d)],
+  L_+ = [E+sqrt(d)]/DeltaT.                               (11)
+
+N is positive precisely between them. In the last two cases ALL roots
+lie strictly in
+
+  2R_b < L < 2R_a.                                       (12)
+
+Indeed (9) gives strict negativity outside this interval, and at its
+endpoints direct substitution gives
+
+  N(2R_a)=DeltaR(4R_a T_a-6)<0,
+  N(2R_b)=DeltaR(4R_b T_b-6)<0.
+
+Thus (11), with A=L-x, is a complete pointwise root classification.
+For a fixed A one can test its position relative to these root curves
+over J. Strict sign on all J also needs a heat row of fixed nonzero
+curvature for the global criterion (C). A quadratic zero, especially
+a double zero, must not silently be replaced by a DC theorem failure.
+
+5. CERTIFIED STRICT SIGN CHANGE AND ITS FIRST RANK LOSS
+
+For (V2) both product coordinate lists are rational, since q_a=1/4
+and q_b=1/2. The replay uses 28 factors and the following coefficientwise
+infinite-tail proof, entirely in rational arithmetic.
+
+For D=1 and q in (0,1),
+
+  sum_(n>N) lambda_n <= epsilon
+       =2q^(2N+1)/[(1-q)^2(1-q^2)].
+
+Writing P=P_N T, all coefficients are nonnegative and
+T <= exp(epsilon w) coefficientwise. For r=k+1 and 0<=v<=W,
+
+  (P-P_N)^(r)(v) <=
+   {P_N^(r)(W) epsilon W
+       +sum_(j=1)^r binom(r,j) P_N^(r-j)(W) epsilon^j}
+                                      /(1-epsilon W),    (13)
+
+provided epsilon W<1. This uses exp(z)<=1/(1-z) and
+exp(z)-1<=z/(1-z). Finally
+
+  Q^(k)(w)=integral_0^1 u^k P^(k+1)(uw) du,
+
+so (13) divided by k+1 bounds the omitted Q derivative. Polynomial
+derivatives at interval endpoints bound all retained terms. Thus the
+certificates cover the infinite actual product, not just its truncation.
+
+The replay certifies (outward decimal intervals)
+
+  N(0.09) in [-0.580095660,-0.580095659],
+  N(0.11) in [ 0.580661458, 0.580661459],
+  dN/dx on [0.09,0.11] in [57.868854383,58.207005178].
+
+For the derivative certificate it uses U_s=Q_s''''/Q_s'',
+R_s,x=R_s T_s-1 and T_s,x=T_s^2-U_s. Thus this interval contains
+exactly one root, the root is simple, and it lies in the stated bracket.
+On the entire J it also certifies
+
+  L-2R_a in [-439.595525564,-438.957981802],
+  L-2R_b in [56.666703036,57.417746230].
+
+The example is therefore strictly outside both common-curvature cones.
+For these same ages the theorem endpoints are certified as
+
+  A_low in [16.048384528,16.048384529],
+  A_cvx in [512.874907157,512.874907158].
+
+In particular 0<A<=16.048384528 is a concrete new quantitative low
+range, and A>=512.874907158 is a concrete sufficient convex range,
+with the exact endpoints defined in (V1).
+
+To check physical reachability, choose two ports, three hidden vertices,
+M=I_5, j=(1,-1), kappa=1/10000, ell=1/2, tau=1,
+D_0=1+1/25000, and the original Householder interval
+I=(0.085,0.115) about lambda_0=0.1. Its radius 0.015 is strictly
+below the off-diagonal margin lambda_0/5=0.02. Then D=1,
+Lambda=0.2, all core conductivities and loops are positive, and the
+common total capacity is 5D_0/2=2.5001. The current is fixed and nonzero.
+
+Every positive three-atom law with distinct nodes in [0.09,0.11] is in this
+half-lead physical image: set e_i=sqrt(w_i), X=diag(x_i),
+G=I+(1/10000)ee^T and T=G^(1/2) X G^(1/2). Its eigenvalues lie
+between min x_i and 1.0001 max x_i, hence in I. The spectral law of
+T at e is the original law; Proposition 35.1's rank-one transformation
+returns exactly X's law at e. This also proves the asserted positivity
+and openness directly, rather than treating all of J as an automatic
+physical chart. The core shift is the finite physical Laplace shift
+s_A=acosh(1+A)^2>0. No zero- or infinite-frequency observation is used.
+
+At the root x_* the leading Wronskians of 1,x,f_a,f_b are
+W_1=1, W_2=1, W_3=f_a''!=0, W_4=0. Their four-by-four osculating
+matrix consequently has rank exactly three; the first leading rank
+failure is order four, and W_4 crosses transversely. Changing a row's
+sign cannot repair this zero.
+
+This also yields a genuine failure of the four-function Chebyshev
+evaluation property on the physical node interval: four sufficiently
+close distinct nodes about 0.09 and about 0.11 give opposite signs
+of their evaluation determinants by the confluent limit. The ordered
+four-node domain is connected, so an intermediate distinct four-node
+determinant is zero. Its first three rows have rank three because f_a
+is strictly concave. This is still an evaluation statement on FOUR
+nodes, not a conditional-rank statement on a THREE-atom history fiber.
+
+6. WHAT FOLLOWS FOR THE FOUR-OBSERVATION DC OBSTRUCTION
+
+On the ranges (V1), the exact premise (C) of the supplied two-heat-prefix
+theorem now holds for EVERY fixed finite pair a<b, with the actual
+physical kernels and all graph parameters unchanged. Consequently its
+componentwise, intrinsic almost-everywhere rank-two conclusion for the
+fourth observation and DC applies to histories with these shifts. Under
+an absolutely continuous physical prior, its adaptive zero-success
+conclusion retains the qualification 'at almost every reached history'.
+That conditional geometric theorem is reused from the supplied note;
+it is not re-proved or strengthened to every point or null history here.
+
+For (V2), only its Chebyshev sufficient premise has been disproved.
+A zero of a one-node jet determinant, or even a distinct four-node
+evaluation determinant, does not show that the new observation/DC
+two-form vanishes on an open regular positive three-atom history
+component. That stronger failure is what would be needed to attack the
+DC theorem by this mechanism. No such component, DC-recovering fourth
+action, or adaptive policy is supplied. Opposite-curvature conditional
+DC exclusion therefore remains unresolved where criterion (C) fails.
+
+REPLAY AND RETENTION
+
+Run /opt/homebrew/bin/python3.12 replay.py. It verifies exact symbolic
+identities and the infinite-product rational interval certificates.
+It is supplementary to the analytic proof, not a proof by sampling.
+replay-output.txt records the real successful run, exit code zero.
+One independent read-only worker audit checked the multiplier input,
+translation flow, infinite-product strictness, coordinate argument,
+physical realization and DC scope, and accepted the ordinary proof.
+Its two requested wording corrections (interval uniqueness and audit
+disclosure) are incorporated. No Lean/build, worktree, repository edit,
+external message, or publication was used.
+Only the requested proof, replay, output and terminal verdict are kept
+in this persistent research directory; no disposable tree/cache was
+created and none needs cleanup.

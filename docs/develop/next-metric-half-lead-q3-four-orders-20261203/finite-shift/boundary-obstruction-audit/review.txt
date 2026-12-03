@@ -1,0 +1,123 @@
+The claim in [the note](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-lead-q3-four-orders-20261203/finite-shift/mixed-curvature-no-local-two-atom-boundary.txt) is correct for every sufficiently small \(h>0\). Clarify that \(x_*\) is the **reweighted law’s mean**, take spectral mass \(M=1\) for the physical chart, and replace “rank-zero point” with “simple fourth-Wronskian zero”: the osculating matrix has rank three there.
+
+I checked the actual metric-graph formulas and reran the infinite-product rational certificate successfully.
+
+1. **Quartic limit.**
+
+   Use the actual half-lead kernels
+   \[
+   \phi_t(x)=\frac{2D[\Phi_t(x)-\Phi_t(2D)]}{2D-x},
+   \qquad f=(x+A)\phi_a,\quad k=(x+A)\phi_b.
+   \]
+   Write \(W=f''k'''-k''f'''\). With \(C=k''(x_*)/f''(x_*)\), subtract the value and first derivative of \(k-Cf\) at \(x_*\), obtaining \(K\). Then
+   \[
+   K^{(j)}(x_*)=0\quad(0\le j\le3),\qquad
+   W'(x_*)=f''(x_*)K''''(x_*)\ne0.
+   \]
+   Thus the note’s normalizations satisfy
+   \[
+   F_h\longrightarrow t^2,\qquad K_h\longrightarrow t^4
+   \]
+   uniformly, indeed in \(C^1\), on every fixed bounded \(t\)-interval. These are limits of invertible row transformations of the actual kernels. Matching mass, mean, \(F_h,K_h\) is exactly equivalent to matching mass, mean, \(f,k\).
+
+2. **Exact positive three-atom weights.**
+
+   For \(u=9/10\), set
+   \[
+   \nu_h=b_h\delta_{-u}+(1-2b_h)\delta_0+b_h\delta_u,
+   \qquad
+   b_h=\frac{1}{2[F_h(-u)+F_h(u)]}.
+   \]
+   Its mass and mean are exactly \(1,0\), and its \(F_h\)-moment is exactly \(1/2\). Moreover,
+   \[
+   b_h\to\frac{25}{81},\qquad
+   1-2b_h\to\frac{31}{81},\qquad
+   \kappa_h:=M_{K_h}(\nu_h)\to\frac{81}{200}.
+   \]
+   Consequently all three weights are strictly positive for sufficiently small \(h\), and their physical nodes \(x_*+ht\) lie strictly inside the prescribed interval.
+
+3. **Sharp two-atom bound and separation.**
+
+   A mean-zero two-atom probability with positive variance has nodes \(-l,r\), weights \(r/(l+r),l/(l+r)\), and
+   \[
+   v=M_{t^2}=lr,\qquad
+   M_{t^4}=v(l^2+r^2-v).
+   \]
+   If \(l,r\le1\), then
+   \[
+   (1-l^2)(1-r^2)\ge0
+   \quad\Longrightarrow\quad
+   M_{t^4}\le v(1-v+v^2).
+   \]
+   This bound is sharp. At \(v=1/2\) it equals \(3/8\), whereas
+   \[
+   \frac{81}{200}-\frac38=\frac3{100}>0.
+   \]
+
+   If matching two-atom laws existed for arbitrarily small \(h\), compactness of their positions and weight would give a limiting law on at most two points of \([-1,1]\). Uniform convergence forces its moments to be \(1,0,1/2,81/200\), contradicting the bound. Degenerate weights and colliding nodes are included in this compactness argument.
+
+4. **Physical lift, including both inversions.**
+
+   First undo the frequency reweighting:
+   \[
+   \mu(dx)=\frac{x+A}{x_*+A}\nu(dx).
+   \]
+   Then
+   \[
+   M_1(\mu)=1,\qquad F_A=\frac1{x_*+A},\qquad
+   H_a=\frac{M_f(\nu)}{x_*+A},\quad
+   H_b=\frac{M_k(\nu)}{x_*+A}.
+   \]
+   The mean of \(\mu\) generally differs from \(x_*\).
+
+   Next undo the half-lead Möbius transformation. For \(\mu=\sum w_i\delta_{x_i}\), put
+   \[
+   e=(\sqrt{w_i}),\quad X=\operatorname{diag}(x_i),\quad
+   G=I+10^{-4}ee^\top,\quad T=G^{1/2}XG^{1/2}.
+   \]
+   If \(\widehat m(\zeta)=\sum w_i/(\zeta+x_i)\), the spectral transform of \(T\) at \(e\) is exactly
+   \[
+   m(\zeta)=
+   \frac{\widehat m(\zeta)}
+        {1+10^{-4}-10^{-4}\zeta\widehat m(\zeta)}.
+   \]
+   This is the inverse of the physical half-lead coordinate change. Coprimality ensures three distinct visible eigenvalues and positive weights.
+
+   For \(x_i\in[0.09,0.11]\),
+   \[
+   \operatorname{spec}(T)\subset[0.09,0.110011]
+   \subset(0.085,0.115).
+   \]
+   The Householder margin \(0.015<0.02\) therefore gives positive core conductivities; loops and leads remain positive. The common capacity is \(2.5001\), with the prescribed current unchanged.
+
+5. **Full open image.**
+
+   This can be proved directly, independently of the regular-prefix note. Consider
+   \[
+   \nu\mapsto(M_t,M_{F_h},M_{K_h}).
+   \]
+   At the constructed law, vary the two endpoint weights and the upper endpoint position. By \(C^1\) convergence, the corresponding Jacobian determinant tends to
+   \[
+   -4\left(\frac1{4u^2}\right)u^6
+   =-u^4=-\frac{6561}{10000}\ne0.
+   \]
+   Hence the actual three-history map is a submersion for small \(h\). Here one varies the reweighted mean as well; the fixed-\(F_A\) construction alone would only yield a slice.
+
+   For fixed \(h\), the image of **all** mass-one, at-most-two-atom laws supported in the closed interval is compact. The constructed history lies outside that image. A sufficiently small open neighborhood supplied by the submersion therefore also avoids it, proving the asserted open set.
+
+The excluded mechanism is precise: **no history-preserving positive three-atom path confined to that closed local interval can approach a two-atom law**, whether by vanishing weight or node collision. In particular, the original-hull boundary continuation cannot extend universally across this mixed-curvature zero. A path may instead reach an interval endpoint while retaining three distinct positive atoms.
+
+The restriction to the interval matters substantially. In the limiting moments, a matching two-atom law has
+\[
+l=\frac{\sqrt{231}+\sqrt{31}}{20}\approx1.0383224,\qquad
+r=\frac{\sqrt{231}-\sqrt{31}}{20}\approx0.4815460.
+\]
+Indeed \(lr=1/2\) and its fourth moment is \(81/200\). The Jacobian of its second and fourth moments with respect to \(l,r\) is
+\[
+2lr(r^2-l^2)\ne0.
+\]
+The implicit function theorem therefore gives matching two-atom laws for the **actual** \(F_h,K_h\) for sufficiently small \(h\), just outside the stipulated interval. Their existence does not establish a boundary path from the particular three-atom component.
+
+Thus larger-interval continuation and other proofs of conditional fourth-observation/DC rank remain possible. The note neither proves nor disproves that conditional rank assertion and supplies no DC-recovering policy.
+
+Files unchanged; no builds, publication, worktrees, or retained temporary artifacts.

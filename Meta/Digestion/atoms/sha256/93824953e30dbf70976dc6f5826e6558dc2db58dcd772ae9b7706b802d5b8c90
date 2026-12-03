@@ -1,0 +1,21 @@
+**Theorem 45.1 (Regular prefixes and individual node submersions).** For (44.2), restrict the nodes to $J_0=(0.09,0.11)$. The physical map $(F_A,H_a,H_b)$ has rank three at every positive three-atom law. On every numerical history fiber each node $x_i$ is individually a submersion, including when a node equals $x_*$.
+
+*Proof.* Freeze $C=F_A>0$ and reweight
+
+$$
+\nu=\frac{\mu}{C(x+A)},\qquad M_1(\nu)=1,\quad
+m=M_x(\nu)=C^{-1}-A,\quad
+H_a=C M_f(\nu),\quad H_b=C M_k(\nu),
+\quad f=(x+A)\phi_a,\ k=(x+A)\phi_b.                      \tag{45.1}
+$$
+
+Conversely $\mu=C(x+A)\nu$ has mass one. Strict concavity makes evaluation of $1,x,f$ invertible at every distinct triple: its determinant is a nonzero Vandermonde times $f[x_1,x_2,x_3]$. Equivalently evaluation of $1,(x+A)^{-1},\phi_a$ has determinant $-\det E(1,x,f)/\prod_i(x_i+A)$. Mass-preserving weight variations therefore give rank two for $(F_A,H_a)$. At fixed $m$ and $b=M_f(\nu)$, the positive weights $b_i$ are analytic functions of the three nodes.
+
+Let $I_k\in\operatorname{span}(1,x,f)$ interpolate $k$ at the nodes and set $H=k-I_k$, $W=M_k(\nu)$. Differentiating the three fixed moment constraints gives the pointwise identity
+
+$$
+\partial_iW=b_iH'(x_i).                                  \tag{45.2}
+$$
+
+Put $r=k''/f''$. Since $r'=W_4/(f'')^2$ has one simple zero and changes from negative to positive, every level of $r$ has at most two zeros counted with multiplicity; its minimum level has one double zero. Thus $H''=f''(r-\gamma)$ has at most two zeros counted with multiplicity. Repeated Rolle bounds $H$ by four. Its three interpolation zeros imply that $H'$ can vanish at at most one node. Equation (45.2) gives $dW\ne0$ and full physical prefix rank. On its two-dimensional level, $dx_i$ could vanish only if it were a multiple of $dW$, forcing the other two partial derivatives of $W$ to vanish. That is excluded. $\square$
+

@@ -1,0 +1,618 @@
+FOUR ORDERS AT THE POSITIVE HALF LEAD: A NEW CONDITIONAL COMPOSITION
+3 December 2026
+
+RESULT AND LIMIT
+
+The unrestricted q=3 exact mixed count is NOT settled here: it remains
+either four or five. No physical DC-recovering counterexample is claimed.
+There is, however, a new four-order exclusion beyond the cost-three theorem
+and beyond the source's early-time upper frequency band.
+
+Fix the same positive Householder family, common mass and physical current,
+ell=1/2, and D=D_ell>4 Lambda. Suppose a numerical three-order history
+contains exactly one heat age a>0 and two frequency orders. The latter
+are either values at two distinct positive core shifts A,B, or the first
+two prefix orders at A=B>0. Write phi_a for the EXACT half-lead kernel
+defined below, and set
+
+  L_a = max_(0<=x<=Lambda) phi_a''(x)/[-phi_a'''(x)].          (R1)
+
+This is finite, positive, and continuous in a. If
+
+  min(A,B)>6 L_a,                                           (R2)
+
+then on EVERY connected component of EVERY such numerical history fiber
+in the physical open chart, adjoining any fresh fourth scalar action and
+the actual boundary DC target has full rank five intrinsically almost
+everywhere. In particular the fourth action can be a heat age b>0,
+b!=a, chosen by an arbitrary Borel function of the actual transcript
+and an independent seed. Exact DC success after that action is zero
+under every absolutely continuous physical-chart prior. The first three
+actions can occur in any order, subject to (R2) at the frozen history.
+
+More generally (R2) can be replaced by the directly checkable condition
+
+  [(x+A)(x+B)phi_a(x)]'''<0 throughout (0,Lambda).            (R3)
+
+Thus H_a,F_A,F'_A,H_b is a genuine two-heat, two-frequency-order case
+covered here; F'_A means the unseen first derivative after the value.
+The choices of shifts and b can depend on the actual earlier answers.
+For every fixed positive a, (R2) allows arbitrarily large shifts, with
+no upper cutoff; b is unrestricted. This is a sufficient composition
+theorem, not the assertion that all two-heat/two-frequency orders work.
+
+The specifically requested prefix H_a,H_b,F_A followed by an arbitrary
+last action is still open. Sections 8--9 give its exact remaining
+surface-divisibility and quadratic-pencil mechanisms. Ambient generic
+rank, a discrete list of ages, or finitely many frequency roots do not
+decide them. In particular no restriction to rational cofactors is used
+to claim that they have disappeared.
+
+1. SOURCE READS AND WHAT WAS ALREADY KNOWN
+
+All main-repository mathematical reads were pinned git-show reads in
+the existing shared checkout /Users/macstudio/omega/trureturing at
+
+  104ced6408e43bb25088d8a7e7a77d17202adc35.
+
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 were used. AGENTS.md points
+to CLAUDE.md. Its source-fidelity instructions and the pinned skill
+skills/formal-thinking-and-answer/SKILL.md were consulted. The explicit
+no-Lean, no-worktree, no-repository-mutation task scope is retained.
+The opened formal comparators were
+
+  D5/S3/Analytic/Interpolation/ConfluentPositiveSampling.lean,
+  D5/S3/Quantum/Dynamics/FiniteCausalScheduleProtocol.lean.
+
+The former proves polynomial positive-node Hermite injectivity; the
+latter treats actual outcome-controlled finite protocols. Neither is
+a proof of the analytic conditional moment theorem needed here. The
+opened Library entries dorflerbullo2013kron, karlinmcgregor1959coincidence,
+and teschl2009mathematical supply, respectively, static Schur reduction,
+the hypotheses required for ordered transition determinants, and spectral
+background. In particular a theta series is not assigned total positivity
+without a proof of that exact kernel's determinant hypotheses. No missing
+four-order conditional theorem was found in these bounded library reads.
+
+The actual Theory #203/#233 volume is in the separate existing checkout
+/Users/macstudio/omega/trureturing-source-theories, not in main. Its
+observed revision was pinned for the reads to
+
+  95fc408921f00f0c99808b1278640d66ac4bdb85,
+  docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md.
+
+The physical model and DC were read in Sections 1, 6 and 8; #203 is
+Sections 21--22; #233 is Sections 23--25. The recent published extension
+is Sections 34--41. Sections 21.1 and 23--25 already prove the unrestricted
+one-heat case, give componentwise exceptional-action incidence, and leave
+the nonlinear shared-level question. Section 41 explicitly does not
+settle larger-atom unrestricted thresholds. The published special-lead
+sharp count is q=2, not q=3. Source companions for the later half-lead
+and unit-lead progress were also opened by pinned git show.
+
+The bounded named research proofs read here were
+
+  ../next-metric-two-heat-exceptional-pencil-20261203/proof.txt,
+  ../next-metric-half-and-unit-lead-audit-20261203/proof.txt,
+  ../next-metric-unit-two-heat-conditional-20261203/proof.txt,
+  ../next-metric-unit-two-heat-independent-audit-20261203/proof.txt,
+  ../metric-mixed-adaptive-unrestricted-20261202/proof.txt,
+  ../metric-mixed-adaptive-audit-20261202/audit.txt,
+  ../metric-restricted-rank-to-adaptive-20261202/proof.txt.
+
+The publication draft's source pins and publication receipt were read
+as progress records, not as proofs of a larger theorem. The half-lead
+author's Sections 4--5 prove the supplied cost <=q theorem and explicitly
+stop at q=3, cost four. The later unit-lead boundary proof is used only
+after an exact new reduction below instantiates its geometry. No review
+of the present new theorem has been performed by those earlier workers.
+
+2. EXACT SAME PHYSICAL MODEL AND ORDINARY POSITIVE THREE-ATOM CHART
+
+Keep p, M=diag(m_v), the nonzero balanced physical tip current j,
+tau,kappa,D_0, the Householder interval I, and ell=1/2 fixed. Originally
+
+  m(h)=P(h)/Q(h)=sum_(i=1)^3 alpha_i/(h+lambda_i),
+  alpha_i>0, sum alpha_i=1, lambda_1<lambda_2<lambda_3 in I,
+  P,Q monic of degrees 2,3, rho=m(0).
+
+The original interval has the strict off-diagonal Householder margin,
+so the complete-core conductivities are positive. Unit loops have
+conductivity (D m_v-L_vv)/2>0; each lead has conductivity kappa m_i>0
+and capacity density tau times conductivity. The source's exact formulas
+are
+
+  D=D_0-kappa sum_ports m_i/sum_all m_v >4 Lambda,
+  C_*=tau D_0 sum_all m_v/2,
+  D_j=(1/2)sum_ports j_i^2/(kappa m_i)+Gamma rho,
+  Gamma=||M^(-1/2)Jj||^2>0.                                (2.1)
+
+Thus common capacity and the actual boundary DC target remain fixed
+as in the experiment; no heat or frequency at zero is supplied.
+
+Put eta=kappa/D, c=1/(1+eta), z=sqrt(tau s),
+h=D(cosh z-1). The exact half-lead Mobius change is
+
+  P_hat=P, Q_hat=(Q+eta hP)/(1+eta),
+  m_hat=(1+eta)m/(1+eta hm)=sum_(i=1)^3 w_i/(h+x_i),
+  rho=c M_(1/x),
+  B_tip(s)=tanh(z/2)/(kappa z)+c[2 tanh(z/2)/z]m_hat(h).
+                                                               (2.2)
+
+It is an affine invertible monic coefficient change. With
+T=diag(lambda_i), e=(sqrt(alpha_i)), A_0=I+eta ee^T, its positive
+matrix representation is the spectral law of A_0^(-1/2)T A_0^(-1/2)
+at e. The identity
+
+  m/(1+eta hm)=c e^T(A_0^(-1/2)T A_0^(-1/2)+hI)^(-1)e
+
+and coprimality give exactly three visible distinct positive nodes,
+positive weights of sum one, and analytic coordinates on an open
+five-dimensional image. Also A_0>=I and T<Lambda I imply
+
+  0<x_1<x_2<x_3<Lambda.                                   (2.3)
+
+Every sufficiently small variation in this physical image is an original
+positive graph. Intermediate analytic continuations used below can leave
+that image; only the identity theorem, not physical feasibility, is used
+there. The final rank conclusion is restricted back to the physical image.
+
+After known reversible scalar and triangular jet conversions, heat and
+positive frequency rows are the ordinary moments
+
+  H_t=M_(phi_t),
+  L_t[phi_t(x)](s)=2 tanh(z/2)/[z(h(s)+x)],
+  F_(A,k)=M_((x+A)^(-k)), A>0, k=1,2,... .                 (2.4)
+
+All other full-matrix blocks are common. These conversions do not give
+extra scalar measurements. The actual DC target is a known affine
+function of R=M_(1/x) with strictly positive slope by (2.1)--(2.2).
+
+The predecessor proves that phi_t is entire, analytic jointly for finite
+positive ages, and that every finite list
+
+  1, distinct phi_t, positive-shift rational prefixes, 1/x
+
+is linearly independent on every positive interval. Principal parts
+remove the rational terms, and the largest-age asymptotics of the entire
+Taylor coefficients remove the heat terms. Only ordinary independence
+is used; a global Chebyshev assertion is not inferred.
+
+3. A STRICT HEAT SIGN AND AN EXPLICIT SUFFICIENT SHIFT CONDITION
+
+Let Phi_t be the source's equilateral kernel. The exact identity is
+
+  phi_t(x)=2D[Phi_t(x)-Phi_t(2D)]/(2D-x).                  (3.1)
+
+The removable value at 2D is understood. If u=tau/(4t), the theta
+product used and proved in the unit-lead companion gives
+
+  Phi_t(x)=K_t product_(n>=1)(1-x/z_n),
+  z_n=D[1+cosh((2n-1)u)]>2D, K_t>0.                      (3.2)
+
+For completeness the paired Laurent product with q=exp(-u),
+product(1+q^(2n-1)w)(1+q^(2n-1)/w), obeys
+P(q^2 w)=q^(-1)w^(-1)P(w). Its Laurent coefficients satisfy
+c_(n+1)=q^(2n+1)c_n. Evaluation at w=1 fixes their positive common
+normalization. Substituting w+w^(-1)=2(1-x/D) gives (3.2).
+All products converge locally normally, since sum 1/z_n<infinity.
+
+Consequently (-1)^k Phi_t^(k)(y)>0 for all k>=0 and y<=2D:
+the derivative is k! times Phi_t times the k-th elementary symmetric
+sum of the positive numbers (z_n-y)^(-1). From (3.1),
+
+  phi_t^(k)(x)=-2D integral_0^1 s^k
+                 Phi_t^(k+1)(2D+s(x-2D)) ds,
+  (-1)^k phi_t^(k)(x)>0, x<2D.                           (3.3)
+
+In particular phi_a',phi_a''' are strictly negative and phi_a'' is
+strictly positive on [0,Lambda]. This proves all assertions about L_a
+in (R1), including continuity by maximization of a continuous positive
+ratio on a fixed compact interval.
+
+Set p(x)=(x+A)(x+B). Direct differentiation gives
+
+  (p phi_a)'''=p phi_a'''+3p' phi_a''+6 phi_a'.             (3.4)
+
+Since p'/p=1/(x+A)+1/(x+B)<=2/min(A,B), (R2) makes the sum
+of the first two terms strictly negative; the last is negative too.
+Thus (R2) implies (R3). This is an exact sufficient condition, not a
+numerical observation about sampled nodes.
+
+4. TWO FREQUENCY ORDERS GIVE EXACTLY FIXED MEAN AND VARIANCE
+
+Freeze their parameters and replies. For A!=B these replies are
+u_A=M_((x+A)^(-1)) and u_B=M_((x+B)^(-1)); for A=B they are
+u_A and v_A=M_((x+A)^(-2)). Put
+
+  Z=M_(1/p)>0,
+  N_1=M_(x/p), N_2=M_(x^2/p),
+  Z=(u_A-u_B)/(B-A) if A!=B, and Z=v_A if A=B,
+  N_1=u_A-BZ,
+  N_2=1-(A+B)N_1-ABZ.                                   (4.1)
+
+Define a new probability law on the SAME nodes by
+
+  sigma_i=w_i/[Z p(x_i)],
+  m=N_1/Z, V=N_2/Z-m^2>0.                               (4.2)
+
+It has exactly the three constraints
+
+  M_sigma 1=1, M_sigma x=m, M_sigma x^2=m^2+V.             (4.3)
+
+All constants in (4.3) are fixed by the two recorded frequency replies.
+Conversely a positive law satisfying (4.3) gives w_i=Zp(x_i)sigma_i;
+these weights have mass one and exactly the old two replies, by (4.1).
+No constraint or unknown common normalization was dropped.
+
+On three distinct nodes the constraints solve the weights uniquely:
+
+  sigma_i=[(m-x_j)(m-x_k)+V]/[(x_i-x_j)(x_i-x_k)].         (4.4)
+
+The weight matrix is a Vandermonde, hence invertible. Equivalently in
+the original weights its rows 1,1/(x+A),1/(x+B), or
+1,1/(x+A),1/(x+A)^2, are invertible. Therefore the physical frequency
+slice is analytically an open part of the three-node constrained chart.
+This is an exact reduction of a q=3 half-lead frequency slice; it is
+not an identification of that model with the q=2 unit-lead family.
+
+In these coordinates the one earlier heat, any next heat, and DC are
+
+  H_a=Z M_sigma f, f=p phi_a,
+  H_b=Z M_sigma g, g=p phi_b,
+  R=Z[m+(A+B)+AB M_sigma r], r=1/x.                       (4.5)
+
+The target slope ZAB is strictly positive. A next frequency row has
+g=p/(x+C)^k, with its earlier prefix orders already fixed.
+
+For every genuinely new row g the six functions
+
+  1,x,x^2,f,g,r                                           (4.6)
+
+are independent on (0,Lambda). The pole at zero first removes r.
+For a new heat, a relation would say p(alpha phi_a+beta phi_b) is a
+quadratic polynomial. Its entire left-hand side forces that polynomial
+to be divisible by p, including double divisibility when A=B. Division
+then contradicts independence of 1,phi_a,phi_b. For a new frequency,
+its residual principal part at -C is nonzero: if C is old, the unseen
+prefix order exceeds its multiplicity in p. It removes g, after which
+the same entire/divisibility argument removes f and the polynomial.
+
+5. CONDITIONAL LEMMA WITH THREE NODES AND TWO FIXED MOMENTS
+
+Here is the needed version of the unit-lead geometry, with arbitrary
+mean m, variance V and bounding interval J=(0,Lambda).
+
+LEMMA. On the positive three-atom node chart (4.4), fix m,V. Suppose
+f'''<0 on J and (4.6) is independent. For every c, on every connected
+component of F=M_sigma f=c, and after restriction to any open subchart,
+(G=M_sigma g,R_*=M_sigma r) has rank two intrinsically almost everywhere.
+
+Proof. The quadratic interpolant I_k^2 of a function k at the nodes
+and differentiation of (4.3) give
+
+  partial_(x_i) M_sigma k
+   =sigma_i[k'(x_i)-(I_k^2)'(x_i)]
+   =sigma_i product_(j!=i)(x_i-x_j) k[x_1,x_2,x_3,x_i].    (5.1)
+
+By the repeated-node Rolle remainder, the order-three divided
+difference of f is negative. The signs of the node derivatives of
+F are therefore (-,+,-). In particular F is a submersion everywhere.
+
+First consider x_1=l<x_2=z<m<h=x_3, with two nodes below the mean.
+Positivity of (4.4) is precisely
+
+  V/(m-l)<h-m<V/(m-z).                                   (5.2)
+
+All positive two-atom laws of mean m and variance V are
+
+  u(s)=m-s, v(s)=m+V/s,
+  alpha(s)=V/(s^2+V), beta(s)=s^2/(s^2+V).
+
+Their f moment T_f satisfies
+
+  T_f'(s)=-V(1+V/s^2) f[u,u,v,v]>0.                      (5.3)
+
+One proof is that the derivative functional annihilates quadratics;
+evaluation on x^3 fixes exactly the displayed coefficient. Fix an
+initial triple (l_0,z_0,h_0) with F=c. For
+s_-=V/(h_0-m) and s_+=m-l_0, quadratic Hermite interpolation gives
+
+  T_f(s_-)<c<T_f(s_+).                                  (5.4)
+
+For the left inequality interpolate doubly at m-s_- and simply at
+h_0. The cubic error at l_0,z_0 is positive because f'''<0 and
+(x-(m-s_-))^2(x-h_0)<0. For the right interpolate simply at l_0
+and doubly at m+V/(m-l_0); the errors at z_0,h_0 are negative.
+Both comparisons use exactly the same first two polynomial moments.
+
+By (5.3)--(5.4) there is a unique s_0 strictly between s_-,s_+ with
+T_f(s_0)=c. Its endpoints satisfy
+
+  l_0<u=m-s_0<m-s_-<z_0<m<v=m+V/s_0<h_0.                 (5.5)
+
+Keep z=z_0, increase l from l_0 to u, and solve F(l,z_0,h(l))=c.
+At h=h_0 the moment is <=c by (5.1). At
+h_min(l)=m+V/(m-l), the middle weight is zero and its moment is
+T_f(m-l)>c. Strict decrease in h proves existence, uniqueness and
+analyticity of h(l) between these endpoints. Its derivative is negative.
+As l increases to u, h(l) decreases to v; a limit greater than v
+contradicts strict decrease in h at l=u. This constructs a path on
+the SAME first level to the positive two-atom law alpha delta_u+
+beta delta_v. All nodes stay inside the original hull, hence J.
+
+At this boundary point give a middle node z near z_0 a small signed
+weight epsilon. Solve for weights A_1,A_2 and endpoints U,W in
+
+  sigma_(epsilon,z)=epsilon delta_z+A_1 delta_U+A_2 delta_W
+
+by keeping the four moments 1,x,x^2,f equal to 1,m,m^2+V,c.
+The four endpoint variables have invertible derivative: the Hermite
+matrix of 1,x,x^2,f at u,v. A combination p_2+lambda f with double
+zeros at u,v would have a zero of its third derivative by Rolle;
+f'''<0 forces lambda=0 and then p_2=0. The analytic implicit function
+theorem applies. Small epsilon>0 gives positive laws in the same
+first-level component, with (epsilon,z) regular coordinates.
+
+Let I_k be the unique interpolant in span(1,x,x^2,f) matching k,k'
+at u and v, and put A_k(z)=k(z)-I_k(z). Differentiation of the
+four exactly fixed moments gives the exact first-order expansion
+
+  M_sigma_(epsilon,z) k=M_sigma_0 k+epsilon A_k(z)+O(epsilon^2).
+
+If the rank of (G,R_*) vanished on an open first-level patch,
+analytic continuation would make it vanish on this boundary patch.
+Its determinant in these coordinates is
+
+  epsilon[A_g A_r'-A_g' A_r]+O(epsilon^2).                (5.6)
+
+Thus A_g A_r'-A_g' A_r=0 on a z interval. Independence (4.6)
+ensures A_r is not identically zero; on a smaller interval the ratio
+A_g/A_r is a constant k. Hence g-kr belongs to span(1,x,x^2,f)
+by analytic continuation, contradicting (4.6).
+
+For two nodes above m, reflect the interval and replace the reflected
+f by its negative so that its third derivative is again negative.
+The preceding proof applies. Finally x_2=m cannot contain an open
+part of F=c: partial_l F<0 even on that surface by (5.1), whereas
+l is a tangent coordinate to x_2=m. Every open first-level patch
+therefore meets one of the two sectors already handled. The analytic
+two-form dG wedge dR_* is nontrivial on every connected first-level
+component. Its zero set has intrinsic area zero in a countable atlas.
+This proves the lemma, including every restriction to an open physical
+subchart. QED
+
+6. THE FOURTH ACTION, ACTUAL TRANSCRIPTS AND AN INDEPENDENT SEED
+
+Freeze any numerical three-order history of the stated composition.
+Equations (4.1)--(4.5) fix m,V,Z and turn its heat level into F=c.
+Under (R3), (4.6) and the lemma prove rank two of the new row and DC
+on EVERY such history component intrinsically almost everywhere.
+In the original five-dimensional chart this is rank five for the
+three old rows, the fourth row, and DC. All coordinate changes are
+analytic local diffeomorphisms with nonzero physical scaling factors.
+
+For the probabilistic conclusion, the supplied cost <=q theorem gives
+conditional intrinsic densities on the regular frozen history fibers
+after the first three informative orders, for arbitrary Borel choices.
+Condition on the independent seed and the actual numerical history.
+It selects one fixed next parameter; the lemma holds for that choice,
+without discarding exceptional action values in a joint design space.
+The area formula in its two-dimensional fiber, in countably many
+inverse charts for (G,R_*), gives a two-dimensional Lebesgue density
+for the pair (new answer,DC). The graph of any Borel exact estimate
+has measure zero by Fubini. Integrating over histories and seed gives
+zero exact success. The usual parametric implicit charts make these
+coarea kernels measurable in ages, shifts and prior replies; no
+derivative of a Borel policy is taken.
+
+Stopping before four is already covered by cost <=3. Repetitions are
+cached. A batch of two frequency orders is unrolled with its chosen
+shift held fixed. At almost every reached model the submersion theorem
+also gives nearby physical different-DC siblings with identical four
+frozen replies. Equal answers replay all actions and stopping decisions.
+
+7. THIS SUFFICIENT COMPOSITION IS NOT THE OLD EARLY-TIME BAND
+
+Let d_0=D/2. Uniformly for x in [0,Lambda], for each fixed k>=0,
+
+  phi_t^(k)(x) = 2(-1)^k k! d_0^(-k-1)/(sqrt(pi tau t))
+      *exp[-tau(k+1)^2/(4t)](1+o(1)), t down to zero.       (7.1)
+
+To justify uniformity directly, differentiate the exact transform
+(2.4) in x. In xi=exp(-z) its shortest term is the displayed constant
+times z^(-1) xi^(k+1). After factoring that term, the remaining factor
+is an analytic unit on a fixed xi disk, uniformly on a bounded complex
+x disk. Its coefficients have geometric bounds there. Gaussian
+inversion of successive lengths k+1+n makes the relative tail tend
+to zero uniformly. This is the source's exact normally convergent
+Gaussian inversion argument, with a fixed derivative order.
+
+It follows that
+
+  L_t ~ (d_0/3) exp[7 tau/(4t)].                          (7.2)
+
+For example a=t and A=B=3d_0 exp[7 tau/(4t)] satisfy (R2) for every
+sufficiently small positive t. The next heat age can be any finite
+positive number, even one selected from the frequency replies. In
+contrast, the source's early-time theorem at ell=1/2 has beta=5tau/4
+and an UPPER cutoff eta_0 exp[5tau/(4T)] while requiring ALL heat
+ages <=T. The shifts just exhibited exceed that cutoff asymptotically
+even if both heat ages happen to be <=t. The present result also
+allows any late second age. It is not a restatement of that band.
+Every displayed core shift is an allowed finite positive physical
+Laplace shift, via s_A=tau^(-1)acosh(1+A/D)^2. In the example just
+given, s_A~49tau/(16t^2); no infinite-frequency observation is taken.
+
+The derivative-sign restriction cannot simply be dropped from this
+proof. At fixed x_0 in (0,Lambda), put a_1=phi_t'(x_0)<0,
+a_2=phi_t''(x_0)>0, a_3=phi_t'''(x_0)<0. For a double frequency
+shift A=B=S, the sign expression is
+
+  [(x+S)^2 phi_t(x)]'''_(x=x_0)
+     =a_3 y^2+6a_2 y+6a_1, y=x_0+S.                     (7.3)
+
+By (7.1), a_3 a_1/a_2^2 ~ (3/2)exp[-tau/(2t)] tends to zero.
+For sufficiently small t this downward quadratic has two positive
+roots y_-<y_+, with
+
+  y_- ~ (d_0/2)exp[5tau/(4t)],
+  y_+ ~ 2d_0 exp[7tau/(4t)].                             (7.4)
+
+It is positive between the roots and negative above y_+. Both roots
+exceed x_0, so the problematic shifts are finite and positive. This
+is a real obstruction to the global strict-sign route, not a physical
+adaptive recovery counterexample and not an augmented-rank theorem.
+
+8. THE REQUESTED TWO-HEAT/ONE-FREQUENCY HISTORY: EXACT SURFACE TEST
+
+Now freeze the specifically requested prefix with two distinct ages
+a,b and one core frequency A>0. Put
+
+  f=phi_a, k=phi_b, v(x)=1/(x+A), r(x)=1/x,
+  y=(c_f,c_k,c_v),
+  F=(M_f,M_k,M_v).
+
+On a patch where the three-by-three value matrix
+
+  B(x)=[ (1,f(x_i),k(x_i))^T ]_(i=1,2,3)
+
+is invertible, the first two heat replies uniquely determine weights
+
+  w(x)=B(x)^(-1)(1,c_f,c_k)^T.                            (8.1)
+
+The third reply is then exactly the node surface
+
+  E_y(x)=det [ 1       1       1       1
+              f(x_1) f(x_2) f(x_3) c_f
+              k(x_1) k(x_2) k(x_3) c_k
+              v(x_1) v(x_2) v(x_3) c_v ]=0.             (8.2)
+
+At a regular history point grad E_y!=0, since
+E_y=det B*(c_v-sum_i w_i v(x_i)) after solving the earlier two
+rows. The additional inequalities w_i(x)>0 select the relevant open
+patches of this analytic two-dimensional surface. Other invertible
+three-row value submatrices give the same construction in other
+patches. In particular, for any actual ordering one can use mass and
+its first two rows: the predecessor's weight-Jacobian lemma makes
+that matrix invertible almost surely before the third action, and
+sequential coarea preserves its almost-sure exclusion afterward.
+This observation is about almost every reached history, not every
+possible conditional-law version at a null reply.
+
+For a proposed next row g, define V_g=(1,f,k,v,g,r)^T and
+
+  Delta_g(x)=det[V_g(x_1),V_g'(x_1),
+                 V_g(x_2),V_g'(x_2),
+                 V_g(x_3),V_g'(x_3)].                    (8.3)
+
+The unconstrained mass-plus-moment derivative has these columns with
+each derivative column multiplied by w_i. Thus, since all weights
+are positive, rank five of (F,M_g,R) on mass one is equivalent to
+Delta_g!=0. In particular its zero condition is independent of w.
+Linear independence of its six scalar rows makes Delta_g nontrivial
+on the full ordered node chamber by the Wronskian/confluent argument.
+It DOES NOT prevent it from vanishing on the surface (8.2).
+
+The exact remaining question is whether, on any nonempty relatively
+open regular physical patch of E_y=0 with rank D(F,R)=4,
+
+  Delta_g=0 identically.                                (8.4)
+
+Because E_y is a regular defining equation there, (8.4) is equivalent
+locally to analytic divisibility
+
+  Delta_g=E_y C_analytic.                                (8.5)
+
+There is no basis here for assuming the cofactor rational or algebraic.
+The unit-lead continuation does not instantiate: after the earlier
+two heat constraints and frequency, (8.2) is not the fixed-two-polynomial-
+moments/one-heat surface of Section 5. A claim that its component reaches
+a two-atom boundary with invertible endpoint Hermite matrix would need
+a new proof about 1,phi_a,phi_b,1/(x+A); independence alone does not
+supply a quadrature theorem or that continuation.
+
+9. A QUADRATIC VERSION OF THE FIRST UNRESOLVED MECHANISM
+
+There is a particularly small exact alternative test. Use the monic
+coefficients of m_hat=P_hat/Q_hat. At any physical baseline the map
+
+  (U,V) -> H=U Q_hat-P_hat V, deg U<=1, deg V<=2,
+
+is an isomorphism onto polynomials of degree <=4, by coprimality and
+dimension. The fixed old frequency and DC tangent conditions are
+H(A)=H(0)=0. A basis is
+
+  B_j(h)=h(h-A)h^j, j=0,1,2.
+
+Let K_t(x) be the three-vector of actual half-lead heat differentials
+on the inverse images of B_0,B_1,B_2. At the regular histories of
+interest rank D(F,R)=4, so K_a,K_b are independent after restriction
+to this three-dimensional frequency-and-DC tangent space. Put
+
+  n(x)=K_a(x) cross K_b(x),
+  C_x(h)=n_0(x)+n_1(x)h+n_2(x)h^2.                       (9.1)
+
+This is a nonzero quadratic-or-lower polynomial, defined projectively;
+its multiple H=h(h-A)C_x spans the one-dimensional tangent line that
+annihilates the entire old history and DC.
+
+For a fresh frequency at Z>0, Z!=A, the pointwise defect is exactly
+
+  C_x(Z)=0.                                             (9.2)
+
+For the next prefix order at A it is C_x(A)=0, since the old simple
+factor is removed before testing the next derivative. For a new heat
+age d>0 it is exactly
+
+  K_d(x) dot n(x)=0.                                    (9.3)
+
+An exceptional last frequency must therefore have a single fixed
+positive root Z shared by the quadratics (9.1) for EVERY model in
+an open piece of this actual history surface. An exceptional last
+heat must satisfy (9.3) identically on that piece. A root or age
+chosen from the complete unknown baseline is not a history-measurable
+construction. Finding one pointwise root is insufficient.
+
+The source's finite/discrete exceptional lists are consistent with
+both possibilities here. They show at most two componentwise frequency
+locations and a discrete set of ages; they do not show these lists
+are empty. Source Section 24 rules out algebraic quotients of two heat
+deficits along its prescribed physical pencil. It does not rule out
+(8.5), whose determinant cofactor is a different analytic object, or
+an arbitrary analytic heat-division cofactor. To yield positive exact
+success, an identity also has to be nonconstant in DC and be selected
+on a set of reached histories of positive probability. No such family
+is constructed, and no theorem excluding it is proved here.
+
+Consequently the first exact unresolved dependence for the requested
+prefix is (8.4)--(8.5), equivalently the componentwise versions of
+(9.2)--(9.3). The global answer four versus five is left open; the new
+four-order result is precisely Sections 3--7's other history composition.
+
+10. EXACT REPLAY AND SIDE EFFECTS
+
+replay.py uses SymPy exact arithmetic to check the reweighting identities,
+both distinct and confluent frequency cases, fixed-moment weight formulas,
+the nodal derivative identity, an exact determinant/Jacobian fixture,
+the product derivative in (3.4), and the Gaussian exponent arithmetic
+in Section 7. It is a narrow algebra check. It does not certify the
+universal analytic lemma, replace its proof, or settle (8.4). The proof
+does not depend on a numerical determinant, numerical root, or finite
+series truncation. The fixture is an auxiliary ordinary atomic law,
+not a claimed physical counterexample.
+
+Executed /opt/homebrew/bin/python3.12 replay.py with Python 3.12.13
+and SymPy 1.14.0: exit 0, all seven check groups PASS. The exact
+auxiliary Jacobian was -1/826875 and the six-row determinant 4/99225,
+with their ratio equal to the expected signed positive weight product.
+
+No CI, Lean, build, worktree, subagent, external reasoning service,
+checkout change, remote mutation, repository edit, download or cache
+operation was performed. The only new research files are proof.txt and
+replay.py here, plus the explicitly requested result envelope and
+completion sentinel in the runner attempt directory. No disposable
+tree or temporary numerical product needs cleanup. These source and
+delivery artifacts are intentionally retained. This is an ordinary
+mathematical proposal for caller review, not a kernel or official
+acceptance claim.

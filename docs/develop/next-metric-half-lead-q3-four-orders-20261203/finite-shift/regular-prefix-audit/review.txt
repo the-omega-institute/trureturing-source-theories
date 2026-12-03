@@ -1,0 +1,102 @@
+**The local regularity claims are correct.** The note correctly leaves universal access to a two-atom boundary unresolved. I reran `python3.12 -B ../replay.py`; it passed and reproduced the recorded certificates. No builds or repository writes were made.
+
+1. **The physical reweighting preserves all constraints and ranks.** Here \(\mu=\sum w_i\delta_{x_i}\) must mean the normalized spectral law *after* the half-lead Möbius transformation. Its mass is \(1\); the fixed graph capacity is a separate physical constant. The actual positive-frequency reply determines
+   \[
+   C=M_\mu((x+A)^{-1})>0
+   \]
+   through the invertible affine conversion in the physical model. Put
+   \[
+   b_i=\frac{w_i}{C(x_i+A)},\qquad
+   \nu=\sum b_i\delta_{x_i}.
+   \]
+   Then
+   \[
+   M_\nu1=1,\quad M_\nu x=C^{-1}-A=m,\quad
+   H_a=C M_\nu f,\quad H_b=C M_\nu k.
+   \]
+   Conversely \(w_i=C(x_i+A)b_i\). Thus fixing the frequency and first heat reply fixes precisely \(m\) and \(M_\nu f\), with no missing normalization.
+
+2. **Three-node evaluation is invertible everywhere claimed.** On \(J_0\), \(f''<0\), so
+   \[
+   \det E(1,x,f)
+   =\prod_{i<j}(x_j-x_i)\,f[x_1,x_2,x_3]\ne0.
+   \]
+   Moreover,
+   \[
+   \det E\!\left(1,(x+A)^{-1},\phi_a\right)
+   =-\frac{\det E(1,x,f)}{\prod_i(x_i+A)}\ne0.
+   \]
+   Consequently mass-preserving changes of the original weights give rank two for \((F_A,H_a)\) at fixed nodes. The constrained weights are analytic functions of the three nodes wherever positive.
+
+3. **The multiplicity argument is valid, including at the Wronskian zero.** Write
+   \[
+   r=\frac{k''}{f''},\qquad W_4=P(x)N(x),\qquad P(x)>0.
+   \]
+   The certificates give \(N'>57.8688\) throughout \([0.09,0.11]\), opposite endpoint signs, and
+   \[
+   0.0999981<x_*<0.0999982.
+   \]
+   Hence \(W_4\) has exactly one simple zero there. Since
+   \[
+   r'=\frac{W_4}{(f'')^2},\qquad
+   r''(x_*)=\frac{P(x_*)N'(x_*)}{f''(x_*)^2}>0,
+   \]
+   \(r\) decreases and then increases. Every level has at most two zeros counting multiplicity; the extremal level has exactly one double zero.
+
+   For the interpolant \(I\in\operatorname{span}(1,x,f)\), let \(H=k-I\). Then
+   \[
+   H''=f''(r-\gamma)
+   \]
+   has at most two zeros counting multiplicity. Two applications of Rolle therefore bound the zeros of \(H\) by four. Its three interpolation zeros plus vanishing derivatives at two of those nodes would give at least five—a contradiction.
+
+4. **Full physical rank and individual node submersion follow.** Differentiating the fixed moments gives exactly
+   \[
+   \partial_i W=b_i\bigl(k'-I'\bigr)(x_i).
+   \]
+   This pointwise identity does not require treating the interpolant’s coefficients as constant during differentiation. Positivity and the preceding zero count show that at most one coordinate derivative vanishes. Thus \(dW\ne0\), and
+   \[
+   \operatorname{rank}d(F_A,H_a,H_b)=3
+   \]
+   in the actual five-dimensional physical chart.
+
+   On its two-dimensional history fiber, \(dx_i\) could vanish only if \(dx_i=\lambda\,dW\), requiring both other coordinate derivatives of \(W\) to vanish. That is excluded. Each node is therefore individually a submersion, including when a node equals \(x_*\).
+
+There is a rigorous two-atom path for a **nonempty family of genuinely crossing physical histories**. Choose
+\[
+z=0.095,\qquad u=0.103,\qquad v=0.107,\qquad
+\nu_0=\tfrac12\delta_u+\tfrac12\delta_v.
+\]
+Both \(u,v\) lie strictly to the right of \(x_*\). On \([u,v]\), \(r\) is strictly monotone, so the Hermite matrix
+\[
+[\mathbf q(u),\mathbf q'(u),\mathbf q(v),\mathbf q'(v)],
+\qquad \mathbf q=(1,x,f,k)^T,
+\]
+is invertible. Indeed, a nonzero linear combination with double zeros at \(u,v\) would have two interior zeros of its second derivative, contradicting strict monotonicity of \(r\).
+
+The analytic implicit function theorem now solves
+\[
+a(\epsilon)\mathbf q(U(\epsilon))
++b(\epsilon)\mathbf q(V(\epsilon))
++\epsilon\mathbf q(z)
+=\tfrac12\mathbf q(u)+\tfrac12\mathbf q(v)
+\]
+near \((a,b,U,V)=(1/2,1/2,u,v)\). For sufficiently small \(\epsilon>0\),
+\[
+\nu_\epsilon
+=\epsilon\delta_z+a(\epsilon)\delta_{U(\epsilon)}
++b(\epsilon)\delta_{V(\epsilon)}
+\]
+has three distinct positive atoms in \(J_0\), spanning \(x_*\), and keeps all four moments \(1,x,f,k\) exactly fixed. Decreasing \(\epsilon\) reaches \(\nu_0\).
+
+Taking \(C=(A+0.105)^{-1}\) and \(\mu_\epsilon=C(x+A)\nu_\epsilon\) gives the corresponding path with exactly fixed original mass and all three observations. The realization in `../proof.txt` makes every positive member physically admissible.
+
+**The unresolved gap is access from an arbitrary mixed-history component to such a boundary patch.** Individual node submersion supplies local motion, but does not prevent continuation from reaching an endpoint of the allowed node interval with three positive atoms. A boundary argument also needs an invertible endpoint Hermite matrix; three-node evaluation invertibility does not establish that.
+
+This limitation is substantive. For \(f(y)=y^2,\ k(y)=y^4\) on \((-1,1)\), \(W_4=48y\), so all the same local regularity arguments apply. Yet
+\[
+\nu=\frac{25}{81}(\delta_{-0.9}+\delta_{0.9})
++\frac{31}{81}\delta_0
+\]
+has moments \(M_y=0,\ M_{y^2}=1/2,\ M_{y^4}=81/200\). Every two-atom law on \([-1,1]\) with those first two moments has fourth moment at most \(3/8<81/200\). Thus these regularity hypotheses alone cannot imply a two-atom endpoint within the interval.
+
+The actual-kernel path above is rigorous for its constructed histories. Extending it to every crossing component—and thereby completing the arbitrary-fourth-observation/DC argument—remains open.

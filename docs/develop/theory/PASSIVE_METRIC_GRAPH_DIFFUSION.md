@@ -1642,3 +1642,335 @@ Only the main trureturing pin `a7207ff3c8e732eb6a72a3cb3a6dcce4658bc388` was use
 The general open question in §25 is narrowed here only for $q=2$ at $\ell=1/2,1$. Arbitrary other lead ratios, larger-atom unrestricted thresholds, noise stability and singular priors are not settled by this continuation. Broader half-integer-lead material awaiting independent review is excluded even if a companion discusses related general directions. The conclusion is intrinsic almost-everywhere rank on each frozen regular first level and almost-sure conditional atomlessness at reached transcripts; it is not everywhere rank, nor a statement about conditional-law versions at null histories.
 
 ## 追加锚（本行以下为增补区）
+
+## 42. Finite-shift continuation in the positive three-atom half-lead experiment
+
+This batch continues §41 on the fixed $q=3$ family, with literal lead length $\ell=1/2$. It proves finite common-curvature ranges for every pair of positive heat ages, exhibits an actual mixed-curvature failure of the four-function Chebyshev criterion, and proves regular prefixes and conditional fourth-order exclusion on a neighborhood of that example. The final policy class allows both remaining prefix settings to depend on the first reply and an independent seed; the seed fixes the first input. The fully adaptive third-setting case remains open. All predecessor bytes and numbering are retained.
+
+Keep the fixed positive Householder graph, topology, diagonal vertex masses, physical current, $\tau,\kappa,D_0$ and positivity interval of §§8, 21 and 34. The same rank-one calculation as Proposition 35.1 applies to three visible atoms. Write $\mu=\sum_{i=1}^3w_i\delta_{x_i}$ for the transformed spectral probability law, with $0<x_1<x_2<x_3<\Lambda$, $w_i>0$ and $\sum_iw_i=1$. This spectral mass one is distinct from the fixed graph heat capacity
+
+$$
+D=D_0-\kappa\frac{\sum_{i\in B}m_i}{\sum_vm_v}>4\Lambda,
+\qquad C_*=\frac{\tau D_0\sum_vm_v}{2}.
+$$
+
+Put $\eta=\kappa/D$, $c_0=(1+\eta)^{-1}$, $z=\sqrt{\tau s}$ and $A=h(s)=D(\cosh z-1)$. The actual variable response block, the calibrated heat moments and the physical DC target are
+
+$$
+\begin{aligned}
+B_{1/2}(s)&=\frac{\tanh(z/2)}{\kappa z}
++c_0\frac{2\tanh(z/2)}z F_A,
+&F_A&=M_{(x+A)^{-1}}(\mu),\\
+H_t&=M_{\phi_t}(\mu),
+&\mathcal D_j&=\frac12\sum_{i\in B}\frac{j_i^2}{\kappa m_i}
++\Gamma c_0M_{1/x}(\mu),\qquad \mathcal E_j=C_*\mathcal D_j.
+\end{aligned}                                                    \tag{42.1}
+$$
+
+Here the physical heat block is its known common contribution plus $c_0H_t$, and all other matrix blocks are common. Thus these are invertible calibrations of measured replies, not additional measurements. Response/admittance Taylor inversion and $h'(s)>0$ convert each acquired frequency prefix triangularly, with nonzero diagonal, to $M_{(x+A)^{-k}}$. One finite positive heat age costs one; a frequency prefix costs its number of previously unseen orders. A frequency derivative without its required preceding orders is not a free fourth action.
+
+The exact kernels from Theorem 1.1 and (35.3) are
+
+$$
+\begin{aligned}
+\Phi_t(x)&=\frac{1+2\sum_{n\ge1}e^{-n^2\tau/(4t)}T_n(1-x/D)}{D\sqrt{\pi\tau t}},\\
+\phi_t(x)&=\frac{2D[\Phi_t(x)-\Phi_t(2D)]}{2D-x},
+&\mathcal L[\phi_t(x)](s)&=\frac{2\tanh(z/2)}{z(h(s)+x)}.
+\end{aligned}                                                    \tag{42.2}
+$$
+
+All ages below are arbitrary finite positive numbers unless a local design region is expressly specified. With $w=2D-x$ the theta product gives
+
+$$
+\phi_t(2D-w)=c_tQ_t(w),\quad c_t=2D\Phi_t(2D)>0,\quad
+Q_t(w)=\frac{P_t(w)-1}{w},\quad
+P_t(w)=\prod_{n\ge1}(1+\lambda_n(t)w),
+$$
+
+$$
+\lambda_n(t)=\frac1{D[\cosh((2n-1)\tau/(4t))-1]}
+=\frac{2q_t^{2n-1}}{D(1-q_t^{2n-1})^2},\qquad q_t=e^{-\tau/(4t)}.       \tag{42.3}
+$$
+
+These products and derivatives converge normally on compact sets. Their positive coordinate lists increase strictly with age. The product derivation and original three-atom physical reduction are retained in the [model companion](../next-metric-half-lead-q3-four-orders-20261203/proof.txt); the exact two-heat conditional boundary argument is in the [prefix companion](../next-metric-half-lead-q3-four-orders-20261203/two-heat-prefix-chebyshev.txt). Their other claims are not added to this batch merely by attaching the complete originals.
+
+## 43. Strict divided products and the finite common-curvature cones
+
+**Lemma 43.1 (Strict translated divided-product inequality).** Let $B(w)=\prod_n(1+\beta_nw)$ have infinitely many positive coordinates with an exponential tail. For $H=(B-1)/w$, $w\ge0$, and $c_j=H^{(j)}(w)/j!$, put $a=c_1^2-c_0c_2$, $b=c_2^2-c_1c_3$. Then
+
+$$
+a>0,\qquad b>0,\qquad
+4ab-(c_1c_2-c_0c_3)^2>0,
+$$
+
+and $bL^2+(c_0c_3-c_1c_2)L+a>0$ for every real $L$.
+
+*Proof.* The classical Pólya–Schur multiplier theorem applies to $\gamma_k=1/k!$: its Jensen polynomials are $L_n(-z)$, whose zeros are negative by Laguerre orthogonality. The exponential Borel transform of a finite product has negative real zeros; its derivative is the Borel transform of the divided product. Translation before the Borel transform needs a further argument. For a polynomial $H$ set
+
+$$
+F_w(z)=\sum_{k\ge0}\frac{H^{(k)}(w)}{(k!)^2}z^k,
+\qquad \partial_wF_w=zF_{w,zz}+F_{w,z}.
+$$
+
+For simple zeros $-y_i<0$, the root equations are $y_i'=1+2y_iS_i$, $S_i=\sum_{j\ne i}(y_i-y_j)^{-1}$. Direct differentiation gives
+
+$$
+\frac d{dw}\log\prod_{i<j}(y_i-y_j)^2=4\sum_i y_iS_i^2\ge0,
+\qquad \frac d{dw}\sum_i y_i=n^2.
+$$
+
+Thus no collision occurs, roots remain bounded on finite intervals, and no first contact with zero occurs because its velocity would be $1$. Approximation handles repeated roots. For the infinite product, finite transforms converge locally uniformly, dominated by $H(w+|z|)$. Exponential tails give logarithmic maximum growth $O(\log^2(2+|z|))$. The limit is an entire function of order zero with positive coefficients in every degree. Hurwitz and Hadamard factorization give
+
+$$
+F_w(z)=c_0\prod_i(1+\alpha_i z),\qquad
+\alpha_i>0,\quad\sum_i\alpha_i<\infty,
+$$
+
+with infinitely many factors. Put $p_j=\sum_i\alpha_i^j$. Differentiation at zero yields $c_1/c_0=p_1$, $c_2/c_0=p_1^2-p_2$, $c_3/c_0=p_1^3-3p_1p_2+2p_3$. Hence $a/c_0^2=p_2>0$ and
+
+$$
+\frac{4ab-(c_1c_2-c_0c_3)^2}{c_0^4}=4(p_2^3-p_3^2)>0.
+$$
+
+Strictness follows from at least two positive factors. It also forces $b>0$ and a negative quadratic discriminant, proving the assertion without losing strictness in the infinite limit. The full translation and factorization argument is in the [finite-shift proof](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/proof.txt). $\square$
+
+**Theorem 43.2 (Every finite pair in the common-curvature cones).** Fix $0<a<b$, $J=(0,\Lambda)$, $\Lambda<D/4$, and $f_t(x)=(x+A)\phi_t(x)$. Set $R_t=Q_t'/Q_t''$, $T_t=Q_t'''/Q_t''$, evaluated at $2D-x$, and $L=A+x$. Then $R_a>R_b$, $T_a<T_b$, and
+
+$$
+\left(\frac{f_b''}{f_a''}\right)'<0
+\quad\text{if }L>2R_a\text{ or }L<2R_b.                    \tag{43.1}
+$$
+
+In particular this holds throughout $J$ whenever
+
+$$
+A\ge A_{\rm cvx}:=2R_a(2D),
+\qquad\text{or}\qquad
+0<A\le A_{\rm low}:=2R_b(2D-\Lambda)-\Lambda
+\quad(A_{\rm low}>0).                                    \tag{43.2}
+$$
+
+These are exactly the everywhere common-convexity and common-concavity ranges, respectively. Endpoint equality is valid on open $J$. There is no intermediate failure window within either common-curvature cone.
+
+*Proof.* Remove one coordinate $\lambda$ from a product and write $Q=H+\lambda B$. Lemma 43.1 gives
+
+$$
+\partial_\lambda R=\frac{2(c_0c_2-c_1^2)}{(Q'')^2}<0,
+\qquad \partial_\lambda T=\frac{12(c_2^2-c_1c_3)}{(Q'')^2}>0,
+\qquad RT<\frac32.
+$$
+
+For $C=A+2D$, $U=(C-w)H$, $V=(C-w)B$, one has $V=wU+C-w$ modulo the displayed affine term, and
+
+$$
+U''V'''-U'''V''=3(U'')^2-2U'U'''
+=12[bL^2+(c_0c_3-c_1c_2)L+a]>0.
+$$
+
+Since $x=2D-w$, $\partial_\lambda(f'''/f'')<0$ wherever $f''\ne0$. In either stated cone, $L-2R$ keeps one nonzero sign along every coordinatewise interpolation between the age lists. The first coordinate increase is strict; all subsequent increases preserve that strict loss. Normal convergence dominated by the larger exponential list passes it to the infinite product. Thus $f_b'''/f_b''<f_a'''/f_a''$, and their same-sign curvatures imply (43.1). Finally $h_t(x)=2R_t(2D-x)-x$ has $h_t'=2R_tT_t-3<0$. Its endpoint extrema give precisely (43.2). $\square$
+
+**Corollary 43.3 (Conditional fourth-order exclusion in the finite cones).** On the same positive three-atom physical chart, fix a numerical prefix containing $H_a,H_b,F_A$ satisfying (43.2). Every fixed genuinely fresh admissible fourth scalar order has intrinsic joint rank two with DC almost everywhere on every nonempty connected regular prefix-history component. For a Borel fourth action chosen from such a reached history and an independent seed, exact DC success has probability zero under every absolutely continuous physical-chart prior, with conditional assertions made almost surely.
+
+*Proof.* The [prefix companion](../next-metric-half-lead-q3-four-orders-20261203/two-heat-prefix-chebyshev.txt) proves this implication from $f''>0$ and a strictly signed derivative of $k''/f''$. In the convex cone take $f=f_a$, $k=-f_b$; in the concave cone take $f=-f_a$, $k=f_b$, negating the respective recorded moments. Then $f''>0$ and $(k''/f'')'>0$. These invertible row changes preserve positive weights, normalization and history fibers. Its ordered Hermite interpolation, history-preserving two-atom continuation and transverse residual argument therefore apply. The independence of the six actual rows follows from Lemma 35.2 by division by $x+A$. No high-shift limit or early-time assumption is used here. $\square$
+
+## 44. A physical mixed-curvature zero with exact infinite-product replay
+
+**Proposition 44.1 (Quadratic classification and an actual order-four rank failure).** At each $x$ put $\Delta R=R_a-R_b>0$, $\Delta T=T_b-T_a>0$, $E=T_bR_a-T_aR_b>0$. Then
+
+$$
+\begin{aligned}
+f_t''&=c_tQ_t''(L-2R_t),& f_t'''&=c_tQ_t''(3-LT_t),\\
+W_4&:=f_a''f_b'''-f_b''f_a'''
+=c_ac_bQ_a''Q_b''N,& N&=-\Delta T L^2+2EL-6\Delta R.
+\end{aligned}                                                    \tag{44.1}
+$$
+
+All factors outside $N$ are positive. Let $d=E^2-6\Delta R\Delta T$. If $d<0$ there is no zero; if $d=0$ there is one double zero $L=E/\Delta T$; if $d>0$ the two positive roots are
+
+$$
+L_- =\frac{6\Delta R}{E+\sqrt d},\qquad
+L_+ =\frac{E+\sqrt d}{\Delta T}.
+$$
+
+Every real zero lies strictly between $2R_b$ and $2R_a$. For the literal physical parameters
+
+$$
+D=\tau=1,\quad \Lambda=\frac15,\quad
+a=\frac1{4\log4},\quad b=\frac1{4\log2},\quad
+A=\frac{3665847}{50000}=73.31694,                          \tag{44.2}
+$$
+
+$f_a''<0<f_b''$ throughout $J$. There is exactly one simple zero $x_*$ of $W_4$ on $[0.09,0.11]$, with $0.0999981<x_*<0.0999982$. The leading osculating rank first fails at order four, dropping from four to three. A distinct four-node evaluation matrix also has rank three somewhere in that interval.
+
+*Proof and exact certificate.* Expansion gives (44.1). Theorem 43.2 excludes zeros outside the opposite-curvature interval, and at its endpoints
+
+$$
+N(2R_a)=\Delta R(4R_aT_a-6)<0,\qquad
+N(2R_b)=\Delta R(4R_bT_b-6)<0.
+$$
+
+The quadratic formula gives the classification. In (44.2), $q_a=1/4$ and $q_b=1/2$, so all product coordinates are rational. The [exact replay](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/replay.py) uses 28 factors and rational interval arithmetic, with the infinite tail bounded as follows. For $D=1$,
+
+$$
+\sum_{n>N}\lambda_n\le\varepsilon
+=\frac{2q^{2N+1}}{(1-q)^2(1-q^2)}.
+$$
+
+Writing $P=P_NT$, positivity gives $T\le e^{\varepsilon w}$ coefficientwise. For $0\le v\le W$, $\varepsilon W<1$, and $r=k+1$,
+
+$$
+(P-P_N)^{(r)}(v)\le
+\frac{P_N^{(r)}(W)\varepsilon W+
+\sum_{j=1}^r\binom rjP_N^{(r-j)}(W)\varepsilon^j}{1-\varepsilon W}.
+$$
+
+Since $Q^{(k)}(w)=\int_0^1u^kP^{(k+1)}(uw)\,du$, division by $k+1$ bounds the omitted derivative. The [recorded replay](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/replay-output.txt) certifies outward enclosures
+
+$$
+\begin{aligned}
+N(0.09)&\in[-0.580095660,-0.580095659],\\
+N(0.11)&\in[0.580661458,0.580661459],\\
+N_x([0.09,0.11])&\subset[57.868854383,58.207005178],\\
+L-2R_a&\in[-439.595525564,-438.957981802]\quad(x\in J),\\
+L-2R_b&\in[56.666703036,57.417746230]\quad(x\in J),\\
+A_{\rm low}&\in[16.048384528,16.048384529],\\
+A_{\rm cvx}&\in[512.874907157,512.874907158].
+\end{aligned}                                                    \tag{44.3}
+$$
+
+These are bounds for the infinite kernels. Root bracketing and the positive derivative prove simplicity and uniqueness. At $x_*$ the leading Wronskians of $1,x,f_a,f_b$ are $1,1,f_a''\ne0,0$, so the osculating rank is exactly three. Four sufficiently close distinct nodes near each endpoint have opposite evaluation determinant signs by the confluent limit. Connectedness of the ordered four-node domain gives a zero determinant between them; its first three rows have rank three by strict concavity.
+
+For physical realization take two ports, three hidden vertices, $M=I_5$, $j=(1,-1)$, $\kappa=10^{-4}$, $\ell=1/2$, $D_0=1+1/25000$, $\tau=1$, and the original core interval $I=(0.085,0.115)$ about $\lambda_0=0.1$. Its radius $0.015$ is below the off-diagonal margin $0.02$. Thus $D=1$, all core conductivities, loops and leads are positive, and every graph has capacity $C_*=5D_0/2=2.5001$. Every probability law on three distinct nodes of $[0.09,0.11]$ lifts back to this graph: with $e_i=\sqrt{w_i}$, $X=\operatorname{diag}(x_i)$, $G=I+10^{-4}ee^\top$, take $T=G^{1/2}XG^{1/2}$. Its spectrum is contained in $[0.09,0.110011]\subset I$, and the half-lead rank-one transform returns the prescribed law. The frequency is the finite positive $s_A=\operatorname{acosh}(1+A)^2$. The physical dissipation is $10000+2c_0M_{1/x}(\mu)$, and equilibrium normalization multiplies by $2.5001$. $\square$
+
+The Wronskian and four-node evaluation failures disprove a global Chebyshev premise at every shift. They do not construct a DC-recovering policy or prove a rank defect on a positive three-atom history component. The following results address that separate conditional question locally.
+
+## 45. Every local three-atom prefix remains regular
+
+**Theorem 45.1 (Regular prefixes and individual node submersions).** For (44.2), restrict the nodes to $J_0=(0.09,0.11)$. The physical map $(F_A,H_a,H_b)$ has rank three at every positive three-atom law. On every numerical history fiber each node $x_i$ is individually a submersion, including when a node equals $x_*$.
+
+*Proof.* Freeze $C=F_A>0$ and reweight
+
+$$
+\nu=\frac{\mu}{C(x+A)},\qquad M_1(\nu)=1,\quad
+m=M_x(\nu)=C^{-1}-A,\quad
+H_a=C M_f(\nu),\quad H_b=C M_k(\nu),
+\quad f=(x+A)\phi_a,\ k=(x+A)\phi_b.                      \tag{45.1}
+$$
+
+Conversely $\mu=C(x+A)\nu$ has mass one. Strict concavity makes evaluation of $1,x,f$ invertible at every distinct triple: its determinant is a nonzero Vandermonde times $f[x_1,x_2,x_3]$. Equivalently evaluation of $1,(x+A)^{-1},\phi_a$ has determinant $-\det E(1,x,f)/\prod_i(x_i+A)$. Mass-preserving weight variations therefore give rank two for $(F_A,H_a)$. At fixed $m$ and $b=M_f(\nu)$, the positive weights $b_i$ are analytic functions of the three nodes.
+
+Let $I_k\in\operatorname{span}(1,x,f)$ interpolate $k$ at the nodes and set $H=k-I_k$, $W=M_k(\nu)$. Differentiating the three fixed moment constraints gives the pointwise identity
+
+$$
+\partial_iW=b_iH'(x_i).                                  \tag{45.2}
+$$
+
+Put $r=k''/f''$. Since $r'=W_4/(f'')^2$ has one simple zero and changes from negative to positive, every level of $r$ has at most two zeros counted with multiplicity; its minimum level has one double zero. Thus $H''=f''(r-\gamma)$ has at most two zeros counted with multiplicity. Repeated Rolle bounds $H$ by four. Its three interpolation zeros imply that $H'$ can vanish at at most one node. Equation (45.2) gives $dW\ne0$ and full physical prefix rank. On its two-dimensional level, $dx_i$ could vanish only if it were a multiple of $dW$, forcing the other two partial derivatives of $W$ to vanish. That is excluded. $\square$
+
+## 46. A local obstruction to the two-atom boundary argument
+
+**Proposition 46.1 (Open histories with no two-atom realization in the local closed interval).** For every sufficiently small $h>0$, a nonempty open set of physical three-reply histories generated by distinct positive atoms in $(x_*-h,x_*+h)$ has no representation by any mass-one law on at most two nodes even in $[x_*-h,x_*+h]$.
+
+*Proof.* Write $c=k''(x_*)/f''(x_*)$ and subtract an affine function from $k-cf$ to obtain $K$ vanishing with its first derivative at $x_*$. Then $K''(x_*)=K'''(x_*)=0$ and
+
+$$
+W_4'(x_*)=f''(x_*)K''''(x_*)\ne0.
+$$
+
+For $t=(x-x_*)/h$ the invertible row normalizations
+
+$$
+F_h(t)=\frac{2[f(x_*+ht)-f(x_*)-htf'(x_*)]}{h^2f''(x_*)},
+\qquad K_h(t)=\frac{24K(x_*+ht)}{h^4K''''(x_*)}
+$$
+
+converge uniformly to $t^2,t^4$ on $[-1,1]$. In the reweighted probability chart take $u=9/10$, endpoint weights
+
+$$
+b_h=\frac1{2[F_h(-u)+F_h(u)]},
+\qquad \nu_h=b_h\delta_{-u}+(1-2b_h)\delta_0+b_h\delta_u.
+$$
+
+Its mean is exactly zero, its $F_h$ moment is $1/2$, and $b_h\to25/81$, so every weight is positive. Its $K_h$ moment tends to $81/200$. A mean-zero two-atom probability on $[-1,1]$ has nodes $-l,r$, variance $v=lr$, and fourth moment
+
+$$
+v(l^2+r^2-v)\le v(1-v+v^2),
+$$
+
+because $(1-l^2)(1-r^2)\ge0$. At $v=1/2$ the bound is $3/8<81/200$, with gap $3/100$. Compactness, including colliding nodes and zero weights, and uniform convergence of $F_h,K_h$ exclude matching two-atom laws for all sufficiently small $h$.
+
+In physical $x$ coordinates $M_x(\nu_h)=x_*$; this is the reweighted mean. Undoing (45.1) by $\mu=(x+A)\nu_h/(x_*+A)$ preserves physical spectral mass one and fixes $F_A=(x_*+A)^{-1}$. Proposition 44.1 lifts it to the original positive graph with capacity and current unchanged. At each fixed small $h$, all at-most-two-atom histories on the closed interval form a compact set. Theorem 45.1 supplies an open physical reply image near the constructed history; shrink it to avoid that compact set. $\square$
+
+Consequently no history-preserving positive path confined to that closed interval can reach a two-atom limit, whether by vanishing weight or node collision. Continuation outside the interval is not excluded. This is a local obstruction to that proof mechanism, not a recovery theorem.
+
+## 47. Uniform analytic incidence for the fourth action
+
+**Theorem 47.1 (Exceptional histories lie on countably many analytic curves).** Fix the prefix specifications (44.2) on $J_0$. More generally fix any actual two-heat/one-frequency design on a fixed physical node interval for which $f''$ and $k''$ are nowhere zero and $(k''/f'')'$ has exactly one simple zero. For every such fixed design there is a Borel null envelope of a countable union of one-dimensional analytic images in three-dimensional numerical history space with this property: outside it, every genuinely fresh admissible fourth action has joint intrinsic rank two with DC almost everywhere on each nonempty connected history component. The exceptional set is uniform over the fourth-action parameters for that fixed design.
+
+*Proof.* The zero-count argument of Theorem 45.1 applies to this hypothesis. Write the interpolant as
+
+$$
+I_k(z)=\gamma(x)+\alpha(x)z+\beta(x)f(z),\qquad
+\mathcal C(x)=(\gamma,\alpha,\beta).
+$$
+
+With $E_{ij}=(1,x_i,f(x_i))_j$, differentiation gives $d\mathcal C=E^{-1}\operatorname{diag}(H'(x_i))$. At most one diagonal entry vanishes. At such an index $i$, $H''(x_i)\ne0$, since a triple zero there and the other two interpolation zeros would contradict the four-zero bound. Here $e_i$ is in $\ker d\mathcal C$ and tangent to the history by (45.2); $d(H'(x_i))[e_i]=H''(x_i)\ne0$. Hence the singular locus has no relative interior in a history surface. Every open history patch meets a chart where $\mathcal C$ is an analytic local diffeomorphism. In that chart the history $(m,b,h)=(M_x,M_f,M_k)$ is the plane
+
+$$
+\gamma=h-m\alpha-b\beta.                                 \tag{47.1}
+$$
+
+For a permitted analytic one-parameter family $g_t$ of fresh reweighted observation rows put $r(z)=(z+A)/z$. Let $D(t,x)$ be the value/first-derivative determinant of the six functions $1,z,f,k,g_t,r$ at the three nodes. The unrestricted six-variable weight/node Jacobian is $\prod_i b_i$ times this determinant. The four prefix rows have rank four, so $D\ne0$ is exactly intrinsic rank two of the last observation and DC on the fixed mass/history fiber.
+
+The actual fourth-order families are a new heat value at any finite $t>0$ distinct from the old ages, a value at any different positive frequency shift, or the next first derivative at the already sampled shift $A$, after triangular prefix conversion. These are jointly analytic on their genuine domains. More generally each fixed integer derivative-order family is analytic when its preceding orders have actually been acquired; integer orders give only countably many families. No unacquired prefix is silently granted. Repeats are handled separately below.
+
+For every frozen fresh parameter the six rows are independent. Dividing by $z+A$ reduces this to $1,(z+A)^{-1}$, the two old heat rows, the fresh heat or rational row, and $1/z$; Lemma 35.2 removes rational principal parts and then separates distinct ages by their entire Taylor-coefficient asymptotics. Analytic independence implies a nonidentically-zero six-function Wronskian: choose linear combinations with distinct initial Taylor orders and use the falling-factorial Vandermonde. The confluent limit at three nearby distinct double nodes then gives $D(t,\cdot)\not\equiv0$ on the connected ordered-node domain, hence on every open coefficient chart. Write its analytic transform as $\Delta(t,\gamma,\alpha,\beta)$.
+
+Suppose $D$ vanishes on an open piece of a history surface for some parameter. In a small product box choose three noncollinear rational pairs $(\alpha_i,\beta_i)$ within the plane patch's open projection, such that each vertical function $\Delta(t,\cdot,\alpha_i,\beta_i)$ is not identically zero. Such pairs form an open dense set: failure on an open pair set would force $\Delta(t,\cdot)\equiv0$ in a three-dimensional box. At the intersection heights $\gamma_i=h-m\alpha_i-b\beta_i$ let their finite positive zero multiplicities be $k_i$. Fix these three multiplicities. The equations
+
+$$
+\partial_\gamma^{k_i-1}\Delta(t,\gamma_i,\alpha_i,\beta_i)=0
+\qquad(i=1,2,3)
+$$
+
+have nonzero diagonal Jacobian in the three heights. On that multiplicity stratum the analytic implicit function theorem gives locally $\gamma_i=G_i(t)$. Noncollinearity recovers $(m,b,h)$ linearly from the three heights, so exceptional histories locally lie on one analytic curve. There are countably many position charts, rational triples, multiplicity triples and graph neighborhoods, by second countability. Taking their union and then the countable union over genuine action families proves the asserted incidence bound. Compact exhaustion of the analytic images supplies a Borel null envelope. This is a uniform argument over the last action, not an uncountable union of fixed-action null sets.
+
+Outside that envelope no action determinant vanishes on an open history patch. Its analytic zero set is intrinsically null on each connected surface, also after restriction to any open physical subchart. The passage to calibrated replies preserves dimension: with $C=(m+A)^{-1}$,
+
+$$
+(m,b,h)\longmapsto(C,Cb,Ch),\qquad \det D\Phi=-C^4\ne0,      \tag{47.2}
+$$
+
+followed by known invertible physical calibrations and a possible permutation. $\square$
+
+## 48. The proved Borel policy class
+
+**Theorem 48.1 (Both later prefix settings may use the first reply).** Let an independent private seed fix the first actual input, one heat value or one frequency value. Both remaining prefix settings may be arbitrary Borel functions solely of that seed and the first measured reply. Almost surely the completed prefix must consist of two distinct finite positive heat ages and one finite positive frequency value, in a physical design region satisfying Theorem 47.1 on a fixed node interval. The fourth action may be any actual admissible next scalar order, selected by a Borel function of the seed and all three measured replies, including a cached repeat. Under every absolutely continuous original physical-chart prior supported in this interval, every Borel estimate has probability zero of exact recovery of either physical DC dissipation. Conditional DC is atomless at almost every reached terminal transcript.
+
+There is a nonempty open region of such literal physical designs about (44.2). No continuity of the policy or uniform distance from the region's boundary is required. The theorem does not allow the third setting to be updated after the second numerical reply.
+
+*Proof.* First freeze a complete prefix design. Theorem 45.1 and its zero-count proof give a rank-three prefix, hence a numerical history density and intrinsic conditional densities on its two-dimensional fibers by coarea. Theorem 47.1 gives, outside one history-null set, intrinsic rank two of every fresh fourth reply with DC. Its joint conditional law has a planar density, so the graph of a Borel estimator has measure zero by Fubini. For a repeat, DC already has an absolutely continuous marginal on the good fiber, obtained using any hypothetical fresh fourth action. All statements about conditional laws concern almost every reached transcript.
+
+For the stated adaptive prefix first fix the seed and condition on the first reply $u$. That first scalar is a submersion: each heat row has $\phi_t'<0$ by the positive product, and the frequency row is strictly decreasing. Coarea gives a density on its four-dimensional physical level for almost every $u$. Both remaining settings are now fixed. For this frozen full prefix $Y$, rank three gives
+
+$$
+\operatorname{rank}d(Y_2,Y_3)|_{\ker dY_1}=2.
+$$
+
+Thus the remaining pair of replies has a two-dimensional conditional density. The exceptional histories of this very frozen design lie on countably many analytic curves after (47.2). Their intersection with every plane $Y_1=u$ has zero two-dimensional measure, even when an entire curve is contained in that plane. Consequently the selected pair avoids them almost surely. Coarea again supplies intrinsic densities on the final two-dimensional fibers, where the fixed-design fourth-action argument applies. This conditions before freezing the settings; it does not differentiate a Borel selection or require an exceptional set uniform over all prefix designs. Joint continuity of the analytic kernels and derivatives, countable parameterized implicit charts and regular conditional kernels give measurable defect and success events. Independence of the seed and Tonelli then integrate the zero probabilities. Known invertible reply calibrations preserve the selected Borel rules and the physical targets in (42.1).
+
+Finally (44.3) separates both curvatures from zero, bounds $N_x$ strictly positively and gives strict opposite endpoint signs on $[0.09,0.11]$. Normal convergence makes these conditions persist on a common open neighborhood of $(a,b,A)$. Since $A=D(\cosh\sqrt{\tau s}-1)$ is a local diffeomorphism for $s>0$, this is also an open neighborhood in literal positive ages and physical frequency. The relation $b=2a$ is not imposed on the neighborhood. $\square$
+
+If the third setting uses the second reply, the intermediate slice is only one-dimensional and can meet an exceptional curve in positive length. The preceding incidence argument does not settle that fully adaptive case. It also does not determine the unrestricted $q=3$ exact mixed count or assert everywhere conditional rank, a theorem at null histories, noise stability or conclusions for singular priors.
+
+## 49. Sources, independent approvals and reproducibility of this batch
+
+This is an ordinary analytic continuation assembled by Codex from the supplied author notes and separate independent reviews. The complete original companions are copied byte-for-byte under [the three-atom research packet](../next-metric-half-lead-q3-four-orders-20261203/): the [physical model and independence proof](../next-metric-half-lead-q3-four-orders-20261203/proof.txt), the [two-heat prefix dependency](../next-metric-half-lead-q3-four-orders-20261203/two-heat-prefix-chebyshev.txt), and the following finite-shift proof/review pairs. The [finite-shift proof](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/proof.txt) and [audit](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/audit/review.txt) support §§43–44; the [regular-prefix note](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/mixed-curvature-regular-prefix.txt) and [review](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/regular-prefix-audit/review.txt) support §45; the [local boundary-obstruction note](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/mixed-curvature-no-local-two-atom-boundary.txt) and [review](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/boundary-obstruction-audit/review.txt) support §46. The [fixed-prefix incidence proof](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/mixed-curvature-fixed-prefix-adaptive-fourth.txt) and [review](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/fixed-prefix-adaptive-fourth-audit/review.txt), followed by the [first-reply adaptive extension](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/one-reply-adaptive-prefix.txt) and [review](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/one-reply-audit/review.txt), support §§47–48. The latter review explicitly requires that the seed fix the first input and that both remaining settings use only the seed and first reply. Their approvals concern those source texts; they are not represented as fresh reviews of this editorial append. No new referee call or nested dispatch was made.
+
+Run `python3.12 -B replay.py` in the attached `finite-shift` directory for the exact rational infinite-product certificate; it uses SymPy for exact symbolic identities and standard-library `Fraction` intervals. Its original successful output is retained unchanged. The independent finite-shift audit separately used 30 factors and direct rational derivative sums. Computation supports the stated exact example and bounds; it does not replace the analytic proofs of the universal age quantifiers, incidence or Borel conditioning. Later notes narrow the writing-time open boundaries in the earlier companions only within their explicit local hypotheses.
+
+The predecessor is the complete volume through §41 at Theory commit `fe03c739cbb90927168e7d864f5fff2ae490c369`; this batch appends after its final anchor. The supplied finite-shift proof records main-source pin `8bbdd4b53fefec3cbb60924395c2c7a5e15e9e77`, the model companion records `104ced6408e43bb25088d8a7e7a77d17202adc35`, and both identify the original Theory source at `95fc408921f00f0c99808b1278640d66ac4bdb85`. These are attributed read pins, not invented formal-acceptance receipts. Original source references and writing-time statements remain in the unchanged companions. The inherited equilateral reduction remains attributed to Olaf Post as in §41. Lemma 43.1 uses G. Pólya and J. Schur, “Über zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen,” *J. reine angew. Math.* 144 (1914), 89–113, together with classical Laguerre orthogonality and Hadamard factorization; its translated-product argument is supplied explicitly here and in the proof. These additional results are repo-derived ordinary proofs, with no exhaustive literature-priority claim.
+
+The local interval restriction in §§44–48 is substantive. The finite cones in §43 cover every distinct positive age pair in their stated ranges; they do not classify every intervening shift. The actual mixed-curvature failure is a criterion failure, while the local conditional theorem follows from incidence. The fully adaptive third-setting problem remains open, as do the broader unsettled cases inherited from §41. Native ingestion records source claims without Lean/kernel verification, freezing, coverage or remote acceptance. [Requests #1185](https://github.com/the-omega-institute/trureturing-requests/issues/1185) retains its outstanding broader problem.
+
+## 追加锚（本行以下为增补区）

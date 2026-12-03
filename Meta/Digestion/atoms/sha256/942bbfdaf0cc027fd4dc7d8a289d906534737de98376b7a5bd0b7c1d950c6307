@@ -1,0 +1,69 @@
+**Proposition 44.1 (Quadratic classification and an actual order-four rank failure).** At each $x$ put $\Delta R=R_a-R_b>0$, $\Delta T=T_b-T_a>0$, $E=T_bR_a-T_aR_b>0$. Then
+
+$$
+\begin{aligned}
+f_t''&=c_tQ_t''(L-2R_t),& f_t'''&=c_tQ_t''(3-LT_t),\\
+W_4&:=f_a''f_b'''-f_b''f_a'''
+=c_ac_bQ_a''Q_b''N,& N&=-\Delta T L^2+2EL-6\Delta R.
+\end{aligned}                                                    \tag{44.1}
+$$
+
+All factors outside $N$ are positive. Let $d=E^2-6\Delta R\Delta T$. If $d<0$ there is no zero; if $d=0$ there is one double zero $L=E/\Delta T$; if $d>0$ the two positive roots are
+
+$$
+L_- =\frac{6\Delta R}{E+\sqrt d},\qquad
+L_+ =\frac{E+\sqrt d}{\Delta T}.
+$$
+
+Every real zero lies strictly between $2R_b$ and $2R_a$. For the literal physical parameters
+
+$$
+D=\tau=1,\quad \Lambda=\frac15,\quad
+a=\frac1{4\log4},\quad b=\frac1{4\log2},\quad
+A=\frac{3665847}{50000}=73.31694,                          \tag{44.2}
+$$
+
+$f_a''<0<f_b''$ throughout $J$. There is exactly one simple zero $x_*$ of $W_4$ on $[0.09,0.11]$, with $0.0999981<x_*<0.0999982$. The leading osculating rank first fails at order four, dropping from four to three. A distinct four-node evaluation matrix also has rank three somewhere in that interval.
+
+*Proof and exact certificate.* Expansion gives (44.1). Theorem 43.2 excludes zeros outside the opposite-curvature interval, and at its endpoints
+
+$$
+N(2R_a)=\Delta R(4R_aT_a-6)<0,\qquad
+N(2R_b)=\Delta R(4R_bT_b-6)<0.
+$$
+
+The quadratic formula gives the classification. In (44.2), $q_a=1/4$ and $q_b=1/2$, so all product coordinates are rational. The [exact replay](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/replay.py) uses 28 factors and rational interval arithmetic, with the infinite tail bounded as follows. For $D=1$,
+
+$$
+\sum_{n>N}\lambda_n\le\varepsilon
+=\frac{2q^{2N+1}}{(1-q)^2(1-q^2)}.
+$$
+
+Writing $P=P_NT$, positivity gives $T\le e^{\varepsilon w}$ coefficientwise. For $0\le v\le W$, $\varepsilon W<1$, and $r=k+1$,
+
+$$
+(P-P_N)^{(r)}(v)\le
+\frac{P_N^{(r)}(W)\varepsilon W+
+\sum_{j=1}^r\binom rjP_N^{(r-j)}(W)\varepsilon^j}{1-\varepsilon W}.
+$$
+
+Since $Q^{(k)}(w)=\int_0^1u^kP^{(k+1)}(uw)\,du$, division by $k+1$ bounds the omitted derivative. The [recorded replay](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/replay-output.txt) certifies outward enclosures
+
+$$
+\begin{aligned}
+N(0.09)&\in[-0.580095660,-0.580095659],\\
+N(0.11)&\in[0.580661458,0.580661459],\\
+N_x([0.09,0.11])&\subset[57.868854383,58.207005178],\\
+L-2R_a&\in[-439.595525564,-438.957981802]\quad(x\in J),\\
+L-2R_b&\in[56.666703036,57.417746230]\quad(x\in J),\\
+A_{\rm low}&\in[16.048384528,16.048384529],\\
+A_{\rm cvx}&\in[512.874907157,512.874907158].
+\end{aligned}                                                    \tag{44.3}
+$$
+
+These are bounds for the infinite kernels. Root bracketing and the positive derivative prove simplicity and uniqueness. At $x_*$ the leading Wronskians of $1,x,f_a,f_b$ are $1,1,f_a''\ne0,0$, so the osculating rank is exactly three. Four sufficiently close distinct nodes near each endpoint have opposite evaluation determinant signs by the confluent limit. Connectedness of the ordered four-node domain gives a zero determinant between them; its first three rows have rank three by strict concavity.
+
+For physical realization take two ports, three hidden vertices, $M=I_5$, $j=(1,-1)$, $\kappa=10^{-4}$, $\ell=1/2$, $D_0=1+1/25000$, $\tau=1$, and the original core interval $I=(0.085,0.115)$ about $\lambda_0=0.1$. Its radius $0.015$ is below the off-diagonal margin $0.02$. Thus $D=1$, all core conductivities, loops and leads are positive, and every graph has capacity $C_*=5D_0/2=2.5001$. Every probability law on three distinct nodes of $[0.09,0.11]$ lifts back to this graph: with $e_i=\sqrt{w_i}$, $X=\operatorname{diag}(x_i)$, $G=I+10^{-4}ee^\top$, take $T=G^{1/2}XG^{1/2}$. Its spectrum is contained in $[0.09,0.110011]\subset I$, and the half-lead rank-one transform returns the prescribed law. The frequency is the finite positive $s_A=\operatorname{acosh}(1+A)^2$. The physical dissipation is $10000+2c_0M_{1/x}(\mu)$, and equilibrium normalization multiplies by $2.5001$. $\square$
+
+The Wronskian and four-node evaluation failures disprove a global Chebyshev premise at every shift. They do not construct a DC-recovering policy or prove a rank defect on a positive three-atom history component. The following results address that separate conditional question locally.
+

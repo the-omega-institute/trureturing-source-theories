@@ -1,0 +1,25 @@
+Regular three-atom histories across the mixed-curvature Wronskian zero
+
+Use the exact half-lead metric graph and the physical example in proof.txt. Restrict the three distinct positive nodes to the open interval J_0=(0.09,0.11), where the rational replay certifies one simple zero of the fourth Wronskian and nonzero f_a''. Then the three-observation map (H_a,H_b,F_A) is regular at every such three-atom law, with the common mass fixed. On every numerical history fiber, each individual spectral node is a submersion. In particular the fourth leading osculating rank failure of the row system does not create a critical three-observation history even on this exact physical model.
+
+1. The actual frequency reweighting and moment chart
+
+Let f=(x+A)phi_a, k=(x+A)phi_b. Given a numerical F_A, divide the original positive spectral measure by x+A and normalize using F_A, exactly as in two-heat-prefix-chebyshev.txt. The new positive measure has mass one and mean m fixed by the original normalized spectral mass one and F_A. The physical graph capacity is a separate fixed parameter. Conversely its original weights are recovered by multiplying by x+A and the frozen normalizing scalar. The two other observed moments become mu_f and mu_k. The nonzero curvature of f, with a global sign change to -f if needed, makes the three-by-three evaluation matrix of 1,x,f invertible at every triple of distinct nodes. On the prescribed m and mu_f, the three positive weights therefore depend real analytically on the three nodes in the open positive chart. This also gives full prefix rank for the first two coordinates F_A and H_a, since changes of the weights with the original mass fixed have a two-dimensional moment image at fixed distinct nodes.
+
+Set W(p)=sum_i b_i k(x_i) on the chart with the first two histories fixed. Let I interpolate the values of k at x_1,x_2,x_3 in span(1,x,f), which is possible by the invertible evaluation matrix. Matrix differentiation of the three constraints for 1,x,f, or the ordinary chain rule, gives
+    partial_i W = b_i (k'−I')(x_i).
+This formula uses the interpolation polynomial in a derivative at the chosen triple. It holds pointwise, without assuming fixed coefficients when the triple itself varies.
+
+2. The mixed-curvature zero count
+
+The Wronskian identity gives that (k''/f'')' vanishes exactly where W_4 vanishes, because f'' is nonzero through J_0. The proof and replay show one simple zero, with the ratio strictly monotone on either open side. In particular every level of k''/f'' has at most two roots counted with multiplicity, including the extremal level whose unique root has multiplicity two. To see the multiplicity assertion, away from the extremum the derivative never vanishes. At the extremum the derivative has a simple zero by the derivative certificate, so the repeated level has exact multiplicity two and monotonicity gives no other root.
+
+Set H=k−I. Its second derivative has the form
+    H''=f''[k''/f''−gamma]
+for a real constant gamma. It therefore has at most two zeros counting multiplicity on J_0. Repeated Rolle implies H has at most four zeros with multiplicity. Since H already vanishes at all three distinct points, H' cannot vanish at two of them. By positivity of the weights and the chart derivatives, at most one of the three partial derivatives of W vanishes. Thus W is always a submersion, and (F_A,H_a,H_b) has full rank three in the original five-dimensional physical chart.
+
+The differential of x_i restricted to a regular level of W could vanish only when d x_i is a multiple of dW, forcing both partial derivatives of W with indices other than i to be zero. The result above excludes this for each i. In particular every local level contains trajectories varying each specified spectral position.
+
+3. Consequence and remaining gap
+
+This conclusion holds even for a history with a spectral node at the osculating Wronskian zero. The pointwise failure of the four-row Chebyshev system is strictly separated from regularity of the actual positive three-atom observational map. The proof is local to the node interval certified around that zero. It does not prove that every component meets a two-atom law, or that an arbitrary fourth observation and DC have rank two throughout the mixed-curvature histories. The remaining needed step is the rank calculation for this conditional pair, or a boundary path that proves it analytically on each component.
