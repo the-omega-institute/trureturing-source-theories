@@ -1,0 +1,42 @@
+**定理 177.1 (Transverse qubit flag collapse at a finite ratio).** Use the physical real flag family of §174 and a qubit output channel with $A=E\tau_j=\operatorname{diag}(1-\delta,\delta)$ and $B=E(z_j\tau_j)=\beta\sqrt{\delta(1-\delta)}X$, where $\beta\in[-1,1]$ and $X$ is Pauli $X$. Let $t\downarrow0$, allow $c\in[0,c_0]$ for fixed $c_0<1$, and assume $x_t=\delta/t^2$ stays in a fixed compact subset of $(0,\infty)$. Put
+$$
+M=\begin{pmatrix}1&c\beta\sqrt{x_t}\\c\beta\sqrt{x_t}&x_t\end{pmatrix}.
+$$
+For the actual compressed loss $\Delta_T$ and ordinary benchmark error $e_T$, uniformly in this region,
+$$
+\Delta_T/t^2=-(\log M)_{11}+O(t(1+|\log t|)),\qquad
+e_T/t=\sqrt{8\bigl(1-(\sqrt M)_{11}\bigr)}+O(t).
+$$
+In particular if $x_t\to x\in(0,\infty)$ and $c\beta\to u$ with $0<|u|<1$, the limiting score $e_T^2/\Delta_T$ is strictly less than four.
+
+In the joint weak-angle regime $c\downarrow0$, $t(1+|\log t|)=o(c^2)$, $x_t\to x\in(0,\infty)$, and $\beta\to\beta_*\ne0$, the exact limits are
+$$
+\frac{\Delta_T}{(tc)^2}\longrightarrow \beta_*^2\,\frac{x(x-1-\log x)}{(x-1)^2},
+\qquad
+\frac{e_T}{tc}\longrightarrow 2|\beta_*|\frac{\sqrt x}{1+\sqrt x}.
+$$
+At $x=1$ the first coefficient is $\beta_*^2/2$. The limiting score is $4(\sqrt x-1)^2/(x-1-\log x)$ for $x\ne1$, and two for $x=1$. It is strictly less than four for every fixed finite $x>0$.
+
+*Proof.* Order the coordinates as $(\text{retained}+,\,\text{flag}+)$, $(\text{retained}-,\,\text{flag}+)$, $(\text{retained}+,\,\text{flag}-)$, and $(\text{retained}-,\,\text{flag}-)$. The reference separates into two actual two-by-two blocks. The block on the middle pair is $t^2(M+O(t^2))$ and $M$ has a uniform positive spectral floor. The other block has first diagonal $1+O(t^2)$, last diagonal $\Theta(t^4)$ and cross term $O(t^2 c)$. Its determinant is $(1-t^2)t^2\delta(1-\delta)(1-c^2\beta^2)$. It therefore has a bright eigenvalue $1+O(t^2)$ and a smallest eigenvalue $\Theta(t^4)$, with eigenvectors rotated by $O(t^2 c)$ from the first and last coordinates.
+
+For the source, the block on the middle pair is $t^2(M+P_1+O(t))$, where $P_1=\operatorname{diag}(1,0)$. Its first-to-middle row is $(t+O(t^3),O(t^2 c))$. These follow directly from the §174 blocks after averaging, using $k_j^2/n_j+W_j=2+2c z_j+O(t)$, which is uniform for $c\le c_0$. Every averaged off-diagonal flag remainder carries the factor $\sqrt{\delta(1-\delta)}$. In fact $|E[f(z_j)(\tau_j)_{+,-}]|\le\|f\|_\infty\sqrt{\delta(1-\delta)}$ by positivity and Cauchy–Schwarz. The first-to-last source entry is $O(t^2c)$, the last diagonal is $O(t^4)$, and the middle-to-last source column is $O(t^3)$. The source population of the reference's smallest eigenvector remains $O(t^4)$ since its first-coordinate amplitude is $O(t^2c)$ and positivity bounds the cross term.
+
+Removing the source's separated bright spectral line subtracts $t^2P_1+O(t^3)$ on the middle pair. To see this, the high line's graph over the first coordinate has first-order column $(t,0,0)^{\mathsf T}$ into the other three coordinates. On its orthogonal complement the second-order correction to the low block is the negative outer product of the first-to-low couplings divided by the leading high entry one. The reduced low matrix divided by $t^2$ thus differs from $M\oplus0$ by $O(t)$. Its two comparable eigenvalues agree with those of $t^2M$ to $O(t^3)$. The smallest source eigenvalue is $O(t^4)$ by the Rayleigh quotient on the last coordinate. The source and reference bright eigenvalues differ by $O(t^3)$ because both have trace one and their two comparable eigenvalue sums agree to $O(t^3)$. The bright source population in the reference frame is $1+O(t^2)$. Since the bright reference log is $O(t^2)$, the total bright contribution to the joint relative entropy is $O(t^3)$.
+
+The smallest eigenvalues contribute $O(t^4(1+|\log t|))$ to the joint entropy. For the comparable pair, use the source's eigenvalues of $t^2(M+O(t))$ in its entropy and its population $t^2(M+P_1+O(t))$ against the reference's logarithm in the physical frame. The uniform floor of $M$ bounds the logarithm perturbations. This gives the joint loss contribution
+$$
+-t^2\log t^2-t^2\operatorname{Tr}P_1\log M+O(t^3(1+|\log t|)).
+$$
+The exact retained entropy in §174 cancels the first term. This proves the asserted compressed loss.
+
+The positive reference root on the middle pair is $t\sqrt M+O(t^3)$. Its first diagonal is $1+O(t^2)$, last diagonal is $O(t^2)$ and first-to-last cross entry is $O(t^2c)$, by the positive two-by-two root formula on the other block. The retained likelihood acts as identity on the flag and has leading retained entries $(1,1;1,2)$. Multiplying the two roots around it, the only order-$t$ off-diagonal row of the benchmark is the first-to-middle row $t((\sqrt M)_{11},(\sqrt M)_{12})$. The corresponding source row is $t(1,0)$ and the bright diagonals agree up to $O(t^2)$. All other entries of the difference are $O(t^2)$. Hence the norm of the leading difference is twice the length of that row difference. The identity $(\sqrt M)_{11}^2+|(\sqrt M)_{12}|^2=M_{11}=1$ yields the displayed norm. If $c\beta$ tends to a nonzero $u$, then $y=(\sqrt{M_*})_{11}$ lies in $(0,1)$, where $M_*$ is the limiting matrix. Strictness of $y<1$ follows because the first vector is no eigenvector of $M_*$. Applying scalar Jensen to the spectral measure of $\sqrt{M_*}$ at that vector gives $-(\log M_*)_{11}\ge -2\log y>2(1-y)$, proving the bound below four.
+
+For the weak-angle limit, the diagonal resolvent formula gives
+$$
+-(\log M)_{11}
+=\int_0^\infty \frac{c^2\beta^2 x_t\,dv}
+ {(1+v)\big((1+v)(x_t+v)-c^2\beta^2 x_t\big)}
+=c^2\beta^2\,\frac{x_t(x_t-1-\log x_t)}{(x_t-1)^2}+O(c^4).
+$$
+The fraction has continuous value $1/2$ at one, as follows from the integral $\int_0^\infty(1+v)^{-3}dv$. The off-diagonal entry of $\sqrt M$ is $c\beta\sqrt{x_t}/(1+\sqrt{x_t})+O(c^3)$ by the two-by-two square root formula, and $1-(\sqrt M)_{11}=O(c^2)$. Expanding the norm of the row gives the other limit. For $x\ne1$, the strict score bound follows from $x-1-\log x-(\sqrt x-1)^2=2(\sqrt x-1-\log\sqrt x)>0$. The formula at one gives two. These ratios occur on actual encoders. For instance, on the symmetric uniform grid prepare the pure states with common diagonal $A$ and off-diagonal $\sqrt{\delta(1-\delta)}\operatorname{sign}(z_j)$. Then $\beta=E|z_j|\to1/2$, and the two outputs generally fail to commute.
+
