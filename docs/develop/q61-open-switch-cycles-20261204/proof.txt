@@ -1,0 +1,100 @@
+Exact baseline equality from the open vertex-change cycle graph
+
+Retain the physical hypotheses of the width-one synchronized two-state
+model of Theorem 10.1, with eligible uncut self-loops at every physical
+phase at every vertex. Every uncut self-loop gain is c+H_v*kappa for
+common c and vertex-specific H_v. Let Phi_v(x)=H_v*x. Permit arbitrary
+nonself reduced rewards r_e(x)=tau_e-c+Phi_v(x)-Phi_w(x+kappa_e)
+on their actual uncut guards. All data are in Q(sqrt2).
+
+Construct the finite directed graph of open vertex changes: each
+eligible open cell of a nonself uncut edge contributes an arc with
+weight the supremum of its reduced affine reward on that cell.
+This exact weight is the larger of its one-sided endpoint values.
+The following hold.
+
+1. A positive-weight cycle in this graph implies U_n/n has limsup
+   strictly greater than c, and V>c.
+2. If the graph has no positive cycle, then U_n=nc+O(1). The exact
+   value in Q(sqrt2) and eventual periodic attainment are computable.
+   In computing first-reset suprema, every regular return can be
+   replaced by one of the same duration and terminal vertex/phase using a simple
+   sequence of at most m-1 vertex changes, where m is the number of
+   Alice vertices.
+3. In either case, whether V=c is decidable.
+
+Proof of (1). Choose a positive cycle of open-cell suprema. For each
+arc select a nonempty open subinterval of its cell where the reward
+exceeds a field bound, with the sum of the bounds still positive.
+The bounds and intervals are computable by affine inequalities.
+A circle orbit hits each subinterval within N steps, uniformly in
+its starting phase, by the finite rotation-cover argument. Starting
+at the cycle's vertex and any generic phase, wait using uncut
+self-loops for the next chosen interval, then use the corresponding
+edge. Perform these choices in the cycle's order and repeat. Waiting
+has zero reduced reward. Every cycle earns a fixed positive reduced
+gain and uses at most (cycle length)*N steps. Potential increments
+telescope to a bounded difference. A partial final cycle costs only a bounded amount and the
+number of completed cycles by time n is at least n/L-O(1),
+where L bounds the traversal duration. The virtual liminf rate
+therefore exceeds c. The arbitrary-start U_n is subadditive,
+so U_n/n has a limit strictly above c as well. In particular, and physical free
+endpoint comparison and primitive connectors give V>c.
+
+Proof of (2). Take an arbitrary regular cut-free uncut path. If
+its list of changed vertices revisits one vertex, remove all changes
+between the two visits. During exactly the same interval of time,
+use eligible uncut self-loops at that vertex. The replacement keeps
+the regular phase orbit because all uncut moves advance by R.
+The final physical phase is unique on regular cells. The deleted
+changes form a directed closed walk in the finite weighted graph.
+Its actual reduced gain is no larger than the sum of the edge
+suprema, which is nonpositive by cycle deletion in that graph.
+Thus the replacement preserves time, phase, endpoints, and weakly
+increases gain. Iterate to obtain a simple color path. This includes
+zero cycles and requires no uniform negative margin.
+
+Therefore every generic stretch of every physical uncut trajectory
+has centered gain at most a uniform constant: a simple path has
+at most m-1 changes, all their reduced rewards are uniformly bounded,
+and the terminal potentials are bounded. In a literal trajectory
+each projected cut can occur at most once between resets. The finite
+list of exceptional steps and generic stretches gives a uniform
+upper bound on U_n-nc. Self-loops give a uniform lower bound. Hence
+the exact no-clipping mean is c.
+
+For a fixed reset or zero seed, compute its finite exceptional prefix
+through the transition out of the last physical cut, using the
+irrational-coefficient congruence. This means the full finite
+partition including guard, validity, carry and reset-eligibility
+or gain-formula boundaries.
+Keep exact closed guard choices and both literal representatives of
+phase zero. Record earlier actual reset exits and the exact complete
+row of live prefix scores. Its long generic tails can be chosen
+simple by the replacement argument, keeping the actual final reset
+input vertex, phase, and duration. Enumerate the finite edge chains,
+their cells and the exit cells. Chronological density of the actual
+seed rotation gives each sum of endpoint suprema exactly. It gives
+attainment when each maximizing affine summand is constant on its
+eligible open interval. Literal exceptions are handled in the prefix.
+This is the reset graph construction of Theorem 10.1 with the
+uniform switch bound m-1.
+
+No positive cycle in its reset graph is equivalent to V=c. An
+attained zero cycle is the eventual-periodicity criterion. If a
+positive reset cycle exists, an actual rate witness r0>c and the
+uniform bound U_n<=nc+O(1) give the finite simple-cycle duration
+cutoff and exact value. In case (1), positive open cycles already
+decide V>c, but this argument does not in general compute the
+value above c because the true uncut rate is higher.
+
+The reward-lattice hypothesis is unnecessary for this result.
+Literal singleton cut crossings never enter the open graph. They
+can change exact reset-prefix values and contribute only a bounded
+total to the arbitrary-start no-clipping estimate.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, Question 6.1.
+Weighted Synchronized Quadratic Strips, Theorem 10.1, Theory revision
+e4f9689dd8606a769540992640be9db18ff89524.

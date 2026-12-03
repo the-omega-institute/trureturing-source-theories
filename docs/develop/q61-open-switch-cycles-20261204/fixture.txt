@@ -1,0 +1,50 @@
+A physical zero-supremum cycle with dense actual rows
+
+Use the complete two-state phase fixture of Example 10.2. Take
+alpha=sqrt(2)-1, X=[0,1], both shifts with their standard closed
+rotation guards, and each ordered Alice vertex pair. Fix beta in
+Q(sqrt2) with 0<beta<=1/2. At a the self-loop reward is beta*kappa.
+At b self-loop rewards are zero. Give the two a-to-b edges reward
+1 and the two b-to-a edges reward -1-beta. Each payoff matrix is
+the exact translation-clipping matrix of Example 10.2.
+
+Relative to c=0, Phi_a(x)=beta*x and Phi_b(x)=0, the two reduced
+cross rewards on uncut phases are 1+beta*x and -1-beta-beta*x',
+respectively. Their open suprema are 1+beta and -1-beta because
+the eligible input and output phases cover (0,1) up to finitely
+many cuts. The unique elementary two-vertex cycle has supremum
+weight zero. Phase-independent vertex offsets alter each arc by
+a coboundary and preserve the zero cycle sum. No such offsets
+give a uniform strict negative margin on both directions. The
+self-loop identities force c=0 and the stated slopes, since both
+shift values occur at each vertex.
+
+From the zero seed at a, the regular phase at time n is x_n={n*alpha}.
+All uncut color paths share it. Removing any repeated-color cycles
+keeps duration and output while weakly increasing gain, by the
+open-cycle theorem. The same removal holds also at time zero,
+since the two reduced closed-contact cross rewards satisfy the
+same suprema bounds. Hence the best gain at a is beta*x_n.
+For b, it is 1+beta*max_{0<=j<n}x_j, from exactly one a-to-b
+edge. This is the larger of the two gains. The first normalized
+entry is therefore -1+beta*(x_n-max_{j<n}x_j), and its accumulation
+set is precisely [-1-beta,-1]. The actual normalized rows are
+infinite even though the open switch-supremum cycle has weight zero.
+
+For the full physical game take Psi_a(x)=beta*x and Psi_b(x)=1+beta.
+For every edge, g_e(x)<=Psi_w(x')-Psi_v(x). The slack on an a-loop
+is |x-p|/2-beta*(x-p), on a b-loop it is |x-p|/2, on a-to-b it
+is beta*(1-x)+|x-p|/2, and on b-to-a it is beta*x'+|x-p|/2.
+Here p is the projection to the edge's closed uncut guard.
+This proves V<=0 by telescoping. Uncut self-loop rotation gives
+V>=0 from each vertex. If beta<1/2 a strict clipping edge always
+has strictly positive slack. Every periodic word has a fixed phase
+for its continuous period map, and its period at that phase contains
+a strict clip by irrationality. Its rate is negative at the fixed
+phase and hence also from any initial scores by nonexpansiveness.
+For beta=1/2 repeating the positive a-loop attains rate zero.
+
+For a positive-cycle comparison, add any epsilon>0 in Q(sqrt2) to
+the b-to-a rewards. Then the open cycle weight is epsilon, so the
+proved finite-cycle condition supplies V>0, already along suitable
+uncut words. Full value computation in that positive case is open.

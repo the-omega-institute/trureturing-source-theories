@@ -1,0 +1,49 @@
+**Example 11.2 (A zero-supremum open cycle, dense rows, and both attainment outcomes).** Use the complete physical fixture and translation-clipping payoff matrices $Q(\kappa,\tau,l,u)$ of (10.6). Put $\alpha=\sqrt2-1$, $s=1-\alpha$, and install both shifts $\alpha,\alpha-1$, with closed guards $[0,s],[s,1]$, on every ordered pair of Alice vertices $a,b$. Retain every strict clipping side. Fix $\beta\in K\cap(0,1/2]$. Assign rewards $\beta\kappa$ to the $a$ self-loops, zero to the $b$ self-loops, $1$ to both $a\to b$ edges, and $-1-\beta$ to both $b\to a$ edges.
+
+Here $c=0$, $\Phi_a(x)=\beta x$ and $\Phi_b(x)=0$. The reduced cross rewards are
+
+$$
+r_{ab}(x)=1+\beta x,\qquad
+r_{ba}(x)=-1-\beta-\beta(x+\kappa).
+\tag{11.8}
+$$
+
+The largest open arc weights in the two directions are $1+\beta$ and $-1-\beta$. They are source-cell suprema, with the second using the limiting output phase $x+\kappa\to0$. The maximal elementary two-vertex cycle has weight zero; every other such cycle is nonpositive. Thus $\mathcal O$ has no positive cycle. Vertex-dependent constant offsets change arc weights by a coboundary and cannot turn this zero cycle into a strictly negative one. In particular they cannot make both directions uniformly strictly negative. Both shifts on each self-loop force the stated slopes and $c=0$ in (11.1).
+
+From the literal zero seed at $a$, put $x_n=\{n\alpha\}$ and $M_n=\max_{0\le j<n}x_j$. All uncut color paths have the same phase. The same cycle removal also applies at the time-zero contact in this fixture, since its literal cross rewards obey the corresponding supremum bounds. The exact best uncut gains, for $n\ge1$, are
+
+$$
+A_n=\beta x_n,\qquad B_n=1+\beta M_n.
+\tag{11.9}
+$$
+
+The first is realized without a vertex change; the second uses exactly one $a\to b$ change, after a maximizing initial $a$-loop prefix. Since $B_n>A_n$, the normalized row is
+
+$$
+\bigl(-1+\beta(x_n-M_n),\ 0\bigr).
+\tag{11.10}
+$$
+
+Density gives $M_n\to1$, and $x_n$ has subsequential limits throughout $[0,1]$. The accumulation set is exactly $[-1-\beta,-1]\times\{0\}$. Thus the actual rows are infinite and densely accumulate on a nontrivial interval despite the zero open-cycle supremum.
+
+To compute the full physical value, use $\Psi_a(x)=\beta x$ and $\Psi_b(x)=1+\beta$. For an edge let $p$ be the projection of its source $x$ onto its closed uncut guard and let $x'=p+\kappa$. The slack $\Psi_w(x')-\Psi_v(x)-g_e(x)$ is, respectively,
+
+$$
+\begin{array}{c|c}
+\text{edge type}&\text{slack}\\ \hline
+a\to a&|x-p|/2-\beta(x-p)\\
+b\to b&|x-p|/2\\
+a\to b&\beta(1-x)+|x-p|/2\\
+b\to a&\beta x'+|x-p|/2
+\end{array}
+\tag{11.11}
+$$
+
+All slacks are nonnegative, including at literal endpoints. Telescoping proves $V\le0$, while uncut self-loop rotation gives $V\ge0$. Hence $V=0$.
+
+If $0<\beta<1/2$, every strict clipping edge has strictly positive slack. Any periodic Alice word has a continuous period map of $[0,1]$ into itself and therefore a fixed phase. At that phase its period contains a strict clip, since otherwise its net displacement would be $p\alpha+z\ne0$. The period has strictly negative total gain by (11.11). Nonexpansiveness transfers this strict negative asymptotic rate to every initial score vector. A finite initial prefix cannot change it. No eventually periodic word attains $V=0$.
+
+If $\beta=1/2$, repeat the positive-shift $a$ self-loop. The physical phase eventually stays at $1$, where its gain is $\beta\alpha-\alpha/2=0$. This attains $V=0$, with a finite connector if needed. The example therefore has dense rows and a zero-supremum open cycle for both attainment outcomes.
+
+Finally, adding any $\varepsilon\in K_{>0}$ to both $b\to a$ rewards makes the maximal open-cycle weight $\varepsilon$. Theorem 11.1 then gives a true uncut rate strictly above zero and $V>0$. It does not assert an exact-value computation for that positive-open-cycle family. [Fixture and calculations](../q61-open-switch-cycles-20261204/fixture.txt)
+
