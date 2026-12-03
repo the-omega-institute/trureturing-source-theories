@@ -1,0 +1,96 @@
+Q6.1 exact physical value via a recurrent critical sub-exchange
+
+Retain the original synchronized width-L Q6.1 physical model of
+§16, including arbitrary primitive finite Alice, complete two-state
+Bob, arbitrary prescribed Alice start, and literal endpoints and
+resets. Write M(t) for the regular uncut max-plus matrices on the
+Alice tracks over phase t. No finite matching is assumed.
+
+Finite input data for the certificate:
+(a) A nonempty finite union C of open track charts with endpoints
+    in K. A finite selection of genuine uncut edges is a bijective
+    translation exchange on C off finitely many boundary orbits,
+    projects to the base rotation, and has mean mu on each of its
+    rank-two minimal components.
+(b) One finite piecewise-affine function H on the regular track
+    states, defined in the physical x coordinate with coefficients
+    in K. For every original open uncut edge e from state s to
+    state s', require g_e(s)-mu <= H(s')-H(s).
+(c) An integer N>=1 and rational epsilon>0 such that every realized
+    length-N open uncut path ALL of whose states avoid C has total
+    centered gain at most -epsilon*N. Empty path sets pass.
+
+All conditions are computable by finite exact interval arithmetic,
+rank-two component construction from §12, and enumeration of the
+N-step words and their open domains. In (a), membership in C is
+tested in the physical state, including Alice track. Check the
+disjoint image charts and their union for bijectivity. Coefficients
+of connectors between cuts are computed by comparing the rational
+and sqrt(2) parts of n*alpha=d'-d modulo 1. The exchange preserves
+normalized length on each restricted component. The common mean mu
+is given by the exact length integrals in K.
+
+The uncut rate is mu. For a regular itinerary of any length, (b)
+telescopes to centered total gain <= osc(H). In a literal uncut
+trajectory, each phase cut occurs at most once by irrationality.
+Split at these steps. Their bounded number and finite individual
+gains give U_n <= n*mu + C_0 with computable C_0. A generic selected
+exchange orbit has mean mu by rank-two unique ergodicity on its
+component, giving the matching lower rate. By the original min-plus
+comparison and an Alice connector, V>=mu from every prescribed start.
+
+At physical equality, the supremum potential h of §12 is bounded
+by known W and is 1/2-Lipschitz. On each selected component its
+nonnegative physical Bellman slack integrates to zero. The slack is
+continuous on each regular selected chart, and hence vanishes
+identically there. Differentiating gives an invariant derivative
+under the selected translation. Ergodicity plus absolute continuity
+makes h affine on each of the finitely many selected component charts.
+Only C is needed for this rigidity.
+
+Use C and finite seeds as landmarks. Mark every track over all
+physical, certificate, and component cuts, as well as every reset
+output and zero starting phase. Distinguish the two physical endpoint
+representatives and simulate them literally. A first-hit macro
+between landmarks has at most two boundary edges, no internal reset,
+and all internal states regular outside C. Split its interior into
+N-step blocks and a final remainder to which the global centered
+single-step absolute bound B applies. Its centered gain is bounded
+by -epsilon*n+(N+1)*(B+epsilon), with n its actual length. The same
+bound, allowing for an initial edge and no final boundary edge,
+covers terminal suffixes without further landmarks. Macros longer
+than floor(((N+1)*(B+epsilon)+W)/epsilon) have centered gain strictly
+below -W and cannot be tight for potentials in [0,W].
+
+Enumerate original physical words within this bound, partition their
+source domains by all guard, reset, track and target-chart data,
+and enforce the finite affine Bellman inequalities on exactly their
+first-hit domains. Literal points have separate values. Necessity
+comes from h, including compatibility at the one-sided limits
+whenever a seed is a physical endpoint of the same chart.
+Sufficiency follows by decomposing every actual path at landmarks,
+telescoping the macro inequalities, and bounding a terminal suffix.
+Thus this LP is feasible iff V=mu.
+
+At equality, use original short words for tight macro recognition,
+with exact seed boundary-hit simulation and finite rotation MSO,
+as in §16. A real tight reset cycle suffices and is necessary for
+eventual periodic attainment. The same physical phase displacement
+p*alpha+z precludes a period that remains forever uncut. In the
+strict branch, V>mu implies a real higher-rate reset cycle via the
+§12 closing argument. Since U_n/n tends to mu one obtains an
+effective block b=U_k/k below the witnessed cycle rate and applies
+the finite original-duration reset cutoff. This yields the exact
+physical value V in K and a periodic attaining word.
+
+A certificate can be checked for the actual physical input even if
+some letter has no perfect matching. A seed phase must be marked on
+every track before checking (c). The condition on N-step words can
+equivalently first be checked on the original partition, since
+removing additional literal phases can only decrease this open set.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1.
+Weighted Synchronized Quadratic Strips §§5–6,12,16, Theory revision
+4c6c14fd96cf6a1638defeed6285804079b0922f.
