@@ -253,9 +253,14 @@ They stay uniformly positive across the ENTIRE physical parameter band:
  (J_0w_M)_x >= (7/8)(w_M)_x,
                    q_M(x)>=(49/64)(w_M)_x^2.              (4.4)
 
-For the first inequality use Cauchy on the fourteen coordinates of
-zeta and the ratio of largest to smallest seven-edge path amplitudes;
-outside that support it is immediate. Since b/a<9/8 and (9/8)^4<2,
+On the fourteen coordinates, the numerator of P_0w_M equals
+zeta_x <zeta,w_M>/||zeta||^2. Bound |zeta_x| by ||zeta|| and
+|<zeta,w_M>| by ||zeta|| times the Euclidean norm of the fourteen
+coordinates of w_M. Divide by the smallest of those positive
+coordinates. The ratio of the largest to smallest normalized
+seven-edge amplitude is at most (b/a)^(7/2); the same conditional
+normalizer appears in each coordinate. Outside the support the
+projection is zero. Since b/a<9/8 and (9/8)^4<2,
 the bound is <8. Finally 1-sqrt(1-t_0)<=t_0. In particular all good
 log probabilities have bounded derivatives on compact physical charts.
 No exponentially small, T-dependent receiver coefficient is introduced.
@@ -411,8 +416,14 @@ record; they do not approximate quantum vectors, Gram inverses or
 posterior covariance operators.
 
 For every all-good record its log probability is O(T)-Lipschitz in the
-frame angle, uniformly over the full band, by (2.1),(4.4), and the finite
-bridge factorization. Thus the likelihood of the nearest point in the
+frame angle, uniformly over the full band. Each original path factor
+has uniformly positive entries by (2.1). Each marked, normalized
+good-bridge probability is a smooth function of the entries on a
+fixed finite outcome space, bounded below uniformly by (4.4) and
+the endpoint bounds. Every other measured factor also has bounded
+log derivative on the compact parameter circles. There are O(T)
+such factors in the exact path factorization, including the
+stationary and conditional endpoint probabilities. Thus the likelihood of the nearest point in the
 TRUE class differs from the true likelihood by exp(O(1/T)), pointwise.
 Under a true null an error requires Q/P>=exp(-O(1/T)) for an opposite
 net point; Markov at power 1-s_theta bounds its probability by
@@ -520,13 +531,27 @@ Its full-composite exponent is (9.1). To recall the finite argument:
 the likelihood is determined by counts; parameter nets with pointwise
 multiplicative accuracy and Chernoff Markov bounds give the common
 upper risk at exponent (9.1). For the converse fix a minimizing pair.
-In its optimizing normalized likelihood tilt the log likelihood has
-mean zero. The tilted path kernels have a common column component of
-mass a/b; bounded edge increments therefore have summable covariances
-and variance O(T). Chebyshev on two standard deviations bounds its
-Bayes error below by (3/8)exp[-T A_theta(M,N)-O(sqrt(T))]. The Perron
-comparison (3.5) handles the one stationary path prefactor. This proves
-the exponent, with n/T->theta. More generally sublinear-diameter count
+Take a minimizing tilt s_T of the exact finite-supply affinity. For
+distinct positive laws it lies in (0,1), and differentiation shows
+the log likelihood has mean zero under the normalized exact tilt.
+The long-block tilted path is comparable by a bounded density to the
+column-stochastic Doob path for H_s: if ell is a positive left Perron
+vector, its transition is H_s(i,j) ell_i/[rho(H_s) ell_j].
+The ratio ell_i/ell_j is at least a/b and rho(H_s)<=1, so every
+transition is at least a^2/(3b). This gives a uniform Doeblin mass
+a^2/b. Conjugating back multiplies the path law only by an endpoint
+ratio, bounded above and below uniformly before normalization.
+Together with the independent tilted singleton outcomes, the Doob
+path has log-likelihood variance O(T): the increments are uniformly
+bounded and their covariances decay geometrically in the edge
+separation by the Doeblin contraction. The same variance upper bound
+holds under the exact tilt by the bounded density, using the Doob
+mean as a trial centering constant. Chebyshev on two standard
+deviations under the exact centered tilt bounds the Bayes error
+below by (3/8)exp[-T A_theta(M,N)-O(sqrt(T))]. The two-sided Perron
+comparison by the same bounded endpoint ratios shows uniform
+convergence of the normalized log affinity in s, including its
+minimum. This proves the exponent with n/T->theta. More generally sublinear-diameter count
 cells have the same exponent: the ratio of amplitudes within a cell
 varies by at most exp(O(d_T)), so the residual normalized overlap is
 at least exp(-O(d_T)); the rank-two Helstrom formula then compares the
