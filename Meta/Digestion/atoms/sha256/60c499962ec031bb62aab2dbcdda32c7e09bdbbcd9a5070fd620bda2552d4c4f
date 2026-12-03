@@ -1,0 +1,78 @@
+**定理 32.1 (Five edges are necessary and sufficient in one coherent block).** For every fixed $h\in(0,1]$, the minimum length of a single supplied stationary coherent block admitting a null-dark effect with strictly positive click probability at every alternative frame is exactly five. The same minimum holds if positivity is required at only one alternative frame. A rank-one projection on six physical words realizes five edges, independently of $h$. For every length $m\le4$, any positive complex effect that is null-dark also has zero click probability on every alternative, including effects mixing endpoint sectors.
+
+**Construction.** Put $d_i=M_{ii}$. On either orientation circle choose an angular coordinate $\phi$ with
+
+$$
+\begin{aligned}
+d_i&=L/3+D_\delta\cos(\phi+\gamma_i),&
+D_\delta&=r(1+\delta)/3,&
+\{\gamma_1,\gamma_2,\gamma_3\}&=\{0,2\pi/3,-2\pi/3\},\\
+S_\delta:=\sum_i d_i^2&=L^2/3+r^2(1+\delta)^2/6,&
+c_\delta&=r(1-\delta)/(2\sqrt3),&
+M_{ij}M_{ji}&=(d_k-r)^2-c_\delta^2\quad(\{i,j,k\}=\{1,2,3\}).
+\end{aligned}
+$$
+
+Indeed the symmetric traceless part on the zero-sum plane has radius $r(1+\delta)/2$. The projected coordinate vectors have squared norm $2/3$ and equally spaced angles, giving the diagonal formula. Symmetrized row sums give off-diagonal entry $d_k-r$. The skew part has cyclic entries of magnitude $c_\delta$, with orientation affecting only their signs. All entries remain in $[a/3,b/3]$.
+
+Use the six complete vertex words, each going from vertex 1 to vertex 2 in five edges,
+
+$$
+111112,\quad111222,\quad122222,\quad123232,\quad131312,\quad121212.
+$$
+
+With $x=d_1$, $y=d_2$, their physical amplitudes, divided by $\sqrt{M_{21}/3}$, are respectively
+
+$$
+x^2,\quad xy,\quad y^2,\quad (x-r)^2-c_\delta^2,\quad
+(y-r)^2-c_\delta^2,\quad(L-x-y-r)^2-c_\delta^2.
+$$
+
+Set $R=L-r$, $k_0=r^2-c_0^2$ and define the exact rational coefficients
+
+$$
+\begin{aligned}
+\beta&=\frac{L^2-S_0-2Lk_0/r}{R^2-c_0^2-2Rk_0/r}
+       =\frac{45736}{67639},&
+\alpha&=\frac{L-R\beta}{r}=\frac{1732267}{67639},\\
+r\alpha+R\beta&=L,&
+2\alpha k_0+\beta(R^2-c_0^2)&=L^2-S_0.
+\end{aligned}
+$$
+
+Let $\xi$ have coefficients $(2-\alpha-\beta,\,2-2\beta,\,2-\alpha-\beta,\,\alpha,\,\alpha,\,\beta)$ on these words and zero elsewhere, and put $Z=\|\xi\|^2>0$. The two displayed equations make its weighted polynomial at $\delta=0$ equal to $2x^2+2xy+2y^2-2L(x+y)+L^2-S_0$. At general $\delta$ its only further change is $-(2\alpha+\beta)(c_\delta^2-c_0^2)$. On the physical diagonals the polynomial is therefore
+
+$$
+\begin{aligned}
+Q(\delta)&=S_\delta-S_0+(2\alpha+\beta)(c_0^2-c_\delta^2)\\
+&=r^2\delta\left[\frac{2+\delta}{6}
+                   +\frac{(2\alpha+\beta)(2-\delta)}{12}\right],&
+2\alpha+\beta&=\frac{3510270}{67639}>0.
+\end{aligned}
+$$
+
+The projection $P_5=|\xi\rangle\langle\xi|/Z$, extended by zero to all other sectors, has overlap $\langle\xi,v_{M,2,1}\rangle=\sqrt{M_{21}/3}\,Q(\delta)$. Its click probability on the actual trace-one stationary block is
+
+$$
+\operatorname{Tr}(P_5\rho_M^{(5)})=\frac{M_{21}Q(\delta)^2}{3Z},
+\qquad
+\operatorname{Tr}(P_5\rho_M^{(5)})\big|_{\delta=h}
+\ge\frac{aQ(h)^2}{9Z}>0.
+$$
+
+The true sector mass is $(M^5)_{21}/3$; it has not been replaced by one. Conditional on endpoints 1 and 2, the click probability is $M_{21}Q(h)^2/((M^5)_{21}Z)\ge aQ(h)^2/(bZ)$, since stochastic powers inherit the entry band. Since $Q(0)=0$ and $Q(h)>0$ throughout $(0,1]$, these assertions hold for every angle on both orientation circles.
+
+**Lower bound.** Fix one null orientation and one endpoint sector. Paths with the same nine directed edge counts $n=(n_e)$ have equal amplitudes. Their normalized word sums form an orthonormal count basis. Multiplicities contribute positive constant factors. We show that the null sector vectors span this entire count space for $m\le4$.
+
+Write $z=e^{i\phi}$. Each of the nine null entries is a Laurent polynomial $C+D_0\cos(\phi+\gamma_k)$, with $C$ one of $L/3$, $L/3-r+c_0$, $L/3-r-c_0$. For each $k$ these constants are distinct and exceed $D_0>0$. In $w=ze^{i\gamma_k}$ the roots solve $w^2+(2C/D_0)w+1=0$, so they are distinct, negative real and nonzero. Distinct constants cannot share a root, because a nonzero root determines $C/D_0$. Distinct $k$ give disjoint rays. Thus each entry has its own two simple roots, disjoint from those of every other entry.
+
+Decompose $n=s+2j$ with $s\in\{0,1\}^9$. The amplitude is the parity radical $\prod_e M_e^{s_e/2}$ times the Laurent polynomial $\prod_e M_e^{j_e}$. These radicals are independent over $\mathbb C(z)$. A relation on the real circle vanishes as an analytic germ. Continuation around a single simple root of entry $e$, avoiding every other root and the origin, reverses just $\sqrt{M_e}$. Successive half-sums and half-differences under these continuations isolate each parity term. This argument applies to the positive square-root branches in the physical vectors.
+
+It remains to prove independence within each parity and endpoint class. The degree $\sum_e j_e$ is at most two, and there are only the following cases.
+
+- Degree zero has one count vector.
+- At degree one, the fixed parity and endpoints fix the divergence of the one doubled edge. A nonzero divergence identifies at most one directed edge. Zero divergence allows loops only, giving a subset of $d_1,d_2,d_3$. Their constant and both first Fourier coefficients are independent by the three equally spaced phases.
+- Degree two requires $m=4$ and $s=0$. Even divergence forces the endpoints to coincide, say at $i$. The reduced two-edge balanced graph is two loops or an opposite pair. Connected path support forces both loops to be at $i$, or the pair to contain $i$. The polynomials are consequently a subset of $d_i^2$, $(d_j-r)^2-c_0^2$, $(d_k-r)^2-c_0^2$, where $j,k$ are the other vertices. In a complex linear relation, both second Fourier coefficients force the three coefficients to be equal. For equal coefficient $t$, the first harmonic of their sum is $2tD_0r\cos(\phi+\gamma_i)$, forcing $t=0$.
+
+The null span is thus the full count space in every sector. If $0\le F\le I$ has zero null expectation, then $0=\sum_{u,v}\|F^{1/2}v_{M,v,u}\|^2$ for every null frame. Each term vanishes separately, so $F^{1/2}$ kills each sector's count space. Every alternative sector vector belongs to the same count space. Hence its expectation under $F$ is also zero, even when $F$ has off-diagonal endpoint blocks. Together with $P_5$ this proves both minimum assertions. $\square$
+

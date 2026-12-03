@@ -1,0 +1,191 @@
+Five edges are necessary and sufficient for a universal null-dark bridge effect
+3 December 2026
+
+Use the stationary three-state edge-MPS of Theory §§1, 22 and 31 at
+7c46e1d04c0f55922c94de07f95445844851444e. Put r=1/75, a=24/25,
+b=79/75 and L=1+2r. At a fixed positive contrast h≤1, the null class
+has closure δ=0 and the alternative has closure δ=h. Each class uses
+the entire continuous O(2) frame orbit. All statements below concern
+one supplied stationary block and one effect fixed across that orbit.
+
+The minimum block length for an effect with zero click probability on
+every null state and strictly positive probability on every alternative
+state is exactly five. The same minimum holds if one asks for positive
+probability on at least one alternative. The five-edge effect can be
+chosen independently of h. It is a rank-one projection on six words in
+the endpoint sector going from 1 to 2. The four-edge obstruction applies
+to all complex effects and includes effects mixing endpoints.
+
+1. The physical matrix chart
+
+Write d_i=M_ii. In an angular coordinate φ on either orientation,
+
+  d_i=L/3+D cos(φ+γ_i),  D=r(1+δ)/3,
+  {γ_1,γ_2,γ_3}={0,2π/3,-2π/3}.
+
+Indeed the symmetric traceless part on the zero-sum plane has matrix
+radius r(1+δ)/2. The projections of the three coordinate unit vectors
+onto that plane have equal squared norm 2/3 and are 120 degrees apart.
+Evaluating the symmetric part on these vectors gives the indicated
+diagonals after a shift and possible reversal of φ. Their sum is L and
+
+  S_δ = ∑_i d_i² = L²/3 + r²(1+δ)²/6.
+
+For distinct i,j,k, the symmetric part of M has (i,j) entry d_k-r.
+This follows by solving the three row-sum equations after symmetrizing.
+The skew part on the zero-sum plane has off-diagonal entries ±c_δ,
+where c_δ=r(1-δ)/(2√3). This follows by writing its unit skew matrix
+as e fᵀ-f eᵀ for orthonormal e,f on that plane. Its three cyclic entries
+are equal, and its Frobenius norm is √2. In particular, in both orientations,
+
+  M_ij M_ji = (d_k-r)² - c_δ².
+
+Every entry remains in [a/3,b/3]. In the stationary block of length m
+the vector in the sector with initial vertex u and final vertex v has
+path coordinates 3^(-1/2) ∏_{t=1}^m √M_{x_t,x_{t-1}}, and the sector
+mass is (M^m)_vu/3. These are the physical tensor amplitudes of §22.
+
+2. An explicit five-edge projection
+
+Use the following six paths, listed by their complete vertex sequences.
+
+  (1,1,1,1,1,2)
+  (1,1,1,2,2,2)
+  (1,2,2,2,2,2)
+  (1,2,3,2,3,2)
+  (1,3,1,3,1,2)
+  (1,2,1,2,1,2)
+
+After factoring out √M_21/√3, the corresponding amplitudes are, with
+x=d_1 and y=d_2,
+
+  x², xy, y², (x-r)²-c_δ², (y-r)²-c_δ², (L-x-y-r)²-c_δ².
+
+Set R=L-r, k_0=r²-c_0², and choose
+
+  β=(L²-S_0-2L k_0/r)/(R²-c_0²-2R k_0/r)=45736/67639,
+  α=(L-Rβ)/r=1732267/67639.
+
+Let ξ be the real vector supported on these six words with coefficients
+
+  (2-α-β, 2-2β, 2-α-β, α, α, β),
+
+and let Z=||ξ||². The weighted polynomial at δ=0 has quadratic part
+2x²+2xy+2y², linear part -2L(x+y), and constant L²-S_0, by the two
+equations defining α and β. At any δ only the common c_δ² term in the
+formal polynomial changes. Substituting the actual diagonal values gives
+
+  Q(δ) = S_δ-S_0+(2α+β)(c_0²-c_δ²)
+       = r²δ [(2+δ)/6 + (2α+β)(2-δ)/12].
+
+Thus the inner product of ξ with the physical sector vector equals
+√(M_21/3) Q(δ). Since 2α+β=3510270/67639>0, the projection onto ξ
+has exactly zero null click mass and every alternative has click mass
+at least a Q(h)²/(9Z) on the true stationary five-edge block. Conditional
+on the endpoints 1 and 2 its probability is
+M_21 Q(h)²/((M^5)_21 Z), which is at least a Q(h)²/(b Z). The power
+M^5 inherits the entry band by stochasticity. Both assertions include
+the two orientations and hold uniformly in the angle for every h>0.
+
+3. Lower bound for all shorter blocks
+
+At δ=0 restrict to one orientation and fix an endpoint sector. Paths
+with equal directed count vectors have equal coordinates. The physical
+count space is the span of normalized sums of paths with one count
+vector. We show that the null vectors span this whole count space for
+every block length m≤4.
+
+Use z=e^(iφ) to view the nine entries of this orientation as Laurent
+polynomials. Every entry is C+D cos(φ+γ_k) for one k and one of the
+three constants L/3, L/3-r+c_0, L/3-r-c_0. For each k the three
+constants are distinct and exceed D. In the variable w=z e^(iγ_k)
+the two roots satisfy w²+(2C/D)w+1=0. They are simple, strictly
+negative real and nonzero. Distinct constants give disjoint root
+pairs since a shared nonzero root would determine C/D. Distinct k
+give disjoint rays. Hence every entry has its own simple roots.
+
+For a count vector write n=s+2j with s in {0,1}^9. Its amplitude,
+up to a constant, is the parity radical ∏_e √M_e^(s_e), multiplied
+by ∏_e M_e^(j_e). The radicals are linearly independent over C(z).
+For the needed assertion, a relation holding for real φ vanishes as
+an analytic germ by the identity theorem. Continue around a loop
+from the germ surrounding a single simple root of entry e. Choose
+the loop to avoid all roots and the origin, with zero winding around
+the other roots. The sign of √M_e reverses and the other signs are
+fixed. Apply each such continuation and use successive half-sums
+and half-differences to isolate each parity term. This proves
+independence for the positive branches appearing in the physical vectors.
+
+It therefore suffices to check that the Laurent polynomials for
+different count vectors with the same parity and endpoints are
+linearly independent. Since m≤4 there are only three possibilities.
+
+* If ∑j_e=0 there is one count vector.
+* If ∑j_e=1 the added double edge has a fixed divergence, since the
+  parity and endpoints fix the required divergence. If its divergence
+  is nonzero there is at most one such directed edge. If its divergence
+  is zero it is a loop. The possible factors are a subset of d_1,d_2,d_3.
+  Those three are independent, from the constant and first Fourier
+  coefficients and the three equally spaced phases.
+* If ∑j_e=2 then m=4 and s=0. The endpoints coincide at some vertex i
+  since an even count vector has even divergence. The reduced two-edge
+  balanced multigraph j is either two loops or an opposite directed
+  pair. Connectedness of the path support forces both loops to be at i
+  or forces the opposite pair to contain i. The available polynomials
+  are a subset of d_i², (d_j-r)²-c_0², (d_k-r)²-c_0², for the other
+  two vertices j,k. If a linear combination vanishes then its second
+  Fourier harmonic forces all three coefficients to be equal. The
+  second-harmonic phases are still three equally spaced phases. With
+  equal coefficients the first harmonic is that coefficient times
+  2Dr cos(φ+γ_i), which forces the coefficient to be zero.
+
+The amplitude factors coming from the number of paths for a count
+are positive constants and leave this independence intact. The
+annihilator of the null vectors in the count space is therefore zero.
+If a positive effect has zero expectation on every null state, write
+that expectation as a sum of squared norms under the square root of
+the effect, one for each physical endpoint sector. Every term must
+vanish. The square root then kills the count space in every sector,
+so it kills every alternative block vector too. This proves the
+minimum over all effects, including effects with off-diagonal endpoint
+blocks.
+
+4. Relation to the fixed-contrast and parent-gap questions
+
+The seven-edge effect in Theory §31 is already universally null-dark.
+The distinction here is the exact minimum in a single block, with a
+projection realizing it at every positive contrast. The projected
+contrast derivative at δ=0 has squared conditional norm at least
+
+  λ_5=(a/b) [r²(2+2α+β)/6]²/Z.
+
+An angular derivative is annihilated since the projection kills
+the full null orbit. The six paths also give the physical input to a
+weak filter followed by coordinate measurement as in §31. With one
+buffer edge on either side of a five-edge bridge, the real tilted path
+law has conditional probability at least a^7/(9b) of the marked
+inner endpoints, given the outer endpoints. This follows from
+H(1,u), H(v,2)≥a/3, (H^5)(2,1)≥a^5/3 and (H^7)(v,u)≤b/3 for
+the positive substochastic tilted kernel H. Thus the same physical
+receiver construction can use disjoint seven-edge groups. The null
+support calculation concerns the original supplied states and
+preserves the injection, endpoint masses and parent gap of §31.
+The sharp unpinched continuum exponent and the full small-floor
+bound remain separate open questions.
+
+Sources and reuse
+
+Theory §§22 and 31 define the input model, establish the original
+parent gap and supply the seven-edge construction and transfer to
+the actual Sylvester numerator. The angular parity argument uses
+the count coordinates of §22. Main at daf7d48d1b627026afa5c1d9389eb877020dd425
+provides finite physical endpoint normalizers in
+D5/S3/Combinatorics/Graph/LegalWords/ConditionalBornFisher.lean.
+Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 provides Kummer
+extension infrastructure in Mathlib/FieldTheory/KummerExtension.lean.
+The simple-root monodromy argument above supplies the specific
+character calculation directly. Eldar–Megretski–Verghese,
+arXiv:quant-ph/0205178v1, Theorem 1, is the source for the general
+quantum-detector SDP discussed in §31. Its concrete hypotheses are
+distinct from the project model and its minimal block problem.
+The five-edge minimum is a theorem for this project model.

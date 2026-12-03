@@ -1,0 +1,27 @@
+**命题 32.2 (Transfer to seven-edge buffered receiver groups).** The five-edge construction can replace the seven-edge bridge inside the physical weak-filter receiver of §31, reducing its disjoint buffered groups from nine edges to seven.
+
+*Proof.* At $\delta=0$ the squared norm of the projected conditional contrast derivative is at least
+
+$$
+\lambda_5=\frac ab\frac{[r^2(2+2\alpha+\beta)/6]^2}{Z}>0.
+$$
+
+This follows by differentiating $Q$: derivatives of the sector normalization and of $\sqrt{M_{21}}$ multiply $Q(0)=0$. An angular derivative is annihilated since $P_5$ kills the entire null orbit. Use click effect $P_5/64$ and coordinate readout after $J=(I-P_5/64)^{1/2}$ on the good branch. The five-edge normalized bridge $w$ has positive amplitudes with largest-to-smallest ratio at most $(b/a)^{5/2}$. The projection is supported on six coordinates, so $|(P_5w)_x|/w_x\le\sqrt6(b/a)^{5/2}<8$. Since $J=I-(1-\sqrt{63/64})P_5$, the relative amplitude change is below $1/8$. Every good coordinate probability is at least $49/64$ of its bridge probability. The projected contrast derivative supplies the same positive local receiver term.
+
+On the actual long block put one buffer edge on each side of the five-edge bridge and mark its inner endpoints 1 and 2. For the real edge likelihood tilt $H_{ij}=M_{ij}^{\tau}N_{ij}^{1-\tau}$, $0\le\tau\le1$, Hölder makes $H$ substochastic and its entries lie in $[a/3,b/3]$. Given outer endpoints $u,v$, the marked event has conditional tilted probability
+
+$$
+\frac{H_{1u}(H^5)_{21}H_{v2}}{(H^7)_{vu}}
+\ge\frac{a^7}{9b}>0.
+$$
+
+Indeed $(H^5)_{21}\ge a^5/3$ by summing the $3^4$ inner paths, while substochasticity gives $(H^7)_{vu}\le b/3$. The real tilted path law supplies this bound with its actual endpoint weights. Applying the receiver on disjoint seven-edge groups preserves the supplied preparation. The original tensors, injectivity and parent gap of §31 are preserved. $\square$
+
+Theorem 32.1 concerns a single supplied block. The detector of §10 operates jointly on sixteen conditioned two-edge bridges.
+
+The residual question is the existence and sharp value of the unpinched continuous-frame minimax exponent at fixed contrast, including its comparison with $B_\theta$ for the hybrid supply. The full small-floor rate and the original $E_{\rm pair}(h)+s$ target remain open in their unresolved ranges.
+
+Sections 22 and 31 supply the physical count coordinates, parent gap and receiver transfer. Main at `daf7d48d1b627026afa5c1d9389eb877020dd425` supplies finite endpoint normalizers. Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679` supplies general Kummer extension infrastructure. The author proof gives the specific continuation argument. The detector SDP of Eldar–Megretski–Verghese provides the general quantum testing precedent. [Author proof](../mps-minimal-null-dark-bridge-20261203/proof.txt) · [Eldar–Megretski–Verghese, Theorem 1](https://arxiv.org/abs/quant-ph/0205178v1)
+
+Run the portable replay with Python 3.12 to check the rational identities, six physical paths, all shorter parity classes and sampled angular values. [Portable replay](../mps-minimal-null-dark-bridge-20261203/replay.py)
+
