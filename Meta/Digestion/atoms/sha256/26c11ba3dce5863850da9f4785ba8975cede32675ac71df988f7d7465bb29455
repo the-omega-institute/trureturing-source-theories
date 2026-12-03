@@ -1,0 +1,14 @@
+**Theorem 11.1 (Finite-row suffix bound).** A constant $C$, depending
+on the fixed design and limiting horizon but not on the budget or
+suffix length, satisfies, for all sufficiently large rows and every
+$0\le m\le M_j$,
+
+$$
+R_j^{\mathrm{pass}}-R_j^{(m)}
+\le\alpha_j\max\left\{\gamma_j+CA_j,
+             \mathcal B_j(mw_j)+CA_j\sqrt{1+j}\right\}.
+\tag{11.4}
+$$
+
+The bound also holds when both constraints are exact equalities.
+

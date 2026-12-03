@@ -1,0 +1,63 @@
+**Theorem 11.4 (Sublinear ideal hierarchy).** There is a constant
+$C<\infty$ such that
+
+$$
+0\le J_m\le C\sqrt{m\log(m+2)},\qquad J_m/m\longrightarrow0.
+\tag{11.19}
+$$
+
+**Proof.** Let $U_m(s)=|s|+2V_m(s)$ and let
+$U_m^*(s)=\mathbb E|s+D_{\theta_*,1}+\cdots+D_{\theta_*,m}|$ for
+independent increments. Then
+$U_m(s)=\max_\theta\mathbb EU_{m-1}(s+D_\theta)$ and
+$U_m\ge U_m^*\ge|s|$. Backward conditioning identifies $U_m$ with
+the supremum of $\mathbb E|s+S_m|$ for causal choices of centered
+bounded increments.
+
+For $t\ge1$ put $\psi_t(s)=\mathbb E|s+\sqrt{dt}N|$. It is convex
+and $\|\psi_t^{(4)}\|_\infty\le Ct^{-3/2}$. Taylor expansion through
+degree three, symmetry and $\mathbb ED_\theta^2\le d$ give
+
+$$
+\mathbb E\psi_t(s+D_\theta)
+\le\psi_t(s)+\frac d2\psi_t''(s)+Ct^{-3/2}
+\le\psi_{t+1}(s)+C't^{-3/2}.
+$$
+
+The last comparison follows from the same expansion for an independent
+$N(0,d)$ increment. At $\theta_*$ both comparisons have two-sided
+absolute error $Ct^{-3/2}$. Since
+$|s|\le\psi_1(s)\le|s|+C$ and $\sum_{t\ge1}t^{-3/2}<\infty$,
+monotone induction bounds the controlled and fixed recursions against
+the same $\psi_{m+1}$, giving
+$0\le U_m(s)-U_m^*(s)\le C_0$ uniformly in $s,m$.
+
+Azuma–Hoeffding for each controlled bounded-increment martingale,
+and the mean-zero crossing identity, also give
+$U_m(s)-|s|\le C_1\sqrt m\exp[-s^2/(C_2m)]$. For $s\ge0$ the
+identity is
+$\mathbb E|s+S_m|-s=2\int_s^\infty\mathbb P(S_m<-z)\,dz$;
+the other half-line is analogous. Therefore
+
+$$
+0\le U_m-U_m^*
+\le\min\{C_0,C_1\sqrt m\,e^{-s^2/(C_2m)}\}.
+$$
+
+For the fixed policy,
+$\int_{\mathbb R}(U_m^*(s)-|s|)/2\,ds
+=\mathbb E(S_m^*)^2/2=md/2$. Hence
+$J_m=\tfrac12\int(U_m-U_m^*)$. Split at
+$|s|=\sqrt{K_0m\log(m+2)}$ with $K_0>2C_2$. The uniform bound
+controls the inner integral by $C\sqrt{m\log(m+2)}$, and the
+Gaussian tail makes the outer integral bounded. This proves
+(11.19). $\square$
+
+The strict increase of $J_m$ proved in the joint-depth proof is
+compatible with (11.19). This theorem concerns the exact limiting
+recursion. It does not insert $m_j\to\infty$ into that proof's
+nonuniform fixed-depth physical expansion. The physical joint-limit
+claims (11.4)–(11.8) have their separate proofs above. Boundedness of
+$J_m$, and the sharp microscopic physical remainder for positive
+suffix duration, remain unresolved here.
+

@@ -1,0 +1,65 @@
+## 11. Positive adaptive suffixes under physical signed-work budgets
+
+Use Definitions 1.1–1.2 and the exact-tie design of §9. Thus
+$L=1+\sqrt2$, $L'=1-\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$,
+$r_j=L$, $\kappa=(L-L')^2\log(2)/(gL)$, $B=3.27$ and
+$b=B^2/(L\log(2))$. Put $A_j=e^{-g\mu j/2}$, $w_j=A_j^2$ and
+$U_j=M_jw_j\to U\in(0,\infty)$. The arm prior is equal and every run
+has a fresh physical preparation conditional on the arm. The two
+wrapped windows of every run, including zero-kick runs, and the
+revealed independent seed are available to the Bayes decoder. At an
+actual boundary the controller sees the current first window before
+choosing $|x_i|\le\sqrt b$. Momentum and realized work remain latent.
+The constraints are the two separate unconditional probabilities
+
+$$
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad
+\mathbb P_0(W>0)\le\alpha_j,\qquad
+\mathbb P_1(W>0)\le\alpha_j,\qquad 0<\alpha_j\le\tfrac12.
+\tag{11.1}
+$$
+
+Here $Z_i$ is the actual normalized pre-impulse momentum. Work is
+counted before the arm-0 Gibbs reset, and $W=0$ is uncharged.
+Probabilities in (11.1) integrate over the seed and the physical
+records; no budget is imposed separately on each realized prefix.
+
+Let $R_j^{(m)}$ be the infimum when the seed fixes the first $M_j-m$
+actions and the last $m$ actions can use all available observations
+and further independent randomization. Each class optimizes its own
+prefix and initial mixture. Thus $R_j^{(0)}=R_j^{\mathrm{ind}}$,
+$R_j^{(M_j)}=R_j^{\mathrm{fb}}$, and the classes are nested. Acquisition
+continues to the deterministic cap even when kicking stops.
+
+Retain both finite-row characters in $F_j$ from (7.1), with the same
+physical argument $q=x^2$ in both terms. Write
+
+$$
+\begin{gathered}
+c_j=F_j(0),\qquad d_j=\max_{0\le q\le b}F_j(q),\qquad
+T_j=\frac{4\log(d_j/c_j)}{d_j-c_j},\\
+R(s)=\Phi(-\sqrt{s}/2),\qquad G_j(u)=R(c_ju)-R(d_ju),\\
+\mathcal B_j(t)=\max_{0\le u\le t}G_j(u)
+              =G_j(\min\{t,T_j\}).
+\end{gathered}
+\tag{11.2}
+$$
+
+Denote their limits by $c,d,T,G,\mathcal B$. In this design
+$T\in(0.9679,0.9680)$. For a deterministic schedule $a$ with
+$Q(a)=\sum_i a_i^2>0$, its exact work chance in either arm is
+$p_{\mathrm{work}}(Q)=\Phi(\sqrt Q/2)$. With its exact gain
+$g_j(a)=R_j^{\mathrm{pass}}-R_j(a)$, §8.3 and (10.29) give
+
+$$
+\gamma_j=\max_{Q(a)>0}\frac{g_j(a)}{p_{\mathrm{work}}(Q(a))},\qquad
+R_j^{\mathrm{pass}}-R_j^{\mathrm{ind}}=\alpha_j\gamma_j,\qquad
+\gamma_j=G_j(U_j)+O(A_j).
+\tag{11.3}
+$$
+
+The same exact independent optimum holds for equality budgets. A
+maximizing deterministic schedule has charge of order $M_j$ and can
+be mixed with the passive schedule with probability
+$\alpha_j/p_{\mathrm{work}}(Q)$.
+
