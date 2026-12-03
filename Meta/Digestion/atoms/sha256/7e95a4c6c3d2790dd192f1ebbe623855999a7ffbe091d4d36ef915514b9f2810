@@ -1,0 +1,57 @@
+**Strict deletion gaps and the sector exponent.** Retaining only actual alternative $j$ with threshold $t$ gives the exact sector risk limit
+
+$$
+B_j(t)=\max_i\Pr(E_i,W_{ij}\le t).
+$$
+
+This follows from the same single-endpoint moment bound and spectral sandwich. On $E_i^+$, $W_{i2}-W_{i1}>A+\eta$, and on $E_i^-$, $W_{i2}-W_{i1}<-A-\eta$, since $p\ge h_{i1}$ and $q\ge h_{i2}$. Therefore, for every finite pair with $|x_1-x_2|\le A$,
+
+$$
+\begin{aligned}
+\Gamma_i(x_1,x_2)-\Pr(E_i,W_{i1}\le x_1)
+&=\Pr(E_i^-,W_{i2}\le x_2,W_{i1}>x_1)>0,\\
+\Gamma_i(x_1,x_2)-\Pr(E_i,W_{i2}\le x_2)
+&=\Pr(E_i^+,W_{i1}\le x_1,W_{i2}>x_2)>0.
+\end{aligned}
+$$
+
+Each event contains a nonempty open subset of the plane, whose probability is positive because $\Sigma>0$. Choosing a row maximizing the corresponding binary sub-CDF yields
+
+$$
+\boxed{\Gamma(x_1,x_2)>\max\{B_1(x_1),B_2(x_2)\}.}
+$$
+
+Thus deleting either actual alternative strictly improves the limiting sector risk at every finite threshold pair in the window. The gaps are not asserted to be bounded below uniformly in the tails.
+
+For a fixed vector $c$ with $|c_1-c_2|\le A$, define explicitly
+
+$$
+H_m^E(c,\epsilon)=
+-\log\min_{\substack{0\le T\le I\\
+\max_i\operatorname{Tr}(\rho_{i,m}^{\otimes m}E_m(I-T))\le\epsilon}}
+\max_{j=1,2}e^{nc_j}\operatorname{Tr}(\sigma_{j,m}^{\otimes m}T).
+$$
+
+Let $p_i^E=\Pr(E_i)$ and $p_*^E=\max_i p_i^E$. For $0<\epsilon<p_*^E$, continuity and strict monotonicity give a unique finite crossing $y(c,\epsilon)$ with
+
+$$
+\Gamma(y+c_1,y+c_2)=\epsilon,\qquad
+H_m^E(c,\epsilon)=mI+n y(c,\epsilon)+o(n).
+$$
+
+Indeed, a value $mI+ny$ is feasible in this exponent problem exactly when the corresponding sector risk at $(y+c_1,y+c_2)$ is at most $\epsilon$; the uniform risk limit and strict crossing give the expansion. If $b_j(\epsilon)$ is the unique crossing $B_j(b_j)=\epsilon$, then
+
+$$
+y(c,\epsilon)<\min_j\{b_j(\epsilon)-c_j\}.
+$$
+
+The single-alternative sector exponent has coefficient $b_j(\epsilon)-c_j$. For each fixed admissible $(c,\epsilon)$, the strict exponent gaps imply that every optimal sector effect eventually has both weighted actual costs tight:
+
+$$
+e^{nc_1}\operatorname{Tr}(\sigma_{1,m}^{\otimes m}T)
+=e^{nc_2}\operatorname{Tr}(\sigma_{2,m}^{\otimes m}T)
+=e^{-H_m^E(c,\epsilon)}.
+$$
+
+Otherwise, mixing with the optimizer retaining just the tight alternative preserves the null constraints and decreases the worst weighted cost, a contradiction. The crossing expansions are uniform on compact subsets of the stated parameter and error domains, by the uniform risk law and continuous strict crossings.
+

@@ -2341,3 +2341,321 @@ The core proof is §§1–4 of the independently reviewed source snapshot, SHA-2
 The Python 3 and SymPy 1.14.0 replay checks the entropy envelope and rotation algebra, the mismatch roots, the binary-switch coefficients, the excitation tilt and the common-effect identity on a rational matrix example. The physical calibration, asymptotic tests and operator inequality are established by the analytic arguments. [Exact algebra replay](../jacobi-deletion-collective-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 50. A fixed-sector shared window for unequal actual budgets
+
+This section is an analytic append to the Theory baseline `293504072d40a42309fd009c67714e3671e10fa2`. It uses the original deletion-only nonproduct family of §§36–39, with its frozen physical parameters, exact calibration, rounded copy counts $m=m_N$ along every sufficiently large even cut, and $n=\sqrt m$. The reference remains a connected positive-hopping Jacobi KMS state; the two inputs are the actual Gibbs states and the two alternatives their ordinary Petz returns using the same cut reference and the same deleted bond. The physical-site hopping covariance remains nonzero. No orbital rotation is chosen to replace this family.
+
+The contribution is the unequal-budget window on one sector fixed before the thresholds are chosen, uniformly over all common offsets, and an explicit common reversible quantum reduction. The equal-budget sector law is prior work. Full-problem deletion gains and the binary ranking switch and eventual cost activity of §47 are also prior results; their sector counterparts below are not new full-problem conclusions. The reviewed shared-window derivation is [the source proof](../jacobi-shared-relative-budget-window-20261204/proof.txt). The present argument incorporates the audit's explicit definitions of $X_j$ and the sector exponent. It is an analytic proof, with no new Lean verification claimed.
+
+**Theorem 50.1 (Actual unequal-budget shared window).** Use the common occupation-pattern/Schur decomposition of §§23 and 40. In its coordinates the four tensor powers have blocks
+
+$$
+\rho_{i,m}^{\otimes m}|_B=R_i(B)e^{-g_{i,m}K_i}\otimes I_{v_B},\qquad
+\sigma_{j,m}^{\otimes m}|_B=X_j(B)\otimes I_{v_B},\qquad
+X_j(B):=S_j(B)e^{-g_{j,m}K_j}.
+$$
+
+Here $d=d(B)$ is twice the spin, $K_i,K_j$ are the corresponding excitation operators, and $R_i,S_j$ contain all scalar occupation-sector and determinant factors. Define
+
+$$
+\begin{aligned}
+t_{ij,m}&=\sin^2(\theta_{i,m}-\phi_{j,m}),&
+H_{ij,m}(B)&=d g_{j,m}t_{ij,m}/n,\\
+Q_{ij,m}(B)&=\frac{\log(R_i/S_j)+d g_{j,m}t_{ij,m}-mI}{n},&
+J_m(B)&=\frac{\log(S_1/S_2)}n.
+\end{aligned}
+$$
+
+The exact identity and the actual joint block CLT are
+
+$$
+Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m},\qquad
+(Q_{i1,m},Q_{i2,m})\Longrightarrow W_i=Z+D_i,
+$$
+
+$$
+Z\sim N(0,\Sigma),\quad
+\Sigma=V\Xi\Xi^T>0,\quad
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},\quad
+D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j},\quad
+H_{ij,m}\longrightarrow h_{ij}:=\Delta g_j(A_i-B_j)^2>0.
+$$
+
+The $L_{ij}$ are the complete actual Umegaki corrections (129), including the angular terms; both score coordinates are evaluated on the same block counts under each actual null.
+
+Fix $A\ge0$ finite and $\eta>0$. Choose the following central projection once, independently of all testing thresholds:
+
+$$
+\begin{aligned}
+p_m(B)&=\max_i H_{i1,m}(B),&q_m(B)&=\max_i H_{i2,m}(B),\\
+E_m^+&=\{J_m>p_m+A+\eta\},&
+E_m^-&=\{J_m<-q_m-A-\eta\},\qquad E_m=E_m^+\cup E_m^-.
+\end{aligned}
+$$
+
+An event of blocks here denotes the sum of its whole block projections. Set $p=\max_i h_{i1}$, $q=\max_i h_{i2}$ and
+
+$$
+J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1},\qquad
+E_i^+=\{J_i>p+A+\eta\},\quad E_i^-=\{J_i<-q-A-\eta\},\quad E_i=E_i^+\cup E_i^-.
+$$
+
+For arbitrary real thresholds $x_1,x_2$, retain both actual cost constraints and both actual null losses:
+
+$$
+\Pi_m^E(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\
+\operatorname{Tr}(\sigma_{j,m}^{\otimes m}T)\le e^{-mI-nx_j},\ j=1,2}}
+\max_{i=1,2}\operatorname{Tr}\bigl(\rho_{i,m}^{\otimes m}E_m(I-T)\bigr).
+$$
+
+These sector losses are unnormalized. Define
+
+$$
+\Gamma_i(x_1,x_2)=\Pr(E_i^+,W_{i1}\le x_1)+\Pr(E_i^-,W_{i2}\le x_2),\qquad
+\Gamma(x_1,x_2)=\max_i\Gamma_i(x_1,x_2).
+$$
+
+Then
+
+$$
+\boxed{\lim_{m\to\infty}\ \sup_{|x_1-x_2|\le A}
+\bigl|\Pi_m^E(x_1,x_2)-\Gamma(x_1,x_2)\bigr|=0.}
+$$
+
+In particular, writing $x_1=x+r/2$, $x_2=x-r/2$, the supremum includes every $x\in\mathbb R$ and every $|r|\le A$, including sequences with divergent common offset. The sector, $A$, $\eta$ and physical parameters stay fixed; no uniformity as $A$ grows or the physical family varies is asserted.
+
+One label-independent and budget-independent CPTP channel suffices for all four states, with a common exact CPTP recovery. If $U_m$ implements the decomposition and $P_B$ are its block projections, take
+
+$$
+\Phi_m(X)=\bigoplus_B\operatorname{Tr}_{\mathbb C^{v_B}}
+(P_BU_m XU_m^*P_B),\qquad
+\Psi_m\!\left(\bigoplus_BY_B\right)=U_m^*\!\left[\bigoplus_B Y_B\otimes\frac{I_{v_B}}{v_B}\right]U_m.
+$$
+
+For every $\tau_m\in\{\rho_{1,m},\rho_{2,m},\sigma_{1,m},\sigma_{2,m}\}$,
+
+$$
+\Psi_m\Phi_m(\tau_m^{\otimes m})=\tau_m^{\otimes m}.
+$$
+
+This is exact reversal on the four-state experiment and its convex hull. It retains the noncommuting spin matrices and does not claim classical sufficiency or reversal on arbitrary inputs.
+
+**Proof.** Partial trace sends $A_B\otimes I_{v_B}$ to $v_BA_B$, and the recovery tensors this with $I_{v_B}/v_B$. This proves the reversal identity. The adjoint maps transport effects both ways, preserving all four testing functionals and the central sector losses exactly.
+
+Put $c_1=r/2$, $c_2=-r/2$, and use the unnormalized actual weighted mixture
+
+$$
+\Omega_{m,c}=\tfrac12\left(e^{nc_1}\sigma_{1,m}^{\otimes m}+e^{nc_2}\sigma_{2,m}^{\otimes m}\right).
+$$
+
+For $L=mI+nx$, feasibility gives $\operatorname{Tr}(\Omega_{m,c}T)\le e^{-L}$, whereas $e^{nc_j}\sigma_{j,m}^{\otimes m}\le2\Omega_{m,c}$. No state or sector is trace-normalized. Write $a_{ij}=S_j e^{-d g_{j,m}t_{ij,m}}$. Since $\|X_j\|=S_j$, on $E_m^+$ and $E_m^-$ respectively,
+
+$$
+\frac{\|e^{nc_2}X_2\|}{e^{nc_1}a_{i1}}
+=e^{n(H_{i1,m}-J_m+c_2-c_1)}\le e^{-n\eta},\qquad
+\frac{\|e^{nc_1}X_1\|}{e^{nc_2}a_{i2}}
+=e^{n(H_{i2,m}+J_m+c_1-c_2)}\le e^{-n\eta}.
+$$
+
+The bounds hold simultaneously for both nulls and all $|r|\le A$.
+
+For completeness, the needed noncommutative leakage estimate is the following finite-matrix statement. If $A_0=a e^{-U}$, $0\le B_0\le aI$, $\xi$ is a density matrix and $w>0$, then
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log((A_0+B_0)/2)|>w\}}
+\le\frac{16\operatorname{Tr}(\xi U^2)}{w^2}+6e^{-w/2}.
+$$
+
+Indeed, for $Q=1_{\{|U|\le w/2\}}$, Chebyshev gives $\operatorname{Tr}\xi(I-Q)\le4\operatorname{Tr}(\xi U^2)/w^2$. The lower tail projection has squared overlap with $Q$ at most $2e^{-w/2}$, by $(A_0+B_0)/2\ge ae^{-w/2}Q/2$. Compression to $Q$ gives $Q(A_0+B_0)Q/2\le a(e^{w/2}+1)Q/2$, so the upper tail has squared overlap at most $e^{-w/2}$. Applying the Hilbert–Schmidt split to $P\sqrt\xi=PQ\sqrt\xi+P(I-Q)\sqrt\xi$ for each tail proves the displayed estimate. This uses operator compression and overlap bounds, not monotonicity of spectral projections.
+
+In an actual null block let $\xi_{i,B}$ be the normalized spin density. The exact spin entries and truncated-geometric null excitation law of §40 give, uniformly over every block,
+
+$$
+U_{ij}=g_{j,m}(K_j-dt_{ij,m}),\qquad
+\operatorname{Tr}(\xi_{i,B}U_{ij}^2)\le C(1+n).
+$$
+
+Apply the leakage estimate with the dominant weighted endpoint as $A_0$, the other weighted endpoint as $B_0$, and $w=zn$. The normalized spectral score
+
+$$
+\frac{\log R_i(B)-\log\Omega_{m,c,B}-mI}{n}
+$$
+
+is within $z$ of $Q_{i1,m}-c_1$ on $E_m^+$ and of $Q_{i2,m}-c_2$ on $E_m^-$, outside null mass at most
+
+$$
+r_n(z)=\frac{16C(1+n)}{z^2n^2}+6e^{-zn/2}.
+$$
+
+Averaging uses the true null block probabilities, whose sum is one; there is no block-count factor.
+
+To justify the full claimed uniformity, define the endpoint sub-CDFs
+
+$$
+A_{ij,m}^{\pm}(t)=\Pr_i(E_m^\pm,Q_{ij,m}\le t).
+$$
+
+The joint block CLT, convergence of $H_{ij,m}$ and zero Gaussian boundary mass give pointwise convergence and convergence of their total sector masses. Each limit is continuous. A finite grid on a compact interval, monotonicity and the converging tail masses therefore give uniform convergence for all $t\in\mathbb R$. Substituting $t=x\pm r/2$ preserves the uniform error for every real $x$ and $|r|\le A$. Each threshold increment $z$ changes a limiting sub-CDF by at most $z/\sqrt{2\pi\Sigma_{jj}}$. Taking $z=n^{-1/3}$ in the leakage estimate consequently proves uniform convergence of the actual weighted-mixture spectral sub-CDFs $F_{i,m}^{c,E}(x)$ to $\Gamma_i(x+c_1,x+c_2)$.
+
+The proof of Proposition 27.1 applies unchanged to this positive, possibly unnormalized mixture and the central sector. Explicitly,
+
+$$
+\begin{aligned}
+\max_iF_{i,m}^{c,E}(x-u/n)-2e^{-u/2}-e^{-u}
+&\le\Pi_m^E(x+c_1,x+c_2)\\
+&\le\max_iF_{i,m}^{c,E}\left(x+\frac{\log(4(m+1))}{n}\right).
+\end{aligned}
+$$
+
+For the converse, apply the low-score compression and Hilbert–Schmidt split separately under each null, using sector mass at most one. For achievability, in each retained block take the union of the two null branches in the same spectral resolution of $\Omega_{m,c,B}$. They commute because they are spectral projections of that same matrix with scalar thresholds. Each branch has mixture cost at most $e^{-L}/4$ by the spin rank bound from Proposition 27.1, and their union has cost at most $e^{-L}/2$. Thus the one common projection satisfies, separately for each real alternative,
+
+$$
+\operatorname{Tr}(\sigma_{j,m}^{\otimes m}T)
+\le 2e^{-nc_j}\operatorname{Tr}(\Omega_{m,c}T)
+\le e^{-L-nc_j}=e^{-mI-nx_j}.
+$$
+
+Its union contains each null's accepting branch. Taking $u\to\infty$ with $u/n\to0$ proves the theorem. $\square$
+
+**Gaussian quadrant integrals.** These probabilities are genuine bivariate Gaussian half-plane intersections. To evaluate them, put
+
+$$
+\begin{aligned}
+D&=W_{i2}-W_{i1},&\mu_i&=D_{i2}-D_{i1},\\
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,&
+s_0^2&=\det\Sigma/v_D>0,\\
+b_i(t)&=D_{i1}+\frac{\Sigma_{12}-\Sigma_{11}}{v_D}(t-\mu_i),&
+f_i(t)&=\frac{e^{-(t-\mu_i)^2/(2v_D)}}{\sqrt{2\pi v_D}},\\
+t_i^+&=p+A+\eta+h_{i2}-h_{i1},&
+t_i^-&=-q-A-\eta+h_{i2}-h_{i1}.
+\end{aligned}
+$$
+
+The conditional law of $W_{i1}$ given $D=t$ is $N(b_i(t),s_0^2)$, and $W_{i2}=W_{i1}+t$. Hence, with $\Phi$ the standard normal CDF,
+
+$$
+\boxed{\Gamma_i(x_1,x_2)=
+\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt.}
+$$
+
+Conditioning proves the formula without independence assumptions. Tonelli applies to the nonnegative integrands. Differentiation in either threshold is justified by the bound $1/(s_0\sqrt{2\pi})$ times the integrable density $f_i$; both partial derivatives are strictly positive at every finite threshold pair. Each sector tail has positive probability.
+
+**Strict deletion gaps and the sector exponent.** Retaining only actual alternative $j$ with threshold $t$ gives the exact sector risk limit
+
+$$
+B_j(t)=\max_i\Pr(E_i,W_{ij}\le t).
+$$
+
+This follows from the same single-endpoint moment bound and spectral sandwich. On $E_i^+$, $W_{i2}-W_{i1}>A+\eta$, and on $E_i^-$, $W_{i2}-W_{i1}<-A-\eta$, since $p\ge h_{i1}$ and $q\ge h_{i2}$. Therefore, for every finite pair with $|x_1-x_2|\le A$,
+
+$$
+\begin{aligned}
+\Gamma_i(x_1,x_2)-\Pr(E_i,W_{i1}\le x_1)
+&=\Pr(E_i^-,W_{i2}\le x_2,W_{i1}>x_1)>0,\\
+\Gamma_i(x_1,x_2)-\Pr(E_i,W_{i2}\le x_2)
+&=\Pr(E_i^+,W_{i1}\le x_1,W_{i2}>x_2)>0.
+\end{aligned}
+$$
+
+Each event contains a nonempty open subset of the plane, whose probability is positive because $\Sigma>0$. Choosing a row maximizing the corresponding binary sub-CDF yields
+
+$$
+\boxed{\Gamma(x_1,x_2)>\max\{B_1(x_1),B_2(x_2)\}.}
+$$
+
+Thus deleting either actual alternative strictly improves the limiting sector risk at every finite threshold pair in the window. The gaps are not asserted to be bounded below uniformly in the tails.
+
+For a fixed vector $c$ with $|c_1-c_2|\le A$, define explicitly
+
+$$
+H_m^E(c,\epsilon)=
+-\log\min_{\substack{0\le T\le I\\
+\max_i\operatorname{Tr}(\rho_{i,m}^{\otimes m}E_m(I-T))\le\epsilon}}
+\max_{j=1,2}e^{nc_j}\operatorname{Tr}(\sigma_{j,m}^{\otimes m}T).
+$$
+
+Let $p_i^E=\Pr(E_i)$ and $p_*^E=\max_i p_i^E$. For $0<\epsilon<p_*^E$, continuity and strict monotonicity give a unique finite crossing $y(c,\epsilon)$ with
+
+$$
+\Gamma(y+c_1,y+c_2)=\epsilon,\qquad
+H_m^E(c,\epsilon)=mI+n y(c,\epsilon)+o(n).
+$$
+
+Indeed, a value $mI+ny$ is feasible in this exponent problem exactly when the corresponding sector risk at $(y+c_1,y+c_2)$ is at most $\epsilon$; the uniform risk limit and strict crossing give the expansion. If $b_j(\epsilon)$ is the unique crossing $B_j(b_j)=\epsilon$, then
+
+$$
+y(c,\epsilon)<\min_j\{b_j(\epsilon)-c_j\}.
+$$
+
+The single-alternative sector exponent has coefficient $b_j(\epsilon)-c_j$. For each fixed admissible $(c,\epsilon)$, the strict exponent gaps imply that every optimal sector effect eventually has both weighted actual costs tight:
+
+$$
+e^{nc_1}\operatorname{Tr}(\sigma_{1,m}^{\otimes m}T)
+=e^{nc_2}\operatorname{Tr}(\sigma_{2,m}^{\otimes m}T)
+=e^{-H_m^E(c,\epsilon)}.
+$$
+
+Otherwise, mixing with the optimizer retaining just the tight alternative preserves the null constraints and decreases the worst weighted cost, a contradiction. The crossing expansions are uniform on compact subsets of the stated parameter and error domains, by the uniform risk law and continuous strict crossings.
+
+**Exact sector mass obstruction and the unresolved middle strip.** Put $s_D=\sqrt{v_D}$ and $\nu_i=\mu_i-h_{i2}+h_{i1}$, so $J_i\sim N(\nu_i,v_D)$. The exact limiting sector and omitted masses are
+
+$$
+\begin{aligned}
+p_i^E
+&=\Phi\!\left(\frac{-q-A-\eta-\nu_i}{s_D}\right)
++1-\Phi\!\left(\frac{p+A+\eta-\nu_i}{s_D}\right),\\
+\kappa_i:=1-p_i^E
+&=\Phi\!\left(\frac{p+A+\eta-\nu_i}{s_D}\right)
+-\Phi\!\left(\frac{-q-A-\eta-\nu_i}{s_D}\right)>0.
+\end{aligned}
+$$
+
+In particular $0<p_i^E<1$ under both nulls and
+
+$$
+\lim_{x\to\infty}\Gamma(x+c_1,x+c_2)=p_*^E<1,
+\qquad 1-p_*^E=\min_i\kappa_i>0.
+$$
+
+There is also an exact finite-copy algebraic distinction. With $p_{i,m}^E=\operatorname{Tr}(\rho_{i,m}^{\otimes m}E_m)$, define the sector loss $\ell_{i,m}^E(T)$ as above. For every effect,
+
+$$
+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-T))
+=\ell_{i,m}^E(T)+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-E_m)(I-T)).
+$$
+
+One may replace $T$ by $E_mTE_m$ without changing sector losses or increasing either cost. For this supported effect the identity becomes exactly
+
+$$
+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-T))
+=\ell_{i,m}^E(T)+1-p_{i,m}^E.
+$$
+
+Consequently, if $\Pi_m^{\mathrm{full}}$ denotes the risk with the full rejection loss and the same two budgets,
+
+$$
+\Pi_m^E\le\Pi_m^{\mathrm{full}}\le\Pi_m^E+\max_i(1-p_{i,m}^E).
+$$
+
+Rejecting the omitted blocks in the theorem's common construction gives the sharper explicit upper bound, at each fixed threshold pair in the window,
+
+$$
+\limsup_m\Pi_m^{\mathrm{full}}(x_1,x_2)
+\le\max_i\{\Gamma_i(x_1,x_2)+\kappa_i\}.
+$$
+
+Neither the exact additive row masses nor their maximum can be discarded or replaced by normalization of $\Gamma$. This is the algebraic obstruction to identifying the sector law with the full-loss law.
+
+The missing spectral step is substantive as well. At equal budgets the two endpoint domination ratios are exactly
+
+$$
+\frac{\|X_2(B)\|}{a_{i1}}=e^{n(H_{i1,m}-J_m)},\qquad
+\frac{\|X_1(B)\|}{a_{i2}}=e^{n(H_{i2,m}+J_m)}.
+$$
+
+Choose $0<\delta<\frac14\min_{i,j}h_{ij}$. The limiting middle event $|J_i|<\delta$ has strictly positive probability under each actual null. On its typical finite-copy blocks both exponents are bounded below by a positive constant, since $H_{ij,m}\to h_{ij}$. Both ratios therefore grow exponentially, so neither endpoint domination argument applies. More generally the weighted exponents are $H_{i1,m}-J_m-r$ and $H_{i2,m}+J_m+r$, and the same failure occurs around $J_i+r=0$ for each fixed relative offset $r$. This establishes failure of the endpoint proof on positive null mass, not impossibility of a full spectral law. Evaluating the sum of the two displaced spin thermal matrices through that strip remains unresolved; the common reversible channel retains exactly those matrices.
+
+## 追加锚（本行以下为增补区）

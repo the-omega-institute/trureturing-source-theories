@@ -1,0 +1,313 @@
+**An exact shared-window theorem holds for the actual composite problem on a fixed common sector, with one exactly reversible quantum channel.** The full-loss extension remains open because the omitted strip has positive limiting probability under both nulls.
+
+I read the requested predecessor and the Jacobi manuscript at Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`. Its Jacobi blob has SHA256 `a8b62116a0f3ef0e52bbddc012fa2daedb80612c6147509c4b0a06952ceac848`, matching the manuscript used by the predecessor. At main pin `b508ec349b8807c52dbc7c08df0a987284214929`, I checked the relevant endpoint-moment, geometric-mean and reversibility sources. The result below is an analytic deduction from the established physical calibration and block CLT; no new formal verification is claimed.
+
+Fix the **original deletion-only nonproduct family** of Theory §§36–39: the connected positive-hopping Jacobi KMS reference, two actual Gibbs inputs, their ordinary Petz returns, and the same deleted bond in both inputs and reference. Keep its frozen parameters, exact calibration and rounded counts \(m=m_N\) along every sufficiently large even cut. Put \(n=\sqrt m\).
+
+In particular, no freely chosen orbital rotation or replacement Gaussian experiment is introduced. The actual physical-site hopping covariance stays nonzero.
+
+Write the established limiting data as
+\[
+W_i=(W_{i1},W_{i2})=Z+D_i,\qquad
+Z\sim N(0,\Sigma),\qquad
+\Sigma=V\Xi\Xi^T>0,
+\]
+where
+\[
+\Xi=\begin{pmatrix}a&0\\ka^2&b(a)\end{pmatrix},
+\qquad D_{1j}=L_{1j},\quad D_{2j}=M+L_{2j}.
+\]
+The \(L_{ij}\) are the complete actual Umegaki corrections from Theory (129), including all angular terms.
+
+On each common occupation-pattern/Schur block \(B\), use the actual matrices
+\[
+\rho_{i,m}^{\otimes m}\big|_B
+ =R_i(B)e^{-g_{i,m}K_i}\otimes I_{v_B},
+\qquad
+\sigma_{j,m}^{\otimes m}\big|_B
+ =S_j(B)e^{-g_{j,m}K_j}\otimes I_{v_B}.
+\]
+All scalar-sector and determinant factors remain inside \(R_i,S_j\). Define
+\[
+\begin{aligned}
+t_{ij,m}&=\sin^2(\theta_{i,m}-\phi_{j,m}),\\
+H_{ij,m}(B)&=\frac{d\,g_{j,m}t_{ij,m}}n,\\
+Q_{ij,m}(B)&=
+ \frac{\log(R_i/S_j)+d\,g_{j,m}t_{ij,m}-mI}{n},\\
+J_m(B)&=\frac{\log(S_1/S_2)}n .
+\end{aligned}
+\]
+Exactly,
+\[
+Q_{i2,m}-Q_{i1,m}=J_m+H_{i2,m}-H_{i1,m}.                 \tag{1}
+\]
+Under actual null \(i\),
+\[
+(Q_{i1,m},Q_{i2,m})\Rightarrow W_i,\qquad
+H_{ij,m}\to h_{ij}:=\Delta g_j(A_i-B_j)^2.                \tag{2}
+\]
+These are joint laws on the same block counts.
+
+Fix any finite budget-difference bound \(A\ge0\) and margin \(\eta>0\). Set
+\[
+p_m(B)=\max_iH_{i1,m}(B),\qquad
+q_m(B)=\max_iH_{i2,m}(B),
+\]
+and choose **one sector before choosing any testing thresholds**:
+\[
+\begin{aligned}
+E_m^+&=\{J_m>p_m+A+\eta\},\\
+E_m^-&=\{J_m<-q_m-A-\eta\},\\
+E_m&=E_m^+\cup E_m^- .
+\end{aligned}                                                     \tag{3}
+\]
+Only norm dominance is needed here; the predecessor’s additional geometric-envelope endpoint conditions are unnecessary for this operational theorem.
+
+For two second-order cost offsets \(x_1,x_2\), define the actual composite sector risk
+\[
+\Pi_m^E(x_1,x_2)=
+\inf_{\substack{0\le T\le I\\
+ \operatorname{Tr}\sigma_{j,m}^{\otimes m}T
+       \le e^{-mI-nx_j},\ j=1,2}}
+\max_i\operatorname{Tr}\rho_{i,m}^{\otimes m}E_m(I-T).
+                                                                    \tag{4}
+\]
+Both actual alternative constraints and both actual nulls occur in (4). The sector losses are unnormalized.
+
+Put
+\[
+p=\max_i h_{i1},\qquad q=\max_i h_{i2},\qquad
+J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1},
+\]
+and
+\[
+E_i^+=\{J_i>p+A+\eta\},\qquad
+E_i^-=\{J_i<-q-A-\eta\}.
+\]
+Define
+\[
+\Gamma_i(x_1,x_2)=
+ \Pr(E_i^+,W_{i1}\le x_1)
+ +\Pr(E_i^-,W_{i2}\le x_2),\qquad
+\Gamma=\max_i\Gamma_i.                                  \tag{5}
+\]
+
+The new shared-window conclusion is
+\[
+\boxed{\displaystyle
+\sup_{|x_1-x_2|\le A}
+ \left|\Pi_m^E(x_1,x_2)-\Gamma(x_1,x_2)\right|
+ \longrightarrow0 .}                                   \tag{6}
+\]
+Thus one fixed actual sector gives an exact two-dimensional second-order testing law, uniformly over the entire strip of bounded relative budgets.
+
+**Proof.** First, the reduction can use one common exactly reversible channel. In a fixed occupation/Schur decomposition, let
+\[
+\Phi_m(X)=
+ \bigoplus_B\operatorname{Tr}_{\mathbb C^{v_B}}
+       (P_BU_mXU_m^*P_B),
+\]
+and
+\[
+\Psi_m\!\left(\bigoplus_BY_B\right)=
+ U_m^*\!\left[
+ \bigoplus_B Y_B\otimes\frac{I_{v_B}}{v_B}
+ \right]U_m .
+\]
+Both maps are CPTP. Every tested tensor power has block form
+\(\bigoplus_B A_B\otimes I_{v_B}\), hence
+\[
+\Psi_m\Phi_m(\tau_m^{\otimes m})=\tau_m^{\otimes m},
+\quad
+\tau_m\in\{\rho_{1,m},\rho_{2,m},\sigma_{1,m},\sigma_{2,m}\}. \tag{7}
+\]
+Consequently all four testing functionals, and the central sector losses, are preserved exactly. The maps are independent of the labels and budgets.
+
+This is reversibility on the four-state experiment. The output retains quantum spin matrices; it is not a classicalization.
+
+Write
+\[
+x_1=x+c_1,\qquad x_2=x+c_2,\qquad
+c_1=r/2,\ c_2=-r/2,\quad |r|\le A,
+\]
+and use the **unnormalized actual weighted mixture**
+\[
+\Omega_{m,c}=
+ \frac{e^{nc_1}\sigma_{1,m}^{\otimes m}
+       +e^{nc_2}\sigma_{2,m}^{\otimes m}}2.               \tag{8}
+\]
+A feasible effect in (4) has \(\Omega_{m,c}\)-cost at most
+\(e^{-mI-nx}\), while
+\[
+e^{nc_j}\sigma_{j,m}^{\otimes m}\le2\Omega_{m,c}.          \tag{9}
+\]
+No trace normalization or change of physical alternatives occurs.
+
+For the null-typical scale of alternative \(j\) in block \(B\), put
+\[
+a_{ij}=S_j e^{-d g_{j,m}t_{ij,m}}.
+\]
+On \(E_m^+\), simultaneously for both nulls and every \(|r|\le A\),
+\[
+\frac{\|e^{nc_2}X_2(B)\|}{e^{nc_1}a_{i1}}
+ =\exp\{n(H_{i1,m}-J_m+c_2-c_1)\}\le1.                 \tag{10}
+\]
+On \(E_m^-\),
+\[
+\frac{\|e^{nc_1}X_1(B)\|}{e^{nc_2}a_{i2}}
+ =\exp\{n(H_{i2,m}+J_m+c_1-c_2)\}\le1.                 \tag{11}
+\]
+
+Here is the spectral estimate needed to use those inequalities. If
+\[
+A_0=a e^{-U},\qquad 0\le B_0\le aI,
+\]
+then, for any density \(\xi\) and \(w>0\),
+\[
+\operatorname{Tr}\xi\,
+ 1_{\{|\log a-\log((A_0+B_0)/2)|>w\}}
+ \le \frac{16\operatorname{Tr}\xi U^2}{w^2}+6e^{-w/2}.   \tag{12}
+\]
+Indeed, take \(Q=1_{\{|U|\le w/2\}}\). Its discarded \(\xi\)-mass is at most
+\(4\operatorname{Tr}\xi U^2/w^2\). The lower spectral tail has
+\(\|P_{\rm low}Q\|^2\le2e^{-w/2}\), using
+\((A_0+B_0)/2\ge ae^{-w/2}Q/2\). For the upper tail,
+\[
+Q(A_0+B_0)Q/2\le a(e^{w/2}+1)Q/2
+\]
+gives \(\|P_{\rm high}Q\|^2\le e^{-w/2}\). Splitting
+\(P\sqrt\xi=PQ\sqrt\xi+P(I-Q)\sqrt\xi\) proves (12).
+No commutation or spectral-projection monotonicity is assumed.
+
+For the actual blocks,
+\[
+U_{ij}=g_{j,m}(K_j-dt_{ij,m}),\qquad
+\operatorname{Tr}\xi_{i,B}U_{ij}^2\le C(1+n),            \tag{13}
+\]
+uniformly in \(B,i,j\), by the exact spin entries and the truncated-geometric null excitation law.
+
+Applying (12)–(13) to (10)–(11), the normalized spectral score
+\[
+\frac{\log R_i(B)-\log\Omega_{m,c,B}-mI}{n}
+\]
+concentrates around \(Q_{i1,m}-c_1\) on \(E_m^+\), and around
+\(Q_{i2,m}-c_2\) on \(E_m^-\). At tolerance \(z>0\), the total error is bounded uniformly in \(r\) by
+\[
+r_n(z)=\frac{16C(1+n)}{z^2n^2}+6e^{-zn/2}.              \tag{14}
+\]
+Crucially, summation uses the true null block probabilities, whose sum is one; there is no factor counting blocks.
+
+Equations (1)–(2) give joint convergence of the sector indicators and endpoint scores. Their limiting boundaries have probability zero because \(\Sigma>0\). The resulting scalar sub-CDFs therefore converge uniformly in \(x\in\mathbb R\) and \(|r|\le A\): use a finite grid on compact threshold sets and tightness for the tails.
+
+Their limits are precisely
+\(\Gamma_i(x+c_1,x+c_2)\). Gaussian conditional densities are uniformly bounded, so shifting either threshold by \(z\) changes these limits by \(O(z)\). The spectral sandwich from (14), with \(z=n^{-1/3}\), proves the same uniform limit for the actual weighted-mixture spectral sub-CDFs.
+
+Finally, Proposition 27.1 applies directly to (8), restricted to the central sector. If \(F_{i,m}^{c,E}\) denotes that spectral sub-CDF, then
+\[
+\begin{aligned}
+\max_iF_{i,m}^{c,E}(x-u/n)-2e^{-u/2}-e^{-u}
+&\le\Pi_m^E(x+c_1,x+c_2)\\
+&\le\max_iF_{i,m}^{c,E}
+ \left(x+\frac{\log(4(m+1))}{n}\right).
+\end{aligned}                                                     \tag{15}
+\]
+For the upper bound, take the union of the two null branches in the same block spectrum of \(\Omega_{m,c}\), restricted to \(E_m\). Each branch has mixture cost at most \(e^{-mI-nx}/4\); (9) gives both required actual costs. This is one common projection.
+
+Taking \(1\ll u\ll n\) proves (6). ∎
+
+The limiting law is explicit. Let
+\[
+D=W_{i2}-W_{i1},\quad
+v_D=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12},\quad
+s_0^2=\frac{\det\Sigma}{v_D}>0,
+\]
+and write
+\[
+b_i(t)=D_{i1}
+ +\frac{\Sigma_{12}-\Sigma_{11}}{v_D}
+      \bigl(t-(D_{i2}-D_{i1})\bigr).
+\]
+If \(f_i\) is the \(N(D_{i2}-D_{i1},v_D)\) density, set
+\[
+t_i^+=p+A+\eta+h_{i2}-h_{i1},\qquad
+t_i^-=-q-A-\eta+h_{i2}-h_{i1}.
+\]
+Then
+\[
+\boxed{
+\Gamma_i(x_1,x_2)=
+ \int_{t>t_i^+}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
+ +\int_{t<t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt .
+}                                                               \tag{16}
+\]
+Both tails have positive probability under each actual null. The total sector probability \(p_i^E\) lies strictly between zero and one. Formula (16) also shows that both partial derivatives of every \(\Gamma_i\) are strictly positive at every finite threshold pair.
+
+There is a stronger operational consequence: **neither actual alternative can be deleted without a strict second-order improvement on this sector.**
+
+For alternative \(j\) alone, the same single-block moment estimate gives the exact risk limit
+\[
+B_j(t)=\max_i\Pr(E_i^+\cup E_i^-,\,W_{ij}\le t).           \tag{17}
+\]
+On \(E_i^+\), equation (1) and the sector definition imply
+\[
+W_{i2}-W_{i1}>A+\eta,
+\]
+whereas on \(E_i^-\),
+\[
+W_{i2}-W_{i1}<-A-\eta.
+\]
+Thus, whenever \(|x_1-x_2|\le A\),
+\[
+\begin{aligned}
+\Gamma_i(x_1,x_2)
+-\Pr(E_i^+\cup E_i^-,W_{i1}\le x_1)
+ &=\Pr(E_i^-,W_{i2}\le x_2,\ W_{i1}>x_1)>0,\\
+\Gamma_i(x_1,x_2)
+-\Pr(E_i^+\cup E_i^-,W_{i2}\le x_2)
+ &=\Pr(E_i^+,W_{i1}\le x_1,\ W_{i2}>x_2)>0.
+\end{aligned}
+\]
+Strict positivity follows from the everywhere-positive joint Gaussian density. Taking a row maximizing each binary risk yields
+\[
+\boxed{\Gamma(x_1,x_2)>\max\{B_1(x_1),B_2(x_2)\}.}       \tag{18}
+\]
+
+In exponent form, fix \(c\) with \(|c_1-c_2|\le A\) and
+\(0<\epsilon<\max_i p_i^E\). There is a unique \(y(c,\epsilon)\) satisfying
+\[
+\Gamma(y+c_1,y+c_2)=\epsilon.
+\]
+The actual sector exponent consequently obeys
+\[
+H_m^E(c,\epsilon)=mI+n\,y(c,\epsilon)+o(n).               \tag{19}
+\]
+If \(b_j(\epsilon)\) is the unique crossing of \(B_j\), then
+\[
+y(c,\epsilon)<
+\min_j\{b_j(\epsilon)-c_j\}.                             \tag{20}
+\]
+The convergence is uniform on compact parameter sets inside the stated domains. In particular, for fixed \(c,\epsilon\), every optimal sector effect eventually has **both weighted actual costs tight**:
+\[
+e^{nc_1}\operatorname{Tr}\sigma_{1,m}^{\otimes m}T
+=
+e^{nc_2}\operatorname{Tr}\sigma_{2,m}^{\otimes m}T
+=e^{-H_m^E(c,\epsilon)}.
+\]
+Otherwise, mixing with the optimizer retaining only the tight alternative would improve the objective, contradicting (20).
+
+Compared with the prior results:
+
+- Theory §47 already proves binary ranking switches and full-problem cost activity; those are not new here.
+- The supplied predecessor proves an equal-budget sector law. Equations (6), (18) and (19) extend this to a fixed-sector shared window of unequal actual budgets, with strict deletion gains and one common exact reversible channel.
+- The sector risk remains distinct from the full rejection loss.
+
+The **first strict obstacle** to extending (6) to the full-loss experiment is visible at the actual exponential scale. For equal budgets, the two norm ratios needed by the proof are
+\[
+\frac{\|X_2\|}{a_{i1}}=e^{n(H_{i1,m}-J_m)},\qquad
+\frac{\|X_1\|}{a_{i2}}=e^{n(H_{i2,m}+J_m)}.
+\]
+All four limiting angular penalties are positive. Hence, in a neighborhood of \(J_i=0\), **both ratios grow exponentially**, so neither endpoint concentration argument applies. That neighborhood has positive limiting probability under both nulls.
+
+This is an obstruction to the endpoint proof, not a proof that a global spectral law is impossible. The actual sum of the two displaced spin thermal matrices must still be evaluated there. The reversible channel above retains precisely those unresolved matrices; it does not replace their spectrum by eigenvalue lists.
+
+No Lean execution, repository writes, network mutations, new worktrees or persistent artifacts were used.
