@@ -2017,3 +2017,77 @@ $$
 This bound uses the actual forward map and the benchmark recomputed from the actual retained marginals and compressed reference.
 
 ## 追加锚（本行以下为增补区）
+
+## 176. Sharp score for quantum flags with a fixed spectral floor
+
+**定理 176.1 (The compressed ordinary score at leading order).** Keep the source and reference construction of §174, allowing any finite flag laws with real $z_j\in[-1,1]$ and $Ez_j=0$. For any flag channel write $\tau_j$ for its output on $|j\rangle\langle j|$, $A=E\tau_j$ and $B=E(z_j\tau_j)$. Assume $A$ has a uniform positive spectral floor and $\|B\|_2$ has a positive lower bound. Let $\Delta_T$ be the compressed relative entropy loss and $e_T$ the full trace-norm error of the recomputed ordinary benchmark. In the same limit $t(1+|\log t|)=o(c^2)$, $c,t\downarrow0$, with $\varepsilon=tc$,
+$$
+\begin{gathered}
+\Delta_T/\varepsilon^2=G_A(B)+o(1),\qquad e_T/\varepsilon=\|E_A(B)\|_1+o(1),\\
+G_A(B)=\tfrac12\operatorname{Tr} B\,D\log_A(B)+\operatorname{Tr}BA^{-1}B,\\
+E_A(B)=B+A^{1/2}BA^{-1/2}+A^{-1/2}BA^{1/2}.
+\end{gathered}
+$$
+For every positive definite density $A$ and Hermitian $B$ one has $\|E_A(B)\|_1^2\le 6 G_A(B)$. For $B\ne0$, equality holds exactly when $B=\gamma AU$ with $\gamma>0$ and $U$ a self-adjoint unitary commuting with $A$. If $B$ is traceless this requires $\operatorname{Tr}AU=0$. Consequently $e_T^2/\Delta_T\le6+o(1)$ on this fixed-floor class, with attainment in the limit by the two equal groups of §174. On the transverse preparation of §175, the limit is strictly below six even though its copywise decision risk improves on the two groups.
+
+*Proof.* The physical input is block diagonal in the original flag. Every flag channel therefore acts on it by preparing the states $\tau_j$, so no restrictions on their commutation are needed. In the retained qubit blocks, both compressed inputs have high block $A+tH+t^2E+O(t^3)$, cross block $tK+O(t^3)$, and low block $t^2L+O(t^3)$. The reference coefficients $(H,E,K,L)$ are $(0,-A,cB,A)$ and the source coefficients are $(-cB,-2A,A+cB,2A+2cB)$. For the last coefficient use $k_j^2/n_j+W_j=2+2c z_j+O(t)$ from the definitions. Their leading Schur blocks coincide in
+$$
+S=A-c^2 BA^{-1}B.
+$$
+The spectral floors for $A$ and $S$ are positive and uniform for small $c$. Also $\|B\|_1\le1$ because $\tau_j$ are density matrices and $|z_j|\le1$. All constants in the expansions can be chosen in terms of the fixed floor alone, which also bounds the output dimension.
+
+For each input, its high spectral space is the graph of $tR+O(t^2)$ with $R=K^*A^{-1}$. This follows from the separated spectral projection around the spectrum of $A$, by differentiating its commutation with the matrix. Its canonical high isometry has top block $I-t^2R^*R/2+O(t^3)$ and bottom $tR+O(t^2)$. The complementary low isometry has blocks $-tR^*+O(t^2)$ and $I+O(t^2)$. The projection and both isometries admit these expansions with uniform errors by the spectral floor. Thus the high block of each state in its own basis is
+$$
+X=A+tH+t^2\bigl(E+\tfrac12\{A^{-1},KK^*\}\bigr)+O(t^3),
+$$
+and the low block in that basis is $t^2 S+O(t^3)$.
+
+Denote the respective high blocks by $X_\rho,X_\sigma$ and the source on the reference high isometry by $X_{\rho\mid\sigma}$. The source on the reference low isometry has coefficient
+$$
+L_\rho-R_\sigma K_\rho-K_\rho^*R_\sigma^*+R_\sigma A R_\sigma^*=S+A .
+$$
+On the high sector, multiplying the two isometries out gives
+$$
+X_\rho-X_{\rho\mid\sigma}
+=t^2\left[A+c\left(B-\tfrac12(ABA^{-1}+A^{-1}BA)\right)\right]+O(t^3).
+$$
+The term proportional to $c$ has zero trace against $\log A$ by cyclicity. Also
+$$
+\operatorname{Tr}X_\rho(\log X_\rho-\log X_\sigma)
+=\operatorname{Tr}(X_\rho-X_\sigma)
+ +\tfrac12 t^2c^2\operatorname{Tr} B\,D\log_A(B)+O(t^3).
+$$
+This is the Hessian expansion of $\operatorname{Tr}X\log X$ with the trace term for unnormalized high blocks. That trace term is $O(t^3)$ because the two full states have trace one and their own low traces both have the leading value $t^2\operatorname{Tr} S$. Replacing $X_\rho$ by $X_{\rho\mid\sigma}$ in the reference logarithm expectation adds $t^2\operatorname{Tr}A\log A+O(t^3)$. In the low sector use $\log(t^2S+O(t^3))=(\log t^2) I+\log S+O(t)$. The low contribution to the joint relative entropy is therefore $-t^2\log t^2-t^2\operatorname{Tr} A\log S+O(t^3(1+|\log t|))$. The retained logarithmic term cancels the term $-t^2\log t^2$. As a result
+$$
+\Delta_T/t^2=\tfrac12 c^2\operatorname{Tr}B\,D\log_A(B)
++\operatorname{Tr}A(\log A-\log S)+O(t(1+|\log t|)).
+$$
+Diagonal evaluation gives $\operatorname{Tr}A\,D\log_A(C)=\operatorname{Tr} C$ for any Hermitian $C$. Expanding $\log S$ in $c^2$ gives a remainder $O(c^2)+O(t(1+|\log t|)/c^2)$ after division by $\varepsilon^2$.
+
+For the trace norm, the reference square root of §175 gives $J=\sqrt A+O(t^2)$, $K_0=cA^{-1/2}B+O(tc)$, and its factored low block $F=(A-K_0^*K_0)^{1/2}=\sqrt A+O(c^2)$. The source minus benchmark high block is $-\varepsilon E_A(B)+O(t^2)$. The benchmark cross block is $t(JK_0+JF)+O(t^2)=t(A+cB)+O(tc^2+t^2)$, so it agrees to within $o(\varepsilon)$ with the source cross block. Both low blocks are $O(t^2)=o(\varepsilon)$. After division by $\varepsilon$, the trace norm remainder is $O(c)+O(t/c)$, using the dimension bound.
+
+For the inequality diagonalize $A$ with eigenvalues $\lambda_i$. Let $\ell_{ij}$ be the divided difference of $\log$ at $\lambda_i,\lambda_j$, with value $1/\lambda_i$ on equal eigenvalues, and put
+$$
+W_{ij}=\tfrac12(\ell_{ij}+\lambda_i^{-1}+\lambda_j^{-1}),\qquad
+m_{ij}=1+\sqrt{\lambda_i/\lambda_j}+\sqrt{\lambda_j/\lambda_i}.
+$$
+Then $G_A(B)=\sum_{ij}W_{ij}|B_{ij}|^2$ and $E_A(B)_{ij}=m_{ij}B_{ij}$. With $u=(\lambda_i-\lambda_j)/(\lambda_i+\lambda_j)$, $s=\sqrt{1-u^2}$ and $h=\operatorname{atanh}(u)/u$ (value one at zero), direct algebra gives
+$$
+6W_{ij}(\lambda_i+\lambda_j)/2-m_{ij}^2=3(h-1)+2(1/s-1)^2\ge0.
+$$
+Equality in this scalar inequality occurs only at equal eigenvalues. For any self-adjoint contraction $V$, weighted Cauchy–Schwarz gives
+$$
+|\operatorname{Tr}VE_A(B)|^2
+\le G_A(B)\sum_{ij}\frac{m_{ij}^2}{W_{ij}}|V_{ij}|^2
+\le 6G_A(B)\operatorname{Tr}AV^2
+\le 6G_A(B).
+$$
+Take $V=\operatorname{sign}(E_A(B))$. Equality for $B\ne0$ forces $V^2=I$ and $[V,A]=0$ by strictness on unequal eigenvalues. Equality in the weighted Cauchy–Schwarz step then requires $B=\gamma AV$ for a positive scalar. Conversely substitution gives equality for these matrices. In the two equal groups, $A=I/2$ and $B$ is a positive multiple of the difference of the two rank-one projections, giving attainment. For §175 the nonzero $B$ is transverse to $A$ and $a_*>0$. Its limiting score is
+$$
+\frac{(1+2/\sqrt{1-a_*^2})^2}
+{\tfrac12\operatorname{atanh}(a_*)/a_*+1/(1-a_*^2)}
+<6,
+$$
+by the same strict scalar inequality.
+
+## 追加锚（本行以下为增补区）
