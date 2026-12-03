@@ -2137,3 +2137,70 @@ $$
 The fraction has continuous value $1/2$ at one, as follows from the integral $\int_0^\infty(1+v)^{-3}dv$. The off-diagonal entry of $\sqrt M$ is $c\beta\sqrt{x_t}/(1+\sqrt{x_t})+O(c^3)$ by the two-by-two square root formula, and $1-(\sqrt M)_{11}=O(c^2)$. Expanding the norm of the row gives the other limit. For $x\ne1$, the strict score bound follows from $x-1-\log x-(\sqrt x-1)^2=2(\sqrt x-1-\log\sqrt x)>0$. The formula at one gives two. These ratios occur on actual encoders. For instance, on the symmetric uniform grid prepare the pure states with common diagonal $A$ and off-diagonal $\sqrt{\delta(1-\delta)}\operatorname{sign}(z_j)$. Then $\beta=E|z_j|\to1/2$, and the two outputs generally fail to commute.
 
 ## 追加锚（本行以下为增补区）
+
+## 178. A uniform score bound across the two collapsing endpoints
+
+**引理 178.1 (Exact resolvent residual for a partial trace).** Let $\rho,\sigma$ be faithful density matrices on a finite bipartite space with retained marginals $P,Q$. Write $L_M$ and $R_M$ for left and right multiplication by $M$. For $u>0$ define
+$$
+T_u=L_\sigma+uR_\rho,\qquad
+K_u=(L_Q+uR_P)^{-1}P,\qquad
+E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho .
+$$
+Using the Hilbert–Schmidt inner product,
+$$
+D(\rho\Vert\sigma)-D(P\Vert Q)=\int_0^\infty\langle E_u,T_u^{-1}E_u\rangle\,du .
+$$
+
+*Proof.* Apply the integral formula for $-\log$ to the positive relative modular operator $L_\sigma R_\rho^{-1}$ on the vector $\sqrt\rho$. The left and right operators commute. The inverse of the shifted modular operator is $R_\rho^{1/2}T_u^{-1}R_\rho^{1/2}$, so its expectation is $\langle\rho,T_u^{-1}\rho\rangle$. The constant subtractions cancel between the full and retained integrals. This full resolvent value is the maximum over $Z$ of $2\operatorname{Re}\langle\rho,Z\rangle-\langle Z,T_uZ\rangle$. Restriction to $Z=K\otimes I$ gives exactly the retained quadratic by the partial trace, with optimum $K_u\otimes I$. The difference between the two optima is the squared residual norm in the statement by completing the square. In particular the integrand after subtraction is nonnegative.
+
+**定理 178.2 (Sharp asymptotic coefficient four for collapsing sign preparations).** Take the physical real flag family of §174 with any symmetric finite law of $z\in[-1,1]$. Encode each sign into a qubit with common diagonal $A=\operatorname{diag}(1-\delta,\delta)$ and off-diagonal $\operatorname{sign}(z)\sqrt{\delta(1-\delta)}$. At $z=0$ prepare $A$. Let $\beta=E|z|>0$, $q_0=1-t^2$, $q_1=t^2$, $a_+=1-\delta$, $a_-=\delta$, and $x=q_0a_-/(t^2a_+)$. Put
+$$
+F(x)=\frac{x(x-1-\log x)}{(x-1)^2},\qquad
+L(x)=\frac{\sqrt x}{1+\sqrt x},\qquad F(1)=\tfrac12 .
+$$
+As $t,c,\delta\downarrow0$, the norm error and true loss of the compressed ordinary experiment obey
+$$
+\begin{aligned}
+e_T&=2tc\beta\sqrt{q_0}\,a_+ L(x)(1+O(c+t+\sqrt\delta)),\\
+\Delta_T&\ge (1-O(c))(tc)^2\beta^2q_0 a_+ F(x).
+\end{aligned}
+$$
+The estimates are uniform in the relative rates of $t,c,\delta$ and in the symmetric flag law. In particular, $e_T^2/\Delta_T\le4+o(1)$, and this ratio tends to zero when $x\to0$. The coefficient four is sharp for a joint sequence with $x\to\infty$.
+
+*Proof.* Write $R,S$ for the actual encoded source and reference. Their products at $c=0$ are $R_0=P\otimes A$ and $S_0=Q\otimes A$. The original physical two-by-two blocks, conjugated by $\operatorname{diag}(1,1/t)$, have uniform positive spectral floors at $c=0$, and the scaled perturbations are $O(c)$ uniformly in $z,t$. This follows from the explicit coefficients of §174, with $W_j$ uniformly positive for small $t,c$. The original blocks are consequently between $1\pm O(c)$ times their $c=0$ counterparts in Loewner order. Positive encoding gives the same comparison for $R,S$ against $R_0,S_0$. It follows that $T_u^{-1}\ge(1-O(c))(L_{S_0}+uR_{R_0})^{-1}$ as operators on Hilbert–Schmidt space, uniformly in $u$ and $\delta$.
+
+The diagonal flag blocks of $R-R_0$ and $S-S_0$ vanish exactly since the prepared diagonal is constant. Put $k=c\beta$ and $s=\sqrt{q_0}$. In each off-diagonal flag block, factor out $k\sqrt{a_+a_-}$. The remaining matrices on the retained space are
+$$
+C=\begin{pmatrix}-t(1-\alpha)&t\\t&t^2d\end{pmatrix},\qquad
+D=\begin{pmatrix}0&ts\\ts&0\end{pmatrix},
+$$
+for source and reference respectively, where $d=2+O(t)$ uniformly in the law and $\beta$. To derive the low source entry, pair $z$ with $-z$. The $W_j$ are even in $z$. If $b=cz>0$, the difference between the corresponding terms $k_j^2/n_j$ is exactly
+$$
+\frac{2b\bigl(2k_t+t(k_t^2+b^2)\bigr)}{(1-\alpha)(1-t^2b^2)}.
+$$
+Thus $d$ is the average of the positive coefficient of $2b$ under weights proportional to $|z|$, establishing the uniform estimate.
+
+Diagonalize $P$ by $U=\begin{pmatrix}s&-t\\t&s\end{pmatrix}$, so $P=UQU^*$. Write $C^P=U^* C U$. Its $00$ entry is $-t+O(t^2)<0$ and its $10$ entry is $t+O(t^2)>0$. In left $Q$ and right $P$ eigenbases, $(K_u)_{lr}=U_{lr}q_r/(q_l+u q_r)$ and $(I-uK_u)_{lr}=U_{lr}q_l/(q_l+u q_r)$. The source-reference residual in Lemma 178.1 vanishes at the product pair. After factoring out $k\sqrt{a_+a_-}$, its retained $00$ entry on either off-diagonal flag block is
+$$
+\frac{s C^P_{00}}{1+u}
+-\frac{tq_0 C^P_{10}}{q_0+u q_1}
+-\frac{t^2s q_0}{q_1+u q_0}.
+$$
+All three terms are negative. Keep just the last term, using the flag row $-$ and column $+$, in the positive product-resolvent quadratic. The corresponding denominator is $a_-q_0+u a_+q_0$. We obtain
+$$
+\Delta_T\ge(1-O(c))k^2a_+a_-\int_0^\infty
+\frac{(t^2s q_0/(q_1+u q_0))^2}{a_- q_0+u a_+q_0}\,du .
+$$
+The substitution $u=t^2v/q_0$ evaluates the integral with its prefactor as $k^2t^2 q_0a_+F(x)$, using the integral for $F$ in §177.
+
+To estimate the norm uniformly, put $x_i=\sqrt{q_0a_i}$ and $y_i=t\sqrt{a_i}$ for each flag. The reference's block on high flag $i$ and low opposite flag $j$ has diagonal $x_i^2,y_j^2$ and cross entry $k x_i y_j$. Its positive root has cross entry
+$$
+o_i=\frac{k x_i y_j}{\sqrt{x_i^2+y_j^2+2\nu x_i y_j}},\qquad \nu=\sqrt{1-k^2}.
+$$
+The denominator is $(x_i+y_j)(1+O(k^2))$ uniformly. The sum of the changes in its two diagonal roots relative to $x_i,y_j$ is $O(k^2 x_i y_j/(x_i+y_j))$. Indeed the top diagonal root is $x_i(x_i+\nu y_j)/\sqrt{x_i^2+y_j^2+2\nu x_i y_j}$. Its derivative in $\nu$ is bounded by $C x_i y_j^2/(x_i+y_j)^2$ for $\nu$ near one. Exchanging $x_i,y_j$ gives the other derivative. This bounds the diagonal changes by $O(|k|\,|o_i|)$ even when $x_i/y_j$ degenerates.
+
+In particular $o_-=kt\sqrt{a_+}L(x)(1+O(k^2))$ and $|o_+/o_-|\le C(t+\sqrt\delta)$. The benchmark at $k=0$ is exactly $P\otimes A$. Its term linear in $o_-$ has two conjugate high-flag off-diagonal entries multiplied by $x_+(1-2t^2)$. Its other linear entries have an additional factor $O(t+\sqrt\delta)$ because their unperturbed diagonal roots are at most $O(t+\sqrt\delta)$. The terms from $o_+$, the diagonal changes, and the quadratic root perturbation are smaller by $O(t+\sqrt\delta+|k|)$ relative to $|o_-|$. Finally, the source changes from its product by $O(|k|t\sqrt\delta)=O((t+\sqrt\delta)|o_-|)$ by the exact matrix $C$. This yields the asserted relative norm estimate.
+
+The elementary inequality $x-1-\log x\ge(\sqrt x-1)^2$ gives $F(x)\ge L(x)^2$ including at one, and $L(x)^2/F(x)\to0$ as $x\to0$. The loss and norm estimates prove the uniform score conclusions. To see sharpness, use the symmetric midpoint law and take a sequence of finite crossover ratios tending to infinity. At each ratio choose $t,c$ sufficiently far into the weak-angle scale of Theorem 177.1. The corresponding exact limiting scores tend to four, and the parameters can be chosen so that $t,c,\delta$ all tend to zero.
+
+## 追加锚（本行以下为增补区）

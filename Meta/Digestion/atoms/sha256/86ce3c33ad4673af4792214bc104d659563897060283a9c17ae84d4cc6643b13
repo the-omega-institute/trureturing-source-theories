@@ -1,0 +1,13 @@
+**引理 178.1 (Exact resolvent residual for a partial trace).** Let $\rho,\sigma$ be faithful density matrices on a finite bipartite space with retained marginals $P,Q$. Write $L_M$ and $R_M$ for left and right multiplication by $M$. For $u>0$ define
+$$
+T_u=L_\sigma+uR_\rho,\qquad
+K_u=(L_Q+uR_P)^{-1}P,\qquad
+E_u=\rho-\sigma(K_u\otimes I)-u(K_u\otimes I)\rho .
+$$
+Using the Hilbert–Schmidt inner product,
+$$
+D(\rho\Vert\sigma)-D(P\Vert Q)=\int_0^\infty\langle E_u,T_u^{-1}E_u\rangle\,du .
+$$
+
+*Proof.* Apply the integral formula for $-\log$ to the positive relative modular operator $L_\sigma R_\rho^{-1}$ on the vector $\sqrt\rho$. The left and right operators commute. The inverse of the shifted modular operator is $R_\rho^{1/2}T_u^{-1}R_\rho^{1/2}$, so its expectation is $\langle\rho,T_u^{-1}\rho\rangle$. The constant subtractions cancel between the full and retained integrals. This full resolvent value is the maximum over $Z$ of $2\operatorname{Re}\langle\rho,Z\rangle-\langle Z,T_uZ\rangle$. Restriction to $Z=K\otimes I$ gives exactly the retained quadratic by the partial trace, with optimum $K_u\otimes I$. The difference between the two optima is the squared residual norm in the statement by completing the square. In particular the integrand after subtraction is nonnegative.
+
