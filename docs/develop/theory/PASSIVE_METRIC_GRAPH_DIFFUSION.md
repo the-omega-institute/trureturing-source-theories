@@ -2044,3 +2044,47 @@ For the chart realization let $g=Bf/\|Bf\|$ for the specified nonzero balanced d
 The lead formula used in §50.2 has the following normalization. With $M_B$ the diagonal mass matrix at the ports, $B=J_B M_B^{-1/2}$ and $\widehat R=M_B^{1/2}R M_B^{1/2}$, the normalized core response has $J_B^\ast,J_B$ outside the resolvent of $S$, because $B M_B^{1/2}=J_B$. In the contour estimate of the accompanying proof, the normalized loaded core block $T_\ell$ is uniformly bounded by coercivity and the core trace bound. Thus $P=I-dT_\ell=O(1+\sqrt{|\zeta|})$. This is enough for $P(\partial_\ell N)P-d'T_\ell^2=O(1+|\zeta|)$: a unit core load bounds the solution in the norm of the rotated form, and differentiation of loop coefficients perturbs that form by a uniformly bounded bilinear form in the same norm. The bound remains uniform as the leads shrink. The lead variant of §50.2 uses $0<t_\ast<H$. [Detailed core and lead calculations](../kirchhoff-coalescent-capacity-20261203/proof.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 52. Static dissipation and terminal control on the same core graphs
+
+**定理 52.1 (Exact terminal effort with a positive final gap).** In the scalar Kirchhoff lift of Theorem 50.1 fix a nonzero balanced port current $f$, a terminal time $T>0$ and a target scalar temperature $y\ne0$. Drive the physical graph by $f h(t)$ from zero initial state and read the same dipole temperature at time $T$. If $h$ vanishes on the last $\varepsilon$ of the time interval, the attained minimum of $\int_0^T |h(t)|^2\,dt$ is
+$$
+E_x(\varepsilon,T)=\frac{y^2}{\displaystyle\int_\varepsilon^T k_x(t)^2\,dt},
+\qquad
+k_x(t)=f^\ast H_x^D(t)f.
+$$
+Without a required positive final gap the infimum over well-defined controls is zero. Put $c=f^\ast M_B^{-1}f/\sqrt{2\pi D}$. For the matching pair of §51 with padded distinct ages $t_1<\cdots<t_{2q-2}$ and different static response, and for $0<T\le t_1$, one has
+$$
+\lim_{\varepsilon\downarrow0}\log^2(T/\varepsilon)
+  [E_+(\varepsilon,T)-E_-(\varepsilon,T)]
+=-\frac{y^2}{c^4}\int_0^T[k_+(t)^2-k_-(t)^2]\,dt\ne0.
+$$
+For $q=1$ the assertion holds for any $T>0$.
+
+*Proof.* The positive gap bounds the heat propagation from the form-dual vertex load to its terminal point trace, so the terminal scalar is the pairing of $h(v)$ with $k_x(T-v)$ on $[0,T-\varepsilon]$. Cauchy–Schwarz and its equality case give the displayed minimum and a control attaining it. Gaussian periodization of Theorem 50.1 gives, at fixed $D$,
+$$
+k_x(t)= c t^{-1/2}+O(t^{-1/2}e^{-1/(2Dt)}).
+$$
+Hence the integral in the denominator is
+$$
+c^2\log(T/\varepsilon)+A_x(T)+o(1),
+\qquad
+A_x(T)=\int_0^T[k_x(t)^2-c^2/t]\,dt.
+$$
+The latter integral converges absolutely at zero. The attained costs tend to zero as the gap shrinks, which gives the infimum claim using controls with actual finite readout.
+
+The scalar difference of the two exactly matching laws has at most $2q$ distinct nodes, zero total mass, and the padded $2q-2$ prescribed zeros. An additional distinct positive-time zero would identify the entire scalar law by Theorem 51.1 and its mass row. The difference of the dipole kernels therefore has strict constant sign before the first padded age. If there are no prescribed ages and $q=1$, it has strict constant sign throughout $t>0$. Each kernel is positive since it integrates positive heat weights against the nonzero spectral measure of the balanced load. Thus $A_+(T)-A_-(T)$ is the finite nonzero integral in the claim. Subtracting the two reciprocal costs gives the stated limit.
+
+**推论 52.2 (Static dissipation equals twice the Gramian trace).** For the same balanced physical load on the core graph, the infinite-horizon controllability Gramian in the mass $L^2$ space is trace class and has trace $f^\ast R_{c,x}^D(0)f/2$. The static gap of the exact heat pair therefore also separates these Gramian traces.
+
+*Proof.* Let $v_t=e^{-tA_x}C_B^\ast f$ for the form-dual load $C_B^\ast f$. For $t>0$ this vector is in the mass space and $\|v_t\|^2=k_x(2t)$ by the spectral theorem. Near zero this is $O(t^{-1/2})$. At infinity it decays exponentially because $f$ is balanced and the compact connected graph has a positive gap on the orthogonal complement of constants. Thus the integral of the positive rank-one operators $v_tv_t^\ast$ converges in trace norm. Its trace is $\int_0^\infty k_x(2t)\,dt=f^\ast R_{c,x}^D(0)f/2$ by the spectral expansion. The centered response on a balanced current is the exact original network dissipation by Theorem 50.1.
+
+### Details of the chamber and lead estimates
+
+At a tuple with disjoint adjacent collisions, choose orthonormal normal coordinates $d_j=(x_{i_j+1}-x_{i_j})/\sqrt2$. All noncolliding consecutive gaps are strictly positive, so some product box of side lengths $2b$ in the remaining directions and $(0,b)$ in the $d_j$ directions lies inside the chamber near the tuple. If $x_1=0$ is present, take its interval to be $(0,b)$ with a Neumann left endpoint. The other faces away from the tuple can be killed. For any interior start $\eta$ of the chamber, let $U$ be a compact interior box inside this product box with positive volume. The killed chamber kernel at time $t/2$ from $\eta$ to $z\in U$ has a strictly positive minimum. The assertion also holds for an isolated reflecting endpoint in the start. For the second half of the propagation, killing at the artificial box faces only decreases the kernel. The product-box kernel is the product of its interval kernels. The Dirichlet factor in each collision coordinate, divided by $d_j$, extends continuously to the face with a strictly positive value by the one-dimensional boundary derivative. All other factors are positive at the tuple. Continuity on $U$ gives a common positive lower bound for that product after division. The semigroup integral restricted to $U$ then dominates a positive constant times $\prod_j d_j$. The determinant divided by the actual gaps extends continuously by successive column differences. This proves the strict paired-confluent limit in §51.1 even at an additional reflecting endpoint.
+
+For the rank calculation in §51.2, the common blocks of the two residues on $W^\perp$ are $C_\lambda\ge0$, and their common cross block is $X_\lambda$. Positivity gives $X_\lambda C_\lambda^+C_\lambda=X_\lambda$. Applying the same block upper triangular congruence with upper-right block $-X_\lambda C_\lambda^+$ to both residues makes their cross blocks zero and leaves $D_\lambda|_W$ unchanged. The positive inertia of their difference on $W$ is bounded by the rank of the first remaining block there. For the common positive moment operator formed with the selector, a vector in its kernel has zero quadratic form in every positively weighted summand. Positivity then makes it lie in the kernels of both residue parts at all unselected nodes. For the $k$ selected nodes, pick exactly $k$ of the original tests. Their evaluation matrix is invertible by the distinct-column case of Theorem 51.1. Applying these equations to the same vector makes the remaining $k$ differences kill it as well.
+
+For the lead contour in §50, use the norm $[a_{x,\ell}(v,v)+|\zeta|b_{x,\ell}(v,v)]^{1/2}$, where $a,b$ are energy and mass forms, on the core or the core with unloaded leads. On the fixed core the diffusion and density coefficients have uniform positive lower bounds for $0\le\ell\le\ell_0$, and the edge lengths are fixed. The one-dimensional trace inequality at each original port therefore bounds the core trace by a constant times this norm for $|\zeta|\ge1$. The rotated complex form is coercive by the factor $\cos(\vartheta/2)$. A unit core load gives a solution uniformly bounded in the form norm and hence a uniformly bounded core response, with or without its passive leads. To bound $\partial_\ell N$, the loop derivatives are scalar multiples of the fixed mass weights, with uniformly bounded ratios to the current loop coefficients. Thus the derivative of the core form, including the $\zeta$ term, has bounded bilinear norm in this same form norm. Inverse differentiation pairs this derivative with the core load solutions and gives $\|\partial_\ell N\|=O(1)$. Now $P=I-dT_\ell=O(1+\sqrt{|\zeta|})$ and $d'=O(|\zeta|)$. Consequently the differentiated lead resolvent is $O(1+|\zeta|)$ all along the contour, with constants independent of the shrinking lead lengths. This supplies the uniform estimate used in the integral of the accompanying proof.
+
+## 追加锚（本行以下为增补区）

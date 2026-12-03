@@ -1,0 +1,4 @@
+**推论 52.2 (Static dissipation equals twice the Gramian trace).** For the same balanced physical load on the core graph, the infinite-horizon controllability Gramian in the mass $L^2$ space is trace class and has trace $f^\ast R_{c,x}^D(0)f/2$. The static gap of the exact heat pair therefore also separates these Gramian traces.
+
+*Proof.* Let $v_t=e^{-tA_x}C_B^\ast f$ for the form-dual load $C_B^\ast f$. For $t>0$ this vector is in the mass space and $\|v_t\|^2=k_x(2t)$ by the spectral theorem. Near zero this is $O(t^{-1/2})$. At infinity it decays exponentially because $f$ is balanced and the compact connected graph has a positive gap on the orthogonal complement of constants. Thus the integral of the positive rank-one operators $v_tv_t^\ast$ converges in trace norm. Its trace is $\int_0^\infty k_x(2t)\,dt=f^\ast R_{c,x}^D(0)f/2$ by the spectral expansion. The centered response on a balanced current is the exact original network dissipation by Theorem 50.1.
+
