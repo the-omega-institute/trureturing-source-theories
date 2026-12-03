@@ -1363,3 +1363,54 @@ Corollary 45.4 extends the strict occupation range below the $91/500$ edge of Th
 [wu45-225]: https://github.com/the-omega-institute/trureturing-source-theories/pull/225
 
 ## 追加锚（本行以下为增补区）
+
+## 46. Warm energy and cold eigenbasis coherence
+
+Use the warm-first CAR order and physical signed normalization of §45. The warm and cold jumps are $e\otimes I$ and $Z\otimes e$. Write $\sigma=\operatorname{Tr}_{\rm warm}\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$. Let $P_\sigma$ pinch $\rho$ in a cold eigenbasis of $\sigma$, let $K=S(P_\sigma)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of the cold off-diagonal block of $\sqrt{\rho}$ in this basis. Use $\theta=1-\alpha(R)/\alpha(r)$. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**Theorem 46.1 (Cold coherence bound from the warm energy).** For every complex two-mode CAR density and finite cube-root odds $1\le r\le R$, set $E=E_r(\rho)$ and use the warm square-root variables $T,W,C,v,z,p$ of §45.2. If $p\le1/3$, then $u\le p/2$. This coefficient is sharp in terms of $p$ at any faithful cold marginal with distinct eigenvalues. If $E\le1/3$ then $u\le E/2$. At $s>0$, the entropy obeys
+$$
+K\le H_s(u)=s\,h(u/s)+(1-s)h(u/(1-s))
+$$
+with binary entropy $h$. The deficit has the identity
+$$
+\Delta=\delta_R(\sigma)+G_R+\theta E
+ +(1-\theta)J_\sigma+(1-\theta)R_\sigma-\alpha(R)K,
+$$
+where $G_R=E_R(\rho)-E_R(\sigma;e)$, $J_\sigma=E_r(\rho)-E_r(P_\sigma)$, and $R_\sigma$ is the mass-weighted warm conditional deficit for $P_\sigma$ at $\alpha(r)$. These three terms are nonnegative.
+
+For the energy bound use $\sigma=T^2+N$, $N=W^2+CC^\ast+C^\ast C$. Section 45.2 gives $p=\operatorname{Tr}N\le E$. In the cold eigenbasis put $L=|W_{01}|^2+|C_{01}|^2+|C_{10}|^2$ and $D_0=p-2L$. The entries of $N$ satisfy $|N_{01}|\le\sqrt{2 D_0L}$. Indeed the $W^2$ term is bounded by $\sqrt{2(|W_{00}|^2+|W_{11}|^2)}|W_{01}|$, and the other terms by $(|C_{00}|+|C_{11}|)(|C_{01}|+|C_{10}|)$. Apply Cauchy–Schwarz to these two bounds. Since $(T^2)_{01}=(\operatorname{Tr}T)T_{01}=-N_{01}$ and $(\operatorname{Tr}T)^2\ge1-p$, one gets $u=L+|T_{01}|^2\le L+2D_0 L/(1-p)$. For $p\le1/3$, the last term is at most $D_0/2$. To attain $u=p/2$, take diagonal faithful $\sigma$, $C=0$, $W$ purely off-diagonal with real entries $w>0$, and $T=\sqrt{\sigma-w^2I}$. The inverse warm block transformation gives positive diagonal blocks of $\sqrt\rho$ for sufficiently small $w$. Squaring yields cold marginal $\sigma$, $u=w^2$, and $p=2w^2$.
+
+Vectorize $\sqrt{\rho}$ to purify $\rho$, and measure the cold basis on the first system and the conjugate cold basis on its purifying copy. Their probability table has diagonal $(s-u,1-s-u)$ and off-diagonal entries $u$. After the first measurement the conditional purification is pure. Its two reduced entropies coincide, so the Holevo information with the full purifying system is $S(\rho)-\sum_i s_i S(\tau_i)$. The conditional entropy before the second measurement is then $K$. Measuring the purifying cold basis decreases mutual information and increases this conditional entropy. The conditional entropy of the table is $H_s(u)$, hence $K\le H_s(u)$. For the deficit identity, combine the marginal chain of §45.1 with $D(\rho\Vert d_r\otimes\sigma)=K+\sum_i s_iD(\tau_i\Vert d_r)$, where $\tau_i$ are the actual normalized warm blocks of $P_\sigma$. Warm pinching, Lieb concavity and the signed cold jump give $G_R\ge0$. Cold basis pinching leaves the warm jump invariant and gives $J_\sigma\ge0$. The sharp one-mode inequality gives $R_\sigma\ge0$.
+
+**Corollary 46.2 (Strict deficit on an intermediate CAR region).** At $(r,R)=(2,16)$ every complex trace-one PSD density with $q\in[1/10,11/100]$, $s\in[1/600,1/500]$ and $E_2(\rho)\le1/1150$ has $\Delta>1/4000$. This conclusion transfers to all nonzero PSD observables in the region by the normalization of §45.
+
+For the cold marginal floor, set $x=s^{1/3}$, $y=(1-s)^{1/3}$ and $\xi=(q-s)/(1-2s)$ in the physical cold basis. The two mixed traces in the one-mode energy are
+$$
+M_1=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\qquad
+M_2=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+$$
+For $x\le127/1000$ and $0\le\xi\le q\le11/100$, bounding $y$ by one gives $M_1\le q-(1-x)q^2+x^2$ and $M_2\le q-(1-x^2)q^2+x$. The bounds follow by expanding the products and using the monotonicity of the respective quadratics through $q=11/100$. With $\gamma=9/(4\cdot4097)$, $c=1-(\alpha/\gamma)\log(4097/4096)$ and $\lambda=16\cdot66/273$, the cold deficit is at least
+$$
+\gamma\big[c-\lambda q+(256(1-x)+16(1-x^2))q^2-256x^2-16x\big]+\alpha h(s).
+$$
+The field identity uses $(16^3-1)-3\alpha\log(16)/\gamma=256+16-\lambda$. From $842/1215<\log 2<7/10$ one gets $1/4<\alpha<253/1000$, $c>887/1000$ and $\lambda<4$. The logarithm bounds follow from the first three terms and the geometric remainder of the series for $2\operatorname{arctanh}(1/3)$. Substituting $x=127/1000$, $c=887/1000$ and $\lambda=4$ lowers the bracket. The resulting quadratic increases on $[1/10,11/100]$ by its derivative at $1/10$, giving the lower bound $-20510779/6250000$. Also $h(s)\ge h(1/600)>(6+599/600)/600$ by $\log 600>6$ and $-\log(1-1/600)>1/600$. The positive cold marginal floor is therefore strictly greater than $4106571979/3687300000000$.
+
+For the entropy, $h(a)\le a\log(1/a)+a$ and $u\le E/2$ give
+$$
+K\le (E/2)\,[2+\log(4/(500E^2))]
+$$
+with the continuous value at zero. Here $v[2+\log(s(1-s)/v^2)]$ increases through $E/2$ and $s\le1/500$. Use $\theta=71/156$ and $\alpha(16)<51/200$. The contribution $\theta E-(51/200)(E/2)[2+\log(4/(500E^2))]$ decreases through $1/1150$, since the logarithm is at least $\log(10580)>4$. The sum of terms 0 through 16 of the exponential series gives $\exp(93/10)>10580$. Thus the cold floor $4106571979/3687300000000$ yields
+$$
+\Delta>
+\frac{4106571979}{3687300000000}
++\frac{71}{156\cdot1150}
+-\frac{51}{200}\frac{113}{23000}
+>\frac1{4000}.
+$$
+
+
+In this region the measured envelope of (42.1) can be negative even with its true conditional warm contribution. Set $M=\operatorname{diag}(1/16,1/2,1/8,1)$ and $O=\frac1{37}\left(\begin{smallmatrix}35&-12\\12&35\end{smallmatrix}\right)$. Use $t=1/2000$, $c_t=(1-t^2)/(1+t^2)$ and $h_t=2t/(1+t^2)$. Let $V_{ij}(\zeta)$ act on the ordered plane $(i,j)$ by the unitary matrix $\left(\begin{smallmatrix}c_t&-\bar\zeta h_t\\\zeta h_t&c_t\end{smallmatrix}\right)$ and fix its complement. In zero-based occupation coordinates take $U=V_{02}(1)V_{03}(i)(I\otimes O)$ and $\rho=UM^3U^\ast/\operatorname{Tr}M^3$. Direct rational enclosures give $q\in(1067,1068)/10000$, $s\in(195,196)/100000$ and $E_2(\rho)\in(17,18)/10^7$. The full lower envelope in (42.1) is below $-2/1000$ while the actual deficit lies in $(288,289)/100000$. Indeed the conditional warm sum in (42.1) is at most $E_2(\rho)$, so its lower envelope is bounded above by the sum of the measured cold term and the exact warm energy. These strict comparisons hold on an open neighborhood of this faithful complex density. The older warm-ray criterion of §39.1 also certifies this fixture. In its warm block form the Schur inequality $(1/250)A-CB^{-1}C^st>0$ makes the squared ray amplitude less than $1/250$. Both normalized cold blocks satisfy the cold marginal rectangle above. The corresponding ray lower bound exceeds $138632675089/335544300000000$, using nonnegativity of its energy gain and $H(1)\le\log 2$. The unrestricted intermediate sector and Wu's Conjecture 3.14 remain open.
+ The replay evaluates the actual signed energies in the rational complex eigenframe and uses outward rational enclosures for the logarithms and positive roots. [Exact replay](../../wu-warm-energy-20261203/replay.py)
+
+## 追加锚（本行以下为增补区）

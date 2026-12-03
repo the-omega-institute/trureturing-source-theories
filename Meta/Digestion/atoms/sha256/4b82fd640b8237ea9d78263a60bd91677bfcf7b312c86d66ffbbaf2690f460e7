@@ -1,0 +1,15 @@
+**Theorem 46.1 (Cold coherence bound from the warm energy).** For every complex two-mode CAR density and finite cube-root odds $1\le r\le R$, set $E=E_r(\rho)$ and use the warm square-root variables $T,W,C,v,z,p$ of §45.2. If $p\le1/3$, then $u\le p/2$. This coefficient is sharp in terms of $p$ at any faithful cold marginal with distinct eigenvalues. If $E\le1/3$ then $u\le E/2$. At $s>0$, the entropy obeys
+$$
+K\le H_s(u)=s\,h(u/s)+(1-s)h(u/(1-s))
+$$
+with binary entropy $h$. The deficit has the identity
+$$
+\Delta=\delta_R(\sigma)+G_R+\theta E
+ +(1-\theta)J_\sigma+(1-\theta)R_\sigma-\alpha(R)K,
+$$
+where $G_R=E_R(\rho)-E_R(\sigma;e)$, $J_\sigma=E_r(\rho)-E_r(P_\sigma)$, and $R_\sigma$ is the mass-weighted warm conditional deficit for $P_\sigma$ at $\alpha(r)$. These three terms are nonnegative.
+
+For the energy bound use $\sigma=T^2+N$, $N=W^2+CC^\ast+C^\ast C$. Section 45.2 gives $p=\operatorname{Tr}N\le E$. In the cold eigenbasis put $L=|W_{01}|^2+|C_{01}|^2+|C_{10}|^2$ and $D_0=p-2L$. The entries of $N$ satisfy $|N_{01}|\le\sqrt{2 D_0L}$. Indeed the $W^2$ term is bounded by $\sqrt{2(|W_{00}|^2+|W_{11}|^2)}|W_{01}|$, and the other terms by $(|C_{00}|+|C_{11}|)(|C_{01}|+|C_{10}|)$. Apply Cauchy–Schwarz to these two bounds. Since $(T^2)_{01}=(\operatorname{Tr}T)T_{01}=-N_{01}$ and $(\operatorname{Tr}T)^2\ge1-p$, one gets $u=L+|T_{01}|^2\le L+2D_0 L/(1-p)$. For $p\le1/3$, the last term is at most $D_0/2$. To attain $u=p/2$, take diagonal faithful $\sigma$, $C=0$, $W$ purely off-diagonal with real entries $w>0$, and $T=\sqrt{\sigma-w^2I}$. The inverse warm block transformation gives positive diagonal blocks of $\sqrt\rho$ for sufficiently small $w$. Squaring yields cold marginal $\sigma$, $u=w^2$, and $p=2w^2$.
+
+Vectorize $\sqrt{\rho}$ to purify $\rho$, and measure the cold basis on the first system and the conjugate cold basis on its purifying copy. Their probability table has diagonal $(s-u,1-s-u)$ and off-diagonal entries $u$. After the first measurement the conditional purification is pure. Its two reduced entropies coincide, so the Holevo information with the full purifying system is $S(\rho)-\sum_i s_i S(\tau_i)$. The conditional entropy before the second measurement is then $K$. Measuring the purifying cold basis decreases mutual information and increases this conditional entropy. The conditional entropy of the table is $H_s(u)$, hence $K\le H_s(u)$. For the deficit identity, combine the marginal chain of §45.1 with $D(\rho\Vert d_r\otimes\sigma)=K+\sum_i s_iD(\tau_i\Vert d_r)$, where $\tau_i$ are the actual normalized warm blocks of $P_\sigma$. Warm pinching, Lieb concavity and the signed cold jump give $G_R\ge0$. Cold basis pinching leaves the warm jump invariant and gives $J_\sigma\ge0$. The sharp one-mode inequality gives $R_\sigma\ge0$.
+

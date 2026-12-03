@@ -1,0 +1,4 @@
+## 46. Warm energy and cold eigenbasis coherence
+
+Use the warm-first CAR order and physical signed normalization of §45. The warm and cold jumps are $e\otimes I$ and $Z\otimes e$. Write $\sigma=\operatorname{Tr}_{\rm warm}\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$. Let $P_\sigma$ pinch $\rho$ in a cold eigenbasis of $\sigma$, let $K=S(P_\sigma)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of the cold off-diagonal block of $\sqrt{\rho}$ in this basis. Use $\theta=1-\alpha(R)/\alpha(r)$. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+

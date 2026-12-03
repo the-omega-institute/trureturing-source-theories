@@ -1720,3 +1720,72 @@ In both experiments the diagonal part of $J_S$ is $53/8$. In the two-by-two bloc
 Theorem 167.1 implies that a uniform transport-defect bound by a function of the lost source–reference entropy that vanishes at zero fails even with $Q=I/2$ and a fixed faithful joint reference. The strict-excess bounded-output compression problem and $C(2)=6$ remain open. These conclusions have ordinary mathematical status.
 
 ## 追加锚（本行以下为增补区）
+
+## 168. Entropy charged to score loss under environment compression
+
+Use the supported finite-dimensional conventions of the first volume, with retained system $R=\mathbb C^2$, source $\rho$, reference $\sigma$, marginals $P,Q$, and $Q>0$. Let $e$, $\Delta>0$ and $S=e^2/\Delta$ denote the ordinary full trace-norm error, Umegaki loss and score. Under an environment CPTP map write $e_T,\Delta_T,S_T$ for the recomputed quantities and set $S_T=0$ at $\Delta_T=0$. [Ordinary Petz definitions and protected compression](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) · [Retained-qubit bound](https://github.com/the-omega-institute/trureturing/blob/25695425c149b63c11803d3e036367b882d5db3c/D5/S3/Quantum/Recovery/PetzRetainedQubitPairing.lean)
+
+**Theorem 168.1 (Score bound for a reference-reducing projection).** Let $J$ be a projection on the environment with $[I_R\otimes J,\sigma]=0$. Keep the block on $JE$ and erase the complement to a distinct flag. Set $w=\operatorname{Tr}[\rho(I_R\otimes(I-J))]$ and $C_*=8+2\sqrt2$. This CPTP map has environment dimension $\operatorname{rank}(J)+1$, preserves both retained marginals, and obeys
+$$
+S\le S_T+\kappa(w)+C_*w,\qquad
+\kappa(w)=\frac{4(1-2w)}{\log((1-w)/w)}.
+$$
+Use the continuous values $\kappa(1/2)=2$ and $\kappa(0)=\kappa(1)=0$. When the source also reduces the cut, remove $\kappa(w)$. When the normalized tail reference is a product, replace $C_*$ by $2$. For $\eta>0$, any cut with $w\le\min(1/4,\eta/(4C_*),e^{-16/\eta}/2)$ takes each score $S>6+\eta$ to $0<\Delta_T$ and $S_T>6+\eta/2$.
+
+For any physical compressor and a CPTP decoder $D$ satisfying $D(Y_T)=Y$, put $L=\Delta-\Delta_T$ and $d=\|\rho-D(M\rho)\|_1$, where $M$ is the joint compression. Contractivity gives $e\le e_T+d$. If $d^2\le cL$, Cauchy–Schwarz gives
+$$
+e^2\le(e_T+\sqrt{cL})^2\le(S_T+c)(\Delta_T+L).
+$$
+For $\Delta_T=0$, supported Petz equality gives $e_T=0$ and the conclusion follows directly.
+
+For the specific map, let $\bar\rho$ be the cut pinch. The entropy difference $\Delta-\bar\Delta=D(\rho\Vert\bar\rho)=L_1$ follows by taking the expectations of both block-diagonal logarithms in $\bar\rho$. The tail of $\bar\rho$ is $w\rho_b$ and that of $\sigma$ is $\beta\sigma_b$. Use $P_b,Q_b$ for the respective normalized tail marginals. Compression sends these tails to $wP_b,\beta Q_b$. Relative entropy on the direct sum, including the classical mass terms, gives $\bar\Delta-\Delta_T=w[D(\rho_b\Vert\sigma_b)-D(P_b\Vert Q_b)]=L_2$. The decoder keeps the head and applies the ordinary tail Petz map to the flag with supported inverses and a trace-preserving completion. It recovers the benchmark because it sends the flag benchmark $\beta\sqrt{Q_b}A\sqrt{Q_b}$ to $\beta\sqrt{\sigma_b}(A\otimes I)\sqrt{\sigma_b}$, where $A=Q^{-1/2}P Q^{-1/2}$. The decoder error relative to $\bar\rho$ is bounded by $\sqrt{C_*wL_2}$ by the retained-qubit inequality applied to the normalized tail pair. The product-tail case reduces to Pinsker because the tail ordinary benchmark is $P_b$ tensored with the reference environment state. These identities use the actual supports. Zero mass terms contribute zero, and finite relative entropy forces the source to vanish on a tail of zero reference mass. [Reverse benchmark identity](https://github.com/the-omega-institute/trureturing/blob/25695425c149b63c11803d3e036367b882d5db3c/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean)
+
+To bound $\|\rho-\bar\rho\|_1$, let $x$ be the trace norm of the rectangular off-diagonal block of $\rho$. An auxiliary CPTP map puts each corresponding pair of left and right singular vectors in two orthogonal qubit labels and sums over pairs. Unpaired basis vectors go to their respective labels in separate Kraus terms. The two image matrices have diagonal $(1-w,w)$ and respectively off-diagonal entries $x$ and $0$. The relative entropy between them as a function of $z=x^2$ has derivative $\log((1+r)/(1-r))/r$ with $r=\sqrt{(1-2w)^2+4z}$. This derivative is increasing by its nonnegative power series, and its value at zero is $4/\kappa(w)$. Data processing gives $4x^2\le\kappa(w)L_1$. The full trace norm of $\rho-\bar\rho$ is $2x$. For product sources $Q\otimes\left(\begin{smallmatrix}1-w&x\\x&w\end{smallmatrix}\right)$ and the pinched product reference, the ratio of squared coherence error to $L_1$ tends to $\kappa(w)$ as $x\to0$. This proves sharpness of the coherence coefficient.
+
+The triangle inequality and Cauchy–Schwarz give $d^2\le(\kappa(w)+C_*w)(L_1+L_2)$. The entropy charge is exactly $L_1+L_2=\Delta-\Delta_T$. For $w\le1/4$, $\kappa(w)\le4/\log(1/(2w))$. The displayed cutoff makes the two additive terms at most $\eta/4$ each. The output score is strictly positive, giving $\Delta_T>0$ and the asserted strict threshold.
+
+A low-weight product tail incurs at most $2w$ score loss when the source is block diagonal across the cut. Adding a common maximally mixed spectator demonstrates a limit of the projection hypothesis. Any fixed-rank environment projection then captures arbitrarily little source mass as the spectator dimension grows, while tracing out that spectator preserves the score exactly. The required uniform compression for all strict-excess inputs remains open.
+
+**Proposition 168.2 (Bounded reflection pressure at a fixed marginal).** Fix a faithful joint reference $\sigma$ and a faithful retained source marginal $P$. Let $\mathcal F$ be the densities with this marginal, $d=D(P\Vert Q)$, and $Y$ be their common ordinary benchmark. For Hermitian $H$ define
+$$
+\Psi(H)=\inf_{Z=Z^\ast}\big[\log\operatorname{Tr}\exp(\log\sigma+H+Z\otimes I)-\operatorname{Tr}PZ\big],
+$$
+where $Z$ acts on the retained space. For any $c>0$,
+$$
+\max_{\rho\in\mathcal F}\big[\|\rho-Y\|_1^2-c\Delta(\rho)\big]
+=c\max_{0\le u\le4/c,\ K=K^\ast=K^{-1}}
+\big[\Psi(uK)-u\operatorname{Tr}(KY)-cu^2/4+d\big].
+$$
+If this maximum is positive then each maximizing $\rho$ is faithful and has an invertible residual $\rho-Y$ when the environment dimension is at least two. It satisfies $\log\rho=\log\sigma+u\operatorname{sign}(\rho-Y)+Z\otimes I$ with $u=2\|\rho-Y\|_1/c$ and the field $Z$ enforcing the retained marginal.
+
+Minimize $\operatorname{Tr}\exp(\log\sigma+H+Z\otimes I)-\operatorname{Tr}PZ$ over Hermitian $Z$. Its Hessian is the positive logarithmic-mean quadratic form for the positive exponential. For eigenvalue extremes $m\le M$ of $Z$, least eigenvalue $a$ of $\log\sigma+H$, and $p=\lambda_{\min}(P)>0$, the objective is at least $e^{a+M}-M+p(M-m)$. Sublevels are compact. Stationarity gives the unique $\omega_H=\exp(\log\sigma+H+Z_H\otimes I)$ with retained marginal $P$. The trace is one. The constrained Gibbs identity is
+$$
+\operatorname{Tr}H\rho-D(\rho\Vert\sigma)
+=\Psi(H)-D(\rho\Vert\omega_H),\qquad
+\Psi(H)=-\operatorname{Tr}PZ_H .
+$$
+Indeed each field gives an upper bound on the left by the variational formula for the normalized exponential. Equality holds at $\rho=\omega_H$ and $Z=Z_H$. Optimize the scalar identity $e^2/c=\max_{0\le u\le4/c}(ue-cu^2/4)$ using trace duality over Hermitian joint reflections $K$. Compactness gives the stated identity. Freeze a maximizing $u$ and a sign reflection at a positive optimizer. Gibbs uniqueness forces the optimizer to be $\omega_{uK}$. If the residual has a kernel vector $v$, both sign extensions differing by $2|v\rangle\langle v|$ must produce the same $\rho$. Subtracting the two logarithm identities gives a rank-one nonzero matrix of the form $(Z_--Z_+)\otimes I$. This is impossible for environment dimension at least two.
+
+For a fixed actual compressed source, the same variational expression holds with the additional term $-D(\rho_T\Vert\omega_{T,uK})$ inside the maximum over $u,K$, using its recomputed benchmark and faithful compressed reference. This term follows from the constrained Gibbs identity before optimizing the source. The universal sign of the reflection pressure at $c=6$ remains open.
+
+## 169. Reversible relaxation of the benchmark and three-label randomization
+
+**Proposition 169.1 (Dirichlet control of the benchmark transport defect).** Use a physical compression $M$ and its ordinary reference Petz decoder $D$, with reference states faithful on their carriers. Put $S=M\sigma$ and $\Gamma_S(B)=\sqrt S B\sqrt S$. On compressed observables define $K=\Gamma_S^{-1}M\Gamma_\sigma M^\ast$. Then $K$ is UCP and preserves the functional $\operatorname{Tr}S(\cdot)$. It is positive and self-adjoint for the KMS inner product $\langle B,C\rangle_S=\operatorname{Tr}B^\ast\Gamma_S(C)$, with spectrum in $[0,1]$. Its Poisson semigroup $e^{s(K-I)}$ is KMS reversible, and $K^n$ converges to the conditional expectation onto its fixed-point algebra. For marginal likelihood $A$, with identity on the environment suppressed, the defect is $F=Y_T-MY=\Gamma_S((I-K)A)$. With $\mathcal E=\langle A,(I-K)A\rangle_S$ one has
+$$
+\mathcal E\le\inf_{c\in\mathbb R}\|A-cI\|_{\rm op}\|F\|_1,\qquad
+\|F\|_1\le\sqrt{\mathcal E}.
+$$
+
+Unitality follows from $M\sigma=S$, and trace preservation of $M$ gives stationarity. The identity $\langle B,KC\rangle_S=\langle M^\ast B,M^\ast C\rangle_\sigma$ gives self-adjointness and positivity. Operator-norm contractivity gives the spectral upper bound. The Poisson series is a convex combination of the powers of $K$. For each fixed $B$, Kadison's inequality and the faithful stationary state give equality in both Schwarz inequalities. Thus each fixed $B$ is in the multiplicative domain, the fixed points form an algebra, and the spectral limit is a conditional expectation. Since $M^\ast$ fixes retained observables, the formula for $F$ follows by substitution. Its trace is zero by stationarity. Consequently $\mathcal E=\operatorname{Tr}(A-cI)F$ for any real $c$, giving the lower comparison. For $B=\operatorname{sign}(F)$, the KMS norm satisfies $\|B\|_S^2\le\operatorname{Tr}SB^2\le1$ by the arithmetic–geometric mean inequality in an eigenbasis of $S$. Cauchy–Schwarz and $(I-K)^2\le I-K$ on this Hilbert space give $\|F\|_1=\langle B,(I-K)A\rangle_S\le\sqrt{\mathcal E}$.
+
+For §167, $K$ is the Schur multiplier with entries $\operatorname{Tr}(\sqrt{C_i}\sqrt{C_j})$. It fixes the diagonal source likelihood and acts on the benchmark's sole coherence by $3/5$. In this family $\mathcal E=3t^2/20$. The state semigroup $B_s=e^{s(MD-I)}$ fixes both compressed source states and attenuates the benchmark coherence by $a_s=e^{-2s/5}$. The equal-prior binary contrast at time $s$ is $(1/2+\sqrt{49+3a_s^2}/4)|t|$, and its local fidelity coefficient is $53/8+3a_s^2/8$ by the formulas of §167. This family connects a physical benchmark defect to a reversible relaxation rate and observable testing data.
+
+**Theorem 169.2 (Exact simulation times for three labels).** In §167 fix $0<t<1/4$. Compare the ordered experiments $O=(\rho_t,\rho_{-t},Y_t)$ and $C_s=(M\rho_t,M\rho_{-t},B_sY'_t)$ for $s\ge0$. An exact joint CPTP simulation from $C_s$ to $O$ exists exactly when $s=0$. An exact joint CPTP simulation from $O$ to $C_s$ exists exactly when $s\ge (5/2)\log(5/3)$. The worst full trace error has a positive infimum in each direction whose exact condition fails.
+
+Let $L_j$ be the joint basis projections of §167 and $W_j=L_j\otimes C_j$. The two source labels enforce the images of the mean reference and of $W_1-W_2$, or $L_1-L_2$ in the reverse direction. In each case the images of the first two normalized diagonal blocks equal the respective first two target blocks. Indeed the difference of two trace-one positive matrices with full trace norm two uniquely determines these matrices as its positive and negative parts. The mean then forces the remaining positive diagonal blocks to have output support orthogonal to the first two sectors. Thus every diagonal benchmark term has zero output coherence between the first two sectors.
+
+In the forward direction, each Kraus image of $|jf\rangle$ for $j=1,2$ is proportional to $|j\rangle$ because $C_j$ is faithful and $W_j$ maps to $L_j$. Cauchy–Schwarz and trace preservation bound the absolute output $(1,2)$ entry of each $|1f\rangle\langle 2f|$ by one. Writing $b=\sqrt3/8$ and $c_{jf}=(C_j)_{ff}$, the original benchmark entries have amplitude $bt\sqrt{c_{1f}c_{2f}}$. Their compressed total has modulus at most $bt\sum_f\sqrt{c_{1f}c_{2f}}=3bt/5$. The required modulus is $a_sbt$. At $a_s=3/5$ the partial trace attains it. For smaller $a_s$ the remaining semigroup evolution attains it and fixes the source labels.
+
+In the reverse direction the Kraus images of $|j\rangle$ have output sector $j=1,2$. Their squared coefficients at $|jf\rangle$ sum to $c_{jf}$ because $L_j$ maps to $W_j$. Thus the absolute output $(1f,2f)$ coherence supplied by the benchmark is at most $a_sbt\sqrt{c_{1f}c_{2f}}$. The target requires $bt\sqrt{c_{1f}c_{2f}}$ for each $f$, which forces $a_s=1$. The decoder of §167 attains the exact simulation there. Compactness of the finite-dimensional CPTP maps and continuity of the worst-label error give the strict deficiency whenever exact simulation fails.
+
+## 追加锚（本行以下为增补区）
